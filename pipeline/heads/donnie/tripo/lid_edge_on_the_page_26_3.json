@@ -3,21 +3,21 @@
  "what": "the lids at 26.3 degrees upright from the seat (the number 26.3 handed to setCamera, 3.0 times): the look held on the player, the look at his cards at frame 33, and eyeBlink 1; the page's own eye shapes at the two looks",
  "tiers": {
   "film": {
-   "headSha256": "f434dd404c949a36e6c818f4aa84f37c1da3f5f3e432f0ffe9d00d7964b4aeb7",
-   "markedCopySha256": "188bd9522e160c627e5c082fc0121a87b061a42e2cd6e04391fb337eed8a40c1",
+   "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "markedCopySha256": "9b844b8f678186773a9531a0db2c8843911942316799c53f8e5df0b88c4f233b",
    "held": {
     "tool": "pipeline/heads/donnie/tripo/lid_edge.py",
     "named": {
-     "still": "x6.film.png",
-     "sha256": "b89a15b78ec6e9796047818c8c59612f75ef14c2c827ea4389657f963693d81c"
+     "still": "ap26.film.png",
+     "sha256": "68c59e9309aac46de421c7e38b00a4d81bf91ebac73a7dcc95a5195504d0c490"
     },
     "marked": {
-     "still": "wb26.film.png",
-     "sha256": "9f898217cbb9bc35edb29e4d1aea37562adb8d3d360ef8886aa94d86d16e2f52"
+     "still": "apwb26.film.png",
+     "sha256": "98daed9d6c05143902c5884ea5e8739c11c4fab13ee285f33ccb644c99cfefc1"
     },
     "tier": "film",
-    "headSha256": "f434dd404c949a36e6c818f4aa84f37c1da3f5f3e432f0ffe9d00d7964b4aeb7",
-    "markedCopySha256": "188bd9522e160c627e5c082fc0121a87b061a42e2cd6e04391fb337eed8a40c1",
+    "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+    "markedCopySha256": "9b844b8f678186773a9531a0db2c8843911942316799c53f8e5df0b88c4f233b",
     "checkout": "d6f74a66ff8b2c3f1fc624d7dc315ac750acd29b",
     "camera": {
      "placeM": [
@@ -77,6 +77,18 @@
        "px": 0,
        "atColumns": []
       },
+      "twoPxInsideTheEnds": {
+       "columnsRead": 32,
+       "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 1.0,
+        "atColumn": 587
+       },
+       "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 1.0,
+        "atColumn": 568
+       },
+       "crossedPx": 0
+      },
       "darkBeside": {
        "px": 62,
        "underTheBallsLowestPx": 0,
@@ -106,7 +118,7 @@
        325
       ],
       "columns": 43,
-      "ballPx": 582,
+      "ballPx": 585,
       "lowerEdge": {
        "steps": 0,
        "greatestStepPx": 1.0,
@@ -124,6 +136,18 @@
        "px": 0,
        "atColumns": []
       },
+      "twoPxInsideTheEnds": {
+       "columnsRead": 39,
+       "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 0.5,
+        "atColumn": 683
+       },
+       "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 1.5,
+        "atColumn": 689
+       },
+       "crossedPx": 0
+      },
       "darkBeside": {
        "px": 86,
        "underTheBallsLowestPx": 0,
@@ -136,7 +160,7 @@
       },
       "darkOnTheLowerLid": {
        "px": 8,
-       "bandsMedianLuma": 89.3,
+       "bandsMedianLuma": 86.1,
        "boxPx": [
         679,
         330,
@@ -161,16 +185,16 @@
     "tool": "pipeline/heads/donnie/tripo/lid_edge.py",
     "named": {
      "still": "named.film.rest.png",
-     "sha256": "2d8be4bcaea7923dcb383eabe8f0064f177d9bad9c22e321801aebeaf9e0c640"
+     "sha256": "12ed162ea30e89ada6655ddd855483ad59387eeb15989536953cc719bb36ea47"
     },
     "marked": {
      "still": "wb.film.rest.png",
-     "sha256": "ba81945d62b8f44f7fd1474c3ebf554f2b9a1f5142b890c2da9434cddd4c5651"
+     "sha256": "6f362bc27610732ecd397fe9dd1745ceae4fb61102979f34145da2da57e5713a"
     },
     "tier": "film",
-    "headSha256": "f434dd404c949a36e6c818f4aa84f37c1da3f5f3e432f0ffe9d00d7964b4aeb7",
-    "markedCopySha256": "188bd9522e160c627e5c082fc0121a87b061a42e2cd6e04391fb337eed8a40c1",
-    "checkout": "d6f74a66ff8b2c3f1fc624d7dc315ac750acd29b",
+    "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+    "markedCopySha256": "9b844b8f678186773a9531a0db2c8843911942316799c53f8e5df0b88c4f233b",
+    "checkout": "b3390463016da82fed78ab928ade6c3a2da2fecf",
     "camera": {
      "placeM": [
       0,
@@ -260,11 +284,11 @@
       "boxPx": [
        571,
        387,
-       587,
+       589,
        395
       ],
-      "columns": 17,
-      "ballPx": 115,
+      "columns": 19,
+      "ballPx": 119,
       "lowerEdge": {
        "steps": 0,
        "greatestStepPx": 1.0,
@@ -283,7 +307,7 @@
        "atColumns": []
       },
       "twoPxInsideTheEnds": {
-       "columnsRead": 13,
+       "columnsRead": 15,
        "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
         "greatestPx": 1.0,
         "atColumn": 581
@@ -305,12 +329,12 @@
        ]
       },
       "darkOnTheLowerLid": {
-       "px": 54,
-       "bandsMedianLuma": 39.5,
+       "px": 58,
+       "bandsMedianLuma": 39.7,
        "boxPx": [
         571,
         400,
-        587,
+        589,
         407
        ]
       }
@@ -384,7 +408,7 @@
       "boxPx": [
        559,
        375,
-       599,
+       601,
        407
       ],
       "ballPxShowing": 0,
@@ -394,21 +418,21 @@
    }
   },
   "rough": {
-   "headSha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
-   "markedCopySha256": "76319b97d670a35423e340f96ea8164378ba0523255802da11710a24035ff578",
+   "headSha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+   "markedCopySha256": "6357f8b64f60f840fda3bc633a4d67a7809294081f281c211458ce6514934c5d",
    "held": {
     "tool": "pipeline/heads/donnie/tripo/lid_edge.py",
     "named": {
-     "still": "x6.rough.png",
-     "sha256": "fd6ac7f8b8b2ae51aefd305d25495671ad980852dfae4a36509644cc75946122"
+     "still": "rh26.rough.png",
+     "sha256": "3366f46e409efd2233f8ab0bb95217f1590757a808463eaf6c91dcb384618c5b"
     },
     "marked": {
-     "still": "wb26.rough.png",
-     "sha256": "8301af8a20c393e4662b9c5944e5e1d0e556ece53f8d8c9f8665b0ca91dbde3a"
+     "still": "rhwb26.rough.png",
+     "sha256": "43506d495ba3a7bef60427fcc3dc1dec2da5c7373b5e1416746b5a94c71b71a6"
     },
     "tier": "rough",
-    "headSha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
-    "markedCopySha256": "76319b97d670a35423e340f96ea8164378ba0523255802da11710a24035ff578",
+    "headSha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+    "markedCopySha256": "6357f8b64f60f840fda3bc633a4d67a7809294081f281c211458ce6514934c5d",
     "checkout": "d6f74a66ff8b2c3f1fc624d7dc315ac750acd29b",
     "camera": {
      "placeM": [
@@ -447,14 +471,14 @@
        568,
        310,
        602,
-       326
+       327
       ],
       "columns": 35,
-      "ballPx": 443,
+      "ballPx": 462,
       "lowerEdge": {
        "steps": 0,
        "greatestStepPx": 1.0,
-       "atColumn": 593,
+       "atColumn": 589,
        "stepColumns": []
       },
       "upperEdge": {
@@ -468,6 +492,18 @@
        "px": 0,
        "atColumns": []
       },
+      "twoPxInsideTheEnds": {
+       "columnsRead": 31,
+       "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 1.0,
+        "atColumn": 589
+       },
+       "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 0.5,
+        "atColumn": 575
+       },
+       "crossedPx": 0
+      },
       "darkBeside": {
        "px": 4,
        "underTheBallsLowestPx": 1,
@@ -479,13 +515,13 @@
        ]
       },
       "darkOnTheLowerLid": {
-       "px": 24,
-       "bandsMedianLuma": 134.6,
+       "px": 25,
+       "bandsMedianLuma": 129.1,
        "boxPx": [
-        595,
+        593,
         329,
         602,
-        335
+        338
        ]
       }
      },
@@ -497,7 +533,7 @@
        325
       ],
       "columns": 41,
-      "ballPx": 540,
+      "ballPx": 541,
       "lowerEdge": {
        "steps": 0,
        "greatestStepPx": 1.0,
@@ -515,6 +551,18 @@
        "px": 0,
        "atColumns": []
       },
+      "twoPxInsideTheEnds": {
+       "columnsRead": 37,
+       "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 0.5,
+        "atColumn": 684
+       },
+       "upperEdgeFromTheLineThroughItsTwoNeighbours": {
+        "greatestPx": 1.0,
+        "atColumn": 685
+       },
+       "crossedPx": 0
+      },
       "darkBeside": {
        "px": 1,
        "underTheBallsLowestPx": 0,
@@ -527,7 +575,7 @@
       },
       "darkOnTheLowerLid": {
        "px": 7,
-       "bandsMedianLuma": 114.2,
+       "bandsMedianLuma": 114.1,
        "boxPx": [
         680,
         331,
@@ -542,7 +590,7 @@
       553,
       295,
       735,
-      340
+      341
      ],
      "px": 0,
      "at": []
@@ -552,15 +600,15 @@
     "tool": "pipeline/heads/donnie/tripo/lid_edge.py",
     "named": {
      "still": "named.rough.rest.png",
-     "sha256": "e8d06eb8e9998960548ace719f5b83ccaba4b1f653e3fc083a492ed054fc7f67"
+     "sha256": "367bc10319033bfd137bced43f98fc541ad9104e86747963f75cdba87f5bbcaa"
     },
     "marked": {
      "still": "wb.rough.rest.png",
-     "sha256": "65166d48833063f00c8fbf45a8f70a81df9b202da5ad9ea638cd5cfe8c0871fe"
+     "sha256": "deac938286214d62b1845696571f0feac170e2306bf0480be91613cb09e2d6cc"
     },
     "tier": "rough",
-    "headSha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
-    "markedCopySha256": "76319b97d670a35423e340f96ea8164378ba0523255802da11710a24035ff578",
+    "headSha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+    "markedCopySha256": "6357f8b64f60f840fda3bc633a4d67a7809294081f281c211458ce6514934c5d",
     "checkout": "d6f74a66ff8b2c3f1fc624d7dc315ac750acd29b",
     "camera": {
      "placeM": [
@@ -592,10 +640,10 @@
        394
       ],
       "columns": 10,
-      "ballPx": 88,
+      "ballPx": 89,
       "lowerEdge": {
        "steps": 0,
-       "greatestStepPx": 1.0,
+       "greatestStepPx": 0.5,
        "atColumn": 503,
        "stepColumns": []
       },
@@ -610,9 +658,10 @@
        ]
       },
       "crossed": {
-       "columns": 1,
-       "px": 4,
+       "columns": 2,
+       "px": 5,
        "atColumns": [
+        503,
         505
        ]
       },
@@ -620,17 +669,17 @@
        "columnsRead": 6,
        "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
         "greatestPx": 1.0,
-        "atColumn": 502
+        "atColumn": 503
        },
        "upperEdgeFromTheLineThroughItsTwoNeighbours": {
         "greatestPx": 3.5,
         "atColumn": 505
        },
-       "crossedPx": 4
+       "crossedPx": 5
       },
       "darkBeside": {
        "px": 4,
-       "underTheBallsLowestPx": 2,
+       "underTheBallsLowestPx": 1,
        "boxPx": [
         503,
         385,
@@ -653,11 +702,11 @@
       "boxPx": [
        570,
        386,
-       588,
+       590,
        394
       ],
-      "columns": 19,
-      "ballPx": 136,
+      "columns": 21,
+      "ballPx": 140,
       "lowerEdge": {
        "steps": 0,
        "greatestStepPx": 1.0,
@@ -676,7 +725,7 @@
        "atColumns": []
       },
       "twoPxInsideTheEnds": {
-       "columnsRead": 15,
+       "columnsRead": 17,
        "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
         "greatestPx": 0.5,
         "atColumn": 572
@@ -699,7 +748,7 @@
       },
       "darkOnTheLowerLid": {
        "px": 0,
-       "bandsMedianLuma": 79.4,
+       "bandsMedianLuma": 80.0,
        "boxPx": null
       }
      }
@@ -786,7 +835,7 @@
       "boxPx": [
        558,
        374,
-       600,
+       602,
        406
       ],
       "ballPxShowing": 0,

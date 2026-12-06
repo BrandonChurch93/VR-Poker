@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.rough.glb",
  "bytes": 3417676,
- "sha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+ "sha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
  "fit": {
   "tool": "fit.py",
   "tier": "rough",
@@ -7711,5 +7711,196 @@
   "sha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
   "bytes": 3417676,
   "bytesWere": 3417676
+ },
+ "lowerLidsToHisPaintedLine": {
+  "tool": "pipeline/heads/donnie/tripo/lid_to_his.py",
+  "read": {
+   "file": "before.rough.glb",
+   "sha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+   "bytes": 3417676
+  },
+  "his": {
+   "file": "donnie_head_tripo_5b6fceb5.glb",
+   "sha256": "dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03",
+   "points": 2547792,
+   "triangles": 4995584,
+   "placedBy": {
+    "mmAUnit": 529.262,
+    "rollDeg": -0.089,
+    "yawDeg": -0.041,
+    "originInTheFilesUnits": [
+     -0.0012,
+     0.51888,
+     0.2155
+    ],
+    "irisFrontMm": 6.0
+   }
+  },
+  "overMm": 0.15,
+  "belowMm": 0.1,
+  "reachMm": 1.5,
+  "clearMm": -0.15,
+  "stepMm": 0.1,
+  "columnsFromToMm": [
+   -13.0,
+   13.0
+  ],
+  "underTheBallsMiddleByAtLeastMm": 3.5,
+  "hisLine": "the lower end of his painted eye (kind 5 of donnie.kinds.tri.npz), 0.40 of its median over 2.5 mm and the rest the reading itself",
+  "ballsPlacesSeenAtEyeBlink1Before": {
+   "L": 18,
+   "R": 0
+  },
+  "rounds": [
+   {
+    "L": {
+     "standsAboveHisAtMostMm": 0.4,
+     "atMmFromTheBallsMiddle": -0.7,
+     "medianAboveHisMm": 0.2,
+     "columnsHalfAMmOrMoreAboveHis": 0,
+     "columnsRead": 256,
+     "edgesOwnGreatestStepMm": 0.3,
+     "pointsSetBack": 1
+    },
+    "R": {
+     "standsAboveHisAtMostMm": 1.3,
+     "atMmFromTheBallsMiddle": 5.6,
+     "medianAboveHisMm": 0.4,
+     "columnsHalfAMmOrMoreAboveHis": 53,
+     "columnsRead": 254,
+     "edgesOwnGreatestStepMm": 0.4,
+     "pointsSetBack": 5
+    }
+   },
+   {
+    "L": {
+     "standsAboveHisAtMostMm": 0.4,
+     "atMmFromTheBallsMiddle": -0.7,
+     "medianAboveHisMm": 0.1,
+     "columnsHalfAMmOrMoreAboveHis": 0,
+     "columnsRead": 256,
+     "edgesOwnGreatestStepMm": 0.3,
+     "pointsSetBack": 0
+    },
+    "R": {
+     "standsAboveHisAtMostMm": 0.5,
+     "atMmFromTheBallsMiddle": 10.4,
+     "medianAboveHisMm": 0.2,
+     "columnsHalfAMmOrMoreAboveHis": 1,
+     "columnsRead": 254,
+     "edgesOwnGreatestStepMm": 0.4,
+     "pointsSetBack": 0
+    }
+   }
+  ],
+  "pointsSetBack": {
+   "L": {
+    "1733": [
+     0.035,
+     -0.379,
+     -1.581
+    ]
+   },
+   "R": {
+    "1169": [
+     -0.866,
+     -0.903,
+     -1.426
+    ],
+    "1283": [
+     -0.13,
+     -0.064,
+     -1.132
+    ],
+    "1552": [
+     -0.054,
+     -0.167,
+     -1.3
+    ],
+    "3012": [
+     -0.054,
+     -0.167,
+     -1.3
+    ],
+    "3013": [
+     -0.866,
+     -0.903,
+     -1.426
+    ]
+   }
+  },
+  "how": "nearest",
+  "pointsSetBackSays": "each moved point with its rest move in mm [x, y, z]",
+  "pointsCarriedWithTheirRimPoint": {
+   "L": {
+    "3179": {
+     "rimPoint": 1733,
+     "moveMm": [
+      0.035,
+      -0.379,
+      -0.0
+     ]
+    }
+   },
+   "R": {
+    "3138": {
+     "rimPoint": 1169,
+     "moveMm": [
+      -0.866,
+      -0.903,
+      -0.0
+     ]
+    }
+   }
+  },
+  "carryBehindMm": 0.5,
+  "carryFromMm": 0.3,
+  "carryBehindHow": "across",
+  "pointsCarriedSays": "a point of the lid's inside (behind the ball's front at the file's rest) that shares a triangle with a moved rim point and stands within carryBehindMm of it across takes that rim point's move, at rest and back in the blink",
+  "wrote": {
+   "file": "rh.rough.glb",
+   "sha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+   "bytes": 3417676
+  },
+  "afterAsWritten": {
+   "L": {
+    "standsAboveHisAtMostMm": 0.4,
+    "atMmFromTheBallsMiddle": -0.7,
+    "medianAboveHisMm": 0.1,
+    "columnsHalfAMmOrMoreAboveHis": 0,
+    "columnsRead": 256,
+    "edgesOwnGreatestStepMm": 0.3
+   },
+   "R": {
+    "standsAboveHisAtMostMm": 0.5,
+    "atMmFromTheBallsMiddle": 10.4,
+    "medianAboveHisMm": 0.2,
+    "columnsHalfAMmOrMoreAboveHis": 1,
+    "columnsRead": 254,
+    "edgesOwnGreatestStepMm": 0.4
+   }
+  },
+  "ballsPlacesSeenAtEyeBlink1After": {
+   "L": 18,
+   "R": 0
+  },
+  "pointsAtRestMoved": 8,
+  "mostAPointAtRestMovedMm": 1.581,
+  "shapes": {
+   "eyeBlinkLeft": {
+    "pointsWhoseMoveChanged": 2,
+    "mostAPointsMoveChangedMm": 1.626,
+    "mostMoveMmBefore": 10.115,
+    "mostMoveMmAfter": 10.115
+   },
+   "eyeBlinkRight": {
+    "pointsWhoseMoveChanged": 6,
+    "mostAPointsMoveChangedMm": 1.897,
+    "mostMoveMmBefore": 10.142,
+    "mostMoveMmAfter": 10.338
+   }
+  },
+  "trianglesSame": true,
+  "normalsSame": true
  }
 }

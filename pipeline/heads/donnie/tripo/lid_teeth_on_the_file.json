@@ -18,29 +18,29 @@
  },
  "tiers": {
   "film": {
-   "headSha256": "f434dd404c949a36e6c818f4aa84f37c1da3f5f3e432f0ffe9d00d7964b4aeb7",
+   "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
    "bytes": 9884164,
    "balls": {
     "eyeball_R": {
-     "lowerEdgesOwnGreatestStepMm": 1.1,
-     "ownStepAtMmFromTheBallsMiddle": 5.4,
-     "toothMm2": 1.48,
+     "lowerEdgesOwnGreatestStepMm": 0.3,
+     "ownStepAtMmFromTheBallsMiddle": -16.4,
+     "toothMm2": 0.4,
      "inTheStretch": {
       "placesRead": 13,
-      "standsFromHisAtMostMm": 2.3,
-      "atMmFromTheBallsMiddle": 5.5,
+      "standsFromHisAtMostMm": 1.3,
+      "atMmFromTheBallsMiddle": 4.5,
       "tiersEdgeStandsAboveHisThere": true,
       "tiersEdgeMmUnderTheMiddle": [
        6.9,
        6.7,
        6.5,
        6.4,
-       5.9,
+       6.0,
+       5.7,
        5.5,
-       5.1,
-       4.7,
-       4.3,
-       4.0,
+       5.2,
+       5.3,
+       5.3,
        5.3,
        5.2,
        5.1
@@ -63,21 +63,21 @@
      }
     },
     "eyeball_L": {
-     "lowerEdgesOwnGreatestStepMm": 0.3,
-     "ownStepAtMmFromTheBallsMiddle": 9.9,
-     "toothMm2": 0.6,
+     "lowerEdgesOwnGreatestStepMm": 0.2,
+     "ownStepAtMmFromTheBallsMiddle": -11.9,
+     "toothMm2": 0.25,
      "inTheStretch": {
       "placesRead": 7,
-      "standsFromHisAtMostMm": 1.8,
+      "standsFromHisAtMostMm": 1.5,
       "atMmFromTheBallsMiddle": 10.0,
       "tiersEdgeStandsAboveHisThere": true,
       "tiersEdgeMmUnderTheMiddle": [
-       6.9,
+       7.1,
+       6.8,
        6.6,
-       6.3,
-       6.3,
-       6.4,
-       6.5,
+       6.6,
+       6.6,
+       6.6,
        6.6
       ],
       "hisEdgeMmUnderTheMiddle": [
@@ -94,32 +94,32 @@
    }
   },
   "rough": {
-   "headSha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+   "headSha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
    "bytes": 3417676,
    "balls": {
     "eyeball_R": {
      "lowerEdgesOwnGreatestStepMm": 0.4,
      "ownStepAtMmFromTheBallsMiddle": -16.4,
-     "toothMm2": 0.81,
+     "toothMm2": 0.41,
      "inTheStretch": {
       "placesRead": 13,
-      "standsFromHisAtMostMm": 1.8,
-      "atMmFromTheBallsMiddle": 5.5,
+      "standsFromHisAtMostMm": 1.2,
+      "atMmFromTheBallsMiddle": 4.5,
       "tiersEdgeStandsAboveHisThere": true,
       "tiersEdgeMmUnderTheMiddle": [
        7.1,
        6.9,
-       6.6,
-       6.3,
+       6.7,
+       6.5,
+       6.2,
        6.0,
        5.7,
        5.4,
-       5.1,
-       4.8,
-       4.5,
-       4.4,
-       4.5,
-       4.7
+       5.3,
+       5.3,
+       5.4,
+       5.4,
+       5.3
       ],
       "hisEdgeMmUnderTheMiddle": [
        7.4,
@@ -144,17 +144,17 @@
      "toothMm2": 0.26,
      "inTheStretch": {
       "placesRead": 7,
-      "standsFromHisAtMostMm": 1.5,
-      "atMmFromTheBallsMiddle": 9.5,
+      "standsFromHisAtMostMm": 1.2,
+      "atMmFromTheBallsMiddle": 10.0,
       "tiersEdgeStandsAboveHisThere": true,
       "tiersEdgeMmUnderTheMiddle": [
+       7.0,
+       6.8,
        6.7,
-       6.4,
-       6.4,
-       6.4,
-       6.4,
-       6.4,
-       6.4
+       6.7,
+       6.6,
+       6.6,
+       6.5
       ],
       "hisEdgeMmUnderTheMiddle": [
        8.0,

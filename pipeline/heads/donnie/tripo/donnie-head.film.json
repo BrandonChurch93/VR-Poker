@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.film.glb",
  "bytes": 9884164,
- "sha256": "f434dd404c949a36e6c818f4aa84f37c1da3f5f3e432f0ffe9d00d7964b4aeb7",
+ "sha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
  "fit": {
   "tool": "fit.py",
   "tier": "film",
@@ -4927,5 +4927,165 @@
   "sha256": "f434dd404c949a36e6c818f4aa84f37c1da3f5f3e432f0ffe9d00d7964b4aeb7",
   "bytes": 9884164,
   "bytesWere": 9884164
+ },
+ "lowerLidsToHisPaintedLine": {
+  "tool": "pipeline/heads/donnie/tripo/lid_to_his.py",
+  "read": {
+   "file": "before.film.glb",
+   "sha256": "f434dd404c949a36e6c818f4aa84f37c1da3f5f3e432f0ffe9d00d7964b4aeb7",
+   "bytes": 9884164
+  },
+  "his": {
+   "file": "donnie_head_tripo_5b6fceb5.glb",
+   "sha256": "dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03",
+   "points": 2547792,
+   "triangles": 4995584,
+   "placedBy": {
+    "mmAUnit": 529.262,
+    "rollDeg": -0.089,
+    "yawDeg": -0.041,
+    "originInTheFilesUnits": [
+     -0.0012,
+     0.51888,
+     0.2155
+    ],
+    "irisFrontMm": 6.0
+   }
+  },
+  "overMm": 0.3,
+  "belowMm": 0.0,
+  "reachMm": 1.5,
+  "clearMm": -0.15,
+  "stepMm": 0.1,
+  "columnsFromToMm": [
+   -13.0,
+   13.0
+  ],
+  "underTheBallsMiddleByAtLeastMm": 3.5,
+  "hisLine": "the lower end of his painted eye (kind 5 of donnie.kinds.tri.npz), 0.50 of its median over 2.5 mm and the rest the reading itself",
+  "ballsPlacesSeenAtEyeBlink1Before": {
+   "L": 0,
+   "R": 0
+  },
+  "rounds": [
+   {
+    "L": {
+     "standsAboveHisAtMostMm": 0.6,
+     "atMmFromTheBallsMiddle": 10.4,
+     "medianAboveHisMm": 0.1,
+     "columnsHalfAMmOrMoreAboveHis": 5,
+     "columnsRead": 260,
+     "edgesOwnGreatestStepMm": 0.3,
+     "pointsSetBack": 3
+    },
+    "R": {
+     "standsAboveHisAtMostMm": 1.6,
+     "atMmFromTheBallsMiddle": 5.4,
+     "medianAboveHisMm": 0.2,
+     "columnsHalfAMmOrMoreAboveHis": 15,
+     "columnsRead": 255,
+     "edgesOwnGreatestStepMm": 1.1,
+     "pointsSetBack": 2
+    }
+   },
+   {
+    "L": {
+     "standsAboveHisAtMostMm": 0.3,
+     "atMmFromTheBallsMiddle": -12.5,
+     "medianAboveHisMm": 0.1,
+     "columnsHalfAMmOrMoreAboveHis": 0,
+     "columnsRead": 260,
+     "edgesOwnGreatestStepMm": 0.2,
+     "pointsSetBack": 0
+    },
+    "R": {
+     "standsAboveHisAtMostMm": 0.4,
+     "atMmFromTheBallsMiddle": 4.7,
+     "medianAboveHisMm": 0.1,
+     "columnsHalfAMmOrMoreAboveHis": 0,
+     "columnsRead": 255,
+     "edgesOwnGreatestStepMm": 0.3,
+     "pointsSetBack": 0
+    }
+   }
+  ],
+  "pointsSetBack": {
+   "L": {
+    "4837": [
+     -0.047,
+     -0.371,
+     -1.319
+    ],
+    "4941": [
+     -0.034,
+     -0.321,
+     -1.64
+    ],
+    "6057": [
+     -0.094,
+     -0.241,
+     -1.707
+    ]
+   },
+   "R": {
+    "4498": [
+     -0.8,
+     -1.178,
+     -1.158
+    ],
+    "7820": [
+     -0.8,
+     -1.178,
+     -1.158
+    ]
+   }
+  },
+  "how": "nearest",
+  "pointsSetBackSays": "each moved point with its rest move in mm [x, y, z]",
+  "wrote": {
+   "file": "ap.film.glb",
+   "sha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "bytes": 9884164
+  },
+  "afterAsWritten": {
+   "L": {
+    "standsAboveHisAtMostMm": 0.3,
+    "atMmFromTheBallsMiddle": -12.5,
+    "medianAboveHisMm": 0.1,
+    "columnsHalfAMmOrMoreAboveHis": 0,
+    "columnsRead": 260,
+    "edgesOwnGreatestStepMm": 0.2
+   },
+   "R": {
+    "standsAboveHisAtMostMm": 0.4,
+    "atMmFromTheBallsMiddle": 4.7,
+    "medianAboveHisMm": 0.1,
+    "columnsHalfAMmOrMoreAboveHis": 0,
+    "columnsRead": 255,
+    "edgesOwnGreatestStepMm": 0.3
+   }
+  },
+  "ballsPlacesSeenAtEyeBlink1After": {
+   "L": 0,
+   "R": 0
+  },
+  "pointsAtRestMoved": 5,
+  "mostAPointAtRestMovedMm": 1.707,
+  "shapes": {
+   "eyeBlinkLeft": {
+    "pointsWhoseMoveChanged": 3,
+    "mostAPointsMoveChangedMm": 1.726,
+    "mostMoveMmBefore": 12.18,
+    "mostMoveMmAfter": 12.18
+   },
+   "eyeBlinkRight": {
+    "pointsWhoseMoveChanged": 2,
+    "mostAPointsMoveChangedMm": 1.836,
+    "mostMoveMmBefore": 12.665,
+    "mostMoveMmAfter": 12.665
+   }
+  },
+  "trianglesSame": true,
+  "normalsSame": true
  }
 }

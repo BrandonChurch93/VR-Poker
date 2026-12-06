@@ -8,10 +8,10 @@
  },
  "tiers": {
   "rough": {
-   "headSha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
-   "stillSha256": "eac0fbb8246210c4d37f24a546486f6ef4e71101cd018f1c2b1f2933740d39a9",
-   "checkout": "ff7d6d88ad1f72167afc6246d93afe8d8af14668",
-   "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+   "headSha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+   "stillSha256": "3f3c38abfc13a015526cf908b1e8a35b6530ff5926f289a4d0bb028f358d95c5",
+   "checkout": "d6f74a66ff8b2c3f1fc624d7dc315ac750acd29b",
+   "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
    "camera": {
     "placeM": [
      0,
@@ -26,56 +26,56 @@
     "fovDeg": 6
    },
    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.32,0.85] since 1080; still of view eyes",
-   "ringL": 16.8,
+   "ringL": 18.8,
    "ringLab": [
-    16.8,
-    19.4,
+    18.8,
+    23.1,
+    17.7
+   ],
+   "ringRgb": [
+    80.5,
+    29.7,
+    21.1
+   ],
+   "pupilL": 0.2,
+   "step": 18.5,
+   "ringPx": 2472,
+   "radiusPx": 58.8
+  },
+  "film": {
+   "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "stillSha256": "db41b7543a7c16ca4efcbfbd8e0ff574f4b77433aa16f7d35025beb47eeaf416",
+   "checkout": "d6f74a66ff8b2c3f1fc624d7dc315ac750acd29b",
+   "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+   "camera": {
+    "placeM": [
+     0,
+     1.32,
+     0.85
+    ],
+    "aimM": [
+     0.999,
+     1.255,
+     -0.205
+    ],
+    "fovDeg": 6
+   },
+   "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.32,0.85] since 1080; still of view eyes",
+   "ringL": 15.1,
+   "ringLab": [
+    15.1,
+    21.1,
     15.6
    ],
    "ringRgb": [
-    71.0,
-    28.8,
-    20.1
+    68.6,
+    23.6,
+    16.4
    ],
-   "pupilL": 0.6,
-   "step": 16.2,
-   "ringPx": 1676,
-   "radiusPx": 45.6
-  },
-  "film": {
-   "headSha256": "f434dd404c949a36e6c818f4aa84f37c1da3f5f3e432f0ffe9d00d7964b4aeb7",
-   "stillSha256": "1f55a29c48fe438bc2b7809e1acf2bbf6c32411ccf57a784d50ebd5a15c9eabd",
-   "checkout": "ff7d6d88ad1f72167afc6246d93afe8d8af14668",
-   "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
-   "camera": {
-    "placeM": [
-     0,
-     1.32,
-     0.85
-    ],
-    "aimM": [
-     0.999,
-     1.255,
-     -0.205
-    ],
-    "fovDeg": 6
-   },
-   "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.32,0.85] since 1080; still of view eyes",
-   "ringL": 15.7,
-   "ringLab": [
-    15.7,
-    18.7,
-    14.6
-   ],
-   "ringRgb": [
-    67.3,
-    27.1,
-    19.3
-   ],
-   "pupilL": 0.4,
-   "step": 15.3,
-   "ringPx": 1966,
-   "radiusPx": 45.8
+   "pupilL": 0.3,
+   "step": 14.7,
+   "ringPx": 3347,
+   "radiusPx": 56.4
   }
  }
 }

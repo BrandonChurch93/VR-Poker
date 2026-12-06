@@ -6,8 +6,8 @@
    "tool": "pipeline/heads/donnie/tripo/corner_black.py",
    "pose": "you+widestSpeech",
    "still": {
-    "file": "before.rough.you+widestSpeech.png",
-    "sha256": "6abf13a051e9436ffbf79751693d07ff7b6e4dceba776d44d25b607e976d6f25"
+    "file": "rh.rough.you+widestSpeech.png",
+    "sha256": "01c147ddc66f15de7e196a7d70a602974b44416ef3065bd35c63f7a42d2b6593"
    },
    "draw": "head",
    "rows": [
@@ -69,8 +69,8 @@
     720
    ],
    "head": {
-    "file": "/tmp/turn/before.rough.glb",
-    "sha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+    "file": "/tmp/turn/rh.rough.glb",
+    "sha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
     "bytes": 3417676,
     "timesAsked": 1
    },
@@ -80,9 +80,9 @@
     "is": "the men's own file as the page asks for it"
    },
    "checkout": {
-    "commit": "d6f74a66ff8b2c3f1fc624d7dc315ac750acd29b",
+    "commit": "b3390463016da82fed78ab928ade6c3a2da2fecf",
     "parents": [
-     "cd4c894d173bfb42b798d559d29b52b348d6e5d4"
+     "5d23fbb95aef9d4a614075cbdc03afa38b1cceba"
     ],
     "filesThatDifferFromTheCommit": 0
    }

@@ -8,15 +8,15 @@
  },
  "tiers": {
   "film": {
-   "headSha256": "f434dd404c949a36e6c818f4aa84f37c1da3f5f3e432f0ffe9d00d7964b4aeb7",
+   "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
    "named": {
-    "still": "x6.film.png",
-    "sha256": "b89a15b78ec6e9796047818c8c59612f75ef14c2c827ea4389657f963693d81c"
+    "still": "ap26.film.png",
+    "sha256": "68c59e9309aac46de421c7e38b00a4d81bf91ebac73a7dcc95a5195504d0c490"
    },
    "marked": {
-    "still": "wb26.film.png",
-    "sha256": "9f898217cbb9bc35edb29e4d1aea37562adb8d3d360ef8886aa94d86d16e2f52",
-    "headSha256": "188bd9522e160c627e5c082fc0121a87b061a42e2cd6e04391fb337eed8a40c1"
+    "still": "apwb26.film.png",
+    "sha256": "98daed9d6c05143902c5884ea5e8739c11c4fab13ee285f33ccb644c99cfefc1",
+    "headSha256": "9b844b8f678186773a9531a0db2c8843911942316799c53f8e5df0b88c4f233b"
    },
    "checkout": {
     "commit": "d6f74a66ff8b2c3f1fc624d7dc315ac750acd29b",
@@ -56,8 +56,8 @@
     "eyeLookInRight": 0.5989
    },
    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
-   "namedStillsHeadSha256": "f434dd404c949a36e6c818f4aa84f37c1da3f5f3e432f0ffe9d00d7964b4aeb7",
-   "markedStillsHeadSha256": "188bd9522e160c627e5c082fc0121a87b061a42e2cd6e04391fb337eed8a40c1",
+   "namedStillsHeadSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "markedStillsHeadSha256": "9b844b8f678186773a9531a0db2c8843911942316799c53f8e5df0b88c4f233b",
    "eyesFromThePicturesLeft": [
     {
      "pupilsMiddlePx": [
@@ -100,15 +100,15 @@
    ]
   },
   "rough": {
-   "headSha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+   "headSha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
    "named": {
-    "still": "x6.rough.png",
-    "sha256": "fd6ac7f8b8b2ae51aefd305d25495671ad980852dfae4a36509644cc75946122"
+    "still": "rh26.rough.png",
+    "sha256": "3366f46e409efd2233f8ab0bb95217f1590757a808463eaf6c91dcb384618c5b"
    },
    "marked": {
-    "still": "wb26.rough.png",
-    "sha256": "8301af8a20c393e4662b9c5944e5e1d0e556ece53f8d8c9f8665b0ca91dbde3a",
-    "headSha256": "76319b97d670a35423e340f96ea8164378ba0523255802da11710a24035ff578"
+    "still": "rhwb26.rough.png",
+    "sha256": "43506d495ba3a7bef60427fcc3dc1dec2da5c7373b5e1416746b5a94c71b71a6",
+    "headSha256": "6357f8b64f60f840fda3bc633a4d67a7809294081f281c211458ce6514934c5d"
    },
    "checkout": {
     "commit": "d6f74a66ff8b2c3f1fc624d7dc315ac750acd29b",
@@ -148,16 +148,16 @@
     "eyeLookInRight": 0.5989
    },
    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
-   "namedStillsHeadSha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
-   "markedStillsHeadSha256": "76319b97d670a35423e340f96ea8164378ba0523255802da11710a24035ff578",
+   "namedStillsHeadSha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+   "markedStillsHeadSha256": "6357f8b64f60f840fda3bc633a4d67a7809294081f281c211458ce6514934c5d",
    "eyesFromThePicturesLeft": [
     {
      "pupilsMiddlePx": [
       590.5,
-      318.4
+      318.5
      ],
-     "pupilPx": 92,
-     "pupilRadiusPx": 5.41,
+     "pupilPx": 94,
+     "pupilRadiusPx": 5.47,
      "pupilLum": 0.9,
      "pupilPxRead": 11,
      "ringLum": 35.3,

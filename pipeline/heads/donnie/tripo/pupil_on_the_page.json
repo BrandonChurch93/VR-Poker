@@ -8,17 +8,17 @@
  "marked": "pipeline/heads/donnie/tripo/pupil_mark.py mark: pupil green, iris blue, a trial copy for counting",
  "tiers": {
   "rough": {
-   "headSha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
-   "markedCopySha256": "c67326503eaee254c12a48149928d84cba5f1e232a7e8de99a0f41eddd85c994",
+   "headSha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+   "markedCopySha256": "65dbc5c31b535db53219521ad1ac951dde8c72ef82e4ab27a90820279aab09e2",
    "checkout": "d6f74a66ff8b2c3f1fc624d7dc315ac750acd29b",
    "look": {
     "named": {
-     "still": "n17.rough.png",
-     "sha256": "33163c5f81e4ce211907fd22b0bebf840f4c56774509ddeb03676977e314bf40"
+     "still": "rh17.rough.png",
+     "sha256": "607bfc12621e347d5a55723e6647468016ce9097bc7f005594e1c2d71a8c723e"
     },
     "marked": {
-     "still": "m17.rough.png",
-     "sha256": "6073b9d7324c8a590e332a3688779a105ec036ccbfdd8e535e63fa21d7754eba"
+     "still": "rhmk17.rough.png",
+     "sha256": "7712611ff2a2443dc3c088f481cef08d9e3d2506d873304117061a102cc370d9"
     },
     "camera": {
      "placeM": [
@@ -44,14 +44,14 @@
     },
     "eyesFromThePicturesLeft": [
      {
-      "pupilPx": 236,
+      "pupilPx": 239,
       "pupilBox": [
        554,
        286,
        572,
        304
       ],
-      "irisPx": 408,
+      "irisPx": 451,
       "irisBox": [
        545,
        283,
@@ -59,7 +59,7 @@
        308
       ],
       "pupilWidthOverHeight": 1.0,
-      "pupilShareOfTheMarkedPx": 0.366,
+      "pupilShareOfTheMarkedPx": 0.346,
       "lightsReader": {
        "boxY0Y1X0X1": [
         273,
@@ -67,10 +67,10 @@
         535,
         591
        ],
-       "pupilL": 0.7,
-       "bodyL": 19.5,
-       "step": 18.8,
-       "radiusPx": 25.9
+       "pupilL": 0.5,
+       "bodyL": 19.4,
+       "step": 18.9,
+       "radiusPx": 25.8
       }
      },
      {
@@ -81,7 +81,7 @@
        751,
        301
       ],
-      "irisPx": 550,
+      "irisPx": 551,
       "irisBox": [
        721,
        280,
@@ -100,7 +100,7 @@
        "pupilL": 0.0,
        "bodyL": 17.8,
        "step": 17.8,
-       "radiusPx": 29.0
+       "radiusPx": 29.1
       }
      }
     ]
@@ -108,7 +108,7 @@
    "cards": {
     "marked": {
      "still": "mk.rough.rest.png",
-     "sha256": "3a31668d67d18c909f91b2d9e99e1636b9fc0ad8ddf75ff44e6c704701c92dbc"
+     "sha256": "f051f3cfa44abdd29b37d054b4bb8e776a094f71f57f27643c9079cefba71b8a"
     },
     "checkout": "d6f74a66ff8b2c3f1fc624d7dc315ac750acd29b",
     "camera": {
@@ -178,17 +178,17 @@
    }
   },
   "film": {
-   "headSha256": "f434dd404c949a36e6c818f4aa84f37c1da3f5f3e432f0ffe9d00d7964b4aeb7",
-   "markedCopySha256": "79e40f7e817f23e665a6af3ff651577b8fc6dadc2f303bc02b6da99bd8ea048f",
+   "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "markedCopySha256": "11ecaa31ef22ee408db8fba2ef66384f82fe2fc33ac4890c349f5ef4f4cd720b",
    "checkout": "d6f74a66ff8b2c3f1fc624d7dc315ac750acd29b",
    "look": {
     "named": {
-     "still": "n17.film.png",
-     "sha256": "55897de302586981afee4a2d8505c9175fe06a82d2395c624165bd7dff31cd10"
+     "still": "ap17.film.png",
+     "sha256": "59ac66deda7d5761799aaf9906c8590ee8a863915d42a20ef27e3b697875e4c4"
     },
     "marked": {
-     "still": "m17.film.png",
-     "sha256": "1272df7db3f5991b1ef7cc5571799206cded558deb93a13a34c2e1fe5293f8c2"
+     "still": "apmk17.film.png",
+     "sha256": "31b6f86bac7fe1ff8dd3fde3205b22337f8ba56b11c138d4e4d5f8da73540891"
     },
     "camera": {
      "placeM": [
@@ -251,7 +251,7 @@
        750,
        300
       ],
-      "irisPx": 544,
+      "irisPx": 553,
       "irisBox": [
        722,
        279,
@@ -259,7 +259,7 @@
        306
       ],
       "pupilWidthOverHeight": 1.0,
-      "pupilShareOfTheMarkedPx": 0.345,
+      "pupilShareOfTheMarkedPx": 0.342,
       "lightsReader": {
        "boxY0Y1X0X1": [
         269,
@@ -268,9 +268,9 @@
         770
        ],
        "pupilL": 0.0,
-       "bodyL": 14.5,
-       "step": 14.5,
-       "radiusPx": 30.5
+       "bodyL": 14.4,
+       "step": 14.4,
+       "radiusPx": 30.6
       }
      }
     ]
@@ -278,7 +278,7 @@
    "cards": {
     "marked": {
      "still": "mk.film.rest.png",
-     "sha256": "8c4f6e4e854ac39f6297f782571ee2754f71bd5b7bd966ff4cf86c459615e2e7"
+     "sha256": "73564053c2702d3fe93a48e9f1af83bc88b19fe6a2cff0f07682765da31b7703"
     },
     "checkout": "d6f74a66ff8b2c3f1fc624d7dc315ac750acd29b",
     "camera": {
