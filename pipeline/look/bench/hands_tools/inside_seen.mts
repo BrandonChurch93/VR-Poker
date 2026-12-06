@@ -1,8 +1,8 @@
 // Of the points of the upper-arm piece's wall that lie in the picture from the made-up player's head (turned as the night turns it,
 // 16:9), how many are seen straight in through the open far end and how many through the wall (ruling B1012, the third way):
-//   R= SEEDS=1987,2,5,9 npx tsx pipeline/look/bench/hands_tools/inside_seen.mts   (from the repo's root; needs sleeveSeenThroughEnd in src/hands/sleeve.ts)
+//   R= SEEDS=1987,2,5,9 npx tsx pipeline/look/bench/hands_tools/inside_seen.mts   (from the repo's root)
 const R = process.cwd() + "/";
-const { armEnd, armAim, SLEEVE, sleeveSeenThroughEnd } = await import(R + "src/hands/sleeve.ts");
+const { armEnd, armAim, SLEEVE } = await import(R + "src/hands/sleeve.ts");
 const { startNight } = await import(R + "src/capture/worldtake.ts");
 const { readTheList } = await import(R + "src/sound/testing/listread.ts");
 const { dot, sub, norm, rot } = await import(R + "src/hands/math.ts");
@@ -10,6 +10,15 @@ const { gameViews } = await import(R + "src/capture/views.ts");
 const { eyesFovDegrees } = await import(R + "src/capture/views.ts").then((m: any) => m.eyesFovDegrees ? m : import(R + "src/capture/gamescene.ts"));
 const { config } = await import(R + "src/core/config.ts");
 const read = await readTheList(); console.log("list read:", read.said.split("\n")[0].slice(0, 110));
+// Is the place `at` seen from `eye` straight in through the sleeve's open end (the line crosses the end's flat inside its rim)?
+// `wide` and `deep` are the rim's two half-axes, each divided by its own length squared. (The third trial's rule, 7aa4e192, reverted.)
+const sleeveSeenThroughEnd = (eye: number[], at: number[], end: { middle: number[]; wide: number[]; deep: number[] }): boolean => {
+  const n = [end.wide[1] * end.deep[2] - end.wide[2] * end.deep[1], end.wide[2] * end.deep[0] - end.wide[0] * end.deep[2], end.wide[0] * end.deep[1] - end.wide[1] * end.deep[0]];
+  const ray = [at[0] - eye[0], at[1] - eye[1], at[2] - eye[2]];
+  const den = dot(ray, n); if (!(Math.abs(den) > 1e-12)) return false;
+  const t = dot([end.middle[0] - eye[0], end.middle[1] - eye[1], end.middle[2] - eye[2]], n) / den; if (!(t > 0 && t < 1)) return false;
+  const x = [eye[0] + t * ray[0] - end.middle[0], eye[1] + t * ray[1] - end.middle[1], eye[2] + t * ray[2] - end.middle[2]];
+  const a = dot(x, end.wide), b = dot(x, end.deep); return a * a + b * b < 1; };
 const V = gameViews["room.v1"]; const fwd = norm(sub(V.aim, V.from)); const eyes = V.from;
 const cr = (a: number[], b: number[]) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const rgt = norm(cr(fwd, [0, 1, 0])); const upv = cr(rgt, fwd); const t = Math.tan(((V.fovDeg ?? 70) / 2) * Math.PI / 180);

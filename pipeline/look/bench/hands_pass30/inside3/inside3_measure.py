@@ -65,6 +65,14 @@ for name in names:
     ch = B.sum(axis=2) - A.sum(axis=2)
     row["px_brighter_after_by_over_60"] = int((ch > 60).sum()); row["px_darker_after_by_over_60"] = int((ch < -60).sum())
     row["cloth_before_and_not_cloth_after"] = int((ca & ~cb).sum()); row["cloth_after_and_not_cloth_before"] = int((cb & ~ca).sum())
+    # the cloth in the pair box in pieces (4-joined): the largest is the arm, the rest lie apart from it in the room
+    def pieces(mask):
+        from scipy import ndimage
+        lab, n = ndimage.label(mask)
+        if n == 0: return {"pieces": 0, "px_apart_from_the_largest": 0, "pieces_apart_of_20_px_or_more": 0}
+        sizes = np.sort(np.bincount(lab.ravel())[1:])[::-1]
+        return {"pieces": int(n), "px_apart_from_the_largest": int(sizes[1:].sum()), "pieces_apart_of_20_px_or_more": int((sizes[1:] >= 20).sum())}
+    row["cloth_in_the_pair_box_in_pieces"] = {"before": pieces(ca[bx]), "after": pieces(cb[bx])}
     smA, smB = smooth(A[bx].sum(axis=2).astype(float)), smooth(B[bx].sum(axis=2).astype(float))
     for way, f in (("upright", lambda m: np.abs(m[:, 10:] - m[:, :-10])), ("level", lambda m: np.abs(m[10:, :] - m[:-10, :]))):
         sa_, sb_ = f(smA), f(smB)
@@ -85,5 +93,5 @@ for name in names:
     row["pair"] = f"pair_{name}_x{k}.jpg"
     out["rows"][name] = row
     print(name, "differing", row["px_differing_over_24"], "box", dbox, "cloth", row["cloth_px"], "draws", row["draws_a_sample"],
-          "up", row["strongest_upright_step_over_10_px_where_the_stills_differ"], "level", row["strongest_level_step_over_10_px_where_the_stills_differ"])
+          "pieces", row["cloth_in_the_pair_box_in_pieces"], "up", row["strongest_upright_step_over_10_px_where_the_stills_differ"], "level", row["strongest_level_step_over_10_px_where_the_stills_differ"])
 json.dump(out, open(os.path.join(HERE, "inside3_measure.json"), "w"), indent=1)
