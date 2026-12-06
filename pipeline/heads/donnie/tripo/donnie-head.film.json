@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.film.glb",
- "bytes": 9883676,
- "sha256": "1c5b7af09e82f50cf2d40f7312614650077b76c165d8cef0812d73a5e553e6eb",
+ "bytes": 9884148,
+ "sha256": "da26d9667f9d7163d0bee290e094123285136450aa6f758efb6580b1d579d694",
  "fit": {
   "tool": "fit.py",
   "tier": "film",
@@ -1458,7 +1458,8 @@
   "lipsPointAfterSkinLay",
   "earLay",
   "turnOut",
-  "neckPaintFeather12"
+  "neckPaintFeather12",
+  "lookDownLids"
  ],
  "unfold": {
   "tool": "unfold.py",
@@ -4506,6 +4507,54 @@
    "most": 13,
    "over2": 1787
   },
+  "file": "donnie-head.film.glb"
+ },
+ "lookDownLids": {
+  "lowerLid": {
+   "Left": {
+    "pointsMoved": 161,
+    "mostAddedMm": 3.376
+   },
+   "Right": {
+    "pointsMoved": 172,
+    "mostAddedMm": 3.41
+   }
+  },
+  "outerShoulder": {
+   "Left": {
+    "pointsMoved": 159,
+    "mostAddedMm": 1.611
+   },
+   "Right": {
+    "pointsMoved": 137,
+    "mostAddedMm": 1.585
+   }
+  },
+  "in": "donnie-head.film.glb of 4331d1cb",
+  "inSha256": "1c5b7af09e82f50cf2d40f7312614650077b76c165d8cef0812d73a5e553e6eb",
+  "out": "donnie-head.film.glb",
+  "outSha256": "da26d9667f9d7163d0bee290e094123285136450aa6f758efb6580b1d579d694",
+  "restPointsApartMm": 0.0,
+  "normalsSame": true,
+  "trianglesSame": true,
+  "otherShapesMostApartMm": 0.0,
+  "shapes": {
+   "eyeLookDownLeft": {
+    "mostMoveMmBefore": 10.574,
+    "mostMoveMmAfter": 12.07,
+    "pointsMovedBefore": 1379,
+    "pointsMovedAfter": 1396
+   },
+   "eyeLookDownRight": {
+    "mostMoveMmBefore": 9.599,
+    "mostMoveMmAfter": 10.143,
+    "pointsMovedBefore": 1444,
+    "pointsMovedAfter": 1461
+   }
+  },
+  "tool": "pipeline/heads/donnie/tripo/look_down_lids.py",
+  "call": "--lower-deg 7 --outer-deg 4 --outer-az 26,34,46,56",
+  "what": "eyeLookDownLeft and eyeLookDownRight alone: the lower lid goes down with the look (7 degrees about the ball's own axis) and the upper lid's temple-side shoulder comes down with the disc (4 degrees, azimuths 26 to 56, full from 34 to 46); B1579 (5)",
   "file": "donnie-head.film.glb"
  }
 }
