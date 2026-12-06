@@ -199,5 +199,37 @@ describe("the reach: the shoulder goes to the hand (rulings B802, 3 and B866, 3)
       },
       120_000,
     );
+    it(
+      "the bound (ruling B1319, 3 and 4), the reach's flag off: at every tick of the two nights that went past it, no wrist is farther than 0.71 m from the shoulder the sleeve is drawn from, and that shoulder leans 0.08 m at the most",
+      () => {
+        REACH.on = false;
+        BOUND.on = true;
+        const lines: string[] = [];
+        const bad: string[] = [];
+        for (const seed of [1987, 5]) {
+          const night = startNight({ preset: "hand.whole", seed });
+          const farthest: Record<HandSide, number> = { left: 0, right: 0 };
+          const held: Record<HandSide, string> = { left: "", right: "" };
+          let lean = 0;
+          for (let tick = 1; tick <= TICKS; tick++) {
+            night.engine.step(1);
+            const w = night.engine.world;
+            for (const side of SIDES) {
+              const wrist = w.hands[side].wrist;
+              const S = shoulderFor(side, wrist);
+              const d = dist(wrist.p, S);
+              lean = Math.max(lean, dist(S, shoulderOf(side)));
+              if (d > farthest[side]) (farthest[side] = d), (held[side] = `tick ${tick}, holding ${w.hands[side].holds}`);
+              if (d > BOUND.reachM + 1e-6 && bad.length < 8) bad.push(`seed ${seed} ${side} tick ${tick}: the wrist ${d.toFixed(4)} m from its shoulder, holding ${w.hands[side].holds}`);
+            }
+          }
+          lines.push(`seed ${seed}: the farthest wrist from its drawn shoulder, left ${farthest.left.toFixed(4)} m (${held.left}), right ${farthest.right.toFixed(4)} m (${held.right}); the shoulder's lean ${lean.toFixed(4)} m at the most`);
+          expect(lean, `seed ${seed}: the shoulder's lean`).toBeLessThanOrEqual(BOUND.leanMostM + 1e-9);
+        }
+        console.log(`[lean] ${read}; the bound on\n${lines.join("\n")}`);
+        expect(bad).toEqual([]);
+      },
+      120_000,
+    );
   });
 });
