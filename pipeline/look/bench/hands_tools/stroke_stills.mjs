@@ -10,7 +10,7 @@
 // The ticks are found on a first page (rough tier, stepped tick by tick); the stills are drawn on a second page
 // given the same events at the same ticks, and the wrist there is checked against the first at each still.
 import { execFileSync } from "node:child_process";
-import { writeFileSync, mkdirSync, unlinkSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, unlinkSync } from "node:fs";
 import { resolve } from "node:path";
 import { args, openPage, pngOf, record } from "../../../../tools/lib/page.mjs";
 import { root } from "../../../../tools/lib/paths.mjs";
@@ -24,6 +24,9 @@ const preset = a.flag("preset", "hand.before-draw");
 // The night's seed is named: live play with none named draws one from the browser, and no two runs are then one night.
 const seed = Number(a.flag("seed", "1987"));
 const READ = 300;
+// The place is on the felt: the pointer is put where that point of the felt is seen (as the bench of
+// tests/hands.mouse-reach.test.ts puts it), not where a point at the held thing's height over it is seen.
+const feltY = JSON.parse(readFileSync(resolve(root, "config/showcase.json"), "utf8")).seat.tableHeightM;
 const dirty = execFileSync("git", ["status", "--porcelain"], { cwd: root, encoding: "utf8" }).trim();
 const made = { ...record({}), commit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim() + (dirty ? "+changes" : "") };
 mkdirSync(out, { recursive: true });
@@ -31,7 +34,7 @@ const query = { mode: "live", preset, handsBound: "1" };
 
 /** In the page: sit, take the thing, hold it over the far place, wait; then the button up and `stops` ticks after it, a still at each when `draw`. */
 const play = async (page, stops, draw) =>
-  page.evaluate(async ({ thing, to, stops, draw, READ }) => {
+  page.evaluate(async ({ thing, to, stops, draw, READ, feltY }) => {
     const v = window.vrPoker;
     await v.ready;
     v.sit();
@@ -49,12 +52,14 @@ const play = async (page, stops, draw) =>
     const t0 = settle(600);
     const at = v.state().things.list.find((t) => t.id === thing);
     if (!at) return { error: `no thing ${thing}` };
-    const xy = v.mouseAt(at.p);
+    // (a copy: the page's world moves the thing's place in the same array)
+    const lay = [...at.p];
+    const xy = v.mouseAt(lay);
     v.mouse({ type: "move", x: xy[0], y: xy[1] });
     const t1 = settle(600);
     v.mouse({ type: "down" });
     const t2 = settle(600);
-    const place = [to[0], at.p[1], to[1]];
+    const place = [to[0], feltY, to[1]];
     const far = v.mouseAt(place);
     v.mouse({ type: "move", x: far[0], y: far[1] });
     const t3 = settle(900);
@@ -79,8 +84,8 @@ const play = async (page, stops, draw) =>
       read.push(row(w, i, before));
       if (draw && stops.includes(i)) stills.push({ after: i, wrist: [...w.hands[side].wrist.p], png: v.still("eyes") });
     }
-    return { side, place, pointer: far, settledAfter: [t0, t1, t2, t3], read: draw ? [] : read, stills };
-  }, { thing, to, stops, draw, READ });
+    return { side, lay, place, pointer: far, settledAfter: [t0, t1, t2, t3], read: draw ? [] : read, stills };
+  }, { thing, to, stops, draw, READ, feltY });
 
 let code = 0;
 try {
@@ -100,7 +105,7 @@ try {
   const letGo = first.read.find((r) => r.holds === null);
   const offMm = Math.hypot(last.thing[0] - first.place[0], last.thing[2] - first.place[2]) * 1000;
   const reading = {
-    seed, thing, hand: first.side, place: first.place, pointer: first.pointer, settledAfter: first.settledAfter,
+    seed, thing, layAt: first.lay, hand: first.side, place: first.place, pointer: first.pointer, settledAfter: first.settledAfter,
     buttonUpAtTick: first.read[0].tick, fastest: { after: fastest.after, stepMm: fastest.stepMm, wrist: fastest.wrist },
     firstTickNotHolding: letGo ? letGo.after : null, atRest: { after: end.after, thing: end.thing, kind: end.kind },
     stillLyingStillAtTheEndOf: READ, fromThePlaceAcrossTheFeltMm: offMm,
