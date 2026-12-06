@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """collar_cut.py: where a head file's skin and the body's surface CUT each other, a pose, read from neck_probe.mjs --dumps (reads only).
 
-  python3 collar_cut.py DUMP_DIR OUT.json [--poses a,b] [--head-draws head] [--chunk 400]
+  python3 collar_cut.py DUMP_DIR OUT.json [--poses a,b] [--head-draws head] [--chunk 400] [--moved-mm 0.5]
+                        [--jaw-share 0.5 | --jaw-mm N] [--jaw-pose widestSpeech] [--near-mm 10] [--masks DIR]
 
 The dump holds, a pose, every chosen draw's points as the page stands them in the room (mm) and its triangles. For every pose, every
 triangle of the head's draws named by --head-draws (default: the draw 'head', which is the skin and the hair; the mouth's inside and the
@@ -16,13 +17,20 @@ at rest. A pose named LOOK+FACE has the base LOOK; any other pose with a face ha
 A head triangle is MOVED BY THE FACE when a corner stands more than --moved-mm (0.5) from its place in the base. Said: the cuts on those
 triangles in the pose, and the cuts on the same triangles in the base.
 FROM THE SEAT (the dump's own camera and size; neck_count.py's raster: pixel middles, the nearest drawn triangle, a one-sided draw's
-away-facing triangles left out). For a pose with a base, the pixels where
-  bodyNewlyBeforeHead   a head file's draw is met first in the base and a body draw is met first in the pose (the body does not move with
-                        the face, so the head's skin went behind the body's surface there), a body draw;
-  headNewlyBeforeBody   a body draw is met first in the base and a head file's draw in the pose (this holds the jaw's own drop in front of
-                        the shirt as well as skin that comes out through the body's surface; the count does not tell the two apart).
-No picture, no score. A cut length of 0 mm in a pose says the two surfaces do not pass through each other there; it does not say that
-nothing of one is hidden by the other from the seat (neck_count.py and neck_now.py read that).
+away-facing triangles left out). THE JAW is one set for the whole dump: the triangles of the head's draws (--head-draws) with a corner
+that stands, in the pose --jaw-pose ('widestSpeech'; it and 'rest' must be in the dump and share bones and look), farther from its
+place at 'rest' than --jaw-share (0.5) of the greatest such move of any corner of those draws (the mm are said in the report; the skin
+of the neck under the chin moves less and is left out, so that the neck standing in the collar is not counted). --jaw-mm N sets the mm
+instead. In every pose, a body draw:
+  jawBehindBody      the pixels where that body draw is met first and a triangle of the jaw lies behind it on the same line of sight
+                     (the body's surface stands in front of the jaw's skin), and of those the pixels where the jaw lies no more than
+                     --near-mm (10) behind the body's surface;
+  bodyBehindJaw      the pixels where a triangle of the jaw is met first and that body draw lies no more than --near-mm behind it (the
+                     jaw's skin stands just in front of, or out through, the body's surface).
+Each with the box of its pixels (x0, y0, x1, y1). With the mouth shut the jaw clears the body from the seat when both read 0.
+--masks DIR writes, a pose and a body draw, a picture for the builder's own eyes (not a proof): white jawBehindBody, light grey
+bodyBehindJaw, mid grey the head, dark grey the body.
+No score.
 """
 import sys, json, os
 import numpy as np
@@ -38,11 +46,16 @@ def seg_tri(p, q, a, b, c):
     return hit, p + d * t[:, None]
 
 def main():
-    a = sys.argv[1:]; only = None; hd = ['head']; chunk = 400; movedmm = 0.5
+    a = sys.argv[1:]; only = None; hd = ['head']; chunk = 400; movedmm = 0.5; maskdir = None; jawmm = None; jawshare = 0.5; jawpose = 'widestSpeech'; nearmm = 10.0
     if '--poses' in a: i = a.index('--poses'); only = a[i + 1].split(','); del a[i:i + 2]
     if '--head-draws' in a: i = a.index('--head-draws'); hd = a[i + 1].split(','); del a[i:i + 2]
     if '--chunk' in a: i = a.index('--chunk'); chunk = int(a[i + 1]); del a[i:i + 2]
     if '--moved-mm' in a: i = a.index('--moved-mm'); movedmm = float(a[i + 1]); del a[i:i + 2]
+    if '--masks' in a: i = a.index('--masks'); maskdir = a[i + 1]; del a[i:i + 2]; os.makedirs(maskdir, exist_ok=True)
+    if '--jaw-mm' in a: i = a.index('--jaw-mm'); jawmm = float(a[i + 1]); del a[i:i + 2]
+    if '--jaw-share' in a: i = a.index('--jaw-share'); jawshare = float(a[i + 1]); del a[i:i + 2]
+    if '--jaw-pose' in a: i = a.index('--jaw-pose'); jawpose = a[i + 1]; del a[i:i + 2]
+    if '--near-mm' in a: i = a.index('--near-mm'); nearmm = float(a[i + 1]); del a[i:i + 2]
     dump, out = a; meta = json.load(open(os.path.join(dump, 'dump.meta.json'))); off = 0; H = []; B = []
     for s in meta['sel']:
         q = np.array(s['trianglesRowAndCorners'], dtype=np.int64).reshape(-1, 4)
@@ -82,11 +95,14 @@ def main():
         lo, hi = sd.get('trianglesDrawnInThePicture', [0, sd['trianglesInTheDraw']]); q = q[(q[:, 0] >= lo) & (q[:, 0] < hi)]
         alltri.append(q[:, 1:] + o2); allhead.append(np.full(len(q), bool(sd['head']))); alldraw.append(np.full(len(q), di)); allside.append(np.full(len(q), sd['side'])); o2 += len(sd['pointRows'])
     alltri = np.concatenate(alltri); allhead = np.concatenate(allhead); alldraw = np.concatenate(alldraw); allside = np.concatenate(allside)
-    def first(P):
+    ids = np.arange(len(alltri))
+    def view(P):
         px, z = project(P); A = px[alltri]
         area = (A[:, 1, 0] - A[:, 0, 0]) * (A[:, 2, 1] - A[:, 0, 1]) - (A[:, 1, 1] - A[:, 0, 1]) * (A[:, 2, 0] - A[:, 0, 0]); front = area < 0
-        drawn = (allside == 2) | ((allside == 0) & front) | ((allside == 1) & ~front)
-        zb = np.full((Hh_, W), np.inf); ib = np.full((Hh_, W), -1); raster(px, z, alltri[drawn], np.arange(len(alltri))[drawn], (0, 0, W, Hh_), zb, ib); return ib
+        return px, z, (allside == 2) | ((allside == 0) & front) | ((allside == 1) & ~front)
+    mvd = np.sqrt(((load(jawpose) - load('rest')) ** 2).sum(1)); isHd = np.isin(alldraw, [di for di, sd in enumerate(meta['sel']) if sd['head'] and sd['name'] in hd])
+    most = float(mvd[alltri[isHd]].max()); jawmm = jawshare * most if jawmm is None else jawmm
+    jaw = isHd & (mvd[alltri] > jawmm).any(1); R['jaw'] = dict(pose=jawpose, greatestMoveMm=round(most, 2), movedOverMm=round(jawmm, 2), triangles=int(jaw.sum()), nearMm=nearmm)
     for pose in poses:
         P = load(pose); rows = {}; base = pose.split('+')[0] if '+' in pose else ('rest' if pose != 'rest' else None)
         if base is not None and not os.path.exists(os.path.join(dump, base + '.f32')): base = None
@@ -100,14 +116,20 @@ def main():
                     r['onTheMovedTriangles'] = cuts(P, h, b, mv) if mv.any() else None
                     r['onTheSameTrianglesInTheBase'] = cuts(Pb, h, b, mv) if mv.any() else None
                 rows[b['name']] = r
-        if Pb is not None:
-            ia = first(Pb); ib = first(P); ha = (ia >= 0) & allhead[np.maximum(ia, 0)]; hb = (ib >= 0) & allhead[np.maximum(ib, 0)]
-            ba = (ia >= 0) & ~ha; bb = (ib >= 0) & ~hb; seat = {}
-            for di, sd in enumerate(meta['sel']):
-                if sd['head']: continue
-                seat[sd['name']] = dict(bodyNewlyBeforeHead=int((ha & bb & (alldraw[np.maximum(ib, 0)] == di)).sum()), headNewlyBeforeBody=int((ba & hb & (alldraw[np.maximum(ia, 0)] == di)).sum()))
-            rows['fromTheSeatPx'] = seat; print(pose, 'from the seat px', seat)
-        R['poses'][pose] = rows
+        px, z, drawn = view(P); S = (Hh_, W); zb = np.full(S, np.inf); ib = np.full(S, -1); raster(px, z, alltri[drawn], ids[drawn], (0, 0, W, Hh_), zb, ib)
+        zj = np.full(S, np.inf); ij = np.full(S, -1); raster(px, z, alltri[drawn & jaw], ids[drawn & jaw], (0, 0, W, Hh_), zj, ij)
+        firstHead = (ib >= 0) & allhead[np.maximum(ib, 0)]; firstJaw = (ib >= 0) & jaw[np.maximum(ib, 0)]; seat = {}
+        box = lambda m: [int(np.nonzero(m.any(0))[0].min()), int(np.nonzero(m.any(1))[0].min()), int(np.nonzero(m.any(0))[0].max()) + 1, int(np.nonzero(m.any(1))[0].max()) + 1] if m.any() else None
+        for di, sd in enumerate(meta['sel']):
+            if sd['head']: continue
+            me = alldraw == di; zd = np.full(S, np.inf); idd = np.full(S, -1); raster(px, z, alltri[drawn & me], ids[drawn & me], (0, 0, W, Hh_), zd, idd)
+            m1 = (ib >= 0) & me[np.maximum(ib, 0)] & np.isfinite(zj); m1n = m1 & (zj - zb <= nearmm); m2 = firstJaw & np.isfinite(zd) & (zd - zb <= nearmm)
+            seat[sd['name']] = dict(jawBehindBody=int(m1.sum()), jawBehindBodyWithinNear=int(m1n.sum()), jawBehindBodyBoxPx=box(m1), bodyBehindJaw=int(m2.sum()), bodyBehindJawBoxPx=box(m2))
+            if maskdir:
+                from PIL import Image
+                im = np.zeros((Hh_, W, 3), np.uint8); im[firstHead] = (70, 70, 70); im[(ib >= 0) & ~firstHead] = (35, 35, 35); im[m1] = (255, 255, 255); im[m2] = (150, 150, 150)
+                Image.fromarray(im).save(os.path.join(maskdir, '%s.%s.png' % (pose, sd['name'])))
+        rows['fromTheSeatPx'] = seat; R['poses'][pose] = rows; print(pose, 'from the seat px', {k: (v['jawBehindBody'], v['jawBehindBodyWithinNear'], v['bodyBehindJaw']) for k, v in seat.items()})
         for k, v in rows.items():
             if k == 'fromTheSeatPx': continue
             m = v.get('onTheMovedTriangles'); mb = v.get('onTheSameTrianglesInTheBase')
