@@ -31,6 +31,9 @@ const seen: { id: string; args: number }[] = [];
 const filesOf = (dir: string): string[] => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? filesOf(join(dir, f)) : f.endsWith(".ts") ? [join(dir, f)] : []));
 
 const NIGHT_TICKS = 7100;
+/** The row of one call a tick: the made-up player's four seeds and how far each is played, ticks. */
+const ONE_SEEDS = [1987, 2, 5, 9];
+const ONE_TICKS = 9300;
 
 describe("the hands' calls of the table's free place (the lead's B1768, 3)", () => {
   it(
@@ -100,6 +103,84 @@ describe("the hands' calls of the table's free place (the lead's B1768, 3)", () 
       expect(calls.length, "calls of the table's freePlaceNear in the port's file").toBeGreaterThan(0);
       expect(calls.filter((n) => n !== 3), "calls of the table's freePlaceNear in the port's file that pass a margin").toEqual([]);
       expect(others, "other files of src/hands that call the table's freePlaceNear").toEqual([]);
+    },
+  );
+  // NO TICK MAKES MORE THAN ONE CALL (the lead's B1849, 3, Dec 6, 2026: "2.0 ms binds EACH CALL ... The hands'
+  // builder brings the hand to ONE such call a tick (tick 3796 makes two), row first in his own tests: no tick of
+  // the four seeds makes more than one."). MEASURED before the mend, a scratch merge with the table's 0e33b7f5: the
+  // keys in the mouse's left hand sent to (0.44, 0) made two calls on tick 3796, the laying's and the stroke's.
+  // How it is read: the port's freePlace is stood in for by itself with a count that keeps each call's world and
+  // tick. The mouse's hand lays and sends as in the row above and sends the keys and a stack to (0.44, 0) too; the
+  // made-up player plays hand.whole on seeds 1987, 2, 5 and 9. Each run has its own world, and no tick of a run
+  // has more than one call.
+  it(
+    "no tick makes more than one call of the table's free place: the mouse's hand laying and sending, and the made-up player on seeds 1987, 2, 5 and 9",
+    { timeout: 600_000 },
+    async () => {
+      const read = await readTheList();
+      console.log(`list read: ${read.said}`);
+      const own = tablePort.freePlace;
+      const port = tablePort as { freePlace?: TablePort["freePlace"] };
+      const calls: { run: string; tick: number; id: string }[] = [];
+      let run = "";
+      if (own)
+        port.freePlace = (...a: Parameters<NonNullable<TablePort["freePlace"]>>) => {
+          calls.push({ run, tick: a[0].tick, id: a[1] });
+          return own(...a);
+        };
+      const was = HOVER.onArm;
+      const wasBound = BOUND.on;
+      HOVER.onArm = true;
+      BOUND.on = true;
+      try {
+        const feltY = config.seat.tableHeightM;
+        const rows: [string, number, number][] = [
+          ["stack", 0.2, 0.3],
+          ["keys", 0.2, 0.3],
+          ["keys", 0, -0.15],
+          ["keys", 0.44, 0],
+          ["stack", 0.44, 0],
+        ];
+        for (const [what, px, pz] of rows) {
+          run = `the mouse, ${what} to (${px}, ${pz})`;
+          const b = bench("left");
+          const id = what === "keys" ? tablePort.all(b.world).find((s) => s.kind === "keys")!.id : ownThings(b)[0]!;
+          expect(b.take(id), `${what}: taken`).toBe("left");
+          b.mark();
+          b.to([px, feltY, pz], 0.0001);
+          b.step(90);
+          b.mouse.push(b.world.tick, { type: "up" });
+          b.step(200);
+        }
+        for (const seed of ONE_SEEDS) {
+          run = `the made-up player, seed ${seed}`;
+          const night = startNight({ preset: "hand.whole", seed });
+          night.engine.step(ONE_TICKS);
+        }
+      } finally {
+        HOVER.onArm = was;
+        BOUND.on = wasBound;
+        if (own) port.freePlace = own;
+      }
+      const by = new Map<string, { run: string; tick: number; ids: string[] }>();
+      for (const k of calls) {
+        const key = `${k.run}|${k.tick}`;
+        const row = by.get(key);
+        if (row) row.ids.push(k.id);
+        else by.set(key, { run: k.run, tick: k.tick, ids: [k.id] });
+      }
+      const runs = new Map<string, number>();
+      for (const k of calls) runs.set(k.run, (runs.get(k.run) ?? 0) + 1);
+      const many = [...by.values()].filter((r) => r.ids.length > 1);
+      console.log(
+        `[freeplace-calls] one call a tick: the port ${own ? "offers" : "does not offer"} the free place; calls by run: ${[...runs].map(([k, n]) => `${k}: ${n}`).join("; ") || "none"}; ticks with a call ${by.size}, with more than one ${many.length}${many.length > 0 ? `: ${many.map((r) => `${r.run} tick ${r.tick} (${r.ids.length}: ${r.ids.join(", ")})`).join("; ")}` : ""}`,
+      );
+      if (own) expect(calls.length, "calls counted").toBeGreaterThan(0);
+      else expect(calls.length, "calls counted on a table without the call").toBe(0);
+      expect(
+        many.map((r) => `${r.run} tick ${r.tick}: ${r.ids.length} calls`),
+        "ticks on which the hands call the table's free place more than once",
+      ).toEqual([]);
     },
   );
 });
