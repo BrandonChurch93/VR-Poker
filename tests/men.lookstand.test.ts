@@ -132,8 +132,33 @@ const nightOf = (seed: number): Read => {
  * (the lead's B1128 (2)), wrong 0 and big equal to the old rule's on all three.
  * Dec 5, 4:15 PM MT: 15 / 31 / 38 counted on af61f94a, the same tree WITHOUT Sal's f4ddd9d4 as well (B963 (3), the
  * lead's B1156): the counts of ad6669fb, wrong 0 and big equal to the old rule's on all three.
+ * COUNTED BY HAND BY THE JOINER (the lead's B835 (5), B1243 (3), B1250 (1)) on the joined tree of the heads' merge 5,
+ * 54efb254 (the batch 2c8815af + agent/tripo-heads-in-game 2972d7f6), MEASURED Dec 5, 2026, 8:27 PM MT: 17 / 30 / 34
+ * on seeds 2 / 3 / 1987 where 15 / 31 / 38 stood (seed 2 up 2, seed 3 down 1, seed 1987 down 4); wrong=0 and
+ * big===bigOld on all three; last ticks 67,059 / 96,524 / 113,921. The same three numbers on the scratch joins of
+ * merge 4 (fcdcc76a, fe24c03b). The cause of each is written beside its pin below: STATED by Sal's scene's builder
+ * (7:23 PM MT, read by him on the heads' merge 3 against fd6285a4), taken by the lead in B1250 (1); the counts he
+ * names are the counts the joiner reads. The two changes of Sal's scene that move the men's night:
+ *   (a) Sal's sips are longer in src/scenes/sal/built/seconds.json: sip.1 60 -> 63 steps, sip.2 72 -> 75, sip.3
+ *       42 -> 58 (Sal's eac64a73 and aec69cdb);
+ *   (b) src/scenes/sal/puppet/respond.ts, B931 (2): Sal gathers the cards on hand_ended (Sal's f4ddd9d4).
  */
-const PINNED: Record<number, number> = { 2: 15, 3: 31, 1987: 38 };
+const PINNED: Record<number, number> = {
+  // Counted again by the joiner on the batch's last tree 67fb51c7 (B1334 (2)) with the men's builder's command of
+  // 11:15 PM MT Dec 5 (the test's own MEASURED lines; each count equals the old rule's count, headPointNow 0).
+  // Cause: the count is of the men's night; his 4682421d made Vince's two sips 51 and 54 puppet steps where 33 and
+  // 42 stood, and the heads' tree holds Sal's b5a45067, aec69cdb and f4ddd9d4 while its pin was counted without them.
+  // 17 -> 15.
+  2: 15,
+  // 30 -> 29.
+  3: 29,
+  // 34 -> 35. Counted again by the joiner on the next batch's last tree 6d0ad7bc (B1334 (2)), same command:
+  // 2 and 3 stand at 15 and 29, 1987 reads 33 (each count equals the old rule's count, headPointNow 0). Which
+  // commit of that batch moved it was not read; the batch holds neither the men's cb95bda2 nor the heads'
+  // merges 12 to 18, so the mover is among Sal's 4d6b1628 and 1f60350f, the hands' 011395db and the holds' 28117d83.
+  // 35 -> 33.
+  1987: 33,
+};
 
 describe("the men: a new look and the stand-in's own from-point (lookFromStand)", () => {
   for (const seed of [2, 3, 1987]) {

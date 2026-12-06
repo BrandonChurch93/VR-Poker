@@ -1,0 +1,48 @@
+{
+ "made": "Dec 5, 2026, 6:53 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "3de70eb48bdaef2b56aa5c912d2504bcb49ec5ab",
+ "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+ "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "what": "watch_raised_x3_film.png",
+ "tier": "film",
+ "preset": "hand.before-draw",
+ "raised": {
+  "took": true,
+  "ticks": 48,
+  "tick": 4575,
+  "watchUp": true,
+  "helpOpen": false,
+  "wrist": {
+   "p": [
+    0.0699982,
+    1.059998,
+    0.6679988
+   ],
+   "q": [
+    0.3518068,
+    -0.721567,
+    -0.261323,
+    0.5359881
+   ]
+  },
+  "head": null
+ },
+ "see": "watch_raised_film.json",
+ "pngSha256": "87fbf52e1290027a9895ad53579d72208dccad072015611fd75d38ac91f710d2",
+ "scratchMerge": {
+  "never pushed": true,
+  "the heads' branch (origin agent/tripo-heads-in-game)": "5c11768fef888662819c470563567bbc99d0478d",
+  "the hands' commit": "1c9474c6fc623f3625718cd90ad4e1c8c24c5a5e"
+ },
+ "jpeg": "this file is the tool's PNG saved as JPEG at quality 90; no number is read from its pixels (the counts in the json are read from the scene)"
+}

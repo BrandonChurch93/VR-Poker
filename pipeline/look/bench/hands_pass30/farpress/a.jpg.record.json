@@ -1,0 +1,73 @@
+{
+ "made": "Dec 5, 2026, 8:03 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "148ed509127696146a5ea08877db1bb9eef46eb0",
+ "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+ "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "what": "live play: the pointer on a thing on the far felt, the button not pressed, the wrists standing still; one still from the eyes",
+ "tier": "film",
+ "preset": "hand.before-draw",
+ "format": "1360x765",
+ "query": {
+  "mode": "live",
+  "preset": "hand.before-draw"
+ },
+ "thing": "glass.Sal",
+ "shoulderM": [
+  0.2,
+  1.04,
+  0.9
+ ],
+ "aimed": {
+  "tick": 4819,
+  "settledAfter": [
+   61,
+   61
+  ],
+  "pointer": [
+   0.13194228578408898,
+   -0.19977172816833902
+  ],
+  "thingAt": [
+   0.219,
+   0.7825,
+   -0.38
+  ],
+  "rightWrist": [
+   0.2272111,
+   0.8495766,
+   0.3740749
+  ],
+  "leftWrist": [
+   -0.14,
+   0.825,
+   0.52
+  ],
+  "rightFromShoulderM": 0.5599988625352555,
+  "rightHolds": null
+ },
+ "drawn_from": {
+  "scratchMerge": "148ed509127696146a5ea08877db1bb9eef46eb0 (never pushed, nothing changed in its tree)",
+  "lights": "origin agent/light-join at 8c7ba5a32d334530d33b7111d102e8589c8ea897",
+  "heads": "origin agent/tripo-heads-in-game at 2a4d43b1e98d311618a218b6aa3582821b6976ff (inside the light's commit)",
+  "hands": "a3f5dd80dc828bf649401f753b2016d2b3e0e055",
+  "tool": "pipeline/look/bench/hands_tools/reach_far.mjs --tier film --thing glass.Sal",
+  "flag": "the idle hover is on, as the page has it by default (no query flag given)"
+ },
+ "file": {
+  "name": "a.jpg",
+  "jpegQuality": 90,
+  "sha256": "eb8c0b2d733b020a7f600060edb563272f07ce2c7cfdcfaf7e020d34b433c931",
+  "madeFrom": "a.png, sha256 ee7e4706b8d45be9e97c50f1e1167ebb438569aedaf997a8c945e0729dd30c65, not kept (B985)",
+  "numbersReadFromThisFile": "sleeve_read.json (reach_pair.py reads the JPEG)"
+ }
+}

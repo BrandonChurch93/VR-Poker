@@ -2,19 +2,19 @@
  "id": "C2.12",
  "man": "Donnie",
  "route": "letters",
- "silent": true,
- "seconds": 2.933,
- "frames": 177,
+ "silent": false,
+ "seconds": 3.22,
+ "frames": 194,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.C2.12.timing.passed",
+  "file": "public/audio/opus/voice/C2.12.json",
+  "sha": "43250e4e40492ba3"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 4,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -23,63 +23,63 @@
    "sounds": "TH AE1 NG K S",
    "from": "dictionary",
    "start": 0.08,
-   "end": 0.435
+   "end": 0.4
   },
   {
    "word": "pal",
    "sounds": "P AE1 L",
    "from": "dictionary",
-   "start": 0.553,
-   "end": 0.731
+   "start": 0.56,
+   "end": 0.88
   },
   {
    "word": "See",
    "sounds": "S IY1",
    "from": "dictionary",
-   "start": 0.849,
-   "end": 1.027
+   "start": 1.28,
+   "end": 1.44
   },
   {
    "word": "this",
    "sounds": "DH IH1 S",
    "from": "dictionary",
-   "start": 1.145,
-   "end": 1.382
+   "start": 1.76,
+   "end": 2
   },
   {
    "word": "is",
    "sounds": "IH1 Z",
    "from": "dictionary",
-   "start": 1.441,
-   "end": 1.559
+   "start": 2.08,
+   "end": 2.18
   },
   {
    "word": "why",
    "sounds": "W AY1",
    "from": "dictionary",
-   "start": 1.618,
-   "end": 1.796
+   "start": 2.24,
+   "end": 2.34
   },
   {
    "word": "I",
    "sounds": "AY1",
    "from": "dictionary",
-   "start": 1.855,
-   "end": 1.914
+   "start": 2.48,
+   "end": 2.56
   },
   {
    "word": "brought",
    "sounds": "B R AO1 T",
    "from": "dictionary",
-   "start": 1.973,
-   "end": 2.387
+   "start": 2.64,
+   "end": 2.84
   },
   {
    "word": "him",
    "sounds": "HH IH1 M",
    "from": "dictionary",
-   "start": 2.447,
-   "end": 2.624
+   "start": 2.88,
+   "end": 3.04
   }
  ],
  "sounds": [
@@ -88,200 +88,200 @@
    "sound": "TH",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.151
+   "start": 0.018,
+   "end": 0.144
   },
   {
    "word": 0,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.151,
-   "end": 0.258
+   "start": 0.144,
+   "end": 0.24
   },
   {
    "word": 0,
    "sound": "NG",
    "closed": false,
    "teeth": false,
-   "start": 0.258,
-   "end": 0.314
+   "start": 0.24,
+   "end": 0.291
   },
   {
    "word": 0,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.314,
-   "end": 0.364
+   "start": 0.291,
+   "end": 0.336
   },
   {
    "word": 0,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.364,
-   "end": 0.435
+   "start": 0.336,
+   "end": 0.4
   },
   {
    "word": 1,
    "sound": "P",
    "closed": true,
    "teeth": false,
-   "start": 0.553,
-   "end": 0.596
+   "start": 0.498,
+   "end": 0.637
   },
   {
    "word": 1,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.596,
-   "end": 0.688
+   "start": 0.637,
+   "end": 0.803
   },
   {
    "word": 1,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.688,
-   "end": 0.731
+   "start": 0.803,
+   "end": 0.88
   },
   {
    "word": 2,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.849,
-   "end": 0.92
+   "start": 1.218,
+   "end": 1.344
   },
   {
    "word": 2,
    "sound": "IY1",
    "closed": false,
    "teeth": false,
-   "start": 0.92,
-   "end": 1.027
+   "start": 1.344,
+   "end": 1.44
   },
   {
    "word": 3,
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 1.145,
-   "end": 1.213
+   "start": 1.698,
+   "end": 1.829
   },
   {
    "word": 3,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 1.213,
-   "end": 1.314
+   "start": 1.829,
+   "end": 1.931
   },
   {
    "word": 3,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 1.314,
-   "end": 1.382
+   "start": 1.931,
+   "end": 2
   },
   {
    "word": 4,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 1.441,
-   "end": 1.512
+   "start": 2.08,
+   "end": 2.14
   },
   {
    "word": 4,
    "sound": "Z",
    "closed": false,
    "teeth": false,
-   "start": 1.512,
-   "end": 1.559
+   "start": 2.14,
+   "end": 2.18
   },
   {
    "word": 5,
    "sound": "W",
    "closed": false,
    "teeth": false,
-   "start": 1.618,
-   "end": 1.661
+   "start": 2.24,
+   "end": 2.264
   },
   {
    "word": 5,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 1.661,
-   "end": 1.796
+   "start": 2.264,
+   "end": 2.34
   },
   {
    "word": 6,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 1.855,
-   "end": 1.914
+   "start": 2.48,
+   "end": 2.56
   },
   {
    "word": 7,
    "sound": "B",
    "closed": true,
    "teeth": false,
-   "start": 1.973,
-   "end": 2.054
+   "start": 2.64,
+   "end": 2.679
   },
   {
    "word": 7,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 2.054,
-   "end": 2.134
+   "start": 2.679,
+   "end": 2.718
   },
   {
    "word": 7,
    "sound": "AO1",
    "closed": false,
    "teeth": false,
-   "start": 2.134,
-   "end": 2.307
+   "start": 2.718,
+   "end": 2.801
   },
   {
    "word": 7,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 2.307,
-   "end": 2.387
+   "start": 2.801,
+   "end": 2.84
   },
   {
    "word": 8,
    "sound": "HH",
    "closed": false,
    "teeth": false,
-   "start": 2.447,
-   "end": 2.473
+   "start": 2.88,
+   "end": 2.904
   },
   {
    "word": 8,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 2.473,
-   "end": 2.572
+   "start": 2.904,
+   "end": 2.993
   },
   {
    "word": 8,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 2.572,
-   "end": 2.624
+   "start": 2.993,
+   "end": 3.04
   }
  ],
  "closures": 3,
@@ -302,12 +302,13 @@
    0.6
   ],
   [
-   97,
+   134,
    "sly",
    0.6
   ]
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/C2.12.wav"
 }

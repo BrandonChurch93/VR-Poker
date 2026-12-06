@@ -1,0 +1,440 @@
+{
+ "id": "H1.15",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "H1.15",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "H1.15.take1.remake",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[low, slow, dead serious] New rule. Nobody touches the hair.",
+ "scene": {
+  "file": "audio/voice/source/H1.15.take1.remake.wav",
+  "start": 0.1,
+  "end": 3.44
+ },
+ "seconds": 3.34,
+ "words": {
+  "start": 0.14,
+  "end": 3.42
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.141,
+   "end": 0.141
+  },
+  {
+   "c": "N",
+   "start": 0.141,
+   "end": 0.262
+  },
+  {
+   "c": "e",
+   "start": 0.262,
+   "end": 0.282
+  },
+  {
+   "c": "w",
+   "start": 0.282,
+   "end": 0.302
+  },
+  {
+   "c": " ",
+   "start": 0.302,
+   "end": 0.423
+  },
+  {
+   "c": "r",
+   "start": 0.423,
+   "end": 0.563
+  },
+  {
+   "c": "u",
+   "start": 0.563,
+   "end": 0.644
+  },
+  {
+   "c": "l",
+   "start": 0.644,
+   "end": 0.684
+  },
+  {
+   "c": "e",
+   "start": 0.684,
+   "end": 0.724
+  },
+  {
+   "c": ".",
+   "start": 0.724,
+   "end": 0.724
+  },
+  {
+   "c": " ",
+   "start": 0.724,
+   "end": 1.529
+  },
+  {
+   "c": "N",
+   "start": 1.529,
+   "end": 1.63
+  },
+  {
+   "c": "o",
+   "start": 1.63,
+   "end": 1.75
+  },
+  {
+   "c": "b",
+   "start": 1.75,
+   "end": 1.871
+  },
+  {
+   "c": "o",
+   "start": 1.871,
+   "end": 1.911
+  },
+  {
+   "c": "d",
+   "start": 1.911,
+   "end": 1.972
+  },
+  {
+   "c": "y",
+   "start": 1.972,
+   "end": 2.012
+  },
+  {
+   "c": " ",
+   "start": 2.012,
+   "end": 2.314
+  },
+  {
+   "c": "t",
+   "start": 2.314,
+   "end": 2.394
+  },
+  {
+   "c": "o",
+   "start": 2.394,
+   "end": 2.414
+  },
+  {
+   "c": "u",
+   "start": 2.414,
+   "end": 2.455
+  },
+  {
+   "c": "c",
+   "start": 2.455,
+   "end": 2.475
+  },
+  {
+   "c": "h",
+   "start": 2.475,
+   "end": 2.575
+  },
+  {
+   "c": "e",
+   "start": 2.575,
+   "end": 2.616
+  },
+  {
+   "c": "s",
+   "start": 2.616,
+   "end": 2.636
+  },
+  {
+   "c": " ",
+   "start": 2.636,
+   "end": 2.736
+  },
+  {
+   "c": "t",
+   "start": 2.736,
+   "end": 2.757
+  },
+  {
+   "c": "h",
+   "start": 2.757,
+   "end": 2.817
+  },
+  {
+   "c": "e",
+   "start": 2.817,
+   "end": 2.837
+  },
+  {
+   "c": " ",
+   "start": 2.837,
+   "end": 2.877
+  },
+  {
+   "c": "h",
+   "start": 2.877,
+   "end": 2.978
+  },
+  {
+   "c": "a",
+   "start": 2.978,
+   "end": 3.018
+  },
+  {
+   "c": "i",
+   "start": 3.018,
+   "end": 3.078
+  },
+  {
+   "c": "r",
+   "start": 3.078,
+   "end": 3.119
+  },
+  {
+   "c": ".",
+   "start": 3.119,
+   "end": 3.119
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "New",
+   "start": 0.141,
+   "end": 0.302
+  },
+  {
+   "w": "rule.",
+   "start": 0.423,
+   "end": 0.724
+  },
+  {
+   "w": "Nobody",
+   "start": 1.529,
+   "end": 2.012
+  },
+  {
+   "w": "touches",
+   "start": 2.314,
+   "end": 2.636
+  },
+  {
+   "w": "the",
+   "start": 2.736,
+   "end": 2.837
+  },
+  {
+   "w": "hair.",
+   "start": 2.877,
+   "end": 3.119
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "d4300b2444c80140",
+  "sound": {
+   "from": 0.03,
+   "to": 3.24
+  },
+  "firstWordAfterSound": 0.111,
+  "movedBy": {
+   "start": {
+    "w": "rule.",
+    "by": 0.043,
+    "timing": 0.38,
+    "tool": 0.423
+   },
+   "end": {
+    "w": "rule.",
+    "by": 0.136,
+    "timing": 0.86,
+    "tool": 0.724
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.124,
+   "end": 0.14
+  },
+  {
+   "c": "N",
+   "start": 0.14,
+   "end": 0.193
+  },
+  {
+   "c": "e",
+   "start": 0.193,
+   "end": 0.247
+  },
+  {
+   "c": "w",
+   "start": 0.247,
+   "end": 0.3
+  },
+  {
+   "c": " ",
+   "start": 0.3,
+   "end": 0.38
+  },
+  {
+   "c": "r",
+   "start": 0.38,
+   "end": 0.5
+  },
+  {
+   "c": "u",
+   "start": 0.5,
+   "end": 0.62
+  },
+  {
+   "c": "l",
+   "start": 0.62,
+   "end": 0.74
+  },
+  {
+   "c": "e",
+   "start": 0.74,
+   "end": 0.86
+  },
+  {
+   "c": ".",
+   "start": 0.86,
+   "end": 1.18
+  },
+  {
+   "c": " ",
+   "start": 1.18,
+   "end": 1.5
+  },
+  {
+   "c": "N",
+   "start": 1.5,
+   "end": 1.593
+  },
+  {
+   "c": "o",
+   "start": 1.593,
+   "end": 1.687
+  },
+  {
+   "c": "b",
+   "start": 1.687,
+   "end": 1.78
+  },
+  {
+   "c": "o",
+   "start": 1.78,
+   "end": 1.873
+  },
+  {
+   "c": "d",
+   "start": 1.873,
+   "end": 1.967
+  },
+  {
+   "c": "y",
+   "start": 1.967,
+   "end": 2.06
+  },
+  {
+   "c": " ",
+   "start": 2.06,
+   "end": 2.3
+  },
+  {
+   "c": "t",
+   "start": 2.3,
+   "end": 2.346
+  },
+  {
+   "c": "o",
+   "start": 2.346,
+   "end": 2.391
+  },
+  {
+   "c": "u",
+   "start": 2.391,
+   "end": 2.437
+  },
+  {
+   "c": "c",
+   "start": 2.437,
+   "end": 2.483
+  },
+  {
+   "c": "h",
+   "start": 2.483,
+   "end": 2.529
+  },
+  {
+   "c": "e",
+   "start": 2.529,
+   "end": 2.574
+  },
+  {
+   "c": "s",
+   "start": 2.574,
+   "end": 2.62
+  },
+  {
+   "c": " ",
+   "start": 2.62,
+   "end": 2.7
+  },
+  {
+   "c": "t",
+   "start": 2.7,
+   "end": 2.727
+  },
+  {
+   "c": "h",
+   "start": 2.727,
+   "end": 2.753
+  },
+  {
+   "c": "e",
+   "start": 2.753,
+   "end": 2.78
+  },
+  {
+   "c": " ",
+   "start": 2.78,
+   "end": 2.86
+  },
+  {
+   "c": "h",
+   "start": 2.86,
+   "end": 2.94
+  },
+  {
+   "c": "a",
+   "start": 2.94,
+   "end": 3.02
+  },
+  {
+   "c": "i",
+   "start": 3.02,
+   "end": 3.1
+  },
+  {
+   "c": "r",
+   "start": 3.1,
+   "end": 3.18
+  },
+  {
+   "c": ".",
+   "start": 3.18,
+   "end": 3.42
+  }
+ ]
+}

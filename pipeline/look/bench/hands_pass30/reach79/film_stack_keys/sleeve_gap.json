@@ -1,0 +1,84 @@
+{
+ "keys_far.jpg": [
+  {
+   "pixels": 627,
+   "box": [
+    356,
+    575,
+    418,
+    606
+   ],
+   "gapPx": 145.4,
+   "from": [
+    356,
+    586
+   ],
+   "to": [
+    271,
+    704
+   ],
+   "betweenRgb": [
+    49.3,
+    52.8,
+    62.7
+   ],
+   "betweenBlueOrGrey": "37 of 37",
+   "widerBandPieceReachesAnEdge": true,
+   "widerBandPiecePixels": 20951
+  },
+  {
+   "pixels": 9108,
+   "box": [
+    246,
+    594,
+    410,
+    711
+   ],
+   "gapPx": 16.0,
+   "from": [
+    257,
+    688
+   ],
+   "to": [
+    257,
+    704
+   ],
+   "betweenRgb": [
+    21.9,
+    28.9,
+    38.9
+   ],
+   "betweenBlueOrGrey": "15 of 15",
+   "widerBandPieceReachesAnEdge": true,
+   "widerBandPiecePixels": 20951
+  }
+ ],
+ "stack_far.jpg": [
+  {
+   "pixels": 1600,
+   "box": [
+    302,
+    662,
+    392,
+    711
+   ],
+   "gapPx": 14.9,
+   "from": [
+    380,
+    710
+   ],
+   "to": [
+    369,
+    720
+   ],
+   "betweenRgb": [
+    60.4,
+    60.5,
+    70.6
+   ],
+   "betweenBlueOrGrey": "10 of 10",
+   "widerBandPieceReachesAnEdge": true,
+   "widerBandPiecePixels": 10369
+  }
+ ]
+}

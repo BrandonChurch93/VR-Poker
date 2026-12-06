@@ -1,0 +1,45 @@
+{
+ "made": "Dec 5, 2026, 6:45 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "a235a6a01c579a58c23aa7f9aff832df21c8c74f",
+ "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+ "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "what": "the watch brought up by the W key in live play, one still from the eyes",
+ "tier": "film",
+ "preset": "hand.before-draw",
+ "format": "1360x765",
+ "raised": {
+  "took": true,
+  "ticks": 48,
+  "tick": 4681,
+  "watchUp": true,
+  "helpOpen": false,
+  "leftWrist": [
+   0.0699982,
+   1.059998,
+   0.6679988
+  ],
+  "rightWrist": [
+   0.0419809,
+   0.8495766,
+   -0.4245329
+  ]
+ },
+ "pngSha256": "174656d7148e53c5bc38ab350d3f3263af67b641647295690cd857e86efbf2a5",
+ "commitFull": "a235a6a01c579a58c23aa7f9aff832df21c8c74f",
+ "jpeg": "this file is the PNG still saved as JPEG at quality 90; the numbers in small_parts.json are read from the PNG",
+ "scratchMerge": {
+  "never pushed": true,
+  "the heads' branch (origin agent/tripo-heads-in-game)": "18d4b7ae694f085eb3b3f55d28942061e540384d",
+  "the hands' commit": "ea21f42fc88538218b3c958c6c5fb088999b14fc"
+ }
+}

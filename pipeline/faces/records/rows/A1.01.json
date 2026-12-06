@@ -2,19 +2,19 @@
  "id": "A1.01",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.98,
+ "frames": 60,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.A1.01.timing.passed",
+  "file": "public/audio/opus/voice/A1.01.json",
+  "sha": "4befce3026f81f35"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,15 +22,15 @@
    "word": "Ante",
    "sounds": "AE1 N T IY0",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.347
+   "start": 0.143,
+   "end": 0.367
   },
   {
    "word": "up",
    "sounds": "AH1 P",
    "from": "dictionary",
-   "start": 0.413,
-   "end": 0.547
+   "start": 0.51,
+   "end": 0.61
   }
  ],
  "sounds": [
@@ -39,48 +39,48 @@
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.179
+   "start": 0.081,
+   "end": 0.226
   },
   {
    "word": 0,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.179,
-   "end": 0.231
+   "start": 0.226,
+   "end": 0.27
   },
   {
    "word": 0,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.231,
-   "end": 0.278
+   "start": 0.27,
+   "end": 0.309
   },
   {
    "word": 0,
    "sound": "IY0",
    "closed": false,
    "teeth": false,
-   "start": 0.278,
-   "end": 0.347
+   "start": 0.309,
+   "end": 0.367
   },
   {
    "word": 1,
    "sound": "AH1",
    "closed": false,
    "teeth": false,
-   "start": 0.413,
-   "end": 0.504
+   "start": 0.51,
+   "end": 0.578
   },
   {
    "word": 1,
    "sound": "P",
    "closed": true,
    "teeth": false,
-   "start": 0.504,
-   "end": 0.547
+   "start": 0.578,
+   "end": 0.61
   }
  ],
  "closures": 1,
@@ -99,5 +99,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/A1.01.wav"
 }

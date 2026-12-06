@@ -2,19 +2,19 @@
  "id": "A13.01",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 1.49,
+ "frames": 90,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.A13.01.timing.passed",
+  "file": "public/audio/opus/voice/A13.01.json",
+  "sha": "da97124f0dada109"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 2,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,22 +22,22 @@
    "word": "Who",
    "sounds": "HH UW1",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.254
+   "start": 0.04,
+   "end": 0.181
   },
   {
    "word": "dealt",
    "sounds": "D EH1 L T",
    "from": "dictionary",
-   "start": 0.312,
-   "end": 0.602
+   "start": 0.483,
+   "end": 0.765
   },
   {
    "word": "this",
    "sounds": "DH IH1 S",
    "from": "dictionary",
-   "start": 0.66,
-   "end": 0.892
+   "start": 0.866,
+   "end": 1.148
   }
  ],
  "sounds": [
@@ -46,79 +46,80 @@
    "sound": "HH",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.117
+   "start": 0,
+   "end": 0.07
   },
   {
    "word": 0,
    "sound": "UW1",
    "closed": false,
    "teeth": false,
-   "start": 0.117,
-   "end": 0.254
+   "start": 0.07,
+   "end": 0.181
   },
   {
    "word": 1,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.312,
-   "end": 0.368
+   "start": 0.421,
+   "end": 0.538
   },
   {
    "word": 1,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 0.368,
-   "end": 0.489
+   "start": 0.538,
+   "end": 0.655
   },
   {
    "word": 1,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.489,
-   "end": 0.546
+   "start": 0.655,
+   "end": 0.71
   },
   {
    "word": 1,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.546,
-   "end": 0.602
+   "start": 0.71,
+   "end": 0.765
   },
   {
    "word": 2,
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 0.66,
-   "end": 0.726
+   "start": 0.866,
+   "end": 0.947
   },
   {
    "word": 2,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.726,
-   "end": 0.826
+   "start": 0.947,
+   "end": 1.067
   },
   {
    "word": 2,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.826,
-   "end": 0.892
+   "start": 1.067,
+   "end": 1.148
   }
  ],
  "closures": 0,
  "lipToTeeth": 0,
- "pastTop": 12,
+ "pastTop": 24,
  "wordless": [],
  "leanedOn": [
+  "Who",
   "dealt"
  ],
  "mood": [
@@ -129,8 +130,9 @@
   ]
  ],
  "warnings": [
-  "12 values were past the top of a shape's range before they were kept inside it"
+  "24 values were past the top of a shape's range before they were kept inside it"
  ],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/A13.01.wav"
 }

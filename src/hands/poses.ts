@@ -82,7 +82,8 @@ export const carryPose = (side: HandSide, c: ShowcaseConfig, shape: ThingShape, 
  * is. `leanDeg`: the tops lean that far toward the body's middle from upright, in the faces' own plane.
  */
 const fanUp = (side: HandSide, grip: Grip, plateAt: Vec3, faces: Vec3, leanDeg: number): HandPose => {
-  const five = gripFor(side, { id: "fan", kind: "fan", p: [0, 0, 0], q: [0, 0, 0, 1], radius: 0, halfHeight: 0, flat: true, where: "hand", count: 5 }).up!;
+  // the plate of five of the rows this grip is of (grips.ts: a man's step, or the player's wider fan)
+  const five = { thingInHand: grip.up?.fiveInHand ?? gripFor(side, { id: "fan", kind: "fan", p: [0, 0, 0], q: [0, 0, 0, 1], radius: 0, halfHeight: 0, flat: true, where: "hand", count: 5 }).up!.thingInHand };
   const F = norm(faces);
   const across = norm(cross([0, 1, 0], F)); // to the right of one who looks at the faces
   const upright = cross(F, across);

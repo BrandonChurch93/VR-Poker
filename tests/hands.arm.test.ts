@@ -36,10 +36,21 @@ const REACH = SLEEVE.upperArmM + SLEEVE.forearmM;
  */
 const TURN_A_TICK_DEG: Record<HandSide, number> = { left: 9, right: 15 };
 /**
+ * The two bars read together (ruling B1012, 4): the drawn sleeve turns at most RULED_TURN_DEG in a tick, or at most
+ * the hand's own line's turn on that tick plus WITH_THE_HAND_DEG, whichever is the larger. It stands where this test
+ * held the 15 (the right arm), on every tick, the ticks on which the line is brought to hold the wrist's bend among
+ * them: 17.0 against the hand's 16.8 (seed 9, right, tick 7167) is inside it. The left arm keeps its own 9, flat.
+ */
+const RULED_TURN_DEG = 15;
+const WITH_THE_HAND_DEG = 1;
+const turnBar = (side: HandSide, handTurnedDeg: number): number =>
+  TURN_A_TICK_DEG[side] >= RULED_TURN_DEG ? Math.max(RULED_TURN_DEG, handTurnedDeg + WITH_THE_HAND_DEG) : TURN_A_TICK_DEG[side];
+/**
  * The most the wrist bends as it is drawn, degrees: the drawn sleeve's line off the hand's own (ruling B904, 1: 75).
  * Measured: as solved 70.7; with the right sleeve on its mean line alone 83.3 (seed 9). Where the mean would pass 75
- * the drawn line is brought toward the solved one (sleeve.ts, sleeveBrought), and on such a tick alone the sleeve's
- * turn may pass its bar: no more than BROUGHT_A_NIGHT such ticks in a night.
+ * the drawn line is brought toward the solved one (sleeve.ts, sleeveBrought): no more than BROUGHT_A_NIGHT such ticks
+ * in a night. On such a tick the sleeve's turn may pass the flat 15 with the hand's own turn, and no farther than the
+ * bar read with it (turnBar, ruling B1012, 4).
  */
 const WRIST_BEND_DEG = 75;
 const BROUGHT_A_NIGHT = 20;
@@ -78,7 +89,9 @@ describe("the player's arms: the forearm runs to an elbow solved from a shoulder
     const count = { top: 0, elbow: 0, drawn: 0, side: 0, off: 0, bone: 0, turn: 0, bend: 0 };
     // the wrist's bend as drawn, and the ticks on which the eased line was brought toward the solved one to hold it
     const bend = { left: { most: 0, at: "" }, right: { most: 0, at: "" } };
-    const brought = { nights: [] as number[], turnOver: 0, turnMost: 0, turnAt: "" };
+    const brought = { nights: [] as number[], turnOver: 0, turnMost: 0, turnAt: "", turnHand: 0 };
+    // each night's ticks, both arms, on which the drawn sleeve turned more than the ruled 15, and more than the bar read with the hand's own turn
+    const over = { ruled: [] as number[], bar: [] as number[] };
     // the most the sleeve's line turns in one tick (a sixtieth of a second), each arm: the right hand turns the fan
     // over at 18 degrees a tick, the left pinches at 8
     const turn = { left: { most: 0, at: "", hand: 0 }, right: { most: 0, at: "", hand: 0 } };
@@ -86,7 +99,7 @@ describe("the player's arms: the forearm runs to an elbow solved from a shoulder
       const night = startNight({ preset: "hand.whole", seed });
       const w = night.engine.world;
       const before: Partial<Record<HandSide, { line: Vec3; hand: Vec3 }>> = {};
-      let broughtTonight = 0;
+      let broughtTonight = 0, overRuledTonight = 0, overBarTonight = 0;
       for (let t = 1; t <= TICKS; t++) {
         night.engine.step(1);
         for (const side of SIDES) {
@@ -116,14 +129,16 @@ describe("the player's arms: the forearm runs to an elbow solved from a shoulder
           const was = before[side];
           if (was) {
             const turned = deg(Math.acos(Math.max(-1, Math.min(1, dot(a.line, was.line)))));
+            const handTurned = deg(Math.acos(Math.max(-1, Math.min(1, dot(hand, was.hand)))));
+            const bar = turnBar(side, handTurned);
+            if (turned > RULED_TURN_DEG) overRuledTonight++;
+            if (turned > bar) overBarTonight++;
             if (held) {
-              // a tick on which the line is brought to hold the wrist's bend: its turn may pass the bar, and is counted
-              if (turned > TURN_A_TICK_DEG[side]) brought.turnOver++;
-              if (turned > brought.turnMost) { brought.turnMost = turned; brought.turnAt = at; }
-            } else {
-              if (turned > turn[side].most) turn[side] = { most: turned, at, hand: deg(Math.acos(Math.max(-1, Math.min(1, dot(hand, was.hand))))) };
-              if (turned > TURN_A_TICK_DEG[side]) note("turn", `the sleeve's line turned ${turned.toFixed(1)} degrees in one tick (bar ${TURN_A_TICK_DEG[side]})`);
-            }
+              // a tick on which the line is brought to hold the wrist's bend: counted, and held to the same bar
+              if (turned > RULED_TURN_DEG) brought.turnOver++;
+              if (turned > brought.turnMost) { brought.turnMost = turned; brought.turnAt = at; brought.turnHand = handTurned; }
+            } else if (turned > turn[side].most) turn[side] = { most: turned, at, hand: handTurned };
+            if (turned > bar) note("turn", `the sleeve's line turned ${turned.toFixed(1)} degrees in one tick, the hand itself ${handTurned.toFixed(1)} (bar ${bar.toFixed(1)})`);
           }
           before[side] = { line: a.line, hand };
           if (a.sleeveTopY > EYE_Y) note("top", `a sleeve's point at ${a.sleeveTopY.toFixed(3)} m, above the eyes (${EYE_Y})`);
@@ -139,12 +154,15 @@ describe("the player's arms: the forearm runs to an elbow solved from a shoulder
         }
       }
       brought.nights.push(broughtTonight);
+      over.ruled.push(overRuledTonight);
+      over.bar.push(overBarTonight);
       if (broughtTonight > BROUGHT_A_NIGHT) bad.push(`seed ${seed}: the drawn line was brought toward the solved one on ${broughtTonight} ticks (bar ${BROUGHT_A_NIGHT} a night)`);
     }
-    console.log(`[arm] the wrist's bend as drawn, the most: left ${bend.left.most.toFixed(1)} degrees (${bend.left.at}), right ${bend.right.most.toFixed(3)} (${bend.right.at}); bar ${WRIST_BEND_DEG}; ticks over ${count.bend}. Ticks on which the drawn line was brought toward the solved one to hold it, seeds ${SEEDS.join(" / ")}: ${brought.nights.join(" / ")} (bar ${BROUGHT_A_NIGHT} a night); of them the turn passed its bar on ${brought.turnOver}, the largest turn among them ${brought.turnMost.toFixed(1)} degrees (${brought.turnAt || "none"})`);
+    console.log(`[arm] the wrist's bend as drawn, the most: left ${bend.left.most.toFixed(1)} degrees (${bend.left.at}), right ${bend.right.most.toFixed(3)} (${bend.right.at}); bar ${WRIST_BEND_DEG}; ticks over ${count.bend}. Ticks on which the drawn line was brought toward the solved one to hold it, seeds ${SEEDS.join(" / ")}: ${brought.nights.join(" / ")} (bar ${BROUGHT_A_NIGHT} a night); of them the turn passed the flat ${RULED_TURN_DEG} on ${brought.turnOver}, the largest turn among them ${brought.turnMost.toFixed(1)} degrees (${brought.turnAt || "none"}; the hand itself ${brought.turnHand.toFixed(1)})`);
     console.log(`[arm] over ${SEEDS.length} nights of ${TICKS} ticks, both arms: a sleeve's highest point ${worst.top.toFixed(3)} m (${worst.topAt}; eyes ${EYE_Y}); the solved elbow's highest ${worst.elbow.toFixed(3)} m (${worst.elbowAt}); a forearm's length up the drawn sleeve, highest ${worst.drawn.toFixed(3)} m (${worst.drawnAt}; bar ${(EYE_Y - ELBOW_BELOW_EYES_M).toFixed(2)}); an elbow's nearest to the middle ${worst.near.toFixed(3)} m (${worst.nearAt}); the drawn sleeve off the solved elbow at most ${worst.off.toFixed(3)} degrees (${worst.offAt || "nowhere"}); a bone off its length at most ${(worst.bone * 1000).toFixed(2)} mm`);
     console.log(`[arm] ticks over a bar (two arms, ${SEEDS.length * TICKS * 2} arm-ticks): sleeve above the eyes ${count.top}; solved elbow too high ${count.elbow}; drawn elbow too high ${count.drawn}; over the middle ${count.side}; sleeve off the elbow ${count.off}; a bone off its length ${count.bone}`);
-    console.log(`[arm] the sleeve's line, the most turn in one tick: left ${turn.left.most.toFixed(1)} degrees (${turn.left.at}; the hand itself ${turn.left.hand.toFixed(1)}; bar ${TURN_A_TICK_DEG.left}), right ${turn.right.most.toFixed(1)} (${turn.right.at}; the hand itself ${turn.right.hand.toFixed(1)}; bar ${TURN_A_TICK_DEG.right}); ticks over the bar ${count.turn}`);
+    console.log(`[arm] the sleeve's line, the most turn in one tick: left ${turn.left.most.toFixed(1)} degrees (${turn.left.at}; the hand itself ${turn.left.hand.toFixed(1)}; bar ${TURN_A_TICK_DEG.left}), right ${turn.right.most.toFixed(1)} (${turn.right.at}; the hand itself ${turn.right.hand.toFixed(1)}; bar ${RULED_TURN_DEG}, or the hand's own turn and ${WITH_THE_HAND_DEG}); ticks over the bar ${count.turn}`);
+    console.log(`[arm] ticks on which a drawn sleeve turned over ${RULED_TURN_DEG} degrees, seeds ${SEEDS.join(" / ")}: ${over.ruled.join(" / ")}; over the bar read with the hand's own turn (B1012, 4): ${over.bar.join(" / ")}`);
     expect(bad, "the first tick over each bar").toEqual([]);
   });
 

@@ -1,0 +1,301 @@
+{
+ "id": "G3.17",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.G3.m16",
+ "take": "rest.G3.m16.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[overjoyed, disbelieving] That's my tape! Pal, you bought my tape!",
+ "scene": {
+  "file": "audio/voice/source/rest.G3.m16.take1.wav",
+  "start": 0,
+  "end": 3.37
+ },
+ "seconds": 3.37,
+ "words": {
+  "start": 0.225,
+  "end": 3.216
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "c": "T",
+   "start": 0.12,
+   "end": 0.181
+  },
+  {
+   "c": "h",
+   "start": 0.181,
+   "end": 0.201
+  },
+  {
+   "c": "a",
+   "start": 0.201,
+   "end": 0.241
+  },
+  {
+   "c": "t",
+   "start": 0.241,
+   "end": 0.281
+  },
+  {
+   "c": "'",
+   "start": 0.281,
+   "end": 0.321
+  },
+  {
+   "c": "s",
+   "start": 0.321,
+   "end": 0.341
+  },
+  {
+   "c": " ",
+   "start": 0.341,
+   "end": 0.421
+  },
+  {
+   "c": "m",
+   "start": 0.421,
+   "end": 0.522
+  },
+  {
+   "c": "y",
+   "start": 0.522,
+   "end": 0.542
+  },
+  {
+   "c": " ",
+   "start": 0.542,
+   "end": 0.702
+  },
+  {
+   "c": "t",
+   "start": 0.702,
+   "end": 0.923
+  },
+  {
+   "c": "a",
+   "start": 0.923,
+   "end": 1.003
+  },
+  {
+   "c": "p",
+   "start": 1.003,
+   "end": 1.063
+  },
+  {
+   "c": "e",
+   "start": 1.063,
+   "end": 1.083
+  },
+  {
+   "c": "!",
+   "start": 1.083,
+   "end": 1.083
+  },
+  {
+   "c": " ",
+   "start": 1.083,
+   "end": 1.504
+  },
+  {
+   "c": "P",
+   "start": 1.504,
+   "end": 1.705
+  },
+  {
+   "c": "a",
+   "start": 1.705,
+   "end": 1.805
+  },
+  {
+   "c": "l",
+   "start": 1.805,
+   "end": 1.825
+  },
+  {
+   "c": ",",
+   "start": 1.825,
+   "end": 1.825
+  },
+  {
+   "c": " ",
+   "start": 1.825,
+   "end": 1.926
+  },
+  {
+   "c": "y",
+   "start": 1.926,
+   "end": 1.966
+  },
+  {
+   "c": "o",
+   "start": 1.966,
+   "end": 1.986
+  },
+  {
+   "c": "u",
+   "start": 1.986,
+   "end": 2.006
+  },
+  {
+   "c": " ",
+   "start": 2.006,
+   "end": 2.186
+  },
+  {
+   "c": "b",
+   "start": 2.186,
+   "end": 2.267
+  },
+  {
+   "c": "o",
+   "start": 2.267,
+   "end": 2.287
+  },
+  {
+   "c": "u",
+   "start": 2.287,
+   "end": 2.327
+  },
+  {
+   "c": "g",
+   "start": 2.327,
+   "end": 2.367
+  },
+  {
+   "c": "h",
+   "start": 2.367,
+   "end": 2.387
+  },
+  {
+   "c": "t",
+   "start": 2.387,
+   "end": 2.407
+  },
+  {
+   "c": " ",
+   "start": 2.407,
+   "end": 2.487
+  },
+  {
+   "c": "m",
+   "start": 2.487,
+   "end": 2.548
+  },
+  {
+   "c": "y",
+   "start": 2.548,
+   "end": 2.568
+  },
+  {
+   "c": " ",
+   "start": 2.568,
+   "end": 2.728
+  },
+  {
+   "c": "t",
+   "start": 2.728,
+   "end": 2.949
+  },
+  {
+   "c": "a",
+   "start": 2.949,
+   "end": 3.049
+  },
+  {
+   "c": "p",
+   "start": 3.049,
+   "end": 3.089
+  },
+  {
+   "c": "e",
+   "start": 3.089,
+   "end": 3.109
+  },
+  {
+   "c": "!",
+   "start": 3.109,
+   "end": 3.109
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "That's",
+   "start": 0.12,
+   "end": 0.341
+  },
+  {
+   "w": "my",
+   "start": 0.421,
+   "end": 0.542
+  },
+  {
+   "w": "tape!",
+   "start": 0.702,
+   "end": 1.083
+  },
+  {
+   "w": "Pal,",
+   "start": 1.504,
+   "end": 1.825
+  },
+  {
+   "w": "you",
+   "start": 1.926,
+   "end": 2.006
+  },
+  {
+   "w": "bought",
+   "start": 2.186,
+   "end": 2.407
+  },
+  {
+   "w": "my",
+   "start": 2.487,
+   "end": 2.568
+  },
+  {
+   "w": "tape!",
+   "start": 2.728,
+   "end": 3.109
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "ad01bc132b4b6cb4",
+  "sound": {
+   "from": 0.01,
+   "to": 3.25
+  },
+  "firstWordAfterSound": 0.11,
+  "movedBy": {
+   "start": {
+    "w": "tape!",
+    "by": 0.178,
+    "timing": 0.88,
+    "tool": 0.702
+   },
+   "end": {
+    "w": "you",
+    "by": 0.154,
+    "timing": 2.16,
+    "tool": 2.006
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

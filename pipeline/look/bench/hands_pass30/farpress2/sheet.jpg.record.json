@@ -1,0 +1,24 @@
+{
+ "agent": "hands_unit_twentyfive",
+ "commit": "dfebd11895799acd05a348dde1972df35914d834",
+ "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+ "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "made": "Dec 5, 2026, 8:47 PM MT",
+ "what": "the three pressed stills (rough_Sal_b, rough_Vince_b, rough_Donnie_b) side by side, 16 px gaps, no label",
+ "drawn_from": {
+  "scratch_merge": "dfebd11895799acd05a348dde1972df35914d834 (never pushed)",
+  "light": "8c7ba5a32d334530d33b7111d102e8589c8ea897",
+  "heads": "048b3f94e44ed35f29e8019d5c703571b1911282",
+  "hands": "8de72526b2dea984b6ec017782a7ccc5e178ca5a"
+ },
+ "made_by": "press_read.py"
+}

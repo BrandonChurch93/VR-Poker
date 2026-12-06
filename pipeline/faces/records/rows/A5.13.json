@@ -2,19 +2,19 @@
  "id": "A5.13",
  "man": "Donnie",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.66,
+ "frames": 41,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.A5.13.timing.passed",
+  "file": "public/audio/opus/voice/A5.13.json",
+  "sha": "a9dec84723cdbf22"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,8 +22,8 @@
    "word": "One",
    "sounds": "W AH1 N",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.28
+   "start": 0.227,
+   "end": 0.392
   }
  ],
  "sounds": [
@@ -32,24 +32,24 @@
    "sound": "W",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.121
+   "start": 0.165,
+   "end": 0.261
   },
   {
    "word": 0,
    "sound": "AH1",
    "closed": false,
    "teeth": false,
-   "start": 0.121,
-   "end": 0.225
+   "start": 0.261,
+   "end": 0.346
   },
   {
    "word": 0,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.225,
-   "end": 0.28
+   "start": 0.346,
+   "end": 0.392
   }
  ],
  "closures": 0,
@@ -68,5 +68,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/A5.13.wav"
 }

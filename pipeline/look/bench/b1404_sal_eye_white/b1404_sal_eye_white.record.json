@@ -1,0 +1,50 @@
+{
+  "ruling": "B1404 (3)",
+  "subject": "Sal eye sclera warm lamp-scaled fill on both tiers (clay_eye_atlas on rough, clay_eye.001 on film)",
+  "proof": "pipeline/look/bench/b1404_sal_eye_white/b1404_sal_eye_white.jpg",
+  "constants": {
+    "SAL_EYE_SCLERA_FILL_ROUGH": [2.52, 0.97, 0.54],
+    "SAL_EYE_SCLERA_FILL_FILM": [1.26, 0.4, 0.19],
+    "scleraMask": "smoothstep(0.24, 0.38, diffuseColor.g) * (1.0 - smoothstep(0.05, 0.25, wEyeSpecPeak))"
+  },
+  "target_v1": {
+    "source": "references/approved/V1.png (copied to /tmp/b784_V1.png)",
+    "box": [1418, 518, 1420, 522],
+    "pixels": 15,
+    "rgb": [246.3, 174.2, 141.0]
+  },
+  "measured": {
+    "rest_room_v1_t33": {
+      "box": [642, 240, 647, 242],
+      "pixels": 18,
+      "rough": {
+        "before": [96.0, 63.5, 48.1],
+        "after": [239.3, 170.2, 140.7],
+        "delta_vs_v1": [-7.1, -4.0, -0.3],
+        "iris_pupil_max_diff": [0.0, 0.0, 0.0],
+        "eye_point_diff": [0.0, 0.0, 0.0],
+        "outside_sal_head_mean_diff": 0.0
+      },
+      "film": {
+        "before": [128.5, 93.2, 75.2],
+        "after": [249.1, 176.6, 144.1],
+        "delta_vs_v1": [2.7, 2.4, 3.1],
+        "iris_pupil_max_diff": [0.0, 0.0, 0.0],
+        "eye_point_diff": [0.0, 0.0, 0.0],
+        "outside_sal_head_max_diff": 0.0
+      }
+    },
+    "laugh_peak_D2_10_f18": {
+      "rough": { "box": [627, 233, 631, 235], "pixels": 15, "rgb": [248.1, 194.7, 171.0] },
+      "film": { "box": [626, 233, 630, 235], "pixels": 15, "rgb": [251.5, 195.3, 171.5] }
+    },
+    "head_turned_to_donnie": {
+      "rough": { "box": [648, 243, 652, 245], "pixels": 15, "rgb": [254.7, 196.3, 169.3] },
+      "film": { "box": [647, 243, 651, 245], "pixels": 15, "rgb": [251.1, 179.6, 147.3] }
+    },
+    "head_turned_to_vince": {
+      "rough": { "box": [626, 243, 630, 245], "pixels": 15, "rgb": [254.6, 196.4, 169.1] },
+      "film": { "box": [627, 242, 631, 244], "pixels": 15, "rgb": [250.6, 179.8, 147.7] }
+    }
+  }
+}

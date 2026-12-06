@@ -2,15 +2,15 @@
  "id": "F1.26",
  "man": "Vince",
  "route": "pulses",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.59,
+ "frames": 36,
  "timing": {
-  "from": "silent",
+  "from": "pulses",
   "checked": false,
   "field": null,
-  "file": null,
-  "sha": null
+  "file": "public/audio/opus/voice/F1.26.json",
+  "sha": "24090a74aa95dcf4"
  },
  "lead": {
   "seconds": 0,
@@ -27,7 +27,7 @@
    "sound": "scoff",
    "size": 0.5,
    "from": 1,
-   "to": 71,
+   "to": 34,
    "pulses": 1
   }
  ],
@@ -41,5 +41,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/levelled/F1.26.wav"
 }

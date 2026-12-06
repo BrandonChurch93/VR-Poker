@@ -2,19 +2,19 @@
  "id": "A9.32",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 1.88,
+ "frames": 114,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.A9.32.timing.passed",
+  "file": "public/audio/opus/voice/A9.32.json",
+  "sha": "1c19be7b02a297f5"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 2,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,22 +22,22 @@
    "word": "Full",
    "sounds": "F UH1 L",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.273
+   "start": 0.101,
+   "end": 0.323
   },
   {
    "word": "house",
    "sounds": "HH AW1 S",
    "from": "dictionary",
-   "start": 0.322,
-   "end": 0.563
+   "start": 0.364,
+   "end": 0.647
   },
   {
    "word": "Sorry",
    "sounds": "S AA1 R IY0",
    "from": "dictionary",
-   "start": 0.66,
-   "end": 0.902
+   "start": 1.314,
+   "end": 1.678
   }
  ],
  "sounds": [
@@ -46,80 +46,80 @@
    "sound": "F",
    "closed": false,
    "teeth": true,
-   "start": 0.08,
-   "end": 0.14
+   "start": 0.039,
+   "end": 0.17
   },
   {
    "word": 0,
    "sound": "UH1",
    "closed": false,
    "teeth": false,
-   "start": 0.14,
-   "end": 0.231
+   "start": 0.17,
+   "end": 0.274
   },
   {
    "word": 0,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.231,
-   "end": 0.273
+   "start": 0.274,
+   "end": 0.323
   },
   {
    "word": 1,
    "sound": "HH",
    "closed": false,
    "teeth": false,
-   "start": 0.322,
-   "end": 0.351
+   "start": 0.364,
+   "end": 0.398
   },
   {
    "word": 1,
    "sound": "AW1",
    "closed": false,
    "teeth": false,
-   "start": 0.351,
-   "end": 0.49
+   "start": 0.398,
+   "end": 0.561
   },
   {
    "word": 1,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.49,
-   "end": 0.563
+   "start": 0.561,
+   "end": 0.647
   },
   {
    "word": 2,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.66,
-   "end": 0.717
+   "start": 1.252,
+   "end": 1.4
   },
   {
    "word": 2,
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 0.717,
-   "end": 0.802
+   "start": 1.4,
+   "end": 1.528
   },
   {
    "word": 2,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.802,
-   "end": 0.842
+   "start": 1.528,
+   "end": 1.588
   },
   {
    "word": 2,
    "sound": "IY0",
    "closed": false,
    "teeth": false,
-   "start": 0.842,
-   "end": 0.902
+   "start": 1.588,
+   "end": 1.678
   }
  ],
  "closures": 0,
@@ -127,7 +127,7 @@
  "pastTop": 0,
  "wordless": [],
  "leanedOn": [
-  "house",
+  "Full",
   "Sorry"
  ],
  "mood": [
@@ -139,5 +139,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/A9.32.wav"
 }

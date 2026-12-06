@@ -2,19 +2,19 @@
  "id": "A10.27",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.91,
+ "frames": 56,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.A10.27.timing.passed",
+  "file": "public/audio/opus/voice/A10.27.json",
+  "sha": "ab73e37f9c0b32cb"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,8 +22,8 @@
    "word": "Hm",
    "sounds": "HH M",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.213
+   "start": 0.162,
+   "end": 0.344
   }
  ],
  "sounds": [
@@ -32,16 +32,16 @@
    "sound": "HH",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.124
+   "start": 0.1,
+   "end": 0.223
   },
   {
    "word": 0,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 0.124,
-   "end": 0.213
+   "start": 0.223,
+   "end": 0.344
   }
  ],
  "closures": 1,
@@ -60,5 +60,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/A10.27.wav"
 }

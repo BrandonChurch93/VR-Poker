@@ -1,0 +1,363 @@
+{
+ "id": "G2.08",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.G2.m06",
+ "take": "rest.G2.m06.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[dry, pointed] When somebody paid for one.",
+ "scene": {
+  "file": "audio/voice/source/rest.G2.m06.take1.wav",
+  "start": 4.22,
+  "end": 6.16
+ },
+ "seconds": 1.94,
+ "words": {
+  "start": 0.236,
+  "end": 2.02
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.061,
+   "end": 0.061
+  },
+  {
+   "c": "W",
+   "start": 0.061,
+   "end": 0.081
+  },
+  {
+   "c": "h",
+   "start": 0.081,
+   "end": 0.141
+  },
+  {
+   "c": "e",
+   "start": 0.141,
+   "end": 0.162
+  },
+  {
+   "c": "n",
+   "start": 0.162,
+   "end": 0.202
+  },
+  {
+   "c": " ",
+   "start": 0.202,
+   "end": 0.344
+  },
+  {
+   "c": "s",
+   "start": 0.344,
+   "end": 0.445
+  },
+  {
+   "c": "o",
+   "start": 0.445,
+   "end": 0.465
+  },
+  {
+   "c": "m",
+   "start": 0.465,
+   "end": 0.485
+  },
+  {
+   "c": "e",
+   "start": 0.485,
+   "end": 0.546
+  },
+  {
+   "c": "b",
+   "start": 0.546,
+   "end": 0.606
+  },
+  {
+   "c": "o",
+   "start": 0.606,
+   "end": 0.647
+  },
+  {
+   "c": "d",
+   "start": 0.647,
+   "end": 0.707
+  },
+  {
+   "c": "y",
+   "start": 0.707,
+   "end": 0.727
+  },
+  {
+   "c": " ",
+   "start": 0.727,
+   "end": 0.869
+  },
+  {
+   "c": "p",
+   "start": 0.869,
+   "end": 1.051
+  },
+  {
+   "c": "a",
+   "start": 1.051,
+   "end": 1.091
+  },
+  {
+   "c": "i",
+   "start": 1.091,
+   "end": 1.152
+  },
+  {
+   "c": "d",
+   "start": 1.152,
+   "end": 1.192
+  },
+  {
+   "c": " ",
+   "start": 1.192,
+   "end": 1.293
+  },
+  {
+   "c": "f",
+   "start": 1.293,
+   "end": 1.374
+  },
+  {
+   "c": "o",
+   "start": 1.374,
+   "end": 1.394
+  },
+  {
+   "c": "r",
+   "start": 1.394,
+   "end": 1.415
+  },
+  {
+   "c": " ",
+   "start": 1.415,
+   "end": 1.637
+  },
+  {
+   "c": "o",
+   "start": 1.637,
+   "end": 1.657
+  },
+  {
+   "c": "n",
+   "start": 1.657,
+   "end": 1.697
+  },
+  {
+   "c": "e",
+   "start": 1.697,
+   "end": 1.799
+  },
+  {
+   "c": ".",
+   "start": 1.799,
+   "end": 1.799
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "When",
+   "start": 0.061,
+   "end": 0.202
+  },
+  {
+   "w": "somebody",
+   "start": 0.344,
+   "end": 0.727
+  },
+  {
+   "w": "paid",
+   "start": 0.869,
+   "end": 1.192
+  },
+  {
+   "w": "for",
+   "start": 1.293,
+   "end": 1.415
+  },
+  {
+   "w": "one.",
+   "start": 1.637,
+   "end": 1.799
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "cbc99fdacc8faa36",
+  "sound": {
+   "from": 0.03,
+   "to": 1.82
+  },
+  "firstWordAfterSound": 0.031,
+  "movedBy": {
+   "start": {
+    "w": "When",
+    "by": 0.175,
+    "timing": 0.236,
+    "tool": 0.061
+   },
+   "end": {
+    "w": "somebody",
+    "by": 0.093,
+    "timing": 0.82,
+    "tool": 0.727
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.212,
+   "end": 0.236
+  },
+  {
+   "c": "W",
+   "start": 0.236,
+   "end": 0.242
+  },
+  {
+   "c": "h",
+   "start": 0.242,
+   "end": 0.248
+  },
+  {
+   "c": "e",
+   "start": 0.248,
+   "end": 0.254
+  },
+  {
+   "c": "n",
+   "start": 0.254,
+   "end": 0.26
+  },
+  {
+   "c": " ",
+   "start": 0.26,
+   "end": 0.34
+  },
+  {
+   "c": "s",
+   "start": 0.34,
+   "end": 0.38
+  },
+  {
+   "c": "o",
+   "start": 0.38,
+   "end": 0.42
+  },
+  {
+   "c": "m",
+   "start": 0.42,
+   "end": 0.46
+  },
+  {
+   "c": "e",
+   "start": 0.46,
+   "end": 0.5
+  },
+  {
+   "c": "b",
+   "start": 0.5,
+   "end": 0.58
+  },
+  {
+   "c": "o",
+   "start": 0.58,
+   "end": 0.66
+  },
+  {
+   "c": "d",
+   "start": 0.66,
+   "end": 0.74
+  },
+  {
+   "c": "y",
+   "start": 0.74,
+   "end": 0.82
+  },
+  {
+   "c": " ",
+   "start": 0.82,
+   "end": 0.98
+  },
+  {
+   "c": "p",
+   "start": 0.98,
+   "end": 1.04
+  },
+  {
+   "c": "a",
+   "start": 1.04,
+   "end": 1.1
+  },
+  {
+   "c": "i",
+   "start": 1.1,
+   "end": 1.16
+  },
+  {
+   "c": "d",
+   "start": 1.16,
+   "end": 1.22
+  },
+  {
+   "c": " ",
+   "start": 1.22,
+   "end": 1.3
+  },
+  {
+   "c": "f",
+   "start": 1.3,
+   "end": 1.353
+  },
+  {
+   "c": "o",
+   "start": 1.353,
+   "end": 1.407
+  },
+  {
+   "c": "r",
+   "start": 1.407,
+   "end": 1.46
+  },
+  {
+   "c": " ",
+   "start": 1.46,
+   "end": 1.54
+  },
+  {
+   "c": "o",
+   "start": 1.54,
+   "end": 1.62
+  },
+  {
+   "c": "n",
+   "start": 1.62,
+   "end": 1.7
+  },
+  {
+   "c": "e",
+   "start": 1.7,
+   "end": 1.78
+  },
+  {
+   "c": ".",
+   "start": 1.78,
+   "end": 2.02
+  }
+ ]
+}

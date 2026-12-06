@@ -2,19 +2,19 @@
  "id": "D3.01",
  "man": "Donnie",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.92,
+ "frames": 56,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.D3.01.timing.passed",
+  "file": "public/audio/opus/voice/D3.01.json",
+  "sha": "ec5bb51bfd6a9f98"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,8 +22,8 @@
    "word": "Anyway",
    "sounds": "EH1 N IY0 W EY2",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.48
+   "start": 0.07,
+   "end": 0.63
   }
  ],
  "sounds": [
@@ -32,40 +32,40 @@
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.183
+   "start": 0.008,
+   "end": 0.214
   },
   {
    "word": 0,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.183,
-   "end": 0.237
+   "start": 0.214,
+   "end": 0.29
   },
   {
    "word": 0,
    "sound": "IY0",
    "closed": false,
    "teeth": false,
-   "start": 0.237,
-   "end": 0.309
+   "start": 0.29,
+   "end": 0.391
   },
   {
    "word": 0,
    "sound": "W",
    "closed": false,
    "teeth": false,
-   "start": 0.309,
-   "end": 0.35
+   "start": 0.391,
+   "end": 0.448
   },
   {
    "word": 0,
    "sound": "EY2",
    "closed": false,
    "teeth": false,
-   "start": 0.35,
-   "end": 0.48
+   "start": 0.448,
+   "end": 0.63
   }
  ],
  "closures": 0,
@@ -84,5 +84,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/D3.01.wav"
 }
