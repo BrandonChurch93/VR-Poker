@@ -1,0 +1,144 @@
+#!/usr/bin/env node
+// Donnie's head in the game's own room, light and shader, from the seat, in the hair builder's three views (the head's whole turn
+// in the room: rest, to the player, to Sal), for head files that are not the tree's own AND for Brandon's file, all drawn the same way.
+// The way the page is opened and hooked is the head builder's (pipeline/heads/donnie/tripo/seat_pair.mjs on agent/head-donnie:
+// the tree's own page under vite, the page's request for the head file answered with mine, a hook in the page's copy of
+// src/world/lights.ts to reach the scene). Mine: the three views and Brandon's file standing in the head file's own frame.
+//
+//   node game_three_views.mjs --root /tmp/join --tier rough --heads bound=a.glb,a5=b.glb --his /tmp/.../his.inframe.glb
+//        --centre 0,0,0.01198 --views rest:0:0,toPlayer:30.09:0.55,toSal:-29.15:0.85 --place 0,1.25,0.898 --aim x,y,z --fov 9.6
+//        --format 1920,1080 --out DIR
+//
+// Page: ?mode=capture&tier=T&preset=hand.before-draw, the take of the config's seed, frame 33, view eyes (as seat_pair.mjs).
+// A view is name:yaw:pitch in degrees (yaw + to his left about y, pitch + down about x): the WHOLE turn of the head file's root node
+// donnie_head in the room about --centre (a point of the head file's frame, metres: the point between the eyes); at 0:0 the head
+// faces [-1, 0, 0] level with his left to +z, whatever the page gives the head at that frame (at frame 33 the page has it 24.6
+// degrees down). It is set by a group put between the mount and the head. --on-top: the turn on top of the page's own instead.
+// The same turn for every file; the record of each still has the head's forward in the room as it was drawn.
+// --his: a glb already in the head file's frame in metres (tripo/his_arrays_glb.py), loaded by three's GLTFLoader with its own
+// material and stood under donnie_head with the built head's draws hidden; it casts and takes shadows.
+// No file of the tree is changed. The pictures carry no words; a .record.json beside each says what was drawn and how the head stood.
+import { spawn, execSync } from "node:child_process";
+import http from "node:http";
+import { createRequire } from "node:module";
+import { createHash } from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+
+const flag = (n, d) => { const i = process.argv.indexOf("--" + n); return i > 0 ? process.argv[i + 1] : d; };
+const root = path.resolve(flag("root", "/tmp/join"));
+const tier = flag("tier", "rough");
+const out = path.resolve(flag("out", "/tmp/game_three_views"));
+const three = (t) => t.split(",").map(Number);
+const place = three(flag("place", "0,1.25,0.898"));
+const aim = three(flag("aim", "0.999,1.345,-0.205"));
+const fov = Number(flag("fov", "9.6"));
+const format = three(flag("format", "1920,1080"));
+const centre = three(flag("centre", "0,0,0.01198"));
+const views = flag("views", "rest:0:0,toPlayer:30.09:0.55,toSal:-29.15:0.85").split(",").map((v) => { const [name, yaw, pitch] = v.split(":"); return { name, yaw: Number(yaw), pitch: Number(pitch) }; });
+const heads = Object.fromEntries((flag("heads", "") || "").split(",").filter(Boolean).map((s) => { const i = s.indexOf("="); return [s.slice(0, i), path.resolve(s.slice(i + 1))]; }));
+const his = flag("his", null);
+const onTop = process.argv.includes("--on-top");   // the turn put on top of what the page gives the head at that frame, in place of the head's whole turn in the room
+if (his && /references\/approved|VR-Poker\//.test(path.resolve(his))) throw new Error("--his must be a copy outside the repo");
+fs.mkdirSync(out, { recursive: true });
+const sha = (f) => createHash("sha256").update(fs.readFileSync(f)).digest("hex");
+const git = (c) => execSync(`git ${c}`, { cwd: root }).toString().trim();
+const commit = git("rev-parse HEAD");
+const changes = git("status --porcelain --untracked-files=no").split("\n").filter(Boolean).length;
+const seed = JSON.parse(fs.readFileSync(path.join(root, "config/showcase.json"), "utf8")).seed;
+const { chromium } = createRequire(path.join(root, "package.json"))("playwright");
+const VITE = Number(flag("port", "4491")), STATIC = VITE + 1;
+
+const staticSrv = http.createServer((req, res) => {
+  if (!his) { res.writeHead(404); res.end(); return; }
+  const st = fs.statSync(his);
+  res.writeHead(200, { "Content-Type": "model/gltf-binary", "Content-Length": st.size, "Access-Control-Allow-Origin": "*" });
+  fs.createReadStream(his).pipe(res);
+});
+await new Promise((r) => staticSrv.listen(STATIC, "127.0.0.1", r));
+const srv = spawn("npx", ["vite", "--port", String(VITE), "--strictPort"], { cwd: root, stdio: "ignore", detached: true });
+const stop = () => { try { process.kill(-srv.pid); } catch { /* gone */ } staticSrv.close(); };
+for (let i = 0; i < 120; i++) { try { await fetch(`http://127.0.0.1:${VITE}/`); break; } catch { await new Promise((r) => setTimeout(r, 500)); } }
+const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
+const pngOf = (url) => Buffer.from(url.split(",")[1], "base64");
+
+const open = async (file) => {
+  const ctx = await browser.newContext({ viewport: { width: 960, height: 960 } });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.route("**/src/world/lights.ts*", async (route) => {
+    const resp = await route.fetch();
+    const body = (await resp.text()).replace("while (rootObj.parent) rootObj = rootObj.parent;", "while (rootObj.parent) rootObj = rootObj.parent; window.__WORLD_ROOT = rootObj; window.__THREE_REF = THREE;");
+    if (!body.includes("__WORLD_ROOT")) throw new Error("src/world/lights.ts has no place for the hook");
+    return route.fulfill({ response: resp, body });
+  });
+  let served = 0;
+  if (file) await page.route(`**/assets/men/donnie-head.${tier}.glb*`, (route) => { served++; return route.fulfill({ status: 200, contentType: "model/gltf-binary", body: fs.readFileSync(file) }); });
+  await page.goto(`http://127.0.0.1:${VITE}/?mode=capture&tier=${tier}&preset=hand.before-draw`, { waitUntil: "domcontentloaded", timeout: 300000 });
+  await page.waitForFunction(() => Boolean(window.vrPoker && window.vrPoker.ready), { timeout: 300000 });
+  await page.evaluate(() => window.vrPoker.ready);
+  await page.evaluate(async ({ seed }) => { const t = await window.vrPoker.makeTake({ preset: "hand.before-draw", seed }); await window.vrPoker.loadTake(t.text); window.vrPoker.still("room.v1", 33); }, { seed });
+  await page.evaluate(({ format }) => window.vrPoker.setFormat(format[0], format[1]), { format });
+  await page.evaluate(({ place, aim, fov }) => window.vrPoker.setCamera(place, aim, fov), { place, aim, fov });
+  if (file && !served) throw new Error(`the page did not ask for donnie-head.${tier}.glb`);
+  // the group between the mount and the head, at the centre
+  const stood = await page.evaluate(({ centre }) => {
+    const T = window.__THREE_REF; const mount = window.__WORLD_ROOT.getObjectByName("donnie_head_mount"); if (!mount) throw new Error("no donnie_head_mount");
+    const head = mount.getObjectByName("donnie_head"); if (!head) throw new Error("no donnie_head under the mount");
+    window.__WORLD_ROOT.updateMatrixWorld(true);
+    const parent = head.parent; const pivot = new T.Group(); pivot.name = "hair_views_pivot";
+    const c = new T.Vector3(centre[0], centre[1], centre[2]).applyMatrix4(head.matrix); pivot.position.copy(c); parent.add(pivot); pivot.updateMatrixWorld(true); pivot.attach(head);
+    window.__HV = { pivot, head };
+    return { headsParent: parent.name, headStepM: head.position.toArray().map((v) => +v.toFixed(5)), pivotInTheParentM: c.toArray().map((v) => +v.toFixed(5)) };
+  }, { centre });
+  return { ctx, page, errors, served, stood };
+};
+const drawView = (page, v) => page.evaluate(({ v, onTop }) => {
+  const T = window.__THREE_REF; const { pivot, head } = window.__HV;
+  const turn = new T.Quaternion().setFromEuler(new T.Euler((v.pitch * Math.PI) / 180, (v.yaw * Math.PI) / 180, 0, "YXZ"));
+  if (onTop) pivot.quaternion.copy(turn);
+  else {      // the head's whole turn in the room: at 0:0 it faces [-1, 0, 0] level, his left to +z (the faces' owner's numbers for Donnie's seat)
+    window.__WORLD_ROOT.updateMatrixWorld(true);
+    const pq = pivot.parent.getWorldQuaternion(new T.Quaternion()); const qw = new T.Quaternion().setFromEuler(new T.Euler(0, -Math.PI / 2, 0)).multiply(turn);
+    pivot.quaternion.copy(pq.invert().multiply(qw).multiply(head.quaternion.clone().invert()));
+  }
+  const url = window.vrPoker.still("eyes", 33);
+  window.__WORLD_ROOT.updateMatrixWorld(true);
+  const q = head.getWorldQuaternion(new T.Quaternion()); const f = new T.Vector3(0, 0, 1).applyQuaternion(q); const p = pivot.getWorldPosition(new T.Vector3());
+  return { url, headsForwardInTheRoom: f.toArray().map((x) => +x.toFixed(4)), centreInTheRoomM: p.toArray().map((x) => +x.toFixed(4)), headUnderThePivot: head.parent === pivot, headLocal: { position: head.position.toArray().map((x) => +x.toFixed(5)), quaternion: head.quaternion.toArray().map((x) => +x.toFixed(5)) } };
+}, { v, onTop });
+const record = (file, extra) => fs.writeFileSync(file + ".record.json", JSON.stringify({ tool: "pipeline/look/bench/donnie_hair/tools/game_three_views.mjs", checkout: { commit, filesThatDifferFromTheCommit: changes },
+  page: `?mode=capture&tier=${tier}&preset=hand.before-draw, take of seed ${seed}, frame 33, view eyes`, tier, format, camera: { placeM: place, aimM: aim, fovDeg: fov }, centreInTheHeadFileM: centre, lookJsonSha256: sha(path.join(root, "config/look.json")), ...extra }, null, 1) + "\n");
+let code = 0;
+try {
+  for (const [name, file] of Object.entries(heads)) {
+    const { ctx, page, errors, served, stood } = await open(file);
+    for (const v of views) {
+      const r = await drawView(page, v); const f = `${out}/${name}.${tier}.${v.name}.png`; fs.writeFileSync(f, pngOf(r.url)); delete r.url;
+      record(f, { head: { file, sha256: sha(file), bytes: fs.statSync(file).size, timesAsked: served }, view: v, turn: onTop ? "on top of the page's own" : "the head's whole turn in the room", stood, asDrawn: r, pageErrors: errors });
+      console.log(JSON.stringify({ wrote: f, view: v, forward: r.headsForwardInTheRoom, under: r.headUnderThePivot, errors: errors.length }));
+    }
+    await ctx.close();
+  }
+  if (his) {
+    const { ctx, page, errors, stood } = await open(null);
+    const info = await page.evaluate(async ({ port }) => {
+      const { head } = window.__HV;
+      const { GLTFLoader } = await import("/@id/three/examples/jsm/loaders/GLTFLoader.js");
+      const raw = (await new GLTFLoader().loadAsync(`http://127.0.0.1:${port}/his.glb`)).scene; raw.name = "his_file";
+      let tris = 0; raw.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; tris += o.geometry.index.count / 3; } });
+      const hidden = []; for (const ch of head.children) { ch.visible = false; hidden.push(ch.name); }
+      head.add(raw); head.visible = true;
+      return { trianglesLoaded: tris, builtDrawsHidden: hidden };
+    }, { port: STATIC });
+    for (const v of views) {
+      const r = await drawView(page, v); const f = `${out}/his.${tier}.${v.name}.png`; fs.writeFileSync(f, pngOf(r.url)); delete r.url;
+      record(f, { head: { file: his, sha256: sha(his), bytes: fs.statSync(his).size, howItStands: "Brandon's file from its arrays, already in the head file's frame, under donnie_head with the built head's draws hidden; its own material", ...info }, view: v, turn: onTop ? "on top of the page's own" : "the head's whole turn in the room", stood, asDrawn: r, pageErrors: errors });
+      console.log(JSON.stringify({ wrote: f, view: v, forward: r.headsForwardInTheRoom, info, errors: errors.length }));
+    }
+    await ctx.close();
+  }
+} catch (e) { code = 1; console.error("FAILED " + e.message); } finally { await browser.close(); stop(); }
+console.log("G3DONE " + code);
+process.exit(code);

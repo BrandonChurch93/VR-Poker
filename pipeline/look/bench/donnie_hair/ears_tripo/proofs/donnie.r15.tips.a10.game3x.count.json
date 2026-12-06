@@ -1,0 +1,109 @@
+{
+ "off": 30,
+ "views": {
+  "rest": {
+   "px": 2073600,
+   "namesDifferFromEachOther": 3953,
+   "window": [
+    1085,
+    344,
+    1511,
+    565
+   ],
+   "windowPx": 94146,
+   "bound": {
+    "offWholeFrame": 260910,
+    "offInTheWindow": 24485,
+    "meanOffInTheWindow": 27.649,
+    "hisDarkNotHere": 74622,
+    "darkHereNotHis": 28056
+   },
+   "a10": {
+    "offWholeFrame": 259799,
+    "offInTheWindow": 23374,
+    "meanOffInTheWindow": 25.081,
+    "hisDarkNotHere": 73219,
+    "darkHereNotHis": 28209
+   },
+   "secondAgainstFirstPercent": -0.426,
+   "secondNearer": true
+  },
+  "toPlayer": {
+   "px": 2073600,
+   "namesDifferFromEachOther": 5898,
+   "window": [
+    997,
+    280,
+    1584,
+    558
+   ],
+   "windowPx": 163186,
+   "bound": {
+    "offWholeFrame": 350025,
+    "offInTheWindow": 54133,
+    "meanOffInTheWindow": 34.212,
+    "hisDarkNotHere": 85147,
+    "darkHereNotHis": 47399
+   },
+   "a10": {
+    "offWholeFrame": 348078,
+    "offInTheWindow": 52186,
+    "meanOffInTheWindow": 31.111,
+    "hisDarkNotHere": 83443,
+    "darkHereNotHis": 47474
+   },
+   "secondAgainstFirstPercent": -0.556,
+   "secondNearer": true
+  },
+  "toSal": {
+   "px": 2073600,
+   "namesDifferFromEachOther": 1005,
+   "window": [
+    1191,
+    354,
+    1374,
+    567
+   ],
+   "windowPx": 38979,
+   "bound": {
+    "offWholeFrame": 302089,
+    "offInTheWindow": 10683,
+    "meanOffInTheWindow": 27.761,
+    "hisDarkNotHere": 83451,
+    "darkHereNotHis": 36237
+   },
+   "a10": {
+    "offWholeFrame": 301975,
+    "offInTheWindow": 10569,
+    "meanOffInTheWindow": 26.981,
+    "hisDarkNotHere": 83233,
+    "darkHereNotHis": 36275
+   },
+   "secondAgainstFirstPercent": -0.038,
+   "secondNearer": true
+  }
+ },
+ "secondNearerInViews": 3,
+ "worstPercentFurther": -0.038,
+ "ruleB1466_6": true,
+ "sheetCells": {
+  "rest": [
+   1004,
+   315,
+   1591,
+   593
+  ],
+  "toPlayer": [
+   997,
+   280,
+   1584,
+   558
+  ],
+  "toSal": [
+   989,
+   321,
+   1576,
+   599
+  ]
+ }
+}

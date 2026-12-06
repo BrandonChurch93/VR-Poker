@@ -8,7 +8,8 @@ Read in the head's front view (x to his left, y up, mm, flat, no perspective), i
  2. An OUTLINE EDGE of the shell: a side of a hair row that faces the front, with the shell's mask empty 0.35 mm outside its middle.
  3. A point of an outline edge that stands inside Brandon's hair by 0.3 mm to --most mm goes to the nearest pixel of his outline, on the outward side of
     its edge only; every point of the hair at the same place (and the rim's point under it) goes with it by the same step. Depth: his hair's own at that pixel (the highest of his hair there), never less than --lift
-    mm over the head's other rows. (--down 1 puts the edge --lift mm over the head's other rows instead: tried as trial a6 and NOT kept: his locks stand
+    mm over the head's other rows. --depth D holds each step in depth to D mm of the shell's own depth there (off by default; trial a5 without it moved four
+    points of a side lock 5 to 11 mm in depth and turned two rows over in space, which the flat front view's guard does not see: use it). (--down 1 puts the edge --lift mm over the head's other rows instead: tried as trial a6 and NOT kept: his locks stand
     2 to 14 mm off the forehead, so the edge brought down to the skin drew dark slabs and a notch.)
  4. An outline edge whose chord still runs more than --split mm inside his outline gets ONE new point at the place of the largest lack, on his outline
     (not within 1 mm of a new point already made);
@@ -23,7 +24,7 @@ from scipy.spatial import cKDTree
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ears_tripo')); import ear_glbio as g
 HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser(); ap.add_argument('glb'); ap.add_argument('--his', default='/tmp/tripo/donnie'); ap.add_argument('--frames', default=os.path.join(HERE, 'hair.on_head.frames.json'))
-ap.add_argument('--key', default='donnie.rough'); ap.add_argument('--kept', default=os.path.join(HERE, 'donnie.hair.kept.npz')); ap.add_argument('--win', default='-66,58,66,100')
+ap.add_argument('--key', default='donnie.rough'); ap.add_argument('--kept', default=os.path.join(HERE, 'donnie.hair.kept.npz')); ap.add_argument('--win', default='-66,58,66,100'); ap.add_argument('--depth', type=float, default=-1.0)
 ap.add_argument('--zmin', type=float, default=-40.0); ap.add_argument('--k', type=int, default=8); ap.add_argument('--most', type=float, default=5.0); ap.add_argument('--split', type=float, default=0.6)
 ap.add_argument('--levels', type=int, default=2); ap.add_argument('--lift', type=float, default=0.3); ap.add_argument('--down', type=int, default=0); ap.add_argument('--hairPart', type=int, default=6); ap.add_argument('--cache', default='')
 ap.add_argument('--out', default=''); ap.add_argument('--patch', default=''); ap.add_argument('--json', default=''); ap.add_argument('--png', default='')
@@ -73,11 +74,12 @@ def outline_edges(m):
             if np.dot(P[o, :2] - mid, nrm) > 0: nrm = -nrm
             if not at(m, mid + 0.35 * nrm) and at(m, mid - 0.35 * nrm): out.append((int(i), int(j), int(r), nrm))
     return out
-def place(p2):
+def place(p2, zown=None):
     """a 2d place on his outline -> x, y, z in the head's frame"""
     r, c = px(p2); r2, c2 = idx_in[0][r, c], idx_in[1][r, c]; z = zbh[r2, c2]
     if zs[r, c] > -1e8:
         over.append(float(z - zs[r, c])); z = zs[r, c] + a.lift if a.down else max(z, zs[r, c] + a.lift)
+    if zown is not None and a.depth >= 0: z = float(np.clip(z, zown - a.depth, zown + a.depth))      # --depth: the step in depth held to that many mm of the shell's own depth there
     return np.array([p2[0], p2[1], z])
 def to_outline(p2):
     r, c = px(p2); r2, c2 = idx[0][r, c], idx[1][r, c]; q = np.array([X0 + (c2 + 0.5) / K, Y1 - (r2 + 0.5) / K]); d = np.linalg.norm(q - p2)
@@ -92,7 +94,7 @@ for v, ns in nrm_of.items():
     if not at(mb, p) or d < 0.3 or d > a.most: continue
     q = to_outline(p[:2])
     if not any(np.dot(q - p[:2], n) > 0 for n in ns): continue
-    new = place(q); step = new - p; same = tree.query_ball_point(p, 1e-3); under = [u for u in tree.query_ball_point(p - 1.5875 * NO[v], 0.35) if part[u] == a.hairPart and u not in same]
+    new = place(q, p[2]); step = new - p; same = tree.query_ball_point(p, 1e-3); under = [u for u in tree.query_ball_point(p - 1.5875 * NO[v], 0.35) if part[u] == a.hairPart and u not in same]
     for u in same + under:
         if part[u] == a.hairPart and u not in moved: moved[u] = step
     log.append(dict(point=int(v), mm=round(float(np.linalg.norm(step[:2])), 2), same=[int(x) for x in same], under=[int(x) for x in under]))
@@ -126,7 +128,7 @@ for lev in range(a.levels):
             if best is None or d > best[0]: best = (d, q, tt)
         if best is None or best[0] < a.split: continue
         if len(newP) and np.linalg.norm(np.array(newP)[:, :2] - best[1], axis=1).min() < 1.0: continue        # no second new point within 1 mm of one made
-        new = place(best[1]); k = n0 + len(newP); si = set(tree.query_ball_point(P[i], 1e-3)); sj = set(tree.query_ball_point(P[j], 1e-3)); turn = False
+        new = place(best[1], 0.5 * (P[i, 2] + P[j, 2])); k = n0 + len(newP); si = set(tree.query_ball_point(P[i], 1e-3)); sj = set(tree.query_ball_point(P[j], 1e-3)); turn = False
         for rr in np.nonzero((part[T] == a.hairPart).all(1))[0]:          # a cut that would turn a front-facing row over is not made
             tr = T[rr].tolist(); ki = [x for x in range(3) if tr[x] in si]; kj = [x for x in range(3) if tr[x] in sj]
             if len(ki) != 1 or len(kj) != 1 or area2(P, tr) < 0.1: continue

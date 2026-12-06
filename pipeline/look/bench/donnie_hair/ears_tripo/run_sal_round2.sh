@@ -197,3 +197,11 @@ echo PAIRDONE
 # .tools/blender/blender -b --python $T/ear_seat.py -- --file $W/t.a5.glb --frames $D/hair.on_head.frames.json --key donnie.rough --eye -0.0012,0.51888,0.2268 --root 0,0,0.072 --out /tmp/earp/st/donnie --times 6 --seat 0.898,-0.02,0.857 --views rest:0:0,toPlayer:30.09:0.55,toSal:-29.15:0.85 --box -85,0,-40,85,120,60 --tag rough.a5.brow
 # python3 -B $T/still_whose.py $W/t.a5.glb /tmp/earp/st/donnie rough.a5.brow toPlayer --frames $D/hair.on_head.frames.json --key donnie.rough --eye -0.0012,0.51888,0.2268 --root 0,0,0.072 --win 300,260,1500,560 --hairPart 6 --out o.jpg --json o.json
 # node pipeline/look/bench/donnie_hair/tools/game_still.mjs --join /tmp/join --head $W/t.a5.glb --preset hand.whole --seed 42 --tier rough --format 1920x1080 --frame 2000 --place 0,1.25,0.898 --aim 0.999,1.415,-0.205 --fov 4.8 --out o.png   (3x: --aim 0.999,1.345,-0.205 --fov 9.6)
+
+# ROUND 15 (Donnie's rough lock tips in the game's own shader, three views; B1466 (6)). Not run by this script: command lines for the record.
+# python3 -B ../tripo/his_arrays_glb.py --arrays /tmp/tripo/donnie --frames ../tripo/hair.on_head.frames.json --key donnie.rough --out /tmp/earp/g3/his.inframe.glb
+# python3 -B ../tripo/hair_tips.py /tmp/ears/d1/donnie-head.rough.glb --win -56,58,56,100 --levels 3 --depth 1.5 --cache /tmp/earp/dl/his.k8n.npz --out /tmp/earp/dl/t.a10.glb --patch /tmp/earp/dl/donnie_rough_tips.a10.patch.npz --json /tmp/earp/dl/donnie_rough_tips.a10.json
+# node ../tools/game_three_views.mjs --root /tmp/join --tier rough --heads bound=/tmp/ears/d1/donnie-head.rough.glb,a5=/tmp/earp/dl/t.a5.glb,a10=/tmp/earp/dl/t.a10.glb --his /tmp/earp/g3/his.inframe.glb --aim 0.64,1.30,0.0 --fov 9.6 --out /tmp/earp/g3/r
+# node ../tools/game_three_views.mjs ... the same with --aim 0.698,1.320,0.041 --fov 4.8 --out /tmp/earp/g3/x6
+# python3 -B ../tools/three_views_count.py --dir /tmp/earp/g3/x6 --names bound,a10 --json proofs/donnie.r15.tips.a10.game6x.count.json --sheet proofs/donnie.r15.tips.a10.game6x.cells.jpg --shrink 2
+# python3 -B ../tripo/hair_normal_texels.py /tmp/ears/d1/donnie-head.rough.glb --out /tmp/earp/dl/t.n1.glb   (and --all for n2)
