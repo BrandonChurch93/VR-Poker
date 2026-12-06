@@ -516,3 +516,23 @@ never pushed, tree clean: 0 lines of `git status --short`): tsc 0; the three who
 The heads' branch moved after the pictures of this pass were drawn (from `bfece1cb`): at 01:24 UTC its tip is
 `668fee15db3ff74cd136360c2109b944ad2d0ba3`. Scratch merges on it, never pushed: `22d2c4035dbf865649f5f0905b1564bb17f798c7`
 (with `26f54d59`, the before) and `2e10136bd44e368348638c6abc30b39564e6d7af` (with `dc5ee288`); tsc 0 on the second.
+
+## Drawn and read again on the heads' newest tip, 668fee15 (B1181 (1), B1191 (4))
+
+All MEASURED on Dec 6, 01:36 to 01:41 UTC (pictures) and 01:41 to 01:52 UTC (tests), nothing else running beside either.
+Scratch merges, never pushed, tree clean: `22d2c4035dbf865649f5f0905b1564bb17f798c7` (heads `668fee15` with
+`26f54d59`, the before; today's tool copied in beside it) and `2e10136bd44e368348638c6abc30b39564e6d7af` (heads
+`668fee15` with `dc5ee288`). Rough tier, 1280x720, software GL, not a headset.
+
+- Two eyes, 21 things, own against the before: left eye 0 of 460,800 pixels differing, right eye 0; the two files
+  are the same bytes. The page asked for off: the same bytes again. The table is written once for each eye's draw
+  (14 rows, 11 texels a row, farthest from the tool's own sums 0). `2e10136b/still/pairs_two_eyes.json`.
+- One camera against the before: 21 things from the seat 0 pixels; nine ordered from the seat 0, from above 0
+  (one run each; the run-to-run pixels of the section above are not gone: the before's own seat picture drawn in
+  its two-eyes run differs from its one-camera run in 1 pixel, step 16).
+- Draws of the whole frame, off to own: 21 things 111 to 98 (201,903 triangles both); nine 90 to 88 (190,585 to
+  190,809). The shop's own part as before: 24 to 11, and 4 to 2. The heads' branch itself moved the frame between
+  its two tips (on `bfece1cb`: 114 to 101 with 221,161 triangles, 93 to 91): 3 draws and 19,258 triangles fewer,
+  none of them the shop's.
+- Tests on `2e10136b`: tsc 0; the three whole-night files 3 files, 22 of 22, 124.43 s; the nine
+  `tests/talk*` files 160 of 160, 344.12 s; the shop's 47 files 558 of 558, 177.90 s.
