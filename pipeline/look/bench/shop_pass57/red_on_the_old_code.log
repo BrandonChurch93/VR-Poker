@@ -1,0 +1,82 @@
+
+ RUN  v4.1.12 /home/user/workspace/wt-shop
+
+ ❯  unit  tests/shop.cardhands.test.ts (11 tests | 2 failed) 6478ms
+     ✓ each play of the card is a preset of the game with hands of its own and no gag 3ms
+     ✓ picked up in one hand: the card opens, the other index taps a tag, a tile, Buy and Back, the thing is served, and the card is laid down shut where it lay  826ms
+     ✓ tapped where it lies: the card opens under the finger, a tile, Buy and Back are tapped, and the thing is served  378ms
+     × after BACK or BUY is tapped no tile is lit while the fingertip has not left the rectangle where the tapped plate stood (B1305, 3) 608ms
+     ✓ the script of a play gives poses and what a hand holds, and never a press 11ms
+     ✓ held to the eyes: the head looks at the card, and of a script given with the preset only the presses are taken 174ms
+     ✓ a take of a play is played back to the same card, tick by tick  948ms
+     ✓ no hand of the game opens the card: a whole hand played by the made-up player's hands gives the shop no press  3482ms
+     ✓ the spot under the fingertip is the spot the print gives for that u and v, for every tag and tile of the first view 15ms
+     × once the fingertip has left the tapped plate's rectangle the tiles light under it again, there too (B1305, 3) 9ms
+     ✓ a tap is the finger coming onto the face; resting on it, coming from behind it, a full hand or a card swung into the finger is none 19ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/shop.cardhands.test.ts > the house card under the player's hands > after BACK or BUY is tapped no tile is lit while the fingertip has not left the rectangle where the tapped plate stood (B1305, 3)
+AssertionError: in-hand: expected [ …(17) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "in-hand, tick 499, after shop.back: shop.hover:tonic, lit tonic",
++   "in-hand, tick 500, after shop.back: no press, lit tonic",
++   "in-hand, tick 501, after shop.back: no press, lit tonic",
++   "in-hand, tick 502, after shop.back: no press, lit tonic",
++   "in-hand, tick 503, after shop.back: no press, lit tonic",
++   "in-hand, tick 504, after shop.back: no press, lit tonic",
++   "in-hand, tick 505, after shop.back: no press, lit tonic",
++   "in-hand, tick 506, after shop.back: no press, lit tonic",
++   "in-hand, tick 507, after shop.back: no press, lit tonic",
++   "in-hand, tick 508, after shop.back: no press, lit tonic",
++   "in-hand, tick 509, after shop.back: no press, lit tonic",
++   "in-hand, tick 510, after shop.back: no press, lit tonic",
++   "in-hand, tick 511, after shop.back: no press, lit tonic",
++   "in-hand, tick 512, after shop.back: no press, lit tonic",
++   "in-hand, tick 513, after shop.back: no press, lit tonic",
++   "in-hand, tick 514, after shop.back: no press, lit tonic",
++   "in-hand, tick 515, after shop.back: no press, lit tonic",
++ ]
+
+ ❯ tests/shop.cardhands.test.ts:136:25
+    134|       expect(ticksOnIt["shop.buy"], name).toBeGreaterThan(3);
+    135|       expect(ticksOnIt["shop.back"], name).toBeGreaterThan(3);
+    136|       expect(lit, name).toEqual([]);
+       |                         ^
+    137|     }
+    138|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL   unit  tests/shop.cardhands.test.ts > a fingertip against the card > once the fingertip has left the tapped plate's rectangle the tiles light under it again, there too (B1305, 3)
+AssertionError: back, lifting -0.002: expected [ 'shop.hover:peanuts' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "shop.hover:peanuts",
++ ]
+
+ ❯ tests/shop.cardhands.test.ts:283:126
+    281|       // still over the rectangle, at pointing distance: it moves abou…
+    282|       let r = tapped();
+    283|       for (const off of [-0.002, 0.01, 0.02, 0.04]) expect(hovers(r.po…
+       |                                                                                                                              ^
+    284|       for (const s of inside) expect(hovers(r.point(s.u, s.v, 0.02)), …
+    285|       // off the rectangle, over another tile: that tile is lit
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 9 passed (11)
+   Start at  05:11:46
+   Duration  8.31s (transform 1.26s, setup 0ms, import 1.63s, tests 6.48s, environment 0ms)
+

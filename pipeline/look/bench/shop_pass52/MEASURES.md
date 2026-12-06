@@ -988,3 +988,28 @@ picture of its own (a die) is left.
   expected [ 'shop.hover:peanuts' ] to deeply equal []").
 - BUY does not shut the big view today (src/shop/menu.ts `tapBuyButton` leaves the view), so in the takes only
   BACK shows it; BUY is covered by the reader's own test.
+
+## B1305 (3): read on the two merges, pushed, drawn, 05:16 to 05:42 UTC
+
+- On c69c608fd67c55501158027c7ed6b28b25ccc57e itself: the shop's 47 files 563 of 563, 180.22 s. On the merge
+  51ea1e58ee7b80fe3877c0a3a9c4afe9e4033268 (c69c608f + fd6285a43d3bc3f9c0536b1be5f0667ab40278a9): tsc 0; the three
+  whole-night files 22 of 22, 126.84 s; the nine tests/talk* files 160 of 160, 337.16 s. On the scratch
+  bbfe32b8c5a8cf15bfaa6d565434cf9fc3107448 (the heads' c05cb12fa07821d796baff1e361bb065b7cceaa7, merge 7, +
+  c69c608f): tsc 0; 22 of 22, 127.77 s; 160 of 160, 341.08 s; the shop's 563 of 563, 176.31 s. Trees clean,
+  expected failures 0, skips 0 in each. This reads step A (8b355b33) on merge 7 as well.
+- Pushed as the merge a01c30623b5c60465d7b26e157e88d0b3f35ea64 (parents the notes dbbdc825 and c69c608f; the tree
+  is c69c608f's with this file's later lines; tsc 0).
+- Drawn 05:38 to 05:40 UTC, rough tier, from the heads' f9299b355ec62d55d51a4058715d5d5f56a42c8a (merge 8): before
+  = scratch 88c631cae5a0304da7d9b051c45c9bd415914994 (+ dbbdc825), after = scratch
+  7306ee13104f39400d5f34b2139f26cde0ece703 (+ a01c3062); never pushed; trees clean after (0, 0). The still
+  `cardhands.mjs --plays in-hand --whats back` (two ticks after BACK), both lenses: before, the seventh tile
+  (tonic) is drawn with the pointed-at frame under the fingertip; after, no tile is. Pixels that differ between
+  the two, read on the tool's own PNGs (not committed; the committed pictures are their JPEG q90): 8,557 of
+  921,600 at the read lens, 1,423 at the eyes' lens. Proofs: pipeline/look/bench/shop_pass57 (1.07 MB, no PNG).
+
+## B1317 (7): the one-of-each frame's triangles on the heads' merge 8, read 05:39 UTC
+
+- `manybought.mjs --tier rough --things camera --one-of-each` on the scratch 7306ee13 (heads f9299b35 + a01c3062),
+  tree clean: the whole frame 98 draws, 197,066 triangles (201,961 on the heads' e8f72fa8 at 04:45 UTC: 4,895
+  fewer). Under the bar of 200,000 by 2,934. Of them the shop's own 14,678 in 10 draws (the bought things alone
+  7,332 in 8 draws; the one still shape 15 things / 5,652 triangles; the one shadow shape 21 things / 7,334).
