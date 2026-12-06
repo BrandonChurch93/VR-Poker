@@ -20,11 +20,13 @@
 // 28 mm from the whiskey bottle's axis, moved the bottle 6.0 mm.
 import { afterEach, describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
-import type { Vec3, World } from "../src/core/world";
+import type { InputSource, Vec3, World } from "../src/core/world";
 import { dist } from "../src/hands/math";
 import type { TablePort } from "../src/hands/port";
 import { BOUND, HOVER } from "../src/hands/sources/mouse";
 import { tablePort } from "../src/hands/table-port";
+import { cardsAt } from "../src/scenes/table/cards";
+import { ROWS } from "../src/scenes/table/layout";
 import { readTheList } from "../src/sound/testing/listread";
 import { LONG, bench, hz, ownThings } from "./hands.mouse-reach.bench";
 
@@ -281,6 +283,156 @@ describe("a thing laid by the mouse where another stands (the lead's B1545, 3)",
           `${say}: the largest step of a wrist in the last stroke, mm`,
         ).toBeLessThanOrEqual(STROKE_STEP_MM);
       }
+    },
+    LONG,
+  );
+
+  it(
+    "a glass let go over his row is laid outside it, and the fan then lies in its row 0.0 mm from its place (the lead's B1603, 4)",
+    async () => {
+      const read = await readTheList();
+      console.log(`list read: ${read.said}`);
+      HOVER.onArm = true;
+      BOUND.on = true;
+      const feltY = config.seat.tableHeightM;
+      // the night goes on from his ante to his turn, his five cards dealt into his row by the game
+      const dealt = (b: ReturnType<typeof bench>) => {
+        const pressed: string[] = [];
+        const source: InputSource = {
+          name: b.mouse.name,
+          at: (tick, w) => {
+            const from = b.mouse.at(tick, w);
+            return pressed.length
+              ? { ...from, presses: [...from.presses, ...pressed.splice(0)] }
+              : from;
+          },
+        };
+        b.engine.setSource(source);
+        pressed.push(
+          `move:${JSON.stringify({ do: "push_stacks", stacks: config.game.anteStacks })}`,
+        );
+        for (
+          let i = 0;
+          i < 400 &&
+          !(
+            b.world.game.pending?.actor === "You" &&
+            b.world.game.pending.what === "turn"
+          );
+          i++
+        )
+          b.step(30);
+        expect(b.world.game.pending?.what).toBe("turn");
+        return cardsAt(b.world.things, "row", "You").map(
+          (t) => [...t.p] as Vec3,
+        );
+      };
+      // THE FAN'S PLACE: his row on the same night with no hand's doing before the deal
+      const plain = dealt(bench("right"));
+      expect(plain.length).toBe(5);
+      // the row's outline: the five cards as they lie (0.0635 m by 0.089 m each, src/scenes/table/kinds.ts)
+      const x0 = Math.min(...plain.map((c) => c[0])) - 0.0635 / 2;
+      const x1 = Math.max(...plain.map((c) => c[0])) + 0.0635 / 2;
+      const z0 = Math.min(...plain.map((c) => c[2])) - 0.089 / 2;
+      const z1 = Math.max(...plain.map((c) => c[2])) + 0.089 / 2;
+      const asked: {
+        id: string;
+        at: [number, number];
+        gave: [number, number] | null;
+      }[] = [];
+      const port: TablePort = tablePort.freePlace
+        ? {
+            ...tablePort,
+            freePlace: (world, id, at) => {
+              const gave = tablePort.freePlace!(world, id, at);
+              asked.push({ id, at: [at[0], at[1]], gave });
+              return gave;
+            },
+          }
+        : tablePort;
+      const b = bench("right", port);
+      const glass = "glass.You";
+      const stoodAt = [...tablePort.shape(b.world, glass)!.p] as Vec3;
+      expect(b.take(glass), "his glass: taken").not.toBeNull();
+      const at = ROWS.You.at;
+      expect(
+        b.to([at[0], feltY, at[1]], 0.0001),
+        "the middle of his row is in the frame",
+      ).toBe(true);
+      b.step(90);
+      expect(b.holder(glass), "his glass: held over his row").not.toBeNull();
+      const heldAt = [...tablePort.shape(b.world, glass)!.p] as Vec3;
+      b.mouse.push(b.world.tick, { type: "up" });
+      // where the glass first stands still in no hand, and at which tick from the button's up
+      let first: Vec3 | null = null;
+      let firstTick = -1;
+      let was = heldAt;
+      let still = 0;
+      for (let i = 1; i <= 300; i++) {
+        b.step(1);
+        const now = [...tablePort.shape(b.world, glass)!.p] as Vec3;
+        still =
+          b.holder(glass) === null && dist(now, was) < 1e-6 ? still + 1 : 0;
+        if (first === null && still >= 5) {
+          first = now;
+          firstTick = i - 4;
+        }
+        was = now;
+      }
+      const ask = asked.filter((a) => a.id === glass).pop();
+      const g = tablePort.shape(b.world, glass)!;
+      const laid = [...g.p] as Vec3;
+      const dx = Math.max(x0 - laid[0], 0, laid[0] - x1);
+      const dz = Math.max(z0 - laid[2], 0, laid[2] - z1);
+      const out = (Math.hypot(dx, dz) - g.radius) * 1000;
+      const answerOut = ask?.gave
+        ? (Math.hypot(
+            Math.max(x0 - ask.gave[0], 0, ask.gave[0] - x1),
+            Math.max(z0 - ask.gave[1], 0, ask.gave[1] - z1),
+          ) -
+            g.radius) *
+          1000
+        : null;
+      const cards = dealt(b);
+      const offs = cards.map((c, i) => dist(c, plain[i]) * 1000);
+      const glassThen = [...tablePort.shape(b.world, glass)!.p] as Vec3;
+      // the fan taken up by the pointer on its first card, held, and let go by the hand at rest
+      const s = b.mouse.screenOf(cards[0])!;
+      b.mouse.push(b.world.tick, { type: "move", x: s[0], y: s[1] });
+      b.step(20);
+      b.mouse.push(b.world.tick, { type: "down" });
+      b.step(120);
+      const held = [b.world.hands.left.holds, b.world.hands.right.holds];
+      b.mouse.push(b.world.tick, { type: "up" });
+      b.step(120);
+      const again = cardsAt(b.world.things, "row", "You").map(
+        (t) => [...t.p] as Vec3,
+      );
+      const offsAgain = again.map((c, i) => dist(c, plain[i]) * 1000);
+      const glassLast = [...tablePort.shape(b.world, glass)!.p] as Vec3;
+      console.log(
+        `his glass (stood at (${stoodAt[0].toFixed(4)}, ${stoodAt[2].toFixed(4)})) held at (${heldAt.map((v) => v.toFixed(4)).join(", ")}) and let go over the middle of his row (${at[0]}, ${at[1]}) (${tablePort.freePlace ? `the table's own call: asked at (${ask ? ask.at.map((v) => v.toFixed(4)).join(", ") : "nothing"}), answered (${ask?.gave ? ask.gave.map((v) => v.toFixed(4)).join(", ") : "no place"}), the answer's outline ${answerOut === null ? "none" : answerOut.toFixed(2)} mm from the row's outline` : "no call of the table's in this tree"}): first stood still at (${first ? first.map((v) => v.toFixed(4)).join(", ") : "nowhere"}) ${firstTick} ticks after the button's up; 300 ticks after it lies at (${laid[0].toFixed(4)}, ${laid[1].toFixed(4)}, ${laid[2].toFixed(4)}), its outline ${out.toFixed(2)} mm from the row's outline (x ${x0.toFixed(4)} to ${x1.toFixed(4)}, z ${z0.toFixed(4)} to ${z1.toFixed(4)}; under 0 is inside it); his cards dealt after: ${cards.length} in his row, from the fan's place ${offs.map((v) => v.toFixed(2)).join(", ")} mm, the glass moved by the deal ${(dist(glassThen, laid) * 1000).toFixed(3)} mm; the fan taken up (in the hands: ${held.join(", ")}) and let go at rest: ${again.length} in his row, from the fan's place ${offsAgain.map((v) => v.toFixed(2)).join(", ")} mm, the glass moved ${(dist(glassLast, glassThen) * 1000).toFixed(3)} mm`,
+      );
+      expect(
+        out,
+        "his glass's outline from his row's outline, mm",
+      ).toBeGreaterThanOrEqual(CLEAR_M * 1000);
+      // (the table's side of the row: its call answers no place inside the fan's row, with the 5 mm around it)
+      if (tablePort.freePlace)
+        expect(
+          answerOut,
+          "the table's answer for the glass, its outline from his row's outline, mm",
+        ).toBeGreaterThanOrEqual(CLEAR_M * 1000);
+      expect(cards.length, "his cards dealt into his row").toBe(5);
+      expect(
+        Math.max(...offs),
+        "a dealt card from the fan's place, mm",
+      ).toBeLessThanOrEqual(0.05);
+      expect(held, "the fan in a hand").toContain("fan.You");
+      expect(again.length, "his cards laid in his row again").toBe(5);
+      expect(
+        Math.max(...offsAgain),
+        "a card of the fan let go at rest from the fan's place, mm",
+      ).toBeLessThanOrEqual(0.05);
     },
     LONG,
   );
