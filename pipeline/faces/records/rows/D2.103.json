@@ -2,19 +2,19 @@
  "id": "D2.103",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.855,
+ "frames": 52,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.D2.103.timing.passed",
+  "file": "public/audio/opus/voice/D2.103.json",
+  "sha": "b487d7994a68acc6"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,15 +22,15 @@
    "word": "He",
    "sounds": "HH IY1",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.213
+   "start": 0.061,
+   "end": 0.161
   },
   {
    "word": "left",
    "sounds": "L EH1 F T",
    "from": "dictionary",
-   "start": 0.28,
-   "end": 0.547
+   "start": 0.244,
+   "end": 0.55
   }
  ],
  "sounds": [
@@ -39,48 +39,48 @@
    "sound": "HH",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.108
+   "start": 0,
+   "end": 0.082
   },
   {
    "word": 0,
    "sound": "IY1",
    "closed": false,
    "teeth": false,
-   "start": 0.108,
-   "end": 0.213
+   "start": 0.082,
+   "end": 0.161
   },
   {
    "word": 1,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.28,
-   "end": 0.328
+   "start": 0.244,
+   "end": 0.299
   },
   {
    "word": 1,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 0.328,
-   "end": 0.43
+   "start": 0.299,
+   "end": 0.417
   },
   {
    "word": 1,
    "sound": "F",
    "closed": false,
    "teeth": true,
-   "start": 0.43,
-   "end": 0.499
+   "start": 0.417,
+   "end": 0.495
   },
   {
    "word": 1,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.499,
-   "end": 0.547
+   "start": 0.495,
+   "end": 0.55
   }
  ],
  "closures": 0,
@@ -99,5 +99,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/D2.103.wav"
 }

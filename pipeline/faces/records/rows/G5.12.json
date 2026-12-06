@@ -2,19 +2,19 @@
  "id": "G5.12",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 1.03,
+ "frames": 63,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.G5.12.timing.passed",
+  "file": "public/audio/opus/voice/G5.12.json",
+  "sha": "34cca30678bf00af"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,15 +22,15 @@
    "word": "We're",
    "sounds": "W IY1 R",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.413
+   "start": 0.07,
+   "end": 0.25
   },
   {
    "word": "even",
    "sounds": "IY1 V IH0 N",
    "from": "dictionary",
-   "start": 0.48,
-   "end": 0.747
+   "start": 0.33,
+   "end": 0.73
   }
  ],
  "sounds": [
@@ -39,56 +39,56 @@
    "sound": "W",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.151
+   "start": 0.008,
+   "end": 0.109
   },
   {
    "word": 0,
    "sound": "IY1",
    "closed": false,
    "teeth": false,
-   "start": 0.151,
-   "end": 0.33
+   "start": 0.109,
+   "end": 0.205
   },
   {
    "word": 0,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.33,
-   "end": 0.413
+   "start": 0.205,
+   "end": 0.25
   },
   {
    "word": 1,
    "sound": "IY1",
    "closed": false,
    "teeth": false,
-   "start": 0.48,
-   "end": 0.572
+   "start": 0.33,
+   "end": 0.468
   },
   {
    "word": 1,
    "sound": "V",
    "closed": false,
    "teeth": true,
-   "start": 0.572,
-   "end": 0.633
+   "start": 0.468,
+   "end": 0.56
   },
   {
    "word": 1,
    "sound": "IH0",
    "closed": false,
    "teeth": false,
-   "start": 0.633,
-   "end": 0.698
+   "start": 0.56,
+   "end": 0.656
   },
   {
    "word": 1,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.698,
-   "end": 0.747
+   "start": 0.656,
+   "end": 0.73
   }
  ],
  "closures": 0,
@@ -107,5 +107,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/G5.12.wav"
 }

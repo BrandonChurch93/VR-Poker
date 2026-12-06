@@ -2,15 +2,15 @@
  "id": "G5.r01",
  "man": "Sal",
  "route": "pulses",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 3.285,
+ "frames": 198,
  "timing": {
-  "from": "silent",
+  "from": "pulses",
   "checked": false,
   "field": null,
-  "file": null,
-  "sha": null
+  "file": "public/audio/opus/voice/G5.r01.json",
+  "sha": "d81032fd5646ec9d"
  },
  "lead": {
   "seconds": 0,
@@ -21,14 +21,14 @@
  "sounds": [],
  "closures": 0,
  "lipToTeeth": 0,
- "pastTop": 6,
+ "pastTop": 36,
  "wordless": [
   {
    "sound": "laugh",
    "size": 1,
    "from": 1,
-   "to": 71,
-   "pulses": 4
+   "to": 196,
+   "pulses": 11
   }
  ],
  "leanedOn": [],
@@ -40,8 +40,9 @@
   ]
  ],
  "warnings": [
-  "6 values were past the top of a shape's range before they were kept inside it"
+  "36 values were past the top of a shape's range before they were kept inside it"
  ],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/G5.r01.wav"
 }

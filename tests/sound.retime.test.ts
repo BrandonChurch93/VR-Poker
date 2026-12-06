@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { TIMING, STATE, BY, SECOND_WAY, timeRow, toolFault, fitToSound, charactersFromAligned, heardAsToolWords, leadingSyllables, WORDLESS_START, mayHaveWordlessStart, wordlessRuleOf, wordsOfTiming, soundOfSamples } from "../pipeline/sound/lib/retime.mjs";
+import { TIMING, STATE, BY, SECOND_WAY, namedForSecondWay, namedRuleOf, timeRow, toolFault, fitToSound, charactersFromAligned, heardAsToolWords, leadingSyllables, WORDLESS_START, mayHaveWordlessStart, wordlessRuleOf, wordsOfTiming, soundOfSamples } from "../pipeline/sound/lib/retime.mjs";
 // @ts-expect-error a plain module with no types
 import { readAligned, firstWordGap, heldForItsWords, isRestCut } from "../pipeline/sound/timing.mjs";
 // @ts-expect-error a plain module with no types
@@ -333,6 +333,42 @@ describe("the second way: a hearing's word times place the words the tool could 
     const v = timeRow(line(came), { words: badTool() }, snd);
     expect(v.passed).toBe(false);
     expect(v.state).toBe(STATE.untimed);
+  });
+
+  // The lead's rulings B1301 (2) and B1311 (2), Dec 5, 2026: the rows the forced aligner could not place are put to
+  // the hearing at no cost whatever their count of words. The rows are a list, and only the lead adds to it.
+  it("a row of two words the lead named is placed by a hearing; the same row not named stays on the service's times", () => {
+    const two = "Still you.";
+    const cameTwo = chars(two, 0.1, 0.08);
+    const badTwo = () => tool(two, 0.1, 0.08, 0.02).map((w, i, all) => (i === all.length - 1 ? { ...w, score: 0 } : w));
+    const heardTwo = [
+      { w: "Still", start: 0.1, end: 0.5 },
+      { w: "you.", start: 0.5, end: 0.86 },
+    ];
+    const s2 = sound(0.08, 0.95);
+    const hearings = [{ model: "small.en", words: heardTwo }];
+    const notNamed = timeRow(line(cameTwo), { words: badTwo() }, s2, TIMING, { hearings });
+    expect(notNamed.passed).toBe(false);
+    expect(notNamed.state).toBe(STATE.untimed);
+    const named = timeRow(line(cameTwo), { words: badTwo() }, s2, TIMING, { hearings, named: true });
+    expect(named.passed).toBe(true);
+    expect(named.state).toBe(STATE.second);
+    expect(named.secondWay).toEqual({ model: "small.en", rule: SECOND_WAY.named.rule, tried: ["small.en"] });
+    expect(named.wordTimes).toEqual(heardTwo);
+    expect(named.why).toContain(SECOND_WAY.named.rule);
+    // A named row whose hearing is not its words, one for one, stays not timed.
+    const other = timeRow(line(cameTwo), { words: badTwo() }, s2, TIMING, { hearings: [{ model: "small.en", words: [{ w: "Steel", start: 0.1, end: 0.5 }, heardTwo[1]] }], named: true });
+    expect(other.passed).toBe(false);
+    expect(other.state).toBe(STATE.untimed);
+  });
+
+  it("the named rows are the seven the hearing placed on Dec 5, 2026, and no other; D1.13 carries its own mail", () => {
+    expect(SECOND_WAY.named.rows).toEqual(["A9.11", "A9.20", "A13.06", "B6.04", "C11.06", "D1.13", "D1.17"]);
+    expect(SECOND_WAY.named.rule).toContain("B1301 (2)");
+    expect(namedRuleOf("A9.11")).toBe(SECOND_WAY.named.rule);
+    expect(namedRuleOf("D1.13")).toContain("B1315 (5)");
+    expect(namedForSecondWay("A9.11")).toBe(true);
+    expect(namedForSecondWay("A3.16")).toBe(false);
   });
 
   it("a line of five words the tool is not sure of is placed by the first hearing that holds, and the row says so", () => {

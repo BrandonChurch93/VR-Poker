@@ -2,19 +2,19 @@
  "id": "C15.05",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.54,
+ "frames": 33,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.C15.05.timing.passed",
+  "file": "public/audio/opus/voice/C15.05.json",
+  "sha": "a546d3dea1c16fc0"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,8 +22,8 @@
    "word": "No",
    "sounds": "N OW1",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.213
+   "start": 0.166,
+   "end": 0.312
   }
  ],
  "sounds": [
@@ -32,16 +32,16 @@
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.12
+   "start": 0.104,
+   "end": 0.209
   },
   {
    "word": 0,
    "sound": "OW1",
    "closed": false,
    "teeth": false,
-   "start": 0.12,
-   "end": 0.213
+   "start": 0.209,
+   "end": 0.312
   }
  ],
  "closures": 0,
@@ -60,5 +60,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/C15.05.wav"
 }

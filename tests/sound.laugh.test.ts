@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
 import { LAUGH9, SENT_BEFORE, isLaugh9Row, laugh9Charged, laugh9Guard, laughWhy, roadRow, laughEnd, laughWords, laughLevel, isLaughToken, isLaughTrial, laughSyllables, LAUGH_SYLLABLES, laughShape, LAUGH_SHAPE } from "../pipeline/sound/lib/laugh.mjs";
 // @ts-expect-error a plain module with no types
-import { FILES as READ_FILES, readAll } from "../pipeline/sound/laughread.mjs";
+import { FILES as READ_FILES, readSome } from "../pipeline/sound/laughread.mjs";
 // @ts-expect-error a plain module with no types
 import { decode } from "../pipeline/sound/lib/files.mjs";
 // @ts-expect-error a plain module with no types
@@ -306,23 +306,44 @@ describe("three more rows of the description: the pitch's fall, what lies betwee
     expect(String(h.note)).toContain("Brandon's ear rules");
   });
 
-  it("the eight files read as sent to the lead on Dec 5, 2026, 10:23 AM MT, and the written reading holds the same numbers", () => {
-    const rows = readAll() as { name: string; file: string; shape: { syllables: number; pitched: number; firstHz: number; lastHz: number; fallSemitones: number; between: { seconds: number; voiced: number; breathed: number; silent: number }; spread: { byFirstTop: number; byHighestTop: number } } }[];
-    expect(rows.map((r) => r.name)).toEqual(["Sal F1.03", "Donnie F1.33", "Vince A", "Vince B", "Vince C", "Vince D", "Donnie F1.31", "Sal D2.10"]);
-    expect(READ_FILES.find((f: { name: string }) => f.name === "Vince C").file).toBe("audio/trials/laugh9/c-take2-cut/cuts/C6.21.wav");
-    const line = (r: (typeof rows)[number]) => [r.shape.syllables, r.shape.pitched, r.shape.firstHz, r.shape.lastHz, r.shape.fallSemitones, r.shape.between.seconds, r.shape.between.voiced, r.shape.between.breathed, r.shape.between.silent, r.shape.spread.byFirstTop, r.shape.spread.byHighestTop];
-    expect(Object.fromEntries(rows.map((r) => [r.name, line(r)]))).toEqual({
-      "Sal F1.03": [26, 20, 336, 245, -5.5, 3.6, 26, 36, 38, 4.62, 4.62],
-      "Donnie F1.33": [30, 30, 276, 189, -6.6, 3.39, 27, 50, 22, 2, 2.22],
-      "Vince A": [5, 5, 375, 222, -9.1, 0.51, 73, 18, 10, 2.16, 2.16],
-      "Vince B": [12, 11, 375, 248, -7.2, 1.52, 48, 28, 24, 2.36, 2.36],
-      "Vince C": [14, 13, 387, 240, -8.3, 1.63, 44, 34, 22, 2.27, 1.36],
-      "Vince D": [8, 8, 312, 190, -8.6, 1.23, 37, 24, 40, 2.04, 2.04],
-      "Donnie F1.31": [8, 8, 356, 227, -7.8, 0.82, 45, 32, 23, 2.47, 2.18],
-      "Sal D2.10": [9, 6, 271, 350, 4.4, 0.32, 19, 50, 31, 5.35, 5.35],
-    });
+  // The eight files are read in two halves, each a test of its own: on an idle machine the eight in one test took
+  // 24.6 s (alone) and 25.3 s (among this owner's files) of the 30 s limit, over the 20 s the lead named, and the
+  // limit stands (the lead's mails B1301 (5) and B1311 (4), Dec 5, 2026). The numbers, the names, their order and the
+  // written reading are what they were: every one of the eight is still read and still held to its row.
+  type ReadRow = { name: string; file: string; shape: { syllables: number; pitched: number; firstHz: number; lastHz: number; fallSemitones: number; between: { seconds: number; voiced: number; breathed: number; silent: number }; spread: { byFirstTop: number; byHighestTop: number } } };
+  const line = (r: ReadRow) => [r.shape.syllables, r.shape.pitched, r.shape.firstHz, r.shape.lastHz, r.shape.fallSemitones, r.shape.between.seconds, r.shape.between.voiced, r.shape.between.breathed, r.shape.between.silent, r.shape.spread.byFirstTop, r.shape.spread.byHighestTop];
+  const READ_AS_SENT: Record<string, number[]> = {
+    "Sal F1.03": [26, 20, 336, 245, -5.5, 3.6, 26, 36, 38, 4.62, 4.62],
+    "Donnie F1.33": [30, 30, 276, 189, -6.6, 3.39, 27, 50, 22, 2, 2.22],
+    "Vince A": [5, 5, 375, 222, -9.1, 0.51, 73, 18, 10, 2.16, 2.16],
+    "Vince B": [12, 11, 375, 248, -7.2, 1.52, 48, 28, 24, 2.36, 2.36],
+    "Vince C": [14, 13, 387, 240, -8.3, 1.63, 44, 34, 22, 2.27, 1.36],
+    "Vince D": [8, 8, 312, 190, -8.6, 1.23, 37, 24, 40, 2.04, 2.04],
+    "Donnie F1.31": [8, 8, 356, 227, -7.8, 0.82, 45, 32, 23, 2.47, 2.18],
+    "Sal D2.10": [9, 6, 271, 350, 4.4, 0.32, 19, 50, 31, 5.35, 5.35],
+  };
+  const READ_ORDER = ["Sal F1.03", "Donnie F1.33", "Vince A", "Vince B", "Vince C", "Vince D", "Donnie F1.31", "Sal D2.10"];
+  const READ_HALVES: [number, number][] = [[0, 2], [2, 8]];
+  const readHalf = (from: number, to: number) => {
+    const rows = readSome(from, to) as ReadRow[];
+    expect(rows.map((r) => r.name)).toEqual(READ_ORDER.slice(from, to));
+    expect(Object.fromEntries(rows.map((r) => [r.name, line(r)]))).toEqual(Object.fromEntries(READ_ORDER.slice(from, to).map((n) => [n, READ_AS_SENT[n]])));
     const written = JSON.parse(readFileSync(join(root, "audio/trials/laugh9/reading.json"), "utf8"));
-    expect(written.rows.map((r: { name: string; shape: unknown; syllables: unknown }) => [r.name, r.shape, r.syllables])).toEqual(rows.map((r) => [r.name, JSON.parse(JSON.stringify(r.shape)), JSON.parse(JSON.stringify((r as unknown as { syllables: unknown }).syllables))]));
+    expect(written.rows.slice(from, to).map((r: { name: string; shape: unknown; syllables: unknown }) => [r.name, r.shape, r.syllables])).toEqual(rows.map((r) => [r.name, JSON.parse(JSON.stringify(r.shape)), JSON.parse(JSON.stringify((r as unknown as { syllables: unknown }).syllables))]));
+    return written;
+  };
+
+  it("the eight files read as sent to the lead on Dec 5, 2026, 10:23 AM MT, the first two (the longest), and the written reading holds the same numbers", () => {
+    expect(READ_FILES.map((f: { name: string }) => f.name)).toEqual(READ_ORDER);
+    expect(Object.keys(READ_AS_SENT)).toEqual(READ_ORDER);
+    expect(READ_HALVES.flat()).toEqual([0, 2, 2, READ_ORDER.length]);
+    expect(READ_FILES.find((f: { name: string }) => f.name === "Vince C").file).toBe("audio/trials/laugh9/c-take2-cut/cuts/C6.21.wav");
+    const written = readHalf(...READ_HALVES[0]);
+    expect(written.rows.length).toBe(READ_ORDER.length);
     expect(written.what).toContain("not a gate");
+  });
+
+  it("the eight files read as sent: the other six, by the same reading and held to the same written file", () => {
+    readHalf(...READ_HALVES[1]);
   });
 });

@@ -2,19 +2,19 @@
  "id": "D5.08",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.333,
- "frames": 81,
+ "silent": false,
+ "seconds": 2.45,
+ "frames": 148,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.D5.08.timing.passed",
+  "file": "public/audio/opus/voice/D5.08.json",
+  "sha": "d7b6e6b315b1b7a4"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 2,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,22 +22,22 @@
    "word": "Kid",
    "sounds": "K IH1 D",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.23
+   "start": 0.83,
+   "end": 1.07
   },
   {
    "word": "you're",
    "sounds": "Y UH1 R",
    "from": "dictionary",
-   "start": 0.331,
-   "end": 0.632
+   "start": 1.63,
+   "end": 1.79
   },
   {
    "word": "humming",
    "sounds": "HH AH1 M IH0 NG",
    "from": "dictionary",
-   "start": 0.682,
-   "end": 1.033
+   "start": 1.87,
+   "end": 2.19
   }
  ],
  "sounds": [
@@ -46,94 +46,102 @@
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.116
+   "start": 0.768,
+   "end": 0.888
   },
   {
    "word": 0,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.116,
-   "end": 0.194
+   "start": 0.888,
+   "end": 1.012
   },
   {
    "word": 0,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.194,
-   "end": 0.23
+   "start": 1.012,
+   "end": 1.07
   },
   {
    "word": 1,
    "sound": "Y",
    "closed": false,
    "teeth": false,
-   "start": 0.331,
-   "end": 0.395
+   "start": 1.568,
+   "end": 1.664
   },
   {
    "word": 1,
    "sound": "UH1",
    "closed": false,
    "teeth": false,
-   "start": 0.395,
-   "end": 0.557
+   "start": 1.664,
+   "end": 1.75
   },
   {
    "word": 1,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.557,
-   "end": 0.632
+   "start": 1.75,
+   "end": 1.79
   },
   {
    "word": 2,
    "sound": "HH",
    "closed": false,
    "teeth": false,
-   "start": 0.682,
-   "end": 0.713
+   "start": 1.87,
+   "end": 1.898
   },
   {
    "word": 2,
    "sound": "AH1",
    "closed": false,
    "teeth": false,
-   "start": 0.713,
-   "end": 0.829
+   "start": 1.898,
+   "end": 2.004
   },
   {
    "word": 2,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 0.829,
-   "end": 0.89
+   "start": 2.004,
+   "end": 2.06
   },
   {
    "word": 2,
    "sound": "IH0",
    "closed": false,
    "teeth": false,
-   "start": 0.89,
-   "end": 0.971
+   "start": 2.06,
+   "end": 2.134
   },
   {
    "word": 2,
    "sound": "NG",
    "closed": false,
    "teeth": false,
-   "start": 0.971,
-   "end": 1.033
+   "start": 2.134,
+   "end": 2.19
   }
  ],
  "closures": 1,
  "lipToTeeth": 0,
  "pastTop": 0,
- "wordless": [],
+ "wordless": [
+  {
+   "sound": "cough",
+   "size": 0.75,
+   "from": 1,
+   "to": 47,
+   "pulses": 2
+  }
+ ],
  "leanedOn": [
   "Kid",
   "humming"
@@ -147,5 +155,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/D5.08.wav"
 }
