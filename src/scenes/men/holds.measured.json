@@ -5,9 +5,9 @@
     "vince-head.rough.glb": "dbeba425921aeac388700c88304013c18a667974a5d19a23796da244ef4473c9",
     "vince-body.film.glb": "241d47ece3054ee99fb84e88e94d837c8f46678347ee66ce9d4f4103f2eae814",
     "vince-head.film.glb": "fabb442c8a7ed04098baf5f20c82dade6a4500d0e829527eed6766adb2385b98",
-    "donnie-body.rough.glb": "a67c7dfb238c98ecf14a86e8ed56d2a3d1cc84a5b12955f30b920c7291681062",
+    "donnie-body.rough.glb": "2b216b6dc082c36e7509a52698e9b6d2df5074b7575a5b28343a35c946c72fd0",
     "donnie-head.rough.glb": "69c4ddda0df23aca2839c1dedd5edbc79fcfeeee7eadd7e2960f8a61f101befa",
-    "donnie-body.film.glb": "1be226463ecb6bf353be8d9f92a0c144359375b7e2130ef981e6f918f4312c84",
+    "donnie-body.film.glb": "a1cdede871aef75bbf86ebeca8a058dfcb2b6547176c8b3063478da0c8c6f895",
     "donnie-head.film.glb": "a5f1cf28088139501921ff382e02489a8493f1cec64170b403566af5aa2692c1"
   },
   "fans": {
@@ -383,8 +383,8 @@
         "rimToLipsStep": 15,
         "tiltAtLipsDeg": 50,
         "tiltMostDeg": 50,
-        "tiltMostStep": 15,
-        "liftMostMm": 414.2
+        "tiltMostStep": 19,
+        "liftMostMm": 414.3
       },
       "donnie.action.sip.2": {
         "grab": 5,
@@ -412,8 +412,8 @@
         "rimToLipsStep": 14,
         "tiltAtLipsDeg": 50,
         "tiltMostDeg": 50,
-        "tiltMostStep": 14,
-        "liftMostMm": 414.2
+        "tiltMostStep": 18,
+        "liftMostMm": 414.3
       },
       "donnie.action.sip.3": {
         "grab": 6,
@@ -438,11 +438,11 @@
         "heldStepsInBar": 24,
         "heldSteps": 24,
         "rimToLipsLeastMm": 11.2,
-        "rimToLipsStep": 15,
+        "rimToLipsStep": 21,
         "tiltAtLipsDeg": 50,
         "tiltMostDeg": 50,
-        "tiltMostStep": 21,
-        "liftMostMm": 414.2
+        "tiltMostStep": 18,
+        "liftMostMm": 414.3
       }
     }
   }
