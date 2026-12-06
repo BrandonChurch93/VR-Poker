@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.film.glb",
- "bytes": 9977532,
- "sha256": "74ff3f3dd08d3d49c8d04a0f7a75e244fae08e8fc0e4c1a29dbdfc60b4f53ffa",
+ "bytes": 9617280,
+ "sha256": "7611ca2b95615be16bf9d6822ca31e250aedca6cb17cd67b33338171fe7a98cb",
  "fit": {
   "tool": "fit.py",
   "tier": "film",
@@ -353,7 +353,7 @@
    }
   },
   "linings": {
-   "trianglesWithAPointNotSeenAtRest": 8386,
+   "trianglesWithAPointNotSeenAtRest": 7749,
    "theirPointsOutsideTheUnwrapping": 3727,
    "pointsMadeForThem": 5317,
    "ofThemDoubles": 1410,
@@ -363,7 +363,12 @@
    "trianglesWhoseSeenCornersShareNoPiece": 0,
    "fillTexel": null,
    "outerPointsWithTheSeams": 10886,
-   "trianglesThatOwnTexels": 18386
+   "trianglesThatOwnTexels": 18381,
+   "asFitPyLeftThem": {
+    "trianglesThatOwnTexels": 18386,
+    "trianglesWithAPointNotSeenAtRest": 8386
+   },
+   "note": "the two counts are the file's as it stands after nose_shut.py (the nostrils' linings dropped, one skin laid in each hole, a few islands of skin inside them dropped); asFitPyLeftThem holds fit.py's own"
   },
   "noseLinings": {
    "liningPointsOfTheNose": 941,
@@ -1158,6 +1163,256 @@
  "lipsPoint": {
   "tool": "lips_point.py",
   "file": "donnie-head.film.glb",
+  "sha256Before": "62ced28075e00186d01dd604be444a878cdb461c41a5d5bfe4fcda60176e90ab",
+  "drawsThatCarryTheLipShapes": [
+   "head"
+  ],
+  "readingBeforeMm": [
+   -1.569,
+   -90.167,
+   39.779
+  ],
+  "lipsBefore": {
+   "mouthRollUpper": {
+    "points": 1463,
+    "mostMoveMm": 6.127,
+    "meanMm": [
+     -2.592,
+     -76.371,
+     24.918
+    ],
+    "pointsWithin10In100OfTheMark": 451
+   },
+   "mouthRollLower": {
+    "points": 358,
+    "mostMoveMm": 3.622,
+    "meanMm": [
+     -0.547,
+     -103.963,
+     24.718
+    ],
+    "pointsWithin10In100OfTheMark": 154
+   }
+  },
+  "sha256": "7611ca2b95615be16bf9d6822ca31e250aedca6cb17cd67b33338171fe7a98cb",
+  "atMm": [
+   -1.36,
+   -90.01
+  ],
+  "bandOfTheMark": 0.1,
+  "readingMm": [
+   -1.396,
+   -90.075,
+   39.779
+  ],
+  "offTheAskedPlaceMm": 0.075,
+  "lips": {
+   "mouthRollUpper": {
+    "points": 1460,
+    "mostMoveMm": 6.127,
+    "meanMm": [
+     -2.504,
+     -76.364,
+     24.962
+    ],
+    "pointsWithin10In100OfTheMark": 451
+   },
+   "mouthRollLower": {
+    "points": 361,
+    "mostMoveMm": 3.622,
+    "meanMm": [
+     -0.288,
+     -103.787,
+     24.766
+    ],
+    "pointsWithin10In100OfTheMark": 154
+   }
+  },
+  "pointsChanged": 10,
+  "mostChangeOfAMoveMm": 0.0685
+ },
+ "noseShut": {
+  "tool": "nose_shut.py",
+  "file": "donnie-head.film.glb",
+  "sha256Before": "74ff3f3dd08d3d49c8d04a0f7a75e244fae08e8fc0e4c1a29dbdfc60b4f53ffa",
+  "points": 16203,
+  "places": 12818,
+  "edgesOver20MmBefore": 410,
+  "nostrils": [
+   {
+    "rimPlaces": 37,
+    "rimBoxMm": [
+     [
+      -24.9,
+      -56.3,
+      28.6
+     ],
+     [
+      -8.7,
+      -50.8,
+      41.0
+     ]
+    ],
+    "rimEdgesThatAgreeOnTheWinding": 37,
+    "newSkinAreaMm2": 87.6,
+    "pointsInside": 53,
+    "ofThemOnHisSurface": 53,
+    "everyMm": 1.5,
+    "triangles": 141,
+    "trianglesFacingAgainstHisSurface": 10,
+    "longestEdgeMm": 4.22,
+    "mostMoveInAShapeMm": {
+     "rim": 17.61,
+     "inside": 11.43
+    },
+    "theOneTexelAtUv": [
+     0.40317,
+     0.44106
+    ],
+    "itsColour255": [
+     222.0,
+     133.0,
+     129.0
+    ],
+    "itsNormalTexel255": [
+     128.0,
+     127.0,
+     255.0
+    ],
+    "seenSkinTexelsTried": 933,
+    "ofThemLightEnough": 68,
+    "pointsWhereHisPaintIsLighterThanTheTexel": 0,
+    "hisPaintMean255": [
+     210.0,
+     122.2,
+     118.8
+    ],
+    "hisPaintDarkest255": [
+     201,
+     109,
+     110
+    ],
+    "hisPaintLightest255": [
+     216,
+     133,
+     129
+    ]
+   },
+   {
+    "rimPlaces": 40,
+    "rimBoxMm": [
+     [
+      7.1,
+      -56.9,
+      29.8
+     ],
+     [
+      23.9,
+      -51.3,
+      41.5
+     ]
+    ],
+    "rimEdgesThatAgreeOnTheWinding": 40,
+    "newSkinAreaMm2": 106.1,
+    "pointsInside": 51,
+    "ofThemOnHisSurface": 51,
+    "everyMm": 1.5,
+    "triangles": 140,
+    "trianglesFacingAgainstHisSurface": 14,
+    "longestEdgeMm": 3.67,
+    "mostMoveInAShapeMm": {
+     "rim": 21.37,
+     "inside": 14.9
+    },
+    "theOneTexelAtUv": [
+     0.45149,
+     0.45978
+    ],
+    "itsColour255": [
+     223.0,
+     143.0,
+     136.0
+    ],
+    "itsNormalTexel255": [
+     129.0,
+     126.0,
+     255.0
+    ],
+    "seenSkinTexelsTried": 932,
+    "ofThemLightEnough": 37,
+    "pointsWhereHisPaintIsLighterThanTheTexel": 0,
+    "hisPaintMean255": [
+     211.7,
+     125.0,
+     122.2
+    ],
+    "hisPaintDarkest255": [
+     202,
+     114,
+     113
+    ],
+    "hisPaintLightest255": [
+     219,
+     134,
+     131
+    ]
+   }
+  ],
+  "mouthLining": {
+   "pointsWithAStretchedEdge": 78,
+   "laidAgainWithThoseRoundThem": 115,
+   "rounds": 1,
+   "ofThemPutUnderHisSurface": 69,
+   "underMm": 1.5,
+   "farthestAPointWentMm": 92.4,
+   "stillWithAStretchedEdge": 13,
+   "mostMoveInAShapeMm": {
+    "before": 18.51,
+    "after": 17.94
+   }
+  },
+  "islandsOfSkinInsideTheNostrilsDropped": {
+   "triangles": 5,
+   "at": [
+    8829,
+    8876,
+    8955,
+    9320,
+    9366
+   ]
+  },
+  "holesLeftInTheSkin": [
+   37,
+   40
+  ],
+  "pointsDropped": 667,
+  "trianglesDroppedAt": {
+   "first": 8829,
+   "last": 19573,
+   "firstThatIsNoIsland": 18656
+  },
+  "liningTriangles": {
+   "dropped": 923,
+   "laid": 281,
+   "firstAt": 18651
+  },
+  "movesUnderTheFloorDropped": {
+   "floorMm": 0.01,
+   "entries": 6870,
+   "mostOfThemMm": 0.00999
+  },
+  "mouthLiningPointsMoved": 192,
+  "pointsBefore": 16203,
+  "pointsNow": 15717,
+  "trianglesBefore": 26772,
+  "trianglesNow": 26130,
+  "bytesBefore": 9977532,
+  "bytes": 9617280,
+  "sha256": "62ced28075e00186d01dd604be444a878cdb461c41a5d5bfe4fcda60176e90ab"
+ },
+ "lipsPointBefore_b0d0b97c": {
+  "tool": "lips_point.py",
+  "file": "donnie-head.film.glb",
   "sha256Before": "74ff3f3dd08d3d49c8d04a0f7a75e244fae08e8fc0e4c1a29dbdfc60b4f53ffa",
   "drawsThatCarryTheLipShapes": [
    "head"
@@ -1189,5 +1444,10 @@
     "pointsWithin10In100OfTheMark": 154
    }
   }
- }
+ },
+ "order": [
+  "(as before, to lips_point.py)",
+  "nose_shut.py",
+  "lips_point.py --at=-1.36,-90.01"
+ ]
 }

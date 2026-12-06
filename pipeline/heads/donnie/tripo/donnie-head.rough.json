@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.rough.glb",
- "bytes": 3075348,
- "sha256": "acbd09408966672db574d7dae4f0eaf062338b709a9874a4cdb3605be770ba4f",
+ "bytes": 2966116,
+ "sha256": "8a4dc64341e114a570bea50d411446da5001bc9efcb42e391da64cc3f0daf40f",
  "fit": {
   "tool": "fit.py",
   "tier": "rough",
@@ -353,7 +353,7 @@
    }
   },
   "linings": {
-   "trianglesWithAPointNotSeenAtRest": 1426,
+   "trianglesWithAPointNotSeenAtRest": 1134,
    "theirPointsOutsideTheUnwrapping": 631,
    "pointsMadeForThem": 778,
    "ofThemDoubles": 117,
@@ -363,7 +363,12 @@
    "trianglesWhoseSeenCornersShareNoPiece": 0,
    "fillTexel": null,
    "outerPointsWithTheSeams": 3955,
-   "trianglesThatOwnTexels": 6655
+   "trianglesThatOwnTexels": 6651,
+   "asFitPyLeftThem": {
+    "trianglesThatOwnTexels": 6655,
+    "trianglesWithAPointNotSeenAtRest": 1426
+   },
+   "note": "the two counts are the file's as it stands after nose_shut.py (the nostrils' linings dropped, one skin laid in each hole, a few islands of skin inside them dropped); asFitPyLeftThem holds fit.py's own"
   },
   "noseLinings": {
    "liningPointsOfTheNose": 123,
@@ -1608,6 +1613,170 @@
   "hair_in.py",
   "paste_in.py",
   "eyes_from_his.py",
-  "lips_point.py"
- ]
+  "lips_point.py",
+  "noseShut"
+ ],
+ "noseShut": {
+  "tool": "nose_shut.py",
+  "file": "donnie-head.rough.glb",
+  "sha256Before": "acbd09408966672db574d7dae4f0eaf062338b709a9874a4cdb3605be770ba4f",
+  "points": 6111,
+  "places": 5130,
+  "edgesOver20MmBefore": 2549,
+  "nostrils": [
+   {
+    "rimPlaces": 16,
+    "rimBoxMm": [
+     [
+      -27.1,
+      -56.0,
+      28.3
+     ],
+     [
+      -9.7,
+      -50.9,
+      40.1
+     ]
+    ],
+    "rimEdgesThatAgreeOnTheWinding": 16,
+    "newSkinAreaMm2": 78.0,
+    "pointsInside": 0,
+    "ofThemOnHisSurface": 0,
+    "everyMm": 3.0,
+    "triangles": 14,
+    "trianglesFacingAgainstHisSurface": 2,
+    "longestEdgeMm": 10.21,
+    "mostMoveInAShapeMm": {
+     "rim": 10.33,
+     "inside": 0.0
+    },
+    "theOneTexelAtUv": [
+     0.43892,
+     0.28638
+    ],
+    "itsColour255": [
+     226.0,
+     132.0,
+     132.0
+    ],
+    "itsNormalTexel255": [
+     124.0,
+     131.0,
+     255.0
+    ],
+    "seenSkinTexelsTried": 243,
+    "ofThemLightEnough": 24,
+    "pointsWhereHisPaintIsLighterThanTheTexel": 0,
+    "hisPaintMean255": [
+     213.3,
+     126.6,
+     122.6
+    ],
+    "hisPaintDarkest255": [
+     206,
+     121,
+     118
+    ],
+    "hisPaintLightest255": [
+     219,
+     131,
+     129
+    ]
+   },
+   {
+    "rimPlaces": 21,
+    "rimBoxMm": [
+     [
+      7.2,
+      -56.5,
+      29.7
+     ],
+     [
+      25.0,
+      -50.5,
+      41.1
+     ]
+    ],
+    "rimEdgesThatAgreeOnTheWinding": 21,
+    "newSkinAreaMm2": 67.3,
+    "pointsInside": 0,
+    "ofThemOnHisSurface": 0,
+    "everyMm": 3.0,
+    "triangles": 19,
+    "trianglesFacingAgainstHisSurface": 6,
+    "longestEdgeMm": 8.86,
+    "mostMoveInAShapeMm": {
+     "rim": 9.78,
+     "inside": 0.0
+    },
+    "theOneTexelAtUv": [
+     0.45636,
+     0.2939
+    ],
+    "itsColour255": [
+     227.0,
+     138.0,
+     133.0
+    ],
+    "itsNormalTexel255": [
+     121.0,
+     142.0,
+     254.0
+    ],
+    "seenSkinTexelsTried": 242,
+    "ofThemLightEnough": 11,
+    "pointsWhereHisPaintIsLighterThanTheTexel": 0,
+    "hisPaintMean255": [
+     214.0,
+     127.1,
+     124.1
+    ],
+    "hisPaintDarkest255": [
+     210,
+     119,
+     118
+    ],
+    "hisPaintLightest255": [
+     223,
+     135,
+     131
+    ]
+   }
+  ],
+  "mouthLining": {
+   "pointsWithAStretchedEdge": 0
+  },
+  "islandsOfSkinInsideTheNostrilsDropped": {
+   "triangles": 4,
+   "at": [
+    791,
+    854,
+    3063,
+    3083
+   ]
+  },
+  "holesLeftInTheSkin": [
+   16,
+   21
+  ],
+  "pointsDropped": 240,
+  "trianglesDroppedAt": {
+   "first": 791,
+   "last": 7828,
+   "firstThatIsNoIsland": 6685
+  },
+  "liningTriangles": {
+   "dropped": 329,
+   "laid": 33,
+   "firstAt": 6681
+  },
+  "mouthLiningPointsMoved": 0,
+  "pointsBefore": 6111,
+  "pointsNow": 5908,
+  "trianglesBefore": 10634,
+  "trianglesNow": 10338,
+  "bytesBefore": 3075348,
+  "bytes": 2966116,
+  "sha256": "8a4dc64341e114a570bea50d411446da5001bc9efcb42e391da64cc3f0daf40f"
+ }
 }
