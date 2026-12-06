@@ -78,6 +78,7 @@
 // so the looks of a night begin on other ticks and from other points than before; the largest turn of a night
 // is another look's. The bar stays 0.30 rad and holds for each:
 //   Vince seed 1987: old pin 0.2341, new value 0.2415 rad at tick 87,092 (idle), bar 0.30 rad.
+//   Vince seed 3: old pin 0.2411, new value 0.2518 rad at tick 92,852 (idle), bar 0.30 rad.
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
@@ -99,7 +100,7 @@ const HELD: readonly Man[] = ["Vince", "Donnie"];
 const PIN_WIDTH_RAD = 0.005;
 /** What the two held men read today, radians, seeds 2 / 1987 / 3 (B734 (2)). */
 const TODAY: Record<"Vince" | "Donnie", Record<number, number>> = {
-  Vince: { 2: 0.2518, 1987: 0.2415, 3: 0.2411 },
+  Vince: { 2: 0.2518, 1987: 0.2415, 3: 0.2518 },
   Donnie: { 2: 0.246, 1987: 0.2382, 3: 0.2597 },
 };
 
