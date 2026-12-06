@@ -93,7 +93,7 @@ interface Shot { name: string; page: "studio" | "seat"; cam: Cam; hands: DrawnHa
 
 /** The shape the hands' port would hand to gripFor for a thing of a kind (src/hands/table-port.ts, shapeOf). */
 const shapeOfKind = (kind: string, count?: number): ThingShape => {
-  if (kind === "fan") return { id: "fan", kind: "fan", p: [0, 0, 0], q: [0, 0, 0, 1], radius: 0.06, halfHeight: 0.002, flat: true, where: "hand", ...(count ? { count } : {}) };
+  if (kind === "fan") return { id: "fan", kind: "fan", p: [0, 0, 0], q: [0, 0, 0, 1], radius: 0.06, halfHeight: 0.002, flat: true, where: "hand", ...(count ? { count } : {}), ...(PLAYER_FAN_STEP === undefined ? {} : { step: PLAYER_FAN_STEP }) };
   if (kind === "lamp_chain") return { id: "lamp_chain", kind: "lamp_chain", p: [0, 0, 0], q: [0, 0, 0, 1], radius: 0.004, halfHeight: 0.06, flat: false, where: "room" };
   const k = KINDS[kind];
   if (!k) throw new Error(`no kind ${kind}`);

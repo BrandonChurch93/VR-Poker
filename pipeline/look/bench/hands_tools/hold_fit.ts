@@ -203,13 +203,19 @@ const main = async () => {
   // --step: the turn from one card to the next the cards are placed at (the table's own for the player unless said);
   // --from-step, with --refit: the rows of src/hands/grips.ts that are started from were reckoned at this step, and
   // the plate of five is first turned about the fan's pivot so that the top card lies where those rows have it
+  // --slide across,up (mm), with --refit: the plate of five is then moved in the fan's own plane, across the cards and
+  // up them, which leaves the faces' way and every card's lean as they were (a wider fan's back cards clear the
+  // thumb's root and the palm this way)
   const step = Number(flag("step", String(PLAYER_FAN_STEP))), fromStep = Number(flag("from-step", String(step)));
+  const slide = nums(flag("slide", "0,0")).map((x) => x / 1000);
   if (flag("refit", "0") === "1") {
     // the hand's clay has changed: the plate of five as src/hands/grips.ts has it now is moved along the way its faces
     // look until the thumb's pad is 0.25 mm in the top card's face (the mean of the two tiers), and the rows are solved
     const clays = [await loadClay(side, "rough"), await loadClay(side, "film")];
     const thumb = Number(flag("thumb", String(fanHold(side, 5).curl[0])));
-    const row5 = { ...fanHold(side, 5), ...plateForCount(fanHold(side, 5), 5, step, fromStep) };
+    const turned = plateForCount(fanHold(side, 5), 5, step, fromStep);
+    const across = rot(turned.q, [1, 0, 0]), upCards = rot(turned.q, [0, 0, -1]);
+    const row5 = { ...fanHold(side, 5), q: turned.q, p: [0, 1, 2].map((k) => turned.p[k]! + across[k]! * slide[0]! + upCards[k]! * slide[1]!) as Vec3 };
     const faces = rot(row5.q, [0, 1, 0]);
     const at = (d: number): Pose => ({ p: [row5.p[0] + faces[0] * d, row5.p[1] + faces[1] * d, row5.p[2] + faces[2] * d], q: row5.q });
     const pad = (d: number) => clays.reduce((a, c) => a + measure(c, row5.curl.map((x, k) => (k === 0 ? thumb : x)) as FiveFingers, 0, 0, cardsAt(at(d), 5, step)).top["thumb pad"], 0) / clays.length;

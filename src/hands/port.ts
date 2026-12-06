@@ -21,6 +21,8 @@ export interface ThingShape {
   flat: boolean;
   /** The fan: how many cards are in it (a port that does not say: five). */
   count?: number;
+  /** The fan: the turn from one card to the next, radians, as the table draws it (a port that does not say: a man's fan's, 0.2). */
+  step?: number;
   /** Where it is now, as world.things says. */
   where: string;
 }
