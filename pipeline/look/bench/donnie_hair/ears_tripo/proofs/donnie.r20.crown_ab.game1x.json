@@ -1,0 +1,314 @@
+{
+ "crownIs": "hair rows with their middle above 100 mm in the head file's frame and outside the fringe window -56,58,56,100 (z > -40)",
+ "shrinkPx": 1,
+ "v1": {
+  "box": [
+   2250,
+   428,
+   2420,
+   467
+  ],
+  "px": 6630,
+  "lab": [
+   19.87,
+   11.61,
+   3.55
+  ],
+  "meanRgb": [
+   67.2,
+   42.4,
+   44.1
+  ]
+ },
+ "stills": {
+  "toPlayer picture alone": {
+   "still": "colour/laid.rough.toPlayer.png",
+   "checkout": "4f7bc1d4",
+   "page": "?mode=capture&tier=rough&preset=hand.before-draw",
+   "painted": {
+    "how": "colour",
+    "greySrgb": null
+   },
+   "fovDeg": 70,
+   "view": "toPlayer",
+   "headSha256": "d7c1c074",
+   "px": 10393,
+   "lab": [
+    13.26,
+    22.25,
+    7.23
+   ],
+   "meanRgb": [
+    63.4,
+    19.0,
+    25.0
+   ],
+   "aLessV1": 10.64,
+   "bLessV1": 3.68
+  },
+  "toPlayer grey 0.5 lit, grade 0": {
+   "still": "grey/laid.rough.toPlayer.png",
+   "checkout": "4f7bc1d4",
+   "page": "?mode=capture&tier=rough&preset=hand.before-draw&donniehair=0",
+   "painted": {
+    "how": "grey",
+    "greySrgb": 0.5
+   },
+   "fovDeg": 70,
+   "view": "toPlayer",
+   "headSha256": "d7c1c074",
+   "px": 10393,
+   "lab": [
+    44.37,
+    6.5,
+    13.94
+   ],
+   "meanRgb": [
+    126.5,
+    102.9,
+    84.4
+   ],
+   "aLessV1": -5.11,
+   "bLessV1": 10.39
+  },
+  "toPlayer lit, grade 0": {
+   "still": "q0/laid.rough.toPlayer.png",
+   "checkout": "4f7bc1d4",
+   "page": "?mode=capture&tier=rough&preset=hand.before-draw&donniehair=0",
+   "painted": null,
+   "fovDeg": 70,
+   "view": "toPlayer",
+   "headSha256": "d7c1c074",
+   "px": 10393,
+   "lab": [
+    14.98,
+    17.02,
+    10.59
+   ],
+   "meanRgb": [
+    64.7,
+    24.9,
+    20.9
+   ],
+   "aLessV1": 5.41,
+   "bLessV1": 7.04
+  },
+  "toPlayer lit, grade 0.25": {
+   "still": "q0.25/laid.rough.toPlayer.png",
+   "checkout": "4f7bc1d4",
+   "page": "?mode=capture&tier=rough&preset=hand.before-draw&donniehair=0.25",
+   "painted": null,
+   "fovDeg": 70,
+   "view": "toPlayer",
+   "headSha256": "d7c1c074",
+   "px": 10393,
+   "lab": [
+    14.13,
+    15.81,
+    8.44
+   ],
+   "meanRgb": [
+    60.4,
+    24.0,
+    22.4
+   ],
+   "aLessV1": 4.2,
+   "bLessV1": 4.89
+  },
+  "rest picture alone": {
+   "still": "colour/laid.rough.rest.png",
+   "checkout": "4f7bc1d4",
+   "page": "?mode=capture&tier=rough&preset=hand.before-draw",
+   "painted": {
+    "how": "colour",
+    "greySrgb": null
+   },
+   "fovDeg": 70,
+   "view": "rest",
+   "headSha256": "d7c1c074",
+   "px": 13247,
+   "lab": [
+    13.09,
+    22.15,
+    7.26
+   ],
+   "meanRgb": [
+    62.9,
+    18.7,
+    24.6
+   ],
+   "aLessV1": 10.54,
+   "bLessV1": 3.71
+  },
+  "rest grey 0.5 lit, grade 0": {
+   "still": "grey/laid.rough.rest.png",
+   "checkout": "4f7bc1d4",
+   "page": "?mode=capture&tier=rough&preset=hand.before-draw&donniehair=0",
+   "painted": {
+    "how": "grey",
+    "greySrgb": 0.5
+   },
+   "fovDeg": 70,
+   "view": "rest",
+   "headSha256": "d7c1c074",
+   "px": 13247,
+   "lab": [
+    48.97,
+    6.78,
+    14.51
+   ],
+   "meanRgb": [
+    138.9,
+    113.9,
+    94.3
+   ],
+   "aLessV1": -4.83,
+   "bLessV1": 10.96
+  },
+  "rest lit, grade 0": {
+   "still": "q0/laid.rough.rest.png",
+   "checkout": "4f7bc1d4",
+   "page": "?mode=capture&tier=rough&preset=hand.before-draw&donniehair=0",
+   "painted": null,
+   "fovDeg": 70,
+   "view": "rest",
+   "headSha256": "d7c1c074",
+   "px": 13247,
+   "lab": [
+    17.3,
+    18.96,
+    11.99
+   ],
+   "meanRgb": [
+    73.0,
+    28.9,
+    24.2
+   ],
+   "aLessV1": 7.35,
+   "bLessV1": 8.44
+  },
+  "rest lit, grade 0.25": {
+   "still": "q0.25/laid.rough.rest.png",
+   "checkout": "4f7bc1d4",
+   "page": "?mode=capture&tier=rough&preset=hand.before-draw&donniehair=0.25",
+   "painted": null,
+   "fovDeg": 70,
+   "view": "rest",
+   "headSha256": "d7c1c074",
+   "px": 13247,
+   "lab": [
+    16.35,
+    17.66,
+    9.59
+   ],
+   "meanRgb": [
+    68.4,
+    27.9,
+    25.9
+   ],
+   "aLessV1": 6.05,
+   "bLessV1": 6.04
+  },
+  "toPlayer his picture alone": {
+   "still": "hiscolour/his.rough.toPlayer.png",
+   "checkout": "4f7bc1d4",
+   "page": "?mode=capture&tier=rough&preset=hand.before-draw",
+   "painted": {
+    "how": "colour",
+    "greySrgb": null
+   },
+   "fovDeg": 70,
+   "view": "toPlayer",
+   "hisFile": "Brandon's file from its arrays, already in the head file's frame, under donnie_head with the built head's draws hidden; drawn by the built head's material as the page patched it, his colour and normal pictures put in",
+   "px": 10821,
+   "lab": [
+    14.03,
+    22.27,
+    7.57
+   ],
+   "meanRgb": [
+    65.4,
+    20.6,
+    26.1
+   ],
+   "aLessV1": 10.66,
+   "bLessV1": 4.02
+  },
+  "toPlayer his lit, own material": {
+   "still": "q0.25/his.rough.toPlayer.png",
+   "checkout": "4f7bc1d4",
+   "page": "?mode=capture&tier=rough&preset=hand.before-draw&donniehair=0.25",
+   "painted": null,
+   "fovDeg": 70,
+   "view": "toPlayer",
+   "hisFile": "Brandon's file from its arrays, already in the head file's frame, under donnie_head with the built head's draws hidden; its own material",
+   "px": 10821,
+   "lab": [
+    16.17,
+    16.24,
+    10.83
+   ],
+   "meanRgb": [
+    66.5,
+    28.1,
+    23.0
+   ],
+   "aLessV1": 4.63,
+   "bLessV1": 7.28
+  },
+  "rest his picture alone": {
+   "still": "hiscolour/his.rough.rest.png",
+   "checkout": "4f7bc1d4",
+   "page": "?mode=capture&tier=rough&preset=hand.before-draw",
+   "painted": {
+    "how": "colour",
+    "greySrgb": null
+   },
+   "fovDeg": 70,
+   "view": "rest",
+   "hisFile": "Brandon's file from its arrays, already in the head file's frame, under donnie_head with the built head's draws hidden; drawn by the built head's material as the page patched it, his colour and normal pictures put in",
+   "px": 13765,
+   "lab": [
+    13.72,
+    22.16,
+    7.57
+   ],
+   "meanRgb": [
+    64.5,
+    20.0,
+    25.5
+   ],
+   "aLessV1": 10.55,
+   "bLessV1": 4.02
+  },
+  "rest his lit, own material": {
+   "still": "q0.25/his.rough.rest.png",
+   "checkout": "4f7bc1d4",
+   "page": "?mode=capture&tier=rough&preset=hand.before-draw&donniehair=0.25",
+   "painted": null,
+   "fovDeg": 70,
+   "view": "rest",
+   "hisFile": "Brandon's file from its arrays, already in the head file's frame, under donnie_head with the built head's draws hidden; its own material",
+   "px": 13765,
+   "lab": [
+    14.57,
+    15.13,
+    9.98
+   ],
+   "meanRgb": [
+    61.0,
+    25.2,
+    20.6
+   ],
+   "aLessV1": 3.52,
+   "bLessV1": 6.43
+  }
+ },
+ "sheet": [
+  "donnie.r20.crown_ab.game1x.jpg",
+  [
+   2136,
+   1398
+  ]
+ ]
+}

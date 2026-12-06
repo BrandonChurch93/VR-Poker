@@ -187,7 +187,7 @@ try {
   }
   if (his) {
     const { ctx, page, errors, stood } = await open(null);
-    const info = await page.evaluate(async ({ port }) => {
+    const info = await page.evaluate(async ({ port, hisShader }) => {
       const { head } = window.__HV;
       const { GLTFLoader } = await import("/@id/three/examples/jsm/loaders/GLTFLoader.js");
       const raw = (await new GLTFLoader().loadAsync(`http://127.0.0.1:${port}/his.glb`)).scene; raw.name = "his_file";

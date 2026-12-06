@@ -920,3 +920,40 @@ Head builder, 7:10 AM (STATED by him): g4 laid as head commit 30477b035e605e7acf
 So at 1x the mean colour takes off between none and 8.5 in 100 of the count (6.4 at rest, 8.5 toPlayer, by one gain a channel in linear light) (four ways of reckoning; two of them raise it), and 79 (rest) and 84 (toPlayer) in 100 of the px over 30 stay when both stills are averaged over two grooves: most of the count at 1x is light and dark broader than the grooves. px a mm at the head's centre: 0.858 (1x rest), 1.041 (1x toPlayer), 5.625 / 5.64 (3x). One groove of his (1.6 mm) is 1.4 to 1.7 px at 1x.
 OWN ERROR, round 18 and Report 60: I wrote as SEEN that his crown and sides "show grooves" at 1x. At 1.4 to 1.7 px a groove a single groove cannot be told at 1x; what the sheet shows there are strands several grooves wide. The line should read "strands".
 Texels the crown's and sides' rows would need at 0.8 mm a texel: 224,524.7 mm2 / 0.64 = 350,820, against 389,725 under no row (they hold 111,570 now, at about 1.42 mm a texel). With the fringe's 35,509 at 0.4 mm: 386,329 of 389,725, which leaves 3,396 and no room for borders between blocks, unless the 113,458 texels the hair holds now are given back. At 1x a texel of 0.8 mm is 0.69 to 0.83 px, and of 0.4 mm 0.34 to 0.42 px.
+
+## ROUND 20 (B1547 (3), B1559 (4)): picture, shape or broad shade; the crown's a and b
+
+Bound rough of head commit 35d755ed (e52c5d67), game tree 4bd5686b, from the seat, 1920x1080; 1x = angle of view 70 degrees, 3x = 9.6 degrees; frame 33 of hand.before-draw; crown and sides = the hair rows outside the fringe window; reader tools/hair_gain_reckon.py (px over 30 off his file in any channel of the stored values). Nothing is built from it.
+
+FOUND while drawing (STATED from src/world/lights.ts of 4bd5686b, lines 472..524): the page patches the shader of the material named donnie_clay_face on the draw named head (felt lamp term, wrap term, hair grade). His file, as tools/game_three_views.mjs set it in the room, kept its own material, which the page does not patch. So in every still of rounds 18 and 19 (Reports 60 and 61) the rough carried three terms his file did not. OWN OMISSION: not said there. From this round `--hisShader` draws his file by the head's own patched material (a copy of it with his colour and normal pictures put in; roughness 0.72 and no metal as the head's, his roughness picture not carried). The lamp's cast shadow: with it pinned off (`--noShadow`) 0 px change in the head's box at 1x on either head (20,323 px change elsewhere in the frame), so no cast shadow is in these counts.
+
+| crown and sides, px over 30 off his file | 1x rest | 1x toPlayer | 3x rest | 3x toPlayer |
+|---|---|---|---|---|
+| px of crown and sides | 37,217 | 21,279 | 595,153 | 507,397 |
+| as drawn, his file with its own material (rounds 18, 19) | 13,190 | 7,372 | 281,939 | 220,065 |
+| as drawn, his file under the head's material | 10,768 | 5,289 | 225,946 | 166,629 |
+| (i) both with their colour pictures alone, no light | 586 | 373 | 3,766 | 4,711 |
+| (ii) both in one plain grey (sRGB 0.5) under the game's light, grade off, his under the head's material | 15,565 | 7,843 | 293,953 | 221,918 |
+| (ii) the same in a grey of the hair's own lightness (sRGB 0.147) | 8,754 | 4,074 | 194,524 | 139,914 |
+| (ii) grey 0.5, his file with its own material (first drawing, uneven shaders) | 17,520 | 8,676 | 342,558 | 256,268 |
+| (ii) grey 0.147, his file with its own material (the same with the lamp's shadow off) | 8,818 | 4,134 | 195,992 | 141,134 |
+| (iii) as drawn, both averaged over 12 mm, his under the head's material: px that stay | 3,680 | 1,099 | 65,556 | 23,524 |
+| (iii) the same, his file with its own material | 3,942 | 3,483 | 69,005 | 98,558 |
+
+Mean stored RGB of crown and sides, rough / his: colour alone (66,24,28) / (69,26,30) at 1x rest; grey 0.5 (113,91,74) / (108,87,70); grey 0.147 (34,26,20) / (30,23,17); as drawn (44,24,26) / (41,21,24) with his under the head's material and (52,24,19) with his own.
+Which holds the most: (ii), the shape and the normal picture under the light. In a grey of the hair's own lightness it holds 81 / 77 / 86 / 84 in 100 of the as-drawn count (his under the head's material); the colour pictures alone hold 5 / 7 / 2 / 3 in 100; what stays after 12 mm of averaging is 34 / 21 / 29 / 14 in 100. The grey 0.5 count is larger than the as-drawn one because a lighter surface carries larger steps of stored value; the grey 0.147 line is the one to set beside the as-drawn.
+SEEN on the sheets: the two colour pictures show the hair as one flat dark red with no strands in either; in grey his crown and sides show raised strands with dark lines between, the rough's show broader, fainter strands.
+
+The crown's a and b (tools/crown_ab.py; rough d7c1c074 of head commit 30477b03, game tree 4f7bc1d4e, 1x; crown = hair rows above 100 mm outside the fringe window; mean Lab of the px; V1's crown box 2250,428,2420,467 of a copy reads L 19.87, a 11.61, b 3.55, the light's box a 11.13, b 4.50):
+
+| crown | toPlayer L, a, b | rest L, a, b |
+|---|---|---|
+| rough, colour picture alone, no light | 13.26, 22.25, 7.23 | 13.09, 22.15, 7.26 |
+| his file, colour picture alone | 14.03, 22.27, 7.57 | 13.72, 22.16, 7.57 |
+| rough, plain grey 0.5 under the game's light, grade 0 | 44.37, 6.50, 13.94 | 48.97, 6.78, 14.51 |
+| rough as drawn, grade 0 | 14.98, 17.02, 10.59 | 17.30, 18.96, 11.99 |
+| rough as drawn, grade 0.25 | 14.13, 15.81, 8.44 | 16.35, 17.66, 9.59 |
+| his file as drawn, its own material | 16.17, 16.24, 10.83 | 14.57, 15.13, 9.98 |
+
+So the red is in the picture: a 22.2 with no light against V1's 11.1 to 11.6, and his file's picture holds the same 22.2. The yellow is part picture (b 7.2 against 3.55 to 4.50) and part the game's light (a grey reads b 13.9 to 14.5 under it; the lit hair at grade 0 reads b 10.6 to 12.0). The grade adds neither: at 0.25 it takes a down by 1.2 to 1.3 and b down by 2.2 to 2.4.
+OWN ERROR, commit aad1a21c: `--hisShader` failed there (the flag was not passed into the page); mended in the next commit. The label "4 px a px" on round 18's seat sheet was wrong where the head's box is tall (it was 4 px to 3 px); mended in seat_sheet.py.
