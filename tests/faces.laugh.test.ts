@@ -142,10 +142,10 @@ describe("body laugh on the face (B534 / B538)", () => {
       }
       peakJaw[man] = p2.shapes.jawOpen!;
     }
-    // Vince's jaw stays smaller than Sal/Donnie but visibly open (~0.28, matching F2)
+    // B1493 (4): Vince's jaw stays smaller than Sal/Donnie (peak jawOpen cut 0.36 -> 0.25 to match F2 chin drop within 15%)
     expect(peakJaw.Vince).toBeLessThan(peakJaw.Sal);
     expect(peakJaw.Vince).toBeLessThan(peakJaw.Donnie);
-    expect(peakJaw.Vince).toBeGreaterThanOrEqual(0.25);
+    expect(peakJaw.Vince).toBeGreaterThanOrEqual(0.17);
   });
 
   it("follows the laugh sound's face file when a laugh sound plays (F1.01, F1.17, F1.31)", () => {
@@ -333,8 +333,9 @@ describe("body laugh on the face (B534 / B538)", () => {
       stepped: false,
       body: { laugh: { since, until, open: 0.18 } },
     });
-    expect(f.shapes.jawOpen).toBeGreaterThanOrEqual(0.25);
-    expect(f.shapes.jawOpen).toBeLessThanOrEqual(0.45);
+    // B1493 (4): Vince peak jawOpen cut 0.36 -> 0.25 (open: 0.18 -> ~0.189)
+    expect(f.shapes.jawOpen).toBeGreaterThanOrEqual(0.17);
+    expect(f.shapes.jawOpen).toBeLessThanOrEqual(0.35);
   });
 
   it("B582 (2): without a spoken sound row, body laugh shows pleased smile with mouth shut and small shake; with a sound row, laugh face starts and ends with the sound row", () => {
