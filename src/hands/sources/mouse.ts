@@ -438,7 +438,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const tip = rot(q, [0, 0, -PUSH.handM]);
     let y = p[1];
     for (const shape of port.all(world)) {
-      if (!standsTall(shape) || shape.where !== "table") continue;
+      // A LOW THING THAT STANDS TOO (the lead's B1382, 6: a bet moves no other thing over 5 mm). MEASURED before
+      // this, real table, seed 2: the empty left hand following the pointer from the bet's place to his pile went
+      // level over his ashtray (top 0.03 m over the felt) and pushed it 12.0 mm, and his roll 2.1 mm.
+      if (!(standsTall(shape) || standsLow(shape)) || shape.where !== "table") continue;
       // how near the hand, from the wrist to the fingers' ends, comes to the thing's axis, across the felt
       const ax = shape.p[0] - p[0];
       const az = shape.p[2] - p[2];
@@ -500,10 +503,15 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     return [from[0] + (to[0] - from[0]) * k, to[1], from[2] + (to[2] - from[2]) * k];
   };
   /** A thing that stands taller than the flat of a hand passing over the felt: a glass, a bottle. */
+  /** A thing that is not flat and stands STANDS_LOW_M or more over its middle (the ashtray 0.015, a box 0.025, his roll 0.027; not the keys 0.004 nor a die 0.008). */
+  const standsLow = (shape: ThingShape): boolean => !shape.flat && shape.where !== "hand" && shape.halfHeight >= STANDS_LOW_M;
+  const STANDS_LOW_M = 0.012;
   const standsTall = (shape: ThingShape): boolean => !shape.flat && shape.where !== "hand" && shape.halfHeight >= 0.03;
   /** How far over a standing thing's grasp the hand comes before it comes down, above the thing's half height, and the arc of its way there, metres. */
   const OVER_STANDING_M = 0.08;
   const OVER_LIFT_M = 0.05;
+  /** A thing on the table that is not flat and whose half height is this or more is come down on from over it, metres. */
+  const FROM_OVER_M = 0.02;
   /** How far over the top of a thing that is sliding in the hand waits for it, metres. */
   const OVER_SLIDING_M = 0.03;
   /** How many ticks the waiting hand names the thing it asks back (the hands' system asks the table on the first). */
@@ -576,7 +584,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // an empty hand moving at its height. From straight over its grasp the hand comes down with no way across the
     // felt, and nothing is in front of it.
     let down: HandPose | null = null;
-    if (!over && standsTall(shape)) {
+    // HIS ROLL TOO (the lead's B1382, 6: a bet moves no other thing over 5 mm). MEASURED before this, real table,
+    // seed 2: the left hand sent for his roll came in level, pushed the roll 15.0 mm before it closed on it, and
+    // the roll pushed the ashtray 6.59 mm. A thing that is not flat and stands FROM_OVER_M or more over its
+    // middle (the roll 0.027 m) is come down on.
+    if (!over && (standsTall(shape) || (!shape.flat && shape.where === "table" && shape.halfHeight >= FROM_OVER_M))) {
       down = pose;
       over = { ...pose, p: add(pose.p, [0, shape.halfHeight + OVER_STANDING_M, 0]) };
     }
@@ -698,9 +710,17 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       { to: down, ticks: Math.max(ticks(0.15), reachTicks(h.p, down.p)) },
       { ticks: ticks(0.05) },
       { to: { ...down, pinch: 0, curl: CURLS.open }, ticks: ticks(0.1), holds: null },
-      { to: { ...down, pinch: 0, curl: CURLS.open, p: add(down.p, [0, 0.04, 0.03]) }, ticks: ticks(0.2), lift: 0.006, then: "free" },
+      // UP FIRST, THEN BACK (the lead's B1382, 6: a bet moves no other thing over 5 mm). MEASURED before this, real
+      // table, seed 2: the left hand that had laid a stack at (-0.04, 0.09), its wrist 60 mm from his ashtray's
+      // middle, came away up 0.04 m and back 0.03 m at once and pushed the ashtray 12.5 mm. The table pushes only
+      // with an empty hand that moves across the felt (src/scenes/table/queries.ts, pushWith): so the hand rises
+      // where it is, PUT_UP_M, and goes back only then.
+      { to: { ...down, pinch: 0, curl: CURLS.open, p: add(down.p, [0, PUT_UP_M, 0]) }, ticks: ticks(0.12) },
+      { to: { ...down, pinch: 0, curl: CURLS.open, p: add(down.p, [0, PUT_UP_M, 0.03]) }, ticks: ticks(0.08), lift: 0.006, then: "free" },
     ]);
   };
+  /** How far a hand that has laid a thing down rises before it goes back, metres: the flat of the hand (PUSH.grip and PUSH.belowM under it) is then over a thing 0.03 m tall beside it (the ashtray). */
+  const PUT_UP_M = 0.05;
   const knock = (world: Readonly<World>, side: HandSide) => {
     const h = s[side];
     const a = side === s.active ? aim() : ([side === "left" ? -0.12 : 0.22, feltY, 0.36] as Vec3);
