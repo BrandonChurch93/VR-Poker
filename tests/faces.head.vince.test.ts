@@ -466,10 +466,13 @@ for (const tier of ["film", "rough"] as const) {
       expect(clear).toBeGreaterThanOrEqual(-0.0003);
     });
 
-    it.skipIf(!there)("at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line stands outside the upper and the lower teeth (lead's B1718 (2))", () => {
+    it.skipIf(!there)("at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))", () => {
       // The rise: the laugh's fixed weights with jawOpen at 0.50, each times k / 10, the stick where the page lays it
-      // (its rest place plus the sum of weight times the file's move a shape). Outside a row: the middle line, from the
-      // stick's inner end to its outer end, passes through no triangle of that row.
+      // (its rest place plus the sum of weight times the file's move a shape). A crossing: a place where the middle
+      // line, from the stick's inner end to its outer end, passes through a triangle of a row of teeth. What the shut
+      // lips hide is not counted (B1737 (1)): a crossing SHOWS from an eye when the ray from that place towards the eye
+      // meets no triangle of skin as the face poses it; the eyes are the seat's at 3x, along (-0.3222, -0.0354, 0.9460)
+      // in the head's space as the proofs turn the head, and the front's, along (0, 0, 1).
       const seat = seatOfTheStick();
       if (!seat) return;
       const throughARow = (o: readonly number[], e: readonly number[], P: Float32Array, tris: readonly number[]): number[] => {
@@ -497,18 +500,32 @@ for (const tier of ["film", "rough"] as const) {
       };
       const through: Record<string, { upperTeeth: number; lowerTeeth: number }> = {};
       const said: string[] = [];
+      const EYES: readonly (readonly number[])[] = [
+        [-0.3222, -0.0354, 0.946],
+        [0, 0, 1],
+      ];
       for (let k = 0; k <= 10; k++) {
         const face = Object.fromEntries(Object.entries(LAUGH_AT_JAW_050).map(([n, w]) => [n, (w * k) / 10]));
         const stick = stickOf(seat.glb, face);
         const P = posed(seat.prim, face);
         const e = [stick.outer[0]! - stick.inner[0]!, stick.outer[1]! - stick.inner[1]!, stick.outer[2]! - stick.inner[2]!];
+        const skin = seat.kinds.skin!;
+        const shows = (along: number): boolean => {
+          const o = [stick.inner[0]! + along * e[0]!, stick.inner[1]! + along * e[1]!, stick.inner[2]! + along * e[2]!];
+          return EYES.some((d) => {
+            for (let t = 0; t < skin.length; t += 3) if (rayMeets(o, d, P, skin[t]!, skin[t + 1]!, skin[t + 2]!)) return false;
+            return true;
+          });
+        };
         const up = throughARow(stick.inner, e, P, seat.kinds.upperTeeth!);
         const low = throughARow(stick.inner, e, P, seat.kinds.lowerTeeth!);
-        through[(k / 10).toFixed(1)] = { upperTeeth: up.length, lowerTeeth: low.length };
+        const upShown = up.filter(shows);
+        const lowShown = low.filter(shows);
+        through[(k / 10).toFixed(1)] = { upperTeeth: upShown.length, lowerTeeth: lowShown.length };
         const where = (at: number[]) => (at.length ? ` at ${at.map((x) => (x * stick.length * 1000).toFixed(1)).join(", ")} mm from its inner end` : "");
-        said.push(`${(k / 10).toFixed(1)}: upper ${up.length}${where(up)}, lower ${low.length}${where(low)}`);
+        said.push(`${(k / 10).toFixed(1)}: upper ${up.length}${where(up)} of which ${upShown.length} show, lower ${low.length}${where(low)} of which ${lowShown.length} show`);
       }
-      console.log(`faces: Vince's ${tier} head, the laugh's rise by tenths, times the toothpick's middle line passes through a row's surface: ${said.join("; ")}`);
+      console.log(`faces: Vince's ${tier} head, the laugh's rise by tenths, times the toothpick's middle line passes through a row's surface, and how many of those places show from the seat or the front: ${said.join("; ")}`);
       expect(through).toEqual(Object.fromEntries(Array.from({ length: 11 }, (_, k) => [(k / 10).toFixed(1), { upperTeeth: 0, lowerTeeth: 0 }])));
     });
 
