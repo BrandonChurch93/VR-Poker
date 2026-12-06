@@ -47,7 +47,11 @@ def _places(G):
 
 def _curls(grip):
     g = S['A']['grips'][grip]
-    return np.array([g.get(f, g['all']) for f in FINGERS], float).reshape(-1)
+    # A grip may tell the thumb's first bone a turn of its own besides the curl: `thumbTurn`
+    # [about the bone's length, about the bone's local Z], degrees. With none the thumb only curls
+    # about its local X, as before, and every clip that does not hold the glass is built as it was.
+    tt = np.asarray(g.get('thumbTurn', [0.0, 0.0]), float)
+    return np.concatenate([np.array([g.get(f, g['all']) for f in FINGERS], float).reshape(-1), tt])
 
 
 def _pose_spec(name):
@@ -67,12 +71,60 @@ def _pose_spec(name):
                 other = out['L' if sd == 'R' else 'R']
                 merged = {k: ([-v[0], v[1], v[2]] if isinstance(v, list) and len(v) == 3 else v) for k, v in other.items()}
             else:
+                # A pose that writes its own place on a base told by the rim is no longer told by the rim.
+                if 'at' in P[sd] and 'rim' not in P[sd]:
+                    merged.pop('rim', None)
                 merged.update(P[sd])
             out[sd] = merged
     return out
 
 
-def _resolve_hand(h):
+def _hand_by_rim(name, sd, h):
+    """The hand's `at`, `dir`, `palm` that carry the glass to where the pose's `rim` tells it (B1266, B1344 (2)).
+
+    The glass goes stiff with the hand from the pose `grab`, where it stands upright with its middle at
+    `glassRestM` (his build frame: x his left, -y forward, z up). In this pose it is turned about its own axis by
+    `spinDeg` (counter-clockwise seen from above) and then tipped toward him by `tiltDeg`. Its place is told one
+    of two ways: `lips` names a sip, and the rim's lowest point is set on that sip's `lipsM`, read for this build's
+    level from the file `--lips` names (src/scenes/men/lips.measured.json, made by `npm run men:holds`; never a
+    written number); or `middleM` gives the glass's middle on the way there.
+    """
+    rim = h['rim']
+    G = S['G']
+    level = G['LEVEL']
+    radius, half = float(rim['rimRadiusM']), float(rim['halfHeightM'])
+    t, sp = math.radians(float(rim['tiltDeg'])), math.radians(float(rim['spinDeg']))
+    turn = Matrix.Rotation(-t, 3, 'X') @ Matrix.Rotation(sp, 3, 'Z')
+    axis = np.array([0.0, math.sin(t), math.cos(t)])
+    rec = {'hand': sd, 'level': level, 'tiltDeg': float(rim['tiltDeg']), 'spinDeg': float(rim['spinDeg'])}
+    if 'lips' in rim:
+        path = G['OPT'].get('lips')
+        if not path or path is True or not os.path.exists(path):
+            raise RuntimeError(f"pose {name}: its hand is told by the rim and needs --lips=<src/scenes/men/lips.measured.json>; make it with `npm run men:holds`")
+        lips = np.array(json.load(open(path))['Vince'][level]['sips'][rim['lips']]['lipsM'], float)
+        low = radius * np.array([0.0, math.cos(t), -math.sin(t)])  # from the rim's middle to its lowest point
+        middle = lips - low - axis * half
+        rec['lipsM'] = [float(x) for x in lips]
+    else:
+        middle = np.asarray(rim['middleM'], float)
+    grab = dict(_pose_spec(rim['grab'])[sd])
+    if 'rim' in grab:
+        raise RuntimeError(f"pose {name}: its grab {rim['grab']} is itself told by the rim")
+    g_at, g_dir, g_palm, _, _ = _resolve_hand(grab)
+    rest = np.asarray(rim['glassRestM'], float)
+    rot = lambda v: np.array(turn @ Vector([float(x) for x in v]), float)
+    out = {
+        'at': [round(float(x), 5) for x in middle + rot(g_at - rest)],
+        'dir': [round(float(x), 5) for x in rot(g_dir)],
+        'palm': [round(float(x), 5) for x in rot(g_palm)],
+    }
+    S['rim'][name] = {**rec, 'glassMiddleM': [round(float(x), 5) for x in middle], **out}
+    return out
+
+
+def _resolve_hand(h, name=None, sd=None):
+    if 'rim' in h:
+        h = {k: v for k, v in h.items() if k not in ('at', 'off', 'dir', 'palm', 'rim')} | _hand_by_rim(name, sd, h)
     if 'at' in h:
         t = h['at']
         pos = S['places'][t].copy() if isinstance(t, str) else np.asarray(t, float)
@@ -91,9 +143,24 @@ def _resolve_hand(h):
 def pose_vec(name):
     if name in S['vec']:
         return S['vec'][name]
+    raw = S['A']['poses'].get(name, {})
+    if 'between' in raw:
+        # A pose told as a share of the way from one pose to another, as a clip's own step between them would
+        # stand, with the right wrist lifted by `liftRightM` (Vince's sip_in, Dec 6, 2026: the step midway from
+        # sip_way_2 to sip_grab stood with the little finger's tip under the table's top once the grab took the
+        # hold the lips' step fits; the hold itself is not moved).
+        a, b, t = raw['between']
+        vec = pose_vec(a) * (1.0 - float(t)) + pose_vec(b) * float(t)
+        vec[37] += float(raw.get('liftRightM', 0.0))
+        # The pose's own `lean` is the number it is drawn at (leanNote; tests/men.lean.test.ts reads it): it must
+        # be the blend's.
+        if abs(float(raw.get('lean', vec[0])) - float(vec[0])) > 1e-6:
+            raise ValueError(f"{name}: its lean is written {raw.get('lean')} and the blend's is {float(vec[0])}")
+        S['vec'][name] = vec
+        return vec
     sp = _pose_spec(name)
-    L_pos, L_d, L_pn, L_elb, L_c = _resolve_hand(sp['L'])
-    R_pos, R_d, R_pn, R_elb, R_c = _resolve_hand(sp['R'])
+    L_pos, L_d, L_pn, L_elb, L_c = _resolve_hand(sp['L'], name, 'L')
+    R_pos, R_d, R_pn, R_elb, R_c = _resolve_hand(sp['R'], name, 'R')
     vec = np.concatenate([
         [sp['lean'], sp['side'], sp['twist'], sp['shrug'][0], sp['shrug'][1], sp['hipLift']],
         L_pos, L_d, L_pn, L_elb, L_c,
@@ -169,8 +236,8 @@ def solve(vec):
     rest = S['rest']
     lean, side, twist, shL, shR, hip_lift = vec[:6]
     hands = [
-        ('_L', 1.0, vec[6:33]),
-        ('_R', -1.0, vec[33:60]),
+        ('_L', 1.0, vec[6:35]),
+        ('_R', -1.0, vec[35:64]),
     ]
 
     # World rotations of spine chain
@@ -237,6 +304,7 @@ def solve(vec):
         h_pn = _unit(hvec[6:9])
         elb_pole = hvec[9:12]
         curls = hvec[12:27]
+        thumb_turn = hvec[27:29]
         shrug_deg = shL if sd == '_L' else shR
 
         # Shoulder shrug
@@ -291,6 +359,8 @@ def solve(vec):
                 bname = f'{fname}_{seg + 1}{sd}'
                 deg = float(curls[fi * 3 + seg])
                 lq_f = Quaternion((1, 0, 0), math.radians(deg))
+                if fname == 'thumb' and seg == 0:
+                    lq_f = Quaternion((0, 1, 0), math.radians(float(thumb_turn[0]))) @ Quaternion((0, 0, 1), math.radians(float(thumb_turn[1]))) @ lq_f
                 Q[bname] = lq_f
                 set_bone_local(bname, lq_f)
 
@@ -351,6 +421,8 @@ def run(G):
     S['hz'] = G['C']['clock']['puppetStepHz']
     S['places'], S['top'] = _places(G)
     S['vec'] = {}
+    S['G'] = G
+    S['rim'] = {}
     _init_rig(G)
 
     perfs = []
@@ -383,6 +455,8 @@ def run(G):
         'stepsSolved': steps_total,
         'worstReachErrM': round(worst_reach, 4),
         'performances': [r for r, _, _ in perfs],
+        # The poses whose hand was told by the glass's rim: what each was aimed at and the hand solved from it.
+        'byRim': S['rim'],
     }
     G['REC']['actions'] = S['record']
 
