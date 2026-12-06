@@ -8,7 +8,8 @@ By tier (the lead's B1803 (4)):
   look   two stills of ring_still.mjs with the seat's flags (the seat at 3x, Donnie's look held on the player's eyes at the seat, the page's
          own eye shapes): NAMED with the head file, MARKED with pupil_mark.py's marked copy of that head file, same camera;
   cards  one still of seat_pair.mjs --page-eye-look with the marked copy (the page's frame 33, the look at the cards, the page's own eye shapes).
-MK.json is pupil_mark.py mark's report: it ties the marked copy's sha256 to the head file's. Each still has its record beside it; the tool stops
+MK.json is pupil_mark.py mark's report: it ties the marked copy's sha256 to the head file's. The look's stills and the cards' still may be drawn in different checkouts
+(the tier's `checkout` is the look's; `cards.checkout` is the cards' own). Each still has its record beside it; the tool stops
 if a record's head file is not the one MK.json names, if a still was drawn with changed files, or if NAMED and MARKED differ in camera.
 What is written per tier and still, for each eye from the picture's left: the pupil's and the iris's pixels by the marked copy (pupil_mark.py
 read's rule), the pupil's box and its width over its height, the pupil's share of the marked pixels; and for `look`, the light's builder's
@@ -58,7 +59,7 @@ def main():
         out['tiers'][tier] = dict(headSha256=M['readSha256'], markedCopySha256=M['sha256'], checkout=rn['checkout']['commit'],
                                   look=dict(named=dict(still=os.path.basename(named), sha256=sha(named)), marked=dict(still=os.path.basename(marked), sha256=sha(marked)), camera=rn['camera'], state=rn.get('state'),
                                             eyeShapesThePageHadSet=rn.get('eyeShapesThePageHadSetAtTheStill'), eyesFromThePicturesLeft=le),
-                                  cards=dict(marked=dict(still=os.path.basename(cards), sha256=sha(cards)), camera=rc['camera'], page=rc.get('page'),
+                                  cards=dict(marked=dict(still=os.path.basename(cards), sha256=sha(cards)), checkout=rc['checkout']['commit'], camera=rc['camera'], page=rc.get('page'),
                                              eyeShapesThePageHadSet=(rc.get('eyeballs') or {}).get('eyeShapesThePageHadSetAtThatFrame'), eyeShapesDrawn=(rc.get('eyeballs') or {}).get('eyeShapesTheStillWasDrawnWith'),
                                              eyesFromThePicturesLeft=eyes_of(cards)))
     json.dump(out, open(a.out, 'w'), indent=1)
