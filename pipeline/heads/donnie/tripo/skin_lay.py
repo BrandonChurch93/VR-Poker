@@ -1,9 +1,12 @@
-"""skin_lay.py: in one box of the head, the head draw's skin is laid on Brandon's surface: points that stand outside it go onto it, edges whose
-middle stands off it are split with the new point on it, the normals are his, the triangles are wound his way and the normal picture is flat
-where the normals are his (numpy, scipy, PIL). No colour texel is touched; no point or triangle goes.
+"""skin_lay.py: in one box of the head, the head draw's skin is laid on Brandon's surface: points that stand outside it go onto it, the net is
+eased along his surface, edges whose middle stands off it are split with the new point on it, edges are turned where the two triangles
+then lie flatter on his surface, the normals are his, triangles that face against his surface are wound his way or cut, the colour picture's
+texels of the triangles whose points went elsewhere are read again from his picture, and the normal picture is flat where the normals are
+his (numpy, scipy, PIL).
 
     python3 skin_lay.py --glb TIER.glb --src DIR --own N [--laid a:b] --box x0,y0,z0,x1,y1,z1 --out OUT.glb [--report x.json]
-                        [--chord 0.4] [--rounds 3] [--points 300] [--marks 6651,6681,...] [--both-sides: the box is given for his left, x as |x|]
+                        [--chord 0.4] [--rounds 3] [--points 300] [--relax 12] [--flips 8] [--paint] [--folds wind|cut|keep]
+                        [--marks 6651,6681,...] [--both-sides: the box is given for his left, x as |x|]
 
 WHY (B1285 (4), B1300 (3), B1231 (8)): from the seat at 3x the nose's wings carry a pale crescent with torn dark bits, and a line of light
 specks runs under the nose. MEASURED with seat_probe.mjs on the rough tier at rest: the crescent's pixels are triangles of the head draw's OWN
@@ -16,22 +19,40 @@ WHAT IT DOES, inside --box only (mm, the head's frame):
  1. LAY. A point of the skin (a corner of a triangle under --own, or of the laid skin --laid) that stands more than --off mm OUTSIDE his
     surface and no more than --most mm from it goes to the nearest place on his surface (a rest point may move toward his surface). A point
     inside his surface stays.
+ 1b, 2b. EASE (--relax N rounds, before and after the split). A free point of the skin goes --lam of the way to the mean of its neighbours
+    and back onto his surface, no farther than --cap mm from where it stood. Held: the box's edge ring, points on a triangle that is not
+    skin, the skin's rims, points that are not on his surface. This is what opens the pleat: its points lie on his surface on top of one
+    another.
  2. SPLIT, up to --rounds times and --points new points: an edge of the skin with both ends in the box, longer than --least mm, whose middle
     lies more than --chord mm from his surface, takes a new point at its middle, set on his surface; every triangle of the draw that holds
     the edge (found by the ends' places, so both sides of a seam of the unwrapping split alike) is cut in 2, 3 or 4. The new point's place in
     the unwrapping, its colour, its part and its move in every shape are the mean of the edge's two ends. The farthest edges go first.
     A triangle's children stand where it stood in the draw's order: the rows after it move down (--marks: rows of the old order whose new
     row the report gives).
+ 2c. TURN (--flips N passes). An edge between two skin triangles of one island of the unwrapping is turned to the other diagonal when the
+    worse of the two triangles then faces his normal more squarely.
+ 2d. A skin triangle with two corners at one place has no area and goes.
  3. NORMALS. A point is INNER when every skin triangle on it has its three points in the box. An inner point within --on mm of his surface
     takes his normal at its place; so does every point of the laid skin, every new point, every point that was laid, and a point of the
     box's edge ring whose normal stands more than acos(--cos) from his.
  4. THE LAID SKIN'S COLOUR. Each point of the laid skin carries, as nose_shut.py set it, his paint at its place over the one texel it reads.
- 5. WINDING. A triangle of the skin whose three points lie within --on mm of his surface and that faces against his surface there is wound
-    the other way (the materials are two-sided: a triangle seen from its back is lit with its normal turned over, which is the dark bit).
+ 4b. THE OWN SKIN'S PAINT (--paint). A point that went elsewhere took its texels with it: every texel of an own triangle with such a point
+    is read again from his colour picture at the nearest place on his surface to the texel's place on the triangle.
+ 5. FOLDS (--folds). A triangle of the skin whose three points lie within --on mm of his surface and that faces against his surface there
+    is a leaf of the net folded under its neighbours. wind: it is wound the other way (it then walks its edges as its neighbours do, which
+    a one-sided material would cull). cut: it goes; the leaves over it stay (a fold's leaves that face his way cover his surface at least
+    once without it). keep: it stays as it is. The materials are two-sided: a triangle seen from its back is lit with its normal turned
+    over, which is the dark or the light bit.
  6. THE NORMAL PICTURE is set flat (128, 128, 255) on the texels of every own triangle whose three points carry his normal: those texels
     were drawn against the old normals. What is lost: the fine relief his surface has between the net's points inside the box.
-His surface: the points of his file that are skin (src_kp 1, 3, 4, 6), their normals and paint; the nearest POINT stands for the nearest place
-(his points lie about 0.2 mm apart).
+His surface: the triangles of his file that are skin (src_kp 1, 3, 4, 6), their normals and paint; the nearest place is the nearest place
+on the triangles round the five nearest points.
+
+WHAT IT CANNOT DO (MEASURED on the rough tier, 5 Dec): with every pixel's middle ray on a front triangle (seat_probe.mjs: 0 seen from the
+back) and with 16 samples a pixel on the processor (seat_back.py: 0), the page still draws single light pixels along the nose's lower
+horizon. They go dark when the material is one-sided and when the skin triangles that are turned from the seat are taken out of the box:
+they are fragments of the nose's underside, 1 to 4 mm behind front triangles that the seat sees edge-on, drawn in front of them and lit
+with their normal turned over. Laying the skin does not remove them; a one-sided skin does.
 """
 import argparse, hashlib, io, json, os, sys
 import numpy as np
@@ -46,7 +67,7 @@ ap.add_argument('--own', type=int, required=True); ap.add_argument('--laid', def
 ap.add_argument('--off', type=float, default=0.3); ap.add_argument('--on', type=float, default=0.5); ap.add_argument('--most', type=float, default=3.5); ap.add_argument('--cos', type=float, default=0.5)
 ap.add_argument('--chord', type=float, default=0.4); ap.add_argument('--least', type=float, default=1.2); ap.add_argument('--rounds', type=int, default=3); ap.add_argument('--points', type=int, default=300)
 ap.add_argument('--relax', type=int, default=0); ap.add_argument('--lam', type=float, default=0.5); ap.add_argument('--cap', type=float, default=2.5); ap.add_argument('--flips', type=int, default=0)
-ap.add_argument('--paint', action='store_true'); ap.add_argument('--laid-edge', type=float, default=0.0); ap.add_argument('--keep-picture', action='store_true'); ap.add_argument('--both-sides', action='store_true')
+ap.add_argument('--folds', default='wind', choices=['wind', 'cut', 'keep']); ap.add_argument('--paint', action='store_true'); ap.add_argument('--laid-edge', type=float, default=0.0); ap.add_argument('--keep-picture', action='store_true'); ap.add_argument('--both-sides', action='store_true')
 a = ap.parse_args()
 box = np.array([float(v) for v in a.box.split(',')])
 lin_ = lambda c: np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
@@ -265,7 +286,11 @@ if len(paint_t):
 
 # 5. WINDING
 ce = P[T].mean(1); fn = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]); cs_ = np.nonzero(skin_t & inbox(ce) & on[T].all(1))[0]
-turn = np.zeros(len(T), bool); turn[cs_] = (fn[cs_] * closest(ce[cs_])[1]).sum(1) < 0; T[turn] = T[turn][:, [0, 2, 1]]
+turn = np.zeros(len(T), bool); turn[cs_] = (fn[cs_] * closest(ce[cs_])[1]).sum(1) < 0
+turned = dict(own=int((turn & (kind == 1)).sum()), laid=int((turn & (kind == 2)).sum()), what=a.folds)
+if a.folds == 'wind': T[turn] = T[turn][:, [0, 2, 1]]
+elif a.folds == 'cut':
+    T = T[~turn]; kind = kind[~turn]; orig = orig[~turn]; skin_t = kind > 0; ce = P[T].mean(1)
 
 # 6. THE NORMAL PICTURE
 flat_t = np.nonzero((kind == 1) & his_n[T].all(1))[0]; texels = 0; blobs = None
@@ -314,7 +339,7 @@ rep = dict(tool='skin_lay.py', file=os.path.basename(a.out), sha256Before=hashli
            skinInTheBoxAfter=dict(points=int((skin_p & ib).sum()), pointsOffHisSurfaceMm=dict(mean=round(float(dA.mean()), 3), p95=round(float(np.percentile(dA, 95)), 3), most=round(float(dA.max()), 3)),
                                   triangles=int(len(ceA)), middlesOffHisSurfaceMm=dict(mean=round(float(dC.mean()), 3), p95=round(float(np.percentile(dC, 95)), 3), most=round(float(dC.max()), 3))),
            normalsSetToHis=dict(points=int(his_n.sum()), ofTheOldPointsAgainstHisBefore=against_before, laidSkinPoints=int(len(lp))),
-           trianglesWoundTheOtherWay=dict(own=int((turn & (kind == 1)).sum()), laid=int((turn & (kind == 2)).sum())),
+           trianglesAgainstHisSurface=turned,
            colourPicture=dict(trianglesReadAgain=int(len(paint_t)), texelsReadAgain=paint_n, changeOf255=dict(mean=round(float(paint_d.mean()), 2), p95=round(float(np.percentile(paint_d, 95)), 1), most=int(paint_d.max())) if len(paint_d) else None, written=(paint_blob[2] if paint_blob else None)),
            normalPicture=dict(trianglesSetFlat=int(len(flat_t)), texelsSetFlat=texels, written=(blobs[2] if blobs else None)),
            bytes=os.path.getsize(a.out), sha256=hashlib.sha256(open(a.out, 'rb').read()).hexdigest())
