@@ -64,6 +64,15 @@ def _smoothstep(t):
     return t * t * (3.0 - 2.0 * t)
 
 
+def _aim_of(direction, palm):
+    """The hand bone's turn in the armature's space from where its +Y (wrist to knuckles) and its +Z (out of the palm) point."""
+    y = Vector(_unit(direction))
+    z = Vector(_unit(palm))
+    z = (z - y * z.dot(y)).normalized()
+    x = y.cross(z)
+    return Matrix(((x.x, y.x, z.x), (x.y, y.y, z.y), (x.z, y.z, z.z))).to_quaternion()
+
+
 def _lerp_pose(p0, p1, t, s=None):
     if s is None:
         s = _smoothstep(t)
@@ -79,6 +88,18 @@ def _lerp_pose(p0, p1, t, s=None):
         g0, g1 = a0["grip_vals"], a1["grip_vals"]
         gv = {f: g0[f] + (g1[f] - g0[f]) * s for f in g0}
         out[sd] = {"at": at, "roll": roll, "grip_vals": gv}
+        # The hand's own turn (`dir`, `palm`), where a pose gives one: between two poses that give it the turn is
+        # slerped; between one that does and one that does not, its share goes from all to none.
+        q0, q1 = a0.get("aim"), a1.get("aim")
+        if q0 is not None and q1 is not None:
+            out[sd]["aim"] = q0.slerp(q1, s)
+            out[sd]["aim_w"] = 1.0
+        elif q0 is not None:
+            out[sd]["aim"] = q0
+            out[sd]["aim_w"] = 1.0 - s
+        elif q1 is not None:
+            out[sd]["aim"] = q1
+            out[sd]["aim_w"] = s
     return out
 
 
@@ -130,6 +151,9 @@ class Solver:
                     "roll": float(hs.get("roll", 0.0)),
                     "grip_vals": dict(grips[hs["grip"]]),
                 }
+                if "dir" in hs and "palm" in hs:
+                    p[sd]["aim"] = _aim_of(hs["dir"], hs["palm"])
+                    p[sd]["aim_w"] = 1.0
             self.poses[name] = p
 
     def solve_pose(self, p):
@@ -218,6 +242,12 @@ class Solver:
             fa_dir = _unit(T_eff - E_pos)
             hand_dir = _unit(fa_dir * 0.75 + np.array([-sx * 0.15, -0.55, -0.10]) * 0.25)
             aim_bone_world(ha_name, hand_dir, twist_rad=p[sd]["roll"] * 0.55)
+            aim = p[sd].get("aim")
+            if aim is not None and p[sd].get("aim_w", 0.0) > 0.0:
+                # A pose that gives the hand's own turn: the bone stands as told, whatever the forearm does.
+                M_pre = W[fa_name] @ (self.rest[fa_name]["mat"].inverted() @ self.rest[ha_name]["mat"])
+                told = M_pre.to_3x3().to_quaternion().inverted() @ aim
+                set_local_delta(ha_name, Q[ha_name].slerp(told, p[sd]["aim_w"]))
 
             # 3. Fingers: curl around bone-local +X axis (rotates +Y toward +Z = inward palm normal on both hands)
             gv = p[sd]["grip_vals"]
