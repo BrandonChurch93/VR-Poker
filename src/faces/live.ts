@@ -629,9 +629,10 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
       eyeBlinkRight: 0.0,
       eyeSquintLeft: 0.0,
       eyeSquintRight: 0.0,
-      browOuterUpLeft: 0.0,
-      browOuterUpRight: 0.0,
-      browInnerUp: 0.0,
+      // B1349 (4): Donnie's laugh lifts his brows by 0.4 as a step.
+      browOuterUpLeft: 0.4,
+      browOuterUpRight: 0.4,
+      browInnerUp: 0.4,
       noseSneerLeft: 0.0,
       noseSneerRight: 0.0,
     },
