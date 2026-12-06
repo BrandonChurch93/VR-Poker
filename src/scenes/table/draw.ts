@@ -56,6 +56,66 @@ const HELD_CARD_FILL_YOU_FROM_UNIFORM: { value: THREE.Vector3 } =
 export const CARD_HELD_SEAT_ATTR = "cardHeldSeat";
 export const CARD_HELD_SEAT_CODE: Readonly<Record<"Sal" | "Vince" | "Donnie" | "You", number>> = { Sal: 1, Vince: 2, Donnie: 3, You: 4 };
 
+/**
+ * THE EDGE OF A HELD CARD THAT LIES ON THE WHITE FACE OF THE CARD BEHIND IT (the lead's B1306 (4), Dec 5, 2026).
+ * The hands' reader found 3 of 5 long edges on the player's fan at 0.33 rad on both tiers: the edges of cards 2
+ * and 4 lie on the white face of the card behind, at one brightness on both sides. MEASURED on a /tmp copy of
+ * H5 at 3x and 8x: its edges read by a shade the card in front lays on the face behind it, a soft band about
+ * 10 px wide at 2720, darkest 119 of 255 against 176 to 181 on the open face (the king of hearts over the
+ * ace); no dark line is drawn round a card there.
+ * So each card held in a hand carries where the card in front of it lies, in its own frame (CARD_FRONT_ATTR:
+ * the front card's middle in this card's x and z, and its x axis there), and the cards' one program takes
+ * `depth` of the light off this card's face at the front card's edge, falling to none `widthM` away from it.
+ * No shape and no draw is added; a card with no card in front carries zeros and is lit as before.
+ * The numbers are this unit's reading of H5 (0.34 of the light gone at the edge); the card's outline is the
+ * model's (63.5 by 89 mm, corners of 5.6 mm).
+ */
+export const CARD_FRONT_ATTR = "cardFront";
+export const CARD_FRONT_SHADE = { depth: 0.34, widthM: 0.005, halfWideM: 0.03175, halfLongM: 0.0445, cornerM: 0.0056, mostApartM: 0.004, leastAlike: 0.9 } as const;
+
+/**
+ * Where `front` lies for `card`: [its middle's x, its middle's z, its x axis's x, its x axis's z] in `card`'s own
+ * frame (a card's face is its +y). Null where `front` is not in front of it: not on its face's side, farther
+ * than `mostApartM` off its face, or not lying nearly as it lies.
+ */
+export const cardInFront = (card: Pose, front: Pose, out: [number, number, number, number] = [0, 0, 0, 0]): [number, number, number, number] | null => {
+  // Into `card`'s own frame: a turn by its quaternion's reverse. Sums only, nothing made: this runs every frame.
+  const qx = -card.q[0], qy = -card.q[1], qz = -card.q[2], qw = card.q[3];
+  const own = (x: number, y: number, z: number, part: 0 | 1 | 2): number => {
+    const tx = 2 * (qy * z - qz * y), ty = 2 * (qz * x - qx * z), tz = 2 * (qx * y - qy * x);
+    return part === 0 ? x + qw * tx + (qy * tz - qz * ty) : part === 1 ? y + qw * ty + (qz * tx - qx * tz) : z + qw * tz + (qx * ty - qy * tx);
+  };
+  const dx = front.p[0] - card.p[0], dy = front.p[1] - card.p[1], dz = front.p[2] - card.p[2];
+  const off = own(dx, dy, dz, 1);
+  if (!(off > 0) || off > CARD_FRONT_SHADE.mostApartM) return null;
+  // The front card's own y and x axes in the room (the second and first columns of its turn).
+  const [fx, fy, fz, fw] = front.q;
+  const ux = 2 * (fx * fy - fz * fw), uy = 1 - 2 * (fx * fx + fz * fz), uz = 2 * (fy * fz + fx * fw);
+  if (own(ux, uy, uz, 1) < CARD_FRONT_SHADE.leastAlike) return null;
+  const rx = 1 - 2 * (fy * fy + fz * fz), ry = 2 * (fx * fy + fz * fw), rz = 2 * (fx * fz - fy * fw);
+  const ax = own(rx, ry, rz, 0), az = own(rx, ry, rz, 2);
+  const long = Math.hypot(ax, az);
+  if (!(long > 1e-6)) return null;
+  out[0] = own(dx, dy, dz, 0);
+  out[1] = own(dx, dy, dz, 2);
+  out[2] = ax / long;
+  out[3] = az / long;
+  return out;
+};
+
+/** The share of its light a point of a card's face keeps, at (x, z) of the card's own frame: the program's own sum. */
+export const cardFrontShade = (x: number, z: number, front: readonly number[]): number => {
+  const c = CARD_FRONT_SHADE;
+  const ax = front[2] ?? 0, az = front[3] ?? 0;
+  if (ax * ax + az * az < 0.25) return 1;
+  const dx = x - (front[0] ?? 0), dz = z - (front[1] ?? 0);
+  const ex = Math.abs(dx * ax + dz * az) - (c.halfWideM - c.cornerM);
+  const ez = Math.abs(-dx * az + dz * ax) - (c.halfLongM - c.cornerM);
+  const out = Math.hypot(Math.max(ex, 0), Math.max(ez, 0)) + Math.min(Math.max(ex, ez), 0) - c.cornerM;
+  const t = Math.min(1, Math.max(0, out / c.widthM));
+  return 1 - c.depth * (1 - t * t * (3 - 2 * t));
+};
+
 /** The two named views of the table, as numbers. The scene that owns the views registers them (see applyView). */
 export const VIEWS = { [VIEW_FROM_ABOVE.name]: VIEW_FROM_ABOVE, [VIEW_FROM_SEAT.name]: VIEW_FROM_SEAT } as const;
 export type TableView = typeof VIEW_FROM_ABOVE | typeof VIEW_FROM_SEAT;
@@ -309,11 +369,11 @@ const forGlbCardAtlas = <M extends THREE.MeshStandardMaterial>(material: M): M =
     shader.vertexShader = shader.vertexShader
       .replace(
         "void main() {",
-        `attribute vec2 ${CARD_UV_OFFSET_ATTR};\nattribute float ${CARD_HELD_SEAT_ATTR};\nvarying vec2 vCardUvOff;\nvarying float vCardHeldSeat;\nvarying vec3 vCardWorldPos;\nvarying vec3 vCardWorldNormal;\nvoid main() {`,
+        `attribute vec2 ${CARD_UV_OFFSET_ATTR};\nattribute float ${CARD_HELD_SEAT_ATTR};\nattribute vec4 ${CARD_FRONT_ATTR};\nvarying vec2 vCardUvOff;\nvarying float vCardHeldSeat;\nvarying vec4 vCardFront;\nvarying vec3 vCardOwn;\nvarying vec3 vCardWorldPos;\nvarying vec3 vCardWorldNormal;\nvoid main() {`,
       )
       .replace(
         "#include <uv_vertex>",
-        `#include <uv_vertex>\nvCardUvOff = ${CARD_UV_OFFSET_ATTR};\nvCardHeldSeat = ${CARD_HELD_SEAT_ATTR};`,
+        `#include <uv_vertex>\nvCardUvOff = ${CARD_UV_OFFSET_ATTR};\nvCardHeldSeat = ${CARD_HELD_SEAT_ATTR};\nvCardFront = ${CARD_FRONT_ATTR};\nvCardOwn = vec3( position.x, normal.y, position.z );`,
       )
       .replace(
         "#include <begin_vertex>",
@@ -322,7 +382,7 @@ const forGlbCardAtlas = <M extends THREE.MeshStandardMaterial>(material: M): M =
     shader.fragmentShader = shader.fragmentShader
       .replace(
         "void main() {",
-        "varying vec2 vCardUvOff;\nvarying float vCardHeldSeat;\nvarying vec3 vCardWorldPos;\nvarying vec3 vCardWorldNormal;\nuniform vec3 uHeldCardFill;\nuniform vec3 uHeldCardFillYou;\nuniform vec3 uHeldCardFillYouFrom;\nvoid main() {",
+        "varying vec2 vCardUvOff;\nvarying float vCardHeldSeat;\nvarying vec4 vCardFront;\nvarying vec3 vCardOwn;\nvarying vec3 vCardWorldPos;\nvarying vec3 vCardWorldNormal;\nuniform vec3 uHeldCardFill;\nuniform vec3 uHeldCardFillYou;\nuniform vec3 uHeldCardFillYouFrom;\nvoid main() {",
       )
       .replace(
         "#include <map_fragment>",
@@ -356,10 +416,21 @@ const forGlbCardAtlas = <M extends THREE.MeshStandardMaterial>(material: M): M =
             float hcNdotL = max(dot(hcN, hcL), 0.0);
             reflectedLight.directDiffuse += diffuseColor.rgb * (uHeldCardFillYou * hcNdotL * 0.318309886);
           }
+          // The card in front lays its shade on this card's face, by its edge (CARD_FRONT_ATTR; cardFrontShade is the same sum).
+          if (vCardOwn.y > 0.5 && dot(vCardFront.zw, vCardFront.zw) > 0.25) {
+            vec2 cfD = vCardOwn.xz - vCardFront.xy;
+            vec2 cfE = abs(vec2(dot(cfD, vCardFront.zw), dot(cfD, vec2(-vCardFront.w, vCardFront.z)))) - vec2(${glsl(CARD_FRONT_SHADE.halfWideM - CARD_FRONT_SHADE.cornerM)}, ${glsl(CARD_FRONT_SHADE.halfLongM - CARD_FRONT_SHADE.cornerM)});
+            float cfOut = length(max(cfE, 0.0)) + min(max(cfE.x, cfE.y), 0.0) - ${glsl(CARD_FRONT_SHADE.cornerM)};
+            float cfKeep = 1.0 - ${glsl(CARD_FRONT_SHADE.depth)} * (1.0 - smoothstep(0.0, ${glsl(CARD_FRONT_SHADE.widthM)}, cfOut));
+            reflectedLight.directDiffuse *= cfKeep;
+            reflectedLight.indirectDiffuse *= cfKeep;
+            reflectedLight.directSpecular *= cfKeep;
+            reflectedLight.indirectSpecular *= cfKeep;
+          }
         }`,
       );
   };
-  copy.customProgramCacheKey = () => "table/glb-card-atlas-v3-held-cards";
+  copy.customProgramCacheKey = () => "table/glb-card-atlas-v4-held-cards-front";
   return copy;
 };
 
@@ -1279,6 +1350,9 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
         const heldAttr = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(52, initialRoom)), 1);
         heldAttr.setUsage(THREE.DynamicDrawUsage);
         geom.setAttribute(CARD_HELD_SEAT_ATTR, heldAttr);
+        const frontAttr = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(52, initialRoom) * 4), 4);
+        frontAttr.setUsage(THREE.DynamicDrawUsage);
+        geom.setAttribute(CARD_FRONT_ATTR, frontAttr);
       }
       m = instancesOf({ name, geometry: geom, material: mat, room: initialRoom, scene: stage.scene });
       ownedInstancedMeshes.add(m.mesh);
@@ -1310,6 +1384,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       if (name === "every card") {
         m.mesh.userData.cardIndices = [] as number[];
         m.mesh.userData.cardHeldSeats = [] as number[];
+        m.mesh.userData.cardFronts = [] as (readonly number[])[];
       }
       root.add(m.mesh);
       if (!isGlbProp) flagOrFail(m.mesh, part, name);
@@ -1553,6 +1628,13 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   const liquidPos: [number, number, number] = [0, 0, 0];
   const liquidScale: [number, number, number] = [1, 1, 1];
 
+  /** The cards held in a hand this frame (kept and written over, frame after frame), and how many of them are this frame's. */
+  const heldCards: { row: number; code: number; p: [number, number, number]; q: [number, number, number, number]; front: [number, number, number, number] }[] = [];
+  let heldCardsN = 0;
+  const cardFrontTry: [number, number, number, number] = [0, 0, 0, 0];
+  const NO_CARD_IN_FRONT: readonly number[] = [0, 0, 0, 0];
+  /** A card whose middle is this far from another's or farther lays no shade on it (the cards are 109 mm corner to corner). */
+  const CARD_FRONT_REACH_M = 0.11;
   const sanitizeDrawPos = (p: unknown): [number, number, number] => {
     if (!Array.isArray(p) || p.length < 3) {
       drawPos[0] = 0; drawPos[1] = 0; drawPos[2] = 0;
@@ -1785,6 +1867,8 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       const held = heldBy(name);
       if (held) carryGlass(name, held.man as unknown as HeldBody, held.glassHand, held.glassRow);
     }
+    // The held cards of this frame are counted again from none (the card in front of each: B1306 4).
+    heldCardsN = 0;
     const roomFor = (kindName: string) => () => Math.max(defaultRoomFor(kindName), list.reduce((n, t) => n + (t?.kind === kindName ? 1 : 0), 0));
     // One copy of a bought thing (rulings B408 and B421, point 3): while the shop's scene is up it draws its
     // own model of every thing that carries `data.bought`, and says so on the stage's root. Such a thing is
@@ -1840,6 +1924,16 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
           }
           heldAttr.setX(row, heldCode);
           heldAttr.needsUpdate = true;
+          // No card in front of it, until the held cards are set beside each other below.
+          (m.mesh.userData.cardFronts as (readonly number[])[])[row] = NO_CARD_IN_FRONT;
+          if (heldCode > 0) {
+            const held = heldCards[heldCardsN] ?? (heldCards[heldCardsN] = { row: 0, code: 0, p: [0, 0, 0], q: [0, 0, 0, 1], front: [0, 0, 0, 0] });
+            heldCardsN++;
+            held.row = row;
+            held.code = heldCode;
+            held.p[0] = pos[0]; held.p[1] = pos[1]; held.p[2] = pos[2];
+            held.q[0] = quat[0]; held.q[1] = quat[1]; held.q[2] = quat[2]; held.q[3] = quat[3];
+          }
         }
       }
       if (!holdsLiquid(t)) continue;
@@ -1897,6 +1991,37 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       const row = liquidInstances.put(liquidPos, turned, liquidScale);
       (liquidInstances.mesh.userData.rows as string[])[row] = `${t.id ?? ""} liquid`;
       putWhiskeyFit(row, fitted);
+    }
+    // Each card held in a hand: the card of the same hand that lies nearest in front of its face (cardInFront).
+    const cardsMesh = many.get(kindShape("card"))?.mesh;
+    if (cardsMesh) {
+      const fronts = cardsMesh.userData.cardFronts as (readonly number[])[];
+      fronts.length = many.get(kindShape("card"))!.count();
+      for (let i = 0; i < heldCardsN; i++) {
+        const card = heldCards[i]!;
+        let nearest = CARD_FRONT_REACH_M;
+        for (let j = 0; j < heldCardsN; j++) {
+          const other = heldCards[j]!;
+          if (j === i || other.code !== card.code) continue;
+          const apart = Math.hypot(other.p[0] - card.p[0], other.p[1] - card.p[1], other.p[2] - card.p[2]);
+          if (apart >= nearest || !cardInFront(card, other, cardFrontTry)) continue;
+          nearest = apart;
+          card.front[0] = cardFrontTry[0]; card.front[1] = cardFrontTry[1]; card.front[2] = cardFrontTry[2]; card.front[3] = cardFrontTry[3];
+          fronts[card.row] = card.front;
+        }
+      }
+      const rows = fronts.length;
+      let frontAttr = cardsMesh.geometry.getAttribute(CARD_FRONT_ATTR) as THREE.InstancedBufferAttribute | undefined;
+      if (!frontAttr || rows > frontAttr.count) {
+        frontAttr = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(rows, frontAttr ? frontAttr.count * 2 : 52) * 4), 4);
+        frontAttr.setUsage(THREE.DynamicDrawUsage);
+        cardsMesh.geometry.setAttribute(CARD_FRONT_ATTR, frontAttr);
+      }
+      for (let row = 0; row < rows; row++) {
+        const f = fronts[row] ?? NO_CARD_IN_FRONT;
+        frontAttr.setXYZW(row, f[0]!, f[1]!, f[2]!, f[3]!);
+      }
+      frontAttr.needsUpdate = true;
     }
     for (const m of many.values()) m.mesh.visible = m.count() > 0;
     if (carriedCorners > 0) {
