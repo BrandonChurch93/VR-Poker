@@ -13,53 +13,43 @@
   "note": "each at 1.0; outside bar 4, listed so that nobody is surprised",
   "byShape": {
    "mouthClose": {
-    "points": 12,
-    "deepestMm": 1.69,
+    "points": 28,
+    "deepestMm": 1.76,
     "byPart": {
      "1": 0,
      "2": 0,
      "3": 0,
-     "4": 12
+     "4": 28
     }
    },
    "mouthRight": {
-    "points": 11,
-    "deepestMm": 2.58,
+    "points": 14,
+    "deepestMm": 2.32,
     "byPart": {
      "1": 0,
      "2": 0,
      "3": 0,
-     "4": 11
-    }
-   },
-   "mouthDimpleRight": {
-    "points": 1,
-    "deepestMm": 0.01,
-    "byPart": {
-     "1": 0,
-     "2": 0,
-     "3": 0,
-     "4": 1
+     "4": 14
     }
    },
    "mouthRollLower": {
-    "points": 199,
-    "deepestMm": 3.78,
+    "points": 135,
+    "deepestMm": 3.62,
     "byPart": {
-     "1": 69,
-     "2": 112,
+     "1": 25,
+     "2": 96,
      "3": 0,
-     "4": 18
+     "4": 14
     }
    },
    "mouthRollUpper": {
-    "points": 2,
+    "points": 3,
     "deepestMm": 0.25,
     "byPart": {
      "1": 0,
      "2": 0,
      "3": 0,
-     "4": 2
+     "4": 3
     }
    },
    "tongueOut": {

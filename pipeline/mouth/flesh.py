@@ -128,41 +128,50 @@ def make_room(newP, newF, new_part, new_shapes, names, fit, report):
     is_tooth = np.isin(new_part, (1, 2))
     made = {}
     step_m, margin_m, far = 0.00025, fit.get("roomMarginMm", 0.6) * 0.001, 64
-    for nm, f in sweep_faces(names, fit).items():
-        ws = [(names.index(k), w) for k, w in f.items() if k in names and w > 0]
-        if nm != "rest" and not ws:
-            continue
-        # at rest the step goes into the piece's own place; in a face, into the delta of the face's leading shape
-        lead, lead_w = max(ws, key=lambda iw: iw[1] * float(np.abs(new_shapes[iw[0]]).max())) if ws else (None, 1.0)
-        for _ in range(3):
-            P = newP.copy()
-            for i, w in ws:
-                P = P + w * new_shapes[i]
-            off = hard[flesh_mask(P, soft, P[hard])]
-            if not len(off):
-                break
-            cen = P[new_part == 5].mean(0)
-            d = cen - P[off]; d /= np.linalg.norm(d, axis=1)[:, None]
-            need = np.zeros(len(off)); left = np.ones(len(off), bool)
-            for k in range(1, far + 1):
-                ids = np.nonzero(left)[0]
-                still = flesh_mask(P, soft, P[off[ids]] + d[ids] * (k * step_m))
-                need[ids[~still]] = k * step_m + margin_m
-                left[ids[~still]] = False
-                if not left.any():
+    # A step made for a later face goes into a shape an earlier face also uses (a mix led by viseme_aa after
+    # viseme_aa alone), so the faces are gone through again until a whole round moves nothing (at most `roomRounds`).
+    rounds = 0
+    for _round in range(int(fit.get("roomRounds", 4))):
+        moved_any = False; rounds += 1
+        for nm, f in sweep_faces(names, fit).items():
+            ws = [(names.index(k), w) for k, w in f.items() if k in names and w > 0]
+            if nm != "rest" and not ws:
+                continue
+            # at rest the step goes into the piece's own place; in a face, into the delta of the face's leading shape
+            lead, lead_w = max(ws, key=lambda iw: iw[1] * float(np.abs(new_shapes[iw[0]]).max())) if ws else (None, 1.0)
+            for _ in range(3):
+                P = newP.copy()
+                for i, w in ws:
+                    P = P + w * new_shapes[i]
+                off = hard[flesh_mask(P, soft, P[hard])]
+                if not len(off):
                     break
-            need[left] = far * step_m
-            move = np.zeros((n, 3))
-            move[off] = d * need[:, None]
-            for lp in np.unique(lump[off[is_tooth[off]]]):
-                o = off[(lump[off] == lp) & is_tooth[off]]
-                move[(lump == lp) & is_tooth] = move[o[np.argmax(np.linalg.norm(move[o], axis=1))]]
-            if lead is None:
-                newP += move
-            else:
-                new_shapes[lead] = new_shapes[lead] + move / lead_w
-            m = made.setdefault(nm, {"into": "the piece's place at rest" if lead is None else names[lead], "points": 0, "farthestMm": 0.0, "notCleared": 0})
-            m["points"] += int(len(off)); m["farthestMm"] = max(m["farthestMm"], round(float(need.max()) * 1000, 2)); m["notCleared"] = int(left.sum())
+                moved_any = True
+                cen = P[new_part == 5].mean(0)
+                d = cen - P[off]; d /= np.linalg.norm(d, axis=1)[:, None]
+                need = np.zeros(len(off)); left = np.ones(len(off), bool)
+                for k in range(1, far + 1):
+                    ids = np.nonzero(left)[0]
+                    still = flesh_mask(P, soft, P[off[ids]] + d[ids] * (k * step_m))
+                    need[ids[~still]] = k * step_m + margin_m
+                    left[ids[~still]] = False
+                    if not left.any():
+                        break
+                need[left] = far * step_m
+                move = np.zeros((n, 3))
+                move[off] = d * need[:, None]
+                for lp in np.unique(lump[off[is_tooth[off]]]):
+                    o = off[(lump[off] == lp) & is_tooth[off]]
+                    move[(lump == lp) & is_tooth] = move[o[np.argmax(np.linalg.norm(move[o], axis=1))]]
+                if lead is None:
+                    newP += move
+                else:
+                    new_shapes[lead] = new_shapes[lead] + move / lead_w
+                m = made.setdefault(nm, {"into": "the piece's place at rest" if lead is None else names[lead], "points": 0, "farthestMm": 0.0, "notCleared": 0})
+                m["points"] += int(len(off)); m["farthestMm"] = max(m["farthestMm"], round(float(need.max()) * 1000, 2)); m["notCleared"] = int(left.sum())
+        if not moved_any:
+            break
+    report["roomRounds"] = rounds
     report["roomMade"] = made
     return new_shapes
 

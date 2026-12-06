@@ -343,11 +343,26 @@ def main():
 
     used = np.zeros(len(P), bool); used[kept.reshape(-1)] = True
     skin_rows = np.nonzero(used & (part == 0))[0]
+    P_before_closing = P.copy()
     if fit.get("closeRestLips", True):
         close_rest_lips(P, kept, skin_rows, np.array(loop_rows), turn, fit, report)
         Q = P[loop_rows]
     # 3. the jaw
     R, t, share, slide = jaw_model(P, skin_rows, shapes, names, report)
+    # 3b. the closing of the rest lips is given back as the jaw opens: at jawOpen `giveBackClosingAtJawOpen` and
+    # above, the lips stand where the head's builder left them (his smile's lip gap is a bar of the faces' tests and
+    # his pair passes it by 0.03 mm; a rest closing left in at the smile fails it). Only jawOpen's delta is touched
+    # and only on the points the closing moved; past that weight the lips open further by the same slope.
+    give = fit.get("giveBackClosingAtJawOpen")
+    if give and fit.get("closeRestLips", True):
+        d = P.astype(float) - P_before_closing.astype(float)
+        rows = np.nonzero(np.abs(d).max(1) > 1e-7)[0]
+        ja = names.index("jawOpen")
+        shapes[ja] = np.array(shapes[ja], dtype=float)
+        shapes[ja][rows] -= d[rows] / float(give)
+        report["restLipsClosed"]["givenBackAtJawOpen"] = float(give)
+        report["restLipsClosed"]["jawOpenDeltaRowsTouched"] = int(len(rows))
+        report["restLipsClosed"]["largestAddedOpeningAtJawOpen0749Mm"] = round(float(np.abs(d).max()) * (0.749 / float(give) - 1) * 1000, 3)
 
     # 4. the piece in the head's space
     s = fit["scale"]; O = np.array(fit["origin"], float); pitch = math.radians(fit.get("pitchDegrees", 0.0))
@@ -386,6 +401,21 @@ def main():
 
     # 5. the hollow's first ring sewn to the lip loop
     L = len(loop_rows)
+    # The piece's own copies of the loop's points. Where the skin's edge runs out into a closed crack (a loop point
+    # whose two neighbours stand within `crackUnderMm` of each other: both sides of the crack are skin and nothing
+    # opens there), the copy of the crack's tip is drawn in to the middle of its neighbours, at rest and in every
+    # shape, so that no band triangle runs out along the crack under the skin's edge. The skin is not touched.
+    Qc = np.array(Q, dtype=float); Dc = [np.array(shapes[i][loop_rows], dtype=float) for i in range(len(names))]
+    crack = fit.get("crackUnderMm", 0.5) * 0.001; tips = []
+    for k in range(L):
+        a_, b_ = (k - 1) % L, (k + 1) % L
+        gap = np.linalg.norm(Q[a_].astype(float) - Q[b_].astype(float))
+        if gap < crack and min(np.linalg.norm(Q[k].astype(float) - Q[a_]), np.linalg.norm(Q[k].astype(float) - Q[b_])) > 2 * gap:
+            tips.append(k); Qc[k] = 0.5 * (Q[a_].astype(float) + Q[b_].astype(float))
+            for i in range(len(names)):
+                Dc[i][k] = 0.5 * (np.asarray(shapes[i][loop_rows[a_]], float) + np.asarray(shapes[i][loop_rows[b_]], float))
+    report["lipLoop"]["closedCracks"] = {"tips": tips, "headRows": [int(loop_rows[k]) for k in tips],
+                                         "lengthMm": [round(float(np.linalg.norm(Q[k].astype(float) - Qc[k])) * 1000, 2) for k in tips]}
     loop_new = np.arange(n_new, n_new + L)                      # copies of the loop's points, in the hollow's colour
     ring1 = np.nonzero(ring == 1)[0]
     assert len(ring1) == m
@@ -403,14 +433,14 @@ def main():
             dX[i][r] += follow * (lipd - dX[i][r])
     # the band between: walk both rings by their place round the mouth
     band = []
-    lo = list(order) if rising else list(order)                # loop points by rising turn
+    lo = list(order); tmon = turn[lo]                          # loop points by rising turn (the skin's own edge order)
     i, k = 0, 0
     while i < L or k < m:
         la, lb = lo[i % L], lo[(i + 1) % L]
         ka, kb = ring1[k % m], ring1[(k + 1) % m]
-        ti = turn[lo[i]] if i < L else 2.0
+        ti = tmon[i] if i < L else 2.0
         tk = pturn[ring1[k]] if k < m else 2.0
-        t_next_i = turn[lo[i + 1]] if i + 1 < L else 1.0
+        t_next_i = tmon[i + 1] if i + 1 < L else 1.0
         t_next_k = pturn[ring1[k + 1]] if k + 1 < m else 1.0
         if k >= m or (i < L and t_next_i <= t_next_k):
             band.append((loop_new[la], loop_new[lb], ka)); i += 1
@@ -427,7 +457,7 @@ def main():
     # does the authored hollow face the same way as the band? compare with the hollow's middle
     hol = np.nonzero(pp == 5)[0]
     cen = X[hol].mean(0)
-    Xall = np.concatenate([X, Q])
+    Xall = np.concatenate([X, Qc])
     def inward_share(tris):
         nrm = np.cross(Xall[tris[:, 1]] - Xall[tris[:, 0]], Xall[tris[:, 2]] - Xall[tris[:, 0]])
         mid = Xall[tris].mean(1)
@@ -445,14 +475,14 @@ def main():
     remap = -np.ones(len(P), dtype=np.int64); remap[used_rows] = np.arange(len(used_rows))
     n_old = len(used_rows)
     newF = np.concatenate([remap[kept], PF + n_old, band + n_old])
-    newP = np.concatenate([P[used_rows], X, Q])
+    newP = np.concatenate([P[used_rows], X, Qc]).astype(P.dtype)
     new_part = np.concatenate([part[used_rows], pp, np.full(L, 5)])
     # a step of the piece's smaller than 0.05 mm is not carried (the shapes are stored sparsely; a head near its
     # cap in bytes cannot pay for thousands of steps nobody can see)
     small = fit.get("dropStepsUnderMm", 0.05) * 0.001
     for i in range(len(names)):
         dX[i][np.abs(dX[i]).max(1) < small] = 0.0
-    new_shapes = [np.concatenate([shapes[i][used_rows], dX[i], shapes[i][loop_rows]]) for i in range(len(names))]
+    new_shapes = [np.concatenate([shapes[i][used_rows], dX[i], Dc[i]]) for i in range(len(names))]
     if fit.get("keepInHead", False):
         new_shapes = keep_in_head(newP, newF, new_part, new_shapes, names, fit, report, L)
     if fit.get("makeRoom", True):
@@ -460,7 +490,7 @@ def main():
     if fit.get("tuckSeenOutside", False):
         new_shapes = tuck_seen_outside(newP, newF, new_part, new_shapes, names, fit, report, L)
     # normals: the piece's own from its triangles; the loop's copies keep the skin's
-    pn = vertex_normals(np.concatenate([X, Q]), np.concatenate([PF, band]))
+    pn = vertex_normals(np.concatenate([X, Qc]), np.concatenate([PF, band]))
     newN = np.concatenate([A["NORMAL"][used_rows], pn[:n_new], A["NORMAL"][loop_rows]])
     # colour: the head's own colour picture at one texel, times the point's colour
     old_teeth = np.nonzero(part == 1)[0]
