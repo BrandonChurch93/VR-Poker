@@ -1,0 +1,293 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lid_edge.py",
+ "what": "the lids' edge across the ball at the look held on the player from the seat (the number 17 handed to setCamera: 16.2 degrees upright by seat_angle.py), the page's own eye shapes; one report a tier",
+ "tiers": {
+  "film": {
+   "tool": "pipeline/heads/donnie/tripo/lid_edge.py",
+   "named": {
+    "still": "x6.film.png",
+    "sha256": "55f976ce8f681353024acf7c86d373f8f49e153b357179bb8a97668bcaa04b8d"
+   },
+   "marked": {
+    "still": "wb3.film.png",
+    "sha256": "a0aee2ec945edda14d52f7dd4e90d06314b65efc0d87a9b19d41a1d4517bc431"
+   },
+   "tier": "film",
+   "headSha256": "f434dd404c949a36e6c818f4aa84f37c1da3f5f3e432f0ffe9d00d7964b4aeb7",
+   "markedCopySha256": "188bd9522e160c627e5c082fc0121a87b061a42e2cd6e04391fb337eed8a40c1",
+   "checkout": "722a66e5f4b8e4eb80d018fc2d42951da58a3ed1",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 17
+   },
+   "px": [
+    1280,
+    720
+   ],
+   "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+   "eyeShapesThePageHadSet": {
+    "eyeBlinkLeft": 0.0614,
+    "eyeLookDownLeft": 0.114,
+    "eyeLookOutLeft": 0.4296,
+    "eyeBlinkRight": 0.0614,
+    "eyeLookDownRight": 0.114,
+    "eyeLookInRight": 0.5989
+   },
+   "stepPx": 3,
+   "nearPx": 4,
+   "darkL": 12,
+   "markedColouredPxNotJoinedToAnEyeAndLeftOut": 147,
+   "lampsHighlightPxTakenAsBall": 169,
+   "eyesFromThePicturesLeft": [
+    {
+     "boxPx": [
+      524,
+      283,
+      580,
+      308
+     ],
+     "columns": 57,
+     "ballPx": 1158,
+     "lowerEdge": {
+      "steps": 0,
+      "greatestStepPx": 1.0,
+      "atColumn": 527,
+      "stepColumns": []
+     },
+     "upperEdge": {
+      "steps": 1,
+      "greatestStepPx": 3.0,
+      "atColumn": 577,
+      "stepColumns": [
+       577
+      ]
+     },
+     "crossed": {
+      "columns": 2,
+      "px": 3,
+      "atColumns": [
+       527,
+       576
+      ]
+     },
+     "darkBeside": {
+      "px": 165,
+      "underTheBallsLowestPx": 0,
+      "boxPx": [
+       520,
+       281,
+       584,
+       300
+      ]
+     },
+     "darkOnTheLowerLid": {
+      "px": 6,
+      "bandsMedianLuma": 147.0,
+      "boxPx": [
+       533,
+       314,
+       580,
+       318
+      ]
+     }
+    },
+    {
+     "boxPx": [
+      700,
+      279,
+      768,
+      306
+     ],
+     "columns": 69,
+     "ballPx": 1341,
+     "lowerEdge": {
+      "steps": 0,
+      "greatestStepPx": 2.0,
+      "atColumn": 745,
+      "stepColumns": []
+     },
+     "upperEdge": {
+      "steps": 0,
+      "greatestStepPx": 1.0,
+      "atColumn": 703,
+      "stepColumns": []
+     },
+     "crossed": {
+      "columns": 2,
+      "px": 2,
+      "atColumns": [
+       731,
+       740
+      ]
+     },
+     "darkBeside": {
+      "px": 200,
+      "underTheBallsLowestPx": 0,
+      "boxPx": [
+       696,
+       279,
+       772,
+       298
+      ]
+     },
+     "darkOnTheLowerLid": {
+      "px": 5,
+      "bandsMedianLuma": 143.7,
+      "boxPx": [
+       761,
+       305,
+       768,
+       309
+      ]
+     }
+    }
+   ]
+  },
+  "rough": {
+   "tool": "pipeline/heads/donnie/tripo/lid_edge.py",
+   "named": {
+    "still": "x6.rough.png",
+    "sha256": "6e03a09f272e49e1b8597a9e62ec503297b7545f51bb4f2d803a6a2816e3eb64"
+   },
+   "marked": {
+    "still": "wb3.rough.png",
+    "sha256": "4105a9785059f6b0e4f6e1aa519ff17f6675d71675dc66591521519dace61826"
+   },
+   "tier": "rough",
+   "headSha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+   "markedCopySha256": "76319b97d670a35423e340f96ea8164378ba0523255802da11710a24035ff578",
+   "checkout": "722a66e5f4b8e4eb80d018fc2d42951da58a3ed1",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 17
+   },
+   "px": [
+    1280,
+    720
+   ],
+   "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+   "eyeShapesThePageHadSet": {
+    "eyeBlinkLeft": 0.0614,
+    "eyeLookDownLeft": 0.114,
+    "eyeLookOutLeft": 0.4296,
+    "eyeBlinkRight": 0.0614,
+    "eyeLookDownRight": 0.114,
+    "eyeLookInRight": 0.5989
+   },
+   "stepPx": 3,
+   "nearPx": 4,
+   "darkL": 12,
+   "markedColouredPxNotJoinedToAnEyeAndLeftOut": 17,
+   "lampsHighlightPxTakenAsBall": 168,
+   "eyesFromThePicturesLeft": [
+    {
+     "boxPx": [
+      527,
+      283,
+      581,
+      308
+     ],
+     "columns": 55,
+     "ballPx": 1034,
+     "lowerEdge": {
+      "steps": 0,
+      "greatestStepPx": 1.0,
+      "atColumn": 530,
+      "stepColumns": []
+     },
+     "upperEdge": {
+      "steps": 0,
+      "greatestStepPx": 1.0,
+      "atColumn": 530,
+      "stepColumns": []
+     },
+     "crossed": {
+      "columns": 0,
+      "px": 0,
+      "atColumns": []
+     },
+     "darkBeside": {
+      "px": 8,
+      "underTheBallsLowestPx": 0,
+      "boxPx": [
+       526,
+       281,
+       561,
+       298
+      ]
+     },
+     "darkOnTheLowerLid": {
+      "px": 9,
+      "bandsMedianLuma": 167.8,
+      "boxPx": [
+       527,
+       305,
+       581,
+       317
+      ]
+     }
+    },
+    {
+     "boxPx": [
+      702,
+      281,
+      767,
+      306
+     ],
+     "columns": 66,
+     "ballPx": 1272,
+     "lowerEdge": {
+      "steps": 0,
+      "greatestStepPx": 0.5,
+      "atColumn": 706,
+      "stepColumns": []
+     },
+     "upperEdge": {
+      "steps": 0,
+      "greatestStepPx": 1.0,
+      "atColumn": 705,
+      "stepColumns": []
+     },
+     "crossed": {
+      "columns": 0,
+      "px": 0,
+      "atColumns": []
+     },
+     "darkBeside": {
+      "px": 3,
+      "underTheBallsLowestPx": 0,
+      "boxPx": [
+       700,
+       295,
+       702,
+       297
+      ]
+     },
+     "darkOnTheLowerLid": {
+      "px": 0,
+      "bandsMedianLuma": 148.8,
+      "boxPx": null
+     }
+    }
+   ]
+  }
+ }
+}

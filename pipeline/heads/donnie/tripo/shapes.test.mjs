@@ -556,3 +556,31 @@ describe("Donnie's round black middle on the page from the seat (B1787 (3) (a), 
     });
   }
 });
+
+/**
+ * B1787 (3) (b) and (d), read where a player sees it (B1803): the lids' edge across the ball at the look held on the player from the seat,
+ * the page's own eye shapes. lid_edge.py writes lid_edge_on_the_page.json from two stills of ring_still.mjs a tier (the head file, and
+ * pupil_mark.py --whole-ball's counting copy of it). The stills stand at the number 17 handed to the page's camera, which seat_angle.py
+ * reads as 16.2 degrees upright; every px here is a px of that still. The bars are the head's builder's own until the lead rules others:
+ * the lower lid's edge stands under 2 px from the median of the 11 columns around it in every column (a tooth or a notch of the lid
+ * steps it), and no pixel that is not the ball's lies between the ball's highest and lowest pixel of a column (a lid or a flap crossing the
+ * ball). The black beside the opening and the thin dark marks on the lower lid are logged with no bar. The reading must be of this very
+ * head file. The row does not say how the eye looks.
+ */
+describe("Donnie's lids' edge across the ball at the look held on the player from the seat (B1787 (3) (b), (d); B1803)", () => {
+  const page = JSON.parse(readFileSync(`${DIR}/lid_edge_on_the_page.json`, "utf8"));
+  for (const tier of ["film", "rough"]) {
+    it(`${tier}: the lower lid's edge steps under 2 px in every column and nothing crosses the ball, read on this head file`, () => {
+      const r = page.tiers[tier];
+      const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+      const eyes = r.eyesFromThePicturesLeft;
+      console.log(`donnie tripo head, ${tier}, the lids' edge at the look held on the player: ${eyes.map((e) => `lower edge's greatest step ${e.lowerEdge.greatestStepPx} px at column ${e.lowerEdge.atColumn}, upper ${e.upperEdge.greatestStepPx} px, crossed ${e.crossed.px} px in ${e.crossed.columns} columns, black beside the opening ${e.darkBeside.px} px (${e.darkBeside.underTheBallsLowestPx} under the ball), thin dark on the lower lid ${e.darkOnTheLowerLid.px} px`).join("; ")}; read on ${r.headSha256.slice(0, 8)}, the file is ${own.slice(0, 8)}`);
+      expect(r.headSha256).toBe(own);
+      expect(eyes.length).toBe(2);
+      for (const e of eyes) {
+        expect(e.lowerEdge.greatestStepPx).toBeLessThan(2);
+        expect(e.crossed.px).toBe(0);
+      }
+    });
+  }
+});
