@@ -1760,3 +1760,11 @@ Free disk 2643 MB. Heads' hash drawn from: no picture drawn in this stretch; the
 - MEASURED: it moves seed 3's pinned chain of tests/talk.siren and tests/men.rowswhole (661d1469c24b88b1, 96,524 to 27a62477907df844, 96,388; first differing line B12.06 on 93,195 not begun, B12.07 on 93,228 in its place). Seeds 2 and 1987 unmoved. Named to the lead and the joiner; held until the lead rules who writes the pins.
 - MEASURED: talk alone, B12.05's last word 629 ticks after out: 571 of the hold's 1,200 left.
 - UNKNOWN: why five of the 13 nights end with no take-off on the table's tree; film's cases 2 to 4 of the still shape.
+
+## 5:32 AM MT, Dec 6: the take read whole on the join's newest tree; the heads' merge running
+
+- Free disk 2632 MB (MEASURED). Heads: tests' merge on 4bd5686b; no picture of a man drawn this stretch.
+- MEASURED on 7472cfaa (62572c0b + the table's 0e2b90f1 + the join's fab0663b), tree clean: tsc 0; tests/table.dealjoin, tests/shop.economy-stress, tests/hands.playthrough 23 of 23 in 287.52 s; the eleven tests/talk* files 168 of 168 in 393.46 s (166 before: tests/talk.mouthtimes 4 to 6 tests, the join's own); the shop's 50 files 601 of 601 in 279.86 s (595 before with 5 failed: tests/shop.takeoff-table 11 to 17 tests; shop.cap 3, shop.guard 1, shop.heldback 1 failed then and pass now). 0 skipped, 0 expected failures.
+- MEASURED: the one still shape on film with the lamp on, from the seat: 0 px differ in the whole frame between the one shape and the things each their own (1 px on rough, the draw's own at (254, 677)). Film with the lamp out: drawing.
+- MEASURED: B1454 (5) as one local commit 5e2c4150 (not pushed); rows of shop.heldback hold 594 ticks of the keys' hold left after B12.05's last word (bar 480); talk alone 571.
+- MEASURED: B1449 (3), the touch change 60915cd3 (local): three chains the same bytes as before it (hand.whole seed 2, 6,840 ticks; night.first seed 2, 30,000 ticks; shop.lighter 3,000 ticks); no tile pressed by a fingertip in any of the three. The profile's seconds: UNKNOWN until the machine is quiet.
