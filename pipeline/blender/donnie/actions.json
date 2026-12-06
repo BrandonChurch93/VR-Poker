@@ -209,12 +209,42 @@
         "grip": "glass",
         "roll": 0.38133
       }
+    },
+    "idle3_drum_up": {
+      "lean": -0.04,
+      "side": 0.02,
+      "twist": -0.03,
+      "L": {
+        "at": [0.195, -0.299, 0.835],
+        "grip": "cards",
+        "roll": -0.35
+      },
+      "R": {
+        "at": [-0.167, -0.245, 0.847],
+        "grip": "open",
+        "roll": 0.1
+      }
+    },
+    "idle3_drum_down": {
+      "lean": -0.04,
+      "side": 0.02,
+      "twist": -0.03,
+      "L": {
+        "at": [0.195, -0.299, 0.835],
+        "grip": "cards",
+        "roll": -0.35
+      },
+      "R": {
+        "at": [-0.167, -0.245, 0.809],
+        "grip": "rest",
+        "roll": 0.15
+      }
     }
   },
   "performances": [
     {"id": "donnie.action.idle-at-the-table.1", "keys": [[0, "home"], [8, "home"], [16, "home"]]},
     {"id": "donnie.action.idle-at-the-table.2", "keys": [[0, "home"], [8, "chain_touch"], [12, "chain_touch"], [20, "home"]]},
-    {"id": "donnie.action.idle-at-the-table.3", "keys": [[0, "home"], [4, "drum_up"], [7, "drum_down"], [10, "drum_up"], [13, "drum_down"], [18, "home"]]},
+    {"id": "donnie.action.idle-at-the-table.3", "keys": [[0, "home"], [4, "idle3_drum_up"], [7, "idle3_drum_down"], [10, "idle3_drum_up"], [13, "idle3_drum_down"], [18, "home"]]},
 
     {"id": "donnie.action.look-at-his-cards.1", "keys": [[0, "home"], [6, "cards_up"], [18, "cards_up"], [24, "home"]]},
     {"id": "donnie.action.look-at-his-cards.2", "keys": [[0, "home"], [5, "cards_peek"], [15, "cards_peek"], [21, "home"]]},
