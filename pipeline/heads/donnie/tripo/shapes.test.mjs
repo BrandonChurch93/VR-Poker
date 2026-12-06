@@ -708,3 +708,24 @@ describe("Donnie's iris ring parted from the pupil and from the nose corner's sh
     expect(n.ringFromCorner).toBeGreaterThanOrEqual(10);
   });
 });
+
+/**
+ * B1838 (5): three near-black skin triangles at Donnie's left mouth corner on the rough tier (rows 2918 to 2920 of draw head, slivers at
+ * rest that the head's corner tool painted the inside's colour and laid on their partners). At the widest speech shape (viseme_aa 1 +
+ * jawOpen 0.749) with the look at the player, from the seat with 26.3 handed to the page's camera, they open into black triangles beside
+ * the mouth. corner_black.py writes corner_black_on_the_page_26_3.json from one run of neck_probe.mjs (still and dump). The row: no black
+ * pixel (greatest of red, green, blue under 30) where one of the three rows is the first thing drawn. The reading must be of this very
+ * head file. The row does not say how the corner looks, and the mouth's own dark inside the box is not counted.
+ */
+describe("Donnie's left mouth corner at the widest speech shape, 26.3 degrees from the seat (B1838 (5))", () => {
+  const file = JSON.parse(readFileSync(`${DIR}/corner_black_on_the_page_26_3.json`, "utf8"));
+  it("rough: no black pixel on rows 2918 to 2920 of draw head, read on this head file", () => {
+    const r = file.tiers.rough;
+    const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.rough.glb`)).digest("hex");
+    console.log(`donnie tripo head, rough, the left mouth corner at the widest speech shape: ${r.ofThemOnTheRows} black px on rows ${r.rows.join(", ")} (bar 0); in the corner's box ${r.blackPx} black px of ${r.boxPx}, elsewhere ${JSON.stringify(r.ofThemElsewhere)}`);
+    expect(r.head.sha256).toBe(own);
+    expect(r.camera.fovDeg).toBe(26.3);
+    expect(r.checkout.filesThatDifferFromTheCommit).toBe(0);
+    expect(r.ofThemOnTheRows).toBe(0);
+  });
+});

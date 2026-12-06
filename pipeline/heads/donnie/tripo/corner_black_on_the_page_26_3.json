@@ -1,0 +1,91 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/corner_black.py",
+ "what": "B1838 (5): black px on the three corner triangles (rows 2918 to 2920 of draw head, rough) at the widest speech shape (viseme_aa 1 + jawOpen 0.749) with the look at the player, from the seat, 26.3 handed to the page's camera (3.0 times); still and dump of one run of neck_probe.mjs",
+ "tiers": {
+  "rough": {
+   "tool": "pipeline/heads/donnie/tripo/corner_black.py",
+   "pose": "you+widestSpeech",
+   "still": {
+    "file": "before.rough.you+widestSpeech.png",
+    "sha256": "6abf13a051e9436ffbf79751693d07ff7b6e4dceba776d44d25b607e976d6f25"
+   },
+   "draw": "head",
+   "rows": [
+    2918,
+    2919,
+    2920
+   ],
+   "padPx": 3,
+   "darkUnder": 30.0,
+   "cornerBoxPx": [
+    667,
+    458,
+    690,
+    499
+   ],
+   "boxPx": 943,
+   "blackPx": 392,
+   "ofThemOnTheRows": 38,
+   "ofThemElsewhere": {
+    "mouth": 212,
+    "head": 142
+   },
+   "theRowsPx": {
+    "2918": {
+     "px": 10,
+     "blackPx": 8,
+     "mm2": 24.28,
+     "facesTheCamera": true
+    },
+    "2919": {
+     "px": 1,
+     "blackPx": 0,
+     "mm2": 3.71,
+     "facesTheCamera": true
+    },
+    "2920": {
+     "px": 43,
+     "blackPx": 30,
+     "mm2": 110.63,
+     "facesTheCamera": true
+    }
+   },
+   "mouthBagPxInTheBox": 220,
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "px": [
+    1280,
+    720
+   ],
+   "head": {
+    "file": "/tmp/turn/before.rough.glb",
+    "sha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+    "bytes": 3417676,
+    "timesAsked": 1
+   },
+   "body": {
+    "file": "/tmp/w/j2/public/assets/men/donnie-body.rough.glb",
+    "sha256": "cb459396142f43980be0674c567dbdad37729bbc34ab3d66251ab2691d3e230c",
+    "is": "the men's own file as the page asks for it"
+   },
+   "checkout": {
+    "commit": "d6f74a66ff8b2c3f1fc624d7dc315ac750acd29b",
+    "parents": [
+     "cd4c894d173bfb42b798d559d29b52b348d6e5d4"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   }
+  }
+ }
+}
