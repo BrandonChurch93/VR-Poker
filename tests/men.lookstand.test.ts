@@ -132,8 +132,27 @@ const nightOf = (seed: number): Read => {
  * (the lead's B1128 (2)), wrong 0 and big equal to the old rule's on all three.
  * Dec 5, 4:15 PM MT: 15 / 31 / 38 counted on af61f94a, the same tree WITHOUT Sal's f4ddd9d4 as well (B963 (3), the
  * lead's B1156): the counts of ad6669fb, wrong 0 and big equal to the old rule's on all three.
+ * COUNTED BY HAND BY THE JOINER (the lead's B835 (5), B1243 (3), B1250 (1)) on the joined tree of the heads' merge 5,
+ * 54efb254 (the batch 2c8815af + agent/tripo-heads-in-game 2972d7f6), MEASURED Dec 5, 2026, 8:27 PM MT: 17 / 30 / 34
+ * on seeds 2 / 3 / 1987 where 15 / 31 / 38 stood (seed 2 up 2, seed 3 down 1, seed 1987 down 4); wrong=0 and
+ * big===bigOld on all three; last ticks 67,059 / 96,524 / 113,921. The same three numbers on the scratch joins of
+ * merge 4 (fcdcc76a, fe24c03b). The cause of each is written beside its pin below: STATED by Sal's scene's builder
+ * (7:23 PM MT, read by him on the heads' merge 3 against fd6285a4), taken by the lead in B1250 (1); the counts he
+ * names are the counts the joiner reads. The two changes of Sal's scene that move the men's night:
+ *   (a) Sal's sips are longer in src/scenes/sal/built/seconds.json: sip.1 60 -> 63 steps, sip.2 72 -> 75, sip.3
+ *       42 -> 58 (Sal's eac64a73 and aec69cdb);
+ *   (b) src/scenes/sal/puppet/respond.ts, B931 (2): Sal gathers the cards on hand_ended (Sal's f4ddd9d4).
  */
-const PINNED: Record<number, number> = { 2: 15, 3: 31, 1987: 38 };
+const PINNED: Record<number, number> = {
+  // 15 -> 17. Cause (a) and (b). STATED by Sal's scene's builder: two more of Sal's own looks are counted, at ticks
+  // 23408 and 53712.
+  2: 17,
+  // 31 -> 30. Cause (a) and (b). STATED by Sal's scene's builder: 9 counted looks gone, 8 new ones, all Sal's own.
+  3: 30,
+  // 38 -> 34. Cause (a) and (b). STATED by Sal's scene's builder: the looks that go and come are all Sal's own; net
+  // down 4 (MEASURED by the joiner: 34).
+  1987: 34,
+};
 
 describe("the men: a new look and the stand-in's own from-point (lookFromStand)", () => {
   for (const seed of [2, 3, 1987]) {
