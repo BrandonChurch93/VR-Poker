@@ -263,7 +263,11 @@ describe("Donnie's rough head's shapes (B1605 (4), B1646 (2))", () => {
 // the iris, at least 12 of them, and their mean colour as it stands in the file (no light's sheen, D65) is within 3 on each of L, a and b of the
 // mean of F3's two discs as iris_lab.py read them on a copy of the sheet (24.58, 14.09, 7.96 and 24.11, 11.15, 5.17; the report is in
 // pipeline/look/bench/donnie_head_tripo/iris/). What a light makes of that colour on the page is not read here.
+// RESTATED by the lead's ruling B1748 (1): F3 is a lit picture, and under the room's light F3's L leaves the ring on the page at 6.1 (rough)
+// and 4.4 (film) by the shared reader, under the band 14.2 to 24.7 that stands first. So the file's disc keeps F3's HUE (the angle of a and b,
+// atan2(b, a), within 5 degrees of F3's) and its pupil; its L is free and the size of a and b with it. The row still prints L, a and b.
 const F3_IRIS_LAB = [(24.58 + 24.11) / 2, (14.09 + 11.15) / 2, (7.96 + 5.17) / 2];
+const hueDeg = (lab) => (Math.atan2(lab[2], lab[1]) * 180) / Math.PI;
 const labOf = (rgb) => {
   const m = [[0.4124564, 0.3575761, 0.1804375], [0.2126729, 0.7151522, 0.072175], [0.0193339, 0.119192, 0.9503041]];
   const w = [0.95047, 1, 1.08883];
@@ -298,17 +302,18 @@ const discOf = (points) => {
   return { pupil: pupil.length, pupilsMostLuma: most(pupil.map(luma)), iris: iris.length, irisLab: labOf(mean), irisNearestDeg: Math.min(...iris.map(deg)) };
 };
 
-describe("Donnie's eyes' discs: F3's colour and a pupil (B1646 (5))", () => {
+describe("Donnie's eyes' discs: F3's hue and a pupil (B1646 (5) as restated by B1748 (1))", () => {
   for (const tier of ["film", "rough"]) {
     for (const ball of ["eyeball_L", "eyeball_R"]) {
-      it(`${tier} ${ball}: a dark pupil on the axis and an iris within 3 of F3's L, a and b`, () => {
+      it(`${tier} ${ball}: a dark pupil on the axis and an iris whose hue is within 5 degrees of F3's`, () => {
         const d = discOf(ballOf(new Uint8Array(readFileSync(`${DIR}/donnie-head.${tier}.glb`)), ball));
-        console.log(`donnie tripo head, ${tier} ${ball}: pupil ${d.pupil} points, most luma ${d.pupilsMostLuma.toFixed(4)}; iris ${d.iris} points from ${d.irisNearestDeg.toFixed(1)} degrees, Lab ${d.irisLab.map((v) => v.toFixed(2)).join(", ")} against F3's ${F3_IRIS_LAB.map((v) => v.toFixed(2)).join(", ")}`);
+        console.log(`donnie tripo head, ${tier} ${ball}: pupil ${d.pupil} points, most luma ${d.pupilsMostLuma.toFixed(4)}; iris ${d.iris} points from ${d.irisNearestDeg.toFixed(1)} degrees, Lab ${d.irisLab.map((v) => v.toFixed(2)).join(", ")} against F3's ${F3_IRIS_LAB.map((v) => v.toFixed(2)).join(", ")}; hue ${hueDeg(d.irisLab).toFixed(2)} degrees against F3's ${hueDeg(F3_IRIS_LAB).toFixed(2)}, ${Math.abs(hueDeg(d.irisLab) - hueDeg(F3_IRIS_LAB)).toFixed(2)} apart`);
         expect(d.pupil).toBeGreaterThanOrEqual(1);
         expect(d.pupilsMostLuma).toBeLessThan(0.006);
         expect(d.iris).toBeGreaterThanOrEqual(12);
         expect(d.irisNearestDeg).toBeGreaterThan(6);
-        for (let k = 0; k < 3; k++) expect(Math.abs(d.irisLab[k] - F3_IRIS_LAB[k]), "Lab"[k]).toBeLessThanOrEqual(3);
+        expect(Math.hypot(d.irisLab[1], d.irisLab[2]), "the size of a and b: a grey has no hue").toBeGreaterThan(5);
+        expect(Math.abs(hueDeg(d.irisLab) - hueDeg(F3_IRIS_LAB)), "hue, degrees from F3's").toBeLessThanOrEqual(5);
       });
     }
   }
