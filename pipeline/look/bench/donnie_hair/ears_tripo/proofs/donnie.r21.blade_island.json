@@ -1,0 +1,62 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hairline_island.py",
+ "head": "donnie-head.rough.glb",
+ "headSha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+ "headBytes": 3579932,
+ "picture": 1024,
+ "box": null,
+ "times": 4.0,
+ "leastTexelsAMm_middleOfAllRows": 0.811,
+ "rows": 1,
+ "rowsAreaMm2": 238.2,
+ "groups": 1,
+ "pieces": 1,
+ "piecesAt": [
+  [
+   962,
+   14,
+   39,
+   18,
+   false
+  ]
+ ],
+ "texelsAMmAsked": 0.9,
+ "ratioAsked": 0.0,
+ "softTexels": 0.0,
+ "timesAsked": 4.0,
+ "texelsAMmLaid": 0.9,
+ "marginTexels": 2,
+ "rowsLeastTexelsAMm_before_middle_least": [
+  0.524,
+  0.524
+ ],
+ "rowsLeastTexelsAMm_after_middle_least": [
+  0.9,
+  0.9
+ ],
+ "rowsMostTexelsAMm_after_middle_most": [
+  0.9,
+  0.9
+ ],
+ "texelsUnderTheRowsBefore": 78,
+ "texelsUnderTheRowsAfter": 190,
+ "texelsOfTheEdgesFilled": 512,
+ "mmToHisNearestPoint_middle_p95": [
+  0.0,
+  0.0
+ ],
+ "points": 6664,
+ "pointsMore": 3,
+ "trianglesMore": 0,
+ "normalTexelsLaidFlat": 702,
+ "normalTexelsVacatedFilled": 89,
+ "normalTexelsVacatedChanged": 89,
+ "patch": "donnie.blade_island.on_62dd2623.npz",
+ "trialShapesKept": 57,
+ "trialColourPngBytes": 468059,
+ "trial": "i3.glb",
+ "trialSha256": "9bd0c44bd35569ea28f5e3089aae03f392394a0ae24f51ddae4c7ac097cfaaa6",
+ "trialBytes": 14523468,
+ "trialPoints": 6667,
+ "trialNote": "a bench copy: the head mesh carries no shapes unless trialShapesKept is here; every (piece, point) pair has its own point; the old pictures' bytes are still in it unused"
+}

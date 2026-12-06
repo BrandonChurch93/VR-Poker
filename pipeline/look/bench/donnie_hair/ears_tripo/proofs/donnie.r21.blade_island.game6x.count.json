@@ -1,0 +1,109 @@
+{
+ "off": 30,
+ "views": {
+  "rest": {
+   "px": 2073600,
+   "namesDifferFromEachOther": 367,
+   "window": [
+    981,
+    284,
+    1166,
+    670
+   ],
+   "windowPx": 71410,
+   "bound": {
+    "offWholeFrame": 294084,
+    "offInTheWindow": 33377,
+    "meanOffInTheWindow": 39.068,
+    "hisDarkNotHere": 122920,
+    "darkHereNotHis": 77631
+   },
+   "isl": {
+    "offWholeFrame": 293608,
+    "offInTheWindow": 32787,
+    "meanOffInTheWindow": 38.556,
+    "hisDarkNotHere": 122876,
+    "darkHereNotHis": 77754
+   },
+   "secondAgainstFirstPercent": -0.162,
+   "secondNearer": true
+  },
+  "toPlayer": {
+   "px": 2073600,
+   "namesDifferFromEachOther": 178,
+   "window": [
+    1058,
+    291,
+    1243,
+    530
+   ],
+   "windowPx": 44215,
+   "bound": {
+    "offWholeFrame": 448192,
+    "offInTheWindow": 23130,
+    "meanOffInTheWindow": 44.925,
+    "hisDarkNotHere": 176409,
+    "darkHereNotHis": 144441
+   },
+   "isl": {
+    "offWholeFrame": 448111,
+    "offInTheWindow": 22992,
+    "meanOffInTheWindow": 44.911,
+    "hisDarkNotHere": 176344,
+    "darkHereNotHis": 144550
+   },
+   "secondAgainstFirstPercent": -0.018,
+   "secondNearer": true
+  },
+  "toSal": {
+   "px": 2073600,
+   "namesDifferFromEachOther": 953,
+   "window": [
+    756,
+    274,
+    999,
+    670
+   ],
+   "windowPx": 96228,
+   "bound": {
+    "offWholeFrame": 327195,
+    "offInTheWindow": 51214,
+    "meanOffInTheWindow": 47.243,
+    "hisDarkNotHere": 121220,
+    "darkHereNotHis": 87322
+   },
+   "isl": {
+    "offWholeFrame": 327227,
+    "offInTheWindow": 51246,
+    "meanOffInTheWindow": 47.102,
+    "hisDarkNotHere": 121206,
+    "darkHereNotHis": 87493
+   },
+   "secondAgainstFirstPercent": 0.01,
+   "secondNearer": false
+  }
+ },
+ "secondNearerInViews": 2,
+ "worstPercentFurther": 0.01,
+ "ruleB1466_6": true,
+ "sheetCells": {
+  "rest": [
+   952,
+   279,
+   1195,
+   675
+  ],
+  "toPlayer": [
+   1029,
+   212,
+   1272,
+   608
+  ],
+  "toSal": [
+   756,
+   274,
+   999,
+   670
+  ]
+ }
+}

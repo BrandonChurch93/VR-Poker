@@ -18,7 +18,11 @@ takes, at the same places (scaled to its size), the mean of the texels the rows 
 The patch (--patch): rows (the head's row numbers), row_points (their three points), row_places (mm), row_uv (the three corners' new unwrapping, 0..1), row_piece;
 colour_row, colour_col, colour_rgb (texels of the colour picture); the binder gives every (piece, point) pair a point of its own where the point is also used by a row
 outside the piece (`pointsMore` in the json), copies that point's every other value and shape to it, and for a head with TANGENT makes the tangents of those points anew.
---out: the head with the patch laid, the head mesh's shapes LEFT OUT (a bench copy for stills at rest), the old pictures' bytes still in it unused."""
+--vacated: in the normal picture the texels the rows leave behind (those whose middle lay under them, and every exactly flat texel within 2 texels of those) take
+the nearest texel that is neither of them nor exactly flat. The patch then also holds normal_row,
+normal_col, normal_rgb, normal_was: every normal texel to write (the flat ones at the new place and the vacated ones).
+--rows r,r,.. names the rows outright. --colour own fills the new texels from the picture as it is, read at the same place of the row (no file of his needed).
+--out: the head with the patch laid, the head mesh's shapes LEFT OUT unless --keepShapes (a bench copy), the old pictures' bytes still in it unused."""
 import sys, os, io, json, argparse, hashlib
 import numpy as np
 from PIL import Image, ImageDraw
@@ -84,13 +88,14 @@ def image(J, B, idx):
     bv = J['bufferViews'][J['images'][idx]['bufferView']]; o = bv.get('byteOffset', 0); return Image.open(io.BytesIO(bytes(B[o:o + bv['byteLength']]))).convert('RGB')
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--mesh', default='head'); ap.add_argument('--his', required=True); ap.add_argument('--frames', required=True); ap.add_argument('--key', required=True)
-    ap.add_argument('--box', required=True); ap.add_argument('--times', type=float, default=4.0); ap.add_argument('--texelsAMm', type=float, default=1.5); ap.add_argument('--margin', type=int, default=4); ap.add_argument('--pieces', type=int, default=12); ap.add_argument('--ratio', type=float, default=0.0, help='rows of the box whose most texels a mm are this many times their least are taken too (0 = not)'); ap.add_argument('--soft', type=float, default=0.0, help='texels: each piece is smoothed by a bell of this width after it is filled (0 = not)')
+    ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--mesh', default='head'); ap.add_argument('--his'); ap.add_argument('--frames'); ap.add_argument('--key')
+    ap.add_argument('--box'); ap.add_argument('--rows', help='row numbers r,r,.. taken as they are (then --box, --times, --ratio are not used)'); ap.add_argument('--colour', default='his', choices=['his', 'own'], help='his: his nearest points; own: the picture as it is, read at the same place of the row'); ap.add_argument('--vacated', action='store_true', help='normal picture: the texels the rows leave (under no other row) take the nearest texel that stays, so the rows beside them no longer read the old values at their borders'); ap.add_argument('--keepShapes', action='store_true', help='the trial keeps the shapes (each split point takes its first point\'s)'); ap.add_argument('--times', type=float, default=4.0); ap.add_argument('--texelsAMm', type=float, default=1.5); ap.add_argument('--margin', type=int, default=4); ap.add_argument('--pieces', type=int, default=12); ap.add_argument('--ratio', type=float, default=0.0, help='rows of the box whose most texels a mm are this many times their least are taken too (0 = not)'); ap.add_argument('--soft', type=float, default=0.0, help='texels: each piece is smoothed by a bell of this width after it is filled (0 = not)')
     ap.add_argument('--out'); ap.add_argument('--patch'); ap.add_argument('--json')
     a = ap.parse_args(); J, B = g.load(a.head); mi, pr = g.mesh(J, B, a.mesh); at = pr['attributes']; M = g.read_mesh(J, B, a.mesh); P = M['P'].astype(float) * 1000; T = M['T']; UV = M['UV'].astype(float)
     mat = J['materials'][pr['material']]; tex = lambda t: J['textures'][t['index']]['source']; ci = tex(mat['pbrMetallicRoughness']['baseColorTexture']); col = np.asarray(image(J, B, ci)).copy(); S = col.shape[0]
-    least, most, ok = stretch(P, T, UV, S); med = float(np.median(least[ok])); b = [float(v) for v in a.box.split(',')]; mid = P[T].mean(1); inb = (mid >= b[:3]).all(1) & (mid <= b[3:]).all(1)
-    rows = np.where(ok & inb & ((least < med / a.times) | ((a.ratio > 0) & (most >= a.ratio * np.maximum(least, 1e-9)))))[0]; grp = groups(T, rows); flat = [flatten(P, T[rows[grp == k]]) for k in range(grp.max() + 1)]
+    least, most, ok = stretch(P, T, UV, S); med = float(np.median(least[ok])); b = [float(v) for v in (a.box or '-1e9,-1e9,-1e9,1e9,1e9,1e9').split(',')]; mid = P[T].mean(1); inb = (mid >= b[:3]).all(1) & (mid <= b[3:]).all(1)
+    rows = np.array([int(v) for v in a.rows.split(',')]) if a.rows else np.where(ok & inb & ((least < med / a.times) | ((a.ratio > 0) & (most >= a.ratio * np.maximum(least, 1e-9)))))[0]; 
+    grp = groups(T, rows); flat = [flatten(P, T[rows[grp == k]]) for k in range(grp.max() + 1)]
     # the room: texels under no other row, --margin off any
     cov = Image.new('L', (S, S), 0); d = ImageDraw.Draw(cov); isl = np.zeros(len(T), bool); isl[rows] = True
     for r in np.where(~isl)[0]: d.polygon([tuple(v) for v in UV[T[r]] * S], fill=255, outline=255)
@@ -127,13 +132,19 @@ def main():
             if turned: xy = np.stack([wh[0] - xy[:, 1], xy[:, 0]], 1)                                         # a quarter turn that keeps the winding
             row_uv[where[int(r)]] = (xy + [x0, y0]) / S; row_piece[where[int(r)]] = pi
     # Brandon's colours at the texels' places
-    F = json.load(open(a.frames))[a.key]; Ph = np.load(a.his + '/P.npy'); UVh = np.load(a.his + '/UV.npy'); H = (Ph * F['s'] + np.array(F['t'])) * 1000
-    lo3 = P[T[rows]].reshape(-1, 3).min(0) - 15; hi3 = P[T[rows]].reshape(-1, 3).max(0) + 15; near = np.where(((H >= lo3) & (H <= hi3)).all(1))[0]; tree = cKDTree(H[near])
-    hp = np.asarray(Image.open(a.his + '/image0.jpg').convert('RGB')).astype(float); Sh = hp.shape[0]
+    own = a.colour == 'own'
+    if not own:
+      F = json.load(open(a.frames))[a.key]; Ph = np.load(a.his + '/P.npy'); UVh = np.load(a.his + '/UV.npy'); H = (Ph * F['s'] + np.array(F['t'])) * 1000
+      lo3 = P[T[rows]].reshape(-1, 3).min(0) - 15; hi3 = P[T[rows]].reshape(-1, 3).max(0) + 15; near = np.where(((H >= lo3) & (H <= hi3)).all(1))[0]; tree = cKDTree(H[near])
+      hp = np.asarray(Image.open(a.his + '/image0.jpg').convert('RGB')).astype(float); Sh = hp.shape[0]
+    colf = col.astype(float)
     filled = np.zeros((S, S), bool); new = col.astype(float).copy(); dist_all = []; held = np.zeros((S, S), np.int32) - 1
     for i, r in enumerate(rows):
         xs, ys, w = raster(row_uv[i] * S)
         if not len(xs): continue
+        if own:                                                                                               # the picture as it is, read at the same place of the row (linear between its four texels)
+            o = w @ (UV[T[r]] * S) - 0.5; ox = np.clip(np.floor(o[:, 0]).astype(int), 0, S - 2); oy = np.clip(np.floor(o[:, 1]).astype(int), 0, S - 2); fx = np.clip(o[:, 0] - ox, 0, 1)[:, None]; fy = np.clip(o[:, 1] - oy, 0, 1)[:, None]
+            new[ys, xs] = (colf[oy, ox] * (1 - fx) + colf[oy, ox + 1] * fx) * (1 - fy) + (colf[oy + 1, ox] * (1 - fx) + colf[oy + 1, ox + 1] * fx) * fy; filled[ys, xs] = True; held[ys, xs] = i; dist_all.append(np.zeros(len(xs))); continue
         place = w @ P[T[r]]; dd, ii = tree.query(place, k=4); wt = 1 / (dd + 0.1); uh = UVh[near[ii]]; c = hp[np.clip((uh[..., 1] * Sh).astype(int), 0, Sh - 1), np.clip((uh[..., 0] * Sh).astype(int), 0, Sh - 1)]
         new[ys, xs] = (c * wt[..., None]).sum(1) / wt.sum(1)[:, None]; filled[ys, xs] = True; held[ys, xs] = i; dist_all.append(dd[:, 0])
     edge = np.zeros((S, S), bool)
@@ -162,9 +173,21 @@ def main():
     for r in rows:
         xs, ys, w = raster(UV[T[r]] * S); old[np.clip(ys, 0, S - 1), np.clip(xs, 0, S - 1)] = True
     out['texelsUnderTheRowsBefore'] = int(old.sum())
+    nrm = None; nch = None
+    if 'normalTexture' in mat:
+        ni = tex(mat['normalTexture']); nrm0 = np.asarray(image(J, B, ni)).copy()
+        if nrm0.shape[0] == S:
+            nrm = nrm0.copy(); nrm[ch] = (128, 128, 255); nch = ch.copy(); out['normalTexelsLaidFlat'] = int(ch.sum())
+            if a.vacated:
+                flatnow = (nrm0 == np.array([128, 128, 255])).all(2); vac = (old | (nd.binary_dilation(old, iterations=2, structure=np.ones((3, 3), bool)) & flatnow)) & ~ch   # the rows' own texels and the flat ones within 2 texels of them
+                _, (iy, ix) = nd.distance_transform_edt(vac | flatnow, return_indices=True); nrm[vac] = nrm[iy[vac], ix[vac]]; nch |= vac; out['normalTexelsVacatedFilled'] = int(vac.sum())
+                out['normalTexelsVacatedChanged'] = int((nrm[vac] != nrm0[vac]).any(1).sum())
+        else: out['normalPictureOfAnotherSize_leftAsItWas'] = int(nrm0.shape[0])
     if a.patch:
+        extra = {}
+        if nrm is not None: ny, nx = np.where(nch); extra = dict(normal_row=ny.astype(np.int32), normal_col=nx.astype(np.int32), normal_rgb=nrm[nch], normal_was=nrm0[nch])
         cy, cx = np.where(ch); np.savez_compressed(a.patch, rows=rows.astype(np.int32), row_points=T[rows].astype(np.int32), row_places=P[T[rows]].astype(np.float32), row_uv=row_uv.astype(np.float32), row_piece=row_piece,
-                                                    colour_row=cy.astype(np.int32), colour_col=cx.astype(np.int32), colour_rgb=new8[ch], colour_was=col[ch], picture=np.int32(S), margin=np.int32(a.margin))
+                                                    colour_row=cy.astype(np.int32), colour_col=cx.astype(np.int32), colour_rgb=new8[ch], colour_was=col[ch], picture=np.int32(S), margin=np.int32(a.margin), **extra)
         out['patch'] = os.path.basename(a.patch)
     if a.out:
         # points: every (piece, point) pair gets a point of its own at the end; the rows of the pieces point to them
@@ -184,21 +207,25 @@ def main():
             if name == 'POSITION': A2['min'] = arr2.min(0).tolist(); A2['max'] = arr2.max(0).tolist()
             J['accessors'].append(A2); at[name] = len(J['accessors']) - 1
         idx = T2.reshape(-1).astype('<u4'); J['accessors'].append({'bufferView': add_view(idx.tobytes(), 34963), 'componentType': 5125, 'count': int(len(idx)), 'type': 'SCALAR'}); pr['indices'] = len(J['accessors']) - 1
-        pr.pop('targets', None); J['meshes'][mi].get('extras', {}).pop('targetNames', None); J['meshes'][mi].pop('weights', None)
+        if a.keepShapes and pr.get('targets'):
+            for tg in pr['targets']:
+                for name, ai in list(tg.items()):
+                    A = J['accessors'][ai]; arr = g.acc(J, B, ai); arr2 = np.concatenate([arr, arr[src]]); A2 = {'bufferView': add_view(np.ascontiguousarray(arr2).tobytes()), 'componentType': A['componentType'], 'count': int(len(arr2)), 'type': A['type']}
+                    if name == 'POSITION': A2['min'] = arr2.min(0).tolist(); A2['max'] = arr2.max(0).tolist()
+                    J['accessors'].append(A2); tg[name] = len(J['accessors']) - 1
+            out['trialShapesKept'] = len(pr['targets'])
+        else: pr.pop('targets', None); J['meshes'][mi].get('extras', {}).pop('targetNames', None); J['meshes'][mi].pop('weights', None)
         def put_image(ii, arr, like):
             bio = io.BytesIO(); Image.fromarray(arr).save(bio, 'PNG'); J['images'][ii] = {'name': J['images'][ii].get('name'), 'mimeType': 'image/png', 'bufferView': add_view(bio.getvalue())}; return len(bio.getvalue())
         out['trialColourPngBytes'] = put_image(ci, new8, None)
-        if 'normalTexture' in mat:
-            ni = tex(mat['normalTexture']); nrm = np.asarray(image(J, B, ni)).copy(); k = nrm.shape[0] / S
-            if k == 1: nrm[ch] = (128, 128, 255); put_image(ni, nrm, None); out['normalTexelsLaidFlat'] = int(ch.sum())
-            else: out['normalPictureOfAnotherSize_leftAsItWas'] = int(nrm.shape[0])
+        if nrm is not None: put_image(ni, nrm, None)
         mr = mat['pbrMetallicRoughness'].get('metallicRoughnessTexture')
         if mr and mr.get('texCoord', 0) == 0:
             ri = tex(mr); rp = np.asarray(image(J, B, ri)).copy(); k = rp.shape[0] / S
             if rp.shape[0] > 8:
                 oy, ox = np.where(old); mean = rp[np.clip((oy * k).astype(int), 0, rp.shape[0] - 1), np.clip((ox * k).astype(int), 0, rp.shape[0] - 1)].mean(0); cy, cx = np.where(ch)
                 rp[np.clip((cy * k).astype(int), 0, rp.shape[0] - 1), np.clip((cx * k).astype(int), 0, rp.shape[0] - 1)] = np.round(mean).astype(np.uint8); put_image(ri, rp, None); out['roughnessPictureMeanLaid'] = [round(float(v), 1) for v in mean]
-        g.save(a.out, J, B2); out['trial'] = os.path.basename(a.out); out['trialSha256'] = hashlib.sha256(open(a.out, 'rb').read()).hexdigest(); out['trialBytes'] = os.path.getsize(a.out); out['trialPoints'] = int(len(P) + len(src)); out['trialNote'] = 'a bench copy: the head mesh carries no shapes; every (piece, point) pair has its own point; the old pictures\' bytes are still in it unused'
+        g.save(a.out, J, B2); out['trial'] = os.path.basename(a.out); out['trialSha256'] = hashlib.sha256(open(a.out, 'rb').read()).hexdigest(); out['trialBytes'] = os.path.getsize(a.out); out['trialPoints'] = int(len(P) + len(src)); out['trialNote'] = 'a bench copy: the head mesh carries no shapes unless trialShapesKept is here; every (piece, point) pair has its own point; the old pictures\' bytes are still in it unused'
     print(json.dumps(out, indent=1))
     if a.json: json.dump(out, open(a.json, 'w'), indent=1)
 

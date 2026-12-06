@@ -1,0 +1,119 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/blade_band.py",
+ "row": 10452,
+ "ringPx": 12,
+ "overLevels": 6.0,
+ "stills": {
+  "bound": {
+   "still": "bound.rough.toSal.png",
+   "head": "donnie-head.rough.glb",
+   "headSha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.698,
+     1.32,
+     0.041
+    ],
+    "fovDeg": 4.8
+   },
+   "view": {
+    "name": "toSal",
+    "yaw": -29.15,
+    "pitch": 0.85
+   },
+   "rowPx": 17844,
+   "insideTheRow": {
+    "px": 16517,
+    "lightnessMiddle": 42.4,
+    "lightness5_95": [
+     32.6,
+     55.9
+    ],
+    "pxLighterThanMiddleByOver": 2355,
+    "pxDarkerThanMiddleByOver": 2781
+   },
+   "ringOfOtherRows": {
+    "px": 7020,
+    "lightnessMiddle": 52.7,
+    "lightness5_95": [
+     2.2,
+     87.6
+    ],
+    "pxLighterThanMiddleByOver": 2755,
+    "pxDarkerThanMiddleByOver": 2970
+   },
+   "stepsInsideTheRow8pxIn": {
+    "px": 12882,
+    "meanAbs": 0.446,
+    "pxOver1.5": 759
+   },
+   "stepsInTheRing": {
+    "meanAbs": 6.726,
+    "pxOver1.5": 5222
+   }
+  },
+  "isl": {
+   "still": "isl.rough.toSal.png",
+   "head": "i3.glb",
+   "headSha256": "9bd0c44bd35569ea28f5e3089aae03f392394a0ae24f51ddae4c7ac097cfaaa6",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.698,
+     1.32,
+     0.041
+    ],
+    "fovDeg": 4.8
+   },
+   "view": {
+    "name": "toSal",
+    "yaw": -29.15,
+    "pitch": 0.85
+   },
+   "rowPx": 17844,
+   "insideTheRow": {
+    "px": 16517,
+    "lightnessMiddle": 42.4,
+    "lightness5_95": [
+     32.8,
+     49.7
+    ],
+    "pxLighterThanMiddleByOver": 1958,
+    "pxDarkerThanMiddleByOver": 2388
+   },
+   "ringOfOtherRows": {
+    "px": 7020,
+    "lightnessMiddle": 55.9,
+    "lightness5_95": [
+     2.1,
+     92.3
+    ],
+    "pxLighterThanMiddleByOver": 2894,
+    "pxDarkerThanMiddleByOver": 3057
+   },
+   "stepsInsideTheRow8pxIn": {
+    "px": 12882,
+    "meanAbs": 0.239,
+    "pxOver1.5": 66
+   },
+   "stepsInTheRing": {
+    "meanAbs": 7.018,
+    "pxOver1.5": 5340
+   },
+   "pxOver8OffTheFirstStill": {
+    "insideTheRow": 997,
+    "ring": 1871,
+    "wholeFrame": 4481
+   }
+  }
+ }
+}
