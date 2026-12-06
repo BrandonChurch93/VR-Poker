@@ -2,19 +2,19 @@
  "id": "A5.14",
  "man": "Donnie",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.59,
+ "frames": 36,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.A5.14.timing.passed",
+  "file": "public/audio/opus/voice/A5.14.json",
+  "sha": "b2f785a81093ad28"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,8 +22,8 @@
    "word": "Two",
    "sounds": "T UW1",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.28
+   "start": 0.061,
+   "end": 0.224
   }
  ],
  "sounds": [
@@ -32,16 +32,16 @@
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.144
+   "start": 0,
+   "end": 0.113
   },
   {
    "word": 0,
    "sound": "UW1",
    "closed": false,
    "teeth": false,
-   "start": 0.144,
-   "end": 0.28
+   "start": 0.113,
+   "end": 0.224
   }
  ],
  "closures": 0,
@@ -60,5 +60,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/levelled/A5.14.wav"
 }
