@@ -25,6 +25,15 @@ import { fanHold, gripFor } from "../../../../src/hands/grips";
 import { qAxis, qMul, rot } from "../../../../src/hands/math";
 import type { ThingShape } from "../../../../src/hands/port";
 import { FAN, FAN_PLATE_BELOW_MIDDLES_M, fanCardPose, kindOf } from "../../../../src/scenes/table/index";
+import * as tableCards from "../../../../src/scenes/table/cards";
+
+/**
+ * THE PLAYER'S FAN AS THE TABLE DRAWS IT (ruling B1271, 1): the table's `fanStepOf("You")` (0.33 rad between cards on
+ * the table's commit f9dd156c) goes to `fanCardPose` as its fourth number. On a tree whose table has no such name
+ * yet, the step is left out and the table's own (0.2 rad there) stands; `PLAYER_FAN_STEP` says which was used.
+ */
+export const PLAYER_FAN_STEP: number | undefined = (tableCards as unknown as { fanStepOf?: (seat: string) => number }).fanStepOf?.("You");
+const playerFanCardPose = (hold: Pose, i: number, n: number): Pose => (fanCardPose as unknown as (hold: Pose, i: number, n: number, step?: number) => Pose)(hold, i, n, PLAYER_FAN_STEP);
 
 export const GROUPS = ["thumb pad", "thumb root", "index", "middle", "ring", "little", "palm"] as const;
 export type Group = (typeof GROUPS)[number];
@@ -77,7 +86,7 @@ export const plateOf = (side: HandSide, p: Vec3, turnDeg: number, tiltDeg: numbe
 export const cardsAt = (plate: Pose, n: number): Pose[] => {
   const d = rot(plate.q, [0, 0, FAN.pivotM - FAN_PLATE_BELOW_MIDDLES_M]);
   const hold: Pose = { p: [plate.p[0] + d[0], plate.p[1] + d[1], plate.p[2] + d[2]], q: qMul(plate.q, qAxis([1, 0, 0], -Math.PI / 2)) };
-  return Array.from({ length: n }, (_, i) => fanCardPose(hold, i, n));
+  return Array.from({ length: n }, (_, i) => playerFanCardPose(hold, i, n));
 };
 
 const CARD = kindOf("card").size; // wide, thick, long
