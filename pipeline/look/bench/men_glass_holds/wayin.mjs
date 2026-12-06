@@ -25,6 +25,9 @@
 // written +x,y,z is the aim plus that. With --aim hold the aim of each tick is that tick's own hold, --lift
 // metres over it (0.06 unless said), said under each picture; else the one --aim.
 // The words under a picture are the page's own at that tick (seed, tick, the world's action), the lead's B1142 (3).
+// An eye that is not the seat's is said so under the sheet and in each frame of the record (`eyeIs`); each frame
+// of the record also names every glass the page draws at that tick: its middle, its lean and whether it is
+// drawn (`glasses`; the lead's B1304 (1)).
 // NOTHING IS WRITTEN ON A PICTURE: every word stands in the bands between and under them.
 // Written to out/work/men_glass_holds/: wayin_<man>_<hold>_<tag>_<tier>_s<seed>_t<from>.png (+ .record.json).
 import { execFileSync } from "node:child_process";
@@ -57,6 +60,8 @@ const aimFlag = a.flag("aim", "");
 const AIM = aimFlag === "" ? null : aimFlag === "hold" ? "hold" : three(aimFlag, "aim");
 const eye2Flag = a.flag("eye2", "");
 const EYE2 = eye2Flag === "" ? null : eye2Flag.split(";").map((e) => ({ plus: e.trim().startsWith("+"), at: three(e.trim().replace(/^\+/, ""), "eye2") }));
+/** The seat's eye place: an --eye that is not this is said under the sheet and in the record (the lead's B1304 (1)). */
+const SEAT = [0, 1.2, 0.9];
 const LIFT = Number(a.flag("lift", "0.06"));
 if (!Number.isFinite(LIFT)) throw new Error("--lift is metres, as 0.06");
 const PRESET = "night.first";
@@ -81,7 +86,7 @@ try {
     window.vrPoker.setAutoplay(true);
     return window.vrPoker.info();
   }, { seed: SEED, preset: PRESET });
-  const made = await page.evaluate(async ({ FROM, TICKS, EVERY, EYE, EYE2, LIFT, AT, AIM, fov, HOLD, man, cell, words }) => {
+  const made = await page.evaluate(async ({ FROM, TICKS, EVERY, EYE, EYE2, LIFT, AT, AIM, fov, HOLD, man, cell, words, SEAT }) => {
     const api = window.vrPoker;
     const holdAt = () => {
       api.still("room.v1");
@@ -91,6 +96,29 @@ try {
       if (!o) return null;
       o.updateWorldMatrix(true, false);
       return [o.matrixWorld.elements[12], o.matrixWorld.elements[13], o.matrixWorld.elements[14]];
+    };
+    // Every glass as the page draws it at this tick (the lead's B1304 (1)): its name, where its middle stands,
+    // how far it leans, and whether it is drawn (the instance has a size and nothing over it is hidden).
+    const glassesAt = () => {
+      let scene = window.vrPokerWorld.lights.group;
+      while (scene.parent) scene = scene.parent;
+      const every = scene.getObjectByName("every glass");
+      if (!every) return null;
+      every.updateWorldMatrix(true, false);
+      let seen = true;
+      for (let o = every; o; o = o.parent) if (!o.visible) seen = false;
+      const rows = every.userData.rows ?? [];
+      const e = new Float32Array(16);
+      const out = [];
+      for (let r = 0; r < every.count; r++) {
+        every.instanceMatrix.array.slice(r * 16, r * 16 + 16).forEach((v, i) => { e[i] = v; });
+        const w = every.matrixWorld.elements;
+        const m = new Array(16).fill(0);
+        for (let c = 0; c < 4; c++) for (let q = 0; q < 4; q++) for (let k = 0; k < 4; k++) m[c * 4 + q] += w[k * 4 + q] * e[c * 4 + k];
+        const size = Math.hypot(m[4], m[5], m[6]);
+        out.push({ id: rows[r] ?? `glass ${r}`, middle: [m[12], m[13], m[14]].map((v) => Number(v.toFixed(4))), fromUprightDeg: size > 1e-9 ? Number(((Math.acos(Math.min(1, Math.max(-1, m[5] / size))) * 180) / Math.PI).toFixed(1)) : null, drawn: seen && size > 1e-6 });
+      }
+      return out;
     };
     let s = api.state();
     if (s.tick > FROM) return { fault: `the night stands at tick ${s.tick}, past ${FROM}` };
@@ -118,11 +146,12 @@ try {
       const at = holdAt();
       const m = s.men[man];
       const aimNow = aim === "hold" ? [at[0], at[1] + LIFT, at[2]] : aim;
+      const glasses = glassesAt();
       for (const e of eyes) {
         const eye = e.plus ? e.at.map((v, i) => Number((v + aimNow[i]).toFixed(4))) : e.at;
         api.setCamera(eye, aimNow, fov);
         const png = api.still("room.v1");
-        frames.push({ tick: s.tick, action: m.action, variant: m.variant, since: m.actionSince, hold: at, eye, aim: aimNow, png });
+        frames.push({ tick: s.tick, action: m.action, variant: m.variant, since: m.actionSince, hold: at, eye, aim: aimNow, eyeIs: Math.hypot(eye[0] - SEAT[0], eye[1] - SEAT[1], eye[2] - SEAT[2]) < 1e-6 ? "the seat's eye" : "NOT the seat's eye", glasses, png });
       }
     }
     api.setCamera(null);
@@ -149,16 +178,16 @@ try {
       const said = `tick ${f.tick}: "${f.action}" since ${f.since}; his hold at [${f.hold.map((v) => v.toFixed(3)).join(", ")}]`;
       if (EYE2 || aim === "hold") {
         g.fillText(said, x + 8, y + cell.height + 17);
-        g.fillText(`eye [${f.eye.map((v) => v.toFixed(3)).join(", ")}], aim [${f.aim.map((v) => v.toFixed(3)).join(", ")}]`, x + 8, y + cell.height + 46);
+        g.fillText(`eye [${f.eye.map((v) => v.toFixed(3)).join(", ")}] (${f.eyeIs}), aim [${f.aim.map((v) => v.toFixed(3)).join(", ")}]`, x + 8, y + cell.height + 46);
       } else g.fillText(said, x + 8, y + cell.height + band / 2);
     }
-    const lines = [...words, `The action before ${AT ? "the first tick's" : "the run's"}: ${before}.`, `Camera line: eye [${EYE.join(", ")}]${EYE2 ? ` (the left picture of a row), then ${EYE2.map((e) => `${e.plus ? "the aim plus" : "eye"} [${e.at.join(", ")}]`).join(", then ")}` : ""}, aim ${aim === "hold" ? `${Math.round(LIFT * 1000)} mm over his hold at each tick (under each picture)` : `[${aim.map((v) => v.toFixed(3)).join(", ")}]`}, ${fov.toFixed(2)} degrees up and down (3 times the seat view's size).`, "Nothing is written on a picture."];
+    const lines = [...words, `The action before ${AT ? "the first tick's" : "the run's"}: ${before}.`, `Camera line: eye [${EYE.join(", ")}] (${Math.hypot(EYE[0] - SEAT[0], EYE[1] - SEAT[1], EYE[2] - SEAT[2]) < 1e-6 ? "the seat's eye" : "NOT the seat's eye"})${EYE2 ? ` (the left picture of a row), then ${EYE2.map((e) => `${e.plus ? "the aim plus" : "eye"} [${e.at.join(", ")}]`).join(", then ")}` : ""}, aim ${aim === "hold" ? `${Math.round(LIFT * 1000)} mm over his hold at each tick (under each picture)` : `[${aim.map((v) => v.toFixed(3)).join(", ")}]`}, ${fov.toFixed(2)} degrees up and down (3 times the seat view's size).`, "Nothing is written on a picture."];
     let y = rows * (cell.height + band) + 8 + 15;
     for (const line of lines) { g.fillText(line, 8, y); y += 30; }
     const png = sheet.toDataURL("image/png");
     return { png, before, aim, frames: frames.map(({ png: _p, ...rest }) => rest), width: sheet.width, height: sheet.height };
   }, {
-    FROM, TICKS, EVERY, EYE, EYE2, LIFT, AT, AIM, fov: fov3, HOLD, man, cell,
+    FROM, TICKS, EVERY, EYE, EYE2, LIFT, AT, AIM, fov: fov3, HOLD, man, cell, SEAT,
     words: [`${man}'s ${SIDE === "R" ? "right" : "left"} hand, ${tag}: tree ${commit}; night.first seed ${SEED}, the page's night (the list read), ${tier}; ${AT ? `ticks ${AT.join(", ")}` : `ticks ${FROM} to ${FROM + TICKS - 1}, every ${EVERY === 2 ? "second" : `${EVERY}th`} one`}.`],
   });
   if (made.fault) throw new Error(made.fault);

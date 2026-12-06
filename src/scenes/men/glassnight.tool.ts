@@ -331,7 +331,9 @@ const beforeOf = (s: { before: { action: string; variant: number; since: number 
  * or bottom it is in. `bones`: the points more than HANDS_GLASS_MM inside the bar, by bone.
  */
 interface HandGlassRead { mm: number; bone: string; radMm: number; underRimMm: number; overBottomMm: number; hollow: boolean; outside: boolean; hollowOver: number; glassOver: number; outsideOver: number; glassMm: number; glassBone: string; ownWall: number; ownHollow: number; ownMm: number; ownBone: string; ownHollowDeepest: boolean; bones: Map<string, { points: number; mm: number }> }
-interface HandGlassAt { read: HandGlassRead; seed: number; tick: number; name: string; step: number; action: string }
+interface HandGlassAt { read: HandGlassRead; seed: number; tick: number; name: string; step: number; action: string; glass: GlassThere }
+/** Where the glass's middle stands at a tick as the page draws it, and whether it is drawn (the lead's B1304 (1)). */
+interface GlassThere { middle: [number, number, number]; fromUprightDeg: number; drawn: boolean; standing: boolean }
 /** `overHollow`, `overGlass`: the ticks with a point more than HANDS_GLASS_MM inside that is in the hollow, and in the glass itself. */
 /** `own`, `ownWall`, `ownHollow`: the ticks with a point more than HANDS_GLASS_MM inside the glass as the page draws it (its own outer surface and its rim's plane), in its wall or bottom, in its hollow (the bar of B1161 (2)). */
 interface HandGlassRow { ticks: number; inside: number; over: number; overHollow: number; overGlass: number; overOutsideOnly: number; own: number; ownWall: number; ownHollow: number; worst: HandGlassAt | null; worstGlass: HandGlassAt | null; worstOwn: HandGlassAt | null }
@@ -1037,6 +1039,10 @@ try {
             }
             hgLast.set(lastKey, (read = { sig, ...got }));
           }
+          // Drawn: the instance has a size, and `every glass` and every group over it are to be seen.
+          let seen = true;
+          for (let o: THREE.Object3D | null = every; o; o = o.parent) if (!o.visible) seen = false;
+          const glass: GlassThere = { middle: [hgP.x, hgP.y, hgP.z], fromUprightDeg: (Math.acos(Math.min(1, Math.max(-1, hgUp.y))) * 180) / Math.PI, drawn: seen && r < every.count, standing: !off };
           for (const k of [key, `${key} | ${now.name}`]) {
             let row = hgRows.get(k);
             if (!row) hgRows.set(k, (row = { ticks: 0, inside: 0, over: 0, overHollow: 0, overGlass: 0, overOutsideOnly: 0, own: 0, ownWall: 0, ownHollow: 0, worst: null, worstGlass: null, worstOwn: null }));
@@ -1049,9 +1055,9 @@ try {
             if (read.ownWall + read.ownHollow > 0) row.own += 1;
             if (read.ownWall > 0) row.ownWall += 1;
             if (read.ownHollow > 0) row.ownHollow += 1;
-            if (read.ownMm > HANDS_GLASS_MM && (!row.worstOwn || read.ownMm > row.worstOwn.read.ownMm)) row.worstOwn = { read, seed, tick: world.tick, name: now.name, step: now.step, action: world.men[m].action };
-            if (read.mm > 0 && (!row.worst || read.mm > row.worst.read.mm)) row.worst = { read, seed, tick: world.tick, name: now.name, step: now.step, action: world.men[m].action };
-            if (read.glassMm > 0 && (!row.worstGlass || read.glassMm > row.worstGlass.read.glassMm)) row.worstGlass = { read, seed, tick: world.tick, name: now.name, step: now.step, action: world.men[m].action };
+            if (read.ownMm > HANDS_GLASS_MM && (!row.worstOwn || read.ownMm > row.worstOwn.read.ownMm)) row.worstOwn = { read, seed, tick: world.tick, name: now.name, step: now.step, action: world.men[m].action, glass };
+            if (read.mm > 0 && (!row.worst || read.mm > row.worst.read.mm)) row.worst = { read, seed, tick: world.tick, name: now.name, step: now.step, action: world.men[m].action, glass };
+            if (read.glassMm > 0 && (!row.worstGlass || read.glassMm > row.worstGlass.read.glassMm)) row.worstGlass = { read, seed, tick: world.tick, name: now.name, step: now.step, action: world.men[m].action, glass };
           }
         }
       }
@@ -1366,7 +1372,7 @@ if (handsGlass) {
       : "") +
     `; AGAINST THE GLASS'S OWN SURFACE a point more than ${HANDS_GLASS_MM} mm inside it at ${r.own} ticks (in its WALL or bottom at ${r.ownWall}, in its HOLLOW at ${r.ownHollow})` +
     (r.worstOwn
-      ? `, deepest ${r.worstOwn.read.ownMm.toFixed(1)} mm (${r.worstOwn.read.ownBone}, ${part(r.worstOwn.read.ownBone)}, in the ${r.worstOwn.read.ownHollowDeepest ? "hollow" : "wall or bottom"}, seed ${r.worstOwn.seed} tick ${r.worstOwn.tick}, ${r.worstOwn.name} step ${r.worstOwn.step}; at that tick ${r.worstOwn.read.ownWall} points in the wall or bottom and ${r.worstOwn.read.ownHollow} in the hollow)`
+      ? `, deepest ${r.worstOwn.read.ownMm.toFixed(1)} mm (${r.worstOwn.read.ownBone}, ${part(r.worstOwn.read.ownBone)}, in the ${r.worstOwn.read.ownHollowDeepest ? "hollow" : "wall or bottom"}, seed ${r.worstOwn.seed} tick ${r.worstOwn.tick}, ${r.worstOwn.name} step ${r.worstOwn.step}; at that tick ${r.worstOwn.read.ownWall} points in the wall or bottom and ${r.worstOwn.read.ownHollow} in the hollow; the glass's middle there at [${r.worstOwn.glass.middle.map((v) => v.toFixed(3)).join(", ")}], ${r.worstOwn.glass.fromUprightDeg.toFixed(1)} degrees from upright, ${r.worstOwn.glass.drawn ? "DRAWN" : "NOT DRAWN"}, ${r.worstOwn.glass.standing ? "standing where the rules have it" : "off the place the rules have it"})`
       : "") +
     (r.worstGlass ? `; deepest IN THE GLASS ITSELF ${r.worstGlass.read.glassMm.toFixed(1)} mm from the nearest side of its wall or bottom (${r.worstGlass.read.glassBone}, ${part(r.worstGlass.read.glassBone)}, seed ${r.worstGlass.seed} tick ${r.worstGlass.tick}, ${r.worstGlass.name} step ${r.worstGlass.step})` : "");
   const tops = [...hgRows].filter(([k]) => !k.includes(" | ")).sort(([x], [y]) => x.localeCompare(y));
