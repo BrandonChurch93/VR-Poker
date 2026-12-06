@@ -39,6 +39,8 @@ interface CollarMetrics {
   tieBladePx: number;
   tieP95Lum: number;
   tieWashPct: number;
+  leftJawRimPx: number;
+  rightJawRimPx: number;
 }
 
 function labDist(a: readonly [number, number, number], b: readonly [number, number, number]): number {
@@ -183,6 +185,20 @@ async function measureFrame(
     const tieP95Lum = lums.length > 0 ? lums[Math.min(lums.length - 1, Math.floor(lums.length * 0.95))]! : 0;
     const tieWashPct = lums.length > 0 ? (100 * washN) / lums.length : 0;
 
+    // B1712 (6): bright collar-rim strip beside left jaw & specks by right jaw (y=[0.25..0.44])
+    let leftJawRimPx = 0;
+    let rightJawRimPx = 0;
+    for (let y = Math.floor(height * 0.25); y < Math.floor(height * 0.44); y++) {
+      for (let x = Math.floor(width * 0.20); x < Math.floor(width * 0.30); x++) {
+        const i = (y * width + x) * 4;
+        if (data[i] > 210 && data[i + 1] > 195 && data[i + 2] > 175) leftJawRimPx++;
+      }
+      for (let x = Math.floor(width * 0.60); x < Math.floor(width * 0.68); x++) {
+        const i = (y * width + x) * 4;
+        if (data[i] > 210 && data[i + 1] > 195 && data[i + 2] > 175) rightJawRimPx++;
+      }
+    }
+
     return {
       knotPx,
       wedgePx,
@@ -196,6 +212,8 @@ async function measureFrame(
       tieBladePx: lums.length,
       tieP95Lum,
       tieWashPct,
+      leftJawRimPx,
+      rightJawRimPx,
     };
   }, [dataUrl, tieYRange[0], tieYRange[1]]);
 }
@@ -203,6 +221,7 @@ async function measureFrame(
 describe("B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and vest pixels, CIELAB, and film tie specular", () => {
   const restLab: Partial<Record<"rough" | "film", { collar: [number, number, number]; tie: [number, number, number]; vest: [number, number, number] }>> = {};
   let filmTieSpec: { rest: { p95Lum: number; washPct: number }; t58: { p95Lum: number; washPct: number } } | undefined;
+  let roughJawRim: { restLeft: number; restRight: number; t124Left: number; t124Right: number } | undefined;
 
   for (const tier of ["rough", "film"] as const) {
     it(`${tier}: tie knot stays over floor at rest and under-chin box has 0 wedge / 0 strip px at rest and tick 124`, async () => {
@@ -241,6 +260,14 @@ describe("B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and v
           return w.vrPoker.still("eyes");
         });
         const t124 = await measureFrame(page, t124Url);
+        if (tier === "rough") {
+          roughJawRim = {
+            restLeft: rest.leftJawRimPx,
+            restRight: rest.rightJawRimPx,
+            t124Left: t124.leftJawRimPx,
+            t124Right: t124.rightJawRimPx,
+          };
+        }
 
         console.log(
           `MEASURED B1626 ${tier} pixels: rest(knot=${rest.knotPx}, wedge=${rest.wedgePx}, strip=${rest.stripPx}, collarPx=${rest.collarPx}, tiePx=${rest.tiePx}, vestPx=${rest.vestPx}) t58(tieP95=${t58.tieP95Lum.toFixed(1)}, wash=${t58.tieWashPct.toFixed(1)}%) t124(knot=${t124.knotPx}, wedge=${t124.wedgePx}, strip=${t124.stripPx})`,
@@ -314,5 +341,16 @@ describe("B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and v
     expect(dRoughV1).toBeLessThanOrEqual(MAX_COLLAR_LAB_DIST);
     expect(dFilmV1).toBeLessThanOrEqual(MAX_COLLAR_LAB_DIST);
     expect(dTiers).toBeLessThanOrEqual(MAX_COLLAR_LAB_DIST);
+  });
+
+  it("B1712 (6): rough collar-rim strip beside left jaw and specks by right jaw stay tucked at rest and tick 124", () => {
+    expect(roughJawRim).toBeDefined();
+    console.log(
+      `MEASURED B1712(6) rough jaw-rim px: rest(left=${roughJawRim!.restLeft}, right=${roughJawRim!.restRight}) t124(left=${roughJawRim!.t124Left}, right=${roughJawRim!.t124Right})`,
+    );
+    expect(roughJawRim!.restLeft).toBeLessThanOrEqual(60);
+    expect(roughJawRim!.restRight).toBeLessThanOrEqual(50);
+    expect(roughJawRim!.t124Left).toBeLessThanOrEqual(70);
+    expect(roughJawRim!.t124Right).toBeLessThanOrEqual(80);
   });
 });
