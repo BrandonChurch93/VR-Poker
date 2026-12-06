@@ -1429,3 +1429,35 @@ No code changed, no picture drawn.
   (6 things), one dart of each in a hand, and a third order of darts paid for: 9 over 8, nothing may go, it waits
   until the night's end. Not yet built: it needs the head's turn of the kept row and two grabs by the hands' inputs.
 - Running: the other 19 press ticks (0, 15, 45 ... 285) over seeds 1 to 200, 3,800 nights, 4 processes.
+
+## 3:15 AM MT Dec 6: B1403 (3): the keys lost with a price still held, reached by hands and held as a row
+
+- The row: tests/shop.heldback.test.ts, "the keys lost with a price still held (B1403, 3)", commit 8644c869 (test
+  only). Seed 1 live, a stand-in head turned away from the table all night, the hands' own inputs (the scripted
+  `holds` of HandInput). The shop, the game, the table and the hands run as they are.
+- MEASURED: boombox 30, boombox 31, camera 32, darts 33, darts 34 pressed; prices taken 243, 512, 776, 1,129,
+  1,370; the left hand takes a dart of the first darts order (bought.4) at 1,373; a third darts order pressed at
+  1,650: money asked 1,651, taken 1,652, and on 1,652 the right hand takes a dart of the second darts order
+  (bought.5); the order is paid and "waiting"; held [bought.6 darts 2] from 1,652. out_of_money and keys_offered
+  1,865; keys_staked 1,866; his knock at the draw 4,606; his cards shown 5,765; keys_lost 6,560; the game's view
+  says the night is over at 6,680, and the 20 comes back on that tick (the shop's record "bought.6 darts 2 20 6680
+  waiting"); night_ended lost_keys_hand playerDollars 20 givenBack 20 at 6,971. Card 20, game 20; bought stays
+  boombox, boombox, camera, darts, darts; no thing of bought.6 in the room; the card and the game one number on
+  every tick; the night's money whole on every tick; no E9 line.
+- MEASURED: from keys_lost (6,560) to the giving back (6,680) are 120 ticks in which the card and the game read 0
+  and the price is still held. At the keys kept the two were one tick.
+- MEASURED: the shop's 49 files on 8644c869, 584 of 584 (184.85 s), tsc 0, 0 skipped, 0 expected failures. A first
+  run gave 583 of 584: tests/shop.engine-integration.test.ts timed out at its 60 s limit (76 s) while four stray
+  processes of the scan below still ran; they were stopped and the files run again. No limit touched.
+- The scan, stopped once the road was read: 758 autoplay nights (seeds 1 to 200 at press tick 30; 558 nights of the
+  other 19 press ticks), 40,349 presses, 8,216 prices taken; a price held on the tick before the night's end 0 of
+  758; the longest hold 228 ticks in all 758; no giving back in any; 477 nights lost the keys: keys_staked to
+  keys_lost at least 2,675 ticks, out_of_money to keys_lost at least 2,928 (seed 88), the last price taken to
+  keys_lost at least 3,168 (seed 86); 13 nights not over at 70,000 ticks. 200 by 20 is not finished (758 of 4,000).
+- The 13 nights not over: unpaid orders stand at the last tick (seed 17: 13 orders, card 0, game 220). STATED by
+  reading, not yet measured: the scan gives no head, with no head read the cap counts every thing as seen
+  (capSees), so with eight things in the room nothing may go, each order waits its 1,800 ticks first in line and
+  is dropped, and the presses behind it fill the card to his dollars.
+- Running: tsc, the three whole-night files, the talk files and the shop's files on scratch merges of 8644c869 with
+  the join's batch d3d8166d (f0e51429), with fd6285a4 (2c04d161) and with the heads' 94c82264 (b2d7389a).
+- The table's builder named 3:10 AM MT as the minute he started mayTakeOff.
