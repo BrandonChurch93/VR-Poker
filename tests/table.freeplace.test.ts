@@ -17,7 +17,7 @@ import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type HandSide, type Quat, type Thing, type ThingsSlice, type Vec3, type World } from "../src/core/world";
 import type { Card, SeatName } from "../src/game/events";
 import {
-  FAN_ID, HAND, LAY_CLEAR_M, ROWS, fanRowOutline, SEAT_NAMES, TABLE, cardOfThing, carry, dealHands, deckCards, footprintOf, freePlaceNear, gapBetween, hasKind, hold, kindOf, moneyOf,
+  FAN_ID, HAND, LANDING, LAY_CLEAR_M, ROWS, blockersOf, fanRowOutline, SEAT_NAMES, TABLE, cardOfThing, carry, dealHands, deckCards, footprintOf, freePlaceNear, gapBetween, hasKind, hold, homeOf, kindOf, moneyOf,
   qLying, release, spotOf, system, thingById, yawOf,
 } from "../src/scenes/table";
 
@@ -70,8 +70,11 @@ const gapAt = (things: ThingsSlice, t: Thing, at: Flat, others: Flat[][] = barri
   const poly = footprintOf({ ...t, p: [at[0], t.p[1], at[1]], q: qLying(yawOf(t.q)) });
   return Math.min(...others.map((o) => gapBetween(poly, o))) * 1000;
 };
-/** The nearest free place by a reading of its own: 360 headings from `at`, each walked out in steps of 0.5 mm to its first free point (the fan's row is kept free: B1603, 4). */
-const nearestByRays = (things: ThingsSlice, t: Thing, at: Flat): number => {
+/**
+ * The nearest free place by a reading of its own: 360 headings from `at`, each walked out in steps of 0.5 mm to its first free point (the fan's row is kept free: B1603, 4).
+ * `also`, for one of the five let-go things: the let-go's own reading of the thing as it would lie (B1658, 1).
+ */
+const nearestByRays = (things: ThingsSlice, t: Thing, at: Flat, also?: (there: Thing) => boolean): number => {
   const reach = Math.hypot(...kindOf(t.kind).size) / 2 + 0.25;
   const others = barring(things).filter((g) => g !== t && Math.hypot(g.p[0] - at[0], g.p[2] - at[1]) < reach + 0.2).map((g) => footprintOf(g));
   others.push(fanRowOutline());
@@ -82,19 +85,25 @@ const nearestByRays = (things: ThingsSlice, t: Thing, at: Flat): number => {
       const p: Flat = [at[0] + d * Math.cos(a), at[1] + d * Math.sin(a)];
       const poly = footprintOf({ ...t, p: [p[0], t.p[1], p[1]], q: qLying(yawOf(t.q)) });
       if (poly.some((c) => Math.hypot(c[0], c[1]) > TABLE.feltRadius)) continue;
-      if (gapAt(things, t, p, others) >= LAY_CLEAR_M * 1000) { least = d; break; }
+      if (gapAt(things, t, p, others) >= LAY_CLEAR_M * 1000 && (!also || also({ ...t, p: [p[0], t.p[1], p[1]], q: qLying(yawOf(t.q)) }))) { least = d; break; }
     }
   }
   return least * 1000;
 };
 /** The left hand takes the thing, carries it over `at` 60 mm over the felt, lets go with no speed; `ticks` more are stepped. */
-const layAt = (n: ReturnType<typeof makeWorld>, id: string, at: Flat, ticks = 240): void => {
-  // The hand holds the thing turned as it lay (the call counts it "turned about the upright axis as it is now").
+const layAt = (n: ReturnType<typeof makeWorld>, id: string, at: Flat, ticks = 240): void => setDown(n, id, at, takeUp(n, id, at), ticks);
+/** The left hand takes the thing and holds it 200 mm over `at`, turned as it lay (the call counts it "turned about the upright axis as it is now"). The turn it is held by. */
+const takeUp = (n: ReturnType<typeof makeWorld>, id: string, at: Flat): Quat => {
   const turned: Quat = id === FAN_ID ? FLAT_Q : [...(thingById(n.things, id)?.q ?? FLAT_Q)] as Quat;
-  const grip = (y: number) => ({ p: [at[0], y, at[1]] as Vec3, q: turned });
-  setHand(n.world, "left", grip(TABLE.feltY + 0.2).p, id);
-  expect(hold(n.things, id, "left", grip(TABLE.feltY + 0.2)), `the left hand takes ${id}`).toBe(true);
+  const grip = { p: [at[0], TABLE.feltY + 0.2, at[1]] as Vec3, q: turned };
+  setHand(n.world, "left", grip.p, id);
+  expect(hold(n.things, id, "left", grip), `the left hand takes ${id}`).toBe(true);
   n.step(1);
+  return turned;
+};
+/** The left hand carries the thing it holds over `at`, down to 20 mm over the felt, lets go with no speed; `ticks` more are stepped. */
+const setDown = (n: ReturnType<typeof makeWorld>, id: string, at: Flat, turned: Quat, ticks = 240): void => {
+  const grip = (y: number) => ({ p: [at[0], y, at[1]] as Vec3, q: turned });
   for (let y = 0.2; y >= 0.02; y -= 0.02) {
     setHand(n.world, "left", grip(TABLE.feltY + y).p, id);
     carry(n.things, id, "left", grip(TABLE.feltY + y));
@@ -200,7 +209,10 @@ describe("where the hand lays a thing down (B1545, 3)", () => {
       const answer = freePlaceNear(n.things, t.id, at)!;
       const far = Math.hypot(answer[0] - at[0], answer[1] - at[1]) * 1000;
       const gap = gapAt(n.things, t, answer);
-      const rays = nearestByRays(n.things, t, at);
+      // The player's glass is one of the five let-go things: a place is free for it only where the let-go leaves it
+      // (B1658, 1): LANDING.clearM clear of every thing, the pot's disc and the card places (landing.ts, blockersOf).
+      const around = blockersOf(n.things.list, false, new Set([t.id]));
+      const rays = nearestByRays(n.things, t, at, id === "glass.You" ? (there) => around.every((b) => gapBetween(footprintOf(there), b.poly) >= LANDING.clearM - 1e-6) : undefined);
       expect(gap).toBeGreaterThanOrEqual(LAY_CLEAR_M * 1000 - 1e-6);
       expect(far).toBeLessThanOrEqual(rays + 1);
       lines.push(`${t.id} asked for the ${target}'s middle: answer ${far.toFixed(2)} mm from it (by rays ${rays.toFixed(2)}), ${gap.toFixed(2)} mm clear`);
@@ -413,5 +425,102 @@ describe("where the hand lays a thing down (B1545, 3)", () => {
     expect(answer, "the answer is its own place").toEqual(home);
     expect(lies, "let go, it lies at the answer").toBeLessThanOrEqual(1);
     expect(moved.mm, `${moved.id} moved`).toBe(0);
+  });
+});
+
+/**
+ * THE CALL SAYS WHERE RELEASE LAYS THE FIVE LET-GO THINGS (the lead's B1658 (1), Dec 6, 2026): "for the five
+ * let-go things the call answers only a place where the let-go lets the thing stay, and a place asked within
+ * 1 mm of home is home." The five: the player's glass, his roll, the keys, the house card, the ranking card
+ * (letgo.ts). Before, the call read 5 mm clear of what stands and the let-go read 10 mm clear of every thing,
+ * the pot's disc and the card places, so a thing laid at the answer went on to another place.
+ */
+const LET_GO_IDS = (things: ThingsSlice): { name: string; id: string }[] => [
+  { name: "the player's glass", id: "glass.You" },
+  { name: "the player's roll", id: things.list.find((t) => t.kind === "roll" && t.owner === "You")!.id },
+  { name: "the keys", id: things.list.find((t) => t.kind === "keys")!.id },
+  { name: "the house card", id: things.list.find((t) => t.kind === "house_card")!.id },
+  { name: "the ranking card", id: things.list.find((t) => t.kind === "ranking_card")!.id },
+];
+/** Every thing on the table but `t`, in no hand. */
+const allBut = (things: ThingsSlice, t: Thing): Thing[] => things.list.filter((g) => g !== t && hasKind(g.kind) && g.where === "table" && g.heldBy === null);
+/**
+ * The hand takes the thing up over its own place, asks the call for `at` with the thing in the hand, and lays
+ * it at the answer: how far the answer is from `at`, how far the thing lies from the answer in the end, and
+ * what else moved (mm).
+ */
+const laidAtAnswer = (seed: number, name: string, at: Flat) => {
+  const n = makeWorld(seed);
+  const id = LET_GO_IDS(n.things).find((g) => g.name === name)!.id;
+  const t = thingById(n.things, id)!;
+  const before = placesOf(allBut(n.things, t));
+  const turned = takeUp(n, id, [t.p[0], t.p[2]]);
+  const answer = freePlaceNear(n.things, id, at);
+  expect(answer, `${name} asked for (${at[0]}, ${at[1]}), seed ${seed}: an answer`).not.toBeNull();
+  setDown(n, id, answer!, turned);
+  const moved = mostMoved(allBut(n.things, t), before);
+  return { answer: answer!, far: Math.hypot(answer![0] - at[0], answer![1] - at[1]) * 1000, off: Math.hypot(t.p[0] - answer![0], t.p[2] - answer![1]) * 1000, moved, where: t.where };
+};
+const ASKED: { what: string; name: string; at: Flat }[] = [
+  { what: "the player's glass over the middle of his row", name: "the player's glass", at: [ROWS.You.at[0], ROWS.You.at[1]] },
+  { what: "the keys at (0.44, 0)", name: "the keys", at: [0.44, 0] },
+  { what: "the player's roll at (0.44, 0)", name: "the player's roll", at: [0.44, 0] },
+];
+describe("the call says where release lays the five let-go things (B1658, 1)", () => {
+  for (const c of ASKED) {
+    it(`${c.what}: laid at the answer it lies there to 1 mm and no other thing moves`, () => {
+      const lines: string[] = [];
+      for (const seed of [1987, 2, 5, 9]) {
+        const r = laidAtAnswer(seed, c.name, c.at);
+        lines.push(`seed ${seed}: answer (${r.answer[0].toFixed(4)}, ${r.answer[1].toFixed(4)}), ${r.far.toFixed(2)} mm from the asked place; laid there it lies ${r.off.toFixed(2)} mm from the answer; the other thing that moved the most moved ${r.moved.mm.toFixed(3)} mm`);
+        expect(r.where, `seed ${seed}`).toBe("table");
+        expect(r.off, `seed ${seed}: it lies at the answer, to 1 mm`).toBeLessThanOrEqual(1);
+        expect(r.moved.mm, `seed ${seed}: ${r.moved.id} moved`).toBe(0);
+      }
+      console.log(`${c.what}:\n  ` + lines.join("\n  "));
+    });
+  }
+
+  for (const name of ["the player's glass", "the player's roll", "the keys", "the house card", "the ranking card"]) {
+    it(`${name} asked for 16 places about the felt: laid at each answer it lies there to 1 mm and no other thing moves`, () => {
+      let worst = { off: 0, at: "" };
+      let most = { mm: 0, at: "", id: "" };
+      let farthest = 0;
+      let count = 0;
+      for (let i = 0; i < 16; i++) {
+        // Two rings of eight: 0.25 m and 0.42 m from the middle.
+        const a = (2 * Math.PI * (i >> 1)) / 8 + (i & 1) * 0.3;
+        const d = i & 1 ? 0.42 : 0.25;
+        const at: Flat = [d * Math.cos(a), d * Math.sin(a)];
+        const r = laidAtAnswer(1987, name, at);
+        const label = `(${at[0].toFixed(3)}, ${at[1].toFixed(3)})`;
+        count++;
+        farthest = Math.max(farthest, r.far);
+        if (r.off > worst.off) worst = { off: r.off, at: label };
+        if (r.moved.mm > most.mm) most = { mm: r.moved.mm, at: label, id: r.moved.id };
+        expect(r.where, label).toBe("table");
+      }
+      console.log(`${name}, ${count} asked places: the answer lies ${farthest.toFixed(2)} mm from the asked place at the most; laid at the answer it lies ${worst.off.toFixed(2)} mm from it at the most${worst.at ? " (asked " + worst.at + ")" : ""}; another thing moved ${most.mm.toFixed(3)} mm at the most${most.id ? " (" + most.id + ", asked " + most.at + ")" : ""}`);
+      expect(worst.off, `it lies at the answer, to 1 mm (asked ${worst.at})`).toBeLessThanOrEqual(1);
+      expect(most.mm, `${most.id} moved (asked ${most.at})`).toBe(0);
+    });
+  }
+
+  it("a place asked within 1 mm of home is home: each of the five asked 0.66 mm from its own place is answered its own place, 0 mm off", () => {
+    const lines: string[] = [];
+    for (const seed of [1987, 5]) {
+      const n = makeWorld(seed);
+      for (const g of LET_GO_IDS(n.things)) {
+        const t = thingById(n.things, g.id)!;
+        const home = homeOf(n.things, t)!;
+        expect(Math.hypot(t.p[0] - home.at[0], t.p[2] - home.at[1]) * 1000, `${g.name} lies at its home`).toBeLessThan(0.1);
+        const at: Flat = [home.at[0] + 0.00066 * Math.cos(1), home.at[1] + 0.00066 * Math.sin(1)];
+        const answer = freePlaceNear(n.things, g.id, at)!;
+        const off = Math.hypot(answer[0] - home.at[0], answer[1] - home.at[1]) * 1000;
+        lines.push(`seed ${seed}, ${g.name}: asked 0.66 mm from its place, answered ${off.toFixed(2)} mm from its place`);
+        expect(off, `${g.name}, seed ${seed}`).toBe(0);
+      }
+    }
+    console.log("asked within 1 mm of home:\n  " + lines.join("\n  "));
   });
 });
