@@ -1,0 +1,131 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/roll_slopes_read.py",
+ "frame": "toPlayer",
+ "head": "donnie-head.rough.glb",
+ "headSha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+ "record": "bound.rough.x1.rest.toPlayer.png.record.json",
+ "box": [
+  1550.0,
+  412.0,
+  1725.0,
+  455.0
+ ],
+ "headsForwardInTheRoom": [
+  -0.8652,
+  -0.0096,
+  0.5014
+ ],
+ "crownAndSidesTexels": 111732,
+ "texelsRead": 4984,
+ "theHeadsCentreFallsAtPx": [
+  1576.9,
+  549.4
+ ],
+ "thoseTexelsPx_x_y_least_most": [
+  [
+   1550.0,
+   1725.0
+  ],
+  [
+   412.0,
+   455.0
+  ]
+ ],
+ "mmATexel": 1.418,
+ "hisPointsWithinMm": 2.13,
+ "hisPointsATexel_least_middle_most": [
+  0,
+  48.0,
+  48
+ ],
+ "texelsWithNoPointOfHisFacingTheRow": 4,
+ "slopes_deg_mean_middle_95th": {
+  "boundPictureFromTheRowsNormal": [
+   17.74,
+   15.75,
+   39.69
+  ],
+  "hisMeanFromTheRowsNormal": [
+   19.84,
+   17.39,
+   45.09
+  ],
+  "hisSinglePointsFromTheRowsNormal": [
+   29.36,
+   25.88,
+   67.48
+  ],
+  "boundPictureFromHisMean": [
+   28.27,
+   24.95,
+   63.52
+  ],
+  "aFlatPictureFromHisMean": [
+   19.84,
+   17.39,
+   45.09
+  ]
+ },
+ "hisSpreadInATexel": {
+  "hisSinglePointsFromTheirOwnMean_deg_mean_middle_95th": [
+   20.72,
+   16.52,
+   54.0
+  ],
+  "lengthOfTheMeanOfHisUnitNormals_mean_middle_5th": [
+   0.8976,
+   0.9315,
+   0.6666
+  ]
+ },
+ "lightTakenFromADirection_max0_nDotD": {
+  "towardTheEye": {
+   "directionInTheRoom": [
+    -0.6246,
+    0.0095,
+    0.7809
+   ],
+   "bySinglePointsOfHis": 0.624,
+   "byHisMeanNormal": 0.6924,
+   "byTheBoundPicture": 0.717,
+   "byAFlatPicture": 0.7642,
+   "boundOverHisSinglePoints": 1.149,
+   "hisMeanOverHisSinglePoints": 1.11,
+   "flatOverHisSinglePoints": 1.225,
+   "hisPointsTakingNoLight_in100": 3.6,
+   "boundTexelsTakingNoLight_in100": 0.4
+  },
+  "theRoomsUp": {
+   "directionInTheRoom": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "bySinglePointsOfHis": 0.2981,
+   "byHisMeanNormal": 0.315,
+   "byTheBoundPicture": 0.3123,
+   "byAFlatPicture": 0.335,
+   "boundOverHisSinglePoints": 1.048,
+   "hisMeanOverHisSinglePoints": 1.057,
+   "flatOverHisSinglePoints": 1.124,
+   "hisPointsTakingNoLight_in100": 24.2,
+   "boundTexelsTakingNoLight_in100": 18.7
+  },
+  "towardTheLampsReckonedPlace": {
+   "directionInTheRoom": [
+    -0.7872,
+    0.6167,
+    -0.0032
+   ],
+   "bySinglePointsOfHis": 0.4626,
+   "byHisMeanNormal": 0.4687,
+   "byTheBoundPicture": 0.447,
+   "byAFlatPicture": 0.4681,
+   "boundOverHisSinglePoints": 0.966,
+   "hisMeanOverHisSinglePoints": 1.013,
+   "flatOverHisSinglePoints": 1.012,
+   "hisPointsTakingNoLight_in100": 22.6,
+   "boundTexelsTakingNoLight_in100": 14.0
+  }
+ }
+}
