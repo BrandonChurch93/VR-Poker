@@ -2,11 +2,12 @@
 doubled, then the named material is marked one-sided (numpy).
 
     python3 turn_out.py --glb IN.glb --out OUT.glb --rows r1.json,r2.json,... --marks own:0,laid:6651,... [--draw head]
-                        [--material donnie_clay_face] [--report x.json]
+                        [--front-rows q1.json,...] [--material donnie_clay_face] [--report x.json]
 
 --rows: the files backs_seen.py --rows-out wrote for IN.glb, one a face. A triangle is OPEN if in any of them it has a point that is seen
 from its back with no facing triangle within that reader's --near-mm behind it; it is SEEN FROM THE FRONT if in any of them it is the
-nearest and faces the pinhole at some point.
+nearest and faces the pinhole at some point. --front-rows: more files of the same reader (more views) that are read for SEEN FROM THE
+FRONT only: a triangle is not turned away from a view that is left out of the OPEN reading.
 
  - OPEN and never seen from the front: the triangle is TURNED (its winding the other way). The two-sided material lit it with its normal
    turned over; now each of its points keeps its normal where the normal agrees with the triangle's new facing and has it turned over
@@ -25,7 +26,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import glbedit
 ap = argparse.ArgumentParser(); ap.add_argument('--glb', required=True); ap.add_argument('--out', required=True); ap.add_argument('--rows', required=True); ap.add_argument('--marks', required=True)
-ap.add_argument('--draw', default='head'); ap.add_argument('--material', default='donnie_clay_face'); ap.add_argument('--report')
+ap.add_argument('--draw', default='head'); ap.add_argument('--front-rows', default=''); ap.add_argument('--material', default='donnie_clay_face'); ap.add_argument('--report')
 a = ap.parse_args()
 J, B = glbedit.load(a.glb); before = hashlib.sha256(open(a.glb, 'rb').read()).hexdigest(); m = glbedit.read(J, B, a.draw)
 P = np.asarray(m['P'], float); N = np.asarray(m['N'], float).copy(); T = np.asarray(m['T']).reshape(-1, 3).copy(); S = np.asarray(m['S'], float) if m.get('S') is not None else None
@@ -36,6 +37,10 @@ for f in a.rows.split(','):
     r = json.load(open(f))
     if r['triangles'] != len(T) or r['file'] != os.path.basename(a.glb): raise SystemExit(f + ' was not read from ' + a.glb)
     faces.append(r['face']); opn[[int(t) for t in r['open']]] = True; frn[[int(t) for t in r['front']]] = True
+for f in [x for x in a.front_rows.split(',') if x]:
+    r = json.load(open(f))
+    if r['triangles'] != len(T) or r['file'] != os.path.basename(a.glb): raise SystemExit(f + ' was not read from ' + a.glb)
+    frn[[int(t) for t in r['front']]] = True
 turn = opn & ~frn; dbl = opn & frn
 
 # TURNED
