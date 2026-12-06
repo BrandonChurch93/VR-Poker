@@ -136,6 +136,66 @@ const isLetter = (c) => /[\p{L}\p{N}]/u.test(c);
 const r3 = (x) => Math.round(x * 1000) / 1000;
 const EPS = 1e-9;
 
+/**
+ * A sound outside the row's words, the lead's ruling B1398 (4)(b), Dec 6, 2026, 2:41 AM MT: "a field for a sound
+ * after the last word, so that the 5 stretches at the end and the 5 at the start with no sound_lead carry a pulse".
+ * MEASURED and nothing more: the file sounds, and no word of the row is placed there. `after`: from the end of the
+ * row's last word to the end of the file's last sounding slice. `before`: from the start of the file's first
+ * sounding slice to the start of the row's first word, written only for a row whose script asks for no wordless
+ * sound at its start (a row with a `sound_lead` has its stretch from the script already; B827 (5), B854 (3) stand).
+ * A stretch is written when it is longer than `seconds`, the 0.5 s of the lead's reading B1375. `sounds` is how
+ * much of the stretch sounds (the sounding runs inside it, added up). What the sound is (a breath, a word drawn
+ * out, a sound of the room) is UNKNOWN to the build: nobody heard it, and no word time is moved by this field.
+ */
+export const OUTSIDE_WORDS = {
+  seconds: 0.5,
+  rule: "the lead's ruling B1398 (4)(b), Dec 6, 2026, 2:41 AM MT: a field for a sound after the row's last word, and for a sound before the first word of a row whose script asks for no wordless sound there, so that a mouth made from it carries a pulse while the file sounds outside the row's words",
+  unknown: "what the sound is stays UNKNOWN to the build (a breath, a word drawn out, a sound of the room): nobody heard it; no word time is moved by this field",
+};
+
+/**
+ * The stretches of B1398 (4)(b). Pure. `wordTimes` are the row's placed words, `sound` where the file sounds
+ * (soundOfSamples: from, to and, where given, the runs), `asksLead` whether the script row has a `sound_lead`.
+ * Returns null when no stretch is longer than `n.seconds`.
+ */
+export const soundOutsideWords = (wordTimes, sound, asksLead = false, n = OUTSIDE_WORDS) => {
+  if (!wordTimes?.length || !sound || !(sound.to > sound.from)) return null;
+  const stretch = (a, b) => {
+    if (!(b - a > n.seconds + EPS)) return null;
+    const runs = sound.runs?.length ? sound.runs : [[sound.from, sound.to]];
+    let sounds = 0;
+    for (const [x, y] of runs) sounds += Math.max(0, Math.min(b, y) - Math.max(a, x));
+    return { start: r3(a), end: r3(b), sounds: r3(sounds) };
+  };
+  const before = asksLead ? null : stretch(sound.from, wordTimes[0].start);
+  const after = stretch(wordTimes[wordTimes.length - 1].end, sound.to);
+  return before || after ? { ...(before ? { before } : {}), ...(after ? { after } : {}) } : null;
+};
+
+/**
+ * The loudest slice of a stretch a to b of a file, MEASURED on its samples with the slices of soundOfSamples:
+ * `at` is the slice's start in seconds from the file's start, `dbUnderPeak` how far its loudest sample lies under
+ * the file's own peak. The first slice wins a tie. Null where the stretch holds no slice or the file is silent.
+ * It is written beside a stretch of B1398 (4)(b) so that a mouth made from it has a moment to open on where the
+ * sound is too quiet for a reader of loudness to find a peak. Pure.
+ */
+export const loudestIn = (samples, rate, a, b, n = TIMING) => {
+  const step = Math.max(1, Math.round(rate * n.sliceSeconds));
+  let top = 0;
+  for (let i = 0; i < samples.length; i++) top = Math.max(top, Math.abs(samples[i]));
+  if (!(top > 0)) return null;
+  let best = null;
+  for (let i = 0, k = 0; i < samples.length; i += step, k++) {
+    const from = k * n.sliceSeconds;
+    if (from < a - EPS || from + n.sliceSeconds > b + EPS) continue;
+    let m = 0;
+    for (let j = i; j < Math.min(samples.length, i + step); j++) m = Math.max(m, Math.abs(samples[j]));
+    if (!best || m > best.m) best = { m, at: r3(from) };
+  }
+  if (!best || !(best.m > 0)) return null;
+  return { at: best.at, dbUnderPeak: Math.round(20 * Math.log10(top / best.m) * 10) / 10 };
+};
+
 /** The words of a file's timing data: each run of characters between spaces that holds a letter, from its first letter to its last. Pure. */
 export const wordsOfTiming = (characters) => {
   const out = [];

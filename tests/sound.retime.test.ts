@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { TIMING, STATE, BY, SECOND_WAY, ENVELOPE, HEARD_WORDS, namedForSecondWay, namedRuleOf, namedForEnvelope, namedForHeardWords, firstWordFromSound, startsAfterSilence, unknownOf, afterSilence, timeRow, toolFault, fitToSound, charactersFromAligned, heardAsToolWords, leadingSyllables, WORDLESS_START, mayHaveWordlessStart, wordlessRuleOf, wordsOfTiming, soundOfSamples } from "../pipeline/sound/lib/retime.mjs";
+import { TIMING, STATE, BY, SECOND_WAY, ENVELOPE, HEARD_WORDS, namedForSecondWay, namedRuleOf, namedForEnvelope, namedForHeardWords, firstWordFromSound, startsAfterSilence, unknownOf, afterSilence, timeRow, toolFault, fitToSound, charactersFromAligned, heardAsToolWords, leadingSyllables, WORDLESS_START, mayHaveWordlessStart, wordlessRuleOf, wordsOfTiming, soundOfSamples, OUTSIDE_WORDS, soundOutsideWords, loudestIn } from "../pipeline/sound/lib/retime.mjs";
 // @ts-expect-error a plain module with no types
 import { readAligned, firstWordGap, heldForItsWords, isRestCut } from "../pipeline/sound/timing.mjs";
 // @ts-expect-error a plain module with no types
@@ -720,5 +720,129 @@ describe("the second way: a hearing's word times place the words the tool could 
     expect(flags.length).toBe(1);
     expect(flags[0]).toContain(TIMING_SECOND_WAY);
     expect(flags[0]).toContain("B544 (5)");
+  });
+});
+
+describe("a sound outside the row's words is written into its timing (the lead's ruling B1398 (4)(b), Dec 6, 2026, 2:41 AM MT)", () => {
+  const words = (first: number, lastEnd: number): Word[] => [{ w: "Well", start: first, end: first + 0.2 }, { w: "played.", start: lastEnd - 0.3, end: lastEnd }];
+
+  it("the number is the 0.5 s of the lead's reading B1375, and the rule names his mail", () => {
+    expect(OUTSIDE_WORDS.seconds).toBe(0.5);
+    expect(OUTSIDE_WORDS.rule).toContain("B1398 (4)(b)");
+    expect(OUTSIDE_WORDS.unknown).toContain("UNKNOWN");
+  });
+
+  it("a file that sounds for over 0.5 s after its last word has the stretch written: from the word's end to the file's last sounding slice", () => {
+    expect(soundOutsideWords(words(0.05, 1.2), sound(0.03, 1.74, [[0.03, 1.21], [1.38, 1.74]]))).toEqual({ after: { start: 1.2, end: 1.74, sounds: 0.37 } });
+    // 0.5 s is not over 0.5 s; nor is less
+    expect(soundOutsideWords(words(0.05, 1.24), sound(0.03, 1.74))).toBeNull();
+    expect(soundOutsideWords(words(0.05, 1.6), sound(0.03, 1.74))).toBeNull();
+  });
+
+  it("the same before the first word, only for a row whose script asks for no wordless sound there", () => {
+    expect(soundOutsideWords(words(0.91, 1.95), sound(0.03, 2.12), false)).toEqual({ before: { start: 0.03, end: 0.91, sounds: 0.88 } });
+    expect(soundOutsideWords(words(0.91, 1.95), sound(0.03, 2.12), true)).toBeNull();
+    // a row with a `sound_lead` still has a stretch after its last word written
+    expect(soundOutsideWords(words(0.91, 1.95), sound(0.03, 2.8), true)).toEqual({ after: { start: 1.95, end: 2.8, sounds: 0.85 } });
+    expect(soundOutsideWords(words(0.91, 1.95), sound(0.03, 2.8), false)).toEqual({ before: { start: 0.03, end: 0.91, sounds: 0.88 }, after: { start: 1.95, end: 2.8, sounds: 0.85 } });
+  });
+
+  it("a row with no placed word, or a file that does not sound, has none; without the runs the whole stretch counts as sounding", () => {
+    expect(soundOutsideWords([], sound(0.03, 2.12))).toBeNull();
+    expect(soundOutsideWords(words(0.91, 1.95), { from: 0, to: 0, runs: [], seconds: 2 })).toBeNull();
+    expect(soundOutsideWords(words(0.91, 1.95), { from: 0.03, to: 2.12 })).toEqual({ before: { start: 0.03, end: 0.91, sounds: 0.88 } });
+  });
+
+  it("the loudest slice of a stretch is measured on the samples: where it starts and how far under the file's peak", () => {
+    // 1 s at 1,000 samples a second, slices of 0.01 s: the file's peak (10,000) at 0.2 s, a sound of 1,000 at 0.7 s, 100 at 0.8 s
+    const samples = new Int16Array(1000);
+    samples[205] = 10000; samples[703] = -1000; samples[713] = 1000; samples[801] = 100;
+    expect(loudestIn(samples, 1000, 0.5, 1)).toEqual({ at: 0.7, dbUnderPeak: 20 });
+    expect(loudestIn(samples, 1000, 0.75, 1)).toEqual({ at: 0.8, dbUnderPeak: 40 });
+    expect(loudestIn(samples, 1000, 0, 1)).toEqual({ at: 0.2, dbUnderPeak: 0 });
+    // a stretch with no sample over 0, a stretch that holds no whole slice, a silent file: none
+    expect(loudestIn(samples, 1000, 0.85, 1)).toBeNull();
+    expect(loudestIn(samples, 1000, 0.701, 0.709)).toBeNull();
+    expect(loudestIn(new Int16Array(1000), 1000, 0, 1)).toBeNull();
+  });
+
+  describe("it is written by ship, into the cut's JSON, the timing file and the game's list", () => {
+    const dir = mkdtempSync(join(tmpdir(), "sound-outside-"));
+    afterAll(() => rmSync(dir, { recursive: true, force: true }));
+    const config = JSON.parse(readFileSync(join(root, "config/showcase.json"), "utf8"));
+    const format = JSON.parse(readFileSync(join(root, "audio/FORMAT.json"), "utf8"));
+    const ctx = { root: dir, cutsDir: join(dir, "audio/voice/cuts"), shipDir: join(dir, "public/audio"), sets: setsOf(format), checks: config.elevenlabs.checks, truePeakMaxDb: config.mix.truePeakMaxDb, workDir: join(dir, "out/work"), timing: { run: false, data: readAligned() } };
+    mkdirSync(ctx.cutsDir, { recursive: true });
+    const cuts = join(root, "audio/voice/cuts");
+
+    it("D1.158's kept cut, shipped under another name: 0.629 s of the file after \"that?\" with no word placed there", () => {
+      const kept = JSON.parse(readFileSync(join(cuts, "D1.158.json"), "utf8"));
+      copyFileSync(join(cuts, "D1.158.wav"), join(ctx.cutsDir, "AFTER.wav"));
+      const { timing: _t, wordTimes: _w, ...rest } = kept;
+      writeFileSync(join(ctx.cutsDir, "AFTER.json"), JSON.stringify({ ...rest, id: "AFTER" }));
+      const e = shipVoice("AFTER", ctx) as { timing: { passed: boolean; sound: { from: number; to: number }; words: Word[]; soundOutsideWords?: { before?: object; after?: { start: number; end: number; sounds: number; loudest: { at: number; dbUnderPeak: number } } } }; files: Record<string, { timing: string }> };
+      expect(e.timing.passed).toBe(true);
+      const last = e.timing.words[e.timing.words.length - 1];
+      expect(e.timing.soundOutsideWords).toMatchObject({ after: { start: last.end, end: e.timing.sound.to, sounds: 0.369 } });
+      expect(Object.keys(e.timing.soundOutsideWords!)).toEqual(["after"]);
+      // the stretch's loudest slice: inside the stretch, within the 40 dB under the file's peak that count as sound
+      const loudest = e.timing.soundOutsideWords!.after!.loudest;
+      expect(loudest.at).toBeGreaterThanOrEqual(last.end);
+      expect(loudest.at).toBeLessThan(e.timing.sound.to);
+      expect(loudest.dbUnderPeak).toBeGreaterThan(0);
+      expect(loudest.dbUnderPeak).toBeLessThanOrEqual(TIMING.silenceDbUnderPeak);
+      expect(e.timing.sound.to - last.end).toBeGreaterThan(OUTSIDE_WORDS.seconds);
+      // the cut's own JSON and the timing file that ships say the rule and what is UNKNOWN; no word time moved
+      const cut = JSON.parse(readFileSync(join(ctx.cutsDir, "AFTER.json"), "utf8"));
+      expect(cut.timing.soundOutsideWords).toMatchObject({ after: e.timing.soundOutsideWords!.after, seconds: 0.5, rule: OUTSIDE_WORDS.rule, unknown: OUTSIDE_WORDS.unknown });
+      expect(cut.wordTimes).toEqual(kept.wordTimes);
+      for (const set of ctx.sets) expect(JSON.parse(readFileSync(join(dir, e.files[set.name].timing), "utf8")).timing.soundOutsideWords.after).toEqual(e.timing.soundOutsideWords!.after);
+      const item = gameManifest({ sets: { [ctx.sets[0].name]: { extension: ctx.sets[0].ext } }, sfx: [], voice: [e] }).items.AFTER;
+      expect(item.timing.soundOutsideWords).toEqual(e.timing.soundOutsideWords);
+    });
+  });
+
+  describe("what the repo ships now", () => {
+    type Timing = { passed: boolean; sound: { from: number; to: number } | null; words: Word[]; soundOutsideWords?: { before?: { start: number; end: number; sounds: number; loudest?: { at: number; dbUnderPeak: number } }; after?: { start: number; end: number; sounds: number; loudest?: { at: number; dbUnderPeak: number } } } };
+    const items = (JSON.parse(readFileSync(join(root, "public/audio/manifest.json"), "utf8")) as { items: Record<string, { kind: string; timing?: Timing }> }).items;
+    const asksLead = new Set((JSON.parse(readFileSync(join(root, "script/lines.json"), "utf8")) as { id: string; sound_lead?: string }[]).filter((l) => l.sound_lead).map((l) => l.id));
+    const withField = Object.keys(items).filter((id) => items[id].timing?.soundOutsideWords).sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+
+    it("the rows are the ten of the lead's mail, by id: five before the first word, five after the last; a row that joins or leaves fails here until a mail names it", () => {
+      expect(withField.filter((id) => items[id].timing!.soundOutsideWords!.before)).toEqual(["A10.39", "A12.04", "C11.14", "D2.34", "H1.12"]);
+      expect(withField.filter((id) => items[id].timing!.soundOutsideWords!.after)).toEqual(["A7.05", "B1.04", "D1.15", "D1.124", "D1.158"]);
+    });
+
+    it("every line whose timing passed carries the field where the rule finds a stretch, with the rule's start and end, and nowhere else", () => {
+      let read = 0;
+      for (const [id, item] of Object.entries(items)) {
+        const t = item.timing;
+        if (item.kind !== "line" || !t || t.passed !== true || !t.sound || !t.words.length) { expect(t?.soundOutsideWords, id).toBeUndefined(); continue; }
+        read++;
+        const want = soundOutsideWords(t.words, t.sound, asksLead.has(id)) as Timing["soundOutsideWords"] | null;
+        const got = t.soundOutsideWords ?? null;
+        expect(Object.keys(got ?? {}), id).toEqual(Object.keys(want ?? {}));
+        for (const side of ["before", "after"] as const) {
+          if (!want?.[side]) continue;
+          expect([got![side]!.start, got![side]!.end], id).toEqual([want[side]!.start, want[side]!.end]);
+          expect(got![side]!.sounds, id).toBeGreaterThan(0);
+          expect(got![side]!.sounds, id).toBeLessThanOrEqual(got![side]!.end - got![side]!.start + 1e-9);
+          expect(got![side]!.loudest!.at, id).toBeGreaterThanOrEqual(got![side]!.start);
+          expect(got![side]!.loudest!.at, id).toBeLessThan(got![side]!.end);
+          expect(got![side]!.loudest!.dbUnderPeak, id).toBeLessThanOrEqual(TIMING.silenceDbUnderPeak);
+        }
+      }
+      expect(read).toBeGreaterThan(500);
+    });
+
+    it("the cut's own JSON of each of the ten names the rule and what is UNKNOWN, and the timing file that ships holds the same stretch", () => {
+      for (const id of withField) {
+        const cut = JSON.parse(readFileSync(join(root, `audio/voice/cuts/${id}.json`), "utf8"));
+        expect(cut.timing.soundOutsideWords.rule, id).toBe(OUTSIDE_WORDS.rule);
+        expect(cut.timing.soundOutsideWords.unknown, id).toBe(OUTSIDE_WORDS.unknown);
+        const { before, after } = cut.timing.soundOutsideWords;
+        expect({ ...(before ? { before } : {}), ...(after ? { after } : {}) }, id).toEqual(items[id].timing!.soundOutsideWords);
+      }
+    });
   });
 });
