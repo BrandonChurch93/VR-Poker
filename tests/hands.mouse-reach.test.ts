@@ -357,7 +357,16 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             b.to(farPlace(b), 0.4),
             `${say}: the far place is in the frame`,
           ).toBe(true);
-          b.step(2 * hz);
+          // where the hand let the thing go, on the first tick no hand has it: how far from where it lay, seen
+          // from above. Where it lies after that is the table's own answer (the lead's B1347, 2), not read here.
+          let letGoFromLayM: number | null = null;
+          for (let i = 0; i < 2 * hz; i++) {
+            b.step(1);
+            if (letGoFromLayM === null && b.holder(id) === null) {
+              const at = tablePort.shape(b.world, id)!.p;
+              letGoFromLayM = Math.hypot(at[0] - lay[0], at[2] - lay[2]);
+            }
+          }
           const wristM = dist(
             b.world.hands[by!].wrist.p,
             shoulderNow(by!, b.world.hands[by!].wrist),
@@ -390,10 +399,7 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             // the ranking card has a way home from no farther than 0.15 m from its place (B1295, 3): let go at
             // the bound, it was let go that near where it lay
             expect(
-              Math.hypot(
-                tablePort.shape(b.world, id)!.p[0] - lay[0],
-                tablePort.shape(b.world, id)!.p[2] - lay[2],
-              ),
+              letGoFromLayM,
               `${say}: let go this far from where it lay, metres`,
             ).toBeLessThanOrEqual(0.15);
           } else {
