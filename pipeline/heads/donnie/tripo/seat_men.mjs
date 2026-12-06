@@ -4,7 +4,8 @@
 // changes no file of the checkout it draws in).
 //
 //   node seat_men.mjs --root CHECKOUT --tier film|rough --men donnie:33,sal:F,vince:F --floors page,0.175,0 --out DIR [--fov 17]
-//        [--format 1280,720] [--port N] [--blink-too] [--head donnie=/tmp/x.glb[,sal=...]]
+//        [--format 1280,720] [--port N] [--blink-too] [--blink-too-men donnie,sal] [--head donnie=/tmp/x.glb[,sal=...]]
+// --blink-too-men donnie,sal: the full-blink still for those men alone.
 // --head MAN=FILE: the page's own request for /assets/men/MAN-head.TIER.glb is answered with FILE's bytes (a trial head that is not the
 // checkout's own; no file of the checkout changes); the record names the file, its sha256 and that it is not the checkout's own.
 //   node seat_men.mjs --root CHECKOUT --tier rough --scan FROM,TO,STEP --out DIR      (no picture kept: a table of each man's lids by frame)
@@ -34,6 +35,7 @@ const place = flag("place", "0,1.25,0.898").split(",").map(Number);
 const men = flag("men", "donnie:33").split(",").map((s) => { const [m, f] = s.split(":"); return { man: m, frame: Number(f) }; });
 const floors = flag("floors", "page").split(",");
 const blinkToo = process.argv.includes("--blink-too");
+const blinkTooMen = (flag("blink-too-men", "") || "").split(",").filter(Boolean);
 const scan = flag("scan", null) ? flag("scan", null).split(",").map(Number) : null;
 const headOf = Object.fromEntries((flag("head", "") || "").split(",").filter(Boolean).map((x) => { const i = x.indexOf("="); return [x.slice(0, i), path.resolve(x.slice(i + 1))]; }));
 fs.mkdirSync(out, { recursive: true });
@@ -87,7 +89,7 @@ try {
       const headFile = headOf[man] || path.join(root, `public/assets/men/${man}-head.${tier}.glb`);
       if (headOf[man] && !served[man]) throw new Error(`the page never asked for ${man}-head.${tier}.glb`);
       const cells = floors.map((f) => ({ name: f === "page" ? "floorAsThePageGives" : "floorCappedAt" + f.replace(".", "_"), cap: f === "page" ? null : Number(f) }));
-      if (blinkToo) cells.push({ name: "fullBlink", cap: null, full: true });
+      if (blinkToo || blinkTooMen.includes(man)) cells.push({ name: "fullBlink", cap: null, full: true });
       for (const cell of cells) {
         const r = await page.evaluate(({ man, frame, place, fov, cell, format }) => {
           const T = window.__THREE_REF; const root = window.__WORLD_ROOT; const mount = root.getObjectByName(man + "_head_mount"); if (!mount) throw new Error("no " + man + "_head_mount");

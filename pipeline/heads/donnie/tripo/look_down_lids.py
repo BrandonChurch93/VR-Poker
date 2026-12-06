@@ -2,7 +2,7 @@
 """look_down_lids.py: a trial of Donnie's eyeLookDownLeft and eyeLookDownRight on both tiers (pipeline/heads/donnie/tripo; B1579 (5)).
 
    python3 look_down_lids.py --film IN.film.glb --rough IN.rough.glb --film-out OUT.film.glb --rough-out OUT.rough.glb
-        [--lower-deg 0] [--upper-middle 1.0] [--rough-own] [--report out.json]
+        [--lower-deg 0] [--outer-deg 0] [--upper-middle 1.0] [--rough-own] [--report out.json]
 
    WHAT IT CHANGES: the two shapes eyeLookDownLeft and eyeLookDownRight of the draw "head", and nothing else: no point at rest, no normal,
    no colour, no triangle, no other shape (the report says how far the rest points lie from the file read: 0).
@@ -10,6 +10,9 @@
       ball's own side-to-side axis through the ball's middle (so it rides the ball, not through it), and that move is ADDED to what the
       shape already moves it. The weight is 1 on the lid's edge between the corners and falls to 0 at the corners, at 42 degrees under the
       ball's level and at 2 degrees under it (elevation and azimuth of the point at rest, seen from the ball's middle).
+      --outer-deg D: the upper lid's outer shoulder comes down with the disc. Each point of the upper lid between 8 and 44 degrees of
+      azimuth toward the temple (full from 22 to 34) and between 2 degrees under and 32 over the ball's level (full from 4 to 20) is turned
+      D degrees times its weight about the same axis, ADDED to what the shape already moves it.
       --upper-middle K: the upper lid's move (points at rest over the ball's level) is multiplied by K at the lid's middle, by 1 at the
       corners (the same fall across the lid). 1 changes nothing.
    2. ROUGH, unless --rough-own: its two shapes are made from the film's as they stand after 1: each rough point within 60 mm of a ball
@@ -22,7 +25,7 @@ from scipy.spatial import cKDTree
 import glbedit
 ap = argparse.ArgumentParser()
 for k in ('film', 'rough', 'film-out', 'rough-out'): ap.add_argument('--' + k, required=True)
-ap.add_argument('--lower-deg', type=float, default=0.0); ap.add_argument('--upper-middle', type=float, default=1.0); ap.add_argument('--rough-own', action='store_true'); ap.add_argument('--report')
+ap.add_argument('--lower-deg', type=float, default=0.0); ap.add_argument('--upper-middle', type=float, default=1.0); ap.add_argument('--outer-deg', type=float, default=0.0); ap.add_argument('--rough-own', action='store_true'); ap.add_argument('--report')
 a = ap.parse_args()
 SIDES = (('Left', 'eyeball_L', 1.0), ('Right', 'eyeball_R', -1.0)); sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 ss = lambda x, lo, hi: (lambda t: t * t * (3 - 2 * t))(np.clip((x - lo) / (hi - lo), 0, 1))
@@ -41,6 +44,11 @@ def step1(m, balls, rep):
             y = p[:, 1] * np.cos(th) - p[:, 2] * np.sin(th); z = p[:, 2] * np.cos(th) + p[:, 1] * np.sin(th)
             S[k, :, 1] += (y - p[:, 1]) / 1000.0; S[k, :, 2] += (z - p[:, 2]) / 1000.0
             rep.setdefault('lowerLid', {})[side] = {'pointsMoved': int((w > 1e-6).sum()), 'mostAddedMm': round(float(np.hypot(y - p[:, 1], z - p[:, 2]).max()), 3)}
+        if a.outer_deg:
+            w = front * ss(az, 8, 22) * (1 - ss(az, 34, 44)) * ss(el, -2, 4) * (1 - ss(el, 20, 32)); th = np.radians(a.outer_deg) * w
+            y = p[:, 1] * np.cos(th) - p[:, 2] * np.sin(th); z = p[:, 2] * np.cos(th) + p[:, 1] * np.sin(th)
+            S[k, :, 1] += (y - p[:, 1]) / 1000.0; S[k, :, 2] += (z - p[:, 2]) / 1000.0
+            rep.setdefault('outerShoulder', {})[side] = {'pointsMoved': int((w > 1e-6).sum()), 'mostAddedMm': round(float(np.hypot(y - p[:, 1], z - p[:, 2]).max()), 3)}
         if a.upper_middle != 1.0:
             w = front * across * (el > 0); S[k] = S[k] * (1 + (a.upper_middle - 1) * w)[:, None]
             rep.setdefault('upperLid', {})[side] = {'pointsScaled': int((w > 1e-6).sum())}
@@ -58,7 +66,7 @@ def write(path_in, path_out, S_new, rep):
                                'pointsMovedBefore': int((np.linalg.norm(S0[names.index(n)], axis=1) > 1e-9).sum()), 'pointsMovedAfter': int((np.linalg.norm(S3[names.index(n)], axis=1) > 1e-9).sum())} for n in ('eyeLookDownLeft', 'eyeLookDownRight')}})
 
 def balls_of(J): return {n['name']: np.array(n['translation'], np.float64) for n in J['nodes'] if n.get('name', '').startswith('eyeball')}
-out = {'tool': 'pipeline/heads/donnie/tripo/look_down_lids.py', 'lowerDeg': a.lower_deg, 'upperMiddle': a.upper_middle, 'roughMadeFromTheFilms': not a.rough_own, 'film': {}, 'rough': {}}
+out = {'tool': 'pipeline/heads/donnie/tripo/look_down_lids.py', 'lowerDeg': a.lower_deg, 'outerDeg': a.outer_deg, 'upperMiddle': a.upper_middle, 'roughMadeFromTheFilms': not a.rough_own, 'film': {}, 'rough': {}}
 Jf, Bf = glbedit.load(a.film); mf = glbedit.read(Jf, Bf, 'head'); Sf = step1(mf, balls_of(Jf), out['film']); write(a.film, a.film_out, Sf, out['film'])
 Jr, Br = glbedit.load(a.rough); mr = glbedit.read(Jr, Br, 'head'); br = balls_of(Jr)
 if a.rough_own: Sr = step1(mr, br, out['rough'])
