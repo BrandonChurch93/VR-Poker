@@ -14,7 +14,7 @@
         }
       ],
       "commit": "f56bb9a6",
-      "renderedAt": "2026-12-06T17:45:35.125Z"
+      "renderedAt": "2026-12-06T18:32:30.419Z"
     },
     "donnie": {
       "file": "portrait-donnie.png",
@@ -30,7 +30,7 @@
         }
       ],
       "commit": "b60e7983",
-      "renderedAt": "2026-12-06T17:45:38.776Z"
+      "renderedAt": "2026-12-06T18:32:33.502Z"
     },
     "sal": {
       "file": "portrait-sal.png",
@@ -42,11 +42,11 @@
         },
         {
           "file": "public/assets/men/sal-body.film.glb",
-          "sha256": "ab69e95e929172e9faa419024637a92314fe14a2d1c6c87ea71cbe167d46171b"
+          "sha256": "1cbab4e950227b44da73a484f7f1ed990632a6fd478e7e31725fda40956a01c8"
         }
       ],
       "commit": "efec0f75",
-      "renderedAt": "2026-12-06T17:45:31.205Z"
+      "renderedAt": "2026-12-06T18:32:27.203Z"
     }
   }
 }
