@@ -30,6 +30,7 @@ def main():
     ap.add_argument("--face", default=None); ap.add_argument("--mix", default=None)
     ap.add_argument("--probe", action="store_true"); ap.add_argument("--cut", type=int, default=0)
     ap.add_argument("--probe-mm", type=float, default=2.5)
+    ap.add_argument("--probe-out", default="middle", choices=("middle", "winding"))
     a = ap.parse_args()
     fit = json.load(open(os.path.join(HERE, "fit", f"{a.man}.json")))
     mix = json.loads(a.mix) if a.mix else ({} if a.face in (None, "rest") else fit["faces"][a.face])
@@ -94,6 +95,12 @@ def main():
         nrm = nrm[rows]; nrm /= np.maximum(np.linalg.norm(nrm, axis=1, keepdims=True), 1e-12)
         mid = Q.mean(0)
         flip = np.sign(np.einsum("ij,ij->i", nrm, mid - Q)); flip[flip == 0] = 1   # make every normal look at the middle
+        # --probe-out winding: the shell goes against each point's own normal as its triangles are wound, with no look at
+        # the middle. Where the hollow narrows fast behind the lips its wall is a ledge that faces the front and not the
+        # middle: "middle" pushes the shell there to the wall's seen side, and the wall itself is then counted as a hole.
+        turned = int((flip < 0).sum())
+        if a.probe_out == "winding":
+            flip[:] = 1
         out = -nrm * flip[:, None]
         # how far the skin is from each point of the shell: the skin's triangles near the mouth, each read at 16 places
         Fs = F[(part[F] == 0).all(1)]
@@ -132,7 +139,7 @@ def main():
             for sc in g["scenes"]:
                 if hi in sc.get("nodes", []):
                     sc["nodes"].append(ni)
-        note["probe"] = {"triangles": int(len(Fh)), "pushedOutMm": {"least": round(float(off.min()) * 1000, 2), "median": round(float(np.median(off)) * 1000, 2), "most": round(float(off.max()) * 1000, 2)}}
+        note["probe"] = {"out": a.probe_out, "pointsWhoseNormalLooksAwayFromTheMiddle": turned, "ofPoints": int(len(Q)), "triangles": int(len(Fh)), "pushedOutMm": {"least": round(float(off.min()) * 1000, 2), "median": round(float(np.median(off)) * 1000, 2), "most": round(float(off.max()) * 1000, 2)}}
     rw.write(a.out)
     note["bytes"] = os.path.getsize(a.out)
     print(json.dumps(note))

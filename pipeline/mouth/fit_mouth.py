@@ -264,6 +264,82 @@ def _close_once(P, kept, skin_rows, Q, centre, turn, lim, over, reach, look):
     return out
 
 
+def order_rings(newP, new_shapes, names, fit, rk, report, n_old, ring, neck):
+    """The hollow's rings in order from front to back, column by column (the same place round the mouth), at rest, in
+    every shape at weight 1 and in every face of the fit: a ring stands at least `gapMm` (rest) or `gapInAFaceMm`
+    (a shape, a face) behind the ring in front of it. A ring found in front is pushed back; at rest into its place,
+    in a shape into that shape's step, in a face into the step of the face's leading shape (by its weight). At rest
+    no ring goes behind the line in front of the body's neck (`neck.frontMm` + margin): where the push would cross
+    it the rings behind are spread in the room there is. The first ring and the throat's one point are not moved."""
+    nr = int(ring.max()) - 1                                  # the last id is the throat's single point
+    rows = [n_old + np.nonzero(ring == r)[0] for r in range(1, nr + 1)]
+    m = len(rows[0])
+    gap = float(rk.get("gapMm", 1.5)) * 0.001; gap_f = float(rk.get("gapInAFaceMm", 0.5)) * 0.001
+    out = {"rings": nr, "columns": m, "gapMm": gap * 1000, "gapInAFaceMm": gap_f * 1000}
+    Z = np.stack([newP[r, 2].astype(float) for r in rows])     # ring by column
+    wrong = int((Z[1:] > Z[:-1] - 1e-9).sum())
+    Z0 = Z.copy()
+    for r in range(1, nr):
+        Z[r] = np.minimum(Z[r], Z[r - 1] - gap)
+    no_room = 0; line = np.full(Z.shape, -np.inf)
+    if neck:
+        fr = np.array(neck["frontMm"], float)
+        line = np.stack([(np.interp(np.abs(newP[r, 0].astype(float)) * 1000.0, fr[:, 0], fr[:, 1]) + float(neck.get("marginMm", 3.0))) * 0.001 for r in rows])
+        Z[nr - 1] = np.maximum(Z[nr - 1], np.minimum(line[nr - 1], Z0[nr - 1]))
+        for r in range(nr - 2, 0, -1):
+            Z[r] = np.maximum(Z[r], np.maximum(np.minimum(line[r], Z0[r]), Z[r + 1] + 0.0003))
+        no_room = int((Z[1] > Z[0] - 0.0003).sum())
+    for r in range(1, nr):
+        newP[rows[r], 2] = Z[r].astype(newP.dtype)
+    out["rest"] = {"pairsOutOfOrderBefore": wrong, "pointsMoved": int((np.abs(Z - Z0) > 1e-7).sum()), "farthestMm": round(float(np.abs(Z - Z0).max()) * 1000, 2),
+                   "columnsWithNoRoomBeforeTheNeck": no_room, "pairsOutOfOrderAfter": int((Z[1:] > Z[:-1] - 1e-9).sum())}
+    new_shapes = [np.array(sh, dtype=float) for sh in new_shapes]
+    Zr = np.stack([newP[r, 2].astype(float) for r in rows])
+
+    def push(ws, lead, lead_w):
+        Zp = Zr.copy()
+        for i, w in ws:
+            Zp += w * np.stack([new_shapes[i][r, 2] for r in rows])
+        before = int((Zp[1:] > Zp[:-1] - 1e-9).sum()); most = 0.0; moved = 0
+        for r in range(1, nr):
+            need = np.maximum(Zp[r] - (Zp[r - 1] - np.minimum(gap_f, Zr[r - 1] - Zr[r])), 0.0)   # never more than the pair has at rest
+            need = np.minimum(need, np.maximum(Zp[r] - line[r], 0.0))   # and never behind the line in front of the body's neck
+            hit = need > 1e-7
+            if hit.any():
+                new_shapes[lead][rows[r][hit], 2] -= need[hit] / lead_w
+                Zp[r][hit] -= need[hit]
+                most = max(most, float(need.max())); moved += int(hit.sum())
+        return before, moved, most
+
+    def left_wrong(ws):
+        Zp = Zr.copy()
+        for i, w in ws:
+            Zp += w * np.stack([new_shapes[i][r, 2] for r in rows])
+        return int((Zp[1:] > Zp[:-1] - 1e-9).sum())
+
+    by_shape = {}
+    for i, nm in enumerate(names):
+        if max(float(np.abs(new_shapes[i][r]).max()) for r in rows) < 1e-7:
+            continue
+        b, mv, most = push([(i, 1.0)], i, 1.0)
+        if mv:
+            by_shape[nm] = [b, mv, round(most * 1000, 2)]
+    out["shapesPushed"] = by_shape
+    by_face = {}
+    for nm, f in fit.get("faces", {}).items():
+        ws = [(names.index(k), float(w)) for k, w in f.items() if k in names and w > 0]
+        if not ws:
+            continue
+        lead, lead_w = max(ws, key=lambda iw: iw[1] * max(float(np.abs(new_shapes[iw[0]][r, 2]).max()) for r in rows))
+        b, mv, most = push(ws, lead, lead_w)
+        if mv:
+            by_face[nm] = [names[lead], b, mv, round(most * 1000, 2)]
+    out["facesPushed"] = by_face
+    out["pairsLeftOutOfOrderForTheNecksSake"] = {nm: n for nm, n in ((nm, left_wrong([(names.index(k), float(w)) for k, w in f.items() if k in names and w > 0])) for nm, f in fit.get("faces", {}).items()) if n}
+    report["ringsInOrder"] = out
+    return new_shapes
+
+
 def jaw_model(P, skin_rows, shapes, names, report):
     """How the jaw moves: one turn and step for jawOpen from the skin that rides it, and each other shape's share of it."""
     D = shapes[names.index("jawOpen")][skin_rows]
@@ -491,6 +567,75 @@ def main():
         for i in range(len(names)):
             lipd = (1 - w) * shapes[i][ra] + w * shapes[i][rb]
             dX[i][r] += follow * (lipd - dX[i][r])
+    # 5a. `rings` (off unless a fit names it; a fit without it is left byte for byte as it was). The piece is authored
+    # once and a man's mouth may be wider than its first ring: the band from his lip's corner to the ring then lies
+    # as a flat panel that faces the front inside the corner, and in a face that draws the corner out and back the
+    # second ring stands in front of the first and the wall folds over (pipeline/mouth/folds.py counts the edges).
+    #   cornerTurns, backMm, inMm: within `cornerTurns` of a corner (the place round the mouth, 0 and 0.5) the first
+    #     ring stands on the lip's own edge at the same place, `backMm` behind it and `inMm` toward the middle, and
+    #     takes the lip's whole step in every shape; the weight falls to nothing at `cornerTurns`.
+    #   widen: the deeper rings are drawn out sideways by the same ratio on each side (whole down to the authored
+    #     z -37, to nothing at z -66), so that no ring's corner stands inside the first ring's.
+    #   gapMm: the order from front to back, made after the head's own passes (see order_rings below).
+    rk = fit.get("rings")
+    if rk:
+        rk = rk.get(a.tier, rk) if isinstance(rk.get(a.tier), dict) else rk
+        ct = float(rk.get("cornerTurns", 0.1)); back = float(rk.get("backMm", 2.0)) * 0.001; inn = float(rk.get("inMm", 0.5)) * 0.001
+        half0 = {+1: float(X[ring1, 0].max() - O[0]), -1: float(O[0] - X[ring1, 0].min())}
+        hugged = 0; far = 0.0
+        for k, r in enumerate(ring1):
+            u = pturn[r]
+            dcorner = min(u % 1.0, 1.0 - (u % 1.0), abs(u - 0.5))
+            h = float(np.clip(1.0 - dcorner / ct, 0, 1)) if ct > 0 else 0.0
+            h = h * h * (3 - 2 * h)
+            if h <= 0:
+                continue
+            j = np.searchsorted(t_sorted, u) % L; j0 = (j - 1) % L
+            ua, ub = t_sorted[j0], t_sorted[j]
+            span = (ub - ua) % 1.0; w = ((u - ua) % 1.0) / span if span > 1e-9 else 0.0
+            ka_, kb_ = order[j0], order[j]
+            q = (1 - w) * Qc[ka_] + w * Qc[kb_]
+            side = 1.0 if q[0] >= O[0] else -1.0
+            target = q + np.array([-side * inn, 0.0, -back])
+            far = max(far, float(np.linalg.norm(target - X[r])) * h)
+            X[r] = X[r] + h * (target - X[r])
+            for i in range(len(names)):
+                lipd = (1 - w) * Dc[i][ka_] + w * Dc[i][kb_]
+                dX[i][r] += h * (lipd - dX[i][r])
+            hugged += 1
+        # the deeper rings go with the first ring's corner sideways and up or down (never forward or back: that is
+        # the order's), a share that falls with depth (whole at the authored z -24, nothing at -66) and with the
+        # place round the mouth (whole at a corner, nothing at `1.5 * cornerTurns`), so that where a face draws the
+        # lip's corner out, no wall is left behind as a ledge that faces the front
+        if rk.get("deeperFollow", True):
+            za = piece["v"].astype(float)[:, 2]
+            for rr in range(2, int(ring.max())):
+                rows_r = np.nonzero(ring == rr)[0]
+                f_r = float(np.clip((za[rows_r[0]] + 66.0) / (66.0 - 24.0), 0, 1)) * float(rk.get("deeperFollowShare", 1.0))
+                for k, r in enumerate(rows_r):
+                    u = pturn[r]
+                    dcorner = min(u % 1.0, 1.0 - (u % 1.0), abs(u - 0.5))
+                    c = float(np.clip(1.0 - dcorner / (1.5 * ct), 0, 1)) if ct > 0 else 0.0
+                    c = c * c * (3 - 2 * c) * f_r
+                    if c <= 0:
+                        continue
+                    r1 = ring1[k]
+                    for i in range(len(names)):
+                        dX[i][r, :2] += c * (dX[i][r1, :2] - dX[i][r, :2])
+        half1 = {+1: float(X[ring1, 0].max() - O[0]), -1: float(O[0] - X[ring1, 0].min())}
+        widened = {}
+        if rk.get("widen", True):
+            za = piece["v"].astype(float)[:, 2]
+            tp = np.clip((za + 66.0) / (66.0 - 37.0), 0, 1)
+            deeper = (pp == 5) & (ring >= 2)
+            for side in (+1, -1):
+                kx = max(1.0, half1[side] / max(half0[side], 1e-9))
+                sel = deeper & (side * (X[:, 0] - O[0]) > 0)
+                X[sel, 0] = O[0] + (X[sel, 0] - O[0]) * (1.0 + (kx - 1.0) * tp[sel])
+                widened["hisLeft" if side > 0 else "hisRight"] = round(kx, 3)
+        report["rings"] = {"firstRingPointsOnTheLipsEdge": hugged, "farthestMoveMm": round(far * 1000, 2),
+                           "firstRingHalfWidthMm": {"before": [round(half0[1] * 1000, 1), round(half0[-1] * 1000, 1)], "after": [round(half1[1] * 1000, 1), round(half1[-1] * 1000, 1)]},
+                           "deeperRingsWidenedBy": widened}
     # the band between: walk both rings by their place round the mouth
     band = []
     lo = list(order); tmon = turn[lo]                          # loop points by rising turn (the skin's own edge order)
@@ -549,9 +694,30 @@ def main():
         new_shapes = make_room(newP, newF, new_part, new_shapes, names, fit, report)
     if fit.get("tuckSeenOutside", False):
         new_shapes = tuck_seen_outside(newP, newF, new_part, new_shapes, names, fit, report, L)
+    if rk:
+        new_shapes = order_rings(newP, new_shapes, names, fit, rk, report, n_old, ring, neck)
+        X = newP[n_old:n_old + n_new].astype(float)          # the piece's points as they stand now (normals, colour)
     # normals: the piece's own from its triangles; the loop's copies keep the skin's
     pn = vertex_normals(np.concatenate([X, Qc]), np.concatenate([PF, band]))
-    newN = np.concatenate([A["NORMAL"][used_rows], pn[:n_new], A["NORMAL"][loop_rows]])
+    # oneLight: the game casts no shadow inside a mouth and lights each wall of the hollow by the way it faces: the
+    # roof and the upper gum, which face down, stand black, and a cheek's wall that faces the room stands lit red.
+    # With `oneLight` the normals of the named parts (default the hollow, 5) are turned by `share` toward one
+    # direction (`toward`, the head's frame; default up and to the front), so that the hollow takes one light all
+    # over and its shade is the shade drawn in its colours (darker toward the throat). Positions are not touched.
+    pn_own = pn.copy()
+    ol = fit.get("oneLight")
+    loopN = A["NORMAL"][loop_rows].astype(float)
+    if ol:
+        ol = ol.get(a.tier, ol) if isinstance(ol.get(a.tier), dict) else ol
+        to = np.array(ol.get("toward", [0.0, 0.5, 1.0]), float); to /= np.linalg.norm(to)
+        turned = 0
+        for prt, shr in ol.get("parts", {"5": 1.0}).items():
+            sel = np.nonzero(pp == int(prt))[0]
+            v = (1 - float(shr)) * pn[sel] + float(shr) * to
+            pn[sel] = v / np.maximum(np.linalg.norm(v, axis=1), 1e-12)[:, None]
+            turned += len(sel)
+        report["oneLight"] = {"toward": [round(float(x), 3) for x in to], "parts": ol.get("parts", {"5": 1.0}), "pointsTurned": turned}
+    newN = np.concatenate([A["NORMAL"][used_rows], pn[:n_new], loopN])
     # colour: the head's own colour picture at one texel, times the point's colour
     old_teeth = np.nonzero(part == 1)[0]
     like = int(old_teeth[0]) if len(old_teeth) else int(loop_rows[0])
@@ -571,6 +737,37 @@ def main():
     # of the teeth is brought down by one number so that their palest point is 1 and their shading is kept. Paler teeth
     # than that need a paler texel in the head's picture.
     pp_all = np.concatenate([pp, np.full(L, 5)]); tooth = np.isin(pp_all, (1, 2))
+    # ledgeShade: where the hollow narrows fast behind the lips (a neck block draws it in) its wall stands as a ledge
+    # that faces the front, and the room's light falls on it as on the lips: lit red panels with straight edges inside
+    # the corners of the open mouth. No light gets in there, and the game casts no shadow inside a mouth, so the shadow
+    # is drawn in colour: a point of the hollow (the lip loop's copies with it) is darkened by how far its own normal
+    # faces the front, from nothing at `from` to `gain` at `to` (the normal's z in the head's frame, at rest).
+    if "ledgeShade" in fit:
+        ls = fit["ledgeShade"]; ls = ls.get(a.tier, ls) if isinstance(ls.get(a.tier), dict) else ls
+        nall = np.concatenate([pn_own[:n_new], pn_own[n_new:n_new + L]])
+        # `sides` (0: off) shades the cheeks' walls the same way by how far the normal faces across the mouth: the room's
+        # light falls on the far cheek's wall when the mouth stands wide and is seen from a side
+        nz = np.maximum(nall[:, 2], float(ls.get("sides", 0.0)) * np.abs(nall[:, 0]))
+        t = np.clip((nz - ls.get("from", 0.2)) / (ls.get("to", 0.7) - ls.get("from", 0.2)), 0, 1); t = t * t * (3 - 2 * t)
+        shade = 1.0 - (1.0 - float(ls["gain"])) * t
+        is5 = pp_all == 5
+        pc[is5] *= shade[is5][:, None]
+        report["ledgeShade"] = {"gain": float(ls["gain"]), "sides": float(ls.get("sides", 0.0)), "pointsShaded": int((is5 & (t > 0)).sum()), "pointsAtFullShade": int((is5 & (t >= 1)).sum()), "ofHollowPoints": int(is5.sum())}
+    # hollowGain: the hollow's own colours (not the lip loop's copies) times this; with `oneLight` the hollow stands in
+    # the room's whole light and its authored colours, made for a hollow that mostly stood unlit, are too pale.
+    if "hollowGain" in fit:
+        hg = fit["hollowGain"]; hg = float(hg.get(a.tier, 1.0)) if isinstance(hg, dict) else float(hg)
+        own5 = np.concatenate([pp == 5, np.zeros(L, bool)])
+        pc[own5] *= hg
+        report["hollowGain"] = hg
+    # hollowFloor: no point of the hollow is darker than this (linear, before the texel), so that the throat reads as
+    # a dark red-brown shade and not as a black hole (the readers of B1587 beside F3).
+    if "hollowFloor" in fit:
+        hf = fit["hollowFloor"]; hf = hf.get(a.tier, hf) if isinstance(hf, dict) else hf
+        is5 = pp_all == 5
+        floor_c = np.array(hf, float) * gain / texel
+        report["hollowFloor"] = {"linear": [float(x) for x in hf], "pointsRaised": int((pc[is5] < floor_c).any(1).sum())}
+        pc[is5] = np.maximum(pc[is5], floor_c)
     report["colourOverOneBefore"] = {"points": int((pc > 1.0).any(1).sum()), "greatest": round(float(pc.max()), 4)}
     if tooth.any():
         top = pc[tooth].max(0); down = np.maximum(top, 1.0)

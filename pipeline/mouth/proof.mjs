@@ -8,7 +8,7 @@
 // baked in by bake.py, with or without its green probe); --as <name> is the face's name in the stills' file names.
 // With --serve the game is left at rest, so that the baked face is the only face drawn.
 // The stills go to a folder outside the tree (addendum 015). The heads are the ones in public/assets/men/.
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { openPage, pngOf } from "../../tools/lib/page.mjs";
 
@@ -29,6 +29,10 @@ const BODY = flag("body");
 // as without it (a head with some of its points painted, to say what a thing in a still is made of).
 const HEAD = flag("head");
 const FACES = SERVE ? ["rest"] : flag("faces", "rest,smile,laugh").split(",");
+// --ticks 18,70 draws the laugh at those ticks after its start in place of the peak's 60 (the file's name then ends
+// _t18, _t70). After each still the tick is read back from the page; a tick read back that is not the tick asked for
+// ends the run (the guard of tests/faces.blind-sheet-tick.test.ts), and <out>/ticks.jsonl keeps one line a still.
+const TICKS = flag("ticks") ? flag("ticks").split(",").map(Number) : [null];
 mkdirSync(OUT, { recursive: true });
 
 // Where each man's mouth is in the room (metres) and which way he faces; the seat's eye is the player's.
@@ -81,11 +85,11 @@ for (const tier of TIERS) {
     await page.evaluate(() => window.vrPoker.step(60));
     for (const view of VIEWS) {
       const cam = CAMS[view];
-      for (const expr of FACES) {
-        const url = await page.evaluate(({ man, lineId, cam, expr, look }) => {
+      for (const expr of FACES) for (const T of expr === "laugh" || expr === "smile" ? TICKS : [null]) {
+        const url = await page.evaluate(({ man, lineId, cam, expr, look, T }) => {
           const w = window.vrPoker.state();
           const baseTick = 1200;
-          w.tick = baseTick + 60;
+          w.tick = baseTick + (T ?? 60);
           w.talk.speaking.length = 0;
           const m = w.men[man];
           m.lineId = null; m.lastLineId = null; m.lineSince = 0; m.lineUntil = 0;
@@ -102,9 +106,15 @@ for (const tier of TIERS) {
           m.lookSince = baseTick - 120;
           window.vrPoker.setCamera(cam.from, cam.aim, cam.fov);
           return window.vrPoker.still("eyes");
-        }, { man: MAN, lineId: MEN.lineId, cam, expr, look: SEAT_EYE });
-        const file = `${OUT}/${MAN.toLowerCase()}_${tier}_${view}_${SERVE ? AS : expr}.png`;
+        }, { man: MAN, lineId: MEN.lineId, cam, expr, look: SEAT_EYE, T });
+        const file = `${OUT}/${MAN.toLowerCase()}_${tier}_${view}_${SERVE ? AS : expr}${T === null ? "" : `_t${T}`}.png`;
         writeFileSync(file, pngOf(url));
+        if (T !== null) {
+          const back = await page.evaluate((man) => { const w = window.vrPoker.state(); return { tick: w.tick, since: w.men[man].actionSince, action: w.men[man].action }; }, MAN);
+          const readBackTick = back.tick - back.since;
+          appendFileSync(`${OUT}/ticks.jsonl`, JSON.stringify({ cell: file, askedTick: T, readBackTick, action: back.action }) + "\n");
+          if (readBackTick !== T) throw new Error(`${file}: read-back tick ${readBackTick} differs from asked tick ${T}`);
+        }
         console.log(file);
       }
     }

@@ -2,91 +2,13 @@
  "man": "donnie",
  "tier": "film",
  "facesTried": 73,
- "facesWithAPointInTheFlesh": 7,
+ "facesWithAPointInTheFlesh": 0,
  "worst": {
-  "points": 17,
-  "deeper": 14,
-  "deepestMm": 2.15
+  "points": 0,
+  "deeper": 0,
+  "deepestMm": 0.0
  },
- "byFace": {
-  "jawOpen": {
-   "points": 2,
-   "deeperThan0.2mm": 2,
-   "deepestMm": 0.97,
-   "byPart": {
-    "1": 2,
-    "2": 0,
-    "3": 0,
-    "4": 0
-   }
-  },
-  "viseme_aa": {
-   "points": 5,
-   "deeperThan0.2mm": 5,
-   "deepestMm": 1.74,
-   "byPart": {
-    "1": 5,
-    "2": 0,
-    "3": 0,
-    "4": 0
-   }
-  },
-  "noseSneer both": {
-   "points": 2,
-   "deeperThan0.2mm": 1,
-   "deepestMm": 1.33,
-   "byPart": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 2
-   }
-  },
-  "face laugh": {
-   "points": 1,
-   "deeperThan0.2mm": 0,
-   "deepestMm": 0.08,
-   "byPart": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 1
-   }
-  },
-  "face jawOpen1": {
-   "points": 17,
-   "deeperThan0.2mm": 14,
-   "deepestMm": 2.15,
-   "byPart": {
-    "1": 15,
-    "2": 0,
-    "3": 0,
-    "4": 2
-   }
-  },
-  "face aa": {
-   "points": 5,
-   "deeperThan0.2mm": 5,
-   "deepestMm": 1.74,
-   "byPart": {
-    "1": 5,
-    "2": 0,
-    "3": 0,
-    "4": 0
-   }
-  },
-  "face aaWidest": {
-   "points": 17,
-   "deeperThan0.2mm": 12,
-   "deepestMm": 0.94,
-   "byPart": {
-    "1": 10,
-    "2": 7,
-    "3": 0,
-    "4": 0
-   }
-  }
- },
+ "byFace": {},
  "hollowsWall": {
   "note": "the hollow's triangles off the lip loop, 12 places a triangle: places outside the head's skin",
   "facesWithAPlaceOutside": 0,
@@ -98,7 +20,7 @@
   "byShape": {
    "mouthClose": {
     "points": 11,
-    "deepestMm": 3.42,
+    "deepestMm": 3.67,
     "byPart": {
      "1": 0,
      "2": 0,
@@ -107,13 +29,13 @@
     }
    },
    "mouthRight": {
-    "points": 28,
-    "deepestMm": 3.73,
+    "points": 309,
+    "deepestMm": 8.58,
     "byPart": {
-     "1": 4,
-     "2": 0,
+     "1": 175,
+     "2": 83,
      "3": 0,
-     "4": 24
+     "4": 51
     }
    }
   }

@@ -142,11 +142,37 @@
   "archScale": 0.72,
   "tongueScale": 0.42
  },
- "tuckSeenOutside": true,
+ "tuckSeenOutside": false,
  "tuckTries": 6,
  "upperShiftMm": [
   0,
   -2.4,
   0
- ]
+ ],
+ "giveBackClosingAtJawOpen": 0.5,
+ "rings": {
+  "cornerTurns": 0.1,
+  "backMm": 2.0,
+  "inMm": 0.5,
+  "gapMm": 1.5,
+  "gapInAFaceMm": 0.5,
+  "widen": true
+ },
+ "oneLight": {
+  "toward": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "parts": {
+   "5": 1.0,
+   "4": 0.5
+  }
+ },
+ "hollowFloor": [
+  0.014,
+  0.0035,
+  0.003
+ ],
+ "hollowGain": 0.3
 }
