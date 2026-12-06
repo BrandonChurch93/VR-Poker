@@ -11,6 +11,10 @@ eyeSquintLeft, 15 of cheekSquintLeft and browDownLeft, 8 of mouthSmile each side
 faces_of_the_tests.json holds the weights those two tests hand the head for Donnie (the laugh's peak of F1.33,
 the smile, the scowl), written by the heads' branch's own faceAt at 18d4b7ae. Nothing here changes a file.
 The right eye's rows are this tool's mirror of the same reader; the tests read the left eye only.
+
+SINCE B1252 the eye's rows are read on the picture's pupil column (eye_rows.py, the faces' owner's reader of 048b3f94 ported) and the
+old point readers' eye rows are no longer bars: they are printed, marked 'old point reader', and not judged. The mouth's corners, the
+widening, the cheek and the brows are judged here as before.
 """
 import argparse, json, os, sys
 import numpy as np
@@ -60,10 +64,11 @@ def pose(P, T, ec, w):
 
 # B1231 (3), (4), (5): [row, least, most]
 BARS = dict(
-    laugh=[('ratio', 0.495, 0.695), ('lowerRiseFrac', 0.17, None), ('upperDropFrac', None, 0.27), ('cheekLiftIod', 0.028, None)],
+    laugh=[('cheekLiftIod', 0.028, None)],
     laughPose=[('dCornerYIod', 0.056, None), ('dMouthWIod', 0.174, None)],
-    smile=[('lidOpenPct', 65, 83), ('upperDropGap0', None, 0.18), ('dCornerYIod', 0.056, None), ('dCheekYIod', 0.028, None), ('dMouthWIod', 0.1519, None), ('dBrowYIod', None, 0.0054)],
-    scowl=[('dCornerYIod', None, -0.051), ('dBrowYIod', None, -0.079), ('lidOpenPct', 75, 92)])
+    smile=[('dCornerYIod', 0.056, None), ('dCheekYIod', 0.028, None), ('dMouthWIod', 0.1519, None), ('dBrowYIod', None, 0.0054)],
+    scowl=[('dCornerYIod', None, -0.051), ('dBrowYIod', None, -0.079)])
+OLD = dict(laugh=('ratio', 'lowerRiseFrac', 'upperDropFrac'), smile=('lidOpenPct', 'upperDropGap0'), scowl=('lidOpenPct',))      # not bars since B1252
 
 def rows(path, faces):
     P, T, ec = read(path); out = {}
@@ -76,13 +81,22 @@ def rows(path, faces):
         for k, lo, hi in bars:
             v = out[face][k]; ok = (lo is None or v >= lo) and (hi is None or v <= hi)
             verdict.append(dict(face=face, row=k, value=round(float(v), 4), least=lo, most=hi, holds=bool(ok)))
-    v = out['laugh']; verdict.append(dict(face='laugh', row='lowerRiseFrac not less than upperDropFrac', value=round(float(v['lowerRiseFrac'] - v['upperDropFrac']), 4), least=0, most=None, holds=bool(v['lowerRiseFrac'] >= v['upperDropFrac'])))
     return out, verdict
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('head'); ap.add_argument('--faces', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'faces_of_the_tests.json')); ap.add_argument('--json')
     a = ap.parse_args(); faces = json.load(open(a.faces)); out, verdict = rows(a.head, faces)
     for r in verdict: print(f"{r['face']:10s} {r['row']:44s} {r['value']:9.4f}   least {r['least']}  most {r['most']}   {'holds' if r['holds'] else 'DOES NOT HOLD'}")
+    for face, ks in OLD.items():
+        for k in ks: print(f"{face:10s} {k:44s} {float(out[face][k]):9.4f}   old point reader, not a bar since B1252 (see eye_rows.py)")
+    import eye_rows
+    E = eye_rows.rows(eye_rows.load(a.head), faces)
+    for f in ('laugh', 'smile', 'scowl'):
+        for side in 'LR':
+            d = E[f][side]['at0.5mm']; bad = [k for k, (lo, hi) in eye_rows.BARS[f].items() if (lo is not None and d[k] < lo) or (hi is not None and d[k] > hi)]
+            if f == 'laugh' and d['lowerRise'] < d['upperDrop']: bad.append('lower under upper')
+            if f != 'scowl' and d['shape'] > 1.15: bad.append('shape')
+            print(f"{f:10s} eye {side} on the pupil's column (0.5 mm)        ratio {d['ratio']:.3f} lowerRise {d['lowerRise']:.3f} upperDrop {d['upperDrop']:.3f} shape {d['shape']:.2f}   {'holds' if not bad else 'DOES NOT HOLD: ' + ', '.join(bad)}")
     for k in ('laugh', 'laughRightEye', 'smileBySqueezeReader', 'smileBySqueezeReaderRightEye', 'blinkHalfBySqueezeReader', 'blinkWholeBySqueezeReader'):
         v = out[k]; print(f"{k:30s} gap0 {v['gap0Mm']:.2f} mm  ratio {v['ratio']:.3f}  upperDrop {v['upperDropFrac']:.3f}  lowerRise {v['lowerRiseFrac']:.3f}  cheek {v['cheekLiftIod']:.4f}  points up/lo/cheek {v['upperPoints']}/{v['lowerPoints']}/{v['cheekPoints']}")
     if a.json: json.dump(dict(head=a.head, rows=out, bars=verdict), open(a.json, 'w'), indent=1, default=float)

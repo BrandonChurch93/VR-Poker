@@ -101,6 +101,8 @@ Tm = Tg[mouth_t]; E = np.unique(np.sort(np.concatenate([Tm[:, [0, 1]], Tm[:, [1,
 G = coo_matrix((np.r_[L, L], (np.r_[E[:, 0], E[:, 1]], np.r_[E[:, 1], E[:, 0]])), shape=(ng, ng)).tocsr(); srcs = np.nonzero(seen_place & np.isin(np.arange(ng), Tm))[0]
 d = dijkstra(G, directed=False, indices=srcs, min_only=True); lp = np.zeros(len(P), bool); lp[T[mouth_t].ravel()] = True; sk = np.zeros(len(P), bool); sk[T[~lin & ~other].ravel()] = True; lp &= ~sk      # a point the seen skin also uses keeps its colour
 dd = d[g[lp]]; dd[~np.isfinite(dd)] = 1e9; s_ = np.clip((dd - a.keep) / max(a.dark - a.keep, 1e-6), 0, 1); s_ = s_ * s_ * (3 - 2 * s_)
+if a.bag:      # the rim the bag hangs from, and the bag, are dark whole: the bag's first ring would else run from the rim's own colour to the dark
+    full = np.zeros(len(P), bool); full[src] = True; full[base:] = True; s_[full[lp]] = 1.0
 tx = np.maximum(texel(UV[lp]), 1e-3); want = np.clip(inside / tx, 0, 1); C0 = C[lp, :3].copy(); C[lp, :3] = C0 * (1 - s_[:, None]) + want * s_[:, None]
 rep['lining'] = dict(triangles=int(mouth_t.sum()), pointsOfTheLiningOnly=int(lp.sum()), keptAsTheyWere=int((s_ <= 0).sum()), fullyDark=int((s_ >= 1).sum()), deepestAlongTheLiningMm=round(float(dd[dd < 1e8].max()), 1) if (dd < 1e8).any() else None,
                      notReachedFromTheSkin=int((dd >= 1e8).sum()), meanColourTimesPictureBefore=(C0 * tx).mean(0).round(4).tolist(), after=(C[lp, :3] * tx).mean(0).round(4).tolist())
