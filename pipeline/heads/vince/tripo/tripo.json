@@ -720,6 +720,17 @@
    "pose": {"jawOpen": 0.3583, "mouthSmileLeft": 0.68, "mouthSmileRight": 0.68, "mouthLowerDownLeft": 0.199, "mouthLowerDownRight": 0.199, "mouthUpperUpLeft": 0.1592, "mouthUpperUpRight": 0.1592, "cheekSquintLeft": 0.4991, "cheekSquintRight": 0.4991, "noseSneerLeft": 0.11, "noseSneerRight": 0.11},
    "flatAt": {"jawOpen": 0.3583, "mouthLowerDownLeft": 0.199, "mouthLowerDownRight": 0.199, "mouthUpperUpLeft": 0.1592, "mouthUpperUpRight": 0.1592}
   },
+  "lowerLipFold": {
+   "note": "the lower lip's hidden fold out of the lower row's way once the lips part (fit_head.py lower_lip_fold; lead's B1607 (4) and B1633 (5): the lower row a thin strip on the mouth's floor, 0.04 of the opening's height against F2's 0.102). lipFold's own rule turned upside down: each fold point's need is how far it stands OVER the lower lip's rim at its own x in the pose, less underTheEdgeM, plus riseBehindTheEdge for each unit it stands behind the rim up to riseOverM (the camera at the seat looks down into the open mouth, so the fold behind the rim at the rim's own height still stands before the row's front). The pose is the laugh's peak whole with jawOpen at 0.50 (lead's B1633 (3); the faces' owner's mix at cd63861b1e953b074ea80221df0be43b41350d16; the eyes' weights move no point here and are left out). flatAt, the carriers, is mouthLowerDown alone with its weight there: jawOpen is NOT among them, because jawOpen's largest move on film is a point of the lower lip's rim (63.63 mm) and a fold point beside it moves 63.6 mm, so any share on jawOpen would lengthen its range (B1069); mouthSmile is not among them because the closed-lip smile's lips must stay shut. So where mouthLowerDown does not move the lip (past 40 mm from the middle, at the corners) the fold stays as it was: read in the record as pointsLeftOver0.5MmOver. No showing point moves; nothing moves at rest; no tooth, gum or tongue moves. passes: the teeth's tuck and this fold run this many times after the first.",
+   "underTheEdgeM": 0.0003,
+   "riseBehindTheEdge": 0.5,
+   "riseOverM": 0.008,
+   "pastTheNeedM": 0.004,
+   "rounds": 6,
+   "passes": 2,
+   "pose": {"jawOpen": 0.5, "mouthSmileLeft": 1.0, "mouthSmileRight": 1.0, "mouthLowerDownLeft": 0.5, "mouthLowerDownRight": 0.5, "mouthUpperUpLeft": 0.16, "mouthUpperUpRight": 0.16, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5, "noseSneerLeft": 0.11, "noseSneerRight": 0.11},
+   "flatAt": {"mouthLowerDownLeft": 0.5, "mouthLowerDownRight": 0.5}
+  },
   "teethTuck": {
    "note": "no point of the teeth or the tongue in the flesh in any face of presets.json (tests/faces.head.vince.test.ts): mix by mix the hidden flesh (the mouth's lining and the skin behind the lips) within reachM of a point that is through moves a step a round away from that tooth's own body (whole within fullM); what is still through is drawn onto the nearest point of its own part that is not. No showing point moves.",
    "passes": 3,
@@ -753,11 +764,11 @@
   }
  },
  "arcProof": {
-  "note": "arc_proof.sh, pair_arc.py: the laugh's peak from the seat (camera 0, 1.2, 0.9) on both tiers, the head turned toward the seat by the game's own bone turn (openingProof's turnDeg and neckShare): at 3x the seat's own aim with fov3Deg, the whole picture; at 6x aimed at lowerRowProof's aimHeadM with its fovDeg and cropPx. laugh: the laugh's peak as the heads' tip hisCommit holds it in src/faces/live.ts (start tick 0, peak tick 35, no blink, the eyes' dart at 0; the weights are set fixed on the head, no tick runs). f2: the approved sheet's file name, the box of its laughing face and of that face's mouth in the sheet's own px; the sheet is copied out of the tree before it is opened. columnsMm: the columns across the face where upper_rim.py reads the upper lip's rim.",
+  "note": "arc_proof.sh, pair_arc.py: the laugh's peak from the seat (camera 0, 1.2, 0.9) on both tiers, the head turned toward the seat by the game's own bone turn (openingProof's turnDeg and neckShare): at 3x the seat's own aim with fov3Deg, the whole picture; at 6x aimed at lowerRowProof's aimHeadM with its fovDeg and cropPx. laugh: the laugh's peak as the heads' merge hisCommit holds it in src/faces/live.ts (eyeSquint 0.37 held + 0.20 pulsed), but with jawOpen at 0.50, the weight the lead's B1633 (3) lands and hisCommit does not hold yet (0.324 there) (start tick 0, peak tick 35, no blink, the eyes' dart at 0; the weights are set fixed on the head, no tick runs). f2: the approved sheet's file name, the box of its laughing face and of that face's mouth in the sheet's own px; the sheet is copied out of the tree before it is opened. columnsMm: the columns across the face where upper_rim.py reads the upper lip's rim.",
   "fov3Deg": 16.67,
   "aim3M": [-0.83, 1.285, 0.0],
-  "laugh": {"mouthSmileLeft": 1.0, "mouthSmileRight": 1.0, "eyeSquintLeft": 0.28, "eyeSquintRight": 0.28, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5, "noseSneerLeft": 0.11, "noseSneerRight": 0.11, "jawOpen": 0.3, "mouthLowerDownLeft": 0.5, "mouthLowerDownRight": 0.5, "mouthUpperUpLeft": 0.16, "mouthUpperUpRight": 0.16},
-  "hisCommit": "075424306d5776be00215e1f16e3d00cbfca64b4",
+  "laugh": {"mouthSmileLeft": 1.0, "mouthSmileRight": 1.0, "eyeSquintLeft": 0.57, "eyeSquintRight": 0.57, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5, "noseSneerLeft": 0.11, "noseSneerRight": 0.11, "jawOpen": 0.5, "mouthLowerDownLeft": 0.5, "mouthLowerDownRight": 0.5, "mouthUpperUpLeft": 0.16, "mouthUpperUpRight": 0.16},
+  "hisCommit": "219d1e6a6b835260377af4b50bfacf0501b19f73",
   "f2": {"file": "VR Poker - R4 F2 - 2400x1792.png", "faceBoxPx": [1550, 60, 2050, 720], "mouthBoxPx": [1660, 470, 1960, 684]},
   "columnsMm": [-40, -32, -24, -16, -8, 0, 8, 16, 24, 32, 40]
  },

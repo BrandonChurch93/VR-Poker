@@ -1573,7 +1573,7 @@ def hole_down_a_column(Q, tri_s, c, dx):
     return float(ys[best[-1]] - ys[best[0]])
 
 
-def lip_fold(pos, tris, st_, part_, tg2, names, C, laid=None):
+def lip_fold(pos, tris, st_, part_, tg2, names, C, laid=None, lower=False):
     """the upper lip's hidden fold out of the teeth's way once the lips part (lead's B1351 (3): the film's upper row seated under the
     lip with no gap above it; B1394 (3): the bar is read in the laugh's peak pose itself). The fold is the skin behind the lips on the
     upper lip: at rest it tucks behind the lower lip and closes the mouth's line; with the lips parted it hung before the upper teeth
@@ -1593,6 +1593,8 @@ def lip_fold(pos, tris, st_, part_, tg2, names, C, laid=None):
     def dense(k_):
         d_ = np.zeros((n, 3)); d_[tg2[k_][0]] = tg2[k_][1]; return d_
     jm = np.linalg.norm(dense(kj), axis=1); upper = jm < 0.5 * jm.max()
+    if lower:                                                          # lower_lip_fold's call: the head is handed over upside down (y turned),
+        upper = ~upper                                                 # so "upper" is the lip that goes with the jaw and every rule below reads alike
     sk = part_ == 0; fl = sk & (st_ == 2) & upper; sh = sk & (st_ == 0)
     tf = tris[fl[tris].any(1)]; edge = np.zeros(n, dtype=bool); edge[tf[sh[tf]]] = True; e = np.where(edge & upper)[0]; f = np.where(fl)[0]
     # the hang is read in the pose itself (C["pose"], the laugh's peak whole): there mouthSmile and the cheek carry the edge and the
@@ -1656,6 +1658,23 @@ def lip_fold(pos, tris, st_, part_, tg2, names, C, laid=None):
         rec["shapes"][nm] = {"weightAtTheMix": W[nm], "pointsLifted": int((s_["l"] > 1e-6).sum()), "mostLiftAt1Mm": round(float(s_["l"].max() * 1e3), 2),
                              "edgesTornByTheLift": int(((j1 > K["shapeTornOverM"]) & (j1 > 2 * s_["j0"] + K["shapeTornOverOldM"])).sum()), "anEdgesPartingMostMmBeforeAndAfter": [round(float(s_["j0"].max() * 1e3), 2), round(float(j1.max() * 1e3), 2)]}
     rec["_laid"] = {nm: S[nm]["j0"] for nm in W}
+    return rec
+
+
+def lower_lip_fold(pos, tris, st_, part_, tg2, names, C, laid=None):
+    """the lower lip's hidden fold out of the lower row's way once the lips part (lead's B1607 (4), B1633 (5): the lower row a thin
+    strip on the mouth's floor, 0.04 of the opening's height against F2's 0.102). The fold is the skin behind the lips on the lower
+    lip: at rest it tucks behind the upper lip; with the lips parted it stood OVER the lower lip's rim before the lower row's front
+    (MEASURED at the tip's laugh with jawOpen 0.50 on the pair of ae39935c: film 114 of 233 points over 0.5 mm over the rim at
+    their own x, rough 24 of 43). lip_fold's own rule, upside down: the head is handed to it with y turned, so a fold point's need
+    is how far it stands over the rim in the pose less underTheEdgeM (plus riseBehindTheEdge for each unit behind the rim), and the
+    carriers take it DOWN. The carriers are C["flatAt"]: mouthLowerDown alone, so that jawOpen's range stays (B1069: its largest
+    move on film is a point of the lower lip's rim, and a fold point beside it moves 63.6 of its 63.63 mm). No showing point
+    moves; nothing moves at rest; no tooth, gum or tongue moves."""
+    flip = np.array([1.0, -1.0, 1.0]); posm = pos * flip; tgm = [(ix_, d_ * flip) for ix_, d_ in tg2]
+    rec = lip_fold(posm, tris, st_, part_, tgm, names, C, laid, lower=True)
+    for nm in C["flatAt"]:
+        k = names.index(nm); tg2[k] = (tgm[k][0], tgm[k][1] * flip)
     return rec
 
 
@@ -2126,6 +2145,26 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
                             "deepestLeftMm": f3["atTheMix"]["deepestLeftMm"], "edgesTornByAllTheLifts": {k_: v_["edgesTornByTheLift"] for k_, v_ in f3["shapes"].items()},
                             "anEdgesPartingMostMmAsLaidAndNow": {k_: v_["anEdgesPartingMostMmBeforeAndAfter"] for k_, v_ in f3["shapes"].items()}}
         lap(f"{name} the lips' fold read last: " + json.dumps(fold["readLast"]))
+    lfold = None
+    if K.get("lowerLipFold"):                                          # after the upper lip's: its carriers are not the upper's, and the tuck follows it too
+        LF = K["lowerLipFold"]; l1 = lower_lip_fold(pos, tris, st[src_of], part[src_of], tg2, nms, LF); laidL = l1.pop("_laid"); lfold = {"first": l1, "again": []}
+        lap(f"{name} the lower lip's fold: " + json.dumps(l1))
+        for _ in range(LF.get("passes", 1)):
+            t2 = tuck_teeth(pos, tris, partn, hid, tg2, nms) if teeth else None
+            l2 = lower_lip_fold(pos, tris, st[src_of], part[src_of], tg2, nms, LF, laidL); l2.pop("_laid")
+            lfold["again"].append({"teethThroughOver0.2MmAndDeepestMmBeforeTheTuck": t2["pointsThroughOver0.2MmAndDeepestMmBefore"] if t2 else None,
+                                   "teethThroughAfter": t2.get("pointsThroughOver0.2MmAndDeepestMmAfter") if t2 else None, "pointsTheTuckMoved": t2.get("pointsMoved") if t2 else None, "fold": l2})
+            lap(f"{name} the teeth and the lower lip's fold again: " + json.dumps(lfold["again"][-1]))
+        t3 = tuck_teeth(pos, tris, partn, hid, tg2, nms) if teeth else None
+        l3 = lower_lip_fold(pos, tris, st[src_of], part[src_of], tg2, nms, dict(LF, rounds=0), laidL); l3.pop("_laid")
+        lfold["readLast"] = {"pointsOverTheRim": l3["pointsUnderTheEdge"], "highestOverTheRimMm": l3["deepestUnderTheEdgeMm"], "pointsLeftOver0.5MmOver": l3["atTheMix"]["pointsLeftOver0.5MmUnder"],
+                             "highestLeftMm": l3["atTheMix"]["deepestLeftMm"], "edgesTornByAllTheMoves": {k_: v_["edgesTornByTheLift"] for k_, v_ in l3["shapes"].items()},
+                             "anEdgesPartingMostMmAsLaidAndNow": {k_: v_["anEdgesPartingMostMmBeforeAndAfter"] for k_, v_ in l3["shapes"].items()},
+                             "teethThroughAtTheLastTuck": t3.get("pointsThroughOver0.2MmAndDeepestMmAfter") if t3 else None}
+        if fold:                                                       # and the upper lip's fold read once more, after the tucks that followed the lower's
+            f4 = lip_fold(pos, tris, st[src_of], part[src_of], tg2, nms, dict(K["lipFold"], rounds=0), laid_); f4.pop("_laid")
+            lfold["theUpperFoldReadAfterIt"] = {"pointsUnderTheEdge": f4["pointsUnderTheEdge"], "deepestUnderTheEdgeMm": f4["deepestUnderTheEdgeMm"], "pointsLeftOver0.5MmUnder": f4["atTheMix"]["pointsLeftOver0.5MmUnder"]}
+        lap(f"{name} the lower lip's fold read last: " + json.dumps(lfold["readLast"]))
     col = Hd["col"][src_of].copy()
     full = np.iinfo(col.dtype).max if col.dtype.kind == "u" else 1.0
     col[np.isin(part[src_of], (0, 6))] = full
@@ -2152,11 +2191,13 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     lap(f"{name} unwrapped and drawn: " + json.dumps(rec))
     if fold:
         rec["lipFold"] = fold
+    if lfold:
+        rec["lowerLipFold"] = lfold
     if teeth:
         rec["teethTuck"] = teeth
     if lower_row:
         rec["lowerRowLevel"] = lower_row
-    return {"pos": pos, "nrm": NRM, "tan": TAN, "uv": UV, "tris": tris, "part": partn, "col": col, "tg": tg2, "colour": cb.getvalue(), "normal": nb_.getvalue(), "roughness": rb_.getvalue(), "skinRoughness": skin_rough, "skinMetal": skin_metal, "src_of": src_of}, rec
+    return {"behind": np.where((part[src_of] == 0) & (st[src_of] == 2))[0], "pos": pos, "nrm": NRM, "tan": TAN, "uv": UV, "tris": tris, "part": partn, "col": col, "tg": tg2, "colour": cb.getvalue(), "normal": nb_.getvalue(), "roughness": rb_.getvalue(), "skinRoughness": skin_rough, "skinMetal": skin_metal, "src_of": src_of}, rec
 
 
 # ------------------------------------------------------------------ writing
@@ -2264,6 +2305,10 @@ def write(Hd, G, name, toothpick_t, ride):
     # head's export wrote -1 and -1 where it found no weight, which the faces' reader takes as 1 and 1; this build makes
     # the blink meet at 1 (the blink stage above), so the file says so.
     hn["extras"] = dict(hn["extras"]); hn["extras"]["blinkShutAt"] = {"left": 1.0, "right": 1.0}
+    # Which of the skin's points stand behind the lips at rest (this build's own standing 2: the folds of the two lips), by their
+    # number in the head's draw. The file names them so that a reader of the file alone (tests/faces.head.vince.test.ts, the
+    # mouth's builder) can tell the lip's rim from the fold behind it; nothing draws from it.
+    hn["extras"]["skinBehindTheLips"] = [int(i) for i in G["behind"]]
     nodes.append(hn)
     root = dict(Hd["node"]["vince_head"]); root["children"] = [3]
     nodes.append(root)
