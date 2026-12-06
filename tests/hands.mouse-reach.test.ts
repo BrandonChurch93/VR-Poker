@@ -981,9 +981,10 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
   // one tick, 58.6 to 129.6 mm. Now a thing taller than a glass is gone round, and the hand rises where it is.
   // THE BARS, on each of his six things carried to the far place by the mouse on each hand, held there 2 s, let go,
   // and 200 ticks more: no wrist steps farther in one tick than the reach's own largest (2.2 m/s: 36.67 mm), and an
-  // empty hand's wrist stands no higher than 0.90 m. A ROW THAT NEEDS MORE, with the bound's flag on: a stack and
-  // the keys leave by the last stroke (B1319, 2 c and d), whose speed is what carries the thing to a place 0.6 m
-  // past the bound; there the step is the stroke's (MEASURED 75.0 mm and 51.4 mm) and only the height is held.
+  // empty hand's wrist stands no higher than 0.90 m. With the bound's flag on a stack and the keys leave by the
+  // last stroke (B1319, 2 c and d): MEASURED before the lead's B1401 (3) its five steps were 75.0 mm (a stack) and
+  // 53.5 mm (the keys), four of them with the thing in the hand; the stroke's most is now the reach's own speed
+  // (src/hands/sources/mouse.ts, STROKE) and those rows are held to the same bar.
   const REACH_STEP_MM = (2.2 / hz) * 1000;
   const EMPTY_TOP_M = 0.9;
   // Each case walks three nights to the first ante (a row is a night of its own), so that a slow machine keeps it
@@ -1015,17 +1016,15 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
               b.step(2 * hz);
               b.mouse.push(b.world.tick, { type: "up" });
               b.step(200);
-              const stroke = on && (id.startsWith("stack.") || id === "keys");
               const big = b.bigStep();
               if (process.env.REACH_ROWS)
                 console.log(
                   `${say}: largest step ${big.mm.toFixed(2)} mm (${big.side}, holds ${big.holds}, tick ${big.tick}), an empty wrist's highest ${b.emptyTop().toFixed(4)} m, the bottle moved ${(dist(tablePort.shape(b.world, "whiskey_bottle")!.p, bottle) * 1000).toFixed(2)} mm, his glass pushed ${b.glassPushedMm().toFixed(2)} mm`,
                 );
-              if (!stroke)
-                expect(
-                  big.mm,
-                  `${say}: the largest step of a wrist in one tick, mm (the ${big.side} wrist, holding ${big.holds})`,
-                ).toBeLessThanOrEqual(REACH_STEP_MM + 0.01);
+              expect(
+                big.mm,
+                `${say}: the largest step of a wrist in one tick, mm (the ${big.side} wrist, holding ${big.holds})`,
+              ).toBeLessThanOrEqual(REACH_STEP_MM + 0.01);
               expect(
                 b.emptyTop(),
                 `${say}: the highest an empty hand's wrist stood, metres`,

@@ -186,7 +186,14 @@ export const hasWay = (shape: ThingShape, tookAt: Vec3 | null): boolean =>
  */
 /** How far inside the bound the hand waits for a thing that comes back by the stroke in reverse, metres. */
 const BACK_INSIDE_M = 0.002;
-export const STROKE = { ticks: 4, mostSpeed: 4.5, nearM: 0.03, speeds: [0, 0.25, 0.5, 0.75, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5] };
+// NO STROKE IS FASTER THAN THE REACH (the lead's B1401, 3; B1382, 7: no wrist step over 36.67 mm). MEASURED before
+// this, the stroke's most being 4.5 m/s, flag on, a place 0.6 m past the bound: five equal wrist steps, four with
+// the thing in the hand and the fifth on the tick it is let go, of 75.0 mm for a stack and 53.5 mm for the keys.
+// The most is now the reach's own 2.2 m/s (36.67 mm a tick, the rise of a stroke that rides over a low thing
+// counted in it). WHAT IT COSTS, MEASURED on this tree's table by TablePort.restOf, let go 12 mm over the felt:
+// a stack goes on 262 mm at 2.2 m/s (438 mm at 3 m/s; the rail stops it at 373 to 557 mm), the keys 378 to 404 mm
+// (the rail at 391 to 572 mm). A place farther than that is fallen short of.
+export const STROKE = { ticks: 4, mostSpeed: 2.2, nearM: 0.03, speeds: [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.2] };
 export const goesByStroke = (shape: ThingShape): boolean => shape.kind === "stack" || shape.kind === "card" || shape.kind === "keys";
 // THE BOUND'S FLAG is BOUND.on (../reach.ts), OFF unless asked: `?handsBound=1`, VRPOKER_HANDS_BOUND=1, or set by a
 // test. Off, the things the game means for the player reach and are carried as they were (below), and only the
@@ -647,7 +654,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   /** The stroke's speed for a place `D` metres along `u`: by the table's own way, halved 16 times (to 0.07 mm/s). */
   const strokeSpeed = (world: Readonly<World>, id: string, at: Vec3, u: Vec3, D: number, rise = 0): number => {
     let lo = 0;
-    let hi = STROKE.mostSpeed;
+    // (the stroke's whole step, its rise in it, is no longer than the most allows)
+    let hi = Math.sqrt(Math.max(0, STROKE.mostSpeed ** 2 - ((rise * hz) / STROKE.ticks) ** 2));
     if (restBy(world, id, at, u, hi, STROKE.ticks, rise) <= D) return hi;
     for (let i = 0; i < 16; i++) {
       const mid = (lo + hi) / 2;
