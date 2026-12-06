@@ -1,9 +1,11 @@
 // One shape in the frame for the bought things that rest and are plain (the lead's B394, point 4, and B930, point 7;
 // src/shop/roughthing.ts). The setting is "own": the joined shape of a resting bought thing with no label is not drawn
 // by itself, and one shape with one material holds its corners where the thing stands. A thing that is held or moves
-// is drawn by itself; so is a thing with a label, the see-through wall of the glass, and a thing whose solid parts
-// were one shape already. Asked "off" (here by the scene's option, on the page by `?shopOneStill=`), nothing of it is
-// built and every bought thing is drawn by its own shapes.
+// is drawn by itself; so is the see-through wall of the glass. Where there is a page with canvases the one shape's
+// material reads the shop's own copies of the pictures (STILL_SHEET; B930 (7) step B): the four labels, a layer a
+// label, and the die's faces; and the things with a label and the dice stand in the one shape too. Asked "off" (here by the
+// scene's option, on the page by `?shopOneStill=`), nothing of it is built and every bought thing is drawn by its
+// own shapes.
 import * as THREE from "three";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -13,7 +15,7 @@ import { emptyWorld, type Ctx, type FrameInfo, type Stage, type Thing, type Worl
 import { SHOP_ITEMS } from "../src/shop/catalog";
 import { buildShopScene, type ShopSceneDrawer } from "../src/shop/draw3d";
 import type { HouseCardState } from "../src/shop/menu";
-import { makeRoughTable, makeStillShape, oneStillShapeAsked, ROUGH_THINGS_CAST_SHADOW, ROUGH_THINGS_ONE_STILL_SHAPE, SHADOW_SHAPE_NAME, STILL_MATRIX_TEXELS, STILL_SHAPE_ATTRIBUTES, STILL_SHAPE_NAME, stillPartOf, type OneShadowShape, type OneStillShape } from "../src/shop/roughthing";
+import { makeRoughTable, makeStillShape, makeStillSheet, oneStillShapeAsked, STILL_NO_PICTURE, ROUGH_THINGS_CAST_SHADOW, ROUGH_THINGS_ONE_STILL_SHAPE, SHADOW_SHAPE_NAME, STILL_MATRIX_TEXELS, STILL_SHAPE_ATTRIBUTES, STILL_SHAPE_NAME, STILL_SHEET, stillPartOf, type OneShadowShape, type OneStillShape, type StillSheet } from "../src/shop/roughthing";
 import { tableStandIn } from "./shop.things-helper";
 
 const makeStage = (tier: "rough" | "film" = "rough"): Stage => {
@@ -65,6 +67,9 @@ const plain = (m: THREE.Mesh): boolean => (m.material as THREE.MeshStandardMater
  * to read for the thing's other parts, `flatTexelOf`): so, as on the page, a thing with a label is ONE joined shape
  * that carries its picture.
  */
+/** The one shape's corners and triangles with all 21 things in it (the sheet there). */
+const CORNERS_WITH_SHEET = 8513;
+const TRIANGLES_WITH_SHEET = 7254;
 const withPaintedLabels = <T,>(run: () => T): T => {
   const before = Object.getOwnPropertyDescriptor(globalThis, "document");
   const pen = new Proxy({} as Record<string, unknown>, {
@@ -287,53 +292,250 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
     without.drawer.dispose();
   });
 
-  it("with the labels' pictures there, as on the page: a thing with a label is one joined shape with its picture, drawn by itself with the one shape as without; the 15 plain joined shapes are the one shape; 22 shapes to 8, by name", () => {
+  it("with the labels' pictures there, as on the page: the four things with a label and the two dice are joined shapes with their pictures, and with the one shape all 21 joined shapes are the one shape, each corner saying which of the shop's pictures its thing reads; 22 shapes to 2, by name", () => {
     withPaintedLabels(() => {
       const off = built("off");
       const on = built("own");
       const shape = shapeOf(on.stage) as THREE.Mesh;
       const pictured = (m: THREE.Mesh): boolean => (m.material as THREE.MeshStandardMaterial).map !== null;
+      const joined = (m: THREE.Mesh): boolean => (m.material as THREE.MeshStandardMaterial).name === "shop.thing.rough";
       const nameOf = (m: THREE.Mesh): string => `${m.parent?.name ?? ""}/${m.name}`;
+      // without the shape: the four labels and the two dice are joined shapes with their pictures (with none this test would say nothing)
       const picturesOff = drawnIn(off.drawer).filter(pictured);
-      const picturesOn = drawnIn(on.drawer).filter(pictured);
-      // the four labels are joined shapes with their pictures (with none this test would say nothing), and the two dice have theirs
-      const labelled = picturesOff.filter((m) => (m.material as THREE.MeshStandardMaterial).name === "shop.thing.rough").map(nameOf).sort();
-      expect(labelled).toEqual(["shop.prop.beer/shop.prop.beer.rough", "shop.prop.extinguisher/shop.prop.extinguisher.rough", "shop.prop.tonic/shop.prop.tonic.rough", "shop.prop.whiskey_bottle/shop.prop.whiskey_bottle.rough"]);
-      expect(picturesOn.map(nameOf).sort()).toEqual(picturesOff.map(nameOf).sort());
-      // no shape with a picture is the one shape's, and the one shape has none
-      for (const x of picturesOn) expect(stillPartOf(x, makeRoughTable()), nameOf(x)).toBe(null);
-      expect((shape.material as THREE.MeshStandardMaterial).map).toBe(null);
+      expect(picturesOff.every(joined)).toBe(true);
+      expect(picturesOff.map(nameOf).sort()).toEqual(
+        ["shop.prop.beer/shop.prop.beer.rough", "shop.prop.extinguisher/shop.prop.extinguisher.rough", "shop.prop.tonic/shop.prop.tonic.rough", "shop.prop.whiskey_bottle/shop.prop.whiskey_bottle.rough", "shop.thing.die/shop.thing.die.rough", "shop.thing.die/shop.thing.die.rough"].sort(),
+      );
+      // with it: no shape with a picture is drawn by itself; the one shape's picture is the shop's copy of the
+      // die's faces, and its material reads the labels beside it
+      expect(drawnIn(on.drawer).filter(pictured)).toHaveLength(0);
+      const sheet = shape.userData.sheet as StillSheet;
+      const mat = shape.material as THREE.MeshStandardMaterial;
+      expect(mat.map).toBe(sheet.faces);
+      expect([sheet.faces.image.width, sheet.faces.image.height]).toEqual([STILL_SHEET.faces.width, STILL_SHEET.faces.height]);
+      expect([sheet.labels.image.width, sheet.labels.image.height, sheet.labels.image.depth]).toEqual([STILL_SHEET.labels.width, STILL_SHEET.labels.height, STILL_SHEET.labels.count]);
+      // five pictures in: four labels and the die's faces, once for both dice
+      expect(sheet.used()).toBe(5);
       const drawsOff = drawnIn(off.drawer).length;
       const drawsOn = drawnIn(on.drawer).length + (shape.visible ? 1 : 0);
-      const plainOff = drawnIn(off.drawer).filter(plain);
+      const joinedOff = drawnIn(off.drawer).filter(joined);
       const inIt = on.drawer.activePropsGroup.children.filter((m) => m.userData.inStillShape === true).map((m) => m.name);
       const notIn = on.drawer.activePropsGroup.children.filter((m) => m.userData.inStillShape !== true).map((m) => m.name);
-      expect(inIt).toHaveLength(plainOff.length);
-      expect(shape.userData.things).toBe(plainOff.length);
-      expect(drawsOn).toBe(drawsOff - plainOff.length + 1);
-      // 22 shapes of bought things without it, 8 with it; 15 things, 6,423 corners and 5,652 triangles in the
-      // one shape. The rubber ball is one of the 15 since it is a joined shape of its own one part (the lead's
-      // B1262, 2): before that the page's own numbers (pipeline/look/bench/shop_tools/manybought.mjs
-      // --one-of-each on d0af8b5e) were 22 and 9, 14 things, 5,998 corners and 4,932 triangles; the ball's own
-      // shape is the other 425 corners and 720 triangles.
+      expect(inIt).toHaveLength(joinedOff.length);
+      expect(shape.userData.things).toBe(joinedOff.length);
+      expect(drawsOn).toBe(drawsOff - joinedOff.length + 1);
+      // 22 shapes of bought things without it, 2 with it: the one shape and the see-through wall of the glass.
+      // Before the sheet (B930 (7) step B) the four labelled things and the two dice were drawn by themselves:
+      // 22 and 8, 15 things, 6,423 corners and 5,652 triangles in the one shape.
       expect(drawsOff).toBe(22);
-      expect(drawsOn).toBe(8);
+      expect(drawsOn).toBe(2);
+      expect(notIn).toEqual([]);
       expect(inIt.slice().sort()).toEqual(
-        ["shop.prop.lighter", "shop.prop.glass", "shop.prop.peanuts", "shop.thing.dart", "shop.thing.dart", "shop.thing.dart", "shop.prop.quarters", "shop.prop.camera", "shop.prop.boombox", "shop.prop.hairspray", "shop.prop.flare", "shop.prop.firecrackers", "shop.prop.bottle_rocket", "shop.prop.clippers", "shop.prop.ball"].sort(),
+        [
+          "shop.prop.lighter", "shop.prop.whiskey_bottle", "shop.prop.glass", "shop.prop.beer", "shop.thing.die", "shop.thing.die", "shop.prop.peanuts", "shop.thing.dart", "shop.thing.dart", "shop.thing.dart", "shop.prop.ball",
+          "shop.prop.quarters", "shop.prop.camera", "shop.prop.boombox", "shop.prop.hairspray", "shop.prop.flare", "shop.prop.firecrackers", "shop.prop.bottle_rocket", "shop.prop.extinguisher", "shop.prop.clippers", "shop.prop.tonic",
+        ].sort(),
       );
-      expect(shape.geometry.attributes.position.count).toBe(6423);
-      expect(shape.userData.triangles).toBe(5652);
-      const left = drawnIn(on.drawer).map(nameOf);
-      expect(left.slice().sort()).toEqual(
-        ["shop.prop.whiskey_bottle/shop.prop.whiskey_bottle.rough", "shop.prop.beer/shop.prop.beer.rough", "shop.prop.tonic/shop.prop.tonic.rough", "shop.prop.extinguisher/shop.prop.extinguisher.rough", "shop.prop.glass/", "shop.thing.die/", "shop.thing.die/"].sort(),
-      );
+      expect(drawnIn(on.drawer).map(nameOf)).toEqual(["shop.prop.glass/"]);
+      // corner for corner, in the order the shape holds them: colour and both uv as the thing's own, to the bit;
+      // and each corner says which picture its thing reads: a label its layer, a die the faces, the others none
+      const at = shape.geometry.attributes;
+      let k = 0;
+      let triangles = 0;
+      let worstOther = 0;
+      let cornersWithPicture = 0;
+      const said: Record<string, number[]> = {};
+      for (const x of joinedOff) {
+        triangles += trianglesOf(x);
+        const g = x.geometry.attributes;
+        // the same picture by what it is made of: the drawer with the shape has its own textures, so ask by this one's
+        const own = (x.material as THREE.MeshStandardMaterial).map;
+        const place = own ? sheet.placeOf(own) : STILL_NO_PICTURE;
+        expect(place, nameOf(x)).not.toBe(null);
+        if (own) cornersWithPicture += g.position.count;
+        const name = x.parent?.name ?? "";
+        const seen = new Set<number>();
+        for (let i = 0; i < g.position.count; i++, k++) {
+          seen.add(at.pictureAt.getX(k));
+          for (const [attribute, size] of [["color", 3], ["uv", 2], ["uv1", 2]] as const) {
+            for (let c = 0; c < size; c++) worstOther = Math.max(worstOther, Math.abs(g[attribute].getComponent(i, c) - at[attribute].getComponent(k, c)));
+          }
+        }
+        expect([...seen], name).toEqual([place]);
+        said[name] = [...new Set([...(said[name] ?? []), place as number])];
+      }
+      expect(k).toBe(at.position.count);
+      expect(worstOther).toBe(0);
+      expect(sheet.used()).toBe(5);
+      // the labels' layers in the order the things were bought; both dice the faces; every other thing none
+      const withPicture = Object.fromEntries(Object.entries(said).filter(([, v]) => v[0] !== STILL_NO_PICTURE));
+      expect(withPicture).toEqual({ "shop.prop.whiskey_bottle": [0], "shop.prop.beer": [1], "shop.thing.die": [4], "shop.prop.extinguisher": [2], "shop.prop.tonic": [3] });
+      expect(Object.values(said).every((v) => v.length === 1)).toBe(true);
+      expect(shape.userData.triangles).toBe(triangles);
+      expect(at.position.count).toBe(CORNERS_WITH_SHEET);
+      expect(triangles).toBe(TRIANGLES_WITH_SHEET);
       console.log(
-        `MEASURED one still shape, labels' pictures there, 21 resting things: shapes drawn in the frame for the bought things ${drawsOff} without it, ${drawsOn} with it (${plainOff.length} joined shapes as 1; ${shape.geometry.attributes.position.count} corners, ${shape.userData.triangles} triangles); ` +
-          `still drawn by themselves: ${left.join(", ")}; things not in it: ${notIn.join(", ")}`,
+        `MEASURED one still shape, labels' pictures there, 21 resting things: shapes drawn in the frame for the bought things ${drawsOff} without it, ${drawsOn} with it (${joinedOff.length} joined shapes as 1; ${at.position.count} corners, ${triangles} triangles, ` +
+          `${cornersWithPicture} corners of 6 things read one of the shop's pictures); still drawn by themselves: ${drawnIn(on.drawer).map(nameOf).join(", ")}; pictures in ${sheet.used()} of ${STILL_SHEET.labels.count + 1}`,
       );
       off.drawer.dispose();
       on.drawer.dispose();
     });
+  });
+
+  it("the shop's pictures for the one shape: four layers of 256 x 160 for the labels and one picture of 384 x 256 for the die's faces, each read as a picture alone is; a picture is copied in once, texel for texel, its top row the card's last; the same words share a layer; a fifth label, another size, a see-through texel or another way of reading has no place", () => {
+    const { labels: L, faces: F } = STILL_SHEET;
+    // no page: none
+    expect(makeStillSheet()).toBe(null);
+    withPaintedLabels(() => {
+      const sheet = makeStillSheet() as StillSheet;
+      expect(sheet).not.toBe(null);
+      for (const tex of [sheet.labels, sheet.faces]) {
+        expect(tex.colorSpace).toBe(THREE.SRGBColorSpace);
+        expect(tex.anisotropy).toBe(STILL_SHEET.anisotropy);
+        expect([tex.wrapS, tex.wrapT]).toEqual([THREE.ClampToEdgeWrapping, THREE.ClampToEdgeWrapping]);
+        expect([tex.magFilter, tex.minFilter, tex.generateMipmaps]).toEqual([THREE.LinearFilter, THREE.LinearMipmapLinearFilter, true]);
+        expect([tex.format, tex.type, tex.flipY, tex.premultiplyAlpha]).toEqual([THREE.RGBAFormat, THREE.UnsignedByteType, false, false]);
+      }
+      expect([sheet.labels.image.width, sheet.labels.image.height, sheet.labels.image.depth]).toEqual([L.width, L.height, L.count]);
+      expect([sheet.faces.image.width, sheet.faces.image.height]).toEqual([F.width, F.height]);
+      expect((sheet.labels.image.data as Uint8Array).length).toBe(L.width * L.height * 4 * L.count);
+      // a picture whose every texel says where it is: red its column, green its row, blue the picture's own number
+      const picture = (w: number, h: number, words: string | null, n: number, wide = 1): THREE.DataTexture => {
+        const data = new Uint8Array(w * h * 4);
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) data.set([x % 256, y % 256, n, 255], (y * w + x) * 4);
+        const tex = new THREE.DataTexture(data, w, h, THREE.RGBAFormat, THREE.UnsignedByteType);
+        // as a canvas's picture is read
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = 4;
+        tex.magFilter = THREE.LinearFilter;
+        tex.minFilter = THREE.LinearMipmapLinearFilter;
+        tex.generateMipmaps = true;
+        tex.flipY = true;
+        if (words !== null) {
+          tex.userData.shopLabel = { bg: "#fff", border: "#000", lines: [words] };
+          tex.userData.lettersWide = wide;
+        }
+        return tex;
+      };
+      const layer = (n: number): Uint8Array => (sheet.labels.image.data as Uint8Array).subarray(n * L.width * L.height * 4, (n + 1) * L.width * L.height * 4);
+      /** Texel for texel: row y of the copy is row (h - 1 - y) of a picture read upside down, row y of one read as it lies. */
+      const sameTexels = (copy: Uint8Array, tex: THREE.DataTexture): boolean => {
+        const { width: w, height: h, data } = tex.image as { width: number; height: number; data: Uint8Array };
+        for (let y = 0; y < h; y++) {
+          const from = tex.flipY ? h - 1 - y : y;
+          for (let i = 0; i < w * 4; i++) if (copy[y * w * 4 + i] !== data[from * w * 4 + i]) return false;
+        }
+        return true;
+      };
+      const first = picture(L.width, L.height, "ONE", 1);
+      const version = sheet.labels.version;
+      expect(sheet.placeOf(first)).toBe(0);
+      expect(sheet.labels.version).toBe(version + 1);
+      expect(sameTexels(layer(0), first)).toBe(true);
+      // its top row (row 0, read upside down) is the copy's last
+      expect(Array.from(layer(0).subarray((L.height - 1) * L.width * 4, (L.height - 1) * L.width * 4 + 8))).toEqual([0, 0, 1, 255, 1, 0, 1, 255]);
+      expect(layer(1).every((b) => b === 255)).toBe(true);
+      // asked again, and another picture of the same words: the same layer, nothing copied
+      expect(sheet.placeOf(first)).toBe(0);
+      expect(sheet.placeOf(picture(L.width, L.height, "ONE", 9))).toBe(0);
+      expect(sheet.labels.version).toBe(version + 1);
+      expect(sameTexels(layer(0), first)).toBe(true);
+      expect(sheet.used()).toBe(1);
+      // the same words drawn wider are another picture; a picture read as it lies is copied as it lies
+      const wider = picture(L.width, L.height, "ONE", 2, 1.25);
+      wider.flipY = false;
+      expect(sheet.placeOf(wider)).toBe(1);
+      expect(sameTexels(layer(1), wider)).toBe(true);
+      expect(Array.from(layer(1).subarray(0, 8))).toEqual([0, 0, 2, 255, 1, 0, 2, 255]);
+      expect(sheet.placeOf(picture(L.width, L.height, "TWO", 3))).toBe(2);
+      expect(sheet.placeOf(picture(L.width, L.height, "THREE", 4))).toBe(3);
+      expect(sameTexels(layer(0), first)).toBe(true);
+      // a fifth label has no place; neither has a picture of another size, nor one with a see-through texel
+      const before = sheet.labels.version;
+      expect(sheet.placeOf(picture(L.width, L.height, "FOUR", 5))).toBe(null);
+      expect(sheet.placeOf(picture(128, 128, "SMALL", 6))).toBe(null);
+      expect(sheet.labels.version).toBe(before);
+      // the die's faces: the one picture beside the layers, once for every die
+      const die = picture(F.width, F.height, null, 7);
+      die.userData.shopDie = true;
+      const facesVersion = sheet.faces.version;
+      expect(sheet.placeOf(die)).toBe(L.count);
+      expect(sheet.faces.version).toBe(facesVersion + 1);
+      expect(sameTexels(sheet.faces.image.data as Uint8Array, die)).toBe(true);
+      const otherDie = picture(F.width, F.height, null, 8);
+      otherDie.userData.shopDie = true;
+      expect(sheet.placeOf(otherDie)).toBe(L.count);
+      expect(sheet.faces.version).toBe(facesVersion + 1);
+      expect(sheet.used()).toBe(5);
+      // another picture of the faces' size that is not the die's has no place once the faces are in
+      expect(sheet.placeOf(picture(F.width, F.height, null, 10))).toBe(null);
+      sheet.dispose();
+      // a picture not read as the shop's copies are read has no place
+      const wrong: [string, (t: THREE.DataTexture) => void][] = [
+        ["moved", (t) => t.offset.set(0.1, 0)],
+        ["repeated", (t) => t.repeat.set(2, 1)],
+        ["turned", (t) => { t.rotation = 0.1; }],
+        ["no colour space", (t) => { t.colorSpace = THREE.NoColorSpace; }],
+        ["anisotropy", (t) => { t.anisotropy = 1; }],
+        ["wraps", (t) => { t.wrapS = THREE.RepeatWrapping; }],
+        ["second uv", (t) => { t.channel = 1; }],
+        ["no smaller copies", (t) => { t.generateMipmaps = false; }],
+        ["nearest", (t) => { t.magFilter = THREE.NearestFilter; }],
+        ["no blend between copies", (t) => { t.minFilter = THREE.LinearMipmapNearestFilter; }],
+        ["alpha times colour", (t) => { t.premultiplyAlpha = true; }],
+        ["a see-through texel", (t) => { (t.image.data as Uint8Array)[3] = 254; }],
+        ["not read here", (t) => { t.image = { width: L.width, height: L.height } as unknown as typeof t.image; }],
+      ];
+      for (const [name, change] of wrong) {
+        const fresh = makeStillSheet() as StillSheet;
+        const tex = picture(L.width, L.height, name, 11);
+        change(tex);
+        expect(fresh.placeOf(tex), name).toBe(null);
+        expect(fresh.used(), name).toBe(0);
+        expect((fresh.labels.image.data as Uint8Array).every((b) => b === 255), name).toBe(true);
+        fresh.dispose();
+      }
+    });
+  });
+
+  it("the one shape's material with the shop's pictures, as it is compiled: both pictures read at every pixel with the thing's own uv, and the one the corner names taken; without the pictures nothing of it is in the shader", () => {
+    const table = makeRoughTable();
+    const compiled = (shape: { mesh: THREE.Mesh }): { vertexShader: string; fragmentShader: string; uniforms: Record<string, { value: unknown }> } => {
+      const lib = THREE.ShaderLib.standard;
+      const shader = { vertexShader: lib.vertexShader, fragmentShader: lib.fragmentShader, uniforms: {} as Record<string, { value: unknown }> };
+      const material = shape.mesh.material as THREE.MeshStandardMaterial;
+      (material.onBeforeCompile as unknown as (s: typeof shader, r: unknown) => void)(shader, null);
+      return shader;
+    };
+    const plainShape = makeStillShape(table, false);
+    const plainShader = compiled(plainShape);
+    expect(plainShader.fragmentShader).toBe(THREE.ShaderLib.standard.fragmentShader);
+    expect(plainShader.vertexShader).not.toMatch(/pictureAt/);
+    expect(plainShader.uniforms.stillLabels).toBeUndefined();
+    withPaintedLabels(() => {
+      const sheet = makeStillSheet() as StillSheet;
+      const shape = makeStillShape(table, false, sheet);
+      const material = shape.mesh.material as THREE.MeshStandardMaterial;
+      expect(material.map).toBe(sheet.faces);
+      expect(material.customProgramCacheKey()).not.toBe((plainShape.mesh.material as THREE.MeshStandardMaterial).customProgramCacheKey());
+      const shader = compiled(shape);
+      expect(shader.uniforms.stillLabels.value).toBe(sheet.labels);
+      expect(shader.vertexShader).toMatch(/attribute float pictureAt;\nflat varying float vPictureAt;\nvoid main\(\) \{\n\tvPictureAt = pictureAt;/);
+      expect(shader.fragmentShader).toMatch(/uniform highp sampler2DArray stillLabels;\nflat varying float vPictureAt;\nvoid main\(\) \{/);
+      expect(shader.fragmentShader).not.toMatch(/#include <map_fragment>/);
+      expect(shader.fragmentShader).toContain("vec4 stillFaces = texture2D( map, vMapUv );");
+      expect(shader.fragmentShader).toContain("vec4 stillLabel = texture( stillLabels, vec3( vMapUv, max( vPictureAt, 0.0 ) ) );");
+      expect(shader.fragmentShader).toContain("diffuseColor *= vPictureAt < -0.5 ? vec4( 1.0 ) : vPictureAt > 3.5 ? stillFaces : stillLabel;");
+      // every other line of the fragment shader is three.js's own
+      const [head, tail] = THREE.ShaderLib.standard.fragmentShader.split("#include <map_fragment>");
+      expect(shader.fragmentShader.endsWith(tail)).toBe(true);
+      expect(shader.fragmentShader.startsWith(head.split("void main() {")[0])).toBe(true);
+      shape.dispose();
+      sheet.dispose();
+    });
+    plainShape.dispose();
+    table.dispose();
   });
 
   it("is made once for things that stay: ten more draws of the same room make it no more", () => {
@@ -550,7 +752,7 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
     drawer.dispose();
   });
 
-  it("a shape is held only if it is the plain joined one: a label's picture, a see-through or two-sided material, another table's pictures, a missing set of corners' numbers or a shape that takes no shadow keeps a thing out", () => {
+  it("a shape is held only if it is the joined one, plain or with a picture that has a place among the shop's pictures: a picture without them or with no place, a see-through or two-sided material, another table's pictures, a missing set of corners' numbers or a shape that takes no shadow keeps a thing out", () => {
     const { drawer } = built("own");
     const table = makeRoughTable();
     const other = makeRoughTable();
@@ -573,17 +775,40 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
     };
     expect(tryWith(() => {})).not.toBe(null);
     expect(tryWith((m) => { m.map = new THREE.Texture(); })).toBe(null);
+    // with the shop's pictures: a picture that has a place among them is held, one that has none is not, and without them neither is
+    withPaintedLabels(() => {
+      const sheet = makeStillSheet() as StillSheet;
+      const { width: w, height: h } = STILL_SHEET.labels;
+      const label = new THREE.DataTexture(new Uint8Array(w * h * 4).fill(255), w, h, THREE.RGBAFormat, THREE.UnsignedByteType);
+      label.colorSpace = THREE.SRGBColorSpace;
+      label.anisotropy = 4;
+      label.magFilter = THREE.LinearFilter;
+      label.minFilter = THREE.LinearMipmapLinearFilter;
+      label.generateMipmaps = true;
+      const mesh = new THREE.Mesh(part.geometry.clone(), (part.material as THREE.MeshStandardMaterial).clone());
+      mesh.receiveShadow = true;
+      (mesh.material as THREE.MeshStandardMaterial).name = "shop.thing.rough";
+      expect(stillPartOf(mesh, ownTable, sheet)).toBe(mesh);
+      (mesh.material as THREE.MeshStandardMaterial).map = label;
+      expect(stillPartOf(mesh, ownTable)).toBe(null);
+      expect(stillPartOf(mesh, ownTable, sheet)).toBe(mesh);
+      (mesh.material as THREE.MeshStandardMaterial).map = new THREE.Texture();
+      expect(stillPartOf(mesh, ownTable, sheet)).toBe(null);
+      mesh.geometry.dispose();
+      (mesh.material as THREE.Material).dispose();
+      sheet.dispose();
+    });
     expect(tryWith((m) => { m.transparent = true; })).toBe(null);
     expect(tryWith((m) => { m.opacity = 0.5; })).toBe(null);
     expect(tryWith((m) => { m.side = THREE.DoubleSide; })).toBe(null);
     expect(tryWith((m) => { m.name = "something else"; })).toBe(null);
     expect(tryWith((_, mesh) => { mesh.geometry.deleteAttribute("uv1"); })).toBe(null);
     expect(tryWith((_, mesh) => { mesh.receiveShadow = false; })).toBe(null);
-    // and in the room: no thing with a label or a see-through part's wall is hidden
+    // and in the room: no see-through part's wall is hidden
     for (const m of drawer.activePropsGroup.children) {
       for (const x of meshesOf(m)) {
         const mat = x.material as THREE.MeshStandardMaterial;
-        if (mat.map !== null || mat.transparent) expect(x.visible, `${m.name} ${x.name}`).toBe(true);
+        if (mat.transparent) expect(x.visible, `${m.name} ${x.name}`).toBe(true);
       }
     }
     table.dispose();
