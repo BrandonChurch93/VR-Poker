@@ -5,6 +5,7 @@ import { resolve } from "node:path";
 const FILM_PATH = resolve(process.cwd(), "public/assets/men/sal-body.film.glb");
 const ROUGH_PATH = resolve(process.cwd(), "public/assets/men/sal-body.rough.glb");
 const MAX_WING_INNER_GAP_M = 0.010; // 10 mm bar (B1626 (3))
+const MAX_WING_POINT_Y_M = 0.9407; // wing points at y <= 0.9407 (B1656 (3))
 
 interface GlbData {
   gltf: {
@@ -65,23 +66,33 @@ function measureCollarWingInnerGap(
   pos: Float32Array,
   idx: Uint16Array | Uint32Array,
   col?: Float32Array,
-): { gapM: number; leftInnerX: number; rightInnerX: number; coveredCenterTris: number } {
+): { gapM: number; leftInnerX: number; rightInnerX: number; coveredCenterTris: number; minLeftPointY: number; minRightPointY: number } {
   let leftInnerX = -Infinity; // max negative x (closest to 0 from left)
   let rightInnerX = Infinity; // min positive x (closest to 0 from right)
   let coveredCenterTris = 0;
+  let minLeftPointY = Infinity;
+  let minRightPointY = Infinity;
   for (let t = 0; t < idx.length; t += 3) {
     const a = idx[t], b = idx[t + 1], c = idx[t + 2];
     const mx = (pos[a * 3] + pos[b * 3] + pos[c * 3]) / 3;
     const my = (pos[a * 3 + 1] + pos[b * 3 + 1] + pos[c * 3 + 1]) / 3;
     const mz = (pos[a * 3 + 2] + pos[b * 3 + 2] + pos[c * 3 + 2]) / 3;
-    // Collar wing band at/above knot top
-    if (my < 1.005 || my > 1.050 || mz < 0.205) continue;
     if (col) {
       // On rough sal_body, select shirt-cream collar triangles only (exclude magenta tie)
       const r = (col[a * 3] + col[b * 3] + col[c * 3]) / 3;
       const g = (col[a * 3 + 1] + col[b * 3 + 1] + col[c * 3 + 1]) / 3;
       if (r < 0.30 || g < 0.22) continue;
     }
+    // Track elongated collar-wing points standing forward of the shirt front (z >= 0.228) beside the tie knot
+    for (const v of [a, b, c]) {
+      const vx = pos[v * 3], vy = pos[v * 3 + 1], vz = pos[v * 3 + 2];
+      if (vy >= 0.920 && vy <= 1.020 && vz >= 0.228 && Math.abs(vx) >= 0.045 && Math.abs(vx) <= 0.105) {
+        if (vx < 0 && vy < minLeftPointY) minLeftPointY = vy;
+        if (vx > 0 && vy < minRightPointY) minRightPointY = vy;
+      }
+    }
+    // Collar wing band at/above knot top
+    if (my < 1.005 || my > 1.050 || mz < 0.205) continue;
     if (Math.abs(mx) <= 0.045) coveredCenterTris++;
     for (const v of [a, b, c]) {
       const vx = pos[v * 3], vy = pos[v * 3 + 1], vz = pos[v * 3 + 2];
@@ -91,16 +102,16 @@ function measureCollarWingInnerGap(
     }
   }
   const gapM = Math.max(0, rightInnerX - leftInnerX);
-  return { gapM, leftInnerX, rightInnerX, coveredCenterTris };
+  return { gapM, leftInnerX, rightInnerX, coveredCenterTris, minLeftPointY, minRightPointY };
 }
 
-describe("B1626 (3): Sal collar wings meet over the tie knot on both tiers", () => {
-  it("film sal_shirt collar wings inner gap at knot top is <= 10 mm and tie knot remains intact", () => {
+describe("B1626 (3) & B1656 (3): Sal collar wings meet over knot (<=10 mm) and point down beside knot (y <= 0.9407)", () => {
+  it("film sal_shirt collar wings inner gap <= 10 mm, wing points y <= 0.9407, and tie knot intact", () => {
     const film = parseGlb(FILM_PATH);
     const sp = film.gltf.meshes.find((m) => m.name === "sal_shirt")!.primitives[0];
     const sPos = film.readAccessor(sp.attributes.POSITION) as Float32Array;
     const sIdx = film.readAccessor(sp.indices) as Uint16Array | Uint32Array;
-    const { gapM, coveredCenterTris } = measureCollarWingInnerGap(sPos, sIdx);
+    const { gapM, coveredCenterTris, minLeftPointY, minRightPointY } = measureCollarWingInnerGap(sPos, sIdx);
 
     const tp = film.gltf.meshes.find((m) => m.name === "sal_tie")!.primitives[0];
     const tPos = film.readAccessor(tp.attributes.POSITION) as Float32Array;
@@ -118,21 +129,23 @@ describe("B1626 (3): Sal collar wings meet over the tie knot on both tiers", () 
     }
 
     console.log(
-      `MEASURED B1626 film collar: innerGap=${(gapM * 1000).toFixed(2)} mm (<=10 mm), coveredCenterTris=${coveredCenterTris}, knotTris=${knotTris}, knotMaxY=${knotMaxY.toFixed(4)}`,
+      `MEASURED B1656 film collar: innerGap=${(gapM * 1000).toFixed(2)} mm (<=10 mm), leftPointY=${minLeftPointY.toFixed(4)}, rightPointY=${minRightPointY.toFixed(4)} (<=${MAX_WING_POINT_Y_M}), coveredCenterTris=${coveredCenterTris}, knotTris=${knotTris}, knotMaxY=${knotMaxY.toFixed(4)}`,
     );
     expect(gapM).toBeLessThanOrEqual(MAX_WING_INNER_GAP_M);
+    expect(minLeftPointY).toBeLessThanOrEqual(MAX_WING_POINT_Y_M);
+    expect(minRightPointY).toBeLessThanOrEqual(MAX_WING_POINT_Y_M);
     expect(coveredCenterTris).toBeGreaterThanOrEqual(100);
     expect(knotTris).toBeGreaterThanOrEqual(150);
     expect(knotMaxY).toBeGreaterThanOrEqual(1.005);
   });
 
-  it("rough sal_body collar wings inner gap at knot top is <= 10 mm and tie knot remains intact", () => {
+  it("rough sal_body collar wings inner gap <= 10 mm, wing points y <= 0.9407, and tie knot intact", () => {
     const rough = parseGlb(ROUGH_PATH);
     const bp = rough.gltf.meshes.find((m) => m.name === "sal_body")!.primitives[0];
     const pos = rough.readAccessor(bp.attributes.POSITION) as Float32Array;
     const col = rough.readAccessor(bp.attributes.COLOR_0) as Float32Array;
     const idx = rough.readAccessor(bp.indices) as Uint16Array | Uint32Array;
-    const { gapM, coveredCenterTris } = measureCollarWingInnerGap(pos, idx, col);
+    const { gapM, coveredCenterTris, minLeftPointY, minRightPointY } = measureCollarWingInnerGap(pos, idx, col);
 
     let knotTris = 0;
     let knotMaxY = -Infinity;
@@ -150,9 +163,11 @@ describe("B1626 (3): Sal collar wings meet over the tie knot on both tiers", () 
     }
 
     console.log(
-      `MEASURED B1626 rough collar: innerGap=${(gapM * 1000).toFixed(2)} mm (<=10 mm), coveredCenterTris=${coveredCenterTris}, knotTris=${knotTris}, knotMaxY=${knotMaxY.toFixed(4)}`,
+      `MEASURED B1656 rough collar: innerGap=${(gapM * 1000).toFixed(2)} mm (<=10 mm), leftPointY=${minLeftPointY.toFixed(4)}, rightPointY=${minRightPointY.toFixed(4)} (<=${MAX_WING_POINT_Y_M}), coveredCenterTris=${coveredCenterTris}, knotTris=${knotTris}, knotMaxY=${knotMaxY.toFixed(4)}`,
     );
     expect(gapM).toBeLessThanOrEqual(MAX_WING_INNER_GAP_M);
+    expect(minLeftPointY).toBeLessThanOrEqual(MAX_WING_POINT_Y_M);
+    expect(minRightPointY).toBeLessThanOrEqual(MAX_WING_POINT_Y_M);
     expect(coveredCenterTris).toBeGreaterThanOrEqual(40);
     expect(knotTris).toBeGreaterThanOrEqual(40);
     expect(knotMaxY).toBeGreaterThanOrEqual(1.005);
