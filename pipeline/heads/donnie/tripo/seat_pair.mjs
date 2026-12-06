@@ -59,7 +59,7 @@ const parents = git("log -1 --format=%P").split(" ");
 const changes = git("status --porcelain").split("\n").filter(Boolean).length;
 const seed = JSON.parse(fs.readFileSync(path.join(root, "config/showcase.json"), "utf8")).seed;
 const { chromium } = createRequire(path.join(root, "package.json"))("playwright");
-const VITE = 4391 + (tier === "film" ? 0 : 2), STATIC = VITE + 1;
+const VITE = Number(flag("port", String(4391 + (tier === "film" ? 0 : 2)))), STATIC = VITE + 1; // --port N: N and N+1 are taken
 
 const staticSrv = http.createServer((req, res) => {
   if (!his) { res.writeHead(404); res.end(); return; }
