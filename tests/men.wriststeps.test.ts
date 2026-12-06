@@ -27,6 +27,7 @@ import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { joinDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
+import { CUT_BAR_MM, cutWalk } from "../src/scenes/men/cutwalk.tool";
 import { parseGlb, repoPath } from "../src/scenes/sal/built/testing";
 import { joinVince, seatVince } from "../src/scenes/vince/built/man";
 
@@ -115,5 +116,41 @@ describe("the wrists' steps of every clip, the clip alone (B1051 (3), B1414 (1))
         for (const r of rows) expect(r.over, `${who} ${tier} ${r.clip}, the ${r.side === "L" ? "left" : "right"} wrist: steps over 60 mm (longest ${r.longestMm} mm at step ${r.atStep}); the base had ${r.base}`).toBeLessThanOrEqual(r.base);
       });
     }
+  }
+});
+
+// A CUT MADE AT EACH STEP OF VINCE'S SIP ON ITS WAY TO THE GLASS (the lead's rulings B1444 (4) and B1456 (4),
+// Dec 6, 2026). The walk is src/scenes/men/cutwalk.tool.ts (what it reads is said at its head): sip.1 is cut after
+// each of its steps 0 to 12 by each of his 26 cutters, 338 pairs; a pair is over when the right wrist's longest
+// step over the going-over is over 60 mm.
+//
+// THE LEAD'S FIRST BAR, 0 PAIRS OVER, IS NOT MET, on the base, on the men's builder's files and on this branch,
+// and poses cannot meet it: the going-over (src/scenes/men/drawn.ts, the men's builder's) lays a fifth of the gap
+// on the cutter's own steps. This row does not say it is met; it prints the count each run. What it holds is
+// B1456 (4)'s bar for this branch: fewer pairs over 60 mm than the base caf5727a had by this same walk (BASE_CUT,
+// MEASURED Dec 6, 2026 on the base's two body files read by this tree's engine, the same on both tiers: 57).
+// It is NOT held step by step: after the sip's steps 9 and 10 this branch has more pairs than the base (4 and 4
+// against 2 and 3; top-up-his-money.1 after the steps 8, 9 and 10 and idle-at-the-table.1 after step 9 are over
+// here and were not on the base), and the print names every such step.
+/** Pairs over 60 mm on the base caf5727a, by the sip's step the cut is made after (0 to 12); 57 in all. */
+const BASE_CUT: readonly number[] = [1, 0, 0, 0, 1, 6, 6, 18, 12, 2, 3, 4, 4];
+
+describe("a cut at each step of Vince's sip.1 on its way to the glass, the going-over alone (B1444 (4), B1456 (4))", () => {
+  for (const tier of ["rough", "film"] as const) {
+    it(`Vince, ${tier}: fewer pairs with a right wrist step over 60 mm than the base caf5727a had (the bar of 0 pairs is printed and is NOT MET)`, async () => {
+      const r = await cutWalk(tier);
+      const over = BASE_CUT.map((_, c) => r.pairs.filter((p) => p.cut === c && p.mm > CUT_BAR_MM).length);
+      const sum = (a: readonly number[]): number => a.reduce((x, y) => x + y, 0);
+      const longest = r.pairs.reduce((a, p) => (p.mm > a.mm ? p : a));
+      const more = over.map((n, c) => (n > BASE_CUT[c]! ? `step ${c}: ${BASE_CUT[c]} -> ${n}` : "")).filter((x) => x);
+      console.log(
+        `MEASURED Vince ${tier} (sip.1 cut after its steps 0 to ${BASE_CUT.length - 1} by ${r.cutters} cutters, ${r.pairs.length} pairs): pairs with a right wrist step over ${CUT_BAR_MM} mm, base -> this file: ${sum(BASE_CUT)} -> ${sum(over)}; ` +
+          `by the cut's step, base ${BASE_CUT.join(" ")} | this file ${over.join(" ")}; steps with more than the base: ${more.length ? more.join(", ") : "none"}; ` +
+          `the longest ${longest.mm.toFixed(1)} mm (after step ${longest.cut} by ${longest.cutter}: ${longest.at}); the bar of 0 pairs: ${sum(over) === 0 ? "MET" : "NOT MET"}`,
+      );
+      expect(r.cutters).toBe(26);
+      expect(r.pairs.length).toBe(26 * BASE_CUT.length);
+      expect(sum(over), `Vince ${tier}: pairs of a cut's step and a cutter with a right wrist step over ${CUT_BAR_MM} mm; the base had ${sum(BASE_CUT)}`).toBeLessThan(sum(BASE_CUT));
+    });
   }
 });
