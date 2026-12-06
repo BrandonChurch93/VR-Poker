@@ -2239,3 +2239,27 @@ STATED by the hands' builder: a moved restPose changes the length of every reach
     stands 21 mm up into it (v 0.451 against the tiles' lower side 0.28).
 - Not read: the hands' files and the whole-night counts at any moved place; no picture drawn at a moved place.
 - Disk 5,053 MB free.
+
+## 1:18 PM MT, Dec 6 — the page's count with the labels; the card 45 mm left read from pixels (B1768)
+
+- The page's count, MEASURED from clean scratch 659be97c (its record names the commit, no changes), pictures.mjs
+  rough, shop.card.in-hand frame 470: 128 pictures, 181.45 MB of 256 (127 and 180.61 before bc4f141f); the shop 6
+  pictures 2.25 MB (5 and 1.41); shop.things.still.labels 256 x 160, 4 layers, 873,813 bytes, as stillLabels of
+  shop.scene/shop.things.still; the renderer says 119 textures both times. bc4f141f named to the joiner 1:07 PM MT.
+- B1768 (4), (5): RULED left by 45 mm, to [0.010, 0.29]; the table's builder commits the two numbers in his
+  layout.ts and judges his rankingput row; my row follows on his commit, with a row that reads the lying card's
+  print from the seat.
+- The card at [0.010, 0.29], MEASURED from pixels on scratch 326d96f2 (659be97c + the two numbers, committed in the
+  temp tree only, never pushed; clean; heads 4f4646b9), rough 1280 x 720, eyes, 30 degree lens aimed at the card,
+  0.53 mm a pixel. Calibration pictures in /tmp, not proofs, not committed.
+  - hands' rest (shop.card.in-hand frame 347): the right hand's skin on 482 of the card's 44,601 px (5,044 of
+    44,281 before), all right of u 0.90; strips [0.9, 0.925: v 0.003..0.01], [0.925, 0.95: 0.003..0.036],
+    [0.95, 0.975: 0.002..0.292], [0.975, 1: 0.109..0.393]; 0 px in any box of the three tabs; nearest box the first
+    tab's peanuts 3.2 mm (4 by arithmetic); the left hand 0 px on the card, its nearest box 22.8 mm.
+  - the capture's still hand (hand.before-draw frame 33): 0 px of either hand on the card; nearest box 14.6 mm
+    from the right hand, 33.8 mm from the left.
+  - The shop's row with these strips and the place pinned at [0.01, 0.29], the expected failure made a plain row:
+    4 of 4 on that scratch (dev read, the row's file changed in the tree).
+- The three whole-night files on scratch 6de7af1c (326d96f2 + the row): 23 of 23. The hands' files that name the
+  card, tests/copy* and tests/talk* there: running as this is written.
+- Disk 5,043 MB free.
