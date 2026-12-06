@@ -49,6 +49,8 @@ interface Phase {
   ease?: "both" | "in" | "out" | "even";
   /** Set when the phase begins. */
   holds?: string | null;
+  /** Set when the phase begins: the fingers the phase's way starts from (letGo: as the grip had them). */
+  fingers?: { pinch: number; curl: FiveFingers };
   gaze?: Vec3;
 }
 interface HandNow extends HandPose {
@@ -131,7 +133,10 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
         const shape = port.shape(world, step.thing);
         if (!shape) return skip(step);
         const pose = graspPose(step.hand, c, shape);
-        return take(step.hand, shape, pose, undefined, takenOff(world, step.hand, shape, pose));
+        const phases = take(step.hand, shape, pose, undefined, takenOff(world, step.hand, shape, pose));
+        // (phases[1] is the reach to the grip: see overWhatStands)
+        if (phases[1]) phases[1] = overWhatStands(world, step.hand, phases[1], shape.id);
+        return phases;
       }
       case "pull": {
         const card = port.playerCards(world).find((k) => k.place === step.card);
@@ -271,7 +276,7 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
       }
       case "rest": {
         const pose = restPose(step.hand, c);
-        return [reach(step.hand, s[step.hand].p, pose, { gaze: [0, feltY, 0] })];
+        return [overWhatStands(world, step.hand, reach(step.hand, s[step.hand].p, pose, { gaze: [0, feltY, 0] }))];
       }
       case "watch": {
         const pose = step.up ? watchPose(c, headAt) : restPose("left", c);
@@ -517,18 +522,56 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
     const way = reach(hand, s[hand].p, timed);
     const wait = pause(hand, stream.range(0.04, 0.1));
     const to = keptOff(world, hand, shape, at, pose);
-    const gone = letGo(hand, to);
+    const gone = letGo(hand, to, shape);
     if (to !== timed) s.turned = { ...s.turned, [hand]: { at: tidy3(add(to.p, LET_GO_RISE)), was: add(timed.p, LET_GO_RISE) } };
     return [eyes, { ...way, to }, wait, ...gone];
+  };
+  // THE EMPTY HAND'S WAY TO REST OR TO A GRIP GOES OVER WHAT STANDS (the lead's B1658, 4: "an empty hand on its way to rest or
+  // to a grip keeps its solid 10 mm clear of every standing thing it does not reach for, or waits above it").
+  // MEASURED before this, hand.whole seed 5, tick 6593: the left hand on its way from a stack laid at his bet's
+  // pile to the next stack of his piles (a take of stack.You.9) passed his roll (roll.You.0 at (-0.172, 0.292)) with the end of its thumb 8.8 mm from it, the wrist
+  // 31.2 mm over its top, on one tick (15.8 and 13.8 mm on the ticks beside it). The way is read ahead tick by tick
+  // as the phase will be played (the same ease, arc, bow and fingers): where the solid comes nearer than
+  // KEEP_OFF_M + REST_OVER_MORE_M to a standing thing, the arc is raised by the least of REST_OVER_LIFTS_M that
+  // clears it (`but`: the thing reached for). The way's ticks, its bow and its end are kept, and no number is drawn.
+  const REST_OVER_LIFTS_M = [0.01, 0.02, 0.03, 0.045, 0.06, 0.08];
+  /** The solid hand follows the asked one a little behind (system.ts): the way read ahead is kept this much clearer, metres. */
+  const REST_OVER_MORE_M = 0.004;
+  const overWhatStands = (world: Readonly<World>, hand: HandSide, ph: Phase, but = ""): Phase => {
+    const to = ph.to;
+    if (!to || s[hand].holds !== null) return ph;
+    const from = s[hand];
+    const least = (lift: number): number => {
+      let clear = Infinity;
+      for (let i = 1; i <= ph.ticks; i++) {
+        const u = clamp01(i / ph.ticks);
+        const e = easeOf(ph.ease, u);
+        const arc = Math.sin(Math.PI * e);
+        const f = easeBoth(clamp01(u * 1.5));
+        const at: Pose = { p: add(lerp3(from.p, to.p, e), add([0, lift * arc, 0], scale(ph.bow ?? [0, 0, 0], arc))), q: qSlerp(from.q, to.q, e) };
+        clear = Math.min(clear, solidClear(world, hand, at, but, lerp(from.pinch, to.pinch, f), from.curl.map((v, k) => lerp(v, to.curl[k]!, f)) as unknown as FiveFingers));
+      }
+      return clear;
+    };
+    const lift = ph.lift ?? 0;
+    if (least(lift) >= KEEP_OFF_M + REST_OVER_MORE_M) return ph;
+    for (const more of REST_OVER_LIFTS_M) if (least(lift + more) >= KEEP_OFF_M + REST_OVER_MORE_M) return { ...ph, lift: lift + more };
+    return ph;
   };
   // UP FIRST, THEN BACK (the lead's B1692, 3, Dec 6, 2026: "the put comes away upward before it travels"). MEASURED
   // before this: the hand that had let go rose 0.035 m and went back 0.03 m in one line, both at once. The line's
   // own ticks are kept, shared between the rise and the way back, so no tick of the night moves.
-  const letGo = (hand: HandSide, pose: HandPose): Phase[] => {
+  // THE FINGERS OPEN FROM WHERE THE GRIP HAD THEM (`held`, a thing laid down). While a thing is held the hand shows
+  // the grip's own fingers (system.ts), whatever the source sends closed; let go, it shows the source's. MEASURED
+  // before this, hand.whole seeds 1987, 2, 5 and 9, the first discard's put: the left hand held the card with the
+  // last three fingers at 0.30, stood at 0.82 on the one tick it let go, then 0.50 and 0.18: closed on nothing for
+  // one tick, the end of finger 2 9.8 mm from the ashtray on that tick (tests/hands.keepoff.test.ts, bar 10 mm).
+  const letGo = (hand: HandSide, pose: HandPose, held?: ThingShape): Phase[] => {
     const whole = ticks(stream.range(0.16, 0.24));
     const up = Math.max(1, Math.min(whole - 1, Math.round(whole * LET_GO_UP_SHARE)));
+    const grip = held && held.kind !== "fan" ? gripFor(hand, held) : null;
     return [
-      { hand, ticks: ticks(0.1), to: { ...pose, pinch: 0, curl: CURLS.open }, holds: null, ease: "both" },
+      { hand, ticks: ticks(0.1), to: { ...pose, pinch: 0, curl: CURLS.open }, holds: null, ease: "both", ...(grip ? { fingers: { pinch: grip.pinch, curl: grip.curl } } : {}) },
       { hand, ticks: up, to: { ...pose, pinch: 0, curl: CURLS.open, p: add(pose.p, [0, LET_GO_RISE[1], 0]) }, ease: "both", lift: 0.006 },
       { hand, ticks: whole - up, to: { ...pose, pinch: 0, curl: CURLS.open, p: add(pose.p, LET_GO_RISE) }, ease: "both", lift: 0.006 },
     ];
@@ -545,6 +588,10 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
     if (ph) {
       const h = s[ph.hand];
       if (s.phaseTick === 0) {
+        if (ph.fingers) {
+          h.pinch = ph.fingers.pinch;
+          h.curl = ph.fingers.curl;
+        }
         s.from = { p: h.p, q: h.q, pinch: h.pinch, curl: h.curl };
         if (ph.holds !== undefined) h.holds = ph.holds;
         if (ph.gaze) s.gazeTo = ph.gaze;
