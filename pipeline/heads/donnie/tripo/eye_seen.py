@@ -8,7 +8,8 @@ WHAT IT READS (seat_pair.mjs stills of one camera; nothing drawn):
    levels: there the ball is seen. Its count, its box, its height at its tallest column and its width at its widest row, per eye (the
    pieces of the opening, largest first).
  - WHITE ABOVE AND BELOW THE DARK (B1565 (3)): in each column of the opening that holds dark px, the opening's px above the topmost dark px
-   and below the lowest one; their sums and the tallest such run, in px.
+   and below the lowest one; their sums and the tallest such run, in px. The same tallest runs over the middle third of the dark's columns
+   alone (the disc's own middle, where its round edge does not count as white above it).
  - IN THAT SAME OPENING, on the bound head's still, on each --ours-also still (the same camera) and on his file's still: how many px are
    dark (luminance under --dark of 255: the iris and the pupil), where their middle lies from the opening's top as a share of its height
    (0 the top, 1 the bottom), the mean luminance of the dark px and of the px that are not dark (the white), and of the whole opening.
@@ -37,10 +38,12 @@ for y, x in zip(*np.nonzero(seen)):
 sizes = sorted(((int((lab == i).sum()), i) for i in range(1, n + 1)), reverse=True)[:2]
 def read(img, m):
     L = lum(img)[m]; ys = np.nonzero(m)[0]; top, bot = ys.min(), ys.max(); d = L < a.dark; yd = np.nonzero(m)[0][d]
-    D = np.zeros(m.shape, bool); D[m] = d; above = 0; below = 0; tallA = 0; tallB = 0
-    for x in np.nonzero(D.any(0))[0]:
+    D = np.zeros(m.shape, bool); D[m] = d; above = 0; below = 0; tallA = 0; tallB = 0; midA = 0; midB = 0; dx = np.nonzero(D.any(0))[0]
+    lo, hi = (dx.min() + (dx.max() - dx.min()) / 3.0, dx.max() - (dx.max() - dx.min()) / 3.0) if len(dx) else (0, 0)
+    for x in dx:
         col = np.nonzero(m[:, x])[0]; dk = np.nonzero(D[:, x])[0]; ua = int((col < dk.min()).sum()); ub = int((col > dk.max()).sum()); above += ua; below += ub; tallA = max(tallA, ua); tallB = max(tallB, ub)
-    return {'px': int(m.sum()), 'darkPx': int(d.sum()), 'darkShare': round(float(d.mean()), 3), 'notDarkPxAboveTheDarkInItsColumns': above, 'tallestSuchRunAbovePx': tallA, 'notDarkPxBelowTheDarkInItsColumns': below, 'tallestSuchRunBelowPx': tallB,
+        if lo <= x <= hi: midA = max(midA, ua); midB = max(midB, ub)
+    return {'px': int(m.sum()), 'darkPx': int(d.sum()), 'darkShare': round(float(d.mean()), 3), 'notDarkPxAboveTheDarkInItsColumns': above, 'tallestSuchRunAbovePx': tallA, 'notDarkPxBelowTheDarkInItsColumns': below, 'tallestSuchRunBelowPx': tallB, 'tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx': midA, 'tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx': midB,
             'darksMiddleFromTheOpeningsTop': round(float((yd.mean() - top) / max(1, bot - top)), 2) if d.any() else None,
             'darksMeanLuminance': round(float(L[d].mean()), 1) if d.any() else None, 'restsMeanLuminance': round(float(L[~d].mean()), 1) if (~d).any() else None,
             'meanLuminance': round(float(L.mean()), 1), 'meanColour': [round(float(v), 1) for v in img[m].mean(0)]}
