@@ -178,6 +178,14 @@ export interface EyePointUniforms {
  */
 export const VINCE_EYE_SCLERA_FILL: readonly [number, number, number] = [0.91, 0.39, 0.28];
 
+/**
+ * Lamp-scaled sclera fill on Sal's eye materials (`clay_eye_atlas` on rough, `clay_eye.001` on film; B1404 (3)).
+ * Lifts Sal's eye whites to V1's target with zero new draws and zero new lights;
+ * scales with `now.lamp` and drops to 0 when the lamp is out.
+ */
+export const SAL_EYE_SCLERA_FILL_ROUGH: readonly [number, number, number] = [2.52, 0.97, 0.54];
+export const SAL_EYE_SCLERA_FILL_FILM: readonly [number, number, number] = [1.26, 0.40, 0.19];
+
 const EYE_PARS_ANCHOR = "#include <lights_pars_begin>";
 const EYE_END_ANCHOR = "#include <lights_fragment_end>";
 
@@ -217,8 +225,10 @@ export const injectEyePointShader = (
   const scleraLines = scleraFill
     ? [
         "  if ( uEyeLamp > 0.0 ) {",
-        "    float wSclera = smoothstep( 0.18, 0.35, diffuseColor.g );",
-        `    reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3( ${scleraFill[0].toFixed(4)}, ${scleraFill[1].toFixed(4)}, ${scleraFill[2].toFixed(4)} ) * uEyeLamp * wSclera;`,
+        "    float wSclera = smoothstep( 0.24, 0.38, diffuseColor.g );",
+        "    float wEyeSpecPeak = max( reflectedLight.directSpecular.r, max( reflectedLight.directSpecular.g, reflectedLight.directSpecular.b ) );",
+        "    float wSpecHold = 1.0 - smoothstep( 0.05, 0.25, wEyeSpecPeak );",
+        `    reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3( ${scleraFill[0].toFixed(4)}, ${scleraFill[1].toFixed(4)}, ${scleraFill[2].toFixed(4)} ) * uEyeLamp * wSclera * wSpecHold;`,
         "  }",
       ]
     : [];
@@ -297,12 +307,24 @@ export const tagBuiltEyes = (
     }
     return false;
   };
-  const tagOne = (mat: THREE.Material, bias: readonly [number, number], underVince: boolean): void => {
+  const tagOne = (
+    mat: THREE.Material,
+    bias: readonly [number, number],
+    underVince: boolean,
+    underSal: boolean,
+  ): void => {
     if (seen.has(mat)) return;
     seen.add(mat);
     if (!(mat as THREE.MeshStandardMaterial).isMeshStandardMaterial) return;
     if (mat.defines && EYE_OWN_POINT in mat.defines) return;
-    const scleraFill = underVince && mat.name === "clay_eye" ? VINCE_EYE_SCLERA_FILL : null;
+    const scleraFill =
+      underVince && mat.name === "clay_eye"
+        ? VINCE_EYE_SCLERA_FILL
+        : underSal && mat.name === "clay_eye_atlas"
+          ? SAL_EYE_SCLERA_FILL_ROUGH
+          : underSal && mat.name === "clay_eye.001"
+            ? SAL_EYE_SCLERA_FILL_FILM
+            : null;
     const prevCompile = mat.onBeforeCompile;
     const prevKey = mat.customProgramCacheKey;
     const scleraKey = scleraFill
@@ -320,23 +342,29 @@ export const tagBuiltEyes = (
     mat.needsUpdate = true;
     added++;
   };
-  const tagMesh = (mesh: THREE.Mesh, bias: readonly [number, number], underVince: boolean): void => {
+  const tagMesh = (
+    mesh: THREE.Mesh,
+    bias: readonly [number, number],
+    underVince: boolean,
+    underSal: boolean,
+  ): void => {
     if (!mesh.isMesh || !mesh.material) return;
     if (Array.isArray(mesh.material)) {
-      for (const m of mesh.material) tagOne(m, bias, underVince);
+      for (const m of mesh.material) tagOne(m, bias, underVince, underSal);
     } else {
-      tagOne(mesh.material, bias, underVince);
+      tagOne(mesh.material, bias, underVince, underSal);
     }
   };
   root.traverse((obj) => {
     if (!EYE_NODE_NAMES.has(obj.name) && !obj.name.startsWith("eyeball_L") && !obj.name.startsWith("eyeball_R")) return;
-    const bias: readonly [number, number] = isUnder(obj, "sal.built") ? cfg.salBias : [0, 0];
+    const underSal = isUnder(obj, "sal.built");
+    const bias: readonly [number, number] = underSal ? cfg.salBias : [0, 0];
     const underVince = isUnder(obj, "vince.built");
     if ((obj as THREE.Mesh).isMesh) {
-      tagMesh(obj as THREE.Mesh, bias, underVince);
+      tagMesh(obj as THREE.Mesh, bias, underVince, underSal);
     } else {
       obj.traverse((child) => {
-        if ((child as THREE.Mesh).isMesh) tagMesh(child as THREE.Mesh, bias, underVince);
+        if ((child as THREE.Mesh).isMesh) tagMesh(child as THREE.Mesh, bias, underVince, underSal);
       });
     }
   });
