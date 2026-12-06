@@ -326,8 +326,9 @@ const dropGoWay = (t: Thing) => {
 /** One tick of every way of this file: the next place and turn, or, at its end, laid at its place. After `stepPaths`. */
 export const stepGoWays = (things: ThingsSlice): void => {
   for (const t of things.list) {
-    if (!t || !hasKind(t.kind) || !t.data?.path || typeof t.data.goN !== "number") continue;
-    const d = t.data;
+    // The cheapest question first: on a night where nothing is on such a way this is one read a thing.
+    const d = t?.data;
+    if (!d || d.goN === undefined || typeof d.goN !== "number" || !d.path || !hasKind(t.kind)) continue;
     const pts = readPts(d.goPts);
     const n = Number(d.goN);
     const k = Number(d.goK) + 1;
