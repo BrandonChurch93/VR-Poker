@@ -692,6 +692,72 @@ for (const tier of ["film", "rough"] as const) {
         expect(middle, "texels a mm2 at the middle of the 40 rows").toBeGreaterThanOrEqual(rows.texelsAMm2);
       });
 
+    it.skipIf(!there)("no triangle of the head's draw covers over a thousandth of the colour picture, none that is not hair lies over the hair's texels, and no point lies at the picture's corner 0, 0 (lead's B1726 (2))", async () => {
+      // The hair's builder's reader found triangles that are not hair whose unwrapping covers up to 0.45 of the picture and
+      // lies over the hair's texels. Counted here on a grid of 1024 x 1024 over the picture (a cell is a triangle's when
+      // its middle lies inside the triangle's unwrapping): the hair's cells are those of triangles whose three corners
+      // are hair; then every other triangle's cells among them. A point at exactly 0, 0 is one the packing left out.
+      const SHARE = 0.001;
+      const N = 1024;
+      const head = (await loaded(file)).find((m) => nodeOf(m) === "head")!;
+      const UV = head.geometry.getAttribute("uv");
+      const PART = head.geometry.getAttribute("_part") ?? head.geometry.getAttribute("_PART");
+      expect(PART, "the head's draw names its parts point by point").toBeTruthy();
+      const I = head.geometry.index!;
+      const hairNumber = (readGlb(new Uint8Array(readFileSync(file))).parts.get("head")!.extras.partNumbers as Record<string, number>).hair!;
+      const triangles = I.count / 3;
+      const cellsOf = (t: number, each: (cell: number) => void): void => {
+        const x = [0, 1, 2].map((j) => UV.getX(I.getX(3 * t + j)) * N);
+        const y = [0, 1, 2].map((j) => UV.getY(I.getX(3 * t + j)) * N);
+        const y0 = Math.max(0, Math.ceil(Math.min(...y) - 0.5));
+        const y1 = Math.min(N - 1, Math.floor(Math.max(...y) - 0.5));
+        for (let r = y0; r <= y1; r++) {
+          const yc = r + 0.5;
+          let lo = Infinity;
+          let hi = -Infinity;
+          for (let j = 0; j < 3; j++) {
+            const k = (j + 1) % 3;
+            if (y[j]! === y[k]! || yc < Math.min(y[j]!, y[k]!) || yc > Math.max(y[j]!, y[k]!)) continue;
+            const xc = x[j]! + ((yc - y[j]!) / (y[k]! - y[j]!)) * (x[k]! - x[j]!);
+            lo = Math.min(lo, xc);
+            hi = Math.max(hi, xc);
+          }
+          for (let c = Math.max(0, Math.ceil(lo - 0.5 + 1e-9)); c <= Math.min(N - 1, Math.floor(hi - 0.5 - 1e-9)); c++) each(r * N + c);
+        }
+      };
+      const shareOf = (t: number): number => {
+        const q = [0, 1, 2].map((j) => [UV.getX(I.getX(3 * t + j)), UV.getY(I.getX(3 * t + j))]);
+        return Math.abs((q[1]![0]! - q[0]![0]!) * (q[2]![1]! - q[0]![1]!) - (q[2]![0]! - q[0]![0]!) * (q[1]![1]! - q[0]![1]!)) / 2;
+      };
+      const isHair = (t: number): boolean => [0, 1, 2].every((j) => PART.getX(I.getX(3 * t + j)) === hairNumber);
+      const hair = new Uint8Array(N * N);
+      let hairTriangles = 0;
+      for (let t = 0; t < triangles; t++)
+        if (isHair(t) && shareOf(t) <= SHARE) {
+          hairTriangles++;
+          cellsOf(t, (cell) => (hair[cell] = 1));
+        }
+      expect(hairTriangles, "triangles of hair").toBeGreaterThan(100);
+      let over = 0;
+      let largest = 0;
+      let notHairOverHair = 0;
+      let cellsOverHair = 0;
+      for (let t = 0; t < triangles; t++) {
+        const share = shareOf(t);
+        largest = Math.max(largest, share);
+        if (share > SHARE) over++;
+        if (isHair(t)) continue;
+        let n = 0;
+        cellsOf(t, (cell) => (n += hair[cell]!));
+        if (n > 0) notHairOverHair++;
+        cellsOverHair += n;
+      }
+      let atTheCorner = 0;
+      for (let i = 0; i < UV.count; i++) if (UV.getX(i) === 0 && UV.getY(i) === 0) atTheCorner++;
+      console.log(`faces: Vince's ${tier} head, the unwrapping of its draw: ${over} of ${triangles} triangles cover over ${SHARE} of the picture (the largest ${largest.toFixed(4)}); ${notHairOverHair} triangles that are not hair lie over the hair's cells (${cellsOverHair} cells of ${N * N}, counted once a triangle); ${atTheCorner} points lie at 0, 0`);
+      expect({ over, notHairOverHair, atTheCorner }).toEqual({ over: 0, notHairOverHair: 0, atTheCorner: 0 });
+    });
+
     if (tier === "rough")
       it.skipIf(!there)("the rough head's one material reads its roughness from a picture on the second unwrapping, and no metal", () => {
         const bytes = readFileSync(file);
