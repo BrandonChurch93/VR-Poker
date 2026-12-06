@@ -62,7 +62,7 @@ def texel_tris(UV, T, rows, W):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--glb', required=True); ap.add_argument('--out', required=True); ap.add_argument('--own', type=int, required=True)
-    ap.add_argument('--reach', type=float, default=20.0); ap.add_argument('--src', default='2,6'); ap.add_argument('--edge', type=float, default=1.6); ap.add_argument('--lean', type=float, default=60.0); ap.add_argument('--smooth', type=float, default=4.0); ap.add_argument('--report'); o = ap.parse_args(); s0, s1 = [float(v) for v in o.src.split(',')]
+    ap.add_argument('--reach', type=float, default=20.0); ap.add_argument('--src', default='2,6'); ap.add_argument('--edge', type=float, default=1.6); ap.add_argument('--lean', type=float, default=60.0); ap.add_argument('--smooth', type=float, default=4.0); ap.add_argument('--down', type=float, default=None); ap.add_argument('--report'); o = ap.parse_args(); s0, s1 = [float(v) for v in o.src.split(',')]
     J, B = glbedit.load(o.glb); sha0 = hashlib.sha256(open(o.glb, 'rb').read()).hexdigest(); m = glbedit.read(J, B, 'head')
     P = m['P'].astype(np.float64) * 1000.0; N = unit(m['N'].astype(np.float64)); UV = m['UV'].astype(np.float64); T = m['T']
     mat = next(x for x in J['materials'] if x['name'] == 'donnie_clay_face'); nt = mat['normalTexture']; scale = float(nt.get('scale', 1.0)); ii = J['textures'][nt['index']]['source']
@@ -85,6 +85,12 @@ def main():
     dist, idx = tree.query(pos[ys, xs], k=16); agree = np.clip((No_s[idx] * No[:, None, :]).sum(2), 0, 1) ** 4            # a source on a surface that faces another way (the skin under his hair, an ear) counts little
     wk = np.exp(-(dist - dist[:, :1]) ** 2 / (2 * 3.0 ** 2)) * agree; has = wk.sum(1) > 1e-3; C = np.where(has[:, None], unit((S[idx] * wk[..., None]).sum(1)), No)
     w = (1 - sstep(d / o.reach)) * np.clip(wk.sum(1) / 4.0, 0, 1); want = unit(C * w[:, None] + No * (1 - w)[:, None])
+    n_down = 0
+    if o.down is not None:                                        # B1453 (3): the carry puts no black further down the fill. On the fill a carried normal faces down no more than --down degrees under level,
+        f = -np.sin(np.radians(o.down)); lim = np.minimum(f, No[:, 1]); dn = (d > 0) & (want[:, 1] < lim - 1e-6); lo = np.zeros(len(ys)); hi = np.ones(len(ys))   # or than the tier's own normal there does, whichever is lower
+        for _ in range(24):
+            t = (lo + hi) / 2; y_ = unit(want * (1 - t)[:, None] + No * t[:, None])[:, 1]; ok_ = y_ >= lim; hi = np.where(ok_, t, hi); lo = np.where(ok_, lo, t)
+        want = np.where(dn[:, None], unit(want * (1 - hi)[:, None] + No * hi[:, None]), want); n_down = int(dn.sum())
     M = np.stack([Tr, Br, No], axis=2); good = np.abs(np.linalg.det(M)) > 1e-6; abc = np.zeros((len(ys), 3)); abc[:, 2] = 1.0
     abc[good] = np.linalg.solve(M[good], want[good][:, :, None])[:, :, 0]; abc[:, 1] *= -1.0; over = abc[:, 2] < 0.1; abc[over] = (0.0, 0.0, 1.0); abc[:, :2] /= scale; abc = unit(abc)
     new = pic.copy(); new[ys, xs] = abc * 0.5 + 0.5
@@ -103,7 +109,7 @@ def main():
     q = lambda v: [round(float(x), 1) for x in np.quantile(v, [0.5, 0.9, 1.0])]
     rep = dict(tool='pipeline/heads/donnie/tripo/neck_normal.py', glb=os.path.basename(o.glb), sha256Before=sha0, sha256After=hashlib.sha256(open(o.out, 'rb').read()).hexdigest(), bytesAfter=os.path.getsize(o.out),
                picture=dict(image=int(ii), format=fmt, px=[W, W], bytesBefore=was, bytesAfter=len(buf.getvalue()), scale=scale), own=o.own, reachMm=o.reach, sourceMmAboveTheLine=[s0, s1], sourceEvenedOverMm=o.smooth,
-               edgeMm=o.edge, leanDeg=o.lean, texels=dict(source=int(src.sum()), sourceKept=int(keep.sum()), changed=int(len(ys)), ofThemPaintAtTheEdge=n_edge, leftFlatFrame=int((~good).sum()), leftFlatLeaning=int(over.sum()), border=int(border.sum())),
+               edgeMm=o.edge, leanDeg=o.lean, fillFacesDownNoMoreThanDeg=o.down, fillTexelsHeldByThat=n_down, texels=dict(source=int(src.sum()), sourceKept=int(keep.sum()), changed=int(len(ys)), ofThemPaintAtTheEdge=n_edge, leftFlatFrame=int((~good).sum()), leftFlatLeaning=int(over.sum()), border=int(border.sum())),
                sourceLeansFromTheTiersOwnNormalDeg_50_90_100=q(lean_src), changedLeanDeg_50_90_100=q(lean), writtenBackErrorDeg_50_90_100=q(err[~over & good]),
                texelsOutsideTheChangeThatDifferAfterEncoding=dict(count=int((diff[untouched] > 0).sum()), most=int(diff[untouched].max()), over2=int((diff[untouched] > 2).sum()),
                                                                   outsideThe8x8BlocksThatHoldAChangedTexel=dict(count=int((diff[far] > 0).sum()), most=int(diff[far].max()), over2=int((diff[far] > 2).sum()))))
