@@ -305,7 +305,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const d = ray();
     const cards = port.playerCards(world);
     let best: { shape: ThingShape; t: number; off: number } | null = null;
-    for (const shape of port.all(world)) {
+    for (const shape of everything(world)) {
       // The row lying on the felt is taken by a press on any of its cards (each card's own rectangle and
       // ROW_RIM_M around it), not by a press near the one point the hand closes on: the row is 36 cm wide.
       // A port that does not say how long its cards are (the stand-in table of src/hands/fake-table.ts, whose
@@ -342,6 +342,17 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   };
 
   // ---- what each hand aims for when no line is being played ----
+  /**
+   * EVERY THING'S SHAPE IS READ ONCE A STEP. The world a step is given does not change while the step is made, and
+   * the port's list of every thing's shape is asked for by the hover, the carry, the stroke's line and the push,
+   * for each hand. MEASURED before this (Dec 6, 2026, the reach's bench on the real table, the mouse's hands empty
+   * through the 3,445 ticks up to his ante): 40.3% of the whole time was in the port's list, asked 4 times a tick
+   * and more. Inside a step the list is made on the first asking and kept to the step's end; outside a step it is
+   * made on each asking, as before.
+   */
+  let stepping = false;
+  let shapesNow: ThingShape[] | null = null;
+  const everything = (world: Readonly<World>): ThingShape[] => (stepping ? (shapesNow ??= port.all(world)) : port.all(world));
   const held = (world: Readonly<World>, h: Hand): ThingShape | null => (h.holds ? port.shape(world, h.holds) : null);
   /**
    * A HELD THING IS KEPT OUT OF A THING THAT STANDS (the lead's B1603, 3 and B1649, 2: "a held stack stands 49.48 mm
@@ -354,7 +365,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
    */
   const HELD_CLEAR_M = 0.002;
   const stoodBy = (world: Readonly<World>, shape: ThingShape, underY: number): ThingShape[] =>
-    port.all(world).filter((o) => o.id !== shape.id && o.where === "table" && standsTall(o) && underY < o.p[1] + o.halfHeight - 1e-6);
+    everything(world).filter((o) => o.id !== shape.id && o.where === "table" && standsTall(o) && underY < o.p[1] + o.halfHeight - 1e-6);
   const clearOfStanding = (world: Readonly<World>, shape: ThingShape, at: Vec3, underY: number): Vec3 => {
     const by = stoodBy(world, shape, underY);
     if (by.length === 0) return at;
@@ -603,7 +614,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const grip = rot(q, PUSH.grip);
     const tip = rot(q, [0, 0, -PUSH.handM]);
     let y = p[1];
-    for (const shape of port.all(world)) {
+    for (const shape of everything(world)) {
       if (!standsTall(shape) || shape.where !== "table") continue;
       // how near the hand, from the wrist to the fingers' ends, comes to the thing's axis, across the felt
       const ax = shape.p[0] - p[0];
@@ -625,7 +636,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // the felt, by the nearest way out; its height is the hover's own.
     let x = p[0];
     let z = p[2];
-    for (const shape of port.all(world)) {
+    for (const shape of everything(world)) {
       if (!standsTall(shape) || shape.where !== "table" || shape.p[1] + shape.halfHeight - feltY <= ROUND_TALL_M) continue;
       if (shape.p[1] - shape.halfHeight > y + 0.05) continue;
       const ax = shape.p[0] - x;
@@ -762,7 +773,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (!over && shape.where === "table") {
       const at = add(pose.p, rot(pose.q, PUSH.grip));
       let rise = 0;
-      for (const o of port.all(world)) {
+      for (const o of everything(world)) {
         if (o.id === shape.id || o.flat || o.where !== "table") continue;
         const top = o.p[1] + o.halfHeight;
         if (top < at[1] - PUSH.belowM || Math.hypot(o.p[0] - at[0], o.p[2] - at[2]) >= o.radius + PUSH.radiusM + PUSH.clearM) continue;
@@ -880,7 +891,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // (a thing that stands at the pointer's place itself is where the thing is sent: it is the way's end, not in it)
     const short = Math.min(De, STROKE_END_M);
     const upTo: Vec3 = [a[0] - along[0] * short, a[1], a[2] - along[2] * short];
-    for (const shape of port.all(world)) {
+    for (const shape of everything(world)) {
       if (shape.id === sent.id || shape.where !== "table" || !standsTall(shape) || shape.p[1] + shape.halfHeight - feltY <= STROKE_OVER_M) continue;
       if (nearLine(shape.p, thingFrom, upTo, true) < shape.radius + half + 0.005) return false;
     }
@@ -1675,13 +1686,21 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     }
   };
   const stepOnce = (world: Readonly<World>) => {
-    clearStaleHold(world, "left");
-    clearStaleHold(world, "right");
-    callBack(world, "left");
-    callBack(world, "right");
-    while (queue.length > 0 && queue[0].tick <= s.tick) take(world, queue.shift()!.event);
-    move(world, "left");
-    move(world, "right");
+    // (every thing's shape is read once in the step: everything, above)
+    stepping = true;
+    shapesNow = null;
+    try {
+      clearStaleHold(world, "left");
+      clearStaleHold(world, "right");
+      callBack(world, "left");
+      callBack(world, "right");
+      while (queue.length > 0 && queue[0].tick <= s.tick) take(world, queue.shift()!.event);
+      move(world, "left");
+      move(world, "right");
+    } finally {
+      stepping = false;
+      shapesNow = null;
+    }
   };
   const input = (side: HandSide): HandInput => {
     const h = s[side];
