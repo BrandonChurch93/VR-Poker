@@ -25,6 +25,7 @@ import {
   HOVER,
   mouseHands,
   mouseKeys,
+  playersOwn,
   pressReachesAsNow,
 } from "../src/hands/sources/mouse";
 import { tablePort } from "../src/hands/table-port";
@@ -193,6 +194,8 @@ describe("a press of the mouse hand stays on its arm (ruling B1275)", () => {
         let pressed = 0;
         for (const shape of onePerPlace(all)) {
           if (pressReachesAsNow(tablePort, b.world, shape, side)) continue;
+          // his own glass goes to the hand nearer it (ruling B1286, 1): tests/hands.mouse-reach.test.ts holds that
+          if (playersOwn(tablePort, b.world, shape)) continue;
           if (dist(graspPose(side, config, shape).p, b.S) <= ARM_M) continue;
           const r = b.press(shape.id);
           if (!r.aimed) continue; // not in the frame from the seat: the pointer cannot be put on it
@@ -239,11 +242,9 @@ describe("a press of the mouse hand stays on its arm (ruling B1275)", () => {
               `${say} farthest ${r.farthestM.toFixed(3)} took ${r.took} moved ${r.movedMm.toFixed(1)}`,
             );
           expect(r.aimed, `${say}: in the frame`).toBe(true);
-          // MEASURED, and not this ruling's doing (the roll is on the list and is reached for as before): the right
-          // hand, reaching across for the roll at the player's left, pushes it about 205 mm and does not take it.
-          // Held here as it is, so that a mend shows; named to the lead with this commit.
-          const across = side === "right" && id === "roll.You.0";
-          expect(r.took, `${say}: taken as it was`).toBe(!across);
+          // the roll at the player's left, pressed with the mouse on the right hand, was pushed about 205 mm and not
+          // taken; by ruling B1286 (1) the nearer hand takes it now, so every one of them is taken
+          expect(r.took, `${say}: taken`).toBe(true);
           expect(r.holdsAfter, `${say}: the hand is empty after`).toBeNull();
         }
       }

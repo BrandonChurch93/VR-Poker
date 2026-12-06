@@ -1,0 +1,483 @@
+// THE PLAYER'S REACH BY THE MOUSE (the lead's rulings B1286 and B1295 (3) (i), Dec 5, 2026).
+// The arm as drawn is 0.56 m (SLEEVE.upperArmM + SLEEVE.forearmM). Past it the shoulders lean toward the thing by
+// up to 0.15 m, so the wrist's bound is 0.71 m from the shoulder at rest. The bar here, in the world's numbers, on
+// the real engine and the real table, with the mouse on the right hand and on the left:
+//   1. his own things on the table (his stacks, his roll, the keys, the house card, the ranking card, his own
+//      glass) are taken by the hand whose grasp is the nearer, when that hand is free; and at no tick of the press
+//      is either wrist past the bound;
+//   2. with the nearer hand busy, a thing whose grasp lies past the bound for the hand the mouse is on is not
+//      reached for, and does not move;
+//   3. a carried thing with no way of its own (the roll, the keys, the house card, his own glass) is not let go by
+//      the bound: with the pointer far across the table and the button held, the wrist stays at the bound with the
+//      thing in the hand; a carried stack, which has a way, is let go there; at no tick is a wrist past the bound;
+//   4. put down with the pointer far across the table, the thing is laid no farther than the bound allows;
+//   5. his own glass is not pushed (B1286, 5): not by the idle hand that follows the pointer onto it, and not by
+//      the hand sent for it;
+//   6. the way back (?handsHover=0, HOVER.onArm false): a carry goes where it went.
+// 2, 3 and 4 are behind the bound's flag (BOUND.on, `?handsBound=1`), which is OFF in the page: with it on, the
+// moves of kit/02 that end past the line fail (tests/hands.mouse.test.ts and two more), and the lead rules. 1 and 5
+// hold with the flag off and on, and are run both ways here. With the flag off a carried stack goes past the line
+// in the hand, as it did (the last case).
+import { afterEach, describe, expect, it } from "vitest";
+import { config } from "../src/core/config";
+import { createEngine } from "../src/core/engine";
+import { makeSystems } from "../src/core/systems";
+import type { HandSide, Vec3 } from "../src/core/world";
+import { HAND_SIDES } from "../src/core/world";
+import { dist } from "../src/hands/math";
+import { graspPose } from "../src/hands/poses";
+import { SLEEVE, shoulderOf } from "../src/hands/sleeve";
+import {
+  BOUND,
+  HOVER,
+  PUSH,
+  mouseHands,
+  mouseKeys,
+} from "../src/hands/sources/mouse";
+import { HAND } from "../src/scenes/table/queries";
+import { tablePort } from "../src/hands/table-port";
+
+const LONG = 120_000;
+const hz = config.clock.tickHz;
+const ARM_M = SLEEVE.upperArmM + SLEEVE.forearmM;
+/** The ruling's own numbers: 0.56 m of arm and 0.15 m of lean. */
+const BOUND_M = ARM_M + 0.15;
+const switchCode = mouseKeys.keys.find((k) => k.do === "switch")!.codes[0];
+const other = (side: HandSide): HandSide =>
+  side === "left" ? "right" : "left";
+
+const bench = (side: HandSide) => {
+  const { systems } = makeSystems({ playerByHands: true });
+  const engine = createEngine({ seed: 2, systems });
+  const world = engine.world;
+  const mouse = mouseHands(config, tablePort);
+  engine.setSource(mouse);
+  for (let i = 0; i < hz * 120 && !(world.game.pending?.actor === "You"); i++)
+    engine.step(1);
+  expect(world.game.pending).toEqual({ actor: "You", what: "ante" });
+  const switchHands = () => {
+    mouse.push(world.tick, { type: "key", code: switchCode, down: true });
+    engine.step(3);
+    mouse.push(world.tick, { type: "key", code: switchCode, down: false });
+    engine.step(18);
+  };
+  if (mouse.active() !== side) switchHands();
+  expect(mouse.active()).toBe(side);
+  let farthestM = 0;
+  // HIS GLASS MOVES 0 MM UNLESS A HAND HAS CLOSED ON IT (ruling B1307, 4). Where it stands with no hand on it is
+  // kept; once a hand has held it and put it down, where it then comes to rest is kept instead.
+  const glassAt = (): Vec3 =>
+    [...tablePort.shape(world, "glass.You")!.p] as Vec3;
+  const glassHeld = () =>
+    world.hands.left.holds === "glass.You" ||
+    world.hands.right.holds === "glass.You";
+  let glassStood: Vec3 | null = glassAt();
+  let glassWas = glassAt();
+  let glassPushedMm = 0;
+  let glassSettling = 0;
+  const step = (n = 1) => {
+    for (let i = 0; i < n; i++) {
+      engine.step(1);
+      const now = glassAt();
+      if (glassHeld()) {
+        glassStood = null;
+        glassSettling = 0;
+      } else if (glassStood === null) {
+        // put down: it comes to rest (still for 30 ticks, or 2 s gone), and stands there from then on
+        glassSettling = dist(now, glassWas) === 0 ? glassSettling + 1 : 0;
+        if (glassSettling >= 30) glassStood = now;
+      } else
+        glassPushedMm = Math.max(glassPushedMm, dist(now, glassStood) * 1000);
+      glassWas = now;
+      for (const x of HAND_SIDES)
+        farthestM = Math.max(
+          farthestM,
+          dist(world.hands[x].wrist.p, shoulderOf(x, config)),
+        );
+    }
+  };
+  let x = 0;
+  let y = -0.2;
+  const to = (point: Vec3, seconds: number): boolean => {
+    const s = mouse.screenOf(point);
+    if (!s || Math.abs(s[0]) > 1 || Math.abs(s[1]) > 1) return false;
+    const steps = Math.max(1, Math.round(seconds * hz));
+    const x0 = x;
+    const y0 = y;
+    for (let i = 1; i <= steps; i++) {
+      const u = i / steps;
+      x = x0 + (s[0] - x0) * u;
+      y = y0 + (s[1] - y0) * u;
+      mouse.push(world.tick, { type: "move", x, y });
+      step(1);
+    }
+    return true;
+  };
+  const aim = (id: string): boolean => {
+    let aimed = true;
+    for (const seconds of [0.3, 0.15, 0.1]) {
+      aimed = to(tablePort.shape(world, id)!.p, seconds) && aimed;
+      step(12);
+    }
+    return aimed;
+  };
+  const from = (hand: HandSide, id: string) =>
+    dist(
+      graspPose(hand, config, tablePort.shape(world, id)!).p,
+      shoulderOf(hand, config),
+    );
+  const holder = (id: string): HandSide | null =>
+    world.hands.left.holds === id
+      ? "left"
+      : world.hands.right.holds === id
+        ? "right"
+        : null;
+  /** The pointer on the thing and the button down until a hand has it (or `ticks` have gone). */
+  const take = (id: string, ticks = 300): HandSide | null => {
+    aim(id);
+    mouse.push(world.tick, { type: "down" });
+    for (let i = 0; i < ticks && holder(id) === null; i++) step(1);
+    step(30); // the grip blends in and the hand comes up
+    return holder(id);
+  };
+  const up = () => {
+    mouse.push(world.tick, { type: "up" });
+    for (
+      let i = 0;
+      i < 400 &&
+      (i < 30 ||
+        world.hands.left.holds !== null ||
+        world.hands.right.holds !== null);
+      i++
+    )
+      step(1);
+    step(40);
+  };
+  return {
+    engine,
+    world,
+    mouse,
+    step,
+    to,
+    aim,
+    take,
+    up,
+    from,
+    holder,
+    switchHands,
+    farthest: () => farthestM,
+    glassPushedMm: () => glassPushedMm,
+  };
+};
+
+/** His own things at their farthest places: the stack whose nearer grasp is the farthest, and the five others. */
+const ownThings = (b: ReturnType<typeof bench>): string[] => {
+  const stacks = tablePort
+    .playerMoney(b.world)
+    .map((m) => m.id)
+    .filter((id) => id.startsWith("stack."));
+  const nearer = (id: string) =>
+    Math.min(b.from("left", id), b.from("right", id));
+  const farStack = [...stacks].sort((p, q) => nearer(q) - nearer(p))[0];
+  const roll = tablePort
+    .playerMoney(b.world)
+    .find((m) => m.id.startsWith("roll."))!.id;
+  const kind = (k: string) =>
+    tablePort.all(b.world).find((s) => s.kind === k)!.id;
+  return [
+    farStack,
+    roll,
+    kind("keys"),
+    kind("house_card"),
+    kind("ranking_card"),
+    "glass.You",
+  ];
+};
+/** A place far across the table, in the frame from the seat: where Sal's glass stands. */
+const farPlace = (b: ReturnType<typeof bench>): Vec3 =>
+  [...tablePort.shape(b.world, "glass.Sal")!.p] as Vec3;
+
+describe("the player's reach by the mouse: the nearer hand, and the bound of 0.71 m (rulings B1286, B1295)", () => {
+  const was = HOVER.onArm;
+  const wasBound = BOUND.on;
+  afterEach(() => {
+    HOVER.onArm = was;
+    BOUND.on = wasBound;
+  });
+
+  it.each([false, true])(
+    "each of his own things is taken by the hand nearer it, and no wrist goes past the bound (the bound's flag on: %s)",
+    (bound) => {
+      HOVER.onArm = true;
+      BOUND.on = bound;
+      for (const side of HAND_SIDES) {
+        const ids = ownThings(bench(side));
+        expect(ids.length).toBe(6);
+        for (const id of ids) {
+          const b = bench(side);
+          const o = other(side);
+          const want: HandSide =
+            b.from(o, id) < b.from(side, id) - 1e-9 ? o : side;
+          const nearM = b.from(want, id);
+          const say = `mouse on the ${side} hand, ${id} (grasp left ${b.from("left", id).toFixed(3)} m, right ${b.from("right", id).toFixed(3)} m)`;
+          expect(nearM, `${say}: the nearer grasp, metres`).toBeLessThanOrEqual(
+            BOUND_M,
+          );
+          const by = b.take(id);
+          if (process.env.REACH_ROWS)
+            console.log(
+              `${say} taken by ${by} farthest ${b.farthest().toFixed(4)}`,
+            );
+          expect(by, `${say}: taken by`).toBe(want);
+          expect(
+            b.mouse.active(),
+            `${say}: the hand the mouse then moves`,
+          ).toBe(want);
+          b.up();
+          expect(b.holder(id), `${say}: put down again`).toBeNull();
+          expect(
+            b.farthest(),
+            `${say}: the farthest a wrist stood from its shoulder, metres`,
+          ).toBeLessThanOrEqual(BOUND_M + 1e-6);
+          expect(
+            b.glassPushedMm(),
+            "his glass moved with no hand closed on it, mm",
+          ).toBe(0);
+        }
+      }
+    },
+    LONG,
+  );
+
+  it(
+    "the nearer hand busy: a thing past the bound for the mouse's hand is not reached for and does not move",
+    () => {
+      HOVER.onArm = true;
+      BOUND.on = true;
+      const b = bench("left");
+      const keys = tablePort.all(b.world).find((s) => s.kind === "keys")!.id;
+      expect(
+        b.from("right", keys),
+        "the keys from the right shoulder, metres",
+      ).toBeGreaterThan(BOUND_M);
+      const stack = tablePort.playerMoney(b.world)[0].id;
+      expect(b.take(stack)).toBe("left");
+      // the mouse goes over to the right hand; the left keeps the stack
+      b.mouse.push(b.world.tick, { type: "key", code: switchCode, down: true });
+      b.step(3);
+      b.mouse.push(b.world.tick, {
+        type: "key",
+        code: switchCode,
+        down: false,
+      });
+      b.mouse.push(b.world.tick, { type: "up" });
+      b.step(30);
+      expect(b.mouse.active()).toBe("right");
+      expect(b.world.hands.left.holds).toBe(stack);
+      b.aim(keys);
+      const lay = [...tablePort.shape(b.world, keys)!.p] as Vec3;
+      b.mouse.push(b.world.tick, { type: "down" });
+      b.step(200);
+      expect(b.holder(keys), "the keys taken by").toBeNull();
+      expect(b.world.hands.left.holds).toBe(stack);
+      b.mouse.push(b.world.tick, { type: "up" });
+      b.step(60);
+      expect(
+        dist(tablePort.shape(b.world, keys)!.p, lay) * 1000,
+        "the keys moved, mm",
+      ).toBe(0);
+      expect(
+        b.farthest(),
+        "the farthest a wrist stood from its shoulder, metres",
+      ).toBeLessThanOrEqual(BOUND_M + 1e-6);
+      expect(
+        b.glassPushedMm(),
+        "his glass moved with no hand closed on it, mm",
+      ).toBe(0);
+    },
+    LONG,
+  );
+
+  it(
+    "carried far across the table: a thing with no way of its own stays in the hand at the bound; a stack is let go there",
+    () => {
+      HOVER.onArm = true;
+      BOUND.on = true;
+      for (const side of HAND_SIDES) {
+        const ids = ownThings(bench(side));
+        for (const id of ids) {
+          const b = bench(side);
+          const lay = [...tablePort.shape(b.world, id)!.p] as Vec3;
+          const by = b.take(id);
+          const say = `mouse on the ${side} hand, ${id} in the ${by} hand`;
+          expect(by, `${say}: taken`).not.toBeNull();
+          const S = shoulderOf(by!, config);
+          // the pointer far across the table in 0.4 s, the button held 2 s more
+          expect(
+            b.to(farPlace(b), 0.4),
+            `${say}: the far place is in the frame`,
+          ).toBe(true);
+          b.step(2 * hz);
+          const wristM = dist(b.world.hands[by!].wrist.p, S);
+          const hasWay = id.startsWith("stack.");
+          if (process.env.REACH_ROWS)
+            console.log(
+              `${say}: farthest ${b.farthest().toFixed(4)} wrist now ${wristM.toFixed(4)} holds ${b.holder(id)} thing moved ${(dist(tablePort.shape(b.world, id)!.p, lay) * 1000).toFixed(0)} mm`,
+            );
+          expect(
+            b.farthest(),
+            `${say}: the farthest a wrist stood from its shoulder, metres`,
+          ).toBeLessThanOrEqual(BOUND_M + 1e-6);
+          expect(
+            b.glassPushedMm(),
+            "his glass moved with no hand closed on it, mm",
+          ).toBe(0);
+          if (hasWay) {
+            expect(
+              b.holder(id),
+              `${say}: a stack is let go at the bound`,
+            ).toBeNull();
+          } else if (id === "ranking_card" && b.holder(id) === null) {
+            // the ranking card has a way home from no farther than 0.15 m from its place (B1295, 3): let go at
+            // the bound, it was let go that near where it lay
+            expect(
+              Math.hypot(
+                tablePort.shape(b.world, id)!.p[0] - lay[0],
+                tablePort.shape(b.world, id)!.p[2] - lay[2],
+              ),
+              `${say}: let go this far from where it lay, metres`,
+            ).toBeLessThanOrEqual(0.15);
+          } else {
+            expect(b.holder(id), `${say}: not let go by the bound`).toBe(by);
+            // not held back short of the bound either: the hand went as far as the arm and the lean go
+            expect(
+              wristM,
+              `${say}: the wrist at the bound, metres`,
+            ).toBeGreaterThan(BOUND_M - 0.005);
+          }
+          // put down from there: laid no farther than the bound allows, the hand empty
+          b.up();
+          expect(b.holder(id), `${say}: put down`).toBeNull();
+          expect(
+            b.world.hands.left.holds ?? b.world.hands.right.holds,
+            `${say}: the hands empty`,
+          ).toBeNull();
+          expect(
+            b.farthest(),
+            `${say}: the farthest a wrist stood from its shoulder after the put-down, metres`,
+          ).toBeLessThanOrEqual(BOUND_M + 1e-6);
+          expect(
+            b.glassPushedMm(),
+            `${say}: his glass moved with no hand closed on it, mm`,
+          ).toBe(0);
+        }
+      }
+    },
+    LONG,
+  );
+
+  it.each([false, true])(
+    "his own glass is not pushed (B1286, 5): 0 mm by the idle hand that follows the pointer onto it, and 0 mm by the take, with the mouse on either hand (the bound's flag on: %s)",
+    (bound) => {
+      HOVER.onArm = true;
+      BOUND.on = bound;
+      // the numbers the hover keeps clear by are the table's own
+      expect(PUSH.grip).toEqual(HAND.gripOffset);
+      expect(PUSH.radiusM).toBe(HAND.pushRadiusM);
+      expect(PUSH.belowM).toBe(HAND.palmBelowM);
+      for (const side of HAND_SIDES) {
+        const b = bench(side);
+        const lay = [...tablePort.shape(b.world, "glass.You")!.p] as Vec3;
+        const movedMm = () =>
+          dist(tablePort.shape(b.world, "glass.You")!.p, lay) * 1000;
+        // the pointer onto the glass, across it and back, and round it
+        for (const [dx, dz] of [
+          [0, 0],
+          [0.12, -0.1],
+          [-0.12, 0.1],
+          [0, -0.12],
+          [0.1, 0.08],
+          [0, 0],
+        ]) {
+          b.to([lay[0] + dx, lay[1], lay[2] + dz], 0.25);
+          b.step(20);
+        }
+        expect(
+          movedMm(),
+          `mouse on the ${side} hand: the glass moved by the idle hand, mm`,
+        ).toBe(0);
+        // the button down on it: the glass has not moved across the felt on the tick a hand has it
+        b.aim("glass.You");
+        expect(
+          movedMm(),
+          `mouse on the ${side} hand: the glass moved by the pointer put on it again, mm`,
+        ).toBe(0);
+        b.mouse.push(b.world.tick, { type: "down" });
+        for (let i = 0; i < 300 && b.holder("glass.You") === null; i++) {
+          b.step(1);
+          if (b.holder("glass.You") === null)
+            expect(
+              movedMm(),
+              `mouse on the ${side} hand: the glass moved before a hand had it, mm`,
+            ).toBe(0);
+        }
+        expect(
+          b.holder("glass.You"),
+          `mouse on the ${side} hand: the glass taken by`,
+        ).toBe("right");
+        b.step(30);
+        b.up();
+        expect(b.holder("glass.You")).toBeNull();
+        expect(b.farthest()).toBeLessThanOrEqual(BOUND_M + 1e-6);
+        expect(
+          b.glassPushedMm(),
+          "his glass moved with no hand closed on it, mm",
+        ).toBe(0);
+      }
+    },
+    LONG,
+  );
+
+  it(
+    "the way back (?handsHover=0): with the flag off a carried thing goes where the pointer goes, as it did",
+    () => {
+      HOVER.onArm = false;
+      const b = bench("left");
+      const roll = tablePort
+        .playerMoney(b.world)
+        .find((m) => m.id.startsWith("roll."))!.id;
+      expect(b.take(roll)).toBe("left");
+      b.to(farPlace(b), 0.4);
+      b.step(2 * hz);
+      expect(b.holder(roll)).toBe("left");
+      expect(b.farthest()).toBeGreaterThan(1.0);
+      expect(
+        b.glassPushedMm(),
+        "his glass moved with no hand closed on it, mm",
+      ).toBe(0);
+    },
+    LONG,
+  );
+
+  it(
+    "with the bound's flag off, as the page runs it: a carried stack goes to the pot in the hand, as it did",
+    () => {
+      HOVER.onArm = true;
+      BOUND.on = false;
+      const b = bench("left");
+      const stack = tablePort
+        .playerMoney(b.world)
+        .find((m) => m.id.startsWith("stack."))!.id;
+      expect(b.take(stack)).toBe("left");
+      b.to(farPlace(b), 0.4);
+      b.step(2 * hz);
+      expect(b.holder(stack)).toBe("left");
+      expect(b.farthest()).toBeGreaterThan(BOUND_M);
+      expect(
+        b.glassPushedMm(),
+        "his glass moved with no hand closed on it, mm",
+      ).toBe(0);
+    },
+    LONG,
+  );
+});
