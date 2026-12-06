@@ -1,0 +1,148 @@
+{
+ "file": "vince-head.rough.ears.bound.glb",
+ "what": "pits: the nearest thing lies more than deepMm behind Brandon's surface, or nothing is there",
+ "deepMm": 3.0,
+ "box_zy_mm": [
+  -175.0,
+  -80.0,
+  -88.0,
+  30.0
+ ],
+ "dotsAMm": 10.0,
+ "sides": {
+  "hisLeft yaw 0": {
+   "shutInPlaces": 26,
+   "theirAreaMm2": 207.2,
+   "ofThatWithNothingThereMm2": 0.0,
+   "theLargest": [
+    {
+     "mm2": 54.5,
+     "y": -35.3,
+     "acrossMm": 39.8
+    },
+    {
+     "mm2": 46.18,
+     "y": -76.7,
+     "acrossMm": -16.1
+    },
+    {
+     "mm2": 35.74,
+     "y": 25.8,
+     "acrossMm": -21.7
+    },
+    {
+     "mm2": 30.56,
+     "y": -77.4,
+     "acrossMm": -23.9
+    },
+    {
+     "mm2": 15.38,
+     "y": -22.2,
+     "acrossMm": 34.3
+    },
+    {
+     "mm2": 14.61,
+     "y": -77.5,
+     "acrossMm": 31.1
+    },
+    {
+     "mm2": 3.37,
+     "y": -60.4,
+     "acrossMm": -16.0
+    },
+    {
+     "mm2": 2.16,
+     "y": 3.5,
+     "acrossMm": -29.5
+    },
+    {
+     "mm2": 1.43,
+     "y": 26.4,
+     "acrossMm": -6.7
+    },
+    {
+     "mm2": 1.11,
+     "y": 12.5,
+     "acrossMm": 24.5
+    },
+    {
+     "mm2": 0.53,
+     "y": -42.8,
+     "acrossMm": -28.6
+    },
+    {
+     "mm2": 0.23,
+     "y": 13.0,
+     "acrossMm": -19.8
+    }
+   ]
+  },
+  "hisRight yaw 0": {
+   "shutInPlaces": 32,
+   "theirAreaMm2": 149.33,
+   "ofThatWithNothingThereMm2": 0.0,
+   "theLargest": [
+    {
+     "mm2": 65.73,
+     "y": -76.5,
+     "acrossMm": -16.4
+    },
+    {
+     "mm2": 24.29,
+     "y": 28.0,
+     "acrossMm": -12.4
+    },
+    {
+     "mm2": 20.95,
+     "y": -35.1,
+     "acrossMm": 39.4
+    },
+    {
+     "mm2": 11.78,
+     "y": -78.2,
+     "acrossMm": 29.5
+    },
+    {
+     "mm2": 7.67,
+     "y": -77.8,
+     "acrossMm": -25.3
+    },
+    {
+     "mm2": 3.26,
+     "y": 14.3,
+     "acrossMm": 29.2
+    },
+    {
+     "mm2": 2.94,
+     "y": 7.6,
+     "acrossMm": -25.0
+    },
+    {
+     "mm2": 2.57,
+     "y": 5.7,
+     "acrossMm": 32.2
+    },
+    {
+     "mm2": 2.07,
+     "y": -63.6,
+     "acrossMm": -41.5
+    },
+    {
+     "mm2": 1.96,
+     "y": 15.9,
+     "acrossMm": -5.2
+    },
+    {
+     "mm2": 1.61,
+     "y": -73.2,
+     "acrossMm": -42.8
+    },
+    {
+     "mm2": 1.2,
+     "y": 13.5,
+     "acrossMm": -26.2
+    }
+   ]
+  }
+ }
+}

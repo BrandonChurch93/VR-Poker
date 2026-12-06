@@ -77,3 +77,20 @@ if [ -n "$R3" ]; then
   python3 -B $T/ear_slits.py $S/vince-head.rough.ears.bound.glb --box -175,-90,-88,30 --yaws 0,-35,35,14,44,74,-30.04,29.10 > $S/slits.final.json
   python3 -B $T/ear_hand.py --name vince --tier rough --work $W --ears $S/vince_ears.rough.npz --head $HR --frames $F --key vince.rough --out ${HAND:-/tmp/earp/hand/vince3}
 fi
+
+# ---- B1331 (5) (after 11:09 PM MT, Dec 5): the two places of the piece behind his right helix's top. Run with R4=1 after R3=1 (the piece of R3 in $S).
+if [ -n "$R4" ]; then
+  HM="--his /tmp/tripo/vince --hairKept pipeline/look/bench/donnie_hair/tripo/vince.hair.kept.npz"; HR=$H/vince-head.rough.glb; S=${S3:-/tmp/earp/vr}; ST=${ST:-/tmp/earp/st/vr}
+  python3 -B $T/ear_outline.py --ears $S/vince_ears.rough.npz --his /tmp/tripo/vince --frames $F --key vince.rough --at "hisRight:-20,17,-168,-128;hisLeft:-20,17,-168,-128;hisRight:-69.5,-66.5,-143.5,-139" --rounds 3 --turn 0.5 --face 0.15 --endsAt "hisRight:3,14,-161,-146;hisLeft:-23,20,-171,-125" --json $S/outline.json
+  python3 -B $T/ear_in_head.py --head $HR --tier rough --work $W --ears $S/vince_ears.rough.npz --grow 1 --follow bound --out $S/vince-head.rough.ears.bound.glb --json $S/in_head.r4.json
+  python3 -B $T/ear_slits.py $S/vince-head.rough.ears.bound.glb --box -175,-90,-88,30 --yaws 0,-35,35,14,44,74,-30.04,29.10 > $S/slits.r4.json
+  python3 -B $T/ear_pits.py $S/vince-head.rough.ears.bound.glb --his /tmp/tripo/vince --frames $F --key vince.rough --box -175,-80,-88,30 --yaws 0 --cache /tmp/earp/pc > $S/pits.r4.json
+  for least in 5 0.3; do python3 -B $T/ear_pit_trace.py $S/vince-head.rough.ears.bound.glb --ears $S/vince_ears.rough.npz --his /tmp/tripo/vince --frames $F --key vince.rough --box -175,-80,-88,30 --cache /tmp/earp/pc --least $least > $S/trace.r4.$least.json; done
+  python3 -B $T/ear_shards.py --head $HR --tier rough --work $W $HM --ears $S/vince_ears.rough.npz --json $S/shards.r4.json
+  export ST EARVIEWS=side:0:0,toPlayer:-30.04:1.38,toSal:29.10:1.70
+  for e in earL earR; do ONLY=$e sh $T/seat_man.sh vince rough.new vince.rough --file $S/vince-head.rough.ears.bound.glb; done
+  python3 -B $T/ear_plug_seen.py $S/vince-head.rough.ears.bound.glb --ears $S/vince_ears.rough.npz --stills $ST --tag rough.new.earL --json $ST/rough.new.earL.seat.json --frames $F --key vince.rough --eye 0.0,0.6083,0.2166 > $S/plug_seen.r4.json
+  mkdir -p ${HAND:-/tmp/earp/hand/vince4}; python3 -B $T/ear_hand.py --name vince --tier rough --work $W --ears $S/vince_ears.rough.npz --head $HR --frames $F --key vince.rough --out ${HAND:-/tmp/earp/hand/vince4}
+  # B1278 (3): how each head's hair triangles hold their picture
+  for k in vince.rough vince.film donnie.rough; do python3 -B $T/hair_stretch.py $T $H/${k%.*}-head.${k#*.}.glb /tmp/tripo/${k%.*} $F $k; done
+fi

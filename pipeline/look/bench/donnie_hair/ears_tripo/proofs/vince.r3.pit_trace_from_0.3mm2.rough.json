@@ -1,0 +1,2317 @@
+{
+ "tool": "ear_pit_trace.py",
+ "file": "vince-head.rough.ears.bound.glb",
+ "deepMm": 3.0,
+ "leastMm2": 0.3,
+ "capPart": 6,
+ "box_zy_mm": [
+  -175.0,
+  -80.0,
+  -88.0,
+  30.0
+ ],
+ "sides": {
+  "hisLeft": [
+   {
+    "mm2": 35.74,
+    "y": 25.8,
+    "z": -153.2,
+    "boxMm": {
+     "y": [
+      19.9,
+      30.0
+     ],
+     "z": [
+      -157.2,
+      -148.3
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "hair cap": 21.33,
+     "cap and skin mixed": 13.3,
+     "head's skin": 1.11
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 3.28,
+     "worst": 3.59,
+     "worstAt": {
+      "y": 24.8,
+      "z": -156.6
+     },
+     "worstIs": "hair cap"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 3574,
+     "ofThoseHisHair": 3574,
+     "kinds": {
+      "2": 3574
+     }
+    },
+    "eachKindThere": {
+     "hair cap": {
+      "facingTheEye": {
+       "mm2": 35.74,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.4,
+        4.33
+       ]
+      },
+      "anyFacing": {
+       "mm2": 35.74,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.4,
+        4.33
+       ]
+      }
+     },
+     "cap and skin mixed": {
+      "facingTheEye": {
+       "mm2": 28.23,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.35,
+        4.32
+       ]
+      },
+      "anyFacing": {
+       "mm2": 28.23,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.35,
+        4.32
+       ]
+      }
+     },
+     "head's skin": {
+      "facingTheEye": {
+       "mm2": 7.51,
+       "behindHisSurfaceMm_least_median_most": [
+        3.22,
+        3.83,
+        4.4
+       ]
+      },
+      "anyFacing": {
+       "mm2": 7.51,
+       "behindHisSurfaceMm_least_median_most": [
+        3.22,
+        3.83,
+        4.4
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mm2": 1.43,
+    "y": 26.4,
+    "z": -138.2,
+    "boxMm": {
+     "y": [
+      25.5,
+      27.3
+     ],
+     "z": [
+      -139.3,
+      -136.5
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "hair cap": 1.43
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 3.9,
+     "worst": 4.08,
+     "worstAt": {
+      "y": 26.2,
+      "z": -139.3
+     },
+     "worstIs": "hair cap"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 143,
+     "ofThoseHisHair": 143,
+     "kinds": {
+      "2": 143
+     }
+    },
+    "eachKindThere": {
+     "hair cap": {
+      "facingTheEye": {
+       "mm2": 1.43,
+       "behindHisSurfaceMm_least_median_most": [
+        3.14,
+        3.9,
+        4.08
+       ]
+      },
+      "anyFacing": {
+       "mm2": 1.43,
+       "behindHisSurfaceMm_least_median_most": [
+        3.14,
+        3.9,
+        4.08
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mm2": 0.93,
+    "y": 11.7,
+    "z": -152.9,
+    "boxMm": {
+     "y": [
+      10.2,
+      13.2
+     ],
+     "z": [
+      -154.7,
+      -151.0
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "piece": 0.93
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 9.44,
+     "worst": 10.14,
+     "worstAt": {
+      "y": 11.1,
+      "z": -153.5
+     },
+     "worstIs": "piece"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 93,
+     "ofThoseHisHair": 0,
+     "kinds": {
+      "1": 93
+     }
+    },
+    "eachKindThere": {
+     "piece": {
+      "facingTheEye": {
+       "mm2": 0.93,
+       "behindHisSurfaceMm_least_median_most": [
+        8.11,
+        9.44,
+        10.14
+       ]
+      },
+      "anyFacing": {
+       "mm2": 0.93,
+       "behindHisSurfaceMm_least_median_most": [
+        8.11,
+        9.44,
+        10.14
+       ]
+      }
+     },
+     "hair cap": {
+      "facingTheEye": {
+       "mm2": 0.93,
+       "behindHisSurfaceMm_least_median_most": [
+        13.8,
+        15.21,
+        15.94
+       ]
+      },
+      "anyFacing": {
+       "mm2": 0.93,
+       "behindHisSurfaceMm_least_median_most": [
+        13.8,
+        15.21,
+        15.94
+       ]
+      }
+     },
+     "cap and skin mixed": {
+      "facingTheEye": {
+       "mm2": 0.19,
+       "behindHisSurfaceMm_least_median_most": [
+        9.21,
+        10.05,
+        10.76
+       ]
+      },
+      "anyFacing": {
+       "mm2": 0.19,
+       "behindHisSurfaceMm_least_median_most": [
+        9.21,
+        10.05,
+        10.76
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mm2": 1.11,
+    "y": 12.5,
+    "z": -107.0,
+    "boxMm": {
+     "y": [
+      11.5,
+      13.1
+     ],
+     "z": [
+      -108.7,
+      -105.4
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "hair cap": 1.11
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 3.2,
+     "worst": 3.49,
+     "worstAt": {
+      "y": 13.0,
+      "z": -108.6
+     },
+     "worstIs": "hair cap"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 111,
+     "ofThoseHisHair": 111,
+     "kinds": {
+      "2": 111
+     }
+    },
+    "eachKindThere": {
+     "hair cap": {
+      "facingTheEye": {
+       "mm2": 1.11,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.2,
+        3.49
+       ]
+      },
+      "anyFacing": {
+       "mm2": 1.11,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.2,
+        3.49
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mm2": 2.16,
+    "y": 3.5,
+    "z": -161.0,
+    "boxMm": {
+     "y": [
+      0.4,
+      6.5
+     ],
+     "z": [
+      -161.9,
+      -159.8
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "hair cap": 2.16
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 3.36,
+     "worst": 3.74,
+     "worstAt": {
+      "y": 4.1,
+      "z": -160.6
+     },
+     "worstIs": "hair cap"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 216,
+     "ofThoseHisHair": 216,
+     "kinds": {
+      "2": 216
+     }
+    },
+    "eachKindThere": {
+     "hair cap": {
+      "facingTheEye": {
+       "mm2": 2.16,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.36,
+        3.74
+       ]
+      },
+      "anyFacing": {
+       "mm2": 2.16,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.36,
+        3.74
+       ]
+      }
+     },
+     "head's skin": {
+      "facingTheEye": {
+       "mm2": 2.16,
+       "behindHisSurfaceMm_least_median_most": [
+        4.87,
+        5.35,
+        5.54
+       ]
+      },
+      "anyFacing": {
+       "mm2": 2.16,
+       "behindHisSurfaceMm_least_median_most": [
+        4.87,
+        5.35,
+        5.54
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mm2": 0.38,
+    "y": 1.9,
+    "z": -160.6,
+    "boxMm": {
+     "y": [
+      0.6,
+      3.1
+     ],
+     "z": [
+      -161.2,
+      -160.0
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "piece": 0.38
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 12.71,
+     "worst": 13.64,
+     "worstAt": {
+      "y": 1.2,
+      "z": -160.9
+     },
+     "worstIs": "piece"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 38,
+     "ofThoseHisHair": 0,
+     "kinds": {
+      "1": 38
+     }
+    },
+    "eachKindThere": {
+     "piece": {
+      "facingTheEye": {
+       "mm2": 0.38,
+       "behindHisSurfaceMm_least_median_most": [
+        11.45,
+        12.71,
+        13.64
+       ]
+      },
+      "anyFacing": {
+       "mm2": 0.38,
+       "behindHisSurfaceMm_least_median_most": [
+        11.45,
+        12.71,
+        13.64
+       ]
+      }
+     },
+     "hair cap": {
+      "facingTheEye": {
+       "mm2": 0.38,
+       "behindHisSurfaceMm_least_median_most": [
+        14.89,
+        16.02,
+        16.69
+       ]
+      },
+      "anyFacing": {
+       "mm2": 0.38,
+       "behindHisSurfaceMm_least_median_most": [
+        14.89,
+        16.02,
+        16.69
+       ]
+      }
+     },
+     "cap and skin mixed": {
+      "facingTheEye": {
+       "mm2": 0.05,
+       "behindHisSurfaceMm_least_median_most": [
+        16.8,
+        17.19,
+        17.56
+       ]
+      },
+      "anyFacing": {
+       "mm2": 0.05,
+       "behindHisSurfaceMm_least_median_most": [
+        16.8,
+        17.19,
+        17.56
+       ]
+      }
+     },
+     "head's skin": {
+      "facingTheEye": {
+       "mm2": 0.12,
+       "behindHisSurfaceMm_least_median_most": [
+        16.88,
+        17.53,
+        17.95
+       ]
+      },
+      "anyFacing": {
+       "mm2": 0.12,
+       "behindHisSurfaceMm_least_median_most": [
+        16.88,
+        17.53,
+        17.95
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mm2": 0.31,
+    "y": -6.1,
+    "z": -163.4,
+    "boxMm": {
+     "y": [
+      -7.3,
+      -5.1
+     ],
+     "z": [
+      -163.5,
+      -163.3
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "piece": 0.25,
+     "hair cap": 0.06
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 16.63,
+     "worst": 17.2,
+     "worstAt": {
+      "y": -6.4,
+      "z": -163.4
+     },
+     "worstIs": "piece"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 31,
+     "ofThoseHisHair": 0,
+     "kinds": {
+      "1": 31
+     }
+    },
+    "eachKindThere": {
+     "piece": {
+      "facingTheEye": {
+       "mm2": 0.31,
+       "behindHisSurfaceMm_least_median_most": [
+        15.49,
+        16.63,
+        17.2
+       ]
+      },
+      "anyFacing": {
+       "mm2": 0.31,
+       "behindHisSurfaceMm_least_median_most": [
+        15.49,
+        16.63,
+        17.2
+       ]
+      }
+     },
+     "hair cap": {
+      "facingTheEye": {
+       "mm2": 0.31,
+       "behindHisSurfaceMm_least_median_most": [
+        16.07,
+        16.81,
+        17.37
+       ]
+      },
+      "anyFacing": {
+       "mm2": 0.31,
+       "behindHisSurfaceMm_least_median_most": [
+        16.07,
+        16.81,
+        17.37
+       ]
+      }
+     },
+     "head's skin": {
+      "facingTheEye": {
+       "mm2": 0.31,
+       "behindHisSurfaceMm_least_median_most": [
+        20.45,
+        21.5,
+        22.0
+       ]
+      },
+      "anyFacing": {
+       "mm2": 0.31,
+       "behindHisSurfaceMm_least_median_most": [
+        20.45,
+        21.5,
+        22.0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mm2": 1.07,
+    "y": -11.2,
+    "z": -164.0,
+    "boxMm": {
+     "y": [
+      -14.8,
+      -7.6
+     ],
+     "z": [
+      -164.4,
+      -163.6
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "piece": 0.82,
+     "hair cap": 0.25
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 17.33,
+     "worst": 18.37,
+     "worstAt": {
+      "y": -14.0,
+      "z": -164.3
+     },
+     "worstIs": "piece"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 107,
+     "ofThoseHisHair": 0,
+     "kinds": {
+      "1": 107
+     }
+    },
+    "eachKindThere": {
+     "piece": {
+      "facingTheEye": {
+       "mm2": 1.07,
+       "behindHisSurfaceMm_least_median_most": [
+        15.96,
+        17.36,
+        18.37
+       ]
+      },
+      "anyFacing": {
+       "mm2": 1.07,
+       "behindHisSurfaceMm_least_median_most": [
+        15.96,
+        17.36,
+        18.37
+       ]
+      }
+     },
+     "hair cap": {
+      "facingTheEye": {
+       "mm2": 1.07,
+       "behindHisSurfaceMm_least_median_most": [
+        15.92,
+        17.5,
+        18.74
+       ]
+      },
+      "anyFacing": {
+       "mm2": 1.07,
+       "behindHisSurfaceMm_least_median_most": [
+        15.92,
+        17.5,
+        18.74
+       ]
+      }
+     },
+     "head's skin": {
+      "facingTheEye": {
+       "mm2": 1.07,
+       "behindHisSurfaceMm_least_median_most": [
+        20.68,
+        21.86,
+        22.68
+       ]
+      },
+      "anyFacing": {
+       "mm2": 1.07,
+       "behindHisSurfaceMm_least_median_most": [
+        20.68,
+        21.86,
+        22.68
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mm2": 15.38,
+    "y": -22.2,
+    "z": -97.2,
+    "boxMm": {
+     "y": [
+      -25.4,
+      -17.1
+     ],
+     "z": [
+      -98.6,
+      -95.5
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "hair cap": 8.91,
+     "head's skin": 6.47
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 3.35,
+     "worst": 3.97,
+     "worstAt": {
+      "y": -23.3,
+      "z": -97.5
+     },
+     "worstIs": "hair cap"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 1538,
+     "ofThoseHisHair": 1538,
+     "kinds": {
+      "2": 1538
+     }
+    },
+    "eachKindThere": {
+     "hair cap": {
+      "facingTheEye": {
+       "mm2": 15.38,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.56,
+        3.98
+       ]
+      },
+      "anyFacing": {
+       "mm2": 15.38,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.56,
+        3.98
+       ]
+      }
+     },
+     "head's skin": {
+      "facingTheEye": {
+       "mm2": 15.38,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.73,
+        4.87
+       ]
+      },
+      "anyFacing": {
+       "mm2": 15.38,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.73,
+        4.87
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mm2": 54.5,
+    "y": -35.3,
+    "z": -91.7,
+    "boxMm": {
+     "y": [
+      -41.6,
+      -27.4
+     ],
+     "z": [
+      -95.5,
+      -88.1
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "hair cap": 14.99,
+     "head's skin": 39.51
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 3.75,
+     "worst": 5.25,
+     "worstAt": {
+      "y": -35.6,
+      "z": -88.1
+     },
+     "worstIs": "head's skin"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 5450,
+     "ofThoseHisHair": 5450,
+     "kinds": {
+      "2": 5450
+     }
+    },
+    "eachKindThere": {
+     "hair cap": {
+      "facingTheEye": {
+       "mm2": 50.57,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        4.95,
+        9.21
+       ]
+      },
+      "anyFacing": {
+       "mm2": 50.57,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        4.95,
+        9.21
+       ]
+      }
+     },
+     "head's skin": {
+      "facingTheEye": {
+       "mm2": 54.5,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        4.01,
+        5.72
+       ]
+      },
+      "anyFacing": {
+       "mm2": 54.5,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        4.01,
+        5.72
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mm2": 0.53,
+    "y": -42.8,
+    "z": -160.1,
+    "boxMm": {
+     "y": [
+      -44.5,
+      -41.1
+     ],
+     "z": [
+      -160.8,
+      -159.3
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "hair cap": 0.53
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 24.21,
+     "worst": 24.59,
+     "worstAt": {
+      "y": -43.0,
+      "z": -159.9
+     },
+     "worstIs": "hair cap"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 53,
+     "ofThoseHisHair": 0,
+     "kinds": {
+      "1": 53
+     }
+    },
+    "eachKindThere": {
+     "hair cap": {
+      "facingTheEye": {
+       "mm2": 0.53,
+       "behindHisSurfaceMm_least_median_most": [
+        23.63,
+        24.21,
+        24.59
+       ]
+      },
+      "anyFacing": {
+       "mm2": 0.53,
+       "behindHisSurfaceMm_least_median_most": [
+        23.63,
+        24.21,
+        24.59
+       ]
+      }
+     },
+     "head's skin": {
+      "facingTheEye": {
+       "mm2": 0.53,
+       "behindHisSurfaceMm_least_median_most": [
+        25.29,
+        26.32,
+        27.09
+       ]
+      },
+      "anyFacing": {
+       "mm2": 0.53,
+       "behindHisSurfaceMm_least_median_most": [
+        25.29,
+        26.32,
+        27.09
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mm2": 3.37,
+    "y": -60.4,
+    "z": -147.5,
+    "boxMm": {
+     "y": [
+      -64.0,
+      -56.4
+     ],
+     "z": [
+      -151.8,
+      -143.3
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "hair cap": 2.94,
+     "head's skin": 0.43
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 23.05,
+     "worst": 25.02,
+     "worstAt": {
+      "y": -61.6,
+      "z": -145.9
+     },
+     "worstIs": "hair cap"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 337,
+     "ofThoseHisHair": 0,
+     "kinds": {
+      "1": 337
+     }
+    },
+    "eachKindThere": {
+     "hair cap": {
+      "facingTheEye": {
+       "mm2": 3.37,
+       "behindHisSurfaceMm_least_median_most": [
+        20.48,
+        23.15,
+        25.02
+       ]
+      },
+      "anyFacing": {
+       "mm2": 3.37,
+       "behindHisSurfaceMm_least_median_most": [
+        20.48,
+        23.15,
+        25.02
+       ]
+      }
+     },
+     "head's skin": {
+      "facingTheEye": {
+       "mm2": 3.37,
+       "behindHisSurfaceMm_least_median_most": [
+        21.64,
+        24.29,
+        27.17
+       ]
+      },
+      "anyFacing": {
+       "mm2": 3.37,
+       "behindHisSurfaceMm_least_median_most": [
+        21.64,
+        24.29,
+        27.17
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mm2": 46.18,
+    "y": -76.7,
+    "z": -147.6,
+    "boxMm": {
+     "y": [
+      -79.9,
+      -73.0
+     ],
+     "z": [
+      -151.6,
+      -143.5
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "hair cap": 15.19,
+     "cap and skin mixed": 7.26,
+     "head's skin": 23.73
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 4.3,
+     "worst": 5.3,
+     "worstAt": {
+      "y": -75.8,
+      "z": -148.8
+     },
+     "worstIs": "head's skin"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 4618,
+     "ofThoseHisHair": 4618,
+     "kinds": {
+      "2": 4618
+     }
+    },
+    "eachKindThere": {
+     "hair cap": {
+      "facingTheEye": {
+       "mm2": 46.18,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        5.07,
+        6.13
+       ]
+      },
+      "anyFacing": {
+       "mm2": 46.18,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        5.07,
+        6.13
+       ]
+      }
+     },
+     "cap and skin mixed": {
+      "facingTheEye": {
+       "mm2": 7.26,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        4.31,
+        5.17
+       ]
+      },
+      "anyFacing": {
+       "mm2": 7.26,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        4.31,
+        5.17
+       ]
+      }
+     },
+     "head's skin": {
+      "facingTheEye": {
+       "mm2": 34.82,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        4.75,
+        5.3
+       ]
+      },
+      "anyFacing": {
+       "mm2": 34.82,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        4.75,
+        5.3
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mm2": 30.56,
+    "y": -77.4,
+    "z": -155.4,
+    "boxMm": {
+     "y": [
+      -79.9,
+      -73.5
+     ],
+     "z": [
+      -159.4,
+      -151.2
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "hair cap": 30.56
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 3.52,
+     "worst": 3.94,
+     "worstAt": {
+      "y": -76.5,
+      "z": -155.2
+     },
+     "worstIs": "hair cap"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 3056,
+     "ofThoseHisHair": 3056,
+     "kinds": {
+      "2": 3056
+     }
+    },
+    "eachKindThere": {
+     "hair cap": {
+      "facingTheEye": {
+       "mm2": 30.56,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.52,
+        3.94
+       ]
+      },
+      "anyFacing": {
+       "mm2": 30.56,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.52,
+        3.94
+       ]
+      }
+     },
+     "head's skin": {
+      "facingTheEye": {
+       "mm2": 3.91,
+       "behindHisSurfaceMm_least_median_most": [
+        6.1,
+        6.61,
+        7.05
+       ]
+      },
+      "anyFacing": {
+       "mm2": 3.91,
+       "behindHisSurfaceMm_least_median_most": [
+        6.1,
+        6.61,
+        7.05
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mm2": 14.61,
+    "y": -77.5,
+    "z": -100.4,
+    "boxMm": {
+     "y": [
+      -79.9,
+      -74.4
+     ],
+     "z": [
+      -104.7,
+      -96.7
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "head's skin": 14.61
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 4.03,
+     "worst": 13.26,
+     "worstAt": {
+      "y": -79.9,
+      "z": -103.3
+     },
+     "worstIs": "head's skin"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 1461,
+     "ofThoseHisHair": 0,
+     "kinds": {
+      "1": 1461
+     }
+    },
+    "eachKindThere": {
+     "head's skin": {
+      "facingTheEye": {
+       "mm2": 14.61,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        4.03,
+        13.26
+       ]
+      },
+      "anyFacing": {
+       "mm2": 14.61,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        4.03,
+        13.26
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "hisRight": [
+   {
+    "mm2": 24.29,
+    "y": 28.0,
+    "z": -143.9,
+    "boxMm": {
+     "y": [
+      24.8,
+      30.0
+     ],
+     "z": [
+      -148.6,
+      -133.1
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "hair cap": 9.75,
+     "head's skin": 14.54
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 3.45,
+     "worst": 3.92,
+     "worstAt": {
+      "y": 28.3,
+      "z": -144.0
+     },
+     "worstIs": "head's skin"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 2429,
+     "ofThoseHisHair": 2429,
+     "kinds": {
+      "2": 2429
+     }
+    },
+    "eachKindThere": {
+     "hair cap": {
+      "facingTheEye": {
+       "mm2": 24.29,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.79,
+        4.24
+       ]
+      },
+      "anyFacing": {
+       "mm2": 24.29,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.79,
+        4.24
+       ]
+      }
+     },
+     "head's skin": {
+      "facingTheEye": {
+       "mm2": 23.16,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.56,
+        4.23
+       ]
+      },
+      "anyFacing": {
+       "mm2": 23.16,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.56,
+        4.23
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mm2": 5.07,
+    "y": 15.7,
+    "z": -137.8,
+    "boxMm": {
+     "y": [
+      15.1,
+      16.2
+     ],
+     "z": [
+      -145.6,
+      -129.7
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "piece": 4.42,
+     "head's skin": 0.65
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 7.9,
+     "worst": 11.84,
+     "worstAt": {
+      "y": 15.5,
+      "z": -142.5
+     },
+     "worstIs": "piece"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 507,
+     "ofThoseHisHair": 0,
+     "kinds": {
+      "1": 507
+     }
+    },
+    "eachKindThere": {
+     "piece": {
+      "facingTheEye": {
+       "mm2": 5.07,
+       "behindHisSurfaceMm_least_median_most": [
+        3.27,
+        8.43,
+        11.84
+       ]
+      },
+      "anyFacing": {
+       "mm2": 5.07,
+       "behindHisSurfaceMm_least_median_most": [
+        3.27,
+        8.43,
+        11.84
+       ]
+      }
+     },
+     "hair cap": {
+      "facingTheEye": {
+       "mm2": 2.22,
+       "behindHisSurfaceMm_least_median_most": [
+        8.95,
+        12.34,
+        14.0
+       ]
+      },
+      "anyFacing": {
+       "mm2": 2.22,
+       "behindHisSurfaceMm_least_median_most": [
+        8.95,
+        12.34,
+        14.0
+       ]
+      }
+     },
+     "head's skin": {
+      "facingTheEye": {
+       "mm2": 0.72,
+       "behindHisSurfaceMm_least_median_most": [
+        3.83,
+        5.57,
+        6.32
+       ]
+      },
+      "anyFacing": {
+       "mm2": 0.72,
+       "behindHisSurfaceMm_least_median_most": [
+        3.83,
+        5.57,
+        6.32
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mm2": 3.26,
+    "y": 14.3,
+    "z": -102.3,
+    "boxMm": {
+     "y": [
+      12.7,
+      15.8
+     ],
+     "z": [
+      -103.2,
+      -101.5
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "hair cap": 1.32,
+     "head's skin": 1.94
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 3.1,
+     "worst": 3.24,
+     "worstAt": {
+      "y": 14.0,
+      "z": -102.1
+     },
+     "worstIs": "hair cap"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 326,
+     "ofThoseHisHair": 326,
+     "kinds": {
+      "2": 326
+     }
+    },
+    "eachKindThere": {
+     "hair cap": {
+      "facingTheEye": {
+       "mm2": 3.26,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.25,
+        3.63
+       ]
+      },
+      "anyFacing": {
+       "mm2": 3.26,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.25,
+        3.63
+       ]
+      }
+     },
+     "head's skin": {
+      "facingTheEye": {
+       "mm2": 3.26,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.17,
+        3.39
+       ]
+      },
+      "anyFacing": {
+       "mm2": 3.26,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.17,
+        3.39
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mm2": 6.7,
+    "y": 9.8,
+    "z": -153.9,
+    "boxMm": {
+     "y": [
+      4.7,
+      14.9
+     ],
+     "z": [
+      -159.0,
+      -146.0
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "piece": 5.33,
+     "head's skin": 1.37
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 11.14,
+     "worst": 13.45,
+     "worstAt": {
+      "y": 6.9,
+      "z": -156.8
+     },
+     "worstIs": "piece"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 670,
+     "ofThoseHisHair": 0,
+     "kinds": {
+      "1": 670
+     }
+    },
+    "eachKindThere": {
+     "piece": {
+      "facingTheEye": {
+       "mm2": 6.7,
+       "behindHisSurfaceMm_least_median_most": [
+        3.08,
+        11.49,
+        13.45
+       ]
+      },
+      "anyFacing": {
+       "mm2": 6.7,
+       "behindHisSurfaceMm_least_median_most": [
+        3.08,
+        11.49,
+        13.45
+       ]
+      }
+     },
+     "hair cap": {
+      "facingTheEye": {
+       "mm2": 6.7,
+       "behindHisSurfaceMm_least_median_most": [
+        11.89,
+        16.02,
+        17.98
+       ]
+      },
+      "anyFacing": {
+       "mm2": 6.7,
+       "behindHisSurfaceMm_least_median_most": [
+        11.89,
+        16.02,
+        17.98
+       ]
+      }
+     },
+     "head's skin": {
+      "facingTheEye": {
+       "mm2": 1.37,
+       "behindHisSurfaceMm_least_median_most": [
+        4.89,
+        7.76,
+        9.42
+       ]
+      },
+      "anyFacing": {
+       "mm2": 1.37,
+       "behindHisSurfaceMm_least_median_most": [
+        4.89,
+        7.76,
+        9.42
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mm2": 1.2,
+    "y": 13.5,
+    "z": -157.7,
+    "boxMm": {
+     "y": [
+      11.9,
+      14.6
+     ],
+     "z": [
+      -158.3,
+      -157.0
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "hair cap": 1.2
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 3.21,
+     "worst": 3.57,
+     "worstAt": {
+      "y": 14.4,
+      "z": -157.0
+     },
+     "worstIs": "hair cap"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 120,
+     "ofThoseHisHair": 120,
+     "kinds": {
+      "2": 120
+     }
+    },
+    "eachKindThere": {
+     "hair cap": {
+      "facingTheEye": {
+       "mm2": 1.2,
+       "behindHisSurfaceMm_least_median_most": [
+        3.01,
+        3.21,
+        3.57
+       ]
+      },
+      "anyFacing": {
+       "mm2": 1.2,
+       "behindHisSurfaceMm_least_median_most": [
+        3.01,
+        3.21,
+        3.57
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mm2": 2.57,
+    "y": 5.7,
+    "z": -99.3,
+    "boxMm": {
+     "y": [
+      4.1,
+      7.0
+     ],
+     "z": [
+      -100.2,
+      -98.7
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "hair cap": 0.72,
+     "head's skin": 1.85
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 3.08,
+     "worst": 3.25,
+     "worstAt": {
+      "y": 6.4,
+      "z": -99.2
+     },
+     "worstIs": "head's skin"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 257,
+     "ofThoseHisHair": 257,
+     "kinds": {
+      "2": 257
+     }
+    },
+    "eachKindThere": {
+     "hair cap": {
+      "facingTheEye": {
+       "mm2": 2.57,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.29,
+        3.93
+       ]
+      },
+      "anyFacing": {
+       "mm2": 2.57,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.29,
+        3.93
+       ]
+      }
+     },
+     "head's skin": {
+      "facingTheEye": {
+       "mm2": 2.57,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.11,
+        3.37
+       ]
+      },
+      "anyFacing": {
+       "mm2": 2.57,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.11,
+        3.37
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mm2": 1.27,
+    "y": -2.5,
+    "z": -162.6,
+    "boxMm": {
+     "y": [
+      -5.6,
+      0.4
+     ],
+     "z": [
+      -163.6,
+      -161.5
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "piece": 1.27
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 14.47,
+     "worst": 16.39,
+     "worstAt": {
+      "y": -4.8,
+      "z": -163.3
+     },
+     "worstIs": "piece"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 127,
+     "ofThoseHisHair": 0,
+     "kinds": {
+      "1": 127
+     }
+    },
+    "eachKindThere": {
+     "piece": {
+      "facingTheEye": {
+       "mm2": 1.27,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        14.47,
+        16.39
+       ]
+      },
+      "anyFacing": {
+       "mm2": 1.27,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        14.47,
+        16.39
+       ]
+      }
+     },
+     "hair cap": {
+      "facingTheEye": {
+       "mm2": 1.27,
+       "behindHisSurfaceMm_least_median_most": [
+        14.42,
+        15.98,
+        17.13
+       ]
+      },
+      "anyFacing": {
+       "mm2": 1.27,
+       "behindHisSurfaceMm_least_median_most": [
+        14.42,
+        15.98,
+        17.13
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mm2": 0.33,
+    "y": -6.6,
+    "z": -147.7,
+    "boxMm": {
+     "y": [
+      -7.3,
+      -5.7
+     ],
+     "z": [
+      -147.9,
+      -147.4
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "piece": 0.33
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 4.2,
+     "worst": 5.16,
+     "worstAt": {
+      "y": -6.1,
+      "z": -147.6
+     },
+     "worstIs": "piece"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 33,
+     "ofThoseHisHair": 0,
+     "kinds": {
+      "1": 33
+     }
+    },
+    "eachKindThere": {
+     "piece": {
+      "facingTheEye": {
+       "mm2": 0.33,
+       "behindHisSurfaceMm_least_median_most": [
+        3.03,
+        4.2,
+        5.16
+       ]
+      },
+      "anyFacing": {
+       "mm2": 0.33,
+       "behindHisSurfaceMm_least_median_most": [
+        3.03,
+        4.2,
+        5.16
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mm2": 1.75,
+    "y": -15.2,
+    "z": -165.3,
+    "boxMm": {
+     "y": [
+      -18.8,
+      -11.1
+     ],
+     "z": [
+      -165.7,
+      -164.8
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "piece": 0.82,
+     "hair cap": 0.93
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 18.46,
+     "worst": 20.34,
+     "worstAt": {
+      "y": -18.7,
+      "z": -165.6
+     },
+     "worstIs": "hair cap"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 175,
+     "ofThoseHisHair": 0,
+     "kinds": {
+      "1": 175
+     }
+    },
+    "eachKindThere": {
+     "piece": {
+      "facingTheEye": {
+       "mm2": 1.75,
+       "behindHisSurfaceMm_least_median_most": [
+        16.11,
+        18.73,
+        20.69
+       ]
+      },
+      "anyFacing": {
+       "mm2": 1.75,
+       "behindHisSurfaceMm_least_median_most": [
+        16.11,
+        18.73,
+        20.69
+       ]
+      }
+     },
+     "hair cap": {
+      "facingTheEye": {
+       "mm2": 1.75,
+       "behindHisSurfaceMm_least_median_most": [
+        17.03,
+        18.74,
+        20.34
+       ]
+      },
+      "anyFacing": {
+       "mm2": 1.75,
+       "behindHisSurfaceMm_least_median_most": [
+        17.03,
+        18.74,
+        20.34
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mm2": 20.95,
+    "y": -35.1,
+    "z": -92.1,
+    "boxMm": {
+     "y": [
+      -37.9,
+      -30.2
+     ],
+     "z": [
+      -95.5,
+      -88.1
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "hair cap": 20.95
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 3.58,
+     "worst": 6.13,
+     "worstAt": {
+      "y": -37.9,
+      "z": -88.1
+     },
+     "worstIs": "hair cap"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 2095,
+     "ofThoseHisHair": 2095,
+     "kinds": {
+      "2": 2095
+     }
+    },
+    "eachKindThere": {
+     "hair cap": {
+      "facingTheEye": {
+       "mm2": 20.95,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.58,
+        6.13
+       ]
+      },
+      "anyFacing": {
+       "mm2": 20.95,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.58,
+        6.13
+       ]
+      }
+     },
+     "cap and skin mixed": {
+      "facingTheEye": {
+       "mm2": 2.06,
+       "behindHisSurfaceMm_least_median_most": [
+        5.4,
+        5.91,
+        6.4
+       ]
+      },
+      "anyFacing": {
+       "mm2": 2.06,
+       "behindHisSurfaceMm_least_median_most": [
+        5.4,
+        5.91,
+        6.4
+       ]
+      }
+     },
+     "head's skin": {
+      "facingTheEye": {
+       "mm2": 9.39,
+       "behindHisSurfaceMm_least_median_most": [
+        3.97,
+        6.23,
+        6.82
+       ]
+      },
+      "anyFacing": {
+       "mm2": 9.39,
+       "behindHisSurfaceMm_least_median_most": [
+        3.97,
+        6.23,
+        6.82
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mm2": 2.07,
+    "y": -63.6,
+    "z": -173.0,
+    "boxMm": {
+     "y": [
+      -66.3,
+      -61.0
+     ],
+     "z": [
+      -174.2,
+      -171.9
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "hair cap": 2.07
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 3.06,
+     "worst": 3.17,
+     "worstAt": {
+      "y": -64.3,
+      "z": -172.9
+     },
+     "worstIs": "hair cap"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 207,
+     "ofThoseHisHair": 207,
+     "kinds": {
+      "2": 207
+     }
+    },
+    "eachKindThere": {
+     "hair cap": {
+      "facingTheEye": {
+       "mm2": 2.07,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.06,
+        3.17
+       ]
+      },
+      "anyFacing": {
+       "mm2": 2.07,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.06,
+        3.17
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mm2": 0.55,
+    "y": -67.9,
+    "z": -141.1,
+    "boxMm": {
+     "y": [
+      -68.7,
+      -67.0
+     ],
+     "z": [
+      -142.5,
+      -139.7
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "piece": 0.06,
+     "hair cap": 0.49
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 25.49,
+     "worst": 27.81,
+     "worstAt": {
+      "y": -68.7,
+      "z": -139.7
+     },
+     "worstIs": "hair cap"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 55,
+     "ofThoseHisHair": 0,
+     "kinds": {
+      "1": 55
+     }
+    },
+    "eachKindThere": {
+     "piece": {
+      "facingTheEye": {
+       "mm2": 0.55,
+       "behindHisSurfaceMm_least_median_most": [
+        3.02,
+        26.36,
+        27.93
+       ]
+      },
+      "anyFacing": {
+       "mm2": 0.55,
+       "behindHisSurfaceMm_least_median_most": [
+        3.02,
+        26.36,
+        27.93
+       ]
+      }
+     },
+     "hair cap": {
+      "facingTheEye": {
+       "mm2": 0.55,
+       "behindHisSurfaceMm_least_median_most": [
+        23.72,
+        25.93,
+        27.91
+       ]
+      },
+      "anyFacing": {
+       "mm2": 0.55,
+       "behindHisSurfaceMm_least_median_most": [
+        23.72,
+        25.93,
+        27.91
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mm2": 1.61,
+    "y": -73.2,
+    "z": -174.3,
+    "boxMm": {
+     "y": [
+      -75.0,
+      -71.4
+     ],
+     "z": [
+      -175.0,
+      -173.2
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "hair cap": 1.61
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 3.24,
+     "worst": 3.62,
+     "worstAt": {
+      "y": -72.4,
+      "z": -174.6
+     },
+     "worstIs": "hair cap"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 161,
+     "ofThoseHisHair": 161,
+     "kinds": {
+      "2": 161
+     }
+    },
+    "eachKindThere": {
+     "hair cap": {
+      "facingTheEye": {
+       "mm2": 1.61,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.24,
+        3.62
+       ]
+      },
+      "anyFacing": {
+       "mm2": 1.61,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.24,
+        3.62
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mm2": 65.73,
+    "y": -76.5,
+    "z": -147.9,
+    "boxMm": {
+     "y": [
+      -79.9,
+      -71.6
+     ],
+     "z": [
+      -153.6,
+      -141.9
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "hair cap": 54.62,
+     "head's skin": 11.11
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 4.29,
+     "worst": 6.08,
+     "worstAt": {
+      "y": -76.1,
+      "z": -150.2
+     },
+     "worstIs": "hair cap"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 6573,
+     "ofThoseHisHair": 6573,
+     "kinds": {
+      "2": 6573
+     }
+    },
+    "eachKindThere": {
+     "hair cap": {
+      "facingTheEye": {
+       "mm2": 65.73,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        4.52,
+        6.08
+       ]
+      },
+      "anyFacing": {
+       "mm2": 65.73,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        4.52,
+        6.08
+       ]
+      }
+     },
+     "head's skin": {
+      "facingTheEye": {
+       "mm2": 29.18,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        5.7,
+        7.1
+       ]
+      },
+      "anyFacing": {
+       "mm2": 29.18,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        5.7,
+        7.1
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mm2": 11.78,
+    "y": -78.2,
+    "z": -102.0,
+    "boxMm": {
+     "y": [
+      -79.9,
+      -75.3
+     ],
+     "z": [
+      -105.9,
+      -98.2
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "head's skin": 11.78
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 4.64,
+     "worst": 9.92,
+     "worstAt": {
+      "y": -79.9,
+      "z": -103.6
+     },
+     "worstIs": "head's skin"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 1178,
+     "ofThoseHisHair": 0,
+     "kinds": {
+      "1": 1178
+     }
+    },
+    "eachKindThere": {
+     "head's skin": {
+      "facingTheEye": {
+       "mm2": 11.78,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        4.64,
+        9.92
+       ]
+      },
+      "anyFacing": {
+       "mm2": 11.78,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        4.64,
+        9.92
+       ]
+      }
+     }
+    }
+   },
+   {
+    "mm2": 7.67,
+    "y": -77.8,
+    "z": -156.8,
+    "boxMm": {
+     "y": [
+      -79.9,
+      -75.6
+     ],
+     "z": [
+      -158.4,
+      -155.1
+     ]
+    },
+    "nearestThingShownByKind_mm2": {
+     "hair cap": 7.67
+    },
+    "nothingShownMm2": 0.0,
+    "itLiesBehindHisSurfaceMm": {
+     "median": 3.16,
+     "worst": 3.25,
+     "worstAt": {
+      "y": -77.0,
+      "z": -157.1
+     },
+     "worstIs": "hair cap"
+    },
+    "hisSurfaceThere": {
+     "dotsRead": 767,
+     "ofThoseHisHair": 767,
+     "kinds": {
+      "2": 767
+     }
+    },
+    "eachKindThere": {
+     "hair cap": {
+      "facingTheEye": {
+       "mm2": 7.67,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.16,
+        3.25
+       ]
+      },
+      "anyFacing": {
+       "mm2": 7.67,
+       "behindHisSurfaceMm_least_median_most": [
+        3.0,
+        3.16,
+        3.25
+       ]
+      }
+     }
+    }
+   }
+  ]
+ }
+}

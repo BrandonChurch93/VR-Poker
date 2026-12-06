@@ -1,0 +1,1 @@
+{"tool": "dist.py (the piece's points to his surface, mm; the plug apart)", "sides": {"hisLeft": {"points": 347, "mean": 0.175, "p95": 0.497, "most": 0.745, "plug": {"points": 78, "least": 0.394, "mean": 0.4, "most": 0.4}}, "hisRight": {"points": 360, "mean": 0.17, "p95": 0.457, "most": 0.642}}}

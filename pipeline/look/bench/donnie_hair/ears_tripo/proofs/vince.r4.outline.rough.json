@@ -1,0 +1,77 @@
+{
+ "tool": "ear_outline.py",
+ "turnLeastCos": 0.5,
+ "faceMost": 0.15,
+ "growMm": 3.0,
+ "reachMm": 1.5,
+ "rounds": [
+  {
+   "outlineEdgesInTheBoxes": 16,
+   "foldEdgesInsideTheEarLeftAlone": 4,
+   "edgesTheEyeDoesNotSeeLeftAlone": 23,
+   "endsMoved": 0,
+   "endsMoveMm_mean_most": null,
+   "middlesSetOnHisOutline": 11,
+   "middlesSetOnHisNearestPlace": 1,
+   "middlesGainMm_mean_most": [
+    0.196,
+    0.379
+   ],
+   "edgesLeftForTheNextRound": 5,
+   "pointsAdded": 12,
+   "trianglesAfter": 1246
+  },
+  {
+   "outlineEdgesInTheBoxes": 26,
+   "foldEdgesInsideTheEarLeftAlone": 4,
+   "edgesTheEyeDoesNotSeeLeftAlone": 23,
+   "endsMoved": 2,
+   "endsMoveMm_mean_most": [
+    0.851,
+    0.946
+   ],
+   "middlesSetOnHisOutline": 12,
+   "middlesSetOnHisNearestPlace": 12,
+   "middlesGainMm_mean_most": [
+    0.101,
+    0.333
+   ],
+   "edgesLeftForTheNextRound": 4,
+   "middlesTakenBackATriangleWouldTurn": 4,
+   "middlesLeftWhereTheyWere": 1,
+   "pointsAdded": 25,
+   "trianglesAfter": 1290
+  },
+  {
+   "outlineEdgesInTheBoxes": 43,
+   "foldEdgesInsideTheEarLeftAlone": 7,
+   "edgesTheEyeDoesNotSeeLeftAlone": 27,
+   "endsMoved": 7,
+   "endsMoveMm_mean_most": [
+    0.709,
+    0.971
+   ],
+   "middlesSetOnHisOutline": 3,
+   "middlesSetOnHisNearestPlace": 35,
+   "middlesGainMm_mean_most": [
+    0.137,
+    0.178
+   ],
+   "endsLeftATriangleWouldTurn": 2,
+   "middlesTakenBackATriangleWouldTurn": 17,
+   "edgesLeftForTheNextRound": 4,
+   "middlesLeftWhereTheyWere": 5,
+   "pointsAdded": 43,
+   "trianglesAfter": 1368
+  }
+ ],
+ "movedAndNewPointsToHisSurfaceMm_mean_most": [
+  0.017,
+  0.341
+ ],
+ "pointsBefore": 705,
+ "pointsAfter": 785,
+ "trianglesBefore": 1224,
+ "trianglesAfter": 1368,
+ "pointsMoved": 10
+}

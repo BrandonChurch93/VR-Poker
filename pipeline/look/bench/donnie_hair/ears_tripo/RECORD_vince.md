@@ -305,3 +305,76 @@ The piece's points to Brandon's surface (`proofs/vince.r3.bake.rough.json`, `vin
 ### The eye
 
 `proofs/vince_r3_rough_earL_6x_turns_merge4.jpg`, `proofs/vince_r3_rough_earR_6x_turns_merge4.jpg`: each ear at 6x at rest, to the Player (-30.04 / +1.38) and to Sal (+29.10 / +1.70); columns Brandon's file, merge 4's built head, the piece as handed, the piece now. STATED from them: on the left the black openings at the helix's front top in the handed column are a hair-coloured patch in the last column; the hair's edge in front of both ears stays jagged, with a brownish band at the sideburn on the right (the head's cap and mixed triangles, not the piece).
+
+
+## B1331 (5): the two places of the piece behind his right helix's top (12:35 AM MT, Dec 6)
+
+Every number here is MEASURED on merge 4's rough head (`vince-head.rough.glb` sha256 e9b23ff1..., 3,534,024 B, 7,211 points, 12,692 triangles) with the piece laid in by `ear_in_head.py` (a trial join, not the head's builder's binding). Run: `R4=1 sh run_vince.sh` after `R3=1`.
+
+### The cause
+
+MEASURED with `ear_pit_trace.py`: along his right helix's top and its upper back the reduced piece's points lie on Brandon's surface but not on his OUTLINE as the eye has it from the side, and the straight edges between them cut inside his curve by up to about 1 mm. Through that thin band the eye meets the piece's own skin behind the helix, 8 to 13 mm behind his surface: 9.75 mm2 of the piece's in two places of 5.07 and 6.7 mm2.
+
+### The mend: `ear_outline.py`
+
+Each edge of the piece that is an outline edge from the side is split at its middle and the new point set out on Brandon's outline (three rounds); an end of such an edge is moved out too, on his left everywhere and on his right only on the helix's upper back (y 3 to 14, z -161 to -146). No welded point, no strip point and no plug point is moved. The piece: 705 -> 785 points, 1,224 -> 1,368 triangles; 10 points moved; the moved and new points stand 0.017 mm (mean) / 0.341 mm (most) from his surface (`proofs/vince.r4.outline.rough.json`). The tiles are the ones handed with a9d45479, byte for byte.
+
+### The count (`proofs/vince.r4.pits.rough.json`, `vince.r4.pit_trace.rough.json`, `vince.r4.pit_trace_from_0.3mm2.rough.json`, `vince.r3.pit_trace_from_0.3mm2.rough.json`)
+
+| second count (more than 3 mm behind his surface, from the side) | the piece of a9d45479 | the piece now |
+|---|---|---|
+| his right, all places | 158.6 mm2 in 33 | 149.33 mm2 in 32 |
+| his right, the piece's, in places of 5 mm2 or more (the count the bar was set on) | 9.75 mm2 in 2 places | 0 mm2 |
+| his right, the piece's, counted down to places of 0.3 mm2 | 12.23 mm2 in 6 places | 5.36 mm2 in 4 places |
+| his left, all places | 209.71 mm2 in 30 | 207.2 mm2 in 26 |
+| his left, the piece's, in places of 5 mm2 or more | 0 | 0 |
+| his left, the piece's, counted down to places of 0.3 mm2 | 2.38 mm2 in 4 places | 0 mm2 |
+
+Bar (0 mm2 of the piece's in that count): MET in the count as it was made, places of 5 mm2 or more. NOT 0 below that floor: on his right 2.94 mm2 at y 5.0 to 10.5, z -158.8 to -153.9 (what is left of the second place), 1.96 mm2 at y 15.7 to 16.2, z -139.1 to -133.4 (what is left of the first), 0.33 mm2 at y -6.6, z -147.7 (the helix's inner fold edge, left alone, see below) and 0.13 mm2 of a 1.07 mm2 place at y -16.7, z -165.5. Places under 0.3 mm2 were not counted on this piece (UNKNOWN; on an earlier variant single dots of 0.01 to 0.23 mm2 along the outline summed to 1.84 mm2 left and 1.35 right). What stays in places of 5 mm2 or more is the head's: left 6 places 196.97 mm2 (hair cap 90.98, cap and skin mixed 20.56, head's skin 85.43), right 5 places 130.42 mm2 (hair cap 92.99, head's skin 37.43).
+
+### Tried and not taken (each STATED from a 6x still, the measures beside it)
+
+- Every outline edge, the folds inside the ear too: the count fell to 0, and a dark sliver opened on the LEFT helix's inner edge. The tool now leaves an edge beyond which the piece's own surface stands less than 6 mm behind, or that looks toward the ear's middle, or that the eye does not see.
+- The ends moved everywhere on his right: the piece's count in places of 0.3 mm2 or more fell to 0.33 mm2, and a dark tick, then a thin darker wedge, ran in from the RIGHT helix's top at rest and to the Player. MEASURED cause (two halves of front triangle (320, 351, 338) had turned 75 degrees from the triangle as it came, the turns adding up over the rounds). With a guard against turns of over 60 degrees from the triangle as it came the wedge still stood, fainter. So on his right the ends are moved only on the upper back, and the helix's top keeps 1.96 mm2.
+- No end moved at all: no mark, and the second place stays at 5.3 mm2 (bar not met).
+- A fourth round: 2.94 -> 2.82 mm2 for 136 triangles more.
+
+### The other bars with this piece
+
+| | bar | read |
+|---|---|---|
+| see-through, his left, yaws 0, -35, 35, 14, 44, 74, -30.04, 29.10 | 2 mm2 | 0 in all eight |
+| see-through, his right, the same | 2 mm2 | 0 in seven, 0.40 mm2 at -30.04 (the hole of dropped triangle 2109, as before) |
+| the piece's points to his surface, his left (347 points, the plug apart) | 0.2 mean / 0.6 95th | 0.175 / 0.497, most 0.745 mm |
+| the same, his right (360 points) | 0.2 / 0.6 | 0.170 / 0.457, most 0.642 mm |
+| texels | 2.5 a mm | 2.715 (tiles unchanged) |
+| head points | 8,000 | 7,422 |
+| head triangles | - | 12,913 |
+| bytes | 10,000,000 (film's bound; the rough has none named) | 3,907,716 (+373,692 over merge 4's; +14,316 over the piece of a9d45479) |
+| draws | 0 more | 4 -> 4 |
+| welded pairs | 0 apart | 68 pairs, 0.0 apart at rest and in every shape |
+
+THE PLUG, counted apart (B1331 (3); his left only; `proofs/vince.r4.distance.rough.json`, `vince.r4.plug_seen.rough.json`): 78 points, 97 triangles, 203.8 mm2 (bar 250 a side: MET); every point 0.394 to 0.400 mm under Brandon's hair, none above it (bar 0.2 to 0.6: MET); its mean colour in the stills against the hair within 6 mm of it (`ear_plug_seen.py`): most a channel 8.3 at rest (plug 61.2, 55.4, 59.0; hair 69.5, 56.5, 58.4), 9.3 to the Player, 11.3 to Sal (bar 12: MET by this measure; to Sal it is 0.7 inside the bar).
+
+Head triangles still over the ear are as in the third piece (`proofs/vince.r4.shards.rough.json`): the tool does not touch the cut.
+
+### The eye
+
+`proofs/vince_r4_rough_earL_6x_turns_merge4.jpg`, `proofs/vince_r4_rough_earR_6x_turns_merge4.jpg`: each ear at 6x at rest, to the Player and to Sal; left column the piece of a9d45479, right column this one. STATED from them and from 12x crops of the right helix's top and upper back: the two columns read alike; no dark tick, wedge or sliver is seen at the right helix's top or on the left helix's inner edge; at 12x a faint lighter crease runs in from the right helix's top at rest. What the lead named at B1331 (4) (jagged hair edge before both ears, the brownish band, the slivers below the lobe, the pale notches) is not touched by this and stands as it stood.
+
+### The hand-over
+
+`vince_ears.rough.his.npz` sha256 8d6235b5943b6b1d8083ffc7fc0cd19eb5c328613b0c666de294f7f2a6e6efbe (785 points, 1,368 triangles, 68 must stand on a head point), `vince_ears.rough.his.json` (`proofs/vince.r4.hand.rough.json`), tiles colour 198212b1..., normal 1dc53c1b..., rough da0b397f... (unchanged). It replaces the hand file of a9d45479 (d5860057...). The head triangles that go and the welds are the same as in that one.
+
+## B1278 (3): the rough hair's smeared streaks and the ticks at the hair's edge (`hair_stretch.py`)
+
+MEASURED on merge 4's heads (Sal's on b1cb722c), `proofs/hair_stretch.<man>.<tier>.json`; a hair triangle is one whose three points have hair of Brandon's file nearest:
+
+| | hair triangles | longest edge, median | texels a mm, least way / most way (medians by area) | area stretched over 3 to 1 | area under 0.5 texel a mm the least way |
+|---|---|---|---|---|---|
+| Vince rough (1024 picture) | 2,331 | 27.7 mm | 0.37 / 1.85 | 78.0 % | 69.0 % |
+| Vince film (2048 picture) | 10,387 | 9.1 mm | 1.85 / 2.91 | 17.0 % | 9.5 % |
+| Donnie rough (1024) | 4,012 | 22.7 mm | 0.54 / 0.92 | 11.0 % | 38.4 % |
+| Sal rough (1024) | 544 | 7.6 mm | 0.41 / 1.70 | 76.8 % | 56.8 % |
+
+The cause, in one line: on the rough head the hair cap is thinned to long triangles (Vince: 2,331 of a median 27.7 mm) whose unwrapping gives the picture unevenly, so over 78 % of Vince's hair area one texel is drawn out more than 3 to 1 (0.37 texel a mm one way, a texel 2.7 mm long, against 1.85 the other) and reads as a streak; and the hair's edge lies inside triangles that span hair and skin (Vince: 513, a median 19.1 mm long, 0.24 texel a mm the least way, a texel 4.2 mm long), so the edge is drawn in steps of that length, which are the ticks. STATED, not measured: that the streaks in the stills run the least way of each triangle (no still was traced for it). UNKNOWN to me: whether the thinning kept the finer cap's unwrapping or the rough's own was laid so; the head's builder has that step. Sal's 544 is low because his cap stands off his file's hair; his row reads only those 544.
