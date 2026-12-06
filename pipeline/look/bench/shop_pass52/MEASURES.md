@@ -1214,3 +1214,27 @@ No code changed, no picture drawn.
   Sal still speaks). A thing that the cap sent away to make room for a reach that is then given back is not
   brought back. No row yet for a paid order held "waiting" by the cap at the night's end: the code treats every
   paid phase with one filter; by a test of its own UNKNOWN.
+
+## B1345 (2) read on the two merges and named to the joiner (07:49 UTC Dec 6)
+
+- The name: 9ebc8b601f942a80048d62e21f735565f73611aa (code 1cfc032ee8953c3feec97db34f665d2df6a73c54).
+- Merge 1, dc705befdbfa2e00ab5b81f61f99314f6d5ed824 = 1cfc032e + fd6285a43d3bc3f9c0536b1be5f0667ab40278a9, clean:
+  tsc 0; the three whole-night files 22 of 22 in 127.17 s (dealjoin 105,085 ms, economy-stress 125,134 ms,
+  playthrough 56,045 ms); the nine talk files 160 of 160 in 339.56 s; thirteen files of other builders that read
+  the shop or the night's end 313 of 313 in 136.71 s (game.sim, hands.mouse-table, hands.playthrough,
+  hands.table, scene.sal.b720-hand-rule, scene.sal.serve, table.bought.spread, table.bought, table.made,
+  table.serve.promises, table.shopdraws, ui.system, ui.words.roughbudget). On 1cfc032e the shop's 48 files
+  569 of 569 in 185.51 s.
+- Merge 2, 6789f834082a4da5645caec014623df08c1e8c54 = the heads' 8178149763bbb3e8d69c456c1b2534fc1375fbd2
+  (merge 11) + 9ebc8b60, clean, never pushed: tsc 0; the three 22 of 22 in 126.86 s (107,319 / 124,861 /
+  54,149 ms); the eleven talk files there 166 of 166 in 348.66 s; the shop's 48 files 569 of 569 in 182.62 s.
+- 0 skipped and 0 expected failures in each run. "List read" is said by the guard's whole-night row (one line in
+  each shop log); the three whole-night files do not call readTheList themselves (no such line in their logs).
+- The guard's night on the heads' tip, names checked: 60,717 ticks, 203 presses, 42 orders, 22 served, 20 dropped,
+  the same twenty names and ticks and the same plate ticks (BUY 915,014, ORDERED 174,292, TABLE'S FULL 3,600) on
+  071b1c333c788239804ba55349f66c45eb14a795 (81781497 + 8f245cdd, before the code) and on 6789f834 (with it). The
+  move from merge 8's line (59,301 ticks, 198 presses, 16 served, 26 dropped; read on a merge with f9299b35) is
+  the heads' branch's own between merges 8 and 11, not this commit's.
+- One case named, not measured in a night: a price that takes the player's last stack makes him all in "by
+  spending" (src/game/game.ts playerSpends); if that night ends before the hand-over the price comes back to the
+  shop's card after a night that ended with nothing.
