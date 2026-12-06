@@ -196,6 +196,200 @@
         "grip": "flat"
       }
     },
+    "fold_push_round": {
+      "base": "fold_push",
+      "L": {
+        "at": [0.28, -0.54, 0.8],
+        "off": [0.0, 0.0, 0.0],
+        "dir": [-0.05, -0.98, -0.18],
+        "palm": [-0.1, 0.0, -0.99],
+        "grip": "flat"
+      }
+    },
+    "show_cards_round": {
+      "base": "show_cards",
+      "L": {
+        "at": [0.3, -0.5, 0.82],
+        "off": [0.0, 0.0, 0.0],
+        "dir": [-0.05, -0.97, 0.22],
+        "palm": [-0.15, 0.15, 0.97],
+        "grip": "flat"
+      }
+    },
+    "lean_in_look": {
+      "base": "lean_in",
+      "L": {
+        "at": [0.14, -0.28, 0.86]
+      }
+    },
+    "fold1_way_in": {
+      "lean": -1.5,
+      "side": 0.0,
+      "twist": -3.5,
+      "shrug": [0.0, 0.0],
+      "hipLift": 0.0,
+      "L": {
+        "at": [0.29, -0.32, 0.93],
+        "dir": [-0.35, -0.85, 0.35],
+        "palm": [-0.65, 0.45, -0.6],
+        "elbow": [0.42, -0.1, -0.45],
+        "grip": "cards"
+      },
+      "R": {
+        "at": [-0.185, -0.2625, 0.8],
+        "dir": [0.1843, -0.9829, 0.0],
+        "palm": [0.1462, 0.0274, -0.9889],
+        "elbow": [-0.42, -0.05, -0.45],
+        "grip": "rest"
+      }
+    },
+    "fold1_way_out": {
+      "lean": -0.755,
+      "side": 0.0,
+      "twist": -3.606,
+      "shrug": [0.0, 0.0],
+      "hipLift": 0.0,
+      "L": {
+        "at": [0.29, -0.32, 0.93],
+        "dir": [-0.35, -0.85, 0.35],
+        "palm": [-0.65, 0.45, -0.6],
+        "elbow": [0.42, -0.1, -0.45],
+        "grip": "cards"
+      },
+      "R": {
+        "at": [-0.1839, -0.2705, 0.7979],
+        "dir": [0.1843, -0.9829, 0.0],
+        "palm": [0.1462, 0.0274, -0.9889],
+        "elbow": [-0.42, -0.05, -0.45],
+        "grip": "rest"
+      }
+    },
+    "fold2_way_in": {
+      "lean": -0.426,
+      "side": 0.0,
+      "twist": -2.787,
+      "shrug": [0.0, 0.0],
+      "hipLift": 0.0,
+      "L": {
+        "at": [0.29, -0.32, 0.93],
+        "dir": [-0.35, -0.85, 0.35],
+        "palm": [-0.65, 0.45, -0.6],
+        "elbow": [0.42, -0.1, -0.45],
+        "grip": "cards"
+      },
+      "R": {
+        "at": [-0.1072, -0.3182, 0.8567],
+        "dir": [0.3892, -0.8254, 0.2741],
+        "palm": [0.5706, 0.2369, -0.6203],
+        "elbow": [-0.42, -0.05, -0.45],
+        "grip": "rest"
+      }
+    },
+    "fold2_way_out": {
+      "lean": -1.67,
+      "side": 0.0,
+      "twist": -4.0,
+      "shrug": [-0.316, -0.316],
+      "hipLift": 0.0,
+      "L": {
+        "at": [0.29, -0.32, 0.93],
+        "dir": [-0.35, -0.85, 0.35],
+        "palm": [-0.65, 0.45, -0.6],
+        "elbow": [0.42, -0.1, -0.45],
+        "grip": "cards"
+      },
+      "R": {
+        "at": [-0.1863, -0.2873, 0.7963],
+        "dir": [0.1843, -0.9829, 0.0],
+        "palm": [0.1462, 0.0274, -0.9889],
+        "elbow": [-0.42, -0.05, -0.45],
+        "grip": "rest"
+      }
+    },
+    "ask1_way_in": {
+      "lean": 0.181,
+      "side": 0.0,
+      "twist": -3.394,
+      "shrug": [0.0, 0.0],
+      "hipLift": 0.0,
+      "L": {
+        "at": [0.29, -0.32, 0.93],
+        "dir": [-0.35, -0.85, 0.35],
+        "palm": [-0.65, 0.45, -0.6],
+        "elbow": [0.42, -0.1, -0.45],
+        "grip": "cards"
+      },
+      "R": {
+        "at": [-0.1557, -0.3606, 0.8688],
+        "dir": [0.165, -0.8678, 0.3576],
+        "palm": [0.2071, -0.3211, -0.8742],
+        "elbow": [-0.42, -0.05, -0.45],
+        "grip": "rest"
+      }
+    },
+    "ask1_way_out": {
+      "lean": -0.755,
+      "side": 0.0,
+      "twist": -3.606,
+      "shrug": [0.0, 0.0],
+      "hipLift": 0.0,
+      "L": {
+        "at": [0.29, -0.32, 0.93],
+        "dir": [-0.35, -0.85, 0.35],
+        "palm": [-0.65, 0.45, -0.6],
+        "elbow": [0.42, -0.1, -0.45],
+        "grip": "cards"
+      },
+      "R": {
+        "at": [-0.1839, -0.2705, 0.7979],
+        "dir": [0.1843, -0.9829, 0.0],
+        "palm": [0.1462, 0.0274, -0.9889],
+        "elbow": [-0.42, -0.05, -0.45],
+        "grip": "rest"
+      }
+    },
+    "show1_way_in": {
+      "lean": -2.0,
+      "side": 0.0,
+      "twist": -3.0,
+      "shrug": [0.0, 0.0],
+      "hipLift": 0.0,
+      "L": {
+        "at": [0.29, -0.32, 0.93],
+        "dir": [-0.35, -0.85, 0.35],
+        "palm": [-0.65, 0.45, -0.6],
+        "elbow": [0.42, -0.1, -0.45],
+        "grip": "cards"
+      },
+      "R": {
+        "at": [-0.19, -0.225, 0.81],
+        "dir": [0.1843, -0.9829, 0.0],
+        "palm": [0.1462, 0.0274, -0.9889],
+        "elbow": [-0.42, -0.05, -0.45],
+        "grip": "rest"
+      }
+    },
+    "show1_way_out": {
+      "lean": -1.362,
+      "side": 0.0,
+      "twist": -3.0,
+      "shrug": [0.0, 0.0],
+      "hipLift": 0.0,
+      "L": {
+        "at": [0.29, -0.32, 0.93],
+        "dir": [-0.35, -0.85, 0.35],
+        "palm": [-0.65, 0.45, -0.6],
+        "elbow": [0.42, -0.1, -0.45],
+        "grip": "cards"
+      },
+      "R": {
+        "at": [-0.19, -0.225, 0.81],
+        "dir": [0.1843, -0.9829, 0.0],
+        "palm": [0.1462, 0.0274, -0.9889],
+        "elbow": [-0.42, -0.05, -0.45],
+        "grip": "rest"
+      }
+    },
     "pull_pot_way_in": {
       "base": "home",
       "lean": 0.421,
@@ -464,19 +658,19 @@
     {"name": "vince.action.raise.3", "beats": [["lean_in", 4, 2], ["bet_grab", 4, 2], ["bet_push", 5, 1], ["home", 9, 1]]},
     {"name": "vince.action.check.1", "beats": [["knock_up", 4, 0], ["knock_down", 2, 2], ["knock_up", 2, 1], ["knock_down", 2, 2], ["home", 4, 2]]},
     {"name": "vince.action.check.2", "beats": [["knock_up", 4, 1], ["knock_down", 2, 3], ["home", 4, 2]]},
-    {"name": "vince.action.fold.1", "beats": [["fold_push", 8, 2], ["home", 7, 0]]},
-    {"name": "vince.action.fold.2", "beats": [["look_cards", 5, 1], ["fold_push", 7, 3], ["lean_back", 8, 1], ["home", 4, 0]]},
-    {"name": "vince.action.ask-for-cards.1", "beats": [["ask_two", 6, 2], ["fold_push", 7, 1], ["home", 7, 1]]},
+    {"name": "vince.action.fold.1", "beats": [["fold1_way_in", 4, 0], ["fold_push_round", 4, 2], ["fold1_way_out", 3, 0], ["home", 4, 0]]},
+    {"name": "vince.action.fold.2", "beats": [["look_cards", 5, 1], ["fold2_way_in", 3, 0], ["fold_push_round", 4, 3], ["fold2_way_out", 3, 0], ["lean_back", 5, 1], ["home", 4, 0]]},
+    {"name": "vince.action.ask-for-cards.1", "beats": [["ask_two", 6, 2], ["ask1_way_in", 3, 0], ["fold_push_round", 4, 1], ["ask1_way_out", 3, 0], ["home", 4, 1]]},
     {"name": "vince.action.ask-for-cards.2", "beats": [["ask_two", 6, 2], ["home", 6, 2]]},
     {"name": "vince.action.swap-cards.1", "beats": [["fold_push", 7, 1], ["look_cards", 7, 3], ["home", 5, 2]]},
-    {"name": "vince.action.show-his-cards.1", "beats": [["show_cards", 6, 5], ["home", 7, 2]]},
+    {"name": "vince.action.show-his-cards.1", "beats": [["show1_way_in", 3, 0], ["show_cards_round", 3, 5], ["show1_way_out", 3, 0], ["home", 4, 2]]},
     {"name": "vince.action.pull-in-the-pot.1", "beats": [["pull_pot_way_in", 4, 0], ["pull_pot_reach", 5, 1], ["pull_pot_back", 6, 3], ["pull_pot_way_out", 2, 0], ["home", 3, 2]]},
     {"name": "vince.action.top-up-his-money.1", "beats": [["top_up_pocket", 7, 3, 0.5], ["bet_grab", 7, 3, 0.5], ["home", 6, 0, 0.5]]},
     {"name": "vince.action.sip.1", "beats": [["home", 1, 0], ["sip_way_1", 5, 0, 1], ["sip_way_2", 2, 0, 1], ["sip_grab", 4, 1, 1], ["sip_lift", 6, 0, 1], ["sip_mouth", 5, 5, 1], ["sip_lift", 5, 0, 1], ["sip_grab", 6, 0, 1], ["sip_way_2", 4, 0, 1], ["sip_way_1", 2, 0, 1], ["home", 5, 0, 1]]},
     {"name": "vince.action.sip.2", "beats": [["home", 1, 0], ["sip_way_1", 5, 0, 1], ["sip_way_2", 2, 0, 1], ["sip_grab", 4, 1, 1], ["sip_lift", 6, 0, 1], ["sip_mouth", 5, 5, 1], ["sip_lift", 5, 0, 1], ["sip_grab", 6, 0, 1], ["sip_way_2", 4, 0, 1], ["sip_way_1", 2, 0, 1], ["sip_lean_back", 5, 0, 1], ["home", 3, 0]]},
     {"name": "vince.action.laugh.1", "beats": [["laugh_peak", 4, 5], ["home", 3, 2], ["laugh_peak", 3, 4], ["home", 5, 2]]},
     {"name": "vince.action.lean-back.1", "beats": [["lean_back", 6, 10], ["home", 6, 2]]},
-    {"name": "vince.action.look-at-the-player.1", "beats": [["lean_in", 5, 8], ["home", 5, 2]]},
+    {"name": "vince.action.look-at-the-player.1", "beats": [["lean_in_look", 5, 8], ["home", 5, 2]]},
     {"name": "vince.action.look-at-another-man.1", "beats": [["look_other", 5, 8], ["home", 5, 2]]},
     {"name": "vince.action.his-tell.1", "beats": [["his_tell", 3, 12], ["home", 4, 2]]},
     {"name": "vince.action.stand-up.1", "beats": [["stand_up", 6, 6], ["home", 6, 2]]},
