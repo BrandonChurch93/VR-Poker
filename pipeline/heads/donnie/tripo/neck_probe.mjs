@@ -23,6 +23,7 @@
 //
 // --dumps writes, for every pose, where each point of the head and of the body near it stands in the room (float32, mm),
 // with the triangles once in dump.meta.json. neck_count.py reads them and counts; nothing is counted here.
+// Each still's record holds the lights the scene holds (kind, strength, colour, place), read from the scene itself.
 // A still is the page's own picture (the canvas as the page draws it); the pose is put on the bones inside the page's own
 // draw, just before the room's matrices are made, so shadows and the head's mount follow it.
 import { spawn, execSync } from "node:child_process";
@@ -199,6 +200,11 @@ try {
     }
     listed.push({ name: p.name, drawn: p.still, look: p.hold ? p.hold.look : "the page's own at frame 33", bones: p.hold ? (p.still ? "the page's frame 33, neck and head from the file's rest turns" : "the laugh clip's key of that step, neck and head from the file's rest turns") : "the page's own at frame 33", face: p.shapes });
   }
+  const lights = await page.evaluate(() => {
+    const rows = []; const root = window.__WORLD_ROOT; const T = window.__THREE_REF; root.updateMatrixWorld(true);
+    root.traverse((o) => { if (o.isLight) { const p = o.getWorldPosition(new T.Vector3()); rows.push({ kind: o.type, name: o.name, strength: +o.intensity.toFixed(4), colour: "#" + o.color.getHexString(), placeM: p.toArray().map((v) => +v.toFixed(3)), castsShadow: !!o.castShadow, seen: o.visible }); } });
+    return rows;
+  });
   const record = {
     tool: "pipeline/heads/donnie/tripo/neck_probe.mjs", checkout: { commit, parents: git("log -1 --format=%P").split(" "), filesThatDifferFromTheCommit: changes },
     page: `?mode=capture&tier=${tier}&preset=hand.before-draw, take of seed ${seed}, frame 33, view eyes`, tier, px: [found.W, found.H],
@@ -209,9 +215,9 @@ try {
     laughClips: Object.fromEntries(Object.entries(clips).map(([c, f]) => [`donnie.action.laugh.${c}`, { steps: f.length, bonesWritten: Object.keys(f[0]).length }])),
     notCarried: "the breath's rise of the chest and the eased start of a look are not laid on a pose made here",
     draws: found.sel.map((s) => ({ name: s.name, head: s.head, material: s.material, side: s.side, pointsInTheDraw: s.pointsInTheDraw, trianglesInTheDraw: s.trianglesInTheDraw, pointsRead: s.pointRows.length })),
-    poses: listed, pageErrors: errors,
+    poses: listed, lights, pageErrors: errors,
   };
-  for (const p of poses) if (p.still) fs.writeFileSync(`${base}.${p.name}.png.record.json`, JSON.stringify({ ...record, poses: undefined, pose: listed.find((q) => q.name === p.name) }, null, 1));
+  for (const p of poses) if (p.still) fs.writeFileSync(`${base}.${p.name}.png.record.json`, JSON.stringify({ ...record, poses: undefined, pose: listed.find((q) => q.name === p.name), face: { name: p.name, shapes: p.shapes }, lights }, null, 1));
   if (dumps) fs.writeFileSync(`${out}/dump.${tier}/dump.meta.json`, JSON.stringify({ ...record, is: "each <pose>.f32: float32 x, y, z in the room's frame in mm, for the draws in order, each draw's pointRows in order", sel: found.sel }));
   console.log(JSON.stringify({ tier, commit: commit.slice(0, 8), changes, trial: !!trial, poses: poses.length, stills: poses.filter((p) => p.still).length, pageLook: record.thePagesOwnLookAtFrame33Deg.value, draws: record.draws.map((d) => `${d.name}:${d.pointsRead}/${d.pointsInTheDraw}:side${d.side}`), errors: errors.length }));
 } finally { await browser.close(); stop(); }
