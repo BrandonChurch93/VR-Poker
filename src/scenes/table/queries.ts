@@ -10,8 +10,8 @@ import { valueAt } from "../../core/random";
 import { REST_CLEAR_M, ROWS, SEATS, TABLE, placeOf, rowPlace, type Flat } from "./layout";
 import { footprintOf, gapBetween, shapeAt } from "./landing";
 import { kindOf, qAxis, qLying, qMul, qTurn, qUnit, yawOf } from "./kinds";
-import { SIM, clampInRoom, clampVelocity, groundAt, halfOf, isFlat, isFree, keepOut, layAt, letFly, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
-import { FAN, cardsOf, dropHomeWay, fanCardPose, holdPointOf, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
+import { SIM, clampInRoom, clampVelocity, groundAt, halfOf, isFlat, isFree, keepOut, letFly, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
+import { FAN, cardsOf, dropHomeWay, fanCardPose, holdPointOf, homeWayTicks, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
 import { dollarsWorth, isMoney, isPastLineOf, moneyOf, moneySpotOf, potPlace, stacksWorth } from "./money";
 import { moneySpots } from "./layout";
 
@@ -145,7 +145,8 @@ export const grabbable = (things: ThingsSlice, point: Vec3, radius: number = HAN
     if (!inPlayersFan && !(isFree(t) || (t.data.path && t.where === "air"))) continue;
     const distance = reachTo(t, point);
     if (distance > radius) continue;
-    const row = isCard(t) && spotOf(t) === "row" && t.data.seat === "You" && !t.data.path;
+    // His row, lying or on its way down from his hand to lie (B1271, 2), is taken as one fan. A card dealt to it, still flying, is not.
+    const row = isCard(t) && spotOf(t) === "row" && t.data.seat === "You" && (!t.data.path || typeof t.data.homeN === "number");
     const id = row ? FAN_ID : t.id;
     if (out.some((g) => g.id === id)) continue;
     out.push({ id, distance, grip: row ? "card fan" : kindOf(t.kind).grip, y: t.p[1] });
@@ -161,7 +162,15 @@ const playersFan = (things: ThingsSlice) => cardsOf(things).filter((t) => t.data
 /** A hand takes a thing. The row of cards (FAN_ID) comes up as one fan; a card of the fan held by the other hand is pinched out. */
 export const hold = (things: ThingsSlice, id: string, side: HandSide, grip: Pose): boolean => {
   if (id === FAN_ID) {
-    for (const t of cardsOf(things)) if (t.data.seat === "You" && spotOf(t) === "row" && !t.data.path) t.data.spot = "fan";
+    for (const t of cardsOf(things)) {
+      if (t.data.seat !== "You" || spotOf(t) !== "row") continue;
+      // A card of his row still on its way down from his hand comes up again from where it is.
+      if (typeof t.data.homeN === "number") {
+        dropHomeWay(t);
+        t.data.path = false;
+      }
+      if (!t.data.path) t.data.spot = "fan";
+    }
     return poseFan(things, "You", grip, side).length > 0;
   }
   const t = thingById(things, id);
@@ -276,14 +285,23 @@ export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 
       const own = ROWS.You;
       const ownRow = Math.hypot(mid[0] - own.at[0], mid[1] - own.at[1]) < OWN_ROW_NEAR_M;
       const step = Math.hypot(own.step[0], own.step[1]);
-      cards.forEach((t, i) => {
+      const lying = qLying(own.yaw, faceUp);
+      const places = cards.map((t, i): Flat => {
         const at: Flat = ownRow ? rowPlace("You", Number(t.data.slot)) : [mid[0] + (i - (cards.length - 1) / 2) * step, mid[1]];
         const far = Math.hypot(at[0], at[1]);
         const most = TABLE.feltRadius - kindOf("card").size[2] / 2;
         const keep = far > most ? most / far : 1;
+        return [at[0] * keep, at[1] * keep];
+      });
+      // Not laid on that tick (the lead's B1271, 2: "a thing the player lets go does not jump ... the fan's row
+      // rule the same"): each card goes to its place in the row over the ticks of a way home (cards.ts,
+      // startHomeWay), all five in the ticks of the one that needs the most, and lies there at the way's end.
+      const ticks = Math.max(...cards.map((t, i) => homeWayTicks(things, t, places[i]!, lying)));
+      cards.forEach((t, i) => {
         t.data.spot = "row";
-        layAt(things, t, at[0] * keep, at[1] * keep, qLying(own.yaw, faceUp));
+        // Which side he lays up is said on the tick he lets go, as before: it is his act, not the way's.
         t.data.faceUp = faceUp;
+        startHomeWay(things, t, places[i]!, lying, ticks);
       });
       return;
     }

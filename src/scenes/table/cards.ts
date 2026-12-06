@@ -252,8 +252,21 @@ const easeHome = (u: number): number => u * u * (3 - 2 * u);
 /** Where it will lie at the end of its way home: over whatever lies in the place then. */
 const homeEndY = (things: ThingsSlice, t: Thing): number =>
   groundAt(Number(t.data.toX), Number(t.data.toZ)).y + Math.min(pileAt(things.list, t, Number(t.data.toX), Number(t.data.toZ)), 1) + halfOf(t);
-/** Starts a thing a hand has just let go on its way home to `to`, to lie there turned `toQ`. The ticks the way takes. */
-export const startHomeWay = (things: ThingsSlice, t: Thing, to: [number, number], toQ: Quat): number => {
+/** The ticks a thing's way home from where it is to `to`, turned `toQ` there, needs: the rule of HOME_WAY. */
+export const homeWayTicks = (things: ThingsSlice, t: Thing, to: [number, number], toQ: Quat): number => {
+  const fromQ = qUnit(t.q);
+  const endQ = qUnit(toQ);
+  const endY = groundAt(to[0], to[1]).y + Math.min(pileAt(things.list, t, to[0], to[1]), 1) + halfOf(t);
+  const far = Math.hypot(to[0] - t.p[0], endY - t.p[1], to[1] - t.p[2]);
+  const turn = (2 * Math.acos(Math.min(1, Math.abs(fromQ[0] * endQ[0] + fromQ[1] * endQ[1] + fromQ[2] * endQ[2] + fromQ[3] * endQ[3]))) * 180) / Math.PI;
+  const ticks = Math.max(HOME_WAY.leastTicks, Math.ceil((1.5 * far) / HOME_WAY.stepM), Math.ceil((1.5 * turn) / HOME_WAY.turnDegrees));
+  return Number.isFinite(ticks) ? ticks : HOME_WAY.leastTicks;
+};
+/**
+ * Starts a thing a hand has just let go on its way home to `to`, to lie there turned `toQ`. The ticks the way
+ * takes: what it needs, or `least` if that is more (the cards of one fan come down in the same ticks).
+ */
+export const startHomeWay = (things: ThingsSlice, t: Thing, to: [number, number], toQ: Quat, least = 0): number => {
   unstampMove(t);
   dropWay(t);
   const fromQ = qUnit(t.q);
@@ -261,9 +274,7 @@ export const startHomeWay = (things: ThingsSlice, t: Thing, to: [number, number]
   const d = t.data;
   d.toX = to[0];
   d.toZ = to[1];
-  const far = Math.hypot(to[0] - t.p[0], homeEndY(things, t) - t.p[1], to[1] - t.p[2]);
-  const turn = (2 * Math.acos(Math.min(1, Math.abs(fromQ[0] * endQ[0] + fromQ[1] * endQ[1] + fromQ[2] * endQ[2] + fromQ[3] * endQ[3]))) * 180) / Math.PI;
-  const ticks = Math.max(HOME_WAY.leastTicks, Math.ceil((1.5 * far) / HOME_WAY.stepM), Math.ceil((1.5 * turn) / HOME_WAY.turnDegrees));
+  const ticks = Math.max(homeWayTicks(things, t, to, toQ), Number.isFinite(least) ? Math.ceil(least) : 0);
   // The path's own numbers, so that `pathAt` at its end (landing.ts, onmove.ts) names the place.
   d.path = true;
   d.pathT0 = 0;
