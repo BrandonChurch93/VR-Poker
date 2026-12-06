@@ -2429,3 +2429,11 @@ TABLE'S FULL stay undrawn: each shows for 3 s after an order leaves the line, wh
 - MEASURED: the black block in the corner of the read stills is the caption's plate of Sal's line G1.01 with his portrait (captionCard in src/ui/cards.ts, placed by placeCaption in src/ui/placer.ts); in the wide still of the same take it stands at about x 14 to 488, y 455 to 573 of 1280 x 720. Not the shop's draw.
 - UNKNOWN: what a fresh reader reads from the mended card; what type the headset's browser draws the card with (the drawer asks for Courier New and Georgia; the proof machine draws Liberation Mono Bold and Noto Serif Bold Italic).
 - Free disk 4,844 MB.
+
+## 3:24 PM MT, Dec 6 — heartbeat: the report of 3:18 PM MT is sent; the mends go to a clean scratch for their runs
+
+- Sent to the lead at 3:18 PM MT: the rows' table before and after, nine probe stills (uncommitted tree, not proofs), the answers to B1835 (3a), (3b) and B1842.
+- Since then, in the tree: the pen's nought written as a capital O (MEASURED in a probe still before it: the italic 0 was 1 to 2 px open in level runs; fontTools-free count on the proof machine's type drawn 1,000 px high: 0's inside 0.204 to 0.225 em, O's 0.320 to 0.354 em); the strike through each place between two characters (two strokes on a three-character price, one on $8); the typewriter's nought left out of the price's outline (3 px open in a still, 2 with it); the badges' words outlined in their own ink (strokes 3 px in a still, 2 without).
+- MEASURED on the uncommitted tree: tsc 0; tests/shop.print, shop.card-layout and shop.draw3d 42 of 42, no expected failure left in shop.print. The shop's whole run, the night files and the talk files are next, on a clean scratch.
+- The new stills go to pipeline/look/bench/shop_pass63/ (nothing in shop_pass62 is rewritten).
+- Free disk 4,824 MB.
