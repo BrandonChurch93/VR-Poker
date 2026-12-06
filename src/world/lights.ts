@@ -209,6 +209,9 @@ export const HAND_EXEMPT_NAMES = new Set([
   "right_hand_shadow",
 ]);
 
+/** Shared uniform for state-gated held-card fill (`cardHeldSeat > 0` on `"every card"`, B1224 / B1236 (3)). Zero when lamp is off. */
+export const HELD_CARD_FILL_UNIFORM = { value: new THREE.Vector3(0, 0, 0) };
+
 export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, number, number]): WorldLights => {
   const g = look.lightGroups;
   const lampColour = new THREE.Color(g.lamp.colour);
@@ -655,8 +658,11 @@ if (vHandPart > 0.5 && vHandPart < 1.5 && dot(uHandFillColor, vec3(1.0)) > 0.000
     if (now.lamp > 0) {
       const hs = Math.min(1, now.lamp) * HAND_FILL_STRENGTH;
       uHandFillColor.value.set(lampColour.r * hs, lampColour.g * hs, lampColour.b * hs);
+      const cs = now.lamp * g.lamp.men.fill.strength;
+      HELD_CARD_FILL_UNIFORM.value.set(lampColour.r * cs, lampColour.g * cs, lampColour.b * cs);
     } else {
       uHandFillColor.value.set(0, 0, 0);
+      HELD_CARD_FILL_UNIFORM.value.set(0, 0, 0);
     }
     if (frame.tier === "rough" && headFeltTaggedCount < 3 && (headFeltScanCalls < 4 || headFeltScanCalls % 30 === 0)) {
       const t0 = typeof performance !== "undefined" ? performance.now() : 0;
