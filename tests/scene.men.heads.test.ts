@@ -166,9 +166,12 @@ describe("each man joined with his built head", () => {
       const away: number[] = [];
       const off = (): number[] => {
         m.root.updateMatrixWorld(true);
-        return [m.head!.eyes.left!, m.head!.eyes.right!].map((eye) => {
+        return (["left", "right"] as const).map((side) => {
+          const eye = m.head!.eyes[side]!;
           const at = eye.getWorldPosition(new THREE.Vector3());
-          const looks = new THREE.Vector3(0, 0, 1).applyQuaternion(eye.getWorldQuaternion(new THREE.Quaternion()));
+          // At rest the head's +z is the eyeball's forward; undo eyeRest in local space so a rest-rotated eyeball's dish direction is measured.
+          const restFwd = new THREE.Vector3(0, 0, 1).applyQuaternion(m.head!.eyeRest[side].clone().invert());
+          const looks = restFwd.applyQuaternion(eye.getWorldQuaternion(new THREE.Quaternion()));
           return (looks.angleTo(seat.clone().sub(at)) * 180) / Math.PI;
         });
       };

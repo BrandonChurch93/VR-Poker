@@ -109,6 +109,6 @@ export const applyFace = (head: Head, face: Face): void => {
     const eye = head.eyes[side];
     if (!eye) continue;
     euler.set(face.eyes[side].pitch, face.eyes[side].yaw, 0, "YXZ");
-    eye.quaternion.copy(head.eyeRest[side]).multiply(turn.setFromEuler(euler));
+    eye.quaternion.copy(turn.setFromEuler(euler)).multiply(head.eyeRest[side]);
   }
 };

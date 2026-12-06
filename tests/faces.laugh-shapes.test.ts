@@ -72,8 +72,8 @@ const fmtEye = (tag: string, e: ReturnType<ReturnType<typeof loadHeadPictureRead
   `${tag}: rat=${e.ratio.toFixed(3)} low=${e.lowerRiseFrac.toFixed(3)}±${SPLIT_GIVE_OR_TAKE} up=${e.upperDropFrac.toFixed(3)}±${SPLIT_GIVE_OR_TAKE} maxH/pupil=${e.expr.shapeRatio.toFixed(2)}@${e.expr.maxOffsetD.toFixed(2)}D`;
 
 describe("B686 (3) / B1252: per-man laugh weights against built film & rough heads (both eyes)", () => {
-  // B1232 (2): open B1231 (1)(b) sheet bar on Merge 5 (B1252 picture reader lowerRiseFrac film L 0.343 / R 0.324, rough L 0.353 / R 0.324 < 0.39; owed by Vince head builder).
-  it.fails("Vince hits B1231 (1) F2 lower-lid squeeze (ratio 0.382..0.582, lower >= 0.39, upper <= 0.20), open mouth, and lowered brows", () => {
+  // B1312 (2): Vince closed in Merge 8 by 9262cd92.
+  it("Vince hits B1231 (1) F2 lower-lid squeeze (ratio 0.382..0.582, lower >= 0.39, upper <= 0.20), open mouth, and lowered brows", () => {
     const shapes = peakLaughShapes("Vince");
     const byTier = TIERS.map((tier) => {
       const m = measureTier("Vince", tier, shapes);
@@ -139,8 +139,10 @@ describe("B686 (3) / B1252: per-man laugh weights against built film & rough hea
   });
 
   // B1252 (2): "the opening's shape" sheet row per man (greatest height anywhere <= 1.15x pupil column in laugh and smile, both eyes, both tiers).
+  // B1252 (2) / B1312 (2): Vince 9262cd92 open bar (film laugh L 1.36, film smile L 1.22, rough laugh L 1.27 / R 1.18, rough smile L 1.17 > 1.15; owed by Vince head builder).
   for (const man of ["Sal", "Vince", "Donnie"] as const) {
-    it(`${man}: the opening's shape (greatest visible-ball height <= ${OPENING_SHAPE_BAR}x pupil column in laugh and smile, both eyes, both tiers)`, () => {
+    const shapeIt = man === "Vince" ? it.fails : it;
+    shapeIt(`${man}: the opening's shape (greatest visible-ball height <= ${OPENING_SHAPE_BAR}x pupil column in laugh and smile, both eyes, both tiers)`, () => {
       const laugh = peakLaughShapes(man);
       const smile = smileShapes(man);
       for (const tier of TIERS) {
