@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.rough.glb",
- "bytes": 3315000,
- "sha256": "923e98bcea729421b031016936abcc481e681107950bcc99bb2c0a6a2898d973",
+ "bytes": 3774224,
+ "sha256": "44c504693ae762a03ef69816838dbb5852cdc834213f294735b47b2ea24c51c1",
  "fit": {
   "tool": "fit.py",
   "tier": "rough",
@@ -1623,7 +1623,8 @@
   "skinLay",
   "lipsPointAfterSkinLay",
   "earLay",
-  "turnOut"
+  "turnOut",
+  "shapeNormals"
  ],
  "noseShut": {
   "tool": "nose_shut.py",
@@ -4517,5 +4518,214 @@
    "hair": 8640
   },
   "sha256": "e766b0048bbb2bb0707970732cbb1484895833065bf677f1fbdcb27a18d787a1"
+ },
+ "shapeNormals": {
+  "tool": "open_normals.py",
+  "do": "shape-normals",
+  "file": "donnie-head.rough.glb",
+  "sha256Before": "923e98bcea729421b031016936abcc481e681107950bcc99bb2c0a6a2898d973",
+  "marks": "own:0,lining0:7241,laid:7271,lining:7354,bag:8425,hair:8642",
+  "box": "none",
+  "kinds": "own,laid,lining0,lining",
+  "notShapesStartingWith": "eye,brow",
+  "leastAddition": 0.05,
+  "shapes": 57,
+  "shapesThatTurnANormal": 38,
+  "pointsTurnedByShape": {
+   "jawOpen": 1669,
+   "mouthFunnel": 1180,
+   "mouthPucker": 1179,
+   "mouthLeft": 1416,
+   "mouthSmileLeft": 1022,
+   "mouthSmileRight": 1058,
+   "mouthFrownLeft": 460,
+   "mouthFrownRight": 496,
+   "mouthStretchLeft": 424,
+   "mouthStretchRight": 449,
+   "mouthRollLower": 185,
+   "mouthRollUpper": 440,
+   "mouthShrugLower": 368,
+   "mouthShrugUpper": 525,
+   "mouthPressLeft": 502,
+   "mouthPressRight": 582,
+   "mouthLowerDownLeft": 150,
+   "mouthLowerDownRight": 147,
+   "mouthUpperUpLeft": 697,
+   "mouthUpperUpRight": 776,
+   "cheekSquintLeft": 854,
+   "cheekSquintRight": 918,
+   "noseSneerLeft": 1127,
+   "noseSneerRight": 1113,
+   "viseme_PP": 737,
+   "viseme_FF": 822,
+   "viseme_TH": 972,
+   "viseme_DD": 685,
+   "viseme_kk": 690,
+   "viseme_CH": 1215,
+   "viseme_SS": 1154,
+   "viseme_nn": 328,
+   "viseme_RR": 1043,
+   "viseme_aa": 1238,
+   "viseme_E": 1225,
+   "viseme_I": 1239,
+   "viseme_O": 1314,
+   "viseme_U": 1296
+  },
+  "pointsTurnedByAny": 2800,
+  "restNormals": "unchanged",
+  "gpu": {
+   "note": "three.js keeps one float texel a point for the moves and one more for the normals in every shape",
+   "bytesBefore": 5903376,
+   "bytesAfter": 11806752
+  },
+  "againstTheSurfaceInAFace": {
+   "(rest)": {
+    "points": 2800,
+    "offDeg": {
+     "median": 0.0,
+     "p90": 11.2,
+     "most": 154.3,
+     "over60": 36
+    },
+    "note": "the file keeps its own rest normals; this is how far they stand from the surface at rest, and it stays"
+   },
+   "smile": {
+    "points": 2800,
+    "offBeforeDeg": {
+     "median": 7.8,
+     "p90": 32.7,
+     "most": 168.6,
+     "over60": 100
+    },
+    "offAfterDeg": {
+     "median": 1.6,
+     "p90": 14.9,
+     "most": 164.6,
+     "over60": 35
+    }
+   },
+   "laugh": {
+    "points": 2800,
+    "offBeforeDeg": {
+     "median": 11.8,
+     "p90": 42.1,
+     "most": 169.1,
+     "over60": 134
+    },
+    "offAfterDeg": {
+     "median": 2.7,
+     "p90": 19.1,
+     "most": 167.2,
+     "over60": 35
+    }
+   },
+   "jaw": {
+    "points": 2800,
+    "offBeforeDeg": {
+     "median": 6.5,
+     "p90": 27.8,
+     "most": 152.0,
+     "over60": 57
+    },
+    "offAfterDeg": {
+     "median": 0.3,
+     "p90": 10.9,
+     "most": 152.0,
+     "over60": 31
+    }
+   },
+   "jawHalf": {
+    "points": 2800,
+    "offBeforeDeg": {
+     "median": 3.8,
+     "p90": 20.4,
+     "most": 153.1,
+     "over60": 40
+    },
+    "offAfterDeg": {
+     "median": 0.9,
+     "p90": 13.3,
+     "most": 153.1,
+     "over60": 35
+    }
+   },
+   "funnel": {
+    "points": 2800,
+    "offBeforeDeg": {
+     "median": 3.7,
+     "p90": 30.5,
+     "most": 160.2,
+     "over60": 82
+    },
+    "offAfterDeg": {
+     "median": 1.5,
+     "p90": 14.6,
+     "most": 152.0,
+     "over60": 44
+    }
+   },
+   "lowerDown": {
+    "points": 2800,
+    "offBeforeDeg": {
+     "median": 0.2,
+     "p90": 15.2,
+     "most": 154.3,
+     "over60": 36
+    },
+    "offAfterDeg": {
+     "median": 0.1,
+     "p90": 11.5,
+     "most": 154.3,
+     "over60": 36
+    }
+   },
+   "upperUp": {
+    "points": 2800,
+    "offBeforeDeg": {
+     "median": 2.4,
+     "p90": 30.6,
+     "most": 169.7,
+     "over60": 98
+    },
+    "offAfterDeg": {
+     "median": 0.9,
+     "p90": 12.4,
+     "most": 166.5,
+     "over60": 35
+    }
+   },
+   "jawSmile": {
+    "points": 2800,
+    "offBeforeDeg": {
+     "median": 6.8,
+     "p90": 34.2,
+     "most": 175.1,
+     "over60": 68
+    },
+    "offAfterDeg": {
+     "median": 2.3,
+     "p90": 15.9,
+     "most": 164.4,
+     "over60": 41
+    }
+   },
+   "stretch": {
+    "points": 2800,
+    "offBeforeDeg": {
+     "median": 3.7,
+     "p90": 21.9,
+     "most": 150.5,
+     "over60": 48
+    },
+    "offAfterDeg": {
+     "median": 1.4,
+     "p90": 13.6,
+     "most": 169.4,
+     "over60": 43
+    }
+   }
+  },
+  "bytes": 3774224,
+  "sha256": "44c504693ae762a03ef69816838dbb5852cdc834213f294735b47b2ea24c51c1"
  }
 }
