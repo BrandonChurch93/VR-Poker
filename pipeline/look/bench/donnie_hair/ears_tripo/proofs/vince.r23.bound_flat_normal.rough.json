@@ -1,0 +1,34 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hairline_strands.py",
+ "head": "vince-head.rough.glb",
+ "headSha256": "7f4bc93dbd9bc7ee6d22dad0ece1bfcf604dcae6352b1a1fa002e39391efcd59",
+ "headBytes": 3454320,
+ "box": "-100,80,-40,100,160,100",
+ "seed": 7,
+ "only": "flatNormal",
+ "flatNormal": false,
+ "rowsInTheBox": {
+  "all": 326,
+  "allHair": 115,
+  "hairAndSkin": 40,
+  "allSkin": 171,
+  "stretched_allHair": 32,
+  "stretched_allSkin": 19
+ },
+ "texelsUnderThem": 23184,
+ "picture": 1024,
+ "normalPicture": {
+  "name": "his_normal",
+  "size": 1024,
+  "format": "PNG",
+  "bytesWas": 1116429,
+  "bytesNow": 1114850,
+  "texelsWritten": 1098
+ },
+ "normalTexelsThatWereNotFlat": 1097,
+ "out": "flatN.rough.glb",
+ "outSha256": "a1358d53038c6bb8925d6e3b3b0db02fe53a9f55b5ad8b701c2973b7f76a98a2",
+ "outBytes": 3452740,
+ "everyPointRowAndUnwrappingAsBefore": true,
+ "shapesAsBefore": true
+}

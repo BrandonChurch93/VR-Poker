@@ -1,0 +1,90 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hairline_strands.py",
+ "head": "vince-head.rough.glb",
+ "headSha256": "7f4bc93dbd9bc7ee6d22dad0ece1bfcf604dcae6352b1a1fa002e39391efcd59",
+ "headBytes": 3454320,
+ "box": "-100,80,-40,100,160,100",
+ "seed": 7,
+ "only": null,
+ "flatNormal": false,
+ "rowsInTheBox": {
+  "all": 326,
+  "allHair": 115,
+  "hairAndSkin": 40,
+  "allSkin": 171,
+  "stretched_allHair": 32,
+  "stretched_allSkin": 19
+ },
+ "texelsUnderThem": 23184,
+ "picture": 1024,
+ "hairsDarkColour": [
+  39.0,
+  26.0,
+  38.0
+ ],
+ "skinsMiddleColour": [
+  233.0,
+  152.0,
+  138.0
+ ],
+ "strands": {
+  "n": 179,
+  "over_s_mm": [
+   -131.6,
+   130.7
+  ],
+  "roundsMiddleDistanceMm": 100.7,
+  "lengthsMm_least_middle_most": [
+   0.8,
+   1.79,
+   4.48
+  ]
+ },
+ "texels": {
+  "hairTexelsPaleMadeDark": 345,
+  "hairTexelsDarkGivenAStrandsTone": 1987,
+  "skinSideTexelsGivenASkinColour": 1149,
+  "skinSideTexelsUnderAStrandTip": 0
+ },
+ "texelsAMm_skinSideUnderTips_middle": null,
+ "colourPicture": {
+  "name": "his_colour",
+  "size": 1024,
+  "format": "JPEG, the picture's own tables",
+  "bytesWas": 109081,
+  "bytesNow": 107691,
+  "texelsWritten": 3294
+ },
+ "tips": {
+  "strandsByLot": 179,
+  "tipsBuilt": 127,
+  "skipped": {
+   "noEdgeAtItsPlace": 17,
+   "tipNotOverSkin": 35,
+   "rootNotInHair": 0
+  },
+  "pointsMore": 381,
+  "rowsMore": 127,
+  "pointsBefore": 7298,
+  "rowsBefore": 12646,
+  "liftMm": 0.35,
+  "rootInTheHairMm": 1.2,
+  "lengthsMm_least_middle_most": [
+   1.09,
+   2.59,
+   5.46
+  ],
+  "surfaceSamples": 801686,
+  "sampleStepMm": 0.3,
+  "shapeEntriesAdded": 777,
+  "darkPlacesInThePictureUsed": 8
+ },
+ "out": "s2.rough.glb",
+ "outSha256": "f26ac5e860ace935daeae45271620b7c720fac30189c59bc3ddfe0a0456ef104",
+ "outBytes": 3488956,
+ "everyOldPointRowAndUnwrappingAsBefore": true,
+ "shapesOfTheOldPointsAsBefore": true,
+ "pointsAfter": 7679,
+ "rowsAfter": 12773,
+ "newPointsMostMoveByAShapeMm": 5.161
+}

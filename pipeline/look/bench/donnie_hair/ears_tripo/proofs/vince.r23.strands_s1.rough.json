@@ -1,0 +1,72 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hairline_strands.py",
+ "head": "vince-head.rough.glb",
+ "headSha256": "7f4bc93dbd9bc7ee6d22dad0ece1bfcf604dcae6352b1a1fa002e39391efcd59",
+ "headBytes": 3454320,
+ "box": "-100,80,-40,100,160,100",
+ "seed": 7,
+ "only": null,
+ "flatNormal": true,
+ "rowsInTheBox": {
+  "all": 326,
+  "allHair": 115,
+  "hairAndSkin": 40,
+  "allSkin": 171,
+  "stretched_allHair": 32,
+  "stretched_allSkin": 19
+ },
+ "texelsUnderThem": 23184,
+ "picture": 1024,
+ "normalPicture": {
+  "name": "his_normal",
+  "size": 1024,
+  "format": "PNG",
+  "bytesWas": 1116429,
+  "bytesNow": 1114850,
+  "texelsWritten": 1098
+ },
+ "normalTexelsThatWereNotFlat": 1097,
+ "hairsDarkColour": [
+  39.0,
+  26.0,
+  38.0
+ ],
+ "skinsMiddleColour": [
+  233.0,
+  152.0,
+  138.0
+ ],
+ "strands": {
+  "n": 179,
+  "over_s_mm": [
+   -131.6,
+   130.7
+  ],
+  "roundsMiddleDistanceMm": 100.7,
+  "lengthsMm_least_middle_most": [
+   0.8,
+   1.79,
+   4.48
+  ]
+ },
+ "texels": {
+  "hairTexelsPaleMadeDark": 345,
+  "hairTexelsDarkGivenAStrandsTone": 1987,
+  "skinSideTexelsGivenASkinColour": 1149,
+  "skinSideTexelsUnderAStrandTip": 264
+ },
+ "texelsAMm_skinSideUnderTips_middle": 0.31,
+ "colourPicture": {
+  "name": "his_colour",
+  "size": 1024,
+  "format": "JPEG, the picture's own tables",
+  "bytesWas": 109081,
+  "bytesNow": 108378,
+  "texelsWritten": 3382
+ },
+ "out": "s1.rough.glb",
+ "outSha256": "2fb1492feb2bdb40f04db82450dffa2a5a53efc83541887d8739e4f8272655ce",
+ "outBytes": 3452036,
+ "everyPointRowAndUnwrappingAsBefore": true,
+ "shapesAsBefore": true
+}

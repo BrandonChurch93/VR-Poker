@@ -1,0 +1,104 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hairline_strands.py",
+ "head": "vince-head.rough.glb",
+ "headSha256": "7f4bc93dbd9bc7ee6d22dad0ece1bfcf604dcae6352b1a1fa002e39391efcd59",
+ "headBytes": 3454320,
+ "box": "-100,80,-40,100,160,100",
+ "seed": 11,
+ "only": null,
+ "flatNormal": true,
+ "rowsInTheBox": {
+  "all": 326,
+  "allHair": 115,
+  "hairAndSkin": 40,
+  "allSkin": 171,
+  "stretched_allHair": 32,
+  "stretched_allSkin": 19
+ },
+ "texelsUnderThem": 23184,
+ "picture": 1024,
+ "normalPicture": {
+  "name": "his_normal",
+  "size": 1024,
+  "format": "PNG",
+  "bytesWas": 1116429,
+  "bytesNow": 1114850,
+  "texelsWritten": 1098
+ },
+ "normalTexelsThatWereNotFlat": 1097,
+ "hairsDarkColour": [
+  39.0,
+  26.0,
+  38.0
+ ],
+ "skinsMiddleColour": [
+  233.0,
+  152.0,
+  138.0
+ ],
+ "strands": {
+  "n": 327,
+  "over_s_mm": [
+   -131.6,
+   130.7
+  ],
+  "roundsMiddleDistanceMm": 100.7,
+  "lengthsMm_least_middle_most": [
+   1.5,
+   2.81,
+   6.46
+  ]
+ },
+ "texels": {
+  "hairTexelsPaleMadeDark": 345,
+  "hairTexelsDarkGivenAStrandsTone": 1987,
+  "skinSideTexelsGivenASkinColour": 1286,
+  "skinSideTexelsUnderAStrandTip": 0
+ },
+ "texelsAMm_skinSideUnderTips_middle": null,
+ "colourPicture": {
+  "name": "his_colour",
+  "size": 1024,
+  "format": "JPEG, the picture's own tables",
+  "bytesWas": 109081,
+  "bytesNow": 107739,
+  "texelsWritten": 3442
+ },
+ "tips": {
+  "strandsByLot": 327,
+  "tipsBuilt": 230,
+  "skipped": {
+   "noEdgeAtItsPlace": 31,
+   "tipNotOverSkin": 62,
+   "rootNotInHair": 4
+  },
+  "pointsMore": 690,
+  "rowsMore": 230,
+  "pointsBefore": 7298,
+  "rowsBefore": 12646,
+  "liftMm": 0.35,
+  "rootInTheHairMm": 1.2,
+  "lengthsMm_least_middle_most": [
+   1.78,
+   3.74,
+   7.78
+  ],
+  "surfaceSamples": 801686,
+  "sampleStepMm": 0.3,
+  "shapeEntriesAdded": 1382,
+  "darkPlacesInThePictureUsed": 8,
+  "theirNormalTexelsOffFlat_least_most": [
+   0.0,
+   0.0
+  ],
+  "tipsNormal": "the skin's at the strand's place turned 70 degrees towards the downward line along the surface"
+ },
+ "out": "s5.rough.glb",
+ "outSha256": "f9093414c16d029b274fb0d58eb963e19577a5f435432c6dd5e6671285e8fc10",
+ "outBytes": 3516292,
+ "everyOldPointRowAndUnwrappingAsBefore": true,
+ "shapesOfTheOldPointsAsBefore": true,
+ "pointsAfter": 7988,
+ "rowsAfter": 12876,
+ "newPointsMostMoveByAShapeMm": 5.161
+}
