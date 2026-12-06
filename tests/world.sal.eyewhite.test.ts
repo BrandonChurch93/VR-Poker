@@ -1,7 +1,14 @@
-// B1404 (3): lamp-scaled sclera fill on Sal's eye materials (clay_eye_atlas on rough, clay_eye.001 on film).
+// B1404 (3) / B1830 (2): lamp-scaled sclera fill on Sal's eye materials (clay_eye_atlas on rough, clay_eye.001 on film).
 // Zero new draws, zero new lights; scales by lamp and drops to 0 when the lamp is out;
 // holds the eye specular catchlight untouched via wSpecHold.
+// B1830 (2): from the seat at rest (26.3 deg upright, both tiers), Sal's sclera mean luma
+// over his lit cheek's mean luma stands within 0.10 of the same ratio read on a /tmp copy of F1 (0.9756).
+import http from "node:http";
+import path from "node:path";
+import { createReadStream, existsSync, statSync } from "node:fs";
 import * as THREE from "three";
+import { chromium } from "playwright";
+import { createServer } from "vite";
 import { describe, expect, it } from "vitest";
 import type { FrameInfo } from "../src/core/world";
 import {
@@ -33,7 +40,273 @@ const lightsNow = (lamp: number): LightsNow => ({
 
 const DUMMY_FRAG = `#include <lights_pars_begin>\n#include <lights_fragment_end>\n`;
 
-describe("B1404 (3) Sal eye sclera fill (both tiers)", () => {
+// Measured from /tmp/ref_F1.png (copy of VR Poker - R4 F1 - 2400x1792.png, top-left Sal rest panel):
+// sclera mean luma = 157.97 (L=146.79, R=169.94), lit cheek mean luma = 161.92 (L=154.19, R=169.66),
+// ratio = 157.97 / 161.92 = 0.9756.
+const F1_SAL_WHITE_CHEEK_RATIO = 0.9756;
+
+const MIME: Record<string, string> = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "application/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".glb": "model/gltf-binary",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".svg": "image/svg+xml",
+  ".wasm": "application/wasm",
+  ".mp3": "audio/mpeg",
+  ".ogg": "audio/ogg",
+  ".wav": "audio/wav",
+};
+
+const serve = async (): Promise<{ url: string; close: () => Promise<void> }> => {
+  const distDir = path.resolve(process.cwd(), "dist");
+  if (existsSync(path.join(distDir, "index.html"))) {
+    const srv = http.createServer((req, res) => {
+      const clean = decodeURIComponent((req.url ?? "/").split("?")[0]!);
+      let file = path.join(distDir, clean === "/" ? "index.html" : clean.replace(/^\/+/, ""));
+      if (!existsSync(file) || statSync(file).isDirectory()) {
+        file = path.join(distDir, "index.html");
+      }
+      const ext = path.extname(file).toLowerCase();
+      res.writeHead(200, { "Content-Type": MIME[ext] ?? "application/octet-stream" });
+      createReadStream(file).pipe(res);
+    });
+    await new Promise<void>((r) => srv.listen(0, "127.0.0.1", r));
+    const addr = srv.address() as { port: number };
+    return {
+      url: `http://127.0.0.1:${addr.port}`,
+      close: () => new Promise((r) => srv.close(() => r())),
+    };
+  }
+  const vite = await createServer({ server: { host: "127.0.0.1", port: 0, strictPort: false }, logLevel: "error" });
+  await vite.listen();
+  const addr = vite.httpServer!.address() as { port: number };
+  return { url: `http://127.0.0.1:${addr.port}`, close: () => vite.close() };
+};
+
+interface SalWhiteCheekRead {
+  scleraLuma: number;
+  scleraRgb: [number, number, number];
+  scleraN: number;
+  cheekLuma: number;
+  cheekRgb: [number, number, number];
+  cheekN: number;
+  ratio: number;
+}
+
+const measureSalWhiteCheek = async (tier: "rough" | "film"): Promise<SalWhiteCheekRead> => {
+  const served = await serve();
+  const browser = await chromium.launch({
+    headless: true,
+    args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"],
+  });
+  const page = await browser.newPage({ viewport: { width: 960, height: 960 } });
+  try {
+    const url = `${served.url}/?mode=capture&preset=hand.before-draw&seed=1987&tier=${tier}&w=960&h=960`;
+    await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60_000 });
+    await page.waitForFunction(() => "vrPoker" in window, null, { timeout: 60_000 });
+    return await page.evaluate(async () => {
+      /* eslint-disable @typescript-eslint/no-explicit-any */
+      const api = (window as any).vrPoker;
+      await api.ready;
+      const w = api.state();
+      const SEAT_EYE: [number, number, number] = [0.0, 1.32, 0.85];
+      const tick = 1260;
+      w.tick = tick;
+      w.talk.speaking.length = 0;
+      const m = w.men.Sal;
+      m.lineId = null;
+      m.lastLineId = null;
+      m.lineSince = 0;
+      m.lineUntil = 0;
+      m.action = "idle";
+      m.actionSince = 0;
+      m.actionUntil = 0;
+      m.temper = 0;
+      m.tells = [];
+      m.lookPoint = SEAT_EYE;
+      m.lookFromPoint = SEAT_EYE;
+      m.lookFromEyes = SEAT_EYE;
+      m.lookFromShoulders = SEAT_EYE;
+      m.lookFromStand = SEAT_EYE;
+      m.lookSince = tick - 180;
+      // B1821 (2): 3x from the seat is 26.3 degrees upright.
+      api.setCamera(SEAT_EYE, [0.0, 1.24, -0.62], 26.3);
+
+      const decode = async (dataUrl: string) => {
+        const im = new Image();
+        im.src = dataUrl;
+        await im.decode();
+        const cv = document.createElement("canvas");
+        cv.width = im.width;
+        cv.height = im.height;
+        const ctx = cv.getContext("2d")!;
+        ctx.drawImage(im, 0, 0);
+        return { data: ctx.getImageData(0, 0, cv.width, cv.height).data, w: cv.width, h: cv.height };
+      };
+
+      const lit = await decode(api.still("eyes"));
+
+      // Mark pass: Sal eyeballs (G=eyeball_R viewer-L, B=eyeball_L viewer-R, map/vColor weighted),
+      // Sal skin (R=1), everything else black.
+      let root = (window as any).vrPokerWorld.lights.group;
+      while (root.parent) root = root.parent;
+      const saved: Array<{ mesh: any; mat: any }> = [];
+      const savedLights: Array<{ l: any; intensity: number }> = [];
+      const manOf = (o: any): string | null => {
+        let cur = o;
+        while (cur) {
+          const n = String(cur.name || "").toLowerCase();
+          if (n.includes("sal")) return "sal";
+          cur = cur.parent;
+        }
+        return null;
+      };
+      root.traverse((o: any) => {
+        if (o.isLight) {
+          savedLights.push({ l: o, intensity: o.intensity });
+          o.intensity = 0;
+        }
+      });
+      root.traverse((o: any) => {
+        if (!o.isMesh || !o.material) return;
+        const underSal = manOf(o) === "sal";
+        const origMats = Array.isArray(o.material) ? o.material : [o.material];
+        const isEye = underSal && (o.name === "eyeball_L" || o.name === "eyeball_R");
+        const nextMats = origMats.map((mat: any) => {
+          const isSkin = underSal && !isEye;
+          const c = mat.clone();
+          c.toneMapped = false;
+          c.onBeforeCompile = isEye
+            ? (shader: { fragmentShader: string }) => {
+                shader.fragmentShader = shader.fragmentShader.replace(
+                  "#include <emissivemap_fragment>",
+                  "#include <emissivemap_fragment>\n#ifdef USE_COLOR\ntotalEmissiveRadiance *= vColor.g;\n#endif",
+                );
+              }
+            : () => {};
+          c.customProgramCacheKey = () =>
+            isEye ? `b1830_sal_eye_${o.name}` : isSkin ? "b1830_sal_skin" : "b1830_black";
+          if (c.color) c.color.setRGB(0, 0, 0);
+          if (c.emissive) {
+            if (isEye) {
+              c.emissiveMap = mat.map || null;
+              c.emissive.setRGB(0, o.name === "eyeball_R" ? 1 : 0, o.name === "eyeball_L" ? 1 : 0);
+              c.emissiveIntensity = 1;
+            } else if (isSkin) {
+              c.emissiveMap = null;
+              c.emissive.setRGB(1, 0, 0);
+              c.emissiveIntensity = 1;
+            } else {
+              c.emissiveMap = null;
+              c.emissive.setRGB(0, 0, 0);
+              c.emissiveIntensity = 0;
+            }
+          }
+          c.needsUpdate = true;
+          return c;
+        });
+        saved.push({ mesh: o, mat: o.material });
+        o.material = Array.isArray(o.material) ? nextMats : nextMats[0];
+      });
+
+      const mask = await decode(api.still("eyes"));
+
+      for (const s of saved) s.mesh.material = s.mat;
+      for (const l of savedLights) l.l.intensity = l.intensity;
+
+      const W = lit.w;
+      const H = lit.h;
+      const luma = (r: number, g: number, b: number) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
+
+      type Box = { minX: number; maxX: number; minY: number; maxY: number };
+      const boxL: Box = { minX: W, maxX: 0, minY: H, maxY: 0 };
+      const boxR: Box = { minX: W, maxX: 0, minY: H, maxY: 0 };
+      let sr = 0, sg = 0, sb = 0, sl = 0, sn = 0;
+
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+          const i = (y * W + x) * 4;
+          const mr = mask.data[i]!;
+          const mg = mask.data[i + 1]!;
+          const mb = mask.data[i + 2]!;
+          const isL = mg > 110 && mr < 60 && mb < 60;
+          const isR = mb > 110 && mr < 60 && mg < 60;
+          if (!isL && !isR) continue;
+          const box = isL ? boxL : boxR;
+          if (x < box.minX) box.minX = x;
+          if (x > box.maxX) box.maxX = x;
+          if (y < box.minY) box.minY = y;
+          if (y > box.maxY) box.maxY = y;
+          const r = lit.data[i]!;
+          const g = lit.data[i + 1]!;
+          const b = lit.data[i + 2]!;
+          // Exclude specular catchlight hotspot from diffuse sclera luma
+          if (r > 245 && g > 220 && b > 200) continue;
+          sr += r;
+          sg += g;
+          sb += b;
+          sl += luma(r, g, b);
+          sn++;
+        }
+      }
+
+      // Sample lit cheeks directly below each eye box on Sal's skin mask (matching F1 cheek boxes).
+      const cheekBoxes = [boxL, boxR].map((b) => {
+        const w = Math.max(10, b.maxX - b.minX);
+        const h = Math.max(6, b.maxY - b.minY);
+        const cx = (b.minX + b.maxX) * 0.5;
+        return {
+          x0: Math.max(0, Math.floor(cx - w * 0.9)),
+          x1: Math.min(W - 1, Math.ceil(cx + w * 0.9)),
+          y0: Math.max(0, Math.floor(b.maxY + h * 1.4)),
+          y1: Math.min(H - 1, Math.ceil(b.maxY + h * 3.0)),
+        };
+      });
+
+      let cr = 0, cg = 0, cb = 0, cl = 0, cn = 0;
+      for (const cbBox of cheekBoxes) {
+        for (let y = cbBox.y0; y <= cbBox.y1; y++) {
+          for (let x = cbBox.x0; x <= cbBox.x1; x++) {
+            const i = (y * W + x) * 4;
+            const mr = mask.data[i]!;
+            const mg = mask.data[i + 1]!;
+            const mb = mask.data[i + 2]!;
+            if (!(mr > 180 && mg < 60 && mb < 60)) continue;
+            const r = lit.data[i]!;
+            const g = lit.data[i + 1]!;
+            const b = lit.data[i + 2]!;
+            cr += r;
+            cg += g;
+            cb += b;
+            cl += luma(r, g, b);
+            cn++;
+          }
+        }
+      }
+
+      const scleraLuma = sn > 0 ? sl / sn : 0;
+      const cheekLuma = cn > 0 ? cl / cn : 0;
+      return {
+        scleraLuma,
+        scleraRgb: [sn > 0 ? sr / sn : 0, sn > 0 ? sg / sn : 0, sn > 0 ? sb / sn : 0] as [number, number, number],
+        scleraN: sn,
+        cheekLuma,
+        cheekRgb: [cn > 0 ? cr / cn : 0, cn > 0 ? cg / cn : 0, cn > 0 ? cb / cn : 0] as [number, number, number],
+        cheekN: cn,
+        ratio: cheekLuma > 0 ? scleraLuma / cheekLuma : 0,
+      };
+    });
+  } finally {
+    await page.goto("about:blank").catch(() => {});
+    await browser.close();
+    await served.close();
+  }
+};
+
+describe("B1404 (3) / B1830 (2) Sal eye sclera fill (both tiers)", () => {
   it("injects uEyeLamp shade-gated sclera target with specular catchlight hold (wSpecHold) and lamp gate", () => {
     const cfg = { cornea: 0.45, roughness: 0.14, strength: 1.5, salBias: [0, 0] as const };
     const roughShader = injectEyePointShader(DUMMY_FRAG, cfg, [0, 0], SAL_EYE_SCLERA_FILL_ROUGH, SAL_EYE_SCLERA_TARGET);
@@ -85,4 +358,27 @@ describe("B1404 (3) Sal eye sclera fill (both tiers)", () => {
     lights.set(lightsNow(0), frame("film"));
     expect(lights.eyePoint.uEyeLamp.value).toBe(0);
   });
+
+  for (const tier of ["rough", "film"] as const) {
+    it(
+      `keeps Sal's sclera/cheek mean luma ratio within 0.10 of F1 (${F1_SAL_WHITE_CHEEK_RATIO.toFixed(4)}) from the seat at 26.3 deg on ${tier}`,
+      async () => {
+        const r = await measureSalWhiteCheek(tier);
+        if (process.env.SAL_EYE_LOG) {
+          console.log(
+            `[sal-eye] ${tier} scleraLuma=${r.scleraLuma.toFixed(2)} rgb=(${r.scleraRgb.map((v) => v.toFixed(1)).join(",")}) n=${r.scleraN}` +
+              ` | cheekLuma=${r.cheekLuma.toFixed(2)} rgb=(${r.cheekRgb.map((v) => v.toFixed(1)).join(",")}) n=${r.cheekN}` +
+              ` | ratio=${r.ratio.toFixed(4)} (F1=${F1_SAL_WHITE_CHEEK_RATIO.toFixed(4)}, diff=${(r.ratio - F1_SAL_WHITE_CHEEK_RATIO).toFixed(4)})`,
+          );
+        }
+        expect(r.scleraN).toBeGreaterThan(80);
+        expect(r.cheekN).toBeGreaterThan(400);
+        expect(
+          Math.abs(r.ratio - F1_SAL_WHITE_CHEEK_RATIO),
+          `${tier} ratio=${r.ratio.toFixed(4)} vs F1=${F1_SAL_WHITE_CHEEK_RATIO.toFixed(4)}`,
+        ).toBeLessThanOrEqual(0.10);
+      },
+      180_000,
+    );
+  }
 });
