@@ -3,7 +3,7 @@
 // measuring tool, it changes no file of the checkout it reads in).
 //
 //   node pipeline/heads/donnie/tripo/seat_probe.mjs --root CHECKOUT --tier film|rough --head a.glb --box x0,y0,x1,y1 --faces '{"rest":{}}'
-//        --out DIR [--place x,y,z] [--aim x,y,z] [--fov 17] [--eyes-at-rest] [--world [--world-near 0.45]] [--cols x,x,..] [--port N]
+//        --out DIR [--place x,y,z] [--aim x,y,z] [--fov 17] [--eyes-at-rest] [--world [--world-near 0.45]] [--cols x,x,..] [--posed-near 0.2] [--port N]
 //
 // The page, the head's standing, the camera and the faces are seat_pair.mjs's own (the page's request for the head file answered with
 // --head; the take of the config's seed, frame 33; the seat at 3x). After the still of a face is drawn, a ray goes from the camera through
@@ -35,6 +35,7 @@ const file = path.resolve(flag("head", ""));
 const eyesAtRest = process.argv.includes("--eyes-at-rest");
 const world = process.argv.includes("--world");
 const worldNear = Number(flag("world-near", "0.45"));
+const dumpNear = Number(flag("posed-near", "0"));
 const cols = flag("cols", "") ? flag("cols", "").split(",").map(Number) : null;
 fs.mkdirSync(out, { recursive: true });
 const sha = (f) => createHash("sha256").update(fs.readFileSync(f)).digest("hex");
@@ -66,7 +67,7 @@ try {
   await page.evaluate(({ place, aim, fov }) => window.vrPoker.setCamera(place, aim, fov), { place, aim, fov });
   if (!served) throw new Error(`the page did not ask for donnie-head.${tier}.glb`);
   for (const [fname, shapes] of Object.entries(faces)) {
-    const r = await page.evaluate(({ shapes, eyesAtRest, box, place, aim, fov, world, worldNear, cols }) => {
+    const r = await page.evaluate(({ shapes, eyesAtRest, box, place, aim, fov, world, worldNear, cols, dumpNear }) => {
       const T = window.__THREE_REF; const mount = window.__WORLD_ROOT.getObjectByName("donnie_head_mount"); if (!mount) throw new Error("no donnie_head_mount");
       const meshes = []; mount.traverse((o) => { if (o.isMesh && o.visible) meshes.push(o); });
       const balls = ["eyeball_L", "eyeball_R"].map((n) => mount.getObjectByName(n)).filter(Boolean);
@@ -107,12 +108,24 @@ try {
         }
         rows.push(row);
       }
+      let posed = null;
+      if (dumpNear > 0) {
+        const mp = new T.Vector3(); mount.getWorldPosition(mp); const q = new T.Vector3();
+        posed = all.map((m, mi) => {
+          const pos = m.geometry.attributes.position; const keep = new Int32Array(pos.count).fill(-1); const pts = []; const at = [];
+          for (let i = 0; i < pos.count; i++) { m.getVertexPosition(i, q); q.applyMatrix4(m.matrixWorld); if (mi < nHead || q.distanceTo(mp) < dumpNear) { keep[i] = at.length; at.push(i); pts.push(+(q.x * 1000).toFixed(3), +(q.y * 1000).toFixed(3), +(q.z * 1000).toFixed(3)); } }
+          const ix = m.geometry.index; const nT = (ix ? ix.count : pos.count) / 3; const tris = [];
+          for (let t = 0; t < nT; t++) { const a = ix ? ix.getX(3 * t) : 3 * t, b = ix ? ix.getX(3 * t + 1) : 3 * t + 1, c = ix ? ix.getX(3 * t + 2) : 3 * t + 2; if (keep[a] >= 0 && keep[b] >= 0 && keep[c] >= 0) tris.push(t, keep[a], keep[b], keep[c]); }
+          return { name: m.name, pointRows: at, roomMm: pts, trianglesRowAndCorners: tris };
+        });
+      }
       for (const b of balls) if (eyesAtRest) delete b.quaternion.multiply;
       meshes.forEach((m, i) => { if (kept[i]) for (let k = 0; k < kept[i].length; k++) m.morphTargetInfluences[k] = kept[i][k]; });
-      return { url, W, H, headDraws: nHead, draws: all.map((m) => ({ name: m.name, material: Array.isArray(m.material) ? m.material.map((q) => q.name).join('+') : m.material.name, points: m.geometry.attributes.position.count, side: m.material.side, castsShadow: m.castShadow, takesShadow: m.receiveShadow })), rows };
-    }, { shapes, eyesAtRest, box, place, aim, fov, world, worldNear, cols });
+      return { url, W, H, headDraws: nHead, posed, draws: all.map((m) => ({ name: m.name, material: Array.isArray(m.material) ? m.material.map((q) => q.name).join('+') : m.material.name, points: m.geometry.attributes.position.count, side: m.material.side, castsShadow: m.castShadow, takesShadow: m.receiveShadow })), rows };
+    }, { shapes, eyesAtRest, box, place, aim, fov, world, worldNear, cols, dumpNear });
     const f = `${out}/${path.basename(file, ".glb")}.${fname}`;
     fs.writeFileSync(f + ".png", Buffer.from(r.url.split(",")[1], "base64"));
+    if (r.posed) fs.writeFileSync(f + ".posed.json", JSON.stringify({ tool: "pipeline/heads/donnie/tripo/seat_probe.mjs", is: "every draw the probe reads, as it stands in the room in this face (shapes and bones applied): the head's draws whole, the others' points within --posed-near m of the head's mount; trianglesRowAndCorners is row in the draw, then three places in pointRows", face: { name: fname, shapes }, headDraws: r.headDraws, draws: r.posed }));
     fs.writeFileSync(f + ".probe.json", JSON.stringify({ tool: "pipeline/heads/donnie/tripo/seat_probe.mjs", commitLabel: `${commit}${changes ? `+${changes}changes` : ""}`, tier, head: { file, sha256: sha(file) }, face: { name: fname, shapes }, eyesAtRest, camera: { placeM: place, aimM: aim, fovDeg: fov }, stillPx: [r.W, r.H], box, draws: r.draws,
       rowIs: "x, y, draw (-1 none), triangle, corner a, b, c, place hit in the draw's frame mm x, y, z, cosine of the triangle's facing to the camera, [the next draw behind, its triangle, mm behind]; with --world three more: [place hit in the room's frame mm], mm from the camera, [the nearest draw behind of the other kind (head's draws are the first headDraws of draws), its triangle, mm behind]", headDraws: r.headDraws, rows: r.rows }) + "\n");
     console.log(JSON.stringify({ wrote: f + ".probe.json", points: r.rows.length, none: r.rows.filter((q) => q[2] < 0).length }));
