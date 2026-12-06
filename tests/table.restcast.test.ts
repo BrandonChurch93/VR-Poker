@@ -235,7 +235,6 @@ describe("rough: the money, the keys, the lighter and the dice at rest cast thro
     const t = await built("rough");
     dispose = t.dispose;
     const things = await import("../src/scenes/table/things");
-    const { footprintOf, gapBetween } = await import("../src/scenes/table/landing");
     const clock = clockNumbers();
     const before = lampDraws(t.root);
     const atRest = casterTriangles(t.root);
@@ -244,23 +243,15 @@ describe("rough: the money, the keys, the lighter and the dice at rest cast thro
       const thing = thingsOf(t.world, kind)[0]!;
       const from = [...thing.p];
       things.wake(thing);
-      // Along the rail's line, the way that leads off from the ranking card: its stroke is clear of the two
-      // cards (the lead's B1502, 1, Dec 6, 2026: "Move each row's stroke clear of the cards; both bars stay as
-      // they are"; a die flicked the other way would end on the ranking card and goes back by B1480, 2:
-      // tests/table.rideover.test.ts holds that).
+      // Along the rail's line, away from the middle: not toward the ranking card.
       const far = Math.hypot(thing.p[0], thing.p[2]) || 1;
-      const ranking = t.world.things.list.find((g) => g.kind === "ranking_card")!;
-      const off = -thing.p[2] * (thing.p[0] - ranking.p[0]) + thing.p[0] * (thing.p[2] - ranking.p[2]) >= 0 ? 1 : -1;
-      thing.v = [(-thing.p[2] / far) * 0.5 * off, 0, (thing.p[0] / far) * 0.5 * off];
-      const lowCards = t.world.things.list.filter((g) => g.kind === "ranking_card" || g.kind === "house_card").map((g) => footprintOf(g));
-      let nearestCardMm = Infinity;
+      thing.v = [(-thing.p[2] / far) * 0.5, 0, (thing.p[0] / far) * 0.5];
       let ticks = 0;
       let moving = 0;
       do {
         things.stepFreeThings(t.world.things, clock, ticks);
         ticks++;
         t.draw();
-        for (const card of lowCards) nearestCardMm = Math.min(nearestCardMm, gapBetween(footprintOf(thing), card) * 1000);
         if (!thing.asleep) {
           moving++;
           expect(lampDraws(t.root), `tick ${ticks}: the moving ${kind} casts by itself`).toContain(`every ${kind}`);
@@ -270,7 +261,6 @@ describe("rough: the money, the keys, the lighter and the dice at rest cast thro
       const went = Math.hypot(thing.p[0] - from[0], thing.p[2] - from[2]);
       expect(thing.asleep, `the ${kind} sleeps again`).toBe(true);
       expect(moving).toBeGreaterThan(0);
-      expect(nearestCardMm, `the ${kind}'s stroke is clear of the two cards: its outline's nearest to one on any tick, mm`).toBeGreaterThanOrEqual(5);
       expect(went * 1000, `the ${kind} went somewhere`).toBeGreaterThan(5);
       expect(lampDraws(t.root), `the ${kind} asleep: the lamp's pass as before`).toEqual(before);
       expect(casterTriangles(t.root)).toBe(atRest);

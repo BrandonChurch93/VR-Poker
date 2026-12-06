@@ -419,8 +419,6 @@ export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: strin
     const along = t.v[0] * ux + t.v[2] * uz;
     if (along < speed) { t.v[0] = ux * speed; t.v[2] = uz * speed; }
     wake(t);
-    // For slipOffCard (things.ts): a thing a hand pushes on this tick goes as the hand pushes it.
-    t.data.pushed = true;
     if (kindOf(t.kind).tips && speed > HAND.tipPushSpeed) tipOver(things, t);
     pushed.push(t.id);
   }

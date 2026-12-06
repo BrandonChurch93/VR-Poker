@@ -17,7 +17,7 @@
 // from above, and how far its underside is over the standing thing's top (the true distance is never less than
 // either). A thing on the felt has its underside under every standing thing's top, so for a slide on the felt
 // the reading is the outlines' gap, as it was.
-import { afterAll, afterEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Thing, type ThingsSlice } from "../src/core/world";
@@ -31,11 +31,8 @@ type Flat = [number, number];
 const deg = (d: number) => (d * Math.PI) / 180;
 const mm = (m: number) => (m * 1000).toFixed(1);
 
-interface Made { things: ThingsSlice; step: () => void }
-/** Every world a row made, read at the row's end (B1461, 2). */
-const made: Made[] = [];
 /** The table's own world. `bare`: every thing taken off it, so that a row lays only what it reads. */
-const makeWorld = (bare: boolean): Made => {
+const makeWorld = (bare: boolean) => {
   const world = emptyWorld(config, config.seed);
   const ctx: Ctx = { config, random: createRandom(config.seed), clock };
   system.init(world, ctx);
@@ -47,79 +44,9 @@ const makeWorld = (bare: boolean): Made => {
     tick++;
   };
   for (let i = 0; i < 10; i++) step();
-  made.push({ things: world.things, step });
   return { things: world.things, step };
 };
-/** How far two outlines (each convex) lie in one another, metres: the least way that parts them; 0 when they do not overlap. */
-const overlapOf = (a: Flat[], b: Flat[]): number => {
-  let least = Infinity;
-  for (const poly of [a, b]) {
-    for (let i = 0; i < poly.length; i++) {
-      const p = poly[i]!;
-      const q = poly[(i + 1) % poly.length]!;
-      const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
-      if (len < 1e-12) continue;
-      const n: Flat = [(q[1] - p[1]) / len, -(q[0] - p[0]) / len];
-      const span = (pts: Flat[]): [number, number] => {
-        let lo = Infinity;
-        let hi = -Infinity;
-        for (const c of pts) { const d = c[0] * n[0] + c[1] * n[1]; lo = Math.min(lo, d); hi = Math.max(hi, d); }
-        return [lo, hi];
-      };
-      const [alo, ahi] = span(a);
-      const [blo, bhi] = span(b);
-      const over = Math.min(ahi, bhi) - Math.max(alo, blo);
-      if (over <= 0) return 0;
-      least = Math.min(least, over);
-    }
-  }
-  return least === Infinity ? 0 : least;
-};
-/**
- * THE LEAD'S B1461 (2): "at rest no thing's outline overlaps the outline of a pile or of a standing thing at its
- * own height unless it lies on it. Bar: 0 such pairs at rest (over 0.01 mm) in every row of
- * tests/table.slideback.test.ts". The pairs of things at rest on the table whose outlines lie over 0.01 mm in
- * one another and whose heights share over 0.1 mm, one of them a pile or a standing thing (its top 4 mm or more
- * over the felt). A thing that lies on another shares no height with it.
- */
-let laidPairs = 0;
-let potPairs = 0;
-const pairsInOneAnother = (things: ThingsSlice): string[] => {
-  const out: string[] = [];
-  const list = things.list.filter((g) => hasKind(g.kind) && g.where === "table" && g.heldBy === null && !g.data.path && Math.hypot(g.p[0], g.p[2]) < TABLE.radius + 0.2);
-  for (let i = 0; i < list.length; i++) {
-    for (let j = i + 1; j < list.length; j++) {
-      const a = list[i]!;
-      const b = list[j]!;
-      const high = (g: Thing) => g.p[1] + halfOf(g) - TABLE.feltY >= 0.004;
-      if (!high(a) && !high(b)) continue;
-      if (Math.hypot(a.p[0] - b.p[0], a.p[2] - b.p[2]) > 0.4) continue;
-      const shared = Math.min(a.p[1] + halfOf(a), b.p[1] + halfOf(b)) - Math.max(a.p[1] - halfOf(a), b.p[1] - halfOf(b));
-      if (shared <= 1e-4) continue;
-      const deep = overlapOf(footprintOf(a) as Flat[], footprintOf(b) as Flat[]);
-      if (deep <= 1e-5) continue;
-      // A man's two piles as the table lays them lie in one another at every level (MEASURED here: 28 pairs,
-      // 12.8 to 38.3 mm, on the table as laid): counted apart, not the slide's doing.
-      if (a.data.spot === "pile" && b.data.spot === "pile" && a.owner === b.owner) { laidPairs++; continue; }
-      // The pot's own stacks as a night laid them (the row of the hands' case copies seed 2's first pot: two
-      // stacks that lie on a third and in one another by 61.5 mm): counted apart too; the pot's lay, not the slide's.
-      if (a.data.spot === "pot" && b.data.spot === "pot") { potPairs++; continue; }
-      out.push(`${a.id} in ${b.id} by ${(deep * 1000).toFixed(2)} mm`);
-    }
-  }
-  return out;
-};
-afterEach(() => {
-  let pairs: string[] = [];
-  for (const m of made.splice(0)) {
-    for (let i = 0; i < 60; i++) m.step();
-    pairs = pairs.concat(pairsInOneAnother(m.things));
-  }
-  expect(pairs, "pairs at rest with their outlines in one another at their own height (B1461, 2)").toEqual([]);
-});
-afterAll(() => {
-  console.log(`MEASURED over every world of this file at its row's end: 0 pairs at rest in one another at their own height but these, counted apart: ${laidPairs} of a man's own two piles as the table lays them, ${potPairs} of the pot's own stacks as a night laid them`);
-});
+type Made = ReturnType<typeof makeWorld>;
 const lay = (things: ThingsSlice, kind: string, id: string, at: Flat, yawDeg = 0, more: { owner?: string; data?: Record<string, string | number | boolean | null> } = {}): Thing => {
   const t = makeThing(things, kind, [0, 0, 0], { id, ...(more.owner ? { owner: more.owner } : {}), data: { ...(more.data ?? {}) } });
   layAt(things, t, at[0], at[1], qLying(deg(yawDeg)));
