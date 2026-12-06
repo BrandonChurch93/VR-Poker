@@ -1,0 +1,86 @@
+{
+  "about": "Made by pipeline/blender/donnie/make_body.sh. Do not edit by hand. Where the right hand of each pose told by the rim (actions.json `rim`) was aimed when the two body files named here were built: the lips' point of the holds' reader's file (src/scenes/men/lips.measured.json, `npm run men:holds`), in his build frame (x his left, -y forward, z up; metres), and the hand's place and turn solved from it.",
+  "lipsFile": {
+    "path": "/tmp/gen/lips/lips.measured.21b93bb7.json",
+    "sha256": "5b46f7735d8ce7bbd9b9c37fcb75182179cc4eb028d8d2f0aa1fc18d5e7c1489",
+    "from": "the holds' builder's mail of 11:36 PM MT, Dec 5, 2026 (attachment lips.measured.21b93bb7.json): made by his reader on his scratch 21b93bb71658478ffd5174b2b5202fb86a55f12a, the heads' tip 28322425679358a641c7f364bb1e55574e206fe9 (merge 9); not copied into this tree (B1310 (2))"
+  },
+  "levels": {
+    "rough": {
+      "body": "donnie-body.rough.glb",
+      "bodySha256": "dfd32c83e4304fe9346a21921f49f92886c355359ead29e2206a0e4379de9547",
+      "headOfTheLipsFile": "e794dacc52a3e6b4784f066ed030c6fcc488f3edc3566003a0b885b9f7c921e7",
+      "poses": {
+        "glass_sip": {
+          "hand": "R",
+          "level": "rough",
+          "lipsM": [
+            0.0015,
+            -0.1587,
+            1.194
+          ],
+          "tiltDeg": 50.0,
+          "spinDeg": 65.0,
+          "glassMiddleM": [
+            0.0015,
+            -0.21633,
+            1.19656
+          ],
+          "at": [
+            -0.13994,
+            -0.20947,
+            1.22914
+          ],
+          "dir": [
+            0.89428,
+            -0.34702,
+            0.28257
+          ],
+          "palm": [
+            0.44738,
+            0.67795,
+            -0.5833
+          ]
+        }
+      }
+    },
+    "film": {
+      "body": "donnie-body.film.glb",
+      "bodySha256": "9f675e13c229a19d19c435d5064ba162b733c06db04d7d0e93c279a0f4f9f623",
+      "headOfTheLipsFile": "717511d4505ec056528cfe9789b74b2b0d94910aa71d8e9328cda9f57a9dce2f",
+      "poses": {
+        "glass_sip": {
+          "hand": "R",
+          "level": "film",
+          "lipsM": [
+            0.0012,
+            -0.1586,
+            1.1943
+          ],
+          "tiltDeg": 50.0,
+          "spinDeg": 65.0,
+          "glassMiddleM": [
+            0.0012,
+            -0.21623,
+            1.19686
+          ],
+          "at": [
+            -0.14024,
+            -0.20937,
+            1.22944
+          ],
+          "dir": [
+            0.89428,
+            -0.34702,
+            0.28257
+          ],
+          "palm": [
+            0.44738,
+            0.67795,
+            -0.5833
+          ]
+        }
+      }
+    }
+  }
+}
