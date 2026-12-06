@@ -1,0 +1,159 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hairline_strands.py",
+ "head": "vince-head.rough.glb",
+ "headSha256": "7f4bc93dbd9bc7ee6d22dad0ece1bfcf604dcae6352b1a1fa002e39391efcd59",
+ "headBytes": 3454320,
+ "box": "-100,80,-40,100,160,100",
+ "seed": 11,
+ "only": null,
+ "flatNormal": false,
+ "rowsInTheBox": {
+  "all": 326,
+  "allHair": 115,
+  "hairAndSkin": 40,
+  "allSkin": 171,
+  "stretched_allHair": 32,
+  "stretched_allSkin": 19
+ },
+ "texelsUnderThem": 23184,
+ "picture": 1024,
+ "hairsDarkColour": [
+  39.0,
+  26.0,
+  38.0
+ ],
+ "skinsMiddleColour": [
+  233.0,
+  152.0,
+  138.0
+ ],
+ "hairAndSkinRows": {
+  "n": 40,
+  "areaMm2_least_middle_most": [
+   19.0,
+   60.34,
+   142.59
+  ],
+  "areaMm2_sum": 2772.5,
+  "longestSideMm_least_middle_most": [
+   8.73,
+   17.46,
+   27.14
+  ],
+  "hairTexels": 581,
+  "skinSideTexels": 600,
+  "hairTexelsAMm2": 0.21,
+  "hairTexels_meanOfRgb_middle_spread": [
+   33.7,
+   6.1
+  ],
+  "angleOfItsFaceToTheNearestAllSkinRowsDeg_least_middle_most": [
+   0.54,
+   11.09,
+   46.67
+  ],
+  "angleOfItsFaceToTheNearestAllHairRowsDeg_least_middle_most": [
+   19.1,
+   36.51,
+   57.9
+  ],
+  "facesUpwardPart_least_middle_most": [
+   0.06,
+   0.47,
+   0.7
+  ],
+  "theSixLargest_areaMm2_angleToSkinDeg_angleToHairDeg": [
+   [
+    142.6,
+    1.1,
+    20.3
+   ],
+   [
+    141.2,
+    15.1,
+    43.7
+   ],
+   [
+    138.8,
+    6.7,
+    37.6
+   ],
+   [
+    135.5,
+    14.8,
+    37.4
+   ],
+   [
+    135.2,
+    6.5,
+    34.2
+   ],
+   [
+    131.0,
+    9.0,
+    40.6
+   ]
+  ]
+ },
+ "stretchedAllHairRows": {
+  "n": 32,
+  "areaMm2_least_middle_most": [
+   38.89,
+   117.61,
+   555.97
+  ],
+  "areaMm2_sum": 5015.7,
+  "texels": 1098,
+  "texels_meanOfRgb_middle_spread": [
+   36.3,
+   44.7
+  ],
+  "paleTexels": 291
+ },
+ "strands": {
+  "n": 181,
+  "over_s_mm": [
+   -131.6,
+   130.7
+  ],
+  "roundsMiddleDistanceMm": 100.7,
+  "lengthsMm_least_middle_most": [
+   0.8,
+   1.73,
+   4.47
+  ]
+ },
+ "normalPicture": {
+  "name": "his_normal",
+  "size": 1024,
+  "format": "PNG",
+  "bytesWas": 1116429,
+  "bytesNow": 1115365,
+  "texelsWritten": 581
+ },
+ "texels": {
+  "hairTexelsPaleMadeDark": 0,
+  "hairTexelsDarkGivenAStrandsTone": 0,
+  "skinSideTexelsGivenASkinColour": 0,
+  "wedge": "skin",
+  "hairTexelsOfHairAndSkinRows": 581,
+  "wedgeNormalTexels": "flat",
+  "skinSideTexelsUnderAStrandTip": 0
+ },
+ "texelsAMm_skinSideUnderTips_middle": null,
+ "colourPicture": {
+  "name": "his_colour",
+  "size": 1024,
+  "format": "JPEG, the picture's own tables",
+  "bytesWas": 109081,
+  "bytesNow": 107563,
+  "texelsWritten": 581
+ },
+ "out": "w3.rough.glb",
+ "outSha256": "5376b0a5941e93b817072b1ac287af4a9155fd8a024a004dcb5dcd594cf72a1b",
+ "outBytes": 3451736,
+ "everyOldPointRowAndUnwrappingAsBefore": true,
+ "shapesOfTheOldPointsAsBefore": true,
+ "pointsAfter": 7298,
+ "rowsAfter": 12646
+}

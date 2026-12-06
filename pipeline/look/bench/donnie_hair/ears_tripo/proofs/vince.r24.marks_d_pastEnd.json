@@ -1,0 +1,54 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/still_box_compare.py",
+ "box": [
+  1303,
+  593,
+  1320,
+  630
+ ],
+ "px": 629,
+ "paleIsMeanOver": 200.0,
+ "a": {
+  "still": "bound.rough.x3.rest.rest.png",
+  "palePx": 121,
+  "meanRgb": [
+   201.1,
+   134.0,
+   115.9
+  ],
+  "brightest_meanOfRgb": 207.7
+ },
+ "b": {
+  "still": "bound.rough.x3.rest.rest.png",
+  "palePx": 121,
+  "meanRgb": [
+   201.1,
+   134.0,
+   115.9
+  ],
+  "brightest_meanOfRgb": 207.7
+ },
+ "palePxOfAThatArePaleInBToo": 121,
+ "pxThatDiffer_anyOfRgbByOver8": 0,
+ "meanRgbInBOfAsPalePx": [
+  253.0,
+  188.9,
+  170.7
+ ],
+ "marks": {
+  "still": "mark.rough.x3.rest.rest.png",
+  "underThePalePxOfA": {
+   "magenta_otherAllSkinRows": 121
+  },
+  "underEveryPxOfTheBox": {
+   "noMark_greyOrWhite": 11,
+   "blue_stretchedAllHairRows": 10,
+   "red_stretchedAllSkinRows": 433,
+   "magenta_otherAllSkinRows": 175
+  },
+  "underTheDarkPxOfA_darkerThan": 40.0,
+  "underTheDarkPxOfA": {
+   "blue_stretchedAllHairRows": 5
+  }
+ }
+}

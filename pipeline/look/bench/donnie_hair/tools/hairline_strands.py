@@ -20,6 +20,21 @@ and a tone by lot (0.6 to 1.9 times the hair's dark colour: the middle colour of
 --widths a,b and --gap g: the strands' widths by lot a to b mm and the gaps 0 to g mm (defaults 0.6,1.4 and 1.0). A tip's end is set aside by lot (bell 0.1 mm + 0.12 of its length).
 --only flatNormal: nothing but that (to read what the normal texels do to a still). --only flatNormalAll: the normal texels under EVERY row of the box flat, nothing else.
 --paintTips 0: no strand tip is painted on the skin side (the hair and skin colours are still set).
+--flatMixed (with --flatNormal): also the normal texels under the rows of hair and skin points flat (not the stretched all-skin rows, which --flatEdge takes too).
+--sideReach mm: a skin-side texel nearer than this to any hair texel (plain distance, so the skin beside the hair's side too) is also looked at for a skin colour.
+--tonePow p: every strand's tone to the power p after the lot (1 = as drawn; 2.5 spreads 0.6 to 1.9 to 0.28 to 5.0); the strands' places and lengths stay.
+--mark: a reading copy, not a look: every colour texel under the box's rows painted by its row's kind: stretched all-hair rows blue 0,0,255, other all-hair rows cyan 0,255,255,
+  hair texels of rows of hair and skin points green 0,255,0, their skin-side texels yellow 255,255,0, stretched all-skin rows red 255,0,0, other all-skin rows magenta 255,0,255
+  (read a still of it with still_box_compare.py --marks).
+--skinNormalFill: the normal texel of every skin-side texel that is given a skin colour becomes the mean of the normal texels of the same --fillK nearest skin texels the colour comes from.
+--skinNormalBlur R: instead, it becomes the mean of the normal texels of every skin-side texel within R mm of it on the head (the baked trend stays, the texel steps go).
+--fillK n: how many nearest skin texels a skin colour is the mean of (6).
+--markDown t: a reading copy: the all-hair rows painted by where their flat face looks (its normal's upward part n): n under -t red 255,0,0 (it faces down: an underside),
+  -t to t yellow 255,255,0, over t cyan 0,255,255; rows of hair and skin points green, all-skin rows magenta (read with still_box_compare.py --marks2).
+--wedge streaks: every hair texel under a row of hair and skin points takes the colour of the nearest texel of a stretched all-hair row (nearest with s counted 4 times: the
+  streak over it runs on into it). --wedge skin: it takes a skin colour instead (the mean of its --fillK nearest skin texels): the hair ends where the all-hair rows end.
+  With --keepHair --keepSkin --paintTips 0 and no --tips nothing else changes. --wedgeNormal flat|skin (with --wedge skin, and without --flatNormal or the skin-side
+  normal switches): those texels' normal texels flat, or the mean of the normal texels of the same nearest skin texels.
 --keepHair: no texel under a hair row is recoloured (the bound picture's own streaks at the hair's edge stay).
 --keepSkin: no skin-side texel is given a skin colour either (with --keepHair and --paintTips 0 the colour picture is the bound one, byte for byte unless a texel changes).
 --tips ((c), the lip as a piece): the strand tips are built as rows of their own, one thin triangle a strand: the box's rows are sampled every --step mm; a strand's
@@ -40,7 +55,7 @@ from hairline_island import raster
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--head'); ap.add_argument('--box'); ap.add_argument('--out'); ap.add_argument('--seed', type=int, default=7); ap.add_argument('--only'); ap.add_argument('--flatNormal', action='store_true')
     ap.add_argument('--dark', type=float, default=70.0); ap.add_argument('--blend', type=float, default=1.5); ap.add_argument('--reach', type=float, default=14.0); ap.add_argument('--skinOff', type=float, default=45.0); ap.add_argument('--stretched', type=float, default=0.2155)
-    ap.add_argument('--lengths', default='0.8,4.5'); ap.add_argument('--widths', default='0.6,1.4'); ap.add_argument('--gap', type=float, default=1.0); ap.add_argument('--flatEdge', action='store_true'); ap.add_argument('--tipNormalDown', type=float, default=0.0); ap.add_argument('--paintTips', type=int, default=1); ap.add_argument('--tips', action='store_true'); ap.add_argument('--lift', type=float, default=0.35); ap.add_argument('--step', type=float, default=0.3); ap.add_argument('--rootIn', type=float, default=1.2); ap.add_argument('--keepHair', action='store_true'); ap.add_argument('--keepSkin', action='store_true'); ap.add_argument('--json'); a = ap.parse_args(); rng = np.random.default_rng(a.seed)
+    ap.add_argument('--lengths', default='0.8,4.5'); ap.add_argument('--widths', default='0.6,1.4'); ap.add_argument('--gap', type=float, default=1.0); ap.add_argument('--flatEdge', action='store_true'); ap.add_argument('--tipNormalDown', type=float, default=0.0); ap.add_argument('--paintTips', type=int, default=1); ap.add_argument('--tips', action='store_true'); ap.add_argument('--lift', type=float, default=0.35); ap.add_argument('--step', type=float, default=0.3); ap.add_argument('--rootIn', type=float, default=1.2); ap.add_argument('--keepHair', action='store_true'); ap.add_argument('--wedge', choices=['streaks', 'skin']); ap.add_argument('--wedgeNormal', choices=['flat', 'skin']); ap.add_argument('--markDown', type=float); ap.add_argument('--skinNormalFill', action='store_true'); ap.add_argument('--skinNormalBlur', type=float, default=0.0); ap.add_argument('--fillK', type=int, default=6); ap.add_argument('--mark', action='store_true'); ap.add_argument('--flatMixed', action='store_true'); ap.add_argument('--sideReach', type=float, default=0.0); ap.add_argument('--tonePow', type=float, default=1.0); ap.add_argument('--keepSkin', action='store_true'); ap.add_argument('--json'); a = ap.parse_args(); rng = np.random.default_rng(a.seed)
     J, B = g.load(a.head); mi, pr = g.mesh(J, B, 'head'); M = g.read_mesh(J, B, 'head'); P = M['P'] * 1000; T = M['T']; UV = M['UV']; part = M['part'].ravel(); V = J['bufferViews']
     raws = [bytes(B[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']]) for v in V]
     out = {'tool': 'pipeline/look/bench/donnie_hair/tools/hairline_strands.py', 'head': os.path.basename(a.head), 'headSha256': hashlib.sha256(open(a.head, 'rb').read()).hexdigest(), 'headBytes': os.path.getsize(a.head), 'box': a.box, 'seed': a.seed, 'only': a.only, 'flatNormal': bool(a.flatNormal)}
@@ -60,32 +75,44 @@ def main():
         p = P[T[r]]; e1 = p[1] - p[0]; e2 = p[2] - p[0]; x = e1 / max(np.linalg.norm(e1), 1e-9); n = np.cross(e1, e2); y = np.cross(n / max(np.linalg.norm(n), 1e-12), x); L = np.array([[e1 @ x, e2 @ x], [e1 @ y, e2 @ y]])
         u = UV[T[r]] * S; U = np.array([[u[1, 0] - u[0, 0], u[2, 0] - u[0, 0]], [u[1, 1] - u[0, 1], u[2, 1] - u[0, 1]]])
         if abs(np.linalg.det(L)) > 1e-9: least[r] = np.linalg.svd(U @ np.linalg.inv(L), compute_uv=False)[-1]
-    seen = np.zeros((S, S), bool); X = []; Y = []; PL = []; K = []; LE = []
+    seen = np.zeros((S, S), bool); X = []; Y = []; PL = []; K = []; LE = []; NY = []
     for r in rows:
         xs, ys, w = raster(UV[T[r]] * S); ok = (xs >= 0) & (xs < S) & (ys >= 0) & (ys < S)
         if not ok.any(): continue
         xs, ys, w = xs[ok], ys[ok], w[ok]; new = ~seen[ys, xs]; xs, ys, w = xs[new], ys[new], w[new]; seen[ys, xs] = True
-        X.append(xs); Y.append(ys); PL.append(w @ P[T[r]]); K.append(np.full(len(xs), kind[r])); LE.append(np.full(len(xs), least[r]))
-    X = np.concatenate(X); Y = np.concatenate(Y); PL = np.concatenate(PL); K = np.concatenate(K); LE = np.concatenate(LE); own = col[Y, X].astype(float); mean = own.mean(1)
+        X.append(xs); Y.append(ys); PL.append(w @ P[T[r]]); K.append(np.full(len(xs), kind[r])); LE.append(np.full(len(xs), least[r])); fn = np.cross(P[T[r][1]] - P[T[r][0]], P[T[r][2]] - P[T[r][0]]); NY.append(np.full(len(xs), fn[1] / (np.linalg.norm(fn) + 1e-12)))
+    X = np.concatenate(X); Y = np.concatenate(Y); PL = np.concatenate(PL); K = np.concatenate(K); LE = np.concatenate(LE); NY = np.concatenate(NY); own = col[Y, X].astype(float); mean = own.mean(1)
     out['rowsInTheBox'] = {'all': int(len(rows)), 'allHair': int((kind[rows] == 2).sum()), 'hairAndSkin': int((kind[rows] == 1).sum()), 'allSkin': int((kind[rows] == 0).sum()), 'stretched_allHair': int(((kind[rows] == 2) & (least[rows] < a.stretched)).sum()), 'stretched_allSkin': int(((kind[rows] == 0) & (least[rows] < a.stretched)).sum())}
     out['texelsUnderThem'] = int(len(X)); out['picture'] = S
     if a.flatNormal or a.only in ('flatNormal', 'flatNormalAll'):
         ni = tex(mat['normalTexture']); imn, nrm = picture(ni); k = nrm.shape[0] / S; nwas = nrm.copy(); nch = np.zeros(nrm.shape[:2], bool); m = ((K == 2) & (LE < a.stretched)) if a.only != 'flatNormalAll' else np.ones(len(K), bool)
         if a.flatEdge: m = m | (K == 1) | ((K == 0) & (LE < a.stretched))
+        if a.flatMixed: m = m | (K == 1)
         for dy in range(int(np.ceil(k))):
             for dx in range(int(np.ceil(k))): nch[np.clip((Y[m] * k).astype(int) + dy, 0, nrm.shape[0] - 1), np.clip((X[m] * k).astype(int) + dx, 0, nrm.shape[0] - 1)] = True
-        nrm[nch] = (128, 128, 255); out['normalPicture'] = store(ni, imn, nrm, nwas, nch); out['normalTexelsThatWereNotFlat'] = int((nwas[nch] != (128, 128, 255)).any(1).sum())
+        nrm[nch] = (128, 128, 255); out['normalTexelsThatWereNotFlat'] = int((nwas[nch] != (128, 128, 255)).any(1).sum())
+        if a.only or not (a.skinNormalFill or a.skinNormalBlur > 0): out['normalPicture'] = store(ni, imn, nrm, nwas, nch)
     if not a.only:
         c0 = (P[:, [0, 2]].min(0) + P[:, [0, 2]].max(0)) / 2; rad = np.linalg.norm(PL[:, [0, 2]] - c0, axis=1); R = float(np.median(rad)); s = np.arctan2(PL[:, 0] - c0[0], PL[:, 2] - c0[1]) * R; Q = np.stack([s, PL[:, 1], rad], 1); Q4 = Q * [4, 1, 1]
         dark = mean < a.dark; hair = K == 2; mx = np.where(K == 1)[0]
         if len(mx):
             t = cKDTree(PL[mx]); nb = t.query_ball_point(PL[mx], a.blend); hair[mx] = np.array([dark[mx[i]].mean() for i in nb]) > 0.5
         skin = ~hair; ref = (K == 0) & (LE >= a.stretched); skinC = np.median(own[ref], 0); hairC = np.median(own[(K == 2) & dark], 0); out['hairsDarkColour'] = [round(float(v), 1) for v in hairC]; out['skinsMiddleColour'] = [round(float(v), 1) for v in skinC]
+        mr = [r for r in rows if kind[r] == 1]; ar = np.array([0.5 * np.linalg.norm(np.cross(P[T[r][1]] - P[T[r][0]], P[T[r][2]] - P[T[r][0]])) for r in mr]); ls = np.array([max(np.linalg.norm(P[T[r][i]] - P[T[r][(i + 1) % 3]]) for i in range(3)) for r in mr]); lmh = lambda v: [round(float(q), 2) for q in (np.min(v), np.median(v), np.max(v))]
+        ah = [r for r in rows if kind[r] == 2 and least[r] < a.stretched]; aa = np.array([0.5 * np.linalg.norm(np.cross(P[T[r][1]] - P[T[r][0]], P[T[r][2]] - P[T[r][0]])) for r in ah]); mh = (K == 1) & hair; sh = (K == 2) & (LE < a.stretched)
+        out['hairAndSkinRows'] = {'n': len(mr), 'areaMm2_least_middle_most': lmh(ar), 'areaMm2_sum': round(float(ar.sum()), 1), 'longestSideMm_least_middle_most': lmh(ls), 'hairTexels': int(mh.sum()), 'skinSideTexels': int(((K == 1) & skin).sum()), 'hairTexelsAMm2': round(float(mh.sum() / max(ar.sum(), 1e-9)), 3),
+                                  'hairTexels_meanOfRgb_middle_spread': [round(float(np.median(mean[mh])), 1), round(float(mean[mh].std()), 1)] if mh.any() else None}
+        fnr = lambda r: (lambda v: v / (np.linalg.norm(v) + 1e-12))(np.cross(P[T[r][1]] - P[T[r][0]], P[T[r][2]] - P[T[r][0]])); cen = lambda rr: np.array([P[T[r]].mean(0) for r in rr]); sk = [r for r in rows if kind[r] == 0]; hr = [r for r in rows if kind[r] == 2]
+        if len(mr) and len(sk) and len(hr):
+            _, js = cKDTree(cen(sk)).query(cen(mr)); _, jh = cKDTree(cen(hr)).query(cen(mr)); ang = lambda r, q: float(np.degrees(np.arccos(np.clip(fnr(r) @ fnr(q), -1, 1))))
+            out['hairAndSkinRows']['angleOfItsFaceToTheNearestAllSkinRowsDeg_least_middle_most'] = lmh([ang(r, sk[j]) for r, j in zip(mr, js)]); out['hairAndSkinRows']['angleOfItsFaceToTheNearestAllHairRowsDeg_least_middle_most'] = lmh([ang(r, hr[j]) for r, j in zip(mr, jh)])
+            out['hairAndSkinRows']['facesUpwardPart_least_middle_most'] = lmh([fnr(r)[1] for r in mr]); big = np.argsort(-ar)[:6]; out['hairAndSkinRows']['theSixLargest_areaMm2_angleToSkinDeg_angleToHairDeg'] = [[round(float(ar[i]), 1), round(ang(mr[i], sk[js[i]]), 1), round(ang(mr[i], hr[jh[i]]), 1)] for i in big]
+        out['stretchedAllHairRows'] = {'n': len(ah), 'areaMm2_least_middle_most': lmh(aa) if len(aa) else None, 'areaMm2_sum': round(float(aa.sum()), 1), 'texels': int(sh.sum()), 'texels_meanOfRgb_middle_spread': [round(float(np.median(mean[sh])), 1), round(float(mean[sh].std()), 1)] if sh.any() else None, 'paleTexels': int((sh & ~dark).sum())}
         # the strands along s
         lo, hi = [float(v) for v in a.lengths.split(',')]; w0, w1 = [float(v) for v in a.widths.split(',')]; st = []; x = float(s.min()) - 2
         while x < s.max() + 2:
             w = rng.uniform(w0, w1); st.append((x, x + w, lo + (hi - lo) * rng.uniform() ** 2, float(np.clip(np.exp(rng.normal(0, 0.35)), 0.6, 1.9)))); x += w + rng.uniform(0, a.gap)
-        st = np.array(st); k = np.clip(np.searchsorted(st[:, 0], s, side='right') - 1, 0, len(st) - 1); inS = s < st[k, 1]; tone = np.where(inS, st[k, 3], st[k, 3] * 0.8); length = st[k, 2]
+        st = np.array(st); st[:, 3] = st[:, 3] ** a.tonePow; k = np.clip(np.searchsorted(st[:, 0], s, side='right') - 1, 0, len(st) - 1); inS = s < st[k, 1]; tone = np.where(inS, st[k, 3], st[k, 3] * 0.8); length = st[k, 2]
         out['strands'] = {'n': int(len(st)), 'over_s_mm': [round(float(s.min()), 1), round(float(s.max()), 1)], 'roundsMiddleDistanceMm': round(R, 1), 'lengthsMm_least_middle_most': [round(float(v), 2) for v in (st[:, 2].min(), np.median(st[:, 2]), st[:, 2].max())]}
         new = own.copy(); n = {}
         # hair texels
@@ -94,9 +121,35 @@ def main():
         near = dark[hi_] & (dS < a.reach) & (not a.keepHair); f = 0.6 * np.clip(1 - (dS - 6) / (a.reach - 6), 0, 1)[:, None]; new[hi_[near]] = (own[hi_] * (1 - f) + target * f)[near]; n['hairTexelsDarkGivenAStrandsTone'] = int(near.sum())
         # skin-side texels
         tH = cKDTree(Q4[hair]); _, j = tH.query(Q4[skin]); si = np.where(skin)[0]; depth = np.linalg.norm(PL[si] - PL[hi_[j]], axis=1); close = depth < hi + 4
+        if a.sideReach > 0: dP, _ = cKDTree(PL[hair]).query(PL[si]); close = close | (dP < a.sideReach)
         good = ref & (np.linalg.norm(own - skinC, axis=1) < a.skinOff); tG = cKDTree(PL[good]); gi = np.where(good)[0]
-        bad = close & ((np.linalg.norm(own[si] - skinC, axis=1) >= a.skinOff) | (LE[si] < a.stretched) | (K[si] == 1)) & (not a.keepSkin); _, nn = tG.query(PL[si[bad]], k=6); new[si[bad]] = own[gi[nn]].mean(1); n['skinSideTexelsGivenASkinColour'] = int(bad.sum())
+        bad = close & ((np.linalg.norm(own[si] - skinC, axis=1) >= a.skinOff) | (LE[si] < a.stretched) | (K[si] == 1)) & (not a.keepSkin); _, nn = tG.query(PL[si[bad]], k=a.fillK); new[si[bad]] = own[gi[nn]].mean(1); n['skinSideTexelsGivenASkinColour'] = int(bad.sum())
+        if a.skinNormalFill or a.skinNormalBlur > 0:
+            if not a.flatNormal: ni = tex(mat['normalTexture']); imn, nrm = picture(ni); nwas = nrm.copy(); nch = np.zeros(nrm.shape[:2], bool)
+            kk = nrm.shape[0] / S; N = nrm.shape[0]; at = lambda idx: nwas[np.clip((Y[idx] * kk).astype(int), 0, N - 1), np.clip((X[idx] * kk).astype(int), 0, N - 1)].astype(float) / 127.5 - 1; b = si[bad]
+            if a.skinNormalFill: v = at(gi[nn]).mean(1)
+            else: tB = cKDTree(PL[si]); nbs = tB.query_ball_point(PL[b], a.skinNormalBlur); all_ = at(si); v = np.array([all_[q].mean(0) for q in nbs])
+            v /= np.linalg.norm(v, axis=1, keepdims=True) + 1e-9; enc = np.clip(np.round((v + 1) * 127.5), 0, 255).astype(np.uint8)
+            for dy in range(int(np.ceil(kk))):
+                for dx in range(int(np.ceil(kk))): yy = np.clip((Y[b] * kk).astype(int) + dy, 0, N - 1); xx = np.clip((X[b] * kk).astype(int) + dx, 0, N - 1); nrm[yy, xx] = enc; nch[yy, xx] = True
+            out['normalPicture'] = store(ni, imn, nrm, nwas, nch); n['skinSideNormalTexels_' + ('filledFromSkin' if a.skinNormalFill else 'blurred')] = int(bad.sum())
+        if a.wedge:
+            mh_ = np.where((K == 1) & hair)[0]; n['wedge'] = a.wedge; n['hairTexelsOfHairAndSkinRows'] = int(len(mh_))
+            if a.wedge == 'streaks': src = np.where((K == 2) & (LE < a.stretched))[0]; _, j2 = cKDTree(Q4[src]).query(Q4[mh_]); new[mh_] = own[src[j2]]; n['theirNewColours_meanOfRgb_middle_spread'] = [round(float(np.median(new[mh_].mean(1))), 1), round(float(new[mh_].mean(1).std()), 1)]
+            else: _, j2 = tG.query(PL[mh_], k=a.fillK); new[mh_] = own[gi[j2]].mean(1)
+            if a.wedgeNormal and a.wedge == 'skin':
+                ni = tex(mat['normalTexture']); imn, nrm = picture(ni); nwas = nrm.copy(); nch = np.zeros(nrm.shape[:2], bool); kk = nrm.shape[0] / S; N = nrm.shape[0]
+                if a.wedgeNormal == 'flat': enc = np.tile(np.array([128, 128, 255], np.uint8), (len(mh_), 1))
+                else: v = (nwas[np.clip((Y[gi[j2]] * kk).astype(int), 0, N - 1), np.clip((X[gi[j2]] * kk).astype(int), 0, N - 1)].astype(float) / 127.5 - 1).mean(1); v /= np.linalg.norm(v, axis=1, keepdims=True) + 1e-9; enc = np.clip(np.round((v + 1) * 127.5), 0, 255).astype(np.uint8)
+                for dy in range(int(np.ceil(kk))):
+                    for dx in range(int(np.ceil(kk))): yy = np.clip((Y[mh_] * kk).astype(int) + dy, 0, N - 1); xx = np.clip((X[mh_] * kk).astype(int) + dx, 0, N - 1); nrm[yy, xx] = enc; nch[yy, xx] = True
+                out['normalPicture'] = store(ni, imn, nrm, nwas, nch); n['wedgeNormalTexels'] = a.wedgeNormal
         al = np.where(inS[si], np.clip((length[si] - depth) / 0.8, 0, 1), 0)[:, None] * (1 if a.paintTips else 0); new[si] = new[si] * (1 - al) + hairC[None] * tone[si, None] * al; n['skinSideTexelsUnderAStrandTip'] = int((al[:, 0] > 0).sum())
+        if a.mark:
+            for mk, cl in (((K == 2) & (LE < a.stretched), (0, 0, 255)), ((K == 2) & (LE >= a.stretched), (0, 255, 255)), ((K == 1) & hair, (0, 255, 0)), ((K == 1) & skin, (255, 255, 0)), ((K == 0) & (LE < a.stretched), (255, 0, 0)), ((K == 0) & (LE >= a.stretched), (255, 0, 255))): new[mk] = cl
+        if a.markDown is not None:
+            for mk, cl in (((K == 2) & (NY < -a.markDown), (255, 0, 0)), ((K == 2) & (NY >= -a.markDown) & (NY < a.markDown), (255, 255, 0)), ((K == 2) & (NY >= a.markDown), (0, 255, 255)), (K == 1, (0, 255, 0)), (K == 0, (255, 0, 255))): new[mk] = cl
+            n['allHairTexels_facingDown_level_up'] = [int(((K == 2) & (NY < -a.markDown)).sum()), int(((K == 2) & (NY >= -a.markDown) & (NY < a.markDown)).sum()), int(((K == 2) & (NY >= a.markDown)).sum())]
         new8 = np.clip(np.round(new), 0, 255).astype(np.uint8); ch = np.zeros((S, S), bool); d = (new8 != col[Y, X]).any(1); ch[Y[d], X[d]] = True; col[Y, X] = new8; out['texels'] = n; out['texelsAMm_skinSideUnderTips_middle'] = round(float(np.median(LE[si][al[:, 0] > 0])), 3) if (al > 0).any() else None
         out['colourPicture'] = store(ci, im0, col, was, ch)
     if a.tips and not a.only:

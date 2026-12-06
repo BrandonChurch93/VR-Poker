@@ -1,0 +1,64 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/still_box_compare.py",
+ "box": [
+  690,
+  477,
+  840,
+  525
+ ],
+ "px": 7200,
+ "paleIsMeanOver": 200.0,
+ "a": {
+  "still": "bound.rough.x3.rest.rest.png",
+  "palePx": 1548,
+  "meanRgb": [
+   78.7,
+   52.2,
+   47.3
+  ],
+  "brightest_meanOfRgb": 238.0
+ },
+ "b": {
+  "still": "bound.rough.x3.rest.rest.png",
+  "palePx": 1548,
+  "meanRgb": [
+   78.7,
+   52.2,
+   47.3
+  ],
+  "brightest_meanOfRgb": 238.0
+ },
+ "palePxOfAThatArePaleInBToo": 1548,
+ "pxThatDiffer_anyOfRgbByOver8": 0,
+ "meanRgbInBOfAsPalePx": [
+  254.0,
+  195.9,
+  178.5
+ ],
+ "marks": {
+  "still": "mark.rough.x3.rest.rest.png",
+  "underThePalePxOfA": {
+   "red_stretchedAllSkinRows": 10,
+   "yellow_skinSideOfHairAndSkinRows": 1538
+  },
+  "underEveryPxOfTheBox": {
+   "noMark_greyOrWhite": 499,
+   "blue_stretchedAllHairRows": 1707,
+   "green_hairTexelsOfHairAndSkinRows": 2760,
+   "cyan_otherAllHairRows": 54,
+   "red_stretchedAllSkinRows": 40,
+   "magenta_otherAllSkinRows": 11,
+   "yellow_skinSideOfHairAndSkinRows": 2129
+  },
+  "underTheDarkPxOfA_darkerThan": 40.0,
+  "underTheDarkPxOfA": {
+   "noMark_greyOrWhite": 499,
+   "blue_stretchedAllHairRows": 1572,
+   "green_hairTexelsOfHairAndSkinRows": 2759,
+   "cyan_otherAllHairRows": 50,
+   "red_stretchedAllSkinRows": 25,
+   "magenta_otherAllSkinRows": 11,
+   "yellow_skinSideOfHairAndSkinRows": 171
+  }
+ }
+}

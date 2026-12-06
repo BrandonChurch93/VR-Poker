@@ -1,0 +1,41 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/still_box_compare.py",
+ "box": [
+  880,
+  502,
+  930,
+  524
+ ],
+ "px": 1100,
+ "paleIsMeanOver": 200.0,
+ "a": {
+  "still": "bound.rough.x3.rest.rest.png",
+  "palePx": 21,
+  "meanRgb": [
+   166.3,
+   98.6,
+   86.4
+  ],
+  "brightest_meanOfRgb": 224.0,
+  "pxStandingOverTheirNeighbours": 180
+ },
+ "b": {
+  "still": "flatN.rough.x3.rest.rest.png",
+  "palePx": 4,
+  "meanRgb": [
+   96.8,
+   42.2,
+   36.3
+  ],
+  "brightest_meanOfRgb": 212.7,
+  "pxStandingOverTheirNeighbours": 1
+ },
+ "palePxOfAThatArePaleInBToo": 4,
+ "pxThatDiffer_anyOfRgbByOver8": 1046,
+ "meanRgbInBOfAsPalePx": [
+  150.6,
+  87.5,
+  77.9
+ ],
+ "spikeIsOver": 20.0
+}
