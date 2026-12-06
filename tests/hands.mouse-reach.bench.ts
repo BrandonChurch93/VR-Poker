@@ -12,6 +12,7 @@ import { graspPose } from "../src/hands/poses";
 import { shoulderFor, shoulderOf } from "../src/hands/sleeve";
 import { BOUND, mouseHands, mouseKeys } from "../src/hands/sources/mouse";
 import { HAND } from "../src/scenes/table/queries";
+import type { TablePort } from "../src/hands/port";
 import { tablePort } from "../src/hands/table-port";
 
 export const LONG = 120_000;
@@ -30,11 +31,11 @@ export const switchCode = mouseKeys.keys.find((k) => k.do === "switch")!
 export const other = (side: HandSide): HandSide =>
   side === "left" ? "right" : "left";
 
-export const bench = (side: HandSide) => {
+export const bench = (side: HandSide, port: TablePort = tablePort) => {
   const { systems } = makeSystems({ playerByHands: true });
   const engine = createEngine({ seed: 2, systems });
   const world = engine.world;
-  const mouse = mouseHands(config, tablePort);
+  const mouse = mouseHands(config, port);
   engine.setSource(mouse);
   for (let i = 0; i < hz * 120 && !(world.game.pending?.actor === "You"); i++)
     engine.step(1);
