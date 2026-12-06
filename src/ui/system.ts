@@ -644,7 +644,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
               },
               old,
             ) ||
-              (heldAge < MIN_HOLD_TICKS && clearOfHardNoMargin(old, allowSoft)))
+              (heldAge < MIN_HOLD_TICKS && !headMoved && clearOfHardNoMargin(old, allowSoft)))
           ) {
             const box = boxOfPlacement(old);
             taken.push(box);
