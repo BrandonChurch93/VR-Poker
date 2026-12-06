@@ -1861,3 +1861,8 @@ All MEASURED from its log (`/tmp/whole10.txt` on the joiner's machine) unless ma
   - the men's `a2758a69645775411e1e22dc9a81c6535e53c3b0` on `agent/rough-bodies` (9:08 PM MT; `aceca511` Donnie's right hand clear of his standing glass + the head-turn pins of the tree with his later commits: take his side of `tests/men.headturn.test.ts` whole; `holds.measured.json` by `npm run men:holds`).
   - the faces' `048b3f94`; the light's `4866b668`; the holds' `8c214ec3`; the words' `9ec3c3c2`.
   - Sal's scene's `e1eba18a` on `agent/sal-b1197-sip`: the lead's B1288 (1) takes it for the batch after the heads, with the men's sips; not yet named to the joiner in form by its builder.
+
+## Dec 5, 9:20 to 9:38 PM MT: the twelfth whole test runs
+
+- The twelfth whole test on `53654beb`: running since 8:42:47 PM MT; no failed file in its log at 9:37 PM MT (MEASURED by reading the log; not a count).
+- The table's builder named `5d8fc616c6924aa0a10917320acd574559c0bccb` in form (STATED, 9:21 and 9:31 PM MT by his mails): `23626fb5` (the fan's row rule) and `7307df20` (the row shown on its way down) together, on `cfcd4037` and `6f6ebf35`; on the join's `df49f30d` + the heads' `048b3f94` + it: tsc 0; the three whole-night files 15 of 15; his other 55 files 666 of 666, 445 s. The lead's B1295 (1): `23626fb5` is not joined without `7307df20`.
