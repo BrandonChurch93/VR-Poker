@@ -1957,3 +1957,17 @@ G1.02 plain (the sound's two files as sent at 9:15 AM MT, not yet pushed; in a s
 The NO MONEY still: tool written (pipeline/look/bench/shop_tools/nomoney.mjs), not committed, not drawn.
 
 Heads: the draws are from a tree with the heads' bf79c0dd; no man's head is in them. The read's second merge holds cd63861b.
+
+## 9:40 AM MT, Dec 6 — heartbeat (notes only; no code in this commit)
+
+Newest whole-read-clean code commit: c54bb9254c1e9600ace3a84157da5318f917f0e6. Free disk MEASURED 1261 MB.
+
+Step B's first whole read did NOT pass, MEASURED on scratch 3daaefaa (9c8305fa + next12 1448b445 + seed 3's pin): tsc 0; the three whole-night files exit 0; tests/talk* exit 0; the shop's files 53 files, 626 of 629 passed, 3 failed, 0 skipped, 0 expected failures, 261.98 s. The three: tests/shop.disposal.test.ts "releases 100% of GPU resources across consecutive rough <-> film rebuilds"; tests/shop.tier-switch.test.ts "disposes 100% of geometries, materials, and canvas textures ..." and "rebuilds cleanly through shopSystem ...". One cause: with all bought the rough scene holds one picture more than the pinned list, shop.things.still.faces (the one shape's picture of the dice's faces). Nothing was pushed. The read on the heads' merge 2f36d1a7 was stopped unread.
+
+Mend, local, not pushed: e7a2f3a1 (tests only: the rough list names that picture; a row added that both of the shape's pictures are let go; reasons in the message). On the dev tree: tsc 0; tests/shop.disposal, shop.tier-switch, shop.onestill, shop.roughthing 40 of 40. The whole read runs again since 9:28 AM MT on scratch a451678e7e82c0f39f9e4a5537faa25172663ab6 (e7a2f3a1 + c54bb925 + next12 + pin), then 9223930e9de86819253eca0e14d8fbce61b39317 (+ the heads' cd63861b): so far tsc 0, three exit 0, talk exit 0.
+
+The NO MONEY still: drawn from scratch 79628b5c (tool 3b61abb3 + next12 + pin + the heads' cd63861b; clean), rough, seed 141, tick 3,970, 3x: the buy card reads "Pink rubber ball, $10, NO MONEY, BACK" (read by eye from the file). The page said on that draw that the fragment shader of prop.cards.mat does not compile (uHeldCardFillYou and uHeldCardFillYouFrom declared twice: src/scenes/table/draw.ts line 386 and src/world/lights.ts line 1114, both next12's files). By the lead's B1608 (6) that still is no proof of the table and is drawn again on a merge that holds next15's lights.ts; it is not committed.
+
+By ear (scratch tree with the sound's two files, not pushed): the 10 orders of the list each leave inside the lockout of a G1.02 (238 to 5,671 ticks after it began) and no line of G1.m02 begins in the 180 ticks after or is coming: MEASURED, 9 rows pass. The other case: no night of one press found (8 seeds, 60,000 ticks each); a night of six presses with no Buy struck (seed 18) has the lighter leave on tick 1,181 with 0 dollars against 10 and no G1.02 before; when G1.02 begins after it is being read with the list read (UNKNOWN at this minute).
+
+Heads: nothing here shows a man's head. The read's second merge holds cd63861b.
