@@ -2335,3 +2335,20 @@ The room for larger type, read from the three stills' pixels (rough, by rows and
 - A tab is 160 px wide; "Fun and games" is 145 px and is drawn with a most of 0.92 of the tab (147 px). The tags have no room across at
   one line.
 Nothing of this is built: the reading test is the lead's reader's, and a larger type is a change to the card's look that is his to rule.
+
+## 2:09 PM MT, Dec 6 — the card in the hand with each thing's tile opened, at 25 px a degree (pipeline/look/bench/shop_pass62)
+
+The three tabs' stills hold no thing's name: the card shows a name only with a tile opened (the name, the price, BUY, BACK). So the reading
+test's stills of 1:55 PM did not hold all the card's words. Tool: 9b6bf442 (capture.mjs --only tile). MEASURED on the scratch
+b2351088f4dab6d8764d62208ce05e13b6717218 (the line fa4e8da2 with 9b6bf442, clean tree): tsc 0; tests/shop.* 55 files, 649 and 1 expected
+failure of 650, 245.94 s. The three whole-night files and tests/talk* not run again (capture.mjs and notes alone differ from 659be97c).
+
+Drawn from that scratch, zero changes: `node pipeline/look/bench/shop_tools/capture.mjs --out /tmp/b1792/tiles --tier rough --only tile
+--read-ppd 25`: 18 pictures, 0 errors. Preset shop.card.held, two presses (the tab at tick 200, the tile at 230), frame 165, the same eyes
+and lens as the tabs' stills. Kept: the boombox's as the tool's PNG (numbers below are read from its pixels), the other 17 as JPEG q90.
+
+Read from the pixels of card.tile.boombox.read.rough.png: the name's capital 14 px high; the name "Boombox with Donnie's tape" (26
+characters, the longest) 271 px wide, 10.4 px a character, where "Lighter" is 12.3 px a character: the long name is drawn pressed to 0.85
+of its width; BUY's letters 14 px high, light on the dark plate; BACK's capital 14 px.
+What still differs from the plan: the reading test is not done (the lead's reader's). Not drawn: the plates a tile shows in place of BUY
+(ordered, short of money and the like), the OWNED and short badges of the grid.

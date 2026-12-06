@@ -1,0 +1,87 @@
+{
+  "made": "Dec 6, 2026, 2:04 PM MT",
+  "agent": "lead",
+  "commit": "b2351088f4dab6d8764d62208ce05e13b6717218",
+  "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+  "lookSha256": "11ace45b327208cc58807714791aa6689a37dc197a7281453e11a06727ce2789",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "what": "the house card with one thing's tile opened, in the left hand, from the place of the player's eyes through a narrow lens, to read the card",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.8999999999999999
+    ],
+    "aim": [
+      -0.075,
+      0.99,
+      0.47
+    ],
+    "fov": 28.2156
+  },
+  "pixelsToADegreeAtTheMiddle": 25,
+  "cardFromTheEyesM": 0.4844,
+  "frame": 165,
+  "take": {
+    "preset": "shop.card.held",
+    "ticks": 330,
+    "sha256": "32b773a250ec7ef5765d98a7027f6874b62a9e1d64989067934df72b94b089da",
+    "script": [
+      {
+        "tick": 200,
+        "presses": [
+          "shop.category:Bad ideas"
+        ]
+      },
+      {
+        "tick": 230,
+        "presses": [
+          "shop.tile:extinguisher"
+        ]
+      }
+    ]
+  },
+  "worldShop": {
+    "cardOpen": true,
+    "card": {
+      "view": "detail",
+      "category": "Bad ideas",
+      "selected": "extinguisher",
+      "hovered": null,
+      "focus": null,
+      "dollars": 200
+    }
+  },
+  "cardHeldBy": "left",
+  "cardDrawnAt": {
+    "shown": true,
+    "centre": [
+      -0.075,
+      0.99,
+      0.47
+    ],
+    "scale": 1
+  },
+  "loadSeconds": 7.61,
+  "drawSeconds": 3.14,
+  "file": {
+    "format": "JPEG, quality 90, 4:4:4, turned from the tool's PNG",
+    "pngSha256": "fa98eb01ed658ee32b4b0509c8ae23cd455b4526d23b282d848b8c87b3993bce",
+    "pngBytes": 1256031
+  }
+}
