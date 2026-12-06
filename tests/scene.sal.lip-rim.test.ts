@@ -304,3 +304,126 @@ describe("B1705 (3)(b): Sal upper lip inner strip welded to rim (0 px mouth dark
     expect(m.darkGapPxLaugh).toBe(0);
   });
 });
+
+interface LipIslandsResult {
+  islandCount: number;
+  standingApartCount: number;
+  maxJaw1SepMm: number;
+}
+
+function measureLipSkinIslandsAtJaw1(glbPath: string): LipIslandsResult {
+  const { g: json, acc } = loadGlb(glbPath);
+  for (const m of json.meshes ?? []) {
+    const tn: string[] = m.extras?.targetNames ?? [];
+    const ji = tn.indexOf("jawOpen");
+    if (ji < 0) continue;
+    for (const p of m.primitives ?? []) {
+      const matName: string = p.material !== undefined ? json.materials?.[p.material]?.name ?? "" : "";
+      if (!matName.includes("clay_head")) continue;
+      const pos = acc(p.attributes.POSITION) as Float32Array;
+      const idx = acc(p.indices);
+      const djaw = acc(p.targets[ji].POSITION) as Float32Array;
+      const nVerts = pos.length / 3;
+
+      const adj: number[][] = Array.from({ length: nVerts }, () => []);
+      for (let t = 0; t < idx.length; t += 3) {
+        const a = idx[t], b = idx[t + 1], c = idx[t + 2];
+        adj[a].push(b, c);
+        adj[b].push(a, c);
+        adj[c].push(a, b);
+      }
+      const compId = new Int32Array(nVerts).fill(-1);
+      const compVerts: number[][] = [];
+      let cid = 0;
+      for (let v = 0; v < nVerts; v++) {
+        if (compId[v] !== -1 || adj[v].length === 0) continue;
+        const q = [v];
+        compId[v] = cid;
+        const list: number[] = [];
+        while (q.length) {
+          const cur = q.pop()!;
+          list.push(cur);
+          for (const nb of adj[cur]) {
+            if (compId[nb] === -1) {
+              compId[nb] = cid;
+              q.push(nb);
+            }
+          }
+        }
+        compVerts.push(list);
+        cid++;
+      }
+      let faceCid = -1;
+      let faceSize = -1;
+      for (let v = 0; v < nVerts; v++) {
+        if (pos[v * 3 + 2] > 0.065 && compId[v] >= 0 && compVerts[compId[v]].length > faceSize) {
+          faceCid = compId[v];
+          faceSize = compVerts[compId[v]].length;
+        }
+      }
+
+      const faceLip: number[] = [];
+      for (const v of compVerts[faceCid]) {
+        const x = pos[v * 3], y = pos[v * 3 + 1], z = pos[v * 3 + 2];
+        if (Math.abs(x) < 0.045 && y > -0.105 && y < -0.062 && z > 0.015) faceLip.push(v);
+      }
+
+      let islandCount = 0;
+      let standingApartCount = 0;
+      let maxJaw1SepMm = 0;
+
+      for (let c = 0; c < compVerts.length; c++) {
+        if (c === faceCid || compVerts[c].length > 250) continue;
+        const lipVerts = compVerts[c].filter((v) => {
+          const x = pos[v * 3], y = pos[v * 3 + 1], z = pos[v * 3 + 2];
+          return Math.abs(x) < 0.042 && y > -0.100 && y < -0.065 && z > 0.020;
+        });
+        if (lipVerts.length === 0) continue;
+        let minRestMm = Infinity;
+        let islandMaxJawMm = 0;
+        for (const v of lipVerts) {
+          let bestU = -1;
+          let bestD2 = Infinity;
+          for (const u of faceLip) {
+            const dx = pos[u * 3] - pos[v * 3], dy = pos[u * 3 + 1] - pos[v * 3 + 1], dz = pos[u * 3 + 2] - pos[v * 3 + 2];
+            const d2 = dx * dx + dy * dy + dz * dz;
+            if (d2 < bestD2) { bestD2 = d2; bestU = u; }
+          }
+          const restMm = Math.sqrt(bestD2) * 1000;
+          if (restMm < minRestMm) minRestMm = restMm;
+          if (bestU >= 0 && restMm <= 6.5) {
+            const jMm = Math.hypot(
+              (pos[v * 3] + djaw[v * 3]) - (pos[bestU * 3] + djaw[bestU * 3]),
+              (pos[v * 3 + 1] + djaw[v * 3 + 1]) - (pos[bestU * 3 + 1] + djaw[bestU * 3 + 1]),
+              (pos[v * 3 + 2] + djaw[v * 3 + 2]) - (pos[bestU * 3 + 2] + djaw[bestU * 3 + 2]),
+            ) * 1000;
+            if (jMm > islandMaxJawMm) islandMaxJawMm = jMm;
+          }
+        }
+        if (minRestMm <= 6.5) {
+          islandCount++;
+          if (islandMaxJawMm > maxJaw1SepMm) maxJaw1SepMm = islandMaxJawMm;
+          if (islandMaxJawMm > 1.5) standingApartCount++;
+        }
+      }
+      return { islandCount, standingApartCount, maxJaw1SepMm: +maxJaw1SepMm.toFixed(2) };
+    }
+  }
+  throw new Error(`clay_head with jawOpen not found in ${glbPath}`);
+}
+
+describe("B1705 (3)(c): Sal mouth corner flaps bound to lip (no island of lip skin stands apart at jawOpen 1)", () => {
+  it("film: 0 lip-skin islands stand apart (> 1.5 mm) from lip at jawOpen 1", () => {
+    const m = measureLipSkinIslandsAtJaw1(path.resolve("public/assets/men/sal-head.film.glb"));
+    console.log("MEASURED B1705 (3)(c) film:", m);
+    expect(m.standingApartCount).toBe(0);
+    expect(m.maxJaw1SepMm).toBeLessThanOrEqual(1.5);
+  });
+
+  it("rough: 0 lip-skin islands stand apart (> 1.5 mm) from lip at jawOpen 1", () => {
+    const m = measureLipSkinIslandsAtJaw1(path.resolve("public/assets/men/sal-head.rough.glb"));
+    console.log("MEASURED B1705 (3)(c) rough:", m);
+    expect(m.standingApartCount).toBe(0);
+    expect(m.maxJaw1SepMm).toBeLessThanOrEqual(1.5);
+  });
+});
