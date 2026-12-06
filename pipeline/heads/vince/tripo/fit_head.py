@@ -1333,6 +1333,64 @@ def hole_down_a_column(Q, tri_s, c, dx):
     return float(ys[best[-1]] - ys[best[0]])
 
 
+def lip_fold(pos, tris, st_, part_, tg2, names, C):
+    """the upper lip's hidden fold out of the teeth's way once the lips part (lead's B1351 (3): the film's upper row seated under the
+    lip with no gap above it). The fold is the skin behind the lips on the upper lip: at rest it tucks behind the lower lip and closes
+    the mouth's line; with the lips parted it hung before the upper teeth (MEASURED at the laugh's peak on film: 182 of 211 points more
+    than 0.5 mm under the lip's showing edge, the deepest 8.02 mm). Each fold point's need is how far it lies under the height of the
+    lip's showing edge above it, less underTheEdgeM. The shapes that part the lips (C["flatAt"]: name -> its weight in the mix at which
+    the fold is to lie flat, the laugh's peak) carry the need between them, each first by its weight's share and then by what the
+    others could not carry; a left or right shape by the lip's own move at that place. No lift may tear the mesh (lead's B1069): after
+    it no edge parts in the shape by over shapeTornOverM and by over twice what it parted by before plus shapeTornOverOldM, the rule
+    of the shapes' own count against the shape as it was; the lift is the largest that keeps to that. mouthSmile is left out because
+    it alone does not part the lips (MEASURED). No showing point moves; nothing moves at rest; at the mix no point is lifted past its
+    need."""
+    kj = names.index("jawOpen"); n = len(pos)
+    def dense(k_):
+        d_ = np.zeros((n, 3)); d_[tg2[k_][0]] = tg2[k_][1]; return d_
+    jm = np.linalg.norm(dense(kj), axis=1); upper = jm < 0.5 * jm.max()
+    sk = part_ == 0; fl = sk & (st_ == 2) & upper; sh = sk & (st_ == 0)
+    tf = tris[fl[tris].any(1)]; edge = np.zeros(n, dtype=bool); edge[tf[sh[tf]]] = True; e = np.where(edge & upper)[0]; f = np.where(fl)[0]
+    b = np.round(pos[e, 0] / 1e-3).astype(int); xs = np.unique(b); low = np.array([e[b == v][np.argmin(pos[e[b == v], 1])] for v in xs])
+    ye = np.array([pos[low[np.abs(xs - v) <= 1], 1].min() for v in xs]); xm = xs * 1e-3
+    need = np.zeros(n); need[f] = np.maximum(np.interp(pos[f, 0], xm, ye) - C["underTheEdgeM"] - pos[f, 1], 0)
+    E = np.unique(np.sort(np.vstack([tf[:, [0, 1]], tf[:, [1, 2]], tf[:, [2, 0]]]), axis=1), axis=0); E = E[E[:, 0] != E[:, 1]]
+    W = C["flatAt"]; S = {}
+    for nm in W:
+        D = dense(names.index(nm)); d0 = D[E[:, 0]] - D[E[:, 1]]; j0 = np.linalg.norm(d0, axis=1)
+        R = np.maximum(K["shapeTornOverM"], 2 * j0 + K["shapeTornOverOldM"]) - 1e-5; r = np.sqrt(np.maximum(R * R - d0[:, 0] ** 2 - d0[:, 2] ** 2, 0))
+        share = np.zeros(n)
+        if nm == "jawOpen":
+            share[f] = 1.0
+        else:                                                          # a left or right shape: by the lip's own move at that place, of its most
+            mv = np.linalg.norm(D[low], axis=1); share[f] = np.interp(pos[f, 0], xm, mv / max(mv.max(), 1e-12))
+        S[nm] = {"D": D, "up0": np.maximum(r - d0[:, 1], 0), "up1": np.maximum(r + d0[:, 1], 0), "share": share, "l": np.zeros(n), "j0": j0, "R": R + 1e-5}
+    def held(nm, l):                                                   # the largest lift under l that tears no edge
+        s_ = S[nm]
+        for _ in range(600):
+            was = l.copy(); np.minimum.at(l, E[:, 0], l[E[:, 1]] + s_["up0"]); np.minimum.at(l, E[:, 1], l[E[:, 0]] + s_["up1"])
+            if np.abs(was - l).max() < 1e-9:
+                break
+        return l
+    wsum = np.zeros(n)
+    for nm in W:
+        wsum += W[nm] * S[nm]["share"]
+    for _ in range(C["rounds"]):
+        short = np.maximum(need - sum(W[nm] * S[nm]["l"] for nm in W), 0)
+        for nm in W:
+            S[nm]["l"] = held(nm, S[nm]["l"] + np.where(wsum > 0, short * S[nm]["share"] / np.maximum(wsum, 1e-12), 0))
+    at = sum(W[nm] * S[nm]["l"] for nm in W); left = np.maximum(need - at, 0)
+    rec = {"foldPoints": int(len(f)), "edgePoints": int(len(e)), "pointsUnderTheEdge": int((need > 0).sum()), "deepestUnderTheEdgeMm": round(float(need.max() * 1e3), 2),
+           "atTheMix": {"needCarried": round(float(at.sum() / max(need.sum(), 1e-12)), 3), "pointsLeftOver0.5MmUnder": int((left > 5e-4).sum()), "deepestLeftMm": round(float(left.max() * 1e3), 2),
+                        "pointsLiftedPastTheirNeed": int((at > need + 1e-7).sum())}, "shapes": {}}
+    for nm in W:
+        s_ = S[nm]; k = names.index(nm); D = s_["D"].copy(); D[:, 1] += s_["l"]; j1 = np.linalg.norm(D[E[:, 0]] - D[E[:, 1]], axis=1)
+        ix2 = np.where(np.abs(D).max(1) > 0)[0]; tg2[k] = (ix2, D[ix2])
+        rec["shapes"][nm] = {"weightAtTheMix": W[nm], "pointsLifted": int((s_["l"] > 1e-6).sum()), "mostLiftAt1Mm": round(float(s_["l"].max() * 1e3), 2),
+                             "edgesTornByTheLift": int(((j1 > K["shapeTornOverM"]) & (j1 > 2 * s_["j0"] + K["shapeTornOverOldM"])).sum()), "anEdgesPartingMostMmBeforeAndAfter": [round(float(s_["j0"].max() * 1e3), 2), round(float(j1.max() * 1e3), 2)]}
+    return rec
+
+
 def tuck_teeth(pos, tris, partn, hidden, tg2, names):
     """no point of the teeth or the tongue in the flesh in any of his faces (tests/faces.head.vince.test.ts; MEASURED before
     this on film: the smile 58 points over 0.2 mm, the deepest 3.24 mm; the laugh 1; the rest face 1; on rough the smile
@@ -1733,6 +1791,7 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     showing = (st[src_of] == 0) & (part[src_of] == 0)
     kk = out_kind[src_of]
     partn[showing & (kk == 2)] = 6; partn[showing & (kk == 3)] = 7
+    fold = lip_fold(pos, tris, st[src_of], part[src_of], tg2, list(Hd["names"]), K["lipFold"]) if K.get("lipFold") else None
     teeth = tuck_teeth(pos, tris, partn, (part[src_of] == 5) | ((part[src_of] == 0) & (st[src_of] == 2)), tg2, list(Hd["names"])) if K.get("teethTuck") else None
     if teeth:
         lap(f"{name} teeth: " + json.dumps(teeth))
@@ -1760,6 +1819,8 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
            "farthestHisSurfaceFromATexelMm": round(far * 1e3, 2)}
     rec["winding"] = wound
     lap(f"{name} unwrapped and drawn: " + json.dumps(rec))
+    if fold:
+        rec["lipFold"] = fold
     if teeth:
         rec["teethTuck"] = teeth
     return {"pos": pos, "nrm": NRM, "uv": UV, "tris": tris, "part": partn, "col": col, "tg": tg2, "colour": cb.getvalue(), "normal": nb_.getvalue(), "roughness": rb_.getvalue(), "skinRoughness": skin_rough, "skinMetal": skin_metal, "src_of": src_of}, rec
