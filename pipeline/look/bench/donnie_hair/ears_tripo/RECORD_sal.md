@@ -612,3 +612,61 @@ agent/tripo-heads-in-game at 4bd5686b: 1,009 MB. The page builds from it (audio/
 - Hand file sal14 (`sal.r13.hand.sal14.film.json`; npz sha256 333262ff...53e348): sal13 with those 5 points moved. Not sent for binding before the
   lead's word.
 
+
+# ROUND 14 (B1455 (4), B1431 (3); Dec 6, 4:58 to 5:20 AM MT): R-A named and left; Donnie's rough lock tips and the blot, a trial
+
+Every number MEASURED on the file named with it, unless marked STATED or UNKNOWN. Trial copies are not bound files.
+
+## R-A on Sal's film ear: NOT bound, the mark named (B1455 (4))
+- The mark: my rows 2971, 2973, 2975 of the film ear piece cross the head's live rows at R-A (-96.8, 5.6, -94.5 mm): 0.69 mm over to 0.09 mm under.
+  On 2d1317672 dark px 359 / 301 / 251 in the three views against Brandon's 350 / 303 / 232; in the game's own film still to Donnie at fov 4.8 the
+  bound file and trial i1 differ by 79 px over 30 at the frame's top edge.
+- sal14 (sal13 with points 1654, 1640, 1634, 1618, 1675 out 0.15 mm) is KEPT, not sent: `sal_ears.film.his.npz` sha256
+  333262ff8eb682166a119d8ea583a01d45bf38251326fd098fa012f36153e348, its json 2164bc0563cc77a7cc3471e47d19a4bb82e92c264cad4786c80d61922ba31939
+  (`sal.r13.hand.sal14.film.json` in the proofs). The lead's reason: the counts did not go one way (dark px his file does not have 97 / 74 / 98 to
+  32 / 32 / 29; px more than 30 off his file 171 / 221 / 124 to 237 / 307 / 139). It is bound in a later pair only if a reader names the mark.
+
+## Donnie's rough fringe: what was read on his file of 900b8e93 (rough sha256 b6b751c7...07106f6)
+- The hair is `_PART` 6 of the one `head` primitive: 1,575 points (1,376 places), 2,701 rows; no shape moves a hair point (0 of 57); COLOR_0 white.
+  All 57 shapes are sparse rows with no rows of their own, so a point more needs only the count raised.
+- In the flat front view (x -82..82, y 58..100 mm, z over -40, 8 px a mm; `tripo/hair_tips.py`), the shell against the hair triangles of Brandon's file
+  (`tripo/donnie.hair.kept.npz`, frame `donnie.rough` of `tripo/hair.on_head.frames.json`): his hair not under the shell 319.3 mm2; shell beyond his hair
+  249.4 mm2 (the webs between two locks and the two side locks).
+- Why the tips are short and squared: each lock of the shell ends in one point or one straight side, and its lower side is one or two long straight
+  sides (10 to 22 mm) inside the round outline of his lock by 0.6 to 2.8 mm. The lock's own outline is the widest line of a tube: his hair stands
+  2.1 / 6.1 / 14.5 mm (5th / middle / 95th hundredth at the places used) over the head's other rows there.
+- The blot (the third lock from his left): the dark of his lock's tip in the HEAD's own colour picture, on the head's own rows, showing beyond the
+  shell's short tip; the light gap between the tip and it is skin of that picture (STATED from `donnie.r14.tips.game6x.tips.jpg`, third cell).
+
+## Trial a5 (`tripo/hair_tips.py <his rough glb> --win -82,58,82,100 --levels 3`; `donnie.r14.tips.a5.json`), NOT bound
+- 19 places of the shell's outline moved out to his outline (30 points of the file with those at the same place and under them; the largest step
+  1.94 mm; 1 step taken back because a row turned over), 22 new points on his outline where a side still ran more than 0.6 mm inside it (34 rows
+  changed, 49 added; 3 cuts not made because a row would have turned over). Hair 1,575 to 1,597 points, 2,701 to 2,750 rows; the head mesh 6,473 to
+  6,495 points, 11,560 to 11,609 rows. 0 rows turned over in the front view. No row outside the hair touched.
+- Front view: his hair not under the shell 319.3 to 59.6 mm2 (what is left lies at the two side locks at the window's edge); shell beyond his hair
+  249.4 to 286.6 mm2: 37.4 mm2 newly beyond, the largest pieces 8.22, 5.59, 3.72 mm2 (slivers where a moved point sits at a notch between two locks).
+  The webs between the locks are NOT changed by this tool.
+- The new rows' texels in his colour picture (1024 px): luma 41 / 49 / 54 (5th / middle / 95th) over 92 rows, none over 110; all hair rows 39 / 50 / 54.
+  Each new point's uv is the plane of its front-facing row carried out; his hair chart has a ring of 4 px (STATED in tripo/RECORD.md, B1068 (1)).
+- My Cycles stills (6x, sky light, no lamps; dark = r+g+b under 210), against Brandon's file, bound then trial a5, in the views rest / toPlayer / toSal:
+  his dark px not dark here 51,577 / 75,449 / 35,766 to 49,388 / 65,983 / 36,507; dark here and not his 142,976 / 201,213 / 81,558 to 143,821 /
+  204,595 / 81,273; px more than 30 off his 83,191 / 103,499 / 52,492 to 85,498 / 97,674 / 57,142. The counts do NOT all go one way: toPlayer is
+  nearer his file on two of three, rest and toSal are further on the px more than 30 off. In the trial's stills there are dark slivers under the
+  lower sides of three locks (the under rows of the widened tube, seen from below; my stills draw back faces and have no lamp).
+- Whose px (`still_whose.py`, toPlayer, window 300,260,1500,560): px where the head's own rows draw dark 4,317 to 2,612, of them dark in the head's
+  colour picture 2,394 to 865; the hair draws 246,812 to 261,739 px.
+- The game's own shader (tree 4bd5686b, rough, from the seat, hand.whole, seed 42, frame 2000, aim 0.999,1.345,-0.205 at fov 9.6; aim 0.999,1.415,-0.205
+  at fov 4.8): px that differ by more than 30 between the bound file and the trial 8,432 at 3x and 32,933 at 6x; px with r+g+b under 60 in the box
+  round the blot's lock tip (1205,701)-(1415,811) at 6x: 4,081 to 5,558 (the tip now lies over the head's painted tip). STATED from the sheets: the
+  light gap between the tip and the blot is closed; a dark smear of the head's picture still shows a few px under that tip; the tips end blunt
+  in two or three straight sides, not round; the dark patch in the middle of the same lock is unchanged (not read yet whose it is).
+- Trial a6 (`--down 1 --lift 0.2`: the edge brought down to the head's other rows): NOT kept. Dark here and not his 156,427 / 219,373 / 84,862; px
+  more than 30 off his 94,807 / 106,016 / 59,383 (further than the bound file in all three); a notch in one lock.
+- The patch for Donnie's head's builder: `donnie_rough_tips.a5.patch.npz`, sha256 6734c429499075cd160cc3e63d35ab095bd5b94c317d02afddbc1667397a4cc0, on
+  his file's own numbers: `moved_index`, `moved_to` (m, his file's frame), `new_co`, `new_no`, `new_uv` (points 6473..6494 in this order),
+  `new_uv_from_row`, `rows_changed_index`, `rows_changed`, `rows_added`. The trial copy made by the tool from his file: sha256 75d74377...c8314c147b,
+  3,761,760 B (the old arrays stay in it unused: a trial, not a file for a merge).
+- UNKNOWN: how the trial reads under the film light's mend (B1458); the film tips (cut square); the side locks beyond x 82; whether 1,597 hair points
+  fit his room.
+- Sheets: `donnie.r14.tips.front.jpg`, `donnie.r14.tips.game3x.jpg`, `donnie.r14.tips.game6x.jpg`, `donnie.r14.tips.game6x.tips.jpg`,
+  `donnie.r14.tips.cycles.toPlayer.jpg`, `donnie.r14.tips.cycles.rest.jpg`.

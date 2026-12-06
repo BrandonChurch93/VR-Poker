@@ -190,3 +190,10 @@ echo PAIRDONE
 # python3 -B $T/ear_hand_patch.py --hand /tmp/earp/hand/sal13/sal_ears.film.his.npz --ears $W/i1.npz --bound /tmp/earp/b21/film.rb.npz --head /tmp/ears/s21/sal-head.film.glb --goesMore "" --frames $F --key sal.film --out /tmp/earp/hand/sal14
 # node pipeline/look/bench/donnie_hair/tools/game_still_look.mjs --join /tmp/join --man Sal --tier film --head <glb> --shots "toDonnie6xTop:0.859,1.23,0:-0.123,1.25,-0.859:4.8" --out <stem>   (one shot a run on film: a second shot does not fit in 280 s)
 
+
+# ROUND 14 (Donnie's rough lock tips; W=/tmp/earp/dl; D=pipeline/look/bench/donnie_hair/tripo)
+# python3 -B $D/hair_tips.py /tmp/ears/d1/donnie-head.rough.glb --win -82,58,82,100 --levels 3 --cache $W/his.k8w.npz --out $W/t.a5.glb --patch $W/donnie_rough_tips.a5.patch.npz --json $W/donnie.rough.tips.a5.json --png $W/a5.png
+#   (trial a6, not kept: the same with --down 1 --lift 0.2)
+# .tools/blender/blender -b --python $T/ear_seat.py -- --file $W/t.a5.glb --frames $D/hair.on_head.frames.json --key donnie.rough --eye -0.0012,0.51888,0.2268 --root 0,0,0.072 --out /tmp/earp/st/donnie --times 6 --seat 0.898,-0.02,0.857 --views rest:0:0,toPlayer:30.09:0.55,toSal:-29.15:0.85 --box -85,0,-40,85,120,60 --tag rough.a5.brow
+# python3 -B $T/still_whose.py $W/t.a5.glb /tmp/earp/st/donnie rough.a5.brow toPlayer --frames $D/hair.on_head.frames.json --key donnie.rough --eye -0.0012,0.51888,0.2268 --root 0,0,0.072 --win 300,260,1500,560 --hairPart 6 --out o.jpg --json o.json
+# node pipeline/look/bench/donnie_hair/tools/game_still.mjs --join /tmp/join --head $W/t.a5.glb --preset hand.whole --seed 42 --tier rough --format 1920x1080 --frame 2000 --place 0,1.25,0.898 --aim 0.999,1.415,-0.205 --fov 4.8 --out o.png   (3x: --aim 0.999,1.345,-0.205 --fov 9.6)
