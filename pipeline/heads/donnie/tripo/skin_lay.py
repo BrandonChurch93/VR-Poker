@@ -79,7 +79,7 @@ ap.add_argument('--off', type=float, default=0.3); ap.add_argument('--on', type=
 ap.add_argument('--chord', type=float, default=0.4); ap.add_argument('--least', type=float, default=1.2); ap.add_argument('--rounds', type=int, default=3); ap.add_argument('--points', type=int, default=300)
 ap.add_argument('--relax', type=int, default=0); ap.add_argument('--lam', type=float, default=0.5); ap.add_argument('--cap', type=float, default=2.5); ap.add_argument('--flips', type=int, default=0)
 ap.add_argument('--linings', default=''); ap.add_argument('--under', type=float, default=1.5); ap.add_argument('--bake', action='store_true'); ap.add_argument('--moves', type=int, default=0); ap.add_argument('--folds', default='wind', choices=['wind', 'cut', 'keep']); ap.add_argument('--paint', action='store_true'); ap.add_argument('--laid-edge', type=float, default=0.0); ap.add_argument('--keep-picture', action='store_true'); ap.add_argument('--both-sides', action='store_true')
-ap.add_argument('--moves-floor', type=float, default=0.0); ap.add_argument('--field-cliff', type=float, default=0.0); ap.add_argument('--field-cliff-margin', type=float, default=0.3); ap.add_argument('--field-steep', type=float, default=0.35); ap.add_argument('--field-hair-rows', default=''); ap.add_argument('--field-hair-under', type=float, default=1.5); ap.add_argument('--field-hair-front', type=float, default=0.5)
+ap.add_argument('--moves-floor', type=float, default=0.0); ap.add_argument('--field-cliff', type=float, default=0.0); ap.add_argument('--field-cliff-margin', type=float, default=0.3); ap.add_argument('--field-cliff-lean', type=float, default=0.15); ap.add_argument('--field-steep', type=float, default=0.35); ap.add_argument('--field-hair-rows', default=''); ap.add_argument('--field-hair-under', type=float, default=1.5); ap.add_argument('--field-hair-front', type=float, default=0.5)
 ap.add_argument('--field', default=''); ap.add_argument('--field-linings', default=''); ap.add_argument('--field-under', type=float, default=2.0); ap.add_argument('--field-stiff', type=float, default=60.0); ap.add_argument('--field-grid', type=float, default=0.2); ap.add_argument('--field-back', default='lay', choices=['lay', 'hold']); ap.add_argument('--field-chart', type=float, default=0.0); ap.add_argument('--field-window', default=''); ap.add_argument('--field-even', type=int, default=0); ap.add_argument('--field-hair', type=float, default=0.3)
 a = ap.parse_args()
 box = np.array([float(v) for v in a.box.split(',')])
@@ -298,7 +298,8 @@ def field_lay():
         # 1g+. THE CLIFFS (--field-cliff mm, 0 = off). Where the direction sees his ear's rim in front of what lies behind it, the depth jumps, and
         # an edge of the net that crosses the jump makes a sloping face that his head does not have (from the seat it catches the light as a
         # thin bright line along the ear). Each free point with such an edge goes, in the flat map, to --field-cliff-margin mm before the
-        # nearest jump on its edges, on its own side: the face then stands along the direction, on his rim. A move that would turn one of
+        # nearest jump on its edges, on its own side (a point at the foot stays --field-cliff-lean times the jump's height off it, so the
+        # wall leans out a little and no wall crosses under his rim): the face then stands near the direction, on his rim. A move that would turn one of
         # the point's triangles over is halved, four times at most, then left.
         cliff_rep = None
         if a.field_cliff > 0:
@@ -313,14 +314,16 @@ def field_lay():
                         ln_e = float(np.linalg.norm(xy[q_] - xy[p_])); n_s = int(ln_e / g) + 2
                         if ln_e < 2 * a.field_cliff_margin: continue
                         tt_ = np.linspace(0, 1, n_s); dl = nd_(xy[p_][None] + tt_[:, None] * (xy[q_] - xy[p_])[None]); jm = np.nonzero(np.abs(np.diff(dl)) > a.field_cliff)[0]
-                        if len(jm) and (best is None or tt_[jm[0]] * ln_e < best[0]): best = (tt_[jm[0]] * ln_e, q_, ln_e)
-                    if best is None or best[0] <= a.field_cliff_margin + 1e-6: continue
-                    tried_c += 1; step_ = (best[0] - a.field_cliff_margin) / best[2] * (xy[best[1]] - xy[p_]); tl = trR[inc_[int(p_)]]
+                        if len(jm) and (best is None or tt_[jm[0]] * ln_e < best[0]):
+                            rise_ = float(dl[min(jm[0] + 4, n_s - 1)] - dl[jm[0]])   # > 0: this point stands at the cliff's foot, the edge climbs
+                            best = (tt_[jm[0]] * ln_e, q_, ln_e, max(a.field_cliff_margin, a.field_cliff_lean * rise_))
+                    if best is None or best[0] <= best[3] + 1e-6: continue
+                    tried_c += 1; step_ = (best[0] - best[3]) / best[2] * (xy[best[1]] - xy[p_]); tl = trR[inc_[int(p_)]]
                     for _h in range(5):
                         c_ = xy[p_] + step_; xs = np.where((tl == p_)[..., None], c_, xy[tl]); ar_c = 0.5 * ((xs[:, 1, 0] - xs[:, 0, 0]) * (xs[:, 2, 1] - xs[:, 0, 1]) - (xs[:, 1, 1] - xs[:, 0, 1]) * (xs[:, 2, 0] - xs[:, 0, 0]))
                         if ar_c.min() > 1e-3: xy[p_] = c_; went_c += 1; break
                         step_ = step_ * 0.5
-            cliff_rep = dict(jumpMm=a.field_cliff, marginMm=a.field_cliff_margin, pointMovesTried=tried_c, taken=went_c, turnedOverAfter=int((areas(xy) <= 0).sum()))
+            cliff_rep = dict(jumpMm=a.field_cliff, marginMm=a.field_cliff_margin, lean=a.field_cliff_lean, pointMovesTried=tried_c, taken=went_c, turnedOverAfter=int((areas(xy) <= 0).sum()))
         qx = (xy[fi, 0] - lo[0]) / g; qy = (xy[fi, 1] - lo[1]) / g; x0 = np.clip(np.floor(qx).astype(int), 0, W_ - 2); y0 = np.clip(np.floor(qy).astype(int), 0, H_ - 2); fx = np.clip(qx - x0, 0, 1); fy = np.clip(qy - y0, 0, 1)
         d4 = np.stack([depth[y0, x0], depth[y0, x0 + 1], depth[y0 + 1, x0], depth[y0 + 1, x0 + 1]], 1); nx = np.clip(np.round(qx).astype(int), 0, W_ - 1); ny = np.clip(np.round(qy).astype(int), 0, H_ - 1)
         bil = d4[:, 0] * (1 - fx) * (1 - fy) + d4[:, 1] * fx * (1 - fy) + d4[:, 2] * (1 - fx) * fy + d4[:, 3] * fx * fy; dq = np.where(np.ptp(d4, 1) < 1.0, bil, depth[ny, nx]); kq = kd_[ny, nx]; hairy = ~np.isin(kq, [1, 3, 4, 6])
@@ -415,6 +418,15 @@ def flips(passes):
         if not len(e): break
         n1 = np.c_[i_, l_, k_]; n2 = np.c_[l_, j_, k_]; old = np.minimum(score(T[t1]), score(T[t2])); new = np.minimum(score(n1), score(n2))
         dm_old = closest(0.5 * (P[i_] + P[j_]))[2]; dm_new = closest(0.5 * (P[k_] + P[l_]))[2]; good = (new > old + 0.05) & (dm_new <= np.maximum(dm_old, a.chord) + 0.05)
+        if a.field:
+            # a flip may not lay a triangle of the field's net over (its face against the field's direction on its side): the walls at
+            # his ear's rim stand almost along the direction, and the other diagonal there makes a wall that cuts under his rim
+            v0_ = np.array([float(x) for x in a.field.split(',')]); v0_ /= np.linalg.norm(v0_)
+            def along(tri):
+                A, B_, C_ = P[tri[:, 0]], P[tri[:, 1]], P[tri[:, 2]]; fn = np.cross(B_ - A, C_ - A); sx_ = np.where((A[:, 0] + B_[:, 0] + C_[:, 0]) >= 0, 1.0, -1.0)
+                return (fn * (v0_[None] * np.c_[sx_, np.ones(len(sx_)), np.ones(len(sx_))])).sum(1) / np.maximum(np.linalg.norm(fn, axis=1), 1e-12)
+            infield = field_pts[i_] & field_pts[j_] & field_pts[k_] & field_pts[l_]
+            a_old = np.minimum(along(T[t1]), along(T[t2])); a_new = np.minimum(along(n1), along(n2)); good &= ~infield | (a_new > 0.02) | (a_new >= a_old)
         used = np.zeros(len(T), bool); took = 0
         for q in np.argsort(-(new - old)):
             if not good[q] or used[t1[q]] or used[t2[q]]: continue

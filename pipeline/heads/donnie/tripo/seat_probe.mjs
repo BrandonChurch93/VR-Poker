@@ -3,7 +3,7 @@
 // measuring tool, it changes no file of the checkout it reads in).
 //
 //   node pipeline/heads/donnie/tripo/seat_probe.mjs --root CHECKOUT --tier film|rough --head a.glb --box x0,y0,x1,y1 --faces '{"rest":{}}'
-//        --out DIR [--place x,y,z] [--aim x,y,z] [--fov 17] [--eyes-at-rest] [--port N]
+//        --out DIR [--place x,y,z] [--aim x,y,z] [--fov 17] [--eyes-at-rest] [--world] [--port N]
 //
 // The page, the head's standing, the camera and the faces are seat_pair.mjs's own (the page's request for the head file answered with
 // --head; the take of the config's seed, frame 33; the seat at 3x). After the still of a face is drawn, a ray goes from the camera through
@@ -11,6 +11,9 @@
 // carries the shapes) says the nearest triangle of the draws under donnie_head_mount. Kept per face: NAME.probe.json with, for each point of
 // the box, the draw's number and the triangle's number (-1 for none), the three corners' indexes, the place hit in the draw's own frame in
 // mm, and the cosine between the triangle's own facing and the way to the camera; and the still itself, NAME.png. Nothing is drawn on it.
+// --world: the ray is also cast at every other seen draw of the room (the body's neck under the head): those draws stand after the head's
+// in the list of draws, and each row then carries three more: the place hit in the room's frame in mm, the way from the camera in mm, and
+// the nearest hit behind that is of the other kind (the head's draws against the room's) as [draw, triangle, mm behind].
 import { spawn, execSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { createHash } from "node:crypto";
@@ -29,6 +32,7 @@ const box = flag("box", "380,390,620,490").split(",").map(Number);
 const faces = JSON.parse(flag("faces", '{"rest":{}}'));
 const file = path.resolve(flag("head", ""));
 const eyesAtRest = process.argv.includes("--eyes-at-rest");
+const world = process.argv.includes("--world");
 fs.mkdirSync(out, { recursive: true });
 const sha = (f) => createHash("sha256").update(fs.readFileSync(f)).digest("hex");
 const git = (c) => execSync(`git ${c}`, { cwd: root }).toString().trim();
@@ -59,7 +63,7 @@ try {
   await page.evaluate(({ place, aim, fov }) => window.vrPoker.setCamera(place, aim, fov), { place, aim, fov });
   if (!served) throw new Error(`the page did not ask for donnie-head.${tier}.glb`);
   for (const [fname, shapes] of Object.entries(faces)) {
-    const r = await page.evaluate(({ shapes, eyesAtRest, box, place, aim, fov }) => {
+    const r = await page.evaluate(({ shapes, eyesAtRest, box, place, aim, fov, world }) => {
       const T = window.__THREE_REF; const mount = window.__WORLD_ROOT.getObjectByName("donnie_head_mount"); if (!mount) throw new Error("no donnie_head_mount");
       const meshes = []; mount.traverse((o) => { if (o.isMesh && o.visible) meshes.push(o); });
       const balls = ["eyeball_L", "eyeball_R"].map((n) => mount.getObjectByName(n)).filter(Boolean);
@@ -73,24 +77,32 @@ try {
       const cam = new T.PerspectiveCamera(fov, W / H, 0.01, 50); cam.position.set(...place); cam.lookAt(new T.Vector3(...aim)); cam.updateMatrixWorld(true); cam.updateProjectionMatrix();
       window.__WORLD_ROOT.updateMatrixWorld(true);
       meshes.forEach((m, i) => { m.morphTargetInfluences = real[i]; });
-      const rc = new T.Raycaster(); const rows = []; const inv = meshes.map((m) => new T.Matrix4().copy(m.matrixWorld).invert()); const v = new T.Vector3(); const n = new T.Vector3();
+      const others = [];
+      if (world) window.__WORLD_ROOT.traverse((o) => { if (!o.isMesh || meshes.includes(o)) return; for (let p = o; p; p = p.parent) if (!p.visible) return; others.push(o); });
+      const all = meshes.concat(others); const nHead = meshes.length;
+      const rc = new T.Raycaster(); const rows = []; const inv = all.map((m) => new T.Matrix4().copy(m.matrixWorld).invert()); const v = new T.Vector3(); const n = new T.Vector3();
       for (let y = box[1]; y < box[3]; y++) for (let x = box[0]; x < box[2]; x++) {
         rc.setFromCamera(new T.Vector2(((x + 0.5) / W) * 2 - 1, 1 - ((y + 0.5) / H) * 2), cam);
-        const hits = rc.intersectObjects(meshes, false);
+        const hits = rc.intersectObjects(all, false);
         if (!hits.length) { rows.push([x, y, -1, -1]); continue; }
-        const h = hits[0]; const mi = meshes.indexOf(h.object); v.copy(h.point).applyMatrix4(inv[mi]);
+        const h = hits[0]; const mi = all.indexOf(h.object); v.copy(h.point).applyMatrix4(inv[mi]);
         n.copy(h.face.normal).transformDirection(h.object.matrixWorld); const c = -n.dot(rc.ray.direction);
-        const second = hits.length > 1 ? [meshes.indexOf(hits[1].object), hits[1].faceIndex, +((hits[1].distance - h.distance) * 1000).toFixed(2)] : null;
-        rows.push([x, y, mi, h.faceIndex, h.face.a, h.face.b, h.face.c, +(v.x * 1000).toFixed(2), +(v.y * 1000).toFixed(2), +(v.z * 1000).toFixed(2), +c.toFixed(3), second]);
+        const second = hits.length > 1 ? [all.indexOf(hits[1].object), hits[1].faceIndex, +((hits[1].distance - h.distance) * 1000).toFixed(2)] : null;
+        const row = [x, y, mi, h.faceIndex, h.face.a, h.face.b, h.face.c, +(v.x * 1000).toFixed(2), +(v.y * 1000).toFixed(2), +(v.z * 1000).toFixed(2), +c.toFixed(3), second];
+        if (world) {
+          const o2 = hits.find((q) => (all.indexOf(q.object) < nHead) !== (mi < nHead));
+          row.push([+(h.point.x * 1000).toFixed(2), +(h.point.y * 1000).toFixed(2), +(h.point.z * 1000).toFixed(2)], +(h.distance * 1000).toFixed(2), o2 ? [all.indexOf(o2.object), o2.faceIndex, +((o2.distance - h.distance) * 1000).toFixed(2)] : null);
+        }
+        rows.push(row);
       }
       for (const b of balls) if (eyesAtRest) delete b.quaternion.multiply;
       meshes.forEach((m, i) => { if (kept[i]) for (let k = 0; k < kept[i].length; k++) m.morphTargetInfluences[k] = kept[i][k]; });
-      return { url, W, H, draws: meshes.map((m) => ({ name: m.name, material: m.material.name, points: m.geometry.attributes.position.count, side: m.material.side, castsShadow: m.castShadow, takesShadow: m.receiveShadow })), rows };
-    }, { shapes, eyesAtRest, box, place, aim, fov });
+      return { url, W, H, headDraws: nHead, draws: all.map((m) => ({ name: m.name, material: Array.isArray(m.material) ? m.material.map((q) => q.name).join('+') : m.material.name, points: m.geometry.attributes.position.count, side: m.material.side, castsShadow: m.castShadow, takesShadow: m.receiveShadow })), rows };
+    }, { shapes, eyesAtRest, box, place, aim, fov, world });
     const f = `${out}/${path.basename(file, ".glb")}.${fname}`;
     fs.writeFileSync(f + ".png", Buffer.from(r.url.split(",")[1], "base64"));
     fs.writeFileSync(f + ".probe.json", JSON.stringify({ tool: "pipeline/heads/donnie/tripo/seat_probe.mjs", commitLabel: `${commit}${changes ? `+${changes}changes` : ""}`, tier, head: { file, sha256: sha(file) }, face: { name: fname, shapes }, eyesAtRest, camera: { placeM: place, aimM: aim, fovDeg: fov }, stillPx: [r.W, r.H], box, draws: r.draws,
-      rowIs: "x, y, draw (-1 none), triangle, corner a, b, c, place hit in the draw's frame mm x, y, z, cosine of the triangle's facing to the camera, [the next draw behind, its triangle, mm behind]", rows: r.rows }) + "\n");
+      rowIs: "x, y, draw (-1 none), triangle, corner a, b, c, place hit in the draw's frame mm x, y, z, cosine of the triangle's facing to the camera, [the next draw behind, its triangle, mm behind]; with --world three more: [place hit in the room's frame mm], mm from the camera, [the nearest draw behind of the other kind (head's draws are the first headDraws of draws), its triangle, mm behind]", headDraws: r.headDraws, rows: r.rows }) + "\n");
     console.log(JSON.stringify({ wrote: f + ".probe.json", points: r.rows.length, none: r.rows.filter((q) => q[2] < 0).length }));
   }
   await ctx.close();
