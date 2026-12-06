@@ -447,11 +447,13 @@ describe("Shop Pass 28: 4-cycle film <-> rough tier-switch rebuild, GPU disposal
         // B605, B656 (Dec 5): on the rough tier one picture more, by name: `shop.rough-table`, the shop's one small
         // picture of the roughness and metalness of the parts of its things, which are one shape each there. 9 on
         // the film tier, 10 on the rough. Step B of the one shape (B1562): 11 on the rough, the one more by name
-        // `shop.things.still.faces`, the dice's faces as the one shape of the things at rest reads them.
+        // `shop.things.still.faces`, the dice's faces as the one shape of the things at rest reads them. 12 on the
+        // rough with `shop.things.still.labels`, that shape's labels: in the scene since Step B, seen by this count
+        // since the material names them (src/shop/roughthing.ts makeStillShape).
         expect(picturesOf(drawer.group)).toEqual(picturesWithAllBought(tier));
         expect(snap.textures.size).toBe(picturesWithAllBought(tier).length);
         expect(PICTURES_WITH_ALL_BOUGHT.length).toBe(9);
-        expect(picturesWithAllBought("rough")).toEqual([...PICTURES_WITH_ALL_BOUGHT.slice(0, 3), "shop.rough-table", "shop.things.still.faces", ...PICTURES_WITH_ALL_BOUGHT.slice(3)]);
+        expect(picturesWithAllBought("rough")).toEqual([...PICTURES_WITH_ALL_BOUGHT.slice(0, 3), "shop.rough-table", "shop.things.still.faces", "shop.things.still.labels", ...PICTURES_WITH_ALL_BOUGHT.slice(3)]);
         expect([...snap.textures].map((t) => t.name).filter((n) => n.startsWith("shop.flare.")).sort()).toEqual(["shop.flare.smoke", "shop.flare.spot"]);
 
         // Teardown this cycle

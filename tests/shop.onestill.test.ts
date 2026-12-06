@@ -519,6 +519,7 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
     expect(plainShader.fragmentShader).toBe(THREE.ShaderLib.standard.fragmentShader);
     expect(plainShader.vertexShader).not.toMatch(/pictureAt/);
     expect(plainShader.uniforms.stillLabels).toBeUndefined();
+    expect("stillLabels" in plainShape.mesh.material).toBe(false);
     withPaintedLabels(() => {
       const sheet = makeStillSheet() as StillSheet;
       const shape = makeStillShape(table, false, sheet);
@@ -527,6 +528,10 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
       expect(material.customProgramCacheKey()).not.toBe((plainShape.mesh.material as THREE.MeshStandardMaterial).customProgramCacheKey());
       const shader = compiled(shape);
       expect(shader.uniforms.stillLabels.value).toBe(sheet.labels);
+      // The material names the labels too, so a count of the pictures a scene holds finds them (the page's own
+      // count reads a material's entries and found only the faces: 0.50 MB of the two pictures' 1.33 MB).
+      expect((material as THREE.MeshStandardMaterial & { stillLabels?: unknown }).stillLabels).toBe(sheet.labels);
+      expect(Object.values(material).filter((v) => (v as { isTexture?: boolean } | null)?.isTexture === true && (v as THREE.Texture).name.startsWith("shop.things.still.")).map((v) => (v as THREE.Texture).name).sort()).toEqual(["shop.things.still.faces", "shop.things.still.labels"]);
       expect(shader.vertexShader).toMatch(/attribute float pictureAt;\nflat varying float vPictureAt;\nvoid main\(\) \{\n\tvPictureAt = pictureAt;/);
       expect(shader.fragmentShader).toMatch(/uniform highp sampler2DArray stillLabels;\nflat varying float vPictureAt;\nvoid main\(\) \{/);
       expect(shader.fragmentShader).not.toMatch(/#include <map_fragment>/);

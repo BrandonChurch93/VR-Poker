@@ -732,6 +732,10 @@ export const makeStillShape = (table: RoughTable, cast: boolean, sheet: StillShe
   // pictures (STILL_SHEET; the labels are read beside it, below), else none.
   const material = new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: 1, metalness: 1, roughnessMap: table.texture, metalnessMap: table.texture, map: sheet ? sheet.faces : null });
   material.name = "shop.things.still";
+  // The labels reach the shader in onBeforeCompile (below), where a walk of the scene's materials does not find them.
+  // Named on the material as well, so the page's count of the pictures it holds (pipeline/look/bench/
+  // whole_game_join1/pictures.mjs reads a material's own entries) counts them. three.js reads no entry of this name.
+  if (sheet) (material as THREE.MeshStandardMaterial & { stillLabels?: THREE.DataArrayTexture }).stillLabels = sheet.labels;
   const mesh = new THREE.Mesh(new THREE.BufferGeometry(), material);
   mesh.name = STILL_SHAPE_NAME;
   mesh.castShadow = cast;
