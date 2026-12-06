@@ -27,6 +27,7 @@ import { emptyWorld, type Ctx, type FrameInfo, type Stage } from "../src/core/wo
 import { makeThing, setPictureT, system } from "../src/scenes/table";
 import { cardFaceAtlasTexture } from "../src/scenes/table/card-atlas";
 import { buildTable, disposeTable, tableShapeCasts } from "../src/scenes/table/draw";
+import * as worldLights from "../src/world/lights";
 
 const TIERS = ["film", "rough"] as const;
 type Tier = (typeof TIERS)[number];
@@ -463,6 +464,53 @@ describe("Table & Props Pass 16 — PBR bounds, texture colorSpace, ?lamp=0 emis
     } finally {
       filmAtlas.dispose();
       roughAtlas.dispose();
+    }
+  });
+
+  // The lead's B1244 (3), Dec 5, 2026: the light's held-card fill reaches the cards as drawn from the body
+  // files. tests/table.heldcards.test.ts reads the seat each row carries; this reads the other half, what the
+  // one material of "every card" hands its shader. Where src/world/lights.ts exports HELD_CARD_FILL_UNIFORM
+  // (the light's agent/light-join) the shader holds that very object, so the number the light writes on a
+  // frame is the number the card reads; where it does not (this branch before that join) the fill is the
+  // table's own (0, 0, 0) and the shader's gate adds nothing.
+  it("the one material of every card hands its shader the held-card fill: the light's own object where the light exports it, (0, 0, 0) where it does not", async () => {
+    mountRealGlbLoader();
+    const theirs = (worldLights as unknown as Record<string, { value: THREE.Vector3 } | undefined>)["HELD_CARD_FILL_UNIFORM"];
+    for (const tier of TIERS) {
+      const { stage, ctx } = makeStageAndCtx(tier);
+      const world = emptyWorld(config, 1987);
+      setPictureT(world.things);
+      await buildTable(stage, ctx);
+      system.draw?.(world, FRAME);
+      const meshes: THREE.InstancedMesh[] = [];
+      stage.root.traverse((o) => {
+        if ((o as THREE.InstancedMesh).isInstancedMesh && o.name === "every card") meshes.push(o as THREE.InstancedMesh);
+      });
+      expect(meshes.length, `[${tier}] every card`).toBe(1);
+      const materials = ([] as THREE.Material[]).concat(meshes[0]!.material);
+      expect(materials.length, `[${tier}] the cards' materials`).toBe(1);
+      const shader = {
+        uniforms: {} as Record<string, unknown>,
+        vertexShader: "void main() {\n#include <uv_vertex>\n#include <begin_vertex>\n}",
+        fragmentShader: "void main() {\n#include <map_fragment>\n#include <lights_fragment_end>\n}",
+      };
+      materials[0]!.onBeforeCompile(shader as never, null as never);
+      const fill = shader.uniforms.uHeldCardFill as { value: THREE.Vector3 } | undefined;
+      expect(fill, `[${tier}] the shader's uHeldCardFill`).toBeDefined();
+      expect(shader.vertexShader, `[${tier}] the row's seat reaches the shader`).toContain("attribute float cardHeldSeat;");
+      expect(shader.fragmentShader, `[${tier}] the fill is declared`).toContain("uniform vec3 uHeldCardFill;");
+      // The gate: only a row with a seat, and only a fill over nothing, adds light.
+      expect(shader.fragmentShader, `[${tier}] the gate`).toContain("vCardHeldSeat > 0.5 && dot(uHeldCardFill, vec3(1.0)) > 0.0001");
+      if (theirs) {
+        expect(fill, `[${tier}] the light's own object`).toBe(theirs);
+        const was = theirs.value.clone();
+        theirs.value.set(0.25, 0.5, 0.75);
+        expect(fill!.value.toArray(), `[${tier}] what the light writes, the card reads`).toEqual([0.25, 0.5, 0.75]);
+        theirs.value.copy(was);
+      } else {
+        expect(fill!.value.toArray(), `[${tier}] no light's export: no fill`).toEqual([0, 0, 0]);
+      }
+      disposeTable();
     }
   });
 });
