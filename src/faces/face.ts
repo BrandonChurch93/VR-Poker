@@ -5,7 +5,7 @@
 import { clockNumbers, shapeNames } from "../core/config";
 import { faceStep } from "../core/tick";
 import { lineAt, lineMood } from "./line";
-import { HEAD_NUMBERS_STATED, LAUGH_BEAT_SQUINT_BY_MAN, LAUGH_SHAKE_PITCH_LID_BY_MAN, MAX_DOWN_HEAD_PITCH_DEG, accentAt, addsAt, blinkAt, breathAt, downHeadPitchCapDeg, eyeShapes, lookAtTick } from "./live";
+import { HEAD_NUMBERS_STATED, LAUGH_BEAT_SQUINT_BY_MAN, LAUGH_SHAKE_PITCH_LID_BY_MAN, MAX_DOWN_HEAD_PITCH_DEG, accentAt, addsAt, blinkAt, breathAt, downHeadPitchCapDeg, eyeShapes, lookAtTick, seatHeadYawBounds } from "./live";
 import { isBlink, isEyeLook, isMouthShape } from "./names";
 import { applyLidRule } from "./lids";
 import { lookMarkedAt, valuesAt } from "./performance";
@@ -175,13 +175,23 @@ export const faceAt = (input: FaceInput): Face => {
   const laughLine = line.file ?? input.performance ?? input.lastPerformance ?? null;
   const breath = breathAt(world, man, tick, c, laughLine);
 
+  let finalHeadYaw = look.head.yaw + headYaw;
+  if (input.seat && headYaw !== 0) {
+    const bounds = seatHeadYawBounds(input.seat);
+    if (bounds) {
+      const total = finalHeadYaw + look.shoulders.yaw;
+      if (total < bounds.lo) finalHeadYaw = bounds.lo - look.shoulders.yaw;
+      else if (total > bounds.hi) finalHeadYaw = bounds.hi - look.shoulders.yaw;
+    }
+  }
+
   return {
     man,
     tick: input.tick,
     step,
     shapes,
     eyes: look.eyes,
-    head: { yaw: look.head.yaw + headYaw, pitch, roll: 0 },
+    head: { yaw: finalHeadYaw, pitch, roll: 0 },
     shoulders: look.shoulders,
     breath,
     blink,

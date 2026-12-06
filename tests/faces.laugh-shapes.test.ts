@@ -188,7 +188,7 @@ describe("B686 (3) / B1252: per-man laugh weights against built film & rough hea
 
   // B1252 (2) / B1442 (1): "the opening's shape" sheet row per man (greatest height anywhere <= 1.15x pupil column in laugh and smile, both eyes, both tiers).
   // B1580 (7)(b) landed Vince laugh eyeSquint 0.57: built on 0299cc1f rough laugh L maxH/pupil=1.18 (> 1.15; owed by Vince's head builder if held at 0.57).
-  // B1846 (5) named Sal 0e7741db: built on 0e7741db rough laugh R maxH/pupil=1.214 (> 1.15 at offset -0.11D; owed by Sal's head builder).
+  // B1846 (5) named Sal 0e7741db; B1875 (1) explicitly allows this 6th it.fails mark: built on 0e7741db rough laugh R maxH/pupil=1.214 (> 1.15 at offset -0.11D; owed by Sal's head builder per B1867 (4)).
   for (const man of ["Sal", "Vince", "Donnie"] as const) {
     const shapeIt = man === "Vince" || man === "Sal" ? it.fails : it;
     shapeIt(`${man}: the opening's shape (greatest visible-ball height <= ${OPENING_SHAPE_BAR}x pupil column in laugh and smile, both eyes, both tiers)`, () => {

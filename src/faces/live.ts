@@ -346,6 +346,29 @@ export const UPWARD_HEAD_SHARE = 0.5;
 export const MAX_DOWN_HEAD_PITCH_DEG = 30.0;
 
 /**
+ * B1868 (1), (3), (5), (6): Fixed player seat eye point [0, 1.32, 0.90] (does not follow headset pose;
+ * no new input into faces.live) and seat-relative horizontal head-turn cap.
+ * 60 deg still left Donnie's far iris at 0 px on rough in F1.33 voiced frame 97 (both 70 deg 1x and
+ * 26.286 deg 3x); per B1868 (6) we move to 55 deg, which keeps both irises visible (>= 2 px at 70 deg 1x,
+ * >= 16 px at 26.286 deg 3x) in every non-blink voiced frame of C6.21 and F1.33.
+ */
+export const SEAT_EYE_POINT: Vec3 = [0, 1.32, 0.9];
+export const MAX_SEAT_HEAD_YAW_DEG = 55.0;
+
+/**
+ * Allowed [lo, hi] horizontal total yaw (head.yaw + shoulders.yaw, rad, in the trunk's frame)
+ * so the head's forward axis stays within MAX_SEAT_HEAD_YAW_DEG of SEAT_EYE_POINT.
+ * Returns null when |seatYaw| > MAX_SEAT_HEAD_YAW_DEG (trunk turned away from rest by a body action),
+ * so the cap never binds during a serve/reach/shop and never forces the head past headMaxDegrees.
+ */
+export const seatHeadYawBounds = (seat: Seat): { lo: number; hi: number } | null => {
+  const seatYaw = turnTo(seat, SEAT_EYE_POINT).yaw;
+  const capRad = MAX_SEAT_HEAD_YAW_DEG * RAD;
+  if (Math.abs(seatYaw) > capRad) return null;
+  return { lo: seatYaw - capRad, hi: seatYaw + capRad };
+};
+
+/**
  * B1815 (3): Per-man downward head-pitch cap (whole pitch = body + head, deg) while a laugh's jaw is open.
  * Sal's scene's builder MEASURED -2.0 deg (2.0 deg above level) at jawOpen=0.55 for <= 12.0 mm collar/tie
  * yield on both rough and film. Eased smoothly by jawOpen / jawRef (0.45 = Sal's laugh peak) so rest and
@@ -482,6 +505,18 @@ export const lookAtTick = (world: Readonly<FaceWorld>, man: ManName, tick: numbe
     head = { yaw: lerp(h0.yaw, h1.yaw, kh), pitch: lerp(h0.pitch, h1.pitch, kh) };
     gy = lerp(g0.yaw, g1.yaw, ke);
     gp = lerp(g0.pitch, g1.pitch, ke);
+  }
+  // B1868 (1), (2), (6): Keep the head's forward axis within MAX_SEAT_HEAD_YAW_DEG of SEAT_EYE_POINT
+  // when the trunk is near rest; the eyes take the remainder of the horizontal aim inside eyeTurnDegrees.
+  const seatBounds = seatHeadYawBounds(seat);
+  if (seatBounds) {
+    const totalYaw = head.yaw + shoulders.yaw;
+    if (totalYaw < seatBounds.lo || totalYaw > seatBounds.hi) {
+      const clamped = clamp(totalYaw, seatBounds.lo, seatBounds.hi);
+      const scale = Math.abs(totalYaw) > 1e-9 ? clamped / totalYaw : 0;
+      head = { yaw: head.yaw * scale, pitch: head.pitch };
+      shoulders = { yaw: shoulders.yaw * scale };
+    }
   }
   // He looks away again: nobody stares at the player all night.
   let away = false;
