@@ -1971,3 +1971,26 @@ The NO MONEY still: drawn from scratch 79628b5c (tool 3b61abb3 + next12 + pin + 
 By ear (scratch tree with the sound's two files, not pushed): the 10 orders of the list each leave inside the lockout of a G1.02 (238 to 5,671 ticks after it began) and no line of G1.m02 begins in the 180 ticks after or is coming: MEASURED, 9 rows pass. The other case: no night of one press found (8 seeds, 60,000 ticks each); a night of six presses with no Buy struck (seed 18) has the lighter leave on tick 1,181 with 0 dollars against 10 and no G1.02 before; when G1.02 begins after it is being read with the list read (UNKNOWN at this minute).
 
 Heads: nothing here shows a man's head. The read's second merge holds cd63861b.
+
+## 9:45 AM MT, Dec 6 — Step B's draws on both tiers (proofs; no code in this commit)
+
+Code: ab05ee2da2f0304c10114b30c01994c59ccf3bcf (merge of e7a2f3a1; Step B is 9c8305fa in it). Files: `pipeline/look/bench/shop_pass52/00bc9bbb/still/` (8 PNGs, 8 lists of the page's draws, a record beside each, `pairs.json`). 23.4 MB as files; the two PNGs of each pair are the same bytes, so the commit adds 11.7 MB of blobs.
+
+Drawn from scratch 00bc9bbb028ae9aff92330fd86aa6ef160536ae8, never pushed, tree clean, every record names it with no +changes: 9c8305fa + next12 1448b445 + seed 3's pin + the heads' bf79c0dd. No man's head is in these pictures; the heads' tip has since moved to cd63861b.
+
+What is drawn: from the seat, 21 bought things at rest, once with the one shape asked for (`_own_`) and once with every thing drawn by itself (`_off_`), lamp on and lamp out, tiers rough (1280 x 720) and film (2720 x 1530).
+
+MEASURED from these files' pixels (`pairs.json`), against the bar of B1427 (3) (no more than 16 px differ, none by more than 6 levels):
+
+| tier | lamp | px that differ | largest level | bar |
+|---|---|---|---|---|
+| rough | on | 0 | 0 | met |
+| rough | out | 0 | 0 | met |
+| film | on | 0 | 0 | met |
+| film | out | 0 | 0 | met |
+
+MEASURED by the page's own count (the `.json` lists): on rough the bought things alone are 2 draws with the shape and 22 without; the whole frame 82 against 102 with the lamp on, 75 against 95 with it out. On film the shape is never built: 555 draws both ways.
+
+The pictures the shape reads, STATED by arithmetic from src/shop/roughthing.ts (STILL_SHEET), not read from a card: `shop.things.still.faces` 384 x 256 px, 4 bytes a px, 0.375 MB, 0.50 MB with its smaller copies; `shop.things.still.labels` four layers of 256 x 160 px, 0.625 MB, 0.83 MB with the copies. Both were brought into the rough scene by 9c8305fa. The things' own pictures stay in the scene for a thing that moves, so these are over and above them. By the page's measure of the card UNKNOWN.
+
+Still differs from the plan: no headset read; the read on the heads' merge 9223930e runs as this is written; not read on next14 or next15.
