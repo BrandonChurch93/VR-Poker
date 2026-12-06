@@ -942,18 +942,37 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (!plain) return null;
     // where the thing's middle is in the wrist's frame, as the hand has it now
     const now = world.hands[side].wrist;
-    const lets = add(plain.p, rot(plain.q, rot(qConj(now.q), sub(shape.p, now.p))));
+    const inHand = rot(qConj(now.q), sub(shape.p, now.p));
+    const lets = add(plain.p, rot(plain.q, inHand));
     const free = port.freePlace(world, shape.id, [lets[0], lets[2]]);
     if (!free || Math.hypot(free[0] - lets[0], free[1] - lets[2]) < 1e-4) return null;
-    return { ...plain, p: tidy3([plain.p[0] + free[0] - lets[0], plain.p[1], plain.p[2] + free[1] - lets[2]]) };
+    // The pose is read anew for the free place, as for a pointer that stood there (its height too: MEASURED with
+    // the pose only moved across, the table of 5014ca3f, the keys laid at (0.3, 0.2), 28 mm from the whiskey
+    // bottle's axis: the pose there is one that hovers over the bottle, the keys were let go 54 mm over the felt
+    // and 28.6 mm from the answer, and the table took them home, 627.1 mm from it).
+    let at: Vec3 = [free[0], feltY, free[1]];
+    let pose = carry(world, side, h, true, at);
+    for (let i = 0; pose && i < 4; i++) {
+      const mid = add(pose.p, rot(pose.q, inHand));
+      at = [at[0] + free[0] - mid[0], feltY, at[2] + free[1] - mid[2]];
+      pose = carry(world, side, h, true, at);
+    }
+    return pose;
   };
   const release = (world: Readonly<World>, side: HandSide) => {
     const h = s[side];
     if (h.holds === null) return;
     if (h.stroke || h.sendTo) return;
+    // the pose over the table's free place, where that is another than the pointer's (laidAtFree, above)
+    const freed = laidAtFree(world, side, h);
     // a stack, a card or the keys let go over a place past the bound: the hand goes on to its stroke and sends the thing there
+    // (the place being the free one where the table gives another: MEASURED with the pointer's own place read here, the
+    // table of 5014ca3f, the keys held at (0.3, 0.2), 28 mm from the whiskey bottle's axis: the pose at the pointer's
+    // place hovers over the bottle and is past the bound, the free place 67 mm off is inside it; the hand took the
+    // stroke's way, let the keys go at rest 54 mm over the felt and 28.6 mm from the answer, and the table took them
+    // home, 627.1 mm from it)
     if (strokes(world, h)) {
-      const put = carry(world, side, h, true);
+      const put = freed ?? carry(world, side, h, true);
       if (put && dist(put.p, shoulderOf(side, c)) > BOUND_FULL_M - 5e-7) {
         // (to the table's free place nearest the pointer's, where the table says one: laidAtFree, above)
         const a = aim();
@@ -981,7 +1000,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // carries the fan as it holds it, so the laid pose is moved across the felt until the middle of the cards
     // (the port's rowOfFan) is over the row's own middle; the line below takes the hand there at its own speed
     // and lays the fan there.
-    const laid = fanOverRow(world, side, h) ?? laidAtFree(world, side, h) ?? carry(world, side, h, true) ?? open;
+    const laid = fanOverRow(world, side, h) ?? freed ?? carry(world, side, h, true) ?? open;
     // laid no farther out than the bound (B1286, 2): drawn in across the felt, its height kept
     const down = HOVER.onArm && BOUND.on ? { ...laid, p: onArm(side, laid.p, BOUND_FULL_M) } : laid;
     h.mode = "reach";

@@ -6,10 +6,14 @@
 // asks at release and lays the thing at the answer; the hand does not come away across a standing thing. The
 // table's: where a thing may lie, and that it stays there, by its call freePlaceNear(things, id, at).
 //
-// THIS FILE PROVES THE HANDS' SIDE ONLY. The table's call is not pushed yet, so the port given to the mouse here is
-// the real table's port with a STAND-IN for that one call (standIn, below): the asked place itself where no thing
-// that stands is nearer than CLEAR_M by the two radii, else the place pushed straight out of each such thing. It
-// is not the table's rule and proves nothing of it.
+// THE CALL ASKED. Where this tree's table has its call (freePlaceNear, the table's 5014ca3f and after) the port given
+// to the mouse asks the table itself, and the rows read the real table: the hands' side and the table's together.
+// Where it has not (the hands' own line of commits before a merge), the port is the real table's port with a
+// STAND-IN for that one call (standIn, below): the asked place itself where no thing that stands is nearer than
+// CLEAR_M by the two radii, else the place pushed straight out of each such thing. The stand-in is not the table's
+// rule and proves the hands' side only. The line printed for each row says which was asked.
+// (MEASURED: the stand-in's answers are not free places by the table of 3b5b7123, which lays a thing let go by its
+// own rule: there a stack laid at the stand-in's answer for (0.2, 0.3) lay 49.2 mm from it.)
 //
 // MEASURED before the hand asked (the hands' 4fc65bc2, this tree's table, seed 2, the bound on, the left hand): a
 // stack laid at (0.2, 0.3), 47 mm from his glass's axis, moved the glass 7.00 mm; a stack laid at (0.3, 0.2),
@@ -26,6 +30,8 @@ import { LONG, bench, hz, ownThings } from "./hands.mouse-reach.bench";
 
 /** The top step of a wrist's reach (2.2 m/s), mm a tick. */
 const REACH_STEP_MM = (2.2 / hz) * 1000;
+/** The stroke's own bar, as in the far place's rows (tests/hands.mouse-reach-two.test.ts), mm a tick. */
+const STROKE_STEP_MM = 55;
 /** The ruling's own bar: the laid thing lies clear of the standing thing by this or more, metres. */
 const CLEAR_M = 0.005;
 /** A thing that stands (a glass, the bottle, the lighter): taller over the felt than this, metres. */
@@ -61,9 +67,13 @@ describe("a thing laid by the mouse where another stands (the lead's B1545, 3)",
         ["stack", 0.2, 0.3, "glass.You"],
         ["keys", 0.2, 0.3, "glass.You"],
         ["stack", 0.3, 0.2, "whiskey_bottle"],
-        // past the bound, sent by the last stroke: the place asked is the pointer's (no thing stands by it; the
-        // stroke of this tree carries no farther than 2.2 m/s takes it, so no place by a man's glass is in it)
+        ["keys", 0.3, 0.2, "whiskey_bottle"],
+        // past the bound, sent by the last stroke (the lead's B1603, 5: read from the table's answer). No thing
+        // stands by (0, -0.15); (0.44, 0) is a man's place on the table of 3b5b7123 and after (his roll 25 mm from
+        // it, five of his stacks 86 to 100 mm from it).
         ["keys", 0, -0.15, ""],
+        ["keys", 0.44, 0, ""],
+        ["stack", 0.44, 0, ""],
       ];
       for (const [what, px, pz, by] of rows) {
         const asked: {
@@ -74,6 +84,11 @@ describe("a thing laid by the mouse where another stands (the lead's B1545, 3)",
         const standIn: TablePort = {
           ...tablePort,
           freePlace: (world, id, at) => {
+            if (tablePort.freePlace) {
+              const g = tablePort.freePlace(world, id, at);
+              if (g) asked.push({ id, at: [at[0], at[1]], gave: g });
+              return g;
+            }
             const me = tablePort.shape(world, id)!;
             let p: [number, number] = [at[0], at[1]];
             for (let pass = 0; pass < 8; pass++) {
@@ -118,9 +133,38 @@ describe("a thing laid by the mouse where another stands (the lead's B1545, 3)",
         let rest: Vec3 | null = null;
         let was = [...tablePort.shape(b.world, id)!.p] as Vec3;
         let still = 0;
+        // ON THE WAY NO TICK PUTS THE THING INSIDE A STANDING THING (the lead's B1603, 3): seen from above its circle
+        // over the standing thing's, and its underside lower than that thing's top
+        let insideTicks = 0;
+        let insideMost = 0;
+        let insideWhat = "";
+        const every = new Map(
+          tablePort
+            .all(b.world)
+            .filter((o) => o.id !== id && o.where === "table")
+            .map((o) => [o.id, [...o.p] as Vec3]),
+        );
         for (let i = 0; i < 200; i++) {
           b.step(1);
           const now = [...tablePort.shape(b.world, id)!.p] as Vec3;
+          const mine = tablePort.shape(b.world, id)!;
+          let inside = 0;
+          for (const o of standing(b.world, id)) {
+            const deep =
+              o.radius +
+              mine.radius -
+              Math.hypot(now[0] - o.p[0], now[2] - o.p[2]);
+            if (
+              deep > 0 &&
+              now[1] - mine.halfHeight < o.p[1] + o.halfHeight - 1e-6 &&
+              deep > inside
+            ) {
+              inside = deep;
+              if (deep * 1000 > insideMost) insideWhat = o.id;
+            }
+          }
+          if (inside > 0) insideTicks++;
+          insideMost = Math.max(insideMost, inside * 1000);
           still =
             b.holder(id) === null && dist(now, was) < 1e-9 ? still + 1 : 0;
           was = now;
@@ -155,21 +199,50 @@ describe("a thing laid by the mouse where another stands (the lead's B1545, 3)",
             movedWhat = o.id;
           }
         }
+        // every other thing on the table, of any kind: the one moved most, and the nearest to where the thing lies
+        let anyMost = 0;
+        let anyWhat = "";
+        let nearGap = Infinity;
+        let nearWhat = "";
+        let nearMoved = 0;
+        for (const o of tablePort.all(b.world)) {
+          if (o.id === id || !every.has(o.id) || o.where !== "table") continue;
+          const m = dist(o.p, every.get(o.id)!) * 1000;
+          if (m > anyMost) {
+            anyMost = m;
+            anyWhat = o.id;
+          }
+          const g =
+            (Math.hypot(rest![0] - o.p[0], rest![2] - o.p[2]) -
+              o.radius -
+              me.radius) *
+            1000;
+          if (g < nearGap) {
+            nearGap = g;
+            nearWhat = o.id;
+            nearMoved = m;
+          }
+        }
+        const answerOff =
+          Math.hypot(last.gave[0] - last.at[0], last.gave[1] - last.at[1]) *
+          1000;
         const big = b.bigStep();
         console.log(
-          `${say}: asked ${asked.length} times, the last ${askedOff.toFixed(1)} mm from the pointer's place, answered (${last.gave.map((v) => v.toFixed(4)).join(", ")}); first still at (${rest!.map((v) => v.toFixed(4)).join(", ")}), ${off.toFixed(2)} mm from the answer, ${gap.toFixed(2)} mm clear of the nearest standing thing; the standing thing moved most ${movedMost.toFixed(3)} mm ${movedWhat}; his glass ${b.glassPushedMm().toFixed(2)} mm; the largest step of a wrist ${big.mm.toFixed(2)} mm`,
+          `${say} (${tablePort.freePlace ? "the table's own call" : "the stand-in"}): asked ${asked.length} times, the last ${askedOff.toFixed(1)} mm from the pointer's place, answered (${last.gave.map((v) => v.toFixed(4)).join(", ")}), ${answerOff.toFixed(2)} mm from the asked place; first still at (${rest!.map((v) => v.toFixed(4)).join(", ")}), ${off.toFixed(2)} mm from the answer, ${gap.toFixed(2)} mm clear of the nearest standing thing; the standing thing moved most ${movedMost.toFixed(3)} mm ${movedWhat}; his glass ${b.glassPushedMm().toFixed(2)} mm; the largest step of a wrist ${big.mm.toFixed(2)} mm, of the stroke ${b.strokeStep().toFixed(2)} mm; inside a standing thing on ${insideTicks} ticks, deepest ${insideMost.toFixed(2)} mm ${insideWhat}; nearest other thing of any kind ${nearWhat}, ${nearGap.toFixed(2)} mm by the two radii, moved ${nearMoved.toFixed(3)} mm; any other thing moved most ${anyMost.toFixed(3)} mm ${anyWhat}`,
         );
         expect(
           askedOff,
           `${say}: the place asked, from the pointer's place, mm`,
         ).toBeLessThanOrEqual(10);
-        // (a thing sent by the stroke: NOT HELD on this tree, MEASURED 14.28 mm from the answer for the keys sent to
-        // (0, -0.15); the stroke's own speed is the far place's work, not on this line of commits)
-        if (by)
-          expect(
-            off,
-            `${say}: how far from the answer it lies, mm`,
-          ).toBeLessThanOrEqual(1);
+        // (a thing laid: 1 mm; a thing sent by the stroke: the far place's own bar, 10 mm, from the table's answer)
+        expect(
+          off,
+          `${say}: how far from the answer it lies, mm`,
+        ).toBeLessThanOrEqual(by ? 1 : 10);
+        expect(
+          insideTicks,
+          `${say}: ticks on which it was inside a standing thing (deepest ${insideMost.toFixed(2)} mm, ${insideWhat})`,
+        ).toBe(0);
         expect(
           gap,
           `${say}: clear of the nearest standing thing, mm`,
@@ -186,6 +259,10 @@ describe("a thing laid by the mouse where another stands (the lead's B1545, 3)",
           big.mm,
           `${say}: the largest step of a wrist, mm (the ${big.side} wrist at tick ${big.tick}, in it ${big.holds})`,
         ).toBeLessThanOrEqual(REACH_STEP_MM + 0.01);
+        expect(
+          b.strokeStep(),
+          `${say}: the largest step of a wrist in the last stroke, mm`,
+        ).toBeLessThanOrEqual(STROKE_STEP_MM);
       }
     },
     LONG,
