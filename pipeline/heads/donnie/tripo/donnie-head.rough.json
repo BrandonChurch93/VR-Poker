@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.rough.glb",
- "bytes": 3578932,
- "sha256": "562f9f84a4d01a73800e2bf5dd4450b366a671ad57b3d7f8e450df17ef56b4c3",
+ "bytes": 3578976,
+ "sha256": "e52c5d67105471a6ae490c1bbf2affdbad5a343e893310172b3337d40991dba9",
  "fit": {
   "tool": "fit.py",
   "tier": "rough",
@@ -1632,7 +1632,8 @@
   "shapeNormalsAfterLipSplit",
   "farCornerSliverNotDrawn",
   "lipsPointAfterLipSplit",
-  "hairTipsAndCornerA11"
+  "hairTipsAndCornerA11",
+  "swatchForTheMouthsFit"
  ],
  "noseShut": {
   "tool": "nose_shut.py",
@@ -6433,5 +6434,128 @@
   },
   "bytes": 3578932,
   "sha256": "562f9f84a4d01a73800e2bf5dd4450b366a671ad57b3d7f8e450df17ef56b4c3"
+ },
+ "swatchForTheMouthsFit": {
+  "tool": "pipeline/heads/donnie/tripo/neck_paint.py",
+  "glb": "donnie-head.rough.glb",
+  "sha256Before": "562f9f84a4d01a73800e2bf5dd4450b366a671ad57b3d7f8e450df17ef56b4c3",
+  "sha256After": "e52c5d67105471a6ae490c1bbf2affdbad5a343e893310172b3337d40991dba9",
+  "bytesAfter": 3578976,
+  "picture": {
+   "format": "PNG",
+   "px": [
+    1024,
+    1024
+   ],
+   "bytesBefore": 444906,
+   "bytesAfter": 444952
+  },
+  "own": 7241,
+  "neck": false,
+  "swatch": {
+   "uvTopLeft": [
+    0.6875,
+    0.921875
+   ],
+   "uvSide": 0.015625,
+   "texels": [
+    704,
+    944,
+    16,
+    16
+   ],
+   "colour": [
+    249,
+    245,
+    233
+   ],
+   "colourBefore": [
+    [
+     199,
+     128,
+     122
+    ],
+    [
+     199,
+     128,
+     122
+    ]
+   ],
+   "texelsToTheNearestTriangleOfTheHeadsDraw": 181,
+   "normalPictureThere": {
+    "image": "donnie_clay_face-normal.rough",
+    "min": [
+     128,
+     128,
+     255
+    ],
+    "max": [
+     128,
+     128,
+     255
+    ],
+    "written": false
+   },
+   "readBack": {
+    "min": [
+     249,
+     245,
+     233
+    ],
+    "max": [
+     249,
+     245,
+     233
+    ]
+   }
+  },
+  "clean": [
+   3.0,
+   10.0
+  ],
+  "fadeMm": 3.0,
+  "shade": [
+   1.0,
+   0.0
+  ],
+  "texels": {
+   "fillTakingTheCarry": 0,
+   "paintNearTheLineFaded": 0,
+   "ofThemDarkTakingTheCarry": 0,
+   "border": 0,
+   "cleanPaintRead": 0
+  },
+  "carry": {
+   "nearestCleanPaintMmMedian": 0.0,
+   "most": 0.0,
+   "meanRGB": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rgbQuantiles10_50_90": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "texelsOutsideTheChangeThatDifferAfterEncoding": {
+   "count": 0,
+   "most": 0,
+   "over2": 0
+  },
+  "file": "donnie-head.rough.glb"
  }
 }
