@@ -589,3 +589,14 @@ Kinds (`hair_normal_bake.py`, 111,732 texels of the crown and sides baked, 1,178
 ### KIND tl7 (named 4:48 PM MT, Dec 6, before it is made)
 - tl6's way laid on p10 (sha256 834766e8: the pair with the two-value roughness picture, hair 1.0, and the pair's own normal picture, so no beads). ONE CAUSE against tl6: the roughness picture. It asks whether the tile and the roughness picture together, without n05's normal picture, meet rows A and B. p10 alone read: whole +1.42 / -1.77, the roll +6.73 / -2.38, lines 0.327 / 0.135. A TRIAL, nothing bound.
 - ROWS: A and B against his file; C against p10's own stills (cheek, 0 px over 8).
+- tl7 MADE AND READ (4:48 to 4:50 PM MT, Dec 6; named at f9f1f7211 before it was made). `/tmp/earp/d2/tl7.glb` sha256 0b2257d1, 3,445,608 B (p10 sha256 834766e8 + the point row), tl2's tile (sha256 f2868613); c as tl6's (the same normal picture: 146 edges disagree, 0 to 407.7 mm). Stills as before; pageErrors none.
+  - ROW B: rest 137.54 of his 216.59 = 0.635 (MET), toPlayer 90.43 of 211.27 = 0.428 (NOT MET by 0.072). p10 alone, read in the same run: 0.327 / 0.135. So with the hair at roughness 1.0 the tile's lines read lower in the turned frame than on the pair's own roughness (tl6 0.679).
+  - ROW A: whole box rest +1.89 L (NOT MET by 0.39; p10 +1.42), toPlayer -1.20 (MET; p10 -1.77); the roll, grey, rest +6.81 (NOT MET; p10 +6.73), toPlayer -2.20 (MET).
+  - ROW C against p10: cheek 0 px over 8 (0 differ at rest, 4 toPlayer): MET.
+  - SEEN on `proofs/donnie.r26.tl7.named.rough.jpg` (named; the pair, tl7, tl5; the head stands in all 9 cells): no beads and no cross on tl7's crown at 26.3 degrees; a few thin dark specks where c's lines break. n3p10 (the other normal bake) shows the beads too, weaker than n05p10.
+- THE KINDS SIDE BY SIDE, MEASURED (row B rest / toPlayer; row A's misses; the crown at 26.3 degrees SEEN):
+  - tl2 (n05p10, c by his normals): 0.602 / 0.538; A misses the roll at rest (+4.48); beads and cross.
+  - tl5 (n05p10, c by the picture): 0.666 / 0.605; A misses the roll at rest (+4.66); beads and cross.
+  - tl6 (the pair, c by the picture): 0.638 / 0.679; A misses in all four places as the pair does; no beads.
+  - tl7 (p10, c by the picture): 0.635 / 0.428; A misses the whole at rest (+1.89) and the roll at rest (+6.81); no beads.
+  - NO KIND MEETS A AND B WITHOUT THE BEADS. Row A was brought to one miss only by n05's normal picture, and that picture is where the beads come from.
