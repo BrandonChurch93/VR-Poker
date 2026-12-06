@@ -8,7 +8,7 @@
   "levels": {
     "rough": {
       "body": "vince-body.rough.glb",
-      "bodySha256": "003113a00203cfa5c68a195f0cc76df035ee2b5b410c97cdecb85fad2f8580ee",
+      "bodySha256": "74bb3be21d80ab7409ace1a445de252746470b633d7f89412632b2fd6bb10b5b",
       "headOfTheLipsFile": "5fc72afcf2c9a8f1af476bacd5d7a3158b020ef0d2c088194f3379a7eff602fe",
       "poses": {
         "sip_lift": {
@@ -40,7 +40,7 @@
         "sip_mouth": {
           "hand": "R",
           "level": "rough",
-          "tiltDeg": 58.0,
+          "tiltDeg": 53.3,
           "spinDeg": 19.1,
           "lipsM": [
             -0.0117,
@@ -49,30 +49,30 @@
           ],
           "glassMiddleM": [
             -0.0117,
-            -0.26681,
-            1.23745
+            -0.26748,
+            1.23277
           ],
           "at": [
             -0.10258,
-            -0.25203,
-            1.25759
+            -0.25441,
+            1.25405
           ],
           "dir": [
             0.59791,
-            -0.35795,
-            0.7172
+            -0.41551,
+            0.68546
           ],
           "palm": [
             0.795,
-            0.15058,
-            -0.58762
+            0.19822,
+            -0.57331
           ]
         }
       }
     },
     "film": {
       "body": "vince-body.film.glb",
-      "bodySha256": "354e99d3dde60967af1288c9e4005dc83c03c752ef6f9866da580d7339b2ebb2",
+      "bodySha256": "aa273116a0fd1ac9cc748e182a3425cfab1c26a4f610b5aa32a4d3f1183a2042",
       "headOfTheLipsFile": "f4392514a6faa4a4068e628984e603f3d9d1a8aeebfccddc9340c5980a3b011f",
       "poses": {
         "sip_lift": {
@@ -104,7 +104,7 @@
         "sip_mouth": {
           "hand": "R",
           "level": "film",
-          "tiltDeg": 58.0,
+          "tiltDeg": 53.3,
           "spinDeg": 19.1,
           "lipsM": [
             -0.0127,
@@ -113,23 +113,23 @@
           ],
           "glassMiddleM": [
             -0.0127,
-            -0.26801,
-            1.23855
+            -0.26868,
+            1.23387
           ],
           "at": [
             -0.10358,
-            -0.25323,
-            1.25869
+            -0.25561,
+            1.25515
           ],
           "dir": [
             0.59791,
-            -0.35795,
-            0.7172
+            -0.41551,
+            0.68546
           ],
           "palm": [
             0.795,
-            0.15058,
-            -0.58762
+            0.19822,
+            -0.57331
           ]
         }
       }
