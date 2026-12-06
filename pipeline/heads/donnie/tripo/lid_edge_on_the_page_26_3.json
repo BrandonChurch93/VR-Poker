@@ -633,6 +633,10 @@
     }
    },
    "blink": {
+    "named": {
+     "still": "named.rough.blink.png",
+     "sha256": "ba272b106b4b49aa92a3faa2386da2f2d818400ae69b6d7dddbfa9b9fb064647"
+    },
     "marked": {
      "still": "wb.rough.blink.png",
      "sha256": "2b7e558557ded38ddff2b3acbd07b110613709175a9dece413fabda953ce65b2"
@@ -661,6 +665,7 @@
      "eyeBlinkLeft": 1,
      "eyeBlinkRight": 1
     },
+    "counted": "pixels where the marked copy's still stands over 40 from the head file's still in a channel",
     "eyesFromThePicturesLeft": [
      {
       "boxPx": [

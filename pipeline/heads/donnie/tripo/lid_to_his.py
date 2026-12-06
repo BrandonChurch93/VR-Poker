@@ -3,6 +3,17 @@ at the file's rest, so the lid's edge comes down to his (numpy; no render).
 
     python3 lid_to_his.py --glb TIER.glb --his donnie_head_tripo_5b6fceb5.glb --place cut.json --out OUT.glb --report R.json
                           [--over-mm 0.3] [--clear-mm 0.3] [--rounds 6] [--step-mm 0.1] [--from-mm -13] [--to-mm 13] [--under-mm 3.5]
+                          [--line surface|painted --kinds donnie.kinds.tri.npz --smooth-mm 2.5]
+
+--line painted: HIS lower edge is not where the tier's ball comes out of his surface (the default, which is not his lid's line: his eye is
+paint, and the tier's ball stands partly in front of skin he painted as lid) but the lower end of his painted eye, the kind 5 triangles of
+--kinds, read in every column and taken as --median-share of its median over --smooth-mm and the rest of the reading itself (his paint
+has notches of its own, 0.7 mm at eyeball_R +4.5 mm on film: a rim laid into the notch whole reads a step of 0.6 mm of its own, a rim
+laid on the median stands 0.7 mm from his paint there; a share between the two can read under 0.5 mm on both).
+--how nearest (with --line painted): a point standing more than --over-mm above his painted line in its column goes to the NEAREST place
+of that line, sideways too, no farther sideways than --reach-mm, and there to --clear-mm behind the ball's
+front (a negative --clear-mm leaves it that far in front of the ball, so the lid's edge is read at the point itself). A tooth of the
+tier's rim so lands on the notch his own paint has beside it, not on a line drawn through his notch.
 
 What it reads, as lid_teeth.py does: straight from the front, the balls at rest, the head at the file's rest, every column of each ball's
 box at --step-mm. A column's lower edge is the lowest place where the ball is the nearest surface: once against the tier's skin, once
@@ -27,7 +38,7 @@ from lid_clear import raster
 ap = argparse.ArgumentParser()
 for k in ('glb', 'his', 'place', 'out', 'report'): ap.add_argument('--' + k, required=True)
 for k, d in (('over-mm', 0.3), ('clear-mm', 0.3), ('step-mm', 0.1), ('from-mm', -13.0), ('to-mm', 13.0), ('under-mm', 3.5)): ap.add_argument('--' + k, type=float, default=d)
-ap.add_argument('--rounds', type=int, default=6); ap.add_argument('--how', default='down', choices=['down', 'back']); a = ap.parse_args()
+ap.add_argument('--rounds', type=int, default=6); ap.add_argument('--how', default='down', choices=['down', 'back', 'nearest']); ap.add_argument('--line', default='surface', choices=['surface', 'painted']); ap.add_argument('--kinds', default=''); ap.add_argument('--smooth-mm', type=float, default=2.5); ap.add_argument('--reach-mm', type=float, default=1.5); ap.add_argument('--median-share', type=float, default=1.0); a = ap.parse_args()
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest(); step = a.step_mm / 1000.0; half = 27; skip = 15
 J, B = glbedit.load(a.glb); m = glbedit.read(J, B, 'head'); names = list(m['names']); P = np.asarray(m['P'], np.float64).copy(); S = np.asarray(m['S'], np.float64).copy(); P0, S0 = P.copy(), S.copy()
 part = np.asarray(m['part']).reshape(-1).round().astype(int) if m.get('part') is not None else np.zeros(len(P), int)
@@ -37,7 +48,18 @@ lo3 = np.array([min(M['eyeball_' + s]['P'][:, i].min() for s in 'LR') for i in r
 def lows(side, Q, Iq):
     e = E[side]; x0, x1, y0, y1 = e['box']; zh, _ = raster(Q, Iq, x0, x1, y0, y1, step); vis = (e['ze'] > -1e8) & (e['ze'] >= zh - 1e-4)
     return {int(c): int(np.where(vis[:, c])[0].min()) for c in np.where(vis.sum(0) >= 3)[0]}, vis
-HIS = {s: lows(s, Qh, Ih)[0] for s in ('L', 'R')}
+HIS = {s: lows(s, Qh, Ih)[0] for s in ('L', 'R')}; RAW = {}
+if a.line == 'painted':
+    # his lid's line is where his PAINTED eye ends (kind 5 of the kinds tripo_cut.py cut him by), not where the tier's ball comes out of his surface
+    kind = np.load(a.kinds)['kind']; assert len(kind) == len(Th), 'the kinds are not of his file'; Te = Th[kind == 5]
+    for s_ in ('L', 'R'):
+        e = E[s_]; x0, x1, y0, y1 = e['box']; tri = Qh[Te]; tri = tri[(np.abs(tri[:, :, 0] - e['ecx']) < 0.02).all(1)]
+        pts = np.concatenate([tri[:, i] * (1 - t) + tri[:, j] * t for i, j in ((0, 1), (1, 2), (2, 0)) for t in np.linspace(0, 1, 9)]); cols = sorted(HIS[s_]); raw = {}
+        for c in cols:
+            sel = np.abs(pts[:, 0] - (x0 + (c + 0.5) * step)) < 0.00015
+            if sel.any(): raw[c] = float(pts[sel, 1].min())
+        ks = sorted(raw); v = np.array([raw[c] for c in ks]); h = int(round(a.smooth_mm / a.step_mm / 2)); v = (1 - a.median_share) * v + a.median_share * np.array([np.median(v[max(0, i - h):i + h + 1]) for i in range(len(v))])
+        HIS[s_] = {c: int((y - y0) / step) for c, y in zip(ks, v)}; RAW[s_] = HIS[s_]
 def read(side):
     e = E[side]; x0 = e['box'][0]; lo, _ = lows(side, P + off, I); xmm = lambda c: (x0 + (c + 0.5) * step - e['ecx']) * 1000
     cs = [c for c in sorted(lo) if c in HIS[side] and a.from_mm <= xmm(c) <= a.to_mm]; d = np.array([(lo[c] - HIS[side][c]) * a.step_mm for c in cs]); k = int(np.argmax(d))
@@ -45,7 +67,7 @@ def read(side):
     return dict(standsAboveHisAtMostMm=round(float(d[k]), 2), atMmFromTheBallsMiddle=round(xmm(cs[k]), 1), medianAboveHisMm=round(float(np.median(d)), 2), columnsHalfAMmOrMoreAboveHis=int((d >= 0.5).sum()), columnsRead=len(cs), edgesOwnGreatestStepMm=round(float(st.max()), 2))
 def seen(Q): return {s: int(lows(s, Q, I)[1].sum()) for s in ('L', 'R')}
 blink = lambda: P + off + S[names.index('eyeBlinkLeft')] + S[names.index('eyeBlinkRight')]
-out = dict(tool='pipeline/heads/donnie/tripo/lid_to_his.py', read=dict(file=os.path.basename(a.glb), sha256=sha(a.glb), bytes=os.path.getsize(a.glb)), his=how, overMm=a.over_mm, clearMm=a.clear_mm, stepMm=a.step_mm, columnsFromToMm=[a.from_mm, a.to_mm], underTheBallsMiddleByAtLeastMm=a.under_mm,
+out = dict(tool='pipeline/heads/donnie/tripo/lid_to_his.py', read=dict(file=os.path.basename(a.glb), sha256=sha(a.glb), bytes=os.path.getsize(a.glb)), his=how, overMm=a.over_mm, clearMm=a.clear_mm, stepMm=a.step_mm, columnsFromToMm=[a.from_mm, a.to_mm], underTheBallsMiddleByAtLeastMm=a.under_mm, hisLine=('the lower end of his painted eye (kind 5 of %s), %.2f of its median over %.1f mm and the rest the reading itself' % (os.path.basename(a.kinds), a.median_share, a.smooth_mm)) if a.line == 'painted' else 'where the tier\'s ball comes out of his surface',
            ballsPlacesSeenAtEyeBlink1Before=seen(blink()), rounds=[], pointsSetBack={}, how=a.how, pointsSetBackSays='each moved point with its rest move in mm [x, y, z]')
 for rnd in range(a.rounds + 1):
     row = {}; moved = 0
@@ -59,7 +81,11 @@ for rnd in range(a.rounds + 1):
             cx = int((q[0] - x0) / step); cy = int((q[1] - y0) / step); xm = (q[0] - e['ecx']) * 1000
             if cx not in HIS[side] or not (a.from_mm <= xm <= a.to_mm) or e['ze'][cy, cx] < -1e8 or q[2] <= e['ze'][cy, cx]: continue
             if (cy - HIS[side][cx]) * a.step_mm <= a.over_mm: continue
-            ty = HIS[side][cx] if a.how == 'down' else cy; d = np.array([0.0, (y0 + (ty + 0.5) * step) - q[1] if a.how == 'down' else 0.0, (e['ze'][ty, cx] - a.clear_mm / 1000.0) - q[2]])
+            if a.how == 'nearest':
+                c2, y2 = min(((c, y) for c, y in RAW[side].items() if abs(c - cx) * a.step_mm <= a.reach_mm and e['ze'][y, c] > -1e8), key=lambda t: (t[0] - cx) ** 2 + (t[1] - cy) ** 2)
+                d = np.array([(x0 + (c2 + 0.5) * step) - q[0], (y0 + (y2 + 0.5) * step) - q[1], (e['ze'][y2, c2] - a.clear_mm / 1000.0) - q[2]])
+                if np.abs(d).max() < 1e-6: continue
+            else: ty = HIS[side][cx] if a.how == 'down' else cy; d = np.array([0.0, (y0 + (ty + 0.5) * step) - q[1] if a.how == 'down' else 0.0, (e['ze'][ty, cx] - a.clear_mm / 1000.0) - q[2]])
             P[p] += d; S[names.index(BL[side])][p] -= d; n += 1; out['pointsSetBack'].setdefault(side, {}); was = np.array(out['pointsSetBack'][side].get(str(int(p)), [0, 0, 0])); out['pointsSetBack'][side][str(int(p))] = [round(float(v), 3) for v in was + d * 1000]
         row[side]['pointsSetBack'] = n; moved += n
     out['rounds'].append(row)
