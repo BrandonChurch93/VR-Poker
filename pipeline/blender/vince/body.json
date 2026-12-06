@@ -120,10 +120,28 @@
     "collarRx": 0.084,
     "collarRy": 0.082,
     "collarFoldM": 0.009,
+    "collarFrontOutM": 0.024,
+    "collarFrontOverU": 0.7,
+    "collarFrontPlateau": 0.45,
+    "collarFrontDropM": 0.0025,
+    "collarHeadShare": 0.9,
+    "collarHeadFromU": 0.2,
     "ribCount": 44,
     "ribDepthM": 0.0028,
     "cuffRadiusM": 0.047,
-    "cuffShowsM": 0.016
+    "cuffShowsM": 0.016,
+    "roughRibsNote": "The rough tier's knit (B1351 (5)): its painted mesh wears no picture, so each rib is a light column of corners and a dark one. The strip between the jacket's fronts: trunkHalfM each side of his middle, a rib every trunkPitchM across, trunkRows rows; under the jacket trunkSparseAt (shares of the way round) columns of the paint's own tone. The roll-neck: collarPerRing ribs to the whole ring, collarRibs of them from collarLeftDeg to his left of straight ahead round his right side (the seat's side), collarSparse columns in the rest, collarRows rows. How much lighter and darker than the paint: pipeline/blender/vince/rough_pack.json, ribs.",
+    "roughRibs": {
+      "trunkHalfM": 0.080,
+      "trunkPitchM": 0.010,
+      "trunkRows": 10,
+      "trunkSparseAt": [0.07, 0.22, 0.40, 0.60, 0.78, 0.93],
+      "collarPerRing": 50,
+      "collarLeftDeg": 40,
+      "collarRibs": 28,
+      "collarSparse": 3,
+      "collarRows": 5
+    }
   },
   "belt": {
     "zCenter": 0.902,
