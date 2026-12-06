@@ -767,3 +767,44 @@ whole-night files and the nine talk files are 22 of 22 and 160 of 160 as they we
 The heads' branch moved at 03:10:29 UTC to merge 5, 2972d7f641602dca21482c2c900432ae8994a143 (Sal's head, his
 man.ts, wear.ts, places.json and five test files). The pictures are drawn from it, before and after, and the
 tests are read again on it; the numbers are in the next section.
+
+## The band's pictures, before and after, from the heads' merge 5 (B1260, 2; B1181, 1)
+
+Drawn 03:23 to 03:25 UTC from two scratch merges that are never pushed, each tree clean before and after the draws:
+before d175a5a929dccdeb5478afb703e88314b08be41b = the heads' 2972d7f641602dca21482c2c900432ae8994a143 + the shop's
+e46a79e5 (the code of 888998ea); after 28824772001585da9ccfcd07ccc12b7e8b6f14fe = the same heads' tip + 58d0eec5.
+The pictures, their records and `merge.json` are in `pipeline/look/bench/shop_pass54/d175a5a9/` and `/28824772/`;
+the tools that read them are in `shop_pass54/tools/` as they were run.
+
+MEASURED, cells of the card's face (400 x 400) under a hand, take `shop.card.in-hand` at tick 230, the tab Bad ideas:
+
+| | read lens before | read lens after | eyes lens before | eyes lens after |
+|---|---|---|---|---|
+| tile 5 | 0 | 0 | 0 | 0 |
+| tile 6 | 53 of 11,592 | 0 of 8,232 | 72 | 0 |
+| tile 7 (tonic) | 3,984 of 11,592 (34.4%) | 0 of 8,232 | 4,077 (35.2%) | 0 |
+| tile 8 (no thing there in this tab) | 659 | 0 | 672 | 0 |
+| tile 4, under the pointing hand | 376 (3.2%) | 644 (7.8%) | 339 | 597 |
+| the highest v under the holding hand | 0.260 | 0.260 | 0.278 | 0.278 |
+
+The read lens' "after" numbers are read on the PNG that is committed; the others on the tool's PNGs, of which the
+JPEGs are committed. Read on the read lens' JPEG instead, the after frame gives 1 cell on tile 5 and 8 on tile 7
+(the JPEG's colour at the pictures' red edges), which is why that one frame is kept as a PNG (1.39 MB).
+
+What still differs from the plan or is new with the change:
+- Tile 4 (upper row, right) has more of it under the pointing hand than it had (7.8% against 3.2% of the tile):
+  the upper row is nearer the tab the forefinger is on. Its picture and its price are outside those cells in both
+  pictures (MEASURED by the cells' place: they lie right of u 0.87 and above v 0.70; the price ends at u 0.87).
+- At the eyes' lens one cell row of skin reaches v 0.278; the band begins at 0.28 (the card is 133 px high there, so
+  one pixel is 0.0075 of its height).
+- The band is the card's paper with nothing on it: 0.28 of the face.
+- The thing's big view is not changed. MEASURED at tick 230's hold: 3,282 of the 13,056 cells of the BACK plate's
+  box (u 0.46 to 0.94, v 0.11 to 0.28) are under the holding hand's fingers, 25.1% (25.0 to 26.1% over the four
+  readings). In the "buy" frame at the read lens the four letters of BACK are in view to the right of the first
+  finger. Not in the order (it names tiles); a way to clear it, not built: BUY at y 0.43 to 0.565 and BACK at 0.585 to
+  0.72 (0.135 high each, they are 0.17), under the price at 0.37.
+- From the seat with the card on the felt (shop_seat_rough.jpg, shop_card_3x_rough.jpg) the two rows are in the
+  card's upper 0.72 and the lower 0.28 is paper. No number was read from those two.
+
+The play itself on the new layout, MEASURED by the records: the tab tapped at tick 228, a tile at 314 (the road
+flare's page opens), BUY at 406 ($200 to $180), BACK at 498: the same ticks as before the change.
