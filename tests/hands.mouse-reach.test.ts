@@ -79,6 +79,22 @@ const bench = (side: HandSide) => {
   let big: { mm: number; tick: number; side: HandSide; holds: string | null } =
     { mm: 0, tick: 0, side: "left", holds: null };
   const wristWas: Record<HandSide, Vec3 | null> = { left: null, right: null };
+  // THE LAST STROKE'S STEPS ARE KEPT APART (the lead's B1455, 2: the stroke's speed goes by the way left to go, never
+  // over 55 mm a tick). A stroke is five equal steps of a wrist (to 0.05 mm), each over the reach's largest, four
+  // with the thing in the hand and the fifth on the tick it is let go. Those five are counted in strokeBig; every
+  // other step, as before, in big. A wrist's last five steps wait here until it is known whether they were a stroke.
+  type StepRec = {
+    mm: number;
+    tick: number;
+    side: HandSide;
+    holds: string | null;
+  };
+  const waiting: Record<HandSide, StepRec[]> = { left: [], right: [] };
+  const heldWas: Record<HandSide, string | null> = { left: null, right: null };
+  let strokeBig = 0;
+  const count = (r: StepRec) => {
+    if (r.mm > big.mm) big = r;
+  };
   // the highest an empty hand's wrist has stood since mark() (the lead's B1382, 7)
   let emptyTopM = 0;
   // HIS GLASS MOVES 0 MM UNLESS A HAND HAS CLOSED ON IT (ruling B1307, 4). Where it stands with no hand on it is
@@ -111,14 +127,29 @@ const bench = (side: HandSide) => {
         if (wristWas[x]) {
           fastestMs = Math.max(fastestMs, dist(w.p, wristWas[x]!) * hz);
           const mm = dist(w.p, wristWas[x]!) * 1000;
-          if (mm > big.mm)
-            big = {
-              mm,
-              tick: world.tick,
-              side: x,
-              holds: world.hands[x].holds,
-            };
+          const q = waiting[x];
+          q.push({
+            mm,
+            tick: world.tick,
+            side: x,
+            holds: world.hands[x].holds,
+          });
+          const last = q.slice(-5);
+          if (
+            heldWas[x] !== null &&
+            world.hands[x].holds === null &&
+            last.length === 5 &&
+            last.every(
+              (r) =>
+                Math.abs(r.mm - mm) < 0.05 && r.mm > (2.2 / hz) * 1000 + 0.01,
+            )
+          ) {
+            strokeBig = Math.max(strokeBig, ...last.map((r) => r.mm));
+            q.length -= 5;
+          }
+          while (q.length > 4) count(q.shift()!);
         }
+        heldWas[x] = world.hands[x].holds;
         wristWas[x] = [...w.p] as Vec3;
         if (world.hands[x].holds === null)
           emptyTopM = Math.max(emptyTopM, w.p[1]);
@@ -203,8 +234,16 @@ const bench = (side: HandSide) => {
     mark: () => {
       big = { mm: 0, tick: world.tick, side: "left", holds: null };
       emptyTopM = 0;
+      strokeBig = 0;
+      waiting.left.length = 0;
+      waiting.right.length = 0;
     },
-    bigStep: () => big,
+    bigStep: () => {
+      for (const x of HAND_SIDES) waiting[x].forEach(count);
+      return big;
+    },
+    /** The largest step of a wrist in a last stroke since mark(), mm (0: no stroke over the reach's largest step). */
+    strokeStep: () => strokeBig,
     emptyTop: () => emptyTopM,
     glassPushedMm: () => glassPushedMm,
   };
@@ -738,6 +777,86 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
   );
 
   it(
+    "a far place (the lead's B1455, 2): a stack and the keys sent by the last stroke to places across the felt lie within 10 mm of the place, the stack still a stack lying flat, no step of the stroke over 55 mm and no other step over 36.67 mm",
+    () => {
+      HOVER.onArm = true;
+      BOUND.on = true;
+      const feltY = config.seat.tableHeightM;
+      // MEASURED before the stroke's speed went by the way left to go (its most 2.2 m/s), how far from the place
+      // each lay, mm, in this order: 250.5, 195.2, 101.5, 111.2, 37.9, 0.0 (a stack); 120.7, 5.5, 75.2, 0.0, 0.0
+      // (the keys). And with the faster stroke, before it rose over what would put the thing aside: the keys sent
+      // to (0, -0.44) and (0, -0.3) lay 35.7 and 42.5 mm from the place, put 42 mm aside by the ashtray.
+      // NOT HELD: the keys sent to (-0.3, -0.33) lie 2.9 mm from the place and 42 mm over the felt, on what lies
+      // there (191.3 mm from the place before).
+      const places: [string, number, number][] = [
+        ["stack", 0, -0.44],
+        ["stack", 0.3, -0.33],
+        ["stack", -0.3, -0.33],
+        ["stack", 0, -0.3],
+        ["stack", 0.2, -0.2],
+        ["stack", 0, -0.15],
+        ["keys", 0, -0.44],
+        ["keys", 0, -0.3],
+        ["keys", 0.3, -0.33],
+        ["keys", 0.2, -0.2],
+        ["keys", 0, -0.15],
+      ];
+      let offMost = 0;
+      let strokeMost = 0;
+      for (const [what, px, pz] of places) {
+        const b = bench("left");
+        const id =
+          what === "keys"
+            ? tablePort.all(b.world).find((s) => s.kind === "keys")!.id
+            : ownThings(b)[0];
+        const by = b.take(id);
+        const say = `${id} in the ${by} hand, sent to (${px}, ${pz})`;
+        expect(by, `${say}: taken`).not.toBeNull();
+        b.mark();
+        expect(
+          b.to([px, feltY, pz], 0.0001),
+          `${say}: the place is in the frame`,
+        ).toBe(true);
+        b.step(90);
+        b.mouse.push(b.world.tick, { type: "up" });
+        b.step(240);
+        expect(b.holder(id), `${say}: let go`).toBeNull();
+        const shape = tablePort.shape(b.world, id)!;
+        const off = Math.hypot(shape.p[0] - px, shape.p[2] - pz) * 1000;
+        offMost = Math.max(offMost, off);
+        strokeMost = Math.max(strokeMost, b.strokeStep());
+        if (process.env.REACH_ROWS)
+          console.log(
+            `${say}: lies ${off.toFixed(1)} mm from the place, at (${shape.p.map((v) => v.toFixed(4)).join(", ")}), the stroke's largest step ${b.strokeStep().toFixed(2)} mm, the largest other ${b.bigStep().mm.toFixed(2)} mm`,
+          );
+        expect(
+          off,
+          `${say}: how far from the place it lies, mm`,
+        ).toBeLessThanOrEqual(10);
+        expect(shape.kind, `${say}: what it is at rest`).toBe(what);
+        expect(shape.where, `${say}: where it is at rest`).toBe("table");
+        // lying flat on the felt: its middle half its own height over it
+        expect(
+          Math.abs(shape.p[1] - feltY - shape.halfHeight) * 1000,
+          `${say}: its middle over the felt, less half its height, mm`,
+        ).toBeLessThanOrEqual(0.5);
+        expect(
+          b.strokeStep(),
+          `${say}: the largest step of a wrist in the last stroke, mm`,
+        ).toBeLessThanOrEqual(STROKE_STEP_MM);
+        const big = b.bigStep();
+        expect(
+          big.mm,
+          `${say}: the largest other step of a wrist, mm (the ${big.side} wrist at tick ${big.tick}, in it ${big.holds})`,
+        ).toBeLessThanOrEqual(REACH_STEP_MM + 0.01);
+      }
+      console.log(
+        `a far place, MEASURED: ${places.length} rows, the farthest from its place ${offMost.toFixed(1)} mm, the stroke's largest step ${strokeMost.toFixed(2)} mm, no other step over ${REACH_STEP_MM.toFixed(2)} mm`,
+      );
+    },
+    LONG,
+  );
+  it(
     "a carry across the other hand (the lead's B1382, 7): a stack and the keys carried by the left hand to a place on the right hand's side, held there, let go and the hand back: no wrist steps over 36.67 mm in any tick",
     () => {
       HOVER.onArm = true;
@@ -795,6 +914,10 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             big.mm,
             `${say}: the largest step of a wrist, mm (the ${big.side} wrist at tick ${big.tick}, in it ${big.holds})`,
           ).toBeLessThanOrEqual(REACH_STEP_MM + 0.01);
+          expect(
+            b.strokeStep(),
+            `${say}: the largest step of a wrist in the last stroke, mm`,
+          ).toBeLessThanOrEqual(STROKE_STEP_MM);
           emptyTop = Math.max(emptyTop, b.emptyTop());
           if (ends) {
             const at = tablePort.shape(b.world, id)!.p;
@@ -1202,6 +1325,8 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
   // 53.5 mm (the keys), four of them with the thing in the hand; the stroke's most is now the reach's own speed
   // (src/hands/sources/mouse.ts, STROKE) and those rows are held to the same bar.
   const REACH_STEP_MM = (2.2 / hz) * 1000;
+  // (the lead's B1455, 2: the last stroke's own five steps, kept apart in the bench, are 55 mm or under)
+  const STROKE_STEP_MM = 55;
   const EMPTY_TOP_M = 0.9;
   // Each case walks three nights to the first ante (a row is a night of its own), so that a slow machine keeps it
   // inside the limit: 24 rows in 8 cases.
@@ -1241,6 +1366,10 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
                 big.mm,
                 `${say}: the largest step of a wrist in one tick, mm (the ${big.side} wrist, holding ${big.holds})`,
               ).toBeLessThanOrEqual(REACH_STEP_MM + 0.01);
+              expect(
+                b.strokeStep(),
+                `${say}: the largest step of a wrist in the last stroke, mm`,
+              ).toBeLessThanOrEqual(STROKE_STEP_MM);
               expect(
                 b.emptyTop(),
                 `${say}: the highest an empty hand's wrist stood, metres`,

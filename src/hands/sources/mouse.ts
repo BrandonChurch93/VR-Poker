@@ -81,6 +81,8 @@ interface Hand extends HandPose {
   sendTo: Vec3 | null;
   /** How far the place the stroke lets go from is turned about the shoulder's upright off the line straight out, degrees (STROKE_TURNS_DEG). */
   sendTurn: number;
+  /** The stroke's speed as last read for this hand's waiting place, m/s (null: not read yet): the stroke's length when a turn of its line is looked for. */
+  sendAbout: number | null;
   /** The thing this hand has asked back by the table's slide and waits for at its waiting place (the lead's B1366, 3), and the height it lay at. */
   calls: { id: string; y: number } | null;
   /** How far a thing let go at each of STROKE.speeds goes on, metres: read once for the thing in the hand. */
@@ -195,7 +197,11 @@ const BACK_INSIDE_M = 0.002;
 // counted in it). WHAT IT COSTS, MEASURED on this tree's table by TablePort.restOf, let go 12 mm over the felt:
 // a stack goes on 262 mm at 2.2 m/s (438 mm at 3 m/s; the rail stops it at 373 to 557 mm), the keys 378 to 404 mm
 // (the rail at 391 to 572 mm). A place farther than that is fallen short of.
-export const STROKE = { ticks: 4, mostSpeed: 2.2, nearM: 0.03, speeds: [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.2] };
+// THE STROKE'S SPEED GOES BY THE WAY LEFT TO GO, NEVER OVER 55 MM A TICK (the lead's B1455, 2). MEASURED at the most
+// of 2.2 m/s, this tree's table, seed 2: a stack sent to (0, -0.44) was let go 546 mm from it and went 295 mm, and
+// the keys 575 mm from it went 455 mm. The speed is still the least by which the table's own play (TablePort.restOf:
+// its fall, its slide and the felt's drag) brings the thing to the place; its most is now 3.25 m/s (54.17 mm a tick).
+export const STROKE = { ticks: 4, mostSpeed: 3.25, nearM: 0.03, speeds: [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.2, 2.5, 2.75, 3, 3.25] };
 export const goesByStroke = (shape: ThingShape): boolean => shape.kind === "stack" || shape.kind === "card" || shape.kind === "keys";
 // THE BOUND'S FLAG is BOUND.on (../reach.ts), OFF unless asked: `?handsBound=1`, VRPOKER_HANDS_BOUND=1, or set by a
 // test. Off, the things the game means for the player reach and are carried as they were (below), and only the
@@ -250,7 +256,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const MAX_VALID_TICK = 1e9;
   const isValidTick = (tick: number): boolean => Number.isFinite(tick) && tick >= 0 && tick <= MAX_VALID_TICK;
   const queue: { tick: number; event: MouseEvent }[] = [];
-  const hand = (side: HandSide): Hand => ({ ...restPose(side, c), holds: null, mode: "free", line: [], lineTick: 0, from: null, stay: null, lift: 0, turn: 0, upWaiting: false, tookAt: null, follow: 0, carried: 999, stroke: null, sendTo: null, sendTurn: 0, ways: null, still: 0, calls: null });
+  const hand = (side: HandSide): Hand => ({ ...restPose(side, c), holds: null, mode: "free", line: [], lineTick: 0, from: null, stay: null, lift: 0, turn: 0, upWaiting: false, tookAt: null, follow: 0, carried: 999, stroke: null, sendTo: null, sendTurn: 0, sendAbout: null, ways: null, still: 0, calls: null });
   // The eyes turn about the line to the middle of the table. Where the view straight ahead is given, they
   // start turned up from that line to it; the drag's limits stay about the line to the table.
   const toTable = norm(sub([0, feltY, 0.12], headAt));
@@ -729,6 +735,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const STROKE_TURNS_DEG = [0, 7.5, -7.5, 15, -15, 22.5, -22.5, 30, -30, 37.5, -37.5, 45, -45, 52.5, -52.5, 60, -60];
   /** A thing whose top is higher over the felt than this is not ridden over by a stroke (the most of STROKE_RISES_M and a hand's breadth of the thing). */
   const STROKE_OVER_M = 0.07;
+  /** The last of the thing's way, before the pointer's place, in which a thing that stands is not counted as standing in the way, metres. */
+  const STROKE_END_M = 0.12;
   const turnedEdge = (side: HandSide, edge: Vec3, deg: number): Vec3 => {
     if (deg === 0) return edge;
     const S = shoulderOf(side, c);
@@ -746,37 +754,58 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const t = ll > 1e-12 ? clamp01(dot(w, d) / ll) : 0;
     return len(sub(w, scale(d, t)));
   };
-  const lineClear = (world: Readonly<World>, side: HandSide, sent: ThingShape, wrist: Vec3, otherWrist: Vec3, edge: Vec3, a: Vec3): boolean => {
+  const lineClear = (world: Readonly<World>, side: HandSide, sent: ThingShape, wrist: Vec3, otherWrist: Vec3, edge: Vec3, a: Vec3, turned: boolean, speed: number): boolean => {
     const at: Vec3 = [sent.p[0] + edge[0] - wrist[0], sent.p[1], sent.p[2] + edge[2] - wrist[2]];
     const De = Math.hypot(a[0] - at[0], a[2] - at[2]);
     if (De < 1e-6) return true;
     const along: Vec3 = [(a[0] - at[0]) / De, 0, (a[2] - at[2]) / De];
-    const back = (((STROKE.ticks + 1) * STROKE.mostSpeed) / hz) * 1.05 + 0.004;
+    const back = (((STROKE.ticks + 1) * speed) / hz) * 1.05 + 0.004;
     const from = add(edge, scale(along, -back));
-    // the stroke has its room inside the bound along this line
-    if (dist(from, shoulderOf(side, c)) > BOUND_FULL_M || roomTo(side, from, along) < back - 0.005) return false;
+    // a turned line is one the longest stroke has its room on inside the bound (straight out, the waiting place is
+    // taken back along the line until it has: below)
+    // and its wrist stays over the table
+    const rim = c.seat.tableDiameterM / 2 - 0.03;
+    if (turned && (dist(from, shoulderOf(side, c)) > BOUND_FULL_M || roomTo(side, from, along) < back - 0.005 || Math.hypot(from[0], from[2]) > rim || Math.hypot(edge[0], edge[2]) > rim)) return false;
     if (nearLine(otherWrist, from, edge) < APART_M + 0.005) return false;
     const half = sent.halfLength !== undefined ? Math.hypot(sent.radius, sent.halfLength) : sent.radius;
     const thingFrom: Vec3 = [at[0] - along[0] * back, at[1], at[2] - along[2] * back];
+    // (a thing that stands at the pointer's place itself is where the thing is sent: it is the way's end, not in it)
+    const short = Math.min(De, STROKE_END_M);
+    const upTo: Vec3 = [a[0] - along[0] * short, a[1], a[2] - along[2] * short];
     for (const shape of port.all(world)) {
       if (shape.id === sent.id || shape.where !== "table" || !standsTall(shape) || shape.p[1] + shape.halfHeight - feltY <= STROKE_OVER_M) continue;
-      if (nearLine(shape.p, thingFrom, a, true) < shape.radius + half + 0.005) return false;
+      if (nearLine(shape.p, thingFrom, upTo, true) < shape.radius + half + 0.005) return false;
     }
     return true;
   };
   /** The place on the bound the stroke lets go from: straight out toward the pointer's place, or turned until its line is clear (above). */
   const letGoEdge = (world: Readonly<World>, side: HandSide, h: Hand, sent: ThingShape, otherWrist: Vec3, edge: Vec3, a: Vec3): Vec3 => {
-    // the turn it has is kept while it is clear, so the waiting place does not go from side to side
+    // The stroke is taken as long as its speed was last read to make it, and a tenth more; on the first tick, the
+    // speed not read yet, the line is straight out. Straight out goes before the turn it has, and the turn it has
+    // before any other, so the waiting place does not go from side to side.
+    if (h.sendAbout === null) return edge;
+    const speed = Math.min(STROKE.mostSpeed, h.sendAbout * 1.1);
+    if (h.sendTurn !== 0 && lineClear(world, side, sent, h.p, otherWrist, edge, a, false, speed)) {
+      h.sendTurn = 0;
+      return edge;
+    }
     const kept = turnedEdge(side, edge, h.sendTurn);
-    if (lineClear(world, side, sent, h.p, otherWrist, kept, a)) return kept;
+    if (lineClear(world, side, sent, h.p, otherWrist, kept, a, h.sendTurn !== 0, speed)) return kept;
     for (const deg of STROKE_TURNS_DEG) {
       const e = turnedEdge(side, edge, deg);
-      if (!lineClear(world, side, sent, h.p, otherWrist, e, a)) continue;
+      if (!lineClear(world, side, sent, h.p, otherWrist, e, a, deg !== 0, speed)) continue;
       h.sendTurn = deg;
       return e;
     }
     h.sendTurn = 0;
     return edge;
+  };
+  /** How far across the felt from the place `D` metres along `u` the thing would lie, let go after a stroke of speed `v` that rises `rise`, metres. */
+  const STROKE_OFF_M = 0.01;
+  const offPlace = (world: Readonly<World>, id: string, at: Vec3, u: Vec3, D: number, v: number, rise: number): number => {
+    const far = (STROKE.ticks * v) / hz;
+    const r = port.restOf!(world, id, [at[0] + u[0] * far, at[1] + rise, at[2] + u[2] * far], [u[0] * v, (rise * hz) / STROKE.ticks, u[2] * v]);
+    return r ? Math.hypot(r[0] - at[0] - u[0] * D, r[2] - at[2] - u[2] * D) : 0;
   };
   /** The stroke's speed for a place `D` metres along `u`: by the table's own way, halved 16 times (to 0.07 mm/s). */
   const strokeSpeed = (world: Readonly<World>, id: string, at: Vec3, u: Vec3, D: number, rise = 0): number => {
@@ -825,6 +854,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     h.stroke = null;
     h.sendTo = null;
     h.sendTurn = 0;
+    h.sendAbout = null;
     h.ways = null;
   };
   const release = (world: Readonly<World>, side: HandSide) => {
@@ -1144,6 +1174,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         const De = Math.hypot(a[0] - atEdge[0], a[2] - atEdge[2]);
         const along: Vec3 = port.letGoAhead && De > 1e-6 ? [(a[0] - atEdge[0]) / De, 0, (a[2] - atEdge[2]) / De] : u;
         const about = port.letGoAhead ? strokeSpeedAbout(world, h, sent.id, atEdge, along, De, true) : strokeSpeedAbout(world, h, sent.id, sent.p, u, D);
+        h.sendAbout = about;
         const needs = ((STROKE.ticks + 1) * about) / hz;
         // the place to wait: back along the line from the bound until the stroke has its room there (the line
         // seldom runs straight out from the shoulder, so the room is read, not taken as the way back)
@@ -1211,10 +1242,16 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         let full = strokeSpeed(world, wait.id, wait.from, wait.u, wait.D);
         // what lies low is ridden over (STROKE_RISES_M, above)
         let rise = 0;
-        if (!strokeFlies(world, wait.id, wait.from, wait.u, full, 0)) {
+        // (AND WHAT THE THING WOULD BE PUT ASIDE BY, the lead's B1455, 2: MEASURED before this, on this tree's table,
+        // the keys sent to (0, -0.3) were let go 28 mm over the felt with their edge 45 mm inside the ashtray's
+        // outline and 2 mm under its top; the table put them 42 mm to the side on that tick, they went on along a
+        // line beside their own and lay 42.5 mm from the place, and the ashtray was moved 5.6 mm. The table's
+        // play says where the thing would lie: farther than STROKE_OFF_M from the place, across the felt, the
+        // stroke rises as for a let-go that does not fly.)
+        if (!strokeFlies(world, wait.id, wait.from, wait.u, full, 0) || offPlace(world, wait.id, wait.from, wait.u, wait.D, full, 0) > STROKE_OFF_M) {
           for (const up of STROKE_RISES_M) {
             const v = strokeSpeed(world, wait.id, wait.from, wait.u, wait.D, up);
-            if (!strokeFlies(world, wait.id, wait.from, wait.u, v, up) || Math.abs(restBy(world, wait.id, wait.from, wait.u, v, STROKE.ticks, up) - wait.D) > 0.01) continue;
+            if (!strokeFlies(world, wait.id, wait.from, wait.u, v, up) || offPlace(world, wait.id, wait.from, wait.u, wait.D, v, up) > STROKE_OFF_M) continue;
             rise = up;
             full = v;
             break;
@@ -1261,6 +1298,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         h.stroke = null;
         h.sendTo = null;
         h.sendTurn = 0;
+        h.sendAbout = null;
         h.ways = null;
         h.holds = null;
         h.mode = "free";
