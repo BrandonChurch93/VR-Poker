@@ -1,0 +1,154 @@
+sayings 5664, rows 373, nights 10, ticks 533374
+(a) 79 sayings of 12 rows in the check: 65 sayings fail it, in 11 rows; the body's "laugh" never runs in 22 sayings, and in no saying of 3 rows
+    B2.r01 Sal       11 of  11 fail | the body's "laugh" never runs in 8; body "laugh" ticks 5-5 to 85-85; wanted 20 to 59 (pulses)
+    F1.33 Donnie      9 of   9 fail | body "laugh" ticks 5-5 to 93-109; wanted 23 to 451 (pulses)
+    D1.r03 Sal        7 of   7 fail | the body's "laugh" never runs in 1; body "laugh" ticks 5-5 to 97-97; wanted 11 to 67 (pulses)
+    D2.106 Sal        7 of   7 fail | the body's "laugh" never runs in 7; wanted 15 to 32 (one pulse)
+    F1.34 Donnie      7 of  12 fail | body "laugh" ticks 5-5 to 93-109; wanted 4 to 121 (pulses)
+    F1.32 Donnie      6 of   6 fail | body "laugh" ticks 5-5 to 93-109; wanted 16 to 339 (pulses)
+    D1.r02 Donnie     5 of   5 fail | the body's "laugh" never runs in 5; wanted 4 to 41 (pulses)
+    F1.03 Sal         5 of   5 fail | body "laugh" ticks 5-5 to 97-97; wanted 14 to 513 (pulses)
+    F1.04 Sal         4 of   4 fail | body "laugh" ticks 5-5 to 97-97; wanted 15 to 178 (pulses)
+    F1.35 Donnie      3 of   3 fail | body "laugh" ticks 5-5 to 93-101; wanted 14 to 322 (pulses)
+    D1.r01 Sal        1 of   1 fail | the body's "laugh" never runs in 1; wanted 15 to 41 (pulses)
+    F1.31 Donnie      0 of   9 fail | body "laugh" ticks 5-5 to 93-109; wanted 16 to 101 (pulses)
+    out of the list, by the same bar, in a line of their own (F1.17, D2.r04): 36 sayings of 1 rows, 1 fail
+        D2.r04 Vince      1 of  36 fail | the body's "laugh" never runs in 1; body "laugh" ticks 5-5 to 45-45; wanted 11 to 44 (one pulse)
+    rows of kind line, by the bar of B1560 (3), in a line of their own (D2.10, D2.38, D2.78): 12 sayings of 3 rows, 4 fail
+        D2.10 Sal         1 of   5 fail | the body's "laugh" never runs in 1; body "laugh" ticks 2-4 to 98-100; beats 18 to 105, last letter ends 194
+        D2.38 Sal         2 of   6 fail | the body's "laugh" never runs in 2; body "laugh" ticks 2-4 to 83-100; beats 7 to 59, last letter ends 139
+        D2.78 Donnie      1 of   1 fail | body "laugh" ticks 2-2 to 114-114; beats 5 to 37, last letter ends 100
+    outside the list, counted and not judged: the body's "laugh" runs in 0 sayings of 0 rows
+(b) 762 sayings of 60 rows in the check: 68 sayings fail it, in 26 rows
+    A3.01 Sal        10 of  42 fail | seat 11% to 100% of the ticks
+    E4.09 Donnie      7 of   8 fail | seat 49% to 68% of the ticks
+    E2.02 Sal         6 of   9 fail | seat 35% to 100% of the ticks
+    A1.10 Sal         4 of  23 fail | seat 51% to 100% of the ticks
+    B3.09 Donnie      4 of   5 fail | seat 0% to 100% of the ticks
+    B5.07 Donnie      4 of   5 fail | seat 0% to 100% of the ticks
+    E2.03 Sal         4 of   6 fail | seat 0% to 100% of the ticks
+    E4.08 Vince       4 of   8 fail | seat 0% to 100% of the ticks
+    A3.10 Sal         3 of 131 fail | seat 0% to 100% of the ticks
+    D2.112 Vince      3 of   4 fail | seat 0% to 100% of the ticks
+    B6.06 Vince       2 of   4 fail | seat 5% to 100% of the ticks
+    D2.57 Sal         2 of   3 fail | seat 6% to 79% of the ticks
+    E8.02 Donnie      2 of   5 fail | seat 17% to 100% of the ticks
+    A3.07 Sal         1 of 147 fail | seat 57% to 100% of the ticks
+    A3.16 Sal         1 of  11 fail | seat 8% to 100% of the ticks
+    A8.10 Sal         1 of   1 fail | seat 3% to 3% of the ticks
+    B3.05 Sal         1 of  10 fail | seat 0% to 100% of the ticks
+    B5.09 Sal         1 of   2 fail | seat 17% to 100% of the ticks
+    B7.01 Vince       1 of   5 fail | seat 27% to 100% of the ticks
+    B10.01 Sal        1 of   6 fail | seat 9% to 100% of the ticks
+    B12.13 Donnie     1 of   2 fail | seat 17% to 70% of the ticks
+    B13.06 Donnie     1 of   2 fail | seat 0% to 65% of the ticks
+    D2.62 Vince       1 of   5 fail | seat 58% to 100% of the ticks
+    D2.63 Vince       1 of   5 fail | seat 37% to 100% of the ticks
+    D2.65 Vince       1 of   4 fail | seat 0% to 100% of the ticks
+    D2.113 Donnie     1 of   5 fail | seat 60% to 100% of the ticks
+    A3.02 Sal         0 of  42 fail | seat 62% to 100% of the ticks
+    A5.05 Sal         0 of  96 fail | seat 100% to 100% of the ticks
+    A5.32 Sal         0 of   2 fail | seat 100% to 100% of the ticks
+    A7.14 Sal         0 of   5 fail | seat 100% to 100% of the ticks
+    B2.04 Donnie      0 of   2 fail | seat 75% to 79% of the ticks
+    B3.07 Vince       0 of   7 fail | seat 100% to 100% of the ticks
+    B5.04 Vince       0 of   5 fail | seat 100% to 100% of the ticks
+    B7.03 Vince       0 of   1 fail | seat 100% to 100% of the ticks
+    B12.05 Sal        0 of   3 fail | seat 90% to 100% of the ticks
+    B12.06 Donnie     0 of   5 fail | seat 75% to 100% of the ticks
+    B12.15 Sal        0 of   2 fail | seat 100% to 100% of the ticks
+    B12.16 Donnie     0 of   2 fail | seat 100% to 100% of the ticks
+    B12.19 Sal        0 of   1 fail | seat 100% to 100% of the ticks
+    B13.05 Sal        0 of   3 fail | seat 100% to 100% of the ticks
+    C2.10 Vince       0 of   4 fail | seat 100% to 100% of the ticks
+    C2.12 Donnie      0 of   3 fail | seat 100% to 100% of the ticks
+    D1.79 Sal         0 of   2 fail | seat 94% to 94% of the ticks
+    D2.59 Sal         0 of   1 fail | seat 61% to 61% of the ticks
+    D2.61 Sal         0 of   3 fail | seat 81% to 100% of the ticks
+    D3.27 Donnie      0 of   4 fail | seat 68% to 100% of the ticks
+    E1.04 Sal         0 of  10 fail | seat 100% to 100% of the ticks
+    E1.05 Sal         0 of  10 fail | seat 100% to 100% of the ticks
+    E1.07 Sal         0 of  10 fail | seat 100% to 100% of the ticks
+    E1.14 Sal         0 of  10 fail | seat 100% to 100% of the ticks
+    E1.19 Vince       0 of  10 fail | seat 100% to 100% of the ticks
+    E1.20 Donnie      0 of  10 fail | seat 100% to 100% of the ticks
+    E1.22 Sal         0 of  10 fail | seat 100% to 100% of the ticks
+    E2.01 Sal         0 of  10 fail | seat 100% to 100% of the ticks
+    E2.04 Sal         0 of   2 fail | seat 100% to 100% of the ticks
+    E2.05 Sal         0 of   8 fail | seat 100% to 100% of the ticks
+    E8.01 Donnie      0 of   2 fail | seat 100% to 100% of the ticks
+    E9.03 Sal         0 of   5 fail | seat 100% to 100% of the ticks
+    E9.04 Donnie      0 of   7 fail | seat 100% to 100% of the ticks
+    E9.05 Vince       0 of   7 fail | seat 100% to 100% of the ticks
+(c) 320 sayings of 50 rows in the check: 269 sayings fail it, in 47 rows
+    B1.09 Sal        80 of  96 fail | seat visited in 23, another man in 70, thing 0% to 100%
+    B1.11 Sal        15 of  16 fail | seat visited in 1, another man in 10, thing 0% to 100%
+    A7.07 Sal        10 of  10 fail | seat visited in 2, another man in 5, thing 2% to 100%
+    B2.01 Sal        10 of  10 fail | seat visited in 1, another man in 7, thing 0% to 100%
+    B1.06 Sal         9 of   9 fail | seat visited in 0, another man in 7, thing 0% to 100%
+    A7.05 Sal         8 of  10 fail | seat visited in 8, another man in 4, thing 0% to 97%
+    A10.20 Donnie     8 of  10 fail | seat visited in 4, another man in 6, thing 12% to 100%
+    A10.39 Vince      8 of   9 fail | seat visited in 3, another man in 6, thing 0% to 100%
+    A4.09 Sal         7 of   7 fail | seat visited in 0, another man in 0, thing 100% to 100%
+    D2.107 Donnie     7 of   7 fail | seat visited in 1, another man in 1, thing 55% to 100%
+    A10.41 Donnie     6 of   9 fail | seat visited in 4, another man in 7, thing 0% to 100%
+    D1.149 Donnie     6 of   7 fail | seat visited in 4, another man in 2, thing 0% to 100%
+    E1.01 Donnie      6 of  10 fail | seat visited in 10, another man in 4, thing 5% to 63%
+    B2.02 Donnie      5 of   8 fail | seat visited in 8, another man in 8, thing 0% to 50%
+    D1.154 Donnie     5 of   7 fail | seat visited in 3, another man in 6, thing 0% to 72%
+    D2.12 Donnie      5 of   5 fail | seat visited in 2, another man in 3, thing 0% to 100%
+    D2.37 Donnie      5 of   6 fail | seat visited in 3, another man in 4, thing 8% to 100%
+    A6.04 Sal         4 of   4 fail | seat visited in 2, another man in 2, thing 0% to 58%
+    D1.07 Sal         4 of   5 fail | seat visited in 1, another man in 4, thing 0% to 100%
+    D2.01 Donnie      4 of   5 fail | seat visited in 3, another man in 2, thing 31% to 100%
+    D2.02 Sal         4 of   5 fail | seat visited in 1, another man in 4, thing 9% to 100%
+    D2.35 Donnie      4 of   5 fail | seat visited in 2, another man in 2, thing 0% to 100%
+    D2.41 Sal         4 of   4 fail | seat visited in 0, another man in 1, thing 57% to 100%
+    D2.58 Vince       4 of   5 fail | seat visited in 1, another man in 5, thing 3% to 60%
+    D4.02 Sal         4 of   4 fail | seat visited in 1, another man in 2, thing 19% to 100%
+    A1.06 Sal         3 of   3 fail | seat visited in 1, another man in 3, thing 0% to 67%
+    A10.35 Sal        3 of   3 fail | seat visited in 1, another man in 2, thing 0% to 66%
+    D1.19 Donnie      3 of   3 fail | seat visited in 1, another man in 2, thing 33% to 65%
+    D2.09 Donnie      3 of   3 fail | seat visited in 1, another man in 1, thing 0% to 100%
+    D3.14 Donnie      3 of   4 fail | seat visited in 1, another man in 4, thing 0% to 43%
+    A6.66 Sal         2 of   2 fail | seat visited in 0, another man in 1, thing 46% to 100%
+    A8.11 Sal         2 of   2 fail | seat visited in 1, another man in 1, thing 33% to 96%
+    B1.15 Sal         2 of   2 fail | seat visited in 0, another man in 1, thing 0% to 100%
+    B12.14 Vince      2 of   2 fail | seat visited in 0, another man in 1, thing 56% to 100%
+    D1.105 Sal        2 of   2 fail | seat visited in 0, another man in 1, thing 65% to 100%
+    A6.15 Sal         1 of   1 fail | seat visited in 0, another man in 1, thing 13% to 13%
+    A6.33 Sal         1 of   1 fail | seat visited in 1, another man in 0, thing 82% to 82%
+    A6.58 Sal         1 of   1 fail | seat visited in 0, another man in 1, thing 0% to 0%
+    A6.63 Donnie      1 of   2 fail | seat visited in 1, another man in 2, thing 0% to 42%
+    A6.82 Donnie      1 of   1 fail | seat visited in 1, another man in 0, thing 54% to 54%
+    A8.07 Sal         1 of   1 fail | seat visited in 0, another man in 0, thing 100% to 100%
+    A10.01 Sal        1 of   1 fail | seat visited in 0, another man in 0, thing 100% to 100%
+    A10.37 Sal        1 of   1 fail | seat visited in 0, another man in 0, thing 100% to 100%
+    B12.12 Sal        1 of   1 fail | seat visited in 1, another man in 0, thing 39% to 39%
+    D2.29 Donnie      1 of   4 fail | seat visited in 4, another man in 3, thing 12% to 90%
+    D2.75 Sal         1 of   1 fail | seat visited in 0, another man in 0, thing 100% to 100%
+    D3.30 Donnie      1 of   2 fail | seat visited in 1, another man in 1, thing 11% to 100%
+    A7.19 Sal         0 of   2 fail | seat visited in 2, another man in 2, thing 0% to 5%
+    D2.70 Sal         0 of   1 fail | seat visited in 1, another man in 1, thing 36% to 36%
+    D2.74 Sal         0 of   1 fail | seat visited in 1, another man in 1, thing 0% to 0%
+(d) 89 sayings of 20 rows in the check: 83 sayings fail it, in 20 rows
+    A7.11 Sal        17 of  22 fail | longest look at You in the first 120 ticks: 0 to 32 ticks; begins in push the pot
+    E4.04 Sal        10 of  10 fail | longest look at You in the first 120 ticks: 0 to 0 ticks; begins in shuffle
+    E4.07 Sal         8 of   8 fail | longest look at You in the first 120 ticks: 0 to 0 ticks; begins in shuffle
+    D1.79 Sal         6 of   6 fail | longest look at You in the first 120 ticks: 0 to 0 ticks; begins in shuffle
+    D2.30 Sal         5 of   5 fail | longest look at Donnie in the first 120 ticks: 0 to 0 ticks; begins in deal
+    D2.102 Sal        5 of   5 fail | longest look at Vince in the first 120 ticks: 0 to 0 ticks; begins in shuffle/deal
+    D3.10 Sal         5 of   5 fail | longest look at Donnie in the first 120 ticks: 0 to 0 ticks; begins in shuffle
+    D1.100 Sal        4 of   4 fail | longest look at Donnie in the first 120 ticks: 0 to 0 ticks; begins in shuffle
+    D1.42 Sal         3 of   3 fail | longest look at Vince in the first 120 ticks: 0 to 0 ticks; begins in shuffle
+    D1.44 Sal         3 of   3 fail | longest look at Vince in the first 120 ticks: 0 to 0 ticks; begins in shuffle
+    D1.56 Sal         3 of   3 fail | longest look at Donnie in the first 120 ticks: 0 to 0 ticks; begins in shuffle
+    D2.59 Sal         3 of   3 fail | longest look at You in the first 120 ticks: 0 to 0 ticks; begins in deal/shuffle
+    B2.12 Sal         2 of   2 fail | longest look at Donnie in the first 120 ticks: 0 to 0 ticks; begins in push the pot
+    D2.38 Sal         2 of   2 fail | longest look at Donnie in the first 120 ticks: 0 to 0 ticks; begins in shuffle/deal
+    D2.57 Sal         2 of   2 fail | longest look at You in the first 120 ticks: 0 to 0 ticks; begins in shuffle
+    D1.08 Sal         1 of   1 fail | longest look at Donnie in the first 120 ticks: 0 to 0 ticks; begins in shuffle
+    D1.20 Sal         1 of   2 fail | longest look at Donnie in the first 120 ticks: 0 to 84 ticks; begins in shuffle
+    D2.61 Sal         1 of   1 fail | longest look at You in the first 120 ticks: 0 to 0 ticks; begins in deal
+    D2.79 Sal         1 of   1 fail | longest look at Donnie in the first 120 ticks: 0 to 0 ticks; begins in deal
+    D2.114 Sal        1 of   1 fail | longest look at Donnie in the first 120 ticks: 0 to 0 ticks; begins in shuffle

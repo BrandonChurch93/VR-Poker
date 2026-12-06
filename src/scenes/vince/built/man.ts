@@ -2,7 +2,7 @@
 // head hung on `vince_head_mount` with the faces' reader driving its shapes, its eyes and the turn of `neck` and
 // `head` (the lead's ruling B480). Joined without a head (a test of the body alone), the body's stand-in ovoid stays.
 // three.js and no drawing: both browser and Node tests run it.
-import { makeReach, type Reach } from "../../men/reach";
+import { lookTickBefore, makeReach, type Reach, type Reached } from "../../men/reach";
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig, type Tier } from "../../../core/config";
 import type { World } from "../../../core/world";
@@ -15,7 +15,7 @@ import { attachVinceProps, type VinceSeatProps } from "../puppet/props";
 import { faceBodyOf, frameOf, poseOf } from "../../sal/puppet/pose";
 import { enteredOf, HOME_PERFORMANCE, performanceAt, playedFor, type Now } from "./played";
 import { makePoser } from "../../men/mix";
-import { lookEased, lookOffAt, sipRowOf, type HoldPose, type SipRow } from "../../men/sip";
+import { lookEased, lookOffAt, lookOffsAt, SIP_EASE_PLUS, sipRowOf, type HoldPose, type LookOff, type SipRow } from "../../men/sip";
 
 export const BREATH_M = VINCE.idle.breathM;
 export const CHEST = "chest";
@@ -72,6 +72,8 @@ export interface Shown {
   breathM: number;
   /** The share of the look's turn and of the breath's rise taken off on this step (0 outside a sip). */
   sipOff: number;
+  /** What the reach did on this step (src/scenes/men/reach.ts); null: nothing. */
+  reached: Reached | null;
 }
 
 export interface BuiltVince {
@@ -262,15 +264,23 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     root.updateMatrixWorld(true);
     // While he drinks the head is the clip's: the share of the look's turn taken off on this step.
     const off = lookOffAt(sips, now);
+    // His own ease on the plus side of the shoulders' yaw (src/scenes/men/sip.ts, SIP_EASE_PLUS): the two shares.
+    const offs = lookOffsAt(sips, now, SIP_EASE_PLUS.Vince);
     order.push("action");
 
     // 2. With his built head: the faces' reader gives the face of this tick (his line's shapes, the blink, where
     // the eyes go: the player's seat at rest), the head takes it, and `neck` and `head` are turned on top of the
     // action's pose. Without a head nothing of this runs and the body is posed as before.
     let face: Face | null = null;
+    // The look's turn of the shoulders as it stood before the action's first step, on the pose `d` of that step
+    // (the bones stand in it when this is called; they are left as they were). Null: no head, or a face given.
+    let yawBefore: ((d: Readonly<Now>) => number) | null = null;
     if (head) {
-      face = o.face ?? null;
-      if (!face) {
+      // The faces' reading of tick `at` from the bones as they stand now, with `offNow` of the look's turn taken
+      // off. The bones are left as they were. Read for this drawing, and by the reach for the step before the
+      // action's first (below).
+      const faceOf = (at: number, offNow: number | LookOff): Face => {
+        let face: Face;
         if (head.eyes.left && head.eyes.right) {
           _v.copy(head.eyes.left.getWorldPosition(_a)).add(head.eyes.right.getWorldPosition(_b)).multiplyScalar(0.5);
         } else {
@@ -292,7 +302,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
           faceAt({
             man: "Vince",
             world,
-            tick,
+            tick: at,
             config: c,
             performance: options.lines?.get(s.lineId) ?? null,
             lastPerformance: options.lines?.get(s.lastLineId) ?? null,
@@ -301,7 +311,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
             stepped: man.stepped,
             head: head.numbers,
           });
-        face = lookEased(read(), off);
+        face = lookEased(read(), offNow);
         if (head.eyes.left && head.eyes.right) {
           // Read a second time from where his eyes stand once the neck, the head and the shoulders have taken
           // their turns: a turn of the head carries the eyes some centimetres to the side, and aimed from where
@@ -326,8 +336,16 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
           body.head.quaternion.copy(_keepHead);
           chest.quaternion.copy(_keepChest);
           root.updateMatrixWorld(true);
-          face = lookEased(read(), off);
+          face = lookEased(read(), offNow);
         }
+        return face;
+      };
+      face = o.face ?? faceOf(tick, offs);
+      if (!o.face) {
+        yawBefore = (d) => {
+          root.updateMatrixWorld(true);
+          return faceOf(lookTickBefore(s), lookOffsAt(sips, d, SIP_EASE_PLUS.Vince)).shoulders.yaw;
+        };
       }
       order.push("faceAt");
       applyFace(head, face);
@@ -352,7 +370,8 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
 
     // The right hand to the stacks it puts in the pot (src/scenes/men/reach.ts): the arm is solved on the clip's
     // pose so the hand is at his piles when the stacks begin to move. Not on a bench's own play of a clip.
-    // Its way in is paced from where the hand was on the step before the action's first: that pose with this drawing's shoulders' turn and breath.
+    // Its way in is paced from where the hand was on the step before the action's first: that pose with the look's
+    // turn of the shoulders as it stood then, and this drawing's breath.
     const reached =
       man.reach && !o.play
         ? man.reach.apply(
@@ -362,10 +381,12 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
             () => enteredOf(s, k, names),
             (d) => {
               poseDrawn(d);
-              // The shoulders' turn of this drawing's look carries both arms, as on Donnie: without it the way
-              // began where the file's pose has the wrist, up to 28 mm from where it was drawn (MEASURED at seed 3
-              // tick 3628), and the first step was that much longer than the way's even step.
-              if (face) yawOnTop(chest, face.shoulders.yaw);
+              // The shoulders' turn of the look carries both arms, as on Donnie: without it the way began where
+              // the file's pose has the wrist, up to 28 mm from where it was drawn (MEASURED at seed 3 tick 3628),
+              // and the first step was that much longer than the way's even step. The turn is the look's as it
+              // stood before the action's first step (the lead's B1586 (1); `yawBefore` below), not this
+              // drawing's: a look that eases while the hand goes in moved the way's start with it.
+              if (face) yawOnTop(chest, yawBefore ? yawBefore(d) : face.shoulders.yaw);
               riseOnTop(chest, breathM);
             },
           )
@@ -378,7 +399,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     order.push("props");
 
     root.updateMatrixWorld(true);
-    return { now, drawn, face, order, breathM, sipOff: off };
+    return { now, drawn, face, order, breathM, sipOff: off, reached };
   };
 
   const dispose = (): void => {

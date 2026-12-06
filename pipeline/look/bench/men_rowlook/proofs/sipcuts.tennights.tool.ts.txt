@@ -1,0 +1,54 @@
+// Scratch: over ten nights (night.first, capture, autoplay, seeds 1..10, the list read; no draw), every cut of a
+// sip of Donnie's and Vince's: the sip's clip, the last step it had, the clip that cut it.
+// npx tsx /tmp/gen/flip/sipcuts.ts <tree>
+import { join as pjoin } from "node:path";
+const tree = process.argv[2]!;
+const at = (p: string) => pjoin(tree, p);
+const main = async () => {
+  const { readTheList } = await import(at("src/sound/testing/listread.ts"));
+  await readTheList();
+  const { startNight } = await import(at("src/capture/worldtake.ts"));
+  const { config } = await import(at("src/core/config.ts"));
+  const D = await import(at("src/scenes/donnie/built/played.ts"));
+  const V = await import(at("src/scenes/vince/built/played.ts"));
+  const book: Record<string, any> = { Donnie: D, Vince: V };
+  const k = config.clock.tickHz / config.clock.puppetStepHz;
+  const rows: Record<string, Map<string, { n: number; where: string[] }>> = { Donnie: new Map(), Vince: new Map() };
+  const sipsBegun: Record<string, number> = { Donnie: 0, Vince: 0 }, sipsCut: Record<string, number> = { Donnie: 0, Vince: 0 };
+  let ticks = 0;
+  for (const seed of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
+    const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+    const w = () => night.engine.world as any;
+    let t = 0;
+    const was: Record<string, number> = {};
+    while (!w().game.over && t < 60 * 60 * 90) {
+      night.engine.step(1); t++; ticks++;
+      for (const man of ["Donnie", "Vince"]) {
+        const m = w().men[man];
+        if (was[man] === m.actionSince) continue;
+        was[man] = m.actionSince;
+        const B = book[man];
+        const nameOf = (s: any) => B.BOOK.nameOf(s, k, B.CLIP_NAMES);
+        if (m.action === "sip") sipsBegun[man]++;
+        if (!m.cut || !m.cutOf || m.cutOf.action !== "sip") continue;
+        sipsCut[man]++;
+        const sip = nameOf(m.cutOf);
+        const cutter = nameOf({ action: m.action, variant: m.variant, since: m.actionSince, line: m.lineAtStart ?? null, lineSince: m.lineSinceAtStart ?? 0 });
+        const last = Math.round((m.actionSince - m.cutOf.since) / k) - 1;
+        const key = `${String(sip).split(".action.")[1]} after its step ${last} by ${String(cutter).split(".action.")[1]}`;
+        const r = rows[man].get(key) ?? { n: 0, where: [] };
+        r.n++; if (r.where.length < 3) r.where.push(`seed ${seed} tick ${w().tick}`);
+        rows[man].set(key, r);
+      }
+    }
+  }
+  console.log(`ten nights, ${ticks} ticks`);
+  for (const man of ["Donnie", "Vince"]) {
+    console.log(`${man}: ${sipsBegun[man]} sips begun, ${sipsCut[man]} cut`);
+    for (const [key, r] of [...rows[man].entries()].sort((a, b) => b[1].n - a[1].n)) console.log(`  ${r.n} x ${key} (${r.where.join("; ")})`);
+  }
+  const hit = [...rows.Donnie.entries()].filter(([key]) => / after its step 2 by (push-a-bet\.2|call\.2|raise\.3)$/.test(key));
+  console.log(`Donnie's sips cut after their step 2 by push-a-bet.2, call.2 or raise.3: ${hit.reduce((a, [, r]) => a + r.n, 0)}`);
+  console.log("SIPCUTS_END");
+};
+main();

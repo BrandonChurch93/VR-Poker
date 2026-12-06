@@ -1,0 +1,138 @@
+{
+  "about": "Made by pipeline/blender/vince/make_body.sh. Do not edit by hand. Where the right hand of each pose told by the rim (actions.json `rim`) was aimed when the two body files named here were built: the lips' point of the holds' reader's file (src/scenes/men/lips.measured.json, `npm run men:holds`), in his build frame (x his left, -y forward, z up; metres), and the hand's place and turn that followed from it. The lips' file is not copied into this tree (B1310 (2)); `lipsFile` says which one was read.",
+  "lipsFile": {
+    "path": "/tmp/gen/lips/lips.measured.351a1bbc.json",
+    "sha256": "f10c991e6d98d30f9c4d6f33d8c321aaefde8280c490b1b3dad58a2379d587ab",
+    "from": "the holds' builder's mail of 2:19 AM MT, Dec 6, 2026 (lips.measured.351a1bbc.json, sha256 f10c991e6d98d30f9c4d6f33d8c321aaefde8280c490b1b3dad58a2379d587ab): made by his reader on his scratch 351a1bbc = heads' merge 16 27e6db8a + his reader 249a274b + a3449807; not copied into this tree (B1310 (2))"
+  },
+  "levels": {
+    "rough": {
+      "body": "vince-body.rough.glb",
+      "bodySha256": "7449c25d72a33951b0c1af7075a15f645423d4268d5b80d254920eaab2fa5b66",
+      "headOfTheLipsFile": "5fc72afcf2c9a8f1af476bacd5d7a3158b020ef0d2c088194f3379a7eff602fe",
+      "poses": {
+        "sip_lift": {
+          "hand": "R",
+          "level": "rough",
+          "tiltDeg": 30.0,
+          "spinDeg": 10.0,
+          "glassMiddleM": [
+            0.0556,
+            -0.3135,
+            1.0146
+          ],
+          "at": [
+            -0.0356,
+            -0.29736,
+            1.03207
+          ],
+          "dir": [
+            0.46419,
+            -0.72595,
+            0.50747
+          ],
+          "palm": [
+            0.87643,
+            0.29363,
+            -0.38164
+          ]
+        },
+        "sip_mouth": {
+          "hand": "R",
+          "level": "rough",
+          "tiltDeg": 53.3,
+          "spinDeg": 19.1,
+          "lipsM": [
+            -0.0117,
+            -0.2101,
+            1.2269
+          ],
+          "glassMiddleM": [
+            -0.0117,
+            -0.26748,
+            1.23277
+          ],
+          "at": [
+            -0.10258,
+            -0.25441,
+            1.25405
+          ],
+          "dir": [
+            0.59791,
+            -0.41551,
+            0.68546
+          ],
+          "palm": [
+            0.795,
+            0.19822,
+            -0.57331
+          ]
+        }
+      }
+    },
+    "film": {
+      "body": "vince-body.film.glb",
+      "bodySha256": "291d4e8f5d6b80702d2974e418f91219a4fe7a32b07acb5e4b6d36c89bec6861",
+      "headOfTheLipsFile": "f4392514a6faa4a4068e628984e603f3d9d1a8aeebfccddc9340c5980a3b011f",
+      "poses": {
+        "sip_lift": {
+          "hand": "R",
+          "level": "film",
+          "tiltDeg": 30.0,
+          "spinDeg": 10.0,
+          "glassMiddleM": [
+            0.0556,
+            -0.3135,
+            1.0146
+          ],
+          "at": [
+            -0.0356,
+            -0.29736,
+            1.03207
+          ],
+          "dir": [
+            0.46419,
+            -0.72595,
+            0.50747
+          ],
+          "palm": [
+            0.87643,
+            0.29363,
+            -0.38164
+          ]
+        },
+        "sip_mouth": {
+          "hand": "R",
+          "level": "film",
+          "tiltDeg": 53.3,
+          "spinDeg": 19.1,
+          "lipsM": [
+            -0.0127,
+            -0.2113,
+            1.228
+          ],
+          "glassMiddleM": [
+            -0.0127,
+            -0.26868,
+            1.23387
+          ],
+          "at": [
+            -0.10358,
+            -0.25561,
+            1.25515
+          ],
+          "dir": [
+            0.59791,
+            -0.41551,
+            0.68546
+          ],
+          "palm": [
+            0.795,
+            0.19822,
+            -0.57331
+          ]
+        }
+      }
+    }
+  }
+}

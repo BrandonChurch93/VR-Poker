@@ -1,0 +1,481 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/neck_probe.mjs",
+ "checkout": {
+  "commit": "3657f8979aac6acbd865925d704c9f491d8f474b",
+  "parents": [
+   "94c822649be89094d994a1ae54de69f40b89ea72",
+   "8f049ef102e6b0284235d07bef5180c7be7cbf89"
+  ],
+  "filesThatDifferFromTheCommit": 0
+ },
+ "page": "?mode=capture&tier=film&preset=hand.before-draw, take of seed 1987, frame 33, view eyes",
+ "tier": "film",
+ "px": [
+  1280,
+  720
+ ],
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.205,
+   0
+  ],
+  "fovDeg": 17
+ },
+ "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+ "head": {
+  "file": "/home/user/workspace/VR-Poker/public/assets/men/donnie-head.film.glb",
+  "sha256": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
+  "bytes": 9912836,
+  "timesAsked": 1
+ },
+ "body": {
+  "file": "/home/user/workspace/VR-Poker/public/assets/men/donnie-body.film.glb",
+  "sha256": "38760b9fda9c3b3ae678d07741a00f80de0f8105b45b0609ce8201f43f1acd93",
+  "is": "the men's own file as the page asks for it"
+ },
+ "neckShare": 0.4,
+ "looksDeg": {
+  "is": "yaw to his left, pitch down, shoulders' yaw",
+  "you": [
+   24.39,
+   2.66,
+   5.7
+  ],
+  "sal": [
+   -20.64,
+   0.6,
+   0
+  ],
+  "cards": [
+   0,
+   0,
+   0
+  ]
+ },
+ "thePagesOwnLookAtFrame33Deg": {
+  "is": "yaw to his left, pitch down, roll: the head now against the head at the file's rest turns, in the man's axes",
+  "value": [
+   0.18,
+   28,
+   0
+  ]
+ },
+ "laughClips": {
+  "donnie.action.laugh.1": {
+   "steps": 27,
+   "bonesWritten": 41
+  },
+  "donnie.action.laugh.2": {
+   "steps": 23,
+   "bonesWritten": 41
+  },
+  "donnie.action.laugh.3": {
+   "steps": 25,
+   "bonesWritten": 41
+  }
+ },
+ "notCarried": "the breath's rise of the chest and the eased start of a look are not laid on a pose made here",
+ "draws": [
+  {
+   "name": "eyeball_L",
+   "head": true,
+   "material": "donnie_clay_eye",
+   "side": 2,
+   "pointsInTheDraw": 434,
+   "trianglesInTheDraw": 864,
+   "trianglesDrawnInThePicture": [
+    0,
+    864
+   ],
+   "pointsRead": 434
+  },
+  {
+   "name": "eyeball_R",
+   "head": true,
+   "material": "donnie_clay_eye",
+   "side": 2,
+   "pointsInTheDraw": 434,
+   "trianglesInTheDraw": 864,
+   "trianglesDrawnInThePicture": [
+    0,
+    864
+   ],
+   "pointsRead": 434
+  },
+  {
+   "name": "hair",
+   "head": true,
+   "material": "donnie_clay_hair",
+   "side": 2,
+   "pointsInTheDraw": 10542,
+   "trianglesInTheDraw": 20576,
+   "trianglesDrawnInThePicture": [
+    0,
+    20576
+   ],
+   "pointsRead": 10542
+  },
+  {
+   "name": "head",
+   "head": true,
+   "material": "donnie_clay_face",
+   "side": 0,
+   "pointsInTheDraw": 15723,
+   "trianglesInTheDraw": 26531,
+   "trianglesDrawnInThePicture": [
+    0,
+    26531
+   ],
+   "pointsRead": 15723
+  },
+  {
+   "name": "gums",
+   "head": true,
+   "material": "donnie_clay_mouth",
+   "side": 2,
+   "pointsInTheDraw": 658,
+   "trianglesInTheDraw": 1304,
+   "trianglesDrawnInThePicture": [
+    0,
+    1304
+   ],
+   "pointsRead": 658
+  },
+  {
+   "name": "teeth_lower",
+   "head": true,
+   "material": "donnie_clay_teeth",
+   "side": 2,
+   "pointsInTheDraw": 460,
+   "trianglesInTheDraw": 872,
+   "trianglesDrawnInThePicture": [
+    0,
+    872
+   ],
+   "pointsRead": 460
+  },
+  {
+   "name": "teeth_upper",
+   "head": true,
+   "material": "donnie_clay_teeth",
+   "side": 2,
+   "pointsInTheDraw": 760,
+   "trianglesInTheDraw": 1472,
+   "trianglesDrawnInThePicture": [
+    0,
+    1472
+   ],
+   "pointsRead": 760
+  },
+  {
+   "name": "donnie_chain",
+   "head": false,
+   "material": "donnie_metal_chain",
+   "side": 2,
+   "pointsInTheDraw": 680,
+   "trianglesInTheDraw": 1160,
+   "trianglesDrawnInThePicture": [
+    0,
+    1160
+   ],
+   "pointsRead": 485
+  },
+  {
+   "name": "donnie_jacket_body",
+   "head": false,
+   "material": "donnie_cloth_satin_black",
+   "side": 2,
+   "pointsInTheDraw": 3406,
+   "trianglesInTheDraw": 5628,
+   "trianglesDrawnInThePicture": [
+    0,
+    5628
+   ],
+   "pointsRead": 676
+  },
+  {
+   "name": "donnie_jacket_rib",
+   "head": false,
+   "material": "donnie_cloth_rib_black",
+   "side": 2,
+   "pointsInTheDraw": 2590,
+   "trianglesInTheDraw": 3016,
+   "trianglesDrawnInThePicture": [
+    0,
+    3016
+   ],
+   "pointsRead": 918
+  },
+  {
+   "name": "donnie_jeans",
+   "head": false,
+   "material": "donnie.built.denim",
+   "side": 0,
+   "pointsInTheDraw": 2970,
+   "trianglesInTheDraw": 4540,
+   "trianglesDrawnInThePicture": [
+    0,
+    4540
+   ],
+   "pointsRead": 0
+  },
+  {
+   "name": "donnie_jeans_stitch",
+   "head": false,
+   "material": "donnie_thread_denim",
+   "side": 2,
+   "pointsInTheDraw": 440,
+   "trianglesInTheDraw": 264,
+   "trianglesDrawnInThePicture": [
+    0,
+    264
+   ],
+   "pointsRead": 0
+  },
+  {
+   "name": "donnie_pockets",
+   "head": false,
+   "material": "donnie.built.satin",
+   "side": 0,
+   "pointsInTheDraw": 316,
+   "trianglesInTheDraw": 280,
+   "trianglesDrawnInThePicture": [
+    0,
+    280
+   ],
+   "pointsRead": 0
+  },
+  {
+   "name": "donnie_shoes",
+   "head": false,
+   "material": "donnie_leather_sneaker",
+   "side": 2,
+   "pointsInTheDraw": 2202,
+   "trianglesInTheDraw": 1704,
+   "trianglesDrawnInThePicture": [
+    0,
+    1704
+   ],
+   "pointsRead": 0
+  },
+  {
+   "name": "donnie_skin",
+   "head": false,
+   "material": "donnie.built.clay",
+   "side": 0,
+   "pointsInTheDraw": 1450,
+   "trianglesInTheDraw": 1488,
+   "trianglesDrawnInThePicture": [
+    0,
+    1488
+   ],
+   "pointsRead": 0
+  },
+  {
+   "name": "donnie_sleeve_stripes",
+   "head": false,
+   "material": "donnie_cloth_satin_black",
+   "side": 2,
+   "pointsInTheDraw": 1916,
+   "trianglesInTheDraw": 2424,
+   "trianglesDrawnInThePicture": [
+    0,
+    2424
+   ],
+   "pointsRead": 316
+  },
+  {
+   "name": "donnie_sleeves",
+   "head": false,
+   "material": "donnie.built.satin",
+   "side": 0,
+   "pointsInTheDraw": 2548,
+   "trianglesInTheDraw": 4480,
+   "trianglesDrawnInThePicture": [
+    0,
+    4480
+   ],
+   "pointsRead": 481
+  },
+  {
+   "name": "donnie_tee",
+   "head": false,
+   "material": "donnie_cloth_tee",
+   "side": 2,
+   "pointsInTheDraw": 698,
+   "trianglesInTheDraw": 1088,
+   "trianglesDrawnInThePicture": [
+    0,
+    1088
+   ],
+   "pointsRead": 165
+  },
+  {
+   "name": "donnie_zipper",
+   "head": false,
+   "material": "donnie_metal_zipper",
+   "side": 2,
+   "pointsInTheDraw": 2880,
+   "trianglesInTheDraw": 2408,
+   "trianglesDrawnInThePicture": [
+    0,
+    2408
+   ],
+   "pointsRead": 568
+  }
+ ],
+ "lights": [
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-top-sal",
+   "strength": 6.2,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0,
+    2.51,
+    -0.76
+   ],
+   "castsShadow": true,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-fill-sal",
+   "strength": 1.88,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0,
+    1.27,
+    0.25
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-top-vince",
+   "strength": 6.2,
+   "colour": "#ffe6c2",
+   "placeM": [
+    -0.76,
+    2.51,
+    0
+   ],
+   "castsShadow": true,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-fill-vince",
+   "strength": 1.88,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0.25,
+    1.27,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-top-donnie",
+   "strength": 6.2,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0.76,
+    2.51,
+    0
+   ],
+   "castsShadow": true,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-fill-donnie",
+   "strength": 1.88,
+   "colour": "#ffe6c2",
+   "placeM": [
+    -0.25,
+    1.27,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.lamp",
+   "strength": 4.1074,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0.007,
+    1.61,
+    -0.008
+   ],
+   "castsShadow": true,
+   "seen": true
+  },
+  {
+   "kind": "PointLight",
+   "name": "world.light.neon",
+   "strength": 11.94,
+   "colour": "#ff3d8c",
+   "placeM": [
+    1.27,
+    1.83,
+    -2.77
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "HemisphereLight",
+   "name": "world.light.fill",
+   "strength": 1.5,
+   "colour": "#6a5a4a",
+   "placeM": [
+    0,
+    1,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "HemisphereLight",
+   "name": "world.light.lamp-bounce",
+   "strength": 1.176,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0,
+    1,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  }
+ ],
+ "pageErrors": [],
+ "pose": {
+  "name": "cards",
+  "drawn": true,
+  "look": [
+   0,
+   0,
+   0
+  ],
+  "bones": "the page's frame 33, neck and head from the file's rest turns",
+  "face": {}
+ },
+ "face": {
+  "name": "cards",
+  "shapes": {}
+ }
+}
