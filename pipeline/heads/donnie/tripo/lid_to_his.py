@@ -15,6 +15,10 @@ of that line, sideways too, no farther sideways than --reach-mm, and there to --
 front (a negative --clear-mm leaves it that far in front of the ball, so the lid's edge is read at the point itself). A tooth of the
 tier's rim so lands on the notch his own paint has beside it, not on a line drawn through his notch. --below-mm: the point lands that
 far under the line (the edge between two points that lie on a line bending downward stands above that line between them).
+--carry-behind-mm R (0 = off): the lid has an inside: points behind the ball's front, each right behind a rim point. Left where they were
+when their rim point goes down, the triangle between them stands up over the new rim from a camera that is not straight in front (read on
+rough from the seat at 17 degrees: 1 px of it over the ball). With R, such a point within R mm across (x, y) of a moved rim point it
+shares a triangle with takes that rim point's move, at rest and back in the blink.
 
 What it reads, as lid_teeth.py does: straight from the front, the balls at rest, the head at the file's rest, every column of each ball's
 box at --step-mm. A column's lower edge is the lowest place where the ball is the nearest surface: once against the tier's skin, once
@@ -39,7 +43,7 @@ from lid_clear import raster
 ap = argparse.ArgumentParser()
 for k in ('glb', 'his', 'place', 'out', 'report'): ap.add_argument('--' + k, required=True)
 for k, d in (('over-mm', 0.3), ('clear-mm', 0.3), ('step-mm', 0.1), ('from-mm', -13.0), ('to-mm', 13.0), ('under-mm', 3.5)): ap.add_argument('--' + k, type=float, default=d)
-ap.add_argument('--rounds', type=int, default=6); ap.add_argument('--how', default='down', choices=['down', 'back', 'nearest']); ap.add_argument('--line', default='surface', choices=['surface', 'painted']); ap.add_argument('--kinds', default=''); ap.add_argument('--smooth-mm', type=float, default=2.5); ap.add_argument('--reach-mm', type=float, default=1.5); ap.add_argument('--below-mm', type=float, default=0.0); ap.add_argument('--median-share', type=float, default=1.0); a = ap.parse_args()
+ap.add_argument('--rounds', type=int, default=6); ap.add_argument('--how', default='down', choices=['down', 'back', 'nearest']); ap.add_argument('--line', default='surface', choices=['surface', 'painted']); ap.add_argument('--kinds', default=''); ap.add_argument('--smooth-mm', type=float, default=2.5); ap.add_argument('--reach-mm', type=float, default=1.5); ap.add_argument('--below-mm', type=float, default=0.0); ap.add_argument('--carry-behind-mm', type=float, default=0.0); ap.add_argument('--median-share', type=float, default=1.0); a = ap.parse_args()
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest(); step = a.step_mm / 1000.0; half = 27; skip = 15
 J, B = glbedit.load(a.glb); m = glbedit.read(J, B, 'head'); names = list(m['names']); P = np.asarray(m['P'], np.float64).copy(); S = np.asarray(m['S'], np.float64).copy(); P0, S0 = P.copy(), S.copy()
 part = np.asarray(m['part']).reshape(-1).round().astype(int) if m.get('part') is not None else np.zeros(len(P), int)
@@ -93,6 +97,20 @@ for rnd in range(a.rounds + 1):
         row[side]['pointsSetBack'] = n; moved += n
     out['rounds'].append(row)
     if not moved: break
+if a.carry_behind_mm > 0:
+    # the lid's inner points: behind the ball's front, sharing a triangle with a rim point that moved, within --carry-behind-mm of it across (x, y)
+    Tm = np.asarray(m['T']).reshape(-1, 3); D = P - P0; mv = np.nonzero(np.abs(D).max(1) > 1e-7)[0]; out['pointsCarriedWithTheirRimPoint'] = {}
+    for side in ('L', 'R'):
+        e = E[side]; x0, x1, y0, y1 = e['box']
+        for p in mv:
+            if not (x0 <= P0[p][0] + off[0] < x1): continue
+            for q_ in np.unique(Tm[(Tm == p).any(1)]):
+                if q_ in mv or part[q_] != 0 or np.abs(P[q_] - P0[q_]).max() > 1e-7: continue
+                q = P0[q_] + off; cx = int((q[0] - x0) / step); cy = int((q[1] - y0) / step)
+                if not (0 <= cy < e['ze'].shape[0] and 0 <= cx < e['ze'].shape[1]) or e['ze'][cy, cx] < -1e8 or q[2] > e['ze'][cy, cx]: continue
+                if np.linalg.norm((P0[q_] - P0[p])[:2]) * 1000 > a.carry_behind_mm: continue
+                P[q_] += D[p]; S[names.index(BL[side])][q_] -= D[p]; out['pointsCarriedWithTheirRimPoint'].setdefault(side, {})[str(int(q_))] = dict(rimPoint=int(p), moveMm=[round(float(v), 3) for v in D[p] * 1000])
+    out['carryBehindMm'] = a.carry_behind_mm; out['pointsCarriedSays'] = "a point of the lid's inside (behind the ball's front at the file's rest) that shares a triangle with a moved rim point and stands within carryBehindMm of it across takes that rim point's move, at rest and back in the blink"
 m2 = dict(m); m2['P'] = P.astype(np.asarray(m['P']).dtype); m2['S'] = S.astype(np.asarray(m['S']).dtype); J2, B2 = glbedit.replace(J, B, 'head', m2); glbedit.save(a.out, J2, B2)
 J3, B3 = glbedit.load(a.out); m3 = glbedit.read(J3, B3, 'head'); S3 = np.asarray(m3['S'], np.float64); P3 = np.asarray(m3['P'], np.float64); P, S = P3.copy(), S3.copy()
 out.update(wrote=dict(file=os.path.basename(a.out), sha256=sha(a.out), bytes=os.path.getsize(a.out)), afterAsWritten={s: read(s) for s in ('L', 'R')}, ballsPlacesSeenAtEyeBlink1After=seen(blink()), pointsAtRestMoved=int((np.abs(P3 - P0).max(1) > 1e-7).sum()), mostAPointAtRestMovedMm=round(float(np.abs(P3 - P0).max()) * 1000, 3), shapes={})
