@@ -161,8 +161,10 @@ describe("the table's lamp's pass on the rough tier (B886, B967)", () => {
       const thing = thingOf(t.world, kind);
       const from = [...thing.p];
       // A push by the world's own step: woken with a speed along the table, then stepped a tick at a time.
+      // Toward -x, away from the ranking card: the table's rule (slipOffCard) slides a thing that slows over the card back off it,
+      // and an ashtray pushed toward +x ended 2.1 mm from where it began.
       things.wake(thing);
-      thing.v = [PUSH[kind], 0, 0];
+      thing.v = [-PUSH[kind], 0, 0];
       let ticks = 0;
       let moving = 0;
       do {
