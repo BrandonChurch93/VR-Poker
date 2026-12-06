@@ -22,8 +22,13 @@
 // over the reach, B706 (1)) moved Vince's seeds 2 and 1987 to 0.2658, on a sip's reach. The commit of the
 // going-over that lays the gap of the change on the new clip's steps (src/scenes/men/mix.ts, B843 (2) and
 // B867 (1), said to the lead at 10:13 AM MT before it was written) moved them back to 0.2548 (tick 65,728)
-// and 0.2516 (tick 37,608), the numbers of 8d322b05; the other four did not move. TODAY pins the two held
-// men (the lead's ruling B734 (2)); the bar stays 0.30 rad.
+// and 0.2516 (tick 37,608), the numbers of 8d322b05; the other four did not move. The commit of Vince's
+// re-posed sips (sip.1 51 drawn steps where it was 36, sip.2 54 where it was 40; the lead's B1147 (3) and
+// B1196 (3)) moved three, all downward, old -> new: Vince seed 1987 0.2516 -> 0.2369 (tick 27,896, on a sip:
+// the old largest is no longer drawn, and the largest now falls in a clip that commit re-posed), Vince seed 3
+// 0.2518 -> 0.2439 (tick 96,412, idle), Donnie seed 3 0.2629 -> 0.2619 (tick 5,944, fix his hair); the last
+// two because the men's action starts fall on other ticks. Vince's seed 2 and Donnie's seeds 2 and 1987 did
+// not move. TODAY pins the two held men (the lead's ruling B734 (2)); the bar stays 0.30 rad.
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
@@ -43,8 +48,8 @@ const MOST_RAD: Record<Man, number> = { Sal: 0.6, Vince: 0.3, Donnie: 0.3 };
 const HELD: readonly Man[] = ["Vince", "Donnie"];
 /** What the two held men read today, radians, seeds 2 / 1987 / 3 (B734 (2)). */
 const TODAY: Record<"Vince" | "Donnie", Record<number, number>> = {
-  Vince: { 2: 0.2548, 1987: 0.2516, 3: 0.2518 },
-  Donnie: { 2: 0.2461, 1987: 0.2581, 3: 0.2629 },
+  Vince: { 2: 0.2548, 1987: 0.2369, 3: 0.2439 },
+  Donnie: { 2: 0.2461, 1987: 0.2581, 3: 0.2619 },
 };
 
 const k = config.clock.tickHz / config.clock.puppetStepHz;

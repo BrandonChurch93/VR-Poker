@@ -257,7 +257,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     // 1. Apply action pose cleanly from rest to every bone.
     // (the going-over from the pose he was in, for the first steps after a change: src/scenes/men/drawn.ts)
     // A push whose first touch comes later than its clip's (src/scenes/men/reach.ts, rule (a)): the clip's step for this step of the performance.
-    const drawn: Now = man.reach && !o.play ? man.reach.drawnOf(world, s, now) : now;
+    const drawn: Now = man.reach && !o.play ? man.reach.drawnOf(world, s, now, () => enteredOf(s, k, names)) : now;
     poseDrawn(drawn);
     root.updateMatrixWorld(true);
     // While he drinks the head is the clip's: the share of the look's turn taken off on this step.
@@ -352,7 +352,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
 
     // The right hand to the stacks it puts in the pot (src/scenes/men/reach.ts): the arm is solved on the clip's
     // pose so the hand is at his piles when the stacks begin to move. Not on a bench's own play of a clip.
-    // Its way in is paced from where the hand was on the step before the action's first: that pose with this drawing's breath.
+    // Its way in is paced from where the hand was on the step before the action's first: that pose with this drawing's shoulders' turn and breath.
     const reached =
       man.reach && !o.play
         ? man.reach.apply(
@@ -362,6 +362,10 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
             () => enteredOf(s, k, names),
             (d) => {
               poseDrawn(d);
+              // The shoulders' turn of this drawing's look carries both arms, as on Donnie: without it the way
+              // began where the file's pose has the wrist, up to 28 mm from where it was drawn (MEASURED at seed 3
+              // tick 3628), and the first step was that much longer than the way's even step.
+              if (face) yawOnTop(chest, face.shoulders.yaw);
               riseOnTop(chest, breathM);
             },
           )
