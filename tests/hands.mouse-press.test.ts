@@ -237,14 +237,28 @@ describe("a press of the mouse hand stays on its arm (ruling B1275)", () => {
       BOUND.on = false;
       for (const side of HAND_SIDES) {
         const first = bench(side);
-        const own = onePerPlace(
+        const places = onePerPlace(
           tablePort
             .all(first.world)
             .filter((s) => pressReachesAsNow(tablePort, first.world, s, side)),
-        ).map((s) => s.id);
-        expect(own.length).toBeGreaterThanOrEqual(6);
-        for (const id of own) {
-          const r = bench(side).press(id);
+        );
+        // LIGHTENED (the lead's B1347, 6: this case ran 130,045 ms against its 120 s on another machine, and each
+        // thing costs a walk of 3,424 ticks to the first ante on a table of its own). His stacks lie at three
+        // places; one of them is walked here, the one whose grasp is farthest from this hand's shoulder. The other
+        // two places are no longer walked by this case (tests/hands.mouse.test.ts and tests/hands.mouse-reach.test.ts
+        // take his stacks by the mouse). The table the list is read from is the first thing's own table.
+        const graspOf = (s: ThingShape) =>
+          dist(graspPose(side, config, s).p, first.S);
+        const farStack = places
+          .filter((s) => s.kind === "stack")
+          .sort((a, b) => graspOf(b) - graspOf(a))[0];
+        const own = places
+          .filter((s) => s.kind !== "stack" || s === farStack)
+          .map((s) => s.id);
+        expect(own.length).toBeGreaterThanOrEqual(5);
+        expect(own.some((id) => id.startsWith("stack.You."))).toBe(true);
+        for (const [i, id] of own.entries()) {
+          const r = (i === 0 ? first : bench(side)).press(id);
           const say = `${side} hand, ${id} (grasp ${r.graspM.toFixed(3)} m)`;
           if (process.env.PRESS_ROWS)
             console.log(
