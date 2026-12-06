@@ -151,7 +151,9 @@ const computeServeGate = (world: Readonly<World>): ServeGate => {
   return {
     level1TalkActive,
     salDealing,
-    nightOver: world.game.over,
+    // The night's end is whichever comes first of the view's and the game's own (B1345, 2): after a leave the view
+    // says it at once, while world.game.over waits for Sal's end_night, and the page stands up on the view's.
+    nightOver: world.game.over || world.game.view?.nightOver === true,
     deferSpendToGame: true,
     gameMoneySpent,
     gameSpendRefused,
@@ -535,6 +537,8 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         engine.wallet.looseStacks = sanitizeWalletCount(synced.looseStacks, 0);
         engine.wallet.rolls = sanitizeWalletCount(synced.rolls, 0);
         engine.wallet.potDollars = sanitizeNonNegFinite(synced.potDollars, 0);
+        // What the shop gave back at the night's end (B1345, 2) is not in the game's count: it is added here.
+        engine.wallet.looseStacks = sanitizeWalletCount(engine.wallet.looseStacks + engine.givenBackStacks(), 0);
       }
 
       // Sync engine tick before lifecycle hooks so onNewNight / onShuffleStart stamp the current tick.

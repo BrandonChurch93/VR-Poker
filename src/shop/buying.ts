@@ -126,6 +126,8 @@ export interface ServeStepOutput {
   readonly full?: { readonly orderId: string; readonly uid: string; readonly itemId: ShopItemId }[];
   /** Set, and true, on a tick the next order may not begin yet (src/shop/cap.ts: nothing may go to make room): it is `waiting`. */
   readonly waits?: boolean;
+  /** The prices given back on this tick, the night's end (B1345, 2). */
+  readonly givenBack?: GivenBack[];
 }
 
 /** Asked before Sal's reach for an order begins: what goes first, or that the order waits (src/shop/cap.ts; B851, 1). */
@@ -332,9 +334,25 @@ export const placePurchaseOrder = (
   };
 };
 
+/**
+ * A price given back at the night's end (the lead's ruling B1345, 2): the order was paid for and its thing was not
+ * yet the player's (no row in `purchaseHistory`). `phase` is where the order stood: "taking_payment" (the price taken
+ * on the very tick the night ended), "waiting" (paid, held by the cap), "reaching_under" or "sliding".
+ */
+export interface GivenBack {
+  readonly orderId: string;
+  readonly uid: string;
+  readonly itemId: ShopItemId;
+  readonly stacks: number;
+  readonly dollars: number;
+  readonly phase: ServePhase;
+}
+
 export interface SettlePaymentOutput {
   readonly sounds: ShopSoundHook[];
   readonly events: string[];
+  /** The prices given back on this tick, the night's end (B1345, 2). Each order is given back once: it leaves the queue. */
+  readonly givenBack?: GivenBack[];
   /** The orders the cap named to go as a paid-for order's reach began (src/shop/cap.ts). */
   readonly evictedUids?: string[];
   /** True if the order was paid for on this tick and the cap then let nothing go: it is `waiting`, paid. */
@@ -372,10 +390,12 @@ export const settleTakingPayment = (
     const confirmed = (gate.gameMoneySpent ?? []).some(
       (h) => h.to === "house" && h.what === taking.itemId && h.stacks === taking.paidStacks,
     );
-    if (confirmed) {
+    if (confirmed && gate.nightOver) {
+      // The price was taken on the very tick the night ended. It is checked before the night's end, so that it is
+      // never forfeited: the order is paid, no reach begins, and it is given back below with the others (B1345, 2).
+      taking.paid = true;
+    } else if (confirmed) {
       // Game took the stacks (`kit/13-SHOP.md:37`): now Sal reaches under.
-      // Check confirmation before `gate.nightOver` so a spend confirmed on the
-      // exact tick the night ends is never forfeited after money was taken.
       // What goes to make room is named now, as the reach begins, and not when the money was asked for: a spend
       // `game` refuses sends nothing away. The cap was asked before the money was (stepServeQueue) and is asked
       // again here; if on this tick it lets nothing go (the head turned back as the money was taken), the order
@@ -405,13 +425,30 @@ export const settleTakingPayment = (
     }
   }
 
+  const givenBack: GivenBack[] = [];
   if (gate.nightOver) {
-    // Night ended before `game` could take the stacks (`src/game/system.ts:119`): drop all unpaid orders
-    // (`taking_payment` and `queued`) without serving or delivering anything for free.
-    buying.queue = buying.queue.filter((o) => o.paid);
+    // THE NIGHT'S END (B1345, 2). An order not paid for (`queued`, `waiting`, or `taking_payment` with the stacks
+    // not taken: `src/game/system.ts:119`) is dropped, nothing served or delivered for free. An order paid for whose
+    // thing is not yet the player's (no row in `purchaseHistory`: its price just taken, or held by the cap, or in
+    // the reach, or in the slide) is not served after the night: its price is given back, once, and it leaves the
+    // queue, so no serve is left. A thing in its slide was made by the table on the slide's first tick
+    // (src/scenes/table/bought.ts): its order is named to go, and the table takes the thing away.
+    buying.queue = buying.queue.filter((o) => {
+      if (o.phase === "delivered") return true;
+      if (o.paid) {
+        givenBack.push({ orderId: o.orderId, uid: o.uid, itemId: o.itemId, stacks: o.paidStacks, dollars: o.paidDollars, phase: o.phase });
+        if (o.phase === "sliding") evictedUids.push(o.uid);
+      }
+      return false;
+    });
   }
 
-  return evictedUids.length > 0 || waits ? { sounds, events, evictedUids, waits } : { sounds, events };
+  return {
+    sounds,
+    events,
+    ...(evictedUids.length > 0 || waits ? { evictedUids, waits } : {}),
+    ...(givenBack.length > 0 ? { givenBack } : {}),
+  };
 };
 
 /**
@@ -471,11 +508,10 @@ export const stepServeQueue = (
     (o) => o.phase === "taking_payment" || o.phase === "reaching_under" || o.phase === "sliding",
   );
 
-  // Start the next queued serve only at a level-1 talk gap, never while dealing, and never after night over;
-  // but an order paid for and then held by the cap (settleTakingPayment) is still owed, night over or not.
-  const owed = buying.queue.some((o) => o.phase === "waiting" && o.paid);
+  // Start the next queued serve only at a level-1 talk gap, never while dealing, and never after night over: at
+  // the night's end no order is left to begin (settleTakingPayment: the unpaid are dropped, the paid given back).
   // Nor while his hand takes a thing off the table (B930, 2): one thing at a time.
-  if (!active && !gate.takeOffRuns && !gate.level1TalkActive && !gate.salDealing && (!gate.nightOver || owed)) {
+  if (!active && !gate.takeOffRuns && !gate.level1TalkActive && !gate.salDealing && !gate.nightOver) {
     while (true) {
       const nextIdx = buying.queue.findIndex((o) => o.phase === "queued" || o.phase === "waiting");
       if (nextIdx < 0) break;
@@ -617,7 +653,8 @@ export const stepServeQueue = (
   buying.queue = buying.queue.filter((o) => o.phase !== "delivered");
 
   const out: ServeStepOutput = waits ? { sounds, events, spends, delivered, evictedUids, waits } : { sounds, events, spends, delivered, evictedUids };
-  return full.length > 0 ? { ...out, full } : out;
+  const withFull: ServeStepOutput = full.length > 0 ? { ...out, full } : out;
+  return settled.givenBack ? { ...withFull, givenBack: settled.givenBack } : withFull;
 };
 
 /**
