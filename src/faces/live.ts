@@ -345,6 +345,26 @@ export const UPWARD_HEAD_SHARE = 0.5;
 /** B1771 (3) / B1811 (4): Cap the head's whole downward pitch (body pose + our look) to <= 30.0 deg below level. */
 export const MAX_DOWN_HEAD_PITCH_DEG = 30.0;
 
+/**
+ * B1815 (3): Per-man downward head-pitch cap (whole pitch = body + head, deg) while a laugh's jaw is open.
+ * Sal's scene's builder MEASURED -2.0 deg (2.0 deg above level) at jawOpen=0.55 for <= 12.0 mm collar/tie
+ * yield on both rough and film. Eased smoothly by jawOpen / jawRef (0.45 = Sal's laugh peak) so rest and
+ * jawOpen=0 keep MAX_DOWN_HEAD_PITCH_DEG (30.0 deg) while peak laugh jaw lifts the head to -2.0 deg.
+ */
+export const LAUGH_DOWN_HEAD_PITCH_CAP_BY_MAN: Partial<
+  Record<ManName, { capDeg: number; jawRef: number }>
+> = {
+  Sal: { capDeg: -2.0, jawRef: 0.45 },
+};
+
+export const downHeadPitchCapDeg = (man: ManName, jawOpen: number, laughActive: boolean): number => {
+  if (!laughActive || jawOpen <= 0) return MAX_DOWN_HEAD_PITCH_DEG;
+  const rule = LAUGH_DOWN_HEAD_PITCH_CAP_BY_MAN[man];
+  if (!rule) return MAX_DOWN_HEAD_PITCH_DEG;
+  const t = clamp(jawOpen / rule.jawRef, 0, 1);
+  return MAX_DOWN_HEAD_PITCH_DEG + (rule.capDeg - MAX_DOWN_HEAD_PITCH_DEG) * t;
+};
+
 const headShareOf = (g: number, comfort: number, max: number, share: number): number => {
   const mag = Math.abs(g);
   return Math.sign(g) * Math.min(max, Math.max(share * mag, mag - comfort));
