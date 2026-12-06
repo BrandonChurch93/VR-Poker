@@ -745,3 +745,25 @@ row gap 0.06 (the badge then meets the picture: 178.6 against 177.7 px).
 
 The fingers while the card is taken up and laid down (ticks 79 to 180 and 570 to 633) lie elsewhere (the skeleton's
 second joint as high as v 0.330 at tick 120): the band is for the hold, not for those two moves.
+
+## The band's commit 58d0eec5 on the two merges (B446's form), read 03:00 to 03:22 UTC
+
+MEASURED, code commit 58d0eec5c02ca24aeab0a15389a35721a1eac846, the tree clean (0 lines of `git status --short`)
+before each run:
+
+| tree | tsc | three whole-night files | nine talk files | the shop's files |
+|---|---|---|---|---|
+| 58d0eec5 itself | 0 (working tree) | | | 47 files, 559 of 559, 176.93 s |
+| scratch merge 08a382f1430c42e1eb44bc4731c4a3cd3c4bd8ee = 58d0eec5 + fd6285a43d3bc3f9c0536b1be5f0667ab40278a9 | 0 | 22 of 22, 125.42 s | 160 of 160, 337.41 s | |
+| scratch merge 93d3a430416a7baaa940e9fa44925c8cd7bf7caf = the heads' merge 4 2a4d43b1e98d311618a218b6aa3582821b6976ff + 58d0eec5 | 0 | 22 of 22, 124.42 s | 160 of 160, 343.16 s | 559 of 559, 175.04 s |
+
+Expected failures 0 and skips 0 in each of those logs. No merge conflicted.
+
+Files outside the shop's that name the house card (tests/hands.*, tests/table.*, tests/capture.focus.test.ts,
+src/capture/, src/ui/system.ts) were searched on fd6285a4, on the heads' merge 4 and on the join's a7c3363c for a
+tile's place, a uv or the in-hand take: none holds one. No pinned chain of another builder's moved: the three
+whole-night files and the nine talk files are 22 of 22 and 160 of 160 as they were on 888998ea.
+
+The heads' branch moved at 03:10:29 UTC to merge 5, 2972d7f641602dca21482c2c900432ae8994a143 (Sal's head, his
+man.ts, wear.ts, places.json and five test files). The pictures are drawn from it, before and after, and the
+tests are read again on it; the numbers are in the next section.
