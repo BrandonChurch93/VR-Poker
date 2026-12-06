@@ -14,17 +14,18 @@ import numpy as np
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'ears_tripo'))
 ap = argparse.ArgumentParser(); ap.add_argument('--mask'); ap.add_argument('--out'); ap.add_argument('--json'); ap.add_argument('--dir'); ap.add_argument('--kinds'); ap.add_argument('--frames'); ap.add_argument('--maskKind', default='mask')
-ap.add_argument('--by', default='8,16,32'); ap.add_argument('--inside', type=int, default=2); ap.add_argument('--name', default='{kind}.rough.x1.rest.{frame}.png'); ap.add_argument('--heat'); ap.add_argument('--heatBy', type=float, default=16.0)
+ap.add_argument('--wildOver', type=float, default=20000.0); ap.add_argument('--by', default='8,16,32'); ap.add_argument('--inside', type=int, default=2); ap.add_argument('--name', default='{kind}.rough.x1.rest.{frame}.png'); ap.add_argument('--heat'); ap.add_argument('--heatBy', type=float, default=16.0)
 a = ap.parse_args(); TOOL = 'pipeline/look/bench/donnie_hair/tools/clip_flicker.py'
 if a.mask:
     import ear_glbio as g
     from hair_normal_bake import cover
     J, B = g.load(a.mask); M = g.read_mesh(J, B, 'head'); T = M['T']; UV = M['UV']; part = M['part'].ravel(); mat = J['materials'][g.mesh(J, B, 'head')[1]['material']]
     ci = J['textures'][mat['pbrMetallicRoughness']['baseColorTexture']['index']]['source']; v = J['bufferViews'][J['images'][ci]['bufferView']]; S = Image.open(io.BytesIO(bytes(B[v['byteOffset']:v['byteOffset'] + v['byteLength']]))).size[0]
-    hair = (part[T] == 6).all(1); who, _ = cover(UV, T, np.where(hair)[0], S, slack=0.5); whoO, _ = cover(UV, T, np.where(~hair)[0], S); pic = np.zeros((S, S, 3), np.uint8); sel = (who >= 0) & (whoO < 0); pic[sel] = (255, 0, 255)
+    hair = (part[T] == 6).all(1); uu = UV[T] * S; rowTexels = np.abs((uu[:, 1, 0] - uu[:, 0, 0]) * (uu[:, 2, 1] - uu[:, 0, 1]) - (uu[:, 2, 0] - uu[:, 0, 0]) * (uu[:, 1, 1] - uu[:, 0, 1])) / 2; wild = ~hair & (rowTexels > a.wildOver)      # rows that are not hair and whose unwrapping covers over --wildOver texels (a broken unwrapping, SEEN in Vince's film head: 38 rows across the whole picture) do not hide the hair's texels
+    who, _ = cover(UV, T, np.where(hair)[0], S, slack=0.5); whoO, _ = cover(UV, T, np.where(~hair & ~wild)[0], S); pic = np.zeros((S, S, 3), np.uint8); sel = (who >= 0) & (whoO < 0); pic[sel] = (255, 0, 255)
     bio = io.BytesIO(); Image.fromarray(pic).save(bio, 'PNG', optimize=True); png = bio.getvalue(); B2 = bytearray(B) + b'\x00' * ((-len(B)) % 4); J['bufferViews'].append({'buffer': 0, 'byteOffset': len(B2), 'byteLength': len(png)}); B2.extend(png)
     J['images'][ci]['bufferView'] = len(J['bufferViews']) - 1; J['images'][ci]['mimeType'] = 'image/png'; g.save(a.out, J, B2)
-    out = {'tool': TOOL, 'head': os.path.basename(a.mask), 'headSha256': hashlib.sha256(open(a.mask, 'rb').read()).hexdigest(), 'allHairRows': int(hair.sum()), 'rows': int(len(T)), 'picture': S, 'texelsMagenta': int(sel.sum()),
+    out = {'tool': TOOL, 'head': os.path.basename(a.mask), 'headSha256': hashlib.sha256(open(a.mask, 'rb').read()).hexdigest(), 'allHairRows': int(hair.sum()), 'rows': int(len(T)), 'picture': S, 'texelsMagenta': int(sel.sum()), 'rowsNotHairWhoseUnwrappingCoversOver': a.wildOver, 'thoseRowsLeftOut': [int(x) for x in np.where(wild)[0]], 'theirTexels_least_most': [round(float(rowTexels[wild].min()), 0), round(float(rowTexels[wild].max()), 0)] if wild.any() else None,
            'note': 'a texel is magenta when an all-hair row covers it (half a texel of slack) and no other row does; every other texel black. The copy is for drawing a mask only.', 'maskCopy': os.path.basename(a.out), 'maskCopySha256': hashlib.sha256(open(a.out, 'rb').read()).hexdigest()}
 else:
     import scipy.ndimage as nd

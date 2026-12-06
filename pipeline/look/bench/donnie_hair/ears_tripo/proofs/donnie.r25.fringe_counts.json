@@ -1,0 +1,135 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/fringe_counts.py",
+ "box": {
+  "x0_y0_x1_y1_mm": [
+   -56.0,
+   58.0,
+   56.0,
+   100.0
+  ],
+  "zOverMm": -40.0
+ },
+ "hisFile": {
+  "rows": 67623,
+  "points": 35554,
+  "rowsSideMm_10th_middle_90th": [
+   0.22,
+   0.38,
+   0.76
+  ],
+  "areaMm2": 4903.0,
+  "outline": {
+   "sides": 2499,
+   "lengthMm": 1321.9,
+   "aSidesLengthMm_10th_middle_90th": [
+    0.24,
+    0.46,
+    0.93
+   ]
+  },
+  "allHisHairRows": 2299051
+ },
+ "heads": {
+  "rough_4331d1cb": {
+   "rows": 147,
+   "points": 108,
+   "rowsSideMm_10th_middle_90th": [
+    3.05,
+    13.18,
+    25.05
+   ],
+   "areaMm2": 5681.0,
+   "outline": {
+    "sides": 29,
+    "lengthMm": 497.7,
+    "aSidesLengthMm_10th_middle_90th": [
+     3.82,
+     17.08,
+     30.47
+    ]
+   },
+   "file": "donnie-head.rough.glb",
+   "sha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+   "allHairRowsOfTheHead": 2728,
+   "hisRowsToOneOfItsRows": 460.0,
+   "hisOutlineSidesToOneOfIts": 86.2,
+   "hisFringeAgainstIt": {
+    "hisPointsInTheBox": 35554,
+    "ofThemWithin15MmOfItsFringe": 35554,
+    "theyStandOffMm_middle_90th_most": [
+     0.48,
+     1.19,
+     6.67
+    ],
+    "hisNormalAgainstItsRowsDeg_10th_middle_90th": [
+     8.16,
+     30.27,
+     77.92
+    ]
+   },
+   "itsNormalPictureInTheFringe": {
+    "picturePx": 1024,
+    "texelsOfTheFringesRows": 2144,
+    "ofThemUnlikeTexels": 2128,
+    "texelsAMm2": 0.377,
+    "mmATexel": 1.628,
+    "thePictureTurnsTheRowsNormalDeg_10th_middle_90th": [
+     6.99,
+     31.81,
+     73.32
+    ]
+   }
+  },
+  "film_ofTheGameTree_4bd5686b": {
+   "file": "donnie-head.film.glb",
+   "sha256": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
+   "notRead": "its head draw carries no _PART marks: the hair rows cannot be told"
+  }
+ },
+ "pieces": {
+  "filmPiece": {
+   "rows": 816,
+   "points": 506,
+   "rowsSideMm_10th_middle_90th": [
+    1.7,
+    5.12,
+    10.04
+   ],
+   "areaMm2": 5335.0,
+   "outline": {
+    "sides": 51,
+    "lengthMm": 302.6,
+    "aSidesLengthMm_10th_middle_90th": [
+     3.63,
+     5.31,
+     9.95
+    ]
+   },
+   "file": "hair_film.npz",
+   "frame": "donnie.film",
+   "allItsRows": 21239
+  },
+  "roughPiece": {
+   "rows": 112,
+   "points": 83,
+   "rowsSideMm_10th_middle_90th": [
+    4.75,
+    13.87,
+    25.06
+   ],
+   "areaMm2": 4873.0,
+   "outline": {
+    "sides": 14,
+    "lengthMm": 231.9,
+    "aSidesLengthMm_10th_middle_90th": [
+     7.82,
+     16.35,
+     24.15
+    ]
+   },
+   "file": "hair_rough.npz",
+   "frame": "donnie.rough",
+   "allItsRows": 2861
+  }
+ }
+}

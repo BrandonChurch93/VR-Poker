@@ -115,4 +115,4 @@ if a.boundStill and a.trialStill:
         pic.save(a.marks, quality=90); out['marks'] = os.path.basename(a.marks)
 rows_ = [k for k in out if k.startswith('R')]; out['theRow'] = {k: out[k].get('meetsTheBar') for k in rows_}; out['everyLineMeetsItsBar'] = bool(len(rows_) == 4 and all(out[k].get('meetsTheBar') for k in rows_))
 if a.json: json.dump(out, open(a.json, 'w'), indent=1)
-print(json.dumps({k: (out[k] if k in ('theRow', 'everyLineMeetsItsBar', 'places', 'strands') else None) for k in ('strands', 'places', 'theRow', 'everyLineMeetsItsBar')}))
+print(json.dumps({k: out.get(k) for k in ('strands', 'places', 'theRow', 'everyLineMeetsItsBar')}))
