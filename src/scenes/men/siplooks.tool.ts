@@ -1,6 +1,7 @@
 // The looks his sips stand at, counted over walked nights (the lead's B1467 (1)(a), B1574 (3), Dec 6, 2026).
 //
 //   npx tsx src/scenes/men/siplooks.tool.ts [--tier film|rough] [--man Vince|Donnie] [--seeds 1,2,3] [--dir <folder holding <man>-body.<tier>.glb>]
+//   npx tsx src/scenes/men/siplooks.tool.ts --tier film --write   (both men, seeds 1 to 10, the tree's bodies: the count to siplooks.rows.json)
 //
 // sipyaw.tool.ts reads the sips at 13 turns of the look's shoulders from -20 to 20 degrees, and some of its far rows
 // read (a hand in the standing glass, wrist steps over 60 mm). This tool counts how far the look's shoulders stand
@@ -11,8 +12,25 @@
 // and the glass hand's points more than 2 mm inside his standing glass on every step up to the grab (the night
 // tool's reading, wall and hollow apart).
 // It is NOT the night tool's night: no table, no other man is drawn, and the ticks of a seed differ from
-// glassnight.tool.ts's. It is a count of looks, not a proof of a night. It writes nothing and has no bar.
+// glassnight.tool.ts's. It is a count of looks, not a proof of a night. It has no bar.
+// With `--write` (the lead's B1582 (4)) the count goes to src/scenes/men/siplooks.rows.json, one row a night (ten a man and
+// tier), with the sha256 of the body files and of the sound's list it read, so that it can be made again by the same command
+// after the men's files change and the two files laid side by side. The file holds the tiers that run read and no other.
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
+const COUNTS: unknown[] = [];
+const sha256 = (file: string): string => createHash("sha256").update(readFileSync(file)).digest("hex");
+const r2 = (x: number): number => Math.round(x * 100) / 100;
+const span = (xs: number[]): { least: number | null; most: number | null } => (xs.length ? { least: r2(Math.min(...xs)), most: r2(Math.max(...xs)) } : { least: null, most: null });
+const counted = (sips: any[]) => ({
+  sips: sips.length,
+  yawAtFirstStep: span(sips.map((x) => x.yaw0)),
+  lookOwnYawInsideASip: span(sips.map((x) => x.raw ?? 0)),
+  sipsWhereTheLookOwnYawPasses12: sips.filter((x) => Math.abs(x.raw ?? 0) >= 12).length,
+  sipsWithAHandPointInTheStandingGlass: sips.filter((x) => x.wall + x.hollow > 0).length,
+  handDeepestMm: Math.round(Math.max(0, ...sips.map((x) => x.mm)) * 10) / 10,
+});
 const main = async () => {
   const arg = (name: string): string | undefined => {
     const i = process.argv.indexOf(name);
@@ -22,7 +40,19 @@ const main = async () => {
   const tree = T.replace(/\/src$/, "");
   const dir = arg("--dir");
   const only = arg("--man") ? [arg("--man") as string] : [];
+  const write = process.argv.includes("--write");
+  if (write && (only.length || dir || process.argv.includes("--seeds"))) throw new Error("--write reads both men over seeds 1 to 10 from the tree's bodies: no --man, --seeds or --dir with it");
   for (const tier of arg("--tier") ? [arg("--tier") as string] : ["rough", "film"]) await read(T, tree, tier, only, dir);
+  if (!write) return;
+  const list = "public/audio/manifest.json";
+  const out = {
+    about: "Made by `npx tsx src/scenes/men/siplooks.tool.ts [--tier film|rough] --write`. Do not edit by hand. A COUNT, NOT A PROOF: over walked nights (the engine alone, startNight night.first, autoplay, the sound's list read; not the night tool's night), for every sip that ran, the look's shoulders' yaw in degrees at the sip's first drawn step, the look's own yaw farthest from 0 on any step where some of it is on (the sip's share put back), and the glass hand's points more than 2 mm inside his standing glass up to the grab. One row a night in `nights`.",
+    list: { file: list, sha256: sha256(`${tree}/${list}`) },
+    counts: COUNTS,
+  };
+  const file = `${T}/scenes/men/siplooks.rows.json`;
+  writeFileSync(file, `${JSON.stringify(out, null, 1)}\n`);
+  console.log(`written ${file.replace(`${tree}/`, "")}: ${COUNTS.length} counts`);
 };
 const read = async (T: string, tree: string, tier: string, only: string[], dir: string | undefined) => {
   const THREE = await import("three");
@@ -94,6 +124,7 @@ const read = async (T: string, tree: string, tier: string, only: string[], dir: 
     const SEEDS = (at0 >= 0 ? process.argv[at0 + 1] ?? "" : "1,2,3,4,5,6,7,8,9,10").split(",").map(Number);
     if (!SEEDS.length || SEEDS.some((x) => !Number.isFinite(x))) throw new Error("--seeds is a list of numbers, as 1,2,3");
     const all: any[] = [];
+    const nights: unknown[] = [];
     for (const seed of SEEDS) {
     const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
     night.engine.step(k);
@@ -170,7 +201,9 @@ const read = async (T: string, tree: string, tier: string, only: string[], dir: 
     console.log(`NIGHT ${who} ${tier} seed ${seed}: ${ticks} ticks, sips ${sipsOf.length}`);
     for (const x of sipsOf) console.log(`  SIP seed ${x.seed} tick ${x.tick} ${x.name}: steps drawn to ${x.last}; shoulders' yaw at its first step ${x.yaw0.toFixed(2)}, at step 9 ${(x.yaws[9] ?? NaN).toFixed(2)}; the look's own shoulders' yaw (the sip's share put back) farthest from 0 on any step where some of it is on: ${(x.raw ?? 0).toFixed(2)} (step ${x.rawAt ?? -1}); the hand in his standing glass up to the grab: wall ${x.wall}, hollow ${x.hollow}, deepest ${x.mm.toFixed(1)} mm${x.at ? ` (${x.at})` : ""}`);
     all.push(...sipsOf);
+    nights.push({ seed, ticks, ...counted(sipsOf) });
     }
+    COUNTS.push({ man: who, tier, body: { file: `${low}-body.${tier}.glb`, sha256: sha256(`${dirOf(low)}/${low}-body.${tier}.glb`) }, seeds: SEEDS, ...counted(all), nights });
     const ys = all.map((x) => x.yaw0);
     const n = (f: (y: number) => boolean) => ys.filter(f).length;
     console.log(`ALL ${who} ${tier}: seeds ${SEEDS.join(", ")}; sips ${all.length}; the shoulders' yaw at a sip's first step from ${Math.min(...ys).toFixed(2)} to ${Math.max(...ys).toFixed(2)} degrees; at 12 or over ${n((y) => y >= 12)}, at 16 or over ${n((y) => y >= 16)}, at 19.9 or over ${n((y) => y >= 19.9)}; at -12 or under ${n((y) => y <= -12)}, at -16 or under ${n((y) => y <= -16)}, at -19.9 or under ${n((y) => y <= -19.9)}; the largest at step 9: ${Math.max(...all.map((x) => x.yaws[9] ?? -Infinity)).toFixed(2)}, the least ${Math.min(...all.map((x) => x.yaws[9] ?? Infinity)).toFixed(2)}; the look's own yaw farthest from 0 inside a sip: ${Math.max(...all.map((x) => x.raw ?? 0)).toFixed(2)} and ${Math.min(...all.map((x) => x.raw ?? 0)).toFixed(2)}, sips where it passes 12 either way: ${all.filter((x) => Math.abs(x.raw ?? 0) >= 12).length}; sips with a point of the hand more than 2 mm inside the standing glass: ${all.filter((x) => x.wall + x.hollow > 0).length}; the deepest ${Math.max(0, ...all.map((x) => x.mm)).toFixed(1)} mm`);
