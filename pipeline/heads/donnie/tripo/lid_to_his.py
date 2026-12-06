@@ -8,9 +8,11 @@ What it reads, as lid_teeth.py does: straight from the front, the balls at rest,
 box at --step-mm. A column's lower edge is the lowest place where the ball is the nearest surface: once against the tier's skin, once
 against his file's surface placed in the head's frame (his_surface.py). Only columns from --from-mm to --to-mm of the ball's middle count.
 What it writes: a point of the head's skin (_PART 0 alone; the mouth's inside 1 to 5 and the hair 6 are not touched) that lies under the
-ball's middle, in front of the ball, and more than --over-mm above HIS lower edge in its column goes back (-z) at rest to --clear-mm
-behind the ball's front at its place. It then reads again, up to --rounds times. So that a shut eye stays shut, the same point's move in
-that side's eyeBlink shape gets the same length forward (+z): at eyeBlink 1 the point stands where it stood. No normal, no colour, no
+ball's middle, in front of the ball, and more than --over-mm above HIS lower edge in its column is moved at rest: with --how back it goes
+back (-z) to --clear-mm behind the ball's front at its own place; with --how down (the default) it goes straight down (-y) to his lower
+edge in its column and there to --clear-mm behind the ball's front, so the skin below it meets the ball at his line. It then reads again,
+up to --rounds times. So that a shut eye stays shut, the same point's move in that side's eyeBlink shape gets the opposite of the rest's
+move: at eyeBlink 1 the point stands where it stood. No normal, no colour, no
 triangle, no other shape and no other draw is written.
 The report says per round and eye: how far the tier's lower edge stands above his at most and where, the median, the columns standing
 0.5 mm or more above his, the edge's own greatest step (lid_teeth.py's reading, window 5.4 mm), and the points set back; then the ball's
@@ -25,7 +27,7 @@ from lid_clear import raster
 ap = argparse.ArgumentParser()
 for k in ('glb', 'his', 'place', 'out', 'report'): ap.add_argument('--' + k, required=True)
 for k, d in (('over-mm', 0.3), ('clear-mm', 0.3), ('step-mm', 0.1), ('from-mm', -13.0), ('to-mm', 13.0)): ap.add_argument('--' + k, type=float, default=d)
-ap.add_argument('--rounds', type=int, default=6); a = ap.parse_args()
+ap.add_argument('--rounds', type=int, default=6); ap.add_argument('--how', default='down', choices=['down', 'back']); a = ap.parse_args()
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest(); step = a.step_mm / 1000.0; half = 27; skip = 15
 J, B = glbedit.load(a.glb); m = glbedit.read(J, B, 'head'); names = list(m['names']); P = np.asarray(m['P'], np.float64).copy(); S = np.asarray(m['S'], np.float64).copy(); P0, S0 = P.copy(), S.copy()
 part = np.asarray(m['part']).reshape(-1).round().astype(int) if m.get('part') is not None else np.zeros(len(P), int)
@@ -44,7 +46,7 @@ def read(side):
 def seen(Q): return {s: int(lows(s, Q, I)[1].sum()) for s in ('L', 'R')}
 blink = lambda: P + off + S[names.index('eyeBlinkLeft')] + S[names.index('eyeBlinkRight')]
 out = dict(tool='pipeline/heads/donnie/tripo/lid_to_his.py', read=dict(file=os.path.basename(a.glb), sha256=sha(a.glb), bytes=os.path.getsize(a.glb)), his=how, overMm=a.over_mm, clearMm=a.clear_mm, stepMm=a.step_mm, columnsFromToMm=[a.from_mm, a.to_mm],
-           ballsPlacesSeenAtEyeBlink1Before=seen(blink()), rounds=[], pointsSetBack={})
+           ballsPlacesSeenAtEyeBlink1Before=seen(blink()), rounds=[], pointsSetBack={}, how=a.how, pointsSetBackSays='each moved point with its rest move in mm [x, y, z]')
 for rnd in range(a.rounds + 1):
     row = {}; moved = 0
     for side in ('L', 'R'):
@@ -57,8 +59,8 @@ for rnd in range(a.rounds + 1):
             cx = int((q[0] - x0) / step); cy = int((q[1] - y0) / step); xm = (q[0] - e['ecx']) * 1000
             if cx not in HIS[side] or not (a.from_mm <= xm <= a.to_mm) or e['ze'][cy, cx] < -1e8 or q[2] <= e['ze'][cy, cx]: continue
             if (cy - HIS[side][cx]) * a.step_mm <= a.over_mm: continue
-            back = q[2] - (e['ze'][cy, cx] - a.clear_mm / 1000.0); P[p, 2] -= back; S[names.index(BL[side])][p, 2] += back; n += 1
-            out['pointsSetBack'].setdefault(side, {}); out['pointsSetBack'][side][str(int(p))] = round(out['pointsSetBack'][side].get(str(int(p)), 0) + back * 1000, 3)
+            ty = HIS[side][cx] if a.how == 'down' else cy; d = np.array([0.0, (y0 + (ty + 0.5) * step) - q[1] if a.how == 'down' else 0.0, (e['ze'][ty, cx] - a.clear_mm / 1000.0) - q[2]])
+            P[p] += d; S[names.index(BL[side])][p] -= d; n += 1; out['pointsSetBack'].setdefault(side, {}); was = np.array(out['pointsSetBack'][side].get(str(int(p)), [0, 0, 0])); out['pointsSetBack'][side][str(int(p))] = [round(float(v), 3) for v in was + d * 1000]
         row[side]['pointsSetBack'] = n; moved += n
     out['rounds'].append(row)
     if not moved: break
