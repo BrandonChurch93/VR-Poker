@@ -1877,3 +1877,31 @@ Free disk 2643 MB. Heads' hash drawn from: no picture drawn in this stretch; the
   bought things' shapes drawn 22 without the shape, 2 with it (8,513 corners, 7,254 triangles in the one shape; it was
   8 with it). Every pixel UNKNOWN: the draws wait for the read to leave the machine.
 - B1549 (3): the one-line trace waits for the read's end, as ordered.
+
+## 8:18 AM MT, Dec 6 — heartbeat (notes only; no code in this commit)
+
+- Free disk: 1617 MB (MEASURED, df).
+- Heads: the draws below come from scratch merges holding the heads' bf79c0dd (merge 22); no man's head is in any of them
+  (the seat's view of the table's top, no man in the room).
+- NO MONEY (B1537 (3)) is on this branch as merge c54bb925 (pushed 15:10:02 UTC), named to the joiner. MEASURED, tree
+  clean, 0 skipped, 0 expected failures: on d837af4e (1c20e30c + next12 1448b445 + seed 3's pin patch) tsc 0; three
+  whole-night files 23 of 23, 127.31 s; tests/talk* 168 of 168, 329.17 s; the shop's 53 files 627 of 627, 277.71 s;
+  men.rowswhole, men.cuts, table.takeoff, table.tier-and-engine, scene.sal.serve, scene.sal.joined 83 of 83, 228.02 s.
+  On df204993 (+ the heads' bf79c0dd): tsc 0; 23 of 23, 126.54 s; 168 of 168, 329.37 s; 627 of 627, 246.45 s; 83 of 83,
+  226.89 s. NOT read on the join's next13.
+- Step B, first form (one sheet of 640 x 768, the pictures side by side, each edge repeated 32 texels; local commit
+  91cc8fff, never pushed). Drawn from scratch b0ff8e9d (91cc8fff + next12 + pin + heads' bf79c0dd), rough tier, from the
+  seat, 21 things at rest, the one shape against the things drawn by themselves. MEASURED, the bar of B1427 (3) NOT MET:
+  lamp on 428 pixels differ, largest 24 levels, 306 over 6; lamp out 419 pixels differ, largest 4 levels, 0 over 6. All
+  lie on a one-pixel line around the three labels seen (box 357..654 x 409..547). Cause, READ: at a label's edge pixel
+  the uv run outside 0..1; a picture alone repeats each smaller copy's own edge texel, the sheet's margin repeats the
+  full-size edge column, so the smaller copies differ there. MEASURED beside it: the die's join of one changes 0 pixels
+  in both lamps ("off" with Step B against "off" before it, drawn from df204993).
+- Step B, second form (local commit 9c8305fa, NOT PUSHED): no sheet; the labels in one array of pictures (4 layers of
+  256 x 160), the die's faces a picture of 384 x 256, each a copy of the picture's own texels with its own edges; the
+  thing's uv untouched; a number at each corner says which picture its thing reads. MEASURED on the dev tree alone, no
+  page: tsc 0; tests/shop.onestill 20 of 20, tests/shop.roughthing 10 of 10; shapes 22 to 2 with 21 things at rest
+  (8,513 corners, 7,254 triangles; 2,090 corners of 6 things read a picture). Every pixel UNKNOWN: its rough draws are
+  running from scratch 00bc9bbb (9c8305fa + next12 + pin + heads' bf79c0dd).
+- The one-line trace (B1549 (3)) was sent at 8:10 AM MT. The rows for the ear wait for the sound's commit of G1.02.
+- The 11 unserved orders: by sight MEASURED in tests/shop.nomoney.test.ts (11 of 11); by ear UNKNOWN.
