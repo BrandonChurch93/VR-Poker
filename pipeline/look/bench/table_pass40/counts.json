@@ -1,0 +1,106 @@
+{
+ "left": {
+  "tree": {
+   "commit": "e702483317c7134470401cfa0e38b6f39f859a2b",
+   "parents": [
+    "3c156fc53186b8a5b406e400af70e36584b54410",
+    "185cca8e4e7472a788af177cdc986d5127c746b4"
+   ],
+   "made": "Dec 6, 2026, 1:28 AM MT"
+  },
+  "note": "scratch merge, never pushed: the heads' 3c156fc5 with the table's 185cca8e (before step (b))"
+ },
+ "right": {
+  "tree": {
+   "commit": "e334d4e5acd23719cab561cf4bb0ad30d57dcec1",
+   "parents": [
+    "3c156fc53186b8a5b406e400af70e36584b54410",
+    "3875eb2a9dc7da1760cea0015e0bd88565211716"
+   ],
+   "made": "Dec 6, 2026, 1:30 AM MT"
+  },
+  "note": "scratch merge, never pushed: the heads' 3c156fc5 with the table's 3875eb2a (step (b), code 10da148f)"
+ },
+ "heads": "3c156fc53186b8a5b406e400af70e36584b54410",
+ "readFrom": "the PNG stills of draw.sh (out/work, not in the repo); their sha256 beside each count",
+ "stills": {
+  "v1_lamp1": {
+   "pixels": 921600,
+   "differ": 0,
+   "differByMoreThan2Of255": 0,
+   "differByMoreThan8Of255": 0,
+   "largestOf255": 0,
+   "boxOfTheDifferent": null,
+   "leftSha256": "756e72302b4b85784ab2525bcaa1bb4bd250e2add6ab5e32f4c6a3313e5d0a43",
+   "rightSha256": "756e72302b4b85784ab2525bcaa1bb4bd250e2add6ab5e32f4c6a3313e5d0a43"
+  },
+  "v1_lamp0": {
+   "pixels": 921600,
+   "differ": 1,
+   "differByMoreThan2Of255": 1,
+   "differByMoreThan8Of255": 0,
+   "largestOf255": 4,
+   "boxOfTheDifferent": [
+    254,
+    677,
+    255,
+    678
+   ],
+   "leftSha256": "cc402766734c42ec322df18962a76bee97fa37cb016e331e0cb5aafa519887d9",
+   "rightSha256": "b5b98c2a5374219834ad8c3d9be8eb130e82514b39e525173d8f052fcbcd9554"
+  },
+  "v2_lamp1": {
+   "pixels": 921600,
+   "differ": 0,
+   "differByMoreThan2Of255": 0,
+   "differByMoreThan8Of255": 0,
+   "largestOf255": 0,
+   "boxOfTheDifferent": null,
+   "leftSha256": "3389fb72fa976aab3f707bdd9c5ffb9593c88273a6e0908e4134342a44255a59",
+   "rightSha256": "3389fb72fa976aab3f707bdd9c5ffb9593c88273a6e0908e4134342a44255a59"
+  },
+  "v3_lamp1": {
+   "pixels": 921600,
+   "differ": 0,
+   "differByMoreThan2Of255": 0,
+   "differByMoreThan8Of255": 0,
+   "largestOf255": 0,
+   "boxOfTheDifferent": null,
+   "leftSha256": "bafc3a784c71398756a2d0842d3b95870a80bdc64e008128b78bd487346c57d8",
+   "rightSha256": "bafc3a784c71398756a2d0842d3b95870a80bdc64e008128b78bd487346c57d8"
+  },
+  "nearl_lamp1": {
+   "pixels": 921600,
+   "differ": 0,
+   "differByMoreThan2Of255": 0,
+   "differByMoreThan8Of255": 0,
+   "largestOf255": 0,
+   "boxOfTheDifferent": null,
+   "leftSha256": "e7df697cb56f16ef9bd6c1f31f80f8003746a3a1f91ca2898f54f70987ebcd84",
+   "rightSha256": "e7df697cb56f16ef9bd6c1f31f80f8003746a3a1f91ca2898f54f70987ebcd84"
+  },
+  "nearr_lamp1": {
+   "pixels": 921600,
+   "differ": 0,
+   "differByMoreThan2Of255": 0,
+   "differByMoreThan8Of255": 0,
+   "largestOf255": 0,
+   "boxOfTheDifferent": null,
+   "leftSha256": "940e20e2d80f247b2190f086937505b0079403bcda34d4d42c50ed4868142d63",
+   "rightSha256": "940e20e2d80f247b2190f086937505b0079403bcda34d4d42c50ed4868142d63"
+  },
+  "v1_lamp1, the left tree drawn twice": {
+   "pixels": 921600,
+   "differ": 1,
+   "differByMoreThan2Of255": 1,
+   "differByMoreThan8Of255": 0,
+   "largestOf255": 8,
+   "boxOfTheDifferent": [
+    782,
+    450,
+    783,
+    451
+   ]
+  }
+ }
+}

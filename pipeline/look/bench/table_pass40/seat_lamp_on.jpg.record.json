@@ -1,0 +1,33 @@
+{
+ "what": "the seat view (room.v1), lamp on: the player's money and his roll; Vince's money, his roll and the keys; Sal's money; the pot and the dice; Donnie's money; the lighter, each at 3x, top to bottom; the left tree's still on the left, the right tree's on the right",
+ "left": {
+  "tree": {
+   "commit": "e702483317c7134470401cfa0e38b6f39f859a2b",
+   "parents": [
+    "3c156fc53186b8a5b406e400af70e36584b54410",
+    "185cca8e4e7472a788af177cdc986d5127c746b4"
+   ],
+   "made": "Dec 6, 2026, 1:28 AM MT"
+  },
+  "note": "scratch merge, never pushed: the heads' 3c156fc5 with the table's 185cca8e (before step (b))"
+ },
+ "right": {
+  "tree": {
+   "commit": "e334d4e5acd23719cab561cf4bb0ad30d57dcec1",
+   "parents": [
+    "3c156fc53186b8a5b406e400af70e36584b54410",
+    "3875eb2a9dc7da1760cea0015e0bd88565211716"
+   ],
+   "made": "Dec 6, 2026, 1:30 AM MT"
+  },
+  "note": "scratch merge, never pushed: the heads' 3c156fc5 with the table's 3875eb2a (step (b), code 10da148f)"
+ },
+ "commit": "e334d4e5acd23719cab561cf4bb0ad30d57dcec1",
+ "tier": "rough",
+ "format": "1280x720",
+ "preset": "hand.before-draw",
+ "frame": 33,
+ "heads": "3c156fc53186b8a5b406e400af70e36584b54410",
+ "madeBy": "pipeline/look/bench/table_pass40/draw.sh in each tree, then sheets.py",
+ "numbers": "none is read from this JPEG's pixels; counts.json is read from the PNG stills"
+}

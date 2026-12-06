@@ -280,32 +280,47 @@ describe("where the house card rests", () => {
     const bad: string[] = [];
     let runs = 0;
     let longestSlide = 0;
+    // Each place twice. "fly": dropped by the table's physics alone (things.ts, letFly), every run held to the slip
+    // speed as before. "release": let go by the player's hand (queries.ts, release), which since B1295, 3 does not
+    // let the card come down on a lying thing or beside a standing one: where its slide would, it goes a computed
+    // way instead (letgo.ts), held here to 60 mm a tick; where it slides, to the slip speed as before.
+    const byHand = { slid: 0, way: 0 };
+    for (const via of ["fly", "release"] as const)
     for (const radius of [TABLE.feltRadius + 0.001, 0.52, 0.55, 0.58, TABLE.radius - 0.001]) {
       for (const angle of [0.3, 1.2, 2.2, 3.6, 4.4, 5.5]) {
         for (const yaw of [0, 0.7, Math.PI / 2]) {
           for (const height of [0, 0.15]) {
             const { things, step } = makeWorld();
             const t = thingById(things, "house_card")!;
-            const label = `radius ${radius} angle ${angle} yaw ${yaw} height ${height}`;
+            const label = `${via}: radius ${radius} angle ${angle} yaw ${yaw} height ${height}`;
             const x = Math.cos(angle) * radius;
             const z = Math.sin(angle) * radius;
             // Clear of the men: a man is a solid of his own, and the card is put down beside him, not in him.
             hold(things, "house_card", "right", { p: [x, TABLE.feltY + TABLE.railRise + halfOf(t) + height, z], q: qLying(yaw, true) });
             t.p = [x, TABLE.feltY + TABLE.railRise + halfOf(t) + height, z];
             t.q = qLying(yaw, true);
-            release(things, "house_card", [0, 0, 0]);
+            if (via === "fly") letFly(t, [0, 0, 0]);
+            else release(things, "house_card", [0, 0, 0]);
+            const onAWay = (t.data.path as unknown) === true;
+            if (via === "fly" && onAWay) bad.push(`${label}: on a computed way`);
+            if (via === "release") byHand[onAWay ? "way" : "slid"]++;
             runs++;
             let was: Vec3 = [t.p[0], t.p[1], t.p[2]];
             let ticks = 0;
             for (; ticks < 240 && !t.asleep; ticks++) {
               step(1);
               // It slides; it is not put somewhere: no tick moves it farther than the slip speed allows.
+              if (onAWay) {
+                if (far(t.p, was) > 0.06) bad.push(`${label}: on its computed way it moved ${far(t.p, was)} m in tick ${ticks}`);
+                was = [t.p[0], t.p[1], t.p[2]];
+                continue;
+              }
               if (far(t.p, was) > SIM.railSlipSpeed / clock.tickHz + 1e-6) bad.push(`${label}: moved ${far(t.p, was)} m in tick ${ticks}`);
               if (flatSpeed(t) > SIM.railSlipSpeed + 1e-9) bad.push(`${label}: ${flatSpeed(t)} m/s at tick ${ticks}`);
               if (t.where !== "table" && t.where !== "air") bad.push(`${label}: where ${t.where} at tick ${ticks}`);
               was = [t.p[0], t.p[1], t.p[2]];
             }
-            longestSlide = Math.max(longestSlide, far(t.p, [x, 0, z]));
+            if (!onAWay) longestSlide = Math.max(longestSlide, far(t.p, [x, 0, z]));
             if (!t.asleep) bad.push(`${label}: not at rest after 240 ticks`);
             if (t.data.on !== "felt") bad.push(`${label}: rests on ${String(t.data.on)}`);
             if (Math.abs(t.p[1] - (TABLE.feltY + halfOf(t))) > 1e-9) bad.push(`${label}: rests at height ${t.p[1]}`);
@@ -317,7 +332,10 @@ describe("where the house card rests", () => {
       }
     }
     expect(bad.slice(0, 12)).toEqual([]);
-    expect(runs).toBe(180);
+    expect(runs).toBe(360);
+    expect(byHand.slid + byHand.way).toBe(180);
+    expect(byHand.slid, "let-goes by the hand that slid at the slip speed").toBeGreaterThan(0);
+    console.log(`MEASURED the house card let go over the rail by the player's hand, 180 let-goes: ${byHand.slid} slid onto the felt at the slip speed, ${byHand.way} went a computed way (B1295, 3)`);
     // From the rail's outer edge it has the rail's width and its own reach to go.
     expect(longestSlide).toBeGreaterThan(TABLE.radius - TABLE.feltRadius);
     expect(longestSlide).toBeLessThan(TABLE.radius - TABLE.feltRadius + 0.13);
