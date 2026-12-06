@@ -1,0 +1,65 @@
+{
+ "commit": "f4b2e594cac25a773747cefe3c8e0fafb24d7317",
+ "what": "several bought things in the room at once, from the seat",
+ "tier": "rough",
+ "format": {
+  "width": 1280,
+  "height": 720
+ },
+ "seed": 1987,
+ "preset": "shop.ball",
+ "script": [],
+ "frame": 560,
+ "tick": 1120,
+ "takeSha256": "7f98c3687ef77032d807da14e221393d1a3428cce15ccdaa8425b0abe516f26e",
+ "asked": [
+  "ball"
+ ],
+ "refused": null,
+ "oneShadowAsked": "(the flag of src/shop/roughthing.ts)",
+ "oneStillAsked": "(the flag of src/shop/roughthing.ts)",
+ "lamp": {
+  "on": true,
+  "level": 1,
+  "pulls": 0
+ },
+ "stoodByTheTool": [],
+ "wholeFrame": {
+  "draws": 90,
+  "triangles": 188733
+ },
+ "shopWithNoThingInView": {
+  "draws": 0,
+  "triangles": 718
+ },
+ "oneShadowShape": {
+  "things": 1,
+  "triangles": 720,
+  "made": 1,
+  "layersMask": 1,
+  "visible": true
+ },
+ "oneStillShape": {
+  "things": 1,
+  "corners": 425,
+  "triangles": 720,
+  "made": 1,
+  "casts": false,
+  "visible": true
+ },
+ "shapesOfBoughtThingsCastingByThemselves": 0,
+ "shop": {
+  "draws": 2,
+  "triangles": 1450,
+  "inShadowPass": 1,
+  "withoutShadow": 1
+ },
+ "boughtThingsAlone": {
+  "draws": 0,
+  "triangles": 718
+ },
+ "shapesOfTheShop": 3,
+ "shapesOfBoughtThings": 1,
+ "thingsSeen": 0,
+ "things": []
+}

@@ -941,9 +941,26 @@ picture of its own (a die) is left.
 ## B1305 (5): what stood in the card's lower 0.28 before the band, and what could stand there
 
 - Before 58d0eec5 the grid ran from 0.22 to 0.94 of the card's height in two rows: the lower 0.28 held the
-  second row of tiles from about a quarter of its height down (their pictures' lower parts and their price rows),
+  second row of tiles (0.596 to 0.94) from 0.36 of its height down (their pictures' lower parts and their price rows),
   and in the big view the BACK plate. Today it is bare paper in the first view; in the big view the coffee ring is
   drawn there (middle at 0.14 of the width, 0.80 of the height).
 - kit/13-SHOP.md, section 3: "There is no other text on it". So a name or a rule in words is against the kit as
   it stands. Without words: the coffee ring of the first view (today at 0.84 of the width, 0.34 of the height,
   under the tiles), a printed rule or border that closes the grid, the card stock's wear. Nothing built.
+
+## B1262 (2), step A: on the heads' tip, and pushed, 04:58 to 05:12 UTC
+
+- On the scratch merge f4b2e594cac25a773747cefe3c8e0fafb24d7317 (parents the heads' e8f72fa8e2e0b4fb718b1442d0a9bfaa0e0a167e
+  and 8b355b33), read 04:58 to 05:09 UTC, tree clean (0), expected failures 0, skips 0: tsc 0; the three
+  whole-night files 22 of 22, 121.90 s; the nine tests/talk* files 160 of 160, 339.33 s; the shop's 47 files 561
+  of 561, 176.89 s. This merge carries e5196a5b too (B1282, 2), which had not been read on a heads' tip later than
+  048b3f94.
+- Pushed as the merge b02a5123634deb699156221f3df4f1ee045faa57 (parents the notes 7dd8bc90 and 8b355b33); its
+  tree is 8b355b33's with this file's later lines and nothing else (git diff --stat: 1 file); tsc 0 on it.
+- The proofs, pipeline/look/bench/shop_pass56 (3.42 MB): the after pictures of the one-of-each take and of the
+  ball aimed as PNG (their zeros are read from those files' pixels), the ball from the seat as JPEG q90. The
+  before pictures are not committed: each has the after picture's sha256 (pairdiff.json: four pairs, 0 of 921,600
+  each); their records stand in b6515c84/. PNGs of the shop's proofs in all: 34.1 MB + 3.13 MB = 37.2 MB of 40.
+- The heads' branch moved at 04:51 UTC to c05cb12fa07821d796baff1e361bb065b7cceaa7 (merge 7: Sal's and Donnie's
+  heads, src/scenes/sal/built/places.json, three tests/faces.* files), after these draws (04:43 to 04:47 UTC) and
+  after the tests began. Step A is UNKNOWN on c05cb12f; it is read with the next commit's merge.
