@@ -1,0 +1,1428 @@
+{
+ "is": "B1565 (3), B1569 (4): the eyes of rough 4331d1cb at hand.before-draw frame 33 from the seat, by eye_seen.py (dark = luminance under 50; the opening = px where the still with and without the balls differ by over 8 levels); no score",
+ "drawnIn": "5c6d07fdb46e9fa44e8891c2b25175640ac89db8 (the heads' d3057eda32664f3dfb84b7678ba718d6ba724712 merged with this branch's 7070aa56e29a03f26246115d428ab797098e5629), 0 files changed; the head answered to the page from a /tmp copy of 4331d1cb's rough (sha256 62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00)",
+ "thePageAtThatFrame": {
+  "ballsDownDeg": 23.4,
+  "ballsInwardDeg": {
+   "eyeball_L": 10.33,
+   "eyeball_R": 11.7
+  },
+  "eyeLookDownLeft": 0.9,
+  "eyeLookDownRight": 0.9,
+  "eyeLookInLeft": 0.3442,
+  "eyeLookInRight": 0.3899,
+  "eyeBlinkLeft": 0.35,
+  "eyeBlinkRight": 0.35,
+  "theBlinkIs": "STATED by the faces' owner (511f3457, src/faces/face.ts): the downward head-pitch lid floor, min(0.35, head pitch in radians times 1.1), on top of eyeLookDown"
+ },
+ "cells": {
+  "3x": {
+   "page 23.4 down, lids at rest": {
+    "nearEye": {
+     "openingPx": 1000,
+     "tallPx": 27,
+     "widePx": 55,
+     "box": [
+      524,
+      433,
+      578,
+      459
+     ],
+     "ours": {
+      "darkPx": 299,
+      "darkShare": 0.299,
+      "darksMiddleFromTheOpeningsTop": 0.69,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 15,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 320,
+      "tallestSuchRunAbovePx": 18,
+      "restsMeanLuminance": 83.4
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 662,
+      "darkShare": 0.662,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 8
+     }
+    },
+    "farEye": {
+     "openingPx": 385,
+     "tallPx": 24,
+     "widePx": 20,
+     "box": [
+      413,
+      434,
+      435,
+      457
+     ],
+     "ours": {
+      "darkPx": 154,
+      "darkShare": 0.4,
+      "darksMiddleFromTheOpeningsTop": 0.69,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 9,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 111,
+      "tallestSuchRunAbovePx": 13,
+      "restsMeanLuminance": 85.3
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 353,
+      "darkShare": 0.917,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    }
+   },
+   "page 23.4 down, eyeLookDown 0.9, no blink": {
+    "nearEye": {
+     "openingPx": 423,
+     "tallPx": 15,
+     "widePx": 35,
+     "box": [
+      527,
+      444,
+      575,
+      461
+     ],
+     "ours": {
+      "darkPx": 231,
+      "darkShare": 0.546,
+      "darksMiddleFromTheOpeningsTop": 0.61,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 10,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 47,
+      "tallestSuchRunAbovePx": 10,
+      "restsMeanLuminance": 79.3
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 212,
+      "darkShare": 0.501,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    },
+    "farEye": {
+     "openingPx": 204,
+     "tallPx": 14,
+     "widePx": 19,
+     "box": [
+      415,
+      446,
+      435,
+      459
+     ],
+     "ours": {
+      "darkPx": 170,
+      "darkShare": 0.833,
+      "darksMiddleFromTheOpeningsTop": 0.46,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 6,
+      "tallestSuchRunAbovePx": 2,
+      "restsMeanLuminance": 125.3
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 144,
+      "darkShare": 0.706,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    }
+   },
+   "the page's own: 23.4 down, eyeLookDown 0.9, eyeBlink 0.35": {
+    "nearEye": {
+     "openingPx": 34,
+     "tallPx": 5,
+     "widePx": 9,
+     "box": [
+      542,
+      452,
+      554,
+      457
+     ],
+     "ours": {
+      "darkPx": 21,
+      "darkShare": 0.618,
+      "darksMiddleFromTheOpeningsTop": 0.6,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 2,
+      "tallestSuchRunAbovePx": 2,
+      "restsMeanLuminance": 120.5
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 34,
+      "darkShare": 1.0,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    },
+    "farEye": {
+     "openingPx": 80,
+     "tallPx": 8,
+     "widePx": 15,
+     "box": [
+      419,
+      448,
+      435,
+      457
+     ],
+     "ours": {
+      "darkPx": 61,
+      "darkShare": 0.762,
+      "darksMiddleFromTheOpeningsTop": 0.51,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 0,
+      "tallestSuchRunAbovePx": 0,
+      "restsMeanLuminance": 150.4
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 61,
+      "darkShare": 0.762,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    }
+   },
+   "the look dropped: balls and lids as the file has them": {
+    "nearEye": {
+     "openingPx": 957,
+     "tallPx": 28,
+     "widePx": 54,
+     "box": [
+      524,
+      432,
+      578,
+      459
+     ],
+     "ours": {
+      "darkPx": 635,
+      "darkShare": 0.664,
+      "darksMiddleFromTheOpeningsTop": 0.47,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 3,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 28,
+      "tallestSuchRunAbovePx": 12,
+      "restsMeanLuminance": 84.8
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 662,
+      "darkShare": 0.692,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 8
+     }
+    },
+    "farEye": {
+     "openingPx": 455,
+     "tallPx": 24,
+     "widePx": 23,
+     "box": [
+      408,
+      434,
+      435,
+      458
+     ],
+     "ours": {
+      "darkPx": 400,
+      "darkShare": 0.879,
+      "darksMiddleFromTheOpeningsTop": 0.44,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 4,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 2,
+      "notDarkPxAboveTheDarkInItsColumns": 25,
+      "tallestSuchRunAbovePx": 4,
+      "restsMeanLuminance": 119.6
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 398,
+      "darkShare": 0.875,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    }
+   },
+   "8 down, lids at rest": {
+    "nearEye": {
+     "openingPx": 986,
+     "tallPx": 26,
+     "widePx": 56,
+     "box": [
+      522,
+      434,
+      577,
+      459
+     ],
+     "ours": {
+      "darkPx": 518,
+      "darkShare": 0.525,
+      "darksMiddleFromTheOpeningsTop": 0.51,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 17,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 17,
+      "notDarkPxAboveTheDarkInItsColumns": 132,
+      "tallestSuchRunAbovePx": 17,
+      "restsMeanLuminance": 83.9
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 651,
+      "darkShare": 0.66,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 7
+     }
+    },
+    "farEye": {
+     "openingPx": 405,
+     "tallPx": 23,
+     "widePx": 21,
+     "box": [
+      410,
+      434,
+      435,
+      457
+     ],
+     "ours": {
+      "darkPx": 314,
+      "darkShare": 0.775,
+      "darksMiddleFromTheOpeningsTop": 0.51,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 5,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 31,
+      "tallestSuchRunAbovePx": 5,
+      "restsMeanLuminance": 113.2
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 373,
+      "darkShare": 0.921,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    }
+   },
+   "8 down, eyeLookDown 0.3077, no blink": {
+    "nearEye": {
+     "openingPx": 803,
+     "tallPx": 21,
+     "widePx": 55,
+     "box": [
+      522,
+      438,
+      578,
+      459
+     ],
+     "ours": {
+      "darkPx": 468,
+      "darkShare": 0.583,
+      "darksMiddleFromTheOpeningsTop": 0.49,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 15,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 15,
+      "notDarkPxAboveTheDarkInItsColumns": 63,
+      "tallestSuchRunAbovePx": 15,
+      "restsMeanLuminance": 77.5
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 501,
+      "darkShare": 0.624,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 4
+     }
+    },
+    "farEye": {
+     "openingPx": 352,
+     "tallPx": 21,
+     "widePx": 21,
+     "box": [
+      411,
+      437,
+      435,
+      458
+     ],
+     "ours": {
+      "darkPx": 290,
+      "darkShare": 0.824,
+      "darksMiddleFromTheOpeningsTop": 0.49,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 2,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 19,
+      "tallestSuchRunAbovePx": 4,
+      "restsMeanLuminance": 128.6
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 308,
+      "darkShare": 0.875,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    }
+   },
+   "8 down, eyeLookDown 0.3077, eyeBlink 0.35": {
+    "nearEye": {
+     "openingPx": 390,
+     "tallPx": 12,
+     "widePx": 46,
+     "box": [
+      524,
+      444,
+      572,
+      456
+     ],
+     "ours": {
+      "darkPx": 239,
+      "darkShare": 0.613,
+      "darksMiddleFromTheOpeningsTop": 0.51,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 7,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 13,
+      "tallestSuchRunAbovePx": 7,
+      "restsMeanLuminance": 86.6
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 244,
+      "darkShare": 0.626,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    },
+    "farEye": {
+     "openingPx": 210,
+     "tallPx": 12,
+     "widePx": 21,
+     "box": [
+      413,
+      444,
+      434,
+      455
+     ],
+     "ours": {
+      "darkPx": 180,
+      "darkShare": 0.857,
+      "darksMiddleFromTheOpeningsTop": 0.42,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 4,
+      "tallestSuchRunAbovePx": 2,
+      "restsMeanLuminance": 141.8
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 191,
+      "darkShare": 0.91,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    }
+   },
+   "12 down, lids at rest": {
+    "nearEye": {
+     "openingPx": 972,
+     "tallPx": 26,
+     "widePx": 55,
+     "box": [
+      523,
+      434,
+      577,
+      459
+     ],
+     "ours": {
+      "darkPx": 474,
+      "darkShare": 0.488,
+      "darksMiddleFromTheOpeningsTop": 0.54,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 17,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 17,
+      "notDarkPxAboveTheDarkInItsColumns": 181,
+      "tallestSuchRunAbovePx": 17,
+      "restsMeanLuminance": 85.1
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 642,
+      "darkShare": 0.66,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 7
+     }
+    },
+    "farEye": {
+     "openingPx": 405,
+     "tallPx": 23,
+     "widePx": 20,
+     "box": [
+      411,
+      434,
+      435,
+      457
+     ],
+     "ours": {
+      "darkPx": 288,
+      "darkShare": 0.711,
+      "darksMiddleFromTheOpeningsTop": 0.54,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 50,
+      "tallestSuchRunAbovePx": 9,
+      "restsMeanLuminance": 106.5
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 371,
+      "darkShare": 0.916,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    }
+   },
+   "12 down, eyeLookDown 0.4615, no blink": {
+    "nearEye": {
+     "openingPx": 704,
+     "tallPx": 20,
+     "widePx": 54,
+     "box": [
+      523,
+      440,
+      577,
+      460
+     ],
+     "ours": {
+      "darkPx": 412,
+      "darkShare": 0.585,
+      "darksMiddleFromTheOpeningsTop": 0.49,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 13,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 62,
+      "tallestSuchRunAbovePx": 13,
+      "restsMeanLuminance": 77.5
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 425,
+      "darkShare": 0.604,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 2
+     }
+    },
+    "farEye": {
+     "openingPx": 314,
+     "tallPx": 19,
+     "widePx": 20,
+     "box": [
+      412,
+      440,
+      435,
+      458
+     ],
+     "ours": {
+      "darkPx": 255,
+      "darkShare": 0.812,
+      "darksMiddleFromTheOpeningsTop": 0.47,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 20,
+      "tallestSuchRunAbovePx": 4,
+      "restsMeanLuminance": 124.3
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 266,
+      "darkShare": 0.847,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    }
+   },
+   "12 down, eyeLookDown 0.4615, eyeBlink 0.35": {
+    "nearEye": {
+     "openingPx": 296,
+     "tallPx": 9,
+     "widePx": 39,
+     "box": [
+      525,
+      446,
+      571,
+      457
+     ],
+     "ours": {
+      "darkPx": 189,
+      "darkShare": 0.639,
+      "darksMiddleFromTheOpeningsTop": 0.52,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 2,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 2,
+      "tallestSuchRunAbovePx": 2,
+      "restsMeanLuminance": 90.1
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 180,
+      "darkShare": 0.608,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    },
+    "farEye": {
+     "openingPx": 173,
+     "tallPx": 10,
+     "widePx": 20,
+     "box": [
+      414,
+      446,
+      434,
+      455
+     ],
+     "ours": {
+      "darkPx": 148,
+      "darkShare": 0.855,
+      "darksMiddleFromTheOpeningsTop": 0.42,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 4,
+      "tallestSuchRunAbovePx": 2,
+      "restsMeanLuminance": 133.6
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 152,
+      "darkShare": 0.879,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    }
+   },
+   "16 down, lids at rest": {
+    "nearEye": {
+     "openingPx": 965,
+     "tallPx": 26,
+     "widePx": 54,
+     "box": [
+      524,
+      434,
+      577,
+      459
+     ],
+     "ours": {
+      "darkPx": 407,
+      "darkShare": 0.422,
+      "darksMiddleFromTheOpeningsTop": 0.6,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 16,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 17,
+      "notDarkPxAboveTheDarkInItsColumns": 241,
+      "tallestSuchRunAbovePx": 16,
+      "restsMeanLuminance": 85.0
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 637,
+      "darkShare": 0.66,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 7
+     }
+    },
+    "farEye": {
+     "openingPx": 409,
+     "tallPx": 24,
+     "widePx": 20,
+     "box": [
+      411,
+      434,
+      435,
+      457
+     ],
+     "ours": {
+      "darkPx": 245,
+      "darkShare": 0.599,
+      "darksMiddleFromTheOpeningsTop": 0.59,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 3,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 79,
+      "tallestSuchRunAbovePx": 11,
+      "restsMeanLuminance": 99.2
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 373,
+      "darkShare": 0.912,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    }
+   },
+   "16 down, eyeLookDown 0.6154, no blink": {
+    "nearEye": {
+     "openingPx": 597,
+     "tallPx": 18,
+     "widePx": 49,
+     "box": [
+      525,
+      442,
+      576,
+      460
+     ],
+     "ours": {
+      "darkPx": 356,
+      "darkShare": 0.596,
+      "darksMiddleFromTheOpeningsTop": 0.51,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 18,
+      "tallestSuchRunAbovePx": 10,
+      "restsMeanLuminance": 77.4
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 341,
+      "darkShare": 0.571,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    },
+    "farEye": {
+     "openingPx": 279,
+     "tallPx": 17,
+     "widePx": 20,
+     "box": [
+      413,
+      442,
+      435,
+      458
+     ],
+     "ours": {
+      "darkPx": 228,
+      "darkShare": 0.817,
+      "darksMiddleFromTheOpeningsTop": 0.48,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 18,
+      "tallestSuchRunAbovePx": 4,
+      "restsMeanLuminance": 122.9
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 225,
+      "darkShare": 0.806,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    }
+   },
+   "16 down, eyeLookDown 0.6154, eyeBlink 0.35": {
+    "nearEye": {
+     "openingPx": 194,
+     "tallPx": 7,
+     "widePx": 28,
+     "box": [
+      527,
+      448,
+      569,
+      457
+     ],
+     "ours": {
+      "darkPx": 127,
+      "darkShare": 0.655,
+      "darksMiddleFromTheOpeningsTop": 0.56,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 3,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 4,
+      "tallestSuchRunAbovePx": 3,
+      "restsMeanLuminance": 106.3
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 118,
+      "darkShare": 0.608,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    },
+    "farEye": {
+     "openingPx": 142,
+     "tallPx": 11,
+     "widePx": 19,
+     "box": [
+      416,
+      445,
+      435,
+      455
+     ],
+     "ours": {
+      "darkPx": 122,
+      "darkShare": 0.859,
+      "darksMiddleFromTheOpeningsTop": 0.57,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 3,
+      "tallestSuchRunAbovePx": 2,
+      "restsMeanLuminance": 118.8
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 119,
+      "darkShare": 0.838,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    }
+   }
+  },
+  "1x": {
+   "page 23.4 down, lids at rest": {
+    "nearEye": {
+     "openingPx": 53,
+     "tallPx": 7,
+     "widePx": 11,
+     "box": [
+      615,
+      375,
+      626,
+      381
+     ],
+     "ours": {
+      "darkPx": 15,
+      "darkShare": 0.283,
+      "darksMiddleFromTheOpeningsTop": 0.6,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 4,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 15,
+      "tallestSuchRunAbovePx": 4,
+      "restsMeanLuminance": 93.1
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 34,
+      "darkShare": 0.642,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    },
+    "farEye": {
+     "openingPx": 21,
+     "tallPx": 5,
+     "widePx": 5,
+     "box": [
+      591,
+      375,
+      596,
+      380
+     ],
+     "ours": {
+      "darkPx": 4,
+      "darkShare": 0.19,
+      "darksMiddleFromTheOpeningsTop": 0.7,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 0,
+      "notDarkPxAboveTheDarkInItsColumns": 4,
+      "tallestSuchRunAbovePx": 2,
+      "restsMeanLuminance": 99.1
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 18,
+      "darkShare": 0.857,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    }
+   },
+   "page 23.4 down, eyeLookDown 0.9, no blink": {
+    "nearEye": {
+     "openingPx": 25,
+     "tallPx": 4,
+     "widePx": 9,
+     "box": [
+      616,
+      378,
+      625,
+      381
+     ],
+     "ours": {
+      "darkPx": 9,
+      "darkShare": 0.36,
+      "darksMiddleFromTheOpeningsTop": 0.48,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 1,
+      "tallestSuchRunAbovePx": 1,
+      "restsMeanLuminance": 99.8
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 11,
+      "darkShare": 0.44,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    },
+    "farEye": {
+     "openingPx": 14,
+     "tallPx": 4,
+     "widePx": 5,
+     "box": [
+      592,
+      378,
+      596,
+      381
+     ],
+     "ours": {
+      "darkPx": 8,
+      "darkShare": 0.571,
+      "darksMiddleFromTheOpeningsTop": 0.29,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 0,
+      "tallestSuchRunAbovePx": 0,
+      "restsMeanLuminance": 140.7
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 7,
+      "darkShare": 0.5,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    }
+   },
+   "the page's own: 23.4 down, eyeLookDown 0.9, eyeBlink 0.35": {
+    "nearEye": {
+     "openingPx": 3,
+     "tallPx": 1,
+     "widePx": 3,
+     "box": [
+      619,
+      380,
+      621,
+      380
+     ],
+     "ours": {
+      "darkPx": 0,
+      "darkShare": 0.0,
+      "darksMiddleFromTheOpeningsTop": null,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 0,
+      "notDarkPxAboveTheDarkInItsColumns": 0,
+      "tallestSuchRunAbovePx": 0,
+      "restsMeanLuminance": 123.9
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 3,
+      "darkShare": 1.0,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    },
+    "farEye": {
+     "openingPx": 5,
+     "tallPx": 2,
+     "widePx": 3,
+     "box": [
+      593,
+      379,
+      595,
+      380
+     ],
+     "ours": {
+      "darkPx": 2,
+      "darkShare": 0.4,
+      "darksMiddleFromTheOpeningsTop": 0.0,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 0,
+      "notDarkPxAboveTheDarkInItsColumns": 0,
+      "tallestSuchRunAbovePx": 0,
+      "restsMeanLuminance": 158.8
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 3,
+      "darkShare": 0.6,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    }
+   },
+   "the look dropped: balls and lids as the file has them": {
+    "nearEye": {
+     "openingPx": 52,
+     "tallPx": 7,
+     "widePx": 12,
+     "box": [
+      615,
+      375,
+      626,
+      381
+     ],
+     "ours": {
+      "darkPx": 31,
+      "darkShare": 0.596,
+      "darksMiddleFromTheOpeningsTop": 0.38,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 1,
+      "tallestSuchRunAbovePx": 1,
+      "restsMeanLuminance": 112.6
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 35,
+      "darkShare": 0.673,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    },
+    "farEye": {
+     "openingPx": 25,
+     "tallPx": 5,
+     "widePx": 6,
+     "box": [
+      590,
+      376,
+      596,
+      380
+     ],
+     "ours": {
+      "darkPx": 15,
+      "darkShare": 0.6,
+      "darksMiddleFromTheOpeningsTop": 0.35,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 2,
+      "tallestSuchRunAbovePx": 1,
+      "restsMeanLuminance": 125.5
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 18,
+      "darkShare": 0.72,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    }
+   },
+   "8 down, lids at rest": {
+    "nearEye": {
+     "openingPx": 50,
+     "tallPx": 6,
+     "widePx": 12,
+     "box": [
+      615,
+      375,
+      626,
+      381
+     ],
+     "ours": {
+      "darkPx": 22,
+      "darkShare": 0.44,
+      "darksMiddleFromTheOpeningsTop": 0.48,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 4,
+      "tallestSuchRunAbovePx": 2,
+      "restsMeanLuminance": 98.7
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 31,
+      "darkShare": 0.62,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    },
+    "farEye": {
+     "openingPx": 22,
+     "tallPx": 5,
+     "widePx": 5,
+     "box": [
+      591,
+      375,
+      596,
+      380
+     ],
+     "ours": {
+      "darkPx": 14,
+      "darkShare": 0.636,
+      "darksMiddleFromTheOpeningsTop": 0.5,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 1,
+      "tallestSuchRunAbovePx": 1,
+      "restsMeanLuminance": 116.7
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 17,
+      "darkShare": 0.773,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    }
+   },
+   "8 down, eyeLookDown 0.3077, no blink": {
+    "nearEye": {
+     "openingPx": 43,
+     "tallPx": 5,
+     "widePx": 12,
+     "box": [
+      615,
+      376,
+      626,
+      381
+     ],
+     "ours": {
+      "darkPx": 21,
+      "darkShare": 0.488,
+      "darksMiddleFromTheOpeningsTop": 0.45,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 1,
+      "tallestSuchRunAbovePx": 1,
+      "restsMeanLuminance": 113.6
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 23,
+      "darkShare": 0.535,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 1
+     }
+    },
+    "farEye": {
+     "openingPx": 20,
+     "tallPx": 5,
+     "widePx": 5,
+     "box": [
+      591,
+      376,
+      596,
+      380
+     ],
+     "ours": {
+      "darkPx": 13,
+      "darkShare": 0.65,
+      "darksMiddleFromTheOpeningsTop": 0.44,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 1,
+      "tallestSuchRunAbovePx": 1,
+      "restsMeanLuminance": 121.5
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 15,
+      "darkShare": 0.75,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    }
+   },
+   "8 down, eyeLookDown 0.3077, eyeBlink 0.35": {
+    "nearEye": {
+     "openingPx": 26,
+     "tallPx": 3,
+     "widePx": 11,
+     "box": [
+      615,
+      378,
+      625,
+      380
+     ],
+     "ours": {
+      "darkPx": 10,
+      "darkShare": 0.385,
+      "darksMiddleFromTheOpeningsTop": 0.25,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 0,
+      "tallestSuchRunAbovePx": 0,
+      "restsMeanLuminance": 126.8
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 14,
+      "darkShare": 0.538,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    },
+    "farEye": {
+     "openingPx": 13,
+     "tallPx": 3,
+     "widePx": 5,
+     "box": [
+      591,
+      377,
+      596,
+      380
+     ],
+     "ours": {
+      "darkPx": 8,
+      "darkShare": 0.615,
+      "darksMiddleFromTheOpeningsTop": 0.42,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 0,
+      "tallestSuchRunAbovePx": 0,
+      "restsMeanLuminance": 151.5
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 9,
+      "darkShare": 0.692,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    }
+   },
+   "12 down, lids at rest": {
+    "nearEye": {
+     "openingPx": 51,
+     "tallPx": 6,
+     "widePx": 12,
+     "box": [
+      615,
+      375,
+      626,
+      381
+     ],
+     "ours": {
+      "darkPx": 20,
+      "darkShare": 0.392,
+      "darksMiddleFromTheOpeningsTop": 0.53,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 2,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 10,
+      "tallestSuchRunAbovePx": 3,
+      "restsMeanLuminance": 100.5
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 31,
+      "darkShare": 0.608,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    },
+    "farEye": {
+     "openingPx": 23,
+     "tallPx": 6,
+     "widePx": 5,
+     "box": [
+      591,
+      375,
+      596,
+      381
+     ],
+     "ours": {
+      "darkPx": 12,
+      "darkShare": 0.522,
+      "darksMiddleFromTheOpeningsTop": 0.47,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 3,
+      "tallestSuchRunAbovePx": 2,
+      "restsMeanLuminance": 130.5
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 17,
+      "darkShare": 0.739,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    }
+   },
+   "12 down, eyeLookDown 0.4615, no blink": {
+    "nearEye": {
+     "openingPx": 43,
+     "tallPx": 5,
+     "widePx": 12,
+     "box": [
+      615,
+      377,
+      626,
+      381
+     ],
+     "ours": {
+      "darkPx": 21,
+      "darkShare": 0.488,
+      "darksMiddleFromTheOpeningsTop": 0.35,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 2,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 3,
+      "tallestSuchRunAbovePx": 2,
+      "restsMeanLuminance": 105.2
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 22,
+      "darkShare": 0.512,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 1
+     }
+    },
+    "farEye": {
+     "openingPx": 17,
+     "tallPx": 5,
+     "widePx": 5,
+     "box": [
+      591,
+      377,
+      596,
+      381
+     ],
+     "ours": {
+      "darkPx": 11,
+      "darkShare": 0.647,
+      "darksMiddleFromTheOpeningsTop": 0.36,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 1,
+      "tallestSuchRunAbovePx": 1,
+      "restsMeanLuminance": 156.4
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 11,
+      "darkShare": 0.647,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    }
+   },
+   "12 down, eyeLookDown 0.4615, eyeBlink 0.35": {
+    "nearEye": {
+     "openingPx": 22,
+     "tallPx": 3,
+     "widePx": 9,
+     "box": [
+      615,
+      378,
+      625,
+      380
+     ],
+     "ours": {
+      "darkPx": 9,
+      "darkShare": 0.409,
+      "darksMiddleFromTheOpeningsTop": 0.33,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 1,
+      "tallestSuchRunAbovePx": 1,
+      "restsMeanLuminance": 122.2
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 12,
+      "darkShare": 0.545,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    },
+    "farEye": {
+     "openingPx": 12,
+     "tallPx": 4,
+     "widePx": 5,
+     "box": [
+      592,
+      378,
+      596,
+      381
+     ],
+     "ours": {
+      "darkPx": 7,
+      "darkShare": 0.583,
+      "darksMiddleFromTheOpeningsTop": 0.14,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 2,
+      "notDarkPxAboveTheDarkInItsColumns": 0,
+      "tallestSuchRunAbovePx": 0,
+      "restsMeanLuminance": 135.8
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 8,
+      "darkShare": 0.667,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    }
+   },
+   "16 down, lids at rest": {
+    "nearEye": {
+     "openingPx": 50,
+     "tallPx": 7,
+     "widePx": 12,
+     "box": [
+      615,
+      375,
+      626,
+      381
+     ],
+     "ours": {
+      "darkPx": 18,
+      "darkShare": 0.36,
+      "darksMiddleFromTheOpeningsTop": 0.58,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 2,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 13,
+      "tallestSuchRunAbovePx": 3,
+      "restsMeanLuminance": 97.6
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 31,
+      "darkShare": 0.62,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    },
+    "farEye": {
+     "openingPx": 24,
+     "tallPx": 5,
+     "widePx": 5,
+     "box": [
+      591,
+      375,
+      596,
+      381
+     ],
+     "ours": {
+      "darkPx": 9,
+      "darkShare": 0.375,
+      "darksMiddleFromTheOpeningsTop": 0.52,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 2,
+      "notDarkPxAboveTheDarkInItsColumns": 7,
+      "tallestSuchRunAbovePx": 3,
+      "restsMeanLuminance": 115.2
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 18,
+      "darkShare": 0.75,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    }
+   },
+   "16 down, eyeLookDown 0.6154, no blink": {
+    "nearEye": {
+     "openingPx": 36,
+     "tallPx": 5,
+     "widePx": 12,
+     "box": [
+      615,
+      377,
+      626,
+      381
+     ],
+     "ours": {
+      "darkPx": 15,
+      "darkShare": 0.417,
+      "darksMiddleFromTheOpeningsTop": 0.48,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 4,
+      "tallestSuchRunAbovePx": 2,
+      "restsMeanLuminance": 108.1
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 16,
+      "darkShare": 0.444,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 1
+     }
+    },
+    "farEye": {
+     "openingPx": 18,
+     "tallPx": 5,
+     "widePx": 5,
+     "box": [
+      591,
+      377,
+      596,
+      381
+     ],
+     "ours": {
+      "darkPx": 10,
+      "darkShare": 0.556,
+      "darksMiddleFromTheOpeningsTop": 0.38,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 3,
+      "tallestSuchRunAbovePx": 2,
+      "restsMeanLuminance": 134.7
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 12,
+      "darkShare": 0.667,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    }
+   },
+   "16 down, eyeLookDown 0.6154, eyeBlink 0.35": {
+    "nearEye": {
+     "openingPx": 15,
+     "tallPx": 3,
+     "widePx": 8,
+     "box": [
+      616,
+      378,
+      624,
+      380
+     ],
+     "ours": {
+      "darkPx": 7,
+      "darkShare": 0.467,
+      "darksMiddleFromTheOpeningsTop": 0.5,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 0,
+      "tallestSuchRunAbovePx": 0,
+      "restsMeanLuminance": 144.6
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 8,
+      "darkShare": 0.533,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    },
+    "farEye": {
+     "openingPx": 11,
+     "tallPx": 3,
+     "widePx": 5,
+     "box": [
+      592,
+      378,
+      596,
+      380
+     ],
+     "ours": {
+      "darkPx": 6,
+      "darkShare": 0.545,
+      "darksMiddleFromTheOpeningsTop": 0.25,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0,
+      "tallestRunBelowTheDarkInTheMiddleThirdOfItsColumnsPx": 1,
+      "notDarkPxAboveTheDarkInItsColumns": 0,
+      "tallestSuchRunAbovePx": 0,
+      "restsMeanLuminance": 144.9
+     },
+     "hisFileInTheSameOpening": {
+      "darkPx": 7,
+      "darkShare": 0.636,
+      "tallestRunAboveTheDarkInTheMiddleThirdOfItsColumnsPx": 0
+     }
+    }
+   }
+  }
+ }
+}
