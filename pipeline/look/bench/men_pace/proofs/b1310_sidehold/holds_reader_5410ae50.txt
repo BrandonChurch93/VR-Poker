@@ -1,0 +1,108 @@
+
+> vr-poker@0.0.0 men:holds
+> tsx src/scenes/men/holds.tool.ts --print
+
+Vince rough  /home/user/workspace/VR-Poker/public/assets/men/vince-body.rough.glb  sha256 0b5ca25938c2
+  vince.action.sip.1: grab 12, back 39 of 51 steps
+    hold to the glass's axis at grab 34.9 mm (its middle 46)
+    pads to the wall at grab, mm (under 0 is inside): thumb 37.3, index 17, middle 1, ring 0.9, little 5.3
+    over the 26 held steps: nearest pad 0.9 to 0.9 mm, the hand's surface at its deepest -7.8 mm (722 points and the 994 triangles between them; its points alone 0.9 mm; deepest first at step 13 between vertices 132 (hand_R), 133 (hand_R), 122 (hand_R), 22.2 mm above the glass's middle height); in the bar (nearest pad 0 to 3 mm, nothing over 1 mm inside) at 0 of 26: MISSES (by its points alone at 26)
+    rim to lips at its nearest 6.1 mm (step 23); through the lips at the most -7.3 mm (step 28; under 0: in front of them; null: never within their width and height), signed 6.1 mm; tilt there 58 degrees, most 58; lifted 452.3 mm
+    back at its rest: the hold at back from its pose at grab 0 mm, 0 degrees; with breath the glass is 0 mm from its rest at grab, 0 at back
+  vince.action.sip.2: grab 12, back 39 of 54 steps
+    hold to the glass's axis at grab 34.9 mm (its middle 46)
+    pads to the wall at grab, mm (under 0 is inside): thumb 37.3, index 17, middle 1, ring 0.9, little 5.3
+    over the 26 held steps: nearest pad 0.9 to 0.9 mm, the hand's surface at its deepest -7.8 mm (722 points and the 994 triangles between them; its points alone 0.9 mm; deepest first at step 13 between vertices 132 (hand_R), 133 (hand_R), 122 (hand_R), 22.2 mm above the glass's middle height); in the bar (nearest pad 0 to 3 mm, nothing over 1 mm inside) at 0 of 26: MISSES (by its points alone at 26)
+    rim to lips at its nearest 6.1 mm (step 23); through the lips at the most -7.3 mm (step 28; under 0: in front of them; null: never within their width and height), signed 6.1 mm; tilt there 58 degrees, most 58; lifted 452.3 mm
+    back at its rest: the hold at back from its pose at grab 0 mm, 0 degrees; with breath the glass is 0 mm from its rest at grab, 0 at back
+Vince film  /home/user/workspace/VR-Poker/public/assets/men/vince-body.film.glb  sha256 241d47ece305
+  vince.action.sip.1: grab 12, back 39 of 51 steps
+    hold to the glass's axis at grab 34.9 mm (its middle 46)
+    pads to the wall at grab, mm (under 0 is inside): thumb 37.9, index 16.9, middle -1.6, ring -0.1, little 5.2
+    over the 26 held steps: nearest pad -1.6 to -1.6 mm, the hand's surface at its deepest -8.6 mm (1264 points and the 1780 triangles between them; its points alone -5.9 mm; deepest first at step 13 between vertices 295 (hand_R), 296 (hand_R), 275 (hand_R), 36.4 mm above the glass's middle height); in the bar (nearest pad 0 to 3 mm, nothing over 1 mm inside) at 0 of 26: MISSES (by its points alone at 0)
+    rim to lips at its nearest 5.4 mm (step 23); through the lips at the most -5.5 mm (step 23; under 0: in front of them; null: never within their width and height), signed 5.4 mm; tilt there 58 degrees, most 58; lifted 452.3 mm
+    back at its rest: the hold at back from its pose at grab 0 mm, 0 degrees; with breath the glass is 0 mm from its rest at grab, 0 at back
+  vince.action.sip.2: grab 12, back 39 of 54 steps
+    hold to the glass's axis at grab 34.9 mm (its middle 46)
+    pads to the wall at grab, mm (under 0 is inside): thumb 37.9, index 16.9, middle -1.6, ring -0.1, little 5.2
+    over the 26 held steps: nearest pad -1.6 to -1.6 mm, the hand's surface at its deepest -8.6 mm (1264 points and the 1780 triangles between them; its points alone -5.9 mm; deepest first at step 13 between vertices 295 (hand_R), 296 (hand_R), 275 (hand_R), 36.4 mm above the glass's middle height); in the bar (nearest pad 0 to 3 mm, nothing over 1 mm inside) at 0 of 26: MISSES (by its points alone at 0)
+    rim to lips at its nearest 5.4 mm (step 23); through the lips at the most -5.5 mm (step 23; under 0: in front of them; null: never within their width and height), signed 5.4 mm; tilt there 58 degrees, most 58; lifted 452.3 mm
+    back at its rest: the hold at back from its pose at grab 0 mm, 0 degrees; with breath the glass is 0 mm from its rest at grab, 0 at back
+Vince rough, where each sip's lips' step is aimed (B1257 (2)): head /home/user/workspace/VR-Poker/public/assets/men/vince-head.rough.glb  sha256 e9b23ff13d1c; the lips' point in the head's own frame [-0.4, -110.7, 174.6] mm; seated with no performance, in his build frame, m: between the eyes [0.0001, -0.171, 1.276], lips [-0.0003, -0.1876, 1.151], lips from the eyes [-0.0004, -0.0166, -0.125]
+  vince.action.sip.1 step 23: the rim's lowest point 6.8 mm from the lips' point (bar: at most 6), its nearest point 6.1 mm; tilt 58 degrees (bar: at most 60); nearest pad 0.9 mm, the hand's surface at its deepest -7.7 mm (its points alone 0.9)
+    in his build frame, m: lips [-0.0117, -0.2101, 1.2269], rim's lowest [-0.012, -0.2163, 1.2242], right hold [-0.0593, -0.2317, 1.2608]; the move that carries the rim's lowest point to the lips with the tilt as it is [0.0003, 0.0062, 0.0027]
+  vince.action.sip.2 step 23: the rim's lowest point 6.8 mm from the lips' point (bar: at most 6), its nearest point 6.1 mm; tilt 58 degrees (bar: at most 60); nearest pad 0.9 mm, the hand's surface at its deepest -7.7 mm (its points alone 0.9)
+    in his build frame, m: lips [-0.0117, -0.2101, 1.2269], rim's lowest [-0.012, -0.2163, 1.2242], right hold [-0.0593, -0.2317, 1.2608]; the move that carries the rim's lowest point to the lips with the tilt as it is [0.0003, 0.0062, 0.0027]
+Vince film, where each sip's lips' step is aimed (B1257 (2)): head /home/user/workspace/VR-Poker/public/assets/men/vince-head.film.glb  sha256 c83cc874e0a6; the lips' point in the head's own frame [-1.3, -109.6, 175.9] mm; seated with no performance, in his build frame, m: between the eyes [0.0001, -0.171, 1.276], lips [-0.0012, -0.1893, 1.1515], lips from the eyes [-0.0013, -0.0183, -0.1245]
+  vince.action.sip.1 step 23: the rim's lowest point 6.3 mm from the lips' point (bar: at most 6), its nearest point 5.4 mm; tilt 58 degrees (bar: at most 60); nearest pad -1.6 mm, the hand's surface at its deepest -8.3 mm (its points alone -5.9)
+    in his build frame, m: lips [-0.0127, -0.2113, 1.228], rim's lowest [-0.012, -0.2163, 1.2242], right hold [-0.0593, -0.2317, 1.2608]; the move that carries the rim's lowest point to the lips with the tilt as it is [-0.0007, 0.005, 0.0038]
+  vince.action.sip.2 step 23: the rim's lowest point 6.3 mm from the lips' point (bar: at most 6), its nearest point 5.4 mm; tilt 58 degrees (bar: at most 60); nearest pad -1.6 mm, the hand's surface at its deepest -8.3 mm (its points alone -5.9)
+    in his build frame, m: lips [-0.0127, -0.2113, 1.228], rim's lowest [-0.012, -0.2163, 1.2242], right hold [-0.0593, -0.2317, 1.2608]; the move that carries the rim's lowest point to the lips with the tilt as it is [-0.0007, 0.005, 0.0038]
+Vince rough, the table's fan of five in his left hand (B505): 33 performances, 736 steps with the fan in the hand, 68 with it laid down
+    pads to the nearest card at vince.action.idle-at-the-table.1 step 0, mm (under 0 is inside): thumb 68.7, index 104.2, middle 83.5, ring 87.6, little 102.7
+    over the held steps: nearest pad 59.3 to 100.2 mm, the hand's deepest point 2.9 mm; in the bar (nearest pad 0 to 3 mm, nothing over 1 mm inside) at 0 of 736
+    deepest at vince.action.show-his-cards.1 step 2 (2.9 mm, nearest pad 84.7); nearest pad farthest at vince.action.fold.1 step 7 (100.2 mm)
+Vince film, the table's fan of five in his left hand (B505): 33 performances, 736 steps with the fan in the hand, 68 with it laid down
+    pads to the nearest card at vince.action.idle-at-the-table.1 step 0, mm (under 0 is inside): thumb 65.6, index 103.2, middle 82.6, ring 87.8, little 102.8
+    over the held steps: nearest pad 57.8 to 93.5 mm, the hand's deepest point 2.9 mm; in the bar (nearest pad 0 to 3 mm, nothing over 1 mm inside) at 0 of 736
+    deepest at vince.action.show-his-cards.1 step 2 (2.9 mm, nearest pad 79.6); nearest pad farthest at vince.action.fold.1 step 7 (93.5 mm)
+Donnie rough  /home/user/workspace/VR-Poker/public/assets/men/donnie-body.rough.glb  sha256 a67c7dfb238c
+  donnie.action.sip.1: grab 6, back 29 of 36 steps
+    hold to the glass's axis at grab 77 mm (its middle 80.8)
+    pads to the wall at grab, mm (under 0 is inside): thumb 1.7, index 4.4, middle 2.4, ring 2, little 5.6
+    over the 22 held steps: nearest pad 1.7 to 1.7 mm, the hand's surface at its deepest 1.1 mm (591 points and the 704 triangles between them; its points alone 1.7 mm; deepest first at step 28 between vertices 5019 (index_3_R), 5020 (index_3_R), 5011 (index_1_R), 43 mm above the glass's middle height); in the bar (nearest pad 0 to 3 mm, nothing over 1 mm inside) at 22 of 22: MEETS (by its points alone at 22)
+    rim to lips at its nearest 0.1 mm (step 16); through the lips at the most -7.3 mm (step 20; under 0: in front of them; null: never within their width and height), signed 0.1 mm; tilt there 50 degrees, most 50; lifted 414 mm
+    back at its rest: the hold at back from its pose at grab 0 mm, 0 degrees; with breath the glass is 0 mm from its rest at grab, 0 at back
+  donnie.action.sip.2: grab 5, back 28 of 34 steps
+    hold to the glass's axis at grab 77 mm (its middle 80.8)
+    pads to the wall at grab, mm (under 0 is inside): thumb 1.7, index 4.4, middle 2.4, ring 2, little 5.6
+    over the 22 held steps: nearest pad 1.7 to 1.7 mm, the hand's surface at its deepest 1.1 mm (591 points and the 704 triangles between them; its points alone 1.7 mm; deepest first at step 27 between vertices 5019 (index_3_R), 5020 (index_3_R), 5011 (index_1_R), 43 mm above the glass's middle height); in the bar (nearest pad 0 to 3 mm, nothing over 1 mm inside) at 22 of 22: MEETS (by its points alone at 22)
+    rim to lips at its nearest 0.1 mm (step 15); through the lips at the most -7.3 mm (step 19; under 0: in front of them; null: never within their width and height), signed 0.1 mm; tilt there 50 degrees, most 50; lifted 414 mm
+    back at its rest: the hold at back from its pose at grab 0 mm, 0 degrees; with breath the glass is 0 mm from its rest at grab, 0 at back
+  donnie.action.sip.3: grab 6, back 31 of 38 steps
+    hold to the glass's axis at grab 77 mm (its middle 80.8)
+    pads to the wall at grab, mm (under 0 is inside): thumb 1.7, index 4.4, middle 2.4, ring 2, little 5.6
+    over the 24 held steps: nearest pad 1.7 to 1.7 mm, the hand's surface at its deepest 1.1 mm (591 points and the 704 triangles between them; its points alone 1.7 mm; deepest first at step 30 between vertices 5019 (index_3_R), 5020 (index_3_R), 5011 (index_1_R), 43 mm above the glass's middle height); in the bar (nearest pad 0 to 3 mm, nothing over 1 mm inside) at 24 of 24: MEETS (by its points alone at 24)
+    rim to lips at its nearest 0.1 mm (step 19); through the lips at the most -7.3 mm (step 22; under 0: in front of them; null: never within their width and height), signed 0.1 mm; tilt there 50 degrees, most 50; lifted 414 mm
+    back at its rest: the hold at back from its pose at grab 0 mm, 0 degrees; with breath the glass is 0 mm from its rest at grab, 0 at back
+Donnie film  /home/user/workspace/VR-Poker/public/assets/men/donnie-body.film.glb  sha256 1be226463ecb
+  donnie.action.sip.1: grab 6, back 29 of 36 steps
+    hold to the glass's axis at grab 77 mm (its middle 80.8)
+    pads to the wall at grab, mm (under 0 is inside): thumb 1.7, index 2.8, middle 1.8, ring 1.7, little 5.5
+    over the 22 held steps: nearest pad 1.7 to 1.7 mm, the hand's surface at its deepest 1 mm (650 points and the 654 triangles between them; its points alone 1.7 mm; deepest first at step 7 between vertices 718 (index_3_R), 706 (index_2_R), 705 (index_2_R), 46.1 mm above the glass's middle height); in the bar (nearest pad 0 to 3 mm, nothing over 1 mm inside) at 22 of 22: MEETS (by its points alone at 22)
+    rim to lips at its nearest 0 mm (step 19); through the lips at the most -7.1 mm (step 20; under 0: in front of them; null: never within their width and height), signed 0 mm; tilt there 50 degrees, most 50; lifted 414.2 mm
+    back at its rest: the hold at back from its pose at grab 0 mm, 0 degrees; with breath the glass is 0 mm from its rest at grab, 0 at back
+  donnie.action.sip.2: grab 5, back 28 of 34 steps
+    hold to the glass's axis at grab 77 mm (its middle 80.8)
+    pads to the wall at grab, mm (under 0 is inside): thumb 1.7, index 2.8, middle 1.8, ring 1.7, little 5.5
+    over the 22 held steps: nearest pad 1.7 to 1.7 mm, the hand's surface at its deepest 1 mm (650 points and the 654 triangles between them; its points alone 1.7 mm; deepest first at step 6 between vertices 718 (index_3_R), 706 (index_2_R), 705 (index_2_R), 46.1 mm above the glass's middle height); in the bar (nearest pad 0 to 3 mm, nothing over 1 mm inside) at 22 of 22: MEETS (by its points alone at 22)
+    rim to lips at its nearest 0 mm (step 18); through the lips at the most -7.1 mm (step 19; under 0: in front of them; null: never within their width and height), signed 0 mm; tilt there 50 degrees, most 50; lifted 414.2 mm
+    back at its rest: the hold at back from its pose at grab 0 mm, 0 degrees; with breath the glass is 0 mm from its rest at grab, 0 at back
+  donnie.action.sip.3: grab 6, back 31 of 38 steps
+    hold to the glass's axis at grab 77 mm (its middle 80.8)
+    pads to the wall at grab, mm (under 0 is inside): thumb 1.7, index 2.8, middle 1.8, ring 1.7, little 5.5
+    over the 24 held steps: nearest pad 1.7 to 1.7 mm, the hand's surface at its deepest 1 mm (650 points and the 654 triangles between them; its points alone 1.7 mm; deepest first at step 7 between vertices 718 (index_3_R), 706 (index_2_R), 705 (index_2_R), 46.1 mm above the glass's middle height); in the bar (nearest pad 0 to 3 mm, nothing over 1 mm inside) at 24 of 24: MEETS (by its points alone at 24)
+    rim to lips at its nearest 0 mm (step 18); through the lips at the most -7.1 mm (step 22; under 0: in front of them; null: never within their width and height), signed 0 mm; tilt there 50 degrees, most 50; lifted 414.2 mm
+    back at its rest: the hold at back from its pose at grab 0 mm, 0 degrees; with breath the glass is 0 mm from its rest at grab, 0 at back
+Donnie rough, where each sip's lips' step is aimed (B1257 (2)): head /home/user/workspace/VR-Poker/public/assets/men/donnie-head.rough.glb  sha256 a6e1c4275670; the lips' point in the head's own frame [-1.1, -90.2, 111.9] mm; seated with no performance, in his build frame, m: between the eyes [-0.0006, -0.1116, 1.2486], lips [-0.001, -0.1275, 1.1412], lips from the eyes [-0.0004, -0.0159, -0.1074]
+  donnie.action.sip.1 step 16: the rim's lowest point 0.1 mm from the lips' point (bar: at most 6), its nearest point 0.1 mm; tilt 50 degrees (bar: at most 60); nearest pad 1.7 mm, the hand's surface at its deepest 1.1 mm (its points alone 1.7)
+    in his build frame, m: lips [0.0015, -0.1587, 1.194], rim's lowest [0.0016, -0.1587, 1.194], right hold [-0.0706, -0.2151, 1.2329]; the move that carries the rim's lowest point to the lips with the tilt as it is [-0.0001, 0, 0]
+  donnie.action.sip.2 step 15: the rim's lowest point 0.1 mm from the lips' point (bar: at most 6), its nearest point 0.1 mm; tilt 50 degrees (bar: at most 60); nearest pad 1.7 mm, the hand's surface at its deepest 1.1 mm (its points alone 1.7)
+    in his build frame, m: lips [0.0015, -0.1587, 1.194], rim's lowest [0.0016, -0.1587, 1.194], right hold [-0.0706, -0.2151, 1.2329]; the move that carries the rim's lowest point to the lips with the tilt as it is [-0.0001, 0, 0]
+  donnie.action.sip.3 step 19: the rim's lowest point 0.1 mm from the lips' point (bar: at most 6), its nearest point 0.1 mm; tilt 50 degrees (bar: at most 60); nearest pad 1.7 mm, the hand's surface at its deepest 1.1 mm (its points alone 1.7)
+    in his build frame, m: lips [0.0015, -0.1587, 1.194], rim's lowest [0.0016, -0.1587, 1.194], right hold [-0.0706, -0.2151, 1.2329]; the move that carries the rim's lowest point to the lips with the tilt as it is [-0.0001, 0, 0]
+Donnie film, where each sip's lips' step is aimed (B1257 (2)): head /home/user/workspace/VR-Poker/public/assets/men/donnie-head.film.glb  sha256 c0e0dcb1f4c8; the lips' point in the head's own frame [-1.4, -90.1, 111.8] mm; seated with no performance, in his build frame, m: between the eyes [-0.0006, -0.1116, 1.2486], lips [-0.0013, -0.1274, 1.1414], lips from the eyes [-0.0007, -0.0158, -0.1072]
+  donnie.action.sip.1 step 19: the rim's lowest point 0.1 mm from the lips' point (bar: at most 6), its nearest point 0.1 mm; tilt 50 degrees (bar: at most 60); nearest pad 1.7 mm, the hand's surface at its deepest 1 mm (its points alone 1.7)
+    in his build frame, m: lips [0.0012, -0.1586, 1.1942], rim's lowest [0.0013, -0.1586, 1.1942], right hold [-0.0709, -0.215, 1.2331]; the move that carries the rim's lowest point to the lips with the tilt as it is [-0.0001, 0, 0]
+  donnie.action.sip.2 step 18: the rim's lowest point 0.1 mm from the lips' point (bar: at most 6), its nearest point 0.1 mm; tilt 50 degrees (bar: at most 60); nearest pad 1.7 mm, the hand's surface at its deepest 1 mm (its points alone 1.7)
+    in his build frame, m: lips [0.0012, -0.1586, 1.1942], rim's lowest [0.0013, -0.1586, 1.1942], right hold [-0.0709, -0.215, 1.2331]; the move that carries the rim's lowest point to the lips with the tilt as it is [-0.0001, 0, 0]
+  donnie.action.sip.3 step 18: the rim's lowest point 0.1 mm from the lips' point (bar: at most 6), its nearest point 0.1 mm; tilt 50 degrees (bar: at most 60); nearest pad 1.7 mm, the hand's surface at its deepest 1 mm (its points alone 1.7)
+    in his build frame, m: lips [0.0012, -0.1586, 1.1942], rim's lowest [0.0013, -0.1586, 1.1942], right hold [-0.0709, -0.215, 1.2331]; the move that carries the rim's lowest point to the lips with the tilt as it is [-0.0001, 0, 0]
+Donnie rough, the table's fan of five in his left hand (B505): 47 performances, 975 steps with the fan in the hand, 147 with it laid down
+    pads to the nearest card at donnie.action.idle-at-the-table.1 step 0, mm (under 0 is inside): thumb 61.8, index 61.7, middle 56.4, ring 51, little 53.7
+    over the held steps: nearest pad 51 to 63.5 mm, the hand's deepest point -0.1 mm; in the bar (nearest pad 0 to 3 mm, nothing over 1 mm inside) at 0 of 975
+    deepest at donnie.action.show-his-cards.3 step 6 (-0.1 mm, nearest pad 52.2); nearest pad farthest at donnie.action.swap-cards.1 step 7 (63.5 mm)
+Donnie film, the table's fan of five in his left hand (B505): 47 performances, 975 steps with the fan in the hand, 147 with it laid down
+    pads to the nearest card at donnie.action.idle-at-the-table.1 step 0, mm (under 0 is inside): thumb 61.6, index 61.4, middle 56.2, ring 51, little 53.7
+    over the held steps: nearest pad 51 to 63 mm, the hand's deepest point -0.1 mm; in the bar (nearest pad 0 to 3 mm, nothing over 1 mm inside) at 0 of 975
+    deepest at donnie.action.show-his-cards.3 step 6 (-0.1 mm, nearest pad 52.2); nearest pad farthest at donnie.action.swap-cards.1 step 7 (63 mm)
