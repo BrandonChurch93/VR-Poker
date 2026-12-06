@@ -24,9 +24,9 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { clockNumbers, config } from "../src/core/config";
 import { markStandIn } from "../src/core/parts";
 import { emptyWorld, type Ctx, type FrameInfo, type Stage } from "../src/core/world";
-import { makeThing, setPictureT, system } from "../src/scenes/table";
+import { eyesOf, makeThing, setPictureT, system } from "../src/scenes/table";
 import { cardFaceAtlasTexture } from "../src/scenes/table/card-atlas";
-import { buildTable, disposeTable, tableShapeCasts } from "../src/scenes/table/draw";
+import { HELD_CARD_FILL_YOU_FROM_DEFAULT, HELD_CARD_FILL_YOU_FROM_NAME, HELD_CARD_FILL_YOU_NAME, buildTable, disposeTable, tableShapeCasts } from "../src/scenes/table/draw";
 import * as worldLights from "../src/world/lights";
 
 const TIERS = ["film", "rough"] as const;
@@ -500,7 +500,24 @@ describe("Table & Props Pass 16 — PBR bounds, texture colorSpace, ?lamp=0 emis
       expect(shader.vertexShader, `[${tier}] the row's seat reaches the shader`).toContain("attribute float cardHeldSeat;");
       expect(shader.fragmentShader, `[${tier}] the fill is declared`).toContain("uniform vec3 uHeldCardFill;");
       // The gate: only a row with a seat, and only a fill over nothing, adds light.
-      expect(shader.fragmentShader, `[${tier}] the gate`).toContain("vCardHeldSeat > 0.5 && dot(uHeldCardFill, vec3(1.0)) > 0.0001");
+      expect(shader.fragmentShader, `[${tier}] the gate`).toContain("vCardHeldSeat > 0.5 && vCardHeldSeat < 3.5 && dot(uHeldCardFill, vec3(1.0)) > 0.0001");
+      // The player's held cards (the row's number 4; the lead's B1271, 4): their own fill and the point it comes
+      // from, the light's own objects where the light exports them; without, a fill of (0, 0, 0) from his eyes.
+      expect(shader.fragmentShader, `[${tier}] the player's fill is declared`).toContain("uniform vec3 uHeldCardFillYou;\nuniform vec3 uHeldCardFillYouFrom;");
+      expect(shader.fragmentShader, `[${tier}] the player's gate`).toContain("vCardHeldSeat > 3.5 && dot(uHeldCardFillYou, vec3(1.0)) > 0.0001");
+      expect(shader.fragmentShader, `[${tier}] the player's fill comes from its point`).toContain("normalize(uHeldCardFillYouFrom - vCardWorldPos)");
+      const yours = shader.uniforms.uHeldCardFillYou as { value: THREE.Vector3 } | undefined;
+      const from = shader.uniforms.uHeldCardFillYouFrom as { value: THREE.Vector3 } | undefined;
+      expect(yours, `[${tier}] the shader's uHeldCardFillYou`).toBeDefined();
+      expect(from, `[${tier}] the shader's uHeldCardFillYouFrom`).toBeDefined();
+      const lights = worldLights as unknown as Record<string, { value: THREE.Vector3 } | undefined>;
+      if (lights[HELD_CARD_FILL_YOU_NAME]) expect(yours, `[${tier}] the light's own object for the player's fill`).toBe(lights[HELD_CARD_FILL_YOU_NAME]);
+      else expect(yours!.value.toArray(), `[${tier}] no light's export: no fill on the player's cards`).toEqual([0, 0, 0]);
+      if (lights[HELD_CARD_FILL_YOU_FROM_NAME]) expect(from, `[${tier}] the light's own object for the point`).toBe(lights[HELD_CARD_FILL_YOU_FROM_NAME]);
+      else {
+        expect(from!.value.toArray(), `[${tier}] no light's export: from the player's eyes`).toEqual([...HELD_CARD_FILL_YOU_FROM_DEFAULT]);
+        expect([...HELD_CARD_FILL_YOU_FROM_DEFAULT]).toEqual(eyesOf("You"));
+      }
       if (theirs) {
         expect(fill, `[${tier}] the light's own object`).toBe(theirs);
         const was = theirs.value.clone();

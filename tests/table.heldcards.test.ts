@@ -18,13 +18,14 @@ import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { markStandIn } from "../src/core/parts";
 import { createRandom } from "../src/core/random";
-import { emptyWorld, type Ctx, type FrameInfo, type Pose, type Stage, type Thing } from "../src/core/world";
+import { emptyWorld, stillInputs, type Ctx, type FrameInfo, type Pose, type Stage, type Thing, type World } from "../src/core/world";
+import type { Card, SeatName } from "../src/game/events";
 import { builtDonnie } from "../src/scenes/donnie/built";
 import { DONNIE } from "../src/scenes/donnie/character";
 import { fanDownAt, fanHoldOf, heldBy } from "../src/scenes/men/holds";
 import { HELD_MEN, joinHeld, type HeldManName } from "../src/scenes/men/holds.tool";
 import { FAN_WAY_TICKS, fanCardPose } from "../src/scenes/table/cards";
-import { system as tableSystem } from "../src/scenes/table";
+import { FAN_ID, HAND, ROWS, SEAT_NAMES, TABLE, cardOfThing, dealHands, deckCards, system as tableSystem } from "../src/scenes/table";
 import { CARD_HELD_SEAT_ATTR, CARD_HELD_SEAT_CODE } from "../src/scenes/table/draw";
 import { builtVince } from "../src/scenes/vince/built";
 import { VINCE } from "../src/scenes/vince/character";
@@ -211,4 +212,87 @@ describe("B1236 (3): state-gated held-card lighting", () => {
       donnie.dispose?.();
     }
   }, 60000);
+
+  // The lead's B1271 (4), Dec 5, 2026: "gives the player's held cards their own number in the uniform that reads
+  // 1, 2 and 3 for the men (it reads 0 for the player today)". The number is 4. Read on a night dealt as the game
+  // deals it, the player's hand taking his fan up, letting it go over his row, and taking one card alone.
+  it("a card in the player's hand reads 4: each of his five in his fan and a single card he holds; let go into his row they read 0 again, and no other card reads 4", async () => {
+    expect(CARD_HELD_SEAT_CODE.You).toBe(4);
+    expect(new Set(Object.values(CARD_HELD_SEAT_CODE)).size).toBe(4);
+    const world: World = emptyWorld(config, config.seed);
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+    tableSystem.init!(world, ctx);
+    const root = new THREE.Group();
+    const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "rough", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+    await tableSystem.build!(stage, ctx);
+    let tick = 0;
+    const step = (ticks: number) => {
+      for (let i = 0; i < ticks; i++, tick++) {
+        world.tick = tick;
+        tableSystem.step!(world, stillInputs(tick, config), tick, ctx);
+      }
+    };
+    const things = world.things;
+    const deck = deckCards(things).reverse().map(cardOfThing);
+    const hands = Object.fromEntries(SEAT_NAMES.map((seat, n) => [seat, [0, 1, 2, 3, 4].map((k) => deck[k * SEAT_NAMES.length + n])])) as Record<SeatName, Card[]>;
+    step(dealHands(things, hands, SEAT_NAMES, 0, ctx.clock, 1 / ctx.clock.tickHz) + 2);
+    let mesh: THREE.InstancedMesh | null = null;
+    root.traverse((o) => {
+      if ((o as THREE.InstancedMesh).isInstancedMesh && o.name === "every card") mesh = o as THREE.InstancedMesh;
+    });
+    expect(mesh, "every card").not.toBeNull();
+    const cards = mesh! as THREE.InstancedMesh;
+    const seats = (): Map<string, number> => {
+      tableSystem.draw!(world, makeFrame("rough", tick));
+      const rows = cards.userData.rows as string[];
+      const attr = cards.geometry.getAttribute(CARD_HELD_SEAT_ATTR) as THREE.InstancedBufferAttribute;
+      const got = new Map<string, number>();
+      rows.forEach((id, row) => {
+        expect(got.has(id), `${id}: drawn once`).toBe(false);
+        expect((cards.userData.cardHeldSeats as number[])[row], `${id}: the row's record`).toBe(attr.getX(row));
+        got.set(id, attr.getX(row));
+      });
+      return got;
+    };
+    const all = things.list.filter((t) => t.kind === "card");
+    const mine = all.filter((t) => t.data.seat === "You").map((t) => t.id);
+    expect(mine.length).toBe(5);
+    const count = (got: Map<string, number>, code: number) => [...got.values()].filter((v) => v === code).length;
+
+    // Dealt, lying in his row: no card reads a seat (the men are not built here; their cards lie in their rows).
+    let got = seats();
+    expect(got.size).toBe(52);
+    expect(count(got, 0)).toBe(52);
+
+    // His left hand takes the fan up.
+    const o = HAND.gripOffset;
+    const grip = [0, TABLE.feltY + 0.22, 0.42];
+    world.hands.left.wrist = { p: [grip[0]! - o[0], grip[1]! - o[1], grip[2]! - o[2]], q: [0, 0, 0, 1] };
+    world.hands.left.holds = FAN_ID;
+    step(2);
+    for (const id of mine) expect(things.list.find((t) => t.id === id)!.heldBy, `${id} is in his left hand`).toBe("left");
+    got = seats();
+    for (const id of mine) expect(got.get(id), `${id} in his fan`).toBe(CARD_HELD_SEAT_CODE.You);
+    expect(count(got, 4)).toBe(5);
+    expect(count(got, 0)).toBe(47);
+
+    // He lets it go gently over his own row: the five lie there and read 0.
+    world.hands.left.wrist = { p: [ROWS.You.at[0] - o[0], TABLE.feltY + 0.05 - o[1], ROWS.You.at[1] - o[2]], q: [0, 0, 0, 1] };
+    step(2);
+    world.hands.left.holds = null;
+    step(30);
+    for (const id of mine) expect(things.list.find((t) => t.id === id)!.heldBy, `${id} is let go`).toBeNull();
+    got = seats();
+    expect(count(got, 0)).toBe(52);
+
+    // One card alone in his right hand (a setting, as the hands' unit holds a single card: heldBy is the side).
+    const one = things.list.find((t) => t.id === mine[2])!;
+    one.heldBy = "right";
+    got = seats();
+    expect(got.get(one.id), "a single card he holds").toBe(CARD_HELD_SEAT_CODE.You);
+    expect(count(got, 4)).toBe(1);
+    expect(count(got, 0)).toBe(51);
+    one.heldBy = null;
+    expect(count(seats(), 0)).toBe(52);
+  });
 });

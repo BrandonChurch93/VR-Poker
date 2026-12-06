@@ -30,9 +30,31 @@ const HELD_CARD_FILL_NAME: string = "HELD_CARD_FILL_UNIFORM";
 const HELD_CARD_FILL_UNIFORM: { value: THREE.Vector3 } =
   (worldLights as unknown as Record<string, { value: THREE.Vector3 } | undefined>)[HELD_CARD_FILL_NAME] ?? { value: new THREE.Vector3(0, 0, 0) };
 
-/** Per-instance card-state attribute for men's held-fan lighting (B1224 / B1236 (3)): 1=Sal, 2=Vince, 3=Donnie, 0=other. */
+/**
+ * The same for the cards the player holds (the lead's B1271, 4, Dec 5, 2026): their own fill and the point it
+ * comes from, by their names from src/world/lights.ts when the light's builder exports them. Until he does the
+ * fill is (0, 0, 0) and no pixel changes. Why they need their own: the face of a card in the player's hand is
+ * turned to his eyes and away from the lamp (MEASURED in Node, the wrist upright: the face's normal on the way
+ * to the bulb -0.58 to -0.59 on all five cards), so the lamp's own light on it is nothing and what is left,
+ * the room's two sky-and-ground lights, is one number for one normal: one colour across all five faces. A
+ * fill that comes from a point on the player's side has a shade across them (the way to the point differs
+ * from card to card).
+ */
+export const HELD_CARD_FILL_YOU_NAME: string = "HELD_CARD_FILL_YOU_UNIFORM";
+export const HELD_CARD_FILL_YOU_FROM_NAME: string = "HELD_CARD_FILL_YOU_FROM_UNIFORM";
+/** Where the player's cards' fill comes from when the light names no point: his eyes over his chair (layout.ts, eyesOf). */
+export const HELD_CARD_FILL_YOU_FROM_DEFAULT: readonly [number, number, number] = [0, 1.2, 0.898];
+const HELD_CARD_FILL_YOU_UNIFORM: { value: THREE.Vector3 } =
+  (worldLights as unknown as Record<string, { value: THREE.Vector3 } | undefined>)[HELD_CARD_FILL_YOU_NAME] ?? { value: new THREE.Vector3(0, 0, 0) };
+const HELD_CARD_FILL_YOU_FROM_UNIFORM: { value: THREE.Vector3 } =
+  (worldLights as unknown as Record<string, { value: THREE.Vector3 } | undefined>)[HELD_CARD_FILL_YOU_FROM_NAME] ?? { value: new THREE.Vector3(...HELD_CARD_FILL_YOU_FROM_DEFAULT) };
+
+/**
+ * Per-instance card-state attribute for held-card lighting (B1224 / B1236 (3)): 1=Sal, 2=Vince, 3=Donnie in
+ * his hand; 4 a card in the player's hand (his fan, or a single card he holds: B1271, 4); 0 every other card.
+ */
 export const CARD_HELD_SEAT_ATTR = "cardHeldSeat";
-export const CARD_HELD_SEAT_CODE: Readonly<Record<"Sal" | "Vince" | "Donnie", number>> = { Sal: 1, Vince: 2, Donnie: 3 };
+export const CARD_HELD_SEAT_CODE: Readonly<Record<"Sal" | "Vince" | "Donnie" | "You", number>> = { Sal: 1, Vince: 2, Donnie: 3, You: 4 };
 
 /** The two named views of the table, as numbers. The scene that owns the views registers them (see applyView). */
 export const VIEWS = { [VIEW_FROM_ABOVE.name]: VIEW_FROM_ABOVE, [VIEW_FROM_SEAT.name]: VIEW_FROM_SEAT } as const;
@@ -282,6 +304,8 @@ const forGlbCardAtlas = <M extends THREE.MeshStandardMaterial>(material: M): M =
   const copy = material.clone() as M;
   copy.onBeforeCompile = (shader) => {
     shader.uniforms.uHeldCardFill = HELD_CARD_FILL_UNIFORM;
+    shader.uniforms.uHeldCardFillYou = HELD_CARD_FILL_YOU_UNIFORM;
+    shader.uniforms.uHeldCardFillYouFrom = HELD_CARD_FILL_YOU_FROM_UNIFORM;
     shader.vertexShader = shader.vertexShader
       .replace(
         "void main() {",
@@ -298,7 +322,7 @@ const forGlbCardAtlas = <M extends THREE.MeshStandardMaterial>(material: M): M =
     shader.fragmentShader = shader.fragmentShader
       .replace(
         "void main() {",
-        "varying vec2 vCardUvOff;\nvarying float vCardHeldSeat;\nvarying vec3 vCardWorldPos;\nvarying vec3 vCardWorldNormal;\nuniform vec3 uHeldCardFill;\nvoid main() {",
+        "varying vec2 vCardUvOff;\nvarying float vCardHeldSeat;\nvarying vec3 vCardWorldPos;\nvarying vec3 vCardWorldNormal;\nuniform vec3 uHeldCardFill;\nuniform vec3 uHeldCardFillYou;\nuniform vec3 uHeldCardFillYouFrom;\nvoid main() {",
       )
       .replace(
         "#include <map_fragment>",
@@ -315,7 +339,8 @@ const forGlbCardAtlas = <M extends THREE.MeshStandardMaterial>(material: M): M =
         "#include <lights_fragment_end>",
         `#include <lights_fragment_end>
         {
-          if (vCardHeldSeat > 0.5 && dot(uHeldCardFill, vec3(1.0)) > 0.0001) {
+          // A man's held card (1, 2, 3): the light's fill from a point by the lamp on his side, as it was.
+          if (vCardHeldSeat > 0.5 && vCardHeldSeat < 3.5 && dot(uHeldCardFill, vec3(1.0)) > 0.0001) {
             vec3 hcN = normalize(vCardWorldNormal) * (gl_FrontFacing ? 1.0 : -1.0);
             vec3 hcSrc = vec3(0.0, 1.27, 0.25);
             if (vCardHeldSeat > 1.5 && vCardHeldSeat < 2.5) hcSrc = vec3(0.25, 1.27, 0.0);
@@ -324,10 +349,17 @@ const forGlbCardAtlas = <M extends THREE.MeshStandardMaterial>(material: M): M =
             float hcNdotL = max(dot(hcN, hcL), 0.0);
             reflectedLight.directDiffuse += diffuseColor.rgb * (uHeldCardFill * hcNdotL * 0.318309886);
           }
+          // A card in the player's hand (4): its own fill, from its own point.
+          if (vCardHeldSeat > 3.5 && dot(uHeldCardFillYou, vec3(1.0)) > 0.0001) {
+            vec3 hcN = normalize(vCardWorldNormal) * (gl_FrontFacing ? 1.0 : -1.0);
+            vec3 hcL = normalize(uHeldCardFillYouFrom - vCardWorldPos);
+            float hcNdotL = max(dot(hcN, hcL), 0.0);
+            reflectedLight.directDiffuse += diffuseColor.rgb * (uHeldCardFillYou * hcNdotL * 0.318309886);
+          }
         }`,
       );
   };
-  copy.customProgramCacheKey = () => "table/glb-card-atlas-v2-held-cards";
+  copy.customProgramCacheKey = () => "table/glb-card-atlas-v3-held-cards";
   return copy;
 };
 
@@ -1628,7 +1660,9 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
           const [uOff, vOff] = cardAtlasOffset(cardIdx);
           uvAttr.setXY(row, uOff, vOff);
           uvAttr.needsUpdate = true;
-          const heldCode = manHeldSeat.get(t.id) ?? 0;
+          // In a man's hand his seat's number; in the player's hand (his fan or a single card: `heldBy` is his
+          // hand's side) the player's; every other card 0.
+          const heldCode = manHeldSeat.get(t.id) ?? (t.heldBy === "left" || t.heldBy === "right" ? CARD_HELD_SEAT_CODE.You : 0);
           (m.mesh.userData.cardHeldSeats as number[])[row] = heldCode;
           let heldAttr = m.mesh.geometry.getAttribute(CARD_HELD_SEAT_ATTR) as THREE.InstancedBufferAttribute | undefined;
           if (!heldAttr || row >= heldAttr.count) {
