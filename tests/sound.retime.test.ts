@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { TIMING, STATE, BY, SECOND_WAY, namedForSecondWay, timeRow, toolFault, fitToSound, charactersFromAligned, heardAsToolWords, leadingSyllables, WORDLESS_START, mayHaveWordlessStart, wordlessRuleOf, wordsOfTiming, soundOfSamples } from "../pipeline/sound/lib/retime.mjs";
+import { TIMING, STATE, BY, SECOND_WAY, namedForSecondWay, namedRuleOf, timeRow, toolFault, fitToSound, charactersFromAligned, heardAsToolWords, leadingSyllables, WORDLESS_START, mayHaveWordlessStart, wordlessRuleOf, wordsOfTiming, soundOfSamples } from "../pipeline/sound/lib/retime.mjs";
 // @ts-expect-error a plain module with no types
 import { readAligned, firstWordGap, heldForItsWords, isRestCut } from "../pipeline/sound/timing.mjs";
 // @ts-expect-error a plain module with no types
@@ -362,9 +362,11 @@ describe("the second way: a hearing's word times place the words the tool could 
     expect(other.state).toBe(STATE.untimed);
   });
 
-  it("the named rows are the six the hearing placed on Dec 5, 2026, and no other", () => {
-    expect(SECOND_WAY.named.rows).toEqual(["A9.11", "A9.20", "A13.06", "B6.04", "C11.06", "D1.17"]);
+  it("the named rows are the seven the hearing placed on Dec 5, 2026, and no other; D1.13 carries its own mail", () => {
+    expect(SECOND_WAY.named.rows).toEqual(["A9.11", "A9.20", "A13.06", "B6.04", "C11.06", "D1.13", "D1.17"]);
     expect(SECOND_WAY.named.rule).toContain("B1301 (2)");
+    expect(namedRuleOf("A9.11")).toBe(SECOND_WAY.named.rule);
+    expect(namedRuleOf("D1.13")).toContain("B1315 (5)");
     expect(namedForSecondWay("A9.11")).toBe(true);
     expect(namedForSecondWay("A3.16")).toBe(false);
   });

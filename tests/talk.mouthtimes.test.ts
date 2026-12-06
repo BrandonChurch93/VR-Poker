@@ -25,16 +25,15 @@ const LENGTH_SECONDS = 0.02;
  * list, and then it is read by the bar like every other row.
  * (The three first rows were to go back to their files of f37411b2, made from letters with no sound read. The
  * faces' own check, `npm run faces -- check` in tests/pipeline-faces.test.ts, fails on a file the maker does not
- * make, so they stand as the maker writes them.)
+ * make, so they stand as the maker writes them: the lead's ruling B1315 (5).)
  */
 const NOT_MET: Record<string, string> = {
   "A3.16": "Sal, 1.75 s, \"Forty to you.\": the aligner's own score for \"you.\" is 0 (under 0.1); the hearing (small.en) wrote \"40 to you.\", not the row's words",
   "A10.30": "Donnie, 1.57 s, \"Aw, man.\": the aligner's own scores for \"Aw,\" and \"man.\" are 0.011 and 0.001 (under 0.1); both hearings (small.en, medium.en) wrote \"Oh, man.\"",
   "D1.157": "Vince, 1.76 s, \"Jag älskar dig.\": the aligner's own score for \"dig.\" is 0.088 (under 0.1); the hearings, English models, wrote \"Yogelskade\" and \"Jörg Elsgårdet\"",
-  "A5.07": "Vince, 0.85 s, \"One.\": not timed since before Dec 5, 2026 (the aligner could not place it); both hearings wrote \"1\"; not one of the nine rows of B1301 (2), so it was not put to the second way",
-  "D1.13": "Donnie, 2.185 s, \"It took me eight months!\": not timed since before Dec 5, 2026 (the aligner could not place it); not one of the nine rows of B1301 (2), so it was not put to the second way (a trial, written nowhere: the hearing of medium.en writes its five words one for one)",
+  "A5.07": "Vince, 0.85 s, \"One.\": not timed since before Dec 5, 2026 (the aligner could not place it); both hearings (small.en, medium.en) wrote \"1\", not the row's word (the lead's ruling B1315 (5): it stays NOT MET)",
 };
-const NOT_MET_ROWS = 5;
+const NOT_MET_ROWS = 4;
 
 interface Piece { file: string; seconds: number }
 interface SoundWord { w: string; start: number; end: number }

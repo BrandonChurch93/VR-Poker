@@ -22,7 +22,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readData, sameWords, MODELS, TOOL } from "./hear.mjs";
 import { wordsOf } from "./lib/words.mjs";
-import { TIMING, STATE, BY, SECOND_WAY, namedForSecondWay, wordsOfTiming, soundOfSamples, onSound, outsideSound, silenceInside, compareWords, timeRow, mayHaveWordlessStart, wordlessRuleOf } from "./lib/retime.mjs";
+import { TIMING, STATE, BY, SECOND_WAY, namedForSecondWay, namedRuleOf, wordsOfTiming, soundOfSamples, onSound, outsideSound, silenceInside, compareWords, timeRow, mayHaveWordlessStart, wordlessRuleOf } from "./lib/retime.mjs";
 import { REST9 } from "./lib/rest.mjs";
 
 export { TIMING, STATE, BY, SECOND_WAY, wordsOfTiming, soundOfSamples, compareWords, timeRow };
@@ -119,7 +119,7 @@ export const timeCuts = ({ cutsDir = path.join(root, "audio/voice/cuts"), ids = 
     r.sound = soundOfFile(r.wav);
     r.aligned = answers.get(r.wav) ?? null;
     const named = namedForSecondWay(r.id); // B1301 (2): rows the lead named, whatever their count of words
-    const second = (isRestCut(r.cut) || named) && r.cut.kind === "line" ? { ...(named ? { named: true } : {}), hearings: MODELS.map((m) => heard[`${shaOf(r.wav)}:${m}`]).filter((h) => h && Array.isArray(h.words)).map((h) => ({ model: h.model, words: h.words })), sameWord, syllables: mayHaveWordlessStart(r.id, leadRows) ? wordless.syllables : [], wordlessRule: wordlessRuleOf(r.id) ?? undefined } : null;
+    const second = (isRestCut(r.cut) || named) && r.cut.kind === "line" ? { ...(named ? { named: true, rule: namedRuleOf(r.id) } : {}), hearings: MODELS.map((m) => heard[`${shaOf(r.wav)}:${m}`]).filter((h) => h && Array.isArray(h.words)).map((h) => ({ model: h.model, words: h.words })), sameWord, syllables: mayHaveWordlessStart(r.id, leadRows) ? wordless.syllables : [], wordlessRule: wordlessRuleOf(r.id) ?? undefined } : null;
     r.verdict = timeRow({ kind: r.cut.kind, characters: r.came }, r.aligned, r.sound, TIMING, second);
     if (write) {
       const next = { ...r.cut, characters: r.verdict.characters, wordTimes: r.verdict.wordTimes, timing: timingOf(r.verdict, r.sound, shaOf(r.wav).slice(0, 16)) };

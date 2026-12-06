@@ -6,15 +6,15 @@
  "rows": 657,
  "voiced": 568,
  "silent": 89,
- "checked": 534,
- "bytes": 3092374,
+ "checked": 535,
+ "bytes": 3092356,
  "largest": {
   "id": "D2.59",
   "bytes": 17239
  },
  "byTiming": {
-  "checked": 534,
-  "service": 5,
+  "checked": 535,
+  "service": 4,
   "silent": 89,
   "pulses": 29
  },
@@ -23,7 +23,7 @@
   "pulses": 59
  },
  "withWarnings": 141,
- "indexBytes": 53659,
+ "indexBytes": 53658,
  "meanBytes": 4707,
  "presets": {
   "Sal": {
@@ -362,7 +362,7 @@
   "D1.11": 5852,
   "D1.12": 3739,
   "D1.r03": 3881,
-  "D1.13": 3995,
+  "D1.13": 3977,
   "D1.14": 7300,
   "D1.15": 5219,
   "D1.16": 1764,
