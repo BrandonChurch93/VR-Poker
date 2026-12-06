@@ -52,7 +52,7 @@ def circ_smooth(deg, val, at, span):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--glb', required=True); ap.add_argument('--out', required=True); ap.add_argument('--own', type=int, required=True)
-    ap.add_argument('--keep', type=float, default=2.5); ap.add_argument('--under', type=float, default=-118.0); ap.add_argument('--slope', type=float, default=0.6)
+    ap.add_argument('--keep', type=float, default=2.5); ap.add_argument('--under', type=float, default=-118.0); ap.add_argument('--slope', type=float, default=0.6); ap.add_argument('--ease', type=float, default=0.0)
     ap.add_argument('--low', type=float, default=-182.0); ap.add_argument('--full', type=float, default=110.0); ap.add_argument('--none', type=float, default=140.0); ap.add_argument('--report'); o = ap.parse_args()
     J, B = glbedit.load(o.glb); sha0 = hashlib.sha256(open(o.glb, 'rb').read()).hexdigest(); m = glbedit.read(J, B, 'head')
     P = m['P'].astype(np.float64) * 1000.0; N0 = unit(m['N'].astype(np.float64)); UV = m['UV'].astype(np.float64); Tall = m['T']; T = Tall[:o.own]
@@ -94,7 +94,12 @@ def main():
     t = np.clip((ye - rep[fi, 1]) / np.maximum(ye - Y0, 1e-6), 0.0, 1.0)
     l1 = np.hypot(re - R, ye - yr); l2 = yr - Y0; s = t * (l1 + l2)
     on1 = s < l1; f1 = np.where(l1 > 1e-6, s / np.maximum(l1, 1e-6), 1.0); nr_ = np.where(on1, re + (R - re) * f1, R); ny = np.where(on1, ye + (yr - ye) * f1, yr - (s - l1))
-    snap = (np.abs(s - l1) < 6.0) & ~ring[fi]; nr_[snap] = R[snap]; ny[snap] = yr[snap]
+    if o.ease > 0:                                                # the corner where the slope meets the tube is eased: a curve from --ease mm up the slope to --ease mm down the tube (never past half of either)
+        f = np.minimum(o.ease, np.minimum(0.5 * l1, 0.5 * l2)); inc = (np.abs(s - l1) < f) & (f > 1e-6) & ~ring[fi]; uu = np.clip((s - (l1 - f)) / np.maximum(2 * f, 1e-6), 0, 1)
+        g = np.where(l1 > 1e-6, f / np.maximum(l1, 1e-6), 0.0); ar, ay = R + (re - R) * g, yr + (ye - yr) * g; br, by = R, yr - f
+        cr = (1 - uu) ** 2 * ar + 2 * uu * (1 - uu) * R + uu ** 2 * br; cy = (1 - uu) ** 2 * ay + 2 * uu * (1 - uu) * yr + uu ** 2 * by; nr_ = np.where(inc, cr, nr_); ny = np.where(inc, cy, ny)
+    else:
+        snap = (np.abs(s - l1) < 6.0) & ~ring[fi]; nr_[snap] = R[snap]; ny[snap] = yr[snap]
     nr_[ring[fi]] = R[ring[fi]]; ny[ring[fi]] = Y0
     blend = 1.0 - np.clip((np.abs(a) - o.full) / max(o.none - o.full, 1e-6), 0.0, 1.0); blend = blend * blend * (3 - 2 * blend)
     X = rep.copy(); tgt = np.stack([CX + nr_ * np.sin(np.radians(a)), ny, CZ + nr_ * np.cos(np.radians(a))], 1); X[fi] = rep[fi] + (tgt - rep[fi]) * blend[:, None]
@@ -137,7 +142,7 @@ def main():
     def width(y0, y1, Q): k = (Q[:, 1] >= y0) & (Q[:, 1] < y1); return round(float(Q[k, 0].max() - Q[k, 0].min()), 1) if k.any() else None
     samp = np.arange(-120.0, 121.0, 20.0); Rs, yes, res, yrs = profile(samp)
     out = dict(tool='pipeline/heads/donnie/tripo/neck_tube.py', glb=os.path.basename(o.glb), sha256Before=sha0, sha256After=hashlib.sha256(open(o.out, 'rb').read()).hexdigest(), bytesAfter=os.path.getsize(o.out),
-               own=o.own, keepMm=o.keep, underMm=o.under, slope=o.slope, lowMm=o.low, fullDeg=o.full, noneDeg=o.none, ringHeightMm=round(Y0, 2), ringRadiusBeforeMm=round(r_ring, 2),
+               own=o.own, keepMm=o.keep, underMm=o.under, slope=o.slope, easeMm=o.ease, lowMm=o.low, fullDeg=o.full, noneDeg=o.none, ringHeightMm=round(Y0, 2), ringRadiusBeforeMm=round(r_ring, 2),
                freeWeldedPoints=int(free.sum()), freePointsNotOfTheNeckLeftAlone=left_out, pointRowsMoved=int(mv.sum()), pointRowsOfOtherPartsMoved=int(other.sum()), moveMm_50_90_100=q(move[fi]), normalsTurnDeg_50_90_100=q(turn),
                nearestPaintOfAMovedPointMm=round(float(dpaint[fi][move[fi] > 1e-6].min()), 2) if (move[fi] > 1e-6).any() else None,
                lobeBinsDeg=[float(v) for v in bins[lobe]], byAngle=[dict(deg=float(a_), tubeRadius=round(float(r_), 1), hisPaintEndsAt=round(float(y_), 1), hisPaintsRadiusThere=round(float(e_), 1), tubeBeginsAt=round(float(b_), 1)) for a_, r_, y_, e_, b_ in zip(samp, Rs, yes, res, yrs)],
