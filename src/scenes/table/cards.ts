@@ -398,6 +398,12 @@ export const gatherCards = (things: ThingsSlice, tick: number, clock: ClockNumbe
 export const FAN = {
   /** The turn from one card to the next, radians. */
   step: 0.2,
+  /**
+   * The same in the player's own fan. A TRIAL (the lead's B1235, 2, Dec 5, 2026: "Try 0.33 rad a card for the
+   * player's fan, the men's fans untouched"): the approved H5 opens five cards 74.4 degrees (the hands' unit's
+   * reading); four steps of 0.2 rad are 45.8 degrees, four of 0.33 rad are 75.6.
+   */
+  playerStep: 0.33,
   /** How far below a card's middle the fan's pivot is, metres. */
   pivotM: 0.075,
   /** Each card sits this far in front of the one before, so no two share a plane. */
@@ -425,9 +431,10 @@ export const holdPoseOf = (seat: SeatName): Pose => {
 /**
  * The pose of card `i` of `n` in a fan held at `hold`. The fan's frame: its z is the way the faces look
  * (toward the holder), its y runs up the cards. A card's own y is its face and its own z its lower edge.
+ * `step` is the turn from one card to the next: a man's fan's unless said (`fanStepOf`).
  */
-export const fanCardPose = (hold: Pose, i: number, n: number): Pose => {
-  const angle = (i - (n - 1) / 2) * FAN.step;
+export const fanCardPose = (hold: Pose, i: number, n: number, step: number = FAN.step): Pose => {
+  const angle = (i - (n - 1) / 2) * step;
   const faces = qTurn(hold.q, [0, 0, 1]);
   const spread = qMul(qAxis(faces, -angle), hold.q);
   const up = qTurn(spread, [0, 1, 0]);
@@ -440,6 +447,9 @@ export const fanCardPose = (hold: Pose, i: number, n: number): Pose => {
   };
 };
 
+/** The turn from one card to the next in a seat's fan: the player's own, or a man's. */
+export const fanStepOf = (seat: SeatName): number => (seat === "You" ? FAN.playerStep : FAN.step);
+
 /** The way a card's face looks. */
 export const faceOf = (t: Thing): Vec3 => qTurn(t.q, [0, 1, 0]);
 
@@ -447,7 +457,7 @@ export const faceOf = (t: Thing): Vec3 => qTurn(t.q, [0, 1, 0]);
 export const poseFan = (things: ThingsSlice, seat: SeatName, hold: Pose, heldBy: Thing["heldBy"] = null) => {
   const cards = cardsOf(things).filter((t) => t.data.seat === seat && spotOf(t) === "fan").sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
   cards.forEach((t, i) => {
-    const pose = fanCardPose(hold, i, cards.length);
+    const pose = fanCardPose(hold, i, cards.length, fanStepOf(seat));
     // A card in a fan stands on its edge: it is as tall as it is long. It stays out of every solid.
     t.p = keepOut(pose.p, CARD_LONG / 2, CARD_LONG / 2);
     t.q = pose.q;
@@ -986,7 +996,8 @@ export const stepFanWays = (things: ThingsSlice, bodySteps?: (seat: SeatName) =>
       // A card on its way down is the card of the fan it was when it was laid (`fanI` of `fanN`): the fan does
       // not close up on the tick some of its cards go on a path.
       const was = !inFan && typeof t.data.fanI === "number" && typeof t.data.fanN === "number" && t.data.fanN >= 1;
-      const inHand = inFan ? keepOut(fanCardPose(hold, fan.indexOf(t), fan.length).p, CARD_LONG / 2, CARD_LONG / 2) : was ? fanCardPose(hold, Number(t.data.fanI), Number(t.data.fanN)).p : fanCardPose(hold, his.indexOf(t), his.length).p;
+      const step = fanStepOf(seat);
+      const inHand = inFan ? keepOut(fanCardPose(hold, fan.indexOf(t), fan.length, step).p, CARD_LONG / 2, CARD_LONG / 2) : was ? fanCardPose(hold, Number(t.data.fanI), Number(t.data.fanN), step).p : fanCardPose(hold, his.indexOf(t), his.length, step).p;
       if (typeof t.data.fanUp !== "number") {
         // At its end in the fan (a card that came up this tick, or one that stood): where `poseFan` has it.
         if (inFan && landed.includes(t)) t.p = inHand;
