@@ -1,0 +1,217 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's film head made from Brandon's file (pipeline/heads/donnie/tripo/donnie-head.film.glb) > no point of any shape moves more than 1.5 times the old head's most for that shape
+donnie tripo head, film: 103 shapes over 8 parts read; the furthest against the old head is head mouthStretchLeft: old 14.19 mm, now 17.21 mm (1.21 times); over 1.5 times: none
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's film head made from Brandon's file (pipeline/heads/donnie/tripo/donnie-head.film.glb) > in a blink no point of the socket's lining moves further than the lid's own edge
+donnie tripo head, film: eyeBlinkLeft: the lid's edge (52 points) moves at most 11.96 mm, the socket's lining (544 points) at most 10.73 mm, 0 of them further than the edge; eyeBlinkRight: the lid's edge (50 points) moves at most 11.85 mm, the socket's lining (529 points) at most 11.64 mm, 0 of them further than the edge
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's rough head made from Brandon's file (pipeline/heads/donnie/tripo/donnie-head.rough.glb) > no point of any shape moves more than 1.5 times the old head's most for that shape
+donnie tripo head, rough: 72 shapes over 5 parts read; the furthest against the old head is head mouthStretchLeft: old 14.12 mm, now 17.13 mm (1.21 times); over 1.5 times: none
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's rough head made from Brandon's file (pipeline/heads/donnie/tripo/donnie-head.rough.glb) > in a blink no point of the socket's lining moves further than the lid's own edge
+donnie tripo head, rough: eyeBlinkLeft: the lid's edge (24 points) moves at most 10.12 mm, the socket's lining (225 points) at most 9.34 mm, 0 of them further than the edge; eyeBlinkRight: the lid's edge (19 points) moves at most 10.14 mm, the socket's lining (227 points) at most 9.26 mm, 0 of them further than the edge
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's two tiers made from Brandon's file > the place the holds' reader takes between the lips stands within 1 mm on rough and film
+donnie tripo head, between the lips: film [-1.38, -90.09, 39.78] mm (upper lip 1583 points, lower 363), rough [-1.33, -90.33, 39.92] mm (upper lip 221 points, lower 65), 0.28 mm apart
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's chin at the laugh's peak (B1587 (5) item 3) > film: the chin's underside drops within 10 percent of 1.15 times the teeth's gap
+donnie tripo head, film, the laugh's peak: the chin's underside drops 17.97 mm, the teeth's gap 15.62 mm, 1.151 of it (31 points of the middle's band)
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's chin at the laugh's peak (B1587 (5) item 3) > rough: the chin's underside drops within 10 percent of 1.15 times the teeth's gap
+donnie tripo head, rough, the laugh's peak: the chin's underside drops 18.55 mm, the teeth's gap 16.09 mm, 1.153 of it (8 points of the middle's band)
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's rough head's shapes (B1605 (4), B1646 (2)) > carry positions alone: no shape of any draw has a normal entry
+donnie tripo head, rough: 72 shape entries, 0 with a normal entry
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's eyes' discs: F3's colour and a pupil (B1646 (5)) > film eyeball_L: a dark pupil on the axis and an iris within 3 of F3's L, a and b
+donnie tripo head, film eyeball_L: pupil 25 points, most luma 0.0032; iris 24 points from 11.2 degrees, Lab 24.32, 12.55, 6.61 against F3's 24.34, 12.62, 6.56
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's eyes' discs: F3's colour and a pupil (B1646 (5)) > film eyeball_R: a dark pupil on the axis and an iris within 3 of F3's L, a and b
+donnie tripo head, film eyeball_R: pupil 25 points, most luma 0.0032; iris 24 points from 11.4 degrees, Lab 24.32, 12.55, 6.61 against F3's 24.34, 12.62, 6.56
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's eyes' discs: F3's colour and a pupil (B1646 (5)) > rough eyeball_L: a dark pupil on the axis and an iris within 3 of F3's L, a and b
+donnie tripo head, rough eyeball_L: pupil 1 points, most luma 0.0032; iris 12 points from 11.3 degrees, Lab 24.32, 12.55, 6.61 against F3's 24.34, 12.62, 6.56
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's eyes' discs: F3's colour and a pupil (B1646 (5)) > rough eyeball_R: a dark pupil on the axis and an iris within 3 of F3's L, a and b
+donnie tripo head, rough eyeball_R: pupil 1 points, most luma 0.0032; iris 12 points from 11.3 degrees, Lab 24.32, 12.55, 6.61 against F3's 24.34, 12.62, 6.56
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's upper lids at the look down (B1679 (3)): the rough lid follows as the film lid does > eyeball_L: at eyeLookDown 1 the rough upper lid comes down within 0.10 of the rest opening of what the film lid comes down
+donnie tripo head, eyeball_L, eyeLookDown 1 alone: the upper lid comes down 0.594 of the rest opening on film (rest 13.30 mm, 0.707 left open) and 0.523 on rough (rest 13.00 mm, 0.723 left open)
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's upper lids at the look down (B1679 (3)): the rough lid follows as the film lid does > eyeball_R: at eyeLookDown 1 the rough upper lid comes down within 0.10 of the rest opening of what the film lid comes down
+donnie tripo head, eyeball_R, eyeLookDown 1 alone: the upper lid comes down 0.504 of the rest opening on film (rest 13.30 mm, 0.789 left open) and 0.500 on rough (rest 13.00 mm, 0.769 left open)
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's upper lids at the look down: the ball shows in one stretch, with no strip of ball above the lid's edge > film eyeball_L: at eyeLookDown 1 no column across the eye shows the ball in two stretches
+donnie tripo head, film eyeball_L, eyeLookDown 1 alone: 6 of 17 columns show the ball in two stretches: -6 mm: 8.20 + 1.50 mm, the gap 1.10 mm; -5 mm: 9.10 + 1.60 mm, the gap 1.40 mm; -4 mm: 9.30 + 1.60 mm, the gap 1.10 mm; -3 mm: 9.10 + 1.70 mm, the gap 1.30 mm; -2 mm: 9.20 + 1.10 mm, the gap 1.70 mm; -1 mm: 9.30 + 0.40 mm, the gap 2.00 mm
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's upper lids at the look down: the ball shows in one stretch, with no strip of ball above the lid's edge > film eyeball_R: at eyeLookDown 1 no column across the eye shows the ball in two stretches
+donnie tripo head, film eyeball_R, eyeLookDown 1 alone: 2 of 17 columns show the ball in two stretches: 4 mm: 0.50 + 8.50 mm, the gap 1.90 mm; 5 mm: 0.50 + 7.20 mm, the gap 2.70 mm
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's upper lids at the look down: the ball shows in one stretch, with no strip of ball above the lid's edge > rough eyeball_L: at eyeLookDown 1 no column across the eye shows the ball in two stretches
+donnie tripo head, rough eyeball_L, eyeLookDown 1 alone: 0 of 17 columns show the ball in two stretches
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's upper lids at the look down: the ball shows in one stretch, with no strip of ball above the lid's edge > rough eyeball_R: at eyeLookDown 1 no column across the eye shows the ball in two stretches
+donnie tripo head, rough eyeball_R, eyeLookDown 1 alone: 0 of 17 columns show the ball in two stretches
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's skin under the lower lip does not turn over at the page's widest speech (B1731 (6)) > film, jawOpen 0.678 alone: no skin triangle of the chin and the fold under the lower lip is turned over
+donnie tripo head, film, jawOpen 0.678 alone: 182 skin triangles under the lower lip turned over, 270.5 mm2 at rest
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's skin under the lower lip does not turn over at the page's widest speech (B1731 (6)) > film, viseme_aa 1 with jawOpen 0.749: no skin triangle of the chin and the fold under the lower lip is turned over
+donnie tripo head, film, viseme_aa 1 with jawOpen 0.749: 668 skin triangles under the lower lip turned over, 1544.9 mm2 at rest
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's skin under the lower lip does not turn over at the page's widest speech (B1731 (6)) > rough, jawOpen 0.678 alone: no skin triangle of the chin and the fold under the lower lip is turned over
+donnie tripo head, rough, jawOpen 0.678 alone: 34 skin triangles under the lower lip turned over, 70.1 mm2 at rest
+
+stdout | pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's skin under the lower lip does not turn over at the page's widest speech (B1731 (6)) > rough, viseme_aa 1 with jawOpen 0.749: no skin triangle of the chin and the fold under the lower lip is turned over
+donnie tripo head, rough, viseme_aa 1 with jawOpen 0.749: 140 skin triangles under the lower lip turned over, 606.6 mm2 at rest
+
+ ❯  unit  pipeline/heads/donnie/tripo/shapes.test.mjs (24 tests | 6 failed) 1294ms
+     ✓ is there, and it is the file its json names 23ms
+     ✓ no point of any shape moves more than 1.5 times the old head's most for that shape 146ms
+     ✓ in a blink no point of the socket's lining moves further than the lid's own edge 88ms
+     ✓ is there, and it is the file its json names 7ms
+     ✓ no point of any shape moves more than 1.5 times the old head's most for that shape 45ms
+     ✓ in a blink no point of the socket's lining moves further than the lid's own edge 27ms
+     ✓ the place the holds' reader takes between the lips stands within 1 mm on rough and film 91ms
+     ✓ film: the chin's underside drops within 10 percent of 1.15 times the teeth's gap 69ms
+     ✓ rough: the chin's underside drops within 10 percent of 1.15 times the teeth's gap 37ms
+     ✓ carry positions alone: no shape of any draw has a normal entry 10ms
+     ✓ film eyeball_L: a dark pupil on the axis and an iris within 3 of F3's L, a and b 23ms
+     ✓ film eyeball_R: a dark pupil on the axis and an iris within 3 of F3's L, a and b 5ms
+     ✓ rough eyeball_L: a dark pupil on the axis and an iris within 3 of F3's L, a and b 3ms
+     ✓ rough eyeball_R: a dark pupil on the axis and an iris within 3 of F3's L, a and b 2ms
+     ✓ eyeball_L: at eyeLookDown 1 the rough upper lid comes down within 0.10 of the rest opening of what the film lid comes down 147ms
+     ✓ eyeball_R: at eyeLookDown 1 the rough upper lid comes down within 0.10 of the rest opening of what the film lid comes down 191ms
+     × film eyeball_L: at eyeLookDown 1 no column across the eye shows the ball in two stretches 73ms
+     × film eyeball_R: at eyeLookDown 1 no column across the eye shows the ball in two stretches 48ms
+     ✓ rough eyeball_L: at eyeLookDown 1 no column across the eye shows the ball in two stretches 21ms
+     ✓ rough eyeball_R: at eyeLookDown 1 no column across the eye shows the ball in two stretches 28ms
+     × film, jawOpen 0.678 alone: no skin triangle of the chin and the fold under the lower lip is turned over 75ms
+     × film, viseme_aa 1 with jawOpen 0.749: no skin triangle of the chin and the fold under the lower lip is turned over 79ms
+     × rough, jawOpen 0.678 alone: no skin triangle of the chin and the fold under the lower lip is turned over 24ms
+     × rough, viseme_aa 1 with jawOpen 0.749: no skin triangle of the chin and the fold under the lower lip is turned over 27ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's upper lids at the look down: the ball shows in one stretch, with no strip of ball above the lid's edge > film eyeball_L: at eyeLookDown 1 no column across the eye shows the ball in two stretches
+AssertionError: -6 mm: 8.20 + 1.50 mm, the gap 1.10 mm; -5 mm: 9.10 + 1.60 mm, the gap 1.40 mm; -4 mm: 9.30 + 1.60 mm, the gap 1.10 mm; -3 mm: 9.10 + 1.70 mm, the gap 1.30 mm; -2 mm: 9.20 + 1.10 mm, the gap 1.70 mm; -1 mm: 9.30 + 0.40 mm, the gap 2.00 mm: expected 6 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 6
+
+ ❯ pipeline/heads/donnie/tripo/shapes.test.mjs:413:48
+    411|         }
+    412|         console.log(`donnie tripo head, ${tier} ${ball}, eyeLookDown 1…
+    413|         expect(split.length, split.join("; ")).toBe(0);
+       |                                                ^
+    414|       });
+    415|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL   unit  pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's upper lids at the look down: the ball shows in one stretch, with no strip of ball above the lid's edge > film eyeball_R: at eyeLookDown 1 no column across the eye shows the ball in two stretches
+AssertionError: 4 mm: 0.50 + 8.50 mm, the gap 1.90 mm; 5 mm: 0.50 + 7.20 mm, the gap 2.70 mm: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ pipeline/heads/donnie/tripo/shapes.test.mjs:413:48
+    411|         }
+    412|         console.log(`donnie tripo head, ${tier} ${ball}, eyeLookDown 1…
+    413|         expect(split.length, split.join("; ")).toBe(0);
+       |                                                ^
+    414|       });
+    415|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL   unit  pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's skin under the lower lip does not turn over at the page's widest speech (B1731 (6)) > film, jawOpen 0.678 alone: no skin triangle of the chin and the fold under the lower lip is turned over
+AssertionError: expected 182 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 182
+
+ ❯ pipeline/heads/donnie/tripo/shapes.test.mjs:462:26
+    460|         const r = turnedUnderTheLip(readGlb(new Uint8Array(readFileSyn…
+    461|         console.log(`donnie tripo head, ${tier}, ${name}: ${r.turned} …
+    462|         expect(r.turned).toBe(0);
+       |                          ^
+    463|       });
+    464|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL   unit  pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's skin under the lower lip does not turn over at the page's widest speech (B1731 (6)) > film, viseme_aa 1 with jawOpen 0.749: no skin triangle of the chin and the fold under the lower lip is turned over
+AssertionError: expected 668 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 668
+
+ ❯ pipeline/heads/donnie/tripo/shapes.test.mjs:462:26
+    460|         const r = turnedUnderTheLip(readGlb(new Uint8Array(readFileSyn…
+    461|         console.log(`donnie tripo head, ${tier}, ${name}: ${r.turned} …
+    462|         expect(r.turned).toBe(0);
+       |                          ^
+    463|       });
+    464|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL   unit  pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's skin under the lower lip does not turn over at the page's widest speech (B1731 (6)) > rough, jawOpen 0.678 alone: no skin triangle of the chin and the fold under the lower lip is turned over
+AssertionError: expected 34 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 34
+
+ ❯ pipeline/heads/donnie/tripo/shapes.test.mjs:462:26
+    460|         const r = turnedUnderTheLip(readGlb(new Uint8Array(readFileSyn…
+    461|         console.log(`donnie tripo head, ${tier}, ${name}: ${r.turned} …
+    462|         expect(r.turned).toBe(0);
+       |                          ^
+    463|       });
+    464|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL   unit  pipeline/heads/donnie/tripo/shapes.test.mjs > Donnie's skin under the lower lip does not turn over at the page's widest speech (B1731 (6)) > rough, viseme_aa 1 with jawOpen 0.749: no skin triangle of the chin and the fold under the lower lip is turned over
+AssertionError: expected 140 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 140
+
+ ❯ pipeline/heads/donnie/tripo/shapes.test.mjs:462:26
+    460|         const r = turnedUnderTheLip(readGlb(new Uint8Array(readFileSyn…
+    461|         console.log(`donnie tripo head, ${tier}, ${name}: ${r.turned} …
+    462|         expect(r.turned).toBe(0);
+       |                          ^
+    463|       });
+    464|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 18 passed (24)
+   Start at  19:13:59
+   Duration  1.70s (transform 60ms, setup 0ms, import 214ms, tests 1.29s, environment 0ms)
+
