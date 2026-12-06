@@ -24,6 +24,82 @@ import {
 export const EYE_NODE_NAMES: ReadonlySet<string> = new Set(["eyeball_L", "eyeball_R"]);
 /** Material define opting out of the built-eye cornea catchlight (stand-in `eyeMaterial` keeps its own specular). */
 export const EYE_OWN_POINT = "W_EYE_OWN_POINT";
+
+/**
+ * Unified per-man skin grade and felt-bounce table (B1269 (2)/(3), B1281 (2), B1292 (1)/(2)).
+ * Applied identically on both `rough` and `film` tiers so the two tiers match within a few counts;
+ * dark brows/hair (low albedo luminance) and lips/mouth interior (rest-pose local mouth ellipsoid)
+ * are masked out so they remain at their ungraded base.
+ */
+export interface MenSkinGradeSpec {
+  readonly grade: readonly [number, number, number];
+  readonly roughMin: number;
+  readonly feltStrength: number;
+  readonly feltLo: number;
+  readonly feltHi: number;
+  readonly shadowHi: number;
+  readonly shadowLo: number;
+  readonly downCap: number;
+  readonly pitchFade: number;
+  /** Soft linear-luminance knee on direct diffuse (0 = off); keeps Sal's forehead sculpted below p99 240. */
+  readonly crownSoftCap: number;
+  /** Rest-pose local-space mouth/lip exclusion ellipsoid `[cx, cy, cz, rx, ry, rz]`. */
+  readonly mouthBox: readonly [number, number, number, number, number, number];
+}
+
+export const MEN_SKIN_GRADE: Readonly<Record<"sal" | "vince" | "donnie", MenSkinGradeSpec>> = {
+  sal: {
+    grade: [1.56, 1.82, 1.72],
+    roughMin: 0.96,
+    feltStrength: 0.19,
+    feltLo: -0.24,
+    feltHi: 0.52,
+    shadowHi: 0.30,
+    shadowLo: 0.02,
+    downCap: 0.42,
+    pitchFade: 0.85,
+    crownSoftCap: 0.28,
+    mouthBox: [0.0, -0.072, 0.048, 0.058, 0.032, 0.075],
+  },
+  vince: {
+    grade: [0.54, 0.76, 0.86],
+    roughMin: 0.95,
+    feltStrength: 0.31,
+    feltLo: -0.24,
+    feltHi: 0.52,
+    shadowHi: 0.36,
+    shadowLo: 0.02,
+    downCap: 0.42,
+    pitchFade: 0.85,
+    crownSoftCap: 0,
+    mouthBox: [0.0, -0.102, 0.055, 0.058, 0.032, 0.075],
+  },
+  donnie: {
+    grade: [1.92, 2.48, 2.28],
+    roughMin: 0.91,
+    feltStrength: 0.14,
+    feltLo: 0.20,
+    feltHi: 0.64,
+    shadowHi: 0.24,
+    shadowLo: 0.015,
+    downCap: 0.55,
+    pitchFade: 0.85,
+    crownSoftCap: 0,
+    mouthBox: [0.0, -0.082, 0.045, 0.056, 0.028, 0.070],
+  },
+};
+
+const manKeyOfHead = (obj: THREE.Object3D): "sal" | "vince" | "donnie" | null => {
+  let cur: THREE.Object3D | null = obj;
+  while (cur) {
+    const n = cur.name.toLowerCase();
+    if (n.includes("sal")) return "sal";
+    if (n.includes("vince")) return "vince";
+    if (n.includes("donnie")) return "donnie";
+    cur = cur.parent;
+  }
+  return null;
+};
 /** Shared uniforms updated in-place by `lights.set()` with zero per-frame allocations. */
 export interface EyePointUniforms {
   uEyeBulbPos: { value: THREE.Vector3 };
@@ -240,11 +316,6 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   let salHandTaggedCount = 0;
   let salHandScanCalls = 0;
   const uSalHandTint = { value: 0 };
-  const HEAD_FELT_SPECS: Record<string, { strength: number; feltLo: number; feltHi: number; shadowHi: number; shadowLo: number; downCap: number; pitchFade: number }> = {
-    "clay_head.004": { strength: 0.57, feltLo: -0.28, feltHi: 0.52, shadowHi: 0.34, shadowLo: 0.02, downCap: 0.22, pitchFade: 0.78 },
-    clay_head: { strength: 0.28, feltLo: -0.24, feltHi: 0.52, shadowHi: 0.30, shadowLo: 0.02, downCap: 0.42, pitchFade: 0.85 },
-    donnie_clay_face: { strength: 0.22, feltLo: 0.20, feltHi: 0.64, shadowHi: 0.16, shadowLo: 0.015, downCap: 0.55, pitchFade: 0.85 },
-  };
   const group = new THREE.Group();
   group.name = "world.lights";
   const cone = liveLampCone(g.lamp);
@@ -469,30 +540,30 @@ if (vHandPart > 0.5 && vHandPart < 1.5 && dot(uHandFillColor, vec3(1.0)) > 0.000
     } else {
       uHandFillColor.value.set(0, 0, 0);
     }
-    if (frame.tier === "rough" && headFeltTaggedCount < 3 && (headFeltScanCalls < 4 || headFeltScanCalls % 30 === 0)) {
+    if (headFeltTaggedCount < 3 && (headFeltScanCalls < 4 || headFeltScanCalls % 30 === 0)) {
       const t0 = typeof performance !== "undefined" ? performance.now() : 0;
       let rootObj: THREE.Object3D = parent;
       while (rootObj.parent) rootObj = rootObj.parent;
       rootObj.traverse((o) => {
         if (!(o as THREE.Mesh).isMesh || o.name !== "head") return;
         const m = o as THREE.Mesh;
+        const manKey = manKeyOfHead(m);
+        const skinSpec = manKey ? MEN_SKIN_GRADE[manKey] : undefined;
         const mats = Array.isArray(m.material) ? m.material : [m.material];
         for (const mat of mats) {
-          const spec = mat ? HEAD_FELT_SPECS[mat.name] : undefined;
-          if (!mat || headFeltSeen.has(mat) || !spec) continue;
+          if (!mat || headFeltSeen.has(mat) || !skinSpec) continue;
           headFeltSeen.add(mat);
           headFeltTaggedCount++;
-          const gradeScale =
-            !MEN_GRADE_OFF && mat.name === "clay_head"
-              ? "vec3(0.965, 1.008, 1.205)"
-              : null;
+          const [gr, gg, gb] = skinSpec.grade;
+          const [mcx, mcy, mcz, mrx, mry, mrz] = skinSpec.mouthBox;
           const salRimOn = !SAL_RIM_OFF && mat.name === "clay_head.004";
-          const wrapBase = !DONNIE_WRAP_OFF ? (HEAD_WRAP_BY_MAT[mat.name] ?? 0) : 0;
-          const donnieHairMaskOn = !DONNIE_HAIR_OFF && mat.name === "donnie_clay_face";
+          const wrapBase = !DONNIE_WRAP_OFF && manKey === "donnie" ? (HEAD_WRAP_BY_MAT.donnie_clay_face ?? 0) : 0;
+          const donnieHairMaskOn = !DONNIE_HAIR_OFF && manKey === "donnie";
+          const skinGradeOn = !MEN_GRADE_OFF;
           const prevCompile = mat.onBeforeCompile;
           const prevKey = mat.customProgramCacheKey?.bind(mat);
           mat.customProgramCacheKey = () =>
-            `${prevKey ? prevKey() : ""}|headFeltV2:${mat.name}${gradeScale ? "|mg1" : ""}${salRimOn ? "|sr2" : ""}${wrapBase > 0 ? `|hw:${wrapBase}` : ""}${donnieHairMaskOn ? "|dh2" : ""}`;
+            `${prevKey ? prevKey() : ""}|headSkinV3:${manKey}:${mat.name}${skinGradeOn ? "|sg3" : ""}${salRimOn ? "|sr2" : ""}${wrapBase > 0 ? `|hw:${wrapBase}` : ""}${donnieHairMaskOn ? "|dh2" : ""}`;
           mat.onBeforeCompile = (shader, renderer) => {
             prevCompile?.(shader, renderer);
             shader.uniforms.uHeadFeltLamp = uHeadFeltLamp;
@@ -502,15 +573,16 @@ if (vHandPart > 0.5 && vHandPart < 1.5 && dot(uHandFillColor, vec3(1.0)) > 0.000
             shader.vertexShader = shader.vertexShader
               .replace(
                 "#include <common>",
-                `#include <common>\nvarying vec3 vHeadFeltWorldPos;\nvarying vec3 vHeadFeltWorldNormal;\nvarying float vHeadFeltBackPitch;\nvarying float vHeadFeltObjNormalY;\nvarying float vHeadOriginWorldX;${donnieHairMaskOn ? "\nvarying vec3 vHeadLocalPos;" : ""}`,
+                `#include <common>\nvarying vec3 vHeadFeltWorldPos;\nvarying vec3 vHeadFeltWorldNormal;\nvarying float vHeadFeltBackPitch;\nvarying float vHeadFeltObjNormalY;\nvarying float vHeadOriginWorldX;\nvarying vec3 vHeadRestPos;${donnieHairMaskOn ? "\nvarying vec3 vHeadLocalPos;" : ""}`,
               )
               .replace(
                 "#include <worldpos_vertex>",
-                `#include <worldpos_vertex>\n{\n  vec4 hfWp = vec4(transformed, 1.0);\n  #ifdef USE_INSTANCING\n    hfWp = instanceMatrix * hfWp;\n  #endif\n  hfWp = modelMatrix * hfWp;\n  vHeadFeltWorldPos = hfWp.xyz;\n  vHeadFeltWorldNormal = normalize(mat3(modelMatrix) * objectNormal);\n  vHeadFeltObjNormalY = normalize(objectNormal).y;\n  vHeadOriginWorldX = (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).x;\n  vec3 hfHeadUp = normalize(mat3(modelMatrix) * vec3(0.0, 1.0, 0.0));\n  vec2 hfOutXZ = normalize(hfWp.xz + vec2(1e-5));\n  vHeadFeltBackPitch = smoothstep(0.04, 0.34, dot(hfHeadUp.xz, hfOutXZ));${donnieHairMaskOn ? "\n  vHeadLocalPos = transformed;" : ""}\n}`,
+                `#include <worldpos_vertex>\n{\n  vHeadRestPos = position;\n  vec4 hfWp = vec4(transformed, 1.0);\n  #ifdef USE_INSTANCING\n    hfWp = instanceMatrix * hfWp;\n  #endif\n  hfWp = modelMatrix * hfWp;\n  vHeadFeltWorldPos = hfWp.xyz;\n  vHeadFeltWorldNormal = normalize(mat3(modelMatrix) * objectNormal);\n  vHeadFeltObjNormalY = normalize(objectNormal).y;\n  vHeadOriginWorldX = (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).x;\n  vec3 hfHeadUp = normalize(mat3(modelMatrix) * vec3(0.0, 1.0, 0.0));\n  vec2 hfOutXZ = normalize(hfWp.xz + vec2(1e-5));\n  vHeadFeltBackPitch = smoothstep(0.04, 0.34, dot(hfHeadUp.xz, hfOutXZ));${donnieHairMaskOn ? "\n  vHeadLocalPos = transformed;" : ""}\n}`,
               );
-            const gradeSnippet = gradeScale
-              ? `\n  if (dot(uHeadFeltLamp, vec3(1.0)) > 0.0001) {\n    reflectedLight.directDiffuse *= ${gradeScale};\n    reflectedLight.indirectDiffuse *= ${gradeScale};\n  }`
-              : "";
+            const crownSnippet =
+              skinGradeOn && skinSpec.crownSoftCap > 0
+                ? `\n  {\n    float crUp = smoothstep(-0.08, 0.24, hfN.y);\n    vec3 crTot = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;\n    float crY = dot(crTot, vec3(0.2126, 0.7152, 0.0722));\n    if (crUp > 0.001 && crY > 0.30) {\n      float crEx = crY - 0.30;\n      float crNew = 0.30 + (crEx * ${skinSpec.crownSoftCap.toFixed(4)}) / (${skinSpec.crownSoftCap.toFixed(4)} + crEx);\n      float crScale = mix(1.0, crNew / max(crY, 0.0001), crUp);\n      reflectedLight.directDiffuse *= crScale;\n      reflectedLight.indirectDiffuse *= crScale;\n    }\n  }`
+                : "";
             const rimSnippet = salRimOn
               ? `\n  {\n    float srDir = smoothstep(0.42, 0.85, dot(hfN, normalize(vec3(0.95, 0.04, 0.22))));\n    float srFres = pow(1.0 - clamp(abs(normal.z), 0.0, 1.0), 3.5);\n    float srUp = smoothstep(-0.45, 0.10, hfN.y);\n    float srSide = smoothstep(0.056, 0.086, vHeadFeltWorldPos.x - vHeadOriginWorldX);\n    reflectedLight.indirectDiffuse += uSalRimColor * (srDir * srFres * srUp * srSide * 2.55);\n  }`
               : "";
@@ -520,12 +592,32 @@ if (vHandPart > 0.5 && vHandPart < 1.5 && dot(uHandFillColor, vec3(1.0)) > 0.000
             let fs = shader.fragmentShader
               .replace(
                 "#include <common>",
-                `#include <common>\nuniform vec3 uHeadFeltLamp;${salRimOn ? "\nuniform vec3 uSalRimColor;" : ""}${wrapBase > 0 ? `\nuniform float uHeadWrapScale;\nconst float HEAD_WRAP_W = ${wrapBase.toFixed(4)};` : ""}${donnieHairMaskOn ? "\nuniform float uDonnieHairGain;\nvarying vec3 vHeadLocalPos;" : ""}\nvarying vec3 vHeadFeltWorldPos;\nvarying vec3 vHeadFeltWorldNormal;\nvarying float vHeadFeltBackPitch;\nvarying float vHeadFeltObjNormalY;\nvarying float vHeadOriginWorldX;`,
-              )
-              .replace(
-                "#include <lights_fragment_end>",
-                `#include <lights_fragment_end>\n{\n  vec3 hfN = normalize(vHeadFeltWorldNormal);\n  vec3 hfToFelt = normalize(vec3(0.0, 0.72, 0.0) - vHeadFeltWorldPos);\n  float hfFelt = smoothstep(${spec.feltLo.toFixed(3)}, ${spec.feltHi.toFixed(3)}, dot(hfN, hfToFelt));\n  float hfDownCap = 1.0 - ${spec.downCap.toFixed(3)} * smoothstep(-0.10, -0.70, hfN.y);\n  float hfPitchCap = 1.0 - ${spec.pitchFade.toFixed(3)} * vHeadFeltBackPitch * smoothstep(-0.02, -0.42, vHeadFeltObjNormalY);\n  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n  float hfShadow = smoothstep(${spec.shadowHi.toFixed(3)}, ${spec.shadowLo.toFixed(3)}, hfDirectY);\n  reflectedLight.indirectDiffuse += diffuseColor.rgb * (uHeadFeltLamp * ${spec.strength.toFixed(3)}) * (hfShadow * hfFelt * hfDownCap * hfPitchCap);${gradeSnippet}${rimSnippet}${donnieHairSnippet}\n}`,
+                `#include <common>\nuniform vec3 uHeadFeltLamp;${salRimOn ? "\nuniform vec3 uSalRimColor;" : ""}${wrapBase > 0 ? `\nuniform float uHeadWrapScale;\nconst float HEAD_WRAP_W = ${wrapBase.toFixed(4)};` : ""}${donnieHairMaskOn ? "\nuniform float uDonnieHairGain;\nvarying vec3 vHeadLocalPos;" : ""}\nvarying vec3 vHeadFeltWorldPos;\nvarying vec3 vHeadFeltWorldNormal;\nvarying float vHeadFeltBackPitch;\nvarying float vHeadFeltObjNormalY;\nvarying float vHeadOriginWorldX;\nvarying vec3 vHeadRestPos;`,
               );
+            if (skinGradeOn) {
+              fs = fs
+                .replace(
+                  "#include <color_fragment>",
+                  [
+                    "#include <color_fragment>",
+                    "{",
+                    "  float sgL = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));",
+                    `  vec3 sgMouthD = (vHeadRestPos - vec3(${mcx.toFixed(4)}, ${mcy.toFixed(4)}, ${mcz.toFixed(4)})) / vec3(${mrx.toFixed(4)}, ${mry.toFixed(4)}, ${mrz.toFixed(4)});`,
+                    "  float sgMouthKeep = 1.0 - smoothstep(0.75, 1.15, length(sgMouthD));",
+                    "  float sgMask = smoothstep(0.14, 0.26, sgL) * smoothstep(0.03, 0.09, diffuseColor.r - diffuseColor.b) * (1.0 - sgMouthKeep);",
+                    `  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(${gr.toFixed(4)}, ${gg.toFixed(4)}, ${gb.toFixed(4)}), sgMask);`,
+                    "}",
+                  ].join("\n"),
+                )
+                .replace(
+                  "#include <roughnessmap_fragment>",
+                  `#include <roughnessmap_fragment>\nroughnessFactor = max(roughnessFactor, ${skinSpec.roughMin.toFixed(4)});`,
+                );
+            }
+            fs = fs.replace(
+              "#include <lights_fragment_end>",
+              `#include <lights_fragment_end>\n{\n  vec3 hfN = normalize(vHeadFeltWorldNormal);\n  vec3 hfToFelt = normalize(vec3(0.0, 0.72, 0.0) - vHeadFeltWorldPos);\n  float hfFelt = smoothstep(${skinSpec.feltLo.toFixed(3)}, ${skinSpec.feltHi.toFixed(3)}, dot(hfN, hfToFelt));\n  float hfDownCap = 1.0 - ${skinSpec.downCap.toFixed(3)} * smoothstep(-0.10, -0.70, hfN.y);\n  float hfPitchCap = 1.0 - ${skinSpec.pitchFade.toFixed(3)} * vHeadFeltBackPitch * smoothstep(-0.02, -0.42, vHeadFeltObjNormalY);\n  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n  float hfShadow = smoothstep(${skinSpec.shadowHi.toFixed(3)}, ${skinSpec.shadowLo.toFixed(3)}, hfDirectY);\n  vec3 hfMouthD = (vHeadRestPos - vec3(${mcx.toFixed(4)}, ${mcy.toFixed(4)}, ${mcz.toFixed(4)})) / vec3(${mrx.toFixed(4)}, ${mry.toFixed(4)}, ${mrz.toFixed(4)});\n  float hfMouthOut = smoothstep(0.75, 1.15, length(hfMouthD));\n  reflectedLight.indirectDiffuse += diffuseColor.rgb * (uHeadFeltLamp * ${skinSpec.feltStrength.toFixed(3)}) * (hfShadow * hfFelt * hfDownCap * hfPitchCap * hfMouthOut);${crownSnippet}${rimSnippet}${donnieHairSnippet}\n}`,
+            );
             if (wrapBase > 0) {
               fs = fs.replace(
                 "#include <lights_physical_pars_fragment>",
@@ -545,7 +637,7 @@ if (vHandPart > 0.5 && vHandPart < 1.5 && dot(uHandFillColor, vec3(1.0)) > 0.000
       }
     }
     headFeltScanCalls++;
-    if (frame.tier === "rough" && now.lamp > 0) {
+    if (now.lamp > 0) {
       const fs = Math.min(1, now.lamp);
       uHeadFeltLamp.value.set(lampColour.r * fs, lampColour.g * fs, lampColour.b * fs);
       uHeadWrapScale.value = !DONNIE_WRAP_OFF ? fs : 0;
