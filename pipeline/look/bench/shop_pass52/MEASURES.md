@@ -964,3 +964,27 @@ picture of its own (a die) is left.
 - The heads' branch moved at 04:51 UTC to c05cb12fa07821d796baff1e361bb065b7cceaa7 (merge 7: Sal's and Donnie's
   heads, src/scenes/sal/built/places.json, three tests/faces.* files), after these draws (04:43 to 04:47 UTC) and
   after the tests began. Step A is UNKNOWN on c05cb12f; it is read with the next commit's merge.
+
+## B1305 (3): no tile lit under the finger that has only tapped BACK or BUY, the test first, 05:10 to 05:16 UTC
+
+- Red on the old reader (tree 5d08065e + the new tests only), tests/shop.cardhands.test.ts 2 failed / 9 passed:
+  "after BACK or BUY is tapped no tile is lit while the fingertip has not left the rectangle where the tapped
+  plate stood": take shop.card.in-hand, `shop.hover:tonic` on tick 499 (BACK is read on tick 498) and tonic lit on
+  ticks 499 to 515, 17 ticks, the fingertip over BACK's rectangle at pointing distance all the while;
+  "once the fingertip has left the tapped plate's rectangle the tiles light under it again, there too": "back,
+  lifting -0.002: expected [ 'shop.hover:peanuts' ] to deeply equal []".
+- The change, src/shop/touch.ts only: the reader keeps the rectangle of the plate a hand's fingertip tapped (BUY or
+  BACK) and tells no hover for that hand while its fingertip is over that rectangle no farther off the face than
+  TOUCH.hoverM (0.045 m); out of the rectangle, off the face or farther off, the memory is dropped. A tap of a tag
+  or tile drops it too; a tap in the rectangle is a tap as before. The menu, the engine and the drawing are not
+  touched; no second page opens, as before.
+- With it: tests/shop.cardhands.test.ts 11 of 11; the shop's 47 files 563 of 563, 180.53 s (561 + the two new),
+  expected failures 0, skips 0; tsc 0. Local commit c69c608fd67c55501158027c7ed6b28b25ccc57e, not pushed until it
+  is read on the two merges.
+- Four changes made to the reader one at a time, each failed and was put back: the tile is pointed at although
+  the finger is still on the plate (both new tests fail); the distance off the face is not read (the lifted
+  finger: "expected [] to deeply equal [ 'shop.hover:dice' ]"); the memory is never dropped ("expected [
+  'shop.hover:none' ] to deeply equal [ 'shop.hover:dice' ]"); BUY is not remembered ("buy, lifting -0.002:
+  expected [ 'shop.hover:peanuts' ] to deeply equal []").
+- BUY does not shut the big view today (src/shop/menu.ts `tapBuyButton` leaves the view), so in the takes only
+  BACK shows it; BUY is covered by the reader's own test.
