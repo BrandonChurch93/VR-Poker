@@ -159,3 +159,88 @@ describe("B1714 (6): Sal iris ring hue set to halfway chroma on both tiers while
     expect(m.irisRingL).toBeLessThanOrEqual(46.0);
   });
 });
+
+
+function readGlbAccessor(gltf: any, bin: Buffer, accIdx: number): Float32Array {
+  const acc = gltf.accessors[accIdx];
+  const bv = gltf.bufferViews[acc.bufferView];
+  const off = (bv.byteOffset ?? 0) + (acc.byteOffset ?? 0);
+  const nc = acc.type === "VEC3" ? 3 : acc.type === "VEC2" ? 2 : 1;
+  return new Float32Array(bin.buffer, bin.byteOffset + off, acc.count * nc);
+}
+
+function measureRestEyeOpeningsMm(glbPath: string) {
+  const buf = fs.readFileSync(glbPath);
+  const jlen = buf.readUInt32LE(12);
+  const gltf = JSON.parse(buf.subarray(20, 20 + jlen).toString("utf8"));
+  const boff = 20 + jlen;
+  const blen = buf.readUInt32LE(boff);
+  const bin = buf.subarray(boff + 8, boff + 8 + blen);
+
+  const getWorldPos = (nameSub: string) => {
+    const nd = gltf.nodes.find((n: any) => n.mesh !== undefined && (n.name ?? "").toLowerCase().includes(nameSub));
+    expect(nd, `node matching ${nameSub}`).toBeTruthy();
+    const mesh = gltf.meshes[nd.mesh];
+    const pos = readGlbAccessor(gltf, bin, mesh.primitives[0].attributes.POSITION);
+    const t = nd.translation ?? [0, 0, 0];
+    const sc = nd.scale ?? [1, 1, 1];
+    const out = new Float32Array(pos.length);
+    for (let i = 0; i < pos.length; i += 3) {
+      out[i] = pos[i] * sc[0] + t[0];
+      out[i + 1] = pos[i + 1] * sc[1] + t[1];
+      out[i + 2] = pos[i + 2] * sc[2] + t[2];
+    }
+    return out;
+  };
+
+  const hpos = getWorldPos("head");
+  const measureEye = (nameSub: string, sgn: number) => {
+    const epos = getWorldPos(nameSub);
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, minZ = Infinity, maxZ = -Infinity;
+    for (let i = 0; i < epos.length; i += 3) {
+      if (epos[i] < minX) minX = epos[i]; if (epos[i] > maxX) maxX = epos[i];
+      if (epos[i + 1] < minY) minY = epos[i + 1]; if (epos[i + 1] > maxY) maxY = epos[i + 1];
+      if (epos[i + 2] < minZ) minZ = epos[i + 2]; if (epos[i + 2] > maxZ) maxZ = epos[i + 2];
+    }
+    const cx = (minX + maxX) * 0.5, cy = (minY + maxY) * 0.5, cz = (minZ + maxZ) * 0.5;
+    const cols = [-4, 0, 4];
+    const heights: number[] = [];
+    for (const u0 of cols) {
+      let upMin = Infinity, loMax = -Infinity;
+      for (let i = 0; i < hpos.length; i += 3) {
+        const u = (hpos[i] - cx) * sgn * 1000;
+        const dy = (hpos[i + 1] - cy) * 1000;
+        const dz = (hpos[i + 2] - cz) * 1000;
+        if (u >= u0 - 2 && u < u0 + 2 && dz > 4) {
+          if (dy > 0 && dy < 18 && dy < upMin) upMin = dy;
+          if (dy < 0 && dy > -18 && dy > loMax) loMax = dy;
+        }
+      }
+      heights.push(Number((upMin - loMax).toFixed(2)));
+    }
+    return heights;
+  };
+
+  const hR = measureEye("eyeball_r", -1);
+  const hL = measureEye("eyeball_l", 1);
+  const diffs = hR.map((v, idx) => Number(Math.abs(v - hL[idx]).toFixed(2)));
+  const maxDiffMm = Math.max(...diffs);
+  // At seat 3x (~1.5 px/mm), 1 px corresponds to ~0.67 mm; enforce <= 0.65 mm across center columns (-4, 0, +4 mm)
+  return { hR_mm: hR, hL_mm: hL, diffs_mm: diffs, maxDiffMm, estDiffPx3x: Number((maxDiffMm * 1.5).toFixed(2)) };
+}
+
+describe("B1751 (3): Sal rest eye openings L vs R within 1 px (<= 0.65 mm across u = -4, 0, +4 mm) on both tiers", () => {
+  const root = path.resolve(process.cwd(), "public/assets/men");
+
+  it("film: L and R rest eye openings match within 0.65 mm (<= 1 px at seat 3x)", () => {
+    const m = measureRestEyeOpeningsMm(path.join(root, "sal-head.film.glb"));
+    console.log("MEASURED B1751 (3) film:", m);
+    expect(m.maxDiffMm).toBeLessThanOrEqual(0.65);
+  });
+
+  it("rough: L and R rest eye openings match within 0.65 mm (<= 1 px at seat 3x)", () => {
+    const m = measureRestEyeOpeningsMm(path.join(root, "sal-head.rough.glb"));
+    console.log("MEASURED B1751 (3) rough:", m);
+    expect(m.maxDiffMm).toBeLessThanOrEqual(0.65);
+  });
+});
