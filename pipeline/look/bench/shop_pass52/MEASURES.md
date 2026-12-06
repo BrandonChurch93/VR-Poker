@@ -1349,3 +1349,20 @@ No code changed, no picture drawn.
   line E9.01 is not said.
   Two rows of tests/shop.nightend.test.ts that said the game's count was 190 "as it stands today" say 200
   (row 1: player_left dollars and the view; row 7: the view before the rollover).
+
+## 1:58 AM MT Dec 6: B1379's code on a merge with fd6285a4; row C; B1386's answers
+
+- STATED (the lead, B1386, 1:54 AM MT): (a) the field left out where nothing was given back stands, the referee
+  reads a field left out as 0; (b) a price the house takes after the shop last told is counted as held, stands;
+  (c) at the keys lost what the shop still holds is given back too, as at every end.
+- MEASURED: the code commit 03c97e37 (local, not yet pushed): the shop's 49 files 582 of 582, 183.04 s, 0 skipped,
+  0 expected failures. Scratch merge 233e95ba (03c97e37 + fd6285a4, never pushed): tsc 0; the three whole-night
+  files 22 of 22 (hands.playthrough 54.8 s, table.dealjoin 105.5 s, shop.economy-stress 123.0 s; 124.79 s wall);
+  the nine tests/talk* files 160 of 160 (331.89 s).
+- MEASURED, row C on the new code (startNight preset night.later, seed 6, autoplay, one press each 300 ticks):
+  2,225 money_spent firecrackers 20 and player_all_in; held [bought.8 firecrackers 2] from 2,225, [] from 2,453;
+  keys_offered 5,122; keys_staked 5,478; keys_lost 8,677; view.nightOver 8,804; night_ended lost_keys_hand
+  playerDollars 0 at 9,214 with no givenBack field; 8 things bought, card 0, game 0. The same ticks as before.
+- MEASURED by reading src/talk: the talk reads his dollars from player_left only (adapter.ts line 69, the E9
+  moments); night_ended gives the talk "night.end" with no dollars, and keys_lost gives "keys.lost" with none;
+  the next night's "ended bust" comes from the talk's own memory, not from his dollars.
