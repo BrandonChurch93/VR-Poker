@@ -1,7 +1,7 @@
 // B1374 (2): the neck from the seat, in the game's own page, at rest, at the laugh's frames and at the head's turns.
 //
 //   node pipeline/heads/donnie/tripo/neck_probe.mjs --root . --tier rough --head HEAD.glb --out DIR
-//        [--body TRIAL_BODY.glb] [--stills rest,laugh,you,sal] [--faces JSON] [--dumps] [--dumps-of-stills-only] [--flat] [--port N]
+//        [--body TRIAL_BODY.glb] [--stills rest,laugh,you,sal,you+laugh] [--faces JSON] [--dumps] [--dumps-of-stills-only] [--flat] [--port N]
 //        [--place 0,1.25,0.898] [--aim 0.827,1.205,0.0] [--fov 17]
 //
 // The page is the game's own (?mode=capture&tier=..&preset=hand.before-draw, the take of the config's seed, frame 33, as
@@ -189,8 +189,9 @@ try {
   const frame33 = { ...pageBones, neck: rest.neck, head: rest.head };   // the page's frame 33 with neck and head back at the file's rest turns
   const poses = [];
   for (const n of stills) {
-    if (n in faces) poses.push({ name: n, still: true, shapes: faces[n], hold: null });
-    else poses.push({ name: n, still: true, shapes: {}, hold: { keys: frame33, look: looks[n] } });
+    const [a, b] = n.split("+");                                          // LOOK+FACE: a look with a named face on it (B1702 (4))
+    if (!b && a in faces) poses.push({ name: n, still: true, shapes: faces[a], hold: null });
+    else { if (!(a in looks) || (b && !(b in faces))) throw new Error(`no such look or face: ${n}`); poses.push({ name: n, still: true, shapes: b ? faces[b] : {}, hold: { keys: frame33, look: looks[a] } }); }
   }
   if (dumps && !stillsOnly) {
     for (const [c, frames] of Object.entries(clips)) frames.forEach((keys, k) => {
