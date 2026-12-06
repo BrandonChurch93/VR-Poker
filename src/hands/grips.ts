@@ -365,6 +365,30 @@ export const CARD_LOOSE: Record<HandSide, { coming: number; held: number }> = {
   right: { coming: 0.6, held: 0.9 },
 };
 
+/**
+ * THE HOUSE CARD IN THE HAND (the lead's B1347, 4: "Thumb on the near face, fingers on the far face"). The generic
+ * pinch laid the card's plate under both tips and tucked the last three fingers through it: MEASURED on the clay,
+ * the middle finger 18.8 mm and the ring 10.1 mm through to the face's side, the thumb's pad 1.2 mm, and 36 to 41
+ * (rough) and 434 to 473 (film) points of the skin between the card's two faces.
+ * Here the card (190 x 1 x 125 mm) stands by the middle of its near long edge, `edge` in the hand's frame (the same
+ * for both hands: it is on the hand's middle line), running up along the fingers, its far end tipped `tiltDeg` off the
+ * fingers toward the way the palm looks; its face looks the way the palm looks, as every flat thing's does. The
+ * thumb's pad lies on the face about 15 mm in from the edge and the four fingers lie along the back.
+ * The curls are reckoned by pipeline/look/bench/hands_tools/card_fit.ts (--fit 1 --edge -0.070 --y -0.019 --tilt 6
+ * --gap 0.3): the thumb closed up from below and each finger down from above until its skin is 0.3 mm off the card on
+ * both tiers and both hands (the deeper of the two hands' thumb and the opener of their fingers are taken).
+ * MEASURED with them: 0 points between the faces and no finger through, both tiers, both hands; the skin nearest the
+ * card, mm: the thumb's pad 0.33 to 0.46 off the face; index 0.31 to 0.43, middle 0.37 to 0.38, ring 0.25 to 0.26,
+ * little 0.30 to 0.52 off the back; the palm 2.1 to 2.4 behind it; no point of the thumb's root over the card.
+ * tests/hands.house-card.test.ts holds it to that at the hold and through a carry.
+ */
+export const HOUSE_CARD_HOLD: { edge: Vec3; tiltDeg: number; halfLongM: number; curl: FiveFingers } = {
+  edge: [0, -0.019, -0.07],
+  tiltDeg: 6,
+  halfLongM: 0.0625,
+  curl: [0.463, 0.124, 0.112, 0.125, 0.187],
+};
+
 /** The grip of a thing for one hand: its whole-hand core grip where one is authored, else a generic grip. */
 export const gripFor = (side: HandSide, shape: ThingShape): Grip => {
   if (isWrapped(shape)) {
@@ -441,6 +465,24 @@ export const genericGripFor = (side: HandSide, shape: ThingShape): Grip => {
         pinch: 0,
         reach: "over",
         thumbSeat: add(thTip, scale(axis, HAND.tipRadius)),
+      };
+    }
+    if (shape.kind === "house_card") {
+      // THE HOUSE CARD'S OWN GRIP (the lead's B1347, 4; the shop's finding of the middle finger through the card).
+      // The card stands in the hand by its near long edge: thumb on its face, the four fingers on its back.
+      const q: Quat = qMul(qAxis([1, 0, 0], (-HOUSE_CARD_HOLD.tiltDeg * Math.PI) / 180), qAxis([0, 0, 1], Math.PI));
+      const held = add(HOUSE_CARD_HOLD.edge, rot(q, [0, 0, -HOUSE_CARD_HOLD.halfLongM]));
+      const tip = thumbChain(side, HOUSE_CARD_HOLD.curl[0])[3];
+      const face = rot(q, [0, 1, 0]);
+      return {
+        name,
+        twoStage: true,
+        thingInHand: { p: held, q },
+        curl: HOUSE_CARD_HOLD.curl,
+        pinch: 0,
+        reach: "over",
+        // the thumb's seat: the point of the card's face under the thumb's tip
+        thumbSeat: sub(tip, scale(face, dot(sub(tip, held), face))),
       };
     }
     const centre = pinchPointLocal(side);

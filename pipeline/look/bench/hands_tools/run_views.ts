@@ -416,6 +416,21 @@ const stretchShot = (side: HandSide, kind: "fan" | "glass" | "chip"): Shot => {
 };
 const STRETCH: Shot[] = (["fan", "glass", "chip"] as const).flatMap((kind) => (["left", "right"] as HandSide[]).map((side) => stretchShot(side, kind)));
 
+// ---------------------------------------------------------------- the house card in the hand (the lead's B1347, 4)
+/**
+ * The house card in its own grip (src/hands/grips.ts, HOUSE_CARD_HOLD), each hand alone, where the game's own poses
+ * have the hand (held up to look: lookPose; carried over the felt: carryPose), from the player's own eyes at 3x, aimed
+ * at the knuckles. The card is the table's own kind's box (its size and colour), not its printed face.
+ */
+const houseShot = (side: HandSide, how: "look" | "carry"): Shot => {
+  const s = side === "right" ? 1 : -1;
+  const shape = shapeOfKind("house_card");
+  const h = how === "look" ? lookPose(side, cfg, gripFor(side, shape), GAME_CAM.place, "house_card") : carryPose(side, cfg, shape, [s * 0.16, TABLE.feltY + 0.14, 0.42]);
+  const made = holding(side, { p: h.p, q: h.q }, "house_card");
+  return { name: `house_${how}_${side}`, page: "seat", cam: { place: GAME_CAM.place, aim: knucklesOf(made.hand), fov: GAME_CAM.fov / 3 }, hands: [made.hand], things: made.things, note: `the ${side} hand alone: the house card ${how === "look" ? "held up to look" : "carried over the felt"}, from the player's eyes at 3x` };
+};
+const HOUSE: Shot[] = (["look", "carry"] as const).flatMap((how) => (["left", "right"] as HandSide[]).map((side) => houseShot(side, how)));
+
 // ---------------------------------------------------------------- the list
 const h3 = h3Hands(), h4 = h4Hands(), seat = seatHands(), fanShot = fanUp(), nearG = nearGlass(), nearR = nearRaised(), nearO = nearOpen();
 const packR = packRest(), packP = packPlay(), packS = packStudio();
@@ -457,6 +472,7 @@ const SHOTS: Shot[] = [
   { name: "pack_play", page: "seat", cam: packCam(packP.hands), hands: packP.hands, things: packP.things, marks: packMarks(packP.hands), note: `the two cards held up; a fist down on the felt; from the seat, ${PACK_ZOOM}x` },
   { name: "pack_studio", page: "studio", cam: studioCam(), ...packS, mmPerPx: MM * 1000, note: "the open hand; a pinch with a bottle cap in it" },
   ...STRETCH,
+  ...HOUSE,
 ].filter((s) => only.length === 0 || only.some((o) => s.name === o || s.name.startsWith(o + "_") || (o === "grips" && s.name.startsWith("grips"))));
 
 // ---------------------------------------------------------------- the page's own helper (plain JS, no second three.js)
