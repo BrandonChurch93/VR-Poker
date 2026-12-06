@@ -422,7 +422,8 @@ describe("Donnie's upper lids at the look down: the ball shows in one stretch, w
 });
 
 /**
- * B1731 (6): the black line beside the mouth at the look at the player with the widest speech shape (film, from the seat at 3x). Read by
+ * B1731 (6): the black line beside the mouth at the look at the player with the widest speech shape (film, from the seat with the number 17
+ * handed to the camera: 17 degrees upright, 4.7 times; it was named 3x wrongly). Read by
  * skin_part.py and dark_line.py: no edge-joined points of the skin part there (most 0.088 mm on film, 0.124 mm on rough), and at 551 of
  * the line's 1,153 dark pixels a triangle of the head's own skin stands in front, seen from its back, which the page does not draw. So the
  * row reads the skin's folding: a skin triangle (the hair, _PART 6, left out) of the chin and the fold under the lower lip (its middle at
@@ -514,7 +515,7 @@ describe("Donnie's iris ring on the page, by the light's reader (B1721)", () => 
 
 /**
  * B1787 (3) (a) and B1803 (4): the round black middle of the eye, read where a player sees it. pupil_row.py writes pupil_on_the_page.json
- * from stills of the page drawn from the seat at 3x (the upright angle 9.6 degrees): the look held on the player's eyes at the seat with the
+ * from stills of the page drawn from the seat with the number 17 handed to the camera (17 degrees upright, 4.7 times; not 3x): the look held on the player's eyes at the seat with the
  * page's own eye shapes (ring_still.mjs with the seat's flags), once with the head file and once with pupil_mark.py's marked copy of it
  * (pupil green, iris blue; a counting copy, never a head file); and the look at the cards as the page shows it at frame 33 with the page's
  * own eye shapes (seat_pair.mjs --page-eye-look), with the marked copy. The reading must be of this very head file (its sha256).
@@ -531,7 +532,7 @@ describe("Donnie's round black middle on the page from the seat (B1787 (3) (a), 
       const r = page.tiers[tier];
       expect(r, `no reading of the ${tier} head in pupil_on_the_page.json`).toBeTruthy();
       const eyes = r.look.eyesFromThePicturesLeft;
-      console.log(`donnie tripo head, ${tier}, the look held on the player from the seat at 3x: ${eyes.map((e) => `pupil ${e.pupilPx} px, disc ${e.irisPx} px, share ${e.pupilShareOfTheMarkedPx}, wide over high ${e.pupilWidthOverHeight}, pupil's L ${e.lightsReader.pupilL}, step ${e.lightsReader.step}`).join("; ")}; read on ${r.headSha256.slice(0, 8)}, the file is ${own().slice(0, 8)}`);
+      console.log(`donnie tripo head, ${tier}, the look held on the player from the seat at 17 degrees upright: ${eyes.map((e) => `pupil ${e.pupilPx} px, disc ${e.irisPx} px, share ${e.pupilShareOfTheMarkedPx}, wide over high ${e.pupilWidthOverHeight}, pupil's L ${e.lightsReader.pupilL}, step ${e.lightsReader.step}`).join("; ")}; read on ${r.headSha256.slice(0, 8)}, the file is ${own().slice(0, 8)}`);
       expect(r.headSha256).toBe(own());
       expect(eyes.length).toBe(2);
       for (const e of eyes) {
@@ -546,7 +547,7 @@ describe("Donnie's round black middle on the page from the seat (B1787 (3) (a), 
       const r = page.tiers[tier];
       expect(r, `no reading of the ${tier} head in pupil_on_the_page.json`).toBeTruthy();
       const eyes = r.cards.eyesFromThePicturesLeft;
-      console.log(`donnie tripo head, ${tier}, the look at the cards at frame 33 from the seat at 3x: ${eyes.map((e) => `pupil ${e.pupilPx} px, disc ${e.irisPx} px`).join("; ")}; read on ${r.headSha256.slice(0, 8)}, the file is ${own().slice(0, 8)}`);
+      console.log(`donnie tripo head, ${tier}, the look at the cards at frame 33 from the seat at 17 degrees upright, cards read in ${r.cards.checkout?.slice(0, 8)}: ${eyes.map((e) => `pupil ${e.pupilPx} px, disc ${e.irisPx} px`).join("; ")}; read on ${r.headSha256.slice(0, 8)}, the file is ${own().slice(0, 8)}`);
       expect(r.headSha256).toBe(own());
       expect(eyes.length).toBe(2);
       for (const e of eyes) {
