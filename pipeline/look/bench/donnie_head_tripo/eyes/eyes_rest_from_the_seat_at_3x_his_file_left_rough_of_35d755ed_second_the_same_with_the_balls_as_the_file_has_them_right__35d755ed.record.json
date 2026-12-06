@@ -1,0 +1,330 @@
+{
+ "file": "eyes_rest_from_the_seat_at_3x_his_file_left_rough_of_35d755ed_second_the_same_with_the_balls_as_the_file_has_them_right__35d755ed.png",
+ "layout": "from the seat at 3x, upright angle 9.6 degrees, at rest: his file left, rough of 35d755ed as the game's look turns its eyes second, the same file with the balls as the file has them right; nothing drawn on the pictures",
+ "cropOfTheStillPx": [
+  340,
+  300,
+  700,
+  540
+ ],
+ "enlarged": 3,
+ "commit": "7e9e3cc18b0534393b39ca7d0ce0f3ab4d9d9fe0",
+ "changes": 0,
+ "commitLabel": "7e9e3cc18b0534393b39ca7d0ce0f3ab4d9d9fe0",
+ "drawnInTheCheckoutOf": {
+  "commit": "7e9e3cc18b0534393b39ca7d0ce0f3ab4d9d9fe0",
+  "parents": [
+   "d3057eda32664f3dfb84b7678ba718d6ba724712",
+   "d1b21997c27fd705c00ed1a2d0ffc8a51ce795d8"
+  ],
+  "filesThatDifferedFromIt": 0
+ },
+ "laidBy": {
+  "tool": "pipeline/heads/donnie/tripo/seat_row.py",
+  "commit": "2a3fe2fa9a7aa14ae22d4431f2656fecb08a2c13",
+  "changes": 0
+ },
+ "lightsOfTheScene": [
+  [
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-top-sal",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0,
+     2.51,
+     -0.76
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-sal",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0,
+     1.27,
+     0.25
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-top-vince",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "placeM": [
+     -0.76,
+     2.51,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-vince",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0.25,
+     1.27,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-top-donnie",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0.76,
+     2.51,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-donnie",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "placeM": [
+     -0.25,
+     1.27,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.lamp",
+    "strength": 4.1074,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0,
+     1.61,
+     0
+    ],
+    "castsShadow": true,
+    "seen": true
+   },
+   {
+    "kind": "PointLight",
+    "name": "world.light.neon",
+    "strength": 11.94,
+    "colour": "#ff3d8c",
+    "placeM": [
+     1.27,
+     1.83,
+     -2.77
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "HemisphereLight",
+    "name": "world.light.fill",
+    "strength": 1.5,
+    "colour": "#6a5a4a",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   },
+   {
+    "kind": "HemisphereLight",
+    "name": "world.light.lamp-bounce",
+    "strength": 1.176,
+    "colour": "#ffe6c2",
+    "placeM": [
+     0,
+     1,
+     0
+    ],
+    "castsShadow": false,
+    "seen": true
+   }
+  ]
+ ],
+ "oneLightForEveryCell": true,
+ "cells": [
+  [
+   {
+    "still": "his.rough.rest.png",
+    "stillSha256": "658b44a40332d915589ae4e91a5e2ebbbc4e22687971fb834bc2659723e2741d",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "rough",
+    "face": {
+     "name": "rest",
+     "shapes": {}
+    },
+    "head": {
+     "file": "/tmp/tripo/donnie_head_tripo_5b6fceb5.glb",
+     "sha256": "dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03",
+     "bytes": 148755372,
+     "howItStands": "loaded untouched by three's GLTFLoader into donnie_head_mount with the built head's draws hidden (B1188)",
+     "placedBy": "the cut's own numbers, under the head file's root node donnie_head (its step kept): the irises' fronts at z +6 mm",
+     "mmAUnit": 529.262,
+     "rollDeg": -0.089,
+     "yawDeg": -0.041,
+     "originInTheFilesUnits": [
+      -0.0012,
+      0.51888,
+      0.2155
+     ],
+     "rootStepM": [
+      0,
+      0,
+      0.072
+     ]
+    },
+    "draws": null,
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.285,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": null,
+    "lightsRow": 0,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   },
+   {
+    "still": "b35d755e.rough.rest.png",
+    "stillSha256": "8382d462d41e0cda9ad51fa5abc59ef2d7013db7bdbddbec49f3f3ae37b1e3f4",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "rough",
+    "face": {
+     "name": "rest",
+     "shapes": {}
+    },
+    "head": {
+     "file": "/tmp/cmp/hSW.rough.glb",
+     "sha256": "e52c5d67105471a6ae490c1bbf2affdbad5a343e893310172b3337d40991dba9",
+     "bytes": 3578976,
+     "howItStands": "answered to the page's own request for /assets/men/donnie-head.rough.glb",
+     "timesAsked": 1
+    },
+    "draws": [
+     "eyeball_L",
+     "eyeball_R",
+     "head",
+     "mouth"
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.285,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": {
+     "look": "as the game's look turns them at that frame",
+     "turnFromTheNodesOwnAxesDeg": {
+      "eyeball_L": {
+       "toHisLeft": -10.33,
+       "up": -23.4
+      },
+      "eyeball_R": {
+       "toHisLeft": 11.7,
+       "up": -23.4
+      }
+     }
+    },
+    "lightsRow": 0,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   },
+   {
+    "still": "b35d755e.rough.rest.png",
+    "stillSha256": "ff913154823b93a0991f3e662e3ed0a483cedb2fe8629338afdc51b506682993",
+    "stillPx": [
+     1280,
+     720
+    ],
+    "tier": "rough",
+    "face": {
+     "name": "rest",
+     "shapes": {}
+    },
+    "head": {
+     "file": "/tmp/cmp/hSW.rough.glb",
+     "sha256": "e52c5d67105471a6ae490c1bbf2affdbad5a343e893310172b3337d40991dba9",
+     "bytes": 3578976,
+     "howItStands": "answered to the page's own request for /assets/men/donnie-head.rough.glb",
+     "timesAsked": 1
+    },
+    "draws": [
+     "eyeball_L",
+     "eyeball_R",
+     "head",
+     "mouth"
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.285,
+      0
+     ],
+     "fovDeg": 17
+    },
+    "eyePoint": "as the page draws it",
+    "eyeballs": {
+     "look": "the game's look dropped for the still: the balls as the file has them",
+     "turnFromTheNodesOwnAxesDeg": {
+      "eyeball_L": {
+       "toHisLeft": 0,
+       "up": 0
+      },
+      "eyeball_R": {
+       "toHisLeft": 0,
+       "up": 0
+      }
+     }
+    },
+    "lightsRow": 0,
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes"
+   }
+  ]
+ ]
+}

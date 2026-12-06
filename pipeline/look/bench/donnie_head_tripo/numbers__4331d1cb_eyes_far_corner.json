@@ -1,0 +1,1911 @@
+{
+ "is": "numbers behind the eyes' and the far corner's sheets of this folder; every number read by a committed tool of pipeline/heads/donnie/tripo; no score",
+ "stillsDrawnIn": {
+  "rough": "7e9e3cc18b0534393b39ca7d0ce0f3ab4d9d9fe0 (merge of the heads' d3057eda32664f3dfb84b7678ba718d6ba724712 with this branch's d1b21997c27fd705c00ed1a2d0ffc8a51ce795d8), 0 files changed",
+  "filmEyes": "d3057eda32664f3dfb84b7678ba718d6ba724712, 0 files changed",
+  "specularTrialAndCornerTrials": "d3057eda32664f3dfb84b7678ba718d6ba724712 page, scratch files answered to the page (not head commits)"
+ },
+ "names": {
+  "1x": "the seat's 70 degrees",
+  "3x": "upright angle 9.6 degrees (fov 17)",
+  "6x": "upright angle 4.8 degrees (fov 8.55)"
+ },
+ "eyes_B1536_6": {
+  "tool": "eye_seen.py",
+  "rough_1x": {
+   "is": "eye_seen.py: what stands in the opening of the bound head's eye, on its own still and on his file's still of the same camera",
+   "ours": "/tmp/fit/sq/E/x1/b35d755e.rough.rest.png",
+   "noballs": "/tmp/fit/sq/E/x1/b35d755e.rough.rest.noballs.png",
+   "his": "/tmp/fit/sq/E/x1/his.rough.rest.png",
+   "darkIsLuminanceUnder": 50,
+   "openingPx": 76,
+   "eyes": [
+    {
+     "openingPx": 53,
+     "box": [
+      615,
+      375,
+      626,
+      381
+     ],
+     "tallestColumnPx": 7,
+     "widestRowPx": 11,
+     "ours": {
+      "px": 53,
+      "darkPx": 15,
+      "darkShare": 0.283,
+      "darksMiddleFromTheOpeningsTop": 0.6,
+      "darksMeanLuminance": 15.5,
+      "restsMeanLuminance": 93.1,
+      "meanLuminance": 71.2,
+      "meanColour": [
+       99.4,
+       64.8,
+       50.6
+      ]
+     },
+     "hisFileInTheSameOpening": {
+      "px": 53,
+      "darkPx": 34,
+      "darkShare": 0.642,
+      "darksMiddleFromTheOpeningsTop": 0.37,
+      "darksMeanLuminance": 13.1,
+      "restsMeanLuminance": 101.9,
+      "meanLuminance": 44.9,
+      "meanColour": [
+       66.0,
+       39.9,
+       31.8
+      ]
+     },
+     "oursAlso": {
+      "/tmp/fit/sq/E/x1r/b35d755e.rough.rest.png": {
+       "px": 53,
+       "darkPx": 30,
+       "darkShare": 0.566,
+       "darksMiddleFromTheOpeningsTop": 0.38,
+       "darksMeanLuminance": 7.8,
+       "restsMeanLuminance": 118.8,
+       "meanLuminance": 56.0,
+       "meanColour": [
+        80.7,
+        50.2,
+        39.9
+       ]
+      }
+     }
+    },
+    {
+     "openingPx": 21,
+     "box": [
+      591,
+      375,
+      596,
+      380
+     ],
+     "tallestColumnPx": 5,
+     "widestRowPx": 5,
+     "ours": {
+      "px": 21,
+      "darkPx": 4,
+      "darkShare": 0.19,
+      "darksMiddleFromTheOpeningsTop": 0.7,
+      "darksMeanLuminance": 2.4,
+      "restsMeanLuminance": 99.1,
+      "meanLuminance": 80.7,
+      "meanColour": [
+       117.4,
+       72.3,
+       56.2
+      ]
+     },
+     "hisFileInTheSameOpening": {
+      "px": 21,
+      "darkPx": 18,
+      "darkShare": 0.857,
+      "darksMiddleFromTheOpeningsTop": 0.48,
+      "darksMeanLuminance": 12.6,
+      "restsMeanLuminance": 81.7,
+      "meanLuminance": 22.5,
+      "meanColour": [
+       43.4,
+       17.3,
+       12.6
+      ]
+     },
+     "oursAlso": {
+      "/tmp/fit/sq/E/x1r/b35d755e.rough.rest.png": {
+       "px": 21,
+       "darkPx": 15,
+       "darkShare": 0.714,
+       "darksMiddleFromTheOpeningsTop": 0.47,
+       "darksMeanLuminance": 5.3,
+       "restsMeanLuminance": 106.4,
+       "meanLuminance": 34.2,
+       "meanColour": [
+        56.9,
+        28.7,
+        21.7
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "rough_3x": {
+   "is": "eye_seen.py: what stands in the opening of the bound head's eye, on its own still and on his file's still of the same camera",
+   "ours": "/tmp/fit/sq/E/x3/b35d755e.rough.rest.png",
+   "noballs": "/tmp/fit/sq/E/x3/b35d755e.rough.rest.noballs.png",
+   "his": "/tmp/fit/sq/E/x3/his.rough.rest.png",
+   "darkIsLuminanceUnder": 50,
+   "openingPx": 1387,
+   "eyes": [
+    {
+     "openingPx": 1000,
+     "box": [
+      524,
+      433,
+      578,
+      459
+     ],
+     "tallestColumnPx": 27,
+     "widestRowPx": 55,
+     "ours": {
+      "px": 1000,
+      "darkPx": 299,
+      "darkShare": 0.299,
+      "darksMiddleFromTheOpeningsTop": 0.69,
+      "darksMeanLuminance": 9.4,
+      "restsMeanLuminance": 83.4,
+      "meanLuminance": 61.3,
+      "meanColour": [
+       82.2,
+       56.8,
+       44.0
+      ]
+     },
+     "hisFileInTheSameOpening": {
+      "px": 1000,
+      "darkPx": 662,
+      "darkShare": 0.662,
+      "darksMiddleFromTheOpeningsTop": 0.43,
+      "darksMeanLuminance": 5.3,
+      "restsMeanLuminance": 89.9,
+      "meanLuminance": 33.9,
+      "meanColour": [
+       47.2,
+       30.9,
+       24.3
+      ]
+     },
+     "oursAlso": {
+      "/tmp/fit/sq/E/x3r/b35d755e.rough.rest.png": {
+       "px": 1000,
+       "darkPx": 638,
+       "darkShare": 0.638,
+       "darksMiddleFromTheOpeningsTop": 0.45,
+       "darksMeanLuminance": 5.0,
+       "restsMeanLuminance": 97.5,
+       "meanLuminance": 38.5,
+       "meanColour": [
+        53.6,
+        35.1,
+        27.8
+       ]
+      }
+     }
+    },
+    {
+     "openingPx": 385,
+     "box": [
+      413,
+      434,
+      435,
+      457
+     ],
+     "tallestColumnPx": 24,
+     "widestRowPx": 20,
+     "ours": {
+      "px": 385,
+      "darkPx": 154,
+      "darkShare": 0.4,
+      "darksMiddleFromTheOpeningsTop": 0.69,
+      "darksMeanLuminance": 7.5,
+      "restsMeanLuminance": 85.3,
+      "meanLuminance": 54.2,
+      "meanColour": [
+       75.5,
+       49.4,
+       38.2
+      ]
+     },
+     "hisFileInTheSameOpening": {
+      "px": 385,
+      "darkPx": 353,
+      "darkShare": 0.917,
+      "darksMiddleFromTheOpeningsTop": 0.45,
+      "darksMeanLuminance": 2.0,
+      "restsMeanLuminance": 119.4,
+      "meanLuminance": 11.7,
+      "meanColour": [
+       20.5,
+       9.5,
+       8.0
+      ]
+     },
+     "oursAlso": {
+      "/tmp/fit/sq/E/x3r/b35d755e.rough.rest.png": {
+       "px": 385,
+       "darkPx": 338,
+       "darkShare": 0.878,
+       "darksMiddleFromTheOpeningsTop": 0.48,
+       "darksMeanLuminance": 4.5,
+       "restsMeanLuminance": 124.5,
+       "meanLuminance": 19.1,
+       "meanColour": [
+        29.3,
+        16.6,
+        13.7
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "film_1x": {
+   "is": "eye_seen.py: what stands in the opening of the bound head's eye, on its own still and on his file's still of the same camera",
+   "ours": "/tmp/fit/sq/E/x1/b35d755e.film.rest.png",
+   "noballs": "/tmp/fit/sq/E/x1/b35d755e.film.rest.noballs.png",
+   "his": "/tmp/fit/sq/E/x1/his.film.rest.png",
+   "darkIsLuminanceUnder": 50,
+   "openingPx": 77,
+   "eyes": [
+    {
+     "openingPx": 54,
+     "box": [
+      615,
+      375,
+      626,
+      381
+     ],
+     "tallestColumnPx": 7,
+     "widestRowPx": 12,
+     "ours": {
+      "px": 54,
+      "darkPx": 15,
+      "darkShare": 0.278,
+      "darksMiddleFromTheOpeningsTop": 0.52,
+      "darksMeanLuminance": 15.2,
+      "restsMeanLuminance": 90.5,
+      "meanLuminance": 69.6,
+      "meanColour": [
+       98.4,
+       63.1,
+       49.2
+      ]
+     },
+     "hisFileInTheSameOpening": {
+      "px": 54,
+      "darkPx": 32,
+      "darkShare": 0.593,
+      "darksMiddleFromTheOpeningsTop": 0.39,
+      "darksMeanLuminance": 13.5,
+      "restsMeanLuminance": 92.1,
+      "meanLuminance": 45.5,
+      "meanColour": [
+       70.2,
+       39.7,
+       30.8
+      ]
+     }
+    },
+    {
+     "openingPx": 23,
+     "box": [
+      591,
+      376,
+      596,
+      380
+     ],
+     "tallestColumnPx": 5,
+     "widestRowPx": 5,
+     "ours": {
+      "px": 23,
+      "darkPx": 10,
+      "darkShare": 0.435,
+      "darksMiddleFromTheOpeningsTop": 0.8,
+      "darksMeanLuminance": 20.3,
+      "restsMeanLuminance": 79.7,
+      "meanLuminance": 53.8,
+      "meanColour": [
+       81.6,
+       47.4,
+       35.7
+      ]
+     },
+     "hisFileInTheSameOpening": {
+      "px": 23,
+      "darkPx": 17,
+      "darkShare": 0.739,
+      "darksMiddleFromTheOpeningsTop": 0.38,
+      "darksMeanLuminance": 11.6,
+      "restsMeanLuminance": 78.4,
+      "meanLuminance": 29.0,
+      "meanColour": [
+       55.3,
+       22.5,
+       16.5
+      ]
+     }
+    }
+   ]
+  },
+  "film_3x": {
+   "is": "eye_seen.py: what stands in the opening of the bound head's eye, on its own still and on his file's still of the same camera",
+   "ours": "/tmp/fit/sq/E/x3/b35d755e.film.rest.png",
+   "noballs": "/tmp/fit/sq/E/x3/b35d755e.film.rest.noballs.png",
+   "his": "/tmp/fit/sq/E/x3/his.film.rest.png",
+   "darkIsLuminanceUnder": 50,
+   "openingPx": 1446,
+   "eyes": [
+    {
+     "openingPx": 1012,
+     "box": [
+      524,
+      433,
+      578,
+      459
+     ],
+     "tallestColumnPx": 27,
+     "widestRowPx": 55,
+     "ours": {
+      "px": 1012,
+      "darkPx": 321,
+      "darkShare": 0.317,
+      "darksMiddleFromTheOpeningsTop": 0.65,
+      "darksMeanLuminance": 11.3,
+      "restsMeanLuminance": 82.2,
+      "meanLuminance": 59.7,
+      "meanColour": [
+       80.9,
+       55.2,
+       42.6
+      ]
+     },
+     "hisFileInTheSameOpening": {
+      "px": 1012,
+      "darkPx": 665,
+      "darkShare": 0.657,
+      "darksMiddleFromTheOpeningsTop": 0.43,
+      "darksMeanLuminance": 5.4,
+      "restsMeanLuminance": 86.1,
+      "meanLuminance": 33.1,
+      "meanColour": [
+       47.0,
+       29.9,
+       23.4
+      ]
+     }
+    },
+    {
+     "openingPx": 434,
+     "box": [
+      410,
+      434,
+      435,
+      458
+     ],
+     "tallestColumnPx": 24,
+     "widestRowPx": 21,
+     "ours": {
+      "px": 434,
+      "darkPx": 196,
+      "darkShare": 0.452,
+      "darksMiddleFromTheOpeningsTop": 0.67,
+      "darksMeanLuminance": 9.8,
+      "restsMeanLuminance": 80.5,
+      "meanLuminance": 48.6,
+      "meanColour": [
+       69.2,
+       43.9,
+       33.6
+      ]
+     },
+     "hisFileInTheSameOpening": {
+      "px": 434,
+      "darkPx": 379,
+      "darkShare": 0.873,
+      "darksMiddleFromTheOpeningsTop": 0.43,
+      "darksMeanLuminance": 2.7,
+      "restsMeanLuminance": 107.5,
+      "meanLuminance": 16.0,
+      "meanColour": [
+       28.5,
+       12.9,
+       10.2
+      ]
+     }
+    }
+   ]
+  },
+  "theBallsTurnOnThePage": "read from the page by seat_pair.mjs at preset hand.before-draw, take of the config seed, frame 33: 23.4 degrees down, 10.33 (L) and 11.7 (R) degrees inward from the nodes' own axes; with --eyes-at-rest 0 and 0",
+  "oneLine": "what stands in the opening at that frame is the game's look turning the balls down (src/faces, not the head's file): with the look dropped the same file shows dark in 0.638 of the near eye's opening at 3x, where his file shows 0.662 and the page's look 0.299"
+ },
+ "farCorner_rows2918to2920": {
+  "headCommit": "4331d1cb0c770b43b005d264ec2e3d753bfcba96",
+  "before": "30477b035e605e7acf2e0e0ade49e85deb81f723",
+  "openEdges": {
+   "tool": "pipeline/heads/donnie/tripo/corner_edges.py",
+   "before": "hG4.rough.glb",
+   "after": "hCA.rough.glb",
+   "skinRows": "0:7519,7549:7632",
+   "place": {
+    "asked": [
+     31.0,
+     -90.0,
+     20.0
+    ],
+    "point": 6487,
+    "atRestMm": [
+     31.0,
+     -89.4,
+     19.92
+    ]
+   },
+   "withinMm": 12.0,
+   "faces": 59,
+   "shapesTheHeadsDrawCarries": 57,
+   "rowsWithoutAreaAfter": [],
+   "facesWithNewOpenEdges": 0,
+   "mostNewOpenEdgesInAFace": 0,
+   "holeMm2": {
+    "atRest": 0.0,
+    "atTheLaugh": 0.0,
+    "most": 0.0,
+    "mostIn": "rest",
+    "facesOver2Mm2": []
+   },
+   "rest": {
+    "face": "rest",
+    "openBefore": 20,
+    "openAfter": 15,
+    "new": 0,
+    "goneFromBefore": 5,
+    "holeMm2": 0.0
+   },
+   "theLaugh": {
+    "face": "the laugh",
+    "openBefore": 13,
+    "openAfter": 10,
+    "new": 0,
+    "goneFromBefore": 3,
+    "holeMm2": 0.0
+   },
+   "table": {
+    "listOf": 59,
+    "first": [
+     {
+      "face": "rest",
+      "openBefore": 20,
+      "openAfter": 15,
+      "new": 0,
+      "goneFromBefore": 5,
+      "holeMm2": 0.0
+     },
+     {
+      "face": "eyeBlinkLeft",
+      "openBefore": 20,
+      "openAfter": 15,
+      "new": 0,
+      "goneFromBefore": 5,
+      "holeMm2": 0.0
+     },
+     {
+      "face": "eyeLookDownLeft",
+      "openBefore": 20,
+      "openAfter": 15,
+      "new": 0,
+      "goneFromBefore": 5,
+      "holeMm2": 0.0
+     },
+     {
+      "face": "eyeLookInLeft",
+      "openBefore": 20,
+      "openAfter": 15,
+      "new": 0,
+      "goneFromBefore": 5,
+      "holeMm2": 0.0
+     },
+     {
+      "face": "eyeLookOutLeft",
+      "openBefore": 20,
+      "openAfter": 15,
+      "new": 0,
+      "goneFromBefore": 5,
+      "holeMm2": 0.0
+     },
+     {
+      "face": "eyeLookUpLeft",
+      "openBefore": 20,
+      "openAfter": 15,
+      "new": 0,
+      "goneFromBefore": 5,
+      "holeMm2": 0.0
+     }
+    ]
+   }
+  },
+  "pxWhereTheRowsStand": {
+   "x3_laugh": {
+    "tool": "pipeline/heads/donnie/tripo/still_px.py",
+    "box": null,
+    "stills": {
+     "b30477b0.rough.laugh.png": {
+      "meanColour": [
+       59.5,
+       26.8,
+       20.6
+      ],
+      "meanLuminance": 33.3,
+      "pxOverTheBar": 66
+     },
+     "a4331d1c.rough.laugh.png": {
+      "meanColour": [
+       60.7,
+       29.5,
+       21.8
+      ],
+      "meanLuminance": 35.6,
+      "pxOverTheBar": 123
+     }
+    },
+    "where": [
+     "now.rough.laugh.png",
+     "C.rough.laugh.png"
+    ],
+    "overLevels": 8,
+    "px": 181,
+    "boxOfThePx": [
+     584,
+     598,
+     608,
+     633
+    ],
+    "luminanceBar": 20
+   },
+   "x3_upL": null,
+   "x3_aa": null,
+   "x6_laugh": {
+    "tool": "pipeline/heads/donnie/tripo/still_px.py",
+    "box": null,
+    "stills": {
+     "b30477b0.rough.laugh.png": {
+      "meanColour": [
+       49.9,
+       24.1,
+       18.5
+      ],
+      "meanLuminance": 29.2,
+      "pxOverTheBar": 187
+     },
+     "a4331d1c.rough.laugh.png": {
+      "meanColour": [
+       52.6,
+       29.0,
+       21.1
+      ],
+      "meanLuminance": 33.4,
+      "pxOverTheBar": 425
+     }
+    },
+    "where": [
+     "now.rough.laugh.png",
+     "C.rough.laugh.png"
+    ],
+    "overLevels": 8,
+    "px": 632,
+    "boxOfThePx": [
+     535,
+     460,
+     577,
+     523
+    ],
+    "luminanceBar": 20
+   },
+   "x6_upL": {
+    "tool": "pipeline/heads/donnie/tripo/still_px.py",
+    "box": null,
+    "stills": {
+     "b30477b0.rough.upL.png": {
+      "meanColour": [
+       126.9,
+       78.3,
+       55.8
+      ],
+      "meanLuminance": 87.0,
+      "pxOverTheBar": 377
+     },
+     "a4331d1c.rough.upL.png": {
+      "meanColour": [
+       28.7,
+       10.7,
+       7.5
+      ],
+      "meanLuminance": 14.3,
+      "pxOverTheBar": 68
+     }
+    },
+    "where": [
+     "now.rough.upL.png",
+     "C.rough.upL.png"
+    ],
+    "overLevels": 8,
+    "px": 471,
+    "boxOfThePx": [
+     445,
+     491,
+     491,
+     524
+    ],
+    "luminanceBar": 20
+   },
+   "x6_aa": {
+    "tool": "pipeline/heads/donnie/tripo/still_px.py",
+    "box": null,
+    "stills": {
+     "b30477b0.rough.aa.png": {
+      "meanColour": [
+       190.6,
+       109.1,
+       70.7
+      ],
+      "meanLuminance": 123.6,
+      "pxOverTheBar": 828
+     },
+     "a4331d1c.rough.aa.png": {
+      "meanColour": [
+       17.6,
+       8.2,
+       5.5
+      ],
+      "meanLuminance": 10.0,
+      "pxOverTheBar": 158
+     }
+    },
+    "where": [
+     "now.rough.aa.png",
+     "C.rough.aa.png"
+    ],
+    "overLevels": 8,
+    "px": 828,
+    "boxOfThePx": [
+     551,
+     563,
+     585,
+     645
+    ],
+    "luminanceBar": 20
+   }
+  },
+  "wallInsideTheHeadsOutline_6x": {
+   "before": {
+    "tool": "pipeline/heads/donnie/tripo/wall_read.py",
+    "dir": "/tmp/fit/sq/K/w6",
+    "name": "b30477b0",
+    "tier": "rough",
+    "box": [
+     420,
+     440,
+     620,
+     660
+    ],
+    "withinLevels": 12,
+    "faces": 4,
+    "facesWithWallInsideTheOutline": 4,
+    "facesWithWallInsideTheOutlineInTheBox": 0,
+    "wallPxInsideTheOutline": 40,
+    "ofThemInTheBox": 0,
+    "rows": [
+     {
+      "face": "aa",
+      "wallColour": [
+       255,
+       39,
+       221
+      ],
+      "wallPxRoundTheHead": 250097,
+      "wallPxRoundTheHeadInTheBox": 31,
+      "wallPxInsideTheHeadsOutline": 10,
+      "ofThemInTheBox": 0,
+      "pieces": [
+       {
+        "px": 4,
+        "box": [
+         1222,
+         366,
+         1225,
+         368
+        ]
+       },
+       {
+        "px": 2,
+        "box": [
+         1225,
+         368,
+         1227,
+         369
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1218,
+         363,
+         1219,
+         364
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1221,
+         365,
+         1222,
+         366
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1227,
+         369,
+         1228,
+         370
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1229,
+         370,
+         1230,
+         371
+        ]
+       }
+      ]
+     },
+     {
+      "face": "laugh",
+      "wallColour": [
+       255,
+       39,
+       221
+      ],
+      "wallPxRoundTheHead": 242809,
+      "wallPxRoundTheHeadInTheBox": 0,
+      "wallPxInsideTheHeadsOutline": 10,
+      "ofThemInTheBox": 0,
+      "pieces": [
+       {
+        "px": 4,
+        "box": [
+         1222,
+         366,
+         1225,
+         368
+        ]
+       },
+       {
+        "px": 2,
+        "box": [
+         1225,
+         368,
+         1227,
+         369
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1218,
+         363,
+         1219,
+         364
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1221,
+         365,
+         1222,
+         366
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1227,
+         369,
+         1228,
+         370
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1229,
+         370,
+         1230,
+         371
+        ]
+       }
+      ]
+     },
+     {
+      "face": "rest",
+      "wallColour": [
+       255,
+       39,
+       221
+      ],
+      "wallPxRoundTheHead": 237972,
+      "wallPxRoundTheHeadInTheBox": 0,
+      "wallPxInsideTheHeadsOutline": 10,
+      "ofThemInTheBox": 0,
+      "pieces": [
+       {
+        "px": 4,
+        "box": [
+         1222,
+         366,
+         1225,
+         368
+        ]
+       },
+       {
+        "px": 2,
+        "box": [
+         1225,
+         368,
+         1227,
+         369
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1218,
+         363,
+         1219,
+         364
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1221,
+         365,
+         1222,
+         366
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1227,
+         369,
+         1228,
+         370
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1229,
+         370,
+         1230,
+         371
+        ]
+       }
+      ]
+     },
+     {
+      "face": "upL",
+      "wallColour": [
+       255,
+       39,
+       221
+      ],
+      "wallPxRoundTheHead": 238001,
+      "wallPxRoundTheHeadInTheBox": 0,
+      "wallPxInsideTheHeadsOutline": 10,
+      "ofThemInTheBox": 0,
+      "pieces": [
+       {
+        "px": 4,
+        "box": [
+         1222,
+         366,
+         1225,
+         368
+        ]
+       },
+       {
+        "px": 2,
+        "box": [
+         1225,
+         368,
+         1227,
+         369
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1218,
+         363,
+         1219,
+         364
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1221,
+         365,
+         1222,
+         366
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1227,
+         369,
+         1228,
+         370
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1229,
+         370,
+         1230,
+         371
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "after": {
+    "tool": "pipeline/heads/donnie/tripo/wall_read.py",
+    "dir": "/tmp/fit/sq/K/w6",
+    "name": "a4331d1c",
+    "tier": "rough",
+    "box": [
+     420,
+     440,
+     620,
+     660
+    ],
+    "withinLevels": 12,
+    "faces": 4,
+    "facesWithWallInsideTheOutline": 4,
+    "facesWithWallInsideTheOutlineInTheBox": 0,
+    "wallPxInsideTheOutline": 40,
+    "ofThemInTheBox": 0,
+    "rows": [
+     {
+      "face": "aa",
+      "wallColour": [
+       255,
+       39,
+       221
+      ],
+      "wallPxRoundTheHead": 250097,
+      "wallPxRoundTheHeadInTheBox": 31,
+      "wallPxInsideTheHeadsOutline": 10,
+      "ofThemInTheBox": 0,
+      "pieces": [
+       {
+        "px": 4,
+        "box": [
+         1222,
+         366,
+         1225,
+         368
+        ]
+       },
+       {
+        "px": 2,
+        "box": [
+         1225,
+         368,
+         1227,
+         369
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1218,
+         363,
+         1219,
+         364
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1221,
+         365,
+         1222,
+         366
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1227,
+         369,
+         1228,
+         370
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1229,
+         370,
+         1230,
+         371
+        ]
+       }
+      ]
+     },
+     {
+      "face": "laugh",
+      "wallColour": [
+       255,
+       39,
+       221
+      ],
+      "wallPxRoundTheHead": 242809,
+      "wallPxRoundTheHeadInTheBox": 0,
+      "wallPxInsideTheHeadsOutline": 10,
+      "ofThemInTheBox": 0,
+      "pieces": [
+       {
+        "px": 4,
+        "box": [
+         1222,
+         366,
+         1225,
+         368
+        ]
+       },
+       {
+        "px": 2,
+        "box": [
+         1225,
+         368,
+         1227,
+         369
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1218,
+         363,
+         1219,
+         364
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1221,
+         365,
+         1222,
+         366
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1227,
+         369,
+         1228,
+         370
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1229,
+         370,
+         1230,
+         371
+        ]
+       }
+      ]
+     },
+     {
+      "face": "rest",
+      "wallColour": [
+       255,
+       39,
+       221
+      ],
+      "wallPxRoundTheHead": 237972,
+      "wallPxRoundTheHeadInTheBox": 0,
+      "wallPxInsideTheHeadsOutline": 10,
+      "ofThemInTheBox": 0,
+      "pieces": [
+       {
+        "px": 4,
+        "box": [
+         1222,
+         366,
+         1225,
+         368
+        ]
+       },
+       {
+        "px": 2,
+        "box": [
+         1225,
+         368,
+         1227,
+         369
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1218,
+         363,
+         1219,
+         364
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1221,
+         365,
+         1222,
+         366
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1227,
+         369,
+         1228,
+         370
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1229,
+         370,
+         1230,
+         371
+        ]
+       }
+      ]
+     },
+     {
+      "face": "upL",
+      "wallColour": [
+       255,
+       39,
+       221
+      ],
+      "wallPxRoundTheHead": 238001,
+      "wallPxRoundTheHeadInTheBox": 0,
+      "wallPxInsideTheHeadsOutline": 10,
+      "ofThemInTheBox": 0,
+      "pieces": [
+       {
+        "px": 4,
+        "box": [
+         1222,
+         366,
+         1225,
+         368
+        ]
+       },
+       {
+        "px": 2,
+        "box": [
+         1225,
+         368,
+         1227,
+         369
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1218,
+         363,
+         1219,
+         364
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1221,
+         365,
+         1222,
+         366
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1227,
+         369,
+         1228,
+         370
+        ]
+       },
+       {
+        "px": 1,
+        "box": [
+         1229,
+         370,
+         1230,
+         371
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "note": "the 10 px inside the outline lie at x 1218..1227, y 363..369, not at the mouth; the 31 px in the box at aa lie at the box's lower left corner under the jaw, joined to the frame"
+  },
+  "trials": {
+   "A_landed": {
+    "tool": "corner_shade.py",
+    "file": "cA.rough.glb",
+    "sha256Before": "d7c1c074c33b903a3bfa5b601e97f2314010c5d31e3d5a1e3339b1c839b94b49",
+    "rows": [
+     2918,
+     2919,
+     2920
+    ],
+    "points": [
+     2867,
+     2868,
+     2869,
+     6494,
+     6528
+    ],
+    "restAreaMm2": [
+     0.31,
+     0.31,
+     0.61
+    ],
+    "insideLinear": "0.008,0.003,0.003",
+    "picturesColourAtThePointsLinear": [
+     [
+      0.5711,
+      0.2159,
+      0.1946
+     ],
+     [
+      0.7157,
+      0.1946,
+      0.1912
+     ],
+     [
+      0.6584,
+      0.1812,
+      0.1812
+     ],
+     [
+      0.5395,
+      0.1441,
+      0.1441
+     ],
+     [
+      0.491,
+      0.1274,
+      0.1274
+     ]
+    ],
+    "colourBefore": [
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "colourAfter": [
+     [
+      0.014,
+      0.0139,
+      0.0154
+     ],
+     [
+      0.0112,
+      0.0154,
+      0.0157
+     ],
+     [
+      0.0122,
+      0.0166,
+      0.0166
+     ],
+     [
+      0.0148,
+      0.0208,
+      0.0208
+     ],
+     [
+      0.0163,
+      0.0235,
+      0.0235
+     ]
+    ],
+    "drawnAgainRidingOn": "2867:555,2868:515,2869:641,6494:6493,6528:6529",
+    "normal": "partner",
+    "placesNormalsShapesTrianglesTexels": "the named rows' points take their partners' places and moves; nothing else",
+    "notDrawn": false,
+    "furthestAPointWentAtRestMm": 11.35,
+    "bytes": 3579932,
+    "sha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00"
+   },
+   "B_normalBent": {
+    "tool": "corner_shade.py",
+    "file": "cB.rough.glb",
+    "sha256Before": "d7c1c074c33b903a3bfa5b601e97f2314010c5d31e3d5a1e3339b1c839b94b49",
+    "rows": [
+     2918,
+     2919,
+     2920
+    ],
+    "points": [
+     2867,
+     2868,
+     2869,
+     6494,
+     6528
+    ],
+    "restAreaMm2": [
+     0.31,
+     0.31,
+     0.61
+    ],
+    "insideLinear": "0.008,0.003,0.003",
+    "picturesColourAtThePointsLinear": [
+     [
+      0.5711,
+      0.2159,
+      0.1946
+     ],
+     [
+      0.7157,
+      0.1946,
+      0.1912
+     ],
+     [
+      0.6584,
+      0.1812,
+      0.1812
+     ],
+     [
+      0.5395,
+      0.1441,
+      0.1441
+     ],
+     [
+      0.491,
+      0.1274,
+      0.1274
+     ]
+    ],
+    "colourBefore": [
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "colourAfter": [
+     [
+      0.014,
+      0.0139,
+      0.0154
+     ],
+     [
+      0.0112,
+      0.0154,
+      0.0157
+     ],
+     [
+      0.0122,
+      0.0166,
+      0.0166
+     ],
+     [
+      0.0148,
+      0.0208,
+      0.0208
+     ],
+     [
+      0.0163,
+      0.0235,
+      0.0235
+     ]
+    ],
+    "drawnAgainRidingOn": "2867:555,2868:515,2869:641,6494:6493,6528:6529",
+    "normal": "0,-0.5,-0.866",
+    "placesNormalsShapesTrianglesTexels": "the named rows' points take their partners' places and moves; nothing else",
+    "notDrawn": false,
+    "furthestAPointWentAtRestMm": 11.35,
+    "bytes": 3577704,
+    "sha256": "ac0c6112e04d233167451f3fd9b861bec4e642fbc77067eed1c0f5cf5b09863b"
+   },
+   "C_hisPaint": {
+    "tool": "corner_shade.py",
+    "file": "cC.rough.glb",
+    "sha256Before": "d7c1c074c33b903a3bfa5b601e97f2314010c5d31e3d5a1e3339b1c839b94b49",
+    "rows": [
+     2918,
+     2919,
+     2920
+    ],
+    "points": [
+     2867,
+     2868,
+     2869,
+     6494,
+     6528
+    ],
+    "restAreaMm2": [
+     0.31,
+     0.31,
+     0.61
+    ],
+    "insideLinear": "1,1,1",
+    "picturesColourAtThePointsLinear": [
+     [
+      0.5711,
+      0.2159,
+      0.1946
+     ],
+     [
+      0.7157,
+      0.1946,
+      0.1912
+     ],
+     [
+      0.6584,
+      0.1812,
+      0.1812
+     ],
+     [
+      0.5395,
+      0.1441,
+      0.1441
+     ],
+     [
+      0.491,
+      0.1274,
+      0.1274
+     ]
+    ],
+    "colourBefore": [
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "colourAfter": [
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    "drawnAgainRidingOn": "2867:555,2868:515,2869:641,6494:6493,6528:6529",
+    "normal": "partner",
+    "placesNormalsShapesTrianglesTexels": "the named rows' points take their partners' places and moves; nothing else",
+    "notDrawn": false,
+    "furthestAPointWentAtRestMm": 11.35,
+    "bytes": 3579932,
+    "sha256": "9a57c3022114b9460cf3381abe76e4bd5d5afb094ff0ca61c0a17d5b70598b7f"
+   }
+  },
+  "notMet": "at mouthUpperUpLeft a dark triangle stands where his paint is lip; at the laugh a dark wedge stands in front of the hollow"
+ },
+ "specularAt0_B1522_5": {
+  "tool": "still_px.py",
+  "scratch": "KHR_materials_specular specularFactor 0 on donnie_clay_mouth, rough",
+  "darkest100": {
+   "tool": "pipeline/heads/donnie/tripo/still_px.py",
+   "box": "505,585,625,665",
+   "stills": {
+    "now.rough.laugh.png": {
+     "meanLuminanceOfTheDarkestN": 0.0,
+     "luminanceOfTheNth": 0.0,
+     "pxOfTheBoxUnder2": 2146,
+     "pxOfTheBoxUnder10": 2369,
+     "pxOfTheBox": 9600
+    },
+    "sM.rough.laugh.png": {
+     "meanLuminanceOfTheDarkestN": 0.0,
+     "luminanceOfTheNth": 0.0,
+     "pxOfTheBoxUnder2": 2182,
+     "pxOfTheBoxUnder10": 2400,
+     "pxOfTheBox": 9600
+    }
+   },
+   "darkestN": 100
+  },
+  "pxThatChange": {
+   "tool": "pipeline/heads/donnie/tripo/still_px.py",
+   "box": null,
+   "stills": {
+    "now.rough.laugh.png": {
+     "meanColour": [
+      124.3,
+      63.8,
+      47.4
+     ],
+     "meanLuminance": 75.5,
+     "pxOverTheBar": 85
+    },
+    "sM.rough.laugh.png": {
+     "meanColour": [
+      105.8,
+      38.9,
+      27.7
+     ],
+     "meanLuminance": 52.3,
+     "pxOverTheBar": 67
+    }
+   },
+   "where": [
+    "now.rough.laugh.png",
+    "sM.rough.laugh.png"
+   ],
+   "overLevels": 8,
+   "px": 88,
+   "boxOfThePx": [
+    541,
+    630,
+    565,
+    658
+   ],
+   "luminanceBar": 20
+  },
+  "materialKind": "the mouth's draw turns from MeshStandardMaterial to MeshPhysicalMaterial (specularIntensity 0); programs of the page after the still 64 before, 64 after; calls 60 both",
+  "reach": "the lining's and the bag's rows are in the head's draw under the face's material; the mouth's material does not reach them"
+ },
+ "doubles_B1522_6": {
+  "tool": "doubles_read.py",
+  "rough_30477b03": {
+   "is": "doubles_read.py: triangles of one draw that lie twice in one place at rest, by part; nothing is written",
+   "glb": "/tmp/cmp/hG4.rough.glb",
+   "mesh": "head",
+   "weldMm": 0.001,
+   "points": 6664,
+   "weldedPlaces": 5566,
+   "triangles": 11891,
+   "marks": {
+    "own": 0,
+    "lining0": 7519,
+    "laid": 7549,
+    "lining": 7632,
+    "bag": 8721,
+    "hair": 9163
+   },
+   "trianglesByPart": {
+    "own": 7519,
+    "lining0": 30,
+    "laid": 83,
+    "lining": 1089,
+    "bag": 442,
+    "hair": 2728
+   },
+   "placesHeldTwice": {
+    "places": 392,
+    "triangles": 788,
+    "copiesOverTheFirst": 396,
+    "turned": {
+     "places": 392,
+     "byPartOfTheFirst": {
+      "own": 12,
+      "lining": 6,
+      "bag": 221,
+      "hair": 153
+     }
+    },
+    "sameWinding": {
+     "places": 0,
+     "byPartOfTheFirst": {},
+     "rows": []
+    },
+    "copiesByPart": {
+     "own": 11,
+     "laid": 1,
+     "lining": 10,
+     "bag": 221,
+     "hair": 153
+    },
+    "firstsByPart": {
+     "own": 12,
+     "lining": 6,
+     "bag": 221,
+     "hair": 153
+    },
+    "heldMoreThanTwice": 2,
+    "copyInAnotherPartThanItsFirst": 1
+   },
+   "hairsPlacesHeldTwice": {
+    "places": 153,
+    "atTheBackBelowYMinus60": 131,
+    "inFrontZOver40": 0,
+    "theRest": 22,
+    "box": {
+     "xMm": [
+      -121.7,
+      123.7
+     ],
+     "yMm": [
+      -162.0,
+      90.5
+     ],
+     "zMm": [
+      -250.6,
+      19.3
+     ]
+    }
+   },
+   "foldedShutAtRest": {
+    "triangles": 641,
+    "byPart": {
+     "own": 3,
+     "lining": 638
+    },
+    "cornersPartInSomeShape": 631,
+    "cornersNeverPart": 10,
+    "rowsWhoseCornersNeverPart": [
+     2918,
+     2919,
+     2920,
+     8228,
+     8384,
+     8386,
+     8408,
+     8435,
+     8580,
+     8700
+    ],
+    "areaInSomeShape": 478,
+    "noAreaInAnyShapeAlone": 163,
+    "ofThoseByPart": {
+     "own": 3,
+     "lining": 160
+    },
+    "mostAreaInAShapeMm2": {
+     "middle": 0.0119,
+     "most": 46.473
+    },
+    "shapesTried": 57
+   },
+   "ifTheDoubledPartsWereTwoSidedByMaterial": {
+    "trianglesThatComeBack": 396,
+    "byPart": {
+     "own": 11,
+     "laid": 1,
+     "lining": 10,
+     "bag": 221,
+     "hair": 153
+    }
+   }
+  },
+  "film_942a9f48": {
+   "is": "doubles_read.py: triangles of one draw that lie twice in one place at rest, by part; nothing is written",
+   "glb": "/tmp/cmp/hNB.film.glb",
+   "mesh": "head",
+   "weldMm": 0.001,
+   "points": 15723,
+   "weldedPlaces": 12769,
+   "triangles": 26531,
+   "marks": {
+    "skin": 0
+   },
+   "trianglesByPart": {
+    "skin": 26531
+   },
+   "placesHeldTwice": {
+    "places": 21,
+    "triangles": 59,
+    "copiesOverTheFirst": 38,
+    "turned": {
+     "places": 20,
+     "byPartOfTheFirst": {
+      "skin": 20
+     }
+    },
+    "sameWinding": {
+     "places": 1,
+     "byPartOfTheFirst": {
+      "skin": 1
+     },
+     "rows": [
+      [
+       26107,
+       26425
+      ]
+     ]
+    },
+    "copiesByPart": {
+     "skin": 38
+    },
+    "firstsByPart": {
+     "skin": 21
+    },
+    "heldMoreThanTwice": 7,
+    "copyInAnotherPartThanItsFirst": 0
+   },
+   "hairsPlacesHeldTwice": {
+    "places": 0,
+    "atTheBackBelowYMinus60": 0,
+    "inFrontZOver40": 0,
+    "theRest": 0,
+    "box": null
+   },
+   "foldedShutAtRest": {
+    "triangles": 1154,
+    "byPart": {
+     "skin": 1154
+    },
+    "cornersPartInSomeShape": 1124,
+    "cornersNeverPart": 30,
+    "rowsWhoseCornersNeverPart": [
+     25432,
+     25437,
+     25524,
+     25585,
+     25693,
+     25694,
+     25695,
+     25696,
+     25697,
+     26082,
+     26208,
+     26221,
+     26225,
+     26241,
+     26250,
+     26251,
+     26253,
+     26258,
+     26259,
+     26291,
+     26293,
+     26362,
+     26384,
+     26466,
+     26468,
+     26500,
+     26503,
+     26508,
+     26509,
+     26522
+    ],
+    "areaInSomeShape": 909,
+    "noAreaInAnyShapeAlone": 245,
+    "ofThoseByPart": {
+     "skin": 245
+    },
+    "mostAreaInAShapeMm2": {
+     "middle": 0.0212,
+     "most": 53.287
+    },
+    "shapesTried": 67
+   },
+   "ifTheDoubledPartsWereTwoSidedByMaterial": {
+    "trianglesThatComeBack": 38,
+    "byPart": {
+     "skin": 38
+    }
+   }
+  }
+ }
+}
