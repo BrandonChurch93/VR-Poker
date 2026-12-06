@@ -740,6 +740,65 @@ export const slipOffCard = (things: ThingsSlice, t: Thing, kind: Kind, h: number
   d.offCardM = O.mostM;
   return null;
 };
+/**
+ * A THING THAT SLIDES TOWARD THE RANKING CARD STOPS AT ITS EDGE (the lead's B1342, 3, Dec 6, 2026: "keep the
+ * rule that no thing lies on the card or under it, and make a shoved thing stop at the card's edge instead (its
+ * speed into the card taken off as its rim reaches the edge)"). Before, a thing shoved toward the card slid on
+ * to it and `slipOffCard` then slid it back to where it began.
+ *
+ * For a thing that lies on something beside the card (its underside lower than the card's top; a thing that
+ * has come down on the card's top is `slipOffCard`'s), is clear of the card now (`clearOfCard`, with the same
+ * outlines and the same `clearM`) and would not be after this step of length `h`: its speed toward the card,
+ * along the card's side it is clear of, is cut to what brings its rim to `clearM` from the edge; what it has
+ * along the edge it keeps. For the ranking card itself, sliding toward any thing that lies or stands: its
+ * speed is cut to what brings it to the last place where it is clear of every thing (by halving, 12 times).
+ * Called with the thing's speed for this step already set; it changes `t.v` only.
+ */
+const stopAtCard = (things: ThingsSlice, t: Thing, kind: Kind, h: number): void => {
+  if (t.v[0] === 0 && t.v[2] === 0) return;
+  const list = things.list;
+  if (t.kind === RANKING) {
+    if (!clearAt(list, t, kind, t, t.p[0], t.p[2]) || clearAt(list, t, kind, t, t.p[0] + t.v[0] * h, t.p[2] + t.v[2] * h)) return;
+    let lo = 0;
+    let hi = 1;
+    for (let i = 0; i < 12; i++) {
+      const mid = (lo + hi) / 2;
+      if (clearAt(list, t, kind, t, t.p[0] + t.v[0] * h * mid, t.p[2] + t.v[2] * h * mid)) lo = mid;
+      else hi = mid;
+    }
+    t.v[0] *= lo;
+    t.v[2] *= lo;
+    return;
+  }
+  if (list[rankingAt]?.kind !== RANKING) rankingAt = list.findIndex((g) => g && g.kind === RANKING);
+  const card = rankingAt < 0 ? undefined : list[rankingAt];
+  if (!card || !lies(card) || !card.asleep) return;
+  const dx = t.p[0] - card.p[0];
+  const dz = t.p[2] - card.p[2];
+  if (dx > 0.4 || dx < -0.4 || dz > 0.4 || dz < -0.4) return;
+  if (t.p[1] - halfOf(t) >= card.p[1] + halfOf(card) - 1e-6) return;
+  const size = kindOf(RANKING).size;
+  const ax = qTurn(card.q, [1, 0, 0]);
+  const az = qTurn(card.q, [0, 0, 1]);
+  const du = dx * ax[0] + dz * ax[2];
+  const dv = dx * az[0] + dz * az[2];
+  const ru = size[0] / 2 + reachOf(t, kind, ax[0], ax[2]) + OFF_THE_CARD.clearM;
+  const rv = size[2] / 2 + reachOf(t, kind, az[0], az[2]) + OFF_THE_CARD.clearM;
+  const clearU = du >= ru || du <= -ru;
+  const clearV = dv >= rv || dv <= -rv;
+  if (!clearU && !clearV) return;
+  let vu = t.v[0] * ax[0] + t.v[2] * ax[2];
+  let vv = t.v[0] * az[0] + t.v[2] * az[2];
+  const nu = du + vu * h;
+  const nv = dv + vv * h;
+  if (nu >= ru || nu <= -ru || nv >= rv || nv <= -rv) return;
+  // It would come over the card on this step: to the edge and no farther (a hair outside it, so that it reads clear).
+  const hair = 1e-9;
+  if (clearU) vu = ((du > 0 ? ru + hair : -ru - hair) - du) / h;
+  else vv = ((dv > 0 ? rv + hair : -rv - hair) - dv) / h;
+  t.v[0] = ax[0] * vu + az[0] * vv;
+  t.v[2] = ax[2] * vu + az[2] * vv;
+};
 
 const stepOne = (things: ThingsSlice, t: Thing, h: number, tick?: number) => {
   if (!hasKind(t.kind)) return;
@@ -790,7 +849,7 @@ const stepOne = (things: ThingsSlice, t: Thing, h: number, tick?: number) => {
       if (off) {
         t.v[0] = off[0];
         t.v[2] = off[1];
-      }
+      } else stopAtCard(things, t, kind, h);
     }
   } else {
     // On its way off the ranking card, or the ranking card on its way off a pile's top: it goes level to the
