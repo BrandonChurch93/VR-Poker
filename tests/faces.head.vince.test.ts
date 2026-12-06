@@ -659,11 +659,15 @@ for (const tier of ["film", "rough"] as const) {
     });
 
     if (tier === "rough")
-      it.skipIf(!there)("the 40 front rows of the rough hairline hold 4 texels a square millimetre or more at the middle, in the one colour picture (lead's B1696 (3))", async () => {
+      it.skipIf(!there)("the 89 rows of the rough hairline at the front and the temples (the 40, and the 49 the hair's builder named on the pair of a291090d) hold 4 texels a square millimetre or more at the middle and none under 2, in the one colour picture (lead's B1696 (3), B1796 (2))", async () => {
         // The triangles are the ones the hair's builder named (draw `head`, counted from 0), kept in tripo.json with the
         // place of each one's middle, so a changed net fails here and does not read other triangles.
         const rows = (JSON.parse(readFileSync("pipeline/heads/vince/tripo/tripo.json", "utf8")) as { hairlineRows: { rough: { triangles: number[]; placesMm: number[][]; withinMm: number; texelsAMm2: number } } }).hairlineRows.rough;
-        expect(rows.triangles.length).toBe(40);
+        // A TRIAL (lead's B1796 (2)): the hair's builder's own count (his mail of 1:58 PM MT, Dec 6) found that 125 of the
+        // 179 rows with a hair point and a skin point lie behind the temples, at the nape and the neck; the rows he names
+        // at the front are the 40 and 49 more (his front_union_not40.txt). A row is on a chart when it holds 2 texels a
+        // mm2 or more (the 49 held 0.47 at the middle on a291090d).
+        expect(rows.triangles.length).toBe(89);
         const head = (await loaded(file)).find((m) => nodeOf(m) === "head")!;
         const P = head.geometry.getAttribute("position");
         const UV = head.geometry.getAttribute("uv");
@@ -711,10 +715,11 @@ for (const tier of ["film", "rough"] as const) {
           density.push(texels / mm2);
         });
         density.sort((x, y) => x - y);
-        const middle = (density[19]! + density[20]!) / 2;
-        console.log(`faces: Vince's rough head, the hairline's 40 rows: ${density[0]!.toFixed(2)} / ${middle.toFixed(2)} / ${density[39]!.toFixed(2)} texels a mm2 (least / middle / most) in a colour picture of ${wide} x ${high}; the furthest row lies ${furthest.toFixed(2)} mm from its named place; ${P.count} points in the head's draw`);
+        const middle = density[44]!;
+        console.log(`faces: Vince's rough head, the hairline's 89 rows: ${density[0]!.toFixed(2)} / ${middle.toFixed(2)} / ${density[88]!.toFixed(2)} texels a mm2 (least / middle / most) in a colour picture of ${wide} x ${high}; the furthest row lies ${furthest.toFixed(2)} mm from its named place; ${P.count} points in the head's draw`);
         expect(furthest, "the rows lie where tripo.json names them").toBeLessThan(rows.withinMm);
-        expect(middle, "texels a mm2 at the middle of the 40 rows").toBeGreaterThanOrEqual(rows.texelsAMm2);
+        expect(middle, "texels a mm2 at the middle of the 89 rows").toBeGreaterThanOrEqual(rows.texelsAMm2);
+        expect(density[0]!, "texels a mm2 of the row that holds the fewest").toBeGreaterThanOrEqual(2);
       });
 
     it.skipIf(!there)("a copy of a skin point moves with its point in every shape: no two skin points with one place and one normal at rest part by over 0.01 mm at weight 1 (lead's B1069)", () => {
