@@ -1866,3 +1866,10 @@ All MEASURED from its log (`/tmp/whole10.txt` on the joiner's machine) unless ma
 
 - The twelfth whole test on `53654beb`: running since 8:42:47 PM MT; no failed file in its log at 9:37 PM MT (MEASURED by reading the log; not a count).
 - The table's builder named `5d8fc616c6924aa0a10917320acd574559c0bccb` in form (STATED, 9:21 and 9:31 PM MT by his mails): `23626fb5` (the fan's row rule) and `7307df20` (the row shown on its way down) together, on `cfcd4037` and `6f6ebf35`; on the join's `df49f30d` + the heads' `048b3f94` + it: tsc 0; the three whole-night files 15 of 15; his other 55 files 666 of 666, 445 s. The lead's B1295 (1): `23626fb5` is not joined without `7307df20`.
+
+## Dec 5, 9:38 to 9:55 PM MT: the twelfth whole test runs
+
+- The twelfth whole test on `53654beb`: running since 8:42:47 PM MT; no failed file in its log at 9:55 PM MT (MEASURED by reading the log; not a count).
+- The lead's B1303 (9:49 PM MT): (1) when the whole test on `53654beb` ends at 0 failed, push it; that puts merge 5's heads on main (the lead's write). The next batch is the heads' newest tip (merge 6 `406cd301` with `e8f72fa8`, or merge 7 if named before the start) together with Sal's sip `e1eba18a`, the page's `9ec3c3c2`, the table's commits and what the shop, the table and the hands have named in form since: one batch if the scratch merge has tsc 0, split by owner only if a test falls. If the whole test does not end at 0 failed, each failed test and its owner go to the lead and to the owner and nothing is pushed.
+- The hands' builder named `9598e8d04959dd486bcb7b930559b6f457d0326e` in form (STATED, 9:44 PM MT by his mail; in place of `664aac45`): the fan's hold picks its rows by the table's own step, so `hands.fan-hold` passes with and without the table's `f9dd156c`; on the join's `19d1adb3` 64 of 64 in 128.72 s (dealjoin 103.6 s, economy-stress 123.6 s, playthrough 55.4 s); tsc 0.
+- The men's builder (STATED, 9:49 PM MT): `agent/rough-bodies` tip is `e2b74020`, proofs only over the named `a2758a69`.
