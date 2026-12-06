@@ -438,26 +438,40 @@ const LAY_TIE_M = 1e-9;
  * free place: rings about the asked place, 1 mm apart, read at
  * points no more than 1 mm apart along the ring from the heading +x on; the first free point is the answer.
  * null when no ring has one. With `askedOnly` no ring is read: the asked place or null.
+ * `atItsHome` is given when the asked place is the laid thing's own home (the lead's B1630 (5), Dec 6, 2026:
+ * "a thing's own home is free for itself. Asked over its own place a thing is answered its own place, 0 mm off,
+ * while each neighbour within 5 mm stands at its own home too; the 5 mm count against a thing that is away
+ * from its home."). A thing it says true of stands at its own home: against the ASKED place it counts
+ * REST_CLEAR_M (3 mm, the gap things rest at) and not the 5 mm, so the layout's own gaps stand (4.29 mm between
+ * the player's roll and the ashtray, 5.00 mm between the two cards of words). The rings count 5 mm of all.
  */
-export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<string>, laidAt: (at: Flat, asked: boolean) => Thing[] | null, at: Flat, keptFree: readonly Flat[][] = [], askedOnly = false): Flat | null => {
+export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<string>, laidAt: (at: Flat, asked: boolean) => Thing[] | null, at: Flat, keptFree: readonly Flat[][] = [], askedOnly = false, atItsHome?: (g: Thing) => boolean): Flat | null => {
   const standing: Blocker[] = [];
+  /** For the asked place when it is the thing's own home: the standing things away from their homes, and those at home. */
+  const away: Blocker[] = [];
+  const homed: Blocker[] = [];
   for (const poly of keptFree) {
     const c: Flat = [poly.reduce((s, p) => s + p[0], 0) / poly.length, poly.reduce((s, p) => s + p[1], 0) / poly.length];
     standing.push({ what: "kept free", poly: [...poly], c, r: Math.max(...poly.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1]))) });
+    away.push(standing[standing.length - 1]!);
   }
-  const low: { card: Thing; r: number }[] = [];
-  const every: { g: Thing; kind: ReturnType<typeof kindOf>; r: number }[] = [];
+  const low: { card: Thing; r: number; home: boolean }[] = [];
+  const every: { g: Thing; kind: ReturnType<typeof kindOf>; r: number; home: boolean }[] = [];
   for (const g of list) {
     if (!g || !hasKind(g.kind) || except.has(g.id) || g.where !== "table" || g.heldBy !== null) continue;
     const kind = kindOf(g.kind);
     const reach = Math.hypot(kind.size[0], kind.size[1], kind.size[2]) / 2;
-    every.push({ g, kind, r: reach });
-    if (isLow(g.kind)) low.push({ card: g, r: reach });
+    const home = atItsHome ? atItsHome(g) : false;
+    every.push({ g, kind, r: reach, home });
+    if (isLow(g.kind)) low.push({ card: g, r: reach, home });
     if (isFlat(g)) continue;
     const poly = footprintOf(g);
     const c: Flat = [g.p[0], g.p[2]];
     standing.push({ what: g.id, poly, c, r: Math.max(...poly.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1]))) });
+    (home ? homed : away).push(standing[standing.length - 1]!);
   }
+  /** How clear of a thing the laid thing lies: 5 mm, or the rest gap of a thing at its home when the asked place is the laid thing's own home. */
+  const clearOf = (asked: boolean, home: boolean): number => (asked && home ? REST_CLEAR_M : LAY_CLEAR_M) - LAY_TIE_M;
   const free = (x: number, z: number, asked: boolean): boolean => {
     const laid = laidAt([x, z], asked);
     if (!laid) return false;
@@ -470,16 +484,18 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
         r = Math.max(r, Math.hypot(p[0] - c[0], p[1] - c[1]));
         if (Math.hypot(p[0], p[1]) > TABLE.feltRadius - (asked ? 0 : LET_GO.edgeM)) return false;
       }
-      if (leastGapTo(poly, c, r, standing, LAY_CLEAR_M) < LAY_CLEAR_M - LAY_TIE_M) return false;
+      if (asked && atItsHome) {
+        if (leastGapTo(poly, c, r, away, LAY_CLEAR_M) < clearOf(true, false) || leastGapTo(poly, c, r, homed, REST_CLEAR_M) < clearOf(true, true)) return false;
+      } else if (leastGapTo(poly, c, r, standing, LAY_CLEAR_M) < LAY_CLEAR_M - LAY_TIE_M) return false;
       if (isLow(t.kind)) {
         for (const e of every) {
           if (Math.hypot(e.g.p[0] - c[0], e.g.p[2] - c[1]) > r + e.r + 2 * LAY_CLEAR_M) continue;
-          if (!clearOfCard(t, c[0], c[1], e.g, e.kind, e.g.p[0], e.g.p[2], LAY_CLEAR_M - LAY_TIE_M)) return false;
+          if (!clearOfCard(t, c[0], c[1], e.g, e.kind, e.g.p[0], e.g.p[2], clearOf(asked, e.home))) return false;
         }
       } else {
         for (const l of low) {
           if (Math.hypot(l.card.p[0] - c[0], l.card.p[2] - c[1]) > r + l.r + 2 * LAY_CLEAR_M) continue;
-          if (!clearOfCard(l.card, l.card.p[0], l.card.p[2], t, kind, c[0], c[1], LAY_CLEAR_M - LAY_TIE_M) && gapToCard(l.card, t, kind, c[0], c[1]) < LAY_CLEAR_M - LAY_TIE_M) return false;
+          if (!clearOfCard(l.card, l.card.p[0], l.card.p[2], t, kind, c[0], c[1], clearOf(asked, l.home)) && gapToCard(l.card, t, kind, c[0], c[1]) < clearOf(asked, l.home)) return false;
         }
       }
     }

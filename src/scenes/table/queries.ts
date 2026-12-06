@@ -242,6 +242,8 @@ const dropFree = (t: Thing, v: Vec3, w: Vec3) => {
   letFly(t, v, w);
 };
 
+/** A thing is at its own place, and a place asked is a thing's own place, to within this (a tenth of a millimetre). */
+export const OWN_PLACE_M = 0.0001;
 /** The ranking card finds its own place again when it is let go this near it (as the fan finds its row, OWN_ROW_NEAR_M). */
 export const RANKING_PLACE_NEAR_M = 0.15;
 /**
@@ -349,14 +351,25 @@ export const freePlaceNear = (things: ThingsSlice, id: string, at: readonly [num
   // The ranking card asked near its own place: release lays it AT its place, turned as it lay there, wherever
   // within RANKING_PLACE_NEAR_M the hand lets it go (layRankingHome). So its place is the answer, when the place
   // is free by this call's own reading too (5 mm clear, as it lies there, not as the hand holds it).
+  // A thing's own home is free for itself (B1630, 5): a neighbour that stands at its own home counts the rest
+  // gap against the thing's own place, not the 5 mm.
+  const atItsHome = (g: Thing): boolean => {
+    const h = homeOf(things, g);
+    return !!h && Math.hypot(g.p[0] - h.at[0], g.p[2] - h.at[1]) <= OWN_PLACE_M;
+  };
   const rankingHome = rankingHomeFrom(things, t, at[0], at[1]);
   if (rankingHome) {
     const there: Thing = { ...t, p: [rankingHome.at[0], t.p[1], rankingHome.at[1]], q: rankingHome.q };
-    const atHome = freeBesideStanding(things.list, new Set([t.id]), (_mid, asked) => (asked ? [there] : null), [rankingHome.at[0], rankingHome.at[1]], [fanRowOutline()], true);
+    const atHome = freeBesideStanding(things.list, new Set([t.id]), (_mid, asked) => (asked ? [there] : null), [rankingHome.at[0], rankingHome.at[1]], [fanRowOutline()], true, atItsHome);
     if (atHome) return atHome;
   }
   const q = qLying(yawOf(t.q));
   const laid = (mid: Flat): Thing[] => [{ ...t, p: [mid[0], t.p[1], mid[1]], q, data: { ...t.data, tip: false } }];
+  const home = homeOf(things, t);
+  if (home && Math.hypot(at[0] - home.at[0], at[1] - home.at[1]) <= OWN_PLACE_M) {
+    const atHome = freeBesideStanding(things.list, new Set([t.id]), laid, [home.at[0], home.at[1]], [fanRowOutline()], true, atItsHome);
+    if (atHome) return atHome;
+  }
   return freeBesideStanding(things.list, new Set([t.id]), laid, [at[0], at[1]], [fanRowOutline()]);
 };
 
