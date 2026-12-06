@@ -1,0 +1,94 @@
+// hidesface.ts <rough|film> <Donnie|Vince> <eyeX,eyeY,eyeZ>: at each carried step of each sip, from the seat's eye (room, m),
+// whether the right hand (or the right arm) stands between the eye and each of his eyes' points and his lips' points.
+// Writes nothing. The pose is the clip's (drawAt with play), as a sip is drawn in the night (the look taken off).
+import * as THREE from "three";
+import { config } from "../../../src/core/config";
+import { emptyWorld } from "../../../src/core/world";
+import { headOf } from "../../../src/faces/head";
+import { parseGlb, repoPath } from "../../../src/scenes/sal/built/testing";
+import { joinDonnie, seatDonnie } from "../../../src/scenes/donnie/built/man";
+import { joinVince, seatVince } from "../../../src/scenes/vince/built/man";
+import { setTable } from "../../../src/scenes/table/setup";
+const tier = (process.argv[2] ?? "rough") as "rough" | "film";
+const who = (process.argv[3] ?? "Donnie") as "Vince" | "Donnie";
+const seat = new THREE.Vector3(...(process.argv[4] ?? "").split(",").map(Number));
+const R = 0.039, HALF = 0.0425;
+const lower = who.toLowerCase();
+const b = await parseGlb(repoPath("public", "assets", "men", `${lower}-body.${tier}.glb`));
+const hd: any = headOf(who, tier, (await parseGlb(repoPath("public", "assets", "men", `${lower}-head.${tier}.glb`))).scene);
+const m: any = who === "Vince" ? joinVince({ config, body: b.scene, animations: b.animations, tier, head: hd } as never) : joinDonnie({ config, body: b.scene, animations: b.animations, head: hd } as never);
+(who === "Vince" ? seatVince : seatDonnie)(m, config);
+const world = emptyWorld(config, 2); setTable(world.things);
+const g: any = world.things.list.find((t: any) => t.id === `glass.${who}`)!;
+const mat = (o: THREE.Object3D) => { o.updateWorldMatrix(true, false); return o.matrixWorld.clone(); };
+// the hand's and the arm's triangles of the body's skin
+type Tri = { s: THREE.SkinnedMesh; a: number; b: number; c: number };
+const hand: Tri[] = [], arm: Tri[] = [];
+const isHand = (n: string) => /_R$/.test(n) && /^(hand|thumb|index|middle|ring|pinky|little)/.test(n);
+const isArm = (n: string) => /_R$/.test(n) && /(forearm|lower_arm|upper_arm|arm|elbow|sleeve)/.test(n) && !isHand(n);
+const boneNames = new Set<string>();
+m.root.traverse((o: THREE.Object3D) => {
+  const s = o as THREE.SkinnedMesh; if (!s.isSkinnedMesh || !s.skeleton || !s.visible) return;
+  const si = s.geometry.getAttribute("skinIndex"), sw = s.geometry.getAttribute("skinWeight"); if (!si) return;
+  const dom = (i: number) => { let best = 0, bw = -1; for (let k = 0; k < 4; k++) { const w = sw.getComponent(i, k); if (w > bw) { bw = w; best = si.getComponent(i, k); } } return s.skeleton.bones[best]!.name; };
+  const idx = s.geometry.index!; 
+  for (let t = 0; t < idx.count; t += 3) {
+    const a = idx.getX(t), bb = idx.getX(t + 1), c = idx.getX(t + 2);
+    const ns = [dom(a), dom(bb), dom(c)]; ns.forEach((n) => boneNames.add(n));
+    if (ns.some(isHand)) hand.push({ s, a, b: bb, c });
+    else if (ns.some(isArm)) arm.push({ s, a, b: bb, c });
+  }
+});
+const lipIdx = (shape: string): { mesh: any; i: number }[] => {
+  const all: { mesh: any; i: number; far: number }[] = []; const d = new THREE.Vector3();
+  for (const skin of hd.skins) { const k = skin.at[shape]; const moves = k === undefined ? undefined : skin.mesh.geometry.morphAttributes.position?.[k]; if (!moves) continue; for (let i = 0; i < moves.count; i++) { const far = d.fromBufferAttribute(moves, i).length(); if (far > 1e-6) all.push({ mesh: skin.mesh, i, far }); } }
+  const most = Math.max(...all.map((x) => x.far)); return all.filter((x) => x.far > most / 2);
+};
+const lipsV = [...lipIdx("mouthRollUpper"), ...lipIdx("mouthRollLower")];
+// segment against a triangle (Moller-Trumbore), t in (0, 1 - endSkip)
+const e1 = new THREE.Vector3(), e2 = new THREE.Vector3(), pv = new THREE.Vector3(), tv = new THREE.Vector3(), qv = new THREE.Vector3();
+const hits = (o: THREE.Vector3, d: THREE.Vector3, A: THREE.Vector3, B: THREE.Vector3, C: THREE.Vector3, tMax: number): boolean => {
+  e1.subVectors(B, A); e2.subVectors(C, A); pv.crossVectors(d, e2); const det = e1.dot(pv); if (Math.abs(det) < 1e-14) return false;
+  const inv = 1 / det; tv.subVectors(o, A); const u = tv.dot(pv) * inv; if (u < 0 || u > 1) return false;
+  qv.crossVectors(tv, e1); const v = d.dot(qv) * inv; if (v < 0 || u + v > 1) return false;
+  const t = e2.dot(qv) * inv; return t > 1e-6 && t < tMax;
+};
+const posed = (tris: Tri[]): THREE.Vector3[][] => { const memo = new Map<string, THREE.Vector3>(); const at = (s: THREE.SkinnedMesh, i: number) => { const key = s.id + ":" + i; let v = memo.get(key); if (!v) { v = s.getVertexPosition(i, new THREE.Vector3()).applyMatrix4(s.matrixWorld); memo.set(key, v); } return v; }; return tris.map((t) => [at(t.s, t.a), at(t.s, t.b), at(t.s, t.c)]); };
+const blocked = (tris: THREE.Vector3[][], to: THREE.Vector3): boolean => { const d = to.clone().sub(seat); for (const t of tris) if (hits(seat, d, t[0]!, t[1]!, t[2]!, 1)) return true; return false; };
+// the carried glass as a closed cylinder: does the segment seat -> point cross it?
+const inGlass = (T: THREE.Matrix4, to: THREE.Vector3): boolean => { const inv = T.clone().invert(); const a = seat.clone().applyMatrix4(inv), bb = to.clone().applyMatrix4(inv); for (let k = 1; k < 400; k++) { const p = a.clone().lerp(bb, k / 400); if (Math.abs(p.y) <= HALF && Math.hypot(p.x, p.z) <= R) return true; } return false; };
+console.log(`${who} ${tier}: the seat's eye ${seat.toArray().map((x) => x.toFixed(4)).join(", ")}; the right hand's triangles ${hand.length}, the right arm's ${arm.length}; lips' points ${lipsV.length}; bones _R: ${[...boneNames].filter((n) => /_R$/.test(n)).join(" ")}`);
+const Tr = new THREE.Matrix4().compose(new THREE.Vector3(...g.p), new THREE.Quaternion(...g.q), new THREE.Vector3(1, 1, 1));
+for (const [name, row] of m.sips as Map<string, any>) {
+  m.pose(name, row.grab); m.root.updateMatrixWorld(true); const K = mat(m.body.holds.R).invert().multiply(Tr);
+  const lines: string[] = []; let eyeHid = 0, lipHid = 0, steps = 0, lipMost = 0, lipMostAt = -1;
+  for (let s = row.grab + 1; s < row.back; s++) {
+    m.drawAt(world as never, s * 4, { play: { name, step: s } }); m.root.updateMatrixWorld(true);
+    const T = mat(m.body.holds.R).multiply(K); const H = posed(hand), A = posed(arm);
+    const up = new THREE.Vector3(0, 1, 0).transformDirection(T), mid = new THREE.Vector3().setFromMatrixPosition(T);
+    if (process.env.SANITY && s === row.top) { const hc = m.body.holds.R.getWorldPosition(new THREE.Vector3()); const far = hc.clone().add(hc.clone().sub(seat).normalize().multiplyScalar(0.08)); const wr: any = m.bones.find((o: any) => o.name === "hand_R"); const wc = wr.getWorldPosition(new THREE.Vector3()); const wfar = wc.clone().add(wc.clone().sub(seat).normalize().multiplyScalar(0.08)); console.log(`  SANITY step ${s}: a point 80 mm behind the hold from the seat: behind the hand ${blocked(H, far)}, behind the glass ${inGlass(T, far)}; a point 80 mm behind the wrist: behind the hand ${blocked(H, wfar)}, behind the arm ${blocked(A, wfar)}; eyes room L ${hd.eyes.left.getWorldPosition(new THREE.Vector3()).toArray().map((x: number) => x.toFixed(3))} R ${hd.eyes.right.getWorldPosition(new THREE.Vector3()).toArray().map((x: number) => x.toFixed(3))} hold ${hc.toArray().map((x: number) => x.toFixed(3))} wrist ${wc.toArray().map((x: number) => x.toFixed(3))}`); }
+    const eyes: Record<string, string> = {};
+    let hidEye = false;
+    for (const side of ["left", "right"] as const) {
+      const c = hd.eyes[side].getWorldPosition(new THREE.Vector3());
+      // the centre and 8 points 6 mm about it across the line of sight
+      const los = c.clone().sub(seat).normalize(); const x = new THREE.Vector3(0, 1, 0).cross(los).normalize(), y = los.clone().cross(x);
+      const pts = [c, ...Array.from({ length: 8 }, (_, k) => c.clone().addScaledVector(x, 0.006 * Math.cos(k * Math.PI / 4)).addScaledVector(y, 0.006 * Math.sin(k * Math.PI / 4)))];
+      const byHand = pts.filter((p) => blocked(H, p)).length, byArm = pts.filter((p) => blocked(A, p)).length, byGlass = pts.filter((p) => inGlass(T, p)).length;
+      eyes[side] = `${byHand}/${byArm}/${byGlass}`; if (byHand + byArm > 0) hidEye = true;
+    }
+    const lp = lipsV.map((v) => v.mesh.getVertexPosition(v.i, new THREE.Vector3()).applyMatrix4(v.mesh.matrixWorld));
+    // above the rim: over the rim's plane (the glass's axis), or outside its wall
+    let above = 0, aboveByHand = 0, aboveByArm = 0, allByHand = 0, byGlass = 0;
+    for (const p of lp) {
+      const rel = p.clone().sub(mid); const h = rel.dot(up); const over = h > HALF;
+      const bh = blocked(H, p), ba = blocked(A, p), bg = inGlass(T, p);
+      if (bh) allByHand++; if (bg) byGlass++;
+      if (over) { above++; if (bh) aboveByHand++; if (ba) aboveByArm++; }
+    }
+    steps++; if (hidEye) eyeHid++; if (aboveByHand + aboveByArm > 0) lipHid++; if (aboveByHand > lipMost) { lipMost = aboveByHand; lipMostAt = s; }
+    lines.push(`  step ${s}${s >= row.top && s <= row.lowers ? " TOP" : ""}: eyes' 9 points behind hand/arm/glass: his left ${eyes.left}, his right ${eyes.right}; lips' points ${lp.length}: behind the hand ${allByHand}, behind the glass ${byGlass}; over the rim's plane ${above}, of them behind the hand ${aboveByHand}, behind the arm ${aboveByArm}`);
+  }
+  console.log(`${name} (grab ${row.grab}, top ${row.top} to ${row.lowers}, back ${row.back}): carried steps ${steps}; steps with a point of an eye behind the hand or the arm ${eyeHid}; steps with a lips' point over the rim's plane behind the hand or the arm ${lipHid} (most ${lipMost} points at step ${lipMostAt})`);
+  if (process.env.ROWS) console.log(lines.join("\n"));
+}
