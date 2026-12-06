@@ -15,6 +15,7 @@ import { setDrawer } from "./index";
 import { builtState } from "../sal/built";
 import { heldBy, type GlassRow, type HeldBody, type HeldNow } from "../men/holds";
 import { levelLiquidOf, levelLiquidRoom } from "./level";
+import { FAR, makeOneCaster } from "./farcast";
 import { rankingCardTexture } from "../../ui/words3d";
 import { forInstances, instancesOf, type Instances } from "../../core/instances";
 import { CARD_UV_OFFSET_ATTR, cardAtlasOffset, cardFaceAtlasTexture, forCardFaces } from "./card-atlas";
@@ -1621,6 +1622,21 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   root.add(carriedLiquid);
   if (!glb?.props.has("liquid")) flagOrFail(carriedLiquid, "table.thing.liquid", "the whiskey of a carried glass");
   let carriedCorners = 0;
+  // B886 and B967 (farcast.ts), on the rough tier only and on unless asked off: one caster for what never moves,
+  // and kinds that cast no shadow while they lie at rest.
+  // The caster hangs beside the table's group, not in it: it is no shape of the table (no draw of the main pass,
+  // no picture, on no film tier), and it casts only while the table's group is shown.
+  const farOn = stage.tier === "rough" && Boolean(glb);
+  const oneCaster =
+    farOn && FAR.oneCaster && glb
+      ? makeOneCaster(stage.root, [glb.tableScene, ...[...FAR.stillKinds].map((k) => glb.props.get(k)?.group).filter((g): g is THREE.Group => Boolean(g))], root)
+      : null;
+  if (oneCaster) {
+    trackGeometry(oneCaster.mesh.geometry);
+    trackMaterial(oneCaster.mesh.material);
+  }
+  const casterMembers: THREE.Object3D[] = [];
+  const shapesUp = new Set<string>();
 
   const MAX_DRAW_COORD = 1e4;
   const drawPos: [number, number, number] = [0, 0, 0];
@@ -1875,6 +1891,9 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     // passed over here by its own `data.bought`, not by its kind: the table's own lighter, glasses, bottle
     // and dice carry none and are drawn. The same words as boughtUidOf in src/shop/things.ts.
     const shopDrawsBought = stage.root.userData.shopDrawsBought === true;
+    casterMembers.length = 0;
+    shapesUp.clear();
+    if (oneCaster && glb) casterMembers.push(glb.tableScene);
     for (const t of list) {
       if (!t || typeof t !== "object" || t.where === "away" || !hasKind(t.kind)) continue;
       if (shopDrawsBought && typeof t.data?.bought === "string" && t.data.bought.length > 0) continue;
@@ -1885,11 +1904,18 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       const override = salPropPoses.get(t.id) ?? onMove ?? (t.kind === "card" ? showTurnOf(t) : null);
       const pos = sanitizeDrawPos(override ? override.p : t.p);
       const quat = sanitizeDrawQuat(override ? override.q : t.q);
+      // At rest: in no hand, on no man's move, not in the air, and not moved by the world itself either (on a path,
+      // or awake: a slide, a push by a hand, a tip, a roll). The table's builder's condition 2 on B967.
+      const atRest = !override && t.where !== "hand" && t.where !== "air" && t.where !== "man" && !t.data?.path && t.asleep !== false;
+      // A shape casts if ANY thing drawn from it does: one of a kind that keeps its shadow, or one not at rest
+      // (two kinds may draw from one shape; the builder's condition 3).
+      if (farOn && !isAlone(t.kind) && (!atRest || !FAR.restNoShadow.has(t.kind))) shapesUp.add(kindShape(t.kind));
       if (isAlone(t.kind)) {
         const obj = shapeOf(t);
         obj.visible = true;
         obj.position.set(pos[0], pos[1], pos[2]);
         obj.quaternion.set(quat[0], quat[1], quat[2], quat[3]);
+        if (oneCaster && atRest && FAR.stillKinds.has(t.kind)) casterMembers.push(obj);
       } else {
         // A geometry of its own for the kind's one shape: the rows are written into it.
         const m = many.get(kindShape(t.kind)) ?? manyOf(kindShape(t.kind), t.kind, roomFor(t.kind), () => geometryOf(t.kind), () => materialOf(t.kind), kindOf(t.kind).part);
@@ -2024,6 +2050,14 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       frontAttr.needsUpdate = true;
     }
     for (const m of many.values()) m.mesh.visible = m.count() > 0;
+    if (oneCaster) oneCaster.set(casterMembers);
+    if (farOn) {
+      for (const kind of FAR.restNoShadow) {
+        const shape = kindShape(kind);
+        const m = many.get(shape);
+        if (m && kind !== "liquid" && !CLEAR_GLASS_KINDS.has(kind) && castsOnTier(shape, stage.tier)) m.mesh.castShadow = shapesUp.has(shape);
+      }
+    }
     if (carriedCorners > 0) {
       carriedGeometry.setDrawRange(0, carriedCorners);
       carriedGeometry.getAttribute("position").needsUpdate = true;
@@ -2040,6 +2074,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       setDrawer(null);
     }
     root.removeFromParent();
+    oneCaster?.mesh.removeFromParent();
     for (const im of ownedInstancedMeshes) im.dispose();
     for (const g of ownedGeometries) g.dispose();
     for (const m of ownedMaterials) m.dispose();
