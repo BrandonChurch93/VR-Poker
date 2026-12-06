@@ -2,19 +2,19 @@
  "id": "D1.47",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 1.4,
- "frames": 85,
+ "silent": false,
+ "seconds": 1.5,
+ "frames": 91,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.D1.47.timing.passed",
+  "file": "public/audio/opus/voice/D1.47.json",
+  "sha": "903d53c169f49f0f"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,29 +22,29 @@
    "word": "Play",
    "sounds": "P L EY1",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.284
+   "start": 0.041,
+   "end": 0.223
   },
   {
    "word": "your",
    "sounds": "Y AO1 R",
    "from": "dictionary",
-   "start": 0.335,
-   "end": 0.539
+   "start": 0.304,
+   "end": 0.454
   },
   {
    "word": "cards",
    "sounds": "K AA1 R D Z",
    "from": "dictionary",
-   "start": 0.59,
-   "end": 0.844
+   "start": 0.547,
+   "end": 0.953
   },
   {
    "word": "kid",
    "sounds": "K IH1 D",
    "from": "dictionary",
-   "start": 0.946,
-   "end": 1.099
+   "start": 1.074,
+   "end": 1.378
   }
  ],
  "sounds": [
@@ -53,112 +53,112 @@
    "sound": "P",
    "closed": true,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.123
+   "start": 0,
+   "end": 0.08
   },
   {
    "word": 0,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.123,
-   "end": 0.166
+   "start": 0.08,
+   "end": 0.118
   },
   {
    "word": 0,
    "sound": "EY1",
    "closed": false,
    "teeth": false,
-   "start": 0.166,
-   "end": 0.284
+   "start": 0.118,
+   "end": 0.223
   },
   {
    "word": 1,
    "sound": "Y",
    "closed": false,
    "teeth": false,
-   "start": 0.335,
-   "end": 0.378
+   "start": 0.304,
+   "end": 0.336
   },
   {
    "word": 1,
    "sound": "AO1",
    "closed": false,
    "teeth": false,
-   "start": 0.378,
-   "end": 0.488
+   "start": 0.336,
+   "end": 0.417
   },
   {
    "word": 1,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.488,
-   "end": 0.539
+   "start": 0.417,
+   "end": 0.454
   },
   {
    "word": 2,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.59,
-   "end": 0.628
+   "start": 0.547,
+   "end": 0.609
   },
   {
    "word": 2,
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 0.628,
-   "end": 0.711
+   "start": 0.609,
+   "end": 0.741
   },
   {
    "word": 2,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.711,
-   "end": 0.75
+   "start": 0.741,
+   "end": 0.803
   },
   {
    "word": 2,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.75,
-   "end": 0.789
+   "start": 0.803,
+   "end": 0.865
   },
   {
    "word": 2,
    "sound": "Z",
    "closed": false,
    "teeth": false,
-   "start": 0.789,
-   "end": 0.844
+   "start": 0.865,
+   "end": 0.953
   },
   {
    "word": 3,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.946,
-   "end": 0.983
+   "start": 1.074,
+   "end": 1.147
   },
   {
    "word": 3,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.983,
-   "end": 1.062
+   "start": 1.147,
+   "end": 1.305
   },
   {
    "word": 3,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 1.062,
-   "end": 1.099
+   "start": 1.305,
+   "end": 1.378
   }
  ],
  "closures": 1,
@@ -166,7 +166,7 @@
  "pastTop": 0,
  "wordless": [],
  "leanedOn": [
-  "cards",
+  "Play",
   "kid"
  ],
  "mood": [
@@ -178,5 +178,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/levelled/D1.47.wav"
 }

@@ -2,19 +2,19 @@
  "id": "B6.06",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.533,
- "frames": 93,
+ "silent": false,
+ "seconds": 2.6,
+ "frames": 157,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.B6.06.timing.passed",
+  "file": "public/audio/opus/voice/B6.06.json",
+  "sha": "ced2fe2b6eb9ac12"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,29 +22,29 @@
    "word": "The",
    "sounds": "DH AH0",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.237
+   "start": 0.867,
+   "end": 0.967
   },
   {
    "word": "cards",
    "sounds": "K AA1 R D Z",
    "from": "dictionary",
-   "start": 0.289,
-   "end": 0.551
+   "start": 1.068,
+   "end": 1.411
   },
   {
    "word": "won't",
    "sounds": "W OW1 N T",
    "from": "dictionary",
-   "start": 0.603,
-   "end": 0.865
+   "start": 1.471,
+   "end": 1.673
   },
   {
    "word": "change",
    "sounds": "CH EY1 N JH",
    "from": "dictionary",
-   "start": 0.917,
-   "end": 1.231
+   "start": 1.794,
+   "end": 2.217
   }
  ],
  "sounds": [
@@ -53,128 +53,136 @@
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.157
+   "start": 0.805,
+   "end": 0.916
   },
   {
    "word": 0,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.157,
-   "end": 0.237
+   "start": 0.916,
+   "end": 0.967
   },
   {
    "word": 1,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.289,
-   "end": 0.329
+   "start": 1.068,
+   "end": 1.12
   },
   {
    "word": 1,
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 0.329,
-   "end": 0.414
+   "start": 1.12,
+   "end": 1.232
   },
   {
    "word": 1,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.414,
-   "end": 0.454
+   "start": 1.232,
+   "end": 1.284
   },
   {
    "word": 1,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.454,
-   "end": 0.494
+   "start": 1.284,
+   "end": 1.336
   },
   {
    "word": 1,
    "sound": "Z",
    "closed": false,
    "teeth": false,
-   "start": 0.494,
-   "end": 0.551
+   "start": 1.336,
+   "end": 1.411
   },
   {
    "word": 2,
    "sound": "W",
    "closed": false,
    "teeth": false,
-   "start": 0.603,
-   "end": 0.642
+   "start": 1.471,
+   "end": 1.501
   },
   {
    "word": 2,
    "sound": "OW1",
    "closed": false,
    "teeth": false,
-   "start": 0.642,
-   "end": 0.767
+   "start": 1.501,
+   "end": 1.597
   },
   {
    "word": 2,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.767,
-   "end": 0.819
+   "start": 1.597,
+   "end": 1.638
   },
   {
    "word": 2,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.819,
-   "end": 0.865
+   "start": 1.638,
+   "end": 1.673
   },
   {
    "word": 3,
    "sound": "CH",
    "closed": false,
    "teeth": false,
-   "start": 0.917,
-   "end": 0.984
+   "start": 1.794,
+   "end": 1.884
   },
   {
    "word": 3,
    "sound": "EY1",
    "closed": false,
    "teeth": false,
-   "start": 0.984,
-   "end": 1.111
+   "start": 1.884,
+   "end": 2.055
   },
   {
    "word": 3,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 1.111,
-   "end": 1.164
+   "start": 2.055,
+   "end": 2.127
   },
   {
    "word": 3,
    "sound": "JH",
    "closed": false,
    "teeth": false,
-   "start": 1.164,
-   "end": 1.231
+   "start": 2.127,
+   "end": 2.217
   }
  ],
  "closures": 0,
  "lipToTeeth": 0,
  "pastTop": 0,
- "wordless": [],
+ "wordless": [
+  {
+   "sound": "sigh",
+   "size": 0.75,
+   "from": 1,
+   "to": 49,
+   "pulses": 1
+  }
+ ],
  "leanedOn": [
-  "change"
+  "cards"
  ],
  "mood": [
   [
@@ -185,5 +193,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/B6.06.wav"
 }

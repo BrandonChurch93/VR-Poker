@@ -2,19 +2,19 @@
  "id": "E1.06",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.79,
+ "frames": 48,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.E1.06.timing.passed",
+  "file": "public/audio/opus/voice/E1.06.json",
+  "sha": "fe0fd3c4223567cb"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,8 +22,8 @@
    "word": "Pal",
    "sounds": "P AE1 L",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.28
+   "start": 0.081,
+   "end": 0.385
   }
  ],
  "sounds": [
@@ -32,24 +32,24 @@
    "sound": "P",
    "closed": true,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.128
+   "start": 0.019,
+   "end": 0.154
   },
   {
    "word": 0,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.128,
-   "end": 0.232
+   "start": 0.154,
+   "end": 0.312
   },
   {
    "word": 0,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.232,
-   "end": 0.28
+   "start": 0.312,
+   "end": 0.385
   }
  ],
  "closures": 1,
@@ -68,5 +68,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/levelled/E1.06.wav"
 }

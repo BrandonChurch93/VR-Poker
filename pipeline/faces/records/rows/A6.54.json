@@ -2,19 +2,19 @@
  "id": "A6.54",
  "man": "Donnie",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 1.33,
+ "frames": 81,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.A6.54.timing.passed",
+  "file": "public/audio/opus/voice/A6.54.json",
+  "sha": "4ee8f9f99c2f09ab"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,8 +22,8 @@
    "word": "Raise",
    "sounds": "R EY1 Z",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.413
+   "start": 0.29,
+   "end": 1.09
   }
  ],
  "sounds": [
@@ -32,24 +32,24 @@
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.145
+   "start": 0.228,
+   "end": 0.446
   },
   {
    "word": 0,
    "sound": "EY1",
    "closed": false,
    "teeth": false,
-   "start": 0.145,
-   "end": 0.321
+   "start": 0.446,
+   "end": 0.868
   },
   {
    "word": 0,
    "sound": "Z",
    "closed": false,
    "teeth": false,
-   "start": 0.321,
-   "end": 0.413
+   "start": 0.868,
+   "end": 1.09
   }
  ],
  "closures": 0,
@@ -68,5 +68,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/A6.54.wav"
 }

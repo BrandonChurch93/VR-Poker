@@ -2,19 +2,19 @@
  "id": "D3.08",
  "man": "Donnie",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 1.21,
+ "frames": 74,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.D3.08.timing.passed",
+  "file": "public/audio/opus/voice/D3.08.json",
+  "sha": "7a14eaf7f88a3fbd"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 2,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,22 +22,22 @@
    "word": "Where",
    "sounds": "W EH1 R",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.413
+   "start": 0.181,
+   "end": 0.383
   },
   {
    "word": "was",
    "sounds": "W AA1 Z",
    "from": "dictionary",
-   "start": 0.48,
-   "end": 0.68
+   "start": 0.464,
+   "end": 0.645
   },
   {
    "word": "I",
    "sounds": "AY1",
    "from": "dictionary",
-   "start": 0.747,
-   "end": 0.813
+   "start": 0.867,
+   "end": 0.917
   }
  ],
  "sounds": [
@@ -46,56 +46,56 @@
    "sound": "W",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.151
+   "start": 0.119,
+   "end": 0.224
   },
   {
    "word": 0,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 0.151,
-   "end": 0.33
+   "start": 0.224,
+   "end": 0.333
   },
   {
    "word": 0,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.33,
-   "end": 0.413
+   "start": 0.333,
+   "end": 0.383
   },
   {
    "word": 1,
    "sound": "W",
    "closed": false,
    "teeth": false,
-   "start": 0.48,
-   "end": 0.519
+   "start": 0.464,
+   "end": 0.499
   },
   {
    "word": 1,
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 0.519,
-   "end": 0.615
+   "start": 0.499,
+   "end": 0.587
   },
   {
    "word": 1,
    "sound": "Z",
    "closed": false,
    "teeth": false,
-   "start": 0.615,
-   "end": 0.68
+   "start": 0.587,
+   "end": 0.645
   },
   {
    "word": 2,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.747,
-   "end": 0.813
+   "start": 0.805,
+   "end": 0.917
   }
  ],
  "closures": 0,
@@ -103,7 +103,8 @@
  "pastTop": 0,
  "wordless": [],
  "leanedOn": [
-  "Where"
+  "Where",
+  "I"
  ],
  "mood": [
   [
@@ -112,7 +113,10 @@
    0.5
   ]
  ],
- "warnings": [],
+ "warnings": [
+  "a word was timed outside the file or its resting tail and was pulled in by up to 0.020 s"
+ ],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/D3.08.wav"
 }

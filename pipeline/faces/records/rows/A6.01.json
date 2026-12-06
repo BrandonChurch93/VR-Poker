@@ -2,19 +2,19 @@
  "id": "A6.01",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.82,
+ "frames": 50,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.A6.01.timing.passed",
+  "file": "public/audio/opus/voice/A6.01.json",
+  "sha": "b5084fb9dd980aee"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,8 +22,8 @@
    "word": "Check",
    "sounds": "CH EH1 K",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.413
+   "start": 0.02,
+   "end": 0.34
   }
  ],
  "sounds": [
@@ -32,24 +32,24 @@
    "sound": "CH",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.184
+   "start": 0,
+   "end": 0.12
   },
   {
    "word": 0,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 0.184,
-   "end": 0.34
+   "start": 0.12,
+   "end": 0.27
   },
   {
    "word": 0,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.34,
-   "end": 0.413
+   "start": 0.27,
+   "end": 0.34
   }
  ],
  "closures": 0,
@@ -68,5 +68,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/A6.01.wav"
 }

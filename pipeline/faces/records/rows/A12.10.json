@@ -2,19 +2,19 @@
  "id": "A12.10",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.6,
- "frames": 97,
+ "silent": false,
+ "seconds": 2.36,
+ "frames": 143,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.A12.10.timing.passed",
+  "file": "public/audio/opus/voice/A12.10.json",
+  "sha": "3434217df961261a"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 2,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,36 +22,36 @@
    "word": "Pay",
    "sounds": "P EY1",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.239
+   "start": 0.04,
+   "end": 0.2
   },
   {
    "word": "the",
    "sounds": "DH AH0",
    "from": "dictionary",
-   "start": 0.292,
-   "end": 0.45
+   "start": 0.28,
+   "end": 0.38
   },
   {
    "word": "sixty",
    "sounds": "S IH1 K S T IY0",
    "from": "dictionary",
-   "start": 0.503,
-   "end": 0.768
+   "start": 0.44,
+   "end": 0.92
   },
   {
    "word": "Then",
    "sounds": "DH EH1 N",
    "from": "dictionary",
-   "start": 0.874,
-   "end": 1.085
+   "start": 1.56,
+   "end": 1.8
   },
   {
    "word": "ask",
    "sounds": "AE1 S K",
    "from": "dictionary",
-   "start": 1.138,
-   "end": 1.297
+   "start": 1.88,
+   "end": 2.2
   }
  ],
  "sounds": [
@@ -60,128 +60,128 @@
    "sound": "P",
    "closed": true,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.123
+   "start": 0,
+   "end": 0.083
   },
   {
    "word": 0,
    "sound": "EY1",
    "closed": false,
    "teeth": false,
-   "start": 0.123,
-   "end": 0.239
+   "start": 0.083,
+   "end": 0.2
   },
   {
    "word": 1,
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 0.292,
-   "end": 0.369
+   "start": 0.28,
+   "end": 0.329
   },
   {
    "word": 1,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.369,
-   "end": 0.45
+   "start": 0.329,
+   "end": 0.38
   },
   {
    "word": 2,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.503,
-   "end": 0.548
+   "start": 0.44,
+   "end": 0.521
   },
   {
    "word": 2,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.548,
-   "end": 0.615
+   "start": 0.521,
+   "end": 0.642
   },
   {
    "word": 2,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.615,
-   "end": 0.646
+   "start": 0.642,
+   "end": 0.698
   },
   {
    "word": 2,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.646,
-   "end": 0.69
+   "start": 0.698,
+   "end": 0.779
   },
   {
    "word": 2,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.69,
-   "end": 0.721
+   "start": 0.779,
+   "end": 0.835
   },
   {
    "word": 2,
    "sound": "IY0",
    "closed": false,
    "teeth": false,
-   "start": 0.721,
-   "end": 0.768
+   "start": 0.835,
+   "end": 0.92
   },
   {
    "word": 3,
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 0.874,
-   "end": 0.938
+   "start": 1.498,
+   "end": 1.633
   },
   {
    "word": 3,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 0.938,
-   "end": 1.034
+   "start": 1.633,
+   "end": 1.742
   },
   {
    "word": 3,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 1.034,
-   "end": 1.085
+   "start": 1.742,
+   "end": 1.8
   },
   {
    "word": 4,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 1.138,
-   "end": 1.213
+   "start": 1.88,
+   "end": 2.03
   },
   {
    "word": 4,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 1.213,
-   "end": 1.262
+   "start": 2.03,
+   "end": 2.13
   },
   {
    "word": 4,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 1.262,
-   "end": 1.297
+   "start": 2.13,
+   "end": 2.2
   }
  ],
  "closures": 1,
@@ -189,7 +189,7 @@
  "pastTop": 0,
  "wordless": [],
  "leanedOn": [
-  "sixty",
+  "Pay",
   "Then"
  ],
  "mood": [
@@ -201,5 +201,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/A12.10.wav"
 }

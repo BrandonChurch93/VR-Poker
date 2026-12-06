@@ -2,19 +2,19 @@
  "id": "B9.07",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.733,
- "frames": 105,
+ "silent": false,
+ "seconds": 2.3,
+ "frames": 139,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.B9.07.timing.passed",
+  "file": "public/audio/opus/voice/B9.07.json",
+  "sha": "7165630600f24b07"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 2,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,36 +22,36 @@
    "word": "That's",
    "sounds": "DH AE1 T S",
    "from": "dictionary",
-   "start": 0.08,
+   "start": 0.182,
    "end": 0.404
   },
   {
    "word": "mine",
    "sounds": "M AY1 N",
    "from": "dictionary",
-   "start": 0.458,
-   "end": 0.674
+   "start": 0.525,
+   "end": 0.827
   },
   {
    "word": "I",
    "sounds": "AY1",
    "from": "dictionary",
-   "start": 0.782,
-   "end": 0.836
+   "start": 1.432,
+   "end": 1.482
   },
   {
    "word": "counted",
    "sounds": "K AW1 N T IH0 D",
    "from": "dictionary",
-   "start": 0.89,
-   "end": 1.267
+   "start": 1.554,
+   "end": 1.917
   },
   {
    "word": "it",
    "sounds": "IH1 T",
    "from": "dictionary",
-   "start": 1.321,
-   "end": 1.429
+   "start": 1.997,
+   "end": 2.098
   }
  ],
  "sounds": [
@@ -60,31 +60,31 @@
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.157
+   "start": 0.12,
+   "end": 0.235
   },
   {
    "word": 0,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.157,
-   "end": 0.273
+   "start": 0.235,
+   "end": 0.314
   },
   {
    "word": 0,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.273,
-   "end": 0.327
+   "start": 0.314,
+   "end": 0.351
   },
   {
    "word": 0,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.327,
+   "start": 0.351,
    "end": 0.404
   },
   {
@@ -92,96 +92,96 @@
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 0.458,
-   "end": 0.507
+   "start": 0.525,
+   "end": 0.594
   },
   {
    "word": 1,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.507,
-   "end": 0.624
+   "start": 0.594,
+   "end": 0.758
   },
   {
    "word": 1,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.624,
-   "end": 0.674
+   "start": 0.758,
+   "end": 0.827
   },
   {
    "word": 2,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.782,
-   "end": 0.836
+   "start": 1.37,
+   "end": 1.482
   },
   {
    "word": 3,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.89,
-   "end": 0.935
+   "start": 1.554,
+   "end": 1.597
   },
   {
    "word": 3,
    "sound": "AW1",
    "closed": false,
    "teeth": false,
-   "start": 0.935,
-   "end": 1.058
+   "start": 1.597,
+   "end": 1.715
   },
   {
    "word": 3,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 1.058,
-   "end": 1.109
+   "start": 1.715,
+   "end": 1.765
   },
   {
    "word": 3,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 1.109,
-   "end": 1.154
+   "start": 1.765,
+   "end": 1.808
   },
   {
    "word": 3,
    "sound": "IH0",
    "closed": false,
    "teeth": false,
-   "start": 1.154,
-   "end": 1.222
+   "start": 1.808,
+   "end": 1.874
   },
   {
    "word": 3,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 1.222,
-   "end": 1.267
+   "start": 1.874,
+   "end": 1.917
   },
   {
    "word": 4,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 1.321,
-   "end": 1.395
+   "start": 1.997,
+   "end": 2.066
   },
   {
    "word": 4,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 1.395,
-   "end": 1.429
+   "start": 2.066,
+   "end": 2.098
   }
  ],
  "closures": 1,
@@ -201,5 +201,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/B9.07.wav"
 }

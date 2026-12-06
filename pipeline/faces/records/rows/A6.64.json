@@ -2,19 +2,19 @@
  "id": "A6.64",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 1.21,
+ "frames": 74,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.A6.64.timing.passed",
+  "file": "public/audio/opus/voice/A6.64.json",
+  "sha": "5afc479ec01b78c6"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,8 +22,8 @@
    "word": "Fold",
    "sounds": "F OW1 L D",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.347
+   "start": 0.42,
+   "end": 0.9
   }
  ],
  "sounds": [
@@ -32,32 +32,32 @@
    "sound": "F",
    "closed": false,
    "teeth": true,
-   "start": 0.08,
-   "end": 0.142
+   "start": 0.358,
+   "end": 0.532
   },
   {
    "word": 0,
    "sound": "OW1",
    "closed": false,
    "teeth": false,
-   "start": 0.142,
-   "end": 0.26
+   "start": 0.532,
+   "end": 0.744
   },
   {
    "word": 0,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.26,
-   "end": 0.303
+   "start": 0.744,
+   "end": 0.822
   },
   {
    "word": 0,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.303,
-   "end": 0.347
+   "start": 0.822,
+   "end": 0.9
   }
  ],
  "closures": 0,
@@ -76,5 +76,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/A6.64.wav"
 }
