@@ -250,39 +250,46 @@ describe("a thing laid by the mouse where another stands (the lead's B1545, 3)",
           `${say} (${tablePort.freePlace ? "the table's own call" : "the stand-in"}): asked ${asked.length} times, the last ${askedOff.toFixed(1)} mm from the pointer's place, answered (${last.gave.map((v) => v.toFixed(4)).join(", ")}), ${answerOff.toFixed(2)} mm from the asked place; first still at (${rest!.map((v) => v.toFixed(4)).join(", ")}), ${off.toFixed(2)} mm from the answer, ${gap.toFixed(2)} mm clear of the nearest standing thing; the standing thing moved most ${movedMost.toFixed(3)} mm ${movedWhat}; his glass ${b.glassPushedMm().toFixed(2)} mm; the largest step of a wrist ${big.mm.toFixed(2)} mm, of the stroke ${b.strokeStep().toFixed(2)} mm; inside a standing thing at the button's up ${insideAtUp.mm.toFixed(2)} mm ${insideAtUp.what}, then on ${insideTicks} ticks, deepest ${insideMost.toFixed(2)} mm ${insideWhat}, deeper than the tick before on ${deeperTicks} ticks; nearest other thing of any kind ${nearWhat}, ${nearGap.toFixed(2)} mm by the two radii, moved ${nearMoved.toFixed(3)} mm; any other thing moved most ${anyMost.toFixed(3)} mm ${anyWhat}`,
         );
         // (each row's bars are read softly, so every row is played and printed and each bar not met is said)
-        expect.soft(
-          askedOff,
-          `${say}: the place asked, from the pointer's place, mm`,
-        ).toBeLessThanOrEqual(10);
+        expect
+          .soft(
+            askedOff,
+            `${say}: the place asked, from the pointer's place, mm`,
+          )
+          .toBeLessThanOrEqual(10);
         // (a thing laid: 1 mm; a thing sent by the stroke: the far place's own bar, 10 mm, from the table's answer)
-        expect.soft(
-          off,
-          `${say}: how far from the answer it lies, mm`,
-        ).toBeLessThanOrEqual(by ? 1 : 10);
-        expect.soft(
-          deeperTicks,
-          `${say}: ticks of the way on which it was deeper inside a standing thing than the tick before (deepest ${insideMost.toFixed(2)} mm, ${insideWhat})`,
-        ).toBe(0);
-        expect.soft(
-          gap,
-          `${say}: clear of the nearest standing thing, mm`,
-        ).toBeGreaterThanOrEqual(CLEAR_M * 1000);
-        expect.soft(
-          movedMost,
-          `${say}: a standing thing moved (${movedWhat}), mm`,
-        ).toBe(0);
-        expect.soft(
-          b.glassPushedMm(),
-          `${say}: his glass moved with no hand closed on it, mm`,
-        ).toBe(0);
-        expect.soft(
-          big.mm,
-          `${say}: the largest step of a wrist, mm (the ${big.side} wrist at tick ${big.tick}, in it ${big.holds})`,
-        ).toBeLessThanOrEqual(REACH_STEP_MM + 0.01);
-        expect.soft(
-          b.strokeStep(),
-          `${say}: the largest step of a wrist in the last stroke, mm`,
-        ).toBeLessThanOrEqual(STROKE_STEP_MM);
+        expect
+          .soft(off, `${say}: how far from the answer it lies, mm`)
+          .toBeLessThanOrEqual(by ? 1 : 10);
+        expect
+          .soft(
+            deeperTicks,
+            `${say}: ticks of the way on which it was deeper inside a standing thing than the tick before (deepest ${insideMost.toFixed(2)} mm, ${insideWhat})`,
+          )
+          .toBe(0);
+        expect
+          .soft(gap, `${say}: clear of the nearest standing thing, mm`)
+          .toBeGreaterThanOrEqual(CLEAR_M * 1000);
+        expect
+          .soft(movedMost, `${say}: a standing thing moved (${movedWhat}), mm`)
+          .toBe(0);
+        expect
+          .soft(
+            b.glassPushedMm(),
+            `${say}: his glass moved with no hand closed on it, mm`,
+          )
+          .toBe(0);
+        expect
+          .soft(
+            big.mm,
+            `${say}: the largest step of a wrist, mm (the ${big.side} wrist at tick ${big.tick}, in it ${big.holds})`,
+          )
+          .toBeLessThanOrEqual(REACH_STEP_MM + 0.01);
+        expect
+          .soft(
+            b.strokeStep(),
+            `${say}: the largest step of a wrist in the last stroke, mm`,
+          )
+          .toBeLessThanOrEqual(STROKE_STEP_MM);
       }
     },
     LONG,
