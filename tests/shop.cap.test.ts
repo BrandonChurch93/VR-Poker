@@ -130,6 +130,10 @@ const liveNightOfEight = (more: readonly (readonly [number, ShopItemId])[] = [])
   const night = startNight({ preset: "shop.lighter", seed: config.seed });
   const world = night.engine.world;
   const shop = night.set.shop.engine();
+  // The table gives no thing on these nights (B1427, 4): the rows are the wait's and the guard's own, read on a table
+  // where no thing may be taken off by hand. What Sal's take-off does on the table's own answer is
+  // tests/shop.takeoff-table.test.ts.
+  shop.mayTakeOff = () => false;
   const presses = new Map<number, string>(buys.map((item, i) => [night.startTick + 300 + i * 330, `shop.buy:${item}`]));
   const cameraPressed = 300 + buys.length * 330;
   presses.set(night.startTick + cameraPressed, "shop.buy:camera");

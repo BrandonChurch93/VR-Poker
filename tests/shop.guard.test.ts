@@ -33,6 +33,9 @@ describe("the guard on a wait (B907, 2a), a whole night", () => {
     const night = startNight({ preset: "night.later", seed, autoplay: true });
     const world = night.engine.world;
     const shop = night.set.shop.engine();
+    // The table gives no thing on this night (B1427, 4): the guard is read on a table where no thing may be taken off
+    // by hand. The same nights on the table's own answer are tests/shop.takeoff-table.test.ts.
+    shop.mayTakeOff = () => false;
     const items = SHOP_ITEMS.map((i) => i.id);
     const price = new Map<string, number>(SHOP_ITEMS.map((i) => [i.id, i.price]));
     let presses = 0;

@@ -32,8 +32,9 @@
 //         picture reaches about 61 degrees to its corners, src/shop/cap.ts), and within the cap's own angle.
 //   came: a bought thing that stands in the room for the first time, of an order that was not served and is not
 //         being served on that tick. Every other bought thing comes by Sal's serve.
-// THE TAKE-OFF (B930, 2; src/shop/takeoff.ts). --takeoff none: the engine as it is built (no mayTakeOff until the
-// table's builder pushes his: nothing is named). --takeoff standin: a STAND-IN for the table, in this tool alone:
+// THE TAKE-OFF (B930, 2; src/shop/takeoff.ts). --takeoff none: the engine as it is built: it asks the table's own
+// mayTakeOff where the tree has one (written as such), and with none nothing is named. --takeoff standin: a
+// STAND-IN for the table, in this tool alone:
 // mayTakeOff says yes for every thing, and the named thing's row says "away" 196 ticks after it was named. What
 // the take-off did is counted from the engine's own log (named, done, taken by the player, given up).
 // Nothing is drawn; no browser is opened. Written: capnights.json and capnights.md into --out.
@@ -148,10 +149,13 @@ interface LineRow {
 const read = await readTheList();
 const nights: NightRow[] = [];
 let mostInQueue = 0;
+let tablesOwnAnswer = false;
 for (const seed of NIGHTS.seeds) {
   const night = startNight({ preset: NIGHTS.preset, seed, autoplay: NIGHTS.autoplay });
   const world = night.engine.world;
   const shop = night.set.shop.engine();
+  // What the engine asks as it is built: the table's own mayTakeOff (src/shop/system.ts takes it where the table has one), or nothing.
+  tablesOwnAnswer = shop.mayTakeOff !== null;
   if (takeOffKind === "standin") shop.mayTakeOff = () => true;
   const leftInPicture: string[] = []; const leftInCapView: string[] = []; const cameWithNoServe: string[] = [];
   const seenThings = new Set<string>();
@@ -323,7 +327,7 @@ const waits = served.map((o) => o.waitTicks).sort((a, b) => a - b);
 const waitsOfWaited = served.filter((o) => o.waitTicks > 0).map((o) => o.waitTicks).sort((a, b) => a - b);
 const still = all.filter((o) => o.stillWaiting);
 const summary = {
-  commit, linesTimed: read.said, cap: SHOP_CAP, nights: NIGHTS, menu, items, every, first, to: toFlag, head: headKind, takeOff: takeOffKind,
+  commit, linesTimed: read.said, cap: SHOP_CAP, nights: NIGHTS, menu, items, every, first, to: toFlag, head: headKind, takeOff: takeOffKind, takeOffAnswer: takeOffKind === "standin" ? "stand-in" : tablesOwnAnswer ? "the table's own" : "none",
   noHand: {
     inPictureDegrees: IN_PICTURE_DEGREES,
     thingsNamedToGo: nights.reduce((a, n) => a + n.namedThings, 0),
@@ -395,7 +399,7 @@ const md = [
   `Still waiting on the last tick, seconds so far: ${summary.stillWaitingSecondsSoFar.join(", ") || "none"}.`,
   `Most bought things standing at once ${summary.mostStanding}; most orders by the floor at once ${summary.mostByFloor}.`,
   `Things that left with no hand on them (every thing of an order named to go): ${summary.noHand.thingsNamedToGo}. Of them within ${IN_PICTURE_DEGREES} degrees of straight ahead of the head on that tick (the headset's picture to its corners): ${summary.noHand.leftInThePicture.length} (${summary.noHand.leftInThePicture.join("; ") || "none"}); within the cap's ${SHOP_CAP_VIEW_DEGREES} degrees: ${summary.noHand.leftInTheCapsView.length} (${summary.noHand.leftInTheCapsView.join("; ") || "none"}). Bought things that came into the room of an order not served and not being served: ${summary.noHand.cameWithNoServe.length} (${summary.noHand.cameWithNoServe.join("; ") || "none"}).`,
-  `The take-off: ${takeOffKind === "standin" ? "a STAND-IN for the table in this tool alone (mayTakeOff yes for every thing; the named thing away 196 ticks after its naming)" : "the engine as built, with no mayTakeOff: nothing can be named"}. Things named ${summary.takeOffs.named} (a night: ${summary.takeOffs.aNight.join(", ")}), taken off ${summary.takeOffs.done}, taken by the player before the touch ${summary.takeOffs.takenByPlayer}, given up ${summary.takeOffs.gaveUp}, ended because the order left ${summary.takeOffs.orderLeft}.`,
+  `The take-off: ${takeOffKind === "standin" ? "a STAND-IN for the table in this tool alone (mayTakeOff yes for every thing; the named thing away 196 ticks after its naming)" : tablesOwnAnswer ? "the engine as built, asking the table's own mayTakeOff (src/scenes/table)" : "the engine as built, with no mayTakeOff: nothing can be named"}. Things named ${summary.takeOffs.named} (a night: ${summary.takeOffs.aNight.join(", ")}), taken off ${summary.takeOffs.done}, taken by the player before the touch ${summary.takeOffs.takenByPlayer}, given up ${summary.takeOffs.gaveUp}, ended because the order left ${summary.takeOffs.orderLeft}.`,
   `Orders named to go for room: ${summary.ordersNamedToGo}; the nearest of their things to straight ahead of the head on the tick it was named: ${summary.nearestNamedDegrees ?? "none"} degrees (a thing within ${SHOP_CAP_VIEW_DEGREES} degrees is not named, but for an order paid for and past the guard's limit).`,
   `Every thing of an order named to go, read on every tick from its naming to the tick it stands no more (B993, 2): ${summary.leaving.things} things. Within ${IN_PICTURE_DEGREES} degrees of straight ahead: ${summary.leaving[`within${IN_PICTURE_DEGREES}AtTheNaming`]} at the naming, ${summary.leaving[`within${IN_PICTURE_DEGREES}OverTheLeaving`]} on some tick of the leaving. Within ${SHOP_CAP_VIEW_DEGREES}: ${summary.leaving[`within${SHOP_CAP_VIEW_DEGREES}AtTheNaming`]} at the naming, ${summary.leaving[`within${SHOP_CAP_VIEW_DEGREES}OverTheLeaving`]} over the leaving. The longest leaving ${summary.leaving.longestLeavingTicks} ticks. The five nearest: ${summary.leaving.nearestByThing.slice(0, 5).join("; ") || "none"}.`,
   `The line (B1029, 2), a night in the seeds' order. Most orders in the queue at once: ${summary.line.mostInLineANight.join(", ")}. Longest from a press to that order's end, ticks: ${summary.line.longestPressToEndTicksANight.join(", ")} (the longest: ${summary.line.longestPressToEnd.of}). Orders over 5,400 ticks from press to end: ${summary.line.over5400.join("; ") || "none"}.`,
