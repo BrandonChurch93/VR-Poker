@@ -1,0 +1,147 @@
+{
+ "what": "mean r / g / b of the same patches on the rough still and the film still, read from the PNGs",
+ "patches_x0_y0_x1_y1": {
+  "right sleeve": [
+   1090,
+   450,
+   1190,
+   490
+  ],
+  "left sleeve": [
+   420,
+   560,
+   500,
+   620
+  ],
+  "back of the right hand": [
+   880,
+   440,
+   960,
+   490
+  ],
+  "nail of the upper curled finger": [
+   808,
+   454,
+   815,
+   466
+  ],
+  "nail of the lower curled finger": [
+   822,
+   495,
+   829,
+   506
+  ],
+  "skin beside the upper nail": [
+   822,
+   452,
+   832,
+   466
+  ]
+ },
+ "tiers": {
+  "rough": {
+   "still": "draw_rough.jpg",
+   "png_sha256": "f8213d4de78dbd922e1126710d9072794e3e05bd6c5c06e28368965af95740c7",
+   "commit": "d26852d850b410802baada6d2ff44aa4ff9cbf9a",
+   "seed": 1987,
+   "frame": 2014,
+   "mean_rgb": {
+    "right sleeve": [
+     61.2,
+     97.0,
+     132.5
+    ],
+    "left sleeve": [
+     55.9,
+     91.2,
+     126.8
+    ],
+    "back of the right hand": [
+     195.3,
+     123.3,
+     87.0
+    ],
+    "nail of the upper curled finger": [
+     192.2,
+     132.1,
+     97.7
+    ],
+    "nail of the lower curled finger": [
+     194.2,
+     133.4,
+     98.8
+    ],
+    "skin beside the upper nail": [
+     195.5,
+     124.1,
+     87.7
+    ]
+   }
+  },
+  "film": {
+   "still": "draw_film.jpg",
+   "png_sha256": "73d38758aa8bc2d3ff486471e98ddded91c92bbe73b230d5a17980219152a311",
+   "commit": "d26852d850b410802baada6d2ff44aa4ff9cbf9a",
+   "seed": 1987,
+   "frame": 2014,
+   "mean_rgb": {
+    "right sleeve": [
+     21.3,
+     28.5,
+     38.2
+    ],
+    "left sleeve": [
+     19.2,
+     26.1,
+     35.5
+    ],
+    "back of the right hand": [
+     193.8,
+     121.6,
+     85.3
+    ],
+    "nail of the upper curled finger": [
+     143.9,
+     89.1,
+     61.1
+    ],
+    "nail of the lower curled finger": [
+     147.0,
+     90.9,
+     62.4
+    ],
+    "skin beside the upper nail": [
+     195.1,
+     122.9,
+     86.9
+    ]
+   }
+  }
+ },
+ "rough_over_film": {
+  "right sleeve": {
+   "r_plus_g_plus_b": 3.3,
+   "greatest_channel_step": 94.3
+  },
+  "left sleeve": {
+   "r_plus_g_plus_b": 3.39,
+   "greatest_channel_step": 91.3
+  },
+  "back of the right hand": {
+   "r_plus_g_plus_b": 1.01,
+   "greatest_channel_step": 1.7
+  },
+  "nail of the upper curled finger": {
+   "r_plus_g_plus_b": 1.43,
+   "greatest_channel_step": 48.3
+  },
+  "nail of the lower curled finger": {
+   "r_plus_g_plus_b": 1.42,
+   "greatest_channel_step": 47.2
+  },
+  "skin beside the upper nail": {
+   "r_plus_g_plus_b": 1.01,
+   "greatest_channel_step": 1.2
+  }
+ }
+}

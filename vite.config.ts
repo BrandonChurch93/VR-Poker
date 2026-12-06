@@ -23,8 +23,10 @@ const BROWSER_TESTS = [
   "tests/join.drawlines.test.ts",
   "tests/join.glass.test.ts",
   "tests/join.heads.test.ts",
+  "tests/join.shaderconsole.test.ts",
   "tests/livesound.browser.test.ts",
   "tests/page.contextlost.test.ts",
+  "tests/page.opaquesort.test.ts",
   "tests/page.seatpress.test.ts",
   "tests/page.settier.test.ts",
   "tests/page.soundlist.test.ts",
@@ -39,6 +41,50 @@ const BROWSER_TESTS = [
   "tests/ui.words.pass5.browser.test.ts",
   "tests/ui.words3d.test.ts",
 ];
+
+// Whole-night files and the rows that have fallen on their TIME, not on their value, when they ran beside
+// other long files (B1387 (3)). In a whole test (no file named on the command line) they run as a group of
+// their own, the project `nights`: one file at a time, after the unit files and before the browser files.
+// No test, assertion or limit inside tests/ is changed by this.
+//
+// A line that names one of them still runs it where it always ran (B1393 (5)):
+//   npx vitest run --project unit tests/men.cuts.test.ts      runs the file, in `unit`, as before
+//   npx vitest run tests/scene.sal.                           runs Sal's files, each once, in `unit`
+//   npx vitest run --project nights                           runs the 19, one at a time
+//   npx vitest run --project unit                             runs the unit files WITHOUT the 19
+//   npm test                                                  runs every file: unit, then nights, then browser
+const NIGHT_TESTS = [
+  "tests/hands.mouse-press.test.ts",
+  "tests/join.oneglass.film.2.test.ts",
+  "tests/join.oneglass.film.5.test.ts",
+  "tests/join.oneglass.film.9.test.ts",
+  "tests/join.oneglass.rough.2.test.ts",
+  "tests/join.oneglass.rough.5.test.ts",
+  "tests/join.oneglass.rough.9.test.ts",
+  "tests/men.cuts.test.ts",
+  "tests/men.headturn.test.ts",
+  "tests/men.lookstand.test.ts",
+  "tests/men.rowswhole.test.ts",
+  "tests/scene.sal.b707-sip-look.test.ts",
+  "tests/scene.sal.b720-hand-rule.test.ts",
+  "tests/scene.sal.b798-holdsteps.test.ts",
+  "tests/scene.sal.b931-gather.test.ts",
+  "tests/scene.sal.handsteps.test.ts",
+  "tests/scene.sal.sip-glass.test.ts",
+  "tests/scene.sal.sync-fan.test.ts",
+  "tests/shop.takeoff-night.test.ts",
+];
+
+// The group stands apart unless the command line names a night file (vitest's file filter is a part of a
+// path, so `tests/hands.` names tests/hands.mouse-press.test.ts) without asking for the project `nights`.
+const cliArgs = process.argv.slice(2);
+const asksNights = cliArgs.some(
+  (arg, i) => arg === "--project=nights" || (arg === "nights" && cliArgs[i - 1] === "--project"),
+);
+const namesNight = cliArgs.some(
+  (arg) => !arg.startsWith("-") && arg.length > 2 && NIGHT_TESTS.some((file) => file.includes(arg.replace(/^\.\//, ""))),
+);
+const NIGHTS_APART = asksNights || !namesNight;
 
 type VitestProject = {
   extends: true;
@@ -68,11 +114,26 @@ export default defineConfig({
         test: {
           name: "unit",
           include: ["tests/**/*.test.ts", "pipeline/**/*.test.mjs"],
-          exclude: ["**/node_modules/**", ...BROWSER_TESTS],
+          exclude: ["**/node_modules/**", ...BROWSER_TESTS, ...(NIGHTS_APART ? NIGHT_TESTS : [])],
           testTimeout: 30_000,
           sequence: { groupOrder: 0 },
         },
       },
+      ...(NIGHTS_APART
+        ? [
+            {
+              extends: true as const,
+              test: {
+                name: "nights",
+                include: NIGHT_TESTS,
+                fileParallelism: false,
+                maxWorkers: 1,
+                testTimeout: 30_000,
+                sequence: { groupOrder: 1 },
+              },
+            },
+          ]
+        : []),
       {
         extends: true,
         test: {
@@ -81,7 +142,7 @@ export default defineConfig({
           fileParallelism: false,
           maxWorkers: 1,
           testTimeout: 30_000,
-          sequence: { groupOrder: 1 },
+          sequence: { groupOrder: 2 },
         },
       },
     ],

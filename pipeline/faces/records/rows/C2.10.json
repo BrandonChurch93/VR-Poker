@@ -2,19 +2,19 @@
  "id": "C2.10",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.94,
+ "frames": 57,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.C2.10.timing.passed",
+  "file": "public/audio/opus/voice/C2.10.json",
+  "sha": "9139c6aba48dfee1"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,8 +22,8 @@
    "word": "Obliged",
    "sounds": "AH0 B L AY1 JH D",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.547
+   "start": 0.14,
+   "end": 0.72
   }
  ],
  "sounds": [
@@ -32,48 +32,48 @@
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.161
+   "start": 0.078,
+   "end": 0.241
   },
   {
    "word": 0,
    "sound": "B",
    "closed": true,
    "teeth": false,
-   "start": 0.161,
-   "end": 0.215
+   "start": 0.241,
+   "end": 0.308
   },
   {
    "word": 0,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.215,
-   "end": 0.269
+   "start": 0.308,
+   "end": 0.375
   },
   {
    "word": 0,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.269,
-   "end": 0.416
+   "start": 0.375,
+   "end": 0.557
   },
   {
    "word": 0,
    "sound": "JH",
    "closed": false,
    "teeth": false,
-   "start": 0.416,
-   "end": 0.493
+   "start": 0.557,
+   "end": 0.653
   },
   {
    "word": 0,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.493,
-   "end": 0.547
+   "start": 0.653,
+   "end": 0.72
   }
  ],
  "closures": 1,
@@ -92,5 +92,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/C2.10.wav"
 }

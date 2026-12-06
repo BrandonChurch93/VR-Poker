@@ -1,7 +1,18 @@
 {
- "made": "Dec 5, 2026, 3:35 PM MT",
+ "made": "Dec 5, 2026, 5:02 PM MT",
  "agent": "hands_unit_twentyfive",
- "commit": "9cc4fcfd5bf9ebf55b284fee4e637f48dbdcff81",
- "what": "the film tier: for each of the six frames the 20 edges of the clay the grip makes longest, with their ends on the frame, their bones, and which of 11 places along each a ray from the eye reaches (stretch_marks.mts). The film file holds no shadow hand, so every edge counted is the drawn hand's.",
- "command": "run_views.ts --out out/work/stretch --tier film --only stretch; stretch_marks.mts --raw out/work/stretch --tier film; stretch_sheet.py --raw out/work/stretch --tier film"
+ "commit": "304eca9ba7c014d35fa2dfe692e8438589861573",
+ "frameCommits": {
+  "stretch_chip_left_film": "304eca9ba7c014d35fa2dfe692e8438589861573",
+  "stretch_chip_right_film": "304eca9ba7c014d35fa2dfe692e8438589861573",
+  "stretch_fan_left_film": "5fa854fd57d4272bc6e71f6387a0a9ef12e9db08",
+  "stretch_fan_right_film": "5fa854fd57d4272bc6e71f6387a0a9ef12e9db08",
+  "stretch_glass_left_film": "304eca9ba7c014d35fa2dfe692e8438589861573",
+  "stretch_glass_right_film": "304eca9ba7c014d35fa2dfe692e8438589861573"
+ },
+ "toolsRanAt": "888c031e92bab2c9d85ae1b5893bd15d34d7eee0",
+ "changes": 0,
+ "note": "the six frames were drawn in two runs of run_views.ts, each from a clean tree with zero +changes: stretch_fan_left and stretch_fan_right from 5fa854fd57d4272bc6e71f6387a0a9ef12e9db08, the four others from 304eca9ba7c014d35fa2dfe692e8438589861573. Between those two commits git diff --stat over src, public and config names only public/models/hands/left-hand.rough.glb, right-hand.rough.glb and build.rough.json: the film files, the page and the config are the same bytes in both. stretch_marks.mts and stretch_sheet.py ran at 888c031e92bab2c9d85ae1b5893bd15d34d7eee0 (clean), where the film files and both tools are the same bytes again.",
+ "what": "stretch_marks.mts' own file for the film tier after the web's mend: for each of the six frames the 20 edges of the clay the grip makes longest, their ends' pixels and which of 11 places along each the eye reaches",
+ "command": "npx tsx pipeline/look/bench/hands_tools/stretch_marks.mts --raw <the six frames> --tier film"
 }

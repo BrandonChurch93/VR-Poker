@@ -2,19 +2,19 @@
  "id": "A10.34",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.72,
+ "frames": 44,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.A10.34.timing.passed",
+  "file": "public/audio/opus/voice/A10.34.json",
+  "sha": "c2a7ed66b4549ff0"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,15 +22,15 @@
    "word": "Damn",
    "sounds": "D AE1 M",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.347
+   "start": 0.041,
+   "end": 0.329
   },
   {
    "word": "it",
    "sounds": "IH1 T",
    "from": "dictionary",
-   "start": 0.413,
-   "end": 0.547
+   "start": 0.391,
+   "end": 0.491
   }
  ],
  "sounds": [
@@ -39,40 +39,40 @@
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.142
+   "start": 0,
+   "end": 0.108
   },
   {
    "word": 0,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.142,
-   "end": 0.276
+   "start": 0.108,
+   "end": 0.252
   },
   {
    "word": 0,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 0.276,
-   "end": 0.347
+   "start": 0.252,
+   "end": 0.329
   },
   {
    "word": 1,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.413,
-   "end": 0.504
+   "start": 0.391,
+   "end": 0.459
   },
   {
    "word": 1,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.504,
-   "end": 0.547
+   "start": 0.459,
+   "end": 0.491
   }
  ],
  "closures": 1,
@@ -93,5 +93,6 @@
   "12 values were past the top of a shape's range before they were kept inside it"
  ],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/A10.34.wav"
 }

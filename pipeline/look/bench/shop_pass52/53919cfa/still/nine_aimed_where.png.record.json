@@ -1,0 +1,95 @@
+{
+ "what": "where two pictures differ: the part of a, the same part of b, and white where they differ; no text in it",
+ "a": {
+  "file": "26f54d59/still/nine_aimed_rough.png",
+  "sha256": "bb3b85e4fa49b66da476e6976590ec344c57119f015037f9eef4c0ec2839fba5",
+  "commit": "26f54d5966cec733013ca9324f8699b9997e8446"
+ },
+ "b": {
+  "file": "53919cfa/still/nine_aimed_rough.png",
+  "sha256": "72e704725498275ea4abf726414278176efc2a4823c0b36eccf3404bf4bd68c3",
+  "commit": "53919cfa24776c37288d8a79050105d2fad7648b"
+ },
+ "size": [
+  1280,
+  720
+ ],
+ "pixels": 921600,
+ "differ": 4,
+ "largestStep": 42,
+ "box": [
+  611,
+  69,
+  671,
+  93
+ ],
+ "margin": 12,
+ "scale": 6,
+ "panels": [
+  "a",
+  "b",
+  "white where they differ"
+ ],
+ "each": [
+  {
+   "x": 623,
+   "y": 81,
+   "a": [
+    30,
+    40,
+    20
+   ],
+   "b": [
+    3,
+    1,
+    0
+   ],
+   "step": 39
+  },
+  {
+   "x": 624,
+   "y": 81,
+   "a": [
+    32,
+    43,
+    22
+   ],
+   "b": [
+    3,
+    1,
+    0
+   ],
+   "step": 42
+  },
+  {
+   "x": 656,
+   "y": 81,
+   "a": [
+    7,
+    9,
+    3
+   ],
+   "b": [
+    2,
+    1,
+    0
+   ],
+   "step": 8
+  },
+  {
+   "x": 659,
+   "y": 81,
+   "a": [
+    7,
+    9,
+    3
+   ],
+   "b": [
+    2,
+    1,
+    0
+   ],
+   "step": 8
+  }
+ ]
+}

@@ -9,7 +9,7 @@ import { faceAt } from "../../../faces/face";
 import { applyFace, type Head } from "../../../faces/head";
 import type { Face, FaceWorld, Performance } from "../../../faces/types";
 import { DONNIE } from "../character";
-import { frameOf, poseOf } from "../../sal/puppet/pose";
+import { faceBodyOf, frameOf, poseOf } from "../../sal/puppet/pose";
 import { enteredOf, HOME_PERFORMANCE, performanceAt, playedFor, type Now } from "./played";
 import { makePoser } from "../../men/mix";
 import { lookEased, lookOffAt, sipRowOf, type HoldPose, type SipRow } from "../../men/sip";
@@ -244,7 +244,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     // 1. Action pose resets every bone and writes the STEP performance frame.
     // (the going-over from the pose he was in, for the first steps after a change: src/scenes/men/drawn.ts)
     // A push whose first touch comes later than its clip's (src/scenes/men/reach.ts, rule (a)): the clip's step for this step of the performance.
-    const drawn: Now = man.reach && !o.play ? man.reach.drawnOf(world as ThingsOf, s, now) : now;
+    const drawn: Now = man.reach && !o.play ? man.reach.drawnOf(world as ThingsOf, s, now, () => enteredOf(s, k, names)) : now;
     poseDrawn(drawn);
     root.updateMatrixWorld(true);
     // While he drinks the head is the clip's: the share of the look's turn taken off on this step.
@@ -270,7 +270,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       }
       const forward = _a.set(0, 0, 1).applyQuaternion(_want).toArray();
       const up = _b.set(0, 1, 0).applyQuaternion(_want).toArray();
-      const told = poseOf(s, tick, world.seed, DONNIE, c);
+      const told = faceBodyOf(s, tick, world.seed, DONNIE, c, man.stepped);
       let eyeHalfM: number | undefined;
       const read = (): Face =>
         faceAt({

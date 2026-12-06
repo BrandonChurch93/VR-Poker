@@ -88,8 +88,10 @@ export const noWordStrangers = (passedWithNoWord, first = []) => [...passedWithN
 // The rows tests/talk.wordtimes.test.ts names as "shared out by characters as before": rows that did not pass, rows
 // with no word, and rows with no timing at all (no file). A line that gets its own file with word times that passed
 // is no longer one of them (the loop stopped itself on E1.14, Dec 5, 2026, 7:02 AM MT): it leaves the list. If that
-// leaves no row with no timing in it, the script's first line with no timing joins, so the list keeps all three
-// kinds. Nothing else of the assertion changes.
+// leaves no row with no timing in it, the script's first line with no timing joins; and if it leaves no row that
+// did not pass in it, the script's first line whose word times did not pass joins (A5.07 left on Dec 6, 2026, when
+// its one word was placed by the file's own envelope, the lead's ruling B1337 (2)): so the list keeps all three
+// kinds for as long as the list of files has them. Nothing else of the assertion changes.
 const SHARED_RE = /(for \(const id of )\[([^\]]*)\](\) \{\n\s+if \(LINE\.get\(id\)!\.kind !== "line"\) continue;)/;
 /** The ids that list names in a text of the test, or null. Pure. */
 export const sharedOutIn = (wordText) => { const m = SHARED_RE.exec(wordText); return m ? m[2].split(",").map((x) => x.trim().replace(/^"|"$/g, "")).filter(Boolean) : null; };
@@ -99,6 +101,8 @@ export const sharedOutOf = (named, list, rows) => {
   const noTiming = (id) => !list.items[id]?.timing;
   const stay = named.filter((id) => !hasWords(id));
   if (!stay.some(noTiming)) { const next = rows.find((r) => r.kind === "line" && noTiming(r.id) && !stay.includes(r.id)); if (next) stay.push(next.id); }
+  const notPassed = (id) => { const t = list.items[id]?.timing; return Boolean(t && !t.passed && Array.isArray(t.words) && t.words.length); };
+  if (!stay.some(notPassed)) { const next = rows.find((r) => r.kind === "line" && notPassed(r.id) && !stay.includes(r.id)); if (next) stay.push(next.id); }
   return stay.sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
 };
 
@@ -116,6 +120,9 @@ export const writePins = (wordText, listText, n) => {
   const np = n.notPassed;
   let w = wordText;
   w = once(w, /reads the timing of the \d+ voice rows and keeps the \d+ spoken lines that passed; \d+ did not pass/, `reads the timing of the ${n.rows} voice rows and keeps the ${n.kept} spoken lines that passed; ${np.length} did not pass`, "the title");
+  // The title names the rows not passed in words; it named "A5.07 and D1.13 among them" after both had been placed
+  // (D1.13 on Dec 5, 2026, A5.07 on Dec 6, 2026). The ids are the list's, written with the number beside them.
+  w = once(w, /( did not pass) \([^)]*\)(, and C6\.21 has no word to keep)/, `$1 (${np.length ? np.join(", ") : "none"})$2`, "the title's rows not passed");
   w = once(w, /\/\/ \d+ rows passed\. \d+ of them have no word to time:/, `// ${n.passed} rows passed. ${(n.passedWithNoWord ?? NO_WORD).length} of them have no word to time:`, "the comment of the rows passed");
   if (n.noWordKinds) w = once(w, /(\.map\(\(\[id\]\) => `\$\{id\} \$\{LINE\.get\(id\)!\.kind\}`\)\.sort\(\)\)\.toEqual\()\[[^\]]*\](\);)/, `$1${quoted(n.noWordKinds)}$2`, "the passed rows with no word");
   w = once(w, /\(its caption is shared out by characters\)\. \d+ are kept\./, `(its caption is shared out by characters). ${n.kept} are kept.`, "the comment of the rows kept");
@@ -156,7 +163,7 @@ export const pinsLine = (a, b, lengths, cause) => {
   num("kept", a.kept, b.kept);
   if (a.notPassed.join(" ") !== b.notPassed.join(" ")) moved.push(`not passed [${a.notPassed.join(" ")}] -> [${b.notPassed.join(" ")}]`);
   if (a.passedWithNoWord && b.passedWithNoWord && a.passedWithNoWord.join(" ") !== b.passedWithNoWord.join(" ")) moved.push(`passed with no word [${a.passedWithNoWord.join(" ")}] -> [${b.passedWithNoWord.join(" ")}]`);
-  if (a.sharedOut && b.sharedOut && a.sharedOut.join(" ") !== b.sharedOut.join(" ")) moved.push(`the rows named as shared out by characters [${a.sharedOut.join(" ")}] -> [${b.sharedOut.join(" ")}] (a row that got word times that passed leaves that list)`);
+  if (a.sharedOut && b.sharedOut && a.sharedOut.join(" ") !== b.sharedOut.join(" ")) moved.push(`the rows named as shared out by characters [${a.sharedOut.join(" ")}] -> [${b.sharedOut.join(" ")}] (a row that got word times that passed leaves that list; the script's first line of a kind the list no longer holds joins it)`);
   num("late first words", a.late, b.late);
   num("late among the passed", a.latePassed, b.latePassed);
   num("seed 2's last tick", a.tick, b.tick);

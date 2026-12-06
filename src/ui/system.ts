@@ -7,12 +7,13 @@ import { readingFocusTarget, stepReadingFocus, type FocusRamp } from "../capture
 import type { ManName } from "../game/events";
 import { look, type ShowcaseConfig } from "../core/config";
 import type { Caption, Ctx, FrameInfo, Inputs, Quat, Stage, System, Vec3, World } from "../core/world";
+import { armAim, SLEEVE } from "../hands/sleeve";
 import { CHARACTERS, headBox, manPose } from "../scenes/sal/puppet/api";
 import { KINDS } from "../scenes/table/kinds";
 import { captionParts, type CaptionPart } from "../talk/captions";
 import { LINE } from "../talk/data";
 import { captionSize, handNameSize } from "./cards";
-import { boxOfPlacement, eyesView, placeCaption, stillGood, stillInView, turn, turnedTo, type Box, type Placement, type PlacerInput } from "./placer";
+import { boxOfPlacement, eyesView, overlaps, placeCaption, rectOfBox, stillGood, stillInView, turn, turnedTo, type Box, type Placement, type PlacerInput } from "./placer";
 import { ui } from "./tuning";
 
 export const PRESS_HELP = "watch.help";
@@ -29,13 +30,19 @@ const MEN: readonly ManName[] = ["Sal", "Vince", "Donnie"];
 export const faceBox = (world: Readonly<World>, man: ManName, c: ShowcaseConfig): Box => headBox(world, man, c);
 
 /** Extract both face boxes and hand/fan obstacle boxes from a single `manPose` pass per man (3 poses total instead of 9). */
-const menFacesAndObstacles = (world: Readonly<World>, c: ShowcaseConfig): { faces: Box[]; menHands: Box[]; obstacles: Box[] } => {
-  const faces: Box[] = [];
+const menFacesAndObstacles = (
+  world: Readonly<World>,
+  c: ShowcaseConfig,
+  precomputedFaces?: Box[],
+): { faces: Box[]; menHands: Box[]; obstacles: Box[]; tableObstacles: Box[] } => {
+  const faces: Box[] = precomputedFaces ? precomputedFaces.slice() : [];
   const menHands: Box[] = [];
   const obstacles: Box[] = [];
-  for (const man of MEN) {
+  const tableObstacles: Box[] = [];
+  for (let mi = 0; mi < MEN.length; mi++) {
+    const man = MEN[mi];
     const p = manPose(world, man, c);
-    faces.push(headBox(world, man, c));
+    if (!precomputedFaces) faces.push(headBox(world, man, c));
     const limb = 0.027 * (p.headRadius / CHARACTERS[man].build.headTop);
     const handRad = limb * 1.2;
     const hands: [Vec3, string | null][] = [
@@ -88,19 +95,24 @@ const menFacesAndObstacles = (world: Readonly<World>, c: ShowcaseConfig): { face
     const hx = Math.max(0.025, sz[0] * 0.5 + 0.008);
     const hy = Math.max(0.012, sz[1] * 0.5 + 0.008);
     const hz = Math.max(0.025, sz[2] * 0.5 + 0.008);
-    obstacles.push({
+    tableObstacles.push({
       min: [thing.p[0] - hx, thing.p[1] - hy, thing.p[2] - hz],
       max: [thing.p[0] + hx, thing.p[1] + hy, thing.p[2] + hz],
     });
   }
-  return { faces, menHands, obstacles };
+  return { faces, menHands, obstacles, tableObstacles };
 };
 
 /** Boxes around every man's two hands and every man's held card/fan (B401 1d, Fault 5). */
 export const menHandsAndFansBoxes = (world: Readonly<World>, c: ShowcaseConfig): Box[] => menFacesAndObstacles(world, c).obstacles;
 
-/** Boxes around the player's own left & right hands (wrist + palm/fingers) and any player-held card (B555 4c). */
-const playerHandObstacles = (world: Readonly<World>, r = 0.065, wristOnly = false): Box[] => {
+/** Boxes around the player's own left & right hands (wrist, palm/fingers, forearm and upper sleeve to SLEEVE.endM) and any player-held card (B555 4c, B1255 2, B1309 4). */
+export const playerHandObstacles = (
+  world: Readonly<World>,
+  r = 0.065,
+  wristOnly = false,
+  c?: ShowcaseConfig,
+): Box[] => {
   const out: Box[] = [];
   for (const side of ["left", "right"] as const) {
     const h = world.hands[side];
@@ -116,6 +128,31 @@ const playerHandObstacles = (world: Readonly<World>, r = 0.065, wristOnly = fals
         min: [pt[0] - r, pt[1] - r, pt[2] - r],
         max: [pt[0] + r, pt[1] + r, pt[2] + r],
       });
+    }
+    if (!wristOnly) {
+      // armAim returns forearm/upper poses in hand-local frame; transform the sleeve's own cross-section
+      // (SLEEVE.endHalfWideM x SLEEVE.endHalfDeepM) through wrist.q into room space out to SLEEVE.endM (0.52 m).
+      const aim = armAim(side, h.wrist, c);
+      const pushRing = (pose: { p: Vec3; q: Quat }, z: number, hw: number, hd: number) => {
+        let x0 = Infinity, y0 = Infinity, z0 = Infinity;
+        let x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
+        for (const [lx, ly] of [[-hw, -hd], [hw, -hd], [-hw, hd], [hw, hd]] as const) {
+          const inHand = turn([lx, ly, z], pose.q);
+          const inRoom = turn([inHand[0] + pose.p[0], inHand[1] + pose.p[1], inHand[2] + pose.p[2]], h.wrist.q);
+          const wx = inRoom[0] + wp[0], wy = inRoom[1] + wp[1], wz = inRoom[2] + wp[2];
+          if (wx < x0) x0 = wx; if (wx > x1) x1 = wx;
+          if (wy < y0) y0 = wy; if (wy > y1) y1 = wy;
+          if (wz < z0) z0 = wz; if (wz > z1) z1 = wz;
+        }
+        out.push({ min: [x0, y0, z0], max: [x1, y1, z1] });
+      };
+      for (const z of [SLEEVE.forearmM * 0.35, SLEEVE.forearmM * 0.7, SLEEVE.forearmM]) {
+        pushRing(aim.forearm, z, SLEEVE.endHalfWideM, SLEEVE.endHalfDeepM);
+      }
+      const upperLen = SLEEVE.endM - SLEEVE.forearmM;
+      for (const z of [SLEEVE.forearmM + upperLen * 0.35, SLEEVE.forearmM + upperLen * 0.7, SLEEVE.endM]) {
+        pushRing(aim.upper, z, SLEEVE.endHalfWideM, SLEEVE.endHalfDeepM);
+      }
     }
   }
   for (const thing of world.things.list) {
@@ -209,12 +246,14 @@ const getLineInfo = (lineId: string, startTick: number, endTick: number, c: Show
 /** Per-world caption placement state: active slide targets and last full pose-check signature so steady captions don't re-solve poses every tick. */
 interface WorldUiCache {
   slideTargets: Map<string, { target: Placement; startedTick: number }>;
+  softBlocked: Map<string, string>;
   lastCheckTick: number;
   headP: Vec3;
   headQ: Quat;
   actionsKey: string;
   linesKey: string;
   cardsSig: string;
+  lastMinFaceGap: number;
   rankingOpenLinear: number;
   refusalTurnKey: string;
   refusalCount: number;
@@ -228,12 +267,14 @@ const uiCacheOf = (world: Readonly<World>): WorldUiCache => {
   if (!c) {
     c = {
       slideTargets: new Map(),
+      softBlocked: new Map(),
       lastCheckTick: -999,
       headP: [0, 0, 0],
       headQ: [0, 0, 0, 1],
       actionsKey: "",
       linesKey: "",
       cardsSig: "",
+      lastMinFaceGap: 0,
       rankingOpenLinear: 0,
       refusalTurnKey: "",
       refusalCount: 0,
@@ -255,12 +296,14 @@ const init = (world: World, ctx: Ctx): void => {
   (world.ui as { rankingOpen?: number; refusalLine?: string | null; focus?: FocusRamp }).focus = { blend: 0, nearM: 1.25 };
   uiCacheMap.set(world, {
     slideTargets: new Map(),
+    softBlocked: new Map(),
     lastCheckTick: -999,
     headP: [0, 0, 0],
     headQ: [0, 0, 0, 1],
     actionsKey: "",
     linesKey: "",
     cardsSig: "",
+    lastMinFaceGap: 0,
     rankingOpenLinear: 0,
     refusalTurnKey: "",
     refusalCount: 0,
@@ -405,7 +448,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
     const cache = uiCacheOf(world);
     const slideTargets = cache.slideTargets;
     // Resolve active caption parts first (cheap cached lookup; avoids calling `manPose` when captions are steady).
-    const active: { caption: Caption; maxW: number; maxH: number; partIdx: number }[] = [];
+    const active: { caption: Caption; maxW: number; maxH: number; partIdx: number; effEndTick: number }[] = [];
     let linesKey = "";
     let allPlaced = true;
     for (const line of world.talk.speaking) {
@@ -420,11 +463,13 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
       const place = old?.place ?? null;
       if (!place) allPlaced = false;
       linesKey += `${line.lineId}:${partIdx}|`;
+      const effEndTick = line.cutTick !== null ? Math.min(line.cutTick, line.endTick) : line.endTick;
       active.push({
         caption: { lineId: line.lineId, speaker: line.speaker, text, fromTick: part.startTick, toTick: part.endTick, place },
         maxW: info.maxW,
         maxH: info.maxH,
         partIdx,
+        effEndTick,
       });
     }
     if (active.length > 0) {
@@ -448,7 +493,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         ? `${Math.round(cards.min[0] * 100)},${Math.round(cards.min[1] * 100)},${Math.round(cards.min[2] * 100)},${Math.round(cards.max[0] * 100)},${Math.round(cards.max[1] * 100)},${Math.round(cards.max[2] * 100)}`
         : "";
       const checkInterval = anyActing ? 3 : 6;
-      const needCheck =
+      const cheapNeedCheck =
         !allPlaced ||
         slideTargets.size > 0 ||
         headMoved ||
@@ -456,6 +501,32 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         actionsKey !== cache.actionsKey ||
         cardsSig !== cache.cardsSig ||
         tick - cache.lastCheckTick >= checkInterval;
+      let faceNeedsCheck = false;
+      let precomputedFaces: Box[] | undefined;
+      // Only run per-tick headBox checks on intermediate ticks when a caption was within ~7 deg (0.12 rad)
+      // of any man's face at lastCheckTick; a head cannot traverse > 0.12 tangent units in <= 6 ticks.
+      if (!cheapNeedCheck && cache.lastMinFaceGap <= 0.12) {
+        const eyesFast = eyesView(inputs.head, c);
+        const drawnFast = { ...world, tick: tick + 1 };
+        const fastFaces = MEN.map((m) => headBox(drawnFast, m, c));
+        const fastFaceRects = fastFaces.map((f) => rectOfBox(eyesFast, f));
+        for (const a of active) {
+          const pl = a.caption.place;
+          if (!pl) continue;
+          const br = rectOfBox(eyesFast, boxOfPlacement(pl));
+          if (!br) continue;
+          for (let i = 0; i < fastFaceRects.length; i++) {
+            const hr = fastFaceRects[i];
+            if (hr && overlaps(br, hr)) {
+              faceNeedsCheck = true;
+              precomputedFaces = fastFaces;
+              break;
+            }
+          }
+          if (faceNeedsCheck) break;
+        }
+      }
+      const needCheck = cheapNeedCheck || faceNeedsCheck;
 
       if (!needCheck) {
         for (const a of active) now.push(a.caption);
@@ -467,39 +538,131 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         cache.linesKey = linesKey;
         cache.cardsSig = cardsSig;
 
+        const softBlocked = cache.softBlocked;
+
         // The view that is drawn: the head of this tick, as the capture aims its camera (Decision B29).
         const eyes = eyesView(inputs.head, c);
         // The men as they are drawn: this step's men, read at the tick the engine moves on to when the step ends
         // (the drawn world is that one). A head that moves this tick is then clear of the caption in the picture.
         const drawn = { ...world, tick: tick + 1 };
-        const { faces, obstacles } = menFacesAndObstacles(drawn, c);
+        const { faces, obstacles, tableObstacles } = menFacesAndObstacles(drawn, c, precomputedFaces);
+        const softObstacles = playerHandObstacles(drawn, 0.065, false, c);
+        // B1418 (3): Look ahead 30 ticks for any acting man so a freshly-hung or relocated plate clears
+        // incoming head movement and stays put for at least 30 ticks without a short intermediate stop.
+        const MIN_HOLD_TICKS = 30;
+        const WAIT_TOP_SLOT_TICKS = 29;
+        let lookaheadFacesCache: Box[] | null = null;
+        const getLookaheadFaces = (): Box[] => {
+          if (lookaheadFacesCache) return lookaheadFacesCache;
+          const extra: Box[] = [];
+          const imminentLean =
+            view?.stage === "pot" ||
+            (mSal.action === "deal" && mSal.actionUntil - tick <= 15);
+          for (const m of MEN) {
+            const st = world.men[m];
+            if (st.action !== "idle" && st.action !== "play with his chain") {
+              const limit = tick + MIN_HOLD_TICKS;
+              for (let ft = tick + 3; ft <= limit; ft += 3) {
+                extra.push(headBox({ ...world, tick: ft }, m, c));
+              }
+            }
+            if (imminentLean) {
+              const cur = faces[MEN.indexOf(m)];
+              const cx = (cur.min[0] + cur.max[0]) * 0.5;
+              const leanInX = cx > 0.1 ? -0.10 : cx < -0.1 ? 0.10 : 0;
+              extra.push({
+                min: [Math.min(cur.min[0], cur.min[0] + leanInX), cur.min[1], cur.min[2]],
+                max: [Math.max(cur.max[0], cur.max[0] + leanInX), cur.max[1] + 0.04, cur.max[2] + 0.12],
+              });
+            }
+          }
+          lookaheadFacesCache = extra.length > 0 ? [...faces, ...extra] : faces;
+          return lookaheadFacesCache;
+        };
         // Two men may speak at once: a caption that already hangs keeps its place first, then each new
-        // one is hung clear of the faces, the men's hands and held fans, the player's cards and every caption hung before it.
-        const due: { caption: Caption; input: PlacerInput }[] = active.map((a) => ({
+        // one is hung clear of the faces, the men's hands and held fans, the player's hands and forearms,
+        // the player's cards and every caption hung before it.
+        const due: { caption: Caption; effEndTick: number; input: PlacerInput }[] = active.map((a) => ({
           caption: a.caption,
+          effEndTick: a.effEndTick,
           input: {
             view: eyes,
             speaker: faces[MEN.indexOf(a.caption.speaker)],
             faces,
             obstacles,
+            tableObstacles,
+            softObstacles,
             cards,
             widthCaps: a.maxW,
             heightCaps: a.maxH,
           },
         }));
-        // Prune slide targets for lines no longer speaking.
-        if (slideTargets.size > 0) {
+        // Prune slide targets and softBlocked state for lines no longer speaking.
+        if (slideTargets.size > 0 || softBlocked.size > 0) {
           const activeIds = new Set(due.map((d) => d.caption.lineId));
           for (const id of slideTargets.keys()) if (!activeIds.has(id)) slideTargets.delete(id);
+          for (const id of softBlocked.keys()) if (!activeIds.has(id)) softBlocked.delete(id);
         }
         // A caption stays where it hangs in the room. It is hung again only when it would leave the view
         // or come to lie over a face, the cards or another caption, or when its words change.
         const taken: Box[] = [];
+        const takenMeta: { box: Box; effEndTick: number }[] = [];
         const kept = new Map<Caption, NonNullable<Caption["place"]>>();
+        const clearOfSteppedAndDrawnFaces = (place: NonNullable<Caption["place"]>): boolean => {
+          const br = rectOfBox(eyes, boxOfPlacement(place));
+          if (!br) return true;
+          for (let i = 0; i < MEN.length; i++) {
+            const hrDrawn = rectOfBox(eyes, faces[i]);
+            if (hrDrawn && overlaps(br, hrDrawn)) return false;
+            const hrStep = rectOfBox(eyes, headBox(world, MEN[i], c));
+            if (hrStep && overlaps(br, hrStep)) return false;
+          }
+          return true;
+        };
+        const clearOfHardNoMargin = (place: NonNullable<Caption["place"]>, allowSoft: boolean): boolean => {
+          if (!stillInView(eyes, place)) return false;
+          if (!clearOfSteppedAndDrawnFaces(place)) return false;
+          const br = rectOfBox(eyes, boxOfPlacement(place));
+          if (!br) return true;
+          if (cards) {
+            const cr = rectOfBox(eyes, cards);
+            if (cr && overlaps(br, cr)) return false;
+          }
+          if (!allowSoft) {
+            for (let i = 0; i < softObstacles.length; i++) {
+              const sr = rectOfBox(eyes, softObstacles[i]);
+              if (sr && overlaps(br, sr)) return false;
+            }
+          }
+          for (let i = 0; i < taken.length; i++) {
+            const tr = rectOfBox(eyes, taken[i]);
+            if (tr && overlaps(br, tr)) return false;
+          }
+          return true;
+        };
         for (const d of due) {
           const old = d.caption.place;
-          if (old && stillGood({ ...d.input, taken }, old)) {
-            taken.push(boxOfPlacement(old));
+          const blk = softBlocked.get(d.caption.lineId);
+          const allowSoft = blk === "soft";
+          const allowTable = blk === "obs";
+          const heldAge = old ? tick - old.sinceTick : MIN_HOLD_TICKS;
+          if (
+            old &&
+            clearOfSteppedAndDrawnFaces(old) &&
+            (stillGood(
+              {
+                ...d.input,
+                tableObstacles: allowTable ? [] : d.input.tableObstacles,
+                softObstacles: allowSoft ? [] : d.input.softObstacles,
+                taken,
+              },
+              old,
+            ) ||
+              (heldAge < MIN_HOLD_TICKS && !headMoved && clearOfHardNoMargin(old, allowSoft)))
+          ) {
+            const box = boxOfPlacement(old);
+            taken.push(box);
+            takenMeta.push({ box, effEndTick: d.effEndTick });
             slideTargets.delete(d.caption.lineId);
           } else {
             if (old) kept.set(d.caption, old);
@@ -509,32 +672,138 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         for (const d of due) {
           if (!d.caption.place) {
             const old = kept.get(d.caption);
+            // B1418 (3): A plate is first drawn in the place it will hold. If an already-hanging plate
+            // occupying this speaker's preferred slot frees within WAIT_TOP_SLOT_TICKS (e.g. next tick),
+            // wait for that slot instead of briefly flashing in a fallback spot.
+            if (!old && takenMeta.length > 0) {
+              const expiring = takenMeta.filter((tm) => {
+                const rem = tm.effEndTick - tick;
+                return rem >= 1 && rem <= WAIT_TOP_SLOT_TICKS && d.effEndTick - tick > rem + 15;
+              });
+              if (expiring.length > 0) {
+                const persistentTaken = takenMeta.filter((tm) => !expiring.includes(tm)).map((tm) => tm.box);
+                const ideal = placeCaption({ ...d.input, faces: getLookaheadFaces(), taken: persistentTaken }, c);
+                const idealRect = rectOfBox(d.input.view, boxOfPlacement(ideal));
+                const blockedByExpiring =
+                  idealRect !== null &&
+                  expiring.some((tm) => {
+                    const tr = rectOfBox(d.input.view, tm.box);
+                    return tr !== null && overlaps(idealRect, tr);
+                  });
+                if (blockedByExpiring) {
+                  continue;
+                }
+              }
+            }
             const cached = old ? slideTargets.get(d.caption.lineId) : undefined;
             // Reuse an in-flight slide target if it is still clear of all faces/obstacles/taken boxes;
             // only re-run `placeCaption` when the caption first comes up or its target is no longer clear.
             let found: Placement;
             let slideSince = cached ? cached.startedTick : tick;
-            if (cached && !cached.target.forced && stillGood({ ...d.input, taken }, cached.target)) {
+            if (
+              cached &&
+              !cached.target.forced &&
+              stillGood(
+                {
+                  ...d.input,
+                  tableObstacles: cached.target.obstacleHit ? [] : d.input.tableObstacles,
+                  softObstacles: cached.target.softHit ? [] : d.input.softObstacles,
+                  taken,
+                },
+                cached.target,
+              )
+            ) {
               found = cached.target;
             } else {
-              found = placeCaption({ ...d.input, taken }, c);
+              const laFaces = getLookaheadFaces();
+              found = placeCaption({ ...d.input, faces: laFaces, taken }, c);
+              const clearsAllFaces = (pl: Placement, faceList: Box[]): boolean => {
+                const br = rectOfBox(d.input.view, boxOfPlacement(pl));
+                if (!br) return true;
+                for (let i = 0; i < faceList.length; i++) {
+                  const hr = rectOfBox(d.input.view, faceList[i]);
+                  if (hr && overlaps(br, hr)) return false;
+                }
+                return true;
+              };
+              if (laFaces !== d.input.faces && (!stillInView(d.input.view, found) || !clearsAllFaces(found, d.input.faces))) {
+                found = placeCaption({ ...d.input, taken }, c);
+              }
+              const steppedFaces = MEN.map((m) => headBox(world, m, c));
+              if (!clearsAllFaces(found, steppedFaces)) {
+                const retry = placeCaption({ ...d.input, faces: [...laFaces, ...steppedFaces], taken }, c);
+                if (stillInView(d.input.view, retry) && clearsAllFaces(retry, d.input.faces) && clearsAllFaces(retry, steppedFaces)) {
+                  found = retry;
+                } else {
+                  found = placeCaption({ ...d.input, faces: [...d.input.faces, ...steppedFaces], taken }, c);
+                }
+              }
               if (!found.forced) slideTargets.set(d.caption.lineId, { target: found, startedTick: slideSince });
               else slideTargets.delete(d.caption.lineId);
             }
-            if (found.forced && old && stillInView(d.input.view, old)) d.caption.place = old;
-            else if (old && stillInView(d.input.view, old)) {
-              const stepped = slidePlacement(d.input.view.eye, old, found, slideSince);
-              d.caption.place = stillInView(d.input.view, stepped)
-                ? stepped
-                : { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: slideSince };
-            } else {
+            if (found.softHit) softBlocked.set(d.caption.lineId, "soft");
+            else if (found.obstacleHit) softBlocked.set(d.caption.lineId, "obs");
+            else softBlocked.delete(d.caption.lineId);
+            const sameSpot =
+              old !== undefined &&
+              Math.hypot(found.p[0] - old.p[0], found.p[1] - old.p[1], found.p[2] - old.p[2]) < 1e-3;
+            if (sameSpot && old && clearOfSteppedAndDrawnFaces(old) && stillInView(d.input.view, old)) {
               slideTargets.delete(d.caption.lineId);
-              d.caption.place = { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: tick };
+              d.caption.place = old;
+            } else if ((found.forced || found.softHit) && old && clearOfSteppedAndDrawnFaces(old) && stillGood({ ...d.input, softObstacles: [], taken }, old)) {
+              slideTargets.delete(d.caption.lineId);
+              d.caption.place = old;
+            } else if (found.obstacleHit && old && clearOfSteppedAndDrawnFaces(old) && stillGood({ ...d.input, tableObstacles: [], taken }, old)) {
+              slideTargets.delete(d.caption.lineId);
+              d.caption.place = old;
+            } else if (old && stillInView(d.input.view, old)) {
+              const stepped = slidePlacement(d.input.view.eye, old, found, slideSince);
+              const arrived =
+                Math.hypot(stepped.p[0] - found.p[0], stepped.p[1] - found.p[1], stepped.p[2] - found.p[2]) < 1e-3;
+              const steppedClearOfSteppedHeads = clearOfSteppedAndDrawnFaces(stepped);
+              if (
+                arrived ||
+                !steppedClearOfSteppedHeads ||
+                !stillGood(
+                  {
+                    ...d.input,
+                    tableObstacles: found.obstacleHit ? [] : d.input.tableObstacles,
+                    softObstacles: found.softHit ? [] : d.input.softObstacles,
+                    taken,
+                  },
+                  stepped,
+                )
+              ) {
+                d.caption.place = { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: slideSince };
+              } else {
+                d.caption.place = stepped;
+              }
+            } else {
+              d.caption.place = { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: slideSince };
             }
-            taken.push(boxOfPlacement(d.caption.place));
+            const placedBox = boxOfPlacement(d.caption.place);
+            taken.push(placedBox);
+            takenMeta.push({ box: placedBox, effEndTick: d.effEndTick });
           }
           now.push(d.caption);
         }
+        // Compute minimum 2D gap between any active caption and any man's face so intermediate ticks can skip headBox when far away.
+        let minFaceGap = Infinity;
+        const faceRects = faces.map((f) => rectOfBox(eyes, f));
+        for (const cap of now) {
+          if (!cap.place) continue;
+          const br = rectOfBox(eyes, boxOfPlacement(cap.place));
+          if (!br) continue;
+          for (let i = 0; i < faceRects.length; i++) {
+            const hr = faceRects[i];
+            if (!hr) continue;
+            const gx = Math.max(0, Math.max(br.x0 - hr.x1, hr.x0 - br.x1));
+            const gy = Math.max(0, Math.max(br.y0 - hr.y1, hr.y0 - br.y1));
+            const g = Math.max(gx, gy);
+            if (g < minFaceGap) minFaceGap = g;
+          }
+        }
+        cache.lastMinFaceGap = minFaceGap;
       }
     }
   }

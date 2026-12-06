@@ -2,19 +2,19 @@
  "id": "D1.42",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 1.8,
- "frames": 109,
+ "silent": false,
+ "seconds": 2.24,
+ "frames": 135,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.D1.42.timing.passed",
+  "file": "public/audio/opus/voice/D1.42.json",
+  "sha": "236fa77ae0622b89"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 3,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,29 +22,29 @@
    "word": "Vince",
    "sounds": "V IH1 N S",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.352
+   "start": 0.182,
+   "end": 0.404
   },
   {
    "word": "that",
    "sounds": "DH AE1 T",
    "from": "dictionary",
-   "start": 0.461,
-   "end": 0.679
+   "start": 0.969,
+   "end": 1.119
   },
   {
    "word": "thing",
    "sounds": "TH IH1 NG",
    "from": "dictionary",
-   "start": 0.733,
-   "end": 1.006
+   "start": 1.211,
+   "end": 1.392
   },
   {
    "word": "Thursday",
    "sounds": "TH ER1 Z D EY2",
    "from": "dictionary",
-   "start": 1.06,
-   "end": 1.496
+   "start": 1.554,
+   "end": 2.018
   }
  ],
  "sounds": [
@@ -53,120 +53,120 @@
    "sound": "V",
    "closed": false,
    "teeth": true,
-   "start": 0.08,
-   "end": 0.143
+   "start": 0.12,
+   "end": 0.234
   },
   {
    "word": 0,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.143,
-   "end": 0.238
+   "start": 0.234,
+   "end": 0.311
   },
   {
    "word": 0,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.238,
-   "end": 0.289
+   "start": 0.311,
+   "end": 0.352
   },
   {
    "word": 0,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.289,
-   "end": 0.352
+   "start": 0.352,
+   "end": 0.404
   },
   {
    "word": 1,
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 0.461,
-   "end": 0.529
+   "start": 0.907,
+   "end": 1.016
   },
   {
    "word": 1,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.529,
-   "end": 0.631
+   "start": 1.016,
+   "end": 1.086
   },
   {
    "word": 1,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.631,
-   "end": 0.679
+   "start": 1.086,
+   "end": 1.119
   },
   {
    "word": 2,
    "sound": "TH",
    "closed": false,
    "teeth": false,
-   "start": 0.733,
-   "end": 0.816
+   "start": 1.211,
+   "end": 1.266
   },
   {
    "word": 2,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.816,
-   "end": 0.94
+   "start": 1.266,
+   "end": 1.348
   },
   {
    "word": 2,
    "sound": "NG",
    "closed": false,
    "teeth": false,
-   "start": 0.94,
-   "end": 1.006
+   "start": 1.348,
+   "end": 1.392
   },
   {
    "word": 3,
    "sound": "TH",
    "closed": false,
    "teeth": false,
-   "start": 1.06,
-   "end": 1.131
+   "start": 1.492,
+   "end": 1.63
   },
   {
    "word": 3,
    "sound": "ER1",
    "closed": false,
    "teeth": false,
-   "start": 1.131,
-   "end": 1.239
+   "start": 1.63,
+   "end": 1.744
   },
   {
    "word": 3,
    "sound": "Z",
    "closed": false,
    "teeth": false,
-   "start": 1.239,
-   "end": 1.31
+   "start": 1.744,
+   "end": 1.82
   },
   {
    "word": 3,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 1.31,
-   "end": 1.36
+   "start": 1.82,
+   "end": 1.873
   },
   {
    "word": 3,
    "sound": "EY2",
    "closed": false,
    "teeth": false,
-   "start": 1.36,
-   "end": 1.496
+   "start": 1.873,
+   "end": 2.018
   }
  ],
  "closures": 0,
@@ -175,7 +175,7 @@
  "wordless": [],
  "leanedOn": [
   "Vince",
-  "Thursday"
+  "thing"
  ],
  "mood": [
   [
@@ -186,5 +186,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/D1.42.wav"
 }

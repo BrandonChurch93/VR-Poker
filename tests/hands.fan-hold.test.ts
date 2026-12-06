@@ -3,30 +3,83 @@
 // each tier is read off the disk, posed by the unit's own poser with the curls the grip gives, and every point of its
 // clay is asked which side of each card it is on and by how much, the cards placed as the table places them in a fan
 // (pipeline/look/bench/hands_tools/hold_fit.ts). For a fan of one to five cards, both hands, both tiers.
+//
+// TWO SETS OF ROWS (rulings B1271, 1 and B1286, 6): the table draws the player's own fan at 0.33 rad from one card to
+// the next from its commit f9dd156c on, and at a man's 0.2 before it. The hold has rows for each and chooses by the
+// table's own step. Every measure here is made on both sets, each against cards placed at its own step, whatever
+// this tree's table draws; and the set the game's own table gets is the one reckoned for the step it draws.
 import { beforeAll, describe, expect, it } from "vitest";
-import { cardsAt, loadClay, measure, type Clay } from "../pipeline/look/bench/hands_tools/hold_fit";
+import { PLAYER_FAN_STEP, cardsAt, fanCardPoseAt, loadClay, measure, type Clay } from "../pipeline/look/bench/hands_tools/hold_fit";
 import { config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import type { HandSide, Pose, Vec3 } from "../src/core/world";
 import { handsBench } from "../src/hands/bench";
-import { FAN_HOLD, gripFor, heldAs, turnedUp } from "../src/hands/grips";
+import { FAN_HOLD, FAN_HOLD_STEP, FAN_HOLD_WIDE, FAN_HOLD_WIDE_STEP, fanHold, gripFor, heldAs, turnedUp } from "../src/hands/grips";
 import { dot, norm, qMul, rot, sub } from "../src/hands/math";
 import { carryPose, graspPose, lookPose, showPose } from "../src/hands/poses";
 import type { ThingShape } from "../src/hands/port";
 import { elbowFor } from "../src/hands/sleeve";
+import * as table from "../src/scenes/table";
 import { eyesOf } from "../src/scenes/table/layout";
 import { scriptedHands } from "../src/hands/sources/scripted";
 import { moreOf } from "../src/hands/system";
 
 const SIDES: HandSide[] = ["left", "right"];
 const TIERS = ["rough", "film"] as const;
-const fan = (count: number): ThingShape => ({ id: "fan", kind: "fan", p: [0, 0, 0], q: [0, 0, 0, 1], radius: 0.06, halfHeight: 0.002, flat: true, where: "hand", count });
+const fan = (count: number, step: number): ThingShape => ({ id: "fan", kind: "fan", p: [0, 0, 0], q: [0, 0, 0, 1], radius: 0.06, halfHeight: 0.002, flat: true, where: "hand", count, step });
+/** The two sets of rows and the step each was reckoned at. */
+const SETS = [
+  { step: FAN_HOLD_STEP, rows: FAN_HOLD },
+  { step: FAN_HOLD_WIDE_STEP, rows: FAN_HOLD_WIDE },
+] as const;
 /** Metres into the cards the skin may be: resting on them, not in the air before them and not through them. */
 const MOST_IN = 0.0005;
 const eyes: Vec3 = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3];
 const deg = (r: number) => (r * 180) / Math.PI;
 
-describe("the card fan held up: the clay rests on the cards (B417, 2c)", () => {
+describe("the card fan held up: which rows the hold takes (B1286, 6)", () => {
+  it("the cards the measures are made on are the table's own: fanCardPoseAt at a man's step is the table's fanCardPose, and at the player's step where the table has one", () => {
+    const hold: Pose = { p: [0.1, 0.9, 0.4], q: [0.18257, 0.36515, 0.54772, 0.7303] };
+    const same = (a: Pose, b: Pose) => {
+      for (let k = 0; k < 3; k++) expect(Math.abs(a.p[k]! - b.p[k]!)).toBeLessThan(1e-7);
+      expect(Math.abs(a.q[0] * b.q[0] + a.q[1] * b.q[1] + a.q[2] * b.q[2] + a.q[3] * b.q[3])).toBeGreaterThan(1 - 1e-7);
+    };
+    const stepped = table.fanCardPose as unknown as (hold: Pose, i: number, n: number, step?: number) => Pose;
+    const theTablesOwn = (table as unknown as { fanStepOf?: (seat: string) => number }).fanStepOf?.("You");
+    for (let n = 1; n <= 5; n++) for (let i = 0; i < n; i++) {
+      same(fanCardPoseAt(hold, i, n, table.FAN.step), table.fanCardPose(hold, i, n));
+      if (theTablesOwn !== undefined) same(fanCardPoseAt(hold, i, n, theTablesOwn), stepped(hold, i, n, theTablesOwn));
+    }
+    expect(PLAYER_FAN_STEP).toBe(theTablesOwn ?? table.FAN.step);
+    console.log(`[fan-hold] the table draws the player's fan at ${PLAYER_FAN_STEP} rad from one card to the next (${theTablesOwn === undefined ? "it has no step of the player's own" : "its own fanStepOf"})`);
+  });
+
+  it("the rows are the ones reckoned for the step: a man's 0.2 and none said give the first set, the player's 0.33 the wide set, and the game's own table gets the set for the step it draws", () => {
+    expect(table.FAN.step).toBe(FAN_HOLD_STEP);
+    for (const side of SIDES) for (let n = 1; n <= 5; n++) {
+      expect(fanHold(side, n)).toBe(FAN_HOLD[side][n - 1]);
+      expect(fanHold(side, n, FAN_HOLD_STEP)).toBe(FAN_HOLD[side][n - 1]);
+      expect(fanHold(side, n, FAN_HOLD_WIDE_STEP)).toBe(FAN_HOLD_WIDE[side][n - 1]);
+    }
+    expect([FAN_HOLD_STEP, FAN_HOLD_WIDE_STEP]).toContain(PLAYER_FAN_STEP);
+    // the game's own table: five cards of its deck laid as the player's row, and the fan the hands' port then gives
+    const bench = handsBench({ seed: 2, real: true });
+    const w = bench.world;
+    table.cardsOf(w.things).slice(0, 5).forEach((t, i) => {
+      const at = table.rowCardPose("You", i, false);
+      Object.assign(t, { p: at.p, q: at.q, where: "table", heldBy: null });
+      Object.assign(t.data, { seat: "You", spot: "row", slot: i });
+      delete t.data.path;
+    });
+    const shape = bench.table.port.shape(w, "fan.You")!;
+    expect(shape.count).toBe(5);
+    expect(shape.step).toBe(PLAYER_FAN_STEP);
+    const rows = PLAYER_FAN_STEP === FAN_HOLD_WIDE_STEP ? FAN_HOLD_WIDE : FAN_HOLD;
+    for (const side of SIDES) expect(gripFor(side, shape).up!.thingInHand).toEqual({ p: rows[side][shape.count! - 1]!.p, q: rows[side][shape.count! - 1]!.q });
+  });
+});
+
+for (const SET of SETS) describe(`the card fan held up, the rows for ${SET.step} rad from one card to the next: the clay rests on the cards (B417, 2c)`, () => {
   const clays = new Map<string, Clay>();
   beforeAll(async () => {
     for (const side of SIDES) for (const tier of TIERS) clays.set(`${side} ${tier}`, await loadClay(side, tier));
@@ -36,8 +89,8 @@ describe("the card fan held up: the clay rests on the cards (B417, 2c)", () => {
     const wrong: string[] = [];
     let measured = 0;
     for (const side of SIDES) for (const tier of TIERS) for (let n = 1; n <= 5; n++) {
-      const up = gripFor(side, fan(n)).up!;
-      const m = measure(clays.get(`${side} ${tier}`)!, up.curl, 0, 0, cardsAt(up.thingInHand, n));
+      const up = gripFor(side, fan(n, SET.step)).up!;
+      const m = measure(clays.get(`${side} ${tier}`)!, up.curl, 0, 0, cardsAt(up.thingInHand, n, SET.step));
       const at = `${side} ${tier}, ${n} cards`;
       const mm = (x: number) => (x * 1000).toFixed(2);
       measured++;
@@ -56,9 +109,9 @@ describe("the card fan held up: the clay rests on the cards (B417, 2c)", () => {
 
   it("the top card stays where it is in the hand as cards leave the fan: the same card pose for one to five cards", () => {
     for (const side of SIDES) {
-      const five = cardsAt(FAN_HOLD[side][4]!, 5)[4]!;
+      const five = cardsAt(SET.rows[side][4]!, 5, SET.step)[4]!;
       for (let n = 1; n <= 4; n++) {
-        const top = cardsAt(FAN_HOLD[side][n - 1]!, n)[n - 1]!;
+        const top = cardsAt(SET.rows[side][n - 1]!, n, SET.step)[n - 1]!;
         for (let a = 0; a < 3; a++) expect(Math.abs(top.p[a]! - five.p[a]!)).toBeLessThan(0.00005);
         expect(Math.abs(dot(rot(top.q, [0, 0, 1]), rot(five.q, [0, 0, 1])))).toBeGreaterThan(0.99999);
         expect(dot(rot(top.q, [0, 1, 0]), rot(five.q, [0, 1, 0]))).toBeGreaterThan(0.99999);
@@ -67,10 +120,10 @@ describe("the card fan held up: the clay rests on the cards (B417, 2c)", () => {
   });
 });
 
-describe("the card fan held up: where the hand is (B417, 2c)", () => {
+for (const SET of SETS) describe(`the card fan held up, the rows for ${SET.step} rad from one card to the next: where the hand is (B417, 2c)`, () => {
   it("held up to look, the faces are to the player's eyes, the wrist is turned up off the level and bends no more than a living one, and the forearm comes up from his own lower corner", () => {
     for (const side of SIDES) {
-      const grip = gripFor(side, fan(5));
+      const grip = gripFor(side, fan(5, SET.step));
       const pose = lookPose(side, config, grip, eyes);
       expect(turnedUp(pose.q)).toBe(1);
       const as = heldAs(grip, pose.q);
@@ -95,9 +148,9 @@ describe("the card fan held up: where the hand is (B417, 2c)", () => {
     const men: Record<string, Vec3>[] = [handsBench({ seed: 2 }).table.port.layout(handsBench({ seed: 2 }).world).menEyes, { Sal: eyesOf("Sal"), Vince: eyesOf("Vince"), Donnie: eyesOf("Donnie") }];
     const said: string[] = [];
     for (const side of SIDES) for (let n = 1; n <= 5; n++) {
-      const grip = gripFor(side, fan(n));
+      const grip = gripFor(side, fan(n, SET.step));
       const pose = lookPose(side, config, grip, eyes);
-      const cards = cardsAt(grip.up!.thingInHand, n).map((c) => ({ p: [0, 1, 2].map((a) => pose.p[a]! + rot(pose.q, c.p)[a]!) as Vec3, face: rot(qMul(pose.q, c.q), [0, 1, 0]) }));
+      const cards = cardsAt(grip.up!.thingInHand, n, SET.step).map((c) => ({ p: [0, 1, 2].map((a) => pose.p[a]! + rot(pose.q, c.p)[a]!) as Vec3, face: rot(qMul(pose.q, c.q), [0, 1, 0]) }));
       for (const set of men) for (const [name, at] of Object.entries(set)) {
         const most = Math.max(...cards.map((c) => dot(c.face, norm(sub(at, c.p)))));
         if (n === 5 && set === men[1]) said.push(`${side} ${name} ${most.toFixed(3)}`);
@@ -111,7 +164,7 @@ describe("the card fan held up: where the hand is (B417, 2c)", () => {
 
   it("turned to the men, the faces look straight down the table from the player and the wrist bends no more than 55 degrees", () => {
     for (const side of SIDES) {
-      const grip = gripFor(side, fan(5));
+      const grip = gripFor(side, fan(5, SET.step));
       const pose = showPose(side, config, grip);
       expect(turnedUp(pose.q)).toBe(1);
       const faces = rot(qMul(pose.q, grip.up!.thingInHand.q), [0, 1, 0]);

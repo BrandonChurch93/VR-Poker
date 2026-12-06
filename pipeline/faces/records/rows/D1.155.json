@@ -2,19 +2,19 @@
  "id": "D1.155",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 1.03,
+ "frames": 63,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.D1.155.timing.passed",
+  "file": "public/audio/opus/voice/D1.155.json",
+  "sha": "156c20b5f50f4628"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 2,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,22 +22,22 @@
    "word": "So",
    "sounds": "S OW1",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.213
+   "start": 0.101,
+   "end": 0.242
   },
   {
    "word": "say",
    "sounds": "S EY1",
    "from": "dictionary",
-   "start": 0.28,
-   "end": 0.48
+   "start": 0.444,
+   "end": 0.666
   },
   {
    "word": "it",
    "sounds": "IH1 T",
    "from": "dictionary",
-   "start": 0.547,
-   "end": 0.68
+   "start": 0.767,
+   "end": 0.867
   }
  ],
  "sounds": [
@@ -46,48 +46,48 @@
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.126
+   "start": 0.039,
+   "end": 0.15
   },
   {
    "word": 0,
    "sound": "OW1",
    "closed": false,
    "teeth": false,
-   "start": 0.126,
-   "end": 0.213
+   "start": 0.15,
+   "end": 0.242
   },
   {
    "word": 1,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.28,
-   "end": 0.349
+   "start": 0.382,
+   "end": 0.521
   },
   {
    "word": 1,
    "sound": "EY1",
    "closed": false,
    "teeth": false,
-   "start": 0.349,
-   "end": 0.48
+   "start": 0.521,
+   "end": 0.666
   },
   {
    "word": 2,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.547,
-   "end": 0.638
+   "start": 0.767,
+   "end": 0.835
   },
   {
    "word": 2,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.638,
-   "end": 0.68
+   "start": 0.835,
+   "end": 0.867
   }
  ],
  "closures": 0,
@@ -106,5 +106,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/levelled/D1.155.wav"
 }

@@ -2,19 +2,19 @@
  "id": "B12.04",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 1.667,
- "frames": 101,
+ "silent": false,
+ "seconds": 1.71,
+ "frames": 104,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.B12.04.timing.passed",
+  "file": "public/audio/opus/voice/B12.04.json",
+  "sha": "55c3dbe9d95aeb3d"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 2,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,29 +22,29 @@
    "word": "That's",
    "sounds": "DH AE1 T S",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.401
+   "start": 0.04,
+   "end": 0.28
   },
   {
    "word": "it",
    "sounds": "IH1 T",
    "from": "dictionary",
-   "start": 0.454,
-   "end": 0.561
+   "start": 0.36,
+   "end": 0.6
   },
   {
    "word": "You're",
    "sounds": "Y UH1 R",
    "from": "dictionary",
-   "start": 0.668,
-   "end": 0.989
+   "start": 0.92,
+   "end": 1.08
   },
   {
    "word": "tapped",
    "sounds": "T AE1 P T",
    "from": "dictionary",
-   "start": 1.042,
-   "end": 1.363
+   "start": 1.16,
+   "end": 1.56
   }
  ],
  "sounds": [
@@ -53,104 +53,104 @@
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.156
+   "start": 0,
+   "end": 0.097
   },
   {
    "word": 0,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.156,
-   "end": 0.271
+   "start": 0.097,
+   "end": 0.183
   },
   {
    "word": 0,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.271,
-   "end": 0.324
+   "start": 0.183,
+   "end": 0.223
   },
   {
    "word": 0,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.324,
-   "end": 0.401
+   "start": 0.223,
+   "end": 0.28
   },
   {
    "word": 1,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.454,
-   "end": 0.527
+   "start": 0.36,
+   "end": 0.524
   },
   {
    "word": 1,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.527,
-   "end": 0.561
+   "start": 0.524,
+   "end": 0.6
   },
   {
    "word": 2,
    "sound": "Y",
    "closed": false,
    "teeth": false,
-   "start": 0.668,
-   "end": 0.737
+   "start": 0.858,
+   "end": 0.954
   },
   {
    "word": 2,
    "sound": "UH1",
    "closed": false,
    "teeth": false,
-   "start": 0.737,
-   "end": 0.909
+   "start": 0.954,
+   "end": 1.04
   },
   {
    "word": 2,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.909,
-   "end": 0.989
+   "start": 1.04,
+   "end": 1.08
   },
   {
    "word": 3,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 1.042,
-   "end": 1.105
+   "start": 1.16,
+   "end": 1.238
   },
   {
    "word": 3,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 1.105,
-   "end": 1.238
+   "start": 1.238,
+   "end": 1.404
   },
   {
    "word": 3,
    "sound": "P",
    "closed": true,
    "teeth": false,
-   "start": 1.238,
-   "end": 1.301
+   "start": 1.404,
+   "end": 1.482
   },
   {
    "word": 3,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 1.301,
-   "end": 1.363
+   "start": 1.482,
+   "end": 1.56
   }
  ],
  "closures": 1,
@@ -170,5 +170,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/B12.04.wav"
 }

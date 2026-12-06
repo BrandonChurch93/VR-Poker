@@ -52,9 +52,9 @@ export const happeningInWords = (e: GameEvent, n: GameNumbers): string => {
     case "night_started":
       return `The night starts. The player sits down with ${money(e.startDollars)}. Night ${e.nightNumber}${e.lastNightBust ? ", after a night that ended bust" : ""}. Seed ${e.seed}.`;
     case "night_ended":
-      return `The night is over: ${END_WORDS[e.reason]}. ${e.handsPlayed} hands were started. The player has ${money(e.playerDollars)}.`;
+      return `The night is over: ${END_WORDS[e.reason]}. ${e.handsPlayed} hands were started. The player has ${money(e.playerDollars)}${e.givenBack ? `, ${money(e.givenBack)} of it given back for what was paid for and not handed over` : ""}.`;
     case "player_left":
-      return `The player leaves the table${e.midHand ? " in the middle of the hand: his cards are folded and the pot stays in the middle" : ""}, with ${money(e.dollars)}.`;
+      return `The player leaves the table${e.midHand ? " in the middle of the hand: his cards are folded and the pot stays in the middle" : ""}, with ${money(e.dollars)}${e.givenBack ? `, ${money(e.givenBack)} of it given back for what was paid for and not handed over` : ""}.`;
     case "hand_started":
       return e.keysHand ? `The hand for the keys.` : `The hand starts (${e.phase} in the night)${e.carriedStacks ? `; ${stacksWord(e.carriedStacks)} carried over from a split pot lie in the middle` : ""}.`;
     case "ante_called":
