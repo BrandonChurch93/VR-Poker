@@ -320,10 +320,10 @@ const measurePictureBothTiers = (man: ManName, expr: "smile" | "scowl", shapes: 
 describe("B718 (d) / B1217 (2) / B1252: per-man smile and scowl weights on the built film & rough heads (both eyes)", () => {
   for (const man of ["Sal", "Vince", "Donnie"] as const) {
     const bars = BARS_BY_MAN[man];
-    // B1232 (2) / B1252: open sheet bars on Merge 5 —
-    // - Sal smile (B1230 (1) / B1231 (6)): pic ratio film L 0.762 / R 0.783, rough R 0.783 > 0.736; dMouthOpenIod -0.0013 < 0.176; mouthGapIod 0.0000 < 0.19; dBrowRYIod < 0.055; owed by Sal head builder / faces weights.
-    // - Donnie smile (B1252 (1) picture reader): pic lidOpenPct film L 88.5% / R 96.2%, rough L 84.0% / R 88.0% > 83% (old vertex reader hid it at 76.2%); owed by Donnie head builder / faces weights.
-    const smileIt = man === "Sal" || man === "Donnie" ? it.fails : it;
+    // B1232 (2) / B1252 / B1285 (3): open sheet bars on Merge 6 —
+    // - Sal smile (B1230 (1) / B1231 (6)): dMouthOpenIod -0.0013 < 0.176; mouthGapIod 0.0000 < 0.19; dBrowRYIod < 0.055; owed by Sal head builder / faces weights.
+    // (Donnie smile closed in Merge 6 by f0bc1019: film L 73.1% / R 76.9%, rough L 72.0% / R 76.0% inside 65..83%.)
+    const smileIt = man === "Sal" ? it.fails : it;
     smileIt(`${man} smile widens mouth, lifts corners & cheeks, narrows lids, and keeps jaw closed`, () => {
       const shapes = sampleSmile(man);
       const m = measurePose(man, shapes);
@@ -365,10 +365,10 @@ describe("B718 (d) / B1217 (2) / B1252: per-man smile and scowl weights on the b
       }
     });
 
-    // B1232 (2) / B1252: open sheet bars on Merge 5 —
+    // B1232 (2) / B1252 / B1285 (3): open sheet bars on Merge 6 —
     // - Vince scowl (B1231 (2)): dBrowYIod -0.1064 > -0.114, pic lidOpenPct film L 82.9% / R 85.3%, rough 88.2% < 93%; owed by Vince head builder / faces weights.
-    // - Donnie scowl (B1252 (1) picture reader): film eye R pic lidOpenPct 92.3% > 92% (old vertex reader hid it at 89.1%); owed by Donnie head builder / faces weights.
-    const scowlIt = man === "Vince" || man === "Donnie" ? it.fails : it;
+    // (Donnie scowl closed in Merge 6 by f0bc1019: film L 84.6% / R 84.6%, rough L 84.0% / R 88.0% inside 75..92%.)
+    const scowlIt = man === "Vince" ? it.fails : it;
     scowlIt(`${man} scowl pulls mouth corners DOWN (not up), furrows brows, and narrows lids`, () => {
       const shapes = sampleScowl(man);
       const m = measurePose(man, shapes);
