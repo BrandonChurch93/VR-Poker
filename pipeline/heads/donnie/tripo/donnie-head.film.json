@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.film.glb",
- "bytes": 9627260,
- "sha256": "c0e0dcb1f4c82402d1447caddd34a29d2c7748cdf77350684bef43ddb67db3e1",
+ "bytes": 9947972,
+ "sha256": "717511d4505ec056528cfe9789b74b2b0d94910aa71d8e9328cda9f57a9dce2f",
  "fit": {
   "tool": "fit.py",
   "tier": "film",
@@ -353,7 +353,7 @@
    }
   },
   "linings": {
-   "trianglesWithAPointNotSeenAtRest": 7749,
+   "trianglesWithAPointNotSeenAtRest": 7855,
    "theirPointsOutsideTheUnwrapping": 3727,
    "pointsMadeForThem": 5317,
    "ofThemDoubles": 1410,
@@ -363,12 +363,12 @@
    "trianglesWhoseSeenCornersShareNoPiece": 0,
    "fillTexel": null,
    "outerPointsWithTheSeams": 10886,
-   "trianglesThatOwnTexels": 18381,
+   "trianglesThatOwnTexels": 18673,
    "asFitPyLeftThem": {
     "trianglesThatOwnTexels": 18386,
     "trianglesWithAPointNotSeenAtRest": 8386
    },
-   "note": "the two counts are the file's as it stands after nose_shut.py (the nostrils' linings dropped, one skin laid in each hole, a few islands of skin inside them dropped); asFitPyLeftThem holds fit.py's own"
+   "note": "the two counts are the file's as it stands after nose_shut.py (the nostrils' linings dropped, one skin laid in each hole, a few islands of skin inside them dropped) and skin_lay.py (the skin round the nose laid on his surface, split, and its leaves that faced against his surface cut); asFitPyLeftThem holds fit.py's own"
   },
   "noseLinings": {
    "liningPointsOfTheNose": 941,
@@ -1453,7 +1453,9 @@
   "lidsClose",
   "unfoldJaw",
   "mouthOpen",
-  "mouthDark"
+  "mouthDark",
+  "skinLay",
+  "lipsPointAfterSkinLay"
  ],
  "unfold": {
   "tool": "unfold.py",
@@ -3254,5 +3256,723 @@
    "triangles": 26130,
    "liningTriangles": 7468
   }
+ },
+ "skinLay": {
+  "tool": "skin_lay.py",
+  "file": "donnie-head.film.glb",
+  "sha256Before": "c0e0dcb1f4c82402d1447caddd34a29d2c7748cdf77350684bef43ddb67db3e1",
+  "boxMm": [
+   4.0,
+   -66.0,
+   6.0,
+   44.0,
+   -30.0,
+   48.0
+  ],
+  "offMm": 0.3,
+  "onMm": 0.5,
+  "mostMm": 3.5,
+  "cosUnder": 0.5,
+  "chordMm": 0.45,
+  "leastEdgeMm": 1.2,
+  "headDraw": {
+   "pointsBefore": 15717,
+   "pointsAfter": 16017,
+   "trianglesBefore": 26130,
+   "trianglesAfter": 26528
+  },
+  "ownTriangles": {
+   "before": 18381,
+   "after": 18673
+  },
+  "laidSkinRows": {
+   "before": [
+    18651,
+    18932
+   ],
+   "after": [
+    18943,
+    19249
+   ]
+  },
+  "rowsNow": {
+   "18381": 18673,
+   "18651": 18943,
+   "18932": 19249
+  },
+  "laid": {
+   "points": {
+    "hisLeft": 35,
+    "hisRight": 46
+   },
+   "moveMm": {
+    "mean": 1.291,
+    "most": 3.272
+   },
+   "outsideFartherThanMostLeft": 0
+  },
+  "relax": {
+   "rounds": 12,
+   "lam": 0.5,
+   "capMm": 2.5,
+   "beforeTheSplit": {
+    "points": 625,
+    "moveMm": {
+     "mean": 1.056,
+     "most": 2.496
+    }
+   },
+   "afterTheSplit": {
+    "points": 807,
+    "moveMm": {
+     "mean": 0.503,
+     "most": 2.495
+    }
+   }
+  },
+  "edgesFlipped": 275,
+  "liningsUnder": {
+   "rows": "18932:26130",
+   "underMm": 1.5,
+   "points": 162,
+   "moveMm": {
+    "mean": 0.701,
+    "most": 4.566
+   }
+  },
+  "movesEased": {
+   "rounds": 4,
+   "points": 1199,
+   "changeMm": {
+    "mean": 1.474,
+    "most": 7.988
+   }
+  },
+  "trianglesWithNoAreaGone": 0,
+  "split": {
+   "rounds": [
+    {
+     "edgesOverTheChord": 149,
+     "edgesSplit": 149,
+     "newPoints": 168,
+     "trianglesCut": 182,
+     "ofThemNotSkin": 33,
+     "farthestMiddleMm": 3.486
+    },
+    {
+     "edgesOverTheChord": 173,
+     "edgesSplit": 120,
+     "newPoints": 132,
+     "trianglesCut": 149,
+     "ofThemNotSkin": 48,
+     "farthestMiddleMm": 3.052
+    }
+   ],
+   "newPoints": 300,
+   "newTriangles": 398
+  },
+  "skinInTheBoxAfter": {
+   "points": 1458,
+   "pointsOffHisSurfaceMm": {
+    "mean": 0.268,
+    "p95": 1.799,
+    "most": 21.694
+   },
+   "triangles": 1953,
+   "middlesOffHisSurfaceMm": {
+    "mean": 0.243,
+    "p95": 0.676,
+    "most": 19.629
+   }
+  },
+  "normalsSetToHis": {
+   "points": 1243,
+   "ofTheOldPointsAgainstHisBefore": 162,
+   "laidSkinPoints": 196
+  },
+  "trianglesAgainstHisSurface": {
+   "own": 136,
+   "laid": 4,
+   "what": "cut",
+   "stayAsTheirGoingLeavesAHole": 8,
+   "ofThemWoundTheOtherWay": 0
+  },
+  "colourPicture": {
+   "trianglesReadAgain": 1488,
+   "texelsReadAgain": 64396,
+   "changeOf255": {
+    "mean": 2.79,
+    "p95": 9.0,
+    "most": 142
+   },
+   "written": "JPEG"
+  },
+  "normalPicture": {
+   "how": "baked from his surface",
+   "triangles": 1353,
+   "texels": 63343,
+   "changeOf255": {
+    "mean": 28.12,
+    "p95": 106.0,
+    "most": 250
+   },
+   "written": "JPEG"
+  },
+  "bytes": 9947972,
+  "sha256": "6f6d5011de6e0e8b68cdb08775702e8fe536870a985a796cd2dec2983857c3f8"
+ },
+ "lipsPointAfterSkinLay": {
+  "tool": "lips_point.py",
+  "file": "donnie-head.film.glb",
+  "sha256Before": "6f6d5011de6e0e8b68cdb08775702e8fe536870a985a796cd2dec2983857c3f8",
+  "drawsThatCarryTheLipShapes": [
+   "head"
+  ],
+  "readingBeforeMm": [
+   -1.121,
+   -89.487,
+   39.779
+  ],
+  "lipsBefore": {
+   "mouthRollUpper": {
+    "points": 1584,
+    "mostMoveMm": 6.127,
+    "meanMm": [
+     -1.954,
+     -75.188,
+     25.285
+    ],
+    "pointsWithin10In100OfTheMark": 451
+   },
+   "mouthRollLower": {
+    "points": 361,
+    "mostMoveMm": 3.622,
+    "meanMm": [
+     -0.288,
+     -103.787,
+     24.766
+    ],
+    "pointsWithin10In100OfTheMark": 154
+   }
+  },
+  "sha256": "717511d4505ec056528cfe9789b74b2b0d94910aa71d8e9328cda9f57a9dce2f",
+  "atMm": [
+   -1.396,
+   -90.075
+  ],
+  "bandOfTheMark": 0.1,
+  "readingMm": [
+   -1.372,
+   -89.98,
+   39.779
+  ],
+  "offTheAskedPlaceMm": 0.098,
+  "lips": {
+   "mouthRollUpper": {
+    "points": 1589,
+    "mostMoveMm": 6.127,
+    "meanMm": [
+     -2.071,
+     -75.245,
+     25.237
+    ],
+    "pointsWithin10In100OfTheMark": 451
+   },
+   "mouthRollLower": {
+    "points": 357,
+    "mostMoveMm": 3.622,
+    "meanMm": [
+     -0.672,
+     -104.714,
+     24.449
+    ],
+    "pointsWithin10In100OfTheMark": 154
+   }
+  },
+  "pointsChanged": 37,
+  "mostChangeOfAMoveMm": 0.1778,
+  "changed": [
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 10567,
+    "atMm": [
+     -16.43,
+     -114.95,
+     19.38
+    ],
+    "moveWasMm": 1.7747,
+    "moveIsMm": 1.8472,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 12473,
+    "atMm": [
+     -16.43,
+     -114.95,
+     19.38
+    ],
+    "moveWasMm": 1.7747,
+    "moveIsMm": 1.8472,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 11815,
+    "atMm": [
+     18.21,
+     -95.68,
+     22.56
+    ],
+    "moveWasMm": 1.8464,
+    "moveIsMm": 1.7747,
+    "what": "leaves the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 13434,
+    "atMm": [
+     18.21,
+     -95.68,
+     22.56
+    ],
+    "moveWasMm": 1.8464,
+    "moveIsMm": 1.7747,
+    "what": "leaves the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 836,
+    "atMm": [
+     -20.5,
+     -111.29,
+     23.56
+    ],
+    "moveWasMm": 1.8086,
+    "moveIsMm": 1.8472,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 12619,
+    "atMm": [
+     -5.65,
+     -117.24,
+     19.61
+    ],
+    "moveWasMm": 1.7606,
+    "moveIsMm": 1.8472,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 12627,
+    "atMm": [
+     -5.65,
+     -117.24,
+     19.61
+    ],
+    "moveWasMm": 1.7606,
+    "moveIsMm": 1.8472,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 10487,
+    "atMm": [
+     12.81,
+     -96.59,
+     24.21
+    ],
+    "moveWasMm": 1.8472,
+    "moveIsMm": 1.7747,
+    "what": "leaves the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 11824,
+    "atMm": [
+     12.81,
+     -96.59,
+     24.21
+    ],
+    "moveWasMm": 1.8472,
+    "moveIsMm": 1.7747,
+    "what": "leaves the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 13851,
+    "atMm": [
+     13.26,
+     -114.87,
+     19.36
+    ],
+    "moveWasMm": 1.7992,
+    "moveIsMm": 1.8472,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 14319,
+    "atMm": [
+     13.26,
+     -114.87,
+     19.36
+    ],
+    "moveWasMm": 1.7992,
+    "moveIsMm": 1.8472,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollUpper",
+    "draw": "head",
+    "point": 12803,
+    "atMm": [
+     -38.61,
+     -93.27,
+     10.34
+    ],
+    "moveWasMm": 3.0088,
+    "moveIsMm": 3.1249,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollUpper",
+    "draw": "head",
+    "point": 12808,
+    "atMm": [
+     -38.61,
+     -93.27,
+     10.34
+    ],
+    "moveWasMm": 3.0088,
+    "moveIsMm": 3.1249,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollUpper",
+    "draw": "head",
+    "point": 12813,
+    "atMm": [
+     -38.61,
+     -93.27,
+     10.34
+    ],
+    "moveWasMm": 3.0088,
+    "moveIsMm": 3.1249,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 10490,
+    "atMm": [
+     10.21,
+     -96.98,
+     24.86
+    ],
+    "moveWasMm": 1.8472,
+    "moveIsMm": 1.7747,
+    "what": "leaves the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 13459,
+    "atMm": [
+     10.21,
+     -96.98,
+     24.86
+    ],
+    "moveWasMm": 1.8472,
+    "moveIsMm": 1.7747,
+    "what": "leaves the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 11769,
+    "atMm": [
+     -6.49,
+     -97.51,
+     25.62
+    ],
+    "moveWasMm": 1.816,
+    "moveIsMm": 1.7747,
+    "what": "leaves the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 12170,
+    "atMm": [
+     -6.49,
+     -97.51,
+     25.62
+    ],
+    "moveWasMm": 1.816,
+    "moveIsMm": 1.7747,
+    "what": "leaves the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 1551,
+    "atMm": [
+     10.2,
+     -91.41,
+     32.92
+    ],
+    "moveWasMm": 1.8331,
+    "moveIsMm": 1.7747,
+    "what": "leaves the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 1606,
+    "atMm": [
+     6.69,
+     -91.39,
+     33.4
+    ],
+    "moveWasMm": 1.8408,
+    "moveIsMm": 1.7747,
+    "what": "leaves the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 1547,
+    "atMm": [
+     12.87,
+     -91.35,
+     32.19
+    ],
+    "moveWasMm": 1.8472,
+    "moveIsMm": 1.7747,
+    "what": "leaves the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 1552,
+    "atMm": [
+     0.03,
+     -91.06,
+     32.56
+    ],
+    "moveWasMm": 1.8397,
+    "moveIsMm": 1.7747,
+    "what": "leaves the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 11319,
+    "atMm": [
+     -0.82,
+     -96.04,
+     26.78
+    ],
+    "moveWasMm": 1.8169,
+    "moveIsMm": 1.7747,
+    "what": "leaves the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 10605,
+    "atMm": [
+     -1.78,
+     -117.27,
+     19.77
+    ],
+    "moveWasMm": 1.775,
+    "moveIsMm": 1.8472,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollUpper",
+    "draw": "head",
+    "point": 12506,
+    "atMm": [
+     -39.52,
+     -93.65,
+     9.25
+    ],
+    "moveWasMm": 3.0255,
+    "moveIsMm": 3.1249,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollUpper",
+    "draw": "head",
+    "point": 12800,
+    "atMm": [
+     -39.52,
+     -93.65,
+     9.25
+    ],
+    "moveWasMm": 3.0255,
+    "moveIsMm": 3.1249,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 11773,
+    "atMm": [
+     -11.54,
+     -97.04,
+     24.56
+    ],
+    "moveWasMm": 1.8376,
+    "moveIsMm": 1.7747,
+    "what": "leaves the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 11810,
+    "atMm": [
+     -11.54,
+     -97.04,
+     24.56
+    ],
+    "moveWasMm": 1.8376,
+    "moveIsMm": 1.7747,
+    "what": "leaves the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 10578,
+    "atMm": [
+     -13.18,
+     -117.05,
+     18.82
+    ],
+    "moveWasMm": 1.6694,
+    "moveIsMm": 1.8472,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 10739,
+    "atMm": [
+     -13.18,
+     -117.05,
+     18.82
+    ],
+    "moveWasMm": 1.6694,
+    "moveIsMm": 1.8472,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 10427,
+    "atMm": [
+     -18.76,
+     -94.38,
+     22.84
+    ],
+    "moveWasMm": 1.8167,
+    "moveIsMm": 1.7747,
+    "what": "leaves the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 1460,
+    "atMm": [
+     -12.04,
+     -91.0,
+     31.58
+    ],
+    "moveWasMm": 1.8464,
+    "moveIsMm": 1.7747,
+    "what": "leaves the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 12472,
+    "atMm": [
+     -20.24,
+     -114.33,
+     18.57
+    ],
+    "moveWasMm": 1.7573,
+    "moveIsMm": 1.8472,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 13996,
+    "atMm": [
+     6.02,
+     -117.14,
+     19.29
+    ],
+    "moveWasMm": 1.6974,
+    "moveIsMm": 1.8472,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 14067,
+    "atMm": [
+     6.02,
+     -117.14,
+     19.29
+    ],
+    "moveWasMm": 1.6974,
+    "moveIsMm": 1.8472,
+    "what": "joins the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 1549,
+    "atMm": [
+     19.11,
+     -92.53,
+     30.82
+    ],
+    "moveWasMm": 1.8871,
+    "moveIsMm": 1.7747,
+    "what": "leaves the lip"
+   },
+   {
+    "shape": "mouthRollLower",
+    "draw": "head",
+    "point": 10609,
+    "atMm": [
+     2.16,
+     -117.22,
+     19.61
+    ],
+    "moveWasMm": 1.759,
+    "moveIsMm": 1.8472,
+    "what": "joins the lip"
+   }
+  ]
  }
 }
