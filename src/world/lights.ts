@@ -89,6 +89,70 @@ export const MEN_SKIN_GRADE: Readonly<Record<"sal" | "vince" | "donnie", MenSkin
   },
 };
 
+export interface MenBodySkinGradeSpec {
+  /** Linear albedo multiplier `[r, g, b]` for hands and neck. */
+  readonly grade: readonly [number, number, number];
+  /** Minimum surface roughness so rough & film specular stay matched. */
+  readonly roughMin: number;
+  /** Lamp-scaled indirect shadow bounce `[r, g, b]` when directDiffuse is low (zero at lamp=0). */
+  readonly shadowBounce: readonly [number, number, number];
+  readonly shadowLo: number;
+  readonly shadowHi: number;
+  /** Soft-knee highlight compression (`capStart`, `capKnee`; 0 disables). */
+  readonly capStart: number;
+  readonly capKnee: number;
+  /** Optional film-vs-rough albedo compensation on `rough` vertex-colored `*_painted` draws. */
+  readonly roughComp: readonly [number, number, number];
+}
+
+/**
+ * B1332 (3): carries the men's skin grade to their hands and necks on both tiers
+ * (`sal_clay_skin`, `vince_clay_skin`/`vince_painted`, `donnie_clay_skin`/`donnie_painted`).
+ * On `*_painted` rough draws, a strict vertex-color skin mask isolates hands/neck from clothes.
+ */
+export const MEN_BODY_SKIN_GRADE: Readonly<Record<"sal" | "vince" | "donnie", MenBodySkinGradeSpec>> = {
+  sal: {
+    grade: [1.58, 2.26, 2.50],
+    roughMin: 0.94,
+    shadowBounce: [0.52, 0.72, 1.15],
+    shadowLo: 0.01,
+    shadowHi: 0.16,
+    capStart: 0,
+    capKnee: 0,
+    roughComp: [1.0, 0.96, 0.95],
+  },
+  vince: {
+    grade: [0.71, 0.79, 1.05],
+    roughMin: 0.94,
+    shadowBounce: [0.92, 0.78, 0.88],
+    shadowLo: 0.02,
+    shadowHi: 0.36,
+    capStart: 0.120,
+    capKnee: 0.055,
+    roughComp: [1.04, 0.96, 0.90],
+  },
+  donnie: {
+    grade: [0.65, 0.72, 0.76],
+    roughMin: 0.94,
+    shadowBounce: [0.45, 0.30, 0.36],
+    shadowLo: 0.01,
+    shadowHi: 0.28,
+    capStart: 0.04,
+    capKnee: 0.068,
+    roughComp: [0.88, 0.86, 0.82],
+  },
+};
+
+export const MEN_BODY_SKIN_MATS: Readonly<Record<string, { man: "sal" | "vince" | "donnie"; painted: boolean }>> = {
+  sal_clay_skin: { man: "sal", painted: false },
+  vince_clay_skin: { man: "vince", painted: false },
+  "vince.built.clay": { man: "vince", painted: false },
+  vince_painted: { man: "vince", painted: true },
+  donnie_clay_skin: { man: "donnie", painted: false },
+  "donnie.built.clay": { man: "donnie", painted: false },
+  donnie_painted: { man: "donnie", painted: true },
+};
+
 const manKeyOfHead = (obj: THREE.Object3D): "sal" | "vince" | "donnie" | null => {
   let cur: THREE.Object3D | null = obj;
   while (cur) {
@@ -285,6 +349,20 @@ export const HAND_FILL_NAMES: ReadonlySet<string> = new Set([
   "right_cuff_button",
 ]);
 
+/** Player-hand skin mesh names (clay skin on `film`, or `_part === 0` on `rough`) that receive the B1332 (2) skin lift. */
+export const HAND_SKIN_NAMES: ReadonlySet<string> = new Set([
+  "left_hand",
+  "right_hand",
+  "left_hand_clay",
+  "right_hand_clay",
+]);
+
+/** B1332 (2): Unified player-hand skin lift & de-orange grade (identical on `rough` `_part < 0.5` and `film` clay meshes). */
+export const PLAYER_HAND_SKIN_GRADE = {
+  desat: 0.34,
+  scale: [2.15, 2.25, 2.38] as readonly [number, number, number],
+} as const;
+
 /** Player-hand denim cuff mesh names without `_part` (`film` tier) that receive the cuff lift directly. */
 export const HAND_CUFF_LIFT_NAMES: ReadonlySet<string> = new Set([
   "left_denim_cuff",
@@ -359,6 +437,9 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   const menHandsSeen = new WeakSet<THREE.Material>();
   let menHandsTaggedCount = 0;
   let menHandsScanCalls = 0;
+  const heldCardSeen = new WeakSet<THREE.Material>();
+  let heldCardTaggedCount = 0;
+  let heldCardScanCalls = 0;
   const uMenHandsTint = { value: 0 };
   const HEAD_WRAP_BY_MAT: Record<string, number> = {
     donnie_clay_face: 0.05,
@@ -541,10 +622,15 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
           handSeen.add(mat);
           handTaggedCount++;
           const hasPartAttr = Boolean(m.geometry?.attributes?._part);
+          const isSkin = HAND_SKIN_NAMES.has(o.name);
+          const [hsR, hsG, hsB] = PLAYER_HAND_SKIN_GRADE.scale;
+          const hsDesat = PLAYER_HAND_SKIN_GRADE.desat;
+          const skinLiftGlsl = `float sY = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(sY), ${hsDesat.toFixed(4)}) * vec3(${hsR.toFixed(4)}, ${hsG.toFixed(4)}, ${hsB.toFixed(4)});`;
           const prevCompile = mat.onBeforeCompile;
           const prevKey = mat.customProgramCacheKey?.bind(mat);
           mat.customProgramCacheKey = () =>
-            `${prevKey ? prevKey() : ""}|${isCuff && !hasPartAttr ? "handCuffLiftV1" : `handFillV1${hasPartAttr ? "|sleeveV1" : ""}`}`;
+            `${prevKey ? prevKey() : ""}|${isCuff && !hasPartAttr ? "handCuffLiftV1" : `handFillV1${hasPartAttr ? "|sleeveV1|skinLiftV1" : isSkin ? "|skinLiftV1" : ""}`}`;
           mat.onBeforeCompile = (shader, renderer) => {
             prevCompile?.(shader, renderer);
             shader.uniforms.uHandFillColor = uHandFillColor;
@@ -557,9 +643,13 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
                 .replace(
                   "#include <map_fragment>",
                   `#include <map_fragment>
-if (vHandPart > 0.5 && vHandPart < 1.5 && dot(uHandFillColor, vec3(1.0)) > 0.0001) {
-  float cY = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
-  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(cY), 0.18) * vec3(1.65, 2.20, 2.00);
+if (dot(uHandFillColor, vec3(1.0)) > 0.0001) {
+  if (vHandPart < 0.5) {
+    ${skinLiftGlsl}
+  } else if (vHandPart > 0.5 && vHandPart < 1.5) {
+    float cY = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(cY), 0.18) * vec3(1.65, 2.20, 2.00);
+  }
 }`,
                 )
                 .replace(
@@ -602,15 +692,23 @@ if (dot(uHandFillColor, vec3(1.0)) > 0.0001) {
 }`,
                 );
             } else {
-              shader.fragmentShader = shader.fragmentShader
-                .replace(
-                  "#include <common>",
-                  "#include <common>\nuniform vec3 uHandFillColor;",
-                )
-                .replace(
-                  "#include <lights_fragment_end>",
-                  "#include <lights_fragment_end>\n{\n  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n  float hfShadow = smoothstep(0.28, 0.04, hfDirectY);\n  float hfView = clamp(normal.z, 0.0, 1.0);\n  reflectedLight.indirectDiffuse += diffuseColor.rgb * uHandFillColor * (hfShadow * (0.45 + 0.55 * hfView));\n}",
+              let frag = shader.fragmentShader.replace(
+                "#include <common>",
+                "#include <common>\nuniform vec3 uHandFillColor;",
+              );
+              if (isSkin) {
+                frag = frag.replace(
+                  "#include <map_fragment>",
+                  `#include <map_fragment>
+if (dot(uHandFillColor, vec3(1.0)) > 0.0001) {
+  ${skinLiftGlsl}
+}`,
                 );
+              }
+              shader.fragmentShader = frag.replace(
+                "#include <lights_fragment_end>",
+                "#include <lights_fragment_end>\n{\n  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n  float hfShadow = smoothstep(0.28, 0.04, hfDirectY);\n  float hfView = clamp(normal.z, 0.0, 1.0);\n  reflectedLight.indirectDiffuse += diffuseColor.rgb * uHandFillColor * (hfShadow * (0.45 + 0.55 * hfView));\n}",
+              );
             }
           };
           mat.needsUpdate = true;
@@ -750,7 +848,7 @@ if (dot(uHandFillColor, vec3(1.0)) > 0.0001) {
     } else {
       uSalRimColor.value.set(0, 0, 0);
     }
-    if (!SAL_HAND_OFF && salHandTaggedCount < 2 && (salHandScanCalls < 4 || salHandScanCalls % 30 === 0)) {
+    if (!MEN_GRADE_OFF && salHandTaggedCount < 6 && (salHandScanCalls < 4 || salHandScanCalls % 30 === 0)) {
       let rootObj: THREE.Object3D = parent;
       while (rootObj.parent) rootObj = rootObj.parent;
       rootObj.traverse((o) => {
@@ -758,20 +856,71 @@ if (dot(uHandFillColor, vec3(1.0)) > 0.0001) {
         const m = o as THREE.Mesh;
         const mats = Array.isArray(m.material) ? m.material : [m.material];
         for (const mat of mats) {
-          if (!mat || salHandSeen.has(mat) || mat.name !== "sal_clay_skin") continue;
+          if (!mat || salHandSeen.has(mat)) continue;
+          const entry = MEN_BODY_SKIN_MATS[mat.name];
+          if (!entry) continue;
           salHandSeen.add(mat);
           salHandTaggedCount++;
+          const spec = MEN_BODY_SKIN_GRADE[entry.man];
+          const isRoughTier = frame.tier === "rough";
+          const isDonniePainted = entry.man === "donnie" && entry.painted;
+          const gr = spec.grade[0] * (isRoughTier && !isDonniePainted ? spec.roughComp[0] : 1);
+          const gg = spec.grade[1] * (isRoughTier && !isDonniePainted ? spec.roughComp[1] : 1);
+          const gb = spec.grade[2] * (isRoughTier && !isDonniePainted ? spec.roughComp[2] : 1);
+          const [sbr, sbg, sbb] = spec.shadowBounce;
           const prevCompile = mat.onBeforeCompile;
           const prevKey = mat.customProgramCacheKey?.bind(mat);
-          mat.customProgramCacheKey = () => `${prevKey ? prevKey() : ""}|salHandV1`;
+          mat.customProgramCacheKey = () =>
+            `${prevKey ? prevKey() : ""}|menBodySkinV3:${entry.man}:${entry.painted ? "p" : "c"}:${isRoughTier ? "r" : "f"}`;
           mat.onBeforeCompile = (shader, renderer) => {
             prevCompile?.(shader, renderer);
-            shader.uniforms.uSalHandTint = uSalHandTint;
+            shader.uniforms.uBodySkinLamp = uHeadFeltLamp;
+            shader.vertexShader = shader.vertexShader
+              .replace("#include <common>", "#include <common>\nvarying vec3 vBodySkinWorldPos;\nvarying float vBodySkinWorldNY;")
+              .replace(
+                "#include <worldpos_vertex>",
+                "#include <worldpos_vertex>\n{\n  vec4 bsWp = vec4(transformed, 1.0);\n  #ifdef USE_INSTANCING\n    bsWp = instanceMatrix * bsWp;\n  #endif\n  vBodySkinWorldPos = (modelMatrix * bsWp).xyz;\n  vBodySkinWorldNY = normalize(mat3(modelMatrix) * objectNormal).y;\n}",
+              );
+            const maskExpr = entry.painted
+              ? "float bsMask = smoothstep(0.54, 0.60, diffuseColor.r) * smoothstep(0.20, 0.25, diffuseColor.r - diffuseColor.g) * smoothstep(0.30, 0.36, diffuseColor.r - diffuseColor.b);"
+              : "float bsMask = 1.0;";
+            const donnieCompExpr = isDonniePainted
+              ? `vec3 bsGrade = vec3(${gr.toFixed(4)}, ${gg.toFixed(4)}, ${gb.toFixed(4)}) * mix(vec3(1.16, 1.02, 1.02), vec3(${spec.roughComp[0].toFixed(4)}, ${spec.roughComp[1].toFixed(4)}, ${spec.roughComp[2].toFixed(4)}), smoothstep(0.94, 1.02, vBodySkinWorldPos.y));`
+              : `vec3 bsGrade = vec3(${gr.toFixed(4)}, ${gg.toFixed(4)}, ${gb.toFixed(4)});`;
+            const upExpr =
+              entry.man === "donnie"
+                ? "float bsUp = smoothstep(0.24, 0.04, vBodySkinWorldPos.z) * bsNearFelt;"
+                : "float bsUp = smoothstep(0.32, 0.72, vBodySkinWorldNY) * bsNearFelt;";
+            const bounceSide = entry.man === "donnie" ? " * (1.0 - bsUp)" : "";
+            const capSnippet =
+              spec.capKnee > 0
+                ? `\n  if (bsSkinMask > 0.001) {\n    vec3 bsTot = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;\n    float bsY = dot(bsTot, vec3(0.2126, 0.7152, 0.0722));\n    if (bsUp > 0.001 && bsY > ${spec.capStart.toFixed(4)}) {\n      float bsEx = bsY - ${spec.capStart.toFixed(4)};\n      float bsNew = ${spec.capStart.toFixed(4)} + (bsEx * ${spec.capKnee.toFixed(4)}) / (${spec.capKnee.toFixed(4)} + bsEx);\n      float bsCapScale = mix(1.0, bsNew / max(bsY, 0.0001), bsUp * bsSkinMask);\n      reflectedLight.directDiffuse *= bsCapScale;\n      reflectedLight.indirectDiffuse *= bsCapScale;\n    }\n  }`
+                : "";
+            const donnieHandLift =
+              entry.man === "donnie"
+                ? "\n    float bsDonnieL = (1.0 - bsUp) * bsNearFelt * bsSkinMask;\n    vec3 bsDonnieLScale = mix(vec3(1.0), vec3(2.08, 1.26, 1.58), bsDonnieL);\n    reflectedLight.directDiffuse *= bsDonnieLScale;\n    reflectedLight.indirectDiffuse *= bsDonnieLScale;"
+                : "";
             shader.fragmentShader = shader.fragmentShader
-              .replace("#include <common>", "#include <common>\nuniform float uSalHandTint;")
+              .replace("#include <common>", "#include <common>\nuniform vec3 uBodySkinLamp;\nvarying vec3 vBodySkinWorldPos;\nvarying float vBodySkinWorldNY;\nfloat bsSkinMask = 0.0;")
+              .replace(
+                "#include <color_fragment>",
+                [
+                  "#include <color_fragment>",
+                  "{",
+                  `  ${maskExpr}`,
+                  "  bsSkinMask = bsMask;",
+                  `  ${donnieCompExpr}`,
+                  "  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * bsGrade, bsMask);",
+                  "}",
+                ].join("\n"),
+              )
+              .replace(
+                "#include <roughnessmap_fragment>",
+                `#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, max(roughnessFactor, ${spec.roughMin.toFixed(4)}), bsSkinMask);`,
+              )
               .replace(
                 "#include <lights_fragment_end>",
-                "#include <lights_fragment_end>\n{\n  if (uSalHandTint > 0.0001) {\n    vec3 shScale = mix(vec3(1.0), vec3(0.890, 1.020, 1.360), uSalHandTint);\n    reflectedLight.directDiffuse *= shScale;\n    reflectedLight.indirectDiffuse *= shScale;\n  }\n}",
+                `#include <lights_fragment_end>\n{\n  if (bsSkinMask > 0.001) {\n    float bsDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n    float bsShadow = smoothstep(${spec.shadowHi.toFixed(4)}, ${spec.shadowLo.toFixed(4)}, bsDirectY);\n    float bsNearFelt = smoothstep(1.02, 0.94, vBodySkinWorldPos.y);\n    ${upExpr}${donnieHandLift}\n    reflectedLight.indirectDiffuse += diffuseColor.rgb * (uBodySkinLamp * vec3(${sbr.toFixed(4)}, ${sbg.toFixed(4)}, ${sbb.toFixed(4)})) * (bsShadow * bsNearFelt * bsSkinMask${bounceSide});${capSnippet}\n  }\n}`,
               );
           };
           mat.needsUpdate = true;
@@ -846,6 +995,42 @@ if (dot(uHandFillColor, vec3(1.0)) > 0.0001) {
     }
     menHandsScanCalls++;
     uMenHandsTint.value = !MEN_HANDS_OFF && now.lamp > 0 ? Math.min(1, now.lamp) : 0;
+    if (heldCardTaggedCount < 3 && (heldCardScanCalls < 4 || heldCardScanCalls % 30 === 0)) {
+      let rootObj: THREE.Object3D = parent;
+      while (rootObj.parent) rootObj = rootObj.parent;
+      rootObj.traverse((o) => {
+        if (!(o as THREE.Mesh).isMesh || o.name !== "every card") return;
+        const m = o as THREE.Mesh;
+        const mats = Array.isArray(m.material) ? m.material : [m.material];
+        for (const mat of mats) {
+          if (!mat || heldCardSeen.has(mat)) continue;
+          heldCardSeen.add(mat);
+          heldCardTaggedCount++;
+          const prevCompile = mat.onBeforeCompile;
+          const prevKey = mat.customProgramCacheKey?.bind(mat);
+          mat.customProgramCacheKey = () => `${prevKey ? prevKey() : ""}|heldCardYouV1`;
+          mat.onBeforeCompile = (shader, renderer) => {
+            prevCompile?.(shader, renderer);
+            shader.uniforms.uHeldCardFillYou = HELD_CARD_FILL_YOU_UNIFORM;
+            shader.uniforms.uHeldCardFillYouFrom = HELD_CARD_FILL_YOU_FROM_UNIFORM;
+            shader.vertexShader = shader.vertexShader
+              .replace("#include <common>", "#include <common>\nvarying vec3 vHeldCardWorldPos;\nvarying vec3 vHeldCardWorldNormal;")
+              .replace(
+                "#include <worldpos_vertex>",
+                "#include <worldpos_vertex>\n{\n  vec4 hcWp = vec4(transformed, 1.0);\n  vec3 hcWn = objectNormal;\n  #ifdef USE_INSTANCING\n    hcWp = instanceMatrix * hcWp;\n    hcWn = mat3(instanceMatrix) * hcWn;\n  #endif\n  vHeldCardWorldPos = (modelMatrix * hcWp).xyz;\n  vHeldCardWorldNormal = normalize(mat3(modelMatrix) * hcWn);\n}",
+              );
+            shader.fragmentShader = shader.fragmentShader
+              .replace("#include <common>", "#include <common>\nuniform vec3 uHeldCardFillYou;\nuniform vec3 uHeldCardFillYouFrom;\nvarying vec3 vHeldCardWorldPos;\nvarying vec3 vHeldCardWorldNormal;")
+              .replace(
+                "#include <lights_fragment_end>",
+                "#include <lights_fragment_end>\n{\n  float hcRaised = smoothstep(0.90, 0.96, vHeldCardWorldPos.y) * smoothstep(0.18, 0.30, vHeldCardWorldPos.z);\n  float hcFacing = smoothstep(0.05, 0.35, vHeldCardWorldNormal.z);\n  float hcFaceUv = 1.0;\n  #ifdef USE_MAP\n    hcFaceUv = step(0.33, vMapUv.y);\n  #endif\n  float hcMask = hcRaised * hcFacing * hcFaceUv;\n  if (hcMask > 0.001) {\n    vec3 hcDir = normalize(uHeldCardFillYouFrom - vHeldCardWorldPos);\n    float hcGrad = 0.72 + 0.28 * clamp(dot(normalize(vHeldCardWorldNormal), hcDir), 0.0, 1.0);\n    reflectedLight.indirectDiffuse += diffuseColor.rgb * uHeldCardFillYou * (hcMask * hcGrad * 0.26);\n  }\n}",
+              );
+          };
+          mat.needsUpdate = true;
+        }
+      });
+    }
+    heldCardScanCalls++;
   };
   return { group, lamp, wide, men, neon, eyePoint, set };
 };

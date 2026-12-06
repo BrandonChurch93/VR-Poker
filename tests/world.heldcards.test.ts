@@ -74,4 +74,32 @@ describe("B1292 (4) / B1280 (3) held-card fills and player hand cuff lift", () =
       expect(mats[name].customProgramCacheKey()).not.toContain("handCuffLiftV1");
     }
   });
+
+  it("B1352 (1): injects heldCardYouV1 on 'every card' gated to player-held card faces (raised y, +z, face UV > 0.33)", () => {
+    const scene = new THREE.Group();
+    const cardMat = new THREE.MeshStandardMaterial({ name: "table_card_mat" });
+    const cardMesh = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.001, 0.09), cardMat);
+    cardMesh.name = "every card";
+    const feltMat = new THREE.MeshStandardMaterial({ name: "felt_mat" });
+    const feltMesh = new THREE.Mesh(new THREE.BoxGeometry(1, 0.01, 1), feltMat);
+    feltMesh.name = "tablefelt";
+    scene.add(cardMesh, feltMesh);
+
+    const lights = buildLights(scene, [1.2, 2.0, -1.9]);
+    lights.set(now(1), frame("film"));
+
+    expect(cardMat.customProgramCacheKey?.()).toContain("heldCardYouV1");
+    expect(feltMat.customProgramCacheKey?.()).not.toContain("heldCardYouV1");
+
+    const shader = {
+      uniforms: {} as Record<string, { value: unknown }>,
+      vertexShader: "#include <common>\n#include <worldpos_vertex>",
+      fragmentShader: "#include <common>\n#include <lights_fragment_end>",
+    };
+    cardMat.onBeforeCompile(shader as never, {} as never);
+    expect(shader.uniforms.uHeldCardFillYou).toBe(HELD_CARD_FILL_YOU_UNIFORM);
+    expect(shader.uniforms.uHeldCardFillYouFrom).toBe(HELD_CARD_FILL_YOU_FROM_UNIFORM);
+    expect(shader.fragmentShader).toContain("smoothstep(0.90, 0.96, vHeldCardWorldPos.y)");
+    expect(shader.fragmentShader).toContain("step(0.33, vMapUv.y)");
+  });
 });
