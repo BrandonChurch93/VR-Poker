@@ -39,6 +39,13 @@
 //   - THE SHOW'S TURN (the lead's B1066 (1)): a card the game turns face up where it lies in a man's row
 //     turns over SHOW_TURN_TICKS ticks, not in one. Its own test below (seed 5: Donnie's five at tick 52212,
 //     180.0 degrees in one tick before).
+//   - THE SHOW'S TURN IS TO THE SEAT (the lead's B1193 (1)): from the second tick of the turn the player sees
+//     the cards' faces, not their backs (the face's side is turned to the player's eyes, `eyesOf("You")`):
+//     held in the show's test for the case of the night (Donnie's, seed 5) and in closed form for Vince's and
+//     Donnie's rows, every slot. MEASURED before the sign by seat (5998bc4d): Donnie's five showed their
+//     backs to the seat at the turn's ticks 2 to 5. Sal's cards lie with their long side on the line to the
+//     seat and turn about it, so their faces swing across that line: seen from the seat from the tick held
+//     in the closed form's test, not from the second.
 //     WHY THE TURN ABOUT THE NORMAL IS CUT WHERE IT IS (cards.ts, `faceTurnOf`): for a card not turned face up
 //     it is taken between -90 and 270 degrees (Sal's reads 140 to 200, Vince's and Donnie's -40 to 60: the
 //     shorter way would flip for Sal from one tick to the next as his hand moves); for a card the game has
@@ -86,6 +93,7 @@ import { FACE_AWAY_DEGREES, FACE_BACK_DEGREES, SEAT_HEAD_PLACES, faceToSeat } fr
 import { readTheList } from "../src/sound/testing/listread";
 import { FAN_WAY_TICKS, SHOW_TURN_TICKS, rowCardPose, showTurnPose, wayFromOf, wayShareOf } from "../src/scenes/table/cards";
 import { kindOf, qTurn } from "../src/scenes/table/kinds";
+import { eyesOf } from "../src/scenes/table/layout";
 import { drawnOnMove } from "../src/scenes/table/onmove";
 import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
 import { joinVince } from "../src/scenes/vince/built/man";
@@ -653,6 +661,10 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
       let lowest = Infinity;
       let highest = 0;
       const faceY = new Map<string, number[]>();
+      // B1193 (1): cards whose back, not face, is to the player's eyes from the second tick of the turn on.
+      const eyes = new THREE.Vector3(...eyesOf("You"));
+      const backs: string[] = [];
+      let leastToSeat = Infinity;
       const READ_TICKS = SHOW_TURN_TICKS + 8;
       for (let i = 0; i < READ_TICKS + 1; i++) {
         night.engine.step(1);
@@ -683,12 +695,20 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
             }
           }
           was.set(id, q);
+          if ((turnedOn.get(id) ?? 0) >= 2) {
+            // The face's side (the card's own +y) against the line from the card's middle to the eyes.
+            const toEyes = eyes.clone().sub(new THREE.Vector3(m.elements[12]!, m.elements[13]!, m.elements[14]!)).normalize();
+            const part = new THREE.Vector3(0, 1, 0).applyQuaternion(q).dot(toEyes);
+            leastToSeat = Math.min(leastToSeat, part);
+            if (!(part > 0)) backs.push(`${id} at tick ${world.tick} (the turn's tick ${turnedOn.get(id)}): ${((Math.acos(Math.max(-1, Math.min(1, part))) * 180) / Math.PI).toFixed(1)} degrees off the line to the eyes`);
+          }
         }
       }
       const ticksTurned = [...turnedOn.values()];
       console.log(
-        `MEASURED rough, seed ${seed}, the list read: at tick ${tick} ${ids.length} cards of ${man}'s (${ids.join(", ")}) are turned face up where they lay in his row; drawn at every tick from tick ${tick - 1} to ${world.tick}: the most a card turned in one tick ${most.toFixed(1)} degrees (${mostAt}); each turned on ${Math.min(...ticksTurned)} to ${Math.max(...ticksTurned)} ticks; its middle off its slot's place on the felt ${(offPlace * 1000).toFixed(2)} mm at the most; its lowest corner ${(lowest * 1000).toFixed(2)} mm from the felt at the lowest; its middle ${(highest * 1000).toFixed(1)} mm over the felt at the highest`,
+        `MEASURED rough, seed ${seed}, the list read: at tick ${tick} ${ids.length} cards of ${man}'s (${ids.join(", ")}) are turned face up where they lay in his row; drawn at every tick from tick ${tick - 1} to ${world.tick}: the most a card turned in one tick ${most.toFixed(1)} degrees (${mostAt}); each turned on ${Math.min(...ticksTurned)} to ${Math.max(...ticksTurned)} ticks; its middle off its slot's place on the felt ${(offPlace * 1000).toFixed(2)} mm at the most; its lowest corner ${(lowest * 1000).toFixed(2)} mm from the felt at the lowest; its middle ${(highest * 1000).toFixed(1)} mm over the felt at the highest; from the turn's second tick on, the back and not the face to the player's eyes at ${backs.length} card-ticks, the face's side ${((Math.acos(Math.max(-1, Math.min(1, leastToSeat))) * 180) / Math.PI).toFixed(1)} degrees off the line to the eyes at the most`,
       );
+      expect(backs, `${man}'s cards with the back to the player's eyes from the second tick of the show's turn`).toEqual([]);
       expect(ids.length, "cards turned").toBeGreaterThanOrEqual(1);
       expect(most, `the most a card turned in one tick: ${mostAt}`).toBeLessThanOrEqual(TURN_MOST_DEGREES);
       expect(Math.min(...ticksTurned), "ticks the turn took").toBeGreaterThanOrEqual(6);
@@ -732,5 +752,36 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
         expect(Math.hypot(b.p[0] - up.p[0], b.p[2] - up.p[2])).toBeLessThan(1e-9);
       }
     }
+  });
+
+  // B1193 (1), Dec 5, 2026: "Every man's cards turn their faces to the seat at the show from the second tick".
+  // Read on the turn's own rule, every slot of the row: is the face's side (the card's own +y) on the side of
+  // the player's eyes, seen from the card's middle. Vince's and Donnie's turn about a long side that lies
+  // across the line to the seat, so the sign by seat (cards.ts, `showTurnSign`) brings the faces to it: held
+  // from the second tick. Sal's long side lies on that line: no sign of a turn about it brings a face to the
+  // seat before the card is past upright; what it does is held as it is (from the fourth tick) and said.
+  // ALLOWED by the lead (B1206 (1), Dec 5, 2026): "a card that turns about its long side while that side lies
+  // on the line to the seat cannot show its face to the seat before it is past upright, whichever the sign."
+  // MEASURED here: faces to the player's eyes from the turn's tick Sal 4, Vince 1, Donnie 1 (of 7). A turn end
+  // over end for Sal's row is not written (a line for Review stop 3).
+  it("the show's turn is to the seat: from its second tick the face, not the back, of every card of Vince's and Donnie's rows is to the player's eyes; Sal's from the fourth", () => {
+    const eyes = new THREE.Vector3(...eyesOf("You"));
+    const firstSeen: Record<string, number> = {};
+    for (const man of MEN) {
+      let first = 1;
+      for (let k = 1; k <= SHOW_TURN_TICKS; k++) {
+        let all = true;
+        for (let slot = 0; slot < 5; slot++) {
+          const pose = showTurnPose(man, slot, k / SHOW_TURN_TICKS);
+          const face = new THREE.Vector3(0, 1, 0).applyQuaternion(new THREE.Quaternion(pose.q[0], pose.q[1], pose.q[2], pose.q[3]));
+          const part = face.dot(eyes.clone().sub(new THREE.Vector3(pose.p[0], pose.p[1], pose.p[2])).normalize());
+          if (!(part > 0)) all = false;
+          if (k >= (man === "Sal" ? 4 : 2)) expect(part, `${man}, slot ${slot}, the turn's tick ${k}: the face's side toward the player's eyes`).toBeGreaterThan(0);
+        }
+        if (!all) first = k + 1;
+      }
+      firstSeen[man] = first;
+    }
+    console.log(`MEASURED, the show's turn in closed form, every slot of the row: the faces are to the player's eyes from the turn's tick ${MEN.map((m) => `${m} ${firstSeen[m]}`).join(", ")} on (of ${SHOW_TURN_TICKS})`);
   });
 });

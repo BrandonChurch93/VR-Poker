@@ -761,16 +761,32 @@ export const fanWayPose = (row: Pose, inHand: Pose, share: number, holdL: Readon
 export const SHOW_TURN_TICKS = 7;
 const CARD_WIDE = kindOf("card").size[0];
 /**
+ * Which way round a seat's row turns at the show (the lead's B1193 (1), Dec 5, 2026): the way that brings the
+ * cards' faces round on the player's side, so the player sees faces coming up, not backs. +1 or -1 times the
+ * turn about the card's own long axis; read from where the row's middle lies to the player's eyes. MEASURED
+ * before (5998bc4d, seed 5, tick 52212): Donnie's five turned their backs to the seat until the sixth tick.
+ * Sal's cards lie with their long side on the line to the seat, so their faces swing across that line and not
+ * along it: his sign is the one of his row's middle and his faces are seen from the seat once past upright.
+ */
+export const showTurnSign = (seat: SeatName): 1 | -1 => {
+  const row = ROWS[seat];
+  const eyes = eyesOf("You");
+  // The card's own x in the room, and how far the player's eyes are along it from the row's middle.
+  const along = (eyes[0] - row.at[0]) * Math.cos(row.yaw) - (eyes[2] - row.at[1]) * Math.sin(row.yaw);
+  return along > 0 ? -1 : 1;
+};
+/**
  * Such a card `share` of its turn over (0 face down, 1 face up): at its slot's place in the row, turned about
- * its own long axis, its middle lifted by what keeps its lower long edge on the felt. The cards of a row turn
- * together, so they stay side by side like the slats of a blind and none goes through its neighbour.
+ * its own long axis by the seat's sign, its middle lifted by what keeps its lower long edge on the felt. The
+ * cards of a row turn together, so they stay side by side like the slats of a blind and none goes through its
+ * neighbour.
  */
 export const showTurnPose = (seat: SeatName, slot: number, share: number): Pose => {
   const s = Math.min(1, Math.max(0, share));
   const lying = rowCardPose(seat, slot, true);
   if (s >= 1) return lying;
   const angle = Math.PI * (1 - s);
-  return { p: [lying.p[0], lying.p[1] + (CARD_WIDE / 2) * Math.sin(angle), lying.p[2]], q: qUnit(qMul(qAxis([0, 1, 0], ROWS[seat].yaw), qAxis([0, 0, 1], angle))) };
+  return { p: [lying.p[0], lying.p[1] + (CARD_WIDE / 2) * Math.sin(angle), lying.p[2]], q: qUnit(qMul(qAxis([0, 1, 0], ROWS[seat].yaw), qAxis([0, 0, 1], showTurnSign(seat) * angle))) };
 };
 /**
  * Begins the show's turn of a card that lay face down in a man's row and has just been turned face up. The
