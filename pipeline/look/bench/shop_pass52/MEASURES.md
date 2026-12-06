@@ -1238,3 +1238,17 @@ No code changed, no picture drawn.
 - One case named, not measured in a night: a price that takes the player's last stack makes him all in "by
   spending" (src/game/game.ts playerSpends); if that night ends before the hand-over the price comes back to the
   shop's card after a night that ended with nothing.
+
+## B1345 (2) on the batch's tree and on the page's own clock (08:07 UTC Dec 6)
+
+- The joiner asked for B446's lines on the batch's tree. MEASURED on ccd70f8cd4c62989df42c2f5705b936041f318a1 =
+  9ebc8b60 + 8629536cf6b9280499ffed54c689d6f1d412c217 (origin agent/whole-game-scratch-next4), clean, never pushed:
+  tsc 0; the three whole-night files 23 of 23 in 133.03 s (dealjoin 112,052 ms, economy-stress 131,141 ms,
+  playthrough 59,229 ms); the shop's 48 files 569 of 569 in 189.08 s; the eleven talk files 166 of 166 in
+  360.03 s. 0 skipped, 0 expected failures. Sent 07:57 and 08:06 UTC.
+- The page's own clock: pipeline/look/bench/shop_pass60/ (README, record, frames, the tool), read on 6789f834.
+  At the page's last tick 264: world.shop.card.dollars 200, world.shop.bought 0 rows, world.shop.serve null; the
+  stepped clock at 264 the same field by field; the game's own count 190.
+- A browser test of this row is not built: the page's own clock needs about 210 s of this machine's software
+  drawing for 264 ticks (0.3 frames a second) after a 39 s click, and the stepped clock is already in
+  tests/shop.nightend.test.ts. The page's side is the tool's record.
