@@ -117,3 +117,10 @@ Where this section differs from what is above, it wins.
   merge, never pushed, of the mouths' `afcac706` into the heads' `4bd5686b`, the heads' side of the four made files
   taken and the heads' maker, with its Patch B, run for H1.12 and C11.14: 0 rows with words). The line to read in each
   is the one that starts "(2) jaw not more than 0.02 over its rest".
+- THE READ OF RECORD (the lead's B1445 (1), B1450 (6)), made 5:39 AM MT, Dec 6: `gaps/gaps.merge20.txt`, the same tool
+  on the heads' merge 20 as pushed, `2ee45f78f47a92442d377d0ad5ef7b72c3d29219` (it holds `afcac706`), in a detached
+  scratch tree, 5:38:35 to 5:39:10 AM MT, exit 0. At 0.02: 0 rows with words hold the mouth shut and still for over
+  0.5 s unbroken while the file sounds (the bar of B1409 (2): MET BY COUNT); 1 row without words does (D2.r01
+  0.517 s); 16 rows hold more than 0.5 s of it in all, broken or not; with the game's spans left out 0 rows
+  unbroken and 6 rows in all (A10.13 0.533, A10.39 0.583, D1.124 0.7, E4.09 0.533, F1.03 0.667, H1.12 0.667; 5 of
+  them with words). The five lines of the reading at 0.02 are the same, letter for letter, as on the scratch tree.
