@@ -471,3 +471,8 @@ Kinds (`hair_normal_bake.py`, 111,732 texels of the crown and sides baked, 1,178
 
 ### KIND rk15d968, written 3:45:29 PM MT before it is made: rk15 with the roll's colour texels times 0.968, nothing else
 - One cause against rk15: the roll's darkness. RECKONED from n05p10 -> rd96 (each 0.01 of factor moved the roll's grey by 0.395 / 0.378 and the whole L by 0.205 / 0.193): the factors that put rk15's roll at rest inside 4 grey and keep the whole toPlayer inside 1.5 L lie between 0.9674 and 0.9683. Rows A, B, C, D as for rk15, read against his file; row C also against rk15.
+
+### rk15d968 READ 3:51:47 PM MT (trial copy, sha256 75e56649; rk15 with the roll's 16,344 colour texels times 0.968; bound nowhere)
+- 70 degrees upright, tree 4bd5686b, forwards as rk15. The texels' mean rgb fell 75.20, 39.01, 44.02 -> 73.18, 38.01, 42.94 (less than 0.968 says: 8-bit steps).
+- ROW A, minus his, rest / toPlayer: whole L +0.66 / -1.34; roll grey +4.32 / -2.31 (rest OUTSIDE 4 by 0.32; my reckoned window was wrong by that much); darkest tenth +0.40 / -0.26 and +1.56 / -0.12. NOT MET.
+- ROW B: 0.491 / 0.298 of his lines (rk15 0.506 / 0.305): NOT MET in both. Darkening took 0.015 and 0.007 off the lines. ROW C: cheek 0 px differ against rk15: MET. ROW D: as rk15 (the same places in the picture): NOT MET by 0.01.

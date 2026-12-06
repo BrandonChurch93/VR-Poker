@@ -1,0 +1,66 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/roll_darken_trial.py",
+ "head": "rk15.glb",
+ "headSha256": "61a9116692b27af6ca2021ead6374b97557c2eec515cacc701a38740b1800e1c",
+ "headBytes": 6872556,
+ "factor": 0.968,
+ "stills": [
+  {
+   "still": "rk15.rough.x1.rest.rest.png",
+   "box": [
+    1565,
+    402,
+    1680,
+    452
+   ],
+   "forward": [
+    -1,
+    0,
+    -0.0003
+   ],
+   "allHairRowsSeen": 154,
+   "pxOfTheBoxOnThem": 5197,
+   "pxOfTheBox": 5750
+  },
+  {
+   "still": "rk15.rough.x1.rest.toPlayer.png",
+   "box": [
+    1550,
+    412,
+    1725,
+    455
+   ],
+   "forward": [
+    -0.8652,
+    -0.0096,
+    0.5014
+   ],
+   "allHairRowsSeen": 241,
+   "pxOfTheBoxOnThem": 7355,
+   "pxOfTheBox": 7525
+  }
+ ],
+ "rollRows": 250,
+ "allHairRowsOfTheHead": 2728,
+ "texelsSet": 16344,
+ "texelsChanged": 16344,
+ "texelsChangedOutsideThem": 0,
+ "theirMeanRgb_was_now": [
+  [
+   75.2,
+   39.01,
+   44.02
+  ],
+  [
+   73.18,
+   38.01,
+   42.94
+  ]
+ ],
+ "pictureBytesWas": 460200,
+ "pictureBytesNow": 462062,
+ "aTrialCopy_boundNowhere": true,
+ "out": "rk15d968.glb",
+ "outSha256": "75e56649cd72011256af98f4aa314ad9a48831ae1840c362bd9b291d70b8e4b5",
+ "outBytes": 6874420
+}
