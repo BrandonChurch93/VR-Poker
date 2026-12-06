@@ -48,6 +48,7 @@ const noEyePoint = process.argv.includes("--no-eye-point");
 const eyesAtRest = process.argv.includes("--eyes-at-rest");
 const alsoNoBalls = process.argv.includes("--also-without-balls");
 const markBacks = flag("mark-backs", null);
+const wall = process.argv.includes("--wall"); // NOT A PROOF: every draw that is not under donnie_head_mount is hidden and the scene's background is pure magenta, so a px of the wall inside the head's outline is a px where the eye goes through the head's file
 const faces = JSON.parse(flag("faces", '{"rest":{}}'));
 const heads = Object.fromEntries((flag("heads", "") || "").split(",").filter(Boolean).map((s) => { const i = s.indexOf("="); return [s.slice(0, i), path.resolve(s.slice(i + 1))]; }));
 const his = flag("his", null);
@@ -116,6 +117,11 @@ try {
   for (const [name, file] of Object.entries(heads)) {
     const { ctx, page, errors, served } = await open(file);
     const lights = await lightsOf(page);
+    const walled = wall ? await page.evaluate(() => {
+      const root = window.__WORLD_ROOT, T = window.__THREE_REF; const mount = root.getObjectByName("donnie_head_mount"); const inside = new Set(); mount.traverse((o) => inside.add(o));
+      let hidden = 0; root.traverse((o) => { if (!inside.has(o) && (o.isMesh || o.isPoints || o.isLine || o.isSprite) && o.visible) { o.visible = false; hidden++; } });
+      root.background = new T.Color(1, 0, 1); root.environment = root.environment; return { drawsHidden: hidden, background: "1,0,1 linear", rootIsScene: !!root.isScene };
+    }) : null;
     for (const [fname, shapes] of Object.entries(faces)) {
       const r = await page.evaluate(({ shapes, eyesAtRest, alsoNoBalls, markBacks }) => {
         const mount = window.__WORLD_ROOT.getObjectByName("donnie_head_mount"); if (!mount) throw new Error("no donnie_head_mount");
@@ -143,7 +149,7 @@ try {
       }, { shapes, eyesAtRest, alsoNoBalls, markBacks });
       const f = `${out}/${name}.${tier}.${fname}.png`; fs.writeFileSync(f, pngOf(r.url));
       if (r.urlNoBalls) fs.writeFileSync(`${out}/${name}.${tier}.${fname}.noballs.png`, pngOf(r.urlNoBalls));
-      record(f, { head: { file, sha256: sha(file), bytes: fs.statSync(file).size, howItStands: "answered to the page's own request for /assets/men/donnie-head." + tier + ".glb", timesAsked: served }, face: { name: fname, shapes }, eyeballs: { look: eyesAtRest ? "the game's look dropped for the still: the balls as the file has them" : "as the game's look turns them at that frame", turnFromTheNodesOwnAxesDeg: r.ballsTurnDeg }, draws: r.draws, drawsThatTookEachShape: r.drawsThatTookEachShape, shapeNamesOnTheHead: r.shapeNamesOnTheHead, askedAndNotOnTheHead: r.askedAndNotOnTheHead, lights, pageErrors: errors });
+      record(f, { head: { file, sha256: sha(file), bytes: fs.statSync(file).size, howItStands: "answered to the page's own request for /assets/men/donnie-head." + tier + ".glb", timesAsked: served }, face: { name: fname, shapes }, wall: walled ? { notAProof: "every draw that is not under donnie_head_mount is hidden and the background is magenta", ...walled } : null, eyeballs: { look: eyesAtRest ? "the game's look dropped for the still: the balls as the file has them" : "as the game's look turns them at that frame", turnFromTheNodesOwnAxesDeg: r.ballsTurnDeg }, draws: r.draws, drawsThatTookEachShape: r.drawsThatTookEachShape, shapeNamesOnTheHead: r.shapeNamesOnTheHead, askedAndNotOnTheHead: r.askedAndNotOnTheHead, lights, pageErrors: errors });
       console.log(JSON.stringify({ wrote: f, shapes, took: r.drawsThatTookEachShape, marked: r.marked, lacks: r.askedAndNotOnTheHead, errors: errors.length }));
     }
     await ctx.close();
