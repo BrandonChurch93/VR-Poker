@@ -7,6 +7,7 @@ import { readingFocusTarget, stepReadingFocus, type FocusRamp } from "../capture
 import type { ManName } from "../game/events";
 import { look, type ShowcaseConfig } from "../core/config";
 import type { Caption, Ctx, FrameInfo, Inputs, Quat, Stage, System, Vec3, World } from "../core/world";
+import { sleeveAim } from "../hands/sleeve";
 import { CHARACTERS, headBox, manPose } from "../scenes/sal/puppet/api";
 import { KINDS } from "../scenes/table/kinds";
 import { captionParts, type CaptionPart } from "../talk/captions";
@@ -99,8 +100,13 @@ const menFacesAndObstacles = (world: Readonly<World>, c: ShowcaseConfig): { face
 /** Boxes around every man's two hands and every man's held card/fan (B401 1d, Fault 5). */
 export const menHandsAndFansBoxes = (world: Readonly<World>, c: ShowcaseConfig): Box[] => menFacesAndObstacles(world, c).obstacles;
 
-/** Boxes around the player's own left & right hands (wrist + palm/fingers) and any player-held card (B555 4c). */
-const playerHandObstacles = (world: Readonly<World>, r = 0.065, wristOnly = false): Box[] => {
+/** Boxes around the player's own left & right hands (wrist, palm/fingers, forearms) and any player-held card (B555 4c, B1255 2). */
+export const playerHandObstacles = (
+  world: Readonly<World>,
+  r = 0.065,
+  wristOnly = false,
+  c?: ShowcaseConfig,
+): Box[] => {
   const out: Box[] = [];
   for (const side of ["left", "right"] as const) {
     const h = world.hands[side];
@@ -110,6 +116,11 @@ const playerHandObstacles = (world: Readonly<World>, r = 0.065, wristOnly = fals
     if (!wristOnly) {
       const fwd = turn([0, 0, -0.09], h.wrist.q);
       pts.push([wp[0] + fwd[0], wp[1] + fwd[1], wp[2] + fwd[2]]);
+      const arm = sleeveAim(side, h.wrist, c);
+      for (const dist of [0.1, 0.2, 0.3]) {
+        const back = turn([0, 0, dist], arm.q);
+        pts.push([wp[0] + back[0], wp[1] + back[1], wp[2] + back[2]]);
+      }
     }
     for (const pt of pts) {
       out.push({
@@ -209,6 +220,7 @@ const getLineInfo = (lineId: string, startTick: number, endTick: number, c: Show
 /** Per-world caption placement state: active slide targets and last full pose-check signature so steady captions don't re-solve poses every tick. */
 interface WorldUiCache {
   slideTargets: Map<string, { target: Placement; startedTick: number }>;
+  softBlocked: Map<string, string>;
   lastCheckTick: number;
   headP: Vec3;
   headQ: Quat;
@@ -228,6 +240,7 @@ const uiCacheOf = (world: Readonly<World>): WorldUiCache => {
   if (!c) {
     c = {
       slideTargets: new Map(),
+      softBlocked: new Map(),
       lastCheckTick: -999,
       headP: [0, 0, 0],
       headQ: [0, 0, 0, 1],
@@ -255,6 +268,7 @@ const init = (world: World, ctx: Ctx): void => {
   (world.ui as { rankingOpen?: number; refusalLine?: string | null; focus?: FocusRamp }).focus = { blend: 0, nearM: 1.25 };
   uiCacheMap.set(world, {
     slideTargets: new Map(),
+    softBlocked: new Map(),
     lastCheckTick: -999,
     headP: [0, 0, 0],
     headQ: [0, 0, 0, 1],
@@ -467,14 +481,18 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         cache.linesKey = linesKey;
         cache.cardsSig = cardsSig;
 
+        const softBlocked = cache.softBlocked;
+
         // The view that is drawn: the head of this tick, as the capture aims its camera (Decision B29).
         const eyes = eyesView(inputs.head, c);
         // The men as they are drawn: this step's men, read at the tick the engine moves on to when the step ends
         // (the drawn world is that one). A head that moves this tick is then clear of the caption in the picture.
         const drawn = { ...world, tick: tick + 1 };
         const { faces, obstacles } = menFacesAndObstacles(drawn, c);
+        const softObstacles = playerHandObstacles(drawn, 0.065, false, c);
         // Two men may speak at once: a caption that already hangs keeps its place first, then each new
-        // one is hung clear of the faces, the men's hands and held fans, the player's cards and every caption hung before it.
+        // one is hung clear of the faces, the men's hands and held fans, the player's hands and forearms,
+        // the player's cards and every caption hung before it.
         const due: { caption: Caption; input: PlacerInput }[] = active.map((a) => ({
           caption: a.caption,
           input: {
@@ -482,15 +500,17 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
             speaker: faces[MEN.indexOf(a.caption.speaker)],
             faces,
             obstacles,
+            softObstacles,
             cards,
             widthCaps: a.maxW,
             heightCaps: a.maxH,
           },
         }));
-        // Prune slide targets for lines no longer speaking.
-        if (slideTargets.size > 0) {
+        // Prune slide targets and softBlocked state for lines no longer speaking.
+        if (slideTargets.size > 0 || softBlocked.size > 0) {
           const activeIds = new Set(due.map((d) => d.caption.lineId));
           for (const id of slideTargets.keys()) if (!activeIds.has(id)) slideTargets.delete(id);
+          for (const id of softBlocked.keys()) if (!activeIds.has(id)) softBlocked.delete(id);
         }
         // A caption stays where it hangs in the room. It is hung again only when it would leave the view
         // or come to lie over a face, the cards or another caption, or when its words change.
@@ -498,7 +518,11 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
         const kept = new Map<Caption, NonNullable<Caption["place"]>>();
         for (const d of due) {
           const old = d.caption.place;
-          if (old && stillGood({ ...d.input, taken }, old)) {
+          const allowSoft = softBlocked.has(d.caption.lineId);
+          if (
+            old &&
+            stillGood({ ...d.input, softObstacles: allowSoft ? [] : d.input.softObstacles, taken }, old)
+          ) {
             taken.push(boxOfPlacement(old));
             slideTargets.delete(d.caption.lineId);
           } else {
@@ -514,22 +538,33 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
             // only re-run `placeCaption` when the caption first comes up or its target is no longer clear.
             let found: Placement;
             let slideSince = cached ? cached.startedTick : tick;
-            if (cached && !cached.target.forced && stillGood({ ...d.input, taken }, cached.target)) {
+            if (
+              cached &&
+              !cached.target.forced &&
+              stillGood({ ...d.input, softObstacles: cached.target.softHit ? [] : d.input.softObstacles, taken }, cached.target)
+            ) {
               found = cached.target;
             } else {
               found = placeCaption({ ...d.input, taken }, c);
               if (!found.forced) slideTargets.set(d.caption.lineId, { target: found, startedTick: slideSince });
               else slideTargets.delete(d.caption.lineId);
             }
-            if (found.forced && old && stillInView(d.input.view, old)) d.caption.place = old;
-            else if (old && stillInView(d.input.view, old)) {
-              const stepped = slidePlacement(d.input.view.eye, old, found, slideSince);
-              d.caption.place = stillInView(d.input.view, stepped)
-                ? stepped
-                : { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: slideSince };
-            } else {
+            if (found.softHit) softBlocked.set(d.caption.lineId, "1");
+            else softBlocked.delete(d.caption.lineId);
+            if ((found.forced || found.softHit) && old && stillGood({ ...d.input, softObstacles: [], taken }, old)) {
               slideTargets.delete(d.caption.lineId);
-              d.caption.place = { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: tick };
+              d.caption.place = old;
+            } else if (old && stillInView(d.input.view, old)) {
+              const stepped = slidePlacement(d.input.view.eye, old, found, slideSince);
+              const arrived =
+                Math.hypot(stepped.p[0] - found.p[0], stepped.p[1] - found.p[1], stepped.p[2] - found.p[2]) < 1e-3;
+              if (arrived || !stillGood({ ...d.input, softObstacles: found.softHit ? [] : d.input.softObstacles, taken }, stepped)) {
+                d.caption.place = { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: slideSince };
+              } else {
+                d.caption.place = stepped;
+              }
+            } else {
+              d.caption.place = { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: slideSince };
             }
             taken.push(boxOfPlacement(d.caption.place));
           }
