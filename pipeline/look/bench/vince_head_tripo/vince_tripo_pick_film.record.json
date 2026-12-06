@@ -1,0 +1,181 @@
+{
+ "picture": "pipeline/look/bench/vince_head_tripo/vince_tripo_pick_film.jpg",
+ "commit": "44ac8a81c57b3b298992ea63555185617be52a49",
+ "changes": "zero +changes",
+ "tier": "film",
+ "headMirrored": false,
+ "columns": [
+  "the build of 69630091bb06e33dc0b050d79c8a116b0513a076",
+  "the build of this commit",
+  "F2's cell, scaled by the eyes' distance (0.6064 mm a pixel)"
+ ],
+ "rows": {
+  "laugh": {
+   "jawOpen": 0.5,
+   "mouthSmileLeft": 1.0,
+   "mouthSmileRight": 1.0,
+   "mouthLowerDownLeft": 0.5,
+   "mouthLowerDownRight": 0.5,
+   "mouthUpperUpLeft": 0.16,
+   "mouthUpperUpRight": 0.16,
+   "cheekSquintLeft": 0.5,
+   "cheekSquintRight": 0.5,
+   "noseSneerLeft": 0.11,
+   "noseSneerRight": 0.11,
+   "eyeSquintLeft": 0.57,
+   "eyeSquintRight": 0.57
+  },
+  "rest, scowl, sideEye": "pipeline/heads/vince/presets.json"
+ },
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimInHeadM": [
+   0.0,
+   -0.105,
+   0.05
+  ],
+  "fovDeg": 8.37,
+  "follows": true,
+  "turn": {
+   "yawDeg": -30,
+   "neckShare": 0.4
+  }
+ },
+ "laugh": {
+  "startTick": null,
+  "noTickRuns": true,
+  "weights": "fixed, set on the head as given",
+  "blinkStandsInIt": false,
+  "dart": 0
+ },
+ "theToothpicksRide": {
+  "asked": "file",
+  "note": "holes.mjs --ride file: the stick is laid at its rest plus the sum of weight x extras.rideM of the head's own file in BOTH columns, whatever OWN_THING of the scratch worktree names; the page lays it so only once src/faces/names.ts names Vince's toothpick (the faces' owner's, his B1699 (2))",
+  "rows": {
+   "before": {
+    "laugh": {
+     "asked": "file",
+     "thePageNamesVinceInOwnThing": false,
+     "laid": true,
+     "movedFromItsRestMm": [
+      8.88,
+      -15.99,
+      -18.53
+     ]
+    },
+    "rest": {
+     "asked": "file",
+     "thePageNamesVinceInOwnThing": false,
+     "laid": true,
+     "movedFromItsRestMm": [
+      1.14,
+      3,
+      -0.8
+     ]
+    },
+    "scowl": {
+     "asked": "file",
+     "thePageNamesVinceInOwnThing": false,
+     "laid": true,
+     "movedFromItsRestMm": [
+      2.58,
+      8.71,
+      5.54
+     ]
+    },
+    "sideEye": {
+     "asked": "file",
+     "thePageNamesVinceInOwnThing": false,
+     "laid": true,
+     "movedFromItsRestMm": [
+      2.95,
+      6.77,
+      -0.7
+     ]
+    }
+   },
+   "shell": {
+    "laugh": {
+     "asked": "file",
+     "thePageNamesVinceInOwnThing": false,
+     "laid": true,
+     "movedFromItsRestMm": [
+      9.03,
+      -18.07,
+      -18.57
+     ]
+    },
+    "rest": {
+     "asked": "file",
+     "thePageNamesVinceInOwnThing": false,
+     "laid": true,
+     "movedFromItsRestMm": [
+      0.93,
+      2.1,
+      -0.86
+     ]
+    },
+    "scowl": {
+     "asked": "file",
+     "thePageNamesVinceInOwnThing": false,
+     "laid": true,
+     "movedFromItsRestMm": [
+      2.74,
+      8.51,
+      6.21
+     ]
+    },
+    "sideEye": {
+     "asked": "file",
+     "thePageNamesVinceInOwnThing": false,
+     "laid": true,
+     "movedFromItsRestMm": [
+      2.66,
+      5.5,
+      0.16
+     ]
+    }
+   }
+  }
+ },
+ "theHeadsCommitDrawnOn": "219d1e6a6b835260377af4b50bfacf0501b19f73",
+ "game": {
+  "scratchWorktreeCommit": "219d1e6a6b835260377af4b50bfacf0501b19f73",
+  "scratchWorktreeChanged": [
+   "M public/assets/men/vince-head.film.glb",
+   " M public/assets/men/vince-head.rough.glb",
+   " M src/capture/api.ts"
+  ],
+  "note": "the scratch worktree is the joined game with this bench tool added (src/world/bench/holes.mjs, copied there from pipeline/heads/vince/tripo/holes.mjs of this commit) and the head's two files replaced by each build's in turn; the shapes are set on the head as given and each eyeball is turned by the two angles eye_turn.py gives for the weights; no tick runs and no blink of the game's is drawn",
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ]
+ },
+ "f2": {
+  "file": "VR Poker - R4 F2 - 2400x1792.png",
+  "mouthPx": {
+   "laugh": [
+    1825,
+    580
+   ],
+   "rest": [
+    625,
+    570
+   ],
+   "scowl": [
+    625,
+    1466
+   ],
+   "sideEye": [
+    1825,
+    1466
+   ]
+  }
+ }
+}

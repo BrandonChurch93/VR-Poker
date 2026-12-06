@@ -481,10 +481,10 @@
   "film": {
    "written": {
     "file": "vince-head.film.glb",
-    "bytes": 9761164,
-    "sha256": "3f25a38ef8e7ee458b1388b3aa4286f8407e25265fc40137ea7131d002f15648",
-    "points": 28536,
-    "triangles": 52132,
+    "bytes": 9762784,
+    "sha256": "18d9bf496ad406be146021a3c6d54c79fc58474a160357d72cda7f18ddaf2a96",
+    "points": 28564,
+    "triangles": 52188,
     "draws": 4,
     "shapes": 68,
     "eyeballs": {
@@ -2565,21 +2565,295 @@
      "earEdgesTornOfAllShapes": 0,
      "anEarEdgesEndsPartAtMostMm": 2.671,
      "pointsOfTheEarAtOnePlacePartAtMostMm": 0.0
+    },
+    "toothpick": {
+     "headingDeg": 45.0,
+     "downDeg": 31.0,
+     "lengthMm": 82.0,
+     "radiusMm": 3.0,
+     "taperMm": 27.0,
+     "points": 60,
+     "triangles": 116,
+     "innerMm": 38.0,
+     "patchPoints": 2,
+     "patchMiddleAtRestMm": [
+      23.16,
+      -108.99,
+      54.55
+     ],
+     "restPlaceMm": [
+      1.1,
+      -87.14,
+      32.49
+     ],
+     "shapesWithARide": 62,
+     "greatestRideMm": 57.84,
+     "faces": {
+      "laughAtJaw050 x0.25": {
+       "lowerJaw": -0.47,
+       "upperShowing": 3.58,
+       "lowerShowing": -0.47,
+       "upperTeeth": -3.0,
+       "lowerTeeth": 8.42,
+       "tongue": 9000.0,
+       "innerEndMm": [
+        3.35,
+        -91.66,
+        27.84
+       ],
+       "hiddenFromTheFront": true,
+       "hiddenFromTheSeat": true,
+       "hiddenStillWhenLetDownMm": 8.0,
+       "moveMm": [
+        2.26,
+        -4.52,
+        -4.64
+       ],
+       "crossesTheLipsAtMm": [
+        33.0,
+        37.0
+       ],
+       "pastTheLipsClearOfSkinMm": 0.72,
+       "inSkinPastTheLipsForMm": 1.5
+      },
+      "laughAtJaw050 x0.5": {
+       "lowerJaw": -0.27,
+       "upperShowing": 9.99,
+       "lowerShowing": -0.27,
+       "upperTeeth": 0.58,
+       "lowerTeeth": 9.92,
+       "tongue": 9000.0,
+       "innerEndMm": [
+        5.61,
+        -96.18,
+        23.2
+       ],
+       "hiddenFromTheFront": true,
+       "hiddenFromTheSeat": true,
+       "hiddenStillWhenLetDownMm": 8.0,
+       "moveMm": [
+        4.52,
+        -9.03,
+        -9.29
+       ],
+       "crossesTheLipsAtMm": [
+        31.0,
+        37.0
+       ],
+       "pastTheLipsClearOfSkinMm": 0.96,
+       "inSkinPastTheLipsForMm": 1.0
+      },
+      "laughAtJaw050 x0.75": {
+       "lowerJaw": -0.1,
+       "upperShowing": 9000.0,
+       "lowerShowing": -0.1,
+       "upperTeeth": 2.36,
+       "lowerTeeth": 11.78,
+       "tongue": 9000.0,
+       "innerEndMm": [
+        7.87,
+        -100.7,
+        18.56
+       ],
+       "hiddenFromTheFront": true,
+       "hiddenFromTheSeat": true,
+       "hiddenStillWhenLetDownMm": 7.5,
+       "moveMm": [
+        6.77,
+        -13.55,
+        -13.93
+       ],
+       "crossesTheLipsAtMm": [
+        -0.5,
+        37.0
+       ],
+       "pastTheLipsClearOfSkinMm": 1.19,
+       "inSkinPastTheLipsForMm": 0.5
+      },
+      "laughAtJaw050 x1.0": {
+       "lowerJaw": 0.05,
+       "upperShowing": 9000.0,
+       "lowerShowing": 0.05,
+       "upperTeeth": 5.13,
+       "lowerTeeth": 13.54,
+       "tongue": 9000.0,
+       "innerEndMm": [
+        10.13,
+        -105.21,
+        13.92
+       ],
+       "hiddenFromTheFront": true,
+       "hiddenFromTheSeat": true,
+       "hiddenStillWhenLetDownMm": 2.5,
+       "moveMm": [
+        9.03,
+        -18.07,
+        -18.57
+       ],
+       "crossesTheLipsAtMm": [
+        -0.5,
+        36.5
+       ],
+       "pastTheLipsClearOfSkinMm": 1.22,
+       "inSkinPastTheLipsForMm": 0.0
+      },
+      "preset laugh": {
+       "lowerJaw": -0.1,
+       "upperShowing": 9000.0,
+       "lowerShowing": -0.1,
+       "upperTeeth": -0.1,
+       "lowerTeeth": 8.36,
+       "tongue": 9000.0,
+       "innerEndMm": [
+        10.81,
+        -100.42,
+        17.96
+       ],
+       "hiddenFromTheFront": true,
+       "hiddenFromTheSeat": true,
+       "hiddenStillWhenLetDownMm": 7.0,
+       "moveMm": [
+        9.71,
+        -13.28,
+        -14.53
+       ],
+       "crossesTheLipsAtMm": [
+        -0.5,
+        36.5
+       ],
+       "pastTheLipsClearOfSkinMm": 1.02,
+       "inSkinPastTheLipsForMm": 0.5
+      },
+      "preset rest": {
+       "lowerJaw": -1.21,
+       "upperShowing": -2.87,
+       "lowerShowing": -0.72,
+       "upperTeeth": -2.99,
+       "lowerTeeth": 8.38,
+       "tongue": 9000.0,
+       "innerEndMm": [
+        2.03,
+        -85.05,
+        31.63
+       ],
+       "hiddenFromTheFront": true,
+       "hiddenFromTheSeat": true,
+       "hiddenStillWhenLetDownMm": 8.0,
+       "moveMm": [
+        0.93,
+        2.1,
+        -0.86
+       ],
+       "crossesTheLipsAtMm": [
+        38.0,
+        37.0
+       ],
+       "pastTheLipsClearOfSkinMm": 0.26,
+       "inSkinPastTheLipsForMm": 3.0
+      },
+      "preset scowl": {
+       "lowerJaw": -1.41,
+       "upperShowing": -2.82,
+       "lowerShowing": -0.7,
+       "upperTeeth": -2.53,
+       "lowerTeeth": 9000.0,
+       "tongue": 9000.0,
+       "innerEndMm": [
+        3.84,
+        -78.63,
+        38.7
+       ],
+       "hiddenFromTheFront": false,
+       "hiddenFromTheSeat": false,
+       "hiddenStillWhenLetDownMm": 0.0,
+       "moveMm": [
+        2.74,
+        8.51,
+        6.21
+       ],
+       "crossesTheLipsAtMm": [
+        31.0,
+        37.5
+       ],
+       "pastTheLipsClearOfSkinMm": 0.45,
+       "inSkinPastTheLipsForMm": 2.0
+      },
+      "preset sideEye": {
+       "lowerJaw": -1.39,
+       "upperShowing": -2.99,
+       "lowerShowing": -0.76,
+       "upperTeeth": -2.88,
+       "lowerTeeth": 12.03,
+       "tongue": 9000.0,
+       "innerEndMm": [
+        3.76,
+        -81.64,
+        32.64
+       ],
+       "hiddenFromTheFront": true,
+       "hiddenFromTheSeat": true,
+       "hiddenStillWhenLetDownMm": 8.0,
+       "moveMm": [
+        2.66,
+        5.5,
+        0.16
+       ],
+       "crossesTheLipsAtMm": [
+        38.0,
+        37.0
+       ],
+       "pastTheLipsClearOfSkinMm": 0.56,
+       "inSkinPastTheLipsForMm": 3.0
+      },
+      "preset smile": {
+       "lowerJaw": -1.24,
+       "upperShowing": -2.98,
+       "lowerShowing": -0.75,
+       "upperTeeth": -1.49,
+       "lowerTeeth": 11.64,
+       "tongue": 9000.0,
+       "innerEndMm": [
+        7.99,
+        -79.84,
+        25.84
+       ],
+       "hiddenFromTheFront": false,
+       "hiddenFromTheSeat": true,
+       "hiddenStillWhenLetDownMm": 0.0,
+       "moveMm": [
+        6.89,
+        7.3,
+        -6.64
+       ],
+       "crossesTheLipsAtMm": [
+        37.5,
+        37.0
+       ],
+       "pastTheLipsClearOfSkinMm": 0.1,
+       "inSkinPastTheLipsForMm": 3.5
+      }
+     },
+     "shapesAloneAt1": {
+      "lowerShowingClearMmLeast": -0.87,
+      "lowerShowingClearMmMost": -0.05,
+      "leastAt": "browDownLeft",
+      "mostAt": "jawOpen"
+     }
     }
    },
    "toothpickM": [
-    0.02746,
-    -0.10968,
-    0.05222
+    0.0011,
+    -0.08714,
+    0.03249
    ]
   },
   "rough": {
    "written": {
     "file": "vince-head.rough.glb",
-    "bytes": 3455180,
-    "sha256": "dcc424bed8f3aa3afce9a5342a4240ca7639b05c3f5edef233e0bdb392a16b88",
-    "points": 7812,
-    "triangles": 13522,
+    "bytes": 3456592,
+    "sha256": "95d31e87d861d36b57100a2cc9bb87ef25d7c50f964e9f3bf15a81254724f67b",
+    "points": 7840,
+    "triangles": 13578,
     "draws": 4,
     "shapes": 68,
     "eyeballs": {
@@ -4368,12 +4642,286 @@
      "earEdgesTornOfAllShapes": 0,
      "anEarEdgesEndsPartAtMostMm": 2.874,
      "pointsOfTheEarAtOnePlacePartAtMostMm": 0.0
+    },
+    "toothpick": {
+     "headingDeg": 45.0,
+     "downDeg": 31.0,
+     "lengthMm": 82.0,
+     "radiusMm": 3.0,
+     "taperMm": 27.0,
+     "points": 60,
+     "triangles": 116,
+     "innerMm": 38.0,
+     "patchPoints": 1,
+     "patchMiddleAtRestMm": [
+      22.56,
+      -110.04,
+      55.76
+     ],
+     "restPlaceMm": [
+      0.71,
+      -87.69,
+      33.91
+     ],
+     "shapesWithARide": 57,
+     "greatestRideMm": 58.81,
+     "faces": {
+      "laughAtJaw050 x0.25": {
+       "lowerJaw": -0.23,
+       "upperShowing": 5.56,
+       "lowerShowing": -0.23,
+       "upperTeeth": -2.99,
+       "lowerTeeth": 8.29,
+       "tongue": 9000.0,
+       "innerEndMm": [
+        2.8,
+        -92.66,
+        29.02
+       ],
+       "hiddenFromTheFront": true,
+       "hiddenFromTheSeat": true,
+       "hiddenStillWhenLetDownMm": 8.0,
+       "moveMm": [
+        2.09,
+        -4.96,
+        -4.89
+       ],
+       "crossesTheLipsAtMm": [
+        32.5,
+        36.0
+       ],
+       "pastTheLipsClearOfSkinMm": 0.93,
+       "inSkinPastTheLipsForMm": 1.0
+      },
+      "laughAtJaw050 x0.5": {
+       "lowerJaw": -0.17,
+       "upperShowing": 9000.0,
+       "lowerShowing": -0.17,
+       "upperTeeth": 1.0,
+       "lowerTeeth": 9.39,
+       "tongue": 9000.0,
+       "innerEndMm": [
+        4.89,
+        -97.62,
+        24.13
+       ],
+       "hiddenFromTheFront": true,
+       "hiddenFromTheSeat": true,
+       "hiddenStillWhenLetDownMm": 8.0,
+       "moveMm": [
+        4.18,
+        -9.93,
+        -9.78
+       ],
+       "crossesTheLipsAtMm": [
+        -0.5,
+        36.0
+       ],
+       "pastTheLipsClearOfSkinMm": 1.08,
+       "inSkinPastTheLipsForMm": 0.5
+      },
+      "laughAtJaw050 x0.75": {
+       "lowerJaw": -0.1,
+       "upperShowing": 9000.0,
+       "lowerShowing": -0.1,
+       "upperTeeth": 3.75,
+       "lowerTeeth": 10.73,
+       "tongue": 9000.0,
+       "innerEndMm": [
+        6.98,
+        -102.59,
+        19.24
+       ],
+       "hiddenFromTheFront": true,
+       "hiddenFromTheSeat": true,
+       "hiddenStillWhenLetDownMm": 6.5,
+       "moveMm": [
+        6.27,
+        -14.89,
+        -14.68
+       ],
+       "crossesTheLipsAtMm": [
+        -0.5,
+        35.5
+       ],
+       "pastTheLipsClearOfSkinMm": 0.96,
+       "inSkinPastTheLipsForMm": 1.0
+      },
+      "laughAtJaw050 x1.0": {
+       "lowerJaw": -0.04,
+       "upperShowing": 9000.0,
+       "lowerShowing": -0.04,
+       "upperTeeth": 7.21,
+       "lowerTeeth": 11.98,
+       "tongue": 9000.0,
+       "innerEndMm": [
+        9.07,
+        -107.55,
+        14.34
+       ],
+       "hiddenFromTheFront": true,
+       "hiddenFromTheSeat": true,
+       "hiddenStillWhenLetDownMm": 1.5,
+       "moveMm": [
+        8.36,
+        -19.86,
+        -19.57
+       ],
+       "crossesTheLipsAtMm": [
+        -0.5,
+        35.5
+       ],
+       "pastTheLipsClearOfSkinMm": 1.1,
+       "inSkinPastTheLipsForMm": 0.5
+      },
+      "preset laugh": {
+       "lowerJaw": -0.1,
+       "upperShowing": 9000.0,
+       "lowerShowing": -0.1,
+       "upperTeeth": 1.75,
+       "lowerTeeth": 6.94,
+       "tongue": 9000.0,
+       "innerEndMm": [
+        9.78,
+        -102.68,
+        18.64
+       ],
+       "hiddenFromTheFront": true,
+       "hiddenFromTheSeat": true,
+       "hiddenStillWhenLetDownMm": 4.0,
+       "moveMm": [
+        9.07,
+        -14.99,
+        -15.27
+       ],
+       "crossesTheLipsAtMm": [
+        -0.5,
+        35.5
+       ],
+       "pastTheLipsClearOfSkinMm": 1.02,
+       "inSkinPastTheLipsForMm": 0.5
+      },
+      "preset rest": {
+       "lowerJaw": -0.8,
+       "upperShowing": -2.79,
+       "lowerShowing": -0.7,
+       "upperTeeth": -2.97,
+       "lowerTeeth": 8.57,
+       "tongue": 9000.0,
+       "innerEndMm": [
+        1.33,
+        -85.92,
+        33.0
+       ],
+       "hiddenFromTheFront": true,
+       "hiddenFromTheSeat": true,
+       "hiddenStillWhenLetDownMm": 8.0,
+       "moveMm": [
+        0.62,
+        1.77,
+        -0.91
+       ],
+       "crossesTheLipsAtMm": [
+        36.5,
+        36.5
+       ],
+       "pastTheLipsClearOfSkinMm": 0.38,
+       "inSkinPastTheLipsForMm": 3.0
+      },
+      "preset scowl": {
+       "lowerJaw": -1.04,
+       "upperShowing": -2.95,
+       "lowerShowing": -0.75,
+       "upperTeeth": -2.71,
+       "lowerTeeth": 9000.0,
+       "tongue": 9000.0,
+       "innerEndMm": [
+        2.99,
+        -79.47,
+        40.25
+       ],
+       "hiddenFromTheFront": false,
+       "hiddenFromTheSeat": false,
+       "hiddenStillWhenLetDownMm": 0.0,
+       "moveMm": [
+        2.27,
+        8.22,
+        6.34
+       ],
+       "crossesTheLipsAtMm": [
+        29.0,
+        36.5
+       ],
+       "pastTheLipsClearOfSkinMm": 0.4,
+       "inSkinPastTheLipsForMm": 3.0
+      },
+      "preset sideEye": {
+       "lowerJaw": -1.03,
+       "upperShowing": -2.8,
+       "lowerShowing": -0.71,
+       "upperTeeth": -3.0,
+       "lowerTeeth": 9000.0,
+       "tongue": 9000.0,
+       "innerEndMm": [
+        3.0,
+        -82.63,
+        34.24
+       ],
+       "hiddenFromTheFront": true,
+       "hiddenFromTheSeat": true,
+       "hiddenStillWhenLetDownMm": 8.0,
+       "moveMm": [
+        2.29,
+        5.06,
+        0.33
+       ],
+       "crossesTheLipsAtMm": [
+        36.5,
+        36.0
+       ],
+       "pastTheLipsClearOfSkinMm": 0.6,
+       "inSkinPastTheLipsForMm": 2.5
+      },
+      "preset smile": {
+       "lowerJaw": -0.99,
+       "upperShowing": -2.96,
+       "lowerShowing": -0.74,
+       "upperTeeth": -2.6,
+       "lowerTeeth": 11.34,
+       "tongue": 9000.0,
+       "innerEndMm": [
+        6.82,
+        -81.17,
+        27.54
+       ],
+       "hiddenFromTheFront": false,
+       "hiddenFromTheSeat": true,
+       "hiddenStillWhenLetDownMm": 0.0,
+       "moveMm": [
+        6.11,
+        6.53,
+        -6.37
+       ],
+       "crossesTheLipsAtMm": [
+        35.5,
+        36.0
+       ],
+       "pastTheLipsClearOfSkinMm": 0.16,
+       "inSkinPastTheLipsForMm": 3.5
+      }
+     },
+     "shapesAloneAt1": {
+      "lowerShowingClearMmLeast": -0.75,
+      "lowerShowingClearMmMost": -0.05,
+      "leastAt": "mouthClose",
+      "mostAt": "jawOpen"
+     }
     }
    },
    "toothpickM": [
-    0.02735,
-    -0.10987,
-    0.05132
+    0.00071,
+    -0.08769,
+    0.03391
    ]
   }
  }
