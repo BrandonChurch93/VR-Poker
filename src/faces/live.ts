@@ -342,8 +342,8 @@ export const turnTo = (seat: Seat, point: Vec3): Turn & { x: number; z: number }
 /** B1744 (7) u1 FIRM: the head takes half of the upward angle to the seat. */
 export const UPWARD_HEAD_SHARE = 0.5;
 
-/** B1771 (3): Cap the head's whole downward pitch (body pose + our look) to <= 25.0 deg below level. */
-export const MAX_DOWN_HEAD_PITCH_DEG = 25.0;
+/** B1771 (3) / B1811 (4): Cap the head's whole downward pitch (body pose + our look) to <= 30.0 deg below level. */
+export const MAX_DOWN_HEAD_PITCH_DEG = 30.0;
 
 const headShareOf = (g: number, comfort: number, max: number, share: number): number => {
   const mag = Math.abs(g);

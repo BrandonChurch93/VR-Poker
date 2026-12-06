@@ -15,8 +15,8 @@ import { openPage } from "../tools/lib/page.mjs";
 const RAD = Math.PI / 180;
 const DEG = 180 / Math.PI;
 
-describe("B1771 (3): downward head pitch cap (25.0 deg whole pitch)", () => {
-  it("caps bodyDownPitch + head.pitch <= 25.0 deg and hands the remainder to the eyes", () => {
+describe("B1771 (3) / B1811 (4): downward head pitch cap (30.0 deg whole pitch)", () => {
+  it("caps bodyDownPitch + head.pitch at 30.0 deg and hands the remainder to the eyes", () => {
     const bodyDeg = 11.48;
     const bodyRad = bodyDeg * RAD;
     const seat = {
@@ -39,12 +39,14 @@ describe("B1771 (3): downward head pitch cap (25.0 deg whole pitch)", () => {
 
     const look = lookAtTick(world, "Sal", 1020, config, seat, HEAD_NUMBERS_STATED);
     const wholeDeg = bodyDeg + look.head.pitch * DEG;
+    expect(MAX_DOWN_HEAD_PITCH_DEG).toBe(30.0);
+    expect(wholeDeg).toBeCloseTo(30.0, 2);
     expect(wholeDeg).toBeLessThanOrEqual(MAX_DOWN_HEAD_PITCH_DEG + 1e-3);
     const maxEyeDownDeg = HEAD_NUMBERS_STATED.eyeTurnDegrees.down * config.faces.live.eyeUse;
     expect(look.eyes.left.pitch * DEG).toBeCloseTo(Math.min(43.84 - look.head.pitch * DEG, maxEyeDownDeg), 1);
   });
 
-  it("no tick of night.first seed 1988 (unit, all 1200 ticks) exceeds 25.0 deg for Sal, Vince, or Donnie", () => {
+  it("no tick of night.first seed 1988 (unit, all 1200 ticks) exceeds 30.0 deg for Sal, Vince, or Donnie", () => {
     const take = makeWorldTake({ preset: "night.first", seed: 1988, config });
     for (const man of ["Sal", "Vince", "Donnie"] as const) {
       const f0 = frameOf(man, config).f;
@@ -69,7 +71,7 @@ describe("B1771 (3): downward head pitch cap (25.0 deg whole pitch)", () => {
   });
 
   it(
-    "on the rendered page (night.first seed 1988), tick 1020 and sampled frames stay <= 25.0 deg for Sal, Vince, and Donnie",
+    "on the rendered page (night.first seed 1988), tick 1020 and sampled frames stay <= 30.0 deg for Sal, Vince, and Donnie",
     async () => {
       const { page, close } = await openPage({
         width: 320,
