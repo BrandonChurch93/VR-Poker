@@ -33,6 +33,35 @@
    "theirRows_first_last": [
     521,
     573
+   ],
+   "theCountedPx_meanColourInTheStill": [
+    207.8,
+    129.0,
+    111.9
+   ],
+   "theTexelsUnderThem_meanColour": [
+    162.4,
+    107.9,
+    105.6
+   ],
+   "theTexelsUnderThem_thatAreSkinByTheSameRule": 319,
+   "theTexelsUnderThem_darkUnderLum40": 37,
+   "byThirdsOfTheBoxAcross_countedPx_texelsSkin_texelsDark": [
+    [
+     3,
+     0,
+     3
+    ],
+    [
+     123,
+     47,
+     26
+    ],
+    [
+     379,
+     272,
+     8
+    ]
    ]
   },
   "hl14": {
@@ -60,6 +89,35 @@
    "theirRows_first_last": [
     520,
     573
+   ],
+   "theCountedPx_meanColourInTheStill": [
+    214.1,
+    170.6,
+    155.0
+   ],
+   "theTexelsUnderThem_meanColour": [
+    54.9,
+    37.1,
+    48.2
+   ],
+   "theTexelsUnderThem_thatAreSkinByTheSameRule": 5,
+   "theTexelsUnderThem_darkUnderLum40": 144,
+   "byThirdsOfTheBoxAcross_countedPx_texelsSkin_texelsDark": [
+    [
+     122,
+     0,
+     122
+    ],
+    [
+     8,
+     0,
+     8
+    ],
+    [
+     45,
+     5,
+     14
+    ]
    ]
   }
  }
