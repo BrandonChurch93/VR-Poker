@@ -1,0 +1,173 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lid_teeth_row.py",
+ "reader": "pipeline/heads/donnie/tripo/lid_teeth.py at the file's rest, straight from the front, step 0.1 mm, window 5.4 mm",
+ "his": {
+  "file": "donnie_head_tripo_5b6fceb5.glb",
+  "sha256": "dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03",
+  "placedBy": "cut.json"
+ },
+ "stretchesMmFromTheBallsMiddle": {
+  "eyeball_R": [
+   1.0,
+   7.0
+  ],
+  "eyeball_L": [
+   9.0,
+   12.0
+  ]
+ },
+ "tiers": {
+  "film": {
+   "headSha256": "f434dd404c949a36e6c818f4aa84f37c1da3f5f3e432f0ffe9d00d7964b4aeb7",
+   "bytes": 9884164,
+   "balls": {
+    "eyeball_R": {
+     "lowerEdgesOwnGreatestStepMm": 1.1,
+     "ownStepAtMmFromTheBallsMiddle": 5.4,
+     "toothMm2": 1.48,
+     "inTheStretch": {
+      "placesRead": 13,
+      "standsFromHisAtMostMm": 2.3,
+      "atMmFromTheBallsMiddle": 5.5,
+      "tiersEdgeStandsAboveHisThere": true,
+      "tiersEdgeMmUnderTheMiddle": [
+       6.9,
+       6.7,
+       6.5,
+       6.4,
+       5.9,
+       5.5,
+       5.1,
+       4.7,
+       4.3,
+       4.0,
+       5.3,
+       5.2,
+       5.1
+      ],
+      "hisEdgeMmUnderTheMiddle": [
+       7.4,
+       7.3,
+       7.2,
+       7.1,
+       6.9,
+       6.8,
+       6.6,
+       6.5,
+       6.4,
+       6.3,
+       6.1,
+       5.9,
+       5.7
+      ]
+     }
+    },
+    "eyeball_L": {
+     "lowerEdgesOwnGreatestStepMm": 0.3,
+     "ownStepAtMmFromTheBallsMiddle": 9.9,
+     "toothMm2": 0.6,
+     "inTheStretch": {
+      "placesRead": 7,
+      "standsFromHisAtMostMm": 1.8,
+      "atMmFromTheBallsMiddle": 10.0,
+      "tiersEdgeStandsAboveHisThere": true,
+      "tiersEdgeMmUnderTheMiddle": [
+       6.9,
+       6.6,
+       6.3,
+       6.3,
+       6.4,
+       6.5,
+       6.6
+      ],
+      "hisEdgeMmUnderTheMiddle": [
+       8.2,
+       8.2,
+       8.1,
+       8.1,
+       8.0,
+       7.9,
+       7.9
+      ]
+     }
+    }
+   }
+  },
+  "rough": {
+   "headSha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+   "bytes": 3417676,
+   "balls": {
+    "eyeball_R": {
+     "lowerEdgesOwnGreatestStepMm": 0.4,
+     "ownStepAtMmFromTheBallsMiddle": -16.4,
+     "toothMm2": 0.81,
+     "inTheStretch": {
+      "placesRead": 13,
+      "standsFromHisAtMostMm": 1.8,
+      "atMmFromTheBallsMiddle": 5.5,
+      "tiersEdgeStandsAboveHisThere": true,
+      "tiersEdgeMmUnderTheMiddle": [
+       7.1,
+       6.9,
+       6.6,
+       6.3,
+       6.0,
+       5.7,
+       5.4,
+       5.1,
+       4.8,
+       4.5,
+       4.4,
+       4.5,
+       4.7
+      ],
+      "hisEdgeMmUnderTheMiddle": [
+       7.4,
+       7.3,
+       7.3,
+       7.2,
+       7.1,
+       6.9,
+       6.8,
+       6.6,
+       6.5,
+       6.3,
+       6.2,
+       6.0,
+       5.8
+      ]
+     }
+    },
+    "eyeball_L": {
+     "lowerEdgesOwnGreatestStepMm": 0.3,
+     "ownStepAtMmFromTheBallsMiddle": -12.5,
+     "toothMm2": 0.26,
+     "inTheStretch": {
+      "placesRead": 7,
+      "standsFromHisAtMostMm": 1.5,
+      "atMmFromTheBallsMiddle": 9.5,
+      "tiersEdgeStandsAboveHisThere": true,
+      "tiersEdgeMmUnderTheMiddle": [
+       6.7,
+       6.4,
+       6.4,
+       6.4,
+       6.4,
+       6.4,
+       6.4
+      ],
+      "hisEdgeMmUnderTheMiddle": [
+       8.0,
+       7.9,
+       7.9,
+       7.8,
+       7.8,
+       7.8,
+       7.7
+      ]
+     }
+    }
+   }
+  }
+ }
+}

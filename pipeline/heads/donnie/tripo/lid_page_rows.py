@@ -1,0 +1,47 @@
+"""lid_page_rows.py: the lids' rows at 26.3 degrees upright from the seat, put together for the head's test (runs lid_edge.py; numpy, PIL).
+
+    python3 lid_page_rows.py --tier film --mark-report wb.film.json [--held NAMED.png,MARKED.png] [--cards NAMED.png,MARKED.png]
+                             [--blink MARKED.png] --out lid_edge_on_the_page_26_3.json
+
+One tier a call; the json keeps the other tier and the parts not given again only while they are of the same head file. Every still
+carries its record and must have been drawn with the number 26.3 handed to the page's camera (the lead's 3x, B1814 (2)) and 0 changed files.
+  held    the look held on the player (ring_still.mjs, the page's own eye shapes): lid_edge.py --step 1.3 on the head file's still and
+          its whole-ball marked copy's still.
+  cards   the look at his cards as the page shows it (seat_pair.mjs --page-eye-look, frame 33): the same reading.
+  blink   the whole-ball marked copy at eyeBlinkLeft 1 and eyeBlinkRight 1 alone, the balls at rest (seat_pair.mjs --eyes-at-rest, frame
+          33, no other eye shape): the pixels of the ball's marks (one channel under 0.08 of the greatest, the greatest over 24) inside
+          the two eyes' boxes of the cards reading grown by 12 px on every side. A marked pixel there is ball showing through or past a
+          shut lid. Needs the cards reading first (same frame, same camera, same pose).
+The head's test (shapes.test.mjs) holds the bars the lead gave in B1824 (2) and asks that every reading is of the head file as it
+stands. It does not say how the eye looks.
+"""
+import argparse, hashlib, json, os, subprocess, sys
+import numpy as np
+from PIL import Image
+ap = argparse.ArgumentParser(); ap.add_argument('--tier', required=True); ap.add_argument('--mark-report', required=True); ap.add_argument('--out', required=True)
+for k in ('held', 'cards', 'blink'): ap.add_argument('--' + k, default='')
+a = ap.parse_args(); here = os.path.dirname(os.path.abspath(__file__)); sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest(); M = json.load(open(a.mark_report))
+doc = json.load(open(a.out)) if os.path.exists(a.out) else dict(tool='pipeline/heads/donnie/tripo/lid_page_rows.py', what='the lids at 26.3 degrees upright from the seat (the number 26.3 handed to setCamera, 3.0 times): the look held on the player, the look at his cards at frame 33, and eyeBlink 1; the page\'s own eye shapes at the two looks', tiers={})
+row = doc['tiers'].get(a.tier, {})
+if row.get('headSha256') != M['readSha256']: row = dict(headSha256=M['readSha256'], markedCopySha256=M['sha256'])
+def edge(pair):
+    named, marked = pair.split(','); tmp = '/tmp/lid_page_rows.%d.json' % os.getpid()
+    p = subprocess.run([sys.executable, os.path.join(here, 'lid_edge.py'), named, marked, '--mark-report', a.mark_report, '--step', '1.3', '--report', tmp], capture_output=True, text=True)
+    assert p.returncode == 0, p.stderr[-600:]; r = json.load(open(tmp)); os.remove(tmp)
+    assert abs(r['camera']['fovDeg'] - 26.3) < 1e-6, 'the still was not drawn at 26.3'; return r
+if a.held: row['held'] = edge(a.held)
+if a.cards: row['cards'] = edge(a.cards)
+if a.blink:
+    assert 'cards' in row, 'the cards reading comes first'; rec = json.load(open(a.blink + '.record.json')); c = row['cards']
+    assert rec['checkout'].get('filesThatDifferFromTheCommit', 0) in (0, []) and rec['head']['sha256'] == M['sha256'] and rec['camera'] == c['camera'], 'the blink still is not of the marked copy at the cards reading\'s camera'
+    sh = rec['eyeballs']['eyeShapesTheStillWasDrawnWith'] if 'eyeShapesTheStillWasDrawnWith' in rec.get('eyeballs', {}) else {}
+    face = rec['face']['shapes']; assert face.get('eyeBlinkLeft') == 1 and face.get('eyeBlinkRight') == 1, 'the still is not at eyeBlink 1'
+    K = np.asarray(Image.open(a.blink).convert('RGB'), float); mx, mn = K.max(2), K.min(2); raw = (mx > 24) & (mn < 0.08 * mx); eyes = []
+    for e in c['eyesFromThePicturesLeft']:
+        x0, y0, x1, y1 = e['boxPx']; x0, y0, x1, y1 = x0 - 12, y0 - 12, x1 + 12, y1 + 12; m = raw[y0:y1 + 1, x0:x1 + 1]; ys, xs = np.nonzero(m)
+        eyes.append(dict(boxPx=[x0, y0, x1, y1], ballPxShowing=int(m.sum()), at=[[int(x0 + x), int(y0 + y)] for x, y in list(zip(xs, ys))[:12]]))
+    row['blink'] = dict(marked=dict(still=os.path.basename(a.blink), sha256=sha(a.blink)), checkout=rec['checkout']['commit'], camera=rec['camera'], page=rec.get('page'), faceShapes=face,
+                        eyeballs=rec.get('eyeballs', {}).get('look'), eyeShapesTheStillWasDrawnWith=sh, eyesFromThePicturesLeft=eyes)
+doc['tiers'][a.tier] = row; json.dump(doc, open(a.out, 'w'), indent=1)
+say = lambda r: [(e['lowerEdge']['greatestStepPx'], e['upperEdge']['greatestStepPx'], e['crossed']['px']) for e in r['eyesFromThePicturesLeft']]
+print(json.dumps(dict(tier=a.tier, head=row['headSha256'][:8], held=say(row['held']) if 'held' in row else None, cards=say(row['cards']) if 'cards' in row else None, blink=[e['ballPxShowing'] for e in row['blink']['eyesFromThePicturesLeft']] if 'blink' in row else None)))

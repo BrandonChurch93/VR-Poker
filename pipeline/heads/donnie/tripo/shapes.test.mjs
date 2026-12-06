@@ -585,3 +585,70 @@ describe("Donnie's lids' edge across the ball at the look held on the player fro
     });
   }
 });
+
+/**
+ * B1824 (2), the lead's bars with the lens named: from the seat at 26.3 degrees upright (the number 26.3 handed to the page's camera, 3.0
+ * times) the lower and the upper lid's edge step under 1.3 px in every column and 0 px of an edge cross the ball, on both tiers at both
+ * looks (held on the player; at his cards as the page shows it at frame 33), the page's own eye shapes. And B1824 (1): the shut eye stays
+ * shut, 0 px of the whole-ball marked copy's ball showing at eyeBlink 1 from the same seat. lid_page_rows.py writes
+ * lid_edge_on_the_page_26_3.json from the stills (lid_edge.py --step 1.3; pupil_mark.py --whole-ball's counting copy). The row at 17
+ * degrees above stands as it was read; these are the rows a change of the lids is held to. Every reading must be of this very head file.
+ * The rows do not say how the eye looks.
+ */
+describe("Donnie's lids from the seat at 26.3 degrees upright: the edges at both looks and the shut eye (B1824 (1), (2))", () => {
+  const page = JSON.parse(readFileSync(`${DIR}/lid_edge_on_the_page_26_3.json`, "utf8"));
+  for (const tier of ["film", "rough"]) {
+    const own = () => createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+    for (const [look, says] of [["held", "the look held on the player"], ["cards", "the look at his cards (frame 33)"]]) {
+      it(`${tier}, ${says}: the lower and the upper lid's edge step under 1.3 px in every column and nothing crosses the ball, read on this head file`, () => {
+        const r = page.tiers[tier];
+        expect(r?.[look], `no reading of the ${tier} head at ${says} in lid_edge_on_the_page_26_3.json`).toBeTruthy();
+        const eyes = r[look].eyesFromThePicturesLeft;
+        console.log(`donnie tripo head, ${tier}, the lids' edge at ${says} from the seat at 26.3 degrees upright, read in ${r[look].checkout.slice(0, 8)}: ${eyes.map((e) => `lower edge's greatest step ${e.lowerEdge.greatestStepPx} px at column ${e.lowerEdge.atColumn}, upper ${e.upperEdge.greatestStepPx} px at column ${e.upperEdge.atColumn}, crossed ${e.crossed.px} px, black beside the opening ${e.darkBeside.px} px, thin dark on the lower lid ${e.darkOnTheLowerLid.px} px`).join("; ")}; read on ${r.headSha256.slice(0, 8)}, the file is ${own().slice(0, 8)}`);
+        expect(r.headSha256).toBe(own());
+        expect(r[look].camera.fovDeg).toBe(26.3);
+        expect(eyes.length).toBe(2);
+        for (const e of eyes) {
+          expect(e.lowerEdge.greatestStepPx).toBeLessThan(1.3);
+          expect(e.upperEdge.greatestStepPx).toBeLessThan(1.3);
+          expect(e.crossed.px).toBe(0);
+        }
+      });
+    }
+    it(`${tier}, eyeBlink 1: 0 px of the ball show from the seat, read on this head file`, () => {
+      const r = page.tiers[tier];
+      expect(r?.blink, `no reading of the ${tier} head at eyeBlink 1 in lid_edge_on_the_page_26_3.json`).toBeTruthy();
+      const eyes = r.blink.eyesFromThePicturesLeft;
+      console.log(`donnie tripo head, ${tier}, eyeBlink 1 from the seat at 26.3 degrees upright, read in ${r.blink.checkout.slice(0, 8)}: ball px showing ${eyes.map((e) => e.ballPxShowing).join(" and ")}; read on ${r.headSha256.slice(0, 8)}, the file is ${own().slice(0, 8)}`);
+      expect(r.headSha256).toBe(own());
+      expect(r.blink.camera.fovDeg).toBe(26.3);
+      expect(eyes.length).toBe(2);
+      for (const e of eyes) expect(e.ballPxShowing).toBe(0);
+    });
+  }
+});
+
+/**
+ * B1824 (1) and (2), on the file: the lower lid's edge at the file's rest, straight from the front (lid_teeth.py at 0.1 mm), steps under
+ * 0.5 mm from its own median over 5.4 mm on each ball; and in the two stretches the lead names (eyeball_R +1 to +7 mm, eyeball_L +9 to
+ * +12 mm from the ball's middle) it stands within 0.5 mm of the lower edge of Brandon's file's own surface against the same balls.
+ * lid_teeth_row.py writes lid_teeth_on_the_file.json; his file is only read (never in git; its sha256 is in the json). The reading must be
+ * of this very head file. The rows do not say how the eye looks.
+ */
+describe("Donnie's lower lids' edge on the file against Brandon's file's (B1824 (1), (2))", () => {
+  const file = JSON.parse(readFileSync(`${DIR}/lid_teeth_on_the_file.json`, "utf8"));
+  for (const tier of ["film", "rough"]) {
+    for (const ball of ["eyeball_R", "eyeball_L"]) {
+      it(`${tier}, ${ball}: the lower edge's own step is under 0.5 mm and it stands within 0.5 mm of his file's in the named stretch, read on this head file`, () => {
+        const r = file.tiers[tier];
+        const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+        const b = r.balls[ball];
+        console.log(`donnie tripo head, ${tier}, ${ball}: the lower edge's own greatest step ${b.lowerEdgesOwnGreatestStepMm} mm at ${b.ownStepAtMmFromTheBallsMiddle} mm from the ball's middle; in ${file.stretchesMmFromTheBallsMiddle[ball].join(" to ")} mm it stands ${b.inTheStretch.standsFromHisAtMostMm} mm from his at most (at ${b.inTheStretch.atMmFromTheBallsMiddle} mm, ${b.inTheStretch.placesRead} places read); read on ${r.headSha256.slice(0, 8)}, the file is ${own.slice(0, 8)}`);
+        expect(r.headSha256).toBe(own);
+        expect(b.inTheStretch.placesRead).toBeGreaterThanOrEqual(7);
+        expect(b.lowerEdgesOwnGreatestStepMm).toBeLessThan(0.5);
+        expect(b.inTheStretch.standsFromHisAtMostMm).toBeLessThanOrEqual(0.5);
+      });
+    }
+  }
+});
