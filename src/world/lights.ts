@@ -182,6 +182,33 @@ export interface WorldLights {
   set(now: LightsNow, frame: FrameInfo): void;
 }
 
+/** Player-hand mesh names that receive the warm lamp-linked fill (and `_part`-gated cuff lift on `rough`). */
+export const HAND_FILL_NAMES = new Set([
+  "left_hand",
+  "right_hand",
+  "left_hand_clay",
+  "right_hand_clay",
+  "left_hand_nails",
+  "right_hand_nails",
+  "left_watch_strap",
+  "left_watch_case",
+  "left_cuff_button",
+  "right_cuff_button",
+]);
+
+/** Player-hand denim cuff mesh names without `_part` (`film` tier) that receive the cuff lift directly. */
+export const HAND_CUFF_LIFT_NAMES = new Set([
+  "left_denim_cuff",
+  "right_denim_cuff",
+]);
+
+/** Hand GLB meshes intentionally outside fill/lift (identical watch dial on both tiers; rough shadow-only proxies). */
+export const HAND_EXEMPT_NAMES = new Set([
+  "left_watch_dial",
+  "left_hand_shadow",
+  "right_hand_shadow",
+]);
+
 export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, number, number]): WorldLights => {
   const g = look.lightGroups;
   const lampColour = new THREE.Color(g.lamp.colour);
@@ -196,7 +223,6 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   let handTaggedCount = 0;
   let handScanCalls = 0;
   const uHandFillColor = { value: new THREE.Vector3(0, 0, 0) };
-  const HAND_SKIN_NAMES = new Set(["left_hand", "right_hand", "left_hand_clay", "right_hand_clay"]);
   const HAND_FILL_STRENGTH = 0.38;
   const headFeltSeen = new WeakSet<THREE.Material>();
   let headFeltTaggedCount = 0;
@@ -531,25 +557,55 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
     } else {
       eyePoint.uEyeBulbColor.value.set(0, 0, 0);
     }
-    if (handTaggedCount < 2 && (handScanCalls < 4 || handScanCalls % 30 === 0)) {
+    const targetHandMeshes = frame.tier === "film" ? 10 : 2;
+    if (handTaggedCount < targetHandMeshes && (handScanCalls < 4 || handScanCalls % 30 === 0)) {
       let rootObj: THREE.Object3D = parent;
       while (rootObj.parent) rootObj = rootObj.parent;
       rootObj.traverse((o) => {
-        if (!(o as THREE.Mesh).isMesh || !HAND_SKIN_NAMES.has(o.name)) return;
+        if (!(o as THREE.Mesh).isMesh) return;
+        const isFill = HAND_FILL_NAMES.has(o.name);
+        const isCuffLift = HAND_CUFF_LIFT_NAMES.has(o.name);
+        if (!isFill && !isCuffLift) return;
         const m = o as THREE.Mesh;
         const mats = Array.isArray(m.material) ? m.material : [m.material];
         for (const mat of mats) {
           if (!mat || handSeen.has(mat)) continue;
           handSeen.add(mat);
           handTaggedCount++;
-          const hasPartAttr = Boolean(m.geometry?.attributes?._part);
+          const hasPartAttr = !isCuffLift && Boolean(m.geometry?.attributes?._part);
           const prevCompile = mat.onBeforeCompile;
           const prevKey = mat.customProgramCacheKey?.bind(mat);
-          mat.customProgramCacheKey = () => `${prevKey ? prevKey() : ""}|handFillV1${hasPartAttr ? "|sleeveV1" : ""}`;
+          const tagSuffix = isCuffLift
+            ? "|handCuffLiftV1"
+            : `|handFillV1${hasPartAttr ? "|sleeveV1" : ""}`;
+          mat.customProgramCacheKey = () => `${prevKey ? prevKey() : ""}${tagSuffix}`;
           mat.onBeforeCompile = (shader, renderer) => {
             prevCompile?.(shader, renderer);
             shader.uniforms.uHandFillColor = uHandFillColor;
-            if (hasPartAttr) {
+            if (isCuffLift) {
+              shader.fragmentShader = shader.fragmentShader
+                .replace("#include <common>", "#include <common>\nuniform vec3 uHandFillColor;")
+                .replace(
+                  "#include <map_fragment>",
+                  `#include <map_fragment>
+if (dot(uHandFillColor, vec3(1.0)) > 0.0001) {
+  float cY = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(cY), 0.18) * vec3(1.65, 2.20, 2.00);
+}`,
+                )
+                .replace(
+                  "#include <lights_fragment_end>",
+                  `#include <lights_fragment_end>
+{
+  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));
+  float hfShadow = smoothstep(0.28, 0.04, hfDirectY);
+  float hfView = clamp(normal.z, 0.0, 1.0);
+  float lampOn = step(0.0001, dot(uHandFillColor, vec3(1.0)));
+  vec3 cuffFill = vec3(0.19, 0.27, 0.38) * lampOn;
+  reflectedLight.indirectDiffuse += diffuseColor.rgb * cuffFill * (0.45 + 0.55 * hfShadow) * (0.55 + 0.45 * hfView);
+}`,
+                );
+            } else if (hasPartAttr) {
               shader.vertexShader = shader.vertexShader
                 .replace("#include <common>", "#include <common>\nattribute float _part;\nvarying float vHandPart;")
                 .replace("#include <begin_vertex>", "#include <begin_vertex>\nvHandPart = _part;");
