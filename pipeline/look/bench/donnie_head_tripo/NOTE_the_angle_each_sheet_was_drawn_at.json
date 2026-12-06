@@ -1,0 +1,1151 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/angle_note.py",
+ "says": "The names below say 'upright angle 9.6 degrees' (3x) or '4.8 degrees' (6x). That was wrong: the number handed to the camera (17 or 8.55) IS the upright angle. Each file keeps its name and its bytes; this note says the angle each was drawn at.",
+ "measuredBy": "pipeline/look/bench/donnie_head_tripo/eye_ring/seat_stills_upright_angle_read_from_the_picture__722a66e5.json (seat_angle.py)",
+ "from_now": "3x means 26.3 degrees upright and 6x means 13.3 degrees (B1814 (2)); a new sheet names the number handed to the camera and the times",
+ "files": 81,
+ "filesWhoseRecordSaysAnotherNumberThanTheNameImplies": [
+  "pipeline/look/bench/donnie_head_tripo/shapes_positions_alone/rough_seat_rows_rest_laugh_widest_speech_columns_1x_70_degrees_heads_62dd2623_a4734ad4_then_3x_9_6_degrees_heads_62dd2623_a4734ad4__d652054e.png",
+  "pipeline/look/bench/donnie_head_tripo/shapes_positions_alone/rough_seat_rows_rest_laugh_widest_speech_columns_1x_70_degrees_heads_62dd2623_a4734ad4_then_3x_9_6_degrees_heads_62dd2623_a4734ad4__d652054e.record.json"
+ ],
+ "rows": [
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/eye_disc/pair_seat_3x_9_6_degrees_donnie_f33_film_rows_rest_smile_laugh_eye_shapes_the_files_rest_left_head_9b203296_right_head_091e628e__fd03abed.png",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/eye_disc/pair_seat_3x_9_6_degrees_donnie_f33_film_rows_rest_smile_laugh_eye_shapes_the_files_rest_left_head_9b203296_right_head_091e628e__fd03abed.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/eye_disc/pair_seat_3x_9_6_degrees_donnie_f33_film_rows_rest_smile_laugh_eye_shapes_the_files_rest_left_head_9b203296_right_head_091e628e__fd03abed.record.json",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/eye_disc/pair_seat_3x_9_6_degrees_donnie_f33_film_rows_rest_smile_laugh_eye_shapes_the_files_rest_left_head_9b203296_right_head_091e628e__fd03abed.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/eye_disc/pair_seat_3x_9_6_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_files_rest_left_head_4bf0c123_right_trial_2c143055__fd03abed.png",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/eye_disc/pair_seat_3x_9_6_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_files_rest_left_head_4bf0c123_right_trial_2c143055__fd03abed.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/eye_disc/pair_seat_3x_9_6_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_files_rest_left_head_4bf0c123_right_trial_2c143055__fd03abed.record.json",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/eye_disc/pair_seat_3x_9_6_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_files_rest_left_head_4bf0c123_right_trial_2c143055__fd03abed.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/eye_disc/pair_seat_6x_4_8_degrees_donnie_f33_film_rows_rest_smile_laugh_eye_shapes_the_files_rest_left_head_9b203296_right_trial_091e628e__fd03abed.png",
+   "nameSaysDegrees": 4.8,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    8.55
+   ],
+   "drawnAtUprightDegrees": [
+    8.55
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    9.37
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/eye_disc/pair_seat_6x_4_8_degrees_donnie_f33_film_rows_rest_smile_laugh_eye_shapes_the_files_rest_left_head_9b203296_right_trial_091e628e__fd03abed.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/eye_disc/pair_seat_6x_4_8_degrees_donnie_f33_film_rows_rest_smile_laugh_eye_shapes_the_files_rest_left_head_9b203296_right_trial_091e628e__fd03abed.record.json",
+   "nameSaysDegrees": 4.8,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    8.55
+   ],
+   "drawnAtUprightDegrees": [
+    8.55
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    9.37
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/eye_disc/pair_seat_6x_4_8_degrees_donnie_f33_film_rows_rest_smile_laugh_eye_shapes_the_files_rest_left_head_9b203296_right_trial_091e628e__fd03abed.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/eye_disc/pair_seat_6x_4_8_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_and_balls_the_files_rest_left_head_4bf0c123_right_trial_2c143055__fd03abed.png",
+   "nameSaysDegrees": 4.8,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    8.55
+   ],
+   "drawnAtUprightDegrees": [
+    8.55
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    9.37
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/eye_disc/pair_seat_6x_4_8_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_and_balls_the_files_rest_left_head_4bf0c123_right_trial_2c143055__fd03abed.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/eye_disc/pair_seat_6x_4_8_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_and_balls_the_files_rest_left_head_4bf0c123_right_trial_2c143055__fd03abed.record.json",
+   "nameSaysDegrees": 4.8,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    8.55
+   ],
+   "drawnAtUprightDegrees": [
+    8.55
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    9.37
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/eye_disc/pair_seat_6x_4_8_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_and_balls_the_files_rest_left_head_4bf0c123_right_trial_2c143055__fd03abed.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/eye_disc/pair_seat_6x_4_8_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_files_rest_left_head_4bf0c123_right_trial_2c143055__fd03abed.png",
+   "nameSaysDegrees": 4.8,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    8.55
+   ],
+   "drawnAtUprightDegrees": [
+    8.55
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    9.37
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/eye_disc/pair_seat_6x_4_8_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_files_rest_left_head_4bf0c123_right_trial_2c143055__fd03abed.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/eye_disc/pair_seat_6x_4_8_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_files_rest_left_head_4bf0c123_right_trial_2c143055__fd03abed.record.json",
+   "nameSaysDegrees": 4.8,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    8.55
+   ],
+   "drawnAtUprightDegrees": [
+    8.55
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    9.37
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/eye_disc/pair_seat_6x_4_8_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_files_rest_left_head_4bf0c123_right_trial_2c143055__fd03abed.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/eye_ring/NOTE_to_donnie_eyes_seat_3x_upright_angle_9_6_degrees_rest_page_eye_shapes_six_cells__722a66e5.json",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": null,
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "no record of its own: the angle is what the name implies (9_6 was written for the number 17, 4_8 for 8.55)"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/eye_ring/donnie_eyes_seat_3x_upright_angle_9_6_degrees_look_held_on_the_player_page_eye_shapes_six_cells__722a66e5.png",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/eye_ring/donnie_eyes_seat_3x_upright_angle_9_6_degrees_look_held_on_the_player_page_eye_shapes_six_cells__722a66e5.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/eye_ring/donnie_eyes_seat_3x_upright_angle_9_6_degrees_look_held_on_the_player_page_eye_shapes_six_cells__722a66e5.record.json",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/eye_ring/donnie_eyes_seat_3x_upright_angle_9_6_degrees_look_held_on_the_player_page_eye_shapes_six_cells__722a66e5.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/eye_ring/donnie_eyes_seat_3x_upright_angle_9_6_degrees_rest_page_eye_shapes_six_cells__722a66e5.png",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/eye_ring/donnie_eyes_seat_3x_upright_angle_9_6_degrees_rest_page_eye_shapes_six_cells__722a66e5.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/eye_ring/donnie_eyes_seat_3x_upright_angle_9_6_degrees_rest_page_eye_shapes_six_cells__722a66e5.record.json",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/eye_ring/donnie_eyes_seat_3x_upright_angle_9_6_degrees_rest_page_eye_shapes_six_cells__722a66e5.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/eye_ring/pair_seat_3x_9_6_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_files_rest_left_head_70756f44_right_trial_cb12ef97__722a66e5.png",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/eye_ring/pair_seat_3x_9_6_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_files_rest_left_head_70756f44_right_trial_cb12ef97__722a66e5.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/eye_ring/pair_seat_3x_9_6_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_files_rest_left_head_70756f44_right_trial_cb12ef97__722a66e5.record.json",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/eye_ring/pair_seat_3x_9_6_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_files_rest_left_head_70756f44_right_trial_cb12ef97__722a66e5.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/eye_ring/pair_seat_6x_4_8_degrees_donnie_f33_film_rows_rest_smile_laugh_eye_shapes_the_files_rest_left_head_091e628e_right_trial_f434dd40__722a66e5.png",
+   "nameSaysDegrees": 4.8,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    8.55
+   ],
+   "drawnAtUprightDegrees": [
+    8.55
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    9.37
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/eye_ring/pair_seat_6x_4_8_degrees_donnie_f33_film_rows_rest_smile_laugh_eye_shapes_the_files_rest_left_head_091e628e_right_trial_f434dd40__722a66e5.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/eye_ring/pair_seat_6x_4_8_degrees_donnie_f33_film_rows_rest_smile_laugh_eye_shapes_the_files_rest_left_head_091e628e_right_trial_f434dd40__722a66e5.record.json",
+   "nameSaysDegrees": 4.8,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    8.55
+   ],
+   "drawnAtUprightDegrees": [
+    8.55
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    9.37
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/eye_ring/pair_seat_6x_4_8_degrees_donnie_f33_film_rows_rest_smile_laugh_eye_shapes_the_files_rest_left_head_091e628e_right_trial_f434dd40__722a66e5.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/eye_ring/pair_seat_6x_4_8_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_files_rest_left_head_70756f44_right_trial_cb12ef97__722a66e5.png",
+   "nameSaysDegrees": 4.8,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    8.55
+   ],
+   "drawnAtUprightDegrees": [
+    8.55
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    9.37
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/eye_ring/pair_seat_6x_4_8_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_files_rest_left_head_70756f44_right_trial_cb12ef97__722a66e5.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/eye_ring/pair_seat_6x_4_8_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_files_rest_left_head_70756f44_right_trial_cb12ef97__722a66e5.record.json",
+   "nameSaysDegrees": 4.8,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    8.55
+   ],
+   "drawnAtUprightDegrees": [
+    8.55
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    9.37
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/eye_ring/pair_seat_6x_4_8_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_files_rest_left_head_70756f44_right_trial_cb12ef97__722a66e5.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/head_seat/donnie_seat_3x_upright_angle_9_6_degrees_rest_film_two_heads__722a66e5.png",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/head_seat/donnie_seat_3x_upright_angle_9_6_degrees_rest_film_two_heads__722a66e5.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/head_seat/donnie_seat_3x_upright_angle_9_6_degrees_rest_film_two_heads__722a66e5.record.json",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/head_seat/donnie_seat_3x_upright_angle_9_6_degrees_rest_film_two_heads__722a66e5.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/head_seat/donnie_seat_3x_upright_angle_9_6_degrees_rest_rough_two_heads__722a66e5.png",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/head_seat/donnie_seat_3x_upright_angle_9_6_degrees_rest_rough_two_heads__722a66e5.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/head_seat/donnie_seat_3x_upright_angle_9_6_degrees_rest_rough_two_heads__722a66e5.record.json",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/head_seat/donnie_seat_3x_upright_angle_9_6_degrees_rest_rough_two_heads__722a66e5.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/jaw_chin/pair_seat_3x_9_6_degrees_donnie_f33_film_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_da26d966_right_head_9b203296__f3bf9372.png",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/jaw_chin/pair_seat_3x_9_6_degrees_donnie_f33_film_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_da26d966_right_head_9b203296__f3bf9372.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/jaw_chin/pair_seat_3x_9_6_degrees_donnie_f33_film_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_da26d966_right_head_9b203296__f3bf9372.record.json",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/jaw_chin/pair_seat_3x_9_6_degrees_donnie_f33_film_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_da26d966_right_head_9b203296__f3bf9372.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/jaw_chin/pair_seat_3x_9_6_degrees_donnie_f33_rough_rows_rest_smile_laugh_widest_speech_jawOpen_1_eye_shapes_the_pages_own_left_head_d42a192f_right_head_25b800a6__f3bf9372.png",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/jaw_chin/pair_seat_3x_9_6_degrees_donnie_f33_rough_rows_rest_smile_laugh_widest_speech_jawOpen_1_eye_shapes_the_pages_own_left_head_d42a192f_right_head_25b800a6__f3bf9372.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/jaw_chin/pair_seat_3x_9_6_degrees_donnie_f33_rough_rows_rest_smile_laugh_widest_speech_jawOpen_1_eye_shapes_the_pages_own_left_head_d42a192f_right_head_25b800a6__f3bf9372.record.json",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/jaw_chin/pair_seat_3x_9_6_degrees_donnie_f33_rough_rows_rest_smile_laugh_widest_speech_jawOpen_1_eye_shapes_the_pages_own_left_head_d42a192f_right_head_25b800a6__f3bf9372.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/jaw_chin/pair_seat_6x_4_8_degrees_donnie_f33_film_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_da26d966_right_head_9b203296__fd03abed.png",
+   "nameSaysDegrees": 4.8,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    8.55
+   ],
+   "drawnAtUprightDegrees": [
+    8.55
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    9.37
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/jaw_chin/pair_seat_6x_4_8_degrees_donnie_f33_film_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_da26d966_right_head_9b203296__fd03abed.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/jaw_chin/pair_seat_6x_4_8_degrees_donnie_f33_film_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_da26d966_right_head_9b203296__fd03abed.record.json",
+   "nameSaysDegrees": 4.8,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    8.55
+   ],
+   "drawnAtUprightDegrees": [
+    8.55
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    9.37
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/jaw_chin/pair_seat_6x_4_8_degrees_donnie_f33_film_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_da26d966_right_head_9b203296__fd03abed.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/jaw_chin/pair_seat_6x_4_8_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_d42a192f_right_head_25b800a6__f3bf9372.png",
+   "nameSaysDegrees": 4.8,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    8.55
+   ],
+   "drawnAtUprightDegrees": [
+    8.55
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    9.37
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/jaw_chin/pair_seat_6x_4_8_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_d42a192f_right_head_25b800a6__f3bf9372.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/jaw_chin/pair_seat_6x_4_8_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_d42a192f_right_head_25b800a6__f3bf9372.record.json",
+   "nameSaysDegrees": 4.8,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    8.55
+   ],
+   "drawnAtUprightDegrees": [
+    8.55
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    9.37
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/jaw_chin/pair_seat_6x_4_8_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_d42a192f_right_head_25b800a6__f3bf9372.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/lid_floor/lid_floor_seat_3x_9_6_degrees_rows_donnie_f33_sal_f60_vince_f0_each_rough_then_film_columns_floor_0_35_0_175_0_eye_shapes_the_pages_own_but_eyeBlink__511f3457.png",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/lid_floor/lid_floor_seat_3x_9_6_degrees_rows_donnie_f33_sal_f60_vince_f0_each_rough_then_film_columns_floor_0_35_0_175_0_eye_shapes_the_pages_own_but_eyeBlink__511f3457.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/lid_floor/lid_floor_seat_3x_9_6_degrees_rows_donnie_f33_sal_f60_vince_f0_each_rough_then_film_columns_floor_0_35_0_175_0_eye_shapes_the_pages_own_but_eyeBlink__511f3457.record.json",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/lid_floor/lid_floor_seat_3x_9_6_degrees_rows_donnie_f33_sal_f60_vince_f0_each_rough_then_film_columns_floor_0_35_0_175_0_eye_shapes_the_pages_own_but_eyeBlink__511f3457.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/look_down_trial/look_down_seat_3x_9_6_degrees_donnie_f33_rough_left_film_right_above_eye_shapes_the_pages_own_below_eyeBlink_1_heads_d42a192f_da26d966__d652054e.png",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/look_down_trial/look_down_seat_3x_9_6_degrees_donnie_f33_rough_left_film_right_above_eye_shapes_the_pages_own_below_eyeBlink_1_heads_d42a192f_da26d966__d652054e.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/look_down_trial/look_down_seat_3x_9_6_degrees_donnie_f33_rough_left_film_right_above_eye_shapes_the_pages_own_below_eyeBlink_1_heads_d42a192f_da26d966__d652054e.record.json",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/look_down_trial/look_down_seat_3x_9_6_degrees_donnie_f33_rough_left_film_right_above_eye_shapes_the_pages_own_below_eyeBlink_1_heads_d42a192f_da26d966__d652054e.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/look_down_trial/look_down_seat_3x_9_6_degrees_donnie_f33_rough_left_film_right_eye_shapes_the_pages_own_heads_d42a192f_d3ee9fb6__d652054e.png",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/look_down_trial/look_down_seat_3x_9_6_degrees_donnie_f33_rough_left_film_right_eye_shapes_the_pages_own_heads_d42a192f_d3ee9fb6__d652054e.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/look_down_trial/look_down_seat_3x_9_6_degrees_donnie_f33_rough_left_film_right_eye_shapes_the_pages_own_heads_d42a192f_d3ee9fb6__d652054e.record.json",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/look_down_trial/look_down_seat_3x_9_6_degrees_donnie_f33_rough_left_film_right_eye_shapes_the_pages_own_heads_d42a192f_d3ee9fb6__d652054e.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/look_down_trial/look_down_seat_3x_9_6_degrees_donnie_f33_rough_left_film_right_floor_capped_0_035_other_eye_shapes_the_pages_own_heads_b6b751c7_e8d939c5__511f3457.png",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/look_down_trial/look_down_seat_3x_9_6_degrees_donnie_f33_rough_left_film_right_floor_capped_0_035_other_eye_shapes_the_pages_own_heads_b6b751c7_e8d939c5__511f3457.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/look_down_trial/look_down_seat_3x_9_6_degrees_donnie_f33_rough_left_film_right_floor_capped_0_035_other_eye_shapes_the_pages_own_heads_b6b751c7_e8d939c5__511f3457.record.json",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/look_down_trial/look_down_seat_3x_9_6_degrees_donnie_f33_rough_left_film_right_floor_capped_0_035_other_eye_shapes_the_pages_own_heads_b6b751c7_e8d939c5__511f3457.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/look_down_trial/pitch_lid_seat_3x_9_6_degrees_rough_rows_donnie_f33_sal_f60_vince_f0_left_eye_shapes_the_pages_own_right_eyeBlink_1__d652054e.png",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/look_down_trial/pitch_lid_seat_3x_9_6_degrees_rough_rows_donnie_f33_sal_f60_vince_f0_left_eye_shapes_the_pages_own_right_eyeBlink_1__d652054e.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/look_down_trial/pitch_lid_seat_3x_9_6_degrees_rough_rows_donnie_f33_sal_f60_vince_f0_left_eye_shapes_the_pages_own_right_eyeBlink_1__d652054e.record.json",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/look_down_trial/pitch_lid_seat_3x_9_6_degrees_rough_rows_donnie_f33_sal_f60_vince_f0_left_eye_shapes_the_pages_own_right_eyeBlink_1__d652054e.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/neck_under_the_jaw/neck_seat_3x_9_6_degrees_aim_1_205_m_donnie_film_columns_widest_speech_look_you_look_sal_you_and_widest_speech_the_mens_builders_body_38760b9f_head_091e628e_eyes_files_rest__90ca084f.png",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/neck_under_the_jaw/neck_seat_3x_9_6_degrees_aim_1_205_m_donnie_film_columns_widest_speech_look_you_look_sal_you_and_widest_speech_the_mens_builders_body_38760b9f_head_091e628e_eyes_files_rest__90ca084f.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/neck_under_the_jaw/neck_seat_3x_9_6_degrees_aim_1_205_m_donnie_film_columns_widest_speech_look_you_look_sal_you_and_widest_speech_the_mens_builders_body_38760b9f_head_091e628e_eyes_files_rest__90ca084f.record.json",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/neck_under_the_jaw/neck_seat_3x_9_6_degrees_aim_1_205_m_donnie_film_columns_widest_speech_look_you_look_sal_you_and_widest_speech_the_mens_builders_body_38760b9f_head_091e628e_eyes_files_rest__90ca084f.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/neck_under_the_jaw/neck_seat_3x_9_6_degrees_aim_1_205_m_donnie_rough_columns_look_you_look_sal_you_and_widest_speech_sal_and_widest_speech_the_mens_builders_body_2d7c51a2_head_70756f44_eyes_files_rest__90ca084f.png",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/neck_under_the_jaw/neck_seat_3x_9_6_degrees_aim_1_205_m_donnie_rough_columns_look_you_look_sal_you_and_widest_speech_sal_and_widest_speech_the_mens_builders_body_2d7c51a2_head_70756f44_eyes_files_rest__90ca084f.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/neck_under_the_jaw/neck_seat_3x_9_6_degrees_aim_1_205_m_donnie_rough_columns_look_you_look_sal_you_and_widest_speech_sal_and_widest_speech_the_mens_builders_body_2d7c51a2_head_70756f44_eyes_files_rest__90ca084f.record.json",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/neck_under_the_jaw/neck_seat_3x_9_6_degrees_aim_1_205_m_donnie_rough_columns_look_you_look_sal_you_and_widest_speech_sal_and_widest_speech_the_mens_builders_body_2d7c51a2_head_70756f44_eyes_files_rest__90ca084f.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/neck_under_the_jaw/neck_seat_3x_9_6_degrees_aim_1_205_m_donnie_rough_columns_look_you_look_sal_you_and_widest_speech_sal_and_widest_speech_top_body_as_it_stands_bottom_trial_body_without_its_neck_piece_eyes_files_rest__fd03abed.png",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/neck_under_the_jaw/neck_seat_3x_9_6_degrees_aim_1_205_m_donnie_rough_columns_look_you_look_sal_you_and_widest_speech_sal_and_widest_speech_top_body_as_it_stands_bottom_trial_body_without_its_neck_piece_eyes_files_rest__fd03abed.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/neck_under_the_jaw/neck_seat_3x_9_6_degrees_aim_1_205_m_donnie_rough_columns_look_you_look_sal_you_and_widest_speech_sal_and_widest_speech_top_body_as_it_stands_bottom_trial_body_without_its_neck_piece_eyes_files_rest__fd03abed.record.json",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/neck_under_the_jaw/neck_seat_3x_9_6_degrees_aim_1_205_m_donnie_rough_columns_look_you_look_sal_you_and_widest_speech_sal_and_widest_speech_top_body_as_it_stands_bottom_trial_body_without_its_neck_piece_eyes_files_rest__fd03abed.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/neck_under_the_jaw/neck_seat_3x_9_6_degrees_aim_1_205_m_donnie_rough_columns_rest_laugh_line_E1_10_f17_widest_speech_the_mens_builders_body_2d7c51a2_head_70756f44_eyes_files_rest__90ca084f.png",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/neck_under_the_jaw/neck_seat_3x_9_6_degrees_aim_1_205_m_donnie_rough_columns_rest_laugh_line_E1_10_f17_widest_speech_the_mens_builders_body_2d7c51a2_head_70756f44_eyes_files_rest__90ca084f.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/neck_under_the_jaw/neck_seat_3x_9_6_degrees_aim_1_205_m_donnie_rough_columns_rest_laugh_line_E1_10_f17_widest_speech_the_mens_builders_body_2d7c51a2_head_70756f44_eyes_files_rest__90ca084f.record.json",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/neck_under_the_jaw/neck_seat_3x_9_6_degrees_aim_1_205_m_donnie_rough_columns_rest_laugh_line_E1_10_f17_widest_speech_the_mens_builders_body_2d7c51a2_head_70756f44_eyes_files_rest__90ca084f.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/neck_under_the_jaw/neck_seat_3x_9_6_degrees_aim_1_205_m_donnie_rough_columns_rest_laugh_line_E1_10_f17_widest_speech_top_body_as_it_stands_bottom_trial_body_without_its_neck_piece_eyes_files_rest__fd03abed.png",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/neck_under_the_jaw/neck_seat_3x_9_6_degrees_aim_1_205_m_donnie_rough_columns_rest_laugh_line_E1_10_f17_widest_speech_top_body_as_it_stands_bottom_trial_body_without_its_neck_piece_eyes_files_rest__fd03abed.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/neck_under_the_jaw/neck_seat_3x_9_6_degrees_aim_1_205_m_donnie_rough_columns_rest_laugh_line_E1_10_f17_widest_speech_top_body_as_it_stands_bottom_trial_body_without_its_neck_piece_eyes_files_rest__fd03abed.record.json",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/neck_under_the_jaw/neck_seat_3x_9_6_degrees_aim_1_205_m_donnie_rough_columns_rest_laugh_line_E1_10_f17_widest_speech_top_body_as_it_stands_bottom_trial_body_without_its_neck_piece_eyes_files_rest__fd03abed.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/neck_under_the_jaw/neck_seat_3x_9_6_degrees_donnie_rough_columns_rest_then_line_E1_10_frame_17_jawOpen_0_678_then_widest_speech_top_the_pages_draw_bottom_the_head_alone_on_a_wall_eye_shapes_and_balls_the_files_rest_trial_2c143055__fd03abed.png",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/neck_under_the_jaw/neck_seat_3x_9_6_degrees_donnie_rough_columns_rest_then_line_E1_10_frame_17_jawOpen_0_678_then_widest_speech_top_the_pages_draw_bottom_the_head_alone_on_a_wall_eye_shapes_and_balls_the_files_rest_trial_2c143055__fd03abed.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/neck_under_the_jaw/neck_seat_3x_9_6_degrees_donnie_rough_columns_rest_then_line_E1_10_frame_17_jawOpen_0_678_then_widest_speech_top_the_pages_draw_bottom_the_head_alone_on_a_wall_eye_shapes_and_balls_the_files_rest_trial_2c143055__fd03abed.record.json",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/neck_under_the_jaw/neck_seat_3x_9_6_degrees_donnie_rough_columns_rest_then_line_E1_10_frame_17_jawOpen_0_678_then_widest_speech_top_the_pages_draw_bottom_the_head_alone_on_a_wall_eye_shapes_and_balls_the_files_rest_trial_2c143055__fd03abed.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/neck_under_the_jaw/neck_seat_3x_9_6_degrees_donnie_rough_rows_rest_then_laugh_left_the_body_as_it_stands_right_a_trial_copy_of_the_body_without_72_triangles_of_its_neck_piece__fd03abed.png",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/neck_under_the_jaw/neck_seat_3x_9_6_degrees_donnie_rough_rows_rest_then_laugh_left_the_body_as_it_stands_right_a_trial_copy_of_the_body_without_72_triangles_of_its_neck_piece__fd03abed.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/neck_under_the_jaw/neck_seat_3x_9_6_degrees_donnie_rough_rows_rest_then_laugh_left_the_body_as_it_stands_right_a_trial_copy_of_the_body_without_72_triangles_of_its_neck_piece__fd03abed.record.json",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/neck_under_the_jaw/neck_seat_3x_9_6_degrees_donnie_rough_rows_rest_then_laugh_left_the_body_as_it_stands_right_a_trial_copy_of_the_body_without_72_triangles_of_its_neck_piece__fd03abed.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/pair_bc3363c1/eyes_seat_6x_4_8_degrees_donnie_f33_rough_columns_eye_shapes_0_eyeLookDown_0_9_eyeBlink_1_both_set_by_the_tool_above_head_b6b751c7_below_head_d42a192f__4d20f01f.png",
+   "nameSaysDegrees": 4.8,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    8.55
+   ],
+   "drawnAtUprightDegrees": [
+    8.55
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    9.37
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/pair_bc3363c1/eyes_seat_6x_4_8_degrees_donnie_f33_rough_columns_eye_shapes_0_eyeLookDown_0_9_eyeBlink_1_both_set_by_the_tool_above_head_b6b751c7_below_head_d42a192f__4d20f01f.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/pair_bc3363c1/eyes_seat_6x_4_8_degrees_donnie_f33_rough_columns_eye_shapes_0_eyeLookDown_0_9_eyeBlink_1_both_set_by_the_tool_above_head_b6b751c7_below_head_d42a192f__4d20f01f.record.json",
+   "nameSaysDegrees": 4.8,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    8.55
+   ],
+   "drawnAtUprightDegrees": [
+    8.55
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    9.37
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/pair_bc3363c1/eyes_seat_6x_4_8_degrees_donnie_f33_rough_columns_eye_shapes_0_eyeLookDown_0_9_eyeBlink_1_both_set_by_the_tool_above_head_b6b751c7_below_head_d42a192f__4d20f01f.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/pair_bc3363c1/pair_seat_3x_9_6_degrees_donnie_f33_film_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_e8d939c5_right_head_da26d966__4d20f01f.png",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/pair_bc3363c1/pair_seat_3x_9_6_degrees_donnie_f33_film_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_e8d939c5_right_head_da26d966__4d20f01f.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/pair_bc3363c1/pair_seat_3x_9_6_degrees_donnie_f33_film_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_e8d939c5_right_head_da26d966__4d20f01f.record.json",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/pair_bc3363c1/pair_seat_3x_9_6_degrees_donnie_f33_film_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_e8d939c5_right_head_da26d966__4d20f01f.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/pair_bc3363c1/pair_seat_3x_9_6_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_b6b751c7_right_head_d42a192f__4d20f01f.png",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/pair_bc3363c1/pair_seat_3x_9_6_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_b6b751c7_right_head_d42a192f__4d20f01f.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/pair_bc3363c1/pair_seat_3x_9_6_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_b6b751c7_right_head_d42a192f__4d20f01f.record.json",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/pair_bc3363c1/pair_seat_3x_9_6_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_b6b751c7_right_head_d42a192f__4d20f01f.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/pair_bc3363c1/pair_seat_6x_4_8_degrees_donnie_f33_film_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_e8d939c5_right_head_da26d966__4d20f01f.png",
+   "nameSaysDegrees": 4.8,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    8.55
+   ],
+   "drawnAtUprightDegrees": [
+    8.55
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    9.37
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/pair_bc3363c1/pair_seat_6x_4_8_degrees_donnie_f33_film_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_e8d939c5_right_head_da26d966__4d20f01f.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/pair_bc3363c1/pair_seat_6x_4_8_degrees_donnie_f33_film_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_e8d939c5_right_head_da26d966__4d20f01f.record.json",
+   "nameSaysDegrees": 4.8,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    8.55
+   ],
+   "drawnAtUprightDegrees": [
+    8.55
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    9.37
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/pair_bc3363c1/pair_seat_6x_4_8_degrees_donnie_f33_film_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_e8d939c5_right_head_da26d966__4d20f01f.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/pair_bc3363c1/pair_seat_6x_4_8_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_b6b751c7_right_head_d42a192f__4d20f01f.png",
+   "nameSaysDegrees": 4.8,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    8.55
+   ],
+   "drawnAtUprightDegrees": [
+    8.55
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    9.37
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/pair_bc3363c1/pair_seat_6x_4_8_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_b6b751c7_right_head_d42a192f__4d20f01f.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/pair_bc3363c1/pair_seat_6x_4_8_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_b6b751c7_right_head_d42a192f__4d20f01f.record.json",
+   "nameSaysDegrees": 4.8,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    8.55
+   ],
+   "drawnAtUprightDegrees": [
+    8.55
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    9.37
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/pair_bc3363c1/pair_seat_6x_4_8_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_b6b751c7_right_head_d42a192f__4d20f01f.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/right_rough_lid/pair_seat_3x_9_6_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_trial_2c143055_right_trial_70756f44__fd03abed.png",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/right_rough_lid/pair_seat_3x_9_6_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_trial_2c143055_right_trial_70756f44__fd03abed.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/right_rough_lid/pair_seat_3x_9_6_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_trial_2c143055_right_trial_70756f44__fd03abed.record.json",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/right_rough_lid/pair_seat_3x_9_6_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_trial_2c143055_right_trial_70756f44__fd03abed.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/right_rough_lid/pair_seat_6x_4_8_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_trial_2c143055_right_trial_70756f44__fd03abed.png",
+   "nameSaysDegrees": 4.8,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    8.55
+   ],
+   "drawnAtUprightDegrees": [
+    8.55
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    9.37
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/right_rough_lid/pair_seat_6x_4_8_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_trial_2c143055_right_trial_70756f44__fd03abed.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/right_rough_lid/pair_seat_6x_4_8_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_trial_2c143055_right_trial_70756f44__fd03abed.record.json",
+   "nameSaysDegrees": 4.8,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    8.55
+   ],
+   "drawnAtUprightDegrees": [
+    8.55
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    9.37
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/right_rough_lid/pair_seat_6x_4_8_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_trial_2c143055_right_trial_70756f44__fd03abed.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/rough_positions_alone_9e58ce90/pair_seat_3x_9_6_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_25b800a6_right_head_4bf0c123__f3bf9372.png",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/rough_positions_alone_9e58ce90/pair_seat_3x_9_6_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_25b800a6_right_head_4bf0c123__f3bf9372.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/rough_positions_alone_9e58ce90/pair_seat_3x_9_6_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_25b800a6_right_head_4bf0c123__f3bf9372.record.json",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/rough_positions_alone_9e58ce90/pair_seat_3x_9_6_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_25b800a6_right_head_4bf0c123__f3bf9372.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/rough_positions_alone_9e58ce90/pair_seat_6x_4_8_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_25b800a6_right_head_4bf0c123__f3bf9372.png",
+   "nameSaysDegrees": 4.8,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    8.55
+   ],
+   "drawnAtUprightDegrees": [
+    8.55
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    9.37
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/rough_positions_alone_9e58ce90/pair_seat_6x_4_8_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_25b800a6_right_head_4bf0c123__f3bf9372.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/rough_positions_alone_9e58ce90/pair_seat_6x_4_8_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_25b800a6_right_head_4bf0c123__f3bf9372.record.json",
+   "nameSaysDegrees": 4.8,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    8.55
+   ],
+   "drawnAtUprightDegrees": [
+    8.55
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    9.37
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/rough_positions_alone_9e58ce90/pair_seat_6x_4_8_degrees_donnie_f33_rough_rows_rest_smile_laugh_eye_shapes_the_pages_own_left_head_25b800a6_right_head_4bf0c123__f3bf9372.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/shapes_positions_alone/rough_seat_3x_9_6_degrees_mouth_enlarged_3_times_rows_laugh_widest_speech_left_head_62dd2623_right_head_a4734ad4__d652054e.png",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/shapes_positions_alone/rough_seat_3x_9_6_degrees_mouth_enlarged_3_times_rows_laugh_widest_speech_left_head_62dd2623_right_head_a4734ad4__d652054e.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/shapes_positions_alone/rough_seat_3x_9_6_degrees_mouth_enlarged_3_times_rows_laugh_widest_speech_left_head_62dd2623_right_head_a4734ad4__d652054e.record.json",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/shapes_positions_alone/rough_seat_3x_9_6_degrees_mouth_enlarged_3_times_rows_laugh_widest_speech_left_head_62dd2623_right_head_a4734ad4__d652054e.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/shapes_positions_alone/rough_seat_3x_9_6_degrees_rows_rest_laugh_widest_speech_left_head_62dd2623_right_head_a4734ad4__d652054e.png",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/shapes_positions_alone/rough_seat_3x_9_6_degrees_rows_rest_laugh_widest_speech_left_head_62dd2623_right_head_a4734ad4__d652054e.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/shapes_positions_alone/rough_seat_3x_9_6_degrees_rows_rest_laugh_widest_speech_left_head_62dd2623_right_head_a4734ad4__d652054e.record.json",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/shapes_positions_alone/rough_seat_3x_9_6_degrees_rows_rest_laugh_widest_speech_left_head_62dd2623_right_head_a4734ad4__d652054e.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/shapes_positions_alone/rough_seat_rows_rest_laugh_widest_speech_columns_1x_70_degrees_heads_62dd2623_a4734ad4_then_3x_9_6_degrees_heads_62dd2623_a4734ad4__d652054e.png",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0,
+    70.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0,
+    70.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69,
+    1.0
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/shapes_positions_alone/rough_seat_rows_rest_laugh_widest_speech_columns_1x_70_degrees_heads_62dd2623_a4734ad4_then_3x_9_6_degrees_heads_62dd2623_a4734ad4__d652054e.record.json"
+  },
+  {
+   "file": "pipeline/look/bench/donnie_head_tripo/shapes_positions_alone/rough_seat_rows_rest_laugh_widest_speech_columns_1x_70_degrees_heads_62dd2623_a4734ad4_then_3x_9_6_degrees_heads_62dd2623_a4734ad4__d652054e.record.json",
+   "nameSaysDegrees": 9.6,
+   "numbersHandedToTheCameraReadFromItsRecord": [
+    17.0,
+    70.0
+   ],
+   "drawnAtUprightDegrees": [
+    17.0,
+    70.0
+   ],
+   "timesTheSeats70DegreesByTheTangents": [
+    4.69,
+    1.0
+   ],
+   "readFrom": "pipeline/look/bench/donnie_head_tripo/shapes_positions_alone/rough_seat_rows_rest_laugh_widest_speech_columns_1x_70_degrees_heads_62dd2623_a4734ad4_then_3x_9_6_degrees_heads_62dd2623_a4734ad4__d652054e.record.json"
+  }
+ ]
+}
