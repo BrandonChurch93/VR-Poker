@@ -516,6 +516,12 @@ def main():
         top = pc[tooth].max(0); down = np.maximum(top, 1.0)
         pc[tooth] /= down
         report["teethBroughtDownBy"] = [round(float(x), 4) for x in down]
+        # the teeth's light against the cheek's (B1448 (4), B1451 (3)): one number a tier, at most 1, on top of that
+        tl = fit.get("teethLight", 1.0)
+        tl = float(tl.get(a.tier, 1.0)) if isinstance(tl, dict) else float(tl)
+        assert 0.0 < tl <= 1.0, "teethLight is within 0 to 1: a point's colour is never over 1"
+        pc[tooth] *= tl
+        report["teethLight"] = tl
     pc = np.clip(pc, 0.0, 1.0)
     report["colourOverOne"] = int((pc > 1.0).any(1).sum())
     new_attrs = {}

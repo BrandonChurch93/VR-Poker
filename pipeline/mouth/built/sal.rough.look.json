@@ -635,9 +635,9 @@
   "shows": {
    "upperTeeth": 144,
    "lowerTeeth": 0,
-   "tongue": 217,
+   "tongue": 229,
    "gums": 0,
-   "hollow": 3100
+   "hollow": 3088
   },
   "across": {
    "openingWidthPx": 112,
@@ -678,9 +678,9 @@
   "shows": {
    "upperTeeth": 734,
    "lowerTeeth": 0,
-   "tongue": 508,
+   "tongue": 539,
    "gums": 0,
-   "hollow": 12853
+   "hollow": 12822
   },
   "across": {
    "openingWidthPx": 224,
@@ -721,9 +721,9 @@
   "shows": {
    "upperTeeth": 490,
    "lowerTeeth": 0,
-   "tongue": 1,
+   "tongue": 4,
    "gums": 0,
-   "hollow": 9854
+   "hollow": 9851
   },
   "across": {
    "openingWidthPx": 178,
@@ -807,9 +807,9 @@
   "shows": {
    "upperTeeth": 47,
    "lowerTeeth": 12,
-   "tongue": 157,
+   "tongue": 164,
    "gums": 0,
-   "hollow": 3727
+   "hollow": 3720
   },
   "across": {
    "openingWidthPx": 96,
@@ -849,10 +849,10 @@
   "pixelsAMillimetre": 2.634,
   "shows": {
    "upperTeeth": 218,
-   "lowerTeeth": 18,
-   "tongue": 362,
+   "lowerTeeth": 34,
+   "tongue": 366,
    "gums": 0,
-   "hollow": 15455
+   "hollow": 15435
   },
   "across": {
    "openingWidthPx": 193,
@@ -892,10 +892,10 @@
   "pixelsAMillimetre": 2.634,
   "shows": {
    "upperTeeth": 122,
-   "lowerTeeth": 129,
+   "lowerTeeth": 141,
    "tongue": 0,
    "gums": 0,
-   "hollow": 11588
+   "hollow": 11576
   },
   "across": {
    "openingWidthPx": 158,
@@ -935,10 +935,10 @@
   "pixelsAMillimetre": 2.634,
   "shows": {
    "upperTeeth": 140,
-   "lowerTeeth": 82,
+   "lowerTeeth": 104,
    "tongue": 0,
    "gums": 0,
-   "hollow": 11610
+   "hollow": 11588
   },
   "across": {
    "openingWidthPx": 163,

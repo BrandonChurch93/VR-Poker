@@ -117,7 +117,8 @@
       0,
       -8.696,
       0
-    ]
+    ],
+    "teethLight": 0.325
   },
   "facesFrom": {
     "speechWidest": "public/faces/B12.12.json frame 207: of Sal's 272 lines the frame whose weights open the lip loop's middle the most (brows and eyes left out)"
@@ -129,5 +130,9 @@
     "mouthFrownRight": 0.4,
     "mouthShrugLower": 0.6,
     "sal_cigarClench": 1
-  }
+  },
+  "film": {
+    "teethLight": 0.24
+  },
+  "teethLightNote": "On Sal's pale tooth swatch (249, 245, 233; his fd5e185a on): the teeth's point colours times this, set so that the upper row's middle Y over the cheek's middle Y beside the mouth, from the seat at 3x at the laugh's peak, stands within 15 percent of F1's 1.67 (B1448 (4), B1451 (3)). On the old swatch (186, 182, 173) the number was 1."
 }
