@@ -8,7 +8,7 @@
   "levels": {
     "rough": {
       "body": "vince-body.rough.glb",
-      "bodySha256": "f3c81a3a57f0f8934cc212c5b401946cbde45a9f6ba30a7e8d39fef2c5bcc334",
+      "bodySha256": "4c0dbec373bc9de6b638ca3abd0caebe0186b0e4dfd3c65c1e7358f524977135",
       "headOfTheLipsFile": "5fc72afcf2c9a8f1af476bacd5d7a3158b020ef0d2c088194f3379a7eff602fe",
       "poses": {
         "sip_lift": {
@@ -72,7 +72,7 @@
     },
     "film": {
       "body": "vince-body.film.glb",
-      "bodySha256": "05ab7b6b6e466f5dcfdd51eefca3a483aaa0ad8c77a418f2a59f7420f578e901",
+      "bodySha256": "dfcc9d6f19f91c13053829f7b861748c5169a394f456d713caf6d960c1633b1b",
       "headOfTheLipsFile": "f4392514a6faa4a4068e628984e603f3d9d1a8aeebfccddc9340c5980a3b011f",
       "poses": {
         "sip_lift": {
