@@ -1000,18 +1000,23 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         // flies) the stroke was taken for the fastest, the hand waited 0.39 m back from the bound, and the keys
         // were let go 28.4 mm inside the ashtray's outline and went home, 414.4 mm from the pointer's place.
         const atEdge: Vec3 = [sent.p[0] + edge[0] - h.p[0], sent.p[1], sent.p[2] + edge[2] - h.p[2]];
-        const about = port.letGoAhead
-          ? strokeSpeedAbout(world, h, sent.id, atEdge, u, (a[0] - atEdge[0]) * u[0] + (a[2] - atEdge[2]) * u[2], true)
-          : strokeSpeedAbout(world, h, sent.id, sent.p, u, D);
+        // (And along the line from that place to the pointer's, which stands while the pointer stands: read along
+        // the line from where the thing is now, which turns as the hand goes, the speed for a line a standing thing
+        // stands in changed from tick to tick. MEASURED on that merge: the keys in the right hand sent to their
+        // home at (-0.39, 0.2), the ashtray in the line, the waiting place went between (-0.272, 0.345) and
+        // (-0.037, 0.633) every few ticks and the stroke was not made in 102 ticks.)
+        const De = Math.hypot(a[0] - atEdge[0], a[2] - atEdge[2]);
+        const along: Vec3 = port.letGoAhead && De > 1e-6 ? [(a[0] - atEdge[0]) / De, 0, (a[2] - atEdge[2]) / De] : u;
+        const about = port.letGoAhead ? strokeSpeedAbout(world, h, sent.id, atEdge, along, De, true) : strokeSpeedAbout(world, h, sent.id, sent.p, u, D);
         const needs = ((STROKE.ticks + 1) * about) / hz;
         // the place to wait: back along the line from the bound until the stroke has its room there (the line
         // seldom runs straight out from the shoulder, so the room is read, not taken as the way back)
         const wants = needs * 1.05 + 0.004;
         let back = wants;
-        goal = add(edge, scale(u, -back));
-        for (let i = 0; i < 8 && roomTo(side, goal, u) < wants; i++) {
-          back += wants - roomTo(side, goal, u) + 0.002;
-          goal = add(edge, scale(u, -back));
+        goal = add(edge, scale(along, -back));
+        for (let i = 0; i < 8 && roomTo(side, goal, along) < wants; i++) {
+          back += wants - roomTo(side, goal, along) + 0.002;
+          goal = add(edge, scale(along, -back));
         }
         wait = { id: sent.id, from: sent.p, at: goal, u, D };
       } else wait = { id: sent.id, from: sent.p, at: h.p, u: null, D: 0 };
@@ -1138,6 +1143,24 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (!h.calls) return;
     const slide = world.hands.more[side].slide;
     if (!slide || slide.id !== h.calls.id || slide.until < s.tick) {
+      // THE THING LAY IN THE WAITING HAND'S OWN CATCH (the hands' system, T.grabReachM from the grip's point): no
+      // slide was asked, the system gave the hold as it gives any hold, and the hand keeps it: it closes where it
+      // waits and carries. MEASURED before this, on a merge with the table's slide: the keys stroked to
+      // (0, 0.06) lay 64 mm from the waiting hand, were given to it on the call's first tick, were let go on the
+      // call's last (they fell 6 mm) and the wrist then stepped 27.15 mm in one tick toward them.
+      const got = world.hands[side].holds === h.calls.id ? port.shape(world, h.calls.id) : null;
+      if (got) {
+        const closed = closedFor(gripFor(side, got));
+        const at: HandPose = { p: h.p, q: h.q, pinch: h.pinch, curl: h.curl };
+        h.tookAt = [got.p[0], h.calls.y, got.p[2]];
+        h.calls = null;
+        play(h, [
+          { to: { ...at, ...closed }, ticks: ticks(0.1), holds: got.id },
+          { ticks: ticks(c.hands.checks.blendInSeconds * (got.flat ? 2 : 1)) },
+          { to: { ...at, ...closed, p: add(at.p, [0, 0.012, 0]) }, ticks: ticks(0.1), then: "carry" as Mode },
+        ]);
+        return;
+      }
       if (h.line.length === 0) h.calls = null;
       return;
     }
