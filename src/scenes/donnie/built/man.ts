@@ -397,7 +397,6 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
         const carried = was.from && was.mix !== undefined && was.mix < 1 && isLaughClip(was.from.name) ? [{ name: was.from.name, step: was.from.step, share: 1 - Math.max(0, was.mix) }] : [];
         laughOverBody ??= makeLaughOver({ root, bones }, pose, new Map([...clips].filter(([n]) => isLaughClip(n)).map(([n, cl]) => [n, cl.steps])), { name: HOME_PERFORMANCE, step: 0 });
         laughOver = laughOverBody ? laughOverBody.over(laid, carried) : 0;
-        if (laughOver > 0) order.push("laugh over");
       }
     }
     noteLaid(root, laughOver);

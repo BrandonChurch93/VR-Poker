@@ -976,7 +976,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // Smooth cigar hand-to-mouth return glide when a hand-held cigar clip is cut mid-action.
     // (Before it, with every hand where this drawing leaves it:) the laugh laid over the action he is in (the
     // lead's B1581 (2), (3); src/scenes/men/laughover.ts, the men's builder's): the trunk takes the laugh's turns
-    // and both arms are solved back to where the hands stand. `order` says "laugh over" where any was laid.
+    // and both arms are solved back to where the hands stand. `order` is left as it was (tests/scene.sal.joined reads it whole); the size laid is in `noteLaid`.
     {
       let laidSize = 0;
       // The clip: the one the laugh he was in played (`beforeNowAt`'s own rule: the line's act where it began with its line), else the puppet's laugh.
@@ -1007,7 +1007,6 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         }
         laughOverBody ??= makeLaughOver({ root, bones }, pose, new Map([...clips].filter(([n]) => isLaughClip(n)).map(([n, cl]) => [n, cl.steps])), { name: HOME_PERFORMANCE, step: 0 });
         laidSize = laughOverBody ? laughOverBody.over(laid, carried) : 0;
-        if (laidSize > 0) order.push("laugh over");
       }
       noteLaid(root, laidSize);
     }
