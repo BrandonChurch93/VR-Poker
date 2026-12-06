@@ -2,19 +2,19 @@
  "id": "D1.157",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 1.76,
+ "frames": 107,
  "timing": {
-  "from": "silent",
+  "from": "service",
   "checked": false,
   "field": null,
-  "file": null,
-  "sha": null
+  "file": "public/audio/opus/voice/D1.157.json",
+  "sha": "568d0cc50fb10a2a"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 2,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -23,21 +23,21 @@
    "sounds": "Y AA1 G",
    "from": "own list",
    "start": 0.08,
-   "end": 0.254
+   "end": 0.48
   },
   {
    "word": "älskar",
    "sounds": "EH1 L S K AA0 R",
    "from": "own list",
-   "start": 0.312,
-   "end": 0.66
+   "start": 0.8,
+   "end": 1.28
   },
   {
    "word": "dig",
    "sounds": "D EY1",
    "from": "own list, this row",
-   "start": 0.718,
-   "end": 0.892
+   "start": 1.36,
+   "end": 1.68
   }
  ],
  "sounds": [
@@ -46,88 +46,88 @@
    "sound": "Y",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.117
+   "start": 0.018,
+   "end": 0.166
   },
   {
    "word": 0,
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 0.117,
-   "end": 0.21
+   "start": 0.166,
+   "end": 0.38
   },
   {
    "word": 0,
    "sound": "G",
    "closed": false,
    "teeth": false,
-   "start": 0.21,
-   "end": 0.254
+   "start": 0.38,
+   "end": 0.48
   },
   {
    "word": 1,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 0.312,
-   "end": 0.404
+   "start": 0.738,
+   "end": 0.927
   },
   {
    "word": 1,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.404,
-   "end": 0.448
+   "start": 0.927,
+   "end": 0.987
   },
   {
    "word": 1,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.448,
-   "end": 0.509
+   "start": 0.987,
+   "end": 1.072
   },
   {
    "word": 1,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.509,
-   "end": 0.552
+   "start": 1.072,
+   "end": 1.131
   },
   {
    "word": 1,
    "sound": "AA0",
    "closed": false,
    "teeth": false,
-   "start": 0.552,
-   "end": 0.617
+   "start": 1.131,
+   "end": 1.221
   },
   {
    "word": 1,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.617,
-   "end": 0.66
+   "start": 1.221,
+   "end": 1.28
   },
   {
    "word": 2,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.718,
-   "end": 0.765
+   "start": 1.36,
+   "end": 1.446
   },
   {
    "word": 2,
    "sound": "EY1",
    "closed": false,
    "teeth": false,
-   "start": 0.765,
-   "end": 0.892
+   "start": 1.446,
+   "end": 1.68
   }
  ],
  "closures": 0,
@@ -135,6 +135,7 @@
  "pastTop": 0,
  "wordless": [],
  "leanedOn": [
+  "Jag",
   "älskar"
  ],
  "mood": [
@@ -144,7 +145,10 @@
    0.4
   ]
  ],
- "warnings": [],
+ "warnings": [
+  "a word was timed outside the file or its resting tail and was pulled in by up to 0.040 s"
+ ],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/D1.157.wav"
 }

@@ -2,19 +2,19 @@
  "id": "C11.06",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.84,
+ "frames": 51,
  "timing": {
-  "from": "silent",
+  "from": "service",
   "checked": false,
   "field": null,
-  "file": null,
-  "sha": null
+  "file": "public/audio/opus/voice/C11.06.json",
+  "sha": "6b156524ad355cd1"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,15 +22,15 @@
    "word": "Help",
    "sounds": "HH EH1 L P",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.347
+   "start": 0.16,
+   "end": 0.4
   },
   {
    "word": "you",
    "sounds": "Y UW1",
    "from": "dictionary",
-   "start": 0.413,
-   "end": 0.613
+   "start": 0.48,
+   "end": 0.64
   }
  ],
  "sounds": [
@@ -39,48 +39,48 @@
    "sound": "HH",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.112
+   "start": 0.098,
+   "end": 0.189
   },
   {
    "word": 0,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 0.112,
-   "end": 0.234
+   "start": 0.189,
+   "end": 0.298
   },
   {
    "word": 0,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.234,
-   "end": 0.29
+   "start": 0.298,
+   "end": 0.349
   },
   {
    "word": 0,
    "sound": "P",
    "closed": true,
    "teeth": false,
-   "start": 0.29,
-   "end": 0.347
+   "start": 0.349,
+   "end": 0.4
   },
   {
    "word": 1,
    "sound": "Y",
    "closed": false,
    "teeth": false,
-   "start": 0.413,
-   "end": 0.47
+   "start": 0.48,
+   "end": 0.526
   },
   {
    "word": 1,
    "sound": "UW1",
    "closed": false,
    "teeth": false,
-   "start": 0.47,
-   "end": 0.613
+   "start": 0.526,
+   "end": 0.64
   }
  ],
  "closures": 1,
@@ -99,5 +99,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/C11.06.wav"
 }

@@ -2,19 +2,19 @@
  "id": "D2.67",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 1.23,
+ "frames": 75,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.D2.67.timing.passed",
+  "file": "public/audio/opus/voice/D2.67.json",
+  "sha": "9bd15d05fbc14d00"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,22 +22,22 @@
    "word": "Deal",
    "sounds": "D IY1 L",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.312
+   "start": 0.03,
+   "end": 0.242
   },
   {
    "word": "the",
    "sounds": "DH AH0",
    "from": "dictionary",
-   "start": 0.37,
-   "end": 0.544
+   "start": 0.343,
+   "end": 0.443
   },
   {
    "word": "cards",
    "sounds": "K AA1 R D Z",
    "from": "dictionary",
-   "start": 0.602,
-   "end": 0.892
+   "start": 0.484,
+   "end": 0.968
   }
  ],
  "sounds": [
@@ -46,80 +46,80 @@
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.136
+   "start": 0,
+   "end": 0.081
   },
   {
    "word": 0,
    "sound": "IY1",
    "closed": false,
    "teeth": false,
-   "start": 0.136,
-   "end": 0.256
+   "start": 0.081,
+   "end": 0.191
   },
   {
    "word": 0,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.256,
-   "end": 0.312
+   "start": 0.191,
+   "end": 0.242
   },
   {
    "word": 1,
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 0.37,
-   "end": 0.455
+   "start": 0.343,
+   "end": 0.392
   },
   {
    "word": 1,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.455,
-   "end": 0.544
+   "start": 0.392,
+   "end": 0.443
   },
   {
    "word": 2,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.602,
-   "end": 0.646
+   "start": 0.484,
+   "end": 0.558
   },
   {
    "word": 2,
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 0.646,
-   "end": 0.741
+   "start": 0.558,
+   "end": 0.715
   },
   {
    "word": 2,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.741,
-   "end": 0.785
+   "start": 0.715,
+   "end": 0.789
   },
   {
    "word": 2,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.785,
-   "end": 0.829
+   "start": 0.789,
+   "end": 0.863
   },
   {
    "word": 2,
    "sound": "Z",
    "closed": false,
    "teeth": false,
-   "start": 0.829,
-   "end": 0.892
+   "start": 0.863,
+   "end": 0.968
   }
  ],
  "closures": 0,
@@ -127,7 +127,7 @@
  "pastTop": 0,
  "wordless": [],
  "leanedOn": [
-  "cards"
+  "Deal"
  ],
  "mood": [
   [
@@ -138,5 +138,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/D2.67.wav"
 }

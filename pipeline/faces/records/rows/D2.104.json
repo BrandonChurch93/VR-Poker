@@ -2,19 +2,19 @@
  "id": "D2.104",
  "man": "Donnie",
  "route": "letters",
- "silent": true,
- "seconds": 1.733,
- "frames": 105,
+ "silent": false,
+ "seconds": 2.61,
+ "frames": 158,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.D2.104.timing.passed",
+  "file": "public/audio/opus/voice/D2.104.json",
+  "sha": "f33061c94c883c8a"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 4,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,36 +22,36 @@
    "word": "He",
    "sounds": "HH IY1",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.188
+   "start": 0.141,
+   "end": 0.241
   },
   {
    "word": "left",
    "sounds": "L EH1 F T",
    "from": "dictionary",
-   "start": 0.242,
-   "end": 0.458
+   "start": 0.402,
+   "end": 0.803
   },
   {
    "word": "Dogs",
    "sounds": "D AA1 G Z",
    "from": "dictionary",
-   "start": 0.566,
-   "end": 0.782
+   "start": 1.285,
+   "end": 1.586
   },
   {
    "word": "don't",
    "sounds": "D OW1 N T",
    "from": "dictionary",
-   "start": 0.836,
-   "end": 1.106
+   "start": 1.646,
+   "end": 1.847
   },
   {
    "word": "leave",
    "sounds": "L IY1 V",
    "from": "dictionary",
-   "start": 1.159,
-   "end": 1.429
+   "start": 2.008,
+   "end": 2.429
   }
  ],
  "sounds": [
@@ -60,136 +60,136 @@
    "sound": "HH",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.103
+   "start": 0.079,
+   "end": 0.162
   },
   {
    "word": 0,
    "sound": "IY1",
    "closed": false,
    "teeth": false,
-   "start": 0.103,
-   "end": 0.188
+   "start": 0.162,
+   "end": 0.241
   },
   {
    "word": 1,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.242,
-   "end": 0.281
+   "start": 0.34,
+   "end": 0.474
   },
   {
    "word": 1,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 0.281,
-   "end": 0.364
+   "start": 0.474,
+   "end": 0.628
   },
   {
    "word": 1,
    "sound": "F",
    "closed": false,
    "teeth": true,
-   "start": 0.364,
-   "end": 0.419
+   "start": 0.628,
+   "end": 0.731
   },
   {
    "word": 1,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.419,
-   "end": 0.458
+   "start": 0.731,
+   "end": 0.803
   },
   {
    "word": 2,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.566,
-   "end": 0.605
+   "start": 1.223,
+   "end": 1.339
   },
   {
    "word": 2,
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 0.605,
-   "end": 0.688
+   "start": 1.339,
+   "end": 1.455
   },
   {
    "word": 2,
    "sound": "G",
    "closed": false,
    "teeth": false,
-   "start": 0.688,
-   "end": 0.726
+   "start": 1.455,
+   "end": 1.509
   },
   {
    "word": 2,
    "sound": "Z",
    "closed": false,
    "teeth": false,
-   "start": 0.726,
-   "end": 0.782
+   "start": 1.509,
+   "end": 1.586
   },
   {
    "word": 3,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.836,
-   "end": 0.882
+   "start": 1.646,
+   "end": 1.68
   },
   {
    "word": 3,
    "sound": "OW1",
    "closed": false,
    "teeth": false,
-   "start": 0.882,
-   "end": 1.007
+   "start": 1.68,
+   "end": 1.773
   },
   {
    "word": 3,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 1.007,
-   "end": 1.059
+   "start": 1.773,
+   "end": 1.813
   },
   {
    "word": 3,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 1.059,
-   "end": 1.106
+   "start": 1.813,
+   "end": 1.847
   },
   {
    "word": 4,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 1.159,
-   "end": 1.219
+   "start": 1.946,
+   "end": 2.1
   },
   {
    "word": 4,
    "sound": "IY1",
    "closed": false,
    "teeth": false,
-   "start": 1.219,
-   "end": 1.345
+   "start": 2.1,
+   "end": 2.297
   },
   {
    "word": 4,
    "sound": "V",
    "closed": false,
    "teeth": true,
-   "start": 1.345,
-   "end": 1.429
+   "start": 2.297,
+   "end": 2.429
   }
  ],
  "closures": 0,
@@ -198,7 +198,7 @@
  "wordless": [],
  "leanedOn": [
   "left",
-  "leave"
+  "Dogs"
  ],
  "mood": [
   [
@@ -209,5 +209,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/D2.104.wav"
 }

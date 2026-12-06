@@ -2,19 +2,19 @@
  "id": "B7.01",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.4,
- "frames": 85,
+ "silent": false,
+ "seconds": 1.52,
+ "frames": 92,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.B7.01.timing.passed",
+  "file": "public/audio/opus/voice/B7.01.json",
+  "sha": "dd111e3e464b71df"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,36 +22,36 @@
    "word": "I",
    "sounds": "AY1",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.131
+   "start": 0.122,
+   "end": 0.172
   },
   {
    "word": "can",
    "sounds": "K AE1 N",
    "from": "dictionary",
-   "start": 0.182,
-   "end": 0.335
+   "start": 0.223,
+   "end": 0.373
   },
   {
    "word": "see",
    "sounds": "S IY1",
    "from": "dictionary",
-   "start": 0.386,
-   "end": 0.539
+   "start": 0.426,
+   "end": 0.547
   },
   {
    "word": "your",
    "sounds": "Y AO1 R",
    "from": "dictionary",
-   "start": 0.59,
-   "end": 0.793
+   "start": 0.608,
+   "end": 0.758
   },
   {
    "word": "cards",
    "sounds": "K AA1 R D Z",
    "from": "dictionary",
-   "start": 0.844,
-   "end": 1.099
+   "start": 0.79,
+   "end": 1.196
   }
  ],
  "sounds": [
@@ -60,112 +60,112 @@
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.131
+   "start": 0.06,
+   "end": 0.172
   },
   {
    "word": 1,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.182,
-   "end": 0.218
+   "start": 0.223,
+   "end": 0.258
   },
   {
    "word": 1,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.218,
-   "end": 0.294
+   "start": 0.258,
+   "end": 0.333
   },
   {
    "word": 1,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.294,
-   "end": 0.335
+   "start": 0.333,
+   "end": 0.373
   },
   {
    "word": 2,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.386,
-   "end": 0.447
+   "start": 0.426,
+   "end": 0.474
   },
   {
    "word": 2,
    "sound": "IY1",
    "closed": false,
    "teeth": false,
-   "start": 0.447,
-   "end": 0.539
+   "start": 0.474,
+   "end": 0.547
   },
   {
    "word": 3,
    "sound": "Y",
    "closed": false,
    "teeth": false,
-   "start": 0.59,
-   "end": 0.633
+   "start": 0.608,
+   "end": 0.64
   },
   {
    "word": 3,
    "sound": "AO1",
    "closed": false,
    "teeth": false,
-   "start": 0.633,
-   "end": 0.742
+   "start": 0.64,
+   "end": 0.721
   },
   {
    "word": 3,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.742,
-   "end": 0.793
+   "start": 0.721,
+   "end": 0.758
   },
   {
    "word": 4,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.844,
-   "end": 0.883
+   "start": 0.79,
+   "end": 0.852
   },
   {
    "word": 4,
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 0.883,
-   "end": 0.966
+   "start": 0.852,
+   "end": 0.984
   },
   {
    "word": 4,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.966,
-   "end": 1.005
+   "start": 0.984,
+   "end": 1.046
   },
   {
    "word": 4,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 1.005,
-   "end": 1.044
+   "start": 1.046,
+   "end": 1.108
   },
   {
    "word": 4,
    "sound": "Z",
    "closed": false,
    "teeth": false,
-   "start": 1.044,
-   "end": 1.099
+   "start": 1.108,
+   "end": 1.196
   }
  ],
  "closures": 0,
@@ -173,7 +173,7 @@
  "pastTop": 0,
  "wordless": [],
  "leanedOn": [
-  "cards"
+  "can"
  ],
  "mood": [
   [
@@ -182,7 +182,10 @@
    0.6
   ]
  ],
- "warnings": [],
+ "warnings": [
+  "a word was timed outside the file or its resting tail and was pulled in by up to 0.020 s"
+ ],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/B7.01.wav"
 }

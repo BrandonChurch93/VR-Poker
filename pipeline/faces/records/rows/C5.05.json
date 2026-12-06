@@ -2,19 +2,19 @@
  "id": "C5.05",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.533,
- "frames": 93,
+ "silent": false,
+ "seconds": 2.2,
+ "frames": 133,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.C5.05.timing.passed",
+  "file": "public/audio/opus/voice/C5.05.json",
+  "sha": "ef7ccc6f886543b8"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,29 +22,29 @@
    "word": "You'll",
    "sounds": "Y UW1 L",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.394
+   "start": 0.848,
+   "end": 1.09
   },
   {
    "word": "pour",
    "sounds": "P AO1 R",
    "from": "dictionary",
-   "start": 0.446,
-   "end": 0.656
+   "start": 1.13,
+   "end": 1.312
   },
   {
    "word": "me",
    "sounds": "M IY1",
    "from": "dictionary",
-   "start": 0.708,
-   "end": 0.812
+   "start": 1.413,
+   "end": 1.513
   },
   {
    "word": "another",
    "sounds": "AH0 N AH1 DH ER0",
    "from": "dictionary",
-   "start": 0.865,
-   "end": 1.231
+   "start": 1.594,
+   "end": 1.978
   }
  ],
  "sounds": [
@@ -53,112 +53,120 @@
    "sound": "Y",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.147
+   "start": 0.786,
+   "end": 0.9
   },
   {
    "word": 0,
    "sound": "UW1",
    "closed": false,
    "teeth": false,
-   "start": 0.147,
-   "end": 0.315
+   "start": 0.9,
+   "end": 1.03
   },
   {
    "word": 0,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.315,
-   "end": 0.394
+   "start": 1.03,
+   "end": 1.09
   },
   {
    "word": 1,
    "sound": "P",
    "closed": true,
    "teeth": false,
-   "start": 0.446,
-   "end": 0.497
+   "start": 1.13,
+   "end": 1.174
   },
   {
    "word": 1,
    "sound": "AO1",
    "closed": false,
    "teeth": false,
-   "start": 0.497,
-   "end": 0.605
+   "start": 1.174,
+   "end": 1.268
   },
   {
    "word": 1,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.605,
-   "end": 0.656
+   "start": 1.268,
+   "end": 1.312
   },
   {
    "word": 2,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 0.708,
-   "end": 0.744
+   "start": 1.413,
+   "end": 1.448
   },
   {
    "word": 2,
    "sound": "IY1",
    "closed": false,
    "teeth": false,
-   "start": 0.744,
-   "end": 0.812
+   "start": 1.448,
+   "end": 1.513
   },
   {
    "word": 3,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.865,
-   "end": 0.936
+   "start": 1.594,
+   "end": 1.669
   },
   {
    "word": 3,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.936,
-   "end": 0.99
+   "start": 1.669,
+   "end": 1.726
   },
   {
    "word": 3,
    "sound": "AH1",
    "closed": false,
    "teeth": false,
-   "start": 0.99,
-   "end": 1.092
+   "start": 1.726,
+   "end": 1.832
   },
   {
    "word": 3,
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 1.092,
-   "end": 1.16
+   "start": 1.832,
+   "end": 1.903
   },
   {
    "word": 3,
    "sound": "ER0",
    "closed": false,
    "teeth": false,
-   "start": 1.16,
-   "end": 1.231
+   "start": 1.903,
+   "end": 1.978
   }
  ],
  "closures": 2,
  "lipToTeeth": 0,
  "pastTop": 0,
- "wordless": [],
+ "wordless": [
+  {
+   "sound": "sigh",
+   "size": 0.75,
+   "from": 1,
+   "to": 48,
+   "pulses": 0
+  }
+ ],
  "leanedOn": [
-  "another"
+  "You'll"
  ],
  "mood": [
   [
@@ -167,7 +175,10 @@
    0.4
   ]
  ],
- "warnings": [],
+ "warnings": [
+  "no pulse was found in the wordless stretch \"exhales\" (frames 1 to 48)"
+ ],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/C5.05.wav"
 }

@@ -2,19 +2,19 @@
  "id": "C11.05",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 1.7,
+ "frames": 103,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.C11.05.timing.passed",
+  "file": "public/audio/opus/voice/C11.05.json",
+  "sha": "4ac84ca1c56a5879"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,8 +22,8 @@
    "word": "Damn",
    "sounds": "D AE1 M",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.347
+   "start": 0.992,
+   "end": 1.356
   }
  ],
  "sounds": [
@@ -32,30 +32,38 @@
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.142
+   "start": 0.93,
+   "end": 1.077
   },
   {
    "word": 0,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.142,
-   "end": 0.276
+   "start": 1.077,
+   "end": 1.259
   },
   {
    "word": 0,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 0.276,
-   "end": 0.347
+   "start": 1.259,
+   "end": 1.356
   }
  ],
  "closures": 1,
  "lipToTeeth": 0,
  "pastTop": 0,
- "wordless": [],
+ "wordless": [
+  {
+   "sound": "sigh",
+   "size": 0.75,
+   "from": 1,
+   "to": 57,
+   "pulses": 0
+  }
+ ],
  "leanedOn": [
   "Damn"
  ],
@@ -66,7 +74,10 @@
    0.28
   ]
  ],
- "warnings": [],
+ "warnings": [
+  "no pulse was found in the wordless stretch \"exhales\" (frames 1 to 57)"
+ ],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/C11.05.wav"
 }

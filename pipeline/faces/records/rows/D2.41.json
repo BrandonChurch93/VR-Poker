@@ -2,19 +2,19 @@
  "id": "D2.41",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 1.4,
- "frames": 85,
+ "silent": false,
+ "seconds": 2.75,
+ "frames": 166,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.D2.41.timing.passed",
+  "file": "public/audio/opus/voice/D2.41.json",
+  "sha": "b3763fc297575a21"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,36 +22,36 @@
    "word": "I'd",
    "sounds": "AY1 D",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.233
+   "start": 1.32,
+   "end": 1.6
   },
   {
    "word": "like",
    "sounds": "L AY1 K",
    "from": "dictionary",
-   "start": 0.284,
-   "end": 0.488
+   "start": 1.6,
+   "end": 1.74
   },
   {
    "word": "to",
    "sounds": "T UW1",
    "from": "dictionary",
-   "start": 0.539,
-   "end": 0.64
+   "start": 1.74,
+   "end": 1.98
   },
   {
    "word": "hire",
    "sounds": "HH AY1 ER0",
    "from": "dictionary",
-   "start": 0.691,
-   "end": 0.895
+   "start": 1.98,
+   "end": 2.32
   },
   {
    "word": "her",
    "sounds": "HH ER1",
    "from": "dictionary",
-   "start": 0.946,
-   "end": 1.099
+   "start": 2.32,
+   "end": 2.64
   }
  ],
  "sounds": [
@@ -60,102 +60,110 @@
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.192
+   "start": 1.258,
+   "end": 1.525
   },
   {
    "word": 0,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.192,
-   "end": 0.233
+   "start": 1.525,
+   "end": 1.6
   },
   {
    "word": 1,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.284,
-   "end": 0.327
+   "start": 1.6,
+   "end": 1.63
   },
   {
    "word": 1,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.327,
-   "end": 0.444
+   "start": 1.63,
+   "end": 1.71
   },
   {
    "word": 1,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.444,
-   "end": 0.488
+   "start": 1.71,
+   "end": 1.74
   },
   {
    "word": 2,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.539,
-   "end": 0.571
+   "start": 1.74,
+   "end": 1.816
   },
   {
    "word": 2,
    "sound": "UW1",
    "closed": false,
    "teeth": false,
-   "start": 0.571,
-   "end": 0.64
+   "start": 1.816,
+   "end": 1.98
   },
   {
    "word": 3,
    "sound": "HH",
    "closed": false,
    "teeth": false,
-   "start": 0.691,
-   "end": 0.716
+   "start": 1.98,
+   "end": 2.021
   },
   {
    "word": 3,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.716,
-   "end": 0.831
+   "start": 2.021,
+   "end": 2.213
   },
   {
    "word": 3,
    "sound": "ER0",
    "closed": false,
    "teeth": false,
-   "start": 0.831,
-   "end": 0.895
+   "start": 2.213,
+   "end": 2.32
   },
   {
    "word": 4,
    "sound": "HH",
    "closed": false,
    "teeth": false,
-   "start": 0.946,
-   "end": 0.978
+   "start": 2.32,
+   "end": 2.387
   },
   {
    "word": 4,
    "sound": "ER1",
    "closed": false,
    "teeth": false,
-   "start": 0.978,
-   "end": 1.099
+   "start": 2.387,
+   "end": 2.64
   }
  ],
  "closures": 0,
  "lipToTeeth": 0,
- "pastTop": 0,
- "wordless": [],
+ "pastTop": 4,
+ "wordless": [
+  {
+   "sound": "laugh",
+   "size": 1,
+   "from": 1,
+   "to": 76,
+   "pulses": 5
+  }
+ ],
  "leanedOn": [
   "like",
   "hire"
@@ -167,7 +175,10 @@
    0.6
   ]
  ],
- "warnings": [],
+ "warnings": [
+  "4 values were past the top of a shape's range before they were kept inside it"
+ ],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/D2.41.wav"
 }

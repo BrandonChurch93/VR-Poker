@@ -2,19 +2,19 @@
  "id": "D3.14a",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 2.22,
+ "frames": 134,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.D3.14a.timing.passed",
+  "file": "public/audio/opus/voice/D3.14a.json",
+  "sha": "e686aafd5378e4e5"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 2,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,15 +22,15 @@
    "word": "It",
    "sounds": "IH1 T",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.213
+   "start": 0.121,
+   "end": 0.221
   },
   {
    "word": "doesn't",
    "sounds": "D AH1 Z AH0 N T",
    "from": "dictionary",
-   "start": 0.28,
-   "end": 0.747
+   "start": 1.554,
+   "end": 2.018
   }
  ],
  "sounds": [
@@ -39,64 +39,64 @@
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.171
+   "start": 0.059,
+   "end": 0.189
   },
   {
    "word": 0,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.171,
-   "end": 0.213
+   "start": 0.189,
+   "end": 0.221
   },
   {
    "word": 1,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.28,
-   "end": 0.337
+   "start": 1.492,
+   "end": 1.61
   },
   {
    "word": 1,
    "sound": "AH1",
    "closed": false,
    "teeth": false,
-   "start": 0.337,
-   "end": 0.459
+   "start": 1.61,
+   "end": 1.732
   },
   {
    "word": 1,
    "sound": "Z",
    "closed": false,
    "teeth": false,
-   "start": 0.459,
-   "end": 0.54
+   "start": 1.732,
+   "end": 1.812
   },
   {
    "word": 1,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.54,
-   "end": 0.625
+   "start": 1.812,
+   "end": 1.897
   },
   {
    "word": 1,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.625,
-   "end": 0.69
+   "start": 1.897,
+   "end": 1.962
   },
   {
    "word": 1,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.69,
-   "end": 0.747
+   "start": 1.962,
+   "end": 2.018
   }
  ],
  "closures": 0,
@@ -104,6 +104,7 @@
  "pastTop": 0,
  "wordless": [],
  "leanedOn": [
+  "It",
   "doesn't"
  ],
  "mood": [
@@ -115,5 +116,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/levelled/D3.14a.wav"
 }
