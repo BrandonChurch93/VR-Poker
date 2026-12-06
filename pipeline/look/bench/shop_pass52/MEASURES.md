@@ -1252,3 +1252,11 @@ No code changed, no picture drawn.
 - A browser test of this row is not built: the page's own clock needs about 210 s of this machine's software
   drawing for 264 ticks (0.3 frames a second) after a 39 s click, and the stepped clock is already in
   tests/shop.nightend.test.ts. The page's side is the tool's record.
+
+## A sixth row for the paid order held "waiting" (08:12 UTC Dec 6)
+
+- tests/shop.nightend.test.ts row 6 (test only, no file under src/): a paid order set "waiting" by hand on the
+  engine alone is given back at the night's end ("bought.1 lighter 1 10 waiting"), the stacks 19 -> 20, the queue
+  empty on each of 288 steps after. MEASURED: 6 of 6; with the filter keeping a paid waiting order the row fails
+  (1 failed | 5 passed), undone after. On 742c31e57b1c5a949228901005a3c457b6686376 the shop's 48 files 570 of 570
+  in 179.59 s, tsc 0, 0 skipped, 0 expected failures. The name to the joiner stays 9ebc8b60.
