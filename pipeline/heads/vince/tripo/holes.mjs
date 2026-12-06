@@ -51,6 +51,13 @@ try {
   }
   if (a.flag("noshadow")) await page.evaluate(() => { const d = window.__dbg; d.g.scene.traverse((o) => { if (o.isLight) o.castShadow = false; }); });
   if (a.flag("nonormalmap")) await page.evaluate(() => { const d = window.__dbg; const h = d.g.scene.getObjectByName("vince_head"); h.traverse((o) => { if (o.isMesh) for (const m of [].concat(o.material)) { if (m.normalMap) { m.normalMap = null; m.needsUpdate = true; } } }); });
+  // --aim2head x,y,z: the second place aims at this point of the head file's own frame (metres, the head mesh's points),
+  // taken through the "head" node as it stands in the scene at rest (the ear read nearer, lead's B1254 (4))
+  if (a.flag("aim2head") && a.flag("place2")) {
+    const p = three(a.flag("aim2head"));
+    const w = await page.evaluate((p) => { const d = window.__dbg; const root = d.g.scene.getObjectByName("vince_head"); const h = root.getObjectByName("head"); d.g.scene.updateMatrixWorld(true); return h.localToWorld(new d.THREE.Vector3(...p)).toArray(); }, p);
+    places[places.length - 1][2].aim = w; console.log("aim2head " + JSON.stringify(p) + " is in the room " + JSON.stringify(w.map((x) => +x.toFixed(4))));
+  }
   console.log("head box centre, min, max", centre.map((x) => x.toFixed(3)).join(","));
   for (const [pn, place, o] of places) {
     for (const [fname, face] of Object.entries(faces)) {

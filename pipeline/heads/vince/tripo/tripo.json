@@ -239,6 +239,13 @@
    "v1ScaleNote": "by eye: brow to chin 235 px in V1, about 624 px in the seat picture at 3x"
   }
  },
+ "earsProof": {
+  "note": "ears_proof.sh, pair_ears.py: the ear the seat sees (his right) at 6x. before: the commit whose built pair stands in the column beside this commit's build. earAimInTheHeadsFrameM: the mean of the film piece's points on his right, in the head file's own frame; holes.mjs --aim2head takes it into the room. earFovDeg: the 6x eye picture's. cellBoxPx: the box of the 960 by 960 frame that is shown, pixel for pixel",
+  "before": "ab8e856e11531149473e7171bc648e15aa1995ca",
+  "earAimInTheHeadsFrameM": [-0.1128, -0.0328, -0.1354],
+  "earFovDeg": 8.37,
+  "cellBoxPx": [200, 130, 800, 830]
+ },
  "lidsProof": {
   "note": "lids_proof.sh and pair_lids.py: the second place of the page's camera (the seat's own place, aimed at the eye the seat sees, the field of view halved again: 6x), the box of that 960 by 960 frame each cell shows, and the eyeBlink the laugh's peak is read at (lead's B1231 (1) read the lids at 0.10; the scratch worktree's player gives 0.21 at its peak)",
   "eyeAimM": [-0.7967, 1.3492, -0.0246],
@@ -517,6 +524,10 @@
   ],
   "pressEvenings": 6,
   "leastMoveStoredM": 0.0001,
+  "ballsBackCutBeyondDeg": 105,
+  "ballsBackCutNote": "write(): a triangle of an eyeball whose three corners all lie more than this from the ball's front is not written (never seen: the lids' opening spans about 32 degrees either way of the front, the ball turns 32 at the most)",
+  "coloursAt8Bits": true,
+  "coloursAt8BitsNote": "lead's B1254 (4) (i): COLOR_0 written as normalized bytes, each the nearest 255th to the old head's 65535th",
   "hairRoughness": 0.4183,
   "hairPiece": {
    "note": "the hair builder's piece of Vince's hair (agent/head-donnie-hair; the set he sent at 1:43 PM MT, Dec 5: film 5,578 points / 10,973 triangles, rough 1,385 / 2,678, rims included), in the file's frame and units; never in git",
@@ -543,6 +554,7 @@
   "shapeFrameEvenings": 20,
   "shapeTornOverM": 0.004,
   "shapeTornOverOldM": 0.001,
+  "ears": {"note": "fit_head.py --ears <folder>: the hair builder's pieces of his own ears (agent/head-donnie-hair; the set he sent at 6:59 PM MT, Dec 5: film 1,753 points / 2,949 triangles with twins, rough 618 / 1,132), in the file's frame and units; never in git. tilePx: the piece's own tile, by which its uv are made square. byNearestWithinM: a triangle the piece names whose corner has moved since the piece was cut is found by the nearest points within this. followWithinM, rimPoints: see put_ears", "film": {"file": "vince_ears.film.his.npz", "sha256": "ad0ad66d3782b6c4348d7265a186f9231f4f6ab4004389f5360bce770221ca09", "tilePx": [2048, 400]}, "rough": {"file": "vince_ears.rough.his.npz", "sha256": "faf7a67e293e1681a3ee928c0bea1abbfac9539bbb5ccd3f23b502cc0e65e7d4", "tilePx": [1024, 256]}, "byNearestWithinM": 0.004, "followWithinM": 0.02, "rimPoints": 4},
   "teethTuck": {
    "note": "no point of the teeth or the tongue in the flesh in any face of presets.json (tests/faces.head.vince.test.ts): mix by mix the hidden flesh (the mouth's lining and the skin behind the lips) within reachM of a point that is through moves a step a round away from that tooth's own body (whole within fullM); what is still through is drawn onto the nearest point of its own part that is not. No showing point moves.",
    "passes": 3,

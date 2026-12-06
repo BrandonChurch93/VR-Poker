@@ -39,6 +39,9 @@ if os.environ.get("FIT_TRY"):                                           # a tria
 PIECE = None                                                            # the hair builder's piece, a folder outside the tree
 if "--piece" in sys.argv:
     i__ = sys.argv.index("--piece"); PIECE = sys.argv[i__ + 1]; del sys.argv[i__:i__ + 2]
+EARS = None                                                             # the hair builder's pieces of his own ears (lead's B1185 (4)), a folder outside the tree
+if "--ears" in sys.argv:
+    i__ = sys.argv.index("--ears"); EARS = sys.argv[i__ + 1]; del sys.argv[i__:i__ + 2]
 HAIRN = None                                                            # the hair builder's normal picture of his hair in this head's atlas, a folder outside the tree
 if "--hairnormal" in sys.argv:
     i__ = sys.argv.index("--hairnormal"); HAIRN = sys.argv[i__ + 1]; del sys.argv[i__:i__ + 2]
@@ -969,6 +972,84 @@ def _depth(P, tris, pts):
     return np.array(out)
 
 
+def put_ears(Hd, Y, out_kind, tg, name):
+    """his own ears, the hair builder's pieces cut from his surface (lead's B1185 (4): 'ears, sides and hairline come as
+    pieces of his surface'), in the place of the old head's ears: the head's triangles the piece names go (found BY PLACE:
+    the piece was cut against an earlier build of this head), the piece's points come after the rest. A point of the
+    piece's rim stands on a point of the head's edge and carries that point's own moves in every shape, row for row, so
+    the two never part; the other points follow the rim's moves near them (the ears.rimPoints nearest, weighed by one
+    over the distance), whole at the rim and less with the distance into the ear, none from ears.followWithinM on
+    (lead's B1254 (4)). The piece keeps its own flat laying (its points are never joined by place, so its seams stay)
+    and its facings (his surface's); its texels take his skin as the rest of the skin does. A triangle that the piece
+    carries twice, wound both ways, is laid once and written twice."""
+    EP = K["ears"]; f = os.path.join(EARS, EP[name]["file"])
+    assert sha(f) == EP[name]["sha256"], "not the ears named in tripo.json"
+    z = np.load(f, allow_pickle=True); F = T["frame"]; s = F["metresAUnit"]
+    origin = np.array([F["middleX"], F["eyeLineY"], F["irisFrontZ"] - F["eyeballRadiusM"] / s])
+    to_m = lambda a_: (np.asarray(a_, dtype=np.float64) - origin) * s
+    co = to_m(z["co"]); no = unit(z["no"].astype(np.float64)); ptri = z["tri"].astype(np.int64); puv = z["uv"].astype(np.float64) * np.array(EP[name]["tilePx"], dtype=np.float64)
+    part, st, tri = Hd["part"], Hd["st"], Hd["tri"]
+    skin = np.where(part == 0)[0]; tree = cKDTree(Y[skin])
+    _, place_of = np.unique(np.round(Y[skin], 6), axis=0, return_inverse=True); place_of = place_of.reshape(-1)
+    pl = -np.ones(len(Y), dtype=np.int64); pl[skin] = place_of
+    # the head's triangles that go, by the places of their three corners
+    g = to_m(z["goesPlacesHis"]); dg, ig = tree.query(g.reshape(-1, 3)); dg = dg.reshape(-1, 3); gp = np.sort(place_of[ig].reshape(-1, 3), axis=1)
+    skin_t = np.where((part[tri] == 0).all(1))[0]; tp = np.sort(pl[tri[skin_t]], axis=1)
+    nP = int(place_of.max()) + 1; code = lambda q: (q[:, 0] * nP + q[:, 1]) * nP + q[:, 2]
+    ok_g = (dg < EP["byNearestWithinM"]).all(1) & (gp[:, 0] != gp[:, 1]) & (gp[:, 1] != gp[:, 2])
+    found = np.isin(code(gp), code(tp)) & ok_g
+    gone_t = np.zeros(len(tri), dtype=bool); gone_t[skin_t[np.isin(code(tp), code(gp[found]))]] = True
+    exact = (dg < 1e-5).all(1)
+    # the rim: each of its points on the head's edge point it was cut to
+    rim = np.where(z["weld"] >= 0)[0]; inner = np.where(z["weld"] < 0)[0]
+    dw, iw = tree.query(to_m(z["weldPlaceHis"][rim])); assert dw.max() < 1e-5, "a rim point's head point is not where the piece says: %g m" % dw.max()
+    hp = skin[iw]; rim_off = float(np.linalg.norm(co[rim] - Y[hp], axis=1).max()); co[rim] = Y[hp]
+    # a triangle the piece carries wound both ways: laid once, written twice
+    kt = np.sort(ptri, axis=1); _, first_t, inv_t = np.unique(kt, axis=0, return_index=True, return_inverse=True); inv_t = inv_t.reshape(-1)
+    is_first = np.zeros(len(ptri), dtype=bool); is_first[first_t] = True; twinned_p = np.bincount(inv_t, minlength=len(first_t))[inv_t] > 1
+    used_before = np.zeros(len(part), dtype=bool); used_before[tri] = True
+    used_after = np.zeros(len(part), dtype=bool); used_after[tri[~gone_t]] = True
+    keep = ~(used_before & ~used_after)
+    re = -np.ones(len(part), dtype=np.int64); re[keep] = np.arange(int(keep.sum())); n0 = int(keep.sum())
+    # how each point of the piece follows: the rim as its head point, the rest as the rim near it, less with the distance in
+    rt = cKDTree(co[rim]); k_ = min(EP["rimPoints"], len(rim)); dr, ir = rt.query(co[inner], k=k_)
+    wr = 1.0 / np.maximum(dr, 1e-6); wr /= wr.sum(1, keepdims=True)
+    t_ = np.clip(1.0 - dr[:, 0] / EP["followWithinM"], 0, 1); fall = t_ * t_ * (3 - 2 * t_)
+    tg2 = []; rows_gone = rows_ears = 0; most = 0.0
+    # the ear's own count of torn edges, by the head's rule (an edge whose two ends part by over shapeTornOverM in a
+    # shape), and of its points that share a place (its own seams) and part at all
+    pe = ptri[is_first]; ee = np.unique(np.sort(np.r_[pe[:, [0, 1]], pe[:, [1, 2]], pe[:, [2, 0]]], axis=1), axis=0)
+    _, same = np.unique(np.round(co, 7), axis=0, return_inverse=True); same = same.reshape(-1); torn_e = {}; part_most = 0.0; edge_most = 0.0
+    for (ix, d_), nm_ in zip(tg, Hd["names"]):
+        m = re[ix] >= 0; rows_gone += int((~m).sum())
+        D = np.zeros((len(part), 3)); D[ix] = d_; has = np.zeros(len(part), dtype=bool); has[ix] = True
+        E = np.zeros((len(co), 3)); E[rim] = D[hp]
+        E[inner] = fall[:, None] * (D[hp][ir] * wr[:, :, None]).sum(1)
+        st_ = np.zeros(len(co), dtype=bool); st_[rim] = has[hp]; st_[inner] = np.linalg.norm(E[inner], axis=1) >= K["leastMoveStoredM"]
+        E[~st_] = 0.0
+        je = np.linalg.norm(E[ee[:, 0]] - E[ee[:, 1]], axis=1); torn_e |= ({nm_: int((je > K["shapeTornOverM"]).sum())} if (je > K["shapeTornOverM"]).any() else {}); edge_most = max(edge_most, float(je.max()))
+        lo = np.full((int(same.max()) + 1, 3), np.inf); hi = -lo; np.minimum.at(lo, same, E); np.maximum.at(hi, same, E); part_most = max(part_most, float(np.linalg.norm(hi - lo, axis=1).max()))
+        j = np.where(st_)[0]; rows_ears += len(j); most = max(most, float(np.linalg.norm(E[j], axis=1).max()) if len(j) else 0.0)
+        tg2.append((np.r_[re[ix][m], n0 + j], np.vstack([d_[m], E[j]])))
+    H2 = dict(Hd)
+    H2["P"] = np.vstack([Hd["P"][keep], co]); H2["N"] = np.vstack([Hd["N"][keep], no]); H2["X"] = np.vstack([Hd["X"][keep], co])
+    H2["tri"] = np.vstack([re[tri[~gone_t]], ptri[is_first] + n0]); H2["part"] = np.r_[part[keep], np.zeros(len(co), dtype=part.dtype)]; H2["st"] = np.r_[st[keep], np.zeros(len(co), dtype=st.dtype)]
+    H2["twinned"] = np.r_[np.zeros(int((~gone_t).sum()), dtype=bool), twinned_p[is_first]]
+    # the points' colour: the rim's from its head point, the rest from the nearest rim point
+    near_hp = np.zeros(len(co), dtype=np.int64); near_hp[rim] = hp; near_hp[inner] = hp[ir[:, 0]]
+    H2["col"] = np.vstack([Hd["col"][keep], Hd["col"][near_hp]])
+    pu0 = Hd.get("pieceUV"); pu0 = pu0[keep] if pu0 is not None else np.full((n0, 2), np.nan)
+    H2["pieceUV"] = np.vstack([pu0, puv])
+    H2["noWeld"] = np.r_[np.zeros(n0, dtype=np.int64), np.arange(1, len(co) + 1)]
+    H2["keepN"] = np.r_[np.zeros(n0, dtype=bool), np.ones(len(co), dtype=bool)]
+    rec = {"file": EP[name]["file"], "sha256": EP[name]["sha256"], "points": int(len(co)), "trianglesWithTwins": int(len(ptri)), "trianglesLaid": int(is_first.sum()), "twinsWrittenAgain": int((~is_first).sum()),
+           "headTrianglesThePieceNames": int(len(g)), "ofThemFoundByPlaceWithin0.01Mm": int((found & exact).sum()), "foundByTheNearestPointsWithin%gMm" % (EP["byNearestWithinM"] * 1e3): int((found & ~exact).sum()), "notFoundAndLeftInTheHead": int((~found).sum()),
+           "headTrianglesGone": int(gone_t.sum()), "headPointsGone": int((~keep).sum()), "rimPoints": int(len(rim)), "headEdgePointsTheyStandOn": int(len(np.unique(hp))), "rimPointsMovedOntoTheirHeadPointAtMostMm": round(rim_off * 1e3, 4),
+           "shapeRowsOfTheGonePoints": rows_gone, "shapeRowsOfTheEars": rows_ears, "anEarPointMovesAtMostMm": round(most * 1e3, 3), "pointsOfTheEarThatFollowAtAll": int((fall > 0).sum() + len(rim)), "pointsOfTheEarThatStayStill": int((fall == 0).sum()),
+           "earEdges": int(len(ee)), "earEdgesTornByShape": torn_e, "earEdgesTornOfAllShapes": int(sum(torn_e.values())), "anEarEdgesEndsPartAtMostMm": round(edge_most * 1e3, 3), "pointsOfTheEarAtOnePlacePartAtMostMm": round(part_most * 1e3, 4)}
+    return H2, np.vstack([Y[keep], co]), np.r_[out_kind[keep], np.ones(len(co), dtype=out_kind.dtype)], tg2, rec
+
+
 def hole_down_a_column(Q, tri_s, c, dx):
     """the longest run of places down the column x = c.x + dx at which the eyeball about c is in front of every
     triangle of the skin: the hole in the skin there as it is drawn from the front (m; 0 where there is none)"""
@@ -1148,7 +1229,8 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     # 30,000 points. So the charts are made here: each triangle goes to the one of the six sides of a box its evened
     # copy faces most, a chart is the triangles of one side joined by their edges, small charts go over to the side
     # round them, each chart is laid flat by looking along its side; xatlas only packs them.
-    _, wfirst, winv = np.unique(np.round(Hd["P"][used], 6), axis=0, return_index=True, return_inverse=True); winv = winv.reshape(-1)
+    # (the ears' points are never joined by place: a number of its own each, so the piece's seams stay seams)
+    _, wfirst, winv = np.unique(np.c_[np.round(Hd["P"][used], 6), Hd.get("noWeld", np.zeros(len(Y), dtype=np.int64))[used]], axis=0, return_index=True, return_inverse=True); winv = winv.reshape(-1)
     Fw = winv[Fc]
     nW = len(wfirst)
     e_ = np.unique(np.sort(np.r_[Fw[:, [0, 1]], Fw[:, [1, 2]], Fw[:, [2, 0]]], axis=1), axis=0)
@@ -1233,7 +1315,9 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     src_of = np.r_[np.arange(n), np.array(extra_of, dtype=np.int64)]
     UV = np.tile(np.array([1 - 0.5 * pa / S, 1 - 0.5 * pa / S]), (len(src_of), 1))
     UV[slot] = uv
-    tris = np.vstack([slot[ind], Fm])
+    # a triangle the ears' piece carries wound both ways is written again the other way round, on the same points
+    tw_ = Hd["twinned"][outer_t & ~allhid] if "twinned" in Hd else np.zeros(len(ind), dtype=bool)
+    tris = np.vstack([slot[ind], slot[ind[tw_]][:, ::-1], Fm])
     pos = Y[src_of]
     # facings: of the laid surface, one a place
     fn = np.cross(Y[tri[:, 1]] - Y[tri[:, 0]], Y[tri[:, 2]] - Y[tri[:, 0]])
@@ -1243,6 +1327,8 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     old_n = unit(Hd["N"])
     flat = np.linalg.norm(nrm, axis=1) < 1e-14
     nrm[flat] = old_n[flat]; nrm = unit(nrm)
+    if "keepN" in Hd:                                                   # the ears keep his surface's facings
+        nrm[Hd["keepN"]] = old_n[Hd["keepN"]]
     NRM = nrm[src_of]
     # the pictures (lead's B1185 (3)): each is drawn drawnTimes as wide and high as it is stored, and each texel of that
     # drawing that lies in a triangle of the skin or the hair takes what HIS file shows at the place of his surface
@@ -1285,7 +1371,7 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
         # from all his skin's places it took that dark, a near black patch of 3 by 4 mm at each inner corner)
         cls[(stv == 1).any(1)] = 2
         if pu is not None:                                              # the piece's texels take his hair's places only
-            cls[~np.isnan(pu[src_of[tv[:, 0]], 0])] = 3
+            cls[~np.isnan(pu[src_of[tv[:, 0]], 0]) & (part[src_of[tv[:, 0]]] == 6)] = 3
         col = np.zeros((n_, 3), dtype=np.float32); rgh = np.zeros(n_, dtype=np.float32); met = np.zeros(n_, dtype=np.float32); want = np.zeros((n_, 3)); dist = np.zeros(n_); his_skin = np.zeros(n_, dtype=bool)
         todo = {0: np.where(cls == 0)[0]}
         for c_ in (0, 1, 2, 3):
@@ -1461,12 +1547,28 @@ def write(Hd, G, name, toothpick_t, ride):
         b_ = io.BytesIO(); a_ = np.zeros((one_, one_, 3), dtype=np.uint8); a_[:, :, 1] = int(round(G["skinRoughness"] * 255)); Image.fromarray(a_).save(b_, format="PNG", optimize=True); one_png = b_.getvalue()
         head_m["pbrMetallicRoughness"] = {"baseColorTexture": {"index": 0}, "metallicFactor": 0, "roughnessFactor": 1, "metallicRoughnessTexture": {"index": 2, "texCoord": 1}}
     new_mats.append(head_m)
-    meshes, nodes = [], []
+    meshes, nodes = [], []; ball_cut = {"points": 0, "triangles": 0}
     for nm, c in (("eyeball_L", balls_new[0]), ("eyeball_R", balls_new[1])):
         m = j["meshes"][Hd["node"][nm]["mesh"]]
         prims = []
         for p in m["primitives"]:
-            q = {"attributes": {k_: copy_acc(v, R_new / R_old if k_ == "POSITION" else None) for k_, v in p["attributes"].items()}, "indices": copy_acc(p["indices"]), "material": mat(p["material"])}
+            # the ball's back is never seen: the lids' opening spans some 32 degrees either way of the ball's front and
+            # the ball turns 32 at the most (eyeTurnDegrees), so a triangle whose three corners all lie more than
+            # ballsBackCutBeyondDeg from its front (+z of the ball's own node) is not written, nor a point only such use
+            Pb = acc(p["attributes"]["POSITION"]).astype(np.float64); Ib = acc(p["indices"]).reshape(-1, 3).astype(np.int64)
+            zc = Pb[:, 2] / np.maximum(np.linalg.norm(Pb, axis=1), 1e-12)
+            keep_t = ~(zc[Ib] < np.cos(np.radians(K["ballsBackCutBeyondDeg"]))).all(1); used_b = np.unique(Ib[keep_t])
+            reb = -np.ones(len(Pb), dtype=np.int64); reb[used_b] = np.arange(len(used_b))
+            ball_cut["points"] += int(len(Pb) - len(used_b)); ball_cut["triangles"] += int((~keep_t).sum())
+            q = {"attributes": {}, "material": mat(p["material"])}
+            for k_, v in p["attributes"].items():
+                a_ = j["accessors"][v]; arr = acc(v)
+                if k_ == "POSITION":
+                    arr = (arr * (R_new / R_old)).astype(arr.dtype)
+                if k_ == "COLOR_0" and arr.dtype == np.uint16 and K["coloursAt8Bits"]:
+                    arr = ((arr.astype(np.uint32) + 128) // 257).astype(np.uint8)
+                q["attributes"][k_] = put(arr[used_b], {np.dtype("uint16"): 5123, np.dtype("uint8"): 5121, np.dtype("float32"): 5126}[arr.dtype], a_["type"], 34962, a_.get("normalized", False), "min" in a_)
+            ai = j["accessors"][p["indices"]]; q["indices"] = put(reb[Ib[keep_t]].reshape(-1).astype(CT[ai["componentType"]]), ai["componentType"], "SCALAR", 34963)
             prims.append(q)
         meshes.append({k_: v for k_, v in m.items() if k_ != "primitives"} | {"primitives": prims})
         nodes.append({"name": nm, "mesh": len(meshes) - 1, "translation": [float(x) for x in c]})
@@ -1475,6 +1577,9 @@ def write(Hd, G, name, toothpick_t, ride):
     tp = dict(Hd["node"]["toothpick"]); tp["mesh"] = len(meshes) - 1; tp["translation"] = [float(x) for x in toothpick_t]; tp["extras"] = dict(tp["extras"]); tp["extras"]["rideM"] = ride
     nodes.append(tp)
     pos32 = G["pos"].astype("<f4")
+    if G["col"].dtype == np.uint16 and K["coloursAt8Bits"]:
+        # lead's B1254 (4) (i): the points' colours at 8 bits a channel, each the nearest 255th to its 65535th
+        G["col"] = ((G["col"].astype(np.uint32) + 128) // 257).astype(np.uint8)
     idx = G["tris"].astype("<u2" if len(pos32) < 65536 else "<u4")
     att = {"POSITION": put(pos32, 5126, "VEC3", minmax=True), "NORMAL": put(G["nrm"].astype("<f4"), 5126, "VEC3"), "TEXCOORD_0": put(G["uv"].astype("<f4"), 5126, "VEC2"),
            "COLOR_0": put(G["col"], {np.dtype("uint16"): 5123, np.dtype("uint8"): 5121, np.dtype("float32"): 5126}[G["col"].dtype], "VEC4" if G["col"].shape[1] == 4 else "VEC3", normalized=G["col"].dtype.kind == "u"),
@@ -1522,10 +1627,10 @@ def write(Hd, G, name, toothpick_t, ride):
         fo.write(struct.pack("<III", 0x46546C67, 2, 12 + 8 + len(js_) + 8 + len(binb)))
         fo.write(struct.pack("<II", len(js_), 0x4E4F534A)); fo.write(js_)
         fo.write(struct.pack("<II", len(binb), 0x004E4942)); fo.write(binb)
-    other = sum(int(j["accessors"][p["attributes"]["POSITION"]]["count"]) for nm in ("eyeball_L", "eyeball_R", "toothpick") for p in j["meshes"][Hd["node"][nm]["mesh"]]["primitives"])
-    return {"file": os.path.basename(path), "bytes": os.path.getsize(path), "sha256": sha(path), "points": int(len(pos32)) + other, "triangles": int(len(idx)) + sum(int(j["accessors"][p["indices"]]["count"]) // 3 for nm in ("eyeball_L", "eyeball_R", "toothpick") for p in j["meshes"][Hd["node"][nm]["mesh"]]["primitives"]),
-            "draws": 1 + sum(len(j["meshes"][Hd["node"][nm]["mesh"]]["primitives"]) for nm in ("eyeball_L", "eyeball_R", "toothpick")), "shapes": len(targets)} | ({"shapesLeftOut": sorted(left_out)} if left_out else {})
-
+    others = [p for m_ in meshes[:3] for p in m_["primitives"]]                # the two balls and the pick; the head is the fourth
+    other = sum(int(accs[p["attributes"]["POSITION"]]["count"]) for p in others)
+    return {"file": os.path.basename(path), "bytes": os.path.getsize(path), "sha256": sha(path), "points": int(len(pos32)) + other, "triangles": int(len(idx)) + sum(int(accs[p["indices"]]["count"]) // 3 for p in others),
+            "draws": 1 + len(others), "shapes": len(targets), "ofTheBallsBacksNotWritten": ball_cut, "coloursBitsAChannel": int(G["col"].dtype.itemsize * 8)} | ({"shapesLeftOut": sorted(left_out)} if left_out else {})
 
 REC["tiers"] = {}
 for name, Hd in (("film", film), ("rough", rough)):
@@ -1537,9 +1642,15 @@ for name, Hd in (("film", film), ("rough", rough)):
     if os.environ.get("ONLY_LAY"):
         continue
     Hd_u, Y_u, kind_u, tg_u, rec3 = put_piece(Hd, Y, out_kind, tg, name) if PIECE else (Hd, Y, out_kind, tg, None)
+    rec4 = None
+    if EARS:
+        Hd_u, Y_u, kind_u, tg_u, rec4 = put_ears(Hd_u, Y_u, kind_u, tg_u, name)
+        lap(f"{name} ears: " + json.dumps(rec4))
     G, rec2 = unwrap_and_draw(Hd_u, Y_u, kind_u, tg_u, name)
     if rec3:
         rec2["hairPiece"] = rec3
+    if rec4:
+        rec2["ears"] = rec4
     # the toothpick: carried with the lips' corner it is bitten at; its rides through the bend's frame there
     t_old = np.array(Hd["node"]["toothpick"]["translation"])
     st_ok = np.where(Hd["st"] == 0)[0]
