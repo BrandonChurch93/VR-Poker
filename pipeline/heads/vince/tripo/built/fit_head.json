@@ -25,7 +25,36 @@
    203,
    120,
    111
-  ]
+  ],
+  "column": {
+   "places": 29760,
+   "placesRoundTheCut": 496,
+   "cutPlacesUnderTheTopEdgeAndNotInsideTheWall": 147,
+   "cutPlacesOutsideTheWallsLine": 164,
+   "cutPlacesRunStraightDown": 332,
+   "crossingPlaceOverTheTopEdgeMm": [
+    1.81,
+    20.0
+   ],
+   "crossingPlacesHeldAtTheMost": 41,
+   "runMmLeastMost": [
+    20.03,
+    69.9
+   ],
+   "footYMm": [
+    -195.2,
+    -190.9
+   ],
+   "footRadiusMm": [
+    55.1,
+    67.7
+   ],
+   "body": {
+    "public/assets/men/vince-body.film.glb": "038fc079e5139281da29a794fc6b296387b0ee696678e9878d89bae90875578e",
+    "public/assets/men/vince-body.rough.glb": "a4526a589c5c434ff5644672c93cd32d7e436857ef45797fe17ef6400eb6f49b"
+   },
+   "bodyFromCommit": "e6807c57feffa051b40fb7546dc18f705ad44f8d"
+  }
  },
  "hisMaterial": {
   "metallicFactor": 1.0,
@@ -452,10 +481,10 @@
   "film": {
    "written": {
     "file": "vince-head.film.glb",
-    "bytes": 9704968,
-    "sha256": "1bb455b9a543f282ee7b562102774550ada7ba2dda2bd46dbd63da4a3545bb33",
-    "points": 28562,
-    "triangles": 52147,
+    "bytes": 9788268,
+    "sha256": "c982a7c2db2a7bb9fa5fc5aea70a0836b862a0b3af57c55722def189457b576c",
+    "points": 28538,
+    "triangles": 52132,
     "draws": 4,
     "shapes": 68,
     "eyeballs": {
@@ -1145,47 +1174,58 @@
      "largestStilledMoveMm": 0.0,
      "movesStored": 454616,
      "movesUnder0.1MmLeftOut": 92628
+    },
+    "column": {
+     "pointsCarriedToTheNewColumn": 539,
+     "movedMmMost": 56.87,
+     "lowestYMm": -195.18,
+     "capTrianglesTakenOut": 74,
+     "capPointsLeftWithNoTriangle": 75,
+     "columnTrianglesOfNoAreaTakenOut": 23,
+     "columnPointsOnTheCrossingPlaces": 21,
+     "columnTrianglesWrittenWoundBothWays": 82,
+     "columnTrianglesThroughTheCollarsWall": 0
     }
    },
    "drawn": {
-    "charts": 194,
+    "charts": 197,
     "chartsMadeHere": 162,
-    "trianglesWhoseCornersShareAnAtlasPointWithAnotherOldPoint": 136,
-    "seamCopies": 1476,
-    "headPoints": 27696,
-    "headTriangles": 50615,
+    "trianglesWhoseCornersShareAnAtlasPointWithAnotherOldPoint": 0,
+    "seamCopies": 1452,
+    "headPoints": 27672,
+    "headTriangles": 50600,
     "colourPicture": 2048,
-    "colourBytes": 367607,
+    "colourBytes": 360744,
     "normalPicture": 2048,
-    "normalBytes": 1135301,
+    "normalBytes": 1216797,
     "roughnessPicture": 512,
-    "roughnessBytes": 147654,
+    "roughnessBytes": 159642,
     "drawnTimesAsWide": 2,
     "hairNormal": null,
-    "texelsDrawn": 7889768,
-    "texelsInTheEyeOpeningsOrBehindTheLips": 70494,
-    "texelsLeftFlat": 187794,
-    "texelsOfTheNeckUnderTheCut": 765617,
+    "texelsDrawn": 9566949,
+    "texelsInTheEyeOpeningsOrBehindTheLips": 87055,
+    "texelsLeftFlat": 154491,
+    "texelsOfTheNeckUnderTheCut": 507186,
     "showingSkinOnHisSkin": {
      "how": "texels of the drawing in a triangle of this net's showing skin whose place of his surface lies on his skin; the facings read at every 7th of them through the stored normal picture as the page reads it (no tangents in the file, the frame built at each pixel from the triangle's UVs and the facing between its corners)",
      "turnFromThisNetsOwnFacingToHisShadedFacingDegrees": {
-      "middle": 3.77,
-      "p95": 24.96
+      "middle": 3.72,
+      "p95": 23.49
      },
      "turnFromThisNetsShadedFacingToHisShadedFacingDegrees": {
-      "middle": 0.79,
-      "p95": 4.07,
-      "most": 163.28,
-      "read": 531786
+      "middle": 0.74,
+      "p95": 3.72,
+      "most": 176.29,
+      "read": 654439
      },
-     "hisRoughnessMean": 0.3729,
-     "hisMetalMean": 0.0755
+     "hisRoughnessMean": 0.3714,
+     "hisMetalMean": 0.0766
     },
-    "farthestHisSurfaceFromATexelMm": 51.84,
+    "farthestHisSurfaceFromATexelMm": 46.99,
     "winding": {
      "hairTrianglesWoundAgainstTheirFacingsRewound": 15,
      "ofThoseWhollyOfTheHair": 12,
-     "otherTrianglesOfTheHeadWoundAgainstTheirFacings": 255
+     "otherTrianglesOfTheHeadWoundAgainstTheirFacings": 338
     },
     "teethTuck": {
      "pointsThroughOver0.2MmAndDeepestMmBefore": {
@@ -1336,10 +1376,10 @@
   "rough": {
    "written": {
     "file": "vince-head.rough.glb",
-    "bytes": 3499440,
-    "sha256": "9cfba062ae62cb82d716f3a351b4dd86fb32f77e87c8cfa84b4658c537c6906e",
-    "points": 7839,
-    "triangles": 13538,
+    "bytes": 3527164,
+    "sha256": "e30e894cc35e81c726ccfd56d732a3ce00b2c319b47c903beca8950eee53eeb5",
+    "points": 7812,
+    "triangles": 13522,
     "draws": 4,
     "shapes": 68,
     "eyeballs": {
@@ -1737,47 +1777,58 @@
      "largestStilledMoveMm": 0.0,
      "movesStored": 112648,
      "movesUnder0.1MmLeftOut": 22146
+    },
+    "column": {
+     "pointsCarriedToTheNewColumn": 197,
+     "movedMmMost": 56.85,
+     "lowestYMm": -195.18,
+     "capTrianglesTakenOut": 67,
+     "capPointsLeftWithNoTriangle": 68,
+     "columnTrianglesOfNoAreaTakenOut": 3,
+     "columnPointsOnTheCrossingPlaces": 13,
+     "columnTrianglesWrittenWoundBothWays": 54,
+     "columnTrianglesThroughTheCollarsWall": 6
     }
    },
    "drawn": {
-    "charts": 75,
+    "charts": 70,
     "chartsMadeHere": 79,
-    "trianglesWhoseCornersShareAnAtlasPointWithAnotherOldPoint": 107,
-    "seamCopies": 548,
-    "headPoints": 7325,
-    "headTriangles": 12662,
+    "trianglesWhoseCornersShareAnAtlasPointWithAnotherOldPoint": 0,
+    "seamCopies": 521,
+    "headPoints": 7298,
+    "headTriangles": 12646,
     "colourPicture": 1024,
-    "colourBytes": 112622,
+    "colourBytes": 109229,
     "normalPicture": 1024,
-    "normalBytes": 1264055,
+    "normalBytes": 1299489,
     "roughnessPicture": 0,
     "roughnessBytes": 0,
     "drawnTimesAsWide": 3,
     "hairNormal": null,
-    "texelsDrawn": 4794855,
-    "texelsInTheEyeOpeningsOrBehindTheLips": 39633,
-    "texelsLeftFlat": 88742,
-    "texelsOfTheNeckUnderTheCut": 299579,
+    "texelsDrawn": 4896153,
+    "texelsInTheEyeOpeningsOrBehindTheLips": 42578,
+    "texelsLeftFlat": 77452,
+    "texelsOfTheNeckUnderTheCut": 200580,
     "showingSkinOnHisSkin": {
      "how": "texels of the drawing in a triangle of this net's showing skin whose place of his surface lies on his skin; the facings read at every 7th of them through the stored normal picture as the page reads it (no tangents in the file, the frame built at each pixel from the triangle's UVs and the facing between its corners)",
      "turnFromThisNetsOwnFacingToHisShadedFacingDegrees": {
-      "middle": 6.72,
-      "p95": 32.6
+      "middle": 6.45,
+      "p95": 32.57
      },
      "turnFromThisNetsShadedFacingToHisShadedFacingDegrees": {
-      "middle": 0.46,
-      "p95": 5.04,
-      "most": 110.82,
-      "read": 420668
+      "middle": 0.45,
+      "p95": 4.82,
+      "most": 129.12,
+      "read": 426661
      },
-     "hisRoughnessMean": 0.3741,
-     "hisMetalMean": 0.0757
+     "hisRoughnessMean": 0.3715,
+     "hisMetalMean": 0.0771
     },
-    "farthestHisSurfaceFromATexelMm": 51.81,
+    "farthestHisSurfaceFromATexelMm": 21.58,
     "winding": {
      "hairTrianglesWoundAgainstTheirFacingsRewound": 25,
      "ofThoseWhollyOfTheHair": 15,
-     "otherTrianglesOfTheHeadWoundAgainstTheirFacings": 204
+     "otherTrianglesOfTheHeadWoundAgainstTheirFacings": 244
     },
     "teethTuck": {
      "pointsThroughOver0.2MmAndDeepestMmBefore": {
