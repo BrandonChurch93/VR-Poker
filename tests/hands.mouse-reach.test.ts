@@ -745,17 +745,22 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
       const feltY = config.seat.tableHeightM;
       // MEASURED before the round way (src/hands/sources/mouse.ts, roundTo), the largest step of a wrist in these
       // rows, in this order: 169.0, 169.5, 166.9, 322.7 and 122.7 mm
-      const places: [string, number, number][] = [
-        ["stack", 0.44, 0],
-        ["keys", 0.44, 0],
-        ["stack", 0.3, 0.2],
-        ["keys", 0.2, 0.3],
-        ["stack", 0.15, 0.45],
+      // AND WHERE THE THING ENDS (the lead's B1455, 3 d), for the two places no standing thing stands at. MEASURED
+      // before the stroke's line kept clear (mouse.ts, STROKE_TURNS_DEG): the keys sent to (0.44, 0) were let go
+      // 0.25 m over the felt, 0.2 m over the other wrist, into the whiskey bottle, and lay 499.0 mm from the place.
+      // (0.3, 0.2) is 28 mm from the bottle's axis and (0.2, 0.3) 47 mm from his glass's: no end is held there.
+      const places: [string, number, number, boolean][] = [
+        ["stack", 0.44, 0, true],
+        ["keys", 0.44, 0, true],
+        ["stack", 0.3, 0.2, false],
+        ["keys", 0.2, 0.3, false],
+        ["stack", 0.15, 0.45, false],
       ];
+      let offMost = 0;
       let emptyTop = 0;
       let nearest = Infinity;
       for (const side of HAND_SIDES) {
-        for (const [what, px, pz] of places) {
+        for (const [what, px, pz, ends] of places) {
           const b = bench(side);
           const id =
             what === "keys"
@@ -791,10 +796,19 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             `${say}: the largest step of a wrist, mm (the ${big.side} wrist at tick ${big.tick}, in it ${big.holds})`,
           ).toBeLessThanOrEqual(REACH_STEP_MM + 0.01);
           emptyTop = Math.max(emptyTop, b.emptyTop());
+          if (ends) {
+            const at = tablePort.shape(b.world, id)!.p;
+            const off = Math.hypot(at[0] - px, at[2] - pz) * 1000;
+            offMost = Math.max(offMost, off);
+            expect(
+              off,
+              `${say}: how far from the place it lies, mm`,
+            ).toBeLessThanOrEqual(10);
+          }
         }
       }
       console.log(
-        `a carry across the other hand, MEASURED: ${HAND_SIDES.length * places.length} rows, no wrist step over ${REACH_STEP_MM.toFixed(2)} mm; NOT HELD here: an empty wrist stood as high as ${emptyTop.toFixed(4)} m and the wrists came as near as ${nearest.toFixed(4)} m`,
+        `a carry across the other hand, MEASURED: ${HAND_SIDES.length * places.length} rows, no wrist step over ${REACH_STEP_MM.toFixed(2)} mm, a stack and the keys sent to (0.44, 0) lie ${offMost.toFixed(1)} mm from it at the most; NOT HELD here: an empty wrist stood as high as ${emptyTop.toFixed(4)} m and the wrists came as near as ${nearest.toFixed(4)} m`,
       );
     },
     LONG,
