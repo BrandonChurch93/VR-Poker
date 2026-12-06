@@ -2,13 +2,13 @@
 at the file's rest, so the lid's edge comes down to his (numpy; no render).
 
     python3 lid_to_his.py --glb TIER.glb --his donnie_head_tripo_5b6fceb5.glb --place cut.json --out OUT.glb --report R.json
-                          [--over-mm 0.3] [--clear-mm 0.3] [--rounds 6] [--step-mm 0.1] [--from-mm -13] [--to-mm 13]
+                          [--over-mm 0.3] [--clear-mm 0.3] [--rounds 6] [--step-mm 0.1] [--from-mm -13] [--to-mm 13] [--under-mm 3.5]
 
 What it reads, as lid_teeth.py does: straight from the front, the balls at rest, the head at the file's rest, every column of each ball's
 box at --step-mm. A column's lower edge is the lowest place where the ball is the nearest surface: once against the tier's skin, once
 against his file's surface placed in the head's frame (his_surface.py). Only columns from --from-mm to --to-mm of the ball's middle count.
-What it writes: a point of the head's skin (_PART 0 alone; the mouth's inside 1 to 5 and the hair 6 are not touched) that lies under the
-ball's middle, in front of the ball, and more than --over-mm above HIS lower edge in its column is moved at rest: with --how back it goes
+What it writes: a point of the head's skin (_PART 0 alone; the mouth's inside 1 to 5 and the hair 6 are not touched) that lies --under-mm or more under the
+ball's middle (so the eye's corners, where the two lids meet, are left as they are), in front of the ball, and more than --over-mm above HIS lower edge in its column is moved at rest: with --how back it goes
 back (-z) to --clear-mm behind the ball's front at its own place; with --how down (the default) it goes straight down (-y) to his lower
 edge in its column and there to --clear-mm behind the ball's front, so the skin below it meets the ball at his line. It then reads again,
 up to --rounds times. So that a shut eye stays shut, the same point's move in that side's eyeBlink shape gets the opposite of the rest's
@@ -26,7 +26,7 @@ import glbedit, eye_rows as er, his_surface
 from lid_clear import raster
 ap = argparse.ArgumentParser()
 for k in ('glb', 'his', 'place', 'out', 'report'): ap.add_argument('--' + k, required=True)
-for k, d in (('over-mm', 0.3), ('clear-mm', 0.3), ('step-mm', 0.1), ('from-mm', -13.0), ('to-mm', 13.0)): ap.add_argument('--' + k, type=float, default=d)
+for k, d in (('over-mm', 0.3), ('clear-mm', 0.3), ('step-mm', 0.1), ('from-mm', -13.0), ('to-mm', 13.0), ('under-mm', 3.5)): ap.add_argument('--' + k, type=float, default=d)
 ap.add_argument('--rounds', type=int, default=6); ap.add_argument('--how', default='down', choices=['down', 'back']); a = ap.parse_args()
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest(); step = a.step_mm / 1000.0; half = 27; skip = 15
 J, B = glbedit.load(a.glb); m = glbedit.read(J, B, 'head'); names = list(m['names']); P = np.asarray(m['P'], np.float64).copy(); S = np.asarray(m['S'], np.float64).copy(); P0, S0 = P.copy(), S.copy()
@@ -45,7 +45,7 @@ def read(side):
     return dict(standsAboveHisAtMostMm=round(float(d[k]), 2), atMmFromTheBallsMiddle=round(xmm(cs[k]), 1), medianAboveHisMm=round(float(np.median(d)), 2), columnsHalfAMmOrMoreAboveHis=int((d >= 0.5).sum()), columnsRead=len(cs), edgesOwnGreatestStepMm=round(float(st.max()), 2))
 def seen(Q): return {s: int(lows(s, Q, I)[1].sum()) for s in ('L', 'R')}
 blink = lambda: P + off + S[names.index('eyeBlinkLeft')] + S[names.index('eyeBlinkRight')]
-out = dict(tool='pipeline/heads/donnie/tripo/lid_to_his.py', read=dict(file=os.path.basename(a.glb), sha256=sha(a.glb), bytes=os.path.getsize(a.glb)), his=how, overMm=a.over_mm, clearMm=a.clear_mm, stepMm=a.step_mm, columnsFromToMm=[a.from_mm, a.to_mm],
+out = dict(tool='pipeline/heads/donnie/tripo/lid_to_his.py', read=dict(file=os.path.basename(a.glb), sha256=sha(a.glb), bytes=os.path.getsize(a.glb)), his=how, overMm=a.over_mm, clearMm=a.clear_mm, stepMm=a.step_mm, columnsFromToMm=[a.from_mm, a.to_mm], underTheBallsMiddleByAtLeastMm=a.under_mm,
            ballsPlacesSeenAtEyeBlink1Before=seen(blink()), rounds=[], pointsSetBack={}, how=a.how, pointsSetBackSays='each moved point with its rest move in mm [x, y, z]')
 for rnd in range(a.rounds + 1):
     row = {}; moved = 0
@@ -55,7 +55,7 @@ for rnd in range(a.rounds + 1):
         e = E[side]; x0, x1, y0, y1 = e['box']; n = 0
         for p in np.nonzero(part == 0)[0]:
             q = P[p] + off
-            if not (x0 <= q[0] < x1 and y0 <= q[1] < e['ecy']): continue
+            if not (x0 <= q[0] < x1 and y0 <= q[1] < e['ecy'] - a.under_mm / 1000.0): continue
             cx = int((q[0] - x0) / step); cy = int((q[1] - y0) / step); xm = (q[0] - e['ecx']) * 1000
             if cx not in HIS[side] or not (a.from_mm <= xm <= a.to_mm) or e['ze'][cy, cx] < -1e8 or q[2] <= e['ze'][cy, cx]: continue
             if (cy - HIS[side][cx]) * a.step_mm <= a.over_mm: continue
