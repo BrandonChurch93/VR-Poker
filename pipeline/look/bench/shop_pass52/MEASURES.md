@@ -2114,3 +2114,24 @@ tests/sound.rest. UNKNOWN until they end.
 
 Disk (B1706 (3)): a leftover temp pack of an interrupted fetch (1,159 MB, .git/objects/pack/tmp_pack_LHwpfb, from
 17:18 UTC) and the scratch tree wt-old (1,245 MB) taken away; free 5,066 MB after, 2,671 MB before.
+
+## 11:55 AM MT, Dec 6 — the ear's commit read whole and pushed; the siren's chain for seed 3 and seed 1987's row
+
+The ear's commit 92ca80313c4e8f8bf101f63dccf3006f2408fc99 (over the guard's 54116eb6; tests/shop.nomoney.test.ts and
+tests/shop.economy-stress.test.ts alone) is in agent/shop-unit under the merge 0b5d38fc, pushed 11:43 AM MT. It is
+met only on a tree that holds the sound's commit. MEASURED on fa4e8da2f2870a7b5b6d1b4f16d6f6716b9ba5af = the line
+87d352c6 + the sound's join tip 4545fdd4 + 92ca8031 (no conflict), a clean temp tree, the list read: tsc 0; the
+shop's 54 files 646 of 646 (249.48 s); the three whole-night files 23 of 23 (131.00 s); tests/talk* 167 of 168
+(293.12 s); eight files of other builders (men.rowswhole, men.cuts, table.takeoff, table.tier-and-engine,
+scene.sal.serve, scene.sal.joined, sound.looks, sound.rest) 120 of 121 (229.90 s). Expected failures 0. The two
+rows that fail are the joiner's pin of seed 3's last tick (96,388 read, 96,524 pinned).
+Ticks pinned again in tests/shop.nomoney: seed 166 ball 18,386 to 18,409; seed 2 hairspray 17,501 to 17,536; seed
+93 lighter 31,622 to 31,706 (30,347 before the guard).
+
+The siren (the joiner's pins; the shop sets none). MEASURED on f256e0ed = the line + the shop's 23135c60 (holds
+5e2c4150, not the guard) + the two pin lines changed: tests/talk.siren and tests/men.rowswhole 16 of 16 (345.16 s).
+Seed 3 last tick 96,388, chain 27a62477907df844; seed 1987 113,921, chain 17f7f3c7b2c59215; seed 2 67,059, chain
+e2a102439332e890. On the line alone with the same two lines both rows read 96,524 for seed 3: the line does not hold
+5e2c4150. UNKNOWN until read: the same on a tree with the guard (running) and with the sound's join tip.
+
+Free disk 5,068 MB.
