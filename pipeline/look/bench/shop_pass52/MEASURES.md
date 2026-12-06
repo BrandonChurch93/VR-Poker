@@ -2012,3 +2012,12 @@ Still differs from the plan: no headset read; the read on the heads' merge 92239
 - Read by eye on the file: the card's words are Lighter, $10, NO MONEY, BACK. No man's head is in the view.
 - MEASURED before the tool's push (09108763): tests/shop.* 53 files 629 of 629, tsc 0, on 40161b9d (5de3a4fa + d837af4e).
 - This commit adds 0.22 MB. Free disk 1162 MB.
+
+## 10:18 AM MT, Dec 6 — the line of B1627 (5); the guard's row on main with G1.02 plain; the sound's commit
+
+- MEASURED on the scratch 2dede5225f4e58218c4e205bc42a30d66ec43b62 = next15 a06ad906 + the table's f9670000 + the hands' f033d29f + the heads' 4f4646b9 + the shop's 23135c60 (merged in that order, each clean; tree clean): tsc 0; tests/shop.* 53 files 629 of 629, 276.12 s; the three whole-night files 23 of 23, 138.79 s (silent lengths). 0 skipped, 0 expected failures. No row fails there. Not read there: tests/talk*, the six files.
+- The row of tests/shop.guard.test.ts that fails on the sound's tree (tick 15031, camera order_19, 1,801 against 1,800) is main's older row. MEASURED on e7ea8277 with the sound's two files laid over: it fails so; a probe that plays the night to its end reads 28,743 ticks, 26 orders, 2 taken off by the guard, and one order over 1,800: order_19, pressed on tick 13,230, queued or waiting 1,883 ticks, never "waiting", never paid; on each of its 83 ticks past 1,800 the gate's level1TalkActive was true. READ (src/shop/buying.ts there): the guard takes off only an order the table has no room for; one the table has room for waits for Sal's turn; on main the clock runs from the press.
+- MEASURED with the later rule (0cd74f2b, the clock counts the ticks first in line): next15 a06ad906 with the sound's two files, tests/shop.guard.test.ts 2 of 2, 27.95 s, longest first in line 1,800, longest queued or waiting 1,914 (dice, order_24); my scratch 3daaefaa with them, 2 of 2, 66.29 s.
+- Open in the rule, READ on the tip and seen in no night played: an order first in line 1,800 ticks that the table has room for on that tick, while a level-1 line is said or Sal deals, stays. Put to the lead; nothing changed.
+- The sound's commit is 77f493cb (parent e7ea8277). MEASURED by git merge-tree: it does not merge clean with next15 a06ad906 (pipeline/sound/lib/retime.mjs, tests/sound.retime.test.ts; both the sound's). Told to him, the joiner and the lead. The ear's rows are read on a scratch with six of its files laid over (54aba826, running): not a merge of his commit.
+- Free disk 1159 MB.
