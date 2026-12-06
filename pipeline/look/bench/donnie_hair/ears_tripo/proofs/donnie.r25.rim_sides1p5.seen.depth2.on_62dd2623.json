@@ -1,0 +1,76 @@
+{
+ "hisRowsInThePiece": 97504,
+ "hisPointsInThePiece": 51004,
+ "theRimThatIsSeen_oneSheet": true,
+ "rollsAxisZMm": -80.0,
+ "rollsRadiusMm": 91.8,
+ "gridMm": 0.5,
+ "insideGridMm": 3.0,
+ "depthSmoothedMm": 2.0,
+ "bordersWalked": 1,
+ "pointsOnTheBorder": 190,
+ "pointsInside": 380,
+ "sheetsAreaOnTheRollMm2": 4014.0,
+ "rowsOfTheNewFringe": 952,
+ "pointsOfTheNewFringe": 566,
+ "normalsAgreeWithHisIn100": 98.2,
+ "areaMm2": 4829.0,
+ "rim": {
+  "sides": 178,
+  "lengthMm": 528.7,
+  "hisHairsTrueEnd_sideWithin1mmOfIt": {
+   "sides": 34,
+   "lengthMm": 75.8,
+   "aSidesLengthMm_10th_middle_90th": [
+    1.6,
+    1.8,
+    4.08
+   ]
+  },
+  "theBoxsCut": {
+   "sides": 144,
+   "lengthMm": 452.9,
+   "aSidesLengthMm_10th_middle_90th": [
+    1.71,
+    2.24,
+    5.59
+   ]
+  }
+ },
+ "head": "donnie-head.rough.glb",
+ "headSha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+ "sideMm": 1.5,
+ "sideAlongTheBoxsCutMm": 6.0,
+ "pointsBesideTheBoxSunkUnderTheHeadsHair": 180,
+ "sunkByThisMuchOfTheirDistanceFromTheBox": 0.4,
+ "overlapBesideTheBoxMm": 6.0,
+ "theNewRowsAreNotWeldedToTheHairBesideTheBox": true,
+ "theFringeCarriesNoStrandsPicture_onePlaceOfThePicturesForAllItsPoints_uv": [
+  0.36927,
+  0.82235
+ ],
+ "thatPlacesNormalTexel": [
+  128,
+  128,
+  255
+ ],
+ "oldFringe": {
+  "rows": 147,
+  "points": 108,
+  "pointsOnlyItsRowsUsed_writtenOver": 68,
+  "movedByTheHeadsShapesMm": 0.0
+ },
+ "cost": {
+  "pointsOfTheHeadsDraw_before": 6664,
+  "pointsOfTheHeadsDraw_now": 7162,
+  "pointsAdded": 498,
+  "pointsNoRowUses_now": 0,
+  "rowsOfTheHeadsDraw_before": 11891,
+  "rowsOfTheHeadsDraw_now": 12696,
+  "drawsOfTheFile_beforeAndNow": 4,
+  "MBOnTheCard_pictures": "none added: no texel is added"
+ },
+ "trial": "rimU.glb",
+ "trialSha256": "c3d972ae43b34fd177b4bfce5495c54ddeb168aa9d24b8c604f3e2824d9198b0",
+ "tool": "pipeline/look/bench/donnie_hair/tools/fringe_rim_trial.py"
+}

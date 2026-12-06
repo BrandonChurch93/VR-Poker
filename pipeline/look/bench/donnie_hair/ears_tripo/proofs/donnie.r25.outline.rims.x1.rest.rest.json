@@ -399,6 +399,202 @@
    "hairInOneAndNotInHisFilesPx": 392,
    "outlinePxAgainstHisFiles": 1.16,
    "longestRunAgainstHisFiles": 1.1
+  },
+  "rimU": {
+   "still": "rimU.rough.x1.rest.rest.png",
+   "sha256": "170b81a0730d61d097c1dd6d24bb0a26b22c90deba697368f8bcf3443ff6395e",
+   "record": {
+    "headSha256": "c3d972ae43b34fd177b4bfce5495c54ddeb168aa9d24b8c604f3e2824d9198b0",
+    "camera": {
+     "name": "x1",
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0,
+      1.25,
+      -0.88
+     ],
+     "fovDeg": 70
+    },
+    "view": {
+     "name": "rest",
+     "yaw": 0,
+     "pitch": 0
+    },
+    "headsForwardInTheRoom": [
+     -1,
+     0,
+     -0.0003
+    ],
+    "roughnessMipsPutOn": false,
+    "checkout": "4bd5686b6cf892e50871d13e3e5680634adbc871"
+   },
+   "hairPxInTheBox": 6720,
+   "outlinePx": 357,
+   "lines": 1,
+   "runs": 44,
+   "longestRunPx": 24.8,
+   "runsLengthPx_middle_90th": [
+    7.6,
+    16.7
+   ],
+   "runsOfThatOrMore": 26,
+   "outlinePxInThemIn100": 88.2,
+   "corners": 1,
+   "points": 8,
+   "hairInOneAndNotInHisFilesPx": 421,
+   "outlinePxAgainstHisFiles": 1.16,
+   "longestRunAgainstHisFiles": 1.14
+  },
+  "rimV": {
+   "still": "rimV.rough.x1.rest.rest.png",
+   "sha256": "76b748b5c5ab93688ca5f256eb34a72c0116885db521ece690519e3475f7a859",
+   "record": {
+    "headSha256": "14b98306d4964d16dc75cb738f813bc6bf31ba1dbb86e42a0efb678b741b46c6",
+    "camera": {
+     "name": "x1",
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0,
+      1.25,
+      -0.88
+     ],
+     "fovDeg": 70
+    },
+    "view": {
+     "name": "rest",
+     "yaw": 0,
+     "pitch": 0
+    },
+    "headsForwardInTheRoom": [
+     -1,
+     0,
+     -0.0003
+    ],
+    "roughnessMipsPutOn": false,
+    "checkout": "4bd5686b6cf892e50871d13e3e5680634adbc871"
+   },
+   "hairPxInTheBox": 6712,
+   "outlinePx": 361,
+   "lines": 1,
+   "runs": 41,
+   "longestRunPx": 26.2,
+   "runsLengthPx_middle_90th": [
+    7.6,
+    19.7
+   ],
+   "runsOfThatOrMore": 24,
+   "outlinePxInThemIn100": 87.3,
+   "corners": 1,
+   "points": 9,
+   "hairInOneAndNotInHisFilesPx": 419,
+   "outlinePxAgainstHisFiles": 1.17,
+   "longestRunAgainstHisFiles": 1.2
+  },
+  "rimW": {
+   "still": "rimW.rough.x1.rest.rest.png",
+   "sha256": "9f5d541b9542d1a5dbe67b3167299d9e025990af0f402c9c354ba1382a745c8a",
+   "record": {
+    "headSha256": "47bd3648bf8d6b98081f8144071fb3f1c43e5b5fba77eefe3b8d9eff5d13d9f0",
+    "camera": {
+     "name": "x1",
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0,
+      1.25,
+      -0.88
+     ],
+     "fovDeg": 70
+    },
+    "view": {
+     "name": "rest",
+     "yaw": 0,
+     "pitch": 0
+    },
+    "headsForwardInTheRoom": [
+     -1,
+     0,
+     -0.0003
+    ],
+    "roughnessMipsPutOn": false,
+    "checkout": "4bd5686b6cf892e50871d13e3e5680634adbc871"
+   },
+   "hairPxInTheBox": 6749,
+   "outlinePx": 374,
+   "lines": 1,
+   "runs": 46,
+   "longestRunPx": 26.0,
+   "runsLengthPx_middle_90th": [
+    7.1,
+    18.0
+   ],
+   "runsOfThatOrMore": 27,
+   "outlinePxInThemIn100": 87.7,
+   "corners": 1,
+   "points": 9,
+   "hairInOneAndNotInHisFilesPx": 376,
+   "outlinePxAgainstHisFiles": 1.21,
+   "longestRunAgainstHisFiles": 1.19
+  },
+  "rimX": {
+   "still": "rimX.rough.x1.rest.rest.png",
+   "sha256": "cd8e3ed6c74aa991be9bdcb15d7e69f6044ea96990014313615d79c099551f50",
+   "record": {
+    "headSha256": "1e144bab6774525f7b04d5e57f2d90c9f8d1f187377061871ab0b2008e163242",
+    "camera": {
+     "name": "x1",
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0,
+      1.25,
+      -0.88
+     ],
+     "fovDeg": 70
+    },
+    "view": {
+     "name": "rest",
+     "yaw": 0,
+     "pitch": 0
+    },
+    "headsForwardInTheRoom": [
+     -1,
+     0,
+     -0.0003
+    ],
+    "roughnessMipsPutOn": false,
+    "checkout": "4bd5686b6cf892e50871d13e3e5680634adbc871"
+   },
+   "hairPxInTheBox": 6754,
+   "outlinePx": 370,
+   "lines": 1,
+   "runs": 46,
+   "longestRunPx": 26.0,
+   "runsLengthPx_middle_90th": [
+    7.3,
+    17.0
+   ],
+   "runsOfThatOrMore": 27,
+   "outlinePxInThemIn100": 87.3,
+   "corners": 0,
+   "points": 8,
+   "hairInOneAndNotInHisFilesPx": 371,
+   "outlinePxAgainstHisFiles": 1.2,
+   "longestRunAgainstHisFiles": 1.19
   }
  },
  "marks": {

@@ -20,7 +20,7 @@ import pyfqmr
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'ears_tripo'))
 import ear_glbio as g
 ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--out'); ap.add_argument('--sideMm', type=float, default=2.0); ap.add_argument('--rows', type=int, default=1500); ap.add_argument('--overMm', type=float, default=3.0); ap.add_argument('--seen', action='store_true', help='the rim that is seen: his piece read as one sheet from outside (see 2s)'); ap.add_argument('--axisZ', type=float, default=-80.0); ap.add_argument('--gridMm', type=float, default=4.0); ap.add_argument('--cutSideMm', type=float, help='the side kept along the box\'s cut (the border that is not his hair\'s true end and lies in the overlap); default as --sideMm'); ap.add_argument('--sink', type=float, default=0.0, help='new points beside the box are moved in against their normal by this much of their distance from the box, so the overlap lies under the head\'s own hair'); ap.add_argument('--win', default='-56,58,56,100'); ap.add_argument('--zmin', type=float, default=-40.0)
-ap.add_argument('--his', default='/tmp/tripo/donnie'); ap.add_argument('--frames', default=os.path.join(HERE, '..', 'tripo', 'hair.on_head.frames.json')); ap.add_argument('--key', default='donnie.rough'); ap.add_argument('--kept', default=os.path.join(HERE, '..', 'tripo', 'donnie.hair.kept.npz')); ap.add_argument('--json')
+ap.add_argument('--his', default='/tmp/tripo/donnie'); ap.add_argument('--frames', default=os.path.join(HERE, '..', 'tripo', 'hair.on_head.frames.json')); ap.add_argument('--key', default='donnie.rough'); ap.add_argument('--kept', default=os.path.join(HERE, '..', 'tripo', 'donnie.hair.kept.npz')); ap.add_argument('--json'); ap.add_argument('--freeEnds', action='store_true', help='with --seen: his hair\'s end beside the box is walked at --sideMm too (only the piece\'s own cut at --cutSideMm), and the sinking fades out over 6 mm toward it'); ap.add_argument('--depthMm', type=float, default=0.0, help='with --seen: the sheet\'s distance from the axis smoothed by a gaussian of this many mm')
 a = ap.parse_args(); x0, y0, x1, y1 = [float(v) for v in a.win.split(',')]; q3 = lambda v: [round(float(x), 2) for x in np.percentile(v, [10, 50, 90])] if len(v) else None
 def inbox(mid, o): return (mid[:, 0] >= x0 - o) & (mid[:, 0] <= x1 + o) & (mid[:, 1] >= y0 - o) & (mid[:, 1] <= y1 + o) & (mid[:, 2] > a.zmin - o)
 def sides(T): e = np.sort(np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), axis=1); u, c = np.unique(e, axis=0, return_counts=True); return u, c
@@ -29,6 +29,7 @@ F = json.load(open(a.frames))[a.key]; R = np.array(F['R']); I = np.load(a.his + 
 HPall = (F['s'] * (np.load(a.his + '/P.npy').astype(np.float64) @ R.T) + np.array(F['t'])) * 1000; mid = HPall[Ih].mean(1); pick = inbox(mid, a.overMm); Tp = Ih[pick]
 uh, ch = sides(Ih); hk = set(map(tuple, uh[ch == 1].tolist()))      # his hair's true end: a side of one hair row only, in the whole of his hair
 ids, inv = np.unique(Tp, return_inverse=True); P = HPall[ids]; T = inv.reshape(Tp.shape); HN = (np.load(a.his + '/N.npy')[ids].astype(np.float64) @ R.T); told = {'hisRowsInThePiece': int(len(T)), 'hisPointsInThePiece': int(len(P))}
+fac = None
 if not a.seen:
     # ---- 2. the rim
     u, c = sides(T); be = u[c == 1]; true_ = np.array([(int(ids[p]), int(ids[r])) in hk or (int(ids[r]), int(ids[p])) in hk for p, r in be.tolist()]); adj = {}
@@ -81,16 +82,18 @@ else:
     u0 = u.min() - 3; v0 = v.min() - 3; W = int((u.max() - u0 + 3) / px) + 1; Hh = int((v.max() - v0 + 3) / px) + 1; rm = np.full((Hh, W), -1.0); np.maximum.at(rm, (((v - v0) / px).astype(int), ((u - u0) / px).astype(int)), r)
     mask = nd.binary_closing(rm > 0, iterations=2); lab, nl = nd.label(~mask); sz = nd.sum(~mask, lab, np.arange(1, nl + 1)); mask |= np.isin(lab, 1 + np.where(sz < 40)[0]); lab, nl = nd.label(mask); sz = nd.sum(mask, lab, np.arange(1, nl + 1)); mask &= np.isin(lab, 1 + np.where(sz >= 200)[0])
     ix = nd.distance_transform_edt(rm <= 0, return_distances=False, return_indices=True); rf = nd.median_filter(rm[ix[0], ix[1]], 3)
+    if a.depthMm > 0: rf = nd.gaussian_filter(rf, a.depthMm / px)   # the sheet's distance from the axis smoothed, so a step where one of his sheets ends over another becomes a slope
     def lift(cx, cy):
         uu = u0 + (cx + 0.5) * px; vv = v0 + (cy + 0.5) * px; rr = rf[np.clip(np.round(cy).astype(int), 0, Hh - 1), np.clip(np.round(cx).astype(int), 0, W - 1)]; th = uu / R0; return np.stack([rr * np.sin(th), vv, zc + rr * np.cos(th)], 1)
     dout = lambda X: np.max(np.stack([x0 - X[:, 0], X[:, 0] - x1, y0 - X[:, 1], X[:, 1] - y1, a.zmin - X[:, 2]]), axis=0)
-    cs, _ = cv2.findContours(mask.astype(np.uint8), cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE); Q = []; lines = 0
+    cs, _ = cv2.findContours(mask.astype(np.uint8), cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE); Q = []; lines = 0; free = np.zeros(mask.shape, bool)   # free: the border px that are his hair's end, not the piece's own cut
     for c in cs:
         c = c[:, 0, :].astype(np.float64)
         if len(c) < 24: continue
         lines += 1; d = np.linalg.norm(np.diff(np.vstack([c, c[:1]]), axis=0), axis=1) * px; s_ = np.concatenate([[0], np.cumsum(d)])[:-1]; tot = float(d.sum()); do = dout(lift(c[:, 0], c[:, 1])); last = -1e9
         for i in range(len(c)):
-            want = a.sideMm if do[i] <= 0 else cutSide
+            isfree = do[i] < a.overMm - 1.5 if a.freeEnds else do[i] <= 0; want = a.sideMm if isfree else cutSide
+            if isfree and a.freeEnds: free[int(c[i, 1]), int(c[i, 0])] = True
             if s_[i] - last >= want and (i == 0 or tot - s_[i] >= want * 0.5): Q.append(c[i]); last = s_[i]
     nb = len(Q); st = max(int(round(a.gridMm / px)), 2); er = nd.binary_erosion(mask, iterations=max(int(a.gridMm * 0.45 / px), 1))
     for j, cy in enumerate(range(0, Hh, st)):
@@ -98,15 +101,16 @@ else:
             if er[cy, cx]: Q.append([cx, cy])
     Q = np.array(Q, np.float64); tri = Delaunay(Q).simplices; md = nd.binary_dilation(mask, iterations=1); inm = lambda xy: md[np.clip(np.round(xy[:, 1]).astype(int), 0, Hh - 1), np.clip(np.round(xy[:, 0]).astype(int), 0, W - 1)]
     okt = inm(Q[tri].mean(1)) & inm(Q[tri[:, [0, 1]]].mean(1)) & inm(Q[tri[:, [1, 2]]].mean(1)) & inm(Q[tri[:, [2, 0]]].mean(1)); Fr = tri[okt].astype(np.int64); V = lift(Q[:, 0], Q[:, 1])
-    told.update({'theRimThatIsSeen_oneSheet': True, 'rollsAxisZMm': zc, 'rollsRadiusMm': round(R0, 1), 'gridMm': px, 'insideGridMm': a.gridMm, 'bordersWalked': lines, 'pointsOnTheBorder': nb, 'pointsInside': int(len(Q) - nb), 'sheetsAreaOnTheRollMm2': round(float(mask.sum()) * px * px, 0)})
-ar = np.linalg.norm(np.cross(V[Fr[:, 1]] - V[Fr[:, 0]], V[Fr[:, 2]] - V[Fr[:, 0]]), axis=1); Fr = Fr[ar > 1e-6]; i3, inv3 = np.unique(Fr, return_inverse=True); V = V[i3]; Fr = inv3.reshape(Fr.shape)
+    if a.freeEnds and free.any(): dF = nd.distance_transform_edt(~free) * px; fac = np.clip(dF[np.clip(np.round(Q[:, 1]).astype(int), 0, Hh - 1), np.clip(np.round(Q[:, 0]).astype(int), 0, W - 1)] / 6.0, 0, 1)   # the sinking fades to nothing over 6 mm toward his hair's free end
+    told.update({'theRimThatIsSeen_oneSheet': True, 'rollsAxisZMm': zc, 'rollsRadiusMm': round(R0, 1), 'gridMm': px, 'insideGridMm': a.gridMm, 'hisEndBesideTheBoxWalkedAtSideMm': bool(a.freeEnds), 'depthSmoothedMm': a.depthMm, 'bordersWalked': lines, 'pointsOnTheBorder': nb, 'pointsInside': int(len(Q) - nb), 'sheetsAreaOnTheRollMm2': round(float(mask.sum()) * px * px, 0)})
+ar = np.linalg.norm(np.cross(V[Fr[:, 1]] - V[Fr[:, 0]], V[Fr[:, 2]] - V[Fr[:, 0]]), axis=1); Fr = Fr[ar > 1e-6]; i3, inv3 = np.unique(Fr, return_inverse=True); V = V[i3]; Fr = inv3.reshape(Fr.shape); fac = fac[i3] if fac is not None else None
 def vnorm():
     fn_ = np.cross(V[Fr[:, 1]] - V[Fr[:, 0]], V[Fr[:, 2]] - V[Fr[:, 0]]); n_ = np.zeros_like(V)
     for kk in range(3): np.add.at(n_, Fr[:, kk], fn_)
     return n_ / np.maximum(np.linalg.norm(n_, axis=1, keepdims=True), 1e-12)
 sunk = 0
 if a.sink > 0:
-    dOut = np.max(np.stack([x0 - V[:, 0], V[:, 0] - x1, y0 - V[:, 1], V[:, 1] - y1, a.zmin - V[:, 2], np.zeros(len(V))]), axis=0); n_ = vnorm(); _, nn0 = cKDTree(P).query(V); sg = np.sign(np.einsum('ij,ij->i', n_, HN[nn0]).mean()) or 1.0; V = V - sg * n_ * (a.sink * dOut)[:, None]; sunk = int((dOut > 0).sum())
+    dOut = np.max(np.stack([x0 - V[:, 0], V[:, 0] - x1, y0 - V[:, 1], V[:, 1] - y1, a.zmin - V[:, 2], np.zeros(len(V))]), axis=0); n_ = vnorm(); _, nn0 = cKDTree(P).query(V); sg = np.sign(np.einsum('ij,ij->i', n_, HN[nn0]).mean()) or 1.0; V = V - sg * n_ * (a.sink * dOut * (fac if fac is not None else 1.0))[:, None]; sunk = int((dOut > 0).sum())
 fn = np.cross(V[Fr[:, 1]] - V[Fr[:, 0]], V[Fr[:, 2]] - V[Fr[:, 0]]); VN = np.zeros_like(V)
 for kk in range(3): np.add.at(VN, Fr[:, kk], fn)
 VN /= np.maximum(np.linalg.norm(VN, axis=1, keepdims=True), 1e-12); _, nn = cKDTree(P).query(V); agree = float((np.einsum('ij,ij->i', VN, HN[nn]) > 0).mean())
