@@ -179,11 +179,15 @@ export const captionRoomTint = (
   n: readonly [number, number, number],
   lampOn: boolean,
 ): [number, number, number] => {
-  // Floor in linear space: keeps ivory ink on dark matte card >= 7.5:1 even with lamp off.
-  const floorR = 0.46;
-  const floorG = 0.43;
-  const floorB = 0.38;
-  if (!lampOn) return [floorR, floorG, floorB];
+  // B1199 (2)/(4): Dark-room overlay ceiling so lamp-out speech boxes (v08) and refusal tags (v07)
+  // dim clearly beside dimmed cards while keeping ink-on-ground >= 7:1 (tests/ui.captions.lighting).
+  const darkR = 0.395;
+  const darkG = 0.375;
+  const darkB = 0.33;
+  if (!lampOn) return [darkR, darkG, darkB];
+  const litFloorR = 0.46;
+  const litFloorG = 0.43;
+  const litFloorB = 0.38;
   // Overhead table lamp bulb at [0, 1.61, 0], pointing [0, -1, 0], 38 deg spot half-angle.
   const lx = 0 - p[0];
   const ly = 1.61 - p[1];
@@ -200,9 +204,9 @@ export const captionRoomTint = (
   const atten = 1.0 / (0.35 + d2);
   const diff = Math.min(1, (0.15 + 0.85 * ndotl) * (0.2 + 0.8 * spot) * atten);
   return [
-    Math.min(1, floorR + 0.54 * diff),
-    Math.min(1, floorG + 0.49 * diff),
-    Math.min(1, floorB + 0.40 * diff),
+    Math.min(1, litFloorR + 0.54 * diff),
+    Math.min(1, litFloorG + 0.49 * diff),
+    Math.min(1, litFloorB + 0.40 * diff),
   ];
 };
 
@@ -506,9 +510,9 @@ export interface RoughLitUpdate {
   darkShare?: number;
 }
 
-/** B912 (2): Dark-room floor constants (0.0 when lamp is on; warm parchment L 90-100, watch lume L 55-80). */
-export const CARD_DARK_FLOOR = 0.175;
-export const CARD_DARK_TINT = 0xe0cfa8;
+/** B1199 (2): Dark-room warm parchment floor constants (0.0 when lamp is on; warm paper 0xe8d8bc). */
+export const CARD_DARK_FLOOR = 0.42;
+export const CARD_DARK_TINT = 0xe8d8bc;
 export const WATCH_LUME_FLOOR = 0.16;
 
 /**

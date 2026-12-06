@@ -53,7 +53,7 @@ export const textureOf = (card: WordCard): THREE.DataTexture => {
   t.magFilter = THREE.LinearFilter;
   t.minFilter = THREE.LinearMipmapLinearFilter;
   t.generateMipmaps = true;
-  t.anisotropy = 4;
+  t.anisotropy = 8;
   t.needsUpdate = true;
   return t;
 };
@@ -375,9 +375,9 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     const lampLevel = world.room.lamp.on ? Math.max(0, Math.min(1, world.room.lamp.level)) : 0;
     const darkShare = 1 - lampLevel;
     let lampOn = lampLevel > 0.05;
-    if (roughUnlit && lampOn) {
-      let top: THREE.Object3D = stage.root;
-      while (top.parent) top = top.parent;
+    let top: THREE.Object3D = stage.root;
+    while (top.parent) top = top.parent;
+    if (lampOn) {
       let sawLamp = false;
       let anyLit = false;
       top.traverse((o) => {
@@ -389,8 +389,18 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
       if (sawLamp) lampOn = anyLit;
     }
     const effectiveDark = lampOn ? darkShare : 1;
-    // B912 (2): portrait on speech plate at half its lit level (~0.50x L) when lamp is out (1.0 lit).
-    const portraitDim = effectiveDark > 0.001 ? 1 - (roughBatch ? 0.20 : 0.16) * effectiveDark : 1;
+    // B1199 (2)/(4): dim film-tier speech box & refusal overlays when lamp is out (matching captionRoomTint ceiling).
+    const overlayEmissive = 0.42 - 0.16 * effectiveDark;
+    if (!roughBatch) {
+      for (const s of captionSheets) {
+        const m = (s as THREE.Mesh).material;
+        if (m instanceof THREE.MeshStandardMaterial) m.emissiveIntensity = overlayEmissive;
+      }
+      const rm = (refusalSheet as THREE.Mesh).material;
+      if (rm instanceof THREE.MeshStandardMaterial) rm.emissiveIntensity = overlayEmissive;
+    }
+    // B912 (2) / B1199 (2): portrait on speech plate clearly dimmed (~0.50x L) when lamp is out (1.0 lit).
+    const portraitDim = effectiveDark > 0.001 ? 1 - (roughBatch ? 0.32 : 0.28) * effectiveDark : 1;
     captionSheets.forEach((s) => (s.visible = false));
     captionBodies.forEach((b) => (b.visible = false));
     if (frame.captions && u.captionsOn) {
@@ -527,35 +537,39 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
       });
     }
 
-    // B912 (2): dark-only warm parchment floor on held ranking_card face (0 when lamp is on or card lies on felt).
-    const rkThing = world.things.list.find((t) => t.kind === "ranking_card");
-    const rkFace = stage.root.getObjectByName("ranking_card face");
-    if (rkFace instanceof THREE.Mesh && rkFace.material instanceof THREE.MeshStandardMaterial) {
-      const rkHeld = Boolean(rkThing?.heldBy);
-      const rkDark = rkHeld ? effectiveDark : 0;
-      const rm = rkFace.material;
-      if (rm.emissiveMap !== rm.map) {
-        rm.emissiveMap = rm.map;
-        rm.needsUpdate = true;
-      }
-      rm.emissive.setHex(rkDark > 0.001 ? CARD_DARK_TINT : 0x000000);
-      rm.emissiveIntensity = CARD_DARK_FLOOR * rkDark;
-      // B912 (3) / B934 (5): zero specular/envMap sheen over held ranking card on film; untouched when lying on table.
-      if (rkHeld) {
-        if (rm.userData.baseEnvMapIntensity === undefined) {
-          rm.userData.baseEnvMapIntensity = rm.envMapIntensity;
-          rm.userData.baseRoughness = rm.roughness;
+    // B1199 (2): unified dark-only warm parchment floor on ranking_card (held & lying: v13, v17)
+    // and house_card (held & lying: v11); 0 when lamp is on, 0 extra draw calls.
+    const applyDarkPaperFloor = (obj: THREE.Object3D | undefined, held: boolean) => {
+      if (!(obj instanceof THREE.Mesh)) return;
+      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+      for (const rm of mats) {
+        if (!(rm instanceof THREE.MeshStandardMaterial)) continue;
+        if (rm.map && rm.emissiveMap !== rm.map) {
+          rm.emissiveMap = rm.map;
+          rm.needsUpdate = true;
         }
-        rm.envMapIntensity = 0.0;
-        rm.roughness = 1.0;
-      } else if (rm.userData.baseEnvMapIntensity !== undefined) {
-        rm.envMapIntensity = rm.userData.baseEnvMapIntensity;
-        rm.roughness = rm.userData.baseRoughness;
+        rm.emissive.setHex(effectiveDark > 0.001 ? CARD_DARK_TINT : 0x000000);
+        rm.emissiveIntensity = CARD_DARK_FLOOR * effectiveDark;
+        if (held) {
+          if (rm.userData.baseEnvMapIntensity === undefined) {
+            rm.userData.baseEnvMapIntensity = rm.envMapIntensity;
+            rm.userData.baseRoughness = rm.roughness;
+          }
+          rm.envMapIntensity = 0.0;
+          rm.roughness = 1.0;
+        } else if (rm.userData.baseEnvMapIntensity !== undefined) {
+          rm.envMapIntensity = rm.userData.baseEnvMapIntensity;
+          rm.roughness = rm.userData.baseRoughness;
+        }
       }
-    }
+    };
+    const rkThing = world.things.list.find((t) => t.kind === "ranking_card");
+    const hcThing = world.things.list.find((t) => t.kind === "house_card");
+    applyDarkPaperFloor(top.getObjectByName("ranking_card face"), Boolean(rkThing?.heldBy));
+    applyDarkPaperFloor(top.getObjectByName("shop.house-card.lit"), Boolean(hcThing?.heldBy));
 
-    // B555 (4): Refusal plate uses the caption's own plate (ground, letters, brass rim, 6 mm body, room tint)
-    // and hangs at `u.refusalPlace` (focus depth, >= 24 px above bottom, clear of faces, hands, held cards, captions).
+    // B555 (4) / B1199 (4): Refusal plate uses the caption's own plate with locked texture aspect
+    // and speech-box cap height, clear of faces, hands, held cards, and captions.
     handSheet.visible = false;
     refusalSheet.visible = false;
     if (refusalBody) refusalBody.visible = false;
@@ -565,9 +579,12 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
       const refusalKey = `refusal|${refusalText}`;
       const { texture, card } = cardOf(refusalKey, () => handNameCard(refusalText, capPx));
       show(refusalSheet, texture, card);
+      const refTexAspect = card.pixels.width / Math.max(1, card.pixels.height);
+      const refDrawH = refusalPlace.heightM;
+      const refDrawW = refDrawH * refTexAspect;
       refusalSheet.position.fromArray(refusalPlace.p);
       refusalSheet.quaternion.fromArray(refusalPlace.q);
-      refusalSheet.scale.set(refusalPlace.widthM, refusalPlace.heightM, 1);
+      refusalSheet.scale.set(refDrawW, refDrawH, 1);
       const normal = turnByQ([0, 0, 1], refusalPlace.q);
       if (refusalBody) {
         const backOff = CAPTION_THICKNESS_M * 0.5 + 0.0004;
@@ -577,7 +594,7 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
           refusalPlace.p[2] - normal[2] * backOff,
         );
         refusalBody.quaternion.fromArray(refusalPlace.q);
-        refusalBody.scale.set(refusalPlace.widthM, refusalPlace.heightM, CAPTION_THICKNESS_M);
+        refusalBody.scale.set(refDrawW, refDrawH, CAPTION_THICKNESS_M);
         refusalBody.visible = true;
       }
       if (roughUnlit) {

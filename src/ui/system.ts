@@ -35,10 +35,13 @@ const menFacesAndObstacles = (world: Readonly<World>, c: ShowcaseConfig): { face
   const obstacles: Box[] = [];
   for (const man of MEN) {
     const p = manPose(world, man, c);
-    const hr = p.headRadius * 1.2;
+    const hr = p.headRadius * 1.25;
+    const hrDown = p.headRadius * 1.42;
+    const cigarExtraZ = man === "Sal" ? 0.07 : 0;
+    const cigarExtraX = man === "Sal" ? 0.05 : 0;
     faces.push({
-      min: [p.head[0] - hr, p.head[1] - hr, p.head[2] - hr],
-      max: [p.head[0] + hr, p.head[1] + hr, p.head[2] + hr],
+      min: [p.head[0] - hr - cigarExtraX, p.head[1] - hrDown, p.head[2] - hr],
+      max: [p.head[0] + hr + cigarExtraX, p.head[1] + hr, p.head[2] + hr + cigarExtraZ],
     });
     const limb = 0.027 * (p.headRadius / CHARACTERS[man].build.headTop);
     const handRad = limb * 1.2;
@@ -555,6 +558,10 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
     const cards = playerCardsBox(world);
     const taken = now.filter((cap) => cap.place).map((cap) => boxOfPlacement(cap.place!));
     const size = handNameSize(activeRefusal);
+    // B1199 (4): keep refusal tag letters at the speech box's size (v06, v07).
+    const refusalScale = 1.22;
+    const refusalWidthCaps = size.widthCaps * refusalScale;
+    const refusalHeightCaps = size.heightCaps * refusalScale;
     // B912 (6): anchor refusal plate beside the reaching hand (20–60 px from hand box at 1280x720),
     // on the side away from the men's faces, never over a face or active speech plate.
     const lWrist = world.hands.left?.wrist;
@@ -582,8 +589,8 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
       obstacles: [...menHands, ...pHands],
       cards,
       taken,
-      widthCaps: size.widthCaps,
-      heightCaps: size.heightCaps,
+      widthCaps: refusalWidthCaps,
+      heightCaps: refusalHeightCaps,
       distanceM: look.lens.focusM,
       bottomMarginDegrees: 2.4,
       ignoreHeldMargin: true,

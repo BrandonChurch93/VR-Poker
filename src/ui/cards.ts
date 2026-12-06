@@ -388,9 +388,9 @@ export const helpCard = (args: {
     const held = hold?.item === item ? Math.min(1, Math.max(0, hold.share)) : 0;
     const cornerR = Math.max(2, capPx * 0.16);
     const borderPx = Math.max(1.5, capPx * (destructive ? 0.08 : 0.06));
-    const fillCol: Colour = destructive ? [222, 198, 186] : [218, 206, 182];
+    const fillCol: Colour = destructive ? [238, 226, 214] : [218, 206, 182];
     const borderCol: Colour = held > 0 || destructive ? SUIT_RED : CARD_RULE;
-    drawRoundedBox(pixels, edge, by, contentWidth, boxH, cornerR, fillCol, destructive ? 0.55 : 0.4, borderCol, held > 0 || destructive ? 0.9 : 0.72, borderPx);
+    drawRoundedBox(pixels, edge, by, contentWidth, boxH, cornerR, fillCol, destructive ? 0.78 : 0.4, borderCol, held > 0 || destructive ? 0.94 : 0.72, borderPx);
     const barY = by + boxH - barH - barInset;
     const barMaxW = contentWidth - barInset * 2;
     drawBar(pixels, edge + barInset, barY, barMaxW, barH, [166, 148, 122], 0.55);
@@ -402,7 +402,7 @@ export const helpCard = (args: {
     // so a pressing fingertip covers NO letter of its own label.
     const tx = edge + boxPadX;
     const baseline = by + Math.round((textAreaH + capPx) / 2);
-    drawBold(label, tx, baseline, capPx, destructive ? [112, 14, 10] : ink);
+    drawBold(label, tx, baseline, capPx, destructive ? [68, 6, 4] : ink);
 
     const padX = edge + contentWidth - pressPadW - barInset;
     const padY = by + barInset;
@@ -630,7 +630,7 @@ export const rankingCard = (capPx: number, standIn = false, targetAspect?: numbe
     const wantedHeight = Math.round(width / targetAspect);
     if (wantedHeight > naturalHeight) {
       const extra = wantedHeight - naturalHeight;
-      const perRow = Math.round((extra * 0.36) / r.rows.length);
+      const perRow = Math.round((extra * 0.52) / r.rows.length);
       pitch += perRow;
       gripMargin += extra - perRow * r.rows.length;
       height = wantedHeight;
@@ -661,8 +661,8 @@ export const rankingCard = (capPx: number, standIn = false, targetAspect?: numbe
   const pixels = makePixels(finalWidth, height);
   // B725 (2)(a): crisp matte ivory cardstock #f2ead8 (0% clipped >= 250, zero self-light) for >= 4.5:1 at seat.
   drawBacking(pixels, "card", capPx, standIn, [242, 234, 216]);
-  // B725 (2)(d): ringStain off word-bearing faces so no ring mark crosses Pair, High card, or footnote.
-  applyPaperWear(pixels, capPx, { diagCrease: true, dogEar: true, ringStain: false });
+  // B725 (2)(d) / B1199 (4): no diagonal crease or ring stain over word-bearing ranking rows.
+  applyPaperWear(pixels, capPx, { diagCrease: false, dogEar: true, ringStain: false });
 
   // Deep crisp ink (L <= 40 on lit card across both tiers, open counters, zero letter crowding; B912 1).
   const ink: Colour = [2, 2, 2];
