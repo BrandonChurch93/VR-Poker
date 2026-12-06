@@ -7,10 +7,10 @@
 // and 13.3 mm inside the fan's row, and the table's own rule (no thing ends on the house card) slides it off.
 //
 // How it is read, on every tick of hand.whole on seeds 5 and 9 up to TICKS:
-//   - a stack of his LANDS on the tick a hand that held it holds it no longer and it is on the table, when it is
-//     then on his side of his line (a stack LAID: the hand is still, and so must the stack be); a stack that is
-//     then past his line, or on its way there, was SENT, is let go moving, and lands on the first tick it is
-//     under STILL_M from where it was the tick before;
+//   - a stack of his LANDS on the tick a hand that held it holds it no longer and it is on the table, when it
+//     came under LAID_M across the felt in the tick before (a stack LAID, on either side of his line: the hand is
+//     still, and so must the stack be); a stack let go faster than that was SENT by a stroke and lands on the first
+//     tick it is under STILL_M from where it was the tick before;
 //   - how far it moves, over the ticks up to AFTER_TICKS after it lands or up to the tick a hand takes it again:
 //     the greater of the distance across the felt of its middle from where it landed, and the distance on all
 //     three axes from where it was SETTLE_TICKS after it landed (the drop of a few millimetres from the fingers
@@ -33,7 +33,7 @@ const MOVES_M = 0.0005;
 const AFTER_TICKS = 60;
 /** The landing itself (the drop from the fingers) is over by this many ticks after the let-go. */
 const SETTLE_TICKS = 6;
-/** A stack let go on his side that came under this far across the felt in the tick before was laid, not sent, metres. */
+/** A stack let go that came under this far across the felt in the tick before was laid, not sent, metres. */
 const LAID_M = 0.005;
 /** A stack that moves less than this in a tick lies still, metres. */
 const STILL_M = 0.00001;
@@ -121,7 +121,7 @@ describe("his bet's gathered pile lies where it is laid (the lead's B1747, 3)", 
             if (l) {
               if (held) close(l, s, card);
               else if (!l.let) {
-                const laid = t === l.t && !table.isPastLineOf("You", [s.p[0], s.p[2]]) && (!prev || Math.hypot(s.p[0] - prev[0]!, s.p[2] - prev[2]!) < LAID_M);
+                const laid = t === l.t && (!prev || Math.hypot(s.p[0] - prev[0]!, s.p[2] - prev[2]!) < LAID_M);
                 if (laid || (prev && Math.hypot(s.p[0] - prev[0]!, s.p[1] - prev[1]!, s.p[2] - prev[2]!) < STILL_M)) {
                   l.let = [...s.p];
                   l.t = t;
