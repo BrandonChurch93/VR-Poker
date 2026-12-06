@@ -14,6 +14,9 @@
 //
 //   node seat_blink.mjs --root CHECKOUT --tier film|rough --men donnie:0,sal:0,vince:0 --blinks 0,0.5,1 [--floors page] [--blink-too]
 //        --out DIR [--fov 17[,8.5]] [--format 1280,720] [--port N]
+//   --look NAME:eyeLookUpLeft=0.4666,eyeLookUpRight=0.4666,...: the --blinks cells wear this look in place of the page's own of that frame
+//   (its eight look shapes cleared, these set, each eyeball turned to it by the head's own eyeTurnDegrees); the stills are named
+//   MAN.TIER.lookNAMEBlinkLaidB.png. While such a cell is drawn the page's own applyFace is held, so the eyeballs stay turned.
 //   --fov: degrees upright; 17 is his reader's own (the "3x" of his bench). More than one, parted by commas: the stills of the first
 //   go into DIR, those of each further one into DIR_fovN (8.5 is the "6x").
 //
@@ -37,6 +40,8 @@ const place = flag("place", "0,1.25,0.898").split(",").map(Number);
 const men = flag("men", "donnie:33").split(",").map((s) => { const [m, f] = s.split(":"); return { man: m, frame: Number(f) }; });
 const floors = flag("floors", "").split(",").filter(Boolean);
 const blinks = flag("blinks", "").split(",").filter(Boolean).map(Number);
+const lookArg = flag("look", null);
+const look = lookArg ? { name: lookArg.split(":")[0], shapes: Object.fromEntries(lookArg.split(":")[1].split(",").map((kv) => { const [k, v] = kv.split("="); if (!k.startsWith("eyeLook")) throw new Error("--look takes eyeLook shapes only"); return [k, Number(v)]; })) } : null;
 const blinkToo = process.argv.includes("--blink-too");
 const scan = flag("scan", null) ? flag("scan", null).split(",").map(Number) : null;
 fs.mkdirSync(out, { recursive: true });
@@ -62,9 +67,9 @@ try {
     return route.fulfill({ response: resp, body });
   });
   await page.route("**/src/faces/head.ts*", async (route) => {
-    const resp = await route.fetch(); const text = await resp.text(); const at = "export const applyFace = (head, face) => {";
+    const resp = await route.fetch(); const text = await resp.text(); const at = "export const applyFace = (head, face) => {"; const held = " if (window.__HOLD_FACES && !window.__RELAYING) return;";
     if (!text.includes(at)) throw new Error("src/faces/head.ts has no place for the hook");
-    return route.fulfill({ response: resp, body: text.replace(at, at + " if (!window.__RELAYING) (window.__FACE_LAID ??= {})[head.man.toLowerCase()] = { head, face };") + "\nwindow.__APPLY_FACE = applyFace;\n" });
+    return route.fulfill({ response: resp, body: text.replace(at, at + held + " if (!window.__RELAYING) (window.__FACE_LAID ??= {})[head.man.toLowerCase()] = { head, face };") + "\nwindow.__APPLY_FACE = applyFace;\n" });
   });
   await page.goto(`http://127.0.0.1:${VITE}/?mode=capture&tier=${tier}&preset=hand.before-draw`, { waitUntil: "domcontentloaded", timeout: 300000 });
   await page.waitForFunction(() => Boolean(window.vrPoker && window.vrPoker.ready), { timeout: 300000 });
@@ -94,7 +99,7 @@ try {
       const headFile = path.join(root, `public/assets/men/${man}-head.${tier}.glb`);
       const cells = floors.map((f) => ({ name: f === "page" ? "floorAsThePageGives" : "floorCappedAt" + f.replace(".", "_"), cap: f === "page" ? null : Number(f) }));
       if (blinkToo) cells.push({ name: "fullBlink", cap: null, full: true });
-      for (const b of blinks) cells.push({ name: "blinkLaid" + String(b).replace(".", "_"), cap: null, laid: b });
+      for (const b of blinks) cells.push({ name: (look ? "look" + look.name + "BlinkLaid" : "blinkLaid") + String(b).replace(".", "_"), cap: null, laid: b, look: look ? look.shapes : null });
       for (const cell of cells) {
         const r = await page.evaluate(({ man, frame, place, fov, cell, format }) => {
           const T = window.__THREE_REF; const root = window.__WORLD_ROOT; const mount = root.getObjectByName(man + "_head_mount"); if (!mount) throw new Error("no " + man + "_head_mount");
@@ -111,7 +116,16 @@ try {
           if (cell.laid !== undefined) {
             const was = window.__FACE_LAID && window.__FACE_LAID[man]; if (!was || !window.__APPLY_FACE) throw new Error("the page laid no face on " + man + " through applyFace");
             let under = false; for (let p = was.head.root; p; p = p.parent) if (p === mount) under = true; if (!under) throw new Error(man + ": the head the page laid a face on is not the one in the scene");
-            window.__RELAYING = true; window.__APPLY_FACE(was.head, { ...was.face, shapes: { ...was.face.shapes, eyeBlinkLeft: cell.laid, eyeBlinkRight: cell.laid } }); window.__RELAYING = false;
+            const shapes = { ...was.face.shapes, eyeBlinkLeft: cell.laid, eyeBlinkRight: cell.laid }; let eyes = was.face.eyes;
+            if (cell.look) {
+              // a look given by its shapes: the page's own eight look shapes cleared, the given ones set, and each eyeball turned as far as
+              // the head's own numbers say those shapes turn it (src/faces/live.ts, eyeShapes, read backwards: yaw to his left and pitch down are positive)
+              for (const k of Object.keys(shapes)) if (k.startsWith("eyeLook")) shapes[k] = 0; Object.assign(shapes, cell.look);
+              const lim = was.head.numbers.eyeTurnDegrees; const RAD = Math.PI / 180; const v = (n, side) => shapes["eyeLook" + n + side] ?? 0;
+              const eye = (side, left) => ({ yaw: (left ? 1 : -1) * (v("Out", side) * lim.out - v("In", side) * lim.in) * RAD, pitch: (v("Down", side) * lim.down - v("Up", side) * lim.up) * RAD });
+              eyes = { left: eye("Left", true), right: eye("Right", false) };
+            }
+            window.__RELAYING = true; window.__APPLY_FACE(was.head, { ...was.face, shapes, eyes }); window.__RELAYING = false; window.__HOLD_FACES = true;
           }
           for (const m of meshes) for (const k of ["eyeBlinkLeft", "eyeBlinkRight"]) { const i = m.morphTargetDictionary[k]; if (i === undefined) continue; if (cell.full) m.morphTargetInfluences[i] = 1; else if (cell.cap !== null) m.morphTargetInfluences[i] = Math.min(m.morphTargetInfluences[i], cell.cap); drawn[k] = +m.morphTargetInfluences[i].toFixed(4); }
           const real = meshes.map((m) => m.morphTargetInfluences);
@@ -121,6 +135,7 @@ try {
           const url = window.vrPoker.still("eyes", frame);
           for (const b of balls) b.visible = false; const urlNoBalls = window.vrPoker.still("eyes", frame); for (const b of balls) b.visible = true;
           const e = new T.Euler().setFromQuaternion(mount.getWorldQuaternion(new T.Quaternion()), "YXZ");
+          window.__HOLD_FACES = false;
           meshes.forEach((m, i) => { m.morphTargetInfluences = real[i]; for (let k = 0; k < kept[i].length; k++) m.morphTargetInfluences[k] = kept[i][k]; });
           return { url, urlNoBalls, aim, ballsSeen, pageEyeShapes, drawn, onSkin, ballTurns, mountPitchDownDeg: +((e.x * 180) / Math.PI).toFixed(2) };
         }, { man, frame, place, fov, cell, format });
@@ -129,7 +144,7 @@ try {
           page: `?mode=capture&tier=${tier}&preset=hand.before-draw, take of seed ${seed}, frame ${frame}, view eyes`, take, tier, px: format, man, frame,
           head: { file: path.relative(root, headFile), sha256: sha(headFile), bytes: fs.statSync(headFile).size, howItStands: "the page's own file, loaded by the page" },
           camera: { placeM: place, aimM: r.aim.map((v) => +v.toFixed(4)), aimIs: "the middle between his two eyeballs at that frame", fovDeg: fov },
-          cell: { name: cell.name, lidFloorCap: cell.cap, fullBlink: !!cell.full, blinkLaidByThePagesApplyFace: cell.laid ?? null, is: cell.laid !== undefined ? `the page's own face of that frame with eyeBlinkLeft and eyeBlinkRight ${cell.laid}, laid by the page's own applyFace` : cell.full ? "eyeBlinkLeft and eyeBlinkRight at 1, written onto the meshes after the page laid its face" : cell.cap === null ? "the page's own face, nothing changed" : `the page's own face with eyeBlinkLeft and eyeBlinkRight at the lesser of the page's value and ${cell.cap}` },
+          cell: { name: cell.name, lidFloorCap: cell.cap, fullBlink: !!cell.full, blinkLaidByThePagesApplyFace: cell.laid ?? null, lookGivenInPlaceOfThePages: cell.look ?? null, is: cell.laid !== undefined ? `the page's own face of that frame${cell.look ? ", its look replaced by the one given (the eyeballs turned to it)," : ""} with eyeBlinkLeft and eyeBlinkRight ${cell.laid}, laid by the page's own applyFace` : cell.full ? "eyeBlinkLeft and eyeBlinkRight at 1, written onto the meshes after the page laid its face" : cell.cap === null ? "the page's own face, nothing changed" : `the page's own face with eyeBlinkLeft and eyeBlinkRight at the lesser of the page's value and ${cell.cap}` },
           eyeShapesThePageSet: r.pageEyeShapes, eyeBlinkDrawn: r.drawn, eyeShapesOnTheSkinAsDrawn: r.onSkin, eyeballsTurnAsDrawn: r.ballTurns, ballsSeen: r.ballsSeen, headMountPitchDownDeg: r.mountPitchDownDeg, lights, pageErrors: errors }, null, 1));
         console.log(JSON.stringify({ wrote: f, page: { blink: r.pageEyeShapes.eyeBlinkLeft, down: r.pageEyeShapes.eyeLookDownLeft }, drawn: r.drawn, balls: r.ballsSeen, errors: errors.length }));
       }
