@@ -1461,3 +1461,30 @@ No code changed, no picture drawn.
 - Running: tsc, the three whole-night files, the talk files and the shop's files on scratch merges of 8644c869 with
   the join's batch d3d8166d (f0e51429), with fd6285a4 (2c04d161) and with the heads' 94c82264 (b2d7389a).
 - The table's builder named 3:10 AM MT as the minute he started mayTakeOff.
+
+## 3:26 AM MT Dec 6: the two rows on the join's batch; B1421 read; what the reading for it says so far
+
+- The heading before this one says 3:15 AM MT; it was written at 3:13 AM MT.
+- MEASURED on f0e51429 (8644c869 + the join's batch d3d8166d, never pushed, tree clean): tsc 0; the three
+  whole-night files 23 of 23 (hands.playthrough 68.5 s, table.dealjoin 114.4 s, shop.economy-stress 133.3 s;
+  135.27 s wall); the tests/talk* files there, 11 files, 166 of 166 (361.23 s); the shop's 49 files 584 of 584
+  (196.55 s). 0 skipped, 0 expected failures. The merges with fd6285a4 (2c04d161) and the heads' 94c82264
+  (b2d7389a) are running.
+- B1421 (2): the rest of the scan is not wanted. The line in src/shop/cap.ts is to say "reached by hands only" with
+  the row's name: a comment in src/shop, so the talk files are run on the merge before its push (B1136, 1).
+- B1421 (6), the 13 nights, STATED by reading and by the scan's rows, the one night's own measure still owed: a
+  night ends only when the keys are lost, kept, or he leaves (kit/02-SUBJECT.md lines 99 and 101; kit/09 line 34:
+  "Keys staked and won: the night goes on"); no line caps a night's length. Of the 745 nights that ended: median
+  10,854 ticks, nine in ten under 22,788, the longest 66,070, 50 over 36,000. In 12 of the 13 not over the last
+  price was taken long before the last tick (seed 17: 16,232 of 70,000) with 2 to 22 orders unpaid at the end.
+- B1421 (4), G3.13, STATED by reading: `buy.<thing>` is raised in one place, src/shop/buying.ts line 634, on the
+  tick a thing is handed over, the first time that thing is bought tonight (script/shop_events.json: "Sal has
+  slid the thing over, the first time tonight the player buys it"); a later order of it raises `buy.again`. So
+  the G3.13 begun at 3,055 in the keys-kept row is the FIRST camera's (price taken 1,129, handed over 228 ticks
+  later), begun late behind other lines; the second camera, never handed over, raised no event. What I wrote at
+  2:57 AM MT ("said though the camera is never handed over") named the wrong camera. The event's own tick in that
+  night is still to be measured.
+- B1421 (4), B12.04, STATED by reading: B12.m01 is set off by player.broke (out_of_money) with no test of its own
+  (src/talk/triggers.ts line 314). A row's test is asked when the happening comes, not at the line's first tick,
+  and what a row may read of the table (TableView, src/talk/facts.ts) holds no dollars. So the trigger's file alone
+  cannot hold "not begun when his dollars are over 0 at its first tick".
