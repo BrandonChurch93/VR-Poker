@@ -1,0 +1,100 @@
+{
+ "a": {
+  "still": "g4.rough.rest.png",
+  "head": {
+   "file": "/tmp/earp/dl/t.g4.glb",
+   "sha256": "4b9b7b522edbb6390f74e41907642a5ac859f8fe6fd7bb1b4c90491ed89c6b62",
+   "bytes": 4998904,
+   "timesAsked": 1
+  },
+  "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes",
+  "shadowsPinnedOff": false,
+  "lightsWhoseShadowWasPinnedOff": null,
+  "checkout": {
+   "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+   "filesThatDifferFromTheCommit": 0
+  },
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.698,
+    1.32,
+    0.041
+   ],
+   "fovDeg": 4.8
+  },
+  "view": {
+   "name": "rest",
+   "yaw": 0,
+   "pitch": 0
+  }
+ },
+ "b": {
+  "still": "g4.rough.rest.png",
+  "head": {
+   "file": "/tmp/earp/dl/t.g4.glb",
+   "sha256": "f29fa1b8dd5bb3596c071d1520bfd7950639ca40556944bb774dfc0141dfb7e9",
+   "bytes": 4998904,
+   "timesAsked": 1
+  },
+  "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes",
+  "shadowsPinnedOff": false,
+  "lightsWhoseShadowWasPinnedOff": null,
+  "checkout": {
+   "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+   "filesThatDifferFromTheCommit": 0
+  },
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.698,
+    1.32,
+    0.041
+   ],
+   "fovDeg": 4.8
+  },
+  "view": {
+   "name": "rest",
+   "yaw": 0,
+   "pitch": 0
+  }
+ },
+ "frame": [
+  1920,
+  1080
+ ],
+ "whole": {
+  "px": 2073600,
+  "pxThatDifferAtAll": 3,
+  "pxWithAStepOver8": 0,
+  "pxWithAStepOver30": 0,
+  "largestStep": 1,
+  "boxRoundThePxThatDiffer": [
+   1243,
+   320,
+   1696,
+   606
+  ],
+  "meanRgbOverThePxThatDiffer": {
+   "a": [
+    70.7,
+    40.0,
+    42.3
+   ],
+   "b": [
+    70.3,
+    39.7,
+    42.0
+   ]
+  }
+ },
+ "boxes": {}
+}

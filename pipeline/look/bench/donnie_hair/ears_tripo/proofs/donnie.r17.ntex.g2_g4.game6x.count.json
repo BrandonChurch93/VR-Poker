@@ -1,0 +1,109 @@
+{
+ "off": 30,
+ "views": {
+  "rest": {
+   "px": 2073600,
+   "namesDifferFromEachOther": 12151,
+   "window": [
+    981,
+    285,
+    1168,
+    671
+   ],
+   "windowPx": 72182,
+   "g2": {
+    "offWholeFrame": 296654,
+    "offInTheWindow": 36159,
+    "meanOffInTheWindow": 43.542,
+    "hisDarkNotHere": 122725,
+    "darkHereNotHis": 81857
+   },
+   "g4": {
+    "offWholeFrame": 294084,
+    "offInTheWindow": 33749,
+    "meanOffInTheWindow": 39.118,
+    "hisDarkNotHere": 122920,
+    "darkHereNotHis": 77631
+   },
+   "secondAgainstFirstPercent": -0.866,
+   "secondNearer": true
+  },
+  "toPlayer": {
+   "px": 2073600,
+   "namesDifferFromEachOther": 8163,
+   "window": [
+    1059,
+    292,
+    1274,
+    607
+   ],
+   "windowPx": 67725,
+   "g2": {
+    "offWholeFrame": 452260,
+    "offInTheWindow": 36502,
+    "meanOffInTheWindow": 50.508,
+    "hisDarkNotHere": 176352,
+    "darkHereNotHis": 147937
+   },
+   "g4": {
+    "offWholeFrame": 448192,
+    "offInTheWindow": 32297,
+    "meanOffInTheWindow": 44.683,
+    "hisDarkNotHere": 176409,
+    "darkHereNotHis": 144441
+   },
+   "secondAgainstFirstPercent": -0.899,
+   "secondNearer": true
+  },
+  "toSal": {
+   "px": 2073600,
+   "namesDifferFromEachOther": 12477,
+   "window": [
+    747,
+    319,
+    956,
+    669
+   ],
+   "windowPx": 73150,
+   "g2": {
+    "offWholeFrame": 326804,
+    "offInTheWindow": 40897,
+    "meanOffInTheWindow": 49.928,
+    "hisDarkNotHere": 121169,
+    "darkHereNotHis": 91194
+   },
+   "g4": {
+    "offWholeFrame": 327195,
+    "offInTheWindow": 41287,
+    "meanOffInTheWindow": 49.618,
+    "hisDarkNotHere": 121220,
+    "darkHereNotHis": 87322
+   },
+   "secondAgainstFirstPercent": 0.12,
+   "secondNearer": false
+  }
+ },
+ "secondNearerInViews": 2,
+ "worstPercentFurther": 0.12,
+ "ruleB1466_6": true,
+ "sheetCells": {
+  "rest": [
+   967,
+   285,
+   1182,
+   671
+  ],
+  "toPlayer": [
+   1059,
+   256,
+   1274,
+   642
+  ],
+  "toSal": [
+   744,
+   301,
+   959,
+   687
+  ]
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "a": {
+  "still": "g2.rough.toSal.png",
+  "head": {
+   "file": "/tmp/earp/dl/t.g2.glb",
+   "sha256": "0e69b37426961ff6cabd1a53fb9851c8980401697148cc119bcdca7c848ca7df",
+   "bytes": 4116372,
+   "timesAsked": 1
+  },
+  "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes",
+  "shadowsPinnedOff": false,
+  "lightsWhoseShadowWasPinnedOff": null,
+  "checkout": {
+   "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+   "filesThatDifferFromTheCommit": 0
+  },
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.698,
+    1.32,
+    0.041
+   ],
+   "fovDeg": 4.8
+  },
+  "view": {
+   "name": "toSal",
+   "yaw": -29.15,
+   "pitch": 0.85
+  }
+ },
+ "b": {
+  "still": "g2.rough.toSal.png",
+  "head": {
+   "file": "/tmp/earp/dl/t.g2.glb",
+   "sha256": "9b9e4bacb462e49f2e3c5e5ec18c4774e9dcf8a8bc3ab0b807b02e706ea42334",
+   "bytes": 4116372,
+   "timesAsked": 1
+  },
+  "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes",
+  "shadowsPinnedOff": false,
+  "lightsWhoseShadowWasPinnedOff": null,
+  "checkout": {
+   "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+   "filesThatDifferFromTheCommit": 0
+  },
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.698,
+    1.32,
+    0.041
+   ],
+   "fovDeg": 4.8
+  },
+  "view": {
+   "name": "toSal",
+   "yaw": -29.15,
+   "pitch": 0.85
+  }
+ },
+ "frame": [
+  1920,
+  1080
+ ],
+ "whole": {
+  "px": 2073600,
+  "pxThatDifferAtAll": 4,
+  "pxWithAStepOver8": 0,
+  "pxWithAStepOver30": 0,
+  "largestStep": 1,
+  "boxRoundThePxThatDiffer": [
+   813,
+   39,
+   1349,
+   548
+  ],
+  "meanRgbOverThePxThatDiffer": {
+   "a": [
+    41.5,
+    18.0,
+    25.2
+   ],
+   "b": [
+    41.2,
+    18.0,
+    25.0
+   ]
+  }
+ },
+ "boxes": {}
+}

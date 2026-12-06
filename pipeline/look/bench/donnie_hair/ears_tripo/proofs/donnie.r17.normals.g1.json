@@ -1,0 +1,46 @@
+{
+ "file": "t.a11.glb",
+ "sha256": "0913759d74fdef87ebed73a4a784f39c61d2dbc275b9b28974a01f7f54587241",
+ "hairPoints": 1586,
+ "withHisHairInReach": 1584,
+ "radiusMm": 1.5,
+ "hisHairPoints": 1175190,
+ "angleToHisDeg_mid_95_most": [
+  7.9,
+  72.8,
+  180.0
+ ],
+ "pointsOver30": 221,
+ "pointsOver60": 97,
+ "pointsOver90": 49,
+ "rowsBefore": {
+  "rows": 2728,
+  "facingAgainstTheMeanOfTheirNormals": 66,
+  "over60": 213,
+  "over30": 869,
+  "deg_mid_95": [
+   21.0,
+   72.2
+  ]
+ },
+ "least": 30.0,
+ "to": "facing",
+ "window": "-56,58,56,100",
+ "pointsNamed": null,
+ "ref": "rows",
+ "only": "all",
+ "pointsSetToHis": 39,
+ "rowsAfter": {
+  "rows": 2728,
+  "facingAgainstTheMeanOfTheirNormals": 54,
+  "over60": 189,
+  "over30": 842,
+  "deg_mid_95": [
+   20.7,
+   67.4
+  ]
+ },
+ "trial": "t.g1.glb",
+ "trial_sha256": "331ba03322e713e1074e1225ebc247db9b39c101b11bf5daa6fe30ef03b1d5f2",
+ "trial_bytes": 4116372
+}

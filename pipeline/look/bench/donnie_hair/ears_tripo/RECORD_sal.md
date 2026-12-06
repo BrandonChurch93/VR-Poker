@@ -786,3 +786,52 @@ page ?mode=capture&tier=rough&preset=hand.before-draw, frame 33. Readers: tools/
    (distance 5.04); without 12.03, 14.07, 8.40 (distance 4.89). b: -4.90 with, +1.83 without; a: -0.66 with, +4.18 without; L: -0.98 with, +1.76 without.
    Blot 74,512 -> 64,535 px. So the blue is this grade, not the skin's grade laid on hair; neither end is within 3 of his.
    proofs/donnie.r17.hairgrade_off.bound.game6x.rest.json, donnie.r17.hair_lab.hairgrade_off.game6x.rest.json and jpg (his, with, without).
+
+## ROUND 17, second part (B1503 (4), B1509 (4)): the fringe's normals and row 10148's texels, 6:40 to 6:48 AM MT, Dec 6
+
+All stills: tree 4bd5686b (`/tmp/join`), tier rough, 6x (aim 0.698, 1.320, 0.041, fov 4.8), views rest, toPlayer, toSal. Head commit 900b8e93 (rough sha256 b6b751c7…, row and point numbers of that file). Trial copies are not bound files.
+
+Trials, all on the corner trial a11 (sha256 0913759d…):
+- g2: the NORMAL of points 4329, 4314, 4371 (row 10148) turned to the built rows' own facing there (`hair_point_normals.py --to facing --points`), not to his surface's normals. Trial 9b9e4bac….
+- g1: the same for the fringe window -56,58,56,100, points over 30 degrees off: 39 points. Trial 331ba033….
+- g3: the same for all hair, over 30 degrees off: 221 points. Trial 52cba39c….
+- g4: g2 and the 89 normal-picture texels that lie under row 10148 and under no other row laid flat (`hair_normal_texels.py --all --rows 10148`). Trial f29fa1b8….
+- g5: the 89 texels laid flat, the normals as bound. Trial 02c32d42….
+
+OWN ERROR, found and mended at 6:44: `hair_point_normals.py` wrote every normal of the draw made unit, so the first g1, g2, g3, g4 trials also carried five points that are not hair (3275, 3277, 3353, 3530, 3575; their bound normals are 0.001 to 0.01 long) made unit. The tool now writes the file's own normals and only the named points. g2 and g4 were built and drawn again: against the first drawing 3 / 1 / 4 px differ by one step of 1 in the three views, 0 px by over 8 (`donnie.r17.normals_rewrite.*.json`); every count below is from the second drawing and equals the first. g1 and g3 were not drawn again; the patches never listed the five points.
+
+MEASURED, rows that face against the mean of their normals (bound 56, a10 67): a11 66; g2 and g4 66; g1 54; g3 31.
+
+MEASURED, px over 30 off Brandon's file, whole frame, rest / toPlayer / toSal (`donnie.r17.normals.game6x.count.json`, `donnie.r17.ntex.game6x.count.json`):
+
+| | rest | toPlayer | toSal | dark here, not his (rest / toPlayer / toSal) |
+|---|---|---|---|---|
+| bound | 301,873 | 460,629 | 328,108 | 82,195 / 148,831 / 91,758 |
+| a11 | 297,316 | 453,399 | 327,336 | 83,247 / 149,303 / 92,037 |
+| g2 | 296,654 | 452,260 | 326,804 | 81,857 / 147,937 / 91,194 |
+| g1 | 299,659 | 453,840 | 328,413 | 86,414 / 152,285 / 92,814 |
+| g3 | 299,835 | 457,729 | 330,344 | 85,757 / 151,428 / 91,895 |
+| g4 | 294,084 | 448,192 | 327,195 | 77,631 / 144,441 / 87,322 |
+| g5 | 303,285 | 455,998 | 330,438 | 85,225 / 151,400 / 94,037 |
+
+g2 is nearer than a11 in three views; g4 is nearer than a11 in three views (worst -0.043 percent, toSal) and nearer than g2 in two (toSal 391 px farther, 0.12 percent); g1, g3 and g5 are farther than a11 in three views.
+
+MEASURED, rest, the blot (dark here where his hair is not dark) and row 10148 (`donnie.r17.hair_lab.*.game6x.rest.json`, `donnie.r17.ntex.row10148_box.game6x.rest.json`):
+
+| | blot px | row 10148's dark piece | dark px in the box 1038..1117 x 463..559 (7,760 px) | box mean rgb (his 101.7, 51.9, 42.7) | hair mean Lab distance to his |
+|---|---|---|---|---|---|
+| bound | 74,512 | 4,678 (+436) | 5,109 | 38.4, 18.6, 22.2 | 5.04 |
+| a11 | 74,828 | 4,678 (+436) | 5,109 | 38.4, 18.6, 22.2 | 5.08 |
+| g2 | 73,443 | 3,984 | 4,344 | 40.7, 21.9, 24.4 | 5.04 |
+| g1 | 74,887 | 4,131 | | | 5.14 |
+| g3 | 74,276 | 4,131 | | | 5.08 |
+| g4 | 69,413 | none in the 40 largest pieces | 17 | 89.8, 53.8, 55.1 | 4.97 |
+| g5 | 76,801 | 6,648 (6,538 on the row) | 4,161 | 33.4, 11.3, 18.2 | 5.31 |
+
+Row 10144's piece: 1,171 or 1,172 px in every trial (not touched by any).
+
+What the stills show of the cause on row 10148: the points' normals alone (g2) take 15 percent of the piece, the flat texels alone (g5) make it larger, the two together (g4) leave 17 dark px in the box. So the dark piece is drawn by the points' normals and the steep normal texels together (texel z 5 / mid / 95: 0.09 / 0.238 / 0.947). Report 57's line that named the points' normals alone is corrected by this.
+
+SEEN on the sheets, not counted: in g4 the row draws as one lighter three-cornered facet with stepped edges where the flat texels end.
+
+For the bound file after the corner patch (head commit 7b5cb475a3460efab8360ff82835a48f105e0abb, rough sha256 562f9f84…): MEASURED equal to my trial `t.a11.glb` on 20cf7f34 in places, rows and normals (0.0; 6,664 points, 11,891 rows). Row 10148 is row 10452 there, same three points. g4 made again on it: normals patch `donnie_rough_normals.g2.on7b5cb475.patch.npz` sha256 aec369fa96069d5e2d38a69678c3fc0a4cd0c57d7d1bb122526e0b780850c1d5 (3 points), texel patch `donnie_rough_ntex.g4.on7b5cb475.patch.npz` sha256 aa895887f1fae7804c1d600cb7b29076d202cf163e9cffe8545666b4db754e01 (89 texels); the trial differs from the bound file in 3 normals and 89 texels, 0 places. Not handed on; not drawn on that file.

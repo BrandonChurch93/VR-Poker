@@ -38,6 +38,7 @@ def grow(m, n):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('glb'); ap.add_argument('--zmax', type=float, default=0.5); ap.add_argument('--grow', type=int, default=1)
     ap.add_argument('--all', action='store_true'); ap.add_argument('--clamp', type=float, default=0.0); ap.add_argument('--hairPart', type=int, default=6); ap.add_argument('--hairMesh', default='')        # --hairMesh hair: a file whose hair is a draw of its own with its own pictures (the film head): every row of it is hair
+    ap.add_argument('--rows', default='')        # only the texels under these rows of the draw (and under no row that is not hair) are counted and changed
     ap.add_argument('--out'); ap.add_argument('--patch'); ap.add_argument('--json'); ap.add_argument('--png')
     a = ap.parse_args()
     J, B = g.load(a.glb); M = g.read_mesh(J, B, a.hairMesh or 'head'); T = M['T']; UV = M['UV']; part = np.full(len(M['P']), a.hairPart) if a.hairMesh else M['part'].ravel()
@@ -46,6 +47,7 @@ def main():
     im = Image.open(io.BytesIO(raw)); mode = im.mode; N = np.asarray(im.convert('RGB')).copy(); S = N.shape[0]
     hair = np.where((part[T] == a.hairPart).all(1))[0]; other = np.where(~(part[T] == a.hairPart).all(1))[0]
     mh = cover(UV, T, hair, S); mo = cover(UV, T, other, S); own = mh & ~mo
+    if a.rows: own &= cover(UV, T, [int(v) for v in a.rows.split(',')], S)
     n = N.astype(float) / 127.5 - 1; z = n[..., 2] / np.maximum(np.linalg.norm(n, axis=2), 1e-9)
     steep = own & (z < a.zmax); sel = own.copy() if a.all else (grow(steep, a.grow) & own)
     out = {'file': os.path.basename(a.glb), 'sha256': hashlib.sha256(open(a.glb, 'rb').read()).hexdigest(), 'picture': J['images'][ni].get('name'), 'size': S, 'mode': mode,
@@ -53,7 +55,7 @@ def main():
            'z_5_mid_95': [round(float(q), 3) for q in np.percentile(z[own], [5, 50, 95])],
            'z_over_0.98': int((own & (z > 0.98)).sum()), 'share_z_over_0.98': round(float((own & (z > 0.98)).sum()) / max(int(own.sum()), 1), 4), 'share_z_under_0.85': round(float((own & (z < 0.85)).sum()) / max(int(own.sum()), 1), 4),
            'z_under_0.5': int((own & (z < 0.5)).sum()), 'z_under_0.2': int((own & (z < 0.2)).sum()), 'z_under_0': int((own & (z < 0)).sum()),
-           'zmax': a.zmax, 'grow': a.grow, 'all': bool(a.all), 'steep': int(steep.sum()), 'laid_flat': int(sel.sum())}
+           'rowsNamed': a.rows or None, 'zmax': a.zmax, 'grow': a.grow, 'all': bool(a.all), 'steep': int(steep.sum()), 'laid_flat': int(sel.sum())}
     if a.out or a.patch:
         N2 = N.copy()
         if a.clamp > 0:
