@@ -1242,6 +1242,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       // (0.15, 0.45), 0.18 m from the right wrist, turned idle there and stepped 117.0 mm to the keep-off's edge)
       if (dist(next, h.p) > top) next = add(h.p, scale(norm(sub(next, h.p)), top));
     } else if (empty) {
+      // (THE TWO DO NOT CLIMB EACH OTHER, the lead's B1552, 2. MEASURED before this, the page's seat-press row, seed
+      // 2: his fan held at the pointer's place, the right wrist inside 0.2 m of the left at rest, both hands took
+      // the branch below, each sent over the other a top step at a time: both rose 36.67 mm a tick, fell back and
+      // rose again while the pointer stood still, and the button's up found the hand at 2.185 m/s, so the fan was
+      // thrown and not laid: 0 cards in his row 62 ticks later. tests/hands.mouse-fanrow.test.ts.)
       // an empty hand: aside across the felt, no farther than a tick's top step; where that step would end inside
       // the keep-off and the hand is not inside it, round its edge (roundTo, which adds no height of its own)
       const out = aside(side, next, o.p);
