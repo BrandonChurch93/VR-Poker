@@ -89,7 +89,7 @@ const AT_VERTEX = /* glsl */ `
   wNormal = normalize(mat3(modelMatrix) * objectNormal);
 #else
   wAt = transformed;
-  wNormal = objectNormal;
+  wNormal = vec3(normal);
 #endif
   wUv = uv;
   wRoom = (modelMatrix * vec4(transformed, 1.0)).xyz;

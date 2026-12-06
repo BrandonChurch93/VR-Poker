@@ -13,7 +13,8 @@ import { BODY_PARTS, moveOwnThing } from "../src/faces/body";
 import { faceAt } from "../src/faces/face";
 import { curveAt } from "../src/faces/performance";
 import type { Face } from "../src/faces/types";
-import { BREATH_M, LOOK_STILL, lookWeight, seatSal, type BuiltSal, type Shown } from "../src/scenes/sal/built/man";
+import { BREATH_M, LOOK_STILL, lookWeight, seatSal, sipLookWeight, type BuiltSal, type Shown } from "../src/scenes/sal/built/man";
+import glassSteps from "../src/scenes/sal/built/glass.json";
 import { cigarTipNow, cigarTipOf } from "../src/scenes/sal/built/measure";
 import { boneNumbers, builtOnDisk, builtPaths, joinFromDisk, lineOnDisk } from "../src/scenes/sal/built/testing";
 import { playMenNight } from "../src/scenes/sal/puppet/night";
@@ -400,13 +401,14 @@ describe("the built Sal, joined: his body's file, his head's file and the face p
       };
       // the weight is the step's alone: 0 at the take and the return and one step each side, 1 far from both, never outside 0 to 1
       for (const step of [steps.out - LOOK_STILL.stillSteps, steps.out, steps.out + LOOK_STILL.stillSteps, steps.back - LOOK_STILL.stillSteps, steps.back, steps.back + LOOK_STILL.stillSteps]) expect(lookWeight(step, steps), `step ${step}`).toBe(0);
+      const gRow = (glassSteps.performances as Record<string, { grab: number; back: number; steps: number }>)[name];
       for (let step = 0; step < steps.steps; step++) {
         const w = lookWeight(step, steps);
         expect(w).toBeGreaterThanOrEqual(0);
         expect(w).toBeLessThanOrEqual(1);
         // no jump of the weight between two steps: at most one ease step's share
         expect(Math.abs(w - lookWeight(step + 1, steps))).toBeLessThan(1.6 / LOOK_STILL.easeSteps);
-        expect(at(wide, step).look).toBe(w);
+        expect(at(wide, step).look).toBe(Math.min(w, sipLookWeight(step, gRow)));
       }
       const far = steps.out + LOOK_STILL.stillSteps + LOOK_STILL.easeSteps;
       if (far < steps.back - LOOK_STILL.stillSteps - LOOK_STILL.easeSteps) expect(lookWeight(far, steps)).toBe(1);

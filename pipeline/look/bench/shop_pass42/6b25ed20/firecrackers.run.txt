@@ -1,0 +1,6 @@
+/tmp/b656/B_rough/firecrackers_seat_rough.png  19.5 s  commit 6b25ed20b158204a9ebda77b887b4ceb8149ce98
+/tmp/b656/B_rough/firecrackers_3x_rough.png  5.2 s  commit 6b25ed20b158204a9ebda77b887b4ceb8149ce98
+the bought things' middle at 0.2200, 0.7471, 0.1500; size 0.0886 x 0.0143 x 0.1500 m
+  seen: shop.house-card.lit  materials 1  groups 0  triangles 12  castShadow false
+  seen: shop.prop.firecrackers.rough of bought.1  materials 1  groups 0  triangles 992  castShadow true
+  meshes under shop.scene: 2, seen 2

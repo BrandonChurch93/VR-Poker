@@ -1,0 +1,48 @@
+{
+  "made": "Dec 3, 2026, 6:44 PM MT",
+  "agent": "lead",
+  "commit": "a1cdbe07+changes",
+  "configSha256": "750a2e1e2652662e1c975cb28768d3d79a6a9fdecdfd747fb312ec23ab7959b5",
+  "lookSha256": "1433bb51aa38e3d4a0484fa751cd42016fb15a4e7b818299c7dd82c5293006dd",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "hands pass 7 bench",
+  "tier": "rough",
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "frame": 0,
+  "shot": "pose_pinch_side",
+  "stats": {
+    "calls": 107,
+    "triangles": 140312,
+    "points": 0,
+    "lines": 0,
+    "samples": 1,
+    "geometries": 119,
+    "textures": 37,
+    "programs": 26,
+    "perSample": {
+      "calls": 105,
+      "triangles": 140308
+    }
+  },
+  "tipErrs": {
+    "left": {
+      "thumb-tip": 0,
+      "index-finger-tip": 0,
+      "middle-finger-tip": 0,
+      "ring-finger-tip": 0,
+      "pinky-finger-tip": 0
+    }
+  },
+  "opticalMeta": {
+    "mmPerPx": 0.475635
+  }
+}

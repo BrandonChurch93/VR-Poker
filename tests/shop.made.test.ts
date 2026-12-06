@@ -1,0 +1,133 @@
+// What a use of a bought thing makes (the lead's ruling B367, point 5). src/shop writes nothing in world.things:
+// for one tick it names in world.shop.made what a use made (kind, count, from which thing) and the table's
+// system makes the things on the next. The cracked roll itself is named in world.shop.gone on the same tick.
+// The names were settled with the table's builder (Dec 4, 2026): `made: { id, kind, count, from }[]`.
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { ShopMade } from "../src/core/world";
+import { KINDS } from "../src/scenes/table/kinds";
+import { createShopEngine, QUARTERS_OUT_OF_A_ROLL } from "../src/shop/engine";
+
+const HZ = config.clock.tickHz;
+const use = (action: Record<string, unknown>): string => `shop.use:${JSON.stringify(action)}`;
+
+/** Runs a night with a script and gives back every tick on which the shop named something made or sent away. */
+const run = (script: { tick: number; presses: string[] }[], ticks: number) => {
+  const night = startNight({ preset: "night.later", script });
+  const w = night.engine.world;
+  const made: { tick: number; rows: ShopMade[] }[] = [];
+  const gone: { tick: number; ids: string[] }[] = [];
+  const events: string[] = [];
+  let heard = 0;
+  for (let i = 0; i < ticks; i++) {
+    night.engine.step(1);
+    if (w.shop.made.length > 0) made.push({ tick: w.tick, rows: w.shop.made.map((m) => ({ ...m })) });
+    if (w.shop.gone.length > 0) gone.push({ tick: w.tick, ids: [...w.shop.gone] });
+    for (; heard < w.sound.events.length; heard++) events.push(w.sound.events[heard].id);
+  }
+  return { made, gone, sounds: events, world: w };
+};
+
+describe("what a use makes (world.shop.made)", () => {
+  it("is empty in a new world and on every tick of a night in which nothing is used", () => {
+    const r = run([{ tick: 30, presses: ["shop.buy:quarters"] }], 12 * HZ);
+    expect(r.world.shop.bought.map((b) => b.item)).toEqual(["quarters"]);
+    expect(r.made).toEqual([]);
+    expect(r.gone).toEqual([]);
+  });
+
+  it("a roll cracked: for one tick, loose quarters out of the roll and the roll itself sent away; a quarter can still be thrown after", () => {
+    const r = run(
+      [
+        { tick: 30, presses: ["shop.buy:quarters"] },
+        { tick: 600, presses: [use({ item: "quarters", kind: "crack_roll" })] },
+        { tick: 720, presses: [use({ item: "quarters", kind: "throw_at_man", man: "Donnie" })] },
+        // a second crack: there is no roll left to crack, so nothing more is made
+        { tick: 840, presses: [use({ item: "quarters", kind: "crack_roll" })] },
+      ],
+      16 * HZ,
+    );
+    const count = Math.min(QUARTERS_OUT_OF_A_ROLL, config.shop.maxLooseOfAKind);
+    expect(count).toBeGreaterThan(0);
+    expect(r.made).toHaveLength(1);
+    expect(r.made[0].rows).toEqual([{ id: "made.1", kind: "quarter", count, from: "bought.1" }]);
+    // the roll is named in `gone` on the same tick, and only then
+    expect(r.gone).toEqual([{ tick: r.made[0].tick, ids: ["bought.1"] }]);
+    expect(r.made[0].tick).toBeGreaterThanOrEqual(600);
+    expect(r.made[0].tick).toBeLessThanOrEqual(602);
+    // the kind is a row of the table's list
+    expect(Object.prototype.hasOwnProperty.call(KINDS, "quarter")).toBe(true);
+    // the throw after the crack was not refused: its sound was made
+    expect(r.sounds).toContain("coins.break");
+    expect(r.sounds).toContain("coins.single");
+  });
+
+  it("the camera: each shot makes one print out of the camera, and a print no longer kept is sent away by its made name", () => {
+    const every = Math.round(config.shop.cameraRechargeSeconds * HZ) + 30;
+    const shots = config.shop.printsKept + 1;
+    const script = [{ tick: 30, presses: ["shop.buy:camera"] }];
+    for (let i = 0; i < shots; i++) script.push({ tick: 600 + i * every, presses: [use({ item: "camera", kind: "snap", centerMan: null })] });
+    const r = run(script, 600 + shots * every + 60);
+    expect(r.made.map((m) => m.rows)).toEqual(Array.from({ length: shots }, (_, i) => [{ id: `made.${i + 1}`, kind: "print", count: 1, from: "bought.1" }]));
+    // the first print is the one dropped when the one past shop.printsKept comes out; the camera stays
+    expect(r.gone).toEqual([{ tick: r.made[shots - 1].tick, ids: ["made.1"] }]);
+    expect(r.world.shop.prints).toHaveLength(config.shop.printsKept);
+    expect(Object.prototype.hasOwnProperty.call(KINDS, "print")).toBe(true);
+  });
+
+  it("a shot while the flash recharges makes nothing", () => {
+    const r = run(
+      [
+        { tick: 30, presses: ["shop.buy:camera"] },
+        { tick: 600, presses: [use({ item: "camera", kind: "snap", centerMan: null })] },
+        { tick: 620, presses: [use({ item: "camera", kind: "snap", centerMan: null })] },
+      ],
+      12 * HZ,
+    );
+    expect(r.made.map((m) => m.rows.map((x) => x.id))).toEqual([["made.1"]]);
+  });
+
+  it("one cracker pulled off the string and thrown: one firecracker out of the string, and the string stays", () => {
+    const r = run(
+      [
+        { tick: 30, presses: ["shop.buy:firecrackers"] },
+        { tick: 600, presses: [use({ item: "firecrackers", kind: "throw_single", man: "Sal" })] },
+        { tick: 700, presses: [use({ item: "firecrackers", kind: "throw_single", man: "Sal" })] },
+      ],
+      13 * HZ,
+    );
+    expect(r.made.map((m) => m.rows)).toEqual([[{ id: "made.1", kind: "firecracker", count: 1, from: "bought.1" }], [{ id: "made.2", kind: "firecracker", count: 1, from: "bought.1" }]]);
+    expect(r.gone).toEqual([]);
+    expect(Object.prototype.hasOwnProperty.call(KINDS, "firecracker")).toBe(true);
+  });
+
+  it("the same night played twice names the same things on the same ticks", () => {
+    const script = [
+      { tick: 30, presses: ["shop.buy:quarters"] },
+      { tick: 31, presses: ["shop.buy:firecrackers"] },
+      { tick: 900, presses: [use({ item: "firecrackers", kind: "throw_single", man: "Vince" })] },
+      { tick: 960, presses: [use({ item: "quarters", kind: "crack_roll" })] },
+    ];
+    const a = run(script, 18 * HZ);
+    const b = run(script, 18 * HZ);
+    expect(a.made.length).toBe(2);
+    expect(b.made).toEqual(a.made);
+    expect(b.gone).toEqual(a.gone);
+    expect(a.made.flatMap((m) => m.rows.map((x) => x.id))).toEqual(["made.1", "made.2"]);
+  });
+
+  it("a use that names no bought thing in the room makes nothing, and a new night counts from 1 again", () => {
+    const engine = createShopEngine();
+    // no thing held, a thing of another kind, a name that is not loose in the room
+    engine.useItem({ item: "quarters", kind: "crack_roll" });
+    engine.useItem({ item: "quarters", kind: "crack_roll" }, { uid: "bought.1", kind: "camera" });
+    engine.useItem({ item: "quarters", kind: "crack_roll" }, { uid: "bought.77", kind: "quarters" });
+    engine.useItem({ item: "firecrackers", kind: "throw_single", man: "Sal" }, { uid: "bought.77", kind: "firecrackers" });
+    const world = startNight({ preset: "night.later" }).engine.world;
+    engine.syncWorld(world);
+    expect(world.shop.made).toEqual([]);
+    expect(world.shop.gone).toEqual([]);
+    expect(engine.looseQuartersMade).toBe(0);
+  });
+});

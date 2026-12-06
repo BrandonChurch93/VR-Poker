@@ -1,0 +1,510 @@
+{
+ "about": "What Vince's and Donnie's built bodies stand clear of or pass through at their farthest back and farthest forward frames. Made by pipeline/look/bench/men_pace/clear.ts; nothing here is a judgement.",
+ "tier": "rough",
+ "men": {
+  "vince": {
+   "man": "vince",
+   "tier": "rough",
+   "file": "/home/user/workspace/VR-Poker/public/assets/men/vince-body.rough.glb",
+   "seat": [
+    -0.8590504451038574,
+    0,
+    -0.001780415430267062
+   ],
+   "forward": [
+    0.9999978522982557,
+    0,
+    0.0020725344089082
+   ],
+   "meshes": [
+    "vince_body (4992, skinned)",
+    "vince_jacket (2870, skinned)",
+    "vince_standin_head (298, skinned)",
+    "vince.prop.cards (120)",
+    "vince.prop.glassWall (124)",
+    "vince.prop.whiskeyLiquid (112)"
+   ],
+   "verts": 8516,
+   "behind": [
+    "table.chairs (234 triangles within 1.2 m)",
+    "room.walls (874 triangles within 1.2 m)",
+    "room.kegs (3220 triangles within 1.2 m)",
+    "room.crates (776 triangles within 1.2 m)",
+    "room.shelf (1168 triangles within 1.2 m)"
+   ],
+   "before": [
+    "table.rail (994)",
+    "table.felt (1129)",
+    "table.table (2031)",
+    "table.chairs (234)"
+   ],
+   "back": {
+    "frame": {
+     "clip": "vince.action.push-a-bet.1",
+     "step": 10,
+     "headMm": -103.2
+    },
+    "against": {
+     "back and shoulders | table.chairs": {
+      "verts": 4477,
+      "through": {
+       "count": 11,
+       "deepestMm": 5.657038619366069,
+       "at": "chest"
+      },
+      "leastGapMm": 0.21743821113305037,
+      "leastGapAt": "chest",
+      "restLeastGapMm": 28.545679364856344,
+      "restLeastGapAt": "chest"
+     },
+     "back and shoulders | room.walls": {
+      "verts": 4477,
+      "through": {
+       "count": 0,
+       "deepestMm": 0,
+       "at": ""
+      },
+      "leastGapMm": 251.20093067311427,
+      "leastGapAt": "chest",
+      "restLeastGapMm": 296.2531131086492,
+      "restLeastGapAt": "chest"
+     },
+     "back and shoulders | room.kegs": {
+      "verts": 4477,
+      "through": {
+       "count": 0,
+       "deepestMm": 0,
+       "at": ""
+      },
+      "leastGapMm": null,
+      "leastGapAt": "",
+      "restLeastGapMm": null,
+      "restLeastGapAt": ""
+     },
+     "back and shoulders | room.crates": {
+      "verts": 4477,
+      "through": {
+       "count": 0,
+       "deepestMm": 0,
+       "at": ""
+      },
+      "leastGapMm": null,
+      "leastGapAt": "",
+      "restLeastGapMm": null,
+      "restLeastGapAt": ""
+     },
+     "back and shoulders | room.shelf": {
+      "verts": 4477,
+      "through": {
+       "count": 0,
+       "deepestMm": 0,
+       "at": ""
+      },
+      "leastGapMm": null,
+      "leastGapAt": "",
+      "restLeastGapMm": null,
+      "restLeastGapAt": ""
+     },
+     "head | table.chairs": {
+      "verts": 631,
+      "through": {
+       "count": 0,
+       "deepestMm": 0,
+       "at": ""
+      },
+      "leastGapMm": null,
+      "leastGapAt": "",
+      "restLeastGapMm": null,
+      "restLeastGapAt": ""
+     },
+     "head | room.walls": {
+      "verts": 631,
+      "through": {
+       "count": 0,
+       "deepestMm": 0,
+       "at": ""
+      },
+      "leastGapMm": 189.4622079430822,
+      "leastGapAt": "head",
+      "restLeastGapMm": 297.82195775972014,
+      "restLeastGapAt": "head"
+     },
+     "head | room.kegs": {
+      "verts": 631,
+      "through": {
+       "count": 0,
+       "deepestMm": 0,
+       "at": ""
+      },
+      "leastGapMm": null,
+      "leastGapAt": "",
+      "restLeastGapMm": null,
+      "restLeastGapAt": ""
+     },
+     "head | room.crates": {
+      "verts": 631,
+      "through": {
+       "count": 0,
+       "deepestMm": 0,
+       "at": ""
+      },
+      "leastGapMm": null,
+      "leastGapAt": "",
+      "restLeastGapMm": null,
+      "restLeastGapAt": ""
+     },
+     "head | room.shelf": {
+      "verts": 631,
+      "through": {
+       "count": 0,
+       "deepestMm": 0,
+       "at": ""
+      },
+      "leastGapMm": 138.52691240795548,
+      "leastGapAt": "head",
+      "restLeastGapMm": 178.64239566851762,
+      "restLeastGapAt": "head"
+     }
+    }
+   },
+   "forwardFrame": {
+    "frame": {
+     "clip": "vince.action.pull-in-the-pot.1",
+     "step": 5,
+     "headMm": 148.4
+    },
+    "against": {
+     "chest and arms | table.rail": {
+      "verts": 6271,
+      "through": {
+       "count": 40,
+       "deepestMm": 176.72177558323108,
+       "at": "forearm_R"
+      },
+      "inside": {
+       "count": 91,
+       "deepestMm": 193.28227391604148,
+       "at": "forearm_L"
+      },
+      "under": {
+       "count": 0,
+       "deepestMm": 0,
+       "at": ""
+      },
+      "leastGapMm": 57.85627903125834,
+      "leastGapAt": "forearm_L",
+      "restLeastGapMm": 2.3107921133642684,
+      "restLeastGapAt": "forearm_R"
+     },
+     "chest and arms | table.felt": {
+      "verts": 6271,
+      "through": {
+       "count": 307,
+       "deepestMm": 188.90615590836148,
+       "at": "index_2_R"
+      },
+      "inside": {
+       "count": 2306,
+       "deepestMm": 174.57598466442238,
+       "at": "forearm_L"
+      },
+      "under": {
+       "count": 19,
+       "deepestMm": 4.8711299896241345,
+       "at": "little_3_L"
+      },
+      "leastGapMm": null,
+      "leastGapAt": "",
+      "restLeastGapMm": null,
+      "restLeastGapAt": ""
+     },
+     "chest and arms | table.table": {
+      "verts": 6271,
+      "through": {
+       "count": 0,
+       "deepestMm": 0,
+       "at": ""
+      },
+      "inside": {
+       "count": 2315,
+       "deepestMm": 297.7756857872009,
+       "at": "forearm_L"
+      },
+      "under": {
+       "count": 0,
+       "deepestMm": 0,
+       "at": ""
+      },
+      "leastGapMm": 63.45123844815248,
+      "leastGapAt": "forearm_L",
+      "restLeastGapMm": 25.518589621363,
+      "restLeastGapAt": "thumb_1_R"
+     },
+     "chest and arms | table.chairs": {
+      "verts": 6271,
+      "through": {
+       "count": 0,
+       "deepestMm": 0,
+       "at": ""
+      },
+      "inside": {
+       "count": 0,
+       "deepestMm": 0,
+       "at": ""
+      },
+      "under": {
+       "count": 0,
+       "deepestMm": 0,
+       "at": ""
+      },
+      "leastGapMm": 114.11663889884949,
+      "leastGapAt": "spine_1",
+      "restLeastGapMm": 119.41000819206238,
+      "restLeastGapAt": "spine_1"
+     }
+    }
+   }
+  },
+  "donnie": {
+   "man": "donnie",
+   "tier": "rough",
+   "file": "/home/user/workspace/VR-Poker/public/assets/men/donnie-body.rough.glb",
+   "seat": [
+    0.8554896142433234,
+    0,
+    -0.001780415430267062
+   ],
+   "forward": [
+    -0.9999978343822142,
+    0,
+    0.002081160945644478
+   ],
+   "meshes": [
+    "donnie_body (5575, skinned)",
+    "donnie_sleeves (1016, skinned)",
+    "donnie_standin_head (146)",
+    "donnie_cards (160)",
+    " (100)",
+    " (34)",
+    " (100)",
+    " (24)",
+    " (24)"
+   ],
+   "verts": 7179,
+   "behind": [
+    "table.chairs (234 triangles within 1.2 m)",
+    "room.walls (72 triangles within 1.2 m)",
+    "room.kegs (454 triangles within 1.2 m)",
+    "room.crates (32 triangles within 1.2 m)"
+   ],
+   "before": [
+    "table.rail (996)",
+    "table.felt (1133)",
+    "table.table (2035)",
+    "table.chairs (234)"
+   ],
+   "back": {
+    "frame": {
+     "clip": "donnie.action.push-a-bet.3",
+     "step": 13,
+     "headMm": -113
+    },
+    "against": {
+     "back and shoulders | table.chairs": {
+      "verts": 3942,
+      "through": {
+       "count": 16,
+       "deepestMm": 16.66908639642362,
+       "at": "spine_2"
+      },
+      "leastGapMm": 0.6103528842910618,
+      "leastGapAt": "spine_2",
+      "restLeastGapMm": 9.408136715065408,
+      "restLeastGapAt": "spine_1"
+     },
+     "back and shoulders | room.walls": {
+      "verts": 3942,
+      "through": {
+       "count": 0,
+       "deepestMm": 0,
+       "at": ""
+      },
+      "leastGapMm": null,
+      "leastGapAt": "",
+      "restLeastGapMm": null,
+      "restLeastGapAt": ""
+     },
+     "back and shoulders | room.kegs": {
+      "verts": 3942,
+      "through": {
+       "count": 0,
+       "deepestMm": 0,
+       "at": ""
+      },
+      "leastGapMm": null,
+      "leastGapAt": "",
+      "restLeastGapMm": null,
+      "restLeastGapAt": ""
+     },
+     "back and shoulders | room.crates": {
+      "verts": 3942,
+      "through": {
+       "count": 0,
+       "deepestMm": 0,
+       "at": ""
+      },
+      "leastGapMm": 1139.9714115160584,
+      "leastGapAt": "shoulder_R",
+      "restLeastGapMm": 1137.6155038079953,
+      "restLeastGapAt": "upper_arm_R"
+     },
+     "head | table.chairs": {
+      "verts": 196,
+      "through": {
+       "count": 0,
+       "deepestMm": 0,
+       "at": ""
+      },
+      "leastGapMm": null,
+      "leastGapAt": "",
+      "restLeastGapMm": null,
+      "restLeastGapAt": ""
+     },
+     "head | room.walls": {
+      "verts": 196,
+      "through": {
+       "count": 0,
+       "deepestMm": 0,
+       "at": ""
+      },
+      "leastGapMm": null,
+      "leastGapAt": "",
+      "restLeastGapMm": null,
+      "restLeastGapAt": ""
+     },
+     "head | room.kegs": {
+      "verts": 196,
+      "through": {
+       "count": 0,
+       "deepestMm": 0,
+       "at": ""
+      },
+      "leastGapMm": null,
+      "leastGapAt": "",
+      "restLeastGapMm": null,
+      "restLeastGapAt": ""
+     },
+     "head | room.crates": {
+      "verts": 196,
+      "through": {
+       "count": 0,
+       "deepestMm": 0,
+       "at": ""
+      },
+      "leastGapMm": null,
+      "leastGapAt": "",
+      "restLeastGapMm": null,
+      "restLeastGapAt": ""
+     }
+    }
+   },
+   "forwardFrame": {
+    "frame": {
+     "clip": "donnie.action.pull-in-the-pot.1",
+     "step": 7,
+     "headMm": 122.1
+    },
+    "against": {
+     "chest and arms | table.rail": {
+      "verts": 5479,
+      "through": {
+       "count": 16,
+       "deepestMm": 223.681523977506,
+       "at": "thumb_2_R"
+      },
+      "inside": {
+       "count": 194,
+       "deepestMm": 204.98000503328007,
+       "at": "upper_arm_R"
+      },
+      "under": {
+       "count": 0,
+       "deepestMm": 0,
+       "at": ""
+      },
+      "leastGapMm": 61.45889457462028,
+      "leastGapAt": "forearm_L",
+      "restLeastGapMm": 3.2459120297435584,
+      "restLeastGapAt": "forearm_R"
+     },
+     "chest and arms | table.felt": {
+      "verts": 5479,
+      "through": {
+       "count": 266,
+       "deepestMm": 209.1584943408849,
+       "at": "thumb_3_R"
+      },
+      "inside": {
+       "count": 1500,
+       "deepestMm": 182.62362480163574,
+       "at": "forearm_L"
+      },
+      "under": {
+       "count": 501,
+       "deepestMm": 21.977126598358264,
+       "at": "middle_3_R"
+      },
+      "leastGapMm": null,
+      "leastGapAt": "",
+      "restLeastGapMm": null,
+      "restLeastGapAt": ""
+     },
+     "chest and arms | table.table": {
+      "verts": 5479,
+      "through": {
+       "count": 13,
+       "deepestMm": 222.0618603747978,
+       "at": "thumb_3_R"
+      },
+      "inside": {
+       "count": 1968,
+       "deepestMm": 306.623637676239,
+       "at": "forearm_L"
+      },
+      "under": {
+       "count": 0,
+       "deepestMm": 0,
+       "at": ""
+      },
+      "leastGapMm": 44.57197442344485,
+      "leastGapAt": "forearm_L",
+      "restLeastGapMm": 0.013180042552018989,
+      "restLeastGapAt": "thumb_3_R"
+     },
+     "chest and arms | table.chairs": {
+      "verts": 5479,
+      "through": {
+       "count": 0,
+       "deepestMm": 0,
+       "at": ""
+      },
+      "inside": {
+       "count": 0,
+       "deepestMm": 0,
+       "at": ""
+      },
+      "under": {
+       "count": 0,
+       "deepestMm": 0,
+       "at": ""
+      },
+      "leastGapMm": 149.99452233314514,
+      "leastGapAt": "spine_1",
+      "restLeastGapMm": 154.82112765312195,
+      "restLeastGapAt": "spine_1"
+     }
+    }
+   }
+  }
+ }
+}

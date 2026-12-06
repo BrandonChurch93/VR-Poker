@@ -1,0 +1,1076 @@
+{
+  "what": "how long after its event the first line of each moment outside the shop that lands \"cuts in\" starts, and what becomes of the exchange or story that was being said (the talk's bench; no browser, nothing drawn)",
+  "tool": "pipeline/look/bench/shop_tools/cutsin.ts",
+  "commit": "4e6484648424cb7be5f2d0a1b3c2475b4e566ce8",
+  "changes": 0,
+  "seed": 1987,
+  "tickHz": 60,
+  "moments": [
+    "A4.m02",
+    "B5.m01",
+    "B9.m01",
+    "B10.m01",
+    "B12.m03",
+    "B13.m01",
+    "C1.m03",
+    "C2.m02",
+    "C5.m02",
+    "C5.m04",
+    "C6.m05",
+    "C8.m01",
+    "E5.m02"
+  ],
+  "rows": [
+    {
+      "moment": "A4.m02",
+      "level": 1,
+      "event": "talk.turn_waits",
+      "scene": "sal talking",
+      "setOff": true,
+      "eventTick": 2713,
+      "beingSaid": {
+        "id": "D1.56",
+        "moment": "D1.m08",
+        "level": 3,
+        "startTick": 2706,
+        "endTick": 2850
+      },
+      "firstLine": {
+        "id": "A4.07",
+        "startTick": 2796
+      },
+      "secondsFromTheEvent": 1.38,
+      "secondsFromTheEndOfTheLineBeingSaid": -0.9,
+      "saidBetween": [],
+      "restSaidAfterwards": [],
+      "stopped": [
+        {
+          "id": "D1.56",
+          "atTick": 2796
+        }
+      ],
+      "notes": [
+        "D1.m08: cut by a line of level 1 or 2 and dropped for the night"
+      ]
+    },
+    {
+      "moment": "B5.m01",
+      "level": 2,
+      "event": "move",
+      "scene": "quiet",
+      "setOff": true,
+      "eventTick": 2223,
+      "beingSaid": null,
+      "firstLine": {
+        "id": "B5.01",
+        "startTick": 2383
+      },
+      "secondsFromTheEvent": 2.67,
+      "secondsFromTheEndOfTheLineBeingSaid": null,
+      "saidBetween": [
+        {
+          "id": "B1.06",
+          "moment": "B1.m02",
+          "level": 1,
+          "startTick": 2235,
+          "endTick": 2383
+        }
+      ],
+      "restSaidAfterwards": [],
+      "stopped": [],
+      "notes": []
+    },
+    {
+      "moment": "B5.m01",
+      "level": 2,
+      "event": "move",
+      "scene": "exchange",
+      "setOff": true,
+      "eventTick": 2227,
+      "beingSaid": {
+        "id": "C2.03",
+        "moment": "C2.m02",
+        "level": 2,
+        "startTick": 2223,
+        "endTick": 2391
+      },
+      "firstLine": {
+        "id": "B5.01",
+        "startTick": 2539
+      },
+      "secondsFromTheEvent": 5.2,
+      "secondsFromTheEndOfTheLineBeingSaid": 2.47,
+      "saidBetween": [
+        {
+          "id": "B1.06",
+          "moment": "B1.m02",
+          "level": 1,
+          "startTick": 2391,
+          "endTick": 2539
+        }
+      ],
+      "restSaidAfterwards": [
+        "C2.04",
+        "C2.05"
+      ],
+      "stopped": [],
+      "notes": []
+    },
+    {
+      "moment": "B5.m01",
+      "level": 2,
+      "event": "move",
+      "scene": "story",
+      "setOff": true,
+      "eventTick": 5921,
+      "beingSaid": {
+        "id": "D2.29",
+        "moment": "D2.m02",
+        "level": 3,
+        "startTick": 5899,
+        "endTick": 6211
+      },
+      "firstLine": {
+        "id": "B5.01",
+        "startTick": 6359
+      },
+      "secondsFromTheEvent": 7.3,
+      "secondsFromTheEndOfTheLineBeingSaid": 2.47,
+      "saidBetween": [
+        {
+          "id": "B1.06",
+          "moment": "B1.m02",
+          "level": 1,
+          "startTick": 6211,
+          "endTick": 6359
+        }
+      ],
+      "restSaidAfterwards": [
+        "D2.30",
+        "D2.31",
+        "D2.32",
+        "D2.33",
+        "D2.r02",
+        "D2.34",
+        "D2.35",
+        "D2.36",
+        "D2.37",
+        "D2.38",
+        "D2.39",
+        "D2.40",
+        "D2.41"
+      ],
+      "stopped": [],
+      "notes": []
+    },
+    {
+      "moment": "B9.m01",
+      "level": 2,
+      "event": "money.take.pot",
+      "scene": "quiet",
+      "setOff": true,
+      "eventTick": 2223,
+      "beingSaid": null,
+      "firstLine": {
+        "id": "B9.01",
+        "startTick": 2223
+      },
+      "secondsFromTheEvent": 0,
+      "secondsFromTheEndOfTheLineBeingSaid": null,
+      "saidBetween": [],
+      "restSaidAfterwards": [],
+      "stopped": [],
+      "notes": []
+    },
+    {
+      "moment": "B9.m01",
+      "level": 2,
+      "event": "money.take.pot",
+      "scene": "exchange",
+      "setOff": true,
+      "eventTick": 2227,
+      "beingSaid": {
+        "id": "C2.03",
+        "moment": "C2.m02",
+        "level": 2,
+        "startTick": 2223,
+        "endTick": 2391
+      },
+      "firstLine": {
+        "id": "B9.01",
+        "startTick": 2391
+      },
+      "secondsFromTheEvent": 2.73,
+      "secondsFromTheEndOfTheLineBeingSaid": 0,
+      "saidBetween": [],
+      "restSaidAfterwards": [],
+      "stopped": [],
+      "notes": [
+        "C2.m02: cut into by B9.m01, whose first line lands \"cuts in\": what was not yet said of it is dropped for the night"
+      ]
+    },
+    {
+      "moment": "B9.m01",
+      "level": 2,
+      "event": "money.take.pot",
+      "scene": "story",
+      "setOff": true,
+      "eventTick": 5921,
+      "beingSaid": {
+        "id": "D2.29",
+        "moment": "D2.m02",
+        "level": 3,
+        "startTick": 5899,
+        "endTick": 6211
+      },
+      "firstLine": {
+        "id": "B9.01",
+        "startTick": 6211
+      },
+      "secondsFromTheEvent": 4.83,
+      "secondsFromTheEndOfTheLineBeingSaid": 0,
+      "saidBetween": [],
+      "restSaidAfterwards": [
+        "D2.30",
+        "D2.31",
+        "D2.32",
+        "D2.33",
+        "D2.r02",
+        "D2.34",
+        "D2.35",
+        "D2.36",
+        "D2.37",
+        "D2.38",
+        "D2.39",
+        "D2.40",
+        "D2.41"
+      ],
+      "stopped": [],
+      "notes": []
+    },
+    {
+      "moment": "B10.m01",
+      "level": 2,
+      "event": "move.out_of_turn",
+      "scene": "quiet",
+      "setOff": true,
+      "eventTick": 2223,
+      "beingSaid": null,
+      "firstLine": {
+        "id": "B10.01",
+        "startTick": 2223
+      },
+      "secondsFromTheEvent": 0,
+      "secondsFromTheEndOfTheLineBeingSaid": null,
+      "saidBetween": [],
+      "restSaidAfterwards": [],
+      "stopped": [],
+      "notes": []
+    },
+    {
+      "moment": "B10.m01",
+      "level": 2,
+      "event": "move.out_of_turn",
+      "scene": "exchange",
+      "setOff": true,
+      "eventTick": 2227,
+      "beingSaid": {
+        "id": "C2.03",
+        "moment": "C2.m02",
+        "level": 2,
+        "startTick": 2223,
+        "endTick": 2391
+      },
+      "firstLine": {
+        "id": "B10.01",
+        "startTick": 2391
+      },
+      "secondsFromTheEvent": 2.73,
+      "secondsFromTheEndOfTheLineBeingSaid": 0,
+      "saidBetween": [],
+      "restSaidAfterwards": [],
+      "stopped": [],
+      "notes": [
+        "C2.m02: cut into by B10.m01, whose first line lands \"cuts in\": what was not yet said of it is dropped for the night"
+      ]
+    },
+    {
+      "moment": "B10.m01",
+      "level": 2,
+      "event": "move.out_of_turn",
+      "scene": "story",
+      "setOff": true,
+      "eventTick": 5921,
+      "beingSaid": {
+        "id": "D2.29",
+        "moment": "D2.m02",
+        "level": 3,
+        "startTick": 5899,
+        "endTick": 6211
+      },
+      "firstLine": {
+        "id": "B10.01",
+        "startTick": 6211
+      },
+      "secondsFromTheEvent": 4.83,
+      "secondsFromTheEndOfTheLineBeingSaid": 0,
+      "saidBetween": [],
+      "restSaidAfterwards": [
+        "D2.30",
+        "D2.31",
+        "D2.32",
+        "D2.33",
+        "D2.r02",
+        "D2.34",
+        "D2.35",
+        "D2.36",
+        "D2.37",
+        "D2.38",
+        "D2.39",
+        "D2.40",
+        "D2.41"
+      ],
+      "stopped": [],
+      "notes": []
+    },
+    {
+      "moment": "B12.m03",
+      "level": 2,
+      "event": "keys.won",
+      "scene": "quiet",
+      "setOff": true,
+      "eventTick": 2223,
+      "beingSaid": null,
+      "firstLine": {
+        "id": "B12.12",
+        "startTick": 2223
+      },
+      "secondsFromTheEvent": 0,
+      "secondsFromTheEndOfTheLineBeingSaid": null,
+      "saidBetween": [],
+      "restSaidAfterwards": [],
+      "stopped": [],
+      "notes": []
+    },
+    {
+      "moment": "B12.m03",
+      "level": 2,
+      "event": "keys.won",
+      "scene": "exchange",
+      "setOff": true,
+      "eventTick": 2227,
+      "beingSaid": {
+        "id": "C2.03",
+        "moment": "C2.m02",
+        "level": 2,
+        "startTick": 2223,
+        "endTick": 2391
+      },
+      "firstLine": {
+        "id": "B12.12",
+        "startTick": 2391
+      },
+      "secondsFromTheEvent": 2.73,
+      "secondsFromTheEndOfTheLineBeingSaid": 0,
+      "saidBetween": [],
+      "restSaidAfterwards": [],
+      "stopped": [],
+      "notes": [
+        "C2.m02: cut into by B12.m03, whose first line lands \"cuts in\": what was not yet said of it is dropped for the night"
+      ]
+    },
+    {
+      "moment": "B12.m03",
+      "level": 2,
+      "event": "keys.won",
+      "scene": "story",
+      "setOff": true,
+      "eventTick": 5921,
+      "beingSaid": {
+        "id": "D2.29",
+        "moment": "D2.m02",
+        "level": 3,
+        "startTick": 5899,
+        "endTick": 6211
+      },
+      "firstLine": {
+        "id": "B12.12",
+        "startTick": 6211
+      },
+      "secondsFromTheEvent": 4.83,
+      "secondsFromTheEndOfTheLineBeingSaid": 0,
+      "saidBetween": [],
+      "restSaidAfterwards": [
+        "D2.30",
+        "D2.31",
+        "D2.32",
+        "D2.33",
+        "D2.r02",
+        "D2.34",
+        "D2.35",
+        "D2.36",
+        "D2.37",
+        "D2.38",
+        "D2.39",
+        "D2.40",
+        "D2.41"
+      ],
+      "stopped": [],
+      "notes": []
+    },
+    {
+      "moment": "B13.m01",
+      "level": 2,
+      "event": "player.shows",
+      "scene": "quiet",
+      "setOff": true,
+      "eventTick": 2223,
+      "beingSaid": null,
+      "firstLine": {
+        "id": "B13.01",
+        "startTick": 2223
+      },
+      "secondsFromTheEvent": 0,
+      "secondsFromTheEndOfTheLineBeingSaid": null,
+      "saidBetween": [],
+      "restSaidAfterwards": [],
+      "stopped": [],
+      "notes": []
+    },
+    {
+      "moment": "B13.m01",
+      "level": 2,
+      "event": "player.shows",
+      "scene": "exchange",
+      "setOff": true,
+      "eventTick": 2227,
+      "beingSaid": {
+        "id": "C2.03",
+        "moment": "C2.m02",
+        "level": 2,
+        "startTick": 2223,
+        "endTick": 2391
+      },
+      "firstLine": {
+        "id": "B13.01",
+        "startTick": 2391
+      },
+      "secondsFromTheEvent": 2.73,
+      "secondsFromTheEndOfTheLineBeingSaid": 0,
+      "saidBetween": [],
+      "restSaidAfterwards": [],
+      "stopped": [],
+      "notes": [
+        "C2.m02: cut into by B13.m01, whose first line lands \"cuts in\": what was not yet said of it is dropped for the night"
+      ]
+    },
+    {
+      "moment": "B13.m01",
+      "level": 2,
+      "event": "player.shows",
+      "scene": "story",
+      "setOff": true,
+      "eventTick": 5921,
+      "beingSaid": {
+        "id": "D2.29",
+        "moment": "D2.m02",
+        "level": 3,
+        "startTick": 5899,
+        "endTick": 6211
+      },
+      "firstLine": {
+        "id": "B13.01",
+        "startTick": 6211
+      },
+      "secondsFromTheEvent": 4.83,
+      "secondsFromTheEndOfTheLineBeingSaid": 0,
+      "saidBetween": [],
+      "restSaidAfterwards": [
+        "D2.30",
+        "D2.31",
+        "D2.32",
+        "D2.33",
+        "D2.r02",
+        "D2.34",
+        "D2.35",
+        "D2.36",
+        "D2.37",
+        "D2.38",
+        "D2.39",
+        "D2.40",
+        "D2.41"
+      ],
+      "stopped": [],
+      "notes": []
+    },
+    {
+      "moment": "C1.m03",
+      "level": 2,
+      "event": "drink.bottle",
+      "scene": "quiet",
+      "setOff": true,
+      "eventTick": 2223,
+      "beingSaid": null,
+      "firstLine": {
+        "id": "C1.07",
+        "startTick": 2223
+      },
+      "secondsFromTheEvent": 0,
+      "secondsFromTheEndOfTheLineBeingSaid": null,
+      "saidBetween": [],
+      "restSaidAfterwards": [],
+      "stopped": [],
+      "notes": []
+    },
+    {
+      "moment": "C1.m03",
+      "level": 2,
+      "event": "drink.bottle",
+      "scene": "exchange",
+      "setOff": true,
+      "eventTick": 2227,
+      "beingSaid": {
+        "id": "C2.03",
+        "moment": "C2.m02",
+        "level": 2,
+        "startTick": 2223,
+        "endTick": 2391
+      },
+      "firstLine": {
+        "id": "C1.07",
+        "startTick": 2391
+      },
+      "secondsFromTheEvent": 2.73,
+      "secondsFromTheEndOfTheLineBeingSaid": 0,
+      "saidBetween": [],
+      "restSaidAfterwards": [],
+      "stopped": [],
+      "notes": [
+        "C2.m02: cut into by C1.m03, whose first line lands \"cuts in\": what was not yet said of it is dropped for the night"
+      ]
+    },
+    {
+      "moment": "C1.m03",
+      "level": 2,
+      "event": "drink.bottle",
+      "scene": "story",
+      "setOff": true,
+      "eventTick": 5921,
+      "beingSaid": {
+        "id": "D2.29",
+        "moment": "D2.m02",
+        "level": 3,
+        "startTick": 5899,
+        "endTick": 6211
+      },
+      "firstLine": {
+        "id": "C1.07",
+        "startTick": 6211
+      },
+      "secondsFromTheEvent": 4.83,
+      "secondsFromTheEndOfTheLineBeingSaid": 0,
+      "saidBetween": [],
+      "restSaidAfterwards": [
+        "D2.30",
+        "D2.31",
+        "D2.32",
+        "D2.33",
+        "D2.r02",
+        "D2.34",
+        "D2.35",
+        "D2.36",
+        "D2.37",
+        "D2.38",
+        "D2.39",
+        "D2.40",
+        "D2.41"
+      ],
+      "stopped": [],
+      "notes": []
+    },
+    {
+      "moment": "C2.m02",
+      "level": 2,
+      "event": "pour.overfill",
+      "scene": "quiet",
+      "setOff": true,
+      "eventTick": 2223,
+      "beingSaid": null,
+      "firstLine": {
+        "id": "C2.03",
+        "startTick": 2223
+      },
+      "secondsFromTheEvent": 0,
+      "secondsFromTheEndOfTheLineBeingSaid": null,
+      "saidBetween": [],
+      "restSaidAfterwards": [],
+      "stopped": [],
+      "notes": []
+    },
+    {
+      "moment": "C2.m02",
+      "level": 2,
+      "event": "pour.overfill",
+      "scene": "exchange",
+      "setOff": true,
+      "eventTick": 2227,
+      "beingSaid": {
+        "id": "C8.01",
+        "moment": "C8.m01",
+        "level": 2,
+        "startTick": 2223,
+        "endTick": 2347
+      },
+      "firstLine": {
+        "id": "C2.03",
+        "startTick": 2347
+      },
+      "secondsFromTheEvent": 2,
+      "secondsFromTheEndOfTheLineBeingSaid": 0,
+      "saidBetween": [],
+      "restSaidAfterwards": [],
+      "stopped": [],
+      "notes": [
+        "C8.m01: cut into by C2.m02, whose first line lands \"cuts in\": what was not yet said of it is dropped for the night"
+      ]
+    },
+    {
+      "moment": "C2.m02",
+      "level": 2,
+      "event": "pour.overfill",
+      "scene": "story",
+      "setOff": true,
+      "eventTick": 5921,
+      "beingSaid": {
+        "id": "D2.29",
+        "moment": "D2.m02",
+        "level": 3,
+        "startTick": 5899,
+        "endTick": 6211
+      },
+      "firstLine": {
+        "id": "C2.03",
+        "startTick": 6211
+      },
+      "secondsFromTheEvent": 4.83,
+      "secondsFromTheEndOfTheLineBeingSaid": 0,
+      "saidBetween": [],
+      "restSaidAfterwards": [
+        "D2.30",
+        "D2.31",
+        "D2.32",
+        "D2.33",
+        "D2.r02",
+        "D2.34",
+        "D2.35",
+        "D2.36",
+        "D2.37",
+        "D2.38",
+        "D2.39",
+        "D2.40",
+        "D2.41"
+      ],
+      "stopped": [],
+      "notes": []
+    },
+    {
+      "moment": "C5.m02",
+      "level": 2,
+      "event": "glass.over",
+      "scene": "quiet",
+      "setOff": true,
+      "eventTick": 2223,
+      "beingSaid": null,
+      "firstLine": {
+        "id": "C5.04",
+        "startTick": 2223
+      },
+      "secondsFromTheEvent": 0,
+      "secondsFromTheEndOfTheLineBeingSaid": null,
+      "saidBetween": [],
+      "restSaidAfterwards": [],
+      "stopped": [],
+      "notes": []
+    },
+    {
+      "moment": "C5.m02",
+      "level": 2,
+      "event": "glass.over",
+      "scene": "exchange",
+      "setOff": true,
+      "eventTick": 2227,
+      "beingSaid": {
+        "id": "C2.03",
+        "moment": "C2.m02",
+        "level": 2,
+        "startTick": 2223,
+        "endTick": 2391
+      },
+      "firstLine": {
+        "id": "C5.04",
+        "startTick": 2391
+      },
+      "secondsFromTheEvent": 2.73,
+      "secondsFromTheEndOfTheLineBeingSaid": 0,
+      "saidBetween": [],
+      "restSaidAfterwards": [],
+      "stopped": [],
+      "notes": [
+        "C2.m02: cut into by C5.m02, whose first line lands \"cuts in\": what was not yet said of it is dropped for the night"
+      ]
+    },
+    {
+      "moment": "C5.m02",
+      "level": 2,
+      "event": "glass.over",
+      "scene": "story",
+      "setOff": true,
+      "eventTick": 5921,
+      "beingSaid": {
+        "id": "D2.29",
+        "moment": "D2.m02",
+        "level": 3,
+        "startTick": 5899,
+        "endTick": 6211
+      },
+      "firstLine": {
+        "id": "C5.04",
+        "startTick": 6211
+      },
+      "secondsFromTheEvent": 4.83,
+      "secondsFromTheEndOfTheLineBeingSaid": 0,
+      "saidBetween": [],
+      "restSaidAfterwards": [
+        "D2.30",
+        "D2.31",
+        "D2.32",
+        "D2.33",
+        "D2.r02",
+        "D2.34",
+        "D2.35",
+        "D2.36",
+        "D2.37",
+        "D2.38",
+        "D2.39",
+        "D2.40",
+        "D2.41"
+      ],
+      "stopped": [],
+      "notes": []
+    },
+    {
+      "moment": "C5.m04",
+      "level": 2,
+      "event": "glass.over",
+      "scene": "quiet",
+      "setOff": true,
+      "eventTick": 2223,
+      "beingSaid": null,
+      "firstLine": {
+        "id": "C5.06",
+        "startTick": 2223
+      },
+      "secondsFromTheEvent": 0,
+      "secondsFromTheEndOfTheLineBeingSaid": null,
+      "saidBetween": [],
+      "restSaidAfterwards": [],
+      "stopped": [],
+      "notes": []
+    },
+    {
+      "moment": "C5.m04",
+      "level": 2,
+      "event": "glass.over",
+      "scene": "exchange",
+      "setOff": true,
+      "eventTick": 2227,
+      "beingSaid": {
+        "id": "C2.03",
+        "moment": "C2.m02",
+        "level": 2,
+        "startTick": 2223,
+        "endTick": 2391
+      },
+      "firstLine": {
+        "id": "C5.06",
+        "startTick": 2391
+      },
+      "secondsFromTheEvent": 2.73,
+      "secondsFromTheEndOfTheLineBeingSaid": 0,
+      "saidBetween": [],
+      "restSaidAfterwards": [],
+      "stopped": [],
+      "notes": [
+        "C2.m02: cut into by C5.m04, whose first line lands \"cuts in\": what was not yet said of it is dropped for the night"
+      ]
+    },
+    {
+      "moment": "C5.m04",
+      "level": 2,
+      "event": "glass.over",
+      "scene": "story",
+      "setOff": true,
+      "eventTick": 5921,
+      "beingSaid": {
+        "id": "D2.29",
+        "moment": "D2.m02",
+        "level": 3,
+        "startTick": 5899,
+        "endTick": 6211
+      },
+      "firstLine": {
+        "id": "C5.06",
+        "startTick": 6211
+      },
+      "secondsFromTheEvent": 4.83,
+      "secondsFromTheEndOfTheLineBeingSaid": 0,
+      "saidBetween": [],
+      "restSaidAfterwards": [
+        "D2.30",
+        "D2.31",
+        "D2.32",
+        "D2.33",
+        "D2.r02",
+        "D2.34",
+        "D2.35",
+        "D2.36",
+        "D2.37",
+        "D2.38",
+        "D2.39",
+        "D2.40",
+        "D2.41"
+      ],
+      "stopped": [],
+      "notes": []
+    },
+    {
+      "moment": "C6.m05",
+      "level": 2,
+      "event": "peanut.in_glass",
+      "scene": "quiet",
+      "setOff": true,
+      "eventTick": 2223,
+      "beingSaid": null,
+      "firstLine": {
+        "id": "C6.19",
+        "startTick": 2223
+      },
+      "secondsFromTheEvent": 0,
+      "secondsFromTheEndOfTheLineBeingSaid": null,
+      "saidBetween": [],
+      "restSaidAfterwards": [],
+      "stopped": [],
+      "notes": []
+    },
+    {
+      "moment": "C6.m05",
+      "level": 2,
+      "event": "peanut.in_glass",
+      "scene": "exchange",
+      "setOff": true,
+      "eventTick": 2227,
+      "beingSaid": {
+        "id": "C2.03",
+        "moment": "C2.m02",
+        "level": 2,
+        "startTick": 2223,
+        "endTick": 2391
+      },
+      "firstLine": {
+        "id": "C6.19",
+        "startTick": 2391
+      },
+      "secondsFromTheEvent": 2.73,
+      "secondsFromTheEndOfTheLineBeingSaid": 0,
+      "saidBetween": [],
+      "restSaidAfterwards": [],
+      "stopped": [],
+      "notes": [
+        "C2.m02: cut into by C6.m05, whose first line lands \"cuts in\": what was not yet said of it is dropped for the night"
+      ]
+    },
+    {
+      "moment": "C6.m05",
+      "level": 2,
+      "event": "peanut.in_glass",
+      "scene": "story",
+      "setOff": true,
+      "eventTick": 5921,
+      "beingSaid": {
+        "id": "D2.29",
+        "moment": "D2.m02",
+        "level": 3,
+        "startTick": 5899,
+        "endTick": 6211
+      },
+      "firstLine": {
+        "id": "C6.19",
+        "startTick": 6211
+      },
+      "secondsFromTheEvent": 4.83,
+      "secondsFromTheEndOfTheLineBeingSaid": 0,
+      "saidBetween": [],
+      "restSaidAfterwards": [
+        "D2.30",
+        "D2.31",
+        "D2.32",
+        "D2.33",
+        "D2.r02",
+        "D2.34",
+        "D2.35",
+        "D2.36",
+        "D2.37",
+        "D2.38",
+        "D2.39",
+        "D2.40",
+        "D2.41"
+      ],
+      "stopped": [],
+      "notes": []
+    },
+    {
+      "moment": "C8.m01",
+      "level": 2,
+      "event": "lamp.out",
+      "scene": "quiet",
+      "setOff": true,
+      "eventTick": 2223,
+      "beingSaid": null,
+      "firstLine": {
+        "id": "C8.01",
+        "startTick": 2223
+      },
+      "secondsFromTheEvent": 0,
+      "secondsFromTheEndOfTheLineBeingSaid": null,
+      "saidBetween": [],
+      "restSaidAfterwards": [],
+      "stopped": [],
+      "notes": []
+    },
+    {
+      "moment": "C8.m01",
+      "level": 2,
+      "event": "lamp.out",
+      "scene": "exchange",
+      "setOff": true,
+      "eventTick": 2227,
+      "beingSaid": {
+        "id": "C2.03",
+        "moment": "C2.m02",
+        "level": 2,
+        "startTick": 2223,
+        "endTick": 2391
+      },
+      "firstLine": {
+        "id": "C8.01",
+        "startTick": 2391
+      },
+      "secondsFromTheEvent": 2.73,
+      "secondsFromTheEndOfTheLineBeingSaid": 0,
+      "saidBetween": [],
+      "restSaidAfterwards": [],
+      "stopped": [],
+      "notes": [
+        "C2.m02: cut into by C8.m01, whose first line lands \"cuts in\": what was not yet said of it is dropped for the night"
+      ]
+    },
+    {
+      "moment": "C8.m01",
+      "level": 2,
+      "event": "lamp.out",
+      "scene": "story",
+      "setOff": true,
+      "eventTick": 5921,
+      "beingSaid": {
+        "id": "D2.29",
+        "moment": "D2.m02",
+        "level": 3,
+        "startTick": 5899,
+        "endTick": 6211
+      },
+      "firstLine": {
+        "id": "C8.01",
+        "startTick": 6211
+      },
+      "secondsFromTheEvent": 4.83,
+      "secondsFromTheEndOfTheLineBeingSaid": 0,
+      "saidBetween": [],
+      "restSaidAfterwards": [
+        "D2.30",
+        "D2.31",
+        "D2.32",
+        "D2.33",
+        "D2.r02",
+        "D2.34",
+        "D2.35",
+        "D2.36",
+        "D2.37",
+        "D2.38",
+        "D2.39",
+        "D2.40",
+        "D2.41"
+      ],
+      "stopped": [],
+      "notes": []
+    },
+    {
+      "moment": "E5.m02",
+      "level": 3,
+      "event": "lamp.reach",
+      "scene": "quiet",
+      "setOff": true,
+      "eventTick": 5823,
+      "beingSaid": null,
+      "firstLine": {
+        "id": "E5.04",
+        "startTick": 5861
+      },
+      "secondsFromTheEvent": 0.63,
+      "secondsFromTheEndOfTheLineBeingSaid": null,
+      "saidBetween": [],
+      "restSaidAfterwards": [],
+      "stopped": [],
+      "notes": []
+    },
+    {
+      "moment": "E5.m02",
+      "level": 3,
+      "event": "lamp.reach",
+      "scene": "exchange",
+      "setOff": false,
+      "why": "its line was not said",
+      "eventTick": 5865,
+      "beingSaid": {
+        "id": "C2.03",
+        "moment": "C2.m02",
+        "level": 2,
+        "startTick": 5861,
+        "endTick": 6029
+      },
+      "notes": [
+        "E5.m02: waited too long, went stale and was dropped (rule 1)"
+      ],
+      "stopped": []
+    },
+    {
+      "moment": "E5.m02",
+      "level": 3,
+      "event": "lamp.reach",
+      "scene": "story",
+      "setOff": false,
+      "why": "its line was not said",
+      "eventTick": 9507,
+      "beingSaid": {
+        "id": "D2.29",
+        "moment": "D2.m02",
+        "level": 3,
+        "startTick": 9485,
+        "endTick": 9797
+      },
+      "notes": [
+        "E5.m02: waited too long, went stale and was dropped (rule 1)"
+      ],
+      "stopped": []
+    }
+  ]
+}

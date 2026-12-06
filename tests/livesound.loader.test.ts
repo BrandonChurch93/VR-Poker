@@ -247,12 +247,12 @@ describe("the list's timing of a voice line, handed through as the list carries 
       }
       withTiming++;
       words += item.timing.words.length;
-      // The join's loader hands a line's `wordlessStart` through (its 8ab11413, B856 (6)); this branch's does not yet.
-      // Where the loader hands it through, the test names seven fields; where it does not, six. Every number
-      // expected is the list's own; only whether the seventh field is expected is read off what the loader gave
-      // (the lead's mail B1109 (1), Dec 5, 2026). The join names it outright once this branch holds 8ab11413.
+      // The join's loader hands a line's `wordlessStart` through (its 8ab11413, B856 (6)). On the join the field is
+      // named outright: where the list's row carries `timing.wordlessStart`, the loader's result must carry it with
+      // the list's own numbers; where the row has none, six fields and no seventh (the lead's mail B1125 (1),
+      // Dec 5, 2026). The sound's branch keeps its both-trees form (9414b9ef) until it holds 8ab11413.
       const ws = (item.timing as { wordlessStart?: { start: number; end: number; heard: string } }).wordlessStart;
-      const handed = Boolean(ws) && Boolean((got as { wordlessStart?: unknown } | undefined)?.wordlessStart);
+      const handed = Boolean(ws);
       expect(got).toEqual({ passed: item.timing.passed, state: item.timing.state, by: item.timing.by, sound: item.timing.sound, firstWordAfterSound: item.timing.firstWordAfterSound, words: item.timing.words, ...(handed && ws ? { wordlessStart: { start: ws.start, end: ws.end, heard: ws.heard } } : {}) });
     }
     expect(problems.filter((p) => p.includes("timing") || p.includes("word"))).toEqual([]);

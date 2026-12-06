@@ -1,0 +1,100 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/hands.sleeve-end.test.ts > the end of a sleeve from the seat > no point of a sleeve's cap is inside the frame at 4:3, 16:9 and 21:9, at rest, holding and at the farthest knock, both hands, both tiers
+[sleeve-end] the nearest a cap comes to the frame: 0.354 of the frame's half (rough left, a chip carried over the pot, 4:3); 0 is the edge, above 0 shows
+[sleeve-end] by pose (the nearest of both hands, both tiers, three shapes of frame): at rest -1.366; holding the fan up to look -0.517; holding the fan to the men -0.251; holding a glass over the felt -0.976; the farthest knock, raised 0.345; the farthest knock, struck 0.212; a chip carried over the pot 0.354; the watch raised to read -0.931
+
+ ❯  unit  tests/hands.sleeve-end.test.ts (3 tests | 3 failed) 334ms
+     × the built sleeves end where the library says, and their caps are no wider than it says 5ms
+     × no point of a sleeve's cap is inside the frame at 4:3, 16:9 and 21:9, at rest, holding and at the farthest knock, both hands, both tiers 122ms
+     × the cap the library reckons is the cap the files have, to 3 mm, and a straight sleeve is told apart from an aimed one 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/hands.sleeve-end.test.ts > the end of a sleeve from the seat > the built sleeves end where the library says, and their caps are no wider than it says
+AssertionError: rough left: the sleeve's end, metres from the wrist (0.2850): expected 0.2350000035762787 to be less than or equal to 0.002
+ ❯ tests/hands.sleeve-end.test.ts:130:121
+    128|     for (const [name, r] of rigs) {
+    129|       expect(r.cap.index.length, `${name}: points in the cap`).toBeGre…
+    130|       expect(Math.abs(r.farZ - SLEEVE.endM), `${name}: the sleeve's en…
+       |                                                                                                                         ^
+    131|       expect(r.halfWide, `${name}: the cap's half width`).toBeLessThan…
+    132|       expect(r.halfDeep, `${name}: the cap's half depth`).toBeLessThan…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL   unit  tests/hands.sleeve-end.test.ts > the end of a sleeve from the seat > no point of a sleeve's cap is inside the frame at 4:3, 16:9 and 21:9, at rest, holding and at the farthest knock, both hands, both tiers
+AssertionError: caps that show, or come within 2 % of the frame's edge: expected [ …(36) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "rough left, the farthest knock, raised, 4:3: 0.345",
++   "rough left, the farthest knock, raised, 16:9: 0.345",
++   "rough left, the farthest knock, raised, 21:9: 0.345",
++   "rough left, the farthest knock, struck, 4:3: 0.212",
++   "rough left, the farthest knock, struck, 16:9: 0.212",
++   "rough left, the farthest knock, struck, 21:9: 0.212",
++   "rough left, a chip carried over the pot, 4:3: 0.354",
++   "rough left, a chip carried over the pot, 16:9: 0.354",
++   "rough left, a chip carried over the pot, 21:9: 0.354",
++   "rough right, the farthest knock, raised, 4:3: 0.325",
++   "rough right, the farthest knock, raised, 16:9: 0.325",
++   "rough right, the farthest knock, raised, 21:9: 0.325",
++   "rough right, the farthest knock, struck, 4:3: 0.192",
++   "rough right, the farthest knock, struck, 16:9: 0.192",
++   "rough right, the farthest knock, struck, 21:9: 0.192",
++   "rough right, a chip carried over the pot, 4:3: 0.336",
++   "rough right, a chip carried over the pot, 16:9: 0.336",
++   "rough right, a chip carried over the pot, 21:9: 0.336",
++   "film left, the farthest knock, raised, 4:3: 0.345",
++   "film left, the farthest knock, raised, 16:9: 0.345",
++   "film left, the farthest knock, raised, 21:9: 0.345",
++   "film left, the farthest knock, struck, 4:3: 0.212",
++   "film left, the farthest knock, struck, 16:9: 0.212",
++   "film left, the farthest knock, struck, 21:9: 0.212",
++   "film left, a chip carried over the pot, 4:3: 0.354",
++   "film left, a chip carried over the pot, 16:9: 0.354",
++   "film left, a chip carried over the pot, 21:9: 0.354",
++   "film right, the farthest knock, raised, 4:3: 0.325",
++   "film right, the farthest knock, raised, 16:9: 0.325",
++   "film right, the farthest knock, raised, 21:9: 0.325",
++   "film right, the farthest knock, struck, 4:3: 0.192",
++   "film right, the farthest knock, struck, 16:9: 0.192",
++   "film right, the farthest knock, struck, 21:9: 0.192",
++   "film right, a chip carried over the pot, 4:3: 0.336",
++   "film right, a chip carried over the pot, 16:9: 0.336",
++   "film right, a chip carried over the pot, 21:9: 0.336",
++ ]
+
+ ❯ tests/hands.sleeve-end.test.ts:165:76
+    163|     console.log(`[sleeve-end] the nearest a cap comes to the frame: ${…
+    164|     console.log(`[sleeve-end] by pose (the nearest of both hands, both…
+    165|     expect(seen, "caps that show, or come within 2 % of the frame's ed…
+       |                                                                            ^
+    166|   });
+    167|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL   unit  tests/hands.sleeve-end.test.ts > the end of a sleeve from the seat > the cap the library reckons is the cap the files have, to 3 mm, and a straight sleeve is told apart from an aimed one
+AssertionError: rough left, aimed: the cap's middle, built against reckoned: expected 0.23500736403322803 to be less than or equal to 0.006
+ ❯ tests/hands.sleeve-end.test.ts:182:125
+    180|         const reckoned = sleeveEnd(wrist, forearm).middle;
+    181|         // the cap's own middle is 2 mm to the palm's side of the slee…
+    182|         expect(mid.distanceTo(new THREE.Vector3(...reckoned)), `${name…
+       |                                                                                                                             ^
+    183|       }
+    184|       // with nothing given, the library aims it
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  04:39:41
+   Duration  1.12s (transform 385ms, setup 0ms, import 584ms, tests 334ms, environment 0ms)
+

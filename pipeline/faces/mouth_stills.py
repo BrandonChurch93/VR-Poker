@@ -8,8 +8,9 @@ the mouth from the front, no perspective):
 
   <file>.png   the lit still (Cycles)
   <file>.npz   for every pixel of that still, WHICH PART of the head is in front there (0 skin,
-               1 upper teeth, 2 lower teeth, 3 tongue, 4 gums, 5 the dark inside of the mouth, by the
-               head file's own point attribute `_PART`; 10 the cigar; 255 nothing) and how far back
+               1 upper teeth, 2 lower teeth, 3 tongue, 4 gums, 5 the dark inside of the mouth,
+               6–10 merged rough head parts, by the head file's own point attribute `_PART`;
+               200 the cigar; 255 nothing) and how far back
                it lies, in metres. Found by one ray a pixel against the posed mesh. No picture is
                judged: these are counts.
 
@@ -171,7 +172,7 @@ for still in job["stills"]:
                 hit2 = tree_cigar.ray_cast(to_cigar @ start, to_cigar.to_3x3() @ back)
                 if hit2[0] is not None and (best is None or hit2[3] < best):
                     best = hit2[3]
-                    part[r, c] = 10
+                    part[r, c] = 200
             if best is not None:
                 depth[r, c] = best - 0.5                         # metres behind the mouth's middle (less: nearer the camera)
     np.savez_compressed(still["file"] + ".npz", part=part, depth=depth)

@@ -1,0 +1,862 @@
+{
+ "generated": "vince_front.seed42.glb",
+ "mine": "mine_929f7b60.film.glb",
+ "placement": {
+  "how": "five marked points read by one rule off both heads (nose tip, the point under the nose where the profile has fallen back to the lip, the chin's under edge where the profile breaks back to the neck, all on the middle profile; the two ears' outermost points); least-squares scale, turn and shift, no mirror",
+  "scale": 0.28617416293760095,
+  "turnDegrees": 0.680658330415723,
+  "restMm": {
+   "noseTip": 7.96,
+   "subnasale": 20.68,
+   "chinBreak": 11.96,
+   "earOuterLeft": 10.95,
+   "earOuterRight": 10.02
+  },
+  "marksMineMm": {
+   "noseTip": [
+    0.0,
+    -100.5,
+    -66.7
+   ],
+   "subnasale": [
+    0.0,
+    -69.3,
+    -86.6
+   ],
+   "chinBreak": [
+    0.0,
+    -27.8,
+    -187.2
+   ],
+   "earOuterLeft": [
+    144.4,
+    158.7,
+    -12.0
+   ],
+   "earOuterRight": [
+    -144.4,
+    156.5,
+    -9.2
+   ]
+  },
+  "marksGeneratedOwnUnits": {
+   "noseTip": [
+    0.0,
+    -0.6293,
+    -0.022
+   ],
+   "subnasale": [
+    0.0,
+    -0.4609,
+    -0.1217
+   ],
+   "chinBreak": [
+    0.0,
+    -0.4218,
+    -0.4953
+   ],
+   "earOuterLeft": [
+    0.5119,
+    0.2374,
+    0.1423
+   ],
+   "earOuterRight": [
+    -0.5454,
+    0.2328,
+    0.1546
+   ]
+  }
+ },
+ "outline": {
+  "rule": "points: every outline pixel of the sheet's own silhouette (the tile less its ground) between the head's top and a cut row above the collar, the pick left out; for each, the distance to the nearest outline pixel of the head's silhouette in the same picture frame; the share within 2 % of the head's height",
+  "headHeightMm": 375.8,
+  "within2PercentMm": 7.52,
+  "cuts": {
+   "front": {
+    "rowTop": 0,
+    "rowCut": 640,
+    "chinRow": 700,
+    "centreRow": 400,
+    "centreCol": 600,
+    "leaveOut": []
+   },
+   "side": {
+    "rowTop": 0,
+    "rowCut": 840,
+    "centreRow": 400,
+    "centreCol": 650,
+    "leaveOut": [
+     [
+      300,
+      695,
+      372,
+      738
+     ],
+     [
+      700,
+      730,
+      1200,
+      896
+     ]
+    ]
+   }
+  },
+  "front:mine": {
+   "points": 1340,
+   "shareWithin2Percent": 0.814,
+   "meanMm": 4.87,
+   "p95Mm": 9.79,
+   "sectorsWorstFirst": [
+    {
+     "sector": 0,
+     "fromDeg": 0,
+     "points": 125,
+     "meanSignedMm": 7.8,
+     "p95Mm": 10.4,
+     "shareWithin": 0.536
+    },
+    {
+     "sector": 11,
+     "fromDeg": 330,
+     "points": 109,
+     "meanSignedMm": 7.6,
+     "p95Mm": 10.4,
+     "shareWithin": 0.642
+    },
+    {
+     "sector": 10,
+     "fromDeg": 300,
+     "points": 127,
+     "meanSignedMm": 5.8,
+     "p95Mm": 10.1,
+     "shareWithin": 0.701
+    },
+    {
+     "sector": 5,
+     "fromDeg": 150,
+     "points": 122,
+     "meanSignedMm": 7.3,
+     "p95Mm": 10.0,
+     "shareWithin": 0.648
+    },
+    {
+     "sector": 7,
+     "fromDeg": 210,
+     "points": 127,
+     "meanSignedMm": 5.5,
+     "p95Mm": 9.8,
+     "shareWithin": 0.732
+    },
+    {
+     "sector": 6,
+     "fromDeg": 180,
+     "points": 112,
+     "meanSignedMm": 6.6,
+     "p95Mm": 8.8,
+     "shareWithin": 0.75
+    },
+    {
+     "sector": 1,
+     "fromDeg": 30,
+     "points": 137,
+     "meanSignedMm": 3.6,
+     "p95Mm": 7.6,
+     "shareWithin": 0.934
+    },
+    {
+     "sector": 4,
+     "fromDeg": 120,
+     "points": 139,
+     "meanSignedMm": 2.3,
+     "p95Mm": 6.1,
+     "shareWithin": 1.0
+    },
+    {
+     "sector": 3,
+     "fromDeg": 90,
+     "points": 149,
+     "meanSignedMm": -2.4,
+     "p95Mm": 4.6,
+     "shareWithin": 1.0
+    },
+    {
+     "sector": 8,
+     "fromDeg": 240,
+     "points": 22,
+     "meanSignedMm": 3.2,
+     "p95Mm": 4.3,
+     "shareWithin": 1.0
+    },
+    {
+     "sector": 9,
+     "fromDeg": 270,
+     "points": 23,
+     "meanSignedMm": 3.0,
+     "p95Mm": 4.3,
+     "shareWithin": 1.0
+    },
+    {
+     "sector": 2,
+     "fromDeg": 60,
+     "points": 148,
+     "meanSignedMm": 0.3,
+     "p95Mm": 3.1,
+     "shareWithin": 1.0
+    }
+   ]
+  },
+  "front:generated": {
+   "points": 1340,
+   "shareWithin2Percent": 0.134,
+   "meanMm": 14.35,
+   "p95Mm": 24.79,
+   "sectorsWorstFirst": [
+    {
+     "sector": 3,
+     "fromDeg": 90,
+     "points": 149,
+     "meanSignedMm": 23.4,
+     "p95Mm": 28.7,
+     "shareWithin": 0.0
+    },
+    {
+     "sector": 2,
+     "fromDeg": 60,
+     "points": 148,
+     "meanSignedMm": 22.3,
+     "p95Mm": 26.1,
+     "shareWithin": 0.0
+    },
+    {
+     "sector": 4,
+     "fromDeg": 120,
+     "points": 139,
+     "meanSignedMm": 15.4,
+     "p95Mm": 20.0,
+     "shareWithin": 0.0
+    },
+    {
+     "sector": 5,
+     "fromDeg": 150,
+     "points": 122,
+     "meanSignedMm": 13.7,
+     "p95Mm": 19.6,
+     "shareWithin": 0.0
+    },
+    {
+     "sector": 1,
+     "fromDeg": 30,
+     "points": 137,
+     "meanSignedMm": 14.1,
+     "p95Mm": 19.0,
+     "shareWithin": 0.0
+    },
+    {
+     "sector": 6,
+     "fromDeg": 180,
+     "points": 112,
+     "meanSignedMm": 14.1,
+     "p95Mm": 17.1,
+     "shareWithin": 0.0
+    },
+    {
+     "sector": 11,
+     "fromDeg": 330,
+     "points": 109,
+     "meanSignedMm": 12.6,
+     "p95Mm": 15.9,
+     "shareWithin": 0.0
+    },
+    {
+     "sector": 0,
+     "fromDeg": 0,
+     "points": 125,
+     "meanSignedMm": 11.4,
+     "p95Mm": 15.7,
+     "shareWithin": 0.12
+    },
+    {
+     "sector": 7,
+     "fromDeg": 210,
+     "points": 127,
+     "meanSignedMm": 9.0,
+     "p95Mm": 12.2,
+     "shareWithin": 0.252
+    },
+    {
+     "sector": 8,
+     "fromDeg": 240,
+     "points": 22,
+     "meanSignedMm": 10.8,
+     "p95Mm": 11.9,
+     "shareWithin": 0.0
+    },
+    {
+     "sector": 10,
+     "fromDeg": 300,
+     "points": 127,
+     "meanSignedMm": 5.7,
+     "p95Mm": 7.9,
+     "shareWithin": 0.858
+    },
+    {
+     "sector": 9,
+     "fromDeg": 270,
+     "points": 23,
+     "meanSignedMm": 6.3,
+     "p95Mm": 7.3,
+     "shareWithin": 1.0
+    }
+   ]
+  },
+  "side:mine": {
+   "points": 2005,
+   "shareWithin2Percent": 0.905,
+   "meanMm": 3.01,
+   "p95Mm": 12.69,
+   "sectorsWorstFirst": [
+    {
+     "sector": 9,
+     "fromDeg": 270,
+     "points": 42,
+     "meanSignedMm": 26.4,
+     "p95Mm": 31.6,
+     "shareWithin": 0.0
+    },
+    {
+     "sector": 10,
+     "fromDeg": 300,
+     "points": 166,
+     "meanSignedMm": 10.0,
+     "p95Mm": 25.0,
+     "shareWithin": 0.428
+    },
+    {
+     "sector": 8,
+     "fromDeg": 240,
+     "points": 176,
+     "meanSignedMm": 2.6,
+     "p95Mm": 12.5,
+     "shareWithin": 0.716
+    },
+    {
+     "sector": 7,
+     "fromDeg": 210,
+     "points": 281,
+     "meanSignedMm": -0.1,
+     "p95Mm": 5.7,
+     "shareWithin": 0.989
+    },
+    {
+     "sector": 4,
+     "fromDeg": 120,
+     "points": 191,
+     "meanSignedMm": -1.0,
+     "p95Mm": 3.1,
+     "shareWithin": 1.0
+    },
+    {
+     "sector": 6,
+     "fromDeg": 180,
+     "points": 209,
+     "meanSignedMm": 1.0,
+     "p95Mm": 2.8,
+     "shareWithin": 1.0
+    },
+    {
+     "sector": 0,
+     "fromDeg": 0,
+     "points": 158,
+     "meanSignedMm": -1.8,
+     "p95Mm": 2.4,
+     "shareWithin": 1.0
+    },
+    {
+     "sector": 11,
+     "fromDeg": 330,
+     "points": 149,
+     "meanSignedMm": -2.0,
+     "p95Mm": 2.4,
+     "shareWithin": 1.0
+    },
+    {
+     "sector": 1,
+     "fromDeg": 30,
+     "points": 137,
+     "meanSignedMm": -1.5,
+     "p95Mm": 2.1,
+     "shareWithin": 1.0
+    },
+    {
+     "sector": 2,
+     "fromDeg": 60,
+     "points": 160,
+     "meanSignedMm": -0.8,
+     "p95Mm": 1.8,
+     "shareWithin": 1.0
+    },
+    {
+     "sector": 3,
+     "fromDeg": 90,
+     "points": 185,
+     "meanSignedMm": -0.6,
+     "p95Mm": 1.5,
+     "shareWithin": 1.0
+    },
+    {
+     "sector": 5,
+     "fromDeg": 150,
+     "points": 151,
+     "meanSignedMm": 0.4,
+     "p95Mm": 1.4,
+     "shareWithin": 1.0
+    }
+   ]
+  },
+  "side:generated": {
+   "points": 2005,
+   "shareWithin2Percent": 0.391,
+   "meanMm": 17.62,
+   "p95Mm": 37.71,
+   "sectorsWorstFirst": [
+    {
+     "sector": 0,
+     "fromDeg": 0,
+     "points": 158,
+     "meanSignedMm": 37.5,
+     "p95Mm": 38.3,
+     "shareWithin": 0.0
+    },
+    {
+     "sector": 1,
+     "fromDeg": 30,
+     "points": 137,
+     "meanSignedMm": 36.6,
+     "p95Mm": 38.2,
+     "shareWithin": 0.0
+    },
+    {
+     "sector": 11,
+     "fromDeg": 330,
+     "points": 149,
+     "meanSignedMm": 35.8,
+     "p95Mm": 37.8,
+     "shareWithin": 0.0
+    },
+    {
+     "sector": 2,
+     "fromDeg": 60,
+     "points": 160,
+     "meanSignedMm": 32.2,
+     "p95Mm": 33.9,
+     "shareWithin": 0.0
+    },
+    {
+     "sector": 3,
+     "fromDeg": 90,
+     "points": 185,
+     "meanSignedMm": 27.4,
+     "p95Mm": 33.1,
+     "shareWithin": 0.0
+    },
+    {
+     "sector": 10,
+     "fromDeg": 300,
+     "points": 166,
+     "meanSignedMm": 12.3,
+     "p95Mm": 31.0,
+     "shareWithin": 0.458
+    },
+    {
+     "sector": 8,
+     "fromDeg": 240,
+     "points": 176,
+     "meanSignedMm": 12.2,
+     "p95Mm": 23.4,
+     "shareWithin": 0.358
+    },
+    {
+     "sector": 4,
+     "fromDeg": 120,
+     "points": 191,
+     "meanSignedMm": 0.0,
+     "p95Mm": 16.8,
+     "shareWithin": 0.534
+    },
+    {
+     "sector": 9,
+     "fromDeg": 270,
+     "points": 42,
+     "meanSignedMm": 12.1,
+     "p95Mm": 15.8,
+     "shareWithin": 0.071
+    },
+    {
+     "sector": 7,
+     "fromDeg": 210,
+     "points": 281,
+     "meanSignedMm": -5.3,
+     "p95Mm": 12.8,
+     "shareWithin": 0.648
+    },
+    {
+     "sector": 6,
+     "fromDeg": 180,
+     "points": 209,
+     "meanSignedMm": 1.3,
+     "p95Mm": 6.7,
+     "shareWithin": 0.99
+    },
+    {
+     "sector": 5,
+     "fromDeg": 150,
+     "points": 151,
+     "meanSignedMm": -1.8,
+     "p95Mm": 6.3,
+     "shareWithin": 0.993
+    }
+   ]
+  }
+ },
+ "againstGenerated": {
+  "how": "from each point of my head in the region to the nearest of 900,000 points spread evenly over the generated surface (so no distance is over-read by more than about a millimetre); signed + where my point lies outside the generated surface, - inside",
+  "regions": {
+   "skull (hair and forehead skin above the brows, z > 45 mm, ears out)": {
+    "points": 2434,
+    "meanMm": 16.3,
+    "p95Mm": 38.6,
+    "meanSignedMm": -14.6,
+    "shareOutside": 0.17
+   },
+   "hair's outline (hair points on my silhouette from the front or the side)": {
+    "points": 720,
+    "meanMm": 19.4,
+    "p95Mm": 38.8,
+    "meanSignedMm": -14.7,
+    "shareOutside": 0.24
+   },
+   "ears (skin with |x| > 118 mm)": {
+    "points": 358,
+    "meanMm": 6.5,
+    "p95Mm": 14.2,
+    "meanSignedMm": -4.4,
+    "shareOutside": 0.27
+   },
+   "nape (hair and skin behind y 120 mm, z -220 to -90 mm)": {
+    "points": 1053,
+    "meanMm": 12.6,
+    "p95Mm": 35.3,
+    "meanSignedMm": 3.0,
+    "shareOutside": 0.73
+   },
+   "jaw (skin, z -200 to -130 mm, in front of y 50 mm)": {
+    "points": 537,
+    "meanMm": 5.8,
+    "p95Mm": 10.3,
+    "meanSignedMm": -0.6,
+    "shareOutside": 0.44
+   },
+   "brow ridge (skin and brows, z 15 to 50 mm, |x| < 100 mm, in front of y -20 mm)": {
+    "points": 885,
+    "meanMm": 4.2,
+    "p95Mm": 10.6,
+    "meanSignedMm": 1.6,
+    "shareOutside": 0.56
+   }
+  }
+ },
+ "shrunkAboutTheNoseTip": {
+  "note": "the generated shape as placed by the marks, then made smaller about the nose tip by a factor; the factor with the highest front share is taken and (b) is read again there",
+  "sweep": {
+   "0.88": {
+    "front": {
+     "shareWithin2Percent": 0.89,
+     "meanMm": 4.83,
+     "p95Mm": 8.32
+    },
+    "side": {
+     "shareWithin2Percent": 0.798,
+     "meanMm": 5.22,
+     "p95Mm": 10.42
+    }
+   },
+   "0.9": {
+    "front": {
+     "shareWithin2Percent": 1.0,
+     "meanMm": 2.19,
+     "p95Mm": 4.41
+    },
+    "side": {
+     "shareWithin2Percent": 0.908,
+     "meanMm": 3.3,
+     "p95Mm": 9.74
+    }
+   },
+   "0.92": {
+    "front": {
+     "shareWithin2Percent": 0.989,
+     "meanMm": 2.22,
+     "p95Mm": 5.23
+    },
+    "side": {
+     "shareWithin2Percent": 0.698,
+     "meanMm": 5.54,
+     "p95Mm": 10.51
+    }
+   },
+   "0.94": {
+    "front": {
+     "shareWithin2Percent": 0.814,
+     "meanMm": 4.93,
+     "p95Mm": 9.81
+    },
+    "side": {
+     "shareWithin2Percent": 0.474,
+     "meanMm": 8.4,
+     "p95Mm": 16.18
+    }
+   },
+   "0.96": {
+    "front": {
+     "shareWithin2Percent": 0.478,
+     "meanMm": 8.05,
+     "p95Mm": 14.2
+    },
+    "side": {
+     "shareWithin2Percent": 0.446,
+     "meanMm": 11.37,
+     "p95Mm": 23.14
+    }
+   },
+   "0.98": {
+    "front": {
+     "shareWithin2Percent": 0.228,
+     "meanMm": 11.23,
+     "p95Mm": 19.46
+    },
+    "side": {
+     "shareWithin2Percent": 0.421,
+     "meanMm": 14.49,
+     "p95Mm": 30.33
+    }
+   }
+  },
+  "taken": 0.9,
+  "regions": {
+   "skull (hair and forehead skin above the brows, z > 45 mm, ears out)": {
+    "points": 2434,
+    "meanMm": 4.6,
+    "p95Mm": 12.8,
+    "meanSignedMm": 0.1,
+    "shareOutside": 0.5
+   },
+   "hair's outline (hair points on my silhouette from the front or the side)": {
+    "points": 720,
+    "meanMm": 8.3,
+    "p95Mm": 28.2,
+    "meanSignedMm": 5.8,
+    "shareOutside": 0.65
+   },
+   "ears (skin with |x| > 118 mm)": {
+    "points": 358,
+    "meanMm": 13.9,
+    "p95Mm": 30.3,
+    "meanSignedMm": 13.3,
+    "shareOutside": 0.88
+   },
+   "nape (hair and skin behind y 120 mm, z -220 to -90 mm)": {
+    "points": 1053,
+    "meanMm": 23.8,
+    "p95Mm": 40.3,
+    "meanSignedMm": 16.6,
+    "shareOutside": 0.85
+   },
+   "jaw (skin, z -200 to -130 mm, in front of y 50 mm)": {
+    "points": 537,
+    "meanMm": 4.8,
+    "p95Mm": 10.2,
+    "meanSignedMm": 2.3,
+    "shareOutside": 0.67
+   },
+   "brow ridge (skin and brows, z 15 to 50 mm, |x| < 100 mm, in front of y -20 mm)": {
+    "points": 885,
+    "meanMm": 4.9,
+    "p95Mm": 11.0,
+    "meanSignedMm": -3.1,
+    "shareOutside": 0.27
+   }
+  },
+  "front:sectorsWorstFirst": [
+   {
+    "sector": 8,
+    "fromDeg": 240,
+    "points": 22,
+    "meanSignedMm": 2.6,
+    "p95Mm": 5.5
+   },
+   {
+    "sector": 5,
+    "fromDeg": 150,
+    "points": 122,
+    "meanSignedMm": -0.3,
+    "p95Mm": 5.4
+   },
+   {
+    "sector": 3,
+    "fromDeg": 90,
+    "points": 149,
+    "meanSignedMm": -1.8,
+    "p95Mm": 4.9
+   },
+   {
+    "sector": 9,
+    "fromDeg": 270,
+    "points": 23,
+    "meanSignedMm": -1.4,
+    "p95Mm": 4.7
+   },
+   {
+    "sector": 7,
+    "fromDeg": 210,
+    "points": 127,
+    "meanSignedMm": -0.5,
+    "p95Mm": 4.6
+   },
+   {
+    "sector": 0,
+    "fromDeg": 0,
+    "points": 125,
+    "meanSignedMm": -2.1,
+    "p95Mm": 4.4
+   },
+   {
+    "sector": 10,
+    "fromDeg": 300,
+    "points": 127,
+    "meanSignedMm": -3.0,
+    "p95Mm": 4.4
+   },
+   {
+    "sector": 2,
+    "fromDeg": 60,
+    "points": 148,
+    "meanSignedMm": -2.2,
+    "p95Mm": 4.1
+   },
+   {
+    "sector": 1,
+    "fromDeg": 30,
+    "points": 137,
+    "meanSignedMm": -3.1,
+    "p95Mm": 3.9
+   },
+   {
+    "sector": 4,
+    "fromDeg": 120,
+    "points": 139,
+    "meanSignedMm": -2.2,
+    "p95Mm": 3.6
+   },
+   {
+    "sector": 11,
+    "fromDeg": 330,
+    "points": 109,
+    "meanSignedMm": -0.3,
+    "p95Mm": 2.2
+   },
+   {
+    "sector": 6,
+    "fromDeg": 180,
+    "points": 112,
+    "meanSignedMm": 0.8,
+    "p95Mm": 1.8
+   }
+  ],
+  "side:sectorsWorstFirst": [
+   {
+    "sector": 10,
+    "fromDeg": 300,
+    "points": 166,
+    "meanSignedMm": -5.2,
+    "p95Mm": 18.1
+   },
+   {
+    "sector": 9,
+    "fromDeg": 270,
+    "points": 42,
+    "meanSignedMm": 10.0,
+    "p95Mm": 13.5
+   },
+   {
+    "sector": 8,
+    "fromDeg": 240,
+    "points": 176,
+    "meanSignedMm": 1.0,
+    "p95Mm": 10.2
+   },
+   {
+    "sector": 7,
+    "fromDeg": 210,
+    "points": 281,
+    "meanSignedMm": -3.1,
+    "p95Mm": 9.1
+   },
+   {
+    "sector": 5,
+    "fromDeg": 150,
+    "points": 151,
+    "meanSignedMm": -2.7,
+    "p95Mm": 6.4
+   },
+   {
+    "sector": 4,
+    "fromDeg": 120,
+    "points": 191,
+    "meanSignedMm": 2.8,
+    "p95Mm": 5.8
+   },
+   {
+    "sector": 6,
+    "fromDeg": 180,
+    "points": 209,
+    "meanSignedMm": 0.9,
+    "p95Mm": 4.8
+   },
+   {
+    "sector": 3,
+    "fromDeg": 90,
+    "points": 185,
+    "meanSignedMm": 1.5,
+    "p95Mm": 4.2
+   },
+   {
+    "sector": 11,
+    "fromDeg": 330,
+    "points": 149,
+    "meanSignedMm": 3.1,
+    "p95Mm": 4.0
+   },
+   {
+    "sector": 2,
+    "fromDeg": 60,
+    "points": 160,
+    "meanSignedMm": 1.3,
+    "p95Mm": 3.6
+   },
+   {
+    "sector": 1,
+    "fromDeg": 30,
+    "points": 137,
+    "meanSignedMm": -1.0,
+    "p95Mm": 2.8
+   },
+   {
+    "sector": 0,
+    "fromDeg": 0,
+    "points": 158,
+    "meanSignedMm": -0.4,
+    "p95Mm": 2.2
+   }
+  ]
+ }
+}

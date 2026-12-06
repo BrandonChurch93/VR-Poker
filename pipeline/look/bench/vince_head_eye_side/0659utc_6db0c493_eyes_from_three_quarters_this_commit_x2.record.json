@@ -1,0 +1,42 @@
+{
+ "renderedFrom": {
+  "commit": "6db0c49309ca069e16bf6517731b7d61cd9fe74f",
+  "changes": 0,
+  "how": "finish_head.py then export_head.py render, Cycles on CPU, 32 samples, film tier"
+ },
+ "filmBytes": 9123748,
+ "headMirrored": "false (vince.json proofs.headMirrored): the head is left out of every mirror image in the stills, so the wet iris mirrors the small lamp only; a mend in the proof's light, not in the eye",
+ "light": "the front setting of the proof lamp",
+ "frame": {
+  "view": "threequarter",
+  "centreM": [
+   0.0,
+   0.02,
+   -0.045
+  ],
+  "heightM": 0.548384,
+  "direction": [
+   0.62,
+   -0.78,
+   0.06
+  ],
+  "weights": {
+   "eyeLookDownLeft": 0.12,
+   "eyeLookDownRight": 0.12,
+   "mouthPressLeft": 0.3,
+   "mouthPressRight": 0.3,
+   "mouthFrownLeft": 0.25,
+   "mouthFrownRight": 0.3,
+   "browOuterUpLeft": 0.25,
+   "vince_toothpickBite": 0.5
+  },
+  "size": [
+   1200,
+   896
+  ],
+  "eyeLineRow": 374.4748789169633,
+  "samples": 32,
+  "lampWattsShare": 1.0
+ },
+ "picture": "0659utc_6db0c493_eyes_from_three_quarters_this_commit_x2.png"
+}

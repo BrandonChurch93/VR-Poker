@@ -1,0 +1,128 @@
+seed 1987: lines before 48, after 48; started 0, dropped 0, moved by more than one tick 26 of 48; starts moved by -7 to 0 ticks; same order True; lengths changed 0
+  tick 1: same
+  tick 600: same
+  tick 2400: same
+  tick 4200: same
+  tick 6000: same
+  tick 9000: same
+  Sal: 'One for the new guy.' 4262..4341 -> 4255..4334 (-7)
+  Vince: 'Three.' 4491..4562 -> 4484..4555 (-7)
+  Sal: 'Dealer takes three.' 4604..4679 -> 4597..4672 (-7)
+  Sal: "After the draw it's two stacks a bet." 4727..4878 -> 4720..4871 (-7)
+  Sal: "That's when it hurts." 4879..4962 -> 4872..4955 (-7)
+  Donnie: 'Bet!' 4975..5046 -> 4968..5039 (-7)
+  Sal: 'Twenty to you.' 5065..5136 -> 5058..5129 (-7)
+  Sal: "Folded. Smart or scared, can't tell yet." 5383..5542 -> 5379..5538 (-4)
+  Vince: 'Fold.' 5588..5659 -> 5584..5655 (-4)
+  Sal: "I'm in, it's all my money anyway." 5737..5872 -> 5733..5868 (-4)
+  Sal: "You're just holding it." 5873..5964 -> 5869..5960 (-4)
+  Sal: "Show 'em." 5977..6048 -> 5973..6044 (-4)
+  Donnie: 'Pair!' 6097..6168 -> 6093..6164 (-4)
+  Sal: 'Pair.' 6217..6288 -> 6213..6284 (-4)
+  Sal: 'Dealer wins, funny how that works.' 6307..6442 -> 6303..6438 (-4)
+  Sal: 'Ten bucks buys you five cards and a dream.' 6685..6852 -> 6681..6848 (-4)
+  Sal: 'One stack past the line, new guy.' 7213..7344 -> 7209..7340 (-4)
+  Sal: 'Fresh hand, fresh chance to lose to me.' 7345..7500 -> 7341..7496 (-4)
+  Donnie: "I'm betting, I got a feeling!" 8083..8198 -> 8079..8194 (-4)
+  Sal: "There's a bet. One stack to call, two to raise." 8199..8390 -> 8195..8386 (-4)
+  Sal: 'Or toss your cards in to fold.' 8391..8510 -> 8387..8506 (-4)
+  Sal: 'On you, new guy.' 8791..8862 -> 8787..8858 (-4)
+  Sal: 'New guy calls.' 8881..8952 -> 8877..8948 (-4)
+  Vince: 'Not this one.' 8998..9069 -> 8994..9065 (-4)
+  Sal: 'Call.' 9088..9159 -> 9084..9155 (-4)
+  Sal: 'Cards, how many?' 9178..9249 -> 9174..9245 (-4)
+seed 2: lines before 52, after 52; started 0, dropped 0, moved by more than one tick 25 of 52; starts moved by 0 to 10 ticks; same order True; lengths changed 1
+  tick 1: same
+  tick 600: same
+  tick 2400: same
+  tick 4200: same
+  tick 6000: same
+  tick 9000: same
+  Sal: 'Three for the new guy.' 4791..4878 -> 4799..4886 (+8)
+  Sal: 'Dealer takes three.' 4929..5004 -> 4937..5012 (+8)
+  Sal: "After the draw it's two stacks a bet." 5052..5203 -> 5060..5211 (+8)
+  Sal: "That's when it hurts." 5204..5287 -> 5212..5295 (+8)
+  Donnie: 'Check.' 5300..5371 -> 5308..5379 (+8)
+  Sal: 'On you, new guy. Knock or bet.' 5390..5509 -> 5398..5517 (+8)
+  Sal: 'New guy checks.' 5763..5834 -> 5773..5844 (+10)
+  Sal: 'Check.' 5895..5966 -> 5905..5976 (+10)
+  Sal: "Show 'em." 5985..6056 -> 5995..6066 (+10)
+  Donnie: 'I got nothing, but I looked good doing it.' 6105..6272 -> 6115..6282 (+10)
+  Sal: "New guy's got nothing." 6303..6390 -> 6313..6400 (+10)
+  Sal: "New guy, you're showing the whole table your hand." 6393..6592 -> 6403..6602 (+10)
+  Sal: 'Pair.' 6605..6676 -> 6615..6686 (+10)
+  Sal: 'Come to papa.' 6695..6766 -> 6705..6776 (+10)
+  Donnie: 'Tough break, pal.' 6767..6838 -> 6777..6848 (+10)
+  Sal: 'Ante up.' 7073..7144 -> 7083..7154 (+10)
+  Sal: 'One stack past the line, new guy.' 7505..7636 -> 7515..7646 (+10)
+  Sal: 'Cards coming.' 7637..7708 -> 7647..7718 (+10)
+  Donnie: 'Check.' 8413..8484 -> 8423..8494 (+10)
+  Sal: 'Your move, new guy.' 8503..8578 -> 8513..8588 (+10)
+  Donnie: "Be honest, the mustache — it's working, right?" 8593..8776 -> 8603..8786 (+10)
+  Sal: 'Check from the quiet one.' 8826..8925 -> 8836..8935 (+10)
+  Vince: 'Nothing from me.' 8971..9042 -> 8981..9052 (+10)
+  Sal: 'Ten says I got you all beat.' 9082..9193 -> 9092..9203 (+10)
+  Donnie: 'Raise!' 9278..9300 -> 9288..9300 (+10)
+seed 5: lines before 50, after 50; started 0, dropped 0, moved by more than one tick 21 of 50; starts moved by 0 to 14 ticks; same order True; lengths changed 1
+  tick 1: same
+  tick 600: same
+  tick 2400: same
+  tick 4200: same
+  tick 6000: same
+  tick 9000: DIFFERS
+     before: Hand 1, showdown | pot $280 | you $110 | Qd Qh 6c Ac Ad | Sal: name pot
+     after:  Hand 1, showdown | pot $280 | you $110 | Qd Qh 6c Ac Ad | Sal: show | Sal: New guy, you're showing the whole table your hand.
+  Sal: 'Three for the new guy.' 5142..5229 -> 5155..5242 (+13)
+  Sal: 'Dealer takes one.' 5281..5352 -> 5294..5365 (+13)
+  Sal: "After the draw it's two stacks a bet." 5404..5555 -> 5417..5568 (+13)
+  Sal: "That's when it hurts." 5556..5639 -> 5569..5652 (+13)
+  Donnie: 'Bet!' 5652..5723 -> 5665..5736 (+13)
+  Sal: 'Twenty to you.' 5742..5813 -> 5755..5826 (+13)
+  Sal: 'On you, new guy.' 6360..6431 -> 6373..6444 (+13)
+  Sal: 'Raise from the new guy!' 6977..7068 -> 6991..7082 (+14)
+  Sal: 'Call.' 7182..7253 -> 7196..7267 (+14)
+  Donnie: "Raise it again, I'm not scared. I'm a little scared." 7328..7535 -> 7342..7549 (+14)
+  Sal: 'Twenty to you.' 7536..7607 -> 7550..7621 (+14)
+  Sal: 'New guy calls.' 8056..8127 -> 8070..8141 (+14)
+  Sal: "I'm in, it's all my money anyway." 8146..8281 -> 8160..8295 (+14)
+  Sal: "You're just holding it." 8282..8373 -> 8296..8387 (+14)
+  Sal: "Show 'em." 8386..8457 -> 8400..8471 (+14)
+  Donnie: 'Trips! I got trips, look, trips!' 8506..8633 -> 8520..8647 (+14)
+  Sal: 'Two pair over here.' 8709..8784 -> 8723..8798 (+14)
+  Sal: "New guy, you're showing the whole table your hand." 8799..8998 -> 8813..9012 (+14)
+  Sal: 'Pair.' 9011..9082 -> 9025..9096 (+14)
+  Sal: 'Pot goes to the kid. Unbelievable.' 9134..9269 -> 9148..9283 (+14)
+  Donnie: 'Vince, I can pay you back! Next week.' 9270..9300 -> 9284..9300 (+14)
+seed 9: lines before 54, after 54; started 0, dropped 0, moved by more than one tick 26 of 54; starts moved by 0 to 6 ticks; same order True; lengths changed 0
+  tick 1: same
+  tick 600: same
+  tick 2400: same
+  tick 4200: same
+  tick 6000: same
+  tick 9000: same
+  Sal: 'Three for the new guy.' 5091..5178 -> 5096..5183 (+5)
+  Vince: 'Three.' 5270..5341 -> 5275..5346 (+5)
+  Sal: 'Dealer takes three.' 5372..5447 -> 5377..5452 (+5)
+  Sal: "After the draw it's two stacks a bet." 5495..5646 -> 5500..5651 (+5)
+  Sal: "That's when it hurts." 5647..5730 -> 5652..5735 (+5)
+  Donnie: "Check, I'm setting a trap — forget I said that." 5743..5930 -> 5748..5935 (+5)
+  Sal: 'Your move, new guy.' 5931..6006 -> 5936..6011 (+5)
+  Sal: 'Bet from the new guy. Look at him go.' 6386..6533 -> 6392..6539 (+6)
+  Sal: 'Call.' 6629..6700 -> 6635..6706 (+6)
+  Donnie: 'Aw, come on — out.' 6777..6848 -> 6783..6854 (+6)
+  Sal: 'Moment of truth.' 6867..6938 -> 6873..6944 (+6)
+  Sal: 'Pair for the new guy.' 7098..7181 -> 7104..7187 (+6)
+  Sal: "New guy, you're showing the whole table your hand." 7188..7387 -> 7194..7393 (+6)
+  Vince: 'Pair.' 7388..7459 -> 7394..7465 (+6)
+  Sal: 'Pair.' 7478..7549 -> 7484..7555 (+6)
+  Sal: 'New guy takes it.' 7595..7666 -> 7601..7672 (+6)
+  Sal: 'Who dealt this?' 7667..7738 -> 7673..7744 (+6)
+  Vince: 'You did.' 7751..7822 -> 7757..7828 (+6)
+  Vince: 'Well played.' 7823..7894 -> 7829..7900 (+6)
+  Sal: 'Look at that, the new guy can play.' 7895..8034 -> 7901..8040 (+6)
+  Donnie: "That's my buddy! I brought him!" 8026..8149 -> 8032..8155 (+6)
+  Vince: "Beginner's luck." 8195..8266 -> 8201..8272 (+6)
+  Sal: 'Ten bucks buys you five cards and a dream.' 8285..8452 -> 8291..8458 (+6)
+  Sal: 'One stack past the line, new guy.' 8813..8944 -> 8819..8950 (+6)
+  Donnie: "I'm a great dancer, ask anybody." 8946..9073 -> 8952..9079 (+6)
+  Vince: 'I asked.' 9119..9190 -> 9125..9196 (+6)

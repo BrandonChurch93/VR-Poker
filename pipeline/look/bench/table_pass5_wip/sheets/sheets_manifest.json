@@ -1,0 +1,208 @@
+{
+  "sheets": {
+    "sheet_1_whiskey_glass_lampout.png": {
+      "ref_v1": {
+        "file": "VR Poker - R4 V1 - 2720x1530.png",
+        "box": [
+          0,
+          0,
+          2720,
+          1530
+        ],
+        "cropSize": [
+          2720,
+          1530
+        ],
+        "scaledSize": [
+          640,
+          360
+        ],
+        "sx": 0.235294,
+        "sy": 0.235294
+      }
+    },
+    "sheet_2_card_faces_vs_H3_H5.png": {
+      "ref_h3": {
+        "file": "VR Poker - R5 H3 - 2752x1536.png",
+        "box": [
+          960,
+          320,
+          1760,
+          820
+        ],
+        "cropSize": [
+          800,
+          500
+        ],
+        "scaledSize": [
+          720,
+          450
+        ],
+        "sx": 0.9,
+        "sy": 0.9
+      },
+      "ref_h5": {
+        "file": "VR Poker - R5 H5 - 2720x1530.png",
+        "box": [
+          490,
+          900,
+          1130,
+          1380
+        ],
+        "cropSize": [
+          640,
+          480
+        ],
+        "scaledSize": [
+          600,
+          450
+        ],
+        "sx": 0.9375,
+        "sy": 0.9375
+      }
+    },
+    "sheet_3_bills_calibration_vs_V1.png": {
+      "ref_v1": {
+        "file": "VR Poker - R4 V1 - 2720x1530.png",
+        "box": [
+          200,
+          760,
+          1680,
+          1480
+        ],
+        "cropSize": [
+          1480,
+          720
+        ],
+        "scaledSize": [
+          760,
+          370
+        ],
+        "sx": 0.513514,
+        "sy": 0.513889
+      }
+    }
+  },
+  "metrics": {
+    "whiskey_seat_near_side": {
+      "box": [
+        885,
+        548,
+        925,
+        572
+      ],
+      "medL": 26.38,
+      "meanL": 31.46,
+      "medA": 24.83,
+      "medB": 26.78
+    },
+    "whiskey_seat_near_top": {
+      "box": [
+        875,
+        520,
+        925,
+        542
+      ],
+      "medL": 22.77,
+      "meanL": 24.42,
+      "medA": 21.48,
+      "medB": 24.47
+    },
+    "whiskey_seat_bottle_side": {
+      "box": [
+        925,
+        420,
+        975,
+        480
+      ],
+      "medL": 26.59,
+      "meanL": 28.68,
+      "medA": 23.09,
+      "medB": 26.67
+    },
+    "whiskey_lampout_near_side": {
+      "box": [
+        885,
+        548,
+        925,
+        572
+      ],
+      "medL": 0.78,
+      "meanL": 2.24,
+      "medA": 2.21,
+      "medB": 1.21
+    },
+    "whiskey_lampout_near_top": {
+      "box": [
+        875,
+        520,
+        925,
+        542
+      ],
+      "medL": 0.66,
+      "meanL": 0.74,
+      "medA": 1.69,
+      "medB": 1.02
+    },
+    "whiskey_lampout_bottle_side": {
+      "box": [
+        925,
+        420,
+        975,
+        480
+      ],
+      "medL": 0.66,
+      "meanL": 1.17,
+      "medA": 1.69,
+      "medB": 1.02
+    },
+    "bills_near_left_right": {
+      "box": [
+        305,
+        550,
+        355,
+        585
+      ],
+      "medL": 82.92,
+      "meanL": 82.96,
+      "medA": 0.26,
+      "medB": 19.07
+    },
+    "bills_near_left_back": {
+      "box": [
+        215,
+        505,
+        290,
+        535
+      ],
+      "medL": 82.94,
+      "meanL": 81.49,
+      "medA": 0.34,
+      "medB": 18.43
+    },
+    "bills_mid_left": {
+      "box": [
+        285,
+        385,
+        345,
+        420
+      ],
+      "medL": 84.19,
+      "meanL": 76.29,
+      "medA": 0.26,
+      "medB": 16.15
+    },
+    "bills_pot_top": {
+      "box": [
+        580,
+        330,
+        645,
+        365
+      ],
+      "medL": 87.52,
+      "meanL": 86.29,
+      "medA": 0.02,
+      "medB": 15.99
+    }
+  }
+}

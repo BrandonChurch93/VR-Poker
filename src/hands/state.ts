@@ -16,6 +16,13 @@ export interface HandMore {
   thingFrom: Pose | null;
   /** This hold began on the felt with a flat thing: two stages. */
   twoStage: boolean;
+  /**
+   * 0 to 1: how far the thumb has gone over into its hold round a thing that lies across the palm (skeleton.ts,
+   * HAND.thumbAround). Not 0 only while a whole-hand core grip holds its thing; whoever draws the hand passes it on.
+   */
+  around?: number;
+  /** This hold is a whole-hand core grip (grips.ts, wrapGrip): the thing was taken with its own axis across the palm. */
+  wrapped?: boolean;
   /** The tick the fingers last closed (a pinch or a fist began), -1 before any. */
   closedAt: number;
   /** 0 empty or settled into the grip; 1 the first stage of a flat thing (fingertips slide it up off the felt); 2 closing into the grip. */
@@ -36,6 +43,34 @@ export interface HandMore {
   heightBefore: number;
   /** The tick of this hand's last knock, -1 before any. */
   knockAt: number;
+  /**
+   * The tick of a strike on bare felt or rail whose knock move waits for the hand to come up again (-1: none waits).
+   * The move goes out on the tick the tracked hand is `tuning.tapLiftM` above the surface it struck, if that is
+   * within `tuning.tapLiftSeconds` and the hand has done nothing else in between (system.ts).
+   */
+  tapAt: number;
+  /**
+   * The hand's last strike on the felt, for measures and tests: its tick, whether the hand was a fist, the height of
+   * the surface it struck (felt or rail), the thing it landed on (null: bare), what became of the move, and the tick
+   * of the lift when it was sent. `cards` is where his lying cards were at the strike, kept only while the move waits.
+   */
+  strike: {
+    tick: number;
+    fist: boolean;
+    surfaceY: number;
+    on: string | null;
+    move: "waits" | "sent" | "on a thing" | "took a thing" | "closed after" | "touched a card" | "slid a card" | "stayed down" | "hand lost";
+    liftTick: number;
+    cards: { id: string; x: number; z: number }[];
+  } | null;
+  /**
+   * An open hand's tap on the player's own lying cards that waits for the hand to come up again (null: none waits):
+   * the tick of the strike, the height of the surface, and where his lying cards were then. When the tracked hand is
+   * `tuning.tapLiftM` above that surface within `tuning.tapLiftSeconds`, having closed on nothing, taken nothing and
+   * moved no card more than `tuning.tapSlidM`, `world.hands.cardsTapped` names this hand for one tick if a check
+   * would be legal. It never sends a move (system.ts).
+   */
+  cardsTap: { tick: number; surfaceY: number; cards: { id: string; x: number; z: number }[] } | null;
   /** What the last whole step of this hand was given (the wrist is `real`): and whether that step left the hand exactly as it found it (`settled`). A tick that gives a settled, empty hand the same again changes nothing and is skipped. */
   seen?: { pinch: number; curl: FiveFingers; holds?: string | null; solids: number; settled: boolean };
 }
@@ -48,6 +83,8 @@ export interface WatchMore {
   touchingSince: number;
   /** A held item has already been given for this touch. */
   given: boolean;
+  /** The tick of the last accepted watch.help tap (-1 before any), for tap debounce. */
+  helpAt?: number;
   /** Whether the help was open at the watch's last whole step. */
   helpOpen?: boolean;
 }
@@ -84,8 +121,13 @@ export interface HandsMore {
   right: HandMore;
   watch: WatchMore;
   reader: ReaderMore;
-  /** Knocks that landed THIS tick, for the reader and for the sound. Emptied each tick. */
+  /** Strikes on the felt that landed THIS tick, for the table's event and the sound. Emptied each tick. */
   knocks: { side: HandSide; at: Vec3; speed: number }[];
+  /**
+   * The knocks that are the player's move (src/core/CONTRACT.md, the move reader), told THIS tick: the tick the hand
+   * came up again from a strike on bare felt or rail. `struckAt` is the tick of the strike. Emptied each tick.
+   */
+  knockMoves: { side: HandSide; struckAt: number }[];
 }
 
 const hand = (wrist: Pose): HandMore => ({
@@ -107,6 +149,9 @@ const hand = (wrist: Pose): HandMore => ({
   wasClosed: false,
   heightBefore: 1,
   knockAt: -1,
+  tapAt: -1,
+  cardsTap: null,
+  strike: null,
 });
 export const emptyReader = (): ReaderMore => ({
   toldStacks: 0,
@@ -130,7 +175,8 @@ export const emptyReader = (): ReaderMore => ({
 export const emptyHandsMore = (left: Pose, right: Pose): HandsMore => ({
   left: hand(left),
   right: hand(right),
-  watch: { up: false, touching: null, touchingSince: 0, given: false },
+  watch: { up: false, touching: null, touchingSince: 0, given: false, helpAt: -1 },
   reader: emptyReader(),
   knocks: [],
+  knockMoves: [],
 });

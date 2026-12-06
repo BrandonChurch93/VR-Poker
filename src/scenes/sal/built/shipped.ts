@@ -5,7 +5,7 @@
 // prints none. The Look lock writes the four files and sets this word true, in one commit.
 // tests/scene.sal.loading.test.ts holds this word against the disk: it fails when the four files are
 // there and the word says no, and when the word says yes and one is missing.
-export const BUILT_FILES_ON_MAIN = false;
+export const BUILT_FILES_ON_MAIN = true;
 
 /** The four files, as paths of the repository. */
 export const BUILT_FILES = ["public/assets/men/sal-body.film.glb", "public/assets/men/sal-body.rough.glb", "public/assets/men/sal-head.film.glb", "public/assets/men/sal-head.rough.glb"] as const;

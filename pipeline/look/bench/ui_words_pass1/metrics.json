@@ -1,0 +1,63 @@
+{
+  "codeCommit": "c6e40b45c555882ad70f9242a9b029a2268a0ea8",
+  "branch": "agent/ui-words-phase7",
+  "unit": "Phase 7 in-world UI & lettering (table.words.*)",
+  "surfaces": [
+    "table.words.captions",
+    "table.words.caption-face-pictures",
+    "table.words.watch",
+    "table.words.watch-help",
+    "table.words.ranking-card"
+  ],
+  "verification": {
+    "tsc": "pass",
+    "build": "pass (1.78 MB initial payload)",
+    "tests": {
+      "tests/ui.lettering.test.ts": "18/18 pass",
+      "tests/ui.placer.test.ts": "8/8 pass (4000 seeded cases, 0 forced)",
+      "tests/ui.system.test.ts": "13/13 pass",
+      "tests/ui.faceview.test.ts": "5/5 pass",
+      "tests/ui.words3d.test.ts": "8/8 pass (browser WebGL)",
+      "tests/page.test.ts": "12/12 pass (browser WebGL)"
+    },
+    "totalTests": "64/64 pass, 0 skipped"
+  },
+  "proofs": {
+    "caption-Sal-seat.png": {
+      "bytes": 63818,
+      "sha256": "ee48213cbc13790eeae46ece77d3310be1dac1278efd66063b9ff683634941b3"
+    },
+    "caption-Vince-seat.png": {
+      "bytes": 79745,
+      "sha256": "2812c76cfee67820905983b01306b1cc0c7f5c7ecac397ed9078f1aba83851df"
+    },
+    "caption-Donnie-seat.png": {
+      "bytes": 94137,
+      "sha256": "95711091bc6057f8ca5dc4779c04934f4e5d947ff7e09ad2c635c689ffaf020b"
+    },
+    "watch-help-open-seat.png": {
+      "bytes": 165068,
+      "sha256": "5536de8e3114bd9cd94930aeefecf37de1549a4a6812ac0bd3da251b25e92a0b"
+    },
+    "watch-help-hold-seat.png": {
+      "bytes": 165035,
+      "sha256": "f16e9e6d68a5cce211c795efaf4acb108c6e23843f34cdd277560dc28aafe58f"
+    },
+    "ranking-card-seat.png": {
+      "bytes": 185213,
+      "sha256": "0279e48240e992be92131ebe38158e6a8cbc8ed25d8d3129a83439da29efa1f1"
+    },
+    "captions-closeup-2x.png": {
+      "bytes": 358288,
+      "sha256": "fd8223b65418a2ee8bf3cc2fd924cf63bf543e87c3171a593dbbe08c2b0d034a"
+    },
+    "watch-and-help-closeup-2x.png": {
+      "bytes": 306670,
+      "sha256": "25bbb29374cfb7910450cc5c68ed7b52543bee61bd9ab60c60515e5c70f415f0"
+    },
+    "ranking-card-closeup-2x.png": {
+      "bytes": 732412,
+      "sha256": "8220745c911343296f0152209c2bf71c54447cd94f6c01bd12148de3f9afabd9"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+MEASURED at 367c84b591e522cdd151a28e2ad4168ed85f544f (rough tier, one sample, the share is 0):
+reach (seed 1987, frame 2014, 1360x765): 0 px differing at all from ../inside/reach_a_rough.png
+tube (seed 9, frame 1758, 1785x765): 0 px differing at all from ../inside/tube_a_rough.png
+The two rough stills are the same pictures as those and are not committed a second time.

@@ -1,0 +1,433 @@
+{
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "frame": 33,
+  "width": 1280,
+  "height": 720,
+  "tiers": {
+    "rough": {
+      "tier": "rough",
+      "samples": 1,
+      "loadSeconds": 4.22,
+      "shots": [
+        {
+          "name": "before_held_right_seat",
+          "label": "Before (cad50aa6) Held-in-Hand Right — Player Seat View",
+          "phase": "before",
+          "file": "raw/before_held_right_seat_rough.png",
+          "drawSeconds": 2.58,
+          "cardPose": {
+            "p": [
+              0.075,
+              0.902,
+              0.28
+            ],
+            "rot": [
+              0.56,
+              -0.0845,
+              0
+            ],
+            "scale": 0.9
+          },
+          "stats": {
+            "calls": 234,
+            "triangles": 51358,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 95,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 232,
+              "triangles": 51354
+            }
+          }
+        },
+        {
+          "name": "before_held_left_seat",
+          "label": "Before (cad50aa6) Held-in-Hand Left — Player Seat View",
+          "phase": "before",
+          "file": "raw/before_held_left_seat_rough.png",
+          "drawSeconds": 0.86,
+          "cardPose": {
+            "p": [
+              -0.075,
+              0.902,
+              0.28
+            ],
+            "rot": [
+              0.56,
+              0.0845,
+              0
+            ],
+            "scale": 0.9
+          },
+          "stats": {
+            "calls": 231,
+            "triangles": 51322,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 95,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 229,
+              "triangles": 51318
+            }
+          }
+        },
+        {
+          "name": "after_held_right_seat",
+          "label": "After (Pass 7) Held-in-Hand Right — Player Seat View",
+          "phase": "after",
+          "file": "raw/after_held_right_seat_rough.png",
+          "drawSeconds": 2.55,
+          "cardPose": {
+            "p": [
+              0.122,
+              0.8427,
+              0.328
+            ],
+            "rot": [
+              0.5,
+              -0.1476,
+              0
+            ],
+            "scale": 0.88
+          },
+          "stats": {
+            "calls": 234,
+            "triangles": 51358,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 95,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 232,
+              "triangles": 51354
+            }
+          }
+        },
+        {
+          "name": "after_held_left_seat",
+          "label": "After (Pass 7) Held-in-Hand Left — Player Seat View",
+          "phase": "after",
+          "file": "raw/after_held_left_seat_rough.png",
+          "drawSeconds": 0.9,
+          "cardPose": {
+            "p": [
+              -0.122,
+              0.8427,
+              0.328
+            ],
+            "rot": [
+              0.5,
+              0.1476,
+              0
+            ],
+            "scale": 0.88
+          },
+          "stats": {
+            "calls": 231,
+            "triangles": 51322,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 95,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 229,
+              "triangles": 51318
+            }
+          }
+        },
+        {
+          "name": "after_held_right_closeup",
+          "label": "After (Pass 7) Held-in-Hand Right — Close-up Contact & Clearance View",
+          "phase": "after",
+          "file": "raw/after_held_right_closeup_rough.png",
+          "drawSeconds": 0.68,
+          "cardPose": {
+            "p": [
+              0.122,
+              0.8427,
+              0.328
+            ],
+            "rot": [
+              0.5,
+              -0.1476,
+              0
+            ],
+            "scale": 0.88
+          },
+          "stats": {
+            "calls": 176,
+            "triangles": 45430,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 95,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 174,
+              "triangles": 45426
+            }
+          }
+        },
+        {
+          "name": "after_held_left_closeup",
+          "label": "After (Pass 7) Held-in-Hand Left — Close-up Contact & Clearance View",
+          "phase": "after",
+          "file": "raw/after_held_left_closeup_rough.png",
+          "drawSeconds": 0.71,
+          "cardPose": {
+            "p": [
+              -0.122,
+              0.8427,
+              0.328
+            ],
+            "rot": [
+              0.5,
+              0.1476,
+              0
+            ],
+            "scale": 0.88
+          },
+          "stats": {
+            "calls": 175,
+            "triangles": 45428,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 96,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 173,
+              "triangles": 45424
+            }
+          }
+        }
+      ],
+      "pageErrors": []
+    },
+    "film": {
+      "tier": "film",
+      "samples": 16,
+      "loadSeconds": 5.18,
+      "shots": [
+        {
+          "name": "before_held_right_seat",
+          "label": "Before (cad50aa6) Held-in-Hand Right — Player Seat View",
+          "phase": "before",
+          "file": "raw/before_held_right_seat_film.png",
+          "drawSeconds": 14.02,
+          "cardPose": {
+            "p": [
+              0.075,
+              0.902,
+              0.28
+            ],
+            "rot": [
+              0.56,
+              -0.0845,
+              0
+            ],
+            "scale": 0.9
+          },
+          "stats": {
+            "calls": 3736,
+            "triangles": 6096374,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 96,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 232.4375,
+              "triangles": 381021.25
+            }
+          }
+        },
+        {
+          "name": "before_held_left_seat",
+          "label": "Before (cad50aa6) Held-in-Hand Left — Player Seat View",
+          "phase": "before",
+          "file": "raw/before_held_left_seat_film.png",
+          "drawSeconds": 11.03,
+          "cardPose": {
+            "p": [
+              -0.075,
+              0.902,
+              0.28
+            ],
+            "rot": [
+              0.56,
+              0.0845,
+              0
+            ],
+            "scale": 0.9
+          },
+          "stats": {
+            "calls": 3687,
+            "triangles": 6095786,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 96,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 229.375,
+              "triangles": 380984.5
+            }
+          }
+        },
+        {
+          "name": "after_held_right_seat",
+          "label": "After (Pass 7) Held-in-Hand Right — Player Seat View",
+          "phase": "after",
+          "file": "raw/after_held_right_seat_film.png",
+          "drawSeconds": 13.98,
+          "cardPose": {
+            "p": [
+              0.122,
+              0.8427,
+              0.328
+            ],
+            "rot": [
+              0.5,
+              -0.1476,
+              0
+            ],
+            "scale": 0.88
+          },
+          "stats": {
+            "calls": 3736,
+            "triangles": 6096374,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 96,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 232.4375,
+              "triangles": 381021.25
+            }
+          }
+        },
+        {
+          "name": "after_held_left_seat",
+          "label": "After (Pass 7) Held-in-Hand Left — Player Seat View",
+          "phase": "after",
+          "file": "raw/after_held_left_seat_film.png",
+          "drawSeconds": 11.08,
+          "cardPose": {
+            "p": [
+              -0.122,
+              0.8427,
+              0.328
+            ],
+            "rot": [
+              0.5,
+              0.1476,
+              0
+            ],
+            "scale": 0.88
+          },
+          "stats": {
+            "calls": 3687,
+            "triangles": 6095786,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 96,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 229.375,
+              "triangles": 380984.5
+            }
+          }
+        },
+        {
+          "name": "after_held_right_closeup",
+          "label": "After (Pass 7) Held-in-Hand Right — Close-up Contact & Clearance View",
+          "phase": "after",
+          "file": "raw/after_held_right_closeup_film.png",
+          "drawSeconds": 9.85,
+          "cardPose": {
+            "p": [
+              0.122,
+              0.8427,
+              0.328
+            ],
+            "rot": [
+              0.5,
+              -0.1476,
+              0
+            ],
+            "scale": 0.88
+          },
+          "stats": {
+            "calls": 2801,
+            "triangles": 5928866,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 96,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 174,
+              "triangles": 370552
+            }
+          }
+        },
+        {
+          "name": "after_held_left_closeup",
+          "label": "After (Pass 7) Held-in-Hand Left — Close-up Contact & Clearance View",
+          "phase": "after",
+          "file": "raw/after_held_left_closeup_film.png",
+          "drawSeconds": 11.44,
+          "cardPose": {
+            "p": [
+              -0.122,
+              0.8427,
+              0.328
+            ],
+            "rot": [
+              0.5,
+              0.1476,
+              0
+            ],
+            "scale": 0.88
+          },
+          "stats": {
+            "calls": 2785,
+            "triangles": 5928834,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 97,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 173,
+              "triangles": 370550
+            }
+          }
+        }
+      ],
+      "pageErrors": []
+    }
+  }
+}

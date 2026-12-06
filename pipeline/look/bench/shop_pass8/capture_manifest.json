@@ -1,0 +1,193 @@
+{
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "frame": 33,
+  "width": 1280,
+  "height": 720,
+  "tiers": {
+    "rough": {
+      "tier": "rough",
+      "samples": 1,
+      "loadSeconds": 5.45,
+      "shots": [
+        {
+          "name": "pass8_tray_overview",
+          "label": "Pass 8 — 6 Upgraded 3D PBR Props on Lit Felt Tray (Overview)",
+          "lamp": 1,
+          "file": "raw/pass8_tray_overview_rough.png",
+          "drawSeconds": 3.2,
+          "stats": {
+            "calls": 274,
+            "triangles": 52350,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 115,
+            "textures": 31,
+            "programs": 21,
+            "perSample": {
+              "calls": 272,
+              "triangles": 52346
+            }
+          }
+        },
+        {
+          "name": "pass8_tray_low_angle",
+          "label": "Pass 8 — 6 Upgraded 3D PBR Props on Lit Felt Tray (Low Hero Angle)",
+          "lamp": 1,
+          "file": "raw/pass8_tray_low_angle_rough.png",
+          "drawSeconds": 0.88,
+          "stats": {
+            "calls": 286,
+            "triangles": 53940,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 117,
+            "textures": 32,
+            "programs": 21,
+            "perSample": {
+              "calls": 284,
+              "triangles": 53936
+            }
+          }
+        },
+        {
+          "name": "pass8_active_felt",
+          "label": "Pass 8 — All 6 Upgraded Props Live on ACTIVE_PROP_SLOTS (Zero Collisions)",
+          "lamp": 1,
+          "file": "raw/pass8_active_felt_rough.png",
+          "drawSeconds": 0.87,
+          "stats": {
+            "calls": 329,
+            "triangles": 58426,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 171,
+            "textures": 46,
+            "programs": 22,
+            "perSample": {
+              "calls": 327,
+              "triangles": 58422
+            }
+          }
+        },
+        {
+          "name": "pass8_lamp_out",
+          "label": "Pass 8 — Lamp-Out Proof (?lamp=0) Confirming Zero Emissive Glow",
+          "lamp": 0,
+          "file": "raw/pass8_lamp_out_rough.png",
+          "drawSeconds": 2.62,
+          "stats": {
+            "calls": 187,
+            "triangles": 47138,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 100,
+            "textures": 29,
+            "programs": 20,
+            "perSample": {
+              "calls": 185,
+              "triangles": 47134
+            }
+          }
+        }
+      ],
+      "pageErrors": []
+    },
+    "film": {
+      "tier": "film",
+      "samples": 16,
+      "loadSeconds": 5.39,
+      "shots": [
+        {
+          "name": "pass8_tray_overview",
+          "label": "Pass 8 — 6 Upgraded 3D PBR Props on Lit Felt Tray (Overview)",
+          "lamp": 1,
+          "file": "raw/pass8_tray_overview_film.png",
+          "drawSeconds": 13.91,
+          "stats": {
+            "calls": 4369,
+            "triangles": 6039586,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 115,
+            "textures": 31,
+            "programs": 21,
+            "perSample": {
+              "calls": 272,
+              "triangles": 377472
+            }
+          }
+        },
+        {
+          "name": "pass8_tray_low_angle",
+          "label": "Pass 8 — 6 Upgraded 3D PBR Props on Lit Felt Tray (Low Hero Angle)",
+          "lamp": 1,
+          "file": "raw/pass8_tray_low_angle_film.png",
+          "drawSeconds": 13.21,
+          "stats": {
+            "calls": 4562,
+            "triangles": 6065028,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 117,
+            "textures": 32,
+            "programs": 21,
+            "perSample": {
+              "calls": 284.0625,
+              "triangles": 379062.125
+            }
+          }
+        },
+        {
+          "name": "pass8_active_felt",
+          "label": "Pass 8 — All 6 Upgraded Props Live on ACTIVE_PROP_SLOTS (Zero Collisions)",
+          "lamp": 1,
+          "file": "raw/pass8_active_felt_film.png",
+          "drawSeconds": 11.84,
+          "stats": {
+            "calls": 5241,
+            "triangles": 6209282,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 171,
+            "textures": 46,
+            "programs": 22,
+            "perSample": {
+              "calls": 326.5,
+              "triangles": 388078
+            }
+          }
+        },
+        {
+          "name": "pass8_lamp_out",
+          "label": "Pass 8 — Lamp-Out Proof (?lamp=0) Confirming Zero Emissive Glow",
+          "lamp": 0,
+          "file": "raw/pass8_lamp_out_film.png",
+          "drawSeconds": 12.06,
+          "stats": {
+            "calls": 2977,
+            "triangles": 5956194,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 100,
+            "textures": 29,
+            "programs": 20,
+            "perSample": {
+              "calls": 185,
+              "triangles": 372260
+            }
+          }
+        }
+      ],
+      "pageErrors": []
+    }
+  }
+}

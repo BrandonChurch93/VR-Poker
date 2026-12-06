@@ -1,0 +1,6 @@
+/tmp/b656/B_rough/tonic_seat_rough.png  16.7 s  commit 6b25ed20b158204a9ebda77b887b4ceb8149ce98
+/tmp/b656/B_rough/tonic_3x_rough.png  5.8 s  commit 6b25ed20b158204a9ebda77b887b4ceb8149ce98
+the bought things' middle at 0.2200, 0.8200, 0.1400; size 0.0668 x 0.1600 x 0.0750 m
+  seen: shop.house-card.lit  materials 1  groups 0  triangles 12  castShadow false
+  seen: shop.prop.tonic.rough of bought.1  materials 1  groups 0  triangles 232  castShadow true
+  meshes under shop.scene: 2, seen 2

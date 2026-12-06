@@ -36,7 +36,10 @@ export const PART_OF: Readonly<Record<string, string>> = {
   deal: "sal.action.deal",
   "deal the draw": "sal.action.deal-the-draw",
   "dealer draws": "sal.action.deal-the-draw",
+  "gather the cards": "sal.action.pull-in-the-pot",
   "push the pot": "sal.action.push-the-pot",
+  "slide stacks back": "sal.action.push-the-pot",
+  "take stacks back": "sal.action.pull-in-the-pot",
   "lean in": "sal.action.look-at-the-player",
   "puff his cigar": "sal.action.idle-at-the-table",
   "square the deck": "sal.action.idle-at-the-table",
@@ -64,6 +67,21 @@ export const ACT_OF_LINE: Readonly<Record<string, string>> = {
   "H1.04": "lean back",
 };
 
+/**
+ * Explicit variant -> performance name mappings where the file holds several performances of a shared part
+ * (pipeline/blender/sal/actions.json `shows` tags):
+ *   - `sal.action.idle-at-the-table.1`: "idle: a puff on the cigar: his chest and shoulders rise and fall, his hands stay at home"
+ *   - `sal.action.idle-at-the-table.4`: "idle: a long deep puff on the cigar: he sits up as he draws, his chest and both shoulders rise high and hold, then he lets it out forward and low"
+ *   - `sal.action.idle-at-the-table.5`: "idle: two slow puffs with a turn: his trunk turns a little and his right shoulder rises with each draw, a long one and a shorter one"
+ */
+export const VARIANT_PERFORMANCES: Readonly<Record<string, readonly string[]>> = {
+  "puff his cigar": [
+    "sal.action.idle-at-the-table.1",
+    "sal.action.idle-at-the-table.4",
+    "sal.action.idle-at-the-table.5",
+  ],
+};
+
 /** He holds its first step when nothing else is named: the home pose (the body's own word: every performance starts there). */
 export const HOME_PERFORMANCE = "sal.action.idle-at-the-table.1";
 
@@ -82,13 +100,23 @@ export const countOf = (part: string, names: ReadonlySet<string>): number => {
   return n;
 };
 
+const ownProp = <T>(rec: Readonly<Record<string, T>>, key: string): T | undefined =>
+  Object.prototype.hasOwnProperty.call(rec, key) ? rec[key] : undefined;
+
 /** Rules 1, 2 and 4 for one puppet action and variant. `names`: every performance name of the body's file. */
 export const playedFor = (action: string, variant: number, names: ReadonlySet<string>): Played => {
-  const part = PART_OF[action];
+  const part = ownProp(PART_OF, action);
   if (!part) return { kind: "NONE", name: null, why: "parts.ts names no part for this action" };
   const inFile = countOf(part, names);
   if (inFile === 0) return { kind: "NONE", name: null, why: `the file holds no performance of ${part}` };
-  const variants = ACTIONS[action]?.variants ?? 1;
+  const safeVariant = Number.isFinite(variant) ? Math.max(0, Math.trunc(variant)) : 0;
+  const explicit = ownProp(VARIANT_PERFORMANCES, action);
+  if (explicit) {
+    const name = explicit[safeVariant] ?? null;
+    if (!name || !names.has(name)) return { kind: "NONE", name: null, why: `the file holds no performance ${name ?? `for variant ${variant}`}` };
+    return { kind: "PLAYS", name, why: `explicitly mapped to ${name} (actions.json shows: ["${action}"])` };
+  }
+  const variants = ownProp(ACTIONS, action)?.variants ?? 1;
   if (variants !== inFile) {
     const looked = "Looked for a word that names which, in src/scenes/sal/parts.ts, in src/scenes/sal/puppet/actions.ts and in the performances' own words in the body's record: found none";
     // One in the puppet, several in the file: not ruled which. Number 1 plays until it is (the lead, Dec 2, 2026); the others are built and never started.
@@ -103,15 +131,16 @@ export const playedFor = (action: string, variant: number, names: ReadonlySet<st
       };
     return { kind: "UNKNOWN", name: null, why: `the puppet has ${variants} of it, the file has ${inFile} of ${part}. ${looked}. He holds the home pose` };
   }
-  return { kind: "PLAYS", name: `${part}.${variant + 1}`, why: variants === 1 ? "one in the puppet, one in the file" : `variant v plays ${part}.<v + 1> (${variants} and ${inFile})` };
+  const clampedVariant = Math.min(inFile - 1, safeVariant);
+  return { kind: "PLAYS", name: `${part}.${clampedVariant + 1}`, why: variants === 1 ? "one in the puppet, one in the file" : `variant v plays ${part}.<v + 1> (${variants} and ${inFile})` };
 };
 
 /** Rule 3: the act's performance, when this action began with the line whose act it is (within one puppet step of the line). */
 export const actFor = (s: Readonly<Pick<ManState, "action" | "actionSince" | "lineId" | "lineSince" | "lastLineId">>, k: number, names: ReadonlySet<string>): string | null => {
   const line = s.lineId ?? s.lastLineId ?? null;
-  if (line === null || ACT_OF_LINE[line] !== s.action) return null;
+  if (line === null || ownProp(ACT_OF_LINE, line) !== s.action) return null;
   const late = s.actionSince - s.lineSince;
-  if (late < 0 || late >= 2 * k) return null;
+  if (!Number.isFinite(late) || !Number.isFinite(k) || late < 0 || late >= 2 * k) return null;
   const name = `sal.act.${line}.1`;
   return names.has(name) ? name : null;
 };
@@ -124,6 +153,12 @@ export interface Now {
   /** PLAYS: his action's own performance. HOLD: the home pose, because nothing is named (idle, NONE, UNKNOWN) or the action is over. */
   as: "PLAYS" | "HOLD";
 }
+/** Clips whose hand release step exceeds a 0.9 s game action window and are squeezed to fit `[actionSince, actionUntil]` in lockstep with `handsteps.ts`. */
+const SQUEEZE_LET_GO_STEP: Readonly<Record<string, number>> = {
+  "sal.action.call.2": 25,
+  "sal.action.top-up-his-money.1": 24,
+};
+
 /**
  * What the body shows at `tick`: a function of his state and the tick alone. `k` is ticks a puppet step
  * (clock.tickHz / clock.puppetStepHz). The step is counted from the action's first tick, so the pose changes
@@ -131,10 +166,26 @@ export interface Now {
  */
 export const performanceAt = (s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>): Now => {
   const hold: Now = { name: HOME_PERFORMANCE, step: 0, as: "HOLD" };
-  if (s.action === "idle" || tick >= s.actionUntil || tick < s.actionSince) return hold;
+  if (
+    !Number.isFinite(tick) ||
+    !Number.isFinite(k) ||
+    k <= 0 ||
+    !Number.isFinite(s.actionSince) ||
+    !Number.isFinite(s.actionUntil) ||
+    s.action === "idle" ||
+    tick >= s.actionUntil ||
+    tick < s.actionSince
+  )
+    return hold;
   const name = actFor(s, k, names) ?? playedFor(s.action, s.variant, names).name;
   if (name === null) return hold;
-  return { name, step: Math.floor((tick - s.actionSince) / k), as: "PLAYS" };
+  const squeezeStep = SQUEEZE_LET_GO_STEP[name];
+  const span = s.actionUntil - s.actionSince;
+  const kEff =
+    squeezeStep !== undefined && span > 2 && span < squeezeStep * k ? Math.min(k, (span - 2) / squeezeStep) : k;
+  const elapsed = Math.floor((tick - s.actionSince) / k) * k;
+  const step = Math.floor(elapsed / kEff);
+  return Number.isFinite(step) && step >= 0 ? { name, step, as: "PLAYS" } : hold;
 };
 
 /** One row of cigar.json: the hand that takes the cigar, the step it leaves his mouth, the step it is back, the steps of the performance. */

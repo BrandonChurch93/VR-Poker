@@ -1,0 +1,98 @@
+{
+ "made": "Dec 4, 2026, 4:22 PM MT",
+ "agent": "shop_builder_thirtyone",
+ "commit": "5f6ebbd068b88adf2d9575371e352e2dc61322bb",
+ "configSha256": "0eb53dc9db28b31d88f86efde4ccb6275a0dde0fed9a247ad34a9f5d13a31b00",
+ "lookSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "changes": 0,
+ "tier": "rough",
+ "format": {
+  "width": 1280,
+  "height": 720
+ },
+ "seed": 1987,
+ "what": "the same frame from the place of the player's eyes through a narrower lens that stays on the felt between Sal and the thing's place",
+ "camera": {
+  "place": [
+   0,
+   1.2,
+   0.8999999999999999
+  ],
+  "aim": [
+   0.1295,
+   0.789,
+   0.0095
+  ],
+  "fov": 42
+ },
+ "thing": "boombox",
+ "preset": "shop.boombox",
+ "moment": "under",
+ "frame": 54,
+ "tickOfTheTake": 108,
+ "serveInTheWorld": {
+  "item": "boombox",
+  "phase": "under",
+  "since": 32,
+  "slot": 0
+ },
+ "boughtInTheWorld": [],
+ "slidingAsDrawn": null,
+ "landsAt": {
+  "slot": {
+   "x": 0.185,
+   "z": 0.215,
+   "yaw": 0
+  },
+  "centre": [
+   0.185,
+   0.7889999977946281,
+   0.21899999972432851
+  ],
+  "size": [
+   0.14800000190734863,
+   0.09799999928474423,
+   0.053999999538064
+  ],
+  "radius": 0.0927685296510837
+ },
+ "phases": [
+  {
+   "phase": "pay",
+   "firstTick": 31,
+   "since": 31,
+   "slot": 0,
+   "item": "boombox"
+  },
+  {
+   "phase": "under",
+   "firstTick": 32,
+   "since": 32,
+   "slot": 0,
+   "item": "boombox"
+  },
+  {
+   "phase": "slide",
+   "firstTick": 181,
+   "since": 181,
+   "slot": 0,
+   "item": "boombox"
+  }
+ ],
+ "boughtTick": 260,
+ "take": {
+  "ticks": 1140,
+  "sha256": "2d5a9a2a7a84cd13b2871c0783474704a72f98423f55c554633afe59d25e23d5"
+ },
+ "loadSeconds": 5.18,
+ "drawSeconds": 3.42
+}

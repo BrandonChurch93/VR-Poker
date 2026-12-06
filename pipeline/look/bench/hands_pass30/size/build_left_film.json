@@ -1,0 +1,21 @@
+{
+ "file": "public/models/hands/left-hand.film.glb",
+ "cardMm": {
+  "short": 63.5,
+  "long": 89.0,
+  "longOverShort": 1.4015748031496063
+ },
+ "thumb": {
+  "endBoneMm": 25.499996077241722,
+  "tipToEndJointMm": 31.462541243023708,
+  "tipToEndJointOverLong": 0.35351169935981697,
+  "breadthMm": 20.451159692741157,
+  "thicknessMm": 19.791134727025213,
+  "breadthOverShort": 0.3220655069723017
+ },
+ "knuckles": {
+  "jointsIndexToLittleMm": 72.50000188826361,
+  "rowMm": 92.06105768680573,
+  "rowOverShort": 1.4497804360126887
+ }
+}

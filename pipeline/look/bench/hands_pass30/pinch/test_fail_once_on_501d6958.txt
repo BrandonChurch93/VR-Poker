@@ -1,0 +1,101 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/hands.pull.test.ts
+pinches on seeds 1987, 2, 5, 9: 10; the wrist's highest over the card's top edge 104 mm (bar 60); the wrist's highest 1.147 m (eyes 1.2); nearest to the card's middle on the hand's own side 45 mm
+
+ ❯  unit  tests/hands.pull.test.ts (9 tests | 6 failed) 15ms
+     ✓ the night draws cards on every seed (or the rule below tests nothing) 2ms
+     × the wrist is never higher than the card's top edge plus 0.06 m, from the reach in until the card is clear 5ms
+     ✓ the wrist is below the eyes 1ms
+     ✓ the hand comes from its own side: the wrist is never on the far side of the card's middle 0ms
+     × exists 3ms
+     × the wrist is below the card's top edge plus 0.06 m, coming in and at the card, and below the eyes 1ms
+     × the wrist is on the hand's own side of the card and the fingers point across it, not down it 0ms
+     × the index's tip lies on the card's face inside its top edge and its outline, and the thumb's is behind the card 0ms
+     × the hand's bones are a hand's (the pose is finite) 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/hands.pull.test.ts > the pinch out of the held fan, in the made-up player's night (ruling B650, 3) > the wrist is never higher than the card's top edge plus 0.06 m, from the reach in until the card is clear
+AssertionError: seed 1987 left card.3 ticks 4043..4112: expected 0.10355070510138376 to be less than or equal to 0.06
+ ❯ tests/hands.pull.test.ts:88:108
+     86|   });
+     87|   it("the wrist is never higher than the card's top edge plus 0.06 m, …
+     88|     for (const p of all) expect(p.overTopM, `seed ${p.seed} ${p.side} …
+       |                                                                                                            ^
+     89|   });
+     90|   it("the wrist is below the eyes", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL   unit  tests/hands.pull.test.ts > the pinch's pose (pullPose) > exists
+AssertionError: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ tests/hands.pull.test.ts:115:46
+    113|     });
+    114|   });
+    115|   it("exists", () => expect(typeof pullPose).toBe("function"));
+       |                                              ^
+    116|   it("the wrist is below the card's top edge plus 0.06 m, coming in an…
+    117|     for (const k of cases) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL   unit  tests/hands.pull.test.ts > the pinch's pose (pullPose) > the wrist is below the card's top edge plus 0.06 m, coming in and at the card, and below the eyes
+TypeError: pullPose is not a function
+ ❯ tests/hands.pull.test.ts:118:17
+    116|   it("the wrist is below the card's top edge plus 0.06 m, coming in an…
+    117|     for (const k of cases) {
+    118|       const r = pullPose!(k.puller, k.card);
+       |                 ^
+    119|       const top = topEdgeY(k.card.p, k.card.q);
+    120|       for (const p of [r.pose.p, add(r.pose.p, r.away)]) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL   unit  tests/hands.pull.test.ts > the pinch's pose (pullPose) > the wrist is on the hand's own side of the card and the fingers point across it, not down it
+TypeError: pullPose is not a function
+ ❯ tests/hands.pull.test.ts:129:17
+    127|   it("the wrist is on the hand's own side of the card and the fingers …
+    128|     for (const k of cases) {
+    129|       const r = pullPose!(k.puller, k.card);
+       |                 ^
+    130|       const face = rot(k.card.q, [0, 1, 0]);
+    131|       const acrossRight: Vec3 = [face[2], 0, -face[0]];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL   unit  tests/hands.pull.test.ts > the pinch's pose (pullPose) > the index's tip lies on the card's face inside its top edge and its outline, and the thumb's is behind the card
+TypeError: pullPose is not a function
+ ❯ tests/hands.pull.test.ts:142:17
+    140|   it("the index's tip lies on the card's face inside its top edge and …
+    141|     for (const k of cases) {
+    142|       const r = pullPose!(k.puller, k.card);
+       |                 ^
+    143|       const pts = handPoints(k.puller, { p: r.pose.p, q: r.pose.q }, r…
+    144|       const local = (p: Vec3) => rot([-k.card.q[0], -k.card.q[1], -k.c…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL   unit  tests/hands.pull.test.ts > the pinch's pose (pullPose) > the hand's bones are a hand's (the pose is finite)
+TypeError: pullPose is not a function
+ ❯ tests/hands.pull.test.ts:157:17
+    155|   it("the hand's bones are a hand's (the pose is finite)", () => {
+    156|     for (const k of cases) {
+    157|       const r = pullPose!(k.puller, k.card);
+       |                 ^
+    158|       const pts = handPoints(k.puller, { p: r.pose.p, q: r.pose.q }, r…
+    159|       for (const p of Object.values(pts).flat(2) as number[]) expect(N…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 3 passed (9)
+   Start at  12:40:37
+   Duration  33.54s (transform 1.12s, setup 0ms, import 33.33s, tests 15ms, environment 0ms)
+

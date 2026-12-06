@@ -1,0 +1,524 @@
+{
+  "madeSeconds": 145.5,
+  "poseOpenMmPerPx": 0.487989,
+  "film": {
+    "_loaded": {
+      "left": {
+        "meshes": [
+          "left_cuff_button",
+          "left_denim_cuff",
+          "left_hand_clay",
+          "left_watch_case",
+          "left_watch_dial",
+          "left_watch_strap"
+        ],
+        "triangles": 147794,
+        "boneCount": 25
+      },
+      "right": {
+        "meshes": [
+          "right_cuff_button",
+          "right_denim_cuff",
+          "right_hand_clay"
+        ],
+        "triangles": 146928,
+        "boneCount": 25
+      }
+    },
+    "_seatWithoutHands": {
+      "calls": 2113,
+      "triangles": 5992802,
+      "points": 0,
+      "lines": 0,
+      "samples": 16,
+      "geometries": 108,
+      "textures": 18,
+      "programs": 18,
+      "perSample": {
+        "calls": 131,
+        "triangles": 374548
+      }
+    },
+    "seat_rest": {
+      "file": "/home/user/workspace/repo/out/work/hands_pass5/renders/seat_rest_film.png",
+      "stats": {
+        "calls": 2401,
+        "triangles": 15423906,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 117,
+        "textures": 35,
+        "programs": 25,
+        "perSample": {
+          "calls": 149,
+          "triangles": 963992
+        }
+      },
+      "tipErrs": {
+        "left": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        },
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      }
+    },
+    "pose_open": {
+      "file": "/home/user/workspace/repo/out/work/hands_pass5/renders/pose_open_film.png",
+      "stats": {
+        "calls": 1569,
+        "triangles": 10558658,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 117,
+        "textures": 35,
+        "programs": 25,
+        "perSample": {
+          "calls": 97,
+          "triangles": 659914
+        }
+      },
+      "tipErrs": {
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      }
+    },
+    "pose_pinch_front": {
+      "file": "/home/user/workspace/repo/out/work/hands_pass5/renders/pose_pinch_front_film.png",
+      "stats": {
+        "calls": 1569,
+        "triangles": 10558658,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 117,
+        "textures": 35,
+        "programs": 25,
+        "perSample": {
+          "calls": 97,
+          "triangles": 659914
+        }
+      },
+      "tipErrs": {
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      }
+    },
+    "pose_pinch_side": {
+      "file": "/home/user/workspace/repo/out/work/hands_pass5/renders/pose_pinch_side_film.png",
+      "stats": {
+        "calls": 1665,
+        "triangles": 10586370,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 117,
+        "textures": 35,
+        "programs": 25,
+        "perSample": {
+          "calls": 103,
+          "triangles": 661646
+        }
+      },
+      "tipErrs": {
+        "left": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      }
+    },
+    "pose_fist": {
+      "file": "/home/user/workspace/repo/out/work/hands_pass5/renders/pose_fist_film.png",
+      "stats": {
+        "calls": 1537,
+        "triangles": 10557954,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 117,
+        "textures": 35,
+        "programs": 25,
+        "perSample": {
+          "calls": 95,
+          "triangles": 659870
+        }
+      },
+      "tipErrs": {
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      }
+    },
+    "pose_rest": {
+      "file": "/home/user/workspace/repo/out/work/hands_pass5/renders/pose_rest_film.png",
+      "stats": {
+        "calls": 1393,
+        "triangles": 10548610,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 117,
+        "textures": 35,
+        "programs": 25,
+        "perSample": {
+          "calls": 86,
+          "triangles": 659286
+        }
+      },
+      "tipErrs": {
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      }
+    },
+    "watch_face": {
+      "file": "/home/user/workspace/repo/out/work/hands_pass5/renders/watch_face_film.png",
+      "stats": {
+        "calls": 1553,
+        "triangles": 10580226,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 117,
+        "textures": 35,
+        "programs": 25,
+        "perSample": {
+          "calls": 96,
+          "triangles": 661262
+        }
+      },
+      "tipErrs": {
+        "left": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      }
+    },
+    "held_card": {
+      "file": "/home/user/workspace/repo/out/work/hands_pass5/renders/held_card_film.png",
+      "stats": {
+        "calls": 1585,
+        "triangles": 10553282,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 117,
+        "textures": 35,
+        "programs": 25,
+        "perSample": {
+          "calls": 98,
+          "triangles": 659578
+        }
+      },
+      "tipErrs": {
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      }
+    },
+    "held_chip": {
+      "file": "/home/user/workspace/repo/out/work/hands_pass5/renders/held_chip_film.png",
+      "stats": {
+        "calls": 1489,
+        "triangles": 10554754,
+        "points": 0,
+        "lines": 0,
+        "samples": 16,
+        "geometries": 117,
+        "textures": 35,
+        "programs": 25,
+        "perSample": {
+          "calls": 92,
+          "triangles": 659670
+        }
+      },
+      "tipErrs": {
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      }
+    },
+    "_handsOwnDrawShare": {
+      "seatWithHandsCalls": 149,
+      "seatWithoutHandsCalls": 131,
+      "handsOwnCalls": 18,
+      "sharePct": 12.1
+    }
+  },
+  "rough": {
+    "_loaded": {
+      "left": {
+        "meshes": [
+          "left_cuff_button",
+          "left_denim_cuff",
+          "left_hand_clay",
+          "left_watch_case",
+          "left_watch_dial",
+          "left_watch_strap"
+        ],
+        "triangles": 42572,
+        "boneCount": 25
+      },
+      "right": {
+        "meshes": [
+          "right_cuff_button",
+          "right_denim_cuff",
+          "right_hand_clay"
+        ],
+        "triangles": 42102,
+        "boneCount": 25
+      }
+    },
+    "_seatWithoutHands": {
+      "calls": 133,
+      "triangles": 43786,
+      "points": 0,
+      "lines": 0,
+      "samples": 1,
+      "geometries": 108,
+      "textures": 18,
+      "programs": 18,
+      "perSample": {
+        "calls": 131,
+        "triangles": 43782
+      }
+    },
+    "seat_rest": {
+      "file": "/home/user/workspace/repo/out/work/hands_pass5/renders/seat_rest_rough.png",
+      "stats": {
+        "calls": 151,
+        "triangles": 213134,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 117,
+        "textures": 35,
+        "programs": 24,
+        "perSample": {
+          "calls": 149,
+          "triangles": 213130
+        }
+      },
+      "tipErrs": {
+        "left": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        },
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      }
+    },
+    "pose_open": {
+      "file": "/home/user/workspace/repo/out/work/hands_pass5/renders/pose_open_rough.png",
+      "stats": {
+        "calls": 99,
+        "triangles": 125140,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 117,
+        "textures": 35,
+        "programs": 25,
+        "perSample": {
+          "calls": 97,
+          "triangles": 125136
+        }
+      },
+      "tipErrs": {
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      }
+    },
+    "pose_pinch_front": {
+      "file": "/home/user/workspace/repo/out/work/hands_pass5/renders/pose_pinch_front_rough.png",
+      "stats": {
+        "calls": 99,
+        "triangles": 125140,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 117,
+        "textures": 35,
+        "programs": 25,
+        "perSample": {
+          "calls": 97,
+          "triangles": 125136
+        }
+      },
+      "tipErrs": {
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      }
+    },
+    "pose_pinch_side": {
+      "file": "/home/user/workspace/repo/out/work/hands_pass5/renders/pose_pinch_side_rough.png",
+      "stats": {
+        "calls": 105,
+        "triangles": 126080,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 117,
+        "textures": 35,
+        "programs": 25,
+        "perSample": {
+          "calls": 103,
+          "triangles": 126076
+        }
+      },
+      "tipErrs": {
+        "left": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      }
+    },
+    "pose_fist": {
+      "file": "/home/user/workspace/repo/out/work/hands_pass5/renders/pose_fist_rough.png",
+      "stats": {
+        "calls": 97,
+        "triangles": 125096,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 117,
+        "textures": 35,
+        "programs": 25,
+        "perSample": {
+          "calls": 95,
+          "triangles": 125092
+        }
+      },
+      "tipErrs": {
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      }
+    },
+    "pose_rest": {
+      "file": "/home/user/workspace/repo/out/work/hands_pass5/renders/pose_rest_rough.png",
+      "stats": {
+        "calls": 88,
+        "triangles": 124512,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 117,
+        "textures": 35,
+        "programs": 25,
+        "perSample": {
+          "calls": 86,
+          "triangles": 124508
+        }
+      },
+      "tipErrs": {
+        "right": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      }
+    },
+    "watch_face": {
+      "file": "/home/user/workspace/repo/out/work/hands_pass5/renders/watch_face_rough.png",
+      "stats": {
+        "calls": 98,
+        "triangles": 125696,
+        "points": 0,
+        "lines": 0,
+        "samples": 1,
+        "geometries": 117,
+        "textures": 35,
+        "programs": 25,
+        "perSample": {
+          "calls": 96,
+          "triangles": 125692
+        }
+      },
+      "tipErrs": {
+        "left": {
+          "thumb-tip": 0,
+          "index-finger-tip": 0,
+          "middle-finger-tip": 0,
+          "ring-finger-tip": 0,
+          "pinky-finger-tip": 0
+        }
+      }
+    },
+    "_handsOwnDrawShare": {
+      "seatWithHandsCalls": 149,
+      "seatWithoutHandsCalls": 131,
+      "handsOwnCalls": 18,
+      "sharePct": 12.1
+    }
+  }
+}

@@ -337,10 +337,14 @@ describe("Room Pass 17: PBR material bounds, texture colorSpace, shadow-caster &
       for (const lampLevel of [1, 0.5, 0]) {
         world.room.lamp.level = lampLevel;
         drawing.draw(world, makeFrame(tier));
-        const casters = sceneLights.filter((l) => l.castShadow).map((l) => l.name);
-        expect(casters, `${tier} shadow casters at lampLevel=${lampLevel}`).toEqual(
-          lampLevel > 0 ? ["world.light.lamp"] : [],
-        );
+        const casters = sceneLights.filter((l) => l.castShadow).map((l) => l.name).sort();
+        const expected =
+          lampLevel <= 0
+            ? []
+            : tier === "film"
+              ? ["world.light.lamp", "world.light.man-top-donnie", "world.light.man-top-sal", "world.light.man-top-vince"]
+              : ["world.light.lamp"];
+        expect(casters, `${tier} shadow casters at lampLevel=${lampLevel}`).toEqual(expected);
       }
 
       // Verify mesh shadow flags: static baked room meshes receiveShadow without wasting shadow-map cast passes;
@@ -433,9 +437,15 @@ describe("Room Pass 17: PBR material bounds, texture colorSpace, shadow-caster &
     expect(stats.film.drawCalls).toBeLessThan(config.budgets.rough.drawCalls);
     expect(stats.film.triangles).toBeLessThan(500_000);
 
-    expect([...stats.rough.perMesh.keys()].sort()).toEqual([...stats.film.perMesh.keys()].sort());
+    // On rough, room.fan.tassel is folded into room.fan and room.phone.cradle is folded into room.phone (-2 draws).
+    const mergedOnRough = new Set(["room.fan.tassel", "room.phone.cradle"]);
+    const expectedRoughKeys = [...stats.film.perMesh.keys()].filter((k) => !mergedOnRough.has(k)).sort();
+    expect([...stats.rough.perMesh.keys()].sort()).toEqual(expectedRoughKeys);
     for (const [name, roughTris] of stats.rough.perMesh) {
-      const filmTris = stats.film.perMesh.get(name)!;
+      const filmTris =
+        stats.film.perMesh.get(name)! +
+        (name === "room.fan" ? stats.film.perMesh.get("room.fan.tassel") ?? 0 : 0) +
+        (name === "room.phone" ? stats.film.perMesh.get("room.phone.cradle") ?? 0 : 0);
       expect(roughTris, `per-mesh rough <= film triangles for ${name}`).toBeLessThanOrEqual(filmTris);
     }
   });

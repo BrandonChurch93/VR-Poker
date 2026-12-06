@@ -1,0 +1,7 @@
+/tmp/b656/before_rough/ball_seat_rough.png  14.2 s  commit 39c554f89d78648ec13e1d44cf01ede9d46c16b2
+/tmp/b656/before_rough/ball_3x_rough.png  4.0 s  commit 39c554f89d78648ec13e1d44cf01ede9d46c16b2
+the bought things' middle at 0.2400, 0.7700, 0.1200; size 0.0600 x 0.0600 x 0.0600 m
+  seen: shop.house-card.lit  materials 1  groups 0  triangles 12  castShadow false
+  seen: (no name) of bought.1  materials 1  groups 0  triangles 816  castShadow true
+  meshes under shop.scene: 2, seen 2
+ball EXIT 0

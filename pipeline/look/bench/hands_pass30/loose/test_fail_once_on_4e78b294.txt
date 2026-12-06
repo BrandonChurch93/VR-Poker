@@ -1,0 +1,96 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/hands.pull.test.ts
+pinches on seeds 1987, 2, 5, 9: 10; the wrist's highest over the card's top edge 42 mm (bar 60); the wrist's highest 1.086 m (eyes 1.2); nearest to the card's middle on the hand's own side 73 mm
+
+stdout | tests/hands.pull.test.ts > the three loose fingers at the pinch stay out of the fan's other cards (ruling B696, 5) > for each card of a fan of five and a fan in either hand: coming in, closing, blending into the card's grip and drawing out, each loose fingertip's ball is 0 mm or more from every card
+[pull] the three loose fingertips' nearest to a card: fan in the right hand, the left pulls card 2, closing (0 in 100 out): the middle fingertip -9.1 mm from card 1
+[pull] the three loose fingertips' nearest to a card: fan in the left hand, the right pulls card 2, coming in (50 in 100 out): the middle fingertip -6.4 mm from card 0
+
+stdout | tests/hands.pull.test.ts > the three loose fingers at the pinch stay out of the fan's other cards (ruling B696, 5) > in the night: from the reach in until the hand lets the card go, each loose fingertip's ball is 0 mm or more from every card left in the fan
+[pull] in the night, 10 pinches on seeds 1987, 2, 5, 9: the three loose fingertips' nearest to a card left in the fan: seed 1987, the left hand pulls card.3 at tick 4055: the ring fingertip -4.2 mm from card.22 at tick 4065 (curls 0.24 0.64 0.90 0.90 0.90)
+
+ ❯  unit  tests/hands.pull.test.ts (11 tests | 2 failed) 345ms
+     ✓ the night draws cards on every seed (or the rule below tests nothing) 2ms
+     ✓ the wrist is never higher than the card's top edge plus 0.06 m, from the reach in until the card is clear 1ms
+     ✓ the wrist is below the eyes 0ms
+     ✓ the hand comes from its own side: the wrist is never on the far side of the card's middle 0ms
+     ✓ exists 0ms
+     ✓ the wrist is below the card's top edge plus 0.06 m, coming in and at the card, and below the eyes 2ms
+     ✓ the wrist is on the hand's own side of the card and the fingers point across it, not down it 1ms
+     ✓ the index's tip lies on the card's face inside its top edge and its outline, and the thumb's is behind the card 2ms
+     ✓ the hand's bones are a hand's (the pose is finite) 10ms
+     × for each card of a fan of five and a fan in either hand: coming in, closing, blending into the card's grip and drawing out, each loose fingertip's ball is 0 mm or more from every card 233ms
+     × in the night: from the reach in until the hand lets the card go, each loose fingertip's ball is 0 mm or more from every card left in the fan 91ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/hands.pull.test.ts > the three loose fingers at the pinch stay out of the fan's other cards (ruling B696, 5) > for each card of a fan of five and a fan in either hand: coming in, closing, blending into the card's grip and drawing out, each loose fingertip's ball is 0 mm or more from every card
+AssertionError: a loose fingertip inside a card: expected [ …(12) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "fan in the right hand, the left pulls card 0, closing (0 in 100 out): the middle fingertip -2.4 mm from its own card",
++   "fan in the right hand, the left pulls card 0, closing (0 in 100 out): the middle fingertip -1.8 mm from card 1",
++   "fan in the right hand, the left pulls card 0, closing (0 in 100 out): the middle fingertip -8.5 mm from its own card",
++   "fan in the right hand, the left pulls card 0, closing (0 in 100 out): the middle fingertip -7.9 mm from card 1",
++   "fan in the right hand, the left pulls card 0, closing (0 in 100 out): the middle fingertip -6.4 mm from its own card",
++   "fan in the right hand, the left pulls card 0, closing (0 in 100 out): the middle fingertip -6.0 mm from card 1",
++   "fan in the right hand, the left pulls card 0, closing (0 in 100 out): the middle fingertip -2.7 mm from its own card",
++   "fan in the right hand, the left pulls card 0, closing (0 in 100 out): the middle fingertip -0.3 mm from its own card",
++   "fan in the right hand, the left pulls card 1, closing (0 in 100 out): the middle fingertip -3.0 mm from card 0",
++   "fan in the right hand, the left pulls card 1, closing (0 in 100 out): the middle fingertip -2.4 mm from its own card",
++   "fan in the right hand, the left pulls card 1, closing (0 in 100 out): the middle fingertip -1.8 mm from card 2",
++   "fan in the right hand, the left pulls card 1, closing (0 in 100 out): the middle fingertip -9.1 mm from card 0",
++ ]
+
+ ❯ tests/hands.pull.test.ts:251:55
+    249|     }
+    250|     for (const l of lines) console.log(l);
+    251|     expect(faults, "a loose fingertip inside a card").toEqual([]);
+       |                                                       ^
+    252|   });
+    253|   it("in the night: from the reach in until the hand lets the card go,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL   unit  tests/hands.pull.test.ts > the three loose fingers at the pinch stay out of the fan's other cards (ruling B696, 5) > in the night: from the reach in until the hand lets the card go, each loose fingertip's ball is 0 mm or more from every card left in the fan
+AssertionError: a loose fingertip inside a card of the fan: expected [ …(10) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 1987, the left hand pulls card.3 at tick 4055: the ring fingertip -4.2 mm from card.22 at tick 4065 (curls 0.24 0.64 0.90 0.90 0.90)",
++   "seed 2, the left hand pulls card.15 at tick 4259: the middle fingertip -2.9 mm from card.26 at tick 4260 (curls 0.24 0.59 0.55 0.64 0.64)",
++   "seed 2, the left hand pulls card.26 at tick 4421: the middle fingertip -2.5 mm from card.11 at tick 4422 (curls 0.24 0.59 0.54 0.64 0.64)",
++   "seed 2, the left hand pulls card.11 at tick 4581: the middle fingertip -0.7 mm from card.45 at tick 4582 (curls 0.24 0.59 0.52 0.64 0.64)",
++   "seed 5, the left hand pulls card.32 at tick 4607: the middle fingertip -2.9 mm from card.9 at tick 4608 (curls 0.24 0.59 0.55 0.64 0.64)",
++   "seed 5, the left hand pulls card.9 at tick 4771: the middle fingertip -2.5 mm from card.21 at tick 4772 (curls 0.24 0.59 0.54 0.64 0.64)",
++   "seed 5, the left hand pulls card.21 at tick 4935: the middle fingertip -0.7 mm from card.48 at tick 4936 (curls 0.24 0.59 0.52 0.64 0.64)",
++   "seed 9, the left hand pulls card.11 at tick 4565: the middle fingertip -2.9 mm from card.4 at tick 4566 (curls 0.24 0.59 0.55 0.64 0.64)",
++   "seed 9, the left hand pulls card.4 at tick 4725: the middle fingertip -2.5 mm from card.19 at tick 4726 (curls 0.24 0.59 0.54 0.64 0.64)",
++   "seed 9, the left hand pulls card.19 at tick 4888: the middle fingertip -0.7 mm from card.46 at tick 4889 (curls 0.24 0.59 0.52 0.64 0.64)",
++ ]
+
+ ❯ tests/hands.pull.test.ts:284:66
+    282|     console.log(`[pull] in the night, ${n} pinches on seeds ${SEEDS.jo…
+    283|     expect(n).toBeGreaterThan(0);
+    284|     expect(faults, "a loose fingertip inside a card of the fan").toEqu…
+       |                                                                  ^
+    285|   });
+    286| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 9 passed (11)
+   Start at  14:06:58
+   Duration  35.61s (transform 1.12s, setup 0ms, import 35.07s, tests 345ms, environment 0ms)
+

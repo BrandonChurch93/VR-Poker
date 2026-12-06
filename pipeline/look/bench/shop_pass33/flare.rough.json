@@ -1,0 +1,482 @@
+{
+  "commit": "5f6ebbd068b88adf2d9575371e352e2dc61322bb",
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "loadSeconds": 5.72,
+  "ticks": 2400,
+  "rows": [
+    {
+      "preset": "gag.use.flare.strike",
+      "ticks": 2400,
+      "flare": {
+        "since": 350,
+        "until": 1550,
+        "slot": 0
+      },
+      "firstTickWithAFlare": 351,
+      "lastTickWithAFlare": 2149,
+      "burnSeconds": 20,
+      "flareLiesAt": {
+        "slot": {
+          "x": 0.185,
+          "z": 0.215,
+          "yaw": 0
+        },
+        "centre": [
+          0.18899999879300594,
+          0.7511999997970997,
+          0.215
+        ],
+        "size": [
+          0.11600000038743019,
+          0.022059693539631553,
+          0.02239999920129776
+        ],
+        "radius": 0.060092408283335605
+      }
+    },
+    {
+      "name": "flare.01.before.eyes.rough.png",
+      "moment": "before",
+      "lens": "eyes",
+      "tick": 290,
+      "flareInTheWorld": null,
+      "flareAsDrawn": {
+        "light": 0,
+        "smoke": 0,
+        "puffs": 0,
+        "sparks": 0,
+        "tip": null
+      }
+    },
+    {
+      "name": "flare.01.before.room.rough.png",
+      "moment": "before",
+      "lens": "room",
+      "tick": 290,
+      "flareInTheWorld": null,
+      "flareAsDrawn": {
+        "light": 0,
+        "smoke": 0,
+        "puffs": 0,
+        "sparks": 0,
+        "tip": null
+      }
+    },
+    {
+      "name": "flare.01.before.near.rough.png",
+      "moment": "before",
+      "lens": "near",
+      "tick": 290,
+      "flareInTheWorld": null,
+      "flareAsDrawn": {
+        "light": 0,
+        "smoke": 0,
+        "puffs": 0,
+        "sparks": 0,
+        "tip": null
+      }
+    },
+    {
+      "name": "flare.02.catch.eyes.rough.png",
+      "moment": "catch",
+      "lens": "eyes",
+      "tick": 372,
+      "flareInTheWorld": {
+        "since": 350,
+        "until": 1550,
+        "slot": 0
+      },
+      "flareAsDrawn": {
+        "light": 1.4078469187155047,
+        "smoke": 0.004844180257074632,
+        "puffs": 2,
+        "sparks": 8,
+        "tip": [
+          0.129,
+          0.7512,
+          0.215
+        ]
+      }
+    },
+    {
+      "name": "flare.02.catch.room.rough.png",
+      "moment": "catch",
+      "lens": "room",
+      "tick": 372,
+      "flareInTheWorld": {
+        "since": 350,
+        "until": 1550,
+        "slot": 0
+      },
+      "flareAsDrawn": {
+        "light": 1.4078469187155047,
+        "smoke": 0.004844180257074632,
+        "puffs": 2,
+        "sparks": 8,
+        "tip": [
+          0.129,
+          0.7512,
+          0.215
+        ]
+      }
+    },
+    {
+      "name": "flare.02.catch.near.rough.png",
+      "moment": "catch",
+      "lens": "near",
+      "tick": 372,
+      "flareInTheWorld": {
+        "since": 350,
+        "until": 1550,
+        "slot": 0
+      },
+      "flareAsDrawn": {
+        "light": 1.4078469187155047,
+        "smoke": 0.004844180257074632,
+        "puffs": 2,
+        "sparks": 8,
+        "tip": [
+          0.129,
+          0.7512,
+          0.215
+        ]
+      }
+    },
+    {
+      "name": "flare.03.burning.eyes.rough.png",
+      "moment": "burning",
+      "lens": "eyes",
+      "tick": 710,
+      "flareInTheWorld": {
+        "since": 350,
+        "until": 1550,
+        "slot": 0
+      },
+      "flareAsDrawn": {
+        "light": 1.0645439487329185,
+        "smoke": 0.7407407407407407,
+        "puffs": 29,
+        "sparks": 12,
+        "tip": [
+          0.129,
+          0.7512,
+          0.215
+        ]
+      }
+    },
+    {
+      "name": "flare.03.burning.room.rough.png",
+      "moment": "burning",
+      "lens": "room",
+      "tick": 710,
+      "flareInTheWorld": {
+        "since": 350,
+        "until": 1550,
+        "slot": 0
+      },
+      "flareAsDrawn": {
+        "light": 1.0645439487329185,
+        "smoke": 0.7407407407407407,
+        "puffs": 29,
+        "sparks": 12,
+        "tip": [
+          0.129,
+          0.7512,
+          0.215
+        ]
+      }
+    },
+    {
+      "name": "flare.03.burning.near.rough.png",
+      "moment": "burning",
+      "lens": "near",
+      "tick": 710,
+      "flareInTheWorld": {
+        "since": 350,
+        "until": 1550,
+        "slot": 0
+      },
+      "flareAsDrawn": {
+        "light": 1.0645439487329185,
+        "smoke": 0.7407407407407407,
+        "puffs": 29,
+        "sparks": 12,
+        "tip": [
+          0.129,
+          0.7512,
+          0.215
+        ]
+      }
+    },
+    {
+      "name": "flare.04.late.eyes.rough.png",
+      "moment": "late",
+      "lens": "eyes",
+      "tick": 1310,
+      "flareInTheWorld": {
+        "since": 350,
+        "until": 1550,
+        "slot": 0
+      },
+      "flareAsDrawn": {
+        "light": 1.0085079035052735,
+        "smoke": 1,
+        "puffs": 29,
+        "sparks": 12,
+        "tip": [
+          0.129,
+          0.7512,
+          0.215
+        ]
+      }
+    },
+    {
+      "name": "flare.04.late.room.rough.png",
+      "moment": "late",
+      "lens": "room",
+      "tick": 1310,
+      "flareInTheWorld": {
+        "since": 350,
+        "until": 1550,
+        "slot": 0
+      },
+      "flareAsDrawn": {
+        "light": 1.0085079035052735,
+        "smoke": 1,
+        "puffs": 29,
+        "sparks": 12,
+        "tip": [
+          0.129,
+          0.7512,
+          0.215
+        ]
+      }
+    },
+    {
+      "name": "flare.04.late.near.rough.png",
+      "moment": "late",
+      "lens": "near",
+      "tick": 1310,
+      "flareInTheWorld": {
+        "since": 350,
+        "until": 1550,
+        "slot": 0
+      },
+      "flareAsDrawn": {
+        "light": 1.0085079035052735,
+        "smoke": 1,
+        "puffs": 29,
+        "sparks": 12,
+        "tip": [
+          0.129,
+          0.7512,
+          0.215
+        ]
+      }
+    },
+    {
+      "name": "flare.05.out.eyes.rough.png",
+      "moment": "out",
+      "lens": "eyes",
+      "tick": 1610,
+      "flareInTheWorld": {
+        "since": 350,
+        "until": 1550,
+        "slot": 0
+      },
+      "flareAsDrawn": {
+        "light": 0,
+        "smoke": 0.972,
+        "puffs": 24,
+        "sparks": 0,
+        "tip": [
+          0.129,
+          0.7512,
+          0.215
+        ]
+      }
+    },
+    {
+      "name": "flare.05.out.room.rough.png",
+      "moment": "out",
+      "lens": "room",
+      "tick": 1610,
+      "flareInTheWorld": {
+        "since": 350,
+        "until": 1550,
+        "slot": 0
+      },
+      "flareAsDrawn": {
+        "light": 0,
+        "smoke": 0.972,
+        "puffs": 24,
+        "sparks": 0,
+        "tip": [
+          0.129,
+          0.7512,
+          0.215
+        ]
+      }
+    },
+    {
+      "name": "flare.05.out.near.rough.png",
+      "moment": "out",
+      "lens": "near",
+      "tick": 1610,
+      "flareInTheWorld": {
+        "since": 350,
+        "until": 1550,
+        "slot": 0
+      },
+      "flareAsDrawn": {
+        "light": 0,
+        "smoke": 0.972,
+        "puffs": 24,
+        "sparks": 0,
+        "tip": [
+          0.129,
+          0.7512,
+          0.215
+        ]
+      }
+    },
+    {
+      "name": "flare.06.clearing.eyes.rough.png",
+      "moment": "clearing",
+      "lens": "eyes",
+      "tick": 1850,
+      "flareInTheWorld": {
+        "since": 350,
+        "until": 1550,
+        "slot": 0
+      },
+      "flareAsDrawn": {
+        "light": 0,
+        "smoke": 0.5,
+        "puffs": 2,
+        "sparks": 0,
+        "tip": [
+          0.129,
+          0.7512,
+          0.215
+        ]
+      }
+    },
+    {
+      "name": "flare.06.clearing.room.rough.png",
+      "moment": "clearing",
+      "lens": "room",
+      "tick": 1850,
+      "flareInTheWorld": {
+        "since": 350,
+        "until": 1550,
+        "slot": 0
+      },
+      "flareAsDrawn": {
+        "light": 0,
+        "smoke": 0.5,
+        "puffs": 2,
+        "sparks": 0,
+        "tip": [
+          0.129,
+          0.7512,
+          0.215
+        ]
+      }
+    },
+    {
+      "name": "flare.06.clearing.near.rough.png",
+      "moment": "clearing",
+      "lens": "near",
+      "tick": 1850,
+      "flareInTheWorld": {
+        "since": 350,
+        "until": 1550,
+        "slot": 0
+      },
+      "flareAsDrawn": {
+        "light": 0,
+        "smoke": 0.5,
+        "puffs": 2,
+        "sparks": 0,
+        "tip": [
+          0.129,
+          0.7512,
+          0.215
+        ]
+      }
+    },
+    {
+      "name": "flare.07.clear.eyes.rough.png",
+      "moment": "clear",
+      "lens": "eyes",
+      "tick": 2180,
+      "flareInTheWorld": null,
+      "flareAsDrawn": {
+        "light": 0,
+        "smoke": 0,
+        "puffs": 0,
+        "sparks": 0,
+        "tip": null
+      }
+    },
+    {
+      "name": "flare.07.clear.room.rough.png",
+      "moment": "clear",
+      "lens": "room",
+      "tick": 2180,
+      "flareInTheWorld": null,
+      "flareAsDrawn": {
+        "light": 0,
+        "smoke": 0,
+        "puffs": 0,
+        "sparks": 0,
+        "tip": null
+      }
+    },
+    {
+      "name": "flare.07.clear.near.rough.png",
+      "moment": "clear",
+      "lens": "near",
+      "tick": 2180,
+      "flareInTheWorld": null,
+      "flareAsDrawn": {
+        "light": 0,
+        "smoke": 0,
+        "puffs": 0,
+        "sparks": 0,
+        "tip": null
+      }
+    }
+  ],
+  "errors": [],
+  "files": [
+    "flare.01.before.eyes.rough.png",
+    "flare.01.before.room.rough.png",
+    "flare.01.before.near.rough.png",
+    "flare.02.catch.eyes.rough.png",
+    "flare.02.catch.room.rough.png",
+    "flare.02.catch.near.rough.png",
+    "flare.03.burning.eyes.rough.png",
+    "flare.03.burning.room.rough.png",
+    "flare.03.burning.near.rough.png",
+    "flare.04.late.eyes.rough.png",
+    "flare.04.late.room.rough.png",
+    "flare.04.late.near.rough.png",
+    "flare.05.out.eyes.rough.png",
+    "flare.05.out.room.rough.png",
+    "flare.05.out.near.rough.png",
+    "flare.06.clearing.eyes.rough.png",
+    "flare.06.clearing.room.rough.png",
+    "flare.06.clearing.near.rough.png",
+    "flare.07.clear.eyes.rough.png",
+    "flare.07.clear.room.rough.png",
+    "flare.07.clear.near.rough.png"
+  ]
+}

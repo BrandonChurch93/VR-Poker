@@ -121,8 +121,13 @@ export const scriptFor = (c: ShowcaseConfig, port: TablePort, world: Readonly<Wo
   }
 };
 
+/** The made-up player's hands by the night's own random, so a test over a whole night can ask what line is in play. */
+const MADE = new WeakMap<object, ScriptedHands>();
+export const handsDoing = (random: Random): ReturnType<ScriptedHands["doing"]> => MADE.get(random)?.doing() ?? null;
+
 export const playerHands = (c: ShowcaseConfig, port: TablePort, random: Random, options: PlayerHandsOptions = {}): PlayerHands => {
   const inner = scriptedHands(c, port, random, [], options);
+  MADE.set(random, inner);
   const n = gameNumbers(c);
   const player = madeUpNightPlayer(random, n);
   const commitTicks = ticksOf(n, n.commitSeconds);

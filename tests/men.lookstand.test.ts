@@ -99,8 +99,60 @@ const nightOf = (seed: number): Read => {
   return read;
 };
 
-/** MEASURED Dec 2, 2026 on the nights of this commit (the standing chains of tests/men.rowswhole.test.ts). */
-const PINNED: Record<number, number> = { 2: 21, 3: 32, 1987: 27 };
+/**
+ * MEASURED Dec 4, 2026 on Pass 24 seconds.json (wrong=0 and big===bigOld on all 3 seeds; seed 3 moved 34 -> 33):
+ * 24 / 33 / 25 on seeds 2 / 3 / 1987.
+ * MEASURED Dec 5, 2026 on the whole test of 4:04 to 4:55 AM MT, after the lead's ruling B520 (2) made each of
+ * Vince's and Donnie's actions last the performance drawn for it (code commit 72d7d99b): the men's night moved
+ * (seed 2: 2,000 -> 2,004 new looks, 238 -> 242 begun under 0.6 s; seed 3: 2,906 -> 2,893 and 344 -> 387;
+ * seed 1987: 3,536 -> 3,454 and 463 -> 472), the game's and the talk's did not (tests/men.cuts.test.ts, the
+ * same chained hash), wrong=0 and big===bigOld on all 3 seeds, and the counts are 17 / 33 / 33: seed 2 fell by
+ * 7, seed 1987 ROSE by 8, seed 3 is the same.
+ * RE-PINNED ONCE (the lead's B698 (5)) on the merge of the join's tip 5a52e082 (the faces' bd7f06a7 in it) into
+ * agent/rough-bodies at fe9d3ed3 (the leans of f2296c0c in it), MEASURED Dec 5, 2026, 6:57 AM MT: 19 / 30 / 36
+ * on seeds 2 / 3 / 1987 where 17 / 33 / 33 stood (seed 2 up 2, seed 3 down 3, seed 1987 up 3); wrong=0 and
+ * big<=bigOld on all three. The faces' owner MEASURED 27 / 27 on seeds 3 / 1987 on its own merge, which has not
+ * the leans; the joiner 28 / 28 on 191904fc. The count moves with any change that moves the men's night.
+ * COUNTED BY HAND BY THE JOINER (the lead's B835 (5)) on the join's batch at d4af5470, MEASURED Dec 5, 2026,
+ * 10:45 AM MT: 15 / 31 / 38 on seeds 2 / 3 / 1987 where 19 / 30 / 36 stood (seed 2 down 4, seed 3 up 1, seed
+ * 1987 up 2); wrong=0 and big===bigOld on all three. The mover is the faces' 1fb310a0 (19 / 30 / 36 on the merge
+ * before it, 4e82cd12; 15 / 31 / 38 on its merge, 07021917: MEASURED). Its reason, STATED by the faces' owner: Sal's
+ * pendingLaugh is queued after a pot push (src/scenes/sal/puppet/system.ts), which moves the men's night. The
+ * standing chains are unmoved: tests/men.rowswhole.test.ts 3 of 3 on d4af5470 (MEASURED).
+ * COUNTED BY HAND BY THE JOINER (the lead's B835 (5)) on the join's batch for the eleventh whole test at df15152f,
+ * MEASURED Dec 5, 2026, 2:15 PM MT: 17 / 30 / 35 on seeds 2 / 3 / 1987 where 15 / 31 / 38 stood (seed 2 up 2, seed
+ * 3 down 1, seed 1987 down 3); wrong=0 and big===bigOld on all three. The count moved three times inside the
+ * batch, each MEASURED on the join's own merges: 22 / 27 / 38 on 656f5a01 (Sal's f4ddd9d4 merged, with the table's
+ * 6a54a970, the hands' d8774e92, the shop's 753ab209 and the light's aeb730f9 under it: which of the five, not
+ * isolated); 19 / 27 / 39 on a6053796 (Sal's b5a45067 and the faces' f10af3e2 merged), the same on 5a91b0cf (the
+ * sound's b7330004) and on 7e7cf896 (the men's 3d4e0993); 17 / 30 / 35 on 129f4152 (Sal's aec69cdb merged; 19 / 27
+ * / 39 still on 02a42cb2, the merge before it) and on df15152f. No mover has said why; the count moves with any change that moves
+ * the men's night.
+ * Dec 5, 3:57 PM MT: 22 / 25 / 38 counted on 2abc67ed, the tree for the eleventh WITHOUT Sal's b5a45067 and aec69cdb
+ * (the lead's B1128 (2)), wrong 0 and big equal to the old rule's on all three.
+ * Dec 5, 4:15 PM MT: 15 / 31 / 38 counted on af61f94a, the same tree WITHOUT Sal's f4ddd9d4 as well (B963 (3), the
+ * lead's B1156): the counts of ad6669fb, wrong 0 and big equal to the old rule's on all three.
+ * COUNTED BY HAND BY THE JOINER (the lead's B835 (5), B1243 (3), B1250 (1)) on the joined tree of the heads' merge 5,
+ * 54efb254 (the batch 2c8815af + agent/tripo-heads-in-game 2972d7f6), MEASURED Dec 5, 2026, 8:27 PM MT: 17 / 30 / 34
+ * on seeds 2 / 3 / 1987 where 15 / 31 / 38 stood (seed 2 up 2, seed 3 down 1, seed 1987 down 4); wrong=0 and
+ * big===bigOld on all three; last ticks 67,059 / 96,524 / 113,921. The same three numbers on the scratch joins of
+ * merge 4 (fcdcc76a, fe24c03b). The cause of each is written beside its pin below: STATED by Sal's scene's builder
+ * (7:23 PM MT, read by him on the heads' merge 3 against fd6285a4), taken by the lead in B1250 (1); the counts he
+ * names are the counts the joiner reads. The two changes of Sal's scene that move the men's night:
+ *   (a) Sal's sips are longer in src/scenes/sal/built/seconds.json: sip.1 60 -> 63 steps, sip.2 72 -> 75, sip.3
+ *       42 -> 58 (Sal's eac64a73 and aec69cdb);
+ *   (b) src/scenes/sal/puppet/respond.ts, B931 (2): Sal gathers the cards on hand_ended (Sal's f4ddd9d4).
+ */
+const PINNED: Record<number, number> = {
+  // 15 -> 17. Cause (a) and (b). STATED by Sal's scene's builder: two more of Sal's own looks are counted, at ticks
+  // 23408 and 53712.
+  2: 17,
+  // 31 -> 30. Cause (a) and (b). STATED by Sal's scene's builder: 9 counted looks gone, 8 new ones, all Sal's own.
+  3: 30,
+  // 38 -> 34. Cause (a) and (b). STATED by Sal's scene's builder: the looks that go and come are all Sal's own; net
+  // down 4 (MEASURED by the joiner: 34).
+  1987: 34,
+};
 
 describe("the men: a new look and the stand-in's own from-point (lookFromStand)", () => {
   for (const seed of [2, 3, 1987]) {

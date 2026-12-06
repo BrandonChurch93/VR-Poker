@@ -96,6 +96,32 @@ export interface MenRigConfig {
 
 export const menRigConfig = (): MenRigConfig => (look.lightGroups.lamp as unknown as { men: MenRigConfig }).men;
 
+/** Catchlight mirror term on built eyeballs (`config/look.json`, `lightGroups.lamp.eyesPoint`; B532 / M70). */
+export interface EyesPointConfig {
+  /** Virtual cornea dome radius as a share of the eyeball's radius, strictly in (0, 1). */
+  cornea: number;
+  /** Minimum roughness (and clearcoatRoughness) of the catchlight mirror term, in (0, 1]. */
+  roughness: number;
+  /** Specular intensity multiplier scaled by `now.lamp` and `lightGroups.lamp.colour` (0 when lamp is off). */
+  strength: number;
+  /** Optional `[viewerRight, up]` eyeball-space bias for Sal (B539 allows up to 0.15 iris widths toward F1's side). */
+  salBias: readonly [number, number];
+}
+
+export const eyesPointConfig = (
+  lamp: { eyesPoint?: Partial<EyesPointConfig> } = look.lightGroups.lamp as unknown as { eyesPoint?: Partial<EyesPointConfig> },
+): EyesPointConfig | null => {
+  const ep = lamp.eyesPoint;
+  if (!ep) return null;
+  const cornea = ep.cornea ?? 0;
+  const strength = ep.strength ?? 0;
+  const roughness = Math.min(1, Math.max(0.01, ep.roughness ?? 0.085));
+  if (!(cornea > 0 && cornea < 1 && strength > 0)) return null;
+  const bx = Array.isArray(ep.salBias) && typeof ep.salBias[0] === "number" ? ep.salBias[0] : 0;
+  const by = Array.isArray(ep.salBias) && typeof ep.salBias[1] === "number" ? ep.salBias[1] : 0;
+  return { cornea, roughness, strength, salBias: [bx, by] };
+};
+
 /**
  * Per-seat intensity multiplier from lamp swing (Call 242, M151 pt 3):
  * 1.00 at rest, rising smoothly as the bulb swings toward the seat and falling as it swings away.

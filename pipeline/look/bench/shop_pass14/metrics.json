@@ -1,0 +1,186 @@
+{
+  "pass": "shop_pass14",
+  "tier": "film",
+  "samples": 16,
+  "max_blown_white_pct": 0.0,
+  "focus_deltas": {
+    "afford_buy_vs_back_changed_pixels_gt15": 7636,
+    "afford_buy_vs_back_max_channel_delta": 180,
+    "short_buy_vs_back_changed_pixels_gt15": 6841,
+    "short_buy_vs_back_max_channel_delta": 113
+  },
+  "shots": {
+    "detail_afford_buy": {
+      "full": {
+        "mean_rgb": [
+          133.29,
+          113.0,
+          85.27
+        ],
+        "max_rgb": [
+          237,
+          216,
+          213
+        ],
+        "mean_luminance": 0.2694,
+        "p99_luminance": 0.6855,
+        "pct_pixels_ge_250": 0.0,
+        "pct_pixels_ge_254": 0.0,
+        "pct_all_channels_ge_245": 0.0,
+        "pct_blown_white_lum_ge_092": 0.0
+      },
+      "card_roi": {
+        "mean_rgb": [
+          174.18,
+          128.62,
+          88.61
+        ],
+        "max_rgb": [
+          226,
+          190,
+          155
+        ],
+        "mean_luminance": 0.3113,
+        "p99_luminance": 0.4666,
+        "pct_pixels_ge_250": 0.0,
+        "pct_pixels_ge_254": 0.0,
+        "pct_all_channels_ge_245": 0.0,
+        "pct_blown_white_lum_ge_092": 0.0
+      }
+    },
+    "detail_afford_back": {
+      "full": {
+        "mean_rgb": [
+          133.21,
+          112.5,
+          85.0
+        ],
+        "max_rgb": [
+          237,
+          216,
+          213
+        ],
+        "mean_luminance": 0.2686,
+        "p99_luminance": 0.6855,
+        "pct_pixels_ge_250": 0.0,
+        "pct_pixels_ge_254": 0.0,
+        "pct_all_channels_ge_245": 0.0,
+        "pct_blown_white_lum_ge_092": 0.0
+      },
+      "card_roi": {
+        "mean_rgb": [
+          173.88,
+          126.85,
+          87.65
+        ],
+        "max_rgb": [
+          226,
+          190,
+          155
+        ],
+        "mean_luminance": 0.3086,
+        "p99_luminance": 0.4666,
+        "pct_pixels_ge_250": 0.0,
+        "pct_pixels_ge_254": 0.0,
+        "pct_all_channels_ge_245": 0.0,
+        "pct_blown_white_lum_ge_092": 0.0
+      }
+    },
+    "detail_short_buy": {
+      "full": {
+        "mean_rgb": [
+          134.07,
+          115.31,
+          86.51
+        ],
+        "max_rgb": [
+          237,
+          216,
+          213
+        ],
+        "mean_luminance": 0.2733,
+        "p99_luminance": 0.6855,
+        "pct_pixels_ge_250": 0.0,
+        "pct_pixels_ge_254": 0.0,
+        "pct_all_channels_ge_245": 0.0,
+        "pct_blown_white_lum_ge_092": 0.0
+      },
+      "card_roi": {
+        "mean_rgb": [
+          176.95,
+          136.83,
+          92.98
+        ],
+        "max_rgb": [
+          224,
+          187,
+          151
+        ],
+        "mean_luminance": 0.3253,
+        "p99_luminance": 0.4705,
+        "pct_pixels_ge_250": 0.0,
+        "pct_pixels_ge_254": 0.0,
+        "pct_all_channels_ge_245": 0.0,
+        "pct_blown_white_lum_ge_092": 0.0
+      }
+    },
+    "detail_short_back": {
+      "full": {
+        "mean_rgb": [
+          134.08,
+          115.06,
+          86.35
+        ],
+        "max_rgb": [
+          237,
+          216,
+          213
+        ],
+        "mean_luminance": 0.2728,
+        "p99_luminance": 0.6855,
+        "pct_pixels_ge_250": 0.0,
+        "pct_pixels_ge_254": 0.0,
+        "pct_all_channels_ge_245": 0.0,
+        "pct_blown_white_lum_ge_092": 0.0
+      },
+      "card_roi": {
+        "mean_rgb": [
+          176.97,
+          135.95,
+          92.41
+        ],
+        "max_rgb": [
+          224,
+          182,
+          144
+        ],
+        "mean_luminance": 0.3234,
+        "p99_luminance": 0.4666,
+        "pct_pixels_ge_250": 0.0,
+        "pct_pixels_ge_254": 0.0,
+        "pct_all_channels_ge_245": 0.0,
+        "pct_blown_white_lum_ge_092": 0.0
+      }
+    },
+    "room_v1_active_props": {
+      "full": {
+        "mean_rgb": [
+          83.69,
+          68.27,
+          50.69
+        ],
+        "max_rgb": [
+          255,
+          237,
+          230
+        ],
+        "mean_luminance": 0.1381,
+        "p99_luminance": 0.7175,
+        "pct_pixels_ge_250": 1.2633,
+        "pct_pixels_ge_254": 0.7531,
+        "pct_all_channels_ge_245": 0.0,
+        "pct_blown_white_lum_ge_092": 0.0
+      }
+    }
+  }
+}

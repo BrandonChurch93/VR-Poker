@@ -1,0 +1,179 @@
+{
+  "call": 255,
+  "title": "Sal full-library action audit (143 clips + deal, fold, laugh, win/pull-in-the-pot, lose/push-the-pot)",
+  "camera": "room.v1",
+  "tier": "film",
+  "resolution": [
+    1280,
+    720
+  ],
+  "sheet": "pipeline/look/bench/call255_scene_all_clips/call255_all_clips_sheet.jpg",
+  "invariants": {
+    "placesJsonDiffMm": 0.0,
+    "idleRestDiffVsCall253": {
+      "changedPixels": 0,
+      "totalPixels": 921600,
+      "changedPct": 0.0,
+      "maxChannelDiff": 0
+    },
+    "idleRestDiffVsCall254": {
+      "changedPixels": 0,
+      "totalPixels": 921600,
+      "changedPct": 0.0,
+      "maxChannelDiff": 0
+    },
+    "clipsSwept": 143,
+    "nanTransforms": 0,
+    "feltRailPenetrations": 0,
+    "maxSmokeLagMm": 0.0001,
+    "minHoldLTableClearanceMm": 32.4,
+    "minHoldRTableClearanceMm": 25.9,
+    "minFingertipTableClearanceMm": 2.4
+  },
+  "shots": [
+    {
+      "id": "idle_rest",
+      "label": "idle-at-the-table.1 @ s0 (home rest)",
+      "action": "idle",
+      "variant": 0,
+      "step": 0,
+      "totalSteps": 44,
+      "tick": 4487,
+      "draws": 238,
+      "triangles": 494312,
+      "rawFile": "pipeline/look/bench/call255_scene_all_clips/raw/idle_rest.png"
+    },
+    {
+      "id": "deal1_s20",
+      "label": "deal.1 @ s20 (deal round, flat cards)",
+      "action": "deal",
+      "variant": 0,
+      "step": 20,
+      "totalSteps": 63,
+      "tick": 4487,
+      "draws": 238.3125,
+      "triangles": 504868.25,
+      "rawFile": "pipeline/look/bench/call255_scene_all_clips/raw/deal1_s20.png"
+    },
+    {
+      "id": "deal3_s22",
+      "label": "deal.3 @ s22 (fast deal flick)",
+      "action": "deal",
+      "variant": 2,
+      "step": 22,
+      "totalSteps": 57,
+      "tick": 4487,
+      "draws": 238.375,
+      "triangles": 506979.5,
+      "rawFile": "pipeline/look/bench/call255_scene_all_clips/raw/deal3_s22.png"
+    },
+    {
+      "id": "fold1_s14",
+      "label": "fold.1 @ s14 (flick onto discards)",
+      "action": "fold",
+      "variant": 0,
+      "step": 14,
+      "totalSteps": 33,
+      "tick": 4487,
+      "draws": 238.625,
+      "triangles": 515424.5,
+      "rawFile": "pipeline/look/bench/call255_scene_all_clips/raw/fold1_s14.png"
+    },
+    {
+      "id": "fold2_s17",
+      "label": "fold.2 @ s17 (lay down & shove)",
+      "action": "fold",
+      "variant": 1,
+      "step": 17,
+      "totalSteps": 36,
+      "tick": 4487,
+      "draws": 239,
+      "triangles": 528092,
+      "rawFile": "pipeline/look/bench/call255_scene_all_clips/raw/fold2_s17.png"
+    },
+    {
+      "id": "fold3_s16",
+      "label": "fold.3 @ s16 (drop & open palms)",
+      "action": "fold",
+      "variant": 2,
+      "step": 16,
+      "totalSteps": 38,
+      "tick": 4487,
+      "draws": 238,
+      "triangles": 494312,
+      "rawFile": "pipeline/look/bench/call255_scene_all_clips/raw/fold3_s16.png"
+    },
+    {
+      "id": "laugh1_s18",
+      "label": "laugh.1 @ s18 (rock back & slap)",
+      "action": "laugh",
+      "variant": 0,
+      "step": 18,
+      "totalSteps": 43,
+      "tick": 4487,
+      "draws": 238,
+      "triangles": 494312,
+      "rawFile": "pipeline/look/bench/call255_scene_all_clips/raw/laugh1_s18.png"
+    },
+    {
+      "id": "laugh2_s16",
+      "label": "laugh.2 @ s16 (double over table)",
+      "action": "laugh",
+      "variant": 1,
+      "step": 16,
+      "totalSteps": 49,
+      "tick": 4487,
+      "draws": 238,
+      "triangles": 494312,
+      "rawFile": "pipeline/look/bench/call255_scene_all_clips/raw/laugh2_s16.png"
+    },
+    {
+      "id": "win1_s14",
+      "label": "win: pull-in-the-pot.1 @ s14 (2-hand rake)",
+      "action": "pull in the pot",
+      "variant": 0,
+      "step": 14,
+      "totalSteps": 34,
+      "tick": 4487,
+      "draws": 238.375,
+      "triangles": 506979.5,
+      "rawFile": "pipeline/look/bench/call255_scene_all_clips/raw/win1_s14.png"
+    },
+    {
+      "id": "win2_s16",
+      "label": "win: pull-in-the-pot.2 @ s16 (1-hand rake)",
+      "action": "pull in the pot",
+      "variant": 1,
+      "step": 16,
+      "totalSteps": 43,
+      "tick": 4487,
+      "draws": 238.9375,
+      "triangles": 525980.75,
+      "rawFile": "pipeline/look/bench/call255_scene_all_clips/raw/win2_s16.png"
+    },
+    {
+      "id": "win3_s18",
+      "label": "win: pull-in-the-pot.3 @ s18 (2-hand pat)",
+      "action": "pull in the pot",
+      "variant": 2,
+      "step": 18,
+      "totalSteps": 44,
+      "tick": 4487,
+      "draws": 238.375,
+      "triangles": 506979.5,
+      "rawFile": "pipeline/look/bench/call255_scene_all_clips/raw/win3_s18.png"
+    },
+    {
+      "id": "lose1_s14",
+      "label": "lose: push-the-pot.1 @ s14 (2-hand push)",
+      "action": "push the pot",
+      "variant": 0,
+      "step": 14,
+      "totalSteps": 37,
+      "tick": 4487,
+      "draws": 239,
+      "triangles": 528092,
+      "rawFile": "pipeline/look/bench/call255_scene_all_clips/raw/lose1_s14.png"
+    }
+  ]
+}

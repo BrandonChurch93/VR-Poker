@@ -1,0 +1,190 @@
+{
+  "call": 252,
+  "order": "M160 Call 251 standing order \u2014 Sal scene smoke & cigar continuity proof",
+  "baseCommit": "15661d11",
+  "view": "room.v1",
+  "tier": "film",
+  "resolution": "1280x720",
+  "preset": "hand.before-draw",
+  "seed": 2,
+  "sheet": "pipeline/look/bench/call252_scene_smoke_continuity/call252_smoke_continuity_sheet.jpg",
+  "rawRenders": [
+    "raw/sip3_s09.png",
+    "raw/sip3_s10.png",
+    "raw/sip3_s16.png",
+    "raw/sip3_s22.png",
+    "raw/sip3_s24.png",
+    "raw/sip3_s25.png",
+    "raw/sip3_s26.png",
+    "raw/leanback3_s11.png"
+  ],
+  "smokeConfig": {
+    "thread0DriftM": [
+      0.25,
+      -0.02
+    ],
+    "thread1AshtrayStartM": [
+      -0.15,
+      0.768,
+      0.188
+    ],
+    "thread1DriftM": [
+      -0.04,
+      0
+    ],
+    "highM": 0.62,
+    "widthM": [
+      0.008,
+      0.085
+    ],
+    "swayM": 0.055,
+    "wavesPerM": 9.0,
+    "density": 0.36,
+    "segments": 48
+  },
+  "continuityMetrics": {
+    "sal.action.sip.3": {
+      "steps": 42,
+      "cigarOutStep": 10,
+      "cigarBackStep": 26,
+      "takeJumpMm_s9_to_s10": 0.0,
+      "returnJumpMm_s25_to_s26": 0.0,
+      "maxBuiltTipVsMeshMm": 0.0,
+      "maxSmokeOriginLagMm": 0.0001,
+      "maxAshtrayAnchorDriftMm": 0.0,
+      "minEyeCenterlineClearMm": 140.1,
+      "minEyeClearStep": 24,
+      "minNoseCenterlineClearMm": 93.2,
+      "minNoseClearStep": 11,
+      "s16HandExcursionMm": 365.4,
+      "pixelIdenticalTake_s09_s10": true,
+      "pixelIdenticalReturn_s25_s26": true
+    },
+    "sal.action.lean-back.3": {
+      "steps": 44,
+      "peakStep": 11,
+      "cigarHolder": "head",
+      "peakTipM": [
+        0.06452,
+        1.26886,
+        -0.68411
+      ],
+      "peakRiseFromRestMm": 97.9,
+      "peakLeanBackFromRestMm": 166.9,
+      "maxBuiltTipVsMeshMm": 0.0,
+      "maxSmokeOriginLagMm": 0.0001,
+      "maxAshtrayAnchorDriftMm": 0.0,
+      "minEyeCenterlineClearMm": 155.5,
+      "minEyeClearStep": 35,
+      "minNoseCenterlineClearMm": 103.1,
+      "minNoseClearStep": 35
+    }
+  },
+  "shots": [
+    {
+      "id": "sip3_s09",
+      "label": "sip.3 @ s09 (mouth, pre-take)",
+      "action": "sip",
+      "variant": 2,
+      "step": 9,
+      "totalSteps": 42,
+      "expectedCigar": "head",
+      "tick": 4487,
+      "draws": 239,
+      "triangles": 528092,
+      "rawFile": "pipeline/look/bench/call252_scene_smoke_continuity/raw/sip3_s09.png"
+    },
+    {
+      "id": "sip3_s10",
+      "label": "sip.3 @ s10 (hand R, take)",
+      "action": "sip",
+      "variant": 2,
+      "step": 10,
+      "totalSteps": 42,
+      "expectedCigar": "R",
+      "tick": 4487,
+      "draws": 239,
+      "triangles": 528092,
+      "rawFile": "pipeline/look/bench/call252_scene_smoke_continuity/raw/sip3_s10.png"
+    },
+    {
+      "id": "sip3_s16",
+      "label": "sip.3 @ s16 (hand R, mid-sip)",
+      "action": "sip",
+      "variant": 2,
+      "step": 16,
+      "totalSteps": 42,
+      "expectedCigar": "R",
+      "tick": 4487,
+      "draws": 241,
+      "triangles": 494990,
+      "rawFile": "pipeline/look/bench/call252_scene_smoke_continuity/raw/sip3_s16.png"
+    },
+    {
+      "id": "sip3_s22",
+      "label": "sip.3 @ s22 (hand R, rising)",
+      "action": "sip",
+      "variant": 2,
+      "step": 22,
+      "totalSteps": 42,
+      "expectedCigar": "R",
+      "tick": 4487,
+      "draws": 238.5,
+      "triangles": 494521,
+      "rawFile": "pipeline/look/bench/call252_scene_smoke_continuity/raw/sip3_s22.png"
+    },
+    {
+      "id": "sip3_s24",
+      "label": "sip.3 @ s24 (hand R, near mouth)",
+      "action": "sip",
+      "variant": 2,
+      "step": 24,
+      "totalSteps": 42,
+      "expectedCigar": "R",
+      "tick": 4487,
+      "draws": 239,
+      "triangles": 528092,
+      "rawFile": "pipeline/look/bench/call252_scene_smoke_continuity/raw/sip3_s24.png"
+    },
+    {
+      "id": "sip3_s25",
+      "label": "sip.3 @ s25 (hand R, pre-return)",
+      "action": "sip",
+      "variant": 2,
+      "step": 25,
+      "totalSteps": 42,
+      "expectedCigar": "R",
+      "tick": 4487,
+      "draws": 239,
+      "triangles": 528092,
+      "rawFile": "pipeline/look/bench/call252_scene_smoke_continuity/raw/sip3_s25.png"
+    },
+    {
+      "id": "sip3_s26",
+      "label": "sip.3 @ s26 (mouth, returned)",
+      "action": "sip",
+      "variant": 2,
+      "step": 26,
+      "totalSteps": 42,
+      "expectedCigar": "head",
+      "tick": 4487,
+      "draws": 239,
+      "triangles": 528092,
+      "rawFile": "pipeline/look/bench/call252_scene_smoke_continuity/raw/sip3_s26.png"
+    },
+    {
+      "id": "leanback3_s11",
+      "label": "lean-back.3 @ s11 (peak lean-back)",
+      "action": "lean back",
+      "variant": 2,
+      "step": 11,
+      "totalSteps": 44,
+      "expectedCigar": "head",
+      "tick": 4487,
+      "draws": 238,
+      "triangles": 494312,
+      "rawFile": "pipeline/look/bench/call252_scene_smoke_continuity/raw/leanback3_s11.png"
+    }
+  ],
+  "fixesNeeded": "None \u2014 existing builtCigarTip() + LOOK_STILL/RIDE_IN_HAND + roomSmoke.set() pipeline already delivers 0.00 mm take/return discontinuity, <=0.0001 mm origin lag, zero eye/nose clipping, clean viewer-right drift, and locked ashtray anchor."
+}

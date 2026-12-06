@@ -1,0 +1,6 @@
+MEASURED Donnie fold variant 0: 5 folds; drawn donnie.action.fold.1 (21 steps, PLAYS); the fan said down on 5 of 5, first at step 6; the left hold goes at most 192.9 mm from its rest place
+MEASURED Donnie fold variant 2: 2 folds; drawn donnie.action.fold.3 (23 steps, PLAYS); the fan said down on 2 of 2, first at step 6; the left hold goes at most 193.6 mm from its rest place
+MEASURED Vince fold variant 0: 9 folds; drawn vince.action.fold.1 (17 steps, PLAYS); the fan said down on 0 of 9; the left hold goes at most 174.1 mm from its rest place
+MEASURED Vince fold variant 1: 9 folds; drawn vince.action.fold.2 (29 steps, PLAYS); the fan said down on 9 of 9, first at step 18; the left hold goes at most 174.1 mm from its rest place
+MEASURED Vince fold variant 2: 5 folds; drawn vince.action.fold.1 (17 steps, PLAYS); the fan said down on 0 of 5; the left hold goes at most 174.0 mm from its rest place
+EXIT 0

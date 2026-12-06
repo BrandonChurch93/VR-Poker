@@ -1,0 +1,36 @@
+{
+  "code_commit": "c571b9ccdc5a724eda41fbc3c18326d1e2a1ce75",
+  "dirty": false,
+  "stop1_standin_head_only": true,
+  "determinism": {
+    "first": "7a9e6454875b651b054279b00bf09f75be2b19e23773c237fabf71139f5b7065",
+    "second": "7a9e6454875b651b054279b00bf09f75be2b19e23773c237fabf71139f5b7065",
+    "equal": true
+  },
+  "film_glb": {
+    "path": "public/assets/men/donnie-body.film.glb",
+    "bytes": 2641392,
+    "meshes": 13,
+    "triangles": 29440,
+    "animations": 47,
+    "bones": 51
+  },
+  "rough_glb": {
+    "path": "public/assets/men/donnie-body.rough.glb",
+    "bytes": 1926568,
+    "meshes": 13,
+    "triangles": 11536,
+    "animations": 47,
+    "bones": 51
+  },
+  "clearances": {
+    "glass_sip_min_hand_head_m": 0.0557
+  },
+  "winding_watertight": {
+    "inside_out_meshes": 0,
+    "open_boundary_edges": 0,
+    "non_step_samplers": 0,
+    "off_grid_keys": 0,
+    "neck_head_keys": 0
+  }
+}

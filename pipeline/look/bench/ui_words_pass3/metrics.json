@@ -1,0 +1,50 @@
+{
+  "pass": 3,
+  "codeCommit": "9de68cf10c1b80e6d7c5dd21be81cc4d7c770362",
+  "generatedAt": "2026-12-04T20:56:22.618Z",
+  "surfaces": [
+    "table.words.caption-face-pictures",
+    "table.words.watch",
+    "table.words.captions",
+    "table.words.watch-help",
+    "table.words.ranking-card"
+  ],
+  "files": [
+    {
+      "file": "caption-Donnie-seat.png",
+      "bytes": 90241
+    },
+    {
+      "file": "caption-Sal-seat.png",
+      "bytes": 65305
+    },
+    {
+      "file": "caption-Vince-seat.png",
+      "bytes": 80686
+    },
+    {
+      "file": "captions-closeup-2x.png",
+      "bytes": 464271
+    },
+    {
+      "file": "ranking-card-closeup-2x.png",
+      "bytes": 505721
+    },
+    {
+      "file": "ranking-card-seat.png",
+      "bytes": 207788
+    },
+    {
+      "file": "watch-and-help-closeup-2x.png",
+      "bytes": 527607
+    },
+    {
+      "file": "watch-help-hold-seat.png",
+      "bytes": 204150
+    },
+    {
+      "file": "watch-help-open-seat.png",
+      "bytes": 203788
+    }
+  ]
+}

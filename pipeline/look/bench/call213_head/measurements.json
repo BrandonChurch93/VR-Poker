@@ -1,0 +1,381 @@
+{
+  "glbs": {
+    "base_b1867823_film": {
+      "path": "out/work/call213/base/sal-head.film.glb",
+      "sha256": "dfe29544adfbb12b1a01eb3475ae1e66f89c689460210a1e1e6a55b056d3bfa3",
+      "bytes": 7244224,
+      "mb": 6.91,
+      "total_verts": 19202,
+      "total_tris": 36170,
+      "total_draws": 10,
+      "head_shapes": 68,
+      "per_mesh": {
+        "cigar": {
+          "verts": 321,
+          "tris": 518,
+          "draws": 3
+        },
+        "eyeball_L": {
+          "verts": 552,
+          "tris": 936,
+          "draws": 3
+        },
+        "eyeball_R": {
+          "verts": 552,
+          "tris": 936,
+          "draws": 3
+        },
+        "head": {
+          "verts": 17777,
+          "tris": 33780,
+          "draws": 1
+        }
+      }
+    },
+    "base_b1867823_rough": {
+      "path": "out/work/call213/base/sal-head.rough.glb",
+      "sha256": "69c0a892b2a21daa4c7d3084bdcbfcbdf7de04732ec9a114c90c0956e24b84d3",
+      "bytes": 2533148,
+      "mb": 2.42,
+      "total_verts": 9327,
+      "total_tris": 17183,
+      "total_draws": 10,
+      "head_shapes": 53,
+      "per_mesh": {
+        "cigar": {
+          "verts": 321,
+          "tris": 518,
+          "draws": 3
+        },
+        "eyeball_L": {
+          "verts": 552,
+          "tris": 936,
+          "draws": 3
+        },
+        "eyeball_R": {
+          "verts": 552,
+          "tris": 936,
+          "draws": 3
+        },
+        "head": {
+          "verts": 7902,
+          "tris": 14793,
+          "draws": 1
+        }
+      }
+    },
+    "new_call213_film": {
+      "path": "out/work/look/ict_facekit/sal-head.film.glb",
+      "sha256": "ebd6fbda9f5a3e4de978c403edb010621c3bc3eddc0dfd089a4ca5aa2442979d",
+      "bytes": 7259564,
+      "mb": 6.92,
+      "total_verts": 19282,
+      "total_tris": 36330,
+      "total_draws": 10,
+      "head_shapes": 68,
+      "per_mesh": {
+        "cigar": {
+          "verts": 401,
+          "tris": 678,
+          "draws": 3
+        },
+        "eyeball_L": {
+          "verts": 552,
+          "tris": 936,
+          "draws": 3
+        },
+        "eyeball_R": {
+          "verts": 552,
+          "tris": 936,
+          "draws": 3
+        },
+        "head": {
+          "verts": 17777,
+          "tris": 33780,
+          "draws": 1
+        }
+      }
+    },
+    "new_call213_rough": {
+      "path": "out/work/look/ict_facekit/sal-head.rough.glb",
+      "sha256": "e42e0be48e7e4de65436ccf17939a5eef046103468c7ef1beabe478909500118",
+      "bytes": 2533788,
+      "mb": 2.42,
+      "total_verts": 9408,
+      "total_tris": 17351,
+      "total_draws": 10,
+      "head_shapes": 53,
+      "per_mesh": {
+        "cigar": {
+          "verts": 401,
+          "tris": 678,
+          "draws": 3
+        },
+        "eyeball_L": {
+          "verts": 552,
+          "tris": 936,
+          "draws": 3
+        },
+        "eyeball_R": {
+          "verts": 552,
+          "tris": 936,
+          "draws": 3
+        },
+        "head": {
+          "verts": 7903,
+          "tris": 14801,
+          "draws": 1
+        }
+      }
+    }
+  },
+  "colours_film_median_srgb_and_Lstar_of_median": {
+    "skin_forehead": {
+      "n_px": 3600,
+      "median_srgb": [
+        230,
+        171,
+        153
+      ],
+      "hex": "#e6ab99",
+      "Lstar_of_median": 74.98
+    },
+    "hair_temple": {
+      "n_px": 1275,
+      "median_srgb": [
+        94,
+        82,
+        75
+      ],
+      "hex": "#5e524b",
+      "Lstar_of_median": 35.83
+    },
+    "brow": {
+      "n_px": 1651,
+      "median_srgb": [
+        96,
+        85,
+        78
+      ],
+      "hex": "#60554e",
+      "Lstar_of_median": 36.99
+    },
+    "cigar_body": {
+      "n_px": 2311,
+      "median_srgb": [
+        84,
+        64,
+        52
+      ],
+      "hex": "#544034",
+      "Lstar_of_median": 28.9
+    },
+    "cigar_band_white_gold": {
+      "n_px": 370,
+      "median_srgb": [
+        238,
+        220,
+        196
+      ],
+      "hex": "#eedcc4",
+      "Lstar_of_median": 88.61
+    },
+    "cigar_ash": {
+      "n_px": 381,
+      "median_srgb": [
+        109,
+        107,
+        106
+      ],
+      "hex": "#6d6b6a",
+      "Lstar_of_median": 45.37
+    },
+    "cigar_ember_lit": {
+      "n_px": 182,
+      "median_srgb": [
+        248,
+        110,
+        41
+      ],
+      "hex": "#f86e29",
+      "Lstar_of_median": 62.73
+    },
+    "mouth_interior_open_laugh": {
+      "n_px": 1815,
+      "median_srgb": [
+        3,
+        2,
+        2
+      ],
+      "hex": "#030202",
+      "Lstar_of_median": 0.61
+    },
+    "sclera_player": {
+      "n_px": 135,
+      "median_srgb": [
+        178,
+        180,
+        179
+      ],
+      "hex": "#b2b4b3",
+      "Lstar_of_median": 73.13
+    },
+    "iris_player": {
+      "n_px": 5444,
+      "median_srgb": [
+        81,
+        62,
+        54
+      ],
+      "hex": "#513e36",
+      "Lstar_of_median": 28.01
+    },
+    "cigar_ember_lamp_out": {
+      "n_px": 719,
+      "median_srgb": [
+        184,
+        75,
+        15
+      ],
+      "hex": "#b84b0f",
+      "Lstar_of_median": 45.98
+    }
+  },
+  "colours_rough_median_srgb_and_Lstar_of_median": {
+    "skin_forehead": {
+      "n_px": 3600,
+      "median_srgb": [
+        230,
+        172,
+        154
+      ],
+      "hex": "#e6ac9a",
+      "Lstar_of_median": 75.24
+    },
+    "hair_temple": {
+      "n_px": 1254,
+      "median_srgb": [
+        95,
+        83,
+        76
+      ],
+      "hex": "#5f534c",
+      "Lstar_of_median": 36.25
+    },
+    "brow": {
+      "n_px": 1654,
+      "median_srgb": [
+        96,
+        85,
+        78
+      ],
+      "hex": "#60554e",
+      "Lstar_of_median": 36.99
+    },
+    "cigar_body": {
+      "n_px": 2267,
+      "median_srgb": [
+        83,
+        64,
+        52
+      ],
+      "hex": "#534034",
+      "Lstar_of_median": 28.78
+    },
+    "cigar_band_white_gold": {
+      "n_px": 371,
+      "median_srgb": [
+        237,
+        220,
+        195
+      ],
+      "hex": "#eddcc3",
+      "Lstar_of_median": 88.51
+    },
+    "cigar_ash": {
+      "n_px": 381,
+      "median_srgb": [
+        109,
+        107,
+        106
+      ],
+      "hex": "#6d6b6a",
+      "Lstar_of_median": 45.37
+    },
+    "cigar_ember_lit": {
+      "n_px": 182,
+      "median_srgb": [
+        248,
+        110,
+        41
+      ],
+      "hex": "#f86e29",
+      "Lstar_of_median": 62.73
+    },
+    "mouth_interior_open_laugh": {
+      "n_px": 1724,
+      "median_srgb": [
+        3,
+        2,
+        2
+      ],
+      "hex": "#030202",
+      "Lstar_of_median": 0.61
+    },
+    "sclera_player": {
+      "n_px": 125,
+      "median_srgb": [
+        184,
+        185,
+        185
+      ],
+      "hex": "#b8b9b9",
+      "Lstar_of_median": 75.07
+    },
+    "iris_player": {
+      "n_px": 5368,
+      "median_srgb": [
+        83,
+        62,
+        55
+      ],
+      "hex": "#533e37",
+      "Lstar_of_median": 28.27
+    }
+  },
+  "catchlight_strict_in_pupil_film": {
+    "viewer_left_eye_Sal_R": {
+      "pupil_dark_px": 602,
+      "catchlight_px_strict_in_pupil": 61,
+      "catchlight_median_lum": 187.1,
+      "catchlight_max_lum": 195.0
+    },
+    "viewer_right_eye_Sal_L": {
+      "pupil_dark_px": 679,
+      "catchlight_px_strict_in_pupil": 62,
+      "catchlight_median_lum": 186.9,
+      "catchlight_max_lum": 193.6
+    }
+  },
+  "catchlight_strict_in_pupil_rough": {
+    "viewer_left_eye_Sal_R": {
+      "pupil_dark_px": 595,
+      "catchlight_px_strict_in_pupil": 60,
+      "catchlight_median_lum": 187.1,
+      "catchlight_max_lum": 196.0
+    },
+    "viewer_right_eye_Sal_L": {
+      "pupil_dark_px": 697,
+      "catchlight_px_strict_in_pupil": 62,
+      "catchlight_median_lum": 186.9,
+      "catchlight_max_lum": 193.8
+    }
+  },
+  "sheets": [
+    "pipeline/look/bench/call213_head/call213_f1_4faces_film.jpg",
+    "pipeline/look/bench/call213_head/call213_f1_4faces_rough.jpg",
+    "pipeline/look/bench/call213_head/call213_laugh_smile_game_film.jpg",
+    "pipeline/look/bench/call213_head/call213_laugh_smile_game_rough.jpg",
+    "pipeline/look/bench/call213_head/call213_eye_catchlight_crop.jpg"
+  ]
+}

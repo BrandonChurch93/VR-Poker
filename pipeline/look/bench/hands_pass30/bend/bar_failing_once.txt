@@ -1,0 +1,10 @@
+[arm] the wrist's bend as drawn, the most: left 53.5 degrees (seed 1987 left tick 4012), right 83.339 (seed 9 right tick 7168); bar 75; ticks over 9. Ticks on which the drawn line was brought toward the solved one to hold it, seeds 1987 / 2 / 5 / 9: 0 / 0 / 0 / 0 (bar 20 a night); of them the turn passed its bar on 0, the largest turn among them 0.0 degrees (none)
+     × at every tick of hand.whole on seeds 1987, 2, 5 and 9, both arms: no point of a sleeve above the eyes, each elbow 0.20 m or more below them on its own side, the sleeve run to the solved elbow 37912ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
++ Received
++ [
++   "seed 2 right tick 6377: the wrist bent 78.6040 degrees as drawn (bar 75)",
++ ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Duration  40.68s (transform 1.17s, setup 0ms, import 1.47s, tests 39.02s, environment 0ms)

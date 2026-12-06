@@ -1,0 +1,1196 @@
+{
+ "commit": "d9b37b72313d36b3c70f2b2a9312e2972ea5e4fb",
+ "tier": "film",
+ "seed": 2,
+ "preset": "night.first",
+ "rows": [
+  {
+   "name": "rest",
+   "sips": null,
+   "tick": 1100,
+   "men": {
+    "Donnie": {
+     "action": "idle",
+     "variant": 0,
+     "since": 876,
+     "until": 892
+    },
+    "Vince": {
+     "action": "idle",
+     "variant": 0,
+     "since": 952,
+     "until": 968
+    },
+    "Sal": {
+     "action": "idle",
+     "variant": 0,
+     "since": 0,
+     "until": 16
+    }
+   },
+   "things": [
+    {
+     "id": "glass.You",
+     "where": "table",
+     "heldBy": null,
+     "p": [
+      0.238,
+      0.783,
+      0.328
+     ]
+    },
+    {
+     "id": "glass.Sal",
+     "where": "table",
+     "heldBy": null,
+     "p": [
+      0.219,
+      0.783,
+      -0.38
+     ]
+    },
+    {
+     "id": "glass.Vince",
+     "where": "table",
+     "heldBy": null,
+     "p": [
+      -0.39,
+      0.783,
+      -0.112
+     ]
+    },
+    {
+     "id": "glass.Donnie",
+     "where": "table",
+     "heldBy": null,
+     "p": [
+      0.398,
+      0.783,
+      -0.143
+     ]
+    }
+   ],
+   "everyGlass": {
+    "instanced": true,
+    "shown": true,
+    "count": 4,
+    "material": "prop.glass.mat"
+   },
+   "instances": [
+    [
+     0.238,
+     0.783,
+     0.328
+    ],
+    [
+     0.219,
+     0.783,
+     -0.38
+    ],
+    [
+     -0.39,
+     0.783,
+     -0.112
+    ],
+    [
+     0.398,
+     0.783,
+     -0.143
+    ]
+   ],
+   "own": {
+    "sal": [],
+    "vince": [
+     {
+      "mesh": "vince.prop.glassWall",
+      "under": "vince.prop.glassWall",
+      "at": [
+       -0.335,
+       0.783,
+       -0.158
+      ],
+      "triangles": 80
+     },
+     {
+      "mesh": "vince.prop.whiskeyLiquid",
+      "under": "vince.prop.whiskeyGlass",
+      "at": [
+       -0.335,
+       0.771,
+       -0.158
+      ],
+      "triangles": 72
+     }
+    ],
+    "donnie": [
+     {
+      "mesh": "",
+      "under": "donnie_prop_glass",
+      "at": [
+       0.396,
+       0.746,
+       -0.144
+      ],
+      "triangles": 64
+     },
+     {
+      "mesh": "",
+      "under": "donnie_prop_glass",
+      "at": [
+       0.396,
+       0.781,
+       -0.144
+      ],
+      "triangles": 32
+     },
+     {
+      "mesh": "",
+      "under": "donnie_prop_glass",
+      "at": [
+       0.396,
+       0.77,
+       -0.144
+      ],
+      "triangles": 64
+     },
+     {
+      "mesh": "",
+      "under": "donnie_prop_glass",
+      "at": [
+       0.391,
+       0.782,
+       -0.152
+      ],
+      "triangles": 12
+     },
+     {
+      "mesh": "",
+      "under": "donnie_prop_glass",
+      "at": [
+       0.403,
+       0.779,
+       -0.134
+      ],
+      "triangles": 12
+     }
+    ]
+   },
+   "seats": {
+    "Sal": {
+     "action": "idle",
+     "tableGlasses": 1,
+     "tableAt": [
+      [
+       0.219,
+       0.783,
+       -0.38
+      ]
+     ],
+     "tableWhere": [
+      "table"
+     ],
+     "ownGlasses": 0,
+     "ownMeshes": [],
+     "drawn": 1
+    },
+    "Vince": {
+     "action": "idle",
+     "tableGlasses": 1,
+     "tableAt": [
+      [
+       -0.39,
+       0.783,
+       -0.112
+      ]
+     ],
+     "tableWhere": [
+      "table"
+     ],
+     "ownGlasses": 1,
+     "ownMeshes": [
+      {
+       "mesh": "vince.prop.glassWall",
+       "under": "vince.prop.glassWall",
+       "at": [
+        -0.335,
+        0.783,
+        -0.158
+       ],
+       "triangles": 80
+      },
+      {
+       "mesh": "vince.prop.whiskeyLiquid",
+       "under": "vince.prop.whiskeyGlass",
+       "at": [
+        -0.335,
+        0.771,
+        -0.158
+       ],
+       "triangles": 72
+      }
+     ],
+     "drawn": 2
+    },
+    "Donnie": {
+     "action": "idle",
+     "tableGlasses": 1,
+     "tableAt": [
+      [
+       0.398,
+       0.783,
+       -0.143
+      ]
+     ],
+     "tableWhere": [
+      "table"
+     ],
+     "ownGlasses": 1,
+     "ownMeshes": [
+      {
+       "mesh": "",
+       "under": "donnie_prop_glass",
+       "at": [
+        0.396,
+        0.746,
+        -0.144
+       ],
+       "triangles": 64
+      },
+      {
+       "mesh": "",
+       "under": "donnie_prop_glass",
+       "at": [
+        0.396,
+        0.781,
+        -0.144
+       ],
+       "triangles": 32
+      },
+      {
+       "mesh": "",
+       "under": "donnie_prop_glass",
+       "at": [
+        0.396,
+        0.77,
+        -0.144
+       ],
+       "triangles": 64
+      },
+      {
+       "mesh": "",
+       "under": "donnie_prop_glass",
+       "at": [
+        0.391,
+        0.782,
+        -0.152
+       ],
+       "triangles": 12
+      },
+      {
+       "mesh": "",
+       "under": "donnie_prop_glass",
+       "at": [
+        0.403,
+        0.779,
+        -0.134
+       ],
+       "triangles": 12
+      }
+     ],
+     "drawn": 2
+    }
+   }
+  },
+  {
+   "name": "vince_sip",
+   "sips": "Vince",
+   "tick": 1266,
+   "men": {
+    "Donnie": {
+     "action": "idle",
+     "variant": 0,
+     "since": 1200,
+     "until": 1216
+    },
+    "Vince": {
+     "action": "sip",
+     "variant": 2,
+     "since": 1200,
+     "until": 1332
+    },
+    "Sal": {
+     "action": "idle",
+     "variant": 0,
+     "since": 0,
+     "until": 16
+    }
+   },
+   "things": [
+    {
+     "id": "glass.You",
+     "where": "table",
+     "heldBy": null,
+     "p": [
+      0.238,
+      0.783,
+      0.328
+     ]
+    },
+    {
+     "id": "glass.Sal",
+     "where": "table",
+     "heldBy": null,
+     "p": [
+      0.219,
+      0.783,
+      -0.38
+     ]
+    },
+    {
+     "id": "glass.Vince",
+     "where": "table",
+     "heldBy": null,
+     "p": [
+      -0.39,
+      0.783,
+      -0.112
+     ]
+    },
+    {
+     "id": "glass.Donnie",
+     "where": "table",
+     "heldBy": null,
+     "p": [
+      0.398,
+      0.783,
+      -0.143
+     ]
+    }
+   ],
+   "everyGlass": {
+    "instanced": true,
+    "shown": true,
+    "count": 4,
+    "material": "prop.glass.mat"
+   },
+   "instances": [
+    [
+     0.238,
+     0.783,
+     0.328
+    ],
+    [
+     0.219,
+     0.783,
+     -0.38
+    ],
+    [
+     -0.39,
+     0.783,
+     -0.112
+    ],
+    [
+     0.398,
+     0.783,
+     -0.143
+    ]
+   ],
+   "own": {
+    "sal": [],
+    "vince": [
+     {
+      "mesh": "vince.prop.glassWall",
+      "under": "vince.prop.glassWall",
+      "at": [
+       -0.335,
+       0.783,
+       -0.158
+      ],
+      "triangles": 80
+     },
+     {
+      "mesh": "vince.prop.whiskeyLiquid",
+      "under": "vince.prop.whiskeyGlass",
+      "at": [
+       -0.335,
+       0.771,
+       -0.158
+      ],
+      "triangles": 72
+     }
+    ],
+    "donnie": [
+     {
+      "mesh": "",
+      "under": "donnie_prop_glass",
+      "at": [
+       0.396,
+       0.746,
+       -0.144
+      ],
+      "triangles": 64
+     },
+     {
+      "mesh": "",
+      "under": "donnie_prop_glass",
+      "at": [
+       0.396,
+       0.781,
+       -0.144
+      ],
+      "triangles": 32
+     },
+     {
+      "mesh": "",
+      "under": "donnie_prop_glass",
+      "at": [
+       0.396,
+       0.77,
+       -0.144
+      ],
+      "triangles": 64
+     },
+     {
+      "mesh": "",
+      "under": "donnie_prop_glass",
+      "at": [
+       0.391,
+       0.782,
+       -0.152
+      ],
+      "triangles": 12
+     },
+     {
+      "mesh": "",
+      "under": "donnie_prop_glass",
+      "at": [
+       0.403,
+       0.779,
+       -0.134
+      ],
+      "triangles": 12
+     }
+    ]
+   },
+   "seats": {
+    "Sal": {
+     "action": "idle",
+     "tableGlasses": 1,
+     "tableAt": [
+      [
+       0.219,
+       0.783,
+       -0.38
+      ]
+     ],
+     "tableWhere": [
+      "table"
+     ],
+     "ownGlasses": 0,
+     "ownMeshes": [],
+     "drawn": 1
+    },
+    "Vince": {
+     "action": "sip",
+     "tableGlasses": 1,
+     "tableAt": [
+      [
+       -0.39,
+       0.783,
+       -0.112
+      ]
+     ],
+     "tableWhere": [
+      "table"
+     ],
+     "ownGlasses": 1,
+     "ownMeshes": [
+      {
+       "mesh": "vince.prop.glassWall",
+       "under": "vince.prop.glassWall",
+       "at": [
+        -0.335,
+        0.783,
+        -0.158
+       ],
+       "triangles": 80
+      },
+      {
+       "mesh": "vince.prop.whiskeyLiquid",
+       "under": "vince.prop.whiskeyGlass",
+       "at": [
+        -0.335,
+        0.771,
+        -0.158
+       ],
+       "triangles": 72
+      }
+     ],
+     "drawn": 2
+    },
+    "Donnie": {
+     "action": "idle",
+     "tableGlasses": 1,
+     "tableAt": [
+      [
+       0.398,
+       0.783,
+       -0.143
+      ]
+     ],
+     "tableWhere": [
+      "table"
+     ],
+     "ownGlasses": 1,
+     "ownMeshes": [
+      {
+       "mesh": "",
+       "under": "donnie_prop_glass",
+       "at": [
+        0.396,
+        0.746,
+        -0.144
+       ],
+       "triangles": 64
+      },
+      {
+       "mesh": "",
+       "under": "donnie_prop_glass",
+       "at": [
+        0.396,
+        0.781,
+        -0.144
+       ],
+       "triangles": 32
+      },
+      {
+       "mesh": "",
+       "under": "donnie_prop_glass",
+       "at": [
+        0.396,
+        0.77,
+        -0.144
+       ],
+       "triangles": 64
+      },
+      {
+       "mesh": "",
+       "under": "donnie_prop_glass",
+       "at": [
+        0.391,
+        0.782,
+        -0.152
+       ],
+       "triangles": 12
+      },
+      {
+       "mesh": "",
+       "under": "donnie_prop_glass",
+       "at": [
+        0.403,
+        0.779,
+        -0.134
+       ],
+       "triangles": 12
+      }
+     ],
+     "drawn": 2
+    }
+   }
+  },
+  {
+   "name": "donnie_sip",
+   "sips": "Donnie",
+   "tick": 6042,
+   "men": {
+    "Donnie": {
+     "action": "sip",
+     "variant": 0,
+     "since": 5976,
+     "until": 6108
+    },
+    "Vince": {
+     "action": "idle",
+     "variant": 0,
+     "since": 5652,
+     "until": 5668
+    },
+    "Sal": {
+     "action": "idle",
+     "variant": 0,
+     "since": 5960,
+     "until": 5976
+    }
+   },
+   "things": [
+    {
+     "id": "glass.You",
+     "where": "table",
+     "heldBy": null,
+     "p": [
+      0.238,
+      0.783,
+      0.328
+     ]
+    },
+    {
+     "id": "glass.Sal",
+     "where": "table",
+     "heldBy": null,
+     "p": [
+      0.219,
+      0.783,
+      -0.38
+     ]
+    },
+    {
+     "id": "glass.Vince",
+     "where": "table",
+     "heldBy": null,
+     "p": [
+      -0.39,
+      0.783,
+      -0.112
+     ]
+    },
+    {
+     "id": "glass.Donnie",
+     "where": "table",
+     "heldBy": null,
+     "p": [
+      0.398,
+      0.783,
+      -0.143
+     ]
+    }
+   ],
+   "everyGlass": {
+    "instanced": true,
+    "shown": true,
+    "count": 4,
+    "material": "prop.glass.mat"
+   },
+   "instances": [
+    [
+     0.238,
+     0.783,
+     0.328
+    ],
+    [
+     0.219,
+     0.783,
+     -0.38
+    ],
+    [
+     -0.39,
+     0.783,
+     -0.112
+    ],
+    [
+     0.398,
+     0.783,
+     -0.143
+    ]
+   ],
+   "own": {
+    "sal": [],
+    "vince": [
+     {
+      "mesh": "vince.prop.glassWall",
+      "under": "vince.prop.glassWall",
+      "at": [
+       -0.335,
+       0.783,
+       -0.158
+      ],
+      "triangles": 80
+     },
+     {
+      "mesh": "vince.prop.whiskeyLiquid",
+      "under": "vince.prop.whiskeyGlass",
+      "at": [
+       -0.335,
+       0.771,
+       -0.158
+      ],
+      "triangles": 72
+     }
+    ],
+    "donnie": [
+     {
+      "mesh": "",
+      "under": "donnie_prop_glass",
+      "at": [
+       0.552,
+       1.136,
+       0.01
+      ],
+      "triangles": 64
+     },
+     {
+      "mesh": "",
+      "under": "donnie_prop_glass",
+      "at": [
+       0.56,
+       1.17,
+       0.01
+      ],
+      "triangles": 32
+     },
+     {
+      "mesh": "",
+      "under": "donnie_prop_glass",
+      "at": [
+       0.557,
+       1.16,
+       0.01
+      ],
+      "triangles": 64
+     },
+     {
+      "mesh": "",
+      "under": "donnie_prop_glass",
+      "at": [
+       0.555,
+       1.172,
+       0.002
+      ],
+      "triangles": 12
+     },
+     {
+      "mesh": "",
+      "under": "donnie_prop_glass",
+      "at": [
+       0.566,
+       1.167,
+       0.02
+      ],
+      "triangles": 12
+     }
+    ]
+   },
+   "seats": {
+    "Sal": {
+     "action": "idle",
+     "tableGlasses": 1,
+     "tableAt": [
+      [
+       0.219,
+       0.783,
+       -0.38
+      ]
+     ],
+     "tableWhere": [
+      "table"
+     ],
+     "ownGlasses": 0,
+     "ownMeshes": [],
+     "drawn": 1
+    },
+    "Vince": {
+     "action": "idle",
+     "tableGlasses": 1,
+     "tableAt": [
+      [
+       -0.39,
+       0.783,
+       -0.112
+      ]
+     ],
+     "tableWhere": [
+      "table"
+     ],
+     "ownGlasses": 1,
+     "ownMeshes": [
+      {
+       "mesh": "vince.prop.glassWall",
+       "under": "vince.prop.glassWall",
+       "at": [
+        -0.335,
+        0.783,
+        -0.158
+       ],
+       "triangles": 80
+      },
+      {
+       "mesh": "vince.prop.whiskeyLiquid",
+       "under": "vince.prop.whiskeyGlass",
+       "at": [
+        -0.335,
+        0.771,
+        -0.158
+       ],
+       "triangles": 72
+      }
+     ],
+     "drawn": 2
+    },
+    "Donnie": {
+     "action": "sip",
+     "tableGlasses": 1,
+     "tableAt": [
+      [
+       0.398,
+       0.783,
+       -0.143
+      ]
+     ],
+     "tableWhere": [
+      "table"
+     ],
+     "ownGlasses": 1,
+     "ownMeshes": [
+      {
+       "mesh": "",
+       "under": "donnie_prop_glass",
+       "at": [
+        0.552,
+        1.136,
+        0.01
+       ],
+       "triangles": 64
+      },
+      {
+       "mesh": "",
+       "under": "donnie_prop_glass",
+       "at": [
+        0.56,
+        1.17,
+        0.01
+       ],
+       "triangles": 32
+      },
+      {
+       "mesh": "",
+       "under": "donnie_prop_glass",
+       "at": [
+        0.557,
+        1.16,
+        0.01
+       ],
+       "triangles": 64
+      },
+      {
+       "mesh": "",
+       "under": "donnie_prop_glass",
+       "at": [
+        0.555,
+        1.172,
+        0.002
+       ],
+       "triangles": 12
+      },
+      {
+       "mesh": "",
+       "under": "donnie_prop_glass",
+       "at": [
+        0.566,
+        1.167,
+        0.02
+       ],
+       "triangles": 12
+      }
+     ],
+     "drawn": 2
+    }
+   }
+  },
+  {
+   "name": "sal_sip",
+   "sips": "Sal",
+   "tick": 23456,
+   "men": {
+    "Donnie": {
+     "action": "idle",
+     "variant": 0,
+     "since": 23256,
+     "until": 23272
+    },
+    "Vince": {
+     "action": "idle",
+     "variant": 0,
+     "since": 23280,
+     "until": 23296
+    },
+    "Sal": {
+     "action": "sip",
+     "variant": 0,
+     "since": 23336,
+     "until": 23576
+    }
+   },
+   "things": [
+    {
+     "id": "glass.You",
+     "where": "table",
+     "heldBy": null,
+     "p": [
+      0.238,
+      0.783,
+      0.328
+     ]
+    },
+    {
+     "id": "glass.Sal",
+     "where": "table",
+     "heldBy": null,
+     "p": [
+      0.219,
+      0.783,
+      -0.38
+     ]
+    },
+    {
+     "id": "glass.Vince",
+     "where": "table",
+     "heldBy": null,
+     "p": [
+      -0.39,
+      0.783,
+      -0.112
+     ]
+    },
+    {
+     "id": "glass.Donnie",
+     "where": "table",
+     "heldBy": null,
+     "p": [
+      0.398,
+      0.783,
+      -0.143
+     ]
+    }
+   ],
+   "everyGlass": {
+    "instanced": true,
+    "shown": true,
+    "count": 4,
+    "material": "prop.glass.mat"
+   },
+   "instances": [
+    [
+     0.238,
+     0.783,
+     0.328
+    ],
+    [
+     0.128,
+     1.016,
+     -0.562
+    ],
+    [
+     -0.39,
+     0.783,
+     -0.112
+    ],
+    [
+     0.398,
+     0.783,
+     -0.143
+    ]
+   ],
+   "own": {
+    "sal": [],
+    "vince": [
+     {
+      "mesh": "vince.prop.glassWall",
+      "under": "vince.prop.glassWall",
+      "at": [
+       -0.335,
+       0.783,
+       -0.158
+      ],
+      "triangles": 80
+     },
+     {
+      "mesh": "vince.prop.whiskeyLiquid",
+      "under": "vince.prop.whiskeyGlass",
+      "at": [
+       -0.335,
+       0.771,
+       -0.158
+      ],
+      "triangles": 72
+     }
+    ],
+    "donnie": [
+     {
+      "mesh": "",
+      "under": "donnie_prop_glass",
+      "at": [
+       0.396,
+       0.746,
+       -0.144
+      ],
+      "triangles": 64
+     },
+     {
+      "mesh": "",
+      "under": "donnie_prop_glass",
+      "at": [
+       0.396,
+       0.781,
+       -0.144
+      ],
+      "triangles": 32
+     },
+     {
+      "mesh": "",
+      "under": "donnie_prop_glass",
+      "at": [
+       0.396,
+       0.77,
+       -0.144
+      ],
+      "triangles": 64
+     },
+     {
+      "mesh": "",
+      "under": "donnie_prop_glass",
+      "at": [
+       0.391,
+       0.782,
+       -0.152
+      ],
+      "triangles": 12
+     },
+     {
+      "mesh": "",
+      "under": "donnie_prop_glass",
+      "at": [
+       0.403,
+       0.779,
+       -0.134
+      ],
+      "triangles": 12
+     }
+    ]
+   },
+   "seats": {
+    "Sal": {
+     "action": "sip",
+     "tableGlasses": 1,
+     "tableAt": [
+      [
+       0.219,
+       0.783,
+       -0.38
+      ]
+     ],
+     "tableWhere": [
+      "table"
+     ],
+     "ownGlasses": 0,
+     "ownMeshes": [],
+     "drawn": 1
+    },
+    "Vince": {
+     "action": "idle",
+     "tableGlasses": 1,
+     "tableAt": [
+      [
+       -0.39,
+       0.783,
+       -0.112
+      ]
+     ],
+     "tableWhere": [
+      "table"
+     ],
+     "ownGlasses": 1,
+     "ownMeshes": [
+      {
+       "mesh": "vince.prop.glassWall",
+       "under": "vince.prop.glassWall",
+       "at": [
+        -0.335,
+        0.783,
+        -0.158
+       ],
+       "triangles": 80
+      },
+      {
+       "mesh": "vince.prop.whiskeyLiquid",
+       "under": "vince.prop.whiskeyGlass",
+       "at": [
+        -0.335,
+        0.771,
+        -0.158
+       ],
+       "triangles": 72
+      }
+     ],
+     "drawn": 2
+    },
+    "Donnie": {
+     "action": "idle",
+     "tableGlasses": 1,
+     "tableAt": [
+      [
+       0.398,
+       0.783,
+       -0.143
+      ]
+     ],
+     "tableWhere": [
+      "table"
+     ],
+     "ownGlasses": 1,
+     "ownMeshes": [
+      {
+       "mesh": "",
+       "under": "donnie_prop_glass",
+       "at": [
+        0.396,
+        0.746,
+        -0.144
+       ],
+       "triangles": 64
+      },
+      {
+       "mesh": "",
+       "under": "donnie_prop_glass",
+       "at": [
+        0.396,
+        0.781,
+        -0.144
+       ],
+       "triangles": 32
+      },
+      {
+       "mesh": "",
+       "under": "donnie_prop_glass",
+       "at": [
+        0.396,
+        0.77,
+        -0.144
+       ],
+       "triangles": 64
+      },
+      {
+       "mesh": "",
+       "under": "donnie_prop_glass",
+       "at": [
+        0.391,
+        0.782,
+        -0.152
+       ],
+       "triangles": 12
+      },
+      {
+       "mesh": "",
+       "under": "donnie_prop_glass",
+       "at": [
+        0.403,
+        0.779,
+        -0.134
+       ],
+       "triangles": 12
+      }
+     ],
+     "drawn": 2
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+  "bench": "donnie_body_pass3",
+  "code_commit": "c571b9ccdc5a724eda41fbc3c18326d1e2a1ce75",
+  "code_changes_since_commit": 0,
+  "references_used_readonly": [
+    "VR Poker - R4 P3 - 2400x1792.png",
+    "VR Poker - R4 V1 - 2720x1530.png",
+    "VR Poker - R4 V2 - 2720x1530.png"
+  ],
+  "sheets": [
+    "sheet_turnaround_p3.png",
+    "sheet_seated_v1_v2.png",
+    "sheet_actions.png"
+  ],
+  "aspect_ratio_check": "sx == sy verified on all crops and renders"
+}

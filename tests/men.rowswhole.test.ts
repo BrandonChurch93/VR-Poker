@@ -19,10 +19,25 @@ const k = hz / config.clock.puppetStepHz;
 const SEEDS = [2, 3, 1987] as const;
 const LONG = 600_000;
 /** The standing readings: the chained sha256 of world.game and world.talk (tests/men.cuts.test.ts prints them). */
+// RE-READ on the merge of the join's tip 5a52e082 into agent/rough-bodies (Dec 5, 2026, 7:06 AM MT): the chains
+// were e2a102439332e890 / ce02366e72ee7eff / a62cb5907cf039ee (seeds 2 / 1987 / 3) and are the three below; the
+// last ticks are the same. MEASURED apart: the chain of world.game alone is the same before and after the merge
+// on all three seeds (ea2edb93d2ecbb64 / d1abd424e7e25f96 / e90043609c05ff53); the chain of world.talk alone is
+// not (9b388a2f093dd50a / 34d9fd8844c18993 / 797b796a9e5fb894 after). So the game did not move and the talk
+// did, with the join's own changes of src/talk (the faces' bd7f06a7 in it), none of them this branch's.
+// RE-READ on the merge of agent/rough-bodies 339afd62 with the join's pushed tip ad6669fb (Dec 5, 2026, 12:15 PM
+// MT; the lead's B965 (2)): the chains were 3908ea50de4f0f16 / 55e2397091923303 / 7d9f3c93f6967826 (seeds 2 /
+// 1987 / 3) and are the three below; the last ticks are the same. MEASURED apart on both trees: the chain of
+// world.game alone is the same (the three above); of world.talk the keys `coming` and `memory` chain the same,
+// `started`, `speaking` and `said` do not. The mover is the faces' cb7d7f69 (src/talk/system.ts): in a
+// silent-length Node night the wordless-row gate reads public/audio/manifest.json, so shipped laugh-cue rows
+// are kept where they were skipped (the faces' owner's word, 12:32 PM MT: on seed 2 three rows more, 1,866 to
+// 1,869, at ticks 4,066 F1.31 Donnie, 9,244 D1.r03 Sal, 55,576 D2.r04 Vince; nothing else). These three read so
+// only on a tree that holds cb7d7f69: on agent/rough-bodies alone, which does not, this test reads the old three.
 const STANDING: Record<number, { chain: string; lastTick: number }> = {
   2: { chain: "e2a102439332e890", lastTick: 67059 },
-  1987: { chain: "ce02366e72ee7eff", lastTick: 113921 },
-  3: { chain: "a62cb5907cf039ee", lastTick: 96524 },
+  1987: { chain: "17f7f3c7b2c59215", lastTick: 113921 },
+  3: { chain: "661d1469c24b88b1", lastTick: 96524 },
 };
 const ON = { ...config, game: { ...config.game, orderedRowsWhole: true } } as typeof config;
 // The key false is named too, so that the nights of "today" stay today's when the join turns the key in the config.

@@ -1,0 +1,383 @@
+{
+  "what": "the rough hands at a row of triangle counts, read at the player's eye against the film files' outline",
+  "frame": [
+    2720,
+    1530
+  ],
+  "seatFovDegrees": 70,
+  "pixelsPerDegree": 21.86,
+  "nearM": 0.3,
+  "mmPerPixelAtTheHand": 0.2746,
+  "against": "count_film",
+  "counts": [
+    {
+      "dir": "count_film",
+      "handsDir": "/home/user/workspace/VR-Poker/out/work/hands_pass27/files/film",
+      "commit": "3d639befd08368e54d3ccccd5fe5fb9dc2ee4b62",
+      "left": 142684,
+      "right": 141524,
+      "leftClay": 133646,
+      "perMesh": {
+        "left": {
+          "left_cuff_button_mesh": 612,
+          "left_denim_cuff_mesh": 5654,
+          "left_hand_clay_mesh": 133646,
+          "left_hand_nails_mesh": 1960,
+          "left_watch_case_mesh": 492,
+          "left_watch_dial_mesh": 32,
+          "left_watch_strap_mesh": 288
+        },
+        "right": {
+          "right_cuff_button_mesh": 612,
+          "right_denim_cuff_mesh": 5654,
+          "right_hand_clay_mesh": 133298,
+          "right_hand_nails_mesh": 1960
+        }
+      },
+      "views": {
+        "near_glass": {
+          "handPixels": 81356,
+          "pixelsNotShared": 0,
+          "outlineOffPx": {
+            "mean": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "outlineOffMm": {
+            "p95": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          }
+        },
+        "near_open": {
+          "handPixels": 135322,
+          "pixelsNotShared": 0,
+          "outlineOffPx": {
+            "mean": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "outlineOffMm": {
+            "p95": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          }
+        },
+        "near_raised": {
+          "handPixels": 164423,
+          "pixelsNotShared": 0,
+          "outlineOffPx": {
+            "mean": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "outlineOffMm": {
+            "p95": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          }
+        },
+        "seat": {
+          "handPixels": 53007,
+          "pixelsNotShared": 0,
+          "outlineOffPx": {
+            "mean": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "outlineOffMm": {
+            "p95": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          }
+        },
+        "seat_x3_right": {
+          "handPixels": 206098,
+          "pixelsNotShared": 0,
+          "outlineOffPx": {
+            "mean": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "outlineOffMm": {
+            "p95": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          }
+        }
+      },
+      "rightClayEdges": {
+        "triangles": 133298,
+        "meanMm": 0.94,
+        "p95Mm": 1.34
+      },
+      "frameDraws": {
+        "near_glass": 147,
+        "near_open": 146,
+        "near_raised": 155,
+        "seat": 162,
+        "seat_x3_right": 103
+      },
+      "frameTriangles": {
+        "near_glass": 326057,
+        "near_open": 325801,
+        "near_raised": 607785,
+        "seat": 607869,
+        "seat_x3_right": 593544
+      },
+      "rightClay": 133298,
+      "fingertipFacet": {
+        "edgePx": 3.4,
+        "turnDegrees": 6.7,
+        "sagittaPx": 0.05
+      }
+    },
+    {
+      "dir": "count_r0.06",
+      "handsDir": "/home/user/workspace/VR-Poker/public/models/hands",
+      "commit": "a1e937b86d30b7fb771b882d979fd4fdb6071faf",
+      "left": 15048,
+      "right": 14554,
+      "leftClay": 7204,
+      "perMesh": {
+        "left": {
+          "left_hand_mesh": 10434,
+          "left_hand_shadow_mesh": 4596,
+          "left_watch_dial_mesh": 18
+        },
+        "right": {
+          "right_hand_mesh": 9956,
+          "right_hand_shadow_mesh": 4598
+        }
+      },
+      "views": {
+        "near_glass": {
+          "handPixels": 80865,
+          "pixelsNotShared": 525,
+          "outlineOffPx": {
+            "mean": 0.402,
+            "p95": 2.0,
+            "p99": 4.43,
+            "max": 5.66
+          },
+          "outlineOffMm": {
+            "p95": 0.55,
+            "p99": 1.22,
+            "max": 1.55
+          }
+        },
+        "near_open": {
+          "handPixels": 134983,
+          "pixelsNotShared": 421,
+          "outlineOffPx": {
+            "mean": 0.188,
+            "p95": 1.0,
+            "p99": 1.0,
+            "max": 1.41
+          },
+          "outlineOffMm": {
+            "p95": 0.27,
+            "p99": 0.27,
+            "max": 0.39
+          }
+        },
+        "near_raised": {
+          "handPixels": 163069,
+          "pixelsNotShared": 1406,
+          "outlineOffPx": {
+            "mean": 0.701,
+            "p95": 2.83,
+            "p99": 11.93,
+            "max": 27.0
+          },
+          "outlineOffMm": {
+            "p95": 0.78,
+            "p99": 3.27,
+            "max": 7.41
+          }
+        },
+        "seat": {
+          "handPixels": 52802,
+          "pixelsNotShared": 251,
+          "outlineOffPx": {
+            "mean": 0.202,
+            "p95": 1.0,
+            "p99": 2.0,
+            "max": 4.12
+          },
+          "outlineOffMm": {
+            "p95": 0.27,
+            "p99": 0.55,
+            "max": 1.13
+          }
+        },
+        "seat_x3_right": {
+          "handPixels": 205092,
+          "pixelsNotShared": 1398,
+          "outlineOffPx": {
+            "mean": 0.691,
+            "p95": 2.83,
+            "p99": 4.12,
+            "max": 5.0
+          },
+          "outlineOffMm": {
+            "p95": 0.78,
+            "p99": 1.13,
+            "max": 1.37
+          }
+        }
+      },
+      "rightClayEdges": {
+        "triangles": 7210,
+        "meanMm": 4.37,
+        "p95Mm": 8.95
+      },
+      "frameDraws": {
+        "near_glass": 143,
+        "near_open": 142,
+        "near_raised": 145,
+        "seat": 152,
+        "seat_x3_right": 93
+      },
+      "frameTriangles": {
+        "near_glass": 60135,
+        "near_open": 59879,
+        "near_raised": 74927,
+        "seat": 75011,
+        "seat_x3_right": 60686
+      },
+      "rightClay": 7210,
+      "fingertipFacet": {
+        "edgePx": 15.9,
+        "turnDegrees": 31.3,
+        "sagittaPx": 1.09
+      }
+    },
+    {
+      "dir": "count_r0.04",
+      "handsDir": "/home/user/workspace/VR-Poker/out/work/hands_pass27/one_r0.04",
+      "commit": "a1e937b86d30b7fb771b882d979fd4fdb6071faf",
+      "left": 12646,
+      "right": 12150,
+      "leftClay": 4802,
+      "perMesh": {
+        "left": {
+          "left_hand_mesh": 8032,
+          "left_hand_shadow_mesh": 4596,
+          "left_watch_dial_mesh": 18
+        },
+        "right": {
+          "right_hand_mesh": 7552,
+          "right_hand_shadow_mesh": 4598
+        }
+      },
+      "views": {
+        "near_glass": {
+          "handPixels": 80604,
+          "pixelsNotShared": 770,
+          "outlineOffPx": {
+            "mean": 0.597,
+            "p95": 2.24,
+            "p99": 6.0,
+            "max": 6.71
+          },
+          "outlineOffMm": {
+            "p95": 0.61,
+            "p99": 1.65,
+            "max": 1.84
+          }
+        },
+        "near_open": {
+          "handPixels": 134893,
+          "pixelsNotShared": 531,
+          "outlineOffPx": {
+            "mean": 0.235,
+            "p95": 1.0,
+            "p99": 1.0,
+            "max": 1.41
+          },
+          "outlineOffMm": {
+            "p95": 0.27,
+            "p99": 0.27,
+            "max": 0.39
+          }
+        },
+        "near_raised": {
+          "handPixels": 162672,
+          "pixelsNotShared": 1819,
+          "outlineOffPx": {
+            "mean": 0.906,
+            "p95": 3.61,
+            "p99": 11.16,
+            "max": 24.0
+          },
+          "outlineOffMm": {
+            "p95": 0.99,
+            "p99": 3.06,
+            "max": 6.59
+          }
+        },
+        "seat": {
+          "handPixels": 52642,
+          "pixelsNotShared": 419,
+          "outlineOffPx": {
+            "mean": 0.337,
+            "p95": 1.0,
+            "p99": 4.95,
+            "max": 10.0
+          },
+          "outlineOffMm": {
+            "p95": 0.27,
+            "p99": 1.36,
+            "max": 2.75
+          }
+        },
+        "seat_x3_right": {
+          "handPixels": 204734,
+          "pixelsNotShared": 1836,
+          "outlineOffPx": {
+            "mean": 0.903,
+            "p95": 3.16,
+            "p99": 5.0,
+            "max": 6.32
+          },
+          "outlineOffMm": {
+            "p95": 0.87,
+            "p99": 1.37,
+            "max": 1.74
+          }
+        }
+      },
+      "rightClayEdges": {
+        "triangles": 4806,
+        "meanMm": 5.37,
+        "p95Mm": 11.01
+      },
+      "frameDraws": {
+        "near_glass": 143,
+        "near_open": 142,
+        "near_raised": 145,
+        "seat": 152,
+        "seat_x3_right": 93
+      },
+      "frameTriangles": {
+        "near_glass": 57731,
+        "near_open": 57475,
+        "near_raised": 70121,
+        "seat": 70205,
+        "seat_x3_right": 55880
+      },
+      "rightClay": 4806,
+      "fingertipFacet": {
+        "edgePx": 19.6,
+        "turnDegrees": 38.5,
+        "sagittaPx": 1.64
+      }
+    }
+  ]
+}

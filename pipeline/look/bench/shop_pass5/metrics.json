@@ -1,0 +1,1007 @@
+{
+  "pass": "shop_pass5",
+  "method": "Live WebGL/Three.js render inside Join 37 room scene (src/world/lights.ts + src/world/look.ts)",
+  "look_config": {
+    "live_scale": 0.43,
+    "bounce_strength": 0.49,
+    "grade_gain": [
+      1.13,
+      0.93,
+      0.93
+    ],
+    "tone_curve": "aces",
+    "lens_focus_m": 1.25
+  },
+  "summary_gates": {
+    "all_views_captured": true,
+    "zero_blown_white_highlights_film": false,
+    "zero_blown_white_highlights_rough": false,
+    "max_subject_blown_white_pct_film": 0.0004,
+    "max_subject_blown_white_pct_rough": 0.0007,
+    "max_subject_single_channel_ge_250_pct_film": 2.2336,
+    "max_subject_single_channel_ge_250_pct_rough": 2.309,
+    "grid_price_contrast_ge_7_film": true,
+    "lamp_out_card_mean_luminance_film": 0.0079,
+    "lamp_out_card_p99_luminance_film": 0.0096,
+    "lamp_out_props_mean_luminance_film": 0.0112,
+    "lamp_out_props_p99_luminance_film": 0.5204,
+    "lamp_out_subject_mean_luminance_film": 0.0079,
+    "lamp_out_darkening_ratio_vs_lit_card": 46.24,
+    "lamp_out_cleanly_dark_no_emissive_glow": true,
+    "max_film_vs_rough_subject_delta_e": 1.08
+  },
+  "contrast": {
+    "film": {
+      "card_stock_luminance": 0.4368,
+      "active_tab_text_on_crimson": 4.64,
+      "grid_ink_price_on_tile": 8.54,
+      "grid_pen_price_on_tile": 8.11,
+      "title_ink_on_stock": 8.7,
+      "pen_blue_price_on_stock": 8.79,
+      "affordable_buy_text_on_crimson": 5.04,
+      "short_funds_strike_and_text_on_muted": 3.08,
+      "back_button_ink_on_stock": 6.55,
+      "affordable_vs_short_buy_bg_delta_L": 0.2212
+    },
+    "rough": {
+      "card_stock_luminance": 0.4331,
+      "active_tab_text_on_crimson": 4.63,
+      "grid_ink_price_on_tile": 8.59,
+      "grid_pen_price_on_tile": 8.36,
+      "title_ink_on_stock": 8.84,
+      "pen_blue_price_on_stock": 8.77,
+      "affordable_buy_text_on_crimson": 4.77,
+      "short_funds_strike_and_text_on_muted": 3.09,
+      "back_button_ink_on_stock": 7.46,
+      "affordable_vs_short_buy_bg_delta_L": 0.2212
+    }
+  },
+  "views": {
+    "seat_front_grid": {
+      "label": "1. Player Seat Front View (Open House Card Clear of Resting Hands)",
+      "subject_roi_norm": [
+        0.435,
+        0.645,
+        0.545,
+        0.745
+      ],
+      "film": {
+        "full_frame": {
+          "mean_rgb": [
+            86.54,
+            64.95,
+            48.42
+          ],
+          "max_rgb": [
+            255,
+            235,
+            233
+          ],
+          "lab": [
+            29.4,
+            6.84,
+            13.7
+          ],
+          "mean_luminance": 0.1305,
+          "p99_luminance": 0.6662,
+          "pct_pixels_ge_250": 1.3321,
+          "pct_pixels_ge_254": 0.9069,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            238.68,
+            197.06,
+            159.4
+          ],
+          "max_rgb": [
+            255,
+            223,
+            213
+          ],
+          "lab": [
+            82.26,
+            9.55,
+            24.46
+          ],
+          "mean_luminance": 0.6157,
+          "p99_luminance": 0.6809,
+          "pct_pixels_ge_250": 0.4531,
+          "pct_pixels_ge_254": 0.0493,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        }
+      },
+      "rough": {
+        "full_frame": {
+          "mean_rgb": [
+            85.91,
+            64.33,
+            47.92
+          ],
+          "max_rgb": [
+            255,
+            235,
+            231
+          ],
+          "lab": [
+            29.14,
+            6.87,
+            13.65
+          ],
+          "mean_luminance": 0.1298,
+          "p99_luminance": 0.6688,
+          "pct_pixels_ge_250": 1.3648,
+          "pct_pixels_ge_254": 0.9431,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            237.9,
+            195.57,
+            157.91
+          ],
+          "max_rgb": [
+            255,
+            223,
+            213
+          ],
+          "lab": [
+            81.79,
+            9.85,
+            24.59
+          ],
+          "mean_luminance": 0.6093,
+          "p99_luminance": 0.6811,
+          "pct_pixels_ge_250": 0.5615,
+          "pct_pixels_ge_254": 0.069,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        }
+      },
+      "film_vs_rough_mean_abs_rgb_diff": 2.17,
+      "film_vs_rough_subject_delta_e": 0.57
+    },
+    "card_front_grid": {
+      "label": "2. House Card Grid (Buy it again \u2014 6 Tiles, Larger Prices)",
+      "subject_roi_norm": [
+        0.26,
+        0.22,
+        0.74,
+        0.78
+      ],
+      "film": {
+        "full_frame": {
+          "mean_rgb": [
+            135.27,
+            115.19,
+            86.52
+          ],
+          "max_rgb": [
+            241,
+            216,
+            213
+          ],
+          "lab": [
+            49.69,
+            3.4,
+            18.79
+          ],
+          "mean_luminance": 0.2745,
+          "p99_luminance": 0.6855,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            198.58,
+            147.82,
+            100.89
+          ],
+          "max_rgb": [
+            241,
+            198,
+            172
+          ],
+          "lab": [
+            65.08,
+            13.45,
+            32.19
+          ],
+          "mean_luminance": 0.3653,
+          "p99_luminance": 0.4705,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        }
+      },
+      "rough": {
+        "full_frame": {
+          "mean_rgb": [
+            134.54,
+            114.41,
+            86.0
+          ],
+          "max_rgb": [
+            241,
+            216,
+            213
+          ],
+          "lab": [
+            49.39,
+            3.47,
+            18.67
+          ],
+          "mean_luminance": 0.273,
+          "p99_luminance": 0.6855,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            197.17,
+            145.2,
+            99.16
+          ],
+          "max_rgb": [
+            241,
+            199,
+            173
+          ],
+          "lab": [
+            64.25,
+            14.13,
+            32.03
+          ],
+          "mean_luminance": 0.359,
+          "p99_luminance": 0.4666,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        }
+      },
+      "film_vs_rough_mean_abs_rgb_diff": 1.25,
+      "film_vs_rough_subject_delta_e": 1.08
+    },
+    "card_detail_affordable": {
+      "label": "3. Detail View \u2014 Affordable BUY ($30 <= $200)",
+      "subject_roi_norm": [
+        0.26,
+        0.22,
+        0.74,
+        0.78
+      ],
+      "film": {
+        "full_frame": {
+          "mean_rgb": [
+            134.02,
+            113.59,
+            85.65
+          ],
+          "max_rgb": [
+            237,
+            216,
+            213
+          ],
+          "lab": [
+            49.1,
+            3.67,
+            18.48
+          ],
+          "mean_luminance": 0.2714,
+          "p99_luminance": 0.6855,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            193.94,
+            141.9,
+            97.67
+          ],
+          "max_rgb": [
+            230,
+            191,
+            153
+          ],
+          "lab": [
+            63.06,
+            14.46,
+            31.24
+          ],
+          "mean_luminance": 0.3538,
+          "p99_luminance": 0.4705,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        }
+      },
+      "rough": {
+        "full_frame": {
+          "mean_rgb": [
+            133.34,
+            112.93,
+            85.21
+          ],
+          "max_rgb": [
+            237,
+            216,
+            213
+          ],
+          "lab": [
+            48.85,
+            3.7,
+            18.38
+          ],
+          "mean_luminance": 0.2702,
+          "p99_luminance": 0.6855,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            192.71,
+            139.72,
+            96.23
+          ],
+          "max_rgb": [
+            230,
+            191,
+            153
+          ],
+          "lab": [
+            62.36,
+            15.01,
+            31.1
+          ],
+          "mean_luminance": 0.3486,
+          "p99_luminance": 0.465,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        }
+      },
+      "film_vs_rough_mean_abs_rgb_diff": 1.24,
+      "film_vs_rough_subject_delta_e": 0.9
+    },
+    "card_detail_short": {
+      "label": "4. Detail View \u2014 Short-Funds Struck BUY ($50 > $20)",
+      "subject_roi_norm": [
+        0.26,
+        0.22,
+        0.74,
+        0.78
+      ],
+      "film": {
+        "full_frame": {
+          "mean_rgb": [
+            134.0,
+            115.22,
+            86.4
+          ],
+          "max_rgb": [
+            237,
+            216,
+            213
+          ],
+          "lab": [
+            49.57,
+            2.82,
+            18.67
+          ],
+          "mean_luminance": 0.2729,
+          "p99_luminance": 0.6855,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            193.87,
+            147.95,
+            100.44
+          ],
+          "max_rgb": [
+            224,
+            180,
+            149
+          ],
+          "lab": [
+            64.6,
+            11.37,
+            31.72
+          ],
+          "mean_luminance": 0.3593,
+          "p99_luminance": 0.4666,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        }
+      },
+      "rough": {
+        "full_frame": {
+          "mean_rgb": [
+            133.32,
+            114.58,
+            85.97
+          ],
+          "max_rgb": [
+            237,
+            216,
+            213
+          ],
+          "lab": [
+            49.31,
+            2.84,
+            18.57
+          ],
+          "mean_luminance": 0.2717,
+          "p99_luminance": 0.6855,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            192.65,
+            145.85,
+            99.04
+          ],
+          "max_rgb": [
+            224,
+            180,
+            149
+          ],
+          "lab": [
+            63.92,
+            11.88,
+            31.58
+          ],
+          "mean_luminance": 0.3542,
+          "p99_luminance": 0.465,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        }
+      },
+      "film_vs_rough_mean_abs_rgb_diff": 1.17,
+      "film_vs_rough_subject_delta_e": 0.86
+    },
+    "props_closeup": {
+      "label": "5. Close-Up \u2014 12 3D Shop Props on Lit Felt Tray",
+      "subject_roi_norm": [
+        0.1,
+        0.17,
+        0.9,
+        0.78
+      ],
+      "film": {
+        "full_frame": {
+          "mean_rgb": [
+            100.51,
+            100.56,
+            66.83
+          ],
+          "max_rgb": [
+            255,
+            244,
+            241
+          ],
+          "lab": [
+            41.79,
+            -5.94,
+            19.16
+          ],
+          "mean_luminance": 0.2028,
+          "p99_luminance": 0.6681,
+          "pct_pixels_ge_250": 1.1298,
+          "pct_pixels_ge_254": 0.8864,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0002
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            79.62,
+            93.93,
+            57.09
+          ],
+          "max_rgb": [
+            255,
+            244,
+            241
+          ],
+          "lab": [
+            37.8,
+            -12.67,
+            19.35
+          ],
+          "mean_luminance": 0.1492,
+          "p99_luminance": 0.6629,
+          "pct_pixels_ge_250": 2.2336,
+          "pct_pixels_ge_254": 1.8007,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0004
+        }
+      },
+      "rough": {
+        "full_frame": {
+          "mean_rgb": [
+            99.83,
+            100.11,
+            66.5
+          ],
+          "max_rgb": [
+            255,
+            244,
+            241
+          ],
+          "lab": [
+            41.59,
+            -6.02,
+            19.08
+          ],
+          "mean_luminance": 0.202,
+          "p99_luminance": 0.6681,
+          "pct_pixels_ge_250": 1.1688,
+          "pct_pixels_ge_254": 0.9294,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0003
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            79.0,
+            93.57,
+            56.89
+          ],
+          "max_rgb": [
+            255,
+            244,
+            241
+          ],
+          "lab": [
+            37.64,
+            -12.76,
+            19.24
+          ],
+          "mean_luminance": 0.1488,
+          "p99_luminance": 0.6629,
+          "pct_pixels_ge_250": 2.309,
+          "pct_pixels_ge_254": 1.8819,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0007
+        }
+      },
+      "film_vs_rough_mean_abs_rgb_diff": 1.12,
+      "film_vs_rough_subject_delta_e": 0.21
+    },
+    "lamp_out": {
+      "label": "6. Lamp-Out Proof (?lamp=0) \u2014 Card & 12 Props",
+      "subject_roi_norm": [
+        0.39,
+        0.57,
+        0.61,
+        0.79
+      ],
+      "film": {
+        "full_frame": {
+          "mean_rgb": [
+            76.02,
+            72.89,
+            51.37
+          ],
+          "max_rgb": [
+            237,
+            207,
+            210
+          ],
+          "lab": [
+            30.71,
+            -2.67,
+            13.39
+          ],
+          "mean_luminance": 0.1635,
+          "p99_luminance": 0.6368,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            33.94,
+            17.22,
+            5.85
+          ],
+          "max_rgb": [
+            70,
+            36,
+            22
+          ],
+          "lab": [
+            6.86,
+            6.99,
+            8.01
+          ],
+          "mean_luminance": 0.0079,
+          "p99_luminance": 0.0096,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "props_roi": {
+          "mean_rgb": [
+            15.1,
+            5.83,
+            4.6
+          ],
+          "max_rgb": [
+            197,
+            192,
+            162
+          ],
+          "lab": [
+            2.16,
+            2.45,
+            1.39
+          ],
+          "mean_luminance": 0.0112,
+          "p99_luminance": 0.5204,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        }
+      },
+      "rough": {
+        "full_frame": {
+          "mean_rgb": [
+            75.54,
+            72.57,
+            51.13
+          ],
+          "max_rgb": [
+            237,
+            207,
+            210
+          ],
+          "lab": [
+            30.56,
+            -2.73,
+            13.33
+          ],
+          "mean_luminance": 0.1632,
+          "p99_luminance": 0.6513,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            33.47,
+            16.85,
+            5.69
+          ],
+          "max_rgb": [
+            70,
+            36,
+            22
+          ],
+          "lab": [
+            6.68,
+            6.88,
+            7.8
+          ],
+          "mean_luminance": 0.0077,
+          "p99_luminance": 0.0096,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "props_roi": {
+          "mean_rgb": [
+            15.01,
+            5.8,
+            4.59
+          ],
+          "max_rgb": [
+            197,
+            192,
+            162
+          ],
+          "lab": [
+            2.15,
+            2.43,
+            1.37
+          ],
+          "mean_luminance": 0.0112,
+          "p99_luminance": 0.5204,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        }
+      },
+      "film_vs_rough_mean_abs_rgb_diff": 0.81,
+      "film_vs_rough_subject_delta_e": 0.3
+    }
+  },
+  "capture_manifest": {
+    "rough": {
+      "tier": "rough",
+      "samples": 1,
+      "loadSeconds": 8.09,
+      "shots": [
+        {
+          "name": "seat_front_grid",
+          "label": "Player Seat View \u2014 Open House Card on Felt (Clear of Resting Hands)",
+          "file": "raw/seat_front_grid_rough.png",
+          "drawSeconds": 2.66,
+          "stats": {
+            "calls": 240,
+            "triangles": 52154,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 101,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 238,
+              "triangles": 52150
+            }
+          }
+        },
+        {
+          "name": "card_front_grid",
+          "label": "House Card Front Grid (Buy it again \u2014 6 Tiles, +21% Price Text)",
+          "file": "raw/card_front_grid_rough.png",
+          "drawSeconds": 0.46,
+          "stats": {
+            "calls": 173,
+            "triangles": 46744,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 101,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 171,
+              "triangles": 46740
+            }
+          }
+        },
+        {
+          "name": "card_detail_affordable",
+          "label": "Expanded Detail \u2014 Affordable BUY (Hair tonic, $30 <= $200)",
+          "file": "raw/card_detail_affordable_rough.png",
+          "drawSeconds": 0.59,
+          "stats": {
+            "calls": 173,
+            "triangles": 46744,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 101,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 171,
+              "triangles": 46740
+            }
+          }
+        },
+        {
+          "name": "card_detail_short",
+          "label": "Expanded Detail \u2014 Short-Funds Struck BUY (Boombox, $50 > $20)",
+          "file": "raw/card_detail_short_rough.png",
+          "drawSeconds": 0.43,
+          "stats": {
+            "calls": 173,
+            "triangles": 46744,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 101,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 171,
+              "triangles": 46740
+            }
+          }
+        },
+        {
+          "name": "props_closeup",
+          "label": "Close-Up \u2014 3D Miniature Shop Props on Table Felt",
+          "file": "raw/props_closeup_rough.png",
+          "drawSeconds": 0.78,
+          "stats": {
+            "calls": 375,
+            "triangles": 56642,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 204,
+            "textures": 20,
+            "programs": 20,
+            "perSample": {
+              "calls": 373,
+              "triangles": 56638
+            }
+          }
+        },
+        {
+          "name": "lamp_out",
+          "label": "Lamp-Out Proof (?lamp=0) \u2014 House Card & 12 3D Props in Dark Room",
+          "file": "raw/lamp_out_rough.png",
+          "drawSeconds": 2.31,
+          "stats": {
+            "calls": 279,
+            "triangles": 53672,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 177,
+            "textures": 18,
+            "programs": 18,
+            "perSample": {
+              "calls": 277,
+              "triangles": 53668
+            }
+          }
+        }
+      ],
+      "pageErrors": []
+    },
+    "film": {
+      "tier": "film",
+      "samples": 16,
+      "loadSeconds": 10.33,
+      "shots": [
+        {
+          "name": "seat_front_grid",
+          "label": "Player Seat View \u2014 Open House Card on Felt (Clear of Resting Hands)",
+          "file": "raw/seat_front_grid_film.png",
+          "drawSeconds": 13.98,
+          "stats": {
+            "calls": 3825,
+            "triangles": 6126690,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 101,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 238,
+              "triangles": 382916
+            }
+          }
+        },
+        {
+          "name": "card_front_grid",
+          "label": "House Card Front Grid (Buy it again \u2014 6 Tiles, +21% Price Text)",
+          "file": "raw/card_front_grid_film.png",
+          "drawSeconds": 5.97,
+          "stats": {
+            "calls": 2757,
+            "triangles": 5950450,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 101,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 171.25,
+              "triangles": 371901
+            }
+          }
+        },
+        {
+          "name": "card_detail_affordable",
+          "label": "Expanded Detail \u2014 Affordable BUY (Hair tonic, $30 <= $200)",
+          "file": "raw/card_detail_affordable_film.png",
+          "drawSeconds": 6.04,
+          "stats": {
+            "calls": 2757,
+            "triangles": 5950450,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 101,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 171.25,
+              "triangles": 371901
+            }
+          }
+        },
+        {
+          "name": "card_detail_short",
+          "label": "Expanded Detail \u2014 Short-Funds Struck BUY (Boombox, $50 > $20)",
+          "file": "raw/card_detail_short_film.png",
+          "drawSeconds": 6.14,
+          "stats": {
+            "calls": 2757,
+            "triangles": 5950450,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 101,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 171.25,
+              "triangles": 371901
+            }
+          }
+        },
+        {
+          "name": "props_closeup",
+          "label": "Close-Up \u2014 3D Miniature Shop Props on Table Felt",
+          "file": "raw/props_closeup_film.png",
+          "drawSeconds": 11.32,
+          "stats": {
+            "calls": 5985,
+            "triangles": 6108258,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 204,
+            "textures": 20,
+            "programs": 20,
+            "perSample": {
+              "calls": 373,
+              "triangles": 381764
+            }
+          }
+        },
+        {
+          "name": "lamp_out",
+          "label": "Lamp-Out Proof (?lamp=0) \u2014 House Card & 12 3D Props in Dark Room",
+          "file": "raw/lamp_out_film.png",
+          "drawSeconds": 12.01,
+          "stats": {
+            "calls": 4449,
+            "triangles": 6060738,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 177,
+            "textures": 18,
+            "programs": 18,
+            "perSample": {
+              "calls": 277,
+              "triangles": 378794
+            }
+          }
+        }
+      ],
+      "pageErrors": []
+    }
+  }
+}

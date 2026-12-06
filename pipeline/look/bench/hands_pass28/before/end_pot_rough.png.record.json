@@ -1,0 +1,226 @@
+{
+  "made": "Dec 5, 2026, 12:32 AM MT",
+  "agent": "lead",
+  "commit": "929519e882465a193a7d9f10c25f4f88d9e2738c",
+  "configSha256": "750a2e1e2652662e1c975cb28768d3d79a6a9fdecdfd747fb312ec23ab7959b5",
+  "lookSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "the hands' fixed test view end_pot",
+  "marks": null,
+  "tier": "rough",
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "frame": 0,
+  "handsDir": "/tmp/sl/old",
+  "smallShadows": false,
+  "sleeve": "straight",
+  "view": "end_pot",
+  "page": "seat",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.8999999999999999
+    ],
+    "aim": [
+      0,
+      1.0246,
+      -0.0845
+    ],
+    "fov": 70
+  },
+  "mmPerPx": null,
+  "note": "the right hand carrying a chip over the pot; the player's own view",
+  "hands": [
+    {
+      "side": "left",
+      "wrist": {
+        "p": [
+          -0.14,
+          0.825,
+          0.52
+        ],
+        "q": [
+          0.049930073617899154,
+          -0.04425804496538987,
+          0.0022147481794295223,
+          0.997769165736672
+        ]
+      },
+      "pinch": 0,
+      "curl": [
+        0.25,
+        0.3,
+        0.32,
+        0.34,
+        0.36
+      ],
+      "grip": "at rest (restPose)",
+      "forearm": {
+        "p": [
+          0,
+          0,
+          0
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "tipErrs": {
+        "thumb-tip": 0,
+        "index-finger-tip": 0,
+        "middle-finger-tip": 0,
+        "ring-finger-tip": 0,
+        "pinky-finger-tip": 0
+      },
+      "inside": [],
+      "joints": {
+        "wrist": [
+          -0.14,
+          0.825,
+          0.52
+        ],
+        "thumb-tip": [
+          -0.08287,
+          0.80515,
+          0.44447
+        ],
+        "index-finger-tip": [
+          -0.09513,
+          0.80287,
+          0.3992
+        ],
+        "middle-finger-tip": [
+          -0.11938,
+          0.79512,
+          0.38967
+        ],
+        "ring-finger-tip": [
+          -0.14527,
+          0.79879,
+          0.3986
+        ],
+        "pinky-finger-tip": [
+          -0.16923,
+          0.80931,
+          0.41403
+        ],
+        "middle-finger-phalanx-proximal": [
+          -0.12469,
+          0.83219,
+          0.44944
+        ]
+      }
+    },
+    {
+      "side": "right",
+      "wrist": {
+        "p": [
+          0.0543143769946719,
+          0.8354267022302343,
+          0.15926531357298662
+        ],
+        "q": [
+          0.07439430124630395,
+          0.11899530089201911,
+          -0.008941419017865077,
+          0.9900634612658116
+        ]
+      },
+      "pinch": 1,
+      "curl": [
+        0.3,
+        0.3,
+        0.9,
+        0.9,
+        0.9
+      ],
+      "grip": "the arm stretched out over the pot (carryPose)",
+      "forearm": {
+        "p": [
+          0,
+          0,
+          0
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "tipErrs": {
+        "thumb-tip": 0,
+        "index-finger-tip": 0,
+        "middle-finger-tip": 0,
+        "ring-finger-tip": 0,
+        "pinky-finger-tip": 0
+      },
+      "inside": [],
+      "joints": {
+        "wrist": [
+          0.05431,
+          0.83543,
+          0.15927
+        ],
+        "thumb-tip": [
+          0.00465,
+          0.8132,
+          0.08681
+        ],
+        "index-finger-tip": [
+          0.00381,
+          0.79625,
+          0.0779
+        ],
+        "middle-finger-tip": [
+          0.03241,
+          0.79218,
+          0.09756
+        ],
+        "ring-finger-tip": [
+          0.05009,
+          0.80087,
+          0.09311
+        ],
+        "pinky-finger-tip": [
+          0.06987,
+          0.81635,
+          0.08528
+        ],
+        "middle-finger-phalanx-proximal": [
+          0.0287,
+          0.84619,
+          0.09223
+        ]
+      }
+    }
+  ],
+  "things": [],
+  "stats": {
+    "calls": 150,
+    "triangles": 83269,
+    "points": 0,
+    "lines": 0,
+    "samples": 1,
+    "geometries": 118,
+    "textures": 47,
+    "programs": 40,
+    "perSample": {
+      "calls": 148,
+      "triangles": 83265
+    }
+  },
+  "seconds": 13.2
+}

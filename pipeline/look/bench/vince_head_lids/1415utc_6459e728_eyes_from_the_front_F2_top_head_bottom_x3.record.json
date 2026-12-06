@@ -1,0 +1,1014 @@
+{
+ "renderedFrom": {
+  "commit": "6459e728b4c1014e547211376e7dfa8bea8a1f38",
+  "changes": 0,
+  "how": "finish_head.py then export_head.py render, Cycles on CPU, 16 samples; a working render made just before the commit from a tree whose tracked files are byte for byte the commit's (0 changes against it)"
+ },
+ "filmBytes": 9493996,
+ "roughBytes": 2398712,
+ "headMirrored": "false (vince.json proofs.headMirrored): in the stills the head is left out of every mirror image; a setting of the proof's light, nothing in the eye",
+ "bodyMirrored": "false (vince.json proofs.bodyMirrored, lead's B580 (2)): in the stills the body is left out of every mirror image; a setting of the proof's light, nothing in the eye and not a mend of it",
+ "tier": "film",
+ "kind": "a quick still with a heartbeat, not a proof",
+ "light": "the front setting of the proof lamp (rule 41bbe44c, lamp 5a4af028)",
+ "boxInTheFrontFrame": [
+  410,
+  290,
+  800,
+  480
+ ],
+ "scale": "3 picture pixels for each pixel of the front frame",
+ "foldsByLidMeasure": {
+  "how": "pipeline/heads/vince/lid_measure.py on the pair (F2's rest tile left, this still right): on rays from a middle point in each eye's mound, the darkest place (the crease over the upper lid on the upper rays, the crease under the bag on the lower), where it lies in mm, its brightness over the skin outside and inside it, its colour; thisLessSheetMm is how much farther out the head's fold lies",
+  "byEye": {
+   "L": [
+    {
+     "deg": 45,
+     "sheet": {
+      "deg": 45,
+      "atMm": [
+       73.4,
+       19.4
+      ],
+      "outMm": 30.2,
+      "overSkinOutside": 0.406,
+      "overSkinInside": 0.235,
+      "srgb": [
+       143.2,
+       76.0,
+       59.2
+      ]
+     },
+     "this": {
+      "deg": 45,
+      "atMm": [
+       73.4,
+       19.4
+      ],
+      "outMm": 30.2,
+      "overSkinOutside": 0.341,
+      "overSkinInside": 0.179,
+      "srgb": [
+       119.0,
+       78.3,
+       66.7
+      ]
+     },
+     "thisLessSheetMm": 0.0
+    },
+    {
+     "deg": 60,
+     "sheet": {
+      "deg": 60,
+      "atMm": [
+       66.7,
+       23.4
+      ],
+      "outMm": 29.3,
+      "overSkinOutside": 0.329,
+      "overSkinInside": 0.155,
+      "srgb": [
+       125.2,
+       65.0,
+       51.1
+      ]
+     },
+     "this": {
+      "deg": 60,
+      "atMm": [
+       66.8,
+       23.6
+      ],
+      "outMm": 29.6,
+      "overSkinOutside": 0.173,
+      "overSkinInside": 0.12,
+      "srgb": [
+       101.1,
+       60.9,
+       51.6
+      ]
+     },
+     "thisLessSheetMm": 0.3
+    },
+    {
+     "deg": 75,
+     "sheet": {
+      "deg": 75,
+      "atMm": [
+       59.4,
+       25.4
+      ],
+      "outMm": 28.4,
+      "overSkinOutside": 0.258,
+      "overSkinInside": 0.106,
+      "srgb": [
+       106.7,
+       51.7,
+       39.8
+      ]
+     },
+     "this": {
+      "deg": 75,
+      "atMm": [
+       59.4,
+       25.4
+      ],
+      "outMm": 28.4,
+      "overSkinOutside": 0.214,
+      "overSkinInside": 0.184,
+      "srgb": [
+       120.0,
+       74.0,
+       63.0
+      ]
+     },
+     "thisLessSheetMm": 0.0
+    },
+    {
+     "deg": 90,
+     "sheet": {
+      "deg": 90,
+      "atMm": [
+       52.0,
+       26.7
+      ],
+      "outMm": 28.7,
+      "overSkinOutside": 0.266,
+      "overSkinInside": 0.116,
+      "srgb": [
+       106.3,
+       50.2,
+       39.4
+      ]
+     },
+     "this": {
+      "deg": 90,
+      "atMm": [
+       52.0,
+       26.7
+      ],
+      "outMm": 28.7,
+      "overSkinOutside": 0.297,
+      "overSkinInside": 0.247,
+      "srgb": [
+       134.1,
+       83.0,
+       72.4
+      ]
+     },
+     "thisLessSheetMm": 0.0
+    },
+    {
+     "deg": 105,
+     "sheet": {
+      "deg": 105,
+      "atMm": [
+       44.5,
+       26.0
+      ],
+      "outMm": 29.0,
+      "overSkinOutside": 0.272,
+      "overSkinInside": 0.14,
+      "srgb": [
+       108.4,
+       50.3,
+       40.2
+      ]
+     },
+     "this": {
+      "deg": 105,
+      "atMm": [
+       44.5,
+       26.0
+      ],
+      "outMm": 29.0,
+      "overSkinOutside": 0.364,
+      "overSkinInside": 0.24,
+      "srgb": [
+       136.4,
+       85.7,
+       74.2
+      ]
+     },
+     "thisLessSheetMm": 0.0
+    },
+    {
+     "deg": 120,
+     "sheet": {
+      "deg": 120,
+      "atMm": [
+       37.2,
+       23.6
+      ],
+      "outMm": 29.6,
+      "overSkinOutside": 0.329,
+      "overSkinInside": 0.214,
+      "srgb": [
+       119.9,
+       56.9,
+       44.2
+      ]
+     },
+     "this": {
+      "deg": 120,
+      "atMm": [
+       37.2,
+       23.6
+      ],
+      "outMm": 29.6,
+      "overSkinOutside": 0.364,
+      "overSkinInside": 0.229,
+      "srgb": [
+       134.7,
+       84.2,
+       73.1
+      ]
+     },
+     "thisLessSheetMm": 0.0
+    },
+    {
+     "deg": 135,
+     "sheet": {
+      "deg": 135,
+      "atMm": [
+       30.0,
+       20.0
+      ],
+      "outMm": 31.1,
+      "overSkinOutside": 0.463,
+      "overSkinInside": 0.281,
+      "srgb": [
+       123.8,
+       61.6,
+       49.1
+      ]
+     },
+     "this": {
+      "deg": 135,
+      "atMm": [
+       30.0,
+       20.0
+      ],
+      "outMm": 31.1,
+      "overSkinOutside": 0.293,
+      "overSkinInside": 0.218,
+      "srgb": [
+       127.7,
+       81.1,
+       70.6
+      ]
+     },
+     "thisLessSheetMm": 0.0
+    },
+    {
+     "deg": 225,
+     "sheet": {
+      "deg": 225,
+      "atMm": [
+       34.7,
+       -19.3
+      ],
+      "outMm": 24.5,
+      "overSkinOutside": 0.191,
+      "overSkinInside": 0.402,
+      "srgb": [
+       142.4,
+       67.9,
+       54.0
+      ]
+     },
+     "this": {
+      "deg": 225,
+      "atMm": [
+       34.5,
+       -19.5
+      ],
+      "outMm": 24.8,
+      "overSkinOutside": 0.382,
+      "overSkinInside": 0.385,
+      "srgb": [
+       173.6,
+       107.7,
+       92.3
+      ]
+     },
+     "thisLessSheetMm": 0.3
+    },
+    {
+     "deg": 240,
+     "sheet": {
+      "deg": 240,
+      "atMm": [
+       40.0,
+       -22.7
+      ],
+      "outMm": 23.9,
+      "overSkinOutside": 0.207,
+      "overSkinInside": 0.487,
+      "srgb": [
+       149.1,
+       77.4,
+       62.6
+      ]
+     },
+     "this": {
+      "deg": 240,
+      "atMm": [
+       40.0,
+       -22.7
+      ],
+      "outMm": 23.9,
+      "overSkinOutside": 0.361,
+      "overSkinInside": 0.404,
+      "srgb": [
+       174.1,
+       104.7,
+       88.9
+      ]
+     },
+     "thisLessSheetMm": 0.0
+    },
+    {
+     "deg": 255,
+     "sheet": {
+      "deg": 255,
+      "atMm": [
+       45.7,
+       -25.7
+      ],
+      "outMm": 24.5,
+      "overSkinOutside": 0.282,
+      "overSkinInside": 0.689,
+      "srgb": [
+       165.2,
+       98.2,
+       81.1
+      ]
+     },
+     "this": {
+      "deg": 255,
+      "atMm": [
+       45.7,
+       -25.4
+      ],
+      "outMm": 24.2,
+      "overSkinOutside": 0.265,
+      "overSkinInside": 0.308,
+      "srgb": [
+       154.9,
+       87.1,
+       72.6
+      ]
+     },
+     "thisLessSheetMm": -0.3
+    },
+    {
+     "deg": 270,
+     "sheet": {
+      "deg": 270,
+      "atMm": [
+       52.0,
+       -28.0
+      ],
+      "outMm": 26.0,
+      "overSkinOutside": 0.276,
+      "overSkinInside": 0.594,
+      "srgb": [
+       161.8,
+       96.3,
+       80.6
+      ]
+     },
+     "this": {
+      "deg": 270,
+      "atMm": [
+       52.0,
+       -27.4
+      ],
+      "outMm": 25.4,
+      "overSkinOutside": 0.283,
+      "overSkinInside": 0.313,
+      "srgb": [
+       155.8,
+       87.2,
+       72.4
+      ]
+     },
+     "thisLessSheetMm": -0.6
+    },
+    {
+     "deg": 285,
+     "sheet": {
+      "deg": 285,
+      "atMm": [
+       59.2,
+       -28.9
+      ],
+      "outMm": 27.8,
+      "overSkinOutside": 0.322,
+      "overSkinInside": 0.694,
+      "srgb": [
+       168.4,
+       105.1,
+       88.3
+      ]
+     },
+     "this": {
+      "deg": 285,
+      "atMm": [
+       59.3,
+       -29.1
+      ],
+      "outMm": 28.1,
+      "overSkinOutside": 0.31,
+      "overSkinInside": 0.382,
+      "srgb": [
+       161.6,
+       93.3,
+       78.4
+      ]
+     },
+     "thisLessSheetMm": 0.3
+    },
+    {
+     "deg": 300,
+     "sheet": {
+      "deg": 300,
+      "atMm": [
+       66.7,
+       -27.4
+      ],
+      "outMm": 29.3,
+      "overSkinOutside": 0.443,
+      "overSkinInside": 0.766,
+      "srgb": [
+       180.2,
+       124.8,
+       109.1
+      ]
+     },
+     "this": {
+      "deg": 300,
+      "atMm": [
+       66.4,
+       -26.9
+      ],
+      "outMm": 28.7,
+      "overSkinOutside": 0.313,
+      "overSkinInside": 0.432,
+      "srgb": [
+       162.7,
+       97.3,
+       82.1
+      ]
+     },
+     "thisLessSheetMm": -0.6
+    },
+    {
+     "deg": 315,
+     "sheet": {
+      "deg": 315,
+      "atMm": [
+       73.8,
+       -23.8
+      ],
+      "outMm": 30.8,
+      "overSkinOutside": 0.567,
+      "overSkinInside": 0.731,
+      "srgb": [
+       189.8,
+       135.4,
+       121.2
+      ]
+     },
+     "this": {
+      "deg": 315,
+      "atMm": [
+       73.8,
+       -23.8
+      ],
+      "outMm": 30.8,
+      "overSkinOutside": 0.392,
+      "overSkinInside": 0.693,
+      "srgb": [
+       177.7,
+       111.7,
+       95.6
+      ]
+     },
+     "thisLessSheetMm": 0.0
+    }
+   ],
+   "R": [
+    {
+     "deg": 45,
+     "sheet": {
+      "deg": 45,
+      "atMm": [
+       -30.6,
+       17.4
+      ],
+      "outMm": 30.2,
+      "overSkinOutside": 0.215,
+      "overSkinInside": 0.063,
+      "srgb": [
+       68.7,
+       32.1,
+       25.2
+      ]
+     },
+     "this": {
+      "deg": 45,
+      "atMm": [
+       -31.1,
+       16.9
+      ],
+      "outMm": 29.6,
+      "overSkinOutside": 0.26,
+      "overSkinInside": 0.109,
+      "srgb": [
+       95.1,
+       58.0,
+       49.9
+      ]
+     },
+     "thisLessSheetMm": -0.6
+    },
+    {
+     "deg": 60,
+     "sheet": {
+      "deg": 60,
+      "atMm": [
+       -37.3,
+       21.4
+      ],
+      "outMm": 29.3,
+      "overSkinOutside": 0.256,
+      "overSkinInside": 0.068,
+      "srgb": [
+       77.2,
+       35.3,
+       28.1
+      ]
+     },
+     "this": {
+      "deg": 60,
+      "atMm": [
+       -37.3,
+       21.4
+      ],
+      "outMm": 29.3,
+      "overSkinOutside": 0.448,
+      "overSkinInside": 0.161,
+      "srgb": [
+       113.8,
+       68.9,
+       59.3
+      ]
+     },
+     "thisLessSheetMm": 0.0
+    },
+    {
+     "deg": 75,
+     "sheet": {
+      "deg": 75,
+      "atMm": [
+       -44.4,
+       24.3
+      ],
+      "outMm": 29.3,
+      "overSkinOutside": 0.259,
+      "overSkinInside": 0.072,
+      "srgb": [
+       79.4,
+       34.4,
+       26.9
+      ]
+     },
+     "this": {
+      "deg": 75,
+      "atMm": [
+       -44.4,
+       24.3
+      ],
+      "outMm": 29.3,
+      "overSkinOutside": 0.456,
+      "overSkinInside": 0.203,
+      "srgb": [
+       122.8,
+       76.7,
+       66.0
+      ]
+     },
+     "thisLessSheetMm": 0.0
+    },
+    {
+     "deg": 90,
+     "sheet": {
+      "deg": 90,
+      "atMm": [
+       -52.0,
+       24.7
+      ],
+      "outMm": 28.7,
+      "overSkinOutside": 0.252,
+      "overSkinInside": 0.074,
+      "srgb": [
+       83.6,
+       35.9,
+       26.8
+      ]
+     },
+     "this": {
+      "deg": 90,
+      "atMm": [
+       -52.0,
+       24.7
+      ],
+      "outMm": 28.7,
+      "overSkinOutside": 0.389,
+      "overSkinInside": 0.224,
+      "srgb": [
+       125.4,
+       79.3,
+       67.9
+      ]
+     },
+     "thisLessSheetMm": 0.0
+    },
+    {
+     "deg": 105,
+     "sheet": {
+      "deg": 105,
+      "atMm": [
+       -59.6,
+       24.3
+      ],
+      "outMm": 29.3,
+      "overSkinOutside": 0.258,
+      "overSkinInside": 0.084,
+      "srgb": [
+       90.2,
+       39.1,
+       31.6
+      ]
+     },
+     "this": {
+      "deg": 105,
+      "atMm": [
+       -59.6,
+       24.3
+      ],
+      "outMm": 29.3,
+      "overSkinOutside": 0.22,
+      "overSkinInside": 0.169,
+      "srgb": [
+       111.7,
+       68.7,
+       58.4
+      ]
+     },
+     "thisLessSheetMm": 0.0
+    },
+    {
+     "deg": 120,
+     "sheet": {
+      "deg": 120,
+      "atMm": [
+       -67.3,
+       22.4
+      ],
+      "outMm": 30.5,
+      "overSkinOutside": 0.279,
+      "overSkinInside": 0.111,
+      "srgb": [
+       100.0,
+       46.3,
+       35.3
+      ]
+     },
+     "this": {
+      "deg": 120,
+      "atMm": [
+       -67.0,
+       21.9
+      ],
+      "outMm": 29.9,
+      "overSkinOutside": 0.18,
+      "overSkinInside": 0.103,
+      "srgb": [
+       88.8,
+       53.4,
+       45.2
+      ]
+     },
+     "thisLessSheetMm": -0.6
+    },
+    {
+     "deg": 135,
+     "sheet": {
+      "deg": 135,
+      "atMm": [
+       -74.0,
+       18.0
+      ],
+      "outMm": 31.1,
+      "overSkinOutside": 0.258,
+      "overSkinInside": 0.11,
+      "srgb": [
+       91.4,
+       41.6,
+       32.6
+      ]
+     },
+     "this": {
+      "deg": 135,
+      "atMm": [
+       -74.0,
+       18.0
+      ],
+      "outMm": 31.1,
+      "overSkinOutside": 0.413,
+      "overSkinInside": 0.177,
+      "srgb": [
+       104.1,
+       67.8,
+       58.3
+      ]
+     },
+     "thisLessSheetMm": 0.0
+    },
+    {
+     "deg": 225,
+     "sheet": {
+      "deg": 225,
+      "atMm": [
+       -74.8,
+       -26.8
+      ],
+      "outMm": 32.3,
+      "overSkinOutside": 0.387,
+      "overSkinInside": 0.675,
+      "srgb": [
+       145.2,
+       96.4,
+       84.6
+      ]
+     },
+     "this": {
+      "deg": 225,
+      "atMm": [
+       -74.2,
+       -26.2
+      ],
+      "outMm": 31.4,
+      "overSkinOutside": 0.266,
+      "overSkinInside": 0.479,
+      "srgb": [
+       132.6,
+       82.6,
+       70.3
+      ]
+     },
+     "thisLessSheetMm": -0.9
+    },
+    {
+     "deg": 240,
+     "sheet": {
+      "deg": 240,
+      "atMm": [
+       -67.6,
+       -30.9
+      ],
+      "outMm": 31.1,
+      "overSkinOutside": 0.176,
+      "overSkinInside": 0.473,
+      "srgb": [
+       121.3,
+       67.0,
+       55.1
+      ]
+     },
+     "this": {
+      "deg": 240,
+      "atMm": [
+       -67.6,
+       -30.9
+      ],
+      "outMm": 31.1,
+      "overSkinOutside": 0.261,
+      "overSkinInside": 0.368,
+      "srgb": [
+       134.7,
+       77.3,
+       65.2
+      ]
+     },
+     "thisLessSheetMm": 0.0
+    },
+    {
+     "deg": 255,
+     "sheet": {
+      "deg": 255,
+      "atMm": [
+       -59.3,
+       -31.1
+      ],
+      "outMm": 28.1,
+      "overSkinOutside": 0.169,
+      "overSkinInside": 0.407,
+      "srgb": [
+       122.4,
+       62.4,
+       50.8
+      ]
+     },
+     "this": {
+      "deg": 255,
+      "atMm": [
+       -59.3,
+       -31.1
+      ],
+      "outMm": 28.1,
+      "overSkinOutside": 0.267,
+      "overSkinInside": 0.32,
+      "srgb": [
+       136.9,
+       76.7,
+       64.2
+      ]
+     },
+     "thisLessSheetMm": 0.0
+    },
+    {
+     "deg": 270,
+     "sheet": {
+      "deg": 270,
+      "atMm": [
+       -52.0,
+       -30.0
+      ],
+      "outMm": 26.0,
+      "overSkinOutside": 0.211,
+      "overSkinInside": 0.443,
+      "srgb": [
+       135.4,
+       74.3,
+       61.2
+      ]
+     },
+     "this": {
+      "deg": 270,
+      "atMm": [
+       -52.0,
+       -30.0
+      ],
+      "outMm": 26.0,
+      "overSkinOutside": 0.277,
+      "overSkinInside": 0.284,
+      "srgb": [
+       139.9,
+       76.8,
+       64.3
+      ]
+     },
+     "thisLessSheetMm": 0.0
+    },
+    {
+     "deg": 285,
+     "sheet": {
+      "deg": 285,
+      "atMm": [
+       -45.9,
+       -26.8
+      ],
+      "outMm": 23.6,
+      "overSkinOutside": 0.227,
+      "overSkinInside": 0.425,
+      "srgb": [
+       142.4,
+       78.2,
+       66.1
+      ]
+     },
+     "this": {
+      "deg": 285,
+      "atMm": [
+       -45.9,
+       -26.8
+      ],
+      "outMm": 23.6,
+      "overSkinOutside": 0.264,
+      "overSkinInside": 0.263,
+      "srgb": [
+       142.2,
+       78.9,
+       66.4
+      ]
+     },
+     "thisLessSheetMm": 0.0
+    },
+    {
+     "deg": 300,
+     "sheet": {
+      "deg": 300,
+      "atMm": [
+       -40.3,
+       -24.2
+      ],
+      "outMm": 23.3,
+      "overSkinOutside": 0.194,
+      "overSkinInside": 0.318,
+      "srgb": [
+       130.0,
+       66.0,
+       52.7
+      ]
+     },
+     "this": {
+      "deg": 300,
+      "atMm": [
+       -40.2,
+       -24.4
+      ],
+      "outMm": 23.6,
+      "overSkinOutside": 0.352,
+      "overSkinInside": 0.3,
+      "srgb": [
+       150.9,
+       89.6,
+       76.7
+      ]
+     },
+     "thisLessSheetMm": 0.3
+    },
+    {
+     "deg": 315,
+     "sheet": {
+      "deg": 315,
+      "atMm": [
+       -35.5,
+       -20.5
+      ],
+      "outMm": 23.3,
+      "overSkinOutside": 0.206,
+      "overSkinInside": 0.255,
+      "srgb": [
+       121.2,
+       59.4,
+       47.0
+      ]
+     },
+     "this": {
+      "deg": 315,
+      "atMm": [
+       -35.5,
+       -20.5
+      ],
+      "outMm": 23.3,
+      "overSkinOutside": 0.393,
+      "overSkinInside": 0.29,
+      "srgb": [
+       150.2,
+       91.3,
+       78.6
+      ]
+     },
+     "thisLessSheetMm": 0.0
+    }
+   ]
+  }
+ },
+ "frame": {
+  "view": "front",
+  "centreM": [
+   0.0002,
+   -0.045,
+   -0.038666
+  ],
+  "heightM": 0.548384,
+  "direction": [
+   0,
+   -1,
+   0
+  ],
+  "weights": {
+   "eyeLookDownLeft": 0.12,
+   "eyeLookDownRight": 0.12,
+   "mouthPressLeft": 0.3,
+   "mouthPressRight": 0.3,
+   "mouthFrownLeft": 0.25,
+   "mouthFrownRight": 0.3,
+   "browOuterUpLeft": 0.25,
+   "vince_toothpickBite": 0.5
+  },
+  "size": [
+   1200,
+   896
+  ],
+  "eyeLineRow": 384.8239481822956,
+  "samples": 16,
+  "lampWattsShare": 1.0
+ },
+ "picture": "1415utc_6459e728_eyes_from_the_front_F2_top_head_bottom_x3.png"
+}

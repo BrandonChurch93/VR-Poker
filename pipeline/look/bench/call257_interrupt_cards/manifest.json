@@ -1,0 +1,28 @@
+{
+  "call": 257,
+  "sheet": "pipeline/look/bench/call257_interrupt_cards/call257_interrupt_cards_sheet.jpg",
+  "width": 2320,
+  "height": 1038,
+  "idleRestDiffVsCall255": {
+    "changedPixels": 0,
+    "totalPixels": 921600,
+    "changedPct": 0.0,
+    "maxChannelDiff": 0
+  },
+  "idleRestDiffVsCall256": {
+    "changedPixels": 0,
+    "totalPixels": 921600,
+    "changedPct": 0.0,
+    "maxChannelDiff": 0
+  },
+  "panels": [
+    "idle_rest",
+    "sip_to_fold_s3",
+    "double_interrupt_s2",
+    "sip_to_idle_s10",
+    "sip_to_fold_s3",
+    "double_interrupt_s2",
+    "sip_to_idle_s2",
+    "sip_to_idle_s10"
+  ]
+}

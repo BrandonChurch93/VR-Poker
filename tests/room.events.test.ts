@@ -323,7 +323,9 @@ describe("room Pass 12: state machine, prop-event wiring & night-reset audit", (
 
       drawing.draw(world, makeFrame(tier, tick));
       const offUniforms = collectLampUniforms(stage.root);
-      expect(offUniforms.size).toBeGreaterThanOrEqual(LAMP_LEVEL_UNIFORM_KEYS.length);
+      // On rough, room.phone.cradle is merged into room.phone (driven by lampLevel instead of separate uCradleLampLevel).
+      const minLampUniforms = tier === "rough" ? LAMP_LEVEL_UNIFORM_KEYS.length - 1 : LAMP_LEVEL_UNIFORM_KEYS.length;
+      expect(offUniforms.size).toBeGreaterThanOrEqual(minLampUniforms);
       for (const [key, vals] of offUniforms) {
         for (const v of vals) expect(v, `${tier}:${key} at lamp-out`).toBe(0);
       }
@@ -366,41 +368,53 @@ describe("room Pass 12: state machine, prop-event wiring & night-reset audit", (
       const phoneGroup = drawing.parts["room.phone"];
       expect(phoneGroup, `${tier}: room.phone part group`).toBeDefined();
 
-      const phoneMesh = phoneGroup.getObjectByName("room.phone") as THREE.Mesh | undefined;
-      const cradleMesh = phoneGroup.getObjectByName("room.phone.cradle") as THREE.Mesh | undefined;
+      const phoneMesh = phoneGroup.children.find((c) => (c as THREE.Mesh).isMesh && c.name === "room.phone") as
+        | THREE.Mesh
+        | undefined;
+      const cradleMesh = phoneGroup.children.find((c) => (c as THREE.Mesh).isMesh && c.name === "room.phone.cradle") as
+        | THREE.Mesh
+        | undefined;
       expect(phoneMesh, `${tier}: room.phone mesh`).toBeDefined();
-      expect(cradleMesh, `${tier}: room.phone.cradle mesh`).toBeDefined();
+      if (tier === "rough") {
+        expect(cradleMesh, `${tier}: cradle merged into room.phone`).toBeUndefined();
+        expect(phoneMesh!.geometry.getAttribute("aPhoneCradle")).toBeDefined();
+      } else {
+        expect(cradleMesh, `${tier}: room.phone.cradle mesh`).toBeDefined();
+      }
 
       // Draw at initial rest (lamp on)
       drawing.draw(world, makeFrame(tier, 0));
       stage.root.updateMatrixWorld(true);
       assertTransformsFinite(phoneGroup, `${tier}:phone-init`);
 
-      // Cradle sits at phoneRow.at and hugs the wall phone (zero floating/detachment)
-      expect(cradleMesh!.position.x).toBeCloseTo(phoneRow!.at[0], 6);
-      expect(cradleMesh!.position.y).toBeCloseTo(phoneRow!.at[1], 6);
-      expect(cradleMesh!.position.z).toBeCloseTo(phoneRow!.at[2], 6);
-
       const phoneBox = new THREE.Box3().setFromObject(phoneMesh!);
-      const cradleBox = new THREE.Box3().setFromObject(cradleMesh!);
       expect(phoneBox.isEmpty()).toBe(false);
-      expect(cradleBox.isEmpty()).toBe(false);
-
       // Grounded on back wall (shell.zBack) with no floating gap
       expect(Math.abs(phoneBox.min.z - shell.zBack)).toBeLessThan(0.06);
-      // Cradle brackets intersect/hug the phone housing (zero floating or detachment)
-      expect(cradleBox.intersectsBox(phoneBox), `${tier}: cradle hugs phone mesh`).toBe(true);
-      expect(cradleBox.min.x).toBeGreaterThanOrEqual(phoneBox.min.x - 0.05);
-      expect(cradleBox.max.x).toBeLessThanOrEqual(phoneBox.max.x + 0.05);
-      expect(cradleBox.min.y).toBeGreaterThanOrEqual(phoneBox.min.y - 0.05);
-      expect(cradleBox.max.y).toBeLessThanOrEqual(phoneBox.max.y + 0.05);
+
+      if (cradleMesh) {
+        // Cradle sits at phoneRow.at and hugs the wall phone (zero floating/detachment)
+        expect(cradleMesh.position.x).toBeCloseTo(phoneRow!.at[0], 6);
+        expect(cradleMesh.position.y).toBeCloseTo(phoneRow!.at[1], 6);
+        expect(cradleMesh.position.z).toBeCloseTo(phoneRow!.at[2], 6);
+
+        const cradleBox = new THREE.Box3().setFromObject(cradleMesh);
+        expect(cradleBox.isEmpty()).toBe(false);
+        expect(cradleBox.intersectsBox(phoneBox), `${tier}: cradle hugs phone mesh`).toBe(true);
+        expect(cradleBox.min.x).toBeGreaterThanOrEqual(phoneBox.min.x - 0.05);
+        expect(cradleBox.max.x).toBeLessThanOrEqual(phoneBox.max.x + 0.05);
+        expect(cradleBox.min.y).toBeGreaterThanOrEqual(phoneBox.min.y - 0.05);
+        expect(cradleBox.max.y).toBeLessThanOrEqual(phoneBox.max.y + 0.05);
+      }
 
       const baselinePhonePos = phoneMesh!.position.clone();
-      const baselineCradlePos = cradleMesh!.position.clone();
-      const baselineCradleRot = cradleMesh!.rotation.clone();
+      const baselineCradlePos = cradleMesh?.position.clone() ?? null;
+      const baselineCradleRot = cradleMesh?.rotation.clone() ?? null;
 
-      const cradleUniforms = (cradleMesh!.material as unknown as { uniforms: { uCradleLampLevel: { value: number } } }).uniforms;
-      expect(cradleUniforms.uCradleLampLevel.value).toBe(1);
+      const phoneLampUniform = cradleMesh
+        ? (cradleMesh.material as unknown as { uniforms: { uCradleLampLevel: { value: number } } }).uniforms.uCradleLampLevel
+        : (phoneMesh!.material as unknown as { uniforms: { lampLevel: { value: number } } }).uniforms.lampLevel;
+      expect(phoneLampUniform.value).toBe(1);
 
       // Trigger lamp-off, lamp-knock, bead sway, fan off, neon flicker, and standins diagnostic
       const hz = ctx.clock.tickHz;
@@ -416,7 +430,7 @@ describe("room Pass 12: state machine, prop-event wiring & night-reset audit", (
       assertTransformsFinite(phoneGroup, `${tier}:phone-standins`);
       drawing.draw(world, makeFrame(tier, tick, 0.4, null, "none"));
       assertTransformsFinite(phoneGroup, `${tier}:phone-dark`);
-      expect(cradleUniforms.uCradleLampLevel.value).toBe(0);
+      expect(phoneLampUniform.value).toBe(0);
 
       // Toggle lamp back on and verify cradle lamp uniform restores to 1 with zero transform drift
       stepRoom(world, makeInputs([PRESS.chain], tick), tick, ctx, "all");
@@ -426,12 +440,14 @@ describe("room Pass 12: state machine, prop-event wiring & night-reset audit", (
         tick += 1;
       }
       drawing.draw(world, makeFrame(tier, tick));
-      expect(cradleUniforms.uCradleLampLevel.value).toBe(1);
+      expect(phoneLampUniform.value).toBe(1);
       expect(phoneMesh!.position.distanceTo(baselinePhonePos)).toBe(0);
-      expect(cradleMesh!.position.distanceTo(baselineCradlePos)).toBe(0);
-      expect(cradleMesh!.rotation.x).toBe(baselineCradleRot.x);
-      expect(cradleMesh!.rotation.y).toBe(baselineCradleRot.y);
-      expect(cradleMesh!.rotation.z).toBe(baselineCradleRot.z);
+      if (cradleMesh && baselineCradlePos && baselineCradleRot) {
+        expect(cradleMesh.position.distanceTo(baselineCradlePos)).toBe(0);
+        expect(cradleMesh.rotation.x).toBe(baselineCradleRot.x);
+        expect(cradleMesh.rotation.y).toBe(baselineCradleRot.y);
+        expect(cradleMesh.rotation.z).toBe(baselineCradleRot.z);
+      }
 
       drawing.dispose();
     }

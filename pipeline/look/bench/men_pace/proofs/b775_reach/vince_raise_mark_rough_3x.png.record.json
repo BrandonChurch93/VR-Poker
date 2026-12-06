@@ -1,0 +1,44 @@
+{
+  "made": "Dec 5, 2026, 8:10 AM MT",
+  "agent": "lead",
+  "commit": "9faa3cd8677f53e6acba42b3a65173e2adbde06e",
+  "configSha256": "2e6c4df8c176cc4f3e1379427e07ed577f3aeae12ab675ec19a2ecf077992929",
+  "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "commitWhenWritten": "9faa3cd8677f53e6acba42b3a65173e2adbde06e",
+  "what": "Vince on tick 31607 of night.first seed 2 from the seat at 3 times the seat view's size, rough tier",
+  "tier": "rough",
+  "samples": 4,
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 2,
+  "preset": "night.first",
+  "tick": 31607,
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.9
+    ],
+    "aim": [
+      -0.267,
+      0.78,
+      0.099
+    ],
+    "fov": 26.27556255681157,
+    "times": 3,
+    "of": "room.v1, upright field of view 70 degrees"
+  },
+  "seconds": 28.85555315,
+  "approved": false
+}

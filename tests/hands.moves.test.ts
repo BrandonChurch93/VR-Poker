@@ -11,7 +11,9 @@ import { clearances, handsBench, underFelt, type Bench } from "../src/hands/benc
 import { dot, norm, sub } from "../src/hands/math";
 import { scriptedHands, type ScriptStep } from "../src/hands/sources/scripted";
 import { trackedHands } from "../src/hands/sources/tracked";
+import { HAND, handPoints } from "../src/hands/skeleton";
 import { moreOf } from "../src/hands/system";
+import { handsTuning } from "../src/hands/tuning";
 
 const hz = config.clock.tickHz;
 const commitTicks = Math.round(config.game.commitSeconds * hz);
@@ -127,14 +129,24 @@ for (const kind of ["scripted", "emulated tracked"] as Kind[]) {
       expect(run.moves[0].tick - run.letGo).toBeGreaterThanOrEqual(commitTicks);
     });
 
-    it("check: a knock on the felt commits on the strike", () => {
+    it("check: a knock on the felt commits on the tick the hand has come up again (ruling B376), not on the strike", () => {
       let struck = -1;
+      let lifted = -1;
       const run = play(kind, money, [{ do: "knock", hand: "left" }, { do: "rest", hand: "left" }], 5, (w) => {
         if (moreOf(w).knocks.length && struck < 0) struck = w.tick - 1;
+        else if (struck >= 0 && lifted < 0) {
+          // the tracked hand itself, not the clay hand that stopped on the felt: its lowest knuckle or fingertip 2 cm up
+          const pts = handPoints("left", moreOf(w).left.real, w.hands.left.pinch, w.hands.left.curl);
+          const low = Math.min(...[...pts.tips.slice(1), ...pts.knuckles].map((p) => p[1])) - HAND.tipRadius - config.seat.tableHeightM;
+          if (low >= handsTuning.tapLiftM) lifted = w.tick - 1;
+        }
       });
       sane(run);
       expect(run.moves.map((m) => m.move)).toEqual([{ do: "knock" }]);
-      expect(run.moves[0].tick).toBe(struck);
+      expect(struck).toBeGreaterThanOrEqual(0);
+      expect(lifted, "the hand came up after the strike").toBeGreaterThan(struck);
+      expect(lifted - struck, "within the time a tap has to come up").toBeLessThanOrEqual(Math.round(handsTuning.tapLiftSeconds * config.clock.tickHz));
+      expect(run.moves[0].tick).toBe(lifted);
     });
 
     it("look: the row of five comes up as one fan, faces to the player, and that is no move", () => {

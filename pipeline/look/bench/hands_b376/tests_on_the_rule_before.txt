@@ -1,0 +1,73 @@
+tests/hands.knock-or-take.test.ts (38 tests) run on the rule before: src/hands of e82b68fe3f153aa013e8326f572f08c86a28805c with only the four new numbers added to tuning.ts (tapLiftM, tapLiftSeconds, tapTouchM, tapSlidM) so the file compiles.
+28 fail, 10 pass.
+
+ ✓  a knock or a take > the table of picture T is set once: one of each thing 20ms
+ ×  a knock or a take > a fist brought down on the felt beside the player's glass knocks and takes nothing, however the fist is made 123ms
+ ✓  a knock or a take > a controller's grip squeezed as the hand comes down beside the glass is a knock too 41ms
+ ✓  a knock or a take > a hand that closes on the glass from over the same spots takes it, stopped or still arriving 391ms
+ ×  a knock or a take > beside the player's cards, the house card and his roll: the fist knocks, the hand that closes on the thing takes it 57ms
+ ✓  a knock or a take > a fist that has struck the felt is spent: lifted and brought to the glass still shut, it takes nothing until it opens and closes 48ms
+ ✓  the knock that is the player's move > an open hand reaching at the knock's speed for the thing nearest each spot sends no knock move: left box, the near half 3020ms
+ ✓  the knock that is the player's move > an open hand reaching at the knock's speed for the thing nearest each spot sends no knock move: left box, the far half 2864ms
+ ✓  the knock that is the player's move > an open hand reaching at the knock's speed for the thing nearest each spot sends no knock move: right box, the near half 2645ms
+ ✓  the knock that is the player's move > an open hand reaching at the knock's speed for the thing nearest each spot sends no knock move: right box, the far half 2690ms
+ ✓  the knock that is the player's move > a reach at the knock's speed for a stack of his, his cards, the house card, his roll and his glass sends no knock move 222ms
+ ×  the knock that is the player's move > an open hand tapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: left box, the near half 442ms
+ ×  the knock that is the player's move > an open hand that strikes and stays down sends none, at every spot: left box, the near half 160ms
+ ×  the knock that is the player's move > an open hand tapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: left box, the far half 21ms
+ ×  the knock that is the player's move > an open hand that strikes and stays down sends none, at every spot: left box, the far half 1219ms
+ ×  the knock that is the player's move > an open hand tapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: right box, the near half 56ms
+ ×  the knock that is the player's move > an open hand that strikes and stays down sends none, at every spot: right box, the near half 156ms
+ ×  the knock that is the player's move > an open hand tapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: right box, the far half 78ms
+ ×  the knock that is the player's move > an open hand that strikes and stays down sends none, at every spot: right box, the far half 1012ms
+ ×  the knock that is the player's move > a fist rapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: left box, the near half 47ms
+ ×  the knock that is the player's move > a fist that strikes and stays down sends none, at every spot: left box, the near half 53ms
+ ×  the knock that is the player's move > a fist rapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: left box, the far half 50ms
+ ×  the knock that is the player's move > a fist that strikes and stays down sends none, at every spot: left box, the far half 56ms
+ ×  the knock that is the player's move > a fist rapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: right box, the near half 46ms
+ ×  the knock that is the player's move > a fist that strikes and stays down sends none, at every spot: right box, the near half 52ms
+ ×  the knock that is the player's move > a fist rapped and lifted sends exactly one knock move, on the lift, at every spot where it struck bare felt or rail: right box, the far half 49ms
+ ×  the knock that is the player's move > a fist that strikes and stays down sends none, at every spot: right box, the far half 58ms
+ ×  the knock that is the player's move > an open hand tapped on bare felt sends exactly one knock move, on the tick it has come up 2 cm again 21ms
+ ×  the knock that is the player's move > a fist rapped on the same bare felt sends exactly one, on the lift and not on the strike 37ms
+ ×  the knock that is the player's move > the move follows the lift: a hand down longer comes later, and a lift later than the time sends none 21ms
+ ×  the knock that is the player's move > a hand lowered through the table to the lap sends none, open or fist; one that dips under the felt and comes back above it sends one 49ms
+ ✓  the knock that is the player's move > an open hand that strikes bare felt, closes there and then comes up was reaching: no knock move 52ms
+ ×  the knock that is the player's move > an open hand that strikes, slides along the felt to the nearest thing and closes 0.6 s after the strike sends none: left box, the near half 354ms
+ ×  the knock that is the player's move > an open hand that strikes, slides along the felt to the nearest thing and closes 0.6 s after the strike sends none: left box, the far half 2316ms
+ ×  the knock that is the player's move > an open hand that strikes, slides along the felt to the nearest thing and closes 0.6 s after the strike sends none: right box, the near half 344ms
+ ×  the knock that is the player's move > an open hand that strikes, slides along the felt to the nearest thing and closes 0.6 s after the strike sends none: right box, the far half 2354ms
+ ×  the knock that is the player's move > an open hand tapped on the bare felt beside his glass sends one knock move, and so does a fist there; on the glass, none 20ms
+ ×  the knock that is the player's move > a touch on a card of his, or a slide of it past the line, sends no knock move, the hand landing on the card or on the felt beside it 3335ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 28 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  28 failed | 10 passed (38)
+
+The first failing line of each of the 28:
+AssertionError: before at 0.18, 0.36: one knock move, on the tick of the lift: expected [ 31 ] to deeply equal [ 41 ]
+AssertionError: fan.You right before: one knock move, on the tick of the lift: expected [ 31 ] to deeply equal [ 41 ]
+AssertionError: open left 0.07, 0.48: one knock move, on the tick of the lift: expected [] to deeply equal [ 32 ]
+AssertionError: open left 0.07, 0.58: stayed down, no knock move: expected [ 45 ] to deeply equal []
+AssertionError: open left 0.07, 0.3: one knock move, on the tick of the lift: expected [] to deeply equal [ 32 ]
+AssertionError: open left 0.17, 0.44: stayed down, no knock move: expected [ 40 ] to deeply equal []
+AssertionError: open right 0.07, 0.48: one knock move, on the tick of the lift: expected [] to deeply equal [ 32 ]
+AssertionError: open right 0.07, 0.58: stayed down, no knock move: expected [ 45 ] to deeply equal []
+AssertionError: open right 0.07, 0.36: one knock move, on the tick of the lift: expected [] to deeply equal [ 32 ]
+AssertionError: open right 0.17, 0.42: stayed down, no knock move: expected [ 40 ] to deeply equal []
+AssertionError: fist left 0.07, 0.46: one knock move, on the tick of the lift: expected [ 61 ] to deeply equal [ 68 ]
+AssertionError: fist left 0.07, 0.46: stayed down, no knock move: expected [ 61 ] to deeply equal []
+AssertionError: fist left 0.07, 0.3: one knock move, on the tick of the lift: expected [ 65 ] to deeply equal [ 72 ]
+AssertionError: fist left 0.07, 0.3: stayed down, no knock move: expected [ 65 ] to deeply equal []
+AssertionError: fist right 0.07, 0.46: one knock move, on the tick of the lift: expected [ 61 ] to deeply equal [ 68 ]
+AssertionError: fist right 0.07, 0.46: stayed down, no knock move: expected [ 61 ] to deeply equal []
+AssertionError: fist right 0.07, 0.3: landed on house_card, no knock move: expected [ 65 ] to deeply equal []
+AssertionError: fist right 0.07, 0.3: stayed down, no knock move: expected [ 65 ] to deeply equal []
+AssertionError: left: one knock move, on the tick of the lift: expected [ 40 ] to deeply equal [ 32 ]
+AssertionError: left before: one knock move, on the tick of the lift: expected [ 31 ] to deeply equal [ 41 ]
+AssertionError: open left down 3: up after 7 ticks, one move on that tick: expected [ 40 ] to deeply equal [ 32 ]
+AssertionError: open left, stays in the lap: no knock move: expected [ 40 ] to deeply equal []
+AssertionError: left 0.07, 0.58: slid to fan.You, no knock move: expected 1 to be +0 // Object.is equality
+AssertionError: left 0.17, 0.44: slid to stack.You.1, no knock move: expected 1 to be +0 // Object.is equality
+AssertionError: right 0.07, 0.58: slid to fan.You, no knock move: expected 1 to be +0 // Object.is equality
+AssertionError: right 0.17, 0.42: slid to glass.You, no knock move: expected 1 to be +0 // Object.is equality
+AssertionError: open, beside the glass: one knock move, on the tick of the lift: expected [] to deeply equal [ 32 ]
+AssertionError: right card.34 touch fast, the hand landing beside: no knock move: expected [ 40 ] to deeply equal []

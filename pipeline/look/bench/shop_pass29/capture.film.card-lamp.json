@@ -1,0 +1,82 @@
+{
+  "commit": "57ee925ddbcd58b027e4b273bba1c104afda0318",
+  "changes": 0,
+  "tier": "film",
+  "format": {
+    "width": 2720,
+    "height": 1530
+  },
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "shots": [
+    {
+      "name": "card.tab1.buy-it-again.film.png",
+      "cardOpen": true,
+      "card": {
+        "view": "grid",
+        "category": "Buy it again",
+        "selected": null,
+        "hovered": null,
+        "focus": null,
+        "dollars": 190
+      }
+    },
+    {
+      "name": "card.tab2.fun-and-games.film.png",
+      "cardOpen": true,
+      "card": {
+        "view": "grid",
+        "category": "Fun and games",
+        "selected": null,
+        "hovered": null,
+        "focus": null,
+        "dollars": 190
+      }
+    },
+    {
+      "name": "card.tab3.bad-ideas.film.png",
+      "cardOpen": true,
+      "card": {
+        "view": "grid",
+        "category": "Bad ideas",
+        "selected": null,
+        "hovered": null,
+        "focus": null,
+        "dollars": 190
+      }
+    },
+    {
+      "name": "room.lamp-pulled",
+      "lamp": {
+        "on": false,
+        "level": 0,
+        "pulls": 1
+      },
+      "bought": [
+        {
+          "item": "flare",
+          "tick": 4505
+        },
+        {
+          "item": "boombox",
+          "tick": 4735
+        },
+        {
+          "item": "whiskey_bottle",
+          "tick": 4965
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "files": [
+    "card.tab1.buy-it-again.film.png",
+    "card.tab1.buy-it-again.read.film.png",
+    "card.tab2.fun-and-games.film.png",
+    "card.tab2.fun-and-games.read.film.png",
+    "card.tab3.bad-ideas.film.png",
+    "card.tab3.bad-ideas.read.film.png",
+    "room.lamp-pulled.seat.film.png",
+    "room.lamp-pulled.felt.film.png"
+  ]
+}

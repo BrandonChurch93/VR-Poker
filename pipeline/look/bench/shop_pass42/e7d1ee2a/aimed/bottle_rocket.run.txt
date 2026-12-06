@@ -1,0 +1,5 @@
+/tmp/b656/D_aim/bottle_rocket_3x_rough.png  3.7 s  commit e7d1ee2a787b5f21c645387bf11f1fe68bf3fbbb
+the bought things' middle at 0.2000, 0.7588, 0.1400; size 0.1088 x 0.0376 x 0.2802 m
+  seen: shop.house-card.lit  materials 1  groups 0  triangles 12  castShadow false
+  seen: shop.prop.bottle_rocket.rough of bought.1  materials 1  groups 0  triangles 192  castShadow true
+  meshes under shop.scene: 2, seen 2

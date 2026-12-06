@@ -1,0 +1,72 @@
+{
+  "made": "Dec 4, 2026, 4:23 PM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "57ee925ddbcd58b027e4b273bba1c104afda0318",
+  "configSha256": "0eb53dc9db28b31d88f86efde4ccb6275a0dde0fed9a247ad34a9f5d13a31b00",
+  "lookSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "one frame of a gag's take from the seat (view room.v1), in the middle of the first line said for the gag's event",
+  "changes": 0,
+  "tier": "film",
+  "format": {
+    "width": 2720,
+    "height": 1530
+  },
+  "seed": 1987,
+  "gag": "use.clippers.mullet.donnie",
+  "preset": "gag.use.clippers.mullet.donnie",
+  "event": {
+    "event": "use.clippers.mullet.donnie",
+    "when": "The clippers cut a strip of the hair on Donnie's head, wherever on it",
+    "man": "Donnie",
+    "moment": "G5.m02",
+    "temper": 1
+  },
+  "frame": 548,
+  "tickOfTheTake": 1096,
+  "line": {
+    "id": "G5.03",
+    "speaker": "Donnie",
+    "startTick": 1036,
+    "endTick": 1220
+  },
+  "linesOfTheMomentInTheTake": [
+    {
+      "id": "G5.03",
+      "speaker": "Donnie",
+      "startTick": 1036,
+      "endTick": 1220
+    },
+    {
+      "id": "G5.r01",
+      "speaker": "Sal",
+      "startTick": 1352,
+      "endTick": 1400
+    },
+    {
+      "id": "G5.04",
+      "speaker": "Sal",
+      "startTick": 1412,
+      "endTick": 1528
+    }
+  ],
+  "bought": [
+    {
+      "item": "clippers",
+      "tick": 260
+    }
+  ],
+  "take": {
+    "ticks": 1680,
+    "sha256": "fa06e47a88e2d7b7a9a9f44ae0e7c83196c18411e6c2055e3a243b93bee33e30"
+  },
+  "drawSeconds": 198.23
+}

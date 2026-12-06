@@ -5,7 +5,7 @@
 import { clockNumbers, shapeNames } from "../core/config";
 import { faceStep } from "../core/tick";
 import { lineAt, lineMood } from "./line";
-import { HEAD_NUMBERS_STATED, accentAt, addsAt, blinkAt, breathAt, eyeShapes, lookAtTick } from "./live";
+import { HEAD_NUMBERS_STATED, LAUGH_SHAKE_PITCH_LID_BY_MAN, accentAt, addsAt, blinkAt, breathAt, eyeShapes, lookAtTick } from "./live";
 import { isBlink, isEyeLook, isMouthShape } from "./names";
 import { lookMarkedAt } from "./performance";
 import { restOf } from "./rest";
@@ -13,6 +13,9 @@ import type { Face, FaceInput } from "./types";
 
 const RAD = Math.PI / 180;
 const LID_OF_THE_LINE = /^eye(Blink|Squint|Wide)/;
+/** Downward head pitch (rad, positive = down) carries the upper lids down with the dip, clamped so it never shuts the eye. */
+const PITCH_LID_PER_RAD = 1.1;
+const PITCH_LID_MAX = 0.35;
 
 export const faceAt = (input: FaceInput): Face => {
   const { man, world, config: c } = input;
@@ -29,11 +32,13 @@ export const faceAt = (input: FaceInput): Face => {
 
   const line = lineAt(input, c);
   const look = lookAtTick(world, man, tick, c, input.seat, numbers);
-  const { adds, headYaw } = addsAt(world, man, tick, c, input.body);
-  // A blink always goes through: stepped, the step shows the most shut the lids are inside it.
+  const laughSound = input.laughSound ?? input.performance?.sound ?? line.file?.sound ?? input.lastPerformance?.sound ?? null;
+  const { adds, headYaw, headPitch, laughSoundActive } = addsAt(world, man, tick, c, input.body, line, laughSound, input.wordlessStart);
+  // A blink always goes through (except none starts in a laugh's first 0.4 s): stepped, the step shows the most shut the lids are inside it.
+  const laughSince = input.body?.laugh?.since ?? null;
   let blink = 0;
-  if (stepped) for (let t = tick; t < tick + per; t++) blink = Math.max(blink, blinkAt(world, man, t, c, input.seat));
-  else blink = blinkAt(world, man, tick, c, input.seat);
+  if (stepped) for (let t = tick; t < tick + per; t++) blink = Math.max(blink, blinkAt(world, man, t, c, input.seat, laughSince));
+  else blink = blinkAt(world, man, tick, c, input.seat, laughSince);
 
   const lineLook = line.file !== null && line.ease < 1 && line.frame >= 0 && lookMarkedAt(line.file, Math.round(line.frame));
   const eyeLook: Record<string, number> = {};
@@ -44,8 +49,8 @@ export const faceAt = (input: FaceInput): Face => {
     // The live side: his resting face and what the night adds to it.
     const live = (rest[name] ?? 0) + (adds[name] ?? 0);
     let v = live;
-    const fileValue = line.values ? line.values[name] : undefined;
-    if (line.values) {
+    const fileValue = !laughSoundActive && line.values ? line.values[name] : undefined;
+    if (!laughSoundActive && line.values) {
       let mine: number;
       // A spoken line owns the mouth: nothing is added to a mouth shape while it has it.
       if (isMouthShape(name, man, c)) mine = fileValue ?? 0;
@@ -58,19 +63,8 @@ export const faceAt = (input: FaceInput): Face => {
     if (isEyeLook(name)) v = eyeLook[name] ?? 0;
     shapes[name] = v;
   }
-  // Lids. A blink always goes through, and a wide eye gives way to it.
-  for (const [name, shut] of [["eyeBlinkLeft", numbers.blinkShutAt.left], ["eyeBlinkRight", numbers.blinkShutAt.right]] as const) {
-    if (name in shapes) shapes[name] = Math.max(shapes[name]!, blink * shut);
-  }
-  for (const name of ["eyeWideLeft", "eyeWideRight"]) if (name in shapes) shapes[name] = shapes[name]! * (1 - blink);
-  // Kept inside what the face can do.
-  for (const name of names) {
-    const v = shapes[name]!;
-    shapes[name] = v > top ? top : v > 0 ? v : 0;
-  }
-
-  // The head: where the look aims it, the listening, and the line's nods.
-  let pitch = look.head.pitch;
+  // The head: where the look aims it, the listening, the laugh shake, and the line's nods.
+  let pitch = look.head.pitch + headPitch;
   const accentsOf = line.file && (line.state === "playing" || line.state === "over") ? line.file : null;
   if (accentsOf) {
     const at = line.at;
@@ -79,6 +73,22 @@ export const faceAt = (input: FaceInput): Face => {
       else if (a.kind === "lift") pitch -= a.amount * RAD * accentAt(a, at, c);
     }
   }
+  // B1151 (3): Per-man laugh-shake lid floor flag from live.ts (no man's name in face.ts).
+  const lidPitch = laughSoundActive && !LAUGH_SHAKE_PITCH_LID_BY_MAN[man] ? pitch - headPitch : pitch;
+  const pitchLid = lidPitch > 0 ? Math.min(PITCH_LID_MAX, lidPitch * PITCH_LID_PER_RAD) : 0;
+
+  // Lids. A blink always goes through, downward head pitch carries the upper lids with the dip (combined by the largest with blinks and laugh lids), and a wide eye gives way to a blink.
+  const lidFloor = Math.max(blink, pitchLid);
+  for (const [name, shut] of [["eyeBlinkLeft", numbers.blinkShutAt.left], ["eyeBlinkRight", numbers.blinkShutAt.right]] as const) {
+    if (name in shapes) shapes[name] = Math.max(shapes[name]!, lidFloor * shut);
+  }
+  for (const name of ["eyeWideLeft", "eyeWideRight"]) if (name in shapes) shapes[name] = shapes[name]! * (1 - blink);
+  // Kept inside what the face can do.
+  for (const name of names) {
+    const v = shapes[name]!;
+    shapes[name] = v > top ? top : v > 0 ? v : 0;
+  }
+
   const laughLine = line.file ?? input.performance ?? input.lastPerformance ?? null;
   const breath = breathAt(world, man, tick, c, laughLine);
 

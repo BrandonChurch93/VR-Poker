@@ -34,7 +34,9 @@ export const madeUpPlayerByName = (): System => {
     name: "moves.madeUpPlayer",
     slot: "moves",
     init(world, ctx) {
-      standIn("hands.move-reading");
+      // A part of its own in the register (the lead's ruling B483, 3): the made-up player stands in for a
+      // player, not for the hands' reading of the moves, which is the real reader's (movesSystem of src/hands).
+      standIn("code.made-up-player");
       n = gameNumbers(ctx.config);
       // The stream "player" is the made-up player's own; it is taken here whether or not he plays, as on paper.
       player = madeUpNightPlayer(ctx.random, n);

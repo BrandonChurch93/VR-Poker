@@ -1,0 +1,28 @@
+{
+ "picture": "0609utc_929f7b60_scowl_front_above_side_head_of_7aed5d20_left_this_commit_right_x3.png",
+ "what": "top row the front, bottom row the side; left the head of 7aed5d20 (32 samples), right this commit's head (16 samples), same frames, same light, nothing drawn on either",
+ "commit": "929f7b606a4ce9a07b5977414754c0383569508a",
+ "changes": 0,
+ "leftRenderedFrom": {
+  "commit": "7aed5d20436e8b4b83a324666ca92e4bc0a1d9c4",
+  "changes": 0
+ },
+ "tier": "film",
+ "face": "scowl",
+ "metresPerPixel": 0.0002,
+ "light": "the accepted proof light for front pairs (rule 41bbe44c, lamp 5a4af028), also for the side view (no P2 picture beside it)",
+ "note": "the two sides differ in more than the mend of the points through the flesh: the nose step, the ring round the eyes and the iris's turn came between",
+ "difference": {
+  "front": {
+   "pixelsDifferingByMoreThan12of255": 14174,
+   "ofPixels": 421200,
+   "largest": 73
+  },
+  "side": {
+   "pixelsDifferingByMoreThan12of255": 17590,
+   "ofPixels": 421200,
+   "largest": 144
+  }
+ },
+ "sha256": "20c2faa069650ff33e9ff0d044d5099cfce72b6fe80181e3a12b92011fde1a6f"
+}

@@ -1,0 +1,91 @@
+{
+  "made": "Dec 4, 2026, 3:53 PM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "57ee925ddbcd58b027e4b273bba1c104afda0318",
+  "configSha256": "0eb53dc9db28b31d88f86efde4ccb6275a0dde0fed9a247ad34a9f5d13a31b00",
+  "lookSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "what": "the same thing where it lands, from the player's eyes looking down at the felt",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.8999999999999999
+    ],
+    "aim": [
+      0,
+      0.74,
+      0.12
+    ],
+    "fov": 70
+  },
+  "item": "dice",
+  "price": 10,
+  "frame": 162,
+  "servedAtTick": 234,
+  "take": {
+    "ticks": 1200,
+    "sha256": "58699d32d8a492f6db2447f8ea5150e8fbdc6dab6e8ded84c6035680dd63a86d",
+    "script": [
+      {
+        "tick": 0,
+        "right": {
+          "wrist": {
+            "p": [
+              0.47,
+              0.8,
+              0.6
+            ],
+            "q": [
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "tick": 4,
+        "presses": [
+          "shop.buy:dice"
+        ]
+      }
+    ]
+  },
+  "lands": {
+    "slot": {
+      "x": 0.185,
+      "z": 0.215,
+      "yaw": 0
+    },
+    "centre": [
+      0.1852135680988431,
+      0.7509999999701977,
+      0.21621356826275587
+    ],
+    "size": [
+      0.059650180861353874,
+      0.021999999821186056,
+      0.03965018130838871
+    ],
+    "radius": 0.03746425278419587
+  },
+  "loadSeconds": 5.77,
+  "drawSeconds": 3.83
+}

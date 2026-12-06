@@ -32,7 +32,7 @@ describe("loading the built Sal", () => {
     }
   });
 
-  it.skipIf(BUILT_FILES_ON_MAIN)("with no built file on main NOTHING CHANGES: no file is asked for, no loader runs, and the stand-in's own builder is called with the same three things and its drawer given back", async () => {
+  it("with no built file configured, builtSal fails loudly instead of drawing a silent stand-in (B441 #3)", async () => {
     const fetched: string[] = [];
     vi.stubGlobal("fetch", (url: unknown) => {
       fetched.push(String(url));
@@ -40,35 +40,35 @@ describe("loading the built Sal", () => {
     });
     const calls: unknown[][] = [];
     let loads = 0;
-    const got = await builtSal({
-      standIn: (...a) => (calls.push(a), drawer),
-      load: () => ((loads += 1), Promise.reject(new Error("never"))),
-    })(SAL, stage, ctx);
-    expect(got).toBe(drawer);
-    expect(calls).toHaveLength(1);
-    expect(calls[0]![0]).toBe(SAL);
-    expect(calls[0]![1]).toBe(stage);
-    expect(calls[0]![2]).toBe(ctx);
+    await expect(
+      builtSal({
+        shipped: false,
+        standIn: (...a) => (calls.push(a), drawer),
+        load: () => ((loads += 1), Promise.reject(new Error("never"))),
+      })(SAL, stage, ctx),
+    ).rejects.toThrow(/Built Sal failed to load/);
+    expect(calls).toHaveLength(0);
     expect(loads).toBe(0);
     expect(fetched).toEqual([]);
-    expect(builtState().drawn).toBe("stand-in");
+    expect(builtState().drawn).toBe("not built yet");
     // and the game's own line gives no option that names a file
     const index = readFileSync("src/scenes/sal/index.ts", "utf8");
     expect(index).toContain("makeManSystem(SAL, { drawer: builtSal() })");
   });
 
-  it("a file that is not found, or that does not join, gives the stand-in and throws nothing", async () => {
+  it("a file that is not found, or that does not join, fails loudly instead of drawing a silent stand-in (B441 #3)", async () => {
     const asked: unknown[] = [];
-    const got = await builtSal({
-      files: { body: "/out/work/sal/sal-body", head: "/out/work/look/ict_facekit/sal-head" },
-      site: "/",
-      standIn: () => drawer,
-      load: (o) => (asked.push(o), Promise.reject(new Error("404 sal-body.film.glb"))),
-    })(SAL, stage, ctx);
-    expect(got).toBe(drawer);
+    await expect(
+      builtSal({
+        files: { body: "/out/work/sal/sal-body", head: "/out/work/look/ict_facekit/sal-head" },
+        site: "/",
+        standIn: () => drawer,
+        load: (o) => (asked.push(o), Promise.reject(new Error("404 sal-body.film.glb"))),
+      })(SAL, stage, ctx),
+    ).rejects.toThrow(/404 sal-body\.film\.glb/);
     expect(asked).toHaveLength(1);
     expect(asked[0]).toMatchObject({ files: { body: "/out/work/sal/sal-body", head: "/out/work/look/ict_facekit/sal-head" }, tier: "film", facesUrl: "/faces", stepped: true });
-    expect(builtState().drawn).toBe("stand-in");
+    expect(builtState().drawn).toBe("not built yet");
     expect(builtState().why).toContain("404 sal-body.film.glb");
     expect(builtState().man).toBeNull();
   });
@@ -77,8 +77,9 @@ describe("loading the built Sal", () => {
     const source = readFileSync("src/scenes/sal/puppet/system.ts", "utf8");
     expect(source.match(/options\.drawer/g)).toHaveLength(2);
     expect(source).toContain("if (options.drawer) {");
-    // Vince and Donnie give no drawer
-    for (const man of ["vince", "donnie"]) expect(readFileSync(`src/scenes/${man}/index.ts`, "utf8")).not.toContain("drawer");
+    // Whole-game join: Vince wires builtVince() and Donnie wires builtDonnie(), each with its stand-in fallback.
+    // Each unit's branch had taken its own man out of the "gives no drawer" list; with both merged the list is empty, so both are checked for giving one.
+    for (const man of ["vince", "donnie"]) expect(readFileSync(`src/scenes/${man}/index.ts`, "utf8")).toContain("drawer");
   });
 });
 
@@ -97,7 +98,7 @@ describe("what the built Sal wears", () => {
       expect(KEPT, file).not.toContain(file);
     }
     expect(WORN.sal_cloth_pinstripe).toBe("wool");
-    expect(WORN.sal_clay_skin).toBe("clay");
+    expect(KEPT).toContain("sal_clay_skin");
     const source = readFileSync("src/scenes/sal/built/load.ts", "utf8");
     expect(source).toContain("man.root.userData.wear = o.fileMaterials ? null : wearWorld(man.root, o.tier);");
   });
@@ -105,19 +106,20 @@ describe("what the built Sal wears", () => {
   it("wearWorld changes a material for the world's by its name, one world material for every mesh of that name, and leaves the kept and the unnamed as they are, saying which", () => {
     const named = (name: string) => Object.assign(new THREE.MeshStandardMaterial(), { name });
     const suit = named("sal_cloth_pinstripe");
+    const skin = named("sal_clay_skin");
     const shirt = named("sal_cloth_shirt");
     const odd = named("sal_new_thing");
     const eye = named("clay_eye.001");
     const root = new THREE.Group();
-    const meshes = [suit, suit, named("sal_clay_skin"), shirt, odd, eye].map((m) => new THREE.Mesh(new THREE.BufferGeometry(), m));
+    const meshes = [suit, suit, skin, shirt, odd, eye].map((m) => new THREE.Mesh(new THREE.BufferGeometry(), m));
     root.add(...meshes);
     const made: string[] = [];
     const wear = wearWorld(root, "film", (name, _tier, options) => (made.push(name), Object.assign(new THREE.MeshBasicMaterial(), { name: options.name })));
-    expect(wear).toEqual({ worn: { sal_cloth_pinstripe: "wool", sal_clay_skin: "clay" }, kept: ["sal_cloth_shirt", "clay_eye.001"], neither: ["sal_new_thing"] });
-    expect(made).toEqual(["wool", "clay"]);
+    expect(wear).toEqual({ worn: { sal_cloth_pinstripe: "wool" }, kept: ["sal_clay_skin", "sal_cloth_shirt", "clay_eye.001"], neither: ["sal_new_thing"] });
+    expect(made).toEqual(["wool"]);
     expect((meshes[0]!.material as THREE.Material).name).toBe("sal.built.wool");
     expect(meshes[1]!.material).toBe(meshes[0]!.material);
-    expect((meshes[2]!.material as THREE.Material).name).toBe("sal.built.clay");
+    expect(meshes[2]!.material).toBe(skin);
     expect(meshes[3]!.material).toBe(shirt);
     expect(meshes[4]!.material).toBe(odd);
     expect(meshes[5]!.material).toBe(eye);

@@ -1,0 +1,7 @@
+{
+  "tool": "npx tsx pipeline/look/bench/hands_tools/knock_grid.ts --out knock_moves_before.json",
+  "commit": "ea3fe2c607e61a5431feec13408108d5a5b7bece",
+  "changes": 0,
+  "commitIs": "a scratch merge, not pushed: origin/agent/whole-game 02ef2cabf9f557bd363c7a01d1f438ce6ab24f24 with agent/blender-hands 9638632dec522c6ab008878be0a3753835edccee (the tool that counts the moves; the hands' rule as 911e1ee30fc7de9e2bacf29d2e3f1c815df004e1 left it); no conflict",
+  "seed": 14
+}

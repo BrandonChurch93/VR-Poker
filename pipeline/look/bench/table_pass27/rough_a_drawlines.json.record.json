@@ -1,0 +1,43 @@
+{
+  "made": "Dec 5, 2026, 4:58 AM MT",
+  "commit": "09b41634da94c95a34cc9e04e7661f644dc05f1a",
+  "changes": 0,
+  "what": "table proof",
+  "file": "rough_a_drawlines.json",
+  "sha256": "6802dc6eb03c6db4ef55507e48be93b19a0192851a22307f02b62016cfc1d90d",
+  "shows": "the draws and triangles of one rough frame, hand.before-draw frame 33, 1280x720, shape by shape (pipeline/look/bench/whole_game_join1/drawlines.mjs)",
+  "still": {
+    "made": "Dec 5, 2026, 4:58 AM MT",
+    "agent": "table_builder_twenty",
+    "commit": "09b41634da94c95a34cc9e04e7661f644dc05f1a",
+    "configSha256": "fbe16485816ce1ec931c9284599ff491d37ae73d057409413242095ecf59f6c8",
+    "lookSha256": "d4b92b5e523e3333b7b4db86cc196b8ef3800ee73739018f99fb909eb8725ed7",
+    "browser": "Google Chrome for Testing 159.0.8154.6",
+    "machine": {
+      "host": "space-sandbox",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+      "cores": 4,
+      "memoryGb": 7.8,
+      "platform": "linux 6.1.155",
+      "node": "v20.20.2"
+    },
+    "what": "whole-game join: the draws of one frame from the seat, line by line",
+    "tier": "rough",
+    "format": {
+      "width": 1280,
+      "height": 720
+    },
+    "seed": 1987,
+    "view": "room.v1",
+    "preset": "hand.before-draw",
+    "frame": 33,
+    "helpPressedAtTick1": false,
+    "ui": {
+      "captionsUp": 0,
+      "captions": [],
+      "helpOpen": false
+    },
+    "samples": 1,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  }
+}

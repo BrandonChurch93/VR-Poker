@@ -1,0 +1,140 @@
+{
+  "note": "Exact dimensions mirrored from src/scenes/table/kinds.ts for all 18 table.thing.* loose props (Phase 4 Pass 2). Every prop is centered at local origin (0, 0, 0) in Three.js Y-up so it drops directly into single-draw InstancedMesh rendering without clipping felt (Y=0.740 m) or floating.",
+  "feltYM": 0.740,
+  "props": {
+    "table.thing.cards": {
+      "kind": "card",
+      "shape": "box",
+      "size": [0.0635, 0.001, 0.089],
+      "liveCountF33": 52
+    },
+    "table.thing.banded-stack": {
+      "kind": "stack",
+      "shape": "box",
+      "size": [0.134, 0.006, 0.063],
+      "liveCountF33": 60
+    },
+    "table.thing.roll": {
+      "kind": "roll",
+      "shape": "disc",
+      "size": [0.066, 0.054, 0.054],
+      "liveCountF33": 4
+    },
+    "table.thing.whiskey-glass": {
+      "kind": "glass",
+      "shape": "disc",
+      "size": [0.078, 0.085, 0.078],
+      "liveCountF33": 4
+    },
+    "table.thing.liquid": {
+      "kind": "liquid",
+      "shape": "unit-cyl",
+      "size": [2.0, 1.0, 2.0],
+      "liveCountF33": 5
+    },
+    "table.thing.whiskey-bottle": {
+      "kind": "whiskey_bottle",
+      "shape": "disc",
+      "size": [0.092, 0.280, 0.092],
+      "liveCountF33": 1
+    },
+    "table.thing.beer-bottle": {
+      "kind": "beer_bottle",
+      "shape": "disc",
+      "size": [0.060, 0.230, 0.060],
+      "liveCountF33": 0
+    },
+    "table.thing.beer-case": {
+      "kind": "beer_case",
+      "partId": "table.thing.beer-bottle",
+      "shape": "box",
+      "size": [0.267, 0.240, 0.200],
+      "liveCountF33": 1
+    },
+    "table.thing.ashtray": {
+      "kind": "ashtray",
+      "shape": "disc",
+      "size": [0.138, 0.030, 0.138],
+      "liveCountF33": 1
+    },
+    "table.thing.lighter": {
+      "kind": "lighter",
+      "shape": "box",
+      "size": [0.0684, 0.0694, 0.013],
+      "liveCountF33": 1
+    },
+    "table.thing.dice": {
+      "kind": "die",
+      "shape": "box",
+      "size": [0.016, 0.016, 0.016],
+      "liveCountF33": 2
+    },
+    "table.thing.car-keys": {
+      "kind": "keys",
+      "shape": "disc",
+      "size": [0.090, 0.008, 0.090],
+      "liveCountF33": 1
+    },
+    "table.thing.peanut-bowl": {
+      "kind": "peanut_bowl",
+      "shape": "disc",
+      "size": [0.128, 0.050, 0.128],
+      "liveCountF33": 1
+    },
+    "table.thing.peanut": {
+      "kind": "peanut",
+      "shape": "disc",
+      "size": [0.016, 0.012, 0.016],
+      "liveCountF33": 0
+    },
+    "table.thing.cigars": {
+      "kind": "cigar",
+      "shape": "box",
+      "size": [0.018, 0.018, 0.130],
+      "liveCountF33": 0
+    },
+    "table.thing.cigar-box": {
+      "kind": "cigar_box",
+      "partId": "table.thing.cigars",
+      "shape": "box",
+      "size": [0.218, 0.050, 0.142],
+      "liveCountF33": 1
+    },
+    "table.thing.cigar-cutter": {
+      "kind": "cigar_cutter",
+      "shape": "box",
+      "size": [0.060, 0.006, 0.030],
+      "liveCountF33": 1
+    },
+    "table.thing.matchbook": {
+      "kind": "matchbook",
+      "shape": "box",
+      "size": [0.040, 0.005, 0.050],
+      "liveCountF33": 1
+    },
+    "table.thing.bottle-opener": {
+      "kind": "bottle_opener",
+      "shape": "box",
+      "size": [0.090, 0.004, 0.030],
+      "liveCountF33": 1
+    },
+    "table.thing.bottle-caps": {
+      "kind": "cap",
+      "shape": "disc",
+      "size": [0.026, 0.006, 0.026],
+      "liveCountF33": 3
+    }
+  },
+  "sets": {
+    "rough": {
+      "texSize": 256,
+      "heroTexSize": 512,
+      "detail": "rough"
+    },
+    "film": {
+      "texSize": 512,
+      "heroTexSize": 512,
+      "detail": "film"
+    }
+  }
+}

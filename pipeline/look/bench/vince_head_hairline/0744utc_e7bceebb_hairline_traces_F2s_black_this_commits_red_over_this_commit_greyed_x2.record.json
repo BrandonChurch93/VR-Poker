@@ -1,0 +1,140 @@
+{
+ "renderedFrom": {
+  "commit": "e7bceebbbd6eaaf07286329befa12b067ef5193b",
+  "changes": 0,
+  "how": "finish_head.py then export_head.py render, Cycles on CPU, 32 samples, film tier"
+ },
+ "filmBytes": 9135152,
+ "headMirrored": "false (vince.json proofs.headMirrored): in the stills the head is left out of every mirror image, so the wet iris mirrors the small lamp only; a setting of the proof's light, nothing in the eye",
+ "hairlineMeasure": {
+  "tool": "pipeline/heads/vince/hairline_measure.py",
+  "thisCommit": {
+   "hairline": {
+    "meanMm": 0.89,
+    "p95Mm": 2.21,
+    "largestMm": 3.06,
+    "pointsSheet": 420,
+    "pointsPicture": 413
+   },
+   "hairlineRowByColumn": {
+    "sheet": {
+     "440": 259,
+     "460": 208,
+     "480": 191,
+     "500": 187,
+     "520": 188,
+     "540": 194,
+     "560": 203,
+     "580": 208,
+     "600": 210,
+     "620": 205,
+     "640": 199,
+     "660": 191,
+     "680": 186,
+     "700": 185,
+     "720": 191,
+     "740": 211
+    },
+    "picture": {
+     "440": 251,
+     "460": 213,
+     "480": 192,
+     "500": 188,
+     "520": 189,
+     "540": 195,
+     "560": 203,
+     "580": 207,
+     "600": 210,
+     "620": 205,
+     "640": 199,
+     "660": 192,
+     "680": 187,
+     "700": 185,
+     "720": 193,
+     "740": 215,
+     "760": 255
+    }
+   },
+   "outlineRoughness": {
+    "sheet": {
+     "meanGapMm": 0.43,
+     "p95GapMm": 1.25,
+     "arcMm": 412.0
+    },
+    "picture": {
+     "meanGapMm": 0.43,
+     "p95GapMm": 1.05,
+     "arcMm": 413.0
+    },
+    "windowMm": 15.0,
+    "rowsAbove": 330
+   },
+   "mmAPixel": 0.612
+  },
+  "at233d9335": {
+   "hairline": {
+    "meanMm": 2.41,
+    "p95Mm": 5.51,
+    "largestMm": 5.64,
+    "pointsSheet": 420,
+    "pointsPicture": 412
+   },
+   "hairlineRowByColumn": {
+    "sheet": {
+     "440": 259,
+     "460": 208,
+     "480": 191,
+     "500": 187,
+     "520": 188,
+     "540": 194,
+     "560": 203,
+     "580": 208,
+     "600": 210,
+     "620": 205,
+     "640": 199,
+     "660": 191,
+     "680": 186,
+     "700": 185,
+     "720": 191,
+     "740": 211
+    },
+    "picture": {
+     "440": 251,
+     "460": 213,
+     "480": 195,
+     "500": 194,
+     "520": 196,
+     "540": 200,
+     "560": 205,
+     "580": 207,
+     "600": 209,
+     "620": 208,
+     "640": 204,
+     "660": 199,
+     "680": 195,
+     "700": 194,
+     "720": 195,
+     "740": 215,
+     "760": 255
+    }
+   },
+   "outlineRoughness": {
+    "sheet": {
+     "meanGapMm": 0.43,
+     "p95GapMm": 1.25,
+     "arcMm": 412.0
+    },
+    "picture": {
+     "meanGapMm": 0.6,
+     "p95GapMm": 1.49,
+     "arcMm": 412.0
+    },
+    "windowMm": 15.0,
+    "rowsAbove": 330
+   },
+   "mmAPixel": 0.612
+  }
+ },
+ "what": "hairline_measure.py: F2's hairline (black) and this picture's own (red) over a greyed copy of this commit's rest front",
+ "picture": "0744utc_e7bceebb_hairline_traces_F2s_black_this_commits_red_over_this_commit_greyed_x2.png"
+}

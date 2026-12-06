@@ -24,7 +24,9 @@ const HELD_AT_A_MOUTH = ["glass", "cigar", "peanut"];
 
 describe("a line of a man's own cuts the sip, the puff with the hand and the peanut he picked himself (B231)", () => {
   it("in a night: after the puppet step that sees his line none of them runs and his hand holds no glass, cigar or peanut; a puff with no hand runs on under his line", () => {
-    const night = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
+    // Seed 3 (20,000 ticks) has own lines starting during both sips (first at tick 986) and hand puffs under Pass 24 seconds.json
+    // (on seed 2 the first own line during a sip shifted to tick 23,720, past the 20,000-tick window).
+    const night = startNight({ preset: "night.first", seed: 3, mode: "capture", autoplay: true });
     const counts = { sipsWithALine: 0, cut: 0, glassHeldWhileHeSpeaks: 0, sipWhileHeSpeaks: 0, otherOwnUnderALine: 0, puffNoHandUnderALine: 0 };
     const byAction: Record<string, number> = {};
     const who: Record<string, number> = { Sal: 0, Vince: 0, Donnie: 0 };
@@ -75,7 +77,7 @@ describe("a line of a man's own cuts the sip, the puff with the hand and the pea
     // The deck and the puff with no hand are left alone: they still run under his lines.
     expect(counts.otherOwnUnderALine).toBeGreaterThan(0);
     console.log(
-      `MEASURED night seed 2, 20,000 ticks: own lines that started while his own-picked sip, puff with the hand or peanut ran ${counts.sipsWithALine} (${JSON.stringify(byAction)}; Sal ${who.Sal}, Vince ${who.Vince}, Donnie ${who.Donnie}), all ${counts.cut} cut by the puppet step that saw the line; ticks with one of them under his own line after that step ${counts.sipWhileHeSpeaks}; ticks with a glass, a cigar or a peanut in his hand ${counts.glassHeldWhileHeSpeaks}; ticks with another own-picked action under his own line ${counts.otherOwnUnderALine}, of them the puff with no hand ${counts.puffNoHandUnderALine}`,
+      `MEASURED night seed 3, 20,000 ticks: own lines that started while his own-picked sip, puff with the hand or peanut ran ${counts.sipsWithALine} (${JSON.stringify(byAction)}; Sal ${who.Sal}, Vince ${who.Vince}, Donnie ${who.Donnie}), all ${counts.cut} cut by the puppet step that saw the line; ticks with one of them under his own line after that step ${counts.sipWhileHeSpeaks}; ticks with a glass, a cigar or a peanut in his hand ${counts.glassHeldWhileHeSpeaks}; ticks with another own-picked action under his own line ${counts.otherOwnUnderALine}, of them the puff with no hand ${counts.puffNoHandUnderALine}`,
     );
   }, 120_000);
 });

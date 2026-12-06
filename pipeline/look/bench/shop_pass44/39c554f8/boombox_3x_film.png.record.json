@@ -1,0 +1,216 @@
+{
+  "made": "Dec 5, 2026, 7:45 AM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "39c554f89d78648ec13e1d44cf01ede9d46c16b2",
+  "configSha256": "2e6c4df8c176cc4f3e1379427e07ed577f3aeae12ab675ec19a2ecf077992929",
+  "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "the shop from the seat: 3x",
+  "tier": "film",
+  "samples": 16,
+  "format": {
+    "width": 2720,
+    "height": 1530,
+    "name": "2720x1530"
+  },
+  "seed": 1987,
+  "preset": "shop.boombox",
+  "frame": 560,
+  "takeSha256": "20e0ea3b243fbf80b5bad7612a8a97b2cc571d362b6d831fb43ef38c689db2a2",
+  "view": "free camera",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.9
+    ],
+    "aim": [
+      0.352,
+      0.149,
+      0.86
+    ],
+    "fov": 26.27556255681157,
+    "aimGiven": true
+  },
+  "times": 3,
+  "aim": "things",
+  "target": {
+    "shapes": 5,
+    "at": [
+      0.352,
+      0.14898648347904248,
+      0.86
+    ],
+    "size": [
+      0.16418918566866753,
+      0.29797296695808495,
+      0.44999999999999996
+    ]
+  },
+  "drawSeconds": 158.508241876,
+  "stats": {
+    "calls": 5969,
+    "triangles": 43721762,
+    "points": 0,
+    "lines": 0,
+    "samples": 16,
+    "geometries": 138,
+    "textures": 150,
+    "programs": 106,
+    "perSample": {
+      "calls": 372,
+      "triangles": 2732608
+    }
+  },
+  "shop": {
+    "meshes": [
+      {
+        "mesh": "shop.house-card.lit",
+        "thing": "",
+        "underThings": false,
+        "seen": true,
+        "castShadow": true,
+        "receiveShadow": true,
+        "materials": 1,
+        "material": {
+          "type": "MeshStandardMaterial",
+          "seeThrough": false,
+          "side": 0,
+          "map": true,
+          "roughnessMap": false,
+          "vertexColors": true
+        },
+        "groups": 0,
+        "triangles": 12
+      },
+      {
+        "mesh": "",
+        "thing": "bought.1",
+        "underThings": true,
+        "seen": true,
+        "castShadow": true,
+        "receiveShadow": true,
+        "materials": 1,
+        "material": {
+          "type": "MeshStandardMaterial",
+          "seeThrough": false,
+          "side": 0,
+          "map": false,
+          "roughnessMap": false,
+          "vertexColors": false
+        },
+        "groups": 0,
+        "triangles": 12
+      },
+      {
+        "mesh": "",
+        "thing": "bought.1",
+        "underThings": true,
+        "seen": true,
+        "castShadow": true,
+        "receiveShadow": true,
+        "materials": 1,
+        "material": {
+          "type": "MeshStandardMaterial",
+          "seeThrough": false,
+          "side": 0,
+          "map": false,
+          "roughnessMap": false,
+          "vertexColors": false
+        },
+        "groups": 0,
+        "triangles": 308
+      },
+      {
+        "mesh": "",
+        "thing": "bought.1",
+        "underThings": true,
+        "seen": true,
+        "castShadow": true,
+        "receiveShadow": true,
+        "materials": 1,
+        "material": {
+          "type": "MeshStandardMaterial",
+          "seeThrough": false,
+          "side": 0,
+          "map": false,
+          "roughnessMap": false,
+          "vertexColors": false
+        },
+        "groups": 0,
+        "triangles": 468
+      },
+      {
+        "mesh": "",
+        "thing": "bought.1",
+        "underThings": true,
+        "seen": true,
+        "castShadow": true,
+        "receiveShadow": true,
+        "materials": 1,
+        "material": {
+          "type": "MeshStandardMaterial",
+          "seeThrough": false,
+          "side": 0,
+          "map": false,
+          "roughnessMap": false,
+          "vertexColors": false
+        },
+        "groups": 0,
+        "triangles": 160
+      },
+      {
+        "mesh": "",
+        "thing": "bought.1",
+        "underThings": true,
+        "seen": true,
+        "castShadow": true,
+        "receiveShadow": true,
+        "materials": 1,
+        "material": {
+          "type": "MeshStandardMaterial",
+          "seeThrough": false,
+          "side": 0,
+          "map": false,
+          "roughnessMap": false,
+          "vertexColors": false
+        },
+        "groups": 0,
+        "triangles": 12
+      }
+    ],
+    "card": {
+      "at": [
+        0,
+        0.766,
+        0.24
+      ],
+      "size": [
+        0.1899999976158142,
+        0.0015999999595806003,
+        0.125
+      ]
+    },
+    "things": {
+      "shapes": 5,
+      "at": [
+        0.352,
+        0.14898648347904248,
+        0.86
+      ],
+      "size": [
+        0.16418918566866753,
+        0.29797296695808495,
+        0.44999999999999996
+      ]
+    }
+  }
+}

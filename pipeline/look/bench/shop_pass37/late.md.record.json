@@ -1,0 +1,10 @@
+{
+  "made": "Dec 4, 2026, 8:52 PM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "7511cb53a53ba9d6ba34844601a983fc3bf4c8f3",
+  "changes": 0,
+  "tool": "pipeline/look/bench/shop_tools/late.ts",
+  "seed": 1987,
+  "what": "how late the answer to each event of the shop starts in its gag's night, and the lines that held the floor until then (no browser, nothing drawn)",
+  "file": "late.md"
+}

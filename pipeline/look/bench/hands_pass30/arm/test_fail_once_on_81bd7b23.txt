@@ -1,0 +1,57 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/hands.arm.test.ts > the player's arms: the forearm runs to an elbow solved from a shoulder fixed to the seat (B650, 2) > the shoulder is beside and below the eyes
+[arm] left shoulder (-0.20, 1.04, 0.90): 0.20 m beside the middle, 0.16 m below the eyes; upper arm 0.3 m, forearm 0.26 m
+[arm] right shoulder (0.20, 1.04, 0.90): 0.20 m beside the middle, 0.16 m below the eyes; upper arm 0.3 m, forearm 0.26 m
+
+stdout | tests/hands.arm.test.ts > the player's arms: the forearm runs to an elbow solved from a shoulder fixed to the seat (B650, 2) > at every tick of hand.whole on seeds 1987, 2, 5 and 9, both arms: no point of a sleeve above the eyes, each elbow 0.20 m or more below them on its own side, the sleeve run to the solved elbow
+[arm] over 4 nights of 9300 ticks, both arms: a sleeve's highest point 1.147 m (seed 2 left tick 4557; eyes 1.2); the solved elbow's highest 1.087 m (seed 9 right tick 7155); a forearm's length up the drawn sleeve, highest 1.004 m (seed 2 left tick 4557; bar 1.00); an elbow's nearest to the middle 0.012 m (seed 2 left tick 4574); the drawn sleeve off the solved elbow at most 66.362 degrees (seed 9 right tick 7155); a bone off its length at most 364.70 mm
+[arm] ticks over a bar (two arms, 74400 arm-ticks): sleeve above the eyes 0; solved elbow too high 8; drawn elbow too high 222; over the middle 0; sleeve off the elbow 21; a bone off its length 51769
+[arm] the sleeve's line, the most turn in one tick: left 3.3 degrees (seed 5 left tick 4566; the hand itself 6.4; bar 9), right 43.9 (seed 2 right tick 6232; the hand itself 6.5; bar 35); ticks over the bar 6
+
+ ❯  unit  tests/hands.arm.test.ts (3 tests | 2 failed) 31747ms
+     ✓ the shoulder is beside and below the eyes 3ms
+     × at every tick of hand.whole on seeds 1987, 2, 5 and 9, both arms: no point of a sleeve above the eyes, each elbow 0.20 m or more below them on its own side, the sleeve run to the solved elbow 31741ms
+     × for a hand anywhere a headset can put it, turned any way: the elbow 0.20 m or more below the eyes on its own side, the sleeve run to it, nothing not a number 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/hands.arm.test.ts > the player's arms: the forearm runs to an elbow solved from a shoulder fixed to the seat (B650, 2) > at every tick of hand.whole on seeds 1987, 2, 5 and 9, both arms: no point of a sleeve above the eyes, each elbow 0.20 m or more below them on its own side, the sleeve run to the solved elbow
+AssertionError: the first tick over each bar: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seed 1987 left tick 1: a bone 199.0 mm off its length",
++   "seed 1987 left tick 4025: a forearm's length up the drawn sleeve at 1.000 m, 0.200 below the eyes (bar 0.2)",
++   "seed 2 right tick 6228: the drawn sleeve 3.7 degrees off the line to the solved elbow",
++   "seed 2 right tick 6231: the solved elbow at 1.044 m, 0.156 below the eyes (bar 0.2)",
++   "seed 2 right tick 6232: the sleeve's line turned 43.9 degrees in one tick (bar 35)",
++ ]
+
+ ❯ tests/hands.arm.test.ts:107:49
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL   unit  tests/hands.arm.test.ts > the player's arms: the forearm runs to an elbow solved from a shoulder fixed to the seat (B650, 2) > for a hand anywhere a headset can put it, turned any way: the elbow 0.20 m or more below the eyes on its own side, the sleeve run to it, nothing not a number
+AssertionError: wrist 0 (left, 0.02, 1.46, 0.44): the forearm's length: expected 0.6063227771037476 to be less than or equal to 0.000001
+ ❯ tests/hands.arm.test.ts:142:94
+    140|       // the ruling's 0.20 m), the elbow is on its own side too; where…
+    141|       if (Math.hypot(Math.max(0, p[1] - (EYE_Y - SLEEVE.elbowBelowEyes…
+    142|       expect(Math.abs(dist(e.elbow, p) - SLEEVE.forearmM), `${where}: …
+       |                                                                                              ^
+    143|       expect(off, `wrist ${i}: the sleeve from the line to the elbow, …
+    144|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  13:20:48
+   Duration  33.51s (transform 1.23s, setup 0ms, import 1.56s, tests 31.75s, environment 0ms)
+

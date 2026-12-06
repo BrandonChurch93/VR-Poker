@@ -1,0 +1,368 @@
+// SAL'S TAKE-OFF (rulings B930 (2) & B931 (1)): pure 2-bone arm IK + spine lean that runs Sal's serve
+// backward over 228 ticks when `world.shop.takeOff = { thing, since }` is set by the shop.
+//
+// Timeline (all offsets in 60 Hz ticks from `since`):
+//   0..48   : reach from rest to the thing (touch at since + 48). Before since + 48 the player's hands
+//             may take the thing; if `world.shop.takeOff` flips to null on tick `t < since + 48`, the
+//             reach runs backward from where the hand is back to rest, with no step over 60 mm/tick.
+//   48..60  : grasp settle on the thing (from since + 48 on the thing is Sal's).
+//   60..156 : lift and carry the thing backward along the serve's way to outside the table rail.
+//   156..196: drop outside the rail and stow under the table edge (thing is away at since + 196).
+//   196..228: return empty hand out from under the rail and back to rest (at rest at since + 228).
+import type { Quat, Thing, Vec3 } from "../../../core/world";
+import { kindOf } from "../../table/kinds";
+import { TABLE } from "../../table/layout";
+import { serveStart } from "../../table/bought";
+import { serveGripFamily, VESSEL_KINDS, type ServePlan, type ServeSide } from "./serve";
+
+/** Exact tick offsets of Sal's take-off (B931 (1) / B930 (2)). */
+export const TAKE_OFF_TICKS = {
+  touch: 48,
+  lift: 60,
+  railOut: 156,
+  away: 196,
+  rest: 228,
+} as const;
+
+/** Shape of `world.shop.takeOff` written by `src/shop/takeoff.ts`. */
+export interface ShopTakeOff {
+  readonly thing: string;
+  readonly since: number;
+}
+
+const MAX_TAKEOFF_LEAN_RAD = (20 * Math.PI) / 180;
+const SAL_GLASS_XZ: readonly [number, number] = [0.219, -0.38];
+const SAL_GLASS_TOP_Y = 0.835;
+const SAL_GLASS_CLEAR_R = 0.088;
+
+const clamp = (v: number, lo: number, hi: number): number => (v < lo ? lo : v > hi ? hi : v);
+const smoothstep01 = (t: number): number => {
+  const x = clamp(t, 0, 1);
+  return x * x * (3 - 2 * x);
+};
+const lerp3 = (a: readonly [number, number, number], b: readonly [number, number, number], t: number): Vec3 => [
+  a[0] + (b[0] - a[0]) * t,
+  a[1] + (b[1] - a[1]) * t,
+  a[2] + (b[2] - a[2]) * t,
+];
+
+const clearSalGlass = (p: Vec3): Vec3 => {
+  if (p[1] >= SAL_GLASS_TOP_Y + 0.055) return p;
+  const dx = p[0] - SAL_GLASS_XZ[0];
+  const dz = p[2] - SAL_GLASS_XZ[1];
+  const d = Math.hypot(dx, dz);
+  if (d >= SAL_GLASS_CLEAR_R) return p;
+  if (d < 1e-4) return [p[0], SAL_GLASS_TOP_Y + 0.06, p[2]];
+  const scale = SAL_GLASS_CLEAR_R / d;
+  return [SAL_GLASS_XZ[0] + dx * scale, p[1], SAL_GLASS_XZ[1] + dz * scale];
+};
+
+const findThing = (things: readonly Thing[] | undefined, id: string): Thing | null => {
+  if (!things) return null;
+  for (const t of things) {
+    if (t && t.id === id) return t;
+  }
+  return null;
+};
+
+interface TakeOffSnapshot {
+  thingId: string;
+  since: number;
+  kindName: string;
+  side: ServeSide;
+  restP: Vec3;
+  restQ: Quat;
+  lastAge: number;
+}
+
+interface AbortRewind {
+  snapshot: TakeOffSnapshot;
+  abortAge: number;
+  abortTick: number;
+}
+
+/**
+ * Computes the hold target for `sal_hold_{L|R}` on a thing at center `p`.
+ * Keeps vessels side-held below the rim and all holds cleanly above the felt.
+ */
+const holdTargetFor = (p: readonly [number, number, number], kindName: string, side: ServeSide): Vec3 => {
+  const sgn = side === "L" ? 1 : -1;
+  const k = kindOf(kindName);
+  const rHalf = k.size[0] * 0.5;
+  const rOff = rHalf + (rHalf >= 0.029 ? 0.02 : 0.015);
+  let y = p[1];
+  if (VESSEL_KINDS.has(kindName)) {
+    const rimY = p[1] + k.size[1] * 0.5;
+    const minY = k.size[1] <= 0.06 ? TABLE.feltY + 0.018 : TABLE.feltY + 0.028;
+    y = Math.min(rimY - 0.02, Math.max(y, minY));
+  } else {
+    y = Math.max(y, TABLE.feltY + 0.022);
+  }
+  return [p[0] + sgn * rOff * 0.85, y, p[2] - rOff * 0.5];
+};
+
+/** Pure take-off `ServePlan` at a given `age` (`0 <= age < 228`) for a captured thing snapshot. */
+export const takeOffPlanAtAge = (
+  snap: Readonly<TakeOffSnapshot>,
+  liveThing: Readonly<Thing> | null,
+  age: number,
+  restShoulder: Record<ServeSide, Vec3>,
+  restHold: Record<ServeSide, Vec3>,
+  palmReachM: number,
+): ServePlan | null => {
+  if (!Number.isFinite(age) || age < 0 || age >= TAKE_OFF_TICKS.rest) return null;
+  const side = snap.side;
+  const sgn = side === "L" ? 1 : -1;
+  const thingKind = kindOf(snap.kindName);
+  const gripFamily = serveGripFamily(snap.kindName);
+
+  const pRest = restHold[side];
+  const pTouch = holdTargetFor(snap.restP, snap.kindName, side);
+  const pLift: Vec3 = [pTouch[0], Math.max(pTouch[1] + 0.075, TABLE.feltY + 0.12), pTouch[2]];
+  const rawStart = serveStart(thingKind);
+  const pRailStart: Vec3 = [Math.abs(rawStart[0]) * sgn, rawStart[1], rawStart[2]];
+  const pOut: Vec3 = [sgn * 0.46, TABLE.feltY + 0.04, -0.62]; // r = 0.772 m > TABLE.radius (0.600 m)
+  const pDrop: Vec3 = [sgn * 0.43, TABLE.feltY - 0.17, -0.6]; // outside rail, under rail top
+  const pUnder: Vec3 = [sgn * 0.31, TABLE.feltY - 0.19, -0.49]; // cleanly under table edge
+
+  const sh = restShoulder[side];
+  const distTouch = Math.hypot(pTouch[0] - sh[0], pTouch[1] - sh[1], pTouch[2] - sh[2]);
+  const reachLeanRad = Math.min(
+    MAX_TAKEOFF_LEAN_RAD,
+    Math.max(0.35, clamp((distTouch - (palmReachM - 0.28)) / 0.14, 0, 1)) * MAX_TAKEOFF_LEAN_RAD,
+  );
+
+  const makeGrip = (center: Vec3, quat: Quat, weight: number): ServePlan["grip"] => {
+    const hold = holdTargetFor(center, snap.kindName, side);
+    return {
+      family: gripFamily,
+      thingKind: snap.kindName,
+      thingShape: thingKind.shape,
+      thingSize: [thingKind.size[0], thingKind.size[1], thingKind.size[2]],
+      thingCenter: center,
+      thingQuat: quat,
+      palm: [hold[0] - center[0], hold[1] - center[1], hold[2] - center[2]],
+      weight,
+    };
+  };
+
+  // 1. Reach from rest to touch (0 <= age < 48).
+  if (age < TAKE_OFF_TICKS.touch) {
+    const u = smoothstep01(age / TAKE_OFF_TICKS.touch);
+    const arcY = 0.06 * Math.sin(Math.PI * u);
+    const raw: Vec3 = [
+      pRest[0] + (pTouch[0] - pRest[0]) * u,
+      pRest[1] + (pTouch[1] - pRest[1]) * u + arcY,
+      pRest[2] + (pTouch[2] - pRest[2]) * u,
+    ];
+    const cleared = clearSalGlass(raw);
+    const clearW = smoothstep01(age / 16);
+    const target = lerp3(raw, cleared, clearW);
+    const armWeight = smoothstep01(age / 16);
+    const gripW = age >= 40 ? smoothstep01((age - 40) / 8) * 0.5 : 0;
+    return {
+      phase: "sliding",
+      side,
+      target,
+      armWeight,
+      leanRad: reachLeanRad * u,
+      carrying: false,
+      underTable: false,
+      ...(gripW > 0 ? { grip: makeGrip(snap.restP, snap.restQ, gripW) } : {}),
+    };
+  }
+
+  // 2. Grasp settle on the thing (48 <= age < 60): from since + 48 on the thing is Sal's.
+  if (age < TAKE_OFF_TICKS.lift) {
+    const u = smoothstep01((age - TAKE_OFF_TICKS.touch) / (TAKE_OFF_TICKS.lift - TAKE_OFF_TICKS.touch));
+    return {
+      phase: "sliding",
+      side,
+      target: pTouch,
+      armWeight: 1,
+      leanRad: reachLeanRad,
+      carrying: false,
+      underTable: false,
+      grip: makeGrip(snap.restP, snap.restQ, 0.5 + 0.5 * u),
+    };
+  }
+
+  // 3. Lift & carry backward to outside the table rail (60 <= age < 156).
+  if (age < TAKE_OFF_TICKS.railOut) {
+    let target: Vec3;
+    let thingCenter: Vec3;
+    let thingQuat: Quat = snap.restQ;
+    const tableMoved =
+      liveThing &&
+      liveThing.where !== "away" &&
+      Math.hypot(liveThing.p[0] - snap.restP[0], liveThing.p[1] - snap.restP[1], liveThing.p[2] - snap.restP[2]) > 0.005;
+
+    if (tableMoved && liveThing) {
+      thingCenter = [liveThing.p[0], liveThing.p[1], liveThing.p[2]];
+      thingQuat = liveThing.q;
+      target = holdTargetFor(thingCenter, snap.kindName, side);
+    } else if (age < 76) {
+      const u = smoothstep01((age - 60) / 16);
+      target = lerp3(pTouch, pLift, u);
+      thingCenter = lerp3(snap.restP, [snap.restP[0], snap.restP[1] + 0.075, snap.restP[2]], u);
+    } else if (age < 136) {
+      const u = smoothstep01((age - 76) / 60);
+      target = clearSalGlass(lerp3(pLift, pRailStart, u));
+      thingCenter = [target[0], target[1], target[2]];
+    } else {
+      const u = smoothstep01((age - 136) / 20);
+      target = lerp3(pRailStart, pOut, u);
+      thingCenter = [target[0], target[1], target[2]];
+    }
+
+    const leanU = smoothstep01((age - 60) / 96);
+    const leanRad = reachLeanRad * (1 - leanU) + ((6 * Math.PI) / 180) * leanU;
+    return {
+      phase: "sliding",
+      side,
+      target,
+      armWeight: 1,
+      leanRad,
+      carrying: true,
+      underTable: false,
+      grip: makeGrip(thingCenter, thingQuat, 1),
+    };
+  }
+
+  // 4. Drop outside the rail and stow under the table edge (156 <= age < 196; thing away at 196).
+  if (age < TAKE_OFF_TICKS.away) {
+    let target: Vec3;
+    let leanDeg: number;
+    if (age < 176) {
+      const u = smoothstep01((age - 156) / 20);
+      target = lerp3(pOut, pDrop, u);
+      leanDeg = 6 - 2 * u;
+    } else {
+      const u = smoothstep01((age - 176) / 20);
+      target = lerp3(pDrop, pUnder, u);
+      leanDeg = 4 + 6 * u;
+    }
+    const gripW = age < 190 ? 1 : 1 - smoothstep01((age - 190) / 6);
+    return {
+      phase: "reaching_under",
+      side,
+      target,
+      armWeight: 1,
+      leanRad: (leanDeg * Math.PI) / 180,
+      carrying: true,
+      underTable: age >= 162,
+      ...(gripW > 0 ? { grip: makeGrip(target, snap.restQ, gripW) } : {}),
+    };
+  }
+
+  // 5. Return empty hand from under the rail back to rest (196 <= age < 228; at rest at 228).
+  if (age < 206) {
+    const u = smoothstep01((age - 196) / 10);
+    return {
+      phase: "reaching_under",
+      side,
+      target: lerp3(pUnder, pDrop, u),
+      armWeight: 1,
+      leanRad: ((10 - 4 * u) * Math.PI) / 180,
+      carrying: false,
+      underTable: true,
+    };
+  }
+  if (age < 216) {
+    const u = smoothstep01((age - 206) / 10);
+    return {
+      phase: "reaching_under",
+      side,
+      target: lerp3(pDrop, pOut, u),
+      armWeight: 1,
+      leanRad: ((6 - 3 * u) * Math.PI) / 180,
+      carrying: false,
+      underTable: age < 211,
+    };
+  }
+  const u = smoothstep01((age - 216) / (TAKE_OFF_TICKS.rest - 216));
+  return {
+    phase: "reaching_under",
+    side,
+    target: lerp3(pOut, pRest, u),
+    armWeight: 1 - u,
+    leanRad: ((3 * (1 - u)) * Math.PI) / 180,
+    carrying: false,
+    underTable: false,
+  };
+};
+
+export interface TakeOffTracker {
+  /** Resolves the active `ServePlan` for `world.shop.takeOff` (or pre-touch abort reverse-reach), or null. */
+  planAt(
+    takeOff: ShopTakeOff | null | undefined,
+    things: readonly Thing[] | undefined,
+    tick: number,
+    restShoulder: Record<ServeSide, Vec3>,
+    restHold: Record<ServeSide, Vec3>,
+    palmReachM: number,
+  ): ServePlan | null;
+  reset(): void;
+}
+
+/**
+ * Tracks the active take-off snapshot and pre-touch abort rewind (`age < 48` when `world.shop.takeOff`
+ * flips to null) so the hand runs the reach curve backward from where it is to rest at <= 60 mm/tick.
+ */
+export const makeTakeOffTracker = (): TakeOffTracker => {
+  let active: TakeOffSnapshot | null = null;
+  let rewind: AbortRewind | null = null;
+
+  return {
+    reset() {
+      active = null;
+      rewind = null;
+    },
+    planAt(takeOff, things, tick, restShoulder, restHold, palmReachM) {
+      if (!Number.isFinite(tick)) return null;
+
+      if (takeOff && typeof takeOff.thing === "string" && Number.isFinite(takeOff.since)) {
+        const age = tick - takeOff.since;
+        if (age < 0 || age >= TAKE_OFF_TICKS.rest) {
+          active = null;
+          rewind = null;
+          return null;
+        }
+        rewind = null;
+        const liveThing = findThing(things, takeOff.thing);
+        if (!active || active.thingId !== takeOff.thing || active.since !== takeOff.since) {
+          const restP: Vec3 = liveThing ? [liveThing.p[0], liveThing.p[1], liveThing.p[2]] : [0.16, TABLE.feltY + 0.04, -0.32];
+          const restQ: Quat = liveThing ? [liveThing.q[0], liveThing.q[1], liveThing.q[2], liveThing.q[3]] : [0, 0, 0, 1];
+          const kindName = liveThing ? liveThing.kind : "glass";
+          const side: ServeSide = restP[0] < 0 ? "R" : "L";
+          active = { thingId: takeOff.thing, since: takeOff.since, kindName, side, restP, restQ, lastAge: age };
+        } else {
+          active.lastAge = age;
+        }
+        return takeOffPlanAtAge(active, liveThing, age, restShoulder, restHold, palmReachM);
+      }
+
+      // `world.shop.takeOff` is null: if we were in the pre-touch reach (age < 48), start reverse-reach rewind!
+      if (active && active.lastAge >= 0 && active.lastAge < TAKE_OFF_TICKS.touch) {
+        rewind = {
+          snapshot: active,
+          abortAge: active.lastAge,
+          abortTick: tick,
+        };
+      }
+      active = null;
+
+      if (rewind) {
+        const elapsed = tick - rewind.abortTick;
+        if (elapsed < 0 || elapsed > rewind.abortAge) {
+          rewind = null;
+          return null;
+        }
+        const effectiveAge = rewind.abortAge - elapsed;
+        return takeOffPlanAtAge(rewind.snapshot, null, effectiveAge, restShoulder, restHold, palmReachM);
+      }
+
+      return null;
+    },
+  };
+};

@@ -1,0 +1,23 @@
+{
+  "made": "Dec 4, 2026, 4:44 PM MT",
+  "agent": "whole_game_joiner",
+  "commit": "4d0cab113510fb0f825787cfc78c9fc97dab4b77",
+  "what": "whole-game join: Vince's glass on the rough tier, a crop of v1_rough.png of this commit",
+  "from": {
+    "file": "pipeline/look/bench/whole_game_join1/v1_rough.png",
+    "drawnFromCommit": "4d0cab113510fb0f825787cfc78c9fc97dab4b77",
+    "heldIn": "78f560b2 (the proofs commit that holds that still)",
+    "sha256": "df339f1b48e6d6d45c4156817bfb2c7368c02e6ac794b3f6272e7da5e1e5ac9a"
+  },
+  "crop": {
+    "x": 380,
+    "y": 380,
+    "width": 260,
+    "height": 160
+  },
+  "scale": "3x, nearest pixel (ffmpeg crop=260:160:380:380,scale=780:480:flags=neighbor)",
+  "tier": "rough",
+  "view": "room.v1",
+  "preset": "hand.before-draw",
+  "frame": 33
+}

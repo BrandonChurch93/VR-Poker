@@ -1,0 +1,51 @@
+{
+ "branch": "agent/blender-hands",
+ "codeCommits": {
+  "seam and small shadows": "ef67385aeaaaf89206248ee2dfb31836592dcb44",
+  "one-mesh rough hand": "a1e937b86d30b7fb771b882d979fd4fdb6071faf",
+  "tools": [
+   "3d639befd08368e54d3ccccd5fe5fb9dc2ee4b62",
+   "3d544a315a7567ec4200f5a9a8b9e1556696c9b0"
+  ],
+  "the joiner's contextlost test": "acc68846bf2897793c2d744ad5e7853140859e8e"
+ },
+ "beforeTheCodeCommit_a1e937b8": {
+  "tsc": {
+   "command": "npx tsc --noEmit",
+   "exit": 0
+  },
+  "handsTests": {
+   "files": 28,
+   "passed": 255,
+   "failed": 0
+  },
+  "build": {
+   "command": "npm run build",
+   "exit": 0
+  },
+  "brokenOnPurposeOnce": "the mesh's `_part` ignored and the shadow hand's fold skipped: 6 tests fail in tests/hands.forearm and tests/hands.small-shadows; put back, 16 of 16 pass"
+ },
+ "wholeTestRun_ef67385a": {
+  "command": "npm test",
+  "machine": "loaded (renders ran beside it)",
+  "testFiles": {
+   "passed": 205,
+   "failed": 1,
+   "skipped": 3,
+   "all": 209
+  },
+  "tests": {
+   "passed": 2062,
+   "failed": 1,
+   "skipped": 38,
+   "all": 2101
+  },
+  "seconds": 2790,
+  "failed": "tests/page.contextlost.test.ts, its third test at its own 240 s limit"
+ },
+ "wholeTestRun_3d544a31": "running alone when these proofs were committed; its totals go by message and into the next proof commit",
+ "approved": {
+  "gitStatus": "empty",
+  "manifest": "15 OK"
+ }
+}

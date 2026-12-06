@@ -1,0 +1,13 @@
+/tmp/b656/D_many/nine_seat_rough.png  commit e7d1ee2a787b5f21c645387bf11f1fe68bf3fbbb
+asked 9 buys (camera, lighter, glass, whiskey_bottle, peanuts, hairspray, beer, ball, quarters); frame 4320; things of the shop seen: 9 (camera, lighter, glass, whiskey_bottle, peanuts, hairspray, beer, ball, quarters)
+whole frame 133 draws, 212294 triangles
+the shop alone 14 draws (10 of them in the lamp's shadow pass; 4 without), 6688 triangles; its bought things alone 13 draws
+  camera (bought.1): shapes 1, casting 1, see-through 0, triangles 248; alone 2 draws (main pass 1, shadow pass 1); at 0.21, 0.74, 0.108
+  lighter (bought.2): shapes 1, casting 1, see-through 0, triangles 140; alone 2 draws (main pass 1, shadow pass 1); at -0.17, 0.74, 0.029
+  glass (bought.3): shapes 2, casting 2, see-through 1, triangles 664; alone 2 draws (main pass 0, shadow pass 2); at 0.352, 0, 0.86
+  whiskey_bottle (bought.4): shapes 1, casting 1, see-through 0, triangles 272; alone 1 draws (main pass 0, shadow pass 1); at 0.352, 0, 0.86
+  peanuts (bought.5): shapes 1, casting 1, see-through 0, triangles 2284; alone 1 draws (main pass 0, shadow pass 1); at 0.352, 0, 0.86
+  hairspray (bought.6): shapes 1, casting 1, see-through 0, triangles 632; alone 2 draws (main pass 1, shadow pass 1); at 0.17, 0.74, 0
+  beer (bought.7): shapes 1, casting 1, see-through 0, triangles 376; alone 1 draws (main pass 0, shadow pass 1); at 0.352, 0, 0.859
+  ball (bought.8): shapes 1, casting 1, see-through 0, triangles 816; alone 1 draws (main pass 0, shadow pass 1); at 0.352, 0, 0.86
+  quarters (bought.9): shapes 1, casting 1, see-through 0, triangles 224; alone 1 draws (main pass 0, shadow pass 1); at 0.352, 0, 0.86

@@ -1,0 +1,4109 @@
+{
+  "call": 243,
+  "mail": "M152",
+  "baseCommit": "5a49c07f",
+  "tableAssetsCommit": "5c7c287e",
+  "salAssetsCommit": "8082d570",
+  "probe_a": {
+    "tiers": {
+      "rough": {
+        "A0_baseline": {
+          "spec": {
+            "id": "A0_baseline",
+            "castShadow": true,
+            "normalBias": 0.012,
+            "bias": -0.002,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": true,
+            "note": "Carried 5a49c07f baseline (two detached patches on rail)"
+          },
+          "cost": {
+            "calls": 66,
+            "triangles": 81702,
+            "shadowMaps": 1,
+            "mapPx": 2048,
+            "shadowVramMB": 16.0,
+            "warmMs": 3582.98
+          },
+          "acneVsNoShadow": {
+            "felt1_maxL": 0.0,
+            "felt1_p99L": 0.0,
+            "felt2_maxL": 0.0,
+            "rail_maxL": 0.0,
+            "rail_p99L": 0.0,
+            "tightFelt_maxL": 0.0
+          },
+          "lighterContactDropL": {
+            "box_xyxy": [
+              565,
+              425,
+              605,
+              465
+            ],
+            "medianDropL": 0.0,
+            "p90DropL": 17.64
+          }
+        },
+        "A0_noshadow": {
+          "spec": {
+            "id": "A0_noshadow",
+            "castShadow": false,
+            "normalBias": 0.012,
+            "bias": -0.002,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": true,
+            "note": "Lamp castShadow=false reference (zero shadow, zero acne)"
+          },
+          "cost": {
+            "calls": 43,
+            "triangles": 60466,
+            "shadowMaps": 0,
+            "mapPx": 2048,
+            "shadowVramMB": 0.0,
+            "warmMs": 3270.7
+          },
+          "acneVsNoShadow": {
+            "felt1_maxL": 0.0,
+            "felt1_p99L": 0.0,
+            "felt2_maxL": 0.0,
+            "rail_maxL": 0.0,
+            "rail_p99L": 0.0,
+            "tightFelt_maxL": 0.0
+          },
+          "lighterContactDropL": {
+            "box_xyxy": [
+              565,
+              425,
+              605,
+              465
+            ],
+            "medianDropL": 0.0,
+            "p90DropL": 0.0
+          }
+        },
+        "A1_nb006": {
+          "spec": {
+            "id": "A1_nb006",
+            "castShadow": true,
+            "normalBias": 0.006,
+            "bias": -0.001,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": false,
+            "note": "Config-only: half normalBias (6 mm)"
+          },
+          "cost": {
+            "calls": 66,
+            "triangles": 81702,
+            "shadowMaps": 1,
+            "mapPx": 2048,
+            "shadowVramMB": 16.0,
+            "warmMs": 3639.74
+          },
+          "acneVsNoShadow": {
+            "felt1_maxL": 0.0,
+            "felt1_p99L": 0.0,
+            "felt2_maxL": 0.0,
+            "rail_maxL": 0.0,
+            "rail_p99L": 0.0,
+            "tightFelt_maxL": 0.0
+          },
+          "lighterContactDropL": {
+            "box_xyxy": [
+              565,
+              425,
+              605,
+              465
+            ],
+            "medianDropL": 18.34,
+            "p90DropL": 20.34
+          }
+        },
+        "A2_nb003": {
+          "spec": {
+            "id": "A2_nb003",
+            "castShadow": true,
+            "normalBias": 0.003,
+            "bias": -0.0005,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": true,
+            "note": "Config-only: 3 mm normalBias, -0.0005 bias, near=0.05"
+          },
+          "cost": {
+            "calls": 66,
+            "triangles": 81702,
+            "shadowMaps": 1,
+            "mapPx": 2048,
+            "shadowVramMB": 16.0,
+            "warmMs": 3571.02
+          },
+          "acneVsNoShadow": {
+            "felt1_maxL": 0.0,
+            "felt1_p99L": 0.0,
+            "felt2_maxL": 0.0,
+            "rail_maxL": 0.0,
+            "rail_p99L": 0.0,
+            "tightFelt_maxL": 0.0
+          },
+          "lighterContactDropL": {
+            "box_xyxy": [
+              565,
+              425,
+              605,
+              465
+            ],
+            "medianDropL": 18.35,
+            "p90DropL": 20.35
+          }
+        },
+        "A3_nb002": {
+          "spec": {
+            "id": "A3_nb002",
+            "castShadow": true,
+            "normalBias": 0.002,
+            "bias": -0.0005,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": true,
+            "note": "Config-only: 2 mm normalBias, -0.0005 bias, near=0.05"
+          },
+          "cost": {
+            "calls": 66,
+            "triangles": 81702,
+            "shadowMaps": 1,
+            "mapPx": 2048,
+            "shadowVramMB": 16.0,
+            "warmMs": 3466.36
+          },
+          "acneVsNoShadow": {
+            "felt1_maxL": 0.0,
+            "felt1_p99L": 0.0,
+            "felt2_maxL": 0.0,
+            "rail_maxL": 0.0,
+            "rail_p99L": 0.0,
+            "tightFelt_maxL": 0.0
+          },
+          "lighterContactDropL": {
+            "box_xyxy": [
+              565,
+              425,
+              605,
+              465
+            ],
+            "medianDropL": 18.35,
+            "p90DropL": 20.35
+          }
+        },
+        "A4_nb001": {
+          "spec": {
+            "id": "A4_nb001",
+            "castShadow": true,
+            "normalBias": 0.001,
+            "bias": -0.0003,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": false,
+            "note": "Config-only: 1 mm normalBias, -0.0003 bias, near=0.05"
+          },
+          "cost": {
+            "calls": 66,
+            "triangles": 81702,
+            "shadowMaps": 1,
+            "mapPx": 2048,
+            "shadowVramMB": 16.0,
+            "warmMs": 3586.32
+          },
+          "acneVsNoShadow": {
+            "felt1_maxL": 0.0,
+            "felt1_p99L": 0.0,
+            "felt2_maxL": 0.0,
+            "rail_maxL": 0.0,
+            "rail_p99L": 0.0,
+            "tightFelt_maxL": 0.0
+          },
+          "lighterContactDropL": {
+            "box_xyxy": [
+              565,
+              425,
+              605,
+              465
+            ],
+            "medianDropL": 18.35,
+            "p90DropL": 20.35
+          }
+        },
+        "A5_nb000_near005": {
+          "spec": {
+            "id": "A5_nb000_near005",
+            "castShadow": true,
+            "normalBias": 0,
+            "bias": -0.0005,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": false,
+            "note": "Config-only: 0 normalBias, -0.0005 bias, near=0.05 (acne check)"
+          },
+          "cost": {
+            "calls": 66,
+            "triangles": 81702,
+            "shadowMaps": 1,
+            "mapPx": 2048,
+            "shadowVramMB": 16.0,
+            "warmMs": 3869.26
+          },
+          "acneVsNoShadow": {
+            "felt1_maxL": 0.0,
+            "felt1_p99L": 0.0,
+            "felt2_maxL": 0.0,
+            "rail_maxL": 0.0,
+            "rail_p99L": 0.0,
+            "tightFelt_maxL": 0.0
+          },
+          "lighterContactDropL": {
+            "box_xyxy": [
+              565,
+              425,
+              605,
+              465
+            ],
+            "medianDropL": 18.35,
+            "p90DropL": 20.35
+          }
+        },
+        "A6_tight_nb002": {
+          "spec": {
+            "id": "A6_tight_nb002",
+            "castShadow": true,
+            "normalBias": 0.002,
+            "bias": -0.0002,
+            "near": 0.35,
+            "far": 3.5,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": true,
+            "note": "Tight frustum (near=0.35, far=3.5), 2 mm normalBias, -0.0002 bias"
+          },
+          "cost": {
+            "calls": 66,
+            "triangles": 81702,
+            "shadowMaps": 1,
+            "mapPx": 2048,
+            "shadowVramMB": 16.0,
+            "warmMs": 3730.7
+          },
+          "acneVsNoShadow": {
+            "felt1_maxL": 0.0,
+            "felt1_p99L": 0.0,
+            "felt2_maxL": 0.0,
+            "rail_maxL": 0.38,
+            "rail_p99L": 0.0,
+            "tightFelt_maxL": 0.0
+          },
+          "lighterContactDropL": {
+            "box_xyxy": [
+              565,
+              425,
+              605,
+              465
+            ],
+            "medianDropL": 18.35,
+            "p90DropL": 20.35
+          }
+        },
+        "A7_tight_nb001": {
+          "spec": {
+            "id": "A7_tight_nb001",
+            "castShadow": true,
+            "normalBias": 0.001,
+            "bias": -0.0001,
+            "near": 0.35,
+            "far": 3.5,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": true,
+            "note": "Tight frustum (near=0.35, far=3.5), 1 mm normalBias, -0.0001 bias"
+          },
+          "cost": {
+            "calls": 66,
+            "triangles": 81702,
+            "shadowMaps": 1,
+            "mapPx": 2048,
+            "shadowVramMB": 16.0,
+            "warmMs": 3594.98
+          },
+          "acneVsNoShadow": {
+            "felt1_maxL": 0.0,
+            "felt1_p99L": 0.0,
+            "felt2_maxL": 0.0,
+            "rail_maxL": 4.39,
+            "rail_p99L": 0.0,
+            "tightFelt_maxL": 0.0
+          },
+          "lighterContactDropL": {
+            "box_xyxy": [
+              565,
+              425,
+              605,
+              465
+            ],
+            "medianDropL": 18.35,
+            "p90DropL": 20.35
+          }
+        },
+        "A8_tight_nb0005": {
+          "spec": {
+            "id": "A8_tight_nb0005",
+            "castShadow": true,
+            "normalBias": 0.0005,
+            "bias": -0.0001,
+            "near": 0.35,
+            "far": 3.5,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": true,
+            "note": "Tight frustum (near=0.35, far=3.5), 0.5 mm normalBias, -0.0001 bias"
+          },
+          "cost": {
+            "calls": 66,
+            "triangles": 81702,
+            "shadowMaps": 1,
+            "mapPx": 2048,
+            "shadowVramMB": 16.0,
+            "warmMs": 3528.34
+          },
+          "acneVsNoShadow": {
+            "felt1_maxL": 0.0,
+            "felt1_p99L": 0.0,
+            "felt2_maxL": 0.0,
+            "rail_maxL": 9.23,
+            "rail_p99L": 0.23,
+            "tightFelt_maxL": 0.0
+          },
+          "lighterContactDropL": {
+            "box_xyxy": [
+              565,
+              425,
+              605,
+              465
+            ],
+            "medianDropL": 18.35,
+            "p90DropL": 20.35
+          }
+        },
+        "A9_tight_nb000": {
+          "spec": {
+            "id": "A9_tight_nb000",
+            "castShadow": true,
+            "normalBias": 0,
+            "bias": -0.0001,
+            "near": 0.35,
+            "far": 3.5,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": false,
+            "note": "Tight frustum (near=0.35, far=3.5), 0 normalBias, -0.0001 bias (acne check)"
+          },
+          "cost": {
+            "calls": 66,
+            "triangles": 81702,
+            "shadowMaps": 1,
+            "mapPx": 2048,
+            "shadowVramMB": 16.0,
+            "warmMs": 3400.42
+          },
+          "acneVsNoShadow": {
+            "felt1_maxL": 0.0,
+            "felt1_p99L": 0.0,
+            "felt2_maxL": 0.0,
+            "rail_maxL": 9.23,
+            "rail_p99L": 2.1,
+            "tightFelt_maxL": 0.0
+          },
+          "lighterContactDropL": {
+            "box_xyxy": [
+              565,
+              425,
+              605,
+              465
+            ],
+            "medianDropL": 18.35,
+            "p90DropL": 20.35
+          }
+        },
+        "A10_tight_nb001_1k": {
+          "spec": {
+            "id": "A10_tight_nb001_1k",
+            "castShadow": true,
+            "normalBias": 0.001,
+            "bias": -0.0002,
+            "near": 0.35,
+            "far": 3.5,
+            "mapPx": 1024,
+            "radius": 1.5,
+            "film": false,
+            "note": "Tight frustum, 1024 px shadow map (rough cost comparison)"
+          },
+          "cost": {
+            "calls": 66,
+            "triangles": 81702,
+            "shadowMaps": 1,
+            "mapPx": 1024,
+            "shadowVramMB": 4.0,
+            "warmMs": 3445.36
+          },
+          "acneVsNoShadow": {
+            "felt1_maxL": 0.0,
+            "felt1_p99L": 0.0,
+            "felt2_maxL": 0.0,
+            "rail_maxL": 2.01,
+            "rail_p99L": 0.01,
+            "tightFelt_maxL": 0.0
+          },
+          "lighterContactDropL": {
+            "box_xyxy": [
+              565,
+              425,
+              605,
+              465
+            ],
+            "medianDropL": 18.32,
+            "p90DropL": 20.34
+          }
+        },
+        "A11_tight_nb001_4k": {
+          "spec": {
+            "id": "A11_tight_nb001_4k",
+            "castShadow": true,
+            "normalBias": 0.001,
+            "bias": -0.0001,
+            "near": 0.35,
+            "far": 3.5,
+            "mapPx": 4096,
+            "radius": 1.5,
+            "film": false,
+            "note": "Tight frustum, 4096 px shadow map (high-res cost comparison)"
+          },
+          "cost": {
+            "calls": 66,
+            "triangles": 81702,
+            "shadowMaps": 1,
+            "mapPx": 4096,
+            "shadowVramMB": 64.0,
+            "warmMs": 4122.38
+          },
+          "acneVsNoShadow": {
+            "felt1_maxL": 0.0,
+            "felt1_p99L": 0.0,
+            "felt2_maxL": 0.0,
+            "rail_maxL": 4.4,
+            "rail_p99L": 0.0,
+            "tightFelt_maxL": 0.0
+          },
+          "lighterContactDropL": {
+            "box_xyxy": [
+              565,
+              425,
+              605,
+              465
+            ],
+            "medianDropL": 18.35,
+            "p90DropL": 20.35
+          }
+        }
+      },
+      "film": {
+        "A0_baseline": {
+          "spec": {
+            "id": "A0_baseline",
+            "castShadow": true,
+            "normalBias": 0.012,
+            "bias": -0.002,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": true,
+            "note": "Carried 5a49c07f baseline (two detached patches on rail)"
+          },
+          "cost": {
+            "calls": 1041,
+            "triangles": 7283554,
+            "shadowMaps": 1,
+            "mapPx": 2048,
+            "shadowVramMB": 16.0,
+            "warmMs": 69676.4
+          },
+          "acneVsNoShadow": {
+            "felt1_maxL": 0.0,
+            "felt1_p99L": 0.0,
+            "felt2_maxL": 0.0,
+            "rail_maxL": 0.0,
+            "rail_p99L": 0.0,
+            "tightFelt_maxL": 0.0
+          },
+          "lighterContactDropL": {
+            "box_xyxy": [
+              565,
+              425,
+              605,
+              465
+            ],
+            "medianDropL": 0.45,
+            "p90DropL": 12.92
+          }
+        },
+        "A0_noshadow": {
+          "spec": {
+            "id": "A0_noshadow",
+            "castShadow": false,
+            "normalBias": 0.012,
+            "bias": -0.002,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": true,
+            "note": "Lamp castShadow=false reference (zero shadow, zero acne)"
+          },
+          "cost": {
+            "calls": 673,
+            "triangles": 6587618,
+            "shadowMaps": 0,
+            "mapPx": 2048,
+            "shadowVramMB": 0.0,
+            "warmMs": 60656.6
+          },
+          "acneVsNoShadow": {
+            "felt1_maxL": 0.0,
+            "felt1_p99L": 0.0,
+            "felt2_maxL": 0.0,
+            "rail_maxL": 0.0,
+            "rail_p99L": 0.0,
+            "tightFelt_maxL": 0.0
+          },
+          "lighterContactDropL": {
+            "box_xyxy": [
+              565,
+              425,
+              605,
+              465
+            ],
+            "medianDropL": 0.0,
+            "p90DropL": 0.0
+          }
+        },
+        "A3_nb002": {
+          "spec": {
+            "id": "A3_nb002",
+            "castShadow": true,
+            "normalBias": 0.002,
+            "bias": -0.0005,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": true,
+            "note": "Config-only: 2 mm normalBias, -0.0005 bias, near=0.05"
+          },
+          "cost": {
+            "calls": 1041,
+            "triangles": 7283554,
+            "shadowMaps": 1,
+            "mapPx": 2048,
+            "shadowVramMB": 16.0,
+            "warmMs": 25455.8
+          },
+          "acneVsNoShadow": {
+            "felt1_maxL": 0.0,
+            "felt1_p99L": 0.0,
+            "felt2_maxL": 0.0,
+            "rail_maxL": 0.0,
+            "rail_p99L": 0.0,
+            "tightFelt_maxL": 0.0
+          },
+          "lighterContactDropL": {
+            "box_xyxy": [
+              565,
+              425,
+              605,
+              465
+            ],
+            "medianDropL": 17.87,
+            "p90DropL": 20.33
+          }
+        },
+        "A4_nb001": {
+          "spec": {
+            "id": "A4_nb001",
+            "castShadow": true,
+            "normalBias": 0.001,
+            "bias": -0.0003,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": false,
+            "note": "Config-only: 1 mm normalBias, -0.0003 bias, near=0.05"
+          },
+          "cost": {
+            "calls": 1041,
+            "triangles": 7283554,
+            "shadowMaps": 1,
+            "mapPx": 2048,
+            "shadowVramMB": 16.0,
+            "warmMs": 48649.9
+          },
+          "acneVsNoShadow": {
+            "felt1_maxL": 0.0,
+            "felt1_p99L": 0.0,
+            "felt2_maxL": 0.0,
+            "rail_maxL": 0.0,
+            "rail_p99L": 0.0,
+            "tightFelt_maxL": 0.0
+          },
+          "lighterContactDropL": {
+            "box_xyxy": [
+              565,
+              425,
+              605,
+              465
+            ],
+            "medianDropL": 17.88,
+            "p90DropL": 20.33
+          }
+        },
+        "A6_tight_nb002": {
+          "spec": {
+            "id": "A6_tight_nb002",
+            "castShadow": true,
+            "normalBias": 0.002,
+            "bias": -0.0002,
+            "near": 0.35,
+            "far": 3.5,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": true,
+            "note": "Tight frustum (near=0.35, far=3.5), 2 mm normalBias, -0.0002 bias"
+          },
+          "cost": {
+            "calls": 1041,
+            "triangles": 7283554,
+            "shadowMaps": 1,
+            "mapPx": 2048,
+            "shadowVramMB": 16.0,
+            "warmMs": 57278
+          },
+          "acneVsNoShadow": {
+            "felt1_maxL": 0.0,
+            "felt1_p99L": 0.0,
+            "felt2_maxL": 0.0,
+            "rail_maxL": 0.0,
+            "rail_p99L": 0.0,
+            "tightFelt_maxL": 0.0
+          },
+          "lighterContactDropL": {
+            "box_xyxy": [
+              565,
+              425,
+              605,
+              465
+            ],
+            "medianDropL": 17.87,
+            "p90DropL": 20.33
+          }
+        }
+      }
+    }
+  },
+  "probe_b": {
+    "tiers": {
+      "rough": {
+        "B0_baseline": {
+          "spec": {
+            "id": "B0_baseline",
+            "label": "Carried 5a49c07f baseline",
+            "lampScale": 1,
+            "bounceScale": 1,
+            "fillLive": 1.5,
+            "wide": null,
+            "sideSpots": null,
+            "film": true
+          },
+          "cost_side": {
+            "calls": 63,
+            "triangles": 80176,
+            "shadowMaps": 1,
+            "activeSpots": 7,
+            "warmMs": 1022.03
+          },
+          "side_boxes": {
+            "side_table_top": {
+              "box_xywh": [
+                700,
+                480,
+                80,
+                40
+              ],
+              "srgb": [
+                21,
+                3,
+                1
+              ],
+              "L": 2.05,
+              "a": 5.4,
+              "b": 2.76
+            },
+            "side_crate_box1": {
+              "box_xywh": [
+                860,
+                520,
+                80,
+                40
+              ],
+              "srgb": [
+                20,
+                6,
+                1
+              ],
+              "L": 2.54,
+              "a": 3.76,
+              "b": 3.46
+            },
+            "side_crate_box2": {
+              "box_xywh": [
+                560,
+                420,
+                80,
+                30
+              ],
+              "srgb": [
+                23,
+                7,
+                2
+              ],
+              "L": 3.06,
+              "a": 4.86,
+              "b": 3.85
+            },
+            "side_table_lamp_out": {
+              "box_xywh": [
+                700,
+                480,
+                80,
+                40
+              ],
+              "srgb": [
+                3,
+                0,
+                0
+              ],
+              "L": 0.17,
+              "a": 0.78,
+              "b": 0.28
+            },
+            "prop_matchbook": {
+              "box_xywh": [
+                765,
+                390,
+                50,
+                22
+              ],
+              "srgb": [
+                156,
+                113,
+                65
+              ],
+              "L": 50.99,
+              "a": 11.44,
+              "b": 33.03
+            },
+            "prop_cigarbox": {
+              "box_xywh": [
+                440,
+                295,
+                70,
+                30
+              ],
+              "srgb": [
+                46,
+                12,
+                2
+              ],
+              "L": 7.66,
+              "a": 16.63,
+              "b": 11.0
+            },
+            "prop_sixpack": {
+              "box_xywh": [
+                480,
+                275,
+                70,
+                45
+              ],
+              "srgb": [
+                78,
+                43,
+                16
+              ],
+              "L": 21.53,
+              "a": 13.6,
+              "b": 23.84
+            },
+            "calibrated_midwood_side_table": {
+              "pixels": 8365,
+              "srgb": [
+                98,
+                44,
+                19
+              ],
+              "L": 25.09,
+              "a": 22.57,
+              "b": 26.9
+            },
+            "calibrated_midwood_side_crate": {
+              "pixels": 34057,
+              "srgb": [
+                95,
+                44,
+                18
+              ],
+              "L": 24.57,
+              "a": 21.17,
+              "b": 26.76
+            }
+          },
+          "seat": {
+            "rest": {
+              "dome": {
+                "box_xywh": [
+                  1328,
+                  430,
+                  56,
+                  26
+                ],
+                "srgb": [
+                  229,
+                  186,
+                  150
+                ],
+                "L": 78.45,
+                "a": 10.5,
+                "b": 24.1
+              },
+              "forehead": {
+                "box_xywh": [
+                  1330,
+                  464,
+                  52,
+                  22
+                ],
+                "srgb": [
+                  178,
+                  116,
+                  81
+                ],
+                "L": 54.61,
+                "a": 20.61,
+                "b": 29.27
+              },
+              "nose": {
+                "box_xywh": [
+                  1344,
+                  522,
+                  24,
+                  20
+                ],
+                "srgb": [
+                  96,
+                  50,
+                  31
+                ],
+                "L": 26.35,
+                "a": 18.85,
+                "b": 21.07
+              },
+              "chin": {
+                "box_xywh": [
+                  1332,
+                  594,
+                  48,
+                  22
+                ],
+                "srgb": [
+                  218,
+                  143,
+                  105
+                ],
+                "L": 66.19,
+                "a": 24.39,
+                "b": 31.84
+              },
+              "jacket_upper": {
+                "box_xywh": [
+                  1224,
+                  678,
+                  46,
+                  36
+                ],
+                "srgb": [
+                  86,
+                  53,
+                  51
+                ],
+                "L": 26.05,
+                "a": 14.55,
+                "b": 7.43
+              },
+              "jacket_mid": {
+                "box_xywh": [
+                  1254,
+                  742,
+                  46,
+                  36
+                ],
+                "srgb": [
+                  65,
+                  38,
+                  37
+                ],
+                "L": 18.56,
+                "a": 12.62,
+                "b": 6.02
+              },
+              "jacket_lower": {
+                "box_xywh": [
+                  1308,
+                  800,
+                  44,
+                  34
+                ],
+                "srgb": [
+                  73,
+                  44,
+                  42
+                ],
+                "L": 21.53,
+                "a": 13.13,
+                "b": 6.89
+              },
+              "felt_mid": {
+                "box_xywh": [
+                  1280,
+                  1140,
+                  120,
+                  60
+                ],
+                "srgb": [
+                  103,
+                  127,
+                  79
+                ],
+                "L": 50.25,
+                "a": -17.81,
+                "b": 23.32
+              },
+              "felt_near_R": {
+                "box_xywh": [
+                  1930,
+                  1190,
+                  75,
+                  55
+                ],
+                "srgb": [
+                  83,
+                  103,
+                  61
+                ],
+                "L": 41.02,
+                "a": -15.7,
+                "b": 21.29
+              },
+              "rail_R": {
+                "box_xywh": [
+                  2070,
+                  1320,
+                  70,
+                  70
+                ],
+                "srgb": [
+                  107,
+                  35,
+                  29
+                ],
+                "L": 25.01,
+                "a": 31.7,
+                "b": 21.19
+              },
+              "prop_stack_bills": {
+                "box_xywh": [
+                  725,
+                  1265,
+                  70,
+                  32
+                ],
+                "srgb": [
+                  237,
+                  229,
+                  211
+                ],
+                "L": 91.12,
+                "a": -0.3,
+                "b": 9.74
+              }
+            },
+            "dome_minus_chin": 12.26,
+            "deltaVsBaselineL": {
+              "dome": 0.0,
+              "forehead": 0.0,
+              "nose": 0.0,
+              "chin": 0.0,
+              "jacket_upper": 0.0,
+              "jacket_mid": 0.0,
+              "jacket_lower": 0.0,
+              "felt_mid": 0.0,
+              "felt_near_R": 0.0,
+              "rail_R": 0.0,
+              "prop_stack_bills": 0.0
+            },
+            "lamp_out_dome": {
+              "box_xywh": [
+                1328,
+                430,
+                56,
+                26
+              ],
+              "srgb": [
+                39,
+                15,
+                7
+              ],
+              "L": 7.12,
+              "a": 11.55,
+              "b": 8.02
+            },
+            "cost": {
+              "seat_rest": {
+                "file": "B0_baseline_rough_seat_rest.png",
+                "ms": 8186.1,
+                "calls": 257,
+                "triangles": 155563
+              },
+              "seat_lamp_out": {
+                "file": "B0_baseline_rough_seat_lamp_out.png",
+                "ms": 7234.6,
+                "calls": 203,
+                "triangles": 105576
+              }
+            }
+          }
+        },
+        "B1_fill_boost": {
+          "spec": {
+            "id": "B1_fill_boost",
+            "label": "fill.live 1.5 -> 6.0 (4x global fill)",
+            "lampScale": 1,
+            "bounceScale": 1,
+            "fillLive": 6,
+            "wide": null,
+            "sideSpots": null,
+            "film": false
+          },
+          "cost_side": {
+            "calls": 63,
+            "triangles": 80176,
+            "shadowMaps": 1,
+            "activeSpots": 7,
+            "warmMs": 1762.53
+          },
+          "side_boxes": {
+            "side_table_top": {
+              "box_xywh": [
+                700,
+                480,
+                80,
+                40
+              ],
+              "srgb": [
+                29,
+                6,
+                2
+              ],
+              "L": 3.58,
+              "a": 8.46,
+              "b": 4.69
+            },
+            "side_crate_box1": {
+              "box_xywh": [
+                860,
+                520,
+                80,
+                40
+              ],
+              "srgb": [
+                29,
+                10,
+                2
+              ],
+              "L": 4.36,
+              "a": 6.86,
+              "b": 5.84
+            },
+            "side_crate_box2": {
+              "box_xywh": [
+                560,
+                420,
+                80,
+                30
+              ],
+              "srgb": [
+                33,
+                12,
+                3
+              ],
+              "L": 5.36,
+              "a": 8.67,
+              "b": 6.95
+            },
+            "side_table_lamp_out": {
+              "box_xywh": [
+                700,
+                480,
+                80,
+                40
+              ],
+              "srgb": [
+                13,
+                1,
+                0
+              ],
+              "L": 0.97,
+              "a": 3.07,
+              "b": 1.51
+            },
+            "prop_matchbook": {
+              "box_xywh": [
+                765,
+                390,
+                50,
+                22
+              ],
+              "srgb": [
+                182,
+                140,
+                85
+              ],
+              "L": 60.97,
+              "a": 9.56,
+              "b": 35.14
+            },
+            "prop_cigarbox": {
+              "box_xywh": [
+                440,
+                295,
+                70,
+                30
+              ],
+              "srgb": [
+                64,
+                19,
+                3
+              ],
+              "L": 13.0,
+              "a": 20.95,
+              "b": 18.65
+            },
+            "prop_sixpack": {
+              "box_xywh": [
+                480,
+                275,
+                70,
+                45
+              ],
+              "srgb": [
+                104,
+                59,
+                24
+              ],
+              "L": 29.76,
+              "a": 16.64,
+              "b": 29.33
+            },
+            "calibrated_midwood_side_table": null,
+            "calibrated_midwood_side_crate": {
+              "pixels": 33751,
+              "srgb": [
+                121,
+                59,
+                26
+              ],
+              "L": 32.41,
+              "a": 24.48,
+              "b": 31.84
+            }
+          },
+          "seat": {
+            "rest": {
+              "dome": {
+                "box_xywh": [
+                  1328,
+                  430,
+                  56,
+                  26
+                ],
+                "srgb": [
+                  233,
+                  192,
+                  158
+                ],
+                "L": 80.46,
+                "a": 9.86,
+                "b": 22.65
+              },
+              "forehead": {
+                "box_xywh": [
+                  1330,
+                  464,
+                  52,
+                  22
+                ],
+                "srgb": [
+                  196,
+                  134,
+                  95
+                ],
+                "L": 61.32,
+                "a": 19.41,
+                "b": 30.52
+              },
+              "nose": {
+                "box_xywh": [
+                  1344,
+                  522,
+                  24,
+                  20
+                ],
+                "srgb": [
+                  125,
+                  68,
+                  43
+                ],
+                "L": 35.34,
+                "a": 22.08,
+                "b": 25.65
+              },
+              "chin": {
+                "box_xywh": [
+                  1332,
+                  594,
+                  48,
+                  22
+                ],
+                "srgb": [
+                  224,
+                  151,
+                  112
+                ],
+                "L": 68.86,
+                "a": 23.14,
+                "b": 31.63
+              },
+              "jacket_upper": {
+                "box_xywh": [
+                  1224,
+                  678,
+                  46,
+                  36
+                ],
+                "srgb": [
+                  92,
+                  57,
+                  55
+                ],
+                "L": 28.06,
+                "a": 15.27,
+                "b": 7.72
+              },
+              "jacket_mid": {
+                "box_xywh": [
+                  1254,
+                  742,
+                  46,
+                  36
+                ],
+                "srgb": [
+                  72,
+                  42,
+                  41
+                ],
+                "L": 20.8,
+                "a": 13.83,
+                "b": 6.55
+              },
+              "jacket_lower": {
+                "box_xywh": [
+                  1308,
+                  800,
+                  44,
+                  34
+                ],
+                "srgb": [
+                  80,
+                  48,
+                  46
+                ],
+                "L": 23.73,
+                "a": 14.32,
+                "b": 7.4
+              },
+              "felt_mid": {
+                "box_xywh": [
+                  1280,
+                  1140,
+                  120,
+                  60
+                ],
+                "srgb": [
+                  109,
+                  132,
+                  83
+                ],
+                "L": 52.26,
+                "a": -17.47,
+                "b": 23.8
+              },
+              "felt_near_R": {
+                "box_xywh": [
+                  1930,
+                  1190,
+                  75,
+                  55
+                ],
+                "srgb": [
+                  89,
+                  111,
+                  66
+                ],
+                "L": 44.07,
+                "a": -16.83,
+                "b": 22.45
+              },
+              "rail_R": {
+                "box_xywh": [
+                  2070,
+                  1320,
+                  70,
+                  70
+                ],
+                "srgb": [
+                  117,
+                  39,
+                  32
+                ],
+                "L": 27.68,
+                "a": 33.77,
+                "b": 22.91
+              },
+              "prop_stack_bills": {
+                "box_xywh": [
+                  725,
+                  1265,
+                  70,
+                  32
+                ],
+                "srgb": [
+                  240,
+                  231,
+                  215
+                ],
+                "L": 91.95,
+                "a": 0.37,
+                "b": 8.87
+              }
+            },
+            "dome_minus_chin": 11.6,
+            "deltaVsBaselineL": {
+              "dome": 2.01,
+              "forehead": 6.71,
+              "nose": 8.99,
+              "chin": 2.67,
+              "jacket_upper": 2.01,
+              "jacket_mid": 2.24,
+              "jacket_lower": 2.2,
+              "felt_mid": 2.01,
+              "felt_near_R": 3.05,
+              "rail_R": 2.67,
+              "prop_stack_bills": 0.83
+            },
+            "lamp_out_dome": {
+              "box_xywh": [
+                1328,
+                430,
+                56,
+                26
+              ],
+              "srgb": [
+                116,
+                59,
+                37
+              ],
+              "L": 31.75,
+              "a": 22.92,
+              "b": 24.61
+            },
+            "cost": {
+              "seat_rest": {
+                "file": "B1_fill_boost_rough_seat_rest.png",
+                "ms": 9775.3,
+                "calls": 257,
+                "triangles": 155563
+              },
+              "seat_lamp_out": {
+                "file": "B1_fill_boost_rough_seat_lamp_out.png",
+                "ms": 8090.2,
+                "calls": 203,
+                "triangles": 105576
+              }
+            }
+          }
+        },
+        "B2_bounce_rebal": {
+          "spec": {
+            "id": "B2_bounce_rebal",
+            "label": "lamp.bounce x3.27 (3.84) + lamp x0.60 rebalance",
+            "lampScale": 0.6,
+            "bounceScale": 3.27,
+            "fillLive": 1.5,
+            "wide": null,
+            "sideSpots": null,
+            "film": false
+          },
+          "cost_side": {
+            "calls": 63,
+            "triangles": 80176,
+            "shadowMaps": 1,
+            "activeSpots": 7,
+            "warmMs": 1766.5
+          },
+          "side_boxes": {
+            "side_table_top": {
+              "box_xywh": [
+                700,
+                480,
+                80,
+                40
+              ],
+              "srgb": [
+                52,
+                17,
+                5
+              ],
+              "L": 10.12,
+              "a": 16.71,
+              "b": 13.49
+            },
+            "side_crate_box1": {
+              "box_xywh": [
+                860,
+                520,
+                80,
+                40
+              ],
+              "srgb": [
+                53,
+                24,
+                8
+              ],
+              "L": 12.14,
+              "a": 12.92,
+              "b": 15.09
+            },
+            "side_crate_box2": {
+              "box_xywh": [
+                560,
+                420,
+                80,
+                30
+              ],
+              "srgb": [
+                59,
+                28,
+                10
+              ],
+              "L": 14.3,
+              "a": 13.46,
+              "b": 17.34
+            },
+            "side_table_lamp_out": {
+              "box_xywh": [
+                700,
+                480,
+                80,
+                40
+              ],
+              "srgb": [
+                3,
+                0,
+                0
+              ],
+              "L": 0.17,
+              "a": 0.78,
+              "b": 0.28
+            },
+            "prop_matchbook": {
+              "box_xywh": [
+                765,
+                390,
+                50,
+                22
+              ],
+              "srgb": [
+                218,
+                189,
+                136
+              ],
+              "L": 77.92,
+              "a": 2.93,
+              "b": 30.62
+            },
+            "prop_cigarbox": {
+              "box_xywh": [
+                440,
+                295,
+                70,
+                30
+              ],
+              "srgb": [
+                106,
+                40,
+                10
+              ],
+              "L": 25.58,
+              "a": 27.93,
+              "b": 32.37
+            },
+            "prop_sixpack": {
+              "box_xywh": [
+                480,
+                275,
+                70,
+                45
+              ],
+              "srgb": [
+                156,
+                101,
+                48
+              ],
+              "L": 47.74,
+              "a": 17.09,
+              "b": 38.26
+            },
+            "calibrated_midwood_side_table": null,
+            "calibrated_midwood_side_crate": {
+              "pixels": 33751,
+              "srgb": [
+                174,
+                104,
+                52
+              ],
+              "L": 50.86,
+              "a": 23.5,
+              "b": 40.32
+            }
+          },
+          "seat": {
+            "rest": {
+              "dome": {
+                "box_xywh": [
+                  1328,
+                  430,
+                  56,
+                  26
+                ],
+                "srgb": [
+                  241,
+                  209,
+                  180
+                ],
+                "L": 85.81,
+                "a": 6.87,
+                "b": 18.52
+              },
+              "forehead": {
+                "box_xywh": [
+                  1330,
+                  464,
+                  52,
+                  22
+                ],
+                "srgb": [
+                  224,
+                  174,
+                  135
+                ],
+                "L": 74.74,
+                "a": 13.17,
+                "b": 27.03
+              },
+              "nose": {
+                "box_xywh": [
+                  1344,
+                  522,
+                  24,
+                  20
+                ],
+                "srgb": [
+                  178,
+                  114,
+                  78
+                ],
+                "L": 54.08,
+                "a": 21.47,
+                "b": 30.28
+              },
+              "chin": {
+                "box_xywh": [
+                  1332,
+                  594,
+                  48,
+                  22
+                ],
+                "srgb": [
+                  236,
+                  174,
+                  135
+                ],
+                "L": 75.98,
+                "a": 17.91,
+                "b": 28.9
+              },
+              "jacket_upper": {
+                "box_xywh": [
+                  1224,
+                  678,
+                  46,
+                  36
+                ],
+                "srgb": [
+                  110,
+                  70,
+                  68
+                ],
+                "L": 34.22,
+                "a": 16.92,
+                "b": 8.32
+              },
+              "jacket_mid": {
+                "box_xywh": [
+                  1254,
+                  742,
+                  46,
+                  36
+                ],
+                "srgb": [
+                  90,
+                  55,
+                  53
+                ],
+                "L": 27.2,
+                "a": 15.36,
+                "b": 7.79
+              },
+              "jacket_lower": {
+                "box_xywh": [
+                  1308,
+                  800,
+                  44,
+                  34
+                ],
+                "srgb": [
+                  99,
+                  62,
+                  59
+                ],
+                "L": 30.3,
+                "a": 16.12,
+                "b": 8.39
+              },
+              "felt_mid": {
+                "box_xywh": [
+                  1280,
+                  1140,
+                  120,
+                  60
+                ],
+                "srgb": [
+                  105,
+                  131,
+                  81
+                ],
+                "L": 51.64,
+                "a": -18.83,
+                "b": 24.05
+              },
+              "felt_near_R": {
+                "box_xywh": [
+                  1930,
+                  1190,
+                  75,
+                  55
+                ],
+                "srgb": [
+                  92,
+                  116,
+                  70
+                ],
+                "L": 45.92,
+                "a": -17.71,
+                "b": 22.61
+              },
+              "rail_R": {
+                "box_xywh": [
+                  2070,
+                  1320,
+                  70,
+                  70
+                ],
+                "srgb": [
+                  130,
+                  44,
+                  36
+                ],
+                "L": 31.06,
+                "a": 36.51,
+                "b": 24.99
+              },
+              "prop_stack_bills": {
+                "box_xywh": [
+                  725,
+                  1265,
+                  70,
+                  32
+                ],
+                "srgb": [
+                  241,
+                  234,
+                  219
+                ],
+                "L": 92.87,
+                "a": -0.17,
+                "b": 8.12
+              }
+            },
+            "dome_minus_chin": 9.83,
+            "deltaVsBaselineL": {
+              "dome": 7.36,
+              "forehead": 20.13,
+              "nose": 27.73,
+              "chin": 9.79,
+              "jacket_upper": 8.17,
+              "jacket_mid": 8.64,
+              "jacket_lower": 8.77,
+              "felt_mid": 1.39,
+              "felt_near_R": 4.9,
+              "rail_R": 6.05,
+              "prop_stack_bills": 1.75
+            },
+            "lamp_out_dome": {
+              "box_xywh": [
+                1328,
+                430,
+                56,
+                26
+              ],
+              "srgb": [
+                39,
+                15,
+                7
+              ],
+              "L": 7.12,
+              "a": 11.55,
+              "b": 8.02
+            },
+            "cost": {
+              "seat_rest": {
+                "file": "B2_bounce_rebal_rough_seat_rest.png",
+                "ms": 8951.9,
+                "calls": 257,
+                "triangles": 155563
+              },
+              "seat_lamp_out": {
+                "file": "B2_bounce_rebal_rough_seat_lamp_out.png",
+                "ms": 7855.9,
+                "calls": 203,
+                "triangles": 105576
+              }
+            }
+          }
+        },
+        "B3_wide_rebal": {
+          "spec": {
+            "id": "B3_wide_rebal",
+            "label": "lamp.wide 72 deg (6.5 cd, decay=2) + lamp x0.56 rebalance",
+            "lampScale": 0.56,
+            "bounceScale": 1,
+            "fillLive": 1.5,
+            "wide": {
+              "angleDeg": 72,
+              "penumbra": 0.45,
+              "decay": 2,
+              "intensity": 6.5,
+              "distance": 7
+            },
+            "sideSpots": null,
+            "film": true
+          },
+          "cost_side": {
+            "calls": 63,
+            "triangles": 80176,
+            "shadowMaps": 1,
+            "activeSpots": 8,
+            "warmMs": 1796.8
+          },
+          "side_boxes": {
+            "side_table_top": {
+              "box_xywh": [
+                700,
+                480,
+                80,
+                40
+              ],
+              "srgb": [
+                43,
+                16,
+                6
+              ],
+              "L": 8.11,
+              "a": 12.99,
+              "b": 9.95
+            },
+            "side_crate_box1": {
+              "box_xywh": [
+                860,
+                520,
+                80,
+                40
+              ],
+              "srgb": [
+                57,
+                30,
+                14
+              ],
+              "L": 14.57,
+              "a": 11.39,
+              "b": 15.81
+            },
+            "side_crate_box2": {
+              "box_xywh": [
+                560,
+                420,
+                80,
+                30
+              ],
+              "srgb": [
+                50,
+                25,
+                9
+              ],
+              "L": 11.91,
+              "a": 10.76,
+              "b": 14.29
+            },
+            "side_table_lamp_out": {
+              "box_xywh": [
+                700,
+                480,
+                80,
+                40
+              ],
+              "srgb": [
+                3,
+                0,
+                0
+              ],
+              "L": 0.17,
+              "a": 0.78,
+              "b": 0.28
+            },
+            "prop_matchbook": {
+              "box_xywh": [
+                765,
+                390,
+                50,
+                22
+              ],
+              "srgb": [
+                199,
+                163,
+                106
+              ],
+              "L": 69.03,
+              "a": 5.86,
+              "b": 34.51
+            },
+            "prop_cigarbox": {
+              "box_xywh": [
+                440,
+                295,
+                70,
+                30
+              ],
+              "srgb": [
+                109,
+                45,
+                16
+              ],
+              "L": 27.2,
+              "a": 26.69,
+              "b": 31.24
+            },
+            "prop_sixpack": {
+              "box_xywh": [
+                480,
+                275,
+                70,
+                45
+              ],
+              "srgb": [
+                78,
+                43,
+                16
+              ],
+              "L": 21.53,
+              "a": 13.6,
+              "b": 23.84
+            },
+            "calibrated_midwood_side_table": null,
+            "calibrated_midwood_side_crate": {
+              "pixels": 33751,
+              "srgb": [
+                160,
+                93,
+                48
+              ],
+              "L": 46.34,
+              "a": 23.39,
+              "b": 36.86
+            }
+          },
+          "seat": {
+            "rest": {
+              "dome": {
+                "box_xywh": [
+                  1328,
+                  430,
+                  56,
+                  26
+                ],
+                "srgb": [
+                  235,
+                  196,
+                  163
+                ],
+                "L": 81.72,
+                "a": 9.15,
+                "b": 21.76
+              },
+              "forehead": {
+                "box_xywh": [
+                  1330,
+                  464,
+                  52,
+                  22
+                ],
+                "srgb": [
+                  238,
+                  202,
+                  170
+                ],
+                "L": 83.61,
+                "a": 8.05,
+                "b": 20.71
+              },
+              "nose": {
+                "box_xywh": [
+                  1344,
+                  522,
+                  24,
+                  20
+                ],
+                "srgb": [
+                  241,
+                  209,
+                  179
+                ],
+                "L": 85.79,
+                "a": 6.73,
+                "b": 19.02
+              },
+              "chin": {
+                "box_xywh": [
+                  1332,
+                  594,
+                  48,
+                  22
+                ],
+                "srgb": [
+                  250,
+                  218,
+                  192
+                ],
+                "L": 89.05,
+                "a": 7.19,
+                "b": 16.89
+              },
+              "jacket_upper": {
+                "box_xywh": [
+                  1224,
+                  678,
+                  46,
+                  36
+                ],
+                "srgb": [
+                  160,
+                  115,
+                  109
+                ],
+                "L": 52.77,
+                "a": 16.88,
+                "b": 10.35
+              },
+              "jacket_mid": {
+                "box_xywh": [
+                  1254,
+                  742,
+                  46,
+                  36
+                ],
+                "srgb": [
+                  145,
+                  101,
+                  96
+                ],
+                "L": 47.2,
+                "a": 17.05,
+                "b": 9.95
+              },
+              "jacket_lower": {
+                "box_xywh": [
+                  1308,
+                  800,
+                  44,
+                  34
+                ],
+                "srgb": [
+                  149,
+                  104,
+                  100
+                ],
+                "L": 48.51,
+                "a": 17.43,
+                "b": 9.77
+              },
+              "felt_mid": {
+                "box_xywh": [
+                  1280,
+                  1140,
+                  120,
+                  60
+                ],
+                "srgb": [
+                  151,
+                  174,
+                  123
+                ],
+                "L": 68.23,
+                "a": -17.13,
+                "b": 23.63
+              },
+              "felt_near_R": {
+                "box_xywh": [
+                  1930,
+                  1190,
+                  75,
+                  55
+                ],
+                "srgb": [
+                  123,
+                  148,
+                  97
+                ],
+                "L": 58.28,
+                "a": -18.29,
+                "b": 24.15
+              },
+              "rail_R": {
+                "box_xywh": [
+                  2070,
+                  1320,
+                  70,
+                  70
+                ],
+                "srgb": [
+                  162,
+                  70,
+                  54
+                ],
+                "L": 41.74,
+                "a": 36.98,
+                "b": 28.24
+              },
+              "prop_stack_bills": {
+                "box_xywh": [
+                  725,
+                  1265,
+                  70,
+                  32
+                ],
+                "srgb": [
+                  246,
+                  242,
+                  232
+                ],
+                "L": 95.55,
+                "a": -0.38,
+                "b": 5.29
+              }
+            },
+            "dome_minus_chin": -7.33,
+            "deltaVsBaselineL": {
+              "dome": 3.27,
+              "forehead": 29.0,
+              "nose": 59.44,
+              "chin": 22.86,
+              "jacket_upper": 26.72,
+              "jacket_mid": 28.64,
+              "jacket_lower": 26.98,
+              "felt_mid": 17.98,
+              "felt_near_R": 17.26,
+              "rail_R": 16.73,
+              "prop_stack_bills": 4.43
+            },
+            "lamp_out_dome": {
+              "box_xywh": [
+                1328,
+                430,
+                56,
+                26
+              ],
+              "srgb": [
+                39,
+                15,
+                7
+              ],
+              "L": 7.12,
+              "a": 11.55,
+              "b": 8.02
+            },
+            "cost": {
+              "seat_rest": {
+                "file": "B3_wide_rebal_rough_seat_rest.png",
+                "ms": 8328.6,
+                "calls": 257,
+                "triangles": 155563
+              },
+              "seat_lamp_out": {
+                "file": "B3_wide_rebal_rough_seat_lamp_out.png",
+                "ms": 7762.8,
+                "calls": 203,
+                "triangles": 105576
+              }
+            }
+          }
+        },
+        "B4_side_spots": {
+          "spec": {
+            "id": "B4_side_spots",
+            "label": "lamp-group side spots (2 non-shadow, 20 deg, 9.0 cd, decay=2)",
+            "lampScale": 1,
+            "bounceScale": 1,
+            "fillLive": 1.5,
+            "wide": null,
+            "sideSpots": {
+              "angleDeg": 20,
+              "penumbra": 0.55,
+              "decay": 2,
+              "intensityR": 9,
+              "intensityL": 10.5,
+              "distance": 5
+            },
+            "film": true
+          },
+          "cost_side": {
+            "calls": 63,
+            "triangles": 80176,
+            "shadowMaps": 1,
+            "activeSpots": 9,
+            "warmMs": 1881.93
+          },
+          "side_boxes": {
+            "side_table_top": {
+              "box_xywh": [
+                700,
+                480,
+                80,
+                40
+              ],
+              "srgb": [
+                30,
+                9,
+                4
+              ],
+              "L": 4.34,
+              "a": 8.14,
+              "b": 5.0
+            },
+            "side_crate_box1": {
+              "box_xywh": [
+                860,
+                520,
+                80,
+                40
+              ],
+              "srgb": [
+                57,
+                29,
+                13
+              ],
+              "L": 14.28,
+              "a": 11.99,
+              "b": 15.92
+            },
+            "side_crate_box2": {
+              "box_xywh": [
+                560,
+                420,
+                80,
+                30
+              ],
+              "srgb": [
+                103,
+                62,
+                34
+              ],
+              "L": 30.51,
+              "a": 14.99,
+              "b": 24.45
+            },
+            "side_table_lamp_out": {
+              "box_xywh": [
+                700,
+                480,
+                80,
+                40
+              ],
+              "srgb": [
+                3,
+                0,
+                0
+              ],
+              "L": 0.17,
+              "a": 0.78,
+              "b": 0.28
+            },
+            "prop_matchbook": {
+              "box_xywh": [
+                765,
+                390,
+                50,
+                22
+              ],
+              "srgb": [
+                234,
+                215,
+                174
+              ],
+              "L": 86.58,
+              "a": 0.33,
+              "b": 22.65
+            },
+            "prop_cigarbox": {
+              "box_xywh": [
+                440,
+                295,
+                70,
+                30
+              ],
+              "srgb": [
+                47,
+                12,
+                2
+              ],
+              "L": 7.88,
+              "a": 17.12,
+              "b": 11.34
+            },
+            "prop_sixpack": {
+              "box_xywh": [
+                480,
+                275,
+                70,
+                45
+              ],
+              "srgb": [
+                137,
+                87,
+                41
+              ],
+              "L": 41.68,
+              "a": 16.21,
+              "b": 34.52
+            },
+            "calibrated_midwood_side_table": null,
+            "calibrated_midwood_side_crate": {
+              "pixels": 33751,
+              "srgb": [
+                212,
+                153,
+                96
+              ],
+              "L": 67.74,
+              "a": 15.76,
+              "b": 38.44
+            }
+          },
+          "seat": {
+            "rest": {
+              "dome": {
+                "box_xywh": [
+                  1328,
+                  430,
+                  56,
+                  26
+                ],
+                "srgb": [
+                  229,
+                  186,
+                  150
+                ],
+                "L": 78.45,
+                "a": 10.5,
+                "b": 24.1
+              },
+              "forehead": {
+                "box_xywh": [
+                  1330,
+                  464,
+                  52,
+                  22
+                ],
+                "srgb": [
+                  178,
+                  116,
+                  81
+                ],
+                "L": 54.61,
+                "a": 20.61,
+                "b": 29.27
+              },
+              "nose": {
+                "box_xywh": [
+                  1344,
+                  522,
+                  24,
+                  20
+                ],
+                "srgb": [
+                  96,
+                  50,
+                  31
+                ],
+                "L": 26.35,
+                "a": 18.85,
+                "b": 21.07
+              },
+              "chin": {
+                "box_xywh": [
+                  1332,
+                  594,
+                  48,
+                  22
+                ],
+                "srgb": [
+                  218,
+                  143,
+                  105
+                ],
+                "L": 66.19,
+                "a": 24.39,
+                "b": 31.84
+              },
+              "jacket_upper": {
+                "box_xywh": [
+                  1224,
+                  678,
+                  46,
+                  36
+                ],
+                "srgb": [
+                  86,
+                  53,
+                  51
+                ],
+                "L": 26.05,
+                "a": 14.55,
+                "b": 7.43
+              },
+              "jacket_mid": {
+                "box_xywh": [
+                  1254,
+                  742,
+                  46,
+                  36
+                ],
+                "srgb": [
+                  65,
+                  38,
+                  37
+                ],
+                "L": 18.56,
+                "a": 12.62,
+                "b": 6.02
+              },
+              "jacket_lower": {
+                "box_xywh": [
+                  1308,
+                  800,
+                  44,
+                  34
+                ],
+                "srgb": [
+                  73,
+                  44,
+                  42
+                ],
+                "L": 21.53,
+                "a": 13.13,
+                "b": 6.89
+              },
+              "felt_mid": {
+                "box_xywh": [
+                  1280,
+                  1140,
+                  120,
+                  60
+                ],
+                "srgb": [
+                  103,
+                  127,
+                  79
+                ],
+                "L": 50.25,
+                "a": -17.81,
+                "b": 23.32
+              },
+              "felt_near_R": {
+                "box_xywh": [
+                  1930,
+                  1190,
+                  75,
+                  55
+                ],
+                "srgb": [
+                  83,
+                  103,
+                  61
+                ],
+                "L": 41.02,
+                "a": -15.7,
+                "b": 21.29
+              },
+              "rail_R": {
+                "box_xywh": [
+                  2070,
+                  1320,
+                  70,
+                  70
+                ],
+                "srgb": [
+                  107,
+                  35,
+                  29
+                ],
+                "L": 25.01,
+                "a": 31.7,
+                "b": 21.19
+              },
+              "prop_stack_bills": {
+                "box_xywh": [
+                  725,
+                  1265,
+                  70,
+                  32
+                ],
+                "srgb": [
+                  237,
+                  229,
+                  211
+                ],
+                "L": 91.12,
+                "a": -0.3,
+                "b": 9.74
+              }
+            },
+            "dome_minus_chin": 12.26,
+            "deltaVsBaselineL": {
+              "dome": 0.0,
+              "forehead": 0.0,
+              "nose": 0.0,
+              "chin": 0.0,
+              "jacket_upper": 0.0,
+              "jacket_mid": 0.0,
+              "jacket_lower": 0.0,
+              "felt_mid": 0.0,
+              "felt_near_R": 0.0,
+              "rail_R": 0.0,
+              "prop_stack_bills": 0.0
+            },
+            "lamp_out_dome": {
+              "box_xywh": [
+                1328,
+                430,
+                56,
+                26
+              ],
+              "srgb": [
+                39,
+                15,
+                7
+              ],
+              "L": 7.12,
+              "a": 11.55,
+              "b": 8.02
+            },
+            "cost": {
+              "seat_rest": {
+                "file": "B4_side_spots_rough_seat_rest.png",
+                "ms": 8756,
+                "calls": 257,
+                "triangles": 155563
+              },
+              "seat_lamp_out": {
+                "file": "B4_side_spots_rough_seat_lamp_out.png",
+                "ms": 7969.9,
+                "calls": 203,
+                "triangles": 105576
+              }
+            }
+          }
+        },
+        "B5_hybrid_wide_side": {
+          "spec": {
+            "id": "B5_hybrid_wide_side",
+            "label": "Hybrid: gentle lamp.wide (1.5 cd, 72 deg) + side spots (7.0/8.5 cd) + lamp x0.88",
+            "lampScale": 0.88,
+            "bounceScale": 1,
+            "fillLive": 1.5,
+            "wide": {
+              "angleDeg": 72,
+              "penumbra": 0.5,
+              "decay": 2,
+              "intensity": 1.5,
+              "distance": 7
+            },
+            "sideSpots": {
+              "angleDeg": 20,
+              "penumbra": 0.55,
+              "decay": 2,
+              "intensityR": 7,
+              "intensityL": 8.5,
+              "distance": 5
+            },
+            "film": true
+          },
+          "cost_side": {
+            "calls": 63,
+            "triangles": 80176,
+            "shadowMaps": 1,
+            "activeSpots": 10,
+            "warmMs": 1700.13
+          },
+          "side_boxes": {
+            "side_table_top": {
+              "box_xywh": [
+                700,
+                480,
+                80,
+                40
+              ],
+              "srgb": [
+                32,
+                11,
+                4
+              ],
+              "L": 5.02,
+              "a": 8.58,
+              "b": 6.03
+            },
+            "side_crate_box1": {
+              "box_xywh": [
+                860,
+                520,
+                80,
+                40
+              ],
+              "srgb": [
+                58,
+                30,
+                14
+              ],
+              "L": 14.73,
+              "a": 11.91,
+              "b": 16.05
+            },
+            "side_crate_box2": {
+              "box_xywh": [
+                560,
+                420,
+                80,
+                30
+              ],
+              "srgb": [
+                95,
+                56,
+                30
+              ],
+              "L": 27.72,
+              "a": 14.61,
+              "b": 23.27
+            },
+            "side_table_lamp_out": {
+              "box_xywh": [
+                700,
+                480,
+                80,
+                40
+              ],
+              "srgb": [
+                3,
+                0,
+                0
+              ],
+              "L": 0.17,
+              "a": 0.78,
+              "b": 0.28
+            },
+            "prop_matchbook": {
+              "box_xywh": [
+                765,
+                390,
+                50,
+                22
+              ],
+              "srgb": [
+                230,
+                209,
+                164
+              ],
+              "L": 84.54,
+              "a": 0.59,
+              "b": 25.02
+            },
+            "prop_cigarbox": {
+              "box_xywh": [
+                440,
+                295,
+                70,
+                30
+              ],
+              "srgb": [
+                64,
+                21,
+                5
+              ],
+              "L": 13.46,
+              "a": 19.92,
+              "b": 18.44
+            },
+            "prop_sixpack": {
+              "box_xywh": [
+                480,
+                275,
+                70,
+                45
+              ],
+              "srgb": [
+                128,
+                79,
+                37
+              ],
+              "L": 38.34,
+              "a": 16.33,
+              "b": 32.59
+            },
+            "calibrated_midwood_side_table": null,
+            "calibrated_midwood_side_crate": {
+              "pixels": 33751,
+              "srgb": [
+                207,
+                145,
+                89
+              ],
+              "L": 65.15,
+              "a": 17.45,
+              "b": 38.79
+            }
+          },
+          "seat": {
+            "rest": {
+              "dome": {
+                "box_xywh": [
+                  1328,
+                  430,
+                  56,
+                  26
+                ],
+                "srgb": [
+                  230,
+                  188,
+                  153
+                ],
+                "L": 79.09,
+                "a": 10.19,
+                "b": 23.4
+              },
+              "forehead": {
+                "box_xywh": [
+                  1330,
+                  464,
+                  52,
+                  22
+                ],
+                "srgb": [
+                  205,
+                  147,
+                  108
+                ],
+                "L": 65.7,
+                "a": 17.23,
+                "b": 29.27
+              },
+              "nose": {
+                "box_xywh": [
+                  1344,
+                  522,
+                  24,
+                  20
+                ],
+                "srgb": [
+                  184,
+                  122,
+                  85
+                ],
+                "L": 56.85,
+                "a": 20.14,
+                "b": 30.03
+              },
+              "chin": {
+                "box_xywh": [
+                  1332,
+                  594,
+                  48,
+                  22
+                ],
+                "srgb": [
+                  235,
+                  174,
+                  136
+                ],
+                "L": 75.89,
+                "a": 17.62,
+                "b": 28.23
+              },
+              "jacket_upper": {
+                "box_xywh": [
+                  1224,
+                  678,
+                  46,
+                  36
+                ],
+                "srgb": [
+                  107,
+                  70,
+                  66
+                ],
+                "L": 33.77,
+                "a": 15.34,
+                "b": 8.91
+              },
+              "jacket_mid": {
+                "box_xywh": [
+                  1254,
+                  742,
+                  46,
+                  36
+                ],
+                "srgb": [
+                  88,
+                  55,
+                  53
+                ],
+                "L": 26.92,
+                "a": 14.47,
+                "b": 7.36
+              },
+              "jacket_lower": {
+                "box_xywh": [
+                  1308,
+                  800,
+                  44,
+                  34
+                ],
+                "srgb": [
+                  96,
+                  61,
+                  58
+                ],
+                "L": 29.74,
+                "a": 14.96,
+                "b": 8.19
+              },
+              "felt_mid": {
+                "box_xywh": [
+                  1280,
+                  1140,
+                  120,
+                  60
+                ],
+                "srgb": [
+                  116,
+                  140,
+                  90
+                ],
+                "L": 55.29,
+                "a": -17.89,
+                "b": 23.97
+              },
+              "felt_near_R": {
+                "box_xywh": [
+                  1930,
+                  1190,
+                  75,
+                  55
+                ],
+                "srgb": [
+                  93,
+                  115,
+                  70
+                ],
+                "L": 45.68,
+                "a": -16.77,
+                "b": 22.31
+              },
+              "rail_R": {
+                "box_xywh": [
+                  2070,
+                  1320,
+                  70,
+                  70
+                ],
+                "srgb": [
+                  122,
+                  43,
+                  35
+                ],
+                "L": 29.38,
+                "a": 33.91,
+                "b": 23.27
+              },
+              "prop_stack_bills": {
+                "box_xywh": [
+                  725,
+                  1265,
+                  70,
+                  32
+                ],
+                "srgb": [
+                  240,
+                  233,
+                  218
+                ],
+                "L": 92.52,
+                "a": -0.17,
+                "b": 8.12
+              }
+            },
+            "dome_minus_chin": 3.2,
+            "deltaVsBaselineL": {
+              "dome": 0.64,
+              "forehead": 11.09,
+              "nose": 30.5,
+              "chin": 9.7,
+              "jacket_upper": 7.72,
+              "jacket_mid": 8.36,
+              "jacket_lower": 8.21,
+              "felt_mid": 5.04,
+              "felt_near_R": 4.66,
+              "rail_R": 4.37,
+              "prop_stack_bills": 1.4
+            },
+            "lamp_out_dome": {
+              "box_xywh": [
+                1328,
+                430,
+                56,
+                26
+              ],
+              "srgb": [
+                39,
+                15,
+                7
+              ],
+              "L": 7.12,
+              "a": 11.55,
+              "b": 8.02
+            },
+            "cost": {
+              "seat_rest": {
+                "file": "B5_hybrid_wide_side_rough_seat_rest.png",
+                "ms": 8616.7,
+                "calls": 257,
+                "triangles": 155563
+              },
+              "seat_lamp_out": {
+                "file": "B5_hybrid_wide_side_rough_seat_lamp_out.png",
+                "ms": 7205.4,
+                "calls": 203,
+                "triangles": 105576
+              }
+            }
+          }
+        },
+        "B4b_side_spots_tuned": {
+          "spec": {
+            "id": "B4b_side_spots_tuned",
+            "label": "lamp-group side spots tuned (2 non-shadow, 26 deg, 8.5/6.5 cd, centered on tops)",
+            "lampScale": 1,
+            "bounceScale": 1,
+            "fillLive": 1.5,
+            "wide": null,
+            "sideSpots": {
+              "angleDeg": 26,
+              "penumbra": 0.65,
+              "decay": 2,
+              "intensityR": 8.5,
+              "intensityL": 6.5,
+              "distance": 5,
+              "aimOffsetR": [
+                0.08,
+                -0.08,
+                0.1
+              ],
+              "posOffsetR": [
+                0.16,
+                1.78,
+                0.1
+              ],
+              "aimOffsetL": [
+                0.02,
+                -0.07,
+                0.02
+              ],
+              "posOffsetL": [
+                -0.1,
+                1.78,
+                0.04
+              ]
+            },
+            "film": true
+          },
+          "cost_side": {
+            "calls": 63,
+            "triangles": 80176,
+            "shadowMaps": 1,
+            "activeSpots": 9,
+            "warmMs": 1090.77
+          },
+          "side_boxes": {
+            "side_table_top": {
+              "box_xywh": [
+                700,
+                480,
+                80,
+                40
+              ],
+              "srgb": [
+                106,
+                65,
+                42
+              ],
+              "L": 31.84,
+              "a": 15.22,
+              "b": 21.35
+            },
+            "side_crate_box1": {
+              "box_xywh": [
+                860,
+                520,
+                80,
+                40
+              ],
+              "srgb": [
+                64,
+                34,
+                16
+              ],
+              "L": 16.85,
+              "a": 12.45,
+              "b": 17.87
+            },
+            "side_crate_box2": {
+              "box_xywh": [
+                560,
+                420,
+                80,
+                30
+              ],
+              "srgb": [
+                78,
+                44,
+                22
+              ],
+              "L": 21.87,
+              "a": 13.36,
+              "b": 20.66
+            },
+            "side_table_lamp_out": {
+              "box_xywh": [
+                700,
+                480,
+                80,
+                40
+              ],
+              "srgb": [
+                3,
+                0,
+                0
+              ],
+              "L": 0.17,
+              "a": 0.78,
+              "b": 0.28
+            },
+            "prop_matchbook": {
+              "box_xywh": [
+                765,
+                390,
+                50,
+                22
+              ],
+              "srgb": [
+                240,
+                224,
+                190
+              ],
+              "L": 89.65,
+              "a": 0.15,
+              "b": 18.65
+            },
+            "prop_cigarbox": {
+              "box_xywh": [
+                440,
+                295,
+                70,
+                30
+              ],
+              "srgb": [
+                47,
+                12,
+                2
+              ],
+              "L": 7.88,
+              "a": 17.12,
+              "b": 11.34
+            },
+            "prop_sixpack": {
+              "box_xywh": [
+                480,
+                275,
+                70,
+                45
+              ],
+              "srgb": [
+                115,
+                70,
+                31
+              ],
+              "L": 34.24,
+              "a": 15.55,
+              "b": 30.83
+            },
+            "calibrated_midwood_side_table": {
+              "pixels": 8365,
+              "srgb": [
+                226,
+                174,
+                118
+              ],
+              "L": 74.67,
+              "a": 12.2,
+              "b": 35.96
+            },
+            "calibrated_midwood_side_crate": {
+              "pixels": 34057,
+              "srgb": [
+                194,
+                129,
+                75
+              ],
+              "L": 59.6,
+              "a": 19.68,
+              "b": 39.08
+            }
+          },
+          "seat": {
+            "rest": {
+              "dome": {
+                "box_xywh": [
+                  1328,
+                  430,
+                  56,
+                  26
+                ],
+                "srgb": [
+                  229,
+                  186,
+                  150
+                ],
+                "L": 78.45,
+                "a": 10.5,
+                "b": 24.1
+              },
+              "forehead": {
+                "box_xywh": [
+                  1330,
+                  464,
+                  52,
+                  22
+                ],
+                "srgb": [
+                  178,
+                  116,
+                  81
+                ],
+                "L": 54.61,
+                "a": 20.61,
+                "b": 29.27
+              },
+              "nose": {
+                "box_xywh": [
+                  1344,
+                  522,
+                  24,
+                  20
+                ],
+                "srgb": [
+                  96,
+                  50,
+                  31
+                ],
+                "L": 26.35,
+                "a": 18.85,
+                "b": 21.07
+              },
+              "chin": {
+                "box_xywh": [
+                  1332,
+                  594,
+                  48,
+                  22
+                ],
+                "srgb": [
+                  218,
+                  143,
+                  105
+                ],
+                "L": 66.19,
+                "a": 24.39,
+                "b": 31.84
+              },
+              "jacket_upper": {
+                "box_xywh": [
+                  1224,
+                  678,
+                  46,
+                  36
+                ],
+                "srgb": [
+                  86,
+                  53,
+                  51
+                ],
+                "L": 26.05,
+                "a": 14.55,
+                "b": 7.43
+              },
+              "jacket_mid": {
+                "box_xywh": [
+                  1254,
+                  742,
+                  46,
+                  36
+                ],
+                "srgb": [
+                  65,
+                  38,
+                  37
+                ],
+                "L": 18.56,
+                "a": 12.62,
+                "b": 6.02
+              },
+              "jacket_lower": {
+                "box_xywh": [
+                  1308,
+                  800,
+                  44,
+                  34
+                ],
+                "srgb": [
+                  73,
+                  44,
+                  42
+                ],
+                "L": 21.53,
+                "a": 13.13,
+                "b": 6.89
+              },
+              "felt_mid": {
+                "box_xywh": [
+                  1280,
+                  1140,
+                  120,
+                  60
+                ],
+                "srgb": [
+                  103,
+                  127,
+                  79
+                ],
+                "L": 50.25,
+                "a": -17.81,
+                "b": 23.32
+              },
+              "felt_near_R": {
+                "box_xywh": [
+                  1930,
+                  1190,
+                  75,
+                  55
+                ],
+                "srgb": [
+                  83,
+                  103,
+                  61
+                ],
+                "L": 41.02,
+                "a": -15.7,
+                "b": 21.29
+              },
+              "rail_R": {
+                "box_xywh": [
+                  2070,
+                  1320,
+                  70,
+                  70
+                ],
+                "srgb": [
+                  107,
+                  35,
+                  29
+                ],
+                "L": 25.01,
+                "a": 31.7,
+                "b": 21.19
+              },
+              "prop_stack_bills": {
+                "box_xywh": [
+                  725,
+                  1265,
+                  70,
+                  32
+                ],
+                "srgb": [
+                  237,
+                  229,
+                  211
+                ],
+                "L": 91.12,
+                "a": -0.3,
+                "b": 9.74
+              }
+            },
+            "dome_minus_chin": 12.26,
+            "deltaVsBaselineL": {
+              "dome": 0.0,
+              "forehead": 0.0,
+              "nose": 0.0,
+              "chin": 0.0,
+              "jacket_upper": 0.0,
+              "jacket_mid": 0.0,
+              "jacket_lower": 0.0,
+              "felt_mid": 0.0,
+              "felt_near_R": 0.0,
+              "rail_R": 0.0,
+              "prop_stack_bills": 0.0
+            },
+            "lamp_out_dome": {
+              "box_xywh": [
+                1328,
+                430,
+                56,
+                26
+              ],
+              "srgb": [
+                39,
+                15,
+                7
+              ],
+              "L": 7.12,
+              "a": 11.55,
+              "b": 8.02
+            },
+            "cost": {
+              "seat_rest": {
+                "file": "B4b_side_spots_tuned_rough_seat_rest.png",
+                "ms": 5347.5,
+                "calls": 257,
+                "triangles": 155563
+              },
+              "seat_lamp_out": {
+                "file": "B4b_side_spots_tuned_rough_seat_lamp_out.png",
+                "ms": 4669.8,
+                "calls": 203,
+                "triangles": 105576
+              }
+            }
+          }
+        },
+        "B4c_side_spots_v2v3": {
+          "spec": {
+            "id": "B4c_side_spots_v2v3",
+            "label": "lamp-group side spots V2/V3-calibrated (26 deg, 3.5/4.8 cd \u2014 matches V2 43.3 & V3 52.5 on mid-wood)",
+            "lampScale": 1,
+            "bounceScale": 1,
+            "fillLive": 1.5,
+            "wide": null,
+            "sideSpots": {
+              "angleDeg": 26,
+              "penumbra": 0.65,
+              "decay": 2,
+              "intensityR": 3.5,
+              "intensityL": 4.8,
+              "distance": 5,
+              "aimOffsetR": [
+                0.08,
+                -0.08,
+                0.1
+              ],
+              "posOffsetR": [
+                0.16,
+                1.78,
+                0.1
+              ],
+              "aimOffsetL": [
+                0.02,
+                -0.07,
+                0.02
+              ],
+              "posOffsetL": [
+                -0.1,
+                1.78,
+                0.04
+              ]
+            },
+            "film": true
+          },
+          "cost_side": {
+            "calls": 63,
+            "triangles": 80176,
+            "shadowMaps": 1,
+            "activeSpots": 9,
+            "warmMs": 1111.53
+          },
+          "side_boxes": {
+            "side_table_top": {
+              "box_xywh": [
+                700,
+                480,
+                80,
+                40
+              ],
+              "srgb": [
+                63,
+                33,
+                19
+              ],
+              "L": 16.46,
+              "a": 12.85,
+              "b": 15.57
+            },
+            "side_crate_box1": {
+              "box_xywh": [
+                860,
+                520,
+                80,
+                40
+              ],
+              "srgb": [
+                54,
+                28,
+                12
+              ],
+              "L": 13.48,
+              "a": 11.04,
+              "b": 15.25
+            },
+            "side_crate_box2": {
+              "box_xywh": [
+                560,
+                420,
+                80,
+                30
+              ],
+              "srgb": [
+                66,
+                36,
+                17
+              ],
+              "L": 17.74,
+              "a": 12.21,
+              "b": 18.45
+            },
+            "side_table_lamp_out": {
+              "box_xywh": [
+                700,
+                480,
+                80,
+                40
+              ],
+              "srgb": [
+                3,
+                0,
+                0
+              ],
+              "L": 0.17,
+              "a": 0.78,
+              "b": 0.28
+            },
+            "prop_matchbook": {
+              "box_xywh": [
+                765,
+                390,
+                50,
+                22
+              ],
+              "srgb": [
+                221,
+                194,
+                143
+              ],
+              "L": 79.58,
+              "a": 2.31,
+              "b": 29.2
+            },
+            "prop_cigarbox": {
+              "box_xywh": [
+                440,
+                295,
+                70,
+                30
+              ],
+              "srgb": [
+                47,
+                12,
+                2
+              ],
+              "L": 7.88,
+              "a": 17.12,
+              "b": 11.34
+            },
+            "prop_sixpack": {
+              "box_xywh": [
+                480,
+                275,
+                70,
+                45
+              ],
+              "srgb": [
+                106,
+                63,
+                27
+              ],
+              "L": 31.11,
+              "a": 15.32,
+              "b": 29.24
+            },
+            "calibrated_midwood_side_table": {
+              "pixels": 8365,
+              "srgb": [
+                188,
+                121,
+                69
+              ],
+              "L": 56.88,
+              "a": 21.13,
+              "b": 38.83
+            },
+            "calibrated_midwood_side_crate": {
+              "pixels": 34057,
+              "srgb": [
+                179,
+                113,
+                63
+              ],
+              "L": 53.77,
+              "a": 21.32,
+              "b": 38.07
+            }
+          },
+          "seat": {
+            "rest": {
+              "dome": {
+                "box_xywh": [
+                  1328,
+                  430,
+                  56,
+                  26
+                ],
+                "srgb": [
+                  229,
+                  186,
+                  150
+                ],
+                "L": 78.45,
+                "a": 10.5,
+                "b": 24.1
+              },
+              "forehead": {
+                "box_xywh": [
+                  1330,
+                  464,
+                  52,
+                  22
+                ],
+                "srgb": [
+                  178,
+                  116,
+                  81
+                ],
+                "L": 54.61,
+                "a": 20.61,
+                "b": 29.27
+              },
+              "nose": {
+                "box_xywh": [
+                  1344,
+                  522,
+                  24,
+                  20
+                ],
+                "srgb": [
+                  96,
+                  50,
+                  31
+                ],
+                "L": 26.35,
+                "a": 18.85,
+                "b": 21.07
+              },
+              "chin": {
+                "box_xywh": [
+                  1332,
+                  594,
+                  48,
+                  22
+                ],
+                "srgb": [
+                  218,
+                  143,
+                  105
+                ],
+                "L": 66.19,
+                "a": 24.39,
+                "b": 31.84
+              },
+              "jacket_upper": {
+                "box_xywh": [
+                  1224,
+                  678,
+                  46,
+                  36
+                ],
+                "srgb": [
+                  86,
+                  53,
+                  51
+                ],
+                "L": 26.05,
+                "a": 14.55,
+                "b": 7.43
+              },
+              "jacket_mid": {
+                "box_xywh": [
+                  1254,
+                  742,
+                  46,
+                  36
+                ],
+                "srgb": [
+                  65,
+                  38,
+                  37
+                ],
+                "L": 18.56,
+                "a": 12.62,
+                "b": 6.02
+              },
+              "jacket_lower": {
+                "box_xywh": [
+                  1308,
+                  800,
+                  44,
+                  34
+                ],
+                "srgb": [
+                  73,
+                  44,
+                  42
+                ],
+                "L": 21.53,
+                "a": 13.13,
+                "b": 6.89
+              },
+              "felt_mid": {
+                "box_xywh": [
+                  1280,
+                  1140,
+                  120,
+                  60
+                ],
+                "srgb": [
+                  103,
+                  127,
+                  79
+                ],
+                "L": 50.25,
+                "a": -17.81,
+                "b": 23.32
+              },
+              "felt_near_R": {
+                "box_xywh": [
+                  1930,
+                  1190,
+                  75,
+                  55
+                ],
+                "srgb": [
+                  83,
+                  103,
+                  61
+                ],
+                "L": 41.02,
+                "a": -15.7,
+                "b": 21.29
+              },
+              "rail_R": {
+                "box_xywh": [
+                  2070,
+                  1320,
+                  70,
+                  70
+                ],
+                "srgb": [
+                  107,
+                  35,
+                  29
+                ],
+                "L": 25.01,
+                "a": 31.7,
+                "b": 21.19
+              },
+              "prop_stack_bills": {
+                "box_xywh": [
+                  725,
+                  1265,
+                  70,
+                  32
+                ],
+                "srgb": [
+                  237,
+                  229,
+                  211
+                ],
+                "L": 91.12,
+                "a": -0.3,
+                "b": 9.74
+              }
+            },
+            "dome_minus_chin": 12.26,
+            "deltaVsBaselineL": {
+              "dome": 0.0,
+              "forehead": 0.0,
+              "nose": 0.0,
+              "chin": 0.0,
+              "jacket_upper": 0.0,
+              "jacket_mid": 0.0,
+              "jacket_lower": 0.0,
+              "felt_mid": 0.0,
+              "felt_near_R": 0.0,
+              "rail_R": 0.0,
+              "prop_stack_bills": 0.0
+            },
+            "lamp_out_dome": {
+              "box_xywh": [
+                1328,
+                430,
+                56,
+                26
+              ],
+              "srgb": [
+                39,
+                15,
+                7
+              ],
+              "L": 7.12,
+              "a": 11.55,
+              "b": 8.02
+            },
+            "cost": {
+              "seat_rest": {
+                "file": "B4c_side_spots_v2v3_rough_seat_rest.png",
+                "ms": 7860.3,
+                "calls": 257,
+                "triangles": 155563
+              },
+              "seat_lamp_out": {
+                "file": "B4c_side_spots_v2v3_rough_seat_lamp_out.png",
+                "ms": 7228.5,
+                "calls": 203,
+                "triangles": 105576
+              }
+            }
+          }
+        }
+      },
+      "film": {
+        "B0_baseline": {
+          "spec": {
+            "id": "B0_baseline",
+            "label": "Carried 5a49c07f baseline",
+            "lampScale": 1,
+            "bounceScale": 1,
+            "fillLive": 1.5,
+            "wide": null,
+            "sideSpots": null,
+            "film": true
+          },
+          "cost_side": {
+            "calls": 993,
+            "triangles": 7227010,
+            "shadowMaps": 1,
+            "activeSpots": 7,
+            "warmMs": 19141.3
+          },
+          "side_boxes": {
+            "side_table_top": {
+              "box_xywh": [
+                700,
+                480,
+                80,
+                40
+              ],
+              "srgb": [
+                21,
+                3,
+                1
+              ],
+              "L": 2.05,
+              "a": 5.4,
+              "b": 2.76
+            },
+            "side_crate_box1": {
+              "box_xywh": [
+                860,
+                520,
+                80,
+                40
+              ],
+              "srgb": [
+                21,
+                6,
+                1
+              ],
+              "L": 2.64,
+              "a": 4.2,
+              "b": 3.62
+            },
+            "side_crate_box2": {
+              "box_xywh": [
+                560,
+                420,
+                80,
+                30
+              ],
+              "srgb": [
+                23,
+                7,
+                2
+              ],
+              "L": 3.06,
+              "a": 4.86,
+              "b": 3.85
+            },
+            "side_table_lamp_out": {
+              "box_xywh": [
+                700,
+                480,
+                80,
+                40
+              ],
+              "srgb": [
+                3,
+                0,
+                0
+              ],
+              "L": 0.17,
+              "a": 0.78,
+              "b": 0.28
+            },
+            "prop_matchbook": {
+              "box_xywh": [
+                765,
+                390,
+                50,
+                22
+              ],
+              "srgb": [
+                156,
+                113,
+                65
+              ],
+              "L": 50.99,
+              "a": 11.44,
+              "b": 33.03
+            },
+            "prop_cigarbox": {
+              "box_xywh": [
+                440,
+                295,
+                70,
+                30
+              ],
+              "srgb": [
+                44,
+                11,
+                2
+              ],
+              "L": 7.04,
+              "a": 16.12,
+              "b": 10.05
+            },
+            "prop_sixpack": {
+              "box_xywh": [
+                480,
+                275,
+                70,
+                45
+              ],
+              "srgb": [
+                78,
+                43,
+                16
+              ],
+              "L": 21.53,
+              "a": 13.6,
+              "b": 23.84
+            },
+            "calibrated_midwood_side_table": null,
+            "calibrated_midwood_side_crate": null
+          },
+          "seat": null
+        },
+        "B4c_side_spots_v2v3": {
+          "spec": {
+            "id": "B4c_side_spots_v2v3",
+            "label": "lamp-group side spots V2/V3-calibrated (26 deg, 3.5/4.8 cd \u2014 matches V2 43.3 & V3 52.5 on mid-wood)",
+            "lampScale": 1,
+            "bounceScale": 1,
+            "fillLive": 1.5,
+            "wide": null,
+            "sideSpots": {
+              "angleDeg": 26,
+              "penumbra": 0.65,
+              "decay": 2,
+              "intensityR": 3.5,
+              "intensityL": 4.8,
+              "distance": 5,
+              "aimOffsetR": [
+                0.08,
+                -0.08,
+                0.1
+              ],
+              "posOffsetR": [
+                0.16,
+                1.78,
+                0.1
+              ],
+              "aimOffsetL": [
+                0.02,
+                -0.07,
+                0.02
+              ],
+              "posOffsetL": [
+                -0.1,
+                1.78,
+                0.04
+              ]
+            },
+            "film": true
+          },
+          "cost_side": {
+            "calls": 993,
+            "triangles": 7227010,
+            "shadowMaps": 1,
+            "activeSpots": 9,
+            "warmMs": 17401.8
+          },
+          "side_boxes": {
+            "side_table_top": {
+              "box_xywh": [
+                700,
+                480,
+                80,
+                40
+              ],
+              "srgb": [
+                64,
+                34,
+                19
+              ],
+              "L": 16.9,
+              "a": 12.69,
+              "b": 16.14
+            },
+            "side_crate_box1": {
+              "box_xywh": [
+                860,
+                520,
+                80,
+                40
+              ],
+              "srgb": [
+                54,
+                28,
+                12
+              ],
+              "L": 13.48,
+              "a": 11.04,
+              "b": 15.25
+            },
+            "side_crate_box2": {
+              "box_xywh": [
+                560,
+                420,
+                80,
+                30
+              ],
+              "srgb": [
+                66,
+                36,
+                17
+              ],
+              "L": 17.74,
+              "a": 12.21,
+              "b": 18.45
+            },
+            "side_table_lamp_out": {
+              "box_xywh": [
+                700,
+                480,
+                80,
+                40
+              ],
+              "srgb": [
+                3,
+                0,
+                0
+              ],
+              "L": 0.17,
+              "a": 0.78,
+              "b": 0.28
+            },
+            "prop_matchbook": {
+              "box_xywh": [
+                765,
+                390,
+                50,
+                22
+              ],
+              "srgb": [
+                221,
+                194,
+                142
+              ],
+              "L": 79.56,
+              "a": 2.19,
+              "b": 29.7
+            },
+            "prop_cigarbox": {
+              "box_xywh": [
+                440,
+                295,
+                70,
+                30
+              ],
+              "srgb": [
+                46,
+                12,
+                2
+              ],
+              "L": 7.66,
+              "a": 16.63,
+              "b": 11.0
+            },
+            "prop_sixpack": {
+              "box_xywh": [
+                480,
+                275,
+                70,
+                45
+              ],
+              "srgb": [
+                106,
+                63,
+                27
+              ],
+              "L": 31.11,
+              "a": 15.32,
+              "b": 29.24
+            },
+            "calibrated_midwood_side_table": null,
+            "calibrated_midwood_side_crate": null
+          },
+          "seat": null
+        }
+      }
+    },
+    "targets": {
+      "V2_side_table_top_L": 43.3,
+      "V3_side_crate_top_L": 52.5,
+      "lamp_out_sal_dome_M144": 6.95
+    }
+  }
+}

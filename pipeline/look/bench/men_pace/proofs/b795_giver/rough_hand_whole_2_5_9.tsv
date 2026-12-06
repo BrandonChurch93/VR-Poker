@@ -1,0 +1,14 @@
+seed	man	kind	action	variant	id	nth	of	first	first_minus_since	from_x	from_y	from_z	steps	touch_minus_first	letgo_minus_touch	cut	drawn_at_touch	pad_at_touch_mm	hold_at_touch_mm	pad_most_in_hand_mm	hold_most_in_hand_mm	step_most_mm	step_most_at	last_step_in_hand_not_nought_mm	step_on_last_tick_in_hand_mm	first_step_alone_mm	alone_mm	alone_ticks	ticks_drawn_elsewhere_before_touch
+2	Donnie	ante	ante	2	stack.Donnie.14	0	1	3364	0	0.3394	0.7850	0.0072	hand	24	28		donnie.action.push-a-bet.3@6	5.7	5.1	7.7	5.1	50.7	rides@52	50.7	50.7	45.4	329.5	14	0
+2	Vince	ante	ante	2	stack.Vince.14	0	1	3394	-2	-0.3986	0.7850	0.0262	hand	14	24		vince.action.push-a-bet.3@3	7.9	4.4	7.9	4.4	52.4	rides@38	52.4	52.4	46.9	364.0	15	0
+2	Donnie	call	call	2	stack.Donnie.12	0	1	5685	-3	0.3394	0.7790	0.0035	hand	27	24		donnie.action.call.3@6	4.5	2.7	5.6	2.7	50.7	rides@51	50.7	50.7	46.6	361.8	15	0
+5	Donnie	ante	ante	1	stack.Donnie.14	0	1	3364	0	0.3394	0.7850	0.0072	hand	16	24		donnie.action.push-a-bet.2@4	5.7	5.1	7.5	5.1	50.7	rides@40	50.7	50.7	45.0	326.4	14	0
+5	Vince	ante	ante	2	stack.Vince.14	0	1	3394	-2	-0.3986	0.7850	0.0262	hand	14	24		vince.action.push-a-bet.3@3	7.9	4.4	7.9	4.4	52.4	rides@38	52.4	52.4	46.9	364.0	15	0
+5	Donnie	bet	push a bet	1	stack.Donnie.12	0	1	4602	-2	0.3394	0.7790	0.0035	hand	18	24		donnie.action.push-a-bet.2@4	4.5	2.7	5.6	2.7	50.7	rides@42	50.7	50.7	46.6	361.7	15	0
+5	Donnie	call	call	1	stack.Donnie.13	0	1	5575	-1	0.3879	0.7790	0.0722	hand	17	24		donnie.action.call.2@4	6.6	6.1	8.0	6.1	54.5	rides@41	54.5	54.5	47.4	297.1	12	0
+5	Donnie	bet	push a bet	2	stack.Donnie.10	0	2	7573	-3	0.3421	0.7730	0.0089	hand	27	28		donnie.action.push-a-bet.3@6	7.8	6.3	9.1	6.3	50.7	rides@55	50.7	50.7	45.9	287.1	12	0
+5	Donnie	bet	push a bet	2	stack.Donnie.11	1	2	7573	-3	0.3877	0.7730	0.0721	hand	27	28		donnie.action.push-a-bet.3@6	6.6	6.2	8.2	6.2	53.8	rides@55	53.8	53.8	45.6	353.9	15	0
+9	Donnie	ante	ante	1	stack.Donnie.14	0	1	3364	0	0.3394	0.7850	0.0072	hand	16	24		donnie.action.push-a-bet.2@4	5.7	5.1	7.5	5.1	50.7	rides@40	50.7	50.7	45.0	326.4	14	0
+9	Vince	ante	ante	1	stack.Vince.14	0	1	3394	-2	-0.3986	0.7850	0.0262	hand	14	48		vince.action.push-a-bet.2@3	7.9	4.4	7.9	4.4	53.6	rides@62	53.6	53.6	46.9	364.0	15	0
+9	Vince	call	call	1	stack.Vince.12	0	2	8553	-3	-0.3986	0.7790	0.0225	hand	15	48		vince.action.call.2@3	7.3	5.6	7.3	5.6	53.6	rides@63	53.6	53.6	45.2	350.8	15	0
+9	Vince	call	call	1	stack.Vince.13	1	2	8553	-3	-0.3501	0.7790	0.0902	hand	15	48		vince.action.call.2@3	16.3	10.3	16.3	10.3	57.7	rides@63	57.7	57.7	44.5	278.7	12	0

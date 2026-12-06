@@ -1,0 +1,105 @@
+{
+ "made": "Dec 5, 2026, 3:35 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "9cc4fcfd5bf9ebf55b284fee4e637f48dbdcff81",
+ "what": "the film tier: one hand alone in a grip from the player's eyes at 3x (run_views.ts --tier film --only stretch), the frames' own pixels cut to 1400 squares; rows: the fan of five, a glass wrapped, a chip pinched; columns: left plain, left with the marks, right plain, right with the marks. A mark: a line along each of the 20 edges of the clay that the grip makes longest beside how they lie in the file, red where a ray from the eye reaches it, blue where the hand's own surface lies before it, yellow where the held thing does; a ring about its middle. JPEG at quality 90; no number is read from this file's pixels.",
+ "command": "run_views.ts --out out/work/stretch --tier film --only stretch; stretch_marks.mts --raw out/work/stretch --tier film; stretch_sheet.py --raw out/work/stretch --tier film",
+ "numbers": {
+  "stretch_fan_left": {
+   "edges": 204554,
+   "longerByOver2Mm": 387,
+   "mostMm": 10.6,
+   "ofThe20WithAPartTheEyeReaches": 11,
+   "whollyHidden": 9,
+   "shareOfTriedPlacesReached": 0.341,
+   "groups": [
+    "palm",
+    "thumb root"
+   ],
+   "the20FromMmToMm": [
+    9.93,
+    10.6
+   ]
+  },
+  "stretch_fan_right": {
+   "edges": 204357,
+   "longerByOver2Mm": 428,
+   "mostMm": 10.59,
+   "ofThe20WithAPartTheEyeReaches": 13,
+   "whollyHidden": 7,
+   "shareOfTriedPlacesReached": 0.336,
+   "groups": [
+    "palm",
+    "thumb root"
+   ],
+   "the20FromMmToMm": [
+    10.23,
+    10.59
+   ]
+  },
+  "stretch_glass_left": {
+   "edges": 204554,
+   "longerByOver2Mm": 357,
+   "mostMm": 52.21,
+   "ofThe20WithAPartTheEyeReaches": 20,
+   "whollyHidden": 0,
+   "shareOfTriedPlacesReached": 0.36,
+   "groups": [
+    "palm",
+    "thumb root"
+   ],
+   "the20FromMmToMm": [
+    50.01,
+    52.21
+   ]
+  },
+  "stretch_glass_right": {
+   "edges": 204357,
+   "longerByOver2Mm": 382,
+   "mostMm": 52.47,
+   "ofThe20WithAPartTheEyeReaches": 20,
+   "whollyHidden": 0,
+   "shareOfTriedPlacesReached": 0.36,
+   "groups": [
+    "palm",
+    "thumb root"
+   ],
+   "the20FromMmToMm": [
+    50.79,
+    52.47
+   ]
+  },
+  "stretch_chip_left": {
+   "edges": 204554,
+   "longerByOver2Mm": 712,
+   "mostMm": 20.16,
+   "ofThe20WithAPartTheEyeReaches": 10,
+   "whollyHidden": 10,
+   "shareOfTriedPlacesReached": 0.241,
+   "groups": [
+    "palm",
+    "thumb root"
+   ],
+   "the20FromMmToMm": [
+    19.37,
+    20.16
+   ]
+  },
+  "stretch_chip_right": {
+   "edges": 204357,
+   "longerByOver2Mm": 790,
+   "mostMm": 20.15,
+   "ofThe20WithAPartTheEyeReaches": 8,
+   "whollyHidden": 12,
+   "shareOfTriedPlacesReached": 0.145,
+   "groups": [
+    "palm",
+    "thumb root"
+   ],
+   "the20FromMmToMm": [
+    19.63,
+    20.15
+   ]
+  }
+ }
+}

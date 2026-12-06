@@ -1,0 +1,7 @@
+{
+  "tool": "npx tsx pipeline/look/bench/hands_tools/far_knock.ts --out far_knock.json",
+  "commit": "3d544a315a7567ec4200f5a9a8b9e1556696c9b0",
+  "changes": 0,
+  "commitIs": "the branch's own commit; the tool read `git status --porcelain` as empty when it ran and wrote the commit into the JSON itself",
+  "tickHz": 60
+}

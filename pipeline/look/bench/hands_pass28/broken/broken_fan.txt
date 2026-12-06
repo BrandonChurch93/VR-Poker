@@ -1,0 +1,41 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ❯  unit  tests/hands.fan-hold.test.ts (6 tests | 1 failed) 774ms
+     × the thumb's pad is 0 to 0.5 mm in the face of the top card and the index 0 to 0.5 mm in the backs, for one to five cards, both hands, both tiers; no finger is deeper, and no card passes through the palm or the thumb's root 449ms
+     ✓ the top card stays where it is in the hand as cards leave the fan: the same card pose for one to five cards 2ms
+     ✓ held up to look, the faces are to the player's eyes, the wrist is turned up off the level and bends no more than a living one, and the forearm comes up from his own lower corner 1ms
+     ✓ turned to the men, the faces look straight down the table from the player and the wrist bends no more than 55 degrees 1ms
+     ✓ taken from the felt, carried over it and laid down, the fan lies flat under a level palm as it did: the wrist is not turned up and the grip is its flat one 3ms
+     ✓ in the game's own step: the hand takes the fan flat from the felt, and held up to look the fan is where the measured hold has it, the curls the measured ones 98ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/hands.fan-hold.test.ts > the card fan held up: the clay rests on the cards (B417, 2c) > the thumb's pad is 0 to 0.5 mm in the face of the top card and the index 0 to 0.5 mm in the backs, for one to five cards, both hands, both tiers; no finger is deeper, and no card passes through the palm or the thumb's root
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "left rough, 5 cards: the index is 3.80 mm in the backs",
++   "left film, 5 cards: the index is 3.97 mm in the backs",
++ ]
+
+ ❯ tests/hands.fan-hold.test.ts:53:19
+     51|     }
+     52|     expect(measured).toBe(20);
+     53|     expect(wrong).toEqual([]);
+       |                   ^
+     54|   }, 60_000);
+     55|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  06:54:02
+   Duration  1.59s (transform 453ms, setup 0ms, import 634ms, tests 774ms, environment 0ms)
+

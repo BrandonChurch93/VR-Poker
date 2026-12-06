@@ -1,0 +1,4 @@
+Rest tiles from the seat, rough tier, 640 x 720, tick 200: pixels that differ between the body file before the lean's mend (commit 13804eda) and after (commit f2296c0c). MEASURED with PIL on the tiles of lean_strip.mjs; any channel apart by 1 of 255 counts.
+vince, seed 9: 0 of 460800 pixels differ; largest difference 0 of 255
+donnie, seed 9: 0 of 460800 pixels differ; largest difference 0 of 255
+donnie, seed 2: 0 of 460800 pixels differ; largest difference 0 of 255

@@ -102,9 +102,18 @@ const radioOpen = (world: Readonly<World>, ctx: Ctx) => {
 };
 
 const stepRadio = (world: World, ctx: Ctx, tick: number) => {
-  const wanted = world.room.radio.pieceId;
+  // kit/13-SHOP.md:69 ("While it plays the radio is down") & kit/12-SOUND.md:86:
+  // while Donnie's tape plays, no radio piece is heard; when the tape stops or is ejected,
+  // room.ts advances the queue and the radio returns with its next piece.
+  const tapePlaying = world.shop.boomboxPlaying;
+  const wanted = tapePlaying ? null : world.room.radio.pieceId;
   const mine = indexOf(world).open.get(RADIO_KEY);
   if (mine && mine.id !== wanted) quiet(world, ctx, RADIO_KEY);
+  if (tapePlaying) {
+    for (const [key] of radioOpen(world, ctx)) {
+      if (key !== RADIO_KEY) quiet(world, ctx, key);
+    }
+  }
   // The radio's piece sounds once: where another system has written its row (the room, under a key of
   // its own), none is added. The piece starts where the radio is in it: the night's first, part way in.
   // THE ROW'S PLACE IS THE ROOM'S PLACE IN THE PIECE AND NOTHING MORE (the manager's call 191, M101,
@@ -137,7 +146,7 @@ const stepStatic = (world: World, ctx: Ctx, tick: number) => {
   const radioIds = ctx.config.music.radio.map((p) => p.id);
   const music = [...ix.open.values()].filter((o) => o.kind === "music");
   const piece = music.some((o) => radioIds.includes(o.id));
-  const tape = music.some((o) => !radioIds.includes(o.id));
+  const tape = world.shop.boomboxPlaying || music.some((o) => !radioIds.includes(o.id));
   const nextAt = world.room.radioQueue?.nextAt ?? 0;
   // In the gap: a piece has stopped, none plays, and the next is due later than one fade from now.
   const inGap = world.room.radio.pieceId === null && !piece && !tape && ix.musicStoppedAt >= 0 && tick < nextAt - fade;

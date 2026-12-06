@@ -1,13 +1,19 @@
 // The words of the note under the picture are the same, letter for letter, after their move from
 // src/capture/pagewords.ts to src/copy.ts (kit/05-ARCHITECTURE.md: every word the page shows lives in
-// src/copy.ts; the lead, Dec 2, 2026, 6:59 AM MT). The strings below were written out by the tree before
-// the move (agent/core 8435ded): the fixed sentences, and the line that says where the game stands at six
-// ticks of the whole hand of the gate (hand.whole, the config's seed; cards 1 and 4 marked at tick 4200).
+// src/copy.ts; the lead, Dec 2, 2026, 6:59 AM MT).
+// B643 (2) (Dec 5, 2026): No longer pins bare wall ticks 600..9000 (which break when a hand pose shifts
+// reach timing without losing any line). Instead pins:
+//   - tick 1 verbatim,
+//   - the complete ordered sequence of spoken lines through Hand 2's Vince fold (lineId, speaker, duration),
+//   - that at every spoken line's startTick + 5 the page's tableLine ends with that exact spoken text, and
+//   - the exact tableLine copy at chosen spoken lines' startTick + 5 and game-phase transitions.
+// Fails if any line is lost, added, changed, reordered, or changes duration, or if the page shows other words.
 import { describe, expect, it } from "vitest";
 import { tableLine } from "../src/capture/pagewords";
 import { startNight } from "../src/capture/worldtake";
 import { copy } from "../src/copy";
 import { config } from "../src/core/config";
+import { LINE } from "../src/talk/data";
 
 const BEFORE = {
   gameNote: "VR Poker: Phase 2. The whole game on plain stand-in shapes.",
@@ -16,19 +22,57 @@ const BEFORE = {
   autopilot: "A made-up player is playing.",
   stub: "mode=film is not built yet (it comes in a later phase). Showing the game instead.",
   over: "The night is over.",
-  lines: {
-    1: "Hand 1, ante | pot $0 | you $200 | Donnie: ante",
-    600: "Hand 1, ante | pot $0 | you $200 | Donnie: ante | Donnie: Yeah, the last guy touched the pot.",
-    // Tick 2400 changed with rulings B112, B133, B162 and B163 (Dec 2, 2026): the cards get their names at
-    // `deal_done`, Sal deals them from there, the twenty cards' time is waited after the names and not before
-    // them, and the line names no card until the player's fifth card lies still.
-    // Before: "Hand 1, deal | pot $40 | you $190 | Sal: finish deal". The other five lines are as they were.
-    2400: "Hand 1, deal | pot $40 | you $190 | Sal: open round",
-    4200: "Hand 1, draw | pot $40 | you $190 | [7h] 4h 2s [3h] 5h | You: draw",
-    6000: "Hand 1, showdown | pot $80 | you $190 | 7h 4h 10d 3h 5h | Donnie: show | Sal: Show 'em.",
-    9000: "Hand 2, before draw | pot $60 | you $170 | 4h Jh 10d 2c 7h | Sal: turn | Vince: Not this one.",
-  } as Record<number, string>,
+  tick1: "Hand 1, ante | pot $0 | you $200 | Donnie: ante",
+  dealOpen: "Hand 1, deal | pot $40 | you $190 | Sal: open round",
+  drawMarked: "Hand 1, draw | pot $40 | you $190 | [7h] 4h 2s [3h] 5h | You: draw",
+  atLinePlus5: {
+    "E1.20": "Hand 1, ante | pot $0 | you $200 | Donnie: ante | Donnie: Yeah, the last guy touched the pot.",
+    "A7.01": "Hand 1, showdown | pot $80 | you $190 | 7h 4h 10d 3h 5h | Donnie: show | Sal: Show 'em.",
+    "A6.73": "Hand 2, before draw | pot $60 | you $170 | 4h Jh 10d 2c 7h | Sal: turn | Vince: Not this one.",
+  } as Record<string, string>,
 };
+
+/** Exact ordered spoken lines of hand.whole (config.seed) through Hand 2's Vince fold (A6.73): [lineId, speaker, durationTicks]. */
+const EXPECTED_SPOKEN_SEQUENCE: readonly (readonly [string, string, number])[] = [
+  ["E1.14", "Sal", 308],
+  ["E1.19", "Vince", 96],
+  ["E1.20", "Donnie", 140],
+  ["E1.21", "Sal", 132],
+  ["E1.22", "Sal", 312],
+  ["E1.23", "Sal", 72],
+  ["E2.01", "Sal", 268],
+  ["D4.05", "Donnie", 148],
+  ["D4.03", "Vince", 84],
+  ["A2.01", "Sal", 116],
+  ["A6.08", "Donnie", 72],
+  ["E2.02", "Sal", 284],
+  ["B1.03", "Sal", 100],
+  ["A6.01", "Sal", 72],
+  ["A5.01", "Sal", 72],
+  ["A5.13", "Donnie", 72],
+  ["E2.04", "Sal", 368],
+  ["A5.26", "Sal", 80],
+  ["A5.09", "Vince", 72],
+  ["A5.22", "Sal", 76],
+  ["E2.05", "Sal", 236],
+  ["A6.23", "Donnie", 72],
+  ["A3.10", "Sal", 72],
+  ["B1.15", "Sal", 160],
+  ["A6.70", "Vince", 72],
+  ["A6.33", "Sal", 228],
+  ["A7.01", "Sal", 72],
+  ["A9.11", "Donnie", 72],
+  ["A9.07", "Sal", 72],
+  ["A7.13", "Sal", 136],
+  ["A1.06", "Sal", 168],
+  ["A1.10", "Sal", 132],
+  ["A2.07", "Sal", 156],
+  ["A6.27", "Donnie", 116],
+  ["E2.03", "Sal", 312],
+  ["B6.01", "Sal", 72],
+  ["B1.07", "Sal", 72],
+  ["A6.73", "Vince", 72],
+];
 
 describe("the note's words after their move to src/copy.ts", () => {
   it("the fixed sentences are the same letter for letter", () => {
@@ -43,14 +87,58 @@ describe("the note's words after their move to src/copy.ts", () => {
     });
   });
 
-  it("the line that says where the game stands is the same at six ticks of hand.whole", () => {
+  it("the line that says where the game stands keeps every spoken line in order and exact copy at line starts (B643)", () => {
     const night = startNight({ preset: "hand.whole", seed: config.seed });
-    const got: Record<number, string> = {};
-    for (let t = 1; t <= 9000; t++) {
+    const world = night.engine.world;
+    const seen = new Set<string>();
+    const sequence: [string, string, number][] = [];
+    const gotAtLinePlus5: Record<string, string> = {};
+    const pageWordMismatches: string[] = [];
+    let tick1 = "";
+    let dealOpen = "";
+    let drawMarked = "";
+    let stopTick = Infinity;
+
+    for (let t = 1; t <= 10500 && t <= stopTick; t++) {
       night.engine.step(1);
-      if (t in BEFORE.lines) got[t] = tableLine(night.engine.world, config.game.stackValue, t === 4200 ? [0, 3] : []);
+      const tl = tableLine(world, config.game.stackValue);
+      if (t === 1) tick1 = tl;
+      if (!dealOpen && tl === BEFORE.dealOpen) dealOpen = tl;
+      if (!drawMarked && tl.startsWith("Hand 1, draw | pot $40 | you $190 | ") && tl.includes("| You: draw")) {
+        drawMarked = tableLine(world, config.game.stackValue, [0, 3]);
+      }
+      for (const s of world.talk.speaking) {
+        if (s.what !== "line") continue;
+        const key = `${s.lineId}@${s.startTick}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          sequence.push([s.lineId, s.speaker, s.endTick - s.startTick]);
+          if (s.lineId === "A6.73" && stopTick === Infinity) {
+            // Stop right after A6.73's +5 tick sample so later lines do not depend on wall-clock cap.
+            stopTick = t + 10;
+          }
+        }
+        if (world.tick === s.startTick + 5) {
+          const spoken = LINE.get(s.lineId)?.spoken ?? "";
+          const cap = world.ui.captions.find((c) => c.lineId === s.lineId);
+          const expectedShown = cap ? cap.text.replace(/\s+/g, " ").trim() : spoken;
+          const suffix = `| ${s.speaker}: ${expectedShown}`;
+          if (!spoken.startsWith(expectedShown) || !tl.endsWith(suffix)) {
+            pageWordMismatches.push(`${s.lineId}@${world.tick}: expected suffix "${suffix}", got "${tl}"`);
+          }
+          if (s.lineId in BEFORE.atLinePlus5 && !(s.lineId in gotAtLinePlus5)) {
+            gotAtLinePlus5[s.lineId] = tl;
+          }
+        }
+      }
     }
-    expect(got).toEqual(BEFORE.lines);
+
+    expect(tick1).toBe(BEFORE.tick1);
+    expect(dealOpen).toBe(BEFORE.dealOpen);
+    expect(drawMarked).toBe(BEFORE.drawMarked);
+    expect(pageWordMismatches).toEqual([]);
+    expect(sequence).toEqual(EXPECTED_SPOKEN_SEQUENCE);
+    expect(gotAtLinePlus5).toEqual(BEFORE.atLinePlus5);
   }, 120000);
 
   it("the line names the player's cards only from the tick his fifth card has come to rest (B163)", () => {

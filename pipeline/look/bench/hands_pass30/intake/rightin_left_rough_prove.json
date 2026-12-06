@@ -1,0 +1,254 @@
+{
+ "was": "public/models/hands/left-hand.film.glb",
+ "now": "out_rightin/left-hand.rough.glb",
+ "side": "left",
+ "points": {
+  "was": 70694,
+  "now": 6811
+ },
+ "triangles": {
+  "was": 133910,
+  "now": 9820
+ },
+ "meshes": {
+  "was": 7,
+  "now": 2
+ },
+ "poses": [
+  {
+   "pose": "as the bones lie in the file",
+   "curl": null,
+   "pinch": null,
+   "around": null,
+   "newToNearestOld": {
+    "meanMm": 0.0864,
+    "p95Mm": 0.2802,
+    "mostMm": 0.8865
+   },
+   "over1p5Mm": {
+    "points": 0,
+    "byGroup": {}
+   },
+   "over2Mm": 0
+  },
+  {
+   "pose": "the fan of five",
+   "curl": [
+    0.24,
+    0.258,
+    0.325,
+    0.75,
+    0.8
+   ],
+   "pinch": 0,
+   "around": 0,
+   "edgesStretched": {
+    "was": {
+     "edges": 204554,
+     "longerByOver2Mm": 161,
+     "mostMm": 4.416
+    },
+    "now": {
+     "edges": 16564,
+     "longerByOver2Mm": 438,
+     "mostMm": 8.225
+    }
+   },
+   "newToNearestOld": {
+    "meanMm": 0.1046,
+    "p95Mm": 0.3899,
+    "mostMm": 1.1696
+   },
+   "over1p5Mm": {
+    "points": 0,
+    "byGroup": {}
+   },
+   "over2Mm": 0,
+   "gapsMm": {
+    "thumb pad": {
+     "was": 0.274,
+     "now": 0.523,
+     "moved": 0.249
+    },
+    "thumb root": {
+     "was": -1.998,
+     "now": -1.992,
+     "moved": 0.006
+    },
+    "index": {
+     "was": -2,
+     "now": -1.997,
+     "moved": 0.003
+    },
+    "middle": {
+     "was": -1.992,
+     "now": -1.681,
+     "moved": 0.311
+    },
+    "ring": {
+     "was": -1.998,
+     "now": -1.987,
+     "moved": 0.011
+    },
+    "little": {
+     "was": 0.123,
+     "now": 0.986,
+     "moved": 0.863
+    },
+    "palm": {
+     "was": -1.999,
+     "now": -1.944,
+     "moved": 0.055
+    }
+   }
+  },
+  {
+   "pose": "a glass, wrapped",
+   "curl": [
+    0.21849999999999997,
+    0.27075,
+    0.2945,
+    0.27075,
+    0.23274999999999998
+   ],
+   "pinch": 0,
+   "around": 1,
+   "edgesStretched": {
+    "was": {
+     "edges": 204554,
+     "longerByOver2Mm": 106,
+     "mostMm": 8.572
+    },
+    "now": {
+     "edges": 16564,
+     "longerByOver2Mm": 724,
+     "mostMm": 19.774
+    }
+   },
+   "newToNearestOld": {
+    "meanMm": 0.1402,
+    "p95Mm": 0.61,
+    "mostMm": 3.2186
+   },
+   "over1p5Mm": {
+    "points": 61,
+    "byGroup": {
+     "thumb root": 9,
+     "palm": 52
+    }
+   },
+   "over2Mm": 25,
+   "gapsMm": {
+    "thumb pad": {
+     "was": 0.146,
+     "now": 0.374,
+     "moved": 0.228
+    },
+    "thumb root": {
+     "was": -1.807,
+     "now": -1.681,
+     "moved": 0.126
+    },
+    "index": {
+     "was": 0.117,
+     "now": 0.264,
+     "moved": 0.147
+    },
+    "middle": {
+     "was": -0.054,
+     "now": 0.256,
+     "moved": 0.31
+    },
+    "ring": {
+     "was": 0.379,
+     "now": 0.431,
+     "moved": 0.052
+    },
+    "little": {
+     "was": 1.22,
+     "now": 1.301,
+     "moved": 0.081
+    },
+    "palm": {
+     "was": 2.113,
+     "now": 2.149,
+     "moved": 0.036
+    }
+   }
+  },
+  {
+   "pose": "a chip, pinched",
+   "curl": [
+    0.46,
+    0.52,
+    0.9,
+    0.9,
+    0.9
+   ],
+   "pinch": 0,
+   "around": 0,
+   "edgesStretched": {
+    "was": {
+     "edges": 204554,
+     "longerByOver2Mm": 428,
+     "mostMm": 8.064
+    },
+    "now": {
+     "edges": 16564,
+     "longerByOver2Mm": 817,
+     "mostMm": 11.386
+    }
+   },
+   "newToNearestOld": {
+    "meanMm": 0.1177,
+    "p95Mm": 0.5018,
+    "mostMm": 1.4348
+   },
+   "over1p5Mm": {
+    "points": 0,
+    "byGroup": {}
+   },
+   "over2Mm": 0,
+   "gapsMm": {
+    "thumb pad": {
+     "was": 2.518,
+     "now": 2.685,
+     "moved": 0.167
+    },
+    "thumb root": {
+     "was": 16.332,
+     "now": 17.402,
+     "moved": 1.07
+    },
+    "index": {
+     "was": -1.697,
+     "now": -1.54,
+     "moved": 0.157
+    },
+    "middle": {
+     "was": -1.651,
+     "now": -1.626,
+     "moved": 0.025
+    },
+    "ring": {
+     "was": 19.221,
+     "now": 19.376,
+     "moved": 0.155
+    },
+    "little": {
+     "was": 45.216,
+     "now": 45.2,
+     "moved": -0.016
+    },
+    "palm": {
+     "was": 23.796,
+     "now": 25.042,
+     "moved": 1.246
+    }
+   }
+  }
+ ],
+ "mostPointByPointMm": null,
+ "mostGapMoveMm": 0.863,
+ "pointsOver2MmOverThePoses": 25
+}

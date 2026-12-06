@@ -7,7 +7,7 @@ import { clockNumbers, config, type ShowcaseConfig } from "../../../core/config"
 import { valueAt } from "../../../core/random";
 import type { ManState } from "../../../core/world";
 import type { ManName, SeatName } from "../../../game/events";
-import { actionOf, PLAIN_MOVE, type Key, type Reach } from "./actions";
+import { PLAIN_MOVE, safeActionOf, type Key, type Reach } from "./actions";
 import type { Character } from "./character";
 import { LINE, placeOf, ROWS } from "../../table/layout";
 import { FAN, holdPointOf } from "../../table/cards";
@@ -233,6 +233,11 @@ const blendCut = (a: V3, b: V3, u: number): V3 => {
 };
 /** STAND-IN number of the acting: the longest the first move after a cut is spread over, seconds. */
 export const CUT_MOVE_MOST_SECONDS = PLAIN_MOVE * 3;
+/**
+ * Peak travel speed (m/s) of a held thing carried home after a cut (ruling B237): bounds a single
+ * puppet step so a mid-sip cut returns Sal's glass smoothly instead of jumping >200 mm in one step.
+ */
+const CARRY_MAX_SPEED_MPS = 0.22;
 
 interface Said {
   at: number;
@@ -260,10 +265,11 @@ const tracksOf = (keys: Key[]): Record<string, Said[]> => {
 
 const keyCache = new Map<string, Key[]>();
 export const keysOf = (ch: Character, action: string, variant: number, args: readonly (string | number)[]): Key[] => {
-  const id = `${ch.name}|${action}|${variant}|${args.join(",")}`;
+  const safeVariant = Number.isFinite(variant) ? Math.max(0, Math.trunc(variant)) : 0;
+  const id = `${ch.name}|${action}|${safeVariant}|${args.join(",")}`;
   let keys = keyCache.get(id);
   if (!keys) {
-    keys = [...actionOf(action).keys(variant, args, ch)].sort((a, b) => a.at - b.at);
+    keys = [...safeActionOf(action).keys(safeVariant, args, ch)].sort((a, b) => a.at - b.at);
     if (keyCache.size > 4000) keyCache.clear();
     keyCache.set(id, keys);
   }
@@ -291,18 +297,26 @@ export interface Told {
 
 const restOf = (s: ManState): { L: Reach; R: Reach; holdL: string | null } => ({ L: { to: s.cards === "held" ? "fan" : "restL" }, R: { to: "restR" }, holdL: s.cards === "held" ? "cards" : null });
 
+const isFiniteV3 = (v: readonly number[] | null | undefined): v is V3 =>
+  !!v && v.length >= 3 && Number.isFinite(v[0]) && Number.isFinite(v[1]) && Number.isFinite(v[2]);
+
 /** The action's poses at a tick (the tick is taken as it is; the caller steps it). */
 export const toldAt = (s: ManState, tick: number, ch: Character, c: ShowcaseConfig = config): Told => {
   const hz = c.clock.tickHz;
   const fr = frameOf(ch.name, c);
   const sz = sizesOf(ch, c);
   const keys = keysOf(ch, s.action, s.variant, s.args);
-  const dur = Math.max(1, s.actionUntil - s.actionSince) / hz;
-  const t = Math.max(0, tick - s.actionSince) / hz;
+  const safeTick = Number.isFinite(tick) ? tick : 0;
+  const actionSince = Number.isFinite(s.actionSince) ? s.actionSince : 0;
+  const actionUntil = Number.isFinite(s.actionUntil) ? s.actionUntil : actionSince;
+  const span = actionUntil - actionSince;
+  const dur = (Number.isFinite(span) ? Math.max(1, Math.min(1e9, span)) : 1) / hz;
+  const elapsed = safeTick - actionSince;
+  const t = (Number.isFinite(elapsed) ? Math.max(0, Math.min(1e9, elapsed)) : 0) / hz;
   const plain = PLAIN_MOVE * ch.tempo;
   const rest = restOf(s);
-  const has = s.from.length >= 12;
-  const kind = actionOf(s.action).kind;
+  const has = s.from.length >= 12 && s.from.every(Number.isFinite);
+  const kind = safeActionOf(s.action).kind;
 
   // The keys that say a number, by its name: read off the keys once for each list of keys.
   const said = tracksOf(keys);
@@ -376,7 +390,11 @@ export const toldAt = (s: ManState, tick: number, ch: Character, c: ShowcaseConf
   };
   const carried: Told["carried"] = [];
   for (const c of s.carried ?? []) {
-    const u = t / Math.max(plain, Math.min(firstStop(c.hand), CUT_MOVE_MOST_SECONDS));
+    const baseSpan = Math.max(plain, Math.min(firstStop(c.hand), CUT_MOVE_MOST_SECONDS));
+    const home = homeOf(c.what, c.hand, s, ch, fr, sz, tr, tr.head);
+    const dist = len(sub(home, [c.from[0], c.from[1], c.from[2]]));
+    const span = Math.max(baseSpan, dist / CARRY_MAX_SPEED_MPS);
+    const u = t / span;
     if (u < 1 && holdL !== c.what && holdR !== c.what) carried.push({ what: c.what, hand: c.hand, from: [c.from[0], c.from[1], c.from[2]], u });
   }
   return { L: hand("L"), R: hand("R"), body, face, holdL, holdR, carried };
@@ -455,8 +473,10 @@ export const poseOf = (s: ManState, tick: number, seed: number, ch: Character, c
   const clock = clockNumbers(c);
   const k = clock.tickHz / clock.puppetStepHz;
   const kf = clock.tickHz / clock.faceStepHz;
-  const step = Math.floor(tick / k);
-  const fstep = Math.floor(tick / kf);
+  const safeTick = Number.isFinite(tick) ? Math.max(-1e12, Math.min(1e12, tick)) : 0;
+  const safeSeed = Number.isFinite(seed) ? seed : 0;
+  const step = Math.floor(safeTick / k);
+  const fstep = Math.floor(safeTick / kf);
   const bt = step * k;
   const ft = fstep * kf;
   const hz = clock.tickHz;
@@ -469,18 +489,18 @@ export const poseOf = (s: ManState, tick: number, seed: number, ch: Character, c
   // The idle life, laid on top: a shift of weight now and then, the breath, a restless knee.
   const slot = Math.max(1, Math.round(ch.idle.shiftSeconds * hz));
   const shiftAt = (n: number): [number, number, number] => [
-    (valueAt(seed, me, 11, n) - 0.5) * 2 * ch.idle.shiftSize,
-    (valueAt(seed, me, 12, n) - 0.5) * 1.6 * ch.idle.shiftSize,
-    (valueAt(seed, me, 13, n) - 0.5) * ch.idle.shiftSize,
+    (valueAt(safeSeed, me, 11, n) - 0.5) * 2 * ch.idle.shiftSize,
+    (valueAt(safeSeed, me, 12, n) - 0.5) * 1.6 * ch.idle.shiftSize,
+    (valueAt(safeSeed, me, 13, n) - 0.5) * ch.idle.shiftSize,
   ];
   const n = Math.floor(bt / slot);
-  const begins = n * slot + Math.floor(valueAt(seed, me, 14, n) * 0.5 * slot);
+  const begins = n * slot + Math.floor(valueAt(safeSeed, me, 14, n) * 0.5 * slot);
   const u = (bt - begins) / (0.25 * ch.tempo * hz);
   const a = shiftAt(n - 1);
   const b = shiftAt(n);
   const shift = bt < begins ? a : ([0, 1, 2].map((i) => lerp(a[i], b[i], settle(u))) as [number, number, number]);
   const breath = Math.sin((2 * Math.PI * bt) / (ch.idle.breathSeconds * hz));
-  const restless = ch.idle.bounceM > 0 && !quiet && valueAt(seed, me, 15, Math.floor(bt / (2.5 * hz))) < 0.6;
+  const restless = ch.idle.bounceM > 0 && !quiet && valueAt(safeSeed, me, 15, Math.floor(bt / (2.5 * hz))) < 0.6;
   const bounce = restless ? (step % 2 ? ch.idle.bounceM : -ch.idle.bounceM) : 0;
 
   let lean = told.body.lean + shift[2];
@@ -523,13 +543,13 @@ export const poseOf = (s: ManState, tick: number, seed: number, ch: Character, c
   const eyeAim = aim(lookF.eyePoint);
   const dart = Math.max(1, Math.round(ch.idle.dartSeconds * hz));
   const dn = Math.floor(ft / dart);
-  const eyeYaw = clamp(eyeAim.yaw, headYaw - 0.6, headYaw + 0.6) + (valueAt(seed, me, 21, dn) - 0.5) * 0.05;
-  const eyePitch = clamp(eyeAim.pitch, headPitch - 0.45, headPitch + 0.45) + (valueAt(seed, me, 22, dn) - 0.5) * 0.03;
+  const eyeYaw = clamp(eyeAim.yaw, headYaw - 0.6, headYaw + 0.6) + (valueAt(safeSeed, me, 21, dn) - 0.5) * 0.05;
+  const eyePitch = clamp(eyeAim.pitch, headPitch - 0.45, headPitch + 0.45) + (valueAt(safeSeed, me, 22, dn) - 0.5) * 0.03;
   const eyes = dirOf(eyeYaw, eyePitch);
 
   const blinkSlot = Math.max(2, Math.round((ch.idle.blinkSeconds * hz) / kf));
   const bn = Math.floor(fstep / blinkSlot);
-  const blinkAt = Math.floor(valueAt(seed, me, 23, bn) * (blinkSlot - 2));
+  const blinkAt = Math.floor(valueAt(safeSeed, me, 23, bn) * (blinkSlot - 2));
   const inSlot = fstep - bn * blinkSlot;
   const blink = inSlot === blinkAt || inSlot === blinkAt + 1 ? 1 : 0;
 
@@ -537,10 +557,10 @@ export const poseOf = (s: ManState, tick: number, seed: number, ch: Character, c
   // closed again within one step when the line is cut (the state then holds no line).
   const face = toldAt(s, ft, ch, c).face;
   let open = face.open;
-  if (s.lineId !== null && ft >= s.lineSince && ft < s.lineUntil - kf) {
+  if (s.lineId !== null && Number.isFinite(s.lineSince) && Number.isFinite(s.lineUntil) && ft >= s.lineSince && ft < s.lineUntil - kf) {
     const since = Math.floor((ft - s.lineSince) / kf);
     const syllable = Math.floor(since / 3);
-    const loud = valueAt(seed, me, 31, s.lineSince, syllable);
+    const loud = valueAt(safeSeed, me, 31, s.lineSince, syllable);
     const shape = [0.45, 1, 0.2][since % 3];
     const talk = since === 0 || loud < 0.14 ? 0 : shape * (0.35 + 0.65 * loud);
     open = Math.max(open, talk);
@@ -552,7 +572,7 @@ export const poseOf = (s: ManState, tick: number, seed: number, ch: Character, c
   if (ch.name === "Vince") mouthThing = s.tells.includes("vince_toothpick_stops") ? 0 : [-0.5, -0.2, 0.2, 0.5, 0.2, -0.2][Math.floor(fstep / 2) % 6];
 
   const mouth = add(tr.head, mul(norm(add(facing, [0, -0.45, 0])), sz.head * 0.98));
-  const carried = told.carried.map((c) => ({ what: c.what, hand: c.hand, at: tidy3(blendCut(c.from, homeOf(c.what, c.hand, s, ch, fr, sz, tr, mouth), c.u)) }));
+  const carried = told.carried.map((c) => ({ what: c.what, hand: c.hand, at: tidy3(lerp3(c.from, homeOf(c.what, c.hand, s, ch, fr, sz, tr, mouth), clamp(c.u, 0, 1))) }));
   return {
     man: ch.name,
     step,
@@ -591,15 +611,19 @@ export const poseOf = (s: ManState, tick: number, seed: number, ch: Character, c
  * 2 the eyes go at once and the head comes late.
  */
 function lookAt(s: ManState, t: number, k: number, fr: Frame, sz: Sizes): { headPoint: V3; eyePoint: V3; shoulders: number } {
-  const steps = Math.max(0, (t - s.lookSince) / k);
+  const safeT = Number.isFinite(t) ? t : 0;
+  const steps = Number.isFinite(s.lookSince) ? Math.max(0, (safeT - s.lookSince) / k) : 100;
   const v = s.lookVariant;
   const headU = v === 1 ? steps / 4 : v === 2 ? (steps - 3) / 3 : steps / 3;
   const eyeU = v === 1 ? steps / 4 : steps >= 1 ? 1 : 0;
   // The stand-in starts from its own from-point (`lookFromStand`: where its head aimed when the look began).
   // `lookFromPoint` is the faces' head, which turns slower; it is read only where a slice has no `lookFromStand`.
-  const from = s.lookFromStand ?? s.lookFromPoint;
-  const headPoint = lerp3(from, s.lookPoint, settle(clamp(headU, 0, 1)));
-  const eyePoint = lerp3(from, s.lookPoint, clamp(eyeU, 0, 1));
+  const fallback: V3 = [0, sz.hipY + sz.trunk + sz.neck - 0.15, 0];
+  const rawFrom = s.lookFromStand ?? s.lookFromPoint;
+  const from = isFiniteV3(rawFrom) ? rawFrom : fallback;
+  const target = isFiniteV3(s.lookPoint) ? s.lookPoint : fallback;
+  const headPoint = lerp3(from, target, settle(clamp(headU, 0, 1)));
+  const eyePoint = lerp3(from, target, clamp(eyeU, 0, 1));
   let shoulders = 0;
   if (v === 1) {
     const head: V3 = [fr.seat[0], sz.hipY + sz.trunk + sz.neck, fr.seat[2]];
@@ -611,10 +635,15 @@ function lookAt(s: ManState, t: number, k: number, fr: Frame, sz: Sizes): { head
 
 /** Where his head aims right now, between the look before and the look he holds. */
 export const headPointNow = (s: ManState, tick: number, k: number): V3 => {
-  const steps = Math.max(0, (Math.floor(tick / k) * k - s.lookSince) / k);
+  const safeTick = Number.isFinite(tick) ? tick : 0;
+  const steps = Number.isFinite(s.lookSince) ? Math.max(0, (Math.floor(safeTick / k) * k - s.lookSince) / k) : 100;
   const v = s.lookVariant;
   const u = v === 1 ? steps / 4 : v === 2 ? (steps - 3) / 3 : steps / 3;
-  return lerp3(s.lookFromStand ?? s.lookFromPoint, s.lookPoint, settle(clamp(u, 0, 1)));
+  const fallback: V3 = [0, 1.0, 0];
+  const rawFrom = s.lookFromStand ?? s.lookFromPoint;
+  const from = isFiniteV3(rawFrom) ? rawFrom : fallback;
+  const target = isFiniteV3(s.lookPoint) ? s.lookPoint : fallback;
+  return lerp3(from, target, settle(clamp(u, 0, 1)));
 };
 /** His trunk sitting plainly: for places on his own body when no pose is at hand. */
 export const trunkAtRest = (ch: Character, c: ShowcaseConfig = config) => trunkOf(frameOf(ch.name, c), sizesOf(ch, c), 0, 0, 0, 0, 0, 0);

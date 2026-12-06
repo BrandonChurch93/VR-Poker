@@ -1,0 +1,79 @@
+{
+  "made": "Dec 4, 2026, 11:09 PM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "5297bc02262d2144c287cf84a708e0b025fd541c",
+  "configSha256": "0eb53dc9db28b31d88f86efde4ccb6275a0dde0fed9a247ad34a9f5d13a31b00",
+  "lookSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "what": "the same frame from the place of the player's eyes through a narrow lens, to read the card",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.8999999999999999
+    ],
+    "aim": [
+      -0.075,
+      0.99,
+      0.47
+    ],
+    "fov": 26
+  },
+  "frame": 165,
+  "take": {
+    "preset": "shop.card.held",
+    "ticks": 330,
+    "sha256": "e788c6d6f4d603c1a27a8730b8af74f97547af9e3cf5e2ba0264be12e0c1ca6a",
+    "script": [
+      {
+        "tick": 200,
+        "presses": [
+          "shop.category:Fun and games"
+        ]
+      }
+    ]
+  },
+  "worldShop": {
+    "cardOpen": true,
+    "card": {
+      "view": "grid",
+      "category": "Fun and games",
+      "selected": null,
+      "hovered": null,
+      "focus": null,
+      "dollars": 200
+    }
+  },
+  "cardHeldBy": "left",
+  "cardDrawnAt": {
+    "shown": true,
+    "centre": [
+      -0.075,
+      0.99,
+      0.47
+    ],
+    "scale": 1
+  },
+  "leftWrist": [
+    -0.0493082,
+    0.8397277,
+    0.466842
+  ],
+  "loadSeconds": 4.66,
+  "drawSeconds": 1.53
+}

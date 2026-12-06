@@ -1,0 +1,54 @@
+{
+  "what": "the bought things in the room at once on whole nights played by name (night.first, capture, autoplay)",
+  "commit": "9d1a6273e2504a1f534597ffa6ad2b6d5200bd1e",
+  "changes": 0,
+  "seeds": [
+    2,
+    5,
+    9
+  ],
+  "nights": [
+    {
+      "seed": 2,
+      "ticks": 67059,
+      "over": true,
+      "hands": 13,
+      "mostBoughtThingsInTheRoom": 0,
+      "firstTickOfIt": -1,
+      "thingsThen": [],
+      "mostRowsOfShopBought": 0,
+      "firstTickOfThat": -1,
+      "ordersSeen": 0,
+      "cardOpenTicks": 0,
+      "shopPresses": {}
+    },
+    {
+      "seed": 5,
+      "ticks": 93156,
+      "over": true,
+      "hands": 18,
+      "mostBoughtThingsInTheRoom": 0,
+      "firstTickOfIt": -1,
+      "thingsThen": [],
+      "mostRowsOfShopBought": 0,
+      "firstTickOfThat": -1,
+      "ordersSeen": 0,
+      "cardOpenTicks": 0,
+      "shopPresses": {}
+    },
+    {
+      "seed": 9,
+      "ticks": 138154,
+      "over": true,
+      "hands": 24,
+      "mostBoughtThingsInTheRoom": 0,
+      "firstTickOfIt": -1,
+      "thingsThen": [],
+      "mostRowsOfShopBought": 0,
+      "firstTickOfThat": -1,
+      "ordersSeen": 0,
+      "cardOpenTicks": 0,
+      "shopPresses": {}
+    }
+  ]
+}

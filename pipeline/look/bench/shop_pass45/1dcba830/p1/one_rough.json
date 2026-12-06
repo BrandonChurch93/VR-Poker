@@ -1,0 +1,73 @@
+{
+ "commit": "1dcba830ab9a7985c61e984828c014e196f23191",
+ "what": "several bought things in the room at once, from the seat",
+ "tier": "rough",
+ "format": {
+  "width": 1280,
+  "height": 720
+ },
+ "seed": 1987,
+ "preset": "shop.camera",
+ "script": [],
+ "frame": 560,
+ "tick": 1120,
+ "takeSha256": "8a8f8c55e998f2d20a3cee461935b290d015570e037a15f4fc6315df6fdec541",
+ "asked": [
+  "camera"
+ ],
+ "refused": null,
+ "oneShadowAsked": "(the flag of src/shop/roughthing.ts)",
+ "lamp": {
+  "on": true,
+  "level": 1,
+  "pulls": 0
+ },
+ "stoodByTheTool": [],
+ "wholeFrame": {
+  "draws": 117,
+  "triangles": 204854
+ },
+ "shopWithNoThingInView": {
+  "draws": 1,
+  "triangles": 248
+ },
+ "oneShadowShape": {
+  "things": 1,
+  "triangles": 248,
+  "made": 1,
+  "layersMask": 1,
+  "visible": true
+ },
+ "shapesOfBoughtThingsCastingByThemselves": 0,
+ "shop": {
+  "draws": 3,
+  "triangles": 508,
+  "inShadowPass": 1,
+  "withoutShadow": 2
+ },
+ "boughtThingsAlone": {
+  "draws": 1,
+  "triangles": 248
+ },
+ "shapesOfTheShop": 3,
+ "shapesOfBoughtThings": 1,
+ "thingsSeen": 1,
+ "things": [
+  {
+   "thing": "bought.1",
+   "item": "camera",
+   "shapes": 1,
+   "casting": 0,
+   "seeThrough": 0,
+   "triangles": 248,
+   "draws": 1,
+   "mainPass": 1,
+   "inShadowPass": 0,
+   "at": [
+    0.21,
+    0.74,
+    0.108
+   ]
+  }
+ ]
+}

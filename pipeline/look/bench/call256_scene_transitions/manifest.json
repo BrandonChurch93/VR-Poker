@@ -1,0 +1,22 @@
+{
+  "call": 256,
+  "sheet": "pipeline/look/bench/call256_scene_transitions/call256_transitions_sheet.jpg",
+  "width": 2320,
+  "height": 1038,
+  "idleRestDiffVsCall255": {
+    "changedPixels": 0,
+    "totalPixels": 921600,
+    "changedPct": 0.0,
+    "maxChannelDiff": 0
+  },
+  "panels": [
+    "idle_rest",
+    "deal_blend_mid",
+    "bet_to_win_mid",
+    "post_seq_return_idle",
+    "sip_interrupt_glide",
+    "double_interrupt_glide",
+    "deal_speech_gaze",
+    "laugh_speech_gaze"
+  ]
+}

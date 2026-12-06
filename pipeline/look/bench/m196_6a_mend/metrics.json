@@ -1,0 +1,465 @@
+{
+  "commit": "09cdc1e2",
+  "m196_mend_commit": "220752a8",
+  "main_baseline_commit": "ed21a467",
+  "size": [
+    2720,
+    1530
+  ],
+  "npm_test_summary": {
+    "files_passed": 189,
+    "files_skipped": 3,
+    "files_failed": 0,
+    "tests_passed": 1924,
+    "tests_skipped": 38,
+    "tests_failed": 0
+  },
+  "boxes_24": [
+    {
+      "name": "v1_upper_back_wall_left",
+      "view": "v1",
+      "box": [
+        500,
+        120,
+        720,
+        260
+      ],
+      "v1_ref_L": 37.8,
+      "main_L": 28.57,
+      "after_film_L": 26.48,
+      "delta_after_vs_ref": -11.32,
+      "delta_after_vs_main": -2.09
+    },
+    {
+      "name": "v1_upper_back_wall_mid",
+      "view": "v1",
+      "box": [
+        1050,
+        150,
+        1220,
+        270
+      ],
+      "v1_ref_L": 50.06,
+      "main_L": 53.63,
+      "after_film_L": 53.34,
+      "delta_after_vs_ref": 3.27,
+      "delta_after_vs_main": -0.29
+    },
+    {
+      "name": "v1_upper_back_wall_right",
+      "view": "v1",
+      "box": [
+        1950,
+        150,
+        2200,
+        290
+      ],
+      "v1_ref_L": 50.89,
+      "main_L": 50.34,
+      "after_film_L": 50.4,
+      "delta_after_vs_ref": -0.5,
+      "delta_after_vs_main": 0.06
+    },
+    {
+      "name": "v1_back_wall_under_dartboard",
+      "view": "v1",
+      "box": [
+        1035,
+        375,
+        1105,
+        585
+      ],
+      "v1_ref_L": 42.48,
+      "main_L": 12.03,
+      "after_film_L": 41.51,
+      "delta_after_vs_ref": -0.96,
+      "delta_after_vs_main": 29.48
+    },
+    {
+      "name": "v1_crate_upper_back",
+      "view": "v1",
+      "box": [
+        840,
+        360,
+        1000,
+        425
+      ],
+      "v1_ref_L": 28.73,
+      "main_L": 33.67,
+      "after_film_L": 31.0,
+      "delta_after_vs_ref": 2.27,
+      "delta_after_vs_main": -2.67
+    },
+    {
+      "name": "v1_crate_front_col",
+      "view": "v1",
+      "box": [
+        700,
+        450,
+        800,
+        600
+      ],
+      "v1_ref_L": 26.01,
+      "main_L": 23.16,
+      "after_film_L": 23.87,
+      "delta_after_vs_ref": -2.14,
+      "delta_after_vs_main": 0.7
+    },
+    {
+      "name": "v1_crate_right_slot",
+      "view": "v1",
+      "box": [
+        1108,
+        600,
+        1132,
+        790
+      ],
+      "v1_ref_L": 27.76,
+      "main_L": 22.22,
+      "after_film_L": 44.27,
+      "delta_after_vs_ref": 16.51,
+      "delta_after_vs_main": 22.06
+    },
+    {
+      "name": "v1_keg_top_under_band",
+      "view": "v1",
+      "box": [
+        880,
+        655,
+        1010,
+        740
+      ],
+      "v1_ref_L": 34.29,
+      "main_L": 46.25,
+      "after_film_L": 43.6,
+      "delta_after_vs_ref": 9.31,
+      "delta_after_vs_main": -2.65
+    },
+    {
+      "name": "v1_keg_left_stack",
+      "view": "v1",
+      "box": [
+        750,
+        800,
+        850,
+        910
+      ],
+      "v1_ref_L": 39.49,
+      "main_L": 39.43,
+      "after_film_L": 39.91,
+      "delta_after_vs_ref": 0.42,
+      "delta_after_vs_main": 0.48
+    },
+    {
+      "name": "v1_radio_face",
+      "view": "v1",
+      "box": [
+        765,
+        712,
+        815,
+        760
+      ],
+      "v1_ref_L": 50.52,
+      "main_L": 55.45,
+      "after_film_L": 58.16,
+      "delta_after_vs_ref": 7.64,
+      "delta_after_vs_main": 2.71
+    },
+    {
+      "name": "v1_radio_dial",
+      "view": "v1",
+      "box": [
+        840,
+        731,
+        855,
+        747
+      ],
+      "v1_ref_L": 23.77,
+      "main_L": 28.66,
+      "after_film_L": 40.99,
+      "delta_after_vs_ref": 17.22,
+      "delta_after_vs_main": 12.33
+    },
+    {
+      "name": "v1_door_head_band",
+      "view": "v1",
+      "box": [
+        1560,
+        215,
+        1870,
+        250
+      ],
+      "v1_ref_L": 42.97,
+      "main_L": 39.12,
+      "after_film_L": 38.43,
+      "delta_after_vs_ref": -4.54,
+      "delta_after_vs_main": -0.69
+    },
+    {
+      "name": "v1_door_jamb_left",
+      "view": "v1",
+      "box": [
+        1540,
+        450,
+        1575,
+        750
+      ],
+      "v1_ref_L": 39.51,
+      "main_L": 26.1,
+      "after_film_L": 22.71,
+      "delta_after_vs_ref": -16.8,
+      "delta_after_vs_main": -3.4
+    },
+    {
+      "name": "v1_beads_mid",
+      "view": "v1",
+      "box": [
+        1660,
+        450,
+        1820,
+        600
+      ],
+      "v1_ref_L": 47.61,
+      "main_L": 45.41,
+      "after_film_L": 45.01,
+      "delta_after_vs_ref": -2.6,
+      "delta_after_vs_main": -0.41
+    },
+    {
+      "name": "v1_phone_body",
+      "view": "v1",
+      "box": [
+        2120,
+        490,
+        2240,
+        630
+      ],
+      "v1_ref_L": 54.31,
+      "main_L": 30.47,
+      "after_film_L": 30.75,
+      "delta_after_vs_ref": -23.56,
+      "delta_after_vs_main": 0.28
+    },
+    {
+      "name": "v1_lamp_shade_green",
+      "view": "v1",
+      "box": [
+        1280,
+        50,
+        1460,
+        130
+      ],
+      "v1_ref_L": 75.56,
+      "main_L": 93.28,
+      "after_film_L": 93.23,
+      "delta_after_vs_ref": 17.67,
+      "delta_after_vs_main": -0.05
+    },
+    {
+      "name": "v2_right_wall_lit",
+      "view": "v2",
+      "box": [
+        1100,
+        450,
+        1400,
+        650
+      ],
+      "v1_ref_L": 35.41,
+      "main_L": 17.38,
+      "after_film_L": 17.44,
+      "delta_after_vs_ref": -17.97,
+      "delta_after_vs_main": 0.05
+    },
+    {
+      "name": "v2_right_wall_upper",
+      "view": "v2",
+      "box": [
+        900,
+        180,
+        1200,
+        340
+      ],
+      "v1_ref_L": 36.78,
+      "main_L": 37.77,
+      "after_film_L": 37.82,
+      "delta_after_vs_ref": 1.04,
+      "delta_after_vs_main": 0.05
+    },
+    {
+      "name": "v2_floor_open",
+      "view": "v2",
+      "box": [
+        800,
+        1150,
+        1150,
+        1350
+      ],
+      "v1_ref_L": 35.02,
+      "main_L": 11.47,
+      "after_film_L": 11.48,
+      "delta_after_vs_ref": -23.55,
+      "delta_after_vs_main": 0.0
+    },
+    {
+      "name": "v2_floor_near_wall",
+      "view": "v2",
+      "box": [
+        1400,
+        1050,
+        1700,
+        1200
+      ],
+      "v1_ref_L": 30.28,
+      "main_L": 37.47,
+      "after_film_L": 37.46,
+      "delta_after_vs_ref": 7.18,
+      "delta_after_vs_main": -0.0
+    },
+    {
+      "name": "v3_left_wall_mid",
+      "view": "v3",
+      "box": [
+        1100,
+        450,
+        1400,
+        650
+      ],
+      "v1_ref_L": 35.88,
+      "main_L": 66.35,
+      "after_film_L": 66.43,
+      "delta_after_vs_ref": 30.55,
+      "delta_after_vs_main": 0.09
+    },
+    {
+      "name": "v3_left_wall_upper",
+      "view": "v3",
+      "box": [
+        1200,
+        180,
+        1500,
+        340
+      ],
+      "v1_ref_L": 34.77,
+      "main_L": 37.54,
+      "after_film_L": 37.71,
+      "delta_after_vs_ref": 2.94,
+      "delta_after_vs_main": 0.17
+    },
+    {
+      "name": "v3_floor_open",
+      "view": "v3",
+      "box": [
+        1300,
+        1150,
+        1700,
+        1350
+      ],
+      "v1_ref_L": 30.53,
+      "main_L": 15.58,
+      "after_film_L": 15.63,
+      "delta_after_vs_ref": -14.9,
+      "delta_after_vs_main": 0.05
+    },
+    {
+      "name": "v3_shelf_bottles",
+      "view": "v3",
+      "box": [
+        1350,
+        420,
+        1650,
+        560
+      ],
+      "v1_ref_L": 29.59,
+      "main_L": 56.61,
+      "after_film_L": 56.7,
+      "delta_after_vs_ref": 27.11,
+      "delta_after_vs_main": 0.09
+    }
+  ],
+  "pure_black_le2": [
+    {
+      "name": "Strip 1",
+      "box": [
+        1037,
+        382,
+        1090,
+        573
+      ],
+      "pixels": 10123,
+      "v1_ref_le2": 0,
+      "main_film_le2": 7022,
+      "after_film_le2": 0,
+      "after_rough_le2": 17
+    },
+    {
+      "name": "Under dartboard",
+      "box": [
+        1035,
+        375,
+        1105,
+        585
+      ],
+      "pixels": 14700,
+      "v1_ref_le2": 0,
+      "main_film_le2": 7030,
+      "after_film_le2": 0,
+      "after_rough_le2": 54
+    },
+    {
+      "name": "Strip 2",
+      "box": [
+        1040,
+        614,
+        1073,
+        752
+      ],
+      "pixels": 4554,
+      "v1_ref_le2": 0,
+      "main_film_le2": 2098,
+      "after_film_le2": 27,
+      "after_rough_le2": 182
+    },
+    {
+      "name": "Strip 3",
+      "box": [
+        1053,
+        807,
+        1082,
+        920
+      ],
+      "pixels": 3277,
+      "v1_ref_le2": 0,
+      "main_film_le2": 1805,
+      "after_film_le2": 467,
+      "after_rough_le2": 1856
+    },
+    {
+      "name": "Gap right of lower keg",
+      "box": [
+        1050,
+        740,
+        1105,
+        935
+      ],
+      "pixels": 10725,
+      "v1_ref_le2": 0,
+      "main_film_le2": 1847,
+      "after_film_le2": 571,
+      "after_rough_le2": 2184
+    },
+    {
+      "name": "M173 box",
+      "box": [
+        980,
+        300,
+        1150,
+        960
+      ],
+      "pixels": 112200,
+      "v1_ref_le2": 0,
+      "main_film_le2": 10970,
+      "after_film_le2": 617,
+      "after_rough_le2": 2527
+    }
+  ]
+}

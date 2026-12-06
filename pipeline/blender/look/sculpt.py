@@ -207,15 +207,28 @@ class Sculpt:
             P[up, 2] = z0 + (P[up, 2] - z0) * f
         return (P + self._disp(P)) * self.scale
 
-    def warp(self, P, forms=True):
-        """the skin: the warp, made rigid around each eye so lids still fit a ball; then the named forms."""
+    def warp(self, P, forms=True, rest=None):
+        """the skin: the warp, made rigid around each eye so lids still fit a ball; then the named forms.
+        rest: where each point of P lies at rest, when P is a point a shape has moved. A late push marked
+        "rides" is then read at the rest place: it goes with the skin, and a shape that lifts a point
+        across it does not carry the point over the push's slope."""
         W = self.raw(P)
         for c, r_in, r_out, s, back in self.eyes:
             m = 1 - smooth(r_in, r_out, np.linalg.norm(P - c, axis=1))
             rigid = self.raw(c[None])[0] + back + (P - c) * s
             W = W * (1 - m[:, None]) + rigid * m[:, None]
         if self.late:
-            W = W + displace(self.late, P) * self.scale
+            ride = [o for o in self.late if o.get("rides")] if rest is not None else []
+            if ride:        # "rides": true or a share from 0 to 1 (1: wholly with the skin)
+                W = W + displace([o for o in self.late if not o.get("rides")], P) * self.scale
+                for o in ride:
+                    r = float(o["rides"])
+                    if o.get("ridesFromZ"):             # over a height (rest place, the common frame) the push rides by another
+                        zA, zB, r2 = o["ridesFromZ"]    # share: [from, to, the share over it]. For the lids over a push under the eye.
+                        r = (r + (r2 - r) * smooth(zA, zB, rest[:, 2]))[:, None]
+                    W = W + (r * displace([o], rest) + (1 - r) * displace([o], P)) * self.scale
+            else:
+                W = W + displace(self.late, P) * self.scale
         if self.forms and forms:
             W = W + form_push(self.forms, self.keeps, W)
         return W
@@ -267,6 +280,52 @@ def relief_mask(P, spec):
     if spec["kind"] == "band":
         m = np.ones(len(P))
         for a in spec["masks"]:
-            m = m * smooth(a["from"], a["to"], _axis(P, a))
+            v = _axis(P, a)
+            if "lean" in a:                 # the fade's line leans: past `at` on a second axis it moves `per` metres for every metre
+                ln = a["lean"]
+                v = v - ln["per"] * np.maximum(P[:, "xyz".index(ln["axis"])] - ln.get("at", 0.0), 0.0)
+            m = m * smooth(a["from"], a["to"], v)
+        return m
+    if spec["kind"] == "patch":             # a closed outline drawn on the head's side (y back, z up): hair with no straight edge
+        y, z = P[:, 1], P[:, 2]
+        d = _inside_dist(y, z, spec["outline"])
+        for w in spec.get("edgeWaves", []):  # the edge wanders: a wave moves it out and in along its run
+            d = d + w["heightM"] * np.sin((y * w["dir"][0] + z * w["dir"][1]) * (2 * np.pi / w["lengthM"]) + w.get("phase", 0.0))
+        m = smooth(0.0, spec["fadeM"], d)
+        for a in spec.get("masks", []):
+            cut = smooth(a["from"], a["to"], _axis(P, a))
+            if "only" in a:                  # the cut holds only in a part of the head (the ear's height, say)
+                o = a["only"]
+                cut = 1 - (1 - cut) * smooth(o["from"], o["to"], _axis(P, o))
+            m = m * cut
         return m
     raise SystemExit("relief: unknown kind")
+
+
+def _inside_dist(Y, Z, pts):
+    """metres from a closed outline's edge: above 0 inside it, below 0 outside (the outline is closed by its first point)."""
+    ring = list(pts) + [pts[0]]
+    inside = np.zeros(len(Y), dtype=bool)
+    for (y0, z0), (y1, z1) in zip(ring[:-1], ring[1:]):
+        if z0 == z1:
+            continue
+        cross = ((z0 > Z) != (z1 > Z)) & (Y < y0 + (Z - z0) * (y1 - y0) / (z1 - z0))
+        inside ^= cross
+    return np.where(inside, 1.0, -1.0) * _seg_dist(Y, Z, ring)
+
+
+def strokes(P, spec):
+    """the grooves a tool leaves in a strip of clay hair: 0 on a ridge, 1 in a groove, per point (common frame).
+    The strokes run back from the face and `angleDeg` down; they bend by `bendM` over every `bendLengthM` of their run.
+    With `plane` "front" they lie on the face instead (x across, z up). A stroke is `lengthM` wide: the mesh has to carry
+    at least two points across one, or the strokes come out as scattered spots."""
+    a = np.radians(spec["angleDeg"])
+    if spec.get("plane") == "front":          # a strip on the face (a brow): the strokes run out from the middle line and `angleDeg` up, the same on both sides
+        u = np.abs(P[:, 0])
+        run = u * np.cos(a) + P[:, 2] * np.sin(a)
+        across = -u * np.sin(a) + P[:, 2] * np.cos(a)
+    else:
+        run = P[:, 1] * np.cos(a) - P[:, 2] * np.sin(a)
+        across = P[:, 1] * np.sin(a) + P[:, 2] * np.cos(a)
+    across = across + spec.get("bendM", 0.0) * np.sin(run * (2 * np.pi / spec.get("bendLengthM", 0.08)))
+    return 0.5 - 0.5 * np.cos(across * (2 * np.pi / spec["lengthM"]))

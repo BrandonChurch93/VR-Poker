@@ -1,0 +1,45 @@
+seed 1987: lines before 48, after 48; started 0, dropped 0, moved by more than one tick 26 of 48; starts moved by -18 to 0 ticks; same order True; lengths changed 0
+  tick 1: same
+  tick 600: same
+  tick 2400: same
+  tick 4200: same
+  tick 6000: same
+  tick 9000: DIFFERS
+     before: Hand 2, before draw | pot $60 | you $170 | 4h Jh 10d 2c 7h | Sal: turn
+     after:  Hand 2, before draw | pot $60 | you $170 | 4h Jh 10d 2c 7h | Sal: turn | Vince: Not this one.
+seed 2: lines before 51, after 52; started 1, dropped 0, moved by more than one tick 24 of 51; starts moved by -26 to 0 ticks; same order False; lengths changed 0
+  + started ('Donnie', 'Raise!') [(9278, 9300)]
+  tick 1: same
+  tick 600: same
+  tick 2400: same
+  tick 4200: same
+  tick 6000: DIFFERS
+     before: Hand 1, showdown | pot $70 | you $180 | 4d Jc 8c Kd Qh | Donnie: show
+     after:  Hand 1, showdown | pot $70 | you $180 | 4d Jc 8c Kd Qh | Donnie: show | Sal: Show 'em.
+  tick 9000: same
+seed 5: lines before 50, after 50; started 0, dropped 0, moved by more than one tick 21 of 50; starts moved by -28 to 0 ticks; same order True; lengths changed 1
+  tick 1: same
+  tick 600: same
+  tick 2400: same
+  tick 4200: same
+  tick 6000: same
+  tick 9000: DIFFERS
+     before: Hand 1, showdown | pot $280 | you $110 | Qd Qh 6c Ac Ad | Sal: show | Sal: New guy, you're showing the whole table your hand.
+     after:  Hand 1, showdown | pot $280 | you $110 | Qd Qh 6c Ac Ad | Sal: name pot
+seed 9: lines before 54, after 54; started 0, dropped 0, moved by more than one tick 26 of 54; starts moved by -27 to 0 ticks; same order True; lengths changed 0
+  tick 1: same
+  tick 600: same
+  tick 2400: same
+  tick 4200: same
+  tick 6000: same
+  tick 9000: same
+--- seed 2 again over 9400 ticks (the 9300-tick window ends inside Donnie's 'Raise!')
+seed 2: lines before 53, after 53; started 0, dropped 0, moved by more than one tick 26 of 53; starts moved by -26 to 0 ticks; same order True; lengths changed 1
+  tick 1: same
+  tick 600: same
+  tick 2400: same
+  tick 4200: same
+  tick 6000: DIFFERS
+     before: Hand 1, showdown | pot $70 | you $180 | 4d Jc 8c Kd Qh | Donnie: show
+     after:  Hand 1, showdown | pot $70 | you $180 | 4d Jc 8c Kd Qh | Donnie: show | Sal: Show 'em.
+  tick 9000: same

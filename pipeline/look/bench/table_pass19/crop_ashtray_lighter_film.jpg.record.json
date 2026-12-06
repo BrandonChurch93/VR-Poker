@@ -1,0 +1,47 @@
+{
+  "made": "Dec 4, 2026, 3:43 PM MT",
+  "commit": "d1d66b70e37cd8f661bf5be0a90eabffbf5e03c6",
+  "changes": 0,
+  "what": "table proof",
+  "file": "crop_ashtray_lighter_film.jpg",
+  "sha256": "62e93bd09ba59ad04eade201fec9644128956553a94d96e2a489e3f5c1c8c116",
+  "left": "the build, 3x",
+  "right": "approved picture V1, 3x (a /tmp copy; sha256 417bacf758584efe11e3598a1919837f9cd0b0c473aff39a775e0dc62009cb26)",
+  "zoom": 3,
+  "resample": "bicubic",
+  "tier": "film",
+  "view": "room.v1",
+  "boxes": [
+    {
+      "what": "the ashtray",
+      "buildBoxAt2720": [
+        988,
+        1126,
+        320,
+        180
+      ],
+      "approvedBoxAt2720": [
+        440,
+        1170,
+        320,
+        180
+      ]
+    },
+    {
+      "what": "the lighter",
+      "buildBoxAt2720": [
+        1891,
+        1137,
+        220,
+        240
+      ],
+      "approvedBoxAt2720": [
+        2080,
+        1150,
+        220,
+        240
+      ]
+    }
+  ],
+  "stillCommit": "d1d66b70"
+}

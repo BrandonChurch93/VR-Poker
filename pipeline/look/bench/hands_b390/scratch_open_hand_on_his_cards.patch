@@ -1,0 +1,22 @@
+diff --git a/src/hands/system.ts b/src/hands/system.ts
+index 324e29b6..7e0e6a93 100644
+--- a/src/hands/system.ts
++++ b/src/hands/system.ts
+@@ -461,7 +461,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
+       // A fist's rap that lands on a card lying flat (one of his, the house card, the ranking card) counts as on
+       // the felt: a rap with the knuckles has no other meaning. It still sends nothing if a card moves under it.
+       const onShape = on === null ? null : (cards.find((c) => c.id === on) ?? port.shape(world, on));
+-      const onPaper = fist && onShape !== null && landPad(onShape, layout.feltY) === 0;
++      const onPaper = onShape !== null && landPad(onShape, layout.feltY) === 0 && (fist || cards.some((c) => c.id === on)); // SCRATCH (B390 3 ii): an open hand on his own lying card too
+       const waits = on === null || onPaper;
+       const watched = waits ? (onPaper && onShape && !cards.some((c) => c.id === onShape.id) ? [...cards, onShape] : cards) : [];
+       const onRail = layout.feltRadius !== undefined && layout.railRise !== undefined && Math.hypot(lowestAt[0], lowestAt[2]) > layout.feltRadius;
+@@ -491,7 +491,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
+       });
+       if (st.holds !== null) end("took a thing");
+       else if (tick > m.tapAt && closed && !was.closed) end("closed after");
+-      else if (touches) end("touched a card");
++      else if (touches && m.strike.on === null) end("touched a card"); // SCRATCH: a tap that landed on his card touches it
+       else if (slid) end("slid a card");
+       else if (tick - m.tapAt > ticksOf(T.tapLiftSeconds, ctx)) end("stayed down");
+       else if (tick > m.tapAt && lowest - HAND.tipRadius - m.strike.surfaceY >= T.tapLiftM) {

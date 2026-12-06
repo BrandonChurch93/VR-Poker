@@ -10,7 +10,8 @@ import { soundPlaces } from "../scenes/sal/puppet/rest";
 import { system as things } from "../scenes/table";
 import { system as vince } from "../scenes/vince";
 import { setPlaces, sound as pageSound, system as sound } from "../sound";
-import * as soundBook from "../sound/book";
+import { soundingSpanOf } from "../sound/book";
+import { shopSystem, type ShopSystem } from "../shop";
 import { system as ui } from "../ui/system";
 import { madeUpPlayerByName } from "./standins/moves";
 import { talkJoin, type TalkJoin, type TalkJoinOptions, type TalkPicks } from "../talk";
@@ -22,18 +23,10 @@ export interface SystemSet {
   systems: System[];
   talk: TalkJoin;
   game: ReturnType<typeof gameSystem>;
+  shop: ShopSystem;
   /** The names of the systems that are stand-ins today. */
   standIns: string[];
 }
-
-/**
- * How long a shipped sound sounds: the sound's `soundingSpanOf` (src/sound/book.ts; agreed with the sound
- * engine's owner Dec 2, 2026, 3:41 PM MT; on agent/sound-limiter at b06bdb84). The talk reads the siren's
- * span from it (kit/addenda/014, section 3.5). Read by name off the module, because the function reaches
- * main in a join of its own: until then it is not there, the talk is given nothing, and no siren starts.
- * Once it is on main this becomes the plain import `import { soundingSpanOf } from "../sound/book"`.
- */
-const soundingSpanOf = (soundBook as unknown as { soundingSpanOf?: NonNullable<TalkJoinOptions["soundingSpan"]> }).soundingSpanOf;
 
 /** Makes the systems of one night. A new set for each night: a system may keep things of its own between ticks. */
 export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: boolean; picks?: TalkPicks; config?: ShowcaseConfig; soundingSpan?: TalkJoinOptions["soundingSpan"] } = {}): SystemSet => {
@@ -47,7 +40,15 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
   // read by the talk in a capture alone (src/talk/system.ts).
   // `soundingSpan`: given by a test alone, in place of the sound's own.
   const { playerByHands, picks, config: _config, soundingSpan, ...rest } = setup;
-  const talk = talkJoin({ lineSeconds: pageSound.lineSeconds, lineReady: pageSound.lineReady, picks, soundingSpan: soundingSpan ?? soundingSpanOf });
+  const shop = shopSystem({ config: setup.config ?? showcase });
+  const talk = talkJoin({
+    lineSeconds: pageSound.lineSeconds,
+    lineReady: pageSound.lineReady,
+    picks,
+    soundingSpan: soundingSpan ?? soundingSpanOf,
+    salBald: () => shop.engine().salBald(),
+    donnieMustacheWhole: () => shop.engine().donnieMustacheWhole(),
+  });
   const game = gameSystem({ ...rest, hook: talk.hook });
   const systems: System[] = [
     // The hands: the real system of src/hands, in every night. With both hands still its step is cheap
@@ -62,15 +63,20 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
     // 1 to 9 and 1987 each give the night on paper, event for event (996 to 2,013 events a night).
     movesSystem(tablePort),
     ...(playerByHands ? [] : [madeUpPlayerByName()]),
+    // The shop's events of the tick before, given to the game as the player's `thing` (the lead's ruling B381,
+    // point 3): the game says `thing_done`, and the men's scenes and the talk hear it there. Its slot is the
+    // game's and it stands before the game: after every system of the slot "moves", which it leaves as it was.
+    shop.gives,
     game, //                                src/game (real)
     sal, //                                  src/scenes/sal (real)
     vince, //                                src/scenes/vince (real)
     donnie, //                               src/scenes/donnie (real)
     room, //                                src/scenes/room (real)
+    shop, //                                src/shop (real: buy menu, 18 items, comeback & temper)
     talk.system, //                         src/talk (real)
     sound, //                               src/sound (real: the log; it plays only in a live night, after "Sit down")
     ui, //                                  src/ui (real: the captions, the watch card, the screens)
   ];
   // "moves" in standIns: the moves of that night are the made-up player's by name, not made by hands that play.
-  return { systems, talk, game, standIns: playerByHands ? [] : ["moves"] };
+  return { systems, talk, game, shop, standIns: playerByHands ? [] : ["moves"] };
 };

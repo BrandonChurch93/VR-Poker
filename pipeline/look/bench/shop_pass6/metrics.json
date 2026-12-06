@@ -1,0 +1,949 @@
+{
+  "pass": "shop_pass6",
+  "method": "Live WebGL/Three.js render inside Join 37 room scene (src/world/lights.ts + src/world/look.ts)",
+  "look_config": {
+    "live_scale": 0.43,
+    "bounce_strength": 0.49,
+    "grade_gain": [
+      1.13,
+      0.93,
+      0.93
+    ],
+    "tone_curve": "aces",
+    "lens_focus_m": 1.25
+  },
+  "summary_gates": {
+    "all_views_captured": true,
+    "zero_blown_white_highlights_film": true,
+    "zero_blown_white_highlights_rough": true,
+    "max_subject_blown_white_pct_film": 0.0,
+    "max_subject_blown_white_pct_rough": 0.0,
+    "max_subject_single_channel_ge_250_pct_film": 0.5935,
+    "max_subject_single_channel_ge_250_pct_rough": 0.6334,
+    "min_grid_price_contrast_film": 7.63,
+    "all_grid_price_contrast_ge_7_film": true,
+    "max_film_vs_rough_subject_delta_e": 1.12
+  },
+  "contrast": {
+    "film": {
+      "fun_active_tab_text_on_crimson": 4.68,
+      "fun_grid_ink_price_on_tile": 8.46,
+      "fun_grid_pen_price_on_tile": 7.8,
+      "bad_active_tab_text_on_crimson": 4.56,
+      "bad_grid_ink_price_on_tile": 8.52,
+      "bad_grid_pen_price_on_tile": 8.06,
+      "bad_tonic_pen_price_on_tile": 7.63
+    },
+    "rough": {
+      "fun_active_tab_text_on_crimson": 4.62,
+      "fun_grid_ink_price_on_tile": 8.59,
+      "fun_grid_pen_price_on_tile": 8.36,
+      "bad_active_tab_text_on_crimson": 4.43,
+      "bad_grid_ink_price_on_tile": 8.53,
+      "bad_grid_pen_price_on_tile": 8.36,
+      "bad_tonic_pen_price_on_tile": 7.88
+    }
+  },
+  "views": {
+    "card_fun_and_games": {
+      "label": "1. House Card Grid \u2014 Fun and games (5 Tiles, Bespoke Icons)",
+      "subject_roi_norm": [
+        0.26,
+        0.22,
+        0.74,
+        0.78
+      ],
+      "film": {
+        "full_frame": {
+          "mean_rgb": [
+            134.97,
+            115.2,
+            86.64
+          ],
+          "max_rgb": [
+            237,
+            216,
+            213
+          ],
+          "lab": [
+            49.66,
+            3.28,
+            18.68
+          ],
+          "mean_luminance": 0.2745,
+          "p99_luminance": 0.6855,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            197.48,
+            147.87,
+            101.34
+          ],
+          "max_rgb": [
+            233,
+            191,
+            156
+          ],
+          "lab": [
+            64.98,
+            13.01,
+            31.79
+          ],
+          "mean_luminance": 0.365,
+          "p99_luminance": 0.4666,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        }
+      },
+      "rough": {
+        "full_frame": {
+          "mean_rgb": [
+            134.24,
+            114.42,
+            86.13
+          ],
+          "max_rgb": [
+            237,
+            216,
+            213
+          ],
+          "lab": [
+            49.37,
+            3.35,
+            18.56
+          ],
+          "mean_luminance": 0.2729,
+          "p99_luminance": 0.6855,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            196.07,
+            145.26,
+            99.64
+          ],
+          "max_rgb": [
+            233,
+            191,
+            157
+          ],
+          "lab": [
+            64.15,
+            13.69,
+            31.62
+          ],
+          "mean_luminance": 0.3588,
+          "p99_luminance": 0.465,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        }
+      },
+      "film_vs_rough_mean_abs_rgb_diff": 1.25,
+      "film_vs_rough_subject_delta_e": 1.09
+    },
+    "card_bad_ideas": {
+      "label": "2. House Card Grid \u2014 Bad ideas (7 Tiles in 4x2 Grid, All Icons)",
+      "subject_roi_norm": [
+        0.26,
+        0.22,
+        0.74,
+        0.78
+      ],
+      "film": {
+        "full_frame": {
+          "mean_rgb": [
+            134.98,
+            115.14,
+            86.54
+          ],
+          "max_rgb": [
+            240,
+            216,
+            213
+          ],
+          "lab": [
+            49.65,
+            3.31,
+            18.71
+          ],
+          "mean_luminance": 0.2742,
+          "p99_luminance": 0.6855,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            197.52,
+            147.65,
+            100.97
+          ],
+          "max_rgb": [
+            240,
+            194,
+            162
+          ],
+          "lab": [
+            64.92,
+            13.11,
+            31.92
+          ],
+          "mean_luminance": 0.3641,
+          "p99_luminance": 0.4666,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        }
+      },
+      "rough": {
+        "full_frame": {
+          "mean_rgb": [
+            134.22,
+            114.33,
+            86.0
+          ],
+          "max_rgb": [
+            240,
+            216,
+            213
+          ],
+          "lab": [
+            49.34,
+            3.38,
+            18.59
+          ],
+          "mean_luminance": 0.2726,
+          "p99_luminance": 0.6855,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            195.97,
+            144.91,
+            99.17
+          ],
+          "max_rgb": [
+            240,
+            195,
+            162
+          ],
+          "lab": [
+            64.05,
+            13.79,
+            31.74
+          ],
+          "mean_luminance": 0.3575,
+          "p99_luminance": 0.465,
+          "pct_pixels_ge_250": 0.0,
+          "pct_pixels_ge_254": 0.0,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        }
+      },
+      "film_vs_rough_mean_abs_rgb_diff": 1.3,
+      "film_vs_rough_subject_delta_e": 1.12
+    },
+    "held_right_seat": {
+      "label": "3. Held-in-Hand Pose (Right Hand) \u2014 Player Seat View",
+      "subject_roi_norm": [
+        0.38,
+        0.44,
+        0.68,
+        0.8
+      ],
+      "film": {
+        "full_frame": {
+          "mean_rgb": [
+            90.47,
+            70.64,
+            52.69
+          ],
+          "max_rgb": [
+            255,
+            236,
+            228
+          ],
+          "lab": [
+            31.61,
+            5.65,
+            14.03
+          ],
+          "mean_luminance": 0.1457,
+          "p99_luminance": 0.6684,
+          "pct_pixels_ge_250": 0.8065,
+          "pct_pixels_ge_254": 0.4355,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            102.7,
+            130.84,
+            95.79
+          ],
+          "max_rgb": [
+            255,
+            217,
+            213
+          ],
+          "lab": [
+            51.72,
+            -17.23,
+            15.76
+          ],
+          "mean_luminance": 0.2906,
+          "p99_luminance": 0.6855,
+          "pct_pixels_ge_250": 0.0952,
+          "pct_pixels_ge_254": 0.0851,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        }
+      },
+      "rough": {
+        "full_frame": {
+          "mean_rgb": [
+            89.68,
+            69.86,
+            52.05
+          ],
+          "max_rgb": [
+            255,
+            236,
+            228
+          ],
+          "lab": [
+            31.28,
+            5.69,
+            13.97
+          ],
+          "mean_luminance": 0.1447,
+          "p99_luminance": 0.6732,
+          "pct_pixels_ge_250": 0.8223,
+          "pct_pixels_ge_254": 0.4484,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            100.45,
+            129.53,
+            94.63
+          ],
+          "max_rgb": [
+            255,
+            217,
+            213
+          ],
+          "lab": [
+            51.15,
+            -17.59,
+            15.61
+          ],
+          "mean_luminance": 0.2866,
+          "p99_luminance": 0.6868,
+          "pct_pixels_ge_250": 0.0992,
+          "pct_pixels_ge_254": 0.0931,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        }
+      },
+      "film_vs_rough_mean_abs_rgb_diff": 2.15,
+      "film_vs_rough_subject_delta_e": 0.69
+    },
+    "held_left_seat": {
+      "label": "4. Held-in-Hand Pose (Left Hand) \u2014 Player Seat View",
+      "subject_roi_norm": [
+        0.32,
+        0.44,
+        0.62,
+        0.8
+      ],
+      "film": {
+        "full_frame": {
+          "mean_rgb": [
+            89.3,
+            69.71,
+            51.73
+          ],
+          "max_rgb": [
+            255,
+            236,
+            228
+          ],
+          "lab": [
+            31.18,
+            5.56,
+            14.04
+          ],
+          "mean_luminance": 0.1426,
+          "p99_luminance": 0.6658,
+          "pct_pixels_ge_250": 0.7195,
+          "pct_pixels_ge_254": 0.4392,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            109.82,
+            134.72,
+            100.53
+          ],
+          "max_rgb": [
+            255,
+            217,
+            213
+          ],
+          "lab": [
+            53.47,
+            -15.78,
+            15.53
+          ],
+          "mean_luminance": 0.3066,
+          "p99_luminance": 0.6855,
+          "pct_pixels_ge_250": 0.028,
+          "pct_pixels_ge_254": 0.014,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        }
+      },
+      "rough": {
+        "full_frame": {
+          "mean_rgb": [
+            88.52,
+            68.93,
+            51.1
+          ],
+          "max_rgb": [
+            255,
+            236,
+            228
+          ],
+          "lab": [
+            30.85,
+            5.6,
+            13.98
+          ],
+          "mean_luminance": 0.1416,
+          "p99_luminance": 0.6662,
+          "pct_pixels_ge_250": 0.7323,
+          "pct_pixels_ge_254": 0.4453,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            107.9,
+            133.36,
+            99.31
+          ],
+          "max_rgb": [
+            255,
+            220,
+            213
+          ],
+          "lab": [
+            52.91,
+            -15.99,
+            15.43
+          ],
+          "mean_luminance": 0.3026,
+          "p99_luminance": 0.6864,
+          "pct_pixels_ge_250": 0.0431,
+          "pct_pixels_ge_254": 0.021,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        }
+      },
+      "film_vs_rough_mean_abs_rgb_diff": 2.12,
+      "film_vs_rough_subject_delta_e": 0.61
+    },
+    "active_props_seat": {
+      "label": "5. Live Bought Props (5 Items on Real Table) \u2014 Player Seat",
+      "subject_roi_norm": [
+        0.2,
+        0.34,
+        0.8,
+        0.78
+      ],
+      "film": {
+        "full_frame": {
+          "mean_rgb": [
+            86.07,
+            64.66,
+            48.1
+          ],
+          "max_rgb": [
+            255,
+            235,
+            228
+          ],
+          "lab": [
+            29.26,
+            6.76,
+            13.7
+          ],
+          "mean_luminance": 0.1305,
+          "p99_luminance": 0.6646,
+          "pct_pixels_ge_250": 1.0499,
+          "pct_pixels_ge_254": 0.6656,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            120.9,
+            114.38,
+            82.99
+          ],
+          "max_rgb": [
+            255,
+            223,
+            213
+          ],
+          "lab": [
+            48.01,
+            -2.78,
+            18.34
+          ],
+          "mean_luminance": 0.2621,
+          "p99_luminance": 0.6662,
+          "pct_pixels_ge_250": 0.5935,
+          "pct_pixels_ge_254": 0.2883,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        }
+      },
+      "rough": {
+        "full_frame": {
+          "mean_rgb": [
+            85.34,
+            63.97,
+            47.57
+          ],
+          "max_rgb": [
+            255,
+            236,
+            228
+          ],
+          "lab": [
+            28.96,
+            6.78,
+            13.62
+          ],
+          "mean_luminance": 0.1298,
+          "p99_luminance": 0.6662,
+          "pct_pixels_ge_250": 1.0903,
+          "pct_pixels_ge_254": 0.7051,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            118.98,
+            113.22,
+            82.02
+          ],
+          "max_rgb": [
+            255,
+            225,
+            213
+          ],
+          "lab": [
+            47.48,
+            -3.08,
+            18.16
+          ],
+          "mean_luminance": 0.26,
+          "p99_luminance": 0.6662,
+          "pct_pixels_ge_250": 0.6334,
+          "pct_pixels_ge_254": 0.3253,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        }
+      },
+      "film_vs_rough_mean_abs_rgb_diff": 2.14,
+      "film_vs_rough_subject_delta_e": 0.64
+    },
+    "active_props_table": {
+      "label": "6. Live Bought Props (5 Items) \u2014 Elevated Clearance Check",
+      "subject_roi_norm": [
+        0.18,
+        0.2,
+        0.82,
+        0.82
+      ],
+      "film": {
+        "full_frame": {
+          "mean_rgb": [
+            88.04,
+            78.58,
+            57.7
+          ],
+          "max_rgb": [
+            255,
+            237,
+            230
+          ],
+          "lab": [
+            33.8,
+            0.3,
+            13.8
+          ],
+          "mean_luminance": 0.1648,
+          "p99_luminance": 0.7497,
+          "pct_pixels_ge_250": 1.5334,
+          "pct_pixels_ge_254": 0.8665,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            103.56,
+            112.48,
+            79.79
+          ],
+          "max_rgb": [
+            255,
+            223,
+            213
+          ],
+          "lab": [
+            45.89,
+            -9.51,
+            17.09
+          ],
+          "mean_luminance": 0.2437,
+          "p99_luminance": 0.6654,
+          "pct_pixels_ge_250": 0.3595,
+          "pct_pixels_ge_254": 0.2412,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        }
+      },
+      "rough": {
+        "full_frame": {
+          "mean_rgb": [
+            87.02,
+            77.81,
+            57.06
+          ],
+          "max_rgb": [
+            255,
+            237,
+            230
+          ],
+          "lab": [
+            33.45,
+            0.21,
+            13.71
+          ],
+          "mean_luminance": 0.1636,
+          "p99_luminance": 0.7548,
+          "pct_pixels_ge_250": 1.5699,
+          "pct_pixels_ge_254": 0.8969,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        },
+        "subject_roi": {
+          "mean_rgb": [
+            102.38,
+            111.86,
+            79.3
+          ],
+          "max_rgb": [
+            255,
+            223,
+            213
+          ],
+          "lab": [
+            45.6,
+            -9.73,
+            16.96
+          ],
+          "mean_luminance": 0.2425,
+          "p99_luminance": 0.6732,
+          "pct_pixels_ge_250": 0.3912,
+          "pct_pixels_ge_254": 0.2719,
+          "pct_all_channels_ge_245": 0.0,
+          "pct_blown_white_lum_ge_092": 0.0
+        }
+      },
+      "film_vs_rough_mean_abs_rgb_diff": 1.69,
+      "film_vs_rough_subject_delta_e": 0.39
+    }
+  },
+  "capture_manifest": {
+    "rough": {
+      "tier": "rough",
+      "samples": 1,
+      "loadSeconds": 4.51,
+      "shots": [
+        {
+          "name": "card_fun_and_games",
+          "label": "House Card Grid \u2014 Fun and games (5 Tiles, Bespoke Icons & Struck Prices)",
+          "file": "raw/card_fun_and_games_rough.png",
+          "drawSeconds": 2.23,
+          "stats": {
+            "calls": 173,
+            "triangles": 46744,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 71,
+            "textures": 15,
+            "programs": 18,
+            "perSample": {
+              "calls": 171,
+              "triangles": 46740
+            }
+          }
+        },
+        {
+          "name": "card_bad_ideas",
+          "label": "House Card Grid \u2014 Bad ideas (7 Tiles in 4x2 Grid, All Bespoke Icons)",
+          "file": "raw/card_bad_ideas_rough.png",
+          "drawSeconds": 0.53,
+          "stats": {
+            "calls": 173,
+            "triangles": 46744,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 71,
+            "textures": 15,
+            "programs": 18,
+            "perSample": {
+              "calls": 171,
+              "triangles": 46740
+            }
+          }
+        },
+        {
+          "name": "held_right_seat",
+          "label": "Held-in-Hand Pose (Right Hand, hc.heldBy='right') \u2014 Player Seat View",
+          "file": "raw/held_right_seat_rough.png",
+          "drawSeconds": 0.86,
+          "stats": {
+            "calls": 234,
+            "triangles": 51358,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 95,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 232,
+              "triangles": 51354
+            }
+          }
+        },
+        {
+          "name": "held_left_seat",
+          "label": "Held-in-Hand Pose (Left Hand, hc.heldBy='left') \u2014 Player Seat View",
+          "file": "raw/held_left_seat_rough.png",
+          "drawSeconds": 0.64,
+          "stats": {
+            "calls": 231,
+            "triangles": 51322,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 95,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 229,
+              "triangles": 51318
+            }
+          }
+        },
+        {
+          "name": "active_props_seat",
+          "label": "Live Bought Props on Real Poker Table (5 Items) \u2014 Player Seat View",
+          "file": "raw/active_props_seat_rough.png",
+          "drawSeconds": 0.83,
+          "stats": {
+            "calls": 335,
+            "triangles": 57146,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 148,
+            "textures": 20,
+            "programs": 20,
+            "perSample": {
+              "calls": 333,
+              "triangles": 57142
+            }
+          }
+        },
+        {
+          "name": "active_props_table",
+          "label": "Live Bought Props on Real Poker Table \u2014 Elevated Clearance Check",
+          "file": "raw/active_props_table_rough.png",
+          "drawSeconds": 0.87,
+          "stats": {
+            "calls": 314,
+            "triangles": 55294,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 148,
+            "textures": 20,
+            "programs": 20,
+            "perSample": {
+              "calls": 312,
+              "triangles": 55290
+            }
+          }
+        }
+      ],
+      "pageErrors": []
+    },
+    "film": {
+      "tier": "film",
+      "samples": 16,
+      "loadSeconds": 5.33,
+      "shots": [
+        {
+          "name": "card_fun_and_games",
+          "label": "House Card Grid \u2014 Fun and games (5 Tiles, Bespoke Icons & Struck Prices)",
+          "file": "raw/card_fun_and_games_film.png",
+          "drawSeconds": 8.28,
+          "stats": {
+            "calls": 2757,
+            "triangles": 5950450,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 71,
+            "textures": 15,
+            "programs": 18,
+            "perSample": {
+              "calls": 171.25,
+              "triangles": 371901
+            }
+          }
+        },
+        {
+          "name": "card_bad_ideas",
+          "label": "House Card Grid \u2014 Bad ideas (7 Tiles in 4x2 Grid, All Bespoke Icons)",
+          "file": "raw/card_bad_ideas_film.png",
+          "drawSeconds": 6.21,
+          "stats": {
+            "calls": 2757,
+            "triangles": 5950450,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 71,
+            "textures": 15,
+            "programs": 18,
+            "perSample": {
+              "calls": 171.25,
+              "triangles": 371901
+            }
+          }
+        },
+        {
+          "name": "held_right_seat",
+          "label": "Held-in-Hand Pose (Right Hand, hc.heldBy='right') \u2014 Player Seat View",
+          "file": "raw/held_right_seat_film.png",
+          "drawSeconds": 11.9,
+          "stats": {
+            "calls": 3736,
+            "triangles": 6096374,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 96,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 232.4375,
+              "triangles": 381021.25
+            }
+          }
+        },
+        {
+          "name": "held_left_seat",
+          "label": "Held-in-Hand Pose (Left Hand, hc.heldBy='left') \u2014 Player Seat View",
+          "file": "raw/held_left_seat_film.png",
+          "drawSeconds": 11.31,
+          "stats": {
+            "calls": 3687,
+            "triangles": 6095786,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 96,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 229.375,
+              "triangles": 380984.5
+            }
+          }
+        },
+        {
+          "name": "active_props_seat",
+          "label": "Live Bought Props on Real Poker Table (5 Items) \u2014 Player Seat View",
+          "file": "raw/active_props_seat_film.png",
+          "drawSeconds": 11.44,
+          "stats": {
+            "calls": 5345,
+            "triangles": 6206562,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 148,
+            "textures": 20,
+            "programs": 20,
+            "perSample": {
+              "calls": 333,
+              "triangles": 387908
+            }
+          }
+        },
+        {
+          "name": "active_props_table",
+          "label": "Live Bought Props on Real Poker Table \u2014 Elevated Clearance Check",
+          "file": "raw/active_props_table_film.png",
+          "drawSeconds": 10.85,
+          "stats": {
+            "calls": 5008,
+            "triangles": 6159254,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 148,
+            "textures": 20,
+            "programs": 20,
+            "perSample": {
+              "calls": 311.9375,
+              "triangles": 384951.25
+            }
+          }
+        }
+      ],
+      "pageErrors": []
+    }
+  }
+}
