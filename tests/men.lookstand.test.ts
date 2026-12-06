@@ -149,15 +149,22 @@ const PINNED: Record<number, number> = {
   // Cause: the count is of the men's night; his 4682421d made Vince's two sips 51 and 54 puppet steps where 33 and
   // 42 stood, and the heads' tree holds Sal's b5a45067, aec69cdb and f4ddd9d4 while its pin was counted without them.
   // 17 -> 15.
-  2: 15,
-  // 30 -> 29.
-  3: 29,
+  // 15 -> 37. Counted again by the joiner on batch (a)'s last tree (B1334 (2), B1624 (3), B1657 (1)), the same
+  // command, after tests/scene.sal.b707-sip-look, men.headturn, men.cuts and men.rowswhole were read: 37 / 32 / 48
+  // on seeds 2 / 3 / 1987 (each count equals the old rule's count, headPointNow 0; last ticks 67,059 / 96,388 /
+  // 113,921). On c20dfe08 the same command read 34 / 55 / 57. Which commit moved each count was not read apart:
+  // between the last count and this tree the moves that give a man a new look are the heads' 07542430 (the
+  // own-line look, B1580 (5)) with its mend 3868d8ba, and for seed 3's night the shop's 5e2c4150 (it ends on
+  // 96,388 where 96,524 stood).
+  2: 37,
+  // 30 -> 29. 29 -> 32 (see above).
+  3: 32,
   // 34 -> 35. Counted again by the joiner on the next batch's last tree 6d0ad7bc (B1334 (2)), same command:
   // 2 and 3 stand at 15 and 29, 1987 reads 33 (each count equals the old rule's count, headPointNow 0). Which
   // commit of that batch moved it was not read; the batch holds neither the men's cb95bda2 nor the heads'
   // merges 12 to 18, so the mover is among Sal's 4d6b1628 and 1f60350f, the hands' 011395db and the holds' 28117d83.
-  // 35 -> 33.
-  1987: 33,
+  // 35 -> 33. 33 -> 48 (see above).
+  1987: 48,
 };
 
 describe("the men: a new look and the stand-in's own from-point (lookFromStand)", () => {
