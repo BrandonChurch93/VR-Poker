@@ -146,7 +146,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--mesh', default='head'); ap.add_argument('--his'); ap.add_argument('--frames'); ap.add_argument('--key')
     ap.add_argument('--box'); ap.add_argument('--rows', help='row numbers r,r,.. taken as they are (then --box, --times, --ratio are not used)'); ap.add_argument('--colour', default='his', choices=['his', 'own'], help='his: his nearest points; own: the picture as it is, read at the same place of the row'); ap.add_argument('--vacated', action='store_true', help='normal picture: the texels the rows leave (under no other row) take the nearest texel that stays, so the rows beside them no longer read the old values at their borders'); ap.add_argument('--keepShapes', action='store_true', help='the trial keeps the shapes (each split point takes its first point\'s)'); ap.add_argument('--times', type=float, default=4.0); ap.add_argument('--texelsAMm', type=float, default=1.5); ap.add_argument('--margin', type=int, default=4); ap.add_argument('--pieces', type=int, default=12); ap.add_argument('--ratio', type=float, default=0.0, help='rows of the box whose most texels a mm are this many times their least are taken too (0 = not)'); ap.add_argument('--soft', type=float, default=0.0, help='texels: each piece is smoothed by a bell of this width after it is filled (0 = not)')
     ap.add_argument('--out'); ap.add_argument('--patch'); ap.add_argument('--json')
-    ap.add_argument('--bake', action='store_true', help='the normal texels at the new places take his facing there (else flat)'); ap.add_argument('--hisNormal'); ap.add_argument('--bakeSigma', type=float, default=0.5); ap.add_argument('--bakeNear', type=int, default=16); ap.add_argument('--fair', type=float, default=0.0, help='with --kinds: the all-skin rows read only his skin points whose own colour (mean of r, g, b) is over this (0 = any skin point)'); ap.add_argument('--kinds', help='npz with `kind` a triangle of his file: all-hair rows read his hair only, all-skin rows his skin only')
+    ap.add_argument('--mixed', default='any', help='corner: in a row of hair and skin points each texel reads his hair where the hair points weigh half or more, else his skin'); ap.add_argument('--bake', action='store_true', help='the normal texels at the new places take his facing there (else flat)'); ap.add_argument('--hisNormal'); ap.add_argument('--bakeSigma', type=float, default=0.5); ap.add_argument('--bakeNear', type=int, default=16); ap.add_argument('--fair', type=float, default=0.0, help='with --kinds: the all-skin rows read only his skin points whose own colour (mean of r, g, b) is over this (0 = any skin point)'); ap.add_argument('--kinds', help='npz with `kind` a triangle of his file: all-hair rows read his hair only, all-skin rows his skin only')
     a = ap.parse_args(); J, B = g.load(a.head); mi, pr = g.mesh(J, B, a.mesh); at = pr['attributes']; M = g.read_mesh(J, B, a.mesh); P = M['P'].astype(float) * 1000; T = M['T']; UV = M['UV'].astype(float)
     mat = J['materials'][pr['material']]; tex = lambda t: J['textures'][t['index']]['source']; ci = tex(mat['pbrMetallicRoughness']['baseColorTexture']); col = np.asarray(image(J, B, ci)).copy(); S = col.shape[0]
     least, most, ok = stretch(P, T, UV, S); med = float(np.median(least[ok])); b = [float(v) for v in (a.box or '-1e9,-1e9,-1e9,1e9,1e9,1e9').split(',')]; mid = P[T].mean(1); inb = (mid >= b[:3]).all(1) & (mid <= b[3:]).all(1)
@@ -202,7 +202,7 @@ def main():
       if a.bake:
           Th = Ih[inNear[Ih].any(1)]; HS = his_shaded(Ph.astype(float), np.load(a.his + '/N.npy').astype(float), UVh.astype(float), Th, np.asarray(Image.open(a.hisNormal).convert('RGB')).astype(float)) @ np.array(F.get('R', np.eye(3))).T
           tanpair = split_tangents(P, Nv, T, rows, row_uv, row_piece) if 'TANGENT' in at else None; bakepx = np.zeros((S, S, 3), np.uint8); bakepx[:] = (128, 128, 255); bstat = {'none': 0, 'low': 0, 'n': 0, 'err': []}
-      cls_of = lambda r: 'any' if not a.kinds else ('hair' if (part[T[r]] == 6).all() else ('skin' if (part[T[r]] == 0).all() else 'any')); clsCount = {'hair': 0, 'skin': 0, 'any': 0}
+      cls_of = lambda r: 'any' if not a.kinds else ('hair' if (part[T[r]] == 6).all() else ('skin' if (part[T[r]] == 0).all() else 'any')); clsCount = {'hair': 0, 'skin': 0, 'any': 0}; mixedTexels = {'hair': 0, 'skin': 0}
     colf = col.astype(float)
     filled = np.zeros((S, S), bool); new = col.astype(float).copy(); dist_all = []; held = np.zeros((S, S), np.int32) - 1
     for i, r in enumerate(rows):
@@ -211,13 +211,19 @@ def main():
         if own:                                                                                               # the picture as it is, read at the same place of the row (linear between its four texels)
             o = w @ (UV[T[r]] * S) - 0.5; ox = np.clip(np.floor(o[:, 0]).astype(int), 0, S - 2); oy = np.clip(np.floor(o[:, 1]).astype(int), 0, S - 2); fx = np.clip(o[:, 0] - ox, 0, 1)[:, None]; fy = np.clip(o[:, 1] - oy, 0, 1)[:, None]
             new[ys, xs] = (colf[oy, ox] * (1 - fx) + colf[oy, ox + 1] * fx) * (1 - fy) + (colf[oy + 1, ox] * (1 - fx) + colf[oy + 1, ox + 1] * fx) * fy; filled[ys, xs] = True; held[ys, xs] = i; dist_all.append(np.zeros(len(xs))); continue
-        tree_, near_ = trees[cls_of(r)]; clsCount[cls_of(r)] += 1
-        place = w @ P[T[r]]; dd, ii = tree_.query(place, k=4); wt = 1 / (dd + 0.1); uh = UVh[near_[ii]]; c = hp[np.clip((uh[..., 1] * Sh).astype(int), 0, Sh - 1), np.clip((uh[..., 0] * Sh).astype(int), 0, Sh - 1)]
-        new[ys, xs] = (c * wt[..., None]).sum(1) / wt.sum(1)[:, None]; filled[ys, xs] = True; held[ys, xs] = i; dist_all.append(dd[:, 0])
-        if a.bake:
-            Tt, Bt, No, turned = row_frame(w, P[T[r]], Nv[T[r]], row_uv[i], None if tanpair is None else np.array([tanpair[(int(row_piece[i]), int(p_))] for p_ in T[r]]))
-            want, none = his_facing(place, No, tree_, H[near_], HS[near_], a.bakeSigma / q, a.bakeNear); px, low = encode(want, Tt, Bt, No, turned); bakepx[ys, xs] = px
-            bstat['none'] += int(none.sum()); bstat['low'] += int(low.sum()); bstat['n'] += len(xs); bstat['err'].append(np.degrees(np.arccos(np.clip((decode(px, Tt, Bt, No, turned) * want).sum(1), -1, 1))))
+        clsCount[cls_of(r)] += 1; place = w @ P[T[r]]; filled[ys, xs] = True; held[ys, xs] = i; dd0 = np.zeros(len(xs))
+        if a.bake: Tt, Bt, No, turned = row_frame(w, P[T[r]], Nv[T[r]], row_uv[i], None if tanpair is None else np.array([tanpair[(int(row_piece[i]), int(p_))] for p_ in T[r]]))
+        if cls_of(r) == 'any' and a.kinds and a.mixed == 'corner':                                              # a row of hair and skin points: each texel reads his hair if the row's hair points weigh half or more there, else his skin
+            hw = w @ (part[T[r]] == 6).astype(float); sets = [('hair', hw >= 0.5), ('skin', hw < 0.5)]; mixedTexels['hair'] += int((hw >= 0.5).sum()); mixedTexels['skin'] += int((hw < 0.5).sum())
+        else: sets = [(cls_of(r), np.ones(len(xs), bool))]
+        for cl, mk in sets:
+            if not mk.any(): continue
+            tree_, near_ = trees[cl]; dd, ii = tree_.query(place[mk], k=4); wt = 1 / (dd + 0.1); uh = UVh[near_[ii]]; c = hp[np.clip((uh[..., 1] * Sh).astype(int), 0, Sh - 1), np.clip((uh[..., 0] * Sh).astype(int), 0, Sh - 1)]
+            new[ys[mk], xs[mk]] = (c * wt[..., None]).sum(1) / wt.sum(1)[:, None]; dd0[mk] = dd[:, 0]
+            if a.bake:
+                want, none = his_facing(place[mk], No[mk], tree_, H[near_], HS[near_], a.bakeSigma / q, a.bakeNear); px, low = encode(want, Tt[mk], Bt[mk], No[mk], turned); bakepx[ys[mk], xs[mk]] = px
+                bstat['none'] += int(none.sum()); bstat['low'] += int(low.sum()); bstat['n'] += int(mk.sum()); bstat['err'].append(np.degrees(np.arccos(np.clip((decode(px, Tt[mk], Bt[mk], No[mk], turned) * want).sum(1), -1, 1))))
+        dist_all.append(dd0)
     edge = np.zeros((S, S), bool)
     for (k, rr, x0, y0, turned, lo, wh) in placed:
         sub = filled[y0:y0 + wh[1], x0:x0 + wh[0]]
@@ -253,7 +259,7 @@ def main():
             if a.bake and not own:
                 nrm[ch] = bakepx[ch]; st = lambda x: [round(float(x.mean()), 2), round(float(np.percentile(x, 50)), 2), round(float(np.percentile(x, 95)), 2)]; out['normalTexelsLaidFlat'] = 0
                 out['bake'] = {'texels': bstat['n'], 'sigmaTexels': a.bakeSigma, 'near': a.bakeNear, 'frame': 'the split points\' tangents made anew, y not turned' if tanpair is not None else 'three.js\' frame of each row from the new unwrapping, y turned',
-                               'texelsWhereNoneOfHisPointsFacesTheRow_laidFlat': bstat['none'], 'liftedTo0.1': bstat['low'], 'bakedAgainstHis_deg_mean_mid_p95': st(np.concatenate(bstat['err'])), 'rowsReadingHis': clsCount, 'fairOver': a.fair}
+                               'texelsWhereNoneOfHisPointsFacesTheRow_laidFlat': bstat['none'], 'liftedTo0.1': bstat['low'], 'bakedAgainstHis_deg_mean_mid_p95': st(np.concatenate(bstat['err'])), 'rowsReadingHis': clsCount, 'fairOver': a.fair, 'mixedRows': a.mixed, 'mixedRowsTexelsReadingHis': mixedTexels}
                 # the rule's check on the box's hair rows that are not moved
                 tan0 = g.acc(J, B, at['TANGENT'])[:, :3].astype(float) if 'TANGENT' in at else None; chk = np.where(ok & inb & ~isl & (part[T] == 6).all(1))[0][:400]; e = {'asThePageDecodes': [], 'yTheOtherWay': [], 'aFlatPicture': []}
                 for r in chk:

@@ -38,6 +38,7 @@ const centre = three(flag("centre", "0,0,0.01198"));
 const views = flag("views", "rest:0:0,toPlayer:30.09:0.55,toSal:-29.15:0.85").split(",").map((v) => { const [name, yaw, pitch] = v.split(":"); return { name, yaw: Number(yaw), pitch: Number(pitch) }; });
 const heads = Object.fromEntries((flag("heads", "") || "").split(",").filter(Boolean).map((s) => { const i = s.indexOf("="); return [s.slice(0, i), path.resolve(s.slice(i + 1))]; }));
 const his = flag("his", null);
+const posesOnly = flag("poses", "") ? flag("poses", "").split(",") : null;   // --poses rest or --poses <face name>: only those of the poses are drawn
 const man = flag("man", "donnie");   // whose head: the page's request for <man>-head.<tier>.glb is answered, the nodes <man>_head_mount and <man>_head are used
 // --cams name:fov:ax:ay:az,..: several cameras from --place in one opening of the page (the stills are then named <head>.<tier>.<cam>.<pose>.<view>.png). Without it: --aim, --fov.
 const cams = (flag("cams", "") || "").split(",").filter(Boolean).map((c) => { const [name, f, x, y, z] = c.split(":"); return { name, fov: Number(f), aim: [Number(x), Number(y), Number(z)] }; });
@@ -192,7 +193,7 @@ let code = 0;
 try {
   for (const [name, file] of Object.entries(heads)) {
     const { ctx, page, errors, served, stood } = await open(file);
-    for (const cam of (cams.length ? cams : [null])) for (const pose of (face ? ["rest", face.name] : ["rest"])) {
+    for (const cam of (cams.length ? cams : [null])) for (const pose of (face ? ["rest", face.name] : ["rest"]).filter((q) => !posesOnly || posesOnly.includes(q))) {
       if (cam) await page.evaluate(({ place, aim, fov }) => window.vrPoker.setCamera(place, aim, fov), { place, aim: cam.aim, fov: cam.fov });
       const heldOn = await page.evaluate(({ shapes }) => { window.__FACE = shapes; return window.__HELD; }, { shapes: pose === "rest" ? null : face.shapes });
       for (const v of views) {

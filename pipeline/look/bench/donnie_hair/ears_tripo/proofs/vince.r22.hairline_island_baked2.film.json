@@ -1,0 +1,236 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hairline_island.py",
+ "head": "vince-head.film.glb",
+ "headSha256": "09ce94e7f73cc0b001b3fd84144db4a460a1a49876843133bd6a2702f9f7ca14",
+ "headBytes": 9756696,
+ "picture": 2048,
+ "box": "-100,80,-40,100,160,100",
+ "times": 2.0,
+ "leastTexelsAMm_middleOfAllRows": 1.541,
+ "rows": 241,
+ "rowsAreaMm2": 9694.7,
+ "groups": 15,
+ "pieces": 21,
+ "piecesAt": [
+  [
+   1785,
+   4,
+   24,
+   16,
+   false
+  ],
+  [
+   1809,
+   4,
+   83,
+   33,
+   false
+  ],
+  [
+   1892,
+   4,
+   58,
+   33,
+   false
+  ],
+  [
+   1950,
+   4,
+   23,
+   17,
+   false
+  ],
+  [
+   1973,
+   4,
+   62,
+   25,
+   false
+  ],
+  [
+   1784,
+   20,
+   24,
+   21,
+   false
+  ],
+  [
+   1950,
+   21,
+   23,
+   18,
+   false
+  ],
+  [
+   1973,
+   29,
+   24,
+   16,
+   false
+  ],
+  [
+   1997,
+   29,
+   23,
+   17,
+   false
+  ],
+  [
+   1943,
+   62,
+   48,
+   35,
+   false
+  ],
+  [
+   1951,
+   97,
+   65,
+   45,
+   false
+  ],
+  [
+   1977,
+   197,
+   66,
+   80,
+   false
+  ],
+  [
+   1985,
+   277,
+   53,
+   70,
+   false
+  ],
+  [
+   1971,
+   347,
+   58,
+   70,
+   false
+  ],
+  [
+   1990,
+   777,
+   54,
+   81,
+   false
+  ],
+  [
+   4,
+   1840,
+   54,
+   75,
+   false
+  ],
+  [
+   4,
+   1915,
+   73,
+   56,
+   true
+  ],
+  [
+   118,
+   1979,
+   71,
+   60,
+   true
+  ],
+  [
+   1808,
+   37,
+   34,
+   12,
+   false
+  ],
+  [
+   1974,
+   417,
+   69,
+   62,
+   false
+  ],
+  [
+   1951,
+   142,
+   55,
+   24,
+   false
+  ]
+ ],
+ "texelsAMmAsked": 1.5,
+ "ratioAsked": 0.0,
+ "softTexels": 1.0,
+ "timesAsked": 2.0,
+ "texelsAMmLaid": 1.5,
+ "marginTexels": 4,
+ "rowsLeastTexelsAMm_before_middle_least": [
+  0.342,
+  0.097
+ ],
+ "rowsLeastTexelsAMm_after_middle_least": [
+  1.497,
+  1.041
+ ],
+ "rowsMostTexelsAMm_after_middle_most": [
+  1.5,
+  2.777
+ ],
+ "texelsUnderTheRowsBefore": 11019,
+ "texelsUnderTheRowsAfter": 21789,
+ "texelsOfTheEdgesFilled": 27315,
+ "mmToHisNearestPoint_middle_p95": [
+  1.77,
+  11.74
+ ],
+ "points": 27670,
+ "pointsMore": 139,
+ "trianglesMore": 0,
+ "normalTexelsLaidFlat": 0,
+ "bake": {
+  "texels": 21789,
+  "sigmaTexels": 0.5,
+  "near": 16,
+  "frame": "three.js' frame of each row from the new unwrapping, y turned",
+  "texelsWhereNoneOfHisPointsFacesTheRow_laidFlat": 3418,
+  "liftedTo0.1": 0,
+  "bakedAgainstHis_deg_mean_mid_p95": [
+   0.19,
+   0.19,
+   0.32
+  ],
+  "rowsReadingHis": {
+   "hair": 171,
+   "skin": 37,
+   "any": 33
+  },
+  "fairOver": 110.0,
+  "mixedRows": "corner",
+  "mixedRowsTexelsReadingHis": {
+   "hair": 779,
+   "skin": 996
+  }
+ },
+ "bakeRuleCheck": {
+  "rows": 116,
+  "texels": 12773,
+  "asThePageDecodes": [
+   10.0,
+   5.83,
+   33.68
+  ],
+  "yTheOtherWay": [
+   60.57,
+   60.0,
+   123.61
+  ],
+  "aFlatPicture": [
+   28.75,
+   25.77,
+   64.37
+  ]
+ },
+ "patch": "vince.hairline_island_baked2.film.on_09ce94e7.npz"
+}

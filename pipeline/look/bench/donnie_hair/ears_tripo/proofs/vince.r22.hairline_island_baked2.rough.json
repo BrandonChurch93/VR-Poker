@@ -1,0 +1,208 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hairline_island.py",
+ "head": "vince-head.rough.glb",
+ "headSha256": "7f4bc93dbd9bc7ee6d22dad0ece1bfcf604dcae6352b1a1fa002e39391efcd59",
+ "headBytes": 3454320,
+ "picture": 1024,
+ "box": "-100,80,-40,100,160,100",
+ "times": 2.0,
+ "leastTexelsAMm_middleOfAllRows": 0.431,
+ "rows": 159,
+ "rowsAreaMm2": 12640.3,
+ "groups": 15,
+ "pieces": 17,
+ "piecesAt": [
+  [
+   79,
+   3,
+   35,
+   14,
+   false
+  ],
+  [
+   114,
+   3,
+   23,
+   12,
+   false
+  ],
+  [
+   337,
+   3,
+   62,
+   41,
+   false
+  ],
+  [
+   137,
+   3,
+   17,
+   13,
+   false
+  ],
+  [
+   221,
+   3,
+   22,
+   9,
+   false
+  ],
+  [
+   243,
+   3,
+   22,
+   13,
+   false
+  ],
+  [
+   265,
+   3,
+   25,
+   9,
+   false
+  ],
+  [
+   290,
+   3,
+   21,
+   12,
+   false
+  ],
+  [
+   954,
+   163,
+   59,
+   114,
+   true
+  ],
+  [
+   311,
+   3,
+   22,
+   9,
+   false
+  ],
+  [
+   399,
+   3,
+   37,
+   19,
+   false
+  ],
+  [
+   913,
+   3,
+   84,
+   53,
+   false
+  ],
+  [
+   948,
+   443,
+   73,
+   72,
+   false
+  ],
+  [
+   952,
+   73,
+   61,
+   79,
+   true
+  ],
+  [
+   524,
+   3,
+   27,
+   12,
+   false
+  ],
+  [
+   551,
+   3,
+   25,
+   13,
+   false
+  ],
+  [
+   576,
+   3,
+   19,
+   16,
+   false
+  ]
+ ],
+ "texelsAMmAsked": 0.9,
+ "ratioAsked": 4.0,
+ "softTexels": 1.0,
+ "timesAsked": 2.0,
+ "texelsAMmLaid": 0.9,
+ "marginTexels": 3,
+ "rowsLeastTexelsAMm_before_middle_least": [
+  0.258,
+  0.009
+ ],
+ "rowsLeastTexelsAMm_after_middle_least": [
+  0.898,
+  0.685
+ ],
+ "rowsMostTexelsAMm_after_middle_most": [
+  0.9,
+  1.062
+ ],
+ "texelsUnderTheRowsBefore": 7716,
+ "texelsUnderTheRowsAfter": 10159,
+ "texelsOfTheEdgesFilled": 17438,
+ "mmToHisNearestPoint_middle_p95": [
+  1.62,
+  8.93
+ ],
+ "points": 7298,
+ "pointsMore": 122,
+ "trianglesMore": 0,
+ "normalTexelsLaidFlat": 0,
+ "bake": {
+  "texels": 10228,
+  "sigmaTexels": 0.5,
+  "near": 16,
+  "frame": "the split points' tangents made anew, y not turned",
+  "texelsWhereNoneOfHisPointsFacesTheRow_laidFlat": 980,
+  "liftedTo0.1": 11,
+  "bakedAgainstHis_deg_mean_mid_p95": [
+   0.2,
+   0.18,
+   0.32
+  ],
+  "rowsReadingHis": {
+   "hair": 83,
+   "skin": 48,
+   "any": 28
+  },
+  "fairOver": 110.0,
+  "mixedRows": "corner",
+  "mixedRowsTexelsReadingHis": {
+   "hair": 628,
+   "skin": 723
+  }
+ },
+ "bakeRuleCheck": {
+  "rows": 32,
+  "texels": 2144,
+  "asThePageDecodes": [
+   7.8,
+   4.95,
+   24.06
+  ],
+  "yTheOtherWay": [
+   32.65,
+   28.81,
+   73.68
+  ],
+  "aFlatPicture": [
+   28.98,
+   25.23,
+   64.11
+  ]
+ },
+ "patch": "vince.hairline_island_baked2.rough.on_7f4bc93d.npz"
+}
