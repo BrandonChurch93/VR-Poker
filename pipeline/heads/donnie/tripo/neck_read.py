@@ -26,7 +26,9 @@ WHAT IS READ, a pose:
   (iii),(iv)     the head's outline in the box: for every row of the box the outline's column at the viewer's right and left
                  (the last and first px of the head's skin), and along the outline the greatest step between neighbouring rows
                  beyond the outline's own run (a tooth: the px a row stands off the straight line through the rows 3 above and
-                 3 below it). The same for the line itself: for every column the row where paint turns to fill.
+                 3 below it; a window of 7 rows that holds a jump of over 8 px, where the outline passes behind something, is left
+                 out; a row whose neighbour beyond the outline is the man's body is left out). The same for the line itself: for
+                 every column the first row from above where paint turns to fill.
 No number here says how it looks.
 """
 import sys, os, io, json
@@ -110,11 +112,12 @@ def lab(rgb):
     xyz = c @ M.T / np.array([0.95047, 1.0, 1.08883]); f = np.where(xyz > 0.008856, np.cbrt(xyz), 7.787 * xyz + 16 / 116)
     return np.stack([116 * f[..., 1] - 16, 500 * (f[..., 0] - f[..., 1]), 200 * (f[..., 1] - f[..., 2])], -1)
 
-def teeth(v):
+def teeth(v, brk=8.0):
     """for a run of columns/rows: how far each stands off the straight line through the ones 3 before and 3 after"""
     v = np.asarray(v, float); out = np.zeros(len(v))
     for i in range(3, len(v) - 3):
-        if np.isnan(v[i - 3]) or np.isnan(v[i + 3]) or np.isnan(v[i]): continue
+        w = v[i - 3:i + 4]
+        if np.isnan(w).any() or np.abs(np.diff(w)).max() > brk: continue      # a window that holds a break (the outline passes behind something) is not a tooth
         out[i] = abs(v[i] - 0.5 * (v[i - 3] + v[i + 3]))
     return out
 
@@ -169,9 +172,13 @@ def main():
         hm = (ib >= 0); hm[hm] = ishead[ib[hm]]
         right = np.array([np.nonzero(hm[y])[0].max() if hm[y].any() else np.nan for y in range(shp[0])]); left = np.array([np.nonzero(hm[y])[0].min() if hm[y].any() else np.nan for y in range(shp[0])])
         right[right >= shp[1] - 1] = np.nan; left[left <= 0] = np.nan
+        # the outline counts only where nothing of the man stands beside it (his collar or shoulder in front of the neck is not the head's outline)
+        for y in range(shp[0]):
+            if np.isfinite(right[y]) and ib[y, int(right[y]) + 1] >= 0: right[y] = np.nan
+            if np.isfinite(left[y]) and ib[y, int(left[y]) - 1] >= 0: left[y] = np.nan
         tr_, tl_ = teeth(right), teeth(left)
         sdm = np.full(shp, np.nan); sdm[ys, xs] = sd
-        line = np.array([np.nonzero((sdm[:-1, x] > 0) & (sdm[1:, x] <= 0))[0].max() if ((sdm[:-1, x] > 0) & (sdm[1:, x] <= 0)).any() else np.nan for x in range(shp[1])]); tn = teeth(line)
+        line = np.array([np.nonzero((sdm[:-1, x] > 0) & (sdm[1:, x] <= 0))[0].min() if ((sdm[:-1, x] > 0) & (sdm[1:, x] <= 0)).any() else np.nan for x in range(shp[1])]); tn = teeth(line)   # the first row, from above, where paint turns to fill
         def worst(tt, axis0):
             i = int(np.argmax(tt)); return dict(px=round(float(tt[i]), 2), at=int(i + axis0), over1px=int((tt > 1).sum()))
         r.update(outlineAtTheViewersRight=dict(rows=int(np.isfinite(right).sum()), mostTooth=worst(tr_, y0)), outlineAtTheViewersLeft=dict(rows=int(np.isfinite(left).sum()), mostTooth=worst(tl_, y0)),
