@@ -18,6 +18,7 @@ import { rideOf } from "../../../faces/names";
 import type { Face, FaceWorld, Performance, Seat } from "../../../faces/types";
 import { SAL } from "../character";
 import { aheadOf, frameOf, poseOf } from "../puppet/pose";
+import { seatedHead } from "../puppet/rest";
 import cigarSteps from "./cigar.json";
 import glassSteps from "./glass.json";
 import puffSteps from "./puff.json";
@@ -902,7 +903,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         const wayRow = clips.get(rawNow.name)?.steps === SIP_GLASS_WINDOWS[rawNow.name]?.steps ? SIP_GLASS_WINDOWS[rawNow.name] : undefined;
         if (onHoldsWay(rawNow.step, wayRow)) {
           const first = Math.max(0, faceTick - Math.max(0, safeTick - s.actionSince));
-          face = withShouldersHeld(face, shouldersYawAt(faceWorld, "Sal", first, c, seat, head.numbers), head.numbers, c);
+          // read from his seat at rest (his eyes' rest point, the way his root faces), so the action's own
+          // turn of the head does not move the held yaw from step to step
+          const ahead = _a.set(0, 0, 1).applyQuaternion(_man);
+          const top = _b.set(0, 1, 0).applyQuaternion(_man);
+          const atRest: Seat = { eyes: seatedHead("Sal", c), forward: [ahead.x, ahead.y, ahead.z], up: [top.x, top.y, top.z] };
+          face = withShouldersHeld(face, shouldersYawAt(faceWorld, "Sal", first, c, atRest, head.numbers), head.numbers, c);
         }
       }
     }

@@ -16,6 +16,9 @@
 //      tests/scene.sal.b798-holdsteps, on its nights; it is read on the merge and is not copied here, since
 //      in an empty world the cigar is in his mouth and the sip's own clip takes it out with the right hand
 //      (231.7 mm in one tick on step 6 by the clip alone, MEASURED), which no night of that row plays;
+//      printed too: the shoulders' yaw on the last tick before the sip, drawn from his seat as the action
+//      has it, beside the first step's, read from his seat at rest (the step between the two is the cost
+//      of a held yaw that does not move with the action's own turn of the head);
 //  (3) MEASURED, no bar: the look's whole yaw on the left eye (shoulders and head and eye) on the way's
 //      first and last step.
 import * as THREE from "three";
@@ -82,13 +85,14 @@ describe("Sal (rough): a look begun shortly before a sip", () => {
       const row = ROWS[name]!;
       const variant = variantOf(name);
       /** The sip drawn from rest to its grab under a look begun `before` ticks before it (null: arrived long ago). */
-      const walk = (before: number | null): { yaw: number[]; step: number[]; whole: number[] } => {
+      const walk = (before: number | null): { yaw: number[]; step: number[]; whole: number[]; last: number } => {
         if (before === null) lookTo(donnie, donnie, T0 - 100000);
         else lookTo(seat, donnie, T0 - before);
         write({ action: "idle", variant: 0, actionSince: T0 - 400, actionUntil: T0 - 400 + 4 * k, before: null, befores: [], cut: false, cutOf: null });
-        for (let t = T0 - 2 * k; t < T0; t++) sal.drawAt(world as never, t);
+        let last = NaN;
+        for (let t = T0 - 2 * k; t < T0; t++) last = (sal.drawAt(world as never, t) as unknown as { face?: { shoulders: { yaw: number } } }).face?.shoulders.yaw ?? NaN;
         let was = holds();
-        const out = { yaw: [] as number[], step: [] as number[], whole: [] as number[] };
+        const out = { yaw: [] as number[], step: [] as number[], whole: [] as number[], last: last * DEG };
         // every tick drawn, as tests/scene.sal.b798-holdsteps draws a night: the bar is mm in one tick
         for (let t = T0; t < T0 + row.grab * k; t++) {
           write({ action: "sip", variant, actionSince: T0, actionUntil: T0 + row.steps * k, before: rest, befores: [rest], cut: false, cutOf: null });
@@ -111,7 +115,7 @@ describe("Sal (rough): a look begun shortly before a sip", () => {
         const at = got.yaw.findIndex((y) => Math.abs(y) === most);
         const far = Math.max(...got.step);
         const farAt = got.step.indexOf(far);
-        said.push(`${name.split(".action.")[1]}, the look begun ${before} ticks before: the shoulders' yaw ${got.yaw.map((y) => y.toFixed(2)).join(" ")}; the holds' largest move in one tick ${far.toFixed(1)} mm (tick ${farAt} of the sip; the clip alone ${Math.max(...alone.step).toFixed(1)} mm); the look's whole yaw on the left eye ${got.whole[0]!.toFixed(1)} to ${got.whole[got.whole.length - 1]!.toFixed(1)}`);
+        said.push(`${name.split(".action.")[1]}, the look begun ${before} ticks before: the shoulders' yaw ${got.last.toFixed(2)} on the tick before the sip, then ${got.yaw.map((y) => y.toFixed(2)).join(" ")}; the holds' largest move in one tick ${far.toFixed(1)} mm (tick ${farAt} of the sip; with the look arrived long before ${Math.max(...alone.step).toFixed(1)} mm); the look's whole yaw on the left eye ${got.whole[0]!.toFixed(1)} to ${got.whole[got.whole.length - 1]!.toFixed(1)}`);
         expect(got.yaw.every((y) => Number.isFinite(y)), `${name}: every yaw a number`).toBe(true);
         if (most > first + YAW_ROOM_DEGREES) bad.push(`${name}, the look begun ${before} ticks before: the shoulders' yaw ${first.toFixed(2)} on the first step, ${most.toFixed(2)} on step ${at}`);
       }
