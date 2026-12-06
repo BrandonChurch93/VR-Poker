@@ -36,6 +36,7 @@ import {
   mouseHands,
   mouseKeys,
 } from "../src/hands/sources/mouse";
+import { isPastLineOf } from "../src/scenes/table";
 import { HAND } from "../src/scenes/table/queries";
 import { tablePort } from "../src/hands/table-port";
 
@@ -465,6 +466,7 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
       HOVER.onArm = true;
       BOUND.on = true;
       const feltY = config.seat.tableHeightM;
+      const commitTicks = Math.round(config.game.commitSeconds * hz);
       for (const side of HAND_SIDES) {
         for (const [what, px, pz] of STROKE_PLACES) {
           const b = bench(side);
@@ -482,10 +484,29 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
           b.step(30);
           // while the button is held the thing stays in the hand, inside the bound
           expect(b.holder(id), `${say}: in the hand, the button held`).toBe(by);
-          b.up();
-          b.step(90);
+          // THE TWO READINGS (the lead's B1408, 2). The first at the first tick the thing lies at rest after the
+          // button is up, which must come before game.commitSeconds have passed: there it lies within 10 mm of
+          // the pointer's place. The second 160 ticks after the button is up, below.
+          const upAt = b.world.tick;
+          b.mouse.push(b.world.tick, { type: "up" });
+          const lies = () => [...tablePort.shape(b.world, id)!.p] as Vec3;
+          let was = lies();
+          let still = 0;
+          for (let i = 0; i < commitTicks + 2 && still < 3; i++) {
+            b.step(1);
+            const now = lies();
+            still =
+              b.holder(id) === null && dist(now, was) < 1e-9 ? still + 1 : 0;
+            was = now;
+          }
+          const restTick = b.world.tick - upAt - 3;
           expect(b.holder(id), `${say}: let go`).toBeNull();
-          const rest = tablePort.shape(b.world, id)!.p;
+          expect(still, `${say}: lies at rest`).toBe(3);
+          expect(
+            restTick,
+            `${say}: the first tick at rest after the button is up`,
+          ).toBeLessThan(commitTicks);
+          const rest = lies();
           const offMm = Math.hypot(rest[0] - px, rest[2] - pz) * 1000;
           if (process.env.REACH_ROWS)
             console.log(
@@ -495,6 +516,31 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             offMm,
             `${say}: from the pointer's place at rest, mm`,
           ).toBeLessThanOrEqual(10);
+          // THE SECOND READING, 160 ticks after the button is up. A stack lies where it lay. The keys: the game
+          // has refused them by then (his ante is owed) and a table that sends refused keys home (the lead's
+          // B1370, 1; tests/table.refusedhome.test.ts) has them at their home, on his side of his line; a table
+          // that does not leaves them where they lay.
+          b.step(Math.max(0, upAt + 160 - b.world.tick));
+          const late = lies();
+          const lateMm = Math.hypot(late[0] - px, late[2] - pz) * 1000;
+          const data = b.world.things.list.find((t) => t.id === id)!.data;
+          const homeMm =
+            Math.hypot(
+              late[0] - Number(data.homeX),
+              late[2] - Number(data.homeZ),
+            ) * 1000;
+          const home =
+            what === "keys" &&
+            homeMm <= 0.001 &&
+            !isPastLineOf("You", [late[0], late[2]]);
+          if (process.env.REACH_ROWS)
+            console.log(
+              `${say}: at rest ${restTick} ticks after the button is up, ${offMm.toFixed(2)} mm off; 160 ticks after: ${lateMm.toFixed(2)} mm off, ${homeMm.toFixed(3)} mm from its home, at home ${home}`,
+            );
+          expect(
+            home || lateMm <= 10,
+            `${say}: 160 ticks after the button is up it lies ${lateMm.toFixed(2)} mm from the pointer's place and ${homeMm.toFixed(3)} mm from its home`,
+          ).toBe(true);
           expect(
             b.farthest(),
             `${say}: the farthest a wrist stood from its shoulder, metres`,
