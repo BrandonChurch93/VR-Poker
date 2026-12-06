@@ -73,6 +73,8 @@ interface Hand extends HandPose {
   tookAt: Vec3 | null;
   /** Ticks left of a throw's follow-through: the hand goes on after the pointer before the idle hover brings it back onto the arm. */
   follow: number;
+  /** Ticks since a line gave the hand to the carry (CARRY_EASE_TICKS, below). */
+  carried: number;
   /** The last stroke (ruling B1319, 2 c): the wrist's step each tick, and the ticks left with the thing in the hand. */
   stroke: { step: Vec3; left: number } | null;
   /** The pointer's place when the button came up over a place past the bound: the thing is sent there by the stroke. */
@@ -239,7 +241,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const MAX_VALID_TICK = 1e9;
   const isValidTick = (tick: number): boolean => Number.isFinite(tick) && tick >= 0 && tick <= MAX_VALID_TICK;
   const queue: { tick: number; event: MouseEvent }[] = [];
-  const hand = (side: HandSide): Hand => ({ ...restPose(side, c), holds: null, mode: "free", line: [], lineTick: 0, from: null, stay: null, lift: 0, turn: 0, upWaiting: false, tookAt: null, follow: 0, stroke: null, sendTo: null, ways: null, still: 0, calls: null });
+  const hand = (side: HandSide): Hand => ({ ...restPose(side, c), holds: null, mode: "free", line: [], lineTick: 0, from: null, stay: null, lift: 0, turn: 0, upWaiting: false, tookAt: null, follow: 0, carried: 999, stroke: null, sendTo: null, ways: null, still: 0, calls: null });
   // The eyes turn about the line to the middle of the table. Where the view straight ahead is given, they
   // start turned up from that line to it; the drag's limits stay about the line to the table.
   const toTable = norm(sub([0, feltY, 0.12], headAt));
@@ -438,12 +440,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const tip = rot(q, [0, 0, -PUSH.handM]);
     let y = p[1];
     for (const shape of port.all(world)) {
-      // A LOW THING THAT STANDS TOO (the lead's B1382, 6: a bet moves no other thing over 5 mm): the ashtray, a
-      // box, the bowl, his roll. NOT MEASURED to be needed: the 12.5 mm the ashtray moved in the bet's row came
-      // from the hand's coming away after the put (release, PUT_UP_M), not from the hover. Kept so that the
-      // hover's rule is one rule for every thing that stands; the hover's own height (0.08 m over the pointer's
-      // place) is over the ashtray's top (0.03 m) without it and a hair over his roll's (0.054 m).
-      if (!(standsTall(shape) || standsLow(shape)) || shape.where !== "table") continue;
+      if (!standsTall(shape) || shape.where !== "table") continue;
       // how near the hand, from the wrist to the fingers' ends, comes to the thing's axis, across the felt
       const ax = shape.p[0] - p[0];
       const az = shape.p[2] - p[2];
@@ -505,9 +502,6 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     return [from[0] + (to[0] - from[0]) * k, to[1], from[2] + (to[2] - from[2]) * k];
   };
   /** A thing that stands taller than the flat of a hand passing over the felt: a glass, a bottle. */
-  /** A thing that is not flat and stands STANDS_LOW_M or more over its middle (the ashtray 0.015, a box 0.025, his roll 0.027; not the keys 0.004 nor a die 0.008). */
-  const standsLow = (shape: ThingShape): boolean => !shape.flat && shape.where !== "hand" && shape.halfHeight >= STANDS_LOW_M;
-  const STANDS_LOW_M = 0.012;
   const standsTall = (shape: ThingShape): boolean => !shape.flat && shape.where !== "hand" && shape.halfHeight >= 0.03;
   /** How far over a standing thing's grasp the hand comes before it comes down, above the thing's half height, and the arc of its way there, metres. */
   const OVER_STANDING_M = 0.08;
@@ -738,6 +732,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       { to: { ...down, pinch: 0, curl: CURLS.open, p: add(down.p, [0, PUT_UP_M, 0.03]) }, ticks: ticks(0.08), lift: 0.006, then: "free" },
     ]);
   };
+  /** The ticks over which a carry that a line has just begun comes up to its lag (0.2 s). */
+  const CARRY_EASE_TICKS = 12;
   /** How far a hand that has laid a thing down rises before it goes back, metres: the flat of the hand (PUSH.grip and PUSH.belowM under it) is then over a thing 0.03 m tall beside it (the ashtray). */
   const PUT_UP_M = 0.05;
   const knock = (world: Readonly<World>, side: HandSide) => {
@@ -953,6 +949,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         h.lineTick = 0;
         h.from = null;
         if (ph.then) h.mode = ph.then;
+        if (ph.then === "carry") h.carried = 0;
         if (ph.then === "carry" && h.upWaiting) {
           h.upWaiting = false;
           release(world, side);
@@ -1019,7 +1016,14 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         wait = { id: sent.id, from: sent.p, at: goal, u, D };
       } else wait = { id: sent.id, from: sent.p, at: h.p, u: null, D: 0 };
     }
-    const step = scale(sub(goal, h.p), 0.22);
+    // THE CARRY BEGINS EVENLY (the lead's B1382, 7 and B1417, 3: 5 mm a tick after a hold). The hand that has taken
+    // a thing goes from its hold up to the carry's place by this lag, whose first step is its largest. MEASURED
+    // before this, real table, seed 2: the keys' wrist stepped 5.18 mm in the first tick of the carry (19 ticks
+    // after the hold; 4.25 mm from their home). So over the carry's first CARRY_EASE_TICKS the lag's share comes
+    // in evenly from nothing to its own.
+    const eased = h.mode === "carry" && h.carried < CARRY_EASE_TICKS ? (h.carried + 1) / CARRY_EASE_TICKS : 1;
+    if (h.mode === "carry" && h.carried < 999) h.carried++;
+    const step = scale(sub(goal, h.p), 0.22 * eased);
     const top = 2.2 / hz;
     const far = len(step);
     let next = add(h.p, far > top ? scale(step, top / far) : step);

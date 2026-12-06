@@ -571,6 +571,7 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
       const slides = typeof tablePort.slideBack === "function";
       const slid: string[] = [];
       let short = 0;
+      let near = 0;
       for (const side of HAND_SIDES) {
         for (const [what, px, pz] of STROKE_PLACES) {
           const b = bench(side);
@@ -638,27 +639,38 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
               HAND_SIDES.map((x) => b.world.hands.more[x].slide).find(
                 (sl) => sl && sl.id === id,
               ) ?? null;
-            expect(asked, `${say}: asked back of the table`).not.toBeNull();
-            const now = lies();
-            const line = `${say}: the table's slide ${asked!.arrives ? "arrives" : "ends short"} at (${asked!.ends[0].toFixed(3)}, ${asked!.ends[1].toFixed(3)}), ${(Math.hypot(asked!.ends[0] - rest[0], asked!.ends[1] - rest[2]) * 1000).toFixed(1)} mm from where it lay; ${back === null ? "in no hand" : `in the ${back} hand ${after} ticks after the press`}`;
-            slid.push(line);
-            if (process.env.REACH_ROWS) console.log(line);
-            if (back === null) {
+            // A thing that lies within the waiting hand's own catch is taken as any thing is, and no slide is
+            // asked (MEASURED on a merge with the table's let-go: the keys, stroked slowly from near the bound,
+            // lay 64 mm from where the hand stood and were in it 13 ticks after the press).
+            if (asked === null) {
+              near++;
               expect(
-                Math.hypot(now[0] - asked!.ends[0], now[2] - asked!.ends[1]),
-                `${say}: lies where the table's slide ended, metres`,
-              ).toBeLessThanOrEqual(0.001);
-              expect(
-                b.farthest(),
-                `${say}: the farthest a wrist stood from its shoulder, metres`,
-              ).toBeLessThanOrEqual(BOUND_M + 1e-6);
-              expect(
-                b.glassPushedMm(),
-                `${say}: his glass moved with no hand closed on it, mm`,
-              ).toBe(0);
-              b.up();
-              short++;
-              continue;
+                back,
+                `${say}: neither asked back of the table nor in a hand`,
+              ).not.toBeNull();
+            }
+            if (asked !== null) {
+              const now = lies();
+              const line = `${say}: the table's slide ${asked!.arrives ? "arrives" : "ends short"} at (${asked!.ends[0].toFixed(3)}, ${asked!.ends[1].toFixed(3)}), ${(Math.hypot(asked!.ends[0] - rest[0], asked!.ends[1] - rest[2]) * 1000).toFixed(1)} mm from where it lay; ${back === null ? "in no hand" : `in the ${back} hand ${after} ticks after the press`}`;
+              slid.push(line);
+              if (process.env.REACH_ROWS) console.log(line);
+              if (back === null) {
+                expect(
+                  Math.hypot(now[0] - asked!.ends[0], now[2] - asked!.ends[1]),
+                  `${say}: lies where the table's slide ended, metres`,
+                ).toBeLessThanOrEqual(0.001);
+                expect(
+                  b.farthest(),
+                  `${say}: the farthest a wrist stood from its shoulder, metres`,
+                ).toBeLessThanOrEqual(BOUND_M + 1e-6);
+                expect(
+                  b.glassPushedMm(),
+                  `${say}: his glass moved with no hand closed on it, mm`,
+                ).toBe(0);
+                b.up();
+                short++;
+                continue;
+              }
             }
           }
           expect(
@@ -673,11 +685,11 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
           ).toBeLessThanOrEqual(5);
           // and the hand that takes a thing it can reach (the lead's B1382, 7): MEASURED 13.01 mm in one tick 2 ticks
           // after the hold and 8.69 mm 14 ticks after it, before the fingers' closing was kept to the hand's rise
-          // (the keys are carried up by the hand itself from 13 ticks after the hold, the solid hand on the real one:
-          // MEASURED 5.18 mm in one tick, 19 ticks after; that is the carry's own rise and is not held to this bar)
+          // (the keys' carry began with a step of 5.18 mm 19 ticks after the hold; the carry now begins evenly,
+          // src/hands/sources/mouse.ts, CARRY_EASE_TICKS, and the keys are held to the same bar: the lead's B1417, 3)
           expect(
-            Math.max(home12.mm, id.startsWith("stack.") ? later.mm : 0),
-            `${say}: the wrist's largest step in one tick in the ${id.startsWith("stack.") ? 16 : 8} ticks after those, mm`,
+            Math.max(home12.mm, later.mm),
+            `${say}: the wrist's largest step in one tick in the 16 ticks after those, mm`,
           ).toBeLessThanOrEqual(5);
           // the pointer home, the thing laid where it was taken from
           expect(b.to([lay[0], feltY, lay[2]], 0.6)).toBe(true);
@@ -719,7 +731,7 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
       ).toBeGreaterThanOrEqual(6);
       if (slides)
         console.log(
-          `the slide played backward, MEASURED on this tree's table: ${slid.length} rows asked of the table, ${slid.length - short} ended in a hand, ${short} ended short and in no hand\n${slid.join("\n")}`,
+          `the slide played backward, MEASURED on this tree's table: ${slid.length} rows asked of the table, ${slid.length - short} ended in a hand, ${short} ended short and in no hand; ${near} rows past both hands' reach were taken by the waiting hand's own catch, no slide asked\n${slid.join("\n")}`,
         );
     },
     LONG,
