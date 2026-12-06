@@ -319,7 +319,7 @@ describe("Donnie's eyes' discs: F3's colour and a pupil (B1646 (5))", () => {
  * place on that column where the ball is the nearest surface, metres. It is eye_rows.py's reading at its 0.1 mm step (itself the port of
  * the faces' owner's reader, tests/faces.sheet-reader.ts of 048b3f94), kept to the one column.
  */
-const lidColumn = (glb, ballName, weights) => {
+const lidColumn = (glb, ballName, weights, dx = 0) => {
   const STEP = 0.0001;
   const placed = (part) => {
     const prim = part.primitives[0];
@@ -340,7 +340,7 @@ const lidColumn = (glb, ballName, weights) => {
     by0 = Math.min(by0, ball.P[i + 1]);
     by1 = Math.max(by1, ball.P[i + 1]);
   }
-  const [ecx, ecy, R] = [(bx0 + bx1) / 2, (by0 + by1) / 2, Math.max(bx1 - bx0, by1 - by0) / 2];
+  const [ecx, ecy, R] = [(bx0 + bx1) / 2 + dx, (by0 + by1) / 2, Math.max(bx1 - bx0, by1 - by0) / 2];   // dx: the column that far to the man's left of the ball's middle, metres
   const [x0, x1, y0, y1] = [ecx - 2.5 * STEP, ecx + 2.5 * STEP, ecy - R * 1.1, ecy + R * 1.1];
   const ny = Math.ceil((y1 - y0) / STEP);
   const column = ({ P, I }) => {
@@ -367,13 +367,16 @@ const lidColumn = (glb, ballName, weights) => {
   };
   const [ze, zh] = [column(ball), column(head)];
   let [top, low] = [null, null];
+  const runs = []; // every unbroken stretch of the column where the ball is the nearest surface, from the lowest up: [low, top], metres
   for (let j = 0; j < ny; j++) {
     if (!(ze[j] > -1e8 && ze[j] >= zh[j] - 1e-4)) continue;
     const y = y0 + (j + 0.5) * STEP;
     if (low === null) low = y;
     top = y;
+    if (runs.length && Math.abs(y - runs[runs.length - 1][1] - STEP) < STEP / 2) runs[runs.length - 1][1] = y;
+    else runs.push([y, y]);
   }
-  return { top, low };
+  return { top, low, runs };
 };
 const LOOK_DOWN = { eyeLookDownLeft: 1, eyeLookDownRight: 1 };
 
@@ -390,5 +393,25 @@ describe("Donnie's upper lids at the look down (B1679 (3)): the rough lid follow
       console.log(`donnie tripo head, ${ball}, eyeLookDown 1 alone: the upper lid comes down ${film.drop.toFixed(3)} of the rest opening on film (rest ${film.restMm.toFixed(2)} mm, ${film.left.toFixed(3)} left open) and ${rough.drop.toFixed(3)} on rough (rest ${rough.restMm.toFixed(2)} mm, ${rough.left.toFixed(3)} left open)`);
       expect(Math.abs(rough.drop - film.drop)).toBeLessThanOrEqual(0.1);
     });
+  }
+});
+
+describe("Donnie's upper lids at the look down: the ball shows in one stretch, with no strip of ball above the lid's edge", () => {
+  // Each column from 8 mm to the one side of the ball's middle to 8 mm to the other, a millimetre apart, straight from the front, the ball at
+  // rest, eyeLookDown 1 alone. A stretch under 0.25 mm tall is the reading's own grain (two steps and a half) and is not counted.
+  const GRAIN = 0.00025;
+  for (const tier of ["film", "rough"]) {
+    const glb = readGlb(new Uint8Array(readFileSync(`${DIR}/donnie-head.${tier}.glb`)));
+    for (const ball of ["eyeball_L", "eyeball_R"]) {
+      it(`${tier} ${ball}: at eyeLookDown 1 no column across the eye shows the ball in two stretches`, () => {
+        const split = [];
+        for (let mm = -8; mm <= 8; mm++) {
+          const runs = lidColumn(glb, ball, LOOK_DOWN, mm / 1000).runs.filter(([a, b]) => b - a >= GRAIN);
+          if (runs.length > 1) split.push(`${mm} mm: ${runs.map(([a, b]) => ((b - a) * 1000).toFixed(2)).join(" + ")} mm, the gap ${((runs[1][0] - runs[0][1]) * 1000).toFixed(2)} mm`);
+        }
+        console.log(`donnie tripo head, ${tier} ${ball}, eyeLookDown 1 alone: ${split.length} of 17 columns show the ball in two stretches${split.length ? ": " + split.join("; ") : ""}`);
+        expect(split.length, split.join("; ")).toBe(0);
+      });
+    }
   }
 });
