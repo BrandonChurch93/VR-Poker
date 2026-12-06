@@ -81,6 +81,17 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             big.mm,
             `${say}: the largest step of a wrist, mm (the ${big.side} wrist at tick ${big.tick}, in it ${big.holds})`,
           ).toBeLessThanOrEqual(REACH_STEP_MM + 0.01);
+          // THE STANDING THING MOVES 0 MM (the lead's B1545, 3). MEASURED before the hand rose over what stands
+          // where it has laid a thing down (mouse.ts, release): the keys let go at (0.2, 0.3), 47 mm from his
+          // glass's axis, and the empty hand, coming away, took the glass 48.8 mm with it.
+          if (process.env.REACH_ROWS)
+            console.log(
+              `${say}: his glass moved ${b.glassPushedMm().toFixed(2)} mm with no hand closed on it`,
+            );
+          expect(
+            b.glassPushedMm(),
+            `${say}: his glass moved with no hand closed on it, mm`,
+          ).toBe(0);
           emptyTop = Math.max(emptyTop, b.emptyTop());
         }
       }
@@ -290,21 +301,40 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
         }
         expect(still, `${say}: lies still`).toBe(3);
         const rest = lies();
+        // the first of the three ticks it lay still
+        const restTick = b.world.tick - 2;
         const past = HAND_SIDES.map((hand) => b.from(hand, card.id));
         // the button down on it again, inside game.commitSeconds of its rest
         if (Math.hypot(rest[0] - px, rest[2] - pz) > 0.01) b.to(rest, 0.2);
         b.mark();
+        // the wrists' nearest from the press on (the lead's B1548, 2: "the wrists' nearest of 0.2 m holds")
+        let nearest = Infinity;
+        const go = (n: number) => {
+          for (let i = 0; i < n; i++) {
+            b.step(1);
+            nearest = Math.min(
+              nearest,
+              dist(b.world.hands.left.wrist.p, b.world.hands.right.wrist.p),
+            );
+          }
+        };
+        const busyHolds = b.world.hands.right.holds;
         b.mouse.push(b.world.tick, { type: "down" });
         let after = 0;
         for (; after < commitTicks - 3 && b.holder(card.id) === null; after++)
-          b.step(1);
+          go(1);
         const back = b.holder(card.id);
+        // read as the hand has it: `sinceRest` ticks after it came to rest, before game.commitSeconds can end
+        const sinceRest = b.world.tick - restTick;
+        const still0 = tablePort
+          .playerCards(b.world)
+          .some((k) => k.id === card.id);
         const out = b.bigStep();
         b.mark();
-        b.step(4);
+        go(4);
         const came = b.bigStep();
         b.mark();
-        b.step(16);
+        go(16);
         const later = b.bigStep();
         const asked =
           HAND_SIDES.map((x) => b.world.hands.more[x].slide).find(
@@ -314,7 +344,7 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
         const still1 = tablePort
           .playerCards(b.world)
           .some((k) => k.id === card.id);
-        const line = `${say}: rest ${rest.map((v) => v.toFixed(4)).join(" ")}, from the shoulders ${past.map((v) => v.toFixed(4)).join(" and ")} m; at rest ${stroke} ticks after the button is up; ${back === null ? "in no hand" : `in the ${back} hand ${after} ticks after the press`}; the table ${slides ? (asked ? `asked, its slide ${asked.arrives ? "arrives" : "ends short"} at (${asked.ends[0].toFixed(3)}, ${asked.ends[1].toFixed(3)})` : "not asked") : "has no slide"}; lies ${now.map((v) => v.toFixed(4)).join(" ")}; largest wrist step to the hold ${out.mm.toFixed(2)} mm, in the 4 ticks after ${came.mm.toFixed(2)} mm, in the 16 after those ${later.mm.toFixed(2)} mm; farthest wrist ${b.farthest().toFixed(4)} m; still one of his cards ${still1}; pending ${JSON.stringify(b.world.game.pending)}`;
+        const line = `${say}: rest ${rest.map((v) => v.toFixed(4)).join(" ")}, from the shoulders ${past.map((v) => v.toFixed(4)).join(" and ")} m; at rest ${stroke} ticks after the button is up; ${back === null ? "in no hand" : `in the ${back} hand ${after} ticks after the press`}; the table ${slides ? (asked ? `asked, its slide ${asked.arrives ? "arrives" : "ends short"} at (${asked.ends[0].toFixed(3)}, ${asked.ends[1].toFixed(3)})` : "not asked") : "has no slide"}; lies ${now.map((v) => v.toFixed(4)).join(" ")}; largest wrist step to the hold ${out.mm.toFixed(2)} mm, in the 4 ticks after ${came.mm.toFixed(2)} mm, in the 16 after those ${later.mm.toFixed(2)} mm; farthest wrist ${b.farthest().toFixed(4)} m; still one of his cards ${still1}; pending ${JSON.stringify(b.world.game.pending)}; the wrists nearest ${nearest.toFixed(4)} m from the press on; ${sinceRest} ticks from its rest to the hold or the wait's end, still his then ${still0}`;
         rows.push(line);
         if (process.env.REACH_ROWS) console.log(line);
         expect(
@@ -326,7 +356,34 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
           b.glassPushedMm(),
           `${say}: his glass moved with no hand closed on it, mm`,
         ).toBe(0);
+        // WITHIN THE REACH OF THE HAND THAT HOLDS THE FAN AND PAST THE OTHER'S (the lead's B1548, 2 and 3): the free
+        // hand takes it, and it is still a card of his when that hand has it, before game.commitSeconds can end.
+        // (Before this such a card was not reached for and did not move; on the table's 3b5b7123 the card of place
+        // 4 lies so, 0.7879 m from the right shoulder, and the game took it.)
+        if (
+          past[0] > BOUND_M + LEAN_M &&
+          past[1] <= BOUND_M + LEAN_M &&
+          busyHolds === "fan.You"
+        ) {
+          busy++;
+          expect(
+            back,
+            `${say}: within the busy hand's reach: back in the free hand`,
+          ).toBe("left");
+        }
         if (back !== null) {
+          expect(
+            sinceRest,
+            `${say}: ticks from its rest to the hand's hold, under game.commitSeconds`,
+          ).toBeLessThan(commitTicks);
+          expect(
+            still0,
+            `${say}: still a card of his as the hand has it, ${sinceRest} ticks after its rest`,
+          ).toBe(true);
+          expect(
+            nearest,
+            `${say}: the wrists' nearest from the press to 20 ticks after the hold, metres`,
+          ).toBeGreaterThanOrEqual(0.2 - 1e-6);
           inHand++;
           expect(
             Math.max(came.mm, later.mm),
@@ -337,16 +394,7 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             Math.hypot(now[0] - asked.ends[0], now[2] - asked.ends[1]),
             `${say}: lies where the table's slide ended, metres`,
           ).toBeLessThanOrEqual(0.001);
-        else if (
-          past[0] > BOUND_M + LEAN_M &&
-          past[1] <= BOUND_M + LEAN_M &&
-          b.world.hands.right.holds === "fan.You"
-        ) {
-          // within the reach of the hand that holds the fan and past the other's: not reached for, and it does
-          // not move (the bar's row 2, above)
-          busy++;
-          expect(dist(now, rest) * 1000, `${say}: moved, mm`).toBe(0);
-        } else
+        else
           expect(
             back,
             `${say}: neither in a hand nor asked back of the table`,
@@ -354,7 +402,7 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
         b.up();
       }
       console.log(
-        `a card's take-back, MEASURED on this tree's table: ${CARD_PLACES.length} rows, ${inHand} back in a hand, ${busy} within the reach of the hand that holds the fan and not reached for, ${CARD_PLACES.length - inHand - busy} asked back of the table and ended short in no hand`,
+        `a card's take-back, MEASURED on this tree's table: ${CARD_PLACES.length} rows, ${inHand} back in a hand, ${busy} of them from within the reach of the hand that holds the fan, ${CARD_PLACES.length - inHand} asked back of the table and ended short in no hand`,
       );
     },
     LONG,
