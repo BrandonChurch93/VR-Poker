@@ -185,11 +185,12 @@ def main():
         sdm = np.full(shp, np.nan); sdm[ys, xs] = sd
         line = np.array([np.nonzero((sdm[:-1, x] > 0) & (sdm[1:, x] <= 0))[0].min() if ((sdm[:-1, x] > 0) & (sdm[1:, x] <= 0)).any() else np.nan for x in range(shp[1])]); tn = teeth(line)   # the first row, from above, where paint turns to fill
         # the seam as the seat sees it: per column on the line, the lit luminance's step between the two px above and the two px under it (all four on the head's own skin)
-        st = []; stx = []
+        st = []; stx = []; apart = []; rpl = np.full(shp + (3,), np.nan); rpl[ys, xs] = rest
         for x in range(shp[1]):
             if np.isfinite(line[x]):
                 yl = int(line[x])
-                if yl - 1 >= 0 and yl + 3 < shp[0] and np.isfinite(sdm[yl - 1:yl + 4, x]).all(): st.append(abs(lum[yl - 1:yl + 1, x].mean() - lum[yl + 2:yl + 4, x].mean())); stx.append(x)
+                if yl - 1 >= 0 and yl + 3 < shp[0] and np.isfinite(sdm[yl - 1:yl + 4, x]).all():
+                    st.append(abs(lum[yl - 1:yl + 1, x].mean() - lum[yl + 2:yl + 4, x].mean())); stx.append(x); apart.append(float(np.linalg.norm(rpl[yl, x] - rpl[yl + 1, x])))
         st = np.array(st); run = 0; best = 0; last = None
         for x_, v_ in zip(stx, st):                               # B1453 (2)(v): the longest run of columns side by side whose step is over 10 levels
             run = (run + 1 if last is not None and x_ == last + 1 else 1) if v_ > 10 else 0; last = x_; best = max(best, run)
@@ -197,6 +198,19 @@ def main():
         for x_, v_ in zip(stx, st):                               # B1484 (2): the same run for steps over 4 levels (read under no light)
             run4 = (run4 + 1 if last is not None and x_ == last + 1 else 1) if v_ > 4 else 0; last = x_; best4 = max(best4, run4)
         if len(st): r['stepAcrossTheLine'] = dict(columns=int(len(st)), median=round(float(np.median(st)), 1), q90=round(float(np.quantile(st, 0.9)), 1), most=round(float(st.max()), 1), columnsOver10Levels=int((st > 10).sum()), longestRunSideBySideOver10Levels=int(best), columnsOver4Levels=int((st > 4).sum()), longestRunSideBySideOver4Levels=int(best4), what='levels of 255, per column: the mean of the two px above the line less the mean of the two px under it')
+        # the same, left out the columns where the px above the line and the px under it are over 5 mm apart at rest: there the line the seat sees is
+        # the outline of a nearer part of the neck over a farther part (the head turned), not the paint's end on one surface
+        on = np.array(apart) <= 5.0 if len(st) else np.zeros(0, bool)
+        if len(st):
+            s1 = st[on]; sx1 = np.array(stx)[on]; b10 = b4 = 0
+            for lev in (10, 4):
+                run = 0; best_ = 0; last = None
+                for x_, v_ in zip(sx1, s1): run = (run + 1 if last is not None and x_ == last + 1 else 1) if v_ > lev else 0; last = x_; best_ = max(best_, run)
+                if lev == 10: b10 = best_
+                else: b4 = best_
+            r['stepAcrossTheLineOnOneSurface'] = dict(columns=int(on.sum()), columnsLeftOutAsAnOutline=int((~on).sum()), median=round(float(np.median(s1)), 1) if len(s1) else None, most=round(float(s1.max()), 1) if len(s1) else None,
+                                                      columnsOver10Levels=int((s1 > 10).sum()), longestRunSideBySideOver10Levels=int(b10), columnsOver4Levels=int((s1 > 4).sum()), longestRunSideBySideOver4Levels=int(b4),
+                                                      what='stepAcrossTheLine with the columns left out where the px above the line and the px under it stand over 5 mm apart at rest')
         def worst(tt, axis0):
             i = int(np.argmax(tt)); return dict(px=round(float(tt[i]), 2), at=int(i + axis0), over1px=int((tt > 1).sum()))
         r.update(outlineAtTheViewersRight=dict(rows=int(np.isfinite(right).sum()), mostTooth=worst(tr_, y0)), outlineAtTheViewersLeft=dict(rows=int(np.isfinite(left).sum()), mostTooth=worst(tl_, y0)),
