@@ -8,7 +8,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { Ctx, FrameInfo, Pose, Stage, Thing, World } from "../../core/world";
 import { CRATE, LINE, REACH_LINE, ROOM, SEATS, SEAT_HEIGHT_M, SEAT_NAMES, SIDE_TABLE, TABLE, VIEW_FROM_ABOVE, VIEW_FROM_SEAT } from "./layout";
 import { KINDS, hasKind, kindOf, qTurn } from "./kinds";
-import { fanCardPose, fanUpOf, fanWayPose, fanWayShare, rideWayPose, rowCardPose, salFanHoldAt, salFanUp, spotOf, wayFromOf, wayShareOf } from "./cards";
+import { fanCardPose, fanUpOf, fanWayPose, fanWayShare, rideWayPose, rowCardPose, salFanHoldAt, salFanUp, showTurnOf, spotOf, wayFromOf, wayShareOf } from "./cards";
 import { drawnOnMove } from "./onmove";
 import { holdsLiquid, liquidOf, salHoldsGlassAt, salSipGlassPose, salSipGlassRow, tiltOf } from "./glass";
 import { setDrawer } from "./index";
@@ -19,6 +19,43 @@ import { FAR, makeOneCaster } from "./farcast";
 import { rankingCardTexture } from "../../ui/words3d";
 import { forInstances, instancesOf, type Instances } from "../../core/instances";
 import { CARD_UV_OFFSET_ATTR, cardAtlasOffset, cardFaceAtlasTexture, forCardFaces } from "./card-atlas";
+import * as worldLights from "../../world/lights";
+
+/**
+ * The light's own number for the held-card fill (the lead's B1244, 3): `HELD_CARD_FILL_UNIFORM` of
+ * src/world/lights.ts, which the light's builder writes on every frame from the lamp. It is read by its name
+ * from whatever that file exports: on a tree whose lights.ts has not got it yet (this branch, before
+ * agent/light-join is joined) the fill is (0, 0, 0), and the shader's own gate then adds nothing to a pixel.
+ */
+const HELD_CARD_FILL_NAME: string = "HELD_CARD_FILL_UNIFORM";
+const HELD_CARD_FILL_UNIFORM: { value: THREE.Vector3 } =
+  (worldLights as unknown as Record<string, { value: THREE.Vector3 } | undefined>)[HELD_CARD_FILL_NAME] ?? { value: new THREE.Vector3(0, 0, 0) };
+
+/**
+ * The same for the cards the player holds (the lead's B1271, 4, Dec 5, 2026): their own fill and the point it
+ * comes from, by their names from src/world/lights.ts when the light's builder exports them. Until he does the
+ * fill is (0, 0, 0) and no pixel changes. Why they need their own: the face of a card in the player's hand is
+ * turned to his eyes and away from the lamp (MEASURED in Node, the wrist upright: the face's normal on the way
+ * to the bulb -0.58 to -0.59 on all five cards), so the lamp's own light on it is nothing and what is left,
+ * the room's two sky-and-ground lights, is one number for one normal: one colour across all five faces. A
+ * fill that comes from a point on the player's side has a shade across them (the way to the point differs
+ * from card to card).
+ */
+export const HELD_CARD_FILL_YOU_NAME: string = "HELD_CARD_FILL_YOU_UNIFORM";
+export const HELD_CARD_FILL_YOU_FROM_NAME: string = "HELD_CARD_FILL_YOU_FROM_UNIFORM";
+/** Where the player's cards' fill comes from when the light names no point: his eyes over his chair (layout.ts, eyesOf). */
+export const HELD_CARD_FILL_YOU_FROM_DEFAULT: readonly [number, number, number] = [0, 1.2, 0.898];
+const HELD_CARD_FILL_YOU_UNIFORM: { value: THREE.Vector3 } =
+  (worldLights as unknown as Record<string, { value: THREE.Vector3 } | undefined>)[HELD_CARD_FILL_YOU_NAME] ?? { value: new THREE.Vector3(0, 0, 0) };
+const HELD_CARD_FILL_YOU_FROM_UNIFORM: { value: THREE.Vector3 } =
+  (worldLights as unknown as Record<string, { value: THREE.Vector3 } | undefined>)[HELD_CARD_FILL_YOU_FROM_NAME] ?? { value: new THREE.Vector3(...HELD_CARD_FILL_YOU_FROM_DEFAULT) };
+
+/**
+ * Per-instance card-state attribute for held-card lighting (B1224 / B1236 (3)): 1=Sal, 2=Vince, 3=Donnie in
+ * his hand; 4 a card in the player's hand (his fan, or a single card he holds: B1271, 4); 0 every other card.
+ */
+export const CARD_HELD_SEAT_ATTR = "cardHeldSeat";
+export const CARD_HELD_SEAT_CODE: Readonly<Record<"Sal" | "Vince" | "Donnie" | "You", number>> = { Sal: 1, Vince: 2, Donnie: 3, You: 4 };
 
 /** The two named views of the table, as numbers. The scene that owns the views registers them (see applyView). */
 export const VIEWS = { [VIEW_FROM_ABOVE.name]: VIEW_FROM_ABOVE, [VIEW_FROM_SEAT.name]: VIEW_FROM_SEAT } as const;
@@ -267,11 +304,27 @@ const arc = (radius: number, width: number, from: number, to: number, y: number)
 const forGlbCardAtlas = <M extends THREE.MeshStandardMaterial>(material: M): M => {
   const copy = material.clone() as M;
   copy.onBeforeCompile = (shader) => {
+    shader.uniforms.uHeldCardFill = HELD_CARD_FILL_UNIFORM;
+    shader.uniforms.uHeldCardFillYou = HELD_CARD_FILL_YOU_UNIFORM;
+    shader.uniforms.uHeldCardFillYouFrom = HELD_CARD_FILL_YOU_FROM_UNIFORM;
     shader.vertexShader = shader.vertexShader
-      .replace("void main() {", `attribute vec2 ${CARD_UV_OFFSET_ATTR};\nvarying vec2 vCardUvOff;\nvoid main() {`)
-      .replace("#include <uv_vertex>", `#include <uv_vertex>\nvCardUvOff = ${CARD_UV_OFFSET_ATTR};`);
+      .replace(
+        "void main() {",
+        `attribute vec2 ${CARD_UV_OFFSET_ATTR};\nattribute float ${CARD_HELD_SEAT_ATTR};\nvarying vec2 vCardUvOff;\nvarying float vCardHeldSeat;\nvarying vec3 vCardWorldPos;\nvarying vec3 vCardWorldNormal;\nvoid main() {`,
+      )
+      .replace(
+        "#include <uv_vertex>",
+        `#include <uv_vertex>\nvCardUvOff = ${CARD_UV_OFFSET_ATTR};\nvCardHeldSeat = ${CARD_HELD_SEAT_ATTR};`,
+      )
+      .replace(
+        "#include <begin_vertex>",
+        `#include <begin_vertex>\nvec4 hcWorldPos = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\n  hcWorldPos = instanceMatrix * hcWorldPos;\n#endif\nhcWorldPos = modelMatrix * hcWorldPos;\nvCardWorldPos = hcWorldPos.xyz;\nvec3 hcWorldNorm = objectNormal;\n#ifdef USE_INSTANCING\n  hcWorldNorm = mat3(instanceMatrix) * hcWorldNorm;\n#endif\nvCardWorldNormal = normalize(mat3(modelMatrix) * hcWorldNorm);`,
+      );
     shader.fragmentShader = shader.fragmentShader
-      .replace("void main() {", "varying vec2 vCardUvOff;\nvoid main() {")
+      .replace(
+        "void main() {",
+        "varying vec2 vCardUvOff;\nvarying float vCardHeldSeat;\nvarying vec3 vCardWorldPos;\nvarying vec3 vCardWorldNormal;\nuniform vec3 uHeldCardFill;\nuniform vec3 uHeldCardFillYou;\nuniform vec3 uHeldCardFillYouFrom;\nvoid main() {",
+      )
       .replace(
         "#include <map_fragment>",
         `#ifdef USE_MAP
@@ -282,9 +335,32 @@ const forGlbCardAtlas = <M extends THREE.MeshStandardMaterial>(material: M): M =
           vec4 sampledDiffuseColor = texture2D( map, cardUv );
           diffuseColor *= sampledDiffuseColor;
         #endif`,
+      )
+      .replace(
+        "#include <lights_fragment_end>",
+        `#include <lights_fragment_end>
+        {
+          // A man's held card (1, 2, 3): the light's fill from a point by the lamp on his side, as it was.
+          if (vCardHeldSeat > 0.5 && vCardHeldSeat < 3.5 && dot(uHeldCardFill, vec3(1.0)) > 0.0001) {
+            vec3 hcN = normalize(vCardWorldNormal) * (gl_FrontFacing ? 1.0 : -1.0);
+            vec3 hcSrc = vec3(0.0, 1.27, 0.25);
+            if (vCardHeldSeat > 1.5 && vCardHeldSeat < 2.5) hcSrc = vec3(0.25, 1.27, 0.0);
+            else if (vCardHeldSeat > 2.5) hcSrc = vec3(-0.25, 1.27, 0.0);
+            vec3 hcL = normalize(hcSrc - vCardWorldPos);
+            float hcNdotL = max(dot(hcN, hcL), 0.0);
+            reflectedLight.directDiffuse += diffuseColor.rgb * (uHeldCardFill * hcNdotL * 0.318309886);
+          }
+          // A card in the player's hand (4): its own fill, from its own point.
+          if (vCardHeldSeat > 3.5 && dot(uHeldCardFillYou, vec3(1.0)) > 0.0001) {
+            vec3 hcN = normalize(vCardWorldNormal) * (gl_FrontFacing ? 1.0 : -1.0);
+            vec3 hcL = normalize(uHeldCardFillYouFrom - vCardWorldPos);
+            float hcNdotL = max(dot(hcN, hcL), 0.0);
+            reflectedLight.directDiffuse += diffuseColor.rgb * (uHeldCardFillYou * hcNdotL * 0.318309886);
+          }
+        }`,
       );
   };
-  copy.customProgramCacheKey = () => "table/glb-card-atlas-v1";
+  copy.customProgramCacheKey = () => "table/glb-card-atlas-v3-held-cards";
   return copy;
 };
 
@@ -1098,6 +1174,9 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
         const uvAttr = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(52, initialRoom) * 2), 2);
         uvAttr.setUsage(THREE.DynamicDrawUsage);
         geom.setAttribute(CARD_UV_OFFSET_ATTR, uvAttr);
+        const heldAttr = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(52, initialRoom)), 1);
+        heldAttr.setUsage(THREE.DynamicDrawUsage);
+        geom.setAttribute(CARD_HELD_SEAT_ATTR, heldAttr);
       }
       m = instancesOf({ name, geometry: geom, material: mat, room: initialRoom, scene: stage.scene });
       ownedInstancedMeshes.add(m.mesh);
@@ -1126,7 +1205,10 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       // Which thing each row is, this frame: the picture's own record of what it drew where.
       m.mesh.userData.rows = [] as string[];
       m.mesh.userData.place = m.place;
-      if (name === "every card") m.mesh.userData.cardIndices = [] as number[];
+      if (name === "every card") {
+        m.mesh.userData.cardIndices = [] as number[];
+        m.mesh.userData.cardHeldSeats = [] as number[];
+      }
       root.add(m.mesh);
       if (!isGlbProp) flagOrFail(m.mesh, part, name);
       many.set(name, m);
@@ -1389,6 +1471,8 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       (m.mesh.userData.rows as string[]).length = 0;
       const indices = m.mesh.userData.cardIndices as number[] | undefined;
       if (indices) indices.length = 0;
+      const heldSeats = m.mesh.userData.cardHeldSeats as number[] | undefined;
+      if (heldSeats) heldSeats.length = 0;
     }
     const list = world?.things?.list;
     if (!Array.isArray(list)) {
@@ -1397,6 +1481,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     }
     // Whole-game join: the table's draw loop (blender-table) and the men's prop poses meet here; both kept.
     const salPropPoses = new Map<string, Pose>();
+    const manHeldSeat = new Map<string, number>();
     const builtSal = builtState().man;
     // The men's cards (B505: the table's instances are the game's cards, so they are what a man holds). One reading
     // for the three men: the cards of a built man's fan stand in his left hold, fanned in the frame `fanAt` makes of
@@ -1462,7 +1547,8 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
           const onMove = drawnOnMove(world, t, frame.tick);
           if (onMove?.hidden) continue;
           const then = from.at !== null && from.at < frame.tick ? holdLThen(name, man, from.at) : holdL;
-          salPropPoses.set(t.id, rideWayPose(onMove ?? { p: t.p, q: t.q }, fanCardPose(fanAt(then), from.i, from.n), from.hand, onMove ? (onMove.way ?? 0) : wayShareOf(t), then.p));
+          const open = t.data.toFaceUp === true;
+          salPropPoses.set(t.id, rideWayPose(onMove ?? { p: t.p, q: t.q }, fanCardPose(fanAt(then), from.i, from.n), from.hand, onMove ? (onMove.way ?? 0) : wayShareOf(t), rowCardPose(name, 0, open).q, open));
         }
       }
       if (fan.length === 0) return;
@@ -1479,11 +1565,23 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       now();
       const holdL = readHoldLPose(man.body.holds.L as THREE.Object3D);
       const hold = fanAt(holdL);
+      const seatCode = CARD_HELD_SEAT_CODE[name];
       fan.forEach((t, i) => {
+        // The light's held-card fill (B1244, 3) is for a card that is in his hand: one on its way between his
+        // row and his hand (a share under 1) reads 0, as a card that lies in his row does.
+        if (shares[i]! >= 1) manHeldSeat.set(t.id, seatCode);
         // A card on its way down is the card of the fan it was when it was laid (cards.ts, layFanOnItsWay).
         const was = !inFan(t) && typeof t.data.fanI === "number" && typeof t.data.fanN === "number" && t.data.fanN >= 1;
         const inHand = was ? fanCardPose(hold, Number(t.data.fanI), Number(t.data.fanN)) : fanCardPose(hold, i, fan.length);
-        salPropPoses.set(t.id, shares[i]! >= 1 ? inHand : fanWayPose(lying(t), inHand, shares[i]!, holdL.p));
+        // A CARD GOING DOWN TURNS FROM THE HAND AS IT STOOD ON THE TICK IT WAS LAID (the lead's B1084 (1), as
+        // B960 (2) has it for a card that leaves on a path): its place is still on the line to his hand of
+        // this tick, its turn is from the fan as his hand held it then. MEASURED before, list-read nights of
+        // seeds 2, 5 and 9: 28, 58 and 100 steps of Vince's cards over 30 degrees in a tick, the most 90.6, all
+        // in "show his cards" on the tick his body steps (his hand turns over in one step of his clip with
+        // the five cards on their way down from it).
+        const laid = was && typeof t.data.fanAt === "number" && Number.isFinite(t.data.fanAt) && t.data.fanAt < frame.tick ? t.data.fanAt : null;
+        const turnedAs = laid === null ? inHand.q : fanCardPose(fanAt(holdLThen(name, man, laid)), Number(t.data.fanI), Number(t.data.fanN)).q;
+        salPropPoses.set(t.id, shares[i]! >= 1 ? inHand : fanWayPose(lying(t), { p: inHand.p, q: turnedAs }, shares[i]!, holdL.p, t.data.faceUp === true));
       });
     };
     carryFan("Sal", builtSal as HeldBody | null, () => salFanUp(world.men.Sal, frame.tick), (holdL) => salFanHoldAt(holdL.p));
@@ -1552,7 +1650,8 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       // A thing on a man's move stands, rides at his hold and goes on, by his scene's steps (B528, B572; onmove.ts).
       const onMove = salPropPoses.has(t.id) || !frame || !Number.isFinite(frame.tick) ? null : drawnOnMove(world, t, frame.tick);
       if (onMove?.hidden) continue;
-      const override = salPropPoses.get(t.id) ?? onMove;
+      // A card the game turns face up where it lies in a man's row is drawn on its turn (cards.ts, `showTurnOf`).
+      const override = salPropPoses.get(t.id) ?? onMove ?? (t.kind === "card" ? showTurnOf(t) : null);
       const pos = sanitizeDrawPos(override ? override.p : t.p);
       const quat = sanitizeDrawQuat(override ? override.q : t.q);
       // At rest: in no hand, on no man's move, not in the air, and not moved by the world itself either (on a path,
@@ -1587,6 +1686,20 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
           const [uOff, vOff] = cardAtlasOffset(cardIdx);
           uvAttr.setXY(row, uOff, vOff);
           uvAttr.needsUpdate = true;
+          // In a man's hand his seat's number; in the player's hand (his fan or a single card: `heldBy` is his
+          // hand's side) the player's; every other card 0.
+          const heldCode = manHeldSeat.get(t.id) ?? (t.heldBy === "left" || t.heldBy === "right" ? CARD_HELD_SEAT_CODE.You : 0);
+          (m.mesh.userData.cardHeldSeats as number[])[row] = heldCode;
+          let heldAttr = m.mesh.geometry.getAttribute(CARD_HELD_SEAT_ATTR) as THREE.InstancedBufferAttribute | undefined;
+          if (!heldAttr || row >= heldAttr.count) {
+            const grownH = new Float32Array(Math.max(row + 1, heldAttr ? heldAttr.count * 2 : 52));
+            if (heldAttr) grownH.set(heldAttr.array as Float32Array);
+            heldAttr = new THREE.InstancedBufferAttribute(grownH, 1);
+            heldAttr.setUsage(THREE.DynamicDrawUsage);
+            m.mesh.geometry.setAttribute(CARD_HELD_SEAT_ATTR, heldAttr);
+          }
+          heldAttr.setX(row, heldCode);
+          heldAttr.needsUpdate = true;
         }
       }
       if (!holdsLiquid(t)) continue;

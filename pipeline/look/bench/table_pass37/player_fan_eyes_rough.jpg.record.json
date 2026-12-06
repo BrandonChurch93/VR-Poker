@@ -1,0 +1,91 @@
+{
+  "commit": "9513a3e66a98e5059097a4ccd0ae89fb71822304",
+  "parents": [
+    "2a4d43b1e98d311618a218b6aa3582821b6976ff",
+    "10f711adf51b96ff9d643e551e72d97eb0ee85ec"
+  ],
+  "what": "The player's fan of five cards held up, from his eyes as the page draws them: two tiles",
+  "tiles": [
+    {
+      "is": "the approved H5, whole",
+      "sizeInSheet": [
+        1280,
+        720
+      ]
+    },
+    {
+      "is": "ours, whole",
+      "sizeInSheet": [
+        1280,
+        720
+      ],
+      "file": "fan_9513a3e6_eyes_rough.png",
+      "sha256": "bc4ef39195f6160a0c346d149ae55c49a94f18db97890c543e9c5b844ad3767f",
+      "commit": "9513a3e66a98e5059097a4ccd0ae89fb71822304",
+      "parents": [
+        "2a4d43b1e98d311618a218b6aa3582821b6976ff",
+        "10f711adf51b96ff9d643e551e72d97eb0ee85ec"
+      ],
+      "made": "Dec 5, 2026, 7:49 PM MT",
+      "preset": "hand.whole",
+      "seed": 1987,
+      "tick": 5009,
+      "hand": "right",
+      "head": {
+        "p": [
+          0,
+          1.2,
+          0.9
+        ],
+        "q": [
+          -0.3380941,
+          0.1008317,
+          0.0364497,
+          0.9349849
+        ]
+      },
+      "camera": "the view eyes",
+      "fanOpensDegrees": 75.63042895726865,
+      "eachCardOnDegrees": [
+        18.90760723931718,
+        18.907607239317137,
+        18.90760723931718,
+        18.907607239317162
+      ],
+      "samples": 4,
+      "format": {
+        "width": 1280,
+        "height": 720,
+        "name": "1280x720"
+      }
+    }
+  ],
+  "caption": "The lead's B1235 (2), Dec 5, 2026. Both of ours are drawn on scratch merges (never pushed) onto the heads' branch origin agent/tripo-heads-in-game at 2a4d43b1e98d311618a218b6aa3582821b6976ff: the first of the table's 606cb5b2654ed7c78111fe7c7f10641e6d977bf6 (scratch ea9c071b4e8bf2fc2ed2ddb68f2c4387512072e0), the second of the table's 10f711adf51b96ff9d643e551e72d97eb0ee85ec (scratch 9513a3e66a98e5059097a4ccd0ae89fb71822304). The preset hand.whole, seed 1987, the made-up player's hands; the first tick on which the fan of five has been held still 30 ticks. The game's own hint card is in the whole pictures as the page draws it.",
+  "agent": "table_builder_twenty",
+  "tier": "rough",
+  "approved": {
+    "file": "references/approved/VR Poker - R5 H5 - 2720x1530.png",
+    "readFrom": "a copy outside the repo",
+    "sha256": "e8b732f36b6bd4954348649c949e4b43036e13d01543fe8bd87bf30dba8d8ea5"
+  },
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "jpegQuality": 90,
+  "tools": [
+    "pipeline/look/bench/table_pass37/playerfan.mjs",
+    "pipeline/look/bench/table_pass37/sheets.py"
+  ],
+  "size": [
+    2608,
+    752
+  ],
+  "sha256": "30efab3266d63e3470ba5ce937d2d4e0f3eed0552c8672dbb8806cc234ee8cff"
+}
