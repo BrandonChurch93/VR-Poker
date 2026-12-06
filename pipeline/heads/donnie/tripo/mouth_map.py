@@ -1,6 +1,6 @@
 """mouth_map.py: what the seat meets first in every px of the open mouth, by triangle (numpy, scipy, PIL).
 
-    python3 mouth_map.py DUMP_DIR STILL.png HEAD.glb --skin 0:7241,7271:7354 [--pose laugh] [--box 470,415,660,560] [--lit 30] [--out x.json] [--map x.png] [--rows-in x0,y0,x1,y1]
+    python3 mouth_map.py DUMP_DIR STILL.png HEAD.glb --skin 0:7241,7271:7354 [--pose laugh] [--box 470,415,660,560] [--lit 30] [--out x.json] [--map x.png] [--rows-in x0,y0,x1,y1] [--skin-npz x.npz]
 
 DUMP_DIR is neck_probe.mjs --dumps (where every point stands in the room in that pose); STILL is the page's still of the same pose. --skin: the
 head draw's rows that are seen skin (own and laid); every other row of the head draw is lining or bag.
@@ -67,7 +67,7 @@ def main():
     rep = dict(tool='mouth_map.py', head=os.path.basename(glb), pose=pose, box=box, litOver=lit, openingPx=int(hole.sum()), liningOrBagPx=int(lining.sum()), litLiningPx=int(litl.sum()),
                litLiningPxOver2PxFromTheRing=int((litl & (dist > 2)).sum()), islands=len(isl), islandsOver2PxFromTheRing=sum(1 for e in isl if e['furthestFromTheRingPx'] > 2),
                pxOfIslandsOver2PxFromTheRing=sum(e['px'] for e in isl if e['furthestFromTheRingPx'] > 2), mouthsOwnDrawPx=int(mouthd.sum()), anythingElsePx=int(other.sum()),
-               nothingMetPx=int((hole & ~met).sum()), theIslands=isl)
+               nothingMetPx=int((hole & ~met).sum()), darkLiningMeanRGB=[round(float(v), 1) for v in still[lining & ~litl].mean(0)], darkLiningMostLuminance=round(float(lum[lining & ~litl].max()), 1), theIslands=isl)
     print(json.dumps({k: v for k, v in rep.items() if k != 'theIslands'}))
     for e in isl[:12]: print('  ', e)
     if '--rows-in' in opt:                                       # the seen skin's rows in a box of the still: px, mean colour, where the triangle stands at rest
@@ -76,6 +76,8 @@ def main():
         for j in np.argsort(-cnt):
             c = sel & (r_ == rows[j]); g = Tg[rows[j]]; e = dict(row=int(rows[j]), px=int(cnt[j]), meanRGB=[round(float(v), 1) for v in still[c].mean(0)], points=[int(v) for v in g], middleAtRestMm=[round(float(v), 1) for v in Pg[g].mean(0)])
             rep['seenSkinRowsIn']['rows'].append(e); print('   row', e)
+    if '--skin-npz' in opt:                                      # the seen skin's px in the box, as neck_read.py --trace names them
+        ys_, xs_ = np.nonzero(skin); np.savez_compressed(opt['--skin-npz'], ys=ys_ + y0, xs=xs_ + x0, row=r_[ys_, xs_])
     if '--out' in opt: json.dump(rep, open(opt['--out'], 'w'), indent=1)
     if '--map' in opt:
         M = still.astype(np.uint8).copy(); M[lining & ~litl] = (0, 0, 0); M[litl] = (255, 40, 40); M[mouthd] = (60, 90, 230); M[other] = (40, 200, 60)
