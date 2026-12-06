@@ -2,43 +2,43 @@
   "heads": {
     "vince": {
       "file": "portrait-vince.png",
-      "sha256": "c83cc874e0a6f65d373ed38909264ac64bb60fbd45b930745b02cf8e2f683e42",
+      "sha256": "1bb455b9a543f282ee7b562102774550ada7ba2dda2bd46dbd63da4a3545bb33",
       "sources": [
         {
           "file": "public/assets/men/vince-head.film.glb",
-          "sha256": "c83cc874e0a6f65d373ed38909264ac64bb60fbd45b930745b02cf8e2f683e42"
+          "sha256": "1bb455b9a543f282ee7b562102774550ada7ba2dda2bd46dbd63da4a3545bb33"
         },
         {
           "file": "public/assets/men/vince-body.film.glb",
-          "sha256": "7beabd7b99b7c175ca3f68139f62f48d4c3fba694005b7cebc242a4235eb6c18"
+          "sha256": "241d47ece3054ee99fb84e88e94d837c8f46678347ee66ce9d4f4103f2eae814"
         }
       ],
       "commit": "f56bb9a6",
-      "renderedAt": "2026-12-06T03:07:18.557Z"
+      "renderedAt": "2026-12-06T08:04:38.938Z"
     },
     "donnie": {
       "file": "portrait-donnie.png",
-      "sha256": "74ff3f3dd08d3d49c8d04a0f7a75e244fae08e8fc0e4c1a29dbdfc60b4f53ffa",
+      "sha256": "cb13d4f3f0d3a411a74eb7e963e5dc79d6c347f23090c38063a4c572db481cc9",
       "sources": [
         {
           "file": "public/assets/men/donnie-head.film.glb",
-          "sha256": "74ff3f3dd08d3d49c8d04a0f7a75e244fae08e8fc0e4c1a29dbdfc60b4f53ffa"
+          "sha256": "cb13d4f3f0d3a411a74eb7e963e5dc79d6c347f23090c38063a4c572db481cc9"
         },
         {
           "file": "public/assets/men/donnie-body.film.glb",
-          "sha256": "d99db701b803bbaa37424e26e8acff7692049f818f96cea64936fa6d54ef5386"
+          "sha256": "ec249a432c981143650b04d26b1ac4a717660f5b787b1aaefbc0605e623f0368"
         }
       ],
       "commit": "b60e7983",
-      "renderedAt": "2026-12-06T03:07:21.828Z"
+      "renderedAt": "2026-12-06T08:04:42.677Z"
     },
     "sal": {
       "file": "portrait-sal.png",
-      "sha256": "fbb85205485e726001e67c4e296b16837848af83aa34d444b49332c8179535ba",
+      "sha256": "36a62427a27cc1efc18e17fa9d86aa6ea8f147a815a56eb7320b014dee05381d",
       "sources": [
         {
           "file": "public/assets/men/sal-head.film.glb",
-          "sha256": "fbb85205485e726001e67c4e296b16837848af83aa34d444b49332c8179535ba"
+          "sha256": "36a62427a27cc1efc18e17fa9d86aa6ea8f147a815a56eb7320b014dee05381d"
         },
         {
           "file": "public/assets/men/sal-body.film.glb",
@@ -46,7 +46,7 @@
         }
       ],
       "commit": "efec0f75",
-      "renderedAt": "2026-12-06T03:07:15.191Z"
+      "renderedAt": "2026-12-06T08:04:34.746Z"
     }
   }
 }
