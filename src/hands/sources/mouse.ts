@@ -823,13 +823,40 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const r = port.restOf!(world, id, [at[0] + u[0] * far, at[1] + rise, at[2] + u[2] * far], [u[0] * v, (rise * hz) / STROKE.ticks, u[2] * v]);
     return r ? Math.hypot(r[0] - at[0] - u[0] * D, r[2] - at[2] - u[2] * D) : 0;
   };
-  /** The stroke's speed for a place `D` metres along `u`: by the table's own way, halved 16 times (to 0.07 mm/s). */
+  /**
+   * The stroke's speed for a place `D` metres along `u`: THE LEAST speed by which the table's own play brings the
+   * thing there. MEASURED before this, on a merge with the table's let-go (next14 + 3b5b7123), seed 2, the keys in the
+   * left hand: a faster stroke does not always carry farther there. Sent to (0.3, -0.33), 95 mm from a man's glass,
+   * the keys at 2.5 m/s were read to lie 13 mm short of the place and at 2.6 m/s 236 mm short (they come off the
+   * glass); the most speed was read short, taken, and they lay 87.0 mm short. Sent to (0.2, -0.2) the halving ended
+   * in a speed past the first such fall (2.32 m/s), the hand had room for 1.94 m/s only, and they lay 93.5 mm past.
+   * So the speeds are read upward in steps of STROKE_STEP and the halving is done in the first step that reaches;
+   * where none reaches, the speed that comes nearest from short.
+   */
+  const STROKE_STEP = 0.125;
   const strokeSpeed = (world: Readonly<World>, id: string, at: Vec3, u: Vec3, D: number, rise = 0): number => {
-    let lo = 0;
     // (the stroke's whole step, its rise in it, is no longer than the most allows)
-    let hi = Math.sqrt(Math.max(0, STROKE.mostSpeed ** 2 - ((rise * hz) / STROKE.ticks) ** 2));
-    if (restBy(world, id, at, u, hi, STROKE.ticks, rise) <= D) return hi;
-    for (let i = 0; i < 16; i++) {
+    const most = Math.sqrt(Math.max(0, STROKE.mostSpeed ** 2 - ((rise * hz) / STROKE.ticks) ** 2));
+    let lo = 0;
+    let hi = -1;
+    let best = most;
+    let bestD = -Infinity;
+    for (let v = STROKE_STEP; ; v += STROKE_STEP) {
+      const at_ = Math.min(v, most);
+      const d = restBy(world, id, at, u, at_, STROKE.ticks, rise);
+      if (d >= D) {
+        hi = at_;
+        break;
+      }
+      if (d >= bestD) {
+        bestD = d;
+        best = at_;
+      }
+      lo = at_;
+      if (at_ >= most) break;
+    }
+    if (hi < 0) return best;
+    for (let i = 0; i < 13; i++) {
       const mid = (lo + hi) / 2;
       if (restBy(world, id, at, u, mid, STROKE.ticks, rise) < D) lo = mid;
       else hi = mid;
