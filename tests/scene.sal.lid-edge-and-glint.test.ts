@@ -1,0 +1,107 @@
+import { describe, it, expect } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+
+type TierStats = {
+  llBright: number;
+  llMaxLum: number;
+  canthBright: number;
+  shelfCount: number;
+  shelfMinG: number;
+  gapR: number;
+  gapL: number;
+};
+
+function measureGlb(relPath: string): TierStats {
+  const fullPath = path.join(ROOT, relPath);
+  const py = `
+import json, struct, io, sys
+import numpy as np
+from PIL import Image
+
+p = sys.argv[1]
+b = open(p, "rb").read()
+jlen = struct.unpack_from("<I", b, 12)[0]
+g = json.loads(b[20:20+jlen])
+boff = 20 + jlen + 8
+
+def acc(idx):
+    a = g["accessors"][idx]
+    bv = g["bufferViews"][a["bufferView"]]
+    off = boff + bv.get("byteOffset", 0) + a.get("byteOffset", 0)
+    dt = {5120:np.int8,5121:np.uint8,5122:np.int16,5123:np.uint16,5125:np.uint32,5126:np.float32}[a["componentType"]]
+    nc = {"SCALAR":1,"VEC2":2,"VEC3":3,"VEC4":4}[a["type"]]
+    arr = np.frombuffer(b, dtype=dt, count=a["count"]*nc, offset=off)
+    return arr.reshape(a["count"], nc) if nc > 1 else arr
+
+def get_img(idx):
+    im = g["images"][idx]
+    bv = g["bufferViews"][im["bufferView"]]
+    return np.array(Image.open(io.BytesIO(b[boff+bv["byteOffset"]:boff+bv["byteOffset"]+bv["byteLength"]])).convert("RGB"))
+
+ec = {nd["name"]: np.array(nd.get("translation", [0,0,0]), dtype=float) for nd in g["nodes"] if nd.get("name") in ("eyeball_L", "eyeball_R")}
+for m in g["meshes"]:
+    for prim in m["primitives"]:
+        mat = g["materials"][prim["material"]]
+        if "clay_head" in mat.get("name", ""):
+            pos = acc(prim["attributes"]["POSITION"])
+            nrm = acc(prim["attributes"]["NORMAL"])
+            uv = acc(prim["attributes"]["TEXCOORD_0"])
+            alb = get_img(g["textures"][mat["pbrMetallicRoughness"]["baseColorTexture"]["index"]]["source"])
+            mr = get_img(g["textures"][mat["pbrMetallicRoughness"]["metallicRoughnessTexture"]["index"]]["source"])
+            h, w, _ = alb.shape
+            u = np.clip((uv[:,0] % 1.0) * (w - 1), 0, w - 1).astype(int)
+            v = np.clip((uv[:,1] % 1.0) * (h - 1), 0, h - 1).astype(int)
+            ca = alb[v, u]
+            lum_a = 0.2126*ca[:,0] + 0.7152*ca[:,1] + 0.0722*ca[:,2]
+            hm, wm, _ = mr.shape
+            um = np.clip((uv[:,0] % 1.0) * (wm - 1), 0, wm - 1).astype(int)
+            vm = np.clip((uv[:,1] % 1.0) * (hm - 1), 0, hm - 1).astype(int)
+            cmr = mr[vm, um]
+
+            ll = (np.abs(pos[:,0]) > 0.018) & (np.abs(pos[:,0]) < 0.062) & (pos[:,1] > -0.014) & (pos[:,1] < 0.002) & (pos[:,2] > 0.010)
+            shelf = ll & (nrm[:,1] > 0.5)
+            canth = (np.abs(pos[:,0]) > 0.052) & (np.abs(pos[:,0]) < 0.064) & (pos[:,1] > -0.006) & (pos[:,1] < 0.006) & (pos[:,2] > 0.014)
+
+            def gap_mm(ename):
+                c = ec[ename]
+                ul = (np.abs(pos[:,0] - c[0]) < 0.008) & (pos[:,1] > c[1]-0.002) & (pos[:,1] < c[1]+0.015) & (pos[:,2] > c[2]+0.008)
+                return float((pos[ul,1].min() - c[1]) * 1000.0)
+
+            print(json.dumps({
+                "llBright": int((lum_a[ll] > 150).sum()),
+                "llMaxLum": float(lum_a[ll].max()),
+                "canthBright": int((lum_a[canth] > 150).sum()),
+                "shelfCount": int(shelf.sum()),
+                "shelfMinG": int(cmr[shelf, 1].min()),
+                "gapR": gap_mm("eyeball_R"),
+                "gapL": gap_mm("eyeball_L"),
+            }))
+            sys.exit(0)
+`;
+  const out = execFileSync("python3", ["-c", py, fullPath], { encoding: "utf8" });
+  return JSON.parse(out.trim()) as TierStats;
+}
+
+describe("B1830 (3): Sal rough/film lower-lid specks, shelf roughness, and film right-eye lid clearance", () => {
+  for (const tier of ["rough", "film"] as const) {
+    it(`${tier}: lower-lid and outer-corner albedo has 0 bright specks (>150 lum) and matte upward shelf`, () => {
+      const s = measureGlb(`public/assets/men/sal-head.${tier}.glb`);
+      console.log(`MEASURED B1830 ${tier}: llBright=${s.llBright} (maxLum=${s.llMaxLum.toFixed(1)}), canthBright=${s.canthBright}, shelfCount=${s.shelfCount} shelfMinG=${s.shelfMinG}`);
+      expect(s.llBright).toBe(0);
+      expect(s.canthBright).toBe(0);
+      expect(s.shelfCount).toBeGreaterThan(50);
+      expect(s.shelfMinG).toBeGreaterThanOrEqual(200);
+    });
+  }
+
+  it("film: viewer-right (eyeball_L) upper-lid clearance matches viewer-left (eyeball_R) within 0.15 mm for catchlight", () => {
+    const s = measureGlb("public/assets/men/sal-head.film.glb");
+    console.log(`MEASURED B1830 film upper-lid gap: eyeball_R=${s.gapR.toFixed(2)}mm, eyeball_L=${s.gapL.toFixed(2)}mm, diff=${Math.abs(s.gapL - s.gapR).toFixed(2)}mm`);
+    expect(s.gapL).toBeGreaterThanOrEqual(3.0);
+    expect(Math.abs(s.gapL - s.gapR)).toBeLessThanOrEqual(0.15);
+  });
+});
