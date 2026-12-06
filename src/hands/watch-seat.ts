@@ -16,7 +16,7 @@
 import { config, type ShowcaseConfig } from "../core/config";
 import type { Pose, Vec3, World } from "../core/world";
 import { add, qMul, rot } from "./math";
-import { sleeveAim } from "./sleeve";
+import { CUFF, sleeveAim, shoulderOf } from "./sleeve";
 
 export const WATCH_SEAT = {
   /** The bone the seat rides (clay-pose.ts): the sleeve's, which stands where the wrist is and turns by the wrist's bend. */
@@ -45,6 +45,28 @@ export const watchSeat = (wrist: Pose, c: ShowcaseConfig = config): Pose => {
   const arm = sleeveAim("left", wrist, c);
   const inHand = add(arm.p, rot(arm.q, WATCH_SEAT.atM));
   return { p: add(wrist.p, rot(wrist.q, inHand)), q: qMul(wrist.q, arm.q) };
+};
+
+/**
+ * How far the cuff's band has ridden back up the left forearm for this wrist's pose, metres (sleeve.ts, CUFF): 0
+ * unless the watch's face is turned to the seat's eyes and brought near them, CUFF.rideM with it full to them (the
+ * reading pose). It is read off the pose alone, so a still is the same picture however its tick was reached.
+ * `forearm`: the sleeve's line when the caller has it already.
+ */
+export const cuffRide = (wrist: Pose, c: ShowcaseConfig = config, forearm?: Pose): number => {
+  const arm = forearm ?? sleeveAim("left", wrist, c);
+  const at = add(wrist.p, rot(wrist.q, add(arm.p, rot(arm.q, WATCH_SEAT.atM))));
+  const out = rot(wrist.q, rot(arm.q, [0, 1, 0]));
+  const eyes: Vec3 = [0, c.seat.eyeHeightM, shoulderOf("left", c)[2]];
+  const to: Vec3 = [eyes[0] - at[0], eyes[1] - at[1], eyes[2] - at[2]];
+  const far = Math.hypot(to[0], to[1], to[2]);
+  if (!(far > 1e-6)) return 0;
+  const facing = (out[0] * to[0] + out[1] * to[1] + out[2] * to[2]) / far;
+  const step = (k: number): number => {
+    const x = Math.max(0, Math.min(1, k));
+    return x * x * (3 - 2 * x);
+  };
+  return CUFF.rideM * step((facing - CUFF.facing[0]) / (CUFF.facing[1] - CUFF.facing[0])) * step((CUFF.nearM[0] - far) / (CUFF.nearM[0] - CUFF.nearM[1]));
 };
 
 /**

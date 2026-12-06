@@ -1,0 +1,445 @@
+{
+ "id": "C7.09",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "C7.09",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "C7.09.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[willing, then honest] I'll get it... I'm not getting it.",
+ "scene": {
+  "file": "audio/voice/source/C7.09.take1.wav",
+  "start": 0.03,
+  "end": 2.62
+ },
+ "seconds": 2.59,
+ "words": {
+  "start": 0.13,
+  "end": 2.69
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.1,
+   "end": 0.1
+  },
+  {
+   "c": "I",
+   "start": 0.1,
+   "end": 0.161
+  },
+  {
+   "c": "'",
+   "start": 0.161,
+   "end": 0.181
+  },
+  {
+   "c": "l",
+   "start": 0.181,
+   "end": 0.261
+  },
+  {
+   "c": "l",
+   "start": 0.261,
+   "end": 0.281
+  },
+  {
+   "c": " ",
+   "start": 0.281,
+   "end": 0.301
+  },
+  {
+   "c": "g",
+   "start": 0.301,
+   "end": 0.381
+  },
+  {
+   "c": "e",
+   "start": 0.381,
+   "end": 0.422
+  },
+  {
+   "c": "t",
+   "start": 0.422,
+   "end": 0.462
+  },
+  {
+   "c": " ",
+   "start": 0.462,
+   "end": 0.542
+  },
+  {
+   "c": "i",
+   "start": 0.542,
+   "end": 0.562
+  },
+  {
+   "c": "t",
+   "start": 0.562,
+   "end": 0.582
+  },
+  {
+   "c": ".",
+   "start": 0.582,
+   "end": 0.582
+  },
+  {
+   "c": ".",
+   "start": 0.582,
+   "end": 0.582
+  },
+  {
+   "c": ".",
+   "start": 0.582,
+   "end": 0.582
+  },
+  {
+   "c": " ",
+   "start": 0.582,
+   "end": 1.546
+  },
+  {
+   "c": "I",
+   "start": 1.546,
+   "end": 1.606
+  },
+  {
+   "c": "'",
+   "start": 1.606,
+   "end": 1.626
+  },
+  {
+   "c": "m",
+   "start": 1.626,
+   "end": 1.646
+  },
+  {
+   "c": " ",
+   "start": 1.646,
+   "end": 1.727
+  },
+  {
+   "c": "n",
+   "start": 1.727,
+   "end": 1.787
+  },
+  {
+   "c": "o",
+   "start": 1.787,
+   "end": 1.847
+  },
+  {
+   "c": "t",
+   "start": 1.847,
+   "end": 1.867
+  },
+  {
+   "c": " ",
+   "start": 1.867,
+   "end": 1.927
+  },
+  {
+   "c": "g",
+   "start": 1.927,
+   "end": 1.988
+  },
+  {
+   "c": "e",
+   "start": 1.988,
+   "end": 2.008
+  },
+  {
+   "c": "t",
+   "start": 2.008,
+   "end": 2.088
+  },
+  {
+   "c": "t",
+   "start": 2.088,
+   "end": 2.128
+  },
+  {
+   "c": "i",
+   "start": 2.128,
+   "end": 2.148
+  },
+  {
+   "c": "n",
+   "start": 2.148,
+   "end": 2.168
+  },
+  {
+   "c": "g",
+   "start": 2.168,
+   "end": 2.209
+  },
+  {
+   "c": " ",
+   "start": 2.209,
+   "end": 2.289
+  },
+  {
+   "c": "i",
+   "start": 2.289,
+   "end": 2.309
+  },
+  {
+   "c": "t",
+   "start": 2.309,
+   "end": 2.389
+  },
+  {
+   "c": ".",
+   "start": 2.389,
+   "end": 2.389
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I'll",
+   "start": 0.1,
+   "end": 0.281
+  },
+  {
+   "w": "get",
+   "start": 0.301,
+   "end": 0.462
+  },
+  {
+   "w": "it...",
+   "start": 0.542,
+   "end": 0.582
+  },
+  {
+   "w": "I'm",
+   "start": 1.546,
+   "end": 1.646
+  },
+  {
+   "w": "not",
+   "start": 1.727,
+   "end": 1.867
+  },
+  {
+   "w": "getting",
+   "start": 1.927,
+   "end": 2.209
+  },
+  {
+   "w": "it.",
+   "start": 2.289,
+   "end": 2.389
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "ad590c15fdb32575",
+  "sound": {
+   "from": 0.03,
+   "to": 2.47
+  },
+  "firstWordAfterSound": 0.07,
+  "movedBy": {
+   "start": {
+    "w": "get",
+    "by": 0.069,
+    "timing": 0.37,
+    "tool": 0.301
+   },
+   "end": {
+    "w": "it...",
+    "by": 0.108,
+    "timing": 0.69,
+    "tool": 0.582
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.121,
+   "end": 0.13
+  },
+  {
+   "c": "I",
+   "start": 0.13,
+   "end": 0.21
+  },
+  {
+   "c": "'",
+   "start": 0.21,
+   "end": 0.237
+  },
+  {
+   "c": "l",
+   "start": 0.237,
+   "end": 0.263
+  },
+  {
+   "c": "l",
+   "start": 0.263,
+   "end": 0.29
+  },
+  {
+   "c": " ",
+   "start": 0.29,
+   "end": 0.37
+  },
+  {
+   "c": "g",
+   "start": 0.37,
+   "end": 0.397
+  },
+  {
+   "c": "e",
+   "start": 0.397,
+   "end": 0.423
+  },
+  {
+   "c": "t",
+   "start": 0.423,
+   "end": 0.45
+  },
+  {
+   "c": " ",
+   "start": 0.45,
+   "end": 0.57
+  },
+  {
+   "c": "i",
+   "start": 0.57,
+   "end": 0.63
+  },
+  {
+   "c": "t",
+   "start": 0.63,
+   "end": 0.69
+  },
+  {
+   "c": ".",
+   "start": 0.69,
+   "end": 0.823
+  },
+  {
+   "c": ".",
+   "start": 0.823,
+   "end": 0.957
+  },
+  {
+   "c": ".",
+   "start": 0.957,
+   "end": 1.09
+  },
+  {
+   "c": " ",
+   "start": 1.09,
+   "end": 1.49
+  },
+  {
+   "c": "I",
+   "start": 1.49,
+   "end": 1.57
+  },
+  {
+   "c": "'",
+   "start": 1.57,
+   "end": 1.61
+  },
+  {
+   "c": "m",
+   "start": 1.61,
+   "end": 1.65
+  },
+  {
+   "c": " ",
+   "start": 1.65,
+   "end": 1.77
+  },
+  {
+   "c": "n",
+   "start": 1.77,
+   "end": 1.81
+  },
+  {
+   "c": "o",
+   "start": 1.81,
+   "end": 1.85
+  },
+  {
+   "c": "t",
+   "start": 1.85,
+   "end": 1.89
+  },
+  {
+   "c": " ",
+   "start": 1.89,
+   "end": 1.97
+  },
+  {
+   "c": "g",
+   "start": 1.97,
+   "end": 2.004
+  },
+  {
+   "c": "e",
+   "start": 2.004,
+   "end": 2.039
+  },
+  {
+   "c": "t",
+   "start": 2.039,
+   "end": 2.073
+  },
+  {
+   "c": "t",
+   "start": 2.073,
+   "end": 2.107
+  },
+  {
+   "c": "i",
+   "start": 2.107,
+   "end": 2.141
+  },
+  {
+   "c": "n",
+   "start": 2.141,
+   "end": 2.176
+  },
+  {
+   "c": "g",
+   "start": 2.176,
+   "end": 2.21
+  },
+  {
+   "c": " ",
+   "start": 2.21,
+   "end": 2.29
+  },
+  {
+   "c": "i",
+   "start": 2.29,
+   "end": 2.33
+  },
+  {
+   "c": "t",
+   "start": 2.33,
+   "end": 2.37
+  },
+  {
+   "c": ".",
+   "start": 2.37,
+   "end": 2.69
+  }
+ ]
+}

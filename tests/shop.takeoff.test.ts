@@ -1,0 +1,476 @@
+// THE TAKE-OFF (the lead's ruling B930, 2; src/shop/takeoff.ts): when the table is full and the head sees every
+// bought thing, the shop names one thing in world.shop.takeOff for Sal's hand to take off the table.
+//
+// The table's own `mayTakeOff(list, thing)` is not written yet. Every test here sets a STAND-IN for it on the
+// engine, and a stand-in for the table's part (the named thing's row says "away" at since + 196). Outside a test
+// the engine has no function and names nothing: that is held here too.
+import { describe, expect, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { emptyWorld, type Thing, type World } from "../src/core/world";
+import { setPictureT } from "../src/scenes/table";
+import { stepBought } from "../src/scenes/table/bought";
+import { stepPaths } from "../src/scenes/table/cards";
+import type { ServeGate } from "../src/shop/buying";
+import { SHOP_CAP, SHOP_CAP_VIEW_DEGREES, SHOP_WAIT_LIMIT_SECONDS } from "../src/shop/cap";
+import { secondsToTicks, type ShopItemId } from "../src/shop/catalog";
+import { createShopEngine } from "../src/shop/engine";
+import { TAKE_OFF, createTakeOffState, stepTakeOff, takeOffChoice, type TakeOffAsk, type TakeOffThing } from "../src/shop/takeoff";
+
+// The ruling's numbers, written out: a test fails by its count if the code's numbers move.
+const WAIT = 600;
+const TOUCH = 48;
+const LIFT = 60;
+const AWAY = 196;
+const REST = 228;
+const GIVE_UP = 600;
+const AGAIN = 60;
+const LIMIT = 1_800;
+
+const isBought = (t: Thing): boolean => !!t && t.where !== "away" && typeof t.data?.bought === "string";
+const headQ = (yawDeg: number, pitchDeg: number): [number, number, number, number] => {
+  const y = (yawDeg * Math.PI) / 360;
+  const p = (pitchDeg * Math.PI) / 360;
+  return [Math.cos(y) * Math.sin(p), Math.sin(y) * Math.cos(p), -Math.sin(y) * Math.sin(p), Math.cos(y) * Math.cos(p)];
+};
+const degreesOff = (head: { p: readonly number[]; q: readonly number[] }, at: readonly number[]): number => {
+  const [x, y, z, w] = head.q;
+  const f = [-(2 * (x * z + w * y)), -(2 * (y * z - w * x)), -(1 - 2 * (x * x + y * y))];
+  const d = [at[0] - head.p[0], at[1] - head.p[1], at[2] - head.p[2]];
+  return (Math.acos((f[0] * d[0] + f[1] * d[1] + f[2] * d[2]) / Math.hypot(d[0], d[1], d[2])) * 180) / Math.PI;
+};
+
+// ---- the rule on its own rows ----
+
+const row = (n: number, more: Partial<{ where: string; heldBy: unknown; path: boolean; id: string; bought: string | null }> = {}): TakeOffThing => ({
+  id: more.id ?? `bought.${n}`,
+  where: more.where ?? "table",
+  heldBy: more.heldBy ?? null,
+  data: more.bought === null ? {} : { bought: more.bought ?? `bought.${n}`, ...(more.path ? { path: true } : {}) },
+});
+const eightRows = (): TakeOffThing[] => [1, 2, 3, 4, 5, 6, 7, 8].map((n) => row(n, [3, 4, 8].includes(n) ? { where: "floor" } : {}));
+/** An ask on which a thing is named: the first order waiting since tick 100, pressed on 99, everything else open. */
+const ask = (tick: number, over: Partial<TakeOffAsk> = {}): TakeOffAsk => ({
+  tick,
+  first: { orderId: "order.9", orderedAtTick: 99, waiting: true, waitingSinceTick: 100 },
+  cap: { waits: true },
+  serveRuns: false,
+  gateOpen: true,
+  limitTicks: LIMIT,
+  list: eightRows(),
+  mayTakeOff: () => true,
+  ...over,
+});
+
+describe("the take-off (B930, 2): the rule", () => {
+  it(`the numbers: a wait of ${WAIT} ticks, the touch at ${TOUCH}, no move before ${LIFT}, away at ${AWAY}, the hand at rest at ${REST}, given up at ${GIVE_UP}, named again no sooner than ${AGAIN} ticks after the player took the thing; the guard's limit ${LIMIT}`, () => {
+    expect(TAKE_OFF).toEqual({ waitTicks: WAIT, touchTicks: TOUCH, liftTicks: LIFT, awayTicks: AWAY, restTicks: REST, giveUpTicks: GIVE_UP, againAfterTicks: AGAIN });
+    expect(secondsToTicks(SHOP_WAIT_LIMIT_SECONDS, config)).toBe(LIMIT);
+    expect(TOUCH).toBeLessThan(LIFT);
+    expect(LIFT).toBeLessThan(AWAY);
+    expect(AWAY).toBeLessThan(REST);
+    // a thing named on the first tick it can be is away before the guard's limit, with room for a second and a third
+    expect(1 + WAIT + 3 * (REST + 1)).toBeLessThan(LIMIT);
+  });
+
+  it("which thing: the oldest bought thing on the table the table says yes for; never one by the floor, in a hand, with a man, on its way, away, or not bought; with no function, none", () => {
+    const yes = (): boolean => true;
+    expect(takeOffChoice(eightRows(), yes)?.id).toBe("bought.1");
+    // the table says no for the oldest: the next oldest on the table
+    expect(takeOffChoice(eightRows(), (_l, t) => t.id !== "bought.1")?.id).toBe("bought.2");
+    // the oldest three on the table refused: the next is not bought.3 or bought.4 (by the floor) but bought.6
+    expect(takeOffChoice(eightRows(), (_l, t) => !["bought.1", "bought.2", "bought.5"].includes(t.id))?.id).toBe("bought.6");
+    expect(takeOffChoice(eightRows(), () => false)).toBeNull();
+    expect(takeOffChoice(eightRows(), null)).toBeNull();
+    expect(takeOffChoice(null, yes)).toBeNull();
+    // oldest by the order's number, not by the list's order, and 10 after 9
+    expect(takeOffChoice([row(10), row(9), row(12)], yes)?.id).toBe("bought.9");
+    // two things of one order: by id
+    expect(takeOffChoice([row(4, { id: "bought.4.b" }), row(4, { id: "bought.4.a" })], yes)?.id).toBe("bought.4.a");
+    // each of these is passed over, and the function is not even asked about it
+    const asked: string[] = [];
+    const list = [row(1, { where: "floor" }), row(2, { where: "hand" }), row(3, { heldBy: "R" }), row(4, { where: "man" }), row(5, { where: "away" }), row(6, { path: true }), row(7, { bought: null }), row(8, { where: "air" }), row(9)];
+    expect(takeOffChoice(list, (_l, t) => { asked.push(t.id); return true; })?.id).toBe("bought.9");
+    expect(asked).toEqual(["bought.9"]);
+    // the function is given the whole list and the row itself
+    const whole = eightRows();
+    takeOffChoice(whole, (l, t) => { expect(l).toBe(whole); expect(whole).toContain(t); return false; });
+  });
+
+  it(`when: on the first tick the first order has waited ${WAIT} ticks, and not a tick sooner; never while the cap has room, the missing room is the floor's, a serve runs, the gate is shut, no thing passes, or the thing could not be away before the guard's limit`, () => {
+    // waiting since tick 100: not on tick 699, on tick 700
+    const s = createTakeOffState();
+    for (let t = 100; t < 100 + WAIT; t++) expect(stepTakeOff(s, ask(t)), `tick ${t}`).toBe("none");
+    expect(s.field).toBeNull();
+    expect(stepTakeOff(s, ask(100 + WAIT))).toBe("named");
+    expect(s.field).toEqual({ thing: "bought.1", since: 100 + WAIT });
+    expect(s.forOrder).toBe("order.9");
+    // each of these alone stops it on that same tick
+    const stops: [string, Partial<TakeOffAsk>][] = [
+      ["no order", { first: null }],
+      ["the first order is queued, not waiting", { first: { orderId: "order.9", orderedAtTick: 99, waiting: false, waitingSinceTick: 100 } }],
+      ["the cap has room", { cap: { waits: false } }],
+      ["the missing room is the floor's", { cap: { waits: true, floor: true } }],
+      ["a serve runs", { serveRuns: true }],
+      ["the gate is shut", { gateOpen: false }],
+      ["no function", { mayTakeOff: null }],
+      ["no thing passes", { mayTakeOff: () => false }],
+      ["no list", { list: null }],
+      ["no bought thing on the table", { list: eightRows().map((r) => ({ ...r, where: "floor" })) }],
+      ["with the thing gone the order would wait for the floor's room", { capWithout: () => ({ waits: true, floor: true }) }],
+    ];
+    for (const [why, over] of stops) {
+      const st = createTakeOffState();
+      expect(stepTakeOff(st, ask(100 + WAIT, over)), why).toBe("none");
+      expect(st.field, why).toBeNull();
+    }
+    // with the thing gone the order still waits for the count (an order of two things): it is named
+    const two = createTakeOffState();
+    expect(stepTakeOff(two, ask(100 + WAIT, { capWithout: () => ({ waits: true }) }))).toBe("named");
+    // the guard's limit: pressed on tick 99, the limit is tick 1,899. The last tick a thing is named is the one
+    // from which it is away a tick before the limit; on the next tick nothing is named.
+    const lastTick = 99 + LIMIT - AWAY - 1;
+    const late = { orderId: "order.9", orderedAtTick: 99, waiting: true, waitingSinceTick: 100 };
+    const a = createTakeOffState();
+    expect(stepTakeOff(a, ask(lastTick, { first: late }))).toBe("named");
+    expect(a.field!.since + AWAY).toBe(99 + LIMIT - 1);
+    const b = createTakeOffState();
+    expect(stepTakeOff(b, ask(lastTick + 1, { first: late }))).toBe("none");
+    expect(b.field).toBeNull();
+  });
+
+  it(`before the touch the thing is the player's: on the tick a hand holds it, or it is no longer on the table, the field is null and nothing is named for ${AGAIN} ticks; from the touch on a hand changes nothing`, () => {
+    for (const age of [0, 1, 20, TOUCH - 1]) {
+      for (const taken of [{ heldBy: "R" }, { where: "hand" }, { where: "man" }, { where: "floor" }, { where: "away" }, "gone"] as const) {
+        const s = createTakeOffState();
+        expect(stepTakeOff(s, ask(700))).toBe("named");
+        for (let t = 701; t < 700 + age; t++) expect(stepTakeOff(s, ask(t)), `tick ${t}`).toBe("runs");
+        const at = 700 + Math.max(1, age);
+        const list = taken === "gone" ? eightRows().filter((r) => r.id !== "bought.1") : eightRows().map((r) => (r.id === "bought.1" ? { ...r, ...taken } : r));
+        expect(stepTakeOff(s, ask(at, { list })), `age ${age}, ${JSON.stringify(taken)}`).toBe("taken_by_player");
+        expect(s.field).toBeNull();
+        expect(s.notBefore).toBe(at + AGAIN);
+        // nothing for AGAIN ticks; then the next oldest on the table (the one taken is in a hand, by the floor, away or gone)
+        for (let t = at + 1; t < at + AGAIN; t++) expect(stepTakeOff(s, ask(t, { list })), `tick ${t}`).toBe("none");
+        expect(stepTakeOff(s, ask(at + AGAIN, { list }))).toBe("named");
+        expect(s.field).toEqual({ thing: "bought.2", since: at + AGAIN });
+      }
+    }
+    // on the tick of the touch and after it: the thing is Sal's
+    for (const age of [TOUCH, TOUCH + 1, LIFT, AWAY - 1]) {
+      const s = createTakeOffState();
+      stepTakeOff(s, ask(700));
+      const list = eightRows().map((r) => (r.id === "bought.1" ? { ...r, heldBy: "R", where: "hand" } : r));
+      expect(stepTakeOff(s, ask(700 + age, { list })), `age ${age}`).toBe("runs");
+      expect(s.field).toEqual({ thing: "bought.1", since: 700 });
+    }
+  });
+
+  it(`it runs its own length: the gate shutting, a serve's flag or the cap's answer changes nothing once a thing is named; the field is null on the first tick from ${REST} on which the thing is away, not at ${AWAY}; an order that left the queue before the touch ends it`, () => {
+    const s = createTakeOffState();
+    stepTakeOff(s, ask(700));
+    const awayList = eightRows().map((r) => (r.id === "bought.1" ? { ...r, where: "away" } : r));
+    for (let t = 701; t < 700 + REST; t++) {
+      const over: Partial<TakeOffAsk> = { gateOpen: t % 2 === 0, cap: { waits: t < 700 + AWAY }, list: t >= 700 + AWAY ? awayList : eightRows() };
+      expect(stepTakeOff(s, ask(t, over)), `tick ${t}`).toBe("runs");
+      expect(s.field, `tick ${t}`).toEqual({ thing: "bought.1", since: 700 });
+    }
+    expect(stepTakeOff(s, ask(700 + REST, { list: awayList, cap: { waits: false } }))).toBe("done");
+    expect(s.field).toBeNull();
+    expect(s.notBefore).toBe(0);
+    expect(s.gaveUpFor).toBeNull();
+    // away late (at 300 after the naming): null on that tick
+    const l = createTakeOffState();
+    stepTakeOff(l, ask(700));
+    for (let t = 701; t < 1000; t++) expect(stepTakeOff(l, ask(t)), `tick ${t}`).toBe("runs");
+    expect(stepTakeOff(l, ask(1000, { list: awayList }))).toBe("done");
+    // the order left before the touch (dropped, or the night over): Sal has not touched the thing
+    const o = createTakeOffState();
+    stepTakeOff(o, ask(700));
+    expect(stepTakeOff(o, ask(700 + TOUCH - 1, { first: null }))).toBe("order_left");
+    expect(o.field).toBeNull();
+    expect(o.notBefore).toBe(0);
+    // after the touch the order's leaving changes nothing
+    const p = createTakeOffState();
+    stepTakeOff(p, ask(700));
+    expect(stepTakeOff(p, ask(700 + TOUCH, { first: null }))).toBe("runs");
+    expect(p.field).toEqual({ thing: "bought.1", since: 700 });
+  });
+
+  it(`a thing that still stands at ${GIVE_UP} ticks: the field is null on that tick, nothing more is named for that order, and a later order is served the rule again`, () => {
+    const s = createTakeOffState();
+    stepTakeOff(s, ask(700));
+    for (let t = 701; t < 700 + GIVE_UP; t++) expect(stepTakeOff(s, ask(t)), `tick ${t}`).toBe("runs");
+    expect(stepTakeOff(s, ask(700 + GIVE_UP))).toBe("gave_up");
+    expect(s.field).toBeNull();
+    expect(s.gaveUpFor).toBe("order.9");
+    for (let t = 700 + GIVE_UP + 1; t < 99 + LIMIT; t++) expect(stepTakeOff(s, ask(t)), `tick ${t}`).toBe("none");
+    const next = { orderId: "order.10", orderedAtTick: 1_900, waiting: true, waitingSinceTick: 1_901 };
+    expect(stepTakeOff(s, ask(1_901 + WAIT - 1, { first: next }))).toBe("none");
+    expect(stepTakeOff(s, ask(1_901 + WAIT, { first: next }))).toBe("named");
+    expect(s.forOrder).toBe("order.10");
+  });
+});
+
+// ---- through the shop's engine and the table's own serve ----
+
+/**
+ * A night of eight single things in a seeing head's view (as tests/shop.cap.test.ts), with a stand-in for the
+ * table's part of a take-off: on the tick world.shop.takeOff's thing is `AWAY` ticks old its row says "away",
+ * unless `tableTakesIt` is false.
+ */
+const nightOfEight = (mayTakeOff: ((list: readonly Thing[], thing: Thing) => boolean) | null) => {
+  const shop = createShopEngine({ wallet: { looseStacks: 4_000, rolls: 0, potDollars: 0 } });
+  shop.mayTakeOff = mayTakeOff;
+  const w: World = emptyWorld(config, config.seed);
+  setPictureT(w.things);
+  const clock = clockNumbers();
+  const seeing = { p: [0.1, 2.6, 2.4], q: headQ(0, -47.7) };
+  const opts = { tableTakesIt: true };
+  let tick = 0;
+  let heard = 0;
+  const fields: ({ thing: string; since: number } | null)[] = [];
+  const step = (gate?: ServeGate): void => {
+    tick += 1;
+    w.sound.events.length = 0;
+    w.things.happened.length = 0;
+    stepBought(w, tick, clock);
+    stepPaths(w.things, tick);
+    // The stand-in for the table: the thing named is out of the room `AWAY` ticks after it was named.
+    const named = w.shop.takeOff;
+    if (opts.tableTakesIt && named && tick >= named.since + AWAY) {
+      const t = w.things.list.find((x) => x.id === named.thing);
+      if (t && t.where !== "away") t.where = "away";
+    }
+    w.hands.head = seeing as World["hands"]["head"];
+    shop.readWorld(w);
+    shop.step(gate);
+    heard = shop.syncWorld(w, heard);
+    fields[tick] = w.shop.takeOff ? { ...w.shop.takeOff } : null;
+    expect(w.things.list.filter(isBought).length, `tick ${tick}: bought things in the room`).toBeLessThanOrEqual(SHOP_CAP.things);
+    expect(w.shop.gone, `tick ${tick}: the cap names nothing, the head sees every thing`).toEqual([]);
+    expect(w.shop.serve !== null && w.shop.takeOff !== null, `tick ${tick}: a serve and a take-off at once`).toBe(false);
+  };
+  const idle = (): boolean => w.shop.serve === null && w.shop.orders.length === 0 && shop.buying.queue.length === 0;
+  const eight: ShopItemId[] = ["lighter", "glass", "whiskey_bottle", "peanuts", "hairspray", "beer", "ball", "quarters"];
+  for (const item of eight) {
+    expect(shop.buyDirect(item).order, item).not.toBeNull();
+    let ran = 0;
+    do { step(); ran += 1; } while (!idle() && ran < 4000);
+    expect(idle(), `${item} is served`).toBe(true);
+  }
+  for (let i = 0; i < 400; i++) step();
+  const standing = w.things.list.filter(isBought);
+  expect(standing.map((t) => `${t.data.bought}:${t.where}`)).toEqual(["bought.1:table", "bought.2:table", "bought.3:floor", "bought.4:floor", "bought.5:table", "bought.6:table", "bought.7:table", "bought.8:floor"]);
+  for (const t of standing) expect(degreesOff(seeing, t.p), `${t.id} from straight ahead`).toBeLessThan(SHOP_CAP_VIEW_DEGREES - 10);
+  expect(fields.every((f) => f === null), "no take-off while the eight are bought").toBe(true);
+  const thing = (id: string): Thing => w.things.list.find((t) => t.id === id)!;
+  const standingNow = (): string[] => w.things.list.filter(isBought).map((t) => String(t.data.bought));
+  return { shop, w, step, opts, fields, thing, standingNow, get tick() { return tick; } };
+};
+const yes = (): boolean => true;
+
+describe("the take-off (B930, 2): through the shop's engine and the table's serve, the table's part a stand-in", () => {
+  it(`a ninth order that comes on the felt, the head seeing all eight: it waits ${WAIT} ticks unpaid; on the next tick the oldest thing on the table is named; no serve for ${REST} ticks; the thing is away at ${AWAY}; on tick ${REST} the field is null and the reach begins, paid once; nine were bought, eight stand, and the cap named nothing`, () => {
+    const night = nightOfEight(yes);
+    const { shop, w, step, fields } = night;
+    const stacksBefore = shop.wallet.looseStacks;
+    const pressed = night.tick;
+    const order = shop.buyDirect("lighter").order!;
+    expect(order).not.toBeNull();
+    const waitFrom = pressed + 1;
+    for (let i = 0; i < WAIT; i++) {
+      step();
+      const mine = shop.buying.queue.find((o) => o.uid === order.uid)!;
+      expect(mine.phase, `tick ${night.tick}`).toBe("waiting");
+      expect(mine.phaseSinceTick).toBe(waitFrom);
+      expect(w.shop.takeOff, `tick ${night.tick}: ${night.tick - waitFrom} ticks waited, nothing named`).toBeNull();
+    }
+    step();
+    const since = night.tick;
+    expect(since).toBe(waitFrom + WAIT);
+    expect(w.shop.takeOff).toEqual({ thing: "bought.1", since });
+    expect(night.thing("bought.1").kind).toBe("lighter");
+    // the take-off's own length: no serve, the order waits unpaid, the pile untouched
+    for (let age = 1; age < REST; age++) {
+      step();
+      expect(w.shop.takeOff, `age ${age}`).toEqual({ thing: "bought.1", since });
+      expect(w.shop.serve, `age ${age}: no serve`).toBeNull();
+      const mine = shop.buying.queue.find((o) => o.uid === order.uid)!;
+      expect(mine.phase, `age ${age}`).toBe("waiting");
+      expect(mine.paid, `age ${age}`).toBe(false);
+      expect(shop.wallet.looseStacks, `age ${age}`).toBe(stacksBefore);
+      expect(night.thing("bought.1").where, `age ${age}: the thing`).toBe(age < AWAY ? "table" : "away");
+      expect(night.standingNow().length, `age ${age}: standing`).toBe(age < AWAY ? 8 : 7);
+    }
+    step();
+    expect(night.tick).toBe(since + REST);
+    expect(w.shop.takeOff, "the hand at rest: the field is null").toBeNull();
+    expect(w.shop.serve, "and the reach begins on the same tick").toEqual({ uid: order.uid, item: "lighter", phase: "reaching_under", since: since + REST });
+    expect(shop.buying.queue.find((o) => o.uid === order.uid)!.paid).toBe(true);
+    expect(shop.wallet.looseStacks).toBe(stacksBefore - order.paidStacks);
+    let ran = 0;
+    while ((w.shop.serve !== null || shop.buying.queue.length > 0) && ran < 2000) { step(); ran += 1; expect(w.shop.takeOff, `tick ${night.tick}: nothing more is named`).toBeNull(); }
+    for (let i = 0; i < 400; i++) { step(); expect(w.shop.takeOff).toBeNull(); }
+    expect(w.shop.bought.map((b) => b.uid)).toEqual(["bought.1", "bought.2", "bought.3", "bought.4", "bought.5", "bought.6", "bought.7", "bought.8", order.uid]);
+    expect(night.standingNow()).toEqual(["bought.2", "bought.3", "bought.4", "bought.5", "bought.6", "bought.7", "bought.8", order.uid]);
+    expect(shop.wallet.looseStacks).toBe(stacksBefore - order.paidStacks);
+    expect(shop.fullOrders).toEqual([]);
+    expect(shop.takeOffLog.map((l) => `${l.did}@${l.tick - since}:${l.thing}`)).toEqual(["named@0:bought.1", `done@${REST}:bought.1`]);
+    expect(fields.filter((f) => f !== null).length, "ticks the field was set").toBe(REST);
+    console.log(`MEASURED a take-off (stand-in table): the ninth order (a lighter) pressed on tick ${pressed}, waiting from ${waitFrom}; bought.1 (${night.thing("bought.1").kind}) named on tick ${since} (${since - waitFrom} ticks waited); the field set for ${fields.filter((f) => f !== null).length} ticks; away at since + ${AWAY}; the reach begun on since + ${REST}; from the press to the reach ${since + REST - pressed} ticks; the cap named 0; standing at the end ${night.standingNow().length}`);
+  }, 60_000);
+
+  it(`with no function (the engine as it is built outside a test today) nothing is ever named: the same ninth order waits to the guard's limit and leaves the queue ${LIMIT} ticks after its press`, () => {
+    const night = nightOfEight(null);
+    const { shop, w, step, fields } = night;
+    const pressed = night.tick;
+    const order = shop.buyDirect("lighter").order!;
+    let droppedAt = 0;
+    for (let i = 0; i < LIMIT + 300 && droppedAt === 0; i++) {
+      step();
+      expect(w.shop.takeOff, `tick ${night.tick}`).toBeNull();
+      if (!shop.buying.queue.some((o) => o.uid === order.uid)) droppedAt = night.tick;
+    }
+    expect(droppedAt - pressed).toBe(LIMIT);
+    expect(shop.fullOrders.map((f) => f.uid)).toEqual([order.uid]);
+    expect(shop.takeOffLog).toEqual([]);
+    expect(fields.every((f) => f === null)).toBe(true);
+    expect(night.standingNow()).toHaveLength(8);
+  }, 60_000);
+
+  it(`the missing room is the floor's (B930, 2: point i): a ninth order that comes by the floor, where three orders lie, names nothing though the table says yes for every thing; it leaves the queue ${LIMIT} ticks after its press`, () => {
+    const night = nightOfEight(yes);
+    const { shop, w, step } = night;
+    const pressed = night.tick;
+    const order = shop.buyDirect("camera").order!;
+    let droppedAt = 0;
+    for (let i = 0; i < LIMIT + 300 && droppedAt === 0; i++) {
+      step();
+      expect(w.shop.takeOff, `tick ${night.tick}`).toBeNull();
+      if (!shop.buying.queue.some((o) => o.uid === order.uid)) droppedAt = night.tick;
+    }
+    expect(droppedAt - pressed).toBe(LIMIT);
+    expect(shop.takeOffLog).toEqual([]);
+    expect(night.standingNow()).toEqual(["bought.1", "bought.2", "bought.3", "bought.4", "bought.5", "bought.6", "bought.7", "bought.8"]);
+  }, 60_000);
+
+  it(`the player takes the named thing before the touch: the field is null on that tick, not at ${GIVE_UP}; ${AGAIN} ticks later the next oldest on the table is named, and the order is served with nine in the room never`, () => {
+    const night = nightOfEight(yes);
+    const { shop, w, step } = night;
+    const order = shop.buyDirect("lighter").order!;
+    for (let i = 0; i <= WAIT; i++) step();
+    const since = night.tick;
+    expect(w.shop.takeOff).toEqual({ thing: "bought.1", since });
+    for (let age = 1; age < 20; age++) step();
+    // the player's hand takes the lighter (a stand-in for the hands: the table's row says so)
+    const lighter = night.thing("bought.1");
+    lighter.heldBy = "right";
+    lighter.where = "hand";
+    step();
+    const takenAt = night.tick;
+    expect(takenAt - since).toBe(20);
+    expect(w.shop.takeOff, "null on the tick the hand has it").toBeNull();
+    for (let i = 1; i < AGAIN; i++) { step(); expect(w.shop.takeOff, `${i} ticks after`).toBeNull(); expect(w.shop.serve).toBeNull(); }
+    step();
+    expect(night.tick).toBe(takenAt + AGAIN);
+    expect(w.shop.takeOff).toEqual({ thing: "bought.2", since: takenAt + AGAIN });
+    for (let age = 1; age < REST; age++) { step(); expect(w.shop.takeOff, `age ${age}`).toEqual({ thing: "bought.2", since: takenAt + AGAIN }); }
+    step();
+    expect(w.shop.takeOff).toBeNull();
+    expect(w.shop.serve).toEqual({ uid: order.uid, item: "lighter", phase: "reaching_under", since: takenAt + AGAIN + REST });
+    let ran = 0;
+    while ((w.shop.serve !== null || shop.buying.queue.length > 0) && ran < 2000) { step(); ran += 1; }
+    expect(night.standingNow()).toEqual(["bought.1", "bought.3", "bought.4", "bought.5", "bought.6", "bought.7", "bought.8", order.uid]);
+    expect(shop.takeOffLog.map((l) => `${l.did}@${l.tick - since}:${l.thing}`)).toEqual(["named@0:bought.1", "taken_by_player@20:bought.1", `named@${20 + AGAIN}:bought.2`, `done@${20 + AGAIN + REST}:bought.2`]);
+    expect(shop.fullOrders).toEqual([]);
+  }, 60_000);
+
+  it(`the thing still stands at ${GIVE_UP} ticks (the table's stand-in takes nothing): the field is null on that tick, nothing more is named, and the order's wait runs on to the guard, ${LIMIT} ticks after its press`, () => {
+    const night = nightOfEight(yes);
+    const { shop, w, step, opts } = night;
+    opts.tableTakesIt = false;
+    const pressed = night.tick;
+    const order = shop.buyDirect("lighter").order!;
+    for (let i = 0; i <= WAIT; i++) step();
+    const since = night.tick;
+    expect(w.shop.takeOff).toEqual({ thing: "bought.1", since });
+    for (let age = 1; age < GIVE_UP; age++) { step(); expect(w.shop.takeOff, `age ${age}`).toEqual({ thing: "bought.1", since }); expect(w.shop.serve).toBeNull(); }
+    step();
+    expect(w.shop.takeOff, `null at ${GIVE_UP}`).toBeNull();
+    let droppedAt = 0;
+    while (droppedAt === 0 && night.tick < pressed + LIMIT + 300) {
+      step();
+      expect(w.shop.takeOff, `tick ${night.tick}: nothing more is named for it`).toBeNull();
+      if (!shop.buying.queue.some((o) => o.uid === order.uid)) droppedAt = night.tick;
+    }
+    expect(droppedAt - pressed).toBe(LIMIT);
+    expect(shop.fullOrders.map((f) => f.uid)).toEqual([order.uid]);
+    expect(shop.takeOffLog.map((l) => `${l.did}@${l.tick - since}`)).toEqual(["named@0", `gave_up@${GIVE_UP}`]);
+    expect(night.standingNow()).toHaveLength(8);
+  }, 60_000);
+
+  it(`an order of two things (the dice) needs two off: the oldest is named, then on the tick after its ${REST} the next oldest; the reach begins when the second hand is at rest; eight stand`, () => {
+    const night = nightOfEight(yes);
+    const { shop, w, step } = night;
+    const order = shop.buyDirect("dice").order!;
+    for (let i = 0; i <= WAIT; i++) step();
+    const since = night.tick;
+    expect(w.shop.takeOff).toEqual({ thing: "bought.1", since });
+    for (let age = 1; age < REST; age++) step();
+    step();
+    expect(w.shop.takeOff, "the first is done; the order still waits for one more").toBeNull();
+    expect(w.shop.serve).toBeNull();
+    step();
+    const second = night.tick;
+    expect(second).toBe(since + REST + 1);
+    expect(w.shop.takeOff).toEqual({ thing: "bought.2", since: second });
+    for (let age = 1; age < REST; age++) { step(); expect(w.shop.serve).toBeNull(); }
+    step();
+    expect(w.shop.takeOff).toBeNull();
+    expect(w.shop.serve).toEqual({ uid: order.uid, item: "dice", phase: "reaching_under", since: second + REST });
+    let ran = 0;
+    while ((w.shop.serve !== null || shop.buying.queue.length > 0) && ran < 2000) { step(); ran += 1; }
+    for (let i = 0; i < 400; i++) step();
+    expect(night.standingNow()).toEqual(["bought.3", "bought.4", "bought.5", "bought.6", "bought.7", "bought.8", order.uid, order.uid]);
+    expect(shop.takeOffLog.map((l) => `${l.did}:${l.thing}`)).toEqual(["named:bought.1", "done:bought.1", "named:bought.2", "done:bought.2"]);
+  }, 60_000);
+
+  it(`the serve's gate: while a level-1 line is spoken or Sal deals on the tick the wait is ${WAIT}, nothing is named; it is named on the first tick the gate is open, and once named a shut gate does not end it`, () => {
+    for (const shut of [{ level1TalkActive: true, salDealing: false }, { level1TalkActive: false, salDealing: true }, { level1TalkActive: false, salDealing: false, nightOver: true }] as ServeGate[]) {
+      const night = nightOfEight(yes);
+      const { shop, w, step } = night;
+      shop.buyDirect("lighter");
+      // the order is "waiting" from the first tick the gate is open for it: one open tick, then shut
+      step();
+      const waitFrom = night.tick;
+      expect(shop.buying.queue[0].phase).toBe("waiting");
+      for (let i = 1; i < WAIT + 100; i++) { step(shut); expect(w.shop.takeOff, `tick ${night.tick}: the gate is shut`).toBeNull(); }
+      if (shut.nightOver) continue;
+      step();
+      const since = night.tick;
+      expect(since).toBe(waitFrom + WAIT + 100);
+      expect(w.shop.takeOff).toEqual({ thing: "bought.1", since });
+      for (let age = 1; age < REST; age++) { step(shut); expect(w.shop.takeOff, `age ${age}, the gate shut`).toEqual({ thing: "bought.1", since }); }
+      step(shut);
+      expect(w.shop.takeOff).toBeNull();
+      // the serve's own gate is shut: no reach yet; on the first open tick it begins
+      expect(w.shop.serve).toBeNull();
+      step();
+      expect(w.shop.serve?.phase).toBe("reaching_under");
+    }
+  }, 60_000);
+
+  it("a new night: the field and what the take-off remembers are cleared", () => {
+    const night = nightOfEight(yes);
+    const { shop, w, step } = night;
+    shop.buyDirect("lighter");
+    for (let i = 0; i <= WAIT + 10; i++) step();
+    expect(w.shop.takeOff).not.toBeNull();
+    shop.onNewNight();
+    expect(shop.takeOff).toEqual(createTakeOffState());
+    expect(shop.takeOffLog).toEqual([]);
+    const heard = shop.syncWorld(w, shop.sounds.length);
+    expect(heard).toBe(shop.sounds.length);
+    expect(w.shop.takeOff).toBeNull();
+  }, 60_000);
+});

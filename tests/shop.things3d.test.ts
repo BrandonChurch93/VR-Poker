@@ -207,7 +207,11 @@ describe("the shop's models at the pose of their things", () => {
       const card = buildShopPropMesh(item as never);
       const thing = buildShopThingMesh(item as never);
       sizeOf(card).forEach((n, a) => expect(n, `${item} on the card, side ${"xyz"[a]}`).toBeCloseTo(was[a], 4));
-      expect(trianglesOf(thing), item).toBe(trianglesOf(card));
+      // The bowl that stands in the room is cut with fewer sides than the card's (the lead's B813): 804 against 2,284.
+      if (item === "peanuts") {
+        expect(trianglesOf(card), item).toBe(2284);
+        expect(trianglesOf(thing), item).toBe(804);
+      } else expect(trianglesOf(thing), item).toBe(trianglesOf(card));
       expect(thing.children.length, item).toBe(card.children.length);
     }
   });

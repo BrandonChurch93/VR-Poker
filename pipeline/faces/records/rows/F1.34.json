@@ -2,15 +2,15 @@
  "id": "F1.34",
  "man": "Donnie",
  "route": "pulses",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 2.18,
+ "frames": 132,
  "timing": {
-  "from": "silent",
+  "from": "pulses",
   "checked": false,
   "field": null,
-  "file": null,
-  "sha": null
+  "file": "public/audio/opus/voice/F1.34.json",
+  "sha": "e17597b18fd9cdd0"
  },
  "lead": {
   "seconds": 0,
@@ -27,8 +27,8 @@
    "sound": "laugh",
    "size": 0.75,
    "from": 1,
-   "to": 71,
-   "pulses": 4
+   "to": 130,
+   "pulses": 10
   }
  ],
  "leanedOn": [],
@@ -41,5 +41,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/F1.34.wav"
 }

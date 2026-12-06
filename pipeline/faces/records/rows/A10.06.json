@@ -2,19 +2,19 @@
  "id": "A10.06",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 1.12,
+ "frames": 68,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.A10.06.timing.passed",
+  "file": "public/audio/opus/voice/A10.06.json",
+  "sha": "9ef72d009855a05a"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,22 +22,22 @@
    "word": "I'll",
    "sounds": "AY1 L",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.312
+   "start": 0.04,
+   "end": 0.2
   },
   {
    "word": "take",
    "sounds": "T EY1 K",
    "from": "dictionary",
-   "start": 0.37,
-   "end": 0.602
+   "start": 0.32,
+   "end": 0.47
   },
   {
    "word": "that",
    "sounds": "DH AE1 T",
    "from": "dictionary",
-   "start": 0.66,
-   "end": 0.892
+   "start": 0.52,
+   "end": 0.76
   }
  ],
  "sounds": [
@@ -46,64 +46,64 @@
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.25
+   "start": 0,
+   "end": 0.157
   },
   {
    "word": 0,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.25,
-   "end": 0.312
+   "start": 0.157,
+   "end": 0.2
   },
   {
    "word": 1,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.37,
-   "end": 0.419
+   "start": 0.32,
+   "end": 0.352
   },
   {
    "word": 1,
    "sound": "EY1",
    "closed": false,
    "teeth": false,
-   "start": 0.419,
-   "end": 0.553
+   "start": 0.352,
+   "end": 0.438
   },
   {
    "word": 1,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.553,
-   "end": 0.602
+   "start": 0.438,
+   "end": 0.47
   },
   {
    "word": 2,
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 0.66,
-   "end": 0.732
+   "start": 0.52,
+   "end": 0.595
   },
   {
    "word": 2,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.732,
-   "end": 0.841
+   "start": 0.595,
+   "end": 0.708
   },
   {
    "word": 2,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.841,
-   "end": 0.892
+   "start": 0.708,
+   "end": 0.76
   }
  ],
  "closures": 0,
@@ -111,7 +111,7 @@
  "pastTop": 0,
  "wordless": [],
  "leanedOn": [
-  "take"
+  "I'll"
  ],
  "mood": [
   [
@@ -122,5 +122,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/A10.06.wav"
 }

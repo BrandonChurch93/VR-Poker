@@ -2,19 +2,19 @@
  "id": "E1.08",
  "man": "Donnie",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 2.445,
+ "frames": 148,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.E1.08.timing.passed",
+  "file": "public/audio/opus/voice/E1.08.json",
+  "sha": "66f75768b97bd699"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,15 +22,15 @@
    "word": "Uncle",
    "sounds": "AH1 NG K AH0 L",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.413
+   "start": 1.363,
+   "end": 1.643
   },
   {
    "word": "Sal",
    "sounds": "S AE1 L",
    "from": "dictionary",
-   "start": 0.48,
-   "end": 0.68
+   "start": 1.744,
+   "end": 2.345
   }
  ],
  "sounds": [
@@ -39,70 +39,78 @@
    "sound": "AH1",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.185
+   "start": 1.301,
+   "end": 1.451
   },
   {
    "word": 0,
    "sound": "NG",
    "closed": false,
    "teeth": false,
-   "start": 0.185,
-   "end": 0.241
+   "start": 1.451,
+   "end": 1.499
   },
   {
    "word": 0,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.241,
-   "end": 0.291
+   "start": 1.499,
+   "end": 1.54
   },
   {
    "word": 0,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.291,
-   "end": 0.364
+   "start": 1.54,
+   "end": 1.602
   },
   {
    "word": 0,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.364,
-   "end": 0.413
+   "start": 1.602,
+   "end": 1.643
   },
   {
    "word": 1,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.48,
-   "end": 0.543
+   "start": 1.744,
+   "end": 1.932
   },
   {
    "word": 1,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.543,
-   "end": 0.636
+   "start": 1.932,
+   "end": 2.214
   },
   {
    "word": 1,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.636,
-   "end": 0.68
+   "start": 2.214,
+   "end": 2.345
   }
  ],
  "closures": 0,
  "lipToTeeth": 0,
  "pastTop": 0,
- "wordless": [],
+ "wordless": [
+  {
+   "sound": "laugh",
+   "size": 0.75,
+   "from": 1,
+   "to": 79,
+   "pulses": 4
+  }
+ ],
  "leanedOn": [
   "Uncle"
  ],
@@ -115,5 +123,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/E1.08.wav"
 }

@@ -1,0 +1,163 @@
+{
+  "made": "Dec 5, 2026, 10:52 AM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "02afa9e651026eb36e2b16f86d4b11a403a35bcd",
+  "configSha256": "2e6c4df8c176cc4f3e1379427e07ed577f3aeae12ab675ec19a2ecf077992929",
+  "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "the shop from the seat: 3x",
+  "tier": "rough",
+  "samples": 4,
+  "format": {
+    "width": 1280,
+    "height": 720,
+    "name": "1280x720"
+  },
+  "seed": 1987,
+  "preset": "shop.ball",
+  "frame": 560,
+  "takeSha256": "a75050d7c5d521a6baa715edeb73363c733c181dcaa8c0a5ddb322e43ca63206",
+  "view": "free camera",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.9
+    ],
+    "aim": [
+      0.24,
+      0.7699999999187209,
+      0.12
+    ],
+    "fov": 26.27556255681157,
+    "aimGiven": true,
+    "aimFrom": {
+      "record": "ball_3x_rough.jpg.record.json",
+      "commit": "85970f738a09e5ce7320213ca86868b93ecc4468"
+    }
+  },
+  "times": 3,
+  "aim": "things",
+  "target": {
+    "shapes": 1,
+    "at": [
+      0.24,
+      0.7699999999187209,
+      0.12
+    ],
+    "size": [
+      0.060000000000000026,
+      0.059999999837441864,
+      0.06
+    ]
+  },
+  "drawSeconds": 4.06271368,
+  "stats": {
+    "calls": 82,
+    "triangles": 164936,
+    "points": 0,
+    "lines": 0,
+    "samples": 1,
+    "geometries": 54,
+    "textures": 107,
+    "programs": 50,
+    "perSample": {
+      "calls": 80,
+      "triangles": 164932
+    }
+  },
+  "shop": {
+    "meshes": [
+      {
+        "mesh": "shop.house-card.lit",
+        "thing": "",
+        "underThings": false,
+        "seen": true,
+        "castShadow": false,
+        "receiveShadow": true,
+        "materials": 1,
+        "material": {
+          "type": "MeshStandardMaterial",
+          "seeThrough": false,
+          "side": 0,
+          "map": true,
+          "roughnessMap": false,
+          "vertexColors": true
+        },
+        "groups": 0,
+        "triangles": 12
+      },
+      {
+        "mesh": "",
+        "thing": "bought.1",
+        "underThings": true,
+        "seen": true,
+        "castShadow": false,
+        "receiveShadow": true,
+        "materials": 1,
+        "material": {
+          "type": "MeshStandardMaterial",
+          "seeThrough": false,
+          "side": 0,
+          "map": false,
+          "roughnessMap": false,
+          "vertexColors": false
+        },
+        "groups": 0,
+        "triangles": 720
+      },
+      {
+        "mesh": "shop.things.shadow",
+        "thing": "",
+        "underThings": false,
+        "seen": true,
+        "castShadow": true,
+        "receiveShadow": false,
+        "materials": 1,
+        "material": {
+          "type": "MeshBasicMaterial",
+          "seeThrough": false,
+          "side": 0,
+          "map": false,
+          "roughnessMap": false,
+          "vertexColors": false
+        },
+        "groups": 0,
+        "triangles": 720
+      }
+    ],
+    "card": {
+      "at": [
+        0,
+        0.766,
+        0.24
+      ],
+      "size": [
+        0.1899999976158142,
+        0.0015999999595806003,
+        0.125
+      ]
+    },
+    "things": {
+      "shapes": 1,
+      "at": [
+        0.24,
+        0.7699999999187209,
+        0.12
+      ],
+      "size": [
+        0.060000000000000026,
+        0.059999999837441864,
+        0.06
+      ]
+    }
+  }
+}

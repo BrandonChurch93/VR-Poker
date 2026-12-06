@@ -1,0 +1,113 @@
+{
+ "commit": "74ef2676c5a2624cd4a70bcd4d1b6e4ecf415d46",
+ "what": "the house card at 3x, from the seat",
+ "tier": "rough",
+ "preset": "shop.lighter",
+ "seed": 1987,
+ "takeSha256": "f333bac8957e8bc92cc43f8257efcdf84530468c59a615c04fb60738bf855aab",
+ "bought": [
+  "lighter",
+  "glass",
+  "whiskey_bottle",
+  "peanuts",
+  "hairspray",
+  "beer",
+  "ball",
+  "quarters",
+  "whiskey_bottle"
+ ],
+ "ninthBoughtAtTick": 2610,
+ "againAtTick": null,
+ "lastTick": 4448,
+ "mostStandingOnAnyTick": 8,
+ "ticksPerFrame": 2,
+ "times": 3,
+ "fovDegrees": 26.27556255681157,
+ "pictures": [
+  {
+   "file": "o_c418.jpg",
+   "frame": 1514,
+   "tick": 3028,
+   "ticksAfterTheNinthsPress": 418,
+   "shop": {
+    "tick": 2611,
+    "orders": [
+     {
+      "uid": "bought.9",
+      "item": "whiskey_bottle",
+      "tick": 2610
+     }
+    ],
+    "full": [],
+    "cardDollars": 80,
+    "bought": [
+     "bought.1:lighter",
+     "bought.2:glass",
+     "bought.3:whiskey_bottle",
+     "bought.4:peanuts",
+     "bought.5:hairspray",
+     "bought.6:beer",
+     "bought.7:ball",
+     "bought.8:quarters"
+    ],
+    "serve": null
+   },
+   "view": "free camera",
+   "camera": {
+    "place": [
+     0,
+     1.2,
+     0.8999999999999999
+    ],
+    "aim": [
+     0,
+     0.766,
+     0.24
+    ],
+    "fov": 26.27556255681157
+   }
+  },
+  {
+   "file": "o_c1830.jpg",
+   "frame": 2220,
+   "tick": 4440,
+   "ticksAfterTheNinthsPress": 1830,
+   "shop": {
+    "tick": 4410,
+    "orders": [],
+    "full": [
+     {
+      "item": "whiskey_bottle",
+      "tick": 4410
+     }
+    ],
+    "cardDollars": 100,
+    "bought": [
+     "bought.1:lighter",
+     "bought.2:glass",
+     "bought.3:whiskey_bottle",
+     "bought.4:peanuts",
+     "bought.5:hairspray",
+     "bought.6:beer",
+     "bought.7:ball",
+     "bought.8:quarters"
+    ],
+    "serve": null
+   },
+   "view": "free camera",
+   "camera": {
+    "place": [
+     0,
+     1.2,
+     0.8999999999999999
+    ],
+    "aim": [
+     0,
+     0.766,
+     0.24
+    ],
+    "fov": 26.27556255681157
+   }
+  }
+ ]
+}

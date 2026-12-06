@@ -34,6 +34,9 @@ const mtNow = () => new Intl.DateTimeFormat("en-US", { timeZone: "America/Boise"
 /** The numbers of the cut. Silence is kit/12-SOUND.md, section 6: 40 dB under the file's own peak, in 10 ms slices. */
 export const HALVES = { sliceSeconds: 0.01, silenceDbUnderPeak: 40, joinGapSeconds: 0.05, minBetweenSeconds: 0.2, keepSilenceSeconds: 0.15, fadeSeconds: 0.005, lettersOffSeconds: 0.1 };
 
+/** A second take cut at its silence in the place of a first take that had shipped (the row A9.07). */
+export const SECOND_TAKE_CUT = { rule: "the lead's mails B827 (9) and B927 (1), Dec 5, 2026" };
+
 /** The lead's conditions for a first take of Job 3 cut by this road (B544 (3), Dec 5, 2026, 1:55 AM MT). */
 export const B544 = { quietKeptSeconds: 0.04, rule: "the lead's ruling B544 (3), Dec 5, 2026, 1:55 AM MT" };
 
@@ -381,9 +384,16 @@ if (isMain) {
   const lead = chars.findIndex((c) => /[\p{L}\p{N}]/u.test(c.c));
   const characters = off ? timeBySound(chars.map((c) => c.c), sound, len) : chars.map((c, i) => ({ c: c.c, start: r3(Math.min(len, Math.max(0, i < lead ? 0 : c.start))), end: r3(Math.min(len, Math.max(0, c.end))) }));
   const lettersNow = characters.filter((c) => /[\p{L}\p{N}]/u.test(c.c));
-  const { halves: _was, ...keep } = cut;
+  // A row whose first take shipped (kit/addenda/009, section 5) and whose SECOND take is the one cut here: the
+  // record stops saying that the first take ships, and says what it was heard as and what the stretch kept is
+  // heard as (the lead's mails B827 (9) and B927 (1), Dec 5, 2026: the row A9.07).
+  const { halves: _was, firstTakeShips: firstWas, secondTakeCut: _cutWas, ...keep } = cut;
+  const inFirstsPlace = (firstWas || _cutWas) && chosen.stem !== base;
   const now = {
     ...keep,
+    ...(inFirstsPlace
+      ? { secondTakeCut: { rule: SECOND_TAKE_CUT.rule, firstTake: firstWas?.heard ?? _cutWas.firstTake, heard: [chosen.heard[which === "first" ? 0 : 1]].map((x) => `${x.first.model} heard "${x.first.heard}"; ${x.second.model} heard "${x.second.heard}"`)[0] } }
+      : firstWas ? { firstTakeShips: firstWas } : {}),
     take: chosen.stem,
     text_sent: chosen.take.inputs[0].text,
     scene: { file: rel(chosen.wav), start: r3(s.start), end: r3(s.end) },

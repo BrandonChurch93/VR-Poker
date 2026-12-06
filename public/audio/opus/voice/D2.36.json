@@ -1,0 +1,171 @@
+{
+ "id": "D2.36",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.D2.m02",
+ "take": "rest.D2.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[dry, he can guess] How'd she take it?",
+ "scene": {
+  "file": "audio/voice/source/rest.D2.m02.take1.wav",
+  "start": 21.7,
+  "end": 22.84
+ },
+ "seconds": 1.14,
+ "words": {
+  "start": 0.211,
+  "end": 1.266
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.081,
+   "end": 0.081
+  },
+  {
+   "c": "H",
+   "start": 0.081,
+   "end": 0.163
+  },
+  {
+   "c": "o",
+   "start": 0.163,
+   "end": 0.204
+  },
+  {
+   "c": "w",
+   "start": 0.204,
+   "end": 0.224
+  },
+  {
+   "c": "'",
+   "start": 0.224,
+   "end": 0.244
+  },
+  {
+   "c": "d",
+   "start": 0.244,
+   "end": 0.265
+  },
+  {
+   "c": " ",
+   "start": 0.265,
+   "end": 0.326
+  },
+  {
+   "c": "s",
+   "start": 0.326,
+   "end": 0.366
+  },
+  {
+   "c": "h",
+   "start": 0.366,
+   "end": 0.407
+  },
+  {
+   "c": "e",
+   "start": 0.407,
+   "end": 0.427
+  },
+  {
+   "c": " ",
+   "start": 0.427,
+   "end": 0.57
+  },
+  {
+   "c": "t",
+   "start": 0.57,
+   "end": 0.692
+  },
+  {
+   "c": "a",
+   "start": 0.692,
+   "end": 0.753
+  },
+  {
+   "c": "k",
+   "start": 0.753,
+   "end": 0.794
+  },
+  {
+   "c": "e",
+   "start": 0.794,
+   "end": 0.814
+  },
+  {
+   "c": " ",
+   "start": 0.814,
+   "end": 0.916
+  },
+  {
+   "c": "i",
+   "start": 0.916,
+   "end": 0.936
+  },
+  {
+   "c": "t",
+   "start": 0.936,
+   "end": 1.018
+  },
+  {
+   "c": "?",
+   "start": 1.018,
+   "end": 1.018
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "How'd",
+   "start": 0.081,
+   "end": 0.265
+  },
+  {
+   "w": "she",
+   "start": 0.326,
+   "end": 0.427
+  },
+  {
+   "w": "take",
+   "start": 0.57,
+   "end": 0.814
+  },
+  {
+   "w": "it?",
+   "start": 0.916,
+   "end": 1.018
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "93747910708acc9c",
+  "sound": {
+   "from": 0.03,
+   "to": 1.02
+  },
+  "firstWordAfterSound": 0.051,
+  "movedBy": {
+   "start": {
+    "w": "How'd",
+    "by": 0.13,
+    "timing": 0.211,
+    "tool": 0.081
+   },
+   "end": {
+    "w": "she",
+    "by": 0.119,
+    "timing": 0.546,
+    "tool": 0.427
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

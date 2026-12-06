@@ -1,0 +1,313 @@
+{
+ "id": "C2.12",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "C2.12",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "C2.12.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[happy, then boasting] Thanks, pal! See, this is why I brought him.",
+ "scene": {
+  "file": "audio/voice/source/C2.12.take1.wav",
+  "start": 0,
+  "end": 3.22
+ },
+ "seconds": 3.22,
+ "words": {
+  "start": 0.08,
+  "end": 3.36
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.073,
+   "end": 0.08
+  },
+  {
+   "c": "T",
+   "start": 0.08,
+   "end": 0.133
+  },
+  {
+   "c": "h",
+   "start": 0.133,
+   "end": 0.187
+  },
+  {
+   "c": "a",
+   "start": 0.187,
+   "end": 0.24
+  },
+  {
+   "c": "n",
+   "start": 0.24,
+   "end": 0.293
+  },
+  {
+   "c": "k",
+   "start": 0.293,
+   "end": 0.347
+  },
+  {
+   "c": "s",
+   "start": 0.347,
+   "end": 0.4
+  },
+  {
+   "c": ",",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "c": " ",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "c": "p",
+   "start": 0.56,
+   "end": 0.667
+  },
+  {
+   "c": "a",
+   "start": 0.667,
+   "end": 0.773
+  },
+  {
+   "c": "l",
+   "start": 0.773,
+   "end": 0.88
+  },
+  {
+   "c": "!",
+   "start": 0.88,
+   "end": 1.08
+  },
+  {
+   "c": " ",
+   "start": 1.08,
+   "end": 1.28
+  },
+  {
+   "c": "S",
+   "start": 1.28,
+   "end": 1.333
+  },
+  {
+   "c": "e",
+   "start": 1.333,
+   "end": 1.387
+  },
+  {
+   "c": "e",
+   "start": 1.387,
+   "end": 1.44
+  },
+  {
+   "c": ",",
+   "start": 1.44,
+   "end": 1.6
+  },
+  {
+   "c": " ",
+   "start": 1.6,
+   "end": 1.76
+  },
+  {
+   "c": "t",
+   "start": 1.76,
+   "end": 1.82
+  },
+  {
+   "c": "h",
+   "start": 1.82,
+   "end": 1.88
+  },
+  {
+   "c": "i",
+   "start": 1.88,
+   "end": 1.94
+  },
+  {
+   "c": "s",
+   "start": 1.94,
+   "end": 2
+  },
+  {
+   "c": " ",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "c": "i",
+   "start": 2.08,
+   "end": 2.12
+  },
+  {
+   "c": "s",
+   "start": 2.12,
+   "end": 2.16
+  },
+  {
+   "c": " ",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "c": "w",
+   "start": 2.24,
+   "end": 2.267
+  },
+  {
+   "c": "h",
+   "start": 2.267,
+   "end": 2.293
+  },
+  {
+   "c": "y",
+   "start": 2.293,
+   "end": 2.32
+  },
+  {
+   "c": " ",
+   "start": 2.32,
+   "end": 2.48
+  },
+  {
+   "c": "I",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "c": " ",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "c": "b",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "c": "r",
+   "start": 2.72,
+   "end": 2.733
+  },
+  {
+   "c": "o",
+   "start": 2.733,
+   "end": 2.747
+  },
+  {
+   "c": "u",
+   "start": 2.747,
+   "end": 2.76
+  },
+  {
+   "c": "g",
+   "start": 2.76,
+   "end": 2.773
+  },
+  {
+   "c": "h",
+   "start": 2.773,
+   "end": 2.787
+  },
+  {
+   "c": "t",
+   "start": 2.787,
+   "end": 2.8
+  },
+  {
+   "c": " ",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "c": "h",
+   "start": 2.88,
+   "end": 2.933
+  },
+  {
+   "c": "i",
+   "start": 2.933,
+   "end": 2.987
+  },
+  {
+   "c": "m",
+   "start": 2.987,
+   "end": 3.04
+  },
+  {
+   "c": ".",
+   "start": 3.04,
+   "end": 3.36
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Thanks,",
+   "start": 0.08,
+   "end": 0.4
+  },
+  {
+   "w": "pal!",
+   "start": 0.56,
+   "end": 0.88
+  },
+  {
+   "w": "See,",
+   "start": 1.28,
+   "end": 1.44
+  },
+  {
+   "w": "this",
+   "start": 1.76,
+   "end": 2
+  },
+  {
+   "w": "is",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "w": "why",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "w": "I",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "w": "brought",
+   "start": 2.64,
+   "end": 2.8
+  },
+  {
+   "w": "him.",
+   "start": 2.88,
+   "end": 3.04
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "f619d45479888b7e",
+  "sound": {
+   "from": 0.01,
+   "to": 3.1
+  },
+  "firstWordAfterSound": 0.07
+ }
+}

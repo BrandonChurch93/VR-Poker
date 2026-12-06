@@ -351,7 +351,10 @@ describe("Pass 18: Table & Props spatial audio placement, gain/rate bounds & sou
     // `servePlans` of bought.ts stood here from ruling B371, 2 until ruling B371, 4: the search for a
     // landing place in slices is gone, the table keeps nothing between the ticks of a serve, and the name
     // is taken out of the list.
-    const ALLOWED_WEAKMAPS: Record<string, string> = { seen: "things.ts", grabHoldCache: "draw.ts" };
+    // `thenHoldCache` in draw.ts (the lead's B960 (2), Dec 5, 2026): a built man's left hold as his slice and a
+    // tick gone by give it, kept per built man under the whole of that question as its key (48 at the most),
+    // for a card that has left his fan; no cooldown and no sound is in it.
+    const ALLOWED_WEAKMAPS: Record<string, string> = { seen: "things.ts", grabHoldCache: "draw.ts", thenHoldCache: "draw.ts" };
     const tableDir = join(process.cwd(), "src", "scenes", "table");
     const tsFiles = readdirSync(tableDir).filter((f) => f.endsWith(".ts")).sort();
     const weakMapDecls: string[] = [];

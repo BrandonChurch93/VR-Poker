@@ -152,17 +152,38 @@ describe("a bought thing on the rough tier: one shape, one material, the film ti
     film.shop.dispose();
   });
 
+  // The three kinds cut on the rough tier only (the lead's B851, 2): triangles by name, rough and film.
+  const ROUGH_CUT: Record<string, { rough: number; film: number }> = {
+    firecrackers: { rough: 704, film: 992 },
+    boombox: { rough: 716, film: 960 },
+    ball: { rough: 720, film: 816 },
+  };
   it("triangle for triangle the rough shape carries the film shapes' colour, roughness and metalness, and its box is the film's box", () => {
     const rough = drawn("rough");
     const film = drawn("film");
     let triangles = 0;
+    let filmTriangles = 0;
+    const cutSeen: string[] = [];
     let worst = 0;
     for (const [thing, model] of rough.byThing) {
       const other = film.byThing.get(thing)!;
       const r = lookOf(model);
       const fl = lookOf(other);
-      expect([...r.entries()].sort(), `${thing} (${model.userData.item}): the look's numbers, by triangle`).toEqual([...fl.entries()].sort());
+      const cut = ROUGH_CUT[model.userData.item as string];
+      if (cut) {
+        // Cut on the rough tier only (the lead's B851, 2): the same looks as the film shapes', each on no more
+        // triangles than the film's, and the two counts by name.
+        expect([...r.keys()].sort(), `${thing} (${model.userData.item}): the looks, rough against film`).toEqual([...fl.keys()].sort());
+        for (const [look, n] of r) expect(n, `${thing} (${model.userData.item}): triangles of ${look}, rough against film`).toBeLessThanOrEqual(fl.get(look)!);
+        expect([...r.values()].reduce((a, n) => a + n, 0), `${thing} (${model.userData.item}): rough triangles`).toBe(cut.rough);
+        expect([...fl.values()].reduce((a, n) => a + n, 0), `${thing} (${model.userData.item}): film triangles`).toBe(cut.film);
+        expect(cut.rough, `${thing} (${model.userData.item}): 720 or under on the rough tier`).toBeLessThanOrEqual(720);
+        cutSeen.push(model.userData.item as string);
+      } else {
+        expect([...r.entries()].sort(), `${thing} (${model.userData.item}): the look's numbers, by triangle`).toEqual([...fl.entries()].sort());
+      }
       for (const n of r.values()) triangles += n;
+      for (const n of fl.values()) filmTriangles += n;
       const a = boxOf(model);
       const b = boxOf(other);
       const off = Math.max(a.min.distanceTo(b.min), a.max.distanceTo(b.max));
@@ -174,9 +195,13 @@ describe("a bought thing on the rough tier: one shape, one material, the film ti
       expect(model.scale.distanceTo(other.scale), `${thing}: scale`).toBeLessThan(1e-12);
       expect(model.userData.middle, `${thing}: middle`).toEqual(other.userData.middle);
     }
-    // 9,402 triangles for the eighteen buys, as counted on the join's rough frame (shop_pass41)
-    expect(triangles).toBe(9402);
-    console.log(`MEASURED the eighteen buys, rough against film: ${triangles} triangles carry the same colour, roughness and metalness; the boxes differ by ${(worst * 1000).toExponential(2)} mm at most`);
+    // 7,922 triangles for the eighteen buys on the film tier. It was 9,402, as counted on the join's rough frame
+    // (shop_pass41), until the bowl of peanuts was cut from 2,284 to 804 (the lead's B813). On the rough tier 7,294:
+    // the firecrackers 992 to 704, the boombox 960 to 716, the ball 816 to 720 (the lead's B851, 2), 628 fewer.
+    expect(cutSeen.sort()).toEqual(Object.keys(ROUGH_CUT).sort());
+    expect(filmTriangles).toBe(7922);
+    expect(triangles).toBe(7294);
+    console.log(`MEASURED the eighteen buys, rough against film: ${triangles} triangles on the rough tier, ${filmTriangles} on the film tier; every kind but ${cutSeen.join(", ")} carries the same colour, roughness and metalness triangle for triangle; the boxes differ by ${(worst * 1000).toExponential(2)} mm at most`);
     rough.shop.dispose();
     film.shop.dispose();
   });

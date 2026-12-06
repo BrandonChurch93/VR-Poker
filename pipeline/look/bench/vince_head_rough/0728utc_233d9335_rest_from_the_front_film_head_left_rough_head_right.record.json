@@ -1,0 +1,555 @@
+{
+ "renderedFrom": {
+  "commit": "233d93353a5b1f8c5153414472fdda4ed7168e12",
+  "changes": 0,
+  "how": "export_head.py render, Cycles on CPU, 32 samples; left panel the film head, right panel the rough head as the rough file is built (VINCE_STILL_OF=rough: the same reduction, one material on the head, one on each eyeball). Both panels are Cycles stills, not the page: how either tier draws in the page is UNKNOWN from these."
+ },
+ "filmBytes": 9131808,
+ "roughBytes": 2408644,
+ "headMirrored": "false (vince.json proofs.headMirrored): in the stills the head is left out of every mirror image, so the wet iris mirrors the small lamp only; a setting of the proof's light, nothing in the eye",
+ "light": "the front setting of the proof lamp (rule 41bbe44c, lamp 5a4af028)",
+ "filesReadBack": {
+  "film": {
+   "draws": 7,
+   "triangles": 49675,
+   "casting": [
+    "head"
+   ],
+   "sayCastShadowFalse": [
+    "eyeball_L",
+    "eyeball_R",
+    "toothpick"
+   ],
+   "byNode": {
+    "eyeball_L": [
+     528,
+     168
+    ],
+    "eyeball_R": [
+     528,
+     168
+    ],
+    "toothpick": [
+     60
+    ],
+    "head": [
+     38279,
+     9944
+    ]
+   }
+  },
+  "rough": {
+   "draws": 4,
+   "triangles": 13864,
+   "casting": [
+    "head"
+   ],
+   "sayCastShadowFalse": [
+    "eyeball_L",
+    "eyeball_R",
+    "toothpick"
+   ],
+   "byNode": {
+    "eyeball_L": [
+     456
+    ],
+    "eyeball_R": [
+     456
+    ],
+    "toothpick": [
+     60
+    ],
+    "head": [
+     12892
+    ]
+   }
+  }
+ },
+ "roughHairOnTheSkinsMargin": {
+  "uv": [
+   0.06641,
+   0.76953
+  ],
+  "squarePx": 136,
+  "pictureLinear": 0.87137
+ },
+ "points": {
+  "film": {
+   "file": "vince-head.film.glb",
+   "bytes": 9131808,
+   "mb": 9.132,
+   "points": {
+    "eyeball_L": 408,
+    "eyeball_R": 408,
+    "toothpick": 32,
+    "head": 24725
+   },
+   "points_all": 25573,
+   "shapes_in_file": 68,
+   "shapes_wanted": 68,
+   "missing": []
+  },
+  "rough": {
+   "file": "vince-head.rough.glb",
+   "bytes": 2408644,
+   "mb": 2.409,
+   "points": {
+    "eyeball_L": 288,
+    "eyeball_R": 288,
+    "toothpick": 32,
+    "head": 6778
+   },
+   "points_all": 7386,
+   "shapes_in_file": 68,
+   "shapes_wanted": 68,
+   "missing": []
+  }
+ },
+ "roughBefore": {
+  "commit": "c625b2689c269b4fbdf1fe046577181bfee76b6f",
+  "draws": 7,
+  "triangles": 14648,
+  "points": 7782,
+  "bytes": 2568224
+ },
+ "picture": "0728utc_233d9335_rest_from_the_front_film_head_left_rough_head_right.png",
+ "frame": {
+  "view": "front",
+  "centreM": [
+   0.0002,
+   -0.045,
+   -0.038666
+  ],
+  "heightM": 0.548384,
+  "direction": [
+   0,
+   -1,
+   0
+  ],
+  "weights": {
+   "eyeLookDownLeft": 0.12,
+   "eyeLookDownRight": 0.12,
+   "mouthPressLeft": 0.3,
+   "mouthPressRight": 0.3,
+   "mouthFrownLeft": 0.25,
+   "mouthFrownRight": 0.3,
+   "browOuterUpLeft": 0.25,
+   "vince_toothpickBite": 0.5
+  },
+  "size": [
+   1200,
+   896
+  ],
+  "eyeLineRow": 384.8239481822956,
+  "samples": 32,
+  "lampWattsShare": 1.0
+ },
+ "outlineRuleOnEachPanel": {
+  "film": {
+   "points": 1340,
+   "shareWithin2Percent": 1.0,
+   "meanMm": 1.35,
+   "p95Mm": 3.47,
+   "tolMm": 7.52,
+   "sectors": [
+    {
+     "fromDeg": 0,
+     "points": 125,
+     "meanSignedMm": 0.9,
+     "p95Mm": 3.1,
+     "share": 1.0
+    },
+    {
+     "fromDeg": 30,
+     "points": 137,
+     "meanSignedMm": 1.0,
+     "p95Mm": 3.1,
+     "share": 1.0
+    },
+    {
+     "fromDeg": 60,
+     "points": 148,
+     "meanSignedMm": 0.5,
+     "p95Mm": 3.1,
+     "share": 1.0
+    },
+    {
+     "fromDeg": 90,
+     "points": 149,
+     "meanSignedMm": -2.3,
+     "p95Mm": 4.9,
+     "share": 1.0
+    },
+    {
+     "fromDeg": 120,
+     "points": 139,
+     "meanSignedMm": -0.1,
+     "p95Mm": 3.1,
+     "share": 1.0
+    },
+    {
+     "fromDeg": 150,
+     "points": 122,
+     "meanSignedMm": 0.3,
+     "p95Mm": 1.8,
+     "share": 1.0
+    },
+    {
+     "fromDeg": 180,
+     "points": 112,
+     "meanSignedMm": -1.1,
+     "p95Mm": 2.4,
+     "share": 1.0
+    },
+    {
+     "fromDeg": 210,
+     "points": 127,
+     "meanSignedMm": -0.3,
+     "p95Mm": 4.3,
+     "share": 1.0
+    },
+    {
+     "fromDeg": 240,
+     "points": 22,
+     "meanSignedMm": -1.6,
+     "p95Mm": 5.2,
+     "share": 1.0
+    },
+    {
+     "fromDeg": 270,
+     "points": 23,
+     "meanSignedMm": -2.4,
+     "p95Mm": 6.4,
+     "share": 1.0
+    },
+    {
+     "fromDeg": 300,
+     "points": 127,
+     "meanSignedMm": -0.1,
+     "p95Mm": 3.1,
+     "share": 1.0
+    },
+    {
+     "fromDeg": 330,
+     "points": 109,
+     "meanSignedMm": -0.1,
+     "p95Mm": 1.9,
+     "share": 1.0
+    }
+   ],
+   "rowsTileRightLeftRenderRightLeftMm": {
+    "100": [
+     41.0,
+     30.0,
+     32.4,
+     31.8
+    ],
+    "130": [
+     72.2,
+     66.1,
+     73.4,
+     73.4
+    ],
+    "160": [
+     96.7,
+     94.3,
+     93.6,
+     89.4
+    ],
+    "190": [
+     107.7,
+     105.9,
+     108.9,
+     107.7
+    ],
+    "220": [
+     115.7,
+     114.5,
+     116.9,
+     114.5
+    ],
+    "250": [
+     121.8,
+     118.1,
+     121.2,
+     120.0
+    ],
+    "280": [
+     122.4,
+     121.2,
+     123.6,
+     123.0
+    ],
+    "310": [
+     124.9,
+     123.0,
+     124.2,
+     123.6
+    ],
+    "340": [
+     124.2,
+     121.8,
+     123.6,
+     123.6
+    ],
+    "370": [
+     126.7,
+     129.1,
+     128.5,
+     127.3
+    ],
+    "400": [
+     135.9,
+     134.0,
+     134.0,
+     132.8
+    ],
+    "430": [
+     135.3,
+     133.4,
+     133.4,
+     132.8
+    ],
+    "460": [
+     133.4,
+     131.6,
+     132.2,
+     131.6
+    ],
+    "490": [
+     126.7,
+     124.2,
+     126.7,
+     125.5
+    ],
+    "520": [
+     114.5,
+     112.6,
+     114.5,
+     113.2
+    ],
+    "550": [
+     93.0,
+     92.4,
+     94.3,
+     93.6
+    ],
+    "580": [
+     89.4,
+     88.1,
+     88.7,
+     87.5
+    ],
+    "610": [
+     80.2,
+     79.6,
+     79.6,
+     78.3
+    ]
+   }
+  },
+  "rough": {
+   "points": 1340,
+   "shareWithin2Percent": 1.0,
+   "meanMm": 1.38,
+   "p95Mm": 3.67,
+   "tolMm": 7.52,
+   "sectors": [
+    {
+     "fromDeg": 0,
+     "points": 125,
+     "meanSignedMm": 0.8,
+     "p95Mm": 3.1,
+     "share": 1.0
+    },
+    {
+     "fromDeg": 30,
+     "points": 137,
+     "meanSignedMm": 0.7,
+     "p95Mm": 2.8,
+     "share": 1.0
+    },
+    {
+     "fromDeg": 60,
+     "points": 148,
+     "meanSignedMm": 0.2,
+     "p95Mm": 3.8,
+     "share": 1.0
+    },
+    {
+     "fromDeg": 90,
+     "points": 149,
+     "meanSignedMm": -2.1,
+     "p95Mm": 4.5,
+     "share": 1.0
+    },
+    {
+     "fromDeg": 120,
+     "points": 139,
+     "meanSignedMm": -0.3,
+     "p95Mm": 3.1,
+     "share": 1.0
+    },
+    {
+     "fromDeg": 150,
+     "points": 122,
+     "meanSignedMm": 0.2,
+     "p95Mm": 1.7,
+     "share": 1.0
+    },
+    {
+     "fromDeg": 180,
+     "points": 112,
+     "meanSignedMm": -1.1,
+     "p95Mm": 2.4,
+     "share": 1.0
+    },
+    {
+     "fromDeg": 210,
+     "points": 127,
+     "meanSignedMm": -0.6,
+     "p95Mm": 4.8,
+     "share": 1.0
+    },
+    {
+     "fromDeg": 240,
+     "points": 22,
+     "meanSignedMm": -1.6,
+     "p95Mm": 5.2,
+     "share": 1.0
+    },
+    {
+     "fromDeg": 270,
+     "points": 23,
+     "meanSignedMm": -2.4,
+     "p95Mm": 6.4,
+     "share": 1.0
+    },
+    {
+     "fromDeg": 300,
+     "points": 127,
+     "meanSignedMm": -0.1,
+     "p95Mm": 3.1,
+     "share": 1.0
+    },
+    {
+     "fromDeg": 330,
+     "points": 109,
+     "meanSignedMm": -0.1,
+     "p95Mm": 1.9,
+     "share": 1.0
+    }
+   ],
+   "rowsTileRightLeftRenderRightLeftMm": {
+    "100": [
+     41.0,
+     30.0,
+     32.4,
+     31.2
+    ],
+    "130": [
+     72.2,
+     66.1,
+     72.2,
+     71.6
+    ],
+    "160": [
+     96.7,
+     94.3,
+     94.9,
+     88.1
+    ],
+    "190": [
+     107.7,
+     105.9,
+     109.6,
+     107.7
+    ],
+    "220": [
+     115.7,
+     114.5,
+     116.9,
+     114.5
+    ],
+    "250": [
+     121.8,
+     118.1,
+     120.6,
+     120.0
+    ],
+    "280": [
+     122.4,
+     121.2,
+     123.6,
+     123.0
+    ],
+    "310": [
+     124.9,
+     123.0,
+     124.2,
+     123.6
+    ],
+    "340": [
+     124.2,
+     121.8,
+     124.2,
+     123.0
+    ],
+    "370": [
+     126.7,
+     129.1,
+     128.5,
+     127.3
+    ],
+    "400": [
+     135.9,
+     134.0,
+     134.0,
+     132.8
+    ],
+    "430": [
+     135.3,
+     133.4,
+     133.4,
+     132.8
+    ],
+    "460": [
+     133.4,
+     131.6,
+     132.2,
+     131.6
+    ],
+    "490": [
+     126.7,
+     124.2,
+     126.7,
+     125.5
+    ],
+    "520": [
+     114.5,
+     112.6,
+     114.5,
+     113.2
+    ],
+    "550": [
+     93.0,
+     92.4,
+     93.6,
+     93.6
+    ],
+    "580": [
+     89.4,
+     88.1,
+     88.7,
+     88.1
+    ],
+    "610": [
+     80.2,
+     79.6,
+     79.6,
+     77.7
+    ]
+   }
+  }
+ }
+}

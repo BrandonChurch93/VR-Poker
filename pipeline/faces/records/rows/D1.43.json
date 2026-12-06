@@ -2,19 +2,19 @@
  "id": "D1.43",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.89,
+ "frames": 54,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.D1.43.timing.passed",
+  "file": "public/audio/opus/voice/D1.43.json",
+  "sha": "ceedc6384328c206"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,8 +22,8 @@
    "word": "Handled",
    "sounds": "HH AE1 N D AH0 L D",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.547
+   "start": 0.101,
+   "end": 0.647
   }
  ],
  "sounds": [
@@ -32,56 +32,56 @@
    "sound": "HH",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.112
+   "start": 0.039,
+   "end": 0.138
   },
   {
    "word": 0,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.112,
-   "end": 0.232
+   "start": 0.138,
+   "end": 0.278
   },
   {
    "word": 0,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.232,
-   "end": 0.295
+   "start": 0.278,
+   "end": 0.353
   },
   {
    "word": 0,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.295,
-   "end": 0.351
+   "start": 0.353,
+   "end": 0.418
   },
   {
    "word": 0,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.351,
-   "end": 0.435
+   "start": 0.418,
+   "end": 0.516
   },
   {
    "word": 0,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.435,
-   "end": 0.491
+   "start": 0.516,
+   "end": 0.582
   },
   {
    "word": 0,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.491,
-   "end": 0.547
+   "start": 0.582,
+   "end": 0.647
   }
  ],
  "closures": 0,
@@ -100,5 +100,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/levelled/D1.43.wav"
 }

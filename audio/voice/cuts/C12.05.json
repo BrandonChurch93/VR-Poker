@@ -1,0 +1,493 @@
+{
+ "id": "C12.05",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.C12.m02",
+ "take": "rest.C12.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[wistful, hushed] I've never been back there. I've asked.",
+ "scene": {
+  "file": "audio/voice/source/rest.C12.m02.take1.wav",
+  "start": 2.08,
+  "end": 4.89
+ },
+ "seconds": 2.81,
+ "words": {
+  "start": 0.08,
+  "end": 2.96
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.1,
+   "end": 0.1
+  },
+  {
+   "c": "I",
+   "start": 0.1,
+   "end": 0.161
+  },
+  {
+   "c": "'",
+   "start": 0.161,
+   "end": 0.201
+  },
+  {
+   "c": "v",
+   "start": 0.201,
+   "end": 0.221
+  },
+  {
+   "c": "e",
+   "start": 0.221,
+   "end": 0.261
+  },
+  {
+   "c": " ",
+   "start": 0.261,
+   "end": 0.321
+  },
+  {
+   "c": "n",
+   "start": 0.321,
+   "end": 0.381
+  },
+  {
+   "c": "e",
+   "start": 0.381,
+   "end": 0.422
+  },
+  {
+   "c": "v",
+   "start": 0.422,
+   "end": 0.462
+  },
+  {
+   "c": "e",
+   "start": 0.462,
+   "end": 0.502
+  },
+  {
+   "c": "r",
+   "start": 0.502,
+   "end": 0.522
+  },
+  {
+   "c": " ",
+   "start": 0.522,
+   "end": 0.622
+  },
+  {
+   "c": "b",
+   "start": 0.622,
+   "end": 0.662
+  },
+  {
+   "c": "e",
+   "start": 0.662,
+   "end": 0.743
+  },
+  {
+   "c": "e",
+   "start": 0.743,
+   "end": 0.763
+  },
+  {
+   "c": "n",
+   "start": 0.763,
+   "end": 0.803
+  },
+  {
+   "c": " ",
+   "start": 0.803,
+   "end": 0.903
+  },
+  {
+   "c": "b",
+   "start": 0.903,
+   "end": 0.963
+  },
+  {
+   "c": "a",
+   "start": 0.963,
+   "end": 1.004
+  },
+  {
+   "c": "c",
+   "start": 1.004,
+   "end": 1.064
+  },
+  {
+   "c": "k",
+   "start": 1.064,
+   "end": 1.084
+  },
+  {
+   "c": " ",
+   "start": 1.084,
+   "end": 1.164
+  },
+  {
+   "c": "t",
+   "start": 1.164,
+   "end": 1.184
+  },
+  {
+   "c": "h",
+   "start": 1.184,
+   "end": 1.285
+  },
+  {
+   "c": "e",
+   "start": 1.285,
+   "end": 1.305
+  },
+  {
+   "c": "r",
+   "start": 1.305,
+   "end": 1.365
+  },
+  {
+   "c": "e",
+   "start": 1.365,
+   "end": 1.385
+  },
+  {
+   "c": ".",
+   "start": 1.385,
+   "end": 1.385
+  },
+  {
+   "c": " ",
+   "start": 1.385,
+   "end": 2.007
+  },
+  {
+   "c": "I",
+   "start": 2.007,
+   "end": 2.067
+  },
+  {
+   "c": "'",
+   "start": 2.067,
+   "end": 2.087
+  },
+  {
+   "c": "v",
+   "start": 2.087,
+   "end": 2.128
+  },
+  {
+   "c": "e",
+   "start": 2.128,
+   "end": 2.148
+  },
+  {
+   "c": " ",
+   "start": 2.148,
+   "end": 2.328
+  },
+  {
+   "c": "a",
+   "start": 2.328,
+   "end": 2.368
+  },
+  {
+   "c": "s",
+   "start": 2.368,
+   "end": 2.489
+  },
+  {
+   "c": "k",
+   "start": 2.489,
+   "end": 2.549
+  },
+  {
+   "c": "e",
+   "start": 2.549,
+   "end": 2.589
+  },
+  {
+   "c": "d",
+   "start": 2.589,
+   "end": 2.609
+  },
+  {
+   "c": ".",
+   "start": 2.609,
+   "end": 2.609
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I've",
+   "start": 0.1,
+   "end": 0.261
+  },
+  {
+   "w": "never",
+   "start": 0.321,
+   "end": 0.522
+  },
+  {
+   "w": "been",
+   "start": 0.622,
+   "end": 0.803
+  },
+  {
+   "w": "back",
+   "start": 0.903,
+   "end": 1.084
+  },
+  {
+   "w": "there.",
+   "start": 1.164,
+   "end": 1.385
+  },
+  {
+   "w": "I've",
+   "start": 2.007,
+   "end": 2.148
+  },
+  {
+   "w": "asked.",
+   "start": 2.328,
+   "end": 2.609
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "0c166f5f62bad350",
+  "sound": {
+   "from": 0.01,
+   "to": 2.71
+  },
+  "firstWordAfterSound": 0.09,
+  "movedBy": {
+   "start": {
+    "w": "there.",
+    "by": 0.116,
+    "timing": 1.28,
+    "tool": 1.164
+   },
+   "end": {
+    "w": "been",
+    "by": 0.077,
+    "timing": 0.88,
+    "tool": 0.803
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "c": "I",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "c": "'",
+   "start": 0.16,
+   "end": 0.187
+  },
+  {
+   "c": "v",
+   "start": 0.187,
+   "end": 0.213
+  },
+  {
+   "c": "e",
+   "start": 0.213,
+   "end": 0.24
+  },
+  {
+   "c": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "c": "n",
+   "start": 0.32,
+   "end": 0.368
+  },
+  {
+   "c": "e",
+   "start": 0.368,
+   "end": 0.416
+  },
+  {
+   "c": "v",
+   "start": 0.416,
+   "end": 0.464
+  },
+  {
+   "c": "e",
+   "start": 0.464,
+   "end": 0.512
+  },
+  {
+   "c": "r",
+   "start": 0.512,
+   "end": 0.56
+  },
+  {
+   "c": " ",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "c": "b",
+   "start": 0.64,
+   "end": 0.7
+  },
+  {
+   "c": "e",
+   "start": 0.7,
+   "end": 0.76
+  },
+  {
+   "c": "e",
+   "start": 0.76,
+   "end": 0.82
+  },
+  {
+   "c": "n",
+   "start": 0.82,
+   "end": 0.88
+  },
+  {
+   "c": " ",
+   "start": 0.88,
+   "end": 1
+  },
+  {
+   "c": "b",
+   "start": 1,
+   "end": 1.03
+  },
+  {
+   "c": "a",
+   "start": 1.03,
+   "end": 1.06
+  },
+  {
+   "c": "c",
+   "start": 1.06,
+   "end": 1.09
+  },
+  {
+   "c": "k",
+   "start": 1.09,
+   "end": 1.12
+  },
+  {
+   "c": " ",
+   "start": 1.12,
+   "end": 1.28
+  },
+  {
+   "c": "t",
+   "start": 1.28,
+   "end": 1.312
+  },
+  {
+   "c": "h",
+   "start": 1.312,
+   "end": 1.344
+  },
+  {
+   "c": "e",
+   "start": 1.344,
+   "end": 1.376
+  },
+  {
+   "c": "r",
+   "start": 1.376,
+   "end": 1.408
+  },
+  {
+   "c": "e",
+   "start": 1.408,
+   "end": 1.44
+  },
+  {
+   "c": ".",
+   "start": 1.44,
+   "end": 1.72
+  },
+  {
+   "c": " ",
+   "start": 1.72,
+   "end": 2
+  },
+  {
+   "c": "I",
+   "start": 2,
+   "end": 2.08
+  },
+  {
+   "c": "'",
+   "start": 2.08,
+   "end": 2.107
+  },
+  {
+   "c": "v",
+   "start": 2.107,
+   "end": 2.133
+  },
+  {
+   "c": "e",
+   "start": 2.133,
+   "end": 2.16
+  },
+  {
+   "c": " ",
+   "start": 2.16,
+   "end": 2.24
+  },
+  {
+   "c": "a",
+   "start": 2.24,
+   "end": 2.347
+  },
+  {
+   "c": "s",
+   "start": 2.347,
+   "end": 2.453
+  },
+  {
+   "c": "k",
+   "start": 2.453,
+   "end": 2.56
+  },
+  {
+   "c": "e",
+   "start": 2.56,
+   "end": 2.6
+  },
+  {
+   "c": "d",
+   "start": 2.6,
+   "end": 2.64
+  },
+  {
+   "c": ".",
+   "start": 2.64,
+   "end": 2.96
+  }
+ ]
+}

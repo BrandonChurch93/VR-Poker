@@ -1,0 +1,16 @@
+=== tests/table.dealjoin.test.ts start 06:21:27 free 5847M
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Duration  90.25s (transform 1.23s, setup 0ms, import 1.55s, tests 88.52s, environment 0ms)
+=== tests/table.dealjoin.test.ts end 06:22:58 free 5847M
+=== tests/shop.economy-stress.test.ts start 06:22:58 free 5847M
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Duration  105.95s (transform 1.18s, setup 0ms, import 1.55s, tests 104.22s, environment 0ms)
+=== tests/shop.economy-stress.test.ts end 06:24:45 free 5847M
+=== tests/hands.playthrough.test.ts start 06:24:45 free 5847M
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Duration  50.25s (transform 1.14s, setup 0ms, import 1.48s, tests 48.59s, environment 0ms)
+=== tests/hands.playthrough.test.ts end 06:25:36 free 5847M
+ALLDONE

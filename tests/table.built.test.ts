@@ -350,4 +350,25 @@ describe("the whiskey falls from pale to amber", () => {
     expect(w.coverFar).toBeLessThan(0.92);
     expect(w.coverFar).toBeGreaterThanOrEqual(0.5);
   });
+
+  // The lead's B736 (2a, 2b), Dec 5, 2026: the glass's foot is a thick solid base, about a fifth of its height, and
+  // the whiskey's wall is lit amber, brighter toward the foot. The foot's paint (prop_textures.py, FOOT_PAINT.topV)
+  // covers the whiskey's lowest part, so the glow must reach well over the paint or it is not seen at all.
+  it("the glass's painted foot is 0.2 to 0.3 of its height, the whiskey's glow reaches a centimetre and more over it, and the wall is not darkest under its top", () => {
+    const w = WHISKEY_LOOK;
+    const paint = readFileSync(resolve(process.cwd(), "pipeline/blender/table/prop_textures.py"), "utf8");
+    const topV = Number(/"topV":\s*([0-9.]+)/.exec(paint)?.[1]);
+    expect(Number.isFinite(topV)).toBe(true);
+    // The glass's profile: v 0.18 at its inner floor (15.5 mm up), 0.01194 of v a millimetre over it; the glass is 85 mm tall.
+    const paintTopM = (15.5 + (topV - 0.18) / 0.01194) / 1000;
+    const overFloorM = paintTopM - WHISKEY_FIT.glass.floor;
+    console.log(`MEASURED the foot's paint ends ${(paintTopM * 1000).toFixed(1)} mm up (${(paintTopM / 0.085).toFixed(3)} of the glass), ${(overFloorM * 1000).toFixed(1)} mm over the inner floor; the glow reaches ${(w.glowTall * 1000).toFixed(0)} mm over it; under ${w.under} over ${(w.underTall * 1000).toFixed(0)} mm`);
+    expect(paintTopM / 0.085).toBeGreaterThanOrEqual(0.2);
+    expect(paintTopM / 0.085).toBeLessThanOrEqual(0.3);
+    expect(w.glowTall - overFloorM).toBeGreaterThanOrEqual(0.01);
+    expect(w.under).toBeGreaterThan(0);
+    expect(w.under).toBeLessThanOrEqual(1);
+    expect(w.underTall).toBeGreaterThan(0);
+    for (let c = 0; c < 3; c++) expect(w.side[c]).toBeGreaterThan(w.core[c]);
+  });
 });

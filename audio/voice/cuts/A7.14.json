@@ -1,0 +1,511 @@
+{
+ "id": "A7.14",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A7.14",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A7.14.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a dealer's call, plain] Everybody's out. Take it down, new guy.",
+ "scene": {
+  "file": "audio/voice/source/A7.14.take1.wav",
+  "start": 0.18,
+  "end": 2.69
+ },
+ "seconds": 2.51,
+ "words": {
+  "start": 0.06,
+  "end": 2.62
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.03,
+   "end": 0.03
+  },
+  {
+   "c": "E",
+   "start": 0.03,
+   "end": 0.064
+  },
+  {
+   "c": "v",
+   "start": 0.064,
+   "end": 0.128
+  },
+  {
+   "c": "e",
+   "start": 0.128,
+   "end": 0.192
+  },
+  {
+   "c": "r",
+   "start": 0.192,
+   "end": 0.256
+  },
+  {
+   "c": "y",
+   "start": 0.256,
+   "end": 0.32
+  },
+  {
+   "c": "b",
+   "start": 0.32,
+   "end": 0.384
+  },
+  {
+   "c": "o",
+   "start": 0.384,
+   "end": 0.448
+  },
+  {
+   "c": "d",
+   "start": 0.448,
+   "end": 0.512
+  },
+  {
+   "c": "y",
+   "start": 0.512,
+   "end": 0.576
+  },
+  {
+   "c": "'",
+   "start": 0.576,
+   "end": 0.576
+  },
+  {
+   "c": "s",
+   "start": 0.576,
+   "end": 0.64
+  },
+  {
+   "c": " ",
+   "start": 0.64,
+   "end": 0.64
+  },
+  {
+   "c": "o",
+   "start": 0.64,
+   "end": 0.707
+  },
+  {
+   "c": "u",
+   "start": 0.707,
+   "end": 0.773
+  },
+  {
+   "c": "t",
+   "start": 0.773,
+   "end": 0.84
+  },
+  {
+   "c": ".",
+   "start": 0.84,
+   "end": 0.84
+  },
+  {
+   "c": " ",
+   "start": 0.84,
+   "end": 1.3
+  },
+  {
+   "c": "T",
+   "start": 1.3,
+   "end": 1.33
+  },
+  {
+   "c": "a",
+   "start": 1.33,
+   "end": 1.36
+  },
+  {
+   "c": "k",
+   "start": 1.36,
+   "end": 1.39
+  },
+  {
+   "c": "e",
+   "start": 1.39,
+   "end": 1.42
+  },
+  {
+   "c": " ",
+   "start": 1.42,
+   "end": 1.42
+  },
+  {
+   "c": "i",
+   "start": 1.42,
+   "end": 1.5
+  },
+  {
+   "c": "t",
+   "start": 1.5,
+   "end": 1.58
+  },
+  {
+   "c": " ",
+   "start": 1.58,
+   "end": 1.58
+  },
+  {
+   "c": "d",
+   "start": 1.58,
+   "end": 1.645
+  },
+  {
+   "c": "o",
+   "start": 1.645,
+   "end": 1.71
+  },
+  {
+   "c": "w",
+   "start": 1.71,
+   "end": 1.775
+  },
+  {
+   "c": "n",
+   "start": 1.775,
+   "end": 1.84
+  },
+  {
+   "c": ",",
+   "start": 1.84,
+   "end": 1.84
+  },
+  {
+   "c": " ",
+   "start": 1.84,
+   "end": 1.84
+  },
+  {
+   "c": "n",
+   "start": 1.84,
+   "end": 1.9
+  },
+  {
+   "c": "e",
+   "start": 1.9,
+   "end": 1.96
+  },
+  {
+   "c": "w",
+   "start": 1.96,
+   "end": 2.02
+  },
+  {
+   "c": " ",
+   "start": 2.02,
+   "end": 2.02
+  },
+  {
+   "c": "g",
+   "start": 2.02,
+   "end": 2.113
+  },
+  {
+   "c": "u",
+   "start": 2.113,
+   "end": 2.207
+  },
+  {
+   "c": "y",
+   "start": 2.207,
+   "end": 2.3
+  },
+  {
+   "c": ".",
+   "start": 2.3,
+   "end": 2.3
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Everybody's",
+   "start": 0.03,
+   "end": 0.64
+  },
+  {
+   "w": "out.",
+   "start": 0.64,
+   "end": 0.84
+  },
+  {
+   "w": "Take",
+   "start": 1.3,
+   "end": 1.42
+  },
+  {
+   "w": "it",
+   "start": 1.42,
+   "end": 1.58
+  },
+  {
+   "w": "down,",
+   "start": 1.58,
+   "end": 1.84
+  },
+  {
+   "w": "new",
+   "start": 1.84,
+   "end": 2.02
+  },
+  {
+   "w": "guy.",
+   "start": 2.02,
+   "end": 2.3
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "placed by a second way: the word times of a hearing",
+  "by": "the word times of a speech-to-text hearing of the file (small.en)",
+  "why": "the tool is not sure of \"guy.\" (score 0, at 2.329 to 2.39 s): its own score for the word is under 0.1; its 7 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT)",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz, model small.en; the forced aligner (torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz) could not place the words",
+  "secondWay": {
+   "model": "small.en",
+   "rule": "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT",
+   "tried": [
+    "small.en"
+   ],
+   "note": "the words are the hearing's, one for one the row's; each word's letters are spread evenly over the word, for a hearing times words and not letters. `movedBy` is the largest distance from the service's times as they came. Not the check of kit/addenda/009, section 4: a second way, so that a caption and a mouth are not left on times nothing has placed."
+  },
+  "cut": "750fa338ce42ddf9",
+  "sound": {
+   "from": 0.03,
+   "to": 2.39
+  },
+  "firstWordAfterSound": 0,
+  "movedBy": {
+   "start": {
+    "w": "down,",
+    "by": 0.12,
+    "timing": 1.7,
+    "tool": 1.58
+   },
+   "end": {
+    "w": "Everybody's",
+    "by": 0.1,
+    "timing": 0.54,
+    "tool": 0.64
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "trimmedToTheSound": [
+   {
+    "w": "Everybody's",
+    "edge": "start",
+    "from": 0,
+    "to": 0.03
+   }
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.052,
+   "end": 0.06
+  },
+  {
+   "c": "E",
+   "start": 0.06,
+   "end": 0.104
+  },
+  {
+   "c": "v",
+   "start": 0.104,
+   "end": 0.149
+  },
+  {
+   "c": "e",
+   "start": 0.149,
+   "end": 0.193
+  },
+  {
+   "c": "r",
+   "start": 0.193,
+   "end": 0.238
+  },
+  {
+   "c": "y",
+   "start": 0.238,
+   "end": 0.282
+  },
+  {
+   "c": "b",
+   "start": 0.282,
+   "end": 0.327
+  },
+  {
+   "c": "o",
+   "start": 0.327,
+   "end": 0.371
+  },
+  {
+   "c": "d",
+   "start": 0.371,
+   "end": 0.416
+  },
+  {
+   "c": "y",
+   "start": 0.416,
+   "end": 0.46
+  },
+  {
+   "c": "'",
+   "start": 0.46,
+   "end": 0.5
+  },
+  {
+   "c": "s",
+   "start": 0.5,
+   "end": 0.54
+  },
+  {
+   "c": " ",
+   "start": 0.54,
+   "end": 0.62
+  },
+  {
+   "c": "o",
+   "start": 0.62,
+   "end": 0.7
+  },
+  {
+   "c": "u",
+   "start": 0.7,
+   "end": 0.78
+  },
+  {
+   "c": "t",
+   "start": 0.78,
+   "end": 0.86
+  },
+  {
+   "c": ".",
+   "start": 0.86,
+   "end": 1.06
+  },
+  {
+   "c": " ",
+   "start": 1.06,
+   "end": 1.26
+  },
+  {
+   "c": "T",
+   "start": 1.26,
+   "end": 1.3
+  },
+  {
+   "c": "a",
+   "start": 1.3,
+   "end": 1.34
+  },
+  {
+   "c": "k",
+   "start": 1.34,
+   "end": 1.38
+  },
+  {
+   "c": "e",
+   "start": 1.38,
+   "end": 1.42
+  },
+  {
+   "c": " ",
+   "start": 1.42,
+   "end": 1.5
+  },
+  {
+   "c": "i",
+   "start": 1.5,
+   "end": 1.54
+  },
+  {
+   "c": "t",
+   "start": 1.54,
+   "end": 1.58
+  },
+  {
+   "c": " ",
+   "start": 1.58,
+   "end": 1.7
+  },
+  {
+   "c": "d",
+   "start": 1.7,
+   "end": 1.73
+  },
+  {
+   "c": "o",
+   "start": 1.73,
+   "end": 1.76
+  },
+  {
+   "c": "w",
+   "start": 1.76,
+   "end": 1.79
+  },
+  {
+   "c": "n",
+   "start": 1.79,
+   "end": 1.82
+  },
+  {
+   "c": ",",
+   "start": 1.82,
+   "end": 1.86
+  },
+  {
+   "c": " ",
+   "start": 1.86,
+   "end": 1.9
+  },
+  {
+   "c": "n",
+   "start": 1.9,
+   "end": 1.953
+  },
+  {
+   "c": "e",
+   "start": 1.953,
+   "end": 2.007
+  },
+  {
+   "c": "w",
+   "start": 2.007,
+   "end": 2.06
+  },
+  {
+   "c": " ",
+   "start": 2.06,
+   "end": 2.1
+  },
+  {
+   "c": "g",
+   "start": 2.1,
+   "end": 2.14
+  },
+  {
+   "c": "u",
+   "start": 2.14,
+   "end": 2.26
+  },
+  {
+   "c": "y",
+   "start": 2.26,
+   "end": 2.38
+  },
+  {
+   "c": ".",
+   "start": 2.38,
+   "end": 2.62
+  }
+ ]
+}

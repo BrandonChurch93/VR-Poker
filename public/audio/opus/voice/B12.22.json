@@ -1,0 +1,203 @@
+{
+ "id": "B12.22",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "B12.22",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "B12.22.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[pleased, announcing it] Look who found some money.",
+ "scene": {
+  "file": "audio/voice/source/B12.22.take1.wav",
+  "start": 0.03,
+  "end": 2.12
+ },
+ "seconds": 2.09,
+ "words": {
+  "start": 0.13,
+  "end": 2.13
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.117,
+   "end": 0.13
+  },
+  {
+   "c": "L",
+   "start": 0.13,
+   "end": 0.19
+  },
+  {
+   "c": "o",
+   "start": 0.19,
+   "end": 0.25
+  },
+  {
+   "c": "o",
+   "start": 0.25,
+   "end": 0.31
+  },
+  {
+   "c": "k",
+   "start": 0.31,
+   "end": 0.37
+  },
+  {
+   "c": " ",
+   "start": 0.37,
+   "end": 0.45
+  },
+  {
+   "c": "w",
+   "start": 0.45,
+   "end": 0.503
+  },
+  {
+   "c": "h",
+   "start": 0.503,
+   "end": 0.557
+  },
+  {
+   "c": "o",
+   "start": 0.557,
+   "end": 0.61
+  },
+  {
+   "c": " ",
+   "start": 0.61,
+   "end": 0.77
+  },
+  {
+   "c": "f",
+   "start": 0.77,
+   "end": 0.818
+  },
+  {
+   "c": "o",
+   "start": 0.818,
+   "end": 0.866
+  },
+  {
+   "c": "u",
+   "start": 0.866,
+   "end": 0.914
+  },
+  {
+   "c": "n",
+   "start": 0.914,
+   "end": 0.962
+  },
+  {
+   "c": "d",
+   "start": 0.962,
+   "end": 1.01
+  },
+  {
+   "c": " ",
+   "start": 1.01,
+   "end": 1.09
+  },
+  {
+   "c": "s",
+   "start": 1.09,
+   "end": 1.15
+  },
+  {
+   "c": "o",
+   "start": 1.15,
+   "end": 1.21
+  },
+  {
+   "c": "m",
+   "start": 1.21,
+   "end": 1.27
+  },
+  {
+   "c": "e",
+   "start": 1.27,
+   "end": 1.33
+  },
+  {
+   "c": " ",
+   "start": 1.33,
+   "end": 1.41
+  },
+  {
+   "c": "m",
+   "start": 1.41,
+   "end": 1.506
+  },
+  {
+   "c": "o",
+   "start": 1.506,
+   "end": 1.602
+  },
+  {
+   "c": "n",
+   "start": 1.602,
+   "end": 1.698
+  },
+  {
+   "c": "e",
+   "start": 1.698,
+   "end": 1.794
+  },
+  {
+   "c": "y",
+   "start": 1.794,
+   "end": 1.89
+  },
+  {
+   "c": ".",
+   "start": 1.89,
+   "end": 2.13
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Look",
+   "start": 0.13,
+   "end": 0.37
+  },
+  {
+   "w": "who",
+   "start": 0.45,
+   "end": 0.61
+  },
+  {
+   "w": "found",
+   "start": 0.77,
+   "end": 1.01
+  },
+  {
+   "w": "some",
+   "start": 1.09,
+   "end": 1.33
+  },
+  {
+   "w": "money.",
+   "start": 1.41,
+   "end": 1.89
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "2712d878545f8c64",
+  "sound": {
+   "from": 0.03,
+   "to": 1.97
+  },
+  "firstWordAfterSound": 0.1
+ }
+}

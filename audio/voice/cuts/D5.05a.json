@@ -1,0 +1,225 @@
+{
+ "id": "D5.05a",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "D5.05a",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "D5.05a.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[dry, almost warm] Don't ruin it.",
+ "scene": {
+  "file": "audio/voice/source/D5.05a.take1.wav",
+  "start": 0.03,
+  "end": 1.55
+ },
+ "seconds": 1.52,
+ "words": {
+  "start": 0.272,
+  "end": 1.57
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.162,
+   "end": 0.162
+  },
+  {
+   "c": "D",
+   "start": 0.162,
+   "end": 0.243
+  },
+  {
+   "c": "o",
+   "start": 0.243,
+   "end": 0.284
+  },
+  {
+   "c": "n",
+   "start": 0.284,
+   "end": 0.365
+  },
+  {
+   "c": "'",
+   "start": 0.365,
+   "end": 0.385
+  },
+  {
+   "c": "t",
+   "start": 0.385,
+   "end": 0.426
+  },
+  {
+   "c": " ",
+   "start": 0.426,
+   "end": 0.608
+  },
+  {
+   "c": "r",
+   "start": 0.608,
+   "end": 0.75
+  },
+  {
+   "c": "u",
+   "start": 0.75,
+   "end": 0.831
+  },
+  {
+   "c": "i",
+   "start": 0.831,
+   "end": 0.912
+  },
+  {
+   "c": "n",
+   "start": 0.912,
+   "end": 0.932
+  },
+  {
+   "c": " ",
+   "start": 0.932,
+   "end": 1.094
+  },
+  {
+   "c": "i",
+   "start": 1.094,
+   "end": 1.115
+  },
+  {
+   "c": "t",
+   "start": 1.115,
+   "end": 1.216
+  },
+  {
+   "c": ".",
+   "start": 1.216,
+   "end": 1.216
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Don't",
+   "start": 0.162,
+   "end": 0.426
+  },
+  {
+   "w": "ruin",
+   "start": 0.608,
+   "end": 0.932
+  },
+  {
+   "w": "it.",
+   "start": 1.094,
+   "end": 1.216
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "581e82c5eb1208c5",
+  "sound": {
+   "from": 0.03,
+   "to": 1.4
+  },
+  "firstWordAfterSound": 0.132,
+  "movedBy": {
+   "start": {
+    "w": "Don't",
+    "by": 0.11,
+    "timing": 0.272,
+    "tool": 0.162
+   },
+   "end": {
+    "w": "it.",
+    "by": 0.034,
+    "timing": 1.25,
+    "tool": 1.216
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.254,
+   "end": 0.272
+  },
+  {
+   "c": "D",
+   "start": 0.272,
+   "end": 0.278
+  },
+  {
+   "c": "o",
+   "start": 0.278,
+   "end": 0.284
+  },
+  {
+   "c": "n",
+   "start": 0.284,
+   "end": 0.29
+  },
+  {
+   "c": "'",
+   "start": 0.29,
+   "end": 0.37
+  },
+  {
+   "c": "t",
+   "start": 0.37,
+   "end": 0.45
+  },
+  {
+   "c": " ",
+   "start": 0.45,
+   "end": 0.61
+  },
+  {
+   "c": "r",
+   "start": 0.61,
+   "end": 0.69
+  },
+  {
+   "c": "u",
+   "start": 0.69,
+   "end": 0.77
+  },
+  {
+   "c": "i",
+   "start": 0.77,
+   "end": 0.85
+  },
+  {
+   "c": "n",
+   "start": 0.85,
+   "end": 0.93
+  },
+  {
+   "c": " ",
+   "start": 0.93,
+   "end": 1.01
+  },
+  {
+   "c": "i",
+   "start": 1.01,
+   "end": 1.13
+  },
+  {
+   "c": "t",
+   "start": 1.13,
+   "end": 1.25
+  },
+  {
+   "c": ".",
+   "start": 1.25,
+   "end": 1.57
+  }
+ ]
+}

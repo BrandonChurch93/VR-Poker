@@ -3,18 +3,18 @@
  "man": "Vince",
  "route": "letters",
  "silent": false,
- "seconds": 2.54,
- "frames": 153,
+ "seconds": 3.91,
+ "frames": 236,
  "timing": {
-  "from": "service",
-  "checked": false,
-  "field": null,
+  "from": "checked",
+  "checked": true,
+  "field": "items.C6.21.timing.passed",
   "file": "public/audio/opus/voice/C6.21.json",
-  "sha": "10585db7b0d6154b"
+  "sha": "4c1d830fb9296172"
  },
  "lead": {
   "seconds": 0.062,
-  "wordsLed": 1,
+  "wordsLed": 0,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,8 +22,8 @@
    "word": "Heh",
    "sounds": "HH EH1",
    "from": "dictionary",
-   "start": 2.17,
-   "end": 2.42
+   "start": 0,
+   "end": 3.83
   }
  ],
  "sounds": [
@@ -32,16 +32,16 @@
    "sound": "HH",
    "closed": false,
    "teeth": false,
-   "start": 2.108,
-   "end": 2.223
+   "start": 0,
+   "end": 0.806
   },
   {
    "word": 0,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 2.223,
-   "end": 2.42
+   "start": 0.806,
+   "end": 3.83
   }
  ],
  "closures": 0,
@@ -52,8 +52,8 @@
    "sound": "laugh",
    "size": 0.75,
    "from": 1,
-   "to": 127,
-   "pulses": 3
+   "to": 0,
+   "pulses": 0
   }
  ],
  "leanedOn": [
@@ -66,8 +66,13 @@
    0.9
   ]
  ],
- "warnings": [],
+ "warnings": [
+  "the checked timing has 0 words, the row has 1; the timing file's letters were used",
+  "the timing file's letters (0) are not the row's spoken letters (3); the words were spread evenly between the first and last timed letter",
+  "a word was timed outside the file or its resting tail and was pulled in by up to 0.080 s",
+  "no pulse was found in the wordless stretch \"laughs\" (frames 1 to 0)"
+ ],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
  "rules": 1,
- "sound": "audio/voice/cuts/C6.21.wav"
+ "sound": "audio/voice/cuts/levelled/C6.21.wav"
 }

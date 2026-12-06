@@ -1,0 +1,89 @@
+{
+ "id": "C6.21",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "peanut",
+ "take": "peanut.note.laugh4",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[laughing hard] Ahahahaha!",
+ "scene": {
+  "file": "audio/voice/source/peanut.note.laugh4.wav",
+  "start": 0,
+  "end": 3.29
+ },
+ "seconds": 3.29,
+ "words": null,
+ "characters": [],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. This cut holds no spoken character.",
+ "pulses": [
+  {
+   "start": 0.14,
+   "peak": 0.43,
+   "end": 0.47,
+   "level": -10.1,
+   "underLoudest": 2.2
+  },
+  {
+   "start": 0.47,
+   "peak": 0.68,
+   "end": 0.75,
+   "level": -10.2,
+   "underLoudest": 2.3
+  },
+  {
+   "start": 0.91,
+   "peak": 1.03,
+   "end": 1.08,
+   "level": -9,
+   "underLoudest": 1.1
+  },
+  {
+   "start": 1.23,
+   "peak": 1.54,
+   "end": 1.59,
+   "level": -7.9,
+   "underLoudest": 0
+  },
+  {
+   "start": 1.73,
+   "peak": 1.84,
+   "end": 1.87,
+   "level": -10.8,
+   "underLoudest": 2.9
+  },
+  {
+   "start": 2.01,
+   "peak": 2.13,
+   "end": 2.15,
+   "level": -11.7,
+   "underLoudest": 3.8
+  },
+  {
+   "start": 2.3,
+   "peak": 2.43,
+   "end": 2.46,
+   "level": -13.8,
+   "underLoudest": 5.9
+  },
+  {
+   "start": 2.59,
+   "peak": 2.88,
+   "end": 3.09,
+   "level": -18.4,
+   "underLoudest": 10.5
+  }
+ ],
+ "pulsesBy": {
+  "how": "slices of 10 ms by RMS, evened over 3 slices; a slice sounds within 25 dB of the loudest; two tops are two pulses where the level between them falls 6 dB or more under the lower top (pipeline/sound/lib/laugh.mjs, laughPulses)",
+  "times": "seconds from the start of this file, to 10 ms: where the pulse starts, where it is loudest (peak), where it ends",
+  "level": "the pulse's loudest evened slice, RMS, in dB against full scale, read on the cut before the ship's level (the shipped file is lower by the ship's gain, the same for every pulse); underLoudest is how far that is under the loudest pulse of this file, and holds at any gain",
+  "note": "MEASURED from the cut. The row has no word, so this is what a face can wear (the lead's mail B511, Dec 5, 2026). Whether each pulse is heard as a beat of the laugh is UNKNOWN: nobody has heard it."
+ },
+ "laughWrittenOut": {
+  "letters": "Ahahahaha!",
+  "note": "The laugh was sent written out in letters. It is the row's sound, not a word of the row: no letter of it is timed here and none is a caption part."
+ },
+ "onTheLeadsWord": "the lead's mails B846 (1), B874 (5) and B884 (3), Dec 5, 2026: call 4, the row made alone; a trial for Brandon's ear, not in the game"
+}

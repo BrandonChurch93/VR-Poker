@@ -1,0 +1,183 @@
+{
+ "picture": "0622utc_7c707b95_top_F2_then_rest_front_then_P2_then_rest_side_bottom_laugh_smile_scowl.png",
+ "what": "top row, left to right: the sheet's front tile (F2, a copy), this head at rest from the front, the sheet's profile tile (P2, a copy), this head at rest from the side; bottom row, left to right: laugh, smile, scowl from the front. Top row cells 600x448 (half the render size), bottom row cells 800x597 (two thirds). No text in the picture.",
+ "renderedFrom": {
+  "commit": "7c707b95d5b68a7341ff65ad8d208109d8436022",
+  "changes": 0,
+  "headFilesAndBuilderEqualTo": "929f7b606a4ce9a07b5977414754c0383569508a (git diff 929f7b60..HEAD touches only pipeline/look/bench)",
+  "how": "finish_head.py then export_head.py render, Cycles on CPU, 16 samples, the body out/work/vince/vince-body.film.glb behind the head with its stand-in head and mount blocks hidden"
+ },
+ "light": "the accepted front proof light (rule 41bbe44c, lamp 5a4af028) for all five renders; the side render uses this same front setting, not a setting tuned on P2 (none exists yet)",
+ "tier": "film",
+ "filmBytes": 9116080,
+ "filmSha256": "e5add480b29f28c90fa17e079dbddfeaf1c1d6086f9acbd4f1e5f92077f07683",
+ "frames": {
+  "restFront": {
+   "view": "front",
+   "centreM": [
+    0.0002,
+    -0.045,
+    -0.038666
+   ],
+   "heightM": 0.548384,
+   "direction": [
+    0,
+    -1,
+    0
+   ],
+   "weights": {
+    "eyeLookDownLeft": 0.12,
+    "eyeLookDownRight": 0.12,
+    "mouthPressLeft": 0.3,
+    "mouthPressRight": 0.3,
+    "mouthFrownLeft": 0.25,
+    "mouthFrownRight": 0.3,
+    "browOuterUpLeft": 0.25,
+    "vince_toothpickBite": 0.5
+   },
+   "size": [
+    1200,
+    896
+   ],
+   "eyeLineRow": 384.8239481822956,
+   "samples": 16
+  },
+  "laugh": {
+   "view": "front",
+   "centreM": [
+    0.000304,
+    -0.045,
+    -0.040653
+   ],
+   "heightM": 0.548384,
+   "direction": [
+    0,
+    -1,
+    0
+   ],
+   "weights": {
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "jawOpen": 0.3,
+    "mouthUpperUpLeft": 0.35,
+    "mouthUpperUpRight": 0.35,
+    "mouthLowerDownLeft": 1.0,
+    "mouthLowerDownRight": 1.0,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "eyeSquintLeft": 0.9,
+    "eyeSquintRight": 0.9,
+    "eyeBlinkLeft": 0.15,
+    "eyeBlinkRight": 0.15,
+    "browInnerUp": 0.3,
+    "browOuterUpLeft": 0.3,
+    "browOuterUpRight": 0.3
+   },
+   "size": [
+    1200,
+    896
+   ],
+   "eyeLineRow": 381.57740561358463,
+   "samples": 16
+  },
+  "smile": {
+   "view": "front",
+   "centreM": [
+    0.000304,
+    -0.045,
+    -0.040653
+   ],
+   "heightM": 0.548384,
+   "direction": [
+    0,
+    -1,
+    0
+   ],
+   "weights": {
+    "mouthSmileLeft": 0.7,
+    "mouthSmileRight": 0.7,
+    "cheekSquintLeft": 0.7,
+    "cheekSquintRight": 0.7,
+    "eyeSquintLeft": 0.35,
+    "eyeSquintRight": 0.35,
+    "mouthDimpleLeft": 0.2,
+    "mouthDimpleRight": 0.2,
+    "browOuterUpLeft": 0.2,
+    "browOuterUpRight": 0.2,
+    "vince_toothpickBite": 0.5
+   },
+   "size": [
+    1200,
+    896
+   ],
+   "eyeLineRow": 381.57740561358463,
+   "samples": 16
+  },
+  "restSide": {
+   "view": "side",
+   "centreM": [
+    0.0,
+    0.056213,
+    -0.004
+   ],
+   "heightM": 0.436211,
+   "direction": [
+    1,
+    0,
+    0
+   ],
+   "weights": {
+    "eyeLookDownLeft": 0.12,
+    "eyeLookDownRight": 0.12,
+    "mouthPressLeft": 0.3,
+    "mouthPressRight": 0.3,
+    "mouthFrownLeft": 0.25,
+    "mouthFrownRight": 0.3,
+    "browOuterUpLeft": 0.25,
+    "vince_toothpickBite": 0.5
+   },
+   "size": [
+    1200,
+    896
+   ],
+   "eyeLineRow": 439.78379270582354,
+   "samples": 16
+  },
+  "scowl": {
+   "view": "front",
+   "centreM": [
+    0.000863,
+    -0.045,
+    -0.043144
+   ],
+   "heightM": 0.548384,
+   "direction": [
+    0,
+    -1,
+    0
+   ],
+   "weights": {
+    "browDownLeft": 1.0,
+    "browDownRight": 1.0,
+    "mouthFrownLeft": 1.0,
+    "mouthFrownRight": 1.0,
+    "mouthShrugLower": 0.8,
+    "mouthShrugUpper": 0.3,
+    "mouthPressLeft": 0.3,
+    "mouthPressRight": 0.3,
+    "eyeSquintLeft": 0.1,
+    "eyeSquintRight": 0.1,
+    "noseSneerLeft": 0.6,
+    "noseSneerRight": 0.6,
+    "eyeWideLeft": 0.35,
+    "eyeWideRight": 0.35
+   },
+   "size": [
+    1200,
+    896
+   ],
+   "eyeLineRow": 377.50738168874364,
+   "samples": 16
+  }
+ }
+}

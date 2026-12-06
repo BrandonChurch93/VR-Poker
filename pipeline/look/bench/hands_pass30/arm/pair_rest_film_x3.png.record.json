@@ -1,0 +1,22 @@
+{
+  "made": "Dec 5, 2026, 7:01 AM MT",
+  "agent": "hands_unit_twentyfive",
+  "commit": "4e78b294a19eec520133ace843d19edf6f2ee788",
+  "configSha256": "a1cae07c143da5978627f3e432f77611961781637d32a01e8b95d0e78ee94418",
+  "lookSha256": "4620080c7905fcd614aea6bcc9a0447cd4cb5890600685c2f30eda9143dc9de9",
+  "what": "two stills from the seat side by side, each cut to the box [300, 330, 1060, 765] of 1360x765 and shown at 3x",
+  "left": {
+    "file": "seat_rest_film_a.png",
+    "commit": "81bd7b233d19b01bf8e938cb37b01af5df280871",
+    "frame": 60
+  },
+  "right": {
+    "file": "seat_rest_film_b.png",
+    "commit": "4e78b294a19eec520133ace843d19edf6f2ee788",
+    "frame": 60
+  },
+  "preset": "hand.whole",
+  "seed": 1987,
+  "tier": "film",
+  "view": "eyes"
+}

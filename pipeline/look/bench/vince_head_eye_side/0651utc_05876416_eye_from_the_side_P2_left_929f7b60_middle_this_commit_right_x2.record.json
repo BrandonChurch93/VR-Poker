@@ -1,0 +1,62 @@
+{
+ "renderedFrom": {
+  "commit": "058764165f096b344a9c5443a30605992d6c60f9",
+  "changes": 0,
+  "how": "finish_head.py then export_head.py render, Cycles on CPU, 32 samples, film tier"
+ },
+ "middlePanel": "the same frame rendered from 7c707b95d5b68a7341ff65ad8d208109d8436022 with 0 changes (head and builder equal to 929f7b606a4ce9a07b5977414754c0383569508a), 16 samples, the front light setting",
+ "filmBytes": 9123748,
+ "light": "right panel: the side setting of the proof lamp (vince.json proofs.lampSide, the lamp at 0.55 of its watts; B415), for pairs against P2 only; render over P2 in measure_light_side.py's patches: forehead 0.970, cheek 1.059. Middle panel: the front setting.",
+ "sidePx": {
+  "P2": {
+   "eyeFrontBehindRoot": 54,
+   "openingLong": 57,
+   "openingHigh": 29,
+   "irisBand": 15
+  },
+  "render": {
+   "eyeFrontBehindRoot": 47,
+   "openingLong": 46,
+   "openingHigh": 25,
+   "irisBand": 9
+  },
+  "at929f7b60": {
+   "eyeFrontBehindRoot": 56,
+   "openingLong": 35,
+   "openingHigh": 20,
+   "irisBand": 0
+  }
+ },
+ "frame": {
+  "view": "side",
+  "centreM": [
+   0.0,
+   0.056333,
+   -0.004
+  ],
+  "heightM": 0.436211,
+  "direction": [
+   1,
+   0,
+   0
+  ],
+  "weights": {
+   "eyeLookDownLeft": 0.12,
+   "eyeLookDownRight": 0.12,
+   "mouthPressLeft": 0.3,
+   "mouthPressRight": 0.3,
+   "mouthFrownLeft": 0.25,
+   "mouthFrownRight": 0.3,
+   "browOuterUpLeft": 0.25,
+   "vince_toothpickBite": 0.5
+  },
+  "size": [
+   1200,
+   896
+  ],
+  "eyeLineRow": 439.78379270582354,
+  "samples": 32,
+  "lampWattsShare": 0.55
+ },
+ "picture": "0651utc_05876416_eye_from_the_side_P2_left_929f7b60_middle_this_commit_right_x2.png"
+}

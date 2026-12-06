@@ -1,0 +1,100 @@
+{
+ "id": "G5.r02",
+ "speaker": "Vince",
+ "kind": "cue",
+ "piece": "rest.G5.m11",
+ "take": "rest.G5.m11.take1.remake",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[a low \"huh\", surprised] ...",
+ "scene": {
+  "file": "audio/voice/source/rest.G5.m11.take1.remake.wav",
+  "start": 4.77,
+  "end": 5.53
+ },
+ "seconds": 0.76,
+ "words": null,
+ "characters": [
+  {
+   "c": " ",
+   "start": 1.11,
+   "end": 1.15
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "noWord": {
+  "rule": "the lead's mails B597 and B612 (2), Dec 5, 2026",
+  "stopStart": "the lead's mail B612 (2), Dec 5, 2026: the lead's own decision, a first sort and not a judgement of how a take sounds",
+  "inScene": true,
+  "bursts": {
+   "count": 1,
+   "lengths": [
+    0.49
+   ],
+   "gaps": [],
+   "widest": 0,
+   "stopStart": {
+    "named": false,
+    "by": [],
+    "why": []
+   },
+   "apart": false
+  },
+  "seconds": 0.76,
+  "listenFirst": "a row with no word, made inside its scene and sent as its bracket and the filler (the lead's mails B597 and B612 (2), Dec 5, 2026): 0.76 s long; 1 burst of 0.49 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
+ },
+ "wordTimes": [],
+ "timing": {
+  "passed": true,
+  "state": "no words",
+  "by": "nothing to time",
+  "why": "the row has no spoken word",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": null,
+  "cut": "87b1de40903db508",
+  "sound": {
+   "from": 0,
+   "to": 0.68
+  },
+  "firstWordAfterSound": null
+ },
+ "bursts": [
+  [
+   0.07,
+   0.56
+  ]
+ ],
+ "level30": [
+  -52.6,
+  -46,
+  -38.3,
+  -36.9,
+  -23,
+  -19.6,
+  -18.6,
+  -16.8,
+  -16.7,
+  -18.8,
+  -21,
+  -28.3,
+  -29.8,
+  -34.3,
+  -35.5,
+  -34.1,
+  -39.6,
+  -42.7,
+  -48.2,
+  -52.1,
+  -57.9,
+  -59.7,
+  -66.4
+ ],
+ "faceFieldsBy": {
+  "rule": "the lead's mails B612 (5) and B622 (5), Dec 5, 2026",
+  "bursts": "[start, end] in seconds from the file's start; slices of 10 ms within 25 dB of the loudest slice, each slice by its mean level, dips under 0.15 s joined: the stop-start check's own count",
+  "level30": "number i is the mean level (RMS, dB against full scale) of the cut from i/30 s to (i+1)/30 s; pure silence reads -100",
+  "of": "the cut under audio/voice/cuts/, before the game's own gain for the row. MEASURED; UNKNOWN how it sounds"
+ }
+}

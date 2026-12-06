@@ -1,0 +1,45 @@
+{
+ "what": "pixels in each pair's box that are the sleeve's dark blue (blue more than 4 over red, and r+g+b under 200), left half a, right half b",
+ "counts": {
+  "tube_rough": {
+   "a": {
+    "cloth_px_in_the_box": 36654,
+    "of": 90000
+   },
+   "b": {
+    "cloth_px_in_the_box": 17567,
+    "of": 90000
+   }
+  },
+  "tube_film": {
+   "a": {
+    "cloth_px_in_the_box": 43194,
+    "of": 90000
+   },
+   "b": {
+    "cloth_px_in_the_box": 18380,
+    "of": 90000
+   }
+  },
+  "reach_rough": {
+   "a": {
+    "cloth_px_in_the_box": 68138,
+    "of": 90000
+   },
+   "b": {
+    "cloth_px_in_the_box": 45208,
+    "of": 90000
+   }
+  },
+  "reach_film": {
+   "a": {
+    "cloth_px_in_the_box": 70049,
+    "of": 90000
+   },
+   "b": {
+    "cloth_px_in_the_box": 46358,
+    "of": 90000
+   }
+  }
+ }
+}

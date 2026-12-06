@@ -1,0 +1,124 @@
+{
+ "id": "D1.159",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.D1.m14",
+ "take": "rest.D1.m14.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, door closed again] Consulting.",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m14.take1.wav",
+  "start": 13.73,
+  "end": 14.68
+ },
+ "seconds": 0.95,
+ "words": {
+  "start": -0.209,
+  "end": 0.831
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.061,
+   "end": 0.061
+  },
+  {
+   "c": "C",
+   "start": 0.061,
+   "end": 0.121
+  },
+  {
+   "c": "o",
+   "start": 0.121,
+   "end": 0.162
+  },
+  {
+   "c": "n",
+   "start": 0.162,
+   "end": 0.283
+  },
+  {
+   "c": "s",
+   "start": 0.283,
+   "end": 0.424
+  },
+  {
+   "c": "u",
+   "start": 0.424,
+   "end": 0.445
+  },
+  {
+   "c": "l",
+   "start": 0.445,
+   "end": 0.526
+  },
+  {
+   "c": "t",
+   "start": 0.526,
+   "end": 0.647
+  },
+  {
+   "c": "i",
+   "start": 0.647,
+   "end": 0.667
+  },
+  {
+   "c": "n",
+   "start": 0.667,
+   "end": 0.707
+  },
+  {
+   "c": "g",
+   "start": 0.707,
+   "end": 0.728
+  },
+  {
+   "c": ".",
+   "start": 0.728,
+   "end": 0.728
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Consulting.",
+   "start": 0.061,
+   "end": 0.728
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "2d59111a663d474d",
+  "sound": {
+   "from": 0.03,
+   "to": 0.84
+  },
+  "firstWordAfterSound": 0.031,
+  "movedBy": {
+   "start": {
+    "w": "Consulting.",
+    "by": 0.27,
+    "timing": -0.209,
+    "tool": 0.061
+   },
+   "end": {
+    "w": "Consulting.",
+    "by": 0.137,
+    "timing": 0.591,
+    "tool": 0.728
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Consulting."
+  ]
+ }
+}

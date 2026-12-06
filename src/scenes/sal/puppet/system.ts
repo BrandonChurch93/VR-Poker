@@ -9,6 +9,7 @@
 import { ROWS_WHOLE_MEN, type Ctx, type FrameInfo, type Inputs, type ManState, type Stage, type System, type Vec3, type World } from "../../../core/world";
 import type { ManName, SeatName } from "../../../game/events";
 import { lookFromNow } from "../../../faces/live";
+import { wordTimesOf } from "../../../talk/captions";
 import { LINE } from "../../../talk/data";
 import { hasLineFile, sayLine as sayToTalk } from "../../../talk/system";
 import { laughSpanOf, laughStepOf, laughWaits } from "../../men/laughs";
@@ -411,9 +412,19 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     s.handR = tidy3(pose.handR);
   };
 
-  let lastLaughRow: string | null = null;
+  const MAX_REACTIVE_LAUGHS_PER_NIGHT = 4;
+  type LaughMemory = { lastLaughRow: string | null; pendingLaugh: boolean; laughsThisNight: number; lastLaughRowAt: Map<string, number>; seenScriptedStarts: Set<number> };
+  const laughMem = new WeakMap<World, LaughMemory>();
+  const laughOf = (world: World): LaughMemory => {
+    let m = laughMem.get(world);
+    if (!m) {
+      m = { lastLaughRow: null, pendingLaugh: false, laughsThisNight: 0, lastLaughRowAt: new Map(), seenScriptedStarts: new Set() };
+      laughMem.set(world, m);
+    }
+    return m;
+  };
   const init = (world: World, ctx: Ctx): void => {
-    lastLaughRow = null;
+    laughMem.set(world, { lastLaughRow: null, pendingLaugh: false, laughsThisNight: 0, lastLaughRowAt: new Map(), seenScriptedStarts: new Set() });
     const s = world.men[me];
     const k = ctx.clock.tickHz / ctx.clock.puppetStepHz;
     s.lookPoint = lookPointOf("You", ch, s, world, ctx);
@@ -458,7 +469,10 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     if (world.game.happenings.length > 0) {
       const inHand = view ? view.order.filter((seat) => view.seats[seat].inHand) : [];
       const seatsIn: readonly SeatName[] = inHand.length > 0 ? inHand : (ctx.config.game.order as SeatName[]);
-      for (const e of world.game.happenings) for (const r of respond(e, me, { seatsIn }, ctx.config)) s.inbox.push(r);
+      for (const e of world.game.happenings) {
+        if (e.kind === "hand_started") laughOf(world).pendingLaugh = false;
+        for (const r of respond(e, me, { seatsIn }, ctx.config)) s.inbox.push(r);
+      }
     }
     // A thing hit him this tick (the things step before the men; kit/13: "The man flinches at once").
     // The face player blinks on this tick. His pose does not read it, so it is written on the tick itself.
@@ -533,6 +547,18 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const act = s.lineId !== null && s.lineId !== wasSaying ? ch.flags.acts[s.lineId] : undefined;
     if (act && !may) may = { action: act.action };
     const free = s.queue.length === 0 && (s.action === "idle" || T >= orderedUntil(s) || safeActionOf(s.action).kind !== "game");
+    const lm = laughOf(world);
+    if (mine && mine.momentId !== null && !lm.seenScriptedStarts.has(mine.startTick) && laughRowsFor(world, me).shipped.includes(mine.lineId)) {
+      lm.seenScriptedStarts.add(mine.startTick);
+      lm.laughsThisNight++;
+      lm.lastLaughRow = mine.lineId;
+      lm.lastLaughRowAt.set(mine.lineId, mine.startTick);
+    }
+    if (musts.length > 0 && may?.action === "laugh") lm.pendingLaugh = true;
+    if (musts.length === 0 && free && !may && lm.pendingLaugh) {
+      lm.pendingLaugh = false;
+      if (lm.laughsThisNight < MAX_REACTIVE_LAUGHS_PER_NIGHT) may = { action: "laugh" };
+    }
     if (musts.length > 0) {
       // An action of the game cuts what he is doing. Two of them on one step (he tops up, then he calls) are done one after the other.
       const seconds = musts.map((r) => safeActionOf(r.action as string).seconds(r.args ?? []));
@@ -566,10 +592,19 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
           world.talk.speaking.some((l) => l.cutTick === null && l.endTick > T) ||
           world.talk.coming.some((l) => l.speaker === me && l.cutTick === null && l.startTick <= T + lockout);
         const pool = laughRowsFor(world, me).shipped;
-        const choices = pool.length >= 2 && lastLaughRow ? pool.filter((id) => id !== lastLaughRow) : pool;
-        const rowId = !lineBusy && choices.length > 0 ? choices[ctx.random.stream(`${ch.unit}.laugh`).int(choices.length)] : null;
+        const offLockout = pool.filter((id) => {
+          const prev = lm.lastLaughRowAt.get(id);
+          return prev === undefined || T - prev >= lockout;
+        });
+        const choices = offLockout.length >= 2 && lm.lastLaughRow ? offLockout.filter((id) => id !== lm.lastLaughRow) : offLockout;
+        const rowId =
+          lm.laughsThisNight < MAX_REACTIVE_LAUGHS_PER_NIGHT && !lineBusy && choices.length > 0
+            ? choices[ctx.random.stream(`${ch.unit}.laugh`).int(choices.length)]
+            : null;
         if (rowId && sayLine(world, rowId)) {
-          lastLaughRow = rowId;
+          lm.lastLaughRow = rowId;
+          lm.lastLaughRowAt.set(rowId, T);
+          lm.laughsThisNight++;
           start(s, "laugh", may.args ?? [], T, world, ctx, k);
         } else {
           start(s, "lean back", ["pleased"], T, world, ctx, k);
@@ -663,11 +698,33 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const acting = T < s.actionUntil && s.action !== "idle";
     const lookStream = ctx.random.stream(`${ch.unit}.look`);
     const second = ctx.clock.tickHz;
-    // WHILE HIS OWN ROW SOUNDS his look is on the one the row is said to, from its first tick to its last (the
-    // lead's B1512 (3), B1520 (2), B1524 (3); src/scenes/men/saidto.ts). Nothing the game does and no wandering
-    // takes it to a thing. An action of his own that has a look keeps it; under one that takes the hands and
-    // not the head he glances at that one and goes back.
+    // ONE LOOK WHILE A MAN'S OWN ROW SOUNDS (the lead's B1694 (4), Dec 6, 2026: the men's e099d8e3 and the
+    // heads' 07542430 written as one).
+    //   WHOM: the men's `saidToOf` (src/scenes/men/saidto.ts; B1512 (3), B1520 (2), B1524 (2), (3)), one answer
+    //     for the three men: the seat, a man, or the table (he looks from one to another, `tableLookOf`).
+    //     Null (a row said to himself, a row not in the script): the puppet's old rule below.
+    //   WHEN: the heads' span (B1580 (5)): from the head's lead (10 ticks at least) before the row's first
+    //     letter to its last letter. So the look begins before the row does, while it is still coming, and a
+    //     row said to the table counts its round from the span's first tick. A row with no letters' times
+    //     (the sounds and the cues, a line without them) has the row's own ticks for its span.
+    //   OUTSIDE THE SPAN, while the row sounds (a laugh before the first letter's lead, the ticks after the
+    //     last letter): the men's rule as it was: the one it is said to to the row's last tick, the table's
+    //     round counted from the row's first tick until the span begins.
+    //   UNDER AN ACTION: one of his own that has a look keeps it; under one that takes the hands and not the
+    //     head he glances at that one and goes back (`glanceOf`).
+    const ownLineLead = Math.max(10, ticksOf(ctx.config.faces.live.headDelaySeconds + ctx.config.faces.live.headSeconds, ctx));
+    /** The span of a row begun on `startTick`: the tick the look begins on and the row's last letter's tick. */
+    const spanOf = (lineId: string, startTick: number, endTick: number): { from: number; last: number } => {
+      const row = LINE.get(lineId);
+      const wt = row && row.kind === "line" ? wordTimesOf(lineId) : null;
+      if (wt && wt.length > 0) return { from: startTick + Math.round(wt[0].start * second) - ownLineLead, last: startTick + Math.round(wt[wt.length - 1].end * second) };
+      return { from: startTick, last: endTick };
+    };
     const saidTo = s.lineId !== null ? saidToOf(world, me, s.lineId, s.lineSince) : null;
+    // The next row of his that is coming, where none of his sounds: its span may have begun.
+    const coming = s.lineId === null && !acting ? world.talk.coming.find((l) => l.speaker === me && l.cutTick === null) : undefined;
+    const comingSpan = coming ? spanOf(coming.lineId, coming.startTick, coming.endTick) : null;
+    const comingTo = coming && comingSpan && T >= comingSpan.from && T <= comingSpan.last ? saidToOf(world, me, coming.lineId, coming.startTick) : null;
     if (saidTo !== null) {
       const own = safeActionOf(s.action).look;
       if (acting && HANDS_ACTIONS.includes(s.action)) {
@@ -678,14 +735,22 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
           look(s, target === me ? "cards" : target, T, s.actionUntil - T, world, ctx, k);
         }
       } else if (!(acting && own)) {
-        const one = saidTo === "table" ? tableLookOf(world, me, s.lineSince, T - s.lineSince, s.lineUntil - s.lineSince) : saidTo;
+        const span = spanOf(s.lineId!, s.lineSince, s.lineUntil);
+        // The table's round: from the span's first tick once the span has begun, from the row's first tick before it.
+        const since = T >= span.from ? span.from : s.lineSince;
+        const one = saidTo === "table" ? tableLookOf(world, me, s.lineSince, T - since, s.lineUntil - since) : saidTo;
         if (s.lookAt !== one) look(s, one, T, s.lineUntil - T, world, ctx, k);
         else if (s.lookUntil < s.lineUntil) s.lookUntil = s.lineUntil;
       }
+    } else if (coming && comingSpan && comingTo !== null) {
+      // The row has not begun and its span has: the look goes where the row's first tick will have it.
+      const one = comingTo === "table" ? tableLookOf(world, me, coming.startTick, T - comingSpan.from, coming.endTick - comingSpan.from) : comingTo;
+      if (s.lookAt !== one) look(s, one, T, Math.max(k, coming.endTick - T), world, ctx, k);
+      else if (s.lookUntil < coming.endTick) s.lookUntil = coming.endTick;
     } else if (lookTo !== undefined && !(acting && safeActionOf(s.action).look)) {
       look(s, lookTo === me ? "cards" : lookTo, T, ticksOf(1.2 * ch.tempo, ctx), world, ctx, k);
     } else if (s.lineId !== null && s.lineId !== wasSaying && !acting) {
-      // He looks at the one he speaks to.
+      // A row the men's rule leaves alone: one said to himself (C11.05, G5.13: the script's own `to`; his cards), a row not in the script.
       const to = (LINE.get(s.lineId) as unknown as { to?: string } | undefined)?.to;
       const target = to === "you" ? "You" : to && isMan(to) && to !== me ? to : to === "himself" ? "cards" : null;
       if (target) look(s, target, T, s.lineUntil - T, world, ctx, k);

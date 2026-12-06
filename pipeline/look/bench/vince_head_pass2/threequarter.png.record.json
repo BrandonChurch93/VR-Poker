@@ -1,0 +1,13 @@
+{
+ "made": "Dec 4, 2026, 22:25 UTC",
+ "agent": "vince_head_builder",
+ "commit": "831968f425168194117827a646223d6f9d3eaaf4",
+ "changes": "0",
+ "what": "the film head at rest on his body, three-quarter view",
+ "engine": "Cycles, CPU",
+ "light": "one soft area light from his upper left front (the side F2 is lit from), a dim even fill from all round (world 0.35), plain mid-grey behind",
+ "filmSha256": "cd1e9f42b7455c69dadfe5ab3c965d3fa5db83285602e543266f7f6d9c0234b1",
+ "roughSha256": "7bd8374dab85369cccad29cc30a4d8629943c8ba69911887650d09cc6b40f4f8",
+ "sha256": "8446c06127f28df24456cf440e89a5e7bcf0ca20a4255326c80aa18ef21bb414",
+ "samples": 48
+}

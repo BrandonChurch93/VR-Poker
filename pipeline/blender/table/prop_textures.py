@@ -462,6 +462,26 @@ def generate_roll_textures(size: int) -> dict[str, np.ndarray]:
     }
 
 
+# The tumbler's foot and lip as painted (sRGB 0 to 1). The drawing lights thick glass as a level top
+# (src/scenes/table/draw.ts, GLASS_LOOK.glass.through), so a paint reads brighter on the page than its number.
+FOOT_PAINT = {
+    "edge": (0.44, 0.28, 0.13),
+    "gap": (0.52, 0.45, 0.42),
+    "gold": (0.80, 0.58, 0.34),
+    "white": (1.0, 0.97, 0.82),
+    "dark": (0.22, 0.14, 0.13),
+    "violet": (0.50, 0.42, 0.46),
+    "line": (0.52, 0.31, 0.11),
+    "violetPoint": (0.80, 0.74, 0.92),
+    "linePoint": (1.0, 0.80, 0.32),
+    "gapUnder": 0.52,
+    "whiteOver": 0.62,
+    "darkUnder": 0.30,
+    "topV": 0.258,
+}
+LIP_PAINT = {"tone": (0.95, 0.76, 0.68), "crest": (1.0, 0.88, 0.80), "cover": 0.18, "crestCover": 0.36}
+
+
 def generate_whiskey_glass_textures(size: int) -> dict[str, np.ndarray]:
     """Crystal-clear heavy-bottomed rocks tumbler using single-pass alpha blending (M145 pt 4, V1).
 
@@ -487,34 +507,52 @@ def generate_whiskey_glass_textures(size: int) -> dict[str, np.ndarray]:
     alpha = np.where(vv > 0.93, 0.20, alpha)
     alpha = np.clip(alpha + ripple * 0.006, 0.05, 0.56)
 
-    # THE FOOT IS ONE PALE BAND (the lead's B714, 2). V1's base is a broad band of white and gold across the whole
-    # foot, lighter than the whiskey over it: its lower half, by the table, solid pale gold going to white; its
-    # upper half, under the inner floor, thick clear glass in a pale grey-violet; one dark patch where the room
-    # shows in it. The outer wall of the base is v 0.045 to 0.185. Solid paint is cover 0.96 and over (draw.ts
-    # reads 0.95 and over as paint, not glass); a bright point is cover 1.
-    base = (vv >= 0.045) & (vv < 0.185)
-    up = np.clip((vv - 0.045) / 0.14, 0.0, 1.0)
+    # THE FOOT IS A THICK SOLID BASE FULL OF POINTS OF LIGHT (the lead's B714 2, B726, B736 2a). Read on V1's
+    # tumbler from the table up: an amber edge by the felt (132,87,43); a band of broken white and yellow patches
+    # with dark gaps between them (mean 150,108,80, the brightest tenth 254,243,200, 11 to 19 in 100 over 200);
+    # a dim violet-brown band (122,78,57) with a few pale points; under the inner floor a line of orange
+    # (155,96,36) with yellow points (253,200,79). The whole of the outer wall of the base, v 0.05 to 0.18 (2.5
+    # to 15.5 mm up), is paint: the whiskey behind it is not seen through it. Solid paint is cover 0.96 and over
+    # (draw.ts reads 0.95 and over as paint, not glass); a bright point is cover 1.
+    # The paint goes on 6.5 mm over the inner floor (to 22 mm up, v 0.258): from the seat V1's base reads 0.17 to
+    # 0.20 of the glass's height as drawn, and 15.5 mm read 0.12. The profile's v is 0.01 a mm to the inner floor
+    # (v 0.18) and 0.01194 a mm over it.
+    base = (vv >= 0.045) & (vv < FOOT_PAINT["topV"])
+    up_mm = np.where(vv < 0.18, 2.5 + (vv - 0.05) / 0.01, 15.5 + (vv - 0.18) / 0.01194)
+    up = np.clip((up_mm - 2.5) / 19.5, 0.0, 1.0)
     broad = np.clip(fbm(size, size, 3, 2, 2303), 0.0, 1.0)
-    lower = base & (up < 0.45 + (broad - 0.5) * 0.30)
-    upper = base & ~lower
-    dark = lower & (broad < 0.33)
-    for c, (gold, white, violet, shade) in enumerate(((0.82, 0.92, 0.62, 0.30), (0.56, 0.80, 0.56, 0.15), (0.24, 0.56, 0.62, 0.07))):
-        paint = gold + (white - gold) * np.clip((broad - 0.45) / 0.25, 0.0, 1.0)
-        rgba[:, :, c] = np.where(lower, paint, rgba[:, :, c])
-        rgba[:, :, c] = np.where(upper, violet, rgba[:, :, c])
-        rgba[:, :, c] = np.where(dark, shade, rgba[:, :, c])
-    alpha = np.where(lower, 0.97, alpha)
-    alpha = np.where(upper, 0.50 + 0.10 * streak, alpha)
-    alpha = np.where(dark, 0.55, alpha)
+    broken = np.clip(fbm(size, size, 44, 2, 2304), 0.0, 1.0)
+    wave = (broad - 0.5) * 0.12
+    edge = base & (up < 0.10)
+    patches = base & (up >= 0.10) & (up < 0.58 + wave)
+    violet = base & (up >= 0.58 + wave) & (up < 0.72)
+    line = base & (up >= 0.72)
+    lit = np.clip((broken - FOOT_PAINT["gapUnder"]) / 0.10, 0.0, 1.0)
+    white = np.clip((broken - FOOT_PAINT["whiteOver"]) / 0.10, 0.0, 1.0)
+    dark = patches & (broad < FOOT_PAINT["darkUnder"])
+    for c in range(3):
+        patch = FOOT_PAINT["gap"][c] + (FOOT_PAINT["gold"][c] - FOOT_PAINT["gap"][c]) * lit
+        patch = patch + (FOOT_PAINT["white"][c] - patch) * white
+        rgba[:, :, c] = np.where(edge, FOOT_PAINT["edge"][c] * (0.8 + 0.6 * lit), rgba[:, :, c])
+        rgba[:, :, c] = np.where(patches, patch, rgba[:, :, c])
+        rgba[:, :, c] = np.where(dark, FOOT_PAINT["dark"][c], rgba[:, :, c])
+        rgba[:, :, c] = np.where(violet, FOOT_PAINT["violet"][c] * (0.85 + 0.3 * broken), rgba[:, :, c])
+        rgba[:, :, c] = np.where(line, FOOT_PAINT["line"][c] * (0.8 + 0.5 * broken), rgba[:, :, c])
+    # The orange line thins out upward into the whiskey over it.
+    alpha = np.where(base, 0.97, alpha)
+    alpha = np.where(line, 0.97 - 0.55 * np.clip((up - 0.80) / 0.20, 0.0, 1.0), alpha)
     rng = np.random.default_rng(2302)
-    # Two rows of bright points: white patches 5 to 14 mm wide in the band by the table, small gold points along
-    # the inner floor. A point's solid heart is 0.375 of `wide` (of the way round) and of `tall` (of the profile).
-    for row_v, count, wide, tall, tone in ((0.080, 9, 0.045, 0.034, (1.0, 1.0, 0.97)), (0.165, 12, 0.014, 0.020, (1.0, 0.84, 0.46))):
+    # Two rows of points. A point's solid heart is 0.375 of `wide` (of the way round) and of `tall` (of the
+    # profile): pale violet-white ones in the dim band, yellow ones along the inner floor.
+    for row_v, count, wide, tall, tone in (
+        (0.05 + 0.01 * 19.5 * 0.65, 7, 0.012, 0.014, FOOT_PAINT["violetPoint"]),
+        (0.18 + 0.01194 * (2.5 + 19.5 * 0.80 - 15.5), 13, 0.014, 0.016, FOOT_PAINT["linePoint"]),
+    ):
         points = np.zeros((size, size), dtype=np.float32)
         for i in range(count):
             pu = (i + rng.uniform(0.15, 0.85)) / count
-            pv = row_v + rng.uniform(-0.010, 0.010)
-            grow = rng.uniform(0.6, 1.9)
+            pv = row_v + rng.uniform(-0.006, 0.006)
+            grow = rng.uniform(0.6, 1.7)
             du = np.minimum(np.abs(uu - pu), 1.0 - np.abs(uu - pu)) / (wide * grow)
             dv = (vv - pv) / (tall * grow)
             points = np.maximum(points, np.clip(1.6 - 1.6 * np.sqrt(du * du + dv * dv), 0.0, 1.0))
@@ -522,6 +560,16 @@ def generate_whiskey_glass_textures(size: int) -> dict[str, np.ndarray]:
         for c, bright in enumerate(tone):
             rgba[:, :, c] = rgba[:, :, c] * (1.0 - points) + bright * points
         alpha = np.maximum(alpha, points)
+
+    # THE LIP IS A THICK ROUND LIP WITH A WARM EDGE (the lead's B736, 2c). V1's rim is a band about 10 px of the
+    # rim's 220 across (the model's lip is 4.6 mm of 78), warm cream over the felt: (135,120,81) toward the seat
+    # over a felt of (97,117,80), (169,152,120) on the far side, one point of (220,174,158). The lip is v 0.95 on
+    # the outer wall, 0.98 on its crest, 0.95 again on the inner wall; the paint begins 2 mm under it on both.
+    lip = vv > 0.93
+    crest = np.clip((vv - 0.93) / 0.05, 0.0, 1.0)
+    for c in range(3):
+        rgba[:, :, c] = np.where(lip, LIP_PAINT["tone"][c] + (LIP_PAINT["crest"][c] - LIP_PAINT["tone"][c]) * crest, rgba[:, :, c])
+    alpha = np.where(lip, LIP_PAINT["cover"] + (LIP_PAINT["crestCover"] - LIP_PAINT["cover"]) * crest, alpha)
     rgba[:, :, 3] = alpha
 
     rough = np.clip(0.05 + np.abs(ripple) * 0.02, 0.04, 0.09).astype(np.float32)

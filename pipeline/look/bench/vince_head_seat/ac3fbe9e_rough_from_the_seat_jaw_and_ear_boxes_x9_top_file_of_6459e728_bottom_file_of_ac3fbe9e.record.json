@@ -1,0 +1,89 @@
+{
+ "renderedFrom": {
+  "commit": "ac3fbe9e86c820b0f47eb9ad7ea371fa31d5c334",
+  "changes": 0,
+  "how": "the game's page of branch agent/whole-game at e6807c57feffa051b40fb7546dc18f705ad44f8d (a sparse worktree outside this repo), drawn by its src/world/bench/still.mjs --view room.v1 --tier rough --lamp 1 --format 960x960 --place 0,1.2,0.9 --aim -0.83,1.285,0.0 --fov 16.67 (preset hand.before-draw, frame 33, its defaults); only public/assets/men/vince-head.rough.glb was swapped: left the file of 6459e728 (git show), right the file of this commit (git show); nothing else of that branch was changed",
+  "sceneCommitNotMine": "e6807c57feffa051b40fb7546dc18f705ad44f8d"
+ },
+ "kind": "a pair for the lead's B731 (1); the left half is the file before, the right half the file after",
+ "tier": "rough",
+ "lamp": 1,
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67,
+  "size": [
+   960,
+   960
+  ],
+  "note": "the seat's place; the seat's 70 degrees at 2720x1530 magnified 3 times is 16.67 degrees over 960 pixels"
+ },
+ "files": {
+  "left": {
+   "commit": "6459e728b4c1014e547211376e7dfa8bea8a1f38",
+   "bytes": 2398712,
+   "sha256": "53e01e209dc4d08527f7055d33a42e2fd757ee82769c136100c9f8a5fbd34172",
+   "doubleSided": true
+  },
+  "right": {
+   "commit": "ac3fbe9e86c820b0f47eb9ad7ea371fa31d5c334",
+   "bytes": 2398744,
+   "sha256": "eb535d311ba0532165eab58e3003391b72a0ef0e82e9bf764766cd155d7b2b10",
+   "doubleSided": false
+  }
+ },
+ "filmBytes": 9493860,
+ "roughBytes": 2398744,
+ "headMirrored": "not a setting of this scene (it is the game's own light, not the proof lamp)",
+ "measured": {
+  "pixelsLighterLeftThanRightByMoreThan0.10": 859,
+  "inTheJawAndNeckBox_225_600_465_840": 164,
+  "inTheEarBox_40_270_280_510": 149,
+  "pixelsDarkerLeftThanRightByMoreThan0.10": 334,
+  "sceneTrianglesAndCalls": {
+   "left": [
+    166260,
+    76
+   ],
+   "right": [
+    166260,
+    76
+   ]
+  },
+  "roughHead": {
+   "triangles": 12913,
+   "primitives": 1,
+   "openEdgesBefore": 549,
+   "openEdgesAfter": 549,
+   "placesWithMoreThanOnePoint": 0
+  }
+ },
+ "pictures": [
+  "ac3fbe9e_rough_in_the_games_scene_from_the_seat_x3_lamp_on_left_file_of_6459e728_two_sided_right_file_of_ac3fbe9e_one_sided.png",
+  "ac3fbe9e_rough_from_the_seat_jaw_and_ear_boxes_x9_top_file_of_6459e728_bottom_file_of_ac3fbe9e.png"
+ ],
+ "boxesInTheSecondPicture": [
+  [
+   225,
+   600,
+   465,
+   840
+  ],
+  [
+   40,
+   270,
+   280,
+   510
+  ]
+ ],
+ "scaleOfTheSecondPicture": "3 picture pixels for each pixel of the 3x still (9 for each pixel of the seat's view), nearest",
+ "picture": "ac3fbe9e_rough_from_the_seat_jaw_and_ear_boxes_x9_top_file_of_6459e728_bottom_file_of_ac3fbe9e.png"
+}

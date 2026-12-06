@@ -2,19 +2,19 @@
  "id": "A6.70",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.95,
+ "frames": 58,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.A6.70.timing.passed",
+  "file": "public/audio/opus/voice/A6.70.json",
+  "sha": "17bfd551a71c525e"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,8 +22,8 @@
    "word": "Fold",
    "sounds": "F OW1 L D",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.347
+   "start": 0.162,
+   "end": 0.485
   }
  ],
  "sounds": [
@@ -32,32 +32,32 @@
    "sound": "F",
    "closed": false,
    "teeth": true,
-   "start": 0.08,
-   "end": 0.142
+   "start": 0.1,
+   "end": 0.237
   },
   {
    "word": 0,
    "sound": "OW1",
    "closed": false,
    "teeth": false,
-   "start": 0.142,
-   "end": 0.26
+   "start": 0.237,
+   "end": 0.38
   },
   {
    "word": 0,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.26,
-   "end": 0.303
+   "start": 0.38,
+   "end": 0.432
   },
   {
    "word": 0,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.303,
-   "end": 0.347
+   "start": 0.432,
+   "end": 0.485
   }
  ],
  "closures": 0,
@@ -76,5 +76,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/A6.70.wav"
 }

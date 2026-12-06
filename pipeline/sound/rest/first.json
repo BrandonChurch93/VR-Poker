@@ -4,19 +4,236 @@
  "after_the_first_take": "Dec 5, 2026, 3:50 AM MT. F1.31's take 1 was sent with a whole clause in its bracket (\"it slips out of him\") and both hearings heard that clause spoken, between two runs of the sound (STATED by a tool; the bursts MEASURED). One take is one take: whether a clause in a bracket is always read aloud is UNKNOWN. Before any other row was bought, every bracket that held a clause with he, him, his, it or that was rewritten to hold none (the words before are kept in `before_F1.31`; F1.31's own new words are for its one second take, at the pass's end, and its first words are in `take1`). Job 1's bracket that was not heard spoken held no such clause (\"[bursts out laughing, loud, fast and breathless, cannot stop]\").",
  "rule": "A string here is never sent twice. What stands outside the brackets is a laugh written out or a breath syllable, never a word (lib/noword.mjs, firstFaults). A row is called by its id in every report, never by a kind of sound, until Brandon has heard it.",
  "rows": [
-  {"id": "F1.31", "man": "Donnie", "script": "a quick giggle", "sentAs": "[giggles] Hehehehe!", "spelled": "Hehehehe", "second_take": "the lead's mail B612 (4), Dec 5, 2026: its bracket was spoken: make it shorter; one take; named again: stop and report. Words said to the lead at 4:16 AM MT and taken (B622 (4)). Never sent: \"[a quick giggle, light and sudden] Hehehehe!\"", "take1": {"sentAs": "[a quick giggle, light, it slips out of him] Hehehehe!", "charged": 24, "bought": "Dec 5, 2026, 3:48:58 AM MT", "missed": "both hearings heard \"it slips out of him\" spoken (STATED by a tool); 4 bursts of 0.59, 1.47, 0.43, 0.03 s with gaps of 0.23, 0.36, 0.17 s (MEASURED). Not kept."}},
-  {"id": "F1.32", "man": "Donnie", "script": "a big open laugh", "sentAs": "[a big open laugh, loud, head thrown back] Hahahahahaha!", "spelled": "Hahahahahaha"},
-  {"id": "F1.33", "man": "Donnie", "script": "laughing so hard he cannot finish the sentence", "sentAs": "[laughing hard, breathless, cannot stop, cannot get a word out] Ahahahahahahahaha!", "spelled": "Ahahahahahahahaha", "before_F1.31": "[laughing so hard he cannot get a word out, breathless, cannot stop] Ahahahahahahahaha!"},
-  {"id": "F1.34", "man": "Donnie", "script": "a nervous laugh", "sentAs": "[a nervous laugh, thin and too quick] Ahehehehe.", "spelled": "Ahehehehe", "before_F1.31": "[a nervous laugh, thin and too quick, he is hiding something] Ahehehehe."},
-  {"id": "F1.35", "man": "Donnie", "script": "a snort in the middle of a laugh", "sentAs": "[laughing, with a snort through the nose in the middle] Hahahaha [snorts] hahahaha!", "spelled": "Hahahaha hahahaha", "before_F1.31": "[laughing, he snorts through his nose in the middle of it and keeps laughing] Hahahaha [snorts] hahahaha!"},
-  {"id": "F1.03", "man": "Sal", "script": "a big wheezing laugh that turns into a cough", "sentAs": "[a big wheezing laugh, ending in a smoker's cough] Hahahahahaha [wheezing] hahaha [coughs]", "spelled": "Hahahahahaha hahaha", "before_F1.31": "[a big wheezing laugh that turns into a smoker's cough] Hahahahahaha [wheezing] hahaha [coughs]"},
-  {"id": "F1.04", "man": "Sal", "script": "laughing while he tries to talk", "sentAs": "[laughing while trying to talk, breathless] Hahaha ah hahahaha!", "spelled": "Hahaha ah hahahaha", "before_F1.31": "[laughing while he tries to talk, he gets no word out] Hahaha ah hahahaha!"},
-  {"id": "F1.05", "man": "Sal", "script": "a low chuckle to himself", "sentAs": "[chuckles low, in one breath] Hehehehehe.", "spelled": "Hehehehehe", "second_take": "the lead's mail B612 (4), Dec 5, 2026: its bracket rewritten for one unbroken run, a chuckle that does not stop and start; one take; named again: stop and report. Words said to the lead at 4:16 AM MT and taken (B622 (4))", "take1": {"sentAs": "[a low chuckle to himself, quiet, pleased, mouth nearly shut] Hehehe.", "charged": 30, "bought": "Dec 5, 2026, 4:04 AM MT", "missed": "3 bursts of 0.44, 0.28, 0.06 s with gaps of 0.90, 0.15 s (MEASURED): named stop-start by (a) and (c) of B612 (2). Not kept."}}
+  {
+   "id": "F1.31",
+   "man": "Donnie",
+   "script": "a quick giggle",
+   "sentAs": "[giggles] Hehehehe!",
+   "spelled": "Hehehehe",
+   "second_take": "the lead's mail B612 (4), Dec 5, 2026: its bracket was spoken: make it shorter; one take; named again: stop and report. Words said to the lead at 4:16 AM MT and taken (B622 (4)). Never sent: \"[a quick giggle, light and sudden] Hehehehe!\"",
+   "take1": {
+    "sentAs": "[a quick giggle, light, it slips out of him] Hehehehe!",
+    "charged": 24,
+    "bought": "Dec 5, 2026, 3:48:58 AM MT",
+    "missed": "both hearings heard \"it slips out of him\" spoken (STATED by a tool); 4 bursts of 0.59, 1.47, 0.43, 0.03 s with gaps of 0.23, 0.36, 0.17 s (MEASURED). Not kept."
+   }
+  },
+  {
+   "id": "F1.32",
+   "man": "Donnie",
+   "script": "a big open laugh",
+   "sentAs": "[a big open laugh, loud, head thrown back] Hahahahahaha!",
+   "spelled": "Hahahahahaha"
+  },
+  {
+   "id": "F1.33",
+   "man": "Donnie",
+   "script": "laughing so hard he cannot finish the sentence",
+   "sentAs": "[laughing hard, breathless, cannot stop, cannot get a word out] Ahahahahahahahaha!",
+   "spelled": "Ahahahahahahahaha",
+   "before_F1.31": "[laughing so hard he cannot get a word out, breathless, cannot stop] Ahahahahahahahaha!"
+  },
+  {
+   "id": "F1.34",
+   "man": "Donnie",
+   "script": "a nervous laugh",
+   "sentAs": "[a nervous laugh, thin and too quick] Ahehehehe.",
+   "spelled": "Ahehehehe",
+   "before_F1.31": "[a nervous laugh, thin and too quick, he is hiding something] Ahehehehe."
+  },
+  {
+   "id": "F1.35",
+   "man": "Donnie",
+   "script": "a snort in the middle of a laugh",
+   "sentAs": "[laughing, with a snort through the nose in the middle] Hahahaha [snorts] hahahaha!",
+   "spelled": "Hahahaha hahahaha",
+   "before_F1.31": "[laughing, he snorts through his nose in the middle of it and keeps laughing] Hahahaha [snorts] hahahaha!"
+  },
+  {
+   "id": "F1.03",
+   "man": "Sal",
+   "script": "a big wheezing laugh that turns into a cough",
+   "sentAs": "[a big wheezing laugh, ending in a smoker's cough] Hahahahahaha [wheezing] hahaha [coughs]",
+   "spelled": "Hahahahahaha hahaha",
+   "before_F1.31": "[a big wheezing laugh that turns into a smoker's cough] Hahahahahaha [wheezing] hahaha [coughs]"
+  },
+  {
+   "id": "F1.04",
+   "man": "Sal",
+   "script": "laughing while he tries to talk",
+   "sentAs": "[laughing while trying to talk, breathless] Hahaha ah hahahaha!",
+   "spelled": "Hahaha ah hahahaha",
+   "before_F1.31": "[laughing while he tries to talk, he gets no word out] Hahaha ah hahahaha!"
+  },
+  {
+   "id": "F1.05",
+   "man": "Sal",
+   "script": "a low chuckle to himself",
+   "sentAs": "[chuckles low, in one breath] Hehehehehe.",
+   "spelled": "Hehehehehe",
+   "second_take": "the lead's mail B612 (4), Dec 5, 2026: its bracket rewritten for one unbroken run, a chuckle that does not stop and start; one take; named again: stop and report. Words said to the lead at 4:16 AM MT and taken (B622 (4))",
+   "take1": {
+    "sentAs": "[a low chuckle to himself, quiet, pleased, mouth nearly shut] Hehehe.",
+    "charged": 30,
+    "bought": "Dec 5, 2026, 4:04 AM MT",
+    "missed": "3 bursts of 0.44, 0.28, 0.06 s with gaps of 0.90, 0.15 s (MEASURED): named stop-start by (a) and (c) of B612 (2). Not kept."
+   }
+  },
+  {
+   "id": "F1.18",
+   "man": "Vince",
+   "script": "\"hm\", flat",
+   "sentAs": "[flat] Hm.",
+   "spelled": "Hm",
+   "ordered": "the lead's mail B846 (2), Dec 5, 2026, 9:17 AM MT: a reaction, not a laugh, in F1.31's form (one word in the bracket, the sound written out), one take with its kit remake, passing the stop-start check or staying silent"
+  },
+  {
+   "id": "F1.19",
+   "man": "Vince",
+   "script": "\"hm\", interested",
+   "sentAs": "[interested] Hm?",
+   "spelled": "Hm",
+   "ordered": "the lead's mail B846 (2), Dec 5, 2026, 9:17 AM MT: a reaction, not a laugh, in F1.31's form (one word in the bracket, the sound written out), one take with its kit remake, passing the stop-start check or staying silent"
+  },
+  {
+   "id": "F1.20",
+   "man": "Vince",
+   "script": "\"mm\", agreeing",
+   "sentAs": "[agreeing] Mm.",
+   "spelled": "Mm",
+   "ordered": "the lead's mail B846 (2), Dec 5, 2026, 9:17 AM MT: a reaction, not a laugh, in F1.31's form (one word in the bracket, the sound written out), one take with its kit remake, passing the stop-start check or staying silent"
+  },
+  {
+   "id": "F1.22",
+   "man": "Vince",
+   "script": "a short sigh",
+   "sentAs": "[sighs] Hah.",
+   "spelled": "Hah",
+   "ordered": "the lead's mail B846 (2), Dec 5, 2026, 9:17 AM MT: a reaction, not a laugh, in F1.31's form (one word in the bracket, the sound written out), one take with its kit remake, passing the stop-start check or staying silent"
+  },
+  {
+   "id": "F1.23",
+   "man": "Vince",
+   "script": "a quiet \"tsk\"",
+   "sentAs": "[quiet] Tsk.",
+   "spelled": "Tsk",
+   "ordered": "the lead's mail B846 (2), Dec 5, 2026, 9:17 AM MT: a reaction, not a laugh, in F1.31's form (one word in the bracket, the sound written out), one take with its kit remake, passing the stop-start check or staying silent"
+  },
+  {
+   "id": "F1.24",
+   "man": "Vince",
+   "script": "a low \"huh\", surprised",
+   "sentAs": "[surprised] Huh.",
+   "spelled": "Huh",
+   "ordered": "the lead's mail B846 (2), Dec 5, 2026, 9:17 AM MT: a reaction, not a laugh, in F1.31's form (one word in the bracket, the sound written out), one take with its kit remake, passing the stop-start check or staying silent"
+  },
+  {
+   "id": "F1.25",
+   "man": "Vince",
+   "script": "clearing his throat, once",
+   "sentAs": "[clears throat] Ahem.",
+   "spelled": "Ahem",
+   "ordered": "the lead's mail B846 (2), Dec 5, 2026, 9:17 AM MT: a reaction, not a laugh, in F1.31's form (one word in the bracket, the sound written out), one take with its kit remake, passing the stop-start check or staying silent"
+  },
+  {
+   "id": "F1.26",
+   "man": "Vince",
+   "script": "a dry scoff",
+   "sentAs": "[scoffs] Hah!",
+   "spelled": "Hah",
+   "ordered": "the lead's mail B846 (2), Dec 5, 2026, 9:17 AM MT: a reaction, not a laugh, in F1.31's form (one word in the bracket, the sound written out), one take with its kit remake, passing the stop-start check or staying silent"
+  },
+  {
+   "id": "F1.27",
+   "man": "Vince",
+   "script": "a long slow breath out",
+   "sentAs": "[exhales] Hah.",
+   "spelled": "Hah",
+   "ordered": "the lead's mail B846 (2), Dec 5, 2026, 9:17 AM MT: a reaction, not a laugh, in F1.31's form (one word in the bracket, the sound written out), one take with its kit remake, passing the stop-start check or staying silent"
+  },
+  {
+   "id": "F1.29",
+   "man": "Vince",
+   "script": "a small grunt as he pushes money in",
+   "sentAs": "[grunts] Ugh.",
+   "spelled": "Ugh",
+   "ordered": "the lead's mail B846 (2), Dec 5, 2026, 9:17 AM MT: a reaction, not a laugh, in F1.31's form (one word in the bracket, the sound written out), one take with its kit remake, passing the stop-start check or staying silent"
+  },
+  {
+   "id": "B2.r01",
+   "man": "Sal",
+   "script": "a short laugh through the nose",
+   "sentAs": "[chuckles] Hmhmhm.",
+   "spelled": "Hmhmhm",
+   "ordered": "the lead's mail B827 (6), Dec 5, 2026, 9:08 AM MT: a cue named stop-start inside its scene, bought alone, once, in F1.31's form, an exception to B687 (2). It passes the stop-start check or stays silent with its caption. No remake"
+  },
+  {
+   "id": "D2.r02",
+   "man": "Sal",
+   "script": "a short laugh through the nose",
+   "sentAs": "[snickers] Hmhmhmhm.",
+   "spelled": "Hmhmhmhm",
+   "ordered": "the lead's mail B827 (6), Dec 5, 2026, 9:08 AM MT: a cue named stop-start inside its scene, bought alone, once, in F1.31's form, an exception to B687 (2). It passes the stop-start check or stays silent with its caption. No remake"
+  },
+  {
+   "id": "C10.r01",
+   "man": "Donnie",
+   "script": "a big open laugh",
+   "sentAs": "[laughs] Hahahahaha!",
+   "spelled": "Hahahahaha",
+   "ordered": "the lead's mail B827 (6), Dec 5, 2026, 9:08 AM MT: a cue named stop-start inside its scene, bought alone, once, in F1.31's form, an exception to B687 (2). It passes the stop-start check or stays silent with its caption. No remake"
+  }
  ],
  "held_why": "The lead's mail B597 (3), Dec 5, 2026, 3:49 AM MT: F1.01, F1.02 and F1.17 are not bought. The script's cue rows D1.r01, D1.r03 and D2.r04 name them as their sound (`sound_id` in script/lines.json) and each has a file on this branch, made inside its scene; none of the three reads as separate bursts with pauses (MEASURED, pipeline/sound/HANDOVER.md). The faces speak those three ids. A row here is bought only if the lead says so.",
  "held": [
-  {"id": "F1.01", "man": "Sal", "script": "a short laugh through the nose", "sameSoundAs": "D1.r01", "notSentAs": "[a short laugh through the nose, mouth shut, amused] Hm!"},
-  {"id": "F1.02", "man": "Sal", "script": "a real laugh, three or four beats", "sameSoundAs": "D1.r03", "notSentAs": "[a real laugh, warm and gravelly, from the chest] Hahahaha!"},
-  {"id": "F1.17", "man": "Vince", "script": "one breath out through the nose", "sameSoundAs": "D2.r04", "notSentAs": "[one short breath out through the nose, amused, mouth shut] ..."}
+  {
+   "id": "F1.01",
+   "man": "Sal",
+   "script": "a short laugh through the nose",
+   "sameSoundAs": "D1.r01",
+   "notSentAs": "[a short laugh through the nose, mouth shut, amused] Hm!"
+  },
+  {
+   "id": "F1.02",
+   "man": "Sal",
+   "script": "a real laugh, three or four beats",
+   "sameSoundAs": "D1.r03",
+   "notSentAs": "[a real laugh, warm and gravelly, from the chest] Hahahaha!"
+  },
+  {
+   "id": "F1.17",
+   "man": "Vince",
+   "script": "one breath out through the nose",
+   "sameSoundAs": "D2.r04",
+   "notSentAs": "[one short breath out through the nose, amused, mouth shut] ..."
+  }
+ ],
+ "cuesAlone": {
+  "rule": "the lead's mail B827 (6), Dec 5, 2026, 9:08 AM MT",
+  "ids": [
+   "B2.r01",
+   "D2.r02",
+   "C10.r01"
+  ]
+ },
+ "heldByTheLead": [
+  {
+   "id": "F1.21",
+   "man": "Vince",
+   "script": "a slow breath in through the teeth",
+   "heldBy": "the lead's mail B846 (2): no syllable on the config's list for a breath in"
+  },
+  {
+   "id": "F1.28",
+   "man": "Vince",
+   "script": "the toothpick clicking against his teeth",
+   "heldBy": "the lead's mails B846 (2) and B854 (4): a thing's sound, not a voice. It belongs with the game's own sounds (a proposal for sound/sounds.json is in pipeline/sound/proposals/). No call, and no nearest row stands in"
+  },
+  {
+   "id": "F1.30",
+   "man": "Vince",
+   "script": "a sip and a quiet swallow",
+   "heldBy": "the lead's mails B846 (2) and B854 (4): a thing's sound, not a voice. It belongs with the game's own sounds (a proposal for sound/sounds.json is in pipeline/sound/proposals/). No call, and no nearest row stands in"
+  }
  ]
 }

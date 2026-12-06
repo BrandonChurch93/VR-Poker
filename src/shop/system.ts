@@ -557,7 +557,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       // processing new shop presses so `netAvailableDollars` never double-deducts an order
       // that `game` already took money for on this tick.
       const gate = computeServeGate(world);
-      engine.settlePendingPayment(gate);
+      engine.settlePendingPayment(gate, world);
 
       // Process any scripted or hand-read shop presses for this tick (ignored once the night is over).
       const inputPresses = Array.isArray(inputs?.presses) ? inputs.presses : [];
