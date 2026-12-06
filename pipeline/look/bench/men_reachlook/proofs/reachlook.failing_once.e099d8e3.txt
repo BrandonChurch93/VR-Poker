@@ -1,0 +1,33 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.reachlook.test.ts > the reach's way in begins where the hand was, with the look's yaw of the step before (B1586 (1)) > each man's first ante on seed 2, come into from a look 50 degrees to either side: the way's start stands, the first tick holds, every wrist step at most the larger of 60 mm and the even step + 2 mm
+Vince vince.action.push-a-bet.3 since tick 3628, look from his left 50 degrees: shoulders' yaw the tick before 8.40 degrees, on the first tick 8.39; wrist steps 5, the way 195.8 mm, even step 49.0 mm, longest 41.6 mm, first 39.3 mm; paced drawings 15, the way's start from the wrist of the tick before: at most 1.28 mm, on the last 1.28 mm; the wrist's step on the action's first tick 39.33 mm
+Vince vince.action.push-a-bet.3 since tick 3628, look from his right 50 degrees: shoulders' yaw the tick before -6.26 degrees, on the first tick -6.25; wrist steps 5, the way 238.6 mm, even step 59.6 mm, longest 56.7 mm, first 39.3 mm; paced drawings 15, the way's start from the wrist of the tick before: at most 1.25 mm, on the last 1.25 mm; the wrist's step on the action's first tick 39.34 mm
+Donnie donnie.action.push-a-bet.3 since tick 3600, look from his left 50 degrees: shoulders' yaw the tick before 7.16 degrees, on the first tick 7.16; wrist steps 8, the way 181.5 mm, even step 25.9 mm, longest 26.5 mm, first 0.4 mm; paced drawings 27, the way's start from the wrist of the tick before: at most 9.41 mm, on the last 9.41 mm; the wrist's step on the action's first tick 0.00 mm
+Donnie donnie.action.push-a-bet.3 since tick 3600, look from his right 50 degrees: shoulders' yaw the tick before -7.16 degrees, on the first tick -7.16; wrist steps 8, the way 243.2 mm, even step 34.7 mm, longest 35.3 mm, first 0.4 mm; paced drawings 27, the way's start from the wrist of the tick before: at most 5.57 mm, on the last 5.12 mm; the wrist's step on the action's first tick 0.00 mm
+
+ ❯  unit  tests/men.reachlook.test.ts (1 test | 1 failed) 1687ms
+     × each man's first ante on seed 2, come into from a look 50 degrees to either side: the way's start stands, the first tick holds, every wrist step at most the larger of 60 mm and the even step + 2 mm 1685ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/men.reachlook.test.ts > the reach's way in begins where the hand was, with the look's yaw of the step before (B1586 (1)) > each man's first ante on seed 2, come into from a look 50 degrees to either side: the way's start stands, the first tick holds, every wrist step at most the larger of 60 mm and the even step + 2 mm
+AssertionError: Vince side -1: the wrist's step on the action's first tick, the breath's rise taken off, metres: expected 0.03932691167284647 to be less than or equal to 0.002
+ ❯ tests/men.reachlook.test.ts:155:139
+    153|       // hand is held where it was (before the mend it went 39 mm towa…
+    154|       // from there to the way's first share was the way's longest: se…
+    155|       expect(way.firstTickM, `${who} side ${way.side}: the wrist's ste…
+       |                                                                                                                                           ^
+    156|       expect(most, `${who} side ${way.side}: the longest wrist step of…
+    157|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  16:22:30
+   Duration  3.90s (transform 1.56s, setup 0ms, import 2.01s, tests 1.69s, environment 0ms)
+
+RL_EXIT 1
