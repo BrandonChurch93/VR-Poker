@@ -30,23 +30,23 @@
         }
       ],
       "commit": "20fb5d52",
-      "renderedAt": "2026-12-06T21:04:14.093Z"
+      "renderedAt": "2026-12-06T22:26:40.405Z"
     },
     "sal": {
       "file": "portrait-sal.png",
-      "sha256": "e7ec748e1585e7517df8445fd3c905b421888b1bd0fee1dee1b96f8659e7eb6d",
+      "sha256": "ed95a2126f343fd0a02e9e42c03dffe2ce65fd4f1f8b2dfa970493255c3f8d85",
       "sources": [
         {
           "file": "public/assets/men/sal-head.film.glb",
-          "sha256": "e7ec748e1585e7517df8445fd3c905b421888b1bd0fee1dee1b96f8659e7eb6d"
+          "sha256": "ed95a2126f343fd0a02e9e42c03dffe2ce65fd4f1f8b2dfa970493255c3f8d85"
         },
         {
           "file": "public/assets/men/sal-body.film.glb",
           "sha256": "5c61a70a4d303e9ba81944a52444067e14eb89f8078eeeabe15842bdfe504038"
         }
       ],
-      "commit": "a5cfb472",
-      "renderedAt": "2026-12-06T21:04:07.737Z"
+      "commit": "0e7741db",
+      "renderedAt": "2026-12-06T22:26:34.069Z"
     }
   }
 }

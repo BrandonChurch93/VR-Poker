@@ -14,7 +14,8 @@ export const REST_LID_FLOOR = 0;
 const DOWN_TO_BLINK = 0.45;
 /** Per-man downward-look lid balance so L and R openings stay within 1 px with both showing the disc (B1744 (6)(b)). */
 const DOWN_BALANCE_BY_MAN: Partial<Record<ManName, { downScale: number; left: number; right: number }>> = {
-  Sal: { downScale: 0.2, left: 0.36, right: 0.38 },
+  // B1846 (4)(b): half-floor trial on Sal 0e7741db (0.162 / 0.171 at down=0.90).
+  Sal: { downScale: 0.2, left: 0.18, right: 0.19 },
 };
 /** Per-man half-blink right-lid balance (peaks at blink=0.5, zero at 0 and 1) so L and R stay within 1 px (B1744 (6)(d)). */
 const HALF_BLINK_RIGHT_BALANCE_BY_MAN: Partial<Record<ManName, number>> = {
