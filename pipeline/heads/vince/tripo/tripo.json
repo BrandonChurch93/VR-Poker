@@ -560,7 +560,10 @@
     "beyondDeg": 8,
     "grooveWithinDeg": 3,
     "footShare": 0.15,
-    "leastWallDeg": 0.4
+    "leastWallDeg": 0.4,
+    "paintNote": "the wall's own room in the eyes' picture: seen from the ball's middle the wall is under a degree wide, so the picture is drawn with the wall unrolled. Each of his points keeps its angle about the axis; its angle from the axis grows by the wall's height taken as an arc on the ball, in the share of the wall's rise that the point has climbed where it lies within wallPaintWithinDeg of the circle, by none of it inside that and by all of it outside; near the wall each slice is first slid onto the circle, fading to nothing slideFadeDeg either side. The cap's rings take their places in the picture by the same rule.",
+    "wallPaintWithinDeg": 1.5,
+    "slideFadeDeg": 6
    },
    "tiers": {
     "film": {"tilePx": 384, "discRingsOfTheFoot": [0.25, 0.5, 0.75], "whiteRingsDeg": [32, 42, 52, 62, 72, 88, 105], "segments": 32},

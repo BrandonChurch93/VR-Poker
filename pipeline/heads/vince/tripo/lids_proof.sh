@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # The lids on his painted line and the eye read near (lead's B1221 (4), B1230 (5), B1231 (1)(b)): from the seat in the
 # game's room, his file as it came | the film tier | the rough tier, at 3x at rest (seat_sheet.py) and at 6x at the eye
-# the seat sees (pair_lids.py): rest, rest with the balls drawn without their point of light, the smile, the laugh's peak
+# the seat sees (pair_lids.py): rest with the balls held at the file's own rest turn (his file stands still; the game's
+# gaze turns the balls a little at the still, holes.mjs face.eyesAtRest), the same without their point of light, rest as
+# the game's gaze holds the balls, the smile, the laugh's peak
 # and both eyeBlinks at 1; and, not shown, the same faces with the balls drawn in one flat colour, from which pair_lids.py
 # counts the pixels at which a ball is seen. And the laugh's peak and the scowl at 3x beside a copy of F2's panels
 # (faces_sheet.py; lead's B1254 (2)), from the seat as he sits and with the head bone turned toward the seat. The faces'
@@ -24,7 +26,8 @@ FACES="$(python3 -c "
 import json
 F = json.load(open('$HERE/tripo.json'))['lidsProof']['faces']; M = json.load(open('$HERE/tripo.json'))['lidsProof']['panel']['turnedToTheSeatMostDeg']
 b = {'eyeBlinkLeft': 1, 'eyeBlinkRight': 1}; near = ['eye6x']; far = ['seat3x']; turn = {'turnTo': 'player', 'turnMostDeg': M, 'at': far}
-print(json.dumps({'rest': {'shapes': {}}, 'rest_no_point': {'shapes': {}, 'eyesMatte': True, 'at': near}, 'smile': {'shapes': F['smile'], 'at': near},
+held = {'shapes': {}, 'eyesAtRest': True, 'at': near}
+print(json.dumps({'rest': {'shapes': {}}, 'rest_no_point': {'shapes': {}, 'eyesMatte': True, 'at': near}, 'rest_held': held, 'rest_held_no_point': {**held, 'eyesMatte': True}, 'rest_held_flat': {**held, 'eyesFlat': True}, 'smile': {'shapes': F['smile'], 'at': near},
                   'laugh': {'shapes': F['laugh']}, 'scowl': {'shapes': F['scowl']}, 'blink': {'shapes': b, 'at': near},
                   'laugh_turned': {'shapes': F['laugh'], **turn}, 'scowl_turned': {'shapes': F['scowl'], **turn},
                   'rest_flat': {'shapes': {}, 'eyesFlat': True, 'at': near}, 'smile_flat': {'shapes': F['smile'], 'eyesFlat': True, 'at': near}, 'laugh_flat': {'shapes': F['laugh'], 'eyesFlat': True, 'at': near},

@@ -3,11 +3,14 @@
 // src/world/bench/holes.mjs, from where its imports resolve): Vince's head on his body in the game's
 // scene from nine places, at three faces: pixels of the head file where a triangle's back is the first hit, and of those
 // the pixels where no front of the head lies behind (the room or the body shows through).
-import { writeFileSync, mkdirSync, createReadStream, statSync } from "node:fs";
+import { writeFileSync, mkdirSync, createReadStream, statSync, readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { args, openPage, pngOf } from "../../../tools/lib/page.mjs";
 import { config } from "../../../tools/lib/paths.mjs";
 const a = args(); const cfg = config();
+// the eyeballs' rest turns as the head's file gives them (its nodes' own rotations, XYZW; none is no turn): what a face
+// with eyesAtRest holds the balls at, and what every row's ballsFromTheFilesRestDeg is counted from
+const fileRest = (t) => { try { const b = readFileSync(`public/assets/men/vince-head.${t}.glb`); const j = JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12)).toString("utf8")); return ["eyeball_L", "eyeball_R"].map((n) => { const x = j.nodes.find((y) => y.name === n); return x ? (x.rotation || [0, 0, 0, 1]) : null; }); } catch { return [null, null]; } };
 const tier = a.flag("tier", "rough"); const out = a.flag("out", "/tmp/vh/holes"); const W = 960, H = 960, TW = 1536, TH = 1536, HALF = 0.288;
 mkdirSync(out, { recursive: true });
 const faces = JSON.parse(a.flag("faces"));
@@ -67,7 +70,7 @@ try {
       const dist = Math.hypot(place[0] - aim[0], place[1] - aim[1], place[2] - aim[2]);
       const fov = o ? o.fov : 2 * Math.atan(HALF / dist) * 180 / Math.PI;
       await page.evaluate(({ place, aim, fov }) => { const c = window.__dbg.g.camera; c.position.set(...place); c.up.set(0, 1, 0); c.lookAt(...aim); c.fov = fov; c.aspect = 1; c.updateProjectionMatrix(); c.updateMatrixWorld(true); }, { place, aim, fov });
-      const r = await page.evaluate(({ face, W, H, probeAt, PUSH, wantNormals, twoAt, litOnly }) => {
+      const r = await page.evaluate(({ face, W, H, probeAt, PUSH, wantNormals, twoAt, litOnly, rest }) => {
         const d = window.__dbg, T = d.THREE, g = d.g, R = d.renderer;
         const head = g.scene.getObjectByName("vince_head");
         const meshes = []; head.traverse((o) => { if (o.isMesh) meshes.push(o); });
@@ -98,6 +101,11 @@ try {
         // the eyeballs turned by the face's own angles (face.eyes.left / .right: yawToHisLeftDeg, pitchDownDeg), as the game
         // turns them (src/faces/head.ts applyFace: the ball's rest turn times Euler(pitch, yaw, 0, "YXZ"))
         const balls = ["eyeball_L", "eyeball_R"].map((n) => head.getObjectByName(n)); const keptBalls = balls.map((b) => (b ? b.quaternion.clone() : null));
+        // where the game holds each ball at this still, counted from the file's rest turn (down and to his left, degrees),
+        // and face.eyesAtRest: the balls held at the file's rest turn for this face, as his file's own eye is (it cannot
+        // turn), so that the disc's place is read beside his file without the game's gaze in it
+        const fromRest = balls.map((b, i) => { if (!b || !rest[i]) return null; const q = new T.Quaternion(...rest[i]).invert().multiply(b.quaternion); const f = new T.Vector3(0, 0, 1).applyQuaternion(q); return { down: +(-Math.asin(f.y) * 180 / Math.PI).toFixed(2), toHisLeft: +(Math.atan2(f.x, f.z) * 180 / Math.PI).toFixed(2) }; });
+        if (face.eyesAtRest) balls.forEach((b, i) => { if (b && rest[i]) b.quaternion.set(...rest[i]); });
         balls.forEach((b, i) => { const e = face.eyes && face.eyes[i ? "right" : "left"]; if (b && e) b.quaternion.multiply(new T.Quaternion().setFromEuler(new T.Euler((e.pitchDownDeg || 0) * Math.PI / 180, (e.yawToHisLeftDeg || 0) * Math.PI / 180, 0, "YXZ"))); });
         // the head turned about the room's upright toward a place: "player" (the seat) or "sal" (his head), by the head bone alone
         let turnedDeg = 0;
@@ -125,7 +133,7 @@ try {
           for (const [x, r0, c0, s0] of mattes) { x.roughness = r0; if (c0 !== undefined) x.clearcoat = c0; if (s0 !== undefined) x.specularIntensity = s0; x.needsUpdate = true; }
           meshes.forEach((m, i) => { if (keptInfl[i]) for (let k = 0; k < keptInfl[i].length; k++) m.morphTargetInfluences[k] = keptInfl[i][k]; });
           [hb, nb].forEach((b, i) => { if (b && kept[i]) b.quaternion.copy(kept[i]); }); balls.forEach((b, i) => { if (b && keptBalls[i]) b.quaternion.copy(keptBalls[i]); }); g.scene.updateMatrixWorld(true);
-          return { litOnly: true, turnedDeg, lit, meshes: meshes.length, sides: sides.flat(), bones: [hb ? hb.name : null, nb ? nb.name : null] };
+          return { litOnly: true, turnedDeg, fromRest, lit, meshes: meshes.length, sides: sides.flat(), bones: [hb ? hb.name : null, nb ? nb.name : null] };
         }
         const rt = new T.WebGLRenderTarget(W, H); const px = () => { const b = new Uint8Array(W * H * 4); R.readRenderTargetPixels(rt, 0, 0, W, H, b); return b; };
         const draw = () => { R.setRenderTarget(rt); R.clear(); R.render(g.scene, g.camera); R.setRenderTarget(null); return px(); };
@@ -217,14 +225,14 @@ try {
         meshes.forEach((m, i) => { if (keptInfl[i]) for (let k = 0; k < keptInfl[i].length; k++) m.morphTargetInfluences[k] = keptInfl[i][k]; });
         [hb, nb].forEach((b, i) => { if (b && kept[i]) b.quaternion.copy(kept[i]); }); balls.forEach((b, i) => { if (b && keptBalls[i]) b.quaternion.copy(keptBalls[i]); }); g.scene.updateMatrixWorld(true); rt.dispose(); facings.forEach((f) => f.dispose()); facings2.forEach((f) => f.dispose()); fronts.dispose();
         const probe = (probeAt || []).map(([x, y]) => { const o = ((H - 1 - y) * W + x) * 4; return { x, y, facing: [A[o], A[o + 1], A[o + 2]], facingBackPushed: [A2[o], A2[o + 1], A2[o + 2]], frontsOnlyInScene: [B[o], B[o + 1], B[o + 2]], frontsOnlyHeadAlone: [C[o], C[o + 1], C[o + 2]] }; });
-        return { turnedDeg, wireUrl, partsUrl, normalsUrl, skinUrl, normalInfo, twoSided, ties, probe, headPx, back, through, back2, through2, near: g.camera.near, far: g.camera.far, by, box: back ? box : null, meshes: meshes.length, sides: sides.flat(), bones: [hb ? hb.name : null, nb ? nb.name : null], lit, maskUrl, soloUrl };
-      }, { face, litOnly: !!a.flag("litonly"), wantNormals: !!a.flag("normals"), twoAt: a.flag("twosided") ? a.flag("twosided").split(",").map(Number) : null, PUSH: a.flag("push", "1e-6"), W: o ? W : TW, H: o ? H : TH, probeAt: a.flag("probe") ? a.flag("probe").split(";").map((t) => t.split(",").map(Number)) : [] });
+        return { turnedDeg, fromRest, wireUrl, partsUrl, normalsUrl, skinUrl, normalInfo, twoSided, ties, probe, headPx, back, through, back2, through2, near: g.camera.near, far: g.camera.far, by, box: back ? box : null, meshes: meshes.length, sides: sides.flat(), bones: [hb ? hb.name : null, nb ? nb.name : null], lit, maskUrl, soloUrl };
+      }, { face, rest: fileRest(tier), litOnly: !!a.flag("litonly"), wantNormals: !!a.flag("normals"), twoAt: a.flag("twosided") ? a.flag("twosided").split(",").map(Number) : null, PUSH: a.flag("push", "1e-6"), W: o ? W : TW, H: o ? H : TH, probeAt: a.flag("probe") ? a.flag("probe").split(";").map((t) => t.split(",").map(Number)) : [] });
       const stem = `${tier}.${fname}.${pn}`;
-      if (r.litOnly) { writeFileSync(`${out}/${stem}.lit.png`, pngOf(r.lit)); const row = { litOnly: true, eyesMatte: !!face.eyesMatte, eyesFlat: !!face.eyesFlat, tier, face: fname, place: pn, placeM: place, aimM: aim.map((x) => +x.toFixed(4)), fovDeg: +fov.toFixed(2), meshes: r.meshes, sides: r.sides, bones: r.bones, turnedDeg: r.turnedDeg }; rows.push(row); console.log(JSON.stringify(row)); continue; }
+      if (r.litOnly) { writeFileSync(`${out}/${stem}.lit.png`, pngOf(r.lit)); const row = { litOnly: true, eyesMatte: !!face.eyesMatte, eyesFlat: !!face.eyesFlat, tier, face: fname, place: pn, placeM: place, aimM: aim.map((x) => +x.toFixed(4)), fovDeg: +fov.toFixed(2), meshes: r.meshes, sides: r.sides, bones: r.bones, turnedDeg: r.turnedDeg, eyesAtRest: !!face.eyesAtRest, ballsFromTheFilesRestDegAsTheGameHeldThem: r.fromRest }; rows.push(row); console.log(JSON.stringify(row)); continue; }
       writeFileSync(`${out}/${stem}.lit.png`, pngOf(r.lit)); writeFileSync(`${out}/${stem}.mask.png`, pngOf(r.maskUrl)); writeFileSync(`${out}/${stem}.solo.png`, pngOf(r.soloUrl));
       if (r.normalsUrl) { writeFileSync(`${out}/${stem}.normals.png`, pngOf(r.normalsUrl)); writeFileSync(`${out}/${stem}.skin.png`, pngOf(r.skinUrl)); if (r.partsUrl) writeFileSync(`${out}/${stem}.parts.png`, pngOf(r.partsUrl)); } if (r.wireUrl) writeFileSync(`${out}/${stem}.wire.png`, pngOf(r.wireUrl));
       const row = { eyesMatte: !!face.eyesMatte, eyesFlat: !!face.eyesFlat, normalInfo: r.normalInfo, twoSided: r.twoSided, ties: r.ties, probe: r.probe, tier, face: fname, place: pn, placeM: place, aimM: aim.map((x) => +x.toFixed(4)), fovDeg: +fov.toFixed(2), headPixels: r.headPx, mmPerPixel: +(2 * HALF * 1000 / TW).toFixed(3), backFirst: r.back, nothingOfTheHeadBehind: r.through, backFirstWhenATieGoesToTheFront: r.back2, ofThoseNothingBehind: r.through2, cameraNearFar: [r.near, r.far], byMesh: r.by, boxOfBacks: r.box, meshes: r.meshes, sides: r.sides, bones: r.bones };
-      row.turnedDeg = r.turnedDeg;
+      row.turnedDeg = r.turnedDeg; row.eyesAtRest = !!face.eyesAtRest; row.ballsFromTheFilesRestDegAsTheGameHeldThem = r.fromRest;
       rows.push(row); console.log(JSON.stringify(row));
     }
   }

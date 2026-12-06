@@ -530,15 +530,28 @@ for name, sgn, c in (("left", 1, balls_new[0]), ("right", -1, balls_new[1])):
     under_ = np.minimum(md_ - white_r, 0.0)
     in_ = bc_ < foot_ - 1e-9
     relief = {"at": np.r_[0.0, bc_[in_], foot_, top_], "under": np.r_[under_[0], under_[in_], under_[if_], 0.0], "footDeg": foot_, "topDeg": top_}
+    # The wall's own room in the picture. Seen from the ball's middle the wall is under a degree wide: by direction
+    # alone its paint (his disc's dark runs some way up it) would be two texels. So the picture is drawn with the
+    # wall unrolled: each of his points keeps its angle about the axis, and its angle FROM the axis grows by the
+    # wall's height as an arc on the ball, in the share of the wall's rise that the point has climbed (none on the
+    # disc, all of it on the white); near the wall each slice is first slid onto the circle, fading out to
+    # slideFadeDeg either side. The cap's rings take their places in the picture by the same rule.
+    r_foot = white_r + float(under_[if_]); extra_ = float(np.degrees((white_r - r_foot) / R_new))
+    vT_ = H_[T_] - c; rT_ = np.linalg.norm(vT_, axis=2); dT_ = (vT_ / rT_[..., None]) @ Qw
+    rhoT_ = np.degrees(np.arccos(np.clip(dT_[..., 2], -1, 1))); offT_ = np.interp(np.degrees(np.arctan2(dT_[..., 0], -dT_[..., 1])), found[:, 0], w_off)
+    baseT_ = rhoT_ - offT_ * np.clip(1 - np.abs(rhoT_ - offT_ - alpha_w) / RL["slideFadeDeg"], 0, 1)
+    shareT_ = np.where(baseT_ >= alpha_w + RL["wallPaintWithinDeg"], 1.0, np.where(baseT_ <= alpha_w - RL["wallPaintWithinDeg"], 0.0, np.clip((rT_ - r_foot) / (white_r - r_foot), 0, 1)))
+    rpT_ = np.radians(baseT_ + extra_ * shareT_); phT_ = np.arctan2(dT_[..., 1], dT_[..., 0])
+    dP_ = np.stack([np.sin(rpT_) * np.cos(phT_), np.sin(rpT_) * np.sin(phT_), np.cos(rpT_)], -1); relief["extraDeg"] = extra_
     turn_ = float(np.degrees(np.arccos(np.clip(ax_c @ ax_w, -1, 1)))); side_ = ax_w - ax_c * (ax_c @ ax_w)
-    BALL_EYES.append({"T": T_, "CO": CO_, "d": d_ @ Qw, "alpha": alpha, "axc": ax_c @ Qw, "Q": Qw, "quat": [float(x) for x in quat], "relief": relief,
+    BALL_EYES.append({"T": T_, "CO": CO_, "d": dP_, "alpha": alpha, "axc": ax_c @ Qw, "axp": np.array([0.0, 0.0, 1.0]), "alphaP": alpha_w + extra_, "Q": Qw, "quat": [float(x) for x in quat], "relief": relief,
                       "rec": {"discRimTexels": int(len(e_)), "paintedDiscMiddleFromTheBallsFrontDeg": {"up": round(float(np.degrees(np.arcsin(ax_c[1]))), 2), "toHisLeft": round(float(np.degrees(np.arctan2(ax_c[0], ax_c[2]))), 2)},
                               "paintedDiscHalfAngleDeg": round(alpha, 2), "paintedDiscRadiusMm": round(float(R_new * np.sin(np.radians(alpha)) * 1e3), 2), "paintedRimOffTheCircleDeg": {"rms": round(float(np.sqrt((off_ ** 2).mean())), 2), "most": round(float(np.abs(off_).max()), 2)},
                               "wall": {"middleFromTheBallsFrontDeg": {"up": round(float(np.degrees(np.arcsin(ax_w[1]))), 2), "toHisLeft": round(float(np.degrees(np.arctan2(ax_w[0], ax_w[2]))), 2)}, "halfAngleDeg": round(alpha_w, 2),
                                        "slicesRead": int(len(found)), "slicesFromDegToDeg": [float(found[0, 0] - 0.5 * st_), float(found[-1, 0] + 0.5 * st_)], "stepOffTheCircleDeg": {"rms": round(float(np.sqrt((w_off ** 2).mean())), 2), "most": round(float(np.abs(w_off).max()), 2)},
                                        "middleOffThePaintedDiscsDeg": round(turn_, 2), "ofThatToHisLeftAndUpDeg": [round(float(np.degrees(side_[0])), 2), round(float(np.degrees(side_[1])), 2)]},
                               "relief": {"hisPointsRead": int(sec_.sum()), "footAtDeg": round(foot_, 2), "topAtDeg": round(top_, 2), "hisWhiteBesideTheWallMm": round(white_r * 1e3, 2),
-                                         "discMiddleUnderTheWhiteMm": round(float(-under_[0] * 1e3), 2), "grooveUnderTheWhiteMm": round(float(-under_[ig_] * 1e3), 2), "footUnderTheWhiteMm": round(float(-under_[if_] * 1e3), 2)},
+                                         "wallsRoomInThePictureDeg": round(extra_, 2), "discMiddleUnderTheWhiteMm": round(float(-under_[0] * 1e3), 2), "grooveUnderTheWhiteMm": round(float(-under_[ig_] * 1e3), 2), "footUnderTheWhiteMm": round(float(-under_[if_] * 1e3), 2)},
                               "hisWhiteMiddleOf255": round(wm, 1), "hisDiscMiddleOf255": round(dm, 1), "restTurnQuaternionXYZW": [round(float(x), 6) for x in quat]}})
 REC["eyeballs"]["painted"] = {"how": BK["note"], "left": BALL_EYES[0]["rec"], "right": BALL_EYES[1]["rec"]}
 lap("the painted eye: " + json.dumps({"left": BALL_EYES[0]["rec"], "right": BALL_EYES[1]["rec"]}))
@@ -549,8 +562,8 @@ def ball_picture(N):
     D = _ball_dirs(N, BALL_S); k_ = max(1, int(round(N / 128))); st = BK["profileStepDeg"]
     sheet = np.zeros((N, 2 * N, 3), np.float32); rec = {}
     for i, (E, nm) in enumerate(zip(BALL_EYES, ("left", "right"))):
-        t1, c1 = _ball_raster(E["T"], E["CO"], E["d"], N, BALL_S); a_ = E["alpha"]
-        rho = np.degrees(np.arccos(np.clip(D @ E["axc"], -1, 1)))    # the fill's rings run about the painted disc's own middle
+        t1, c1 = _ball_raster(E["T"], E["CO"], E["d"], N, BALL_S); a_ = E["alphaP"]
+        rho = np.degrees(np.arccos(np.clip(D @ E["axp"], -1, 1)))    # the fill's rings run about the disc's middle AS THE PICTURE HOLDS IT: the wall's axis, the slices slid onto its circle and the wall's room added
         inner = ndimage.binary_erosion(c1, iterations=BK["insetPxAt128"] * k_)   # his lid's skin bleeds into the eye's edge texels
         bins = np.arange(0, a_ + BK["profileBeyondDeg"] + st, st); prof = np.zeros((len(bins), 3)); has = np.zeros(len(bins), bool)
         for b, b0 in enumerate(bins):
@@ -596,8 +609,11 @@ def ball_cap(BT, segs, bi):
     for k_ in range(3):
         np.add.at(nr, tr[:, k_], fn)
     nr = unit(nr); assert ((nr * d).sum(1) > 0).all()
-    m = np.linalg.norm(d[:, :2], axis=1) / BALL_S; lim = BK["tileRim"]; over = (m > lim) | (d[:, 2] < 0)
-    xy = d[:, :2] / BALL_S; xy[over] *= (lim / np.maximum(m[over], 1e-12))[:, None]
+    # each ring's place in the picture: its angle from the axis, and past the wall's foot the wall's own room more
+    tp = np.r_[0.0, np.repeat(th + np.radians(RV["extraDeg"]) * (np.arange(len(th)) >= cut), segs)]; pa = np.arctan2(d[:, 1], d[:, 0])
+    dp = np.stack([np.sin(tp) * np.cos(pa), np.sin(tp) * np.sin(pa), np.cos(tp)], 1)
+    m = np.linalg.norm(dp[:, :2], axis=1) / BALL_S; lim = BK["tileRim"]; over = (m > lim) | (dp[:, 2] < 0)
+    xy = dp[:, :2] / np.maximum(np.linalg.norm(dp[:, :2], axis=1), 1e-12)[:, None] * np.minimum(m, lim)[:, None]; xy[over] = xy[over] / np.maximum(np.linalg.norm(xy[over], axis=1), 1e-12)[:, None] * lim
     uv = np.stack([(bi + 0.5 + 0.5 * xy[:, 0]) / 2, 0.5 - 0.5 * xy[:, 1]], 1)
     return P_, nr, tr, uv, [round(float(x), 2) for x in rings], [round(float(x) * 1e3, 2) for x in rad[1::segs]]
 
