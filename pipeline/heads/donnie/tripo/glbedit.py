@@ -2,7 +2,7 @@
 
     import glbedit
     J, B = glbedit.load(path)                     # B: bytes
-    m = glbedit.read(J, B, 'head')                # dict: P N UV C part T S names (the file's units; S dense [shapes, points, 3])
+    m = glbedit.read(J, B, 'head')                # dict: P N UV C part T S names (the file's units; S dense [shapes, points, 3]); SN too when the shapes carry normals
     ... change m (points may be added, triangles added, turned or dropped; every per-point array keeps one row a point) ...
     J, B = glbedit.replace(J, B, 'head', m)       # the draw's accessors are made anew in the forms the file had; the old ones go
     glbedit.save(out, J, B)
@@ -109,6 +109,13 @@ def replace(J, B, name, m, floor=1e-9):
             else:
                 a['min'] = [0, 0, 0]; a['max'] = [0, 0, 0]; a['sparse'] = dict(count=1, indices=dict(bufferView=view(np.zeros(1, '<u4').tobytes()), componentType=5125), values=dict(bufferView=view(np.zeros((1, 3), '<f4').tobytes())))
             J['accessors'].append(a); tg.append(dict(POSITION=len(J['accessors']) - 1))
+        if m.get('SN') is not None:                              # each shape's addition to the normals, sparse; every shape carries one (glTF asks the same attributes of every target)
+            SN = np.asarray(m['SN']); assert SN.shape == S.shape
+            for t, d in zip(tg, SN):
+                d = d.astype(np.float32); idx = np.nonzero(np.abs(d).max(1) > floor)[0]; small = n < 65536
+                if not len(idx): idx = np.zeros(1, np.int64)
+                a = dict(componentType=5126, count=n, type='VEC3', sparse=dict(count=int(len(idx)), indices=dict(bufferView=view(idx.astype('<u2' if small else '<u4').tobytes()), componentType=5123 if small else 5125), values=dict(bufferView=view(d[idx].astype('<f4').tobytes()))))
+                J['accessors'].append(a); t['NORMAL'] = len(J['accessors']) - 1
         pr['targets'] = tg
     B2 = _pack(J, blobs)
     return prune(J, B2)

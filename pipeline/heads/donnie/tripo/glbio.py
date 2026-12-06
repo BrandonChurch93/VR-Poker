@@ -49,6 +49,8 @@ def read_mesh(J, B, name):
     names = m.get('extras', {}).get('targetNames', [])
     o['names'] = names
     o['S'] = np.stack([acc(J, B, t['POSITION']).astype(np.float64) for t in pr.get('targets', [])]) if pr.get('targets') else np.zeros((0, len(o['P']), 3))
+    if pr.get('targets') and all('NORMAL' in t for t in pr['targets']):          # SN: what each shape adds to a point's normal (dense [K, N, 3]); only when the file carries it
+        o['SN'] = np.stack([acc(J, B, t['NORMAL']).astype(np.float64) for t in pr['targets']])
     return o
 
 class Writer:

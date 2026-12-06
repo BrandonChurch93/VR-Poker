@@ -1,0 +1,45 @@
+{
+ "smile": {
+  "mouthSmileLeft": 0.74,
+  "mouthSmileRight": 0.74,
+  "cheekSquintLeft": 0.48,
+  "cheekSquintRight": 0.48
+ },
+ "laugh": {
+  "jawOpen": 0.5,
+  "mouthSmileLeft": 1,
+  "mouthSmileRight": 1,
+  "mouthLowerDownLeft": 1,
+  "mouthLowerDownRight": 1,
+  "cheekSquintLeft": 0.75,
+  "cheekSquintRight": 0.75
+ },
+ "jaw": {
+  "jawOpen": 1
+ },
+ "jawHalf": {
+  "jawOpen": 0.5
+ },
+ "funnel": {
+  "jawOpen": 0.35,
+  "mouthFunnel": 1
+ },
+ "lowerDown": {
+  "mouthLowerDownLeft": 1,
+  "mouthLowerDownRight": 1
+ },
+ "upperUp": {
+  "mouthUpperUpLeft": 1,
+  "mouthUpperUpRight": 1
+ },
+ "jawSmile": {
+  "jawOpen": 0.8,
+  "mouthSmileLeft": 1,
+  "mouthSmileRight": 1
+ },
+ "stretch": {
+  "jawOpen": 0.4,
+  "mouthStretchLeft": 1,
+  "mouthStretchRight": 1
+ }
+}
