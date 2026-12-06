@@ -460,6 +460,8 @@ interface LoadedGlbProp {
   geometry?: THREE.BufferGeometry;
   material?: THREE.Material | THREE.Material[];
   group?: THREE.Group;
+  /** Where `material` is made for one draw of a shape written twice (rough): the same material as three.js draws it, for a shape written once. */
+  twoDraws?: THREE.Material;
 }
 
 interface LoadedTableAssets {
@@ -769,6 +771,98 @@ const asWhiskey = <M extends THREE.MeshStandardMaterial>(mat: M): M => {
   return mat;
 };
 
+/**
+ * A SEE-THROUGH THING'S TWO SIDES IN ONE DRAW, ON THE ROUGH TIER (the lead's B1295 (2), Dec 5, 2026: the table's
+ * draws back toward its share of the rough frame). three.js draws a see-through two-sided thing twice, its
+ * back faces and then its front faces. MEASURED on the rough tier, 1280x720, hand.before-draw frame 33: the
+ * glasses, the whiskey, the bottle and the ashtray's glass were 2 draws each, 8 of the table's 34.
+ * Here the same faces go in the same order in one draw: the shape's corners and triangles are written
+ * twice, the first copy marked 0 and the second 1 (ONE_DRAW_ATTR); the material is drawn in a single pass
+ * (`forceSinglePass`) and its fragment program throws away the front faces of the first copy and the back
+ * faces of the second. So the back faces are still all drawn before the front faces, each with the same
+ * program and the same numbers as before; the triangles handed to the card are the same count as the two
+ * draws handed it. The film tier keeps three.js's two draws (its thin shadows are cast from both sides).
+ */
+export const ONE_DRAW_ATTR = "tableOneDrawSide";
+/** Is this material one three.js draws twice: see-through and two-sided, with no single pass asked. */
+export const drawnTwice = (m: THREE.Material): boolean => m.visible && m.transparent && m.side === THREE.DoubleSide && !m.forceSinglePass;
+/** The shape written twice for one draw: every corner and every triangle once marked 0, then once marked 1. */
+export const bothSidesInOneShape = (g: THREE.BufferGeometry): THREE.BufferGeometry => {
+  const n = g.getAttribute("position").count;
+  const out = new THREE.BufferGeometry();
+  out.name = g.name;
+  for (const [name, a] of Object.entries(g.attributes)) {
+    const Kind = a.array.constructor as new (length: number) => THREE.TypedArray;
+    const twice = new THREE.BufferAttribute(new Kind(n * a.itemSize * 2), a.itemSize, a.normalized);
+    for (let i = 0; i < n; i++)
+      for (let c = 0; c < a.itemSize; c++) {
+        const v = a.getComponent(i, c);
+        twice.setComponent(i, c, v);
+        twice.setComponent(n + i, c, v);
+      }
+    out.setAttribute(name, twice);
+  }
+  const side = new Float32Array(n * 2);
+  side.fill(1, n);
+  out.setAttribute(ONE_DRAW_ATTR, new THREE.BufferAttribute(side, 1));
+  const index = g.getIndex();
+  const corners = index ? index.count : n;
+  const order = n * 2 > 65535 ? new Uint32Array(corners * 2) : new Uint16Array(corners * 2);
+  for (let i = 0; i < corners; i++) {
+    const v = index ? index.getX(i) : i;
+    order[i] = v;
+    order[corners + i] = n + v;
+  }
+  out.setIndex(new THREE.BufferAttribute(order, 1));
+  if (g.boundingBox) out.boundingBox = g.boundingBox.clone();
+  if (g.boundingSphere) out.boundingSphere = g.boundingSphere.clone();
+  Object.assign(out.userData, g.userData);
+  return out;
+};
+/**
+ * The material's program reads the mark: the first copy keeps its back faces, the second its front faces.
+ *
+ * AND THE LAMP'S SHADOW ON THE BACK FACES IS LOOKED UP AS three.js LOOKS IT UP IN ITS OWN BACK DRAW. In the two
+ * draws the back faces have a program of their own (FLIP_SIDED): the corner's normal is turned over before it is
+ * handed on, so the place the lamp's shadow is read at is pushed off the wall's inner side (the shadow's
+ * `normalBias`). A two-sided program in one pass turns the normal over at each dot, for the light, and leaves the
+ * shadow's place pushed off the outer side. MEASURED on the first writing of this (e8a3b8e7, which did not do
+ * this), rough, 1280x720, lamp on: 634, 275 and 674 pixels of 921,600 differed in room.v1, v2 and v3, the
+ * largest by 88 of 255, on the ashtray's and the glasses' walls; with the lamp out 102, the largest 4.
+ * So the first copy's normal is turned over where the shadow's place is reckoned, and nowhere else.
+ * (The light itself needs nothing: for its back draw three.js turns the normal picture's two sideways parts
+ * over, WebGLMaterials `normalScale.negate()`, which is the same sum as the two-sided program's turning of the
+ * tangent and the bitangent at each dot. Turning those as FLIP_SIDED does, tried in 87f08dd8, made 6,452 pixels
+ * differ in room.v1 where 634 had.)
+ */
+export const bothSidesInOneDraw = <M extends THREE.Material>(mat: M): M => {
+  const before = mat.onBeforeCompile;
+  const key = mat.customProgramCacheKey;
+  mat.forceSinglePass = true;
+  mat.onBeforeCompile = (shader, renderer) => {
+    before.call(mat, shader, renderer);
+    const put = (text: string, at: string, to: string): string => {
+      const out = text.replace(at, to);
+      if (out === text) throw new Error(`The table's one draw of a see-through thing: the program of "${mat.name}" has no "${at}" to write the mark's lines by.`);
+      return out;
+    };
+    let vertex = put(shader.vertexShader, "void main() {", `attribute float ${ONE_DRAW_ATTR};\nvarying float vTableOneDrawSide;\nvoid main() {\n\tvTableOneDrawSide = ${ONE_DRAW_ATTR};`);
+    vertex = put(vertex, "#include <shadowmap_vertex>", `if ( ${ONE_DRAW_ATTR} < 0.5 ) transformedNormal = - transformedNormal;\n\t#include <shadowmap_vertex>`);
+    shader.vertexShader = vertex;
+    shader.fragmentShader = put(shader.fragmentShader, "void main() {", "varying float vTableOneDrawSide;\nvoid main() {\n\tif ( ( vTableOneDrawSide < 0.5 ) == gl_FrontFacing ) discard;");
+  };
+  mat.customProgramCacheKey = () => `${key.call(mat)}/both-sides-in-one-draw-3`;
+  return mat;
+};
+/** On the rough tier: the shape and the material of a see-through two-sided thing made for one draw; any other as given. */
+const oneDrawOnRough = (geometry: THREE.BufferGeometry, material: THREE.Material | THREE.Material[], tier: Stage["tier"]): THREE.BufferGeometry => {
+  if (tier !== "rough" || Array.isArray(material) || !drawnTwice(material) || geometry.groups.length > 0) return geometry;
+  bothSidesInOneDraw(material);
+  const twice = bothSidesInOneShape(geometry);
+  geometry.dispose();
+  return twice;
+};
+
 /** Configures a GLB prop material with the game's glass, whiskey, and card-atlas rules (M145 pt 3 & 4). */
 const configurePropMaterial = (kindName: string, raw: THREE.Material): THREE.Material => {
   const mat = raw.clone();
@@ -846,13 +940,18 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
       const node = byName.get(norm(glbName));
       if (!node) continue;
       if (node instanceof THREE.Mesh) {
-        const geom = node.geometry.clone();
-        ensureBounds(geom);
+        const cloned = node.geometry.clone();
+        ensureBounds(cloned);
         const mat = Array.isArray(node.material)
           ? node.material.map((m) => configurePropMaterial(kindName, m))
           : configurePropMaterial(kindName, node.material);
         trackKeptMat(mat);
-        props.set(kindName, { geometry: geom, material: mat });
+        // The rough tier: a see-through two-sided thing is one draw (B1295 2). The whiskey of a carried glass is a
+        // shape of its own, written once each draw, and keeps the material as three.js draws it.
+        const geom = oneDrawOnRough(cloned, mat, tier);
+        const twoDraws = geom !== cloned && kindName === "liquid" ? configurePropMaterial(kindName, node.material as THREE.Material) : undefined;
+        if (twoDraws) trackKeptMat(twoDraws);
+        props.set(kindName, { geometry: geom, material: mat, twoDraws });
       } else {
         // Multi-material prop (e.g. beer_case: kraft carrier + 6 brown bottles; ashtray: glass + opaque ash/butts) kept as a Group.
         const grp = node.clone(true) as THREE.Group;
@@ -868,6 +967,7 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
               : configurePropMaterial(kindName, c.material);
             c.material = configured;
             trackKeptMat(configured);
+            c.geometry = oneDrawOnRough(c.geometry, configured, tier);
             const isTransparent = Array.isArray(configured)
               ? configured.some((m) => m.transparent)
               : configured.transparent;
@@ -1096,6 +1196,9 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
           emissive: 0x000000,
           emissiveIntensity: 0,
         });
+        // The rough tier: the ranking card's box is drawn in its face's draw (`rankingFaceGeometry`, B1295 2), so
+        // the box's own material draws nothing there. The box stays in the scene: it is what the face hangs on.
+        if (kindName === "ranking_card" && stage.tier === "rough") m.visible = false;
       } else {
         // A card's face is its own +y side (cards.ts, faceOf). The list is in the order of CARD_MATERIALS: the edges, the face, the back.
         // All 52 distinct card faces share one 13x4 atlas and sample their cell via per-instance cardUvOffset (1 draw call).
@@ -1256,6 +1359,65 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   const rankingTex = rankingCardTexture(stage.tier, ctx.config);
   ownedTextures.add(rankingTex.texture);
   const rankingBox = kindOf("ranking_card").size;
+  /** How far over the middle of the card's box its face lies. */
+  const rankingFaceLift = Math.max(rankingBox[1], 0.0008) / 2 + 0.0002;
+  /**
+   * THE RANKING CARD AS ONE DRAW ON THE ROUGH TIER (the lead's B1295 (2), Dec 5, 2026). The card was two
+   * draws, its box (12 triangles, lit paper) and its face over it (8). Here the box's 12 triangles are written
+   * into the face's shape, behind the face's own, where the box is (the same box `geometryOf` makes, in the
+   * face's own frame), and the box's own material draws nothing on this tier. The box's corners all read ONE
+   * dot of the face's picture: the dot of its middle row that is nearest the box's colour, so the box's sides,
+   * its underside and what shows under the lifted corner stay paper of about that colour (how near is said
+   * in `userData.boxDot`). 20 triangles as before, in one draw.
+   */
+  const boxUnderFace = (face: THREE.BufferGeometry, picture: THREE.DataTexture): void => {
+    const box = new THREE.BoxGeometry(rankingBox[0], Math.max(rankingBox[1], 0.001), rankingBox[2]);
+    const { data, width, height } = picture.image as { data: Uint8ClampedArray; width: number; height: number };
+    const hex = KINDS.ranking_card.colour;
+    const want = [(hex >> 16) & 255, (hex >> 8) & 255, hex & 255];
+    const row = Math.floor(height / 2);
+    let best = 0;
+    let bestOff = Infinity;
+    for (let x = 0; x < width; x++) {
+      const at = (row * width + x) * 4;
+      const off = Math.abs(data[at] - want[0]) + Math.abs(data[at + 1] - want[1]) + Math.abs(data[at + 2] - want[2]);
+      if (off < bestOff) {
+        bestOff = off;
+        best = x;
+      }
+    }
+    const dot: [number, number] = [(best + 0.5) / width, (row + 0.5) / height];
+    const fp = face.getAttribute("position");
+    const fn = face.getAttribute("normal");
+    const fu = face.getAttribute("uv");
+    const bp = box.getAttribute("position");
+    const bn = box.getAttribute("normal");
+    const n = fp.count;
+    const total = n + bp.count;
+    const position = new Float32Array(total * 3);
+    const normal = new Float32Array(total * 3);
+    const uv = new Float32Array(total * 2);
+    position.set(fp.array as Float32Array);
+    normal.set(fn.array as Float32Array);
+    uv.set(fu.array as Float32Array);
+    // The face is turned a quarter about x and lifted over the box's middle: box (x, y, z) is face (x, -z, y - lift).
+    for (let i = 0; i < bp.count; i++) {
+      position.set([bp.getX(i), -bp.getZ(i), bp.getY(i) - rankingFaceLift], (n + i) * 3);
+      normal.set([bn.getX(i), -bn.getZ(i), bn.getY(i)], (n + i) * 3);
+      uv.set(dot, (n + i) * 2);
+    }
+    const order: number[] = Array.from(face.getIndex()!.array);
+    const bi = box.getIndex()!;
+    for (let i = 0; i < bi.count; i++) order.push(n + bi.getX(i));
+    face.setAttribute("position", new THREE.BufferAttribute(position, 3));
+    face.setAttribute("normal", new THREE.BufferAttribute(normal, 3));
+    face.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+    face.setIndex(order);
+    face.userData.boxDot = { uv: dot, offOf255: bestOff / 3, faceTriangles: face.getIndex()!.count / 3 - bi.count / 3, boxTriangles: bi.count / 3 };
+    face.computeBoundingBox();
+    face.computeBoundingSphere();
+    box.dispose();
+  };
   const rankingShrink = Math.min(rankingBox[0] / rankingTex.widthM, rankingBox[2] / rankingTex.heightM);
   const rankingFaceMaterial = trackMaterial(
     new THREE.MeshStandardMaterial({
@@ -1293,6 +1455,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       }
       pos.needsUpdate = true;
       geo.computeVertexNormals();
+      if (stage.tier === "rough") boxUnderFace(geo, rankingTex.texture);
       return geo;
     })(),
   );
@@ -1300,7 +1463,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     const face = new THREE.Mesh(rankingFaceGeometry, rankingFaceMaterial);
     face.name = "ranking_card face";
     face.rotation.x = -Math.PI / 2;
-    face.position.y = Math.max(rankingBox[1], 0.0008) / 2 + 0.0002;
+    face.position.y = rankingFaceLift;
     // The join: the words unit set castShadow here; the table's test (tests/table.pbr-and-budget.test.ts) holds
     // that the face casts none, since the card's box under it casts the shadow. The table's rule is kept.
     face.castShadow = false;
@@ -1369,7 +1532,10 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   carriedGeometry.boundingBox = new THREE.Box3(new THREE.Vector3(-2.5, -1.5, -2.5), new THREE.Vector3(2.5, 3.5, 2.5));
   carriedGeometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 1, 0), 2.5);
   trackGeometry(carriedGeometry);
-  const carriedLiquid = new THREE.Mesh(carriedGeometry, liquidMaterial);
+  // On the rough tier the table's liquid is made for a shape written twice (one draw, B1295 2); this shape is
+  // written once each draw, so it takes the same material as three.js draws it, back faces and then front faces.
+  const carriedMaterial = loadedLiquid?.twoDraws ? trackMaterial(loadedLiquid.twoDraws) : liquidMaterial;
+  const carriedLiquid = new THREE.Mesh(carriedGeometry, carriedMaterial);
   carriedLiquid.name = "carried liquid";
   carriedLiquid.visible = false;
   carriedLiquid.frustumCulled = false;
