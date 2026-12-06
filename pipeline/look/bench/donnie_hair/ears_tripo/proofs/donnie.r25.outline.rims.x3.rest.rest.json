@@ -595,6 +595,104 @@
    "hairInOneAndNotInHisFilesPx": 10055,
    "outlinePxAgainstHisFiles": 1.27,
    "longestRunAgainstHisFiles": 0.68
+  },
+  "rimY": {
+   "still": "rimY.rough.x3.rest.rest.png",
+   "sha256": "b978f8bbb14b2c2e3946d1ca19b9c4fedfff0ba38df7d195ea920e1e037e4830",
+   "record": {
+    "headSha256": "6869d35c97107ff82b8c256866b50072e3d234f4cf633c46eb7ffd3fdb63a750",
+    "camera": {
+     "name": "x3",
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.698,
+      1.32,
+      0.041
+     ],
+     "fovDeg": 9.6
+    },
+    "view": {
+     "name": "rest",
+     "yaw": 0,
+     "pitch": 0
+    },
+    "headsForwardInTheRoom": [
+     -1,
+     0,
+     -0.0001
+    ],
+    "roughnessMipsPutOn": false,
+    "checkout": "4bd5686b6cf892e50871d13e3e5680634adbc871"
+   },
+   "hairPxInTheBox": 130034,
+   "outlinePx": 1798,
+   "lines": 3,
+   "runs": 157,
+   "longestRunPx": 68.4,
+   "runsLengthPx_middle_90th": [
+    10.4,
+    25.1
+   ],
+   "runsOfThatOrMore": 6,
+   "outlinePxInThemIn100": 11.5,
+   "corners": 3,
+   "points": 6,
+   "hairInOneAndNotInHisFilesPx": 8856,
+   "outlinePxAgainstHisFiles": 1.23,
+   "longestRunAgainstHisFiles": 0.65
+  },
+  "rimZ": {
+   "still": "rimZ.rough.x3.rest.rest.png",
+   "sha256": "4bb507c97c1fc9ea7214b002ee8180405f37db55d8a0064999f258f7e3a67435",
+   "record": {
+    "headSha256": "0def3b0cdae741bfedf87f731cb1a341a2a6d54afc99cde2bebeb167b18311b3",
+    "camera": {
+     "name": "x3",
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.698,
+      1.32,
+      0.041
+     ],
+     "fovDeg": 9.6
+    },
+    "view": {
+     "name": "rest",
+     "yaw": 0,
+     "pitch": 0
+    },
+    "headsForwardInTheRoom": [
+     -1,
+     0,
+     -0.0001
+    ],
+    "roughnessMipsPutOn": false,
+    "checkout": "4bd5686b6cf892e50871d13e3e5680634adbc871"
+   },
+   "hairPxInTheBox": 130527,
+   "outlinePx": 1823,
+   "lines": 3,
+   "runs": 147,
+   "longestRunPx": 68.4,
+   "runsLengthPx_middle_90th": [
+    10.8,
+    27.0
+   ],
+   "runsOfThatOrMore": 12,
+   "outlinePxInThemIn100": 23.6,
+   "corners": 2,
+   "points": 3,
+   "hairInOneAndNotInHisFilesPx": 8509,
+   "outlinePxAgainstHisFiles": 1.24,
+   "longestRunAgainstHisFiles": 0.65
   }
  },
  "marks": {
