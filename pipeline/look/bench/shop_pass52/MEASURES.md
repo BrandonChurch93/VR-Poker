@@ -1768,3 +1768,11 @@ Free disk 2643 MB. Heads' hash drawn from: no picture drawn in this stretch; the
 - MEASURED: the one still shape on film with the lamp on, from the seat: 0 px differ in the whole frame between the one shape and the things each their own (1 px on rough, the draw's own at (254, 677)). Film with the lamp out: drawing.
 - MEASURED: B1454 (5) as one local commit 5e2c4150 (not pushed); rows of shop.heldback hold 594 ticks of the keys' hold left after B12.05's last word (bar 480); talk alone 571.
 - MEASURED: B1449 (3), the touch change 60915cd3 (local): three chains the same bytes as before it (hand.whole seed 2, 6,840 ticks; night.first seed 2, 30,000 ticks; shop.lighter 3,000 ticks); no tile pressed by a fingertip in any of the three. The profile's seconds: UNKNOWN until the machine is quiet.
+
+## 5:57 AM MT, Dec 6: the take pushed and named (7eae42d3); the talk's line read again from the start
+
+- Free disk 2543 MB (MEASURED). Heads: tests' merge on 4bd5686b; no picture of a man drawn this stretch.
+- MEASURED on 95a7d065 (62572c0b + 0e2b90f1 + the heads' 4bd5686b): tsc 0; the three 22 of 22 in 157.23 s; talk 168 of 168 in 389.88 s; shop 601 of 601 in 251.62 s. The take pushed 5:45 AM MT and named to the joiner; STATED by the joiner 5:47: 62572c0b taken for the batch after ed462d9f, over the table's fd4830ea.
+- MEASURED: on all + 0e2b90f1 + the join's ed462d9f + seed 3's pin: talk 167 of 168: tests/talk.ahead.test.ts's row on which rows go ahead failed on 449cadc2 (B12.m01 ahead). c7a12e5b (local) names B12.m01 in that row; 14 of 14. My fault: 449cadc2 was not read on the whole of tests/talk* before I called it built. The whole read begun again on fdbeb09c (join's ed462d9f) and a68e1735 (heads' 4bd5686b).
+- STATED by the lead (B1470): the lighter's naming is called off before Sal's touch when the cap makes room without it; the oldest thing that can go goes first and one handed over under 1,800 ticks before goes only when no older can; a dart of an order with a piece in a hand does not go while another thing can; seed 3's pin is mine to write over the joiner's newest scratch.
+- UNKNOWN: film with the lamp out (drawing); the profile's seconds.
