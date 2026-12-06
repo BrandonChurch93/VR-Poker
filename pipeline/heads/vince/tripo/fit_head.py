@@ -1594,9 +1594,18 @@ def lip_fold(pos, tris, st_, part_, tg2, names, C, laid=None, lower=False):
     def dense(k_):
         d_ = np.zeros((n, 3)); d_[tg2[k_][0]] = tg2[k_][1]; return d_
     jm = np.linalg.norm(dense(kj), axis=1); upper = jm < 0.5 * jm.max()
+    # Points doubled at one place (the seams' copies and, since the unwrapping step, the copies the triangles with no room take)
+    # are ONE point to the fold: the lift is reckoned on the first of each place, with every triangle read on those firsts, and
+    # handed to its copies. MEASURED on the build of 0e81b2ba, where each copy was read alone (a showing point's copy in a hidden
+    # triangle counted as fold and was lifted while its point stood): copies parted from their points by up to 6.75 mm in
+    # mouthUpperUpLeft on rough (30 points) and 6.95 mm in mouthLowerDownRight on film (26). Two points at one place that jawOpen
+    # moves apart (the two sides of the mouth's slit) stay two.
+    _, pl_ = np.unique(np.c_[np.round(pos, 7), np.round(dense(kj), 7)], axis=0, return_inverse=True); pl_ = pl_.ravel()
+    rep = np.full(int(pl_.max()) + 1, n, dtype=np.int64); np.minimum.at(rep, pl_, np.arange(n)); rep = rep[pl_]; own = rep == np.arange(n)
+    tris = rep[tris]; st_ = st_[rep]; part_ = part_[rep]
     if lower:                                                          # lower_lip_fold's call: the head is handed over upside down (y turned),
         upper = ~upper                                                 # so "upper" is the lip that goes with the jaw and every rule below reads alike
-    sk = part_ == 0; fl = sk & (st_ == 2) & upper; sh = sk & (st_ == 0)
+    sk = part_ == 0; fl = sk & (st_ == 2) & upper & own; sh = sk & (st_ == 0)
     tf = tris[fl[tris].any(1)]; edge = np.zeros(n, dtype=bool); edge[tf[sh[tf]]] = True; e = np.where(edge & upper)[0]; f = np.where(fl)[0]
     # the hang is read in the pose itself (C["pose"], the laugh's peak whole): there mouthSmile and the cheek carry the edge and the
     # fold apart (MEASURED on the build that read it at rest: 107 of 211 points still over 0.5 mm under the edge at the peak on film)
@@ -1650,11 +1659,11 @@ def lip_fold(pos, tris, st_, part_, tg2, names, C, laid=None, lower=False):
                 want = np.minimum(raised(nm, want.copy()), want + past)
             S[nm]["l"] = held(nm, want)
     at = sum(W[nm] * S[nm]["l"] for nm in W); left = np.maximum(need - at, 0)
-    rec = {"foldPoints": int(len(f)), "edgePoints": int(len(e)), "pointsUnderTheEdge": int((need > 0).sum()), "deepestUnderTheEdgeMm": round(float(need.max() * 1e3), 2),
+    rec = {"placesWithCopies": int((np.bincount(rep, minlength=n) > 1).sum()), "copiesReadWithTheirPoint": int((~own).sum()), "foldPoints": int(len(f)), "edgePoints": int(len(e)), "pointsUnderTheEdge": int((need > 0).sum()), "deepestUnderTheEdgeMm": round(float(need.max() * 1e3), 2),
            "atTheMix": {"needCarried": round(float(at.sum() / max(need.sum(), 1e-12)), 3), "pointsLeftOver0.5MmUnder": int((left > 5e-4).sum()), "deepestLeftMm": round(float(left.max() * 1e3), 2),
                         "pointsLiftedPastTheirNeed": int((at > need + 1e-7).sum()), "mostPastItsNeedMm": round(float((at - need)[fl].max() * 1e3), 2)}, "shapes": {}}
     for nm in W:
-        s_ = S[nm]; k = names.index(nm); D = s_["D"].copy(); D[:, 1] += s_["l"]; j1 = np.linalg.norm(D[E[:, 0]] - D[E[:, 1]], axis=1)
+        s_ = S[nm]; k = names.index(nm); D = s_["D"].copy(); D[:, 1] += s_["l"][rep]; j1 = np.linalg.norm(D[E[:, 0]] - D[E[:, 1]], axis=1)
         ix2 = np.where(np.abs(D).max(1) > 0)[0]; tg2[k] = (ix2, D[ix2])
         rec["shapes"][nm] = {"weightAtTheMix": W[nm], "pointsLifted": int((s_["l"] > 1e-6).sum()), "mostLiftAt1Mm": round(float(s_["l"].max() * 1e3), 2),
                              "edgesTornByTheLift": int(((j1 > K["shapeTornOverM"]) & (j1 > 2 * s_["j0"] + K["shapeTornOverOldM"])).sum()), "anEdgesPartingMostMmBeforeAndAfter": [round(float(s_["j0"].max() * 1e3), 2), round(float(j1.max() * 1e3), 2)]}
