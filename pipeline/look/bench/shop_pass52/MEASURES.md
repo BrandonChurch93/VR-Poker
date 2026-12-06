@@ -808,3 +808,19 @@ What still differs from the plan or is new with the change:
 
 The play itself on the new layout, MEASURED by the records: the tab tapped at tick 228, a tile at 314 (the road
 flare's page opens), BUY at 406 ($200 to $180), BACK at 498: the same ticks as before the change.
+
+Correction to the section above, MEASURED 03:31 UTC (the line about tile 4 gave places that were not read): the
+cells of tile 4 under the pointing hand lie between u 0.823 and 0.945 and v 0.735 and 0.795 after the change (u
+0.848 to 0.945, v 0.735 to 0.780 before), which is the tile's upper strip on its right half, where an OWNED badge
+would stand. The picture's box holds 0 of those cells and the price's row 0, before and after, at both lenses.
+
+## The band's commit on the heads' merge 5 (B1181, 3), read 03:27 to 03:38 UTC
+
+MEASURED on the scratch merge 28824772001585da9ccfcd07ccc12b7e8b6f14fe = the heads' merge 5
+2972d7f641602dca21482c2c900432ae8994a143 + the shop's 58d0eec5c02ca24aeab0a15389a35721a1eac846, the tree clean:
+tsc 0; the three whole-night files 22 of 22, 127.24 s; the nine talk files 160 of 160, 338.49 s; the shop's 47
+files 559 of 559, 174.41 s. Expected failures 0, skips 0 in those three logs. No conflict, no test failed, the page
+threw nothing in the 14 draws (the tools' logs: 0 errors).
+
+Old heads: no picture or number of this pass is from a tree with an old head. The pictures of 93d3a430 (merge 4)
+were not drawn: the run was stopped 5 s in when the heads' tip was found moved.
