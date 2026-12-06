@@ -113,19 +113,19 @@ const easeOf = (kind: Phase["ease"], u: number) => (kind === "in" ? u * u : kind
 const other = (side: HandSide): HandSide => (side === "left" ? "right" : "left");
 
 /**
- * THE IDLE HOVER ON THE ARM, A TRIAL (ruling B1237, 2), BEHIND A FLAG. Off (as it is unless asked), the mouse hands
- * go where they always went. On: `?handsHover=1` in a page's address, VRPOKER_HANDS_HOVER=1 for a test or a probe, or
- * HOVER.onArm set by a test.
+ * THE IDLE HOVER ON THE ARM (rulings B1237, 2 and B1256, 1 and 3): an idle hand does not leave its arm. ON unless
+ * asked otherwise. The way back to the hands going where they always went: `?handsHover=0` in a page's address,
+ * VRPOKER_HANDS_HOVER=0 for a test or a probe, or HOVER.onArm set false by a test.
  */
 export const HOVER: { onArm: boolean } = {
   onArm: (() => {
     try {
       const env = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env;
-      if (env?.VRPOKER_HANDS_HOVER === "1") return true;
+      if (env?.VRPOKER_HANDS_HOVER === "0") return false;
       const search = (globalThis as { location?: { search?: string } }).location?.search;
-      return typeof search === "string" && new URLSearchParams(search).get("handsHover") === "1";
+      return !(typeof search === "string" && new URLSearchParams(search).get("handsHover") === "0");
     } catch {
-      return false;
+      return true;
     }
   })(),
 };
@@ -257,7 +257,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
    * its shoulder over the seat than the arm's two bones. A place farther out is drawn in across the felt, toward the
    * shoulder, its height kept: the hand goes toward the pointer as far as the arm goes. Nothing else is held back: a
    * press on a thing still sends the hand to the thing, and a carry, a put, a knock and the watch are as they were.
-   * BEHIND A FLAG (HOVER.onArm), off unless asked: off, nothing here does anything and the hands go where they went.
+   * By HOVER.onArm, on unless asked otherwise (B1256, 3): off, nothing here does anything and the hands go where they went.
    */
   const ARM_FULL_M = SLEEVE.upperArmM + SLEEVE.forearmM;
   /** Where a place off the arm is put: a hair inside (the poses are kept to 1e-7 m, tidy3), so the kept place is never over. */

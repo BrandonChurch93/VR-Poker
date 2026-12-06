@@ -4,7 +4,7 @@
 // it, as it always was. Where the arm does not reach it, the hand goes toward it as far as the arm goes, at the same
 // height over the felt. Where the other hand lies there or between, the hand stops short of it, at the edge of the
 // 0.2 m the wrists always kept, and the resting hand is not pushed from its place.
-// The trial is behind a flag (HOVER.onArm, src/hands/sources/mouse.ts), off unless asked; these turn it on.
+// It goes by a flag (HOVER.onArm, src/hands/sources/mouse.ts), on unless asked otherwise (B1256, 3); these hold it on.
 // Off the flag (as before the mend), on these same aims (97 a hand): farthest wrist at any tick 1.379 m, and 0.583 m with the pointer
 // never moved on this bench (1.347 m on the page, whose eyes start lower); the resting hand was pushed from its
 // place by the hand that went round it.

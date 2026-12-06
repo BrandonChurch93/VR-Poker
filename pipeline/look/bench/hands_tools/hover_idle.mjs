@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-// node pipeline/look/bench/hands_tools/hover_idle.mjs --out <file.png> [--tier rough] [--hover 1] [--preset hand.before-draw]
+// node pipeline/look/bench/hands_tools/hover_idle.mjs --out <file.png> [--tier rough] [--hover 1|0] [--preset hand.before-draw]
 // The page's own code in live play (mouse hands), nothing held and no key pressed: one still from the eyes once both
-// wrists stand still, the pointer never moved. --hover 1 asks the page for the idle hover's trial (?handsHover=1,
-// src/hands/sources/mouse.ts, HOVER.onArm); without it the page is as it always was. Nothing of the page is changed,
+// wrists stand still, the pointer never moved. --hover 1 or 0 asks the page for the idle hover on or off by its
+// address (?handsHover=1 or 0, src/hands/sources/mouse.ts, HOVER.onArm); left out, the page is as it is by itself
+// (on since B1256, 3). Nothing of the page is changed,
 // hidden or moved. Writes the PNG and its record (both wrists' places in the room, metres).
 import { execFileSync } from "node:child_process";
 import { writeFileSync, mkdirSync } from "node:fs";
@@ -12,12 +13,13 @@ import { root } from "../../../../tools/lib/paths.mjs";
 const a = args();
 const out = resolve(a.flag("out", "out/work/hover/hover.png"));
 const tier = a.flag("tier", "rough");
-const hover = a.flag("hover", "0") === "1";
+const hoverAsked = a.flag("hover", "");
+const hover = hoverAsked === "" ? "as the page is" : hoverAsked === "1" ? "1" : "0";
 const preset = a.flag("preset", "hand.before-draw");
 const dirty = execFileSync("git", ["status", "--porcelain"], { cwd: root, encoding: "utf8" }).trim();
 const made = { ...record({}), commit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim() + (dirty ? "+changes" : "") };
 mkdirSync(dirname(out), { recursive: true });
-const { page, close } = await openPage({ width: 1360, height: 765, tier, query: { mode: "live", preset, ...(hover ? { handsHover: "1" } : {}) } });
+const { page, close } = await openPage({ width: 1360, height: 765, tier, query: { mode: "live", preset, ...(hoverAsked === "" ? {} : { handsHover: hover }) } });
 let code = 0;
 try {
   const idle = await page.evaluate(async () => {
