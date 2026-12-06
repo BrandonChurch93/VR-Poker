@@ -1,0 +1,39 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/arrays_differ.py",
+ "a": {
+  "file": "/tmp/lid/in.rough.glb",
+  "sha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00"
+ },
+ "b": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "d42a192ffb0f99c482e68c4115e5347aa8907152dc6f6e988476b0de9204a5e8"
+ },
+ "draws": {
+  "eyeball_L": {
+   "arraysRead": 4,
+   "arraysThatDiffer": []
+  },
+  "eyeball_R": {
+   "arraysRead": 4,
+   "arraysThatDiffer": []
+  },
+  "head": {
+   "arraysRead": 120,
+   "arraysThatDiffer": [
+    "eyeLookDownLeft.POSITION",
+    "eyeLookDownRight.POSITION"
+   ],
+   "hairPointsInA": 1586
+  },
+  "mouth": {
+   "arraysRead": 20,
+   "arraysThatDiffer": [],
+   "hairPointsInA": 0
+  }
+ },
+ "picturesThatDiffer": [],
+ "picturesRead": [
+  "donnie_clay_face-colour.rough",
+  "donnie_clay_face-normal.rough"
+ ]
+}
