@@ -1,0 +1,48 @@
+{
+ "dump": "/tmp/jaw/NFf/dump.film",
+ "tier": "film",
+ "headDraws": [
+  "head"
+ ],
+ "bodyDraws": [
+  "donnie_chain",
+  "donnie_jacket_body",
+  "donnie_jacket_rib",
+  "donnie_jeans",
+  "donnie_jeans_stitch",
+  "donnie_pockets",
+  "donnie_shoes",
+  "donnie_skin",
+  "donnie_sleeve_stripes",
+  "donnie_sleeves",
+  "donnie_tee",
+  "donnie_zipper"
+ ],
+ "head": {
+  "file": "/tmp/jaw/e1.film.glb",
+  "sha256": "091e628e9d0c2a7183f78a72559ab5ae2fa5b83bb1a9d9ab4dcd0b6c57c13f92",
+  "bytes": 9884164,
+  "timesAsked": 1
+ },
+ "body": {
+  "file": "/tmp/w/j2/public/assets/men/donnie-body.film.glb",
+  "sha256": "d99db701b803bbaa37424e26e8acff7692049f818f96cea64936fa6d54ef5386",
+  "is": "the men's own file as the page asks for it"
+ },
+ "checkout": {
+  "commit": "a6ac0cabd4942a680ccac0d0699bd2fdc1fa7576",
+  "parents": [
+   "219d1e6a6b835260377af4b50bfacf0501b19f73",
+   "cde5065dac1868772541e219947fea12ff3ed1a7"
+  ],
+  "filesThatDifferFromTheCommit": 0
+ },
+ "poses": {},
+ "jaw": {
+  "pose": "widestSpeech",
+  "greatestMoveMm": 76.57,
+  "movedOverMm": 38.29,
+  "triangles": 2464,
+  "nearMm": 10.0
+ }
+}

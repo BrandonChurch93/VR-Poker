@@ -1,0 +1,254 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/chin_low.py",
+ "face": {
+  "viseme_aa": 1,
+  "jawOpen": 0.749
+ },
+ "bandMm": 8.0,
+ "top": -110.0,
+ "foot": -168.0,
+ "backMm": -35.0,
+ "step": 6,
+ "heads": [
+  {
+   "name": "fitted",
+   "file": "/tmp/jaw/chin_8f049ef1.film.glb",
+   "points": 13480,
+   "shapesNotInTheFile": [],
+   "rootStepM": [
+    0,
+    0,
+    0.07199999690055847
+   ],
+   "chinSamples": 8952,
+   "lowAtRest": -167.99,
+   "lowInFace": -211.9,
+   "placeInFace": [
+    -0.01,
+    -211.9,
+    5.39
+   ],
+   "placeAtRest": [
+    0.0,
+    -167.99,
+    30.04
+   ],
+   "frontAtRest": 43.79,
+   "frontInFace": 23.71,
+   "undersideInFaceByDepth": {
+    "-40..-30": -220.0,
+    "-30..-20": -218.64,
+    "-20..-10": -216.85,
+    "-10..0": -216.56,
+    "0..10": -214.45,
+    "10..20": -183.37,
+    "20..30": -177.08,
+    "30..40": null,
+    "40..50": null
+   }
+  },
+  {
+   "name": "pre",
+   "file": "/tmp/jaw/chin_05706261pre.film.glb",
+   "points": 15723,
+   "shapesNotInTheFile": [],
+   "rootStepM": [
+    0,
+    0,
+    0.07199999690055847
+   ],
+   "chinSamples": 8661,
+   "lowAtRest": -167.99,
+   "lowInFace": -193.17,
+   "placeInFace": [
+    3.13,
+    -193.17,
+    -22.12
+   ],
+   "placeAtRest": [
+    5.03,
+    -133.85,
+    26.26
+   ],
+   "frontAtRest": 27.26,
+   "frontInFace": 1.43,
+   "undersideInFaceByDepth": {
+    "-40..-30": -220.0,
+    "-30..-20": -217.76,
+    "-20..-10": -194.07,
+    "-10..0": -185.16,
+    "0..10": -179.25,
+    "10..20": null,
+    "20..30": null,
+    "30..40": null,
+    "40..50": null
+   }
+  },
+  {
+   "name": "post",
+   "file": "/tmp/jaw/chin_05706261.film.glb",
+   "points": 15723,
+   "shapesNotInTheFile": [],
+   "rootStepM": [
+    0,
+    0,
+    0.07199999690055847
+   ],
+   "chinSamples": 8661,
+   "lowAtRest": -167.99,
+   "lowInFace": -205.55,
+   "placeInFace": [
+    0.08,
+    -205.55,
+    -17.45
+   ],
+   "placeAtRest": [
+    -0.04,
+    -167.78,
+    -7.67
+   ],
+   "frontAtRest": 27.26,
+   "frontInFace": 1.43,
+   "undersideInFaceByDepth": {
+    "-40..-30": -220.0,
+    "-30..-20": -218.47,
+    "-20..-10": -206.36,
+    "-10..0": -199.17,
+    "0..10": -179.25,
+    "10..20": null,
+    "20..30": null,
+    "30..40": null,
+    "40..50": null
+   }
+  },
+  {
+   "name": "now",
+   "file": "/tmp/jaw/e1.film.glb",
+   "points": 15723,
+   "shapesNotInTheFile": [],
+   "rootStepM": [
+    0,
+    0,
+    0.07199999690055847
+   ],
+   "chinSamples": 8661,
+   "lowAtRest": -167.99,
+   "lowInFace": -205.55,
+   "placeInFace": [
+    0.08,
+    -205.55,
+    -17.45
+   ],
+   "placeAtRest": [
+    -0.04,
+    -167.78,
+    -7.67
+   ],
+   "frontAtRest": 27.26,
+   "frontInFace": 1.43,
+   "undersideInFaceByDepth": {
+    "-40..-30": -220.0,
+    "-30..-20": -218.47,
+    "-20..-10": -206.36,
+    "-10..0": -199.17,
+    "0..10": -179.25,
+    "10..20": null,
+    "20..30": null,
+    "30..40": null,
+    "40..50": null
+   }
+  }
+ ],
+ "pairs": [
+  {
+   "later": "pre",
+   "earlier": "fitted",
+   "lowInFaceLaterMinusEarlier": 18.73,
+   "lowAtRestLaterMinusEarlier": 0.0,
+   "frontInFaceLaterMinusEarlier": -22.28,
+   "frontAtRestLaterMinusEarlier": -16.53,
+   "undersideLaterMinusEarlier": {
+    "-40..-30": 0.0,
+    "-30..-20": 0.88,
+    "-20..-10": 22.78,
+    "-10..0": 31.4,
+    "0..10": 35.2
+   }
+  },
+  {
+   "later": "post",
+   "earlier": "fitted",
+   "lowInFaceLaterMinusEarlier": 6.35,
+   "lowAtRestLaterMinusEarlier": 0.0,
+   "frontInFaceLaterMinusEarlier": -22.28,
+   "frontAtRestLaterMinusEarlier": -16.53,
+   "undersideLaterMinusEarlier": {
+    "-40..-30": 0.0,
+    "-30..-20": 0.17,
+    "-20..-10": 10.49,
+    "-10..0": 17.39,
+    "0..10": 35.2
+   }
+  },
+  {
+   "later": "post",
+   "earlier": "pre",
+   "lowInFaceLaterMinusEarlier": -12.38,
+   "lowAtRestLaterMinusEarlier": 0.0,
+   "frontInFaceLaterMinusEarlier": 0.0,
+   "frontAtRestLaterMinusEarlier": 0.0,
+   "undersideLaterMinusEarlier": {
+    "-40..-30": 0.0,
+    "-30..-20": -0.71,
+    "-20..-10": -12.29,
+    "-10..0": -14.01,
+    "0..10": 0.0
+   }
+  },
+  {
+   "later": "now",
+   "earlier": "fitted",
+   "lowInFaceLaterMinusEarlier": 6.35,
+   "lowAtRestLaterMinusEarlier": 0.0,
+   "frontInFaceLaterMinusEarlier": -22.28,
+   "frontAtRestLaterMinusEarlier": -16.53,
+   "undersideLaterMinusEarlier": {
+    "-40..-30": 0.0,
+    "-30..-20": 0.17,
+    "-20..-10": 10.49,
+    "-10..0": 17.39,
+    "0..10": 35.2
+   }
+  },
+  {
+   "later": "now",
+   "earlier": "pre",
+   "lowInFaceLaterMinusEarlier": -12.38,
+   "lowAtRestLaterMinusEarlier": 0.0,
+   "frontInFaceLaterMinusEarlier": 0.0,
+   "frontAtRestLaterMinusEarlier": 0.0,
+   "undersideLaterMinusEarlier": {
+    "-40..-30": 0.0,
+    "-30..-20": -0.71,
+    "-20..-10": -12.29,
+    "-10..0": -14.01,
+    "0..10": 0.0
+   }
+  },
+  {
+   "later": "now",
+   "earlier": "post",
+   "lowInFaceLaterMinusEarlier": 0.0,
+   "lowAtRestLaterMinusEarlier": 0.0,
+   "frontInFaceLaterMinusEarlier": 0.0,
+   "frontAtRestLaterMinusEarlier": 0.0,
+   "undersideLaterMinusEarlier": {
+    "-40..-30": 0.0,
+    "-30..-20": 0.0,
+    "-20..-10": 0.0,
+    "-10..0": 0.0,
+    "0..10": 0.0
+   }
+  }
+ ]
+}
