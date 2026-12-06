@@ -824,3 +824,28 @@ threw nothing in the 14 draws (the tools' logs: 0 errors).
 
 Old heads: no picture or number of this pass is from a tree with an old head. The pictures of 93d3a430 (merge 4)
 were not drawn: the run was stopped 5 s in when the heads' tip was found moved.
+
+## B1282 (3): the OWNED badge's own box on tile 4 under the pointing forefinger, read 03:45 UTC
+
+MEASURED on the two pictures already drawn of 28824772 (the heads' merge 5 + 58d0eec5), tick 230, the pointer
+resting on the tab Bad ideas above tile 4, the card's face cut into 400 x 400 cells. The badge's box is taken from
+the drawing code (right edge 0.009 of the card's width inside the tile, top 0.014 of the height under the tile's
+top, height round(0.046 h), width of the word at 0.6 of the type's size a letter plus the pads); no tile was owned
+in the take, so the box is where the badge would be drawn, not a drawn badge.
+
+| canvas | word | box (u, v from the lower edge) | read lens | eyes lens |
+|---|---|---|---|---|
+| rough 512 x 337 | OWNED | u 0.8833 to 0.9360, v 0.7335 to 0.7810 | 253 of 399 cells, 63.4% | 234 of 399, 58.6% |
+| rough 512 x 337 | OWNED x2 | u 0.8587 to 0.9360, same v | 301 of 589, 51.1% | 269 of 589, 45.7% |
+| film 1024 x 674 | OWNED | u 0.8835 to 0.9360, v 0.7350 to 0.7810 | 253 of 378, 66.9% | 234 of 378, 61.9% |
+| film 1024 x 674 | OWNED x2 | u 0.8589 to 0.9360, same v | 299 of 540, 55.4% | 267 of 540, 49.4% |
+
+Before the band's change (grid at 0.22, the picture of d175a5a9), rough, OWNED: 127 of 399 (31.8%) at the read
+lens, 109 of 399 (27.3%) at the eyes lens. The letter width (0.6 of the size) is a figure for Courier New bold, not
+read from a drawn badge: UNKNOWN to the pixel. Nothing is built for it (the order says so).
+
+## B1282 (2): the big view's plates, the test first, 03:43 UTC
+
+MEASURED on 2f68f0d1 with only the new test added: `npx vitest run tests/shop.card-layout.test.ts --project unit`
+gave 1 failed, 10 passed; the failing line: "film (1024x674): under the left hand's fingers on the page as it was
+seen: expected [ 'flare BACK plate' ] to deeply equal []".
