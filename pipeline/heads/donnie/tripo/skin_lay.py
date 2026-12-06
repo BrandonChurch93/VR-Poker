@@ -36,6 +36,9 @@ WHAT IT DOES, inside --box only (mm, the head's frame):
  2e. THE MOVES (--moves N). The move in every shape of a point that went elsewhere, and of a new point, is eased N times toward the mean
     of its neighbours' moves along the skin's edges; the points that stayed keep theirs. Without it small triangles between a point that
     went and one that stayed turn over in a shape and are seen from their back.
+ 2f. THE LININGS UNDER (--linings a:b --under 1.5). A point of a lining in the box that is no point of the skin and stands outside his
+    surface, or less than --under mm inside it, goes to --under mm inside it at the nearest place (the mouth's lining behind the cheek); every such point within --most mm of his
+    surface takes the moves of the nearest point of the skin in every shape, so that it stays under it.
  3. NORMALS. A point is INNER when every skin triangle on it has its three points in the box. An inner point within --on mm of his surface
     takes his normal at its place; so does every point of the laid skin, every new point, every point that was laid, and a point of the
     box's edge ring whose normal stands more than acos(--cos) from his.
@@ -75,7 +78,7 @@ ap.add_argument('--own', type=int, required=True); ap.add_argument('--laid', def
 ap.add_argument('--off', type=float, default=0.3); ap.add_argument('--on', type=float, default=0.5); ap.add_argument('--most', type=float, default=3.5); ap.add_argument('--cos', type=float, default=0.5)
 ap.add_argument('--chord', type=float, default=0.4); ap.add_argument('--least', type=float, default=1.2); ap.add_argument('--rounds', type=int, default=3); ap.add_argument('--points', type=int, default=300)
 ap.add_argument('--relax', type=int, default=0); ap.add_argument('--lam', type=float, default=0.5); ap.add_argument('--cap', type=float, default=2.5); ap.add_argument('--flips', type=int, default=0)
-ap.add_argument('--bake', action='store_true'); ap.add_argument('--moves', type=int, default=0); ap.add_argument('--folds', default='wind', choices=['wind', 'cut', 'keep']); ap.add_argument('--paint', action='store_true'); ap.add_argument('--laid-edge', type=float, default=0.0); ap.add_argument('--keep-picture', action='store_true'); ap.add_argument('--both-sides', action='store_true')
+ap.add_argument('--linings', default=''); ap.add_argument('--under', type=float, default=1.5); ap.add_argument('--bake', action='store_true'); ap.add_argument('--moves', type=int, default=0); ap.add_argument('--folds', default='wind', choices=['wind', 'cut', 'keep']); ap.add_argument('--paint', action='store_true'); ap.add_argument('--laid-edge', type=float, default=0.0); ap.add_argument('--keep-picture', action='store_true'); ap.add_argument('--both-sides', action='store_true')
 a = ap.parse_args()
 box = np.array([float(v) for v in a.box.split(',')])
 lin_ = lambda c: np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
@@ -258,6 +261,19 @@ if a.moves:
         acc = np.zeros_like(Sw); np.add.at(acc, (slice(None), E_[:, 0]), Sw[:, E_[:, 1]]); np.add.at(acc, (slice(None), E_[:, 1]), Sw[:, E_[:, 0]])
         Sw[:, free_w] = 0.5 * Sw[:, free_w] + 0.5 * acc[:, free_w] / np.maximum(deg[free_w], 1)[None, :, None]
     fp = free_w[w_]; moves_d = np.linalg.norm(Sw[:, w_[fp]] - S[:, fp], axis=2).max(0); S[:, fp] = Sw[:, w_[fp]]; moves_n = int(fp.sum())
+# 2f. THE LININGS UNDER (--linings a:b, old rows; --under mm). A point of a lining in the box that is no point of the skin (nor of a row that
+# is neither) and stands less than --under mm inside his surface, or outside it, goes to --under mm inside his surface at the nearest place.
+# On film the mouth's lining runs up behind the cheek into the wing's groove and stood up to 3.3 mm outside his surface under the pleat.
+under_d = np.zeros(0); follow_d = np.zeros(0)
+if a.linings and a.under > 0:
+    la_, lb_ = [int(v) for v in a.linings.split(':')]; lin_t = (kind == 0) & (orig >= la_) & (orig < lb_); _lp = np.zeros(len(P), bool); _lp[T[lin_t].ravel()] = True
+    _sk = np.zeros(len(P), bool); _sk[T[kind > 0].ravel()] = True; _ot = np.zeros(len(P), bool); _ot[T[(kind == 0) & ~lin_t].ravel()] = True
+    ui = np.nonzero(_lp & ~_sk & ~_ot & inbox(P))[0]
+    if len(ui):
+        cp_u, n_u, d_u, _ = closest(P[ui]); sd_u = ((P[ui] - cp_u) * n_u).sum(1); go_u = (sd_u > -a.under) & (d_u <= a.most)
+        new_u = cp_u[go_u] - a.under * n_u[go_u]; under_d = np.linalg.norm(new_u - P[ui[go_u]], axis=1); P[ui[go_u]] = new_u
+        # and every such point within --most of his surface moves in every shape as the nearest point of the skin does: it stays under it
+        fo_u = ui[d_u <= a.most]; ski = np.nonzero(_sk)[0]; _, nn_u = cKDTree(P[ski]).query(P[fo_u]); follow_d = np.linalg.norm(S[:, ski[nn_u]] - S[:, fo_u], axis=2).max(0); S[:, fo_u] = S[:, ski[nn_u]]
 # 2d. a skin triangle in the box with two corners at one place has no area and goes (its row goes with it)
 w_ = weld(P); gone = (kind > 0) & inbox(P)[T].all(1) & ((w_[T[:, 0]] == w_[T[:, 1]]) | (w_[T[:, 1]] == w_[T[:, 2]]) | (w_[T[:, 0]] == w_[T[:, 2]]))
 T = T[~gone]; kind = kind[~gone]; orig = orig[~gone]
@@ -364,7 +380,7 @@ rep = dict(tool='skin_lay.py', file=os.path.basename(a.out), sha256Before=hashli
            laid=dict(points=side(mv), moveMm=dict(mean=round(float(lay_d.mean()), 3) if len(lay_d) else 0, most=round(float(lay_d.max()), 3) if len(lay_d) else 0), outsideFartherThanMostLeft=int(far.sum())),
            relax=dict(rounds=a.relax, lam=a.lam, capMm=a.cap, beforeTheSplit=dict(points=int(len(rel1)), moveMm=dict(mean=round(float(rel1.mean()), 3) if len(rel1) else 0, most=round(float(rel1.max()), 3) if len(rel1) else 0)),
                       afterTheSplit=dict(points=int(len(rel2)), moveMm=dict(mean=round(float(rel2.mean()), 3) if len(rel2) else 0, most=round(float(rel2.max()), 3) if len(rel2) else 0))),
-           edgesFlipped=int(flipped), movesEased=dict(rounds=a.moves, points=moves_n, changeMm=dict(mean=round(float(moves_d.mean()), 3), most=round(float(moves_d.max()), 3)) if len(moves_d) else None), trianglesWithNoAreaGone=int(gone.sum()),
+           edgesFlipped=int(flipped), liningsUnder=dict(rows=a.linings, underMm=a.under, points=int(len(under_d)), moveMm=dict(mean=round(float(under_d.mean()), 3), most=round(float(under_d.max()), 3)) if len(under_d) else None, pointsThatFollowTheSkinInTheShapes=int(len(follow_d)), theirMovesChangeMm=dict(mean=round(float(follow_d.mean()), 3), most=round(float(follow_d.max()), 3)) if len(follow_d) else None), movesEased=dict(rounds=a.moves, points=moves_n, changeMm=dict(mean=round(float(moves_d.mean()), 3), most=round(float(moves_d.max()), 3)) if len(moves_d) else None), trianglesWithNoAreaGone=int(gone.sum()),
            split=dict(rounds=rounds, newPoints=int(len(P) - n0), newTriangles=int(len(T) - t0)),
            skinInTheBoxAfter=dict(points=int((skin_p & ib).sum()), pointsOffHisSurfaceMm=dict(mean=round(float(dA.mean()), 3), p95=round(float(np.percentile(dA, 95)), 3), most=round(float(dA.max()), 3)),
                                   triangles=int(len(ceA)), middlesOffHisSurfaceMm=dict(mean=round(float(dC.mean()), 3), p95=round(float(np.percentile(dC, 95)), 3), most=round(float(dC.max()), 3))),
