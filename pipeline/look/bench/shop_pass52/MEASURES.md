@@ -1375,3 +1375,17 @@ No code changed, no picture drawn.
   0 skipped, 0 expected failures in each.
 - Running now on the same merge: the men's two pinned-chain files, the game's, the engine's and the core's files and
   the 13 files of other builders that read the shop; then the merge with the heads' 27e6db8a (aa72f578).
+
+## 2:28 AM MT Dec 6: B1379's code pushed (tip b85c5a8f); the other builders' files; the heads' merge
+
+- The failing test 64f08008 and its code 03c97e37 are in the branch by the merge commit b85c5a8f (pushed 09:17 UTC).
+- MEASURED on d63fa624 (03c97e37 + the join's batch d3d8166d): 19 files of other builders, 470 of 471: the men's
+  pinned chains hold (tests/men.rowswhole.test.ts 3 of 3, tests/men.cuts.test.ts 5 of 5; tests/talk.siren.test.ts
+  is in the talk files, 166 of 166); the game's four files 128 of 128, tests/engine.test.ts 23 of 23,
+  tests/core.test.ts 9 of 9. The one failing row is tests/ui.system.test.ts "hangs two men's captions clear of
+  each other when they speak at once, and the first keeps its place" (line 261, expected true to be false).
+- MEASURED: the same row fails the same way on d3d8166d alone (12 of 13 in that file), without the shop's commit.
+- MEASURED on aa72f578 (03c97e37 + the heads' 27e6db8a, never pushed, tree clean): tsc 0; the three whole-night
+  files 22 of 22 (hands.playthrough 55.2 s, table.dealjoin 105.3 s, shop.economy-stress 125.2 s; 127.03 s wall);
+  the tests/talk* files there, 11 files, 167 of 167 (332.32 s); the shop's 49 files 582 of 582 (179.18 s).
+- 0 skipped and 0 expected failures in every run above. Free disk 2,890 MB.
