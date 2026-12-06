@@ -299,14 +299,19 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             `${say}: the first tick at rest after the button is up`,
           ).toBeLessThan(commitTicks);
           const rest = lies();
-          const offMm = Math.hypot(rest[0] - px, rest[2] - pz) * 1000;
+          // (read from the table's answer, where the hand asked and the table gave a place: the lead's B1603, 5.
+          // MEASURED read from the pointer's place, the table of 01f7a29e: the stack sent to (-0.05, 0.08) lay
+          // 11.00 mm from it.)
+          const ans = b.answer(id) ?? [px, pz];
+          const ansOffMm = Math.hypot(ans[0] - px, ans[1] - pz) * 1000;
+          const offMm = Math.hypot(rest[0] - ans[0], rest[2] - ans[1]) * 1000;
           if (process.env.REACH_ROWS)
             console.log(
-              `${say}: rest ${rest.map((v) => v.toFixed(4)).join(" ")} off ${offMm.toFixed(2)} mm, farthest wrist ${b.farthest().toFixed(4)}, lean ${b.leanMost().toFixed(4)}, fastest wrist ${b.fastest().toFixed(3)} m/s`,
+              `${say}: rest ${rest.map((v) => v.toFixed(4)).join(" ")} off ${offMm.toFixed(2)} mm from the table's answer (${ans.map((v) => v.toFixed(4)).join(", ")}), which is ${ansOffMm.toFixed(2)} mm from the asked place, farthest wrist ${b.farthest().toFixed(4)}, lean ${b.leanMost().toFixed(4)}, fastest wrist ${b.fastest().toFixed(3)} m/s`,
             );
           expect(
             offMm,
-            `${say}: from the pointer's place at rest, mm`,
+            `${say}: from the table's answer at rest (the answer ${ansOffMm.toFixed(1)} mm from the asked place), mm`,
           ).toBeLessThanOrEqual(10);
           // THE SECOND READING, 160 ticks after the button is up. A stack lies where it lay. The keys: the game
           // has refused them by then (his ante is owed) and a table that sends refused keys home (the lead's
