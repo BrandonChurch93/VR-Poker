@@ -1,0 +1,28 @@
+{
+ "tool": "ear_dist.py",
+ "key": "sal.film",
+ "barMm": {
+  "mean": 0.2,
+  "p95": 0.6
+ },
+ "pieces": {
+  "film.rb.npz": {
+   "hisLeft": {
+    "points": 1346,
+    "triangles": 2348,
+    "mean": 0.065,
+    "p95": 0.179,
+    "most": 0.453,
+    "mostAtPoint": 877
+   },
+   "hisRight": {
+    "points": 1385,
+    "triangles": 2400,
+    "mean": 0.063,
+    "p95": 0.182,
+    "most": 0.4,
+    "mostAtPoint": 2715
+   }
+  }
+ }
+}

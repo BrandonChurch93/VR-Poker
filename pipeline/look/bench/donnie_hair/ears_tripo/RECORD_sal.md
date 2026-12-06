@@ -509,3 +509,48 @@ R-B dark px 389 / 182 / 390 (Brandon 419 / 253 / 440: fewer than his). The jagge
 The read-back of sal13 (not bound yet); my rows at R-A; my rows under the right lobe on rough (p1269, p1299, p1051, p1052, p1152) and p12, p1 on the left;
 the straight-edged facets in the rough hair and the dark triangles above the ears (B1431 (2)); Donnie's rough lock tips and the film parting read in the game's
 own shader (B1431 (3)).
+
+## ROUND 12 (Dec 6, 4:15 to 4:31 AM MT): sal13 as bound (af597e9ef) read back; the game's own shader from the seat
+
+Files read: `sal-head.film.glb` (9,435,760 B, sha256 400dfd88…827bbe) and `sal-head.rough.glb` (4,040,824 B, sha256 be5a4571…8bf890) of
+af597e9ef8bc41edaa4ab8ba3838d3909487e063 on agent/blender-look, as Sal's head's builder named them (both sha256 MEASURED equal to his words).
+The game's stills are drawn on /tmp/join, a worktree of agent/whole-game at a9ddf406 (an OLD tree, not merge 17 to 20); its page said
+"preset=night.open is not usable; using night.later" for Sal's stills (in the record json).
+
+MEASURED, film of af597e9ef against the hand file sal13 (`proofs/sal.r12.readback.af597e9ef.json`):
+- 0 of 2,731 piece points off the hand file (over 0.001 mm); 4,748 of 4,748 piece rows equal; head row 13340 idle (7057, 7057, 7057);
+  against 72a46aac the piece points moved are 2151, 2197, 2689, 2690 and the piece rows changed 4677, 4680, 4681, 4682, nothing else of the piece;
+  piece normals differing from 72a46aac: points 2689, 2690 only. 37,534 points and 51,778 rows in the head mesh (72a46aac: 37,459 and 51,630:
+  the 75 new points stand at y -248 mm, the neck's skirt, his). 278 head points moved against 72a46aac (most 1.70 mm), 0 of them inside
+  either ear box. 9,435,760 B (bar 9,500,000).
+- L-A (bars 551 / 359 / 565; Brandon's file 501 / 327 / 514): 502 / 341 / 522 (rest / to Donnie / to Vince). 72a46aac: 551 / 398 / 554.
+- R-D (bar 5 a view; Brandon's file 0 / 0 / 0): 0 / 4 / 0. 72a46aac: 4 / 13 / 1.
+- R-A 359 / 301 / 251 (Brandon's 350 / 303 / 232); R-B 389 / 183 / 388 (Brandon's 419 / 253 / 440): not changed by sal13, still owed.
+- see-through (ear_slits.py, both boxes, 8 yaws, both sides): 0 mm2 at every yaw but his left at yaw 74: 6.51 mm2 (72a46aac trial h1: 6.57; the yaw
+  is not one the seat has). Rough: 0 mm2 at all 16.
+- dist to Brandon's surface: left 0.065 mean / 0.179 p95 / 0.453 most; right 0.063 / 0.182 / 0.400 (bars 0.2 / 0.6).
+MEASURED, rough of af597e9ef: 0 of 755 piece points off the bound piece, 0 of 1,320 piece rows differing; 633 head points moved against 72a46aac
+(most 1.13 mm, box x -62..62, y 0.5..16.5, z 16..48 mm: the eyes, his), 0 inside either ear box; px beyond Brandon's outline 2 (head row 569),
+0, 0; notch px 0 / 0 in the three views (`proofs/sal.r12.rough.wedge.*.json`).
+
+L-A, the pale streaks left of the box in the turn to Donnie (the lead saw them, B1435 (4)): MEASURED on the still film.s19.earL toDonnie of
+72a46aac, window (295,175)-(322,210): head rows 13341 (399 px), 13359 (158), 13340 (141), 13343 (99), 13361 (88), 13358 (45), 13342 (15);
+0 px on rows of my piece (`proofs/sal.r12.streak.rows.json`). SEEN on the sheet of af597e9ef: the streaks stand there too.
+
+The game's own shader (new tool `tools/game_still_look.mjs`: the faces' owner's way of tools/faces_head_measure.mjs at 75462fa5: head file by
+page.route, 60 ticks stepped, the man's look written into the state, free camera from the player's eye 0, 1.25, 0.898, vrPoker.still("eyes")):
+- The slit under Sal's left lobe (rows 638, 639 seen from behind in my Cycles still): my row map with back faces NOT drawn gives those 241 px
+  to no row of the head at all (`proofs/sal.r12.rows638.oneSided.json`). On the game's still of the rough of af597e9ef turned to Vince at 3x
+  (fov 9.6, 1920x1080): px whose red + green + blue is under 60 in the window (1380,500)-(1600,820): 764, of which 759 are one band on the
+  lobe's lower edge (box (1436,535)-(1502,588)) and 5 a thin line 31 to 36 px under it at (1441..1444, 583..588). At 6x (fov 4.8): 3,105 and 27.
+  Not 0. Whose rows the band and the line are on the game's still: UNKNOWN (I have no row map for the game's camera); by place the band is
+  the under face of the lobe, my piece. The same band under the right lobe turned to Donnie: 732 px, 11 px apart from it.
+- The pale plate and bar: between the game's stills of 72a46aac and af597e9ef (same camera, same look) the px under the left lobe turned to Vince
+  that differ by more than 30: 2,183, all darker now (mean 116, 55, 37 before; 106, 38, 25 after); under the right lobe turned to Donnie: 3,715,
+  all darker now (112, 51, 34 before; 102, 36, 23 after). Sheet `proofs/sal.r12.game.lobes.72a46aac.af597e9ef.jpg`.
+- Donnie's film parting (B1431 (3)): stills of 900b8e93 film and rough at 3x from the player's eye (preset hand.whole, seed 42, frame 2000; the
+  page printed no fallback). SEEN: the skin in the parting is lit, not dark; MEASURED: the skin of the wedge above the pale line means
+  178, 101, 78 (the box holds some hair px), under the pale line 232, 142, 112, the forehead 215, 130, 100. SEEN on both tiers: a dashed dark
+  line and a dashed pale line along the forehead under the lock tips (the head's picture), a dark dimple under the parting; film lock tips cut
+  square; rough locks with straight edges and a dark blot with a hole on the third lock from his left. Sheet
+  `proofs/donnie.r12.game.parting.900b8e93.jpg`. Whether the old tree's light is the light of merge 20: UNKNOWN.
