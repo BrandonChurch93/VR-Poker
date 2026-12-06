@@ -1,0 +1,132 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/clip_flicker.py",
+ "clip": "/tmp/earp/c1",
+ "frames": 30,
+ "first": "f00",
+ "last": "f29",
+ "stillPx": [
+  400,
+  340
+ ],
+ "pxInFromTheOutline": 2,
+ "hairPx_least_most_in_a_frame": [
+  19228,
+  30853
+ ],
+ "hairPxTimesFramesCounted": 691781,
+ "rule": "luma at t above both t-1 and t+1 by N or more, or below both by N or more; hair at all three frames",
+ "kinds": {
+  "his": {
+   "by8": {
+    "pxTimesFrames": 27817,
+    "inAThousandHairPxTimesFrames": 40.21,
+    "pxThatFlickerAtLeastOnce": 15493,
+    "mostInOneFrame": 1140
+   },
+   "by16": {
+    "pxTimesFrames": 9286,
+    "inAThousandHairPxTimesFrames": 13.42,
+    "pxThatFlickerAtLeastOnce": 6769,
+    "mostInOneFrame": 401
+   },
+   "by32": {
+    "pxTimesFrames": 1185,
+    "inAThousandHairPxTimesFrames": 1.71,
+    "pxThatFlickerAtLeastOnce": 1049,
+    "mostInOneFrame": 62
+   },
+   "lumaStepFrameToFrameInTheHair_mean_p95": [
+    5.01,
+    20.91
+   ],
+   "firstStillSha256": "ff34ba4454b2ceb10149a60d5ace68ad618c93288005687f4fad99af89225145"
+  },
+  "bound": {
+   "by8": {
+    "pxTimesFrames": 6214,
+    "inAThousandHairPxTimesFrames": 8.98,
+    "pxThatFlickerAtLeastOnce": 4745,
+    "mostInOneFrame": 351
+   },
+   "by16": {
+    "pxTimesFrames": 1606,
+    "inAThousandHairPxTimesFrames": 2.32,
+    "pxThatFlickerAtLeastOnce": 1446,
+    "mostInOneFrame": 101
+   },
+   "by32": {
+    "pxTimesFrames": 126,
+    "inAThousandHairPxTimesFrames": 0.18,
+    "pxThatFlickerAtLeastOnce": 122,
+    "mostInOneFrame": 9
+   },
+   "lumaStepFrameToFrameInTheHair_mean_p95": [
+    2.27,
+    9.98
+   ],
+   "firstStillSha256": "68b1e159562dee4df08bf20cecff1e6115c374dd5a3d0e9a189fb60f3e3813ff"
+  },
+  "lock3": {
+   "by8": {
+    "pxTimesFrames": 6288,
+    "inAThousandHairPxTimesFrames": 9.09,
+    "pxThatFlickerAtLeastOnce": 4947,
+    "mostInOneFrame": 319
+   },
+   "by16": {
+    "pxTimesFrames": 1455,
+    "inAThousandHairPxTimesFrames": 2.1,
+    "pxThatFlickerAtLeastOnce": 1296,
+    "mostInOneFrame": 73
+   },
+   "by32": {
+    "pxTimesFrames": 124,
+    "inAThousandHairPxTimesFrames": 0.18,
+    "pxThatFlickerAtLeastOnce": 121,
+    "mostInOneFrame": 11
+   },
+   "lumaStepFrameToFrameInTheHair_mean_p95": [
+    2.45,
+    10.48
+   ],
+   "firstStillSha256": "b73d7a72e11a1e83902bb6b7352a8c05191e18b87adb53bb8fdd2085b00fe25d"
+  },
+  "lock6": {
+   "by8": {
+    "pxTimesFrames": 3424,
+    "inAThousandHairPxTimesFrames": 4.95,
+    "pxThatFlickerAtLeastOnce": 2948,
+    "mostInOneFrame": 176
+   },
+   "by16": {
+    "pxTimesFrames": 728,
+    "inAThousandHairPxTimesFrames": 1.05,
+    "pxThatFlickerAtLeastOnce": 689,
+    "mostInOneFrame": 40
+   },
+   "by32": {
+    "pxTimesFrames": 100,
+    "inAThousandHairPxTimesFrames": 0.14,
+    "pxThatFlickerAtLeastOnce": 98,
+    "mostInOneFrame": 9
+   },
+   "lumaStepFrameToFrameInTheHair_mean_p95": [
+    1.86,
+    7.85
+   ],
+   "firstStillSha256": "25a4b63d56fadc498a1da20ee4c1e9b5dadee52611c82bfa031fe5e13577157d"
+  }
+ },
+ "heat": {
+  "file": "donnie.r25.locks.clip_flicker.heat.jpg",
+  "by": 16.0,
+  "columns": [
+   "his",
+   "bound",
+   "lock3",
+   "lock6"
+  ],
+  "top": "the middle frame of each kind",
+  "bottom": "grey: hair in any frame; red to yellow: the frames in which the px flickers, yellow = 10"
+ }
+}

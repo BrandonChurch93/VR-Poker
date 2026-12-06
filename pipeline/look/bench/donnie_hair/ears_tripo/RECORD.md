@@ -82,3 +82,29 @@ My choice: `bound` (STATED): the film file stays under 10,000,000 B with it (9,9
 ## (4) Handed to Donnie's builder
 
 `donnie_ears.<tier>.glb` (the two pieces alone, their own pictures), `.npz` (points, normals, unwrapping on the tile, triangles, side, the head point each welded point stands on), `.colour.png`, `.normal.png`, `.json`; the cut's lists of the head's triangles that go; the tools. Nothing is named to the joiner.
+
+## ROUND 25 (B1641 (3), B1673 (6): Donnie's locks on the rough hair, a trial, not bound), 10:59 to 11:24 AM MT, Dec 6
+
+Every file here is a trial copy outside git; nothing is bound. Head: `donnie-head.rough.glb` sha 62dd2623… (head commit 4331d1cb), game tree 4bd5686b (`/tmp/join`).
+
+**The bake** (`tools/hair_normal_bake.py --lockMm L`, `--times 1`: the 1024 normal picture stays 1024): each texel of the crown and sides (2,581 rows, 111,732 texels; the fringe is not baked) takes the mean of his points' normals (turned by his own normal picture) within 3 sigma of the texel's foot on his surface, under a bell of sigma 0.187 x L mm. RECKONED: such a bell keeps half the height of a wave L mm long, 0.84 of one twice as long, 0.06 of one half as long. MEASURED mean texel 1.418 mm in the baked rows.
+- `lock3` (L = 3 mm, sigma 0.561 mm; `proofs/donnie.r25.bake.lock3.json`; his points used for a texel 0 / 38 / 188 least, middle, most; 7,103 texels with no point of his facing the row laid flat; normal PNG 882,473 -> 887,222 bytes). 3 mm is 2.1 texels: NOT "4 texels or more".
+- `lock6` (L = 6.3 mm, sigma 1.178 mm; `proofs/donnie.r25.bake.lock6.json`; points used 0 / 186 / 663; 6,373 laid flat; PNG 882,473 -> 858,722 bytes). 6.3 mm is 4.4 texels.
+The order's two halves ("3 mm apart or more", "a lock spans 4 texels or more") cannot both hold at 1024: at 1.418 mm a texel, 4 texels are 5.7 mm. Both were baked; `lock6` is the trial in the blind sheet.
+
+**Stills** (`game_three_views.mjs`, 1x = the seat's 70 degrees, 3x = 9.6 degrees, at rest and turned to the player): SEEN at 3x, `proofs/donnie.r25.locks.lock3_lock6.rough.jpg` (not blind): lock3 shows rows of texel-sized beads along his directions (as b1 did); lock6 shows broad smooth ridges with no fine lines and fewer beads than the bound file; at 1x I do not tell lock6 from the bound file at a glance. Blind sheet `proofs/donnie.r25.locks.blind.rough.jpg` (his file, the bound file, lock6; lot 2864 row by row; one px a px; cut above the eyes), key `proofs/donnie.r25.locks.blind.rough.key.json`.
+TOOL'S FLAW FOUND (not mended): the stills' records give the head's forward in the room: at rest 1x -0.02 degrees, toPlayer 1x 31.76, at rest 3x -1.77, toPlayer 3x 31.86 against 0 and 30.09 asked: up to 1.8 degrees off the asked turn after the first still of an opening. The same in every kind of the sheet (MEASURED: the records agree to the last digit). Cause UNKNOWN.
+
+**Clip** (30 frames at 1x, yaw 0 to 30.09 and pitch 0 to 0.55 in even steps; MEASURED from the records: the head's forward goes -0.02 to 30.14 degrees in steps of 1.03 to 1.12, the same in all five clips to the last digit; each still cut to the box 1440,360,1840,700 of the 1920 x 1080 frame; hair right of x 1840 in the first frames is outside it). The same view drawn in two openings of the page: 0 px differ (`proofs/donnie.r25.clip.same_view_twice.json`), so what changes from frame to frame is the turn.
+`tools/clip_flicker.py`: a px flickers at frame t when its luma is above both t-1 and t+1 by N or more, or below both by N or more, and it is hair at all three (hair = a mask copy of the head drawn in the same frames, `proofs/donnie.r25.hair_mask_copy.json`, taken 2 px in from its outline; the fringe is in it). 19,228 to 30,853 hair px a frame; 691,781 px x frames counted. `proofs/donnie.r25.locks.clip_flicker.json`, picture `proofs/donnie.r25.locks.clip_flicker.heat.jpg` (N = 16).
+
+| kind | N = 8: px x frames (in 1,000) | px that flicker at least once | N = 16 | at least once | N = 32 | at least once | luma step frame to frame, mean / p95 |
+|---|---|---|---|---|---|---|---|
+| his file | 27,817 (40.21) | 15,493 | 9,286 (13.42) | 6,769 | 1,185 (1.71) | 1,049 | 5.01 / 20.91 |
+| bound file | 6,214 (8.98) | 4,745 | 1,606 (2.32) | 1,446 | 126 (0.18) | 122 | 2.27 / 9.98 |
+| lock3 | 6,288 (9.09) | 4,947 | 1,455 (2.10) | 1,296 | 124 (0.18) | 121 | 2.45 / 10.48 |
+| lock6 | 3,424 (4.95) | 2,948 | 728 (1.05) | 689 | 100 (0.14) | 98 | 1.86 / 7.85 |
+
+What the count is and is not: the head turns about 1 degree a frame, so a ridge passing over a px inside three frames counts too; the count tells the kinds apart at the same turn and is not a count of faults. The mask is the built head's for his file as well (UNKNOWN how many of his px it takes that are not his hair). A slower turn (0.1 degree a frame) was planned and is NOT drawn.
+
+`tools/hairline_strands.py`: the colour picture's own bytes are kept when 0 texels are written (B1655 (5)); the json names the rows of hair and skin points (`proofs/vince.r25.front_rows_of_hair_and_skin.rough.json`, sent to Vince's head's builder at 11:05:54).

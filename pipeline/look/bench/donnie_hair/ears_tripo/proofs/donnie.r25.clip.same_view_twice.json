@@ -1,0 +1,115 @@
+{
+ "a": {
+  "still": "bound.rough.x1.rest.rest.png",
+  "head": {
+   "file": "/tmp/ears/d6/donnie-head.rough.glb",
+   "sha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+   "bytes": 3579932,
+   "timesAsked": 1
+  },
+  "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes",
+  "shadowsPinnedOff": false,
+  "lightsWhoseShadowWasPinnedOff": null,
+  "checkout": {
+   "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+   "filesThatDifferFromTheCommit": 0
+  },
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.999,
+    1.345,
+    -0.205
+   ],
+   "fovDeg": 9.6
+  },
+  "view": {
+   "name": "rest",
+   "yaw": 0,
+   "pitch": 0
+  }
+ },
+ "b": {
+  "still": "bound.rough.x1.rest.f00.png",
+  "head": {
+   "file": "/tmp/ears/d6/donnie-head.rough.glb",
+   "sha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+   "bytes": 3579932,
+   "timesAsked": 1
+  },
+  "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes",
+  "shadowsPinnedOff": false,
+  "lightsWhoseShadowWasPinnedOff": null,
+  "checkout": {
+   "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+   "filesThatDifferFromTheCommit": 0
+  },
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.999,
+    1.345,
+    -0.205
+   ],
+   "fovDeg": 9.6
+  },
+  "view": {
+   "name": "f00",
+   "yaw": 0,
+   "pitch": 0
+  }
+ },
+ "frame": [
+  1920,
+  1080
+ ],
+ "whole": {
+  "px": 2073600,
+  "pxThatDifferAtAll": 0,
+  "pxWithAStepOver8": 0,
+  "pxWithAStepOver30": 0,
+  "largestStep": 0,
+  "boxRoundThePxThatDiffer": null,
+  "meanRgbOverThePxThatDiffer": null
+ },
+ "boxes": {
+  "head": {
+   "px": 136741,
+   "pxThatDifferAtAll": 0,
+   "pxWithAStepOver8": 0,
+   "pxWithAStepOver30": 0,
+   "largestStep": 0,
+   "boxRoundThePxThatDiffer": null,
+   "meanRgbOverThePxThatDiffer": null,
+   "box": [
+    1440,
+    360,
+    1840,
+    700
+   ],
+   "darkPxInA": 17349,
+   "ofThemStillDarkInB": 17349,
+   "darkPxInB": 17349,
+   "meanRgbOverTheDarkPxOfA": {
+    "a": [
+     11.9,
+     2.3,
+     4.5
+    ],
+    "b": [
+     11.9,
+     2.3,
+     4.5
+    ]
+   }
+  }
+ }
+}
