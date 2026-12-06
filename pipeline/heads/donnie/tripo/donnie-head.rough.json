@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.rough.glb",
- "bytes": 2968932,
- "sha256": "81966efde0cfdd767146d8d3585c697c4ba17c1950c2045d139806a8ff26704d",
+ "bytes": 3037660,
+ "sha256": "a6e1c42756704c7aa1c0a6d23c53a0f2d0eda8b81868fba788b7861e1ed6e229",
  "fit": {
   "tool": "fit.py",
   "tier": "rough",
@@ -1616,7 +1616,10 @@
   "lips_point.py",
   "noseShut",
   "unfold",
-  "lidsClose"
+  "lidsClose",
+  "unfoldJaw",
+  "mouthOpen",
+  "mouthDark"
  ],
  "noseShut": {
   "tool": "nose_shut.py",
@@ -2638,5 +2641,784 @@
   },
   "bytes": 2968932,
   "sha256": "81966efde0cfdd767146d8d3585c697c4ba17c1950c2045d139806a8ff26704d"
+ },
+ "unfoldJaw": {
+  "tool": "unfold.py",
+  "file": "donnie-head.rough.glb",
+  "sha256Before": "81966efde0cfdd767146d8d3585c697c4ba17c1950c2045d139806a8ff26704d",
+  "seen": "0:6651,6681:6714",
+  "rings": 2,
+  "rounds": 4,
+  "steps": 6,
+  "blend": 0.5,
+  "leastAreaMm2": 0.02,
+  "pointsHeld": 531,
+  "turnedBefore": {
+   "eyeBlinkLeft": {
+    "triangles": 13,
+    "areaMm2": 48.5
+   },
+   "eyeLookDownLeft": {
+    "triangles": 23,
+    "areaMm2": 69.9
+   },
+   "eyeLookInLeft": {
+    "triangles": 2,
+    "areaMm2": 0.8
+   },
+   "eyeLookOutLeft": {
+    "triangles": 12,
+    "areaMm2": 11.2
+   },
+   "eyeLookUpLeft": {
+    "triangles": 3,
+    "areaMm2": 1.9
+   },
+   "eyeSquintLeft": {
+    "triangles": 16,
+    "areaMm2": 17.2
+   },
+   "eyeWideLeft": {
+    "triangles": 2,
+    "areaMm2": 0.4
+   },
+   "eyeBlinkRight": {
+    "triangles": 11,
+    "areaMm2": 36.7
+   },
+   "eyeLookDownRight": {
+    "triangles": 29,
+    "areaMm2": 75.6
+   },
+   "eyeLookInRight": {
+    "triangles": 7,
+    "areaMm2": 6.9
+   },
+   "eyeLookOutRight": {
+    "triangles": 6,
+    "areaMm2": 3.1
+   },
+   "eyeSquintRight": {
+    "triangles": 15,
+    "areaMm2": 16.5
+   },
+   "eyeWideRight": {
+    "triangles": 1,
+    "areaMm2": 0.0
+   },
+   "jawOpen": {
+    "triangles": 107,
+    "areaMm2": 967.1
+   },
+   "mouthFunnel": {
+    "triangles": 31,
+    "areaMm2": 120.8
+   },
+   "mouthPucker": {
+    "triangles": 26,
+    "areaMm2": 95.6
+   },
+   "mouthLeft": {
+    "triangles": 73,
+    "areaMm2": 207.6
+   },
+   "mouthSmileLeft": {
+    "triangles": 9,
+    "areaMm2": 21.4
+   },
+   "mouthSmileRight": {
+    "triangles": 8,
+    "areaMm2": 4.1
+   },
+   "mouthFrownLeft": {
+    "triangles": 9,
+    "areaMm2": 18.5
+   },
+   "mouthFrownRight": {
+    "triangles": 8,
+    "areaMm2": 31.2
+   },
+   "mouthStretchLeft": {
+    "triangles": 4,
+    "areaMm2": 16.0
+   },
+   "mouthStretchRight": {
+    "triangles": 6,
+    "areaMm2": 4.9
+   },
+   "mouthRollLower": {
+    "triangles": 2,
+    "areaMm2": 2.8
+   },
+   "mouthRollUpper": {
+    "triangles": 5,
+    "areaMm2": 14.7
+   },
+   "mouthShrugLower": {
+    "triangles": 28,
+    "areaMm2": 157.9
+   },
+   "mouthShrugUpper": {
+    "triangles": 5,
+    "areaMm2": 18.2
+   },
+   "mouthPressLeft": {
+    "triangles": 3,
+    "areaMm2": 4.2
+   },
+   "mouthPressRight": {
+    "triangles": 8,
+    "areaMm2": 6.4
+   },
+   "mouthLowerDownLeft": {
+    "triangles": 4,
+    "areaMm2": 12.5
+   },
+   "mouthLowerDownRight": {
+    "triangles": 5,
+    "areaMm2": 14.3
+   },
+   "mouthUpperUpLeft": {
+    "triangles": 26,
+    "areaMm2": 132.5
+   },
+   "mouthUpperUpRight": {
+    "triangles": 20,
+    "areaMm2": 57.6
+   },
+   "browDownLeft": {
+    "triangles": 6,
+    "areaMm2": 22.1
+   },
+   "browDownRight": {
+    "triangles": 7,
+    "areaMm2": 21.7
+   },
+   "browInnerUp": {
+    "triangles": 9,
+    "areaMm2": 2.8
+   },
+   "browOuterUpLeft": {
+    "triangles": 7,
+    "areaMm2": 25.0
+   },
+   "browOuterUpRight": {
+    "triangles": 5,
+    "areaMm2": 84.9
+   },
+   "cheekSquintLeft": {
+    "triangles": 21,
+    "areaMm2": 50.0
+   },
+   "cheekSquintRight": {
+    "triangles": 28,
+    "areaMm2": 69.5
+   },
+   "noseSneerLeft": {
+    "triangles": 52,
+    "areaMm2": 237.4
+   },
+   "noseSneerRight": {
+    "triangles": 52,
+    "areaMm2": 150.2
+   },
+   "viseme_PP": {
+    "triangles": 11,
+    "areaMm2": 19.8
+   },
+   "viseme_FF": {
+    "triangles": 11,
+    "areaMm2": 13.4
+   },
+   "viseme_TH": {
+    "triangles": 24,
+    "areaMm2": 100.6
+   },
+   "viseme_DD": {
+    "triangles": 19,
+    "areaMm2": 39.1
+   },
+   "viseme_kk": {
+    "triangles": 20,
+    "areaMm2": 63.5
+   },
+   "viseme_CH": {
+    "triangles": 26,
+    "areaMm2": 77.4
+   },
+   "viseme_SS": {
+    "triangles": 23,
+    "areaMm2": 51.3
+   },
+   "viseme_nn": {
+    "triangles": 5,
+    "areaMm2": 17.4
+   },
+   "viseme_RR": {
+    "triangles": 20,
+    "areaMm2": 54.3
+   },
+   "viseme_aa": {
+    "triangles": 43,
+    "areaMm2": 277.2
+   },
+   "viseme_E": {
+    "triangles": 31,
+    "areaMm2": 147.9
+   },
+   "viseme_I": {
+    "triangles": 25,
+    "areaMm2": 56.4
+   },
+   "viseme_O": {
+    "triangles": 41,
+    "areaMm2": 202.4
+   },
+   "viseme_U": {
+    "triangles": 38,
+    "areaMm2": 154.1
+   },
+   "eyeBlinkLeft+Right": {
+    "triangles": 24,
+    "areaMm2": 85.2
+   },
+   "eyeLookDownLeft+Right": {
+    "triangles": 52,
+    "areaMm2": 145.6
+   },
+   "eyeLookInLeft+Right": {
+    "triangles": 9,
+    "areaMm2": 7.7
+   },
+   "eyeLookOutLeft+Right": {
+    "triangles": 18,
+    "areaMm2": 14.3
+   },
+   "eyeLookUpLeft+Right": {
+    "triangles": 3,
+    "areaMm2": 1.9
+   },
+   "eyeSquintLeft+Right": {
+    "triangles": 31,
+    "areaMm2": 33.7
+   },
+   "eyeWideLeft+Right": {
+    "triangles": 3,
+    "areaMm2": 0.4
+   },
+   "mouthSmileLeft+Right": {
+    "triangles": 21,
+    "areaMm2": 37.3
+   },
+   "mouthFrownLeft+Right": {
+    "triangles": 18,
+    "areaMm2": 51.4
+   },
+   "mouthStretchLeft+Right": {
+    "triangles": 10,
+    "areaMm2": 20.6
+   },
+   "mouthPressLeft+Right": {
+    "triangles": 13,
+    "areaMm2": 15.1
+   },
+   "mouthLowerDownLeft+Right": {
+    "triangles": 10,
+    "areaMm2": 38.3
+   },
+   "mouthUpperUpLeft+Right": {
+    "triangles": 54,
+    "areaMm2": 251.7
+   },
+   "browDownLeft+Right": {
+    "triangles": 15,
+    "areaMm2": 52.2
+   },
+   "browOuterUpLeft+Right": {
+    "triangles": 11,
+    "areaMm2": 109.1
+   },
+   "cheekSquintLeft+Right": {
+    "triangles": 50,
+    "areaMm2": 121.9
+   },
+   "noseSneerLeft+Right": {
+    "triangles": 119,
+    "areaMm2": 519.2
+   },
+   "laugh": {
+    "triangles": 83,
+    "areaMm2": 493.3
+   },
+   "smile": {
+    "triangles": 28,
+    "areaMm2": 48.5
+   },
+   "scowl": {
+    "triangles": 22,
+    "areaMm2": 42.6
+   }
+  },
+  "turnedAfter": {
+   "eyeBlinkLeft": {
+    "triangles": 13,
+    "areaMm2": 48.5
+   },
+   "eyeLookDownLeft": {
+    "triangles": 23,
+    "areaMm2": 69.9
+   },
+   "eyeLookInLeft": {
+    "triangles": 2,
+    "areaMm2": 0.8
+   },
+   "eyeLookOutLeft": {
+    "triangles": 12,
+    "areaMm2": 11.2
+   },
+   "eyeLookUpLeft": {
+    "triangles": 3,
+    "areaMm2": 1.9
+   },
+   "eyeSquintLeft": {
+    "triangles": 16,
+    "areaMm2": 17.2
+   },
+   "eyeWideLeft": {
+    "triangles": 2,
+    "areaMm2": 0.4
+   },
+   "eyeBlinkRight": {
+    "triangles": 11,
+    "areaMm2": 36.7
+   },
+   "eyeLookDownRight": {
+    "triangles": 29,
+    "areaMm2": 75.6
+   },
+   "eyeLookInRight": {
+    "triangles": 7,
+    "areaMm2": 6.9
+   },
+   "eyeLookOutRight": {
+    "triangles": 6,
+    "areaMm2": 3.1
+   },
+   "eyeSquintRight": {
+    "triangles": 15,
+    "areaMm2": 16.5
+   },
+   "eyeWideRight": {
+    "triangles": 1,
+    "areaMm2": 0.0
+   },
+   "jawOpen": {
+    "triangles": 24,
+    "areaMm2": 138.6
+   },
+   "mouthFunnel": {
+    "triangles": 31,
+    "areaMm2": 120.8
+   },
+   "mouthPucker": {
+    "triangles": 26,
+    "areaMm2": 95.6
+   },
+   "mouthLeft": {
+    "triangles": 73,
+    "areaMm2": 207.6
+   },
+   "mouthSmileLeft": {
+    "triangles": 9,
+    "areaMm2": 21.4
+   },
+   "mouthSmileRight": {
+    "triangles": 8,
+    "areaMm2": 4.1
+   },
+   "mouthFrownLeft": {
+    "triangles": 9,
+    "areaMm2": 18.5
+   },
+   "mouthFrownRight": {
+    "triangles": 8,
+    "areaMm2": 31.2
+   },
+   "mouthStretchLeft": {
+    "triangles": 4,
+    "areaMm2": 16.0
+   },
+   "mouthStretchRight": {
+    "triangles": 6,
+    "areaMm2": 4.9
+   },
+   "mouthRollLower": {
+    "triangles": 2,
+    "areaMm2": 2.8
+   },
+   "mouthRollUpper": {
+    "triangles": 5,
+    "areaMm2": 14.7
+   },
+   "mouthShrugLower": {
+    "triangles": 28,
+    "areaMm2": 157.9
+   },
+   "mouthShrugUpper": {
+    "triangles": 5,
+    "areaMm2": 18.2
+   },
+   "mouthPressLeft": {
+    "triangles": 3,
+    "areaMm2": 4.2
+   },
+   "mouthPressRight": {
+    "triangles": 8,
+    "areaMm2": 6.4
+   },
+   "mouthLowerDownLeft": {
+    "triangles": 1,
+    "areaMm2": 3.6
+   },
+   "mouthLowerDownRight": {
+    "triangles": 2,
+    "areaMm2": 3.5
+   },
+   "mouthUpperUpLeft": {
+    "triangles": 26,
+    "areaMm2": 132.5
+   },
+   "mouthUpperUpRight": {
+    "triangles": 20,
+    "areaMm2": 57.6
+   },
+   "browDownLeft": {
+    "triangles": 6,
+    "areaMm2": 22.1
+   },
+   "browDownRight": {
+    "triangles": 7,
+    "areaMm2": 21.7
+   },
+   "browInnerUp": {
+    "triangles": 9,
+    "areaMm2": 2.8
+   },
+   "browOuterUpLeft": {
+    "triangles": 7,
+    "areaMm2": 25.0
+   },
+   "browOuterUpRight": {
+    "triangles": 5,
+    "areaMm2": 84.9
+   },
+   "cheekSquintLeft": {
+    "triangles": 21,
+    "areaMm2": 50.0
+   },
+   "cheekSquintRight": {
+    "triangles": 28,
+    "areaMm2": 69.5
+   },
+   "noseSneerLeft": {
+    "triangles": 52,
+    "areaMm2": 237.4
+   },
+   "noseSneerRight": {
+    "triangles": 52,
+    "areaMm2": 150.2
+   },
+   "viseme_PP": {
+    "triangles": 11,
+    "areaMm2": 19.8
+   },
+   "viseme_FF": {
+    "triangles": 11,
+    "areaMm2": 13.4
+   },
+   "viseme_TH": {
+    "triangles": 24,
+    "areaMm2": 100.6
+   },
+   "viseme_DD": {
+    "triangles": 19,
+    "areaMm2": 39.1
+   },
+   "viseme_kk": {
+    "triangles": 20,
+    "areaMm2": 63.5
+   },
+   "viseme_CH": {
+    "triangles": 26,
+    "areaMm2": 77.4
+   },
+   "viseme_SS": {
+    "triangles": 23,
+    "areaMm2": 51.3
+   },
+   "viseme_nn": {
+    "triangles": 5,
+    "areaMm2": 17.4
+   },
+   "viseme_RR": {
+    "triangles": 20,
+    "areaMm2": 54.3
+   },
+   "viseme_aa": {
+    "triangles": 43,
+    "areaMm2": 277.2
+   },
+   "viseme_E": {
+    "triangles": 31,
+    "areaMm2": 147.9
+   },
+   "viseme_I": {
+    "triangles": 25,
+    "areaMm2": 56.4
+   },
+   "viseme_O": {
+    "triangles": 41,
+    "areaMm2": 202.4
+   },
+   "viseme_U": {
+    "triangles": 38,
+    "areaMm2": 154.1
+   },
+   "eyeBlinkLeft+Right": {
+    "triangles": 24,
+    "areaMm2": 85.2
+   },
+   "eyeLookDownLeft+Right": {
+    "triangles": 52,
+    "areaMm2": 145.6
+   },
+   "eyeLookInLeft+Right": {
+    "triangles": 9,
+    "areaMm2": 7.7
+   },
+   "eyeLookOutLeft+Right": {
+    "triangles": 18,
+    "areaMm2": 14.3
+   },
+   "eyeLookUpLeft+Right": {
+    "triangles": 3,
+    "areaMm2": 1.9
+   },
+   "eyeSquintLeft+Right": {
+    "triangles": 31,
+    "areaMm2": 33.7
+   },
+   "eyeWideLeft+Right": {
+    "triangles": 3,
+    "areaMm2": 0.4
+   },
+   "mouthSmileLeft+Right": {
+    "triangles": 21,
+    "areaMm2": 37.3
+   },
+   "mouthFrownLeft+Right": {
+    "triangles": 18,
+    "areaMm2": 51.4
+   },
+   "mouthStretchLeft+Right": {
+    "triangles": 10,
+    "areaMm2": 20.6
+   },
+   "mouthPressLeft+Right": {
+    "triangles": 13,
+    "areaMm2": 15.1
+   },
+   "mouthLowerDownLeft+Right": {
+    "triangles": 2,
+    "areaMm2": 6.2
+   },
+   "mouthUpperUpLeft+Right": {
+    "triangles": 54,
+    "areaMm2": 251.7
+   },
+   "browDownLeft+Right": {
+    "triangles": 15,
+    "areaMm2": 52.2
+   },
+   "browOuterUpLeft+Right": {
+    "triangles": 11,
+    "areaMm2": 109.1
+   },
+   "cheekSquintLeft+Right": {
+    "triangles": 50,
+    "areaMm2": 121.9
+   },
+   "noseSneerLeft+Right": {
+    "triangles": 119,
+    "areaMm2": 519.2
+   },
+   "laugh": {
+    "triangles": 62,
+    "areaMm2": 214.6
+   },
+   "smile": {
+    "triangles": 28,
+    "areaMm2": 48.5
+   },
+   "scowl": {
+    "triangles": 22,
+    "areaMm2": 42.6
+   }
+  },
+  "shapesWhoseFarthestMoveGrew": [],
+  "pointsWhoseMoveChanged": 1137,
+  "mostAMoveChangedMm": 13.818,
+  "shapesChanged": {
+   "jawOpen": {
+    "points": 1137,
+    "mostMm": 13.818
+   },
+   "mouthLowerDownLeft": {
+    "points": 86,
+    "mostMm": 1.672
+   },
+   "mouthLowerDownRight": {
+    "points": 105,
+    "mostMm": 1.55
+   }
+  },
+  "bytes": 2969032,
+  "sha256": "f85046421fa6a330216a9776c6d94ce56bb8373c36eae1a36396f78ba64d4439"
+ },
+ "mouthOpen": {
+  "tool": "mouth_open.py",
+  "file": "donnie-head.rough.glb",
+  "sha256Before": "f85046421fa6a330216a9776c6d94ce56bb8373c36eae1a36396f78ba64d4439",
+  "downMm": 5.2,
+  "creasePart": 0.27,
+  "flatMm": 10.0,
+  "wideMm": 32.0,
+  "capMm": 10.5,
+  "points": 147,
+  "ofTheSkin": 141,
+  "ofTheLining": 6,
+  "mostAddedMm": 5.2,
+  "pointsHeldUnderTheCap": 0,
+  "mostMoveBeforeMm": {
+   "mouthLowerDownLeft": 5.997,
+   "mouthLowerDownRight": 5.723
+  },
+  "mostMoveAfterMm": {
+   "mouthLowerDownLeft": 8.089,
+   "mouthLowerDownRight": 8.158
+  },
+  "bytes": 2969032,
+  "sha256": "715160602060abcb8c1723c7f972999376b630f482d0e0d4686f30decfb7888e"
+ },
+ "mouthDark": {
+  "tool": "mouth_dark.py",
+  "file": "donnie-head.rough.glb",
+  "sha256Before": "715160602060abcb8c1723c7f972999376b630f482d0e0d4686f30decfb7888e",
+  "own": 6651,
+  "insideLinear": "0.008,0.003,0.003",
+  "keepMm": 2.0,
+  "darkMm": 8.0,
+  "bag": {
+   "rimPlaces": 31,
+   "rimBoxMm": [
+    [
+     -36.3,
+     -97.9,
+     12.8
+    ],
+    [
+     37.9,
+     -78.9,
+     30.1
+    ]
+   ],
+   "rings": 3,
+   "depthsMm": [
+    6.0,
+    -12.0,
+    -30.0,
+    -36.0
+   ],
+   "follow": [
+    1.0,
+    0.9,
+    0.75,
+    0.7
+   ],
+   "upMm": [
+    12.0,
+    10.0,
+    2.0
+   ],
+   "downMm": [
+    7.0,
+    6.0,
+    0.0
+   ],
+   "wide": [
+    1.08,
+    0.95,
+    0.6
+   ],
+   "pointsAdded": 125,
+   "trianglesAdded": 217,
+   "firstTriangle": 7785,
+   "bagBoxMm": [
+    [
+     -39.4,
+     -104.9,
+     -36.0
+    ],
+    [
+     40.8,
+     -67.0,
+     30.1
+    ]
+   ]
+  },
+  "lining": {
+   "triangles": 245,
+   "pointsOfTheLiningOnly": 144,
+   "keptAsTheyWere": 11,
+   "fullyDark": 125,
+   "deepestAlongTheLiningMm": 64.8,
+   "notReachedFromTheSkin": 0,
+   "meanColourTimesPictureBefore": [
+    0.5712,
+    0.2101,
+    0.1905
+   ],
+   "after": [
+    0.0804,
+    0.0247,
+    0.0236
+   ]
+  },
+  "parts": {
+   "draw": "mouth",
+   "points": 174,
+   "of": 868,
+   "timesAtTheFront": 0.22,
+   "timesAtTheRear": 0.04,
+   "frontMm": 14.0,
+   "rearMm": 4.0,
+   "meanColourBefore": [
+    0.3345,
+    0.0899,
+    0.0805
+   ],
+   "after": [
+    0.0397,
+    0.0105,
+    0.0094
+   ]
+  },
+  "bytes": 3037660,
+  "sha256": "a6e1c42756704c7aa1c0a6d23c53a0f2d0eda8b81868fba788b7861e1ed6e229",
+  "headDraw": {
+   "points": 6033,
+   "triangles": 10555,
+   "liningTriangles": 1318
+  }
  }
 }

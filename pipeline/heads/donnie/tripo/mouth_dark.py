@@ -34,7 +34,7 @@ ap = argparse.ArgumentParser(); ap.add_argument('--glb', required=True); ap.add_
 ap.add_argument('--upto', type=int, help='the linings end before this triangle (what follows is hair); default: the draw\'s end'); ap.add_argument('--skip', default='', help='ranges of triangles from --own on that are seen skin, A:B[,..]'); ap.add_argument('--bag', action='store_true'); ap.add_argument('--parts')
 ap.add_argument('--box', default='-48,-128,-45,48,-60,45'); ap.add_argument('--depths', default='6,-12,-30,-36'); ap.add_argument('--follow', default='1,0.9,0.75,0.7'); ap.add_argument('--up', default='12,10,2'); ap.add_argument('--down', default='7,6,0')
 ap.add_argument('--wide', default='1.08,0.95,0.6'); ap.add_argument('--inside', default='0.030,0.007,0.007'); ap.add_argument('--keep', type=float, default=2.0); ap.add_argument('--dark', type=float, default=8.0)
-ap.add_argument('--parts-normal', default='', help='x,y,z: the normal the darkened parts turn to toward the rear'); ap.add_argument('--bag-normal', default='', help='x,y,z: every point of the bag takes this normal'); ap.add_argument('--tongue', type=float, default=0.45); ap.add_argument('--back', type=float, default=0.10); ap.add_argument('--front', type=float, default=12.0); ap.add_argument('--rear', type=float, default=-6.0)
+ap.add_argument('--lining-normal', default='', help='x,y,z: the normal the mouth\'s lining turns to as it goes dark'); ap.add_argument('--parts-normal', default='', help='x,y,z: the normal the darkened parts turn to toward the rear'); ap.add_argument('--bag-normal', default='', help='x,y,z: every point of the bag takes this normal'); ap.add_argument('--tongue', type=float, default=0.45); ap.add_argument('--back', type=float, default=0.10); ap.add_argument('--front', type=float, default=12.0); ap.add_argument('--rear', type=float, default=-6.0)
 a = ap.parse_args()
 J, B = glbedit.load(a.glb); m = glbedit.read(J, B, 'head'); U = 1000.0; P = np.asarray(m['P'], np.float64) * U; T = np.asarray(m['T']).reshape(-1, 3).copy(); N = np.asarray(m['N'], np.float64); UV = np.asarray(m['UV'], np.float64)
 C = np.asarray(m['C'], np.float64).copy(); S = np.asarray(m['S'], np.float64); part = None if m.get('part') is None else np.asarray(m['part']).copy()
@@ -107,6 +107,10 @@ dd = d[g[lp]]; dd[~np.isfinite(dd)] = 1e9; s_ = np.clip((dd - a.keep) / max(a.da
 if a.bag:      # the bag is dark whole, from its own copies of the rim's places on
     full = np.zeros(len(P), bool); full[base:] = True; s_[full[lp]] = 1.0
 tx = np.maximum(texel(UV[lp]), 1e-3); want = np.clip(inside / tx, 0, 1); C0 = C[lp, :3].copy(); C[lp, :3] = C0 * (1 - s_[:, None]) + want * s_[:, None]
+if a.lining_normal:      # as a lining's point goes dark its normal turns away from the lights over the man (the bag's own points were set above)
+    v_ = np.array([float(x) for x in a.lining_normal.split(',')]); v_ /= np.linalg.norm(v_); w_ = s_.copy()
+    if a.bag: w_[full[lp]] = 0.0
+    Nl = N[lp] * (1 - w_[:, None]) + v_ * w_[:, None]; Nl /= np.maximum(np.linalg.norm(Nl, axis=1, keepdims=True), 1e-9); keepN = N[lp].copy(); Nl[w_ <= 0] = keepN[w_ <= 0]; N[lp] = Nl
 rep['lining'] = dict(triangles=int(mouth_t.sum()), pointsOfTheLiningOnly=int(lp.sum()), keptAsTheyWere=int((s_ <= 0).sum()), fullyDark=int((s_ >= 1).sum()), deepestAlongTheLiningMm=round(float(dd[dd < 1e8].max()), 1) if (dd < 1e8).any() else None,
                      notReachedFromTheSkin=int((dd >= 1e8).sum()), meanColourTimesPictureBefore=(C0 * tx).mean(0).round(4).tolist(), after=(C[lp, :3] * tx).mean(0).round(4).tolist())
 m2 = dict(m); m2['P'] = (P / U).astype(np.float32); m2['N'] = N.astype(np.float32); m2['UV'] = UV.astype(np.float32); m2['C'] = C; m2['S'] = S; m2['T'] = T.reshape(-1).astype(np.asarray(m['T']).dtype if len(P) < 65536 else np.uint32)
