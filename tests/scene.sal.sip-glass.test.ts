@@ -408,4 +408,289 @@ describe("Call 253: Sal whiskey glass carried in holds.L during sip.1..3", () =>
       }
     });
   });
+
+  it("B1288 (3) & (4): sip hand hides neither eye from the seat at fills 0.80/0.50/0.35/0.20, and idle/non-sip left hand has 0 points > 2 mm inside standing glass", async () => {
+    await withPublicMen(async () => {
+      const fills = [0.8, 0.5, 0.35, 0.2] as const;
+      const seatCam = new THREE.PerspectiveCamera(18, 1, 0.05, 50);
+      seatCam.position.set(0, 1.25, 0.85);
+      seatCam.lookAt(0, 1.15, -0.68);
+      seatCam.updateMatrixWorld(true);
+      seatCam.updateProjectionMatrix();
+
+      const world = emptyWorld(config, 2);
+      setTable(world.things);
+      const glassThing = world.things.list.find((t) => t.id === "glass.Sal")!;
+      const gKind = kindOf("glass");
+      const gRad = gKind.size[0] / 2;
+      const gHalfH = gKind.size[1] / 2;
+
+      const v = new THREE.Vector3();
+      const ndc = new THREE.Vector3();
+      const eyeLNdc = new THREE.Vector3();
+      const eyeRNdc = new THREE.Vector3();
+
+      for (const tier of ["film", "rough"] as const) {
+        const root = new THREE.Group();
+        await builtSal({
+          site: "/",
+          files: { body: "public/assets/men/sal-body", head: "public/assets/men/sal-head" },
+          load: () => joinFromDisk(tier),
+        })(SAL, { tier, root } as never, { config } as never);
+        const man = builtState().man!;
+
+        // Collect left-hand skinned vertices (hand_L subtree, weight >= 0.35).
+        const handLNames = new Set<string>();
+        man.body.root.getObjectByName("hand_L")!.traverse((o) => {
+          if ((o as THREE.Bone).isBone) handLNames.add(o.name);
+        });
+        const handLMeshes: THREE.SkinnedMesh[] = [];
+        const handLVerts: { mesh: THREE.SkinnedMesh; i: number }[] = [];
+        man.body.root.traverse((o) => {
+          const m = o as THREE.SkinnedMesh;
+          if (!m.isSkinnedMesh) return;
+          const sk = m.skeleton;
+          const sw = m.geometry.getAttribute("skinWeight");
+          const si = m.geometry.getAttribute("skinIndex");
+          if (!sw || !si) return;
+          let added = false;
+          for (let i = 0; i < sw.count; i++) {
+            let w = 0;
+            for (let j = 0; j < 4; j++) {
+              const b = sk.bones[si.getComponent(i, j)];
+              if (b && handLNames.has(b.name)) w += sw.getComponent(i, j);
+            }
+            if (w >= 0.35) {
+              handLVerts.push({ mesh: m, i });
+              added = true;
+            }
+          }
+          if (added) handLMeshes.push(m);
+        });
+        expect(handLVerts.length, `${tier} left-hand vertices`).toBeGreaterThan(100);
+
+        // 1. B1288 (3): at peak sip across fills 0.80, 0.50, 0.35, 0.20, no left-hand vertex
+        // projects within 0.04 NDC (~10 px) of either eye (or occludes either eye in front of it).
+        const k = Math.max(1, Math.round(config.clock.tickHz / config.clock.puppetStepHz));
+        const tick = 400;
+        for (const fill of fills) {
+          glassThing.data.fill = fill;
+          glassThing.data.on = "hand";
+          world.men.Sal.action = "sip";
+          world.men.Sal.variant = 0;
+          world.men.Sal.actionSince = tick - 26 * k;
+          world.men.Sal.actionUntil = world.men.Sal.actionSince + 63 * k;
+          man.drawAt(world, tick, { play: { name: "sal.action.sip.1", step: 26 } });
+          man.root.updateMatrixWorld(true);
+          for (const m of handLMeshes) m.skeleton.update();
+
+          man.head.eyes.left!.getWorldPosition(v);
+          eyeLNdc.copy(v).project(seatCam);
+          man.head.eyes.right!.getWorldPosition(v);
+          eyeRNdc.copy(v).project(seatCam);
+
+          let minEyeNdc = Infinity;
+          for (const hv of handLVerts) {
+            hv.mesh.getVertexPosition(hv.i, v).applyMatrix4(hv.mesh.matrixWorld);
+            ndc.copy(v).project(seatCam);
+            const dL = Math.hypot(ndc.x - eyeLNdc.x, ndc.y - eyeLNdc.y);
+            const dR = Math.hypot(ndc.x - eyeRNdc.x, ndc.y - eyeRNdc.y);
+            if (dL < minEyeNdc) minEyeNdc = dL;
+            if (dR < minEyeNdc) minEyeNdc = dR;
+          }
+          expect(
+            minEyeNdc,
+            `${tier} fill=${fill.toFixed(2)} left-hand NDC distance to nearest eye (B1288 (3))`,
+          ).toBeGreaterThan(0.05);
+        }
+
+        // 2. B1288 (4): 0 left-hand vertices > 2 mm inside standing glass across idle & non-sip clips.
+        glassThing.data.fill = START_FILL.glass;
+        glassThing.data.on = "felt";
+        world.men.Sal.action = "idle";
+        world.men.Sal.variant = 0;
+        world.men.Sal.actionSince = 0;
+        world.men.Sal.actionUntil = 200;
+        const standingClips = [
+          "sal.action.idle-at-the-table.1",
+          "sal.action.idle-at-the-table.2",
+          "sal.action.idle-at-the-table.3",
+          "sal.action.idle-at-the-table.4",
+          "sal.action.idle-at-the-table.5",
+          "sal.action.idle-at-the-table.6",
+          "sal.action.deal.1",
+          "sal.action.look-at-his-cards.2",
+          "sal.action.fold.2",
+        ];
+        for (const name of standingClips) {
+          const clip = man.clips.get(name)!;
+          for (let s = 0; s < clip.steps; s++) {
+            man.drawAt(world, s * k, { play: { name, step: s } });
+            for (const m of handLMeshes) m.skeleton.update();
+            let deepest = 0;
+            for (const hv of handLVerts) {
+              hv.mesh.getVertexPosition(hv.i, v).applyMatrix4(hv.mesh.matrixWorld);
+              const inY = gHalfH - Math.abs(v.y - glassThing.p[1]);
+              if (inY <= 0.002) continue;
+              const inR = gRad - Math.hypot(v.x - glassThing.p[0], v.z - glassThing.p[2]);
+              if (inR <= 0.002) continue;
+              const d = Math.min(inR, inY);
+              if (d > deepest) deepest = d;
+            }
+            expect(
+              deepest,
+              `${tier} ${name}@${s} left-hand penetration inside standing glass (B1288 (4))`,
+            ).toBeLessThanOrEqual(0.002);
+          }
+        }
+        man.dispose();
+      }
+    });
+  }, 30000);
+
+  for (const tier of ["film", "rough"] as const) {
+    it(`B1328 (2) [${tier}]: forearm_L + cuff + 16 left-hand bones have 0 steps > 2 mm inside standing glass across all 143 clips, and pot/deck grabs keep their places`, async () => {
+      await withPublicMen(async () => {
+        const glassKind = kindOf("glass");
+        const gRad = glassKind.size[0] / 2;
+        const gHalfH = glassKind.size[1] / 2;
+        const k = 4;
+        const LEFT_ARM_BONES = new Set([
+          "forearm_L",
+          "hand_L",
+          "index_1_L", "index_2_L", "index_3_L",
+          "little_1_L", "little_2_L", "little_3_L",
+          "middle_1_L", "middle_2_L", "middle_3_L",
+          "ring_1_L", "ring_2_L", "ring_3_L",
+          "thumb_1_L", "thumb_2_L", "thumb_3_L",
+        ]);
+
+        const world = emptyWorld(config, 2);
+        setTable(world.things);
+        const glassThing = world.things.list.find((t) => t.id === "glass.Sal")!;
+        glassThing.where = "table";
+        glassThing.data.on = "felt";
+        glassThing.data.fill = START_FILL.glass;
+        world.men.Sal.action = "idle";
+        world.men.Sal.variant = 0;
+        world.men.Sal.actionSince = 0;
+        world.men.Sal.actionUntil = 400;
+
+        const root = new THREE.Group();
+        await builtSal({
+          site: "/",
+          files: { body: "public/assets/men/sal-body", head: "public/assets/men/sal-head" },
+          load: () => joinFromDisk(tier),
+        })(SAL, { tier, root } as never, { config } as never);
+        const man = builtState().man!;
+        const armMeshes: THREE.SkinnedMesh[] = [];
+        const armVerts: { mesh: THREE.SkinnedMesh; i: number }[] = [];
+        man.root.traverse((o) => {
+          const m = o as THREE.SkinnedMesh;
+          if (!m.isSkinnedMesh || !m.skeleton) return;
+          const idx = m.geometry.getAttribute("skinIndex");
+          const wt = m.geometry.getAttribute("skinWeight");
+          if (!idx || !wt) return;
+          const bones = m.skeleton.bones;
+          let added = false;
+          for (let i = 0; i < idx.count; i++) {
+            let wSum = 0;
+            for (let j = 0; j < 4; j++) {
+              const bName = bones[idx.getComponent(i, j)]?.name ?? "";
+              if (LEFT_ARM_BONES.has(bName)) wSum += wt.getComponent(i, j);
+            }
+            if (wSum > 0.01) {
+              armVerts.push({ mesh: m, i });
+              added = true;
+            }
+          }
+          if (added) armMeshes.push(m);
+        });
+
+        glassThing.data.on = "felt";
+
+        const v = new THREE.Vector3();
+        const foreP = new THREE.Vector3();
+        const handP = new THREE.Vector3();
+        const foreBone = man.body.root.getObjectByName("forearm_L")!;
+        const handBone = man.body.root.getObjectByName("hand_L")!;
+        let checkedSteps = 0;
+        let badSteps = 0;
+        let worstMm = 0;
+        let worstTag = "";
+        for (const [name, clip] of man.clips) {
+          const sipRow = salSipGlassRow({ name, step: 0, as: "PLAYS" }, clip.steps);
+          for (let s = 0; s < clip.steps; s++) {
+            if (sipRow && s > sipRow.grab && s < sipRow.back) continue;
+            checkedSteps++;
+            man.drawAt(world, s * k, { play: { name, step: s } });
+            // Exact geometric broad-phase: if forearm_L and hand_L are both > 0.28 m from glass.Sal
+            // (and their segment midpoint is > 0.28 m), no vertex of forearm_L/hand_L/fingers can reach r=0.039 m.
+            foreBone.getWorldPosition(foreP);
+            handBone.getWorldPosition(handP);
+            const gx = glassThing.p[0], gy = glassThing.p[1], gz = glassThing.p[2];
+            const dFore = Math.hypot(foreP.x - gx, foreP.y - gy, foreP.z - gz);
+            const dHand = Math.hypot(handP.x - gx, handP.y - gy, handP.z - gz);
+            const dMid = Math.hypot((foreP.x + handP.x) * 0.5 - gx, (foreP.y + handP.y) * 0.5 - gy, (foreP.z + handP.z) * 0.5 - gz);
+            if (dFore > 0.28 && dHand > 0.28 && dMid > 0.28) continue;
+            for (const m of armMeshes) m.skeleton.update();
+            let deepest = 0;
+            for (const av of armVerts) {
+              av.mesh.getVertexPosition(av.i, v).applyMatrix4(av.mesh.matrixWorld);
+              const inY = gHalfH - Math.abs(v.y - glassThing.p[1]);
+              if (inY <= 0.002) continue;
+              const inR = gRad - Math.hypot(v.x - glassThing.p[0], v.z - glassThing.p[2]);
+              if (inR <= 0.002) continue;
+              const d = Math.min(inR, inY);
+              if (d > deepest) deepest = d;
+            }
+            if (deepest > 0.002) {
+              badSteps++;
+              const mm = deepest * 1000;
+              if (mm > worstMm) {
+                worstMm = mm;
+                worstTag = `${name}@${s}`;
+              }
+            }
+          }
+        }
+        expect(
+          badSteps,
+          `${tier} B1328 (2) forearm_L + cuff + hand steps > 2 mm inside standing glass (checked=${checkedSteps}, worst=${worstMm.toFixed(2)}mm at ${worstTag})`,
+        ).toBe(0);
+
+        // Verify pot & deck grab poses keep their exact holds.L places (<= 0.5 mm drift vs no-glass felt).
+        const grabChecks: readonly [string, number][] = [
+          ["sal.action.pull-in-the-pot.1", 5],
+          ["sal.action.pull-in-the-pot.1", 12],
+          ["sal.action.pull-in-the-pot.2", 5],
+          ["sal.action.pull-in-the-pot.3", 5],
+          ["sal.action.push-the-pot.1", 10],
+          ["sal.action.push-the-pot.2", 19],
+          ["sal.action.push-the-pot.3", 10],
+          ["sal.action.deal.1", 31],
+          ["sal.action.deal.2", 36],
+          ["sal.action.deal.3", 28],
+          ["sal.action.shuffle.1", 8],
+        ];
+        const pWithGlass = new THREE.Vector3();
+        const pNoGlass = new THREE.Vector3();
+        for (const [name, step] of grabChecks) {
+          if (!man.clips.has(name)) continue;
+          glassThing.data.on = "felt";
+          man.drawAt(world, step * k, { play: { name, step } });
+          man.body.holds.L.getWorldPosition(pWithGlass);
+          glassThing.data.on = "hand";
+          man.drawAt(world, step * k, { play: { name, step } });
+          man.body.holds.L.getWorldPosition(pNoGlass);
+          const driftMm = pWithGlass.distanceTo(pNoGlass) * 1000;
+          expect(
+            driftMm,
+            `${tier} ${name}@${step} pot/deck grab holds.L drift (mm)`,
+          ).toBeLessThanOrEqual(0.5);
+        }
+        man.dispose();
+      });
+    });
+  }
 });
