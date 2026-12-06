@@ -380,9 +380,11 @@ describe("Shop Pass 15: GPU resource disposal audit", () => {
       prevSnap = collectResources(curGroup);
       // By tier (B605, B656): the rough tier has one picture more, the shop's small picture of roughness and
       // metalness (`shop.rough-table`); the film tier's are the nine. Each is disposed of once on the rebuild.
+      // Step B of the one shape (B1562): a second more on the rough tier, the dice's faces as the one shape of
+      // the things at rest reads them (`shop.things.still.faces`).
       expect(picturesOf(curGroup)).toEqual(picturesWithAllBought(tiers[i]));
       expect(prevSnap.textures.size).toBe(picturesWithAllBought(tiers[i]).length);
-      expect(picturesWithAllBought("rough").length).toBe(PICTURES_WITH_ALL_BOUGHT.length + 1);
+      expect(picturesWithAllBought("rough").length).toBe(PICTURES_WITH_ALL_BOUGHT.length + 2);
     }
 
     // Final teardown via shopSystem.dispose() (idempotent).
