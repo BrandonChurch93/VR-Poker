@@ -1,0 +1,43 @@
+{
+ "file": "rough.front.png",
+ "view": "front",
+ "turnDeg": 0.0,
+ "drawn": "donnie-head.rough.glb",
+ "drawnSha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+ "points": 7752,
+ "triangles": 13729,
+ "placedForTheCamera": null,
+ "commit": "b996d111a6faec79d9dfd5382b936233894fc824",
+ "changes": 0,
+ "commitLabel": "b996d111a6faec79d9dfd5382b936233894fc824",
+ "engine": "CYCLES",
+ "samples": 48,
+ "blender": "5.3.0",
+ "camera": {
+  "kind": "orthographic",
+  "frameMm": [
+   140.0,
+   50.0
+  ],
+  "centreMm": [
+   0.0,
+   0.0
+  ],
+  "px": [
+   1120,
+   400
+  ],
+  "turnsAboutMmBehindTheEyes": 80.0
+ },
+ "light": {
+  "sky": 1.0,
+  "skyColour": [
+   1,
+   1,
+   1
+  ],
+  "lamps": 0,
+  "note": "the sky alone, even from every side; no lamp, no neon, no backdrop; view transform Standard"
+ },
+ "addedToTheFile": "nothing"
+}

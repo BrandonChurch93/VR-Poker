@@ -1,0 +1,156 @@
+{
+ "tool": "iris_read.py",
+ "how": "In each frame, about each eye's middle (the middle of his painted dark disc, the same place for every frame): the iris's level is the middle luma within\n--core-mm of the middle, the white's level the middle luma in two boxes left and right of the iris; a pixel is iris when its luma is under half-way between\nthe two. The width is the longest run of iris pixels along a row, over the rows within --rows-mm of the middle. The darkness is the mean luma (0 to 255,\nRec. 709 weights on the picture's own values) over the iris pixels within 0.8 of the half width from the middle, and 1 minus it over 255.",
+ "frames": {
+  "his": {
+   "file": "his.front.png",
+   "pxAMm": 8.0,
+   "commit": "80c566f238f9031a6359a164a438ec62d813651d",
+   "drawnSha256": "dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03",
+   "eyes": {
+    "left": {
+     "irisLevelLuma": 67.3,
+     "whiteLevelLuma": 205.5,
+     "halfWayLuma": 136.4,
+     "widthPx": 156,
+     "widthMm": 19.5,
+     "widestRowMmOverTheMiddle": 0.67,
+     "meanLuma255": 62.6,
+     "darkness": 0.7544,
+     "meanColour255": [
+      76.8,
+      58.4,
+      62.8
+     ],
+     "pixelsRead": 12196
+    },
+    "right": {
+     "irisLevelLuma": 68.0,
+     "whiteLevelLuma": 193.6,
+     "halfWayLuma": 130.8,
+     "widthPx": 156,
+     "widthMm": 19.5,
+     "widestRowMmOverTheMiddle": 0.14,
+     "meanLuma255": 62.5,
+     "darkness": 0.7549,
+     "meanColour255": [
+      78.6,
+      57.6,
+      63.4
+     ],
+     "pixelsRead": 11943
+    }
+   }
+  },
+  "film": {
+   "file": "film.front.png",
+   "pxAMm": 8.0,
+   "commit": "b996d111a6faec79d9dfd5382b936233894fc824",
+   "drawnSha256": "1c5b7af09e82f50cf2d40f7312614650077b76c165d8cef0812d73a5e553e6eb",
+   "eyes": {
+    "left": {
+     "irisLevelLuma": 67.3,
+     "whiteLevelLuma": 210.4,
+     "halfWayLuma": 138.8,
+     "widthPx": 146,
+     "widthMm": 18.25,
+     "widestRowMmOverTheMiddle": 2.17,
+     "meanLuma255": 64.7,
+     "darkness": 0.7463,
+     "meanColour255": [
+      77.3,
+      60.9,
+      65.6
+     ],
+     "pixelsRead": 10713
+    },
+    "right": {
+     "irisLevelLuma": 68.3,
+     "whiteLevelLuma": 190.9,
+     "halfWayLuma": 129.6,
+     "widthPx": 145,
+     "widthMm": 18.12,
+     "widestRowMmOverTheMiddle": 0.52,
+     "meanLuma255": 65.3,
+     "darkness": 0.7438,
+     "meanColour255": [
+      80.1,
+      60.8,
+      66.9
+     ],
+     "pixelsRead": 10517
+    }
+   }
+  },
+  "rough": {
+   "file": "rough.front.png",
+   "pxAMm": 8.0,
+   "commit": "b996d111a6faec79d9dfd5382b936233894fc824",
+   "drawnSha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+   "eyes": {
+    "left": {
+     "irisLevelLuma": 66.3,
+     "whiteLevelLuma": 205.1,
+     "halfWayLuma": 135.7,
+     "widthPx": 146,
+     "widthMm": 18.25,
+     "widestRowMmOverTheMiddle": 1.3,
+     "meanLuma255": 64.5,
+     "darkness": 0.7472,
+     "meanColour255": [
+      76.8,
+      60.7,
+      65.3
+     ],
+     "pixelsRead": 10713
+    },
+    "right": {
+     "irisLevelLuma": 68.0,
+     "whiteLevelLuma": 189.7,
+     "halfWayLuma": 128.8,
+     "widthPx": 145,
+     "widthMm": 18.12,
+     "widestRowMmOverTheMiddle": 0.39,
+     "meanLuma255": 66.0,
+     "darkness": 0.7411,
+     "meanColour255": [
+      81.0,
+      61.5,
+      67.0
+     ],
+     "pixelsRead": 10562
+    }
+   }
+  }
+ },
+ "againstHis": {
+  "film": {
+   "left": {
+    "widthOverHis": 0.936,
+    "meanLumaOverHis": 1.034,
+    "darknessOverHis": 0.989,
+    "whiteLevelOverHis": 1.024
+   },
+   "right": {
+    "widthOverHis": 0.929,
+    "meanLumaOverHis": 1.045,
+    "darknessOverHis": 0.985,
+    "whiteLevelOverHis": 0.986
+   }
+  },
+  "rough": {
+   "left": {
+    "widthOverHis": 0.936,
+    "meanLumaOverHis": 1.03,
+    "darknessOverHis": 0.99,
+    "whiteLevelOverHis": 0.998
+   },
+   "right": {
+    "widthOverHis": 0.929,
+    "meanLumaOverHis": 1.056,
+    "darknessOverHis": 0.982,
+    "whiteLevelOverHis": 0.98
+   }
+  }
+ }
+}
