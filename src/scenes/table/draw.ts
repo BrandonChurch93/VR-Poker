@@ -18,6 +18,21 @@ import { levelLiquidOf, levelLiquidRoom } from "./level";
 import { rankingCardTexture } from "../../ui/words3d";
 import { forInstances, instancesOf, type Instances } from "../../core/instances";
 import { CARD_UV_OFFSET_ATTR, cardAtlasOffset, cardFaceAtlasTexture, forCardFaces } from "./card-atlas";
+import * as worldLights from "../../world/lights";
+
+/**
+ * The light's own number for the held-card fill (the lead's B1244, 3): `HELD_CARD_FILL_UNIFORM` of
+ * src/world/lights.ts, which the light's builder writes on every frame from the lamp. It is read by its name
+ * from whatever that file exports: on a tree whose lights.ts has not got it yet (this branch, before
+ * agent/light-join is joined) the fill is (0, 0, 0), and the shader's own gate then adds nothing to a pixel.
+ */
+const HELD_CARD_FILL_NAME: string = "HELD_CARD_FILL_UNIFORM";
+const HELD_CARD_FILL_UNIFORM: { value: THREE.Vector3 } =
+  (worldLights as unknown as Record<string, { value: THREE.Vector3 } | undefined>)[HELD_CARD_FILL_NAME] ?? { value: new THREE.Vector3(0, 0, 0) };
+
+/** Per-instance card-state attribute for men's held-fan lighting (B1224 / B1236 (3)): 1=Sal, 2=Vince, 3=Donnie, 0=other. */
+export const CARD_HELD_SEAT_ATTR = "cardHeldSeat";
+export const CARD_HELD_SEAT_CODE: Readonly<Record<"Sal" | "Vince" | "Donnie", number>> = { Sal: 1, Vince: 2, Donnie: 3 };
 
 /** The two named views of the table, as numbers. The scene that owns the views registers them (see applyView). */
 export const VIEWS = { [VIEW_FROM_ABOVE.name]: VIEW_FROM_ABOVE, [VIEW_FROM_SEAT.name]: VIEW_FROM_SEAT } as const;
@@ -266,11 +281,25 @@ const arc = (radius: number, width: number, from: number, to: number, y: number)
 const forGlbCardAtlas = <M extends THREE.MeshStandardMaterial>(material: M): M => {
   const copy = material.clone() as M;
   copy.onBeforeCompile = (shader) => {
+    shader.uniforms.uHeldCardFill = HELD_CARD_FILL_UNIFORM;
     shader.vertexShader = shader.vertexShader
-      .replace("void main() {", `attribute vec2 ${CARD_UV_OFFSET_ATTR};\nvarying vec2 vCardUvOff;\nvoid main() {`)
-      .replace("#include <uv_vertex>", `#include <uv_vertex>\nvCardUvOff = ${CARD_UV_OFFSET_ATTR};`);
+      .replace(
+        "void main() {",
+        `attribute vec2 ${CARD_UV_OFFSET_ATTR};\nattribute float ${CARD_HELD_SEAT_ATTR};\nvarying vec2 vCardUvOff;\nvarying float vCardHeldSeat;\nvarying vec3 vCardWorldPos;\nvarying vec3 vCardWorldNormal;\nvoid main() {`,
+      )
+      .replace(
+        "#include <uv_vertex>",
+        `#include <uv_vertex>\nvCardUvOff = ${CARD_UV_OFFSET_ATTR};\nvCardHeldSeat = ${CARD_HELD_SEAT_ATTR};`,
+      )
+      .replace(
+        "#include <begin_vertex>",
+        `#include <begin_vertex>\nvec4 hcWorldPos = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\n  hcWorldPos = instanceMatrix * hcWorldPos;\n#endif\nhcWorldPos = modelMatrix * hcWorldPos;\nvCardWorldPos = hcWorldPos.xyz;\nvec3 hcWorldNorm = objectNormal;\n#ifdef USE_INSTANCING\n  hcWorldNorm = mat3(instanceMatrix) * hcWorldNorm;\n#endif\nvCardWorldNormal = normalize(mat3(modelMatrix) * hcWorldNorm);`,
+      );
     shader.fragmentShader = shader.fragmentShader
-      .replace("void main() {", "varying vec2 vCardUvOff;\nvoid main() {")
+      .replace(
+        "void main() {",
+        "varying vec2 vCardUvOff;\nvarying float vCardHeldSeat;\nvarying vec3 vCardWorldPos;\nvarying vec3 vCardWorldNormal;\nuniform vec3 uHeldCardFill;\nvoid main() {",
+      )
       .replace(
         "#include <map_fragment>",
         `#ifdef USE_MAP
@@ -281,9 +310,24 @@ const forGlbCardAtlas = <M extends THREE.MeshStandardMaterial>(material: M): M =
           vec4 sampledDiffuseColor = texture2D( map, cardUv );
           diffuseColor *= sampledDiffuseColor;
         #endif`,
+      )
+      .replace(
+        "#include <lights_fragment_end>",
+        `#include <lights_fragment_end>
+        {
+          if (vCardHeldSeat > 0.5 && dot(uHeldCardFill, vec3(1.0)) > 0.0001) {
+            vec3 hcN = normalize(vCardWorldNormal) * (gl_FrontFacing ? 1.0 : -1.0);
+            vec3 hcSrc = vec3(0.0, 1.27, 0.25);
+            if (vCardHeldSeat > 1.5 && vCardHeldSeat < 2.5) hcSrc = vec3(0.25, 1.27, 0.0);
+            else if (vCardHeldSeat > 2.5) hcSrc = vec3(-0.25, 1.27, 0.0);
+            vec3 hcL = normalize(hcSrc - vCardWorldPos);
+            float hcNdotL = max(dot(hcN, hcL), 0.0);
+            reflectedLight.directDiffuse += diffuseColor.rgb * (uHeldCardFill * hcNdotL * 0.318309886);
+          }
+        }`,
       );
   };
-  copy.customProgramCacheKey = () => "table/glb-card-atlas-v1";
+  copy.customProgramCacheKey = () => "table/glb-card-atlas-v2-held-cards";
   return copy;
 };
 
@@ -1097,6 +1141,9 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
         const uvAttr = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(52, initialRoom) * 2), 2);
         uvAttr.setUsage(THREE.DynamicDrawUsage);
         geom.setAttribute(CARD_UV_OFFSET_ATTR, uvAttr);
+        const heldAttr = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(52, initialRoom)), 1);
+        heldAttr.setUsage(THREE.DynamicDrawUsage);
+        geom.setAttribute(CARD_HELD_SEAT_ATTR, heldAttr);
       }
       m = instancesOf({ name, geometry: geom, material: mat, room: initialRoom, scene: stage.scene });
       ownedInstancedMeshes.add(m.mesh);
@@ -1125,7 +1172,10 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       // Which thing each row is, this frame: the picture's own record of what it drew where.
       m.mesh.userData.rows = [] as string[];
       m.mesh.userData.place = m.place;
-      if (name === "every card") m.mesh.userData.cardIndices = [] as number[];
+      if (name === "every card") {
+        m.mesh.userData.cardIndices = [] as number[];
+        m.mesh.userData.cardHeldSeats = [] as number[];
+      }
       root.add(m.mesh);
       if (!isGlbProp) flagOrFail(m.mesh, part, name);
       many.set(name, m);
@@ -1373,6 +1423,8 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       (m.mesh.userData.rows as string[]).length = 0;
       const indices = m.mesh.userData.cardIndices as number[] | undefined;
       if (indices) indices.length = 0;
+      const heldSeats = m.mesh.userData.cardHeldSeats as number[] | undefined;
+      if (heldSeats) heldSeats.length = 0;
     }
     const list = world?.things?.list;
     if (!Array.isArray(list)) {
@@ -1381,6 +1433,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     }
     // Whole-game join: the table's draw loop (blender-table) and the men's prop poses meet here; both kept.
     const salPropPoses = new Map<string, Pose>();
+    const manHeldSeat = new Map<string, number>();
     const builtSal = builtState().man;
     // The men's cards (B505: the table's instances are the game's cards, so they are what a man holds). One reading
     // for the three men: the cards of a built man's fan stand in his left hold, fanned in the frame `fanAt` makes of
@@ -1464,7 +1517,11 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       now();
       const holdL = readHoldLPose(man.body.holds.L as THREE.Object3D);
       const hold = fanAt(holdL);
+      const seatCode = CARD_HELD_SEAT_CODE[name];
       fan.forEach((t, i) => {
+        // The light's held-card fill (B1244, 3) is for a card that is in his hand: one on its way between his
+        // row and his hand (a share under 1) reads 0, as a card that lies in his row does.
+        if (shares[i]! >= 1) manHeldSeat.set(t.id, seatCode);
         // A card on its way down is the card of the fan it was when it was laid (cards.ts, layFanOnItsWay).
         const was = !inFan(t) && typeof t.data.fanI === "number" && typeof t.data.fanN === "number" && t.data.fanN >= 1;
         const inHand = was ? fanCardPose(hold, Number(t.data.fanI), Number(t.data.fanN)) : fanCardPose(hold, i, fan.length);
@@ -1571,6 +1628,18 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
           const [uOff, vOff] = cardAtlasOffset(cardIdx);
           uvAttr.setXY(row, uOff, vOff);
           uvAttr.needsUpdate = true;
+          const heldCode = manHeldSeat.get(t.id) ?? 0;
+          (m.mesh.userData.cardHeldSeats as number[])[row] = heldCode;
+          let heldAttr = m.mesh.geometry.getAttribute(CARD_HELD_SEAT_ATTR) as THREE.InstancedBufferAttribute | undefined;
+          if (!heldAttr || row >= heldAttr.count) {
+            const grownH = new Float32Array(Math.max(row + 1, heldAttr ? heldAttr.count * 2 : 52));
+            if (heldAttr) grownH.set(heldAttr.array as Float32Array);
+            heldAttr = new THREE.InstancedBufferAttribute(grownH, 1);
+            heldAttr.setUsage(THREE.DynamicDrawUsage);
+            m.mesh.geometry.setAttribute(CARD_HELD_SEAT_ATTR, heldAttr);
+          }
+          heldAttr.setX(row, heldCode);
+          heldAttr.needsUpdate = true;
         }
       }
       if (!holdsLiquid(t)) continue;
