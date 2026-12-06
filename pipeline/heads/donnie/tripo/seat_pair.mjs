@@ -22,8 +22,9 @@
 // --eyes-at-rest: the turn the game's look gives the two eyeballs at that frame is dropped while the still is drawn: each ball is stood at
 // its node's own turn in the head file and what src/faces/head.ts writes to it while the still is drawn (the look's turn times the rest
 // turn) is dropped, so the balls stand as the file has them, as his file's painted eyes do. Each record carries the turn of each ball from its node's own axes as it was drawn, in degrees.
-// --page-eye-look: the eyeLook shapes the page itself sets on the head at that frame (src/faces/live.ts eyeShapes: the lids follow the turn
-// of the ball through them) are LEFT as the page set them unless the face names them. WITHOUT this flag every shape the face does not name
+// --page-eye-look: every shape whose name begins with "eye" that the page itself sets on the head at that frame (the eyeLook shapes of
+// src/faces/live.ts eyeShapes, by which the lids follow the turn of the ball, and the blink, squint and wide) is LEFT as the page set it
+// unless the face names it. WITHOUT this flag every shape the face does not name
 // is 0 while the still is drawn, the eyeLook shapes among them, so the lids stand as at rest while the balls are turned by the look: such a
 // still is not the page's own eye. Each record carries the eye shapes the page had set at that frame and the ones the still was drawn with.
 // --balls-down DEG: each ball's turn downward (about its own +x after the rest turn, as src/faces/head.ts turns it) is held to DEG degrees
@@ -151,7 +152,7 @@ try {
         if (eyesAtRest) for (const b of balls) { const q = (ballRest && ballRest[b.name]) || [0, 0, 0, 1]; b.quaternion.set(q[0], q[1], q[2], q[3]); b.quaternion.copy = function () { return this; }; b.quaternion.multiply = function () { return this; }; }
         const meshes = []; mount.traverse((o) => { if (o.isMesh && o.visible) meshes.push(o); });
         const kept = meshes.map((m) => (m.morphTargetInfluences ? m.morphTargetInfluences.slice() : null)); const set = {}; const names = new Set(); const drawnEyeShapes = {};
-        for (const m of meshes) if (m.morphTargetDictionary) for (const [k, i] of Object.entries(m.morphTargetDictionary)) { names.add(k); m.morphTargetInfluences[i] = shapes[k] ?? (pageEyeLook && k.startsWith("eyeLook") ? m.morphTargetInfluences[i] : 0); if (shapes[k]) set[k] = (set[k] ?? 0) + 1; if (k.startsWith("eye") && m.morphTargetInfluences[i]) drawnEyeShapes[k] = +m.morphTargetInfluences[i].toFixed(4); }
+        for (const m of meshes) if (m.morphTargetDictionary) for (const [k, i] of Object.entries(m.morphTargetDictionary)) { names.add(k); m.morphTargetInfluences[i] = shapes[k] ?? (pageEyeLook && k.startsWith("eye") ? m.morphTargetInfluences[i] : 0); if (shapes[k]) set[k] = (set[k] ?? 0) + 1; if (k.startsWith("eye") && m.morphTargetInfluences[i]) drawnEyeShapes[k] = +m.morphTargetInfluences[i].toFixed(4); }
         const real = meshes.map((m) => m.morphTargetInfluences);
         meshes.forEach((m) => { if (m.morphTargetInfluences) m.morphTargetInfluences = new Proxy(m.morphTargetInfluences, { set: () => true }); });
         const url = window.vrPoker.still("eyes", 33);
