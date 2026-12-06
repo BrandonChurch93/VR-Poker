@@ -61,6 +61,17 @@
 // width. The pins of ea0dbaac (Vince 0.2518 / 0.2487 / 0.2487, Donnie 0.2460 / 0.2557 / 0.2607) are the joined
 // tree's with these men's files only up to 2d0589f9; with aceca511's they read the six below, so in a merge of the
 // two this file is taken whole.
+//
+// THE PINS ON THE BATCH'S TREE b73fe7e3 (the lead's ruling B1369 (2), Dec 6, 2026). MEASURED on the joiner's
+// agent/whole-game-scratch-next6 b73fe7e3 with the pins above it, 1:15 to 1:19 AM MT, silent lengths (the test reads
+// no list): four of the six read their pins to four places (Vince 0.2518 / 0.2341 / 0.2411, Donnie seed 3 0.2597,
+// same ticks, same actions); two of Donnie's moved, old pin -> read: seed 2 0.2460 (tick 44,756, lean back, a cut)
+// -> 0.2657 (tick 54,028, show his cards, line A9.11), seed 1987 0.2557 (tick 37,152, idle) -> 0.2658 (tick 62,244,
+// show his cards, line A9.11). At tick 54,028 of seed 2 his head's mount goes from yaw -107.10 pitch 19.45 to yaw
+// -100.85 pitch 33.56 degrees in the one drawn step, on the look "cards" (MEASURED, one walk of the night to that
+// tick). WHAT MOVED THEM: UNKNOWN when this was written; the joiner reads it among the heads' merges 9 to 11, the
+// table's a5054a17 and the light's 69c071a8. The bar 0.30 rad is asserted first and does not move; the width stays
+// 0.005 rad.
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
@@ -83,7 +94,7 @@ const PIN_WIDTH_RAD = 0.005;
 /** What the two held men read today, radians, seeds 2 / 1987 / 3 (B734 (2)). */
 const TODAY: Record<"Vince" | "Donnie", Record<number, number>> = {
   Vince: { 2: 0.2518, 1987: 0.2341, 3: 0.2411 },
-  Donnie: { 2: 0.246, 1987: 0.2557, 3: 0.2597 },
+  Donnie: { 2: 0.2657, 1987: 0.2658, 3: 0.2597 },
 };
 
 const k = config.clock.tickHz / config.clock.puppetStepHz;
