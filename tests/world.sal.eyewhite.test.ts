@@ -1,0 +1,86 @@
+// B1404 (3): lamp-scaled sclera fill on Sal's eye materials (clay_eye_atlas on rough, clay_eye.001 on film).
+// Zero new draws, zero new lights; scales by lamp and drops to 0 when the lamp is out;
+// holds the eye specular catchlight untouched via wSpecHold.
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import type { FrameInfo } from "../src/core/world";
+import {
+  buildLights,
+  injectEyePointShader,
+  SAL_EYE_SCLERA_FILL_FILM,
+  SAL_EYE_SCLERA_FILL_ROUGH,
+  type LightsNow,
+} from "../src/world/lights";
+
+const frame = (tier: "rough" | "film"): FrameInfo => ({
+  tick: 33,
+  shutter: 0,
+  next: null,
+  frame: 0,
+  seed: 1987,
+  tier,
+  diagnostic: "none",
+  captions: false,
+});
+
+const lightsNow = (lamp: number): LightsNow => ({
+  lamp,
+  neon: 1,
+  bulb: [0, 1.61, 0],
+  pivot: [0, 2.4, 0],
+});
+
+const DUMMY_FRAG = `#include <lights_pars_begin>\n#include <lights_fragment_end>\n`;
+
+describe("B1404 (3) Sal eye sclera fill (both tiers)", () => {
+  it("injects uEyeLamp sclera fill with specular catchlight hold (wSpecHold) and lamp gate", () => {
+    const cfg = { cornea: 0.45, roughness: 0.14, strength: 1.5, salBias: [0, 0] as const };
+    const roughShader = injectEyePointShader(DUMMY_FRAG, cfg, [0, 0], SAL_EYE_SCLERA_FILL_ROUGH);
+    const filmShader = injectEyePointShader(DUMMY_FRAG, cfg, [0, 0], SAL_EYE_SCLERA_FILL_FILM);
+    for (const src of [roughShader, filmShader]) {
+      expect(src).toContain("uniform float uEyeLamp;");
+      expect(src).toContain("if ( uEyeLamp > 0.0 )");
+      expect(src).toContain("wSpecHold");
+      expect(src).toContain("smoothstep( 0.24, 0.38, diffuseColor.g )");
+    }
+  });
+
+  it("tags Sal's clay_eye_atlas (rough) and clay_eye.001 (film) with tier-matched sclera fill, leaves Donnie untagged, and drops to 0 when lamp is out", () => {
+    const root = new THREE.Group();
+    const salRoot = new THREE.Group();
+    salRoot.name = "sal.built";
+    const salRoughMat = new THREE.MeshStandardMaterial({ name: "clay_eye_atlas" });
+    const salFilmMat = new THREE.MeshStandardMaterial({ name: "clay_eye.001" });
+    const salEyeL = new THREE.Mesh(new THREE.SphereGeometry(0.01), salRoughMat);
+    salEyeL.name = "eyeball_L";
+    const salEyeR = new THREE.Mesh(new THREE.SphereGeometry(0.01), salFilmMat);
+    salEyeR.name = "eyeball_R";
+    salRoot.add(salEyeL, salEyeR);
+    root.add(salRoot);
+
+    const donnieRoot = new THREE.Group();
+    donnieRoot.name = "donnie.built";
+    const donnieEyeMat = new THREE.MeshStandardMaterial({ name: "donnie_clay_eye" });
+    const donnieEye = new THREE.Mesh(new THREE.SphereGeometry(0.01), donnieEyeMat);
+    donnieEye.name = "eyeball_R";
+    donnieRoot.add(donnieEye);
+    root.add(donnieRoot);
+
+    const lights = buildLights(root, [1.2, 2.0, -1.9]);
+    lights.set(lightsNow(1), frame("rough"));
+    expect(lights.eyePoint.uEyeLamp.value).toBe(1);
+
+    expect(salRoughMat.customProgramCacheKey?.()).toContain(
+      `.sf.${SAL_EYE_SCLERA_FILL_ROUGH[0].toFixed(3)}.${SAL_EYE_SCLERA_FILL_ROUGH[1].toFixed(3)}.${SAL_EYE_SCLERA_FILL_ROUGH[2].toFixed(3)}`,
+    );
+    expect(salFilmMat.customProgramCacheKey?.()).toContain(
+      `.sf.${SAL_EYE_SCLERA_FILL_FILM[0].toFixed(3)}.${SAL_EYE_SCLERA_FILL_FILM[1].toFixed(3)}.${SAL_EYE_SCLERA_FILL_FILM[2].toFixed(3)}`,
+    );
+    expect(donnieEyeMat.customProgramCacheKey?.()).not.toContain(".sf.");
+
+    lights.set(lightsNow(0.5), frame("film"));
+    expect(lights.eyePoint.uEyeLamp.value).toBeCloseTo(0.5, 5);
+    lights.set(lightsNow(0), frame("film"));
+    expect(lights.eyePoint.uEyeLamp.value).toBe(0);
+  });
+});

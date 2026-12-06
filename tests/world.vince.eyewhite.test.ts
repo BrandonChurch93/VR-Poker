@@ -33,7 +33,7 @@ describe("B1355 (4) / B1377 (6) Vince clay_eye sclera fill", () => {
     expect(withoutFill).not.toContain("uEyeLamp");
     expect(withFill).toContain("uniform float uEyeLamp;");
     expect(withFill).toContain("if ( uEyeLamp > 0.0 )");
-    expect(withFill).toContain("smoothstep( 0.18, 0.35, diffuseColor.g )");
+    expect(withFill).toContain("smoothstep( 0.24, 0.38, diffuseColor.g )");
   });
 
   it("tags only Vince's clay_eye with sclera fill (not iris/pupil, not Sal or Donnie), scales with lamp, and drops to 0 when lamp is out", () => {
