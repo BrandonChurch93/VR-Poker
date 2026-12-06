@@ -564,7 +564,7 @@ def lay(Hd, name):
         ix, d_ = Hd["tg"][Hd["names"].index("eyeBlink" + side)]
         held = np.zeros(len(P)); held[ix] = ramp(-np.einsum("nij,nj->ni", Js[ix], d_)[:, 1] / K["lidRise"]["upperLidHeldOverM"])
         for nm_ in ("eyeSquint", "cheekSquint"):
-            ang = K["lidRise"][nm_ + "M"] / R_new * w; ca, sa = np.cos(ang), np.sin(ang)
+            ang = K["lidRise"][nm_ + "M"] * K["lidRise"]["tierGain"][name] / R_new * w; ca, sa = np.cos(ang), np.sin(ang)
             e = np.zeros((len(P), 3)); e[:, 1] = v[:, 1] * ca + v[:, 2] * sa - v[:, 1]; e[:, 2] = -v[:, 1] * sa + v[:, 2] * ca - v[:, 2]
             lid_rise[nm_ + side] = e; lid_held[nm_ + side] = held
     for (ix, d_), nm_ in zip(Hd["tg"], Hd["names"]):

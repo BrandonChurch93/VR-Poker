@@ -324,6 +324,8 @@
    "note": "eyeSquint and cheekSquint turn the lower lid up round its eyeball's middle by this much where eyeSquint's own rise is largest (lead's B1069 (3) with the bar of B1097 (1): at the laugh's peak the gap at the ball's middle 0.33 to 0.45 of the iris's width, 0.55 to 0.70 of the closing from the lower lid); the field is evened 'evenings' times over the net; in both shapes the upper lid is held where it is, whole where the blink carries a point down by upperLidHeldOverM or more",
    "eyeSquintM": 0.0019,
    "cheekSquintM": 0.0024,
+   "tierGain": {"film": 1.0, "rough": 1.3},
+   "tierGainNote": "each tier's own multiple of the two rises (lead's B1163 (5)): the rough net is coarser, the evened field leaves its lower lid's edge 0.3 mm lower at the ball's middle than the film's and its upper lid 0.2 / 0.05 mm higher, so at eyeBlink 0.10 its gap stood at 0.453 / 0.462 of the iris's width over the bar's 0.45. MEASURED at 1.3: 0.428 / 0.437, the lower lid's share 0.697 / 0.679; 1.4 took the left share to 0.702, over 0.70. Film at 1.0 is the file as it was, byte for byte",
    "evenings": 8,
    "upperLidHeldOverM": 0.004,
    "eyeLookDownUpperLid": {
