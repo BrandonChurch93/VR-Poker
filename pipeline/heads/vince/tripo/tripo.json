@@ -778,6 +778,14 @@
    "drawRounds": 4,
    "sharedAmongShapesMovingItOverM": 0.001
   },
+  "cornerFollow": {
+   "note": "the lower lip beside a mouth corner goes with the corner as the jaw opens (fit_head.py corner_follow; lead's B1804 (2), the laugh's mouth corner): in each of these shapes every skin point within reachM of a corner at rest that the shape takes down past the corner takes the corner's own move and the share (its distance over reachM, to the power `power`) of what its own move differs by; lowerOverM is how far down past the corner a point's move must go for the whole change; rounds bounds the drawing together of edges that would tear by the head's own rule (shapeTornOverM, shapeTornOverOldM).",
+   "reachM": 0.024,
+   "power": 1.0,
+   "lowerOverM": 0.002,
+   "rounds": 3000,
+   "shapes": ["jawOpen"]
+  },
   "lowerRowLevel": {
    "note": "the lower row made level at rest (lead's B1568 (4): the pale lump low in the mouth beside the toothpick, which is the row's back teeth showing through the mouth's near corner at the laugh; F2 shows a level strip of front tops and no tooth at a corner): what of the row stands over a line keeps the share keep of that height. The line is the front tops' (the highest point of the row's front frontDepthM within middleHalfM of its middle) plus overFrontM; it falls by dropBackM between backFromM and backToM behind the row's front. Only the lower row's points move, only in y, only at rest.",
    "overFrontM": 0.0005,

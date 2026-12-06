@@ -1574,6 +1574,60 @@ def hole_down_a_column(Q, tri_s, c, dx):
     return float(ys[best[-1]] - ys[best[0]])
 
 
+def corner_follow(pos, tris, st_, part_, tg2, names, C):
+    """the lower lip beside a mouth corner goes with the corner as the jaw opens (lead's B1804 (2): the laugh's mouth corner).
+    MEASURED on the pair of a291090d at the laugh's peak (jawOpen 0.50), from the front: the opening stands 0.079 of its width
+    tall at 0.02 of its width from his left corner, 0.105 at 0.04 and 0.146 at 0.076, where F2's laugh reads 0.065 at 0.04 and
+    0.112 at 0.076: the lips part at once beside the corner and F2's part as a wedge. MEASURED cause, by each shape's share of
+    how far the lower lip's rim stands under the corner in that pose: at 8.3 mm from the corner at rest (5.1 mm in the pose) the
+    rim stands 17.0 mm under it, 7.5 mm of that from jawOpen at 0.5, 5.2 from mouthSmile (which lowers the upper lip's rim by
+    3.4 there, so parts the lips by 1.8), 1.2 from mouthLowerDown; in jawOpen at 1 the corner goes down 17.6 mm, the lower rim
+    2 mm from it 25 mm and 8 mm from it 33 mm, while the upper rim keeps within 2.4 mm of the corner out to 8 mm and within
+    10 mm out to 26 mm. So the lower lip leaves the corner within 8 mm and the upper lip over 26 mm and more. Here, in each
+    of C["shapes"], every skin point within reachM of a corner at rest that the shape takes DOWN past the corner takes the
+    corner's own move and the share (its distance from the corner over reachM, to the power of `power`) of what its own move
+    differs from the corner's by; a point the shape takes down past the corner by under lowerOverM takes the change by that
+    share, so the change begins without a step at the corner's own height. Then no edge may tear (lead's B1069): where an edge
+    of the skin would part by over shapeTornOverM and by over twice what it parted by before this step plus shapeTornOverOldM,
+    its two ends are drawn together until it does not (a point this step did not move stays). The corner's own move, and so
+    the mouth's width in every face, stays; nothing moves at rest; the smile's own shape is not changed (in a shut smile the
+    lips lie together and a lift of the lower lip there would pass it through the upper). Points at one place with one move
+    take one share, so a copy stays with its point. The lips' folds and the teeth's tuck are made after this and read the
+    shapes as this leaves them."""
+    n = len(pos); sk = part_ == 0; hidden = sk & (st_ == 2); showing = sk & (st_ == 0)
+    ts0 = tris[sk[tris].all(1)]; tf = ts0[hidden[ts0].any(1)]; on = np.zeros(n, dtype=bool); on[tf] = True; on &= showing; rim = np.where(on)[0]
+    rec = {"reachMm": round(C["reachM"] * 1e3, 2), "power": C["power"], "lowerOverMm": round(C["lowerOverM"] * 1e3, 2), "rimPoints": int(len(rim)), "shapes": {}}
+    for nm in C["shapes"]:
+        k = names.index(nm); was = np.zeros((n, 3)); was[tg2[k][0]] = tg2[k][1]
+        _, pl_ = np.unique(np.c_[np.round(pos, 7), np.round(was, 7)], axis=0, return_inverse=True); pl_ = pl_.ravel()
+        rep = np.full(int(pl_.max()) + 1, n, dtype=np.int64); np.minimum.at(rep, pl_, np.arange(n)); rep = rep[pl_]
+        ts = rep[ts0]; E = np.unique(np.sort(np.vstack([ts[:, [0, 1]], ts[:, [1, 2]], ts[:, [2, 0]]]), axis=1), axis=0); E = E[E[:, 0] != E[:, 1]]; e0, e1 = E[:, 0], E[:, 1]
+        D = was.copy(); srec = {"corners": {}}
+        for side, sgn in (("Left", 1.0), ("Right", -1.0)):
+            c = int(rim[np.argmax(sgn * pos[rim, 0])]); r = np.linalg.norm(pos - pos[c], axis=1); m = np.where(sk & (r < C["reachM"]))[0]
+            Ev = was[m] - was[c]; F = 1 - np.clip(-Ev[:, 1] / C["lowerOverM"], 0.0, 1.0) * (1 - np.clip(r[m] / C["reachM"], 0.0, 1.0) ** C["power"])
+            D[m] = was[c] + F[:, None] * Ev; assert np.abs(D[c] - was[c]).max() == 0
+            srec["corners"][side] = {"cornerAtMm": [round(float(v) * 1e3, 2) for v in pos[c]], "theCornersMoveMm": [round(float(v) * 1e3, 2) for v in was[c]], "skinPointsWithinReach": int(len(m)),
+                                     "ofThemChanged": int((np.abs(D[m] - was[m]).max(1) > 0).sum()), "ofThemBehindTheLips": int((hidden[m] & (np.abs(D[m] - was[m]).max(1) > 0)).sum())}
+        D = D[rep]; asked = D.copy(); still = np.abs(D - was).max(1) == 0
+        j0 = np.linalg.norm(was[e0] - was[e1], axis=1); lim = np.maximum(K["shapeTornOverM"], 2 * j0 + K["shapeTornOverOldM"]) - 2e-5
+        torn_asked = int((np.linalg.norm(D[e0] - D[e1], axis=1) > lim + 2e-5).sum()); rounds = 0
+        for rounds in range(C["rounds"]):
+            d = D[e0] - D[e1]; j = np.linalg.norm(d, axis=1); v = np.where(j > lim)[0]
+            if not len(v): break
+            cor = d[v] * ((j[v] - lim[v]) / j[v])[:, None]; fa = still[e0[v]]; fb = still[e1[v]]
+            wa = np.where(fa, 0.0, np.where(fb, 1.0, 0.5)); wb = np.where(fb, 0.0, np.where(fa, 1.0, 0.5))
+            acc = np.zeros((n, 3)); cnt = np.zeros(n); np.add.at(acc, e0[v], -cor * wa[:, None]); np.add.at(acc, e1[v], cor * wb[:, None]); np.add.at(cnt, e0[v], 1); np.add.at(cnt, e1[v], 1)
+            mv = cnt > 0; D[mv] += acc[mv] / cnt[mv][:, None]
+        D = D[rep]; D[still] = was[still]; j1 = np.linalg.norm(D[e0] - D[e1], axis=1)
+        ix2 = np.where(np.abs(D).max(1) > 0)[0]; tg2[k] = (ix2, D[ix2].astype(tg2[k][1].dtype))
+        srec.update({"aPointsMoveChangedAtMostMm": round(float(np.linalg.norm(D - was, axis=1).max()) * 1e3, 2), "edgesThatWouldHaveTornAsAsked": torn_asked, "roundsOfDrawingTogether": int(rounds),
+                     "aPointKeptShortOfTheAskedMoveByAtMostMm": round(float(np.linalg.norm(D - asked, axis=1).max()) * 1e3, 2),
+                     "edgesTornByIt": int(((j1 > K["shapeTornOverM"]) & (j1 > 2 * j0 + K["shapeTornOverOldM"])).sum()), "anEdgesPartingMostMmBeforeAndAfter": [round(float(j0.max() * 1e3), 2), round(float(j1.max() * 1e3), 2)]})
+        rec["shapes"][nm] = srec
+    return rec
+
+
 def lip_fold(pos, tris, st_, part_, tg2, names, C, laid=None, lower=False):
     """the upper lip's hidden fold out of the teeth's way once the lips part (lead's B1351 (3): the film's upper row seated under the
     lip with no gap above it; B1394 (3): the bar is read in the laugh's peak pose itself). The fold is the skin behind the lips on the
@@ -2229,6 +2283,10 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
         lower_row.update({"theRowsHighestPointOverItsFrontTopsMmAfter": round(float(pos[li, 1].max() - top) * 1e3, 2), "theBackTeethsTopsOverTheFrontTopsMmAfter": round(float(pos[li[back], 1].max() - top) * 1e3, 2),
                           "largestMoveMm": round(float((over * (1 - LR["keep"]))[up].max()) * 1e3, 2)})
         lap(f"{name} the lower row made level: " + json.dumps(lower_row))
+    corner = None
+    if K.get("cornerFollow"):
+        corner = corner_follow(pos, tris, st[src_of], part[src_of], tg2, nms, K["cornerFollow"])
+        lap(f"{name} the skin round the mouth's corners: " + json.dumps(corner))
     if K.get("lipFold"):
         fold = lip_fold(pos, tris, st[src_of], part[src_of], tg2, nms, K["lipFold"]); laid_ = fold.pop("_laid")
         lap(f"{name} the lips' fold: " + json.dumps(fold))
@@ -2299,6 +2357,8 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
         rec["teethTuck"] = teeth
     if lower_row:
         rec["lowerRowLevel"] = lower_row
+    if corner:
+        rec["cornerFollow"] = corner
     return {"behind": np.where((part[src_of] == 0) & (st[src_of] == 2))[0], "pos": pos, "nrm": NRM, "tan": TAN, "uv": UV, "tris": tris, "part": partn, "col": col, "tg": tg2, "colour": cb.getvalue(), "normal": nb_.getvalue(), "roughness": rb_.getvalue(), "skinRoughness": skin_rough, "skinMetal": skin_metal, "src_of": src_of}, rec
 
 
