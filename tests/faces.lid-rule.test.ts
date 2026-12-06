@@ -1,0 +1,88 @@
+// B1744 (6): Lid rule second pass — rows first, one commit per sub-rule (a)-(d).
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import { config } from "../src/core/config";
+import { faceAt } from "../src/faces/face";
+import { applyLidRule, REST_LID_FLOOR } from "../src/faces/lids";
+import { blinkAt } from "../src/faces/live";
+import type { ManName } from "../src/game/events";
+import { frameOf, plainSeatedHead } from "../src/scenes/sal/puppet/pose";
+import { worldWith } from "./faces.helpers";
+import { deformMesh, loadHeadPictureReader } from "./faces.sheet-reader";
+
+const MEN: readonly ManName[] = ["Sal", "Vince", "Donnie"];
+const TIERS = ["rough", "film"] as const;
+const SEAT_EYE: [number, number, number] = [0, 1.32, 0.85];
+// At 3x (fov 26.286 deg, 1280x720) at Sal's ~1.67 m distance, 1 px = 1.08 mm; 0.5 px = 0.54 mm.
+const MM_PER_PX = 1.08;
+
+const seatOf = (man: ManName) => ({
+  eyes: plainSeatedHead(man, config),
+  forward: frameOf(man, config).f,
+  up: [0, 1, 0] as [number, number, number],
+});
+
+const findZeroBlinkTick = (man: ManName): number => {
+  const world = worldWith(1987, man, null, 100);
+  for (let t = 200; t < 600; t++) {
+    if (blinkAt(world, man, t, config) === 0) return t;
+  }
+  return 200;
+};
+
+describe("B1744 (6)(a): rest with eyes on seat moves no lid edge > 0.5 px and takes no point of light", () => {
+  it("REST_LID_FLOOR is 0 and applyLidRule leaves calm rest lid shapes untouched", () => {
+    expect(REST_LID_FLOOR).toBe(0);
+    const shapes: Record<string, number> = {
+      eyeBlinkLeft: 0,
+      eyeBlinkRight: 0,
+      eyeLookDownLeft: 0,
+      eyeLookDownRight: 0,
+      eyeLookUpLeft: 0.2,
+      eyeLookUpRight: 0.2,
+      eyeWideLeft: 0,
+      eyeWideRight: 0,
+      eyeSquintLeft: 0,
+      eyeSquintRight: 0,
+    };
+    applyLidRule(shapes, { man: "Sal", blink: 0, pitchLid: 0, blinkShutAt: { left: 1, right: 1 } });
+    expect(shapes.eyeBlinkLeft).toBe(0);
+    expect(shapes.eyeBlinkRight).toBe(0);
+    expect(shapes.eyeWideLeft).toBe(0);
+    expect(shapes.eyeWideRight).toBe(0);
+    expect(shapes.eyeSquintLeft).toBe(0);
+    expect(shapes.eyeSquintRight).toBe(0);
+  });
+
+  for (const man of MEN) {
+    for (const tier of TIERS) {
+      it(`${man} ${tier}: rest with eyes on seat moves neither upper nor lower lid edge by > 0.5 px`, () => {
+        const tick = findZeroBlinkTick(man);
+        const world = worldWith(1987, man, null, 100);
+        world.men[man].lookPoint = SEAT_EYE;
+        world.men[man].lookFromPoint = SEAT_EYE;
+        const face = faceAt({ man, tick, world, config, seat: seatOf(man), stepped: false });
+        // Compare rendered lid edges with rule vs zero-lid baseline (no rule-added blink/wide/squint).
+        const baseShapes: Record<string, number> = {
+          ...face.shapes,
+          eyeBlinkLeft: 0,
+          eyeBlinkRight: 0,
+          eyeWideLeft: 0,
+          eyeWideRight: 0,
+          eyeSquintLeft: 0,
+          eyeSquintRight: 0,
+        };
+        const glb = resolve(`public/assets/men/${man.toLowerCase()}-head.${tier}.glb`);
+        const reader = loadHeadPictureReader(glb);
+        const withRule = reader.measureBothEyes(deformMesh(reader.head, face.shapes));
+        const withoutRule = reader.measureBothEyes(deformMesh(reader.head, baseShapes));
+        for (const side of ["L", "R"] as const) {
+          const topShiftMm = Math.abs(withRule[side].expr.topY - withoutRule[side].expr.topY) * 1000;
+          const botShiftMm = Math.abs(withRule[side].expr.botY - withoutRule[side].expr.botY) * 1000;
+          expect(topShiftMm, `${man} ${tier} ${side} upper lid shift`).toBeLessThanOrEqual(0.5 * MM_PER_PX);
+          expect(botShiftMm, `${man} ${tier} ${side} lower lid shift`).toBeLessThanOrEqual(0.5 * MM_PER_PX);
+        }
+      });
+    }
+  }
+});
