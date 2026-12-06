@@ -2,6 +2,7 @@
 //
 // src/hands/reach.ts, behind its flag REACH.on. The bars:
 //   - off the flag, the shoulder stands over the seat whatever the wrist (nothing is changed);
+//   - the mouse hand's bound (BOUND.on, ruling B1319, 2 a) has a lean of its own: 0.08 m at the most, toward the wrist;
 //   - a real player: the hand is drawn where its source says, however far (never held back); the shoulder stands its
 //     set offset from the head and is drawn toward a hand farther off than REACH.stretchM (inside the arm's 0.56 m),
 //     so the wrist is no farther from it than that and the two bones have a place for the elbow;
@@ -16,7 +17,7 @@ import { config } from "../src/core/config";
 import type { HandSide, Pose, Vec3, World } from "../src/core/world";
 import { builtHandPose, headLean } from "../src/hands/built";
 import { add, dist, sub } from "../src/hands/math";
-import { REACH } from "../src/hands/reach";
+import { BOUND, REACH } from "../src/hands/reach";
 import { SLEEVE, armAim, elbowFor, shoulderFor, shoulderOf } from "../src/hands/sleeve";
 import { readTheList } from "../src/sound/testing/listread";
 
@@ -33,9 +34,11 @@ const NEAR_HEAD_M = 0.35;
 const LEANS: Vec3[] = [[0, 0, 0], [0.1, -0.05, -0.2], [-0.2, 0.1, 0.05]];
 const was = REACH.on;
 const rode = REACH.ride;
+const bound = BOUND.on;
 afterAll(() => {
   REACH.on = was;
   REACH.ride = rode;
+  BOUND.on = bound;
 });
 
 /** Wrists out to 1.5 m from the shoulder, ahead of and below it, the hand turned three ways. */
@@ -56,7 +59,36 @@ const farWrists = (side: HandSide): Pose[] => {
 describe("the reach: the shoulder goes to the hand (rulings B802, 3 and B866, 3)", () => {
   it("off its flag the shoulder stands over the seat, whatever the wrist", () => {
     REACH.on = false;
+    BOUND.on = false; // the mouse hand's bound has a lean of its own (ruling B1319, 2 a): the next case
     for (const side of SIDES) for (const wrist of farWrists(side)) expect(shoulderFor(side, wrist)).toEqual(shoulderOf(side));
+    BOUND.on = bound;
+  });
+
+  it("the bound's lean (ruling B1319, 2 a), the reach's flag off: the shoulder comes toward a wrist past the arm's 0.56 m by what the wrist is past it, 0.08 m at the most, along the line to the wrist; up to 0.56 m it stands", () => {
+    REACH.on = false;
+    BOUND.on = true;
+    let most = 0;
+    let leaned = 0;
+    let n = 0;
+    for (const side of SIDES)
+      for (const wrist of farWrists(side)) {
+        n++;
+        const S = shoulderOf(side);
+        const at = shoulderFor(side, wrist);
+        const d = dist(wrist.p, S);
+        const lean = dist(at, S);
+        most = Math.max(most, lean);
+        if (d <= BOUND.armM) expect(lean, `a wrist ${d.toFixed(3)} m off: no lean`).toBe(0);
+        else {
+          leaned++;
+          expect(lean, `a wrist ${d.toFixed(3)} m off: the lean`).toBeCloseTo(Math.min(BOUND.leanMostM, d - BOUND.armM), 9);
+          // along the line to the wrist: the leaned shoulder is nearer the wrist by the lean, to a rounding
+          expect(d - dist(wrist.p, at), `a wrist ${d.toFixed(3)} m off: the lean is toward the wrist`).toBeCloseTo(lean, 9);
+        }
+      }
+    console.log(`[lean] the bound's lean: ${n} wrists, ${leaned} past ${BOUND.armM} m; the shoulder's lean ${most.toFixed(4)} m at the most (the bar: ${BOUND.leanMostM})`);
+    expect(most).toBeLessThanOrEqual(BOUND.leanMostM + 1e-12);
+    BOUND.on = bound;
   });
 
   it("a real player: the hand is drawn where its source says, however far, and the shoulder is drawn toward it", () => {

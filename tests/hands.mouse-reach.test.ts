@@ -214,6 +214,13 @@ const ownThings = (b: ReturnType<typeof bench>): string[] => {
 const farPlace = (b: ReturnType<typeof bench>): Vec3 =>
   [...tablePort.shape(b.world, "glass.Sal")!.p] as Vec3;
 
+/** A card of the held fan (its place in the fan) and where it is let go: just over the line, and across the middle. */
+const CARD_PLACES: [number, number, number][] = [
+  [0, -0.07, 0.085],
+  [4, 0.065, 0.085],
+  [2, 0.05, -0.08],
+];
+
 /** Places past the bound for the last stroke: just over the line, the middle of the far half, far to each side. */
 const STROKE_PLACES: [string, number, number][] = [
   ["stack", -0.05, 0.08],
@@ -473,6 +480,109 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             `${say}: his glass moved with no hand closed on it, mm`,
           ).toBe(0);
         }
+      }
+    },
+    LONG,
+  );
+
+  it(
+    "the last stroke, a card (B1319, 2 c): a card of his held fan, taken by the other hand and let go over a place past the bound, comes to rest within 10 mm of the pointer's place; the fan's hand brings the card within the taking hand's reach, and no wrist goes past the bound",
+    () => {
+      HOVER.onArm = true;
+      BOUND.on = true;
+      const feltY = config.seat.tableHeightM;
+      const key = (b: ReturnType<typeof bench>, what: "turn" | "switch") => {
+        const code = mouseKeys.keys.find((k) => k.do === what)!.codes[0];
+        b.mouse.push(b.world.tick, { type: "key", code, down: true });
+        b.step(3);
+        b.mouse.push(b.world.tick, { type: "key", code, down: false });
+        b.step(18);
+      };
+      for (const [place, px, pz] of CARD_PLACES) {
+        const b = bench("right");
+        // the ante by a stack laid past the line, and the deal
+        const stack = ownThings(b)[0];
+        expect(b.take(stack), "the ante's stack: taken").not.toBeNull();
+        expect(b.to([0, feltY, 0.09], 0.7)).toBe(true);
+        b.step(30);
+        b.up();
+        for (
+          let i = 0;
+          i < hz * 90 &&
+          !(
+            tablePort.shape(b.world, "fan.You") &&
+            tablePort.playerCards(b.world).length === 5 &&
+            b.world.game.pending?.actor === "You"
+          );
+          i++
+        )
+          b.step(1);
+        expect(
+          tablePort.playerCards(b.world).length,
+          "his five cards are dealt",
+        ).toBe(5);
+        // the fan into the right hand, its faces to his eyes; the mouse to the left hand
+        if (b.mouse.active() !== "right") key(b, "switch");
+        expect(b.take("fan.You"), "the fan: taken").toBe("right");
+        key(b, "turn");
+        b.step(Math.round(0.8 * hz));
+        key(b, "switch");
+        b.up();
+        expect(b.mouse.active()).toBe("left");
+        expect(
+          b.world.hands.right.holds,
+          "the fan stays in the right hand",
+        ).toBe("fan.You");
+        const card = tablePort
+          .playerCards(b.world)
+          .find((k) => k.place === place)!;
+        const by = b.take(card.id);
+        const say = `the card at place ${place} of the fan (${card.id}), to (${px}, ${pz})`;
+        expect(by, `${say}: taken by the left hand`).toBe("left");
+        expect(
+          b.to([px, feltY, pz], 0.7),
+          `${say}: the place is in the frame`,
+        ).toBe(true);
+        b.step(30);
+        expect(b.holder(card.id), `${say}: in the hand, the button held`).toBe(
+          "left",
+        );
+        // let go, and read where the card first lies still (the game takes a card slid over the line away after)
+        b.mouse.push(b.world.tick, { type: "up" });
+        const lies = () => [...tablePort.shape(b.world, card.id)!.p] as Vec3;
+        let was = lies();
+        let still = 0;
+        for (let i = 0; i < 150 && still < 6; i++) {
+          b.step(1);
+          const now = lies();
+          still =
+            b.holder(card.id) === null && dist(now, was) < 1e-9 ? still + 1 : 0;
+          was = now;
+        }
+        expect(b.holder(card.id), `${say}: let go`).toBeNull();
+        expect(still, `${say}: the card lies still`).toBe(6);
+        const rest = was;
+        const offMm = Math.hypot(rest[0] - px, rest[2] - pz) * 1000;
+        if (process.env.REACH_ROWS)
+          console.log(
+            `${say}: rest ${rest.map((v) => v.toFixed(4)).join(" ")} off ${offMm.toFixed(2)} mm, farthest wrist ${b.farthest().toFixed(4)}, lean ${b.leanMost().toFixed(4)}, fastest wrist ${b.fastest().toFixed(3)} m/s`,
+          );
+        expect(
+          offMm,
+          `${say}: from the pointer's place at rest, mm`,
+        ).toBeLessThanOrEqual(10);
+        expect(
+          b.farthest(),
+          `${say}: the farthest a wrist stood from its shoulder, metres`,
+        ).toBeLessThanOrEqual(BOUND_M + 1e-6);
+        expect(
+          b.leanMost(),
+          "the farthest a shoulder leaned, metres",
+        ).toBeLessThanOrEqual(LEAN_M + 1e-6);
+        expect(
+          b.glassPushedMm(),
+          `${say}: his glass moved with no hand closed on it, mm`,
+        ).toBe(0);
       }
     },
     LONG,

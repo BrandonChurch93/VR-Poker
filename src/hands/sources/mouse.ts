@@ -78,7 +78,7 @@ interface Hand extends HandPose {
   /** The pointer's place when the button came up over a place past the bound: the thing is sent there by the stroke. */
   sendTo: Vec3 | null;
   /** How far a thing let go at each of STROKE.speeds goes on, metres: read once for the thing in the hand. */
-  ways: { id: string; ds: number[] } | null;
+  ways: { id: string; y: number; u: Vec3; ds: number[] } | null;
   /** Ticks the wrist has stood still at the bound with a thing whose way is home. */
   still: number;
 }
@@ -552,9 +552,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     }
     return (lo + hi) / 2;
   };
-  /** The same speed, near enough to say when the stroke must begin: from the thing's ways read once (h.ways). */
+  /** The same speed, near enough to say when the stroke must begin: from the thing's ways at its height along this line (h.ways). */
   const strokeSpeedAbout = (world: Readonly<World>, h: Hand, id: string, at: Vec3, u: Vec3, D: number): number => {
-    if (h.ways?.id !== id) h.ways = { id, ds: STROKE.speeds.map((v) => tidy(restBy(world, id, at, u, v, 0))) };
+    // read again when the thing is at another height or the line turns: a card let go higher goes farther
+    const same = h.ways && h.ways.id === id && Math.abs(h.ways.y - at[1]) < 0.002 && h.ways.u[0] * u[0] + h.ways.u[2] * u[2] > 0.995;
+    if (!same) h.ways = { id, y: at[1], u, ds: STROKE.speeds.map((v) => tidy(restBy(world, id, at, u, v, 0))) };
     const far = (i: number) => h.ways!.ds[i] + (STROKE.ticks * STROKE.speeds[i]) / hz;
     for (let i = 1; i < STROKE.speeds.length; i++) {
       if (far(i) >= D) {
@@ -627,9 +629,22 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const z = clamp(a[2], 0.1, 0.44);
     const maxR = Math.max(0.12, feltR - 0.05);
     const maxX = Math.sqrt(Math.max(0, maxR * maxR - z * z));
-    const aimed: Vec3 = [clamp(a[0], -maxX, maxX), feltY, z];
+    let aimed: Vec3 = [clamp(a[0], -maxX, maxX), feltY, z];
+    // THE KNOCK STAYS ON THE ARM (ruling B1319, 4: a hand never goes past its leaned reach). MEASURED before this, in
+    // the aim sweep of tests/hands.playthrough.test.ts: a knock aimed across the table took the wrist 0.9773 m from
+    // its shoulder. With the bound on the fist comes down on the felt toward the aim, no farther than the wrist
+    // goes over it and into it within the bound.
+    const within = (p: Vec3): boolean => {
+      if (!HOVER.onArm || !BOUND.on) return true;
+      const S = shoulderOf(side, c);
+      return dist(knockPose(side, c, p, 0.06).p, S) <= BOUND_FULL_M - 0.002 && dist(knockPose(side, c, p, -0.006).p, S) <= BOUND_FULL_M - 0.002;
+    };
+    if (!within(aimed)) {
+      const near: Vec3 = [side === "left" ? -0.12 : 0.22, feltY, 0.36];
+      for (let i = 1; i <= 40 && !within(aimed); i++) aimed = tidy3([lerp(aimed[0], near[0], 0.05), feltY, lerp(aimed[2], near[2], 0.05)]);
+    }
     // on bare felt: a strike that lands on his cards or his glass is no knock, so the fist goes to the bare spot nearest the aim
-    const at = bareSpotNear(port, world, side, c, aimed, (p) => p[2] >= 0.1 && p[2] <= 0.44 && Math.hypot(p[0], p[2]) <= maxR);
+    const at = bareSpotNear(port, world, side, c, aimed, (p) => p[2] >= 0.1 && p[2] <= 0.44 && Math.hypot(p[0], p[2]) <= maxR && within(p));
     const over = knockPose(side, c, at, 0.06);
     const into = knockPose(side, c, at, -0.006);
     play(h, [
