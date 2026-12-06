@@ -10,7 +10,7 @@ import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type HandSide, type Quat, type Thing, type Vec3, type World } from "../src/core/world";
-import type { Card, SeatName } from "../src/game/events";
+import type { Card, GameEvent, SeatName } from "../src/game/events";
 import {
   FAN_ID, HAND, HOME_WAY, ROWS, SEAT_NAMES, TABLE, cardOfThing, cardsAt, dealHands, deckCards, grabbable, hold, isFree, kindOf, qAxis, qLying, qMul, release, rowPlace,
   spotOf, system,
@@ -212,6 +212,52 @@ describe("the player's fan let go over the felt goes down to its row, and does n
       expect(t.data.path === true).toBe(false);
       expect(Math.hypot(t.v[0], t.v[1], t.v[2]), `${t.id} flies`).toBeGreaterThan(1);
     }
+  });
+
+  it("the game shows his hand while his row is on its way down: every card goes on from where it is and comes to lie face up at its place, no step over 60 mm", () => {
+    const n = night();
+    const things = n.world.things;
+    expect(hold(things, FAN_ID, "left", { p: [0, TABLE.feltY + 0.25, 0.42], q: [0, 0, 0, 1] })).toBe(true);
+    const cards = playersCards(n.world);
+    release(things, FAN_ID, [0, 0, 0]);
+    n.step(3);
+    for (const t of cards) {
+      expect(onWay(t)).toBe(true);
+      expect(t.data.faceUp === true, `${t.id} was let go face down`).toBe(false);
+    }
+    let was = cards.map((t) => ({ p: [...t.p] as Vec3, q: [...t.q] as Quat }));
+    n.world.game.happenings = [{ kind: "hand_shown", seat: "You" } as GameEvent];
+    let ticks = 0;
+    let longestMm = 0;
+    let greatestTurn = 0;
+    const landedAt = cards.map(() => -1);
+    for (; ticks < 80 && landedAt.some((v) => v < 0); ) {
+      n.step();
+      n.world.game.happenings = [];
+      ticks++;
+      cards.forEach((t, i) => {
+        const stepMm = Math.hypot(t.p[0] - was[i]!.p[0], t.p[1] - was[i]!.p[1], t.p[2] - was[i]!.p[2]) * 1000;
+        const turned = turnBetween(was[i]!.q, t.q);
+        expect(stepMm, `${t.id}'s step in tick ${ticks} after the show, mm`).toBeLessThanOrEqual(BAR_MM);
+        expect(turned, `${t.id}'s turn in tick ${ticks} after the show, degrees`).toBeLessThanOrEqual(HOME_WAY.turnDegrees);
+        longestMm = Math.max(longestMm, stepMm);
+        greatestTurn = Math.max(greatestTurn, turned);
+        was[i] = { p: [...t.p] as Vec3, q: [...t.q] as Quat };
+        expect(t.data.faceUp === true, `${t.id} is shown from the tick of the show`).toBe(true);
+        if (landedAt[i]! < 0 && !onWay(t)) landedAt[i] = ticks;
+      });
+    }
+    expect(landedAt.every((v) => v === landedAt[0] && v > 0), `all five lie on the same tick (${landedAt.join(", ")})`).toBe(true);
+    const up = qLying(ROWS.You.yaw, true);
+    for (const t of cards) {
+      expect(spotOf(t)).toBe("row");
+      expect(t.where).toBe("table");
+      expect(turnBetween(t.q, up), `${t.id} lies face up as the row lies, degrees off`).toBeLessThan(0.01);
+      expect(turn(t.q, [0, 1, 0])[1], `${t.id}'s face looks up`).toBeGreaterThan(0.99);
+      const at = rowPlace("You", Number(t.data.slot));
+      expect(Math.hypot(t.p[0] - at[0], t.p[2] - at[1]) * 1000, `${t.id} lies at its place in his row, mm off`).toBeLessThan(0.001);
+    }
+    console.log(`shown on its way down: longest step ${longestMm.toFixed(1)} mm, greatest turn in a tick ${greatestTurn.toFixed(1)} degrees, lying ${landedAt[0]} ticks after the show`);
   });
 
   it("the row on its way down is not there for the men's game to turn or take until it lies: a card on the way is no card lying in the row", () => {

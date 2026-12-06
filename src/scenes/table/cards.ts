@@ -304,6 +304,25 @@ export const startHomeWay = (things: ThingsSlice, t: Thing, to: [number, number]
   wake(t);
   return ticks;
 };
+/**
+ * A seat's row still on its way down from the hand that let it go is shown (the game's `hand_shown`): every such
+ * card not already coming down face up goes on from where it is to the same place, to lie face up there, all
+ * of them in the ticks of the one that needs the most. The cards so turned. (A row that lies is turned by
+ * `layFanOnItsWay`; before the way home there was no such row: the fan lay on the tick it was let go.)
+ */
+export const showRowOnItsWay = (things: ThingsSlice, seat: SeatName): Thing[] => {
+  if (!(seat in ROWS)) return [];
+  const cards = cardsAt(things, "row", seat).filter((t) => typeof t.data.homeN === "number" && t.data.faceUp !== true && Number.isFinite(Number(t.data.toX)) && Number.isFinite(Number(t.data.toZ)));
+  if (cards.length === 0) return [];
+  const lying = qLying(ROWS[seat].yaw, true);
+  const places = cards.map((t): [number, number] => [Number(t.data.toX), Number(t.data.toZ)]);
+  const ticks = Math.max(...cards.map((t, i) => homeWayTicks(things, t, places[i]!, lying)));
+  cards.forEach((t, i) => {
+    t.data.faceUp = true;
+    startHomeWay(things, t, places[i]!, lying, ticks);
+  });
+  return cards;
+};
 /** One tick of a way home: the next place and turn, or, at its end, laid at its place. */
 const stepHomeWay = (things: ThingsSlice, t: Thing) => {
   const d = t.data;
