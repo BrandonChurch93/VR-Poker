@@ -1,0 +1,150 @@
+// DONNIE'S SIP IS AIMED AT THE LIPS' POINT AT BUILD (the lead's rulings B1266 and B1270 (2), B1289 (2), Dec 5, 2026:
+// "ONE commit that aims ... glass_sip's 'at' (Donnie) at the point in the holds' file at build, in place of a written
+// number"; "the new sip pose turns the glass about its own axis and the wrist until the rim's lowest point is the
+// point at the lips, and brings the tilt to 60 or under").
+//
+// What it reads:
+//   1. pipeline/blender/donnie/actions.json: the right hand of `glass_sip` is told by the rim (`rim`), and carries no
+//      written `at`, `dir` or `palm`; the build (pipeline/blender/donnie/actions.py, `_hand_by_rim`) solves the three
+//      from `lipsM` of the holds' reader's file (src/scenes/men/lips.measured.json, `npm run men:holds`; its path is
+//      the build's argument, B1310 (2): the file is the holds' alone and no copy of it is in the men's commit).
+//   2. The numbers the build takes for the standing glass (its middle in his build frame, its rim's radius, its half
+//      height) against the game's own (`setTable`, the kind's size, his seat): 0.5 mm or nearer, so a glass or a seat
+//      that moves asks the number again here and not in a picture.
+//   3. The two body files as they stand: with the glass carried stiff with the hold from the grab's step (as the
+//      game carries it), over every held step of each sip (the files' own steps, `pose`: no look, no breath), the
+//      rim's lowest point at its nearest to the lips' point, and the glass's tilt. The lips' point is read twice:
+//      (a) from pipeline/blender/donnie/sip_aim.record.json, the build's own record of what it aimed at (it names
+//          the lips' file it read, that file's sha256 and where the copy came from, and each body file's sha256,
+//          which is checked against the file here);
+//      (b) from src/scenes/men/lips.measured.json when the tree has it (a joined tree, or the holds' own): then a
+//          head that moved the mouth and a body not built again since fail here by the bar.
+//      The bars' own numbers (B1195, B1266; said here, not tuned toward, B843 (2)): 6 mm and 60 degrees.
+//      The pose is built at tilt 50.
+//
+// What it does not read: the head. `lipsM` is the holds' reader's measure on the head files it names; whether the
+// file is of the heads on this tree is the reader's own test (tests/scene.men.holds.test.ts). The hand's surface
+// against the glass and the arm against the head are the holds' reader's rows and the night's.
+//
+// It fails on the files before (e2b74020's bodies and actions.json, read by this same test on a scratch merge with
+// the heads' e8f72fa8 and the holds' 8a27c3bc, Dec 5, 2026, MEASURED; the record is beside the proofs).
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { config } from "../src/core/config";
+import { emptyWorld } from "../src/core/world";
+import { joinDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
+import type { SipRow } from "../src/scenes/men/sip";
+import { parseGlb, repoPath } from "../src/scenes/sal/built/testing";
+import { kindOf } from "../src/scenes/table/kinds";
+import { setTable } from "../src/scenes/table/setup";
+
+type Tier = "rough" | "film";
+/** The bar, mm: the rim's lowest point this near the lips' point or nearer. */
+const LIPS_MM = 6;
+/** The bar, degrees: the glass's tilt at the lips at most this. */
+const TILT_DEG = 60;
+/** How near the build's numbers for the standing glass are to the game's, mm. */
+const SAME_MM = 0.5;
+
+interface Rim { lips: string; tiltDeg: number; spinDeg: number; grab: string; glassRestM: [number, number, number]; rimRadiusM: number; halfHeightM: number }
+interface Hand { at?: unknown; dir?: unknown; palm?: unknown; rim?: Rim; grip: string }
+interface Built {
+  pose(name: string, step: number): void;
+  root: THREE.Object3D;
+  sips: ReadonlyMap<string, SipRow>;
+  body: { holds: { R: THREE.Object3D } };
+}
+
+const actions = JSON.parse(readFileSync(repoPath("pipeline", "blender", "donnie", "actions.json"), "utf8")) as { poses: Record<string, { R: Hand }> };
+const LIPS_FILE = repoPath("src", "scenes", "men", "lips.measured.json");
+type Aim = [number, number, number];
+interface Record_ { lipsFile: { path: string; sha256: string; from: string }; levels: Record<Tier, { bodySha256: string; headOfTheLipsFile: string; poses: Record<string, { lipsM: Aim; tiltDeg: number }> }> }
+const RECORD_FILE = repoPath("pipeline", "blender", "donnie", "sip_aim.record.json");
+const record = existsSync(RECORD_FILE) ? (JSON.parse(readFileSync(RECORD_FILE, "utf8")) as Record_) : null;
+
+const built = async (tier: Tier) => {
+  const b = await parseGlb(repoPath("public", "assets", "men", `donnie-body.${tier}.glb`));
+  const man = joinDonnie({ config, body: b.scene, animations: b.animations, tier } as never) as unknown as Built;
+  seatDonnie(man as never, config);
+  man.root.updateMatrixWorld(true);
+  const world = emptyWorld(config, 2);
+  setTable(world.things);
+  const glass = world.things.list.find((t) => t.id === "glass.Donnie");
+  if (!glass) throw new Error("The table stands no glass.Donnie.");
+  return { man, glass };
+};
+
+describe("Donnie's sip is aimed at the lips' point at build (B1266, B1270 (2))", () => {
+  it("the right hand of glass_sip is told by the rim and carries no written place or turn", () => {
+    const hand = actions.poses.glass_sip!.R;
+    expect(hand.rim, "glass_sip R.rim").toBeDefined();
+    expect(hand.at, "glass_sip R.at").toBeUndefined();
+    expect(hand.dir, "glass_sip R.dir").toBeUndefined();
+    expect(hand.palm, "glass_sip R.palm").toBeUndefined();
+    expect(hand.rim!.tiltDeg).toBeLessThanOrEqual(TILT_DEG);
+    expect(actions.poses[hand.rim!.grab]!.R.at, "the grab's own place is written").toBeDefined();
+  });
+
+  it(`the build's standing glass is the game's, ${SAME_MM} mm or nearer`, async () => {
+    const rim = actions.poses.glass_sip!.R.rim;
+    expect(rim).toBeDefined();
+    const { man, glass } = await built("rough");
+    const l = man.root.worldToLocal(new THREE.Vector3(...(glass.p as [number, number, number])));
+    const inBuild = [l.x, -l.z, l.y];
+    const off = Math.hypot(...inBuild.map((x, k) => x - rim!.glassRestM[k]!)) * 1000;
+    const size = kindOf("glass").size;
+    console.log(`MEASURED: the game's glass.Donnie in his build frame [${inBuild.map((x) => x.toFixed(4)).join(", ")}], the build's [${rim!.glassRestM.join(", ")}]: ${off.toFixed(2)} mm apart; the kind's radius ${size[0] / 2}, half height ${size[1] / 2}`);
+    expect(off).toBeLessThanOrEqual(SAME_MM);
+    expect(Math.abs(size[0] / 2 - rim!.rimRadiusM) * 1000).toBeLessThanOrEqual(SAME_MM);
+    expect(Math.abs(size[1] / 2 - rim!.halfHeightM) * 1000).toBeLessThanOrEqual(SAME_MM);
+  });
+
+  for (const tier of ["rough", "film"] as const) {
+    it(`Donnie, ${tier}: the rim's lowest point comes within ${LIPS_MM} mm of the lips' point of the holds' file, at a tilt of ${TILT_DEG} degrees or under`, async () => {
+      const file = existsSync(LIPS_FILE) ? (JSON.parse(readFileSync(LIPS_FILE, "utf8")) as { Donnie: Record<Tier, { head: string; sips: Record<string, { lipsM: Aim }> }> }) : null;
+      const level = record?.levels[tier];
+      const aimed = level?.poses.glass_sip;
+      expect(file !== null || record !== null, "a lips' point to read: the build's record or the tree's lips.measured.json").toBe(true);
+      const { man, glass } = await built(tier);
+      const size = kindOf("glass").size;
+      const radius = size[0] / 2, half = size[1] / 2;
+      const rest = new THREE.Matrix4().compose(new THREE.Vector3(...(glass.p as [number, number, number])), new THREE.Quaternion(...(glass.q as [number, number, number, number])), new THREE.Vector3(1, 1, 1));
+      const mat = (o: THREE.Object3D) => { o.updateWorldMatrix(true, false); return o.matrixWorld.clone(); };
+      expect(man.sips.size).toBe(3);
+      for (const [name, row] of man.sips) {
+        const inRoom = (a: Aim) => man.root.localToWorld(new THREE.Vector3(a[0], a[2], -a[1]));
+        const lips = aimed ? inRoom(aimed.lipsM) : null;
+        const ofFile = file ? file.Donnie[tier].sips[name] : undefined;
+        if (file) expect(ofFile, `${name} in lips.measured.json`).toBeDefined();
+        const lipsOfFile = ofFile ? inRoom(ofFile.lipsM) : null;
+        man.pose(name, row.grab);
+        man.root.updateMatrixWorld(true);
+        const inHold = mat(man.body.holds.R).invert().multiply(rest);
+        let least = Infinity, tiltThere = NaN, stepThere = -1, mostTilt = 0, leastOfFile = Infinity;
+        for (let s = row.grab + 1; s < row.back; s++) {
+          man.pose(name, s);
+          man.root.updateMatrixWorld(true);
+          const t = mat(man.body.holds.R).multiply(inHold);
+          const up = new THREE.Vector3(0, 1, 0).transformDirection(t);
+          const tilt = (Math.acos(Math.max(-1, Math.min(1, up.y))) * 180) / Math.PI;
+          mostTilt = Math.max(mostTilt, tilt);
+          // the rim's lowest point: from its middle, straight down the rim's own plane
+          const down = new THREE.Vector3(0, -1, 0).addScaledVector(up, up.y);
+          const low = new THREE.Vector3().setFromMatrixPosition(t).addScaledVector(up, half);
+          if (down.lengthSq() > 1e-12) low.addScaledVector(down.normalize(), radius);
+          const d = (lips ?? lipsOfFile!).distanceTo(low) * 1000;
+          if (d < least) { least = d; tiltThere = tilt; stepThere = s; }
+          if (lipsOfFile) leastOfFile = Math.min(leastOfFile, low.distanceTo(lipsOfFile) * 1000);
+        }
+        console.log(`MEASURED Donnie ${tier} ${name} (the file's own steps): the rim's lowest point at its nearest ${least.toFixed(1)} mm from ${record && level ? `the lips' point the build's record names (lips' file sha256 ${record.lipsFile.sha256.slice(0, 12)}, of the head ${level.headOfTheLipsFile.slice(0, 12)}` : "the lips' point of this tree's lips.measured.json (NO RECORD of the build"}; step ${stepThere}), tilt there ${tiltThere.toFixed(1)} degrees, the most over the held steps ${mostTilt.toFixed(1)}; ${file ? `${leastOfFile.toFixed(1)} mm from the lips' point of this tree's lips.measured.json (head ${file.Donnie[tier].head.slice(0, 12)})` : "this tree has no lips.measured.json"}`);
+        expect(least, `${name}: the rim's lowest point from the lips' point${aimed ? " of the build's record" : ""}, mm`).toBeLessThanOrEqual(LIPS_MM);
+        if (file) expect(leastOfFile, `${name}: the rim's lowest point from the lips' point of this tree's lips.measured.json, mm`).toBeLessThanOrEqual(LIPS_MM);
+        expect(mostTilt, `${name}: the glass's tilt, degrees`).toBeLessThanOrEqual(TILT_DEG);
+      }
+      expect(aimed, "pipeline/blender/donnie/sip_aim.record.json names what glass_sip was aimed at").toBeDefined();
+      expect(createHash("sha256").update(readFileSync(repoPath("public", "assets", "men", `donnie-body.${tier}.glb`))).digest("hex"), "the record is of this body file").toBe(level!.bodySha256);
+    });
+  }
+});

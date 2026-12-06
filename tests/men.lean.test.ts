@@ -13,7 +13,8 @@
 //   - every pose of both men is drawn at its number, and so travels from the rest by its number less home's;
 //   - the performances drawn for "lean in" carry the head toward the table, those for "lean back" away;
 //   - the rest of both files, on both tiers, stands joint for joint where it stood in the files of commit
-//     eee9d538 (tests/men.lean.rest.json, written from those files by
+//     eee9d538 outside the arms and the holds, whose rest the lead's B1027 (3) moved off the piles
+//     (tests/men.lean.rest.json, written from those files by
 //     `npx tsx src/scenes/men/headtravel.tool.ts --rest tests/men.lean.rest.json`).
 // It reads no clock.
 import { existsSync, readFileSync } from "node:fs";
@@ -27,6 +28,8 @@ import * as vince from "../src/scenes/vince/built/played";
 
 const PLAYED = { vince, donnie } as const;
 const REST_FILE = join(dirname(fileURLToPath(import.meta.url)), "men.lean.rest.json");
+/** The joints the hands of the rest carry (B1027 (3)): the arms from the shoulder down, the fingers and the two holds. */
+const ARM_JOINT = /^(shoulder|upper_arm|forearm|hand|thumb|index|middle|ring|little|pinky)(_\d)?_[LR]$|_hold_[LR]$/;
 /** B614 (2): a pose's drawn travel from the rest is its number less home's within this, degrees. */
 const POSE_WITHIN_DEG = 0.01;
 /** The rest is the same when no joint stands further than this from where it stood in the files of eee9d538: mm, degrees. */
@@ -133,15 +136,25 @@ describe.skipIf(!filesHere)("a lean is drawn as it is named (B607 (2), B611, B61
     }
   });
 
-  it("the rest is drawn as it was before the mend: no joint of either body file, on either tier, stands elsewhere (B611)", async () => {
+  it("the rest is drawn as it was before the mend outside the arms: no joint of either body file but the arms' and the holds', on either tier, stands elsewhere (B611, B1027 (3))", async () => {
     const was = (JSON.parse(readFileSync(REST_FILE, "utf8")) as { men: Record<LeanMan, Record<"rough" | "film", Record<string, RestJoint>>> }).men;
     for (const man of LEAN_MEN) {
       for (const tier of ["rough", "film"] as const) {
         if (!existsSync(bodyFile(man, tier))) continue;
-        const apart = restApart(was[man][tier], await restOf(man, bodyFile(man, tier)));
-        console.log(`Rest, MEASURED (${man}, ${tier}): ${apart.joints} joints against the file of eee9d538; furthest apart ${apart.mm.toFixed(4)} mm (${apart.mmAt || "none"}) and ${apart.deg.toFixed(4)} deg (${apart.degAt || "none"}); joints in one and not the other: ${apart.missing.length}.`);
-        expect(apart.joints).toBeGreaterThan(20);
+        const now = await restOf(man, bodyFile(man, tier));
+        // The lead's B1027 (3) moved the hands of the rest off the piles ("The home poses in actions.json ...
+        // both bodies rebuilt, every clip leaving from the new rest"): the arms' joints and the two holds stand
+        // elsewhere than in the file of eee9d538, and tests/men.resthands.test.ts holds where they may not be.
+        // Every other joint is held where it stood.
+        const body = Object.fromEntries(Object.entries(was[man][tier]).filter(([name]) => !ARM_JOINT.test(name)));
+        const arms = Object.fromEntries(Object.entries(was[man][tier]).filter(([name]) => ARM_JOINT.test(name)));
+        const apart = restApart(body, Object.fromEntries(Object.entries(now).filter(([name]) => !ARM_JOINT.test(name))));
+        const armsApart = restApart(arms, Object.fromEntries(Object.entries(now).filter(([name]) => ARM_JOINT.test(name))));
+        console.log(`Rest, MEASURED (${man}, ${tier}): ${apart.joints} joints outside the arms against the file of eee9d538; furthest apart ${apart.mm.toFixed(4)} mm (${apart.mmAt || "none"}) and ${apart.deg.toFixed(4)} deg (${apart.degAt || "none"}); joints in one and not the other: ${apart.missing.length}. The arms' and holds' ${armsApart.joints} joints (B1027 (3)): furthest apart ${armsApart.mm.toFixed(1)} mm (${armsApart.mmAt}), ${armsApart.deg.toFixed(1)} deg (${armsApart.degAt})`);
+        expect(apart.joints).toBeGreaterThanOrEqual(12);
+        expect(apart.joints + armsApart.joints).toBeGreaterThan(20);
         expect(apart.missing).toEqual([]);
+        expect(armsApart.missing).toEqual([]);
         expect(apart.mm, `${man} ${tier}: ${apart.mmAt}`).toBeLessThanOrEqual(REST_SAME_MM);
         expect(apart.deg, `${man} ${tier}: ${apart.degAt}`).toBeLessThanOrEqual(REST_SAME_DEG);
       }
