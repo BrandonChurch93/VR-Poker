@@ -168,6 +168,18 @@ for (const tier of ["film", "rough"] as const) {
       for (const [name, face] of Object.entries(FACES)) for (const shape of Object.keys(face)) expect(glb.shapeNames, `${name}: ${shape}`).toContain(shape);
     });
 
+    // The weight of eyeBlink at which the lids meet (lead's B1583 (5) (c): "extras.blinkShutAt written 1 and 1"). The old
+    // head's export wrote -1 and -1 where it found no weight, and src/faces/names.ts reads anything not over 0 as 1 and 1.
+    // Asked of a head built by fit_head.py only: the old head in public/assets/men stays as it is (B987).
+    it.skipIf(!there)("a head built by fit_head.py says where its blink shuts: extras.blinkShutAt is 1 for both eyes", () => {
+      const bytes = readFileSync(file);
+      const jsonLength = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(12, true);
+      const json = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + jsonLength))) as { asset: { generator?: string } };
+      const shut = readGlb(new Uint8Array(bytes)).parts.get("head")!.extras.blinkShutAt as { left: number; right: number } | undefined;
+      console.log(`faces: Vince's ${tier} head, extras.blinkShutAt: ${JSON.stringify(shut)} (generator ${json.asset.generator ?? "none"})`);
+      if ((json.asset.generator ?? "").endsWith("fit_head.py")) expect(shut).toEqual({ left: 1, right: 1 });
+    });
+
     it.skipIf(!there)("the count has its eyes open: lower teeth pushed 6 mm down through the floor of the mouth are counted", () => {
       const { prim, numbers } = open();
       const part = prim.partOfPoint!;
@@ -271,6 +283,41 @@ for (const tier of ["film", "rough"] as const) {
         expect(pbr.metallicRoughnessTexture?.texCoord).toBe(1);
         const picture = json.images[json.textures[pbr.metallicRoughnessTexture!.index]!.source]!;
         expect(json.bufferViews[picture.bufferView]!.byteLength).toBeLessThan(4096);
+      });
+
+    // The rough head's skin moves by shapes that carry no normals, and its one material reads a normal picture. Without a
+    // frame in the file three.js makes one for every drawn px from the moved triangle it lies on, so beside the mouth's
+    // corner in the laugh the picture's relief stood as flat three-cornered patches (lead's B1468 (5), B1507 (6)). A head
+    // built by fit_head.py therefore carries the picture's frame at every point of the rough tier.
+    if (tier === "rough")
+      it.skipIf(!there)("a rough head built by fit_head.py carries a unit tangent at every point, square to its normal, hand +1", async () => {
+        const bytes = readFileSync(file);
+        const jsonLength = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(12, true);
+        const json = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + jsonLength))) as { asset: { generator?: string } };
+        const built = (json.asset.generator ?? "").endsWith("fit_head.py");
+        const heads = (await loaded(file)).filter((m) => nodeOf(m) === "head");
+        let points = 0;
+        let worstLength = 0;
+        let worstDot = 0;
+        let otherHand = 0;
+        for (const m of heads) {
+          const t = m.geometry.getAttribute("tangent");
+          const n = m.geometry.getAttribute("normal");
+          if (built) expect(t, "the head's tangents").toBeDefined();
+          if (!t) continue;
+          expect(t.count).toBe(n.count);
+          for (let i = 0; i < t.count; i++) {
+            const [tx, ty, tz, tw] = [t.getX(i), t.getY(i), t.getZ(i), t.getW(i)];
+            worstLength = Math.max(worstLength, Math.abs(Math.hypot(tx, ty, tz) - 1));
+            worstDot = Math.max(worstDot, Math.abs(tx * n.getX(i) + ty * n.getY(i) + tz * n.getZ(i)));
+            if (tw !== 1) otherHand += 1;
+            points += 1;
+          }
+        }
+        console.log(`faces: Vince's rough head (${built ? "built by fit_head.py" : "not built by fit_head.py"}): ${points} points with a tangent; furthest from unit length ${worstLength.toExponential(2)}, furthest from square to the normal ${worstDot.toExponential(2)}, of the other hand ${otherHand}`);
+        expect(worstLength).toBeLessThan(1e-3);
+        expect(worstDot).toBeLessThan(1e-3);
+        expect(otherHand).toBe(0);
       });
 
     if (tier === "rough")
