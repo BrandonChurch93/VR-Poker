@@ -605,6 +605,9 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
             if ((found.forced || found.softHit) && old && stillGood({ ...d.input, softObstacles: [], taken }, old)) {
               slideTargets.delete(d.caption.lineId);
               d.caption.place = old;
+            } else if (found.obstacleHit && old && stillGood({ ...d.input, tableObstacles: [], taken }, old)) {
+              slideTargets.delete(d.caption.lineId);
+              d.caption.place = old;
             } else if (old && stillInView(d.input.view, old)) {
               const stepped = slidePlacement(d.input.view.eye, old, found, slideSince);
               const arrived =
