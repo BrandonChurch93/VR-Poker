@@ -438,9 +438,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const tip = rot(q, [0, 0, -PUSH.handM]);
     let y = p[1];
     for (const shape of port.all(world)) {
-      // A LOW THING THAT STANDS TOO (the lead's B1382, 6: a bet moves no other thing over 5 mm). MEASURED before
-      // this, real table, seed 2: the empty left hand following the pointer from the bet's place to his pile went
-      // level over his ashtray (top 0.03 m over the felt) and pushed it 12.0 mm, and his roll 2.1 mm.
+      // A LOW THING THAT STANDS TOO (the lead's B1382, 6: a bet moves no other thing over 5 mm): the ashtray, a
+      // box, the bowl, his roll. NOT MEASURED to be needed: the 12.5 mm the ashtray moved in the bet's row came
+      // from the hand's coming away after the put (release, PUT_UP_M), not from the hover. Kept so that the
+      // hover's rule is one rule for every thing that stands; the hover's own height (0.08 m over the pointer's
+      // place) is over the ashtray's top (0.03 m) without it and a hair over his roll's (0.054 m).
       if (!(standsTall(shape) || standsLow(shape)) || shape.where !== "table") continue;
       // how near the hand, from the wrist to the fingers' ends, comes to the thing's axis, across the felt
       const ax = shape.p[0] - p[0];
