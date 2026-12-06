@@ -468,3 +468,6 @@ Kinds (`hair_normal_bake.py`, 111,732 texels of the crown and sides baked, 1,178
 - ROW C: cheek 0 px differ in both views: MET.
 - SEEN (`proofs/donnie.r26.repack.rk15.named.x1.jpg`, `...x3.jpg`): on the roll the rows of dots of n05p10 are fewer and the strokes longer, most at 26.3 degrees; the strokes are still softer and wider apart than his. The hair behind the roll and above the ear, which the re-pack does not touch, still shows rows of dots at 26.3. I saw no line where a chart was cut in these two sheets; I made no measure of the cuts.
 - So: half as much again of texels brought row B from 0.445 to 0.506 at rest and from 0.286 to 0.305 toPlayer. The density is a cause and at this size it does not bring toPlayer to the bar.
+
+### KIND rk15d968, written 3:45:29 PM MT before it is made: rk15 with the roll's colour texels times 0.968, nothing else
+- One cause against rk15: the roll's darkness. RECKONED from n05p10 -> rd96 (each 0.01 of factor moved the roll's grey by 0.395 / 0.378 and the whole L by 0.205 / 0.193): the factors that put rk15's roll at rest inside 4 grey and keep the whole toPlayer inside 1.5 L lie between 0.9674 and 0.9683. Rows A, B, C, D as for rk15, read against his file; row C also against rk15.
