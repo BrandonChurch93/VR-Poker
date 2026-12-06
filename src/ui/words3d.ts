@@ -17,6 +17,7 @@ import {
   rankingCardInsideRight,
   rankingCardOutside,
   type WordCard,
+  watchDialTime,
 } from "./cards";
 import { KINDS } from "../scenes/table/kinds";
 import type { Pixels } from "./lettering/lettering";
@@ -513,7 +514,7 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
       watchQuat.copy(wristTurn).multiply(onWrist);
       watchPos.fromArray(seat.p);
       watchMatrix.compose(watchPos, watchQuat, watchScale);
-      const dialSecond = Math.floor(Math.max(0, frame.tick) / Math.max(1, ctx.clock.tickHz));
+      const { second: dialSecond } = watchDialTime(frame.tick, ctx.clock.tickHz);
       roughLit.update({
         watchVisible,
         watchMatrixWorld: watchMatrix,

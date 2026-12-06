@@ -1,0 +1,67 @@
+{
+ "made": "Dec 5, 2026, 8:15 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "148ed509127696146a5ea08877db1bb9eef46eb0",
+ "what": "two stills of one moment of live play side by side at their own size, 16 px between: left a.jpg, right b.jpg",
+ "drawn_from": {
+  "scratchMerge": "148ed509127696146a5ea08877db1bb9eef46eb0 (never pushed, nothing changed in its tree)",
+  "lights": "origin agent/light-join at 8c7ba5a32d334530d33b7111d102e8589c8ea897",
+  "heads": "origin agent/tripo-heads-in-game at 2a4d43b1e98d311618a218b6aa3582821b6976ff (inside the light's commit)",
+  "hands": "a3f5dd80dc828bf649401f753b2016d2b3e0e055",
+  "tool": "pipeline/look/bench/hands_tools/reach_far.mjs --tier film --thing glass.Sal",
+  "flag": "the idle hover is on, as the page has it by default (no query flag given)"
+ },
+ "tool": "pipeline/look/bench/hands_pass30/farpress/reach_pair.py",
+ "size": [
+  2736,
+  765
+ ],
+ "jpegQuality": 90,
+ "sha256": "6fc299ab8dbef8baf7da6a2b5f16330dd139d355f268ae6f0ba236cfbd7df929",
+ "left": {
+  "file": "a.jpg",
+  "tick": 4791,
+  "buttonDown": false,
+  "rightWristFromShoulderM": 0.5599988625352555
+ },
+ "right": {
+  "file": "b.jpg",
+  "ticksAfterThePress": 37,
+  "buttonDown": true,
+  "rightWristFromShoulderM": 1.2326918711705694,
+  "rightHolds": null
+ },
+ "sleeveRead": {
+  "size": [
+   1360,
+   765
+  ],
+  "band": "B - R >= 18, B - G >= 8, G - R >= 5, columns 680 to 1079, rows 380 down",
+  "stills": {
+   "a": {
+    "pixels": 18438,
+    "box": [
+     858,
+     601,
+     1079,
+     764
+    ],
+    "lowestRow": 764,
+    "onTheBottom40Rows": 5759,
+    "rowsWithAny": 164
+   },
+   "b": {
+    "pixels": 5824,
+    "box": [
+     786,
+     449,
+     889,
+     602
+    ],
+    "lowestRow": 602,
+    "onTheBottom40Rows": 0,
+    "rowsWithAny": 153
+   }
+  }
+ }
+}

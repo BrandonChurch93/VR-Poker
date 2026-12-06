@@ -1,0 +1,45 @@
+
+ RUN  v4.1.12 /home/user/workspace/wt-shop
+
+ ❯  unit  tests/shop.card-layout.test.ts (11 tests | 1 failed) 1149ms
+     ✓ verifies every interactive hitbox across all 3 tabs and all 18 Detail views lies inside [0,1]x[0,1] and inner border safe margins with positive area and zero sibling overlap 13ms
+     ✓ verifies Grid View text, badges (SHORT + OWNED x99), icons, and repriced prices stay inside safe margins with zero collisions across all 3 tabs and both film/rough tiers 136ms
+     ✓ no tile's picture or price lies under a finger of the hand that holds the card (B1260, 2): the seventh tile of the tab as it was seen first, then every tile of the three tabs under either hand, at both canvas sizes; the grid ends where the band free of tiles begins 10ms
+     × no plate and no price of the thing's big view lies under a finger of the hand that holds the card (B1282, 2): the road flare's page as it was seen first, then the 18 pages under either hand, at both canvas sizes, with the name, the OWNED badge and the picture's square as well 10ms
+     ✓ verifies Detail View typography, repriced prices, OWNED badges, and BUY/BACK buttons across all 18 items, affordability states, and both film/rough tiers 156ms
+     ✓ formats extreme & corrupt bankroll/dollar values ($0, $5, $999, $99,999, negative, NaN, Infinity) cleanly without NaN, negative signs, or layout breakage 33ms
+     ✓ handles pending payment and night-over UI states cleanly in live shopSystem + 3D card drawer 60ms
+     ✓ the BUY plate says what the thing's order does (B907, 3; B930, 3): ORDERED, ORDERED x2, TABLE'S FULL in the words' builder's numbers, inside the plate, never struck, on all 18 pages and both canvas sizes; BUY as before with no plate  304ms
+     ✓ the OWNED badge is of the plates' family (B980, 2a): the ORDERED plate's ground and border, the ink #d0c0a2, its own box and its own type kept, the same hovered, in focus or neither, on the 18 pages and the 18 tiles and both canvas sizes  350ms
+     ✓ the drawer reads the plate from the world alone: ORDERED while world.shop.orders or world.shop.serve holds the thing, TABLE'S FULL while world.shop.full holds it, BUY otherwise; one redraw for each change and none between 12ms
+     ✓ maps every hitbox center across all 3 tabs, all 18 Grid tiles, and all 18 Detail views back to the exact same action via Three.js Raycaster UV hit-testing 64ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/shop.card-layout.test.ts > Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll & Hitbox Integrity > no plate and no price of the thing's big view lies under a finger of the hand that holds the card (B1282, 2): the road flare's page as it was seen first, then the 18 pages under either hand, at both canvas sizes, with the name, the OWNED badge and the picture's square as well
+AssertionError: film (1024x674): under the left hand's fingers on the page as it was seen: expected [ 'flare BACK plate' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "flare BACK plate",
++ ]
+
+ ❯ tests/shop.card-layout.test.ts:695:134
+    693|     // First what was seen (the take shop.card.in-hand: the road flare…
+    694|     for (const res of RESOLUTIONS) {
+    695|       expect(hidden("flare", LEFT_HAND_FINGERS, res, 200), `${res.labe…
+       |                                                                                                                                      ^
+    696|     }
+    697|     // Then the 18 pages, under either hand, at both canvas sizes, wit…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  03:43:37
+   Duration  2.33s (transform 751ms, setup 0ms, import 991ms, tests 1.15s, environment 0ms)
+

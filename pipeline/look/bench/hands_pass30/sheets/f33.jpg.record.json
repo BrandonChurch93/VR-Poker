@@ -1,0 +1,7 @@
+{
+ "made": "Dec 5, 2026, 2:39 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "0d434522895c4340c340cb149bd5b42ed023dfe3",
+ "what": "the rough tier from the eyes, at rest (tick 66); JPEG at quality 90 of the PNG of run 'after' (no number is read from this file)",
+ "command": "still_long.mjs --view eyes --tier rough --preset hand.whole --seed 1987 --frame 33"
+}

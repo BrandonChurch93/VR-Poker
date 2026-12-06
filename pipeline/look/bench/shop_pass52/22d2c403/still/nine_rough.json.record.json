@@ -1,0 +1,21 @@
+{
+  "made": "Dec 5, 2026, 6:38 PM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "22d2c4035dbf865649f5f0905b1564bb17f798c7",
+  "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+  "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "several bought things in the room at once, from the seat",
+  "tier": "rough",
+  "preset": "shop.camera",
+  "frame": 4320,
+  "takeSha256": "02b2d2deb4bd7afd6faa589fc24004151fccc517b355d5c5106a3c7781f1977a"
+}

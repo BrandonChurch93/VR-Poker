@@ -1,0 +1,36 @@
+{
+  "merge": "d175a5a929dccdeb5478afb703e88314b08be41b",
+  "parents": {
+    "heads agent/tripo-heads-in-game": "2972d7f641602dca21482c2c900432ae8994a143",
+    "shop agent/shop-unit": "e46a79e567480889b0162687221c5886c0594d2b"
+  },
+  "neverPushed": true,
+  "changesInTheTreeAfterTheDraws": 0,
+  "tools": [
+    "pipeline/look/bench/shop_tools/seat3x.mjs --tier rough --out <dir> --jpeg",
+    "pipeline/look/bench/shop_tools/cardhands.mjs --tier rough --out <dir> --plays in-hand --whats tag --lens both"
+  ],
+  "pictures": [
+    "cardhands.in-hand.03.tag.eyes.rough.jpg",
+    "cardhands.in-hand.03.tag.read.rough.jpg",
+    "shop_card_3x_rough.jpg",
+    "shop_seat_rough.jpg"
+  ],
+  "jpegsMadeFromTheToolsPng": {
+    "how": "PIL 13.0.0, Image.save(quality=90), outside the tool; the record beside each is the tool's own for the PNG, bytes unchanged (B831)",
+    "files": [
+      {
+        "jpeg": "cardhands.in-hand.03.tag.read.rough.jpg",
+        "fromPng": "cardhands.in-hand.03.tag.read.rough.png",
+        "pngSha256": "01a6473725e3a1651cfa0622cc1131195359d5a685287f68422607e6921da133",
+        "pngBytes": 1387232
+      },
+      {
+        "jpeg": "cardhands.in-hand.03.tag.eyes.rough.jpg",
+        "fromPng": "cardhands.in-hand.03.tag.eyes.rough.png",
+        "pngSha256": "8a334148d43430fb6d7dc0c448411f182072c74466b83b5b7a7123bc0b687f03",
+        "pngBytes": 1613434
+      }
+    ]
+  }
+}

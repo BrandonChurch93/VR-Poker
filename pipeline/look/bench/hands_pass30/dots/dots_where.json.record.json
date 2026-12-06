@@ -1,0 +1,20 @@
+{
+ "made": "Dec 5, 2026, 6:18 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "d85c199478495b6af92f96e08710f2269482e245",
+ "changes": 0,
+ "what": "where the dots counted on film lie (dots_where.py): a measure of stills already drawn, no new draw",
+ "command": "python3 pipeline/look/bench/hands_pass30/dots/dots_where.py heads_s1987_right_film=out/work/tw_before/s1987_right_film.png:836,441,1136,741 heads_s9_right_film=out/work/tw_before/s9_right_film.png:1037,465,1337,765",
+ "stills": {
+  "tube_film": "this folder's tube_film.png (commit 367c84b5, an old head's tree; the box holds no head)",
+  "reach_film": "this folder's reach_film.png (the same)",
+  "heads_s1987_right_film": "the PNG of ../inside3/s1987_right_film_before.jpg (its record's pngSha256), drawn on the scratch merge a0a466eb34ce1db184073fb7d87102b57dedda7c",
+  "heads_s9_right_film": "the PNG of ../inside3/s9_right_film_before.jpg (its record's pngSha256), drawn on the scratch merge a0a466eb34ce1db184073fb7d87102b57dedda7c"
+ },
+ "files": {
+  "dots_where.json": "4ab0621cde2126d0e88ae4ef1d88c2e0232b6a7f9634a36c79c85186b7398ea4",
+  "where_tube_film_x3.jpg": "8f2d69450c3225327417b78be3fdef989d5d4db5cdac70edefbd094b4787a22d",
+  "where_heads_s1987_right_film_x3.jpg": "0e2fee7aa668a722ec7a61e80dbb9ea17f78c6bb38262dc0576b2c62fc4bcb85",
+  "where_heads_s9_right_film_x3.jpg": "5b2aec2c8efebdb6c14cbd5a20c214928df1e5329d30d47737e72d75c4f5e436"
+ }
+}

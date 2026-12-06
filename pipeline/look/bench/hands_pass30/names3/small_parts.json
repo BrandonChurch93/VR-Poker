@@ -1,0 +1,134 @@
+{
+ "shoulders_m": {
+  "left": [
+   -0.2,
+   1.04,
+   0.8999999999999999
+  ],
+  "right": [
+   0.2,
+   1.04,
+   0.8999999999999999
+  ],
+  "reachM_of_the_seat": 0.6
+ },
+ "tiers": {
+  "rough": {
+   "png_sha256": "4283db3cb0e77338b50099248361a97cea6cbd879222a0a1949aa50a3612cb06",
+   "commit": "4d48faee641fee9b56e0d53370c9a25ccac7b460",
+   "parents": [
+    "8c7ba5a32d334530d33b7111d102e8589c8ea897",
+    "44f53abde90143383bfb67533e2f0e0b178c4407"
+   ],
+   "changes": false,
+   "dial_middle_px": [
+    794.0,
+    589.0
+   ],
+   "strap under the case": [
+    37.8,
+    11.6,
+    2.8
+   ],
+   "skin beside the watch": [
+    194.4,
+    121.8,
+    85.5
+   ],
+   "sleeve": [
+    62.9,
+    94.5,
+    126.9
+   ],
+   "wrist_from_shoulder_m": {
+    "left": {
+     "wrist": [
+      0.07,
+      1.06,
+      0.668
+     ],
+     "m": 0.357
+    },
+    "right": {
+     "wrist": [
+      0.042,
+      0.85,
+      -0.425
+     ],
+     "m": 1.347
+    }
+   },
+   "still": "watch_up_rough.jpg"
+  },
+  "film": {
+   "png_sha256": "0ab3f15313639b7a9332704652f29f92410e20a7e4614cd528484f658a1cbb1c",
+   "commit": "4d48faee641fee9b56e0d53370c9a25ccac7b460",
+   "parents": [
+    "8c7ba5a32d334530d33b7111d102e8589c8ea897",
+    "44f53abde90143383bfb67533e2f0e0b178c4407"
+   ],
+   "changes": false,
+   "dial_middle_px": [
+    794.0,
+    590.0
+   ],
+   "strap under the case": [
+    37.8,
+    11.7,
+    2.9
+   ],
+   "skin beside the watch": [
+    194.8,
+    122.5,
+    86.1
+   ],
+   "sleeve": [
+    60.6,
+    92.4,
+    125.8
+   ],
+   "wrist_from_shoulder_m": {
+    "left": {
+     "wrist": [
+      0.07,
+      1.06,
+      0.668
+     ],
+     "m": 0.357
+    },
+    "right": {
+     "wrist": [
+      0.042,
+      0.85,
+      -0.425
+     ],
+     "m": 1.347
+    }
+   },
+   "still": "watch_up_film.jpg"
+  }
+ },
+ "rough_over_film_r_plus_g_plus_b": {
+  "strap under the case": 1.0,
+  "skin beside the watch": 1.0,
+  "sleeve": 1.02
+ },
+ "drawn_from": {
+  "what": "a scratch merge, never pushed",
+  "scratch_merge": "4d48faee641fee9b56e0d53370c9a25ccac7b460",
+  "lights_commit_on_agent_light_join": "8c7ba5a32d334530d33b7111d102e8589c8ea897",
+  "heads_branch_tip_inside_it": "2a4d43b1e98d311618a218b6aa3582821b6976ff",
+  "hands_tip": "44f53abde90143383bfb67533e2f0e0b178c4407"
+ },
+ "the_same_pair_on_the_lights_first_commit_b60f5f46_rough_over_film": {
+  "strap under the case": 1.0,
+  "skin beside the watch": 1.0,
+  "sleeve": 1.02
+ },
+ "before_the_lights_commit_rough_over_film": {
+  "strap under the case": 2.78,
+  "sleeve": 3.25,
+  "skin beside the watch": 1.0,
+  "read_on": "scratch merge a235a6a0 (heads 18d4b7ae + hands ea21f42f), hands_pass30/names/small_parts.json"
+ }
+}

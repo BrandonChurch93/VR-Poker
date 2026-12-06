@@ -62,37 +62,28 @@
 // tree's with these men's files only up to 2d0589f9; with aceca511's they read the six below, so in a merge of the
 // two this file is taken whole.
 //
-// DONNIE'S PIN OF SEED 1987, RE-PINNED (the lead's ruling B1581 (1), Dec 6, 2026): 0.2557 -> 0.2382 rad. MEASURED
-// on agent/rough-bodies at 220c8373 (the body's laugh by the row's beats), silent lengths: his largest turn of
-// the night is 0.2382 rad at tick 6,156; the turn of 0.2557 at tick 37,152 (idle) is no longer the largest.
-// 220c8373 moved it (the cause STATED): a laugh row's body laugh now begins on its first beat and runs to its last, so the men's
-// actions and the looks drawn after them fall on other ticks of the same night (the game's and the talk's
-// chains are the same). The bar stays 0.30 rad. With the looks' commit e099d8e3 after it the same night reads
-// 0.2360 at tick 50,200 (idle, line D2.35), inside this pin's width; that commit moves three more of the six
-// (Vince seed 1987 0.2415, seed 3 0.2518; Donnie seed 3 0.2359), which are not re-pinned here: the lead rules.
+// THE PINS ON THE BATCH'S TREE b73fe7e3 (the lead's ruling B1369 (2), Dec 6, 2026). MEASURED on the joiner's
+// agent/whole-game-scratch-next6 b73fe7e3 with the pins above it, 1:15 to 1:19 AM MT, silent lengths (the test reads
+// no list): four of the six read their pins to four places (Vince 0.2518 / 0.2341 / 0.2411, Donnie seed 3 0.2597,
+// same ticks, same actions); two of Donnie's moved, old pin -> read: seed 2 0.2460 (tick 44,756, lean back, a cut)
+// -> 0.2657 (tick 54,028, show his cards, line A9.11), seed 1987 0.2557 (tick 37,152, idle) -> 0.2658 (tick 62,244,
+// show his cards, line A9.11). At tick 54,028 of seed 2 his head's mount goes from yaw -107.10 pitch 19.45 to yaw
+// -100.85 pitch 33.56 degrees in the one drawn step, on the look "cards" (MEASURED, one walk of the night to that
+// tick). WHAT MOVED THEM: UNKNOWN when this was written; the joiner reads it among the heads' merges 9 to 11, the
+// table's a5054a17 and the light's 69c071a8. The bar 0.30 rad is asserted first and does not move; the width stays
+// 0.005 rad.
 //
-// THE THREE PINS THE LOOKS' COMMIT MOVED, RE-PINNED (the lead's ruling B1586 (2), Dec 6, 2026: each to today's
-// value only where the bar the pin stands under still holds; old pin, new value and the bar for each). MEASURED
-// on agent/rough-bodies at 04fda8b8, silent lengths (this file reads no list). e099d8e3 moved them (the cause
-// STATED): on a man's own row his look is now on the one the row is said to, and a look past 90 degrees is held,
-// so the looks of a night begin on other ticks and from other points than before; the largest turn of a night
-// is another look's. The bar stays 0.30 rad and holds for each:
-//   Vince seed 1987: old pin 0.2341, new value 0.2415 rad at tick 87,092 (idle), bar 0.30 rad.
-//   Vince seed 3: old pin 0.2411, new value 0.2518 rad at tick 92,852 (idle), bar 0.30 rad.
-//   Donnie seed 3: old pin 0.2597, new value 0.2359 rad at tick 56,228 (idle, line D3.30), bar 0.30 rad.
-//
-// DONNIE'S PIN OF SEED 2, RE-PINNED ON THE MERGE OF THE HEADS' MERGE 27 (the lead's rulings B1774 (2) and B1775 (3)
-// and (4), Dec 6, 2026): 0.246 -> 0.2657 rad. MEASURED 1:22 to 1:25 PM MT on the merge of 83797695
-// (agent/tripo-heads-in-game) into agent/rough-bodies at 2e4cedee, silent lengths (this file reads no list), with
-// the heads of 80470bfa (Donnie's blobs ef5ea05b27 rough, 44f8e93c04 film). Two things move the six on that merge:
-//   the merge itself, the faces' line not yet carried: Vince 0.2518 / 0.2340 / 0.2487 and Donnie 0.2460 / 0.2332 /
-//     0.2503 on seeds 2 / 1987 / 3, of which Vince seed 1987 (pin 0.2415) and Donnie seed 3 (pin 0.2359) stood
-//     outside the width;
-//   the faces' owner's line carried into Sal's puppet (the look at a man's own line is held 1.2 s by his tempo at
-//     the least, 3868d8ba): Vince 0.2518 / 0.2420 / 0.2487 and Donnie 0.2657 / 0.2355 / 0.2354. Five of the six
-//     stand inside the width of their pins and are left as they are; Donnie's of seed 2 is now 0.2657 rad at tick
-//     48,356 (show his cards, line A9.11) where 0.2460 at tick 44,756 (lean back, a cut) stood.
-// The bar stays 0.30 rad and holds for each of the six.
+// THE PINS ON THE NEXT TREE 1a2f2a5c (the lead's ruling B1426 (1) and (2), Dec 6, 2026). MEASURED on the joiner's
+// agent/whole-game-scratch-next9 1a2f2a5c with the pins above it, 3:54 to 3:57 AM MT, silent lengths (the test reads
+// no list): five of the six moved down past the width, old pin -> read: Vince seed 2 0.2518 -> 0.2431 (tick 65,728,
+// idle), seed 3 0.2411 -> 0.2325 (tick 96,408, idle); Donnie seed 2 0.2657 -> 0.2599 (tick 54,028, show his cards,
+// line A9.11), seed 1987 0.2658 -> 0.2600 (tick 62,244, show his cards, line A9.11), seed 3 0.2597 -> 0.2510 (tick
+// 5,944, fix his hair). The sixth, Vince seed 1987, reads 0.2307 (tick 104,140, idle), 0.0034 from its pin 0.2341,
+// inside the width: its pin is not set again. WHAT MOVED THEM, MEASURED by the joiner: the join's merge 8d9c9367 of
+// Sal's scene's seat 1f60350f (Sal's head 51.87 mm forward on its mount, B1327 (1)); on its parent c3dfc800 the six
+// read their pins, on 8d9c9367 alone the same five numbers as on the whole tree. It is a meant move of where Sal's
+// head stands, which the two men look at. No head turns over 0.30; the bar 0.30 rad is asserted first and does not
+// move; the width stays 0.005 rad.
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
@@ -113,9 +104,18 @@ const HELD: readonly Man[] = ["Vince", "Donnie"];
 /** How far from its pin a held man's largest turn may read, radians (B1213 (2); 0.005 by B1268 (3)). */
 const PIN_WIDTH_RAD = 0.005;
 /** What the two held men read today, radians, seeds 2 / 1987 / 3 (B734 (2)). */
+// Three pins counted again by the joiner on batch (a)'s last tree (the lead's B1651 (2), B1657 (1)), the bar's
+// line above untouched (0.30 rad; the width 0.005 rad):
+//   seed 3 Vince 0.2325 -> 0.2400 (tick 92,852, idle); seed 1987 Donnie 0.26 -> 0.2396 (tick 109,720, idle);
+//   seed 3 Donnie 0.251 -> 0.2321 (tick 5,940, fix his hair).
+// Movers, from the joiner's readings along the batch: seed 3 Vince first read 0.2207 at tick 67,972 on 18b03ffa,
+// moved by the shop's 5e2c4150 (seed 3's night ends on 96,388 where 96,524 stood); then the heads' 07542430 (the
+// own-line look, B1580 (5)) moved four of the six on f60485f0 (seed 1987 Vince 0.2284, seed 1987 Donnie 0.2307,
+// seed 3 Vince 0.2400, seed 3 Donnie 0.2401 on c20dfe08), and its mend 3868d8ba (that look held 1.2 s at the
+// least) with merge 26's heads gives the three above; seed 1987 Vince reads 0.2331, inside its pin's width again.
 const TODAY: Record<"Vince" | "Donnie", Record<number, number>> = {
-  Vince: { 2: 0.2518, 1987: 0.2415, 3: 0.2518 },
-  Donnie: { 2: 0.2657, 1987: 0.2382, 3: 0.2359 },
+  Vince: { 2: 0.2431, 1987: 0.2341, 3: 0.24 },
+  Donnie: { 2: 0.2599, 1987: 0.2396, 3: 0.2321 },
 };
 
 const k = config.clock.tickHz / config.clock.puppetStepHz;

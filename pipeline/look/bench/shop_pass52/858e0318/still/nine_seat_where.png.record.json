@@ -1,0 +1,50 @@
+{
+ "what": "where two pictures differ: the part of a, the same part of b, and white where they differ; no text in it",
+ "a": {
+  "file": "bb839106/still/nine_seat_rough.png",
+  "sha256": "3336843bb2ead959d10650e1a6d082a3f7fba6f97079fe28c9045e76ee1f014a",
+  "commit": "bb8391063bcdd5bdb982225614f9f74e4f18cffe"
+ },
+ "b": {
+  "file": "858e0318/still/nine_seat_rough.png",
+  "sha256": "e02a17ac42e5f42e55f4eb92a6e0ad2cd636e08532bce814ddc2dd5c86f9868e",
+  "commit": "858e0318eaae2207149507b49ed299f2fd5c1aa5"
+ },
+ "size": [
+  1280,
+  720
+ ],
+ "pixels": 921600,
+ "differ": 1,
+ "largestStep": 1,
+ "box": [
+  759,
+  532,
+  783,
+  556
+ ],
+ "margin": 12,
+ "scale": 8,
+ "panels": [
+  "a",
+  "b",
+  "white where they differ"
+ ],
+ "each": [
+  {
+   "x": 771,
+   "y": 544,
+   "a": [
+    121,
+    60,
+    3
+   ],
+   "b": [
+    120,
+    60,
+    3
+   ],
+   "step": 1
+  }
+ ]
+}

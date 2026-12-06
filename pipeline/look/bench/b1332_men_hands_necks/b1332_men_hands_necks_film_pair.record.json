@@ -1,0 +1,309 @@
+{
+  "made": "Dec 6, 2026, 12:23 AM MT",
+  "agent": "world_light_m193",
+  "what": "B1332 (3) film seat pair before and after carrying skin grade to the three men's hands and Donnie's neck (Vince's and Sal's necks are not shown in V1 and left).",
+  "tiers": [
+    "rough",
+    "film"
+  ],
+  "view": "room.v1",
+  "viewport": "1280x720",
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "tick": 33,
+  "lookSha256": "11ace45b327208cc58807714791aa6689a37dc197a7281453e11a06727ce2789",
+  "imageSha256": "fff3228c67855c0dd980e65ae20cd8bc5de7496c9dbc1f061e01b1292b3b905e",
+  "notShownInV1": [
+    "vince_neck (covered by turtleneck)",
+    "sal_neck (covered by collar/tie/jowl)"
+  ],
+  "boxesMeasured": {
+    "vince_R_hand": {
+      "v1Box": [
+        282,
+        442,
+        324,
+        466
+      ],
+      "gameBox": [
+        312,
+        518,
+        375,
+        545
+      ],
+      "v1": [
+        190.6,
+        115.7,
+        92.1
+      ],
+      "rough": [
+        185.2,
+        115.8,
+        89.1
+      ],
+      "film": [
+        197.2,
+        116.9,
+        85.2
+      ],
+      "roughDelta": [
+        -5.4,
+        0.1,
+        -3.1
+      ],
+      "filmDelta": [
+        6.6,
+        1.2,
+        -6.9
+      ],
+      "maxAbs": 6.9
+    },
+    "vince_L_hand": {
+      "v1Box": [
+        372,
+        444,
+        402,
+        468
+      ],
+      "gameBox": [
+        415,
+        420,
+        445,
+        444
+      ],
+      "v1": [
+        217.2,
+        139.0,
+        107.4
+      ],
+      "rough": [
+        209.7,
+        136.1,
+        110.7
+      ],
+      "film": [
+        211.0,
+        131.3,
+        102.6
+      ],
+      "roughDelta": [
+        -7.5,
+        -2.9,
+        3.2
+      ],
+      "filmDelta": [
+        -6.2,
+        -7.7,
+        -4.8
+      ],
+      "maxAbs": 7.7
+    },
+    "sal_R_hand": {
+      "v1Box": [
+        505,
+        424,
+        542,
+        446
+      ],
+      "gameBox": [
+        556,
+        368,
+        594,
+        384
+      ],
+      "v1": [
+        236.4,
+        162.6,
+        127.6
+      ],
+      "rough": [
+        239.7,
+        160.9,
+        128.8
+      ],
+      "film": [
+        236.8,
+        156.1,
+        124.5
+      ],
+      "roughDelta": [
+        3.3,
+        -1.7,
+        1.3
+      ],
+      "filmDelta": [
+        0.4,
+        -6.6,
+        -3.0
+      ],
+      "maxAbs": 6.6
+    },
+    "sal_L_hand": {
+      "v1Box": [
+        732,
+        408,
+        774,
+        430
+      ],
+      "gameBox": [
+        734,
+        392,
+        760,
+        408
+      ],
+      "v1": [
+        199.8,
+        123.9,
+        110.6
+      ],
+      "rough": [
+        205.8,
+        119.1,
+        108.4
+      ],
+      "film": [
+        202.6,
+        118.3,
+        108.6
+      ],
+      "roughDelta": [
+        6.1,
+        -4.7,
+        -2.2
+      ],
+      "filmDelta": [
+        2.9,
+        -5.5,
+        -2.1
+      ],
+      "maxAbs": 6.1
+    },
+    "donnie_R_hand": {
+      "v1Box": [
+        900,
+        446,
+        932,
+        468
+      ],
+      "gameBox": [
+        852,
+        446,
+        878,
+        465
+      ],
+      "v1": [
+        152.0,
+        97.4,
+        78.1
+      ],
+      "rough": [
+        154.2,
+        101.2,
+        73.9
+      ],
+      "film": [
+        155.9,
+        103.6,
+        73.9
+      ],
+      "roughDelta": [
+        2.2,
+        3.8,
+        -4.1
+      ],
+      "filmDelta": [
+        3.9,
+        6.2,
+        -4.2
+      ],
+      "maxAbs": 6.2
+    },
+    "donnie_L_hand": {
+      "v1Box": [
+        986,
+        452,
+        1028,
+        478
+      ],
+      "gameBox": [
+        912,
+        482,
+        954,
+        505
+      ],
+      "v1": [
+        185.0,
+        115.1,
+        91.9
+      ],
+      "rough": [
+        178.7,
+        116.9,
+        92.5
+      ],
+      "film": [
+        176.4,
+        111.5,
+        84.8
+      ],
+      "roughDelta": [
+        -6.4,
+        1.8,
+        0.6
+      ],
+      "filmDelta": [
+        -8.6,
+        -3.6,
+        -7.1
+      ],
+      "maxAbs": 8.6
+    },
+    "donnie_neck": {
+      "v1Box": [
+        1056,
+        362,
+        1082,
+        376
+      ],
+      "gameBox": [
+        1078,
+        327,
+        1114,
+        335
+      ],
+      "v1": [
+        135.1,
+        74.2,
+        45.0
+      ],
+      "rough": [
+        143.0,
+        80.4,
+        51.1
+      ],
+      "film": [
+        136.7,
+        72.9,
+        44.7
+      ],
+      "roughDelta": [
+        8.0,
+        6.2,
+        6.1
+      ],
+      "filmDelta": [
+        1.6,
+        -1.3,
+        -0.3
+      ],
+      "maxAbs": 8.0
+    }
+  },
+  "faceBoxesMaxDelta": {
+    "rough": 0.0,
+    "film": 0.0
+  },
+  "referenceCopiesUsed": [
+    "/tmp/b784_V1.png"
+  ]
+}

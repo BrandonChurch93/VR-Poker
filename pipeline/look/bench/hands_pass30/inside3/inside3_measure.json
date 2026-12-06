@@ -1,0 +1,636 @@
+{
+ "what": "each still before the trial against the still at the trial's commit, read from the PNG stills' own pixels",
+ "cloth": "the sleeve's dark blue: blue more than 4 over red, and r+g+b under 200",
+ "rows": {
+  "s1987_left_rough": {
+   "before": "s1987_left_rough_before.jpg",
+   "before_png_sha256": "95db453f7345889950b98280097838ee1377dcc5b5592d93d361a4c0d9dea031",
+   "before_commit": "a0a466eb34ce1db184073fb7d87102b57dedda7c",
+   "after": "s1987_left_rough_after.jpg",
+   "after_png_sha256": "b0b7f8e3cef30232879547d5e8f4b327cb0fa3997ee8e3de0c40b0a407422fc0",
+   "after_commit": "c004e48c28656277cdb1845b3c2715b4ac235e11",
+   "seed": 1987,
+   "frame": 4370,
+   "tier": "rough",
+   "size": [
+    1360,
+    765
+   ],
+   "draws_a_sample": {
+    "before": 74,
+    "after": 74
+   },
+   "triangles_a_sample": {
+    "before": 180007,
+    "after": 180007
+   },
+   "draw_seconds": {
+    "before": 11.128349031,
+    "after": 11.920636256
+   },
+   "px_differing_over_24": 24441,
+   "px_differing_at_all": 24447,
+   "px_differing_over_24_outside_the_pair_box": 0,
+   "box_of_the_differing": [
+    104,
+    529,
+    364,
+    764
+   ],
+   "pair_box": [
+    84,
+    465,
+    384,
+    765
+   ],
+   "cloth_px": {
+    "before": 23784,
+    "after": 7886
+   },
+   "cloth_px_in_the_pair_box": {
+    "before": 17769,
+    "after": 1871,
+    "of": 90000
+   },
+   "cloth_px_darker_than_30_in_r_plus_g_plus_b": {
+    "before": 44,
+    "after": 44
+   },
+   "px_brighter_after_by_over_60": 381,
+   "px_darker_after_by_over_60": 15227,
+   "cloth_before_and_not_cloth_after": 15898,
+   "cloth_after_and_not_cloth_before": 0,
+   "cloth_in_the_pair_box_in_pieces": {
+    "before": {
+     "pieces": 7257,
+     "px_apart_from_the_largest": 10493,
+     "pieces_apart_of_20_px_or_more": 29
+    },
+    "after": {
+     "pieces": 380,
+     "px_apart_from_the_largest": 739,
+     "pieces_apart_of_20_px_or_more": 1
+    }
+   },
+   "strongest_upright_step_over_10_px_where_the_stills_differ": {
+    "at": [
+     244,
+     529
+    ],
+    "after": 183.2,
+    "the_same_place_before": 178.0,
+    "the_strongest_before_there": 178.0
+   },
+   "strongest_level_step_over_10_px_where_the_stills_differ": {
+    "at": [
+     236,
+     529
+    ],
+    "after": 373.0,
+    "the_same_place_before": 372.7,
+    "the_strongest_before_there": 372.7
+   },
+   "pair": "pair_s1987_left_rough_x3.jpg"
+  },
+  "s1987_right_film": {
+   "before": "s1987_right_film_before.jpg",
+   "before_png_sha256": "3d62ba0088c9a201fa3de17569880f222185751d35c8e1b5bfcc37cd2fa4e658",
+   "before_commit": "a0a466eb34ce1db184073fb7d87102b57dedda7c",
+   "after": "s1987_right_film_after.jpg",
+   "after_png_sha256": "0532687a364c30d36f00326690f42ccf7f394749d10df2a139b43416b8a51e33",
+   "after_commit": "c004e48c28656277cdb1845b3c2715b4ac235e11",
+   "seed": 1987,
+   "frame": 1444,
+   "tier": "film",
+   "size": [
+    1360,
+    765
+   ],
+   "draws_a_sample": {
+    "before": 381.8125,
+    "after": 381.8125
+   },
+   "triangles_a_sample": {
+    "before": 2954292.75,
+    "after": 2954292.75
+   },
+   "draw_seconds": {
+    "before": 129.898946806,
+    "after": 137.319053225
+   },
+   "px_differing_over_24": 24066,
+   "px_differing_at_all": 53695,
+   "px_differing_over_24_outside_the_pair_box": 0,
+   "box_of_the_differing": [
+    896,
+    455,
+    1076,
+    728
+   ],
+   "pair_box": [
+    836,
+    441,
+    1136,
+    741
+   ],
+   "cloth_px": {
+    "before": 49056,
+    "after": 26401
+   },
+   "cloth_px_in_the_pair_box": {
+    "before": 34243,
+    "after": 11588,
+    "of": 90000
+   },
+   "cloth_px_darker_than_30_in_r_plus_g_plus_b": {
+    "before": 5357,
+    "after": 1993
+   },
+   "px_brighter_after_by_over_60": 3675,
+   "px_darker_after_by_over_60": 34,
+   "cloth_before_and_not_cloth_after": 22806,
+   "cloth_after_and_not_cloth_before": 151,
+   "cloth_in_the_pair_box_in_pieces": {
+    "before": {
+     "pieces": 66,
+     "px_apart_from_the_largest": 96,
+     "pieces_apart_of_20_px_or_more": 0
+    },
+    "after": {
+     "pieces": 17,
+     "px_apart_from_the_largest": 141,
+     "pieces_apart_of_20_px_or_more": 1
+    }
+   },
+   "strongest_upright_step_over_10_px_where_the_stills_differ": {
+    "at": [
+     970,
+     701
+    ],
+    "after": 158.3,
+    "the_same_place_before": 97.6,
+    "the_strongest_before_there": 101.3
+   },
+   "strongest_level_step_over_10_px_where_the_stills_differ": {
+    "at": [
+     950,
+     688
+    ],
+    "after": 217.4,
+    "the_same_place_before": 127.9,
+    "the_strongest_before_there": 184.3
+   },
+   "pair": "pair_s1987_right_film_x3.jpg"
+  },
+  "s1987_right_rough": {
+   "before": "s1987_right_rough_before.jpg",
+   "before_png_sha256": "6271f23f204d566d4c36e2e40500f6b1a8cad69b59a599a9554a64743b1b9946",
+   "before_commit": "a0a466eb34ce1db184073fb7d87102b57dedda7c",
+   "after": "s1987_right_rough_after.jpg",
+   "after_png_sha256": "c629c356b278870b83e76babff91f32a58e97cbefa76a5ebb526f37cbe2fe0a1",
+   "after_commit": "c004e48c28656277cdb1845b3c2715b4ac235e11",
+   "seed": 1987,
+   "frame": 1444,
+   "tier": "rough",
+   "size": [
+    1360,
+    765
+   ],
+   "draws_a_sample": {
+    "before": 76,
+    "after": 76
+   },
+   "triangles_a_sample": {
+    "before": 178593,
+    "after": 178593
+   },
+   "draw_seconds": {
+    "before": 15.173277686,
+    "after": 15.781143555
+   },
+   "px_differing_over_24": 31725,
+   "px_differing_at_all": 31754,
+   "px_differing_over_24_outside_the_pair_box": 0,
+   "box_of_the_differing": [
+    895,
+    449,
+    1125,
+    734
+   ],
+   "pair_box": [
+    860,
+    441,
+    1160,
+    741
+   ],
+   "cloth_px": {
+    "before": 23134,
+    "after": 3365
+   },
+   "cloth_px_in_the_pair_box": {
+    "before": 20342,
+    "after": 573,
+    "of": 90000
+   },
+   "cloth_px_darker_than_30_in_r_plus_g_plus_b": {
+    "before": 33,
+    "after": 33
+   },
+   "px_brighter_after_by_over_60": 58,
+   "px_darker_after_by_over_60": 26166,
+   "cloth_before_and_not_cloth_after": 19772,
+   "cloth_after_and_not_cloth_before": 3,
+   "cloth_in_the_pair_box_in_pieces": {
+    "before": {
+     "pieces": 6072,
+     "px_apart_from_the_largest": 7900,
+     "pieces_apart_of_20_px_or_more": 3
+    },
+    "after": {
+     "pieces": 105,
+     "px_apart_from_the_largest": 112,
+     "pieces_apart_of_20_px_or_more": 0
+    }
+   },
+   "strongest_upright_step_over_10_px_where_the_stills_differ": {
+    "at": [
+     1085,
+     546
+    ],
+    "after": 223.5,
+    "the_same_place_before": 185.1,
+    "the_strongest_before_there": 188.8
+   },
+   "strongest_level_step_over_10_px_where_the_stills_differ": {
+    "at": [
+     1100,
+     534
+    ],
+    "after": 271.3,
+    "the_same_place_before": 251.4,
+    "the_strongest_before_there": 251.4
+   },
+   "pair": "pair_s1987_right_rough_x3.jpg"
+  },
+  "s2_right_rough": {
+   "before": "s2_right_rough_before.jpg",
+   "before_png_sha256": "a64a33d950f06c227314dca9240befdc0a8f9221dddc81ec64c7129f5ae280ba",
+   "before_commit": "a0a466eb34ce1db184073fb7d87102b57dedda7c",
+   "after": "s2_right_rough_after.jpg",
+   "after_png_sha256": "3e3348650261f8a74872b335c03af3e7a04f87a6b4c1d7bad516083874b9c05b",
+   "after_commit": "c004e48c28656277cdb1845b3c2715b4ac235e11",
+   "seed": 2,
+   "frame": 2913,
+   "tier": "rough",
+   "size": [
+    1360,
+    765
+   ],
+   "draws_a_sample": {
+    "before": 76,
+    "after": 76
+   },
+   "triangles_a_sample": {
+    "before": 179351,
+    "after": 179351
+   },
+   "draw_seconds": {
+    "before": 15.123775895,
+    "after": 15.441037958
+   },
+   "px_differing_over_24": 29219,
+   "px_differing_at_all": 29255,
+   "px_differing_over_24_outside_the_pair_box": 0,
+   "box_of_the_differing": [
+    887,
+    457,
+    1105,
+    726
+   ],
+   "pair_box": [
+    846,
+    441,
+    1146,
+    741
+   ],
+   "cloth_px": {
+    "before": 21733,
+    "after": 3886
+   },
+   "cloth_px_in_the_pair_box": {
+    "before": 18398,
+    "after": 551,
+    "of": 90000
+   },
+   "cloth_px_darker_than_30_in_r_plus_g_plus_b": {
+    "before": 35,
+    "after": 35
+   },
+   "px_brighter_after_by_over_60": 13,
+   "px_darker_after_by_over_60": 24387,
+   "cloth_before_and_not_cloth_after": 17853,
+   "cloth_after_and_not_cloth_before": 6,
+   "cloth_in_the_pair_box_in_pieces": {
+    "before": {
+     "pieces": 5466,
+     "px_apart_from_the_largest": 7090,
+     "pieces_apart_of_20_px_or_more": 3
+    },
+    "after": {
+     "pieces": 100,
+     "px_apart_from_the_largest": 112,
+     "pieces_apart_of_20_px_or_more": 0
+    }
+   },
+   "strongest_upright_step_over_10_px_where_the_stills_differ": {
+    "at": [
+     1082,
+     546
+    ],
+    "after": 223.7,
+    "the_same_place_before": 208.4,
+    "the_strongest_before_there": 208.4
+   },
+   "strongest_level_step_over_10_px_where_the_stills_differ": {
+    "at": [
+     1087,
+     541
+    ],
+    "after": 232.7,
+    "the_same_place_before": 222.6,
+    "the_strongest_before_there": 222.6
+   },
+   "pair": "pair_s2_right_rough_x3.jpg"
+  },
+  "s5_right_rough": {
+   "before": "s5_right_rough_before.jpg",
+   "before_png_sha256": "f79afeec579c53580f5825fb4fb2907a4544b8cf0722831a6c0466212c590724",
+   "before_commit": "a0a466eb34ce1db184073fb7d87102b57dedda7c",
+   "after": "s5_right_rough_after.jpg",
+   "after_png_sha256": "959fa37b7de05f44340288714f38ef73cb0e28aa825062b81d5e2c7d8554c048",
+   "after_commit": "c004e48c28656277cdb1845b3c2715b4ac235e11",
+   "seed": 5,
+   "frame": 3032,
+   "tier": "rough",
+   "size": [
+    1360,
+    765
+   ],
+   "draws_a_sample": {
+    "before": 75,
+    "after": 75
+   },
+   "triangles_a_sample": {
+    "before": 178583,
+    "after": 178583
+   },
+   "draw_seconds": {
+    "before": 15.54410304,
+    "after": 17.963345504
+   },
+   "px_differing_over_24": 32438,
+   "px_differing_at_all": 32461,
+   "px_differing_over_24_outside_the_pair_box": 0,
+   "box_of_the_differing": [
+    897,
+    449,
+    1133,
+    738
+   ],
+   "pair_box": [
+    865,
+    443,
+    1165,
+    743
+   ],
+   "cloth_px": {
+    "before": 24265,
+    "after": 3555
+   },
+   "cloth_px_in_the_pair_box": {
+    "before": 21309,
+    "after": 599,
+    "of": 90000
+   },
+   "cloth_px_darker_than_30_in_r_plus_g_plus_b": {
+    "before": 27,
+    "after": 27
+   },
+   "px_brighter_after_by_over_60": 79,
+   "px_darker_after_by_over_60": 26481,
+   "cloth_before_and_not_cloth_after": 20715,
+   "cloth_after_and_not_cloth_before": 5,
+   "cloth_in_the_pair_box_in_pieces": {
+    "before": {
+     "pieces": 6356,
+     "px_apart_from_the_largest": 8286,
+     "pieces_apart_of_20_px_or_more": 3
+    },
+    "after": {
+     "pieces": 104,
+     "px_apart_from_the_largest": 111,
+     "pieces_apart_of_20_px_or_more": 0
+    }
+   },
+   "strongest_upright_step_over_10_px_where_the_stills_differ": {
+    "at": [
+     1086,
+     545
+    ],
+    "after": 224.5,
+    "the_same_place_before": 176.8,
+    "the_strongest_before_there": 184.3
+   },
+   "strongest_level_step_over_10_px_where_the_stills_differ": {
+    "at": [
+     1102,
+     534
+    ],
+    "after": 269.4,
+    "the_same_place_before": 241.3,
+    "the_strongest_before_there": 247.8
+   },
+   "pair": "pair_s5_right_rough_x3.jpg"
+  },
+  "s9_right_film": {
+   "before": "s9_right_film_before.jpg",
+   "before_png_sha256": "10cc06c44c4fa206839fde504d3117efe60e281dbd7470128e461367edc9f83a",
+   "before_commit": "a0a466eb34ce1db184073fb7d87102b57dedda7c",
+   "after": "s9_right_film_after.jpg",
+   "after_png_sha256": "c4805b239813de985f7ccfa7a0901c4ebc9662b83198ae69db9bf5f44cf77603",
+   "after_commit": "c004e48c28656277cdb1845b3c2715b4ac235e11",
+   "seed": 9,
+   "frame": 3700,
+   "tier": "film",
+   "size": [
+    1785,
+    765
+   ],
+   "draws_a_sample": {
+    "before": 385.3125,
+    "after": 385.3125
+   },
+   "triangles_a_sample": {
+    "before": 2957794.75,
+    "after": 2957794.75
+   },
+   "draw_seconds": {
+    "before": 141.17473533,
+    "after": 147.285706277
+   },
+   "px_differing_over_24": 9436,
+   "px_differing_at_all": 39510,
+   "px_differing_over_24_outside_the_pair_box": 0,
+   "box_of_the_differing": [
+    1132,
+    542,
+    1243,
+    765
+   ],
+   "pair_box": [
+    1037,
+    465,
+    1337,
+    765
+   ],
+   "cloth_px": {
+    "before": 50914,
+    "after": 44457
+   },
+   "cloth_px_in_the_pair_box": {
+    "before": 21581,
+    "after": 15124,
+    "of": 90000
+   },
+   "cloth_px_darker_than_30_in_r_plus_g_plus_b": {
+    "before": 621,
+    "after": 579
+   },
+   "px_brighter_after_by_over_60": 2771,
+   "px_darker_after_by_over_60": 14,
+   "cloth_before_and_not_cloth_after": 6457,
+   "cloth_after_and_not_cloth_before": 0,
+   "cloth_in_the_pair_box_in_pieces": {
+    "before": {
+     "pieces": 25,
+     "px_apart_from_the_largest": 34,
+     "pieces_apart_of_20_px_or_more": 0
+    },
+    "after": {
+     "pieces": 3,
+     "px_apart_from_the_largest": 2,
+     "pieces_apart_of_20_px_or_more": 0
+    }
+   },
+   "strongest_upright_step_over_10_px_where_the_stills_differ": {
+    "at": [
+     1151,
+     719
+    ],
+    "after": 189.5,
+    "the_same_place_before": 0.7,
+    "the_strongest_before_there": 95.6
+   },
+   "strongest_level_step_over_10_px_where_the_stills_differ": {
+    "at": [
+     1205,
+     737
+    ],
+    "after": 207.3,
+    "the_same_place_before": 82.6,
+    "the_strongest_before_there": 108.7
+   },
+   "pair": "pair_s9_right_film_x3.jpg"
+  },
+  "s9_right_rough": {
+   "before": "s9_right_rough_before.jpg",
+   "before_png_sha256": "6a70e83451b2d8de2c2d9ad4371c5a9deaa246cb1f8b95392c685e2ca4a91e78",
+   "before_commit": "a0a466eb34ce1db184073fb7d87102b57dedda7c",
+   "after": "s9_right_rough_after.jpg",
+   "after_png_sha256": "d19ed8a2d145d1bfcb9af37c8f66025e3283437c42f8dafe58879da78ec2cbed",
+   "after_commit": "c004e48c28656277cdb1845b3c2715b4ac235e11",
+   "seed": 9,
+   "frame": 3700,
+   "tier": "rough",
+   "size": [
+    1785,
+    765
+   ],
+   "draws_a_sample": {
+    "before": 79,
+    "after": 79
+   },
+   "triangles_a_sample": {
+    "before": 179921,
+    "after": 179921
+   },
+   "draw_seconds": {
+    "before": 17.690651396,
+    "after": 19.374265057
+   },
+   "px_differing_over_24": 17458,
+   "px_differing_at_all": 17556,
+   "px_differing_over_24_outside_the_pair_box": 0,
+   "box_of_the_differing": [
+    1129,
+    513,
+    1317,
+    765
+   ],
+   "pair_box": [
+    1073,
+    465,
+    1373,
+    765
+   ],
+   "cloth_px": {
+    "before": 16148,
+    "after": 3811
+   },
+   "cloth_px_in_the_pair_box": {
+    "before": 14415,
+    "after": 2078,
+    "of": 90000
+   },
+   "cloth_px_darker_than_30_in_r_plus_g_plus_b": {
+    "before": 18,
+    "after": 18
+   },
+   "px_brighter_after_by_over_60": 395,
+   "px_darker_after_by_over_60": 14368,
+   "cloth_before_and_not_cloth_after": 12337,
+   "cloth_after_and_not_cloth_before": 0,
+   "cloth_in_the_pair_box_in_pieces": {
+    "before": {
+     "pieces": 7583,
+     "px_apart_from_the_largest": 10796,
+     "pieces_apart_of_20_px_or_more": 10
+    },
+    "after": {
+     "pieces": 1289,
+     "px_apart_from_the_largest": 1962,
+     "pieces_apart_of_20_px_or_more": 1
+    }
+   },
+   "strongest_upright_step_over_10_px_where_the_stills_differ": {
+    "at": [
+     1145,
+     701
+    ],
+    "after": 180.3,
+    "the_same_place_before": 10.9,
+    "the_strongest_before_there": 152.0
+   },
+   "strongest_level_step_over_10_px_where_the_stills_differ": {
+    "at": [
+     1161,
+     723
+    ],
+    "after": 218.1,
+    "the_same_place_before": 15.2,
+    "the_strongest_before_there": 179.2
+   },
+   "pair": "pair_s9_right_rough_x3.jpg"
+  }
+ }
+}
