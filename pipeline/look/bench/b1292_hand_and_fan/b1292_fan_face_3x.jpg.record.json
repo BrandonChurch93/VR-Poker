@@ -1,0 +1,31 @@
+{
+  "made": "Dec 5, 2026, 10:48 PM MT",
+  "agent": "world_light_m193",
+  "parentCommit": "b5352ccb34600f4aa5ae285192ffa69c6bc58058",
+  "tableDrawCommitUsedForCapture": "cfcd40370dd4847dabe9263c81f49e58aa66721a",
+  "lookSha256": "ff913f2af547e6d2be132edc1192acc486e2b8635d79194a68d85ab911461544",
+  "imageSha256": "24f0245815b1ed74232c55af9f395c7e1082fc840c80775a25763e277eba5039",
+  "what": "B1292 (4) / B1280 (3) player's held card fan face at 3x before vs after on rough and film beside H5 copy",
+  "tiers": ["rough", "film"],
+  "view": "eyes",
+  "viewport": "1280x720",
+  "preset": "hand.whole",
+  "seed": 1987,
+  "frame": 2065,
+  "pureCardWhitePatch": [905, 310, 985, 370],
+  "measured": {
+    "before_rough_mean": [180.9, 147.8, 117.8],
+    "before_rough_max": [184, 157, 127],
+    "after_rough_mean": [196.5, 174.3, 165.9],
+    "after_rough_max": [199, 183, 174],
+    "before_film_mean": [180.7, 147.5, 117.5],
+    "before_film_max": [184, 148, 118],
+    "after_film_mean": [196.3, 173.9, 165.4],
+    "after_film_max": [197, 175, 169],
+    "h5_fan_white_mean": [197.2, 177.2, 169.9],
+    "before_film_cuff_mean": [20.3, 27.5, 37.2],
+    "after_film_cuff_mean": [49.7, 83.1, 119.4],
+    "rough_cuff_mean": [49.7, 84.1, 120.3]
+  },
+  "referenceCopyUsed": "/tmp/b1280_H5.png"
+}
