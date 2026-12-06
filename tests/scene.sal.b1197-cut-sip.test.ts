@@ -86,7 +86,7 @@ describe("B1197 (1): Sal cut-sip carry-home sets glass.Sal down before eviction 
           s.cut = true;
           s.cutOf = { action: "sip", variant: c.variant, since: sipStart, line: null, lineSince: -1 };
           s.befores = [
-            { action: "sip", variant: c.variant, since: sipStart, line: null, lineSince: -1, cutAt: cutTick },
+            { action: "sip", variant: c.variant, since: sipStart, line: null, lineSince: -1 },
           ];
         } else {
           // Follow-up action finishes / is replaced, evicting sip from s.befores.
@@ -97,7 +97,7 @@ describe("B1197 (1): Sal cut-sip carry-home sets glass.Sal down before eviction 
           s.cut = false;
           s.cutOf = null;
           s.befores = [
-            { action: "lean forward", variant: 0, since: cutTick, line: null, lineSince: -1, cutAt: evictTick },
+            { action: "lean forward", variant: 0, since: cutTick, line: null, lineSince: -1 },
           ];
         }
 
