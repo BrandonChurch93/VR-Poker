@@ -1,0 +1,1069 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lid_paint_line.py",
+ "his": {
+  "file": "donnie_head_tripo_5b6fceb5.glb",
+  "sha256": "dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03",
+  "paintedEyeTriangles": 5672,
+  "kinds": "donnie.kinds.tri.npz",
+  "kindsSha256": "997b0d2a307b6da85b1139dd7c23cbb0cc97a551e6faf9ffc72f03aeae9a4a33",
+  "placedBy": "cut.json"
+ },
+ "says": "heights in mm under the ball's middle, straight from the front, at rest; + mm from the ball's middle is toward the nose on eyeball_R and toward the outer corner on eyeball_L",
+ "tiers": {
+  "film": {
+   "headSha256": "f434dd404c949a36e6c818f4aa84f37c1da3f5f3e432f0ffe9d00d7964b4aeb7",
+   "balls": {
+    "eyeball_R": {
+     "columnsRead": 49,
+     "tiersEdgeStandsFromThePaintedLineAtMostMm": 1.6,
+     "atMmFromTheBallsMiddle": 5.5,
+     "tiersEdgeIsAboveThePaintedLineThere": true,
+     "columnsHalfAMmOrMoreFromThePaintedLine": [
+      "+5.0",
+      "+5.5"
+     ],
+     "paintedLinesOwnGreatestStepMmBetweenNeighbours": 0.7,
+     "paintedStepAtMm": 4.5,
+     "everyHalfMm": {
+      "-12.0": {
+       "painted": 5.8,
+       "tier": 5.6,
+       "hisSurfaceAgainstTheBall": 6.0
+      },
+      "-11.5": {
+       "painted": 5.8,
+       "tier": 5.7,
+       "hisSurfaceAgainstTheBall": 6.1
+      },
+      "-11.0": {
+       "painted": 5.8,
+       "tier": 5.7,
+       "hisSurfaceAgainstTheBall": 6.1
+      },
+      "-10.5": {
+       "painted": 5.8,
+       "tier": 5.8,
+       "hisSurfaceAgainstTheBall": 6.2
+      },
+      "-10.0": {
+       "painted": 5.9,
+       "tier": 5.8,
+       "hisSurfaceAgainstTheBall": 6.3
+      },
+      "-9.5": {
+       "painted": 5.9,
+       "tier": 5.8,
+       "hisSurfaceAgainstTheBall": 6.4
+      },
+      "-9.0": {
+       "painted": 5.9,
+       "tier": 5.8,
+       "hisSurfaceAgainstTheBall": 6.5
+      },
+      "-8.5": {
+       "painted": 6.0,
+       "tier": 5.9,
+       "hisSurfaceAgainstTheBall": 6.5
+      },
+      "-8.0": {
+       "painted": 6.3,
+       "tier": 6.0,
+       "hisSurfaceAgainstTheBall": 6.5
+      },
+      "-7.5": {
+       "painted": 5.9,
+       "tier": 6.1,
+       "hisSurfaceAgainstTheBall": 6.5
+      },
+      "-7.0": {
+       "painted": 6.5,
+       "tier": 6.3,
+       "hisSurfaceAgainstTheBall": 6.7
+      },
+      "-6.5": {
+       "painted": 6.6,
+       "tier": 6.5,
+       "hisSurfaceAgainstTheBall": 6.9
+      },
+      "-6.0": {
+       "painted": 6.8,
+       "tier": 6.7,
+       "hisSurfaceAgainstTheBall": 7.0
+      },
+      "-5.5": {
+       "painted": 7.1,
+       "tier": 6.8,
+       "hisSurfaceAgainstTheBall": 7.1
+      },
+      "-5.0": {
+       "painted": 7.2,
+       "tier": 7.0,
+       "hisSurfaceAgainstTheBall": 7.2
+      },
+      "-4.5": {
+       "painted": 7.3,
+       "tier": 7.1,
+       "hisSurfaceAgainstTheBall": 7.2
+      },
+      "-4.0": {
+       "painted": 7.3,
+       "tier": 7.1,
+       "hisSurfaceAgainstTheBall": 7.3
+      },
+      "-3.5": {
+       "painted": 7.3,
+       "tier": 7.2,
+       "hisSurfaceAgainstTheBall": 7.3
+      },
+      "-3.0": {
+       "painted": 7.3,
+       "tier": 7.2,
+       "hisSurfaceAgainstTheBall": 7.4
+      },
+      "-2.5": {
+       "painted": 7.3,
+       "tier": 7.2,
+       "hisSurfaceAgainstTheBall": 7.4
+      },
+      "-2.0": {
+       "painted": 7.3,
+       "tier": 7.2,
+       "hisSurfaceAgainstTheBall": 7.5
+      },
+      "-1.5": {
+       "painted": 7.3,
+       "tier": 7.2,
+       "hisSurfaceAgainstTheBall": 7.5
+      },
+      "-1.0": {
+       "painted": 7.3,
+       "tier": 7.2,
+       "hisSurfaceAgainstTheBall": 7.5
+      },
+      "-0.5": {
+       "painted": 7.3,
+       "tier": 7.1,
+       "hisSurfaceAgainstTheBall": 7.5
+      },
+      "+0.0": {
+       "painted": 7.2,
+       "tier": 7.0,
+       "hisSurfaceAgainstTheBall": 7.5
+      },
+      "+0.5": {
+       "painted": 7.1,
+       "tier": 7.0,
+       "hisSurfaceAgainstTheBall": 7.4
+      },
+      "+1.0": {
+       "painted": 6.9,
+       "tier": 6.9,
+       "hisSurfaceAgainstTheBall": 7.4
+      },
+      "+1.5": {
+       "painted": 6.9,
+       "tier": 6.7,
+       "hisSurfaceAgainstTheBall": 7.3
+      },
+      "+2.0": {
+       "painted": 6.8,
+       "tier": 6.5,
+       "hisSurfaceAgainstTheBall": 7.2
+      },
+      "+2.5": {
+       "painted": 6.6,
+       "tier": 6.4,
+       "hisSurfaceAgainstTheBall": 7.1
+      },
+      "+3.0": {
+       "painted": 5.9,
+       "tier": 5.9,
+       "hisSurfaceAgainstTheBall": 6.9
+      },
+      "+3.5": {
+       "painted": 5.8,
+       "tier": 5.5,
+       "hisSurfaceAgainstTheBall": 6.8
+      },
+      "+4.0": {
+       "painted": 5.4,
+       "tier": 5.1,
+       "hisSurfaceAgainstTheBall": 6.6
+      },
+      "+4.5": {
+       "painted": 4.8,
+       "tier": 4.7,
+       "hisSurfaceAgainstTheBall": 6.5
+      },
+      "+5.0": {
+       "painted": 5.5,
+       "tier": 4.3,
+       "hisSurfaceAgainstTheBall": 6.4
+      },
+      "+5.5": {
+       "painted": 5.6,
+       "tier": 4.0,
+       "hisSurfaceAgainstTheBall": 6.3
+      },
+      "+6.0": {
+       "painted": 5.6,
+       "tier": 5.3,
+       "hisSurfaceAgainstTheBall": 6.1
+      },
+      "+6.5": {
+       "painted": 5.4,
+       "tier": 5.2,
+       "hisSurfaceAgainstTheBall": 5.9
+      },
+      "+7.0": {
+       "painted": 5.3,
+       "tier": 5.1,
+       "hisSurfaceAgainstTheBall": 5.7
+      },
+      "+7.5": {
+       "painted": 5.4,
+       "tier": 5.1,
+       "hisSurfaceAgainstTheBall": 5.5
+      },
+      "+8.0": {
+       "painted": 5.1,
+       "tier": 5.0,
+       "hisSurfaceAgainstTheBall": 5.4
+      },
+      "+8.5": {
+       "painted": 5.1,
+       "tier": 4.9,
+       "hisSurfaceAgainstTheBall": 5.2
+      },
+      "+9.0": {
+       "painted": 4.9,
+       "tier": 4.8,
+       "hisSurfaceAgainstTheBall": 4.9
+      },
+      "+9.5": {
+       "painted": 4.9,
+       "tier": 4.8,
+       "hisSurfaceAgainstTheBall": 4.6
+      },
+      "+10.0": {
+       "painted": 4.9,
+       "tier": 4.6,
+       "hisSurfaceAgainstTheBall": 4.3
+      },
+      "+10.5": {
+       "painted": 4.6,
+       "tier": 4.5,
+       "hisSurfaceAgainstTheBall": 4.0
+      },
+      "+11.0": {
+       "painted": 4.3,
+       "tier": 4.3,
+       "hisSurfaceAgainstTheBall": 3.7
+      },
+      "+11.5": {
+       "painted": 4.3,
+       "tier": 4.1,
+       "hisSurfaceAgainstTheBall": 3.4
+      },
+      "+12.0": {
+       "painted": 4.0,
+       "tier": 3.9,
+       "hisSurfaceAgainstTheBall": 2.9
+      }
+     }
+    },
+    "eyeball_L": {
+     "columnsRead": 49,
+     "tiersEdgeStandsFromThePaintedLineAtMostMm": 0.6,
+     "atMmFromTheBallsMiddle": 10.5,
+     "tiersEdgeIsAboveThePaintedLineThere": true,
+     "columnsHalfAMmOrMoreFromThePaintedLine": [
+      "+10.5",
+      "+11.0"
+     ],
+     "paintedLinesOwnGreatestStepMmBetweenNeighbours": 0.5,
+     "paintedStepAtMm": 8.5,
+     "everyHalfMm": {
+      "-12.0": {
+       "painted": 5.8,
+       "tier": 5.7,
+       "hisSurfaceAgainstTheBall": 4.4
+      },
+      "-11.5": {
+       "painted": 5.9,
+       "tier": 5.8,
+       "hisSurfaceAgainstTheBall": 4.7
+      },
+      "-11.0": {
+       "painted": 6.2,
+       "tier": 6.0,
+       "hisSurfaceAgainstTheBall": 5.0
+      },
+      "-10.5": {
+       "painted": 6.2,
+       "tier": 6.2,
+       "hisSurfaceAgainstTheBall": 5.4
+      },
+      "-10.0": {
+       "painted": 6.4,
+       "tier": 6.3,
+       "hisSurfaceAgainstTheBall": 5.7
+      },
+      "-9.5": {
+       "painted": 6.6,
+       "tier": 6.4,
+       "hisSurfaceAgainstTheBall": 6.0
+      },
+      "-9.0": {
+       "painted": 6.7,
+       "tier": 6.5,
+       "hisSurfaceAgainstTheBall": 6.2
+      },
+      "-8.5": {
+       "painted": 6.7,
+       "tier": 6.6,
+       "hisSurfaceAgainstTheBall": 6.4
+      },
+      "-8.0": {
+       "painted": 6.8,
+       "tier": 6.7,
+       "hisSurfaceAgainstTheBall": 6.6
+      },
+      "-7.5": {
+       "painted": 6.9,
+       "tier": 6.8,
+       "hisSurfaceAgainstTheBall": 6.8
+      },
+      "-7.0": {
+       "painted": 7.1,
+       "tier": 6.9,
+       "hisSurfaceAgainstTheBall": 7.0
+      },
+      "-6.5": {
+       "painted": 7.2,
+       "tier": 7.0,
+       "hisSurfaceAgainstTheBall": 7.3
+      },
+      "-6.0": {
+       "painted": 7.2,
+       "tier": 7.0,
+       "hisSurfaceAgainstTheBall": 7.5
+      },
+      "-5.5": {
+       "painted": 7.1,
+       "tier": 7.1,
+       "hisSurfaceAgainstTheBall": 7.7
+      },
+      "-5.0": {
+       "painted": 7.3,
+       "tier": 7.1,
+       "hisSurfaceAgainstTheBall": 7.8
+      },
+      "-4.5": {
+       "painted": 7.3,
+       "tier": 7.2,
+       "hisSurfaceAgainstTheBall": 8.0
+      },
+      "-4.0": {
+       "painted": 7.5,
+       "tier": 7.3,
+       "hisSurfaceAgainstTheBall": 8.1
+      },
+      "-3.5": {
+       "painted": 7.5,
+       "tier": 7.4,
+       "hisSurfaceAgainstTheBall": 8.2
+      },
+      "-3.0": {
+       "painted": 7.6,
+       "tier": 7.4,
+       "hisSurfaceAgainstTheBall": 8.2
+      },
+      "-2.5": {
+       "painted": 7.5,
+       "tier": 7.5,
+       "hisSurfaceAgainstTheBall": 8.3
+      },
+      "-2.0": {
+       "painted": 7.9,
+       "tier": 7.7,
+       "hisSurfaceAgainstTheBall": 8.3
+      },
+      "-1.5": {
+       "painted": 7.9,
+       "tier": 7.8,
+       "hisSurfaceAgainstTheBall": 8.3
+      },
+      "-1.0": {
+       "painted": 8.3,
+       "tier": 8.0,
+       "hisSurfaceAgainstTheBall": 8.3
+      },
+      "-0.5": {
+       "painted": 8.4,
+       "tier": 8.2,
+       "hisSurfaceAgainstTheBall": 8.5
+      },
+      "+0.0": {
+       "painted": 8.6,
+       "tier": 8.4,
+       "hisSurfaceAgainstTheBall": 8.6
+      },
+      "+0.5": {
+       "painted": 8.6,
+       "tier": 8.5,
+       "hisSurfaceAgainstTheBall": 8.7
+      },
+      "+1.0": {
+       "painted": 8.8,
+       "tier": 8.5,
+       "hisSurfaceAgainstTheBall": 8.8
+      },
+      "+1.5": {
+       "painted": 8.7,
+       "tier": 8.6,
+       "hisSurfaceAgainstTheBall": 8.8
+      },
+      "+2.0": {
+       "painted": 8.8,
+       "tier": 8.6,
+       "hisSurfaceAgainstTheBall": 8.8
+      },
+      "+2.5": {
+       "painted": 8.8,
+       "tier": 8.7,
+       "hisSurfaceAgainstTheBall": 8.9
+      },
+      "+3.0": {
+       "painted": 8.7,
+       "tier": 8.7,
+       "hisSurfaceAgainstTheBall": 8.9
+      },
+      "+3.5": {
+       "painted": 8.8,
+       "tier": 8.7,
+       "hisSurfaceAgainstTheBall": 8.8
+      },
+      "+4.0": {
+       "painted": 8.9,
+       "tier": 8.7,
+       "hisSurfaceAgainstTheBall": 8.8
+      },
+      "+4.5": {
+       "painted": 8.8,
+       "tier": 8.6,
+       "hisSurfaceAgainstTheBall": 8.7
+      },
+      "+5.0": {
+       "painted": 8.9,
+       "tier": 8.6,
+       "hisSurfaceAgainstTheBall": 8.7
+      },
+      "+5.5": {
+       "painted": 8.6,
+       "tier": 8.6,
+       "hisSurfaceAgainstTheBall": 8.5
+      },
+      "+6.0": {
+       "painted": 8.6,
+       "tier": 8.5,
+       "hisSurfaceAgainstTheBall": 8.3
+      },
+      "+6.5": {
+       "painted": 8.6,
+       "tier": 8.3,
+       "hisSurfaceAgainstTheBall": 8.1
+      },
+      "+7.0": {
+       "painted": 8.4,
+       "tier": 8.2,
+       "hisSurfaceAgainstTheBall": 7.9
+      },
+      "+7.5": {
+       "painted": 8.1,
+       "tier": 8.0,
+       "hisSurfaceAgainstTheBall": 7.6
+      },
+      "+8.0": {
+       "painted": 7.9,
+       "tier": 7.6,
+       "hisSurfaceAgainstTheBall": 8.1
+      },
+      "+8.5": {
+       "painted": 7.5,
+       "tier": 7.3,
+       "hisSurfaceAgainstTheBall": 8.2
+      },
+      "+9.0": {
+       "painted": 7.0,
+       "tier": 6.9,
+       "hisSurfaceAgainstTheBall": 8.2
+      },
+      "+9.5": {
+       "painted": 6.7,
+       "tier": 6.6,
+       "hisSurfaceAgainstTheBall": 8.2
+      },
+      "+10.0": {
+       "painted": 6.6,
+       "tier": 6.3,
+       "hisSurfaceAgainstTheBall": 8.1
+      },
+      "+10.5": {
+       "painted": 6.9,
+       "tier": 6.3,
+       "hisSurfaceAgainstTheBall": 8.1
+      },
+      "+11.0": {
+       "painted": 6.9,
+       "tier": 6.4,
+       "hisSurfaceAgainstTheBall": 8.0
+      },
+      "+11.5": {
+       "painted": 6.8,
+       "tier": 6.5,
+       "hisSurfaceAgainstTheBall": 7.9
+      },
+      "+12.0": {
+       "painted": 6.7,
+       "tier": 6.6,
+       "hisSurfaceAgainstTheBall": 7.9
+      }
+     }
+    }
+   }
+  },
+  "rough": {
+   "headSha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+   "balls": {
+    "eyeball_R": {
+     "columnsRead": 49,
+     "tiersEdgeStandsFromThePaintedLineAtMostMm": 1.3,
+     "atMmFromTheBallsMiddle": 6.0,
+     "tiersEdgeIsAboveThePaintedLineThere": true,
+     "columnsHalfAMmOrMoreFromThePaintedLine": [
+      "+2.5",
+      "+3.0",
+      "+5.0",
+      "+5.5",
+      "+6.0",
+      "+6.5",
+      "+7.0",
+      "+7.5",
+      "+8.5",
+      "+10.0",
+      "+10.5"
+     ],
+     "paintedLinesOwnGreatestStepMmBetweenNeighbours": 0.5,
+     "paintedStepAtMm": -7.0,
+     "everyHalfMm": {
+      "-12.0": {
+       "painted": 5.7,
+       "tier": 5.3,
+       "hisSurfaceAgainstTheBall": 5.9
+      },
+      "-11.5": {
+       "painted": 5.9,
+       "tier": 5.5,
+       "hisSurfaceAgainstTheBall": 6.0
+      },
+      "-11.0": {
+       "painted": 5.9,
+       "tier": 5.6,
+       "hisSurfaceAgainstTheBall": 6.1
+      },
+      "-10.5": {
+       "painted": 5.9,
+       "tier": 5.7,
+       "hisSurfaceAgainstTheBall": 6.2
+      },
+      "-10.0": {
+       "painted": 5.9,
+       "tier": 5.8,
+       "hisSurfaceAgainstTheBall": 6.2
+      },
+      "-9.5": {
+       "painted": 6.0,
+       "tier": 5.9,
+       "hisSurfaceAgainstTheBall": 6.3
+      },
+      "-9.0": {
+       "painted": 6.0,
+       "tier": 6.1,
+       "hisSurfaceAgainstTheBall": 6.4
+      },
+      "-8.5": {
+       "painted": 5.9,
+       "tier": 6.2,
+       "hisSurfaceAgainstTheBall": 6.5
+      },
+      "-8.0": {
+       "painted": 6.1,
+       "tier": 6.3,
+       "hisSurfaceAgainstTheBall": 6.5
+      },
+      "-7.5": {
+       "painted": 6.4,
+       "tier": 6.4,
+       "hisSurfaceAgainstTheBall": 6.5
+      },
+      "-7.0": {
+       "painted": 6.2,
+       "tier": 6.5,
+       "hisSurfaceAgainstTheBall": 6.4
+      },
+      "-6.5": {
+       "painted": 6.7,
+       "tier": 6.7,
+       "hisSurfaceAgainstTheBall": 6.8
+      },
+      "-6.0": {
+       "painted": 6.9,
+       "tier": 6.8,
+       "hisSurfaceAgainstTheBall": 7.0
+      },
+      "-5.5": {
+       "painted": 7.0,
+       "tier": 6.9,
+       "hisSurfaceAgainstTheBall": 7.1
+      },
+      "-5.0": {
+       "painted": 7.2,
+       "tier": 7.0,
+       "hisSurfaceAgainstTheBall": 7.1
+      },
+      "-4.5": {
+       "painted": 7.3,
+       "tier": 7.0,
+       "hisSurfaceAgainstTheBall": 7.2
+      },
+      "-4.0": {
+       "painted": 7.4,
+       "tier": 7.0,
+       "hisSurfaceAgainstTheBall": 7.2
+      },
+      "-3.5": {
+       "painted": 7.4,
+       "tier": 7.0,
+       "hisSurfaceAgainstTheBall": 7.3
+      },
+      "-3.0": {
+       "painted": 7.4,
+       "tier": 7.0,
+       "hisSurfaceAgainstTheBall": 7.4
+      },
+      "-2.5": {
+       "painted": 7.4,
+       "tier": 7.0,
+       "hisSurfaceAgainstTheBall": 7.4
+      },
+      "-2.0": {
+       "painted": 7.4,
+       "tier": 7.0,
+       "hisSurfaceAgainstTheBall": 7.5
+      },
+      "-1.5": {
+       "painted": 7.4,
+       "tier": 7.0,
+       "hisSurfaceAgainstTheBall": 7.5
+      },
+      "-1.0": {
+       "painted": 7.4,
+       "tier": 7.0,
+       "hisSurfaceAgainstTheBall": 7.5
+      },
+      "-0.5": {
+       "painted": 7.4,
+       "tier": 7.0,
+       "hisSurfaceAgainstTheBall": 7.5
+      },
+      "+0.0": {
+       "painted": 7.3,
+       "tier": 7.0,
+       "hisSurfaceAgainstTheBall": 7.5
+      },
+      "+0.5": {
+       "painted": 7.2,
+       "tier": 7.1,
+       "hisSurfaceAgainstTheBall": 7.4
+      },
+      "+1.0": {
+       "painted": 7.2,
+       "tier": 7.1,
+       "hisSurfaceAgainstTheBall": 7.4
+      },
+      "+1.5": {
+       "painted": 7.0,
+       "tier": 6.9,
+       "hisSurfaceAgainstTheBall": 7.3
+      },
+      "+2.0": {
+       "painted": 7.0,
+       "tier": 6.6,
+       "hisSurfaceAgainstTheBall": 7.3
+      },
+      "+2.5": {
+       "painted": 6.8,
+       "tier": 6.3,
+       "hisSurfaceAgainstTheBall": 7.2
+      },
+      "+3.0": {
+       "painted": 6.5,
+       "tier": 6.0,
+       "hisSurfaceAgainstTheBall": 7.1
+      },
+      "+3.5": {
+       "painted": 6.0,
+       "tier": 5.7,
+       "hisSurfaceAgainstTheBall": 6.9
+      },
+      "+4.0": {
+       "painted": 5.8,
+       "tier": 5.4,
+       "hisSurfaceAgainstTheBall": 6.8
+      },
+      "+4.5": {
+       "painted": 5.3,
+       "tier": 5.1,
+       "hisSurfaceAgainstTheBall": 6.6
+      },
+      "+5.0": {
+       "painted": 5.6,
+       "tier": 4.8,
+       "hisSurfaceAgainstTheBall": 6.5
+      },
+      "+5.5": {
+       "painted": 5.7,
+       "tier": 4.5,
+       "hisSurfaceAgainstTheBall": 6.3
+      },
+      "+6.0": {
+       "painted": 5.7,
+       "tier": 4.4,
+       "hisSurfaceAgainstTheBall": 6.2
+      },
+      "+6.5": {
+       "painted": 5.6,
+       "tier": 4.5,
+       "hisSurfaceAgainstTheBall": 6.0
+      },
+      "+7.0": {
+       "painted": 5.4,
+       "tier": 4.7,
+       "hisSurfaceAgainstTheBall": 5.8
+      },
+      "+7.5": {
+       "painted": 5.5,
+       "tier": 4.8,
+       "hisSurfaceAgainstTheBall": 5.6
+      },
+      "+8.0": {
+       "painted": 5.1,
+       "tier": 4.9,
+       "hisSurfaceAgainstTheBall": 5.5
+      },
+      "+8.5": {
+       "painted": 5.3,
+       "tier": 4.8,
+       "hisSurfaceAgainstTheBall": 5.3
+      },
+      "+9.0": {
+       "painted": 5.1,
+       "tier": 4.7,
+       "hisSurfaceAgainstTheBall": 5.0
+      },
+      "+9.5": {
+       "painted": 4.9,
+       "tier": 4.6,
+       "hisSurfaceAgainstTheBall": 4.7
+      },
+      "+10.0": {
+       "painted": 5.0,
+       "tier": 4.5,
+       "hisSurfaceAgainstTheBall": 4.3
+      },
+      "+10.5": {
+       "painted": 4.9,
+       "tier": 4.4,
+       "hisSurfaceAgainstTheBall": 3.9
+      },
+      "+11.0": {
+       "painted": 4.6,
+       "tier": 4.3,
+       "hisSurfaceAgainstTheBall": 3.5
+      },
+      "+11.5": {
+       "painted": 4.5,
+       "tier": 4.2,
+       "hisSurfaceAgainstTheBall": 3.1
+      },
+      "+12.0": {
+       "painted": 4.2,
+       "tier": 4.0,
+       "hisSurfaceAgainstTheBall": 2.0
+      }
+     }
+    },
+    "eyeball_L": {
+     "columnsRead": 49,
+     "tiersEdgeStandsFromThePaintedLineAtMostMm": 0.5,
+     "atMmFromTheBallsMiddle": 10.0,
+     "tiersEdgeIsAboveThePaintedLineThere": true,
+     "columnsHalfAMmOrMoreFromThePaintedLine": [
+      "+10.0",
+      "+10.5"
+     ],
+     "paintedLinesOwnGreatestStepMmBetweenNeighbours": 0.4,
+     "paintedStepAtMm": 7.5,
+     "everyHalfMm": {
+      "-12.0": {
+       "painted": 5.9,
+       "tier": 5.8,
+       "hisSurfaceAgainstTheBall": 3.1
+      },
+      "-11.5": {
+       "painted": 6.1,
+       "tier": 6.0,
+       "hisSurfaceAgainstTheBall": 3.8
+      },
+      "-11.0": {
+       "painted": 6.2,
+       "tier": 6.1,
+       "hisSurfaceAgainstTheBall": 4.5
+      },
+      "-10.5": {
+       "painted": 6.4,
+       "tier": 6.2,
+       "hisSurfaceAgainstTheBall": 5.2
+      },
+      "-10.0": {
+       "painted": 6.6,
+       "tier": 6.4,
+       "hisSurfaceAgainstTheBall": 5.8
+      },
+      "-9.5": {
+       "painted": 6.7,
+       "tier": 6.5,
+       "hisSurfaceAgainstTheBall": 6.1
+      },
+      "-9.0": {
+       "painted": 6.7,
+       "tier": 6.6,
+       "hisSurfaceAgainstTheBall": 6.4
+      },
+      "-8.5": {
+       "painted": 6.7,
+       "tier": 6.7,
+       "hisSurfaceAgainstTheBall": 6.6
+      },
+      "-8.0": {
+       "painted": 6.9,
+       "tier": 6.8,
+       "hisSurfaceAgainstTheBall": 6.7
+      },
+      "-7.5": {
+       "painted": 7.0,
+       "tier": 6.9,
+       "hisSurfaceAgainstTheBall": 6.9
+      },
+      "-7.0": {
+       "painted": 7.2,
+       "tier": 7.0,
+       "hisSurfaceAgainstTheBall": 7.1
+      },
+      "-6.5": {
+       "painted": 7.2,
+       "tier": 7.1,
+       "hisSurfaceAgainstTheBall": 7.3
+      },
+      "-6.0": {
+       "painted": 7.2,
+       "tier": 7.2,
+       "hisSurfaceAgainstTheBall": 7.5
+      },
+      "-5.5": {
+       "painted": 7.2,
+       "tier": 7.3,
+       "hisSurfaceAgainstTheBall": 7.6
+      },
+      "-5.0": {
+       "painted": 7.3,
+       "tier": 7.4,
+       "hisSurfaceAgainstTheBall": 7.8
+      },
+      "-4.5": {
+       "painted": 7.5,
+       "tier": 7.5,
+       "hisSurfaceAgainstTheBall": 8.0
+      },
+      "-4.0": {
+       "painted": 7.5,
+       "tier": 7.6,
+       "hisSurfaceAgainstTheBall": 8.1
+      },
+      "-3.5": {
+       "painted": 7.6,
+       "tier": 7.6,
+       "hisSurfaceAgainstTheBall": 8.2
+      },
+      "-3.0": {
+       "painted": 7.6,
+       "tier": 7.7,
+       "hisSurfaceAgainstTheBall": 8.2
+      },
+      "-2.5": {
+       "painted": 7.9,
+       "tier": 7.8,
+       "hisSurfaceAgainstTheBall": 8.3
+      },
+      "-2.0": {
+       "painted": 7.8,
+       "tier": 7.9,
+       "hisSurfaceAgainstTheBall": 8.2
+      },
+      "-1.5": {
+       "painted": 8.2,
+       "tier": 8.0,
+       "hisSurfaceAgainstTheBall": 8.2
+      },
+      "-1.0": {
+       "painted": 8.4,
+       "tier": 8.1,
+       "hisSurfaceAgainstTheBall": 8.2
+      },
+      "-0.5": {
+       "painted": 8.6,
+       "tier": 8.2,
+       "hisSurfaceAgainstTheBall": 8.3
+      },
+      "+0.0": {
+       "painted": 8.5,
+       "tier": 8.3,
+       "hisSurfaceAgainstTheBall": 8.4
+      },
+      "+0.5": {
+       "painted": 8.7,
+       "tier": 8.4,
+       "hisSurfaceAgainstTheBall": 8.5
+      },
+      "+1.0": {
+       "painted": 8.7,
+       "tier": 8.5,
+       "hisSurfaceAgainstTheBall": 8.6
+      },
+      "+1.5": {
+       "painted": 8.7,
+       "tier": 8.5,
+       "hisSurfaceAgainstTheBall": 8.7
+      },
+      "+2.0": {
+       "painted": 8.7,
+       "tier": 8.6,
+       "hisSurfaceAgainstTheBall": 8.8
+      },
+      "+2.5": {
+       "painted": 8.7,
+       "tier": 8.7,
+       "hisSurfaceAgainstTheBall": 8.8
+      },
+      "+3.0": {
+       "painted": 8.8,
+       "tier": 8.6,
+       "hisSurfaceAgainstTheBall": 8.7
+      },
+      "+3.5": {
+       "painted": 8.9,
+       "tier": 8.6,
+       "hisSurfaceAgainstTheBall": 8.6
+      },
+      "+4.0": {
+       "painted": 8.7,
+       "tier": 8.5,
+       "hisSurfaceAgainstTheBall": 8.4
+      },
+      "+4.5": {
+       "painted": 8.8,
+       "tier": 8.5,
+       "hisSurfaceAgainstTheBall": 8.2
+      },
+      "+5.0": {
+       "painted": 8.6,
+       "tier": 8.5,
+       "hisSurfaceAgainstTheBall": 8.1
+      },
+      "+5.5": {
+       "painted": 8.6,
+       "tier": 8.4,
+       "hisSurfaceAgainstTheBall": 7.9
+      },
+      "+6.0": {
+       "painted": 8.6,
+       "tier": 8.4,
+       "hisSurfaceAgainstTheBall": 7.8
+      },
+      "+6.5": {
+       "painted": 8.4,
+       "tier": 8.2,
+       "hisSurfaceAgainstTheBall": 7.7
+      },
+      "+7.0": {
+       "painted": 8.1,
+       "tier": 7.9,
+       "hisSurfaceAgainstTheBall": 7.5
+      },
+      "+7.5": {
+       "painted": 7.9,
+       "tier": 7.6,
+       "hisSurfaceAgainstTheBall": 6.9
+      },
+      "+8.0": {
+       "painted": 7.5,
+       "tier": 7.3,
+       "hisSurfaceAgainstTheBall": 8.1
+      },
+      "+8.5": {
+       "painted": 7.1,
+       "tier": 7.0,
+       "hisSurfaceAgainstTheBall": 8.1
+      },
+      "+9.0": {
+       "painted": 6.7,
+       "tier": 6.7,
+       "hisSurfaceAgainstTheBall": 8.0
+      },
+      "+9.5": {
+       "painted": 6.6,
+       "tier": 6.4,
+       "hisSurfaceAgainstTheBall": 7.9
+      },
+      "+10.0": {
+       "painted": 6.9,
+       "tier": 6.4,
+       "hisSurfaceAgainstTheBall": 7.9
+      },
+      "+10.5": {
+       "painted": 6.9,
+       "tier": 6.4,
+       "hisSurfaceAgainstTheBall": 7.8
+      },
+      "+11.0": {
+       "painted": 6.8,
+       "tier": 6.4,
+       "hisSurfaceAgainstTheBall": 7.8
+      },
+      "+11.5": {
+       "painted": 6.7,
+       "tier": 6.4,
+       "hisSurfaceAgainstTheBall": 7.8
+      },
+      "+12.0": {
+       "painted": 6.7,
+       "tier": 6.4,
+       "hisSurfaceAgainstTheBall": 7.7
+      }
+     }
+    }
+   }
+  }
+ }
+}

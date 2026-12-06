@@ -663,3 +663,27 @@ describe("Donnie's lower lids' edge on the file against Brandon's file's (B1824 
     }
   }
 });
+
+/**
+ * The lower lid's edge beside HIS PAINTED EYE's lower end (lid_paint_line.py; the bar of B1187 (3), within 0.5 mm of his painted lid line,
+ * read here at every 0.5 mm across each ball and not at five places). lid_teeth.py --his reads where the tier's ball comes out of his
+ * surface, which is not his lid's line: his eye is paint, and the tier's ball stands partly in front of skin he painted as lid. This row
+ * is the head's builder's own until the lead rules which line a mend of the lower lids is held to; it binds no one else. The reading must
+ * be of this very head file. The row does not say how the eye looks.
+ */
+describe("Donnie's lower lids' edge on the file beside his painted eye's lower end (B1187 (3), every 0.5 mm)", () => {
+  const file = JSON.parse(readFileSync(`${DIR}/lid_paint_line_on_the_file.json`, "utf8"));
+  for (const tier of ["film", "rough"]) {
+    for (const ball of ["eyeball_R", "eyeball_L"]) {
+      it(`${tier}, ${ball}: the lower edge stands within 0.5 mm of his painted line in every column read, read on this head file`, () => {
+        const r = file.tiers[tier];
+        const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+        const b = r.balls[ball];
+        console.log(`donnie tripo head, ${tier}, ${ball}: the lower edge stands ${b.tiersEdgeStandsFromThePaintedLineAtMostMm} mm from his painted line at most (at ${b.atMmFromTheBallsMiddle} mm, ${b.tiersEdgeIsAboveThePaintedLineThere ? "above" : "below"} it), ${b.columnsHalfAMmOrMoreFromThePaintedLine.length} of ${b.columnsRead} columns 0.5 mm or more from it; the painted line's own greatest step ${b.paintedLinesOwnGreatestStepMmBetweenNeighbours} mm at ${b.paintedStepAtMm} mm; read on ${r.headSha256.slice(0, 8)}, the file is ${own.slice(0, 8)}`);
+        expect(r.headSha256).toBe(own);
+        expect(b.columnsRead).toBeGreaterThanOrEqual(45);
+        expect(b.tiersEdgeStandsFromThePaintedLineAtMostMm).toBeLessThanOrEqual(0.5);
+      });
+    }
+  }
+});
