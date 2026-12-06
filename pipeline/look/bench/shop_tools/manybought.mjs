@@ -43,12 +43,12 @@ const START = Number(a.flag("start", "300")); // the tick of the second thing's 
 // (two dice, three darts: 21 things with the take's own) on the felt, at places of the tool's own, by writing them
 // into the take's rows of things. They are not placed by the table: for the draws' count of 21 things, all of them
 // in the seat's view. The count is then taken a third way too: by a camera that looks at the ceiling (no thing in view).
-// --one-still off|on: the page is opened with `?shopOneStill=<word>`, the one shape in the frame for the resting plain
+// --one-still off|on|own: the page is opened with `?shopOneStill=<word>`, the one shape in the frame for the resting plain
 // bought things (src/shop/roughthing.ts, B930 point 7). Without it the page reads the setting of that file. The one
 // shape is counted with the bought things (it is theirs), and written as `oneStillShape`. A thing whose joined shape
 // stands in it has no seen shape of its own: `thingsSeen` and `things` are the things drawn by a shape of their own.
 const ONE_STILL = a.flag("one-still", "");
-if (ONE_STILL && !["off", "on"].includes(ONE_STILL)) { console.error("manybought.mjs: --one-still is off or on"); process.exit(2); }
+if (ONE_STILL && !["off", "on", "own"].includes(ONE_STILL)) { console.error("manybought.mjs: --one-still is off, on or own"); process.exit(2); }
 const ONE_SHADOW = a.flag("one-shadow", "");
 if (ONE_SHADOW && !["off", "shape", "range"].includes(ONE_SHADOW)) { console.error("manybought.mjs: --one-shadow is off, shape or range"); process.exit(2); }
 const LAMP_OUT = a.has("lamp-out");

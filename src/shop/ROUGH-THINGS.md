@@ -247,3 +247,25 @@ On the rough tier the joined shape of a bought thing that rests is not drawn by 
 - A thing woken while it stands in the one shape (picked up, knocked, woken in place, sent on a path, moved, put away): on the first draw of the world in which it is so, its own shape is drawn where it is and its corners are out of the one shape, which is made anew in that same draw. Held by `tests/shop.onestill.test.ts` from the corners themselves: every draw shows each thing once, never twice and never not at all, and the one shape holds no corner of a thing it does not show. A thing put down is by itself on the draw it lands and in the one shape on the next.
 - The frustum's cull is now one sphere for the 18 where it was one each: with any of them in view, all 18 are sent. Held: `tests/shop.vr-and-culling.test.ts` and `tests/shop.vr-and-perf.test.ts` sweep the one shape with the others (no false cull, culled when facing away), and say their changed claim where they count shapes.
 - The pictures are NOT the same to the pixel. MEASURED (1280x720, the rough tier, `26f54d59` against `53919cfa`, whose code is `456b3291`'s; `pipeline/look/bench/shop_pass52/53919cfa/still/`): 21 things from the seat, 10 of 921,600 pixels differ, nine of them by 1 of 255 in one channel and one by 7; nine ordered things from the seat, 1 pixel by 1; the same nine from above, 4 pixels in one row on the lower outline of the camera, the largest step 42. With `?shopOneStill=off` on `53919cfa` the picture from above is the earlier commit's to the pixel and the two from the seat differ in the one pixel at (254, 677) written of above. Read on the pictures, every pixel that differs is on the boombox or the camera, both in the one shape (one of them is the boombox seen through the bottle before it). The corners of the one shape are each thing's corners moved to where it stands and kept as 32-bit numbers, where before the card moved them in one step: the two ways differ in the last bit, and that is the likeliest cause; it is not proven here. A first drawing on `d0af8b5e` read 6 pixels from above, two of them on the felt's ring of beads: that picture was drawn after the tool's own counting had switched shadows off and on, the tool was mended to draw it first, and the two are gone.
+
+### The one shape drawn from the things' own corners (`?shopOneStill=own`; a word to try, not the setting)
+
+The same things stand in the one shape and the same shapes are drawn as with "on". What differs is how a corner gets
+to the screen. With "on" the shape keeps each corner where the thing stands (the thing's matrix times the corner,
+rounded to 32 bits) and the card's matrix moves it; drawn by itself, a thing's corner is moved once, by the thing's
+own matrix seen from the camera. The two differ in the last bit, and a few pixels on an edge fall the other way.
+With "own" the shape also carries each thing's own corners and normals and a row's number at every corner, and a
+table (11 texels of four 32-bit numbers a thing: its matrix seen from the camera, that matrix's for normals, its
+matrix in the room) is written at every draw, for that draw's camera, with the sums `WebGLRenderer` itself does for
+a shape of its own. The vertex shader of the one shape's material (the standard one, five steps changed) moves the
+corner by those. The corners where the things stand are kept as well: the cull sphere is theirs, and a material
+that is not this one (the lamp's depth pass, a capture's normals) draws from them.
+
+- MEASURED on a scratch commit before this was on the branch, with the new heads in (`MEASURES.md`): 0 pixels
+  differ from the commit before the one shape, in the 21 things from the seat, the nine ordered from the seat and
+  the nine from above; the frame's draws are those of "on".
+- What it costs each draw, for each eye: for every thing in the shape one product of two matrices and one normal
+  matrix (what three.js did for the thing's own shape before), and one table sent (14 things: 154 texels).
+- It reads the camera three.js hands the draw. three.js's `multiviewStereo` (both eyes in one draw) is not used by
+  this page; if it ever is, "own" as written is wrong for the second eye and must be made again.
+- With the one shadow shape off and the things casting, the one shape casts from its kept corners, as with "on".

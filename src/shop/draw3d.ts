@@ -1732,7 +1732,7 @@ export const buildShopScene = (
     }
     if (dirty) {
       if (!stillShape) {
-        stillShape = makeStillShape(roughTable, oneShadow === "off" && ROUGH_THINGS_CAST_SHADOW);
+        stillShape = makeStillShape(roughTable, oneShadow === "off" && ROUGH_THINGS_CAST_SHADOW, oneStill === "own");
         group.add(stillShape.mesh);
       }
       group.updateWorldMatrix(true, false);

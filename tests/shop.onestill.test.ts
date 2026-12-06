@@ -11,7 +11,7 @@ import { emptyWorld, type Ctx, type FrameInfo, type Stage, type Thing, type Worl
 import { SHOP_ITEMS } from "../src/shop/catalog";
 import { buildShopScene, type ShopSceneDrawer } from "../src/shop/draw3d";
 import type { HouseCardState } from "../src/shop/menu";
-import { makeRoughTable, makeStillShape, oneStillShapeAsked, ROUGH_THINGS_CAST_SHADOW, ROUGH_THINGS_ONE_STILL_SHAPE, SHADOW_SHAPE_NAME, STILL_SHAPE_ATTRIBUTES, STILL_SHAPE_NAME, stillPartOf, type OneShadowShape, type OneStillShape } from "../src/shop/roughthing";
+import { makeRoughTable, makeStillShape, oneStillShapeAsked, ROUGH_THINGS_CAST_SHADOW, ROUGH_THINGS_ONE_STILL_SHAPE, SHADOW_SHAPE_NAME, STILL_MATRIX_TEXELS, STILL_SHAPE_ATTRIBUTES, STILL_SHAPE_NAME, stillPartOf, type OneShadowShape, type OneStillShape } from "../src/shop/roughthing";
 import { tableStandIn } from "./shop.things-helper";
 
 const makeStage = (tier: "rough" | "film" = "rough"): Stage => {
@@ -90,6 +90,43 @@ const withPaintedLabels = <T,>(run: () => T): T => {
     if (before) Object.defineProperty(globalThis, "document", before);
     else Reflect.deleteProperty(globalThis, "document");
   }
+};
+
+const aCamera = (at: readonly [number, number, number] = [0.1, 1.2, 1.4]): THREE.PerspectiveCamera => {
+  const camera = new THREE.PerspectiveCamera(60, 16 / 9, 0.05, 30);
+  camera.position.set(at[0], at[1], at[2]);
+  camera.lookAt(0, 0.8, 0);
+  camera.updateMatrixWorld(true);
+  return camera;
+};
+/** The one shape's table of matrices as it stands after the shape is told a draw with this camera comes. */
+const tableAtDraw = (shape: THREE.Mesh, scene: THREE.Scene, camera: THREE.Camera): Float32Array => {
+  scene.updateMatrixWorld(true);
+  (shape.onBeforeRender as unknown as (r: unknown, s: THREE.Scene, c: THREE.Camera) => void)(null, scene, camera);
+  return (shape.userData.matrices as THREE.DataTexture).image.data as Float32Array;
+};
+/**
+ * Asked "own": the farthest, in metres, any corner as the frame draws it (its own numbers moved by its thing's own
+ * matrix of this draw, read from the table) stands from the same corner as the shape keeps it where the thing stands.
+ */
+const ownAgainstStood = (shape: THREE.Mesh, scene: THREE.Scene, camera: THREE.Camera): number => {
+  const data = tableAtDraw(shape, scene, camera);
+  const g = shape.geometry;
+  const own = g.attributes.ownPosition;
+  const stood = g.attributes.position;
+  const at = g.attributes.thingAt;
+  const m = new THREE.Matrix4();
+  const a = new THREE.Vector3();
+  const b = new THREE.Vector3();
+  let far = 0;
+  for (let i = 0; i < own.count; i++) {
+    const row = at.getX(i);
+    m.fromArray(data, (row * STILL_MATRIX_TEXELS + 7) * 4);
+    a.fromBufferAttribute(own, i).applyMatrix4(m);
+    b.fromBufferAttribute(stood, i).applyMatrix4(shape.matrixWorld);
+    far = Math.max(far, a.distanceTo(b));
+  }
+  return far;
 };
 
 describe("one shape in the frame for the resting plain bought things (B394, 4; B930, 7)", () => {
@@ -340,8 +377,8 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
     drawer.dispose();
   });
 
-  it("a thing woken while it stands in the one shape: on the first draw of the world in which it is picked up, knocked, moved, sent on a path or put away its own shape is back and its corners are out of the one shape; no draw shows a thing twice or not at all, read from the corners themselves", () => {
-    const { stage, drawer, world } = built("on");
+  const woken = (word: OneStillShape): void => {
+    const { stage, drawer, world } = built(word);
     const shape = shapeOf(stage) as THREE.Mesh;
     const inv = new THREE.Matrix4();
     const m4 = new THREE.Matrix4();
@@ -394,6 +431,9 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
       // and the one shape holds no other corner: none left where a thing was, none of a thing put away
       const held = shape.visible && shape.geometry.attributes.position ? shape.geometry.attributes.position.count : 0;
       expect(held, `${what}: corners in the one shape against the corners of the things shown by it`).toBe(cornersOfThoseInOne);
+      // asked "own", what the frame draws is each thing's own corners moved by its own matrix of this draw: that is
+      // where the corners above stand, for every corner
+      if (word === "own" && held > 0) expect(ownAgainstStood(shape, stage.scene, aCamera()), `${what}: a corner drawn from its own numbers, off the place it is kept at`).toBeLessThan(1e-5);
       return how;
     };
     let tick = 500;
@@ -465,7 +505,9 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
       expect(how.get(moved.id)).toBe("one");
     }
     drawer.dispose();
-  });
+  };
+  it("a thing woken while it stands in the one shape: on the first draw of the world in which it is picked up, knocked, moved, sent on a path or put away its own shape is back and its corners are out of the one shape; no draw shows a thing twice or not at all, read from the corners themselves", () => woken("on"));
+  it("the same of a woken thing when the one shape is sent the things' own corners (asked own): shown once in every draw, and every corner drawn from its own numbers stands where the kept corner stands", () => woken("own"));
 
   it("things put away leave the shape; with none left it is not drawn and holds no triangle", () => {
     const { stage, drawer, world } = built("on");
@@ -543,5 +585,159 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
     g.dispose();
     (part.material as THREE.Material).dispose();
     table.dispose();
+  });
+
+  it('asked "own": the same things in the one shape and the same shapes drawn as with "on"; the shape holds each thing\'s own corners and normals as they are in the thing\'s joined shape, to the bit, a row\'s number at every corner, and the corners where the things stand as well', () => {
+    const on = built("on");
+    const own = built("own");
+    const a = shapeOf(on.stage) as THREE.Mesh;
+    const b = shapeOf(own.stage) as THREE.Mesh;
+    expect(b.userData.things).toBe(a.userData.things);
+    expect(b.userData.triangles).toBe(a.userData.triangles);
+    expect(drawnIn(own.drawer).map((m) => m.name)).toEqual(drawnIn(on.drawer).map((m) => m.name));
+    // the corners where the things stand, the same numbers as with "on": the cull sphere, and any other material
+    for (const name of STILL_SHAPE_ATTRIBUTES) expect(Array.from(b.geometry.attributes[name].array), name).toEqual(Array.from(a.geometry.attributes[name].array));
+    expect(Array.from((b.geometry.index as THREE.BufferAttribute).array)).toEqual(Array.from((a.geometry.index as THREE.BufferAttribute).array));
+    expect(b.geometry.boundingSphere?.radius).toBe(a.geometry.boundingSphere?.radius);
+    // "on" is sent none of the own numbers
+    expect(a.geometry.attributes.ownPosition).toBeUndefined();
+    expect(a.userData.matrices).toBeUndefined();
+    // the own corners: thing by thing, in the order the things are held
+    const held = own.world.things.list.filter((t) => t.data.bought && model(own.drawer, t.id)?.userData.inStillShape === true).map((t) => model(own.drawer, t.id).userData.stillPart as THREE.Mesh);
+    expect(held.length).toBe(b.userData.things);
+    const ownPosition = b.geometry.attributes.ownPosition.array as Float32Array;
+    const ownNormal = b.geometry.attributes.ownNormal.array as Float32Array;
+    const thingAt = b.geometry.attributes.thingAt.array as Float32Array;
+    let at = 0;
+    held.forEach((part, row) => {
+      const pos = part.geometry.attributes.position.array as Float32Array;
+      const nor = part.geometry.attributes.normal.array as Float32Array;
+      const n = part.geometry.attributes.position.count;
+      expect(Array.from(ownPosition.subarray(at * 3, (at + n) * 3)), `${part.name} corners`).toEqual(Array.from(pos.subarray(0, n * 3)));
+      expect(Array.from(ownNormal.subarray(at * 3, (at + n) * 3)), `${part.name} normals`).toEqual(Array.from(nor.subarray(0, n * 3)));
+      expect(new Set(thingAt.subarray(at, at + n)), `${part.name} row`).toEqual(new Set([row]));
+      at += n;
+    });
+    expect(at).toBe(b.geometry.attributes.position.count);
+    const table = b.userData.matrices as THREE.DataTexture;
+    expect([table.image.width, table.image.height]).toEqual([STILL_MATRIX_TEXELS, held.length]);
+    expect(table.type).toBe(THREE.FloatType);
+    expect(table.format).toBe(THREE.RGBAFormat);
+    expect([table.magFilter, table.minFilter, table.generateMipmaps]).toEqual([THREE.NearestFilter, THREE.NearestFilter, false]);
+    on.drawer.dispose();
+    own.drawer.dispose();
+  });
+
+  it('asked "own", at each draw the table holds for every thing the numbers three.js hands a shape of its own for that draw\'s camera (its matrix seen from the camera, that matrix\'s for normals, its matrix in the room), as 32-bit numbers, and is marked to be sent; told of another camera (the other eye) it holds that camera\'s', () => {
+    const { stage, drawer, world } = built("own");
+    const shape = shapeOf(stage) as THREE.Mesh;
+    const table = shape.userData.matrices as THREE.DataTexture;
+    const held = world.things.list.filter((t) => t.data.bought && model(drawer, t.id)?.userData.inStillShape === true).map((t) => model(drawer, t.id).userData.stillPart as THREE.Mesh);
+    expect(held.length).toBeGreaterThanOrEqual(10);
+    const mv = new THREE.Matrix4();
+    const nm = new THREE.Matrix3();
+    const wanted = (camera: THREE.Camera): number[] => {
+      const out: number[] = [];
+      for (const part of held) {
+        // WebGLRenderer.renderObject, word for word
+        mv.multiplyMatrices(camera.matrixWorldInverse, part.matrixWorld);
+        nm.getNormalMatrix(mv);
+        out.push(...mv.elements);
+        for (let c = 0; c < 3; c++) out.push(nm.elements[c * 3], nm.elements[c * 3 + 1], nm.elements[c * 3 + 2], 0);
+        out.push(...part.matrixWorld.elements);
+      }
+      return Array.from(new Float32Array(out));
+    };
+    const left = aCamera([0.068, 1.2, 1.4]);
+    const right = aCamera([0.132, 1.2, 1.4]);
+    const versionWas = table.version;
+    const atLeft = Array.from(tableAtDraw(shape, stage.scene, left));
+    expect(atLeft).toEqual(wanted(left));
+    expect(table.version).toBe(versionWas + 1);
+    const atRight = Array.from(tableAtDraw(shape, stage.scene, right));
+    expect(atRight).toEqual(wanted(right));
+    expect(table.version).toBe(versionWas + 2);
+    expect(atRight).not.toEqual(atLeft);
+    // no row is empty and every corner drawn from its own numbers stands where its kept corner stands
+    expect(atLeft.length).toBe(held.length * STILL_MATRIX_TEXELS * 4);
+    expect(ownAgainstStood(shape, stage.scene, left)).toBeLessThan(1e-5);
+    drawer.dispose();
+    // put away with the drawer: the table is disposed with the shape
+    expect(shape.parent).toBeNull();
+  });
+
+  it('asked "own", the shape\'s material moves a corner by the table\'s matrices and by no matrix of the one shape: the vertex shader as it is compiled, read; "on" compiles the plain one', () => {
+    const table = makeRoughTable();
+    const own = makeStillShape(table, false, true);
+    const on = makeStillShape(table, false);
+    const shader = { uniforms: {} as Record<string, { value: unknown }>, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+    const material = own.mesh.material as THREE.MeshStandardMaterial;
+    (material.onBeforeCompile as unknown as (s: typeof shader, r: unknown) => void)(shader, null);
+    const v = shader.vertexShader;
+    // every step of the standard vertex shader that used a matrix of the shape now uses the thing's
+    expect(v).toContain("mvPosition = stillModelView * mvPosition;");
+    expect(v).toContain("transformedNormal = stillNormalMatrix * transformedNormal;");
+    expect(v).toContain("worldPosition = stillModel * worldPosition;");
+    expect(v).toContain("vec3 transformed = vec3( ownPosition );");
+    expect(v).toContain("vec3 objectNormal = vec3( ownNormal );");
+    expect(v).toContain("gl_Position = projectionMatrix * mvPosition;");
+    for (const chunk of ["beginnormal_vertex", "defaultnormal_vertex", "begin_vertex", "project_vertex", "worldpos_vertex"]) expect(v, chunk).not.toContain(`#include <${chunk}>`);
+    // and none is left: the shape's own three matrices and its kept corners are not read by this shader
+    const body = v.slice(v.indexOf("void main()"));
+    expect(body).not.toMatch(/\bmodelViewMatrix\b/);
+    expect(body).not.toMatch(/\bnormalMatrix\b/);
+    expect(body).not.toMatch(/\bmodelMatrix\b/);
+    expect(body).not.toMatch(/vec3\( position \)|vec3\( normal \)/);
+    // nothing else of the standard shader is changed: put the five steps back and it is the standard one
+    expect(shader.fragmentShader).toBe(THREE.ShaderLib.standard.fragmentShader);
+    expect(shader.uniforms.stillMatrices).toBeDefined();
+    // the table the shader reads is the one the shape writes
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(new Float32Array([0, 0, 0, 1, 0, 0, 0, 1, 0]), 3));
+    g.setAttribute("normal", new THREE.BufferAttribute(new Float32Array([0, 0, 1, 0, 0, 1, 0, 0, 1]), 3));
+    g.setAttribute("color", new THREE.BufferAttribute(new Float32Array(9).fill(1), 3));
+    g.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(6), 2));
+    g.setAttribute("uv1", new THREE.BufferAttribute(new Float32Array(6), 2));
+    const part = new THREE.Mesh(g, new THREE.MeshStandardMaterial());
+    own.set([{ part, matrix: new THREE.Matrix4() }]);
+    expect(shader.uniforms.stillMatrices.value).toBe(own.mesh.userData.matrices);
+    const first = own.mesh.userData.matrices as THREE.DataTexture;
+    // made anew with two things: a new table of two rows, the uniform follows it
+    own.set([{ part, matrix: new THREE.Matrix4() }, { part, matrix: new THREE.Matrix4().makeTranslation(1, 0, 0) }]);
+    const second = own.mesh.userData.matrices as THREE.DataTexture;
+    expect(second).not.toBe(first);
+    expect(second.image.height).toBe(2);
+    expect(shader.uniforms.stillMatrices.value).toBe(second);
+    // a program of its own, so the plain shape's program is never taken for it
+    expect(material.customProgramCacheKey()).toBe("shop.things.still.own");
+    const plainMaterial = on.mesh.material as THREE.MeshStandardMaterial;
+    expect(plainMaterial.customProgramCacheKey()).not.toBe(material.customProgramCacheKey());
+    const untouched = { uniforms: {}, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
+    (plainMaterial.onBeforeCompile as unknown as (s: typeof untouched, r: unknown) => void)(untouched, null);
+    expect(untouched.vertexShader).toBe(THREE.ShaderLib.standard.vertexShader);
+    own.dispose();
+    on.dispose();
+    g.dispose();
+    (part.material as THREE.Material).dispose();
+    table.dispose();
+  });
+
+  it('the page\'s word: "own" is a word of `?shopOneStill=`; the setting as it stands is still "on"', () => {
+    expect(ROUGH_THINGS_ONE_STILL_SHAPE).toBe("on");
+    const before = Object.getOwnPropertyDescriptor(globalThis, "window");
+    const ask = (search: string): OneStillShape => {
+      Object.defineProperty(globalThis, "window", { configurable: true, writable: true, value: { location: { search } } });
+      try {
+        return oneStillShapeAsked();
+      } finally {
+        if (before) Object.defineProperty(globalThis, "window", before);
+        else Reflect.deleteProperty(globalThis, "window");
+      }
+    };
+    expect(ask("?shopOneStill=own")).toBe("own");
+    expect(ask("?shopOneStill=off")).toBe("off");
+    expect(ask("?shopOneStill=on")).toBe("on");
+    expect(ask("?shopOneStill=yes")).toBe(ROUGH_THINGS_ONE_STILL_SHAPE);
+    expect(ask("")).toBe(ROUGH_THINGS_ONE_STILL_SHAPE);
   });
 });
