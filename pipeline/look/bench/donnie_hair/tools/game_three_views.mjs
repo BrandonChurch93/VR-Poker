@@ -41,6 +41,10 @@ const his = flag("his", null);
 const query = flag("query", "");   // more of the page's own switches, as written in the address: donniehair=0 (the hair grade of src/world/lights.ts off), headsCast=1 (the rough heads cast)
 const castRows = (flag("castRows", "") || "").split(",").filter(Boolean).map(Number);   // rows of the head's draw: after each still, from 28 points of each toward the lamp, what stands in the way (in the record)
 const noShadow = process.argv.includes("--noShadow");   // every light that casts a shadow has its shadow turned off before the still (to tell a cast shadow from a shaded row); the record says how many
+const paint = flag("paint", "");   // colour: every draw of the head that has a colour picture is drawn with that picture alone (no light, no tone mapping on it; its point colours kept as the file has them). grey: the same draws keep the game's light and their normal picture, their colour picture taken off (point colours stay as the file has them: the rough head's hair points are all white, MEASURED), one grey (--grey, sRGB 0..1, 0.5 unless given), roughness 0.72, no metal, no roughness picture
+const grey = Number(flag("grey", "0.5"));
+if (paint && paint !== "colour" && paint !== "grey") throw new Error("--paint is colour or grey");
+const hisShader = process.argv.includes("--hisShader");   // his file is drawn by the built head's own material as the page patched it, his pictures put in; without it his file keeps its own material, which the page does not patch
 const onTop = process.argv.includes("--on-top");   // the turn put on top of what the page gives the head at that frame, in place of the head's whole turn in the room
 if (his && /references\/approved|VR-Poker\//.test(path.resolve(his))) throw new Error("--his must be a copy outside the repo");
 fs.mkdirSync(out, { recursive: true });
@@ -97,8 +101,17 @@ const open = async (file) => {
   }, { centre });
   return { ctx, page, errors, served, stood };
 };
-const drawView = (page, v) => page.evaluate(({ v, onTop, noShadow, castRows }) => {
+const drawView = (page, v) => page.evaluate(({ v, onTop, noShadow, castRows, paint, grey }) => {
   const T = window.__THREE_REF; const { pivot, head } = window.__HV;
+  if (paint && !window.__PAINTED) {
+    const done = [];
+    head.traverse((o) => { if (!o.isMesh) return; const ms = Array.isArray(o.material) ? o.material : [o.material];
+      const nm = ms.map((m) => { if (!m || !m.map) return m; const e = { draw: o.name, material: m.name, pointColours: m.vertexColors, hadNormalPicture: Boolean(m.normalMap), roughnessWas: m.roughness, hadRoughnessPicture: Boolean(m.roughnessMap) }; done.push(e);
+        if (paint === "colour") return new T.MeshBasicMaterial({ map: m.map, vertexColors: m.vertexColors, side: m.side, toneMapped: false });
+        m.map = null; m.color.setRGB(grey, grey, grey, T.SRGBColorSpace); m.roughnessMap = null; m.metalnessMap = null; m.roughness = 0.72; m.metalness = 0; m.needsUpdate = true; return m; });
+      o.material = Array.isArray(o.material) ? nm : nm[0]; });
+    window.__PAINTED = done;
+  }
   // The game sets the lamp's castShadow again on every frame it draws (src/world/lights.ts, `lamp.castShadow = live.lamp > 0`), so a plain
   // `castShadow = false` before the still is undone by the still itself (MEASURED: 0 px changed). The property is PINNED on the light's own object.
   if (noShadow && !window.__NOSH) { let top = window.__WORLD_ROOT; while (top.parent) top = top.parent; const names = []; top.traverse((o) => { if (o.isLight && o.shadow) { if (o.castShadow) names.push(o.name); Object.defineProperty(o, "castShadow", { get: () => false, set: () => {}, configurable: true }); } }); window.__NOSH = names; }
@@ -157,8 +170,8 @@ const drawView = (page, v) => page.evaluate(({ v, onTop, noShadow, castRows }) =
     for (const [m, sd] of mats) m.side = sd;
   }
   const q = head.getWorldQuaternion(new T.Quaternion()); const f = new T.Vector3(0, 0, 1).applyQuaternion(q); const p = pivot.getWorldPosition(new T.Vector3());
-  return { url, lightsWhoseShadowWasPinnedOff: noShadow ? window.__NOSH : null, cast, headsForwardInTheRoom: f.toArray().map((x) => +x.toFixed(4)), centreInTheRoomM: p.toArray().map((x) => +x.toFixed(4)), headUnderThePivot: head.parent === pivot, headLocal: { position: head.position.toArray().map((x) => +x.toFixed(5)), quaternion: head.quaternion.toArray().map((x) => +x.toFixed(5)) } };
-}, { v, onTop, noShadow, castRows });
+  return { url, painted: paint ? { how: paint, greySrgb: paint === "grey" ? grey : null, draws: window.__PAINTED } : null, lightsWhoseShadowWasPinnedOff: noShadow ? window.__NOSH : null, cast, headsForwardInTheRoom: f.toArray().map((x) => +x.toFixed(4)), centreInTheRoomM: p.toArray().map((x) => +x.toFixed(4)), headUnderThePivot: head.parent === pivot, headLocal: { position: head.position.toArray().map((x) => +x.toFixed(5)), quaternion: head.quaternion.toArray().map((x) => +x.toFixed(5)) } };
+}, { v, onTop, noShadow, castRows, paint, grey });
 const record = (file, extra) => fs.writeFileSync(file + ".record.json", JSON.stringify({ tool: "pipeline/look/bench/donnie_hair/tools/game_three_views.mjs", checkout: { commit, filesThatDifferFromTheCommit: changes },
   shadowsPinnedOff: noShadow, page: `?mode=capture&tier=${tier}&preset=hand.before-draw${query ? "&" + query : ""}, take of seed ${seed}, frame 33, view eyes`, tier, format, camera: { placeM: place, aimM: aim, fovDeg: fov }, centreInTheHeadFileM: centre, lookJsonSha256: sha(path.join(root, "config/look.json")), ...extra }, null, 1) + "\n");
 let code = 0;
@@ -179,13 +192,20 @@ try {
       const { GLTFLoader } = await import("/@id/three/examples/jsm/loaders/GLTFLoader.js");
       const raw = (await new GLTFLoader().loadAsync(`http://127.0.0.1:${port}/his.glb`)).scene; raw.name = "his_file";
       let tris = 0; raw.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; tris += o.geometry.index.count / 3; } });
+      let shader = null;
+      if (hisShader) {   // his file drawn by the built head's own material as the page has patched it by then (src/world/lights.ts patches the material named donnie_clay_face on the draw named head: felt lamp, wrap, hair grade), with his colour and normal pictures put in; his roughness picture is not carried
+        let M = null; head.traverse((o) => { if (o.isMesh && o.name === "head") M = Array.isArray(o.material) ? o.material[0] : o.material; });
+        const own = (k) => Object.prototype.hasOwnProperty.call(M, k);
+        shader = { from: M.name, patchedOnBeforeCompile: own("onBeforeCompile"), patchedCacheKey: own("customProgramCacheKey"), roughness: M.roughness, metalness: M.metalness, draws: [] };
+        raw.traverse((o) => { if (!o.isMesh) return; const h = o.material; const c = M.clone(); c.onBeforeCompile = M.onBeforeCompile; c.customProgramCacheKey = M.customProgramCacheKey; c.map = h.map; c.normalMap = h.normalMap; c.normalScale.copy(h.normalScale); c.vertexColors = false; c.needsUpdate = true; o.material = c; shader.draws.push({ draw: o.name, hisMaterial: h.name, hisRoughnessWas: h.roughness, hisRoughnessPictureDropped: Boolean(h.roughnessMap), hisMetalnessWas: h.metalness }); });
+      }
       const hidden = []; for (const ch of head.children) { ch.visible = false; hidden.push(ch.name); }
       head.add(raw); head.visible = true;
-      return { trianglesLoaded: tris, builtDrawsHidden: hidden };
-    }, { port: STATIC });
+      return { trianglesLoaded: tris, builtDrawsHidden: hidden, drawnByTheHeadsMaterial: shader };
+    }, { port: STATIC, hisShader });
     for (const v of views) {
       const r = await drawView(page, v); const f = `${out}/his.${tier}.${v.name}.png`; fs.writeFileSync(f, pngOf(r.url)); delete r.url;
-      record(f, { head: { file: his, sha256: sha(his), bytes: fs.statSync(his).size, howItStands: "Brandon's file from its arrays, already in the head file's frame, under donnie_head with the built head's draws hidden; its own material", ...info }, view: v, turn: onTop ? "on top of the page's own" : "the head's whole turn in the room", stood, asDrawn: r, pageErrors: errors });
+      record(f, { head: { file: his, sha256: sha(his), bytes: fs.statSync(his).size, howItStands: "Brandon's file from its arrays, already in the head file's frame, under donnie_head with the built head's draws hidden; " + (hisShader ? "drawn by the built head's material as the page patched it, his colour and normal pictures put in" : "its own material"), ...info }, view: v, turn: onTop ? "on top of the page's own" : "the head's whole turn in the room", stood, asDrawn: r, pageErrors: errors });
       console.log(JSON.stringify({ wrote: f, view: v, forward: r.headsForwardInTheRoom, info, errors: errors.length }));
     }
     await ctx.close();

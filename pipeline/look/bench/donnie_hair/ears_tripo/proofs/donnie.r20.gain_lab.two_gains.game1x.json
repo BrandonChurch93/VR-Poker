@@ -1,0 +1,381 @@
+{
+ "v1": {
+  "pictureSize": [
+   2720,
+   1530
+  ],
+  "boxes": {
+   "crown": {
+    "box": [
+     2250,
+     428,
+     2420,
+     467
+    ],
+    "px": 6630,
+    "lab": [
+     19.87,
+     11.61,
+     3.55
+    ],
+    "meanRgb": [
+     67.2,
+     42.4,
+     44.1
+    ]
+   },
+   "side": {
+    "box": [
+     2420,
+     505,
+     2470,
+     570
+    ],
+    "px": 3250,
+    "lab": [
+     4.16,
+     5.95,
+     0.03
+    ],
+    "meanRgb": [
+     24.2,
+     10.3,
+     14.6
+    ]
+   }
+  },
+  "lab": [
+   14.7,
+   9.75,
+   2.39
+  ],
+  "px": 9880
+ },
+ "shrinkPx": 1,
+ "window": "-56,58,56,100",
+ "hisGain": "0.25",
+ "views": {
+  "rest": {
+   "his": {
+    "hairPx": 38224,
+    "lab": [
+     11.77,
+     12.07,
+     7.84
+    ],
+    "toV1": 6.61
+   },
+   "tree": {
+    "headSha256": "b6b751c7",
+    "hairPx": 37555,
+    "crownAndSidesPx": 35855,
+    "gains": {
+     "0": {
+      "lab": [
+       12.94,
+       13.71,
+       8.56
+      ],
+      "toV1": 7.54,
+      "toHis": 2.14,
+      "crownAndSides": {
+       "lab": [
+        12.72,
+        13.43,
+        8.39
+       ],
+       "toV1": 7.31,
+       "toHis": 1.75
+      },
+      "darkUnder16Px": 9885
+     },
+     "0.25": {
+      "lab": [
+       12.26,
+       12.67,
+       6.91
+      ],
+      "toV1": 5.91,
+      "toHis": 1.21,
+      "crownAndSides": {
+       "lab": [
+        12.06,
+        12.4,
+        6.78
+       ],
+       "toV1": 5.77,
+       "toHis": 1.15
+      },
+      "darkUnder16Px": 11252
+     }
+    },
+    "nearestV1": "0.25",
+    "nearestHis": "0.25"
+   },
+   "laid": {
+    "headSha256": "d7c1c074",
+    "hairPx": 37638,
+    "crownAndSidesPx": 35855,
+    "gains": {
+     "0": {
+      "lab": [
+       12.93,
+       13.72,
+       8.56
+      ],
+      "toV1": 7.55,
+      "toHis": 2.14,
+      "crownAndSides": {
+       "lab": [
+        12.72,
+        13.44,
+        8.39
+       ],
+       "toV1": 7.32,
+       "toHis": 1.76
+      },
+      "darkUnder16Px": 9894
+     },
+     "0.25": {
+      "lab": [
+       12.25,
+       12.67,
+       6.91
+      ],
+      "toV1": 5.91,
+      "toHis": 1.21,
+      "crownAndSides": {
+       "lab": [
+        12.06,
+        12.4,
+        6.78
+       ],
+       "toV1": 5.77,
+       "toHis": 1.15
+      },
+      "darkUnder16Px": 11247
+     }
+    },
+    "nearestV1": "0.25",
+    "nearestHis": "0.25"
+   }
+  },
+  "toPlayer": {
+   "his": {
+    "hairPx": 22721,
+    "lab": [
+     15.88,
+     14.19,
+     10.51
+    ],
+    "toV1": 9.33
+   },
+   "tree": {
+    "headSha256": "b6b751c7",
+    "hairPx": 22494,
+    "crownAndSidesPx": 20015,
+    "gains": {
+     "0": {
+      "lab": [
+       14.81,
+       14.44,
+       10.19
+      ],
+      "toV1": 9.1,
+      "toHis": 1.14,
+      "crownAndSides": {
+       "lab": [
+        14.6,
+        13.81,
+        9.98
+       ],
+       "toV1": 8.61,
+       "toHis": 1.44
+      },
+      "darkUnder16Px": 5257
+     },
+     "0.25": {
+      "lab": [
+       14.18,
+       13.51,
+       8.62
+      ],
+      "toV1": 7.3,
+      "toHis": 2.63,
+      "crownAndSides": {
+       "lab": [
+        14.02,
+        12.93,
+        8.53
+       ],
+       "toV1": 6.95,
+       "toHis": 2.99
+      },
+      "darkUnder16Px": 5949
+     }
+    },
+    "nearestV1": "0.25",
+    "nearestHis": "0"
+   },
+   "laid": {
+    "headSha256": "d7c1c074",
+    "hairPx": 22632,
+    "crownAndSidesPx": 20015,
+    "gains": {
+     "0": {
+      "lab": [
+       14.81,
+       14.46,
+       10.19
+      ],
+      "toV1": 9.11,
+      "toHis": 1.15,
+      "crownAndSides": {
+       "lab": [
+        14.6,
+        13.81,
+        9.98
+       ],
+       "toV1": 8.61,
+       "toHis": 1.44
+      },
+      "darkUnder16Px": 5297
+     },
+     "0.25": {
+      "lab": [
+       14.17,
+       13.52,
+       8.62
+      ],
+      "toV1": 7.3,
+      "toHis": 2.64,
+      "crownAndSides": {
+       "lab": [
+        14.02,
+        12.93,
+        8.53
+       ],
+       "toV1": 6.95,
+       "toHis": 2.99
+      },
+      "darkUnder16Px": 5980
+     }
+    },
+    "nearestV1": "0.25",
+    "nearestHis": "0"
+   }
+  },
+  "toSal": {
+   "his": {
+    "hairPx": 63186,
+    "lab": [
+     8.04,
+     9.51,
+     5.94
+    ],
+    "toV1": 7.55
+   },
+   "tree": {
+    "headSha256": "b6b751c7",
+    "hairPx": 62093,
+    "crownAndSidesPx": 61388,
+    "gains": {
+     "0": {
+      "lab": [
+       8.79,
+       11.82,
+       6.96
+      ],
+      "toV1": 7.75,
+      "toHis": 2.63,
+      "crownAndSides": {
+       "lab": [
+        8.67,
+        11.73,
+        6.89
+       ],
+       "toV1": 7.78,
+       "toHis": 2.5
+      },
+      "darkUnder16Px": 20734
+     },
+     "0.25": {
+      "lab": [
+       8.2,
+       10.84,
+       5.54
+      ],
+      "toV1": 7.3,
+      "toHis": 1.4,
+      "crownAndSides": {
+       "lab": [
+        8.08,
+        10.75,
+        5.48
+       ],
+       "toV1": 7.37,
+       "toHis": 1.32
+      },
+      "darkUnder16Px": 23207
+     }
+    },
+    "nearestV1": "0.25",
+    "nearestHis": "0.25"
+   },
+   "laid": {
+    "headSha256": "d7c1c074",
+    "hairPx": 62100,
+    "crownAndSidesPx": 61388,
+    "gains": {
+     "0": {
+      "lab": [
+       8.79,
+       11.83,
+       6.96
+      ],
+      "toV1": 7.75,
+      "toHis": 2.64,
+      "crownAndSides": {
+       "lab": [
+        8.67,
+        11.73,
+        6.89
+       ],
+       "toV1": 7.78,
+       "toHis": 2.5
+      },
+      "darkUnder16Px": 20713
+     },
+     "0.25": {
+      "lab": [
+       8.2,
+       10.84,
+       5.54
+      ],
+      "toV1": 7.3,
+      "toHis": 1.4,
+      "crownAndSides": {
+       "lab": [
+        8.08,
+        10.75,
+        5.48
+       ],
+       "toV1": 7.37,
+       "toHis": 1.32
+      },
+      "darkUnder16Px": 23174
+     }
+    },
+    "nearestV1": "0.25",
+    "nearestHis": "0.25"
+   }
+  }
+ },
+ "sheet": [
+  "two.jpg",
+  [
+   1551,
+   1140
+  ]
+ ]
+}
