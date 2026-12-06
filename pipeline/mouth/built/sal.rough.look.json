@@ -806,8 +806,8 @@
   "pixelsAMillimetre": 1.317,
   "shows": {
    "upperTeeth": 94,
-   "lowerTeeth": 0,
-   "tongue": 171,
+   "lowerTeeth": 7,
+   "tongue": 164,
    "gums": 0,
    "hollow": 3678
   },
@@ -849,8 +849,8 @@
   "pixelsAMillimetre": 2.634,
   "shows": {
    "upperTeeth": 493,
-   "lowerTeeth": 0,
-   "tongue": 358,
+   "lowerTeeth": 11,
+   "tongue": 347,
    "gums": 0,
    "hollow": 15202
   },
@@ -892,10 +892,10 @@
   "pixelsAMillimetre": 2.634,
   "shows": {
    "upperTeeth": 360,
-   "lowerTeeth": 99,
+   "lowerTeeth": 105,
    "tongue": 0,
    "gums": 0,
-   "hollow": 11380
+   "hollow": 11374
   },
   "across": {
    "openingWidthPx": 158,

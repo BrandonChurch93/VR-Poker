@@ -10,8 +10,8 @@ The file made here is a tool of the proof: it is written outside the tree and ne
   bake.py --man sal --glb public/assets/men/sal-head.film.glb --face laughC3b --out /tmp/x.glb [--probe] [--cut 30]
 
 --probe adds one more node, `mouth_probe`: the hollow's own triangles pushed a little outward (away from the hollow's
-inside; never more than 0.4 of the way to the skin, and without the triangles hung on the lip loop), two-sided, unlit
-pure green. Any line of sight that enters the mouth and misses the piece meets it, so the
+inside; never more than 0.4 of the way to the skin, read at every place of each triangle and not only at its points,
+and without the triangles hung on the lip loop), two-sided, unlit pure green. Any line of sight that enters the mouth and misses the piece meets it, so the
 green pixels of a game still are the see-through pixels. --cut N takes N triangles out of the hollow's back wall first:
 the control that shows the probe is seen when the hollow has a hole.
 """
@@ -100,7 +100,16 @@ def main():
         Fs = Fs[np.linalg.norm(P[Fs].mean(1) - P[loop].mean(0), axis=1) < 0.09]
         bary = np.array([[i, j, 6 - i - j] for i in range(7) for j in range(7 - i)], float) / 6.0
         samples = np.einsum("bk,tkc->tbc", bary, P[Fs]).reshape(-1, 3)
-        to_skin = cKDTree(samples).query(Q)[0]
+        tree = cKDTree(samples)
+        to_skin = tree.query(Q)[0]
+        # ... and from every place of the shell's own triangles (a long triangle between two points that are clear can
+        # still cross a fold of the skin): each point takes the least of its triangles' places
+        places = np.einsum("bk,tkc->tbc", bary, P[Fh])
+        least_t = tree.query(places.reshape(-1, 3))[0].reshape(len(Fh), -1).min(1)
+        least = np.full(len(P), np.inf)
+        for k in range(3):
+            np.minimum.at(least, Fh[:, k], least_t)
+        to_skin = np.minimum(to_skin, least[rows])
         off = np.minimum(a.probe_mm * 0.001, 0.4 * to_skin)
         S = Q + out * off[:, None]
         g.setdefault("extensionsUsed", [])

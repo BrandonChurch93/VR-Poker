@@ -2,8 +2,8 @@
  "man": "sal",
  "tier": "rough",
  "in": "sal-head.rough.glb",
- "inSha256": "b461d425ae8e0889ba8c3eb421f6a28007b9e466e4c3c467281678c1315a0c4b",
- "inFromCommit": "86f75e15a7a86c23efc80888d621f0b593580d80",
+ "inSha256": "c62ad8b4b6b66c2f80260487c81a7bceb631b150dbcf508b8a37351cae72e31e",
+ "inFromCommit": "7c44fbc1c07453b9648b0379735325cc47168d8c",
  "before": {
   "triangles": 12336,
   "points": 6954,
@@ -364,6 +364,15 @@
   "band": 0.887,
   "ringsAsAuthored": 0.0
  },
+ "hollowsWallKeptInTheHeadByItsTriangles": {
+  "viseme_aa": {
+   "into": "viseme_aa",
+   "placesOutBefore": 1,
+   "placesOutAfter": 0,
+   "points": 3,
+   "farthestMm": 1.0
+  }
+ },
  "hollowKeptInTheHead": {
   "viseme_aa": {
    "into": "viseme_aa",
@@ -406,8 +415,8 @@
   },
   "viseme_aa": {
    "into": "viseme_aa",
-   "points": 20,
-   "farthestMm": 3.6,
+   "points": 24,
+   "farthestMm": 4.6,
    "notCleared": 0
   },
   "viseme_O": {
@@ -437,7 +446,7 @@
   "face aaWidest": {
    "into": "viseme_aa",
    "points": 6,
-   "farthestMm": 1.85,
+   "farthestMm": 3.6,
    "notCleared": 0
   }
  },
@@ -472,7 +481,7 @@
  "after": {
   "triangles": 11566,
   "points": 6438,
-  "bytes": 3038644,
+  "bytes": 3038640,
   "pieceTriangles": 762,
   "piecePoints": 517,
   "bandTriangles": 80,

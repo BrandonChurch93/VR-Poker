@@ -184,6 +184,32 @@ def in_head(P, skin, pts):
     return odd_along(P, skin, pts, (1, 0, 0)) & odd_along(P, skin, pts, (-1, 0, 0))
 
 
+_PLACES = np.array([[i, j, 4 - i - j] for i in range(5) for j in range(5 - i)], float) / 4.0
+_PLACES = _PLACES[(_PLACES < 1).all(1)]                 # 12 places a triangle: its sides and its inside, not its corners
+
+
+def wall_out(P, F, part, n_loop, within_m=0.012):
+    """The hollow's wall by its triangles, not only its points: of the triangles that do not hang on the lip loop,
+    which have a place (12 a triangle, on its sides and inside) outside the head's skin. A long triangle between two
+    points that are inside can still cross a fold of the skin; the hollow shows its front to its inside only, so such a
+    place is not drawn from outside, but it is through the skin all the same.
+    Gives the wall's triangles (rows of P) and, for each, how many of its places are outside."""
+    n = len(P)
+    skin = F[~np.isin(part[F], (1, 2, 3, 4, 5)).any(1)]
+    loop = np.arange(n - n_loop, n)
+    is_bag = part == 5; is_bag[loop] = False
+    wall = F[is_bag[F].all(1)]
+    fan = np.stack([loop, np.roll(loop, -1), np.full(n_loop, n)], 1)
+    Pm = np.concatenate([P, P[loop].mean(0)[None]])
+    S = np.einsum("bk,tkc->tbc", _PLACES, P[wall]).reshape(-1, 3)
+    sp = np.unique(skin); sp = sp[np.linalg.norm(P[sp] - P[loop].mean(0), axis=1) < 0.14]
+    near = cKDTree(P[sp]).query(S)[0] < within_m          # only the places near the skin are read
+    out = np.zeros(len(S), bool)
+    if near.any():
+        out[near] = ~in_head(Pm, np.concatenate([skin, fan]), S[near])
+    return wall, out.reshape(len(wall), -1).sum(1)
+
+
 def keep_in_head(newP, newF, new_part, new_shapes, names, fit, report, n_loop):
     """The hollow is authored once and the three heads are not one shape: where a point of the hollow lies outside a
     head's skin (past the mouth's corner, under the chin), at rest or in a face, it steps toward the hollow's middle
@@ -231,6 +257,36 @@ def keep_in_head(newP, newF, new_part, new_shapes, names, fit, report, n_loop):
             new_shapes[lead] = new_shapes[lead] + move / lead_w
         made[nm] = {"into": "the hollow's place at rest" if lead is None else names[lead], "points": int(len(off)),
                     "farthestMm": round(float(need.max()) * 1000, 2), "notBroughtIn": int(left.sum())}
+    # the same by the wall's triangles: a triangle with a place outside the skin steps in whole, a millimetre a try
+    by_tri = {}
+    for nm, f in sweep_faces(names, fit).items():
+        ws = [(names.index(k), w) for k, w in f.items() if k in names and w > 0]
+        if nm != "rest" and not ws:
+            continue
+        lead, lead_w = max(ws, key=lambda iw: iw[1] * float(np.abs(new_shapes[iw[0]]).max())) if ws else (None, 1.0)
+        first = None; total = np.zeros((len(newP), 3)); left = 0
+        for _try in range(int(fit.get("wallTries", 6)) + 1):
+            P = newP.copy()
+            for i, w in ws:
+                P = P + w * new_shapes[i]
+            wall, out = wall_out(P, newF, new_part, n_loop)
+            left = int(out.sum())
+            if first is None:
+                first = left
+            if not left or _try == int(fit.get("wallTries", 6)):
+                break
+            rows = np.unique(wall[out > 0])
+            d = P[bag].mean(0) - P[rows]; dist = np.linalg.norm(d, axis=1, keepdims=True)
+            move = np.zeros((len(newP), 3)); move[rows] = d / np.maximum(dist, 1e-9) * np.minimum(0.001, 0.5 * dist)
+            total += move
+            if lead is None:
+                newP += move
+            else:
+                new_shapes[lead] = new_shapes[lead] + move / lead_w
+        if first:
+            by_tri[nm] = {"into": "the hollow's place at rest" if lead is None else names[lead], "placesOutBefore": first, "placesOutAfter": left,
+                          "points": int((np.abs(total).max(1) > 0).sum()), "farthestMm": round(float(np.linalg.norm(total, axis=1).max()) * 1000, 2)}
+    report["hollowsWallKeptInTheHeadByItsTriangles"] = by_tri
     report["hollowKeptInTheHead"] = made
     return new_shapes
 

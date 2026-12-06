@@ -2,8 +2,8 @@
  "man": "sal",
  "tier": "film",
  "in": "sal-head.film.glb",
- "inSha256": "ba606c3cd45932f7f5850c31ce1a42da905142869724ae2e9e626e6261772910",
- "inFromCommit": "86f75e15a7a86c23efc80888d621f0b593580d80",
+ "inSha256": "ff89ea0e2ce3ddb67e58a189a4cdce3482bd665a9d0ee1bcec756518d96cb4b4",
+ "inFromCommit": "7c44fbc1c07453b9648b0379735325cc47168d8c",
  "before": {
   "triangles": 51630,
   "points": 37459,
@@ -342,6 +342,7 @@
   "band": 0.924,
   "ringsAsAuthored": 0.065
  },
+ "hollowsWallKeptInTheHeadByItsTriangles": {},
  "hollowKeptInTheHead": {
   "viseme_aa": {
    "into": "viseme_aa",
@@ -435,7 +436,7 @@
    179,
    167
   ],
-  "hintNormalBend": 0.776,
+  "hintNormalBend": 0.757,
   "normalBend": 0.075,
   "uv": [
    0.91,
@@ -455,8 +456,8 @@
  "colourOverOne": 1157,
  "after": {
   "triangles": 49140,
-  "points": 26150,
-  "bytes": 5291988,
+  "points": 26146,
+  "bytes": 5322080,
   "pieceTriangles": 4231,
   "piecePoints": 2366,
   "bandTriangles": 119,
