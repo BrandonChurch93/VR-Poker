@@ -164,6 +164,8 @@ export interface TableView {
   salBald(): boolean;
   /** Donnie's mustache is whole. */
   donnieMustacheWhole(): boolean;
+  /** The player's dollars on the table right now (B1421, 4); null or left out where the table is not known. */
+  playerDollars?(): number | null;
 }
 
 /** A table with nothing known: nobody holds cards. The hair facts are true until Phase 6 (addendum 001, section 3). */

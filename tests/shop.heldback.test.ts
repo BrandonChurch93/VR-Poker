@@ -85,6 +85,7 @@ const play = (presses: Record<number, string>, upTo: number, head?: HeadWants, m
   const seen: string[] = [];
   const said: string[] = [];
   const lines: string[] = [];
+  const tappedWithMoney: string[] = [];
   const turns: { tick: number; yaw: number }[] = [];
   const held: { tick: number; held: Held[] | undefined }[] = [];
   const apart: string[] = [];
@@ -114,6 +115,8 @@ const play = (presses: Record<number, string>, upTo: number, head?: HeadWants, m
     }
     for (const l of w.talk.started) if (l.momentId?.startsWith("E9.")) said.push(`${w.tick} ${l.momentId} ${l.lineId} ${l.speaker}`);
     for (const l of w.talk.started) lines.push(`${w.tick} ${l.momentId} ${l.lineId} ${l.speaker}`);
+    // B1421 (4): the words on a player who cannot pay (B12.m01) begun on a tick he has dollars on the table.
+    for (const l of w.talk.started) if (l.momentId === "B12.m01" && w.game.view!.seats.You.dollars > 0) tappedWithMoney.push(`${w.tick} ${l.lineId} ${l.speaker} with ${w.game.view!.seats.You.dollars} dollars`);
     if (head && (turns.length === 0 || turns[turns.length - 1].yaw !== yaw)) turns.push({ tick: w.tick, yaw });
     const now = JSON.stringify(heldOf(w));
     if (now !== heldBefore) held.push({ tick: w.tick, held: heldOf(w) });
@@ -133,7 +136,7 @@ const play = (presses: Record<number, string>, upTo: number, head?: HeadWants, m
       if (seats + v.potStacks + spent - back !== start + made) unconserved.push(`tick ${w.tick}: seats ${seats} + pot ${v.potStacks} + spent ${spent} - given back ${back} is not ${start + made}`);
     }
   }
-  return { night, w, game, seen, said, lines, turns, held, apart, unconserved, end: () => endTick, shop: night.set.shop.engine() };
+  return { night, w, game, seen, said, lines, tappedWithMoney, turns, held, apart, unconserved, end: () => endTick, shop: night.set.shop.engine() };
 };
 
 describe("what the shop holds is given back by the game itself at the night's end (B1379)", () => {
@@ -255,7 +258,7 @@ describe("what the shop holds is given back by the game itself at the night's en
       "1865 out_of_money",
       "1865 keys_offered",
       "3065 keys_kept",
-      "3643 night_ended kept_keys playerDollars 40 givenBack 40",
+      "3699 night_ended kept_keys playerDollars 40 givenBack 40",
     ]);
     // the head: still to 1,600, then to the last turn at which it sees all eight, out for one tick, and back
     expect(out).toBe(-48);
@@ -278,6 +281,8 @@ describe("what the shop holds is given back by the game itself at the night's en
     expect(k.unconserved).toEqual([]);
     // no parting line of a leave is said; the lines said from the keys' offer on are written out for the lead
     expect(k.said).toEqual([]);
+    // B1421 (4): "That's it? You're tapped?" (B12.04) is not begun with the 40 back in his hand
+    expect(k.tappedWithMoney).toEqual([]);
     console.log(`MEASURED the keys kept with a price held: lines begun from tick 1,865 on: ${k.lines.filter((l) => Number(l.split(" ")[0]) >= 1865).join("; ")}`);
   }, 60_000);
 });

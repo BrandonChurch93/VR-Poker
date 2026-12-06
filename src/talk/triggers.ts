@@ -88,6 +88,11 @@ export interface Fire {
   event?: string;
   /** Done once the moment has been put in the queue. */
   then?(c: Ctx): void;
+  /**
+   * Asked on the tick the moment's first line would begin (the lead's ruling B1421, 4): false, and the moment is
+   * dropped unsaid. A row's own test is asked when the thing happens; this one is asked when the words begin.
+   */
+  startIf?(view: TableView): boolean;
 }
 
 export interface TriggerRow {
@@ -311,7 +316,9 @@ const TABLE: TriggerRow[] = [
   // More cash, the keys, leaving.
   row("A12.m01", ["top_up"], "A man pulls out more money. The line is his", (c) => isMan(c.h.who) && { who: c.h.who }),
   row("A12.m02", ["talk.reply"], "Line A12.09 has just been chosen. On the chance the data gives it"),
-  row("B12.m01", ["player.broke"], "The player cannot pay the ante"),
+  // B1421 (4): "That's it? You're tapped?" is wrong by its own words with money in his hand: the moment is not begun
+  // when the player's dollars are over 0 on the tick its first line would begin (the keys kept and a price given back).
+  row("B12.m01", ["player.broke"], "The player cannot pay the ante. Not begun when his dollars are over 0 at its first tick", () => ({ startIf: (v) => !((v.playerDollars?.() ?? 0) > 0) })),
   row("B12.m02", ["keys.in"], "The player puts the keys past the line"),
   row("B12.m03", ["keys.won"], "The player wins the hand played for the keys"),
   row("B12.m04", ["keys.lost"], "The player loses the hand played for the keys"),

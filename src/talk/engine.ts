@@ -129,6 +129,8 @@ interface Play {
   thing?: string;
   /** The event of the shop that set it off (Fire.event). */
   event?: string;
+  /** Asked on the tick its first line would begin: false, and it is dropped unsaid (Fire.startIf; B1421, 4). */
+  startIf?: (view: TableView) => boolean;
   /**
    * A moment of level 2 whose first line lands "cuts in" (kit/11-TALK.md, section 4, the last line under
    * Interruption; the lead's ruling B394, point 3): it goes before every other waiting moment of its level, so
@@ -596,6 +598,7 @@ export const createTalk = (options: TalkOptions): Talk => {
       ...(fire.overtakes ? { overtakes: true } : {}),
       ...(fire.thing ? { thing: fire.thing } : {}),
       ...(fire.event ? { event: fire.event } : {}),
+      ...(fire.startIf ? { startIf: fire.startIf } : {}),
     };
     queue.push(play);
     return play;
@@ -894,6 +897,11 @@ export const createTalk = (options: TalkOptions): Talk => {
       const item = head.items[head.idx];
       const due = dueOf(head, item);
       if (now < due) return;
+      // B1421 (4): a moment with a test of its own for the tick its words begin is dropped unsaid when that fails.
+      if (!head.started && head.startIf && !head.startIf(view)) {
+        drop(head, "not said: what it says is no longer true on the tick its first line would begin");
+        continue;
+      }
       const main = mainVoice();
       if (item.actOnly) {
         if (main && head.started) return;
