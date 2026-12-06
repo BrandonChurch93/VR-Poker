@@ -354,4 +354,35 @@ describe("where the hand lays a thing down (B1545, 3)", () => {
       expect(freePlaceNear(n.things, t.id, at), `${t.id} over its own place`).toEqual(at);
     }
   });
+  it("the ranking card held near its own place is answered its own place, where release lays it turned as it lay; no other thing moves", () => {
+    const n = makeWorld(1987);
+    const t = n.things.list.find((g) => g.kind === "ranking_card")!;
+    const home: Flat = [t.p[0], t.p[2]];
+    const yaw = yawOf(t.q);
+    const over: Flat = [home[0] + 0.03, home[1] - 0.02];
+    const grip = (y: number) => ({ p: [over[0], TABLE.feltY + y, over[1]] as Vec3, q: FLAT_Q });
+    setHand(n.world, "left", grip(0.2).p, t.id);
+    expect(hold(n.things, t.id, "left", grip(0.2)), "the left hand takes the ranking card").toBe(true);
+    n.step(1);
+    for (let y = 0.2; y >= 0.02; y -= 0.02) {
+      setHand(n.world, "left", grip(y).p, t.id);
+      carry(n.things, t.id, "left", grip(y));
+      n.step(1);
+    }
+    const heldTurn = Math.abs(yawOf(t.q) - yaw) * 180 / Math.PI;
+    expect(heldTurn, "the hand holds it turned otherwise than it lay (degrees)").toBeGreaterThan(45);
+    const answer = freePlaceNear(n.things, t.id, over)!;
+    const off = Math.hypot(answer[0] - home[0], answer[1] - home[1]) * 1000;
+    const others = barring(n.things).filter((g) => g !== t);
+    const before = placesOf(others);
+    release(n.things, t.id, [0, 0, 0]);
+    setHand(n.world, "left", [-0.3, TABLE.feltY + 0.3, 0.7], null);
+    n.step(240);
+    const lies = Math.hypot(t.p[0] - answer[0], t.p[2] - answer[1]) * 1000;
+    const moved = mostMoved(others, before);
+    console.log(`the ranking card held ${heldTurn.toFixed(0)} degrees from its turn, 36.1 mm from its place: the answer lies ${off.toFixed(2)} mm from its place; let go, it lies ${lies.toFixed(2)} mm from the answer, turned ${(Math.abs(yawOf(t.q) - yaw) * 180 / Math.PI).toFixed(2)} degrees from its turn; the thing that moved the most (${moved.id}) moved ${moved.mm.toFixed(3)} mm`);
+    expect(answer, "the answer is its own place").toEqual(home);
+    expect(lies, "let go, it lies at the answer").toBeLessThanOrEqual(1);
+    expect(moved.mm, `${moved.id} moved`).toBe(0);
+  });
 });

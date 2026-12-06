@@ -245,6 +245,24 @@ const dropFree = (t: Thing, v: Vec3, w: Vec3) => {
 /** The ranking card finds its own place again when it is let go this near it (as the fan finds its row, OWN_ROW_NEAR_M). */
 export const RANKING_PLACE_NEAR_M = 0.15;
 /**
+ * The ranking card's place, when the card let go gently over (x, z) is laid there by layRankingHome: (x, z)
+ * and the place on the felt, nearer than RANKING_PLACE_NEAR_M, and nothing standing or lying in the place.
+ * Else null. Read by layRankingHome and by freePlaceNear, so that the call answers where release lays it.
+ */
+const rankingHomeFrom = (things: ThingsSlice, t: Thing, x: number, z: number): NonNullable<ReturnType<typeof homeOf>> | null => {
+  if (t.kind !== "ranking_card") return null;
+  const home = homeOf(things, t);
+  if (!home || groundAt(x, z).name !== "felt" || groundAt(home.at[0], home.at[1]).name !== "felt") return null;
+  if (!(Math.hypot(x - home.at[0], z - home.at[1]) < RANKING_PLACE_NEAR_M)) return null;
+  const outline = shapeAt(kindOf(t.kind), home.at[0], home.at[1], yawOf(home.q));
+  for (const g of things.list) {
+    if (!g || g === t || g.where !== "table" || g.heldBy !== null) continue;
+    if (Math.abs(g.p[0] - home.at[0]) > 0.5 || Math.abs(g.p[2] - home.at[1]) > 0.5) continue;
+    if (gapBetween(outline, footprintOf(g)) < REST_CLEAR_M) return null;
+  }
+  return home;
+};
+/**
  * The ranking card put down near its place lies at its place, turned as it lay there (the lead's B1235, 1,
  * Dec 5, 2026: "The place stays (0, 0.170, yaw 90)"). Before, it lay where the hand left it and turned as
  * the hand held it (its top edge away from the player), which at its place runs into the house card and
@@ -254,16 +272,9 @@ export const RANKING_PLACE_NEAR_M = 0.15;
  * slides off what it lies over (things.ts, slipOffCard). True when it was laid.
  */
 const layRankingHome = (things: ThingsSlice, t: Thing, v: Vec3): boolean => {
-  if (t.kind !== "ranking_card" || Math.hypot(v[0], v[1], v[2]) >= LAY_DOWN_SPEED) return false;
-  const home = homeOf(things, t);
-  if (!home || groundAt(t.p[0], t.p[2]).name !== "felt" || groundAt(home.at[0], home.at[1]).name !== "felt") return false;
-  if (!(Math.hypot(t.p[0] - home.at[0], t.p[2] - home.at[1]) < RANKING_PLACE_NEAR_M)) return false;
-  const outline = shapeAt(kindOf(t.kind), home.at[0], home.at[1], yawOf(home.q));
-  for (const g of things.list) {
-    if (!g || g === t || g.where !== "table" || g.heldBy !== null) continue;
-    if (Math.abs(g.p[0] - home.at[0]) > 0.5 || Math.abs(g.p[2] - home.at[1]) > 0.5) continue;
-    if (gapBetween(outline, footprintOf(g)) < REST_CLEAR_M) return false;
-  }
+  if (Math.hypot(v[0], v[1], v[2]) >= LAY_DOWN_SPEED) return false;
+  const home = rankingHomeFrom(things, t, t.p[0], t.p[2]);
+  if (!home) return false;
   // Not on that tick (the lead's B1271, 2: "a thing the player lets go does not jump"): it goes there over the
   // ticks of its way home (cards.ts, startHomeWay) and is laid there at the way's end.
   startHomeWay(things, t, home.at, home.q);
@@ -294,7 +305,9 @@ const fanPlaces = (cards: readonly Thing[], mid: Flat): Flat[] => {
  * player's cards as one: `at` is the row's middle, the cards are counted where release lays them, and an
  * answer that is not `at` says the row asked for is not free. (No place is offered within FAN_ROW_EDGE_M of
  * the ring about his own row where release changes from his row's places to a row about the middle.)
- * The thing is counted lying, or standing, turned about the upright axis as it is now.
+ * The thing is counted lying, or standing, turned about the upright axis as it is now. One thing is not: the
+ * ranking card asked nearer its own place than RANKING_PLACE_NEAR_M is answered its place, where release
+ * lays it turned as it lay there (rankingHomeFrom), when that place is free.
  * Nothing is remembered and nothing is moved by this. null: no such thing, or no free place on the felt.
  */
 const FAN_ROW_EDGE_M = 0.005;
@@ -333,6 +346,15 @@ export const freePlaceNear = (things: ThingsSlice, id: string, at: readonly [num
   }
   const t = thingById(things, id);
   if (!t) return null;
+  // The ranking card asked near its own place: release lays it AT its place, turned as it lay there, wherever
+  // within RANKING_PLACE_NEAR_M the hand lets it go (layRankingHome). So its place is the answer, when the place
+  // is free by this call's own reading too (5 mm clear, as it lies there, not as the hand holds it).
+  const rankingHome = rankingHomeFrom(things, t, at[0], at[1]);
+  if (rankingHome) {
+    const there: Thing = { ...t, p: [rankingHome.at[0], t.p[1], rankingHome.at[1]], q: rankingHome.q };
+    const atHome = freeBesideStanding(things.list, new Set([t.id]), (_mid, asked) => (asked ? [there] : null), [rankingHome.at[0], rankingHome.at[1]], [fanRowOutline()], true);
+    if (atHome) return atHome;
+  }
   const q = qLying(yawOf(t.q));
   const laid = (mid: Flat): Thing[] => [{ ...t, p: [mid[0], t.p[1], mid[1]], q, data: { ...t.data, tip: false } }];
   return freeBesideStanding(things.list, new Set([t.id]), laid, [at[0], at[1]], [fanRowOutline()]);

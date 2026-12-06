@@ -437,9 +437,9 @@ const LAY_TIE_M = 1e-9;
  * go over the rail lay on the rail). The asked place itself is the answer when it is free. Else the nearest
  * free place: rings about the asked place, 1 mm apart, read at
  * points no more than 1 mm apart along the ring from the heading +x on; the first free point is the answer.
- * null when no ring has one.
+ * null when no ring has one. With `askedOnly` no ring is read: the asked place or null.
  */
-export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<string>, laidAt: (at: Flat, asked: boolean) => Thing[] | null, at: Flat, keptFree: readonly Flat[][] = []): Flat | null => {
+export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<string>, laidAt: (at: Flat, asked: boolean) => Thing[] | null, at: Flat, keptFree: readonly Flat[][] = [], askedOnly = false): Flat | null => {
   const standing: Blocker[] = [];
   for (const poly of keptFree) {
     const c: Flat = [poly.reduce((s, p) => s + p[0], 0) / poly.length, poly.reduce((s, p) => s + p[1], 0) / poly.length];
@@ -487,6 +487,7 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
   };
   if (!Number.isFinite(at[0]) || !Number.isFinite(at[1])) return null;
   if (free(at[0], at[1], true)) return [at[0], at[1]];
+  if (askedOnly) return null;
   const ring = 0.001;
   for (let d = ring; d <= 2 * TABLE.feltRadius; d += ring) {
     const n = Math.ceil((2 * Math.PI * d) / ring);
