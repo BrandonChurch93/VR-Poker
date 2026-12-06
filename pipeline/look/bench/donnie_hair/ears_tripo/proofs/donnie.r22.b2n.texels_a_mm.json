@@ -1,0 +1,42 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/texels_a_mm.py",
+ "head": "b2n.glb",
+ "headSha256": "9898e9c12ac2e2f6dcbb029fa51ad452005511ad589faeb86010943055393a53",
+ "kinds": {
+  "_PART 0": {
+   "rows": 8490,
+   "areaMm2": 317225,
+   "picture1024": {
+    "texelsAMm_middleByArea": 1.158,
+    "mmATexel": 0.863,
+    "pxATexelInTheStill": 4.84
+   },
+   "picture2048": {
+    "texelsAMm_middleByArea": 2.317,
+    "mmATexel": 0.432,
+    "pxATexelInTheStill": 2.42
+   }
+  },
+  "_PART 6": {
+   "rows": 2728,
+   "areaMm2": 230206,
+   "picture1024": {
+    "texelsAMm_middleByArea": 0.635,
+    "mmATexel": 1.575,
+    "pxATexelInTheStill": 8.83
+   },
+   "picture2048": {
+    "texelsAMm_middleByArea": 1.27,
+    "mmATexel": 0.787,
+    "pxATexelInTheStill": 4.42
+   }
+  }
+ },
+ "still": {
+  "record": "b2n.rough.x3.rest.toPlayer.png.record.json",
+  "cameraToTheHeadsCentreM": 1.1461,
+  "fovDeg": 9.6,
+  "formatHeightPx": 1080,
+  "pxAMm": 5.611
+ }
+}
