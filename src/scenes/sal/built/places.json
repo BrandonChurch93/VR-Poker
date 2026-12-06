@@ -3,7 +3,7 @@
  "pose": "step 0 of sal.action.idle-at-the-table.1 (the home pose), seated by config seat, the face player's face at tick 0 of an empty table with no turn of the head or the shoulders and no breath",
  "from": {
   "body": "5c61a70a4d303e9ba81944a52444067e14eb89f8078eeeabe15842bdfe504038",
-  "head": "fbb85205485e726001e67c4e296b16837848af83aa34d444b49332c8179535ba"
+  "head": "86669b4387092e5a47bb5b8d51ed18fe673442691fc4ade4953e343452f6a82d"
  },
  "eyes": [
   -0.0013,
