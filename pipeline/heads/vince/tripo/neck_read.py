@@ -19,6 +19,12 @@ What is read, all in the world's metres about the upright line through the colla
   seen     with --cam: which thing is nearest at each pixel of that camera, by a depth picture of the same points:
            his surface, column, collar, stub, the rest of the body, toothpick
 Nothing here is a bar; the numbers are printed as one JSON line.
+
+  python3 neck_read.py --table DUMP.json [DUMP.json ...]
+
+prints the collar's top edge, its wall's radius and the stub's radius by sector over all the given dumps, in the head
+mesh's own frame about the upright line through the head bone: what the fit needs to know of the body to end the
+head's column inside the collar (kept beside the fit as body_neck.json).
 """
 import sys, json, base64
 import numpy as np
@@ -125,6 +131,8 @@ def depth_picture(layers, place, aim, fov, size):
             if not m.any():
                 continue
             dz = 1.0 / (b0 / ws[0] + b1 / ws[1] + b2 / ws[2])
+            if label == 5:
+                dz = dz * (1 + 3e-4)   # the collar and the stub are parts of the body's own meshes: they win the tie
             sub_d = dep[y0:y1 + 1, x0:x1 + 1]; sub_l = lab[y0:y1 + 1, x0:x1 + 1]
             m &= dz < sub_d
             sub_d[m] = dz[m]; sub_l[m] = label
@@ -142,11 +150,20 @@ def read(dump, his=None, cam=None, mask=None):
     out = {"collar": {"mesh": col["mesh"], "points": int(len(col["pts"])), "wallTriangles": int(len(col["wall"])), "lidTriangles": int(len(col["lid"]))},
            "stub": {"mesh": stub["mesh"], "points": int(len(stub["pts"])), "topYWorldM": round(float(stub["P"][stub["pts"], 1].max()), 5)}}
     if his is not None:
+        # the column: the triangles whose three points are all off his surface and that hang together with the head's
+        # lowest point, and the one row of triangles that ties them to his surface at the cut
         H = np.load(his)["H"]; low = Ph[:, 1] < -0.10
         dist = np.zeros(len(Ph)); dist[low] = cKDTree(H[H[:, 1] < -0.09]).query(Ph[low])[0]
-        column = low & (dist > HIS_WITHIN_M)
+        off = low & (dist > HIS_WITHIN_M); to = np.nonzero(off[T].all(1))[0]
+        # points doubled along the picture's seams hang together by their place
+        _, weld = np.unique(np.round(P, 6), axis=0, return_inverse=True); weld = weld.ravel(); W = weld[T[to]]
+        A = coo_matrix((np.ones(len(to) * 3), (np.r_[W[:, 0], W[:, 1], W[:, 2]], np.r_[W[:, 1], W[:, 2], W[:, 0]])), shape=(weld.max() + 1, weld.max() + 1))
+        _, lab = connected_components(A, directed=False); lab = lab[weld]
+        used = np.unique(T); seed = used[np.argmin(P[used, 1])]
+        column = off & (lab == lab[seed])
+        tc = column[T].any(1) & (off[T].sum(1) >= 1)
     else:
-        column = np.zeros(len(P), dtype=bool)
+        column = np.zeros(len(P), dtype=bool); tc = np.zeros(len(T), dtype=bool)
     out["columnPoints"] = int(column.sum())
     mid = col["mid"]; Q = col["P"]
     ang = lambda X: np.degrees(np.arctan2(X[:, 0] - mid[0], X[:, 2] - mid[1]))
@@ -163,15 +180,19 @@ def read(dump, his=None, cam=None, mask=None):
             top[s] = ys[np.argmax(h)]
     out["collar"]["topYWorldM"] = [round(float(np.nanmin(top)), 5), round(float(np.nanmax(top)), 5)]
     out["collar"]["middleXZWorldM"] = [round(float(mid[0]), 5), round(float(mid[1]), 5)]
-    # how far under the top edge the head ends, by sector
-    hs = sec(P); ends = np.full(ns, np.nan)
-    near = rad(P) < 0.12
+    # how far under the top edge the head ends, by sector: the lowest level at which a level ray from the middle line
+    # meets the column (the whole head where no column is told apart)
+    Tc = T[tc] if tc.any() else T[(P[T].min(1)[:, 1] < np.nanmax(top) + 0.01)]
+    lev = np.arange(0.02, -0.1, -0.0005); ends = np.full(ns, np.nan)
     for s in range(ns):
-        m = (hs == s) & near & (column if column.any() else np.ones(len(P), dtype=bool))
-        if m.any():
-            ends[s] = top[s] - P[m, 1].min()
+        a = np.radians(-180 + (s + 0.5) * SECTOR_DEG); dirn = np.array([np.sin(a), 0, np.cos(a)])
+        O = np.c_[np.full(len(lev), mid[0]), top[s] + lev, np.full(len(lev), mid[1])]
+        h = np.isfinite(hits(O, np.repeat(dirn[None], len(lev), 0), P, Tc).min(1))
+        if h.any():
+            ends[s] = -lev[np.nonzero(h)[0][-1]]
+    hs = sec(P); near = rad(P) < 0.12
     out["endsUnderTopMM"] = {"least": round(float(np.nanmin(ends)) * 1e3, 2), "most": round(float(np.nanmax(ends)) * 1e3, 2),
-                             "sectorsWithoutAPoint": int(np.isnan(ends).sum()),
+                             "sectorsWithoutAHit": int(np.isnan(ends).sum()),
                              "by30Deg": [round(float(np.nanmax(ends[i:i + 30 // SECTOR_DEG])) * 1e3, 1) for i in range(0, ns, 30 // SECTOR_DEG)]}
     # outside: under the top edge at its sector and no wall further out on its level
     und = np.nonzero(P[:, 1] < top[hs])[0]
@@ -189,7 +210,6 @@ def read(dump, his=None, cam=None, mask=None):
                       "columnFurthestMM": fin(hb[oc][np.isfinite(hb[oc])]), "hisFurthestMM": fin(hb[~oc][np.isfinite(hb[~oc])]),
                       "hisWithNoWallBehind": int((~np.isfinite(hb[~oc])).sum())}
     # through
-    tc = column[T].all(1)
     cr = crossing(P, T, Q, col["wall"])
     out["through"] = {"columnTriangles": int((cr & tc).sum()), "hisTriangles": int((cr & ~tc).sum()),
                       "wallTrianglesThroughHead": int(crossing(Q, col["wall"], P, T[(P[T].min(1)[:, 1] < np.nanmax(top) + 0.002)]).sum())}
@@ -213,8 +233,47 @@ def read(dump, his=None, cam=None, mask=None):
     return out
 
 
+def table(dumps, step_deg=10):
+    """the body's collar and stub as the head sees them, over the given dumps (rest and turned, both tiers): in the
+    head mesh's own frame, about the upright line through the head bone, by `step_deg` sectors (0 = the face's front,
+    +90 = his left). Radii are where a level ray from that line first meets the wall (or last meets the stub)."""
+    ang = np.arange(-180, 180, step_deg) + 0.0
+    wl = [round(v, 4) for v in np.arange(-0.170, -0.2021, -0.004)]; sl = [round(v, 4) for v in np.arange(-0.120, -0.2021, -0.008)]
+    fine = np.arange(-0.165, -0.200, -0.00025)
+    top = []; wall = []; stubr = []; ax = None; lidy = []
+    for dp in dumps:
+        d = load(dp); col, stub = parts(d); head = next(m for m in d["head"] if m["name"] == "head")
+        Mi = np.linalg.inv(head["M"]); hf = lambda X: X @ Mi[:3, :3].T + Mi[:3, 3]
+        C, S = hf(col["P"]), hf(stub["P"]); ax = hf(d["hb"][:3, 3][None])[0]
+        dirs = np.c_[np.sin(np.radians(ang)), np.zeros(len(ang)), np.cos(np.radians(ang))]
+        def first(V, tri, levels, last=False):
+            out = np.full((len(ang), len(levels)), np.nan)
+            for i in range(len(ang)):
+                O = np.c_[np.full(len(levels), ax[0]), levels, np.full(len(levels), ax[2])]
+                h = hits(O, np.repeat(dirs[i][None], len(levels), 0), V, tri)
+                if last:
+                    h = np.where(np.isfinite(h), h, -np.inf).max(1); out[i] = np.where(np.isfinite(h), h, np.nan)
+                else:
+                    h = h.min(1); out[i] = np.where(np.isfinite(h), h, np.nan)
+            return out
+        f = first(C, col["wall"], fine); top.append([fine[np.argmax(np.isfinite(r))] if np.isfinite(r).any() else np.nan for r in f])
+        wall.append(first(C, col["wall"], np.array(wl))); stubr.append(first(S, stub["T"], np.array(sl), last=True))
+        lp = np.unique(col["lid"]); lidy.append([float(C[lp, 1].min()), float(C[lp, 1].max())])
+    top = np.array(top); wall = np.array(wall); stubr = np.array(stubr)
+    r4 = lambda A: [[None if not np.isfinite(v) else round(float(v), 4) for v in row] for row in A]
+    with np.errstate(all="ignore"):
+        return {"frame": "the head mesh's own metres; about the upright line through the head bone", "axisXZM": [round(float(ax[0]), 4), round(float(ax[2]), 4)],
+                "angleDeg": [float(a) for a in ang], "dumps": len(dumps),
+                "collarTopYHighestM": r4([np.nanmax(top, 0)])[0], "collarTopYLowestM": r4([np.nanmin(top, 0)])[0],
+                "wallLevelsYM": wl, "wallRadiusLeastM": r4(np.nanmin(wall, 0)), "wallRadiusMostM": r4(np.nanmax(wall, 0)),
+                "stubLevelsYM": sl, "stubRadiusMostM": r4(np.nanmax(stubr, 0)),
+                "lidYLowestHighestM": [round(min(v[0] for v in lidy), 4), round(max(v[1] for v in lidy), 4)]}
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]; his = cam = mask = None
+    if a[0] == "--table":
+        print(json.dumps(table(a[1:]), indent=1)); sys.exit(0)
     if "--his" in a:
         his = a[a.index("--his") + 1]
     if "--mask" in a:
