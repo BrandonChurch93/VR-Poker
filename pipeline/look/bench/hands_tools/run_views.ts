@@ -416,6 +416,21 @@ const stretchShot = (side: HandSide, kind: "fan" | "glass" | "chip"): Shot => {
 };
 const STRETCH: Shot[] = (["fan", "glass", "chip"] as const).flatMap((kind) => (["left", "right"] as HandSide[]).map((side) => stretchShot(side, kind)));
 
+// ---------------------------------------------------------------- the house card in the hand (the lead's B1347, 4)
+/**
+ * The house card in its own grip (src/hands/grips.ts, HOUSE_CARD_HOLD), each hand alone, where the game's own poses
+ * have the hand (held up to look: lookPose; carried over the felt: carryPose), from the player's own eyes at 3x, aimed
+ * at the knuckles. The card is the table's own kind's box (its size and colour), not its printed face.
+ */
+const houseShot = (side: HandSide, how: "look" | "carry"): Shot => {
+  const s = side === "right" ? 1 : -1;
+  const shape = shapeOfKind("house_card");
+  const h = how === "look" ? lookPose(side, cfg, gripFor(side, shape), GAME_CAM.place, "house_card") : carryPose(side, cfg, shape, [s * 0.16, TABLE.feltY + 0.14, 0.42]);
+  const made = holding(side, { p: h.p, q: h.q }, "house_card");
+  return { name: `house_${how}_${side}`, page: "seat", cam: { place: GAME_CAM.place, aim: knucklesOf(made.hand), fov: GAME_CAM.fov / 3 }, hands: [made.hand], things: made.things, note: `the ${side} hand alone: the house card ${how === "look" ? "held up to look" : "carried over the felt"}, from the player's eyes at 3x` };
+};
+const HOUSE: Shot[] = (["look", "carry"] as const).flatMap((how) => (["left", "right"] as HandSide[]).map((side) => houseShot(side, how)));
+
 // ---------------------------------------------------------------- the list
 const h3 = h3Hands(), h4 = h4Hands(), seat = seatHands(), fanShot = fanUp(), nearG = nearGlass(), nearR = nearRaised(), nearO = nearOpen();
 const packR = packRest(), packP = packPlay(), packS = packStudio();
@@ -457,6 +472,7 @@ const SHOTS: Shot[] = [
   { name: "pack_play", page: "seat", cam: packCam(packP.hands), hands: packP.hands, things: packP.things, marks: packMarks(packP.hands), note: `the two cards held up; a fist down on the felt; from the seat, ${PACK_ZOOM}x` },
   { name: "pack_studio", page: "studio", cam: studioCam(), ...packS, mmPerPx: MM * 1000, note: "the open hand; a pinch with a bottle cap in it" },
   ...STRETCH,
+  ...HOUSE,
 ].filter((s) => only.length === 0 || only.some((o) => s.name === o || s.name.startsWith(o + "_") || (o === "grips" && s.name.startsWith("grips"))));
 
 // ---------------------------------------------------------------- the page's own helper (plain JS, no second three.js)
@@ -538,39 +554,50 @@ const HELPER = `
     return geo(pos, nor, idx);
   };
   /**
-   * A card of the table's own: the model and the printed sheet of the table's 'every card' (src/scenes/table/draw.ts),
-   * one card of it with one face. The table moves each card's face along its sheet of 13 by 4 by a number of the
-   * card's own (forGlbCardAtlas: above v 0.33, u + col / 13, v - row / 4 * 0.66); here the same move is written into
-   * this card's own map places. Null where the page has no such card (the plain box is drawn).
+   * A card of the table's own (ruling B1320, 5): the model, the printed sheet AND THE PROGRAM of the table's
+   * 'every card' (src/scenes/table/draw.ts), as one card of its kind with one face. The card is drawn with the
+   * table's own material, not a copy, so whatever the table's draw does to a card is done to this one; each of
+   * the table's numbers for a card (its per-card attributes) is given for this one card: its face's place on the
+   * sheet (cardUvOffset, the table's cardAtlasOffset: col / 13, row / 4) and 0 for every other (a card that is
+   * no man's, as the player's are). Null where the page has no such card (the plain box is drawn).
+   * (Before this the card was a copy with the table's program taken off and the face written into its map places.)
    */
   const printed = (index) => {
     let src = null;
     top.traverse((o) => { if (o.name === 'every card' && o.geometry && o.geometry.getAttribute('uv')) src = o; });
     const mat = src && (Array.isArray(src.material) ? null : src.material);
-    if (!src || !mat || !mat.map) return null;
+    if (!src || !mat || !mat.map || !src.isInstancedMesh) return null;
     const g = new hb.ctor.Geometry();
-    for (const n of ['position', 'normal', 'uv', 'tangent']) { const at = src.geometry.getAttribute(n); if (at) g.setAttribute(n, at.clone()); }
+    const col = index >> 2, row = index & 3;
+    const per = [];
+    for (const n of Object.keys(src.geometry.attributes)) {
+      const at = src.geometry.attributes[n];
+      if (!at.isInstancedBufferAttribute) { g.setAttribute(n, at.clone()); continue; }
+      const one = new at.constructor(new at.array.constructor(at.itemSize), at.itemSize);
+      if (n === 'cardUvOffset') one.setXY(0, col / 13, row / 4);
+      g.setAttribute(n, one);
+      per.push(n);
+    }
+    if (!per.includes('cardUvOffset')) return null;
     if (src.geometry.index) g.setIndex(src.geometry.index.clone());
-    const uv = g.getAttribute('uv'), col = index >> 2, row = index & 3;
-    for (let i = 0; i < uv.count; i++) if (uv.getY(i) > 0.33) uv.setXY(i, uv.getX(i) + col / 13, uv.getY(i) - (row / 4) * 0.66);
-    uv.needsUpdate = true;
-    const m = mat.clone();
-    m.onBeforeCompile = () => {};
-    m.customProgramCacheKey = () => 'hands-bench/printed-card';
-    return { g, m };
+    const mesh = new src.constructor(g, mat, 1);
+    mesh.setMatrixAt(0, new src.matrix.constructor());
+    mesh.instanceMatrix.needsUpdate = true;
+    mesh.userData.tablesOwn = { material: mat.name || mat.type, program: typeof mat.customProgramCacheKey === 'function' ? mat.customProgramCacheKey() : null, perCard: per };
+    return { mesh };
   };
   hb.setThings = (list) => {
-    for (const m of hb.things) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); }
+    for (const m of hb.things) { m.removeFromParent(); m.geometry.dispose(); if (!m.userData.tablesOwn) m.material.dispose(); }
     hb.things = [];
     for (const t of list) {
       const own = t.face === undefined ? null : printed(t.face);
-      const g = own ? own.g : t.shape === 'disc' ? disc(t.size[0] / 2, t.size[1]) : box(t.size[0], t.size[1], t.size[2]);
-      const m = new hb.ctor.Mesh(g, own ? own.m : new hb.ctor.Material({ color: t.colour, roughness: 0.85, metalness: 0 }));
+      const m = own ? own.mesh : new hb.ctor.Mesh(t.shape === 'disc' ? disc(t.size[0] / 2, t.size[1]) : box(t.size[0], t.size[1], t.size[2]), new hb.ctor.Material({ color: t.colour, roughness: 0.85, metalness: 0 }));
       m.name = 'hands.bench.thing.' + t.kind;
       m.position.set(t.pose.p[0], t.pose.p[1], t.pose.p[2]);
       m.quaternion.set(t.pose.q[0], t.pose.q[1], t.pose.q[2], t.pose.q[3]);
       m.castShadow = true; m.receiveShadow = true;
       m.userData.spec = t;
+      m.frustumCulled = own ? false : m.frustumCulled;
       home.add(m);
       hb.things.push(m);
     }
@@ -728,7 +755,10 @@ const runPage = async (which: "studio" | "seat", shots: Shot[]) => {
         const stats = (window as any).vrPoker.stats();
         let maskUrl: string | null = null;
         if (wantMask) { hb.flat(true, maskParts); maskUrl = await (window as any).vrPoker.still("room.v1", frame); hb.flat(false); }
-        return { dataUrl, maskUrl, stats, hands };
+        // the cards drawn as the table's own, and how (ruling B1320, 5)
+        const own = hb.things.filter((m: any) => m.userData.tablesOwn);
+        const tablesOwnCards = own.length ? { cards: own.length, ...own[0].userData.tablesOwn } : null;
+        return { dataUrl, maskUrl, stats, hands, tablesOwnCards };
       }, { shot, frame, wantMask, maskParts });
       const file = resolve(outDir, `${shot.name}_${tier}.png`);
       writeFileSync(file, pngOf(res.dataUrl));
@@ -743,6 +773,7 @@ const runPage = async (which: "studio" | "seat", shots: Shot[]) => {
       const rec = {
         ...record({ what: `the hands' fixed test view ${shot.name}`, marks, tier, preset, seed, frame, handsDir, smallShadows, sleeve: sleeveAsked || "as the shot says", view: shot.name, page: which, camera: shot.cam, mmPerPx: shot.mmPerPx ?? null, note: shot.note ?? null, hands: shot.hands.map((h, i) => ({ ...h, ...res.hands[i] })), things: shot.things.map((t) => ({ kind: t.kind, shape: t.shape, size: t.size, pose: t.pose })), stats: res.stats, seconds: Number(seconds(t0).toFixed(1)) }),
         commit: commitNamed,
+        tablesOwnCards: res.tablesOwnCards,
       };
       writeFileSync(file + ".record.json", JSON.stringify(rec, null, 2) + "\n");
       (summary.shots as any)[shot.name] = { file: `${shot.name}_${tier}.png`, seconds: rec.seconds, calls: res.stats?.perSample?.calls, triangles: res.stats?.perSample?.triangles, hands: res.hands };

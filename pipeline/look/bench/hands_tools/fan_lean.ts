@@ -41,7 +41,9 @@ export const inPicture = (p: Vec3, view = SEAT_VIEW): [number, number] => {
   return [view.wide / 2 + dot(d, right) * k, view.high / 2 - dot(d, up) * k];
 };
 
-export interface CardLean { card: number; leftEdgeDeg: number; rightEdgeDeg: number; leanDeg: number }
+type Px = [number, number];
+/** `leftEdgePx` and `rightEdgePx`: a long edge's top end and lower end in the picture, pixels. */
+export interface CardLean { card: number; leftEdgeDeg: number; rightEdgeDeg: number; leanDeg: number; leftEdgePx: [Px, Px]; rightEdgePx: [Px, Px] }
 /** The lean in the picture of every card of a fan of `n` held up to look by `side`, back card first. */
 export const fanLeans = (side: HandSide, n: number, step: number): CardLean[] => {
   const shape: ThingShape = { id: "fan", kind: "fan", p: [0, 0, 0], q: [0, 0, 0, 1], radius: 0.06, halfHeight: 0.002, flat: true, where: "hand", count: n, step };
@@ -54,13 +56,13 @@ export const fanLeans = (side: HandSide, n: number, step: number): CardLean[] =>
     // a card's own z is its lower edge: the top end of a long edge is at -z
     const edge = (x: number) => {
       const top = inPicture(add(inRoom.p, rot(inRoom.q, [x, 0, -longM / 2]))), low = inPicture(add(inRoom.p, rot(inRoom.q, [x, 0, longM / 2])));
-      return (Math.atan2(top[0] - low[0], -(top[1] - low[1])) * 180) / Math.PI;
+      return { deg: (Math.atan2(top[0] - low[0], -(top[1] - low[1])) * 180) / Math.PI, px: [top, low] as [Px, Px] };
     };
     const a = edge(-wideM / 2), b = edge(wideM / 2);
     // which of the two is to the left in the picture
     const ax = inPicture(add(inRoom.p, rot(inRoom.q, [-wideM / 2, 0, 0])))[0], bx = inPicture(add(inRoom.p, rot(inRoom.q, [wideM / 2, 0, 0])))[0];
     const [l, r] = ax < bx ? [a, b] : [b, a];
-    return { card: i + 1, leftEdgeDeg: l, rightEdgeDeg: r, leanDeg: (l + r) / 2 };
+    return { card: i + 1, leftEdgeDeg: l.deg, rightEdgeDeg: r.deg, leanDeg: (l.deg + r.deg) / 2, leftEdgePx: l.px, rightEdgePx: r.px };
   });
 };
 
@@ -76,6 +78,14 @@ const main = () => {
     fanLeanDeg: r2((first.leanDeg + last.leanDeg) / 2), fanSpreadDeg: r2(last.leanDeg - first.leanDeg),
     stepsDeg: cards.slice(1).map((c, i) => r2(c.leanDeg - cards[i]!.leanDeg)),
   };
+  // THE EDGES FOR fan_measure.py --edges, reckoned and not placed by hand: for each card the long edge at the picture's
+  // left (the back card's outer edge; for every other card the edge that lies on the face of the card behind), its
+  // top end to its lower end, the middle `keep` of its length (the ends lie under a thumb or off the card behind).
+  const keep = Number(flag("keep", "0.7"));
+  const part = ([top, low]: [[number, number], [number, number]]) => [0, 1].map((e) => [0, 1].map((k) => (top[k]! + low[k]!) / 2 + ((e === 0 ? top[k]! : low[k]!) - (top[k]! + low[k]!) / 2) * keep));
+  out.edgesPx = cards.map((c) => ({ card: c.card, leftEdge: c.leftEdgePx.map((p) => p.map(r2)), rightEdge: c.rightEdgePx.map((p) => p.map(r2)) }));
+  out.edgesKeep = keep;
+  out.edgesString = cards.map((c) => part(c.leftEdgePx).map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" ")).join("; ");
   const read = flag("read", "");
   if (read) {
     const pic = JSON.parse(readFileSync(read, "utf8")) as { cards: { card: number; found: boolean; leanDeg?: number }[]; fanLeanDeg?: number; fanSpreadDeg?: number };

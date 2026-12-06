@@ -14,6 +14,7 @@ import { emptyHandsMore, type HandMore, type HandsMore } from "./state";
 import { touchedSpot } from "./watch";
 import { landPad, lyingCards, overThing, struckThing } from "./bare";
 import { handsTuning as T } from "./tuning";
+import { BOUND, REACH, STROKE_BACK } from "./reach";
 
 export const moreOf = (world: Readonly<World>): HandsMore => world.hands.more;
 const ticksOf = (seconds: number, ctx: Ctx) => Math.max(1, Math.round(seconds * ctx.clock.tickHz));
@@ -218,6 +219,8 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     m.thingInHand = null;
     m.thingFrom = null;
     m.twoStage = false;
+    if (m.byStroke !== undefined) delete m.byStroke;
+    if (m.curlFrom !== undefined) delete m.curlFrom;
   };
 
   /** Steps one hand. Returns true when nothing of it changed this tick and the step was skipped. */
@@ -365,16 +368,41 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
           const reach = s.flat ? Math.max(Math.hypot(off[0], off[2]) - s.radius, Math.abs(off[1]) - s.halfHeight) : dist(from, s.p) - Math.max(s.radius, s.halfHeight);
           return reach <= T.grabReachM;
         });
-        const hit = cands[0];
+        let hit: ThingShape | undefined = cands[0];
+        // THE STROKE IN REVERSE (the lead's B1347, 1; reach.ts, STROKE_BACK): with the bound on, a source that names
+        // a stack, a card or the keys of the player's own lying at rest on the table past the hand's reach is given
+        // the hold from where the hand waits; the thing then comes into the grip in the stroke's ticks.
+        let byStroke = false;
+        if (!hit && BOUND.on && !REACH.on && wants !== "") {
+          const far = port.shape(world, wants);
+          const own =
+            far !== null &&
+            far.where === "table" &&
+            STROKE_BACK.kinds.includes(far.kind) &&
+            far.id !== otherHolds &&
+            finiteBounded3(far.p) &&
+            Number.isFinite(far.radius) &&
+            Number.isFinite(far.halfHeight) &&
+            port.playersLying?.(world, far.id) === true;
+          if (far !== null && own) {
+            hit = far;
+            byStroke = true;
+          }
+        }
         if (hit) {
           const grip = gripOf(side, hit);
           st.holds = hit.id;
           st.grip = grip.name;
           st.gripBlend = 0;
           m.grabbedAt = tick;
-          m.twoStage = grip.twoStage && hit.where === "table";
+          m.twoStage = !byStroke && grip.twoStage && hit.where === "table";
+          if (byStroke) {
+            m.byStroke = true;
+            m.curlFrom = [...st.curl] as FiveFingers;
+          }
           m.stage = m.twoStage ? 1 : 2;
-          m.stageSince = tick;
+          // (by the stroke in reverse the fingers begin to close when the thing has come: the stroke's ticks later)
+          m.stageSince = byStroke ? tick + STROKE_BACK.ticks : tick;
           // where the thing is in the hand at the moment of the grab; it then moves into the grip
           m.thingFrom = { p: toLocal(clay, hit.p), q: qMul(qConj(clay.q), qSafe(hit.q)) };
           m.thingInHand = copyPose(m.thingFrom);
@@ -403,6 +431,8 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     // ---- the fingers, and the thing in the grip ----
     const shown = shownCurls(inPinch, inCurl);
     const heldShape: ThingShape | null = st.holds !== null ? port.shape(world, st.holds) : null;
+    /** By the stroke in reverse, in the stroke's ticks: the curls the thing in its place stops the fingers at, and that place. */
+    let strokeTo: { curl: FiveFingers; thingInHand: Pose } | null = null;
     if (st.holds !== null && heldShape && m.thingInHand) {
       const wrap = m.wrapped === true && isWrapped(heldShape);
       const grip = gripOf(side, heldShape, wrap || !isWrapped(heldShape));
@@ -423,25 +453,60 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const as = heldAs(grip, nextReal.q);
       // a flat thing turns into the grip; a thing in a whole-hand core grip turns its axis across the palm, and no further
       const turn = heldShape.flat ? qSlerp(from.q, as.thingInHand.q, k) : wrap ? qSlerp(from.q, wrapAxis(side, from.q).q, k) : from.q;
-      m.thingInHand = { p: tidy3(lerp3(from.p, as.thingInHand.p, k)), q: tidyQ(turn) };
+      // (by the stroke in reverse the thing is in its place in the stroke's ticks; the fingers close on it as on any other)
+      const kThing = m.byStroke === true ? smooth(clamp01((tick + 1 - m.grabbedAt) / STROKE_BACK.ticks)) : k;
+      m.thingInHand = { p: tidy3(lerp3(from.p, as.thingInHand.p, kThing)), q: tidyQ(turn) };
       // the thumb goes on round the thing from wherever it had got ready
       m.around = wrap ? tidy(Math.max(m.around ?? 0, k)) : 0;
       // the fingers go from where the real ones are into the grip, and never further than the thing's skin
       const limit = st.gripBlend < 1 ? (wrap ? closeLimitsHeld(side, m.thingInHand, heldShape, m.around) : closeLimits(side, m.thingInHand.p, heldShape)) : as.curl;
       st.curl = shown.map((c, i) => tidy(Math.min(lerp(Math.min(c, as.curl[i]), as.curl[i], k), Math.max(limit[i], 0)))) as FiveFingers;
+      if (m.byStroke === true && m.curlFrom && tick + 1 - m.grabbedAt <= STROKE_BACK.ticks) {
+        const there = wrap ? closeLimitsHeld(side, as.thingInHand, heldShape, m.around) : closeLimits(side, as.thingInHand.p, heldShape);
+        strokeTo = { curl: as.curl.map((c, i) => Math.min(c, Math.max(there[i], 0))) as FiveFingers, thingInHand: as.thingInHand };
+      }
       st.pinch = tidy(lerp(Math.min(inPinch, grip.pinch), grip.pinch, k));
     } else {
       st.curl = shown.map(tidy) as FiveFingers;
       st.pinch = tidy(inPinch);
     }
     // ---- the clay hand: solid, and catching up ----
-    const offsets = handColliderOffsets(side, m.real.q, st.pinch, st.curl, st.holds !== null ? heldShape : null, m.thingInHand, m.around ?? 0);
+    // (a thing on its way to the hand by the stroke in reverse is not yet in it: the hand is not kept out of the table by it)
+    const coming = m.byStroke === true && tick + 1 - m.grabbedAt < STROKE_BACK.ticks;
+    const rail = layout.feltRadius !== undefined && layout.railRise !== undefined ? { feltRadius: layout.feltRadius, railRise: layout.railRise } : undefined;
+    // BY THE STROKE IN REVERSE THE FINGERS CLOSE AS THE THING COMES, AND THE HAND COMES UP EVENLY (the lead's B1366, 4).
+    // MEASURED before this: the fingers closed at once on a stack that was not yet under them (the middle finger to
+    // 0.50 where the stack stops it at 0.23), went into the felt, and the solid hand was put up 20.23 mm in one tick
+    // (13.01 mm in one tick when a hand takes a stack it can reach). Closed on the thing the solid hand stands a
+    // height over where the source has it; in the stroke's ticks the fingers close only as far as keeps the hand
+    // within that height's share of the stroke gone by.
+    if (strokeTo && m.curlFrom && heldShape) {
+      const from = m.curlFrom;
+      const to = strokeTo;
+      const share = clamp01((tick + 1 - m.grabbedAt) / STROKE_BACK.ticks);
+      const at = (u: number) => from.map((c, i) => tidy(lerp(c, to.curl[i], u))) as FiveFingers;
+      const up = (curl: FiveFingers, held: boolean) =>
+        keepOut(m.real.p, handColliderOffsets(side, m.real.q, st.pinch, curl, held ? heldShape : null, to.thingInHand, m.around ?? 0), layout.feltY, layout.tableRadius, solids, rail).p[1] - m.real.p[1];
+      const most = up(to.curl, true) * share;
+      let u = 1;
+      if (share < 1 && up(at(1), false) > most + 1e-6) {
+        let lo = 0;
+        let hi = 1;
+        for (let i = 0; i < 12; i++) {
+          const mid = (lo + hi) / 2;
+          if (up(at(mid), false) <= most + 1e-6) lo = mid;
+          else hi = mid;
+        }
+        u = lo;
+      }
+      st.curl = at(u);
+    }
+    const offsets = handColliderOffsets(side, m.real.q, st.pinch, st.curl, st.holds !== null && !coming ? heldShape : null, m.thingInHand, m.around ?? 0);
     // toward the real hand, no faster than the catch-up speed once it has been held back
     const curWristP = finiteBounded3(st.wrist?.p) ? st.wrist.p : m.real.p;
     const gap = sub(m.real.p, curWristP);
     const most = T.catchUpMetresPerSecond / hz;
     const toward = m.blocked || m.lag > most ? add(curWristP, scale(norm(gap), Math.min(len(gap), most))) : m.real.p;
-    const rail = layout.feltRadius !== undefined && layout.railRise !== undefined ? { feltRadius: layout.feltRadius, railRise: layout.railRise } : undefined;
     const kept = keepOut(toward, offsets, layout.feltY, layout.tableRadius, solids, rail);
     st.wrist = { p: tidy3(kept.p), q: tidyQ(m.real.q) };
     m.lag = tidy(dist(kept.p, m.real.p));

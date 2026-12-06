@@ -46,6 +46,34 @@ export const REACH: {
 } = { on: asked(), ride: asked("RIDE", "handsRide"), comfortM: 0.5, stretchM: 0.54, leanMostM: 0.35, headFollow: 0.12, rideFromM: 0.1, rideWholeM: 0.2 };
 
 /**
+ * THE BOUND AND THE SHOULDER'S OWN LEAN (rulings B1286 and B1319, 2 a). A second, smaller thing than the reach above,
+ * and apart from it: the eyes do not move and the world's state holds nothing of it. Past the two bones' length
+ * (armM) the shoulder nearer the reach comes toward the wrist, by leanMostM at the most; the wrist is asked no farther
+ * than reachM from the shoulder so leaned (src/hands/sources/mouse.ts holds the hand to that), and the sleeve runs
+ * to the leaned shoulder (src/hands/sleeve.ts, shoulderFor). The lean is a plain rule of the wrist's place: the same
+ * in the source that bounds the hand and in the drawing, with nothing kept between ticks.
+ * BEHIND A FLAG, OFF unless asked: `?handsBound=1` in a page's address, VRPOKER_HANDS_BOUND=1, or BOUND.on set by a
+ * test. It goes on in the page when the lead says (B1319, 4).
+ */
+export const BOUND: { on: boolean; armM: number; leanMostM: number; reachM: number } = { on: asked("BOUND", "handsBound"), armM: 0.56, leanMostM: 0.08, reachM: 0.71 };
+/**
+ * THE STROKE IN REVERSE (the lead's B1347, 1). A stack, a card or the keys of the player's own that lies past the
+ * leaned reach is not taken by a hand going out to it: the hand goes to its waiting place inside the bound and the
+ * thing comes to it in the stroke's ticks. The hands' system gives the hold from that far (src/hands/system.ts) only
+ * with the bound's flag on, only to a source that names the thing, and only for these kinds.
+ */
+export const STROKE_BACK = { ticks: 4, kinds: ["stack", "card", "keys"] as readonly string[] };
+/** How far and which way the shoulder at `seat` (its place over the seat) leans for a wrist at `p`. Off the flag: nothing. */
+export const boundLean = (seat: Vec3, p: Vec3): Vec3 => {
+  if (!BOUND.on) return [0, 0, 0];
+  const v: Vec3 = [p[0] - seat[0], p[1] - seat[1], p[2] - seat[2]];
+  const d = Math.hypot(v[0], v[1], v[2]);
+  if (!(d > BOUND.armM) || !Number.isFinite(d)) return [0, 0, 0];
+  const by = Math.min(BOUND.leanMostM, d - BOUND.armM) / d;
+  return [v[0] * by, v[1] * by, v[2] * by];
+};
+
+/**
  * How far and which way the made-up player leans for a wrist at `p`, his shoulder's place over the seat being `seat`:
  * nothing up to REACH.comfortM; past it, along the line to the wrist, by what leaves the wrist stretchFor(d) from the
  * shoulder. The knee is smooth (no step in the head's speed as the hand passes comfortM). Off the flag: nothing.

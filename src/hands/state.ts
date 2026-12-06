@@ -23,6 +23,10 @@ export interface HandMore {
   around?: number;
   /** This hold is a whole-hand core grip (grips.ts, wrapGrip): the thing was taken with its own axis across the palm. */
   wrapped?: boolean;
+  /** This hold was given from the hand's waiting place to a thing past the reach (reach.ts, STROKE_BACK): the thing comes into the grip in the stroke's ticks. Absent on every other hold. */
+  byStroke?: boolean;
+  /** The fingers' curls at the tick the stroke in reverse gave the hold: they close from these as the thing comes (the lead's B1366, 4). */
+  curlFrom?: FiveFingers;
   /** The tick the fingers last closed (a pinch or a fist began), -1 before any. */
   closedAt: number;
   /** 0 empty or settled into the grip; 1 the first stage of a flat thing (fingertips slide it up off the felt); 2 closing into the grip. */

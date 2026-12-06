@@ -1,0 +1,216 @@
+// THE HOUSE CARD'S OWN GRIP (the lead's B1347, 4): "Thumb on the near face, fingers on the far face. Bar: 0 points of
+// the hand's skin between the card's two faces at the hold and through the carry, on both tiers."
+// The clay of both tiers is read off the disk and posed by the unit's own poser (pipeline/look/bench/hands_tools/
+// card_fit.ts): no browser, no picture. Case 1 reads the grip as src/hands/grips.ts gives it. Case 2 plays the real
+// table by the mouse: each hand takes the house card, carries it out over the felt, back, and lays it down; at every
+// tick the hand holds it with the grip blended in, the hand's own curls and the card's own place in the hand are
+// read on both tiers.
+import { describe, expect, it } from "vitest";
+import { config } from "../src/core/config";
+import { createEngine } from "../src/core/engine";
+import { makeSystems } from "../src/core/systems";
+import type { FiveFingers, HandSide, Pose, Vec3 } from "../src/core/world";
+import { HAND_SIDES } from "../src/core/world";
+import { gripFor } from "../src/hands/grips";
+import { dist } from "../src/hands/math";
+import { mouseHands, mouseKeys } from "../src/hands/sources/mouse";
+import { tablePort } from "../src/hands/table-port";
+import { kindOf } from "../src/scenes/table/index";
+import {
+  readCard,
+  shapeOfKind,
+} from "../pipeline/look/bench/hands_tools/card_fit";
+import {
+  loadClay,
+  type Clay,
+  type Group,
+} from "../pipeline/look/bench/hands_tools/hold_fit";
+
+const hz = config.clock.tickHz;
+const TIERS = ["rough", "film"] as const;
+const HALF_M = kindOf("house_card").size[1] / 2;
+const FINGERS: Group[] = ["index", "middle", "ring", "little"];
+
+const clays = new Map<string, Clay>();
+const clayOf = async (side: HandSide, tier: (typeof TIERS)[number]) => {
+  const key = `${side} ${tier}`;
+  if (!clays.has(key)) clays.set(key, await loadClay(side, tier));
+  return clays.get(key)!;
+};
+
+describe("the house card in the hand", () => {
+  it("the grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands", async () => {
+    for (const side of HAND_SIDES) {
+      const grip = gripFor(side, shapeOfKind("house_card"));
+      for (const tier of TIERS) {
+        const r = readCard(
+          await clayOf(side, tier),
+          "house_card",
+          grip.thingInHand,
+          grip.curl,
+          grip.pinch,
+          grip.around ?? 0,
+        );
+        const off = (g: Group) =>
+          g === "thumb pad" ? r.lo[g] - HALF_M : -HALF_M - r.hi[g];
+        console.log(
+          `house card's grip, MEASURED (${side}, ${tier}): points between the faces ${r.betweenAll}; through ${r.through.join(", ") || "none"}; skin off the card, mm: ${(["thumb pad", ...FINGERS, "palm"] as Group[]).map((g) => `${g} ${(off(g) * 1000).toFixed(2)}`).join(", ")}`,
+        );
+        expect(r.betweenAll, `${side} ${tier}`).toBe(0);
+        expect(r.through, `${side} ${tier}`).toEqual([]);
+        // the thumb's pad is on the face's side and at the face; the thumb's root is not over the card at all
+        expect(r.over["thumb pad"]).toBeGreaterThan(100);
+        expect(off("thumb pad")).toBeGreaterThan(0);
+        expect(off("thumb pad")).toBeLessThan(0.001);
+        expect(r.over["thumb root"]).toBe(0);
+        // each finger is on the back's side and at the back
+        for (const g of FINGERS) {
+          expect(r.over[g], `${side} ${tier} ${g}`).toBeGreaterThan(100);
+          expect(off(g), `${side} ${tier} ${g}`).toBeGreaterThan(0);
+          expect(off(g), `${side} ${tier} ${g}`).toBeLessThan(0.0015);
+        }
+        // the palm is behind the card
+        expect(off("palm")).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("at the hold and through a carry on the real table, either hand: no point of the skin between the card's two faces at any tick the grip is blended in, on both tiers", async () => {
+    const switchCode = mouseKeys.keys.find((k) => k.do === "switch")!.codes[0];
+    for (const side of HAND_SIDES) {
+      const { systems } = makeSystems({ playerByHands: true });
+      const engine = createEngine({ seed: 2, systems });
+      const world = engine.world;
+      const mouse = mouseHands(config, tablePort);
+      engine.setSource(mouse);
+      for (
+        let i = 0;
+        i < hz * 120 && !(world.game.pending?.actor === "You");
+        i++
+      )
+        engine.step(1);
+      expect(world.game.pending).toEqual({ actor: "You", what: "ante" });
+      if (mouse.active() !== side) {
+        mouse.push(world.tick, { type: "key", code: switchCode, down: true });
+        engine.step(3);
+        mouse.push(world.tick, { type: "key", code: switchCode, down: false });
+        engine.step(18);
+      }
+      const id = tablePort.all(world).find((s) => s.kind === "house_card")!.id;
+      const lay = [...tablePort.shape(world, id)!.p] as Vec3;
+      // every state of the hand with the card in the blended grip, once each
+      const states = new Map<
+        string,
+        { held: Pose; curl: FiveFingers; pinch: number; around: number }
+      >();
+      const by = new Set<HandSide>();
+      let heldTicks = 0;
+      let blendTicks = 0;
+      let carriedM = 0;
+      const step = (n = 1) => {
+        for (let i = 0; i < n; i++) {
+          engine.step(1);
+          for (const x of HAND_SIDES) {
+            const h = world.hands[x];
+            const m = world.hands.more[x];
+            if (h.holds !== id || !m.thingInHand) continue;
+            by.add(x);
+            carriedM = Math.max(
+              carriedM,
+              dist(tablePort.shape(world, id)!.p, lay),
+            );
+            if (h.gripBlend < 1) {
+              blendTicks++;
+              continue;
+            }
+            heldTicks++;
+            const state = {
+              held: m.thingInHand,
+              curl: h.curl,
+              pinch: h.pinch,
+              around: m.around ?? 0,
+            };
+            states.set(`${x} ${JSON.stringify(state)}`, state);
+          }
+        }
+      };
+      let x = 0;
+      let y = -0.2;
+      const to = (point: Vec3, seconds: number) => {
+        const s = mouse.screenOf(point);
+        if (!s || Math.abs(s[0]) > 1 || Math.abs(s[1]) > 1) return;
+        const steps = Math.max(1, Math.round(seconds * hz));
+        const x0 = x;
+        const y0 = y;
+        for (let i = 1; i <= steps; i++) {
+          const u = i / steps;
+          x = x0 + (s[0] - x0) * u;
+          y = y0 + (s[1] - y0) * u;
+          mouse.push(world.tick, { type: "move", x, y });
+          step(1);
+        }
+      };
+      for (const seconds of [0.3, 0.15, 0.1]) {
+        to(tablePort.shape(world, id)!.p, seconds);
+        step(12);
+      }
+      mouse.push(world.tick, { type: "down" });
+      for (
+        let i = 0;
+        i < 300 &&
+        world.hands.left.holds !== id &&
+        world.hands.right.holds !== id;
+        i++
+      )
+        step(1);
+      step(40); // the grip blends in and the hand comes up
+      // the carry: out over the felt's middle, across it, and back to where it lay
+      const feltY = lay[1];
+      for (const at of [
+        [0, feltY, 0.05],
+        [side === "left" ? 0.2 : -0.2, feltY, 0.2],
+        lay,
+      ] as Vec3[]) {
+        to(at, 0.8);
+        step(30);
+      }
+      mouse.push(world.tick, { type: "up" });
+      for (
+        let i = 0;
+        i < 400 &&
+        (i < 30 ||
+          world.hands.left.holds !== null ||
+          world.hands.right.holds !== null);
+        i++
+      )
+        step(1);
+      expect([...by].length, `${side}: a hand took the card`).toBeGreaterThan(
+        0,
+      );
+      expect(heldTicks).toBeGreaterThan(hz * 2);
+      expect(carriedM).toBeGreaterThan(0.2);
+      let most = 0;
+      const through = new Set<string>();
+      for (const [key, s] of states) {
+        const hand = key.split(" ")[0] as HandSide;
+        for (const tier of TIERS) {
+          const r = readCard(
+            await clayOf(hand, tier),
+            "house_card",
+            s.held,
+            s.curl,
+            s.pinch,
+            s.around,
+          );
+          most = Math.max(most, r.betweenAll);
+          for (const g of r.through) through.add(`${hand} ${tier} ${g}`);
+        }
+      }
+      console.log(
+        `house card carried, MEASURED (the mouse on the ${side} hand, taken by ${[...by].join(" and ")}): ${heldTicks} ticks in the blended grip (${blendTicks} more while it blends in), ${states.size} different states of the hand, carried ${carriedM.toFixed(3)} m from where it lay; most points between the faces on either tier ${most}; through: ${[...through].join(", ") || "none"}`,
+      );
+      expect(most).toBe(0);
+      expect([...through]).toEqual([]);
+    }
+  }, 120_000);
+});

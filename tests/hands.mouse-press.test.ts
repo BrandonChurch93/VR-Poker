@@ -11,6 +11,10 @@
 //      card, his own glass by the hand of its side) reach as they did until the lead has ruled (B1275, 3): each is still taken, and the
 //      list of them is held here by name, so it cannot grow unseen.
 // With the page's flag off (?handsHover=0, HOVER.onArm false) the hands go where they went: one case holds that.
+// 2, 3 and the keys' case say how a press reaches with the bound's flag off (BOUND.on false, as the page runs): they
+// set it so, and hold when the run asks the bound on (VRPOKER_HANDS_BOUND=1). With the bound on the rule is another
+// (rulings B1286 and B1319: a press reaches what lies within 0.71 m of the leaned shoulder, and his cards), and its
+// bars are in tests/hands.mouse-reach.test.ts.
 import { afterEach, describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { createEngine } from "../src/core/engine";
@@ -22,9 +26,11 @@ import { graspPose } from "../src/hands/poses";
 import type { ThingShape } from "../src/hands/port";
 import { SLEEVE, shoulderOf } from "../src/hands/sleeve";
 import {
+  BOUND,
   HOVER,
   mouseHands,
   mouseKeys,
+  playersOwn,
   pressReachesAsNow,
 } from "../src/hands/sources/mouse";
 import { tablePort } from "../src/hands/table-port";
@@ -142,8 +148,10 @@ const onePerPlace = (shapes: ThingShape[]): ThingShape[] => {
 
 describe("a press of the mouse hand stays on its arm (ruling B1275)", () => {
   const was = HOVER.onArm;
+  const wasBound = BOUND.on;
   afterEach(() => {
     HOVER.onArm = was;
+    BOUND.on = wasBound;
   });
 
   it(
@@ -174,6 +182,7 @@ describe("a press of the mouse hand stays on its arm (ruling B1275)", () => {
     "every thing the mouse can take: one past the arm's length that the game does not mean for the player is not reached for and does not move",
     () => {
       HOVER.onArm = true;
+      BOUND.on = false;
       for (const side of HAND_SIDES) {
         const b = bench(side);
         const all = tablePort.all(b.world);
@@ -193,6 +202,8 @@ describe("a press of the mouse hand stays on its arm (ruling B1275)", () => {
         let pressed = 0;
         for (const shape of onePerPlace(all)) {
           if (pressReachesAsNow(tablePort, b.world, shape, side)) continue;
+          // his own glass goes to the hand nearer it (ruling B1286, 1): tests/hands.mouse-reach.test.ts holds that
+          if (playersOwn(tablePort, b.world, shape)) continue;
           if (dist(graspPose(side, config, shape).p, b.S) <= ARM_M) continue;
           const r = b.press(shape.id);
           if (!r.aimed) continue; // not in the frame from the seat: the pointer cannot be put on it
@@ -223,27 +234,40 @@ describe("a press of the mouse hand stays on its arm (ruling B1275)", () => {
     "the things the game means for the player reach as they did: each is taken, on a table nothing else has touched",
     () => {
       HOVER.onArm = true;
+      BOUND.on = false;
       for (const side of HAND_SIDES) {
         const first = bench(side);
-        const own = onePerPlace(
+        const places = onePerPlace(
           tablePort
             .all(first.world)
             .filter((s) => pressReachesAsNow(tablePort, first.world, s, side)),
-        ).map((s) => s.id);
-        expect(own.length).toBeGreaterThanOrEqual(6);
-        for (const id of own) {
-          const r = bench(side).press(id);
+        );
+        // LIGHTENED (the lead's B1347, 6: this case ran 130,045 ms against its 120 s on another machine, and each
+        // thing costs a walk of 3,424 ticks to the first ante on a table of its own). His stacks lie at three
+        // places; one of them is walked here, the one whose grasp is farthest from this hand's shoulder. The other
+        // two places are no longer walked by this case (tests/hands.mouse.test.ts and tests/hands.mouse-reach.test.ts
+        // take his stacks by the mouse). The table the list is read from is the first thing's own table.
+        const graspOf = (s: ThingShape) =>
+          dist(graspPose(side, config, s).p, first.S);
+        const farStack = places
+          .filter((s) => s.kind === "stack")
+          .sort((a, b) => graspOf(b) - graspOf(a))[0];
+        const own = places
+          .filter((s) => s.kind !== "stack" || s === farStack)
+          .map((s) => s.id);
+        expect(own.length).toBeGreaterThanOrEqual(5);
+        expect(own.some((id) => id.startsWith("stack.You."))).toBe(true);
+        for (const [i, id] of own.entries()) {
+          const r = (i === 0 ? first : bench(side)).press(id);
           const say = `${side} hand, ${id} (grasp ${r.graspM.toFixed(3)} m)`;
           if (process.env.PRESS_ROWS)
             console.log(
               `${say} farthest ${r.farthestM.toFixed(3)} took ${r.took} moved ${r.movedMm.toFixed(1)}`,
             );
           expect(r.aimed, `${say}: in the frame`).toBe(true);
-          // MEASURED, and not this ruling's doing (the roll is on the list and is reached for as before): the right
-          // hand, reaching across for the roll at the player's left, pushes it about 205 mm and does not take it.
-          // Held here as it is, so that a mend shows; named to the lead with this commit.
-          const across = side === "right" && id === "roll.You.0";
-          expect(r.took, `${say}: taken as it was`).toBe(!across);
+          // the roll at the player's left, pressed with the mouse on the right hand, was pushed about 205 mm and not
+          // taken; by ruling B1286 (1) the nearer hand takes it now, so every one of them is taken
+          expect(r.took, `${say}: taken`).toBe(true);
           expect(r.holdsAfter, `${say}: the hand is empty after`).toBeNull();
         }
       }
@@ -255,6 +279,7 @@ describe("a press of the mouse hand stays on its arm (ruling B1275)", () => {
     "the keys go to the hand nearer them when it is free, and to the hand the mouse is on when it is not (ruling B1275, 5)",
     () => {
       HOVER.onArm = true;
+      BOUND.on = false;
       // the mouse on the right hand, the left free: the left is the nearer, becomes the mouse's hand and takes them
       const free = bench("right");
       const keysOf = (w: typeof free.world) =>
