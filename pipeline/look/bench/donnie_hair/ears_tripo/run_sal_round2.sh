@@ -298,3 +298,4 @@ echo PAIRDONE
 # python3 -B ../tools/three_views_count.py --dir $G/pc --names bound,isl --views rest,toPlayer,toSal --json proofs/donnie.r21.blade_island.game6x.count.json
 # python3 -B ../tools/blade_band.py --stills bound=$G/pc/bound.rough.<view>.png,isl=$G/pc/isl.rough.<view>.png --heads bound=$H,isl=/tmp/earp/pb/i3.glb --row 10452 --json proofs/donnie.r21.blade_band.game6x.<view>.json
 # python3 -B ../tools/cells_sheet.py --cells "his=$G/pc/his.rough.<view>.png,bound=$G/pc/bound.rough.<view>.png,trial=$G/pc/isl.rough.<view>.png" --shrink 2 --crop <881,244,1266,710 | 958,251,1343,570 | 686,234,1069,710> --title ... --sheet proofs/donnie.r21.blade_island.game6x.<view>.jpg     (his aim: bound=$G/pb/d6.rough.rest.png,trial=$G/pb/i3.rough.rest.png --crop 73,364,468,765 -> ...rest.his_aim.jpg)
+# python3 -B ../tools/row_ring_texels.py --head $H --row 10452 --before /tmp/ears/d4/donnie-head.rough.glb --json proofs/donnie.r21.blade_ring_texels.json

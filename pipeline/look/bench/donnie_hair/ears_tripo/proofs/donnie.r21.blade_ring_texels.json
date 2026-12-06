@@ -1,0 +1,145 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/row_ring_texels.py",
+ "head": "donnie-head.rough.glb",
+ "headSha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+ "picture": 1024,
+ "row": 10452,
+ "points": [
+  4329,
+  4314,
+  4371
+ ],
+ "areaMm2": 238.2,
+ "sidesMm": [
+  20.3,
+  25.1,
+  37.4
+ ],
+ "sidesTexels": [
+  11.3,
+  15.7,
+  23.2
+ ],
+ "texelsUnderTheRow": 78,
+ "ofThemFlat": 78,
+ "before": "donnie-head.rough.glb",
+ "beforeSha256": "e52c5d67105471a6ae490c1bbf2affdbad5a343e893310172b3337d40991dba9",
+ "texelsThatDifferFromBefore": 89,
+ "ofThemUnderTheRow": 78,
+ "ring1": {
+  "texels": 64,
+  "underNoRow": 1,
+  "underOtherRows": 63,
+  "otherRows": [
+   10426,
+   10450,
+   10455,
+   10481,
+   10601,
+   10602,
+   10643,
+   11781,
+   11889
+  ],
+  "z_5_mid_95_underOtherRows": [
+   0.09,
+   0.891,
+   1.0
+  ],
+  "zUnder0.5": 12
+ },
+ "ring2": {
+  "texels": 72,
+  "underNoRow": 5,
+  "underOtherRows": 67,
+  "otherRows": [
+   10426,
+   10448,
+   10450,
+   10455,
+   10481,
+   10563,
+   10564,
+   10565,
+   10601,
+   10602,
+   10641,
+   10643,
+   11781,
+   11883,
+   11887,
+   11888,
+   11889,
+   11890
+  ],
+  "z_5_mid_95_underOtherRows": [
+   0.576,
+   0.883,
+   0.993
+  ],
+  "zUnder0.5": 7
+ },
+ "ring1BySide": [
+  {
+   "texels": 16,
+   "underNoRow": 0,
+   "underOtherRows": 16,
+   "otherRows": [
+    10426,
+    10450,
+    10481
+   ],
+   "z_5_mid_95_underOtherRows": [
+    0.666,
+    0.917,
+    1.0
+   ],
+   "zUnder0.5": 0,
+   "sidePoints": [
+    4329,
+    4314
+   ]
+  },
+  {
+   "texels": 21,
+   "underNoRow": 0,
+   "underOtherRows": 21,
+   "otherRows": [
+    10426,
+    10601,
+    11889
+   ],
+   "z_5_mid_95_underOtherRows": [
+    0.176,
+    0.703,
+    1.0
+   ],
+   "zUnder0.5": 6,
+   "sidePoints": [
+    4314,
+    4371
+   ]
+  },
+  {
+   "texels": 27,
+   "underNoRow": 1,
+   "underOtherRows": 26,
+   "otherRows": [
+    10455,
+    10602,
+    10643,
+    11781
+   ],
+   "z_5_mid_95_underOtherRows": [
+    0.09,
+    0.908,
+    1.0
+   ],
+   "zUnder0.5": 6,
+   "sidePoints": [
+    4371,
+    4329
+   ]
+  }
+ ]
+}
