@@ -26,6 +26,8 @@ import { makeServeRig, servePlanAt, type ServePlan } from "./serve";
 import { makeHeadFit } from "./headfit";
 import { plainName } from "./wear";
 import { makeWristGuard } from "./wrist";
+import { laidOverOf, makeLaughOver, noteLaid, type LaughOverBody } from "../../men/laughover";
+import { ACT_OF_LINE } from "./played";
 
 /**
  * Puppet steps over which a transition from `world.men.Sal.before` (mid-clip interrupt or clip-to-clip handoff)
@@ -167,6 +169,8 @@ export interface DrawOptions {
   play?: { name: string; step: number };
   /** For a bench and the tests: this face in place of faceAt's. */
   face?: Face;
+  /** False: the laugh is not laid over the action (src/scenes/men/laughover.ts): the action alone, for the tests. */
+  laughOver?: false;
 }
 export interface Shown {
   now: Now;
@@ -640,6 +644,11 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           lineUntil: m.lineUntil - shift,
           startledAt: m.startledAt == null ? m.startledAt : m.startledAt - shift,
         };
+  // The clips a laugh of his plays: the puppet's laughs and the acts of the lines whose act is the laugh (played.ts, ACT_OF_LINE).
+  const LAUGH_CLIPS = "sal.action.laugh.";
+  const LAUGH_ACTS: ReadonlySet<string> = new Set(Object.entries(ACT_OF_LINE).filter(([, action]) => action === "laugh").map(([line]) => `sal.act.${line}.1`));
+  const isLaughClip = (name: string): boolean => name.startsWith(LAUGH_CLIPS) || LAUGH_ACTS.has(name);
+  let laughOverBody: LaughOverBody | null | undefined;
   const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawOptions = {}): Shown => {
     if (disposed) return DISPOSED_SHOWN;
     const safeTick = Number.isFinite(tick) ? Math.max(-1_000_000, Math.min(1_000_000_000, tick)) : 0;
@@ -965,6 +974,42 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     }
     root.updateMatrixWorld(true);
     // Smooth cigar hand-to-mouth return glide when a hand-held cigar clip is cut mid-action.
+    // (Before it, with every hand where this drawing leaves it:) the laugh laid over the action he is in (the
+    // lead's B1581 (2), (3); src/scenes/men/laughover.ts, the men's builder's): the trunk takes the laugh's turns
+    // and both arms are solved back to where the hands stand. `order` is left as it was (tests/scene.sal.joined reads it whole); the size laid is in `noteLaid`.
+    {
+      let laidSize = 0;
+      // The clip: the one the laugh he was in played (`beforeNowAt`'s own rule: the line's act where it began with its line), else the puppet's laugh.
+      const whole =
+        !play && o.laughOver !== false
+          ? laidOverOf(
+              s,
+              safeTick,
+              k,
+              (v, was) =>
+                (was && was.line != null && was.lineSince !== undefined
+                  ? actFor({ action: was.action, actionSince: was.since, lineId: was.line, lineSince: was.lineSince, lastLineId: was.line }, k, names)
+                  : null) ?? playedFor("laugh", v, names).name,
+            )
+          : null;
+      // Round the cigar's take and through a sip the trunk is the clip's, as the head is (`look`): his hand is at his mouth where the clip has both.
+      const laid = whole && look > 0 ? { ...whole, size: whole.size * Math.min(1, look) } : null;
+      if (laid) {
+        // The laugh poses the drawn pose still holds a share of (a going-over out of the laugh).
+        const carried: { name: string; step: number; share: number }[] = [];
+        if (blendBase && blendChain.length > 0) {
+          let left = 1;
+          for (const seg of blendChain) {
+            if (isLaughClip(seg.pose.name)) carried.push({ name: seg.pose.name, step: seg.pose.step, share: left * seg.weight });
+            left *= 1 - seg.weight;
+          }
+          if (isLaughClip(blendBase.name)) carried.push({ name: blendBase.name, step: blendBase.step, share: left });
+        }
+        laughOverBody ??= makeLaughOver({ root, bones }, pose, new Map([...clips].filter(([n]) => isLaughClip(n)).map(([n, cl]) => [n, cl.steps])), { name: HOME_PERFORMANCE, step: 0 });
+        laidSize = laughOverBody ? laughOverBody.over(laid, carried) : 0;
+      }
+      noteLaid(root, laidSize);
+    }
     if (cigarGlide && own && own.heldBy === null) {
       _m1.copy(body.holds[cigarGlide.hand].matrixWorld).multiply(cigarGlide.mat);
       _m1.decompose(_p0, _q0, _s0);

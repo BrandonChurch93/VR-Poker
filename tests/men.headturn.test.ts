@@ -61,6 +61,25 @@
 // width. The pins of ea0dbaac (Vince 0.2518 / 0.2487 / 0.2487, Donnie 0.2460 / 0.2557 / 0.2607) are the joined
 // tree's with these men's files only up to 2d0589f9; with aceca511's they read the six below, so in a merge of the
 // two this file is taken whole.
+//
+// DONNIE'S PIN OF SEED 1987, RE-PINNED (the lead's ruling B1581 (1), Dec 6, 2026): 0.2557 -> 0.2382 rad. MEASURED
+// on agent/rough-bodies at 220c8373 (the body's laugh by the row's beats), silent lengths: his largest turn of
+// the night is 0.2382 rad at tick 6,156; the turn of 0.2557 at tick 37,152 (idle) is no longer the largest.
+// 220c8373 moved it (the cause STATED): a laugh row's body laugh now begins on its first beat and runs to its last, so the men's
+// actions and the looks drawn after them fall on other ticks of the same night (the game's and the talk's
+// chains are the same). The bar stays 0.30 rad. With the looks' commit e099d8e3 after it the same night reads
+// 0.2360 at tick 50,200 (idle, line D2.35), inside this pin's width; that commit moves three more of the six
+// (Vince seed 1987 0.2415, seed 3 0.2518; Donnie seed 3 0.2359), which are not re-pinned here: the lead rules.
+//
+// THE THREE PINS THE LOOKS' COMMIT MOVED, RE-PINNED (the lead's ruling B1586 (2), Dec 6, 2026: each to today's
+// value only where the bar the pin stands under still holds; old pin, new value and the bar for each). MEASURED
+// on agent/rough-bodies at 04fda8b8, silent lengths (this file reads no list). e099d8e3 moved them (the cause
+// STATED): on a man's own row his look is now on the one the row is said to, and a look past 90 degrees is held,
+// so the looks of a night begin on other ticks and from other points than before; the largest turn of a night
+// is another look's. The bar stays 0.30 rad and holds for each:
+//   Vince seed 1987: old pin 0.2341, new value 0.2415 rad at tick 87,092 (idle), bar 0.30 rad.
+//   Vince seed 3: old pin 0.2411, new value 0.2518 rad at tick 92,852 (idle), bar 0.30 rad.
+//   Donnie seed 3: old pin 0.2597, new value 0.2359 rad at tick 56,228 (idle, line D3.30), bar 0.30 rad.
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
@@ -82,10 +101,8 @@ const HELD: readonly Man[] = ["Vince", "Donnie"];
 const PIN_WIDTH_RAD = 0.005;
 /** What the two held men read today, radians, seeds 2 / 1987 / 3 (B734 (2)). */
 const TODAY: Record<"Vince" | "Donnie", Record<number, number>> = {
-  // 1987: 0.2341 -> 0.2392 on agent/men-glass-holds-arms (the holds' builder, Dec 6, 2026): tick 27896, in a sip.
-  // Vince's sips are the clips that branch changed (row 3 of B1402 (2): the hand comes down on the glass from above).
-  Vince: { 2: 0.2518, 1987: 0.2392, 3: 0.2411 },
-  Donnie: { 2: 0.246, 1987: 0.2557, 3: 0.2597 },
+  Vince: { 2: 0.2518, 1987: 0.2415, 3: 0.2518 },
+  Donnie: { 2: 0.246, 1987: 0.2382, 3: 0.2359 },
 };
 
 const k = config.clock.tickHz / config.clock.puppetStepHz;

@@ -1,0 +1,72 @@
+// Scratch: over ten nights (night.first, capture, autoplay, seeds 1..10, the list read), the largest step of each
+// man's look's shoulders' yaw: the look's reader at the seat at rest (not drawn), per tick and per puppet step;
+// for Vince and Donnie also "by the rule": that yaw times what the sip's share leaves on the step.
+// npx tsx /tmp/gen/flip/shyaw.ts <tree>
+import { join as pjoin } from "node:path";
+const tree = process.argv[2]!;
+const at = (p: string) => pjoin(tree, p);
+const main = async () => {
+  const { readTheList } = await import(at("src/sound/testing/listread.ts"));
+  await readTheList();
+  const { startNight } = await import(at("src/capture/worldtake.ts"));
+  const { config } = await import(at("src/core/config.ts"));
+  const { HEAD_NUMBERS_STATED, lookAtTick } = await import(at("src/faces/index.ts"));
+  const { frameOf, plainSeatedHead } = await import(at("src/scenes/sal/puppet/pose.ts"));
+  const { sipShareAt } = await import(at("src/scenes/men/sip.ts"));
+  const { parseGlb } = await import(at("src/scenes/sal/built/testing.ts"));
+  const { joinVince } = await import(at("src/scenes/vince/built/man.ts"));
+  const { joinDonnie } = await import(at("src/scenes/donnie/built/man.ts"));
+  const k = config.clock.tickHz / config.clock.puppetStepHz;
+  const MEN = ["Sal", "Vince", "Donnie"] as const;
+  const DEG = 180 / Math.PI;
+  const sips: Record<string, any[]> = {};
+  for (const who of ["Vince", "Donnie"]) {
+    const low = who.toLowerCase();
+    const b = await parseGlb(at(`public/assets/men/${low}-body.rough.glb`));
+    const man: any = who === "Vince" ? joinVince({ config, body: b.scene, animations: b.animations, tier: "rough" } as never) : joinDonnie({ config, body: b.scene, animations: b.animations } as never);
+    sips[who] = [...man.sips.entries()].sort((a: any, b: any) => a[0].localeCompare(b[0])).map((e: any) => e[1]);
+    console.log(`${who}: ${[...man.sips.entries()].map(([n, r]: any) => `${n} steps ${r.steps} grab ${r.grab} back ${r.back}`).join("; ")}`);
+  }
+  const seatOf = (man: string) => ({ eyes: plainSeatedHead(man, config), forward: frameOf(man, config).f, up: [0, 1, 0] });
+  const roundOf = (man: string, p: number[]) => { const e = plainSeatedHead(man, config), f = frameOf(man, config).f; const vx = p[0] - e[0], vz = p[2] - e[2]; return Math.atan2(vx * f[2] - vz * f[0], vx * f[0] + vz * f[2]) * DEG; };
+  type W = { deg: number; where: string };
+  const best = (): Record<string, W> => ({ Sal: { deg: 0, where: "" }, Vince: { deg: 0, where: "" }, Donnie: { deg: 0, where: "" } });
+  const tickStep = best(), pupStep = best(), ruleStep = best(), mostYaw = best(), mostRound = best();
+  let ticks = 0, over90 = 0;
+  for (const seed of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
+    const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+    const w = () => night.engine.world as any;
+    let t = 0;
+    const was: Record<string, number> = {}, wasStep: Record<string, number> = {}, wasRule: Record<string, number> = {}, lastRow: Record<string, string> = {};
+    while (!w().game.over && t < 60 * 60 * 90) {
+      night.engine.step(1); t++; ticks++;
+      const T = w().tick;
+      for (const man of MEN) {
+        const m = w().men[man];
+        if (m.lineId) lastRow[man] = m.lineId;
+        const yaw = lookAtTick(w(), man, T, config, seatOf(man), HEAD_NUMBERS_STATED).shoulders.yaw * DEG;
+        const where = `seed ${seed} tick ${T}, ${m.lineId ? `in his row ${m.lineId}` : `after his row ${lastRow[man] ?? "none"}`}, action ${m.action}, look ${m.lookAt} begun ${T - m.lookSince} ticks before`;
+        if (Math.abs(yaw) > mostYaw[man].deg) mostYaw[man] = { deg: Math.abs(yaw), where };
+        if (m.lookPoint) { const r = Math.abs(roundOf(man, m.lookPoint)); if (r > 90.02) over90++; if (r > mostRound[man].deg) mostRound[man] = { deg: r, where }; }
+        if (was[man] !== undefined) { const d = Math.abs(yaw - was[man]); if (d > tickStep[man].deg) tickStep[man] = { deg: d, where }; }
+        was[man] = yaw;
+        if (T % k === 0) {
+          if (wasStep[man] !== undefined) { const d = Math.abs(yaw - wasStep[man]); if (d > pupStep[man].deg) pupStep[man] = { deg: d, where }; }
+          wasStep[man] = yaw;
+          let rule = yaw;
+          if (sips[man] && m.action === "sip") { const rows = sips[man]; const row = rows[m.variant % rows.length]; const st = Math.floor((T - m.actionSince) / k); rule = yaw * (1 - (st < row.steps ? sipShareAt(row, st) : 0)); }
+          if (wasRule[man] !== undefined) { const d = Math.abs(rule - wasRule[man]); if (d > ruleStep[man].deg) ruleStep[man] = { deg: d, where }; }
+          wasRule[man] = rule;
+        }
+      }
+    }
+    console.log(`seed ${seed}: ${t} ticks`);
+  }
+  console.log(`ten nights, ${ticks} ticks; look's points more than 90 degrees round a man's front at rest: ${over90} man-ticks`);
+  for (const man of MEN) {
+    console.log(`${man}: the look's point's largest round ${mostRound[man].deg.toFixed(1)} degrees (${mostRound[man].where}); the shoulders' largest yaw ${mostYaw[man].deg.toFixed(2)} (${mostYaw[man].where})`);
+    console.log(`${man}: the largest step of the shoulders' yaw in one tick ${tickStep[man].deg.toFixed(3)} degrees (${tickStep[man].where}); in one puppet step ${pupStep[man].deg.toFixed(3)} (${pupStep[man].where})${sips[man] ? `; with the sip's share by the rule ${ruleStep[man].deg.toFixed(3)} (${ruleStep[man].where})` : ""}`);
+  }
+  console.log("SHYAW_END");
+};
+main();
