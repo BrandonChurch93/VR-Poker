@@ -1,7 +1,7 @@
 """white_px.py <glb> <dir of one holes.mjs run with dumps> <tier> <left|right> <the run's --aim2head x,y,z> [mask out]
 
 Lead's B1429 (6), B1442 (3): the white either side of the iris at 6x, by KIND OF SURFACE on the build. For each face of the
-run (its `eye6x` picture and dump): the head's own points as the page held them (the dump) and the eyeball as its sphere
+run (its `eye6x` picture and dump): the head's own points as the page held them (the dump; a face without a dump is passed over) and the eyeball as its sphere
 (the file's own node's place and radius under the head's matrix) are drawn again through the picture's camera; a px is
 the BALL's where the sphere is in front of every triangle of the head. Of the ball's px the DISC is the dark ones in the
 lit picture (largest value of red, green, blue under DARK of 1), the largest such patch with the point of light inside
@@ -34,15 +34,15 @@ for i in range(48):
         a = i * 96 + j; b = i * 96 + (j + 1) % 96; ST += [(a, b, a + 96), (b, b + 96, a + 96)]
 ST = np.array(ST); out = {}; sheets = []
 for r in rows:
-    if r["place"] != "eye6x":
+    if not r["place"].endswith("6x") or not os.path.exists(os.path.join(run, "%s.%s.%s.dump.json" % (tier, r["face"], r["place"]))):
         continue
-    f = r["face"]; d = json.load(open(os.path.join(run, "%s.%s.eye6x.dump.json" % (tier, f)))); hd = [m for m in d["head"] if m["name"] == "head"][0]
+    f = r["face"]; d = json.load(open(os.path.join(run, "%s.%s.%s.dump.json" % (tier, f, r["place"])))); hd = [m for m in d["head"] if m["name"] == "head"][0]
     Pw = np.frombuffer(base64.b64decode(hd["points"]), "<f4").reshape(-1, 3).astype(float); M = np.array(hd["matrixWorld"], float).reshape(4, 4).T
     cw = (M @ np.r_[c0, 1.0])[:3]; cam = dict(r); cam["aimM"] = list((M @ np.r_[AIM, 1.0])[:3])      # the place's aim follows the head (holes.mjs --aim2follows 1)
     near = np.linalg.norm(Pw - cw, axis=1) < 0.07; Ts = np.where(near[T].all(1))[0]
     P2 = np.vstack([Pw, cw + Rb * U]); T2 = np.vstack([T[Ts], ST + len(Pw)])
     tb = fp.draw(P2, T2, cam); ball = tb >= len(Ts)
-    A = np.asarray(Image.open(os.path.join(run, "%s.%s.eye6x.lit.png" % (tier, f))).convert("RGB"), float) / 255; mx = A.max(2)
+    A = np.asarray(Image.open(os.path.join(run, "%s.%s.%s.lit.png" % (tier, f, r["place"]))).convert("RGB"), float) / 255; mx = A.max(2)
     dk = ball & (mx < DARK); lab, n = ndimage.label(dk)
     if not n:
         out[f] = {"slitPx": int(ball.sum()), "discPx": 0}; continue
