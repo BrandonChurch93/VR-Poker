@@ -5,9 +5,9 @@
     "vince-head.rough.glb": "dbeba425921aeac388700c88304013c18a667974a5d19a23796da244ef4473c9",
     "vince-body.film.glb": "241d47ece3054ee99fb84e88e94d837c8f46678347ee66ce9d4f4103f2eae814",
     "vince-head.film.glb": "fabb442c8a7ed04098baf5f20c82dade6a4500d0e829527eed6766adb2385b98",
-    "donnie-body.rough.glb": "ed8f6e151999637939769fcaae725976b279feaf1e1aba894a9cfc020c3eb256",
+    "donnie-body.rough.glb": "fd3609dffc9f5b8ef1692509f1de54381efc8d5eabf3e1c8d7ffa580976bf3b5",
     "donnie-head.rough.glb": "69c4ddda0df23aca2839c1dedd5edbc79fcfeeee7eadd7e2960f8a61f101befa",
-    "donnie-body.film.glb": "150a25c390598fe45533c38d42c86d9f49560bc729ab060c50c9be16dc65d1ec",
+    "donnie-body.film.glb": "ec249a432c981143650b04d26b1ac4a717660f5b787b1aaefbc0605e623f0368",
     "donnie-head.film.glb": "a5f1cf28088139501921ff382e02489a8493f1cec64170b403566af5aa2692c1"
   },
   "fans": {
@@ -98,9 +98,9 @@
         "handDeepestMm": -0.1,
         "heldStepsInBar": 0,
         "deepest": {
-          "name": "donnie.action.pull-in-the-pot.3",
-          "step": 22,
-          "nearestPadMm": 52.4,
+          "name": "donnie.action.show-his-cards.3",
+          "step": 6,
+          "nearestPadMm": 52.2,
           "handDeepestMm": -0.1
         },
         "farthest": {
@@ -130,9 +130,9 @@
         "handDeepestMm": -0.1,
         "heldStepsInBar": 0,
         "deepest": {
-          "name": "donnie.action.pull-in-the-pot.3",
-          "step": 22,
-          "nearestPadMm": 52.4,
+          "name": "donnie.action.show-his-cards.3",
+          "step": 6,
+          "nearestPadMm": 52.2,
           "handDeepestMm": -0.1
         },
         "farthest": {
