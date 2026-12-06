@@ -1003,7 +1003,7 @@ def lay(Hd, name):
     # blink carries a point down by upperLidHeldOverM or more), the upper lid's drop at the laugh being the player's
     # eyeBlink and eyeLookDown. MEASURED on the film tier without any of this: at the laugh's largest jawOpen the gap
     # is 8.45 mm (0.39 of the iris's 21.73 mm) with 0.40 of the closing from the lower lid.
-    lid_rise = {}; lid_held = {}
+    lid_rise = {}; lid_held = {}; lid_ang = {}; lid_v = {}; lid_win = {}; lid_c = {}
     for side, c in (("Left", balls_new[0]), ("Right", balls_new[1])):
         ix, d_ = Hd["tg"][Hd["names"].index("eyeSquint" + side)]
         dy = np.zeros(len(P)); dy[ix] = np.einsum("nij,nj->ni", Js[ix], d_)[:, 1]
@@ -1022,9 +1022,13 @@ def lay(Hd, name):
         ix, d_ = Hd["tg"][Hd["names"].index("eyeBlink" + side)]
         held = np.zeros(len(P)); held[ix] = ramp(-np.einsum("nij,nj->ni", Js[ix], d_)[:, 1] / K["lidRise"]["upperLidHeldOverM"])
         for nm_ in ("eyeSquint", "cheekSquint"):
-            ang = K["lidRise"][nm_ + "M"] * K["lidRise"]["tierGain"][name][side] / R_new * w; ca, sa = np.cos(ang), np.sin(ang)
-            e = np.zeros((len(P), 3)); e[:, 1] = v[:, 1] * ca + v[:, 2] * sa - v[:, 1]; e[:, 2] = -v[:, 1] * sa + v[:, 2] * ca - v[:, 2]
-            lid_rise[nm_ + side] = e; lid_held[nm_ + side] = held
+            lid_ang[nm_ + side] = K["lidRise"][nm_ + "M"] * K["lidRise"]["tierGain"][name][side] / R_new * w; lid_held[nm_ + side] = held
+        lid_v[side] = v; lid_win[side] = win; lid_c[side] = c
+
+    def lid_turned(k_):                                                # the lid turned up round its eyeball's middle by its angle
+        v = lid_v[k_[-4:] if k_.endswith("Left") else k_[-5:]]; ca, sa = np.cos(lid_ang[k_]), np.sin(lid_ang[k_])
+        e = np.zeros((len(P), 3)); e[:, 1] = v[:, 1] * ca + v[:, 2] * sa - v[:, 1]; e[:, 2] = -v[:, 1] * sa + v[:, 2] * ca - v[:, 2]
+        return e
     # The blink closes the opening as it now lies on his painted line (lead's B1185 (1): "the blink must close the eye at
     # 1"). Every move of eyeBlink is multiplied by a share that goes with its point's place across the eye: the
     # opening's height now over its height before the lids' edges were drawn onto his line, place for place along the
@@ -1088,6 +1092,145 @@ def lay(Hd, name):
         rec["blink"][side]["largestHoleLeftWithBothAt1RoundByRoundMm"] = closing[side]
         if os.environ.get("LAY_DUMP"):
             np.savez(os.environ["LAY_DUMP"] + "_blinknd_" + name + side + ".npz", nb=blink_nd[side], Y=Y, tri=tri_skin_, c=blink_edges[side][2])
+    # The opening's shape in the laugh and the smile (lead's B1252 (2), B1350 (5), B1412 (8): by the sheets' measurer the
+    # greatest height of the ball seen in any column across the eye is at most 1.15 of the height in the column through
+    # the ball's middle). eyeSquint's own rise, which the lid's turn above follows, is largest toward the nose, so with
+    # the lid up at the ball's middle the outer part of the opening stood taller (MEASURED on the pair of 1118273e by
+    # the faces' owner's reader at the laugh's peak: left 1.33 film and 1.25 rough, right 1.27 and 1.27; the smile's
+    # left 1.22 and 1.17). Here the opening is read as it is drawn from the front, column by column, in each of
+    # openingShape.poses (the faces' owner's own weights), with the shapes as they are laid; where a column's height is
+    # over openingShape.aim of the middle column's, the lower lid and the bag under it there turn up round the
+    # eyeball's middle by that much more, shared between eyeSquint and cheekSquint as the lid's turn is, so that the
+    # first pose gets the whole of it; openingShape.rounds times at most. The upper lid is held as above, and the
+    # middle column's own height is left to the lid's turn above (it is the eye's opening's row, not this one's): what
+    # the evened turn takes from it is given back round the middle (openingShape.middleHalfM).
+    OS = K.get("openingShape")
+    if OS:
+        def laid_move(nm_):                                            # a shape's move as the loop below lays it
+            ix, d_ = Hd["tg"][Hd["names"].index(nm_)]; nd = np.einsum("nij,nj->ni", Js[ix], d_); full = np.zeros((len(P), 3))
+            if nm_.startswith("eyeBlink"):
+                nd = blink_nd[nm_[len("eyeBlink"):]][ix]
+            if nm_.startswith("eyeLookDown"):
+                sd_ = nm_[len("eyeLookDown"):]; nd = nd * (1 - lid_held["eyeSquint" + sd_][ix] * (1 - K["lidRise"]["eyeLookDownUpperLid"][sd_]))[:, None]
+            if nm_ in lid_ang:
+                full = lid_turned(nm_); full[ix] += nd * (1 - lid_held[nm_][ix])[:, None]
+            else:
+                full[ix] = nd
+            full[still_pts] = 0.0
+            return full
+        cols_o = np.arange(-OS["halfWidthM"], OS["halfWidthM"] + 1e-9, OS["columnM"]); i0_o = int(np.argmin(np.abs(cols_o))); first_pose = next(iter(OS["poses"]))
+        ang0 = {k_: v_.copy() for k_, v_ in lid_ang.items()}; rise_o = {}; vw_o = {}; share_o = {}; rec["openingShape"] = {}
+        for side in ("Left", "Right"):
+            c = lid_c[side]; e_lo = blink_edges[side][1]; lo_y = np.interp(Y[:, 0], Y[e_lo, 0], Y[e_lo, 1])
+            turns_ = lid_ang["eyeSquint" + side] > OS["whereTheLidTurnsOver"] * lid_ang["eyeSquint" + side].max()
+            lowm = (part == 0) & (lid_v[side][:, 2] > 0) & ((Y[:, 1] <= lo_y + OS["edgeOverM"]) | turns_) & (np.abs(Y[:, 0] - c[0]) < OS["halfWidthM"] + 0.004)
+            ww = np.bincount(winv, weights=np.where(lowm, lid_win[side], 0.0), minlength=nW) / cntw
+            for _ in range(OS["evenings"]):
+                ww = 0.5 * ww + 0.5 * (Aw @ ww) / degw
+            vw_o[side] = ww[winv] * (1 - lid_held["eyeSquint" + side]); rise_o[side] = np.zeros(len(P))
+            den_ = sum(OS["poses"][first_pose].get(n_ + side, 0.0) * K["lidRise"][n_ + "M"] for n_ in ("eyeSquint", "cheekSquint"))
+            share_o[side] = {n_: K["lidRise"][n_ + "M"] / den_ for n_ in ("eyeSquint", "cheekSquint")}
+            rec["openingShape"][side] = {"rounds": 0, "poses": {}}
+
+        def read_o():
+            got_ = {}
+            for p_, W_ in OS["poses"].items():
+                Pp_ = Y + sum(w_ * laid_move(n_) for n_, w_ in W_.items() if n_ in Hd["names"] and w_)
+                for side in ("Left", "Right"):
+                    h_ = np.array([hole_down_a_column(Pp_, tri_skin_, lid_c[side], dx_) for dx_ in cols_o])
+                    got_[p_, side] = (h_, sum(W_.get(n_ + side, 0.0) * share_o[side][n_] for n_ in ("eyeSquint", "cheekSquint")))
+            return got_
+        said_ = lambda h_: {"atTheBallsMiddleMm": round(float(h_[i0_o] * 1e3), 2), "greatestMm": round(float(h_.max() * 1e3), 2), "greatestOverTheMiddles": round(float(h_.max() / max(h_[i0_o], 1e-9)), 3), "greatestAtMmFromTheMiddle": round(float(cols_o[int(np.argmax(h_))] * 1e3), 1)}
+        ref_o = {}; near_o = np.exp(-0.5 * (cols_o / OS["middleHalfM"]) ** 2)
+
+        def even_o():
+            for _r in range(OS["rounds"] + 1):
+                got_ = read_o(); more_ = False
+                for side in ("Left", "Right"):
+                    need_ = np.zeros(len(cols_o)); fell_ = 0.0
+                    for p_ in OS["poses"]:
+                        h_, f_ = got_[p_, side]; rs_ = rec["openingShape"][side]["poses"].setdefault(p_, {})
+                        rs_.setdefault("before", said_(h_))
+                        rs_["after"] = said_(h_)
+                        ref_o.setdefault((p_, side), float(h_[i0_o]) + OS["middleSpareM"])   # the middle column's height as the lid's turn left it, and the spare
+                        over_ = h_ - OS["aim"] * ref_o[p_, side]
+                        if f_ > 0:
+                            need_ = np.maximum(need_, np.where(over_ > 0, over_ + OS["spareM"], 0.0) / f_)
+                            if h_[i0_o] < ref_o[p_, side] - OS["middleGiveM"]:   # the middle column is not this row's: what it lost goes back
+                                fell_ = min(fell_, (h_[i0_o] - ref_o[p_, side]) / f_)
+                    if (need_.max() <= 0 and fell_ == 0) or _r == OS["rounds"]:
+                        continue
+                    more_ = True; rec["openingShape"][side]["rounds"] += 1
+                    need_ = ndimage.gaussian_filter1d(ndimage.maximum_filter1d(need_, 3, mode="nearest"), OS["evenColumns"], mode="nearest") + fell_ * near_o
+                    rise_o[side] = np.clip(rise_o[side] + np.interp(Y[:, 0], lid_c[side][0] + cols_o, need_, left=0.0, right=0.0) * vw_o[side], -OS["mostBackM"], OS["mostM"])
+                    for n_ in ("eyeSquint", "cheekSquint"):
+                        lid_ang[n_ + side] = ang0[n_ + side] + share_o[side][n_] * rise_o[side] / R_new
+                if not more_:
+                    break
+        # No turn may tear the mesh (lead's B1069): an edge torn by the rule below in eyeSquint or cheekSquint at 1 has
+        # the more-turn of its two ends drawn openingShape.easeShare of their difference together, weld by weld,
+        # openingShape.easings times at most; the opening is then read once more. Nor may it turn a triangle over
+        # (lead's B1265 (c)): a triangle of the skin in front of the eyeball's middle and within openingShape.turnedWithinM
+        # of it across the face that a pose turns over with the more-turn and did not without it is eased the same way; turned over is read
+        # openingShape.turnedSpareCos early (the cosine between its facing at rest and in the pose under that, not under 0).
+        near_t = {}; turned0_ = {}; base_p = {}
+        for p_, W_ in OS["poses"].items():
+            base_p[p_] = Y + sum(w_ * laid_move(n_) for n_, w_ in W_.items() if n_ in Hd["names"] and w_ and not n_.startswith(("eyeSquint", "cheekSquint")))
+        n0_t = np.cross(Y[tri_skin_[:, 1]] - Y[tri_skin_[:, 0]], Y[tri_skin_[:, 2]] - Y[tri_skin_[:, 0]]); cen_t = Y[tri_skin_].mean(1); len0_t = np.linalg.norm(n0_t, axis=1)
+
+        def turned_o(side, ang_=None):                                  # the skin's triangles by the eye that a pose turns over
+            out_ = np.zeros(len(tri_skin_), bool); keep_ = {n_ + side: lid_ang[n_ + side] for n_ in ("eyeSquint", "cheekSquint")}
+            if ang_ is not None:
+                for n_ in keep_:
+                    lid_ang[n_] = ang_[n_]
+            for p_, W_ in OS["poses"].items():
+                Q_ = base_p[p_] + sum(W_.get(n_, 0.0) * laid_move(n_) for n_ in keep_ if W_.get(n_, 0.0))
+                n1_ = np.cross(Q_[tri_skin_[:, 1]] - Q_[tri_skin_[:, 0]], Q_[tri_skin_[:, 2]] - Q_[tri_skin_[:, 0]])
+                out_ |= near_t[side] & ((n0_t * n1_).sum(1) < OS["turnedSpareCos"] * len0_t * np.linalg.norm(n1_, axis=1))
+            for n_ in keep_:
+                lid_ang[n_] = keep_[n_]
+            return out_
+        for side in ("Left", "Right"):
+            near_t[side] = (np.linalg.norm((cen_t - lid_c[side])[:, :2], axis=1) < OS["turnedWithinM"]) & (cen_t[:, 2] > lid_c[side][2]) & (np.linalg.norm(n0_t, axis=1) > 1e-12)
+            turned0_[side] = turned_o(side, ang0)
+
+        def torn_o(side):
+            bad_ = np.zeros(len(eo), bool)
+            for n_ in ("eyeSquint", "cheekSquint"):
+                ix, d_ = Hd["tg"][Hd["names"].index(n_ + side)]; a_ = np.zeros((len(P), 3)); a_[ix] = d_; b_ = laid_move(n_ + side)
+                jo_ = np.linalg.norm(a_[eo[:, 0]] - a_[eo[:, 1]], axis=1); jn_ = np.linalg.norm(b_[eo[:, 0]] - b_[eo[:, 1]], axis=1)
+                bad_ |= (jn_ > K["shapeTornOverM"] - OS["tornSpareM"]) & (jn_ > 2 * jo_ + K["shapeTornOverOldM"] - OS["tornSpareM"]) & ~still_pts[eo].any(1)
+            return bad_
+        def ease_o():
+            for side in ("Left", "Right"):
+                eased_ = 0; tries_ = 0; unturned_ = 0
+                for tries_ in range(OS["easings"] + 1):
+                    bad_ = torn_o(side); new_t = turned_o(side) & ~turned0_[side]
+                    if not (bad_.any() or new_t.any()) or tries_ == OS["easings"]:
+                        break
+                    eased_ = max(eased_, int(bad_.sum())); unturned_ = max(unturned_, int(new_t.sum())); rw_ = np.bincount(winv, weights=rise_o[side], minlength=nW) / cntw
+                    t_ = tri_skin_[new_t]; pa_ = np.concatenate([eo[bad_, 0], t_[:, 0], t_[:, 1], t_[:, 2]]); pb_ = np.concatenate([eo[bad_, 1], t_[:, 1], t_[:, 2], t_[:, 0]])
+                    wa_, wb_ = winv[pa_], winv[pb_]; df_ = OS["easeShare"] * (rw_[wa_] - rw_[wb_]); add_ = np.zeros(nW); cn_ = np.zeros(nW)
+                    np.add.at(add_, wa_, -df_); np.add.at(add_, wb_, df_); np.add.at(cn_, wa_, 1); np.add.at(cn_, wb_, 1)
+                    rw_ += add_ / np.maximum(cn_, 1); rise_o[side] = rw_[winv]
+                    for n_ in ("eyeSquint", "cheekSquint"):
+                        lid_ang[n_ + side] = ang0[n_ + side] + share_o[side][n_] * rise_o[side] / R_new
+                was_ = rec["openingShape"][side]
+                rec["openingShape"][side].update({"edgesEasedAtMost": max(eased_, was_.get("edgesEasedAtMost", 0)), "easings": tries_ + was_.get("easings", 0), "edgesStillTorn": int(torn_o(side).sum()),
+                                                  "trianglesTurnedOverInAPoseBefore": int(turned0_[side].sum()), "trianglesTheMoreTurnTurnedOverEasedAtMost": max(unturned_, was_.get("trianglesTheMoreTurnTurnedOverEasedAtMost", 0)), "trianglesTheMoreTurnStillTurnsOver": int((turned_o(side) & ~turned0_[side]).sum())})
+        for _pass in range(OS["passes"]):                              # evened, then eased; and again, since the easing moves the middle column
+            even_o(); ease_o()
+        got_ = read_o()
+        for (p_, side), (h_, f_) in got_.items():
+            rec["openingShape"][side]["poses"][p_]["after"] = said_(h_)
+        if os.environ.get("LAY_DUMP"):
+            np.savez(os.environ["LAY_DUMP"] + "_opening_" + name + ".npz", Y=Y, tri=tri_skin_, cL=lid_c["Left"], cR=lid_c["Right"], riseL=rise_o["Left"], riseR=rise_o["Right"], vwL=vw_o["Left"], vwR=vw_o["Right"],
+                     heldL=lid_held["eyeSquintLeft"], heldR=lid_held["eyeSquintRight"], ang0L=ang0["eyeSquintLeft"], ang0R=ang0["eyeSquintRight"], part=part, eo=eo,
+                     **{"pose_" + p_: Y + sum(w_ * laid_move(n_) for n_, w_ in W_.items() if n_ in Hd["names"] and w_) for p_, W_ in OS["poses"].items()})
+        for side in ("Left", "Right"):
+            rec["openingShape"][side].update({"pointsTurnedUpMore": int((rise_o[side] > K["leastMoveStoredM"]).sum()), "mostMoreInTheFirstPoseMm": round(float(rise_o[side].max() * 1e3), 2), "mostLessInTheFirstPoseMm": round(float(-rise_o[side].min() * 1e3), 2),
+                                              "ofItToEyeSquintAndCheekSquintAt1": [round(float(share_o[side][n_]), 3) for n_ in ("eyeSquint", "cheekSquint")]})
+    lid_rise = {k_: lid_turned(k_) for k_ in lid_ang}
     for (ix, d_), nm_ in zip(Hd["tg"], Hd["names"]):
         nd = np.einsum("nij,nj->ni", Js[ix], d_)
         if nm_.startswith("eyeBlink"):
