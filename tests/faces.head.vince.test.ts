@@ -573,6 +573,146 @@ for (const tier of ["film", "rough"] as const) {
       expect(rows).toEqual(Object.fromEntries(Object.keys(rows).map((k) => [k, { upper: true, lower: true, free: true }])));
     });
 
+    // THE LAUGH'S MOUTH CORNER ON THE STICK'S SIDE (lead's B1804 (2)). The mouth at the laugh's peak (jawOpen 0.50) is
+    // drawn flat, 0.2 mm a cell, the nearest surface a cell: a cell is INSIDE when it shows the skin behind the lips,
+    // a tooth, the gums, the tongue or the hollow, and the OPENING is the largest patch of such cells joined by their
+    // sides. Its height at a share of its width from his left corner is how many of that column's cells it holds, as
+    // a share of its width. Only triangles with all three corners within the box of the lips' rim and 13 mm round it
+    // are drawn (the same box and the same order as the builder's trial reader, so the two read alike).
+    // F2's own laugh, read off the sheet (its mouth 185 px wide): 0.065 at 0.04 of the width and 0.112 at 0.076.
+    const openingNearHisLeftCorner = (view: "front" | "seat") => {
+      const seat = seatOfTheStick();
+      if (!seat) return null;
+      const head = seat.glb.parts.get("head")!;
+      const numbers = head.extras.partNumbers as Numbers;
+      const prim = seat.prim;
+      const n = prim.positions.length / 3;
+      const part = prim.partOfPoint!;
+      const behind = new Uint8Array(n);
+      for (const i of (head.extras.skinBehindTheLips as number[] | undefined) ?? []) behind[i] = 1;
+      const inside = new Set([numbers.teeth_upper, numbers.teeth_lower, numbers.tongue, numbers.gums, numbers.mouth_interior]);
+      const P = posed(prim, LAUGH_AT_JAW_050);
+      const A = view === "front" ? [1, 0, 0] : ACROSS;
+      const U = view === "front" ? [0, 1, 0] : UP;
+      const D = [A[1]! * U[2]! - A[2]! * U[1]!, A[2]! * U[0]! - A[0]! * U[2]!, A[0]! * U[1]! - A[1]! * U[0]!];
+      const dot = (i: number, v: readonly number[]) => P[3 * i]! * v[0]! + P[3 * i + 1]! * v[1]! + P[3 * i + 2]! * v[2]!;
+      const CELL = 0.0002;
+      let x0 = Infinity;
+      let x1 = -Infinity;
+      let y0 = Infinity;
+      let y1 = -Infinity;
+      for (const i of seat.rim) {
+        x0 = Math.min(x0, dot(i, A));
+        x1 = Math.max(x1, dot(i, A));
+        y0 = Math.min(y0, dot(i, U));
+        y1 = Math.max(y1, dot(i, U));
+      }
+      x0 -= 0.012;
+      x1 += 0.012;
+      y0 -= 0.012;
+      y1 += 0.012;
+      const w = Math.trunc((x1 - x0) / CELL);
+      const h = Math.trunc((y1 - y0) / CELL);
+      const X = new Float64Array(n);
+      const Y = new Float64Array(n);
+      const Z = new Float64Array(n);
+      for (let i = 0; i < n; i++) {
+        X[i] = (dot(i, A) - x0) / CELL;
+        Y[i] = (y1 - dot(i, U)) / CELL;
+        Z[i] = dot(i, D);
+      }
+      const depth = new Float64Array(w * h).fill(-1e9);
+      const shows = new Uint8Array(w * h); // 0 nothing, 1 the showing skin, 2 inside, 3 another part
+      for (let t = 0; t < prim.indices.length; t += 3) {
+        const a = prim.indices[t]!;
+        const b = prim.indices[t + 1]!;
+        const c = prim.indices[t + 2]!;
+        if (![a, b, c].every((i) => X[i]! > -5 && X[i]! < w + 5 && Y[i]! > -5 && Y[i]! < h + 5)) continue;
+        const kind = part[a] === numbers.skin ? (behind[a] || behind[b] || behind[c] ? 2 : 1) : inside.has(part[a]!) ? 2 : 3;
+        const cx0 = Math.max(Math.floor(Math.min(X[a]!, X[b]!, X[c]!)), 0);
+        const cx1 = Math.min(Math.ceil(Math.max(X[a]!, X[b]!, X[c]!)), w - 1);
+        const cy0 = Math.max(Math.floor(Math.min(Y[a]!, Y[b]!, Y[c]!)), 0);
+        const cy1 = Math.min(Math.ceil(Math.max(Y[a]!, Y[b]!, Y[c]!)), h - 1);
+        const den = (Y[b]! - Y[c]!) * (X[a]! - X[c]!) + (X[c]! - X[b]!) * (Y[a]! - Y[c]!);
+        if (Math.abs(den) < 1e-12) continue;
+        for (let gy = cy0; gy <= cy1; gy++)
+          for (let gx = cx0; gx <= cx1; gx++) {
+            const px = gx + 0.5;
+            const py = gy + 0.5;
+            const la = ((Y[b]! - Y[c]!) * (px - X[c]!) + (X[c]! - X[b]!) * (py - Y[c]!)) / den;
+            const lb = ((Y[c]! - Y[a]!) * (px - X[c]!) + (X[a]! - X[c]!) * (py - Y[c]!)) / den;
+            const lc = 1 - la - lb;
+            if (la < 0 || lb < 0 || lc < 0) continue;
+            const z = la * Z[a]! + lb * Z[b]! + lc * Z[c]!;
+            if (z > depth[gy * w + gx]!) {
+              depth[gy * w + gx] = z;
+              shows[gy * w + gx] = kind;
+            }
+          }
+      }
+      // the largest patch of inside cells joined by their sides
+      const patch = new Int32Array(w * h).fill(-1);
+      let best = -1;
+      let bestSize = 0;
+      let patches = 0;
+      const stack: number[] = [];
+      for (let k0 = 0; k0 < w * h; k0++) {
+        if (shows[k0] !== 2 || patch[k0] !== -1) continue;
+        let size = 0;
+        patch[k0] = patches;
+        stack.push(k0);
+        while (stack.length) {
+          const k = stack.pop()!;
+          size++;
+          const gx = k % w;
+          for (const q of [gx > 0 ? k - 1 : -1, gx < w - 1 ? k + 1 : -1, k - w, k + w])
+            if (q >= 0 && q < w * h && shows[q] === 2 && patch[q] === -1) {
+              patch[q] = patches;
+              stack.push(q);
+            }
+        }
+        if (size > bestSize) {
+          bestSize = size;
+          best = patches;
+        }
+        patches++;
+      }
+      let left = w;
+      let right = 0;
+      for (let k = 0; k < w * h; k++)
+        if (patch[k] === best) {
+          left = Math.min(left, k % w);
+          right = Math.max(right, (k % w) + 1);
+        }
+      const wide = right - left;
+      const heightAt = (share: number) => {
+        const gx = Math.trunc(right - share * wide) - 1;
+        let cells = 0;
+        for (let gy = 0; gy < h; gy++) if (patch[gy * w + gx] === best) cells++;
+        return Math.round((cells / wide) * 1000) / 1000;
+      };
+      return { wideMm: wide * CELL * 1000, at004: heightAt(0.04), at0076: heightAt(0.076), at015: heightAt(0.15), atTheMiddle: heightAt(0.5) };
+    };
+
+    it.skipIf(!there)("at the laugh's peak, from the front, the opening's height at 0.04 and at 0.076 of its width from his left corner is within 0.02 of F2's 0.065 and 0.112 (lead's B1804 (2))", () => {
+      const opening = openingNearHisLeftCorner("front");
+      if (!opening) return;
+      console.log(`faces: Vince's ${tier} head, the laugh's opening from the front, ${opening.wideMm.toFixed(1)} mm wide: ${opening.at004.toFixed(3)} at 0.04 of its width from his left corner (F2 0.065), ${opening.at0076.toFixed(3)} at 0.076 (F2 0.112), ${opening.at015.toFixed(3)} at 0.15, ${opening.atTheMiddle.toFixed(3)} at the middle`);
+      expect(Math.abs(opening.at004 - 0.065), `the opening's height at 0.04 of its width from his left corner reads ${opening.at004}, F2's 0.065`).toBeLessThanOrEqual(0.02);
+      expect(Math.abs(opening.at0076 - 0.112), `the opening's height at 0.076 of its width from his left corner reads ${opening.at0076}, F2's 0.112`).toBeLessThanOrEqual(0.02);
+    });
+
+    it.skipIf(!there)("at the laugh's peak, from the seat, the opening's height at 0.04 and at 0.076 of its width from his left corner has not grown over the pair of a291090d's (lead's B1804 (2))", () => {
+      const opening = openingNearHisLeftCorner("seat");
+      if (!opening) return;
+      // as the pair of a291090d reads here: film 0.155 and 0.205, rough 0.158 and 0.210
+      const was = tier === "film" ? { at004: 0.155, at0076: 0.205 } : { at004: 0.158, at0076: 0.21 };
+      console.log(`faces: Vince's ${tier} head, the laugh's opening from the seat, ${opening.wideMm.toFixed(1)} mm wide: ${opening.at004.toFixed(3)} at 0.04 of its width from his left corner (was ${was.at004}), ${opening.at0076.toFixed(3)} at 0.076 (was ${was.at0076}), ${opening.at015.toFixed(3)} at 0.15, ${opening.atTheMiddle.toFixed(3)} at the middle`);
+      expect(opening.at004, "the seat's reading at 0.04 of the width").toBeLessThanOrEqual(was.at004);
+      expect(opening.at0076, "the seat's reading at 0.076 of the width").toBeLessThanOrEqual(was.at0076);
+    });
+
+
     it.skipIf(!there)("the count has its eyes open: lower teeth pushed 6 mm down through the floor of the mouth are counted", () => {
       const { prim, numbers } = open();
       const part = prim.partOfPoint!;
