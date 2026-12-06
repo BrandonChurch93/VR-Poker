@@ -1,0 +1,57 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/still_diff.py",
+ "pairs": [
+  {
+   "a": "with.rough.rest.png",
+   "b": "without.rough.rest.png",
+   "px": [
+    1280,
+    720
+   ],
+   "pxOver": {
+    "8": 0,
+    "40": 0
+   },
+   "boxOfThePxOverTheFirst": null,
+   "most": 0
+  },
+  {
+   "a": "with.rough.laugh.png",
+   "b": "without.rough.laugh.png",
+   "px": [
+    1280,
+    720
+   ],
+   "pxOver": {
+    "8": 3075,
+    "40": 1254
+   },
+   "boxOfThePxOverTheFirst": [
+    481,
+    541,
+    620,
+    630
+   ],
+   "most": 236
+  },
+  {
+   "a": "with.rough.widestSpeech.png",
+   "b": "without.rough.widestSpeech.png",
+   "px": [
+    1280,
+    720
+   ],
+   "pxOver": {
+    "8": 2138,
+    "40": 878
+   },
+   "boxOfThePxOverTheFirst": [
+    480,
+    583,
+    623,
+    677
+   ],
+   "most": 238
+  }
+ ]
+}
