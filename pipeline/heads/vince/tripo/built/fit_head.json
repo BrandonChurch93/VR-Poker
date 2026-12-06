@@ -481,8 +481,8 @@
   "film": {
    "written": {
     "file": "vince-head.film.glb",
-    "bytes": 9782472,
-    "sha256": "91fe9d3e7865c05245da88dab2128f55630d795d4b9cb2894fb0b3aa84dc8a12",
+    "bytes": 9782444,
+    "sha256": "9771c9213ab5026225970e6d5f72e6d6e1f72bea858082de1c8fdd3cd037be1b",
     "points": 28536,
     "triangles": 52132,
     "draws": 4,
@@ -1230,63 +1230,347 @@
      "otherTrianglesOfTheHeadWoundAgainstTheirFacings": 339
     },
     "lipFold": {
-     "foldPoints": 492,
-     "edgePoints": 106,
-     "pointsUnderTheEdge": 236,
-     "deepestUnderTheEdgeMm": 5.75,
-     "atTheMix": {
-      "needCarried": 0.994,
-      "pointsLeftOver0.5MmUnder": 3,
-      "deepestLeftMm": 0.62,
-      "pointsLiftedPastTheirNeed": 0
+     "first": {
+      "foldPoints": 492,
+      "edgePoints": 106,
+      "pointsUnderTheEdge": 307,
+      "deepestUnderTheEdgeMm": 6.55,
+      "atTheMix": {
+       "needCarried": 1.008,
+       "pointsLeftOver0.5MmUnder": 6,
+       "deepestLeftMm": 2.49,
+       "pointsLiftedPastTheirNeed": 42,
+       "mostPastItsNeedMm": 2.25
+      },
+      "shapes": {
+       "jawOpen": {
+        "weightAtTheMix": 0.3583,
+        "pointsLifted": 314,
+        "mostLiftAt1Mm": 12.05,
+        "edgesTornByTheLift": 0,
+        "anEdgesPartingMostMmBeforeAndAfter": [
+         4.91,
+         9.41
+        ]
+       },
+       "mouthLowerDownLeft": {
+        "weightAtTheMix": 0.199,
+        "pointsLifted": 98,
+        "mostLiftAt1Mm": 5.84,
+        "edgesTornByTheLift": 0,
+        "anEdgesPartingMostMmBeforeAndAfter": [
+         0.7,
+         3.99
+        ]
+       },
+       "mouthLowerDownRight": {
+        "weightAtTheMix": 0.199,
+        "pointsLifted": 77,
+        "mostLiftAt1Mm": 3.93,
+        "edgesTornByTheLift": 0,
+        "anEdgesPartingMostMmBeforeAndAfter": [
+         0.69,
+         3.99
+        ]
+       },
+       "mouthUpperUpLeft": {
+        "weightAtTheMix": 0.1592,
+        "pointsLifted": 286,
+        "mostLiftAt1Mm": 9.69,
+        "edgesTornByTheLift": 0,
+        "anEdgesPartingMostMmBeforeAndAfter": [
+         1.66,
+         3.99
+        ]
+       },
+       "mouthUpperUpRight": {
+        "weightAtTheMix": 0.1592,
+        "pointsLifted": 273,
+        "mostLiftAt1Mm": 10.6,
+        "edgesTornByTheLift": 0,
+        "anEdgesPartingMostMmBeforeAndAfter": [
+         1.62,
+         3.99
+        ]
+       }
+      }
      },
-     "shapes": {
-      "jawOpen": {
-       "weightAtTheMix": 0.3583,
-       "pointsLifted": 236,
-       "mostLiftAt1Mm": 10.76,
-       "edgesTornByTheLift": 0,
-       "anEdgesPartingMostMmBeforeAndAfter": [
+     "again": [
+      {
+       "fold": {
+        "foldPoints": 492,
+        "edgePoints": 106,
+        "pointsUnderTheEdge": 173,
+        "deepestUnderTheEdgeMm": 2.49,
+        "atTheMix": {
+         "needCarried": 0.959,
+         "pointsLeftOver0.5MmUnder": 7,
+         "deepestLeftMm": 2.49,
+         "pointsLiftedPastTheirNeed": 45,
+         "mostPastItsNeedMm": 0.55
+        },
+        "shapes": {
+         "jawOpen": {
+          "weightAtTheMix": 0.3583,
+          "pointsLifted": 133,
+          "mostLiftAt1Mm": 3.89,
+          "edgesTornByTheLift": 0,
+          "anEdgesPartingMostMmBeforeAndAfter": [
+           4.91,
+           9.41
+          ]
+         },
+         "mouthLowerDownLeft": {
+          "weightAtTheMix": 0.199,
+          "pointsLifted": 22,
+          "mostLiftAt1Mm": 0.72,
+          "edgesTornByTheLift": 0,
+          "anEdgesPartingMostMmBeforeAndAfter": [
+           0.7,
+           3.99
+          ]
+         },
+         "mouthLowerDownRight": {
+          "weightAtTheMix": 0.199,
+          "pointsLifted": 17,
+          "mostLiftAt1Mm": 0.07,
+          "edgesTornByTheLift": 0,
+          "anEdgesPartingMostMmBeforeAndAfter": [
+           0.69,
+           3.99
+          ]
+         },
+         "mouthUpperUpLeft": {
+          "weightAtTheMix": 0.1592,
+          "pointsLifted": 125,
+          "mostLiftAt1Mm": 2.91,
+          "edgesTornByTheLift": 0,
+          "anEdgesPartingMostMmBeforeAndAfter": [
+           1.66,
+           3.99
+          ]
+         },
+         "mouthUpperUpRight": {
+          "weightAtTheMix": 0.1592,
+          "pointsLifted": 126,
+          "mostLiftAt1Mm": 3.24,
+          "edgesTornByTheLift": 0,
+          "anEdgesPartingMostMmBeforeAndAfter": [
+           1.62,
+           3.99
+          ]
+         }
+        }
+       },
+       "teethThroughOver0.2MmAndDeepestMmBeforeTheTuckAgain": {
+        "rest": [
+         0,
+         0,
+         0.0
+        ],
+        "laugh": [
+         0,
+         0,
+         0.0
+        ],
+        "scowl": [
+         0,
+         0,
+         0.0
+        ],
+        "sideEye": [
+         0,
+         0,
+         0.0
+        ],
+        "smile": [
+         0,
+         0,
+         0.0
+        ]
+       },
+       "teethThroughAfter": {
+        "rest": [
+         0,
+         0,
+         0.0
+        ],
+        "laugh": [
+         0,
+         0,
+         0.0
+        ],
+        "scowl": [
+         0,
+         0,
+         0.0
+        ],
+        "sideEye": [
+         0,
+         0,
+         0.0
+        ],
+        "smile": [
+         0,
+         0,
+         0.0
+        ]
+       },
+       "pointsTheTuckMovedAgain": 0
+      },
+      {
+       "fold": {
+        "foldPoints": 492,
+        "edgePoints": 106,
+        "pointsUnderTheEdge": 53,
+        "deepestUnderTheEdgeMm": 2.49,
+        "atTheMix": {
+         "needCarried": 0.073,
+         "pointsLeftOver0.5MmUnder": 7,
+         "deepestLeftMm": 2.49,
+         "pointsLiftedPastTheirNeed": 8,
+         "mostPastItsNeedMm": 0.15
+        },
+        "shapes": {
+         "jawOpen": {
+          "weightAtTheMix": 0.3583,
+          "pointsLifted": 0,
+          "mostLiftAt1Mm": 0.0,
+          "edgesTornByTheLift": 0,
+          "anEdgesPartingMostMmBeforeAndAfter": [
+           4.91,
+           9.41
+          ]
+         },
+         "mouthLowerDownLeft": {
+          "weightAtTheMix": 0.199,
+          "pointsLifted": 7,
+          "mostLiftAt1Mm": 0.24,
+          "edgesTornByTheLift": 0,
+          "anEdgesPartingMostMmBeforeAndAfter": [
+           0.7,
+           3.99
+          ]
+         },
+         "mouthLowerDownRight": {
+          "weightAtTheMix": 0.199,
+          "pointsLifted": 4,
+          "mostLiftAt1Mm": 0.0,
+          "edgesTornByTheLift": 0,
+          "anEdgesPartingMostMmBeforeAndAfter": [
+           0.69,
+           3.99
+          ]
+         },
+         "mouthUpperUpLeft": {
+          "weightAtTheMix": 0.1592,
+          "pointsLifted": 12,
+          "mostLiftAt1Mm": 1.41,
+          "edgesTornByTheLift": 0,
+          "anEdgesPartingMostMmBeforeAndAfter": [
+           1.66,
+           3.99
+          ]
+         },
+         "mouthUpperUpRight": {
+          "weightAtTheMix": 0.1592,
+          "pointsLifted": 9,
+          "mostLiftAt1Mm": 0.02,
+          "edgesTornByTheLift": 0,
+          "anEdgesPartingMostMmBeforeAndAfter": [
+           1.62,
+           3.99
+          ]
+         }
+        }
+       },
+       "teethThroughOver0.2MmAndDeepestMmBeforeTheTuckAgain": {
+        "rest": [
+         0,
+         0,
+         0.0
+        ],
+        "laugh": [
+         0,
+         0,
+         0.0
+        ],
+        "scowl": [
+         0,
+         0,
+         0.0
+        ],
+        "sideEye": [
+         0,
+         0,
+         0.0
+        ],
+        "smile": [
+         0,
+         0,
+         0.0
+        ]
+       },
+       "teethThroughAfter": {
+        "rest": [
+         0,
+         0,
+         0.0
+        ],
+        "laugh": [
+         0,
+         0,
+         0.0
+        ],
+        "scowl": [
+         0,
+         0,
+         0.0
+        ],
+        "sideEye": [
+         0,
+         0,
+         0.0
+        ],
+        "smile": [
+         0,
+         0,
+         0.0
+        ]
+       },
+       "pointsTheTuckMovedAgain": 0
+      }
+     ],
+     "readLast": {
+      "pointsUnderTheEdge": 30,
+      "deepestUnderTheEdgeMm": 2.49,
+      "pointsLeftOver0.5MmUnder": 7,
+      "deepestLeftMm": 2.49,
+      "edgesTornByAllTheLifts": {
+       "jawOpen": 0,
+       "mouthLowerDownLeft": 0,
+       "mouthLowerDownRight": 0,
+       "mouthUpperUpLeft": 0,
+       "mouthUpperUpRight": 0
+      },
+      "anEdgesPartingMostMmAsLaidAndNow": {
+       "jawOpen": [
         4.91,
-        5.31
-       ]
-      },
-      "mouthLowerDownLeft": {
-       "weightAtTheMix": 0.199,
-       "pointsLifted": 60,
-       "mostLiftAt1Mm": 3.54,
-       "edgesTornByTheLift": 0,
-       "anEdgesPartingMostMmBeforeAndAfter": [
+        9.41
+       ],
+       "mouthLowerDownLeft": [
         0.7,
-        3.28
-       ]
-      },
-      "mouthLowerDownRight": {
-       "weightAtTheMix": 0.199,
-       "pointsLifted": 55,
-       "mostLiftAt1Mm": 2.07,
-       "edgesTornByTheLift": 0,
-       "anEdgesPartingMostMmBeforeAndAfter": [
+        3.99
+       ],
+       "mouthLowerDownRight": [
         0.69,
-        2.07
-       ]
-      },
-      "mouthUpperUpLeft": {
-       "weightAtTheMix": 0.1592,
-       "pointsLifted": 236,
-       "mostLiftAt1Mm": 9.0,
-       "edgesTornByTheLift": 0,
-       "anEdgesPartingMostMmBeforeAndAfter": [
+        3.99
+       ],
+       "mouthUpperUpLeft": [
         1.66,
         3.99
-       ]
-      },
-      "mouthUpperUpRight": {
-       "weightAtTheMix": 0.1592,
-       "pointsLifted": 236,
-       "mostLiftAt1Mm": 8.39,
-       "edgesTornByTheLift": 0,
-       "anEdgesPartingMostMmBeforeAndAfter": [
+       ],
+       "mouthUpperUpRight": [
         1.62,
         3.99
        ]
@@ -1443,7 +1727,7 @@
    "written": {
     "file": "vince-head.rough.glb",
     "bytes": 3529584,
-    "sha256": "601d09a9edb589fa67cb4429ca2e75987f30643f54ebfa82c19ea15d4b734978",
+    "sha256": "2dbdb212bec149b1ff25b80a8d551f850ce39fcbbf484c0a2a2a2ff672ae752e",
     "points": 7812,
     "triangles": 13522,
     "draws": 4,
@@ -1899,63 +2183,347 @@
      "otherTrianglesOfTheHeadWoundAgainstTheirFacings": 243
     },
     "lipFold": {
-     "foldPoints": 78,
-     "edgePoints": 24,
-     "pointsUnderTheEdge": 49,
-     "deepestUnderTheEdgeMm": 5.91,
-     "atTheMix": {
-      "needCarried": 0.828,
-      "pointsLeftOver0.5MmUnder": 21,
-      "deepestLeftMm": 2.74,
-      "pointsLiftedPastTheirNeed": 0
+     "first": {
+      "foldPoints": 78,
+      "edgePoints": 24,
+      "pointsUnderTheEdge": 67,
+      "deepestUnderTheEdgeMm": 5.87,
+      "atTheMix": {
+       "needCarried": 0.925,
+       "pointsLeftOver0.5MmUnder": 16,
+       "deepestLeftMm": 2.79,
+       "pointsLiftedPastTheirNeed": 23,
+       "mostPastItsNeedMm": 1.19
+      },
+      "shapes": {
+       "jawOpen": {
+        "weightAtTheMix": 0.3583,
+        "pointsLifted": 71,
+        "mostLiftAt1Mm": 11.5,
+        "edgesTornByTheLift": 0,
+        "anEdgesPartingMostMmBeforeAndAfter": [
+         10.7,
+         18.85
+        ]
+       },
+       "mouthLowerDownLeft": {
+        "weightAtTheMix": 0.199,
+        "pointsLifted": 19,
+        "mostLiftAt1Mm": 3.91,
+        "edgesTornByTheLift": 0,
+        "anEdgesPartingMostMmBeforeAndAfter": [
+         1.42,
+         3.99
+        ]
+       },
+       "mouthLowerDownRight": {
+        "weightAtTheMix": 0.199,
+        "pointsLifted": 21,
+        "mostLiftAt1Mm": 3.51,
+        "edgesTornByTheLift": 0,
+        "anEdgesPartingMostMmBeforeAndAfter": [
+         1.49,
+         3.99
+        ]
+       },
+       "mouthUpperUpLeft": {
+        "weightAtTheMix": 0.1592,
+        "pointsLifted": 64,
+        "mostLiftAt1Mm": 7.94,
+        "edgesTornByTheLift": 0,
+        "anEdgesPartingMostMmBeforeAndAfter": [
+         4.2,
+         5.74
+        ]
+       },
+       "mouthUpperUpRight": {
+        "weightAtTheMix": 0.1592,
+        "pointsLifted": 62,
+        "mostLiftAt1Mm": 8.24,
+        "edgesTornByTheLift": 0,
+        "anEdgesPartingMostMmBeforeAndAfter": [
+         4.24,
+         6.16
+        ]
+       }
+      }
      },
-     "shapes": {
-      "jawOpen": {
-       "weightAtTheMix": 0.3583,
-       "pointsLifted": 49,
-       "mostLiftAt1Mm": 9.94,
-       "edgesTornByTheLift": 0,
-       "anEdgesPartingMostMmBeforeAndAfter": [
+     "again": [
+      {
+       "fold": {
+        "foldPoints": 78,
+        "edgePoints": 24,
+        "pointsUnderTheEdge": 30,
+        "deepestUnderTheEdgeMm": 2.88,
+        "atTheMix": {
+         "needCarried": 0.155,
+         "pointsLeftOver0.5MmUnder": 13,
+         "deepestLeftMm": 2.88,
+         "pointsLiftedPastTheirNeed": 12,
+         "mostPastItsNeedMm": 0.2
+        },
+        "shapes": {
+         "jawOpen": {
+          "weightAtTheMix": 0.3583,
+          "pointsLifted": 6,
+          "mostLiftAt1Mm": 0.56,
+          "edgesTornByTheLift": 0,
+          "anEdgesPartingMostMmBeforeAndAfter": [
+           10.7,
+           18.92
+          ]
+         },
+         "mouthLowerDownLeft": {
+          "weightAtTheMix": 0.199,
+          "pointsLifted": 5,
+          "mostLiftAt1Mm": 0.84,
+          "edgesTornByTheLift": 0,
+          "anEdgesPartingMostMmBeforeAndAfter": [
+           1.42,
+           3.99
+          ]
+         },
+         "mouthLowerDownRight": {
+          "weightAtTheMix": 0.199,
+          "pointsLifted": 7,
+          "mostLiftAt1Mm": 1.05,
+          "edgesTornByTheLift": 0,
+          "anEdgesPartingMostMmBeforeAndAfter": [
+           1.49,
+           3.99
+          ]
+         },
+         "mouthUpperUpLeft": {
+          "weightAtTheMix": 0.1592,
+          "pointsLifted": 19,
+          "mostLiftAt1Mm": 1.37,
+          "edgesTornByTheLift": 0,
+          "anEdgesPartingMostMmBeforeAndAfter": [
+           4.2,
+           5.74
+          ]
+         },
+         "mouthUpperUpRight": {
+          "weightAtTheMix": 0.1592,
+          "pointsLifted": 13,
+          "mostLiftAt1Mm": 0.52,
+          "edgesTornByTheLift": 0,
+          "anEdgesPartingMostMmBeforeAndAfter": [
+           4.24,
+           6.16
+          ]
+         }
+        }
+       },
+       "teethThroughOver0.2MmAndDeepestMmBeforeTheTuckAgain": {
+        "rest": [
+         0,
+         0,
+         0.0
+        ],
+        "laugh": [
+         0,
+         0,
+         0.0
+        ],
+        "scowl": [
+         0,
+         0,
+         0.0
+        ],
+        "sideEye": [
+         0,
+         0,
+         0.0
+        ],
+        "smile": [
+         0,
+         0,
+         0.0
+        ]
+       },
+       "teethThroughAfter": {
+        "rest": [
+         0,
+         0,
+         0.0
+        ],
+        "laugh": [
+         0,
+         0,
+         0.0
+        ],
+        "scowl": [
+         0,
+         0,
+         0.0
+        ],
+        "sideEye": [
+         0,
+         0,
+         0.0
+        ],
+        "smile": [
+         0,
+         0,
+         0.0
+        ]
+       },
+       "pointsTheTuckMovedAgain": 0
+      },
+      {
+       "fold": {
+        "foldPoints": 78,
+        "edgePoints": 24,
+        "pointsUnderTheEdge": 26,
+        "deepestUnderTheEdgeMm": 2.88,
+        "atTheMix": {
+         "needCarried": 0.032,
+         "pointsLeftOver0.5MmUnder": 13,
+         "deepestLeftMm": 2.88,
+         "pointsLiftedPastTheirNeed": 2,
+         "mostPastItsNeedMm": 0.03
+        },
+        "shapes": {
+         "jawOpen": {
+          "weightAtTheMix": 0.3583,
+          "pointsLifted": 0,
+          "mostLiftAt1Mm": 0.0,
+          "edgesTornByTheLift": 0,
+          "anEdgesPartingMostMmBeforeAndAfter": [
+           10.7,
+           18.92
+          ]
+         },
+         "mouthLowerDownLeft": {
+          "weightAtTheMix": 0.199,
+          "pointsLifted": 3,
+          "mostLiftAt1Mm": 0.67,
+          "edgesTornByTheLift": 0,
+          "anEdgesPartingMostMmBeforeAndAfter": [
+           1.42,
+           3.99
+          ]
+         },
+         "mouthLowerDownRight": {
+          "weightAtTheMix": 0.199,
+          "pointsLifted": 5,
+          "mostLiftAt1Mm": 0.34,
+          "edgesTornByTheLift": 0,
+          "anEdgesPartingMostMmBeforeAndAfter": [
+           1.49,
+           3.99
+          ]
+         },
+         "mouthUpperUpLeft": {
+          "weightAtTheMix": 0.1592,
+          "pointsLifted": 8,
+          "mostLiftAt1Mm": 0.19,
+          "edgesTornByTheLift": 0,
+          "anEdgesPartingMostMmBeforeAndAfter": [
+           4.2,
+           5.74
+          ]
+         },
+         "mouthUpperUpRight": {
+          "weightAtTheMix": 0.1592,
+          "pointsLifted": 5,
+          "mostLiftAt1Mm": 0.49,
+          "edgesTornByTheLift": 0,
+          "anEdgesPartingMostMmBeforeAndAfter": [
+           4.24,
+           6.16
+          ]
+         }
+        }
+       },
+       "teethThroughOver0.2MmAndDeepestMmBeforeTheTuckAgain": {
+        "rest": [
+         0,
+         0,
+         0.0
+        ],
+        "laugh": [
+         0,
+         0,
+         0.0
+        ],
+        "scowl": [
+         0,
+         0,
+         0.0
+        ],
+        "sideEye": [
+         0,
+         0,
+         0.0
+        ],
+        "smile": [
+         0,
+         0,
+         0.0
+        ]
+       },
+       "teethThroughAfter": {
+        "rest": [
+         0,
+         0,
+         0.0
+        ],
+        "laugh": [
+         0,
+         0,
+         0.0
+        ],
+        "scowl": [
+         0,
+         0,
+         0.0
+        ],
+        "sideEye": [
+         0,
+         0,
+         0.0
+        ],
+        "smile": [
+         0,
+         0,
+         0.0
+        ]
+       },
+       "pointsTheTuckMovedAgain": 0
+      }
+     ],
+     "readLast": {
+      "pointsUnderTheEdge": 25,
+      "deepestUnderTheEdgeMm": 2.88,
+      "pointsLeftOver0.5MmUnder": 13,
+      "deepestLeftMm": 2.88,
+      "edgesTornByAllTheLifts": {
+       "jawOpen": 0,
+       "mouthLowerDownLeft": 0,
+       "mouthLowerDownRight": 0,
+       "mouthUpperUpLeft": 0,
+       "mouthUpperUpRight": 0
+      },
+      "anEdgesPartingMostMmAsLaidAndNow": {
+       "jawOpen": [
         10.7,
-        16.92
-       ]
-      },
-      "mouthLowerDownLeft": {
-       "weightAtTheMix": 0.199,
-       "pointsLifted": 9,
-       "mostLiftAt1Mm": 2.58,
-       "edgesTornByTheLift": 0,
-       "anEdgesPartingMostMmBeforeAndAfter": [
+        18.92
+       ],
+       "mouthLowerDownLeft": [
         1.42,
-        3.25
-       ]
-      },
-      "mouthLowerDownRight": {
-       "weightAtTheMix": 0.199,
-       "pointsLifted": 11,
-       "mostLiftAt1Mm": 3.51,
-       "edgesTornByTheLift": 0,
-       "anEdgesPartingMostMmBeforeAndAfter": [
+        3.99
+       ],
+       "mouthLowerDownRight": [
         1.49,
         3.99
-       ]
-      },
-      "mouthUpperUpLeft": {
-       "weightAtTheMix": 0.1592,
-       "pointsLifted": 49,
-       "mostLiftAt1Mm": 7.94,
-       "edgesTornByTheLift": 0,
-       "anEdgesPartingMostMmBeforeAndAfter": [
+       ],
+       "mouthUpperUpLeft": [
         4.2,
-        5.79
-       ]
-      },
-      "mouthUpperUpRight": {
-       "weightAtTheMix": 0.1592,
-       "pointsLifted": 49,
-       "mostLiftAt1Mm": 8.24,
-       "edgesTornByTheLift": 0,
-       "anEdgesPartingMostMmBeforeAndAfter": [
+        5.74
+       ],
+       "mouthUpperUpRight": [
         4.24,
         6.16
        ]
