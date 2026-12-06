@@ -1,0 +1,115 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/rim_chart.py",
+ "head": "rimZ.glb",
+ "headSha256": "0def3b0cdae741bfedf87f731cb1a341a2a6d54afc99cde2bebeb167b18311b3",
+ "headBytes": 3989780,
+ "picture": 1024,
+ "points": 7495,
+ "rows": 13275,
+ "rim": {
+  "rows": 1605,
+  "points": 947,
+  "pointsAlsoUsedByOtherRows": 0,
+  "theOnePlace_uv": [
+   0.36927,
+   0.82235
+  ],
+  "placesAmongItsPoints": 1
+ },
+ "largestSquareNoRowComesNearerThanTexels": {
+  "texels": 2,
+  "side": 263,
+  "columns": [
+   383,
+   645
+  ],
+  "rows": [
+   761,
+   1023
+  ]
+ },
+ "square_col_row_side": [
+  422,
+  800,
+  224
+ ],
+ "square": {
+  "texelsUnderARow": 0,
+  "texelsNearerThanThatToARow": 0
+ },
+ "rowsLongerThanMmAlongTheRoll_leftAtTheOnePlace": {
+  "mm": 10.0,
+  "rows": 33,
+  "areaMm2": 1496.5,
+  "pointsOfTheirOwn": 99
+ },
+ "rollsAxisZMm": -80.0,
+ "rollsRadiusMm": 92.5,
+ "strips": [
+  {
+   "rows": 803,
+   "points": 493,
+   "u_mm": [
+    -123.4,
+    2.2
+   ],
+   "y_mm": [
+    67.2,
+    108.4
+   ],
+   "columns": [
+    425.0,
+    643.0
+   ],
+   "pictureRows": [
+    803.0,
+    910.5
+   ],
+   "mmATexel_across_along": [
+    0.576,
+    0.384
+   ]
+  },
+  {
+   "rows": 769,
+   "points": 465,
+   "u_mm": [
+    -1.1,
+    124.6
+   ],
+   "y_mm": [
+    69.2,
+    107.3
+   ],
+   "columns": [
+    425.0,
+    643.0
+   ],
+   "pictureRows": [
+    913.5,
+    1021.0
+   ],
+   "mmATexel_across_along": [
+    0.576,
+    0.355
+   ]
+  }
+ ],
+ "pointsAddedAtTheStripsJoin": 110,
+ "pointsNow": 7605,
+ "rowsNow": 13275,
+ "texelsUnderTheRimsRows": 27655,
+ "texelsUnderTheRimsRowsOutsideTheSquare": 0,
+ "texelsUnderTheRimsRowsAndAnotherRow": 0,
+ "areaMm2": 9527.0,
+ "picturesTouched": "none",
+ "MBOnTheCard_pictures": "none added: the pictures stay 1024",
+ "out": "rimZc2.glb",
+ "outSha256": "e83107cb20205966d2a1ede17d9360faba8e3c9f32f29b3fd53dbb218960229b",
+ "outBytes": 4404368,
+ "readBack": {
+  "placesOfTheOldPointsAsBefore": true,
+  "rowsPlacesOnTheHeadAsBefore": true,
+  "otherRowsPlacesInThePicturesAsBefore": true
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hair_normal_bake.py",
+ "head": "rimZt_c.glb",
+ "headSha256": "bf2d015df45c7c9953806532643379371ced68c129010332c409a5cb0c6a1129",
+ "pictureWas": 1024,
+ "pictureNow": 1024,
+ "times": 1,
+ "madeLargerBy": null,
+ "sigmaTexels": 1.0,
+ "onlyTheRowsInSquare_col_row_side": "422,800,224",
+ "crownAndSidesRows": 1572,
+ "lockMm": null,
+ "bellSigmaMm": 0.539,
+ "hisPointsAskedForATexel": 48,
+ "hisPointsUsedForATexel_least_middle_most": [
+  48,
+  48.0,
+  48
+ ],
+ "texelsWhoseHisPointsFilledTheAsk": 27655,
+ "texelsBaked": 27655,
+ "mmATexel": 0.539,
+ "his": {
+  "points": 1175190,
+  "hisPictureTurnsHisPointNormalDeg_mean_p95": [
+   0.72,
+   1.14
+  ]
+ },
+ "hisNearestPointMm_mean_p95": [
+  0.436,
+  1.303
+ ],
+ "texelsWhereNoneOfHisPointsFacesTheRow_laidFlat": 146,
+ "presentAgainstHis_deg_mean_mid_p95": {
+  "asTheGameDecodes": [
+   17.54,
+   15.14,
+   41.18
+  ],
+  "yNotTurned": [
+   17.48,
+   15.09,
+   41.01
+  ],
+  "aFlatPicture": [
+   17.5,
+   15.1,
+   41.13
+  ]
+ },
+ "liftedTo3Deg": 36,
+ "bakedAgainstHis_deg_mean_mid_p95": [
+  0.18,
+  0.15,
+  0.27
+ ],
+ "hisPictureAgainstHisPointNormalsAtTheTexels_deg_mean_mid_p95": [
+  1.37,
+  0.42,
+  6.38
+ ],
+ "texelsOfTheBorderFilled": 1731,
+ "normalPngBytesWas": 882473,
+ "normalPngBytesNow": 952273,
+ "trial": "rimZu_cn.glb",
+ "trialSha256": "9842d673b59343d580b2f577ef3c77a041145d654eb4fa092f97320a8c129c72",
+ "trialBytes": 5389268,
+ "headBytes": 4436936,
+ "heavierIfTheOldPictureWereTakenOut": 69800,
+ "note": "the trial copy still carries the old picture's bytes unused; the weight a bound file would gain is normalPngBytesNow - normalPngBytesWas"
+}

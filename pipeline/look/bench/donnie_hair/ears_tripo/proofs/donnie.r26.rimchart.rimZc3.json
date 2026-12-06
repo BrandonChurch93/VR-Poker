@@ -1,0 +1,139 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/rim_chart.py",
+ "head": "rimZ.glb",
+ "headSha256": "0def3b0cdae741bfedf87f731cb1a341a2a6d54afc99cde2bebeb167b18311b3",
+ "headBytes": 3989780,
+ "picture": 1024,
+ "points": 7495,
+ "rows": 13275,
+ "rim": {
+  "rows": 1605,
+  "points": 947,
+  "pointsAlsoUsedByOtherRows": 0,
+  "theOnePlace_uv": [
+   0.36927,
+   0.82235
+  ],
+  "placesAmongItsPoints": 1
+ },
+ "largestSquareNoRowComesNearerThanTexels": {
+  "texels": 2,
+  "side": 263,
+  "columns": [
+   383,
+   645
+  ],
+  "rows": [
+   761,
+   1023
+  ]
+ },
+ "square_col_row_side": [
+  422,
+  800,
+  224
+ ],
+ "square": {
+  "texelsUnderARow": 0,
+  "texelsNearerThanThatToARow": 0
+ },
+ "rowsLongerThanMmAlongTheRoll_leftAtTheOnePlace": {
+  "mm": 10.0,
+  "rows": 33,
+  "areaMm2": 1496.5,
+  "pointsOfTheirOwn": 99
+ },
+ "rollsAxisZMm": -80.0,
+ "rollsRadiusMm": 92.5,
+ "strips": [
+  {
+   "rows": 495,
+   "points": 313,
+   "u_mm": [
+    -123.4,
+    -39.8
+   ],
+   "y_mm": [
+    67.7,
+    108.4
+   ],
+   "columns": [
+    425.0,
+    643.0
+   ],
+   "pictureRows": [
+    803.0,
+    873.7
+   ],
+   "mmATexel_across_along": [
+    0.384,
+    0.577
+   ]
+  },
+  {
+   "rows": 580,
+   "points": 357,
+   "u_mm": [
+    -42.9,
+    42.7
+   ],
+   "y_mm": [
+    67.2,
+    107.3
+   ],
+   "columns": [
+    425.0,
+    643.0
+   ],
+   "pictureRows": [
+    876.7,
+    947.3
+   ],
+   "mmATexel_across_along": [
+    0.393,
+    0.568
+   ]
+  },
+  {
+   "rows": 497,
+   "points": 301,
+   "u_mm": [
+    41.2,
+    124.6
+   ],
+   "y_mm": [
+    70.6,
+    107.1
+   ],
+   "columns": [
+    425.0,
+    643.0
+   ],
+   "pictureRows": [
+    950.3,
+    1021.0
+   ],
+   "mmATexel_across_along": [
+    0.383,
+    0.516
+   ]
+  }
+ ],
+ "pointsAddedAtTheStripsJoin": 123,
+ "pointsNow": 7618,
+ "rowsNow": 13275,
+ "texelsUnderTheRimsRows": 27525,
+ "texelsUnderTheRimsRowsOutsideTheSquare": 0,
+ "texelsUnderTheRimsRowsAndAnotherRow": 0,
+ "areaMm2": 9527.0,
+ "picturesTouched": "none",
+ "MBOnTheCard_pictures": "none added: the pictures stay 1024",
+ "out": "rimZc3.glb",
+ "outSha256": "7f1e1f88d59549f5aac4c1caa161a1e8e5aa6ddc9695a6d0adef72a3c3d457d6",
+ "outBytes": 4404940,
+ "readBack": {
+  "placesOfTheOldPointsAsBefore": true,
+  "rowsPlacesOnTheHeadAsBefore": true,
+  "otherRowsPlacesInThePicturesAsBefore": true
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/rim_chart.py",
+ "head": "rimZt_cn.glb",
+ "headSha256": "f4ebdd6675459b77f7c9956e810c9f35f21ade1475fb3de36134ba6cfefef6e4",
+ "headBytes": 5395880,
+ "picture": 1024,
+ "points": 7605,
+ "rows": 13275,
+ "filled": {
+  "colour": {
+   "texelsFilled": 22521,
+   "texelsChanged": 19435,
+   "texelsChangedOutsideTheSquare": 0,
+   "pngBytesWas": 478319,
+   "pngBytesNow": 481188
+  },
+  "normal": {
+   "texelsFilled": 22521,
+   "texelsChanged": 20365,
+   "texelsChangedOutsideTheSquare": 0,
+   "pngBytesWas": 958886,
+   "pngBytesNow": 968181
+  }
+ },
+ "square_col_row_side": [
+  422,
+  800,
+  224
+ ],
+ "texelsOfTheSquareUnderARow": 27655,
+ "out": "rimZt.glb",
+ "outSha256": "a6a0fd9e26f0db078b66e26e90648e1dd28bfaed4bf116ca9224c7960ac30337",
+ "outBytes": 6845364,
+ "note": "the trial copy still carries the old pictures' bytes unused"
+}
