@@ -549,7 +549,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
             if (found.forced && old && stillInView(d.input.view, old)) d.caption.place = old;
             else if (old && stillInView(d.input.view, old)) {
               const stepped = slidePlacement(d.input.view.eye, old, found, slideSince);
-              d.caption.place = stillInView(d.input.view, stepped)
+              d.caption.place = stillGood({ ...d.input, taken }, stepped)
                 ? stepped
                 : { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: slideSince };
             } else {
