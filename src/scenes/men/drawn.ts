@@ -13,17 +13,37 @@ import { longestWayToRest, wayHomeOf, wayToRestOf, type SipRow } from "./sip";
 export const BLEND_STEPS = 4;
 /**
  * THE GOING-OVER PACED BY THE WRISTS' WAY (the lead's B1456 (5), Dec 6, 2026: "the mix's first steps paced by
- * the wrist's way, in drawn.ts, so that a cut lays no wrist step over 60 mm"). Where the book knows the arms of
- * his file and their turns on every step of every performance (`arms`, `armsOf`), the mix of each step of a
- * going-over is laid out so that neither wrist goes further in a step than WRIST_PACE_M: the clip's own step
- * and the gap's share add up along the wrist's way, and a fifth of a long gap on top of the clip's step was a
- * step no clip of his has. A going-over then lasts longer than BLEND_STEPS, by as many steps as the gap needs,
- * and no longer than OVER_MOST_STEPS: on that step what is left of the gap goes. Where a fifth a step keeps
- * the pace, nothing changes. The wrists are read from the arms' own turns as src/scenes/men/mix.ts lays the
- * gap on them, in plain numbers: no three.js here. How the steps are laid out: `layOf`.
+ * the wrist's way, in drawn.ts, so that a cut lays no wrist step over 60 mm"; B1472 (2) and (3): both wrists of
+ * both men, the lay-out aims at 58.0 mm so that the bar is not met by a hair, a going-over lasts 8 steps at the
+ * most). Where the book knows the arms of his file and their turns on every step of every performance (`arms`,
+ * `armsOf`), each step of a going-over is laid out so that neither wrist goes further in it than WRIST_AIM_M:
+ * the clip's own step and the gap's share add up along the wrist's way, and a fifth of a long gap on top of the
+ * clip's step was a step no clip of his has. A going-over then lasts longer than BLEND_STEPS, by as many steps
+ * as the gap needs, and no longer than OVER_MOST_STEPS: on that step what is left of the gap goes and the clip
+ * stands on its own step. Where a fifth a step keeps the aim, nothing changes.
+ * THE CLIP'S STEP HELD (B1472 (3)): where no lay-out of the mix alone keeps the aim, the clip's own step may
+ * stand still on a drawn step while the gap goes, and take two or three of its steps in one later where they
+ * are short, so that it is on its own step again when the going-over ends: nothing is drawn later than the
+ * clip has it once the going-over is over, and no clip ends later. Never a sip (B1406: the sips' pace is the
+ * holds' builder's), and never a clip whose hand the reach takes to his money (`Book.ownStepOf`). The wrists are read from the arms' own turns as src/scenes/men/mix.ts lays the gap on
+ * them, in plain numbers: no three.js here. How the steps are laid out: `layOf`.
  */
+/** The bar: no wrist's step of a going-over is longer, but where the clip's own step is (then the bar is that step). */
 export const WRIST_PACE_M = 0.06;
-export const OVER_MOST_STEPS = 12;
+/** What a lay-out aims at. */
+export const WRIST_AIM_M = 0.058;
+export const OVER_MOST_STEPS = 8;
+/** The most steps a held clip stands behind its own step (B1472 (3): "at most 8" ticks; B1496 (2): "the clip held up to 2 steps and never a sip"). */
+export const HELD_MOST_STEPS = 2;
+/** The most steps of its own a held clip takes in one drawn step when it catches up: all it may be behind and the step's own. */
+export const CATCH_UP_MOST_STEPS = HELD_MOST_STEPS + 1;
+/** The bones of an arm that may go ahead of the rest in a going-over (`Drawn.ahead`): the ones between the chest and the wrist. The hand and its fingers stay with the rest. */
+/** The arm that holds no glass in a sip, both men's (src/scenes/men/holds.ts: `glassHand: "R"`): the one that may leave a sip's steps home. */
+export const FREE_ARM: "L" | "R" = "L";
+export const AHEAD_BONES: Readonly<Record<"L" | "R", readonly string[]>> = {
+  L: ["shoulder_L", "upper_arm_L", "forearm_L"],
+  R: ["shoulder_R", "upper_arm_R", "forearm_R"],
+};
 /** The rungs of the ladder from 0 to 1 a going-over's mixes stand on. STARTING NUMBER: 100 (a fifth is 20 rungs). */
 export const MIX_RUNGS = 100;
 
@@ -46,6 +66,18 @@ export interface Drawn extends Plain {
   from?: Drawn;
   mix?: number;
   over?: Plain;
+  /**
+   * The mix by bone (the lead's B1472 (3)): the arm whose bones (AHEAD_BONES) stand in this performance's pose
+   * whole from the going-over's first step, none of the gap laid on them, while the rest of him goes over by
+   * `mix`. Only where no lay-out with one share for every bone keeps the wrists' pace.
+   */
+  ahead?: "L" | "R";
+  /**
+   * An arm that stands in another performance's step whole (AHEAD_BONES of `side`) while the rest of him is
+   * this pose: on a sip's own steps home the arm that holds no glass is already the new performance's, where
+   * waiting for the steps home would leave its wrist a way no lay-out covers at the pace (`aheadFromCut`).
+   */
+  arm?: { side: "L" | "R"; name: string; step: number };
 }
 export interface Arms {
   parent: readonly number[];
@@ -74,6 +106,14 @@ export interface Book {
   arms?: Arms;
   /** The own turns of those bones on a performance's step, four numbers a bone; null where the table does not hold it. */
   armsOf?(name: string, step: number): readonly number[] | null;
+  /**
+   * From a performance's step on: the next step on which the hand must stand on the clip's own step, because the
+   * reach keys a touch of his money to it (src/scenes/men/pushsteps.ts): the next touch, or `step` itself while
+   * the hand has money in it; null where there is none. A going-over holds no step of such a clip (the body
+   * behind the clip's step at the touch: MEASURED Dec 6, 2026, tests/men.reach.test.ts, Vince's nearest pad 38.6 mm
+   * from the stack at the touch where 30 is the most, 5 touches off the touch's step).
+   */
+  ownStepOf?(name: string, step: number): number | null;
 }
 
 /** The action he is doing, in the shape of a start. The line is the one that stood on the action's first tick. */
@@ -138,23 +178,108 @@ const goingOver = (book: Book, s: Readonly<ManState>, k: number, names: Readonly
     if (!prev || !Number.isFinite(elapsed) || elapsed < 0 || elapsed >= (book.armsOf && book.arms ? OVER_MOST_STEPS : BLEND_STEPS) + MOST_HOME(book, names)) return plain;
     let from = at(prev, i + 1, start.since - k);
     let mixed = elapsed;
-    const row = !from.from && from.as === "PLAYS" ? (book.sipOf?.(from.name) ?? null) : null;
+    // A sip, whole or still going over itself (B1487 (3): a sip cut on its first steps went straight to rest,
+    // through what stands between; it goes by the clip's own steps as a later cut does, and what was left of
+    // its own gap is carried as it stood).
+    const row = from.as === "PLAYS" ? (book.sipOf?.(from.name) ?? null) : null;
     const home = row ? homeOf(row, from.step, start) : null;
+    let side: "L" | "R" | undefined;
+    let lag = 0;
     if (home && home.length > 0) {
-      if (elapsed < home.length) return { name: from.name, step: home[elapsed]!, as: "PLAYS" };
-      from = { name: from.name, step: home[home.length - 1]!, as: "PLAYS" };
+      const way = homeward(book, from, home, (e) => (e === elapsed ? plain : plainAt(book, start, t - (elapsed - e) * k, k, names, until)));
+      if (elapsed < home.length) return way.at(elapsed);
+      from = way.at(home.length - 1);
+      side = way.side;
+      lag = way.lag;
       mixed = elapsed - home.length;
     }
     if (mixed >= (book.armsOf && book.arms ? OVER_MOST_STEPS : BLEND_STEPS)) return plain;
     // The same pose on both sides (home to home, or a performance begun again on the step it stood on): nothing to mix.
     if (!from.from && from.name === plain.name && from.step === plain.step) return plain;
-    const over = mixed === 0 ? plain : plainAt(book, start, t - mixed * k, k, names, until);
-    const mix = pacedMix(book, from, over, mixed, (e) => plainAt(book, start, t - (mixed - e) * k, k, names, until));
-    if (mix >= 1) return plain;
-    return { ...plain, from, mix, over: { name: over.name, step: over.step, as: over.as } };
+    // The performance's step `c` drawn steps after the going-over began.
+    // (`lag`: the arm that left the sip at the cut stands that many of the performance's steps behind; the going-over begins there.)
+    const plainOf = (c: number): Plain => (c - lag === mixed ? plain : plainAt(book, start, t - (mixed - (c - lag)) * k, k, names, until));
+    const first = plainOf(0);
+    const lay = pacedLay(book, from, first, plainOf, side, lag);
+    const mix = lay.mix[mixed]!;
+    const now = plainOf(lay.clip[mixed]!);
+    if (mix >= 1) return now;
+    return { ...now, from, mix, over: { name: first.name, step: first.step, as: first.as }, ...(lay.ahead ? { ahead: lay.ahead } : {}) };
   };
   return { history, at };
 };
+
+/**
+ * A sip's own steps home under the performance that cut it (`home`: the sip's steps, one a drawn step; `clipAt`:
+ * the new performance's step on each of them and after). What was left of the sip's own gap, and an arm that
+ * had left it, are carried as they stood. `side`: the arm that is the new performance's from the cut.
+ */
+const homeward = (book: Book, from: Readonly<Drawn>, home: readonly number[], clipAt: (e: number) => Plain): { at: (e: number) => Drawn; side?: "L" | "R"; lag: number } => {
+  const carried = {
+    ...(from.from && from.mix !== undefined && from.mix < 1 ? { from: from.from, mix: from.mix, over: from.over ?? { name: from.name, step: from.step, as: from.as }, ...(from.ahead ? { ahead: from.ahead } : {}) } : {}),
+    ...(from.arm ? { arm: from.arm } : {}),
+  };
+  const plainHome = (e: number): Drawn => ({ name: from.name, step: home[e]!, as: "PLAYS", ...carried });
+  const withArm = (lag: number) => (e: number): Drawn => {
+    const p = clipAt(Math.max(0, e - lag));
+    return { ...plainHome(e), arm: { side: FREE_ARM, name: p.name, step: p.step } };
+  };
+  const lag = from.arm ? -1 : aheadFromCut(book, from, home.length, plainHome, withArm, clipAt);
+  return lag < 0 ? { at: plainHome, lag: 0 } : { at: withArm(lag), side: FREE_ARM, lag };
+};
+
+/**
+ * Whether the arm that holds no glass leaves a sip's steps home at the cut (the mix by bone, B1472 (3)), and
+ * how many of the new performance's steps behind it goes (0 first, to HELD_MOST_STEPS); -1: it does not. Only
+ * where the going-over after the steps home has no lay-out that keeps the wrists' pace, and with that arm the
+ * new performance's from the cut it has: its wrist no further than the aim on any of the steps home (or no
+ * further than the clip's own step there, where that is over the aim), and the lay-out after them kept.
+ */
+const aheadFromCut = (book: Book, from: Readonly<Drawn>, H: number, plainHome: (e: number) => Drawn, withArm: (lag: number) => (e: number) => Drawn, clipAt: (e: number) => Plain): number => {
+  const arms = book.arms;
+  if (!arms || !book.armsOf) return -1;
+  const first = clipAt(H);
+  if (first.as !== "PLAYS") return -1;
+  const steps: string[] = [];
+  for (let e = 0; e <= H + OVER_MOST_STEPS; e++) {
+    const p = clipAt(e);
+    steps.push(`${p.as}${p.name}:${p.step}`);
+  }
+  const key = "cut|" + keyOf(plainHome(H - 1)) + "<" + keyOf(from) + ">|" + steps.join(",");
+  let cuts = CUTS.get(arms);
+  const known = cuts?.get(key);
+  if (known !== undefined) return known;
+  const made = ((): number => {
+    if (pacedLay(book, plainHome(H - 1), first, (c) => clipAt(H + c)).kept) return -1;
+    const was = armsOfDrawn(book, from);
+    if (!was) return -1;
+    const o = FREE_ARM === "L" ? 0 : 3;
+    for (let lag = 0; lag <= Math.min(HELD_MOST_STEPS, H - 1); lag++) {
+      const homeAt = withArm(lag);
+      let w0 = wristsOf(arms, was), c0: number[] | null = null, p0: Plain | null = null, ok = true;
+      for (let e = 0; e < H && ok; e++) {
+        const p = clipAt(Math.max(0, e - lag));
+        const own = p.as === "PLAYS" ? book.armsOf(p.name, p.step) : null;
+        const now = own ? armsOfDrawn(book, homeAt(e)) : null;
+        if (!own || !now) return -1;
+        const w = wristsOf(arms, now), c = wristsOf(arms, own);
+        const far = Math.hypot(w[o]! - w0[o]!, w[o + 1]! - w0[o + 1]!, w[o + 2]! - w0[o + 2]!);
+        const clips = c0 && p0 && p0.name === p.name ? Math.hypot(c[o]! - c0[o]!, c[o + 1]! - c0[o + 1]!, c[o + 2]! - c0[o + 2]!) : 0;
+        if (far > WRIST_AIM_M && !(clips > WRIST_AIM_M && far <= clips)) ok = false;
+        w0 = w;
+        c0 = c;
+        p0 = p;
+      }
+      if (ok && pacedLay(book, homeAt(H - 1), clipAt(H - lag), (c) => clipAt(H - lag + c), FREE_ARM, lag).kept) return lag;
+    }
+    return -1;
+  })();
+  if (!cuts || cuts.size >= LAID_MOST) CUTS.set(arms, (cuts = new Map()));
+  cuts.set(key, made);
+  return made;
+};
+const CUTS = new WeakMap<object, Map<string, number>>();
+
 
 // Turns as four numbers [x, y, z, w]; the going-over's own sums, as src/scenes/men/mix.ts lays them on the bones.
 const turnTimes = (a: readonly number[], ai: number, b: readonly number[], bi: number, out: number[], oi: number): void => {
@@ -182,11 +307,12 @@ const turnBetween = (a: readonly number[], ai: number, b: readonly number[], bi:
 };
 const NO_TURN: readonly number[] = [0, 0, 0, 1];
 
-/** The arms' own turns of a going-over's step: the new step's (`now`), with `left` of the gap from `over` to `from` laid on (mix.ts's rule; `over` null on the step the going-over begins: the new pose over the old by what is left). */
-const armsMixed = (now: readonly number[], from: readonly number[], over: readonly number[] | null, left: number): number[] => {
+/** The arms' own turns of a going-over's step: the new step's (`now`), with `left` of the gap from `over` to `from` laid on (mix.ts's rule; `over` null on the step the going-over begins: the new pose over the old by what is left). `skip`: the bones no gap is laid on (an arm ahead). */
+const armsMixed = (now: readonly number[], from: readonly number[], over: readonly number[] | null, left: number, skip: readonly boolean[] | null = null): number[] => {
   const out = new Array<number>(now.length);
   const gap = [0, 0, 0, 1], part = [0, 0, 0, 1], back = [0, 0, 0, 1];
   for (let i = 0; i < now.length; i += 4) {
+    if (skip?.[i >> 2]) { out[i] = now[i]!; out[i + 1] = now[i + 1]!; out[i + 2] = now[i + 2]!; out[i + 3] = now[i + 3]!; continue; }
     if (!over) { turnBetween(now, i, from, i, left, out, i); continue; }
     back[0] = -over[i]!; back[1] = -over[i + 1]!; back[2] = -over[i + 2]!; back[3] = over[i + 3]!;
     turnTimes(from, i, back, 0, gap, 0);
@@ -196,8 +322,34 @@ const armsMixed = (now: readonly number[], from: readonly number[], over: readon
   return out;
 };
 
+/** Of the arms' bones the ones of one arm alone: over that wrist and over no other (AHEAD_BONES, by the chain's own shape). */
+const aheadOf = (arms: Readonly<Arms>, side: "L" | "R"): readonly boolean[] => {
+  let both = AHEAD.get(arms);
+  if (!both) {
+    const over = arms.hands.map((h) => {
+      const on = arms.parent.map(() => false);
+      for (let b = h.parent; b >= 0; b = arms.parent[b]!) on[b] = true;
+      return on;
+    });
+    both = { L: arms.parent.map((_, b) => !!over[0]?.[b] && !over[1]?.[b]), R: arms.parent.map((_, b) => !!over[1]?.[b] && !over[0]?.[b]) };
+    AHEAD.set(arms, both);
+  }
+  return both[side];
+};
+const AHEAD = new WeakMap<object, Record<"L" | "R", readonly boolean[]>>();
+
 /** The arms' own turns of what is drawn; null where the table does not hold a pose of it. */
 const armsOfDrawn = (book: Book, d: Readonly<Drawn>): readonly number[] | null => {
+  const rest = armsUnder(book, d);
+  if (!rest || !d.arm) return rest;
+  const its = book.arms ? book.armsOf?.(d.arm.name, d.arm.step) : null;
+  if (!its) return null;
+  const on = aheadOf(book.arms!, d.arm.side);
+  const out = rest.slice();
+  for (let b = 0; b < on.length; b++) if (on[b]) for (let c = 0; c < 4; c++) out[b * 4 + c] = its[b * 4 + c]!;
+  return out;
+};
+const armsUnder = (book: Book, d: Readonly<Drawn>): readonly number[] | null => {
   const own = book.armsOf?.(d.name, d.step);
   if (!own) return null;
   if (!d.from || d.mix === undefined || d.mix >= 1) return own;
@@ -206,7 +358,7 @@ const armsOfDrawn = (book: Book, d: Readonly<Drawn>): readonly number[] | null =
   const same = o.name === d.name && o.step === d.step;
   const over = same ? null : book.armsOf?.(o.name, o.step);
   if (!from || over === undefined) return null;
-  return armsMixed(own, from, over, 1 - Math.max(0, d.mix));
+  return armsMixed(own, from, over, 1 - Math.max(0, d.mix), d.ahead && book.arms ? aheadOf(book.arms, d.ahead) : null);
 };
 
 /** Where the two wrists stand under those turns, metres, in the frame of the arms' first bone's parent: [left x, y, z, right x, y, z]. */
@@ -237,117 +389,208 @@ const wristsOf = (arms: Readonly<Arms>, turns: readonly number[]): number[] => {
   return out;
 };
 
+/** A going-over laid out: on each of its drawn steps the share of the new performance (1: it alone) and the step of it drawn, counted from the one the going-over began on. */
+interface Lay {
+  mix: readonly number[];
+  clip: readonly number[];
+  ahead?: "L" | "R";
+  /** Both wrists keep the aim on every step of it. */
+  kept: boolean;
+}
+/** The fifths of B843 (2), the clip on its own step: what a book that does not know the arms draws. */
+const FIFTHS: Lay = (() => {
+  const mix: number[] = [], clip: number[] = [];
+  for (let e = 0; e <= Math.max(BLEND_STEPS, OVER_MOST_STEPS); e++) { mix.push(e >= BLEND_STEPS ? 1 : (e + 1) / (BLEND_STEPS + 1)); clip.push(e); }
+  return { mix, clip, kept: false };
+})();
+
 /**
- * The share of the new performance on step `mixed` of a going-over (0: the step it begins on): the fifths of
- * B843 (2), each held to the wrists' pace where the book knows the arms (WRIST_PACE_M). 1: the performance alone.
- * The whole going-over is laid out first, the same on each of its steps: with a fifth a step at the most; and
- * where a step of that still goes over the pace with nothing of the gap laid off on it (the clip's own step
- * carries what is left of the gap along), again with 2, 3, 4 and 5 fifths a step at the most, so that more of
- * the gap is off before that step. The first lay-out that keeps the pace on every step is taken; with none, the
- * one whose longest step is shortest. A step the clip alone has over the pace is the clip's.
+ * How a going-over is laid out (`Lay`). A book that does not know the arms: the fifths. One that does: the
+ * whole going-over is laid out once (`layOf`), the same on each of its steps, from the pose he comes from and
+ * the performance's steps it goes over to. The clip's step is held only for a performance that is no sip and
+ * no rest.
  */
-const pacedMix = (book: Book, from: Readonly<Drawn>, over: Readonly<Plain>, mixed: number, plainOf: (e: number) => Plain): number => {
-  const fifth = 1 / (BLEND_STEPS + 1);
-  const plainMix = mixed >= BLEND_STEPS ? 1 : (mixed + 1) * fifth;
+const pacedLay = (book: Book, from: Readonly<Drawn>, first: Readonly<Plain>, plainOf: (c: number) => Plain, side?: "L" | "R", lag = 0): Lay => {
   const arms = book.arms;
   const was = arms ? armsOfDrawn(book, from) : null;
-  const first = book.armsOf?.(over.name, over.step) ?? null;
-  if (!arms || !was || !first) return plainMix;
+  if (!arms || !was) return FIFTHS;
   const nows: (readonly number[])[] = [];
-  const names12: string[] = [];
-  for (let e = 0; e < OVER_MOST_STEPS; e++) {
-    const p = plainOf(e);
+  const steps: string[] = [];
+  // One step more than the going-over's most: the step after it, the clip's alone, that the last mixed step must reach.
+  for (let c = 0; c <= OVER_MOST_STEPS + lag; c++) {
+    const p = plainOf(c);
     const now = book.armsOf!(p.name, p.step);
-    if (!now) return plainMix;
+    if (!now) return FIFTHS;
     nows.push(now);
-    names12.push(`${p.name}:${p.step}`);
+    steps.push(`${p.name}:${p.step}`);
   }
   // Laid out once for each going-over: what it comes from and the steps it goes over to say all of it.
-  const key = keyOf(from) + "|" + names12.join(",");
+  const key = (side ?? "") + lag + "|" + keyOf(from) + "|" + steps.join(",");
   let laid = LAID.get(arms)?.get(key);
   if (!laid) {
-    laid = layOf(arms, was, first, nows, fifth);
+    // A clip whose hand the reach takes to his money is never held: its touch is keyed to the clip's own step (`Book.ownStepOf`).
+    const begun = plainOf(lag);
+    const own = begun.as === "PLAYS" ? (book.ownStepOf?.(begun.name, begun.step) ?? null) : null;
+    laid = layOf(arms, was, nows, 1 / (BLEND_STEPS + 1), first.as === "PLAYS" && !book.sipOf?.(first.name) && own === null, side, lag);
     let held = LAID.get(arms);
     if (!held || held.size >= LAID_MOST) LAID.set(arms, (held = new Map()));
     held.set(key, laid);
   }
-  return laid[Math.min(mixed, OVER_MOST_STEPS - 1)]!;
+  return laid;
 };
 /** The layouts already made, by the arms they were made for (a book's own): the same going-over is asked for on every tick it lasts. */
-const LAID = new WeakMap<object, Map<string, number[]>>();
+const LAID = new WeakMap<object, Map<string, Lay>>();
 const LAID_MOST = 4000;
 const keyOf = (d: Readonly<Drawn>): string =>
-  `${d.name}:${d.step}` + (d.from && d.mix !== undefined && d.mix < 1 ? `~${d.mix}~${d.over ? d.over.name + ":" + d.over.step : ""}<${keyOf(d.from)}>` : "");
+  `${d.name}:${d.step}` + (d.arm ? `+${d.arm.side}${d.arm.name}:${d.arm.step}` : "") + (d.from && d.mix !== undefined && d.mix < 1 ? `~${d.mix}${d.ahead ?? ""}~${d.over ? d.over.name + ":" + d.over.step : ""}<${keyOf(d.from)}>` : "");
 
 /**
- * The mixes of a going-over's steps, 0 to OVER_MOST_STEPS - 1, on a ladder of MIX_RUNGS rungs from 0 to 1.
- * Over every way up the ladder (never down; no more than `fifths` fifths a step; all of it on the last step):
- * the ways on which both wrists keep the pace on every step; of those the one that ends soonest; of those the
- * one with the largest mix on each step in turn. Where a fifth a step keeps the pace that is a fifth a step, as
- * it always was. Where no way keeps the pace, with up to a whole a step: the way whose longest step is shortest.
- * A step the clip alone has over the pace is the clip's and counts as no step here.
+ * A going-over's steps, 0 to OVER_MOST_STEPS - 1: the mix of each on a ladder of MIX_RUNGS rungs from 0 to 1
+ * (never down), and the clip's step drawn on each (never back, never ahead of its own). The first drawn step
+ * takes a fifth of the gap at the most (B843 (2), B520 (2): a change is gone over, never cut: tests/men.clips.test.ts);
+ * only where 1 to 3 give no way under that, the three again with any share on the first step. In this order:
+ *  1. the clip on its own step throughout, no more than 1, 2, 3, 4, 5 fifths of the gap a step: the first of
+ *     those under which both wrists keep WRIST_AIM_M on every step; a fifth a step where that keeps it, as it
+ *     always was;
+ *  2. `held`: the clip's step may stand still on a drawn step and take up to CATCH_UP_MOST_STEPS of its steps
+ *     in one later, any share of the gap a step, both wrists within the aim on every step;
+ *  3. the mix by bone (`only`: this alone, with that arm): one arm ahead (`Drawn.ahead`: its bones in the new pose whole from the first step), the
+ *     one whose wrist has the shorter way to go first, the rest of him laid out as in 1 and then, `held`, 2;
+ *  4. no way keeps the aim: the way whose longest step is least, every bone on one share.
+ * Of the ways that pass: the one that ends soonest (the top rung, the clip on its own step); of those the clip
+ * nearest its own step on each drawn step in turn, then the largest mix. On the last step all that is left
+ * goes. A drawn step that takes one step of the clip and is no longer than the clip's own step there is the
+ * clip's (B1472 (3): "where a clip's own step is itself over 60 mm, the bar there is that clip's own step").
  */
-const layOf = (arms: Readonly<Arms>, was: readonly number[], first: readonly number[], nows: readonly (readonly number[])[], fifth: number): number[] => {
-  const E = nows.length, L = MIX_RUNGS;
-  const far2 = (a: readonly number[], b2: readonly number[]): number => Math.max(Math.hypot(a[0]! - b2[0]!, a[1]! - b2[1]!, a[2]! - b2[2]!), Math.hypot(a[3]! - b2[3]!, a[4]! - b2[4]!, a[5]! - b2[5]!));
+const layOf = (arms: Readonly<Arms>, was: readonly number[], nows: readonly (readonly number[])[], fifth: number, held: boolean, only?: "L" | "R", lag = 0): Lay => {
+  // E drawn steps; the clip's steps 0 to C - 1, the first `lag` of them behind its own on the first drawn step.
+  const C = nows.length, E = C - lag, L = MIX_RUNGS, W = L + 1;
+  const farL = (a: readonly number[], b2: readonly number[]): number => Math.hypot(a[0]! - b2[0]!, a[1]! - b2[1]!, a[2]! - b2[2]!);
+  const farR = (a: readonly number[], b2: readonly number[]): number => Math.hypot(a[3]! - b2[3]!, a[4]! - b2[4]!, a[5]! - b2[5]!);
   const w0 = wristsOf(arms, was);
-  const held: (number[] | undefined)[] = new Array(E * (L + 1));
-  const at = (e: number, j: number): number[] => (held[e * (L + 1) + j] ??= wristsOf(arms, j >= L ? nows[e]! : armsMixed(nows[e]!, was, e === 0 ? null : first, 1 - j / L)));
-  const own = nows.map((_, e) => (e === 0 ? 0 : far2(at(e, L), at(e - 1, L))));
-  // the step into rung j of step e from rung i of the step before (i < 0: from where he stood)
-  const step = (e: number, i: number, j: number): number => (own[e]! > WRIST_PACE_M ? 0 : far2(at(e, j), e === 0 ? w0 : at(e - 1, i)));
-  // The way up under a bar `most` on every step, `cap` rungs a step at the most; null where there is none.
-  const way = (most: number, cap: number): number[] | null => {
-    // reach[e][j]: rung j on step e can be come to
-    const reach: boolean[][] = [];
+  let stood: (number[] | undefined)[] = new Array(C * W);
+  let skip: readonly boolean[] | null = null;
+  // The most rungs the first drawn step takes (B843 (2): a fifth of the gap on the step the new performance begins on).
+  let first = L;
+  // the wrists with the clip on its step c and the mix on rung j
+  const at = (c: number, j: number): number[] => (stood[c * W + j] ??= wristsOf(arms, j >= L ? nows[c]! : armsMixed(nows[c]!, was, c === 0 ? null : nows[0]!, 1 - j / L, skip)));
+  // the clip's own step into its step c, each wrist's
+  const ownL = nows.map((_, c) => (c === 0 ? 0 : farL(at(c, L), at(c - 1, L))));
+  const ownR = nows.map((_, c) => (c === 0 ? 0 : farR(at(c, L), at(c - 1, L))));
+  // The step into (clip step c, rung j) from (clip step c0, rung i); c0 < 0: from where he stood. The longer of
+  // the two wrists'; a wrist that goes no further than the clip's own step takes it there counts as no step.
+  const step = (c0: number, i: number, c: number, j: number): number => {
+    const a = at(c, j), b2 = c0 < 0 ? w0 : at(c0, i);
+    let l = farL(a, b2), r = farR(a, b2);
+    if (c0 >= 0 && c === c0 + 1) {
+      if (ownL[c]! > WRIST_AIM_M && l <= ownL[c]!) l = 0;
+      if (ownR[c]! > WRIST_AIM_M && r <= ownR[c]!) r = 0;
+    }
+    return Math.max(l, r);
+  };
+  const at3 = (e: number, c: number, j: number): number => (e * C + c) * W + j;
+  // The way under a bar `most` on every step, `cap` rungs a step at the most; null where there is none.
+  const way = (most: number, cap: number, re: boolean): Lay | null => {
+    const reach = new Uint8Array(E * C * W);
     let end = -1;
     for (let e = 0; e < E && end < 0; e++) {
-      const row = new Array<boolean>(L + 1).fill(false);
       const last = e === E - 1;
-      for (let j = 0; j <= L; j++) {
-        if (last && j < L) continue;
-        if (e === 0) { row[j] = (last || j <= cap) && step(0, -1, j) <= most; continue; }
-        for (let i = last ? 0 : Math.max(0, j - cap); i <= j && !row[j]; i++) if (reach[e - 1]![i] && step(e, i, j) <= most) row[j] = true;
-      }
-      reach.push(row);
-      if (row[L]) end = e;
+      for (let c = re && !last ? Math.max(0, e + lag - HELD_MOST_STEPS) : e + lag; c <= e + lag; c++)
+        for (let j = last ? L : 0; j <= L; j++) {
+          let ok = false;
+          if (e === 0) ok = (last || j <= Math.min(cap, first)) && step(-1, 0, c, j) <= most;
+          else
+            for (let c0 = re ? Math.max(0, c - CATCH_UP_MOST_STEPS) : c - 1; c0 <= Math.min(c, e - 1 + lag) && !ok; c0++)
+              for (let i = last ? 0 : Math.max(0, j - cap); i <= j && !ok; i++) if (reach[at3(e - 1, c0, i)] && step(c0, i, c, j) <= most) ok = true;
+          if (ok) reach[at3(e, c, j)] = 1;
+        }
+      if (reach[at3(e, e + lag, L)]) end = e;
     }
     if (end < 0) return null;
-    // back[e][j]: from rung j on step e the top is come to on step `end`
-    const back: boolean[][] = reach.map(() => new Array<boolean>(L + 1).fill(false));
-    back[end]![L] = true;
+    // back: from this place the end is come to on step `end`
+    const back = new Uint8Array(E * C * W);
+    back[at3(end, end + lag, L)] = 1;
     for (let e = end - 1; e >= 0; e--)
-      for (let i = 0; i <= L; i++) {
-        if (!reach[e]![i]) continue;
-        const top = e + 1 === E - 1 ? L : Math.min(L, i + cap);
-        for (let j = top; j >= i && !back[e]![i]; j--) if (back[e + 1]![j] && step(e + 1, i, j) <= most) back[e]![i] = true;
-      }
-    const out: number[] = [];
-    let i = -1;
+      for (let c = re ? Math.max(0, e + lag - HELD_MOST_STEPS) : e + lag; c <= e + lag; c++)
+        for (let i = 0; i <= L; i++) {
+          if (!reach[at3(e, c, i)]) continue;
+          const top = e + 1 === E - 1 ? L : Math.min(L, i + cap);
+          let ok = false;
+          for (let c1 = re ? c : c + 1; c1 <= Math.min(e + 1 + lag, re ? c + CATCH_UP_MOST_STEPS : c + 1) && !ok; c1++)
+            for (let j = top; j >= i && !ok; j--) if (back[at3(e + 1, c1, j)] && step(c, i, c1, j) <= most) ok = true;
+          if (ok) back[at3(e, c, i)] = 1;
+        }
+    const mix: number[] = [], clip: number[] = [];
+    let pc = -1, pi = 0;
     for (let e = 0; e <= end; e++) {
-      const lastStep = e === E - 1;
-      let pick = -1;
-      for (let j = lastStep ? L : Math.min(L, (i < 0 ? 0 : i) + cap); j >= Math.max(0, i) && pick < 0; j--) if (back[e]![j] && (i < 0 ? step(0, -1, j) <= most : step(e, i, j) <= most)) pick = j;
-      if (pick < 0) return null;
-      out.push(pick / L);
-      i = pick;
+      const top = e === E - 1 ? L : e === 0 ? Math.min(cap, first) : Math.min(L, pi + cap);
+      let got = false;
+      for (let c = e === 0 ? lag : Math.min(e + lag, re ? pc + CATCH_UP_MOST_STEPS : pc + 1); c >= (e === 0 ? (re ? Math.max(0, lag - HELD_MOST_STEPS) : lag) : re ? pc : pc + 1) && !got; c--)
+        for (let j = top; j >= pi && !got; j--)
+          if (back[at3(e, c, j)] && step(pc, pi, c, j) <= most) {
+            mix.push(j / L);
+            clip.push(c);
+            pc = c;
+            pi = j;
+            got = true;
+          }
+      if (!got) return null;
     }
-    while (out.length < E) out.push(1);
-    return out;
+    for (let e = end + 1; e < E; e++) { mix.push(1); clip.push(e + lag); }
+    return { mix, clip, kept: most <= WRIST_AIM_M };
   };
   const rungsAFifth = Math.round(fifth * L);
-  for (let fifths = 1; fifths * rungsAFifth <= L; fifths++) {
-    const w = way(WRIST_PACE_M, fifths * rungsAFifth);
-    if (w) return w;
+  const tried = (re: boolean): Lay | null => {
+    if (re || lag > 0) return way(WRIST_AIM_M, L, true);
+    for (let fifths = 1; fifths * rungsAFifth <= L; fifths++) {
+      const w = way(WRIST_AIM_M, fifths * rungsAFifth, false);
+      if (w) return w;
+    }
+    return null;
+  };
+  // The mix by bone: one arm ahead, the one whose wrist has the shorter way to go first.
+  const gapL = farL(w0, at(0, L)), gapR = farR(w0, at(0, L));
+  const all = stood;
+  // First with a fifth of the gap on the first step, as a going-over always began; then with any share on it.
+  for (const rungs of [rungsAFifth, L]) {
+    first = rungs;
+    for (const re of only ? [] : held ? [false, true] : [false]) {
+      const w = tried(re);
+      if (w) return w;
+    }
+    for (const side of only ? [only] : gapL <= gapR ? (["L", "R"] as const) : (["R", "L"] as const)) {
+      skip = aheadOf(arms, side);
+      stood = new Array(E * W);
+      for (const re of held ? [false, true] : [false]) {
+        const w = tried(re);
+        if (w) return { ...w, ahead: side };
+      }
+    }
+    skip = null;
+    stood = all;
   }
-  // No way keeps the pace: the least longest step over every way (worst[j]: the least of it on the way to rung j).
-  let worst = new Array<number>(L + 1).fill(0).map((_, j) => step(0, -1, j));
+  if (lag > 0) return { mix: nows.slice(lag).map(() => 1), clip: nows.slice(lag).map((_, e) => e + lag), kept: false };
+  // No way keeps the aim: the least longest step over every way (worst: the least of it on the way to each place).
+  let worst = new Float64Array(E * W).fill(Infinity);
+  for (let j = 0; j <= Math.min(L, first); j++) worst[j] = step(-1, 0, 0, j);
   for (let e = 1; e < E; e++) {
-    const next = new Array<number>(L + 1).fill(Infinity);
-    for (let j = e === E - 1 ? L : 0; j <= L; j++) for (let i = 0; i <= j; i++) next[j] = Math.min(next[j]!, Math.max(worst[i]!, step(e, i, j)));
+    const next = new Float64Array(E * W).fill(Infinity);
+    const last = e === E - 1;
+    for (let c = held && !last ? Math.max(0, e - HELD_MOST_STEPS) : e; c <= e; c++)
+      for (let j = last ? L : 0; j <= L; j++) {
+        let best = Infinity;
+        for (let c0 = held ? Math.max(0, c - CATCH_UP_MOST_STEPS) : c - 1; c0 <= Math.min(c, e - 1); c0++)
+          for (let i = 0; i <= j; i++) {
+            const w = worst[c0 * W + i]!;
+            if (w >= best) continue;
+            const m = Math.max(w, step(c0, i, c, j));
+            if (m < best) best = m;
+          }
+        next[c * W + j] = best;
+      }
     worst = next;
   }
-  return way(worst[L]! + 1e-9, L) ?? nows.map((_, e) => (e >= BLEND_STEPS ? 1 : (e + 1) * fifth));
+  return way(worst[(E - 1) * W + L]! + 1e-9, L, held) ?? FIFTHS;
 };
 
 /**
@@ -361,9 +604,13 @@ export const enteredAt = (book: Book, s: Readonly<ManState>, k: number, names: R
   const prev = history[0];
   if (!prev) return null;
   const from = at(prev, 1, s.actionSince - k);
-  const row = !from.from && from.as === "PLAYS" ? (book.sipOf?.(from.name) ?? null) : null;
+  const row = from.as === "PLAYS" ? (book.sipOf?.(from.name) ?? null) : null;
   const home = row ? homeOf(row, from.step, startOf(s)) : null;
-  if (home && home.length > 0) return { step: home.length, before: { name: from.name, step: home[home.length - 1]!, as: "PLAYS" } };
+  if (home && home.length > 0) {
+    const start = startOf(s);
+    const way = homeward(book, from, home, (e) => plainAt(book, start, s.actionSince + e * k, k, names));
+    return { step: home.length, before: way.at(home.length - 1) };
+  }
   return { step: 0, before: from };
 };
 

@@ -3,6 +3,7 @@
 import type { ManState } from "../../../core/world";
 import { ACTIONS, LOOK_ACTIONS, LOOK_VARIANTS } from "../../sal/puppet/actions";
 import { clipStepsOf, drawnAt, enteredAt, type Book, type Drawn } from "../../men/drawn";
+import { PUSH_STEPS } from "../../men/pushsteps";
 import type { SipRow } from "../../men/sip";
 import table from "./seconds.json";
 import arms from "./arms.json";
@@ -144,6 +145,13 @@ export const BOOK: Book = {
   sipOf: (name) => SIPS[name] ?? null,
   arms: arms.chain,
   armsOf: (name, step) => ARMS(name, step),
+  ownStepOf: (name, step) => {
+    for (const [touch, letGo] of PUSH_STEPS[name] ?? []) {
+      if (step <= touch) return touch;
+      if (step <= letGo) return step;
+    }
+    return null;
+  },
 };
 
 /** What is drawn: a performance at a step, and for the first steps after a change the pose he was in, mixed under it (`from`, `mix`). */
