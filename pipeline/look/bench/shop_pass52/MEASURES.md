@@ -2437,3 +2437,11 @@ TABLE'S FULL stay undrawn: each shows for 3 s after an order leaves the line, wh
 - MEASURED on the uncommitted tree: tsc 0; tests/shop.print, shop.card-layout and shop.draw3d 42 of 42, no expected failure left in shop.print. The shop's whole run, the night files and the talk files are next, on a clean scratch.
 - The new stills go to pipeline/look/bench/shop_pass63/ (nothing in shop_pass62 is rewritten).
 - Free disk 4,824 MB.
+
+## 3:40 PM MT, Dec 6 — B1845 taken; a local commit read on a scratch, one row red, not pushed
+
+- STATED by the lead (B1845): the name on every grid tile is taken back (kit/13-SHOP.md line 31 stands), the strike is one pen line from the old figure's lower left to its upper right, no thicker than half a digit's stroke; two faces are bundled; the nought goes back to a digit.
+- Built in a local commit 9d8902e130a0392298e712be5d58474bc88330d2 (NOT pushed): no name row in the grid, the picture over the tile's whole place above the price (nominal 80.1 canvas px, drawn height 60.0; was 49.4 and 37.1 with the names; MEASURED by arithmetic from the drawer's numbers), the one-line strike (MEASURED by the row 0.37 of a digit's stroke in the grid, 0.39 on the opened tile), the still tool waits out the caption's plate.
+- MEASURED on the scratch 9552f203a0b14454af77e73c6836e2b5b2f1e9f8 (7a3d739b + that commit), clean tree: tsc 0; the shop's files 673 of 674, 253.37 s, ONE RED: tests/shop.flow3d "runs the full lifecycle" expected the drawn texts to include '$50' and the commit types the nought as a capital O ('$5O'). The row is right and the commit is wrong against B1845 (6) (the nought goes back to a digit), so the commit is not pushed as it is. The night files and the talk files were stopped by me once the red was read; no count from them.
+- Mend under way in a third tree: the two bundled faces (Lekton Bold, SIL OFL 1.1, 113,684 bytes; Permanent Marker Regular, Apache 2.0, 74,632 bytes; each licence's text beside it in src/shop/type/), the card's first draw waiting for both, the nought typed as a digit again. Rows first.
+- Free disk 3,526 MB.
