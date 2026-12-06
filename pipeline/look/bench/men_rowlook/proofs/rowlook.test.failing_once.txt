@@ -1,0 +1,19 @@
+MEASURED the table's round: 43200 cases (3 men x who spoke before x 2 first ticks x rows of 121 to 720 ticks x 4 places of the step), 0 off the bar; the shortest stay on one before a change 68 ticks
+MEASURED the glance: 964 cases, 0 off the bar; the shortest longest-glance inside the first 120 ticks 40 ticks (the glance is 40); the latest first glance begins on tick 43
+MEASURED (b): 12 rows said to you (A1.10, A1.11, A3.02, A3.07, B3.07, B5.04, B6.06, B7.01, B2.04, B3.01, B3.09, B5.07), 11 off the bar of 60%; the least share on the seat 0%
+MEASURED (c): 10 rows said to the table (A1.06, A2.01, A2.07, A4.09, A9.16, A10.39, A6.11, A6.27, A6.43, A6.63), 8 off the bar; the largest share on a thing 100%
+MEASURED (d): 6 rows of Sal's begun inside a shuffle (A1.10 to you, A1.11 to you, A3.02 to you, A4.03 to Donnie, B2.12 to Donnie, C11.15 to Donnie), 6 off the bar of 30 ticks; the shortest longest-glance 0 ticks
+MEASURED B1520 (4): 9 laugh rows said (F1.03 Sal to Donnie (40 ticks after A6.08 began): table/idle table/laugh glass/idle; F1.04 Sal to Donnie (40 ticks after A6.08 began): Donnie/idle Donnie/laugh glass/idle; F1.31 Donnie to Sal (59 ticks after A1.01 began): glass/idle glass/laugh You/idle; F1.32 Donnie to Sal (59 ticks after A1.01 began): Sal/idle Sal/laugh Vince/idle; F1.33 Donnie to Sal (59 ticks after A1.01 began): table/idle table/laugh You/idle; F1.34 Donnie to Sal (59 ticks after A1.01 began): You/laugh pot/idle; F1.35 Donnie to Sal (59 ticks after A1.01 began): Sal/idle Sal/laugh Vince/idle; D1.r01 Sal to Donnie (40 ticks after A6.08 began): Donnie/idle Donnie/laugh table/idle; D1.r03 Sal to Donnie (40 ticks after A6.08 began): deck/idle deck/laugh), 9 off
+     × (b) a row said to you with the body idle: the look is on the seat in at least 60 percent of its ticks, and a happening of the game does not take it 2161ms
+     × (c) a row said to the table with the body idle, longer than 120 ticks: the look visits the seat and another man, a thing in at most 40 percent of its ticks 634ms
+     × (d) a row said to you or to a man while he shuffles: one glance of at least 30 ticks at that one inside the row's first 120 ticks 425ms
+     × B1520 (4): on every laugh row the tree can play the speaking man's look stands on the one of B1520 (2) from the first step to the last 770ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ …(11) ] to deeply equal []
+    201|     console.log(`MEASURED (b): ${rows.length} rows said to you (${rows…
+AssertionError: expected [ …(8) ] to deeply equal []
+    218|     console.log(`MEASURED (c): ${rows.length} rows said to the table (…
+AssertionError: expected [ …(6) ] to deeply equal []
+AssertionError: expected [ …(9) ] to deeply equal []
+    273|     console.log(`MEASURED B1520 (4): ${rows.length} laugh rows said ($…
+      Tests  4 failed | 6 passed (10)
