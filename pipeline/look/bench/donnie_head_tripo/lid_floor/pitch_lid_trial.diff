@@ -1,0 +1,15 @@
+diff --git a/src/faces/face.ts b/src/faces/face.ts
+index 346602dff..ca0e58ea2 100644
+--- a/src/faces/face.ts
++++ b/src/faces/face.ts
+@@ -75,7 +75,9 @@ export const faceAt = (input: FaceInput): Face => {
+   }
+   // B1151 (3): Per-man laugh-shake lid floor flag from live.ts (no man's name in face.ts).
+   const lidPitch = laughSoundActive && !LAUGH_SHAKE_PITCH_LID_BY_MAN[man] ? pitch - headPitch : pitch;
+-  const pitchLid = lidPitch > 0 ? Math.min(PITCH_LID_MAX, lidPitch * PITCH_LID_PER_RAD) : 0;
++  // B1575 (trial): the dip's floor shrinks as the eyes' own look down grows, since eyeLookDown already carries the lids down with the ball.
++  const lookDown = Math.min(1, Math.max(eyeLook["eyeLookDownLeft"] ?? 0, eyeLook["eyeLookDownRight"] ?? 0));
++  const pitchLid = lidPitch > 0 ? Math.min(PITCH_LID_MAX, lidPitch * PITCH_LID_PER_RAD) * (1 - lookDown) : 0;
+ 
+   // Lids. A blink always goes through, downward head pitch carries the upper lids with the dip (combined by the largest with blinks and laugh lids), and a wide eye gives way to a blink.
+   const lidFloor = Math.max(blink, pitchLid);
