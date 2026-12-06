@@ -41,8 +41,11 @@ export interface RestAhead {
   atRest: boolean;
   /** Where it lies at the end: "table", or "floor" and the rest of Thing.where. */
   where: string;
+  /** The rule that sent it on by a way (letgo.ts, `data.letGoRule`; the lead's B1865, 2), the last when there were more; null when none did. */
+  rule: string | null;
 }
 
+const ruleOf = (t: { data: Record<string, unknown> }): string | null => (typeof t.data.letGoRule === "string" ? t.data.letGoRule : null);
 const onAWay = (data: Record<string, unknown>): boolean => data.path === true || GO_WAY_KEYS.some((key) => key in data);
 
 /**
@@ -67,7 +70,7 @@ export const restOfLetGo = (things: ThingsSlice, id: string, from: Vec3, v: Vec3
     still = t.p[0] === was[0] && t.p[1] === was[1] && t.p[2] === was[2] ? still + 1 : 0;
     // A thing of letgo.ts is at rest when the rule of the rest has let it stay (its mark is taken off) or it is off the table; any other when it has stood still.
     const marked = t.data.letGo === true && t.where === "table";
-    if (!onAWay(t.data) && !marked && (t.asleep || still >= REST_AHEAD.stillTicks) && still >= 1) return { at: [t.p[0], t.p[1], t.p[2]], flew, ticks: i + 1, atRest: true, where: t.where };
+    if (!onAWay(t.data) && !marked && (t.asleep || still >= REST_AHEAD.stillTicks) && still >= 1) return { at: [t.p[0], t.p[1], t.p[2]], flew, ticks: i + 1, atRest: true, where: t.where, rule: ruleOf(t) };
   }
-  return { at: [t.p[0], t.p[1], t.p[2]], flew, ticks: REST_AHEAD.mostTicks, atRest: false, where: t.where };
+  return { at: [t.p[0], t.p[1], t.p[2]], flew, ticks: REST_AHEAD.mostTicks, atRest: false, where: t.where, rule: ruleOf(t) };
 };

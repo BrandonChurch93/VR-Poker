@@ -170,8 +170,10 @@ const dropAs = (t: Thing, v: Vec3, w: Vec3) => {
  * True when the thing, let go with this speed and stepped alone, comes to lie on the felt, its middle was over
  * the table all the way (the felt, or the rail, from which it slips onto the felt as before) and it was off
  * every standing thing all the way.
+ * Said by name (the lead's B1865, 2, Dec 6, 2026: "the let-go's result carries the name of the rule that sends a
+ * thing home"): null when it flies clear, else the rule that does not let it fall with this speed.
  */
-const fliesClear = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, st: readonly Standing[], clock: ClockNumbers): boolean => {
+const whyNoFall = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, st: readonly Standing[], clock: ClockNumbers): string | null => {
   const copy: Thing = { ...t, p: [t.p[0], t.p[1], t.p[2]], q: [t.q[0], t.q[1], t.q[2], t.q[3]], v: [0, 0, 0], w: [0, 0, 0], data: { ...t.data }, heldBy: null };
   dropAs(copy, v, w);
   const list = things.list.map((g) => (g === t ? copy : g));
@@ -184,35 +186,47 @@ const fliesClear = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, st: readonl
     ? things.list.filter((g) => g && g !== t && hasKind(g.kind) && isFlat(g) && standsYet(g)).map((g) => ({ r: reachOf(g), g, poly: footprintOf(g), top: g.p[1] + halfOf(g) }))
     : [];
   const laid = (): Thing => ghostAt(copy, [copy.p[0], copy.p[2]], qLying(yawOf(copy.q)));
-  const clear = (atRest = false): boolean => {
+  const mm = `${LET_GO.standClearM * 1000} mm`;
+  const clear = (atRest = false): string | null => {
     const r = flat ? Math.max(reachOf(copy), reachOf(laid())) : reachOf(copy);
     const under = copy.p[1] - halfTallOf(copy);
     // At rest the whole of it lies on the felt: a round thing by its circle, a card by its own outline (the rail's slip leaves its far corners at the felt's edge).
     const whole = (): boolean => (flat ? footprintOf(copy).every((p) => Math.hypot(p[0], p[1]) <= TABLE.feltRadius + 1e-6) : onFelt(copy.p[0], copy.p[2], r));
-    if (atRest ? !whole() : Math.hypot(copy.p[0], copy.p[2]) > TABLE.radius - LET_GO.edgeM) return false;
+    if (atRest ? !whole() : Math.hypot(copy.p[0], copy.p[2]) > TABLE.radius - LET_GO.edgeM) return atRest ? "it would not lie wholly on the felt" : "its middle would leave the table";
     let mine: Flat[][] | null = null;
     if (!flat) {
-      if (clearanceAt(st, copy.p[0], copy.p[2], r, under) < LET_GO.standClearM) return false;
+      if (clearanceAt(st, copy.p[0], copy.p[2], r, under) < LET_GO.standClearM) {
+        // Which one: read only now that the fall is refused.
+        let which = "";
+        let least = Infinity;
+        for (const g of st) {
+          if (under >= g.top - 1e-6) continue;
+          const d = gapBetween(g.poly, [[copy.p[0], copy.p[2]], [copy.p[0] + 1e-7, copy.p[2]], [copy.p[0], copy.p[2] + 1e-7]]) - r;
+          if (d < least) { least = d; which = g.id; }
+        }
+        return `its circle would come within ${mm} of ${which}, which stands`;
+      }
     } else {
       // A card is long: off the standing things by its own outline (as it is turned and as it will lie), not by its circle.
       for (const g of st) {
         if (under >= g.top - 1e-6 || Math.hypot(copy.p[0] - g.x, copy.p[2] - g.z) - g.r - r >= LET_GO.standClearM) continue;
         mine ??= [footprintOf(copy), footprintOf(laid())];
-        if (gapBetween(mine[0], g.poly) < LET_GO.standClearM || gapBetween(mine[1], g.poly) < LET_GO.standClearM) return false;
+        if (gapBetween(mine[0], g.poly) < LET_GO.standClearM || gapBetween(mine[1], g.poly) < LET_GO.standClearM) return `its outline would come within ${mm} of ${g.id}, which stands`;
       }
     }
     for (const l of lying) {
       if (under >= l.top - 1e-6 || Math.hypot(copy.p[0] - l.g.p[0], copy.p[2] - l.g.p[2]) > r + l.r) continue;
       mine ??= [footprintOf(copy), footprintOf(laid())];
-      if (gapBetween(mine[0], l.poly) <= 0 || gapBetween(mine[1], l.poly) <= 0) return false;
+      if (gapBetween(mine[0], l.poly) <= 0 || gapBetween(mine[1], l.poly) <= 0) return `it would come down over ${l.g.id}, which lies`;
     }
-    return true;
+    return null;
   };
   for (let n = 0; n < LET_GO.mostTicks; n++) {
-    if (!clear()) return false;
-    if (stepAlone(list, copy, clock)) return clear(true) && copy.where === "table";
+    const why = clear();
+    if (why !== null) return why;
+    if (stepAlone(list, copy, clock)) return clear(true) ?? (copy.where === "table" ? null : "it would not come to lie on the table");
   }
-  return false;
+  return `it would not lie within ${LET_GO.mostTicks} ticks`;
 };
 
 // ---- a computed way: a line of points, eased, by the thing's own count ----
@@ -417,6 +431,20 @@ export const liesFree = (list: readonly Thing[], t: Thing): boolean => {
   for (const p of poly) if (Math.hypot(p[0], p[1]) > TABLE.feltRadius + 1e-6) return false;
   return leastGapTo(poly, [t.p[0], t.p[2]], reachOf(t), blockersOf(list, false, new Set([t.id])), LANDING.clearM - 1e-6) >= LANDING.clearM - 1e-6;
 };
+/** The same reading by name (B1865, 2): null when `t` may stay as it lies, else what it lies on, off or too near. Read only when a thing is sent on. */
+export const whyNotFree = (list: readonly Thing[], t: Thing): string | null => {
+  if (liesFree(list, t)) return null;
+  if (groundAt(t.p[0], t.p[2]).name !== "felt") return `its middle lies on the ${groundAt(t.p[0], t.p[2]).name}`;
+  const poly = footprintOf(t);
+  for (const p of poly) if (Math.hypot(p[0], p[1]) > TABLE.feltRadius + 1e-6) return "a corner of it lies off the felt";
+  let what = "";
+  let least = Infinity;
+  for (const b of blockersOf(list, false, new Set([t.id]))) {
+    const g = gapBetween(poly, b.poly);
+    if (g < least) { least = g; what = b.what; }
+  }
+  return `it lies ${(least * 1000).toFixed(1)} mm from ${what}, under ${LANDING.clearM * 1000} mm`;
+};
 /**
  * FOR THE CALL THAT SAYS WHERE A THING IS LAID (queries.ts, freePlaceNear; the lead's B1658 (1), Dec 6, 2026:
  * "for the five let-go things the call answers only a place where the let-go lets the thing stay"). A reading
@@ -451,7 +479,7 @@ export const letGoShortAt = (list: readonly Thing[], t: Thing, roomM = 0, ready?
   const want = LANDING.clearM + roomM - 1e-6;
   // AS ITS FALL READS IT (the lead's B1849, 2, Dec 6, 2026: "every place it answers is a place the let-go
   // takes"): a thing that is not flat is let fall only where its circle is on the felt, LET_GO.edgeM inside
-  // the edge, and LET_GO.standClearM off every standing thing (letGo, fliesClear; the glass's way down reads
+  // the edge, and LET_GO.standClearM off every standing thing (letGo, whyNoFall; the glass's way down reads
   // the same). That is read here on both sides of the player's line. MEASURED before this: the keys asked
   // (-0.44, -0.11) were answered (-0.4660, -0.0650), past his line, 89.4 mm from Vince's glass; let go still
   // over it they went home, 275.7 mm away.
@@ -1177,20 +1205,25 @@ export const letGo = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, home: Hom
   if (!isLetGoThing(t)) return false;
   t.data.letGo = true;
   t.data.letGoTries = 0;
+  if ("letGoRule" in t.data) delete t.data.letGoRule;
   if (t.kind === "glass") {
     glassDown(things, t);
     return true;
   }
   const st = standingOf(things.list, t);
   const most = clampVelocity(v, SIM.letGoSpeed);
+  // Why the last share, a fall with no speed, is not let fall: the rule that sends it home (B1865, 2).
+  let why: string | null = null;
   for (const share of LET_GO.shares) {
     const tryV: Vec3 = [most[0] * share, most[1] * share, most[2] * share];
     const tryW: Vec3 = [w[0] * share, w[1] * share, w[2] * share];
-    if (!fliesClear(things, t, tryV, tryW, st, clock)) continue;
+    why = whyNoFall(things, t, tryV, tryW, st, clock);
+    if (why !== null) continue;
     dropAs(t, tryV, tryW);
     return true;
   }
   // No speed keeps it on the felt and off what stands there: it goes to its home, over what stands between.
+  t.data.letGoRule = `no fall is let: let go with no speed, ${why}`;
   const goal = goalOf(things.list, t, home);
   if (!goal) {
     dropAs(t, [0, 0, 0], [0, 0, 0]);
@@ -1257,6 +1290,7 @@ export const stepLetGoRest = (things: ThingsSlice, homeOf: (things: ThingsSlice,
     const goal = goalOf(things.list, t, home);
     if (!goal) { forget(t); continue; }
     t.data.letGoTries = tries + 1;
+    t.data.letGoRule = refused ? "the game refused it past the player's line" : `it may not stay where it lay: ${whyNotFree(things.list, t) ?? "it lies free"}`;
     went.push(t.id);
     const list = things.list;
     if (isFlat(t)) {
