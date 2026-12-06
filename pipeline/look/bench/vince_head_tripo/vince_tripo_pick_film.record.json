@@ -1,11 +1,11 @@
 {
  "picture": "pipeline/look/bench/vince_head_tripo/vince_tripo_pick_film.jpg",
- "commit": "44ac8a81c57b3b298992ea63555185617be52a49",
+ "commit": "900bb6f76abcf87c885651fdfe3a3539edb7ab4e",
  "changes": "zero +changes",
  "tier": "film",
  "headMirrored": false,
  "columns": [
-  "the build of 69630091bb06e33dc0b050d79c8a116b0513a076",
+  "the build of 6b10815d23da6450f8be179ca958d9f2f399fb79",
   "the build of this commit",
   "F2's cell, scaled by the eyes' distance (0.6064 mm a pixel)"
  ],
@@ -62,48 +62,6 @@
      "thePageNamesVinceInOwnThing": false,
      "laid": true,
      "movedFromItsRestMm": [
-      8.88,
-      -15.99,
-      -18.53
-     ]
-    },
-    "rest": {
-     "asked": "file",
-     "thePageNamesVinceInOwnThing": false,
-     "laid": true,
-     "movedFromItsRestMm": [
-      1.14,
-      3,
-      -0.8
-     ]
-    },
-    "scowl": {
-     "asked": "file",
-     "thePageNamesVinceInOwnThing": false,
-     "laid": true,
-     "movedFromItsRestMm": [
-      2.58,
-      8.71,
-      5.54
-     ]
-    },
-    "sideEye": {
-     "asked": "file",
-     "thePageNamesVinceInOwnThing": false,
-     "laid": true,
-     "movedFromItsRestMm": [
-      2.95,
-      6.77,
-      -0.7
-     ]
-    }
-   },
-   "shell": {
-    "laugh": {
-     "asked": "file",
-     "thePageNamesVinceInOwnThing": false,
-     "laid": true,
-     "movedFromItsRestMm": [
       9.03,
       -18.07,
       -18.57
@@ -136,6 +94,48 @@
      "movedFromItsRestMm": [
       2.66,
       5.5,
+      0.16
+     ]
+    }
+   },
+   "shell": {
+    "laugh": {
+     "asked": "file",
+     "thePageNamesVinceInOwnThing": false,
+     "laid": true,
+     "movedFromItsRestMm": [
+      9.03,
+      -18.07,
+      -18.57
+     ]
+    },
+    "rest": {
+     "asked": "file",
+     "thePageNamesVinceInOwnThing": false,
+     "laid": true,
+     "movedFromItsRestMm": [
+      0.93,
+      2.1,
+      -0.86
+     ]
+    },
+    "scowl": {
+     "asked": "file",
+     "thePageNamesVinceInOwnThing": false,
+     "laid": true,
+     "movedFromItsRestMm": [
+      2.94,
+      8.98,
+      6.41
+     ]
+    },
+    "sideEye": {
+     "asked": "file",
+     "thePageNamesVinceInOwnThing": false,
+     "laid": true,
+     "movedFromItsRestMm": [
+      2.66,
+      5.51,
       0.16
      ]
     }

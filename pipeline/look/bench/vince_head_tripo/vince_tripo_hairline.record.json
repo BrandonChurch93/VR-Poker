@@ -1,0 +1,187 @@
+{
+ "picture": "pipeline/look/bench/vince_head_tripo/vince_tripo_hairline.jpg",
+ "commit": "900bb6f76abcf87c885651fdfe3a3539edb7ab4e",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "rows": [
+  "rough",
+  "film"
+ ],
+ "columns": [
+  "the build of 6b10815d23da6450f8be179ca958d9f2f399fb79",
+  "the build of this commit"
+ ],
+ "face": "rest (pipeline/heads/vince/presets.json)",
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimInHeadM": [
+   0.0017,
+   0.125,
+   -0.007
+  ],
+  "fovDeg": 8.37,
+  "follows": true,
+  "turn": {
+   "yawDeg": -30,
+   "neckShare": 0.4
+  }
+ },
+ "laugh": {
+  "startTick": null,
+  "noTickRuns": true,
+  "weights": "fixed, set on the head as given",
+  "blinkStandsInIt": false,
+  "dart": 0,
+  "note": "no laugh is drawn on the sheet; the laugh at jawOpen 0.50 is drawn for the count below only"
+ },
+ "whatDiffersBetweenTheTwoBuildsStillByStill": {
+  "rough.rest.hair6x": {
+   "pixelsThatDifferByOver8Levels": 60125,
+   "ofPixels": 921600,
+   "theLargestDifference": 240,
+   "theirBoxPx": [
+    0,
+    191,
+    959,
+    956
+   ]
+  },
+  "rough.rest.seat3x": {
+   "pixelsThatDifferByOver8Levels": 13673,
+   "ofPixels": 921600,
+   "theLargestDifference": 180,
+   "theirBoxPx": [
+    59,
+    0,
+    769,
+    858
+   ]
+  },
+  "rough.laugh.seat3x": {
+   "pixelsThatDifferByOver8Levels": 16013,
+   "ofPixels": 921600,
+   "theLargestDifference": 240,
+   "theirBoxPx": [
+    59,
+    0,
+    769,
+    751
+   ]
+  },
+  "film.rest.hair6x": {
+   "pixelsThatDifferByOver8Levels": 64075,
+   "ofPixels": 921600,
+   "theLargestDifference": 229,
+   "theirBoxPx": [
+    0,
+    183,
+    959,
+    959
+   ]
+  },
+  "film.rest.seat3x": {
+   "pixelsThatDifferByOver8Levels": 19438,
+   "ofPixels": 921600,
+   "theLargestDifference": 216,
+   "theirBoxPx": [
+    58,
+    0,
+    770,
+    859
+   ]
+  },
+  "film.laugh.seat3x": {
+   "pixelsThatDifferByOver8Levels": 21260,
+   "ofPixels": 921600,
+   "theLargestDifference": 216,
+   "theirBoxPx": [
+    58,
+    0,
+    770,
+    912
+   ]
+  }
+ },
+ "files": {
+  "before": {
+   "film": {
+    "bytes": 9762784
+   },
+   "rough": {
+    "bytes": 3456592
+   }
+  },
+  "shell": {
+   "film": {
+    "bytes": 9983084
+   },
+   "rough": {
+    "bytes": 3517756
+   }
+  }
+ },
+ "theHairlinesRowsAsBuilt": {
+  "triangles": 40,
+  "chartsOfTheirOwn": 5,
+  "chartPoints": 46,
+  "areaMm2": 2772.5,
+  "shareOfATrianglesAreaKeptByItsChartsLaying": {
+   "least": 0.896,
+   "middle": 0.976
+  },
+  "packings": [
+   {
+    "pointsLargerBy": 1.0,
+    "texelsAMm2": {
+     "least": 3.7,
+     "middle": 4.0,
+     "most": 4.11
+    }
+   },
+   {
+    "pointsLargerBy": 1.0248,
+    "texelsAMm2": {
+     "least": 3.5,
+     "middle": 3.79,
+     "most": 3.95
+    }
+   },
+   {
+    "pointsLargerBy": 1.0794,
+    "texelsAMm2": {
+     "least": 4.27,
+     "middle": 4.56,
+     "most": 4.75
+    }
+   },
+   {
+    "pointsLargerBy": 1.0359,
+    "texelsAMm2": {
+     "least": 3.97,
+     "middle": 4.28,
+     "most": 4.44
+    }
+   }
+  ],
+  "texels": 11845
+ },
+ "theHeadsCommitDrawnOn": "219d1e6a6b835260377af4b50bfacf0501b19f73",
+ "game": {
+  "scratchWorktreeCommit": "219d1e6a6b835260377af4b50bfacf0501b19f73",
+  "scratchWorktreeChanged": [
+   "M public/assets/men/vince-head.film.glb",
+   " M public/assets/men/vince-head.rough.glb",
+   " M src/capture/api.ts"
+  ],
+  "note": "the scratch worktree is the joined game with this bench tool added (src/world/bench/holes.mjs, copied there from pipeline/heads/vince/tripo/holes.mjs of this commit) and the head's two files replaced by each build's in turn; the shapes are set on the head as given; no tick runs and no blink of the game's is drawn",
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ]
+ }
+}
