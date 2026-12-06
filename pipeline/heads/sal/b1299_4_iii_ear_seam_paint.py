@@ -10,9 +10,10 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+import sys
 REPO = Path("/home/user/workspace/VR-Poker")
 FILM_GLB = REPO / "public/models/sal/sal-head.film.glb"
-EAR_DIR = Path("/home/user/.perplexity/attachments/b33e6e5fff82484ab1f4b12f0492412f")
+EAR_DIR = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/home/user/.perplexity/attachments/b33e6e5fff82484ab1f4b12f0492412f")
 EAR_NPZ = EAR_DIR / "sal_ears.film.his.npz"
 
 DTYPE_MAP = {5120: np.int8, 5121: np.uint8, 5122: np.int16, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
