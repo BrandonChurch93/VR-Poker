@@ -1,0 +1,64 @@
+Sat Dec  5 21:58:43 MST 2026
+8f6ed08f8507d67badec8abbc4c2cd44fc87f42a
+tree: scratch 8f6ed08f (rough-bodies e2b74020 + the heads' e8f72fa8 + the holds' 8a27c3bc), its lips.measured.json made again by its own reader on its own files; the test file alone added
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.sipaim.test.ts > Donnie's sip is aimed at the lips' point at build (B1266, B1270 (2)) > Donnie, rough: the rim's lowest point comes within 6 mm of the lips' point of the holds' file, at a tilt of 60 degrees or under
+MEASURED Donnie rough donnie.action.sip.1 (the file's own steps): the rim's lowest point at its nearest 88.7 mm from the lips' point of this tree's lips.measured.json (NO RECORD of the build; step 15), tilt there 65.6 degrees, the most over the held steps 65.6; 88.7 mm from the lips' point of this tree's lips.measured.json (head 81966efde0cf)
+
+stdout | tests/men.sipaim.test.ts > Donnie's sip is aimed at the lips' point at build (B1266, B1270 (2)) > Donnie, film: the rim's lowest point comes within 6 mm of the lips' point of the holds' file, at a tilt of 60 degrees or under
+MEASURED Donnie film donnie.action.sip.1 (the file's own steps): the rim's lowest point at its nearest 88.8 mm from the lips' point of this tree's lips.measured.json (NO RECORD of the build; step 15), tilt there 65.6 degrees, the most over the held steps 65.6; 88.8 mm from the lips' point of this tree's lips.measured.json (head 5b5ab4d289ee)
+
+ ❯  unit  tests/men.sipaim.test.ts (4 tests | 4 failed) 196ms
+     × the right hand of glass_sip is told by the rim and carries no written place or turn 10ms
+     × the build's standing glass is the game's, 0.5 mm or nearer 1ms
+     × Donnie, rough: the rim's lowest point comes within 6 mm of the lips' point of the holds' file, at a tilt of 60 degrees or under 98ms
+     × Donnie, film: the rim's lowest point comes within 6 mm of the lips' point of the holds' file, at a tilt of 60 degrees or under 85ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/men.sipaim.test.ts > Donnie's sip is aimed at the lips' point at build (B1266, B1270 (2)) > the right hand of glass_sip is told by the rim and carries no written place or turn
+AssertionError: glass_sip R.rim: expected undefined to be defined
+ ❯ tests/men.sipaim.test.ts:82:41
+     80|   it("the right hand of glass_sip is told by the rim and carries no wr…
+     81|     const hand = actions.poses.glass_sip!.R;
+     82|     expect(hand.rim, "glass_sip R.rim").toBeDefined();
+       |                                         ^
+     83|     expect(hand.at, "glass_sip R.at").toBeUndefined();
+     84|     expect(hand.dir, "glass_sip R.dir").toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL   unit  tests/men.sipaim.test.ts > Donnie's sip is aimed at the lips' point at build (B1266, B1270 (2)) > the build's standing glass is the game's, 0.5 mm or nearer
+AssertionError: expected undefined to be defined
+ ❯ tests/men.sipaim.test.ts:92:17
+     90|   it(`the build's standing glass is the game's, ${SAME_MM} mm or neare…
+     91|     const rim = actions.poses.glass_sip!.R.rim;
+     92|     expect(rim).toBeDefined();
+       |                 ^
+     93|     const { man, glass } = await built("rough");
+     94|     const l = man.root.worldToLocal(new THREE.Vector3(...(glass.p as […
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL   unit  tests/men.sipaim.test.ts > Donnie's sip is aimed at the lips' point at build (B1266, B1270 (2)) > Donnie, rough: the rim's lowest point comes within 6 mm of the lips' point of the holds' file, at a tilt of 60 degrees or under
+AssertionError: donnie.action.sip.1: the rim's lowest point from the lips' point, mm: expected 88.73675877802462 to be less than or equal to 6
+ ❯ tests/men.sipaim.test.ts:142:123
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL   unit  tests/men.sipaim.test.ts > Donnie's sip is aimed at the lips' point at build (B1266, B1270 (2)) > Donnie, film: the rim's lowest point comes within 6 mm of the lips' point of the holds' file, at a tilt of 60 degrees or under
+AssertionError: donnie.action.sip.1: the rim's lowest point from the lips' point, mm: expected 88.78553513827768 to be less than or equal to 6
+ ❯ tests/men.sipaim.test.ts:142:123
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  04:58:44
+   Duration  1.41s (transform 759ms, setup 0ms, import 1.01s, tests 196ms, environment 0ms)
+

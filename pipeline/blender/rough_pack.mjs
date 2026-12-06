@@ -15,6 +15,8 @@
 //     keeps its own place, normal, UV, joints and weights);
 //   - joins the parts into the plan's meshes. A mesh marked "painted" gets one material and every corner the
 //     linear colour of the part it came from (COLOR_0), so parts of many flat colours cost one draw;
+//     a part the plan names under "ribs" has that colour made lighter and darker corner by corner, by the
+//     tone the build wrote as the corner's U (a knit's ribs with no picture and no draw of their own);
 //   - writes "castShadow": false into the glTF `extras` of a mesh's node when the plan says it casts none
 //     (three.js's GLTFLoader puts `extras` in `userData`; the man's loader reads `userData.castShadow`);
 //   - when a mesh of the plan has "shadow", puts a second, coarser set of triangles after the mesh's own in the
@@ -202,7 +204,7 @@ const dropHidden = (name, pos, nor, index, rule) => {
   return { kept: Uint32Array.from(kept), hiddenAtFirst: first, dropped: count - kept.length / 3 };
 };
 
-const thin = (name, asked, paint, hide, forShadow = false) => {
+const thin = (name, asked, paint, hide, forShadow = false, ribs = undefined) => {
   // A part's number is the triangles asked; a part may instead give { triangles, lockBorder, greatestError, weld, permissive } where
   // the plan's own rule stops it short (a shoe of many loose shells, a zipper's two tapes).
   const target = typeof asked === "number" ? asked : asked.triangles;
@@ -226,6 +228,8 @@ const thin = (name, asked, paint, hide, forShadow = false) => {
   }
   let kept = index;
   let error = 0;
+  // A part with ribs is not thinned: its columns of corners are its ribs.
+  if (ribs !== undefined && target < index.length / 3) throw new Error(`${name}: the plan gives it ribs and asks ${target} of its ${index.length / 3} triangles; a part with ribs is taken whole`);
   if (target < index.length / 3) {
     // The normals count in what a collapse costs, so a fold (a lapel, a collar, a knuckle) is given up last.
     const weights = [plan.normalWeight ?? 0.5, plan.normalWeight ?? 0.5, plan.normalWeight ?? 0.5];
@@ -272,7 +276,10 @@ const thin = (name, asked, paint, hide, forShadow = false) => {
   for (let v = 0; v < map.length; v++) {
     const to = map[v];
     if (to === -1) continue;
-    for (let k = 0; k < 3; k++) { out.pos[to * 3 + k] = pos[v * 3 + k]; out.nor[to * 3 + k] = nor[v * 3 + k]; out.col[to * 3 + k] = Math.fround(colour[k]); }
+    // Ribs (a painted part with no picture): the build wrote how light each corner is, 0 to 1, as its U; the
+    // paint goes from (1 - ribs) of itself at 0 to (1 + ribs) at 1, so a corner at 0.5 wears the paint itself.
+    const shade = ribs === undefined ? 1 : 1 + ribs * (2 * Math.min(1, Math.max(0, uv[v * 2])) - 1);
+    for (let k = 0; k < 3; k++) { out.pos[to * 3 + k] = pos[v * 3 + k]; out.nor[to * 3 + k] = nor[v * 3 + k]; out.col[to * 3 + k] = Math.fround(colour[k] * shade); }
     for (let k = 0; k < 2; k++) out.uv[to * 2 + k] = uv[v * 2 + k];
     for (let k = 0; k < 4; k++) { if (jnt[v * 4 + k] > 255) throw new Error(`${name}: a joint above 255`); out.jnt[to * 4 + k] = jnt[v * 4 + k]; out.wgt[to * 4 + k] = wgt[v * 4 + k]; }
   }
@@ -308,7 +315,7 @@ for (const name of keep) {
 }
 
 for (const m of plan.meshes) {
-  const parts = Object.entries(m.parts).map(([name, target]) => thin(name, target, m.paint?.[name], m.hidden?.[name]));
+  const parts = Object.entries(m.parts).map(([name, target]) => thin(name, target, m.paint?.[name], m.hidden?.[name], false, m.ribs?.[name]));
   const shadowParts = m.shadow ? Object.entries(m.shadow.parts).map(([name, target]) => thin(name, target, undefined, undefined, true)) : [];
   if (m.shadow && m.castShadow === false) throw new Error(`${m.name}: a mesh with a shadow set casts`);
   const mainTris = parts.reduce((s, p) => s + p.tris, 0);
