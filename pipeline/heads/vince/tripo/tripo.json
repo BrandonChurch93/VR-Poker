@@ -740,7 +740,26 @@
    "dropBackM": 0.012,
    "backFromM": 0.025,
    "backToM": 0.05
+  },
+  "smileArc": {
+   "note": "fit_head.py, the lay stage: each mouthSmile's lift (y only) keeps keep of itself at the face's middle line, rising smoothly to all of itself halfWidthM to either side; whole within wholeWithinM over and under the lips' line lineYM, fading to nothing a further fadeM off; only on points in front of frontFromZM (whole from frontOverM further forward); not on the hair. Lead's B1568 (4): the upper lip's edge stood straight at the laugh where F2's is an arc.",
+   "keep": 0.4,
+   "halfWidthM": 0.036,
+   "lineYM": -0.105,
+   "wholeWithinM": 0.008,
+   "fadeM": 0.01,
+   "frontFromZM": 0.02,
+   "frontOverM": 0.015
   }
+ },
+ "arcProof": {
+  "note": "arc_proof.sh, pair_arc.py: the laugh's peak from the seat (camera 0, 1.2, 0.9) on both tiers, the head turned toward the seat by the game's own bone turn (openingProof's turnDeg and neckShare): at 3x the seat's own aim with fov3Deg, the whole picture; at 6x aimed at lowerRowProof's aimHeadM with its fovDeg and cropPx. laugh: the laugh's peak as the heads' tip hisCommit holds it in src/faces/live.ts (start tick 0, peak tick 35, no blink, the eyes' dart at 0; the weights are set fixed on the head, no tick runs). f2: the approved sheet's file name, the box of its laughing face and of that face's mouth in the sheet's own px; the sheet is copied out of the tree before it is opened. columnsMm: the columns across the face where upper_rim.py reads the upper lip's rim.",
+  "fov3Deg": 16.67,
+  "aim3M": [-0.83, 1.285, 0.0],
+  "laugh": {"mouthSmileLeft": 1.0, "mouthSmileRight": 1.0, "eyeSquintLeft": 0.28, "eyeSquintRight": 0.28, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5, "noseSneerLeft": 0.11, "noseSneerRight": 0.11, "jawOpen": 0.3, "mouthLowerDownLeft": 0.5, "mouthLowerDownRight": 0.5, "mouthUpperUpLeft": 0.16, "mouthUpperUpRight": 0.16},
+  "hisCommit": "075424306d5776be00215e1f16e3d00cbfca64b4",
+  "f2": {"file": "VR Poker - R4 F2 - 2400x1792.png", "faceBoxPx": [1550, 60, 2050, 720], "mouthBoxPx": [1660, 470, 1960, 684]},
+  "columnsMm": [-40, -32, -24, -16, -8, 0, 8, 16, 24, 32, 40]
  },
  "lowerRowProof": {
   "note": "lower_row_proof.sh, pair_lower_row.py: the mouth from the seat (camera 0, 1.2, 0.9) at 6x on both tiers, aimed at aimHeadM (a place in the head's frame, taken again as the head stands in the face) with fovDeg, the head turned toward the seat by the game's own bone turn (openingProof's turnDeg and neckShare); cropPx the pixels laid on the sheet. laugh: the laugh's peak as the heads' merge hisCommit holds it in src/faces/live.ts (start tick 0, peak tick 35, no blink, the eyes' dart at 0; the weights are set fixed on the head, no tick runs). withLowerDownLeft: the same face with mouthLowerDownLeft at this weight, a second row of cells that is not the game's face. hisCommit: the heads' merge whose reader faces_rows.sh reads the rows with.",

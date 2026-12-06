@@ -168,6 +168,18 @@ for (const tier of ["film", "rough"] as const) {
       for (const [name, face] of Object.entries(FACES)) for (const shape of Object.keys(face)) expect(glb.shapeNames, `${name}: ${shape}`).toContain(shape);
     });
 
+    // The weight of eyeBlink at which the lids meet (lead's B1583 (5) (c): "extras.blinkShutAt written 1 and 1"). The old
+    // head's export wrote -1 and -1 where it found no weight, and src/faces/names.ts reads anything not over 0 as 1 and 1.
+    // Asked of a head built by fit_head.py only: the old head in public/assets/men stays as it is (B987).
+    it.skipIf(!there)("a head built by fit_head.py says where its blink shuts: extras.blinkShutAt is 1 for both eyes", () => {
+      const bytes = readFileSync(file);
+      const jsonLength = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(12, true);
+      const json = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + jsonLength))) as { asset: { generator?: string } };
+      const shut = readGlb(new Uint8Array(bytes)).parts.get("head")!.extras.blinkShutAt as { left: number; right: number } | undefined;
+      console.log(`faces: Vince's ${tier} head, extras.blinkShutAt: ${JSON.stringify(shut)} (generator ${json.asset.generator ?? "none"})`);
+      if ((json.asset.generator ?? "").endsWith("fit_head.py")) expect(shut).toEqual({ left: 1, right: 1 });
+    });
+
     it.skipIf(!there)("the count has its eyes open: lower teeth pushed 6 mm down through the floor of the mouth are counted", () => {
       const { prim, numbers } = open();
       const part = prim.partOfPoint!;

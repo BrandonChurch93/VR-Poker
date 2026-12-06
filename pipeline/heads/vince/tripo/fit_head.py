@@ -1324,6 +1324,23 @@ def lay(Hd, name):
         if LB:
             full = np.zeros((len(P), 3)); full[ix] = nd; old = np.zeros((len(P), 3)); old[ix] = d_; full = lid_ride(nm_, full, old, True)
             ix = np.union1d(ix, np.where(np.linalg.norm(full, axis=1) > 0)[0]); nd = full[ix]; d_ = old[ix]
+        # The smile lifts the lips' middle less (lead's B1568 (4): the upper lip's edge stood straight at the laugh
+        # where F2's is an arc, its corners over its middle by some 0.07 of the mouth's width, and the edge stood
+        # over the upper row's gum line). The old head's mouthSmile carried the lips' middle up nearly as far as
+        # the corners (MEASURED on film at the laugh's peak of the heads' merge 22: the upper lip's rim rose 8.5 mm
+        # at the middle and 9 to 11 at x 40 mm, 6.0 of the middle's by the two mouthSmile). Here each mouthSmile's
+        # lift (y only) keeps smileArc.keep of itself at the face's middle line, rising smoothly to all of itself
+        # smileArc.halfWidthM to either side, whole within smileArc.wholeWithinM over and under the lips' line and
+        # fading to nothing a further smileArc.fadeM off. Both lips take the same share at the same x, so they
+        # part no more and no less than they did in the smile alone. Nothing moves at rest; the mouth is not
+        # narrowed (B1083: x is not touched); no other shape changes.
+        SA = K.get("smileArc")
+        if SA and nm_ in ("mouthSmileLeft", "mouthSmileRight"):
+            full = np.zeros((len(P), 3)); full[ix] = nd; y0 = full[:, 1].copy()
+            w_a = np.where(still_pts, 0.0, (1 - ramp(np.abs(Y[:, 0]) / SA["halfWidthM"])) * (1 - ramp((np.abs(Y[:, 1] - SA["lineYM"]) - SA["wholeWithinM"]) / SA["fadeM"])) * ramp((Y[:, 2] - SA["frontFromZM"]) / SA["frontOverM"]))
+            full[:, 1] = y0 * (1 - (1 - SA["keep"]) * w_a); old = np.zeros((len(P), 3)); old[ix] = d_
+            ix = np.where(np.linalg.norm(full, axis=1) > 0)[0]; nd = full[ix]; d_ = old[ix]; ch = np.abs(full[:, 1] - y0)
+            rec.setdefault("smileArc", {})[nm_] = {"pointsWhoseLiftChangedOver0.1Mm": int((ch > 1e-4).sum()), "ofThoseNotOfTheSkinOrTheLining": int(((ch > 1e-4) & ~np.isin(part, (0, 5))).sum()), "mostLessLiftMm": round(float(ch.max() * 1e3), 2), "lipsLineYMm": round(SA["lineYM"] * 1e3, 1)}
         # torn: an edge of the head whose two ends part by over shapeTornOverM in this shape and by over twice what
         # the old head's parted by plus shapeTornOverOldM
         a_ = np.zeros((len(P), 3)); b_ = np.zeros((len(P), 3)); a_[ix] = d_; b_[ix] = np.where(still_pts[ix][:, None], 0.0, nd)
@@ -2243,6 +2260,10 @@ def write(Hd, G, name, toothpick_t, ride):
     hm["weights"] = [0.0] * len(targets)
     meshes.append(hm)
     hn = dict(Hd["node"]["head"]); hn["mesh"] = len(meshes) - 1; hn["children"] = [0, 1, 2]
+    # The weight of eyeBlink at which the lids meet (lead's B1583 (5) (c): "extras.blinkShutAt written 1 and 1"). The old
+    # head's export wrote -1 and -1 where it found no weight, which the faces' reader takes as 1 and 1; this build makes
+    # the blink meet at 1 (the blink stage above), so the file says so.
+    hn["extras"] = dict(hn["extras"]); hn["extras"]["blinkShutAt"] = {"left": 1.0, "right": 1.0}
     nodes.append(hn)
     root = dict(Hd["node"]["vince_head"]); root["children"] = [3]
     nodes.append(root)
