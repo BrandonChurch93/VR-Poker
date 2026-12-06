@@ -17,7 +17,7 @@ import { applyFace, type Head } from "../../../faces/head";
 import { rideOf } from "../../../faces/names";
 import type { Face, FaceWorld, Performance } from "../../../faces/types";
 import { SAL } from "../character";
-import { aheadOf, frameOf, poseOf } from "../puppet/pose";
+import { aheadOf, faceBodyOf, frameOf, poseOf } from "../puppet/pose";
 import cigarSteps from "./cigar.json";
 import glassSteps from "./glass.json";
 import puffSteps from "./puff.json";
@@ -1162,7 +1162,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       _want.copy(_man).multiply(headRest).invert().premultiply(_now).multiply(_man);
       const forward = _a.set(0, 0, 1).applyQuaternion(_want);
       const up = _b.set(0, 1, 0).applyQuaternion(_want);
-      const told = poseOf(s, safeTick, safeWorld.seed, SAL, c);
+      const told = faceBodyOf(s, safeTick, safeWorld.seed, SAL, c, man.stepped);
       const puff = Math.max(told.puff, builtPuffAt(now));
       face = faceAt({
         man: "Sal",
