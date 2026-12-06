@@ -39,7 +39,7 @@ import { clockNumbers } from "../../core/config";
 import { TABLE, type Flat } from "./layout";
 import { hasKind, kindOf, qLying, qTurn, qUnit, yawOf } from "./kinds";
 import { LANDING, blockersOf, footprintOf, gapBetween, type Blocker } from "./landing";
-import { MEN_SOLIDS, SIM, clampVelocity, groundAt, halfOf, isFlat, layAt, letFly, pileAt, stepAlone, wake } from "./things";
+import { MEN_SOLIDS, OFF_THE_CARD, SIM, clampVelocity, footprintHolds, groundAt, halfOf, isFlat, layAt, letFly, pileAt, stepAlone, wake } from "./things";
 import { GO_WAY_KEYS, HOME_WAY, startHomeWay } from "./cards";
 import { isPastLineOf } from "./money";
 import { unstampMove } from "./handsteps";
@@ -808,4 +808,157 @@ export const stepLetGoRest = (things: ThingsSlice, homeOf: (things: ThingsSlice,
     }
   }
   return went;
+};
+
+// ---- the slide played backward ----
+// THE LEAD'S B1366 (2), Dec 6, 2026: "write the call the hands' builder lacks, a slide played backward for a
+// thing the source names (the player's own stack, card or keys lying on the table past his reach). The thing
+// comes back over the felt along the way it went, to the place the hand waits at, and what lies between is
+// pushed or stops it by your own rules, never passed through."
+//
+// How it is done here, by the rules this file's slides have already:
+//   - The way is the straight line over the felt from where the thing lies to the place asked for. It is not
+//     lifted, and it goes round nothing unless the caller asks (`round`: then, where a standing thing stops the
+//     straight way, it takes the way round over the felt that a let-go thing goes home by, slideWay).
+//   - WHAT STANDS BETWEEN STOPS IT (B357: "A sliding thing never pushes another thing"): every thing that is not
+//     flat, and every flat thing whose top is LET_GO.pileM over the felt or more (a stack, a pile). The thing's
+//     own outline, as it lies, comes no nearer one of them than LET_GO.standClearM; it slides to the last place
+//     of the line where that holds and lies there. Nothing is pushed.
+//   - WHAT LIES LOW IS RIDDEN OVER, as on every slide of this file (a card, a bill, the two cards of words): the
+//     thing's height is read each tick from what lies under its middle (stepGoWays), and it comes down off it by
+//     LET_GO.downStepM a tick at the most.
+//   - It does not end over the ranking card, stopped short or at the place asked for (things.ts, slipOffCard
+//     would slide it off again): it ends at the last place before that where it is OFF_THE_CARD.clearM clear
+//     of the card. The card is named as what stopped it only when no standing thing did.
+//   - No part of it goes out over the felt's edge; a thing that lies out there now may come in.
+//   - The speed is the rule of every way of this file (startGoWay): eased at both ends, no step over
+//     HOME_WAY.stepM (50 mm) a tick.
+/** The kinds a hand may ask back by a slide. */
+const KINDS_SLID_BACK: ReadonlySet<string> = new Set(["stack", "roll", "bill", "card", "keys"]);
+export interface SlideBack {
+  /** How many ticks its way takes from the next tick on; 0 when it does not move. */
+  ticks: number;
+  /** Where its middle lies at the way's end. */
+  ends: Flat;
+  /** True when that is the place asked for. */
+  arrives: boolean;
+  /** What stops it short: a thing's id, "the felt's edge", or "" when it arrives. */
+  stoppedBy: string;
+  /** How far short of the place asked for it ends, metres. */
+  shortM: number;
+  /** True when it goes round what stands between (only when asked to: `round`). */
+  round: boolean;
+}
+/** True when `t` is a thing `slideBack` takes: the player's own money or card, or the keys, lying on the table in no hand and on no way. */
+export const maySlideBack = (t: Thing): boolean => {
+  if (!t || !hasKind(t.kind) || !KINDS_SLID_BACK.has(t.kind)) return false;
+  if (t.where !== "table" || t.heldBy !== null || t.data?.path) return false;
+  if (t.kind === "card") return t.data?.seat === "You" && (t.data?.spot === "row" || t.data?.spot === "loose");
+  if (t.kind === "keys") return true;
+  return t.owner === "You" && t.data?.spot !== "pot" && t.data?.spot !== "gone";
+};
+/**
+ * THE SLIDE PLAYED BACKWARD: the thing `t` (maySlideBack) slides over the felt from where it lies straight to
+ * `to`, the place the hand waits at, turned as it lies. From the next tick on it is on a way (`data.path`), and
+ * on the way's last tick it lies at `ends`, at rest. Null when `t` is not such a thing or `to` is no place.
+ * What stands between stops it short (see above): `arrives` is then false and `stoppedBy` names it; with
+ * nowhere to go at all `ticks` is 0 and it is not touched. With `round` it goes round what stands between
+ * where there is a way round.
+ */
+export const slideBack = (things: ThingsSlice, t: Thing, to: Flat, round = false): SlideBack | null => {
+  if (!maySlideBack(t) || !Array.isArray(to) || !Number.isFinite(to[0]) || !Number.isFinite(to[1])) return null;
+  const list = things.list;
+  const from: Flat = [t.p[0], t.p[2]];
+  const far = Math.hypot(to[0] - from[0], to[1] - from[1]);
+  const stay = (by: string): SlideBack => ({ ticks: 0, ends: from, arrives: far <= 1e-6, stoppedBy: far <= 1e-6 ? "" : by, shortM: far, round: false });
+  if (far <= 1e-6) return stay("");
+  // A thing that lies on it holds it where it is.
+  const top = t.p[1] + halfOf(t);
+  for (const g of list) {
+    if (!g || g === t || !hasKind(g.kind) || g.where !== "table" || g.heldBy !== null || g.data?.path) continue;
+    const under = g.p[1] - halfOf(g);
+    if (under < top - 1e-4 || under > top + 1e-3) continue;
+    if (footprintHolds(t, g.p[0], g.p[2])) return stay(g.id);
+  }
+  const st = standingOf(list, t, true);
+  const mine = footprintOf(t);
+  const r = reachOf(t);
+  /** The gap of its outline, laid at (x, z), to each standing thing its reach could come within LET_GO.standClearM of. */
+  const gapsAt = (x: number, z: number): { gap: number; id: string }[] => {
+    const out: { gap: number; id: string }[] = [];
+    let poly: Flat[] | null = null;
+    for (const g of st) {
+      if (Math.hypot(x - g.x, z - g.z) - g.r - r >= LET_GO.standClearM) continue;
+      poly ??= mine.map((p): Flat => [p[0] - from[0] + x, p[1] - from[1] + z]);
+      out.push({ gap: gapBetween(poly, g.poly), id: g.id });
+    }
+    return out;
+  };
+  // Where it lies it may be nearer a thing than a way may pass one. Within LET_GO.nearM of its start it may
+  // stay as near THAT thing as it lies now, and no nearer; every other thing keeps the way's own clearance.
+  const nearNow = new Map<string, number>();
+  for (const g of gapsAt(from[0], from[1])) if (g.gap < LET_GO.standClearM) nearNow.set(g.id, g.gap);
+  /** The standing thing it would be too near, laid at (x, z); "" when none. */
+  const tooNearAt = (x: number, z: number): string => {
+    const nearStart = nearNow.size > 0 && Math.hypot(x - from[0], z - from[1]) <= LET_GO.nearM;
+    for (const g of gapsAt(x, z)) {
+      const least = nearStart ? (nearNow.get(g.id) ?? LET_GO.standClearM) : LET_GO.standClearM;
+      if (g.gap < least - 1e-9) return g.id;
+    }
+    return "";
+  };
+  const steps = Math.max(1, Math.ceil(far / LET_GO.sampleM));
+  const at = (i: number): Flat => (i >= steps ? [to[0], to[1]] : [from[0] + ((to[0] - from[0]) * i) / steps, from[1] + ((to[1] - from[1]) * i) / steps]);
+  /** How far from the table's middle its farthest corner is, laid at (x, z). */
+  const outAt = (x: number, z: number): number => {
+    let far = 0;
+    for (const p of mine) far = Math.max(far, Math.hypot(p[0] - from[0] + x, p[1] - from[1] + z));
+    return far;
+  };
+  let outWas = outAt(from[0], from[1]);
+  let ok = 0;
+  let by = "";
+  for (let i = 1; i <= steps; i++) {
+    const [x, z] = at(i);
+    // The felt's edge: no part of it goes farther out than the felt, but a thing that lies out there now may come in.
+    const out = outAt(x, z);
+    if (out > TABLE.feltRadius - LET_GO.edgeM && out > outWas + 1e-9) { by = "the felt's edge"; break; }
+    outWas = out;
+    const near = tooNearAt(x, z);
+    if (near) { by = near; break; }
+    ok = i;
+  }
+  const card0 = list.find((g) => g && g.kind === "ranking_card" && g.where === "table" && g.heldBy === null && !g.data?.path);
+  const overCardAt = (x: number, z: number): boolean =>
+    Boolean(card0 && card0 !== t && gapBetween(mine.map((p): Flat => [p[0] - from[0] + x, p[1] - from[1] + z]), footprintOf(card0)) < OFF_THE_CARD.clearM);
+  // ASKED TO GO ROUND (`round`), and a standing thing stops the straight way: the way round it over the felt
+  // (slideWay, the way a let-go thing goes home by), where there is one and the place asked for is on the felt
+  // and off the ranking card. It passes every standing thing by its widest reach, LET_GO.standClearM clear.
+  if (round && ok < steps && by !== "the felt's edge" && outAt(to[0], to[1]) <= TABLE.feltRadius - LET_GO.edgeM && !overCardAt(to[0], to[1])) {
+    const way = slideWay(st, from, to, r);
+    if (way) {
+      forget(t);
+      const ticks = startGoWay(things, t, way.map((p): Pt => [p[0], supportY(list, t, p[0], p[1]) + halfOf(t), p[1], 1]), qUnit(t.q));
+      return { ticks, ends: [to[0], to[1]], arrives: true, stoppedBy: "", shortM: 0, round: true };
+    }
+  }
+  // Not left over the ranking card, stopped short or at the place asked for: back to the last place clear of it.
+  const card = ok > 0 ? list.find((g) => g && g.kind === "ranking_card" && g.where === "table" && g.heldBy === null && !g.data?.path) : undefined;
+  if (card && card !== t) {
+    const cardPoly = footprintOf(card);
+    const overCard = (i: number): boolean => {
+      const [x, z] = at(i);
+      return gapBetween(mine.map((p): Flat => [p[0] - from[0] + x, p[1] - from[1] + z]), cardPoly) < OFF_THE_CARD.clearM;
+    };
+    if (overCard(ok)) {
+      // What stopped it is the thing that stood in its way; the card is named only when nothing else did.
+      if (ok === steps) by = card.id;
+      while (ok > 0 && overCard(ok)) ok--;
+    }
+  }
+  if (ok === 0) return stay(by);
+  const ends = at(ok);
+  forget(t);
+  const ticks = startGoWay(things, t, [[ends[0], supportY(list, t, ends[0], ends[1]) + halfOf(t), ends[1], 1]], qUnit(t.q));
+  return { ticks, ends, arrives: ok === steps, stoppedBy: ok === steps ? "" : by, shortM: Math.hypot(to[0] - ends[0], to[1] - ends[1]), round: false };
 };
