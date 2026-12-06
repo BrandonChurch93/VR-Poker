@@ -30,6 +30,13 @@
 //   - NOT SENT HOME: the roll and the keys at rest past the player's line (money.ts, isPastLineOf). They are
 //     his bet and his stake: the hands' reader reads them where they lie (src/hands/moves.ts) and the game
 //     takes them from there.
+//   - REFUSED, THEY GO HOME (the lead's B1370, 1, Dec 6, 2026: "When the game does not take the thing as a bet
+//     (not his turn, or a thing that cannot be bet then), it goes home by the slide once game.commitSeconds
+//     have passed"): the reader tells the game of them when they have lain game.commitSeconds, the game says
+//     `move_refused`, and the table (index.ts, show) calls `sendRefusedHome`: the roll or the keys lying past
+//     his line becomes a let-go thing that may not stay there, and `stepLetGoRest` sends it home by the slide
+//     it sends every other let-go thing by. Refused as "too_few" the roll stays: the game counts it there
+//     and his turn is not over (src/game/events.ts).
 //
 // Everything is plain data on the thing (`data.go*`, the keys of cards.ts GO_WAY_KEYS) and a plain function of
 // the list: the same let-go twice goes the same way.
@@ -750,7 +757,26 @@ export const letGo = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, home: Hom
 };
 
 const forget = (t: Thing) => {
-  for (const key of ["letGo", "letGoTries", "letGoRest"]) if (key in t.data) delete t.data[key];
+  for (const key of ["letGo", "letGoTries", "letGoRest", "letGoRefused"]) if (key in t.data) delete t.data[key];
+};
+/**
+ * The game refused what lies past the player's line (B1370, 1): each of his rolls (`what` "roll") or the keys
+ * ("keys") lying there, in no hand and on no way, is no longer his move. It is marked as a let-go thing that
+ * may not stay past the line, and `stepLetGoRest` sends it home. The ids marked.
+ */
+export const sendRefusedHome = (things: ThingsSlice, what: "roll" | "keys"): string[] => {
+  const marked: string[] = [];
+  for (const t of things.list) {
+    if (!t || t.kind !== what || t.where !== "table" || t.heldBy !== null || t.data.path || GO_WAY_KEYS.some((key) => key in t.data)) continue;
+    // A roll that is the pot's already, or another seat's, is not his move.
+    if (what === "roll" && (t.owner !== "You" || t.data.spot !== "pile")) continue;
+    if (!isPastLineOf("You", [t.p[0], t.p[2]])) continue;
+    forget(t);
+    t.data.letGo = true;
+    t.data.letGoRefused = true;
+    marked.push(t.id);
+  }
+  return marked;
 };
 /** A hand takes the thing again: it is no longer a thing let go. */
 export const forgetLetGo = (t: Thing): void => forget(t);
@@ -772,9 +798,12 @@ export const stepLetGoRest = (things: ThingsSlice, homeOf: (things: ThingsSlice,
     if (t.where !== "table") { forget(t); continue; } // on the floor: the rule of the strays (queries.ts, bringBackStrays)
     const home = homeOf(things, t);
     const atHome = home !== null && Math.hypot(t.p[0] - home.at[0], t.p[2] - home.at[1]) < 1e-4;
-    const hisMove = (t.kind === "roll" || t.kind === "keys") && isPastLineOf("You", [t.p[0], t.p[2]]);
+    const pastHisLine = (t.kind === "roll" || t.kind === "keys") && isPastLineOf("You", [t.p[0], t.p[2]]);
+    // Past his line it is his move, and stays; refused by the game (sendRefusedHome) it may not stay there.
+    const refused = pastHisLine && t.data.letGoRefused === true;
+    const hisMove = pastHisLine && !refused;
     const tries = Number(t.data.letGoTries ?? 0);
-    if (atHome || hisMove || tries >= LET_GO.tries || liesFree(things.list, t)) { forget(t); continue; }
+    if (atHome || hisMove || tries >= LET_GO.tries || (!refused && liesFree(things.list, t))) { forget(t); continue; }
     const tipsUp = kindOf(t.kind).tips && t.data.tip === true;
     const rested = Number(t.data.letGoRest ?? 0);
     if (rested < LET_GO.restTicks) { t.data.letGoRest = rested + 1; continue; }

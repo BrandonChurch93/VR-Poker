@@ -20,7 +20,7 @@ import { CHARACTERS, marksOf } from "../sal/puppet/api";
 import { poseOf } from "../sal/puppet/pose";
 import { breakRoll, bringStacks, potOf, potTo, pushToPot, stacksWorth, takeWhereItLies, toPot } from "./money";
 import { FAN_ID, bringBackStrays, carry, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, release, knockAt, throwOf } from "./queries";
-import { stepGoWays, stepLetGoRest } from "./letgo";
+import { sendRefusedHome, stepGoWays, stepLetGoRest } from "./letgo";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
 import { handsTuning } from "../../hands/tuning";
 import { setTable } from "./setup";
@@ -170,6 +170,13 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
       if (keys && keys.heldBy === null && !pastTheLine(things, "You").keys) toPot(things, keys, tick, clock);
       break;
     }
+    case "move_refused":
+      // The roll or the keys he put past his line and the game did not take (B1370, 1) go home by the slide
+      // (letgo.ts). Too few stacks for the move is not that: they stay there and it is still his turn.
+      // Keys that are the middle's (staked and taken, or lost) are not his to take home.
+      if (e.tried === "stake_keys" && view?.player.hasKeys !== false) sendRefusedHome(things, "keys");
+      if (e.tried === "push_stacks" && e.reason !== "too_few") sendRefusedHome(things, "roll");
+      break;
     default:
       break;
   }
