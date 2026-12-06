@@ -144,6 +144,23 @@ describe("what the shop holds is given back by the game itself at the night's en
     expect(p.unconserved).toEqual([]);
   });
 
+  it("an order not yet paid for is not held: a lighter handed over, a second one pressed and the leave before its price is taken: nothing is given back though the house holds a stack", () => {
+    const delivered = 243 + Math.round(config.shop.reachUnderSeconds * config.clock.tickHz) + Math.round(config.shop.slideAcrossSeconds * config.clock.tickHz);
+    const u = play({ 200: "shop.buy:lighter", [delivered + 10]: "shop.buy:lighter", [delivered + 11]: LEAVE }, delivered + 40);
+    expect(u.seen).toEqual(["243 money_spent lighter 10", `${delivered + 12} player_left dollars 190 givenBack undefined`]);
+    expect(u.w.shop.bought.map((x) => `${x.uid} ${x.item} ${x.tick}`)).toEqual([`bought.1 lighter ${delivered}`]);
+    expect(u.held).toEqual([
+      { tick: 1, held: [] },
+      { tick: 243, held: [{ uid: "bought.1", item: "lighter", stacks: 1 }] },
+      { tick: delivered, held: [] },
+    ]);
+    expect(u.shop.givenBack).toEqual([]);
+    expect(u.shop.buying.queue).toEqual([]);
+    expect(u.w.game.view!.seats.You.dollars).toBe(190);
+    expect(u.w.shop.card.dollars).toBe(190);
+    expect(u.unconserved).toEqual([]);
+  });
+
   it("row A, unchanged: no leave, the lighter handed over, the keys kept: the price stays taken, nothing is given back, and the two happenings carry no added field", () => {
     const a = play({ ...FIVE, 1598: "shop.buy:lighter" }, 6000);
     expect(a.seen.filter((s) => !/ money_spent (boombox|camera|extinguisher|clippers|tonic) /.test(s))).toEqual([

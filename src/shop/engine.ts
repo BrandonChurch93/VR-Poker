@@ -341,22 +341,27 @@ export class ShopEngine {
     }
     const settled = settleTakingPayment(this.buying, tick + 1, gate, this.capOf);
     if (settled.evictedUids) this.gone.push(...settled.evictedUids);
-    this.giveBack(settled.givenBack, tick + 1);
+    this.giveBack(settled.givenBack, tick + 1, gate.deferSpendToGame === true);
     for (const s of settled.sounds) this.sounds.push(s);
     // An order that leaves here leaves with its event whatever was raised just before (B1094, 2).
     for (const eventName of settled.events) this.recordShopEvent(eventName, true);
   }
 
-  /** The stacks given back tonight (B1345, 2), for the wallet that is read from the game's view on every tick. */
+  /** The stacks given back tonight (B1345, 2), by the shop's own record. */
   givenBackStacks(): number {
     return this.givenBack.reduce((n, g) => n + g.stacks, 0);
   }
 
-  /** The night's end: each price given back is written down once and its stacks are the wallet's again. */
-  private giveBack(rows: readonly GivenBack[] | undefined, tick: number): void {
+  /**
+   * The night's end: each price given back is written down once. Where the game holds the money (`byGame`: the
+   * price was a spend the game took, gate.deferSpendToGame) the game itself puts the stacks back in the player's
+   * seat (B1379, 1: world.shop.held, Game.shopHolds) and the wallet, read from the game's view on every tick, has
+   * them already: nothing is added here. Where the engine's own wallet paid, the stacks are the wallet's again.
+   */
+  private giveBack(rows: readonly GivenBack[] | undefined, tick: number, byGame: boolean): void {
     for (const g of rows ?? []) {
       this.givenBack.push({ uid: g.uid, item: g.itemId, stacks: g.stacks, dollars: g.dollars, tick, phase: g.phase });
-      this.wallet.looseStacks = sanitizeWalletCount(this.wallet.looseStacks + g.stacks, 0);
+      if (!byGame) this.wallet.looseStacks = sanitizeWalletCount(this.wallet.looseStacks + g.stacks, 0);
     }
   }
 
@@ -377,7 +382,7 @@ export class ShopEngine {
     // What the rule of shop.maxLooseOfAKind sent away on this tick: told to the table in world.shop.gone.
     for (const d of serve.delivered) this.gone.push(...d.evictedUids);
     this.gone.push(...serve.evictedUids);
-    this.giveBack(serve.givenBack, this.tick);
+    this.giveBack(serve.givenBack, this.tick, gate.deferSpendToGame === true);
     // The guard's drops of this tick: each thing's plate says TABLE'S FULL from now.
     for (const f of serve.full ?? []) {
       this.fullAt.set(f.itemId, this.tick);
@@ -766,6 +771,9 @@ export class ShopEngine {
     }));
     world.shop.orders = this.buying.queue.filter((o) => o.phase === "queued" || o.phase === "waiting").map((o) => ({ uid: o.uid, item: o.itemId, tick: o.orderedAtTick }));
     world.shop.gone = this.gone.splice(0, this.gone.length);
+    // B1379 (1): what the shop holds, whole on every tick: the prices taken for things not yet handed over. A
+    // delivered order has left the queue (stepServeQueue) and the night's end empties it (settleTakingPayment).
+    world.shop.held = this.buying.queue.filter((o) => o.paid && o.phase !== "delivered").map((o) => ({ uid: o.uid, item: o.itemId, stacks: o.paidStacks }));
     // The orders the guard dropped, each kept while its thing's plate says TABLE'S FULL (B930, 3; src/shop/plate.ts).
     const fullTicks = secondsToTicks(SHOP_FULL_PLATE_SECONDS, this.config);
     world.shop.full = [...this.fullAt].filter(([, tick]) => this.tick >= tick && this.tick - tick < fullTicks).map(([item, tick]) => ({ item, tick }));
