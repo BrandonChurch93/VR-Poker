@@ -1833,3 +1833,13 @@ All MEASURED from its log (`/tmp/whole10.txt` on the joiner's machine) unless ma
 - The men's builder named `ea0dbaac6e7c36832cbeb92346b9683c82fe06ce` in form (STATED, 8:29 PM MT by his mail; parent `54efb254`, one file `tests/men.headturn.test.ts`): the width 0.002 → 0.005 rad (B1268 (3)), no pin moved; 2 of 2 on it; Vince 0.2518 / 0.2487 / 0.2487, Donnie 0.2460 / 0.2557 / 0.2607 on seeds 2 / 1987 / 3. Merged: `53654beb154a6c5f635e2db762c95f947725898b`, tsc 0 (MEASURED).
 - The words' builder named `a0cff658`, `dcb2a416`, `599d135d` in form; MEASURED by reading: a merge of `599d135d` brings 12 commits, with the three unnamed room commits (`4c143000`, `fec4dc65`, `3261dd76`); the joiner asked him for a branch cut from merge 5 with the named commits only. The hands' builder named `223cbcb0` in form (the sixth case of `hands.playthrough`).
 - The 81 neighbour files run on `54efb254` since 8:21 PM MT.
+
+## Dec 5, 8:34 to 8:43 PM MT: the 81 files on the joined tree; the twelfth whole test started
+
+- **The 81 neighbour files on `54efb254`**, 8:21 to 8:38 PM MT (MEASURED): 1,020.45 s; files 1 failed, 78 passed, 2 skipped; tests 3 failed, 415 passed, 8 expected fail, 16 skipped. The 3: `men.lookstand`'s pins only. The six files that held merge 4 pass.
+- On `53654beb154a6c5f635e2db762c95f947725898b` (`54efb254` + the pins `fbf1bf20` + the men's `ea0dbaac`), 8:39 to 8:42 PM MT (MEASURED): `men.lookstand` 3 of 3, `men.headturn` 2 of 2, 196.19 s.
+- Rough frame on it (MEASURED; `hand.before-draw` 33, 1280x720): 88 draws of 100, 186,473 triangles of 200,000. Over their own share: the table 34 draws of 20; Sal 26,559 triangles of 25,000 (head group 5 draws of 4, 17,496 of 14,000).
+- The card on it (MEASURED, `glmem --all`): 244.08 MB of 256.
+- **The twelfth whole test** started 8:42:47 PM MT on `53654beb`, 6,336 MB free; expected end about 9:59 PM MT. Expected failures: none; expected-fail rows 8.
+- Named in form for the batch after the heads (STATED by their builders): the table's `e0101f1546306a22e1968c1edc663d5482d1bd4e` (8:38 PM MT); the hands' `223cbcb0` and `41eb531fc60d8b88280cdb32901e36c19e0ebad8`; the shop's `2f68f0d16376ab012a56b1f8e242171e6384e5a7` (B1282 (1); one more commit said to be coming); the faces' `048b3f94e44ed35f29e8019d5c703571b1911282` (B1277 (1): four test files, expected-fail rows 8 → 10); the light's `4866b668`; the men's `491293c2`; the holds' `8c214ec3`.
+- The lead's B1277 (1): `048b3f94` does not go into the heads' join. B1281 (4): the light's grade joins as one commit on `agent/light-join` after that branch has taken main with the heads on it.
