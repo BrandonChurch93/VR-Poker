@@ -1,7 +1,7 @@
 // THE BUILT DONNIE, JOINED: his body GLB (with skeleton, seated/table actions, and Phase 4 clean clay
 // stand-in head mounted on `donnie_head_mount`), posed deterministically for any tick.
 // Three.js with no browser-only drawing so both the app and Node tests run it directly.
-import { makeReach, type Reach, type ThingsOf } from "../../men/reach";
+import { lookTickBefore, makeReach, type Reach, type Reached, type ThingsOf } from "../../men/reach";
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
 import { applyBody, bodyOf, mountHead, type Body } from "../../../faces/body";
@@ -65,6 +65,8 @@ export interface ShownDonnie {
   breathM: number;
   /** The share of the look's turn and of the breath's rise taken off on this step (0 outside a sip). */
   sipOff: number;
+  /** What the reach did on this step (src/scenes/men/reach.ts); null: nothing. */
+  reached: Reached | null;
 }
 
 export interface BuiltDonnie {
@@ -252,8 +254,11 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     order.push("action");
 
     // 2. Face / live look / breath calculation.
-    let face = o.face;
-    if (!face) {
+    // The faces' reading of tick `at` from the bones as they stand now, with `offNow` of the look's turn taken off.
+    // The bones are left as they were. Read for this drawing, and by the reach for the step before the action's
+    // first (below).
+    const faceOf = (at: number, offNow: number): Face => {
+      let face: Face;
       if (head && head.eyes.left && head.eyes.right) {
         _v.copy(head.eyes.left.getWorldPosition(_a)).add(head.eyes.right.getWorldPosition(_b)).multiplyScalar(0.5);
       } else {
@@ -270,13 +275,13 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       }
       const forward = _a.set(0, 0, 1).applyQuaternion(_want).toArray();
       const up = _b.set(0, 1, 0).applyQuaternion(_want).toArray();
-      const told = poseOf(s, tick, world.seed, DONNIE, c);
+      const told = poseOf(s, at, world.seed, DONNIE, c);
       let eyeHalfM: number | undefined;
       const read = (): Face =>
         faceAt({
           man: "Donnie",
           world,
-          tick,
+          tick: at,
           config: c,
           performance: options.lines?.get(s.lineId) ?? null,
           lastPerformance: options.lines?.get(s.lastLineId) ?? null,
@@ -290,7 +295,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
           stepped: man.stepped,
           head: head?.numbers,
         });
-      face = lookEased(read(), off);
+      face = lookEased(read(), offNow);
       if (head && head.eyes.left && head.eyes.right) {
         // Read a second time from where his eyes stand once the neck, the head and the shoulders have taken
         // their turns: a turn of the head carries the eyes some centimetres to the side, and aimed from where
@@ -315,9 +320,11 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
         body.head.quaternion.copy(_keepHead);
         chest.quaternion.copy(_keepChest);
         root.updateMatrixWorld(true);
-        face = lookEased(read(), off);
+        face = lookEased(read(), offNow);
       }
-    }
+      return face;
+    };
+    const face = o.face ?? faceOf(tick, off);
     order.push("faceAt");
 
     // 3. Apply face (when Phase 5 finished head is mounted) and body look (`neck` + `head`).
@@ -339,8 +346,8 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
 
     // The right hand to the stacks it puts in the pot (src/scenes/men/reach.ts): the arm is solved on the clip's
     // pose so the hand is at his piles when the stacks begin to move. Not on a bench's own play of a clip.
-    // Its way in is paced from where the hand was on the step before the action's first: that pose with this
-    // drawing's turn of the shoulders and its breath.
+    // Its way in is paced from where the hand was on the step before the action's first: that pose with the look's
+    // turn of the shoulders as it stood then, and this drawing's breath.
     const reached =
       man.reach && !o.play
         ? man.reach.apply(
@@ -350,7 +357,15 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
             () => enteredOf(s, k, names),
             (d) => {
               poseDrawn(d);
-              yawOnTop(chest, face.shoulders.yaw);
+              // The look's turn of the shoulders as it stood before the action's first step (the lead's B1586 (1)),
+              // read on the pose of that step: with this drawing's turn a look that eases while the hand goes in
+              // moved the way's start with it.
+              let yaw = face.shoulders.yaw;
+              if (!o.face) {
+                root.updateMatrixWorld(true);
+                yaw = faceOf(lookTickBefore(s), lookOffAt(sips, d)).shoulders.yaw;
+              }
+              yawOnTop(chest, yaw);
               riseOnTop(chest, breathM);
             },
           )
@@ -361,7 +376,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     const propState = props.apply(drawn, clips);
     order.push("props");
     root.updateMatrixWorld(true);
-    return { now, drawn, face, props: propState, order, breathM, sipOff: off };
+    return { now, drawn, face, props: propState, order, breathM, sipOff: off, reached };
   };
 
   const dispose = (): void => {
