@@ -256,3 +256,52 @@ MEASURED, each place (in the ear's box; all three are cut by the box's front edg
 The deepest mesh at each is the hair cap; the head's skin lies over it. The places are the lower end of his sideburn, in front of the ear and outside the ear's cut. With the box carried forward to z -55 they are whole: his left 109.21 mm2 (y -42.5 to -33.4, z -94.0 to -75.7; worst 6.51 mm) beside the 12.74; his right 151.83 mm2 (y -43.0 to -29.0, z -95.3 to -77.3; worst 7.26 mm).
 MEASURED cause (`proofs/vince.trace.cap_against_handed_piece.merge4.json`): at the sideburn (y -46 to -10, z -100 to -80) the hair piece as I handed it lies 0.13 to 0.45 mm (mean; most 1.48) from Brandon's hair; the cap's points in the built head lie 0.55 to 4.83 mm (mean; most 6.57) from his hair and as far from my handed piece. Over the whole cap, its points within 2 mm of where the cap ends lie 3.22 mm (mean; 95th 9.78) from my handed piece, those more than 30 mm in 0.47 mm (95th 1.36). His hair stands 3.8 mm (left) and 5.3 mm (right) proud of his skin at y -40. Which step of the head's build moves the cap's edge: UNKNOWN to me (not read).
 Also in the forward box, his left only, two places where Brandon's surface is his SKIN (50.21 and 18.60 mm2 at y -29 to -12, z -72 to -65) and the head's skin lies 3.0 to 3.15 mm behind it; not part of this trace.
+
+## B1272 (4) / B1320 (1) (the lead, after 10:42 PM MT, Dec 5): the ROUGH piece a third time: the left ear's see-through and the texels
+
+Everything here is read on merge 4's rough head (`vince-head.rough.glb`, 3,534,024 B, sha256 e9b23ff1...). The piece replaces the rough piece handed as 755cebb8. Hand file `vince_ears.rough.his.npz` 65,294 B, sha256 d5860057e43680fee94a083f6b479502bf8f45ed264828e5ea519322c294c800 (tiles 1024x640: colour 198212b1..., normal 1dc53c1b..., rough da0b397f...). The files are not in git. Run: `R3=1 sh run_vince.sh`.
+
+### The see-through (bar: 2 mm2 a side or less; from now with the game's two turns)
+
+MEASURED cause, his left (`proofs/vince.r3.slits_handed_piece.rough.json`): the see-through of the handed piece (3.24 mm2 from the side, 6.65 at 14 degrees, 9.68 at the turn to Sal +29.10) is not at the piece's rim: `ear_skirt.py` finds no rim edge within 2.5 mm of it. It is the hole left by five of the head's own triangles of hair and skin mixed (2005, 2011, 4554, 4569, 5416 in merge 4's rough head) that `ear_shards.py --drop` took out because they stood over the ear's skin. Brandon's surface under that hole is his hair, which the piece (his skin) does not carry and the head's cap does not reach.
+
+Tried and not taken: putting the five back (`ear_putback.py`) gives 0 / 0 / 0.59 mm2 but lays a patch of hair and skin smeared together over the helix's front top (STATED by eye from the 6x still).
+
+Taken: new tool `ear_plug.py`: each named head triangle is cut into small triangles (edges of 3 mm or less), every point set on Brandon's surface and 0.4 mm under it, and a small triangle kept only where all three points stand on his hair. 219 made, 97 kept, 203.8 mm2, 78 points; colour one square of 24 px (rgb 39, 26, 36: the head's cap paint within 25 mm) in a free corner of the tile (`proofs/vince.r3.plug.rough.json`). By edge length: 6 mm leaves 2.25 / 2.95 / 2.6 mm2, 4 mm leaves 0.31 / 0.42 / 0.36, 3 mm and 1.5 mm leave 0.
+
+His right: head triangles 5709 and 5745 (skin under the lobe, not mixed) are left in again (`putBack` and `stays`; `proofs/vince.r3.lists.rough.json`); 2109 (mixed, 63.5 mm2, 3.22 mm over the ear) still goes. `ear_skirt.py --near 2.5 --out 1.2 --down 0.4`: 4 rim edges given a strip, 8 points, 8 triangles (`proofs/vince.r3.skirt.rough.json`).
+
+| see-through mm2 (`ear_slits.py`, yaw 0 = from the side) | 0 | 14 | 44 | 74 | -35 | 35 | to Player -30.04 | to Sal +29.10 |
+|---|---|---|---|---|---|---|---|---|
+| his left, the piece as handed | 3.24 | 6.65 | 0 | 0 | 0 | 0 | 0 | 9.68 |
+| his left, the piece now | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| his right, the piece as handed | 0 | 0 | 0 | 0 | 0 | 0 | 2.23 | 0.27 |
+| his right, the piece now | 0 | 0 | 0 | 0 | 0 | 0 | 0.40 | 0 |
+
+Bar MET by this measure on both sides in every view read (`proofs/vince.r3.slits.rough.json`). The right's 0.40 mm2 at -30.04 (y -83.9) is the hole of dropped triangle 2109; putting it back gives 0.11 mm2 and a 63.5 mm2 mixed triangle over the ear, so it stays out.
+
+### The texels (asked 4.15 a mm; read 1.706)
+
+MEASURED: the tile is now 1024x640 and the bake gives 2.715 texels a mm (1024x256: 1.706; 1024x512: 2.454; 1024x768: 2.944). 4.15 is NOT MET. Cause: `ear_bake.py` lays the charts side by side in one row, so the tile's WIDTH of 1024 (the head's own picture's width) is the limit: about 3.13 a mm at most at any height. For comparison, read the same way: Vince's film piece 3.257, Donnie's rough piece 2.548, the rough head's own skin beside the ears 1.139 (median 0.898), the film head's 2.147. 4.15 would take a two-row packer (not written) and a tile of about 1024x1500 (ESTIMATE; about 0.4 MB more, ESTIMATE).
+
+### What it costs (`proofs/vince.r3.in_head.rough.json`)
+
+| | head of merge 4 | with the piece as handed | with the piece now |
+|---|---|---|---|
+| bytes | 3,534,024 | 3,692,988 | 3,893,400 (+359,376) |
+| draws | 4 | 4 | 4 |
+| head points (bar 8,000) | 7,211 | - | 7,342 |
+| head triangles | 12,692 | - | 12,769 |
+| piece points / triangles | - | 619 / 1,119 | 705 / 1,224 |
+| the head's pictures | 1024x1024 | 1024x1280 | 1024x1664 |
+
+The piece's points to Brandon's surface (`proofs/vince.r3.bake.rough.json`, `vince.r3.skirt.rough.json`; bar 0.2 mean / 0.6 95th): his left 0.196 / 0.508 / most 0.745 mm, his right 0.189 / 0.458 / most 0.642 mm, the strip counted, the plug not. The plug's 78 points stand 0.4 mm under his hair by design; counted in, his left's mean is 0.237 mm (COMPUTED from the two counts), over the 0.2 bar. The 68 welded pairs read back 0.0 m apart at rest and in every shape.
+
+### What stays (`proofs/vince.r3.shards.rough.json`, `vince.r3.pits.rough.json`, `vince.r3.pit_trace.rough.json`)
+
+- Head triangles still over the ear: his left none left in by `ear_cover.py`, mixed 0, hair cap 7 (41.6 mm2), skin outside the cut 14 (107.9 mm2, most 7.51 mm over); his right left in 2 (121.0 mm2, 0.82 mm over: 5709 and 5745), mixed 0, hair cap 14 (406.1 mm2), skin outside the cut 20 (247.8 mm2).
+- Second count (more than 3 mm behind his surface, from the side): his left 209.71 mm2 in 30 places, his right 158.6 in 33. Of the places of 5 mm2 or more: left 6 places 196.97 mm2, all the head's (hair cap 90.98, mixed 20.56, head's skin 85.43); right 7 places 142.19 mm2 (hair cap 92.99, head's skin 39.45, the PIECE 9.75: two places behind the right helix's top, y 15.7 z -137.8 5.07 mm2 and y 9.8 z -153.9 6.7 mm2, where the reduced helix's outline stands inside his). These counts include the sideburn's lower end (54.5 left / 20.95 right), which is Vince's builder's (Road A).
+
+### The eye
+
+`proofs/vince_r3_rough_earL_6x_turns_merge4.jpg`, `proofs/vince_r3_rough_earR_6x_turns_merge4.jpg`: each ear at 6x at rest, to the Player (-30.04 / +1.38) and to Sal (+29.10 / +1.70); columns Brandon's file, merge 4's built head, the piece as handed, the piece now. STATED from them: on the left the black openings at the helix's front top in the handed column are a hair-coloured patch in the last column; the hair's edge in front of both ears stays jagged, with a brownish band at the sideburn on the right (the head's cap and mixed triangles, not the piece).

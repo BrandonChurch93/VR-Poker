@@ -1,0 +1,37 @@
+{
+ "tool": "ear_hand.py",
+ "name": "vince",
+ "tier": "rough",
+ "headFile": {
+  "name": "vince-head.rough.glb",
+  "bytes": 3534024,
+  "sha256": "e9b23ff13d1ccb82c52557c091149143390bc9ed79393b543b83afc4a32dd366",
+  "headMeshPoints": 7211,
+  "headMeshTriangles": 12692
+ },
+ "frame": {
+  "headMetres": "his x s + t, no turn",
+  "s": 0.477,
+  "t": [
+   -0.0,
+   -0.29015909999999995,
+   -0.07431819999999999
+  ]
+ },
+ "tilePx": [
+  1024,
+  640
+ ],
+ "points": 705,
+ "triangles": 1224,
+ "pointsThatMustStandOnAHeadPoint": 68,
+ "headPointsTheyStandOn": 65,
+ "headTrianglesThatGo": 1147,
+ "headPointsUsedOnlyByThem": 574,
+ "trianglesOfTheCutLeftIn": 31,
+ "file": {
+  "name": "vince_ears.rough.his.npz",
+  "bytes": 65294,
+  "sha256": "d5860057e43680fee94a083f6b479502bf8f45ed264828e5ea519322c294c800"
+ }
+}

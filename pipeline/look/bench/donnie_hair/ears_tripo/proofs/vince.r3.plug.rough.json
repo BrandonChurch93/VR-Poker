@@ -1,0 +1,42 @@
+{
+ "tool": "ear_plug.py",
+ "downMm": 0.4,
+ "edgeMm": 3.0,
+ "sides": {
+  "hisLeft": {
+   "headTrianglesNamed": [
+    2005,
+    2011,
+    4554,
+    4569,
+    5416
+   ],
+   "smallTrianglesMade": 219,
+   "ofThoseKeptAllThreePointsOnHisHair": 97,
+   "plugAreaMm2": 203.8
+  }
+ },
+ "pointsAdded": 78,
+ "trianglesAdded": 97,
+ "pointsAfter": 705,
+ "trianglesAfter": 1224,
+ "plugPointsToHisSurfaceMm_mean_most": [
+  0.4,
+  0.4
+ ],
+ "hisTrianglesThereThatDoNotWindOutward": 0,
+ "colour": {
+  "rgb": [
+   39,
+   26,
+   36
+  ],
+  "fromTheHeadsCapTrianglesWithin25Mm": 32,
+  "squareAtPx": [
+   12,
+   603
+  ],
+  "squarePx": 24,
+  "freeRoundItPx": 260.5
+ }
+}

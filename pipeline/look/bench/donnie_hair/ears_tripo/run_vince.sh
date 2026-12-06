@@ -60,3 +60,20 @@ if [ -n "$B1272" ]; then
   python3 -B $T/ear_slits.py $O/vince-head.film.ears.bound.glb --box -175,-90,-88,30 --yaws 0,-35,35,14,44,74 > $O/slits.vince-head.film.ears.bound.json
   python3 -B $T/ear_hand.py --name vince --tier film --work $W --ears $O/vince_ears.film.npz --head $HF --frames $F --key vince.film --out ${HAND:-/tmp/earp/hand/vince}
 fi
+
+# ---- B1272 (4) / B1320 (1) (after 10:42 PM MT, Dec 5): the ROUGH piece a third time (tile 1024x640, 5709 and 5745 left in on his right, a strip, a plug). Run with R3=1 after B1248=1.
+if [ -n "$R3" ]; then
+  HM="--his /tmp/tripo/vince --hairKept pipeline/look/bench/donnie_hair/tripo/vince.hair.kept.npz"; HR=$H/vince-head.rough.glb; S=${S3:-/tmp/earp/vr}; mkdir -p $S/b640
+  # his right: head triangles 5709 and 5745 (skin under the lobe) are left in: written into putBack and stays of ear_low.rough.hisRight.npz (proofs/vince.r3.lists.rough.json)
+  python3 -B -c "import numpy as np; f='$W/ear_low.rough.hisRight.npz'; d=dict(np.load(f, allow_pickle=True)); a=np.array([5709,5745]); d['putBack']=a; d['stays']=np.union1d(d['stays'], a); np.savez(f, **d)"
+  python3 -B $T/ear_bake.py --work $W --his /tmp/tripo/vince --name vince --tier rough --tile 1024,640 --density 4.15 --weldToHis 10 --under 0.2 --out $S/b640
+  python3 -B $T/ear_shards.py --head $HR --tier rough --work $W $HM --ears $S/b640/vince_ears.rough.npz --drop 1
+  cp $S/b640/vince_ears.rough.* $S/
+  python3 -B $T/ear_in_head.py --head $HR --tier rough --work $W --ears $S/vince_ears.rough.npz --grow 1 --follow bound --out $S/vince-head.rough.ears.bound.glb --json $S/in_head.ns.json
+  python3 -B $T/ear_slits.py $S/vince-head.rough.ears.bound.glb --box -175,-90,-88,30 --yaws 0,-35,35,14,44,74,-30.04,29.10 > $S/slits.ns.json
+  python3 -B $T/ear_skirt.py --ears $S/vince_ears.rough.npz --at $S/slits.ns.json --his /tmp/tripo/vince --frames $F --key vince.rough --near 2.5 --out 1.2 --down 0.4 --json $S/skirt.1.2.json
+  python3 -B $T/ear_plug.py --ears $S/vince_ears.rough.npz --head $HR --tris "hisLeft:2005,2011,4554,4569,5416" --his /tmp/tripo/vince --frames $F --key vince.rough --edge 3 --down 0.4 --json $S/plug.json
+  python3 -B $T/ear_in_head.py --head $HR --tier rough --work $W --ears $S/vince_ears.rough.npz --grow 1 --follow bound --out $S/vince-head.rough.ears.bound.glb --json $S/in_head.final.json
+  python3 -B $T/ear_slits.py $S/vince-head.rough.ears.bound.glb --box -175,-90,-88,30 --yaws 0,-35,35,14,44,74,-30.04,29.10 > $S/slits.final.json
+  python3 -B $T/ear_hand.py --name vince --tier rough --work $W --ears $S/vince_ears.rough.npz --head $HR --frames $F --key vince.rough --out ${HAND:-/tmp/earp/hand/vince3}
+fi
