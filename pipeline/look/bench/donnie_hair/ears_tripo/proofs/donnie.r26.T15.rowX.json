@@ -1,0 +1,34 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/crown_along_share.py",
+ "box": [
+  930,
+  345,
+  1280,
+  500
+ ],
+ "finePx": 1.0,
+ "broadPx": 10.0,
+ "hairPx": "lum under 100 and red under 140, worn in 3 px",
+ "stills": {
+  "cb12": {
+   "still": "cb12.rough.x3.rest.rest.png",
+   "stillSha256": "a563037bae73f5bba4e12c1cfc425b07e74f9e6cd8dfc13112f1c5c7655afa6a",
+   "hairPx": 40462,
+   "alongShare": 0.0657,
+   "hairPxWhereTheWayIsPlain": 39459,
+   "alongShare_whereTheWayIsPlain": 0.0652,
+   "fineOneWayness_weighedMean": 0.9092,
+   "meanSlopeStrength": 3.674
+  },
+  "T15": {
+   "still": "T15.rough.x3.rest.rest.png",
+   "stillSha256": "8e280d1e3a483c9d666abbfad4cff8f26e88293a929b64d50400e0b1ca4e4bd7",
+   "hairPx": 40743,
+   "alongShare": 0.067,
+   "hairPxWhereTheWayIsPlain": 39172,
+   "alongShare_whereTheWayIsPlain": 0.0651,
+   "fineOneWayness_weighedMean": 0.892,
+   "meanSlopeStrength": 4.38
+  }
+ }
+}

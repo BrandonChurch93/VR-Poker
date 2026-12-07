@@ -1,0 +1,57 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/strand_flow_turn_trial.py",
+ "head": "U12.glb",
+ "headSha256": "803bf9d87b747198cc4f4b3ff1c2dd2d8200425243a104222ec6114c38fefed5",
+ "still": "U12.rough.x3.rest.rest.png",
+ "stillSha256": "75f0f38aadb679823da66722d0b32764e4f46423a93012729d8c1f7715ce905d",
+ "forward": [
+  -1,
+  0,
+  -0.0001
+ ],
+ "cameraOfThisStill": {
+  "name": "x3",
+  "fov": 26.3,
+  "aim": [
+   0.698,
+   1.32,
+   0.041
+  ]
+ },
+ "box_x0_y0_x1_y1": [
+  1230,
+  520,
+  1270,
+  640
+ ],
+ "featherPx": 40,
+ "degAsked": 8.5,
+ "allHairRows": 2728,
+ "rowsThatWeigh": 71,
+ "rowsOfWeightOverHalf": 33,
+ "placesSoughtAnew": 67,
+ "cMoved_mm_mean_most": [
+  0.977,
+  5.007
+ ],
+ "slopeTurnedOnRowsOfWeightOverHalf_deg_mean": 4.88,
+ "rateOfC_onRowsOfWeightOverHalf_middle": {
+  "before": 0.756,
+  "after": 0.748
+ },
+ "linesWayInBox_reckoned_deg_oneWayness_px": {
+  "before": [
+   -4.66,
+   0.989,
+   4800
+  ],
+  "after": [
+   -12.08,
+   0.987,
+   4800
+  ]
+ },
+ "out": "T12.glb",
+ "outSha256": "bd93e8155cc2e856c7e0e627e51148e49aa192d91cb0bbd5a5b964a08538d613",
+ "outBytes": 4442608
+}
