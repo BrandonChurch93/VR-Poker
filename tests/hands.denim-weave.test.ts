@@ -4,8 +4,16 @@
 // a Gaussian blur of 0.03 of the sleeve's width takes away) has a standard deviation; over the median of the smooth
 // part, that is how strongly the weave reads. pipeline/look/bench/hands_tools/weave_measure.py does the same sums on
 // a picture, and by it the approved pictures' sleeves read 0.330 (H5), 0.374 and 0.378 (H3) and 0.360 (H4), from
-// copies in /tmp. Before this row the sheets read 0.149 on both tiers. The smooth part's median is held where it
-// stood (86.6), so the sleeve is no lighter or darker for the weave: its light is src/world's, not the hands'.
+// copies in /tmp. Before this row the sheets read 0.149 on both tiers.
+//
+// The sheet's colour is held too, so the sleeve is no lighter, darker, bluer or greyer for the weave: its light is
+// src/world's, not the hands'. What is held is the sheet's mean in linear light, written as sRGB: what a picture
+// smaller than the sheet shows of it. MEASURED on stills from the eyes at rest (rough tier, hand.before-draw, seed
+// 1987, frame 30, the left sleeve's box of weave_measure.py's head): with the old sheet (64.9, 90.6, 127.5) the box's
+// mean was (101.9, 128.0, 148.4); with a sheet whose luma alone was held, (79.3, 95.4, 118.7), it was (113.3, 125.7,
+// 131.3), blue over red 1.16 against 1.46 before and 1.37 to 1.49 in the approved pictures; with the sheet held
+// here it is (103.6, 127.8, 147.9), blue over red 1.43. The sheet's own mean stands above the old one because a
+// weave that reads stronger loses more light in the picture's tone curve.
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -131,7 +139,15 @@ const blur = (
   return out;
 };
 
-/** The weave of a box of a picture: the fine part's standard deviation over the smooth part's median, and that median. */
+const toLinear = (v: number): number =>
+  v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4;
+const toSrgb = (v: number): number =>
+  255 * (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055);
+
+/**
+ * The weave of a box of a picture: the fine part's standard deviation over the smooth part's median, and the box's
+ * mean in linear light, as sRGB.
+ */
 const weaveOf = (
   p: Picture,
   x0: number,
@@ -139,11 +155,13 @@ const weaveOf = (
   w: number,
   h: number,
   sleeveWidthPx: number,
-): { fine: number; smooth: number } => {
+): { fine: number; light: number[] } => {
   const luma = new Float64Array(w * h);
+  const sum = [0, 0, 0];
   for (let y = 0; y < h; y++)
     for (let x = 0; x < w; x++) {
       const i = ((y0 + y) * p.width + x0 + x) * 3;
+      for (let c = 0; c < 3; c++) sum[c] += toLinear(p.rgb[i + c]);
       luma[y * w + x] =
         0.2126 * p.rgb[i] + 0.7152 * p.rgb[i + 1] + 0.0722 * p.rgb[i + 2];
     }
@@ -163,15 +181,16 @@ const weaveOf = (
   );
   mids.sort((a, b) => a - b);
   const mid = (mids[(mids.length - 1) >> 1] + mids[mids.length >> 1]) / 2;
-  return { fine: sd / mid, smooth: mid };
+  return { fine: sd / mid, light: sum.map((v) => toSrgb(v / (w * h))) };
 };
 
 // The approved pictures' least and most, by weave_measure.py (H5 0.330, H3 0.378).
 const FINE_LEAST = 0.33;
 const FINE_MOST = 0.38;
-// The smooth part's median as it stood before the weave was strengthened, and how far it may move.
-const SMOOTH_WAS = 86.6;
-const SMOOTH_WITHIN = 0.03;
+// The sheet's mean in linear light, as sRGB, that keeps the sleeve's colour from the eyes, and how far a channel may
+// stand from it.
+const LIGHT_HELD = [68.8, 97.6, 137.5];
+const LIGHT_WITHIN = 3;
 
 // The rough tier's one sheet: the denim's place on it (pipeline/blender/hands/build_hands.py, ROUGH_SHEET_AT and
 // ROUGH_SHEET_PAD): a 544 px square at (720, 0) counted from the sheet's foot, with 16 px of padding, so the tile
@@ -181,7 +200,7 @@ const ROUGH_DENIM = { x: 736, fromFoot: 528, size: 512 };
 describe("the denim of his sleeves reads as woven cloth", () => {
   const rows: string[] = [];
   for (const side of ["left", "right"] as const) {
-    it(`${side}, film: the weave's fine part is within the approved pictures' and the smooth part stays`, () => {
+    it(`${side}, film: the weave's fine part is within the approved pictures' and the sheet's colour is held`, () => {
       const p = pictureOf(`${side}-hand.film.glb`, "denim_color");
       // The sleeve above the cuff's band: the sheet's upper 0.78 (the band lies below v = 0.2, the sheet's foot).
       const got = weaveOf(
@@ -193,16 +212,17 @@ describe("the denim of his sleeves reads as woven cloth", () => {
         p.width / Math.PI,
       );
       rows.push(
-        `${side} film: fine ${got.fine.toFixed(3)}, smooth ${got.smooth.toFixed(1)}`,
+        `${side} film: fine ${got.fine.toFixed(3)}, light ${got.light.map((v) => v.toFixed(1)).join(", ")}`,
       );
       console.log(rows[rows.length - 1]);
       expect(got.fine).toBeGreaterThanOrEqual(FINE_LEAST);
       expect(got.fine).toBeLessThanOrEqual(FINE_MOST);
-      expect(
-        Math.abs(got.smooth - SMOOTH_WAS) / SMOOTH_WAS,
-      ).toBeLessThanOrEqual(SMOOTH_WITHIN);
+      for (let c = 0; c < 3; c++)
+        expect(Math.abs(got.light[c] - LIGHT_HELD[c])).toBeLessThanOrEqual(
+          LIGHT_WITHIN,
+        );
     });
-    it(`${side}, rough: the weave's fine part is within the approved pictures' and the smooth part stays`, () => {
+    it(`${side}, rough: the weave's fine part is within the approved pictures' and the sheet's colour is held`, () => {
       const p = pictureOf(`${side}-hand.rough.glb`, "rough_sheet_colour");
       const { x, fromFoot, size } = ROUGH_DENIM;
       const got = weaveOf(
@@ -214,14 +234,15 @@ describe("the denim of his sleeves reads as woven cloth", () => {
         size / Math.PI,
       );
       rows.push(
-        `${side} rough: fine ${got.fine.toFixed(3)}, smooth ${got.smooth.toFixed(1)}`,
+        `${side} rough: fine ${got.fine.toFixed(3)}, light ${got.light.map((v) => v.toFixed(1)).join(", ")}`,
       );
       console.log(rows[rows.length - 1]);
       expect(got.fine).toBeGreaterThanOrEqual(FINE_LEAST);
       expect(got.fine).toBeLessThanOrEqual(FINE_MOST);
-      expect(
-        Math.abs(got.smooth - SMOOTH_WAS) / SMOOTH_WAS,
-      ).toBeLessThanOrEqual(SMOOTH_WITHIN);
+      for (let c = 0; c < 3; c++)
+        expect(Math.abs(got.light[c] - LIGHT_HELD[c])).toBeLessThanOrEqual(
+          LIGHT_WITHIN,
+        );
     });
   }
 });

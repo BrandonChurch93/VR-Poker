@@ -400,9 +400,9 @@ def generate_textures(level):
     #    #203e68 and #88a5c8. The warp is darker and the weft paler, the weft lies in floats of its own paleness, and
     #    the smooth part's median stays where it stood (86.6), so the sleeve is no lighter for it.
     #    tests/hands.denim-weave.test.ts holds both numbers.
-    denim_warp = hex_to_linear_rgb("#132741")   # dark indigo warp
-    denim_weft = hex_to_linear_rgb("#b9cbe0")   # pale cotton weft
-    denim_fade = hex_to_linear_rgb("#3a5a84")   # worn indigo
+    denim_warp = hex_to_linear_rgb("#0d284d")   # dark indigo warp
+    denim_weft = hex_to_linear_rgb("#a4ccff")   # pale cotton weft
+    denim_fade = hex_to_linear_rgb("#31629b")   # worn indigo
     fray_col   = hex_to_linear_rgb("#9fb5cf")   # subtle pale frayed cotton edge
 
     u_grid = np.linspace(0.0, 1.0, res, endpoint=False)
