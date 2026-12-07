@@ -51,8 +51,21 @@ export interface Flags {
   acts: Readonly<Record<string, { action: string; flag(): string }>>;
 }
 
+/**
+ * How long the state names a cut sip, in puppet steps (`homing` of a man's slice, src/scenes/sal/puppet/system.ts):
+ * a ceiling over the longest walk home of Sal's, 39 puppet steps (23 of the sip's own and the ease of 16),
+ * which tests/scene.sal.walkhome measures at every cut point and holds under this count.
+ */
+export const HOMING_STEPS = 40;
+
 export interface Character {
   name: ManName;
+  /**
+   * The actions whose cut the state names until the walk home is over (`homing` of his slice), and for how
+   * many puppet steps. Given for a man whose drawer walks a cut action home over more than BEFORES_STEPS
+   * (Sal's sip). Without it the field is never written.
+   */
+  homing?: { actions: readonly string[]; steps: number };
   /** The unit of config.units, also the first word of his part ids and of his random streams. */
   unit: "sal" | "vince" | "donnie";
   build: Build;

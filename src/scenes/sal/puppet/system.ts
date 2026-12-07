@@ -17,7 +17,7 @@ import { serveWayOf } from "../../table/bought";
 import { servedThingOf } from "../built/serve";
 import { ACTIONS, LOOK_VARIANTS, PLAIN_MOVE, pushVariantFor, runMostSeconds, safeActionOf } from "./actions";
 import { drawRoundOf, placeAndCount, rowSeconds } from "./rowseconds";
-import type { Character } from "./character";
+import { HOMING_STEPS, type Character } from "./character";
 import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "./pose";
 import { lateWhy, limitOf, noteDrawn, within, type Timer } from "./limit";
 import { seatedHead } from "./rest";
@@ -169,6 +169,43 @@ export const idlePickAfter = (before: number, drawn: number): number => {
   return pick;
 };
 
+/**
+ * A CUT SIP, NAMED UNTIL ITS WALK HOME IS OVER (the lead's rulings B2105 and B2108, Dec 6, 2026). `befores`
+ * drops a start once a later one is BEFORES_STEPS old, so a sip that was cut with the glass at his mouth was
+ * gone from the state before his hands were home, and a drawer that keeps no memory had nothing to walk home
+ * from (Sal's right wrist: 375.6 mm in one drawn step, tests/scene.sal.walkhome). `homing` is the cut sip as
+ * `cutOf` names it, and `cutAt`, the tick of the start that cut it.
+ */
+export interface Homing {
+  action: string;
+  variant: number;
+  since: number;
+  line: string | null;
+  lineSince: number;
+  cutAt: number;
+}
+export { HOMING_STEPS };
+/**
+ * The field after a start (a function of the field before it and of the start alone): a start that cuts one
+ * of `actions` writes it, with its own tick; any other start keeps it while it is less than `steps` puppet
+ * steps after that cut, and the first start `steps` or more after it takes it away. So a second sip cut
+ * while the first walk home still runs takes the field (he has one glass and one cigar, and they are where
+ * the second sip had them), and its time is counted from the second cut.
+ */
+export const homingAfterStart = (
+  standing: Readonly<Homing> | null,
+  start: Readonly<{ tick: number; cut: boolean; cutOf: Readonly<Omit<Homing, "cutAt">> | null }>,
+  k: number,
+  actions: readonly string[],
+  steps: number,
+): Homing | null => {
+  if (start.cut && start.cutOf && actions.includes(start.cutOf.action)) {
+    return { action: start.cutOf.action, variant: start.cutOf.variant, since: start.cutOf.since, line: start.cutOf.line, lineSince: start.cutOf.lineSince, cutAt: start.tick };
+  }
+  if (standing && start.tick - standing.cutAt < steps * k) return { ...standing };
+  return null;
+};
+
 export interface ManSystemOptions {
   /**
    * False: his places (head, mouth, hands) are not written on his slice, which is the dear part of his step
@@ -293,6 +330,14 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // was in from this and `actionSince`, and keeps no history of its own (B237).
     s.cutOf = cut ? { action: s.action, variant: s.variant, since: s.actionSince, line: s.lineAtStart, lineSince: s.lineSinceAtStart } : null;
     s.cut = cut;
+    // The cut sip, named until its walk home is over (B2108): written only for a man whose character asks for
+    // it (`homing` of src/scenes/sal/puppet/character.ts), and only once a sip of his has been cut, so every
+    // other slice reads as it did.
+    if (ch.homing) {
+      const named = s as ManState & { homing?: Homing | null };
+      const next = homingAfterStart(named.homing ?? null, { tick: T, cut, cutOf: s.cutOf }, k, ch.homing.actions, ch.homing.steps);
+      if (next !== null || named.homing !== undefined) named.homing = next;
+    }
     // What he was doing before, at every start, an idle's too, cut or not (asked by the scene's third owner,
     // Dec 2, 2026, 2:19 PM MT): a drawer whose row is longer than the action eases out of it from this.
     // An action that began on this very tick was never drawn (an idle that a pick of his follows on the same

@@ -35,6 +35,12 @@ import { makeWristGuard } from "./wrist";
  * Pure function of `(world.men.Sal, tick)`: no cross-frame history, changes only on puppet steps.
  */
 export const TRANSITION_BLEND_STEPS = 9;
+/**
+ * B2105 (3): the puppet steps of the ease that ends a cut sip's walk home, where the state names the cut sip
+ * (`homing`). Longer than TRANSITION_BLEND_STEPS: his right wrist comes down from his mouth to the rail in it,
+ * and no wrist may move over 60 mm in a drawn step (tests/scene.sal.walkhome).
+ */
+export const CUT_SIP_EASE_STEPS = 16;
 
 /**
  * Puff intensity (0..1) aligned to the body's own draw beats for Sal's built cigar-puff performances,
@@ -1008,92 +1014,119 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     let now: Now = rawNow;
     let carryingCutSip = false;
     let cutSipCigarReturn = 0;
-    let cutSipEase: { backPose: Now; weight: number } | null = null;
+    // `alone`: the ease of a sip cut with the glass on the felt and the cigar in his mouth (nothing was let go).
+    let cutSipEase = null as { backPose: Now; weight: number; alone?: boolean } | null;
     if (!play) {
       const rawSipRow = rawNow.as === "PLAYS" ? SIP_GLASS_WINDOWS[rawNow.name] : undefined;
       if (!rawSipRow || clips.get(rawNow.name)?.steps !== rawSipRow.steps) {
-        const history = s.befores && s.befores.length > 0 ? s.befores : s.before ? [s.before] : [];
-        let nextStart = s.actionSince;
-        for (let hi = 0; hi < history.length; hi++) {
-          const entry = history[hi]!;
-          if (!Number.isFinite(nextStart) || !Number.isFinite(safeTick)) break;
-          const prev = beforeNowAt(entry, nextStart - k);
+        /**
+         * The walk home from `prev`, the last step drawn of a sip that the start at `cutAt` cut. With the glass
+         * or the cigar off its place: the sip's own steps to where both are home, then the ease. Else (B2105:
+         * a sip cut before the glass is lifted or after the cigar is back, his hands far from their rest): the
+         * ease alone, from the step he was at. `paced` and `easeSteps` are the walk of a state that does not
+         * name the cut sip (`befores` alone, which drops it 9 steps on); a state that names it (`homing`) walks
+         * the sip's own steps one a drawn step and eases over CUT_SIP_EASE_STEPS. True when `prev` is such a sip.
+         */
+        const walkHomeFrom = (prev: Now, cutAt: number, paced: boolean, easeSteps: number, easeAlone: boolean): boolean => {
           const gRow = prev.as === "PLAYS" ? SIP_GLASS_WINDOWS[prev.name] : undefined;
           const gValid = !!gRow && clips.get(prev.name)?.steps === gRow.steps;
           const cRow = prev.as === "PLAYS" ? cigar[prev.name] : undefined;
           const cValid = !!cRow && clips.get(prev.name)?.steps === cRow.steps;
           const glassOff = gValid && prev.step > gRow!.grab && prev.step < gRow!.back;
           const cigarOff = cValid && prev.step >= cRow!.out && prev.step < cRow!.back;
-          if (glassOff || cigarOff) {
-            const elapsedSinceCut = Math.floor((safeTick - nextStart) / k);
-            if (Number.isFinite(elapsedSinceCut) && elapsedSinceCut >= 0) {
-              // B707 (2) + B1000 (2) + B1038 (3): walk home past BOTH glass set-down (`grab`/`back`) AND cigar
-              // return (`out - 1`/`back`). If cut during the stationary lips hold, start lowering immediately
-              // from `holdEnd` so a subsequent cut (e.g. seed 5 tick 16272) cannot evict the sip from `befores`
-              // before the glass and cigar finish returning.
-              const safeStart =
-                gValid && cValid
-                  ? Math.min(gRow!.grab, cRow!.out - 1)
-                  : gValid
-                    ? gRow!.grab
-                    : Math.max(0, cRow!.out - 1);
-              const lipsWin = glassOff ? SIP_LIPS_WINDOWS[prev.name] : undefined;
-              const startFrom =
-                lipsWin && prev.step >= lipsWin.holdStart && prev.step < lipsWin.holdEnd
-                  ? lipsWin.holdEnd
-                  : prev.step;
-              const safeEnd =
-                glassOff && (!cValid || gRow!.back - startFrom >= 4)
-                  ? gRow!.back
-                  : cValid
-                    ? cRow!.back
-                    : gRow!.back;
-              const toStart = prev.step - safeStart;
-              const toEnd = safeEnd - startFrom;
-              const goBack = toStart <= toEnd;
-              const dist = goBack ? toStart : toEnd;
-              const endStep = goBack ? safeStart : safeEnd;
-              // B1197 (1): pace long cut-sip carries home so the glass reaches the felt before a second
-              // action can evict the cut sip from `s.befores`, while keeping every step <= 60 mm.
-              const pace =
-                prev.name === "sal.action.sip.3" ? 1.23 : prev.name === "sal.action.sip.1" ? 1.16 : 1;
-              const totalSteps = dist > 9 && pace > 1 ? Math.max(1, Math.ceil(dist / pace)) : dist;
-              const progress = elapsedSinceCut + 1;
-              if (progress <= totalSteps) {
-                const frac = totalSteps > 0 ? progress / totalSteps : 1;
-                const fromStep = goBack ? prev.step : startFrom;
-                // B1264 (5): when pacing a backward cut-sip carry across `cRow.out`, land on `cRow.out`
-                // on the penultimate tick before stepping to `cRow.out - 1`, so the cigar never skips
-                // over the mouth-contact handoff step (`holds.L` is stationary on the coaster there).
-                const landOnCigarOut =
-                  totalSteps < dist && goBack && cValid && endStep === cRow!.out - 1 && totalSteps >= 2;
-                const carriedStep = landOnCigarOut
-                  ? progress < totalSteps
-                    ? arcStepBetween(prev.name, fromStep, cRow!.out, progress / (totalSteps - 1), safeWorld)
-                    : endStep
-                  : totalSteps < dist
-                    ? arcStepBetween(prev.name, fromStep, endStep, frac, safeWorld)
-                    : goBack
-                      ? prev.step - progress
-                      : startFrom + progress;
-                now = { name: prev.name, step: carriedStep, as: "PLAYS" };
-                carryingCutSip = true;
-                if (!goBack && cValid && safeEnd < cRow!.back && progress >= totalSteps - 3) {
-                  cutSipCigarReturn = (progress - (totalSteps - 4)) / 4; // 0.25, 0.5, 0.75, 1.0 at safeEnd
-                }
-              } else {
-                const afterEnd = progress - totalSteps;
-                if (afterEnd <= TRANSITION_BLEND_STEPS) {
-                  cutSipEase = {
-                    backPose: { name: prev.name, step: endStep, as: "PLAYS" },
-                    weight: smoothstep01(afterEnd / (TRANSITION_BLEND_STEPS + 1)),
-                  };
-                }
+          if (!glassOff && !cigarOff) {
+            if (!easeAlone || !gValid || prev.step >= gRow!.steps - 1) return false;
+            const afterCut = Math.floor((safeTick - cutAt) / k) + 1;
+            if (Number.isFinite(afterCut) && afterCut >= 1 && afterCut <= easeSteps) {
+              cutSipEase = { backPose: prev, weight: smoothstep01(afterCut / (easeSteps + 1)), alone: true };
+            }
+            return true;
+          }
+          const elapsedSinceCut = Math.floor((safeTick - cutAt) / k);
+          if (Number.isFinite(elapsedSinceCut) && elapsedSinceCut >= 0) {
+            // B707 (2) + B1000 (2) + B1038 (3): walk home past BOTH glass set-down (`grab`/`back`) AND cigar
+            // return (`out - 1`/`back`). If cut during the stationary lips hold, start lowering immediately
+            // from `holdEnd` so a subsequent cut (e.g. seed 5 tick 16272) cannot evict the sip from `befores`
+            // before the glass and cigar finish returning.
+            const safeStart =
+              gValid && cValid
+                ? Math.min(gRow!.grab, cRow!.out - 1)
+                : gValid
+                  ? gRow!.grab
+                  : Math.max(0, cRow!.out - 1);
+            const lipsWin = glassOff ? SIP_LIPS_WINDOWS[prev.name] : undefined;
+            const startFrom =
+              lipsWin && prev.step >= lipsWin.holdStart && prev.step < lipsWin.holdEnd
+                ? lipsWin.holdEnd
+                : prev.step;
+            // A state that names the cut sip (`paced` false) has the time to walk on to the cigar's own `back`:
+            // his hand puts it in his mouth as the sip does, and it is never out of a hand in the air (B2108 (3)).
+            const safeEnd =
+              paced && glassOff && (!cValid || gRow!.back - startFrom >= 4)
+                ? gRow!.back
+                : cValid
+                  ? Math.max(cRow!.back, glassOff ? gRow!.back : 0)
+                  : gRow!.back;
+            const toStart = prev.step - safeStart;
+            const toEnd = safeEnd - startFrom;
+            const goBack = toStart <= toEnd;
+            const dist = goBack ? toStart : toEnd;
+            const endStep = goBack ? safeStart : safeEnd;
+            // B1197 (1): pace long cut-sip carries home so the glass reaches the felt before a second
+            // action can evict the cut sip from `s.befores`, while keeping every step <= 60 mm.
+            const pace =
+              prev.name === "sal.action.sip.3" ? 1.23 : prev.name === "sal.action.sip.1" ? 1.16 : 1;
+            const totalSteps = paced && dist > 9 && pace > 1 ? Math.max(1, Math.ceil(dist / pace)) : dist;
+            const progress = elapsedSinceCut + 1;
+            if (progress <= totalSteps) {
+              const frac = totalSteps > 0 ? progress / totalSteps : 1;
+              const fromStep = goBack ? prev.step : startFrom;
+              // B1264 (5): when pacing a backward cut-sip carry across `cRow.out`, land on `cRow.out`
+              // on the penultimate tick before stepping to `cRow.out - 1`, so the cigar never skips
+              // over the mouth-contact handoff step (`holds.L` is stationary on the coaster there).
+              const landOnCigarOut =
+                totalSteps < dist && goBack && cValid && endStep === cRow!.out - 1 && totalSteps >= 2;
+              const carriedStep = landOnCigarOut
+                ? progress < totalSteps
+                  ? arcStepBetween(prev.name, fromStep, cRow!.out, progress / (totalSteps - 1), safeWorld)
+                  : endStep
+                : totalSteps < dist
+                  ? arcStepBetween(prev.name, fromStep, endStep, frac, safeWorld)
+                  : goBack
+                    ? prev.step - progress
+                    : startFrom + progress;
+              now = { name: prev.name, step: carriedStep, as: "PLAYS" };
+              carryingCutSip = true;
+              if (!goBack && cValid && safeEnd < cRow!.back && progress >= totalSteps - 3) {
+                cutSipCigarReturn = (progress - (totalSteps - 4)) / 4; // 0.25, 0.5, 0.75, 1.0 at safeEnd
+              }
+            } else {
+              const afterEnd = progress - totalSteps;
+              if (afterEnd <= easeSteps) {
+                cutSipEase = {
+                  backPose: { name: prev.name, step: endStep, as: "PLAYS" },
+                  weight: smoothstep01(afterEnd / (easeSteps + 1)),
+                };
               }
             }
-            break;
           }
-          nextStart = entry.since;
+          return true;
+        };
+        // B2108 (1): the state names the cut sip until its walk home is over (`homing`, written by the puppet
+        // at the start that cut it, src/scenes/sal/puppet/system.ts); the drawer keeps no memory. A state
+        // without the field is walked from `befores` as before.
+        const homing = (s as { homing?: { action: string; variant: number; since: number; line: string | null; lineSince: number; cutAt: number } | null }).homing;
+        if (homing && Number.isFinite(homing.cutAt) && Number.isFinite(safeTick) && homing.cutAt <= safeTick && homing.cutAt <= s.actionSince) {
+          walkHomeFrom(beforeNowAt(homing, homing.cutAt - k), homing.cutAt, false, CUT_SIP_EASE_STEPS, true);
+        } else {
+          const history = s.befores && s.befores.length > 0 ? s.befores : s.before ? [s.before] : [];
+          let nextStart = s.actionSince;
+          for (let hi = 0; hi < history.length; hi++) {
+            const entry = history[hi]!;
+            if (!Number.isFinite(nextStart) || !Number.isFinite(safeTick)) break;
+            if (walkHomeFrom(beforeNowAt(entry, nextStart - k), nextStart, true, TRANSITION_BLEND_STEPS, false)) break;
+            nextStart = entry.since;
+          }
         }
       }
     }
@@ -1440,7 +1473,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       order.push("sip");
     }
     if (!servePlan && !play) {
-      if (cutSipEase) {
+      if (cutSipEase && !cutSipEase.alone) {
         sipRig.clearGlassOnRelease(safeWorld, cutSipEase.weight);
       } else if (
         carryingCutSip &&
