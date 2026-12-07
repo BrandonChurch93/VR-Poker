@@ -105,7 +105,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
    */
   const mustFail = (s: SoundStart | null = start): boolean => !s || s.state === "cannot-decode" || (s.state === "nothing-shipped" && shipped);
 
-  const prepare = (prepareOptions?: { deferLoad?: boolean }): Promise<SoundStart> => {
+  const prepare = (): Promise<SoundStart> => {
     if (preparing) return preparing;
     preparing = (async () => {
       try {
@@ -149,7 +149,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
         }
         // Made at load, and silent: its master level is 0 and the context is not resumed before the press.
         player = createPlayer({ audio: context, loader, config: c, clock });
-        if (!prepareOptions?.deferLoad) loader.begin();
+        loader.begin();
       }
       return start;
     })();
@@ -201,13 +201,8 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     sitDown(): boolean {
       if (mustFail(start)) return false;
       sat = true;
-      loader?.begin();
       if (player) void player.resume();
       return true;
-    },
-    /** Starts fetching queued voice/sfx clips when `prepare({ deferLoad: true })` deferred them until after frame 0. */
-    beginLoading(): void {
-      loader?.begin();
     },
     /** The night ended or the player left: silent again. */
     standUp() {

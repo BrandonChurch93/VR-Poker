@@ -1,0 +1,124 @@
+{
+  "script": "node tools/record-film-lab.mjs",
+  "resolution": [
+    1280,
+    720
+  ],
+  "sha256": {
+    "public/assets/men/sal-body.film.glb": "a53be856b830e67c438155ed1615a6425875c6d8cfd2b5dc8c3d596f4021dda3",
+    "public/assets/men/sal-head.film.glb": "ed95a2126f343fd0a02e9e42c03dffe2ce65fd4f1f8b2dfa970493255c3f8d85",
+    "public/models/hands/left-hand.film.glb": "cf17d37dc2c5b26c405cf1b3aea8954c0b64ecf3916944ce21790ab8ab4cc2e4",
+    "public/models/hands/right-hand.film.glb": "b9fef993617a952289fdd638440966a520bd8a3b416782d538358bb663fd1770",
+    "public/models/room/room.film.glb": "109a419a8fa2e3a243cd3ba45c5369548715c2597934d609095a9b9e3c7edfd6",
+    "public/models/table/table.film.glb": "c0df122f56c6d8476bfd0a913fd83db4bc7431df40f66a8a41afa8cad8e6ebec",
+    "config/look.json": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+    "src/world/lights.ts": "b6e6ebfa61dd20662944181217b33d3664e4c94064e0caa4b481d87f7cfd8893",
+    "src/world/look.ts": "46d47b227862ed8559d7bb13de6b95a763e35111aa49d0725acc7b89c2d725f9",
+    "src/world/materials.ts": "3345450265f79045c8847d23f3c8dda8d56f9807dd86a10142b9c1066815d3d6",
+    "src/hands/built.ts": "5c241f5d44d3b32594a9884a500ac250337a6991ecf49ad72e20f562f1ec8932",
+    "src/hands/sleeve.ts": "fe493903a43f9caae89dd7abc1346c33adc8537ebb63c098f114c10007e9b4bb",
+    "src/scenes/sal/built/man.ts": "b349a4fdb9c8c73c97ed9f1c9fc24d95493e6f2487e17ce190c3b13b0524c393",
+    "src/scenes/sal/puppet/system.ts": "6f6e072ea9b3ff9002d12641ad1ac81377264b219d16809886c56507a128745b"
+  },
+  "salBodymask": {
+    "preset": "hand.ante",
+    "seed": 42,
+    "step": 2,
+    "camera": "eyes",
+    "filmLab": {
+      "tie": [
+        31.387102169933943,
+        24.62462571872139,
+        11.2284834444935
+      ],
+      "shirt": [
+        64.50640713368989,
+        15.488142080848009,
+        19.055698217018396
+      ],
+      "vest": [
+        50.62704191987116,
+        24.018038448541553,
+        17.03649973990218
+      ],
+      "handL": [
+        68.92846480505668,
+        26.20702728347635,
+        27.878224694194525
+      ],
+      "handR": [
+        45.295861139015564,
+        25.079870006296773,
+        15.893546329132686
+      ]
+    },
+    "roughHands": {
+      "handL": [
+        66.83858760280397,
+        25.15331052178639,
+        27.1035035566999
+      ],
+      "handR": [
+        42.56561849302797,
+        24.97408640003759,
+        15.705177440851257
+      ]
+    }
+  },
+  "handSkinSeat": {
+    "preset": "hand.before-draw",
+    "seed": 1987,
+    "step": 30,
+    "camera": "eyes",
+    "film": {
+      "left_hand": {
+        "pixels": 8405,
+        "median": [
+          218,
+          159,
+          128
+        ],
+        "over240RedPercent": 7.7,
+        "saturation": 0.41,
+        "luma5_50_95": [
+          94,
+          169,
+          211
+        ],
+        "lumaSpread": 117
+      },
+      "right_hand": {
+        "pixels": 7595,
+        "median": [
+          210,
+          149,
+          118
+        ],
+        "over240RedPercent": 3,
+        "saturation": 0.43,
+        "luma5_50_95": [
+          74,
+          159,
+          179
+        ],
+        "lumaSpread": 105
+      },
+      "cuffs": {
+        "pixels": 10480,
+        "median": [
+          87,
+          93,
+          112
+        ],
+        "over240RedPercent": 0,
+        "saturation": 0.22,
+        "luma5_50_95": [
+          61,
+          93,
+          121
+        ],
+        "lumaSpread": 59
+      }
+    }
+  }
+}

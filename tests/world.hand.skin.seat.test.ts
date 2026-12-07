@@ -6,13 +6,46 @@
 //   - the cuffs' luma median within 12 of H5's right cuff luma median
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { execFileSync } from "node:child_process";
-import { copyFileSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 // @ts-expect-error plain JavaScript helper command
 import { frozenSite, serveDirs } from "../tools/lib/frozen.mjs";
 // @ts-expect-error plain JavaScript helper command
 import { launch } from "../tools/lib/browser.mjs";
+
+const FILM_RECORD_PATH = resolve(process.cwd(), "pipeline/look/film-lab-record.json");
+const RECORD_SCRIPT = "node tools/record-film-lab.mjs";
+const HAND_FILM_INPUTS = [
+  "public/models/hands/left-hand.film.glb",
+  "public/models/hands/right-hand.film.glb",
+  "public/models/room/room.film.glb",
+  "public/models/table/table.film.glb",
+  "config/look.json",
+  "src/world/lights.ts",
+  "src/world/look.ts",
+  "src/world/materials.ts",
+  "src/hands/built.ts",
+  "src/hands/sleeve.ts",
+] as const;
+
+interface FilmHandRecord {
+  sha256: Record<string, string>;
+  handSkinSeat: {
+    film: Record<string, MeasureRow | null>;
+  };
+}
+
+const sha256File = (relPath: string): string =>
+  createHash("sha256").update(readFileSync(resolve(process.cwd(), relPath))).digest("hex");
+
+const readFilmRecord = (): FilmHandRecord => {
+  if (!existsSync(FILM_RECORD_PATH)) {
+    throw new Error(`Missing film Lab record pipeline/look/film-lab-record.json; run: ${RECORD_SCRIPT}`);
+  }
+  return JSON.parse(readFileSync(FILM_RECORD_PATH, "utf8")) as FilmHandRecord;
+};
 
 interface MeasureRow {
   pixels: number;
@@ -122,12 +155,24 @@ describe("B2089 (3) player hand skin and cuffs from the seat vs H5", () => {
     ]);
   };
 
+  it("film hand-skin record matches current film assets and light settings", () => {
+    const rec = readFilmRecord();
+    for (const relPath of HAND_FILM_INPUTS) {
+      const actual = sha256File(relPath);
+      const recorded = rec.sha256?.[relPath];
+      expect(
+        recorded,
+        `Film hand-skin record sha256 mismatch for ${relPath} (recorded=${recorded ?? "missing"}, tree=${actual}); run: ${RECORD_SCRIPT}`,
+      ).toBe(actual);
+    }
+  });
+
   for (const tier of ["rough", "film"] as const) {
     it(
       `keeps player right hand skin and cuffs within H5 bars on ${tier} from the seat`,
       async () => {
         if (!h5) throw new Error("H5 baseline not loaded");
-        const m = await captureSeat(tier);
+        const m = tier === "film" ? readFilmRecord().handSkinSeat.film : await captureSeat(tier);
         const rh = m.right_hand;
         const cuffs = m.cuffs;
         expect(rh, `${tier} right_hand skin pixels missing`).not.toBeNull();

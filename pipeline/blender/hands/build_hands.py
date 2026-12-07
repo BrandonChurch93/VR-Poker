@@ -285,6 +285,22 @@ def tileable_noise_2d(res, cells, seed):
     return (c00 * (1.0 - su) + c10 * su) * (1.0 - sv) + (c01 * (1.0 - su) + c11 * su) * sv
 
 
+def tileable_noise_uv(res, cells_u, cells_v, seed):
+    """tileable_noise_2d with its own count of cells each way: `cells_u` across the sheet, `cells_v` up it."""
+    rng = np.random.default_rng(seed)
+    grid = rng.random((cells_v, cells_u), dtype=np.float64)
+    uu, vv = np.meshgrid(np.linspace(0.0, cells_u, res, endpoint=False), np.linspace(0.0, cells_v, res, endpoint=False))
+    i0 = np.floor(uu).astype(np.int64) % cells_u
+    j0 = np.floor(vv).astype(np.int64) % cells_v
+    i1 = (i0 + 1) % cells_u
+    j1 = (j0 + 1) % cells_v
+    fu = uu - np.floor(uu)
+    fv = vv - np.floor(vv)
+    su = fu * fu * (3.0 - 2.0 * fu)
+    sv = fv * fv * (3.0 - 2.0 * fv)
+    return (grid[j0, i0] * (1.0 - su) + grid[j0, i1] * su) * (1.0 - sv) + (grid[j1, i0] * (1.0 - su) + grid[j1, i1] * su) * sv
+
+
 def height_to_normal_png(height, strength, out_path):
     """Convert 2D height field [0..1] to tangent-space normal map PNG (Non-Color)."""
     h = np.asarray(height, dtype=np.float64)
@@ -301,6 +317,12 @@ def height_to_normal_png(height, strength, out_path):
 # ---------------------------------------------------------------------------
 # Procedural PBR Textures (computed in linear light, explicit sRGB conversion)
 # ---------------------------------------------------------------------------
+# The sleeve's broad light and dark: how far a patch moves the weft's floats' paleness and the pale thread's width.
+BROAD_FLOATS = 0.16
+BROAD_FLOATS_LESS = 0.03
+BROAD_THREAD = 0.035
+
+
 def generate_textures(level):
     res = 1024 if level == "film" else 512
     dial_res = 512 if level == "film" else 256
@@ -432,8 +454,22 @@ def generate_textures(level):
     fleck_n = tileable_noise_2d(res, 200, SEED + 105)
     # (three steps of paleness, not a ramp: the sheet's PNG is 1.10 MB with them and 1.29 MB without, and the left
     # film file must stay under 10 MB)
-    fleck = 0.20 + 0.80 * np.round(np.clip((fleck_n - 0.20) / 0.50, 0.0, 1.0) * 2.0) / 2.0
-    rib_colour = np.clip((phase - 0.56) / 0.14, 0.0, 1.0) * np.clip((0.98 - phase) / 0.10, 0.0, 1.0)
+    # The sleeve's broad light and dark (ruling B2256, 5): on H3, H4 and H5 the sleeve's coarse part (weave_measure.py:
+    # the luma between a blur of 0.03 of the sleeve's width and one four times as wide) reads 0.064 to 0.087 of its
+    # smooth part; from the eyes at rest these sheets read 0.027 to 0.055. `broad` is a field of soft patches about a
+    # tenth of the sheet across and twice as long up the arm, above the cuff's band only. Where it stands high more of
+    # the weft's floats are pale and the pale thread is wider; where it stands low, fewer and narrower. No colour is
+    # multiplied: a float keeps one of its three steps and the thread's width moves by whole steps of the weave's own
+    # phase (1/256 of a rib), so the sheet's PNG stays the size it was (the left film file has 25 kB to spare under
+    # 10 MB; the same patches multiplied into the colour cost 465 kB). tests/hands.denim-weave.test.ts holds the number.
+    broad = 0.7 * tileable_noise_uv(res, 18, 10, SEED + 107) + 0.3 * tileable_noise_uv(res, 9, 5, SEED + 108)
+    broad = (broad - broad.mean()) / broad.std()
+    above_band = np.clip((vv - 0.20) / 0.06, 0.0, 1.0)
+    broad = broad * (above_band * above_band * (3.0 - 2.0 * above_band))
+    # (BROAD_FLOATS_LESS keeps the sheet's mean where it stood: the three steps do not take the patches evenly)
+    fleck = 0.20 + 0.80 * np.round(np.clip((fleck_n + BROAD_FLOATS * broad - BROAD_FLOATS_LESS - 0.20) / 0.50, 0.0, 1.0) * 2.0) / 2.0
+    rib_wider = np.round(BROAD_THREAD * broad * 256.0) / 256.0
+    rib_colour = np.clip((phase - 0.56 + rib_wider) / 0.14, 0.0, 1.0) * np.clip((0.98 - phase) / 0.10, 0.0, 1.0)
     weft_mix = np.clip(0.02 + 0.66 * rib_colour * fleck + 0.07 * wear, 0.0, 0.90)[..., None]
     denim_lin = denim_warp[None, None, :] * (1.0 - weft_mix) + denim_weft[None, None, :] * weft_mix
 
@@ -1609,6 +1645,14 @@ SLEEVE_FAR_FOLD = 1.0
 # its gathers and wrinkles come in (tests/hands.cuff-hem.test.ts reads the step off the built files).
 HEM_STEP_M = 0.0016
 SLEEVE_GATHER_IN_M = 0.020
+# Where the cuff's placket and its brass button lie round the wrist: turned this many of the rough tier's 28 strips
+# from the thumb's side onto the back of the wrist (9 strips: the placket's line 6.3 degrees short of the back's
+# middle by the cloth's own count round, the button's middle 9.2 degrees short of it as the eye measures round the
+# arm; 12 strips, 43.2 degrees past it, stood the right button edge on at the sleeve's outline from the seat), and
+# how far behind the cuff's edge at the hand the button's middle is, metres (tests/hands.cuff-button.test.ts reads
+# the button's place off the built files).
+PLACKET_TURN_STRIPS = 9
+BUTTON_BEHIND_HEM_M = 0.024
 
 
 def _smooth01(x):
@@ -1699,9 +1743,19 @@ def build_denim_cuff(side, level):
         far_fold_of[len(profile)] = (1.0 + along, SLEEVE_FAR_FOLD if level == "film" else 0.0)
         profile.append((dy, 0.0560, 0.0420, v_uv, "sleeve"))
 
-    # Place u=0.50 placket & brass tack button on thumb-side front (angled 32 deg toward palm)
-    # so the brass cuff button sits clearly in view on Open Palm (H3 Pose 1) AND Rest (H5)!
-    th_placket = -math.radians(32.0) if t > 0 else (math.pi + math.radians(32.0))
+    # The placket (the sheet's u = 0.50) and the brass button lie on the back of the cuff, at its middle: H5 shows
+    # the right cuff's button on the top of the cuff from the seat.
+    # Before, they lay on the thumb's side, 32 degrees toward the palm, and from the eyes at rest the button was a
+    # sliver at the frame's lower edge (MEASURED Dec 6, 2026: 115 px of brass on the rough tier, 61 px on film,
+    # against 700 px in H5). The thumb's side is +x on the left hand (t > 0) and -x on the right.
+    #
+    # The cloth is turned round the arm by a whole number of its strips (PLACKET_TURN_STRIPS of the rough tier's 28,
+    # twice as many of the film tier's 56), so its points stand at the same angles round the arm as they stood: the
+    # page reads the cuff's lip by the angle (src/hands/clay-pose.ts, cuffLip, 24 places round the arm), and a turn
+    # by a part of a strip left a place at the back of the right arm with no point of the lip in it (MEASURED on a
+    # trial at 35 degrees: a blade of cloth drawn forward over the back of the right hand).
+    placket_turn = 2.0 * math.pi * PLACKET_TURN_STRIPS / 28.0
+    th_placket = (-math.radians(32.0) + placket_turn) if t > 0 else (math.pi + math.radians(32.0) - placket_turn)
 
     ring_verts = []
     for idx_r, (dy, rx, rz, v_uv, region) in enumerate(profile):
@@ -1864,7 +1918,7 @@ def build_denim_cuff(side, level):
     add_ellipsoid_bm(bm_btn, (0.0, 0.0, btn_h * 0.56), (btn_r * 0.30, btn_r * 0.30, 0.0008), u_segs=btn_segs, v_segs=6)
     cx_b, cz_b = math.cos(th_placket), math.sin(th_placket)
     rx_b, rz_b = 0.0468, 0.0332
-    btn_pos = Vector((cx_b * rx_b, y_start_base - 0.024, cz_b * rz_b - 0.002))
+    btn_pos = Vector((cx_b * rx_b, y_start_base - BUTTON_BEHIND_HEM_M, cz_b * rz_b - 0.002))
     btn_nrm = Vector((cx_b / rx_b, 0.0, cz_b / rz_b)).normalized()
     M_btn = Matrix.Translation(btn_pos) @ btn_nrm.to_track_quat("Z", "Y").to_matrix().to_4x4()
     bmesh.ops.transform(bm_btn, matrix=M_btn, verts=bm_btn.verts)

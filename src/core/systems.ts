@@ -10,7 +10,6 @@ import { soundPlaces } from "../scenes/sal/puppet/rest";
 import { system as things } from "../scenes/table";
 import { system as vince } from "../scenes/vince";
 import { setPlaces, sound as pageSound, system as sound } from "../sound";
-import { isFaceLineReady } from "../faces/store";
 import { soundingSpanOf } from "../sound/book";
 import { shopSystem, type ShopSystem } from "../shop";
 import { system as ui } from "../ui/system";
@@ -44,7 +43,7 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
   const shop = shopSystem({ config: setup.config ?? showcase });
   const talk = talkJoin({
     lineSeconds: pageSound.lineSeconds,
-    lineReady: (lineId: string) => pageSound.lineReady(lineId) && isFaceLineReady(lineId),
+    lineReady: pageSound.lineReady,
     picks,
     soundingSpan: soundingSpan ?? soundingSpanOf,
     salBald: () => shop.engine().salBald(),

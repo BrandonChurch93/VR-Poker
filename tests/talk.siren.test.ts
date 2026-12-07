@@ -2,7 +2,11 @@
 // and 1987 (section 3.7): no line of level 3 or 4 but D1.m15's starts inside a quiet; no line is cut by a
 // siren; no hand has two exchanges; D1.m15 is said at most once a night and never without a siren.
 //
-// The room has no schedule of sirens yet (src/scenes/room is not the engine's), so the ticks a siren is due on
+// The room's own street (src/scenes/room/street.ts, when the room has one) is switched off in every night of
+// this file: each call of `sirenNight` passes false as its fourth argument (`streetOff`; the lead's B2291 (1),
+// after his ruling of Dec 2, 2026, 6:35 PM MT). The rules held here are the talk's, and they are held on sirens
+// placed by this file, where the room's own one or two a night would only add to them. Until the room has a
+// street the switch does nothing. So the ticks a siren is due on
 // are this file's: one schedule of two a night (minutes 7 and 14), and a hard one (a siren due every 24 s from
 // second 30, far more than a night has) that lands sirens in every part of a hand and makes the hold show. The siren's span is read from the shipped list
 // (public/audio/manifest.json), the numbers the sound's `soundingSpanOf` gives: 0.73 to 10.19 s of 12.00 s.
@@ -50,7 +54,7 @@ const span = sirenSpanOfTheList();
 const nights = new Map<string, SirenNight>();
 const nightOf = (schedule: string, seed: number): SirenNight => {
   const key = `${schedule}|${seed}`;
-  if (!nights.has(key)) nights.set(key, sirenNight(seed, SCHEDULES[schedule], span));
+  if (!nights.has(key)) nights.set(key, sirenNight(seed, SCHEDULES[schedule], span, false));
   return nights.get(key) as SirenNight;
 };
 const quietEnd = (n: SirenNight, i: number): number => n.sirens[i].quietEndTick ?? n.lastTick + 1;
@@ -68,7 +72,7 @@ describe("the siren and the table: kit/addenda/014", () => {
 
   test("a night in which no siren is due is the night as it stands: the chained sha256 of world.game and world.talk of seeds 2, 3 and 1987", { timeout: LONG }, () => {
     for (const seed of SEEDS) {
-      const n = sirenNight(seed, [], span);
+      const n = sirenNight(seed, [], span, false);
       expect(n.sirens.length).toBe(0);
       expect(n.lastTick, `seed ${seed}, last tick`).toBe(STANDING[seed].lastTick);
       expect(n.chain.slice(0, 16), `seed ${seed}, the chained hash`).toBe(STANDING[seed].chain);
@@ -170,7 +174,7 @@ describe("the siren and the table: kit/addenda/014", () => {
   }
 
   test("with no sounding span from the sound, a siren that is due does not start, and nothing of D1.m15 is said", { timeout: LONG }, () => {
-    const n = sirenNight(2, SCHEDULES["two a night (minutes 7 and 14)"], null);
+    const n = sirenNight(2, SCHEDULES["two a night (minutes 7 and 14)"], null, false);
     expect(n.sirens.length).toBe(0);
     expect(n.lines.filter((l) => SIREN_LINES.includes(l.lineId)).length).toBe(0);
     expect(n.chain.slice(0, 16), "the night is the standing one").toBe(STANDING[2].chain);
