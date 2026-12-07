@@ -1837,6 +1837,45 @@ describe("Donnie's laugh on the page: no px of the head file stands as an island
   }
 });
 
+/**
+ * B2791 (2)(c), row first: both readers of the sheet d68 named a pale dotted rim at the image-left corner of rough's mouth at the laugh and
+ * stair steps along the lower lip's inner edge (STATED by the lead: ka7 counted 27 px that edge the black in his cell's x82 to 97, y56 to
+ * 81, 11 of them over lum 200). pale_px_edging_the_black.py counts the px that are not 0,0,0, have a px of the opening's black on one of
+ * their 8 sides and stand over lum 200 (0.2126 r + 0.7152 g + 0.0722 b), held where they stand in two draws of three (B1988 (4));
+ * lit_px_by_owner.py says whose draw each is. The bar is 0 of the head file's on both drawers. The px of the mouth's own draw (its teeth
+ * against the black) and beside it are printed and are not this row's.
+ */
+describe("Donnie's laugh on the page: no pale px of the head file edges the black of the open mouth (B2791 (2)(c))", () => {
+  for (const tier of ["rough"]) {
+    it(`${tier}, the laugh's widest face, 26.3 from the seat, both drawers: 0 px of the HEAD FILE over lum 200 with the opening's black on one of their 8 sides in two draws of three, read on this head file`, () => {
+      const mine = {};
+      for (const drawer of ["gl", "ss"]) {
+        const r = JSON.parse(readFileSync(`${DIR}/pale_px_edging_the_black_${tier}_laugh_${drawer}.json`, "utf8"));
+        const o = JSON.parse(readFileSync(`${DIR}/pale_px_edging_the_black_by_owner_${tier}_laugh_${drawer}.json`, "utf8"));
+        const file = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+        expect(r.head.sha256).toBe(file);
+        expect(o.head.sha256).toBe(file);
+        expect(o.reading.sha256, "the owners are read on the reading above").toBe(createHash("sha256").update(readFileSync(`${DIR}/pale_px_edging_the_black_${tier}_laugh_${drawer}.json`)).digest("hex"));
+        expect(r.drawer).toBe(drawer);
+        expect(o.drawer).toBe(drawer);
+        expect(r.draws.length).toBe(3);
+        expect(r.rules.blackIsEachOfRGBAtMost).toBe(0);
+        expect(r.rules.paleIsLumOver).toBe(200);
+        expect(r.rules.heldInAtLeastDrawsOf3).toBe(2);
+        expect(r.box).toEqual([640, 470, 960, 710]);
+        expect(r.camera.fovDeg).toBe(26.3);
+        expect(r.face.name).toBe("laughPeakA62f");
+        expect(o.pxHeldInTwoDrawsOfThree).toBe(r.pxInAtLeastTwoDrawsOfThree);
+        expect(o.theHeadFiles + o.theMouthsOwnDraw + o.besideTheMouthsDraw + o.metNoTriangle).toBe(r.pxInAtLeastTwoDrawsOfThree);
+        mine[drawer] = o.theHeadFiles + o.metNoTriangle;
+        console.log(`donnie tripo head, ${tier}, the laugh, drawer ${drawer}, box ${r.box}: ${r.draws[0].pxThatEdgeTheBlack} px edge the opening's black in the first draw (by lum ${JSON.stringify(r.edgePxOfTheFirstDrawByLum)}); ${r.pxInAtLeastTwoDrawsOfThree} of them over lum 200 in two draws of three (${r.groups.map((g) => `box ${g.box} ${g.px} px`).join("; ")}); the head file draws ${o.theHeadFiles} (bar 0; rows ${JSON.stringify(o.px.filter((q) => q.owner === "head").reduce((m, q) => ((m[q.triangleRow] = (m[q.triangleRow] || 0) + 1), m), {}))}), the mouth's own draw ${o.theMouthsOwnDraw}, beside the mouth's draw ${o.besideTheMouthsDraw} (the mouth's rows ${o.rowsOfTheMouthsDraw}; not this row's), met no triangle ${o.metNoTriangle}`);
+      }
+      expect(mine.gl).toBe(0);
+      expect(mine.ss).toBe(0);
+    });
+  }
+});
+
 // B2529 (1): the hair's builder's step nc1 (his fold_texels_step.py at his commit e0fd29386f56, taken by both readers on his sheet n51, STATED by the
 // lead) is carried into the rough file as it is: 17 texels of the normal picture at the hair's fold, and nothing else. The two readings are
 // glb_rows_diff.py's and pictures_px_differ.py's, of this folder, of the file with the step against the rough before it (sha256 90406a6d).
