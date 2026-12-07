@@ -196,9 +196,28 @@ export const drawnAt = (book: Book, s: Readonly<ManState>, tick: number, k: numb
 const homeOf = (row: Readonly<SipRow>, step: number, start: Readonly<StartOf>): number[] | null =>
   start.action === "idle" ? wayToRestOf(row, step) : wayHomeOf(row, step);
 
+/**
+ * `beforesLong`, where `befores` is its head, as the puppet writes the two on every start (tests/men.pacebefore:
+ * not its head on 0 starts of three nights). Null where it is not, or where either is empty: a slice written by
+ * hand over a walked night's state carries that night's `beforesLong` beside its own `befores`, and is read by
+ * `befores` alone, as it was before the list was kept (the row: tests/men.pacebefore, "a long list that befores
+ * is not the head of is not read").
+ */
+const longOf = (s: Readonly<ManState>): readonly Readonly<StartOf>[] | null => {
+  const long = s.beforesLong, short = s.befores;
+  if (!long || !short || short.length === 0 || long.length < short.length) return null;
+  for (let i = 0; i < short.length; i++) {
+    const a = long[i]!, b = short[i]!;
+    if (a.since !== b.since || a.action !== b.action || a.variant !== b.variant) return null;
+  }
+  return long;
+};
+
 /** His starts before this one, and what is drawn of one of them (`i`: how many starts back) on a tick. */
-const goingOver = (book: Book, s: Readonly<ManState>, k: number, names: ReadonlySet<string>) => {
-  const history: readonly Readonly<StartOf>[] = s.befores && s.befores.length > 0 ? s.befores : s.before ? [s.before] : [];
+const goingOver = (book: Book, s: Readonly<ManState>, k: number, names: ReadonlySet<string>, long = false) => {
+  // (`long`: the list kept as long as the shoulders' pace lasts, `beforesLong`, where the slice holds it.)
+  const list = (long ? longOf(s) : null) ?? s.befores;
+  const history: readonly Readonly<StartOf>[] = list && list.length > 0 ? list : s.before ? [s.before] : [];
   const at = (start: Readonly<StartOf>, i: number, t: number, until?: number): Drawn => {
     const plain = plainAt(book, start, t, k, names, until);
     const elapsed = Math.floor((t - start.since) / k);
@@ -626,8 +645,15 @@ const layOf = (arms: Readonly<Arms>, was: readonly number[], nows: readonly (rea
  * was first drawn, and the step of it that was drawn first (0; later where a sip's own steps home were drawn
  * first, as `drawnAt` has it). Null with no start before this one. A function of his slice alone, the same on
  * every tick of the action: what paces a hand's way in from where it was reads it (src/scenes/men/reach.ts).
+ *
+ * `from` is the pose he was drawn in on the puppet step before the ACTION's first tick. It is `before` but where
+ * a sip's own steps home stand between: there `before` is the last step of that way, some steps after the
+ * action's first tick, and `from` is the step of the sip the cut found him on. What stood on the step before the
+ * action (the look's turn of his shoulders, for its pace) is read on `from` (tests/men.sipcuthome: read on
+ * `before`, the pace of his rest after a cut sip began at his rest's turn and not at the sip's, a turn of 4.8
+ * degrees in one step and a wrist step of 64.8 mm, Vince).
  */
-export const enteredAt = (book: Book, s: Readonly<ManState>, k: number, names: ReadonlySet<string>): { step: number; before: Drawn } | null => {
+export const enteredAt = (book: Book, s: Readonly<ManState>, k: number, names: ReadonlySet<string>): { step: number; before: Drawn; from: Drawn } | null => {
   const { history, at } = goingOver(book, s, k, names);
   const prev = history[0];
   if (!prev) return null;
@@ -637,9 +663,40 @@ export const enteredAt = (book: Book, s: Readonly<ManState>, k: number, names: R
   if (home && home.length > 0) {
     const start = startOf(s);
     const way = homeward(book, from, home, (e) => plainAt(book, start, s.actionSince + e * k, k, names));
-    return { step: home.length, before: way.at(home.length - 1) };
+    return { step: home.length, before: way.at(home.length - 1), from };
   }
-  return { step: 0, before: from };
+  return { step: 0, before: from, from };
+};
+
+/**
+ * How he came into the action BEFORE the one he is doing, for the pace of the look's turn of his shoulders (the
+ * lead's B2527 (2), Dec 7, 2026: "on a cut out of an action whose own pace was still on, before is read with that
+ * action's pace laid on it (its own before on its own entered pose, its band at the step of the cut), one level
+ * deep, the drawer keeping nothing"): that action's first tick, the band of its pace on its last drawn step
+ * (`shouldersBandAt`), and the pose he was drawn in on the puppet step before its first tick, as `enteredAt`'s
+ * `from` is for the action he is doing (a sip's step where that action cut a sip, not the end of its way home). Null with no start before this one, and where that action's pace was over
+ * by the cut (from its step 34 nothing is paced and nothing of it is read). One level and no deeper: the pace the
+ * action before that one may have had is not read.
+ *
+ * WHERE THE SLICE'S CHAIN ENDS (the lead's B2549 (3)): `befores` holds the starts under 9 puppet steps before the
+ * action's and the one before those, and the pace lasts 34 steps, so on a cut at steps 9 to 33 of the action before
+ * `befores` does not hold the start that action was entered from. MEASURED on three nights (tests/men.pacebefore's
+ * head): that start was not his rest on 477 to 3,045 paced steps a night, so the pose is not taken as his home pose.
+ * It is read from `beforesLong` (src/core/world.ts), the same list kept 34 and 9 steps back, which holds on every
+ * cut out of a paced action every start `befores` held when that action began (34 alone held the start it was
+ * entered from and not what he was still going over from on that step: MEASURED, Donnie, seed 1987, tick 40,228,
+ * the one pose of 1,631 compared that differed). `known` is false only where the slice holds no start before that action (his
+ * first of the night, or a slice made by hand with no `beforesLong`): there the pose is his home pose at rest.
+ */
+export const enteredBeforeAt = (book: Book, s: Readonly<ManState>, k: number, names: ReadonlySet<string>): { since: number; band: number; before: Drawn; known: boolean } | null => {
+  const { history, at } = goingOver(book, s, k, names, true);
+  const prev = history[0];
+  if (!prev) return null;
+  const band = shouldersBandAt(Math.floor((s.actionSince - 1 - prev.since) / k) + 1);
+  if (!(band < SHOULDERS_BAND_MOST_RAD)) return null;
+  const came = history[1];
+  if (!came) return { since: prev.since, band, before: { name: book.home, step: 0, as: "HOLD" }, known: false };
+  return { since: prev.since, band, before: at(came, 2, prev.since - k), known: true };
 };
 
 const mostHome = new WeakMap<Book, number>();

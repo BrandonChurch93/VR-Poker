@@ -10,14 +10,14 @@ import { applyFace, type Head } from "../../../faces/head";
 import type { Face, FaceWorld, Performance } from "../../../faces/types";
 import { DONNIE } from "../character";
 import { faceBodyOf, frameOf, poseOf } from "../../sal/puppet/pose";
-import { enteredOf, HOME_PERFORMANCE, performanceAt, playedFor, type Now } from "./played";
+import { enteredBeforeOf, enteredOf, HOME_PERFORMANCE, performanceAt, playedFor, type Now } from "./played";
 import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../../men/drawn";
 import { cardOnWay, sinceBodyStep, withShouldersHeld } from "../../men/lookhold";
 import { makePoser } from "../../men/mix";
 import { faceRowWorld, withBodyBreath } from "../../men/facerow";
 import { laidOverOf, makeLaughOver, noteLaid, type LaughOverBody } from "../../men/laughover";
 import { ACT_OF_LINE, BOOK } from "./played";
-import { lookEased, lookOffAt, lookPaced, sipRowOf, type HoldPose, type SipRow } from "../../men/sip";
+import { lookEased, lookOffAt, lookPaced, SIP_RELEASE, sipRowOf, type HoldPose, type SipRow } from "../../men/sip";
 import { attachDonnieProps, type DonnieProps, type DonniePropState } from "./props";
 
 /** Chest rise at full breath in (metres), matching Donnie's puppet idle config. */
@@ -265,7 +265,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     poseDrawn(drawn);
     root.updateMatrixWorld(true);
     // While he drinks the head is the clip's: the share of the look's turn taken off on this step.
-    const off = lookOffAt(sips, now);
+    const off = lookOffAt(sips, now, SIP_RELEASE.Donnie);
     order.push("action");
 
     // 2. Face / live look / breath calculation.
@@ -354,7 +354,37 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       const entered = band < SHOULDERS_BAND_MOST_RAD ? enteredOf(s, k, names) : null;
       if (entered) {
         const sip = now.as === "PLAYS" && sips.has(now.name);
-        pace = { before: faceOf(lookTickBefore(s), sip ? 0 : lookOffAt(sips, entered.before)).shoulders.yaw, band, sip };
+        // Read on the pose of that step, not on the pose of the step being drawn (the lead's B2500 (2);
+        // tests/men.pacebefore, Vince's sip): on the action's later poses the faces' reader answered for the tick
+        // before it with a turn that tick never had. The step being drawn is written again after.
+        // A cut out of an action whose own pace was still on (the lead's B2527 (2); tests/men.pacebefore, the
+        // second row, Vince's): that step was itself drawn with a pace, so it is read with that action's pace
+        // laid on it (its own `before` on its own entered pose, its band at the step of the cut, a sip's
+        // taking-off as the sip laid it), one level deep and no deeper (`enteredBeforeAt`).
+        // The pose of that step is `from`, the step before the action's first tick: after a cut sip `before` is
+        // the end of the sip's own steps home, steps later (tests/men.sipcuthome).
+        // After a cut sip that is walked home by its own steps (`entered.step` over 0) the turn is read before
+        // the sip's taking-off on every step of the action, as it is while those steps are drawn: the steps home
+        // give the taking-off back and leave none, so the rest that follows them is paced from the turn the walk
+        // ends on. Read with the taking-off of the cut's step, the rest was paced from the sip's share of the
+        // turn again on the first step after the walk (tests/men.sipcuthome, the last row: his left wrist
+        // 114.4 mm at 20.0 degrees, sip.2 cut after step 28, drawn step 6 of the way).
+        const was = entered.from;
+        const cameIn = enteredBeforeOf(s, k, names);
+        let paceWas: Pace | null = null;
+        if (cameIn) {
+          const wasSip = was.as === "PLAYS" && sips.has(was.name);
+          poseDrawn(cameIn.before);
+          root.updateMatrixWorld(true);
+          const at = Math.min(lookTickBefore(s), lookTickBefore({ actionSince: cameIn.since, lookSince: s.lookSince }));
+          paceWas = { before: faceOf(at, wasSip ? 0 : lookOffAt(sips, cameIn.before, SIP_RELEASE.Donnie)).shoulders.yaw, band: cameIn.band, sip: wasSip };
+        }
+        poseDrawn(was);
+        root.updateMatrixWorld(true);
+        const before = faceOf(lookTickBefore(s), sip || entered.step > 0 ? 0 : lookOffAt(sips, was, SIP_RELEASE.Donnie), paceWas).shoulders.yaw;
+        poseDrawn(drawn);
+        root.updateMatrixWorld(true);
+        pace = { before, band, sip };
       }
     }
     let face = o.face ?? faceOf(tick, off, pace);
@@ -407,7 +437,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
               let yaw = face.shoulders.yaw;
               if (!o.face) {
                 root.updateMatrixWorld(true);
-                yaw = faceOf(lookTickBefore(s), lookOffAt(sips, d)).shoulders.yaw;
+                yaw = faceOf(lookTickBefore(s), lookOffAt(sips, d, SIP_RELEASE.Donnie)).shoulders.yaw;
               }
               yawOnTop(chest, yaw);
               riseOnTop(chest, breathM);

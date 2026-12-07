@@ -170,6 +170,14 @@ export const IDLE_PICKS = 720720;
  * (`CUT_MOVE_MOST_SECONDS`, three plain moves: 0.6 s, 9 puppet steps at 15 a second).
  */
 export const BEFORES_STEPS = 9;
+/**
+ * How many puppet steps back `beforesLong` reaches: the steps the built men's pace of the look's turn of the
+ * shoulders lasts after a change of action (src/scenes/men/drawn.ts: `shouldersBandAt` is SHOULDERS_BAND_MOST_RAD
+ * from step 34, and from there nothing is paced), and BEFORES_STEPS more, so that the list holds, for the action
+ * before this one, every start `befores` held when that action began (what he was still going over from on the
+ * step before it). tests/men.pacebefore.test.ts holds the numbers together.
+ */
+export const BEFORES_LONG_STEPS = 34 + BEFORES_STEPS;
 
 /** The idle's pick after `before`, from the number drawn: moved on by one until its step from `before` is divided by none of 2, 3, 5, 7, 11, 13. */
 export const idlePickAfter = (before: number, drawn: number): number => {
@@ -342,6 +350,13 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         if (T - b.since >= BEFORES_STEPS * k) break;
       }
       s.befores = list;
+      // The same list kept BEFORES_LONG_STEPS back (the lead's B2549 (3), Dec 7, 2026): `befores` is its head.
+      const long = [];
+      for (const b of [s.before, ...s.beforesLong]) {
+        long.push(b);
+        if (T - b.since >= BEFORES_LONG_STEPS * k) break;
+      }
+      s.beforesLong = long;
     }
     // The line as it stands on this action's first tick (the line's copy is made before any start on a step).
     s.lineAtStart = s.lineId ?? s.lastLineId ?? null;
