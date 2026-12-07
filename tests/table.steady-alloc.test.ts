@@ -32,6 +32,13 @@
  * list was walked by `for ... of` and asked for `data.letGo`, which most things' data do not have; walked by
  * its number and asked for its kind first (five kinds can be let go), 0.77 MB. The bar of 8.3 MB is a tenth of
  * what was made before; this file's own, not a ruling.
+ *
+ * While the night is made (B2100, 3: "The 70.95 MB while the night is made stays NOT MET by name ... cause
+ * first"): the table's warm pass (src/scenes/table/warm.ts: free-place calls on a table of its own, outside
+ * any tick) runs, and Math.hypot makes 0 bytes under it. SEEN FAILING (MEASURED, Dec 6, 2026) on 6db29687:
+ * Math.hypot made 68.50 MB of the 264.07 MB of the table's set-up, a row of numbers on every call. The
+ * table's own hypot (hyp.ts) gives the same numbers and makes none (tests/table.hyp.test.ts). What the warm
+ * pass makes in all is printed, not barred.
  * Headset: UNKNOWN; the MB are Node's on this machine.
  */
 import fs from "node:fs";
@@ -51,6 +58,8 @@ const MB_BAR = 7.3;
 const REST = "stepLetGoRest";
 /** A tenth of the 82.78 MB stepLetGoRest made on these 7,200 ticks before it read a thing's kind first. */
 const REST_BAR = 8.3;
+/** The table's warm pass, warm.ts: run once when the table is set up, outside any tick. */
+const WARM = "warmFreePlace";
 
 interface Tally { calls: number; arrays: number; objects: number; pushes: number }
 interface Night { engine: { step: (ticks: number) => void; world: { tick: number } } }
@@ -118,6 +127,41 @@ const bundled = async (): Promise<{ startNight: (o: Record<string, unknown>) => 
 };
 
 describe("what changedSince makes on a tick (things.ts; the lead's B2023, 4)", () => {
+  it(`night.first of seed ${SEED}, while the night is made: ${WARM} runs, and Math.hypot makes 0 bytes under it`, async () => {
+    (globalThis as unknown as { __tableAlloc: Tally }).__tableAlloc = { calls: 0, arrays: 0, objects: 0, pushes: 0 };
+    const b = await bundled();
+    const session = new inspector.Session();
+    session.connect();
+    const post = <T>(method: string, params?: object): Promise<T> => new Promise((done, fail) => session.post(method, params, (err, got) => (err ? fail(err) : done(got as T))));
+    try {
+      await post("HeapProfiler.enable");
+      await post("HeapProfiler.startSampling", { samplingInterval: 4096, includeObjectsCollectedByMajorGC: true, includeObjectsCollectedByMinorGC: true });
+      b.startNight({ preset: "night.first", seed: SEED, autoplay: true, mode: "capture" });
+      const { profile } = await post<{ profile: { head: HeapNode } }>("HeapProfiler.stopSampling");
+      let all = 0;
+      let warm = 0;
+      let hypotAll = 0;
+      let hypotWarm = 0;
+      const sum = (n: HeapNode, under: boolean) => {
+        const here = under || (n.callFrame.functionName === WARM && n.callFrame.url.endsWith(path.basename(b.file)));
+        const hypot = n.callFrame.functionName === "hypot" && n.callFrame.url === "";
+        all += n.selfSize;
+        if (here) warm += n.selfSize;
+        if (hypot) hypotAll += n.selfSize;
+        if (hypot && here) hypotWarm += n.selfSize;
+        for (const c of n.children ?? []) sum(c, here);
+      };
+      sum(profile.head, false);
+      const mb = (bytes: number) => (bytes / (1024 * 1024)).toFixed(2);
+      console.log(`MEASURED night.first, seed ${SEED}, while the night is made: by V8's sampling ${mb(all)} MB in all, ${mb(warm)} MB under ${WARM}, ${mb(hypotWarm)} MB of those in Math.hypot (${hypotWarm} bytes); Math.hypot in the whole making ${mb(hypotAll)} MB. Headset: UNKNOWN.`);
+      expect(warm, `bytes made under ${WARM} while the night is made (the pass runs; the count counts)`).toBeGreaterThan(0);
+      expect(hypotWarm, `bytes Math.hypot made under ${WARM}`).toBe(0);
+    } finally {
+      session.disconnect();
+      b.remove();
+    }
+  });
+
   it(`night.first of seed ${SEED}, ${TICKS} ticks: changedSince is called, makes 0 arrays, 0 objects and 0 pushes, and under ${MB_BAR} MB; ${REST} makes under ${REST_BAR} MB`, async () => {
     const tally: Tally = { calls: 0, arrays: 0, objects: 0, pushes: 0 };
     (globalThis as unknown as { __tableAlloc: Tally }).__tableAlloc = tally;

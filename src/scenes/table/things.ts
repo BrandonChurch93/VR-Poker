@@ -20,6 +20,7 @@ import type { ClockNumbers } from "../../core/tick";
 import type { Quat, Thing, ThingHappening, ThingsSlice, Vec3 } from "../../core/world";
 import { CRATE, LINE, REST_CLEAR_M, ROOM, SEATS, SIDE_TABLE, TABLE, type Box } from "./layout";
 import { KINDS, hasKind, kindOf, plainRadius, qAxis, qLying, qMul, qOnItsSide, qTurn, qUnit, yawOf, type Kind } from "./kinds";
+import { hyp2, hyp3 } from "./hyp";
 
 export const SIM = {
   gravity: 9.81,
@@ -80,14 +81,14 @@ export const clampVelocity = (v: Vec3, maxSpeed: number = SIM.maxSpeed): Vec3 =>
   const x = Number.isFinite(v[0]) ? v[0] : 0;
   const y = Number.isFinite(v[1]) ? v[1] : 0;
   const z = Number.isFinite(v[2]) ? v[2] : 0;
-  const speed = Math.hypot(x, y, z);
+  const speed = hyp3(x, y, z);
   if (!Number.isFinite(speed)) {
     const m = Math.max(Math.abs(x), Math.abs(y), Math.abs(z));
     if (!Number.isFinite(m) || m === 0) return [0, 0, 0];
     const nx = x / m;
     const ny = y / m;
     const nz = z / m;
-    const n = Math.hypot(nx, ny, nz) || 1;
+    const n = hyp3(nx, ny, nz) || 1;
     return [(nx / n) * maxSpeed, (ny / n) * maxSpeed, (nz / n) * maxSpeed];
   }
   if (speed > maxSpeed) {
@@ -129,7 +130,7 @@ export interface Ground {
 const inBox = (b: Box, x: number, z: number) => x >= b.x0 && x <= b.x1 && z >= b.z0 && z <= b.z1;
 /** The top of whatever solid lies under a place seen from above. */
 export const groundAt = (x: number, z: number): Ground => {
-  const d = Math.hypot(x, z);
+  const d = hyp2(x, z);
   if (d <= TABLE.feltRadius) return { y: TABLE.feltY, name: "felt" };
   if (d <= TABLE.radius) return { y: TABLE.feltY + TABLE.railRise, name: "rail" };
   if (inBox(SIDE_TABLE, x, z)) return { y: SIDE_TABLE.top, name: "side table" };
@@ -138,7 +139,7 @@ export const groundAt = (x: number, z: number): Ground => {
 };
 /** groundAt's height alone, with nothing made: for the pile rule, which asks on every tick for every thing near a move. */
 const groundYAt = (x: number, z: number): number => {
-  const d = Math.hypot(x, z);
+  const d = hyp2(x, z);
   if (d <= TABLE.feltRadius) return TABLE.feltY;
   if (d <= TABLE.radius) return TABLE.feltY + TABLE.railRise;
   if (inBox(SIDE_TABLE, x, z)) return SIDE_TABLE.top;
@@ -153,7 +154,7 @@ export const insideASolid = (p: Vec3, half: number, radius = 0): string | null =
   const tol = 1e-5;
   if (under < groundAt(p[0], p[2]).y - tol) return groundAt(p[0], p[2]).name;
   if (p[0] < ROOM.x0 - tol || p[0] > ROOM.x1 + tol || p[2] < ROOM.z0 - tol || p[2] > ROOM.z1 + tol || p[1] + half > ROOM.ceiling + tol) return "wall";
-  for (const m of MEN_SOLIDS) if (Math.hypot(p[0] - m.x, p[2] - m.z) < m.r + radius - 1e-4) return m.name;
+  for (const m of MEN_SOLIDS) if (hyp2(p[0] - m.x, p[2] - m.z) < m.r + radius - 1e-4) return m.name;
   return null;
 };
 
@@ -272,7 +273,7 @@ export const keepOut = (p: Vec3, half: number, radius: number): Vec3 => {
   z = Math.min(ROOM.z1 - radius, Math.max(ROOM.z0 + radius, z));
   y = Math.min(ROOM.ceiling - half, Math.max(half, y));
   for (const m of MEN_SOLIDS) {
-    const d = Math.hypot(x - m.x, z - m.z);
+    const d = hyp2(x - m.x, z - m.z);
     if (d < m.r + radius) {
       const nx = d > 1e-9 ? (x - m.x) / d : 0;
       const nz = d > 1e-9 ? (z - m.z) / d : 1;
@@ -287,7 +288,7 @@ export const keepOut = (p: Vec3, half: number, radius: number): Vec3 => {
     const deep = ground.y - (y - half);
     if (ground.name === "floor" || deep <= SIM.dipM) y = ground.y + half;
     else if (ground.name === "felt" || ground.name === "rail") {
-      const d = Math.hypot(x, z);
+      const d = hyp2(x, z);
       const nx = d > 1e-9 ? x / d : 0;
       const nz = d > 1e-9 ? z / d : 1;
       x = nx * (TABLE.radius + radius + 1e-6);
@@ -394,7 +395,7 @@ export const layAt = (things: ThingsSlice, t: Thing, x: number, z: number, q: Qu
   // nearest place where the whole of it lies on the felt. So no sleeper rests on the rail (ruling B356;
   // the house card "lies on the player's side of the table", kit/13-SHOP.md line 29).
   const kind = hasKind(t.kind) ? kindOf(t.kind) : null;
-  const far = Math.hypot(sx, sz);
+  const far = hyp2(sx, sz);
   if (kind && tooWideForRail(kind) && far > 1e-9 && far <= TABLE.radius) {
     const most = TABLE.feltRadius - reachAlong(t.q, kind, sx / far, sz / far) - 1e-6;
     if (far > most) { sx *= Math.max(0, most) / far; sz *= Math.max(0, most) / far; }
@@ -434,7 +435,7 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
   let x = px + dx;
   let z = pz + dz;
   let touched: string | null = null;
-  const speed = Math.hypot(t.v[0], t.v[2]);
+  const speed = hyp2(t.v[0], t.v[2]);
 
   // The walls.
   if (x < ROOM.x0 + r) { x = ROOM.x0 + r; bounceOff(t, 1, 0, SIM.wallBounce); touched = "wall"; }
@@ -446,7 +447,7 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
   for (const m of MEN_SOLIDS) {
     const ex = x - m.x;
     const ez = z - m.z;
-    const d = Math.hypot(ex, ez);
+    const d = hyp2(ex, ez);
     if (d < m.r + r) {
       const nx = d > 1e-9 ? ex / d : 0;
       const nz = d > 1e-9 ? ez / d : 1;
@@ -459,8 +460,8 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
 
   // The table: its side from outside, and the rail's inner face from the felt.
   const railTop = TABLE.feltY + TABLE.railRise;
-  const was = Math.hypot(px, pz);
-  const now = Math.hypot(x, z);
+  const was = hyp2(px, pz);
+  const now = hyp2(x, z);
   if (under < railTop - SIM.eps) {
     if (was >= TABLE.radius && now < TABLE.radius + r) {
       const nx = now > 1e-9 ? x / now : 0;
@@ -498,7 +499,7 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
   // Pushed out of one solid it may not land in another (a man sits a hand's breadth from the table's edge):
   // then it stays where it was, seen from above.
   for (const m of MEN_SOLIDS) {
-    if (Math.hypot(x - m.x, z - m.z) < m.r + r - 1e-9) {
+    if (hyp2(x - m.x, z - m.z) < m.r + r - 1e-9) {
       x = px;
       z = pz;
       t.v[0] = 0;
@@ -594,7 +595,7 @@ const tooWideForRail = (kind: Kind): boolean => !!kind.flat && Math.min(kind.siz
  */
 export const slipOffRail = (t: Thing, kind: Kind): [number, number] | null => {
   if (!tooWideForRail(kind)) return null;
-  const d = Math.hypot(t.p[0], t.p[2]);
+  const d = hyp2(t.p[0], t.p[2]);
   if (!(d > 1e-9) || d > TABLE.radius) return null;
   const nx = -t.p[0] / d;
   const nz = -t.p[2] / d;
@@ -646,13 +647,13 @@ const lies = (g: Thing): boolean => g.where === "table" && g.heldBy === null && 
 const upright = (g: Thing): boolean => !tipped(g) && Math.abs(qTurn(g.q, [0, 1, 0])[1]) >= 0.99;
 const reachOf = (g: Thing, kind: Kind, nx: number, nz: number): number => {
   if (kind.flat && kind.shape === "box") return reachAlong(g.q, kind, nx, nz);
-  if (!upright(g)) return Math.hypot(kind.size[0], kind.size[1], kind.size[2]) / 2;
+  if (!upright(g)) return hyp3(kind.size[0], kind.size[1], kind.size[2]) / 2;
   return kind.shape === "disc" ? (Math.max(kind.size[0], kind.size[2]) / 2) * ROUND_OUT : reachAlong(g.q, kind, nx, nz);
 };
 /** The radius a thing is read by when it is read as a circle (a round thing upright; a thing not upright); else, for a box, -1. */
 const roundReachOf = (g: Thing, kind: Kind): number => {
   if (kind.flat && kind.shape === "box") return -1;
-  if (!upright(g)) return Math.hypot(kind.size[0], kind.size[1], kind.size[2]) / 2;
+  if (!upright(g)) return hyp3(kind.size[0], kind.size[1], kind.size[2]) / 2;
   return kind.shape === "disc" ? (Math.max(kind.size[0], kind.size[2]) / 2) * ROUND_OUT : -1;
 };
 /**
@@ -686,7 +687,7 @@ export const deepInCard = (card: Thing, cx: number, cz: number, g: Thing, gKind:
   const dv = Math.abs(dx * az[0] + dz * az[2]);
   const rv = size[2] / 2 + (round >= 0 ? round : reachOf(g, gKind, az[0], az[2])) + clear;
   if (dv >= rv) return 0;
-  if (round >= 0 && du > size[0] / 2 && dv > size[2] / 2) return Math.max(0, round + clear - Math.hypot(du - size[0] / 2, dv - size[2] / 2));
+  if (round >= 0 && du > size[0] / 2 && dv > size[2] / 2) return Math.max(0, round + clear - hyp2(du - size[0] / 2, dv - size[2] / 2));
   return Math.min(ru - du, rv - dv);
 };
 type Flat2 = readonly [number, number];
@@ -699,7 +700,7 @@ const outlineAt = (g: Thing, kind: Kind, x: number, z: number): Flat2[] => {
     const d = kind.size[2] / 2;
     return [[-w, -d], [w, -d], [w, d], [-w, d]].map(([a, b]): Flat2 => [x + ax[0] * a! + az[0] * b!, z + ax[2] * a! + az[2] * b!]);
   }
-  const r = (upright(g) ? Math.max(kind.size[0], kind.size[2]) / 2 : Math.hypot(kind.size[0], kind.size[1], kind.size[2]) / 2) * ROUND_OUT;
+  const r = (upright(g) ? Math.max(kind.size[0], kind.size[2]) / 2 : hyp3(kind.size[0], kind.size[1], kind.size[2]) / 2) * ROUND_OUT;
   const out: Flat2[] = [];
   for (let i = 0; i < 16; i++) out.push([x + r * Math.cos((i * Math.PI) / 8), z + r * Math.sin((i * Math.PI) / 8)]);
   return out;
@@ -720,7 +721,7 @@ const toEdge = (p: Flat2, a: Flat2, b: Flat2): number => {
   const dz = b[1] - a[1];
   const len2 = dx * dx + dz * dz;
   const k = len2 > 0 ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / len2)) : 0;
-  return Math.hypot(p[0] - a[0] - dx * k, p[1] - a[1] - dz * k);
+  return hyp2(p[0] - a[0] - dx * k, p[1] - a[1] - dz * k);
 };
 /** How deep the card where it lies and the thing `g`, were its middle at (x, z), lie in one another, by the outlines gapToCard reads (both convex): the least way `g` is moved for the two only to touch; 0 when they are apart. */
 export const depthInCard = (card: Thing, g: Thing, kind: Kind, x: number, z: number): number => {
@@ -731,7 +732,7 @@ export const depthInCard = (card: Thing, g: Thing, kind: Kind, x: number, z: num
     for (let i = 0; i < poly.length; i++) {
       const p = poly[i]!;
       const q = poly[(i + 1) % poly.length]!;
-      const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      const len = hyp2(q[0] - p[0], q[1] - p[1]);
       if (!(len > 0)) continue;
       const nx = (q[1] - p[1]) / len;
       const nz = -(q[0] - p[0]) / len;
@@ -770,7 +771,7 @@ const deepIn = (a: readonly Flat2[], b: readonly Flat2[]): number => {
     for (let i = 0; i < poly.length; i++) {
       const p = poly[i]!;
       const q = poly[(i + 1) % poly.length]!;
-      const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      const len = hyp2(q[0] - p[0], q[1] - p[1]);
       if (len < 1e-12) continue;
       const nx = (q[1] - p[1]) / len;
       const nz = -(q[0] - p[0]) / len;
@@ -968,7 +969,7 @@ const standersFor = (list: readonly Thing[], t: Thing, h: number): Stander[] => 
     if (!g || g === t || !isFree(g) || isFlat(g)) continue;
     let x = g.p[0];
     let z = g.p[2];
-    const speed = g.asleep ? 0 : Math.hypot(g.v[0], g.v[2]);
+    const speed = g.asleep ? 0 : hyp2(g.v[0], g.v[2]);
     if (speed > 1e-6 && hasKind(g.kind)) {
       const slow = (tipped(g) ? 0.08 : kindOf(g.kind).drag) * SIM.gravity * h;
       let far = 0;
@@ -999,9 +1000,9 @@ const inAStandingThing = (standers: readonly Stander[], t: Thing, x: number, z: 
     const dz = s.z - z;
     if (dx > 0.3 || dx < -0.3 || dz > 0.3 || dz < -0.3) continue;
     if (t.p[1] - h >= g.p[1] + s.hg || g.p[1] - s.hg >= t.p[1] + h) continue;
-    const far = Math.hypot(dx, dz);
+    const far = hyp2(dx, dz);
     if (far >= r + s.r) continue;
-    if (far <= Math.hypot(s.x - px, s.z - pz)) return 2;
+    if (far <= hyp2(s.x - px, s.z - pz)) return 2;
     out = 1;
   }
   return out;
@@ -1011,7 +1012,7 @@ const inAStandingThing = (standers: readonly Stander[], t: Thing, x: number, z: 
  * inside the ring, or on the far half of the felt from its seat (the player's, for a thing of no seat's)?
  */
 const pastLine = (t: Thing, x: number, z: number): boolean => {
-  if (Math.hypot(x, z) < LINE.radius) return true;
+  if (hyp2(x, z) < LINE.radius) return true;
   // A thing of no seat's (the roll, the keys, a die) is counted by the player's line (letgo.ts; the hands' port).
   const seat = SEATS[t.owner !== null && t.owner in SEATS ? (t.owner as keyof typeof SEATS) : "You"];
   return -seat.facing[0] * x - seat.facing[1] * z < 0;
@@ -1052,7 +1053,7 @@ export const slipOffCard = (things: ThingsSlice, t: Thing, kind: Kind, h: number
     // On its way: straight to the place found, and there it stops.
     const ex = d.offX - t.p[0];
     const ez = d.offZ - t.p[2];
-    const far = Math.hypot(ex, ez);
+    const far = hyp2(ex, ez);
     if (far < 1e-9 || gone >= O.mostM || far > O.farM + 0.1) {
       delete d.offX;
       delete d.offZ;
@@ -1063,7 +1064,7 @@ export const slipOffCard = (things: ThingsSlice, t: Thing, kind: Kind, h: number
     const k = far <= step ? 1 / h : O.speed / far;
     return [ex * k, ez * k];
   }
-  const speed = Math.hypot(t.v[0], t.v[2]);
+  const speed = hyp2(t.v[0], t.v[2]);
   if (gone >= O.mostM || speed > O.speed) return null;
   const list = things.list;
   const self = isLow(t.kind);
@@ -1081,7 +1082,7 @@ export const slipOffCard = (things: ThingsSlice, t: Thing, kind: Kind, h: number
   // (a thing that came to lie beside the card, however near, lies where it would with no card: B1396, 3 a).
   const card = self ? t : cards.find((c) => overCard(c, t, kind, t.p[0], t.p[2]));
   if (!card || (self && clearAt(list, t, kind, t, t.p[0], t.p[2]))) return null;
-  const onFelt = Math.hypot(t.p[0], t.p[2]) <= TABLE.feltRadius;
+  const onFelt = hyp2(t.p[0], t.p[2]) <= TABLE.feltRadius;
   const ax = qTurn(card.q, [1, 0, 0]);
   const az = qTurn(card.q, [0, 0, 1]);
   const stands = !self && !isFlat(t);
@@ -1115,7 +1116,7 @@ export const slipOffCard = (things: ThingsSlice, t: Thing, kind: Kind, h: number
         const m = n * O.headStepM;
         const x = t.p[0] + wx * m;
         const z = t.p[2] + wz * m;
-        if (onFelt && Math.hypot(x, z) + reach > TABLE.feltRadius) break;
+        if (onFelt && hyp2(x, z) + reach > TABLE.feltRadius) break;
         if (stands && inAStandingThing(standers(), t, x, z, t.p[0] + wx * last, t.p[2] + wz * last) === 2) break;
         last = m;
         if (gapAt(x, z) < O.headClearM) continue;
@@ -1153,7 +1154,7 @@ export const slipOffCard = (things: ThingsSlice, t: Thing, kind: Kind, h: number
       const wz = ax[2] * OFF_WAYS[w]![0] + az[2] * OFF_WAYS[w]![1];
       const x = t.p[0] + wx * n * O.stepM;
       const z = t.p[2] + wz * n * O.stepM;
-      const far = Math.hypot(x, z);
+      const far = hyp2(x, z);
       if (onFelt && far > 1e-9 && far + reachOf(t, kind, x / far, z / far) > TABLE.feltRadius) { shut[w] = true; continue; }
       if (stands) {
         const k = n - 1;
@@ -1221,7 +1222,7 @@ const stopAtStanding = (things: ThingsSlice, t: Thing, kind: Kind, h: number): v
   const list = things.list;
   const dx = t.v[0] * h;
   const dz = t.v[2] * h;
-  const far = Math.hypot(dx, dz);
+  const far = hyp2(dx, dz);
   const now = deepInStanding(list, t, kind, t.p[0], t.p[2], REST_CLEAR_M);
   const clear = (x: number, z: number): boolean => deepInStanding(list, t, kind, x, z, REST_CLEAR_M) <= now + 1e-9;
   const n = Math.max(1, Math.ceil(far / OFF_THE_CARD.stepM));
@@ -1287,7 +1288,7 @@ const stepOne = (things: ThingsSlice, t: Thing, h: number, tick?: number) => {
     t.p[1] = Math.min(ROOM.ceiling - half, top + half);
     t.v[1] = 0;
     // Sliding or rolling: the surface slows it by a fixed amount each step and stops it dead at the end.
-    const speed = Math.hypot(t.v[0], t.v[2]);
+    const speed = hyp2(t.v[0], t.v[2]);
     const slow = (tipped(t) ? 0.08 : kind.drag) * SIM.gravity * h;
     if (speed <= slow) {
       t.v[0] = 0;
@@ -1333,7 +1334,7 @@ const stepOne = (things: ThingsSlice, t: Thing, h: number, tick?: number) => {
       t.v[2] *= keep;
       if (kind.flat && t.v[1] < 0) t.v[1] *= Math.max(0, 1 - kind.air * 2 * h);
       // Tumbling in the air.
-      const wn = Math.hypot(t.w[0], t.w[1], t.w[2]);
+      const wn = hyp3(t.w[0], t.w[1], t.w[2]);
       if (wn > 0) t.q = qUnit(qMul(qAxis([t.w[0] / wn, t.w[1] / wn, t.w[2] / wn], wn * h), t.q));
     }
   }
@@ -1341,7 +1342,7 @@ const stepOne = (things: ThingsSlice, t: Thing, h: number, tick?: number) => {
   const dx = t.v[0] * h;
   const dy = t.v[1] * h;
   const dz = t.v[2] * h;
-  const far = Math.hypot(dx, dy, dz);
+  const far = hyp3(dx, dy, dz);
   if (!Number.isFinite(far) || far === 0) return;
   const pieces = Math.max(1, Math.ceil(far / SIM.pieceM));
   for (let i = 0; i < pieces; i++) movePiece(things, t, t.v[0] * h / pieces, t.v[1] * h / pieces, t.v[2] * h / pieces, kind, tick);
@@ -1366,7 +1367,7 @@ const pushApart = (things: ThingsSlice, tick?: number) => {
       const rb = radiusOf(b);
       let nx = b.p[0] - a.p[0];
       let nz = b.p[2] - a.p[2];
-      const d = Math.hypot(nx, nz);
+      const d = hyp2(nx, nz);
       // Touching counts as apart: two things pushed apart come to lie at their radii's sum less a rounding
       // (MEASURED: 0.046999999999999986 for 0.047), and a push of that length moves neither. Without this
       // they woke each other on every tick and never slept.
@@ -1408,7 +1409,7 @@ export const tipOver = (things: ThingsSlice, t: Thing) => {
   const vz = Number.isFinite(t.v[2]) ? t.v[2] : 0;
   t.q = qOnItsSide(Math.atan2(vx, vz) + Math.PI / 2);
   wake(t);
-  say(things, { what: "tipped", id: t.id, at: q3(t.p), speed: Math.hypot(vx, vz), on: String(t.data.on ?? "felt") });
+  say(things, { what: "tipped", id: t.id, at: q3(t.p), speed: hyp2(vx, vz), on: String(t.data.on ?? "felt") });
   if (typeof t.data.fill === "number" && Number.isFinite(t.data.fill) && t.data.fill > 0) {
     const fill = Math.min(1, t.data.fill);
     say(things, { what: "spill", id: t.id, at: q3(t.p), speed: fill, on: String(t.data.on ?? "felt") });
@@ -1561,9 +1562,9 @@ export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers, tick?: 
       if (t.where === "table" && "leftTable" in t.data) delete t.data.leftTable;
       if (t.where === "floor" && was !== "floor" && t.data.leftTable !== true) {
         t.data.leftTable = true;
-        say(things, { what: "left_table", id: t.id, at: q3(t.p), speed: Math.hypot(t.v[0], t.v[1], t.v[2]), on: "floor" });
+        say(things, { what: "left_table", id: t.id, at: q3(t.p), speed: hyp3(t.v[0], t.v[1], t.v[2]), on: "floor" });
       }
-      const slow = on && Math.hypot(t.v[0], t.v[1], t.v[2]) < SIM.restSpeed;
+      const slow = on && hyp3(t.v[0], t.v[1], t.v[2]) < SIM.restSpeed;
       t.data.rest = slow ? Number(t.data.rest ?? 0) + 1 : 0;
       if (slow && Number(t.data.rest) >= SIM.restTicks) {
         t.v = [0, 0, 0];
@@ -1580,7 +1581,7 @@ export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers, tick?: 
       if (from) {
         const mx = t.p[0] - from[0];
         const mz = t.p[2] - from[1];
-        const far = Math.hypot(mx, mz);
+        const far = hyp2(mx, mz);
         if (far > 1e-6) {
           t.data.headX = mx / far;
           t.data.headZ = mz / far;
@@ -1632,7 +1633,7 @@ export const stepAlone = (list: Thing[], copy: Thing, clock: ClockNumbers): bool
   const ground = groundAt(copy.p[0], copy.p[2]);
   const on = undersideOf(copy) <= supportOf(list, copy) + SIM.eps;
   copy.where = !on ? "air" : ground.name === "floor" ? "floor" : "table";
-  const slow = on && Math.hypot(copy.v[0], copy.v[1], copy.v[2]) < SIM.restSpeed;
+  const slow = on && hyp3(copy.v[0], copy.v[1], copy.v[2]) < SIM.restSpeed;
   copy.data.rest = slow ? Number(copy.data.rest ?? 0) + 1 : 0;
   if (slow && Number(copy.data.rest) >= SIM.restTicks) {
     copy.v = [0, 0, 0];

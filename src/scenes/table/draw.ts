@@ -20,6 +20,7 @@ import { rankingCardTexture } from "../../ui/words3d";
 import { forInstances, instancesOf, type Instances } from "../../core/instances";
 import { CARD_UV_OFFSET_ATTR, cardAtlasOffset, cardFaceAtlasTexture, forCardFaces } from "./card-atlas";
 import * as worldLights from "../../world/lights";
+import { hyp2, hyp3, hyp4 } from "./hyp";
 
 /**
  * The light's own number for the held-card fill (the lead's B1244, 3): `HELD_CARD_FILL_UNIFORM` of
@@ -95,7 +96,7 @@ export const cardInFront = (card: Pose, front: Pose, out: [number, number, numbe
   if (own(ux, uy, uz, 1) < CARD_FRONT_SHADE.leastAlike) return null;
   const rx = 1 - 2 * (fy * fy + fz * fz), ry = 2 * (fx * fy + fz * fw), rz = 2 * (fx * fz - fy * fw);
   const ax = own(rx, ry, rz, 0), az = own(rx, ry, rz, 2);
-  const long = Math.hypot(ax, az);
+  const long = hyp2(ax, az);
   if (!(long > 1e-6)) return null;
   out[0] = own(dx, dy, dz, 0);
   out[1] = own(dx, dy, dz, 2);
@@ -112,7 +113,7 @@ export const cardFrontShade = (x: number, z: number, front: readonly number[]): 
   const dx = x - (front[0] ?? 0), dz = z - (front[1] ?? 0);
   const ex = Math.abs(dx * ax + dz * az) - (c.halfWideM - c.cornerM);
   const ez = Math.abs(-dx * az + dz * ax) - (c.halfLongM - c.cornerM);
-  const out = Math.hypot(Math.max(ex, 0), Math.max(ez, 0)) + Math.min(Math.max(ex, ez), 0) - c.cornerM;
+  const out = hyp2(Math.max(ex, 0), Math.max(ez, 0)) + Math.min(Math.max(ex, ez), 0) - c.cornerM;
   const t = Math.min(1, Math.max(0, out / c.widthM));
   return 1 - c.depth * (1 - t * t * (3 - 2 * t));
 };
@@ -1723,7 +1724,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       drawQuat[0] = 0; drawQuat[1] = 0; drawQuat[2] = 0; drawQuat[3] = 1;
       return drawQuat;
     }
-    const n = Math.hypot(q0, q1, q2, q3);
+    const n = hyp4(q0, q1, q2, q3);
     if (!Number.isFinite(n) || n < 1e-12) {
       drawQuat[0] = 0; drawQuat[1] = 0; drawQuat[2] = 0; drawQuat[3] = 1;
       return drawQuat;
@@ -2053,7 +2054,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       const lean = Math.cos(tilt);
       const topY = pos[1] + lean * kind.size[1] * (liquid.fill - 0.5);
       const bottomY = pos[1] - (kind.size[1] / 2) * Math.abs(lean) - (kind.size[0] / 2) * Math.sin(tilt) + baseLift;
-      const maxTall = Math.hypot(kind.size[0], kind.size[1]);
+      const maxTall = hyp2(kind.size[0], kind.size[1]);
       const tall = Math.max(0.001, Math.min(fitted ? fitted.most : maxTall, topY - bottomY));
       liquidPos[0] = pos[0];
       liquidPos[1] = bottomY + tall / 2;
@@ -2064,7 +2065,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       // The bottle is not round: its whiskey is turned about the upright as the bottle is. A glass's stays unturned.
       let turned: readonly number[] = UPRIGHT;
       if (fitted && fitted.shape < 0) {
-        const about = Math.hypot(quat[1], quat[3]);
+        const about = hyp2(quat[1], quat[3]);
         if (about > 1e-6) turned = [0, quat[1] / about, 0, quat[3] / about];
       }
       const row = liquidInstances.put(liquidPos, turned, liquidScale);
@@ -2082,7 +2083,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
         for (let j = 0; j < heldCardsN; j++) {
           const other = heldCards[j]!;
           if (j === i || other.code !== card.code) continue;
-          const apart = Math.hypot(other.p[0] - card.p[0], other.p[1] - card.p[1], other.p[2] - card.p[2]);
+          const apart = hyp3(other.p[0] - card.p[0], other.p[1] - card.p[1], other.p[2] - card.p[2]);
           if (apart >= nearest || !cardInFront(card, other, cardFrontTry)) continue;
           nearest = apart;
           card.front[0] = cardFrontTry[0]; card.front[1] = cardFrontTry[1]; card.front[2] = cardFrontTry[2]; card.front[3] = cardFrontTry[3];

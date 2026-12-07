@@ -877,7 +877,7 @@ describe("a round thing off the card's corner is read by its circle (things.ts, 
     const ashtray = thingById(made.things, "ashtray")!;
     house.p[0] = 0.01;
     house.p[2] = 0.29;
-    // The ashtray where it lay when this was measured (its place is now (-0.163, 0.184), B1897, 3).
+    // The ashtray where it lay when this was measured (its place is now (-0.152, 0.182), B2219 and B2240).
     ashtray.p[0] = -0.15;
     ashtray.p[2] = 0.188;
     return { made, house, ashtray };

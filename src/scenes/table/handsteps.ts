@@ -21,6 +21,7 @@
 // is over, for a still). It reads the move, not the world of the moment.
 import type { ManName } from "../../game/events";
 import type { ManState, Thing, Vec3 } from "../../core/world";
+import { hyp3 } from "./hyp";
 
 /** The kinds of move a man's hand makes with the table's things. */
 export type HandMoveKind = "deal" | "gather" | "pot" | "take_back" | "ante" | "bet" | "call" | "raise" | "fold" | "discard" | "show" | "pick_up" | "lay_down" | "top_up";
@@ -149,7 +150,7 @@ export const handStepsOf = (move: Readonly<HandMove>, ask = true): HandSteps | n
 
 const add = (a: Vec3, b: Vec3): Vec3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 const sub = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-const far = (a: Vec3, b: Vec3): number => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const far = (a: Vec3, b: Vec3): number => hyp3(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
 /** How many ticks a thing takes from `a` to `b` when it starts at `goFirstStepM` a tick and slows evenly to a stop: its first step is its longest. */
 const goTicks = (a: Vec3, b: Vec3, least = 1, firstStepM: number = STEPS.goFirstStepM): number => Math.max(least, Math.ceil((2 * far(a, b)) / firstStepM));
