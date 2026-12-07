@@ -23,15 +23,10 @@ export const faceAt = (input: FaceInput): Face => {
   const clock = clockNumbers(c);
   const per = clock.tickHz / clock.faceStepHz;
   const stepped = input.stepped !== false;
-  const m = world.men[man];
-  const since = m?.lineSince ?? 0;
-  const until = m?.lineUntil ?? 0;
-  // B2125 (4): While a man speaks, the 15 Hz grid starts at his line's own first tick (since),
-  // so that the mouth leaves rest on the tick his sound begins and the whole face holds each 4-tick step.
-  const speaking = m?.lineId !== null && m?.lineId !== undefined && input.tick >= since && (until <= since || input.tick < until);
-  const step = speaking ? Math.floor((input.tick - since) / per) : faceStep(clock, input.tick);
-  // Stepped, the face is read at the first tick of its step and holds for the step.
-  const tick = stepped ? (speaking ? since + step * per : step * per) : input.tick;
+  const step = faceStep(clock, input.tick);
+  // Stepped, the live side (head, shoulders, breath, blink) stays on the global 15 Hz puppet grid;
+  // lineAt() starts the spoken line's 15 Hz grid at m.lineSince (B2125 (4)).
+  const tick = stepped ? step * per : input.tick;
   const numbers = input.head ?? HEAD_NUMBERS_STATED;
   const top = c.faces.checks.maxShapeValue;
   const names = shapeNames(man, c);
@@ -136,12 +131,16 @@ export const faceAt = (input: FaceInput): Face => {
   }
   // The head: where the look aims it, the listening, the laugh shake, and the line's nods.
   let pitch = look.head.pitch + headPitch;
-  const accentsOf = line.file && (line.state === "playing" || line.state === "over") ? line.file : null;
+  // Head-bone nods/lifts stay on the global puppet step grid (`tick`) so bones never step between puppet steps.
+  const headLine = stepped && input.tick !== tick ? lineAt({ ...input, tick }, c) : line;
+  const accentsOf = headLine.file && (headLine.state === "playing" || headLine.state === "over") ? headLine.file : null;
   if (accentsOf) {
-    const at = line.at;
-    for (const a of accentsOf.accents) {
-      if (a.kind === "nod") pitch += a.amount * RAD * accentAt(a, at, c);
-      else if (a.kind === "lift") pitch -= a.amount * RAD * accentAt(a, at, c);
+    const at = stepped ? tick - (world.men[man]?.lineSince ?? 0) : headLine.at;
+    if (at >= 0) {
+      for (const a of accentsOf.accents) {
+        if (a.kind === "nod") pitch += a.amount * RAD * accentAt(a, at, c);
+        else if (a.kind === "lift") pitch -= a.amount * RAD * accentAt(a, at, c);
+      }
     }
   }
   // B1771 (3) / B1811 (4) / B1815 (3) / B1959 (3): Cap whole downward head pitch (body pose + our head pitch) to <= 30.0 deg
@@ -178,7 +177,19 @@ export const faceAt = (input: FaceInput): Face => {
         laughEase = laughEnvelope(tick, winSince, winUntil, LAUGH_PITCH_CAP_EASE_TICKS);
       }
     }
-    const capDeg = downHeadPitchCapDeg(man, shapes.jawOpen ?? 0, laughActive, laughEase);
+    // Keep the head-bone pitch cap constant across the 4-tick puppet step [tick, tick + per - 1]
+    // even when a spoken line's B2125 (4) 15 Hz grid is offset from the puppet step, using the
+    // step's max jawOpen so the chin-vs-collar cap holds on every tick of the step.
+    let capJaw = shapes.jawOpen ?? 0;
+    const wmForCap = world.men[man];
+    if (stepped && wmForCap && wmForCap.lineSince % per !== 0 && (headLine.file || line.file)) {
+      const l1 = lineAt({ ...input, tick: tick + per - 1 }, c);
+      const j0 = headLine.values && headLine.ease < 1 ? (headLine.values.jawOpen ?? 0) : 0;
+      const j1 = l1.values && l1.ease < 1 ? (l1.values.jawOpen ?? 0) : 0;
+      const liveJaw = (rest.jawOpen ?? 0) + (adds.jawOpen ?? 0);
+      capJaw = Math.max(liveJaw, j0, j1);
+    }
+    const capDeg = downHeadPitchCapDeg(man, capJaw, laughActive, laughEase);
     const maxDown = capDeg * RAD - bodyDownPitch;
     if (capDeg < MAX_DOWN_HEAD_PITCH_DEG) {
       if (pitch > maxDown) pitch = maxDown;
