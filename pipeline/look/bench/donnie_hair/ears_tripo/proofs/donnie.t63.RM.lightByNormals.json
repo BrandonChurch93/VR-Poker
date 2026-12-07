@@ -1,0 +1,125 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/rim_light_by_normals.py",
+ "box": [
+  1100,
+  520,
+  1280,
+  770
+ ],
+ "near": [
+  2,
+  4
+ ],
+ "far": [
+  8,
+  14
+ ],
+ "fitFromPxOffHair": 5,
+ "rule_c0_cR_cG_cB": [
+  7.66368,
+  -0.01394,
+  0.02185,
+  -0.03663
+ ],
+ "rSquared_all": 0.832,
+ "normalsOfTheFitPx_least_most_RGB": [
+  [
+   157.0,
+   161.0,
+   203.0
+  ],
+  [
+   237.0,
+   215.0,
+   218.0
+  ]
+ ],
+ "stills": {
+  "his": {
+   "headSha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+   "stillsSha256": {
+    "whole": "f5bdec70c808cbce1b6fbf0685adce3eb24052b65d70df8af67b2ffae72e0dce",
+    "noShine": "7ec19df07d6a6354cf1a74f0f81a83688320b4156510dcfff0e07c25bab183f0",
+    "normals": "7d4fdb9603eaf5d31f40cfb01ecf490115c7aaca622b90d4c6787d6d2f0eb4e6"
+   },
+   "fitPx": 21679,
+   "rSquared": 0.831,
+   "lines": 212,
+   "near": {
+    "px": 636,
+    "light_measured": 1.0834,
+    "light_byTheRule": 1.4115,
+    "normals_mean": [
+     196.7,
+     201.3,
+     215.9
+    ],
+    "colour_mean": 162.14,
+    "plainLum_mean": 175.35
+   },
+   "far": {
+    "px": 1484,
+    "light_measured": 0.9834,
+    "light_byTheRule": 0.9986,
+    "normals_mean": [
+     222.2,
+     200.3,
+     216.9
+    ],
+    "colour_mean": 167.63,
+    "plainLum_mean": 164.74
+   },
+   "nearOverFar_measured": 1.1017,
+   "nearOverFar_byTheRule": 1.4135,
+   "withTheNearLeanOf_landed": {
+    "nearOverFar_byTheRule": 1.322,
+    "plainLumNear_reckoned": 164.0,
+    "rimLessSkin_reckoned": -0.74,
+    "rimLessSkin_asItStands": 10.61
+   }
+  },
+  "landed": {
+   "headSha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+   "stillsSha256": {
+    "whole": "8ebc0c7aa5ec54792a9a5903eb2a56919176077a360334067eafdf380d2b7544",
+    "noShine": "8a73bdeadb6a6145d6e41f9fc04f5d280bf5e8ef558918a85cb90a27284b4551",
+    "normals": "ab3b5539baeb2667f24ca1ab612a7bfd3264f6299caf8f5a54a2c72c853be70d"
+   },
+   "fitPx": 21422,
+   "rSquared": 0.833,
+   "lines": 227,
+   "near": {
+    "px": 681,
+    "light_measured": 1.0262,
+    "light_byTheRule": 1.3038,
+    "normals_mean": [
+     200.7,
+     199.3,
+     216.2
+    ],
+    "colour_mean": 159.53,
+    "plainLum_mean": 163.18
+   },
+   "far": {
+    "px": 1589,
+    "light_measured": 0.9708,
+    "light_byTheRule": 0.9862,
+    "normals_mean": [
+     222.3,
+     200.0,
+     217.0
+    ],
+    "colour_mean": 167.63,
+    "plainLum_mean": 162.76
+   },
+   "nearOverFar_measured": 1.0571,
+   "nearOverFar_byTheRule": 1.322,
+   "withTheNearLeanOf_his": {
+    "nearOverFar_byTheRule": 1.4135,
+    "plainLumNear_reckoned": 174.47,
+    "rimLessSkin_reckoned": 11.71,
+    "rimLessSkin_asItStands": 0.42
+   }
+  }
+ }
+}
