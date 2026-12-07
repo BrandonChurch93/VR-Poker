@@ -8,12 +8,14 @@
 //   - both tests/scene.sal.collar-yield-edges.test.ts (<= 1.5x) and
 //     tests/scene.sal.pitch30-clearance.test.ts (>= 0 mm) pass on both tiers.
 //
-// Idempotent: strips any existing `collarYield` morph target before baking a fresh one.
+// Idempotent: strips any existing `collarYield` morph target before baking a fresh one, and takes the old shape's
+// accessors, views and bytes off the file's end with it, so a second run gives the bytes of the first
+// (B2086 (4), tests/scene.sal.collar-yield-script.test.ts).
 import fs from "node:fs";
 import path from "node:path";
 import * as THREE from "three";
 import { config } from "../src/core/config";
-import { joinFromDisk } from "../src/scenes/sal/built/testing";
+import { builtPaths, joinFromDisk } from "../src/scenes/sal/built/testing";
 
 const WING_DEG = 26;
 const KNOT_PITCH_DEG = 26;
@@ -163,7 +165,9 @@ function writeGlb(json: any, bin: Buffer): Buffer {
   return out;
 }
 
-function stripExistingCollarYield(json: any): void {
+// Takes the old `collarYield` off every mesh and gives back the accessors its targets named.
+function stripExistingCollarYield(json: any): number[] {
+  const stale: number[] = [];
   for (const mesh of json.meshes ?? []) {
     const names: string[] | undefined = mesh.extras?.targetNames;
     if (!names) continue;
@@ -172,7 +176,10 @@ function stripExistingCollarYield(json: any): void {
     names.splice(idx, 1);
     if (mesh.weights && idx < mesh.weights.length) mesh.weights.splice(idx, 1);
     for (const prim of mesh.primitives ?? []) {
-      if (prim.targets && idx < prim.targets.length) prim.targets.splice(idx, 1);
+      if (prim.targets && idx < prim.targets.length) {
+        const [gone] = prim.targets.splice(idx, 1);
+        for (const a of Object.values(gone ?? {})) if (typeof a === "number") stale.push(a);
+      }
       if (prim.targets && prim.targets.length === 0) delete prim.targets;
     }
     if (names.length === 0) {
@@ -181,6 +188,48 @@ function stripExistingCollarYield(json: any): void {
       if (mesh.weights && mesh.weights.length === 0) delete mesh.weights;
     }
   }
+  return stale;
+}
+
+// B2086 (4): the old shape's accessors, views and bytes leave the file with its name, so a second run gives the bytes
+// of the first. This script writes them last (accessors, views and bytes each at the end of their list), so they are
+// taken off the end and nothing else changes its number: an accessor goes only if it was the old shape's, nothing in
+// the file names it any more and it is the last; a view only if such an accessor named it, no accessor or image left
+// names it and it is the last; the binary is cut at the first of those views only if no view left reaches past the
+// cut. What another tool left unread in the file (and what earlier runs of this script left before this mend) is not
+// touched: the bytes of everything that stays are the bytes it had.
+function dropStaleTail(json: any, bin: Buffer, stale: number[]): Buffer {
+  const named = new Set<number>();
+  for (const mesh of json.meshes ?? []) {
+    for (const prim of mesh.primitives ?? []) {
+      for (const a of Object.values(prim.attributes ?? {})) named.add(a as number);
+      if (typeof prim.indices === "number") named.add(prim.indices);
+      for (const t of prim.targets ?? []) for (const a of Object.values(t)) named.add(a as number);
+    }
+  }
+  for (const skin of json.skins ?? []) if (typeof skin.inverseBindMatrices === "number") named.add(skin.inverseBindMatrices);
+  for (const anim of json.animations ?? []) for (const smp of anim.samplers ?? []) { named.add(smp.input); named.add(smp.output); }
+  const staleSet = new Set(stale.filter((a) => !named.has(a)));
+  const staleViews = new Set<number>();
+  while (json.accessors.length > 0 && staleSet.has(json.accessors.length - 1)) {
+    const acc = json.accessors.pop();
+    if (typeof acc.bufferView === "number") staleViews.add(acc.bufferView);
+    if (acc.sparse) { staleViews.add(acc.sparse.indices.bufferView); staleViews.add(acc.sparse.values.bufferView); }
+  }
+  const used = new Set<number>();
+  for (const acc of json.accessors) {
+    if (typeof acc.bufferView === "number") used.add(acc.bufferView);
+    if (acc.sparse) { used.add(acc.sparse.indices.bufferView); used.add(acc.sparse.values.bufferView); }
+  }
+  for (const img of json.images ?? []) if (typeof img.bufferView === "number") used.add(img.bufferView);
+  let cut = bin.length;
+  while (json.bufferViews.length > 0 && staleViews.has(json.bufferViews.length - 1) && !used.has(json.bufferViews.length - 1)) {
+    const view = json.bufferViews.pop();
+    if ((view.buffer ?? 0) === 0) cut = Math.min(cut, view.byteOffset ?? 0);
+  }
+  if (cut >= bin.length) return bin;
+  for (const view of json.bufferViews) if ((view.buffer ?? 0) === 0 && (view.byteOffset ?? 0) + view.byteLength > cut) return bin;
+  return bin.subarray(0, cut);
 }
 
 function patchGlbWithSparseMorph(
@@ -189,8 +238,9 @@ function patchGlbWithSparseMorph(
 ): { oldBytes: number; newBytes: number; sparseCounts: Record<string, number> } {
   const orig = fs.readFileSync(glbPath);
   const oldBytes = orig.length;
-  const { json, bin } = readGlb(orig);
-  stripExistingCollarYield(json);
+  const read = readGlb(orig);
+  const json = read.json;
+  const bin = dropStaleTail(json, read.bin, stripExistingCollarYield(json));
 
   const binChunks: Buffer[] = [bin];
   let binLen = bin.length;
@@ -387,7 +437,9 @@ function patchGlbWithSparseMorph(
     ["sal_shirt", shirtDelta],
     ["sal_tie", tieDelta],
   ]);
-  const filmGlb = path.resolve("public/assets/men/sal-body.film.glb");
+  // The file read is the file written (B2086 (4)): where builtPaths finds the body (FACES_BODY_DIR, else out/work/sal,
+  // else public/assets/men), so a row can run the script on copies and the shape is never baked from one file into another.
+  const filmGlb = path.resolve(builtPaths("film").body);
   const filmPatch = patchGlbWithSparseMorph(filmGlb, filmDeltas);
   console.log(
     `[film] wingDeg=${WING_DEG} knot=(${KNOT_PITCH_DEG}deg,-${KNOT_DROP_MM}mm,-${KNOT_BACK_MM}mm) chest=(-${CHEST_DROP_MM}mm,-${CHEST_BACK_MM}mm) | verts={LW:${filmLW},RW:${filmRW},chest:${filmChest},knot:${filmKnot}} | ${filmPatch.oldBytes} -> ${filmPatch.newBytes} B`,
@@ -535,7 +587,7 @@ function patchGlbWithSparseMorph(
     }
   }
 
-  const roughGlb = path.resolve("public/assets/men/sal-body.rough.glb");
+  const roughGlb = path.resolve(builtPaths("rough").body);
   const roughPatch = patchGlbWithSparseMorph(roughGlb, new Map([["sal_body", rDelta]]));
   console.log(
     `[rough] wingDeg=${WING_DEG} knot=(${KNOT_PITCH_DEG}deg,-${KNOT_DROP_MM}mm,-${KNOT_BACK_MM}mm) chest=(-${CHEST_DROP_MM}mm,-${CHEST_BACK_MM}mm) | verts={LW:${rLW},RW:${rRW},chest:${rChest},knot:${rKnot}} | ${roughPatch.oldBytes} -> ${roughPatch.newBytes} B`,
