@@ -557,9 +557,11 @@ before the radio comes to it, and let go when it has ended. Decoded lines are ke
 `TUNING.decodedLinesMb`: past that a line is kept as it came (`fileState` "fetched") and decoded when
 the talk comes to it (`world.talk.coming`, or the row itself); a played line is let go first. A line
 that is not decoded when its row comes is held and starts at the place in its file the night has
-come to. `loader.lineReady` is true for a fetched line; `sound.lineReady` is the one flag shared by
-both the talk and the player (true only when the row's voice file and any registered face-file gate
-are both in); `isLineLoaded` is true only for a decoded voice file.
+come to. `loader.lineReady` is true for a fetched line; `sound.lineReady` combines `loader.lineReady`
+with any registered face-file gate and is read once by the talk at a row's start (stamping `notLoaded`
+on `world.talk.started`, which `src/sound/system.ts` marks `silent: true` on the play row so the
+player passes it over via `skip(row)` without re-asking); `isLineLoaded` is true only for a decoded
+voice file.
 
 ## A row that could not play
 

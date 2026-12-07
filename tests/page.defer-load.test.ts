@@ -300,4 +300,200 @@ describe("B2200 (2) live-page deferral: first drawn frame waits for no face or s
     await runP;
     for (const id of nightIds) expect(isFaceLineReady(id)).toBe(true);
   });
+
+  it("B2258 (3): a row held as silent whose voice file comes in during its silent length plays nothing of that file", async () => {
+    const manifestRaw = JSON.parse(readFileSync(join(ROOT, "public/audio/manifest.json"), "utf8"));
+    const encoder = new TextEncoder();
+    const manifestBytes = encoder.encode(JSON.stringify(manifestRaw)).buffer;
+    const voiceBytes = new Uint8Array([1, 2, 3, 4]).buffer;
+    const otherBytes = new Uint8Array([0, 2, 3, 4]).buffer;
+    const fakeAudio = new FakeAudio();
+    let releaseVoice: (() => void) | null = null;
+    const voiceGate = new Promise<void>((r) => {
+      releaseVoice = r;
+    });
+
+    const testSound = createSound(
+      {
+        fetchBytes: async (url) => {
+          if (url.endsWith("manifest.json")) return manifestBytes;
+          if (url.includes("/voice/")) {
+            await voiceGate;
+            return voiceBytes;
+          }
+          return otherBytes;
+        },
+        decode: async (bytes) => {
+          const isVoice = new Uint8Array(bytes)[0] === 1;
+          const duration = isVoice ? 7.77 : 4.0;
+          return { length: Math.round(48000 * duration), duration, sampleRate: 48000, numberOfChannels: 1 } as unknown as AudioBuffer;
+        },
+        makeAudio: () => fakeAudio,
+      },
+      { manifestUrl: "audio/manifest.json", shipped: true },
+    );
+
+    const start = await testSound.prepare({ deferLoad: true });
+    expect(start.state).toBe("ready");
+    testSound.beginLoading();
+    expect(testSound.sitDown()).toBe(true);
+
+    const talk = talkJoin({
+      lineSeconds: testSound.lineSeconds,
+      lineReady: testSound.lineReady,
+    });
+    const game = gameSystem({ hook: talk.hook });
+    const engine = createEngine({
+      seed: 1987,
+      mode: "live",
+      systems: [game, talk.system, testSound.system],
+      config,
+    });
+
+    // Step until the first spoken line starts while its voice file is still held back (talk holds it silent).
+    let silentRow: { lineId: string; startTick: number; endTick: number } | null = null;
+    let tick = 0;
+    const drawFrame = () => {
+      fakeAudio.currentTime = (tick + 1) / config.clock.tickHz;
+      testSound.system.draw?.(engine.world, {
+        tick: engine.world.tick,
+        shutter: 0,
+        next: null,
+        frame: -1,
+        seed: 1987,
+        tier: "rough",
+        diagnostic: "none",
+        captions: true,
+      });
+    };
+
+    for (; tick < 300; tick++) {
+      engine.step(1);
+      drawFrame();
+      const started = engine.world.talk.speaking.find((s) => s.what === "line");
+      if (started) {
+        expect(testSound.lineReady(started.lineId)).toBe(false);
+        silentRow = { lineId: started.lineId, startTick: started.startTick, endTick: started.endTick };
+        tick++;
+        break;
+      }
+    }
+    expect(silentRow).not.toBeNull();
+    expect(silentRow!.endTick - silentRow!.startTick).toBeGreaterThan(10);
+
+    // Let the voice file arrive mid-way through the row's silent length.
+    releaseVoice!();
+    await testSound.buttonReady();
+    expect(testSound.lineReady(silentRow!.lineId)).toBe(true);
+
+    // Step through the rest of that row's silent length (stopping before any later row starts).
+    const voiceStartsBefore = fakeAudio.starts.filter((src) => src.buffer?.duration === 7.77).length;
+    expect(voiceStartsBefore).toBe(0);
+    for (; tick < silentRow!.endTick; tick++) {
+      engine.step(1);
+      drawFrame();
+      const otherLineStarted = engine.world.talk.speaking.some((s) => s.what === "line" && s.lineId !== silentRow!.lineId);
+      if (otherLineStarted) break;
+      expect(fakeAudio.starts.filter((src) => src.buffer?.duration === 7.77).length).toBe(0);
+    }
+
+    // B2264 (3): the passed-over silent row is counted in the player's stats and named in skipped.
+    const stats = testSound.parts().player!.stats();
+    expect(stats.notLoaded).toBeGreaterThanOrEqual(1);
+    expect(stats.skipped.some((s) => s.id === silentRow!.lineId)).toBe(true);
+
+    // B2264 (2) case 2: replacing the sound log resets the player's cursor to 0 after the voice file arrived;
+    // the row that started silent must still not be played from its middle.
+    engine.world.sound.events = [...engine.world.sound.events];
+    drawFrame();
+    expect(fakeAudio.starts.filter((src) => src.buffer?.duration === 7.77).length).toBe(0);
+  });
+
+  it("B2264 (2)-(3): a line started silent plays nothing and is counted when sync() takes it up late after files arrive", async () => {
+    const manifestRaw = JSON.parse(readFileSync(join(ROOT, "public/audio/manifest.json"), "utf8"));
+    const encoder = new TextEncoder();
+    const manifestBytes = encoder.encode(JSON.stringify(manifestRaw)).buffer;
+    const voiceBytes = new Uint8Array([1, 2, 3, 4]).buffer;
+    const otherBytes = new Uint8Array([0, 2, 3, 4]).buffer;
+    const fakeAudio = new FakeAudio();
+    let releaseVoice: (() => void) | null = null;
+    const voiceGate = new Promise<void>((r) => {
+      releaseVoice = r;
+    });
+
+    const testSound = createSound(
+      {
+        fetchBytes: async (url) => {
+          if (url.endsWith("manifest.json")) return manifestBytes;
+          if (url.includes("/voice/")) {
+            await voiceGate;
+            return voiceBytes;
+          }
+          return otherBytes;
+        },
+        decode: async (bytes) => {
+          const isVoice = new Uint8Array(bytes)[0] === 1;
+          const duration = isVoice ? 7.77 : 4.0;
+          return { length: Math.round(48000 * duration), duration, sampleRate: 48000, numberOfChannels: 1 } as unknown as AudioBuffer;
+        },
+        makeAudio: () => fakeAudio,
+      },
+      { manifestUrl: "audio/manifest.json", shipped: true },
+    );
+
+    const start = await testSound.prepare({ deferLoad: true });
+    expect(start.state).toBe("ready");
+    testSound.beginLoading();
+    expect(testSound.sitDown()).toBe(true);
+
+    const talk = talkJoin({
+      lineSeconds: testSound.lineSeconds,
+      lineReady: testSound.lineReady,
+    });
+    const game = gameSystem({ hook: talk.hook });
+    const engine = createEngine({
+      seed: 1987,
+      mode: "live",
+      systems: [game, talk.system, testSound.system],
+      config,
+    });
+
+    // Step WITHOUT calling testSound.system.draw (player not running) until a spoken line starts silent.
+    let silentRow: { lineId: string; startTick: number; endTick: number } | null = null;
+    for (let tick = 0; tick < 300; tick++) {
+      engine.step(1);
+      const started = engine.world.talk.started.find((s) => s.what === "line");
+      if (started) {
+        expect(testSound.lineReady(started.lineId)).toBe(false);
+        expect(started.notLoaded).toBe(true);
+        silentRow = { lineId: started.lineId, startTick: started.startTick, endTick: started.endTick };
+        break;
+      }
+    }
+    expect(silentRow).not.toBeNull();
+
+    // Advance a few ticks into the silent length, still without running player sync(), then let the voice file arrive.
+    engine.step(5);
+    releaseVoice!();
+    await testSound.buttonReady();
+    expect(testSound.lineReady(silentRow!.lineId)).toBe(true);
+
+    // Now sync() takes the row up late, after the voice file has arrived: it must play nothing and count it as skipped.
+    fakeAudio.currentTime = (engine.world.tick + 1) / config.clock.tickHz;
+    testSound.system.draw?.(engine.world, {
+      tick: engine.world.tick,
+      shutter: 0,
+      next: null,
+      frame: -1,
+      seed: 1987,
+      tier: "rough",
+      diagnostic: "none",
+      captions: true,
+    });
+
+    expect(fakeAudio.starts.filter((src) => src.buffer?.duration === 7.77).length).toBe(0);
+    const stats = testSound.parts().player!.stats();
+    expect(stats.notLoaded).toBeGreaterThanOrEqual(1);
+    expect(stats.skipped.some((s) => s.id === silentRow!.lineId)).toBe(true);
+  });
 });

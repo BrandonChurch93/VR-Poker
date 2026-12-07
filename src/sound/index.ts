@@ -150,7 +150,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
           }
         }
         // Made at load, and silent: its master level is 0 and the context is not resumed before the press.
-        player = createPlayer({ audio: context, loader, config: c, clock, lineReady });
+        player = createPlayer({ audio: context, loader, config: c, clock });
         if (!prepareOptions?.deferLoad) loader.begin();
       }
       return start;
@@ -220,9 +220,9 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     buttonReady: (): Promise<void> => prepare().then(() => loader?.buttonReady),
     /** True only when the line's sound is decoded and can start on this tick. */
     isLineLoaded: (lineId: string): boolean => loader?.isLineLoaded(lineId) ?? false,
-    /** One flag shared by talk and player (B2250 (3)): true only when the row's voice file and any registered extra gate (e.g. face file) are both in. */
+    /** Read by talk at line start (B2264): true only when the row's voice file and any registered extra gate (e.g. face file) are both in. */
     lineReady,
-    /** Registers an extra readiness gate (e.g. face file ready) combined into `lineReady` for both talk and player. */
+    /** Registers an extra readiness gate (e.g. face file ready) combined into `lineReady`, read by talk at line start (B2264). */
     setExtraLineReady: (fn: ((lineId: string) => boolean) | null): void => {
       extraLineReady = fn;
     },
