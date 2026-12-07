@@ -1,0 +1,219 @@
+{
+ "what": "The pins of the whole nights of tests/shop.nomoney.test.ts: ticks of autoplayed nights, which move whenever a night's length moves (a voice file's length, a place on the table). A made file: made again by `npx tsx tests/shop.nomoney.pins.tool.ts --write`, never edited by hand. The tool plays each night whole, prints old and new for every pin, and writes nothing while an order, a word or a plate's kind differs from this file in a night that is not named with --accept.",
+ "nights": [
+  {
+   "set": "thirteen",
+   "seed": 18,
+   "left": [
+    {
+     "item": "hairspray",
+     "pressed": 8731,
+     "left": 10144,
+     "dollars": 10,
+     "price": 20,
+     "g102": 3641
+    }
+   ]
+  },
+  {
+   "set": "further, still",
+   "seed": 41,
+   "left": [
+    {
+     "item": "ball",
+     "pressed": 6031,
+     "left": 7099,
+     "dollars": 0,
+     "price": 10,
+     "g102": 2816
+    }
+   ]
+  },
+  {
+   "set": "thirteen",
+   "seed": 166,
+   "left": [
+    {
+     "item": "ball",
+     "pressed": 17131,
+     "left": 20007,
+     "dollars": 0,
+     "price": 10,
+     "g102": 12786
+    },
+    {
+     "item": "quarters",
+     "pressed": 17431,
+     "left": 20007,
+     "dollars": 0,
+     "price": 10,
+     "g102": 12786
+    }
+   ]
+  },
+  {
+   "set": "ten",
+   "seed": 1,
+   "left": [
+    {
+     "item": "camera",
+     "pressed": 13231,
+     "left": 16798,
+     "dollars": 20,
+     "price": 40,
+     "g102": 13542
+    }
+   ]
+  },
+  {
+   "set": "further, round",
+   "seed": 22,
+   "left": [
+    {
+     "item": "flare",
+     "pressed": 2431,
+     "left": 4160,
+     "dollars": 0,
+     "price": 20,
+     "g102": 2803
+    },
+    {
+     "item": "hairspray",
+     "pressed": 7531,
+     "left": 10755,
+     "dollars": 10,
+     "price": 20,
+     "g102": 2803
+    }
+   ]
+  },
+  {
+   "set": "ten",
+   "seed": 6,
+   "left": [
+    {
+     "item": "firecrackers",
+     "pressed": 2131,
+     "left": 2729,
+     "dollars": 10,
+     "price": 20,
+     "g102": 2491
+    }
+   ]
+  },
+  {
+   "set": "ten",
+   "seed": 7,
+   "left": [
+    {
+     "item": "bottle_rocket",
+     "pressed": 2131,
+     "left": 4891,
+     "dollars": 0,
+     "price": 30,
+     "g102": 2445
+    }
+   ]
+  },
+  {
+   "set": "ten",
+   "seed": 9,
+   "left": [
+    {
+     "item": "darts",
+     "pressed": 15331,
+     "left": 16096,
+     "dollars": 10,
+     "price": 20,
+     "g102": 12042
+    },
+    {
+     "item": "peanuts",
+     "pressed": 20431,
+     "left": 22484,
+     "dollars": 0,
+     "price": 10,
+     "g102": 21638
+    }
+   ]
+  }
+ ],
+ "seed93": {
+  "served": 25,
+  "byTheGuard": 0,
+  "lastTick": 31488,
+  "over": true,
+  "darts": [
+   {
+    "item": "darts",
+    "pressed": 931,
+    "served": 1173
+   },
+   {
+    "item": "darts",
+    "pressed": 11731,
+    "served": 14242
+   },
+   {
+    "item": "darts",
+    "pressed": 22531,
+    "served": 23876
+   }
+  ],
+  "pressedOn26131": []
+ },
+ "guard": [
+  {
+   "seed": 24,
+   "left": [
+    {
+     "item": "darts",
+     "pressed": 5431,
+     "left": 10258,
+     "dollars": 0,
+     "price": 20,
+     "by": "guard"
+    }
+   ]
+  },
+  {
+   "seed": 168,
+   "left": [
+    {
+     "item": "darts",
+     "pressed": 5431,
+     "left": 9542,
+     "dollars": 0,
+     "price": 20,
+     "by": "guard"
+    }
+   ]
+  },
+  {
+   "seed": 122,
+   "left": [
+    {
+     "item": "quarters",
+     "pressed": 19831,
+     "left": 22349,
+     "dollars": 0,
+     "price": 10,
+     "by": "short",
+     "settled": "before"
+    },
+    {
+     "item": "hairspray",
+     "pressed": 42331,
+     "left": 48995,
+     "dollars": 0,
+     "price": 20,
+     "by": "guard"
+    }
+   ]
+  }
+ ],
+ "made": {
+  "lighterLeft": 1181,
+  "g102": 1384
+ }
+}
