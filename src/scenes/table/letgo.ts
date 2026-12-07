@@ -837,6 +837,19 @@ export const standingFor = (list: readonly Thing[], except: ReadonlySet<string>,
   }
   return { standing, from, every, low };
 };
+/**
+ * THE RING SEARCH'S LISTS, KEPT FROM CALL TO CALL (the lead's B2278, 5, Dec 7, 2026: "the warm pass,
+ * freeBesideStanding first ... row first"; B2023, 3: "write into kept arrays instead of new ones").
+ * freeBesideStanding made five lists of the barred discs anew in each call, a list of the discs near a ring anew
+ * for each ring, and emptied two lists of headings for each ring, which throws their room away. MEASURED on
+ * 6a92fe0b, Node, V8's sampling (Headset: UNKNOWN): the warm pass's 48 calls made again after the set-up (86
+ * calls of freeBesideStanding, 9,606 rings, 77,195 points looked at, 3,355 read) made 5.35 to 5.44 MB in its
+ * own frame and 8.18 to 8.57 MB in the `for ... of` over the near discs. Now the lists are these, written from
+ * their start with a count for each; nothing of an earlier call is read. A call made while another call's
+ * search is reading a place (`ringDepth` over 0; none is known) makes its own lists, as before.
+ */
+const RING = { discX: [] as number[], discZ: [] as number[], discR: [] as number[], discFar: [] as number[], discTurn: [] as number[], near: [] as number[], arcTurn: [] as number[], arcOpen: [] as number[] };
+let ringDepth = 0;
 export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<string>, laidAt: (at: Flat, asked: boolean) => Thing[] | null, at: Flat, opts: FreeBeside = {}): Flat | null => {
   const { keptFree = [], askedOnly = false, atItsHome, short, withinM = Infinity } = opts;
   const one = opts.one === true;
@@ -916,11 +929,15 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
   const feltR = TABLE.feltRadius;
   const fromMid = hyp2(at[0], at[1]);
   const toFelt = Math.atan2(-at[1], -at[0]);
-  const discX: number[] = [];
-  const discZ: number[] = [];
-  const discR: number[] = [];
-  const discFar: number[] = [];
-  const discTurn: number[] = [];
+  // The search's lists are the kept ones (RING), written from their start with their own counts (discN, nearN,
+  // arcN): nothing of a call before is read, and no list is made for a call or for a ring.
+  const kept = ringDepth === 0;
+  const discX: number[] = kept ? RING.discX : [];
+  const discZ: number[] = kept ? RING.discZ : [];
+  const discR: number[] = kept ? RING.discR : [];
+  const discFar: number[] = kept ? RING.discFar : [];
+  const discTurn: number[] = kept ? RING.discTurn : [];
+  let discN = 0;
   let last = -1;
   const holds = (k: number, x: number, z: number): boolean => {
     const dx = x - discX[k]!;
@@ -930,12 +947,13 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
   // The discs are asked newest first, as they always were. Of those known when a ring is begun only the ones
   // that reach the ring are asked (`near`, newest first): a disc whose middle is farther from the ring than
   // its reach holds no point of it (B1768, 2: before, every disc was asked at every point).
-  let near: number[] = [];
+  const near: number[] = kept ? RING.near : [];
+  let nearN = 0;
   let known = 0;
   const discAt = (x: number, z: number): number => {
     if (last >= 0 && holds(last, x, z)) return last;
-    for (let k = discX.length - 1; k >= known; k--) if (holds(k, x, z)) return (last = k);
-    for (const k of near) if (holds(k, x, z)) return (last = k);
+    for (let k = discN - 1; k >= known; k--) if (holds(k, x, z)) return (last = k);
+    for (let j = 0; j < nearN; j++) if (holds(near[j]!, x, z)) return (last = near[j]!);
     return -1;
   };
   // The same discs as headings on the ring being read (B1768, 2): each disc that reaches the ring bars the
@@ -944,15 +962,16 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
   // where the ring leaves the disc, without its x and z being worked out; so are the points of the ring off the
   // felt, for one thing. Before, x and z (a cosine and a sine) and the disc's opening (an arc cosine) were
   // worked out at each point passed over, and the last point inside a disc was read a second time.
-  const arcTurn: number[] = [];
-  const arcOpen: number[] = [];
+  const arcTurn: number[] = kept ? RING.arcTurn : [];
+  const arcOpen: number[] = kept ? RING.arcOpen : [];
+  let arcN = 0;
   const addArc = (k: number, d: number): void => {
     const far = discFar[k]!;
     if (!(far > 0)) return;
     const c = (d * d + far * far - discR[k]! * discR[k]!) / (2 * d * far);
     if (c >= 1) return;
-    arcTurn.push(discTurn[k]!);
-    arcOpen.push(Math.acos(Math.max(-1, c)));
+    arcTurn[arcN] = discTurn[k]!;
+    arcOpen[arcN++] = Math.acos(Math.max(-1, c));
   };
   /** How far the heading `a` (0 to a whole turn) lies from the heading `turn` (half a turn either way). */
   const turnFrom = (a: number, turn: number): number => {
@@ -964,11 +983,11 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
     if (opts.tally) opts.tally.rings++;
     // A ring wholly inside one disc holds no free place.
     let whole = false;
-    near = [];
-    known = discX.length;
+    nearN = 0;
+    known = discN;
     for (let k = known - 1; k >= 0 && !whole; k--) {
       whole = discFar[k]! + d < discR[k]!;
-      if (Math.abs(discFar[k]! - d) < discR[k]! + 1e-9) near.push(k);
+      if (Math.abs(discFar[k]! - d) < discR[k]! + 1e-9) near[nearN++] = k;
     }
     if (whole) continue;
     // The part of this ring over the felt, for one thing: the headings within openFelt of toFelt (-1: all of it).
@@ -979,9 +998,8 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
       if (c > -1) openFelt = Math.acos(c);
     } else if (one && d > feltR) continue;
     // Oldest first, so that the newest is asked first from the end, as the discs are.
-    arcTurn.length = 0;
-    arcOpen.length = 0;
-    for (let j = near.length - 1; j >= 0; j--) addArc(near[j]!, d);
+    arcN = 0;
+    for (let j = nearN - 1; j >= 0; j--) addArc(near[j]!, d);
     for (let i = 0; i < n; ) {
       const a = (2 * Math.PI * i) / n;
       if (openFelt >= 0 && Math.abs(turnFrom(a, toFelt)) > openFelt) {
@@ -993,7 +1011,7 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
       }
       let inArc = -1;
       let by = 0;
-      for (let j = arcTurn.length - 1; j >= 0 && inArc < 0; j--) {
+      for (let j = arcN - 1; j >= 0 && inArc < 0; j--) {
         by = turnFrom(a, arcTurn[j]!);
         if (Math.abs(by) < arcOpen[j]!) inArc = j;
       }
@@ -1036,17 +1054,19 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
         continue;
       }
       if (opts.tally) opts.tally.read++;
+      ringDepth++;
       const lacks = lack(x, z, false);
+      ringDepth--;
       if (lacks === 0) return [x, z];
       i++;
       const reach = lacks * (1 - 1e-9) - 1e-9;
       if (reach < 0.25 * ring) continue;
-      discX.push(x);
-      discZ.push(z);
-      discR.push(reach);
-      discFar.push(hyp2(x - at[0], z - at[1]));
-      discTurn.push(Math.atan2(z - at[1], x - at[0]));
-      last = discX.length - 1;
+      discX[discN] = x;
+      discZ[discN] = z;
+      discR[discN] = reach;
+      discFar[discN] = hyp2(x - at[0], z - at[1]);
+      discTurn[discN] = Math.atan2(z - at[1], x - at[0]);
+      last = discN++;
       addArc(last, d);
     }
   }

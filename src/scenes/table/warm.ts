@@ -58,22 +58,41 @@ const tableInAHand = (things: ThingsSlice, clock: ClockNumbers): ThingsSlice => 
   return own;
 };
 
+/** One pass of the calls over the things and places on `own`; gives how many calls were made. */
+const warmPass = (own: ThingsSlice): number => {
+  let calls = 0;
+  WARM_IDS.forEach((id, i) => {
+    const t = own.list.find((g) => g.id === id);
+    if (!t) return;
+    // One thing in a hand at a time, as a hand at the table holds it; it is put back as it lay before the next is taken.
+    const lay = { p: [...t.p], q: [...t.q], v: [...t.v], w: [...t.w], asleep: t.asleep, heldBy: t.heldBy, where: t.where, owner: t.owner, data: { ...t.data } };
+    const side = HAND_SIDES[i % HAND_SIDES.length]!;
+    const grip = { p: [0.1, TABLE.feltY + 0.2, 0.25] as [number, number, number], q: [...t.q] as Thing["q"] };
+    hold(own, id, side, grip);
+    carry(own, id, side, grip);
+    for (const at of WARM_AT) for (const room of WARM_ROOMS) {
+      freePlaceNear(own, id, at, room);
+      calls++;
+    }
+    Object.assign(t, lay);
+  });
+  return calls;
+};
+
 export const warmFreePlace = (things: ThingsSlice, clock: ClockNumbers): void => {
   if (warmed) return;
   warmed = true;
   const own = tableInAHand(things, clock);
-  for (let pass = 0; pass < WARM_PASSES; pass++) {
-    WARM_IDS.forEach((id, i) => {
-      const t = own.list.find((g) => g.id === id);
-      if (!t) return;
-      // One thing in a hand at a time, as a hand at the table holds it; it is put back as it lay before the next is taken.
-      const lay = { p: [...t.p], q: [...t.q], v: [...t.v], w: [...t.w], asleep: t.asleep, heldBy: t.heldBy, where: t.where, owner: t.owner, data: { ...t.data } };
-      const side = HAND_SIDES[i % HAND_SIDES.length]!;
-      const grip = { p: [0.1, TABLE.feltY + 0.2, 0.25] as [number, number, number], q: [...t.q] as Thing["q"] };
-      hold(own, id, side, grip);
-      carry(own, id, side, grip);
-      for (const at of WARM_AT) for (const room of WARM_ROOMS) freePlaceNear(own, id, at, room);
-      Object.assign(t, lay);
-    });
-  }
+  for (let pass = 0; pass < WARM_PASSES; pass++) warmPass(own);
+};
+
+/**
+ * The same calls made again, for the row that reads what they make once the set-up has paid
+ * (tests/table.steady-alloc.test.ts; the lead's B2278, 5: "the warm pass, freeBesideStanding first ... row
+ * first"): a table of its own as the set-up's, and the way to make one pass of the calls on it, which gives how
+ * many calls it made. Nothing of `things` is read, moved or remembered. The game does not call this.
+ */
+export const warmCallsAgain = (things: ThingsSlice, clock: ClockNumbers): (() => number) => {
+  const own = tableInAHand(things, clock);
+  return () => warmPass(own);
 };
