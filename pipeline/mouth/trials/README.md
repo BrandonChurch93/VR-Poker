@@ -136,4 +136,22 @@ of faceLeft34 drawn with the per-view flag against q17's still drawn with the ch
 `q8e.sh` from the probes. WS7 is a measure for C5.05's row and is named to no merge: WS4 with the hollow's own colours
 times 3.2 (WS4: 1.6).
 
+B2283 (1): Vince is fitted and read on the pair of 85191cf93 (agent/head-vince,
+`pipeline/heads/vince/tripo/built/`: film blob 94558afb, rough blob f12b7c71) from 1:15 AM on Dec 7. `q8e.sh`,
+`q8f.sh`, `killq8e.sh` and `q23b.sh`, which read merge 31's heads, were stopped (q8e after its probes of rough and of
+film's widest speech and laugh; q8f and q23b before they drew). `q30.sh` is the queue on the new pair: `fitvin3.sh`
+(the fit, with the blob of what it wrote), `firstrow.py` (the fitted file's points, the piece's first triangle row and
+first point), `vface3.sh` (vface2.sh with those numbers read off the file), and `slot.sh`, which runs one thing of
+Sal's between two steps (`t16r.sh <lot> <tier>`). The byte check of `fit_mouth.py` with `width`, `dome` and `rise`
+not named holds: Vince's WN on merge 31's rough head comes out sha256 0bda7f1d... and Sal's T12 on rough bced3470...,
+the bytes they had.
+`pxang.py`'s third word is a triangle row (the piece's first row: 9454 on Vince's rough, 38937 on film) and
+`farcount.py`'s fourth is a point (5657 and 22155 on merge 31's heads; 5691 and 22155 on the new pair).
+
+T15 on rough: the tongue shows again (2,936 px at the widest speech from the front; T12 1,362), both floors hold on
+all four rows, the top third reads 34.5, 34.6, 32.3, 32.7, the hollow 13.1, 15.2, 12.2, 14.6 (the seat's widest
+speech is 0.2 over the bar's 15), and the top's level run reads 94 of 148 and 103 of 136 columns from the front: the
+ring's top is three points across. T16 is T15 with the groove 4.5 mm deep and, on film alone, the groove's points at
+0.9 of their colour.
+
 The paths inside these tools (/tmp/mi, /tmp/vin33, /tmp/wt26, /tmp/wtg30) are the trial machine's; they are kept as run.

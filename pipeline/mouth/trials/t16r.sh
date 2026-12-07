@@ -1,0 +1,11 @@
+#!/bin/bash
+# t16r.sh <lot> <tier>: one lot of Sal's on one tier: fit (pair 9b9243fd7), stills, rows; run through slot.sh between two steps of q30.sh
+n=$1; t=$2; T=/tmp/mouth-proof/sal33/tongue
+/tmp/mi/fitsal9.sh /tmp/sal33/$n /tmp/mi/sal.$n.json $t | sed "s/^/$n fit /"
+echo "$n $t blob $(git -C /home/user/workspace/VR-Poker hash-object /tmp/sal33/$n/sal-head.$t.glb | cut -c1-8)"
+python3 -c "
+import json; r=json.load(open('/tmp/sal33/$n/sal.$t.json')); print('$n $t throughTheFlesh', sum(v.get('points',0) for v in r['throughTheFlesh'].values() if isinstance(v,dict)), 'points over', len(r['throughTheFlesh']), 'faces; after', json.dumps(r.get('after'))[:200])"
+/tmp/mi/guard.sh || exit 1
+/tmp/mi/ttrial.sh $n $t laugh speechWidest
+for f in speechWidest laugh; do for v in front seat; do python3 /tmp/mi/ttop.py $T/$n $t $v $f; python3 /tmp/mi/trow3.py $T/$n $t $v $f; python3 /tmp/mi/tlum.py $T/$n $t $v $f; python3 /tmp/mi/plum.py $T/$n $t $v $f; python3 /tmp/mi/tgap.py $T/$n $t $v $f; done; done
+echo d > /tmp/mi/$n.$t.done
