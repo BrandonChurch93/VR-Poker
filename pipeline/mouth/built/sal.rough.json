@@ -665,6 +665,34 @@
    ]
   }
  ],
+ "roofDown": [
+  {
+   "rings": [
+    2
+   ],
+   "turnFrom": 0.25,
+   "turnTo": 0.45,
+   "yToMm": -60,
+   "points": [
+    6434,
+    6435,
+    6436
+   ],
+   "farthestMm": 16.4
+  }
+ ],
+ "leaveOut": {
+  "named": 5,
+  "leftOut": 5,
+  "rows": [
+   11380,
+   11429,
+   11434,
+   11482,
+   11483
+  ],
+  "notFound": []
+ },
  "oneLight": {
   "toward": [
    0.0,
@@ -760,17 +788,17 @@
   "lowerPoints": 190
  },
  "after": {
-  "triangles": 11714,
+  "triangles": 11709,
   "points": 6525,
-  "bytes": 2840592,
-  "pieceTriangles": 880,
+  "bytes": 2840564,
+  "pieceTriangles": 875,
   "piecePoints": 583,
   "bandTriangles": 78,
   "byPart": {
    "1": 230,
    "2": 230,
-   "3": 120,
-   "4": 152,
+   "3": 118,
+   "4": 149,
    "5": 148
   }
  },

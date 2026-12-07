@@ -863,6 +863,43 @@ def main():
         newP[n_old:n_old + n_new] = Xn.astype(newP.dtype)
         X = newP[n_old:n_old + n_new].astype(float)
         report["wallsIn"] = said
+    # roofDown (B1960 (2); off unless a fit names it, and a fit without it is left byte for byte as it was). Where a
+    # part of the hollow's roof lies behind a triangle of the head's own skin that stands on edge to the seat (Sal's
+    # rough: skin row 1337 at his right nostril's wing, hollow rows 11605 and 11574 behind it), `roofDown`
+    # [{rings, turnFrom, turnTo, yToMm}] brings the hollow's points of the named rings between the two turns that
+    # stand higher than `yToMm` (the head's own frame, at rest) straight down to it; their steps in every shape are
+    # kept. No tooth, gum or tongue moves.
+    rd = fit.get("roofDown")
+    rd = (rd.get(a.tier, []) if isinstance(rd, dict) else rd) if rd else None
+    if rd:
+        Xn = newP[n_old:n_old + n_new].astype(float); said = []
+        for w_ in rd:
+            sel = np.nonzero((pp == 5) & np.isin(ring, w_["rings"]) & (pturn >= float(w_["turnFrom"]) - 1e-6) & (pturn <= float(w_["turnTo"]) + 1e-6))[0]
+            y_to = float(w_["yToMm"]) * 0.001; far = 0.0; got = []
+            for r in sel:
+                if Xn[r, 1] > y_to:
+                    far = max(far, Xn[r, 1] - y_to); Xn[r, 1] = y_to; got.append(int(n_old + r))
+            said.append({"rings": list(w_["rings"]), "turnFrom": w_["turnFrom"], "turnTo": w_["turnTo"], "yToMm": w_["yToMm"], "points": got, "farthestMm": round(far * 1000, 2)})
+        newP[n_old:n_old + n_new] = Xn.astype(newP.dtype)
+        X = newP[n_old:n_old + n_new].astype(float)
+        report["roofDown"] = said
+    # leaveOut (B1960 (3); off unless a fit names it, and a fit without it is left byte for byte as it was). A triangle
+    # of the piece that stands on edge to the seat's eyes (over 89 degrees from the view) is drawn by the game's 4
+    # samples a pixel as single samples in front of what closes it, and going deeper only slides it along its own plane
+    # (MEASURED, Sal's rough: seven points 0.5 mm deeper moved the px and took none away). `leaveOut` [[a, b, c], ...]
+    # names such triangles by their three points counted from the piece's first point, in any order, and they are not
+    # written. Its points and every other triangle stay.
+    n_left = 0
+    lo = fit.get("leaveOut")
+    lo = (lo.get(a.tier, []) if isinstance(lo, dict) else lo) if lo else None
+    if lo:
+        want = {tuple(sorted(int(q) + n_old for q in t_)) for t_ in lo}
+        hit = np.array([tuple(sorted(int(q) for q in f_)) in want for f_ in newF])
+        found = {tuple(sorted(int(q) for q in f_)) for f_ in newF[hit]}
+        report["leaveOut"] = {"named": len(want), "leftOut": int(hit.sum()), "rows": [int(r) for r in np.nonzero(hit)[0]],
+                              "notFound": [[int(q) - n_old for q in t_] for t_ in sorted(want - found)]}
+        n_left = int(hit.sum())
+        newF = newF[~hit]
     # normals: the piece's own from its triangles; the loop's copies keep the skin's
     pn = vertex_normals(np.concatenate([X, Qc]), np.concatenate([PF, band]))
     # oneLight: the game casts no shadow inside a mouth and lights each wall of the hollow by the way it faces: the
@@ -1075,13 +1112,13 @@ def main():
                                "extras": {"by": "pipeline/mouth/fit_mouth.py", "what": "the mouth's pinned point: midway between the lips as the head came, at the game's still face, at their front"}})
             hn.setdefault("children", []).append(len(g["nodes"]) - 1)
             report["mouthNode"] = {"atMm": [round(float(x) * 1000, 2) for x in at], "stillFace": fit.get("stillFace", {}), "upperPoints": int(len(up)), "lowerPoints": int(len(lo))}
-    draw["mesh"].setdefault("extras", {})["mouthInside"] = {"by": "pipeline/mouth/fit_mouth.py", "triangles": int(len(PF) + len(band)), "points": int(n_add), "loopPoints": int(L),
+    draw["mesh"].setdefault("extras", {})["mouthInside"] = {"by": "pipeline/mouth/fit_mouth.py", "triangles": int(len(PF) + len(band) - n_left), "points": int(n_add), "loopPoints": int(L),
                                                        "texelLinear": [float(x) for x in texel]}
     size = rw.write(a.out)
 
     tp2 = new_part[newF].max(1)
     report["after"] = {"triangles": int(len(newF)), "points": int(len(newP)), "bytes": int(size),
-                       "pieceTriangles": int(len(PF) + len(band)), "piecePoints": int(n_add), "bandTriangles": int(len(band)),
+                       "pieceTriangles": int(len(PF) + len(band) - n_left), "piecePoints": int(n_add), "bandTriangles": int(len(band)),
                        "byPart": {str(p): int((tp2 == p).sum()) for p in MOUTH_PARTS}}
     report["fit"] = {k: fit[k] for k in ("scale", "origin", "pitchDegrees", "lowerShiftMm", "upperShiftMm", "lowerFollowsLip", "lowerFollowsLipIn", "lowerFollowsLipBack", "lowerRowUpAtJawOpenMm", "ringFollowsLips") if k in fit}
     report["lowerRowGoesWithTheLipMm"] = beyond
