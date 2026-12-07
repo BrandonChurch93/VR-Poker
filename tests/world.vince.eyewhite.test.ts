@@ -12,6 +12,7 @@ import {
   VINCE_EYE_SCLERA_FILL,
   VINCE_EYE_SCLERA_TARGET,
   VINCE_EYE_LID_SHADE,
+  VINCE_EYE_SCLERA_CAP,
   VINCE_EYE_WHITE_FLOORS,
   checkVinceEyeWhiteFloors,
   type LightsNow,
@@ -158,12 +159,14 @@ describe("B1355 (4) / B1377 (6) / B1570 (3) / B1757 (3) Vince clay_eye shade-gat
     lights.set(lightsNow(1), frame("film"));
     expect(lights.eyePoint.uEyeLamp.value).toBe(1);
 
-    // Vince's clay_eye carries neutral-warm .sf. fill + .ls. upper-lid shade with no flat-orange .st. target (B2808 / w71)
+    // Vince's clay_eye carries neutral-ivory .sf. fill + .ls. sphere/local-up upper-lid shade + .cap. ceiling, no flat-orange .st. target (B2846 / w72_cap)
     expect(VINCE_EYE_SCLERA_TARGET).toBeNull();
-    expect(VINCE_EYE_SCLERA_FILL).toEqual([0.54, 0.44, 0.35]);
-    expect(VINCE_EYE_LID_SHADE).toEqual({ floor: 0.15, lo: -0.25, hi: 0.05 });
+    expect(VINCE_EYE_SCLERA_FILL).toEqual([0.24, 0.28, 0.32]);
+    expect(VINCE_EYE_LID_SHADE).toEqual({ floor: 0.2, lo: -0.24, hi: 0.06 });
+    expect(VINCE_EYE_SCLERA_CAP).toBe(0.72);
     expect(vinceSclera.customProgramCacheKey?.()).toContain(".sf.");
     expect(vinceSclera.customProgramCacheKey?.()).toContain(".ls.");
+    expect(vinceSclera.customProgramCacheKey?.()).toContain(".cap.");
     expect(vinceSclera.customProgramCacheKey?.()).not.toContain(".st.");
     expect(vinceIris.customProgramCacheKey?.()).not.toContain(".sf.");
     expect(salEyeMat.customProgramCacheKey?.()).not.toContain(".sf.");
@@ -175,26 +178,83 @@ describe("B1355 (4) / B1377 (6) / B1570 (3) / B1757 (3) Vince clay_eye shade-gat
     expect(lights.eyePoint.uEyeLamp.value).toBe(0);
   });
 
-  it("B2808 / w71 floors: rejects flat plate (>0.30 within 3), px > 235, and lid-shade drop < 25 on both tiers", () => {
+  it("B2808 / B2846 (1) w72_cap floors: rejects flat plate (>0.30), px > 235, lid drop < 25, nose strip > 25 under outer, and far > 25 under near (both tiers, 13.3 and 26.3 deg)", () => {
     expect(VINCE_EYE_WHITE_FLOORS).toEqual({
       minLidShadeDrop: 25,
       maxPxOver235: 0,
       maxFlatPlateFrac: 0.3,
+      maxNoseStripDrop: 25,
+      maxFarUnderNear: 25,
     });
-    // As-is rough fails all three (drop 0.1, >235: 197, flat plate 0.86)
+    // Pre-w71 flat orange rough fails drop, >235, flat plate
     expect(checkVinceEyeWhiteFloors({ lidShadeDrop: 0.1, pxOver235: 197, flatPlateFrac: 0.86 })).toEqual([
       "lid_drop",
       "over_235",
       "flat_plate",
     ]);
-    // As-is film fails >235 and flat plate (0.57)
-    expect(checkVinceEyeWhiteFloors({ lidShadeDrop: 59.8, pxOver235: 6, flatPlateFrac: 0.57 })).toEqual([
-      "over_235",
-      "flat_plate",
-    ]);
-    // w71 trial clears all three on rough (drop 47.8, 0 over 235, plate 0.23) and film (drop 87.3, 0 over 235, plate 0.12)
-    expect(checkVinceEyeWhiteFloors({ lidShadeDrop: 47.8, pxOver235: 0, flatPlateFrac: 0.23 })).toEqual([]);
-    expect(checkVinceEyeWhiteFloors({ lidShadeDrop: 87.3, pxOver235: 0, flatPlateFrac: 0.12 })).toEqual([]);
+    // 9b6779a98 (w71) fails nose-side strip (65..77 > 25) and far-under-near (56..61 > 25) on both tiers
+    expect(
+      checkVinceEyeWhiteFloors({
+        lidShadeDrop: 45.5,
+        pxOver235: 0,
+        flatPlateFrac: 0.04,
+        noseStripDrop: 77.3,
+        farUnderNear: 61.0,
+      }),
+    ).toEqual(["nose_strip", "far_eye"]);
+    expect(
+      checkVinceEyeWhiteFloors({
+        lidShadeDrop: 46.6,
+        pxOver235: 0,
+        flatPlateFrac: 0.04,
+        noseStripDrop: 77.3,
+        farUnderNear: 56.0,
+      }),
+    ).toEqual(["nose_strip", "far_eye"]);
+    // Uncapped w72 fails >235 (39 rough, 12 film)
+    expect(
+      checkVinceEyeWhiteFloors({
+        lidShadeDrop: 38.0,
+        pxOver235: 39,
+        flatPlateFrac: 0.27,
+        noseStripDrop: 0.4,
+        farUnderNear: 2.2,
+      }),
+    ).toEqual(["over_235"]);
+    // Capped w72_cap clears every bar on rough and film (13.3 deg and 26.3 deg)
+    expect(
+      checkVinceEyeWhiteFloors({
+        lidShadeDrop: 37.8,
+        pxOver235: 0,
+        flatPlateFrac: 0.27,
+        noseStripDrop: 7.4,
+        farUnderNear: 6.7,
+      }),
+    ).toEqual([]);
+    expect(
+      checkVinceEyeWhiteFloors({
+        lidShadeDrop: 37.5,
+        pxOver235: 0,
+        flatPlateFrac: 0.23,
+        noseStripDrop: 7.5,
+        farUnderNear: 14.2,
+      }),
+    ).toEqual([]);
+    // Shader injects smooth sphere vector wBall, eyeball-local +Y wUpV, and linear diffuse ceiling wCap
+    const withW72 = injectEyePointShader(
+      DUMMY_FRAG,
+      { cornea: 0.42, roughness: 0.052, strength: 22, salBias: [0.18, -0.17] },
+      [0.08, -0.06],
+      VINCE_EYE_SCLERA_FILL,
+      null,
+      false,
+      null,
+      VINCE_EYE_LID_SHADE,
+      VINCE_EYE_SCLERA_CAP,
+    );
+    expect(withW72).toContain("modelViewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 )");
+    expect(withW72).toContain("geometryPosition - modelViewMatrix[ 3 ].xyz");
+    expect(withW72).toContain("float wCap = mix( 1.0, min( 1.0, 0.7200");
   });
 
   it("teeth (B1757 (3)): fails with lids closed down to 19 px of visible sclera", () => {
