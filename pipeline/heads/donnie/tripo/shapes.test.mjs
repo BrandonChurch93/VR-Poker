@@ -1529,17 +1529,22 @@ describe("Donnie's lower lip's height on the page is no more than 0.140 of the m
  * (mustache_on_the_page.json) on the stills lips_on_the_page.json names (the light's trial_a 4afd7ee6; from the seat at 26.3 degrees
  * upright; the laugh's peak as the faces' a62fce9cb lays it, by hand). On the approved sheet F3 (a /tmp copy; sheet_mustache.py's colour
  * rule finds the px, which is not the page's rule): mean 95, 67, 62, lum 72.4, green over red 0.699 at rest; 86, 56, 52, lum 62.0, 0.654
- * in the laugh (the readers' 95 to 105 and 0.72 to 0.74 are by their own measure). The bars are this builder's own and the lead has not
- * ruled on them: F3's with a quarter's room, so lum 54.3 and green over red 0.524 or more at rest, 46.5 and 0.490 in the laugh.
+ * in the laugh (the readers' 95 to 105 and 0.72 to 0.74 are by their own measure). The lum's bar is the lead's (B2488 (4)): F3's own by
+ * this reader, 72.4 or more at rest and 62.0 in the laugh (it was this builder's own 54.3 and 46.5, F3's with a quarter's room, until
+ * that ruling). The green over red's bar is still this builder's own and not ruled: F3's with a quarter's room, 0.524 at rest, 0.490 in
+ * the laugh.
  * Two cells a tier and state. The first reads the head's own paint with no light on the mustache's px (Brandon's paint, B970 and
- * B2295 (7): no repaint). The second reads the still. Where the first passes and the second fails, the page draws the paint darker and
- * redder than it is; the json holds the drawn lum over the paint's. What the row cannot say: which of the lamps' colour, the tone curve
- * or the grade does it. The readings must be of this very head file. It says nothing of how the mustache looks.
+ * B2295 (7): no repaint). The second reads the still. Against the lead's bar his paint itself reads under F3's (lum 57.3 to 57.6
+ * against 72.4 and 62.0 at rest): that cell fails by his file's own paint and no mend of it is this builder's to make. Where the second
+ * reads under the first, the page draws the paint darker and redder than it is; the json holds the drawn lum over the paint's. Which of
+ * the lamps, the tone curve or the grade takes it is not this row's to say: mustache_light_parts_on_the_page.json holds that trace
+ * (light_parts_still.mjs, each part taken away for one draw). The readings must be of this very head file. It says nothing of how the
+ * mustache looks.
  */
-describe("Donnie's mustache's colour against F3's with a quarter's room (B2338 (9))", () => {
+describe("Donnie's mustache's colour against F3's (B2338 (9), B2488 (4))", () => {
   const doc = JSON.parse(readFileSync(`${DIR}/mustache_on_the_page.json`, "utf8"));
   for (const tier of ["film", "rough"]) {
-    for (const [state, says, lum, gr] of [["rest", "at rest", 54.3, 0.524], ["laugh", "at the laugh's peak", 46.5, 0.49]]) {
+    for (const [state, says, lum, gr] of [["rest", "at rest", 72.4, 0.524], ["laugh", "at the laugh's peak", 62.0, 0.49]]) {
       const own = () => createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
       it(`${tier}, ${says}: the head's own paint on the mustache's px, with no light, is lum ${lum} or more and green over red ${gr} or more, read on this head file`, () => {
         const p = doc.tiers[tier][state].inTheHeadsOwnPaint;
