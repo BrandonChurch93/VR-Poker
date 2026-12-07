@@ -613,7 +613,7 @@ lap("the painted eye: " + json.dumps({"left": BALL_EYES[0]["rec"], "right": BALL
 
 def ball_picture(N):
     """both eyes' tiles side by side (his left eye's first), N px each, as a JPEG; and what was filled"""
-    D = _ball_dirs(N, BALL_S); k_ = max(1, int(round(N / 128))); st = BK["profileStepDeg"]
+    D = _ball_dirs(N, BALL_S); k_ = max(1, int(round(N / 128))); st = BK["profileStepDeg"]; HD = BK.get("hidden")
     sheet = np.zeros((N, 2 * N, 3), np.float32); rec = {}
     for i, (E, nm) in enumerate(zip(BALL_EYES, ("left", "right"))):
         t1, c1 = _ball_raster(E["T"], E["CO"], E["d"], N, BALL_S); a_ = E["alphaP"]
@@ -631,8 +631,36 @@ def ball_picture(N):
         fi = np.clip(rho / st - 0.5, 0, len(bins) - 1); i0 = np.floor(fi).astype(int); i1 = np.minimum(i0 + 1, len(bins) - 1); f = (fi - i0)[..., None]
         fill = prof[i0] * (1 - f) + prof[i1] * f
         w = np.clip((ndimage.distance_transform_edt(c1) - BK["insetPxAt128"] * k_) / (BK["featherPxAt128"] * k_), 0, 1)[..., None]
+        hid = None
+        if HD and HD["on"]:
+            # What his lid hides (lead's B2300 (3)): his disc is not one colour all round at each distance from its
+            # middle (it runs from lighter toward his right to black toward his left, and its dark stands further out
+            # on one side than on the other), so the rings' fill met his texels in a straight step at his lid's line,
+            # with a hard arc over a toothed one. The hidden half takes his own texels at the mirrored place instead:
+            # the same distance from the disc's middle on the same side, over the line across the middle of the tile.
+            lw = np.array([0.2126, 0.7152, 0.0722]); deg_px = float(np.degrees(2 * BALL_S / N)); lum_ = t1 @ lw; innerM = inner[::-1]; mir = t1[::-1].copy()
+            mid_ = 0.5 * (float(np.median(lum_[inner & (lum_ > BK["lightOver"])])) + float(np.median(lum_[inner & (lum_ < BK["darkUnder"])])))
+            # a fleck of his own paint that the dark of the disc closes round is not laid twice: in the mirrored copy it takes the dark beside it
+            dk = innerM & (mir @ lw < mid_); hole = ndimage.binary_fill_holes(dk) & ~dk & innerM; lab, nl = ndimage.label(hole)
+            if nl:
+                big = np.r_[False, ndimage.sum(hole, lab, np.arange(1, nl + 1)) > HD["fleckMostPxAt128"] * k_ * k_]; hole &= ~big[lab]
+            hole = ndimage.binary_dilation(hole, iterations=k_) & innerM; n_fleck = int(hole.sum())
+            if n_fleck:
+                ix = ndimage.distance_transform_edt(hole | ~dk, return_indices=True)[1]; mir[hole] = mir[ix[0][hole], ix[1][hole]]
+            # where neither his texel nor a mirrored one stands (the strip at his lid's edge, the corners beyond his opening): the nearest of them, evened away from them, going over to the rings' fill with the distance
+            src = np.where(innerM[..., None], mir, t1); dist, ix = ndimage.distance_transform_edt(~(innerM | inner), return_indices=True); near = src[ix[0], ix[1]]
+            even = np.dstack([ndimage.gaussian_filter(near[..., c_], HD["evenPxAt128"] * k_) for c_ in range(3)])
+            far = np.clip((dist - 2 * BK["insetPxAt128"] * k_) / (BK["featherPxAt128"] * k_), 0, 1)[..., None]; near = near * (1 - far) + even * far
+            fill = np.where(innerM[..., None], mir, fill + (near - fill) * np.exp(-dist * deg_px / HD["fadeDeg"])[..., None])
+            # at his lid's line the fill is his own texel nearest under it, and goes over to the mirrored texels with the distance from his texels (inside the disc only)
+            in_ = a_ - E["relief"]["extraDeg"]; S_ = inner & (rho < in_ - HD["stepRimDeg"]); ds_, ix = ndimage.distance_transform_edt(~S_, return_indices=True); dl = t1[ix[0], ix[1]] - fill
+            dl = np.dstack([ndimage.gaussian_filter(dl[..., c_], HD["evenPxAt128"] * k_) for c_ in range(3)])
+            fill = np.clip(fill + dl * (np.exp(-ds_ * deg_px / HD["stepFadeDeg"]) * np.clip((in_ - rho) / HD["stepRimDeg"], 0, 1))[..., None], 0, 255)
+            hid = {"texelsMirrored": int((innerM & (w[..., 0] < 1)).sum()), "flecksTexelsNotLaidTwice": n_fleck, "hisLidsLineOverTheTilesMiddleDeg": round(float((N / 2 - np.where(c1 & (rho < in_ - HD["stepRimDeg"]))[0].min()) * deg_px), 2)}
         sheet[:, i * N:(i + 1) * N] = fill * (1 - w) + t1 * w
         rec[nm] = {"texelsOfHisPaintedEye": int(c1.sum()), "texelsTakenWhole": int((w[..., 0] >= 1).sum()), "whiteOfTheFill": [round(float(x), 1) for x in white], "discMiddleOfTheFill": [round(float(x), 1) for x in prof[0]]}
+        if hid:
+            rec[nm]["whatHisLidHides"] = hid
     b_ = io.BytesIO(); Image.fromarray(np.clip(sheet + 0.5, 0, 255).astype(np.uint8)).save(b_, format="JPEG", quality=BK["jpegQuality"], subsampling=0)
     return b_.getvalue(), rec
 

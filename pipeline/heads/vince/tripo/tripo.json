@@ -672,6 +672,15 @@
    "insetPxAt128": 2,
    "featherPxAt128": 3,
    "jpegQuality": 90,
+   "hidden": {
+    "note": "what his lid hides of each painted eye (lead's B2300 (3), a TRIAL: nothing of the eye's picture lands before the blind readers answer, B1721 (5)). on false: the rings' fill alone, as in 85191cf9's pair (each hidden texel takes the middle colour of his texels at its distance from the disc's middle). on true: a hidden texel takes his own texel at the mirrored place (the same distance from the disc's middle, the same side; over the line across the middle of the tile) where that stands inside his painted eye by the inset; a fleck of his paint that the disc's dark closes round, of fleckMostPxAt128 px or under at 128, is not laid twice (the mirrored copy takes the dark beside it). Where neither stands, the nearest of the two, evened by evenPxAt128 away from them, going over to the rings' fill by e to the minus distance over fadeDeg. Inside the disc (stepRimDeg inside the wall's foot) the fill at his lid's line is his own texel nearest under it, going over to the mirrored texels by e to the minus distance over stepFadeDeg. His own texels are taken as before (inset, feather).",
+    "on": true,
+    "fleckMostPxAt128": 12,
+    "evenPxAt128": 1.0,
+    "fadeDeg": 3.0,
+    "stepRimDeg": 1.5,
+    "stepFadeDeg": 6.0
+   },
    "relief": {
     "note": "the disc's relief is his surface's own. The wall: in each slice of wallSliceDeg about the axis, within sectorDeg of straight down from the disc's middle (no lid covers it there), among his painted eye's points within wallWithinDeg of the circle, the low and high levels are the 10th and 90th hundredths of their distance from the ball's middle, and the step is the angle that leaves the fewest points over the levels' middle before it and under it beyond it; a slice with under wallLeastPointsASide points on a side of the circle or a rise under wallLeastRiseM is not read; a circle through the slices' steps gives the wall's axis and half angle, wallPasses times over, starting from the painted disc's circle; under wallLeastSlices slices stops the build. The run: each slice's points slid along the angle so that its step lies on the circle, then the middle value of the distance in rings of stepDeg (a ring with under leastPoints points takes its neighbours' run) out to beyondDeg past the circle. The groove is the lowest ring within grooveWithinDeg inside the circle; his white beside the wall is the highest ring from the groove outward; the wall's foot is the last ring from the groove outward that has risen no more than footShare of the way to that white and its top the first that has risen all but footShare; a wall narrower than leastWallDeg is widened to it about its middle. The ball lies under its own radius by what his surface lies under that white, from the middle to the foot, runs straight from the foot to the top, and keeps its own radius from the top on.",
     "sectorDeg": 75,
