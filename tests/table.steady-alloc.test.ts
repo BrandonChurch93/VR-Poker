@@ -237,6 +237,19 @@
  * 0.26, 0.28, 0.29, 0.30, 0.30, 0.32, 0.32), hyp2's part of that 0.00 to 0.03, of a pass of 6.36 to 7.45 MB.
  * Headset: UNKNOWN.
  *
+ * THE NINETEENTH ROW, blockersOf's own frame (landing.ts). After the eighteenth's mend the page's built bundle
+ * by the probe, eight reads of the pass on f9db0014: 4.67 to 5.66 MB; blockersOf 0.49 to 0.63 MB in its own
+ * frame, the largest made in one place (hyp2 0.50 to 0.65, spread over its askers; footprintOf 0.36 to 0.52).
+ * In every call it makes a list of the piles with an object for each, a function for `find` at every thing it
+ * reads, a list for every pile of more than one, and walks the things and the piles with `for ... of`. The
+ * row counts in Node, over the same pass, inside blockersOf: at most 2 lists and objects a call where it is
+ * written (the list it gives back, and what a pile made anew needs; a function written there counts as an
+ * object each time it is made); no walk started with `for ... of`; and its own frame's MB, under 0.10 (half
+ * of what it made before). SEEN FAILING on 782ee626: blockersOf called 39 times, 9 lists with something in
+ * them, 429 empty lists and 4,767 objects, 5,205 in all (133.5 a call), 5,651 pushes, 78 walks (2.0 a call);
+ * its own frame over eight reads 0.15 to 0.25 MB (0.15, 0.17, 0.17, 0.20, 0.21, 0.21, 0.22, 0.25), of a pass
+ * of 6.32 to 7.41 MB. Headset: UNKNOWN.
+ *
  * THE LAST ROW, what this file's own worker holds. Every row above makes the night's engine in one file and
  * loads it, and a file once loaded is never let go. The last row reads the heap in use when the rows above
  * are done: under half of the heap Node gives a process here (v8's heap_size_limit; 2,096 MB on this
@@ -276,7 +289,7 @@ const req = createRequire(import.meta.url);
 /** The one files this worker has loaded: each row above the last loads one. */
 let loaded = 0;
 /** The rows above the last. */
-const ROWS_ABOVE = 18;
+const ROWS_ABOVE = 19;
 const TICKS = 7200;
 const SEED = 2;
 const FN = "changedSince";
@@ -304,8 +317,10 @@ interface Tally { calls: number; arrays: number; objects: number; pushes: number
  * `given`: a name for the function `fn` gives back (`return (...) => { ... }`, written in `fn` itself). Only
  * what is written inside that function is counted, its calls are `inner`, and in the one file it is held
  * under that name before it is given back, so that V8's sampling names its frame (only when given).
+ * `closures`: each function written inside `fn` counts as an object made whenever it is made (a function
+ * handed to `find` is made anew on every asking; only when given).
  */
-interface Counted { file: RegExp; fn: string; asks?: string; walks?: true; given?: string }
+interface Counted { file: RegExp; fn: string; asks?: string; walks?: true; given?: string; closures?: true }
 /** What is counted in the first two rows: things.ts, inside changedSince. */
 const IN_CHANGED: Counted = { file: /src[\\/]scenes[\\/]table[\\/]things\.ts$/, fn: FN };
 /** What is counted in the third: letgo.ts, inside freeBesideStanding. */
@@ -383,6 +398,12 @@ const LAID_BAR = 0.72;
 const IN_LACK_LISTS: Counted = { file: /src[\\/]scenes[\\/]table[\\/]letgo\.ts$/, fn: LACK, walks: true };
 /** Half of the 0.56 MB (between the two middle reads of eight) lack made in its own frame over one pass of the warm calls made again (see the head). */
 const LACK_BAR = 0.28;
+/** What is counted in the nineteenth: landing.ts, inside blockersOf: the lists and objects made where it is written (a function written there among them), the pushes, and the walks started with `for ... of`. */
+const IN_BLOCKERS_MADE: Counted = { file: /src[\\/]scenes[\\/]table[\\/]landing\.ts$/, fn: BLOCKERS, walks: true, closures: true };
+/** Lists and objects blockersOf may make in a call where it is written, at the most: the list it gives back, and what a pile made anew needs (it made 133.5 a call before; see the head). */
+const BLOCKERS_MADE_A_CALL = 2;
+/** Half of the 0.205 MB (between the two middle reads of eight) blockersOf made in its own frame over one pass of the warm calls made again (see the head). */
+const BLOCKERS_BAR = 0.1;
 /** The name the function letGoShortAt gives back is held under in the one file of the eighteenth row (it has none where it is written). */
 const PLACE_RULE = "placeRuleGiven";
 /** What is counted in the eighteenth: letgo.ts, inside the function letGoShortAt gives back: the lists made where it is written, its calls, and where hyp2 is asked by name. */
@@ -417,6 +438,8 @@ const bundled = async (within: Counted = IN_CHANGED): Promise<Made & { counted: 
         let deep = 0;
         let given: unknown = null;
         let inGiven = false;
+        /** `fn`'s own function, which is not counted as made inside itself. */
+        let own: unknown = null;
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const isFunction = (node: any): boolean => node.type === "ArrowFunctionExpression" || node.type === "FunctionExpression" || node.type === "FunctionDeclaration";
         const fn = within.fn;
@@ -427,6 +450,7 @@ const bundled = async (within: Counted = IN_CHANGED): Promise<Made & { counted: 
             if (node.type === "VariableDeclarator" && node.id?.name === fn && node.init?.body?.type === "BlockStatement") {
               inside++;
               counted++;
+              own = node.init;
               ms.appendRight(node.init.body.start + 1, "globalThis.__tableAlloc.calls++;");
               return;
             }
@@ -460,6 +484,7 @@ const bundled = async (within: Counted = IN_CHANGED): Promise<Made & { counted: 
             else if (node.type === "ObjectExpression" || node.type === "NewExpression") wrap("objects");
             else if (node.type === "CallExpression" && node.callee?.type === "MemberExpression" && !node.callee.computed && node.callee.property?.name === "push") wrap("pushes");
             else if (within.asks && node.type === "CallExpression" && node.callee?.type === "Identifier" && node.callee.name === within.asks) wrap("asks");
+            else if (within.closures && node !== own && (node.type === "ArrowFunctionExpression" || node.type === "FunctionExpression")) wrap("objects");
             if (within.walks && node.type === "ForOfStatement") {
               ms.prependLeft(node.right.start, "(globalThis.__tableAlloc.walks++,(");
               ms.appendRight(node.right.end, "))");
@@ -1061,6 +1086,45 @@ describe("what changedSince makes on a tick (things.ts; the lead's B2023, 4)", (
       expect(tally.arrays + tally.empty + tally.objects, `lists and objects made in the function ${SHORT} gives back over ${places} places`).toBe(0);
       expect(tally.asks, `askings of hyp2 in the function ${SHORT} gives back over ${places} places`).toBeLessThanOrEqual(PLACE_RULE_HYP_A_PLACE * places);
       expect((own + hyp) / (1024 * 1024), `MB made in the own frame of the function ${SHORT} gives back and in hyp2's under it in the pass, by V8's sampling`).toBeLessThan(PLACE_RULE_BAR);
+    } finally {
+      session.disconnect();
+      b.remove();
+    }
+  });
+
+  it(`night.first of seed ${SEED}, the warm pass's calls made again after the set-up: ${BLOCKERS} makes at most ${BLOCKERS_MADE_A_CALL} lists and objects a call where it is written, starts no walk with for...of, and makes under ${BLOCKERS_BAR} MB in its own frame`, async () => {
+    const tally: Tally = { calls: 0, arrays: 0, objects: 0, pushes: 0, empty: 0, asks: 0, walks: 0, inner: 0 };
+    (globalThis as unknown as { __tableAlloc: Tally }).__tableAlloc = tally;
+    const b = await bundled(IN_BLOCKERS_MADE);
+    const session = new inspector.Session();
+    session.connect();
+    const post = <T>(method: string, params?: object): Promise<T> => new Promise((done, fail) => session.post(method, params, (err, got) => (err ? fail(err) : done(got as T))));
+    try {
+      expect(b.counted, `functions named ${BLOCKERS} found in landing.ts`).toBe(1);
+      const night = b.startNight({ preset: "night.first", seed: SEED, autoplay: true, mode: "capture" });
+      const again = b.warmCallsAgain(night.engine.world.things, night.engine.ctx.clock);
+      tally.calls = tally.arrays = tally.objects = tally.pushes = tally.empty = tally.asks = tally.walks = tally.inner = 0;
+      await post("HeapProfiler.enable");
+      await post("HeapProfiler.startSampling", { samplingInterval: 4096, includeObjectsCollectedByMajorGC: true, includeObjectsCollectedByMinorGC: true });
+      const asked = again();
+      const { profile } = await post<{ profile: { head: HeapNode } }>("HeapProfiler.stopSampling");
+      let all = 0;
+      let own = 0;
+      const sum = (n: HeapNode) => {
+        all += n.selfSize;
+        if (n.callFrame.functionName === BLOCKERS && n.callFrame.url.endsWith(path.basename(b.file))) own += n.selfSize;
+        for (const c of n.children ?? []) sum(c);
+      };
+      sum(profile.head);
+      const mb = (bytes: number) => (bytes / (1024 * 1024)).toFixed(2);
+      const walks = tally.walks ?? 0;
+      const made = tally.arrays + tally.empty + tally.objects;
+      console.log(`MEASURED night.first, seed ${SEED}, one pass of the warm calls made again after the set-up (the counters in ${BLOCKERS} are in the code while the MB are read): ${asked} free-place calls, ${BLOCKERS} called ${tally.calls} times; where it is written it made ${tally.arrays} lists with something in them, ${tally.empty} empty lists and ${tally.objects} objects (a function written there counts as one each time it is made), ${made} in all (${(made / Math.max(1, tally.calls)).toFixed(1)} a call; the bar: at most ${BLOCKERS_MADE_A_CALL}), pushed ${tally.pushes} times, and started ${walks} walks with for...of (${(walks / Math.max(1, tally.calls)).toFixed(1)} a call; the bar: 0); by V8's sampling in Node the pass made ${mb(all)} MB, ${mb(own)} MB of them in ${BLOCKERS}'s own frame (the bar: under ${BLOCKERS_BAR}). Headset: UNKNOWN.`);
+      expect(asked, "free-place calls in the pass (6 things, 4 places, 2 rooms)").toBe(48);
+      expect(tally.calls, `calls of ${BLOCKERS} in the pass (the count counts)`).toBeGreaterThan(0);
+      expect(made, `lists and objects made in ${BLOCKERS} over ${tally.calls} calls`).toBeLessThanOrEqual(BLOCKERS_MADE_A_CALL * tally.calls);
+      expect(walks, `walks started with for...of in ${BLOCKERS} over ${tally.calls} calls`).toBe(0);
+      expect(own / (1024 * 1024), `MB made in ${BLOCKERS}'s own frame in the pass, by V8's sampling`).toBeLessThan(BLOCKERS_BAR);
     } finally {
       session.disconnect();
       b.remove();
