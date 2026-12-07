@@ -1,0 +1,246 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/temple_row.py",
+ "box": [
+  1040,
+  490,
+  1120,
+  610
+ ],
+ "darkUnderLum": 40,
+ "skinPx": "lum over 105 and red over 150",
+ "nearLevels": 8,
+ "fill": true,
+ "runPx": 5,
+ "plate": {
+  "still": "a291.rough.x3.rest.rest.png",
+  "stillSha256": "223b748ad82fc6b270527c1a493abcf12d5f4b9471cd4afbd1c573f4a702172c",
+  "head": "vince-head.rough.a291090d.glb",
+  "headSha256": "96aeaba8bfe53223f985c367719dc00fff3588dba55a670e76a8146f6ce7989c",
+  "pxWhereItKnowsTheBackground": 9600
+ },
+ "stills": {
+  "pair": {
+   "still": "a291.rough.x3.rest.rest.png",
+   "stillSha256": "223b748ad82fc6b270527c1a493abcf12d5f4b9471cd4afbd1c573f4a702172c",
+   "forward": [
+    0.9996,
+    0.0215,
+    0.0195
+   ],
+   "fovDeg": 26.3,
+   "pxOfTheBox": 9600,
+   "backgroundPx": 3500,
+   "darkHairPx": 3037,
+   "skinPx": 2678,
+   "stripPx": 385,
+   "stripPxInUprightRuns": 301,
+   "longestUprightRunPx": 21,
+   "stripPx_leftHalf_rightHalf": [
+    256,
+    129
+   ],
+   "stripPx_upperHalf_lowerHalf": [
+    100,
+    285
+   ],
+   "stripPx_meanColour": [
+    107.3,
+    49.1,
+    41.1
+   ],
+   "darkPxApartFromTheLargestDarkBody": 1124,
+   "head": "vince-head.rough.a291090d.glb",
+   "headSha256": "96aeaba8bfe53223f985c367719dc00fff3588dba55a670e76a8146f6ce7989c",
+   "theNamedRows": {
+    "rows": [
+     5800,
+     4991,
+     5771,
+     5770,
+     5799,
+     5801,
+     5834,
+     5798,
+     5832
+    ],
+    "pxDrawnFromThem": 794,
+    "ofThemStripPx": 192,
+    "ofThemDark": 503,
+    "ofThemSkin": 88,
+    "stripPxNotOnThem": 193
+   },
+   "TM1": {
+    "asks": "strip px no more than his file's",
+    "this": 385,
+    "his": 329,
+    "met": false
+   },
+   "TM2": {
+    "asks": "strip px in upright runs of 5 px or more no more than his file's",
+    "this": 301,
+    "his": 190,
+    "met": false
+   },
+   "met": false
+  },
+  "hs2": {
+   "still": "hs2.rough.x3.rest.rest.png",
+   "stillSha256": "19db36e7fa2bcdfd9d6b45b38a74af19cf82a6d97841574c4fe57f22c53e2ee8",
+   "forward": [
+    0.9996,
+    0.0215,
+    0.0195
+   ],
+   "fovDeg": 26.3,
+   "pxOfTheBox": 9600,
+   "backgroundPx": 3491,
+   "darkHairPx": 3377,
+   "skinPx": 2510,
+   "stripPx": 222,
+   "stripPxInUprightRuns": 166,
+   "longestUprightRunPx": 21,
+   "stripPx_leftHalf_rightHalf": [
+    89,
+    133
+   ],
+   "stripPx_upperHalf_lowerHalf": [
+    98,
+    124
+   ],
+   "stripPx_meanColour": [
+    105.2,
+    51.1,
+    43.7
+   ],
+   "darkPxApartFromTheLargestDarkBody": 1135,
+   "head": "hs2.glb",
+   "headSha256": "5d62cfee45e6d85ab3fd6434a3ff09161c6a7d777df69b9fc013699c0f8eab51",
+   "theNamedRows": {
+    "rows": [
+     5800,
+     4991,
+     5771,
+     5770,
+     5799,
+     5801,
+     5834,
+     5798,
+     5832
+    ],
+    "pxDrawnFromThem": 794,
+    "ofThemStripPx": 186,
+    "ofThemDark": 504,
+    "ofThemSkin": 92,
+    "stripPxNotOnThem": 36
+   },
+   "TM1": {
+    "asks": "strip px no more than his file's",
+    "this": 222,
+    "his": 329,
+    "met": true
+   },
+   "TM2": {
+    "asks": "strip px in upright runs of 5 px or more no more than his file's",
+    "this": 166,
+    "his": 190,
+    "met": true
+   },
+   "met": true
+  },
+  "hs4": {
+   "still": "hs4.rough.x3.rest.rest.png",
+   "stillSha256": "9dc397c259a8e5ff41b6b644d7670dc567e97b3e06485d53cae1ecfc44854fcf",
+   "forward": [
+    0.9996,
+    0.0215,
+    0.0195
+   ],
+   "fovDeg": 26.3,
+   "pxOfTheBox": 9600,
+   "backgroundPx": 3493,
+   "darkHairPx": 3367,
+   "skinPx": 2509,
+   "stripPx": 231,
+   "stripPxInUprightRuns": 176,
+   "longestUprightRunPx": 21,
+   "stripPx_leftHalf_rightHalf": [
+    98,
+    133
+   ],
+   "stripPx_upperHalf_lowerHalf": [
+    98,
+    133
+   ],
+   "stripPx_meanColour": [
+    105.5,
+    51.2,
+    43.9
+   ],
+   "darkPxApartFromTheLargestDarkBody": 1135,
+   "head": "hs4.glb",
+   "headSha256": "e20022f23c9a9ab9b2a1e0701dff7fbab74b59a212d0458b873c73b9a9e73851",
+   "theNamedRows": {
+    "rows": [
+     5800,
+     4991,
+     5771,
+     5770,
+     5799,
+     5801,
+     5834,
+     5798,
+     5832
+    ],
+    "pxDrawnFromThem": 794,
+    "ofThemStripPx": 186,
+    "ofThemDark": 503,
+    "ofThemSkin": 93,
+    "stripPxNotOnThem": 45
+   },
+   "TM1": {
+    "asks": "strip px no more than his file's",
+    "this": 231,
+    "his": 329,
+    "met": true
+   },
+   "TM2": {
+    "asks": "strip px in upright runs of 5 px or more no more than his file's",
+    "this": 176,
+    "his": 190,
+    "met": true
+   },
+   "met": true
+  }
+ },
+ "his": {
+  "still": "his.rough.x3.rest.rest.png",
+  "stillSha256": "b21eed40c7d11efa00ae879888e173057e12447ee6beb5e9b2713bc91bf58c4a",
+  "forward": [
+   0.9996,
+   0.0215,
+   0.0195
+  ],
+  "fovDeg": 26.3,
+  "pxOfTheBox": 9600,
+  "backgroundPx": 3236,
+  "darkHairPx": 3363,
+  "skinPx": 2672,
+  "stripPx": 329,
+  "stripPxInUprightRuns": 190,
+  "longestUprightRunPx": 11,
+  "stripPx_leftHalf_rightHalf": [
+   126,
+   203
+  ],
+  "stripPx_upperHalf_lowerHalf": [
+   81,
+   248
+  ],
+  "stripPx_meanColour": [
+   98.1,
+   51.6,
+   36.2
+  ],
+  "darkPxApartFromTheLargestDarkBody": 1108
+ }
+}

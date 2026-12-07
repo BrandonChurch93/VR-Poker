@@ -10,6 +10,8 @@ tools/still_rows.py stands them). A px of any still is BACKGROUND when the plate
 Every still, his file's too, is read by this one rule (his file has no rows cheap to stand: 3.5 million triangles).
 --fill (THE SECOND WORDING, after the first read): where the plate does not know the background (the pair's head stands there) it takes the colour of the nearest
 px where it does, so that background seen in a still where the pair's head stands (his file's wedge of wall between the hair and the neck) is taken out too.
+--plate plate.png with no head file (THE THIRD WORDING, after the second read): the plate is a still of the same camera and pose with NO head drawn
+(game_three_views.mjs --his a file of one triangle a thousandth of a mm long, the built head's draws hidden), so it knows the background at every px; --near 2 with it.
 DARK HAIR: lum under --dark. SKIN: lum over --skinLum and red over --skinRed (the reader mo2's rule, as tools/skin_top_rows.py).
 A STRIP PX: a px of the box that is not background, not dark hair and not skin.
 TM1: the strip px no more than his file's.
@@ -35,7 +37,8 @@ def main():
     def cut(png): return np.asarray(Image.open(png).convert('RGB')).astype(float)[y0:y1, x0:x1]
     def ids_of(png, glb):
         rec = json.load(open(png + '.record.json')); J, B = g.load(glb); M = g.read_mesh(J, B, 'head'); return sr.raster(sr.stand(M, rec), M['T'], box)
-    ppng, pglb = a.plate.rsplit(':', 1); plate = cut(ppng); knows = ids_of(ppng, pglb) < 0
+    if a.plate.endswith('.glb'): ppng, pglb = a.plate.rsplit(':', 1); plate = cut(ppng); knows = ids_of(ppng, pglb) < 0
+    else: ppng, pglb = a.plate, None; plate = cut(ppng); knows = np.ones(plate.shape[:2], bool)   # third wording: a still of the same camera with no head drawn knows the background everywhere
     if a.fill:   # second wording: where the plate does not know the background, it takes the colour of the nearest px where it does
         iy, ix = nd.distance_transform_edt(~knows, return_distances=False, return_indices=True); plate = plate[iy, ix]; known0 = knows; knows = np.ones_like(knows)
     def read(png, glb=None):
@@ -52,7 +55,7 @@ def main():
                 on = np.isin(ids, named); e['theNamedRows'] = {'rows': named, 'pxDrawnFromThem': int(on.sum()), 'ofThemStripPx': int((on & strip).sum()), 'ofThemDark': int((on & dark).sum()), 'ofThemSkin': int((on & skin).sum()), 'stripPxNotOnThem': int((strip & ~on).sum())}
         return e, im, strip, inrun
     out = {'tool': 'pipeline/look/bench/donnie_hair/tools/temple_row.py', 'box': box, 'darkUnderLum': a.dark, 'skinPx': 'lum over %g and red over %g' % (a.skinLum, a.skinRed), 'nearLevels': a.near, 'fill': bool(a.fill), 'runPx': a.run,
-           'plate': {'still': os.path.basename(ppng), 'stillSha256': sha(ppng), 'head': os.path.basename(pglb), 'headSha256': sha(pglb), 'pxWhereItKnowsTheBackground': int(knows.sum())}, 'stills': {}}
+           'plate': {'still': os.path.basename(ppng), 'stillSha256': sha(ppng), 'head': os.path.basename(pglb) if pglb else None, 'headSha256': sha(pglb) if pglb else None, 'pxWhereItKnowsTheBackground': int(knows.sum())}, 'stills': {}}
     his, him, hs, hr = read(a.his); out['his'] = his; cells = [('his file', him, hs, hr)]
     for s in a.stills.split(','):
         name, rest = s.split('=', 1); png, glb = (rest.rsplit(':', 1) + [None])[:2] if rest.endswith('.glb') else (rest, None)
