@@ -11,9 +11,15 @@
 //    fetched a piece at a time, when the radio or the tape comes to it (`want`), and let go after.
 //    An item the list marks `firstLoad: false` (the music is) is never fetched while the button's
 //    share is still loading, whatever asks for it.
+//    A sound that is asked for (the player comes to play it) while it still waits its place in the
+//    order goes to the front: the piece asked for first, then the sound's other pieces. On a slow
+//    line the cards and the chips are then here a few files after their first play, and not after
+//    every line of the first night (the lead's B2472 (4)).
 //    Decoded sound is many times the size of its file. The decoded lines are kept inside
 //    TUNING.decodedLinesMb: past that a line is fetched and kept as it came, decoded when the talk
-//    comes to it, and the line used longest ago is let go.
+//    comes to it, and the line used longest ago is let go. A line that is wanted and has not played
+//    yet is not let go while its want is fresh (WANTED_HOLD_SECONDS): for that long the decoded
+//    lines may stand over their budget, by no more than the wanted lines' own bytes.
 // 3. "Is this line loaded": the talk engine asks before it calls a line, and picks another when it is not.
 // 4. A file that is not on the site, or that does not decode, is logged once and the game goes on
 //    without that sound.
@@ -49,6 +55,9 @@ export interface LoaderDeps {
   /** The browser's own decoder. Rejects when it cannot decode the bytes. */
   decode(bytes: ArrayBuffer): Promise<BufferLike>;
   log?(text: string): void;
+  /** A clock in seconds, by which a want is fresh or not. The page's own when not given. It times
+   *  nothing of the game: only how long a wanted line is kept decoded. */
+  now?(): number;
 }
 export interface LoaderOptions {
   /** Where the list lies, from the page. */
@@ -95,6 +104,14 @@ interface Job {
 }
 
 export const MANIFEST_URL = "audio/manifest.json";
+/**
+ * How long a want holds a line (the lead's B2359 (7) and B2384 (2)). The loader lets go no line that
+ * is wanted and not yet played; but a line wanted and never played must not stand for the whole
+ * night, so a want holds its line only while it is fresh. The page wants its pending lines again on
+ * every poll: a line not wanted again for this many seconds is let go like any other, and playing a
+ * line takes it out of the hold at once.
+ */
+export const WANTED_HOLD_SECONDS = 10;
 const keyOf = (id: string, piece: number) => `${id}#${piece}`;
 
 /** kit/02-SUBJECT.md, Progressive loading: is this row one of "the first night's lines". */
@@ -123,6 +140,7 @@ const AFTER_BUTTON_RANK = 4;
 export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
   const c = options.config ?? theConfig;
   const manifestUrl = options.manifestUrl ?? MANIFEST_URL;
+  const clock = deps.now ?? (() => performance.now() / 1000);
   const said = new Set<string>();
   const log = (text: string) => {
     if (said.has(text)) return;
@@ -154,6 +172,8 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
   const decodedLines = new Map<string, number>();
   /** The lines that have been played, the one played longest ago first. */
   const played = new Set<string>();
+  /** The lines that are wanted and have not played since, each with the time of its last want. */
+  const wantedAt = new Map<string, number>();
   let decodedLineBytes = 0;
   const decoding = new Map<string, Promise<void>>();
   const lineBudget = (options.decodedLinesMb ?? TUNING.decodedLinesMb) * 1024 * 1024;
@@ -166,17 +186,37 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
    * one played longest ago first (a line is seldom said twice in a night); then the lines not played
    * yet, the last in the order of loading first (the first night's lines are the first in that order).
    * A line that is let go keeps its bytes and is decoded again when it is wanted.
+   * A line whose want is fresh is passed over: what is wanted and not yet played is not let go, and
+   * the decoded lines then stand over the budget by no more than those lines' own bytes.
    */
   const trim = (keep: string) => {
     const order = [...[...played].filter((k) => decodedLines.has(k)), ...[...decodedLines.keys()].filter((k) => !played.has(k)).reverse()];
+    const at = clock();
     for (const key of order) {
       if (decodedLineBytes <= lineBudget) return;
       if (key === keep) continue;
+      const wanted = wantedAt.get(key);
+      if (wanted !== undefined && at - wanted < WANTED_HOLD_SECONDS) continue;
       decodedLineBytes -= decodedLines.get(key) as number;
       decodedLines.delete(key);
       buffers.delete(key);
       state.set(key, "fetched");
     }
+  };
+  /**
+   * Ends the wants that are WANTED_HOLD_SECONDS old. When one ended and the decoded lines stand over
+   * their budget, they are trimmed: a line wanted and never played does not stand for the whole night.
+   */
+  const lapse = (keep: string) => {
+    if (!wantedAt.size) return;
+    const at = clock();
+    let ended = false;
+    for (const [key, wanted] of wantedAt) {
+      if (at - wanted < WANTED_HOLD_SECONDS) continue;
+      wantedAt.delete(key);
+      ended = true;
+    }
+    if (ended && decodedLineBytes > lineBudget) trim(keep);
   };
   /** Decodes a fetched line. Asked twice while it runs, it is one decode. */
   const decodeLine = (key: string, id: string, url: string, makeRoom: boolean): Promise<void> => {
@@ -382,6 +422,20 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     finishButton(job);
   };
 
+  /**
+   * Brings the files of an id that still wait in the queue to its front, the piece asked for first.
+   * Music is not touched: it waits on its shelf until `want` asks for it.
+   */
+  const toFront = (id: string, piece: number) => {
+    const mine = queue.filter((j) => j.id === id);
+    if (!mine.length) return;
+    mine.sort((a, b) => Number(b.piece === piece) - Number(a.piece === piece) || a.piece - b.piece);
+    // Asked for again while it is at the front already: nothing moves.
+    if (mine.every((j, i) => queue[i] === j)) return;
+    queue = [...mine, ...queue.filter((j) => j.id !== id)];
+    if (begun) pump();
+  };
+
   const fileState = (id: string, piece = 0): FileState => state.get(keyOf(id, piece)) ?? "absent";
 
   return {
@@ -410,12 +464,18 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     fileState,
     buffer: (id: string, piece = 0): BufferLike | undefined => {
       const key = keyOf(id, piece);
+      const found = buffers.get(key);
+      // Played now: no want holds it any more.
+      if (found) wantedAt.delete(key);
       if (decodedLines.has(key)) {
-        // Played now: the last of the played lines to be let go.
+        // The last of the played lines to be let go.
         played.delete(key);
         played.add(key);
       }
-      return buffers.get(key);
+      lapse(key);
+      // Asked for and still waiting its place in the order: its place is the front now.
+      if (!found && state.get(key) === "waiting") toFront(id, piece);
+      return found;
     },
     pieces: (id: string): readonly Piece[] => manifest.items[id]?.pieces ?? [],
     /** True only when the line's sound is decoded and can start on this tick. */
@@ -434,8 +494,12 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
     lineSeconds: (lineId: string): number | undefined => lineSecondsFrom(manifest)(lineId),
     lineTiming: (lineId: string) => lineTimingFrom(manifest)(lineId),
     /** Brings these ids to the front of the order (a thing just bought, the radio's piece), and decodes a
-     *  fetched line (one the talk is coming to). */
+     *  fetched line (one the talk is coming to). A wanted line is not let go until it has played, or
+     *  has gone WANTED_HOLD_SECONDS without being wanted again. */
     want(ids: readonly string[]) {
+      lapse("");
+      const at = clock();
+      for (const id of ids) if (manifest.items[id]?.kind === "line") wantedAt.set(keyOf(id, 0), at);
       const set = result?.set;
       if (set)
         for (const id of ids) {

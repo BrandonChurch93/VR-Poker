@@ -4,10 +4,12 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
-import { createLoader, isFirstNightLine, loadRank, statsLine } from "../src/sound/loader";
+import { createLoader, isFirstNightLine, loadRank, statsLine, WANTED_HOLD_SECONDS } from "../src/sound/loader";
 import { bookFromManifest, lineSecondsFrom, lineTimingFrom, readManifest, urlOfFile, urlOfProbe } from "../src/sound/manifest";
 import { FakeAudio, settle } from "../src/sound/testing/fake-audio";
 import { madeUpSite, type SiteOptions } from "../src/sound/testing/night";
+import { TUNING } from "../src/sound/tuning";
+import { LINE } from "../src/talk/data";
 
 const make = (options: SiteOptions = {}, decodes: string[] = ["opus", "mp3"], decodedLinesMb?: number) => {
   const site = madeUpSite(options);
@@ -15,8 +17,35 @@ const make = (options: SiteOptions = {}, decodes: string[] = ["opus", "mp3"], de
   audio.decodes.clear();
   for (const d of decodes) audio.decodes.add(d);
   const said: string[] = [];
-  const loader = createLoader({ fetchBytes: site.fetchBytes, decode: (b) => audio.decodeAudioData(b), log: (t) => said.push(t) }, { decodedLinesMb, decodedLineBytesPerSecond: audio.sampleRate * 4 });
-  return { site, audio, said, loader };
+  // A made clock, in seconds, for how fresh a want is: it moves only when a row moves it.
+  const clock = { at: 0 };
+  const loader = createLoader({ fetchBytes: site.fetchBytes, decode: (b) => audio.decodeAudioData(b), log: (t) => said.push(t), now: () => clock.at }, { decodedLinesMb, decodedLineBytesPerSecond: audio.sampleRate * 4 });
+  return { site, audio, said, loader, clock };
+};
+
+/**
+ * A made-up line to the site that is held to so many files a second: it carries one file at a time, in
+ * the order the files were asked for (the list and the probe pass at once). No clock is waited on:
+ * `carry(n)` lets n more files arrive, and `ms()` is the made-up time that has gone by then.
+ */
+const heldLine = (site: ReturnType<typeof madeUpSite>, filesPerSecond: number) => {
+  const onTheWay: { url: string; arrive: () => void }[] = [];
+  let carried = 0;
+  return {
+    fetchBytes(url: string): Promise<ArrayBuffer | null> {
+      if (url.endsWith("manifest.json") || url.includes("/probe.")) return site.fetchBytes(url);
+      return new Promise((resolve) => onTheWay.push({ url, arrive: () => resolve(site.fetchBytes(url)) }));
+    },
+    async carry(files: number) {
+      for (let i = 0; i < files; i++) {
+        carried++;
+        onTheWay.shift()?.arrive();
+        await settle();
+      }
+    },
+    ms: () => (carried * 1000) / filesPerSecond,
+    onTheWay: () => onTheWay.map((f) => f.url.replace("audio/opus/", "").replace(/\.ogg$/, "")),
+  };
 };
 
 describe("the list of sounds", () => {
@@ -101,6 +130,53 @@ describe("the order of loading", () => {
     expect(loader.buffer("radio.apero_hour")).toBeUndefined();
     expect(loader.stats().onShelf).toBe(config.music.radio.length);
   });
+  it("brings a sound that is asked for before its place in the queue comes to the front: on a line held to 0.35 files a second its asked piece is loaded no later than 14,286 ms from the asking (the lead's B2472 (4))", async () => {
+    // What the street's builder measured in the sandbox (his Report 11): at about 0.35 files a second no
+    // sound of rank 2 or 3 (cards, chips) was fetched 300 s after the seat. Here: one bed, 40 lines of the
+    // first night (rank 1), then the cards and the chips. The third piece of cards.deal is the 44th file.
+    const firstNight = [...LINE.keys()].filter(isFirstNightLine).slice(0, 40);
+    expect(firstNight.length).toBe(40);
+    expect([2, 3]).toContain(loadRank("cards.deal", "sound").rank);
+    const site = madeUpSite({ sounds: ["bed.room_tone", "cards.deal", "money.push"], lines: firstNight, music: [] });
+    const files = Object.values(site.manifest.items).reduce((n, item) => n + item.pieces.length, 0);
+    expect(site.manifest.items["cards.deal"].pieces.length).toBe(5);
+    const line = heldLine(site, 0.35);
+    const audio = new FakeAudio();
+    const loader = createLoader({ fetchBytes: line.fetchBytes, decode: (b) => audio.decodeAudioData(b), log: () => {}, now: () => 0 });
+    // THE BAR: the files that are on the way when it is asked for (TUNING.loaderParallel of them) and the
+    // file itself, at 0.35 files a second: 5 files, 14,286 ms.
+    const bar = Math.ceil(((TUNING.loaderParallel + 1) * 1000) / 0.35);
+    expect(TUNING.loaderParallel).toBe(4);
+    expect(bar).toBe(14286);
+    loader.begin();
+    await settle();
+    await line.carry(3);
+    expect(loader.fileState("cards.deal", 2)).toBe("waiting");
+    expect(line.onTheWay().length).toBe(4);
+    // A card is dealt: the player asks the loader for the piece it plays, and the piece is not here.
+    expect(loader.buffer("cards.deal", 2)).toBeUndefined();
+    const asked = line.ms();
+    let more = 0;
+    while (loader.fileState("cards.deal", 2) !== "loaded" && more < files) {
+      await line.carry(1);
+      more++;
+    }
+    // From the asking to the piece being here. Before the mend it waited its place: 117,143 ms.
+    expect(Math.round(line.ms() - asked)).toBe(14286);
+    expect(line.ms() - asked).toBeLessThanOrEqual(bar);
+    expect(loader.buffer("cards.deal", 2)).toBeDefined();
+    // The sound's other pieces follow the asked one, a file apart: all five are here 9 files after the
+    // asking (25,714 ms), whichever piece the next card plays.
+    await line.carry(4);
+    expect([0, 1, 2, 3, 4].map((n) => loader.fileState("cards.deal", n))).toEqual(["loaded", "loaded", "loaded", "loaded", "loaded"]);
+    expect(Math.round(line.ms() - asked)).toBe(25714);
+    // A sound nothing asked for keeps its place, and nothing is lost: every file comes in the end.
+    expect(loader.fileState("money.push")).toBe("waiting");
+    await line.carry(files);
+    await loader.idle();
+    expect(loader.stats().loaded).toBe(files);
+    expect(loader.stats().waiting).toBe(0);
+  });
   it("gives the button its share up to budgets.site.firstLoadMb, and leaves the rest for the night", async () => {
     // Made-up files of 6 MB each: the fifth takes the button's share past the budget.
     const lines = ["A1.01", "A1.02", "A1.06", "B1.01", "B1.03", "B1.04", "C1.01", "C1.03"];
@@ -141,7 +217,7 @@ describe("is this line loaded", () => {
   });
   it("keeps the decoded lines inside their budget: the rest stay as they came and are decoded when wanted", async () => {
     // Each line of 1.5 s is 288,000 bytes decoded (48 kHz, one channel, 4 bytes a sample): room for two.
-    const { audio, loader } = make({ sounds: [], music: [] }, undefined, 0.56);
+    const { audio, loader, clock } = make({ sounds: [], music: [] }, undefined, 0.56);
     loader.begin();
     await loader.idle();
     // The order of loading is the order of need: the first two are decoded, the third is kept as it came.
@@ -165,12 +241,74 @@ describe("is this line loaded", () => {
     expect(loader.stats().decodedLineMegabytes).toBeLessThanOrEqual(0.56);
     // A line that was let go comes back from the bytes the loader kept: the site is not asked again.
     const asked = loader.stats().megabytes;
+    // D2.01 was wanted and has not played. 10 s on it has not been wanted again, and its want holds it no more.
+    clock.at += WANTED_HOLD_SECONDS;
     loader.want(["A1.01"]);
     await loader.idle();
     expect(loader.isLineLoaded("A1.01")).toBe(true);
     expect(loader.stats().megabytes).toBe(asked);
     // With no played line left to let go, the line last in the order of loading goes first.
     expect(["A1.01", "A1.02", "D2.01"].map((id) => loader.fileState(id))).toEqual(["loaded", "loaded", "fetched"]);
+  });
+  it("lets go no line that is wanted and not yet played while its want is fresh: two wanted at once both stand, one not wanted again for 10 s is let go, a played one at once (the lead's B2359 (7), B2384 (2))", async () => {
+    // Room for one line: 0.28125 MB is 294,912 bytes, and a line of 1.5 s is 288,000 bytes decoded.
+    const budget = 0.28125 * 1024 * 1024;
+    const { audio, loader, clock } = make({ sounds: [], music: [] }, undefined, 0.28125);
+    const states = () => ["A1.01", "A1.02", "D2.01"].map((id) => loader.fileState(id));
+    const decodedBytes = () => Math.round(loader.stats().decodedLineMegabytes * 1024 * 1024);
+    expect(budget).toBe(294912);
+    loader.begin();
+    await loader.idle();
+    expect(states()).toEqual(["loaded", "fetched", "fetched"]);
+
+    // Two lines are wanted at once: the page waits on both, or the talk comes to both.
+    loader.want(["A1.02", "D2.01"]);
+    await loader.idle();
+    // Both stand. The line nothing wants was let go for them; the second of the two did not push the first out.
+    expect(states()).toEqual(["fetched", "loaded", "loaded"]);
+    // The most the decoded lines stand over their budget: the bytes of the lines wanted in the last 10 s
+    // and not yet played, less the budget. Here two lines: 576,000 less 294,912 is 281,088 bytes.
+    expect(decodedBytes()).toBe(576000);
+    expect(decodedBytes() - budget).toBe(281088);
+    const decodes = audio.decoded;
+
+    // 9.9 s on, one of the two is wanted again (the page wants its pending lines on every poll). Nothing is
+    // let go and nothing is decoded again: the other's want is 9.9 s old and still holds it.
+    clock.at = 9.9;
+    loader.want(["A1.02"]);
+    await loader.idle();
+    expect(states()).toEqual(["fetched", "loaded", "loaded"]);
+    expect(audio.decoded).toBe(decodes);
+
+    // 10 s after its one want D2.01 has not been wanted again and has not played: it is let go like any
+    // other line, here when the game next plays a sound (the player asks the loader for its buffer).
+    clock.at = 10;
+    expect(loader.buffer("cards.deal")).toBeUndefined();
+    expect(states()).toEqual(["fetched", "loaded", "fetched"]);
+    // A1.02, wanted again at 9.9 s, stands, and the decoded lines are inside their budget again.
+    expect(decodedBytes()).toBe(288000);
+    expect(decodedBytes()).toBeLessThanOrEqual(budget);
+
+    // A want lets a stale line go as well, with nothing new to decode: both wanted at 10 s, then only
+    // D2.01 again at 19 s; at 20 s A1.02's want is 10 s old.
+    loader.want(["A1.02", "D2.01"]);
+    await loader.idle();
+    expect(states()).toEqual(["fetched", "loaded", "loaded"]);
+    clock.at = 19;
+    loader.want(["D2.01"]);
+    clock.at = 20;
+    loader.want([]);
+    expect(states()).toEqual(["fetched", "fetched", "loaded"]);
+
+    // Playing a line takes it out at once: D2.01, wanted 1 s ago, is played; the next line that needs the
+    // room gets it from D2.01, the played one, and stands itself.
+    expect(loader.buffer("D2.01")).toBeDefined();
+    loader.want(["A1.01"]);
+    await loader.idle();
+    expect(states()).toEqual(["loaded", "fetched", "fetched"]);
+    expect(decodedBytes()).toBe(288000);
+    // The 10 s are the lead's number, held in one place.
+    expect(WANTED_HOLD_SECONDS).toBe(10);
   });
   it("is no for a line the list does not hold; such a line may be called and plays silent", async () => {
     const { loader } = make();
