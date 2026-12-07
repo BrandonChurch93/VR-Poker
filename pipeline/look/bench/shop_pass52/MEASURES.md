@@ -2903,3 +2903,28 @@ A correction: the heading before this one says 12:01 AM; the clock read 11:59 PM
 - Not run by me: tests/hands.buycard on this merge (STATED by the table's builder 1:02 AM: it fails on 6de2ef33 + 6a92fe0b; the hands' restated row is the hands' builder's).
 - cd17256b passes only on a tree that holds 6a92fe0b: on next21 alone the card lies at (0, 0.281) and the two card-rest rows and the three nights' rows fail.
 - Free disk: 1,053 MB. Edits outside the shop's folders: none.
+
+## 2:17 AM MT, Dec 7 — the pen's dollar sign: what the face has, and the rows (B2256, 2; B2328, 6)
+
+Heads: readings on 29d5ab6e (next21 44612915 + table 6a92fe0b + shop cd17256b) with changes in the tree where said.
+
+- MEASURED on src/shop/type/PermanentMarker-Regular.ttf, the sign drawn 1,000 px high: head 0.732 of the size over
+  the type's line, foot 0.023 under it; one stub over the head, nothing under the foot; no stroke through the S.
+  The neck between the two bows: 0.317 to 0.405 from the sign's left at 0.28 over the line (0.09 wide).
+- MEASURED in the page's own browser (the pen's figures at 400 px, drawn as the drawer asks): the sign is the
+  file's glyph as it stands, neither leaned nor thickened (the face is given to the page as bold italic, so the
+  browser makes neither); head 0.3225 of the size over the middle the figure is drawn by, foot 0.4425 under it.
+  By the measure of tests/shop.print (the line (ascent - descent) / 2 under the middle) they are 0.336 and 0.419:
+  the two differ by 0.014 to 0.024 of the size.
+- MEASURED on the rough still of 1fe14d1b (the beer's tile, the pen's sign, lightest px as parts of the paper):
+  the upper bow 0.04 to 0.16, the lower 0.03 to 0.13, the neck between them 0.38 to 0.63.
+- Rows written in tests/shop.print (a group of two; the keeper canvas keeps four-sided filled shapes besides).
+  MEASURED on 29d5ab6e with the rows alone in the tree: 2 failed, 31 passed, 2 expected failures ("shapes in the
+  pen's colour: expected +0 to be 1").
+- The drawer's change is committed, not pushed: 23bbdcb6 (one upright bar through the sign's neck, 0.11 of the
+  pen's size wide, 0.48 over the middle to 0.52 under it). Its chain runs on the scratch 943de561 (next21 44612915
+  + table 6a92fe0b + 23bbdcb6); nothing of it is a count yet.
+- A fact for the next reading: on a sale tile the pen's sign ends 0.157 of its size over the tile's lower edge by
+  the measure (0.13 in the browser's drawing), so a stroke under the foot has that much room and no more.
+- STATED by the lead (B2328): cd17256b taken; the buy.short's tick stays as it is, a named difference; the
+  knuckle taken as within the first row's rule; a fresh reader is reading the struck 8.
