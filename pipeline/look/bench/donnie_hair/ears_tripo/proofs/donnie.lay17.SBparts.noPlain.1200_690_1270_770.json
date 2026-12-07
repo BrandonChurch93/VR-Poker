@@ -1,0 +1,44 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/crown_along_share.py",
+ "box": [
+  1200,
+  690,
+  1270,
+  770
+ ],
+ "finePx": 1.0,
+ "broadPx": 10.0,
+ "hairPx": "lum under 100 and red under 140, worn in 3 px",
+ "stills": {
+  "his": {
+   "still": "his.rough.x3.rest.rest.png",
+   "stillSha256": "3f26edcc14d2682f48c0bf29ab744a025fb4478dfd8dc7386b987ea8f6d54e23",
+   "hairPx": 5600,
+   "alongShare": 0.1059,
+   "hairPxWhereTheWayIsPlain": 4577,
+   "alongShare_whereTheWayIsPlain": 0.0456,
+   "fineOneWayness_weighedMean": 0.9055,
+   "meanSlopeStrength": 1.354
+  },
+  "landed": {
+   "still": "landedTip.rough.x3.rest.rest.png",
+   "stillSha256": "e17c23a14506d74fbd261b1ef762f3445859119df41134d4864bf76cb3a8b7f3",
+   "hairPx": 5600,
+   "alongShare": 0.165,
+   "hairPxWhereTheWayIsPlain": 5316,
+   "alongShare_whereTheWayIsPlain": 0.1448,
+   "fineOneWayness_weighedMean": 0.7042,
+   "meanSlopeStrength": 1.244
+  },
+  "sa4fhr97": {
+   "still": "sa4fhr97.rough.x3.rest.rest.png",
+   "stillSha256": "d32b2ee9b1ba84f10951f39541148ecb6b59e1a4cbfbe1100509c90881312a73",
+   "hairPx": 5600,
+   "alongShare": 0.1157,
+   "hairPxWhereTheWayIsPlain": 5288,
+   "alongShare_whereTheWayIsPlain": 0.1074,
+   "fineOneWayness_weighedMean": 0.8061,
+   "meanSlopeStrength": 0.864
+  }
+ }
+}

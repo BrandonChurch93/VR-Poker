@@ -13,6 +13,11 @@ WHAT: each such texel takes the mean of the stored normals (as vectors) read at 
 bell of --along texels (out to three bells), only where the step falls on a texel under an all-hair row (_PART --hair at all three corners); made one long again.
 TOLD: the texels set, how far each normal turned (degrees: mean, middle, most), the share of the steps that fell off the hair, and over the set texels the stored
 normals' step along the way over their step across it, before and after (one texel apart, first two numbers). Without --out nothing is written but the json.
+
+--picture colour (added for SB2 by parts, the plain light's share): the SAME evening laid on the COLOUR picture (baseColorTexture, coordinate set 0) instead of the
+normal picture: each texel under the rows takes the bell's mean of the colour's own 8-bit values along the way (no making long, they are not vectors); the normal
+picture is then left as it is. TOLD in place of the turn: how far each texel's colour moved (8-bit levels, the largest of its three numbers: mean, middle, most);
+the steps along and across are of red and green. The colour picture is written back as PNG. Without --picture the tool does what it did.
 """
 import sys, os, io, json, argparse, hashlib
 import numpy as np
@@ -32,11 +37,12 @@ def steps(V, own, d):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--rowsJson', required=True); ap.add_argument('--along', type=float, required=True); ap.add_argument('--way', default='flow', choices=['flow', 'picture'])
-    ap.add_argument('--broad', type=float, default=4.0); ap.add_argument('--out'); ap.add_argument('--json', required=True); ap.add_argument('--mesh', default='head'); ap.add_argument('--hair', type=int, default=6); a = ap.parse_args()
+    ap.add_argument('--broad', type=float, default=4.0); ap.add_argument('--out'); ap.add_argument('--json', required=True); ap.add_argument('--mesh', default='head'); ap.add_argument('--hair', type=int, default=6); ap.add_argument('--picture', default='normal', choices=['normal', 'colour']); a = ap.parse_args(); col = a.picture == 'colour'
     sha = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest(); J, B = g.load(a.head); mi, pr = g.mesh(J, B, a.mesh); M = g.read_mesh(J, B, a.mesh); T = M['T']; part = M['part'].ravel(); UV = M['UV'].astype(float)
-    mat = J['materials'][pr['material']]; Vw = J['bufferViews']; raws = [bytes(B[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']]) for v in Vw]; ni = J['images'][J['textures'][mat['normalTexture']['index']]['source']]
-    assert mat['normalTexture'].get('texCoord', 0) == 0, 'the normal picture is not on coordinate set 0'
-    Nn = np.asarray(Image.open(io.BytesIO(raws[ni['bufferView']])).convert('RGB')); h, w = Nn.shape[:2]; V = Nn.astype(float) / 255.0 * 2.0 - 1.0; V /= np.maximum(np.linalg.norm(V, axis=2, keepdims=True), 1e-9)
+    mat = J['materials'][pr['material']]; Vw = J['bufferViews']; raws = [bytes(B[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']]) for v in Vw]; tx = mat['pbrMetallicRoughness']['baseColorTexture'] if col else mat['normalTexture']; ni = J['images'][J['textures'][tx['index']]['source']]
+    assert tx.get('texCoord', 0) == 0, 'the picture is not on coordinate set 0'
+    Nn = np.asarray(Image.open(io.BytesIO(raws[ni['bufferView']])).convert('RGB')); h, w = Nn.shape[:2]; V = Nn.astype(float) / 255.0 if col else Nn.astype(float) / 255.0 * 2.0 - 1.0
+    if not col: V /= np.maximum(np.linalg.norm(V, axis=2, keepdims=True), 1e-9)
     rows = json.load(open(a.rowsJson))['rows']; q_ = lambda i: (float(UV[i, 0] * w - 0.5), float(UV[i, 1] * h - 0.5))
     hk = Image.new('L', (w, h), 0); dh = ImageDraw.Draw(hk)
     for t in T[(part[T] == a.hair).all(1)]: dh.polygon([q_(i) for i in t], fill=255, outline=255)
@@ -61,16 +67,18 @@ def main():
     for s in np.arange(-3 * a.along, 3 * a.along + 1e-9, 0.5):
         wt = np.exp(-0.5 * (s / max(a.along, 1e-9)) ** 2); px = x + s * dx; py = y + s * dy; ok = (take(hf, px, py)[:, 0] > 0.999) | (s == 0); tried += len(x); off += int((~ok).sum())
         acc += take(V, px, py) * (wt * ok)[:, None]; wsum += wt * ok
-    new = acc / np.maximum(wsum, 1e-12)[:, None]; new /= np.maximum(np.linalg.norm(new, axis=1, keepdims=True), 1e-12); turned = np.degrees(np.arccos(np.clip((new * V[has]).sum(1), -1, 1)))
-    V2 = V.copy(); V2[has] = new; N2 = Nn.copy(); N2[has] = np.clip(np.round((new * 0.5 + 0.5) * 255.0), 0, 255).astype(np.uint8)
+    new = acc / np.maximum(wsum, 1e-12)[:, None]
+    if col: turned = np.abs(new - V[has]).max(1) * 255.0
+    else: new /= np.maximum(np.linalg.norm(new, axis=1, keepdims=True), 1e-12); turned = np.degrees(np.arccos(np.clip((new * V[has]).sum(1), -1, 1)))
+    V2 = V.copy(); V2[has] = new; N2 = Nn.copy(); N2[has] = np.clip(np.round((new if col else new * 0.5 + 0.5) * 255.0), 0, 255).astype(np.uint8)
     out = {'tool': 'pipeline/look/bench/donnie_hair/tools/normal_along_smooth_trial.py', 'head': os.path.basename(a.head), 'headSha256': sha(a.head), 'headBytes': os.path.getsize(a.head), 'rowsJson': os.path.basename(a.rowsJson), 'rows': len(rows),
-           'normalPicture': {'name': ni.get('name'), 'size': [w, h]}, 'way': a.way, 'alongBell_texels': a.along, 'broadBell_texels': a.broad if a.way == 'picture' else None, 'rowsWithNoWay': noWay, 'texelsUnderTheRows': int(own.sum()), 'texelsSet': int(has.sum()),
-           'texelBox_x0_y0_x1_y1': [int(xx.min()), int(yy.min()), int(xx.max()), int(yy.max())] if len(xx) else None, 'turned_deg_mean_middle_most': [round(float(turned.mean()), 2), round(float(np.median(turned)), 2), round(float(turned.max()), 2)] if len(xx) else None,
+           ('colourPicture' if col else 'normalPicture'): {'name': ni.get('name'), 'size': [w, h], 'wasStoredAs': ni.get('mimeType')}, 'way': a.way, 'alongBell_texels': a.along, 'broadBell_texels': a.broad if a.way == 'picture' else None, 'rowsWithNoWay': noWay, 'texelsUnderTheRows': int(own.sum()), 'texelsSet': int(has.sum()),
+           'texelBox_x0_y0_x1_y1': [int(xx.min()), int(yy.min()), int(xx.max()), int(yy.max())] if len(xx) else None, ('moved_8bitLevels_mean_middle_most' if col else 'turned_deg_mean_middle_most'): [round(float(turned.mean()), 2), round(float(np.median(turned)), 2), round(float(turned.max()), 2)] if len(xx) else None,
            'shareOfStepsOffTheHair': round(off / max(tried, 1), 4), 'stepAlongOverStepAcross_meanAlong_meanAcross': {'before': steps(V, has, d), 'after': steps(V2, has, d)} if len(xx) else None, 'aTrialCopy_boundNowhere': True}
     if a.out:
         bio = io.BytesIO(); Image.fromarray(N2).save(bio, 'PNG'); raws[ni['bufferView']] = bio.getvalue(); ni['mimeType'] = 'image/png'; B2 = bytearray()
         for v, raw in zip(Vw, raws): B2.extend(b'\x00' * ((-len(B2)) % 4)); v['byteOffset'] = len(B2); v['byteLength'] = len(raw); B2.extend(raw)
-        g.save(a.out, J, B2); out['out'] = os.path.basename(a.out); out['outSha256'] = sha(a.out); out['outBytes'] = os.path.getsize(a.out); out['theNormalPictureIsNowPng'] = True
+        g.save(a.out, J, B2); out['out'] = os.path.basename(a.out); out['outSha256'] = sha(a.out); out['outBytes'] = os.path.getsize(a.out); out['theColourPictureIsNowPng' if col else 'theNormalPictureIsNowPng'] = True
     json.dump(out, open(a.json, 'w'), indent=1); print(json.dumps(out))
 
 if __name__ == '__main__': main()
