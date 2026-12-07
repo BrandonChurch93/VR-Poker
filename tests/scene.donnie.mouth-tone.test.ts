@@ -18,26 +18,28 @@ import { execFileSync } from "node:child_process";
 import { describe, expect, it } from "vitest";
 import { MEN_SKIN_GRADE } from "../src/world/lights";
 
-type Tone = { points: number; paintLum: number; drawnLum: number; drawnPictureLum: number; gradeShare: number; insideTheBox: number };
+type Tone = { points: number; paintLum: number; drawnLum: number; drawnPictureLum: number; gradeShare: number; insideTheBox: number; drawnBy?: string };
 const read = (tier: "rough" | "film"): Record<string, Tone> => {
   const spec = MEN_SKIN_GRADE.donnie;
   const out = execFileSync("python3", ["pipeline/mouth/paint_tone.py", `public/assets/men/donnie-head.${tier}.glb`, ...spec.grade.map(String), ...spec.mouthBox.map(String)], { encoding: "utf8" });
   return JSON.parse(out) as Record<string, Tone>;
 };
 
-describe("Donnie's teeth against his skin, as the page draws their paint (B2348 (2))", () => {
+describe("Donnie's teeth against his skin, as the page draws their paint (B2348 (2), B2360 (4): each row apart)", () => {
   for (const tier of ["rough", "film"] as const) {
-    it(`${tier}: the front of his upper row reads no less than 0.96 of his chin's skin (F3's 0.96 to 1.08 by both readers)`, () => {
-      const t = read(tier);
-      const skin = t.chinSkin!;
-      const teeth = t.upperTeethFront!;
-      const ratio = teeth.drawnPictureLum / skin.drawnPictureLum;
-      console.log(`Donnie ${tier}: chin skin paint ${skin.paintLum} -> drawn ${skin.drawnLum} (grade's share ${skin.gradeShare}), picture lum ${skin.drawnPictureLum}; upper teeth front paint ${teeth.paintLum} -> drawn ${teeth.drawnLum} (grade's share ${teeth.gradeShare}, inside the box ${teeth.insideTheBox}), picture lum ${teeth.drawnPictureLum}; teeth over skin ${ratio.toFixed(3)}; lower teeth front ${t.lowerTeethFront!.drawnPictureLum}, tongue ${t.tongue!.drawnPictureLum}, gums ${t.gums!.drawnPictureLum}, hollow ${t.hollow!.drawnPictureLum}`);
-      // the reading is of the places meant: skin on the chin that the grade reaches, teeth that are there
-      expect(skin.points).toBeGreaterThan(8);
-      expect(teeth.points).toBeGreaterThan(20);
-      expect(skin.gradeShare).toBeGreaterThan(0.9);
-      expect(ratio, `his upper teeth's paint reads ${ratio.toFixed(3)} of his chin's skin`).toBeGreaterThanOrEqual(0.96);
-    });
+    for (const [row, key] of [["upper", "upperTeethFront"], ["lower", "lowerTeethFront"]] as const) {
+      it(`${tier}: the front of his ${row} row reads no less than 0.96 of his chin's skin (F3's 0.96 to 1.08 by both readers)`, () => {
+        const t = read(tier);
+        const skin = t.chinSkin!;
+        const teeth = t[key]!;
+        const ratio = teeth.drawnPictureLum / skin.drawnPictureLum;
+        console.log(`Donnie ${tier}: chin skin paint ${skin.paintLum} -> drawn ${skin.drawnLum} (grade's share ${skin.gradeShare}), picture lum ${skin.drawnPictureLum}; ${row} teeth front (drawn by ${teeth.drawnBy ?? "the head's draw"}) paint ${teeth.paintLum} -> drawn ${teeth.drawnLum} (grade's share ${teeth.gradeShare}, inside the box ${teeth.insideTheBox}), picture lum ${teeth.drawnPictureLum}; ${row} teeth over skin ${ratio.toFixed(3)} (bar 0.96)`);
+        // the reading is of the places meant: skin on the chin that the grade reaches, teeth that are there
+        expect(skin.points).toBeGreaterThan(8);
+        expect(teeth.points).toBeGreaterThan(20);
+        expect(skin.gradeShare).toBeGreaterThan(0.9);
+        expect(ratio, `his ${row} teeth's paint reads ${ratio.toFixed(3)} of his chin's skin`).toBeGreaterThanOrEqual(0.96);
+      });
+    }
   }
 });

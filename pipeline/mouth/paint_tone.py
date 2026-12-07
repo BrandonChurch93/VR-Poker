@@ -43,17 +43,34 @@ def main():
     mid = np.abs(P[:, 0]) < 0.02
     chin0 = (part == 0) & mid & (P[:, 1] < -0.118) & (P[:, 1] > -0.140)
     chin = chin0 & (P[:, 2] > P[chin0, 2].max() - 0.012)
-    kinds = {"chinSkin": chin,
-             "upperTeethFront": (part == 1) & mid & (P[:, 2] > P[part == 1, 2].max() - 0.006),
-             "lowerTeethFront": (part == 2) & mid & (P[:, 2] > P[part == 2, 2].max() - 0.006),
-             "tongue": part == 3, "gums": part == 4, "hollow": part == 5}
+    kinds = {"chinSkin": chin, "tongue": part == 3, "gums": part == 4, "hollow": part == 5}
     out = {}
-    for name, sel in kinds.items():
+
+    def tell(name, paint_, drawn_, mask_, keep_, sel):
         out[name] = {"points": int(sel.sum()),
-                     "paintLum": round(float(np.median(paint[sel] @ W)), 4),
-                     "drawnLum": round(float(np.median(drawn[sel] @ W)), 4),
-                     "drawnPictureLum": round(float(np.median(picture(drawn[sel]) @ W)) * 255, 1),
-                     "gradeShare": round(float(np.median(mask[sel])), 3), "insideTheBox": round(float(np.median(keep[sel])), 3)}
+                     "paintLum": round(float(np.median(paint_[sel] @ W)), 4),
+                     "drawnLum": round(float(np.median(drawn_[sel] @ W)), 4),
+                     "drawnPictureLum": round(float(np.median(picture(drawn_[sel]) @ W)) * 255, 1),
+                     "gradeShare": round(float(np.median(mask_[sel])), 3), "insideTheBox": round(float(np.median(keep_[sel])), 3)}
+
+    for name, sel in kinds.items():
+        tell(name, paint, drawn, mask, keep, sel)
+    for k, name, node in ((1, "upperTeethFront", "teeth_upper"), (2, "lowerTeethFront", "teeth_lower")):
+        if glbio.node_of(g, node)[1] is None:
+            # the row inside the head's draw, told by _PART: under the head's shader, the grade where the mask lets it
+            sel = (part == k) & mid & (P[:, 2] > P[part == k, 2].max() - 0.006)
+            tell(name, paint, drawn, mask, keep, sel); out[name]["drawnBy"] = "the head's draw"
+            continue
+        # the row as a draw of its own (pipeline/mouth/teeth_nodes.py): the page's skin grade is laid on the material of
+        # meshes named head alone, so no grade reaches it; its paint is its own picture's texel times its points' colour
+        T = glbio.read_draw(g, b, node); TA = T["attrs"]; tm = g["materials"][T["prim"]["material"]]["pbrMetallicRoughness"]
+        tl = np.asarray(Image.open(io.BytesIO(glbio.image_bytes(g, b, g["textures"][tm["baseColorTexture"]["index"]]["source"]))).convert("RGB")).astype(float) / 255
+        tlin = np.where(tl <= 0.04045, tl / 12.92, ((tl + 0.055) / 1.055) ** 2.4); th, tw = tlin.shape[:2]
+        tp = tlin[np.clip((TA["TEXCOORD_0"][:, 1] * th).astype(int), 0, th - 1), np.clip((TA["TEXCOORD_0"][:, 0] * tw).astype(int), 0, tw - 1)]
+        tp = tp * TA["COLOR_0"][:, :3] * np.array((tm.get("baseColorFactor") or [1, 1, 1, 1])[:3], float)
+        TP = TA["POSITION"]; sel = (np.abs(TP[:, 0]) < 0.02) & (TP[:, 2] > TP[:, 2].max() - 0.006)
+        none = np.zeros(len(TP))
+        tell(name, tp, tp, none, 1 - ss(0.75, 1.15, np.linalg.norm((TP - box[:3]) / box[3:], axis=1)), sel); out[name]["drawnBy"] = node
     print(json.dumps(out))
 
 

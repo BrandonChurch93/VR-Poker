@@ -185,5 +185,6 @@
   0.0035,
   0.003
  ],
- "hollowGain": 0.3
+ "hollowGain": 0.3,
+ "teethNodes": "donnie_clay_teeth"
 }
