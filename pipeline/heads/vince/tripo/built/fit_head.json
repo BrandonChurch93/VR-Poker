@@ -481,8 +481,8 @@
   "film": {
    "written": {
     "file": "vince-head.film.glb",
-    "bytes": 9983084,
-    "sha256": "8d6282fbeae31525501d11060a14fd80d88303022d724604b92e6c8c177e49a1",
+    "bytes": 9981512,
+    "sha256": "ecaf8c4eff746adeff2c7abb65ec3f90aee7795caf929ca47282ad1441062277",
     "points": 29167,
     "triangles": 52188,
     "draws": 4,
@@ -1714,6 +1714,28 @@
       ]
      }
     },
+    "lookSideNoLift": {
+     "eyeLookInLeft": {
+      "pointsOverHalfAMm": 146,
+      "mostTakenOutMm": 2.92,
+      "pointsNotOfTheSkinLeftAsTheyCame": 0
+     },
+     "eyeLookOutLeft": {
+      "pointsOverHalfAMm": 247,
+      "mostTakenOutMm": 4.12,
+      "pointsNotOfTheSkinLeftAsTheyCame": 26
+     },
+     "eyeLookInRight": {
+      "pointsOverHalfAMm": 134,
+      "mostTakenOutMm": 3.58,
+      "pointsNotOfTheSkinLeftAsTheyCame": 26
+     },
+     "eyeLookOutRight": {
+      "pointsOverHalfAMm": 245,
+      "mostTakenOutMm": 4.06,
+      "pointsNotOfTheSkinLeftAsTheyCame": 0
+     }
+    },
     "smileArc": {
      "mouthSmileLeft": {
       "pointsWhoseLiftChangedOver0.1Mm": 857,
@@ -1738,8 +1760,8 @@
      ],
      "movesOfTheHairsShellStilled": 0,
      "largestStilledMoveMm": 0.0,
-     "movesStored": 452908,
-     "movesUnder0.1MmLeftOut": 107389
+     "movesStored": 452816,
+     "movesUnder0.1MmLeftOut": 107481
     },
     "column": {
      "pointsCarriedToTheNewColumn": 539,
@@ -3006,8 +3028,8 @@
   "rough": {
    "written": {
     "file": "vince-head.rough.glb",
-    "bytes": 3517756,
-    "sha256": "120b7cb1ba56e3a9d59dda3a564d2aa31c285f93beafa744672b3dca3236e6e1",
+    "bytes": 3517516,
+    "sha256": "57262673ca47d397e29c0cf845aba4465cd6d86fe823d14f0bbb055c81dba50a",
     "points": 7947,
     "triangles": 13578,
     "draws": 4,
@@ -3947,6 +3969,28 @@
       ]
      }
     },
+    "lookSideNoLift": {
+     "eyeLookInLeft": {
+      "pointsOverHalfAMm": 32,
+      "mostTakenOutMm": 3.31,
+      "pointsNotOfTheSkinLeftAsTheyCame": 0
+     },
+     "eyeLookOutLeft": {
+      "pointsOverHalfAMm": 53,
+      "mostTakenOutMm": 4.15,
+      "pointsNotOfTheSkinLeftAsTheyCame": 8
+     },
+     "eyeLookInRight": {
+      "pointsOverHalfAMm": 29,
+      "mostTakenOutMm": 3.87,
+      "pointsNotOfTheSkinLeftAsTheyCame": 8
+     },
+     "eyeLookOutRight": {
+      "pointsOverHalfAMm": 46,
+      "mostTakenOutMm": 3.94,
+      "pointsNotOfTheSkinLeftAsTheyCame": 0
+     }
+    },
     "smileArc": {
      "mouthSmileLeft": {
       "pointsWhoseLiftChangedOver0.1Mm": 166,
@@ -3971,8 +4015,8 @@
      ],
      "movesOfTheHairsShellStilled": 0,
      "largestStilledMoveMm": 0.0,
-     "movesStored": 112242,
-     "movesUnder0.1MmLeftOut": 24902
+     "movesStored": 112225,
+     "movesUnder0.1MmLeftOut": 24919
     },
     "column": {
      "pointsCarriedToTheNewColumn": 197,
