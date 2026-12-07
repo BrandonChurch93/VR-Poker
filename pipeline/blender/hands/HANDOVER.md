@@ -38,3 +38,13 @@ the cuff's 47.7 mm are 0.1977 of it). The mend is 120 ribs round. Two things fou
 with an odd count (121) the normal picture's PNG grows from 1.01 MB to 1.48 MB on film, and on the rough tier's
 512 texel tile a rib of about 4 texels read at one place a texel brings bands back (the sheet's mottle 0.024 to
 0.042 against the bar 0.027), so the rough tier's weave is read at more than one place in a texel.
+
+### The thread's colour, as measured before its mend (pass 52, begun)
+
+- Tool: `pipeline/look/bench/hands_tools/thread_colour.py` reads the brightest ridge of a stitch row in a box and
+  gives its mean colour, its luma over the cloth's beside it, and red over green and green over blue.
+- MEASURED on the approved H5 copy: the right twins 134, 97, 94 (1.62 of the cloth's luma, r/g 1.38, g/b 1.03),
+  the left twins 133, 95, 94 (1.41, 1.40, 1.01), the right rim row 93, 64, 67 (1.58, 1.45, 0.96).
+- MEASURED on ours from the seat at pass 51: rough 166, 83, 50 (1.32, r/g 1.99, g/b 1.66), film 158, 94, 77
+  (1.12, 1.68, 1.22). On the colour sheet the thread reads 157, 81, 24 (film) and 156, 81, 29 (rough).
+- The sheet's colour is `stitch_col` in `build_hands.py`. The row for it is not committed until the mend is.
