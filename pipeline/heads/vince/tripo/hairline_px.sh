@@ -19,25 +19,28 @@ print(' '.join(v) if isinstance(v, list) else (json.dumps(v) if isinstance(v, di
 WANT="$(q hisCommit)"; AT="$( [ -f "$HIS/.at" ] && cat "$HIS/.at" || git -C "$HIS" rev-parse HEAD )"
 [ "$AT" = "$WANT" ] || { echo "his tree is at $AT, not at $WANT" >&2; exit 2; }
 U="$HIS/$(q under)"; GAMEC="$(git -C "$GAME" rev-parse HEAD)"
-# Brandon's file in the head file's frame (his tools; the glb stays in the scratch folder and is removed at the end)
-python3 -B "$U/$(q hisFileInFrame.load)" "$SRC" "$WORK/arrays" > "$WORK/load.log" 2>&1 || { tail -3 "$WORK/load.log" >&2; exit 2; }
-python3 -B "$U/$(q hisFileInFrame.glb)" --arrays "$WORK/arrays" --frames "$U/$(q hisFileInFrame.frames)" --key "$(q hisFileInFrame.key)" --out "$WORK/his.inframe.glb" > "$WORK/inframe.log" 2>&1 || { tail -3 "$WORK/inframe.log" >&2; exit 2; }
-rm -rf "$WORK/arrays"
-[ "$(sha256sum "$WORK/his.inframe.glb" | cut -c1-64)" = "$(q hisFileInFrame.sha256)" ] || { echo "Brandon's file in the head's frame is not the file the cfg names" >&2; exit 2; }
+# Brandon's file in the head file's frame (his tools). It is made in a scratch folder OUTSIDE this tree (his game_three_views.mjs
+# takes --his from nowhere else) and removed at the end.
+TMPD="$(mktemp -d)"; trap 'rm -rf "$TMPD"' EXIT; HISGLB="$TMPD/his.inframe.glb"
+python3 -B "$U/$(q hisFileInFrame.load)" "$SRC" "$TMPD/arrays" > "$WORK/load.log" 2>&1 || { tail -3 "$WORK/load.log" >&2; exit 2; }
+python3 -B "$U/$(q hisFileInFrame.glb)" --arrays "$TMPD/arrays" --frames "$U/$(q hisFileInFrame.frames)" --key "$(q hisFileInFrame.key)" --out "$HISGLB" > "$WORK/inframe.log" 2>&1 || { tail -3 "$WORK/inframe.log" >&2; exit 2; }
+rm -rf "$TMPD/arrays"
+[ "$(sha256sum "$HISGLB" | cut -c1-64)" = "$(q hisFileInFrame.sha256)" ] || { echo "Brandon's file in the head's frame is not the file the cfg names" >&2; exit 2; }
 HEADS=""; LAST=""; for k in "$@"; do n="${k%%=*}"; f="$(readlink -f "${k#*=}")"; HEADS="$HEADS${HEADS:+,}$n=$f"; LAST="$f"; mkdir -p "$WORK/$n"; done
 mkdir -p "$WORK/his"
 # at rest, his tool: one opening of the page for the heads, one for his file
 node "$U/$(q restViews.tool)" --root "$GAME" $(q restViews.args) --heads "$HEADS" --out "$WORK/rest" > "$WORK/rest.log" 2>&1 &
-node "$U/$(q restViews.tool)" --root "$GAME" $(q restViews.args) --heads "last=$LAST" --his "$WORK/his.inframe.glb" --out "$WORK/resthis" > "$WORK/resthis.log" 2>&1 &
+node "$U/$(q restViews.tool)" --root "$GAME" $(q restViews.args) --heads "last=$LAST" --his "$HISGLB" --out "$WORK/resthis" > "$WORK/resthis.log" 2>&1 &
 wait
+[ -f "$WORK/resthis/his.rough.x3.rest.rest.png" ] || { tail -12 "$WORK/resthis.log" >&2; exit 2; }
 # the bone turn, holes.mjs: each head in turn as the game tree's rough file, then his file with the last head in place for the frame
-cp $HERE/holes.mjs "$GAME/src/world/bench/holes.mjs"; FACE="$(q boneTurn.face)"; SHOT="$(q boneTurn.shot)"
+cp $HERE/holes.mjs "$GAME/src/world/bench/holes.mjs"; FACE="$(q boneTurn.face)"; SHOT="$(q boneTurn.shot)"; RAWF="$(q boneTurn.rawframe)"
 for k in "$@"; do n="${k%%=*}"; f="$(readlink -f "${k#*=}")"
   rm -f "$GAME/public/assets/men/vince-head.rough.glb"; cp "$f" "$GAME/public/assets/men/vince-head.rough.glb"
   (cd "$GAME" && node src/world/bench/holes.mjs $SHOT --out "$WORK/bt.$n" --faces "$FACE" > "$WORK/bt.$n.log" 2>&1)
 done
-(cd "$GAME" && node src/world/bench/holes.mjs $SHOT --out "$WORK/bt.his" --faces "$FACE" --raw "$WORK/his.inframe.glb" --rawframe "$(q boneTurn.rawframe)" > "$WORK/bt.his.log" 2>&1)
-rm -f "$WORK/his.inframe.glb"
+(cd "$GAME" && node src/world/bench/holes.mjs $SHOT --out "$WORK/bt.his" --faces "$FACE" --raw "$HISGLB" --rawframe "$RAWF" > "$WORK/bt.his.log" 2>&1)
+rm -f "$HISGLB"
 for n in his "${@%%=*}"; do
   if [ "$n" = his ]; then r="$WORK/resthis/his"; else r="$WORK/rest/$n"; fi
   for c in x3 x1; do cp "$r.rough.$c.rest.rest.png" "$WORK/$n/$c.png" || exit 2; done
