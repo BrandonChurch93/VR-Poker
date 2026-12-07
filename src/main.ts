@@ -31,6 +31,7 @@ import { useWordTimes } from "./talk/captions";
 import { LINE } from "./talk/data";
 import { mouseTakesKey } from "./hands/sources/mouse";
 import { mountPage, noteFrame, showFailedStart, showGameFrame, showNoSound, showNoWebgl } from "./ui";
+import { waitForButtonLines } from "./ui/page/button-decode";
 import { faceViewerLoader, mountFace, readFaceAsk } from "./ui/faceview";
 
 // The headset emulator, for tests only (tools/emulator/README.md): reached by a dynamic import, only when the
@@ -346,7 +347,11 @@ const page: Page = {
   ready: started,
   buttonReady:
     mode === "live" && SOUND_IS_SHIPPED
-      ? started.then(() => Promise.all([sound.buttonReady(), facesButtonReady()]).then(() => undefined))
+      ? started.then(async (api) => {
+          await Promise.all([sound.buttonReady(), facesButtonReady()]);
+          const w = api.state() as World | null;
+          if (w) await waitForButtonLines(w, sound);
+        })
       : undefined,
   // navigator.xr.isSessionSupported("immersive-vr") (src/core/headset.ts). Never run on a headset: proven in the emulator only.
   canHeadset: async () => {
@@ -378,8 +383,13 @@ const page: Page = {
       if (requestedSession) void requestedSession.then((s) => (s as { end?: () => Promise<void> })?.end?.().catch(() => {}), () => {});
       throw new NoSoundError(sound.started() ?? { state: "cannot-decode", set: null, reason: "the sound's start has not answered", probes: [] });
     }
-    // B2250 (3): Sit down waits until the button's share of both sound and face files is in.
-    if (mode === "live" && SOUND_IS_SHIPPED) await Promise.all([sound.buttonReady(), facesButtonReady()]);
+    // B2250 (3), B2309 (3)-(4): Sit down waits until the button's share of both sound and face files is in,
+    // and until started or coming opening lines finish decoding (inside the button's own bound).
+    if (mode === "live" && SOUND_IS_SHIPPED) {
+      await Promise.all([sound.buttonReady(), facesButtonReady()]);
+      const wBeforeSit = api.state() as World | null;
+      if (wBeforeSit) await waitForButtonLines(wBeforeSit, sound);
+    }
     if (requestedSession) {
       // The session was asked for from the press. Where the browser refuses it the night is played on the page, with mouse hands.
       try {

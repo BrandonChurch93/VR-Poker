@@ -17,6 +17,7 @@ import { FakeAudio } from "../src/sound/testing/fake-audio";
 import { talkJoin } from "../src/talk";
 import { gameSystem } from "../src/game/system";
 import { config } from "../src/core/config";
+import { waitForButtonLines } from "../src/ui/page/button-decode";
 
 const ROOT = resolve(__dirname, "..");
 const realIndex = JSON.parse(readFileSync(join(ROOT, "public/faces/index.json"), "utf8")) as {
@@ -560,7 +561,10 @@ describe("B2200 (2) live-page deferral: first drawn frame waits for no face or s
     const facesLoadP = beginDeferredFaces();
     try {
       await Promise.all([testSound.buttonReady(), facesButtonReady()]);
+      const decodeWait = await waitForButtonLines(engine.world, testSound);
+      expect(decodeWait.timedOut).toBe(false);
       expect(testSound.lineReady("E1.01")).toBe(true);
+      expect(testSound.isLineLoaded("E1.01")).toBe(true);
 
       // 4. Sit down and step the first tick: E1.01 must already be decoded before Sit down, so its source starts
       // at offset 0 on the first tick's draw with no wait on a decode after Sit down (B2309 (3)-(4)).
@@ -590,6 +594,113 @@ describe("B2200 (2) live-page deferral: first drawn frame waits for no face or s
       expect(e101Starts.length).toBeGreaterThanOrEqual(1);
       expect(e101Starts[0]!.started?.offset).toBe(0);
     } finally {
+      await facesLoadP;
+      fetchSpy.mockRestore();
+    }
+  });
+
+  it("B2309 (3): past the button decode bound, Sit down proceeds and the player's standing rule plays E1.01 when decode lands", async () => {
+    const e101FaceRaw = readFileSync(join(ROOT, "public/faces/E1.01.json"), "utf8");
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+      if (url.endsWith("faces/index.json")) {
+        return new Response(JSON.stringify(realIndex), { status: 200, headers: { "content-type": "application/json" } });
+      }
+      if (url.endsWith("faces/E1.01.json")) {
+        return new Response(e101FaceRaw, { status: 200, headers: { "content-type": "application/json" } });
+      }
+      return new Response(firstRaw, { status: 200, headers: { "content-type": "application/json" } });
+    });
+
+    const manifestRaw = JSON.parse(readFileSync(join(ROOT, "public/audio/manifest.json"), "utf8"));
+    const encoder = new TextEncoder();
+    const manifestBytes = encoder.encode(JSON.stringify(manifestRaw)).buffer;
+    const e101VoiceBytes = new Uint8Array([2, 2, 3, 4]).buffer;
+    const voiceBytes = new Uint8Array([1, 2, 3, 4]).buffer;
+    const otherBytes = new Uint8Array([0, 2, 3, 4]).buffer;
+    const fakeAudio = new FakeAudio();
+    let releaseDecode: () => void = () => {};
+    const decodeGate = new Promise<void>((r) => {
+      releaseDecode = r;
+    });
+
+    deferFaces(true);
+    const testSound = createSound(
+      {
+        fetchBytes: async (url) => {
+          if (url.endsWith("manifest.json")) return manifestBytes;
+          if (url.includes("E1.01")) return e101VoiceBytes;
+          if (url.includes("/voice/")) return voiceBytes;
+          return otherBytes;
+        },
+        decode: async (bytes) => {
+          const tag = new Uint8Array(bytes)[0];
+          if (tag === 2) await decodeGate;
+          const duration = tag === 2 ? 7.77 : tag === 1 ? 5.0 : 4.0;
+          return { length: Math.round(48000 * duration), duration, sampleRate: 48000, numberOfChannels: 1 } as unknown as AudioBuffer;
+        },
+        makeAudio: () => fakeAudio,
+      },
+      { manifestUrl: "audio/manifest.json", shipped: true },
+    );
+    testSound.setExtraLineReady((lineId) => isFaceLineReady(lineId));
+    const start = await testSound.prepare({ deferLoad: true });
+    expect(start.state).toBe("ready");
+
+    await loadFaceIndex("faces");
+    const talk = talkJoin({
+      lineSeconds: testSound.lineSeconds,
+      lineReady: testSound.lineReady,
+    });
+    const game = gameSystem({ hook: talk.hook });
+    const engine = createEngine({
+      seed: 1987,
+      mode: "live",
+      systems: [game, talk.system, testSound.system],
+      config,
+    });
+
+    testSound.beginLoading();
+    const facesLoadP = beginDeferredFaces();
+    try {
+      await Promise.all([testSound.buttonReady(), facesButtonReady()]);
+      // Decode is held past the button's bound: waitForButtonLines must resolve timedOut without throwing.
+      const decodeWait = await waitForButtonLines(engine.world, testSound, { boundMs: 25, pollMs: 5 });
+      expect(decodeWait.timedOut).toBe(true);
+      expect(testSound.isLineLoaded("E1.01")).toBe(false);
+
+      // Sit down proceeds; on tick 1 E1.01 is not marked silent, and once decode finishes the player's standing rule plays it.
+      expect(testSound.sitDown()).toBe(true);
+      engine.step(1);
+      const drawAt = (tickNum: number) => {
+        fakeAudio.currentTime = tickNum / config.clock.tickHz;
+        testSound.system.draw?.(engine.world, {
+          tick: engine.world.tick,
+          shutter: 0,
+          next: null,
+          frame: -1,
+          seed: 1987,
+          tier: "rough",
+          diagnostic: "none",
+          captions: true,
+        });
+      };
+      drawAt(1);
+      expect(fakeAudio.starts.filter((src) => src.buffer?.duration === 7.77).length).toBe(0);
+
+      releaseDecode();
+      for (let i = 0; i < 16 && !testSound.isLineLoaded("E1.01"); i++) {
+        await Promise.resolve();
+      }
+      expect(testSound.isLineLoaded("E1.01")).toBe(true);
+      engine.step(1);
+      drawAt(2);
+      const e101Play = engine.world.sound.events.find((e) => e.id === "E1.01" && e.action === "play");
+      expect(e101Play).toBeDefined();
+      expect(e101Play?.silent).toBeUndefined();
+      expect(fakeAudio.starts.filter((src) => src.buffer?.duration === 7.77).length).toBeGreaterThanOrEqual(1);
+    } finally {
+      releaseDecode();
       await facesLoadP;
       fetchSpy.mockRestore();
     }
