@@ -11,9 +11,9 @@
  "band": {
   "Vince": {
    "from": -20,
-   "to": 0,
+   "to": 2.2,
    "firstReadingBelow": null,
-   "firstReadingAbove": 2.2
+   "firstReadingAbove": null
   },
   "Donnie": {
    "from": -2,
@@ -25,9 +25,9 @@
  "wristBand": {
   "Vince": {
    "from": -20,
-   "to": 0,
+   "to": 2.2,
    "firstReadingBelow": null,
-   "firstReadingAbove": 2.2
+   "firstReadingAbove": null
   },
   "Donnie": {
    "from": -2,
@@ -232,12 +232,12 @@
    "lookDegrees": 170,
    "yawAtRest": 2.2,
    "R": {
-    "stepsOver": 303,
-    "longestMm": 70.9
+    "stepsOver": 0,
+    "longestMm": 55.5
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 55.3
+    "longestMm": 38.3
    },
    "hand": {
     "reads": 242,
@@ -251,7 +251,7 @@
     "readsInHollow": 0,
     "deepestMm": 0
    },
-   "reads0": false
+   "reads0": true
   },
   {
    "man": "Vince",
@@ -259,12 +259,12 @@
    "lookDegrees": 170,
    "yawAtRest": 2.2,
    "R": {
-    "stepsOver": 303,
-    "longestMm": 70.9
+    "stepsOver": 0,
+    "longestMm": 55.5
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 55.3
+    "longestMm": 38.3
    },
    "hand": {
     "reads": 242,
@@ -278,7 +278,7 @@
     "readsInHollow": 0,
     "deepestMm": 0
    },
-   "reads0": false
+   "reads0": true
   },
   {
    "man": "Vince",
@@ -286,12 +286,12 @@
    "lookDegrees": 170,
    "yawAtRest": 2.2,
    "R": {
-    "stepsOver": 303,
-    "longestMm": 70.9
+    "stepsOver": 0,
+    "longestMm": 55.5
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 55.3
+    "longestMm": 38.3
    },
    "hand": {
     "reads": 242,
@@ -305,7 +305,7 @@
     "readsInHollow": 0,
     "deepestMm": 0
    },
-   "reads0": false
+   "reads0": true
   },
   {
    "man": "Vince",
@@ -313,12 +313,12 @@
    "lookDegrees": 170,
    "yawAtRest": 2.2,
    "R": {
-    "stepsOver": 303,
-    "longestMm": 70.9
+    "stepsOver": 0,
+    "longestMm": 55.5
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 55.3
+    "longestMm": 38.3
    },
    "hand": {
     "reads": 242,
@@ -332,7 +332,7 @@
     "readsInHollow": 0,
     "deepestMm": 0
    },
-   "reads0": false
+   "reads0": true
   },
   {
    "man": "Vince",
@@ -340,12 +340,12 @@
    "lookDegrees": 170,
    "yawAtRest": 2.2,
    "R": {
-    "stepsOver": 303,
-    "longestMm": 70.9
+    "stepsOver": 0,
+    "longestMm": 55.5
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 55.3
+    "longestMm": 38.3
    },
    "hand": {
     "reads": 242,
@@ -359,7 +359,7 @@
     "readsInHollow": 0,
     "deepestMm": 0
    },
-   "reads0": false
+   "reads0": true
   },
   {
    "man": "Vince",
@@ -367,12 +367,12 @@
    "lookDegrees": 170,
    "yawAtRest": 2.2,
    "R": {
-    "stepsOver": 303,
-    "longestMm": 70.9
+    "stepsOver": 0,
+    "longestMm": 55.5
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 55.3
+    "longestMm": 38.3
    },
    "hand": {
     "reads": 242,
@@ -386,7 +386,7 @@
     "readsInHollow": 0,
     "deepestMm": 0
    },
-   "reads0": false
+   "reads0": true
   },
   {
    "man": "Donnie",
@@ -934,12 +934,12 @@
    "lookDegrees": 170,
    "yawAtRest": 2.2,
    "R": {
-    "stepsOver": 303,
-    "longestMm": 70.9
+    "stepsOver": 0,
+    "longestMm": 55.5
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 55.3
+    "longestMm": 38.3
    },
    "hand": {
     "reads": 242,
@@ -953,7 +953,7 @@
     "readsInHollow": 0,
     "deepestMm": 0
    },
-   "reads0": false
+   "reads0": true
   },
   {
    "man": "Vince",
@@ -961,12 +961,12 @@
    "lookDegrees": 170,
    "yawAtRest": 2.2,
    "R": {
-    "stepsOver": 303,
-    "longestMm": 70.9
+    "stepsOver": 0,
+    "longestMm": 55.5
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 55.3
+    "longestMm": 38.3
    },
    "hand": {
     "reads": 242,
@@ -980,7 +980,7 @@
     "readsInHollow": 0,
     "deepestMm": 0
    },
-   "reads0": false
+   "reads0": true
   },
   {
    "man": "Vince",
@@ -988,12 +988,12 @@
    "lookDegrees": 170,
    "yawAtRest": 2.2,
    "R": {
-    "stepsOver": 303,
-    "longestMm": 70.9
+    "stepsOver": 0,
+    "longestMm": 55.5
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 55.3
+    "longestMm": 38.3
    },
    "hand": {
     "reads": 242,
@@ -1007,7 +1007,7 @@
     "readsInHollow": 0,
     "deepestMm": 0
    },
-   "reads0": false
+   "reads0": true
   },
   {
    "man": "Vince",
@@ -1015,12 +1015,12 @@
    "lookDegrees": 170,
    "yawAtRest": 2.2,
    "R": {
-    "stepsOver": 303,
-    "longestMm": 70.9
+    "stepsOver": 0,
+    "longestMm": 55.5
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 55.3
+    "longestMm": 38.3
    },
    "hand": {
     "reads": 242,
@@ -1034,7 +1034,7 @@
     "readsInHollow": 0,
     "deepestMm": 0
    },
-   "reads0": false
+   "reads0": true
   },
   {
    "man": "Vince",
@@ -1042,12 +1042,12 @@
    "lookDegrees": 170,
    "yawAtRest": 2.2,
    "R": {
-    "stepsOver": 303,
-    "longestMm": 70.9
+    "stepsOver": 0,
+    "longestMm": 55.5
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 55.3
+    "longestMm": 38.3
    },
    "hand": {
     "reads": 242,
@@ -1061,7 +1061,7 @@
     "readsInHollow": 0,
     "deepestMm": 0
    },
-   "reads0": false
+   "reads0": true
   },
   {
    "man": "Vince",
@@ -1069,12 +1069,12 @@
    "lookDegrees": 170,
    "yawAtRest": 2.2,
    "R": {
-    "stepsOver": 303,
-    "longestMm": 70.9
+    "stepsOver": 0,
+    "longestMm": 55.5
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 55.3
+    "longestMm": 38.3
    },
    "hand": {
     "reads": 242,
@@ -1088,7 +1088,7 @@
     "readsInHollow": 0,
     "deepestMm": 0
    },
-   "reads0": false
+   "reads0": true
   },
   {
    "man": "Donnie",
