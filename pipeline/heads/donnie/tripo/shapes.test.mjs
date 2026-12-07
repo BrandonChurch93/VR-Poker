@@ -1212,3 +1212,33 @@ describe("Donnie's mustache stays seen in the laugh (B2266 (5))", () => {
     });
   }
 });
+
+/**
+ * B2266 (5) / B2295 (7), row first: the upper lip's red and the lower lip's band in the laugh. Traced on the page's own stills
+ * (held_px_trace.py, 26.3 degrees, the taken-back laugh of fcd7ef3a6): under the dark rows of the upper lip the paint is lip pink
+ * ([224,133,130] and [220,129,126] on film) and the triangles there lean 3.5 and 6.5 degrees down from level, yet the still shows
+ * [124,43,32] and [83,24,17]. At rest those places face 30 to 45 degrees down by Brandon's own shape (the stored normals stand within
+ * 1 to 17 degrees of his). The file's shapes carry POSITION alone, so the page moves the skin and keeps every point's rest normal: skin
+ * the laugh pulls level is lit as if it still faced down, and a shut lid as if it were open (shape_normals.py).
+ * The bars are this builder's own and the lead has not ruled on them: over the skin points the face moves, the mean angle between the
+ * shaded normal and the moved surface's is 5 degrees or less and no more than 5 in 100 of them are off by over 20 degrees; read at the
+ * laugh's peak in the lips' band (x -45..45, y -110..-70 mm at rest) and at the blink over the whole head.
+ * The reading must be of this very head file. The row says nothing of how a px looks.
+ */
+describe("Donnie's skin is shaded by the moved surface's normal under a face (B2266 (5))", () => {
+  const doc = JSON.parse(readFileSync(`${DIR}/shape_normals_at_the_laugh_and_the_blink.json`, "utf8"));
+  for (const tier of ["film", "rough"]) {
+    for (const [face, where, says] of [["laughPeak", "inTheBox", "in the lips' band at the laugh's peak"], ["blink", "allOfTheHead", "over the whole head at the blink"]]) {
+      it(`${tier}: ${says} the shaded normals stand a mean of 5 degrees or less off the moved surface's and no more than 5 in 100 of the moved skin points are off by over 20 degrees, read on this head file`, () => {
+        const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+        const t = doc.tiers[tier];
+        const r = t.faces[face][where];
+        const part = r.offOver20Deg / r.pointsTheFaceMoves;
+        console.log(`donnie tripo head, ${tier}, ${says}: ${r.pointsTheFaceMoves} skin points moved, mean off ${r.meanOffDeg} deg (bar 5), ${r.offOver20Deg} off by over 20 deg (${(part * 100).toFixed(1)} in 100; bar 5), largest ${r.largestOffDeg} deg; shapes that carry a NORMAL in the file ${t.shapesThatCarryANormal} of ${t.shapesInTheFile}`);
+        expect(t.headSha256).toBe(own);
+        expect(r.meanOffDeg).toBeLessThanOrEqual(5);
+        expect(part).toBeLessThanOrEqual(0.05);
+      });
+    }
+  }
+});
