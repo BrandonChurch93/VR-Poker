@@ -135,7 +135,12 @@ describe("the rows the word test names as shared out by characters (the loop sto
     // with word times that passed, so it left the list by the same rule, and the rule put in its place the script's
     // next line with no timing in the list of files, C1.03 (never bought; rank 30, not bought by B2267 (2)). Named to
     // the lead with the buying.
-    expect(named).toEqual(["C1.03", "C6.21"]);
+    // Dec 7, 2026, 11:22 AM MT (his ruling B2638 (2), the third group, on Brandon's word of 10:21 AM MST to finish
+    // the rest of the audio): C1.03's first take was bought and shipped with word times that passed, so it left the
+    // list by the same rule, and the rule put in its place the script's next line with no timing in the list of
+    // files, H1.10 (two takes bought, held out for its words, listen-first, no third take: his ruling B2359 (2)).
+    // Named to the lead with the buying.
+    expect(named).toEqual(["C6.21", "H1.10"]);
     // Until Dec 6, 2026 this line read `toContain("A5.07")`. A5.07's one word was placed by the file's own envelope
     // (the lead's ruling B1337 (2)) and it left the list by the rule below. What the line held is kept without a
     // row's name: the list names a row of the list of files whose word times did not pass, while there is one.

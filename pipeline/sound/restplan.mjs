@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { readLedger, measuredPrice, runningTotal } from "./lib/ledger.mjs";
-import { REST9, SHOP_PARTS, restUnits, restWalk, shareVoiced, rest9Charged, playsOf, isRest9Row } from "./lib/rest.mjs";
+import { REST9, SHOP_PARTS, restUnits, restWalk, shareVoiced, rest9Charged, rest9ChargedB2638, playsOf, isRest9Row } from "./lib/rest.mjs";
 import { textSent } from "./lib/scene.mjs";
 import { NOWORD9, firstFaults, withFirst } from "./lib/noword.mjs";
 
@@ -139,6 +139,9 @@ const run = () => {
   const again = scenes.reduce((t, u) => t + u.ids.filter((id) => voiced.has(id)).length, 0);
   const againCredits = scenes.reduce((t, u) => t + Math.ceil(u.ids.filter((id) => voiced.has(id)).reduce((n, id) => n + chars(id), 0) * price), 0);
   const spent = rest9Charged(ledger);
+  // The takes of the lead's ruling B2638 are held by its hard stop on the whole ledger, not by this job's ceiling.
+  const later = rest9ChargedB2638(ledger);
+  const laterSays = later ? `, ${later} of it by the takes of the lead's ruling B2638, which its hard stop at ${REST9.b2638.budget} on the whole ledger holds and this ceiling does not` : "";
   // What the ceiling still buys is counted as the buyer's guard counts it (restbuyer.mjs): only units never bought,
   // and from what this job has been charged already. Until Dec 5, 2026, 7:42 AM MT this walk started at 0 with every
   // unit, so the table read as if 7,500 more credits were to come and every spoken row got its voice: a fault of the
@@ -229,7 +232,7 @@ const run = () => {
   L.push(`| | units | rows given a voice | credits planned | share of a night's spoken rows with a voice: first | later | doing |`);
   L.push("| --- | --- | --- | --- | --- | --- | --- |");
   L.push(`| today | | ${voiced.size} | | ${pc(shareNow.first.share)} | ${pc(shareNow.later.share)} | ${pc(shareNow.doing.share)} |`);
-  L.push(`| the first takes still to come under the ceiling of ${REST9.ceiling} (${spent} charged so far) | ${walk.buy.length} | ${rowsOf(walk.buy)} | ${toCome}, ending at ${walk.credits} | ${pc(shareAfter.first.share)} | ${pc(shareAfter.later.share)} | ${pc(shareAfter.doing.share)} |`);
+  L.push(`| the first takes still to come under the ceiling of ${REST9.ceiling} (${spent} charged so far${laterSays}) | ${walk.buy.length} | ${rowsOf(walk.buy)} | ${toCome}, ending at ${walk.credits} | ${pc(shareAfter.first.share)} | ${pc(shareAfter.later.share)} | ${pc(shareAfter.doing.share)} |`);
   L.push(`| first takes a night speaks that do not fit under the ceiling | ${walk.over.length} | ${rowsOf(walk.over)} | ${creditsOf(walk.over)} | | | |`);
   L.push(`| bought once and not kept, its one second take ruled and still to come (inside the ceiling; the lead's mails B766, B777, B778): if every one passed | ${oneMore.length} | ${rowsOf(oneMore)} | ${creditsOf(oneMore)} | ${pc(shareOnce.first.share)} | ${pc(shareOnce.later.share)} | ${pc(shareOnce.doing.share)} |`);
   L.push(`| the first takes the ceiling buys once those second takes are bought first, as the buyer buys them (${spent} charged + ${creditsOf(oneMore)}): ${walk2.buy.map((u) => u.key).join(", ") || "none"} | ${walk2.buy.length} | ${rowsOf(walk2.buy)} | ${creditsOf(walk2.buy)}, ending at ${walk2.credits} | ${pc(shareBoth.first.share)} | ${pc(shareBoth.later.share)} | ${pc(shareBoth.doing.share)} |`);
@@ -263,7 +266,7 @@ const run = () => {
     sources: { "script/lines.json": sha("script/lines.json"), "script/moments.json": sha("script/moments.json"), "public/audio/manifest.json": sha("public/audio/manifest.json"), [PLAYS]: sha(PLAYS), [SHOP]: sha(SHOP) },
     sums: { none: all, byMan: Object.fromEntries(byMan), byPart: Object.fromEntries(byPart), shop: shopAll, shopLines, asUnits, units: units.length, scenes: scenes.length },
     share: { today: shareNow, afterCeiling: shareAfter, boughtOnceIfPassed: shareOnce, everything: shareAll },
-    insideTheCeiling: { charged: spent, units: walk.buy.length, rows: rowsOf(walk.buy), creditsToCome: toCome, endsAt: walk.credits },
+    insideTheCeiling: { charged: spent, chargedOnB2638: later, units: walk.buy.length, rows: rowsOf(walk.buy), creditsToCome: toCome, endsAt: walk.credits },
     pastTheCeiling: { units: walk.over.length, rows: rowsOf(walk.over), credits: creditsOf(walk.over) },
     boughtOnceNotKept: { units: once.map((u) => u.key), rows: rowsOf(once), credits: creditsOf(once), oneMoreTake: { units: oneMore.map((u) => u.key), rows: rowsOf(oneMore), credits: creditsOf(oneMore) }, noMoreTake: { units: noMore.map((u) => u.key), rows: rowsOf(noMore), credits: creditsOf(noMore) } },
     afterSecondTakes: { units: walk2.buy.map((u) => u.key), rows: rowsOf(walk2.buy), credits: creditsOf(walk2.buy), endsAt: walk2.credits, share: shareBoth },
