@@ -480,6 +480,17 @@
   ],
   "eyeFrontWithinM": 0.006,
   "lidClearM": 0.0004,
+  "lidOntoHis": {
+   "withinM": 0.045,
+   "aboveM": 0.008,
+   "overM": 0.0005,
+   "restM": 0.0002,
+   "reachM": 0.004,
+   "hisSurfaceBeyondM": 0.02,
+   "rounds": 3,
+   "putBackRounds": 20,
+   "note": "lead's B2578 (3), third (the lid's ragged edge) and B2255 (2) (a box, a knot and a crease on top of the upper lid). MEASURED by lid_steps.py on f1f2fde5's pair and on 85191cf9's: where his surface runs unbroken from the lid's rim up into the fold under the brow, the brow's skin of this net stands in a ledge of 1.5 to 3.2 mm before the top of the lid (columns with a step, his / film / rough: 0 / 6 / 14 and 0 / 21 / 0 held on the player, 2 / 103 / 98 at the near eye at his cards). The points at the ledge are those lid_on_his_surface.py counts (93 on film, 59 on rough, up to 2.3 mm before his surface): the press's steps evened over the net left them on a bridge over his groove. grooveStraightIn's note says moving them onto his surface was tried and dropped because eyeLookInLeft and eyeLookInRight then turned 7 and 2 triangles over. Here the same move is made after every shape is laid, and a point whose move turns a triangle of the skin over in eyeLookIn or eyeLookOut (lookSideUnturn's withinM and weights, look_side_turned.py's rule) or turns any triangle over at rest is put back, round by round until none is. MEASURED outside the tree before this was built, on the pair's rest points alone: film 76 of 93 moved and 17 put back, rough 57 of 59; look_side_turned.py met; columns with a step 8, 2, 5 on film and 5, 0, 22 on rough. A TRIAL until the lead rules; a point on his painted lid line is left where it is (B1456); no shape's move changes; no point is added."
+  },
   "grooveStraightIn": {
    "withinM": 0.045,
    "aboveM": 0.008,

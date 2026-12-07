@@ -1454,6 +1454,58 @@ def lay(Hd, name):
         small = np.linalg.norm(nd, axis=1) < K["leastMoveStoredM"]
         left_out += int((small & ~z).sum()); stored += int((~small & ~z).sum())
         tg.append((ix[~z & ~small], nd[~z & ~small]))
+    # The skin over the upper lids onto his surface (lead's B2578 (3), third: the lid's ragged edge; B1185: a rest point may
+    # always move toward his surface). tripo.json's lidOntoHis says what was measured and why here, after every shape is
+    # laid: a point of the skin within withinM of a ball's middle and over it by aboveM, that stands over overM before his
+    # surface, goes onto it along his surface's own facing at his nearest place. A point whose move turns a triangle of
+    # the skin over in eyeLookIn or eyeLookOut (look_side_turned.py's rule, lookSideUnturn's reach and weights), or turns
+    # any triangle over at rest, is put back. A point on his painted lid line is left (B1456). No shape's move changes.
+    LO = K.get("lidOntoHis")
+    if LO:
+        hk_ = np.where(Kh != 5)[0]; hn_ = np.zeros(len(hk_), dtype=bool)
+        for c in balls_new:
+            hn_ |= np.linalg.norm(H_[hk_] - c, axis=1) < LO["withinM"] + LO["hisSurfaceBeyondM"]
+        hk_ = hk_[hn_]; tr_ = cKDTree(H_[hk_]); Nu_ = unit(Nh[hk_].astype(np.float64))
+
+        def before_(Q_):
+            d_, k_ = tr_.query(Q_)
+            return ((Q_ - H_[hk_[k_]]) * Nu_[k_]).sum(1), d_, k_
+        zone_ = np.zeros(len(P), dtype=bool)
+        for c in balls_new:
+            zone_ |= (np.linalg.norm(Y - c, axis=1) < LO["withinM"]) & (Y[:, 1] - c[1] >= LO["aboveM"])
+        sg_, dn_, k_ = before_(Y); cand_ = zone_ & (part == 0) & (sg_ > LO["overM"]) & (dn_ < LO["reachM"]); on_ = cand_ & on_line; cand_ &= ~on_line
+        Y0_ = Y.copy(); Y = Y.copy(); ix_ = np.where(cand_)[0]
+        Y[ix_] = Y0_[ix_] - Nu_[k_[ix_]] * (sg_[ix_] - LO["restM"])[:, None]
+        for _ in range(LO["rounds"]):
+            s2_, _, k2_ = before_(Y[ix_]); Y[ix_] -= Nu_[k2_] * np.maximum(s2_ - LO["restM"], 0)[:, None]
+        pushed_ = 0
+        for c in balls_new:
+            v = Y[ix_] - c; r = np.linalg.norm(v, axis=1); m = r < R_new + K["lidClearM"]
+            Y[ix_[m]] = c + v[m] / r[m, None] * (R_new + K["lidClearM"]); pushed_ += int(m.sum())
+        LS_ = K["lidRise"]["lookSideUnturn"]; tk_ = Hd["tri"][(part[Hd["tri"]] == 0).all(1)]; ta_ = Hd["tri"]; looks_ = []
+        for (ix2_, nd2_), n_ in zip(tg, Hd["names"]):
+            if n_.startswith(("eyeLookIn", "eyeLookOut")):
+                f_ = np.zeros((len(P), 3)); f_[ix2_] = nd2_; looks_.append((balls_new[0 if n_.endswith("Left") else 1], f_))
+        cr_ = lambda Q_, t_: np.cross(Q_[t_[:, 1]] - Q_[t_[:, 0]], Q_[t_[:, 2]] - Q_[t_[:, 0]])
+
+        def turned_in_a_look(Q_):
+            n0_ = cr_(Q_, tk_); bad_ = np.zeros(len(tk_), dtype=bool)
+            for c, f_ in looks_:
+                tm_ = Q_[tk_].mean(1) - c; nr_ = (np.linalg.norm(tm_, axis=1) < LS_["withinM"]) & (tm_[:, 2] > 0)
+                for w_ in LS_["weights"]:
+                    bad_ |= nr_ & ((n0_ * cr_(Q_ + w_ * f_, tk_)).sum(1) < 0)
+            return bad_
+        base_ = turned_in_a_look(Y0_); nb_ = cr_(Y0_, ta_); moved_ = cand_.copy(); rounds_ = 0
+        for rounds_ in range(LO["putBackRounds"]):
+            pts_ = np.unique(np.r_[tk_[turned_in_a_look(Y) & ~base_].ravel(), ta_[(nb_ * cr_(Y, ta_)).sum(1) < 0].ravel()])
+            kn_ = np.zeros(nW, dtype=bool); kn_[winv[pts_]] = True; m = kn_[winv] & moved_
+            if not m.any():
+                break
+            Y[m] = Y0_[m]; moved_ &= ~m
+        s3_, _, _ = before_(Y); mv_ = np.linalg.norm(Y - Y0_, axis=1)
+        rec["lidOntoHis"] = {"pointsStandingOverBefore": int(cand_.sum() + on_.sum()), "ofThoseOnHisPaintedLidLineAndLeft": int(on_.sum()), "moved": int(moved_.sum()), "putBack": int(cand_.sum() - moved_.sum()), "putBackRounds": int(rounds_),
+                             "pushedOutOfABall": pushed_, "pointsStandingOverAfter": int((zone_ & (part == 0) & (s3_ > LO["overM"]) & (dn_ < LO["reachM"])).sum()), "movedMostMm": round(float(mv_.max() * 1e3), 2),
+                             "movedMiddleMm": round(float(np.median(mv_[mv_ > 0]) * 1e3), 2) if (mv_ > 0).any() else 0.0, "trianglesTurnedInALookStillAfter": int((turned_in_a_look(Y) & ~base_).sum()), "trianglesTurnedAtRestAfter": int(((nb_ * cr_(Y, ta_)).sum(1) < 0).sum())}
     rec["shapes"] = {"names": len(tg), "tornEdges": torn, "tornEdgesOfAllShapes": int(sum(v_[0] for v_ in torn.values())), "jawOpenLargestMoveMmOldAndNew": most_move, "movesOfTheHairsShellStilled": zeroed, "largestStilledMoveMm": round(most_zeroed * 1e3, 2), "movesStored": stored, "movesUnder%gMmLeftOut" % (K["leastMoveStoredM"] * 1e3): left_out}
     lap(f"{name} laid: " + json.dumps(rec))
     if os.environ.get("LAY_ONLY"):
