@@ -406,13 +406,15 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
           // second row): that step was itself drawn with a pace, so it is read with that action's pace laid on
           // it (its own `before` on its own entered pose, its band at the step of the cut, the bound and the
           // taking-off of a sip as the sip laid them), one level deep and no deeper (`enteredBeforeAt`).
-          const was = entered.before;
+          // The pose of that step is `from`, the step before the action's first tick: after a cut sip `before`
+          // is the end of the sip's own steps home, steps later (tests/men.sipcuthome), and a sip's step is read
+          // inside the sip's bound whether or not the sip's pace was still on.
+          const was = entered.from;
           const cameIn = enteredBeforeOf(s, k, names);
           let paceWas: Pace | null = null;
-          let heldWas: { lo: number; hi: number; weight: number } | null = null;
+          const wasSip = was.as === "PLAYS" && sips.has(was.name);
+          const heldWas = wasSip && was.step > 0 ? boundOn(was.name) : null;
           if (cameIn) {
-            const wasSip = was.as === "PLAYS" && sips.has(was.name);
-            if (wasSip && was.step > 0) heldWas = boundOn(was.name);
             poseDrawn(cameIn.before);
             root.updateMatrixWorld(true);
             const at = Math.min(lookTickBefore(s), lookTickBefore({ actionSince: cameIn.since, lookSince: s.lookSince }));

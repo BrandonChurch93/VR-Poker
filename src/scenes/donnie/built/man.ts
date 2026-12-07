@@ -361,7 +361,9 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
         // second row, Vince's): that step was itself drawn with a pace, so it is read with that action's pace
         // laid on it (its own `before` on its own entered pose, its band at the step of the cut, a sip's
         // taking-off as the sip laid it), one level deep and no deeper (`enteredBeforeAt`).
-        const was = entered.before;
+        // The pose of that step is `from`, the step before the action's first tick: after a cut sip `before` is
+        // the end of the sip's own steps home, steps later (tests/men.sipcuthome).
+        const was = entered.from;
         const cameIn = enteredBeforeOf(s, k, names);
         let paceWas: Pace | null = null;
         if (cameIn) {

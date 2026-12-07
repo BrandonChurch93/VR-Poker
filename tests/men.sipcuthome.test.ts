@@ -11,6 +11,10 @@
 // in two ways: with the rows of clipsteps.tool not made again after a clip's steps changed (0e2de940: the way
 // home began from another step, one wrist step of 152.8 mm, seed 9 tick 70264 of a night with the list read),
 // and with the going-over straight from the glass's place to rest (a fifth of the gap a step: 63.3 mm for Vince).
+// A third way, Dec 7, 2026 (7c614335, not pushed): the pace of the look's turn of his shoulders began, after a cut
+// sip, at the turn of the END of the sip's own steps home (`enteredAt`'s `before`) and not at the turn of the
+// sip's step the cut found him on (`from`): MEASURED Vince 13 wrist steps over 60 mm, the longest 64.8 mm
+// (vince.action.sip.1 cut after step 44, drawn step 1 of the way; his shoulders 4.8 degrees in that step).
 // The one night it starts is stepped 4 ticks, for a world to draw in; the sound's list is read first (B810).
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";

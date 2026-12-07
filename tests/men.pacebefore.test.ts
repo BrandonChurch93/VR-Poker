@@ -190,9 +190,10 @@ describe("a cut out of an action whose own pace was still on: Vince, seed 2, lea
 // start of Vince's and of Donnie's, `enteredBeforeOf` of his scene (src/scenes/men/drawn.ts `enteredBeforeAt`):
 // how he came into the action BEFORE the one that starts, where that action's pace was still on at this cut.
 // THE BARS, said here and not tuned toward: (a) on every such start the slice holds the start that action was
-// entered from (`known`), but where it was his first start of the night; (b) where no sip was being drawn on the
-// step before that action (a sip's own steps home are drawn after the start, and are not compared here), the pose
-// read is, field for field, what `performanceAt` gave on that tick from the slice as it stood then.
+// entered from (`known`), but where it was his first start of the night; (b) the pose read is, field for field,
+// what `performanceAt` gave on the puppet step before that action's first tick from the slice as it stood then, a
+// step of a sip among them (till 7c614335 the pose read after a sip was the end of the sip's own steps home, steps
+// after that tick, and those starts were not compared; tests/men.sipcuthome is the row that failed on it).
 // (c) `beforesLong` is the list its rule says, made again here from the starts as they were written, on every start
 // of the three men, and `befores` is its head, entry for entry; (d) BEFORES_LONG_STEPS is the first step on which
 // the pace's band is SHOULDERS_BAND_MOST_RAD (34) and BEFORES_STEPS (9) more.
@@ -258,7 +259,7 @@ const slicesHold = async (seed: number): Promise<void> => {
           const was = m.was.get(prev.since);
           if (e.known && was) {
             if (was.sip) m.sipBefore++;
-            else { m.compared++; if (JSON.stringify(e.before) !== was.pose) { m.differ++; if (!m.firstDiffer) m.firstDiffer = `${at}; read ${JSON.stringify(e.before)}, drawn then ${was.pose}`; } }
+            { m.compared++; if (JSON.stringify(e.before) !== was.pose) { m.differ++; if (!m.firstDiffer) m.firstDiffer = `${at}; read ${JSON.stringify(e.before)}, drawn then ${was.pose}`; } }
           }
         }
       }
@@ -267,7 +268,7 @@ const slicesHold = async (seed: number): Promise<void> => {
     }
   }
   for (const m of men) {
-    console.log(`MEASURED seed ${seed} (night.first, ${said}, ${world.tick} ticks), ${m.name}, no body joined: starts ${m.starts}; of them cutting an action whose pace was still on ${m.paced}; of those with no start in the slice that action was entered from ${m.unknown}${m.firstUnknown ? ` (the first: ${m.firstUnknown})` : ""}; poses compared with the drawing of their tick ${m.compared} (${m.sipBefore} more stood on a sip and are not compared), differing ${m.differ}${m.firstDiffer ? ` (the first: ${m.firstDiffer})` : ""}`);
+    console.log(`MEASURED seed ${seed} (night.first, ${said}, ${world.tick} ticks), ${m.name}, no body joined: starts ${m.starts}; of them cutting an action whose pace was still on ${m.paced}; of those with no start in the slice that action was entered from ${m.unknown}${m.firstUnknown ? ` (the first: ${m.firstUnknown})` : ""}; poses compared with the drawing of their tick ${m.compared} (${m.sipBefore} of them a step of a sip), differing ${m.differ}${m.firstDiffer ? ` (the first: ${m.firstDiffer})` : ""}`);
   }
   for (const l of lists) {
     console.log(`MEASURED seed ${seed} (night.first, ${said}), ${l.name}: starts written ${l.starts}; beforesLong not the list its rule says ${l.wrong}; befores not its head ${l.notHead}; longer than befores on ${l.longer} starts; its most ${l.most} starts`);
@@ -288,6 +289,20 @@ describe("the slice holds the start a paced action was entered from, on every cu
     while (shouldersBandAt(paceSteps) < SHOULDERS_BAND_MOST_RAD) paceSteps++;
     expect(paceSteps).toBe(34);
     expect(BEFORES_LONG_STEPS).toBe(paceSteps + BEFORES_STEPS);
+  });
+  // A slice written by hand over a walked night's state (tests/men.sipcuthome, men.lookbound, men.lookhold write
+  // `befores` and leave `beforesLong` as the night left it): the long list is read only where `befores` is its
+  // head, as the puppet writes the two; elsewhere `befores` alone is read, as with no long list.
+  it("a long list that befores is not the head of is not read", () => {
+    const start = (action: string, since: number) => ({ action, variant: 0, since, line: null, lineSince: 0 });
+    const a = start("nod", 1000 - 14 * K), b = start("idle", a.since - 3 * K), c = start("sip", b.since - 20 * K);
+    const slice = (beforesLong: unknown[]) => ({ action: "idle", variant: 0, actionSince: 1000, actionUntil: 1000 + 4 * K, lineId: null, lastLineId: null, lineSince: 0, lineAtStart: null, lineSinceAtStart: 0, before: a, befores: [a], beforesLong, cut: true, cutOf: a }) as never;
+    for (const entered of [enteredBeforeV, enteredBeforeD]) {
+      const none = entered(slice([]), K, entered === enteredBeforeV ? NAMES_V : NAMES_D);
+      expect(none?.known, "no long list: the start before the nod is not in the slice").toBe(false);
+      expect(entered(slice([a, b, c]), K, entered === enteredBeforeV ? NAMES_V : NAMES_D)?.known, "the puppet's two lists").toBe(true);
+      expect(entered(slice([b, c]), K, entered === enteredBeforeV ? NAMES_V : NAMES_D), "another night's long list").toEqual(none);
+    }
   });
   for (const seed of NIGHTS) {
     it(`seed ${seed}: beforesLong by its rule for the three men; Vince and Donnie, every start that cuts an action whose pace was still on`, async () => { await slicesHold(seed); }, 120_000);
