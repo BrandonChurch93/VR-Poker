@@ -167,9 +167,9 @@
  },
  "hollowGain": 1.6,
  "hollowFloor": [
-  0.07,
-  0.0175,
-  0.015
+  0.0385,
+  0.0061,
+  0.0068
  ],
  "hollowNote": "Trial on merge 24's pair (4f4646b9), B1567 (5) and B1647: the hollow's normals turned toward [0, -0.4, 1] (oneLight). Toward [0, 0.5, 1] (Donnie's) the hollow read grey-brown from the seat whatever its own colour (rough, the laugh of D2.10: (73, 48, 35) at gain 0.3 and at 0.15, and (33, 19, 12) with its green and blue halved): the lamp's shine off the wall. Turned down the shine is gone and the colour is the point colours': (23, 3, 2) at tick 18 and (39, 8, 4) at tick 70 on rough beside F1's copy (median (26, 4, 3), mean (33.5, 9.8, 7.6) of the px darker than Y 70 in the mouth). MEASURED on scratch stills of the game, not on a committed proof.",
  "lowerRowNote": "rough.lowerRowUpAtJawOpenMm 3.0: on merge 24's rough head the lower row's tops stood 1.3 mm over the lower lip's crest in the laugh (0 px of it from the seat); with 3.0 they stand 2.7 mm over it. Film's row shows without it.",
@@ -277,5 +277,10 @@
    0.85
   ]
  },
- "trial": "Trial T4 of Dec 6 2026 (B2139 (2)): T3 with the tongue's shade begun at z +10 and whole at z -10 (the tip), gain 0.06, and a tint of 1, 0.5, 0.5 on the gain (green and blue darkened twice as far as red). On trial copies of the pair 9b9243fd7. Named to no merge."
+ "trial": "Trial T4 (B2139 (2), (3)), on pair 9b9243fd7: T3's tongue step; tongueShade whole (from 10, to -10: the tip at -10 stands at the full gain) with tint [1, 0.75, 0.85] so that the lump goes toward the dark red of F1's copy (58, 20, 15); the hollow's own colours times [0.55, 0.35, 0.45] and its floor by the same, toward F1's copy's dark (27..33, 6..7, 4..5) from T3's (38..43, 9..13, 5..8). A trial, not bound. Named to no merge.",
+ "hollowTint": [
+  0.55,
+  0.35,
+  0.45
+ ]
 }

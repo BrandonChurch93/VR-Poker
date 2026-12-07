@@ -41,6 +41,16 @@ Vince's body in his mouth (B2139 (4); pair a291090d, trial copies):
 - `straces.sh`: Sal's plain bake traced from the front (B2139 (3)).
 
 Sal's tongue trial T4 (B2139 (2)): `fit/trials/sal.T4.json` = T3 with `tongueShade` from z +10 to z -10 and the new key
-`tint` [r, g, b] on the gain (fit_mouth.py; off unless named).
+`tint` [r, g, b] on the gain (fit_mouth.py; off unless named), tint 1, 0.75, 0.85; and for B2139 (3) the hollow's own
+colours times 0.55, 0.35, 0.45 (`hollowTint`) with its floor by the same. `st4.sh` fits T3 again first (the bytes must
+be T3's), then T4, then draws; `tlum.py` reads the tongue's px by the mask with the readers' lum weights.
+
+Where the eye stands by the man's own face (`viewang.py`, MEASURED Dec 6 2026 on Vince's pair a291090d over merge 31, at
+rest, the skin's points laid on the trace's with 0.0 mm left over): the view named seat stands 16.3 degrees to his
+right, front 35.8 to his left, left34 78.5 to his left with 244 of the piece's 549 rough points outside the picture,
+right34 9.2 to his right. So no still of the four stands at his right three-quarter, and left34 does not hold his
+mouth. `proof.mjs` and `trace30.mjs` now carry faceFront, faceLeft34, faceRight34 (13.3 degrees upright, the eye dSeat
+from `--faceAim`, turned by `--faceTurn`); `vface.sh` draws bar 1's rows with them; `q2.sh`, `q3.sh` are the queues as
+run; `probepx.py` lists a probe still's green px and in how many draws each stands; `fbsheet.py` makes the sheet.
 
 The paths inside these tools (/tmp/mi, /tmp/vin33, /tmp/wt26, /tmp/wtg30) are the trial machine's; they are kept as run.
