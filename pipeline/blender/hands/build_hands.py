@@ -553,25 +553,38 @@ def generate_textures(level):
     groove_all = np.maximum(seam_groove, placket_groove * 0.85)
     denim_lin *= (1.0 - 0.58 * groove_all[..., None])
 
-    # TWO THIN parallel rows of crisp orange-brown thread matching H3/H5 (rich ochre-brown #9e5218,
-    # thin ~0.8 mm thread with crisp edges + tiny dark needle trough so it NEVER reads as pink bands!)
+    # The cuff's stitch rows as the approved pictures have them (ruling B2479, 3). MEASURED on /tmp copies of H3 and
+    # H4, cuffs seen square-on: ONE row near the wrist's edge, 0.06 to 0.07 of the cuff's length in; TWIN rows near
+    # the seam at 0.745 to 0.76 and 0.89 to 0.905 of it (0.143 to 0.150 apart; H5's right cuff 0.155); each row 3 to
+    # 4 px wide on a cuff 147 to 153 px long (0.020 to 0.027); a stitch every 10 to 13 px along a row (0.068 to 0.088)
+    # with short gaps. The cuff's band is v 0.008 (the lip) to 0.192 (the seam). Before this the sheet held twin rows
+    # at both ends, 0.076 of the cuff apart and 0.010 wide, 136 stitches round with gaps of 0.38 of a stitch: half as
+    # far apart, half as wide and half as long. tests/hands.cuff-stitch.test.ts holds the rows.
     stitch_col = hex_to_linear_rgb("#9e5218")
     stitch_mask = np.zeros((res, res), dtype=np.float64)
     stitch_trough = np.zeros((res, res), dtype=np.float64)
-    dash_u = np.clip(0.5 + 4.5 * (0.62 - ((uu * 136.0) % 1.0)), 0.0, 1.0)
-    # Two thin parallel rows near wrist edge (v=0.022, 0.036) & near cuff seam (v=0.162, 0.176)
-    for sv in (0.022, 0.036, 0.162, 0.176):
-        band = np.exp(-((vv - sv) / 0.00105) ** 4)
-        trough = np.exp(-((vv - sv) / 0.0020) ** 2) * (1.0 - band)
+    STITCH_HALF = 0.00232        # a row's width at half its height is 1.824 of this: 0.0042 of v, 0.023 of the cuff
+    STITCH_TROUGH = 0.0044       # the needle's trough beside a row
+    STITCH_ROUND = 78.0          # stitches round the cuff (a whole number: the row meets itself at the sheet's edge);
+                                 # the sheet's u is 1.08 times as long on the cuff as its v, so one is 0.075 of the cuff
+    STITCH_ON = 0.80             # the share of a stitch's length that is thread
+    CUFF_LIP_V, CUFF_SEAM_V = 0.008, 0.192
+    cuff_at = lambda share: CUFF_LIP_V + share * (CUFF_SEAM_V - CUFF_LIP_V)
+    STITCH_ROWS_V = (cuff_at(0.065), cuff_at(0.752), cuff_at(0.898))
+    dash_u = np.clip(0.5 + 9.0 * (STITCH_ON - ((uu * STITCH_ROUND) % 1.0)), 0.0, 1.0)
+    for sv in STITCH_ROWS_V:
+        band = np.exp(-((vv - sv) / STITCH_HALF) ** 4)
+        trough = np.exp(-((vv - sv) / STITCH_TROUGH) ** 2) * (1.0 - band)
         stitch_mask = np.maximum(stitch_mask, band * dash_u)
         stitch_trough = np.maximum(stitch_trough, trough * 0.55)
 
-    # Fine vertical placket topstitching along the overlapping placket edge (u = 0.474 and 0.530)
-    dash_v = np.clip(0.5 + 4.5 * (0.62 - ((vv * 136.0) % 1.0)), 0.0, 1.0)
-    in_cuff_st = (vv >= 0.020) & (vv <= 0.179)
+    # The placket's topstitching along its overlapping edge (u = 0.474 and 0.530), the same thread, from the wrist's
+    # row to the far row of the seam's twins
+    dash_v = np.clip(0.5 + 9.0 * (STITCH_ON - ((vv * STITCH_ROUND / 1.08) % 1.0)), 0.0, 1.0)
+    in_cuff_st = (vv >= STITCH_ROWS_V[0]) & (vv <= STITCH_ROWS_V[2] + STITCH_HALF)
     for su in (0.474, 0.530):
-        band = np.exp(-((uu - su) / 0.00105) ** 4)
-        trough = np.exp(-((uu - su) / 0.0020) ** 2) * (1.0 - band)
+        band = np.exp(-((uu - su) / (STITCH_HALF / 1.08)) ** 4)
+        trough = np.exp(-((uu - su) / (STITCH_TROUGH / 1.08)) ** 2) * (1.0 - band)
         stitch_mask = np.maximum(stitch_mask, band * dash_v * in_cuff_st)
         stitch_trough = np.maximum(stitch_trough, trough * 0.55 * in_cuff_st)
 
