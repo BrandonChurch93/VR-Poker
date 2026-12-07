@@ -11,8 +11,8 @@
 //   - a label's picture stays the material's `map`. The parts without a picture read one texel of it whose
 //     neighbours are the same colour, and their corners' colour is divided by that texel's colour.
 // A see-through part (the wall of the glass) cannot share a material with the solid parts without changing how it
-// is drawn: it stays a shape of its own. A thing whose one solid shape has a picture of its own (a die) is left as
-// it is; one solid shape without a picture (the ball) takes the same one material as a join of one.
+// is drawn: it stays a shape of its own. One solid shape, with a picture of its own (a die) or without (the ball),
+// takes the same one material as a join of one, so that it can stand in the one still shape.
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
@@ -253,10 +253,10 @@ export const mergeThingForRough = (model: THREE.Group, table: RoughTable, cast: 
     const own = (m.material as THREE.MeshStandardMaterial).map;
     return !own || (own === map && !!m.geometry.attributes.uv);
   });
-  // Nothing solid and plain to join, or one shape with a picture of its own (a die): left as it is. One shape
-  // without a picture (the ball) is joined all the same, a join of one: it takes the plain material, its colour
-  // in its corners and its roughness in the table, so that it can stand in the one still shape (stillPartOf).
-  if (solid.length < 1 || (solid.length < 2 && map !== null)) return leave();
+  // Nothing solid and plain to join: left as it is. One shape is joined all the same, a join of one, without a
+  // picture (the ball) or with its own (a die; B930 (7) step B): it takes the one material, its colour in its
+  // corners and its roughness in the table, so that it can stand in the one still shape (stillPartOf).
+  if (solid.length < 1) return leave();
 
   const parts: THREE.BufferGeometry[] = [];
   const fail = (): RoughThingResult => {
@@ -531,6 +531,126 @@ export const makeShadowShape = (how: Exclude<OneShadowShape, "off">): ShadowShap
 };
 
 /**
+ * THE PICTURES OF THE ONE STILL SHAPE (the lead's B930 (7) step B, B1427 (3), B1521 (5)).
+ *
+ * The one still shape has one material. So that a thing with a picture can stand in it, the material reads two
+ * pictures of the shop's own and each corner says which of them its thing reads (`pictureAt`):
+ *   - the labels: four pictures of 256 x 160, one above the other in one array of pictures (a layer a label);
+ *   - the die's faces: one picture of 384 x 256;
+ *   - a thing without a picture reads neither: its corners' colour is taken as it is.
+ * Each is a copy of the picture's own texels, read the same way as the picture alone (sRGB, its edge repeated,
+ * smaller copies made by the card, the same anisotropy), and the thing's own uv are kept as they are. So the card
+ * reads the same texels at the same places as when the thing is drawn by itself, at the picture's edge too.
+ * (One sheet with the pictures side by side was tried first and was NOT the same: at a label's edge a smaller copy
+ * of a picture alone repeats that copy's own edge, and no margin on a sheet does; 428 pixels differed from the
+ * seat, by up to 24 levels.)
+ * Pictures with the same words (two bottles of the same whiskey) share one layer; every die shares the one picture
+ * of the faces. A label for which no layer is free, or a picture that is not of these sizes or not read this way,
+ * gets no place: its thing is drawn by itself, as before.
+ * Made only where there is a page with canvases: without one no thing has a picture. Rough tier only.
+ */
+export const STILL_SHEET = {
+  labels: { count: 4, width: 256, height: 160 },
+  faces: { width: 384, height: 256 },
+  anisotropy: 4,
+} as const;
+/** What a corner of a thing without a picture says in `pictureAt`; a label says its layer, a die STILL_SHEET.labels.count. */
+export const STILL_NO_PICTURE = -1;
+
+export interface StillSheet {
+  /** The labels, a layer a label. */
+  readonly labels: THREE.DataArrayTexture;
+  /** The die's faces. */
+  readonly faces: THREE.DataTexture;
+  /** What the corners of a thing with this picture say in `pictureAt`: copied in the first time it is asked for; null when it can have no place. */
+  placeOf(tex: THREE.Texture): number | null;
+  /** How many pictures are in: the labels' layers taken, and one more with the die's faces. */
+  used(): number;
+  dispose(): void;
+}
+
+/** What names a picture's texels: a label's words and how wide they were drawn, the die's faces, else the picture itself as it was last written. */
+const pictureKey = (tex: THREE.Texture): string => {
+  const label = tex.userData?.shopLabel;
+  if (label) return `label:${JSON.stringify(label)}:${String(tex.userData.lettersWide ?? 1)}`;
+  if (tex.userData?.shopDie === true) return "die";
+  return `picture:${tex.uuid}:${tex.version}`;
+};
+
+/** The pictures of the one still shape, or null where there is no page with canvases. */
+export const makeStillSheet = (): StillSheet | null => {
+  if (typeof document === "undefined") return null;
+  const { labels: L, faces: F } = STILL_SHEET;
+  const read = <T extends THREE.Texture>(tex: T, name: string): T => {
+    tex.name = name;
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.magFilter = THREE.LinearFilter;
+    tex.minFilter = THREE.LinearMipmapLinearFilter;
+    tex.generateMipmaps = true;
+    tex.anisotropy = STILL_SHEET.anisotropy;
+    tex.needsUpdate = true;
+    return tex;
+  };
+  const labels = read(new THREE.DataArrayTexture(new Uint8Array(L.width * L.height * 4 * L.count).fill(255), L.width, L.height, L.count), "shop.things.still.labels");
+  const faces = read(new THREE.DataTexture(new Uint8Array(F.width * F.height * 4).fill(255), F.width, F.height, THREE.RGBAFormat, THREE.UnsignedByteType), "shop.things.still.faces");
+  const places = new Map<string, number | null>();
+  let layers = 0;
+  let facesIn = false;
+  return {
+    labels,
+    faces,
+    placeOf(tex): number | null {
+      const key = pictureKey(tex);
+      const known = places.get(key);
+      if (known !== undefined) return known;
+      const none = (): null => {
+        places.set(key, null);
+        return null;
+      };
+      // Read as the shop's copies are read: the first uv, not moved or turned, sRGB, its edge repeated, smaller
+      // copies made, blended between texels and between copies, the same anisotropy.
+      const sameRead =
+        tex.channel === 0 && !tex.premultiplyAlpha && tex.offset.x === 0 && tex.offset.y === 0 && tex.repeat.x === 1 && tex.repeat.y === 1 && tex.rotation === 0 &&
+        tex.colorSpace === THREE.SRGBColorSpace && tex.wrapS === THREE.ClampToEdgeWrapping && tex.wrapT === THREE.ClampToEdgeWrapping &&
+        tex.generateMipmaps === true && tex.minFilter === THREE.LinearMipmapLinearFilter && tex.magFilter === THREE.LinearFilter && tex.anisotropy === STILL_SHEET.anisotropy;
+      if (!sameRead) return none();
+      const px = pixelsOf(tex);
+      if (!px) return none();
+      const isFaces = px.width === F.width && px.height === F.height;
+      const isLabel = px.width === L.width && px.height === L.height;
+      if (!(isFaces && !facesIn) && !(isLabel && layers < L.count)) return none();
+      // Every texel must be solid: a canvas keeps a see-through texel's colour times its alpha, the card does not.
+      for (let i = 3; i < px.data.length; i += 4) if (px.data[i] !== 255) return none();
+      const to = (isFaces ? faces.image.data : labels.image.data) as Uint8Array;
+      const first = isFaces ? 0 : layers * L.width * L.height * 4;
+      const wide = px.width * 4;
+      // The card's first row is the bottom one: a picture read upside down (a canvas's, flipY) is copied row for
+      // row from its last, one read as it lies from its first.
+      for (let y = 0; y < px.height; y++) {
+        const from = (tex.flipY ? px.height - 1 - y : y) * wide;
+        for (let x = 0; x < wide; x++) to[first + y * wide + x] = px.data[from + x];
+      }
+      const at = isFaces ? L.count : layers;
+      if (isFaces) {
+        facesIn = true;
+        faces.needsUpdate = true;
+      } else {
+        layers++;
+        labels.needsUpdate = true;
+      }
+      places.set(key, at);
+      return at;
+    },
+    used: () => layers + (facesIn ? 1 : 0),
+    dispose(): void {
+      labels.dispose();
+      faces.dispose();
+      places.clear();
+    },
+  };
+};
+
+/**
  * One shape drawn in the frame for all the bought things that rest and whose one material is the plain one (the
  * lead's B394, point 4, and B930, point 7): every such thing is one draw now, each with a material of its own that
  * has the same numbers and the same two pictures (no label), so the frame draws the same thing once for each.
@@ -565,13 +685,15 @@ export const STILL_SHAPE_ATTRIBUTES = ["position", "normal", "color", "uv", "uv1
 
 /**
  * The joined shape of a bought thing if it can stand in the one still shape, else null: made by
- * mergeThingForRough, its material the plain one (no label's picture, both pictures of roughness and metalness
- * this table's), every set of corners' numbers there, no moving corners, and it takes the lamp's shadow.
+ * mergeThingForRough, its material the one material (both pictures of roughness and metalness this table's; no
+ * picture, or with `sheet` a picture that has a place on it), every set of corners' numbers there, no moving
+ * corners, and it takes the lamp's shadow. With no sheet a thing with a picture is never held.
  */
-export const stillPartOf = (mesh: THREE.Mesh | null | undefined, table: RoughTable): THREE.Mesh | null => {
+export const stillPartOf = (mesh: THREE.Mesh | null | undefined, table: RoughTable, sheet: StillSheet | null = null): THREE.Mesh | null => {
   if (!mesh || Array.isArray(mesh.material)) return null;
   const mat = mesh.material as THREE.MeshStandardMaterial;
-  if (!mat.isMeshStandardMaterial || mat.name !== "shop.thing.rough" || mat.map !== null) return null;
+  if (!mat.isMeshStandardMaterial || mat.name !== "shop.thing.rough") return null;
+  if (mat.map !== null && !(sheet && sheet.placeOf(mat.map) !== null)) return null;
   if (mat.roughnessMap !== table.texture || mat.metalnessMap !== table.texture || !mat.vertexColors) return null;
   if (mat.transparent || mat.side !== THREE.FrontSide || mat.opacity !== 1 || mat.alphaTest > 0) return null;
   const g = mesh.geometry;
@@ -605,9 +727,10 @@ export const STILL_MATRIX_TEXELS = 11;
  * stereo in a single pass, which this page does not ask for) it would hold one eye's matrices for both; a test in
  * tests/shop.onestill.test.ts fails if the page asks for that while the setting is "own".
  */
-export const makeStillShape = (table: RoughTable, cast: boolean): StillShape => {
-  // The numbers of mergeThingForRough's material, with no picture.
-  const material = new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: 1, metalness: 1, roughnessMap: table.texture, metalnessMap: table.texture, map: null });
+export const makeStillShape = (table: RoughTable, cast: boolean, sheet: StillSheet | null = null): StillShape => {
+  // The numbers of mergeThingForRough's material; its picture is the die's faces where there are the shop's
+  // pictures (STILL_SHEET; the labels are read beside it, below), else none.
+  const material = new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: 1, metalness: 1, roughnessMap: table.texture, metalnessMap: table.texture, map: sheet ? sheet.faces : null });
   material.name = "shop.things.still";
   const mesh = new THREE.Mesh(new THREE.BufferGeometry(), material);
   mesh.name = STILL_SHAPE_NAME;
@@ -615,6 +738,7 @@ export const makeStillShape = (table: RoughTable, cast: boolean): StillShape => 
   mesh.receiveShadow = true;
   mesh.visible = false;
   mesh.matrixAutoUpdate = false;
+  mesh.userData.sheet = sheet;
   let things = 0;
   let corners = 0;
   let triangles = 0;
@@ -640,8 +764,24 @@ export const makeStillShape = (table: RoughTable, cast: boolean): StillShape => 
       .replace("#include <begin_vertex>", chunk.begin_vertex.replace(/vec3\( position \)/g, "vec3( ownPosition )"))
       .replace("#include <project_vertex>", chunk.project_vertex.replace(/modelViewMatrix/g, "stillModelView"))
       .replace("#include <worldpos_vertex>", chunk.worldpos_vertex.replace(/modelMatrix/g, "stillModel"));
+    if (!sheet) return;
+    // Which picture a corner's thing reads. Both pictures are read at every pixel, with the thing's own uv, and the
+    // one its thing reads is taken: a label's layer, the die's faces, or neither (white, the colour as it is).
+    shader.uniforms.stillLabels = { value: sheet.labels };
+    shader.vertexShader = shader.vertexShader
+      .replace("void main() {", "attribute float pictureAt;\nflat varying float vPictureAt;\nvoid main() {\n\tvPictureAt = pictureAt;");
+    shader.fragmentShader = shader.fragmentShader
+      .replace("void main() {", "uniform highp sampler2DArray stillLabels;\nflat varying float vPictureAt;\nvoid main() {")
+      .replace(
+        "#include <map_fragment>",
+        `#ifdef USE_MAP
+	vec4 stillFaces = texture2D( map, vMapUv );
+	vec4 stillLabel = texture( stillLabels, vec3( vMapUv, max( vPictureAt, 0.0 ) ) );
+	diffuseColor *= vPictureAt < -0.5 ? vec4( 1.0 ) : vPictureAt > ${(STILL_SHEET.labels.count - 0.5).toFixed(1)} ? stillFaces : stillLabel;
+#endif`,
+      );
   };
-  material.customProgramCacheKey = (): string => "shop.things.still.own";
+  material.customProgramCacheKey = (): string => (sheet ? "shop.things.still.own.sheet" : "shop.things.still.own");
   mesh.onBeforeRender = (_renderer, _scene, camera): void => {
     const tex = matrices.value;
     if (!tex) return;
@@ -683,6 +823,7 @@ export const makeStillShape = (table: RoughTable, cast: boolean): StillShape => 
       const ownPosition = new Float32Array(nc * 3);
       const ownNormal = new Float32Array(nc * 3);
       const thingAt = new Float32Array(nc);
+      const pictureAt = sheet ? new Float32Array(nc) : null;
       let row = 0;
       const box = new THREE.Box3();
       let at = 0;
@@ -695,6 +836,9 @@ export const makeStillShape = (table: RoughTable, cast: boolean): StillShape => 
         const u0 = from.attributes.uv;
         const u1 = from.attributes.uv1;
         const n = pos.count;
+        // With the shop's pictures: which of them the thing reads.
+        const own = (part.material as THREE.MeshStandardMaterial).map;
+        const place = sheet && own ? (sheet.placeOf(own) ?? STILL_NO_PICTURE) : STILL_NO_PICTURE;
         turn.getNormalMatrix(matrix);
         for (let i = 0; i < n; i++) {
           v.fromBufferAttribute(pos, i).applyMatrix4(matrix);
@@ -711,6 +855,7 @@ export const makeStillShape = (table: RoughTable, cast: boolean): StillShape => 
           colour[(at + i) * 3 + 2] = col.getZ(i);
           uv[(at + i) * 2] = u0.getX(i);
           uv[(at + i) * 2 + 1] = u0.getY(i);
+          if (pictureAt) pictureAt[at + i] = place;
           uv1[(at + i) * 2] = u1.getX(i);
           uv1[(at + i) * 2 + 1] = u1.getY(i);
           ownPosition[(at + i) * 3] = pos.getX(i);
@@ -742,6 +887,7 @@ export const makeStillShape = (table: RoughTable, cast: boolean): StillShape => 
       g.setAttribute("ownPosition", new THREE.BufferAttribute(ownPosition, 3));
       g.setAttribute("ownNormal", new THREE.BufferAttribute(ownNormal, 3));
       g.setAttribute("thingAt", new THREE.BufferAttribute(thingAt, 1));
+      if (pictureAt) g.setAttribute("pictureAt", new THREE.BufferAttribute(pictureAt, 1));
       held = parts.map((p) => p.part);
       matrices.value?.dispose();
       const rows = Math.max(1, parts.length);

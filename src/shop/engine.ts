@@ -136,6 +136,10 @@ export class ShopEngine {
   private readonly fullAt = new Map<ShopItemId, number>();
   /** Every order the guard dropped tonight, in order, with the tick (B907, 2a). Read by tests and counts. */
   readonly fullOrders: { readonly orderId: string; readonly uid: string; readonly itemId: ShopItemId; readonly tick: number }[] = [];
+  /** The tick an order of a thing last left the queue for want of dollars, with no order of it made since (B1537, 3: NO MONEY). */
+  private readonly shortAt = new Map<ShopItemId, number>();
+  /** Every order that left the queue tonight for want of dollars, in order, with the tick (B1537, 3). Read by tests and counts. */
+  readonly shortOrders: { readonly orderId: string; readonly uid: string; readonly itemId: ShopItemId; readonly tick: number }[] = [];
   /** The flare as the world is told of it: kept past its burning until its smoke has cleared (src/shop/flare.ts). */
   /** The take-off (src/shop/takeoff.ts; B930, 2): the thing named for Sal's hand, written to world.shop.takeOff. */
   readonly takeOff: TakeOffState = createTakeOffState();
@@ -308,14 +312,17 @@ export class ShopEngine {
       tick,
       this.config,
     );
-    if (order) this.fullAt.delete(order.itemId);
+    if (order) {
+      this.fullAt.delete(order.itemId);
+      this.shortAt.delete(order.itemId);
+    }
     return { menu: menuRes, payment, order };
   }
 
   /** What the BUY plate of a thing's page says on this tick (src/shop/plate.ts; B907, 3). */
   plate(itemId: ShopItemId): ShopPlate {
     const orders = this.buying.queue.reduce((n, o) => n + (o.itemId === itemId && o.phase !== "delivered" ? 1 : 0), 0);
-    return plateOf(orders, this.fullAt.get(itemId) ?? null, this.tick, secondsToTicks(SHOP_FULL_PLATE_SECONDS, this.config));
+    return plateOf(orders, this.fullAt.get(itemId) ?? null, this.tick, secondsToTicks(SHOP_FULL_PLATE_SECONDS, this.config), this.shortAt.get(itemId) ?? null);
   }
 
   /** Convenience for scripted `shop.buy:<itemId>` presses: opens detail view and taps Buy. */
@@ -387,6 +394,11 @@ export class ShopEngine {
     for (const f of serve.full ?? []) {
       this.fullAt.set(f.itemId, this.tick);
       this.fullOrders.push({ ...f, tick: this.tick });
+    }
+    // The orders that left for want of dollars on this tick: each thing's plate says NO MONEY from now (B1537, 3).
+    for (const f of serve.short ?? []) {
+      this.shortAt.set(f.itemId, this.tick);
+      this.shortOrders.push({ ...f, tick: this.tick });
     }
     for (const eventName of serve.events) {
       // buy.clippers triggers G5.m01 which requires sal=bald (addendum 001 §6).
@@ -612,6 +624,8 @@ export class ShopEngine {
     this.lastBuyShortTick = null;
     this.fullAt.clear();
     this.fullOrders.length = 0;
+    this.shortAt.clear();
+    this.shortOrders.length = 0;
     Object.assign(this.takeOff, createTakeOffState());
     this.takeOffLog.length = 0;
     resetRecoveryForNewNight(this.recovery);
@@ -714,6 +728,8 @@ export class ShopEngine {
     this.lastBuyShortTick = null;
     this.fullAt.clear();
     this.fullOrders.length = 0;
+    this.shortAt.clear();
+    this.shortOrders.length = 0;
     Object.assign(this.takeOff, createTakeOffState());
     this.takeOffLog.length = 0;
 
@@ -777,6 +793,8 @@ export class ShopEngine {
     // The orders the guard dropped, each kept while its thing's plate says TABLE'S FULL (B930, 3; src/shop/plate.ts).
     const fullTicks = secondsToTicks(SHOP_FULL_PLATE_SECONDS, this.config);
     world.shop.full = [...this.fullAt].filter(([, tick]) => this.tick >= tick && this.tick - tick < fullTicks).map(([item, tick]) => ({ item, tick }));
+    // The orders that left for want of dollars, each kept while its thing's plate says NO MONEY (B1537, 3).
+    world.shop.short = [...this.shortAt].filter(([, tick]) => this.tick >= tick && this.tick - tick < fullTicks).map(([item, tick]) => ({ item, tick }));
     world.shop.takeOff = this.takeOff.field ? { thing: this.takeOff.field.thing, since: this.takeOff.field.since } : null;
     world.shop.made = this.made.splice(0, this.made.length);
     world.shop.temper = {
@@ -866,6 +884,8 @@ export class ShopEngine {
       limitTicks: secondsToTicks(SHOP_WAIT_LIMIT_SECONDS, this.config),
       list: this.roomThings,
       mayTakeOff: this.mayTakeOff,
+      // B1470 (2a): asked only while a thing is named for this order and Sal has not touched it.
+      roomWithoutIt: running !== null && next !== null && next.orderId === this.takeOff.forOrder && this.tick - running.since < TAKE_OFF.touchTicks && !this.capOf(next.itemId).waits,
     });
     if (did !== "none" && did !== "runs") this.takeOffLog.push({ tick: this.tick, did, thing: (running ?? this.takeOff.field)?.thing ?? null, orderId: next?.orderId ?? null });
   }

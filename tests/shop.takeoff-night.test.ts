@@ -41,6 +41,7 @@ import { stillInputs } from "../src/core/world";
 import { SHOP_ITEMS } from "../src/shop/catalog";
 import { TAKE_OFF, takeOffChoices, takeOffSet } from "../src/shop/takeoff";
 import { readTheList } from "../src/sound/testing/listread";
+import { readStands } from "./shop.stand-helper";
 
 const SEED = 2;
 const EVERY = 300;
@@ -98,9 +99,11 @@ const playNight = (seed: number, to: number) => {
   let named = "";
   let logRead = 0;
   let tick = 0;
+  const stands = readStands(shop);
   while (tick < to && !world.game.over) {
     night.engine.step(1);
     tick = world.tick - night.startTick;
+    stands.after(tick);
     for (const o of shop.buying.queue) {
       let row = orders.get(o.orderId);
       if (!row) { row = { orderId: o.orderId, item: o.itemId, price: o.paidDollars, from: tick, lastPhase: o.phase, left: null, served: false, how: "" }; orders.set(o.orderId, row); }
@@ -157,7 +160,7 @@ const playNight = (seed: number, to: number) => {
       expect(ruleAsks, `tick ${tick}: asks of the cap for ${things.length} things that may go`).toBeLessThan(2 * Math.max(1, things.length));
     }
   }
-  return { tick, over: world.game.over, orders, namings, firsts, done: shop.takeOffLog.filter((l) => l.did === "done"), startTick: night.startTick };
+  return { tick, over: world.game.over, orders, namings, firsts, done: shop.takeOffLog.filter((l) => l.did === "done"), startTick: night.startTick, stand: stands.say(`seed ${seed}'s night to tick ${to}, the head looking round, a stand-in table (tests/shop.takeoff-night.test.ts)`) };
 };
 type TakeOffRow = Parameters<typeof takeOffChoices>[0] extends readonly (infer T)[] | null | undefined ? T : never;
 
@@ -196,7 +199,8 @@ describe("the ten nights, the head looking round, a stand-in table (B1094, 2 and
   for (const seed of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
     it(`seed ${seed}'s night to its end: every order that leaves the line unserved raises buy.short on that tick, or was dropped by the guard, or left as the night ended; for every order with a take-off the rule's set is no larger than oldest first's run and no smaller than the fewest by trying every set; no thing is named for an order the dollars do not cover, and none is taken off for an order then unserved`, () => {
       expect(said, "list read").toMatch(/THE LIST READ/);
-      const { tick, over, orders, namings, firsts, done, startTick } = playNight(seed, NIGHT_BOUND);
+      const { tick, over, orders, namings, firsts, done, startTick, stand } = playNight(seed, NIGHT_BOUND);
+      console.log(stand);
       expect(over, `the night ends before tick ${NIGHT_BOUND} (it stood at ${tick})`).toBe(true);
       const unserved = [...orders.values()].filter((o) => o.left !== null && !o.served);
       // (c)

@@ -4,7 +4,7 @@
 // $0 bankroll boundary, buying all 18 catalog items, save/reload cycles, GPU disposal, and bit-exact
 // determinism across two independent runs of the same event stream.
 import * as THREE from "three";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { config } from "../src/core/config";
 import { createEngine, stillSource } from "../src/core/engine";
 import { loadMemory, saveMemory, STORAGE_KEY, type Store } from "../src/core/storage";
@@ -20,6 +20,7 @@ import {
   type World,
 } from "../src/core/world";
 import { restPose } from "../src/hands/poses";
+import { readTheList } from "../src/sound/testing/listread";
 import { TABLE } from "../src/scenes/table/layout";
 import {
   createShopEngine,
@@ -38,6 +39,7 @@ import {
 } from "../src/shop";
 import { buildShopScene as buildShopSceneAlone } from "../src/shop/draw3d";
 import { MAX_DRAWN_THINGS } from "../src/shop/things";
+import { readStands } from "./shop.stand-helper";
 import { drawnCountOf, withTable } from "./shop.things-helper";
 
 // The scene is given the things of world.shop.bought before each draw, as the table's system gives them in the
@@ -430,6 +432,8 @@ const startLiveSession = (opts: {
     let handEndedThisTick = false;
 
     const maxTicks = 120_000;
+    // The longest total stand of an order on this night (B1650, 4): read and printed, no number set on it.
+    const stands = readStands(set.shop.engine());
     for (let t = 0; t < maxTicks && !engine.world.game.over; t++) {
       const viewBefore = engine.world.game.view;
 
@@ -468,6 +472,7 @@ const startLiveSession = (opts: {
       }
 
       engine.step(1);
+      stands.after(engine.world.tick);
 
       handEndedThisTick = false;
       // Process happenings for exact conservation accounting
@@ -564,6 +569,8 @@ const startLiveSession = (opts: {
     expect(set.shop.engine().buying.queue.filter((o) => !o.paid)).toHaveLength(0);
     expect(engine.world.shop.bought.length).toBe(boughtAtOver);
 
+    console.log(stands.say(`night ${n + 1} of the three, seed ${seed} (tests/shop.economy-stress.test.ts)`));
+
     // Save memory to persistent store (simulating browser save/reload cycle across nights)
     const savedOk = saveMemory("autopilot", store, engine.world.talk.memory);
     expect(savedOk).toBe(true);
@@ -620,6 +627,13 @@ const startLiveSession = (opts: {
 // ---------------------------------------------------------------------------
 
 describe("Shop Pass 18: multi-night economy, mid-hand deferral, 3D prop integrity & determinism stress", () => {
+  // The nights of this file are the page's nights: the sound's list is read before the first of them (the lead's
+  // rulings B813 and B1635 (2)), so a line with a voice file lasts its file's length and not its silent length.
+  beforeAll(async () => {
+    const read = await readTheList();
+    console.log(`list read: ${read.said}`);
+  });
+
   const originalDocument = (globalThis as { document?: unknown }).document;
 
   beforeEach(() => {

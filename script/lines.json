@@ -12548,7 +12548,8 @@
   "spoken": "",
   "detail": "the kid has started a story",
   "trailer": false,
-  "optional": false
+  "optional": false,
+  "to": "Donnie"
  },
  {
   "id": "F1.28",

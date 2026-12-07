@@ -19,12 +19,14 @@ import { DEAL_GAP_SECONDS, beginShowTurn, cardId, cardsAt, cardsOf, dealCard, de
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
 import { poseOf } from "../sal/puppet/pose";
 import { breakRoll, bringStacks, potOf, potTo, pushToPot, stacksWorth, takeWhereItLies, toPot } from "./money";
-import { FAN_ID, bringBackStrays, carry, heldPoseOf, gripPointOf, gripPoseOf, hold, pastTheLine, pushWith, readKnock, release, knockAt, throwOf } from "./queries";
+import { FAN_ID, bringBackStrays, carry, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, release, knockAt, throwOf } from "./queries";
+import { sendRefusedHome, stepGoWays, stepLetGoRest } from "./letgo";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
 import { handsTuning } from "../../hands/tuning";
 import { setTable } from "./setup";
 import { stepLiquids } from "./glass";
 import { stepBought } from "./bought";
+import { stepTakenOff } from "./takeoff";
 import { forgetSteps, stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
 
 export * from "./layout";
@@ -37,6 +39,9 @@ export * from "./setup";
 export * from "./glass";
 export * from "./landing";
 export * from "./bought";
+export * from "./letgo";
+export * from "./ahead";
+export * from "./takeoff";
 
 type Clock = Ctx["clock"];
 
@@ -168,6 +173,13 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
       if (keys && keys.heldBy === null && !pastTheLine(things, "You").keys) toPot(things, keys, tick, clock);
       break;
     }
+    case "move_refused":
+      // The roll or the keys he put past his line and the game did not take (B1370, 1) go home by the slide
+      // (letgo.ts). Too few stacks for the move is not that: they stay there and it is still his turn.
+      // Keys that are the middle's (staked and taken, or lost) are not his to take home.
+      if (e.tried === "stake_keys" && view?.player.hasKeys !== false) sendRefusedHome(things, "keys");
+      if (e.tried === "push_stacks" && e.reason !== "too_few") sendRefusedHome(things, "roll");
+      break;
     default:
       break;
   }
@@ -273,6 +285,8 @@ export const system: System = {
     // The shop's serve of the tick before (the shop steps after the things too): a bought thing is made
     // when it begins to slide, and what the shop sent away is taken away (bought.ts; ruling B357).
     stepBought(world, safeTick, clock);
+    // The thing the shop named for Sal to take off the table by hand (takeoff.ts; B930, 2): his from the touch, before the hands of this tick.
+    stepTakenOff(things, world.shop?.takeOff, safeTick);
     // Whose hand moves what began its way on this tick, and what his action was (B528): handsteps.ts.
     stampMen(things.list, world.men, safeTick, clock.tickHz, clock.tickHz / clock.puppetStepHz);
 
@@ -314,6 +328,7 @@ export const system: System = {
 
     // 3 and 4. Paths, then the free things.
     stepPaths(things, safeTick);
+    stepGoWays(things);
     // A man's body steps on the ticks that are whole puppet steps from his action's start (src/scenes/men/drawn.ts).
     // This step makes the state of `safeTick + 1`, which is the tick it is drawn at.
     const perStep = clock.tickHz / clock.puppetStepHz;
@@ -326,6 +341,8 @@ export const system: System = {
       perStep,
     );
     stepFreeThings(things, clock, safeTick);
+    // What the player let go and has come to lie where it may not stay goes on to its home (letgo.ts; B1295, 3).
+    stepLetGoRest(things, homeOf);
 
     // 5. Liquids and strays.
     stepLiquids(things);

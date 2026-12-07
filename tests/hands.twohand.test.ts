@@ -106,6 +106,9 @@ const directSource = (fn: (tick: number) => { left: HandInput; right: HandInput;
 const topChipStackId = (world: Readonly<World>): string =>
   [...tablePort.playerMoney(world)].sort((a, b) => b.p[1] - a.p[1])[0]!.id;
 
+/** Where the loose card of the first row is laid: on the felt, on no other thing. */
+const LOOSE_AT: [number, number] = [-0.085, 0.31];
+
 describe("Simultaneous same-prop contention", () => {
   it("grants at most one owner when both hands pinch the exact same chip stack, fan, house card, or loose card on the same tick", () => {
     const cases = ["chip", "fan", "house_card", "loose_card"] as const;
@@ -130,12 +133,17 @@ describe("Simultaneous same-prop contention", () => {
       } else if (kind === "house_card") {
         targetId = "house_card";
       } else {
-        // Place one player card loose on the felt at a clear spot in front of the player
+        // Place one player card loose on the felt at a clear spot in front of the player. (The spot was (0.02, 0.30),
+        // which lies on the house card, 0.19 by 0.125 m at (0.055, 0.290). MEASURED on the table's 3b5b7123, by which
+        // no thing ends on the house card: the card slid off it at 0.3 m/s, 82.5 mm in the 18 ticks before the
+        // pinch, the left hand closed on the house card and the right on nothing. LOOSE_AT is clear of the house
+        // card by 13 mm, of the ashtray by 15 mm, of his row by 19 mm and of his roll by 28 mm, and the row below
+        // reads that the card has not moved when the hands close.)
         const card = engine.world.things.list.find((t) => t.kind === "card" && t.data.seat === "You")!;
         card.data.spot = "loose";
         card.heldBy = null;
         card.where = "table";
-        card.p = [0.02, TABLE.feltY + 0.0005, 0.30];
+        card.p = [LOOSE_AT[0], TABLE.feltY + 0.0005, LOOSE_AT[1]];
         card.q = [0, 0, 0, 1];
         card.v = [0, 0, 0];
         card.w = [0, 0, 0];
@@ -158,6 +166,11 @@ describe("Simultaneous same-prop contention", () => {
       engine.step(8);
       expect(engine.world.hands.left.holds).toBeNull();
       expect(engine.world.hands.right.holds).toBeNull();
+      if (kind === "loose_card") {
+        // the thing both hands close on is where it was laid: the open hands' coming down has not moved it
+        const lies = engine.world.things.list.find((t) => t.id === targetId)!;
+        expect(Math.hypot(lies.p[0] - LOOSE_AT[0], lies.p[2] - LOOSE_AT[1]), "the loose card lies where it was laid when the hands close").toBeLessThan(0.0005);
+      }
 
       // Exact same tick: both hands pinch closed simultaneously on the exact same prop
       leftIn = toHandInput({ ...leftGrasp, pinch: 1, curl: CURLS.pinchRest });

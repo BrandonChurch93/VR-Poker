@@ -20,6 +20,11 @@
 // as for any order. The price is not set aside: dollars that go between the naming and the reach are not held.
 // WHICH THING: the oldest bought thing on the table for which the table's `mayTakeOff(list, thing)` is true (the
 // table's own function says no for a thing with a card or a stack on it). None passes: nothing is named.
+// A PIECE IN A HAND (the lead's B1470, 2c): a thing of an order of which one piece is in a hand (a dart of three,
+// one of them held) does not go while another thing can: it stands behind every other thing in the order they
+// are asked about, whatever its age, and goes only when the others gone do not make the room.
+// A THING HANDED OVER LATER (B1470, 2b) goes only when the older ones gone do not make the room: that is the
+// order below, oldest first until there is room; tests/shop.takeoff.test.ts holds it over 67 rooms.
 //
 // THE ROOM CAN BE MADE (B930's point i, as restated by the lead's ruling B1029, 3). An order of several things may
 // need several things off the felt, and with only one of them gone the cap may still answer "waits, floor": three
@@ -39,6 +44,11 @@
 //   + touchTicks  Sal's hand is on the thing. Before this tick the player's hands may take the thing: on the tick
 //                 it is held, or is no longer on the table, the field goes to null and no thing is named again
 //                 for againAfterTicks. From this tick on the thing is Sal's.
+//                 CALLED OFF (the lead's B1470, 2a): before this tick, on the first tick the cap has room for the
+//                 order with the named thing still standing (the head turned and the floor can send an order
+//                 away), the field goes to null and the order may begin on that tick: a thing does not leave for
+//                 nothing. MEASURED before the rule on the night of eight: the lighter named on the tick the head
+//                 began to turn, the floor then sent the whiskey bottle away, and the lighter left all the same.
 //   + liftTicks   the thing does not move before this.
 //   + awayTicks   the thing is out of the room (the table's row says "away").
 //   + restTicks   Sal's hand is at rest. The field goes to null on this tick if the thing is away, and the order
@@ -117,6 +127,11 @@ export interface TakeOffAsk<T extends TakeOffThing = TakeOffThing> {
   readonly list: readonly T[] | null;
   /** The table's function, or null while there is none: then nothing is ever named. */
   readonly mayTakeOff: MayTakeOff<T> | null;
+  /**
+   * While a thing is named and Sal has not touched it: the cap, asked on this tick for the first order with the
+   * named thing still standing, no longer waits (B1470, 2a). True: the naming is called off. Not given: false.
+   */
+  readonly roomWithoutIt?: boolean;
 }
 
 const orderNumber = (uid: unknown): number => {
@@ -137,17 +152,39 @@ const oldestFirst = <T extends TakeOffThing>(list: readonly T[] | null | undefin
   return rows;
 };
 
-/** The thing to name: the oldest bought thing on the table the table says yes for, or null. Reads only. */
+/** The orders of which a piece is in a hand (B1470, 2c): the player's or a man's, as `held` reads it. */
+const ordersInAHand = (list: readonly TakeOffThing[]): Set<string> => {
+  const orders = new Set<string>();
+  for (const t of list) if (t && typeof t === "object" && held(t) && t.data && typeof t.data === "object" && typeof t.data.bought === "string") orders.add(t.data.bought);
+  return orders;
+};
+
+/**
+ * The things in the order they may go (B1470, 2c): the oldest first; a thing of an order of which a piece is in a
+ * hand stands behind every other thing, the oldest of those first. With no piece of any order in a hand: by age.
+ */
+const inOrderToGo = <T extends TakeOffThing>(list: readonly T[]): T[] => {
+  const rows = oldestFirst(list);
+  const inHand = ordersInAHand(list);
+  if (inHand.size === 0) return rows;
+  const piece = (t: T): boolean => inHand.has(t.data?.bought as string);
+  return [...rows.filter((t) => !piece(t)), ...rows.filter(piece)];
+};
+
+/** The thing to name: the first, in the order they may go, the table says yes for, or null. Reads only. */
 export const takeOffChoice = <T extends TakeOffThing>(list: readonly T[] | null | undefined, mayTakeOff: MayTakeOff<T> | null): T | null => {
   if (!Array.isArray(list) || !mayTakeOff) return null;
-  for (const t of oldestFirst(list)) if (mayTakeOff(list as readonly T[], t) === true) return t;
+  for (const t of inOrderToGo(list as readonly T[])) if (mayTakeOff(list as readonly T[], t) === true) return t;
   return null;
 };
 
-/** Every bought thing on the table the table says yes for, the oldest first. Reads only. */
+/**
+ * Every bought thing on the table the table says yes for, the oldest first; the things of an order of which a
+ * piece is in a hand last (B1470, 2c). Reads only.
+ */
 export const takeOffChoices = <T extends TakeOffThing>(list: readonly T[] | null | undefined, mayTakeOff: MayTakeOff<T> | null): T[] => {
   if (!Array.isArray(list) || !mayTakeOff) return [];
-  return oldestFirst(list).filter((t) => mayTakeOff(list as readonly T[], t) === true);
+  return inOrderToGo(list as readonly T[]).filter((t) => mayTakeOff(list as readonly T[], t) === true);
 };
 
 /**
@@ -179,7 +216,7 @@ export const takeOffsNeeded = <T extends TakeOffThing>(things: readonly T[], cap
   takeOffSet(things, cap, capWithout).length;
 
 /** What a tick's step did, for the tests and the counts. */
-export type TakeOffStep = "none" | "named" | "runs" | "taken_by_player" | "order_left" | "done" | "gave_up";
+export type TakeOffStep = "none" | "named" | "runs" | "taken_by_player" | "order_left" | "called_off" | "done" | "gave_up";
 
 /**
  * One tick of the take-off. Called before the serve's step of the same tick: on the tick the field goes to null
@@ -205,6 +242,11 @@ export const stepTakeOff = <T extends TakeOffThing>(state: TakeOffState, ask: Ta
       if (!ask.first || ask.first.orderId !== state.forOrder) {
         end();
         return "order_left";
+      }
+      // The cap has room for the order without this thing (B1470, 2a): it stands, and the order may begin now.
+      if (ask.roomWithoutIt === true) {
+        end();
+        return "called_off";
       }
       return "runs";
     }

@@ -104,9 +104,30 @@ const HELD: readonly Man[] = ["Vince", "Donnie"];
 /** How far from its pin a held man's largest turn may read, radians (B1213 (2); 0.005 by B1268 (3)). */
 const PIN_WIDTH_RAD = 0.005;
 /** What the two held men read today, radians, seeds 2 / 1987 / 3 (B734 (2)). */
+// Three pins counted again by the joiner on batch (a)'s last tree (the lead's B1651 (2), B1657 (1)), the bar's
+// line above untouched (0.30 rad; the width 0.005 rad):
+//   seed 3 Vince 0.2325 -> 0.2400 (tick 92,852, idle); seed 1987 Donnie 0.26 -> 0.2396 (tick 109,720, idle);
+//   seed 3 Donnie 0.251 -> 0.2321 (tick 5,940, fix his hair).
+// Movers, from the joiner's readings along the batch: seed 3 Vince first read 0.2207 at tick 67,972 on 18b03ffa,
+// moved by the shop's 5e2c4150 (seed 3's night ends on 96,388 where 96,524 stood); then the heads' 07542430 (the
+// own-line look, B1580 (5)) moved four of the six on f60485f0 (seed 1987 Vince 0.2284, seed 1987 Donnie 0.2307,
+// seed 3 Vince 0.2400, seed 3 Donnie 0.2401 on c20dfe08), and its mend 3868d8ba (that look held 1.2 s at the
+// least) with merge 26's heads gives the three above; seed 1987 Vince reads 0.2331, inside its pin's width again.
+// One pin counted again by the joiner on the sequence after batch (a) (next18; the lead's B1791 (2), B1822), the
+// bar's line above untouched (0.30 rad; the width 0.005 rad):
+//   seed 2 Donnie 0.2599 -> 0.2425 (tick 44,756, lean back, a cut).
+// Mover: the faces' merge 29 d6f74a66 (the upward head of d51b6f16 and the downward head's cap of 580c97f2 and
+// d6f74a66), MEASURED by the faces' owner on merge 29 + 83d52402 and by the joiner on the sequence's tip.
+// One pin counted again by the joiner on next19 (the lead's B1947 (2)), the bar's line above untouched (0.30 rad;
+// the width 0.005 rad):
+//   seed 2 Donnie 0.2425 (tick 44,756, lean back, a cut) -> 0.2342 (tick 44,752, lean back).
+// Mover: the faces' merge 31 b09bcdfe (the seat's 55 degree head-turn cap of 084d951a), MEASURED by the joiner by
+// halving, the file alone each time: f69fedc0 (before merge 31) reads 0.2425 at tick 44,756; 42f57091 (merge 31)
+// reads 0.2342 at tick 44,752; the faces' mend 097850ad (the cap eased from 48 to 68 degrees) leaves it at 0.2342
+// (f93c361c). The other five read their pins there (Vince 0.2437 / 0.2331 / 0.2400, Donnie 0.2396 / 0.2321).
 const TODAY: Record<"Vince" | "Donnie", Record<number, number>> = {
-  Vince: { 2: 0.2431, 1987: 0.2341, 3: 0.2325 },
-  Donnie: { 2: 0.2599, 1987: 0.26, 3: 0.251 },
+  Vince: { 2: 0.2431, 1987: 0.2341, 3: 0.24 },
+  Donnie: { 2: 0.2342, 1987: 0.2396, 3: 0.2321 },
 };
 
 const k = config.clock.tickHz / config.clock.puppetStepHz;

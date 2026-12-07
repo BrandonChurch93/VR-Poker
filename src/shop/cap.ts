@@ -6,8 +6,9 @@
 // order waits where it is, under the table and out of sight, until one may.
 //
 // A wait has an end (the guard, the lead's ruling B907, 2a; SHOP_WAIT_LIMIT_SECONDS below). Its clock counts the
-// ticks in which the order is itself first in line: from the press, less the ticks it stood behind an earlier
-// order still in the queue or behind a take-off for another order (the lead's ruling B993, 3). An order not paid
+// ticks in which the order is itself first in line and Sal is free to serve it: from the press, less the ticks it
+// stood behind an earlier order still in the queue or behind a take-off for another order (the lead's ruling
+// B993, 3), and less the ticks a level-1 line was said or Sal dealt (the lead's ruling B1650, 4). An order not paid
 // for, for which there is still no room 30 s on that clock, leaves the queue; nothing is taken, the orders behind
 // it go on (each with its own 30 s from there), and its plate on the card says TABLE'S FULL for 3 s
 // (src/shop/plate.ts). An order that was paid for and then held (the head turned back in the one tick the game
@@ -46,10 +47,11 @@ export const capSees = (head: { p: readonly number[]; q: readonly number[] } | n
 };
 
 /**
- * THE GUARD ON A WAIT (the lead's ruling B907, 2a): no order waits FIRST IN LINE over this long. Counted from the
- * press, less the ticks the order stood behind an earlier order still in the queue or behind a take-off for
- * another order (the lead's ruling B993, 3; `guardClockTicks` in src/shop/buying.ts): the guard is for a night
- * that jams, not for a line the game itself is working through.
+ * THE GUARD ON A WAIT (the lead's ruling B907, 2a): no order waits FIRST IN LINE, WITH SAL FREE TO SERVE IT, over
+ * this long. Counted from the press, less the ticks the order stood behind an earlier order still in the queue or
+ * behind a take-off for another order (the lead's ruling B993, 3), and less the ticks a level-1 line was being
+ * said or Sal dealt (the lead's ruling B1650, 4; `guardClockTicks` in src/shop/buying.ts): the guard is for a
+ * night that jams, not for a line the game itself is working through, nor for a wait Sal could not have ended.
  * An order not paid for that the cap still holds this long on that clock leaves the queue: nothing is taken,
  * the orders behind it go on, and its plate on the card says TABLE'S FULL for SHOP_FULL_PLATE_SECONDS.
  * An order paid for and then held (the head turned back as the money was taken) is served this long on that

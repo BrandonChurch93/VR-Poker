@@ -1,0 +1,428 @@
+{
+ "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz",
+ "models": [
+  "small.en",
+  "medium.en"
+ ],
+ "rule": "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT",
+ "toleranceSeconds": 0.1,
+ "rows": {
+  "D1.07": {
+   "sha256": "0be13c75e005ed6551d3d94abe573f7b3a915eca3802a0feaa8a1fa1a8b34d0b",
+   "words": [
+    "I",
+    "told",
+    "him",
+    "I",
+    "quit",
+    "the",
+    "doctor."
+   ],
+   "soundRuns": [
+    [
+     0.03,
+     0.26
+    ],
+    [
+     0.3,
+     0.97
+    ],
+    [
+     1.05,
+     1.36
+    ],
+    [
+     1.41,
+     1.86
+    ],
+    [
+     1.97,
+     2.21
+    ]
+   ],
+   "onTheWordlessStartList": false,
+   "verdict": {
+    "passed": true,
+    "state": "placed by a second way: the word times of a hearing",
+    "by": "the word times of a speech-to-text hearing of the file (small.en)",
+    "why": "the tool's \"doctor.\" (1.647 to 2.169 s) holds a measured silence of 0.11 s, longer than the tolerance: one word is not said across a silence; its 7 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT)",
+    "wordlessStart": null,
+    "secondWay": {
+     "model": "small.en",
+     "rule": "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT",
+     "tried": [
+      "small.en"
+     ]
+    }
+   },
+   "hearings": [
+    {
+     "model": "small.en",
+     "text": "I told him I quit the doctor!",
+     "words": [
+      {
+       "w": "I",
+       "start": 0,
+       "end": 0.26
+      },
+      {
+       "w": "told",
+       "start": 0.26,
+       "end": 0.52
+      },
+      {
+       "w": "him",
+       "start": 0.52,
+       "end": 0.76
+      },
+      {
+       "w": "I",
+       "start": 0.76,
+       "end": 0.96
+      },
+      {
+       "w": "quit",
+       "start": 0.96,
+       "end": 1.3
+      },
+      {
+       "w": "the",
+       "start": 1.3,
+       "end": 1.56
+      },
+      {
+       "w": "doctor!",
+       "start": 1.56,
+       "end": 1.9
+      }
+     ],
+     "wordsNotTheSame": [],
+     "oneForOne": true,
+     "fitted": [
+      {
+       "w": "I",
+       "start": 0.03,
+       "end": 0.26
+      },
+      {
+       "w": "told",
+       "start": 0.26,
+       "end": 0.52
+      },
+      {
+       "w": "him",
+       "start": 0.52,
+       "end": 0.76
+      },
+      {
+       "w": "I",
+       "start": 0.76,
+       "end": 0.96
+      },
+      {
+       "w": "quit",
+       "start": 0.96,
+       "end": 1.3
+      },
+      {
+       "w": "the",
+       "start": 1.3,
+       "end": 1.56
+      },
+      {
+       "w": "doctor.",
+       "start": 1.56,
+       "end": 1.9
+      }
+     ],
+     "trimmed": [
+      {
+       "w": "I",
+       "edge": "start",
+       "from": 0,
+       "to": 0.03
+      }
+     ],
+     "fault": null,
+     "places": true
+    },
+    {
+     "model": "medium.en",
+     "kept": false
+    }
+   ]
+  },
+  "B3.05": {
+   "sha256": "720563f2731b5845cc6bbd7625913c1881e6754e8e409ef868142a2762ef796e",
+   "words": [
+    "Ohh,",
+    "that",
+    "one",
+    "stung.",
+    "I",
+    "felt",
+    "it",
+    "from",
+    "here."
+   ],
+   "soundRuns": [
+    [
+     0.03,
+     0.64
+    ],
+    [
+     0.66,
+     1.24
+    ],
+    [
+     1.48,
+     3.03
+    ],
+    [
+     3.15,
+     3.68
+    ],
+    [
+     3.76,
+     3.77
+    ],
+    [
+     3.78,
+     3.95
+    ],
+    [
+     4.07,
+     4.45
+    ],
+    [
+     4.47,
+     5.33
+    ]
+   ],
+   "onTheWordlessStartList": true,
+   "verdict": {
+    "passed": false,
+    "state": "not timed: the tool could not place the words",
+    "by": "the service's letter times as they came",
+    "why": "the tool's \"stung.\" (2.945 to 3.466 s) holds a measured silence of 0.12 s, longer than the tolerance: one word is not said across a silence",
+    "wordlessStart": null,
+    "secondWay": null
+   },
+   "hearings": [
+    {
+     "model": "small.en",
+     "text": "Oh, that one stung! I felt it from here!",
+     "words": [
+      {
+       "w": "Oh,",
+       "start": 0,
+       "end": 0.88
+      },
+      {
+       "w": "that",
+       "start": 2.22,
+       "end": 2.48
+      },
+      {
+       "w": "one",
+       "start": 2.48,
+       "end": 2.7
+      },
+      {
+       "w": "stung!",
+       "start": 2.7,
+       "end": 3.5
+      },
+      {
+       "w": "I",
+       "start": 4,
+       "end": 4.18
+      },
+      {
+       "w": "felt",
+       "start": 4.18,
+       "end": 4.4
+      },
+      {
+       "w": "it",
+       "start": 4.4,
+       "end": 4.58
+      },
+      {
+       "w": "from",
+       "start": 4.58,
+       "end": 4.76
+      },
+      {
+       "w": "here!",
+       "start": 4.76,
+       "end": 5.12
+      }
+     ],
+     "wordsNotTheSame": [],
+     "oneForOne": true,
+     "fitted": [
+      {
+       "w": "Ohh,",
+       "start": 0.03,
+       "end": 0.88
+      },
+      {
+       "w": "that",
+       "start": 2.22,
+       "end": 2.48
+      },
+      {
+       "w": "one",
+       "start": 2.48,
+       "end": 2.7
+      },
+      {
+       "w": "stung.",
+       "start": 2.7,
+       "end": 3.5
+      },
+      {
+       "w": "I",
+       "start": 4,
+       "end": 4.18
+      },
+      {
+       "w": "felt",
+       "start": 4.18,
+       "end": 4.4
+      },
+      {
+       "w": "it",
+       "start": 4.4,
+       "end": 4.58
+      },
+      {
+       "w": "from",
+       "start": 4.58,
+       "end": 4.76
+      },
+      {
+       "w": "here.",
+       "start": 4.76,
+       "end": 5.12
+      }
+     ],
+     "trimmed": [
+      {
+       "w": "Ohh,",
+       "edge": "start",
+       "from": 0,
+       "to": 0.03
+      }
+     ],
+     "fault": "the tool's \"stung.\" (2.7 to 3.5 s) holds a measured silence of 0.12 s, longer than the tolerance: one word is not said across a silence",
+     "places": false
+    },
+    {
+     "model": "medium.en",
+     "text": "Oh, that one stung! I felt it from here!",
+     "words": [
+      {
+       "w": "Oh,",
+       "start": 0.64,
+       "end": 1.16
+      },
+      {
+       "w": "that",
+       "start": 2.32,
+       "end": 2.52
+      },
+      {
+       "w": "one",
+       "start": 2.52,
+       "end": 2.74
+      },
+      {
+       "w": "stung!",
+       "start": 2.74,
+       "end": 3.56
+      },
+      {
+       "w": "I",
+       "start": 4.1,
+       "end": 4.18
+      },
+      {
+       "w": "felt",
+       "start": 4.18,
+       "end": 4.44
+      },
+      {
+       "w": "it",
+       "start": 4.44,
+       "end": 4.62
+      },
+      {
+       "w": "from",
+       "start": 4.62,
+       "end": 4.8
+      },
+      {
+       "w": "here!",
+       "start": 4.8,
+       "end": 5.16
+      }
+     ],
+     "wordsNotTheSame": [],
+     "oneForOne": true,
+     "fitted": [
+      {
+       "w": "Ohh,",
+       "start": 0.64,
+       "end": 1.16
+      },
+      {
+       "w": "that",
+       "start": 2.32,
+       "end": 2.52
+      },
+      {
+       "w": "one",
+       "start": 2.52,
+       "end": 2.74
+      },
+      {
+       "w": "stung.",
+       "start": 2.74,
+       "end": 3.56
+      },
+      {
+       "w": "I",
+       "start": 4.1,
+       "end": 4.18
+      },
+      {
+       "w": "felt",
+       "start": 4.18,
+       "end": 4.44
+      },
+      {
+       "w": "it",
+       "start": 4.44,
+       "end": 4.62
+      },
+      {
+       "w": "from",
+       "start": 4.62,
+       "end": 4.8
+      },
+      {
+       "w": "here.",
+       "start": 4.8,
+       "end": 5.16
+      }
+     ],
+     "trimmed": [],
+     "fault": "the tool's \"stung.\" (2.74 to 3.56 s) holds a measured silence of 0.12 s, longer than the tolerance: one word is not said across a silence",
+     "places": false
+    }
+   ]
+  }
+ }
+}

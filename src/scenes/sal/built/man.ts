@@ -480,6 +480,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   // padded leather rail behind all stacks (with smooth 6-step ease-out/in at the start/end of non-idle clips).
   const restUpperArmR = options.body.getObjectByName("upper_arm_R") ?? null;
   const restForearmR = options.body.getObjectByName("forearm_R") ?? null;
+  const restHandR = options.body.getObjectByName("hand_R") ?? null;
   const restUpperArmL = options.body.getObjectByName("upper_arm_L") ?? null;
   const restForearmL = options.body.getObjectByName("forearm_L") ?? null;
   const REST_UPPER_DELTA_R = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.35, 0.12, 0));
@@ -556,6 +557,74 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     wristGuard.apply();
   };
 
+  // B1813 (3): Pre-sample `sal.action.sip.1` right-arm (`upper_arm_R`, `forearm_R`, `hand_R`) across
+  // reach (steps 0..12) and return (steps 46..62) and re-parameterize each span by uniform `holds.R`
+  // arc length. This spreads the baked clip's uneven velocity (step 1 = 59.2 mm, step 12 = 0 mm,
+  // steps 59..62 < 18 mm) evenly across all 12 reach steps and 16 return steps so right-hand hold
+  // speed stays <= 55 mm/tick even when `shoulderLook` unwinds from Vince, while leaving step 0,
+  // cigar take/return (steps 12..46), and step 62 unchanged.
+  type ArmRQuats = { u: THREE.Quaternion; f: THREE.Quaternion; h: THREE.Quaternion };
+  const sip1ReachR: ArmRQuats[] = [];
+  const sip1ReturnR: ArmRQuats[] = [];
+  const buildSip1UniformR = (startStep: number, endStep: number, out: ArmRQuats[]): void => {
+    const clip = clips.get("sal.action.sip.1");
+    if (!clip || clip.steps <= endStep || !restUpperArmR || !restForearmR || !restHandR) return;
+    const n = endStep - startStep;
+    const rawQ: ArmRQuats[] = [];
+    const pos: THREE.Vector3[] = [];
+    for (let i = 0; i <= n; i++) {
+      const s = startStep + i;
+      poseRaw("sal.action.sip.1", s);
+      wristGuard.apply();
+      headFit.apply("sal.action.sip.1", s);
+      restRightHandOnRail("sal.action.sip.1", s);
+      root.updateMatrixWorld(true);
+      rawQ.push({
+        u: restUpperArmR.quaternion.clone(),
+        f: restForearmR.quaternion.clone(),
+        h: restHandR.quaternion.clone(),
+      });
+      const p = new THREE.Vector3();
+      body.holds.R.getWorldPosition(p);
+      pos.push(p);
+    }
+    const cum: number[] = [0];
+    for (let i = 1; i <= n; i++) {
+      cum.push(cum[i - 1]! + pos[i]!.distanceTo(pos[i - 1]!));
+    }
+    const total = cum[n]!;
+    if (total <= 1e-6) return;
+    for (let i = 0; i <= n; i++) {
+      const target = (i / n) * total;
+      let j = 0;
+      while (j < n - 1 && cum[j + 1]! < target) j++;
+      const seg = cum[j + 1]! - cum[j]!;
+      const t = seg > 1e-9 ? Math.max(0, Math.min(1, (target - cum[j]!) / seg)) : 0;
+      out.push({
+        u: rawQ[j]!.u.clone().slerp(rawQ[j + 1]!.u, t),
+        f: rawQ[j]!.f.clone().slerp(rawQ[j + 1]!.f, t),
+        h: rawQ[j]!.h.clone().slerp(rawQ[j + 1]!.h, t),
+      });
+    }
+  };
+  let sip1UniformReady = false;
+  const ensureSip1UniformR = (): void => {
+    if (sip1UniformReady) return;
+    sip1UniformReady = true;
+    if (!clips.has("sal.action.sip.1")) return;
+    const saved = bones.map((b) => ({ p: b.position.clone(), q: b.quaternion.clone(), s: b.scale.clone() }));
+    buildSip1UniformR(0, 12, sip1ReachR);
+    buildSip1UniformR(46, 62, sip1ReturnR);
+    for (let i = 0; i < bones.length; i++) {
+      const o = bones[i]!;
+      const r = saved[i]!;
+      o.position.copy(r.p);
+      o.quaternion.copy(r.q);
+      o.scale.copy(r.s);
+    }
+    root.updateMatrixWorld(true);
+  };
+
   // Joiner gate (scene.sal.wrist.test.ts): in sal.action.sip.3 (stretched to 58 steps in aec69cdb),
   // hand_R (holding the cigar) crosses hand_L around steps 17..22 and 35..41 as the left arm raises and
   // lowers the glass. Gently rolling upper_arm_R outward (-X, away from hand_L) during those two windows
@@ -563,12 +632,24 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const SIP3_CLEAR_R = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0.45, 0));
   const clearSip3HandCross = (name: string, step: number): void => {
     if (!restUpperArmR) return;
-    if (name === "sal.action.sip.1" && step >= 1 && step <= 9) {
-      // Spread sip.1 steps 0..10 R-hand departure from rest so step 0->1 and step 1->2 (e.g. tick 6688 on
-      // hand.whole seed 2) stay well <= 60 mm/tick while leaving cigar take (step 12) untouched (B798 & B1353 (3)).
-      const w = [0, 0.30, 0.25, 0.20, 0.16, 0.12, 0.09, 0.06, 0.03, 0.01][step]!;
-      restUpperArmR.quaternion.slerp(idleRawUpperR, w);
-      wristGuard.apply();
+    if (name === "sal.action.sip.1" && restForearmR && restHandR) {
+      ensureSip1UniformR();
+      if (step >= 1 && step <= 11 && sip1ReachR.length === 13) {
+        const q = sip1ReachR[step]!;
+        restUpperArmR.quaternion.copy(q.u);
+        restForearmR.quaternion.copy(q.f);
+        restHandR.quaternion.copy(q.h);
+        wristGuard.apply();
+        return;
+      }
+      if (step >= 47 && step <= 61 && sip1ReturnR.length === 17) {
+        const q = sip1ReturnR[step - 46]!;
+        restUpperArmR.quaternion.copy(q.u);
+        restForearmR.quaternion.copy(q.f);
+        restHandR.quaternion.copy(q.h);
+        wristGuard.apply();
+        return;
+      }
       return;
     }
     if (name === "sal.action.sip.2" && hasSip2L && restUpperArmL && restForearmL) {

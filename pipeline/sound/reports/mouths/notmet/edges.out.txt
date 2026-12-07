@@ -1,0 +1,27 @@
+rows with words and a measured sound: 538 ; passed 535 ; not passed ['A10.30', 'A3.16', 'D1.157']
+START (first word after first sound), all: n 538: median 0.072 (between D1.82 and E1.13); 95th percentile 1.112 (D2.57); largest 2.474 (D2.10); smallest -0.020 (A6.18); top five D2.10 2.474, D5.01 2.122, C4.05 2.110, D1.14 1.996, C6.04 1.990
+END (last sound after last word), all: n 538: median 0.103 (between C2.04 and E9.05); 95th percentile 0.287 (A6.73); largest 1.213 (D1.124); smallest -0.010 (A8.12); top five D1.124 1.213, D1.15 0.840, D1.158 0.629, A7.05 0.565, B1.04 0.507
+START, passed rows: n 535: median 0.072 (D1.82); 95th percentile 1.112 (D2.57); largest 2.474 (D2.10); smallest -0.020 (A6.18); top five D2.10 2.474, D5.01 2.122, C4.05 2.110, D1.14 1.996, C6.04 1.990
+END, passed rows: n 535: median 0.103 (E9.05); 95th percentile 0.287 (A6.73); largest 1.213 (D1.124); smallest -0.010 (A8.12); top five D1.124 1.213, D1.15 0.840, D1.158 0.629, A7.05 0.565, B1.04 0.507
+-- the forced aligner | START n 393: median 0.090 (C8.05); 95th percentile 0.893 (A6.66); largest 2.474 (D2.10); smallest 0.000 (C10.10); top five D2.10 2.474, D5.01 2.122, D1.14 1.996, D2.02 1.655, B12.09 1.539
+-- the forced aligner | END n 393: median 0.102 (B2.14); 95th percentile 0.287 (A6.73); largest 1.213 (D1.124); smallest 0.000 (A6.48); top five D1.124 1.213, A7.05 0.565, B1.04 0.507, C10.11 0.452, D2.76 0.445
+-- the word times of a speech-to-text hearing of the file (small.en) | START n 25: median 0.000 (B12.19); 95th percentile 1.990 (C6.04); largest 2.110 (C4.05); smallest 0.000 (A1.10); top five C4.05 2.110, C6.04 1.990, D2.41 1.300, D2.69 0.000, D2.31 0.000
+-- the word times of a speech-to-text hearing of the file (small.en) | END n 25: median 0.190 (A1.10); 95th percentile 0.350 (D2.69); largest 0.840 (D1.15); smallest 0.000 (D2.41); top five D1.15 0.840, D2.69 0.350, D1.07 0.310, A13.06 0.270, D1.105 0.260
+-- the service's letter times as they came | START n 115: median 0.070 (C2.12); 95th percentile 1.280 (G4.22); largest 1.980 (C6.07); smallest -0.020 (A6.18); top five C6.07 1.980, G5.04 1.715, A6.76 1.690, E5.04 1.500, A10.37 1.400
+-- the service's letter times as they came | END n 115: median 0.100 (D1.107); 95th percentile 0.240 (A10.06); largest 0.629 (D1.158); smallest -0.010 (A8.12); top five D1.158 0.629, E5.04 0.400, A5.22 0.400, D1.99 0.240, B7.03 0.240
+-- the file's own envelope | START n 1: median 0.000 (A5.07); 95th percentile 0.000 (A5.07); largest 0.000 (A5.07); smallest 0.000 (A5.07); top five A5.07 0.000
+-- the file's own envelope | END n 1: median 0.000 (A5.07); 95th percentile 0.000 (A5.07); largest 0.000 (A5.07); smallest 0.000 (A5.07); top five A5.07 0.000
+-- the word times of a speech-to-text hearing of the file (medium.en) | START n 1: median 0.000 (D1.13); 95th percentile 0.000 (D1.13); largest 0.000 (D1.13); smallest 0.000 (D1.13); top five D1.13 0.000
+-- the word times of a speech-to-text hearing of the file (medium.en) | END n 1: median 0.380 (D1.13); 95th percentile 0.380 (D1.13); largest 0.380 (D1.13); smallest 0.380 (D1.13); top five D1.13 0.380
+A3.16 as shipped now: {'id': 'A3.16', 'by': "the service's letter times as they came", 'passed': False, 'state': 'not timed: the tool could not place the words', 'a': 0.16, 'b': 0.08, 'n': 3}
+A10.30 as shipped now: {'id': 'A10.30', 'by': "the service's letter times as they came", 'passed': False, 'state': 'not timed: the tool could not place the words', 'a': 0.1, 'b': 0.26, 'n': 2}
+D1.157 as shipped now: {'id': 'D1.157', 'by': "the service's letter times as they came", 'passed': False, 'state': 'not timed: the tool could not place the words', 'a': 0.07, 'b': 0.0, 'n': 3}
+A5.07 as shipped now: {'id': 'A5.07', 'by': "the file's own envelope", 'passed': True, 'state': "placed by the file's own envelope: one word, from the file's first sounding slice to its last", 'a': 0.0, 'b': 0.0, 'n': 1}
+a passed rows at or over 0.0 : 531 of 535
+a passed rows at or over 0.2 : 91 of 535
+a passed rows at or over 0.23 : 75 of 535
+a passed rows at or over 0.242 : 72 of 535
+b passed rows at or over 0.0 : 534 of 535
+b passed rows at or over 0.2 : 91 of 535
+b passed rows at or over 0.23 : 53 of 535
+b passed rows at or over 0.242 : 44 of 535

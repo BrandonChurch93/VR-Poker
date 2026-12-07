@@ -233,7 +233,7 @@ describe("a bought thing on the rough tier: one shape, one material, the film ti
         expect(g.groups, `${thing}: one draw, no groups`).toHaveLength(0);
         // One solid shape without a picture is a join of one (the lead's B1262, 2): the ball, and here the two
         // dice as well, because no picture can be painted in this test (no canvas). On the page a die has its
-        // faces' picture and is left as it is made (tests/shop.onestill.test.ts, with the pictures there).
+        // faces' picture and is a join of one all the same, with it (tests/shop.onestill.test.ts, with the pictures there).
         const oneShape = model.name === "shop.prop.ball" || model.name === "shop.thing.die";
         if (oneShape) {
           expect(model.userData.roughJoined, thing).toBe(1);
@@ -534,19 +534,36 @@ describe("a label's picture on the one material", () => {
     expect(stillPartOf(wall, table)).toBeNull();
   });
 
-  it("one solid part with a picture of its own (a die) is left as it is made, the same shape and the same material; so is a thing with no solid part", () => {
+  it("one solid part with a picture of its own that can be read (a die) is a join of one with its picture: the one material, its own uv, its colour in its corners, its roughness in the table (B930 (7) step B); with a picture that cannot be read here it is left as it is made; so is a thing with no solid part", () => {
     const tex = picture();
     const g = new THREE.Group();
     const die = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.016, 0.016), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5, metalness: 0, map: tex }));
     die.castShadow = true;
+    die.receiveShadow = true;
     g.add(die);
-    const material = die.material;
-    const geometry = die.geometry;
-    expect(mergeThingForRough(g, makeRoughTable(), false)).toEqual({ merged: null, joined: 0, kept: 1 });
-    expect(meshesOf(g)).toEqual([die]);
-    expect(die.material).toBe(material);
-    expect(die.geometry).toBe(geometry);
-    expect(die.castShadow).toBe(false);
+    const made = new THREE.BoxGeometry(0.016, 0.016, 0.016);
+    const table = makeRoughTable();
+    const done = mergeThingForRough(g, table, false);
+    expect({ joined: done.joined, kept: done.kept }).toEqual({ joined: 1, kept: 0 });
+    const one = done.merged as THREE.Mesh;
+    expect(meshesOf(g)).toEqual([one]);
+    const mat = one.material as THREE.MeshStandardMaterial;
+    expect(mat.name).toBe("shop.thing.rough");
+    expect(mat.map).toBe(tex);
+    expect(mat.roughnessMap).toBe(table.texture);
+    expect(mat.metalnessMap).toBe(table.texture);
+    expect([mat.roughness, mat.metalness, mat.color.getHex(), mat.vertexColors]).toEqual([1, 1, 0xffffff, true]);
+    expect(one.castShadow).toBe(false);
+    expect(one.receiveShadow).toBe(true);
+    // corner for corner: where it was made, its own uv, white in every corner, one texel of the table for all
+    const at = one.geometry.attributes;
+    expect(at.position.count).toBe(made.attributes.position.count);
+    expect(Array.from(at.position.array)).toEqual(Array.from(made.attributes.position.array));
+    expect(Array.from(at.uv.array)).toEqual(Array.from(made.attributes.uv.array));
+    expect(Array.from(at.color.array).every((c) => c === 1)).toBe(true);
+    const [u1, v1] = table.uvOf(table.slotOf(0.5, 0));
+    for (let i = 0; i < at.uv1.count; i++) expect([at.uv1.getX(i), at.uv1.getY(i)]).toEqual([Math.fround(u1), Math.fround(v1)]);
+    expect(Array.from((one.geometry.index as THREE.BufferAttribute).array)).toEqual(Array.from((made.index as THREE.BufferAttribute).array));
     // the same with a picture that cannot be read here
     const g2 = new THREE.Group();
     const die2 = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.016, 0.016), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5, metalness: 0, map: new THREE.Texture() }));

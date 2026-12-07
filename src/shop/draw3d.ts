@@ -24,7 +24,7 @@ import {
 import { sanitizeNonNegFinite, sanitizeNonNegInt, sanitizeShopBought } from "./memory";
 import { KINDS } from "../scenes/table/kinds";
 import { buildShopPropMesh, buildShopKindMesh, disposeObject3D } from "./props3d";
-import { ROUGH_THINGS_CAST_SHADOW, castersOf, makeRoughTable, makeShadowShape, makeStillShape, mergeThingForRough, oneShadowShapeAsked, oneStillShapeAsked, stillPartOf, type Casters, type OneShadowShape, type OneStillShape, type ShadowShape, type StillShape } from "./roughthing";
+import { ROUGH_THINGS_CAST_SHADOW, castersOf, makeRoughTable, makeShadowShape, makeStillShape, makeStillSheet, mergeThingForRough, oneShadowShapeAsked, oneStillShapeAsked, stillPartOf, type Casters, type OneShadowShape, type OneStillShape, type ShadowShape, type StillShape, type StillSheet } from "./roughthing";
 import { buildFlareFx } from "./flare3d";
 import { boughtUidOf, drawnThings, SHOP_MODEL_OF_KIND } from "./things";
 import { plateFromWorld, plateText, type ShopPlate } from "./plate";
@@ -1018,7 +1018,8 @@ export const renderHouseCardCanvas = (
       }
 
       // BUY button (drawn from shared layout.buy.uv). While an order of the thing is in the queue or under way
-      // it reads ORDERED (with the count over one); for 3 s after the guard dropped one, TABLE'S FULL.
+      // it reads ORDERED (with the count over one); for 3 s after the guard dropped one, TABLE'S FULL; for 3 s
+      // after one left for want of dollars, NO MONEY (B1537, 3), on TABLE'S FULL's ground.
       const plate = renderCtx?.plate && renderCtx.plate.word !== "BUY" ? renderCtx.plate : null;
       if (plate) {
         ctx.fillStyle = plate.word === "ORDERED" ? PLATE_LOOK.orderedFill : PLATE_LOOK.fullFill;
@@ -1615,6 +1616,13 @@ export const buildShopScene = (
   const oneShadow: OneShadowShape = stage.tier === "rough" && ROUGH_THINGS_CAST_SHADOW ? (options.oneShadowShape ?? oneShadowShapeAsked()) : "off";
   // The one shape in the frame for the resting plain things (B394, point 4; B930, point 7; src/shop/roughthing.ts). Off: none of this runs.
   const oneStill: OneStillShape = stage.tier === "rough" ? (options.oneStillShape ?? oneStillShapeAsked()) : "off";
+  // The one still shape's own copies of the pictures (B930 (7) step B; src/shop/roughthing.ts, STILL_SHEET): made the first
+  // time a thing is asked whether it can stand in the one shape; null where there is no page with canvases.
+  let stillSheet: StillSheet | null | undefined;
+  const sheetOfStill = (): StillSheet | null => {
+    if (stillSheet === undefined) stillSheet = oneStill !== "off" ? makeStillSheet() : null;
+    return stillSheet;
+  };
   const buildThingModel = (t: Thing): THREE.Group | null => {
     const item = (SHOP_MODEL_OF_KIND[t.kind] as ShopItemId | undefined) ?? null;
     const row = KINDS[t.kind];
@@ -1660,7 +1668,7 @@ export const buildShopScene = (
       model.userData.roughKept = done.kept;
       // The joined shape if it can stand in the one still shape, and whether it casts by itself: read before the
       // one shadow shape below takes any resting thing's own shapes out of the shadow pass.
-      const still = oneStill !== "off" ? stillPartOf(done.merged, roughTable) : null;
+      const still = oneStill !== "off" ? stillPartOf(done.merged, roughTable, sheetOfStill()) : null;
       model.userData.stillPart = still;
       model.userData.stillCasts = still ? still.castShadow : false;
       model.userData.inStillShape = false;
@@ -1750,7 +1758,7 @@ export const buildShopScene = (
     }
     if (dirty) {
       if (!stillShape) {
-        stillShape = makeStillShape(roughTable, oneShadow === "off" && ROUGH_THINGS_CAST_SHADOW);
+        stillShape = makeStillShape(roughTable, oneShadow === "off" && ROUGH_THINGS_CAST_SHADOW, sheetOfStill());
         group.add(stillShape.mesh);
       }
       group.updateWorldMatrix(true, false);
@@ -1999,6 +2007,8 @@ export const buildShopScene = (
       shadowShape = null;
       if (stillShape) stillShape.dispose();
       stillShape = null;
+      if (stillSheet) stillSheet.dispose();
+      stillSheet = undefined;
       delete stage.root.userData.shopDrawsBought;
       lastThings = [];
       lastServe = null;

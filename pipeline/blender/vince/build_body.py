@@ -126,8 +126,12 @@ def part(name):
     return PARTS[name]
 
 
-def grid(p, P, W, closed=False, thick=0.0, centre=None, out=None, caps=(False, False), mirror=False, uvscale=1.0):
-    """Watertight, outward-wound mesh sheet/tube builder."""
+def grid(p, P, W, closed=False, thick=0.0, centre=None, out=None, caps=(False, False), mirror=False, uvscale=1.0, tone=None):
+    """Watertight, outward-wound mesh sheet/tube builder.
+
+    tone (rows by columns, 0 to 1): the sheet's corners carry it as their U in place of a place on a picture.
+    Only the rough tier's painted parts give it (they wear no picture); pipeline/blender/rough_pack.mjs reads it
+    as how light the part's paint is at that corner (the plan's "ribs")."""
     P = np.asarray(P, float)
     nj, ni = P.shape[:2]
     cols = ni if closed else ni - 1
@@ -223,6 +227,11 @@ def grid(p, P, W, closed=False, thick=0.0, centre=None, out=None, caps=(False, F
                     tri = list(reversed(tri))
                 faces.append(tri)
                 uvs.append([(0, 0), (0.01, 0), (0.005, 0.01)])
+
+    if tone is not None:
+        flat = [float(x) for x in np.asarray(tone, float).reshape(-1)]
+        of = lambda k: flat[k] if k < n0 else flat[k - n0] if k < 2 * n0 and thick > 0 else 0.5
+        uvs = [[(of(k), 0.5) for k in f] for f in faces]
 
     p.add(verts, faces, uvs, weights, mirror=mirror)
 
@@ -342,27 +351,59 @@ def build_trunk_clothes():
 
     # 1. Ribbed camel turtleneck sweater (closed tube from belt tuck up to collar base)
     tn = part('vince_turtleneck')
-    nj_t = max(12, int(round(22 * DENS)))
+    # THE ROUGH TIER'S KNIT (B1351 (5)). The rough body wears no picture (its second mesh is painted on its
+    # corners), so its ribs are columns of corners, one light and one dark for each rib, where the seat sees
+    # the sweater: the strip between the jacket's fronts and the roll-neck's front and right side. Elsewhere
+    # (under the jacket, and the roll-neck's far side) the columns are few and of the paint's own tone. The
+    # film tier is built as before.
+    RR = T.get('roughRibs') if LEVEL == 'rough' else None
+    nj_t = RR['trunkRows'] if RR else max(12, int(round(22 * DENS)))
     ni_t = max(36, int(round(88 * DENS)))
     zs = np.linspace(T['hemZ'], T['topZ'], nj_t)
-    P, W, C_list = [], [], []
+    P, W, C_list, TONE = [], [], [], []
     for z in zs:
         rx, ryf, ryb, cy, e = TOR(z)
         C_list.append(np.array([0.0, cy, z + DZ]))
-        row_p, row_w = [], []
-        for i in range(ni_t):
-            a = 2 * math.pi * i / ni_t
-            rib = T['ribDepthM'] * math.cos(T['ribCount'] * a)
-            row_p.append(trunk_pt(a, z, LAY['turtleneck'][0] + rib))
-            row_w.append(trunk_w(z))
+        row_p, row_w, row_t = [], [], []
+        if RR:
+            off = LAY['turtleneck'][0] + T['ribDepthM']
+            half = RR['trunkPitchM'] / 2
+            n_half = int(round(RR['trunkHalfM'] / half))
+            dense = []
+            for k in range(-n_half, n_half + 1):
+                a_k = a_for_x_front(z, abs(k) * half, off)
+                dense.append((2 * math.pi + a_k if k >= 0 else math.pi - a_k, 1.0 if k % 2 == 0 else 0.0))
+            a_from, a_to = dense[-1][0] - 2 * math.pi, dense[0][0]
+            cols = [(a_from + (a_to - a_from) * t, 0.5) for t in RR['trunkSparseAt']] + dense
+            for a, t in cols:
+                row_p.append(trunk_pt(a, z, off))
+                row_w.append(trunk_w(z))
+                row_t.append(t)
+        else:
+            for i in range(ni_t):
+                a = 2 * math.pi * i / ni_t
+                rib = T['ribDepthM'] * math.cos(T['ribCount'] * a)
+                row_p.append(trunk_pt(a, z, LAY['turtleneck'][0] + rib))
+                row_w.append(trunk_w(z))
         P.append(row_p)
         W.append(row_w)
-    grid(tn, P, W, closed=True, centre=C_list, caps=(True, True))
+        TONE.append(row_t)
+    grid(tn, P, W, closed=True, centre=C_list, caps=(True, True), tone=TONE if RR else None)
 
     # Rolled turtleneck collar hugging neck
-    nj_c = max(8, int(round(14 * DENS)))
+    nj_c = RR['collarRows'] if RR else max(8, int(round(14 * DENS)))
     ni_c = nring(36)
-    P, W, C_list = [], [], []
+    if RR:
+        # From collarLeftDeg to his left of straight ahead, round his right side (the seat's side): a light column at each rib's
+        # crest and a dark one between; the rest of the ring in collarSparse columns of the paint's own tone.
+        step = 2 * math.pi / RR['collarPerRing']
+        a_hi = -math.pi / 2 + math.radians(RR['collarLeftDeg']) + 2 * math.pi
+        dense_c = [(a_hi - RR['collarRibs'] * step + k * step / 2, 1.0 if k % 2 == 0 else 0.0) for k in range(2 * RR['collarRibs'] + 1)]
+        gap = dense_c[0][0] + 2 * math.pi - a_hi
+        cols_c = dense_c + [(a_hi + gap * (k + 1) / (RR['collarSparse'] + 1), 0.5) for k in range(RR['collarSparse'])]
+    else:
+        cols_c = [(2 * math.pi * i / ni_c, None) for i in range(ni_c)]
+    P, W, C_list, TONE = [], [], [], []
     z0_c, z1_c = T['collarBaseZ'], T['collarTopZ']
     for j in range(nj_c):
         u = j / (nj_c - 1)
@@ -374,16 +415,34 @@ def build_trunk_clothes():
         ry_c = T['collarRy'] * taper + bulge
         cy_c = NECK_C + (1.0 - u) * 0.008
         C_list.append(np.array([0.0, cy_c, z + DZ]))
-        w = {'chest': 1.0 - smooth(u), 'neck': smooth(u)}
+        # The collar's upper rows follow the head (B1356 (4)(i)): the head file's cut edge stands up to 100 mm
+        # before the head bone and swings with it, so a top bound to the neck alone (0.4 of the game's turn) is
+        # left behind by it. The share of the head grows from collarHeadFromU to the top.
+        s_u = smooth(u)
+        h_u = T.get('collarHeadShare', 0.0) * smooth((u - T.get('collarHeadFromU', 0.0)) / (1.0 - T.get('collarHeadFromU', 0.0)))
+        w = {'chest': 1.0 - s_u, 'neck': s_u * (1.0 - h_u), 'head': s_u * h_u}
+        w = {k: v for k, v in w.items() if v > 1e-6}
+        # The front wall brought out to the head file's cut edge, and its top let down under the jaw's shelf:
+        # how far forward of the top ring's middle a point stands (0 at the sides, 1 at the front), full from
+        # collarFrontPlateau of the way; nothing at the collar's base.
+        out_u = T.get('collarFrontOutM', 0.0) * smooth(u / T.get('collarFrontOverU', 0.7))
+        drop_u = T.get('collarFrontDropM', 0.0) * s_u
+        half_c = T['collarRy'] * 0.9 + T['ribDepthM'] * 0.8
         row_p, row_w = [], []
-        for i in range(ni_c):
-            a = 2 * math.pi * i / ni_c
-            rib = T['ribDepthM'] * 0.8 * math.cos(T['ribCount'] * a)
-            row_p.append(np.array([(rx_c + rib) * math.cos(a), cy_c + (ry_c + rib) * math.sin(a), z + DZ]))
+        for a, t in cols_c:
+            rib = T['ribDepthM'] * 0.8 * (1.0 if RR else math.cos(T['ribCount'] * a))
+            pt = np.array([(rx_c + rib) * math.cos(a), cy_c + (ry_c + rib) * math.sin(a), z + DZ])
+            fwd = (NECK_C - pt[1]) / half_c
+            if fwd > 0.0:
+                f = smooth(min(1.0, fwd) / T.get('collarFrontPlateau', 0.45))
+                pt[1] -= out_u * f
+                pt[2] -= drop_u * f
+            row_p.append(pt)
             row_w.append(w)
         P.append(row_p)
         W.append(row_w)
-    grid(tn, P, W, closed=True, centre=C_list, caps=(True, True))
+        TONE.append([t for _, t in cols_c])
+    grid(tn, P, W, closed=True, centre=C_list, caps=(True, True), tone=TONE if RR else None)
 
     # 2. Black leather belt + brushed steel rectangular buckle
     blt = part('vince_belt')
@@ -853,7 +912,8 @@ def build_arms():
             row_w.append({'forearm_L': 1.0})
         P.append(row_p)
         W.append(row_w)
-    grid(tn, P, W, closed=True, centre=C_list, caps=(True, True), mirror=True)
+    cuff_tone = np.full((len(P), len(P[0])), 0.5) if (LEVEL == 'rough' and TN.get('roughRibs')) else None
+    grid(tn, P, W, closed=True, centre=C_list, caps=(True, True), mirror=True, tone=cuff_tone)
 
     # 3. Clay wrist & palm
     wb0, wb1 = ARM['wristBendFromToM']

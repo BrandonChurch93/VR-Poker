@@ -9,9 +9,9 @@
 //      that is not open).
 // The drawing (src/shop/draw3d.ts) places the card by the same `cardPoseOfWorld`, so the finger and the picture agree.
 import { config as defaultConfig, type ShowcaseConfig } from "../core/config";
-import type { HandSide, Pose, Quat, Vec3, World } from "../core/world";
-import { qConj, qMul, qNorm, rot, sub } from "../hands/math";
-import { HAND, handPoints } from "../hands/skeleton";
+import type { FiveFingers, HandSide, Pose, Quat, Vec3, World } from "../core/world";
+import { qConj, qMul, qNorm, rot, sub, toRoom } from "../hands/math";
+import { HAND, fingerChain, shownCurls } from "../hands/skeleton";
 import { hitTestHouseCardUv, type HouseCardHitResult, type UvBox } from "./card";
 import { SHOP_CATEGORIES, SHOP_ITEM_BY_ID, type ShopCategory, type ShopItemId } from "./catalog";
 import type { HouseCardState } from "./menu";
@@ -122,12 +122,22 @@ export interface FingerOnCard {
   tip: Vec3 | null;
 }
 
+/**
+ * The middle of the index fingertip, room space: the one point of the hand a touch is read from. It is
+ * `handPoints(side, wrist, pinch, curl).tips[1]` of src/hands/skeleton.ts by the same steps in the same order (the
+ * shown curls, the index's chain, the chain's tip turned into the room), so the same number to the last bit; the
+ * thumb's chain, the three other fingers', the knuckles and the pinch point are not made (the lead's B1449, 3: this
+ * read stood at 2.72 s of the shop's 3.53 s in a night's take, MEASURED by the sound's owner). Held against
+ * handPoints in tests/shop.touchtip.test.ts.
+ */
+export const indexTipOf = (side: HandSide, wrist: Pose, pinch: number, curl: FiveFingers): Vec3 => toRoom(wrist, fingerChain(side, 1, shownCurls(pinch, curl)[1])[3]);
+
 /** Where the index fingertip of one hand is against the card. */
 export const fingerOnCard = (world: Readonly<World>, side: HandSide, pose: CardPose, state: Readonly<HouseCardState>, c: ShowcaseConfig = defaultConfig): FingerOnCard => {
   const none: FingerOnCard = { side, uv: null, gapM: Infinity, touching: false, hit: { kind: "none" }, tip: null };
   const hand = world.hands?.[side];
   if (!hand || !hand.wrist || !finite(hand.wrist.p, 3) || !finite(hand.wrist.q, 4) || !finite(hand.curl, 5) || !Number.isFinite(hand.pinch)) return none;
-  const tip = handPoints(side, hand.wrist, hand.pinch, hand.curl).tips[1];
+  const tip = indexTipOf(side, hand.wrist, hand.pinch, hand.curl);
   if (!finite(tip, 3)) return none;
   const l = cardLocal(pose, tip);
   const u = l[0] / CARD_WIDTH_M + 0.5;

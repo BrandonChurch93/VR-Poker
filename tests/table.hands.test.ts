@@ -193,7 +193,8 @@ describe("placing a thing back", () => {
   it("puts it back in the world through a man's hand to where it belongs, never popped in front of the player", () => {
     const n = night();
     n.step(2);
-    const glass = thingById(n.things, "glass.You")!;
+    // A man's glass, not the player's own: his own is never dropped and does not leave the felt (B1295, 3 ii; tests/table.letgo.test.ts).
+    const glass = thingById(n.things, "glass.Donnie")!;
     const home = homeOf(n.things, glass)!;
     expect(Math.hypot(home.at[0] - glass.p[0], home.at[1] - glass.p[2])).toBeLessThan(1e-9);
     // Thrown at the far wall.
@@ -237,7 +238,8 @@ describe("the hands unit's own word of what it holds (world.hands.more)", () => 
   it("puts a held thing exactly where the grip says, and lets it go with the real hand's speed and spin", () => {
     const n = night();
     n.step(2);
-    const glass = thingById(n.things, "glass.You")!;
+    // A man's glass, not the player's own: his own takes no speed from the hand (below).
+    const glass = thingById(n.things, "glass.Donnie")!;
     const at: Pose = { p: [0.21, TABLE.feltY + 0.31, 0.47], q: qAxis([0, 0, 1], 0.25) };
     n.world.hands.right.holds = glass.id;
     n.world.hands.more.right.thing = at;
@@ -258,6 +260,33 @@ describe("the hands unit's own word of what it holds (world.hands.more)", () => 
     expect(glass.v[1]).toBeGreaterThan(1.2);
     for (let i = 0; i < 900 && !glass.asleep; i++) { n.step(1); expect(insideASolid(glass.p, halfOf(glass), radiusOf(glass))).toBeNull(); }
     expect(glass.asleep).toBe(true);
+    // The player's own glass, let go from the same grip with the same real hand's speed: it takes none of it and is
+    // never dropped (B1295, 3 ii). It goes down upright to the felt, in steps under 60 mm.
+    const own = thingById(n.things, "glass.You")!;
+    n.world.hands.right.holds = own.id;
+    n.world.hands.more.right.thing = at;
+    n.world.hands.more.right.v = [0, 0, 0];
+    n.step(2);
+    expect(own.heldBy).toBe("right");
+    expect(own.p).toEqual(at.p);
+    n.world.hands.more.right.v = [0.5, 1.5, -2];
+    n.step(HAND.throwTicks - 1);
+    n.world.hands.right.holds = null;
+    n.world.hands.more.right.thing = null;
+    let was: Vec3 = [own.p[0], own.p[1], own.p[2]];
+    n.step(1);
+    expect(own.heldBy).toBeNull();
+    expect(own.v).toEqual([0, 0, 0]);
+    for (let i = 0; i < 900 && !(own.asleep && own.data.path !== true); i++) {
+      expect(Math.hypot(own.p[0] - was[0], own.p[1] - was[1], own.p[2] - was[2]), `its step in tick ${i} after the let-go, m`).toBeLessThanOrEqual(0.06);
+      expect(own.q[0] ** 2 + own.q[2] ** 2, `upright in tick ${i}`).toBeLessThan(1e-12);
+      expect(insideASolid(own.p, halfOf(own), radiusOf(own))).toBeNull();
+      was = [own.p[0], own.p[1], own.p[2]];
+      n.step(1);
+    }
+    expect([own.asleep, own.where, own.data.path === true]).toEqual([true, "table", false]);
+    expect(own.p[1]).toBeCloseTo(TABLE.feltY + halfOf(own), 6);
+    expect(Math.hypot(own.p[0], own.p[2])).toBeLessThan(TABLE.feltRadius - radiusOf(own));
   });
 
   it("takes the fan as the hands' plate (its own y the way the faces look): faces to the player, backs to the men", () => {

@@ -16,7 +16,7 @@ import { add, clamp, clamp01, cross, dist, dot, len, lerp, lerp3, norm, qAxis, q
 import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, pressPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
 import type { TablePort, ThingShape } from "../port";
 import { BOUND, STROKE_BACK } from "../reach";
-import { jointsOf, pinchPointLocal, qFacing } from "../skeleton";
+import { jointsOf, palmPointLocal, pinchPointLocal, qFacing } from "../skeleton";
 import { SLEEVE, elbowFor, shoulderOf } from "../sleeve";
 import { handsTuning as T } from "../tuning";
 
@@ -335,14 +335,14 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
 
   // ---- what each hand aims for when no line is being played ----
   const held = (world: Readonly<World>, h: Hand): ThingShape | null => (h.holds ? port.shape(world, h.holds) : null);
-  const carry = (world: Readonly<World>, side: HandSide, h: Hand, onFelt = false): HandPose | null => {
+  const carry = (world: Readonly<World>, side: HandSide, h: Hand, onFelt = false, over: Vec3 | null = null): HandPose | null => {
     const shape = held(world, h);
     if (!shape) return null;
     const grip = gripFor(side, shape);
     const turn = onFelt ? (TURNS[h.turn] === "up" ? "up" : "down") : TURNS[h.turn];
     if (turn === "you") return lookPose(side, c, grip, headAt, shape.kind);
     if (turn === "men") return showPose(side, c, grip);
-    const a = h.sendTo ?? aim();
+    const a = over ?? h.sendTo ?? aim();
     const y = feltY + shape.halfHeight + (onFelt ? (turn === "up" ? 0.03 : 0.002) : 0.03 + h.lift + (turn === "up" ? 0.03 : 0));
     const pose = carryPose(side, c, shape, [a[0], y, a[2]], turn);
     if (!onFelt || shape.kind !== "house_card" || turn !== "down") return pose;
@@ -414,6 +414,52 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   };
   /** The wrists are kept this far apart, metres. */
   const APART_M = 0.2;
+  /**
+   * From `from` toward `to`, a place `r` from `o`, round `o` at `r` from it: the farthest place on that way no more
+   * than `most` from `from`. A hand that is inside `r` by more than `most` goes straight out, `most` of the way.
+   */
+  const roundTo = (from: Vec3, to: Vec3, o: Vec3, r: number, most: number): Vec3 => {
+    const f = sub(from, o);
+    const a = len(f) > 1e-6 ? norm(f) : ([0, 1, 0] as Vec3);
+    const b = norm(sub(to, o));
+    const angle = Math.acos(clamp(dot(a, b), -1, 1));
+    // straight across from each other: round by the side the hand is on, else by the near side of the table
+    const side: Vec3 = Math.sin(angle) > 1e-6 ? b : norm(cross(a, Math.abs(a[1]) < 0.9 ? [0, 1, 0] : [0, 0, 1]));
+    const whole = Math.sin(angle) > 1e-6 ? angle : Math.PI / 2;
+    const at = (share: number): Vec3 => {
+      const d = norm(add(scale(a, Math.sin((1 - share) * whole)), scale(side, Math.sin(share * whole))));
+      return add(o, scale(d, r));
+    };
+    const start = at(0);
+    if (dist(start, from) > most) return add(from, scale(norm(sub(start, from)), most));
+    let lo = 0;
+    let hi = 1;
+    for (let i = 0; i < 20; i++) {
+      const mid = (lo + hi) / 2;
+      if (dist(at(mid), from) <= most) lo = mid;
+      else hi = mid;
+    }
+    return at(lo);
+  };
+  /**
+   * AN EMPTY HAND KEEPS OFF THE OTHER WRIST ACROSS THE FELT, AT ITS OWN HEIGHT (the lead's B1455, 3 a and c): the
+   * place nearest `p` at its height that is APART_M from `o`. No height is added, so two empty hands inside each
+   * other's keep-off do not climb over each other, and a hand whose place lies on the keep-off's edge comes down
+   * to it round the edge.
+   */
+  const aside = (side: HandSide, p: Vec3, o: Vec3): Vec3 => {
+    const dy = p[1] - o[1];
+    if (Math.abs(dy) >= APART_M) return p;
+    const r = Math.sqrt(APART_M * APART_M - dy * dy) + 4e-6;
+    const ax = p[0] - o[0];
+    const az = p[2] - o[2];
+    const across = Math.hypot(ax, az);
+    // (a place already APART_M from the wrist is left where it is. MEASURED before this, tests/hands.mouse-hover:
+    // the other hand's hover stands 0.200002 m from the rest, inside the 4e-6 m this adds across the felt, and the
+    // resting hand was put 2.01e-6 m from its place, over the row's 1e-6.)
+    if (across >= r || Math.hypot(across, dy) >= APART_M) return p;
+    return across > 1e-6 ? [o[0] + (ax / across) * r, p[1], o[2] + (az / across) * r] : [o[0] + (side === "left" ? -r : r), p[1], o[2]];
+  };
   /** A hair outside that (tidy3 again): a kept place is not put out again, and the other hand, which keeps off this one in its turn, is not pushed from where it rests. */
   const KEEP_M = APART_M + 4e-6;
   const clearOfIt = (p: Vec3, o: Vec3) => dist(p, o) >= APART_M + 2e-6;
@@ -734,6 +780,29 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     h.sendTo = null;
     h.ways = null;
   };
+  /** The pose in which a hand at rest lays his fan with the cards' middle over his row's own middle; null for any other thing. */
+  const fanOverRow = (world: Readonly<World>, side: HandSide, h: Hand): HandPose | null => {
+    if (held(world, h)?.kind !== "fan") return null;
+    const row = port.rowOfFan?.(world);
+    if (!row) return null;
+    // the cards' middle in the wrist's frame, as the hand has them now
+    const now = world.hands[side].wrist;
+    const inHand = rot(qConj(now.q), sub(row.mid, now.p));
+    // PAST HIS LINE THE FAN IS LAID WHERE HE LETS IT GO: his fold, a move of the game (MEASURED without this:
+    // tests/hands.playthrough.test.ts 4 of 6, the fold at (0, 0.06) laid back in his row)
+    const plain = carry(world, side, h, true);
+    if (!plain) return null;
+    const lets = add(plain.p, rot(plain.q, inHand));
+    if (row.past(lets[0], lets[2])) return null;
+    let at: Vec3 = [row.own[0], feltY, row.own[1]];
+    let pose = carry(world, side, h, true, at);
+    for (let i = 0; pose && i < 4; i++) {
+      const mid = add(pose.p, rot(pose.q, inHand));
+      at = [at[0] + row.own[0] - mid[0], feltY, at[2] + row.own[1] - mid[2]];
+      pose = carry(world, side, h, true, at);
+    }
+    return pose;
+  };
   const release = (world: Readonly<World>, side: HandSide) => {
     const h = s[side];
     if (h.holds === null) return;
@@ -758,10 +827,20 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       h.follow = ticks(FOLLOW_S);
       return;
     }
-    const laid = carry(world, side, h, true) ?? open;
+    // THE FAN IS LAID IN HIS ROW'S OWN PLACE (the lead's B1572, 3: "the row goes back to its own place ..., never
+    // onto a standing thing"; B1554, 4: "a fan let go by a hand at rest is laid in his row"). MEASURED before this,
+    // tests/hands.mouse-fanrow.test.ts: the fan held at the pointer's place over his first card was laid where the
+    // pointer stood, four cards 175.8 mm from their places and one 42.3 mm over the felt on his stack. The hand
+    // carries the fan as it holds it, so the laid pose is moved across the felt until the middle of the cards
+    // (the port's rowOfFan) is over the row's own middle; the line below takes the hand there at its own speed
+    // and lays the fan there.
+    const laid = fanOverRow(world, side, h) ?? carry(world, side, h, true) ?? open;
     // laid no farther out than the bound (B1286, 2): drawn in across the felt, its height kept
     const down = HOVER.onArm && BOUND.on ? { ...laid, p: onArm(side, laid.p, BOUND_FULL_M) } : laid;
     h.mode = "reach";
+    // how far the hand rises where it has laid the thing down: PUT_UP_M, or until it is over what stands there
+    const upAt = add(down.p, [0, PUT_UP_M, 0]);
+    const putUp = Math.max(PUT_UP_M, hoverOver(world, upAt, down.q)[1] - down.p[1], hoverOver(world, add(upAt, [0, 0, 0.03]), down.q)[1] - down.p[1]);
     play(h, [
       { to: down, ticks: Math.max(ticks(0.15), reachTicks(h.p, down.p)) },
       { ticks: ticks(0.05) },
@@ -771,8 +850,15 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       // middle, came away up 0.04 m and back 0.03 m at once and pushed the ashtray 12.5 mm. The table pushes only
       // with an empty hand that moves across the felt (src/scenes/table/queries.ts, pushWith): so the hand rises
       // where it is, PUT_UP_M, and goes back only then.
-      { to: { ...down, pinch: 0, curl: CURLS.open, p: add(down.p, [0, PUT_UP_M, 0]) }, ticks: ticks(0.12) },
-      { to: { ...down, pinch: 0, curl: CURLS.open, p: add(down.p, [0, PUT_UP_M, 0.03]) }, ticks: ticks(0.08), lift: 0.006, then: "free" },
+      // AND OVER A THING THAT STANDS BESIDE IT (the lead's B1545, 3: "the standing thing moves 0 mm"). MEASURED before
+      // this, the table of 3b5b7123, the bound on: the keys carried by the left hand to (0.2, 0.3), 47 mm from his
+      // glass's axis, and let go: the table sent the keys home from the let-go, and the empty hand, its wrist at
+      // (0.161, 0.836, 0.366), 85 mm from the glass's axis and 11 mm over its top, went back 28 mm toward the seat
+      // and took the glass 48.8 mm with it. So the hand rises where it is until its flat is over what stands
+      // within its reach there and where it goes back to (hoverOver, the idle hover's own rule), at the same
+      // speed as before, and goes back only then.
+      { to: { ...down, pinch: 0, curl: CURLS.open, p: add(down.p, [0, putUp, 0]) }, ticks: Math.max(ticks(0.12), Math.ceil((putUp / PUT_UP_M) * ticks(0.12))) },
+      { to: { ...down, pinch: 0, curl: CURLS.open, p: add(down.p, [0, putUp, 0.03]) }, ticks: ticks(0.08), lift: 0.006, then: "free" },
     ]);
   };
   /** The ticks over which a carry that a line has just begun comes up to its lag (0.2 s). */
@@ -868,6 +954,23 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       // the hand he chose, unless he has switched hands himself meanwhile.
       let by = side;
       const from = (x: HandSide, of: ThingShape) => dist(graspPose(x, c, of).p, shoulderOf(x, c));
+      /** Whether the table's slide, asked now for this hand, would bring the thing to lie within this hand's reach. */
+      const slidesIn = (x: HandSide, of: ThingShape): boolean => {
+        if (!port.slideBackAhead) return true;
+        const wait = { ...graspPose(x, c, of), p: tidy3(onArm(x, graspPose(x, c, of).p, BOUND_FULL_M - BACK_INSIDE_M)) };
+        // (a thing that lies in the waiting hand's own catch is given to it by the hands' system with no slide
+        // asked: system.ts, T.grabReachM from the grip's point, the palm's for a thing the whole hand takes)
+        const whole = gripFor(x, of).name === "fist";
+        const off = rot(qConj(of.q), sub(add(wait.p, rot(wait.q, whole ? palmPointLocal(x) : pinchPointLocal(x))), of.p));
+        const catchM = of.flat ? Math.max(Math.hypot(off[0], off[2]) - of.radius, Math.abs(off[1]) - of.halfHeight) : len(off) - Math.max(of.radius, of.halfHeight);
+        if (catchM <= T.grabReachM) return true;
+        const under = add(wait.p, rot(wait.q, gripFor(x, of).thingInHand.p));
+        const ahead = port.slideBackAhead(world, of.id, [under[0], under[2]]);
+        if (!ahead) return false;
+        return from(x, { ...of, p: [ahead.ends[0], of.p[1], ahead.ends[1]], where: "table" }) <= BOUND_FULL_M;
+      };
+      /** A hand that could take a thing now: nothing in it, on no line, not showing the watch, no throw just made. */
+      const atEase = (x: HandSide) => !s.watchUp && s[x].holds === null && s[x].mode === "free" && s[x].line.length === 0 && s[x].follow === 0;
       if (shape && playersOwn(port, world, shape)) {
         const o = other(side);
         if (!s.watchUp && s[o].holds === null && s[o].mode === "free" && s[o].line.length === 0 && s[o].follow === 0 && from(o, shape) < from(side, shape) - 1e-9) by = o;
@@ -891,10 +994,23 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         else if (by === s.lent) s.lent = null;
         s.active = by;
         grab(world, by, shape);
-      } else if (BOUND.on && comesBack(world, shape) && from(other(by), shape) > BOUND_FULL_M) {
+      } else if (BOUND.on && comesBack(world, shape) && (from(other(by), shape) > BOUND_FULL_M || (!atEase(other(by)) && slidesIn(by, shape)))) {
         // his own stack, card or keys past the reach of both hands: taken by the stroke in reverse (the lead's
         // B1347, 1), the hand at its waiting place inside the bound. One that lies within the other hand's reach
-        // is that hand's to take; with that hand busy it is not reached for and does not move, as before.
+        // is that hand's to take when that hand is at ease (the rules above have given it the mouse by then).
+        // WITH THAT HAND BUSY THE FREE HAND TAKES IT, THE SAME WAY (the lead's B1548, 2: "a thing of his that he
+        // presses and that lies within the busy hand's reach is taken by the free hand whenever the free hand can
+        // reach it"). MEASURED before this, the table's 3b5b7123: the card at place 4 of the fan, stroked by the
+        // left hand to (0.065, 0.085) with the fan in the right, came to rest at z 0.0651, 0.8162 m from the left
+        // shoulder and 0.7879 m from the right, 2.1 mm inside the right hand's bound; pressed again it was not
+        // reached for, lay there, and the game took it when game.commitSeconds were over.
+        // "WHENEVER THE FREE HAND CAN REACH IT": the table's slide is read ahead (the port's slideBackAhead, nothing
+        // written), and the thing is asked back only where that slide ends within the free hand's reach, by the
+        // rule callBack has for taking it there, or where the thing lies in the waiting hand's own catch (the card
+        // at place 4 does: no slide is asked for it). Where it would end short the thing is not reached for and does
+        // not move, as before. MEASURED without this reading, tests/hands.mouse-reach.test.ts on a merge with
+        // 3b5b7123: his keys at their own place, the stack in the left hand, pressed with the right: the slide
+        // was asked, ended short, the keys lay 19.15 mm from where they had lain and in no hand.
         if (by !== side && s.lent === null) s.lent = side;
         else if (by === s.lent) s.lent = null;
         s.active = by;
@@ -1011,7 +1127,15 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     let goal = to.p;
     // keep the wrists apart: the hand the mouse moves goes round the other one
     const apart = APART_M;
-    if (h.mode !== "watch" && h.mode !== "latched" && h.mode !== "press" && dist(goal, o.p) < apart) {
+    // (an empty hand across the felt at its own height, `aside` above. MEASURED before this, this tree's table,
+    // the bound on: the keys sent to (0.2, 0.3) by the left hand, both hands then empty and inside each other's
+    // keep-off, each stepped over the other tick after tick, the left to 1.0939 m and the right to 0.982 m; and
+    // the right hand, put from its place by the left's passing, ended every row at (0.116, 0.948, 0.517), 85 mm
+    // over where it stood before, 0.2000 m from the left wrist: the way straight down to its place ran inside the
+    // keep-off and each step was put over the other wrist again.)
+    const empty = h.mode === "free" && h.holds === null;
+    if (empty) goal = aside(side, goal, o.p);
+    else if (h.mode !== "watch" && h.mode !== "latched" && h.mode !== "press" && dist(goal, o.p) < apart) {
       const away = sub(goal, o.p);
       const dir = len(away) > 1e-6 ? norm([away[0], Math.max(away[1], 0) + 0.02, away[2]]) : ([0, 1, 0] as Vec3);
       goal = add(o.p, scale(dir, apart));
@@ -1022,8 +1146,18 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const wasOnArm = hovering && dist(h.p, shoulderOf(side, c)) <= ARM_FULL_M;
     // what it keeps clear of: where the other hand rests, when the other hand only rests (so the idle hover never
     // pushes the resting hand from its place, and the two never chase each other); else where the other hand is
-    const clearOf = hovering && o.mode === "free" && o.line.length === 0 ? target(world, other(side)).p : o.p;
+    // (WHERE IT RESTS IN FACT, the lead's B1455, 3 c: an empty hand at rest is kept over a thing that stands, as
+    // below. MEASURED before this, this tree's table: the right hand's rest is asked at (0.140, 0.825, 0.520) and
+    // it stands at (0.140, 0.863, 0.520); the left's hover, kept 0.200004 m from the place asked, stood 0.1989 m
+    // from the place the right hand stands in, and the right hand ended 1.5 to 10 mm from it.)
+    const restOf = target(world, other(side));
+    const clearOf = hovering && o.mode === "free" && o.line.length === 0 ? hoverOver(world, restOf.p, restOf.q) : o.p;
     if (hovering) goal = hoverGoal(side, to.p, clearOf);
+    // AND OFF WHERE THE OTHER HAND IS GOING (the lead's B1455, 3 b): a hand that only rests gives way to the places
+    // of the other hand's line as the line begins, not when the wrist is already within the keep-off. MEASURED
+    // before this: the left hand laid a stack at (0.15, 0.45), its wrist 0.105 m from the right's, and the right
+    // hand, which gave way at a tick's top step only once the left was inside 0.2 m, was 0.1837 m from it.
+    if (empty && !hovering) for (const ph of o.line) if (ph.to) goal = aside(side, goal, ph.to.p);
     // A STACK, A CARD OR THE KEYS OVER A PLACE PAST THE BOUND (ruling B1319, 2 c and d): the hand waits with the thing
     // inside the bound, as far inside as the last stroke is long, while the button is held; when the button comes
     // up (h.sendTo) the stroke sends the thing to the pointer's place. (Let go as the hand came to the bound, the
@@ -1080,10 +1214,31 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const on = hoverStep(side, next, clearOf);
       const over = hoverOver(world, on, h.q);
       next = hoverStep(side, over === on ? on : offStep(h.p, over), clearOf);
+      // (and no farther than a tick's top step: MEASURED before this, the left hand that had laid a stack at
+      // (0.15, 0.45), 0.18 m from the right wrist, turned idle there and stepped 117.0 mm to the keep-off's edge)
+      if (dist(next, h.p) > top) next = add(h.p, scale(norm(sub(next, h.p)), top));
+    } else if (empty) {
+      // (THE TWO DO NOT CLIMB EACH OTHER, the lead's B1552, 2. MEASURED before this, the page's seat-press row, seed
+      // 2: his fan held at the pointer's place, the right wrist inside 0.2 m of the left at rest, both hands took
+      // the branch below, each sent over the other a top step at a time: both rose 36.67 mm a tick, fell back and
+      // rose again while the pointer stood still, and the button's up found the hand at 2.185 m/s, so the fan was
+      // thrown and not laid: 0 cards in his row 62 ticks later. tests/hands.mouse-fanrow.test.ts.)
+      // an empty hand: aside across the felt, no farther than a tick's top step; where that step would end inside
+      // the keep-off and the hand is not inside it, round its edge (roundTo, which adds no height of its own)
+      const out = aside(side, next, o.p);
+      const short = dist(out, h.p) <= top + 1e-9 ? out : add(h.p, scale(norm(sub(out, h.p)), top));
+      next = dist(short, o.p) < apart && dist(h.p, o.p) >= apart - 1e-6 && dist(out, o.p) > 1e-6 ? roundTo(h.p, out, o.p, apart, top) : short;
     } else if (h.mode !== "watch" && h.mode !== "latched" && h.mode !== "press" && dist(next, o.p) < apart) {
       // on its way past the other hand: over it, never through it
       const out = sub(next, o.p);
-      next = add(o.p, scale(norm([out[0], Math.abs(out[1]) + 0.03, out[2]]), apart));
+      const over = add(o.p, scale(norm([out[0], Math.abs(out[1]) + 0.03, out[2]]), apart));
+      // ROUND IT, NOT ACROSS IT IN ONE TICK (the lead's B1382, 7: no wrist step over 36.67 mm). The place over the
+      // other wrist is the mirror of a place under it. MEASURED before this, real table, seed 2, the bound on: the
+      // left hand carried a stack toward (0.44, 0) and came to the right wrist's 0.2 m from 63 mm under it, and
+      // stepped 156.3 mm up in one tick; let go and on its way back it stepped 44.0, 41.8 and 38.1 mm; the right
+      // hand at rest, the left passing 67 mm over it, stepped 169.0 mm up in one tick. So a place over it that is
+      // farther than a tick's top step is gone toward round the 0.2 m, a top step at a time.
+      next = dist(over, h.p) <= top + 1e-9 ? over : roundTo(h.p, over, o.p, apart, top);
     }
     // THE BOUND (rulings B1286, 2 and 3; B1295, 3 (i)): a hand that carries, or goes on after a throw, is asked no
     // farther from its shoulder than the arm and the lean. A carried thing with a way of its own is let go as the
