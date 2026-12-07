@@ -7,8 +7,8 @@
   "sha256": {
     "public/assets/men/sal-body.film.glb": "a53be856b830e67c438155ed1615a6425875c6d8cfd2b5dc8c3d596f4021dda3",
     "public/assets/men/sal-head.film.glb": "ed95a2126f343fd0a02e9e42c03dffe2ce65fd4f1f8b2dfa970493255c3f8d85",
-    "public/models/hands/left-hand.film.glb": "749a07bfdcf3066f38dcd38d1b826de2ff94a37fb805e4d514d0a7eeb3bc0634",
-    "public/models/hands/right-hand.film.glb": "43cec2dff19f4f73a446db19463c3cff2b2e3ab3c4db64457bc375ced5578e0b",
+    "public/models/hands/left-hand.film.glb": "276959347c576f694b4867337323733c4a61dbe756600faa92f6f8f3907e417d",
+    "public/models/hands/right-hand.film.glb": "71d0bfcaaed5d0f581c19fcb988fc3bab1769fe4405be6cf7725e3c45be0010f",
     "public/models/room/room.film.glb": "109a419a8fa2e3a243cd3ba45c5369548715c2597934d609095a9b9e3c7edfd6",
     "public/models/table/table.film.glb": "c0df122f56c6d8476bfd0a913fd83db4bc7431df40f66a8a41afa8cad8e6ebec",
     "config/look.json": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
@@ -16,7 +16,7 @@
     "src/world/look.ts": "46d47b227862ed8559d7bb13de6b95a763e35111aa49d0725acc7b89c2d725f9",
     "src/world/materials.ts": "3345450265f79045c8847d23f3c8dda8d56f9807dd86a10142b9c1066815d3d6",
     "src/hands/built.ts": "5c241f5d44d3b32594a9884a500ac250337a6991ecf49ad72e20f562f1ec8932",
-    "src/hands/sleeve.ts": "8ecc7000e1050367c592cee33a65858d3d2fdf1dec5a25ea4685da086cd81f54",
+    "src/hands/sleeve.ts": "fe493903a43f9caae89dd7abc1346c33adc8537ebb63c098f114c10007e9b4bb",
     "src/scenes/sal/built/man.ts": "b349a4fdb9c8c73c97ed9f1c9fc24d95493e6f2487e17ce190c3b13b0524c393",
     "src/scenes/sal/puppet/system.ts": "6f6e072ea9b3ff9002d12641ad1ac81377264b219d16809886c56507a128745b"
   },
@@ -72,50 +72,50 @@
     "camera": "eyes",
     "film": {
       "left_hand": {
-        "pixels": 8342,
+        "pixels": 8406,
         "median": [
           218,
           159,
           128
         ],
-        "over240RedPercent": 7.6,
+        "over240RedPercent": 7.7,
         "saturation": 0.41,
         "luma5_50_95": [
-          96,
+          94,
           169,
           211
         ],
-        "lumaSpread": 115
+        "lumaSpread": 117
       },
       "right_hand": {
-        "pixels": 7531,
+        "pixels": 7596,
         "median": [
           210,
-          150,
-          119
+          149,
+          118
         ],
-        "over240RedPercent": 2.9,
+        "over240RedPercent": 3,
         "saturation": 0.43,
         "luma5_50_95": [
           74,
-          160,
-          178
+          159,
+          179
         ],
-        "lumaSpread": 104
+        "lumaSpread": 105
       },
       "cuffs": {
-        "pixels": 11325,
+        "pixels": 10863,
         "median": [
-          88,
-          94,
-          112
+          86,
+          93,
+          111
         ],
         "over240RedPercent": 0,
-        "saturation": 0.22,
+        "saturation": 0.23,
         "luma5_50_95": [
-          64,
-          94,
-          123
+          63,
+          92,
+          122
         ],
         "lumaSpread": 58
       }
