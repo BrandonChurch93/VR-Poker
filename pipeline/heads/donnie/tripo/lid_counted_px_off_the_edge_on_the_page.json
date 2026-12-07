@@ -34,6 +34,9 @@
      "eyeLookDownRight": 0.0575,
      "eyeLookOutRight": 0.9
     },
+    "drawer": {
+     "renderer": "SwiftShader (the page's builder's probe's drawer; stills written before the drawer's name was)"
+    },
     "draws": [
      {
       "a4Sha256": "73b1d2656423ff548fa34c226ae10ccb4f2808dbf36ef765a5dac1acd875b9cf",
@@ -92,6 +95,9 @@
      "h": 140
     },
     "eyeShapesThePageHadSet": null,
+    "drawer": {
+     "renderer": "SwiftShader (the page's builder's probe's drawer; stills written before the drawer's name was)"
+    },
     "draws": [
      {
       "a4Sha256": "2fcd6cc353c77199cfb33e900d0b8ca4081fd4743bc41fd1c6362c7506adcda1",

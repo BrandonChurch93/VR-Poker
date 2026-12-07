@@ -25,7 +25,9 @@ mkdirSync(out, { recursive: true });
 const server = await createServer({ root, server: { port: 0, host: "127.0.0.1" }, logLevel: "silent" });
 await server.listen();
 const url = `http://127.0.0.1:${server.httpServer.address().port}`;
-const browser = await chromium.launch({ headless: true, args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
+// --drawer gl: a second drawer (run under xvfb-run -a): ANGLE on the machine's own GL (Mesa's llvmpipe here) instead of SwiftShader
+const drawer = arg("drawer", "swiftshader");
+const browser = await chromium.launch(drawer === "gl" ? { headless: false, args: ["--use-gl=angle", "--use-angle=gl", "--enable-webgl", "--ignore-gpu-blocklist", "--disable-gpu-sandbox", "--no-sandbox"] } : { headless: true, args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
 try {
   const page = await (await browser.newContext({ viewport: { width, height } })).newPage();
   await page.route("**/src/capture/api.ts*", async (route) => {
@@ -66,6 +68,7 @@ try {
     writeFileSync(resolve(out, name + ".png"), Buffer.from(data.split(",")[1], "base64"));
   };
   await grab("a4", false, false, false); await grab("noL4", true, false, false); await grab("noR4", false, true, false); await grab("a1", false, false, true); await grab("none1", true, true, true);
-  writeFileSync(resolve(out, "stills.json"), JSON.stringify({ tool: "pipeline/heads/donnie/tripo/lid_edge_stills.mjs", headSha256: headSha, headServedTimes: served, tier, seed, state, crop, size: [width, height] }, null, 1));
+  const drawerSays = await page.evaluate(() => { const gl = window.__lidProbe.renderer.getContext(); const e = gl.getExtension("WEBGL_debug_renderer_info"); return { renderer: e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER), version: gl.getParameter(gl.VERSION), maxSamples: gl.getParameter(gl.MAX_SAMPLES) }; });
+  writeFileSync(resolve(out, "stills.json"), JSON.stringify({ tool: "pipeline/heads/donnie/tripo/lid_edge_stills.mjs", drawerAsked: drawer, drawerSays, headSha256: headSha, headServedTimes: served, tier, seed, state, crop, size: [width, height] }, null, 1));
   console.log(JSON.stringify({ out, tick: state.tick, action: state.action }));
 } finally { await browser.close(); await server.close(); }

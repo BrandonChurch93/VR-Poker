@@ -1,0 +1,310 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lid_px_cause.mjs",
+ "drawerAsked": "gl",
+ "drawerSays": {
+  "renderer": "ANGLE (Mesa, llvmpipe (LLVM 22.1.2 256 bits), OpenGL 4.6)",
+  "vendor": "Google Inc. (Mesa)",
+  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "maxSamples": 8,
+  "depthBits": 24
+ },
+ "headSha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+ "headServedTimes": 0,
+ "tier": "rough",
+ "seed": 2,
+ "state": {
+  "tick": 4555,
+  "action": "look at his cards",
+  "eye": [
+   0,
+   1.2,
+   0.9
+  ],
+  "head": [
+   0.6354,
+   1.2559,
+   0.0268
+  ],
+  "fov": 13.3
+ },
+ "px": [
+  [
+   784,
+   474
+  ],
+  [
+   632,
+   476
+  ],
+  [
+   700,
+   470
+  ]
+ ],
+ "balls": [
+  {
+   "name": "eyeball_L",
+   "material": "donnie_clay_eye",
+   "type": "MeshPhysicalMaterial",
+   "castShadow": false,
+   "receiveShadow": true,
+   "side": 2,
+   "clearcoat": 0,
+   "transmission": 0,
+   "transparent": false,
+   "renderOrder": 0
+  },
+  {
+   "name": "eyeball_R",
+   "material": "donnie_clay_eye",
+   "type": "MeshPhysicalMaterial",
+   "castShadow": false,
+   "receiveShadow": true,
+   "side": 2,
+   "clearcoat": 0,
+   "transmission": 0,
+   "transparent": false,
+   "renderOrder": 0
+  }
+ ],
+ "coloursOfEachPxInEachDrawing": {
+  "0 asItIs": [
+   [
+    174,
+    76,
+    56
+   ],
+   [
+    244,
+    151,
+    120
+   ],
+   [
+    154,
+    66,
+    47
+   ]
+  ],
+  "1 ballsHidden": [
+   [
+    174,
+    76,
+    56
+   ],
+   [
+    244,
+    151,
+    120
+   ],
+   [
+    154,
+    66,
+    47
+   ]
+  ],
+  "2 oneSample": [
+   [
+    174,
+    76,
+    56
+   ],
+   [
+    244,
+    151,
+    120
+   ],
+   [
+    154,
+    66,
+    47
+   ]
+  ],
+  "3 ballsCastNoShadow": [
+   [
+    174,
+    76,
+    56
+   ],
+   [
+    244,
+    151,
+    120
+   ],
+   [
+    154,
+    66,
+    47
+   ]
+  ],
+  "4 ballsTakeNoShadow": [
+   [
+    174,
+    76,
+    56
+   ],
+   [
+    244,
+    151,
+    120
+   ],
+   [
+    154,
+    66,
+    47
+   ]
+  ],
+  "5 ballsFrontFacesOnly": [
+   [
+    174,
+    76,
+    56
+   ],
+   [
+    244,
+    151,
+    120
+   ],
+   [
+    154,
+    66,
+    47
+   ]
+  ],
+  "6 ballsNoClearcoat": [
+   [
+    174,
+    76,
+    56
+   ],
+   [
+    244,
+    151,
+    120
+   ],
+   [
+    154,
+    66,
+    47
+   ]
+  ],
+  "7 ballsColourNotWritten": [
+   [
+    174,
+    76,
+    56
+   ],
+   [
+    244,
+    151,
+    120
+   ],
+   [
+    154,
+    66,
+    47
+   ]
+  ],
+  "8 ballsDrawnFirst": [
+   [
+    174,
+    76,
+    56
+   ],
+   [
+    244,
+    151,
+    120
+   ],
+   [
+    154,
+    66,
+    47
+   ]
+  ],
+  "9 ballsDepthNotWritten": [
+   [
+    174,
+    76,
+    56
+   ],
+   [
+    244,
+    151,
+    120
+   ],
+   [
+    154,
+    66,
+    47
+   ]
+  ],
+  "10 flatKinds": [
+   [
+    255,
+    16,
+    19
+   ],
+   [
+    255,
+    24,
+    22
+   ],
+   [
+    255,
+    16,
+    19
+   ]
+  ],
+  "11 flatKindsBallsHidden": [
+   [
+    255,
+    16,
+    19
+   ],
+   [
+    255,
+    24,
+    22
+   ],
+   [
+    255,
+    16,
+    19
+   ]
+  ],
+  "12 ballsHalfSize": [
+   [
+    174,
+    76,
+    56
+   ],
+   [
+    244,
+    151,
+    120
+   ],
+   [
+    154,
+    66,
+    47
+   ]
+  ],
+  "13 asItIs": [
+   [
+    174,
+    76,
+    56
+   ],
+   [
+    244,
+    151,
+    120
+   ],
+   [
+    154,
+    66,
+    47
+   ]
+  ]
+ }
+}

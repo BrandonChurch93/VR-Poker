@@ -10,6 +10,8 @@ a counted px, and whether a px whose middle lies on a ball touches it). Per tier
 px that touch none (their places), the opening's own edge px counted (a count, against no bar); and the px that touch none in at least two
 of the three draws (the row's number; with fewer than three draws the row has no number). The frame "first" is the preset's own first
 frames with the eye shapes the page itself had set (written beside it): it is the page's nearest to rest, not shapes set to 0.
+The drawer's own name (stills.json drawerSays) is written beside each reading. With fewer than three folders the row has no number, the
+draws are still listed.
 It judges nothing and moves no bar.
 """
 import argparse, hashlib, json, os, subprocess, sys, tempfile
@@ -26,7 +28,7 @@ for spec in a.draws.split(';'):
         draws.append(dict(a4Sha256=hashlib.sha256(open(os.path.join(d, 'a4.png'), 'rb').read()).hexdigest(), counted=R['total'], countedThatTouchNoPxOfABall=[list(p) for p in off], countedOnTheOpeningsOwnEdge=R['total'] - len(off), openingsWholeEdgePx={k: v['openingsWholeEdgePx'] for k, v in R['balls'].items()}))
         first = first or (R, S)
     R, S = first; stand = sorted(p for p, n in seen.items() if n >= 2) if len(draws) >= 3 else None
-    doc['readings'].setdefault(tier, {})[frame] = dict(headSha256=R['headSha256'], checkout=R['checkout'], camera=R['camera'], seed=R['seed'], tick=R['tick'], action=S['state'].get('action'), cut=R['cut'], eyeShapesThePageHadSet=S['state'].get('eyeShapesThePageHadSet'), draws=draws,
+    doc['readings'].setdefault(tier, {})[frame] = dict(headSha256=R['headSha256'], checkout=R['checkout'], camera=R['camera'], seed=R['seed'], tick=R['tick'], action=S['state'].get('action'), cut=R['cut'], eyeShapesThePageHadSet=S['state'].get('eyeShapesThePageHadSet'), drawer=S.get('drawerSays', dict(renderer='SwiftShader (the page\'s builder\'s probe\'s drawer; stills written before the drawer\'s name was)')), draws=draws,
                                                      touchNoneInTwoDrawsOfThree=None if stand is None else [list(p) for p in stand], count=None if stand is None else len(stand))
     print(tier, frame, 'draws', len(draws), 'counted', [d['counted'] for d in draws], 'touch none', [len(d['countedThatTouchNoPxOfABall']) for d in draws], 'in two of three', stand)
 json.dump(doc, open(a.out, 'w'), indent=1)
