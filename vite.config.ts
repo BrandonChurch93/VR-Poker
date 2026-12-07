@@ -68,8 +68,8 @@ const BROWSER_TESTS = [
 // A line that names one of them still runs it where it always ran (B1393 (5)):
 //   npx vitest run --project unit tests/men.cuts.test.ts      runs the file, in `unit`, as before
 //   npx vitest run tests/scene.sal.                           runs Sal's files, each once, in `unit`
-//   npx vitest run --project nights                           runs the 27, one at a time
-//   npx vitest run --project unit                             runs the unit files WITHOUT the 27
+//   npx vitest run --project nights                           runs the 28, one at a time
+//   npx vitest run --project unit                             runs the unit files WITHOUT the 28
 //   npm test                                                  runs every file: unit, then nights, then browser
 //
 // Six of them are not whole-night files: tests/hands.stroke-calls, tests/scene.sal.draw-cost,
@@ -80,6 +80,9 @@ const BROWSER_TESTS = [
 // joiner on the lead's B2131 (3); the bars are as they were and no limit is lengthened.
 // A seventh goes with them on the lead's B2136 (1): tests/faces.eased-step judges a mean of measured
 // milliseconds (the cost of 1,200 frames of three men's faces, under 2.0 ms a frame); its bar is as it was.
+// tests/scene.sal.serve is here on the lead's B2161 (2): its first row loads Sal's film files and fell on its
+// own limit of 30,000 ms beside two heavy files (30,209 to 31,109 ms; alone 24,616 ms, Sal's scene's second
+// builder). The limit is as it was.
 const NIGHT_TESTS = [
   "tests/faces.eased-step.test.ts",
   "tests/hands.mouse-press.test.ts",
@@ -100,6 +103,7 @@ const NIGHT_TESTS = [
   "tests/scene.sal.b931-gather.test.ts",
   "tests/scene.sal.draw-cost.test.ts",
   "tests/scene.sal.handsteps.test.ts",
+  "tests/scene.sal.serve.test.ts",
   "tests/scene.sal.sip-glass.test.ts",
   "tests/scene.sal.sync-fan.test.ts",
   "tests/shop.takeoff-night.test.ts",
