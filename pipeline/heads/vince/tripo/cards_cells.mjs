@@ -5,7 +5,7 @@
 // --seed (2), stepped by the page's own clock to --tick, and drawn by the page's own draw (vrPoker.still("eyes"))
 // through the capture's free camera at --place, aimed at the room's point where --aimhead (a point of the head file's own
 // frame) stands at that tick, --fov degrees upright, --px px square. The face, the head's turn and the eyeballs' turns
-// are the page's: this tool sets no shape and turns nothing.
+// are the page's: this tool sets no shape and turns nothing, but with --nolook 1 (see NO LOOK AND NO SHAPE below).
 //   --raw <his file> --rawframe <metres a unit,origin x,y,z>: his file as it came stands where the built head stands at
 //   that tick (holes.mjs's own way: under the head node's parent, the built head hidden), drawn by the same draw.
 //   --discs <json>: {tier: {left, right}}: each ball's painted disc's middle in the ball's own axes (eye_lines.py's
@@ -39,7 +39,11 @@ try {
   await page.addInitScript(() => {
     const seen = { renderers: [], last: null }; window.__seen = seen; const t = new EventTarget(); window.__THREE_DEVTOOLS__ = t;
     t.addEventListener("observe", (e) => { const o = e.detail; if (!o || !o.isWebGLRenderer) return; seen.renderers.push(o); const draw = o.render;
-      o.render = function (s, c) { if (s && s.isScene && c && c.isCamera && s.getObjectByName("vince_head")) seen.last = { scene: s, camera: c }; return draw.call(this, s, c); }; });
+      o.render = function (s, c) { if (s && s.isScene && c && c.isCamera && s.getObjectByName("vince_head")) { seen.last = { scene: s, camera: c };
+          // --nolook: straight before every draw, after all the page has set: every shape on the head's meshes at 0 and each ball at the turn its node has in the head file
+          const nl = window.__noLook; if (nl) { const root = s.getObjectByName("vince_head"); root.traverse((m) => { if (m.isMesh && m.morphTargetInfluences) { for (let i = 0; i < m.morphTargetInfluences.length; i++) if (m.morphTargetInfluences[i] !== 0) { nl.shapesSetTo0++; m.morphTargetInfluences[i] = 0; } } });
+            for (const nm of ["eyeball_L", "eyeball_R"]) { const b = root.getObjectByName(nm); if (b) { b.quaternion.fromArray(nl[nm]); b.updateMatrix(); } } nl.draws++; } }
+        return draw.call(this, s, c); }; });
   });
   await page.reload({ waitUntil: "load" });
   await page.waitForFunction(() => window.vrPoker && window.vrPoker.ready, null, { timeout: 600000 });
@@ -77,6 +81,17 @@ try {
       console.log(JSON.stringify(rows[rows.length - 1]));
     }
     writeFileSync(`${out}/${tier}.trace.json`, JSON.stringify(rows, null, 1) + "\n"); await closeAll(); process.exit(0);
+  }
+  // --nolook 1: NO LOOK AND NO SHAPE (lead's B2548 (4)): from here on every draw of the page that holds Vince's head is
+  // drawn with every shape of the head's meshes at 0 and each ball at the turn its node has in the head file the page
+  // loaded (read here from public/assets/men/vince-head.<tier>.glb). The head's own turn and the lens stay the page's.
+  let noLook = null;
+  if (a.has("nolook")) {
+    const buf = readFileSync(`public/assets/men/vince-head.${tier}.glb`); const j = JSON.parse(buf.subarray(20, 20 + buf.readUInt32LE(12)).toString("utf8")); const turn = {};
+    for (const n of j.nodes) if (n.name === "eyeball_L" || n.name === "eyeball_R") turn[n.name] = n.rotation || [0, 0, 0, 1];
+    if (!turn.eyeball_L || !turn.eyeball_R) throw new Error("the head file names no eyeball_L and eyeball_R");
+    noLook = { theBallsTurnsInTheFile: turn };
+    await page.evaluate((t) => { window.__noLook = { ...t, shapesSetTo0: 0, draws: 0 }; }, turn);
   }
   let raw = null;
   if (a.flag("raw")) {
@@ -166,6 +181,8 @@ try {
     for (const k of ["left", "right"]) read.balls[k].px = pxRead[k];
     read.pxRead = { stillPx: pxRead.stillPx, darkUnderLumaOf255: pxRead.darkUnderLumaOf255 };
   }
-  writeFileSync(`${out}/${tier}.${name}.json`, JSON.stringify({ tier, name, preset, seed, at, hook, place, aimHead, aimInTheRoom: aim.map((x) => +x.toFixed(5)), uprightDeg: fov, px: PX, raw, ...read }, null, 1) + "\n");
+  if (noLook) noLook.asDrawn = await page.evaluate(() => { const nl = window.__noLook; const root = window.__dbg.g.scene.getObjectByName("vince_head"); let most = 0; root.traverse((m) => { if (m.isMesh && m.morphTargetInfluences) for (const v of m.morphTargetInfluences) most = Math.max(most, Math.abs(v)); });
+    return { drawsHeld: nl.draws, shapeValuesSetTo0OverAllDraws: nl.shapesSetTo0, largestShapeValueLeftOnTheHeadsMeshes: most, ballsTurnsAfterTheLastDraw: { eyeball_L: root.getObjectByName("eyeball_L").quaternion.toArray(), eyeball_R: root.getObjectByName("eyeball_R").quaternion.toArray() } }; });
+  writeFileSync(`${out}/${tier}.${name}.json`, JSON.stringify({ tier, name, preset, seed, at, hook, place, aimHead, noLook, aimInTheRoom: aim.map((x) => +x.toFixed(5)), uprightDeg: fov, px: PX, raw, ...read }, null, 1) + "\n");
   console.log(JSON.stringify({ at, tick: read.tick, vince: read.vince, shapes: read.shapes, balls: read.balls, pxRead: read.pxRead }));
 } finally { await closeAll(); }
