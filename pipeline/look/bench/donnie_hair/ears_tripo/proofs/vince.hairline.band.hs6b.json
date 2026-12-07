@@ -1,0 +1,151 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hairline_his_bake.py",
+ "head": "hs6.glb",
+ "headSha256": "38c78a03cc45ec5a16b0b1d9a9789f869c06745eafabea5ec4f0fba9706692cd",
+ "headBytes": 3534928,
+ "rows": [
+  4982,
+  4983,
+  4984,
+  4989,
+  4990,
+  4991,
+  5022,
+  5044,
+  5067,
+  5068,
+  5763,
+  5764,
+  5766,
+  5767,
+  5768,
+  5769,
+  5770,
+  5771,
+  5785,
+  5786,
+  5787,
+  5788,
+  5789,
+  5790,
+  5791,
+  5792,
+  5793,
+  5794,
+  5795,
+  5796,
+  5797,
+  5798,
+  5799,
+  5800,
+  5801,
+  5817,
+  5818,
+  5820,
+  5832,
+  5834,
+  5860,
+  5890,
+  5960,
+  6013,
+  6014,
+  6017,
+  6039,
+  6040
+ ],
+ "rowsOfHairAndSkinPointsAmongThem": 0,
+ "rowsOfHairAndSkinPointsInTheHead": 179,
+ "picture": 1024,
+ "texelsUnderTheRows": 10138,
+ "rowsThatTouchThem": {
+  "rows": 58,
+  "allHair": 58,
+  "allSkin": 0,
+  "hairAndSkin": 0,
+  "texels": 3939
+ },
+ "his": {
+  "onlyPointsOfHisKeptHairRows": false,
+  "points": 2531473,
+  "pointsNearTheRows": 331710,
+  "colourPicture": 4096,
+  "glb": "his.inframe.glb",
+  "glbSha256": "265cdf4902e60c48c7f23f724600c6b30797a43c7b62b051ea51ad6e9b94a54e",
+  "frame": "vince.rough"
+ },
+ "nearestPointOfHisMm_middle_90th_most": [
+  1.39,
+  3.82,
+  7.99
+ ],
+ "fitOnTheRowsThatTouch": {
+  "used": true,
+  "texels": 3939,
+  "r": {
+   "gain": 0.7425,
+   "offset": 10.65,
+   "leftOver_rootMeanSquare": 5.96,
+   "withoutFit_rootMeanSquare": 7.56
+  },
+  "g": {
+   "gain": 0.8665,
+   "offset": 3.61,
+   "leftOver_rootMeanSquare": 3.56,
+   "withoutFit_rootMeanSquare": 3.84
+  },
+  "b": {
+   "gain": 0.9547,
+   "offset": 1.87,
+   "leftOver_rootMeanSquare": 3.84,
+   "withoutFit_rootMeanSquare": 3.86
+  },
+  "hisMeanThere_rgb": [
+   40.3,
+   27.6,
+   39.3
+  ],
+  "headsMeanThere_rgb": [
+   40.6,
+   27.6,
+   39.4
+  ]
+ },
+ "texelsKept_hisFartherThanMm": {
+  "mm": 6.0,
+  "texels": 158
+ },
+ "theRowsTexels_meanRgb_was_now": [
+  [
+   41.3,
+   27.7,
+   39.0
+  ],
+  [
+   54.2,
+   36.7,
+   47.1
+  ]
+ ],
+ "theRowsTexels_dark_meanUnder70_was_now": [
+  9840,
+  9033
+ ],
+ "paddingTexelsWritten": 1832,
+ "texelsChanged": 10986,
+ "texelsChangedUnderOtherRows": 0,
+ "colourPicture": {
+  "format": "JPEG, the picture's own tables",
+  "theRowsTexels_readBack_offWhatWasWritten_rootMeanSquare": 3.22,
+  "name": "his_colour",
+  "bytesWas": 112990,
+  "bytesNow": 113757
+ },
+ "out": "hs6b.glb",
+ "outSha256": "2da7fdcbe91c49dac31272d6d896261e35f0a19b0622f5b2a1cc66e723a83f60",
+ "outBytes": 3535696,
+ "everyPointRowAndUnwrappingAsBefore": true,
+ "pointsAndRows": [
+  7439,
+  12646
+ ]
+}

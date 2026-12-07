@@ -1,0 +1,186 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/skin_top_rows.py",
+ "box_x0_y0_x1_y1": [
+  820,
+  515,
+  1070,
+  660
+ ],
+ "skinPx": "lum over 105 and red over 150",
+ "runPx": 3,
+ "jumpPx": 2,
+ "bandPx": 17,
+ "darkUnderLum": 12.0,
+ "his": {
+  "still": "his.rough.x3.rest.rest.png",
+  "stillSha256": "b21eed40c7d11efa00ae879888e173057e12447ee6beb5e9b2713bc91bf58c4a",
+  "record": {
+   "head": {
+    "file": "/tmp/vh/his.inframe.glb",
+    "sha256": "265cdf4902e60c48c7f23f724600c6b30797a43c7b62b051ea51ad6e9b94a54e",
+    "bytes": 105838012
+   },
+   "checkout": {
+    "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+    "filesThatDifferFromTheCommit": 0
+   },
+   "view": {
+    "name": "rest",
+    "yaw": 0,
+    "pitch": 0
+   },
+   "camera": {
+    "name": "x3",
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     -0.81,
+     1.47,
+     -0.02
+    ],
+    "fovDeg": 26.3
+   }
+  },
+  "columnsWithNoTop": 0,
+  "bandPx": 4086,
+  "darkPxInItsOwnBand": 3750,
+  "meanStepOfLumBetweenColumnsInTheBand": 1.85
+ },
+ "kinds": {
+  "hs6": {
+   "still": "hs6.rough.x3.rest.rest.png",
+   "stillSha256": "289d88439aaabf30b17bb5fbc6f2e6d5af9b9982a0a11e7aa3e45ffe09ded91b",
+   "record": {
+    "head": {
+     "file": "/tmp/vh/c/hs6.glb",
+     "sha256": "38c78a03cc45ec5a16b0b1d9a9789f869c06745eafabea5ec4f0fba9706692cd",
+     "bytes": 3534928
+    },
+    "checkout": {
+     "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+     "filesThatDifferFromTheCommit": 0
+    },
+    "view": {
+     "name": "rest",
+     "yaw": 0,
+     "pitch": 0
+    },
+    "camera": {
+     "name": "x3",
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      -0.81,
+      1.47,
+      -0.02
+     ],
+     "fovDeg": 26.3
+    }
+   },
+   "columnsWithNoTop": 0,
+   "columnsRead_bothHaveATop": 250,
+   "sawEdge": {
+    "his": {
+     "pairsOfColumns": 249,
+     "jumpsOf2PxOrMore": 3,
+     "jumpsOf4PxOrMore": 2,
+     "jumpsOf8PxOrMore": 2,
+     "largestJumpPx": 32
+    },
+    "this": {
+     "pairsOfColumns": 249,
+     "jumpsOf2PxOrMore": 2,
+     "jumpsOf4PxOrMore": 1,
+     "jumpsOf8PxOrMore": 1,
+     "largestJumpPx": 24
+    },
+    "rowMet": true
+   },
+   "wedges": {
+    "bandPx": 3906,
+    "darkPxInItsOwnBand": 3593,
+    "darkPxWhereHisIsNotDark_theCount": 89,
+    "darkPxOnHisSkin": 25,
+    "meanStepOfLumBetweenColumnsInTheBand": 1.5,
+    "rowMet": false
+   },
+   "topMinusHisTopPx_mean_middle_p95abs": [
+    -3.21,
+    -2.0,
+    6.0
+   ]
+  },
+  "hs6b": {
+   "still": "hs6b.rough.x3.rest.rest.png",
+   "stillSha256": "8f8e0bb06f6761d82cab1f0865be25f0c1dca57359a0fab81ef2238379fe6e47",
+   "record": {
+    "head": {
+     "file": "/tmp/vh/c/hs6b.glb",
+     "sha256": "2da7fdcbe91c49dac31272d6d896261e35f0a19b0622f5b2a1cc66e723a83f60",
+     "bytes": 3535696
+    },
+    "checkout": {
+     "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+     "filesThatDifferFromTheCommit": 0
+    },
+    "view": {
+     "name": "rest",
+     "yaw": 0,
+     "pitch": 0
+    },
+    "camera": {
+     "name": "x3",
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      -0.81,
+      1.47,
+      -0.02
+     ],
+     "fovDeg": 26.3
+    }
+   },
+   "columnsWithNoTop": 0,
+   "columnsRead_bothHaveATop": 250,
+   "sawEdge": {
+    "his": {
+     "pairsOfColumns": 249,
+     "jumpsOf2PxOrMore": 3,
+     "jumpsOf4PxOrMore": 2,
+     "jumpsOf8PxOrMore": 2,
+     "largestJumpPx": 32
+    },
+    "this": {
+     "pairsOfColumns": 249,
+     "jumpsOf2PxOrMore": 3,
+     "jumpsOf4PxOrMore": 1,
+     "jumpsOf8PxOrMore": 1,
+     "largestJumpPx": 24
+    },
+    "rowMet": true
+   },
+   "wedges": {
+    "bandPx": 3906,
+    "darkPxInItsOwnBand": 3145,
+    "darkPxWhereHisIsNotDark_theCount": 70,
+    "darkPxOnHisSkin": 11,
+    "meanStepOfLumBetweenColumnsInTheBand": 2.24,
+    "rowMet": false
+   },
+   "topMinusHisTopPx_mean_middle_p95abs": [
+    -3.41,
+    -3.0,
+    6.0
+   ]
+  }
+ }
+}
