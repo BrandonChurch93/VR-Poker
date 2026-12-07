@@ -74,14 +74,16 @@ const keeper = (w: number, h: number): { canvas: HTMLCanvasElement; words: Word[
   const kept: Record<string, unknown>[] = [];
   let path: [number, number][] = [];
   let moved = 0;
+  // Where a picture's own drawing stands on the canvas: the sum of the moves made since the canvas was last whole.
+  let at: [number, number] = [0, 0];
   const pxOf = (font: string): number => Number(/(\d+(?:\.\d+)?)px/.exec(font)?.[1] ?? 10);
   const typeOf = (font: string): TypeName => (font.includes("Shop Pen") ? "pen" : "mono");
   const wide = (text: string, font: string): number => widthOf(text, typeOf(font)) * pxOf(font);
   const now: Record<string, unknown> = { font: "10px monospace", fillStyle: "", strokeStyle: "", lineWidth: 1, textAlign: "left", textBaseline: "alphabetic", globalAlpha: 1 };
   const does: Record<string, (...a: never[]) => unknown> = {
-    save: () => { kept.push({ ...now, moved }); },
-    restore: () => { const last = kept.pop(); if (last) { moved = last.moved as number; delete last.moved; Object.assign(now, last); } },
-    translate: () => { moved += 1; },
+    save: () => { kept.push({ ...now, moved, at }); },
+    restore: () => { const last = kept.pop(); if (last) { moved = last.moved as number; at = last.at as [number, number]; delete last.moved; delete last.at; Object.assign(now, last); } },
+    translate: (x: number, y: number) => { moved += 1; at = [at[0] + x, at[1] + y]; },
     rotate: () => { moved += 1; },
     scale: () => { moved += 1; },
     measureText: (text: string) => ({ width: wide(text, now.font as string) }),
@@ -89,8 +91,9 @@ const keeper = (w: number, h: number): { canvas: HTMLCanvasElement; words: Word[
     moveTo: (x: number, y: number) => { path.push([x, y]); },
     lineTo: (x: number, y: number) => { path.push([x, y]); },
     stroke: () => { if (path.length === 2 && moved === 0) rules.push({ x0: path[0][0], y0: path[0][1], x1: path[1][0], y1: path[1][1], width: now.lineWidth as number, style: now.strokeStyle as string }); },
-    strokeText: (text: string, x: number, y: number) => { words.push({ text, type: typeOf(now.font as string), px: pxOf(now.font as string), x, y, align: now.textAlign as string, pressed: 1, outline: now.lineWidth as number, noughtOutline: 0, fill: "", inPicture: moved > 0 }); },
-    fillText: (text: string, x: number, y: number, most?: number) => {
+    strokeText: (text: string, x0: number, y0: number) => { const [x, y] = [x0 + at[0], y0 + at[1]]; words.push({ text, type: typeOf(now.font as string), px: pxOf(now.font as string), x, y, align: now.textAlign as string, pressed: 1, outline: now.lineWidth as number, noughtOutline: 0, fill: "", inPicture: moved > 0 }); },
+    fillText: (text: string, x0: number, y0: number, most?: number) => {
+      const [x, y] = [x0 + at[0], y0 + at[1]];
       const font = now.font as string;
       const drawn = wide(text, font);
       // The outline drawn under a word: the same word, or a price with its noughts left out of the outline.
@@ -145,13 +148,16 @@ const NOT_MET: ReadonlySet<Kind> = new Set<Kind>([]);
 interface Seen { kind: Kind; text: string; where: string; capital: number; stroke: number; word: Word }
 interface Struck { where: string; text: string; lines: number; faults: string[]; widthOfStroke: number }
 interface Zero { where: string; text: string; face: TypeName; inside: number; mark: boolean }
+/** A word drawn inside a thing's picture (a label on a drawn bottle), as it is seen: it is print as much as a name is. */
+interface Pictured { where: string; text: string; capital: number; stroke: number }
 
-const read = (): { seen: Seen[]; struck: Struck[]; zeros: Zero[]; from: number; widths: [number, number] } => {
+const read = (): { seen: Seen[]; struck: Struck[]; zeros: Zero[]; pictured: Pictured[]; from: number; widths: [number, number] } => {
   const { eye, from } = heldEye();
   const widths: [number, number] = [Infinity, -Infinity];
   const seen: Seen[] = [];
   const struck: Struck[] = [];
   const zeros: Zero[] = [];
+  const pictured: Pictured[] = [];
   const names = new Set<string>(SHOP_ITEMS.map((it) => it.name));
   // The lines of a long name on the opened tile, and the lines of the names on the grid's tiles.
   const nameLines = new Set<string>(SHOP_ITEMS.flatMap((it) => it.name.split(" ").flatMap((_, i, parts) => (i > 0 ? [parts.slice(0, i).join(" "), parts.slice(i).join(" ")] : []))));
@@ -162,7 +168,13 @@ const read = (): { seen: Seen[]; struck: Struck[]; zeros: Zero[]; from: number; 
     const k = keeper(W, H);
     renderHouseCardCanvas(k.canvas, full, dollars, config, { ownedCounts, ...(plate ? { plate } : {}) });
     for (const word of k.words) {
-      if (word.inPicture) continue;
+      if (word.inPicture) {
+        // A word inside a picture is seen where the picture stands on the card (the keeper adds the picture's place).
+        const p = TYPE[word.type];
+        const here = seenAt(eye, word.x, word.y);
+        pictured.push({ where, text: word.text, capital: p.capital * (word.px / W) * here.up + (word.outline / W) * here.up, stroke: p.stem * (word.px / W) * here.across * word.pressed + (word.outline / W) * here.across });
+        continue;
+      }
       const t = TYPE[word.type];
       const isPrice = /^\$[\d,]+$/.test(word.text);
       // The rule drawn through a word: a ruled line that crosses the word's own height and width.
@@ -233,7 +245,7 @@ const read = (): { seen: Seen[]; struck: Struck[]; zeros: Zero[]; from: number; 
       draw(`${it.id}, the opened tile, the table full`, "detail", tile, 999, 0, { word: "TABLE'S FULL", orders: 0 });
     }
   }
-  return { seen, struck, zeros, from, widths };
+  return { seen, struck, zeros, pictured, from, widths };
 };
 
 describe("the print of the buy card in the hand at 25 px a degree, against the bar of the first fresh reading (B1820)", () => {
@@ -287,6 +299,16 @@ describe("the print of the buy card in the hand at 25 px a degree, against the b
     expect(all.zeros.length).toBeGreaterThan(0);
     const shut = all.zeros.filter((z) => Math.floor(z.inside) < BAR.zeroInsidePx || z.mark).map((z) => `${z.text} (${z.where}): ${z.inside.toFixed(1)} px open${z.mark ? ", with a mark" : ""}`);
     expect(shut).toEqual([]);
+  });
+
+  // The third fresh reading (the lead's B1835): the words of the tonic's label touch its frame. MEASURED in the
+  // proof of the opened tile (pipeline/look/bench/shop_pass63/card.tile.tonic.read-fov28.2.rough.jpg): CROWN 2 px
+  // from the frame at its left and 1 px at its right, its capitals 8 px high, its strokes 1 to 2 px; in the grid
+  // the same words about 4 px high. The bar is for every word a player is meant to read, and a word on a drawn
+  // label is read as any other. So: at the bar, or not drawn.
+  it(`no print under the bar inside a thing's picture: a word drawn there has a capital ${BAR.capitalPx} px high or more and a stroke ${BAR.strokePx} px or more, or is not drawn`, () => {
+    const under = all.pictured.filter((w) => Math.round(w.capital) < BAR.capitalPx || Math.round(w.stroke) < BAR.strokePx);
+    expect([...new Set(under.map((w) => `"${w.text}" ${w.capital.toFixed(1)} px high, a stroke ${w.stroke.toFixed(1)} px (${w.where})`))]).toEqual([]);
   });
 
   it("the typewriter's nought's inside agrees with the pixels of the still within 1 px (3 px there), and no nought on the card carries a mark", () => {

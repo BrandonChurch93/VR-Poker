@@ -72,6 +72,13 @@ const TICKS_PER_FRAME = HZ / cfg.clock.captureFps;
 // once before the card is taken up, and the picture's name says so.
 const TABS = flag("tabs", "").split(",").filter((t) => t.length > 0).map(Number);
 const LAMP_OUT = has("lamp-out");
+// A still through the narrow lens is drawn by capture's free camera, and the free camera draws with the look's
+// own lens: its focus is not pulled to a card in the hand as the focus of the player's eyes is (src/capture/api.ts,
+// drawGame: `lens: named ? look.lens : lensForEyes(...)`). On the rough tier there is one sample and no lens, so
+// nothing differs. On the film tier the card in the hand stands out of that focus. MEASURED Dec 6, 2026: its print
+// is drawn twice a few px apart in the narrow still, and once in the eyes' own still of the same frame. So a film
+// still through the narrow lens says so in its record and in the summary, and is no measure of the card's print.
+const FREE_LENS = tier === "film" ? { lens: "the look's own lens, its focus not pulled to the card (the free camera's): the card's print stands out of focus in this still; the eyes' own still of the same frame has the focus on the card" } : {};
 
 // ---- small vector help ----
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -238,7 +245,7 @@ const FELT_Y = cfg.seat.tableHeightM;
 const ext = tier === "film" ? "jpg" : "jpg";
 
 const run = async () => {
-  const summary = { commit: fullCommit, changes: changes.length, tier, format: { width: WIDTH, height: HEIGHT }, preset: PRESET, seed: SEED, shots: [], captionsUp: [], errors: [] };
+  const summary = { commit: fullCommit, changes: changes.length, tier, format: { width: WIDTH, height: HEIGHT }, preset: PRESET, seed: SEED, shots: [], captionsUp: [], errors: [], ...(FREE_LENS.lens ? { narrowLens: FREE_LENS.lens } : {}) };
 
   if (only.some((s) => ["card", "tile", "plate", "close", "seat"].includes(s))) {
     const o = await open();
@@ -282,7 +289,7 @@ const run = async () => {
           const camera = { place: EYES, aim: drawn.centre.map((v) => +v.toFixed(4)), fov: READ_FOV };
           const d2 = await draw(page, "eyes", frame, camera);
           const fromEyes = +len(sub(drawn.centre, EYES)).toFixed(4);
-          save(name.replace(`.${tier}.png`, `.read.${tier}.png`), d2.dataUrl, { what: "the same frame from the place of the player's eyes through a narrow lens, to read the card", camera, ...(READ_PPD > 0 ? { pixelsToADegreeAtTheMiddle: READ_PPD } : {}), cardFromTheEyesM: fromEyes, ...common, drawSeconds: d2.drawSeconds });
+          save(name.replace(`.${tier}.png`, `.read.${tier}.png`), d2.dataUrl, { what: "the same frame from the place of the player's eyes through a narrow lens, to read the card", camera, ...(READ_PPD > 0 ? { pixelsToADegreeAtTheMiddle: READ_PPD } : {}), ...FREE_LENS, cardFromTheEyesM: fromEyes, ...common, drawSeconds: d2.drawSeconds });
           summary.shots.push({ name, cardOpen: shop.cardOpen, card: shop.card ?? null });
         }
       }
@@ -308,7 +315,7 @@ const run = async () => {
           const camera = { place: EYES, aim: drawn.centre.map((v) => +v.toFixed(4)), fov: READ_FOV };
           const d = await draw(page, "eyes", frame, camera);
           const name = `card.tile.${it.id.replace(/[^a-z0-9]+/g, "-")}.read.${tier}.png`;
-          save(name, d.dataUrl, { what: "the house card with one thing's tile opened, in the left hand, from the place of the player's eyes through a narrow lens, to read the card", camera, ...(READ_PPD > 0 ? { pixelsToADegreeAtTheMiddle: READ_PPD } : {}), cardFromTheEyesM: +len(sub(drawn.centre, EYES)).toFixed(4), frame, take: { preset: "shop.card.held", ticks: made.ticks, sha256: made.sha256, script }, worldShop: { cardOpen: shop.cardOpen, card: shop.card ?? null }, cardHeldBy: heldBy, cardDrawnAt: drawn, loadSeconds: o.loadSeconds, drawSeconds: d.drawSeconds });
+          save(name, d.dataUrl, { what: "the house card with one thing's tile opened, in the left hand, from the place of the player's eyes through a narrow lens, to read the card", camera, ...(READ_PPD > 0 ? { pixelsToADegreeAtTheMiddle: READ_PPD } : {}), ...FREE_LENS, cardFromTheEyesM: +len(sub(drawn.centre, EYES)).toFixed(4), frame, take: { preset: "shop.card.held", ticks: made.ticks, sha256: made.sha256, script }, worldShop: { cardOpen: shop.cardOpen, card: shop.card ?? null }, cardHeldBy: heldBy, cardDrawnAt: drawn, loadSeconds: o.loadSeconds, drawSeconds: d.drawSeconds });
           summary.shots.push({ name, cardOpen: shop.cardOpen, card: shop.card ?? null });
         }
       }
@@ -383,7 +390,7 @@ const run = async () => {
           const d = await draw(page, "eyes", frame, camera);
           await page.evaluate(() => window.vrPokerShop.plateForStill(null));
           const name = `card.plate.${c.name}.read.${tier}.png`;
-          save(name, d.dataUrl, { what: "the house card in the left hand with the words an order puts on it, from the place of the player's eyes through a narrow lens, to read the card", thing: it.id, ...(c.fixture ? { fixture: { plate: c.fixture, setBy: "the still tool, through window.vrPokerShop.plateForStill, for this one draw", why: "the take's world has no such order, and no press of a short take reaches these words: they stand for seconds only, many seconds after a press" } } : {}), ...(c.short ? { shortOf: c.short, boughtFirst: c.spent } : {}), camera, ...(READ_PPD > 0 ? { pixelsToADegreeAtTheMiddle: READ_PPD } : {}), cardFromTheEyesM: +len(sub(drawn.centre, EYES)).toFixed(4), frame, stillAtTick, take: { preset: "shop.card.held", ticks: made.ticks, sha256: made.sha256, script }, worldShop: { cardOpen: shop.cardOpen, card: shop.card ?? null, ordersOfTheThingWaiting: waiting, boughtOfTheThing: bought }, cardHeldBy: heldBy, cardDrawnAt: drawn, loadSeconds: o.loadSeconds, drawSeconds: d.drawSeconds });
+          save(name, d.dataUrl, { what: "the house card in the left hand with the words an order puts on it, from the place of the player's eyes through a narrow lens, to read the card", thing: it.id, ...(c.fixture ? { fixture: { plate: c.fixture, setBy: "the still tool, through window.vrPokerShop.plateForStill, for this one draw", why: "the take's world has no such order, and no press of a short take reaches these words: they stand for seconds only, many seconds after a press" } } : {}), ...(c.short ? { shortOf: c.short, boughtFirst: c.spent } : {}), camera, ...(READ_PPD > 0 ? { pixelsToADegreeAtTheMiddle: READ_PPD } : {}), ...FREE_LENS, cardFromTheEyesM: +len(sub(drawn.centre, EYES)).toFixed(4), frame, stillAtTick, take: { preset: "shop.card.held", ticks: made.ticks, sha256: made.sha256, script }, worldShop: { cardOpen: shop.cardOpen, card: shop.card ?? null, ordersOfTheThingWaiting: waiting, boughtOfTheThing: bought }, cardHeldBy: heldBy, cardDrawnAt: drawn, loadSeconds: o.loadSeconds, drawSeconds: d.drawSeconds });
           summary.shots.push({ name, cardOpen: shop.cardOpen, card: shop.card ?? null, waiting, bought, ...(c.short ? { shortOf: c.short, boughtFirst: c.spent } : {}) });
         }
       }

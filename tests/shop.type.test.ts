@@ -2,6 +2,11 @@
 // typewriter face for the print and one open-licence pen face for the corrected prices, in src/shop with each
 // licence's text beside it. Rows first: the card's first draw waits for both faces, and the built page asks no
 // other host for them."
+//
+// A pin moved, with its reason: the row "no face of the device anywhere in the shop" counts the strings under
+// src/shop that ask a canvas for type, so that it cannot pass by finding none. There were 16 and it held "more
+// than 15". The words of the tonic's drawn label were taken out of its picture (no print under the bar inside a
+// picture: tests/shop.print), which was one of the 16. It holds "more than 14" now: the 15 that are left.
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
@@ -172,7 +177,7 @@ describe("the card's two faces travel with the game (B1845, 6)", () => {
     }
     expect(named).toEqual([]);
     expect(bare).toEqual([]);
-    expect(asks).toBeGreaterThan(15);
+    expect(asks).toBeGreaterThan(14);
   });
 
   it("each face's file is the one its makers gave out, with its licence's text beside it", () => {

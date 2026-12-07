@@ -587,13 +587,21 @@ const drawItemIcon = (
       ctx.strokeRect(-s * 0.13, -s * 0.02, s * 0.26, s * 0.26);
       ctx.fillStyle = "#c98b2c";
       ctx.fillRect(-s * 0.12, -s * 0.01, s * 0.24, s * 0.06);
+      // The label's mark is a drawn crown, and the label carries no words. Its words (CROWN, TONIC) stood 8 px
+      // high on the opened tile and about 4 in the grid, 1 to 2 px from the label's frame (the third fresh reading,
+      // the lead's B1835), and at the bar's 12 px CROWN is wider than the bottle. No print under the bar inside a
+      // picture (tests/shop.print); the opened tile types the thing's name beside it.
       ctx.fillStyle = stroke;
-      ctx.font = `bold ${Math.round(s * 0.085)}px ${TYPEWRITER}`;
-      spaceType(ctx);
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("CROWN", 0, s * 0.11);
-      ctx.fillText("TONIC", 0, s * 0.19);
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.07, s * 0.205);
+      ctx.lineTo(-s * 0.09, s * 0.09);
+      ctx.lineTo(-s * 0.04, s * 0.145);
+      ctx.lineTo(0, s * 0.075);
+      ctx.lineTo(s * 0.04, s * 0.145);
+      ctx.lineTo(s * 0.09, s * 0.09);
+      ctx.lineTo(s * 0.07, s * 0.205);
+      ctx.closePath();
+      ctx.fill();
       break;
     }
     case "boombox": {
