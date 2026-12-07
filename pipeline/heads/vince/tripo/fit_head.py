@@ -58,6 +58,9 @@ CT = {5120: np.int8, 5121: np.uint8, 5122: np.int16, 5123: np.uint16, 5125: np.u
 NC = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
 
 
+LID_ONTO = {}                                                           # per tier: the places lidOntoHis moves, before and after
+
+
 def lap(s):
     print(f"[{time.time() - t0:6.1f}s] {s}", flush=True)
 
@@ -1460,6 +1463,7 @@ def lay(Hd, name):
     # surface, goes onto it along his surface's own facing at his nearest place. A point whose move turns a triangle of
     # the skin over in eyeLookIn or eyeLookOut (look_side_turned.py's rule, lookSideUnturn's reach and weights), or turns
     # any triangle over at rest, is put back. A point on his painted lid line is left (B1456). No shape's move changes.
+    # The unwrap, the pictures and the stored facings stay those of the net before the move: only the places change.
     LO = K.get("lidOntoHis")
     if LO:
         hk_ = np.where(Kh != 5)[0]; hn_ = np.zeros(len(hk_), dtype=bool)
@@ -1506,6 +1510,9 @@ def lay(Hd, name):
         rec["lidOntoHis"] = {"pointsStandingOverBefore": int(cand_.sum() + on_.sum()), "ofThoseOnHisPaintedLidLineAndLeft": int(on_.sum()), "moved": int(moved_.sum()), "putBack": int(cand_.sum() - moved_.sum()), "putBackRounds": int(rounds_),
                              "pushedOutOfABall": pushed_, "pointsStandingOverAfter": int((zone_ & (part == 0) & (s3_ > LO["overM"]) & (dn_ < LO["reachM"])).sum()), "movedMostMm": round(float(mv_.max() * 1e3), 2),
                              "movedMiddleMm": round(float(np.median(mv_[mv_ > 0]) * 1e3), 2) if (mv_ > 0).any() else 0.0, "trianglesTurnedInALookStillAfter": int((turned_in_a_look(Y) & ~base_).sum()), "trianglesTurnedAtRestAfter": int(((nb_ * cr_(Y, ta_)).sum(1) < 0).sum())}
+        # The move itself is made on the places alone once the net is unwrapped and its pictures are drawn (unwrap_and_draw's
+        # end): made here it changes the unwrap (MEASURED: film 28,279 points against 28,273, and lip_sides.json no longer fits).
+        LID_ONTO[name] = (Y0_[moved_].copy(), Y[moved_].copy()); Y = Y0_
     rec["shapes"] = {"names": len(tg), "tornEdges": torn, "tornEdgesOfAllShapes": int(sum(v_[0] for v_ in torn.values())), "jawOpenLargestMoveMmOldAndNew": most_move, "movesOfTheHairsShellStilled": zeroed, "largestStilledMoveMm": round(most_zeroed * 1e3, 2), "movesStored": stored, "movesUnder%gMmLeftOut" % (K["leastMoveStoredM"] * 1e3): left_out}
     lap(f"{name} laid: " + json.dumps(rec))
     if os.environ.get("LAY_ONLY"):
@@ -2617,6 +2624,10 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
         rec["cornerFollow"] = corner
     if speech:
         rec["speechFolds"] = speech
+    lo_ = LID_ONTO.get(name)
+    if lo_ is not None and len(lo_[0]):
+        d_, k_ = cKDTree(lo_[0]).query(pos); m_ = d_ < 1e-9; pos = pos.copy(); pos[m_] = lo_[1][k_[m_]]
+        lap(f"{name}: lidOntoHis moved {int(m_.sum())} points of the unwrapped net at {len(lo_[0])} places of the laid one")
     return {"behind": np.where((part[src_of] == 0) & (st[src_of] == 2))[0], "pos": pos, "nrm": NRM, "tan": TAN, "uv": UV, "tris": tris, "part": partn, "col": col, "tg": tg2, "colour": cb.getvalue(), "normal": nb_.getvalue(), "roughness": rb_.getvalue(), "skinRoughness": skin_rough, "skinMetal": skin_metal, "src_of": src_of}, rec
 
 
