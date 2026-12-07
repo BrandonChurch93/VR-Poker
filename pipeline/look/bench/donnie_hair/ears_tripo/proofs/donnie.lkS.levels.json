@@ -1,0 +1,63 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/normal_levels.py",
+ "levels": [
+  {
+   "level": 0,
+   "px": 1024,
+   "from": "sa4fhr97.glb",
+   "headSha256": "1ff4675c08b86753c65441acf904f4f933d3fe9eb73025ed8823e0e39ec9bbe6",
+   "how": "that head's own normal picture"
+  },
+  {
+   "level": 1,
+   "px": 512,
+   "how": "the first texel of every 2 x 2 of the level over it (--belowPick)"
+  },
+  {
+   "level": 2,
+   "px": 256,
+   "how": "the first texel of every 2 x 2 of the level over it (--belowPick)"
+  },
+  {
+   "level": 3,
+   "px": 128,
+   "how": "the first texel of every 2 x 2 of the level over it (--belowPick)"
+  },
+  {
+   "level": 4,
+   "px": 64,
+   "how": "the first texel of every 2 x 2 of the level over it (--belowPick)"
+  },
+  {
+   "level": 5,
+   "px": 32,
+   "how": "the first texel of every 2 x 2 of the level over it (--belowPick)"
+  },
+  {
+   "level": 6,
+   "px": 16,
+   "how": "the first texel of every 2 x 2 of the level over it (--belowPick)"
+  },
+  {
+   "level": 7,
+   "px": 8,
+   "how": "the first texel of every 2 x 2 of the level over it (--belowPick)"
+  },
+  {
+   "level": 8,
+   "px": 4,
+   "how": "the first texel of every 2 x 2 of the level over it (--belowPick)"
+  },
+  {
+   "level": 9,
+   "px": 2,
+   "how": "the first texel of every 2 x 2 of the level over it (--belowPick)"
+  },
+  {
+   "level": 10,
+   "px": 1,
+   "how": "the first texel of every 2 x 2 of the level over it (--belowPick)"
+  }
+ ],
+ "bytesOnDisk": 1289241
+}

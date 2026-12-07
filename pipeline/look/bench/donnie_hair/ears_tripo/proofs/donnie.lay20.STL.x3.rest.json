@@ -1,0 +1,312 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/stem_1x_rows.py",
+ "box": [
+  1170,
+  600,
+  1260,
+  760
+ ],
+ "hairPx": "lum under 60",
+ "skinPx": "red over 110, red less blue over 30, green over 90",
+ "nearPxOut": [
+  2,
+  3
+ ],
+ "farPxOut": [
+  6,
+  10
+ ],
+ "footWithin": 3,
+ "stills": {
+  "his": {
+   "lumReadOn": null,
+   "lumReadOnSha256": null,
+   "still": "his.rough.x3.rest.rest.png",
+   "stillSha256": "f5bdec70c808cbce1b6fbf0685adce3eb24052b65d70df8af67b2ffae72e0dce",
+   "STL": {
+    "spanPx": 10016,
+    "lum_mean": 14.0,
+    "lum_middle": 4.77,
+    "shareUnderLum20": 0.751,
+    "shareOverLum40": 0.1291
+   },
+   "STF": {
+    "linesRead": 122,
+    "rimLessSkin_mean": -3.04,
+    "rimLessSkin_middle": 18.53,
+    "rimLum_mean": 149.71,
+    "skinLum_mean": 152.75,
+    "linesY_first_last": [
+     617,
+     759
+    ],
+    "meanLumByPxOut_2InsideToFarsLast": [
+     8.5,
+     12.05,
+     28.73,
+     88.45,
+     144.74,
+     154.68,
+     152.8,
+     152.86,
+     154.05,
+     152.24,
+     152.14,
+     152.34,
+     152.99
+    ]
+   },
+   "STB": {
+    "columnsRead": 1,
+    "rimLessSkin_mean": -64.08,
+    "rimLessSkin_middle": -64.08,
+    "lum1To3PxBelowTheFoot_mean": 34.66,
+    "skinLum_mean": 115.35,
+    "columnsX_first_last": [
+     1254,
+     1254
+    ],
+    "footY_least_most": [
+     759,
+     759
+    ]
+   },
+   "STN": {
+    "footsLineY": 759,
+    "lessHis_px": 0
+   }
+  },
+  "landed": {
+   "lumReadOn": null,
+   "lumReadOnSha256": null,
+   "still": "landed.rough.x3.rest.rest.png",
+   "stillSha256": "8ebc0c7aa5ec54792a9a5903eb2a56919176077a360334067eafdf380d2b7544",
+   "STL": {
+    "spanPx": 10192,
+    "lum_mean": 14.34,
+    "lum_middle": 4.35,
+    "shareUnderLum20": 0.7294,
+    "shareOverLum40": 0.1253
+   },
+   "STF": {
+    "linesRead": 131,
+    "rimLessSkin_mean": -8.45,
+    "rimLessSkin_middle": 7.65,
+    "rimLum_mean": 139.6,
+    "skinLum_mean": 148.05,
+    "linesY_first_last": [
+     608,
+     752
+    ],
+    "meanLumByPxOut_2InsideToFarsLast": [
+     12.24,
+     12.53,
+     24.43,
+     105.45,
+     136.42,
+     142.78,
+     142.28,
+     142.76,
+     146.74,
+     147.64,
+     148.12,
+     148.57,
+     149.2
+    ]
+   },
+   "STB": {
+    "columnsRead": 1,
+    "rimLessSkin_mean": -30.06,
+    "rimLessSkin_middle": -30.06,
+    "lum1To3PxBelowTheFoot_mean": 93.66,
+    "skinLum_mean": 126.91,
+    "columnsX_first_last": [
+     1256,
+     1256
+    ],
+    "footY_least_most": [
+     759,
+     759
+    ]
+   },
+   "STN": {
+    "footsLineY": 759,
+    "lessHis_px": 0
+   }
+  },
+  "sa4fhr97": {
+   "lumReadOn": null,
+   "lumReadOnSha256": null,
+   "still": "sa4fhr97.rough.x3.rest.rest.png",
+   "stillSha256": "4b59b4aefc96ec91c79e491720e13deb29e44a0794f91be4d3b89216f2655278",
+   "STL": {
+    "spanPx": 10219,
+    "lum_mean": 13.05,
+    "lum_middle": 4.35,
+    "shareUnderLum20": 0.7465,
+    "shareOverLum40": 0.0883
+   },
+   "STF": {
+    "linesRead": 132,
+    "rimLessSkin_mean": -9.52,
+    "rimLessSkin_middle": 7.62,
+    "rimLum_mean": 138.68,
+    "skinLum_mean": 148.2,
+    "linesY_first_last": [
+     608,
+     752
+    ],
+    "meanLumByPxOut_2InsideToFarsLast": [
+     11.94,
+     12.52,
+     24.47,
+     104.74,
+     135.53,
+     141.82,
+     141.31,
+     142.04,
+     146.56,
+     147.88,
+     148.42,
+     148.78,
+     149.35
+    ]
+   },
+   "STB": {
+    "columnsRead": 1,
+    "rimLessSkin_mean": -30.06,
+    "rimLessSkin_middle": -30.06,
+    "lum1To3PxBelowTheFoot_mean": 93.59,
+    "skinLum_mean": 126.91,
+    "columnsX_first_last": [
+     1256,
+     1256
+    ],
+    "footY_least_most": [
+     759,
+     759
+    ]
+   },
+   "STN": {
+    "footsLineY": 759,
+    "lessHis_px": 0
+   }
+  },
+  "lkL": {
+   "lumReadOn": null,
+   "lumReadOnSha256": null,
+   "still": "lkL.rough.x3.rest.rest.png",
+   "stillSha256": "ee32e36f0fc1ac4c33916dbce4724aed6ff4c843313869d44de3d200bc1d3df8",
+   "STL": {
+    "spanPx": 10192,
+    "lum_mean": 14.34,
+    "lum_middle": 4.35,
+    "shareUnderLum20": 0.7294,
+    "shareOverLum40": 0.1253
+   },
+   "STF": {
+    "linesRead": 131,
+    "rimLessSkin_mean": -8.47,
+    "rimLessSkin_middle": 7.65,
+    "rimLum_mean": 139.59,
+    "skinLum_mean": 148.06,
+    "linesY_first_last": [
+     608,
+     752
+    ],
+    "meanLumByPxOut_2InsideToFarsLast": [
+     12.24,
+     12.53,
+     24.43,
+     105.45,
+     136.42,
+     142.76,
+     142.25,
+     142.76,
+     146.74,
+     147.66,
+     148.13,
+     148.57,
+     149.22
+    ]
+   },
+   "STB": {
+    "columnsRead": 1,
+    "rimLessSkin_mean": -30.06,
+    "rimLessSkin_middle": -30.06,
+    "lum1To3PxBelowTheFoot_mean": 93.66,
+    "skinLum_mean": 126.91,
+    "columnsX_first_last": [
+     1256,
+     1256
+    ],
+    "footY_least_most": [
+     759,
+     759
+    ]
+   },
+   "STN": {
+    "footsLineY": 759,
+    "lessHis_px": 0
+   }
+  },
+  "lkS": {
+   "lumReadOn": null,
+   "lumReadOnSha256": null,
+   "still": "lkS.rough.x3.rest.rest.png",
+   "stillSha256": "70857052041ebc9af2997903a50cf109743a55f81984fc32ac62dfe7535894c0",
+   "STL": {
+    "spanPx": 10219,
+    "lum_mean": 13.05,
+    "lum_middle": 4.35,
+    "shareUnderLum20": 0.7465,
+    "shareOverLum40": 0.0883
+   },
+   "STF": {
+    "linesRead": 132,
+    "rimLessSkin_mean": -9.54,
+    "rimLessSkin_middle": 7.62,
+    "rimLum_mean": 138.67,
+    "skinLum_mean": 148.21,
+    "linesY_first_last": [
+     608,
+     752
+    ],
+    "meanLumByPxOut_2InsideToFarsLast": [
+     11.94,
+     12.52,
+     24.47,
+     104.74,
+     135.53,
+     141.8,
+     141.29,
+     142.03,
+     146.56,
+     147.9,
+     148.43,
+     148.78,
+     149.36
+    ]
+   },
+   "STB": {
+    "columnsRead": 1,
+    "rimLessSkin_mean": -30.06,
+    "rimLessSkin_middle": -30.06,
+    "lum1To3PxBelowTheFoot_mean": 93.59,
+    "skinLum_mean": 126.91,
+    "columnsX_first_last": [
+     1256,
+     1256
+    ],
+    "footY_least_most": [
+     759,
+     759
+    ]
+   },
+   "STN": {
+    "footsLineY": 759,
+    "lessHis_px": 0
+   }
+  }
+ }
+}
