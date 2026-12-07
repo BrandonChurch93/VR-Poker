@@ -16,6 +16,12 @@
 //     line begun is of a story of Donnie's); before_story=D2.m04 (no line of D2.m04 begun yet);
 //     caller=Sal (Sal called since the last bet or raise told before the line was set off).
 // A line that is no entry of its moment (a resume line of block D3 said inside a story) carries the moment's needs alone.
+//
+// WHAT IS BOUND (the lead's B1966, points 3 and 4). A moment's needs are asked when it is set off and again each
+// time an entry of a story is about to begin; inside an entry they are not asked. So the row binds the first thing
+// begun of each entry: a line, a wordless sound or a cue that has the floor to itself. What begins inside another
+// entry (a sound or cue "under the line", which starts while that entry's line is being said) is read the same
+// way, counted and printed beside, and not bound.
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import type { GameEvent, NightHookObject, TableView as GameView } from "../src/game/events";
@@ -39,6 +45,8 @@ interface Begun {
   untrue: string[];
   /** Seen on the call of its own tick (true), or handed over one call later (false): then the table is the last one kept for its tick. */
   onItsTick: boolean;
+  /** Begun inside another entry ("under the line"): counted and printed, not bound. */
+  inside: boolean;
 }
 
 const readNight = (seed: number) => {
@@ -84,7 +92,7 @@ const readNight = (seed: number) => {
 
   const see = (tick: number) => {
     for (const s of talk.takeSaid()) {
-      if (s.what !== "line" || !s.lineId) continue;
+      if ((s.what !== "line" && s.what !== "sound" && s.what !== "cue") || !s.lineId) continue;
       const moment = MOMENT.get(s.moment);
       const entry = moment?.entries.find((e) => e.id === s.lineId);
       const needs = [...(moment?.needs ?? []), ...(entry?.needs ?? [])];
@@ -95,8 +103,8 @@ const readNight = (seed: number) => {
       const tries: Happening[] = causes.length ? causes : [{ tick: s.setOffTick, kind: "night.start" }];
       const untrueBy = tries.map((h) => needs.filter((name) => !conditionTrue(name, factsFor(s, table, h))));
       const untrue = untrueBy.reduce((a, b) => (b.length < a.length ? b : a));
-      lines.push(s);
-      begun.push({ said: s, needs, untrue, onItsTick });
+      if (s.what === "line") lines.push(s);
+      begun.push({ said: s, needs, untrue, onItsTick, inside: s.lands === "under the line" });
     }
   };
   const keep = (tick: number) => tables.set(tick, tableNow());
@@ -132,16 +140,21 @@ const readNight = (seed: number) => {
 
 describe("the needs of every line begun are true (kit/11-TALK.md, section 3)", () => {
   for (const seed of SEEDS) {
-    it(`seed ${seed}: no line is begun with a need of its moment or of its entry untrue`, () => {
-      const { night, begun } = readNight(seed);
+    it(`seed ${seed}: no entry is begun with a need of its moment or of its own untrue`, () => {
+      const { night, begun: all } = readNight(seed);
+      const begun = all.filter((b) => !b.inside);
+      const inside = all.filter((b) => b.inside);
       const withNeeds = begun.filter((b) => b.needs.length > 0);
       const counts = new Map<string, number>();
       for (const b of withNeeds) for (const n of b.needs) counts.set(n, (counts.get(n) ?? 0) + 1);
-      const bad = begun.filter((b) => b.untrue.length > 0).map((b) => `tick ${b.said.tick} (set off ${b.said.setOffTick}): ${b.said.lineId} of ${b.said.moment}, ${b.said.speaker}: ${b.untrue.join(", ")}`);
+      const tell = (b: Begun) => `tick ${b.said.tick} (set off ${b.said.setOffTick}): ${b.said.lineId} of ${b.said.moment}, ${b.said.speaker}: ${b.untrue.join(", ")}`;
+      const bad = begun.filter((b) => b.untrue.length > 0).map(tell);
+      const insideBad = inside.filter((b) => b.untrue.length > 0).map(tell);
       console.log(
-        `MEASURED seed ${seed}: ${night.handsPlayed} hands, last tick ${night.ticks}; ${begun.length} lines begun, ${withNeeds.length} with a need, ${bad.length} with a need untrue; ` +
+        `MEASURED seed ${seed}: ${night.handsPlayed} hands, last tick ${night.ticks}; entries begun ${begun.length} (lines ${begun.filter((b) => b.said.what === "line").length}), ${withNeeds.length} with a need, ${bad.length} with a need untrue; ` +
           `handed over a call late ${begun.filter((b) => !b.onItsTick).length} (with a need ${withNeeds.filter((b) => !b.onItsTick).length}); ` +
-          `needs read: ${[...counts.entries()].sort().map(([n, c]) => `${n} ${c}`).join(", ")}`,
+          `needs read: ${[...counts.entries()].sort().map(([n, c]) => `${n} ${c}`).join(", ")}. ` +
+          `BESIDE, not bound: begun inside another entry ${inside.length}, with a need ${inside.filter((b) => b.needs.length > 0).length}, with a need untrue ${insideBad.length}${insideBad.length ? `: ${insideBad.join("; ")}` : ""}`,
       );
       // The row reads something: a night has lines, and some of them carry needs.
       expect(begun.length).toBeGreaterThan(100);
