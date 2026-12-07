@@ -1,0 +1,63 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/still_box_lum_px.py",
+ "box": [
+  1000,
+  712,
+  1045,
+  762
+ ],
+ "lumOver": 60,
+ "metAtOrUnderTimesHis": 1.5,
+ "note": "drawn through a hook that is in git nowhere (holes.mjs blob 2195504c, 1920 px, the bone turn of 30 degrees)",
+ "his": {
+  "still": "/tmp/vh/bt/his/rough.rest.at70.lit.png",
+  "stillSha256": "558a1ed1dca4ff7d61d30e89d49b2ca86c8f0e0ba785af3f7928ff5b6260a3bb",
+  "pxOver": 756,
+  "bodies": 10,
+  "largestBodyPx": 350,
+  "skinColouredPx": 249,
+  "boxPx": 2250
+ },
+ "stills": {
+  "pair": {
+   "still": "/tmp/vh/bt/pair/rough.rest.at70.lit.png",
+   "stillSha256": "fef82f1aa3d8c58ce5eb1c91bbc260052e998254f41f3e09897d277ab7dca372",
+   "pxOver": 1244,
+   "bodies": 6,
+   "largestBodyPx": 1223,
+   "skinColouredPx": 478,
+   "boxPx": 2250,
+   "met": false
+  },
+  "hs6": {
+   "still": "/tmp/vh/bt/hs6/rough.rest.at70.lit.png",
+   "stillSha256": "aa9981e18ecddf1e5f37b1f417080b7c12f4d640465d7fe5062771adee7662e8",
+   "pxOver": 1244,
+   "bodies": 6,
+   "largestBodyPx": 1223,
+   "skinColouredPx": 478,
+   "boxPx": 2250,
+   "met": false
+  },
+  "hs8": {
+   "still": "/tmp/vh/bt/hs8/rough.rest.at70.lit.png",
+   "stillSha256": "1e8b14994c3d4b71b5df818a270c623bd0f5bae53b72cf7cb657893012a87cfe",
+   "pxOver": 1244,
+   "bodies": 6,
+   "largestBodyPx": 1223,
+   "skinColouredPx": 478,
+   "boxPx": 2250,
+   "met": false
+  },
+  "hs9": {
+   "still": "/tmp/vh/bt/hs9/rough.rest.at70.lit.png",
+   "stillSha256": "7b377e37a3553c7fd8e4292153a8319e0148a81a0cadde76b9d6efadbf8cc64c",
+   "pxOver": 1245,
+   "bodies": 6,
+   "largestBodyPx": 1224,
+   "skinColouredPx": 478,
+   "boxPx": 2250,
+   "met": false
+  }
+ }
+}
