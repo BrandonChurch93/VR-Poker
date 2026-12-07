@@ -623,6 +623,11 @@ def main():
             dX[i] += pj[:, None] * np.array(slide[nm])
         for k, wgt in tongue_by_shape.get(nm, {}).items():
             dX[i] += wgt * (piece["tongue_" + k].astype(float) @ Rp.T) * (s * 0.001)
+        # tongueStepIn {"<shape>": [x, y, z]} (mm in the head's frame, at the shape's weight 1): the tongue alone, whole,
+        # goes this far in the named shape, on top of everything above (B2008 (3) T1: the tongue lying lower and farther
+        # back in the laugh's own shape, no speech shape named). A fit without the knob is left as it was.
+        if nm in fit.get("tongueStepIn", {}):
+            dX[i][pp == 3] += np.array(fit["tongueStepIn"][nm], float) * 0.001
 
     # 4b. no shape carries a point of the piece back past the line in front of the body's neck. The jaw's turn carries
     # the floor, the tongue's root and the lower row's back ends backward by more than the room there is (the neck is
@@ -1047,6 +1052,20 @@ def main():
             assert 0.0 < gn.min() and gn.max() <= 1.0
             pc[tooth] *= (1.0 - (1.0 - gn) * t_)[tooth, None]
             report["teethBackShade"] = {**{k: tb[k] for k in tb if k in ("from", "to", "gain", "lower")}, "teethPointsShaded": int((tooth & (t_ > 0)).sum())}
+    # tongueShade {"from": z, "to": z, "gain": g}: the tongue's own colours darken with depth as the teeth's do under
+    # teethBackShade (z in the piece's own millimetres, the tip at -10 and the root at -62.6): times 1 at `from`, times
+    # `gain` at `to` and behind it. No lamp is added (B2008 (3) T2). A fit without the knob is left as it was.
+    ts = fit.get("tongueShade")
+    if ts:
+        ts = ts.get(a.tier, ts) if isinstance(ts.get(a.tier), dict) else ts
+        zp = np.concatenate([piece["v"].astype(float)[:, 2], np.zeros(L)])
+        tg = pp_all == 3
+        t_ = np.clip((float(ts["from"]) - zp) / (float(ts["from"]) - float(ts["to"])), 0, 1); t_ = t_ * t_ * (3 - 2 * t_)
+        assert 0.0 < float(ts["gain"]) <= 1.0
+        pc[tg] *= (1.0 - (1.0 - float(ts["gain"])) * t_)[tg, None]
+        report["tongueShade"] = {**{k: ts[k] for k in ("from", "to", "gain")}, "tonguePointsShaded": int((tg & (t_ > 0)).sum())}
+    if "tongueStepIn" in fit:
+        report["tongueStepIn"] = fit["tongueStepIn"]
     pc = np.clip(pc, 0.0, 1.0)
     report["colourOverOne"] = int((pc > 1.0).any(1).sum())
     new_attrs = {}
