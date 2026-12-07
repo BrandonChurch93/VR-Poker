@@ -1,28 +1,39 @@
-// THE PLAYER'S HAND STOPS AT A MAN'S HEAD AS IT IS DRAWN (the lead's B2928, 3).
+// THE PLAYER'S HAND STOPS AT A MAN'S HEAD AS IT IS DRAWN (the lead's B2928 (3), B2948, B2951).
 //
-// The hands' ball of a man's head stands at world.men.<man>.head (tests/hands.head-ball.test.ts). MEASURED Dec 7,
+// The hands' solid of a man's head stood at world.men.<man>.head (tests/hands.head-ball.test.ts). MEASURED Dec 7,
 // 2026 (night.later, seed 1987, ticks 1 to 400, both tiers): that slice does not stand on the head as the built man
 // is drawn: Sal's lies a mean 185.7 mm from the drawn head's middle (Sal's second's reading), Vince's 61.8 mm and
 // Donnie's 60.5 mm, and it moves up to 388, 227 and 228 mm in one tick where the drawn heads move 52, 19 and 16.
 //
-// THE DRAWN HEAD'S MIDDLE, the same meaning on both tiers and as Sal's second's row takes it: the middle of the box
-// of the head's points at rest (Sal: src/scenes/sal/built/places.json, head.centre; Vince, Donnie: the box of the
-// head file's meshes "head" and "hair" with no shape on), put once into the head root's own axes and carried each
-// tick by the head's root as the built man is drawn on that tick.
+// THE FORM (B2948): the men's builders write world.men.<man>.headDrawn = { p, q, halfM }, with radiusM beside them
+// as the least half size: the middle of the drawn skin on the tick, the drawn head's turn and the half sizes in the
+// head's own axes. Not a ball: an ellipsoid, and the hands' solid reads it by that name (src/hands/table-port.ts,
+// src/hands/egg.ts).
 //
-// THE ROW, each man, both tiers: the right wrist is led in LEAD ticks to PRESS_M inside the drawn head's middle
-// (from above and the player's side) and pressed there, the place following the drawn head each tick, for TICKS
-// ticks. On every one of them the nearest point of the solid hand (its wrist, palm, tips and knuckles, each with its
-// own radius) stands at the surface of the ball round the DRAWN head, within WITHIN_M: no further out, no
-// further in. The ball's radius is the port's own for that man.
+// THE HEAD AS DRAWN, read here from the built man and from no slice: the box of the head's points at rest (Sal:
+// src/scenes/sal/built/places.json, head.centre and head.halfSize, the neck's skirt left out; Vince, Donnie: the
+// box of the head file's meshes "head" and "hair" with no shape on, THE NECK IN), put once into the head root's
+// own axes and carried each tick by the head's root as the built man is drawn on that tick.
 //
-// THE POINT THE BALL IS READ ROUND (the lead's B2942, 2): the men's builders write world.men.<man>.headDrawn
-// { p, radiusM }, and the hands' ball reads it by that name (src/hands/table-port.ts). When a man's row carries
-// it, the row takes headDrawn.p on the first pressed tick, puts it once into the head root's own axes and carries
-// it by the head's root as drawn (so a slice that does not ride the drawn head fails), and asks that it lies
-// within OWN_M of the box's middle (the neck in or out moves a box's middle; a point outside the head does not
-// pass). While a man's row carries no headDrawn the point is the box's middle and the ball stands on the old
-// slice: NOT MET, red, until the men's commits write headDrawn.
+// THE ELLIPSOID THE ROWS ARE READ AGAINST: when a man's row carries headDrawn, its p, q and halfM as they stand
+// on the first pressed tick are put once into the head root's own axes and carried from there on by the head's
+// root as drawn (so a slice that does not ride the drawn head fails); p must lie within OWN_M of the box's
+// middle (the neck in or out moves a box's middle; a point outside the head does not pass). While his row carries
+// no headDrawn it is the ellipsoid in the box, and the solid stands on the old slice: NOT MET, red, until the
+// men's commits write headDrawn.
+//
+// THE ROWS (B2951 (1)), each man, both tiers, at the crown, at a temple and at the nape (B2948): the right wrist
+// is led in LEAD ticks to PRESS_M inside the ellipsoid's skin at that place and pressed there, the place following
+// the drawn head each tick, for TICKS ticks. On every one of them, no tick left out, the nearest point of the solid
+// hand (its wrist, palm, tips and knuckles, each with its own radius) stands
+//   (i)  within WITHIN_M of the skin of the ellipsoid round the drawn head OF THE TICK BEFORE: the hands step
+//        before the men (src/core/systems.ts), so the tick before's is the one the hands can know;
+//   (ii) never more than INSIDE_M inside the ellipsoid round the drawn head of THE SAME tick: the cost of that
+//        order, as a number. (Sal's drawn head moves up to 52 mm in one tick; when that is mended, B2951 (2),
+//        INSIDE_M comes down to 20 mm.)
+//
+// A READING, NOT A BAR: how far the ellipsoid's skin stands from the drawn meshes' outermost face along each of
+// the three places' lines (a ray from outside toward the middle, at rest): a head is not an ellipsoid.
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
@@ -44,25 +55,45 @@ import { readTheList } from "../src/sound/testing/listread";
 
 type Man = "Sal" | "Vince" | "Donnie";
 type Tier = "rough" | "film";
+type Place = "crown" | "temple" | "nape";
 const MEN: Man[] = ["Sal", "Vince", "Donnie"];
+const PLACES: Place[] = ["crown", "temple", "nape"];
 const LEAD = 20;
 const TICKS = 400;
 const PRESS_M = 0.03;
+/** (i): the hand's nearest point from the skin of the ellipsoid round the drawn head of the tick before, metres. */
 const WITHIN_M = 0.01;
+/** (ii): the most the hand's nearest point may stand inside the ellipsoid round the drawn head of the same tick, metres. */
+const INSIDE_M = 0.03;
 /** headDrawn.p lies within this of the middle of the box of the head's points, metres. */
 const OWN_M = 0.06;
-/** The player's eyes in the seat, metres: the press comes from between straight above and this side. */
+/** The player's eyes in the seat, metres: the temple pressed is the one on this side. */
 const SEAT: Vec3 = [0, 1.3, 0.9];
 const mm = (m: number): string => (m * 1000).toFixed(1);
 
 interface Drawn {
   root: THREE.Object3D;
   headRoot: THREE.Object3D;
+  /** The ellipsoid in the head root's own axes: its middle, its turn from the root's, its half sizes in metres. */
   own: THREE.Vector3;
+  ownQ: THREE.Quaternion;
+  half: THREE.Vector3;
   drawAt(world: Readonly<World>, tick: number): unknown;
+}
+interface Egg {
+  c: THREE.Vector3;
+  q: THREE.Quaternion;
+  half: THREE.Vector3;
 }
 
 const menFile = (man: Man, part: string, tier: Tier): string => repoPath("public", "assets", "men", `${man.toLowerCase()}-${part}.${tier}.glb`);
+
+const rootTurn = (o: THREE.Object3D): { q: THREE.Quaternion; s: THREE.Vector3 } => {
+  const q = new THREE.Quaternion();
+  const s = new THREE.Vector3();
+  o.matrixWorld.decompose(new THREE.Vector3(), q, s);
+  return { q, s };
+};
 
 const join = async (man: Man, tier: Tier): Promise<Drawn> => {
   if (man === "Sal") {
@@ -70,8 +101,11 @@ const join = async (man: Man, tier: Tier): Promise<Drawn> => {
     placesOf(sal, { body: "", head: "" });
     sal.root.updateMatrixWorld(true);
     const own = sal.head.root.worldToLocal(new THREE.Vector3(salPlaces.head.centre[0], salPlaces.head.centre[1], salPlaces.head.centre[2]));
+    // the box of places.json lies along the room's axes with the man at rest
+    const ownQ = rootTurn(sal.head.root).q.invert();
+    const half = new THREE.Vector3(salPlaces.head.halfSize[0], salPlaces.head.halfSize[1], salPlaces.head.halfSize[2]);
     seatSal(sal, config);
-    return { root: sal.root, headRoot: sal.head.root, own, drawAt: (w, t) => sal.drawAt(w as never, t) };
+    return { root: sal.root, headRoot: sal.head.root, own, ownQ, half, drawAt: (w, t) => sal.drawAt(w as never, t) };
   }
   const held = new Map<string, unknown>();
   const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
@@ -93,37 +127,77 @@ const join = async (man: Man, tier: Tier): Promise<Drawn> => {
     for (let i = 0; i < at.count; i++) box.expandByPoint(head.root.worldToLocal(mesh.localToWorld(p.fromBufferAttribute(at, i))));
   });
   if (box.isEmpty()) throw new Error(`${man} ${tier}: the head file holds no mesh named head`);
-  return { root: built.root, headRoot: head.root, own: box.getCenter(new THREE.Vector3()), drawAt: (w, t) => built.drawAt(w, t) };
+  const half = box.getSize(new THREE.Vector3()).multiplyScalar(0.5).multiply(rootTurn(head.root).s);
+  return { root: built.root, headRoot: head.root, own: box.getCenter(new THREE.Vector3()), ownQ: new THREE.Quaternion(), half, drawAt: (w, t) => built.drawAt(w, t) };
 };
 
-const pressed = async (man: Man, tier: Tier) => {
-  const drawnMan = await join(man, tier);
+/** The distance from a point to the ellipsoid's skin, the long way (the nearest point of the skin, by halving): under 0 inside. */
+const farFromSkin = (egg: Egg, at: Vec3, scratch: THREE.Vector3, back: THREE.Quaternion): number => {
+  const l = scratch.set(at[0], at[1], at[2]).sub(egg.c).applyQuaternion(back.copy(egg.q).invert());
+  const h = [egg.half.x, egg.half.y, egg.half.z];
+  const v = [l.x, l.y, l.z];
+  const f = (t: number): number => {
+    let s = 0;
+    for (let i = 0; i < 3; i++) s += (h[i]! * v[i]!) ** 2 / (t + h[i]! ** 2) ** 2;
+    return s - 1;
+  };
+  const inside = f(0) < 0;
+  let lo = inside ? -(Math.min(...h) ** 2) + 1e-12 : 0;
+  let hi = inside ? 0 : Math.hypot(v[0]!, v[1]!, v[2]!) * Math.max(...h) + 1;
+  for (let i = 0; i < 80; i++) {
+    const mid = (lo + hi) / 2;
+    if (f(mid) > 0) lo = mid;
+    else hi = mid;
+  }
+  const t = (lo + hi) / 2;
+  const d = Math.hypot(...[0, 1, 2].map((i) => v[i]! - (h[i]! ** 2 * v[i]!) / (t + h[i]! ** 2)));
+  return inside ? -d : d;
+};
+
+const pressed = (drawnMan: Drawn, man: Man, place: Place) => {
   const night = startNight({ preset: "night.later", seed: 1987 });
   const world = night.engine.world;
   const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
-  const drawn = new THREE.Vector3();
+  const now: Egg = { c: new THREE.Vector3(), q: new THREE.Quaternion(), half: drawnMan.half };
+  const before: Egg = { c: new THREE.Vector3(), q: new THREE.Quaternion(), half: drawnMan.half };
   const draw = (): void => {
     drawnMan.drawAt(world, world.tick);
     drawnMan.root.updateMatrixWorld(true);
-    drawn.copy(drawnMan.own).applyMatrix4(drawnMan.headRoot.matrixWorld);
+    now.c.copy(drawnMan.own).applyMatrix4(drawnMan.headRoot.matrixWorld);
+    now.q.copy(rootTurn(drawnMan.headRoot).q).multiply(drawnMan.ownQ);
   };
   draw();
+  // the place's line in the ellipsoid's own axes: which axis, and which way along it
+  let axis = 0;
+  let sign = 1;
+  const lineOf = (): THREE.Vector3 => new THREE.Vector3(axis === 0 ? sign : 0, axis === 1 ? sign : 0, axis === 2 ? sign : 0).applyQuaternion(now.q);
+  const pick = (): void => {
+    const ax = [0, 1, 2].map((i) => new THREE.Vector3(i === 0 ? 1 : 0, i === 1 ? 1 : 0, i === 2 ? 1 : 0).applyQuaternion(now.q));
+    const most = (d: THREE.Vector3, of: number[]): number => of.reduce((a, i) => (Math.abs(ax[i]!.dot(d)) > Math.abs(ax[a]!.dot(d)) ? i : a), of[0]!);
+    const up = new THREE.Vector3(0, 1, 0);
+    const outward = new THREE.Vector3(now.c.x, 0, now.c.z).normalize();
+    const seat = new THREE.Vector3(SEAT[0], SEAT[1], SEAT[2]).sub(now.c);
+    const crown = most(up, [0, 1, 2]);
+    const rest = [0, 1, 2].filter((i) => i !== crown);
+    const nape = most(outward, rest);
+    const temple = rest.find((i) => i !== nape)!;
+    axis = place === "crown" ? crown : place === "nape" ? nape : temple;
+    sign = Math.sign(ax[axis]!.dot(place === "crown" ? up : place === "nape" ? outward : seat)) || 1;
+  };
+  pick();
   let n = 0;
   const source = {
     name: "scripted",
     gripBlend: 1,
     at(tick: number, w: Readonly<World>): Inputs {
       const inputs = (hands as unknown as { at(tick: number, w: Readonly<World>): Inputs }).at(tick, w);
-      // the place: PRESS_M from the drawn head's middle, toward halfway between straight up and the player's seat
-      const s = [SEAT[0] - drawn.x, SEAT[1] - drawn.y, SEAT[2] - drawn.z];
-      const sl = Math.hypot(s[0]!, s[1]!, s[2]!) || 1;
-      const d = [s[0]! / sl, s[1]! / sl + 1, s[2]! / sl];
-      const dl = Math.hypot(d[0]!, d[1]!, d[2]!) || 1;
-      const to: Vec3 = [drawn.x + (d[0]! / dl) * PRESS_M, drawn.y + (d[1]! / dl) * PRESS_M, drawn.z + (d[2]! / dl) * PRESS_M];
+      // the place: PRESS_M inside the skin of the ellipsoid round the drawn head, on the place's line
+      const reach = [now.half.x, now.half.y, now.half.z][axis]! - PRESS_M;
+      const to = lineOf().multiplyScalar(reach).add(now.c);
       const u = Math.min(1, (n + 1) / LEAD);
       const hand = inputs.hands.right;
       const p = hand.wrist.p;
-      hand.wrist = { p: [p[0] + (to[0] - p[0]) * u, p[1] + (to[1] - p[1]) * u, p[2] + (to[2] - p[2]) * u], q: hand.wrist.q };
+      hand.wrist = { p: [p[0] + (to.x - p[0]) * u, p[1] + (to.y - p[1]) * u, p[2] + (to.z - p[2]) * u], q: hand.wrist.q };
       n++;
       return inputs;
     },
@@ -131,28 +205,48 @@ const pressed = async (man: Man, tier: Tier) => {
   night.setSource(source);
   night.engine.step(LEAD);
   draw();
-  // headDrawn by name, when his row carries it: its place in the head root's own axes, taken once
-  const madeOf = (): { p: Vec3; radiusM: number } | undefined => (world.men[man] as unknown as { headDrawn?: { p: Vec3; radiusM: number } }).headDrawn;
-  const first = madeOf();
+  // headDrawn by name, when his row carries it: put once into the head root's own axes
+  type Made = { p: Vec3; q?: [number, number, number, number]; halfM?: Vec3; radiusM: number };
+  const first = (world.men[man] as unknown as { headDrawn?: Made }).headDrawn;
   const named = first !== undefined;
+  const form = first ? (first.q && first.halfM ? "p, q, halfM" : "p and radiusM alone") : "none";
   let ownOff = 0;
   if (first) {
-    const own = drawnMan.headRoot.worldToLocal(new THREE.Vector3(first.p[0], first.p[1], first.p[2]));
-    ownOff = own.distanceTo(drawnMan.own);
-    drawnMan.own.copy(own);
+    const boxMiddle = drawnMan.own.clone().applyMatrix4(drawnMan.headRoot.matrixWorld);
+    ownOff = boxMiddle.distanceTo(new THREE.Vector3(first.p[0], first.p[1], first.p[2]));
+    drawnMan.own.copy(drawnMan.headRoot.worldToLocal(new THREE.Vector3(first.p[0], first.p[1], first.p[2])));
+    if (first.q && first.halfM) {
+      drawnMan.ownQ.copy(rootTurn(drawnMan.headRoot).q.invert().multiply(new THREE.Quaternion(first.q[0], first.q[1], first.q[2], first.q[3]).normalize()));
+      drawnMan.half.set(first.halfM[0], first.halfM[1], first.halfM[2]);
+    } else {
+      drawnMan.half.setScalar(first.radiusM);
+    }
     draw();
+    pick();
   }
-  const ball = tablePort.solids(world).find((x) => x.name === `${man}.head`);
-  const r = ball && ball.kind === "ball" ? ball.r : NaN;
+  // the reading: the drawn meshes' outermost face on the place's line, against the ellipsoid's skin
+  const line = lineOf();
+  const ray = new THREE.Raycaster(line.clone().multiplyScalar(1).add(now.c), line.clone().negate(), 0, 1);
+  const hit = ray.intersectObject(drawnMan.headRoot, true)[0];
+  const skinGap = hit ? [now.half.x, now.half.y, now.half.z][axis]! - (1 - hit.distance) : NaN;
+  const solid = tablePort.solids(world).find((x) => x.name === `${man}.head`);
+  const r = solid && solid.kind === "ball" ? solid.r : NaN;
+  const egg = !!(solid && solid.kind === "ball" && solid.q && solid.half);
+  const scratch = new THREE.Vector3();
+  const back = new THREE.Quaternion();
+  let offBefore = 0;
   let out = 0;
   let outTick = 0;
   let inn = 0;
   let innTick = 0;
   let sum = 0;
-  let off = 0;
+  let deep = 0;
+  let deepTick = 0;
+  let overDeep = 0;
   let byHim = 0;
-  let sliceFar = 0;
   for (let i = 0; i < TICKS; i++) {
+    before.c.copy(now.c);
+    before.q.copy(now.q);
     night.engine.step(1);
     draw();
     const more = (world.hands as unknown as { more: HandsMore }).more.right;
@@ -166,38 +260,48 @@ const pressed = async (man: Man, tier: Tier) => {
       ...pts.tips.map((c) => ({ c, r: HAND.tipRadius })),
       ...pts.knuckles.map((c) => ({ c, r: HAND.knuckleRadius })),
     ];
-    let nearest = Infinity;
-    for (const b of balls) nearest = Math.min(nearest, Math.hypot(b.c[0] - drawn.x, b.c[1] - drawn.y, b.c[2] - drawn.z) - b.r);
-    const gap = nearest - r;
-    sum += Math.abs(gap);
-    if (Math.abs(gap) > WITHIN_M) off++;
-    if (gap > out) [out, outTick] = [gap, world.tick];
-    if (-gap > inn) [inn, innTick] = [-gap, world.tick];
-    const h = world.men[man].head;
-    if (h) sliceFar = Math.max(sliceFar, Math.hypot(h[0] - drawn.x, h[1] - drawn.y, h[2] - drawn.z));
+    let gapBefore = Infinity;
+    let gapNow = Infinity;
+    for (const b of balls) {
+      gapBefore = Math.min(gapBefore, farFromSkin(before, b.c, scratch, back) - b.r);
+      gapNow = Math.min(gapNow, farFromSkin(now, b.c, scratch, back) - b.r);
+    }
+    sum += Math.abs(gapBefore);
+    if (Math.abs(gapBefore) > WITHIN_M) offBefore++;
+    if (gapBefore > out) [out, outTick] = [gapBefore, world.tick];
+    if (-gapBefore > inn) [inn, innTick] = [-gapBefore, world.tick];
+    if (-gapNow > deep) [deep, deepTick] = [-gapNow, world.tick];
+    if (-gapNow > INSIDE_M) overDeep++;
   }
-  return { r, off, out, outTick, inn, innTick, mean: sum / TICKS, byHim, sliceFar, named, ownOff };
+  return { r, egg, offBefore, out, outTick, inn, innTick, mean: sum / TICKS, deep, deepTick, overDeep, byHim, named, form, ownOff, skinGap, half: [now.half.x, now.half.y, now.half.z] };
 };
 
 const onDisk = (tier: Tier): boolean => builtOnDisk(tier);
 
 describe.skipIf(!onDisk("rough") || !onDisk("film"))("a hand pressed at a man's head as it is drawn (night.later, seed 1987)", () => {
   for (const tier of ["rough", "film"] as const) {
-    it(`${tier}: stops at the surface of the ball round the drawn head's middle, within 10 mm, on every one of 400 ticks`, { timeout: 120_000 }, async () => {
-      await readTheList();
-      const rows: { man: Man; g: Awaited<ReturnType<typeof pressed>> }[] = [];
-      for (const man of MEN) rows.push({ man, g: await pressed(man, tier) });
-      for (const { man, g } of rows)
-        console.log(
-          `[head-drawn] ${tier} ${man}: the ball's radius ${g.r.toFixed(4)} m; of ${TICKS} ticks pressed, the hand's nearest point over ${WITHIN_M * 1000} mm from the ball's surface round the drawn middle on ${g.off}; ` +
-            `most outside it ${mm(g.out)} mm (tick ${g.outTick}), most inside it ${mm(g.inn)} mm (tick ${g.innTick}), mean ${mm(g.mean)} mm; held back by him on ${g.byHim}; the slice world.men.${man}.head from the drawn point at most ${mm(g.sliceFar)} mm; ` +
-            (g.named ? `headDrawn is written, ${mm(g.ownOff)} mm from the box's middle` : "his row carries no headDrawn: the point is the box's middle and the ball stands on the old slice") +
-            `: ${g.off === 0 && g.named && g.ownOff <= OWN_M ? "MET" : "NOT MET"}`,
-        );
-      for (const { man, g } of rows) expect(g.named, `${tier} ${man}: world.men.${man}.headDrawn is written (NOT MET until the men's commits)`).toBe(true);
-      for (const { man, g } of rows) expect(g.ownOff, `${tier} ${man}: headDrawn.p from the middle of the box of his head's points, metres`).toBeLessThanOrEqual(OWN_M);
-      for (const { man, g } of rows)
-        expect(g.off, `${tier} ${man}: ticks of ${TICKS} on which the pressed hand's nearest point is over ${WITHIN_M * 1000} mm from the surface of the ball round his drawn head (most outside ${mm(g.out)} mm at tick ${g.outTick}, most inside ${mm(g.inn)} mm at tick ${g.innTick})`).toBe(0);
-    });
+    for (const place of PLACES) {
+      it(`${tier}, the ${place}: on every one of 400 ticks within 10 mm of the skin of the ellipsoid round the drawn head of the tick before, and never over 30 mm inside the same tick's (the men's necks in their boxes, Sal's out)`, { timeout: 120_000 }, async () => {
+        await readTheList();
+        const rows: { man: Man; g: ReturnType<typeof pressed> }[] = [];
+        for (const man of MEN) rows.push({ man, g: pressed(await join(man, tier), man, place) });
+        for (const { man, g } of rows)
+          console.log(
+            `[head-drawn] ${tier} ${man} ${place}: headDrawn ${g.named ? `is written (${g.form}), ${mm(g.ownOff)} mm from the box's middle` : "is not written: read against the ellipsoid in the box, the solid on the old slice"}; ` +
+              `half sizes ${g.half.map((v) => v.toFixed(4)).join(", ")} m, the hands' solid ${g.egg ? "an ellipsoid" : `a ball of ${g.r.toFixed(4)} m`}; of ${TICKS} ticks pressed, ` +
+              `(i) over ${WITHIN_M * 1000} mm from the skin of the tick before's on ${g.offBefore} (most outside ${mm(g.out)} mm at tick ${g.outTick}, most inside ${mm(g.inn)} mm at tick ${g.innTick}, mean ${mm(g.mean)} mm); ` +
+              `(ii) over ${INSIDE_M * 1000} mm inside the same tick's on ${g.overDeep} (most ${mm(g.deep)} mm at tick ${g.deepTick}); held back by him on ${g.byHim}; ` +
+              `a reading: the ellipsoid's skin stands ${mm(g.skinGap)} mm outside the drawn meshes' outermost face on this line` +
+              `: ${g.offBefore === 0 && g.overDeep === 0 && g.named && g.egg && g.ownOff <= OWN_M ? "MET" : "NOT MET"}`,
+          );
+        for (const { man, g } of rows) expect(g.named, `${tier} ${man}: world.men.${man}.headDrawn is written (NOT MET until the men's commits)`).toBe(true);
+        for (const { man, g } of rows) expect(g.egg, `${tier} ${man}: headDrawn carries q and halfM and the hands' solid is the ellipsoid (it carries ${g.form})`).toBe(true);
+        for (const { man, g } of rows) expect(g.ownOff, `${tier} ${man}: headDrawn.p from the middle of the box of his head's points, metres`).toBeLessThanOrEqual(OWN_M);
+        for (const { man, g } of rows)
+          expect(g.offBefore, `${tier} ${man} ${place} (i): ticks of ${TICKS} on which the pressed hand's nearest point is over ${WITHIN_M * 1000} mm from the skin of the ellipsoid round his drawn head of the tick before (most outside ${mm(g.out)} mm at tick ${g.outTick}, most inside ${mm(g.inn)} mm at tick ${g.innTick})`).toBe(0);
+        for (const { man, g } of rows)
+          expect(g.overDeep, `${tier} ${man} ${place} (ii): ticks of ${TICKS} on which it is over ${INSIDE_M * 1000} mm inside the ellipsoid round his drawn head of the same tick (most ${mm(g.deep)} mm at tick ${g.deepTick})`).toBe(0);
+      });
+    }
   }
 });

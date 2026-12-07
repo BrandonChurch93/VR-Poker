@@ -159,13 +159,21 @@ const was = {
   solids: (world: Readonly<World>): Solid[] => [
     ...(["Sal", "Vince", "Donnie"] as const).flatMap((name): Solid[] => {
       const e = eyesOf(name);
-      // (B2942: world.men.<man>.headDrawn { p, radiusM } by that name when the man's row carries it.)
-      const made = (world.men[name] as unknown as { headDrawn?: { p: [number, number, number]; radiusM: number } } | undefined)?.headDrawn;
-      const drawn = made && made.p.every((v) => Number.isFinite(v)) && Number.isFinite(made.radiusM) && made.radiusM > 0 ? made : undefined;
+      // (B2942, B2948: world.men.<man>.headDrawn { p, q, halfM } by that name when the man's row carries it, an
+      // ellipsoid, radiusM beside them as the least half size; p and radiusM alone, a ball.)
+      type Made = { p: [number, number, number]; q?: [number, number, number, number]; halfM?: [number, number, number]; radiusM: number };
+      const made = (world.men[name] as unknown as { headDrawn?: Made } | undefined)?.headDrawn;
+      const at = made && made.p.every((v) => Number.isFinite(v)) ? made : undefined;
+      const egg = at && at.q && at.halfM && at.q.every((v) => Number.isFinite(v)) && at.halfM.every((v) => Number.isFinite(v) && v > 0) ? at : undefined;
+      const drawn = egg ?? (at && Number.isFinite(at.radiusM) && at.radiusM > 0 ? at : undefined);
       const h = drawn?.p ?? world.men[name]?.head ?? e;
-      const r = drawn?.radiusM ?? (name === "Sal" ? salPlaces.head.halfSize[0]! : sizesOf(name === "Vince" ? VINCE : DONNIE).head);
+      const r = egg ? Math.min(...egg.halfM!) : (drawn?.radiusM ?? (name === "Sal" ? salPlaces.head.halfSize[0]! : sizesOf(name === "Vince" ? VINCE : DONNIE).head));
+      const ql = egg ? Math.hypot(...egg.q!) : 1;
+      const turned: { q?: [number, number, number, number]; half?: [number, number, number] } = egg
+        ? { q: ql > 1e-9 ? [egg.q![0] / ql, egg.q![1] / ql, egg.q![2] / ql, egg.q![3] / ql] : [0, 0, 0, 1], half: [egg.halfM![0], egg.halfM![1], egg.halfM![2]] }
+        : {};
       return [
-        { kind: "ball", name: `${name}.head`, c: [h[0], h[1], h[2]], r },
+        { kind: "ball", name: `${name}.head`, c: [h[0], h[1], h[2]], r, ...turned },
         {
           kind: "ball",
           name: `${name}.body`,
