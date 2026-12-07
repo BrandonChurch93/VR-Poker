@@ -5,7 +5,7 @@
     720
   ],
   "sha256": {
-    "public/assets/men/sal-body.film.glb": "a53be856b830e67c438155ed1615a6425875c6d8cfd2b5dc8c3d596f4021dda3",
+    "public/assets/men/sal-body.film.glb": "e173dd0daae5b4510e950cfd788098faef8c12c88d55c11b00e3438412981162",
     "public/assets/men/sal-head.film.glb": "ed95a2126f343fd0a02e9e42c03dffe2ce65fd4f1f8b2dfa970493255c3f8d85",
     "public/models/hands/left-hand.film.glb": "aec8fd1cebc68f5d06a617e2fdfde6cc7a61d167808946a273849e5d5c074d37",
     "public/models/hands/right-hand.film.glb": "f1c925cdecab1d1681121beede83590f374bd4e00fa70ebd5837503e2fd05c35",
@@ -18,7 +18,7 @@
     "src/hands/built.ts": "5c241f5d44d3b32594a9884a500ac250337a6991ecf49ad72e20f562f1ec8932",
     "src/hands/sleeve.ts": "fe493903a43f9caae89dd7abc1346c33adc8537ebb63c098f114c10007e9b4bb",
     "src/scenes/sal/built/man.ts": "e8217034bc1908e0782f6919b4370002b15cd91cbc2caebdb0d7cdaff733f1f5",
-    "src/scenes/sal/puppet/system.ts": "728cd54a9a6923fd92db715935d9c913f22473f34b9c576fae612b8b8a19fcb3"
+    "src/scenes/sal/puppet/system.ts": "c1eb041aa22d61061fe3a194e2dfb2e216de093decc2ba934bb66961551e5c76"
   },
   "salBodymask": {
     "preset": "hand.ante",
@@ -27,9 +27,9 @@
     "camera": "eyes",
     "filmLab": {
       "tie": [
-        31.335781599183743,
-        24.656029219356476,
-        11.205845496024613
+        31.421001047977303,
+        24.617948719364836,
+        11.22534990540958
       ],
       "shirt": [
         63.910067683104764,

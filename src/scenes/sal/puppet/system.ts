@@ -30,7 +30,7 @@ import { tidy3 } from "./vec";
 /** Reactive laugh rows a man may speak (one line per row so removing a row is a one-line change; B595). A row without a file on the join is never chosen. */
 export const REACTIVE_LAUGH_ROWS: Readonly<Record<ManName, readonly string[]>> = {
   Sal: [
-    "F1.01", // shipped via D1.r01
+    "F1.01", // shipped via B2.r01 (the first of its cues with a file, in LINE's order: B2.r01, D1.r01, D2.r02; B2788)
     "F1.02", // shipped via D1.r03
     "F1.03",
     "F1.04",
