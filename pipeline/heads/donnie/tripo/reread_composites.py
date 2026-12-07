@@ -9,8 +9,9 @@ For each json and tier it takes the reader's arguments from the json itself (the
 with them on the head file the json names (--old-film / --old-rough, copies outside git, each checked against the sha256 written in the
 json) and says whether that run gives the json's own numbers back (so the arguments are the ones the json was read with); then runs
 the reader with the same arguments on this folder's head file and says every number that differs. With --write the tier's entry is
-replaced by the new run's (keys the reader does not write are kept as they stand; the lips' heightAsPartOfTheMustachesWidth is the
-run's heightMm over the json's mustacheRestWidthMm, written where the json has it). --pairs-trace film=T.json,rough=T.json hands
+replaced by the new run's (keys the reader does not write at the entry's top are kept as they stand; the lips' heightAsPartOfTheMustachesWidth is the
+run's heightMm over the json's mustacheRestWidthMm, written where the json has it). Where the old run gives the json's numbers back and the
+new run equals the old run, the entry stands whole and only its headSha256 changes. --pairs-trace film=T.json,rough=T.json hands
 doubled_rows_cover.py trace_box.py's trace of a box of the laugh's still of this folder's head file (its page reading). --record is a still's record for
 doubled_rows_cover.py's --eye-from-record (the seat's camera put into the head's frame)."""
 import argparse, json, os, subprocess, sys, hashlib
@@ -60,6 +61,11 @@ for name, f in [('lips', 'lips_bands_along_the_skin.json'), ('pairs', 'doubled_p
         said[f][t] = dict(jsonNames=e['headSha256'][:8], oldFile=sha(OLD[t])[:8], newFile=sha(NEW[t])[:8], oldRunAgainstTheJson=len(back), oldRunAgainstTheJsonFirst=[str(b)[:200] for b in back[:6]],
                           newRunAgainstTheOldRun=len(moved), newRunAgainstTheOldRunFirst=[str(b)[:200] for b in moved[:12]], keysKept=sorted(kept))
         if a.write:
-            n = dict(res['new']); n['head'] = 'donnie-head.%s.glb' % t; n['headSha256'] = sha(NEW[t]); n.update(kept); J['tiers'][t] = n
+            if not moved and e['headSha256'] == sha(OLD[t]) and not [b for b in back if b[1] != 'only in one']:
+                n = dict(e)   # every number of the new run is the old run's and the old run gives the json back: the entry stands, hand-added keys and all
+            else:
+                if name == 'lips' and [b for b in back if b[1] == 'only in one']: sys.exit('lips, %s: the json holds keys lip_profile.py does not write and the numbers moved; compose by hand' % t)
+                n = dict(res['new']); n.update(kept)
+            n['head'] = 'donnie-head.%s.glb' % t; n['headSha256'] = sha(NEW[t]); J['tiers'][t] = n
     if a.write: json.dump(J, open(os.path.join(D, f), 'w'), indent=1)
 json.dump(said, open(os.path.join(a.work, 'said.json'), 'w'), indent=1); print(json.dumps(said, indent=1)[:6000])

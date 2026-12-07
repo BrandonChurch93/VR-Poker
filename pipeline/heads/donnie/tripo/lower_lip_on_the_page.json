@@ -2,18 +2,33 @@
  "says": "A reading of the lower lip on the page and on the approved sheet F3, by lower_lip_colour.py (B2338 (8)): per column (the mouth's middle and 0.15 of the mustache's rest width each side) the lip's green over red against the 40 rows of skin under it, the rim (the brightest of the lip's top 4 rows) over the lip's other rows, and the lip's rows as part of the mustache's rest width; and, on the page only, the same in the head's own paint with no light (lips_on_the_page.py's rowsFromTheLowerLipDown), how far the rows lean up, and how many rows the still draws with red at 250 of 255 or more. The stills are the ones lips_on_the_page.json names (ring_still.mjs from the seat at 26.3 degrees upright, the look held on the player, llvmpipe, 1600 by 900 px, the laugh's peak as the faces' a62fce9cb lays it, by hand). On F3 the rows at rest are sheet_lip_rows.py's and in the laugh are found by colour from a row given by hand under the teeth (a /tmp copy of the sheet; 187 px for the mustache). It says nothing of how the lip looks.",
  "page": {
   "checkout": {
-   "commit": "4afd7ee6e6d6d15bd2852c9ee32ed0d05734e402",
+   "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
    "parents": [
-    "3e498f28da02a1ad1e475427a639589e7980c100"
+    "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
    ],
    "filesThatDifferFromTheCommit": 0
   },
-  "standsOn": "338e7b9365601bf7fa727939d1049dc8f08feeaf (the join's scratch)",
-  "holdsTheFacesNewest": "77bc1ad8",
-  "holdsTheLightsNewest": "4afd7ee6 (trial_a, B2338 (6))",
-  "doesNotHold": [
-   "a62fce9cb (faces, the laugh's peak jawOpen 0.60 with mouthUpperUp 0.25: laid by hand)",
-   "b9706f05e9bcf950b8b4a55cf1a9acb7ac4ee1b3 (light, a trial)"
+  "says": "a scratch commit never pushed: the joiner's tip 2e3f4fe7c4ede78ab40fc1f389256ea027124119 of agent/whole-game-scratch-next21 with the two head files of agent/head-donnie 6b59d6648feb7912a0102e6b0ee2a1688a6c5f2d laid over public/assets/men/. It holds the faces' a62fce9cb, 689a0fa4 and 60902dfd and the light's 4afd7ee6, 2ed3193b and 789537d1; src/world/lights.ts sha256 02b89821. The laugh's peak is laid by hand with the shapes the faces' a62fce9cb lays.",
+  "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+  "drawerAsked": [
+   "gl"
+  ],
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 26.3
+  },
+  "stillPx": [
+   1600,
+   900
   ]
  },
  "sheetF3": {
@@ -428,11 +443,11 @@
  },
  "tiers": {
   "film": {
-   "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "headSha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
    "rest": {
     "tool": "pipeline/heads/donnie/tripo/lower_lip_colour.py",
     "picture": "film.rest.png",
-    "pictureSha256": "28e3609a6cc13123b737f8398472ffa7e712d267e5d6316f899bc50bdb032eb9",
+    "pictureSha256": "12f163d9d439b02e8362d486546941396224ffe3d5636f41123d0d0a60c76d0e",
     "lipsRowsFrom": "lips_on_the_page.py on that still and this head file",
     "mustachePx": 190.6,
     "skinRows": 40,
@@ -738,7 +753,7 @@
    "laugh": {
     "tool": "pipeline/heads/donnie/tripo/lower_lip_colour.py",
     "picture": "film.laugh.png",
-    "pictureSha256": "9e518fae878442b180ac714f1aad842cd98dcfda6c360d3f29c406ef62f93781",
+    "pictureSha256": "6737689197e66e97ef7d70f6c983e644f7dea7197ad8a18d2ea54523fb72fb3d",
     "lipsRowsFrom": "lips_on_the_page.py on that still and this head file",
     "mustachePx": 190.1,
     "skinRows": 40,
@@ -1045,11 +1060,11 @@
    }
   },
   "rough": {
-   "headSha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+   "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
    "rest": {
     "tool": "pipeline/heads/donnie/tripo/lower_lip_colour.py",
     "picture": "rough.rest.png",
-    "pictureSha256": "694e429c2fb3ab147fb98f726ecdafc68531a1711f9da62527f3639f06b28e3b",
+    "pictureSha256": "cf0ad13f0c3874b69bdc380a2a3ea09caea6e68bb8a61d4da53d47ea944f26b4",
     "lipsRowsFrom": "lips_on_the_page.py on that still and this head file",
     "mustachePx": 189.5,
     "skinRows": 40,
@@ -1357,7 +1372,7 @@
    "laugh": {
     "tool": "pipeline/heads/donnie/tripo/lower_lip_colour.py",
     "picture": "rough.laugh.png",
-    "pictureSha256": "8ec9b23625285c0f59e2c551e8d5215def9b4ac55107273d686fbd05497ce4c8",
+    "pictureSha256": "eb4b4c3e46980a24a64fc412bdb41eb5308a8108bdd76051b0d7d966b4d8f218",
     "lipsRowsFrom": "lips_on_the_page.py on that still and this head file",
     "mustachePx": 188.7,
     "skinRows": 40,
@@ -1668,5 +1683,6 @@
     }
    }
   }
- }
+ },
+ "readAgain": "the numbers under `tiers` are of the stills `page` names (checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8); where `says` names the page 4afd7ee6e6d6d15bd2852c9ee32ed0d05734e402, that was the page of the reading before this one"
 }

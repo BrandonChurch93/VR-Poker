@@ -2,18 +2,33 @@
  "says": "A reading of the lips on the page, by lips_on_the_page.py on stills drawn with ring_still.mjs from the seat at 26.3 degrees upright (the number handed to setCamera), the look held on the player, the second drawer (llvmpipe), 1600 by 900 px (so the mustache stands about as wide in px as on F3; the reading's parts of the mustache's width do not depend on it, its 40 rows of skin under the lower lip do). Read again for B2349 (3): the page is the light's trial_a 4afd7ee6 (the mouth box cut to the mouth's opening), which is the join's scratch 338e7b93 with the light's two commits 3e498f28 and 4afd7ee6 on it, nothing changed, the named pair handed in (the tree's own Donnie pair is an older one: rough sha256 cb12ef97, film sha256 f434dd40). That tree does not hold the faces' a62fce9cb: the laugh's shapes were handed to the page as a62fce9cb lays its peak (MEASURED in its diff of src/faces/live.ts: jawOpen 0.60, mouthUpperUpLeft and Right 0.25, mouthSmile 1.0, cheekSquint 0.75, mouthLowerDown 1.0, the brows as before). The reading before this one (338e7b93, the box on the lips, the peak of fcd7ef3a6, 1280 by 720 px) stands in this file's history at 3c5972e6. The sheet's numbers are sheet_lip_rows.py's on a /tmp copy of F3, on the mouth's middle column and 0.15 of the mustache's width (28 px of 187) each side. READ ONCE MORE at the commit after ab9953c1: lips_on_the_page.py traced rows to 110 px under the lips' line at every still height, so on these stills (900 px high) the laugh's skin under the lower lip was cut to its 13 to 22 rows next under the lip (in the lip's shade, lum 136 to 161) on the middle and the +x column; the window now runs in the part of the still's height and 40 rows more, the skin is 40 rows on every column (lum 196 to 211 there), and against it fewer rows of the upper lip count as lit in the laugh (film middle 11 to 8, rough middle 5 to 4, rough +x 6 to 3) and the lower lip's lum over the skin's falls under 1 on those columns (film 1.162 to 0.837 and 1.194 to 0.96, rough 1.108 to 0.846 and 1.269 to 0.896). The rest readings and the -x columns did not change.",
  "page": {
   "checkout": {
-   "commit": "4afd7ee6e6d6d15bd2852c9ee32ed0d05734e402",
+   "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
    "parents": [
-    "3e498f28da02a1ad1e475427a639589e7980c100"
+    "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
    ],
    "filesThatDifferFromTheCommit": 0
   },
-  "standsOn": "338e7b9365601bf7fa727939d1049dc8f08feeaf (the join's scratch)",
-  "holdsTheFacesNewest": "77bc1ad8",
-  "holdsTheLightsNewest": "4afd7ee6 (trial_a, B2338 (6))",
-  "doesNotHold": [
-   "a62fce9cb (faces, the laugh's peak jawOpen 0.60 with mouthUpperUp 0.25: laid by hand)",
-   "b9706f05e9bcf950b8b4a55cf1a9acb7ac4ee1b3 (light, a trial)"
+  "says": "a scratch commit never pushed: the joiner's tip 2e3f4fe7c4ede78ab40fc1f389256ea027124119 of agent/whole-game-scratch-next21 with the two head files of agent/head-donnie 6b59d6648feb7912a0102e6b0ee2a1688a6c5f2d laid over public/assets/men/. It holds the faces' a62fce9cb, 689a0fa4 and 60902dfd and the light's 4afd7ee6, 2ed3193b and 789537d1; src/world/lights.ts sha256 02b89821. The laugh's peak is laid by hand with the shapes the faces' a62fce9cb lays.",
+  "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+  "drawerAsked": [
+   "gl"
+  ],
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 26.3
+  },
+  "stillPx": [
+   1600,
+   900
   ]
  },
  "sheetF3": {
@@ -241,14 +256,10 @@
  },
  "tiers": {
   "film": {
-   "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "headSha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
    "rest": {
     "still": "film.rest.png",
-    "stillSha256": "28e3609a6cc13123b737f8398472ffa7e712d267e5d6316f899bc50bdb032eb9",
-    "stillPx": [
-     1600,
-     900
-    ],
+    "stillSha256": "12f163d9d439b02e8362d486546941396224ffe3d5636f41123d0d0a60c76d0e",
     "camera": {
      "placeM": [
       0,
@@ -266,35 +277,6 @@
      "name": "rest, the look held on the place given",
      "shapes": {}
     },
-    "lightsOnDonnie": [
-     {
-      "kind": "SpotLight",
-      "name": "world.light.man-top-donnie",
-      "strength": 6.2,
-      "colour": "#ffe6c2",
-      "placeM": [
-       0.76,
-       2.51,
-       0
-      ],
-      "castsShadow": true,
-      "seen": true
-     },
-     {
-      "kind": "SpotLight",
-      "name": "world.light.man-fill-donnie",
-      "strength": 1.88,
-      "colour": "#ffe6c2",
-      "placeM": [
-       -0.25,
-       1.27,
-       0
-      ],
-      "castsShadow": false,
-      "seen": true
-     }
-    ],
-    "lightsInAll": 10,
     "check": {
      "eyeball_L": {
       "pupilsMiddlePutThroughTheCameraPx": [
@@ -309,7 +291,7 @@
      },
      "eyeball_R": {
       "pupilsMiddlePutThroughTheCameraPx": [
-       738.6,
+       738.5,
        398.3
       ],
       "stillsColourThere": [
@@ -776,15 +758,44 @@
        }
       ]
      }
-    }
-   },
-   "laugh": {
-    "still": "film.laugh.png",
-    "stillSha256": "9e518fae878442b180ac714f1aad842cd98dcfda6c360d3f29c406ef62f93781",
+    },
     "stillPx": [
      1600,
      900
     ],
+    "lightsOnDonnie": [
+     {
+      "kind": "SpotLight",
+      "name": "world.light.man-top-donnie",
+      "strength": 6.2,
+      "colour": "#ffe6c2",
+      "placeM": [
+       0.76,
+       2.51,
+       0
+      ],
+      "castsShadow": true,
+      "seen": true
+     },
+     {
+      "kind": "SpotLight",
+      "name": "world.light.man-fill-donnie",
+      "strength": 1.88,
+      "colour": "#ffe6c2",
+      "placeM": [
+       -0.25,
+       1.27,
+       0
+      ],
+      "castsShadow": false,
+      "seen": true
+     }
+    ],
+    "lightsInAll": 10
+   },
+   "laugh": {
+    "still": "film.laugh.png",
+    "stillSha256": "6737689197e66e97ef7d70f6c983e644f7dea7197ad8a18d2ea54523fb72fb3d",
     "camera": {
      "placeM": [
       0,
@@ -830,35 +841,6 @@
      },
      "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
     },
-    "lightsOnDonnie": [
-     {
-      "kind": "SpotLight",
-      "name": "world.light.man-top-donnie",
-      "strength": 6.2,
-      "colour": "#ffe6c2",
-      "placeM": [
-       0.76,
-       2.51,
-       0
-      ],
-      "castsShadow": true,
-      "seen": true
-     },
-     {
-      "kind": "SpotLight",
-      "name": "world.light.man-fill-donnie",
-      "strength": 1.88,
-      "colour": "#ffe6c2",
-      "placeM": [
-       -0.25,
-       1.27,
-       0
-      ],
-      "castsShadow": false,
-      "seen": true
-     }
-    ],
-    "lightsInAll": 10,
     "check": {
      "eyeball_L": {
       "pupilsMiddlePutThroughTheCameraPx": [
@@ -873,7 +855,7 @@
      },
      "eyeball_R": {
       "pupilsMiddlePutThroughTheCameraPx": [
-       738.6,
+       738.5,
        398.3
       ],
       "stillsColourThere": [
@@ -1365,18 +1347,47 @@
        }
       ]
      }
-    }
-   }
-  },
-  "rough": {
-   "headSha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
-   "rest": {
-    "still": "rough.rest.png",
-    "stillSha256": "694e429c2fb3ab147fb98f726ecdafc68531a1711f9da62527f3639f06b28e3b",
+    },
     "stillPx": [
      1600,
      900
     ],
+    "lightsOnDonnie": [
+     {
+      "kind": "SpotLight",
+      "name": "world.light.man-top-donnie",
+      "strength": 6.2,
+      "colour": "#ffe6c2",
+      "placeM": [
+       0.76,
+       2.51,
+       0
+      ],
+      "castsShadow": true,
+      "seen": true
+     },
+     {
+      "kind": "SpotLight",
+      "name": "world.light.man-fill-donnie",
+      "strength": 1.88,
+      "colour": "#ffe6c2",
+      "placeM": [
+       -0.25,
+       1.27,
+       0
+      ],
+      "castsShadow": false,
+      "seen": true
+     }
+    ],
+    "lightsInAll": 10
+   }
+  },
+  "rough": {
+   "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+   "rest": {
+    "still": "rough.rest.png",
+    "stillSha256": "cf0ad13f0c3874b69bdc380a2a3ea09caea6e68bb8a61d4da53d47ea944f26b4",
     "camera": {
      "placeM": [
       0,
@@ -1408,7 +1419,7 @@
      },
      "eyeball_R": {
       "pupilsMiddlePutThroughTheCameraPx": [
-       738.6,
+       738.5,
        398.2
       ],
       "stillsColourThere": [
@@ -1428,35 +1439,6 @@
      "besideIsThisPartOfTheMustachesRestWidth": 0.15,
      "mustacheRestWidthMm": 111.25
     },
-    "lightsOnDonnie": [
-     {
-      "kind": "SpotLight",
-      "name": "world.light.man-top-donnie",
-      "strength": 6.2,
-      "colour": "#ffe6c2",
-      "placeM": [
-       0.76,
-       2.51,
-       0
-      ],
-      "castsShadow": false,
-      "seen": true
-     },
-     {
-      "kind": "SpotLight",
-      "name": "world.light.man-fill-donnie",
-      "strength": 1.88,
-      "colour": "#ffe6c2",
-      "placeM": [
-       -0.25,
-       1.27,
-       0
-      ],
-      "castsShadow": false,
-      "seen": true
-     }
-    ],
-    "lightsInAll": 10,
     "columns": {
      "middle": {
       "x": 777,
@@ -1891,15 +1873,44 @@
        }
       ]
      }
-    }
-   },
-   "laugh": {
-    "still": "rough.laugh.png",
-    "stillSha256": "8ec9b23625285c0f59e2c551e8d5215def9b4ac55107273d686fbd05497ce4c8",
+    },
     "stillPx": [
      1600,
      900
     ],
+    "lightsOnDonnie": [
+     {
+      "kind": "SpotLight",
+      "name": "world.light.man-top-donnie",
+      "strength": 6.2,
+      "colour": "#ffe6c2",
+      "placeM": [
+       0.76,
+       2.51,
+       0
+      ],
+      "castsShadow": false,
+      "seen": true
+     },
+     {
+      "kind": "SpotLight",
+      "name": "world.light.man-fill-donnie",
+      "strength": 1.88,
+      "colour": "#ffe6c2",
+      "placeM": [
+       -0.25,
+       1.27,
+       0
+      ],
+      "castsShadow": false,
+      "seen": true
+     }
+    ],
+    "lightsInAll": 10
+   },
+   "laugh": {
+    "still": "rough.laugh.png",
+    "stillSha256": "eb4b4c3e46980a24a64fc412bdb41eb5308a8108bdd76051b0d7d966b4d8f218",
     "camera": {
      "placeM": [
       0,
@@ -1959,7 +1970,7 @@
      },
      "eyeball_R": {
       "pupilsMiddlePutThroughTheCameraPx": [
-       738.6,
+       738.5,
        398.2
       ],
       "stillsColourThere": [
@@ -1979,35 +1990,6 @@
      "besideIsThisPartOfTheMustachesRestWidth": 0.15,
      "mustacheRestWidthMm": 111.25
     },
-    "lightsOnDonnie": [
-     {
-      "kind": "SpotLight",
-      "name": "world.light.man-top-donnie",
-      "strength": 6.2,
-      "colour": "#ffe6c2",
-      "placeM": [
-       0.76,
-       2.51,
-       0
-      ],
-      "castsShadow": false,
-      "seen": true
-     },
-     {
-      "kind": "SpotLight",
-      "name": "world.light.man-fill-donnie",
-      "strength": 1.88,
-      "colour": "#ffe6c2",
-      "placeM": [
-       -0.25,
-       1.27,
-       0
-      ],
-      "castsShadow": false,
-      "seen": true
-     }
-    ],
-    "lightsInAll": 10,
     "columns": {
      "middle": {
       "x": 772,
@@ -2455,8 +2437,42 @@
        }
       ]
      }
-    }
+    },
+    "stillPx": [
+     1600,
+     900
+    ],
+    "lightsOnDonnie": [
+     {
+      "kind": "SpotLight",
+      "name": "world.light.man-top-donnie",
+      "strength": 6.2,
+      "colour": "#ffe6c2",
+      "placeM": [
+       0.76,
+       2.51,
+       0
+      ],
+      "castsShadow": false,
+      "seen": true
+     },
+     {
+      "kind": "SpotLight",
+      "name": "world.light.man-fill-donnie",
+      "strength": 1.88,
+      "colour": "#ffe6c2",
+      "placeM": [
+       -0.25,
+       1.27,
+       0
+      ],
+      "castsShadow": false,
+      "seen": true
+     }
+    ],
+    "lightsInAll": 10
    }
   }
- }
+ },
+ "readAgain": "the numbers under `tiers` are of the stills `page` names (checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8); where `says` names the page 4afd7ee6e6d6d15bd2852c9ee32ed0d05734e402, that was the page of the reading before this one"
 }

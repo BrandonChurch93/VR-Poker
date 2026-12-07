@@ -2,18 +2,33 @@
  "says": "A reading of the top band of the lower lip on the page, by lower_lip_top_band.py (B2419 (3)): across 0.20 of the mustache's rest width each side of the mouth's middle column, the first 4 rows of each column that show the lower lip (named by the head's own triangles and paint, as lips_on_the_page.py names them), and the lip's other rows on those columns as the body. Per tier and state: the still's colour there, the part of the px whose red is 255, the head's own paint under the same px with no light, and how far the skin there leans up. The stills are the ones lips_on_the_page.json names (from the seat at 26.3 degrees upright, 1600 by 900, llvmpipe; the laugh's peak as the faces' a62fce9cb lays it, by hand). No light is taken away in this reading; the parts of the light are read elsewhere.",
  "page": {
   "checkout": {
-   "commit": "4afd7ee6e6d6d15bd2852c9ee32ed0d05734e402",
+   "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
    "parents": [
-    "3e498f28da02a1ad1e475427a639589e7980c100"
+    "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
    ],
    "filesThatDifferFromTheCommit": 0
   },
-  "standsOn": "338e7b9365601bf7fa727939d1049dc8f08feeaf (the join's scratch)",
-  "holdsTheFacesNewest": "77bc1ad8",
-  "holdsTheLightsNewest": "4afd7ee6 (trial_a, B2338 (6))",
-  "doesNotHold": [
-   "a62fce9cb (faces, the laugh's peak jawOpen 0.60 with mouthUpperUp 0.25: laid by hand)",
-   "b9706f05e9bcf950b8b4a55cf1a9acb7ac4ee1b3 (light, a trial)"
+  "says": "a scratch commit never pushed: the joiner's tip 2e3f4fe7c4ede78ab40fc1f389256ea027124119 of agent/whole-game-scratch-next21 with the two head files of agent/head-donnie 6b59d6648feb7912a0102e6b0ee2a1688a6c5f2d laid over public/assets/men/. It holds the faces' a62fce9cb, 689a0fa4 and 60902dfd and the light's 4afd7ee6, 2ed3193b and 789537d1; src/world/lights.ts sha256 02b89821. The laugh's peak is laid by hand with the shapes the faces' a62fce9cb lays.",
+  "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+  "drawerAsked": [
+   "gl"
+  ],
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 26.3
+  },
+  "stillPx": [
+   1600,
+   900
   ]
  },
  "stillPx": [
@@ -22,11 +37,11 @@
  ],
  "tiers": {
   "rough": {
-   "headSha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+   "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
    "head": "donnie-head.rough.glb",
    "rest": {
     "still": "rough.rest.png",
-    "stillSha256": "694e429c2fb3ab147fb98f726ecdafc68531a1711f9da62527f3639f06b28e3b",
+    "stillSha256": "cf0ad13f0c3874b69bdc380a2a3ea09caea6e68bb8a61d4da53d47ea944f26b4",
     "lipsFrom": "lips_on_the_page.py on that still and this head file",
     "rules": {
      "halfWidthAsPartOfTheMustachesRestWidth": 0.2,
@@ -119,7 +134,7 @@
    },
    "laugh": {
     "still": "rough.laugh.png",
-    "stillSha256": "8ec9b23625285c0f59e2c551e8d5215def9b4ac55107273d686fbd05497ce4c8",
+    "stillSha256": "eb4b4c3e46980a24a64fc412bdb41eb5308a8108bdd76051b0d7d966b4d8f218",
     "lipsFrom": "lips_on_the_page.py on that still and this head file",
     "rules": {
      "halfWidthAsPartOfTheMustachesRestWidth": 0.2,
@@ -212,11 +227,11 @@
    }
   },
   "film": {
-   "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "headSha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
    "head": "donnie-head.film.glb",
    "rest": {
     "still": "film.rest.png",
-    "stillSha256": "28e3609a6cc13123b737f8398472ffa7e712d267e5d6316f899bc50bdb032eb9",
+    "stillSha256": "12f163d9d439b02e8362d486546941396224ffe3d5636f41123d0d0a60c76d0e",
     "lipsFrom": "lips_on_the_page.py on that still and this head file",
     "rules": {
      "halfWidthAsPartOfTheMustachesRestWidth": 0.2,
@@ -309,7 +324,7 @@
    },
    "laugh": {
     "still": "film.laugh.png",
-    "stillSha256": "9e518fae878442b180ac714f1aad842cd98dcfda6c360d3f29c406ef62f93781",
+    "stillSha256": "6737689197e66e97ef7d70f6c983e644f7dea7197ad8a18d2ea54523fb72fb3d",
     "lipsFrom": "lips_on_the_page.py on that still and this head file",
     "rules": {
      "halfWidthAsPartOfTheMustachesRestWidth": 0.2,
@@ -401,5 +416,6 @@
     }
    }
   }
- }
+ },
+ "readAgain": "the numbers under `tiers` are of the stills `page` names (checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8); where `says` names the page 4afd7ee6e6d6d15bd2852c9ee32ed0d05734e402, that was the page of the reading before this one"
 }

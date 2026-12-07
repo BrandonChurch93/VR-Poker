@@ -4,7 +4,7 @@
   "film": {
    "tool": "pipeline/heads/donnie/tripo/shape_normals.py",
    "head": "donnie-head.film.glb",
-   "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "headSha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
    "points": 15723,
    "skinPoints": 10898,
    "skinTriangles": 18675,
@@ -47,22 +47,22 @@
      "largestTurnOfTheSurfaceDeg": 173.1,
      "allOfTheHead": {
       "pointsTheFaceMoves": 9637,
-      "offOver5Deg": 5381,
-      "offOver10Deg": 3861,
-      "offOver20Deg": 2072,
+      "offOver5Deg": 5378,
+      "offOver10Deg": 3859,
+      "offOver20Deg": 2065,
       "offOver30Deg": 1109,
       "largestOffDeg": 157.4,
-      "meanOffDeg": 13.23,
-      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 38693.9
+      "meanOffDeg": 13.22,
+      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 38657.9
      },
      "inTheBox": {
       "pointsTheFaceMoves": 799,
-      "offOver5Deg": 753,
-      "offOver10Deg": 679,
-      "offOver20Deg": 387,
+      "offOver5Deg": 752,
+      "offOver10Deg": 678,
+      "offOver20Deg": 386,
       "offOver30Deg": 180,
       "largestOffDeg": 118.7,
-      "meanOffDeg": 25.32,
+      "meanOffDeg": 25.3,
       "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 4904.6
      }
     },
@@ -111,20 +111,20 @@
       "pointsTheFaceMoves": 7009,
       "offOver5Deg": 3533,
       "offOver10Deg": 2549,
-      "offOver20Deg": 1324,
-      "offOver30Deg": 926,
+      "offOver20Deg": 1320,
+      "offOver30Deg": 925,
       "largestOffDeg": 174.6,
-      "meanOffDeg": 14.36,
-      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 50967.3
+      "meanOffDeg": 14.42,
+      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 50960.2
      },
      "inTheBox": {
       "pointsTheFaceMoves": 799,
       "offOver5Deg": 754,
       "offOver10Deg": 686,
-      "offOver20Deg": 490,
+      "offOver20Deg": 489,
       "offOver30Deg": 344,
       "largestOffDeg": 166.8,
-      "meanOffDeg": 35.58,
+      "meanOffDeg": 35.56,
       "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 4973.7
      }
     }
@@ -133,7 +133,7 @@
   "rough": {
    "tool": "pipeline/heads/donnie/tripo/shape_normals.py",
    "head": "donnie-head.rough.glb",
-   "headSha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+   "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
    "points": 6664,
    "skinPoints": 4346,
    "skinTriangles": 7241,
@@ -176,23 +176,23 @@
      "largestTurnOfTheSurfaceDeg": 152.1,
      "allOfTheHead": {
       "pointsTheFaceMoves": 3691,
-      "offOver5Deg": 1976,
-      "offOver10Deg": 1430,
-      "offOver20Deg": 780,
-      "offOver30Deg": 437,
+      "offOver5Deg": 1974,
+      "offOver10Deg": 1425,
+      "offOver20Deg": 768,
+      "offOver30Deg": 427,
       "largestOffDeg": 152.1,
-      "meanOffDeg": 12.56,
-      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 32880.5
+      "meanOffDeg": 12.44,
+      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 32684.0
      },
      "inTheBox": {
       "pointsTheFaceMoves": 444,
-      "offOver5Deg": 429,
-      "offOver10Deg": 389,
-      "offOver20Deg": 274,
-      "offOver30Deg": 165,
+      "offOver5Deg": 427,
+      "offOver10Deg": 384,
+      "offOver20Deg": 263,
+      "offOver30Deg": 157,
       "largestOffDeg": 120.4,
-      "meanOffDeg": 27.43,
-      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 5881.3
+      "meanOffDeg": 26.68,
+      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 5684.0
      }
     },
     "blink": {
@@ -238,23 +238,23 @@
      "largestTurnOfTheSurfaceDeg": 167.0,
      "allOfTheHead": {
       "pointsTheFaceMoves": 2996,
-      "offOver5Deg": 1505,
-      "offOver10Deg": 1096,
-      "offOver20Deg": 610,
-      "offOver30Deg": 368,
+      "offOver5Deg": 1504,
+      "offOver10Deg": 1095,
+      "offOver20Deg": 606,
+      "offOver30Deg": 362,
       "largestOffDeg": 166.2,
-      "meanOffDeg": 14.14,
-      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 53203.5
+      "meanOffDeg": 14.04,
+      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 52963.4
      },
      "inTheBox": {
       "pointsTheFaceMoves": 444,
-      "offOver5Deg": 441,
-      "offOver10Deg": 411,
-      "offOver20Deg": 352,
-      "offOver30Deg": 253,
+      "offOver5Deg": 440,
+      "offOver10Deg": 410,
+      "offOver20Deg": 348,
+      "offOver30Deg": 247,
       "largestOffDeg": 166.2,
-      "meanOffDeg": 49.16,
-      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 7037.8
+      "meanOffDeg": 48.49,
+      "mm2OfTrianglesWhoseMeanOffIsOver10Deg": 6868.8
      }
     }
    }
