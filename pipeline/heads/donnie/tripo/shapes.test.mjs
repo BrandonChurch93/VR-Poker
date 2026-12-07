@@ -1252,17 +1252,20 @@ describe("Donnie's skin is shaded by the moved surface's normal under a face (B2
  * The bar is this builder's own and the lead has not ruled on it: at the laugh's peak, on the cuts x = 0, +6 and -6 mm, the band stands
  * no higher than 0.140 of the mustache's rest width (1.25 of F3's 0.112).
  * The reading must be of this very head file. The row says nothing of the lip's colour or of how it looks.
+ * B2349 (5): the bar 0.140 is taken as a first bar. The peak read is now the one the faces' a62fce9cb lays (jawOpen 0.60, mouthUpperUp
+ * 0.25; the json's mix laughJaw0.60Upper0.25), not fcd7ef3a6's (jawOpen 0.5): film 0.117 to 0.123, rough 0.153 to 0.157.
  */
 describe("Donnie's lower lip keeps its thickness in the laugh (B2266 (5))", () => {
   const doc = JSON.parse(readFileSync(`${DIR}/lips_bands_along_the_skin.json`, "utf8"));
+  const PEAK = "laughJaw0.60Upper0.25";
   for (const tier of ["film", "rough"]) {
     it(`${tier}: at the laugh's peak the lower lip's painted band on the cuts x = 0, +6 and -6 mm stands no higher than 0.140 of the mustache's rest width, read on this head file`, () => {
       const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
       const t = doc.tiers[tier];
       const cuts = ["+0", "+6", "-6"].map((x) => [x, t.cuts[x].bands.lowerLip]);
-      console.log(`donnie tripo head, ${tier}: the lower lip's band of his lip paint, as parts of the mustache's rest width (${t.mustacheRestWidthMm} mm; F3 0.128 at rest, 0.112 in the laugh; bar 0.140): ${cuts.map(([x, b]) => `x ${x} mm: ${b.restHeightAsPartOfTheMustachesWidth} at rest, ${b.mixes.laughPeak.heightAsPartOfTheMustachesWidth} at the laugh's peak, its length along the skin ${b.mixes.laughPeak.overRest} of rest`).join("; ")}`);
+      console.log(`donnie tripo head, ${tier}: the lower lip's band of his lip paint, as parts of the mustache's rest width (${t.mustacheRestWidthMm} mm; F3 0.128 at rest, 0.112 in the laugh; bar 0.140): ${cuts.map(([x, b]) => `x ${x} mm: ${b.restHeightAsPartOfTheMustachesWidth} at rest, ${b.mixes[PEAK].heightAsPartOfTheMustachesWidth} at the laugh's peak, its length along the skin ${b.mixes[PEAK].overRest} of rest`).join("; ")}`);
       expect(t.headSha256).toBe(own);
-      for (const [, b] of cuts) expect(b.mixes.laughPeak.heightAsPartOfTheMustachesWidth).toBeLessThanOrEqual(0.14);
+      for (const [, b] of cuts) expect(b.mixes[PEAK].heightAsPartOfTheMustachesWidth).toBeLessThanOrEqual(0.14);
     });
   }
 });
@@ -1275,17 +1278,23 @@ describe("Donnie's lower lip keeps its thickness in the laugh (B2266 (5))", () =
  * The bar is this builder's own and the lead has not ruled on it: at the laugh's peak the band on each of those four cuts stands 0.90 of
  * its rest height or more. How much of the band the page lights is another row's (the light's ellipsoid over the mouth is not this
  * builder's). The reading must be of this very head file. The row says nothing of how the lip looks.
+ * B2349 (5), where the 0.90 stands against F3: F3 has no such number. Read by sheet_lip_rows.py on a /tmp copy, on columns paired by
+ * their place in the mustache's width (x 577, 605, 633 at rest; 1774, 1802, 1830 in the laugh), F3's upper lip is 17, 17 and 13 rows at
+ * rest and 19, 19 and 15 in the laugh: 1.12 to 1.15 of its rest height. 0.90 is this builder's own number (F3's least, taken as 1, less
+ * a tenth) and stays so named until the lead rules. The peak read is now the one the faces' a62fce9cb lays (the json's mix
+ * laughJaw0.60Upper0.25): film 0.55 to 0.72 of rest, rough 0.72 to 0.75.
  */
 describe("Donnie's upper lip keeps its height beside the middle in the laugh (B2312 (6))", () => {
   const doc = JSON.parse(readFileSync(`${DIR}/lips_bands_along_the_skin.json`, "utf8"));
+  const PEAK = "laughJaw0.60Upper0.25";
   for (const tier of ["film", "rough"]) {
     it(`${tier}: at the laugh's peak the upper lip's painted band on the cuts x = +6, -6, +15 and -15 mm stands 0.90 of its rest height or more, read on this head file`, () => {
       const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
       const t = doc.tiers[tier];
       const cuts = ["+6", "-6", "+15", "-15"].map((x) => [x, t.cuts[x].bands.upperLip]);
-      console.log(`donnie tripo head, ${tier}: the upper lip's band of his lip paint beside the middle (F3 keeps 11 rows of 11; bar 0.90 of rest): ${cuts.map(([x, b]) => `x ${x} mm: ${b.restHeightMm} mm at rest facing ${b.restLeansUpDegMeanByLength} deg, ${b.mixes.laughPeak.heightMm} mm at the laugh's peak (${b.mixes.laughPeak.heightOverRest} of rest) facing ${b.mixes.laughPeak.leansUpDegMeanByLength} deg`).join("; ")}`);
+      console.log(`donnie tripo head, ${tier}: the upper lip's band of his lip paint beside the middle (F3 keeps 11 rows of 11; bar 0.90 of rest): ${cuts.map(([x, b]) => `x ${x} mm: ${b.restHeightMm} mm at rest facing ${b.restLeansUpDegMeanByLength} deg, ${b.mixes[PEAK].heightMm} mm at the laugh's peak (${b.mixes[PEAK].heightOverRest} of rest) facing ${b.mixes[PEAK].leansUpDegMeanByLength} deg`).join("; ")}`);
       expect(t.headSha256).toBe(own);
-      for (const [, b] of cuts) expect(b.mixes.laughPeak.heightOverRest).toBeGreaterThanOrEqual(0.9);
+      for (const [, b] of cuts) expect(b.mixes[PEAK].heightOverRest).toBeGreaterThanOrEqual(0.9);
     });
   }
 });
