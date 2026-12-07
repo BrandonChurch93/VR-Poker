@@ -12,8 +12,17 @@ import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import type { FaceWorld } from "../src/faces/types";
 import { faceAt } from "../src/faces";
+import { LAUGH_MIX_BY_MAN } from "../src/faces/live";
 import { readPerformance } from "../src/faces/performance";
 import { deformMesh, readHeadGlb } from "./faces.sheet-reader";
+
+const donniePeakLaughWeights = (): Record<string, number> => {
+  const out: Record<string, number> = {};
+  const mix = LAUGH_MIX_BY_MAN.Donnie;
+  for (const [k, v] of Object.entries(mix.hold)) out[k] = (out[k] ?? 0) + v;
+  for (const [k, v] of Object.entries(mix.pulse)) out[k] = Math.min(1, (out[k] ?? 0) + v);
+  return out;
+};
 
 const measureChinDropMm = (glbPath: string, weights: Record<string, number>) => {
   const meshes = readHeadGlb(glbPath);
@@ -106,11 +115,27 @@ describe("B2152 (4): Donnie's chin drop at widest speech <= laugh peak", () => {
     }
 
     const glb = resolve("public/assets/men/donnie-head.film.glb");
+    const laughWeights = donniePeakLaughWeights();
     const speech = measureChinDropMm(glb, worstWeights);
-    const laugh = measureChinDropMm(glb, { jawOpen: 0.5, mouthSmileLeft: 1.0, mouthSmileRight: 1.0 });
+    const laugh = measureChinDropMm(glb, laughWeights);
     console.log(
-      `MEASURED B2152 (4) Donnie: widest speech ${worstFile}#${worstFrame} jawOpen=${worstJaw.toFixed(3)} chinDrop=${speech.dropMm.toFixed(2)}mm (${speech.jawDeg?.toFixed(2)}deg) vs laugh peak jawOpen=0.500 chinDrop=${laugh.dropMm.toFixed(2)}mm (${laugh.jawDeg?.toFixed(2)}deg) | F3 ref=12.61mm`,
+      `MEASURED B2152 (4) Donnie: widest speech ${worstFile}#${worstFrame} jawOpen=${worstJaw.toFixed(3)} chinDrop=${speech.dropMm.toFixed(2)}mm (${speech.jawDeg?.toFixed(2)}deg) vs laugh peak jawOpen=${(laughWeights.jawOpen ?? 0).toFixed(3)} chinDrop=${laugh.dropMm.toFixed(2)}mm (${laugh.jawDeg?.toFixed(2)}deg) | F3 ref=9.30..12.61mm`,
     );
     expect(speech.dropMm).toBeLessThanOrEqual(laugh.dropMm);
+  });
+
+  // B2188 (4) (Dec 6, 2026): Donnie's laugh peak chin drop comes to [9.30, 12.61] mm by the laugh's weight alone,
+  // without moving the head mesh/shape, on both film and rough tiers.
+  it("B2188 (4): Donnie's laugh peak chin drop stands inside [9.30, 12.61] mm on both tiers", () => {
+    const laughWeights = donniePeakLaughWeights();
+    for (const tier of ["film", "rough"] as const) {
+      const glb = resolve(`public/assets/men/donnie-head.${tier}.glb`);
+      const m = measureChinDropMm(glb, laughWeights);
+      console.log(
+        `MEASURED B2188 (4) Donnie ${tier} laugh peak: jawOpen=${(laughWeights.jawOpen ?? 0).toFixed(3)} mld=${(laughWeights.mouthLowerDownLeft ?? 0).toFixed(3)} chinDrop=${m.dropMm.toFixed(2)}mm (${m.jawDeg?.toFixed(2)}deg) | band [9.30, 12.61]mm`,
+      );
+      expect(m.dropMm, `Donnie ${tier} laugh chin drop ${m.dropMm.toFixed(2)}mm < 9.30mm`).toBeGreaterThanOrEqual(9.30);
+      expect(m.dropMm, `Donnie ${tier} laugh chin drop ${m.dropMm.toFixed(2)}mm > 12.61mm`).toBeLessThanOrEqual(12.61);
+    }
   });
 });

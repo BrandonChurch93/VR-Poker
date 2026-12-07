@@ -855,16 +855,18 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
     },
   },
   Donnie: {
-    // B819 (2): peak matches Donnie head builder's Preset A (jawOpen 0.5, mouthSmile 1.0,
-    // cheekSquint 0.75, mouthLowerDown 1.0, and nothing else), split across hold + pulse so the
-    // laugh still pulses with the sound's bursts.
+    // B2188 (4): Donnie's laugh peak chin drop sits inside F3's [9.30, 12.61] mm band on both tiers
+    // by the laugh's weights alone (without moving the mesh/shape): jawOpen 0.26, mouthLowerDown 0.50
+    // (0.20 hold + 0.30 pulse), mouthUpperUp 1.0 (0.40 hold + 0.60 pulse), mouthSmile 1.0, cheekSquint 0.75.
     hold: {
       mouthSmileLeft: 0.75,
       mouthSmileRight: 0.75,
       cheekSquintLeft: 0.50,
       cheekSquintRight: 0.50,
-      mouthLowerDownLeft: 0.40,
-      mouthLowerDownRight: 0.40,
+      mouthLowerDownLeft: 0.20,
+      mouthLowerDownRight: 0.20,
+      mouthUpperUpLeft: 0.40,
+      mouthUpperUpRight: 0.40,
       eyeBlinkLeft: 0.0,
       eyeBlinkRight: 0.0,
       eyeSquintLeft: 0.0,
@@ -877,15 +879,15 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
       noseSneerRight: 0.0,
     },
     pulse: {
-      jawOpen: 0.50,
+      jawOpen: 0.26,
       mouthSmileLeft: 0.25,
       mouthSmileRight: 0.25,
       cheekSquintLeft: 0.25,
       cheekSquintRight: 0.25,
-      mouthLowerDownLeft: 0.60,
-      mouthLowerDownRight: 0.60,
-      mouthUpperUpLeft: 0.0,
-      mouthUpperUpRight: 0.0,
+      mouthLowerDownLeft: 0.30,
+      mouthLowerDownRight: 0.30,
+      mouthUpperUpLeft: 0.60,
+      mouthUpperUpRight: 0.60,
       eyeBlinkLeft: 0.0,
       eyeBlinkRight: 0.0,
       eyeSquintLeft: 0.0,
