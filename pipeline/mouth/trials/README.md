@@ -876,3 +876,22 @@ B2676 (1), B2753, Vince (rough room / rough bench / film room / film bench; over
 VT15 (rough alone: gumDepth.lower 0.55 to 0.38; rough blob 63b50e04; film is VT14's) ISLANDS 0 / 0 px on rough, the
 other rows of rough as VT14's. VT16 (the tongue 7 mm forward at the laugh) is the next trial; `tgeo.py` reads the
 tongue's and the lower row's reach from the file.
+
+B2776, Sal on the game's own take with the list read (`proof.mjs --take <line> --frames <n>`: makeTake with the line on
+night.later, loadTake, frame, setCamera, still; no sound of the page's replaced; `saltake.sh`). L4's recipe, unchanged,
+laid over the heads of d568e754a on agent/sal-k6-on-ff5c27d6 (rough in blob c444849f, film 08b8cfbe as at 68fc84b0a):
+0 FAILED lines, throughTheFlesh 0 points over 13 faces, the lip loop closed, the room at rest notCleared 0, the piece
+875 / 4,231 triangles; out rough blob 88be288f, film a6490996 (kept in /tmp only). Sheet sl5 (`sl5sheet.py`): the
+join's pair of ff5c27d6 beside that pair, by lot in each row, a copy of F1's laughing mouth at the left; F1.03 frame 124
+(tick 248, take sha256 3c3cf0ab...) and D2.10 frame 35 (tick 70, take 4ec7295e...; frame 35 is the faces' owner's row,
+D2.10's sound file carries no laugh's bursts at merge 31 and the peak was not measured), rough and film, front 13.3
+degrees and the seat at 26.3 degrees (the seat's cells at twice their size); the page over merge 31, not the join's
+tree. Counts on L4's cells at F1.03 frame 124 (`upcount.py` with the head painted by part, `maskhead.py`; rough front /
+rough seat / film front / film seat): dark lines between teeth 8 / 8 / 6 / 6; teeth with a level foot 7 of 9 / 7 of 8 /
+5 of 7 / 6 of 7; the V in the row 1 / 1 / 0 / 0, 16 and 10 columns wide, and by the paint it is the head's skin seen
+from its back (the lip's inner side) hanging over the row, not a gap between teeth; turns of 3 px or more in the
+lip's edge over the row 6 / 4 / 3 / 0; the lower row 0 px in all four; the tongue 0 / 88 / 47 / 197 px.
+
+VT16 (the tongue 7 mm forward at the laugh; rough blob e0eeafb1, film 61a4027a), rough room / rough bench / film room /
+film bench: TONGUE ACROSS 0.70 / 1.00 / 0.69 / 0.93 with 35 / 0 / 35 / 11 columns bare at the right (VT14/VT15: 41 / 0 /
+42 / 12); FIRST LIFT 0.31 / 0.46 / 0.37 / 0.56; OPENING OVER UPPER 1.84 / 1.88 / 1.86 / 1.81; ISLANDS 0 px in all four.

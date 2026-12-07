@@ -37,6 +37,12 @@ const TICKS = flag("ticks") ? flag("ticks").split(",").map(Number) : [null];
 // --noshadow asks the page for no shadow maps (query noshadow=1). The game's page knows no such word: it is read only
 // by a scratch tree whose src/capture/api.ts is changed by one line for the measure (renderer.shadowMap.enabled).
 const LINE = flag("line");
+// --take F1.03 --frames 124,35 [--preset night.later] (B2776): the stills come from the game's own take with the list read, and not from the laugh set on the
+// page above: makeTake({ preset, line }), loadTake, frame(n), setCamera, still("eyes"), the five calls of B2744. No sound of the page's is replaced (the row's
+// own sound file drives the faces). The file's name ends _<line>_f<frame>; <out>/frames.jsonl keeps one line a still with the frame and tick the page gave back.
+const TAKE = flag("take");
+const TAKE_FRAMES = flag("frames", "124").split(",").map(Number);
+const TAKE_PRESET = flag("preset", "night.later");
 const NOSHADOW = argv.includes("--noshadow");
 // --noChain (B2237 (3)): the lamp's pull chain hangs between the eye and Vince's mouth in the view faceLeft34. With the flag the bench draws its face
 // views (the views whose name begins with `face`) without it, and every other view of the same run with it, as the game does: the built site's own script
@@ -113,9 +119,9 @@ const FACE_HIGH = (Number(flag("faceHigh", "25")) * Math.PI) / 180;
 const PEAK_SOUND = { seconds: 4.0, bursts: [[0.1, 3.5]], level30: Array(120).fill(-10) };
 
 for (const tier of TIERS) {
-  const { page, close } = await openPage({ width: SIZE, height: SIZE, tier, seed: 1987, query: NOSHADOW ? { preset: "night.open", noshadow: "1" } : { preset: "night.open" } });
+  const { page, close } = await openPage({ width: SIZE, height: SIZE, tier, seed: 1987, query: TAKE ? { preset: TAKE_PRESET } : NOSHADOW ? { preset: "night.open", noshadow: "1" } : { preset: "night.open" } });
   try {
-    await page.route("**/audio/*/voice/*.json", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(PEAK_SOUND) }));
+    if (!TAKE) await page.route("**/audio/*/voice/*.json", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(PEAK_SOUND) }));
     if (NOCHAIN) {
       await page.route("**/assets/*.js*", async (route) => {
         const got = await route.fetch(); const { out, n } = noChainText(await got.text());
@@ -139,6 +145,23 @@ for (const tier of TIERS) {
     await page.waitForFunction(() => Boolean(window.vrPoker && window.vrPoker.ready), null, { timeout: 600000 });
     await page.evaluate(() => window.vrPoker.ready);
     if (NOCHAIN && !noChainPlaces) throw new Error("--noChain changed no place of the built site: the chain is still drawn");
+    if (TAKE) {
+      const loaded = await page.evaluate(async ({ preset, line }) => { const t = await window.vrPoker.makeTake({ preset, line }); const l = await window.vrPoker.loadTake(t.text); return { sha256: t.sha256, ticks: t.ticks, frames: l.frames, preset: l.preset }; }, { preset: TAKE_PRESET, line: TAKE });
+      console.log(`take ${TAKE} on ${TAKE_PRESET}: ${JSON.stringify(loaded)}`);
+      for (const f of TAKE_FRAMES) {
+        const at = await page.evaluate((f) => window.vrPoker.frame(f), f);
+        if (at.index !== f) throw new Error(`frame ${f} asked, the page drew ${at.index}`);
+        for (const view of VIEWS) {
+          const cam = CAMS[view];
+          const url = await page.evaluate((cam) => { window.vrPoker.setCamera(cam.from, cam.aim, cam.fov); return window.vrPoker.still("eyes"); }, cam);
+          const file = `${OUT}/${MAN.toLowerCase()}_${tier}_${view}_${TAKE}_f${f}.png`;
+          writeFileSync(file, pngOf(url));
+          appendFileSync(`${OUT}/frames.jsonl`, JSON.stringify({ cell: file, line: TAKE, preset: TAKE_PRESET, takeSha256: loaded.sha256, askedFrame: f, frame: at.index, tick: at.tick }) + "\n");
+          console.log(file);
+        }
+      }
+      continue;
+    }
     await page.evaluate(() => window.vrPoker.step(60));
     for (const view of VIEWS) {
       const cam = CAMS[view];
