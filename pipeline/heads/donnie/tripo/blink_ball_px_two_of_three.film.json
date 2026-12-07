@@ -1,0 +1,94 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/blink_two_of_three.py",
+ "tier": "film",
+ "headSha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
+ "markedCopySha256": "02c03f210bb18615255863fe7a46dabb33547816a100450915b22ceb067f7bae",
+ "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+ "camera": {
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 26.3,
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ]
+ },
+ "counted": "px where the marked copy's still stands over 40 from the head file's still in a channel, that do so in two or more of the three draws (B1988 (4))",
+ "draws": [
+  {
+   "named": {
+    "still": "blink26.film/named.film.blink.png",
+    "sha256": "0756c0e0ace070245dddf929ea8f064a343dd4b2e91067024df1a039feb5ec6a"
+   },
+   "marked": {
+    "still": "blink26.film/wb.film.blink.png",
+    "sha256": "0756c0e0ace070245dddf929ea8f064a343dd4b2e91067024df1a039feb5ec6a"
+   },
+   "pxInEachBox": [
+    0,
+    0
+   ],
+   "pxInTheWholePicture": 0
+  },
+  {
+   "named": {
+    "still": "blink26b.film/named.film.blink.png",
+    "sha256": "0756c0e0ace070245dddf929ea8f064a343dd4b2e91067024df1a039feb5ec6a"
+   },
+   "marked": {
+    "still": "blink26b.film/wb.film.blink.png",
+    "sha256": "0756c0e0ace070245dddf929ea8f064a343dd4b2e91067024df1a039feb5ec6a"
+   },
+   "pxInEachBox": [
+    0,
+    0
+   ],
+   "pxInTheWholePicture": 0
+  },
+  {
+   "named": {
+    "still": "blink26c.film/named.film.blink.png",
+    "sha256": "0756c0e0ace070245dddf929ea8f064a343dd4b2e91067024df1a039feb5ec6a"
+   },
+   "marked": {
+    "still": "blink26c.film/wb.film.blink.png",
+    "sha256": "0756c0e0ace070245dddf929ea8f064a343dd4b2e91067024df1a039feb5ec6a"
+   },
+   "pxInEachBox": [
+    0,
+    0
+   ],
+   "pxInTheWholePicture": 0
+  }
+ ],
+ "eyesFromThePicturesLeft": [
+  {
+   "boxPx": [
+    484,
+    368,
+    520,
+    405
+   ],
+   "ballPxShowingInTwoDrawsOfThree": 0,
+   "at": []
+  },
+  {
+   "boxPx": [
+    556,
+    369,
+    609,
+    405
+   ],
+   "ballPxShowingInTwoDrawsOfThree": 0,
+   "at": []
+  }
+ ],
+ "pxInTheWholePictureInTwoDrawsOfThree": {
+  "px": 0,
+  "at": []
+ }
+}

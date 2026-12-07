@@ -116,5 +116,45 @@
     377
    ]
   ]
+ },
+ "anotherHeadFileOneDraw": {
+  "headSha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+  "markedCopySha256": "f07872f2a932426d6229ae5335b0bd4e381ac52250fbf48219cdaf0544cebbbf",
+  "named": {
+   "still": "blink26.oldrough/named.rough.blink.png",
+   "sha256": "0ecb8263ee28784e7584c6bfebaabc33c5da0dd112ed5dd99fc5f13e012de22d"
+  },
+  "marked": {
+   "still": "blink26.oldrough/wb.rough.blink.png",
+   "sha256": "2bffeefb85dbf55f27ca536214b6a9e0069151748cba63a3a0866d797334d10e"
+  },
+  "pxInEachBox": [
+   1,
+   0
+  ],
+  "pxInTheWholePicture": 5,
+  "at": [
+   [
+    604,
+    347
+   ],
+   [
+    608,
+    350
+   ],
+   [
+    568,
+    361
+   ],
+   [
+    566,
+    366
+   ],
+   [
+    493,
+    377
+   ]
+  ],
+  "ofThePxThatStandInTwoDrawsOfThreeAlsoHere": 5
  }
 }
