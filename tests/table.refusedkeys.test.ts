@@ -80,7 +80,14 @@ const setUp = (seed: number) => {
   return { world, things: world.things, step, tick: () => tick };
 };
 
-interface Read { worst: number; worstTick: number; over: string[]; rested: number; refusedAt: number; leftAt: number; ends: [number, number]; where: string; ctl: { mid: number; worst: number; over: number }; named: [number, number] }
+/**
+ * A read's ticks with the waiting taken off (the lead's B2659 (2), Dec 7, 2026): `worst` and `worstTick`, the
+ * worst tick so read; `waited`, the ms this thread stood waiting for a processor inside the read's ticks, all
+ * told; `inWorst`, the same inside the tick that was worst by the clock on the wall; `readable`, whether the
+ * machine says the waiting at all.
+ */
+interface Off { worst: number; worstTick: number; waited: number; inWorst: number; readable: boolean }
+interface Read { off?: Off; worst: number; worstTick: number; over: string[]; rested: number; refusedAt: number; leftAt: number; ends: [number, number]; where: string; ctl: { mid: number; worst: number; over: number }; named: [number, number] }
 const oneRead = (seed: number, asked: [number, number]): Read => {
   const n = setUp(seed);
   const t = thingById(n.things, "keys")!;
@@ -154,6 +161,19 @@ describe("the refused keys' way home (letgo.ts, stepLetGoRest; the lead's B1972,
     console.log(`MEASURED the refused keys' way home, the table's step on each of ${TICKS} ticks from the button-up (this machine; Headset: UNKNOWN):\n${lines.join("\n")}\nthe worst of the leasts: ${worst.ms.toFixed(2)} ms (${worst.said})`);
     expect(notHome, "the keys lie at their home at the end of every read").toEqual([]);
     expect(leasts.filter((l) => l.ms > TICK_MS).map((l) => `${l.said}: ${l.ms.toFixed(2)} ms`), `no run's least worst tick is over ${TICK_MS} ms`).toEqual([]);
+  });
+
+  it("every read says its ticks with the processor's waiting taken off: no worse than by the clock on the wall, the waiting no less than 0 (B2659, 2)", () => {
+    const r = oneRead(SEEDS[1]!, ASKED[0]!);
+    expect(r.off, "the read's ticks with the waiting taken off").toBeDefined();
+    const off = r.off!;
+    console.log(`MEASURED seed ${SEEDS[1]}, one read of ${TICKS} ticks (this machine; Headset: UNKNOWN): the worst tick by the clock on the wall ${r.worst.toFixed(2)} ms (tick ${r.worstTick}), ${off.inWorst.toFixed(2)} ms of it waiting for a processor; with the waiting taken off the worst tick ${off.worst.toFixed(2)} ms (tick ${off.worstTick}); the waiting inside the ${TICKS} ticks ${off.waited.toFixed(2)} ms in all; the machine ${off.readable ? "says" : "does not say"} the waiting.`);
+    expect(off.worst, "the worst tick with the waiting taken off, ms").toBeGreaterThan(0);
+    expect(off.worst, "the worst tick with the waiting taken off is no worse than the worst by the clock on the wall").toBeLessThanOrEqual(r.worst);
+    expect(off.waited, "the waiting inside the read's ticks, ms").toBeGreaterThanOrEqual(0);
+    expect(off.inWorst, "the waiting inside the worst tick, ms").toBeGreaterThanOrEqual(0);
+    expect(off.inWorst, "the waiting inside the worst tick is no more than the tick").toBeLessThanOrEqual(r.worst);
+    if (!off.readable) expect(off.worst, "where the machine does not say the waiting, the reading is the clock's").toBe(r.worst);
   });
 
   it("a thing moved so that the three sums of before are the same to the last bit: the word for where everything lies is another (B2029, 3)", () => {
