@@ -1,6 +1,7 @@
 // B2127 (1): keeps the page's console lines and the page's and browser's close and crash events of a test,
 // from outside the test. Loaded with NODE_OPTIONS=--require; it wraps chromium.launch of the tree's own
-// playwright-core and only listens. No test file, no tool of the tree and no browser argument is changed.
+// playwright-core and only listens. No test file, no tool of the tree and no browser argument is changed
+// (but for the net log asked for by PW_WATCH_NETLOG, below).
 const out = process.env.PW_WATCH_LOG;
 if (out) {
   try {
@@ -15,6 +16,13 @@ if (out) {
     let n = 0;
     chromium.launch = async function (...args) {
       const id = ++n;
+      // Only when PW_WATCH_NETLOG is set (a reading of what the browser asks the network for): one argument more,
+      // the browser's own net log, written beside the test. Without it no browser argument is changed.
+      if (process.env.PW_WATCH_NETLOG) {
+        const o = { ...(args[0] || {}) };
+        o.args = [...(o.args || []), `--log-net-log=${process.env.PW_WATCH_NETLOG}.${id}.json`];
+        args[0] = o;
+      }
       const browser = await launch.apply(this, args);
       log(`browser#${id} launched version=${browser.version()}`);
       browser.on("disconnected", () => log(`browser#${id} DISCONNECTED`));
