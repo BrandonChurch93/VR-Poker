@@ -30,6 +30,8 @@ const BROWSER_TESTS = [
   "tests/engine.headset.test.ts",
   "tests/engine.headsetgrade.test.ts",
   "tests/faces.downward-head-cap.test.ts",
+  // tests/faces.eye-disc-drawn opens a page (the faces' 689a0fa4 brought it unlisted); listed here by the joiner by rule 7.
+  "tests/faces.eye-disc-drawn.test.ts",
   "tests/faces.vince-laugh-brow.test.ts",
   "tests/join.drawlines.test.ts",
   "tests/join.glass.test.ts",
@@ -45,6 +47,10 @@ const BROWSER_TESTS = [
   "tests/shop.canvas.browser.test.ts",
   "tests/room.shaders.test.ts",
   "tests/scene.sal.collar.browser.test.ts",
+  // The faces' three browser files of 689a0fa4, listed by the joiner on the lead's B2345 (5b) with the faces' owner's yes.
+  "tests/scene.sal.eye-glint.browser.test.ts",
+  "tests/scene.sal.lid-rim.browser.test.ts",
+  "tests/scene.sal.under-eye-color.browser.test.ts",
   "tests/table.far.browser.test.ts",
   "tests/table.wholehand.browser.test.ts",
   "tests/tools.bed.test.ts",
@@ -53,11 +59,20 @@ const BROWSER_TESTS = [
   "tests/tools.page.test.ts",
   "tests/ui.words.pass5.browser.test.ts",
   "tests/ui.words3d.test.ts",
+  // tests/world.donnie.eyewhite opens a page and draws both tiers; it stood in `unit`. Moved here by the joiner
+  // on the lead's B2389 (1), as the four of B2107 (4) were; no test, assertion or limit inside tests/ is changed.
+  "tests/world.donnie.eyewhite.test.ts",
+  // tests/world.donnie.mouthbox opens a page and draws both tiers (the light's 4afd7ee6); listed here by the
+  // joiner by rule 7 (a new browser test file goes into this list), as the lead's B2345 (5b) rules for such files.
+  "tests/world.donnie.mouthbox.test.ts",
   "tests/world.donnie.sockets.test.ts",
   "tests/world.eye.knee.test.ts",
   "tests/world.sal.bodymask.test.ts",
   "tests/world.sal.sockets.test.ts",
   "tests/world.vince.eyewhite.test.ts",
+  // tests/world.vince.mouthbox opens a page and draws both tiers (the light's 2ed3193b); listed by the joiner by rule 7,
+  // as the lead's B2389 (1) rules for tests/world.donnie.mouthbox.
+  "tests/world.vince.mouthbox.test.ts",
 ];
 
 // Whole-night files and the rows that have fallen on their TIME, not on their value, when they ran beside

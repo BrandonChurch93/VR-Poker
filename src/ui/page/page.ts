@@ -315,6 +315,20 @@ export const buildPage = (): PageHandle => {
         () => void (headset = false),
       );
       given.ready.catch(() => fail("failedStart"));
+      if (given.buttonReady) {
+        sit.disabled = true;
+        sit.setAttribute("aria-busy", "true");
+        given.buttonReady.then(
+          () => {
+            sit.disabled = false;
+            if (state !== "sitting") sit.setAttribute("aria-busy", "false");
+          },
+          () => {
+            sit.disabled = false;
+            if (state !== "sitting") sit.setAttribute("aria-busy", "false");
+          },
+        );
+      }
     },
     fail,
     showGameFrame() {

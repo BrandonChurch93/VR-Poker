@@ -1911,7 +1911,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       const glass = list.find((t) => t && t.id === `glass.${name}`);
       const state = world.men?.[name];
       if (!man || !glass || !state || !frame || !Number.isFinite(frame.tick)) return;
-      if (state.action !== "sip" && !(state.cut === true && state.cutOf?.action === "sip")) return;
+      if (state.action !== "sip" && !(state.cut === true && state.cutOf?.action === "sip") && state.homing?.action !== "sip") return;
       if (glass.where !== "table" || glass.data.on !== "felt" || tiltOf(glass) >= 0.25) return;
       const now = nowOf(man);
       const row = rowOf(now, man.clips.get(now.name)?.steps);

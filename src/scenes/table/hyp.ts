@@ -11,6 +11,18 @@
  * each size over it, squared; the squares summed Kahan's way; the root times the greatest), so a place, a gap
  * or a way that was read with Math.hypot is the same number read with these. tests/table.hyp.test.ts holds
  * them against Math.hypot bit for bit.
+ *
+ * WHAT COMES BACK FOR A SIZE WITHOUT END OR NOT A NUMBER is the size itself that was handed in (after its sign
+ * is dropped), not the name `Infinity` or `NaN` read where the function ends. Those two ways out are never
+ * taken on the table, and a name read on a way that was never taken left every number these gave in a box of
+ * its own on the heap (16 bytes), also on the way that is always taken. MEASURED, Dec 7, 2026, by V8's
+ * sampling of the heap, night.first of seed 2, one pass of the warm calls made again after the set-up
+ * (tests/table.steady-alloc.test.ts, its fifth row): the frames these numbers come back in made 10.24 to 10.69
+ * MB of a pass of 33.29 to 34.34 MB with the names read, and 0.68 to 0.71 MB of 20.93 to 21.83 MB with the
+ * sizes handed back. Why the engine boxes them is STATED (it cannot tell what a name it never read will
+ * give, so it keeps what comes back in the widest form), not proven; the MB are read. A size without end is
+ * the same number whichever way it is named; a NaN is a NaN.
+ * Headset: UNKNOWN; the MB are Node's on this machine, on the bundle esbuild makes; the page's build is not read.
  */
 const INF = Infinity;
 
@@ -18,8 +30,10 @@ const INF = Infinity;
 export const hyp2 = (a: number, b: number): number => {
   const x = a < 0 ? -a : a;
   const y = b < 0 ? -b : b;
-  if (x === INF || y === INF) return INF;
-  if (x !== x || y !== y) return NaN;
+  if (x === INF) return x;
+  if (y === INF) return y;
+  if (x !== x) return x;
+  if (y !== y) return y;
   const max = x > y ? x : y;
   if (max === 0) return 0;
   const n0 = x / max;
@@ -32,8 +46,12 @@ export const hyp3 = (a: number, b: number, c: number): number => {
   const x = a < 0 ? -a : a;
   const y = b < 0 ? -b : b;
   const z = c < 0 ? -c : c;
-  if (x === INF || y === INF || z === INF) return INF;
-  if (x !== x || y !== y || z !== z) return NaN;
+  if (x === INF) return x;
+  if (y === INF) return y;
+  if (z === INF) return z;
+  if (x !== x) return x;
+  if (y !== y) return y;
+  if (z !== z) return z;
   let max = x > y ? x : y;
   if (z > max) max = z;
   if (max === 0) return 0;
@@ -53,8 +71,14 @@ export const hyp4 = (a: number, b: number, c: number, d: number): number => {
   const y = b < 0 ? -b : b;
   const z = c < 0 ? -c : c;
   const w = d < 0 ? -d : d;
-  if (x === INF || y === INF || z === INF || w === INF) return INF;
-  if (x !== x || y !== y || z !== z || w !== w) return NaN;
+  if (x === INF) return x;
+  if (y === INF) return y;
+  if (z === INF) return z;
+  if (w === INF) return w;
+  if (x !== x) return x;
+  if (y !== y) return y;
+  if (z !== z) return z;
+  if (w !== w) return w;
   let max = x > y ? x : y;
   if (z > max) max = z;
   if (w > max) max = w;

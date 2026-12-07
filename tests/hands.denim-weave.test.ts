@@ -273,3 +273,31 @@ describe("the denim of his sleeves reads as woven cloth", () => {
     });
   }
 });
+
+// The sleeve's normal picture carries the weave, the seams and the stitches and nothing else. A fine ripple stood in it
+// (0.14 of a noise of 28 cells in the height): from the eyes at rest it moved no pixel of the film's sleeves by more than
+// 4 of 255, and two blind readers could not part the rough tier's stills with and without it at 1x or at 2x (sheet k36,
+// ruling B2417, Dec 7, 2026). It broke the weave's repeat, which is what a PNG packs: with it the film's picture was
+// 1,839,477 bytes and the rough tier's sheet 923,025; without it 1,004,581 and 602,835.
+const NORMAL_BYTES_MOST = { film: 1_100_000, rough: 700_000 };
+
+const pictureBytes = (file: string, name: string): number => {
+  const glb = readFileSync(resolve(__dirname, "../public/models/hands", file));
+  const jsonLength = glb.readUInt32LE(12);
+  const json = JSON.parse(glb.subarray(20, 20 + jsonLength).toString("utf8"));
+  const image = (json.images as { name: string; bufferView: number }[]).find((i) => i.name === name);
+  if (!image) throw new Error(`${file} holds no picture named ${name}`);
+  return json.bufferViews[image.bufferView].byteLength as number;
+};
+
+describe("the sleeve's normal picture holds no ripple that nobody sees", () => {
+  for (const side of ["left", "right"] as const) {
+    it(`${side}: the film's normal picture and the rough tier's normal sheet pack as a weave does`, () => {
+      const film = pictureBytes(`${side}-hand.film.glb`, "denim_normal");
+      const rough = pictureBytes(`${side}-hand.rough.glb`, "rough_sheet_normal");
+      console.log(`${side}: denim_normal ${film} bytes, rough_sheet_normal ${rough} bytes`);
+      expect(film).toBeLessThanOrEqual(NORMAL_BYTES_MOST.film);
+      expect(rough).toBeLessThanOrEqual(NORMAL_BYTES_MOST.rough);
+    });
+  }
+});

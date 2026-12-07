@@ -570,6 +570,44 @@ const leastGapTo = (poly: Flat[], c: Flat, r: number, blockers: readonly Blocker
   return least;
 };
 /**
+ * How far the farthest corner of an outline is from a point (0 for an outline of no corners). lack asked hyp2
+ * twice a corner where it was written, and in the page's built bundle each of those askings made its own on
+ * the heap (tests/table.steady-alloc.test.ts, the sixth row).
+ *
+ * The steps are hyp2's own (hyp.ts) written out where the corners are walked, so that no function is asked
+ * for a corner (the seventh row). With hyp2 asked here the page's built bundle read two ways on the same
+ * code: of sixteen reads of one pass of the warm calls made again, seven with lack's own frame at 0.45 to
+ * 0.78 MB and nine with it at 1.72 to 2.02 MB and hyp2 asked from lack at 0.97 to 1.43 MB. With the steps
+ * written out, eight reads turn about with those: lack's own frame 0.51 to 0.85 MB on all eight (a probe;
+ * not in the repo; headless Chrome for Testing 159.0.8154.6). That the numbers are hyp2's to the last bit is
+ * held by tests/table.freeplace.test.ts, which reads both ways. Headset: UNKNOWN.
+ */
+export const farthestCorner = (poly: readonly Flat[], x: number, z: number): number => {
+  let far = 0;
+  for (let i = 0; i < poly.length; i++) {
+    const p = poly[i]!;
+    const a = p[0] - x;
+    const b = p[1] - z;
+    const ax = a < 0 ? -a : a;
+    const bz = b < 0 ? -b : b;
+    let h = 0;
+    if (ax === Infinity) h = ax;
+    else if (bz === Infinity) h = bz;
+    else if (ax !== ax) h = ax;
+    else if (bz !== bz) h = bz;
+    else {
+      const max = ax > bz ? ax : bz;
+      if (max !== 0) {
+        const n0 = ax / max;
+        const n1 = bz / max;
+        h = Math.sqrt(n0 * n0 + n1 * n1) * max;
+      }
+    }
+    far = Math.max(far, h);
+  }
+  return far;
+};
+/**
  * 0 where the outline is `want` or more from every one of the blockers; else how far at least it must be moved
  * to be so: what it lacks of `want` to the one it lacks the most of, and where the two overlap, how deep they
  * lie in one another as well (every outline here is convex: a hull, a 16-sided round, a box). So that a search
@@ -874,12 +912,10 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
       // One thing laid with its middle at the place (`one`) is moved whole from place to place, so each bar says
       // how far about this place no place is free of it. The fan is not: within his own row's reach its cards lie
       // at the row's places wherever the middle is asked, so of the fan a bar says only that this place is barred.
-      let r = 0;
-      let out = 0;
-      for (const p of poly) {
-        r = Math.max(r, hyp2(p[0] - c[0], p[1] - c[1]));
-        out = Math.max(out, hyp2(p[0], p[1]) - (TABLE.feltRadius - (asked ? 0 : LET_GO.edgeM) - room));
-      }
+      const r = farthestCorner(poly, c[0], c[1]);
+      // How far it lies out over the felt's edge: the corner farthest from the middle is the one farthest out, so
+      // this is the greatest of every corner's own length less the edge, to the last bit (tests/table.freeplace.test.ts).
+      const out = poly.length === 0 ? 0 : Math.max(0, farthestCorner(poly, 0, 0) - (TABLE.feltRadius - (asked ? 0 : LET_GO.edgeM) - room));
       if (out > 0) return one ? Math.max(SHORT_UNREAD, out) : SHORT_UNREAD;
       // Read first: it says how far about this place need not be read at all.
       if (short) {

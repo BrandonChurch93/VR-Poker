@@ -20,16 +20,18 @@ import { allPresetNames, isGamePreset } from "./capture/presets";
 import { gameViewNames } from "./capture/views";
 import { gagNames } from "./shop/gags";
 import { readAddress } from "./core/address";
-import { canHeadset } from "./core/headset";
+import { canHeadset, HEADSET_MODE, headsetSessionInit } from "./core/headset";
 import type { Page, World } from "./core/world";
 import type { PlayerInput } from "./game/game";
 import { NoSoundError, sound, SOUND_IS_SHIPPED } from "./sound";
+import { beginDeferredFaces, deferFaces, facesButtonReady } from "./faces/store";
 import { wordTimesList } from "./capture/wordtimes";
 import { useWordlessStarts } from "./faces/laugh-sound";
 import { useWordTimes } from "./talk/captions";
 import { LINE } from "./talk/data";
 import { mouseTakesKey } from "./hands/sources/mouse";
 import { mountPage, noteFrame, showFailedStart, showGameFrame, showNoSound, showNoWebgl } from "./ui";
+import { waitForButtonLines } from "./ui/page/button-decode";
 import { faceViewerLoader, mountFace, readFaceAsk } from "./ui/faceview";
 
 // The headset emulator, for tests only (tools/emulator/README.md): reached by a dynamic import, only when the
@@ -140,6 +142,7 @@ const makeStage = (): Api => {
     view: address.camera,
     captions: address.captions,
     diagnostic: address.view,
+    continuousIdle: address.stats || mode === "probe",
     onHeadsetEnd: () => {
       sound.standUp();
       // The page is told (Page.onSessionEnd): it shows "Sit down" again.
@@ -154,6 +157,10 @@ const makeStage = (): Api => {
       if (!shown) {
         shown = true;
         showGameFrame();
+        if (mode === "live") {
+          sound.beginLoading();
+          void beginDeferredFaces();
+        }
       }
       // The first line says what is drawn, from the page's own state (B2246 (2)): nothing when no stand-in is drawn.
       const drawn = api.drawn();
@@ -270,7 +277,8 @@ const start = async (): Promise<Api> => {
     loadWordTimes();
   } else {
     // Which set of sound files this browser decodes (kit/addenda/005, road A). Nothing plays before "Sit down".
-    const began = await sound.prepare();
+    // In live mode (B2200 (2)), queued voice/sfx clips and face performance files wait until after the first drawn frame.
+    const began = await sound.prepare(mode === "live" ? { deferLoad: true } : undefined);
     if (sound.mustFail(began)) {
       if (began.state === "cannot-decode") showNoSound();
       else showFailedStart();
@@ -278,6 +286,7 @@ const start = async (): Promise<Api> => {
     }
     loadWordTimes();
   }
+  if (mode === "live") deferFaces(true);
   let api: Api;
   try {
     api = makeStage();
@@ -337,6 +346,14 @@ started.catch((e) => {
 const page: Page = {
   mode,
   ready: started,
+  buttonReady:
+    mode === "live" && SOUND_IS_SHIPPED
+      ? started.then(async (api) => {
+          await Promise.all([sound.buttonReady(), facesButtonReady()]);
+          const w = api.state() as World | null;
+          if (w) await waitForButtonLines(w, sound);
+        })
+      : undefined,
   // navigator.xr.isSessionSupported("immersive-vr") (src/core/headset.ts). Never run on a headset: proven in the emulator only.
   canHeadset: async () => {
     if (mode !== "live") return false;
@@ -344,17 +361,40 @@ const page: Page = {
     return canHeadset((navigator as unknown as { xr?: { isSessionSupported(mode: string): Promise<boolean> } }).xr);
   },
   async sitDown(options) {
-    // In the press itself, before anything is awaited: a browser lets sound start only from a press.
+    // In the press itself, before anything is awaited: a browser lets sound start and WebXR sessions open only from a press.
     let sounds = sound.sitDown();
+    if (mode === "live") void beginDeferredFaces();
+    // B2264 (4): ask for the headset session synchronously in the press, before awaiting started or the button shares,
+    // so transient user activation is never lost across async waits.
+    const xr = options?.headset
+      ? (navigator as unknown as { xr?: { requestSession(mode: string, init: unknown): Promise<unknown> } }).xr
+      : undefined;
+    const requestedSession = xr
+      ? xr.requestSession(HEADSET_MODE, {
+          requiredFeatures: [...headsetSessionInit.requiredFeatures],
+          optionalFeatures: [...headsetSessionInit.optionalFeatures],
+        })
+      : null;
+    if (requestedSession) requestedSession.catch(() => {});
     const api = await started;
     // The press came before the sound's start had answered: asked again, still inside the browser's allowance for that press.
     if (!sounds) sounds = sound.sitDown();
     // With no sound files on main nothing was asked of the sound, and the game runs silent.
-    if (!sounds && mode !== "capture" && SOUND_IS_SHIPPED) throw new NoSoundError(sound.started() ?? { state: "cannot-decode", set: null, reason: "the sound's start has not answered", probes: [] });
-    if (options?.headset) {
-      // The session is asked for from the press. Where the browser refuses it the night is played on the page, with mouse hands.
+    if (!sounds && mode !== "capture" && SOUND_IS_SHIPPED) {
+      if (requestedSession) void requestedSession.then((s) => (s as { end?: () => Promise<void> })?.end?.().catch(() => {}), () => {});
+      throw new NoSoundError(sound.started() ?? { state: "cannot-decode", set: null, reason: "the sound's start has not answered", probes: [] });
+    }
+    // B2250 (3), B2309 (3)-(4): Sit down waits until the button's share of both sound and face files is in,
+    // and until started or coming opening lines finish decoding (inside the button's own bound).
+    if (mode === "live" && SOUND_IS_SHIPPED) {
+      await Promise.all([sound.buttonReady(), facesButtonReady()]);
+      const wBeforeSit = api.state() as World | null;
+      if (wBeforeSit) await waitForButtonLines(wBeforeSit, sound);
+    }
+    if (requestedSession) {
+      // The session was asked for from the press. Where the browser refuses it the night is played on the page, with mouse hands.
       try {
-        await api.headset.start((navigator as unknown as { xr: { requestSession(mode: string, init: unknown): Promise<unknown> } }).xr);
+        await api.headset.start({ requestSession: () => requestedSession });
       } catch (e) {
         console.warn(`VR Poker: ${copy.seated.noSession} ${e instanceof Error ? e.message : String(e)}`);
       }

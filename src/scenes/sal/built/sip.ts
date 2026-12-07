@@ -113,9 +113,25 @@ export interface SipRig {
   /** B1162 (5)(a): shifts Sal's left hand to a clean outer-wall grip on sip clips (0 points > 2 mm inside glass). */
   applySipGrip(name: string, step: number): void;
   /** B1162 (5)(a) & B1288 (4): keeps Sal's empty left hand out of his standing glass (wall or hollow) on every non-carried tick. Returns true if moved. */
-  clearStandingGlass(world: SipWorld, towardGrip?: boolean): boolean;
+  /**
+   * `towardGrip`: true (or 1) for a sip's own pose, whose hand is on its way to the glass: it is cleared
+   * toward the grip. False (or 0) for every other pose: it is cleared to his lap side or over the rim. A
+   * number between is the share of a mix that a cut sip's reaching pose still holds: the push is along the
+   * two directions mixed by it and by his hand's place beside the glass, so the guard does not change its
+   * side of the glass in one drawn step where an action cuts a sip that was reaching for it (83.1 mm of the
+   * wrist, tests/scene.sal.walkhome-cutters).
+   */
+  clearStandingGlass(world: SipWorld, towardGrip?: boolean | number): boolean;
   /** B1038 (1): routes Sal's empty left hand over/around `glass.Sal` on the felt during cut-sip release into another action. */
-  clearGlassOnRelease(world: SipWorld, weight: number): void;
+  /**
+   * `eased` (0 to 1, given by a walk home that the state names, B2105): how much of the clearance is asked
+   * on this step, so that it comes on over the first steps after the glass is let go and is gone by the
+   * ease's end (it was laid whole on the first step and taken whole on the last: 107.7 mm and 89.5 mm of
+   * the wrist in one drawn step, tests/scene.sal.walkhome-cutters). With it the hand is lifted and not
+   * pushed, and the lift fades with the hand's distance from the glass (all inside 115 mm, none at
+   * 265 mm) instead of ending at 115 mm. Without it: as before.
+   */
+  clearGlassOnRelease(world: SipWorld, weight: number, eased?: number): void;
   /** B1344 (3): keeps Sal's right forearm, cuff, and hand clear of standing `roll.Sal.0` and `stack.Sal.*` on the felt. Returns true if moved. */
   clearRightStandingProps(world: SipWorld): boolean;
 }
@@ -853,6 +869,7 @@ export const makeSipRig = (
       root.updateMatrixWorld(true);
     },
     clearStandingGlass(world, towardGrip = false) {
+      const gripShare = typeof towardGrip === "number" ? (Number.isFinite(towardGrip) ? Math.max(0, Math.min(1, towardGrip)) : 0) : towardGrip ? 1 : 0;
       if (!upper || !fore || !hand || handLPacks.length === 0) return false;
       const list = world.things?.list;
       if (!list) return false;
@@ -1036,7 +1053,7 @@ export const makeSipRig = (
       let pushDirY: number;
       let pushDirZ: number;
       let stage2Pole = 0;
-      if (towardGrip) {
+      if (gripShare >= 1) {
         const u = Math.max(0, Math.min(1, (nearDx + 0.04) / 0.12));
         const bx = gripDirX * u;
         const by = 0.85 * (1 - u);
@@ -1045,6 +1062,37 @@ export const makeSipRig = (
         pushDirX = bx / bn;
         pushDirY = by / bn;
         pushDirZ = bz / bn;
+      } else if (gripShare > 0) {
+        // Between the two: each direction as it is alone, mixed, and the elbow's lift with it. The sip's side
+        // counts by the share and by how far his hand still is on the grip's side of the glass (`u`), so the
+        // push turns where the mix carries his hand past the glass and lies along its travel (held on the
+        // sip's side by the share alone, the wrist made up 24.6 mm of push in the step it left the glass).
+        const u = Math.max(0, Math.min(1, (nearDx + 0.04) / 0.12));
+        const gx0 = gripDirX * u;
+        const gy0 = 0.85 * (1 - u);
+        const gz0 = gripDirZ * u + -0.53 * (1 - u);
+        const gn = Math.hypot(gx0, gy0, gz0) || 1;
+        const uReach = Math.max(0, Math.min(1, (nearDz + 0.12) / 0.14));
+        const px0 = -Math.SQRT1_2 * (1 - uReach);
+        const py0 = uReach;
+        const pz0 = -Math.SQRT1_2 * (1 - uReach);
+        const pn = Math.hypot(px0, py0, pz0) || 1;
+        const gm = gripShare * u;
+        const bx = (px0 / pn) * (1 - gm) + (gx0 / gn) * gm;
+        const by = (py0 / pn) * (1 - gm) + (gy0 / gn) * gm;
+        const bz = (pz0 / pn) * (1 - gm) + (gz0 / gn) * gm;
+        const bn = Math.hypot(bx, by, bz);
+        if (bn > 1e-3) {
+          pushDirX = bx / bn;
+          pushDirY = by / bn;
+          pushDirZ = bz / bn;
+        } else {
+          // The two cancel: straight up, over the rim.
+          pushDirX = 0;
+          pushDirY = 1;
+          pushDirZ = 0;
+        }
+        stage2Pole = 0.65 * uReach * (1 - gm);
       } else {
         // Continuously blend from (-SQRT1_2, 0, -SQRT1_2) on Sal's lap side to (+Y) over the glass rim
         // on forward reaches toward the pot/deck, with gentle elbow lift so forearm_L + cuff arc cleanly over.
@@ -1077,7 +1125,7 @@ export const makeSipRig = (
       }
       return true;
     },
-    clearGlassOnRelease(world, weight) {
+    clearGlassOnRelease(world, weight, eased) {
       if (!upper || !fore || !hand) return;
       const glass = world.things?.list?.find((t) => t && t.id === "glass.Sal");
       if (!glass || glass.where !== "table" || glass.data.on !== "felt") return;
@@ -1094,8 +1142,28 @@ export const makeSipRig = (
       // so every vertex of the left hand & cuff clears the 36 mm glass wall by >= 10 mm on every step.
       const minClearR = 0.115;
       const minClearY = gTopY + 0.095;
-      const needsClear = distXZ < minClearR && _pHold.y < minClearY;
       const arc = Math.sin(Math.PI * Math.max(0, Math.min(1, weight)));
+      if (eased !== undefined) {
+        // A walk home the state names: his hand may be carried right across the glass (drawn 37 mm from its
+        // middle), where a push away from the middle turns about in one step. It is lifted over, and no
+        // more: all of the lift inside 115 mm, none at 265 mm, and `eased` of that.
+        const fadeR = minClearR + 0.15;
+        const nearT = Math.max(0, Math.min(1, (fadeR - distXZ) / (fadeR - minClearR)));
+        // And it is shed evenly with the ease's own share over its last two fifths (`weight` from 0.6 on), not
+        // all at once where the hand leaves the glass behind (54 mm of lift in one step, 67.6 mm of the
+        // wrist), and not from the ease's half on either: under a shuffle his forearm is still over the glass
+        // there, the guard of the standing glass turns his elbow on one step and the wrist goes 71.7 mm.
+        const shed = Math.max(0, Math.min(1, 2.5 * (1 - weight)));
+        const ask = Math.max(0, Math.min(1, eased)) * Math.min(nearT * nearT * (3 - 2 * nearT), shed);
+        const lift = Math.max(0, minClearY - _pHold.y) * ask;
+        if (lift <= 1e-5) return;
+        _vTargetHandP.copy(_pHand);
+        _vTargetHandP.y += lift;
+        solveLeftArm(_vTargetHandP);
+        upper.updateMatrixWorld(true);
+        return;
+      }
+      const needsClear = distXZ < minClearR && _pHold.y < minClearY;
       if (!needsClear && arc <= 1e-4) return;
       _vTargetHandP.copy(_pHand);
       // Smoothly lift up and outward (+X, toward Sal's left away from the glass) over the glass.

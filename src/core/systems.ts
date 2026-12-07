@@ -10,6 +10,7 @@ import { soundPlaces } from "../scenes/sal/puppet/rest";
 import { system as things } from "../scenes/table";
 import { system as vince } from "../scenes/vince";
 import { setPlaces, sound as pageSound, system as sound } from "../sound";
+import { isFaceLineReady } from "../faces/store";
 import { soundingSpanOf } from "../sound/book";
 import { shopSystem, type ShopSystem } from "../shop";
 import { system as ui } from "../ui/system";
@@ -41,6 +42,8 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
   // `soundingSpan`: given by a test alone, in place of the sound's own.
   const { playerByHands, picks, config: _config, soundingSpan, ...rest } = setup;
   const shop = shopSystem({ config: setup.config ?? showcase });
+  // One unified flag (voice file AND face file both in), read by both talk and sound player (B2250 (3)).
+  pageSound.setExtraLineReady(isFaceLineReady);
   const talk = talkJoin({
     lineSeconds: pageSound.lineSeconds,
     lineReady: pageSound.lineReady,

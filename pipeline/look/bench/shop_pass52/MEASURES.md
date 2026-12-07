@@ -2886,3 +2886,148 @@ A correction: the heading before this one says 12:01 AM; the clock read 11:59 PM
 - The four plain prices on these stills (the nought's darkest px against the one's, contrast to paper): rough 7.2/11.1, 9.2/11.2, 9.0/10.2, 9.4/9.7; film cut 2.9/3.2, 3.6/2.9, 2.8/2.9, 2.9/3.1: as on shop_pass67.
 - What still differs from the plan: B2256 (3) asks a struck 8 that keeps its waist open and that a fresh reader names as 8. By the measure the band is clear of the waist (0.022 of the 8's height). On the still from the seat the 8 is six to seven px high and the band 1.2 px: the upper opening is gone. UNKNOWN: what a fresh reader names it; the slanted line (0.2 to 0.97) was read with changes in the tree only (upper opening 0.02 too); the headset.
 - The proofs add 3.90 MB (3.01 MB of it PNG). Free disk: 1063 MB. Edits outside the shop's folders: none.
+
+## 2:06 AM MT, Dec 7 — the pins on the table's second pair (B2256 (1), B2289 (5), B2293 (4)): read, set, pushed
+
+- Heads drawn from: everything in this entry is from the table's pair: the scratch 0c06a6043ccb7cdfba6952b69faec122d5a61ad5 (the join's next21 44612915 + the table's 6a92fe0be3a4b0eb80624df1d7586153b4ac7da2 + the shop's 86582550) for the readings, and the scratch 29d5ab6ee087d4accb9becb1eeb745e0ae94983d (the same two + the shop's cd17256bd85e55140d02446e68486cecb10d244e) for the chain. Nothing here comes from an older head; numbers named "before" are quoted from the test files as they stood.
+- MEASURED on 0c06a604 (clean, tsc 0), six shop files, 94 rows: 86 passed, 6 failed, 2 expected failures. The 6: tests/shop.card-rest "the places the skin was read at stand ..." and "the lying card's print from the seat ..." (1.33 in 100 against the reference [0.055, 0.29]); tests/shop.nomoney seed 166 (two rows), seed 93, seed 24.
+- The nights, MEASURED: 55 whole nights with the head still on 0c06a604 (a probe: a copy of the row's playNight in a test file of its own, deleted after; the tree was not clean while it ran, so these are readings, not proofs; 174.63 s). Against the same probe on 479c7d30: seed 166 the ball leaves on 18,409 (18,356); seed 93 over on 27,746, 28 served, none unserved (19,191, 16 served, the hairspray left short); seed 24 over on 21,703, 20 served, the guard's darts on 10,266 as before, no dice pressed (35,703, 23 served, the dice left short on 27,344); seed 141 the ball leaves on 3,939 again (none left); seeds 15 and 23 of the forty serve every order (a lighter left short on 23,352; a lighter taken off by the guard on 30,293); seeds 18, 41, 88, 122, 146, 163 (but its last tick 16,516 for 16,903), 168 as they were.
+- Nights that hold a guard's order and one lost for dollars, of the 55: seed 122 (quarters short on 22,329, quarters by the guard on 48,693) and seed 146 (on one tick, 17,464). Seed 122 has a row now. The lead's B2313 (3) came while it was being written and asks the same when a read night holds both ends.
+- A difference of the shop's own, MEASURED on seed 122: the order settled before the tick's presses (ShopEngine.settlePendingPayment) has its buy.short on tick 22,328 while the order is out of the queue, and in the engine's list of orders lost for dollars, on 22,329. The row reads both as they are. Not mended: moving the event's tick can move G1.02 and with it pinned ticks of nights.
+- The skin at [0.005, 0.286], MEASURED on two rough stills drawn from the clean scratch 0c06a604 (1280 by 720, eyes, 30 degree lens aimed at the card, 0.534 mm a px; in /tmp/b2025/pt1, not committed; sha256 47d98372… the hands' rest, 91171ba1… the still hand), the card's face taken at 0.7413 m:
+  - still hand: 0 of the card's 44,037 px under skin; nearest box 19.8 mm from the right hand (first tab's peanuts), 28.0 mm from the left (first tab's beer).
+  - hands' rest: the right hand's mask on 21 px of the card: 11 px of a knuckle of the first finger over the card's right edge (u 0.993 to 1, v 0.267 to 0.296; 1.4 mm in at most), and 10 px in one row along the lower edge (u 0.965 to 0.991, v 0.004), which by a 6x crop are the card's own side where the thumb's picture meets it. None in a box; nearest box 9.2 mm (peanuts); the left hand 0 px, 19.4 mm (beer). In that crop the skin does not reach the border's red line (my look, not a measure).
+  - A fault of the tool, found now: the reading at [0, 0.281] took the card's face at 0.7422 m (the card's height before it was 0.7405 + 0.0008). Read again at 0.7413 on the same stills: hands' rest 15.3 and 15.4 mm (were 15.8 and 15.8), still hand 26.9 and 28.1 (were 27.5 and 28.5); 0 px on the card either way.
+- Pushed 2:06 AM: cd17256b (tests only). Pins set again, each with the cause in the commit's message: the card's place [0, 0.281] to [0.005, 0.286]; REST_RIGHT_SKIN from empty to the two strips; the print row's reference [0.055, 0.29] to [0.005, 0.286], both limits standing, the least print's pins 10.60/6.13 and 10.49/6.25 to 10.64/6.20 twice; seed 166's 18,356 to 18,409; seed 93's night; seed 24's row to the guard's one order; one new row, seed 122.
+- MEASURED on 29d5ab6e (clean, 0 changes, tool without --allow-changes): tsc 0; tests/shop.* 66 files, 740 rows: 738 passed, 0 failed, 2 expected failures (tests/shop.print: the price; the struck price in the grid), 218.39 s; tests/talk* 217 of 217, 195.92 s; tests/table.dealjoin 5 of 5, 60.45 s; tests/shop.economy-stress 12 of 12, 72.48 s; tests/hands.playthrough 6 of 6, 47.44 s. 739 to 740 by the one new row (seed 122); two rows carry new names (seed 93, seed 24). The card-rest print row reads 0 lost. tests/shop.canvas.browser not run on this scratch (tests only changed).
+- Not run by me: tests/hands.buycard on this merge (STATED by the table's builder 1:02 AM: it fails on 6de2ef33 + 6a92fe0b; the hands' restated row is the hands' builder's).
+- cd17256b passes only on a tree that holds 6a92fe0b: on next21 alone the card lies at (0, 0.281) and the two card-rest rows and the three nights' rows fail.
+- Free disk: 1,053 MB. Edits outside the shop's folders: none.
+
+## 2:17 AM MT, Dec 7 — the pen's dollar sign: what the face has, and the rows (B2256, 2; B2328, 6)
+
+Heads: readings on 29d5ab6e (next21 44612915 + table 6a92fe0b + shop cd17256b) with changes in the tree where said.
+
+- MEASURED on src/shop/type/PermanentMarker-Regular.ttf, the sign drawn 1,000 px high: head 0.732 of the size over
+  the type's line, foot 0.023 under it; one stub over the head, nothing under the foot; no stroke through the S.
+  The neck between the two bows: 0.317 to 0.405 from the sign's left at 0.28 over the line (0.09 wide).
+- MEASURED in the page's own browser (the pen's figures at 400 px, drawn as the drawer asks): the sign is the
+  file's glyph as it stands, neither leaned nor thickened (the face is given to the page as bold italic, so the
+  browser makes neither); head 0.3225 of the size over the middle the figure is drawn by, foot 0.4425 under it.
+  By the measure of tests/shop.print (the line (ascent - descent) / 2 under the middle) they are 0.336 and 0.419:
+  the two differ by 0.014 to 0.024 of the size.
+- MEASURED on the rough still of 1fe14d1b (the beer's tile, the pen's sign, lightest px as parts of the paper):
+  the upper bow 0.04 to 0.16, the lower 0.03 to 0.13, the neck between them 0.38 to 0.63.
+- Rows written in tests/shop.print (a group of two; the keeper canvas keeps four-sided filled shapes besides).
+  MEASURED on 29d5ab6e with the rows alone in the tree: 2 failed, 31 passed, 2 expected failures ("shapes in the
+  pen's colour: expected +0 to be 1").
+- The drawer's change is committed, not pushed: 23bbdcb6 (one upright bar through the sign's neck, 0.11 of the
+  pen's size wide, 0.48 over the middle to 0.52 under it). Its chain runs on the scratch 943de561 (next21 44612915
+  + table 6a92fe0b + 23bbdcb6); nothing of it is a count yet.
+- A fact for the next reading: on a sale tile the pen's sign ends 0.157 of its size over the tile's lower edge by
+  the measure (0.13 in the browser's drawing), so a stroke under the foot has that much room and no more.
+- STATED by the lead (B2328): cd17256b taken; the buy.short's tick stays as it is, a named difference; the
+  knuckle taken as within the first row's rule; a fresh reader is reading the struck 8.
+
+## 2:32 AM MT, Dec 7 — the still's row of the nought fails on the table's pair; the dollar sign's bar held back
+
+Heads: scratches 29d5ab6e (next21 44612915 + table 6a92fe0b + shop cd17256b) and 943de561 (the same with shop
+23bbdcb6, not pushed). Old-place numbers are from 21df49a1 (next21 + 86582550), the card at (0, 0.281).
+
+- MEASURED, tests/shop.canvas.browser on 29d5ab6e (43.77 s) and on 943de561 (44.65 s): 5 rows, 4 passed, 1 failed,
+  the same row with the same numbers on both: "the nought's darkest px stands against the paper at 0.8 or more of
+  what its one's darkest px does, in every plain price on the still": "$10 at 674,383: the 1 7.9 to 1, the 0 5.7
+  to 1 (0.73 of it; paper 0.647)". The four plain prices: 6.6 and 6.8 (1.04), 8.2 and 7.2 (0.87), 7.9 and 5.7
+  (0.73), 10.4 and 10.4 (1.00).
+- MEASURED on 21df49a1, the same row, the same drawing, the card 5.6 mm away: 10.5 and 11.6 (1.11), 10.2 and 10.9
+  (1.07), 6.6 and 10.2 (1.55), 10.1 and 10.1 (1.00).
+- So the same 1 reads 6.6 to 10.5 to 1 and the same 0 reads 5.7 to 11.6 to 1 by where its strokes fall on the
+  still's pixels (the strokes are 1 to 2 px wide there). The row's ratio of two single darkest px moves with the
+  card's place; it passed at the old place and fails at the new with no change of the drawing. No pin is moved
+  and no weight is changed to make it pass at this place.
+- MEASURED, the chain on 943de561: tsc 0; tests/shop.* 66 files, 742 rows: 740 passed, 0 failed, 2 expected
+  failures, 220.91 s (740 to 742 by the two new rows of tests/shop.print's group "the pen's dollar sign carries
+  the pen's stroke through it (B2256, 2)"); talk 217 of 217, 193.33 s; table.dealjoin 5 of 5, 58.61 s;
+  shop.economy-stress 12 of 12, 71.52 s; hands.playthrough 6 of 6, 46.38 s.
+- 23bbdcb6 is not pushed. MEASURED on the rough still from clean 943de561 (/tmp, not committed): the bar's lower
+  end runs into the tile's line (whiskey's tile: the bar's column at 0.08 in row 348, 0.35 in row 349, the tile's
+  line in row 350; beer's tile: 0.03 in row 387, 0.15 in row 388, the line in row 389 at 0.76 under the bar
+  against 0.86 beside it). The bar is to end at the sign's foot, a tenth of the type's size clear of the tile's
+  edge; the commit is made again.
+- MEASURED on the pen's face's own glyphs drawn 1,000 px high: the 1 is one stroke 0.251 wide and 0.738 high with
+  no flag and no foot, leaning 5 to 7 degrees; the 0 is a loop 0.631 wide and 0.784 high whose long axis leans 22
+  degrees; the typewriter's 0 leans 0.0. From the seat a lean is seen 1.4 times as steep (the card's width is
+  seen at 0.65 px a canvas px across and 0.46 up it).
+- STATED by the fresh reader (the lead's B2343): the same figures on all three stills; the struck 8 the least
+  sure; the pen's 0 a D or a 6, its 1 a 7 or a slash, its 2 a Z, its sign a squiggle; p3's slanted strike not
+  taken. What he could not name: the ring at the right of the bottom strip is the card's coffee ring
+  (drawCoffeeRing), and the bowl of the sixth tile is the peanuts.
+
+## 2:47 AM MT, Dec 7 — the dollar sign's bar ends clear of the tile's edge; the nought's still row read by ink across the stroke; the pen's 1 and 0
+
+Heads: scratch bee1bc94 = t0 a0a18a47 (next21 44612915 + the table's 6a92fe0b) + 4ce91772 (the dollar sign's rows and bar, NOT pushed: the lead's B2354 (2) holds it until a fresh reader has named the sign).
+
+- MEASURED on bee1bc94, clean tree: tsc 0; shop 66 files 742 rows: 740 passed, 0 failed, 2 expected failures, 216.02 s; talk 21 files 217 of 217, 196.33 s; tests/table.dealjoin 5 of 5, 58.86 s; tests/shop.economy-stress 12 of 12, 68.76 s; tests/hands.playthrough 6 of 6, 46.17 s. tests/shop.canvas.browser: 4 passed, 1 failed, 49.13 s, the failing row the same by name as on 29d5ab6e without the change (the nought's darkest px: 1.04, 0.87, 0.73, 1.00).
+- MEASURED by the rows on 4ce91772: the bar 1.77 px wide at the seat, 1.37 px over the sign's head, 0.49 px under its foot, its lower end 0.106 of the type (1.03 px) clear of the tile's edge.
+- The nought's still row (B2354, 1: a fault of the measure). MEASURED on the rough stills of both places of the card (old: 21df49a1; new: 943de561), ink a stroke takes out of the paper summed across the stroke on the figure's middle row(s), px of full ink, cut at the valley on both sides: old place, the 1 / the 0's left / right / the lesser side over the 1: 1.61 1.93 1.87 1.16 | 1.61 1.74 1.75 1.08 | 1.59 1.94 1.95 1.22 | 1.85 1.75 1.69 0.92. New place: 1.60 1.85 1.74 1.08 | 1.69 1.71 1.67 0.99 | 1.51 1.93 1.82 1.21 | 1.70 1.66 1.67 0.98. The lead words the row; no pin moved, no weight changed. UNKNOWN: a third place.
+- The pen's 1 and 0 (B2343, 4; B2354, 3: the shear's row, B1871 not lifted). MEASURED on the face's own glyphs, 1,000 px: the 0's long axis 22.1 degrees from the upright, the 1's 7.0; the shear that stands each upright is 0.164 (the 0) and 0.114 (the 1) of the height. The 0 is 0.287 of the type wide at 0.2 of its height from the top, 0.553 at the middle, 0.603 at 0.8: a loop with a narrow top; a shear leaves these widths as they are. The face's O and o are the same loop. Seen from the seat the card shows 0.65 px across to 0.46 up per px of its canvas, so the pen's 0 (0.631 by 0.784 of the type) stands 1.14 times as wide as high there. UNKNOWN: what a reader names them once sheared.
+- Named difference kept: tests/shop.buy.short's tick 22,328 on the event against 22,329 in the engine's list, seed 122 (B2328, 2: left as it is).
+- Free: 1039 MB.
+
+## 3:05 AM MT, Dec 7 — the nought's row by ink across (B2357, 5) made, not pushed; the two rows of tests/shop.nomoney on the street's night (B2368 (2), B2371 (4))
+
+Heads drawn from: the join's cea01a8e27f392a62b5022717a608da850ad9936. No picture in this entry.
+
+- MEASURED: the nought's row rewritten (tests/shop.canvas.browser.test.ts) with its tool (tests/shop.inkacross.ts),
+  the commit 64124bf5649f5b7b4ff6e8bac6f6398f8f07ddb9 on d1712bf1, kept and not pushed while its chain runs on
+  the scratch dec7ea20df5e8f66e3040109b94bd6ae8368107b (cea01a8e with 64124bf5). The browser file on cea01a8e
+  with the two files: 5 of 5, 44.64 s; shares 1.13, 1.03, 1.21, 0.92. On a scratch drawing never committed
+  (TYPED_NOUGHT wide 1.124, outline 0.001: the nought's side 0.71 of its width): 4 passed, 1 failed, this row,
+  46.09 s; shares 0.83, 0.62, 0.88, 0.63.
+- A scratch that did not serve, kept here so it is not tried again: outline 0. The canvas ignores a line width
+  of 0 and keeps the one set before it (0.065 of the type), so that nought was drawn with more ink, not less.
+- STATED by the street's builder (his scratch 418b84a6: cea01a8e with his 9f336b9b, never pushed; I could not
+  fetch it, 1,015 MB free): tests/shop.nomoney 23 passed, 2 failed. Seed 9 of the ten nights: the peanuts' last
+  G1.02 on 21458 for 21453, both leaving ticks as held, no line of G1.m02 begun in the 180 ticks after and none
+  coming. Seed 122: the quarters of 19831 as held; then the darts pressed on 40831 taken off by the guard and
+  the ball pressed on 41131 left for want of dollars, both on tick 45930; each thing's plate its own word for
+  180 ticks, then BUY; the engine's plate apart on 0 ticks; the tick's events hold one buy.short.
+- Read in the code (src/shop/buying.ts, the serve's loop): the guard's branch takes the order out, raises no
+  event, and asks the next in line on the same tick; that one, with too few dollars, leaves with buy.short.
+  The row's line "no event of the shop's on the tick the guard took it off" reads the tick's events, not the
+  order's, and cannot hold on a tick where the next in line leaves for want of dollars.
+- Disk: 1,438 MB free after clearing old logs' pictures in /tmp (heap, sheet, t7, t8, p65 to p67 and others).
+
+## 3:35 AM MT, Dec 7 — the rows of tests/shop.nomoney pushed; the shear's first making fails three of the shop's own rows
+
+Heads drawn from: the join's cea01a8e; the branch's d5a9a65f. No picture in this entry.
+
+- MEASURED: d5a9a65f (tests only, tests/shop.nomoney.test.ts: the restated line of the guard's tick, a made night,
+  a control, the plates) pushed 3:24 AM. On the scratch d7fa694e (cea01a8e + d5a9a65f), clean: tsc 0; the shop's
+  stream 66 files, 744 rows: 742 passed, 0 failed, 2 expected failures, 219.76 s. The talk's files and the three
+  nights were not run on d7fa694e at this hour.
+- MEASURED, the made night: the press on tick 2,003, seven things standing, 0 dollars; the darts taken off by the
+  guard and the ball short of money both on tick 3,803; one buy.short on that tick; the plates: darts ORDERED 1,799
+  ticks, TABLE'S FULL 180, BUY; ball ORDERED 1,799, NO MONEY 180, BUY; 0 ticks apart.
+- STATED by the street's builder (3:29 AM): on his scratch (cea01a8e + 9f336b9b) with line 290's g102 moved from
+  21453 to 21458, tests/shop.nomoney alone gives 24 passed, 1 failed, 48.0 s; the one failure is seed 122's row.
+- MEASURED: 64124bf5 (the nought's row) on the scratch dec7ea20, clean: tsc 0; shop 66 files, 740 rows: 738 passed,
+  0 failed, 2 expected, 217.36 s; talk 217 of 217, 199.00 s; dealjoin 5 of 5, 57.78 s; economy-stress 12 of 12,
+  71.43 s; playthrough 6 of 6, 45.90 s; the browser file 5 of 5, 44.92 s. The nought's shares 1.13, 1.03, 1.21, 0.92.
+- MEASURED, the shear held unpushed (9014c39c the dollar's bar, bcdeb709 its row, 898294fb the drawer): on the
+  scratch d57c8048 (cea01a8e + 898294fb), clean: tsc 0; the shop's stream 66 files, 747 rows: 742 passed, 3 FAILED,
+  2 expected, 221.47 s. The three rows, by name:
+  tests/shop.draw3d.test.ts "updates canvas on category switch, affordable vs short-funds detail view, and switches
+  card pose open vs closed/held" (to include '$20');
+  tests/shop.draw3d.test.ts "renders all 5 Fun and games tiles and all 7 Bad ideas tiles (including Hair tonic) in
+  4x2 grid" (to include '$20');
+  tests/shop.flow3d.test.ts "runs the full lifecycle: ..." (to include '$50').
+  Cause, read in the files: both files' stand-in canvases list each fillText call's text and the rows look for the
+  pen's whole price among them; the pen's price is now drawn in runs (a 1 or a 0 alone on a sheared canvas).
+  The talk's files on d57c8048: 217 of 217, 198.29 s; dealjoin 5 of 5, 58.56 s; economy-stress 12 of 12, 71.65 s.
+- MEASURED on the scratch c40f2b65 with the shear's files: 36 figures in 32 prices stood upright; head against foot
+  moves 1.98 px at most at the seat; the dollar's bar 1.77 wide, 1.37 over the head, 0.49 under the foot, 0.106 of
+  the type (1.03 px) clear of the tile's edge. The browser's footing: the pen's 0 leans 22.2 degrees as the face
+  gives it, 0.0 sheared by 0.164; the 1 leans 7.0, 0.0 sheared by 0.114.
+- UNKNOWN: what a fresh reader names the sign, the 1 and the 0; the headset.
+- Free: 1437 MB.

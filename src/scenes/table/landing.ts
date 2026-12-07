@@ -86,24 +86,56 @@ export const LANDING = {
 type Poly = Flat[];
 
 const cross = (o: Flat, a: Flat, b: Flat) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
-/** The outline around a set of points seen from above, counter-clockwise. */
+/**
+ * The two lists hullOf works in, kept from call to call (plain lists, no map: B1768, 1): the points in order,
+ * and the outline as it is walked. Neither is given out; what hullOf gives is a list of its own each time. A
+ * place in them past the last call's count still names a point of an earlier call.
+ */
+const HULL_ORDER: Flat[] = [];
+const HULL_WALK: Flat[] = [];
+/**
+ * The outline around a set of points seen from above, counter-clockwise.
+ *
+ * The steps are those of the lines that stood here before (the points copied and sorted by x, then by z; the
+ * lower half walked, then the upper; the two joined without their last points), done without the lists those
+ * lines made on every call: a copy, the engine's sort with its own work, two halves grown push by push, the
+ * join. The order is the one the engine's sort gives: a point goes behind every point that does not come after
+ * it, so points that are equal stay in the order they were handed in. The two halves are walked in one list;
+ * the upper half begins on the lower half's last point and may not eat into the lower half (`least`). MEASURED
+ * (tests/table.landing.test.ts): 20,000 drawn sets of 0 to 128 points, the same points in the same order as
+ * the lines before. Sets with a NaN are not read.
+ */
 export const hullOf = (points: Flat[]): Poly => {
-  const p = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-  if (p.length < 3) return p;
-  const lower: Flat[] = [];
-  for (const q of p) {
-    while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], q) <= 0) lower.pop();
-    lower.push(q);
+  const n = points.length;
+  const p = HULL_ORDER;
+  for (let i = 0; i < n; i++) {
+    const q = points[i];
+    let lo = 0;
+    let hi = i;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      const m = p[mid];
+      if ((m[0] - q[0] || m[1] - q[1]) > 0) hi = mid;
+      else lo = mid + 1;
+    }
+    for (let j = i; j > lo; j--) p[j] = p[j - 1];
+    p[lo] = q;
   }
-  const upper: Flat[] = [];
-  for (let i = p.length - 1; i >= 0; i--) {
+  if (n < 3) return p.slice(0, n);
+  const h = HULL_WALK;
+  let k = 0;
+  for (let i = 0; i < n; i++) {
     const q = p[i];
-    while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], q) <= 0) upper.pop();
-    upper.push(q);
+    while (k >= 2 && cross(h[k - 2], h[k - 1], q) <= 0) k--;
+    h[k++] = q;
   }
-  lower.pop();
-  upper.pop();
-  return lower.concat(upper);
+  const least = k + 1;
+  for (let i = n - 2; i >= 0; i--) {
+    const q = p[i];
+    while (k >= least && cross(h[k - 2], h[k - 1], q) <= 0) k--;
+    h[k++] = q;
+  }
+  return h.slice(0, k - 1);
 };
 /** The headings of a round outline's corners, read once: the same numbers each outline had from Math.cos and Math.sin (B1768, 2). */
 const ROUND_COS: readonly number[] = Array.from({ length: LANDING.roundSides }, (_, i) => Math.cos((i / LANDING.roundSides) * Math.PI * 2));
@@ -192,13 +224,33 @@ export const depthBetween = (a: Poly, b: Poly): number => {
 export const footprintOf = (t: Thing): Poly => {
   const kind = kindOf(t.kind);
   const q = qUnit(t.q);
-  const up = qTurn(q, [0, 1, 0]);
-  if (kind.shape === "disc" && Math.abs(up[1]) > 0.99) return roundPoly(t.p[0], t.p[2], kind.size[0] / 2);
-  const [w, h, d] = kind.size;
+  // The turn of kinds.ts's qTurn, worked out here number by number in qTurn's own order, so that the outline is
+  // the same to the last bit (tests/table.landing.test.ts) and no list is made but the corners themselves (the
+  // lead's B2278, 5; tests/table.steady-alloc.test.ts, the fourth row). Before, a call made 24 lists for a box:
+  // seven of the two signs, eight corners of the box before the turn, eight after it and the way up, and each
+  // was walked or taken apart by name, which makes more.
+  const x = q[0];
+  const y = q[1];
+  const z = q[2];
+  const qw = q[3];
+  // The way up, turned: qTurn(q, [0, 1, 0])[1].
+  const upX = 2 * (y * 0 - z * 1);
+  const upY = 2 * (z * 0 - x * 0);
+  const upZ = 2 * (x * 1 - y * 0);
+  const up1 = 1 + qw * upY + (z * upX - x * upZ);
+  if (kind.shape === "disc" && Math.abs(up1) > 0.99) return roundPoly(t.p[0], t.p[2], kind.size[0] / 2);
+  const w = kind.size[0];
+  const h = kind.size[1];
+  const d = kind.size[2];
   const corners: Flat[] = [];
-  for (const sx of [-0.5, 0.5]) for (const sy of [-0.5, 0.5]) for (const sz of [-0.5, 0.5]) {
-    const c = qTurn(q, [sx * w, sy * h, sz * d]);
-    corners.push([t.p[0] + c[0], t.p[2] + c[2]]);
+  for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) for (let k = 0; k < 2; k++) {
+    const v0 = (i === 0 ? -0.5 : 0.5) * w;
+    const v1 = (j === 0 ? -0.5 : 0.5) * h;
+    const v2 = (k === 0 ? -0.5 : 0.5) * d;
+    const tx = 2 * (y * v2 - z * v1);
+    const ty = 2 * (z * v0 - x * v2);
+    const tz = 2 * (x * v1 - y * v0);
+    corners.push([t.p[0] + (v0 + qw * tx + (y * tz - z * ty)), t.p[2] + (v2 + qw * tz + (x * ty - y * tx))]);
   }
   return hullOf(corners);
 };
