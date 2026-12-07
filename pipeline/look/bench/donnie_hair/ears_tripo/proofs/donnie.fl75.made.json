@@ -1,0 +1,19 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/lean_rows_value.py",
+ "head": "fr72.glb",
+ "headSha256": "b3cccc59dc3bd94e1fa2612c4ef2444f3faf988e52edadea8e6908f8d706571e",
+ "headBytes": 4423376,
+ "rowsJson": "donnie.T15s8f.made.json",
+ "rowsNamed": 41,
+ "lean": 0.75,
+ "pointsOfTheMesh": 6664,
+ "pointsSet": 31,
+ "rowsNotNamedThatHoldASetPoint_theRamp": 38,
+ "rowBytes_asWritten_float32OnAllPoints": 26656,
+ "rowBytes_reckoned_oneByteOnTheSetPointsAlone": 31,
+ "aTrialCopy_boundNowhere": true,
+ "out": "fl75.glb",
+ "outSha256": "54d5bd5edc28b3b713d1fb820c393de692151a2bd9cd91487e8f113f7d155cb3",
+ "outBytes": 4450208,
+ "bytesMore": 26832
+}

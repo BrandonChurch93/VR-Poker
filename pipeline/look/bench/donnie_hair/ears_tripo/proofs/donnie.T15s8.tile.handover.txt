@@ -1,0 +1,41 @@
+DONNIE'S HAIR, KIND T15s8: WHAT THE PAGE HAS TO DO TO DRAW IT (B2196 (4), B2207 (1)). From the hair's builder. STATED where not marked; the lines are those of
+pipeline/look/bench/donnie_hair/tools/game_three_views.mjs (--strandTile), by which every still of T15s8 was drawn on tree 4bd5686b. No file of src is touched by me.
+
+THE TWO FILES
+  head   T15s.glb            sha256 cb0767dae5eb006a124d7578a89926f756ea001760143243285244371d1870b5   4,414,188 B   (for the path public/assets/men/donnie-head.rough.glb)
+  tile   tl18.tile.json      sha256 a464595aeb453ff59a23be72437853fbe224f114d8c298d02f2a2d8d8ce57b55   2,196 B       {"tileM": 0.032, "maxSlope": 0.8, "slopes": [256 numbers, -1 to 1]}
+
+THE ROWS THE PAGE READS (point rows of the draw `head`, material donnie_clay_face; MEASURED on the head file)
+  _FLOW    one float32 a point (three.js names it _flow): the strand coordinate c in metres; 0 on all 5,078 points that are not hair; 0 to 0.4117 on the 1,586 hair points.
+  _FLOWG   three float32 a point (_flowg): c's own direction and rate at the point; 0, 0, 0 on all points that are not hair; longest 4.512.
+  No _FLOWLEAN row in this kind (the lean's weight is 1 everywhere).
+  The file also carries a roughness picture (256 by 256, metallicRoughnessTexture on TEXCOORD_0, roughnessFactor 1.0; hair 0.86, skin 0.72) which the page reads as any glb's.
+
+THE TILE AS A PICTURE
+  256 by 4 texels, RGBA8; texel x holds round((slopes[x] * 0.5 + 0.5) * 255) in r, g and b, 255 in a; wrapS and wrapT RepeatWrapping; magFilter LinearFilter;
+  minFilter LinearMipmapLinearFilter with generated mipmaps; NoColorSpace.
+  Uniforms: uStrandTile (the picture), uStrandTileM = 0.032, uStrandSlope = 0.8.
+
+THE LINES (put on every material of a draw that carries _flow, after the page's own onBeforeCompile; the program's cache key takes "|strandTile|bend")
+  vertex, after "#include <common>":
+    attribute float _flow; attribute vec3 _flowg; varying float vStrandFlow; varying vec3 vStrandG; varying vec3 vStrandP;
+  vertex, after "#include <begin_vertex>":
+    vStrandFlow = _flow - dot(_flowg, position); vStrandG = _flowg; vStrandP = position;
+  fragment, after "#include <common>":
+    varying float vStrandFlow; varying vec3 vStrandG; varying vec3 vStrandP; uniform sampler2D uStrandTile; uniform float uStrandTileM; uniform float uStrandSlope;
+  fragment, after "#include <normal_fragment_maps>":
+    {
+      vec3 sp_ = -vViewPosition; vec3 dpx_ = dFdx(sp_); vec3 dpy_ = dFdy(sp_); vec3 r1_ = cross(dpy_, normal); vec3 r2_ = cross(normal, dpx_); float det_ = dot(dpx_, r1_);
+      float c_ = vStrandFlow + dot(vStrandG, vStrandP);
+      if (abs(det_) > 1e-14) {
+        vec3 gc_ = (dFdx(c_) * r1_ + dFdy(c_) * r2_) / det_;
+        float s_ = (texture2D(uStrandTile, vec2(c_ / uStrandTileM, 0.5)).r * 2.0 - 1.0) * uStrandSlope;
+        normal = normalize(normal - s_ * gc_);
+      }
+    }
+  (`position` in the vertex lines is the point's place before the shapes and the bones; so the shapes and the bones do not move c.)
+
+WHAT IT COSTS, MEASURED on my bench only: one picture read more a hair px and three more numbers a point through the vertex stage; no draw more. The page's own frame time with it: UNKNOWN, not read by me.
+
+A CHECK FOR THE PAGE'S BUILDER: the 26.3 degree still at rest of T15s8 on tree 4bd5686b by my tool has sha256 8a56e8b3f54d13776dca20d2fab81f6c4a49ee9bd9e04239bb79c0a2fb98e226
+(camera x3:26.3:0.698:1.320:0.041, view rest:0:0, forward -1, 0, -0.0001).
