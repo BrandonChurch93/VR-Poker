@@ -243,14 +243,22 @@ export const stepReadingFocus = (
   return { blend: s * s * (3 - 2 * s), nearM: state.nearM, heldEngaged, maxInvDelta: state.maxInvDelta ?? 0 };
 };
 
-/** Resolves the thin-lens focus for the player's eyes view on desktop tier=film. */
+/**
+ * Resolves the thin-lens focus for the player's eyes view on desktop tier=film.
+ * B2442 (5) (m37): neither blind reader parted the far-only lens from no-lens at 1x or 2x,
+ * so the thin lens is off (radiusM = 0) on the seat's view and engages only while reading
+ * (watch, help card within 30 deg, or held cards). Note vs V1's copy: V1's near edges measure
+ * 1.3-2.2 px wide vs 1.0-1.2 px with no lens; cce21c89f's seat focus-follows-look row is withdrawn.
+ */
 export const lensForEyes = (world: Readonly<World>, base: LensConfig): LensConfig => {
   const f = (world.ui as { focus?: FocusRamp } | undefined)?.focus;
-  if (!f || f.blend <= 0 || !Number.isFinite(f.nearM)) return base;
+  if (!f || f.blend <= 0 || !Number.isFinite(f.nearM)) {
+    return { radiusM: 0, focusM: base.focusM };
+  }
   const t = Math.max(0, Math.min(1, f.blend));
   const share = readingRadiusShare(f.maxInvDelta ?? 0, base.radiusM);
   return {
-    radiusM: base.radiusM * (1 + (share - 1) * t),
+    radiusM: base.radiusM * share * t,
     focusM: base.focusM + (f.nearM - base.focusM) * t,
   };
 };
