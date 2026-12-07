@@ -232,10 +232,13 @@ const labelTexture = (
   tex.userData.shopLabel = spec;
   tex.userData.lettersWide = 1;
   tex.userData.lettersAsked = 1;
-  // A label made before the two faces are in carries the device's type till they are: it is drawn again then.
-  if (!shopFacesIn()) {
+  // A label made before the two faces are in carries the device's type till they are: it is drawn again then,
+  // and till then it says so (`lettersAwaited`), so that no copy of it is taken (src/shop/roughthing.ts).
+  tex.userData.lettersAwaited = !shopFacesIn();
+  if (tex.userData.lettersAwaited) {
     void whenShopFacesIn().then(() => {
       tex.userData.lettersWide = drawLabel(ctx, spec, tex.userData.lettersAsked as number);
+      tex.userData.lettersAwaited = false;
       tex.needsUpdate = true;
     });
   }

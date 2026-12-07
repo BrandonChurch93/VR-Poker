@@ -175,6 +175,8 @@ describe("a label's type is the bundled typewriter face (B1871, 3)", () => {
     const before = pictures.map((p) => p.drawn.map((d) => [d.text, d.wide]));
     const wideBefore = labelsOf(narrowed)[0].userData.lettersWide;
     expect(wideBefore).toBeGreaterThan(1);
+    // till then the label says it waits, so that the shop's one still shape takes no copy of it (tests/shop.onestill)
+    expect([labelsOf(plain)[0].userData.lettersAwaited, labelsOf(narrowed)[0].userData.lettersAwaited]).toEqual([true, true]);
     settle.forEach((yes) => yes());
     await loading;
     await Promise.resolve();
@@ -183,9 +185,11 @@ describe("a label's type is the bundled typewriter face (B1871, 3)", () => {
     expect(labelsOf(narrowed)[0].userData.lettersWide).toBe(wideBefore);
     expect(labelsOf(plain)[0].userData.lettersWide).toBe(1);
     expect(labelsOf(plain)[0].version).toBeGreaterThan(1);
+    expect([labelsOf(plain)[0].userData.lettersAwaited, labelsOf(narrowed)[0].userData.lettersAwaited]).toEqual([false, false]);
     // after the faces are in, a label is drawn once
-    buildShopPropMesh("beer" as ShopItemId);
+    const after = buildShopPropMesh("beer" as ShopItemId);
     await Promise.resolve();
     expect(pictures[2].grounds).toBe(1);
+    expect(labelsOf(after)[0].userData.lettersAwaited).toBe(false);
   });
 });
