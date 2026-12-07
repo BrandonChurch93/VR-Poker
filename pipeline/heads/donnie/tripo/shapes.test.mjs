@@ -2202,3 +2202,36 @@ describe("Donnie's laugh on the page: none of the head file's own stands between
     });
   }
 });
+
+/**
+ * B2957 (3), row first: the dark wedge under the temple end of the picture-right lower lid's roll at his laugh's peak. Both readers of
+ * sheet m81 name it on rough (257 px under Lum 120 at the sheet's x 345-386, y 53-70; film 107 there). lum_under_in_box.py counts the px
+ * under Lum 120 in that box of ring_still.mjs's still (the still's 775,288 to 816,305 at 13.3 handed to the page's camera, 1280x720,
+ * from the seat, the look held on the player) into shade_under_the_roll_at_the_laugh_on_the_page.json. Traced by parts on rough
+ * (trace_box.py): the dark px are 12 rows of the draw `head` (most px: 3024, 6177, 607, 632) on 14 vertices; the head's own picture is as
+ * pale there as beside (Lum 161.9 against 163.7) and the rows lean up 3.3 degrees at the middle against 36.9 beside, so it is the
+ * shape at the laugh under the page's light, not the paint. The bar is this builder's own until the lead rules another: rough shows no
+ * more such px than film on the same view, on both drawers (B2072 (6a)). The row does not say how the eye looks.
+ */
+describe("Donnie's shade under the temple end of the picture-right lower lid's roll at his laugh's peak (B2957 (3))", () => {
+  const doc = JSON.parse(readFileSync(`${DIR}/shade_under_the_roll_at_the_laugh_on_the_page.json`, "utf8"));
+  const own = (tier) => createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+  it("13.3 from the seat, both drawers: rough draws no more px under Lum 120 in the box 775,288 to 816,305 than film, read on this pair", () => {
+    const got = {};
+    for (const drawer of ["gl", "ss"]) {
+      for (const tier of ["film", "rough"]) {
+        const r = doc.tiers[tier]?.[drawer];
+        expect(r, `no reading of the ${tier} head on drawer ${drawer}`).toBeTruthy();
+        expect(r.headSha256).toBe(own(tier));
+        expect(r.drawer).toBe(drawer);
+        expect(r.camera.fovDeg).toBe(13.3);
+        expect(r.box).toEqual([775, 288, 816, 305]);
+        expect(r.lumUnder).toBe(120);
+      }
+      got[drawer] = [doc.tiers.rough[drawer].pxUnderThatLum, doc.tiers.film[drawer].pxUnderThatLum];
+      console.log(`donnie tripo head, the shade under the picture-right roll's temple end at his laugh's peak, 13.3 from the seat, drawer ${drawer}: rough ${got[drawer][0]} px under Lum 120 (least ${doc.tiers.rough[drawer].leastLum}), film ${got[drawer][1]} px (least ${doc.tiers.film[drawer].leastLum}); bar: rough no more than film`);
+    }
+    expect(got.gl[0], "drawer gl").toBeLessThanOrEqual(got.gl[1]);
+    expect(got.ss[0], "drawer ss").toBeLessThanOrEqual(got.ss[1]);
+  });
+});

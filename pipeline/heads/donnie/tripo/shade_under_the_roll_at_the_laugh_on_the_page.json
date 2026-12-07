@@ -1,0 +1,201 @@
+{
+ "what": "the shade under the temple end of the picture-right lower lid's roll at his laugh's peak from the seat, 13.3 handed to the page's camera, 1280x720, the look held on the player: px under Lum 120 in the box 775,288 to 816,305 of the still (the readers' x 345-386, y 53-70 of sheet m81's large picture, which is the still's 430,235 to 869,334), by lum_under_in_box.py on the landed pair, both drawers",
+ "tiers": {
+  "rough": {
+   "gl": {
+    "tool": "pipeline/heads/donnie/tripo/lum_under_in_box.py",
+    "still": "n13.rough.laugh.png",
+    "tier": "rough",
+    "drawer": "gl",
+    "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "filesThatDifferFromTheCommit": 0,
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 13.3
+    },
+    "px": [
+     1280,
+     720
+    ],
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "box": [
+     775,
+     288,
+     816,
+     305
+    ],
+    "pxOfTheBox": 756,
+    "lumUnder": 120.0,
+    "pxUnderThatLum": 261,
+    "leastLum": 69.5,
+    "boxOfThosePx": [
+     775,
+     288,
+     816,
+     305
+    ],
+    "meanColourOfThosePx": [
+     149.7,
+     76.3,
+     51.8
+    ]
+   },
+   "ss": {
+    "tool": "pipeline/heads/donnie/tripo/lum_under_in_box.py",
+    "still": "n13ss.rough.laugh.png",
+    "tier": "rough",
+    "drawer": "ss",
+    "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "filesThatDifferFromTheCommit": 0,
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 13.3
+    },
+    "px": [
+     1280,
+     720
+    ],
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "box": [
+     775,
+     288,
+     816,
+     305
+    ],
+    "pxOfTheBox": 756,
+    "lumUnder": 120.0,
+    "pxUnderThatLum": 260,
+    "leastLum": 69.5,
+    "boxOfThosePx": [
+     775,
+     288,
+     816,
+     305
+    ],
+    "meanColourOfThosePx": [
+     149.7,
+     76.1,
+     51.6
+    ]
+   }
+  },
+  "film": {
+   "gl": {
+    "tool": "pipeline/heads/donnie/tripo/lum_under_in_box.py",
+    "still": "n13.film.laugh.png",
+    "tier": "film",
+    "drawer": "gl",
+    "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "filesThatDifferFromTheCommit": 0,
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 13.3
+    },
+    "px": [
+     1280,
+     720
+    ],
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "box": [
+     775,
+     288,
+     816,
+     305
+    ],
+    "pxOfTheBox": 756,
+    "lumUnder": 120.0,
+    "pxUnderThatLum": 107,
+    "leastLum": 89.9,
+    "boxOfThosePx": [
+     781,
+     290,
+     816,
+     303
+    ],
+    "meanColourOfThosePx": [
+     165.6,
+     88.0,
+     60.8
+    ]
+   },
+   "ss": {
+    "tool": "pipeline/heads/donnie/tripo/lum_under_in_box.py",
+    "still": "n13ss.film.laugh.png",
+    "tier": "film",
+    "drawer": "ss",
+    "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "filesThatDifferFromTheCommit": 0,
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 13.3
+    },
+    "px": [
+     1280,
+     720
+    ],
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "box": [
+     775,
+     288,
+     816,
+     305
+    ],
+    "pxOfTheBox": 756,
+    "lumUnder": 120.0,
+    "pxUnderThatLum": 107,
+    "leastLum": 89.9,
+    "boxOfThosePx": [
+     781,
+     290,
+     816,
+     303
+    ],
+    "meanColourOfThosePx": [
+     166.1,
+     87.8,
+     60.7
+    ]
+   }
+  }
+ }
+}
