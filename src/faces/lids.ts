@@ -16,6 +16,10 @@ const DOWN_TO_BLINK = 0.45;
 const DOWN_BALANCE_BY_MAN: Partial<Record<ManName, { downScale: number; left: number; right: number }>> = {
   // B1883 (3): Sal quarter-floor on 0e7741db (0.081 / 0.0855 at down=0.90).
   Sal: { downScale: 0.2, left: 0.09, right: 0.095 },
+  // B1921 (3) / B1946 (3): Vince at his cards -> 0.45 at down=0.90 (far lid gap grows at 0.18).
+  Vince: { downScale: 0.5, left: 0, right: 0 },
+  // B1927 (5): Donnie at his cards -> 0.45 at down=0.90 (near eye >= 7 px opening, >= 40 px ball both tiers).
+  Donnie: { downScale: 0.5, left: 0, right: 0 },
 };
 /** Per-man half-blink right-lid balance (peaks at blink=0.5, zero at 0 and 1) so L and R stay within 1 px (B1744 (6)(d)). */
 const HALF_BLINK_RIGHT_BALANCE_BY_MAN: Partial<Record<ManName, number>> = {

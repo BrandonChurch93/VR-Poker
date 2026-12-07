@@ -40,14 +40,14 @@
    "closed": true,
    "teeth": false,
    "start": 0.668,
-   "end": 0.788
+   "end": 0.747
   },
   {
    "word": 0,
    "sound": "IH0",
    "closed": false,
    "teeth": false,
-   "start": 0.788,
+   "start": 0.747,
    "end": 0.874
   },
   {
@@ -121,7 +121,7 @@
  "wordless": [
   {
    "sound": "scoff",
-   "size": 0.75,
+   "size": 0.488,
    "from": 1,
    "to": 41,
    "pulses": 2

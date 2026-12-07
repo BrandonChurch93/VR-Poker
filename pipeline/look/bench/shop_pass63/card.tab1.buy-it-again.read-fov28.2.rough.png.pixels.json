@@ -1,0 +1,70 @@
+{
+  "what": "a pixel counts as print when its luminance (linear, 0.2126 R + 0.7152 G + 0.0722 B) is under half the median of its crop; a pale word's pixel when over half the crop's greatest; heights are rows with print, strokes the commonest run of print along a row",
+  "pixelsToADegreeAtTheMiddle": 25,
+  "tab": {
+    "F of Fun and games": {
+      "crop": [
+        574,
+        206,
+        600,
+        236
+      ],
+      "heightPx": 14,
+      "stemPx": 4
+    },
+    "byTheMeasure": {
+      "capitalPx": 13.0,
+      "strokePx": 2.7
+    }
+  },
+  "price": {
+    "1 of $10, first tile": {
+      "crop": [
+        505,
+        314,
+        545,
+        340
+      ],
+      "heightPx": 15,
+      "stemPx": 3
+    },
+    "0 of $10, first tile": {
+      "heightPx": 13,
+      "sidesPx": [
+        2,
+        3
+      ],
+      "insidePx": 3
+    },
+    "byTheMeasure": {
+      "capitalPx": 11.9,
+      "strokePx": 2.7,
+      "noughtInsidePx": [
+        3.3,
+        3.4
+      ]
+    },
+    "differs": "the still shows 3 px more height than the measure: an expected failure of tests/shop.print, to be mended in the measure"
+  },
+  "struckPriceInTheGrid": {
+    "1 of $15, second tile": {
+      "crop": [
+        652,
+        314,
+        661,
+        340
+      ],
+      "rows": [
+        321,
+        335
+      ],
+      "heightPx": 15
+    },
+    "byTheMeasure": {
+      "capitalPx": 12.0,
+      "strokePx": 2.7
+    },
+    "differs": "the still shows 3 px more height than the measure: an expected failure of tests/shop.print, to be mended in the measure"
+  },
+  "readBy": "the shop's builder's script over this file; the constants PIXELS of tests/shop.print are these numbers"
+}

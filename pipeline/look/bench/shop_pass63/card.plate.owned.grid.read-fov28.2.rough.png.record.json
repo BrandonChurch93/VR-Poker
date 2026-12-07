@@ -1,0 +1,96 @@
+{
+  "made": "Dec 6, 2026, 4:32 PM MT",
+  "agent": "lead",
+  "commit": "29e8d16317d829a1d24b71ac85dee2a1d31528fc",
+  "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+  "lookSha256": "11ace45b327208cc58807714791aa6689a37dc197a7281453e11a06727ce2789",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "what": "the house card in the left hand with the words an order puts on it, from the place of the player's eyes through a narrow lens, to read the card",
+  "thing": "lighter",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.8999999999999999
+    ],
+    "aim": [
+      -0.075,
+      0.99,
+      0.47
+    ],
+    "fov": 28.2156
+  },
+  "pixelsToADegreeAtTheMiddle": 25,
+  "cardFromTheEyesM": 0.4844,
+  "frame": 764,
+  "stillAtTick": 1528,
+  "take": {
+    "preset": "shop.card.held",
+    "ticks": 1529,
+    "sha256": "1d2884e8cf5440b6ac2a0a7470bb19d235ff2d0c3074ec397d1efcc9d10da84b",
+    "script": [
+      {
+        "tick": 4,
+        "presses": [
+          "shop.buy:lighter"
+        ]
+      },
+      {
+        "tick": 659,
+        "presses": [
+          "shop.category:Buy it again"
+        ]
+      }
+    ]
+  },
+  "worldShop": {
+    "cardOpen": true,
+    "card": {
+      "view": "grid",
+      "category": "Buy it again",
+      "selected": null,
+      "hovered": null,
+      "focus": null,
+      "dollars": 190
+    },
+    "ordersOfTheThingWaiting": 0,
+    "boughtOfTheThing": 1
+  },
+  "cardHeldBy": "left",
+  "cardDrawnAt": {
+    "shown": true,
+    "centre": [
+      -0.075,
+      0.99,
+      0.47
+    ],
+    "scale": 1
+  },
+  "loadSeconds": 9.16,
+  "drawSeconds": 6.11,
+  "file": {
+    "format": "PNG, the tool's own file",
+    "sha256": "8b8ee47ac3e3ac7e9f2c17690709388f2d310efb306e4f59ffbcf0dd57f0fde6",
+    "bytes": 1325037,
+    "why": "numbers beside it (.pixels.json) are read from this file's pixels"
+  },
+  "lens": {
+    "fovDegreesUpright": 28.2156,
+    "pixelsToADegreeAtTheMiddle": 25
+  }
+}

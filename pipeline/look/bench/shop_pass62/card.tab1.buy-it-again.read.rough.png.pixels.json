@@ -1,0 +1,9 @@
+{
+  "what": "heights of the card's print read from this file's pixels: a pixel counts as print when its luma (0.2126 R + 0.7152 G + 0.0722 B) is under 70; the card's ground beside the print reads 89 in a tile and 81 in a tab",
+  "pixelsToADegreeAtTheMiddle": 25,
+  "tabCapitalPx": { "F of Fun and games": { "rows": [214, 225], "height": 12 }, "B of Bad ideas": { "rows": [214, 225], "height": 12 } },
+  "plainPricePx": { "1 of $10, first tile": { "rows": [317, 330], "height": 14, "width": 12 } },
+  "struckPricePx": { "1 of $15, second tile": { "rows": [319, 329], "height": 11 }, "$ of $15": { "rows": [318, 330], "height": 13 }, "strikeRows": [325, 326] },
+  "penPricePx": { "2 of $20, second tile": { "rows": [317, 329], "height": 13 }, "$ of $20": { "rows": [316, 331], "height": 16 } },
+  "readBy": "the shop's builder, by rows of the picture printed as text; not a row of a test"
+}

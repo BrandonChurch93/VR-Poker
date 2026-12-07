@@ -20,8 +20,9 @@
 // moves of kit/02 that end past the line fail (tests/hands.mouse.test.ts and two more), and the lead rules. 1 and 5
 // hold with the flag off and on, and are run both ways here. With the flag off a carried stack goes past the line
 // in the hand, as it did (the last case).
-// THE FILE IS IN TWO PARTS ON ONE BENCH (the lead's B1494, 1; tests/hands.mouse-reach.bench.ts): the cases from "a carry
-// across the other hand" on, 5 and 6 among them, are in tests/hands.mouse-reach-two.test.ts, word for word.
+// THE FILE IS IN TWO PARTS ON ONE BENCH (the lead's B1494, 1; tests/hands.mouse-reach.bench.ts): the cases from "a far
+// place" and "a carry across the other hand" on, 5 and 6 among them, are in tests/hands.mouse-reach-two.test.ts,
+// word for word.
 import { afterEach, describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import type { HandSide, Vec3 } from "../src/core/world";
@@ -298,14 +299,19 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             `${say}: the first tick at rest after the button is up`,
           ).toBeLessThan(commitTicks);
           const rest = lies();
-          const offMm = Math.hypot(rest[0] - px, rest[2] - pz) * 1000;
+          // (read from the table's answer, where the hand asked and the table gave a place: the lead's B1603, 5.
+          // MEASURED read from the pointer's place, the table of 01f7a29e: the stack sent to (-0.05, 0.08) lay
+          // 11.00 mm from it.)
+          const ans = b.answer(id) ?? [px, pz];
+          const ansOffMm = Math.hypot(ans[0] - px, ans[1] - pz) * 1000;
+          const offMm = Math.hypot(rest[0] - ans[0], rest[2] - ans[1]) * 1000;
           if (process.env.REACH_ROWS)
             console.log(
-              `${say}: rest ${rest.map((v) => v.toFixed(4)).join(" ")} off ${offMm.toFixed(2)} mm, farthest wrist ${b.farthest().toFixed(4)}, lean ${b.leanMost().toFixed(4)}, fastest wrist ${b.fastest().toFixed(3)} m/s`,
+              `${say}: rest ${rest.map((v) => v.toFixed(4)).join(" ")} off ${offMm.toFixed(2)} mm from the table's answer (${ans.map((v) => v.toFixed(4)).join(", ")}), which is ${ansOffMm.toFixed(2)} mm from the asked place, farthest wrist ${b.farthest().toFixed(4)}, lean ${b.leanMost().toFixed(4)}, fastest wrist ${b.fastest().toFixed(3)} m/s`,
             );
           expect(
             offMm,
-            `${say}: from the pointer's place at rest, mm`,
+            `${say}: from the table's answer at rest (the answer ${ansOffMm.toFixed(1)} mm from the asked place), mm`,
           ).toBeLessThanOrEqual(10);
           // THE SECOND READING, 160 ticks after the button is up. A stack lies where it lay. The keys: the game
           // has refused them by then (his ante is owed) and a table that sends refused keys home (the lead's
@@ -313,7 +319,7 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
           // that does not leaves them where they lay.
           b.step(Math.max(0, upAt + 160 - b.world.tick));
           const late = lies();
-          const lateMm = Math.hypot(late[0] - px, late[2] - pz) * 1000;
+          const lateMm = Math.hypot(late[0] - ans[0], late[2] - ans[1]) * 1000;
           const data = b.world.things.list.find((t) => t.id === id)!.data;
           const homeMm =
             Math.hypot(
@@ -330,7 +336,7 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             );
           expect(
             home || lateMm <= 10,
-            `${say}: 160 ticks after the button is up it lies ${lateMm.toFixed(2)} mm from the pointer's place and ${homeMm.toFixed(3)} mm from its home`,
+            `${say}: 160 ticks after the button is up it lies ${lateMm.toFixed(2)} mm from the table's answer (${ansOffMm.toFixed(1)} mm from the asked place) and ${homeMm.toFixed(3)} mm from its home`,
           ).toBe(true);
           expect(
             b.farthest(),

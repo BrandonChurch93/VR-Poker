@@ -35,22 +35,60 @@ export const qSafe = (q: Quat): Quat => {
   if (!Number.isFinite(l) || l < 1e-12) return [0, 0, 0, 1];
   return Math.abs(l - 1) > 1e-6 ? [q[0] / l, q[1] / l, q[2] / l, q[3] / l] : [q[0], q[1], q[2], q[3]];
 };
-export const qMul = (a: Quat, b: Quat): Quat => [
-  a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1],
-  a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0],
-  a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3],
-  a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2],
-];
-export const qConj = (q: Quat): Quat => [-q[0], -q[1], -q[2], q[3]];
-export const qAxis = (axis: Vec3, angle: number): Quat => {
-  const n = norm(axis);
-  const s = Math.sin(angle / 2);
-  return [n[0] * s, n[1] * s, n[2] * s, Math.cos(angle / 2)];
+// KEPT ARRAYS (the lead's B2023, 3). qMul, qAxis, rot and toRoom take a last array to write their answer into and
+// then make no array at all; handed none, they make the one array that is their answer. The sums are the ones that
+// stood here before, in the same order, so every number is the same bit for bit (tests/hands.makers-alloc). Each
+// reads all it needs before it writes, so the kept array may be one of the arrays it reads.
+export const qMul = (a: Quat, b: Quat, out?: Quat): Quat => {
+  const x = a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1];
+  const y = a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0];
+  const z = a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3];
+  const w = a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2];
+  if (!out) return [x, y, z, w];
+  out[0] = x;
+  out[1] = y;
+  out[2] = z;
+  out[3] = w;
+  return out;
 };
-export const rot = (q: Quat, v: Vec3): Vec3 => {
-  const u: Vec3 = [q[0], q[1], q[2]];
-  const t = scale(cross(u, v), 2);
-  return add(add(v, scale(t, q[3])), cross(u, t));
+export const qConj = (q: Quat): Quat => [-q[0], -q[1], -q[2], q[3]];
+export const qAxis = (axis: Vec3, angle: number, out?: Quat): Quat => {
+  // norm(axis), in numbers: the axis times one over its length, or nothing where it has no length
+  const l = Math.hypot(axis[0], axis[1], axis[2]);
+  const has = Number.isFinite(l) && l > 1e-12;
+  const k = 1 / l;
+  const s = Math.sin(angle / 2);
+  const x = (has ? axis[0] * k : 0) * s;
+  const y = (has ? axis[1] * k : 0) * s;
+  const z = (has ? axis[2] * k : 0) * s;
+  const w = Math.cos(angle / 2);
+  if (!out) return [x, y, z, w];
+  out[0] = x;
+  out[1] = y;
+  out[2] = z;
+  out[3] = w;
+  return out;
+};
+export const rot = (q: Quat, v: Vec3, out?: Vec3): Vec3 => {
+  const ux = q[0];
+  const uy = q[1];
+  const uz = q[2];
+  const vx = v[0];
+  const vy = v[1];
+  const vz = v[2];
+  // t = scale(cross(u, v), 2)
+  const tx = (uy * vz - uz * vy) * 2;
+  const ty = (uz * vx - ux * vz) * 2;
+  const tz = (ux * vy - uy * vx) * 2;
+  // add(add(v, scale(t, q[3])), cross(u, t))
+  const x = vx + tx * q[3] + (uy * tz - uz * ty);
+  const y = vy + ty * q[3] + (uz * tx - ux * tz);
+  const z = vz + tz * q[3] + (ux * ty - uy * tx);
+  if (!out) return [x, y, z];
+  out[0] = x;
+  out[1] = y;
+  out[2] = z;
+  return out;
 };
 export const qSlerp = (a: Quat, b: Quat, t: number): Quat => {
   let d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
@@ -69,7 +107,16 @@ export const qSlerp = (a: Quat, b: Quat, t: number): Quat => {
 /** The angle between two rotations, radians. */
 export const qAngle = (a: Quat, b: Quat) => 2 * Math.acos(Math.min(1, Math.abs(a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3])));
 /** A point of a pose's own frame, in room space. */
-export const toRoom = (pose: Pose, local: Vec3): Vec3 => add(pose.p, rot(pose.q, local));
+export const toRoom = (pose: Pose, local: Vec3, out?: Vec3): Vec3 => {
+  const px = pose.p[0];
+  const py = pose.p[1];
+  const pz = pose.p[2];
+  const r = rot(pose.q, local, out);
+  r[0] = px + r[0];
+  r[1] = py + r[1];
+  r[2] = pz + r[2];
+  return r;
+};
 export const toLocal = (pose: Pose, room: Vec3): Vec3 => rot(qConj(pose.q), sub(room, pose.p));
 export const copyPose = (pose: Pose): Pose => ({ p: [pose.p[0], pose.p[1], pose.p[2]], q: [pose.q[0], pose.q[1], pose.q[2], pose.q[3]] });
 /** Numbers rounded to a tenth of a micrometre: keeps the world's JSON short and equal across machines. */

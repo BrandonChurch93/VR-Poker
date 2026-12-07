@@ -505,6 +505,34 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
     });
   });
 
+  it("a label whose letters still wait for the card's two faces has no place among the shop's pictures, and no copy of it is taken; drawn again, it has one (the lead's B1871, 3)", () => {
+    withPaintedLabels(() => {
+      const { labels: L } = STILL_SHEET;
+      const sheet = makeStillSheet() as StillSheet;
+      const tex = new THREE.DataTexture(new Uint8Array(L.width * L.height * 4).fill(7).map((b, i) => (i % 4 === 3 ? 255 : b)), L.width, L.height, THREE.RGBAFormat, THREE.UnsignedByteType);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
+      tex.magFilter = THREE.LinearFilter;
+      tex.minFilter = THREE.LinearMipmapLinearFilter;
+      tex.generateMipmaps = true;
+      tex.flipY = true;
+      tex.userData.shopLabel = { bg: "#fff", border: "#000", lines: ["TONIC"] };
+      tex.userData.lettersWide = 1;
+      // made while the faces are on their way (src/shop/props3d.ts): the device's type is on it
+      tex.userData.lettersAwaited = true;
+      expect(sheet.placeOf(tex)).toBe(null);
+      expect(sheet.placeOf(tex)).toBe(null);
+      expect(sheet.used()).toBe(0);
+      expect((sheet.labels.image.data as Uint8Array).every((b) => b === 255)).toBe(true);
+      // the faces are in and it is drawn again: the answer was not kept against it
+      tex.userData.lettersAwaited = false;
+      expect(sheet.placeOf(tex)).toBe(0);
+      expect(sheet.used()).toBe(1);
+      expect((sheet.labels.image.data as Uint8Array)[0]).toBe(7);
+      sheet.dispose();
+    });
+  });
+
   it("the one shape's material with the shop's pictures, as it is compiled: both pictures read at every pixel with the thing's own uv, and the one the corner names taken; without the pictures nothing of it is in the shader", () => {
     const table = makeRoughTable();
     const compiled = (shape: { mesh: THREE.Mesh }): { vertexShader: string; fragmentShader: string; uniforms: Record<string, { value: unknown }> } => {
@@ -519,6 +547,7 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
     expect(plainShader.fragmentShader).toBe(THREE.ShaderLib.standard.fragmentShader);
     expect(plainShader.vertexShader).not.toMatch(/pictureAt/);
     expect(plainShader.uniforms.stillLabels).toBeUndefined();
+    expect("stillLabels" in plainShape.mesh.material).toBe(false);
     withPaintedLabels(() => {
       const sheet = makeStillSheet() as StillSheet;
       const shape = makeStillShape(table, false, sheet);
@@ -527,6 +556,10 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
       expect(material.customProgramCacheKey()).not.toBe((plainShape.mesh.material as THREE.MeshStandardMaterial).customProgramCacheKey());
       const shader = compiled(shape);
       expect(shader.uniforms.stillLabels.value).toBe(sheet.labels);
+      // The material names the labels too, so a count of the pictures a scene holds finds them (the page's own
+      // count reads a material's entries and found only the faces: 0.50 MB of the two pictures' 1.33 MB).
+      expect((material as THREE.MeshStandardMaterial & { stillLabels?: unknown }).stillLabels).toBe(sheet.labels);
+      expect(Object.values(material).filter((v) => (v as { isTexture?: boolean } | null)?.isTexture === true && (v as THREE.Texture).name.startsWith("shop.things.still.")).map((v) => (v as THREE.Texture).name).sort()).toEqual(["shop.things.still.faces", "shop.things.still.labels"]);
       expect(shader.vertexShader).toMatch(/attribute float pictureAt;\nflat varying float vPictureAt;\nvoid main\(\) \{\n\tvPictureAt = pictureAt;/);
       expect(shader.fragmentShader).toMatch(/uniform highp sampler2DArray stillLabels;\nflat varying float vPictureAt;\nvoid main\(\) \{/);
       expect(shader.fragmentShader).not.toMatch(/#include <map_fragment>/);

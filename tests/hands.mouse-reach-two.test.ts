@@ -29,6 +29,115 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
   });
 
   it(
+    "a far place (the lead's B1455, 2): a stack and the keys sent by the last stroke to places across the felt lie within 10 mm of the place, the stack still a stack lying flat, no step of the stroke over 55 mm and no other step over 36.67 mm",
+    () => {
+      HOVER.onArm = true;
+      BOUND.on = true;
+      const feltY = config.seat.tableHeightM;
+      // MEASURED before the stroke's speed went by the way left to go (its most 2.2 m/s), how far from the place
+      // each lay, mm, in this order: 250.5, 195.2, 101.5, 111.2, 37.9, 0.0 (a stack); 120.7, 5.5, 75.2, 0.0, 0.0
+      // (the keys). And with the faster stroke, before it rose over what would put the thing aside: the keys sent
+      // to (0, -0.44) and (0, -0.3) lay 35.7 and 42.5 mm from the place, put 42 mm aside by the ashtray.
+      // NOT HELD: the keys sent to (-0.3, -0.33) lie 2.9 mm from the place and 42 mm over the felt, on what lies
+      // there (191.3 mm from the place before).
+      const places: [string, number, number][] = [
+        ["stack", 0, -0.44],
+        ["stack", 0.3, -0.33],
+        ["stack", -0.3, -0.33],
+        ["stack", 0, -0.3],
+        ["stack", 0.2, -0.2],
+        ["stack", 0, -0.15],
+        ["keys", 0, -0.44],
+        ["keys", 0, -0.3],
+        ["keys", 0.3, -0.33],
+        ["keys", 0.2, -0.2],
+        ["keys", 0, -0.15],
+      ];
+      let offMost = 0;
+      let ansMost = 0;
+      let strokeMost = 0;
+      for (const [what, px, pz] of places) {
+        const b = bench("left");
+        const id =
+          what === "keys"
+            ? tablePort.all(b.world).find((s) => s.kind === "keys")!.id
+            : ownThings(b)[0];
+        const lay = [...tablePort.shape(b.world, id)!.p] as Vec3;
+        const by = b.take(id);
+        const say = `${id} in the ${by} hand, sent to (${px}, ${pz})`;
+        expect(by, `${say}: taken`).not.toBeNull();
+        b.mark();
+        expect(
+          b.to([px, feltY, pz], 0.0001),
+          `${say}: the place is in the frame`,
+        ).toBe(true);
+        b.step(90);
+        b.mouse.push(b.world.tick, { type: "up" });
+        // WHERE IT FIRST LIES STILL (the lead's B1572, 4). The table's 9f6e5ece (B1370, 1) sends his keys that lie
+        // past his line home when game.commitSeconds are over, so 240 ticks after the button's up the keys are
+        // no longer where the stroke sent them. The place is read on the first of three ticks on which the thing
+        // lies still in no hand; the bar of 10 mm is as it was. Where it lies at the end is read after.
+        let rest: Vec3 | null = null;
+        let restAfter = -1;
+        let was = [...tablePort.shape(b.world, id)!.p] as Vec3;
+        let still = 0;
+        for (let i = 1; i <= 240; i++) {
+          b.step(1);
+          const now = [...tablePort.shape(b.world, id)!.p] as Vec3;
+          still =
+            b.holder(id) === null && dist(now, was) < 1e-9 ? still + 1 : 0;
+          was = now;
+          if (rest === null && still === 3) {
+            rest = now;
+            restAfter = i - 2;
+          }
+        }
+        expect(b.holder(id), `${say}: let go`).toBeNull();
+        expect(rest, `${say}: lies still inside 240 ticks`).not.toBeNull();
+        const shape = tablePort.shape(b.world, id)!;
+        // (read from the table's answer, where the hand asked and the table gave a place: the lead's B1603, 5)
+        const ans = b.answer(id) ?? [px, pz];
+        const ansOff = Math.hypot(ans[0] - px, ans[1] - pz) * 1000;
+        const off = Math.hypot(rest![0] - ans[0], rest![2] - ans[1]) * 1000;
+        ansMost = Math.max(ansMost, ansOff);
+        if (process.env.REACH_ROWS)
+          console.log(
+            `${say}: first still ${restAfter} ticks after the button's up at (${rest!.map((v) => v.toFixed(4)).join(", ")}); 240 ticks after it ${(dist(shape.p, rest!) * 1000).toFixed(1)} mm from there and ${(dist(shape.p, lay) * 1000).toFixed(1)} mm from where it lay before he took it`,
+          );
+        offMost = Math.max(offMost, off);
+        strokeMost = Math.max(strokeMost, b.strokeStep());
+        if (process.env.REACH_ROWS)
+          console.log(
+            `${say}: lies ${off.toFixed(1)} mm from the table's answer (${ans.map((v) => v.toFixed(4)).join(", ")}), which is ${ansOff.toFixed(1)} mm from the asked place, at (${shape.p.map((v) => v.toFixed(4)).join(", ")}), the stroke's largest step ${b.strokeStep().toFixed(2)} mm, the largest other ${b.bigStep().mm.toFixed(2)} mm`,
+          );
+        expect(
+          off,
+          `${say}: how far it lies from the table's answer (${ansOff.toFixed(1)} mm from the asked place), mm`,
+        ).toBeLessThanOrEqual(10);
+        expect(shape.kind, `${say}: what it is at rest`).toBe(what);
+        expect(shape.where, `${say}: where it is at rest`).toBe("table");
+        // lying flat on the felt: its middle half its own height over it
+        expect(
+          Math.abs(shape.p[1] - feltY - shape.halfHeight) * 1000,
+          `${say}: its middle over the felt, less half its height, mm`,
+        ).toBeLessThanOrEqual(0.5);
+        expect(
+          b.strokeStep(),
+          `${say}: the largest step of a wrist in the last stroke, mm`,
+        ).toBeLessThanOrEqual(STROKE_STEP_MM);
+        const big = b.bigStep();
+        expect(
+          big.mm,
+          `${say}: the largest other step of a wrist, mm (the ${big.side} wrist at tick ${big.tick}, in it ${big.holds})`,
+        ).toBeLessThanOrEqual(REACH_STEP_MM + 0.01);
+      }
+      console.log(
+        `a far place, MEASURED: ${places.length} rows, the farthest from the table's answer ${offMost.toFixed(1)} mm (an answer ${ansMost.toFixed(1)} mm from the asked place at the most), the stroke's largest step ${strokeMost.toFixed(2)} mm, no other step over ${REACH_STEP_MM.toFixed(2)} mm`,
+      );
+    },
+    LONG,
+  );
+  it(
     "a carry across the other hand (the lead's B1382, 7): a stack and the keys carried by the left hand to a place on the right hand's side, held there, let go and the hand back: no wrist steps over 36.67 mm in any tick",
     () => {
       HOVER.onArm = true;
@@ -36,17 +145,44 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
       const feltY = config.seat.tableHeightM;
       // MEASURED before the round way (src/hands/sources/mouse.ts, roundTo), the largest step of a wrist in these
       // rows, in this order: 169.0, 169.5, 166.9, 322.7 and 122.7 mm
-      const places: [string, number, number][] = [
-        ["stack", 0.44, 0],
-        ["keys", 0.44, 0],
-        ["stack", 0.3, 0.2],
-        ["keys", 0.2, 0.3],
-        ["stack", 0.15, 0.45],
+      // AND WHERE THE THING ENDS (the lead's B1455, 3 d), for the two places no standing thing stands at. MEASURED
+      // before the stroke's line kept clear (mouse.ts, STROKE_TURNS_DEG): the keys sent to (0.44, 0) were let go
+      // 0.25 m over the felt, 0.2 m over the other wrist, into the whiskey bottle, and lay 499.0 mm from the place.
+      // (0.3, 0.2) is 28 mm from the bottle's axis and (0.2, 0.3) 47 mm from his glass's: no end is held there.
+      // NOT HELD on a merge with the table's let-go (next14 + 3b5b7123, MEASURED at 2466fdd5): there (0.44, 0) is
+      // 25 mm from the axis of a man's roll (roll.Donnie.0 at (0.462, -0.012), 54 mm tall) and 86 to 100 mm from
+      // five of his stacks; the keys lie at (0.222, 0.153), 266.5 mm from the place, and from no place on a grid of
+      // 50 mm across the felt does the table's play bring them nearer than 70 mm. The place is not free: its row
+      // waits for the table's freePlaceNear (the lead's B1545, 3).
+      // THE KEYS' ROW AT (0.44, 0) ON THE TABLE'S FREE PLACE (01f7a29e), MEASURED Dec 6, 2026 on a merge with it: the
+      // table answers (0.3970, 0.0404); the stroke is made on the tick after the button's up, from where the keys
+      // are, (-0.0409, 0.3360), on a line 92.7 mm from the whiskey bottle's axis (the two radii 91 mm). The table's
+      // own play ahead and the keys' real way agree: at 1.875 m/s they lie at (0.2395, 0.1467), 0.338 m of the
+      // 0.530 m, and no speed from 0.125 to 3.25 m/s is read farther than 0.342 m (the table lets a thing go with a
+      // share of the hand's speed that keeps it 2 mm off every standing thing: letgo.ts, LET_GO.shares). So the
+      // fault is the line, the hands', not the table's reading. NOT MET: 190.07 mm from the answer.
+      const places: [string, number, number, boolean][] = [
+        ["stack", 0.44, 0, true],
+        ["keys", 0.44, 0, true],
+        ["stack", 0.3, 0.2, false],
+        ["keys", 0.2, 0.3, false],
+        ["stack", 0.15, 0.45, false],
       ];
+      // AND THE OTHER HAND, WHICH IS EMPTY (the lead's B1455, 3 a, b and c). MEASURED before the empty hand kept off
+      // the other wrist across the felt (mouse.ts, aside): an empty wrist stood 1.0939 m high (two empty hands rose
+      // over each other, each tick a little more), the wrists came within 0.1837 m, and the right hand ended 85 mm
+      // over where it had stood. (0.2, 0.3) is his own glass's place: its row is read apart.
+      const APART_M = 0.2;
+      let offMost = 0;
+      let ansMost = 0;
       let emptyTop = 0;
       let nearest = Infinity;
+      let nearestAtHisGlass = Infinity;
+      let endedOffMost = 0;
+      let endedOffAtHisGlass = 0;
+      let glassAtHisGlass = 0;
       for (const side of HAND_SIDES) {
-        for (const [what, px, pz] of places) {
+        for (const [what, px, pz, ends] of places) {
           const b = bench(side);
           const id =
             what === "keys"
@@ -56,9 +192,12 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
           const say = `mouse on the ${side} hand, ${id} in the ${by} hand, across to (${px}, ${pz})`;
           expect(by, `${say}: taken`).toBe("left");
           b.mark();
+          const atHisGlass = px === 0.2 && pz === 0.3;
+          const stood = [...b.world.hands.right.wrist.p] as Vec3;
+          let rowNearest = Infinity;
           const apart = () => {
-            nearest = Math.min(
-              nearest,
+            rowNearest = Math.min(
+              rowNearest,
               dist(b.world.hands.left.wrist.p, b.world.hands.right.wrist.p),
             );
           };
@@ -71,9 +210,18 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             apart();
           }
           b.mouse.push(b.world.tick, { type: "up" });
+          // where the thing first lies still in no hand (as in the far place's rows, above)
+          let rest: Vec3 | null = null;
+          let was = [...tablePort.shape(b.world, id)!.p] as Vec3;
+          let still = 0;
           for (let i = 0; i < 200; i++) {
             b.step(1);
             apart();
+            const now = [...tablePort.shape(b.world, id)!.p] as Vec3;
+            still =
+              b.holder(id) === null && dist(now, was) < 1e-9 ? still + 1 : 0;
+            was = now;
+            if (rest === null && still === 3) rest = now;
           }
           expect(b.holder(id), `${say}: let go`).toBeNull();
           const big = b.bigStep();
@@ -81,6 +229,10 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             big.mm,
             `${say}: the largest step of a wrist, mm (the ${big.side} wrist at tick ${big.tick}, in it ${big.holds})`,
           ).toBeLessThanOrEqual(REACH_STEP_MM + 0.01);
+          expect(
+            b.strokeStep(),
+            `${say}: the largest step of a wrist in the last stroke, mm`,
+          ).toBeLessThanOrEqual(STROKE_STEP_MM);
           // THE STANDING THING MOVES 0 MM (the lead's B1545, 3). MEASURED before the hand rose over what stands
           // where it has laid a thing down (mouse.ts, release): the keys let go at (0.2, 0.3), 47 mm from his
           // glass's axis, and the empty hand, coming away, took the glass 48.8 mm with it.
@@ -93,10 +245,60 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             `${say}: his glass moved with no hand closed on it, mm`,
           ).toBe(0);
           emptyTop = Math.max(emptyTop, b.emptyTop());
+          expect(
+            b.emptyTop(),
+            `${say}: the highest an empty hand's wrist stood, metres`,
+          ).toBeLessThanOrEqual(EMPTY_TOP_M);
+          const endedOff = dist(b.world.hands.right.wrist.p, stood) * 1000;
+          if (process.env.REACH_ROWS)
+            console.log(
+              `${say}: an empty wrist's highest ${b.emptyTop().toFixed(4)} m, the wrists' nearest ${rowNearest.toFixed(4)} m, the right hand ends ${endedOff.toFixed(1)} mm from where it stood`,
+            );
+          if (atHisGlass) {
+            nearestAtHisGlass = Math.min(nearestAtHisGlass, rowNearest);
+            endedOffAtHisGlass = Math.max(endedOffAtHisGlass, endedOff);
+            glassAtHisGlass = Math.max(glassAtHisGlass, b.glassPushedMm());
+          } else {
+            nearest = Math.min(nearest, rowNearest);
+            endedOffMost = Math.max(endedOffMost, endedOff);
+            expect(
+              rowNearest,
+              `${say}: the nearest the two wrists came, metres`,
+            ).toBeGreaterThanOrEqual(APART_M);
+            expect(
+              endedOff,
+              `${say}: the right hand ends this far from where it stood, mm`,
+            ).toBeLessThanOrEqual(2);
+          }
+          if (ends) {
+            expect(rest, `${say}: lies still inside 200 ticks`).not.toBeNull();
+            const at = rest!;
+            // (read from the table's answer, where the hand asked and the table gave a place: the lead's B1603, 5)
+            const ans = b.answer(id) ?? [px, pz];
+            const ansOff = Math.hypot(ans[0] - px, ans[1] - pz) * 1000;
+            const off = Math.hypot(at[0] - ans[0], at[2] - ans[1]) * 1000;
+            ansMost = Math.max(ansMost, ansOff);
+            // (the table's rule that sent it on by a way, if one did: the lead's B1865, 2; the table's 40811bae)
+            const ruleRead = b.world.things.list.find((t) => t.id === id)?.data
+              .letGoRule;
+            const rule = typeof ruleRead === "string" ? ruleRead : "none";
+            if (process.env.REACH_ROWS)
+              console.log(
+                `${say}: first still at (${at.map((v) => v.toFixed(4)).join(", ")}), ${off.toFixed(1)} mm from the table's answer (${ans.map((v) => v.toFixed(4)).join(", ")}), which is ${ansOff.toFixed(1)} mm from the asked place; 200 ticks after the button's up it lies (${tablePort
+                  .shape(b.world, id)!
+                  .p.map((v) => v.toFixed(4))
+                  .join(", ")})`,
+              );
+            offMost = Math.max(offMost, off);
+            expect(
+              off,
+              `${say}: how far it lies from the table's answer (${ansOff.toFixed(1)} mm from the asked place), mm (the table's rule that sent it on: ${rule})`,
+            ).toBeLessThanOrEqual(10);
+          }
         }
       }
       console.log(
-        `a carry across the other hand, MEASURED: ${HAND_SIDES.length * places.length} rows, no wrist step over ${REACH_STEP_MM.toFixed(2)} mm; NOT HELD here: an empty wrist stood as high as ${emptyTop.toFixed(4)} m and the wrists came as near as ${nearest.toFixed(4)} m`,
+        `a carry across the other hand, MEASURED: ${HAND_SIDES.length * places.length} rows, no wrist step over ${REACH_STEP_MM.toFixed(2)} mm, a stack and the keys sent to (0.44, 0) lie ${offMost.toFixed(1)} mm from the table's answer at the most (an answer ${ansMost.toFixed(1)} mm from the asked place at the most); an empty wrist stood as high as ${emptyTop.toFixed(4)} m, the wrists came as near as ${nearest.toFixed(4)} m and the right hand ended ${endedOffMost.toFixed(1)} mm from where it stood at the most; NOT HELD, at his own glass's place (0.2, 0.3): the wrists came as near as ${nearestAtHisGlass.toFixed(4)} m, the right hand ended ${endedOffAtHisGlass.toFixed(1)} mm from where it stood, and his glass, no hand closed on it, moved ${glassAtHisGlass.toFixed(1)} mm`,
       );
     },
     LONG,
@@ -191,6 +393,11 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
         expect(b.holder(card.id), `${say}: let go`).toBeNull();
         expect(still, `${say}: the card lies still`).toBe(6);
         const rest = was;
+        // (on a table whose let-go takes the place the hand names, the lead's B1908, 2 and B1950, 1, the table's
+        // own answer is its free place for the named place, not where a slide would end: the bench asks it on the
+        // tick the place is named)
+        const given = tablePort.letGoTakesPlace ? b.answer(card.id) : null;
+        if (given) told = [given[0], rest[1], given[1]];
         const offMm = Math.hypot(rest[0] - px, rest[2] - pz) * 1000;
         if (process.env.REACH_ROWS)
           console.log(
@@ -527,6 +734,8 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
   // 53.5 mm (the keys), four of them with the thing in the hand; the stroke's most is now the reach's own speed
   // (src/hands/sources/mouse.ts, STROKE) and those rows are held to the same bar.
   const REACH_STEP_MM = (2.2 / hz) * 1000;
+  // (the lead's B1455, 2: the last stroke's own five steps, kept apart in the bench, are 55 mm or under)
+  const STROKE_STEP_MM = 55;
   const EMPTY_TOP_M = 0.9;
   // Each case walks three nights to the first ante (a row is a night of its own), so that a slow machine keeps it
   // inside the limit: 24 rows in 8 cases.
@@ -566,6 +775,10 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
                 big.mm,
                 `${say}: the largest step of a wrist in one tick, mm (the ${big.side} wrist, holding ${big.holds})`,
               ).toBeLessThanOrEqual(REACH_STEP_MM + 0.01);
+              expect(
+                b.strokeStep(),
+                `${say}: the largest step of a wrist in the last stroke, mm`,
+              ).toBeLessThanOrEqual(STROKE_STEP_MM);
               expect(
                 b.emptyTop(),
                 `${say}: the highest an empty hand's wrist stood, metres`,

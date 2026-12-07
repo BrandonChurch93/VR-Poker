@@ -104,51 +104,102 @@ const thumbFreeAngles = (curl: number) => {
 };
 
 /** Per-joint flex angles (rad) [MCP, PIP, DIP] for finger 1..4 at `curl`. Zero-sum for index in mid-curl so total bend, open hand, and fist are unchanged. */
-export const fingerJointAngles = (finger: number, curl: number): [number, number, number] => {
-  if (finger !== 1) return [curl * HAND.bend[0], curl * HAND.bend[1], curl * HAND.bend[2]];
-  const w = smoothstep01((curl - 0.15) / 0.3) * (1 - smoothstep01((curl - 0.75) / 0.1));
-  return [
-    curl * (HAND.bend[0] + w * HAND.indexPinchBendDelta[0]),
-    curl * (HAND.bend[1] + w * HAND.indexPinchBendDelta[1]),
-    curl * (HAND.bend[2] + w * HAND.indexPinchBendDelta[2]),
-  ];
+export const fingerJointAngles = (finger: number, curl: number, out?: [number, number, number]): [number, number, number] => {
+  const w = finger !== 1 ? 0 : smoothstep01((curl - 0.15) / 0.3) * (1 - smoothstep01((curl - 0.75) / 0.1));
+  const a = finger !== 1 ? curl * HAND.bend[0] : curl * (HAND.bend[0] + w * HAND.indexPinchBendDelta[0]);
+  const b = finger !== 1 ? curl * HAND.bend[1] : curl * (HAND.bend[1] + w * HAND.indexPinchBendDelta[1]);
+  const c = finger !== 1 ? curl * HAND.bend[2] : curl * (HAND.bend[2] + w * HAND.indexPinchBendDelta[2]);
+  if (!out) return [a, b, c];
+  out[0] = a;
+  out[1] = b;
+  out[2] = c;
+  return out;
 };
 
+// KEPT ARRAYS (the lead's B2023, 3). fingerChain and thumbChain took 63 and 58 new arrays a call (MEASURED by
+// tests/hands.makers-alloc before this stood here), nearly all of them the steps of their own sums. Those steps are
+// now written into the arrays below, which are made once. A caller may hand in four points of its own as the last
+// thing, and then the call makes no array; handed none, it makes its answer's five (the four points and their row),
+// which are the caller's own as before. The sums are the same sums in the same order: every number is the same bit
+// for bit. Nothing here calls itself, so one set of kept arrays serves.
+const AXIS_BEND: Vec3 = [-1, 0, 0];
+const AXIS_SPREAD: Record<HandSide, Vec3> = { left: [0, THUMB_SIDE("left"), 0], right: [0, THUMB_SIDE("right"), 0] };
+const K_SPREAD: Quat = [0, 0, 0, 1];
+const K_BEND: Quat = [0, 0, 0, 1];
+const K_TURN: Quat = [0, 0, 0, 1];
+const K_Q1: Quat = [0, 0, 0, 1];
+const K_Q2: Quat = [0, 0, 0, 1];
+const K_Q3: Quat = [0, 0, 0, 1];
+const K_BONE: Vec3 = [0, 0, 0];
+const K_ANGLES: [number, number, number] = [0, 0, 0];
+const fourPoints = (): Vec3[] => [
+  [0, 0, 0],
+  [0, 0, 0],
+  [0, 0, 0],
+  [0, 0, 0],
+];
+/** The kept points of the readers below, which use a chain at once and keep nothing of it. */
+const K_THUMB = fourPoints();
+const K_FINGER = fourPoints();
+const K_CLEAR_THUMB = fourPoints();
+const K_CLEAR_FINGER = fourPoints();
+
 /** The four points of a finger (index 1 to little 4) in the hand's frame: knuckle, two joints, tip. */
-export const fingerChain = (side: HandSide, finger: number, curl: number): Vec3[] => {
+export const fingerChain = (side: HandSide, finger: number, curl: number, out?: Vec3[]): Vec3[] => {
   const t = THUMB_SIDE(side);
   const i = finger - 1;
   const b = HAND.bones[i];
-  const knuckle: Vec3 = [t * HAND.knuckleX[i], 0, HAND.knuckleZ];
-  const qAdd = qAxis([0, t, 0], fingerAdductAngle(finger, curl));
-  const seg = (a: number, length: number): Vec3 => rot(qAxis([-1, 0, 0], a), rot(qAdd, [0, 0, -length]));
-  const [j1a, j2a, j3a] = fingerJointAngles(finger, curl);
-  const a1 = j1a;
-  const a2 = a1 + j2a;
-  const a3 = a2 + j3a;
-  const j1 = add(knuckle, seg(a1, b[0]));
-  const j2 = add(j1, seg(a2, b[1]));
-  return [knuckle, j1, j2, add(j2, seg(a3, b[2]))];
+  const o = out ?? fourPoints();
+  qAxis(AXIS_SPREAD[side], fingerAdductAngle(finger, curl), K_SPREAD);
+  fingerJointAngles(finger, curl, K_ANGLES);
+  let angle = 0;
+  o[0][0] = t * HAND.knuckleX[i];
+  o[0][1] = 0;
+  o[0][2] = HAND.knuckleZ;
+  for (let k = 0; k < 3; k++) {
+    // the bone of this joint: straight out along -z, spread at the knuckle, then bent by all the joints up to here
+    angle = k === 0 ? K_ANGLES[0] : angle + K_ANGLES[k];
+    K_BONE[0] = 0;
+    K_BONE[1] = 0;
+    K_BONE[2] = -b[k];
+    rot(K_SPREAD, K_BONE, K_BONE);
+    rot(qAxis(AXIS_BEND, angle, K_BEND), K_BONE, K_BONE);
+    o[k + 1][0] = o[k][0] + K_BONE[0];
+    o[k + 1][1] = o[k][1] + K_BONE[1];
+    o[k + 1][2] = o[k][2] + K_BONE[2];
+  }
+  return o;
 };
 
-const thumbFrame = (side: HandSide) => {
+const makeThumbFrame = (side: HandSide) => {
   const t = THUMB_SIDE(side);
   const d0 = norm([t * HAND.thumbStraight[0], HAND.thumbStraight[1], HAND.thumbStraight[2]]);
   const raw: Vec3 = [t * HAND.thumbClose[0], HAND.thumbClose[1], HAND.thumbClose[2]];
   const d1 = norm(sub(raw, scale(d0, dot(raw, d0))));
   return { d0, d1, base: [t * HAND.thumbBase[0], HAND.thumbBase[1], HAND.thumbBase[2]] as Vec3 };
 };
+/** The thumb's own frame of each hand: made once from HAND, which never changes, and never handed out. */
+const THUMB_FRAME = { left: makeThumbFrame("left"), right: makeThumbFrame("right") };
 /** The four points of the thumb in the hand's frame: base, two joints, tip. */
-export const thumbChain = (side: HandSide, curl: number, around = 0): Vec3[] => {
-  const t = THUMB_SIDE(side);
-  const { d0, base } = thumbFrame(side);
+export const thumbChain = (side: HandSide, curl: number, around = 0, out?: Vec3[]): Vec3[] => {
+  const { d0, base } = THUMB_FRAME[side];
+  const spread = AXIS_SPREAD[side];
   const a = thumbJointAngles(curl, around);
-  const q1 = qMul(qAxis([-1, 0, 0], a.cmcX), qAxis([0, t, 0], a.cmcY));
-  const q2 = qMul(qMul(qAxis([-1, 0, 0], a.mcpX), qAxis([0, t, 0], a.mcpY)), q1);
-  const q3 = qMul(qMul(qAxis([-1, 0, 0], a.ipX), qAxis([0, t, 0], a.ipY)), q2);
-  const j1 = add(base, scale(rot(q1, d0), HAND.thumbBones[0]));
-  const j2 = add(j1, scale(rot(q2, d0), HAND.thumbBones[1]));
-  return [base, j1, j2, add(j2, scale(rot(q3, d0), HAND.thumbBones[2]))];
+  const o = out ?? fourPoints();
+  qMul(qAxis(AXIS_BEND, a.cmcX, K_BEND), qAxis(spread, a.cmcY, K_SPREAD), K_Q1);
+  qMul(qMul(qAxis(AXIS_BEND, a.mcpX, K_BEND), qAxis(spread, a.mcpY, K_SPREAD), K_TURN), K_Q1, K_Q2);
+  qMul(qMul(qAxis(AXIS_BEND, a.ipX, K_BEND), qAxis(spread, a.ipY, K_SPREAD), K_TURN), K_Q2, K_Q3);
+  o[0][0] = base[0];
+  o[0][1] = base[1];
+  o[0][2] = base[2];
+  for (let k = 0; k < 3; k++) {
+    rot(k === 0 ? K_Q1 : k === 1 ? K_Q2 : K_Q3, d0, K_BONE);
+    const bone = HAND.thumbBones[k];
+    o[k + 1][0] = o[k][0] + K_BONE[0] * bone;
+    o[k + 1][1] = o[k][1] + K_BONE[1] * bone;
+    o[k + 1][2] = o[k][2] + K_BONE[2] * bone;
+  }
+  return o;
 };
 
 /** The curls of thumb and index at which their pads meet at one spot (gap >= 2 * tipRadius) with an open O-ring behind them. */
@@ -190,7 +241,12 @@ export const shownCurls = (pinch: number, curl: FiveFingers): FiveFingers => {
   let tc = clamp01(c0 + (PINCH.thumb - c0) * p);
   let ic = clamp01(c1 + (PINCH.index - c1) * p);
   const minGap = 2 * HAND.tipRadius;
-  const clear = (x: number) => dist(thumbChain("right", tc)[3], fingerChain("right", 1, x)[3]) >= minGap;
+  // (the two tips' distance in numbers, as dist gives it, and both chains in kept arrays: this is asked every tick)
+  const clear = (x: number) => {
+    const th = thumbChain("right", tc, 0, K_CLEAR_THUMB)[3];
+    const ix = fingerChain("right", 1, x, K_CLEAR_FINGER)[3];
+    return Math.hypot(th[0] - ix[0], th[1] - ix[1], th[2] - ix[2]) >= minGap;
+  };
   if (!clear(ic)) {
     // The index goes to the nearest curl at which the two pads stand clear (>= 2 * tipRadius), tucked further or opened
     // again, whichever is the smaller move: a hand that closes from a pinch into a fist tucks its index ahead of the
@@ -231,15 +287,21 @@ export interface HandPoints {
   palmPoint: Vec3;
 }
 /** The pinch point and the middle of the palm in the hand's frame. */
-export const pinchPointLocal = (side: HandSide): Vec3 => scale(add(thumbChain(side, PINCH.thumb)[3], fingerChain(side, 1, PINCH.index)[3]), 0.5);
+const makePinchPoint = (side: HandSide): Vec3 => scale(add(thumbChain(side, PINCH.thumb)[3], fingerChain(side, 1, PINCH.index)[3]), 0.5);
+/** Made once for each hand from HAND and PINCH, which never change; each asker gets an array of his own. */
+const PINCH_POINT = { left: makePinchPoint("left"), right: makePinchPoint("right") };
+export const pinchPointLocal = (side: HandSide): Vec3 => {
+  const p = PINCH_POINT[side];
+  return [p[0], p[1], p[2]];
+};
 export const palmPointLocal = (side: HandSide): Vec3 => [THUMB_SIDE(side) * -0.003, -0.028, -0.056];
 
 export const handPoints = (side: HandSide, wrist: Pose, pinch: number, curl: FiveFingers, around = 0): HandPoints => {
   const c = shownCurls(pinch, curl);
-  const tips = [toRoom(wrist, thumbChain(side, c[0], around)[3])];
+  const tips = [toRoom(wrist, thumbChain(side, c[0], around, K_THUMB)[3])];
   const knuckles: Vec3[] = [];
   for (let f = 1; f <= 4; f++) {
-    const chain = fingerChain(side, f, c[f]);
+    const chain = fingerChain(side, f, c[f], K_FINGER);
     tips.push(toRoom(wrist, chain[3]));
     knuckles.push(toRoom(wrist, chain[0]));
   }
@@ -300,14 +362,14 @@ export const jointsOf = (side: HandSide, wrist: Pose, pinch: number, curl: FiveF
     out.push(p[0], p[1], p[2], q[0], q[1], q[2], q[3]);
   };
   put([0, 0, 0], null);
-  const th = thumbChain(side, c[0], around);
+  const th = thumbChain(side, c[0], around, K_THUMB);
   put(th[0], th[1]);
   put(th[1], th[2]);
   put(th[2], th[3]);
   put(th[3], add(th[3], sub(th[3], th[2])));
   const t = THUMB_SIDE(side);
   for (let f = 1; f <= 4; f++) {
-    const ch = fingerChain(side, f, c[f]);
+    const ch = fingerChain(side, f, c[f], K_FINGER);
     const meta: Vec3 = [t * HAND.knuckleX[f - 1] * 0.6, 0, HAND.metacarpalZ];
     put(meta, ch[0]);
     put(ch[0], ch[1]);
