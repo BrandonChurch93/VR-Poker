@@ -14,8 +14,9 @@ import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Quat, type Thing, type ThingsSlice } from "../src/core/world";
 import {
   HOME_WAY, LANDING, LET_GO, OFF_THE_CARD, RANKING_PLACE_NEAR_M, REST_CLEAR_M, ROUND_OUT, TABLE, footprintOf, gapBetween, grabbable, halfOf, hasKind, hold, layAt, makeThing, qAxis, qLying, qMul,
-  release, shapeAt, kindOf, system, thingById, wake, yawOf,
+  release, shapeAt, isPastLineOf, kindOf, system, thingById, wake, yawOf,
 } from "../src/scenes/table";
+import type { SeatName } from "../src/game/events";
 
 const clock = clockNumbers();
 const HOME: [number, number] = [0, 0.17];
@@ -326,7 +327,7 @@ describe("no thing comes to lie on the ranking card or under it (things.ts, B123
     ids.push(first((t) => t.kind === "stack" && t.owner === "You", "a stack of the player's"));
     ids.push(first((t) => t.kind === "whiskey_bottle", "the bottle"));
     let cases = 0;
-    const worst = { ticks: 0, stepMm: 0, gapMm: Infinity, what: "" };
+    const worst = { ticks: 0, stepMm: 0, gapMm: Infinity, mostMm: 0, nearMm: 0, what: "" };
     for (const id of ids) {
       const t = thingById(things, id)!;
       expect(t, id).toBeDefined();
@@ -340,12 +341,19 @@ describe("no thing comes to lie on the ranking card or under it (things.ts, B123
         expect(t.asleep, `${label}: at rest within 900 ticks`).toBe(true);
         const gapMm = gapBetween(footprintOf(card), footprintOf(t)) * 1000;
         expect(gapMm, `${label}: the gap to the card`).toBeGreaterThanOrEqual(CLEAR_MM);
+        // A die and a playing card go by the nearest way off and keep the rest gap from the nearer of the two
+        // cards and no more (the lead's B1439, 1; B1461, 5). (The glass, the keys and the house card go to their
+        // own places; a standing thing goes on past what stands in its way.)
+        const nearMm = Math.min(gapMm, gapBetween(footprintOf(thingById(things, "house_card")!), footprintOf(t)) * 1000);
+        if (id === "dice.0" || id === "card.put") expect(nearMm, `${label}: the gap to the nearer of the two cards`).toBeLessThanOrEqual(CLEAR_MM + 0.01);
+        if (id !== "house_card") worst.nearMm = Math.max(worst.nearMm, nearMm);
         expect(stepMm, `${label}: its longest step in a tick`).toBeLessThan(60);
         expect(JSON.stringify([card.p, card.q]), `${label}: the card`).toBe(was);
         expect(card.asleep, `${label}: the card sleeps`).toBe(true);
         if (ticks > worst.ticks) { worst.ticks = ticks; worst.what = label; }
         worst.stepMm = Math.max(worst.stepMm, stepMm);
         worst.gapMm = Math.min(worst.gapMm, gapMm);
+        worst.mostMm = Math.max(worst.mostMm, gapMm);
         cases++;
       }
       expect([t.where, t.heldBy, t.asleep], `${id} when its five are done`).toEqual(["table", null, true]);
@@ -354,7 +362,7 @@ describe("no thing comes to lie on the ranking card or under it (things.ts, B123
       t.data = JSON.parse(own.data);
     }
     expect(cases).toBe(40);
-    console.log(`${cases} put-downs of ${ids.length} things on the card: at rest in at most ${worst.ticks} ticks (${worst.what}); the longest step in a tick ${worst.stepMm.toFixed(1)} mm; the least gap to the card ${worst.gapMm.toFixed(2)} mm`);
+    console.log(`${cases} put-downs of ${ids.length} things on the card: at rest in at most ${worst.ticks} ticks (${worst.what}); the longest step in a tick ${worst.stepMm.toFixed(1)} mm; the gap to the card ${worst.gapMm.toFixed(2)} to ${worst.mostMm.toFixed(2)} mm`);
   });
   // What this case does NOT hold, and why (MEASURED, and the same on the code before this rule, b4ec332b): the
   // card that falls beside a pile lands on the felt with a part of it under the pile's lowest stack; that stack
@@ -498,7 +506,13 @@ describe("no thing comes to lie on the ranking card or under it (things.ts, B123
 // the card taken off as its rim reaches the edge). Bar, for a row of your own: after a shove no thing moves more
 // than 5 mm against the shove's direction." Before (the packer's numbers, on the ashtray at 0.73 m/s): 42 mm on
 // to the card in 5 ticks, then slid back 40 mm in 8 ticks.
-describe("a thing shoved toward the ranking card stops at its edge and does not come back (things.ts, B1342 3)", () => {
+/**
+ * The lead's B1396 (2) and (3), Dec 6, 2026: "what lies low (a card, a bill, the house card, the ranking card)
+ * is ridden over; no thing ends at rest on it or under it. B1342 (3)'s stop at the ranking card's edge is
+ * withdrawn." The two rows that held the stop at the edge are these two, changed by that ruling: the same
+ * shoves, each read against the same shove in a world with no ranking card.
+ */
+describe("a thing shoved at the ranking card rides over it and lies where it would with no card; the card shoved stops at what lies beside it (things.ts, B1396 3, B1342 3)", () => {
   const SPEEDS = [0.4, 0.73, 1.5, 3];
   const BACK_BAR_MM = 5;
   /** One shove, read tick by tick to its rest: the most any thing went back against the shove, and how the shoved thing lies. */
@@ -545,66 +559,187 @@ describe("a thing shoved toward the ranking card stops at its edge and does not 
     return { backMm, gapMm, wentMm, ticks, met };
   };
 
-  it("the things that lie beside the card, shoved at it as they lie: the ashtray, a die, the house card", () => {
-    const rows: string[] = [];
-    for (const [id, dir] of [["ashtray", [1, 0]], ["dice.0", [-1, 0]], ["house_card", [0, -1]]] as [string, [number, number]][]) {
-      for (const speed of SPEEDS) {
-        const made = makeWorld();
-        const t = thingById(made.things, id)!;
-        expect(t, id).toBeDefined();
-        const card = thingById(made.things, "ranking_card")!;
-        const others = placesOf(made.things, [t]);
-        const startGapMm = gapBetween(footprintOf(t), footprintOf(card)) * 1000;
-        const read = shove(made, t, dir, speed, `${id} shoved at ${speed} m/s`);
-        expect(movedOf(made.things, others, [t]), `${id} shoved at ${speed} m/s: nothing else is moved, the card least of all`).toEqual([]);
-        // It went to the card's edge and no farther: what it went is the gap it had, less the rule's 3 mm.
-        expect(read.wentMm, `${id} shoved at ${speed} m/s: how far it went, mm`).toBeLessThanOrEqual(startGapMm - CLEAR_MM + 1e-3);
-        rows.push(`${id} at ${speed} m/s: went ${read.wentMm.toFixed(1)} mm of a ${startGapMm.toFixed(1)} mm gap, back ${read.backMm.toFixed(2)} mm, at rest ${read.gapMm.toFixed(2)} mm from the card, ${read.ticks} ticks`);
+  const CARD_MM = kindOf("ranking_card").size[1] * 1000;
+  type Flat = [number, number];
+  /** The gap seen from above between an outline and the nearer of the two cards' outlines; 0 when it is over one. */
+  const gapTo = (poly: Flat[], cards: Flat[][]): number => Math.min(...cards.map((c) => gapBetween(poly, c)));
+  /** What is in the way of the thing `o`, going from `from` along `head` for `far` m: a standing thing's id, "the felt's edge", or "". */
+  const aheadOf = (things: ThingsSlice, o: Thing, from: Flat, head: Flat, far: number): string => {
+    const wide = (t: Thing): number => Math.max(...footprintOf(t).map((p) => Math.hypot(p[0] - t.p[0], p[1] - t.p[2])));
+    // A flat thing is stopped by no standing thing (things.ts, pushApart); the felt's edge stops every thing.
+    for (const g of kindOf(o.kind).flat ? [] : things.list) {
+      if (g === o || !hasKind(g.kind) || kindOf(g.kind).flat || g.where !== "table" || g.heldBy !== null) continue;
+      const along = (g.p[0] - from[0]) * head[0] + (g.p[2] - from[1]) * head[1];
+      const aside = Math.abs((g.p[0] - from[0]) * head[1] - (g.p[2] - from[1]) * head[0]);
+      if (along > 0 && along < far + wide(o) + wide(g) && aside <= wide(o) + wide(g) + OFF_THE_CARD.clearM) return g.id;
+    }
+    return Math.hypot(from[0] + head[0] * far, from[1] + head[1] * far) + wide(o) > TABLE.feltRadius ? "the felt's edge" : "";
+  };
+  /** The first place of the thing `o`, from `from` along `head`, where its outline is `clearMm` from both cards'; by 0.25 mm steps, then halved. */
+  const placeAlong = (o: Thing, cards: Flat[][], from: Flat, head: Flat, clearMm: number): Flat => {
+    const own = footprintOf(o);
+    const gapAt = (m: number): number => gapTo(own.map((p): Flat => [p[0] - o.p[0] + from[0] + head[0] * m, p[1] - o.p[2] + from[1] + head[1] * m]), cards) * 1000;
+    let hi = 0;
+    while (gapAt(hi) < clearMm && hi < 0.6) hi += 0.00025;
+    let lo = Math.max(0, hi - 0.00025);
+    for (let k = 0; k < 20; k++) {
+      const mid = (lo + hi) / 2;
+      if (gapAt(mid) >= clearMm) hi = mid;
+      else lo = mid;
+    }
+    return [from[0] + head[0] * hi, from[1] + head[1] * hi];
+  };
+  /**
+   * One shove in two worlds that are the same but for the ranking card and the house card, stepped together
+   * to their rest. `set` gives the thing to shove in a world. Read on every tick, for every thing whose place
+   * seen from above is the same in both worlds, while its outline is over a card: how far it is under the
+   * card's top (it sinks), and how far its height is from its height with no card (it jumps). Read at rest,
+   * for every thing: how far it lies from where it lies with no card; when that place is on a card (b), that
+   * it lies 5.0 mm clear of both on its side of the line, on along its heading or back along it (B1461, 3),
+   * or, where neither is free, at the nearest free place with the rest gap (B1461, 4).
+   */
+  const two = (set: (made: Made) => Thing, dir: [number, number], speed: number, label: string) => {
+    const A = makeWorld();
+    const B = makeWorld();
+    for (const id of ["ranking_card", "house_card"]) B.things.list.splice(B.things.list.indexOf(thingById(B.things, id)!), 1);
+    const a = set(A);
+    const b = set(B);
+    const cards = ["ranking_card", "house_card"].map((id) => thingById(A.things, id)!);
+    const cardsWas = JSON.stringify(cards.map((c) => [c.p, c.q]));
+    const polys = cards.map((c) => footprintOf(c));
+    for (const t of [a, b]) { t.v = [dir[0] * speed, 0, dir[1] * speed]; wake(t); }
+    const pairs = A.things.list.filter((o) => !cards.includes(o) && hasKind(o.kind)).map((o) => [o, thingById(B.things, o.id)!] as const);
+    const heading = new Map<string, Flat>();
+    let sinkMm = 0;
+    let jumpMm = 0;
+    let jumpWho = "";
+    let ticks = 0;
+    for (; ticks < 400; ticks++) {
+      const was = pairs.map(([, o]) => [o.p[0], o.p[2]]);
+      A.step();
+      B.step();
+      pairs.forEach(([o, n], i) => {
+        const far = Math.hypot(n.p[0] - was[i]![0]!, n.p[2] - was[i]![1]!);
+        if (far > 1e-6) heading.set(o.id, [(n.p[0] - was[i]![0]!) / far, (n.p[2] - was[i]![1]!) / far]);
+        if (Math.hypot(o.p[0] - n.p[0], o.p[2] - n.p[2]) > 1e-9) return;
+        if (Math.abs(o.p[0] - HOME[0]) > 0.4 || Math.abs(o.p[2] - HOME[1]) > 0.4) return;
+        const poly = footprintOf(o);
+        cards.forEach((card, k) => {
+          if (gapBetween(poly, polys[k]!) !== 0) return;
+          sinkMm = Math.max(sinkMm, (card.p[1] + halfOf(card) - (o.p[1] - halfOf(o))) * 1000);
+          if (Math.abs(o.p[1] - n.p[1]) * 1000 > jumpMm) { jumpMm = Math.abs(o.p[1] - n.p[1]) * 1000; jumpWho = `${o.id} at tick ${ticks}`; }
+        });
+      });
+      if (ticks > 2 && pairs.every(([o, n]) => (o.asleep || o.heldBy !== null) && (n.asleep || n.heldBy !== null))) break;
+    }
+    expect(ticks, `${label}: both worlds at rest within 400 ticks`).toBeLessThan(400);
+    expect(JSON.stringify(cards.map((c) => [c.p, c.q])), `${label}: neither card is moved`).toBe(cardsWas);
+    expect(sinkMm, `${label}: the most a thing over a card was under the card's top, mm`).toBeLessThanOrEqual(1e-3);
+    expect(jumpMm, `${label}: the most the height of a thing over a card (${jumpWho}) was from its height with no card, mm`).toBeLessThanOrEqual(1 + 1e-3);
+    let apartMm = 0;
+    let wentOn = 0;
+    let goneBack = 0;
+    let turned = 0;
+    let onCard = 0;
+    for (const [o, n] of pairs) {
+      if (o.where !== "table" || n.where !== "table") continue;
+      const mm = Math.hypot(o.p[0] - n.p[0], o.p[2] - n.p[2]) * 1000;
+      const gapMm = gapTo(footprintOf(o), polys) * 1000;
+      if (gapMm === 0) onCard++;
+      if (gapTo(footprintOf(n), polys) === 0) {
+        // (b): with no card it ends on a card's place.
+        wentOn++;
+        const seat = (o.owner ?? "You") as SeatName;
+        const side = isPastLineOf(seat, [n.p[0], n.p[2]]);
+        expect(isPastLineOf(seat, [o.p[0], o.p[2]]), `${label}: ${o.id} is on the side of ${seat}'s line where it lies with no card (past it: ${side})`).toBe(side);
+        const head = heading.get(o.id) ?? [0, 0];
+        const from: Flat = [n.p[0], n.p[2]];
+        const on = placeAlong(o, polys, from, head, OFF_THE_CARD.headClearM * 1000);
+        const back = placeAlong(o, polys, from, [-head[0], -head[1]], OFF_THE_CARD.headClearM * 1000);
+        // `free` reads what stands ahead roughly and wide (aheadOf): where it says free the way is free.
+        const free = (to: Flat, way: Flat) => isPastLineOf(seat, to) === side && aheadOf(A.things, o, from, way, Math.hypot(to[0] - from[0], to[1] - from[1])) === "";
+        const at = (to: Flat) => isPastLineOf(seat, to) === side && Math.hypot(o.p[0] - to[0], o.p[2] - to[1]) * 1000 <= 0.05;
+        // Of the two that keep its side, the nearer to its place with no card (the lead's B1480, 2).
+        const farOf = (to: Flat) => Math.hypot(to[0] - from[0], to[1] - from[1]);
+        if (at(on)) {
+          // On along its heading, to the first place 5.0 mm clear of both cards.
+          expect(farOf(on) <= farOf(back) + 1e-6 || !free(back, [-head[0], -head[1]]), `${label}: ${o.id} went on along its heading ${(farOf(on) * 1000).toFixed(1)} mm; back along it a free place on its side lies nearer, ${(farOf(back) * 1000).toFixed(1)} mm`).toBe(true);
+        } else if (at(back)) {
+          goneBack++;
+          expect(farOf(back) <= farOf(on) + 1e-6 || !free(on, head), `${label}: ${o.id} went back along its heading ${(farOf(back) * 1000).toFixed(1)} mm; on along it a free place on its side lies nearer, ${(farOf(on) * 1000).toFixed(1)} mm`).toBe(true);
+        } else {
+          // Neither keeps its side or is free: the nearest free place on its side, with the rest gap.
+          turned++;
+          expect(free(on, head) || free(back, [-head[0], -head[1]]), `${label}: ${o.id} turned from its heading: a way along it is free and keeps its side`).toBe(false);
+          expect(gapMm, `${label}: ${o.id}, turned from its heading: its gap to the nearer card, mm`).toBeGreaterThanOrEqual(CLEAR_MM);
+        }
+      } else {
+        apartMm = Math.max(apartMm, mm);
+        expect(mm, `${label}: ${o.id} lies this far from where it lies with no card, mm`).toBeLessThanOrEqual(1);
       }
     }
-    console.log(`MEASURED things beside the ranking card shoved at it:\n${rows.join("\n")}`);
+    expect(onCard, `${label}: things at rest over a card`).toBe(0);
+    return { apartMm, wentOn, goneBack, turned, sinkMm, jumpMm, ticks, wentMm: Math.hypot(a.p[0] - b.p[0], a.p[2] - b.p[2]) * 1000 };
+  };
+
+  it("the things that lie beside the card, shoved at it as they lie: the ashtray and a die", () => {
+    const rows: string[] = [];
+    for (const [id, dir] of [["ashtray", [1, 0]], ["dice.0", [-1, 0]]] as [string, [number, number]][]) {
+      for (const speed of SPEEDS) {
+        const read = two((made) => {
+          const t = thingById(made.things, id)!;
+          expect(t, id).toBeDefined();
+          return t;
+        }, dir, speed, `${id} shoved at ${speed} m/s`);
+        rows.push(`${id} at ${speed} m/s: ${read.wentOn} thing(s) would have ended on a card's place (${read.goneBack} of them went back along the heading, ${read.turned} turned from it), the shoved thing ${read.wentMm.toFixed(1)} mm from its place with no card; the others at most ${read.apartMm.toFixed(3)} mm; under the card's top ${read.sinkMm.toFixed(3)} mm, raised ${read.jumpMm.toFixed(2)} mm; ${read.ticks} ticks`);
+      }
+    }
+    console.log(`MEASURED things beside the ranking card shoved at it, each against the same shove with no card:\n${rows.join("\n")}`);
   });
 
   it("seven kinds of thing put on the free felt 50 mm from the card's far side and shoved at it, straight and 35 degrees aslant", () => {
     const kinds: [string, Quat][] = [["glass", [0, 0, 0, 1]], ["ashtray", [0, 0, 0, 1]], ["roll", [0, 0, 0, 1]], ["lighter", [0, 0, 0, 1]], ["die", [0, 0, 0, 1]], ["keys", [0, 0, 0, 1]], ["card", qLying(0)]];
     let cases = 0;
-    let atTheEdge = 0;
-    let metAnother = 0;
-    const worst = { backMm: 0, gapMm: Infinity, what: "" };
+    let wentOn = 0;
+    let turned = 0;
+    let goneBack = 0;
+    let rodeOver = 0;
+    const worst = { apartMm: 0, sinkMm: 0, jumpMm: 0, what: "" };
     for (const [kind, q] of kinds) {
       for (const dx of [-0.04, 0, 0.04]) {
         for (const slant of [0, 35]) {
           for (const speed of SPEEDS) {
-            const made = makeWorld();
-            const { things } = made;
-            const card = thingById(things, "ranking_card")!;
-            const t = makeThing(things, kind, [0, 0, 0], { id: `${kind}.shoved` });
-            // The card's far side (toward the pot) is its side at z = 0.17 - 0.0525; the thing's own reach is read from its outline.
-            layAt(things, t, HOME[0] + dx, 0, q);
-            const reach = Math.max(...footprintOf(t).map((p) => p[1] - t.p[2]));
-            layAt(things, t, HOME[0] + dx, HOME[1] - kindOf("ranking_card").size[0] / 2 - reach - 0.05, q);
-            for (let i = 0; i < 5; i++) made.step();
             const label = `a ${kind} 50 mm from the card's far side, ${dx} m along it, shoved ${slant} degrees aslant at ${speed} m/s`;
-            expect(leastGap(things, t).mm, `${label}: it starts on free felt, its gap to the nearest thing, mm`).toBeGreaterThan(40);
-            const others = placesOf(things, [t]);
             const dir: [number, number] = [Math.sin(deg(slant)), Math.cos(deg(slant))];
-            const read = shove(made, t, dir, speed, label);
-            expect(movedOf(things, others, [t]).includes("ranking_card"), `${label}: the card is not moved`).toBe(false);
-            if (read.gapMm < CLEAR_MM + 0.5) atTheEdge++;
-            if (read.met !== "") metAnother++;
-            if (read.backMm > worst.backMm) { worst.backMm = read.backMm; worst.what = label; }
-            worst.gapMm = Math.min(worst.gapMm, read.gapMm);
+            const read = two((made) => {
+              const { things } = made;
+              const t = makeThing(things, kind, [0, 0, 0], { id: `${kind}.shoved` });
+              // The card's far side (toward the pot) is its side at z = 0.17 - 0.0525; the thing's own reach is read from its outline.
+              layAt(things, t, HOME[0] + dx, 0, q);
+              const reach = Math.max(...footprintOf(t).map((p) => p[1] - t.p[2]));
+              layAt(things, t, HOME[0] + dx, HOME[1] - kindOf("ranking_card").size[0] / 2 - reach - 0.05, q);
+              for (let i = 0; i < 5; i++) made.step();
+              expect(leastGap(things, t).mm, `${label}: it starts on free felt, its gap to the nearest thing, mm`).toBeGreaterThan(40);
+              return t;
+            }, dir, speed, label);
+            wentOn += read.wentOn;
+            turned += read.turned;
+            goneBack += read.goneBack;
+            if (read.jumpMm > 0.5) rodeOver++;
+            if (read.apartMm > worst.apartMm) { worst.apartMm = read.apartMm; worst.what = label; }
+            worst.sinkMm = Math.max(worst.sinkMm, read.sinkMm);
+            worst.jumpMm = Math.max(worst.jumpMm, read.jumpMm);
             cases++;
           }
         }
       }
     }
     expect(cases).toBe(kinds.length * 3 * 2 * SPEEDS.length);
-    expect(atTheEdge, "shoves that ended at the card's edge").toBeGreaterThan(cases / 3);
-    console.log(`MEASURED ${cases} shoves at the ranking card from the free felt: ${atTheEdge} ended at its edge, ${metAnother} slid on past it and ran against another thing (their way back from that tick is the solver's bounce, not read); the most any thing went back ${worst.backMm.toFixed(2)} mm (${worst.what}); the least gap to the card at rest ${worst.gapMm.toFixed(2)} mm`);
+    expect(rodeOver, "shoves in which a thing rode over the card").toBeGreaterThan(cases / 3);
+    console.log(`MEASURED ${cases} shoves at the ranking card from the free felt, each against the same shove with no card: in ${rodeOver} a thing rode over the card; ${wentOn} thing(s) would have ended on a card's place: ${wentOn - goneBack - turned} went on along their heading to ${OFF_THE_CARD.headClearM * 1000} mm clear of both cards, ${goneBack} back along it (on would not keep their side of the line, or a thing stands there), ${turned} turned from it (the nearest free way on their side, ${CLEAR_MM} mm or more clear); every other thing lies within ${worst.apartMm.toFixed(3)} mm of its place with no card (${worst.what}); the most under the card's top ${worst.sinkMm.toFixed(3)} mm, the most raised ${worst.jumpMm.toFixed(2)} mm`);
   });
 
-  it("the ranking card itself shoved at what lies beside it: toward the dice, the ashtray, the house card and the free felt", () => {
+  it("the ranking card itself shoved at what lies beside it: toward the dice, the ashtray, the house card and the free felt; the house card shoved at the ranking card", () => {
     const rows: string[] = [];
     for (const [toward, dir] of [["the dice", [1, 0]], ["the ashtray", [-1, 0]], ["the house card", [0, 1]], ["the free felt", [0, -1]]] as [string, [number, number]][]) {
       for (const speed of SPEEDS) {
@@ -616,6 +751,15 @@ describe("a thing shoved toward the ranking card stops at its edge and does not 
         rows.push(`toward ${toward} at ${speed} m/s: went ${read.wentMm.toFixed(1)} mm, back ${read.backMm.toFixed(2)} mm, at rest ${read.gapMm.toFixed(2)} mm from the nearest thing, ${read.ticks} ticks`);
       }
     }
-    console.log(`MEASURED the ranking card shoved:\n${rows.join("\n")}`);
+    // The house card is the other of the two that lie low (B1461, 5): shoved at the ranking card it stops beside it.
+    for (const speed of SPEEDS) {
+      const made = makeWorld();
+      const house = thingById(made.things, "house_card")!;
+      const others = placesOf(made.things, [house]);
+      const read = shove(made, house, [0, -1], speed, `the house card shoved toward the ranking card at ${speed} m/s`);
+      expect(movedOf(made.things, others, [house]), `the house card shoved toward the ranking card at ${speed} m/s: nothing else is moved`).toEqual([]);
+      rows.push(`the house card toward the ranking card at ${speed} m/s: went ${read.wentMm.toFixed(1)} mm, back ${read.backMm.toFixed(2)} mm, at rest ${read.gapMm.toFixed(2)} mm from the ranking card, ${read.ticks} ticks`);
+    }
+    console.log(`MEASURED the ranking card shoved, and the house card shoved at it:\n${rows.join("\n")}`);
   });
 });

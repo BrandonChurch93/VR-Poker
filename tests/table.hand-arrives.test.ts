@@ -17,7 +17,7 @@ import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type HandSide, type Thing, type Vec3, type World } from "../src/core/world";
-import { HAND, SIM, TABLE, halfOf, hold, isFlat, isFree, kindOf, layAt, letFly, makeThing, placeOf, qLying, qTurn, radiusOf, release, slipOffRail, system, thingById, tipped } from "../src/scenes/table";
+import { HAND, SIM, TABLE, footprintOf, gapBetween, halfOf, hold, isFlat, isFree, kindOf, layAt, letFly, makeThing, placeOf, qLying, qTurn, radiusOf, release, slipOffRail, system, thingById, tipped } from "../src/scenes/table";
 
 const clock = clockNumbers();
 
@@ -280,6 +280,13 @@ describe("where the house card rests", () => {
     const bad: string[] = [];
     let runs = 0;
     let longestSlide = 0;
+    // A run in which the card comes to lie over a thing and slips off it (the house card lies low and ends over
+    // or under no thing: the lead's B1461, 5) is read by its own bars (the lead's B1480, 3: "under 0.213 m for
+    // runs that meet nothing. For a run that comes to lie over a thing: no step over 5 mm a tick; at rest
+    // clear of every thing by 3.0 mm, wholly on the felt, within 100 ticks; the longest printed.").
+    // The 100 ticks are read from the tick the card comes to lie over the thing; the ticks from the let-go (the
+    // fall and the slide over the rail before it) are printed beside them.
+    const met = { runs: 0, longestSlide: 0, mostTicks: 0, mostTicksFromLetGo: 0, leastGapMm: Infinity };
     // Each place twice. "fly": dropped by the table's physics alone (things.ts, letFly), every run held to the slip
     // speed as before. "release": let go by the player's hand (queries.ts, release), which since B1295, 3 does not
     // let the card come down on a lying thing or beside a standing one: where its slide would, it goes a computed
@@ -307,8 +314,14 @@ describe("where the house card rests", () => {
             runs++;
             let was: Vec3 = [t.p[0], t.p[1], t.p[2]];
             let ticks = 0;
+            let overAThing = false;
+            let overAt = 0;
             for (; ticks < 240 && !t.asleep; ticks++) {
               step(1);
+              if (typeof t.data.offX === "number" && !overAThing) {
+                overAThing = true;
+                overAt = ticks;
+              }
               // It slides; it is not put somewhere: no tick moves it farther than the slip speed allows.
               if (onAWay) {
                 if (far(t.p, was) > 0.06) bad.push(`${label}: on its computed way it moved ${far(t.p, was)} m in tick ${ticks}`);
@@ -320,7 +333,21 @@ describe("where the house card rests", () => {
               if (t.where !== "table" && t.where !== "air") bad.push(`${label}: where ${t.where} at tick ${ticks}`);
               was = [t.p[0], t.p[1], t.p[2]];
             }
-            if (!onAWay) longestSlide = Math.max(longestSlide, far(t.p, [x, 0, z]));
+            if (!onAWay && !overAThing) longestSlide = Math.max(longestSlide, far(t.p, [x, 0, z]));
+            if (!onAWay && overAThing) {
+              met.runs++;
+              met.longestSlide = Math.max(met.longestSlide, far(t.p, [x, 0, z]));
+              met.mostTicks = Math.max(met.mostTicks, ticks - overAt);
+              met.mostTicksFromLetGo = Math.max(met.mostTicksFromLetGo, ticks);
+              if (ticks - overAt > 100) bad.push(`${label}: came to lie over a thing and was not at rest within 100 ticks of it (${ticks - overAt})`);
+              const own = footprintOf(t);
+              for (const g of things.list) {
+                if (g === t || g.where !== "table" || g.heldBy !== null || Math.hypot(g.p[0], g.p[2]) > TABLE.radius) continue;
+                const gapMm = gapBetween(own, footprintOf(g)) * 1000;
+                met.leastGapMm = Math.min(met.leastGapMm, gapMm);
+                if (gapMm < 3 - 1e-3) bad.push(`${label}: at rest ${gapMm.toFixed(2)} mm from ${g.id}`);
+              }
+            }
             if (!t.asleep) bad.push(`${label}: not at rest after 240 ticks`);
             if (t.data.on !== "felt") bad.push(`${label}: rests on ${String(t.data.on)}`);
             if (Math.abs(t.p[1] - (TABLE.feltY + halfOf(t))) > 1e-9) bad.push(`${label}: rests at height ${t.p[1]}`);
@@ -339,6 +366,7 @@ describe("where the house card rests", () => {
     // From the rail's outer edge it has the rail's width and its own reach to go.
     expect(longestSlide).toBeGreaterThan(TABLE.radius - TABLE.feltRadius);
     expect(longestSlide).toBeLessThan(TABLE.radius - TABLE.feltRadius + 0.13);
+    console.log(`MEASURED the house card let go over the rail, 360 let-goes: the longest slide of a run that met nothing ${longestSlide.toFixed(3)} m; ${met.runs} runs came to lie over a thing and slipped off it: the longest ${met.longestSlide.toFixed(3)} m, at rest within ${met.mostTicks} ticks of coming to lie over it (${met.mostTicksFromLetGo} ticks from the let-go at the most, the fall and the rail's slide in them), the least gap to a thing at rest ${met.leastGapMm.toFixed(2)} mm`);
   });
 
   it("thrown at the rail it still ends lying on the felt, and a playing card, narrower than the rail, may lie on the rail as before", () => {
