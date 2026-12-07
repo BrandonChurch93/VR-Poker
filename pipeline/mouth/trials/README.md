@@ -154,4 +154,31 @@ speech is 0.2 over the bar's 15), and the top's level run reads 94 of 148 and 10
 ring's top is three points across. T16 is T15 with the groove 4.5 mm deep and, on film alone, the groove's points at
 0.9 of their colour.
 
+T16 close up (3 screen px a still px, front 13.3 degrees, both tiers): the top stands in two pointed rises with a V
+between them, straight sides, the V 7 to 8 px deep: the ring carries three top points (the middle and 0.57 of the half
+width each side) on both tiers, so a deeper groove is a deeper V and no rounder. T17 is T15 with the groove 3.0 mm
+(the middle 2 mm under the two points beside it, where T15 stood 1 mm and T16 3.5 mm under).
+
+Vince on the pair of 85191cf93 (WN fitted, rough blob 70dbf49c), the shell painted green, the widest speech, one draw:
+seat 6 px in 6 patches of 1 px, faceFront 1 px, faceLeft34 130 px in 70 patches (largest 4 px), faceRight34 100 px in
+74 patches (largest 2 px). SEEN: the seat's 6 and faceFront's 1 lie on the neck under the jaw, outside the mouth's
+opening; the two three-quarter views' px stand in dotted lines along joins inside the hollow. `probesum.py` reads
+the PROBE85 lines of q30.sh too.
+
+B2296 (1:35 AM, Dec 7): both blind readers took P9 (the committed fit, the lit tongue) over T12 on the pairs' sheet
+(drawn on 9b9243fd7), so the dark low tongue (T12 to T16) is dropped and the window of lum 32 to 40 with it. The fault
+left on P9 is the lower middle teeth at the widest speech and the tongue standing high in the laugh.
+`notongue.py` writes a head file with the tongue's triangles left out; `tnot.sh` draws its part mask at the same
+views; `teethrow.py` reads the two lower middle teeth's height column by column on the mask with the tongue and with
+none; `tover.py` reads how many px the tongue's top stands over those teeth's tops; `p10r.sh` runs a lot.
+MEASURED on P9, rough, the widest speech: the lower row shows 499 px from the front and 225 at the seat with the
+tongue and the same 499 and 225 with none: the tongue hides no px of the row; the two middle teeth read 0 px either
+way (the lip stands before them). T12, which lifted the row 3 mm in viseme_aa, reads 13 and 13 px on rough and 24 and
+18 on film from the front (the reader counted 12 and 14, 20 and 21); P9 reads 0 and 0, 10 and 4 (the reader 0 and 2,
+5 and 7). In the laugh P9's tongue stands 48 and 46 px over the two teeth's tops on rough and 57 and 56 on film from
+the front (ka7: 57 and 66). In the head's frame the tongue's top is 3.1 mm over the teeth's tops and 55 mm behind
+them; the rest of the px is the view looking down on it.
+P10 is P9 with T12's lift of the lower row and its half turn of the row's normals, and the tongue 3.85 mm down in each
+smile shape (6.0 mm in the laugh, 4.1 mm at the widest speech).
+
 The paths inside these tools (/tmp/mi, /tmp/vin33, /tmp/wt26, /tmp/wtg30) are the trial machine's; they are kept as run.
