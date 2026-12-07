@@ -15,8 +15,11 @@ import { VINCE } from "../character";
 import { attachVinceProps, type VinceSeatProps } from "../puppet/props";
 import { faceBodyOf, frameOf, poseOf } from "../../sal/puppet/pose";
 import { enteredOf, HOME_PERFORMANCE, performanceAt, playedFor, type Now } from "./played";
+import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../../men/drawn";
+import { faceRowWorld, withBodyBreath } from "../../men/facerow";
+import { yawKeptIn } from "../../men/lookhold";
 import { makePoser } from "../../men/mix";
-import { lookEased, lookOffAt, lookOffsAt, SIP_EASE_MINUS, SIP_EASE_PLUS, sipRowOf, type HoldPose, type LookOff, type SipRow } from "../../men/sip";
+import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_EASE_MINUS, SIP_EASE_PLUS, sipRowOf, type HoldPose, type LookOff, type SipRow } from "../../men/sip";
 
 export const BREATH_M = VINCE.idle.breathM;
 export const CHEST = "chest";
@@ -254,6 +257,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
 
   const drawAt = (world: Readonly<World>, tick: number, o: DrawOptions = {}): Shown => {
     const s = world.men.Vince;
+    const rowWorld = faceRowWorld(world, "Vince");
     const order: string[] = [];
     const now: Now = o.play ? { name: o.play.name, step: o.play.step, as: "PLAYS" } : performanceAt(s, tick, k, names);
 
@@ -281,16 +285,21 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
       // off. The bones are left as they were. Read for this drawing, and by the reach for the step before the
       // action's first (below).
       // The look's whole turn (the head's and the shoulders' yaw) kept inside `held`, the bound the faces' reader
-      // gave on the sip's first step, by the reader's own sum (src/faces/live.ts, where the bound is used).
+      // gave on the sip's first step, by the reader's own sum (src/faces/live.ts, where the bound is used). The
+      // bound moves the sum by a difference laid on the two parts and never by a quotient (the lead's B2369 (3),
+      // Dec 7, 2026; `yawKeptIn` in src/scenes/men/lookhold.ts says why and how the shares go; the row is
+      // tests/men.keptin).
       const keptIn = (f: Face, held: { lo: number; hi: number; weight: number } | null): Face => {
         if (!held) return f;
         const total = f.head.yaw + f.shoulders.yaw;
         if (total >= held.lo && total <= held.hi) return f;
-        const to = total + (Math.min(Math.max(total, held.lo), held.hi) - total) * held.weight;
-        const scale = Math.abs(total) > 1e-9 ? to / total : 0;
-        return { ...f, head: { ...f.head, yaw: f.head.yaw * scale }, shoulders: { yaw: f.shoulders.yaw * scale } };
+        const kept = yawKeptIn(f.head.yaw, f.shoulders.yaw, held);
+        return { ...f, head: { ...f.head, yaw: kept.head }, shoulders: { yaw: kept.shoulders } };
       };
-      const faceOf = (at: number, offNow: number | LookOff, held: { lo: number; hi: number; weight: number } | null = null): Face => {
+      type Pace = { before: number; band: number; sip: boolean };
+      const eased = (f: Face, offNow: number | LookOff, pace: Pace | null): Face =>
+        !pace ? lookEased(f, offNow) : pace.sip ? lookEased(lookPaced(f, pace.before, pace.band), offNow) : lookPaced(lookEased(f, offNow), pace.before, pace.band);
+      const faceOf = (at: number, offNow: number | LookOff, held: { lo: number; hi: number; weight: number } | null = null, pace: Pace | null = null): Face => {
         let face: Face;
         if (head.eyes.left && head.eyes.right) {
           _v.copy(head.eyes.left.getWorldPosition(_a)).add(head.eyes.right.getWorldPosition(_b)).multiplyScalar(0.5);
@@ -309,20 +318,23 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         // commit 0179ee56 on, as Sal's and Donnie's man.ts pass it there). Laid in by a spread so that this file
         // compiles before and after the face's type names it.
         const laugh = s.action === "laugh" ? { since: s.actionSince, until: s.actionUntil, open: told.mouthOpen } : undefined;
-        const read = (): Face =>
+        const faceOf = (w: Readonly<typeof world>): Face =>
           faceAt({
             man: "Vince",
-            world,
+            world: w,
             tick: at,
             config: c,
-            performance: options.lines?.get(s.lineId) ?? null,
-            lastPerformance: options.lines?.get(s.lastLineId) ?? null,
+            performance: options.lines?.get(w.men.Vince.lineId) ?? null,
+            lastPerformance: options.lines?.get(w.men.Vince.lastLineId) ?? null,
             seat: { eyes: [_v.x, _v.y, _v.z], forward, up, eyeHalfM },
             body: { puff: told.puff, smile: told.smile, brow: told.brow, ...(laugh ? { laugh } : {}) },
             stepped: man.stepped,
             head: head.numbers,
           });
-        face = lookEased(keptIn(read(), held), offNow);
+        // His face's row (src/scenes/men/facerow.ts; the lead's B2279 (2)): his face takes a row up on the tick his
+        // step first reads it; his body's `s` keeps the puppet step, and so does the breath, which lifts his chest.
+        const read = (): Face => (rowWorld === world ? faceOf(world) : withBodyBreath(faceOf(rowWorld), faceOf(world)));
+        face = eased(keptIn(read(), held), offNow, pace);
         if (head.eyes.left && head.eyes.right) {
           // Read a second time from where his eyes stand once the neck, the head and the shoulders have taken
           // their turns: a turn of the head carries the eyes some centimetres to the side, and aimed from where
@@ -347,7 +359,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
           body.head.quaternion.copy(_keepHead);
           chest.quaternion.copy(_keepChest);
           root.updateMatrixWorld(true);
-          face = lookEased(keptIn(read(), held), offNow);
+          face = eased(keptIn(read(), held), offNow, pace);
         }
         return face;
       };
@@ -374,7 +386,19 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         poseDrawn(drawn);
         root.updateMatrixWorld(true);
       }
-      face = o.face ?? faceOf(tick, offs, held);
+      // The look's turn of the shoulders paced after a change of action (src/scenes/men/drawn.ts, `shouldersBandAt`):
+      // where it stood on the step before the action's first, read as that step was drawn (in a sip: before the
+      // sip's taking-off, which is laid on the paced turn).
+      let pace: Pace | null = null;
+      if (!o.face && !o.play) {
+        const band = shouldersBandAt(Math.floor((tick - s.actionSince) / k) + 1);
+        const entered = band < SHOULDERS_BAND_MOST_RAD ? enteredOf(s, k, names) : null;
+        if (entered) {
+          const sip = now.as === "PLAYS" && sips.has(now.name);
+          pace = { before: faceOf(lookTickBefore(s), sip ? 0 : lookOffsAt(sips, entered.before, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince), held).shoulders.yaw, band, sip };
+        }
+      }
+      face = o.face ?? faceOf(tick, offs, held, pace);
       if (!o.face) {
         yawBefore = (d) => {
           root.updateMatrixWorld(true);

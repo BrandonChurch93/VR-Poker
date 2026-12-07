@@ -29,8 +29,9 @@ import { makeSipRig, SIP_LIPS_WINDOWS } from "./sip";
 import { makeHeadFit } from "./headfit";
 import { plainName } from "./wear";
 import { makeWristGuard } from "./wrist";
+import { faceRowWorld, withBodyBreath } from "../../men/facerow";
 import { laidOverOf, makeLaughOver, noteLaid, type LaughOverBody } from "../../men/laughover";
-import { onHoldsWay, shouldersYawAt, withShouldersHeld } from "../../men/lookhold";
+import { cardOnWay, onHoldsWay, shouldersYawAt, sinceBodyStep, withShouldersHeld } from "../../men/lookhold";
 import { ACT_OF_LINE } from "./played";
 
 /**
@@ -72,6 +73,16 @@ export const builtPuffAt = (now: Readonly<Now>): number => {
  * idle.breathM), read from there, so the two men breathe by one number until the kit names one.
  */
 export const BREATH_M = SAL.idle.breathM;
+/**
+ * How far his chest's rise by his breath may stand from where it stood on his body's last step and the left hand's
+ * calls still be made on the step's breath, metres (the men's builder's, Dec 7, 2026). 1 mm is the margin
+ * `clearStandingGlass` keeps over the glass's own surface (src/scenes/sal/built/sip.ts, `safeR`), and the lift's
+ * clearance keeps 2 mm over the table's top: a hand solved clear and then carried by no more of his breath than
+ * this stays out of both. MEASURED: his breath moves his chest up to 0.19 mm a tick (three ticks between two steps),
+ * a laugh's first step 3.4 mm in one tick. At 0.5 mm the bound was crossed by his plain breath on the third tick
+ * after a step and the hold stepped 28.0 mm there (seed 2, tick 42,171; tests/men.salholdstands).
+ */
+export const STEP_BREATH_RIDE_M = 0.001;
 /** The bone the shoulders' turn and the breath go on: it carries both arms and the neck. */
 export const CHEST = "chest";
 
@@ -816,6 +827,13 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   };
 
   /** A turn about the man's own up, laid on where the bone stands now (as applyBody lays the head's). */
+  // The chest as the action left it and as the live face has it, kept while the left hand's calls read the face of his body's last step (B2270 (2)).
+  const _chestPoseQ = new THREE.Quaternion();
+  const _chestPoseP = new THREE.Vector3();
+  const _chestLiveQ = new THREE.Quaternion();
+  const _chestLiveP = new THREE.Vector3();
+  const _chestStepQ = new THREE.Quaternion();
+  const _chestStepP = new THREE.Vector3();
   const yawOnTop = (bone: THREE.Object3D, yaw: number): void => {
     root.getWorldQuaternion(_man);
     _back.copy(_man).invert();
@@ -1010,14 +1028,17 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     const faceShift = safeTick > MAX_FACE_TICK ? Math.floor(safeTick / MAX_FACE_TICK) * MAX_FACE_TICK : 0;
     const faceTick = Math.max(0, safeTick - faceShift);
     const safeWorld = sanitizeWorld(world);
+    // His face's row (src/scenes/men/facerow.ts; the lead's B2279 (2)): taken up on the tick his step first reads
+    // it, up to 3 ticks before his body's puppet step. `safeWorld` stays his body's; only the face player reads this.
+    const rowWorld = faceRowWorld(safeWorld, "Sal");
     const faceWorld: FaceWorld =
       faceShift === 0
-        ? safeWorld
+        ? rowWorld
         : {
-            ...safeWorld,
+            ...rowWorld,
             men: {
-              ...safeWorld.men,
-              Sal: shiftManTicks(safeWorld.men.Sal, faceShift),
+              ...rowWorld.men,
+              Sal: shiftManTicks(rowWorld.men.Sal, faceShift),
             },
           };
     const s = safeWorld.men.Sal;
@@ -1304,6 +1325,27 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // 2. The face. The seat is his own, at this tick, before any look: the point between his eyes, and the way
     // the bone `head` faces and its up as the action left them.
     let face = o.face;
+    // THE FACE AS IT STOOD ON HIS BODY'S LAST STEP (the lead's B2270 (2) and B2350 (4), Dec 7, 2026: "both calls
+    // read the face as it stood on his body's last step"). With his face drawn smooth (`stepped` false, the page),
+    // between two steps of his body his mouth's shapes and his breath go on on every tick, and two calls that
+    // place his left hand read them: `sipRig.apply` lays the hold on the lips' point read from the live lip
+    // vertices, and `clearStandingGlass` is a search in stages that a chest 0.1 mm higher ends on another stage
+    // of. MEASURED on 5609903a, seed 2: his left hold went 28.0 and 28.1 mm on ticks 53,625 and 53,627 (a sip
+    // cut by line A3.07) and 28.0 mm on tick 42,171 (no sip) from the same pose, his shoulders standing. On those
+    // ticks the calls are made with this face's shapes and breath on him; the live face is put back after them
+    // (tests/men.salholdstands). Null on his body's steps, in a play and with his face in its steps.
+    // His shoulders' YAW in those calls is the live one, not the step's (Dec 7, 2026; Sal's scene's second
+    // builder's note on cb91bd57): with the step's yaw his arm rode up to three ticks of the look's turn after the
+    // clearing was solved, MEASURED seed 2 / 1987 / 3: 95 / 168 / 136 ticks with his left hand over 2 mm inside
+    // his standing glass, 5.03 mm at the most (tests/men.salglassbetween). What is laid back after the calls is
+    // then his breath alone, and no more of it than STEP_BREATH_RIDE_M: where his live breath stands further from
+    // the step's than that (a laugh's first step: MEASURED seed 3, tick 81,513, his chest 3.4 mm lower one tick
+    // after his step and his left hand 2.21 mm inside the glass with it), the calls take the live breath.
+    // THE KNOWN REST (Sal's scene's second builder, 5:11 AM MT, Dec 7): the breath's choice is a step, not a
+    // blend. On a tick the live breath is taken the calls are made again on a chest that moves on each tick, which
+    // is what cb91bd57 took away; tests/men.salholdstands on three seeds is the only guard of it (3.9 mm at the
+    // most there).
+    let stepFace: Face | null = null;
     if (!face) {
       const eyeL = head.eyes.left;
       const eyeR = head.eyes.right;
@@ -1318,23 +1360,43 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       const told = faceBodyOf(s, safeTick, safeWorld.seed, SAL, c, man.stepped);
       const puff = Math.max(told.puff, builtPuffAt(now));
       const seat: Seat = { eyes: [_v.x, _v.y, _v.z], forward: [forward.x, forward.y, forward.z], up: [up.x, up.y, up.z] };
+      const toldBody = {
+        puff,
+        smile: told.smile,
+        brow: told.brow,
+        laugh: s.action === "laugh" ? { since: s.actionSince, until: s.actionUntil, open: told.mouthOpen } : undefined,
+      };
       face = faceAt({
         man: "Sal",
         world: faceWorld,
         tick: faceTick,
         config: c,
-        performance: options.lines?.get(s.lineId) ?? null,
-        lastPerformance: options.lines?.get(s.lastLineId) ?? null,
+        performance: options.lines?.get(rowWorld.men.Sal.lineId) ?? null,
+        lastPerformance: options.lines?.get(rowWorld.men.Sal.lastLineId) ?? null,
         seat,
-        body: {
-          puff,
-          smile: told.smile,
-          brow: told.brow,
-          laugh: s.action === "laugh" ? { since: s.actionSince, until: s.actionUntil, open: told.mouthOpen } : undefined,
-        },
+        body: toldBody,
         stepped: man.stepped,
         head: head.numbers,
       });
+      // On the ticks his face's row is ahead of his body's (1 to 3 a play), the breath (it lifts his chest) stays
+      // his body's row's: a second read on his body's row, made on those ticks alone.
+      if (rowWorld !== safeWorld) {
+        face = withBodyBreath(
+          face,
+          faceAt({
+            man: "Sal",
+            world: faceShift === 0 ? safeWorld : { ...safeWorld, men: { ...safeWorld.men, Sal: shiftManTicks(safeWorld.men.Sal, faceShift) } },
+            tick: faceTick,
+            config: c,
+            performance: options.lines?.get(s.lineId) ?? null,
+            lastPerformance: options.lines?.get(s.lastLineId) ?? null,
+            seat,
+            body: toldBody,
+            stepped: man.stepped,
+            head: head.numbers,
+          }),
+        );
+      }
       // Sal sits at the head of the table, so 3D straight-line gaze sweeps between Vince and Donnie pass
       // close to z = 0 where atan2(x, z) peaks (> 0.35 rad/step) near yaw = 0 while moving slowly near
       // +/-headMaxDegrees.yaw. This stateless odd cubic bijection preserves 0 and +/-M exactly, keeps
@@ -1363,6 +1425,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       // B1694 (2): while the sip's hold is on its way (its first step to the step before `grab`) a look does
       // not begin to turn his shoulders: they stay where the look had them on the sip's first tick, and the
       // eyes carry what they do not turn (src/scenes/men/lookhold.ts). The head is not touched.
+      let heldForSip = false;
       if (!play && now === rawNow && rawNow.as === "PLAYS" && s.action === "sip") {
         const wayRow = clips.get(rawNow.name)?.steps === SIP_GLASS_WINDOWS[rawNow.name]?.steps ? SIP_GLASS_WINDOWS[rawNow.name] : undefined;
         if (onHoldsWay(rawNow.step, wayRow)) {
@@ -1373,6 +1436,43 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           const top = _b.set(0, 1, 0).applyQuaternion(_man);
           const atRest: Seat = { eyes: seatedHead("Sal", c), forward: [ahead.x, ahead.y, ahead.z], up: [top.x, top.y, top.z] };
           face = withShouldersHeld(face, shouldersYawAt(faceWorld, "Sal", first, c, atRest, head.numbers), head.numbers, c);
+          heldForSip = true;
+        }
+      }
+      // A card of his on its way between row and hand (the table's `stepFanWays`: the way stands on the tick his
+      // body steps and goes on the others): between two steps of his body the look does not turn his shoulders,
+      // they stand where the look had them on his body's last step, so his hold goes on his body's steps alone.
+      // Not under the sip's own hold above, which has them stand already
+      // (src/scenes/men/lookhold.ts; tests/table.fansteps: no way goes on while his hold steps).
+      if (!play && !heldForSip) {
+        const gone = sinceBodyStep(safeTick, s.actionSince, k);
+        if (gone > 0 && cardOnWay(safeWorld, "Sal")) face = withShouldersHeld(face, shouldersYawAt(faceWorld, "Sal", Math.max(0, faceTick - gone), c, seat, head.numbers), head.numbers, c);
+      }
+      // Not under a serve's plan: the serve lays his hands itself and the step's face is not read there
+      // (`stepRead` below), so the serve pays nothing for it (Sal's scene's second builder's note, Dec 7, 2026).
+      if (!play && !man.stepped && !servePlan) {
+        const gone = sinceBodyStep(safeTick, s.actionSince, k);
+        if (gone > 0 && faceTick >= gone) {
+          const toldThen = faceBodyOf(s, safeTick - gone, safeWorld.seed, SAL, c, man.stepped);
+          stepFace = sanitizeFace(
+            faceAt({
+              man: "Sal",
+              world: faceShift === 0 ? safeWorld : { ...safeWorld, men: { ...safeWorld.men, Sal: shiftManTicks(safeWorld.men.Sal, faceShift) } },
+              tick: faceTick - gone,
+              config: c,
+              performance: options.lines?.get(s.lineId) ?? null,
+              lastPerformance: options.lines?.get(s.lastLineId) ?? null,
+              seat,
+              body: {
+                puff: Math.max(toldThen.puff, builtPuffAt(now)),
+                smile: toldThen.smile,
+                brow: toldThen.brow,
+                laugh: s.action === "laugh" ? { since: s.actionSince, until: s.actionUntil, open: toldThen.mouthOpen } : undefined,
+              },
+              stepped: man.stepped,
+              head: head.numbers,
+            }),
+          );
         }
       }
     }
@@ -1458,10 +1558,29 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     applyBody(body, face);
     order.push("applyBody");
     // 5. The scene's two: the shoulders and the chest, on top, from this frame's pose alone.
+    // With the sip's own hold of the shoulders (B1694 (2)) the yaw is the same on every tick of it: the live one.
+    const stepRead = stepFace !== null && !servePlan;
+    if (stepRead) {
+      _chestPoseQ.copy(chest.quaternion);
+      _chestPoseP.copy(chest.position);
+    }
     yawOnTop(chest, face.shoulders.yaw);
     order.push("shoulders");
     riseOnTop(chest, BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)) * look);
     order.push("breath");
+    if (stepRead && stepFace) {
+      // The left hand's calls below read the face of his body's last step: its shapes on his head and its breath on
+      // his chest. The yaw on his chest is the live one, so the clearings are solved where his chest turns to.
+      _chestLiveQ.copy(chest.quaternion);
+      _chestLiveP.copy(chest.position);
+      chest.quaternion.copy(_chestPoseQ);
+      chest.position.copy(_chestPoseP);
+      yawOnTop(chest, face.shoulders.yaw);
+      const riseLive = BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)) * look;
+      const riseStep = BREATH_M * Math.max(-2, Math.min(2, stepFace.breath.chest * stepFace.breath.depth)) * look;
+      riseOnTop(chest, Math.abs(riseLive - riseStep) <= STEP_BREATH_RIDE_M ? riseStep : riseLive);
+      applyFace(head, stepFace);
+    }
     if (servePlan) {
       serveRig.applyArm(servePlan, () => wristGuard.apply());
       // Keep the resting non-serving hand above the felt/rail as the spine leans forward,
@@ -1510,6 +1629,16 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         glassOnceMore = true;
       }
     }
+    if (stepRead) {
+      // (His chest as the left hand's calls had it, kept for the glass's last clearing below.)
+      _chestStepQ.copy(chest.quaternion);
+      _chestStepP.copy(chest.position);
+      // The live face again: his chest as the live face has it (his arms ride it) and the live shapes on his head.
+      chest.quaternion.copy(_chestLiveQ);
+      chest.position.copy(_chestLiveP);
+      applyFace(head, face);
+      root.updateMatrixWorld(true);
+    }
     // B1344 (3): keep Sal's right forearm, cuff, and hand clear of standing roll.Sal.0 and stack.Sal.* on the felt.
     if (!servePlan && sipRig.clearRightStandingProps(safeWorld)) {
       wristGuard.apply();
@@ -1522,7 +1651,25 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // hand_L 4.8 mm up and 3.3 mm toward the glass, a point 2.56 mm inside it) and the wrists' guard called for
     // the right hand's things (sal.action.pull-in-the-pot.1 step 14: the left wrist turned, a point 2.39 mm
     // under the glass's rim). So where either was done the glass is cleared once more, after both.
-    if (glassOnceMore) sipRig.clearStandingGlass(safeWorld, !!sipRowNow);
+    // It is a call that places his left hand, so between two steps of his body it reads the face of his body's
+    // last step as the two above do (B2270 (2), B2350 (4)): MEASURED on the merge of 554d35df with e9cf3e9d8, made
+    // on the live chest it moved his left hold 7.3 to 10.8 mm on 5 ticks between two steps (tests/men.salholdstands,
+    // seeds 1987 and 3; bar 5 mm).
+    if (glassOnceMore) {
+      if (stepRead && stepFace) {
+        chest.quaternion.copy(_chestStepQ);
+        chest.position.copy(_chestStepP);
+        applyFace(head, stepFace);
+        root.updateMatrixWorld(true);
+      }
+      sipRig.clearStandingGlass(safeWorld, !!sipRowNow);
+      if (stepRead) {
+        chest.quaternion.copy(_chestLiveQ);
+        chest.position.copy(_chestLiveP);
+        applyFace(head, face);
+        root.updateMatrixWorld(true);
+      }
+    }
     // Smooth cigar hand-to-mouth return glide when a hand-held cigar clip is cut mid-action.
     // (Before it, with every hand where this drawing leaves it:) the laugh laid over the action he is in (the
     // lead's B1581 (2), (3); src/scenes/men/laughover.ts, the men's builder's): the trunk takes the laugh's turns

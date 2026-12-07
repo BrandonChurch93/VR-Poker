@@ -487,11 +487,24 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     if (world.shop.temper) s.temper = world.shop.temper[me];
     // Who began to speak when (src/scenes/men/saidto.ts): read on every tick, kept outside the world.
     noteTalk(world);
+    // The line he is saying, from the talk as it stood a tick ago (the talk steps after the men).
+    const mine = world.talk.speaking.find((l) => l.speaker === me && l.cutTick === null && l.endTick > T);
+    // HIS FACE TAKES A ROW UP ON THE TICK HIS STEP FIRST READS IT (the lead's B2279 (2), Dec 7, 2026), not on his
+    // next puppet step: MEASURED on 5609903a, three nights of the page (seeds 2, 1987, 3, the list read), 1,606
+    // plays: his state named a play 2, 3, 4 or 5 ticks after its start tick (378, 397, 398 and 433 plays), so
+    // his face rested through the first 1 to 4 ticks the play stood in the world's talk. Only the take-up leaves
+    // the gate, and only for his face (`faceLineId`, read by src/scenes/men/facerow.ts): `lineId`, the row's
+    // end, his action, his look and everything else of his body keep the puppet step below (tests/men.linewait;
+    // MEASURED with `lineId` itself taken up here: tests/scene.sal.joined read a change of pose between two
+    // puppet steps at tick 13,747, and three rows of tests/men.rowlook read 2 ticks of the look before the row).
+    if (mine) {
+      s.faceLineId = mine.lineId;
+      s.faceLineSince = mine.startTick;
+      s.faceLineUntil = mine.endTick;
+    }
     if (T % k !== 0) return;
 
     // ---- a puppet step ----
-    // The line he is saying, from the talk as it stood a tick ago (the talk steps after the men).
-    const mine = world.talk.speaking.find((l) => l.speaker === me && l.cutTick === null && l.endTick > T);
     const wasSaying = s.lineId;
     if (mine) {
       s.lineId = mine.lineId;
@@ -501,6 +514,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       s.lastLineId = mine.lineId;
     } else {
       s.lineId = null;
+      s.faceLineId = null;
     }
 
     // The happenings, in the order they came. The last action of the game among them is the one he does.
