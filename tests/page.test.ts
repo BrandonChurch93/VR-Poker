@@ -12,7 +12,7 @@ import { freePort } from "../tools/lib/page.mjs";
 import { config } from "../src/core/config";
 import { copy } from "../src/copy";
 import { probeText, statsLine, summarise } from "../src/ui/page/meter";
-import { stillSvg } from "../src/ui/page/still";
+import { checkLobbyStillCommit, LOBBY_STILL_FILE } from "../src/ui/page/still";
 import { ui } from "../src/ui/tuning";
 
 let server: ViteDevServer;
@@ -139,7 +139,12 @@ const read = (page: BrowserPage) =>
       controls: controls.map((c) => ({ id: c.id || c.className, name: (c.getAttribute("aria-label") ?? c.textContent ?? "").trim(), box: box(c) })),
       openDialogs: [...document.querySelectorAll("dialog[open]")].map((d) => d.id),
       stage: box(document.getElementById("stage")),
-      still: { shown: !!document.getElementById("still") && shown(document.getElementById("still")!), standIn: document.getElementById("still")?.getAttribute("data-stand-in") ?? null, name: document.getElementById("still")?.getAttribute("aria-label") ?? null },
+      still: {
+        shown: !!document.getElementById("still") && shown(document.getElementById("still")!),
+        imgSrc: document.querySelector("#still img")?.getAttribute("src") ?? null,
+        svgCount: document.querySelectorAll("#still svg").length,
+        name: document.getElementById("still")?.getAttribute("aria-label") ?? null,
+      },
       standInNote: document.getElementById("stand-in-note") && shown(document.getElementById("stand-in-note")!) ? document.getElementById("stand-in-note")!.textContent : null,
       viewShown: !!document.getElementById("view") && shown(document.getElementById("view")!),
       noteShown: !!document.getElementById("note") && shown(document.getElementById("note")!),
@@ -175,10 +180,11 @@ describe("the page, by keyboard only", () => {
     expect(p.title).toBe(copy.title);
     expect(p.still.shown).toBe(true);
     expect(p.still.name).toBe(copy.page.pictureName);
-    // Until the game draws the first view the picture is a stand-in, and says so.
+    // B2821 (1): Lobby shows the built game frame <img>, never the old stand-in SVG men.
     expect(p.picture).toBe("still");
-    expect(p.still.standIn).toBe("page.first-view");
-    expect(p.standInNote).toBe(copy.page.standInNote);
+    expect(p.still.imgSrc).toBe(LOBBY_STILL_FILE);
+    expect(p.still.svgCount).toBe(0);
+    expect(p.standInNote).toBeNull();
     expect(p.viewShown).toBe(false);
     expect(p.controls.map((c) => c.id)).toEqual(["sit", "how-open", "credits-open"]);
     expect(p.controls.map((c) => c.name)).toEqual([copy.page.sitDownName, copy.page.howToPlay, copy.page.credits]);
@@ -294,7 +300,7 @@ describe("the page, by keyboard only", () => {
     expect(p.viewShown).toBe(true);
     expect(p.still.shown).toBe(false);
     expect(p.standInNote).toBe(null);
-    expect(p.still.standIn).toBe(null);
+    expect(p.still.svgCount).toBe(0);
     for (const c of p.controls) expect(c.box!.y0).toBeGreaterThanOrEqual(p.stage!.y1);
     await page.context().browser()!.close();
   }, 120000);
@@ -452,11 +458,23 @@ describe("the frame-time readout and the probe", () => {
     expect(probeText({ ...facts, summary: null })).toContain(copy.probe.noFrames);
   });
 
-  it("the stand-in still has no pure black or pure white in it and is the same text every time", () => {
-    const svg = stillSvg();
-    expect(svg).toBe(stillSvg());
-    expect(svg).toContain(`viewBox="0 0 ${config.formats.preview.width} ${config.formats.preview.height}"`);
-    for (const colour of svg.match(/#[0-9a-fA-F]{3,8}\b/g) ?? []) expect(["#000", "#000000", "#fff", "#ffffff"]).not.toContain(colour.toLowerCase());
+  it("B2821 (1): lobby still commit check fails when the still's commit differs from the page's", () => {
+    const same = checkLobbyStillCommit("e188c066f1e78e5c983b2e9f7b2afa5820ce1ea9", {
+      commit: "e188c066f1e78e5c983b2e9f7b2afa5820ce1ea9",
+      file: "lobby-still.png",
+      sha256: "abc",
+    });
+    expect(same.ok).toBe(true);
+    const shortMatch = checkLobbyStillCommit("e188c066f1e78e5c983b2e9f7b2afa5820ce1ea9", { commit: "e188c066f" });
+    expect(shortMatch.ok).toBe(true);
+    const diff = checkLobbyStillCommit("e188c066f1e78e5c983b2e9f7b2afa5820ce1ea9", {
+      commit: "0000000000000000000000000000000000000000",
+      file: "lobby-still.png",
+      sha256: "abc",
+    });
+    expect(diff.ok).toBe(false);
+    expect(checkLobbyStillCommit("e188c066f", null).ok).toBe(false);
+    expect(checkLobbyStillCommit("e188c066f", {}).ok).toBe(false);
   });
 
   it("B2353 (2): on a live night, frozen tick 0 draws once before Sit down and again only on resize; stats and probe draw as before", async () => {

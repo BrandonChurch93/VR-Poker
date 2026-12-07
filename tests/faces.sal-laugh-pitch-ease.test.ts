@@ -4,8 +4,9 @@
 // - night.first seed 3 tick 76548 (D2.38): 0.3720..0.3836 rad > 0.30 rad;
 // - D1.r03 starting from a +0.349 rad (+20 deg) downward look (reproducing b707 seed 2 tick 9252): > 0.30 rad.
 import * as THREE from "three";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
+import { readTheList } from "../src/sound/testing/listread";
 import { config } from "../src/core/config";
 import type { World } from "../src/core/world";
 import { faceAt } from "../src/faces/face";
@@ -18,6 +19,9 @@ const RAD = Math.PI / 180;
 const DEG = 180 / Math.PI;
 
 describe("B1959 (3): Sal's head step in a laugh stays <= 0.30 rad per drawn step (4 ticks) with peak pose untouched", () => {
+  beforeAll(async () => {
+    await readTheList();
+  });
   it("night.first seed 3 (D2.38, ticks 76532..76640): Sal's built head turns <= 0.30 rad in any drawn step", async () => {
     const sal = await joinFromDisk("rough");
     seatSal(sal, config);

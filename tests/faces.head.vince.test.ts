@@ -260,13 +260,28 @@ for (const tier of ["film", "rough"] as const) {
       expect(over).toBe(0);
     });
 
-    it.skipIf(!there)("the count has its eyes open: lower teeth pushed 6 mm down through the floor of the mouth are counted", () => {
+    // B2536 (1): push reckoned from the mouth hollow's depth under the lower teeth
+    // so a deeper hollow still pushes the lower teeth through the floor of the mouth.
+    it.skipIf(!there)("the count has its eyes open: lower teeth pushed past the floor of the mouth are counted", () => {
       const { prim, numbers } = open();
       const part = prim.partOfPoint!;
+      let minTeethY = Infinity;
+      let minHollowY = Infinity;
+      for (let i = 0; i < part.length; i++) {
+        const y = prim.positions[i * 3 + 1]!;
+        if (part[i] === numbers.teeth_lower && y < minTeethY) minTeethY = y;
+        if (part[i] === numbers.mouth_interior && y < minHollowY) minHollowY = y;
+      }
+      const hollowDepth = Number.isFinite(minTeethY) && Number.isFinite(minHollowY) ? Math.max(0, minTeethY - minHollowY) : 0;
+      const pushM = Math.max(0.006, hollowDepth + 0.003);
       const depths = through(prim, numbers, FACES.rest ?? {}, (P, hard) => {
-        for (const i of hard) if (part[i] === numbers.teeth_lower) P[i * 3 + 1]! -= 0.006;
+        for (const i of hard) if (part[i] === numbers.teeth_lower) P[i * 3 + 1]! -= pushM;
       });
-      console.log(`faces: Vince's ${tier} head, lower teeth pushed 6 mm down on purpose: ${depths.length} points through, ${depths.filter((d) => d > DEEPER_THAN_M).length} deeper than 0.2 mm`);
+      console.log(
+        `faces: Vince's ${tier} head, lower teeth pushed ${(pushM * 1000).toFixed(2)} mm down on purpose ` +
+          `(hollow ${(hollowDepth * 1000).toFixed(2)} mm under lower teeth): ` +
+          `${depths.length} points through, ${depths.filter((d) => d > DEEPER_THAN_M).length} deeper than 0.2 mm`,
+      );
       expect(depths.filter((d) => d > DEEPER_THAN_M).length).toBeGreaterThan(10);
     });
 
