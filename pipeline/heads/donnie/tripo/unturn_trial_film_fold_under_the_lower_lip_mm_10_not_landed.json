@@ -1,0 +1,143 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/unturn.py",
+ "read": {
+  "file": "named.film.glb",
+  "sha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+  "bytes": 9884164
+ },
+ "rings": 2,
+ "lam": 0.5,
+ "sweeps": 5,
+ "rounds": 11,
+ "mendBoxMm": [
+  -60.0,
+  60.0,
+  -155.0,
+  -125.0,
+  0.0,
+  40.0
+ ],
+ "turnedInTheMendBox": {
+  "before": [
+   10,
+   87
+  ],
+  "after": [
+   0,
+   0
+  ]
+ },
+ "stopped": "no triangle of the mended box is turned at any face",
+ "before": [
+  {
+   "face": {
+    "jawOpen": 0.678
+   },
+   "turnedInTheBox": 182,
+   "areaAtRestMm2": 270.5,
+   "turnedOnTheWholeSkin": 198
+  },
+  {
+   "face": {
+    "viseme_aa": 1,
+    "jawOpen": 0.749
+   },
+   "turnedInTheBox": 668,
+   "areaAtRestMm2": 1544.9,
+   "turnedOnTheWholeSkin": 705
+  }
+ ],
+ "after": [
+  {
+   "face": {
+    "jawOpen": 0.678
+   },
+   "turnedInTheBox": 172,
+   "areaAtRestMm2": 252.3,
+   "turnedOnTheWholeSkin": 188
+  },
+  {
+   "face": {
+    "viseme_aa": 1,
+    "jawOpen": 0.749
+   },
+   "turnedInTheBox": 595,
+   "areaAtRestMm2": 1389.7,
+   "turnedOnTheWholeSkin": 632
+  }
+ ],
+ "shapes": {
+  "jawOpen": {
+   "groupsOfTheRegion": 298,
+   "pointsOfTheRegion": 298,
+   "pointsWhoseMoveChangedOver0_05mm": 270,
+   "mostAPointsMoveChangedMm": 4.938,
+   "shapesMostMoveMm": {
+    "before": 51.773,
+    "after": 51.405
+   },
+   "regionsBoxAtRestMm": [
+    [
+     -55.7,
+     -159.9,
+     -1.1
+    ],
+    [
+     56.4,
+     -115.0,
+     27.4
+    ]
+   ]
+  },
+  "viseme_aa": {
+   "groupsOfTheRegion": 298,
+   "pointsOfTheRegion": 298,
+   "pointsWhoseMoveChangedOver0_05mm": 266,
+   "mostAPointsMoveChangedMm": 4.914,
+   "shapesMostMoveMm": {
+    "before": 37.864,
+    "after": 36.117
+   },
+   "regionsBoxAtRestMm": [
+    [
+     -55.7,
+     -159.9,
+     -1.1
+    ],
+    [
+     56.4,
+     -115.0,
+     27.4
+    ]
+   ]
+  }
+ },
+ "wrote": {
+  "file": "mm10.film.glb",
+  "sha256": "5a92f41ff5a641e0f2c19acd2f5895b0f373644d046f37675968119b2cc10b95",
+  "bytes": 9884168
+ },
+ "readBack": [
+  {
+   "face": {
+    "jawOpen": 0.678
+   },
+   "turnedInTheBox": 172,
+   "areaAtRestMm2": 252.3,
+   "turnedOnTheWholeSkin": 188
+  },
+  {
+   "face": {
+    "viseme_aa": 1,
+    "jawOpen": 0.749
+   },
+   "turnedInTheBox": 595,
+   "areaAtRestMm2": 1389.7,
+   "turnedOnTheWholeSkin": 632
+  }
+ ],
+ "mostAnyOtherShapeChanged": 0.0,
+ "pointsAtRestMovedMost": 0.0,
+ "trianglesSame": true,
+ "normalsSame": true
+}
