@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // holes.mjs (vince_head_builder, a measuring tool; the proof scripts copy it into the scratch worktree of the game at
-// src/world/bench/holes.mjs, from where its imports resolve): Vince's head on his body in the game's
+// src/world/bench/holes.mjs, from where its imports resolve; it needs no line of the game's tree changed: see THE HOOK
+// below): Vince's head on his body in the game's
 // scene from nine places, at three faces: pixels of the head file where a triangle's back is the first hit, and of those
 // the pixels where no front of the head lies behind (the room or the body shows through).
 import { writeFileSync, mkdirSync, createReadStream, statSync, readFileSync } from "node:fs";
@@ -34,9 +35,43 @@ if (one) places.push([one.name, one.place, one]);
 if (a.flag("place2")) { const two = { place: three(a.flag("place2")), aim: three(a.flag("aim2")), fov: Number(a.flag("fov2")), name: a.flag("name2", "two"), follows: a.flag("aim2follows") && a.flag("aim2head") ? three(a.flag("aim2head")) : null }; places.push([two.name, two.place, two]); }
 const { page, close } = await openPage({ width: W, height: H, tier, seed: cfg.seed, query: { preset: "hand.before-draw", lamp: "1" } });
 const rows = [];
+// THE HOOK, set by this tool from outside the page's source (lead's B2017 (3)); no line of the game's tree is changed for
+// it. three.js tells a listener named __THREE_DEVTOOLS__ of every renderer it makes: an init script of this tool sets that
+// listener before the page's own script runs, keeps the page's one WebGLRenderer, and wraps its render so that the scene
+// and the camera of the last draw that held the node "vince_head" are kept. The page is then loaded once more so that the
+// script is in before it. The classes this tool builds with (vectors, turns, a flat material, a point row, the glTF
+// loader for --raw) are a second copy of the tree's own node_modules/three, served to the page by this process; its
+// geometries' numbers are first run up past the page's own (the renderer keeps its vertex bindings by that number).
+const hookLib = createServer((q, r) => {
+  const p = decodeURIComponent((q.url || "").split("?")[0]);
+  if (!/^\/(build|examples\/jsm)\/[A-Za-z0-9_.\/-]+\.js$/.test(p) || p.includes("..")) { r.writeHead(404); r.end(); return; }
+  let text; try { text = readFileSync(`node_modules/three${p}`, "utf8"); } catch { r.writeHead(404); r.end(); return; }
+  if (p.startsWith("/examples/")) text = text.replace(/from\s+'three'/g, "from '/build/three.module.js'");
+  r.writeHead(200, { "Access-Control-Allow-Origin": "*", "Content-Type": "text/javascript" }); r.end(text);
+});
+await new Promise((ok) => hookLib.listen(0, "127.0.0.1", ok));
+const closeAll = async () => { hookLib.close(); if (hookLib.closeAllConnections) hookLib.closeAllConnections(); await close(); };
 try {
+  await page.addInitScript(() => {
+    const seen = { renderers: [], last: null }; window.__seen = seen; const t = new EventTarget(); window.__THREE_DEVTOOLS__ = t;
+    t.addEventListener("observe", (e) => { const o = e.detail; if (!o || !o.isWebGLRenderer) return; seen.renderers.push(o); const draw = o.render;
+      o.render = function (s, c) { if (s && s.isScene && c && c.isCamera && s.getObjectByName("vince_head")) seen.last = { scene: s, camera: c }; return draw.call(this, s, c); }; });
+  });
+  await page.reload({ waitUntil: "load" });
+  await page.waitForFunction(() => window.vrPoker && window.vrPoker.ready, null, { timeout: 600000 });
+  await page.evaluate(() => window.vrPoker.ready);
+  const setHook = () => page.evaluate(async (base) => {
+    const seen = window.__seen; if (!seen || seen.renderers.length !== 1) throw new Error("the hook saw " + (seen ? seen.renderers.length : "no") + " renderers, not one");
+    if (!seen.last) throw new Error("the hook saw no draw that held the node vince_head");
+    const T = await import(base + "/build/three.module.js"); const { GLTFLoader } = await import(base + "/examples/jsm/loaders/GLTFLoader.js");
+    let top = 0; seen.last.scene.traverse((o) => { if (o.geometry && o.geometry.id > top) top = o.geometry.id; });
+    let k = 0; do { k = new T.BufferGeometry().id; } while (k < top + 100000);
+    window.__dbg = { THREE: T, renderer: seen.renderers[0], GLTFLoader, get g() { return seen.last; } };
+    return { pagesOwnGeometriesUpTo: top, thisToolsBeginOver: k };
+  }, `http://127.0.0.1:${hookLib.address().port}`);
   await page.evaluate(async ({ seed }) => { const t = await window.vrPoker.makeTake({ preset: "hand.before-draw", seed }); await window.vrPoker.loadTake(t.text); }, { seed: cfg.seed });
   await page.evaluate(() => window.vrPoker.still("room.v1", 33));
+  console.log("the hook, set from outside the page's source: " + JSON.stringify(await setHook()));
   const centre = await page.evaluate(() => { const d = window.__dbg; const h = d.g.scene.getObjectByName("vince_head"); d.g.scene.updateMatrixWorld(true); const b = new d.THREE.Box3().setFromObject(h); const v = b.getCenter(new d.THREE.Vector3()); return [v.x, v.y, v.z, b.min.x, b.min.y, b.min.z, b.max.x, b.max.y, b.max.z]; });
   // --raw <his file> --rawframe <metres a unit,origin x,y,z in his units>: his file as it came stands where the built head
   // stands, the built head hidden. Nothing of his file is changed: it is loaded by the page's own glTF loader with its own
@@ -142,11 +177,12 @@ try {
           }
         }
         // face.gameTurn { yawDeg (to his left), pitchDeg (down), neckShare }: the head turned as the game turns it (src/faces/body.ts
-        // applyBody): in the man's own axes (those of the body's root: the top node over the bone neck under the scene), yaw then
+        // applyBody): in the man's own axes (those of the body's root: the node over the bone neck whose name ends in ".built", as
+        // src/scenes/<man>/built/man.ts names the group it hands to bodyOf; with none, the top node under the scene), yaw then
         // pitch; the bone head stands at that turn laid on its pose, the bone neck takes neckShare of it along the shortest way
         let gameTurn = null;
         if (face.gameTurn && hb && nb) {
-          let root = nb; while (root.parent && root.parent !== g.scene) root = root.parent;
+          let root = nb; while (root.parent && root.parent !== g.scene && !/\.built$/.test(root.name)) root = root.parent;
           root.updateWorldMatrix(true, true);
           const man = root.getWorldQuaternion(new T.Quaternion()); const manBack = man.clone().invert();
           const tq = new T.Quaternion().setFromEuler(new T.Euler((face.gameTurn.pitchDeg || 0) * Math.PI / 180, (face.gameTurn.yawDeg || 0) * Math.PI / 180, 0, "YXZ"));
@@ -156,7 +192,7 @@ try {
           const headWant = onTop(hb, tq); const part = new T.Quaternion().slerp(tq, face.gameTurn.neckShare ?? 0.4);
           setW(nb, onTop(nb, part)); setW(hb, headWant);
           const dq = hb.getWorldQuaternion(new T.Quaternion()).multiply(before.invert()); const f0 = new T.Vector3(0, 0, 1).applyQuaternion(before), f1 = f0.clone().applyQuaternion(dq);
-          gameTurn = { root: root.name, headYawInTheRoomDeg: +((Math.atan2(f1.x, f1.z) - Math.atan2(f0.x, f0.z)) * 180 / Math.PI).toFixed(2), headTurnDeg: +(2 * Math.acos(Math.min(1, Math.abs(dq.w))) * 180 / Math.PI).toFixed(2) };
+          gameTurn = { root: root.name, rootsUprightInTheRoom: new T.Vector3(0, 1, 0).applyQuaternion(man).toArray().map((x) => +x.toFixed(5)), headYawInTheRoomDeg: +((Math.atan2(f1.x, f1.z) - Math.atan2(f0.x, f0.z)) * 180 / Math.PI).toFixed(2), headTurnDeg: +(2 * Math.acos(Math.min(1, Math.abs(dq.w))) * 180 / Math.PI).toFixed(2) };
         }
         g.scene.updateMatrixWorld(true);
         // --aim2follows with --aim2head: the second place aims at that point of the head's frame as the head stands in THIS face (turned
@@ -186,7 +222,7 @@ try {
           // face.probeBehind: a second picture of the same view in which the head's draw is black but for the skin its file names as
           // behind the lips (extras.skinBehindTheLips), which is drawn pure green by its points; every other thing of the room draws
           // as it does and hides what it hides. Counted outside: px with green over 127 and no red and no blue.
-          let probeUrl = null, probeNamed = null;
+          let probeUrl = null, probeNamed = null, ownUrl = null;
           if (face.probeBehind) {
             let hm = null; head.traverse((o) => { if (o.isMesh && o.userData && o.userData.skinBehindTheLips) hm = o; });
             if (hm) { const n = hm.geometry.attributes.position.count; const col = new Float32Array(n * 3); for (const i of hm.userData.skinBehindTheLips) col[3 * i + 1] = 1; probeNamed = hm.userData.skinBehindTheLips.length;
@@ -211,12 +247,45 @@ try {
               R.render(g.scene, g.camera); probeUrl = R.domElement.toDataURL("image/png");
               hm.material.dispose(); hm.material = keptMat; if (keptCol) hm.geometry.setAttribute("color", keptCol); else hm.geometry.deleteAttribute("color"); }
           }
+          // face.probeEyes: a second picture of the same view that counts what of each eye stands in the opening, with no light in it:
+          // the head's skin pure red and the rest of the head's draw black; his left ball's white pure green and its disc (the iris
+          // and the pupil, with the wall round them) pure blue; his right ball's white green with blue (cyan) and its disc red with
+          // blue (magenta). A ball's disc is every point nearer its own front (+z of the ball) than the ring where two points share
+          // a place, and of that ring the point with the lower number. Every other thing of the room draws as it does.
+          if (face.probeEyes) {
+            let hm = null; head.traverse((o) => { if (o.isMesh && o.userData && o.userData.skinBehindTheLips && o.geometry.attributes._part) hm = o; });
+            const undo = [];
+            if (hm) { const n = hm.geometry.attributes.position.count; const col = new Float32Array(n * 3); const pa = hm.geometry.attributes._part; const PN = hm.userData.partNumbers || { skin: 0 };
+              for (let i = 0; i < n; i++) if (pa.getX(i) === PN.skin) col[3 * i] = 1;
+              const keptCol = hm.geometry.attributes.color; const keptMat = hm.material; const m0 = [].concat(keptMat)[0];
+              hm.geometry.setAttribute("color", new T.BufferAttribute(col, 3)); hm.material = new T.MeshBasicMaterial({ vertexColors: true, toneMapped: false, fog: false, side: m0.side });
+              undo.push(() => { hm.material.dispose(); hm.material = keptMat; if (keptCol) hm.geometry.setAttribute("color", keptCol); else hm.geometry.deleteAttribute("color"); }); }
+            balls.forEach((b, bi) => { if (!b) return; let bm = null; b.traverse((o) => { if (o.isMesh) bm = o; }); if (!bm) return;
+              const P = bm.geometry.attributes.position; const n = P.count; const col = new Float32Array(n * 3); const at = new Map(); let rim = -1;
+              for (let i = 0; i < n; i++) { const k = `${P.getX(i).toFixed(6)},${P.getY(i).toFixed(6)},${P.getZ(i).toFixed(6)}`; if (at.has(k)) { const r = Math.hypot(P.getX(i), P.getY(i), P.getZ(i)); rim = Math.max(rim, Math.acos(Math.max(-1, Math.min(1, P.getZ(i) / r)))); } else at.set(k, i); }
+              const seen = new Set();
+              for (let i = 0; i < n; i++) { const k = `${P.getX(i).toFixed(6)},${P.getY(i).toFixed(6)},${P.getZ(i).toFixed(6)}`; const r = Math.hypot(P.getX(i), P.getY(i), P.getZ(i)); const th = Math.acos(Math.max(-1, Math.min(1, P.getZ(i) / r)));
+                const disc = th < rim - 1e-5 || (Math.abs(th - rim) <= 1e-5 && !seen.has(k)); seen.add(k);
+                const c = bi === 0 ? (disc ? [0, 0, 1] : [0, 1, 0]) : (disc ? [1, 0, 1] : [0, 1, 1]); col[3 * i] = c[0]; col[3 * i + 1] = c[1]; col[3 * i + 2] = c[2]; }
+              const keptCol = bm.geometry.attributes.color; const keptMat = bm.material; const m0 = [].concat(keptMat)[0];
+              bm.geometry.setAttribute("color", new T.BufferAttribute(col, 3)); bm.material = new T.MeshBasicMaterial({ vertexColors: true, toneMapped: false, fog: false, side: m0.side });
+              undo.push(() => { bm.material.dispose(); bm.material = keptMat; if (keptCol) bm.geometry.setAttribute("color", keptCol); else bm.geometry.deleteAttribute("color"); }); });
+            R.render(g.scene, g.camera); probeUrl = R.domElement.toDataURL("image/png"); probeNamed = "eyes";
+            undo.forEach((f) => f());
+            // and a third picture, the same view lit as it is, but each ball drawn in its own picture's colour with no light on
+            // it and no tone curve (what the eye's picture holds at each pixel, to set against what the light makes of it)
+            const undo2 = [];
+            balls.forEach((b) => { if (!b) return; b.traverse((o) => { if (!o.isMesh) return; const m0 = [].concat(o.material)[0]; const kept = o.material;
+              o.material = new T.MeshBasicMaterial({ map: m0.map || null, color: m0.map ? 0xffffff : m0.color, toneMapped: false, fog: false, side: m0.side }); undo2.push(() => { o.material.dispose(); o.material = kept; }); }); });
+            R.render(g.scene, g.camera); ownUrl = R.domElement.toDataURL("image/png");
+            undo2.forEach((f) => f());
+          }
           hid.forEach((o) => { o.visible = true; });
           for (const [o, m0] of flats) o.material = m0; for (const o of lightsOff) o.visible = true;
           for (const [x, r0, c0, s0] of mattes) { x.roughness = r0; if (c0 !== undefined) x.clearcoat = c0; if (s0 !== undefined) x.specularIntensity = s0; x.needsUpdate = true; }
           meshes.forEach((m, i) => { if (keptInfl[i]) for (let k = 0; k < keptInfl[i].length; k++) m.morphTargetInfluences[k] = keptInfl[i][k]; }); if (pick && keptPick) pick.position.copy(keptPick);
           [hb, nb].forEach((b, i) => { if (b && kept[i]) b.quaternion.copy(kept[i]); }); balls.forEach((b, i) => { if (b && keptBalls[i]) b.quaternion.copy(keptBalls[i]); }); g.scene.updateMatrixWorld(true);
-          return { litOnly: true, probeUrl, probeNamed, pickRode, turnedDeg, gameTurn, dump, fromRest, lit, meshes: meshes.length, sides: sides.flat(), bones: [hb ? hb.name : null, nb ? nb.name : null] };
+          return { litOnly: true, probeUrl, probeNamed, ownUrl, pickRode, turnedDeg, gameTurn, dump, fromRest, lit, meshes: meshes.length, sides: sides.flat(), bones: [hb ? hb.name : null, nb ? nb.name : null] };
         }
         const rt = new T.WebGLRenderTarget(W, H); const px = () => { const b = new Uint8Array(W * H * 4); R.readRenderTargetPixels(rt, 0, 0, W, H, b); return b; };
         const draw = () => { R.setRenderTarget(rt); R.clear(); R.render(g.scene, g.camera); R.setRenderTarget(null); return px(); };
@@ -312,7 +381,7 @@ try {
         return { pickRode, turnedDeg, fromRest, wireUrl, partsUrl, normalsUrl, skinUrl, normalInfo, twoSided, ties, probe, headPx, back, through, back2, through2, near: g.camera.near, far: g.camera.far, by, box: back ? box : null, meshes: meshes.length, sides: sides.flat(), bones: [hb ? hb.name : null, nb ? nb.name : null], lit, maskUrl, soloUrl };
       }, { layRide, pickRest0: pickRest(tier), face, aimHead: o && o.follows ? o.follows : null, rest: fileRest(tier), litOnly: !!a.flag("litonly"), wantNormals: !!a.flag("normals"), twoAt: a.flag("twosided") ? a.flag("twosided").split(",").map(Number) : null, PUSH: a.flag("push", "1e-6"), W: o ? W : TW, H: o ? H : TH, probeAt: a.flag("probe") ? a.flag("probe").split(";").map((t) => t.split(",").map(Number)) : [] });
       const stem = `${tier}.${fname}.${pn}`;
-      if (r.litOnly) { writeFileSync(`${out}/${stem}.lit.png`, pngOf(r.lit)); if (r.probeUrl) { writeFileSync(`${out}/${stem}.probe.png`, pngOf(r.probeUrl)); console.log("probe: named " + r.probeNamed); } if (r.dump) writeFileSync(`${out}/${stem}.dump.json`, JSON.stringify(r.dump)); const row = { theToothpicksRide: { asked: rideFlag, thePageNamesVinceInOwnThing: ownNamed, laid: !!r.pickRode, movedFromItsRestMm: r.pickRode }, gameTurn: r.gameTurn, hide: face.hide || null, litOnly: true, eyesMatte: !!face.eyesMatte, eyesFlat: !!face.eyesFlat, tier, face: fname, place: pn, placeM: place, aimM: aim.map((x) => +x.toFixed(4)), fovDeg: +fov.toFixed(2), meshes: r.meshes, sides: r.sides, bones: r.bones, turnedDeg: r.turnedDeg, eyesAtRest: !!face.eyesAtRest, ballsFromTheFilesRestDegAsTheGameHeldThem: r.fromRest }; rows.push(row); console.log(JSON.stringify(row)); continue; }
+      if (r.litOnly) { writeFileSync(`${out}/${stem}.lit.png`, pngOf(r.lit)); if (r.probeUrl) { writeFileSync(`${out}/${stem}.probe.png`, pngOf(r.probeUrl)); console.log("probe: named " + r.probeNamed); } if (r.ownUrl) writeFileSync(`${out}/${stem}.own.png`, pngOf(r.ownUrl)); if (r.dump) writeFileSync(`${out}/${stem}.dump.json`, JSON.stringify(r.dump)); const row = { theToothpicksRide: { asked: rideFlag, thePageNamesVinceInOwnThing: ownNamed, laid: !!r.pickRode, movedFromItsRestMm: r.pickRode }, gameTurn: r.gameTurn, hide: face.hide || null, litOnly: true, eyesMatte: !!face.eyesMatte, eyesFlat: !!face.eyesFlat, tier, face: fname, place: pn, placeM: place, aimM: aim.map((x) => +x.toFixed(4)), fovDeg: +fov.toFixed(2), meshes: r.meshes, sides: r.sides, bones: r.bones, turnedDeg: r.turnedDeg, eyesAtRest: !!face.eyesAtRest, ballsFromTheFilesRestDegAsTheGameHeldThem: r.fromRest }; rows.push(row); console.log(JSON.stringify(row)); continue; }
       writeFileSync(`${out}/${stem}.lit.png`, pngOf(r.lit)); writeFileSync(`${out}/${stem}.mask.png`, pngOf(r.maskUrl)); writeFileSync(`${out}/${stem}.solo.png`, pngOf(r.soloUrl));
       if (r.normalsUrl) { writeFileSync(`${out}/${stem}.normals.png`, pngOf(r.normalsUrl)); writeFileSync(`${out}/${stem}.skin.png`, pngOf(r.skinUrl)); if (r.partsUrl) writeFileSync(`${out}/${stem}.parts.png`, pngOf(r.partsUrl)); } if (r.wireUrl) writeFileSync(`${out}/${stem}.wire.png`, pngOf(r.wireUrl));
       const row = { theToothpicksRide: { asked: rideFlag, thePageNamesVinceInOwnThing: ownNamed, laid: !!r.pickRode, movedFromItsRestMm: r.pickRode }, eyesMatte: !!face.eyesMatte, eyesFlat: !!face.eyesFlat, normalInfo: r.normalInfo, twoSided: r.twoSided, ties: r.ties, probe: r.probe, tier, face: fname, place: pn, placeM: place, aimM: aim.map((x) => +x.toFixed(4)), fovDeg: +fov.toFixed(2), headPixels: r.headPx, mmPerPixel: +(2 * HALF * 1000 / TW).toFixed(3), backFirst: r.back, nothingOfTheHeadBehind: r.through, backFirstWhenATieGoesToTheFront: r.back2, ofThoseNothingBehind: r.through2, cameraNearFar: [r.near, r.far], byMesh: r.by, boxOfBacks: r.box, meshes: r.meshes, sides: r.sides, bones: r.bones };
@@ -320,5 +389,5 @@ try {
       rows.push(row); console.log(JSON.stringify(row));
     }
   }
-} finally { await close(); }
+} finally { await closeAll(); }
 writeFileSync(`${out}/${tier}${one ? "." + one.name : ""}${a.flag("only") ? ".part" : ""}.rows.json`, JSON.stringify(rows, null, 1));
