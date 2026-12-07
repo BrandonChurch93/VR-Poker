@@ -78,14 +78,22 @@ const NAMED_MOST_MM = 0.5;
  * THE 5 mm ROW IS SEEN FAILING IN THIS NIGHT with the mend out: 10 ticks over 5 mm of 45,639 read (0 of 45,795 as
  * the code is, 3.7 mm at the most): 17113 (16.8 mm, look at his cards), 21631 (14.1, idle), 29362 (16.2, shuffle,
  * line E4.04), 29841 (5.8, look at his cards), 34445 (13.3, puff his cigar), 38937 (13.4) and 38939 (5.4; idle,
- * line A7.09), 40162 (16.2, shuffle), 40223 (58.1, idle), 40794 (5.1, puff his cigar). They are not named here:
- * the lead rules on pins.
+ * line A7.09), 40162 (16.2, shuffle), 40223 (58.1, idle), 40794 (5.1, puff his cigar). By the lead's B2848 (1)
+ * these ten are the named ticks now (NAMED below) and the ten above are a printed read.
  */
-const NAMED = new Set([5025, 8722, 28669, 28670, 32261, 32263, 42415, 45033, 53582, 58418]);
+const NAMED = new Set([17113, 21631, 29362, 29841, 34445, 38937, 38939, 40162, 40223, 40794]);
+/**
+ * RULED (the lead's B2848 (1), Dec 7, 2026: "the ten at which the 5 mm row is seen failing with the mend out ...
+ * take the place of the ten carried; the old ten stay as a printed read and pin nothing. A pin never seen failing
+ * is struck"). NAMED above is those ten: with the mend out in memory his left hold stepped 16.8, 14.1, 16.2, 5.8,
+ * 13.3, 13.4, 5.4, 16.2, 58.1 and 5.1 mm on them (the probe told of above, read again on the joiner's 5b720bc2:
+ * the same ten, the same numbers). The ten carried before are read and printed, and hold no bar.
+ */
+const PRINTED = [5025, 8722, 28669, 28670, 32261, 32263, 42415, 45033, 53582, 58418] as const;
 
 describe("Sal's left hold between two steps of his body, his shoulders standing, his face drawn smooth", () => {
   for (const seed of SEEDS) {
-    it(`night.first, seed ${seed}, the list read, the rough files: on no such tick does his left hold go further than ${HOLD_MOST_MM} mm${seed === 2 ? `; the ${NAMED.size} named ticks ${NAMED_MOST_MM} mm at the most, NEVER SEEN FAILING IN THIS NIGHT (B2838 (4))` : ""}`, async () => {
+    it(`night.first, seed ${seed}, the list read, the rough files: on no such tick does his left hold go further than ${HOLD_MOST_MM} mm${seed === 2 ? `; the ${NAMED.size} named ticks, seen failing with the mend out in memory, ${NAMED_MOST_MM} mm at the most (B2848 (1))` : ""}`, async () => {
       const said = (await readTheList()) ? "the list read" : "silent lengths";
       expect(said, "this row's ticks are the page's").toBe("the list read");
       const man = await joinFromDisk("rough", { stepped: false });
@@ -99,6 +107,7 @@ describe("Sal's left hold between two steps of his body, his shoulders standing,
       let read = 0, stood = 0, most = 0, mostAt = "";
       const over: string[] = [];
       let named = 0, namedMost = 0, namedAt = 0;
+      const namedRead: string[] = [], printedRead: string[] = [];
       while (!world.game.over && world.tick < 400_000) {
         night.engine.step(1);
         const tick = world.tick;
@@ -114,7 +123,8 @@ describe("Sal's left hold between two steps of his body, his shoulders standing,
             const at = `tick ${tick}, ${s.action} since ${s.actionSince}, line ${s.lineId ?? "-"}, ${shown.now?.name ?? "-"} step ${typeof shown.now?.step === "number" ? shown.now.step.toFixed(2) : "-"}`;
             if (mm > most) { most = mm; mostAt = at; }
             if (mm > HOLD_MOST_MM) over.push(`${mm.toFixed(1)} mm at ${at}`);
-            if (seed === 2 && NAMED.has(tick)) { named++; if (mm >= namedMost) { namedMost = mm; namedAt = tick; } }
+            if (seed === 2 && NAMED.has(tick)) { named++; namedRead.push(`${tick} ${mm.toFixed(2)}`); if (mm >= namedMost) { namedMost = mm; namedAt = tick; } }
+            if (seed === 2 && (PRINTED as readonly number[]).includes(tick)) printedRead.push(`${tick} ${mm.toFixed(2)}`);
           }
         }
         was.copy(now);
@@ -125,7 +135,7 @@ describe("Sal's left hold between two steps of his body, his shoulders standing,
       expect(stood, "ticks read").toBeGreaterThan(10_000);
       expect(over, `ticks his left hold goes over ${HOLD_MOST_MM} mm with his shoulders standing`).toEqual([]);
       if (seed === 2) {
-        // NEVER SEEN FAILING IN THIS NIGHT: with the mend out in memory each of the ten reads as it does here (see NAMED).
+        console.log(`MEASURED seed 2, the ${NAMED.size} named ticks (seen failing with the mend out in memory, B2848 (1)), tick and mm: ${namedRead.join("; ")}. PRINTED, NO BAR, the ten carried before (never seen failing in this night), those of them that are such ticks, tick and mm: ${printedRead.join("; ") || "none"}`);
         expect(named, "the named ticks that are such ticks").toBe(NAMED.size);
         expect(namedMost, `his left hold's furthest step on the ${NAMED.size} named ticks, mm`).toBeLessThanOrEqual(NAMED_MOST_MM);
       }
