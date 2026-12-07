@@ -1,0 +1,32 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/rows_paint_copy.py",
+ "head": "pair85.glb",
+ "headSha256": "b4e389f56a133da746b2e695fea84afd92276fbe51cccfb99c22376252a2c1d2",
+ "paint": [
+  {
+   "rowsFile": "vince.hairline.rows48.hs6.json",
+   "rows": 48,
+   "colour": [
+    0,
+    255,
+    0
+   ],
+   "texelsPainted": 10138
+  },
+  {
+   "rowsFile": "vince.hs6.hairline.rows_outside48.near40mm.txt",
+   "rows": 62,
+   "colour": [
+    255,
+    0,
+    255
+   ],
+   "texelsPainted": 5764
+  }
+ ],
+ "out": "pair85paint.glb",
+ "outSha256": "890a981e7d47cecc4d5fc05b62c6e486879669a267d5eb2a6ef9753440b84e30",
+ "outBytes": 3653480,
+ "everyPointRowAndUnwrappingAsBefore": true,
+ "colourPicture": "JPEG, quality 95, no subsampling (a counting copy, not the picture's own tables)"
+}
