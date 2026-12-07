@@ -52,6 +52,13 @@ const BROWSER_TESTS = [
   "tests/scene.sal.eye-glint.browser.test.ts",
   "tests/scene.sal.lid-rim.browser.test.ts",
   "tests/scene.sal.under-eye-color.browser.test.ts",
+  // Six files of Sal's head's abe087ed5, each opens a page; listed here by the joiner by rule 7.
+  "tests/scene.sal.blink-slit.browser.test.ts",
+  "tests/scene.sal.closed-lid-colour.browser.test.ts",
+  "tests/scene.sal.closed-lid-spread.browser.test.ts",
+  "tests/scene.sal.laugh-flap.browser.test.ts",
+  "tests/scene.sal.rough-lid-wedge-block.browser.test.ts",
+  "tests/scene.sal.whole-blink.browser.test.ts",
   "tests/table.far.browser.test.ts",
   "tests/table.wholehand.browser.test.ts",
   "tests/tools.bed.test.ts",
