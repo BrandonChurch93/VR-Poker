@@ -11,13 +11,14 @@ import {
   loadPerformances,
 } from "../src/faces/store";
 import { createEngine } from "../src/core/engine";
+import { emptyWorld } from "../src/core/world";
 import { createSound, isFirstNightLine, loadRank } from "../src/sound";
 import { createPlayer } from "../src/sound/player";
 import { FakeAudio } from "../src/sound/testing/fake-audio";
 import { talkJoin } from "../src/talk";
 import { gameSystem } from "../src/game/system";
 import { config } from "../src/core/config";
-import { waitForButtonLines } from "../src/ui/page/button-decode";
+import { openingLineIds, waitForButtonLines } from "../src/ui/page/button-decode";
 
 const ROOT = resolve(__dirname, "..");
 const realIndex = JSON.parse(readFileSync(join(ROOT, "public/faces/index.json"), "utf8")) as {
@@ -704,5 +705,72 @@ describe("B2200 (2) live-page deferral: first drawn frame waits for no face or s
       await facesLoadP;
       fetchSpy.mockRestore();
     }
+  });
+
+  it("B2359 (6): waitForButtonLines re-wants pending ids on every poll so a line fetched after the 96 MB decoded budget is full decodes inside the bound", async () => {
+    const world = emptyWorld(config, 1987);
+    let fetched = false;
+    let decoded = false;
+    const wantCalls: string[][] = [];
+    const soundStub = {
+      want(ids: readonly string[]) {
+        wantCalls.push([...ids]);
+        if (!ids.includes("E1.01")) return;
+        if (!fetched) {
+          // First want starts fetch while 96 MB decoded budget is full; decode only happens when wanted again after fetch finishes.
+          setTimeout(() => {
+            fetched = true;
+          }, 12);
+        } else {
+          decoded = true;
+        }
+      },
+      isLineLoaded: (id: string) => id === "E1.01" && decoded,
+      lineSeconds: (id: string) => (id === "E1.01" ? 5.0 : undefined),
+    };
+
+    const res = await waitForButtonLines(world, soundStub, { boundMs: 200, pollMs: 5 });
+    expect(res.wanted).toEqual(["E1.01"]);
+    expect(res.timedOut).toBe(false);
+    expect(decoded).toBe(true);
+    expect(wantCalls.length).toBeGreaterThanOrEqual(2);
+    expect(wantCalls.every((call) => call.includes("E1.01"))).toBe(true);
+  });
+
+  it("B2359 (6): later night opening (E3.02, E3.04, E3.07) re-wants pending ids on every poll until all three decode inside the bound", async () => {
+    const world = emptyWorld(config, 1987);
+    world.talk.memory = { nightsPlayed: 1, lastNightBust: false, heard: [] };
+    expect(openingLineIds(world)).toEqual(["E3.02", "E3.04", "E3.07"]);
+
+    const fetchDelayMs: Record<string, number> = { "E3.02": 8, "E3.04": 16, "E3.07": 24 };
+    const fetchStarted = new Set<string>();
+    const fetched = new Set<string>();
+    const decoded = new Set<string>();
+    const wantCalls: string[][] = [];
+
+    const soundStub = {
+      want(ids: readonly string[]) {
+        wantCalls.push([...ids]);
+        for (const id of ids) {
+          if (decoded.has(id)) continue;
+          if (!fetchStarted.has(id)) {
+            fetchStarted.add(id);
+            setTimeout(() => fetched.add(id), fetchDelayMs[id] ?? 10);
+          } else if (fetched.has(id)) {
+            decoded.add(id);
+          }
+        }
+      },
+      isLineLoaded: (id: string) => decoded.has(id),
+      lineSeconds: (id: string) => (id in fetchDelayMs ? 4.0 : undefined),
+    };
+
+    const res = await waitForButtonLines(world, soundStub, { boundMs: 250, pollMs: 5 });
+    expect(res.wanted).toEqual(["E3.02", "E3.04", "E3.07"]);
+    expect(res.timedOut).toBe(false);
+    expect(["E3.02", "E3.04", "E3.07"].every((id) => decoded.has(id))).toBe(true);
+    expect(wantCalls.length).toBeGreaterThanOrEqual(3);
+    // Later polls only re-want the still-pending subset.
+    expect(wantCalls[wantCalls.length - 1]).toEqual(["E3.07"]);
   });
 });
