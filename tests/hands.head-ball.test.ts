@@ -21,6 +21,7 @@ import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { Inputs, InputSource, Vec3, World } from "../src/core/world";
 import { scriptedHands } from "../src/hands/sources/scripted";
+import { HEAD_BALL_MEN, HEAD_BALL_STAND_IN, headBallRadiusOf } from "../src/hands/head-ball";
 import type { HandsMore, HeldBackBy } from "../src/hands/state";
 import { tablePort } from "../src/hands/table-port";
 import { readTheList } from "../src/sound/testing/listread";
@@ -31,8 +32,8 @@ const LEAD = 50;
 const REST = 40;
 /** A step of a man's head in one tick over this, metres, frees the hand on the tick after. */
 const STEP_M = 0.05;
-/** The men whose ball's radius is a stand-in. */
-const STAND_IN: Man[] = ["Vince", "Donnie"];
+/** The men whose ball's radius is a stand-in: the table of src/hands/head-ball.ts says which. */
+const STAND_IN: Man[] = HEAD_BALL_MEN.filter((m) => HEAD_BALL_STAND_IN[m]);
 
 const over = (man: Man) => {
   const night = startNight({ preset: "night.later", seed: 1987 });
@@ -117,6 +118,26 @@ describe("a hand led to the top of a man's head", () => {
       expect(g.byHim, `${man}: ticks of ${REST} held back by him`).toBeGreaterThanOrEqual(REST - g.steps);
       expect(Object.keys(g.parts).filter((k) => k !== "hair" && k !== "face"), `${man}: parts other than his hair and face`).toEqual([]);
       expect(g.parts.hair ?? 0, `${man}: ticks held back by his hair`).toBeGreaterThanOrEqual(30);
+    }
+  });
+
+  it("is one ball for the hands and the table: the port's ball stands at world.men.<man>.head with the radius the table of head-ball.ts gives", async () => {
+    await readTheList();
+    const night = startNight({ preset: "night.later", seed: 1987 });
+    night.engine.step(60);
+    const world = night.engine.world;
+    const solids = tablePort.solids(world);
+    for (const man of HEAD_BALL_MEN) {
+      const ball = solids.find((s) => s.name === `${man}.head`);
+      expect(ball?.kind, `${man}: a ball`).toBe("ball");
+      if (ball?.kind !== "ball") continue;
+      const head = world.men[man]?.head;
+      expect(head, `${man}: his head's row`).toBeDefined();
+      expect(ball.c, `${man}: the ball's middle is his head's middle, no offset`).toEqual([head![0], head![1], head![2]]);
+      expect(ball.r, `${man}: the radius`).toBe(headBallRadiusOf(man));
+      expect(ball.r).toBeGreaterThan(0.1);
+      expect(ball.r).toBeLessThan(0.3);
+      console.log(`[head-ball] ${man}: one ball, middle ${ball.c.map((v) => v.toFixed(4)).join(", ")}, radius ${ball.r.toFixed(4)} m${HEAD_BALL_STAND_IN[man] ? " (A STAND-IN)" : ""}`);
     }
   });
 });
