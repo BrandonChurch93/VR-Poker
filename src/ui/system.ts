@@ -582,6 +582,26 @@ const activeReachBoxes = (world: Readonly<World>, c: ShowcaseConfig): { hands: B
  * so `placeCaption` stays fast while covering every step of every action a man is in or
  * begins while the line is up.
  */
+interface LookaheadState {
+  lastHead: (Vec3 | null)[];
+  baseHead: (Vec3 | null)[];
+  baseHeadBox: (Box | null)[];
+  lastHandL: (Vec3 | null)[];
+  lastHandR: (Vec3 | null)[];
+  idleSampled: [boolean, boolean, boolean];
+  poseMemo: Map<number, ManPose>;
+}
+
+const makeLookaheadState = (): LookaheadState => ({
+  lastHead: [null, null, null],
+  baseHead: [null, null, null],
+  baseHeadBox: [null, null, null],
+  lastHandL: [null, null, null],
+  lastHandR: [null, null, null],
+  idleSampled: [false, false, false],
+  poseMemo: new Map(),
+});
+
 const appendLineLookaheadRange = (
   world: Readonly<World>,
   fromTick: number,
@@ -594,12 +614,15 @@ const appendLineLookaheadRange = (
   menHandsOut?: Box[],
   cache?: WorldUiCache,
   poseMemo?: Map<number, ManPose>,
+  state?: LookaheadState,
+  maxSamplesPerMan = 6,
 ): void => {
-  const lastHead: (Vec3 | null)[] = [null, null, null];
-  const baseHead: (Vec3 | null)[] = [null, null, null];
-  const baseHeadBox: (Box | null)[] = [null, null, null];
-  const lastHandL: (Vec3 | null)[] = [null, null, null];
-  const lastHandR: (Vec3 | null)[] = [null, null, null];
+  const lastHead = state ? state.lastHead : [null, null, null];
+  const baseHead = state ? state.baseHead : [null, null, null];
+  const baseHeadBox = state ? state.baseHeadBox : [null, null, null];
+  const lastHandL = state ? state.lastHandL : [null, null, null];
+  const lastHandR = state ? state.lastHandR : [null, null, null];
+  const memo = state ? state.poseMemo : poseMemo;
   const per = Math.max(1, Math.round(c.clock.tickHz / c.clock.puppetStepHz));
   const movedEnough = (prev: Vec3 | null, cur: Vec3, threshSq: number): boolean => {
     if (!prev) return true;
@@ -612,11 +635,11 @@ const appendLineLookaheadRange = (
   const sw: { -readonly [K in keyof World]: World[K] } = { ...world };
   const sampleManAt = (mi: number, man: ManName, ft: number) => {
     const stepKey = mi * 1_000_000 + Math.floor(ft / per);
-    let p = poseMemo?.get(stepKey);
+    let p = memo?.get(stepKey);
     if (!p) {
       sw.tick = ft;
       p = manPose(sw, man, c);
-      poseMemo?.set(stepKey, p);
+      memo?.set(stepKey, p);
     }
     if (movedEnough(lastHead[mi], p.head, 0.015 * 0.015)) {
       lastHead[mi] = p.head;
@@ -662,9 +685,16 @@ const appendLineLookaheadRange = (
     const man = MEN[mi];
     const mState = world.men[man];
     const hasAction = Boolean(mState && mState.action !== "idle" && mState.actionUntil >= fromTick);
+    if (!hasAction && state) {
+      if (state.idleSampled[mi]) continue;
+      state.idleSampled[mi] = true;
+    }
     const activeEnd = hasAction ? Math.min(end, mState.actionUntil + stride) : fromTick;
     const spanT = activeEnd - fromTick;
-    const manStride = spanT > stride * 6 ? Math.max(stride, Math.ceil(spanT / 6 / stride) * stride) : stride;
+    const manStride =
+      spanT > stride * maxSamplesPerMan
+        ? Math.max(stride, Math.ceil(spanT / maxSamplesPerMan / stride) * stride)
+        : stride;
     const firstFt = hasAction ? fromTick - (fromTick % stride) + (fromTick % stride === 0 ? 0 : stride) : fromTick;
     let lastFt = -1;
     if (firstFt > fromTick) {
@@ -715,6 +745,7 @@ interface PreplaceJob {
   obstacles: Box[];
   menHands: Box[];
   cardsHandObstacles: Box[];
+  lookahead: LookaheadState;
 }
 
 interface ReadySlotJob {
@@ -732,7 +763,21 @@ interface WorldUiCache {
   softBlocked: Map<string, string>;
   lastSpeakerPlace: Map<ManName, Pick<Placement, "p" | "q" | "atEdge" | "widthM" | "heightM">>;
   headBoxOffsets: Map<ManName, HeadBoxOffset>;
-  preplaced: Map<string, { lineId: string; firstPartTick: number; place: Placement; eyeP: Vec3; eyeQ: Quat; prevP: Vec3 | null; actionsKey: string }>;
+  preplaced: Map<
+    string,
+    {
+      lineId: string;
+      firstPartTick: number;
+      place: Placement;
+      eyeP: Vec3;
+      eyeQ: Quat;
+      prevP: Vec3 | null;
+      actionsKey: string;
+      faces: Box[];
+      menHands: Box[];
+      cardsHandObstacles: Box[];
+    }
+  >;
   preplaceJob: PreplaceJob | null;
   readySlot: Map<ManName, { place: Placement; tick: number; eyeP: Vec3; eyeQ: Quat }>;
   readyJob: ReadySlotJob;
@@ -1408,14 +1453,18 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
                       hitsAny(d.input.reachObstacles) ||
                       hitsAny(d.input.softObstacles);
                     if (!blocked) {
-                      const span = Math.min(240, Math.max(1, d.effEndTick - tick));
-                      if (span > 4) {
-                        const raFaces: Box[] = [];
-                        const raObs: Box[] = [];
-                        const raMenHands: Box[] = [];
-                        const raCardsHand: Box[] = [];
-                        appendLineLookaheadRange(world, tick + 1, tick + span, c, raFaces, raObs, raCardsHand, 4, raMenHands, cache, poseMemo);
-                        blocked = hitsAny(raFaces) || hitsAny(raMenHands) || hitsAny(raCardsHand);
+                      if (pre && pre.actionsKey === actionsKey) {
+                        blocked = hitsAny(pre.faces) || hitsAny(pre.menHands) || hitsAny(pre.cardsHandObstacles);
+                      } else {
+                        const span = Math.min(240, Math.max(1, d.effEndTick - tick));
+                        if (span > 4) {
+                          const raFaces: Box[] = [];
+                          const raObs: Box[] = [];
+                          const raMenHands: Box[] = [];
+                          const raCardsHand: Box[] = [];
+                          appendLineLookaheadRange(world, tick + 1, tick + span, c, raFaces, raObs, raCardsHand, 4, raMenHands, cache, poseMemo);
+                          blocked = hitsAny(raFaces) || hitsAny(raMenHands) || hitsAny(raCardsHand);
+                        }
                       }
                     }
                     if (!blocked) {
@@ -1491,6 +1540,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
           (coming ? coming.some((l) => l.cutTick === null && l.lineId === cache.preplaceJob!.lineId) : false));
       if (!stillPending || cache.preplaced.has(jk)) cache.preplaceJob = null;
     }
+    let justCreatedJob = false;
     if (!cache.preplaceJob) {
       let best: {
         lineId: string;
@@ -1532,7 +1582,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
           maxH: number;
         };
         const lead = b.firstPartTick - tick;
-        const nSlices = Math.min(4, Math.max(0, lead - 1));
+        const nSlices = Math.min(8, Math.max(0, lead - 1));
         const span = Math.min(240, Math.max(1, b.endTick - b.firstPartTick));
         const sliceRanges: [number, number][] = [];
         if (nSlices > 0) {
@@ -1557,14 +1607,30 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
           obstacles: reachEnv.hands.slice(),
           menHands: reachEnv.hands.slice(),
           cardsHandObstacles: [],
+          lookahead: makeLookaheadState(),
         };
+        justCreatedJob = lead > sliceRanges.length + 1;
       }
     }
     const job = cache.preplaceJob;
-    if (job) {
+    if (job && !justCreatedJob) {
       if (job.sliceIdx < job.sliceRanges.length) {
         const [fromT, toT] = job.sliceRanges[job.sliceIdx];
-        appendLineLookaheadRange(world, fromT, toT, c, job.faces, job.obstacles, job.cardsHandObstacles, 4, job.menHands, cache);
+        appendLineLookaheadRange(
+          world,
+          fromT,
+          toT,
+          c,
+          job.faces,
+          job.obstacles,
+          job.cardsHandObstacles,
+          4,
+          job.menHands,
+          cache,
+          job.lookahead.poseMemo,
+          job.lookahead,
+          2,
+        );
         job.sliceIdx++;
       } else {
         if (job.sliceRanges.length === 0) {
@@ -1580,13 +1646,17 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
             4,
             job.menHands,
             cache,
+            job.lookahead.poseMemo,
+            job.lookahead,
+            4,
           );
         }
         const eyes = eyesView(inputs.head, c);
         const { cardsHandObstacles, reachObstacles, restObstacles } = trialEPlayerObstacles(world, c);
         const cards = playerCardsBox(world);
         const startWorld = { ...world, tick: job.startTick + 1 };
-        const speakerBox = headBox(startWorld, job.speaker, c);
+        const spkIdx = MEN.indexOf(job.speaker);
+        const speakerBox = (spkIdx >= 0 ? job.lookahead.baseHeadBox[spkIdx] : null) ?? headBox(startWorld, job.speaker, c);
         const lastPlace = cache.lastSpeakerPlace.get(job.speaker) ?? null;
         const placed = placeCaption(
           {
@@ -1620,6 +1690,9 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
           eyeQ: [hq[0], hq[1], hq[2], hq[3]],
           prevP: lastPlace ? [lastPlace.p[0], lastPlace.p[1], lastPlace.p[2]] : null,
           actionsKey: preActionsKey,
+          faces: job.faces,
+          menHands: job.menHands,
+          cardsHandObstacles: job.cardsHandObstacles,
         });
         if (cache.preplaced.size > 16) {
           const oldest = cache.preplaced.keys().next().value;
