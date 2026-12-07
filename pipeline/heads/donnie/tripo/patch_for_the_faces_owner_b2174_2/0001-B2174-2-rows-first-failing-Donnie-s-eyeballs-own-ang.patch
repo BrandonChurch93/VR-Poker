@@ -1,0 +1,193 @@
+From 5777dc88a2d21cd35e0cc8c732a094ab5c77b520 Mon Sep 17 00:00:00 2001
+From: Brandon Church <200545962+BrandonChurch93@users.noreply.github.com>
+Date: Mon, 7 Dec 2026 06:35:16 +0000
+Subject: [PATCH 1/2] B2174 (2): rows first, failing: Donnie's eyeballs' own
+ angles and the aim's row at 1 degree
+
+src/faces/heads.own.json carries each ball's own angle against the head's forward with no
+look laid (MEASURED on Donnie's head files by pipeline/heads/donnie/tripo/eye_forward_read.py,
+agent/head-donnie). tests/faces.eye-own-forward.test.ts turns two bare nodes with the real
+applyFace: held on the player the left ball's forward reads 6.09 deg and the right's 4.45 deg
+off its line to the seat (bar 1 degree): seen failing. Sal and Vince have no entry.
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>
+---
+ src/faces/heads.own.json            |   8 ++
+ tests/faces.eye-own-forward.test.ts | 150 ++++++++++++++++++++++++++++
+ 2 files changed, 158 insertions(+)
+ create mode 100644 src/faces/heads.own.json
+ create mode 100644 tests/faces.eye-own-forward.test.ts
+
+diff --git a/src/faces/heads.own.json b/src/faces/heads.own.json
+new file mode 100644
+index 000000000..8ea38425d
+--- /dev/null
++++ b/src/faces/heads.own.json
+@@ -0,0 +1,8 @@
++{
++  "what": "Numbers of a head that its file does not carry. B2174 (1), (2): each eyeball's own angle against the head's forward (+z) with no look laid, degrees; yaw to his left is positive, pitch down is positive (the signs of applyFace). The aim takes them off when a look is laid, so that each ball's forward lies on its line; with no look laid the balls stand as the file has them. A man with no entry here is aimed as before.",
++  "readBy": "pipeline/heads/donnie/tripo/eye_forward_read.py on agent/head-donnie (the middle of each ball's painted disc from the ball's own middle)",
++  "Donnie": {
++    "rough": { "readOnSha256": ["729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07", "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91"], "eyeOwnDegrees": { "left": { "yaw": 6.09, "pitch": 0.23 }, "right": { "yaw": -4.25, "pitch": -1.32 } } },
++    "film": { "readOnSha256": ["657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96", "f434dd404c949a36e6c818f4aa84f37c1da3f5f3e432f0ffe9d00d7964b4aeb7"], "eyeOwnDegrees": { "left": { "yaw": 6.07, "pitch": 0.23 }, "right": { "yaw": -4.23, "pitch": -1.31 } } }
++  }
++}
+diff --git a/tests/faces.eye-own-forward.test.ts b/tests/faces.eye-own-forward.test.ts
+new file mode 100644
+index 000000000..d61677dad
+--- /dev/null
++++ b/tests/faces.eye-own-forward.test.ts
+@@ -0,0 +1,150 @@
++// B2174 (1), (2) (Dec 6, 2026): Donnie's two eyeballs stand turned in his head file with no look laid
++// (MEASURED by pipeline/heads/donnie/tripo/eye_forward_read.py on his rough head: left 6.09 deg to his
++// left, right 4.25 deg to his right, 10.46 deg apart), because each ball's painted disc sits where the
++// disc of Brandon's own head sits. The page turned each ball by the look's angles from that standing, so
++// held on the player each ball's forward lay that far off its line to the seat (B1945's row: 1 degree).
++// The lead's ruling: the files stay; the aim takes off each ball's own angle when a look is laid
++// (src/faces/heads.own.json), and a head with no entry there is aimed as before.
++//
++// These rows turn two bare nodes with the real applyFace: no head file is read and no picture is drawn.
++// The page's own row (each ball's forward against its line on a drawn still) is the head builder's, in
++// pipeline/heads/donnie/tripo/shapes.test.mjs.
++import * as THREE from "three";
++import { describe, expect, it } from "vitest";
++import { config } from "../src/core/config";
++import type { Vec3 } from "../src/core/world";
++import type { ManName } from "../src/game/events";
++import { makeWorldTake, worldAt } from "../src/capture/worldtake";
++import { faceAt } from "../src/faces";
++import { applyFace, type Head } from "../src/faces/head";
++import { HEAD_NUMBERS_STATED } from "../src/faces/live";
++import type { Face, HeadNumbers } from "../src/faces/types";
++import own from "../src/faces/heads.own.json";
++import { frameOf, plainSeatedHead } from "../src/scenes/sal/puppet/pose";
++
++const RAD = Math.PI / 180;
++const SEAT_POINT: Vec3 = [0, 1.32, 0.9];
++type Angles = { left: { yaw: number; pitch: number }; right: { yaw: number; pitch: number } };
++const entryOf = (man: ManName, set: "rough" | "film"): Angles | undefined =>
++  (own as unknown as Record<string, Record<string, { eyeOwnDegrees?: Angles }> | undefined>)[man]?.[set]?.eyeOwnDegrees;
++
++/** The ball's forward with no look laid, in the head's own space, from its two angles. */
++const forwardOf = (a: { yaw: number; pitch: number } | undefined) =>
++  new THREE.Vector3(0, 0, 1).applyEuler(new THREE.Euler((a?.pitch ?? 0) * RAD, (a?.yaw ?? 0) * RAD, 0, "YXZ"));
++
++/** Two bare balls on a bare head at the man's seat, each with a mark on its own forward. */
++const bareHead = (man: ManName, numbers: HeadNumbers, stands: Angles | undefined, half: number) => {
++  const fr = frameOf(man, config);
++  const trunk = new THREE.Group();
++  const p = plainSeatedHead(man, config);
++  trunk.position.set(p[0], p[1], p[2]);
++  trunk.rotation.set(0, Math.atan2(fr.f[0], fr.f[2]), 0);
++  const headNode = new THREE.Group();
++  trunk.add(headNode);
++  const ball = (x: number, a: { yaw: number; pitch: number } | undefined) => {
++    const node = new THREE.Group();
++    node.position.set(x, 0, 0);
++    const mark = new THREE.Object3D();
++    mark.position.copy(forwardOf(a));
++    node.add(mark);
++    headNode.add(node);
++    return { node, mark };
++  };
++  const left = ball(half, stands?.left);
++  const right = ball(-half, stands?.right);
++  const head: Head = {
++    man,
++    set: "rough",
++    root: headNode,
++    skins: [],
++    names: [],
++    missing: [],
++    eyes: { left: left.node, right: right.node },
++    eyeRest: { left: new THREE.Quaternion(), right: new THREE.Quaternion() },
++    numbers,
++    numbersFrom: "stated",
++    own: null,
++  };
++  /** Degrees between a ball's forward and the line from its middle to the point, after the face is put on. */
++  const off = (face: Face, point: Vec3) => {
++    headNode.rotation.set(face.head.pitch, face.head.yaw + face.shoulders.yaw, 0, "YXZ");
++    applyFace(head, face);
++    trunk.updateMatrixWorld(true);
++    const one = (b: { node: THREE.Object3D; mark: THREE.Object3D }) => {
++      const at = b.node.getWorldPosition(new THREE.Vector3());
++      const f = b.mark.getWorldPosition(new THREE.Vector3()).sub(at).normalize();
++      const line = new THREE.Vector3(point[0], point[1], point[2]).sub(at).normalize();
++      return Math.acos(Math.max(-1, Math.min(1, f.dot(line)))) / RAD;
++    };
++    return { left: one(left), right: one(right), quats: { left: left.node.quaternion.clone(), right: right.node.quaternion.clone() } };
++  };
++  return { head, off, seat: { eyes: p as Vec3, forward: fr.f as Vec3, up: [0, 1, 0] as Vec3, eyeHalfM: half } };
++};
++
++const take = makeWorldTake({ seed: 1988 });
++const baseWorld = worldAt(take, 600);
++const heldOnYou = (man: ManName) => ({
++  ...baseWorld,
++  men: { ...baseWorld.men, [man]: { ...baseWorld.men[man], lookAt: "You" as const, lookPoint: SEAT_POINT, lookFromPoint: SEAT_POINT, lookSince: 500 } },
++});
++const noLook = (man: ManName) => ({
++  ...baseWorld,
++  men: { ...baseWorld.men, [man]: { ...baseWorld.men[man], lookAt: null, lookPoint: null, lookFromPoint: null } },
++});
++const faceOf = (man: ManName, world: unknown, seat: unknown, numbers: HeadNumbers): Face =>
++  faceAt({ man, world, tick: 600, config, performance: null, lastPerformance: null, seat, rest: { brow: 0, smile: 0, lid: 0 }, head: numbers } as never);
++
++describe("the aim takes off each eyeball's own angle when a look is laid (B2174 (1), (2))", () => {
++  const HALF = 0.033;
++  for (const set of ["rough", "film"] as const) {
++    it(`Donnie, ${set}: held on the player each ball's forward lies within 1 degree of its line to the seat (B1945's row)`, () => {
++      const stands = entryOf("Donnie", set);
++      expect(stands, "src/faces/heads.own.json carries Donnie's two angles").toBeTruthy();
++      const numbers = { ...HEAD_NUMBERS_STATED, eyeOwnDegrees: stands } as HeadNumbers;
++      const b = bareHead("Donnie", numbers, stands, HALF);
++      const got = b.off(faceOf("Donnie", heldOnYou("Donnie"), b.seat, numbers), SEAT_POINT);
++      console.log(`MEASURED B2174 (2) Donnie ${set}: held on the player, the left ball's forward ${got.left.toFixed(2)} deg and the right ball's ${got.right.toFixed(2)} deg off its line to the seat (bar 1; the balls stand ${stands!.left.yaw} and ${stands!.right.yaw} deg from the head's forward with no look laid)`);
++      expect(got.left, "left ball, degrees off its line").toBeLessThanOrEqual(1);
++      expect(got.right, "right ball, degrees off its line").toBeLessThanOrEqual(1);
++    });
++  }
++
++  it("Donnie: the look's own angles and the eyeLook shapes are the ones a head with no entry gets (the lids do not move by it)", () => {
++    const stands = entryOf("Donnie", "rough");
++    const withEntry = { ...HEAD_NUMBERS_STATED, eyeOwnDegrees: stands } as HeadNumbers;
++    const b = bareHead("Donnie", withEntry, stands, HALF);
++    const a = faceOf("Donnie", heldOnYou("Donnie"), b.seat, withEntry);
++    const z = faceOf("Donnie", heldOnYou("Donnie"), b.seat, HEAD_NUMBERS_STATED);
++    expect(a.eyes.left.yaw).toBe(z.eyes.left.yaw);
++    expect(a.eyes.left.pitch).toBe(z.eyes.left.pitch);
++    expect(a.eyes.right.yaw).toBe(z.eyes.right.yaw);
++    expect(a.eyes.right.pitch).toBe(z.eyes.right.pitch);
++    expect(a.head).toEqual(z.head);
++    expect(a.shoulders).toEqual(z.shoulders);
++    expect(a.shapes).toEqual(z.shapes);
++  });
++
++  it("Donnie: with no look laid the balls stand as the file has them", () => {
++    const stands = entryOf("Donnie", "rough");
++    const numbers = { ...HEAD_NUMBERS_STATED, eyeOwnDegrees: stands } as HeadNumbers;
++    const b = bareHead("Donnie", numbers, stands, HALF);
++    const face = faceOf("Donnie", noLook("Donnie"), undefined, numbers);
++    const got = b.off(face, SEAT_POINT);
++    const want = new THREE.Quaternion().setFromEuler(new THREE.Euler(face.eyes.left.pitch, face.eyes.left.yaw, 0, "YXZ"));
++    expect(got.quats.left.angleTo(want) / RAD, "left ball: the look's own turn from the file's standing and nothing more").toBeLessThan(1e-4);
++  });
++
++  for (const man of ["Sal", "Vince"] as ManName[]) {
++    it(`${man}: no entry, so the balls are turned by the look's angles from the file's standing, as before`, () => {
++      expect(entryOf(man, "rough")).toBeUndefined();
++      expect(entryOf(man, "film")).toBeUndefined();
++      const b = bareHead(man, HEAD_NUMBERS_STATED, undefined, HALF);
++      const face = faceOf(man, heldOnYou(man), b.seat, HEAD_NUMBERS_STATED);
++      const got = b.off(face, SEAT_POINT);
++      for (const side of ["left", "right"] as const) {
++        const want = new THREE.Quaternion().setFromEuler(new THREE.Euler(face.eyes[side].pitch, face.eyes[side].yaw, 0, "YXZ"));
++        expect(got.quats[side].angleTo(want) / RAD, `${man} ${side} ball`).toBeLessThan(1e-4);
++      }
++    });
++  }
++});
+-- 
+2.53.0
+
