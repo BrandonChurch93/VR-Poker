@@ -24,13 +24,21 @@
 //
 // THE NOUGHT ON THE STILL FROM THE SEAT (the lead's B2256, 3; Dec 7, 2026). A fresh reader of the rough still of
 // the lying card found the nought of every plain price thinner and paler than the two signs before it, so that
-// the price can be taken for one dollar. The bar: the nought's darkest px at least 0.8 of the one's on the rough
-// still from the seat. The second group of rows has the page draw that still (the take hand.before-draw, frame
-// 33, from the player's eyes through a lens aimed at the card that holds 25 px to a degree, 1280 by 720: the
-// still the reader was given), finds each plain price's 1 and 0 on it from the card's own canvas (each
-// character's room across the canvas by the browser's measure, one size of the type high, carried to the still
-// through the card's place and the lens), and reads the darkest pixel of each against the paper about the price:
-// (paper + 0.05) / (darkest + 0.05) in linear light, the number the reader's "to 1" is.
+// the price can be taken for one dollar. The second group of rows has the page draw that still (the take
+// hand.before-draw, frame 33, from the player's eyes through a lens aimed at the card that holds 25 px to a
+// degree, 1280 by 720: the still the reader was given) and finds each plain price's 1 and 0 on it from the
+// card's own canvas (each character's room across the canvas by the browser's measure, one size of the type
+// high, carried to the still through the card's place and the lens).
+//
+// The bar was first held on the darkest px of each figure against the paper, (paper + 0.05) / (darkest + 0.05)
+// in linear light, the number the reader's "to 1" is: the nought's at 0.8 or more of the one's. That measure
+// moved with where the strokes fall on the still's pixels: the card was moved (B2313) with its drawing unchanged,
+// and the four prices went from 1.11, 1.07, 1.55, 1.00 to 1.04, 0.87, 0.73, 1.00. The lead's B2357 (5) restated
+// the row with the same share: "on the figure's middle row, or its two middle rows, the ink across each stroke
+// cut at the valley on both sides, as your tool reads it; in every plain price on the rough still the nought's
+// lesser side stands at 0.8 or more of its one's stem." The tool is tests/shop.inkacross.ts. MEASURED by it on
+// the rough stills of both places (Dec 7, 2026): the least share 0.92 at the old place and 0.98 at the new. The
+// darkest px of each figure is still told in the row's line, with no bar on it.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 // @ts-expect-error plain JavaScript helpers shared with the tools
 import { openPage } from "../tools/lib/page.mjs";
@@ -39,6 +47,7 @@ import { config } from "../src/core/config";
 import { stillInputs, type Vec3 } from "../src/core/world";
 import { SHOP_FACES } from "../src/shop/type";
 import { CARD_HEIGHT_M, CARD_THICKNESS_M, CARD_WIDTH_M, cardLocal, cardPoseOfWorld } from "../src/shop/touch";
+import { inkAcross, type InkAcross } from "./shop.inkacross";
 
 interface KeptWord { how: "fill" | "stroke"; text: string; x: number; y: number; font: string; align: string; baseline: string; lineWidth: number; most: number | null; moved: boolean; edges: number[] }
 interface CardCanvas { width: number; height: number; rgba: string; again: string; words: KeptWord[]; drew: { view: string; category: string; selectedItemId: string | null; dollars: number } }
@@ -169,16 +178,21 @@ describe("the card's own canvas in the real browser: the rows of ink of a plain 
   });
 });
 
-/** The bar of B2256 (3): the nought's darkest px, as a contrast to the paper, of the one's. */
+/** The bar of B2256 (3), restated by B2357 (5): the ink across the nought's lesser side, of the ink across its one's stem. */
 const NOUGHT_OF_ONE = 0.8;
+/** How far past the two figures' own rooms the line across them is read, px of the still: to the valleys on both sides. */
+const PAST_PX = 2;
 
 interface SeatFigure { ch: string; word: string; contrast: number; darkest: number; paper: number; box: [number, number, number, number] }
+/** A plain price's 1 and the 0 after it on the still: the line across the two on their middle rows, and its strokes. */
+interface SeatPair { word: string; one: SeatFigure; nought: SeatFigure; read: InkAcross }
 
 describe("the rough still of the lying card from the seat: the nought of a plain price against its one (B2256, 3)", () => {
   const FORMAT = config.formats.preview;
   const FRAME = 33;
   const FOV = +((2 * Math.atan(FORMAT.height / 2 / PX_PER_TAN) * 180) / Math.PI).toFixed(2);
   let figures: SeatFigure[] = [];
+  let pairs: SeatPair[] = [];
   let drew: CardCanvas["drew"] | null = null;
   let centreOff = Infinity;
   let closePage: (() => Promise<void>) | null = null;
@@ -279,6 +293,11 @@ describe("the rough still of the lying card from the seat: the nought of a plain
         let darkest = Infinity;
         for (let y = box[1]; y <= box[3]; y++) for (let x = box[0]; x <= box[2]; x++) darkest = Math.min(darkest, light(x, y));
         figures.push({ ch: chr, word: w.text, contrast: (paper + 0.05) / (darkest + 0.05), darkest, paper, box });
+        const one = figures[figures.length - 2];
+        if (chr !== "0" || k === 0 || w.text[k - 1] !== "1" || !one || one.word !== w.text) continue;
+        // The 1 and the 0 after it: the rows of ink of the two figures' own rooms, the line read 2 px past them.
+        const [x0, x1] = [one.box[0], box[2]];
+        pairs.push({ word: w.text, one, nought: figures[figures.length - 1], read: inkAcross(light, paper, [x0, Math.min(one.box[1], box[1]) - PAST_PX, x1, Math.max(one.box[3], box[3]) + PAST_PX], [x0 - PAST_PX, x1 + PAST_PX]) });
       }
     }
   }, 240_000);
@@ -291,17 +310,28 @@ describe("the rough still of the lying card from the seat: the nought of a plain
     for (const f of figures) expect(f.paper / Math.max(1e-9, f.darkest), `${f.ch} of ${f.word} at ${f.box.join(",")}: ink is in its box`).toBeGreaterThan(1.5);
   });
 
-  it(`the nought's darkest px stands against the paper at ${NOUGHT_OF_ONE} or more of what its one's darkest px does, in every plain price on the still`, () => {
+  it(`the ink across the nought's lesser side is ${NOUGHT_OF_ONE} or more of the ink across its one's stem, on the figures' middle rows, in every plain price on the still (B2357, 5)`, () => {
     const lines: string[] = [];
     const short: string[] = [];
-    for (let i = 0; i + 1 < figures.length; i++) {
-      const [one, nought] = [figures[i], figures[i + 1]];
-      if (one.ch !== "1" || nought.ch !== "0" || one.word !== nought.word) continue;
-      const line = `${one.word} at ${one.box[0]},${one.box[1]}: the 1 ${one.contrast.toFixed(1)} to 1, the 0 ${nought.contrast.toFixed(1)} to 1 (${(nought.contrast / one.contrast).toFixed(2)} of it; paper ${one.paper.toFixed(3)})`;
+    for (const p of pairs) {
+      // Three strokes stand in the line, left to right: the 1's stem and the nought's two sides. What stands
+      // before them is the dollar sign's right side, cut off at the valley.
+      const strokes = p.read.strokes;
+      expect(strokes.length, `${p.word} at ${p.one.box[0]},${p.one.box[1]}: strokes on rows ${p.read.rows.join(" and ")}: ${p.read.lost.map((v) => v.toFixed(2)).join(" ")}`).toBeGreaterThanOrEqual(3);
+      const [stem, left, right] = strokes.slice(-3);
+      const at = (peak: number): number => p.one.box[0] - PAST_PX + peak;
+      expect(at(stem.peak), `${p.word}: the stem's peak is in the 1's room`).toBeGreaterThanOrEqual(p.one.box[0] - 1);
+      expect(at(stem.peak), `${p.word}: the stem's peak is in the 1's room`).toBeLessThanOrEqual(p.one.box[2] + 1);
+      for (const side of [left, right]) {
+        expect(at(side.peak), `${p.word}: a side's peak is in the 0's room`).toBeGreaterThanOrEqual(p.nought.box[0] - 1);
+        expect(at(side.peak), `${p.word}: a side's peak is in the 0's room`).toBeLessThanOrEqual(p.nought.box[2] + 1);
+      }
+      const lesser = Math.min(left.ink, right.ink);
+      const line = `${p.word} at ${p.one.box[0]},${p.one.box[1]}, row${p.read.rows.length > 1 ? "s" : ""} ${p.read.rows.join(" and ")}: the 1's stem ${stem.ink.toFixed(2)}, the 0's sides ${left.ink.toFixed(2)} and ${right.ink.toFixed(2)} px of full ink (the lesser ${(lesser / stem.ink).toFixed(2)} of the stem; darkest px: the 1 ${p.one.contrast.toFixed(1)} to 1, the 0 ${p.nought.contrast.toFixed(1)} to 1; paper ${p.one.paper.toFixed(3)})`;
       lines.push(line);
-      if (nought.contrast < NOUGHT_OF_ONE * one.contrast) short.push(line);
+      if (lesser < NOUGHT_OF_ONE * stem.ink) short.push(line);
     }
-    console.log(`MEASURED on the rough still of the lying card from the seat (tests/shop.canvas.browser.test.ts; ${FORMAT.width} by ${FORMAT.height}, ${FOV} degrees, frame ${FRAME} of hand.before-draw), the darkest px of each figure against the paper: ${lines.join(" | ")}`);
+    console.log(`MEASURED on the rough still of the lying card from the seat (tests/shop.canvas.browser.test.ts; ${FORMAT.width} by ${FORMAT.height}, ${FOV} degrees, frame ${FRAME} of hand.before-draw), the ink across each stroke on the figures' middle rows (tests/shop.inkacross.ts): ${lines.join(" | ")}`);
     expect(lines.length).toBeGreaterThan(0);
     expect(short).toEqual([]);
   });
