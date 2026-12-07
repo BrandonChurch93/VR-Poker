@@ -1,0 +1,9 @@
+{
+ "what": "the head's own skin showing lit inside the open mouth at the laugh's peak (lead's B2833 (1)): by the mouth's builder's still (his proofb29.mjs: the game's room, the seat's eye at 13.3 degrees upright, line C6.21 at the voice's peak, 1280 by 720) and his paint (his maskloop.py's flat colours by part) with one colour more, blue on the skin the head's file names in extras.skinBehindTheLips, so that the lower lip's crest shows in the paint as the line where the blue runs out. lip_crest_lit.sh draws the lit still and the painted still of each tier and counts.",
+ "lumOver": 60,
+ "lum": "Rec. 709 luma of the lit still's 8 bit values",
+ "underTheLowerRow": {"boxPx": [520, 520, 720, 640], "what": "in each column of the box that holds px of the lower row (green in the paint): the px of the head's skin from under the row's lowest px down to the lowest px with blue in it, lit over lumOver. The box is the mouth's builder's crop, STATED by him as read by eye.", "barPx": 0},
+ "theLeftCornersFold": {"boxPx": [430, 410, 560, 530], "what": "the px of the box with blue in them, lit over lumOver; the thin line under the upper lip is in this box and in this count. The box is the mouth's builder's crop, STATED by him as read by eye.", "barPx": 0},
+ "still": {"man": "Vince", "line": "C6.21", "face": "laugh", "preset": "hand.before-draw", "w": 1280, "h": 720, "cam": "0,1.25,0.898,-0.827,1.26,0,13.3", "uprightDeg": 13.3},
+ "onThePairOf85191cf9": {"read": "before this file was committed, on stills drawn in scratch over the game's merge b09bcdfe5", "film": {"underTheLowerRow": 326, "theLeftCornersFold": 404}, "rough": {"underTheLowerRow": 134, "theLeftCornersFold": 216}}
+}
