@@ -2,18 +2,20 @@
 """mustache_on_the_page.py: a READER. The mustache's colour, thickness and ends on one of ring_still.mjs's stills, and on a /tmp copy of
 the approved sheet F3, by one set of measures (numpy, PIL, scipy; held_px_trace.py does the tracing). It changes nothing and judges nothing.
 
-    python3 mustache_on_the_page.py --still S.png --glb HEAD.glb --lips LIPS.json [--dark 90] [--out r.json]
+    python3 mustache_on_the_page.py --still S.png --glb HEAD.glb --lips LIPS.json [--dark 90] [--keep K.npz | --kept K.npz] [--out r.json]
     python3 mustache_on_the_page.py --sheet /tmp/COPY_OF_F3.png --box x0,y0,x1,y1 --line-y Y [--pick 0] [--out r.json]
 
 WHICH PX ARE THE MUSTACHE
   on a still   every px of a box round the mouth is traced (held_px_trace.py's rule: the triangle the page drew there). A px is the
                mustache's when that triangle is the head's skin (it owns texels) and the head's own paint there is darker than --dark
                (lum 90 of 255; lips_on_the_page.py's rule without its limit to above the lips' line, so the hanging ends count). The box
-               is laid from LIPS.json (lips_on_the_page.py on the same still): 0.62 of the mustache's rest width each side of the middle
+               is laid from LIPS.json (lips_on_the_page.py on the same still): 0.80 of the mustache's rest width each side of the middle
                column, from 0.36 of it over the upper lip's lowest row to 0.24 under.
   on the sheet sheet_mustache.py's rule: px under lum 125 whose red stands under 45 over their blue, joined; the --pick'th patch by size.
                (A sheet has no triangles, so the two rules are not one rule: the sheet's takes the dark grey-brown px, the still's takes
                every px of the mustache's paint whatever the page made of it.)
+               --keep writes the traced px (which are the mustache's, and their paint) so that --kept reads them again without tracing;
+               a kept file is taken only for the same still, head file, box and --dark.
 THE MOUTH'S LINE: the px row next under the upper lip's lowest row on the middle column (at rest the lips' seam; in the laugh the upper
 lip's lower edge). On a still from LIPS.json; on the sheet handed in (--line-y, from sheet_lip_rows.py).
 SAID
@@ -24,7 +26,10 @@ SAID
   ends.pictureLeft / pictureRight   lowestY: the lowest row of the mustache in the outer 0.15 of the width on that side;
                hangsUnderTheMouthsLine: that row less the mouth's line, in px and as part of the width;
                heightAt: the mustache's rows on the columns 0.03, 0.06 and 0.10 of the width in from the end (the median of 3 columns),
-               as parts of the width (a blunt end is high near its tip, a pointed end is not);
+               as parts of the width;
+               widthOfTheTip: how wide the mustache stands (the run of its px nearest the column of the end's lowest px) on the rows
+               0.02, 0.04 and 0.06 of the width over the end's lowest row, as parts of the width (a blunt end is wide just over its
+               lowest row, a pointed end is narrow there);
   pxUnderTheMouthsLine     how many of the mustache's px lie under the mouth's line, and as part of all of them
 WHAT IT DOES NOT SAY: how the mustache looks; which lamp or grade made the page's colour of the paint's.
 """
@@ -34,7 +39,7 @@ from PIL import Image
 from scipy import ndimage as nd
 HERE = os.path.dirname(os.path.abspath(__file__)); LUM = np.array([0.2126, 0.7152, 0.0722])
 ap = argparse.ArgumentParser(); ap.add_argument('--still'); ap.add_argument('--glb'); ap.add_argument('--lips'); ap.add_argument('--json'); ap.add_argument('--dark', type=float, default=90.0)
-ap.add_argument('--sheet'); ap.add_argument('--box'); ap.add_argument('--line-y', type=int); ap.add_argument('--pick', type=int, default=0); ap.add_argument('--out'); a = ap.parse_args()
+ap.add_argument('--sheet'); ap.add_argument('--box'); ap.add_argument('--line-y', type=int); ap.add_argument('--pick', type=int, default=0); ap.add_argument('--keep', default=''); ap.add_argument('--kept', default=''); ap.add_argument('--out'); a = ap.parse_args()
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 col = lambda v: dict(meanColour=[round(float(c), 1) for c in v], lum=round(float(v @ LUM), 1), greenOverRed=round(float(v[1] / v[0]), 3))
 def measures(m, x0, y0, line):
@@ -46,7 +51,13 @@ def measures(m, x0, y0, line):
         at = {}
         for f in (0.03, 0.06, 0.10):
             k = c + sgn * int(round(f * wd)); at['%.2f' % f] = round(float(np.median(hts[k - 1:k + 2])) / wd, 4)
-        ends[nm] = dict(lowestY=low, hangsUnderTheMouthsLine=dict(px=low - line, asPartOfTheWidth=round((low - line) / wd, 4)), heightAtPartsOfTheWidthInFromTheEnd=at)
+        tip = {}; xl = int(np.nonzero(part[low - y0])[0][0]) + (c if sgn > 0 else c - int(round(0.15 * wd)) + 1)        # a px of the end's lowest row
+        for f in (0.02, 0.04, 0.06):
+            row = m[low - y0 - int(round(f * wd))]; on = np.nonzero(row)[0]; l = r = int(on[np.argmin(np.abs(on - xl))])        # the px of that row nearest the tip's column
+            while l > 0 and row[l - 1]: l -= 1
+            while r < len(row) - 1 and row[r + 1]: r += 1
+            tip['%.2f' % f] = round((r - l + 1) / wd, 4)
+        ends[nm] = dict(lowestY=low, hangsUnderTheMouthsLine=dict(px=low - line, asPartOfTheWidth=round((low - line) / wd, 4)), heightAtPartsOfTheWidthInFromTheEnd=at, widthOfTheTipAtPartsOfTheWidthOverItsLowestRow=tip)
     under = int(m[max(0, line + 1 - y0):].sum())
     return dict(px=int(m.sum()), boxPx=[c0 + x0, int(rs.min()) + y0, c1 + x0, int(rs.max()) + y0], widthPx=wd, mouthsLineY=line,
                 meanHeightOverTheMiddleHalfOfTheWidth=dict(px=round(mid, 2), asPartOfTheWidth=round(mid / wd, 4)), ends=ends,
@@ -60,9 +71,12 @@ if a.sheet:
 else:
     L = json.load(open(a.lips)); c = L['columns']['middle']; W = c['mustacheRestWidthPx']; line = c['upperLip']['y'][1] + 1; im = np.asarray(Image.open(a.still).convert('RGB')).astype(float); h, w = im.shape[:2]
     assert L['stillSha256'] == sha(a.still) and L['headSha256'] == sha(a.glb), 'LIPS.json is not of this still and this head file'
-    x0 = max(0, int(round(c['x'] - 0.62 * W))); x1 = min(w, int(round(c['x'] + 0.62 * W))); y0 = max(0, int(round(line - 0.36 * W))); y1 = min(h, int(round(line + 0.24 * W)))
+    x0 = max(0, int(round(c['x'] - 0.80 * W))); x1 = min(w, int(round(c['x'] + 0.80 * W))); y0 = max(0, int(round(line - 0.36 * W))); y1 = min(h, int(round(line + 0.24 * W)))
     own = json.load(open(a.json or a.glb[:-4] + '.json'))['fit']['linings']['trianglesThatOwnTexels']
     pxs = [(x, y) for y in range(y0, y1) for x in range(x0, x1)]; m = np.zeros((y1 - y0, x1 - x0), bool); paint = np.zeros((y1 - y0, x1 - x0, 3)); check = None
+    if a.kept:
+        K = np.load(a.kept); assert str(K['still']) == sha(a.still) and str(K['head']) == sha(a.glb) and list(K['box']) == [x0, y0, x1, y1] and float(K['dark']) == a.dark, '--kept is not of this still, head, box and --dark'
+        m = K['m']; paint = K['paint']; check = json.loads(str(K['check'])); pxs = []
     for i in range(0, len(pxs), 8000):                                                        # one argument of a command holds 128 KB at the most
         with tempfile.NamedTemporaryFile(suffix='.json', delete=False) as t: tmp = t.name
         r = subprocess.run([sys.executable, os.path.join(HERE, 'held_px_trace.py'), '--still', a.still, '--glb', a.glb, '--px', ';'.join('%d,%d' % p for p in pxs[i:i + 8000]), '--out', tmp], capture_output=True, text=True)
@@ -73,6 +87,8 @@ else:
             if not t or t['draw'] != 'head' or t['triangleRow'] >= own: continue
             pc = np.array(t['coloursOfTheHeadsOwnPictureThere'][:3], float)
             if pc @ LUM < a.dark: m[p['at'][1] - y0, p['at'][0] - x0] = True; paint[p['at'][1] - y0, p['at'][0] - x0] = pc
+    if a.keep: np.savez_compressed(a.keep, m=m, paint=paint, still=sha(a.still), head=sha(a.glb), box=[x0, y0, x1, y1], dark=a.dark, check=json.dumps(check))
+    assert not (m[:, 0].any() or m[:, -1].any() or m[0].any() or m[-1].any()), 'the mustache touches the traced box\'s edge'
     lab, n = nd.label(m); k = int(np.argmax(nd.sum(m, lab, range(1, n + 1)))) + 1; left = int(m.sum() - (lab == k).sum()); m = lab == k        # the largest joined patch; the others are counted
     drawn = im[y0:y1, x0:x1][m].mean(0); pt = paint[m].mean(0)
     out = dict(tool='pipeline/heads/donnie/tripo/mustache_on_the_page.py', still=os.path.basename(a.still), stillSha256=sha(a.still), head=os.path.basename(a.glb), headSha256=sha(a.glb), lipsFrom=os.path.basename(a.lips),
