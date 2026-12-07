@@ -8,7 +8,9 @@ units tall at the middle and 0.4 to 2.5 at 6 to 12 units to each side. It stands
 opens, with the facing it had at rest and with his file's dark texels of the lips' line on three of its points.
 
 The step changes no rest place, no texel and no point's count. It adds a move to the shapes named in the step's
-"shapes" (each by its share, so that the shares at the laugh's peak sum to 1: jawOpen 0.5 and each mouthLowerDown 0.5):
+"shapes", each by its share. Lead's B2934 (1): jawOpen alone, share 2, so that the step is whole at jawOpen 0.5 (the
+laugh's peak) and 0.84 made at speech's widest jaw of the nights (0.42); above jawOpen 0.5 the front row would stand
+over the lip's top line, which lip_band_row.py and tests/faces.head.vince.test.ts watch:
   the front row and the lip's front under it (down to underM) rise, the row to the height of the lip's top line;
   the band's points go to a flat shelf shelfUnderM under that line, running back from the row.
 Both fade to nothing from fullWithinM to halfWidthM to each side of the middle. The lip's top line itself stays at its
@@ -52,3 +54,19 @@ def tuck(pos, tris, part, behind, tg, names, C):
     rec = {"frontRowAndUnderItRaised": int(m1v.sum()), "greatestRiseM": float(np.abs(d[m1v, 1]).max()) if m1v.any() else 0.0, "bandLaidBehind": int(m2v.sum()), "greatestBandMoveM": float(np.abs(d[m2v]).max()) if m2v.any() else 0.0,
            "bandTallAtTheMiddleM": float(np.interp(0.0, cols, yc - yf)), "shapes": dict(C["shapes"]), "pointsNewToAShapesList": added, "restPlacesMoved": 0}
     return tg, rec
+
+
+def row_and_crest(pos, tris, part, behind, J, C):
+    """For lip_band_row.py: the columns of tuck above, and for each the front row's point and the point of the lip's top line (the rest places only)."""
+    n = len(pos); P = pos.astype(np.float64); sb = np.zeros(n, bool); sb[np.asarray(behind, int)] = True
+    box = C["boxHalfM"]; low = (part == 0) & (J[:, 1] < C["goesWithTheJawUnderM"]) & (P[:, 2] > C["frontZOverM"]) & (np.abs(P[:, 0]) < box) & (P[:, 1] > C["aboveYM"])
+    key = {}; grp = np.arange(n)
+    for i in np.nonzero(part == 0)[0]:
+        grp[i] = key.setdefault(tuple(np.round(P[i] * 1e6).astype(np.int64)), i)
+    sbg = np.zeros(n, bool); np.logical_or.at(sbg, grp, sb); G = grp[tris[(part[tris] == 0).all(1)]]
+    mixed = G[sbg[G].any(1) & ~sbg[G].all(1)]; ring = np.zeros(n, bool); ring[mixed.ravel()] = True; ring = ring[grp] & ~sbg[grp] & low
+    rr = np.nonzero(ring)[0]; half = C["halfWidthM"]; cols = np.arange(-half - 0.001, half + 0.001 + 1e-9, C["columnsEveryM"]); out = []
+    for x in cols:
+        hw = max(C["columnHalfM"], np.abs(P[rr, 0] - x).min() + 0.0005); r = rr[np.abs(P[rr, 0] - x) < hw]; a = np.nonzero(low & (np.abs(P[:, 0] - x) < hw))[0]
+        k = r[np.argmin(P[r, 1])]; near = a[P[a, 2] > P[k, 2] - C["frontWithinM"]]; out.append((float(x), int(k), int(near[np.argmax(P[near, 1])])))
+    return out

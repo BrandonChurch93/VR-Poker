@@ -23,6 +23,14 @@ import { describe, expect, it } from "vitest";
 import { posed, readGlb } from "../src/faces/glb";
 import type { GlbPrimitive } from "../src/faces/glb";
 import { rideMOf, rideOf } from "../src/faces/names";
+import { config } from "../src/core/config";
+import type { Vec3, World } from "../src/core/world";
+import { HEAD_NUMBERS_STATED, faceAt } from "../src/faces";
+import type { FaceWorld, Seat } from "../src/faces";
+import { readPerformance } from "../src/faces/performance";
+import { playMenNight } from "../src/scenes/sal/puppet/night";
+import * as puppetPose from "../src/scenes/sal/puppet/pose";
+import { VINCE } from "../src/scenes/vince/character";
 
 const DIR = process.env.VINCE_HEAD_DIR ?? "public/assets/men";
 const DEEPER_THAN_M = 0.0002;
@@ -1138,3 +1146,65 @@ for (const tier of ["film", "rough"] as const) {
     });
   });
 }
+
+// THE STEP lip_band AND THE NIGHTS (lead's B2934 (1)(b)). pipeline/heads/vince/tripo/lip_band.py lays the band of the lower
+// lip behind the lip's top line as the jaw opens; it is whole at jawOpen 1 / the step's share of jawOpen (0.5 at share 2)
+// and above that the lip's front row would stand over the top line. So the greatest jawOpen Vince reaches in the engine's
+// own nights stays under that weight: a later line that opens his jaw wider turns this row red. The face is read at
+// every tick as his man.ts reads it, stepped and smooth: the line's and the last line's performance from public/faces
+// (the wordless rows' sound files are not attached), and the body's word with its laugh, from `faceBodyOf` where the
+// tree has it and from `poseOf` where it has not. The count of ticks his action is laugh is printed beside the number.
+describe("Vince's jaw over the engine's nights (seeds 2, 1987, 3) against the step lip_band", () => {
+  const share = (JSON.parse(readFileSync("pipeline/heads/vince/tripo/tripo.json", "utf8")) as { fit: { lipBand?: { shapes: Record<string, number> } } }).fit.lipBand?.shapes.jawOpen;
+  const perfs = new Map<string, ReturnType<typeof readPerformance>>();
+  const perfOf = (id: string | null | undefined) => {
+    if (!id) return null;
+    if (!perfs.has(id)) {
+      const f = `public/faces/${id}.json`;
+      perfs.set(id, existsSync(f) ? readPerformance(JSON.parse(readFileSync(f, "utf8")), () => {}) : null);
+    }
+    return perfs.get(id) ?? null;
+  };
+  type Told = { puff: number; smile: number; brow: number; mouthOpen: number };
+  type Slice = { lineId: string | null; lastLineId?: string | null; action: string; actionSince: number; actionUntil: number };
+  const smoothBody = (puppetPose as unknown as Record<string, unknown>).faceBodyOf as ((s: unknown, tick: number, seed: number, ch: unknown, c: unknown, stepped: boolean) => Told) | undefined;
+  const bodyOf = (s: unknown, tick: number, seed: number, stepped: boolean): Told =>
+    smoothBody ? smoothBody(s, tick, seed, VINCE, config, stepped) : (puppetPose.poseOf(s as Parameters<typeof puppetPose.poseOf>[0], tick, seed, VINCE, config) as unknown as Told);
+  const seat: Seat = { eyes: puppetPose.plainSeatedHead("Vince", config) as Vec3, forward: puppetPose.frameOf("Vince", config).f as Vec3, up: [0, 1, 0] };
+  for (const seed of [2, 1987, 3]) {
+    it(`seed ${seed}: his greatest jawOpen stays under the weight at which the step is whole`, () => {
+      expect(share, "tripo.json's fit.lipBand.shapes.jawOpen").toBeGreaterThan(0);
+      const whole = 1 / share!;
+      for (const stepped of [true, false]) {
+        let most = 0;
+        let mostTick = 0;
+        let mostLine: string | null = null;
+        let mostAction = "";
+        let ticks = 0;
+        let laughTicks = 0;
+        playMenNight({
+          seed,
+          places: false,
+          each: (w) => {
+            const world = w as World;
+            const s = world.men.Vince as unknown as Slice;
+            ticks++;
+            if (s.action === "laugh") laughTicks++;
+            const told = bodyOf(s, world.tick, world.seed, stepped);
+            const laugh = s.action === "laugh" ? { since: s.actionSince, until: s.actionUntil, open: told.mouthOpen } : undefined;
+            const input = { man: "Vince", world: world as unknown as FaceWorld, tick: world.tick, config, seat, stepped, head: HEAD_NUMBERS_STATED, performance: perfOf(s.lineId), lastPerformance: perfOf(s.lastLineId), body: { puff: told.puff, smile: told.smile, brow: told.brow, ...(laugh ? { laugh } : {}) } };
+            const v = faceAt(input as unknown as Parameters<typeof faceAt>[0]).shapes.jawOpen ?? 0;
+            if (v > most) {
+              most = v;
+              mostTick = world.tick;
+              mostLine = s.lineId;
+              mostAction = s.action;
+            }
+          },
+        });
+        console.log(`faces: Vince's jaw, seed ${seed}, ${stepped ? "stepped" : "smooth"}: ${ticks} ticks, ${laughTicks} of them with his action laugh; greatest jawOpen ${most.toFixed(4)} at tick ${mostTick} (line ${mostLine}, action ${mostAction}); the step lip_band is whole at ${whole.toFixed(3)}; the body's word from ${smoothBody ? "faceBodyOf" : "poseOf"}`);
+        expect(most, `Vince's greatest jawOpen of the night, ${stepped ? "stepped" : "smooth"}`).toBeLessThan(whole);
+      }
+    }, 60000);
+  }
+});
