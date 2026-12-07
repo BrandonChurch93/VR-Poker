@@ -1,0 +1,196 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/stem_1x_rows.py",
+ "box": [
+  1700,
+  530,
+  1775,
+  590
+ ],
+ "hairPx": "lum under 60",
+ "skinPx": "red over 110, red less blue over 30, green over 90",
+ "nearPxOut": [
+  2,
+  3
+ ],
+ "farPxOut": [
+  6,
+  10
+ ],
+ "footWithin": 3,
+ "stills": {
+  "his": {
+   "lumReadOn": "g63p_noShine/his.rough.x1.rest.rest.png",
+   "lumReadOnSha256": "1222a021f52032fba85bfc7dc956d3abc8c2b4feaded6c356dc491a30d26321e",
+   "still": "his.rough.x1.rest.rest.png",
+   "stillSha256": "ffdbdc6192e88192d2ab6d05d98d147bffee926814a6169da0f75c2cadb40daa",
+   "STL": {
+    "spanPx": 1590,
+    "lum_mean": 10.57,
+    "lum_middle": 4.56,
+    "shareUnderLum20": 0.7887,
+    "shareOverLum40": 0.0465
+   },
+   "STF": {
+    "linesRead": 41,
+    "rimLessSkin_mean": 17.82,
+    "rimLessSkin_middle": 16.41,
+    "rimLum_mean": 157.66,
+    "skinLum_mean": 139.84,
+    "linesY_first_last": [
+     530,
+     578
+    ],
+    "meanLumByPxOut_2InsideToFarsLast": [
+     8.49,
+     11.72,
+     29.36,
+     99.25,
+     158.12,
+     157.19,
+     146.28,
+     140.83,
+     139.52,
+     139.12,
+     138.97,
+     140.33,
+     141.24
+    ]
+   },
+   "STB": {
+    "columnsRead": 3,
+    "rimLessSkin_mean": 9.45,
+    "rimLessSkin_middle": 11.45,
+    "lum1To3PxBelowTheFoot_mean": 119.4,
+    "skinLum_mean": 109.87,
+    "columnsX_first_last": [
+     1764,
+     1768
+    ],
+    "footY_least_most": [
+     577,
+     579
+    ]
+   },
+   "STN": {
+    "footsLineY": 579,
+    "lessHis_px": 0
+   }
+  },
+  "landed": {
+   "lumReadOn": "g63p_noShine/landed.rough.x1.rest.rest.png",
+   "lumReadOnSha256": "def77c239044a861b4239b4ef34bf9e33c38c984763fccdf4b6f2c9c96772218",
+   "still": "landed.rough.x1.rest.rest.png",
+   "stillSha256": "e3414a0280e83dac560b4f17e15a700594ac1b88c8c3011a66b63aeccc27ba67",
+   "STL": {
+    "spanPx": 1692,
+    "lum_mean": 6.97,
+    "lum_middle": 3.35,
+    "shareUnderLum20": 0.909,
+    "shareOverLum40": 0.0106
+   },
+   "STF": {
+    "linesRead": 44,
+    "rimLessSkin_mean": 1.34,
+    "rimLessSkin_middle": 1.71,
+    "rimLum_mean": 134.34,
+    "skinLum_mean": 133.01,
+    "linesY_first_last": [
+     530,
+     580
+    ],
+    "meanLumByPxOut_2InsideToFarsLast": [
+     8.01,
+     9.36,
+     24.8,
+     108.17,
+     135.33,
+     133.35,
+     130.15,
+     129.81,
+     130.2,
+     131.68,
+     132.7,
+     134.07,
+     136.38
+    ]
+   },
+   "STB": {
+    "columnsRead": 5,
+    "rimLessSkin_mean": -13.24,
+    "rimLessSkin_middle": -14.26,
+    "lum1To3PxBelowTheFoot_mean": 90.43,
+    "skinLum_mean": 107.72,
+    "columnsX_first_last": [
+     1746,
+     1762
+    ],
+    "footY_least_most": [
+     579,
+     581
+    ]
+   },
+   "STN": {
+    "footsLineY": 581,
+    "lessHis_px": 2
+   }
+  },
+  "sa4fhr97": {
+   "lumReadOn": "g63p_noShine/sa4fhr97.rough.x1.rest.rest.png",
+   "lumReadOnSha256": "cca7eb28f43688678b312ab9c8dcae8a4c1ed952b52b951a294ce8f0606cf644",
+   "still": "sa4fhr97.rough.x1.rest.rest.png",
+   "stillSha256": "349229914f32e02bb926730e23624251ae04e16ae65d10b34f572c5cc22a78ab",
+   "STL": {
+    "spanPx": 1692,
+    "lum_mean": 6.13,
+    "lum_middle": 3.35,
+    "shareUnderLum20": 0.9356,
+    "shareOverLum40": 0.01
+   },
+   "STF": {
+    "linesRead": 44,
+    "rimLessSkin_mean": 1.34,
+    "rimLessSkin_middle": 1.71,
+    "rimLum_mean": 134.34,
+    "skinLum_mean": 133.01,
+    "linesY_first_last": [
+     530,
+     580
+    ],
+    "meanLumByPxOut_2InsideToFarsLast": [
+     7.22,
+     8.92,
+     24.69,
+     108.17,
+     135.33,
+     133.35,
+     130.15,
+     129.81,
+     130.2,
+     131.68,
+     132.7,
+     134.07,
+     136.38
+    ]
+   },
+   "STB": {
+    "columnsRead": 5,
+    "rimLessSkin_mean": -13.24,
+    "rimLessSkin_middle": -14.26,
+    "lum1To3PxBelowTheFoot_mean": 90.43,
+    "skinLum_mean": 107.72,
+    "columnsX_first_last": [
+     1746,
+     1762
+    ],
+    "footY_least_most": [
+     579,
+     581
+    ]
+   },
+   "STN": {
+    "footsLineY": 581,
+    "lessHis_px": 2
+   }
+  }
+ }
+}

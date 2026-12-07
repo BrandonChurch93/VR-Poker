@@ -81,6 +81,15 @@ const colourNearest = process.argv.includes("--colourNearest");   // part e5: wi
 const colourFirstLevel = process.argv.includes("--colourFirstLevel");   // B2035 (3), part e4: the BUILT head's colour picture is read at its first level only (no smaller levels: minFilter linear), all else as it is
 const settle = Number(flag("settle", "3"));   // see drawView: how many times more a still is drawn to bring the turn of the head to the one asked
 const onTop = process.argv.includes("--on-top");   // the turn put on top of what the page gives the head at that frame, in place of the head's whole turn in the room
+// --boneTurn yaw:pitch[:neckShare] (degrees; B2318 (2)): the game's own bone turn laid on top of what the page gives the bones at that frame, as
+// src/faces/body.ts applyBody lays the page's: in the man's own axes (the top node over the bone neck under the scene), yaw to his left then pitch
+// down; the bone `head` (the mount's own bone) stands at that turn laid on its pose, its parent bone takes neckShare (0.4 unless given) of it along
+// the shortest way. The words are those of Vince's head's builder's holes.mjs (face.gameTurn). It is laid in the scene's onBeforeRender, after the
+// page has posed the bones for the still and before the still is drawn; if the bones stand as this hook last left them it lays nothing (never twice
+// on one pose). With it a still is drawn again (up to --settle times more) until the mount's turn moves 0.02 degrees or less between stills,
+// since the page's look reads where the eyes stand. Use with --on-top and a view of 0:0. The record carries what was laid and how far the head turned.
+const boneTurnArg = flag("boneTurn", null);
+const boneTurn = boneTurnArg ? (() => { const [yaw, pitch, share] = boneTurnArg.split(":").map(Number); return { yawDeg: yaw, pitchDeg: pitch || 0, neckShare: Number.isFinite(share) ? share : 0.4 }; })() : null;
 if (his && /references\/approved|VR-Poker\//.test(path.resolve(his))) throw new Error("--his must be a copy outside the repo");
 fs.mkdirSync(out, { recursive: true });
 const sha = (f) => createHash("sha256").update(fs.readFileSync(f)).digest("hex");
@@ -145,8 +154,33 @@ const open = async (file) => {
   }, { centre, man });
   return { ctx, page, errors, served, stood };
 };
-const drawView = (page, v) => page.evaluate(({ v, onTop, noShadow, castRows, paint, grey, settle }) => {
+const drawView = (page, v) => page.evaluate(({ v, onTop, noShadow, castRows, paint, grey, settle, boneTurn }) => {
   const T = window.__THREE_REF; const { pivot, head } = window.__HV;
+  if (boneTurn && !window.__BT) {
+    let top = window.__WORLD_ROOT; while (top.parent) top = top.parent;
+    let hb = pivot.parent; while (hb && hb.name !== "head") hb = hb.parent; const nb = hb ? hb.parent : null;
+    if (!hb || !nb) throw new Error("--boneTurn: no bone named head with a parent over the head's mount");
+    let root = nb; while (root.parent && root.parent !== top) root = root.parent;
+    const st = { topIsAScene: Boolean(top.isScene), bones: [hb.name, nb.name], mansAxesFrom: root.name, asked: boneTurn, timesLaid: 0, timesLeftAlone: 0, last: null, headTurnDeg: null, headYawInTheRoomDeg: null };
+    const tq = new T.Quaternion().setFromEuler(new T.Euler((boneTurn.pitchDeg * Math.PI) / 180, (boneTurn.yawDeg * Math.PI) / 180, 0, "YXZ"));
+    const prev = top.onBeforeRender;
+    top.onBeforeRender = function (...a) {
+      prev.apply(this, a);
+      if (st.last && hb.quaternion.equals(st.last[0]) && nb.quaternion.equals(st.last[1])) { st.timesLeftAlone++; return; }
+      root.updateWorldMatrix(true, true);
+      const man = root.getWorldQuaternion(new T.Quaternion()); const manBack = man.clone().invert();
+      const laid = (bone, about) => man.clone().multiply(about).multiply(manBack).multiply(bone.getWorldQuaternion(new T.Quaternion()));
+      const setW = (bone, target) => { const pq = bone.parent ? bone.parent.getWorldQuaternion(new T.Quaternion()) : new T.Quaternion(); bone.quaternion.copy(pq.invert()).multiply(target); bone.updateMatrixWorld(true); };
+      const before = hb.getWorldQuaternion(new T.Quaternion());
+      const headWant = laid(hb, tq); const part = new T.Quaternion().slerp(tq, boneTurn.neckShare);
+      setW(nb, laid(nb, part)); setW(hb, headWant);
+      st.last = [hb.quaternion.clone(), nb.quaternion.clone()]; st.timesLaid++;
+      const dq = hb.getWorldQuaternion(new T.Quaternion()).multiply(before.clone().invert()); const f0 = new T.Vector3(0, 0, 1).applyQuaternion(before), f1 = f0.clone().applyQuaternion(dq);
+      st.headTurnDeg = +((2 * Math.acos(Math.min(1, Math.abs(dq.w))) * 180) / Math.PI).toFixed(2); st.headYawInTheRoomDeg = +(((Math.atan2(f1.x, f1.z) - Math.atan2(f0.x, f0.z)) * 180) / Math.PI).toFixed(2);
+      top.updateMatrixWorld(true);
+    };
+    window.__BT = st;
+  }
   if (paint && !window.__PAINTED) {
     const done = [];
     head.traverse((o) => { if (!o.isMesh) return; const ms = Array.isArray(o.material) ? o.material : [o.material];
@@ -179,6 +213,7 @@ const drawView = (page, v) => page.evaluate(({ v, onTop, noShadow, castRows, pai
     const e = { pass, mountsTurnMovedInTheStillDeg: deg(before, after), midOfTheEyesInTheRoomM: eyesAt() };
     if (!onTop) e.headsTurnOffTheOneAskedDeg = deg(head.getWorldQuaternion(new T.Quaternion()), qw);
     passes.push(e);
+    if (boneTurn) { if ((pass > 0 && e.mountsTurnMovedInTheStillDeg <= 0.02) || pass >= settle) break; continue; }
     if (onTop || e.headsTurnOffTheOneAskedDeg <= 0.02 || pass >= settle) break;
   }
   let cast = null;
@@ -227,8 +262,8 @@ const drawView = (page, v) => page.evaluate(({ v, onTop, noShadow, castRows, pai
     for (const [m, sd] of mats) m.side = sd;
   }
   const q = head.getWorldQuaternion(new T.Quaternion()); const f = new T.Vector3(0, 0, 1).applyQuaternion(q); const p = pivot.getWorldPosition(new T.Vector3());
-  return { url, painted: paint ? { how: paint, greySrgb: paint === "grey" ? grey : null, draws: window.__PAINTED } : null, lightsWhoseShadowWasPinnedOff: noShadow ? window.__NOSH : null, cast, stillsOfThisView: passes, headsForwardInTheRoom: f.toArray().map((x) => +x.toFixed(4)), centreInTheRoomM: p.toArray().map((x) => +x.toFixed(4)), headUnderThePivot: head.parent === pivot, headLocal: { position: head.position.toArray().map((x) => +x.toFixed(5)), quaternion: head.quaternion.toArray().map((x) => +x.toFixed(5)) } };
-}, { v, onTop, noShadow, castRows, paint, grey, settle });
+  return { boneTurn: window.__BT ? { ...window.__BT, last: undefined } : null, url, painted: paint ? { how: paint, greySrgb: paint === "grey" ? grey : null, draws: window.__PAINTED } : null, lightsWhoseShadowWasPinnedOff: noShadow ? window.__NOSH : null, cast, stillsOfThisView: passes, headsForwardInTheRoom: f.toArray().map((x) => +x.toFixed(4)), centreInTheRoomM: p.toArray().map((x) => +x.toFixed(4)), headUnderThePivot: head.parent === pivot, headLocal: { position: head.position.toArray().map((x) => +x.toFixed(5)), quaternion: head.quaternion.toArray().map((x) => +x.toFixed(5)) } };
+}, { v, onTop, noShadow, castRows, paint, grey, settle, boneTurn });
 const record = (file, extra) => fs.writeFileSync(file + ".record.json", JSON.stringify({ tool: "pipeline/look/bench/donnie_hair/tools/game_three_views.mjs", checkout: { commit, filesThatDifferFromTheCommit: changes },
   shadowsPinnedOff: noShadow, page: `?mode=capture&tier=${tier}&preset=hand.before-draw${query ? "&" + query : ""}, take of seed ${seed}, frame 33, view eyes`, tier, format, camera: { placeM: place, aimM: aim, fovDeg: fov }, centreInTheHeadFileM: centre, lookJsonSha256: sha(path.join(root, "config/look.json")), ...extra }, null, 1) + "\n");
 let code = 0;
