@@ -118,33 +118,78 @@ describe("B2252 (1) Donnie eye whites lum >= lower lid skin (13.3 & 26.3 deg, bo
                   const bl = sb / n;
                   out[k] = { r, g, b: bl, lum: 0.2126 * r + 0.7152 * g + 0.0722 * bl };
                 }
-                return out;
+                // B2301 (3): row-by-row mean luma down each eye's sclera under the upper lid (13.3 deg, 640x360)
+                const rowProfile = (x0: number, x1: number, yStart: number, yEnd: number): number[] => {
+                  const rows: number[] = [];
+                  for (let y = yStart; y <= yEnd; y++) {
+                    const d = ctx.getImageData(x0, y, x1 - x0, 1).data;
+                    let s = 0;
+                    const n = d.length / 4;
+                    for (let i = 0; i < d.length; i += 4) {
+                      s += 0.2126 * d[i]! + 0.7152 * d[i + 1]! + 0.0722 * d[i + 2]!;
+                    }
+                    rows.push(s / n);
+                  }
+                  return rows;
+                };
+                const profiles =
+                  fovDeg === 13.3
+                    ? {
+                        L: rowProfile(249, 256, 136, 142),
+                        R: rowProfile(363, 371, 134, 141),
+                      }
+                    : null;
+                return { out, profiles };
               },
               { fovDeg: deg, b: boxes },
             );
+            const boxStats = stats.out;
 
             console.log(
-              `[B2252 ${tier} ${deg}deg] L_white=${stats.L_white!.lum.toFixed(1)} L_lid=${stats.L_lid!.lum.toFixed(1)} | R_white=${stats.R_white!.lum.toFixed(1)} R_lid=${stats.R_lid!.lum.toFixed(1)}`,
+              `[B2252 ${tier} ${deg}deg] L_white=${boxStats.L_white!.lum.toFixed(1)} L_lid=${boxStats.L_lid!.lum.toFixed(1)} | R_white=${boxStats.R_white!.lum.toFixed(1)} R_lid=${boxStats.R_lid!.lum.toFixed(1)}`,
             );
             expect(
-              stats.L_white!.lum,
-              `${tier} ${deg}deg L_white lum=${stats.L_white!.lum.toFixed(1)} < L_lid lum=${stats.L_lid!.lum.toFixed(1)}`,
-            ).toBeGreaterThanOrEqual(stats.L_lid!.lum);
+              boxStats.L_white!.lum,
+              `${tier} ${deg}deg L_white lum=${boxStats.L_white!.lum.toFixed(1)} < L_lid lum=${boxStats.L_lid!.lum.toFixed(1)}`,
+            ).toBeGreaterThanOrEqual(boxStats.L_lid!.lum);
             expect(
-              stats.R_white!.lum,
-              `${tier} ${deg}deg R_white lum=${stats.R_white!.lum.toFixed(1)} < R_lid lum=${stats.R_lid!.lum.toFixed(1)}`,
-            ).toBeGreaterThanOrEqual(stats.R_lid!.lum);
+              boxStats.R_white!.lum,
+              `${tier} ${deg}deg R_white lum=${boxStats.R_white!.lum.toFixed(1)} < R_lid lum=${boxStats.R_lid!.lum.toFixed(1)}`,
+            ).toBeGreaterThanOrEqual(boxStats.R_lid!.lum);
 
             if (deg === 13.3) {
-              const lDrop = stats.L_mid!.lum - stats.L_upper!.lum;
-              const rDrop = stats.R_mid!.lum - stats.R_upper!.lum;
-              const sideDrop = stats.L_mid!.lum - stats.R_mid!.lum;
+              const lDrop = boxStats.L_mid!.lum - boxStats.L_upper!.lum;
+              const rDrop = boxStats.R_mid!.lum - boxStats.R_upper!.lum;
+              const sideDrop = boxStats.L_mid!.lum - boxStats.R_mid!.lum;
               console.log(
-                `[B2262(4) ${tier} 13.3deg shade] L_upper=${stats.L_upper!.lum.toFixed(1)} L_mid=${stats.L_mid!.lum.toFixed(1)} (drop=${lDrop.toFixed(1)}) | R_upper=${stats.R_upper!.lum.toFixed(1)} R_mid=${stats.R_mid!.lum.toFixed(1)} (drop=${rDrop.toFixed(1)}) | sideDrop(L-R)=${sideDrop.toFixed(1)}`,
+                `[B2262(4) ${tier} 13.3deg shade] L_upper=${boxStats.L_upper!.lum.toFixed(1)} L_mid=${boxStats.L_mid!.lum.toFixed(1)} (drop=${lDrop.toFixed(1)}) | R_upper=${boxStats.R_upper!.lum.toFixed(1)} R_mid=${boxStats.R_mid!.lum.toFixed(1)} (drop=${rDrop.toFixed(1)}) | sideDrop(L-R)=${sideDrop.toFixed(1)}`,
               );
               expect(lDrop, `${tier} 13.3deg L upper-lid shade drop=${lDrop.toFixed(1)} < 12`).toBeGreaterThanOrEqual(12);
               expect(rDrop, `${tier} 13.3deg R upper-lid shade drop=${rDrop.toFixed(1)} < 12`).toBeGreaterThanOrEqual(12);
               expect(sideDrop, `${tier} 13.3deg shaded-side drop (L_mid - R_mid)=${sideDrop.toFixed(1)} < 10`).toBeGreaterThanOrEqual(10);
+
+              // B2301 (3): darkest row of the upper-lid shade lies within 2 px of the lid's edge (<= 1 row at 640x360)
+              // and luma rises monotonically downward with no row darker than the one above it.
+              for (const side of ["L", "R"] as const) {
+                const prof = stats.profiles![side];
+                let minIdx = 0;
+                for (let i = 1; i < prof.length; i++) {
+                  if (prof[i]! < prof[minIdx]!) minIdx = i;
+                }
+                console.log(
+                  `[B2301(3) ${tier} 13.3deg ${side}] rows=${prof.map((v) => v.toFixed(1)).join(",")} minIdx=${minIdx}`,
+                );
+                expect(
+                  minIdx,
+                  `${tier} 13.3deg ${side} darkest row at idx=${minIdx} (> 1 row / 2 px from lid edge)`,
+                ).toBeLessThanOrEqual(1);
+                for (let i = minIdx + 1; i < prof.length; i++) {
+                  expect(
+                    prof[i]!,
+                    `${tier} 13.3deg ${side} row ${i} (${prof[i]!.toFixed(1)}) darker than row ${i - 1} (${prof[i - 1]!.toFixed(1)})`,
+                  ).toBeGreaterThanOrEqual(prof[i - 1]!);
+                }
+              }
             }
           }
         } finally {
