@@ -46,6 +46,67 @@ describe("B1771 (3) / B1811 (4): downward head pitch cap (30.0 deg whole pitch)"
     expect(look.eyes.left.pitch * DEG).toBeCloseTo(Math.min(43.84 - look.head.pitch * DEG, maxEyeDownDeg), 1);
   });
 
+  it("B1815 (3): eases Sal downward head pitch cap to <= -2.0 deg at laugh peak jawOpen 0.55 (and lifts look with head)", () => {
+    const bodyDeg = 11.48;
+    const bodyRad = bodyDeg * RAD;
+    const seat = {
+      eyes: [0, 1.25, -0.77] as [number, number, number],
+      forward: [0, -Math.sin(bodyRad), Math.cos(bodyRad)] as [number, number, number],
+      up: [0, Math.cos(bodyRad), Math.sin(bodyRad)] as [number, number, number],
+    };
+    const lookRad = 43.84 * RAD;
+    const fx = seat.forward[0], fy = seat.forward[1], fz = seat.forward[2];
+    const ux = seat.up[0], uy = seat.up[1], uz = seat.up[2];
+    const target: [number, number, number] = [
+      seat.eyes[0] + Math.cos(lookRad) * fx - Math.sin(lookRad) * ux,
+      seat.eyes[1] + Math.cos(lookRad) * fy - Math.sin(lookRad) * uy,
+      seat.eyes[2] + Math.cos(lookRad) * fz - Math.sin(lookRad) * uz,
+    ];
+    const world = worldWith(1988, "Sal", null, 1020);
+    world.men.Sal.lookPoint = target;
+    world.men.Sal.lookFromPoint = target;
+    world.men.Sal.lookSince = 0;
+
+    // 1. Not laughing: full 30.0 deg downward cap
+    const noLaugh = faceAt({ man: "Sal", world, tick: 1020, config, seat });
+    expect(bodyDeg + noLaugh.head.pitch * DEG).toBeCloseTo(30.0, 2);
+
+    // 2. Laughing at peak jawOpen (0.55) while looking at cards: whole pitch <= -2.0 deg (2.0 deg above level)
+    world.men.Sal.action = "laugh";
+    world.men.Sal.actionSince = 960;
+    world.men.Sal.actionUntil = 1140;
+    const peakSound = {
+      seconds: 3.0,
+      bursts: [[0.5, 1.5]] as readonly (readonly [number, number])[],
+      level30: Array(90).fill(-10),
+    };
+    world.talk.speaking = [{
+      id: "sal.laugh.test",
+      lineId: "sal.laugh.1",
+      speaker: "Sal",
+      startTick: 960,
+      endTick: 1140,
+      cutTick: null,
+      text: "",
+      kind: "sound",
+    }] as any;
+    const peakLaugh = faceAt({
+      man: "Sal",
+      world,
+      tick: 1020,
+      config,
+      seat,
+      laughSound: peakSound,
+      body: { laugh: { since: 960, until: 1140, open: 1 } },
+    });
+    expect(peakLaugh.shapes.jawOpen ?? 0).toBeGreaterThanOrEqual(0.44);
+    const peakWholeDeg = bodyDeg + peakLaugh.head.pitch * DEG;
+    expect(peakWholeDeg).toBeLessThanOrEqual(-2.0 + 1e-2);
+    expect(peakWholeDeg).toBeCloseTo(-2.0, 1);
+    // Look lifts with the head (eye pitch is not forced further downward beyond the pre-lift card-look eye angle)
+    expect(peakLaugh.eyes.left.pitch).toBeCloseTo(noLaugh.eyes.left.pitch, 3);
+  });
+
   it("no tick of night.first seed 1988 (unit, all 1200 ticks) exceeds 30.0 deg for Sal, Vince, or Donnie", () => {
     const take = makeWorldTake({ preset: "night.first", seed: 1988, config });
     for (const man of ["Sal", "Vince", "Donnie"] as const) {

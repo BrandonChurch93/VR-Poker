@@ -5,7 +5,7 @@
 import { clockNumbers, shapeNames } from "../core/config";
 import { faceStep } from "../core/tick";
 import { lineAt, lineMood } from "./line";
-import { HEAD_NUMBERS_STATED, LAUGH_BEAT_SQUINT_BY_MAN, LAUGH_SHAKE_PITCH_LID_BY_MAN, MAX_DOWN_HEAD_PITCH_DEG, accentAt, addsAt, blinkAt, breathAt, eyeShapes, lookAtTick } from "./live";
+import { HEAD_NUMBERS_STATED, LAUGH_BEAT_SQUINT_BY_MAN, LAUGH_SHAKE_PITCH_LID_BY_MAN, MAX_DOWN_HEAD_PITCH_DEG, accentAt, addsAt, blinkAt, breathAt, downHeadPitchCapDeg, eyeShapes, lookAtTick, seatHeadYawBounds } from "./live";
 import { isBlink, isEyeLook, isMouthShape } from "./names";
 import { applyLidRule } from "./lids";
 import { lookMarkedAt, valuesAt } from "./performance";
@@ -138,12 +138,21 @@ export const faceAt = (input: FaceInput): Face => {
       else if (a.kind === "lift") pitch -= a.amount * RAD * accentAt(a, at, c);
     }
   }
-  // B1771 (3): Cap whole downward head pitch (body pose + our head pitch) to <= MAX_DOWN_HEAD_PITCH_DEG (25.0 deg).
-  if (input.seat && pitch > 0) {
+  // B1771 (3) / B1811 (4) / B1815 (3): Cap whole downward head pitch (body pose + our head pitch) to <= 30.0 deg
+  // normally, and ease down to LAUGH_DOWN_HEAD_PITCH_CAP_BY_MAN[man] (-2.0 deg for Sal) while a laugh's jaw is open.
+  // Look lifts naturally with the head (look.eyes is not forced further down into the lower lids).
+  const laughActive = laughSoundActive || Boolean(input.body?.laugh) || world.men[man]?.action === "laugh";
+  if (input.seat) {
     const sf = input.seat.forward;
     const bodyDownPitch = Math.atan2(-sf[1], Math.hypot(sf[0], sf[2]));
-    const maxDown = Math.max(0, MAX_DOWN_HEAD_PITCH_DEG * RAD - bodyDownPitch);
-    if (pitch > maxDown) pitch = maxDown;
+    const capDeg = downHeadPitchCapDeg(man, shapes.jawOpen ?? 0, laughActive);
+    const maxDown = capDeg * RAD - bodyDownPitch;
+    if (capDeg < MAX_DOWN_HEAD_PITCH_DEG) {
+      if (pitch > maxDown) pitch = maxDown;
+    } else if (pitch > 0) {
+      const clampedMax = Math.max(0, maxDown);
+      if (pitch > clampedMax) pitch = clampedMax;
+    }
   }
   // B1151 (3): Per-man laugh-shake lid floor flag from live.ts (no man's name in face.ts).
   const lidPitch = laughSoundActive && !LAUGH_SHAKE_PITCH_LID_BY_MAN[man] ? pitch - headPitch : pitch;
@@ -166,13 +175,23 @@ export const faceAt = (input: FaceInput): Face => {
   const laughLine = line.file ?? input.performance ?? input.lastPerformance ?? null;
   const breath = breathAt(world, man, tick, c, laughLine);
 
+  let finalHeadYaw = look.head.yaw + headYaw;
+  if (input.seat && headYaw !== 0) {
+    const bounds = seatHeadYawBounds(input.seat);
+    if (bounds) {
+      const total = finalHeadYaw + look.shoulders.yaw;
+      if (total < bounds.lo) finalHeadYaw = bounds.lo - look.shoulders.yaw;
+      else if (total > bounds.hi) finalHeadYaw = bounds.hi - look.shoulders.yaw;
+    }
+  }
+
   return {
     man,
     tick: input.tick,
     step,
     shapes,
     eyes: look.eyes,
-    head: { yaw: look.head.yaw + headYaw, pitch, roll: 0 },
+    head: { yaw: finalHeadYaw, pitch, roll: 0 },
     shoulders: look.shoulders,
     breath,
     blink,
