@@ -1,0 +1,214 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/front_rim_row.py",
+ "box": [
+  1100,
+  520,
+  1280,
+  770
+ ],
+ "skinLiesTo": "left",
+ "hairPx": "lum under 60",
+ "skinPx": "red over 110, red less blue over 30, green over 90",
+ "nearPxOut": [
+  2,
+  4
+ ],
+ "farPxOut": [
+  8,
+  14
+ ],
+ "stills": {
+  "his": {
+   "still": "his.rough.x3.rest.rest.png",
+   "stillSha256": "f5bdec70c808cbce1b6fbf0685adce3eb24052b65d70df8af67b2ffae72e0dce",
+   "lumReadOn": "g63p_normals/his.rough.x3.rest.rest.png",
+   "lumReadOnSha256": "7d4fdb9603eaf5d31f40cfb01ecf490115c7aaca622b90d4c6787d6d2f0eb4e6",
+   "linesRead": 212,
+   "linesOfTheBox": 250,
+   "meanRgb_near": [
+    196.7,
+    201.3,
+    215.9
+   ],
+   "meanRgb_far": [
+    222.2,
+    200.3,
+    216.9
+   ],
+   "meanRgbByPxOut_1To8": [
+    [
+     138.2,
+     195.5,
+     204.3
+    ],
+    [
+     181.0,
+     200.9,
+     214.3
+    ],
+    [
+     198.6,
+     201.7,
+     216.5
+    ],
+    [
+     210.4,
+     201.2,
+     217.1
+    ],
+    [
+     216.0,
+     200.6,
+     217.2
+    ],
+    [
+     218.4,
+     200.3,
+     217.1
+    ],
+    [
+     219.7,
+     200.2,
+     217.1
+    ],
+    [
+     220.5,
+     200.2,
+     217.0
+    ]
+   ],
+   "rimLessSkin_mean": -4.81,
+   "rimLessSkin_middle": -4.47,
+   "mostOfTheNearPxLessSkin_mean": -1.6,
+   "skinLum_mean": 206.17,
+   "rimLum_mean": 201.36,
+   "linesWhereRimLessSkinIsOver10": 0,
+   "edgeX_least_most": [
+    1108,
+    1221
+   ],
+   "linesY_first_last": [
+    520,
+    767
+   ],
+   "meanLumByPxOutFromTheEdge_minus2ToFarsLast": [
+    186.0,
+    183.5,
+    178.2,
+    184.0,
+    197.6,
+    202.1,
+    204.3,
+    205.1,
+    205.4,
+    205.5,
+    205.7,
+    205.9,
+    206.1,
+    206.2,
+    206.3,
+    206.4,
+    206.5
+   ],
+   "lightestPxBeforeTheFar_pxOut_middle": 6.0,
+   "lightestPxBeforeTheFarLessSkin_mean": -0.1
+  },
+  "landed": {
+   "still": "landed.rough.x3.rest.rest.png",
+   "stillSha256": "8ebc0c7aa5ec54792a9a5903eb2a56919176077a360334067eafdf380d2b7544",
+   "lumReadOn": "g63p_normals/landed.rough.x3.rest.rest.png",
+   "lumReadOnSha256": "ab3b5539baeb2667f24ca1ab612a7bfd3264f6299caf8f5a54a2c72c853be70d",
+   "linesRead": 227,
+   "linesOfTheBox": 250,
+   "meanRgb_near": [
+    200.7,
+    199.3,
+    216.2
+   ],
+   "meanRgb_far": [
+    222.3,
+    200.0,
+    217.0
+   ],
+   "meanRgbByPxOut_1To8": [
+    [
+     186.5,
+     196.8,
+     214.8
+    ],
+    [
+     191.1,
+     199.7,
+     215.3
+    ],
+    [
+     200.9,
+     199.3,
+     216.3
+    ],
+    [
+     210.2,
+     199.0,
+     217.0
+    ],
+    [
+     215.7,
+     198.9,
+     217.2
+    ],
+    [
+     218.5,
+     198.9,
+     217.3
+    ],
+    [
+     219.9,
+     199.1,
+     217.3
+    ],
+    [
+     221.0,
+     199.5,
+     217.2
+    ]
+   ],
+   "rimLessSkin_mean": -5.12,
+   "rimLessSkin_middle": -4.19,
+   "mostOfTheNearPxLessSkin_mean": -3.06,
+   "skinLum_mean": 205.95,
+   "rimLum_mean": 200.83,
+   "linesWhereRimLessSkinIsOver10": 0,
+   "edgeX_least_most": [
+    1109,
+    1220
+   ],
+   "linesY_first_last": [
+    520,
+    769
+   ],
+   "meanLumByPxOutFromTheEdge_minus2ToFarsLast": [
+    183.6,
+    184.0,
+    188.3,
+    195.9,
+    199.0,
+    200.9,
+    202.6,
+    203.8,
+    204.4,
+    204.8,
+    205.3,
+    205.6,
+    205.8,
+    206.0,
+    206.1,
+    206.3,
+    206.4
+   ],
+   "lightestPxBeforeTheFar_pxOut_middle": 7.0,
+   "lightestPxBeforeTheFarLessSkin_mean": -0.8,
+   "overHisLessAQuarter": false
+  }
+ },
+ "hisLessAQuarter": -3.61
+}

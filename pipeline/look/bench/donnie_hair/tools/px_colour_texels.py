@@ -2,7 +2,7 @@
 the still's own record; the nearest front-facing row of the --mesh draw), the row's kind by _PART (all hair, all skin, hair and skin, other), the px's own place in
 the colour picture (TEXCOORD_0; the texel it falls in and the colour read between the four texels round it), and the still's own colour there.
 Told beside: the px on ALL-SKIN rows whose colour texel is DARK (luma under --darkTexel): paint of the hair's on a skin row that the still shows; their texels, row by row.
-A reading; nothing is written but the json.
+A reading; nothing is written but the json. A head without _PART (Brandon's file, --mesh his) is read with every row's kind told as other.
 
   python3 -B px_colour_texels.py --head head.glb --still still.png --box x0,y0,x1,y1 --json out.json [--mesh head] [--hair 6] [--skin 0] [--darkTexel 100] [--tell]
 """
@@ -14,7 +14,8 @@ import ear_glbio as g
 from still_rows import stand, raster
 
 def read(head, still, box, mesh='head', hair=6, skin=0):
-    x0, y0, x1, y1 = box; J, B = g.load(head); mi, pr = g.mesh(J, B, mesh); M = g.read_mesh(J, B, mesh); T = M['T']; part = M['part'].ravel(); rec = json.load(open(still + '.record.json'))
+    x0, y0, x1, y1 = box; J, B = g.load(head); mi, pr = g.mesh(J, B, mesh); M = g.read_mesh(J, B, mesh); T = M['T']; part = M['part'].ravel() if 'part' in M else np.full(len(M['P']), -1.0); rec = json.load(open(still + '.record.json'))
+    if 'cameraOfThisStill' not in rec: rec['cameraOfThisStill'] = {'aim': rec['camera']['aimM'], 'fov': rec['camera']['fovDeg']}      # a still of Brandon's file: its record holds the camera as asked
     S = stand(M, rec); ids = raster(S, T, box); im = np.asarray(Image.open(still).convert('RGB')).astype(float)[y0:y1, x0:x1]
     pbr = J['materials'][pr['material']]['pbrMetallicRoughness']; ci = J['images'][J['textures'][pbr['baseColorTexture']['index']]['source']]; v = J['bufferViews'][ci['bufferView']]
     C = np.asarray(Image.open(io.BytesIO(bytes(B[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']]))).convert('RGB')).astype(float); h, w = C.shape[:2]; UV = M['UV'].astype(float)
