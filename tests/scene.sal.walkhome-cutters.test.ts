@@ -58,7 +58,7 @@ const WALK_STEPS = 64;
 const FIRST = { action: "deal", variant: 1, steps: 72 };
 /** The actions that cut the sip; `steps` null is the idle itself, which runs on. Lengths as in the nights. */
 /** `earlyNotMet`: NOT MET (B2220 (2)), the cut points before the sip's step 9 that are over the bar, as read on Dec 7, 2026. */
-const CUTTERS: readonly { action: string; variant: number; steps: number | null; earlyNotMet: number; look?: readonly [number, number, number]; first?: { action: string; variant: number; steps: number }; namedHeld?: true }[] = [
+const CUTTERS: readonly { action: string; variant: number; steps: number | null; earlyNotMet: number; look?: readonly [number, number, number]; first?: { action: string; variant: number; steps: number } }[] = [
   { action: "call for the cards", variant: 0, steps: 13, earlyNotMet: 0 },
   { action: "deal the draw", variant: 0, steps: 20, earlyNotMet: 0 },
   { action: "ante", variant: 2, steps: 13, earlyNotMet: 0 },
@@ -81,11 +81,13 @@ const CUTTERS: readonly { action: string; variant: number; steps: number | null;
   // have it twice: seed 1987, tick 72,856, sip.3 cut at its step 4, hand_L 134.7 mm on the cutter's step 4
   // where the same state without the cut sip draws 41.3 mm; seed 3, tick 97,632, sip.2 cut at its step 4,
   // hand_L 124.4 mm (41.1 mm).
-  // `namedHeld` (B2517 (3)): the ninth cutter's row of the walks the state names is not made here; it is held
-  // back until its own mend. Read on Dec 7, 2026: 2 of 193 cut points, hand_R 61.1 mm (sip.1 cut at its step
-  // 48, 12 steps after the cut, the cutter's own 0.8 mm) and 60.4 mm (sip.1 cut at its step 21, 21 steps
-  // after, own 0.3 mm), against the pin of 30.0 mm. The two rows of the sips cut before their step 9 stand.
-  { action: "push the pot", variant: 0, steps: 34, earlyNotMet: 0, first: { action: "show his cards", variant: 0, steps: 18 }, namedHeld: true },
+  // Its row of the walks the state names was held back by name till its own mend (B2517 (3)); it is made
+  // since B2576 (2). Read on Dec 7, 2026 before that mend: 2 of 193 cut points, hand_R 61.1 mm (sip.1 cut at
+  // its step 48, 12 steps after the cut, the cutter's own 0.8 mm) and 60.4 mm (sip.1 cut at its step 21, 21
+  // steps after, own 0.3 mm), against the pin of 30.0 mm. Push the pot is his left hand's; his right comes
+  // down from the sip to stand over his money, and the lift that keeps it over his money's box came on in
+  // full on one step (67 mm, then 27 mm) as the point beyond his little finger crossed the box's corner.
+  { action: "push the pot", variant: 0, steps: 34, earlyNotMet: 0, first: { action: "show his cards", variant: 0, steps: 18 } },
 ];
 
 interface Over {
@@ -244,7 +246,7 @@ describe("B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with p
 
   CUTTERS.forEach((cutter, ci) => {
     const by = `cut by "${cutter.action}"${cutter.look ? ", his look on Vince" : ""}`;
-    if (!cutter.namedHeld) built(
+    built(
       `row 6, ${by}, the walks the state names (a sip cut at its step ${BEFORES_STEPS} or later): no wrist moves over ${WRIST_MOST_MM} mm in a drawn step and more than ${WRIST_MOST_MM} mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than ${NAMED_EXCESS_PIN_MM.toFixed(1)} mm`,
       () => {
         const read = readOf(ci);
