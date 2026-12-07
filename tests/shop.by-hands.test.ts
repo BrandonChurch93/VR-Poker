@@ -33,7 +33,7 @@ import { FLIGHT_SECONDS, throwsHeard } from "../src/shop/hears";
 
 type Man = "Sal" | "Vince" | "Donnie";
 /** A wrist led to a place and back. `work`: while it stays there the index finger closes and opens twice and the hand then turns over (120 degrees about the way it points) for the last third. */
-interface Lead { side: HandSide; from: number; ticks: number; hold: number; to: Vec3; work: boolean }
+interface Lead { side: HandSide; from: number; ticks: number; hold: number; to: Vec3; work: boolean; fist?: boolean }
 
 /** A night whose inputs are the hands' own scripted source from the first tick; `press` is pressed once, on tick 30. */
 const nightByHands = (press: string | null) => {
@@ -61,6 +61,7 @@ const nightByHands = (press: string | null) => {
           if (h < 2 / 3) hand.pinch = Math.floor(h * 6) % 2 === 1 ? 1 : 0;
           else q = qMul(q, qAxis(rot(q, [0, 0, -1]), (2 * Math.PI) / 3));
         }
+        if (lead.fist) hand.curl = [1, 1, 1, 1, 1];
         hand.wrist = { p: [p[0] + (lead.to[0] - p[0]) * u, p[1] + (lead.to[1] - p[1]) * u, p[2] + (lead.to[2] - p[2]) * u], q };
       }
       n++;
@@ -72,7 +73,7 @@ const nightByHands = (press: string | null) => {
     night,
     world,
     hands,
-    leadRight: (to: Vec3, ticks: number, hold: number) => (lead = { side: "right", from: n, ticks, hold, to, work: false }),
+    leadRight: (to: Vec3, ticks: number, hold: number, fist = false) => (lead = { side: "right", from: n, ticks, hold, to, work: false, fist }),
     /** A wrist led to a place and back, the fingers left as the source has them. */
     leadTo: (side: HandSide, to: Vec3, ticks: number, hold: number) => (lead = { side, from: n, ticks, hold, to, work: false }),
     /** The hand that holds a thing is led to the place and works the thing there. */
@@ -99,6 +100,9 @@ const play = (n: ReturnType<typeof nightByHands>, ticks: number, thing: string |
   return { heard: [...presses, ...events], held, heldBack, tableRows: [...new Set(tableRows)] };
 };
 
+/** An event of a hand or a thing on a man: what the men answer. */
+const onAMan = (e: string) => e.startsWith("hands.") || e.startsWith("use.");
+
 const eyesOf = (world: World, man: Man): Vec3 => tablePort.layout(world).menEyes[man];
 
 /** Buys the thing by the card's own press, waits until it lies still, and has the left hand take it and toss it at Vince. */
@@ -117,7 +121,7 @@ const boughtThrownAtVince = (item: string) => {
   const eyes = eyesOf(world, "Vince");
   const steps: ScriptStep[] = [{ do: "take", hand: "left", thing: id! }, { do: "toss", hand: "left", toward: [eyes[0], eyes[2]] }, { do: "rest", hand: "left" }];
   hands.add(steps);
-  return play(n, 480, id, "left");
+  return { ...play(n, 480, id, "left"), shop: world.shop };
 };
 /** The room's own thing, taken by the left hand and tossed at the man. */
 const roomsThrownAt = (thing: string, man: Man) => {
@@ -148,13 +152,23 @@ describe("each of the eighteen things, bought, taken in the hand and thrown at V
   it.each(heard)("%s: the shop raises %s once", (item, event) => {
     const got = boughtThrownAtVince(item);
     expect(got.tableRows, `the table wrote no hit on Vince for the ${item}; the hand held it ${got.held} ticks`).toContain("hit on Vince");
-    expect(got.heard.filter((e) => e === event), `the shop heard of the ${item} thrown at Vince: ${got.heard.join(", ") || "nothing"}`).toEqual([event]);
+    // One throw is one act: the hand that follows the thing through to him raises nothing more.
+    expect(got.heard.filter(onAMan), `the shop heard of the ${item} thrown at Vince: ${got.heard.join(", ") || "nothing"}`).toEqual([event]);
+    // A thing taken and thrown was not worked: nothing is lit, struck, played or blasted by the fingers that took it.
+    expect({ lit: got.shop.lighterLit, flare: got.shop.flare, plays: got.shop.boomboxPlaying, blast: got.shop.blast, flash: got.shop.flashTick }).toEqual({ lit: false, flare: null, plays: false, blast: null, flash: null });
   });
 
   // Not met: the hand never holds the glass, the camera or the ball; the boombox and the extinguisher do not reach him.
-  it.fails.each(["glass", "ball", "camera", "boombox", "extinguisher"])("%s: NOT MET (B2793)", (item) => {
+  const notMet: readonly [string, string][] = [
+    ["glass", "hands.drink.vince"],
+    ["ball", "use.ball.hit.vince"],
+    ["camera", "hands.throw.vince"],
+    ["boombox", "hands.throw.vince"],
+    ["extinguisher", "hands.throw.vince"],
+  ];
+  it.fails.each(notMet)("%s: the shop raises %s: NOT MET (B2793)", (item, event) => {
     const got = boughtThrownAtVince(item);
-    expect(got.heard, `the shop heard nothing of the ${item} thrown at Vince. The hand held it ${got.held} ticks; the table's rows for it: ${got.tableRows.join(", ") || "none"}`).not.toEqual([]);
+    expect(got.heard, `the shop did not hear the ${item} thrown at Vince. The hand held it ${got.held} ticks; the table's rows for it: ${got.tableRows.join(", ") || "none"}; the shop heard: ${got.heard.join(", ") || "nothing"}`).toContain(event);
   });
 
   it("every one of the eighteen has its row above", () => {
@@ -170,12 +184,12 @@ describe("the room's own things and a man's own thing, by the hands' own take an
   it.each(rows)("%s", (_name, thing, man, event) => {
     const got = roomsThrownAt(thing, man);
     expect(got.tableRows, `the table wrote no hit on ${man} for ${thing}; the hand held it ${got.held} ticks`).toContain(`hit on ${man}`);
-    expect(got.heard.filter((e) => e === event), `the shop heard of ${thing} thrown at ${man}: ${got.heard.join(", ") || "nothing"}`).toEqual([event]);
+    expect(got.heard.filter(onAMan), `the shop heard of ${thing} thrown at ${man}: ${got.heard.join(", ") || "nothing"}`).toEqual([event]);
   });
 
   it.fails("the player's own glass thrown at Vince (a drink in a man's face): NOT MET (B2793)", () => {
     const got = roomsThrownAt("glass.You", "Vince");
-    expect(got.heard, `the shop heard nothing of glass.You thrown at Vince. The hand held it ${got.held} ticks; the table's rows for it: ${got.tableRows.join(", ") || "none"}`).not.toEqual([]);
+    expect(got.heard, `the shop did not hear glass.You thrown at Vince. The hand held it ${got.held} ticks; the table's rows for it: ${got.tableRows.join(", ") || "none"}; the shop heard: ${got.heard.join(", ") || "nothing"}`).toContain("hands.drink.vince");
   });
 
   it.fails("the hand takes hold of Vince's own glass (he holds on, pulls back or covers it): NOT MET (B2793)", () => {
@@ -303,19 +317,23 @@ describe("a thing held to the lit lighter in the other hand (kit/13-SHOP.md, sec
 
 describe("a bare hand on a man: the right wrist led to him (kit/13-SHOP.md, section 6)", () => {
   // Where the wrist is led: from the man's eyes (the table's layout), down to the cheek or the shoulder, up to the crown.
-  const rows: readonly [string, Man, Vec3, number, number][] = [
-    ["a slap on Vince's cheek: the hand comes fast and goes", "Vince", [0.06, -0.04, 0], 8, 2],
-    ["a pat on Donnie's shoulder: the hand comes slowly and rests", "Donnie", [-0.02, -0.28, 0.14], 40, 30],
-    ["a pat on Sal's bald head: the hand comes slowly and rests on the crown", "Sal", [0, 0.1, 0.02], 50, 40],
-    ["Donnie's hair messed up: the hand rests on the crown of his head", "Donnie", [-0.02, 0.1, 0], 40, 60],
+  const rows: readonly [string, Man, Vec3, number, number, boolean, string][] = [
+    ["a slap on Vince's cheek: the open hand comes fast and goes", "Vince", [0.06, -0.04, 0], 8, 2, false, "hands.slap.vince"],
+    ["a fast closed fist at Vince's face (dodged or blocked; twice on his temper)", "Vince", [0.06, -0.04, 0], 8, 2, true, "hands.fist.vince"],
+    ["a pat on Donnie's shoulder: the hand comes slowly and rests", "Donnie", [-0.02, -0.28, 0.14], 40, 30, false, "hands.pat.donnie"],
+    ["a pat on Sal's bald head: the hand comes slowly and rests on the crown", "Sal", [0, 0.1, 0.02], 50, 40, false, "hands.head.sal"],
+    ["Donnie's hair messed up: the hand rests on the crown of his head", "Donnie", [-0.02, 0.1, 0], 40, 60, false, "hands.hair.donnie"],
   ];
-  it.fails.each(rows)("%s: NOT MET (B2793)", (_name, man, off, ticks, hold) => {
+  it.each(rows)("%s", (_name, man, off, ticks, hold, fist, event) => {
     const n = nightByHands(null);
     n.night.engine.step(30);
     const eyes = eyesOf(n.world, man);
-    n.leadRight([eyes[0] + off[0], eyes[1] + off[1], eyes[2] + off[2]], ticks, hold);
+    n.leadRight([eyes[0] + off[0], eyes[1] + off[1], eyes[2] + off[2]], ticks, hold, fist);
     const got = play(n, 2 * ticks + hold + 120, null, "right");
-    expect(got.heard, `the shop heard nothing of the hand on ${man}. The hands held the clay hand back (world.hands.more.right.blocked) on ${got.heldBack} ticks`).not.toEqual([]);
+    expect(
+      got.heard.filter((e) => e.startsWith("hands.")),
+      `the hand on ${man} is to raise ${event} once. The hands held the clay hand back (world.hands.more.right.blocked) on ${got.heldBack} ticks; the shop heard: ${got.heard.join(", ") || "nothing"}`,
+    ).toEqual([event]);
   });
 });
 

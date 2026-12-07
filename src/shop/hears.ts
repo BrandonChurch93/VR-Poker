@@ -9,7 +9,7 @@
 import type { HandSide, Inputs, Thing, Vec3, World } from "../core/world";
 import type { ManName } from "../game/events";
 import { handsTuning } from "../hands/tuning";
-import { eyesOf } from "../scenes/table/layout";
+import { eyesOf, SEATS, TABLE } from "../scenes/table/layout";
 import { isManName } from "./catalog";
 import type { ClippersZone, HandOnManAction, ItemUseAction } from "./items";
 
@@ -95,8 +95,8 @@ export const throwsHeard = (world: Readonly<World>, tick: number, tickHz: number
 //
 // THE DEFAULTS TAKEN HERE (the shop's builder, Dec 7, 2026; each is the lead's to move):
 //   1. A thing is WORKED on the tick the index finger closes (pinch at or over the hands' own grabPinch) after it
-//      has been open (at or under releasePinch) while the same hand held the same thing. The closing that took the
-//      thing is no work. A hand that holds by the pinch alone cannot work a thing; one that holds by the last
+//      has been open (at or under releasePinch) while the same hand held the same thing settled in its grip. The
+//      closing that took the thing is no work. A hand that holds by the pinch alone cannot work a thing; one that holds by the last
 //      three fingers, or a controller's squeeze, can.
 //   2. A thing is AT A MAN while it is within HEAD_REACH_M of his eyes (src/scenes/table/layout.ts, eyesOf).
 //   3. A fuse is lit, and a spray is through the flame, when the other hand holds the lit lighter within
@@ -137,8 +137,24 @@ export interface WorkMemory {
   at: Map<string, ManName | null>;
   /** Pours already answered: "<thing>@<tick the hold began>@<man>". */
   poured: Set<string>;
+  /** The man an empty hand is on, the tick it last came off one, and its speed on the tick before. */
+  touching: Record<HandSide, ManName | null>;
+  touchEndedAt: Record<HandSide, number>;
+  speedWas: Record<HandSide, number>;
+  /** The man a slow hand has landed on and not yet come to rest on: the act is named where it rests. */
+  slowOn: Record<HandSide, ManName | null>;
 }
-export const newWorkMemory = (): WorkMemory => ({ armed: { left: null, right: null }, squeezing: { left: null, right: null }, on: new Set(), at: new Map(), poured: new Set() });
+export const newWorkMemory = (): WorkMemory => ({
+  armed: { left: null, right: null },
+  squeezing: { left: null, right: null },
+  on: new Set(),
+  at: new Map(),
+  poured: new Set(),
+  touching: { left: null, right: null },
+  touchEndedAt: { left: -1e9, right: -1e9 },
+  speedWas: { left: 0, right: 0 },
+  slowOn: { left: null, right: null },
+});
 
 /** The part of a man's hair the clippers find first (src/shop/items.ts, resolveClippersCut): where a zone is not yet read from the hand. */
 const zoneOf = (man: ManName, world: Readonly<World>): ClippersZone => (man === "Donnie" ? "mullet" : man === "Vince" ? "hair" : world.shop?.hair?.salBald === false ? "newhair" : "sides");
@@ -172,7 +188,11 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     }
     const id = thing.id;
     let worked = false;
-    if (pinch <= handsTuning.releasePinch) {
+    // The hold has settled when the fingers are wholly in the grip (world.hands[side].gripBlend at 1). Before that
+    // the fingers are still closing on the thing: that closing took it and works nothing.
+    const settled = Number(world.hands?.[side]?.gripBlend) >= 1;
+    if (!settled) mem.armed[side] = null;
+    else if (pinch <= handsTuning.releasePinch) {
       if (mem.squeezing[side] !== null) out.push({ item: "extinguisher", kind: "release" });
       mem.squeezing[side] = null;
       mem.armed[side] = id;
@@ -265,6 +285,79 @@ export const poursHeard = (world: Readonly<World>, mem: WorkMemory): { man: ManN
     if (mem.poured.has(key)) continue;
     mem.poured.add(key);
     out.push({ man, act: thing.kind === "whiskey_bottle" ? { use: { item: "whiskey_bottle", kind: "pour_on_man", man } } : { hand: { kind: "drink_splash", man } } });
+  }
+  return out;
+};
+
+// ---- a bare hand on a man (kit/13-SHOP.md, section 6) ----
+//
+// The hands keep the clay hand out of a man: the upright solid round his seat (src/scenes/table/things.ts,
+// MEN_SOLIDS) stops it, and world.hands.more[side].blocked is true while it is held back. The hands do not say by
+// what. The shop reads where the player's real hand is (more.real) against the men's seats to name the man, the
+// hand's speed (more.v) and the tick's own fingers (Inputs.hands[side].curl) to name the act.
+//
+// THE DEFAULTS TAKEN HERE (the shop's builder, Dec 7, 2026; each is the lead's to move):
+
+/** A hand held back is on a man when its real wrist is no further than this outside his solid, level: the length of a hand. */
+export const HAND_LENGTH_M = 0.2;
+/** Lower than this over the rail a hand that is held back is on the table, not on a man. */
+export const OVER_RAIL_M = 0.1;
+/** At or over this speed a hand that lands is a slap (open) or a fist (closed); under it, a pat. Metres a second. */
+export const FAST_HAND_MPS = 2;
+/** A real wrist at least this far over a man's eyes is on the crown of his head; one no lower than CHEEK_BELOW_EYES_M under them is at his cheek. */
+export const CROWN_OVER_EYES_M = 0.05;
+export const CHEEK_BELOW_EYES_M = 0.15;
+/** A slow hand on a man has come to rest at or under this speed, metres a second: where it rests names the act. */
+export const REST_HAND_MPS = 0.1;
+/** A hand that let a thing go is not heard on a man for this long after, seconds: the follow-through of a throw is not a pat. */
+export const FOLLOW_THROUGH_SECONDS = 1;
+/** A hand that came off a man is not heard on a man again for this long, seconds: one landing is one act. */
+export const TOUCH_AGAIN_SECONDS = 0.5;
+
+/**
+ * The hands on a man of this tick: an empty hand of the player that the hands began to hold back at a man.
+ * A fast hand is named on the tick it lands: a closed fist is `fist` wherever it lands, an open hand at the cheek a
+ * slap. A slow hand is named where it comes to rest on him, or where it was when it left him: on the crown it is
+ * Sal's head or the man's hair, anywhere else a pat. Reads world.hands and the tick's inputs; writes `mem` alone.
+ */
+export const touchesHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | undefined, tick: number, tickHz: number, mem: WorkMemory): HandOnManAction[] => {
+  const out: HandOnManAction[] = [];
+  for (const side of SIDES) {
+    const st = world.hands?.[side];
+    const more = world.hands?.more?.[side];
+    const real = more?.real?.p;
+    const v = more?.v;
+    const speed = isPlace(v) ? Math.hypot(v[0], v[1], v[2]) : 0;
+    const fast = Math.max(speed, mem.speedWas[side]);
+    mem.speedWas[side] = speed;
+    let man: ManName | null = null;
+    const threw = more !== undefined && Number.isInteger(more.letGoAt) && more.letGoAt >= 0 && tick - more.letGoAt < FOLLOW_THROUGH_SECONDS * tickHz;
+    if (st && more && st.holds === null && !threw && more.blocked === true && isPlace(real) && isPlace(st.wrist?.p) && st.wrist.p[1] >= TABLE.feltY + TABLE.railRise + OVER_RAIL_M) {
+      let least = Infinity;
+      for (const name of MEN) {
+        const seat = SEATS[name];
+        const out = Math.hypot(real[0] - seat.at[0], real[2] - seat.at[1]) - seat.solidRadius;
+        if (out <= HAND_LENGTH_M && out < least) {
+          least = out;
+          man = name;
+        }
+      }
+    }
+    const slow = (on: ManName, y: number): HandOnManAction => (y - eyesOf(on)[1] >= CROWN_OVER_EYES_M ? (on === "Sal" ? { kind: "head_pat", man: on } : { kind: "hair_ruffle", man: on }) : { kind: "pat", man: on });
+    if (man !== null && mem.touching[side] === null && tick - mem.touchEndedAt[side] >= TOUCH_AGAIN_SECONDS * tickHz && isPlace(real)) {
+      const curl = inputs?.hands?.[side]?.curl;
+      const fist = Array.isArray(curl) && (Number(curl[2]) + Number(curl[3]) + Number(curl[4])) / 3 >= handsTuning.grabFist;
+      if (fast >= FAST_HAND_MPS && fist) out.push({ kind: "fist", man });
+      else if (fast >= FAST_HAND_MPS && real[1] - eyesOf(man)[1] >= -CHEEK_BELOW_EYES_M && real[1] - eyesOf(man)[1] < CROWN_OVER_EYES_M) out.push({ kind: "slap", man });
+      else mem.slowOn[side] = man;
+    }
+    const waits = mem.slowOn[side];
+    if (waits !== null && isPlace(real) && (man === null || speed <= REST_HAND_MPS)) {
+      out.push(slow(waits, real[1]));
+      mem.slowOn[side] = null;
+    }
+    if (man === null && mem.touching[side] !== null) mem.touchEndedAt[side] = tick;
+    mem.touching[side] = man;
   }
   return out;
 };
