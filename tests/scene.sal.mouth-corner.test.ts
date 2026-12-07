@@ -13,6 +13,13 @@
 // the cut (x 280, y 560, 480 x 200). A px is the piece's when the piece is the nearest at one or more of its 16 places;
 // the px of the piece are gathered into patches (px that touch, corners too); the largest patch is the opening, and the
 // px of every other patch under 40 px are counted (the still's own rule: patches of 40 px and over are named, not counted).
+// THE SECOND COUNT (Dec 7, 2026; the first count alone was too weak). On the pair of 91b8e63af (the hollow's ring 1 drawn
+// 2 mm toward the middle at that corner) the first count read 0 and the game's still read 0 px in small patches, yet the
+// same px still held the piece: the island had only been joined to the opening, and the trace of px 330,635 read the
+// hollow's band (triangle 49227) 0.7 mm in front of the skin's triangle 10888. So the row also counts the px in which, at
+// one or more of the 16 places, the piece is the nearest drawn thing and a triangle of the head's skin that faces the eye
+// lies within 2 mm behind it on the same line: the piece standing outside the skin. Through the opening itself the skin
+// behind the piece is the far side of his head and the inside of his lips and cheeks, which face away from the eye.
 import { readFileSync } from "node:fs";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -36,6 +43,7 @@ const SIZE = 1080;
 const CUT = { x: 280, y: 560, w: 480, h: 200 };
 const SUB = 4;
 const SMALL = 40;
+const OUTSIDE_WITHIN_M = 0.002;
 
 const parseGlb = (file: string): Promise<{ scene: THREE.Group; animations: THREE.AnimationClip[] }> => {
   const g = globalThis as unknown as Record<string, unknown>;
@@ -47,8 +55,8 @@ const parseGlb = (file: string): Promise<{ scene: THREE.Group; animations: THREE
   });
 };
 
-/** For each px of the cut, at how many of its 16 places the mouth's piece is the nearest drawn thing; and the same for the skin. */
-export const pieceAtEachPx = async (set: Set): Promise<{ piece: Uint8Array; skin: Uint8Array }> => {
+/** For each px of the cut, at how many of its 16 places the mouth's piece is the nearest drawn thing; the same for the skin; and at how many the piece stands outside the skin. */
+export const pieceAtEachPx = async (set: Set): Promise<{ piece: Uint8Array; skin: Uint8Array; outside: Uint8Array }> => {
   const [body, headFile] = await Promise.all([parseGlb(`public/assets/men/sal-body.${set}.glb`), parseGlb(`public/assets/men/sal-head.${set}.glb`)]);
   const head = headOf("Sal", set, headFile.scene);
   const m = joinSal({ config, body: body.scene, animations: body.animations, head });
@@ -72,8 +80,10 @@ export const pieceAtEachPx = async (set: Set): Promise<{ piece: Uint8Array; skin
 
   const GW = CUT.w * SUB, GH = CUT.h * SUB;
   const kind = new Uint8Array(GW * GH); // 0 nothing, 1 the head's skin, 2 the mouth's piece, 3 another draw
-  const depth = new Float32Array(GW * GH).fill(Infinity);
+  const depth = new Float32Array(GW * GH).fill(Infinity); // metres from the eye along its line of sight
+  const skinBehind = new Float32Array(GW * GH).fill(Infinity); // the nearest eye-facing skin behind the piece, where the piece is nearest
   const v = new THREE.Vector3();
+  const skinFacing: number[][] = []; // eye-facing triangles of the head's skin: ax, ay, az, bx, by, bz, cx, cy, cz, area
   m.root.traverse((o) => {
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh || !mesh.geometry.attributes.position) return;
@@ -84,10 +94,11 @@ export const pieceAtEachPx = async (set: Set): Promise<{ piece: Uint8Array; skin
     const sx = new Float64Array(n), sy = new Float64Array(n), sz = new Float64Array(n);
     for (let i = 0; i < n; i++) {
       mesh.getVertexPosition(i, v);
-      v.applyMatrix4(mesh.matrixWorld).project(camera);
+      v.applyMatrix4(mesh.matrixWorld);
+      sz[i] = -v.clone().applyMatrix4(camera.matrixWorldInverse).z;
+      v.project(camera);
       sx[i] = (((v.x + 1) / 2) * SIZE - CUT.x) * SUB;
       sy[i] = (((1 - v.y) / 2) * SIZE - CUT.y) * SUB;
-      sz[i] = v.z;
     }
     const index = mesh.geometry.index;
     const count = index ? index.count : n;
@@ -100,6 +111,7 @@ export const pieceAtEachPx = async (set: Set): Promise<{ piece: Uint8Array; skin
       if (material.side === THREE.FrontSide && area > 0) continue;
       if (material.side === THREE.BackSide && area < 0) continue;
       const is = parts ? (Math.max(Math.round(parts.getX(a)), Math.round(parts.getX(b)), Math.round(parts.getX(c))) > 0 ? 2 : 1) : 3;
+      if (is === 1 && area < 0) skinFacing.push([ax, ay, sz[a]!, bx, by, sz[b]!, cx, cy, sz[c]!, area]);
       const x0 = Math.max(0, Math.floor(Math.min(ax, bx, cx))), x1 = Math.min(GW - 1, Math.ceil(Math.max(ax, bx, cx)));
       const y0 = Math.max(0, Math.floor(Math.min(ay, by, cy))), y1 = Math.min(GH - 1, Math.ceil(Math.max(ay, by, cy)));
       for (let y = y0; y <= y1; y++) {
@@ -109,7 +121,7 @@ export const pieceAtEachPx = async (set: Set): Promise<{ piece: Uint8Array; skin
           const w1 = ((cx - px) * (ay - py) - (cy - py) * (ax - px)) / area;
           const w2 = 1 - w0 - w1;
           if (w0 < 0 || w1 < 0 || w2 < 0) continue;
-          const z = w0 * sz[a]! + w1 * sz[b]! + w2 * sz[c]!;
+          const z = 1 / (w0 / sz[a]! + w1 / sz[b]! + w2 / sz[c]!);
           const i = y * GW + x;
           if (z < depth[i]!) {
             depth[i] = z;
@@ -119,15 +131,34 @@ export const pieceAtEachPx = async (set: Set): Promise<{ piece: Uint8Array; skin
       }
     }
   });
-  const piece = new Uint8Array(CUT.w * CUT.h), skin = new Uint8Array(CUT.w * CUT.h);
-  for (let y = 0; y < GH; y++) {
-    for (let x = 0; x < GW; x++) {
-      const k = kind[y * GW + x], i = Math.floor(y / SUB) * CUT.w + Math.floor(x / SUB);
-      if (k === 2) piece[i]!++;
-      else if (k === 1) skin[i]!++;
+  for (const [ax, ay, az, bx, by, bz, cx, cy, cz, area] of skinFacing as [number, number, number, number, number, number, number, number, number, number][]) {
+    const x0 = Math.max(0, Math.floor(Math.min(ax, bx, cx))), x1 = Math.min(GW - 1, Math.ceil(Math.max(ax, bx, cx)));
+    const y0 = Math.max(0, Math.floor(Math.min(ay, by, cy))), y1 = Math.min(GH - 1, Math.ceil(Math.max(ay, by, cy)));
+    for (let y = y0; y <= y1; y++) {
+      for (let x = x0; x <= x1; x++) {
+        const i = y * GW + x;
+        if (kind[i] !== 2) continue;
+        const px = x + 0.5, py = y + 0.5;
+        const w0 = ((bx - px) * (cy - py) - (by - py) * (cx - px)) / area;
+        const w1 = ((cx - px) * (ay - py) - (cy - py) * (ax - px)) / area;
+        const w2 = 1 - w0 - w1;
+        if (w0 < 0 || w1 < 0 || w2 < 0) continue;
+        const z = 1 / (w0 / az + w1 / bz + w2 / cz);
+        if (z > depth[i]! && z < skinBehind[i]!) skinBehind[i] = z;
+      }
     }
   }
-  return { piece, skin };
+  const piece = new Uint8Array(CUT.w * CUT.h), skin = new Uint8Array(CUT.w * CUT.h), outside = new Uint8Array(CUT.w * CUT.h);
+  for (let y = 0; y < GH; y++) {
+    for (let x = 0; x < GW; x++) {
+      const g = y * GW + x, k = kind[g], i = Math.floor(y / SUB) * CUT.w + Math.floor(x / SUB);
+      if (k === 2) {
+        piece[i]!++;
+        if (skinBehind[g]! - depth[g]! < OUTSIDE_WITHIN_M) outside[i]!++;
+      } else if (k === 1) skin[i]!++;
+    }
+  }
+  return { piece, skin, outside };
 };
 
 /** The patches of the piece's px (px that touch, corners too), largest first: px count and box in the picture. */
@@ -168,6 +199,13 @@ describe("Sal's mouth piece is seen in his opening and nowhere beside it", () =>
       expect(patches[0]!.px).toBeGreaterThan(5000);
       const apart = patches.slice(1).filter((p) => p.px < SMALL);
       expect({ px: apart.reduce((n, p) => n + p.px, 0), patches: apart }).toEqual({ px: 0, patches: [] });
+    }, 180_000);
+    it(`${set}: in laughC3b, from before him at 13.3 degrees, in 0 px does the piece stand outside the skin (eye-facing skin within 2 mm behind it)`, async () => {
+      const { piece, outside } = await pieceAtEachPx(set);
+      expect(piece.filter((k) => k > 0).length).toBeGreaterThan(5000);
+      const at: [number, number, number][] = [];
+      outside.forEach((k, i) => { if (k > 0) at.push([CUT.x + (i % CUT.w), CUT.y + Math.floor(i / CUT.w), k]); });
+      expect({ px: at.length, first: at.slice(0, 24) }).toEqual({ px: 0, first: [] });
     }, 180_000);
   }
 });
