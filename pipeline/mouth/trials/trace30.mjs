@@ -26,6 +26,8 @@ const CAMS = {
   seatB: { from: [0.02, 1.25, 0.898], aim: MEN.mouth, fov: zoom(3) },
   seatD: { from: [-0.02, 1.25, 0.898], aim: MEN.mouth, fov: zoom(3) },
   seatC: { from: [0, 1.27, 0.898], aim: MEN.mouth, fov: zoom(3) },
+  left34: { from: along(turned(MEN.facing, 40), dSeat), aim: MEN.mouth, fov: zoom(6) },
+  right34: { from: along(turned(MEN.facing, -40), dSeat), aim: MEN.mouth, fov: zoom(6) },
   right34Near: { from: along(turned(MEN.facing, -40), 0.6), aim: MEN.mouth, fov: zoom((6 * 0.6) / dSeat) },
   left34Wide: { from: along(turned(MEN.facing, 40), 0.6), aim: MEN.mouth, fov: zoom((3 * 0.6) / dSeat) },
 };

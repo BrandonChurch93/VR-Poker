@@ -1070,8 +1070,14 @@ def main():
         tg = pp_all == 3
         t_ = np.clip((float(ts["from"]) - zp) / (float(ts["from"]) - float(ts["to"])), 0, 1); t_ = t_ * t_ * (3 - 2 * t_)
         assert 0.0 < float(ts["gain"]) <= 1.0
-        pc[tg] *= (1.0 - (1.0 - float(ts["gain"])) * t_)[tg, None]
-        report["tongueShade"] = {**{k: ts[k] for k in ("from", "to", "gain")}, "tonguePointsShaded": int((tg & (t_ > 0)).sum())}
+        if "tint" in ts:
+            # `tint` [r, g, b] (B2139 (2)): the gain taken apart by colour, gain times tint at `to` and behind, so that the
+            # darkened tongue goes toward a dark red and not toward a grey brown. Off unless named.
+            gv = float(ts["gain"]) * np.array(ts["tint"], float); assert gv.shape == (3,) and (0.0 < gv).all() and (gv <= 1.0).all()
+            pc[tg, :3] *= 1.0 - (1.0 - gv)[None, :] * t_[tg, None]
+        else:
+            pc[tg] *= (1.0 - (1.0 - float(ts["gain"])) * t_)[tg, None]
+        report["tongueShade"] = {**{k: ts[k] for k in ("from", "to", "gain", "tint") if k in ts}, "tonguePointsShaded": int((tg & (t_ > 0)).sum())}
     if "tongueStepIn" in fit:
         report["tongueStepIn"] = fit["tongueStepIn"]
     pc = np.clip(pc, 0.0, 1.0)

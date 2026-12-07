@@ -1,0 +1,11 @@
+#!/usr/bin/env python3
+"""tlum.py <stills dir> <tier> <view> <face>: the tongue's px by the part mask (builtmouth.py's palette) in the plain still of the same view: how many, their
+mean colour, and their lum (0.299 r + 0.587 g + 0.114 b, the readers' weights): mean, 90th percentile, lightest, and the px over lum 40 (B2139 (2))."""
+import sys, numpy as np
+from PIL import Image
+d, t, v, f = sys.argv[1:5]
+p = np.array(Image.open(f'{d}/sal_{t}_{v}_{f}plain.png').convert('RGB')).astype(float); m = np.array(Image.open(f'{d}/sal_{t}_{v}_{f}mask.png').convert('RGB')).astype(float)
+s = np.linalg.norm(m - np.array([243, 220, 98.0]), axis=2) < 14; lum = p @ np.array([0.299, 0.587, 0.114])
+if not s.sum(): print(t, v, f, 'tongue 0 px'); sys.exit()
+ys, xs = np.nonzero(s)
+print(f"{t} {v} {f}: tongue {int(s.sum())} px (x {xs.min()}..{xs.max()}, y {ys.min()}..{ys.max()}); mean rgb {p[s].mean(0).round(0).astype(int).tolist()}; lum mean {lum[s].mean():.1f}, p90 {np.percentile(lum[s], 90):.1f}, lightest {lum[s].max():.1f}; px over lum 40: {int((lum[s] > 40).sum())}")

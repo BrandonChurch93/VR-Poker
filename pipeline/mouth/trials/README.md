@@ -27,4 +27,20 @@ Vince's ring 2 (pair a291090d, trial copies; B2057 (3)):
   fronts drawn again from the trace at n x n samples a px.
 - `vfar.sh`, `vfarfilm.sh`, `farcount.py`: the far green sheet (`bake.py --far`) and its count inside the head's
   outline and over the piece's picture; `--cut 30` is its control.
+
+Vince's body in his mouth (B2139 (4); pair a291090d, trial copies):
+- `vfb.sh <tier> <fit dir> <stills dir> <head's points> <views> <faces>`: bar 1 as ruled: one still a view with the far
+  green sheet and the body painted unlit blue (`body_probe.py --colour 0,0,1`); `farcount.py` now also reads the blue
+  over the piece's picture and in its box; `count_body.py --body blue --apart` reads the body's patches apart from
+  the picture's edge. `vfar3.sh` is the same without the body.
+- MEASURED Dec 6 2026, fit WA (and H alike), body apart from the edge, px: rough widest speech seat 6,064, front
+  1,503, left three-quarter 0, right three-quarter 31,795; rough laugh 102, 1, 0, 1,238; film widest speech 6,149,
+  2,757, 0, 31,996. The far sheet reads 0 over the piece in every one: the body hides it.
+- `fit/trials/vince.WN.json`: WA plus a `neck` entry read by `neck_front.py --low -200 --high -120` (the hollow's back
+  wall 3 mm in front of the body's neck). `vwn.sh`, `vwnf.sh`: its fit and rows; `vm31.sh`: a head as it lies.
+- `straces.sh`: Sal's plain bake traced from the front (B2139 (3)).
+
+Sal's tongue trial T4 (B2139 (2)): `fit/trials/sal.T4.json` = T3 with `tongueShade` from z +10 to z -10 and the new key
+`tint` [r, g, b] on the gain (fit_mouth.py; off unless named).
+
 The paths inside these tools (/tmp/mi, /tmp/vin33, /tmp/wt26, /tmp/wtg30) are the trial machine's; they are kept as run.

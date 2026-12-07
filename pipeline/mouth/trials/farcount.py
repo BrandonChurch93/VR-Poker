@@ -28,5 +28,13 @@ mouth = ndimage.binary_dilation(ndimage.binary_fill_holes(mouth), structure=np.o
 gm = green_mask(rgb(still)); g = gm & inside; gmo = g & mouth
 lab, k = ndimage.label(g, structure=np.ones((3, 3))); ys, xs = np.nonzero(g)
 pieces = sorted([(int((lab == i).sum()),) + tuple(int(v) for v in (np.nonzero(lab == i)[1].min(), np.nonzero(lab == i)[0].min(), np.nonzero(lab == i)[1].max(), np.nonzero(lab == i)[0].max())) for i in range(1, k + 1)], reverse=True)
+# the body painted blue (body_probe.py --colour 0,0,1) in the same still, by count_body.py's rule: over the piece's picture, and in the box round it
+R_ = rgb(still).astype(int); blue = (R_[..., 2] > R_[..., 0] + 60) & (R_[..., 2] > R_[..., 1] + 60)
+my, mx = np.nonzero(mouth & inside); mbox = [int(mx.min()), int(my.min()), int(mx.max()), int(my.max())] if len(my) else None
+bbox_m = np.zeros((N, N), bool)
+if mbox: bbox_m[mbox[1]:mbox[3] + 1, mbox[0]:mbox[2] + 1] = True
+by_, bx_ = np.nonzero(blue & bbox_m)
+BODY = {'bodyBlueInTheWholeStill': int(blue.sum()), 'bodyBlueOverThePiecesPicture': int((blue & mouth & inside).sum()), 'bodyBlueInsideTheHead': int((blue & inside).sum()), 'piecesBox': mbox,
+        'bodyBlueInThePiecesBox': int((blue & bbox_m).sum()), 'boxOfThatBlue': [int(bx_.min()), int(by_.min()), int(bx_.max()), int(by_.max())] if len(by_) else None}
 print(json.dumps({'still': still.split('/')[-1], 'greenInTheWholeStill': int(gm.sum()), 'headPx': int(cov.sum()), 'pxOfTheHeadsOutlineWithNoFrontDrawn': int(holes.sum()),
-                  'greenInsideTheHead': int(g.sum()), 'greenInsideTheHeadOverThePiecesPicture': int(gmo.sum()), 'piecesPicturePx': int((mouth & inside).sum()), 'box': [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())] if len(ys) else None, 'pieces': pieces[:6], 'takenInPx': er}))
+                  'greenInsideTheHead': int(g.sum()), 'greenInsideTheHeadOverThePiecesPicture': int(gmo.sum()), 'piecesPicturePx': int((mouth & inside).sum()), 'box': [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())] if len(ys) else None, 'pieces': pieces[:6], 'takenInPx': er, **BODY}))
