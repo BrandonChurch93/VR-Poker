@@ -128,9 +128,11 @@ const makeAuditCanvas = (width: number, height: number): CanvasAuditCapture => {
     tx: number;
     ty: number;
     rotated: boolean;
+    /** How many times as wide the canvas draws (a nought of a price drawn on its own: TYPED_NOUGHT of the drawer). */
+    sx: number;
   }
   const stack: TransformState[] = [];
-  let tf: TransformState = { tx: 0, ty: 0, rotated: false };
+  let tf: TransformState = { tx: 0, ty: 0, rotated: false, sx: 1 };
 
   let curPathMinX = Infinity;
   let curPathMinY = Infinity;
@@ -161,13 +163,16 @@ const makeAuditCanvas = (width: number, height: number): CanvasAuditCapture => {
       stack.push({ ...tf });
     }),
     restore: vi.fn(() => {
-      tf = stack.pop() ?? { tx: 0, ty: 0, rotated: false };
+      tf = stack.pop() ?? { tx: 0, ty: 0, rotated: false, sx: 1 };
     }),
     translate: vi.fn((dx: number, dy: number) => {
-      tf = { tx: tf.tx + dx, ty: tf.ty + dy, rotated: tf.rotated };
+      tf = { tx: tf.tx + dx, ty: tf.ty + dy, rotated: tf.rotated, sx: tf.sx };
     }),
     rotate: vi.fn(() => {
       tf = { ...tf, rotated: true };
+    }),
+    scale: vi.fn((sx: number, sy: number) => {
+      tf = { ...tf, sx: tf.sx * sx, rotated: tf.rotated || sy !== 1 };
     }),
     beginPath: vi.fn(() => {
       curPathMinX = Infinity;
@@ -236,8 +241,8 @@ const makeAuditCanvas = (width: number, height: number): CanvasAuditCapture => {
     fillText: vi.fn((text: string, x: number, y: number, maxWidth?: number) => {
       const fontPx = parseFontPx(ctx2d.font);
       const rawW = estimateTextWidth(text, ctx2d.font);
-      const renderedW = maxWidth !== undefined ? Math.min(rawW, maxWidth) : rawW;
-      const absX = x + tf.tx;
+      const renderedW = (maxWidth !== undefined ? Math.min(rawW, maxWidth) : rawW) * tf.sx;
+      const absX = x * tf.sx + tf.tx;
       const absY = y + tf.ty;
       let left = absX;
       if (ctx2d.textAlign === "center") left = absX - renderedW / 2;
@@ -252,7 +257,7 @@ const makeAuditCanvas = (width: number, height: number): CanvasAuditCapture => {
         bottom: absY + fontPx * 0.5,
         fontPx,
         maxWidth,
-        isLocalTransformed: tf.tx !== 0 || tf.ty !== 0 || tf.rotated,
+        isLocalTransformed: tf.tx !== 0 || tf.ty !== 0 || tf.rotated || tf.sx !== 1,
       });
     }),
     strokeText: vi.fn(),

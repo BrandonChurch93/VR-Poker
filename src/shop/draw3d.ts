@@ -1185,6 +1185,47 @@ export const formatShopDollars = (amount: number): string => {
 };
 
 /**
+ * The nought of a typed price that stands alone (the lead's B2256, 3; Dec 7, 2026). The outline that gives the
+ * figures their weight is left off the nought, whose inside it would close (B1820, 4a: 3 px open or more in the
+ * hand), so its sides were the face's own, 0.094 of the type's size beside a 1 whose stem with its outline is
+ * 0.159: from the seat a fresh reader found every nought thinner and paler than the two signs before it and the
+ * price open to be taken for one dollar. So each nought is drawn once more on its own, over the face's: `wide`
+ * times as wide about its own middle, with an outline of `outline` of the type's size before the widening. Its
+ * sides are then (0.094 + 0.036) x 1.224 = 0.159 of the type's size, the 1's stem, and its inside
+ * (0.196 - 0.036) x 1.224 = 0.196, what the face's own nought has. It is 0.514 of the type's size across in a
+ * room of 0.54, and 0.036 higher than the face's (the other figures' outline makes them 0.065 higher).
+ */
+export const TYPED_NOUGHT = { wide: 1.224, outline: 0.036 } as const;
+const drawTypedNoughts = (
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  x: number,
+  y: number,
+  fontPx: number,
+  align: CanvasTextAlign,
+  maxWidth?: number,
+): void => {
+  if (!text.includes("0")) return;
+  const whole = ctx.measureText(text).width;
+  const pressed = maxWidth !== undefined && maxWidth > 0 && whole > maxWidth ? maxWidth / whole : 1;
+  const left = align === "right" || align === "end" ? x - whole * pressed : align === "center" ? x - (whole * pressed) / 2 : x;
+  for (let k = 0; k < text.length; k++) {
+    if (text[k] !== "0") continue;
+    // The face gives every character half its size; the room between characters follows each.
+    const middle = left + (ctx.measureText(text.slice(0, k)).width + fontPx * 0.25) * pressed;
+    const wide = TYPED_NOUGHT.wide * pressed;
+    ctx.save();
+    (ctx as unknown as { letterSpacing: string }).letterSpacing = "0px";
+    ctx.textAlign = "center";
+    ctx.lineWidth = fontPx * TYPED_NOUGHT.outline;
+    ctx.scale(wide, 1);
+    ctx.strokeText("0", middle / wide, y);
+    ctx.fillText("0", middle / wide, y);
+    ctx.restore();
+  }
+};
+
+/**
  * A thing's price. Where Sal has put a price up, the typewriter's old price stands struck beside the pen's new one.
  *
  * The struck price after the fresh readings of Dec 6, 2026 (fr1 guessed four struck digits of the grid; fr2 could
@@ -1295,7 +1336,7 @@ const drawPrice = (
     ctx.textAlign = align;
     // The outline that gives the figures their weight is left off the nought, whose inside it would close (the
     // typewriter's face gives every character the same room, so a space stands in for it): the bar asks for an
-    // inside 3 px open (B1820, 4a).
+    // inside 3 px open (B1820, 4a). The nought gets its weight from its own drawing (TYPED_NOUGHT).
     const outlined = newText.replace(/0/g, " ");
     if (maxWidth !== undefined && maxWidth > 0) {
       ctx.strokeText(outlined, x, y, maxWidth);
@@ -1304,6 +1345,7 @@ const drawPrice = (
       ctx.strokeText(outlined, x, y);
       ctx.fillText(newText, x, y);
     }
+    drawTypedNoughts(ctx, newText, x, y, fontPx, align, maxWidth);
   }
   ctx.restore();
 };

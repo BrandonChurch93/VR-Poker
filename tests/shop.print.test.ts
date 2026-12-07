@@ -73,14 +73,24 @@ type TypeName = keyof typeof TYPE;
 /** `n`: the place of a word (its outline, when it has one) or a ruled line in the order the drawer asked for them: what is asked later lies over what was asked before. */
 interface Word { text: string; type: TypeName; px: number; x: number; y: number; align: string; pressed: number; outline: number; noughtOutline: number; fill: string; inPicture: boolean; n: number }
 interface Rule { x0: number; y0: number; x1: number; y1: number; width: number; style: string; n: number }
+/**
+ * A nought drawn on its own: the one character 0, its middle at `x`, drawn `wide` times as wide as the face has it
+ * (the canvas is widened across and not up for it, and nothing else is done to the canvas) with an outline of
+ * `outline` before the widening. `filled`: its ink was asked for, not its outline alone.
+ */
+interface Nought { x: number; y: number; px: number; outline: number; wide: number; filled: boolean }
 
 /** The faces' own advances, of the type's size: every character of the typewriter's face half its size and the room the drawer sets between characters (TYPEWRITER_WEIGHT, 0.04), the pen's each its own. */
 const PEN_WIDE: Record<string, number> = { "0": 0.687, "1": 0.322, "2": 0.65, "3": 0.562, "4": 0.582, "5": 0.58, "6": 0.501, "7": 0.576, "8": 0.537, "9": 0.529, $: 0.493, ",": 0.204, " ": 0.37 };
 const widthOf = (text: string, type: TypeName): number => (type === "pen" ? [...text].reduce((sum, ch) => sum + (PEN_WIDE[ch] ?? 0.55), 0) : text.length * (0.5 + TYPEWRITER_WEIGHT));
 
 /** A canvas that keeps the words and the ruled lines asked of it and draws nothing. */
-const keeper = (w: number, h: number): { canvas: HTMLCanvasElement; words: Word[]; rules: Rule[] } => {
+const keeper = (w: number, h: number): { canvas: HTMLCanvasElement; words: Word[]; rules: Rule[]; noughts: Nought[] } => {
   const words: Word[] = [];
+  const noughts: Nought[] = [];
+  // How many times as wide the canvas draws: the product of the widenings across (and not up) asked for while
+  // nothing else has been done to the canvas.
+  let stretch = 1;
   const rules: Rule[] = [];
   const kept: Record<string, unknown>[] = [];
   let path: [number, number][] = [];
@@ -93,18 +103,31 @@ const keeper = (w: number, h: number): { canvas: HTMLCanvasElement; words: Word[
   const wide = (text: string, font: string): number => widthOf(text, typeOf(font)) * pxOf(font);
   const now: Record<string, unknown> = { font: "10px monospace", fillStyle: "", strokeStyle: "", lineWidth: 1, textAlign: "left", textBaseline: "alphabetic", globalAlpha: 1 };
   const does: Record<string, (...a: never[]) => unknown> = {
-    save: () => { kept.push({ ...now, moved, at }); },
-    restore: () => { const last = kept.pop(); if (last) { moved = last.moved as number; at = last.at as [number, number]; delete last.moved; delete last.at; Object.assign(now, last); } },
+    save: () => { kept.push({ ...now, moved, at, stretch }); },
+    restore: () => { const last = kept.pop(); if (last) { moved = last.moved as number; at = last.at as [number, number]; stretch = last.stretch as number; delete last.moved; delete last.at; delete last.stretch; Object.assign(now, last); } },
     translate: (x: number, y: number) => { moved += 1; at = [at[0] + x, at[1] + y]; },
     rotate: () => { moved += 1; },
-    scale: () => { moved += 1; },
+    scale: (sx: number, sy: number) => { if (sy === 1 && moved === 0 && sx > 0) stretch *= sx; else moved += 1; },
     measureText: (text: string) => ({ width: wide(text, now.font as string) }),
     beginPath: () => { path = []; },
     moveTo: (x: number, y: number) => { path.push([x, y]); },
     lineTo: (x: number, y: number) => { path.push([x, y]); },
     stroke: () => { if (path.length === 2 && moved === 0) rules.push({ x0: path[0][0], y0: path[0][1], x1: path[1][0], y1: path[1][1], width: now.lineWidth as number, style: now.strokeStyle as string, n: asked++ }); },
-    strokeText: (text: string, x0: number, y0: number) => { const [x, y] = [x0 + at[0], y0 + at[1]]; words.push({ text, type: typeOf(now.font as string), px: pxOf(now.font as string), x, y, align: now.textAlign as string, pressed: 1, outline: now.lineWidth as number, noughtOutline: 0, fill: "", inPicture: moved > 0, n: asked++ }); },
+    strokeText: (text: string, x0: number, y0: number) => {
+      if (stretch !== 1 && moved === 0) {
+        expect([text, now.textAlign], "what is drawn on the widened canvas is a nought alone, by its middle").toEqual(["0", "center"]);
+        noughts.push({ x: x0 * stretch, y: y0, px: pxOf(now.font as string), outline: now.lineWidth as number, wide: stretch, filled: false });
+        return;
+      }
+      const [x, y] = [x0 + at[0], y0 + at[1]]; words.push({ text, type: typeOf(now.font as string), px: pxOf(now.font as string), x, y, align: now.textAlign as string, pressed: 1, outline: now.lineWidth as number, noughtOutline: 0, fill: "", inPicture: moved > 0, n: asked++ }); },
     fillText: (text: string, x0: number, y0: number, most?: number) => {
+      if (stretch !== 1 && moved === 0) {
+        expect([text, now.textAlign], "what is drawn on the widened canvas is a nought alone, by its middle").toEqual(["0", "center"]);
+        const outlined = noughts.find((o) => !o.filled && o.x === x0 * stretch && o.y === y0);
+        if (outlined) outlined.filled = true;
+        else noughts.push({ x: x0 * stretch, y: y0, px: pxOf(now.font as string), outline: 0, wide: stretch, filled: true });
+        return;
+      }
       const [x, y] = [x0 + at[0], y0 + at[1]];
       const font = now.font as string;
       const drawn = wide(text, font);
@@ -121,7 +144,7 @@ const keeper = (w: number, h: number): { canvas: HTMLCanvasElement; words: Word[
     get: (t, k: string) => (k in does ? does[k] : k in t ? t[k] : () => undefined),
     set: (t, k: string, v) => { t[k] = v; return true; },
   });
-  return { canvas: { width: w, height: h, getContext: () => ctx } as unknown as HTMLCanvasElement, words, rules };
+  return { canvas: { width: w, height: h, getContext: () => ctx } as unknown as HTMLCanvasElement, words, rules, noughts };
 };
 
 /** The rough tier's canvas of the card, the one the stills are drawn with (tests/shop.card-layout, RESOLUTIONS). */
@@ -157,17 +180,26 @@ type Kind = (typeof KINDS)[number];
 
 interface Seen { kind: Kind; text: string; where: string; capital: number; stroke: number; word: Word }
 interface Struck { where: string; view: "grid" | "detail"; text: string; lines: number; faults: string[]; widthOfStroke: number }
-interface Zero { where: string; text: string; face: TypeName; inside: number; mark: boolean }
+/** `side`: the width of the nought's two sides; `beside`: the stem of the figures it stands with, their outline in it. Both across the card, in px of the picture. */
+interface Zero { where: string; text: string; face: TypeName; inside: number; mark: boolean; side: number; beside: number; ownDrawing: boolean }
 /** A word drawn inside a thing's picture (a label on a drawn bottle), as it is seen: it is print as much as a name is. */
 interface Pictured { where: string; text: string; capital: number; stroke: number }
 
-const read = (): { seen: Seen[]; struck: Struck[]; zeros: Zero[]; pictured: Pictured[]; from: number; widths: [number, number] } => {
+const read = (): { seen: Seen[]; struck: Struck[]; zeros: Zero[]; pictured: Pictured[]; from: number; widths: [number, number]; noughtsDrawn: number; noughtsFound: number } => {
   const { eye, from } = heldEye();
   const widths: [number, number] = [Infinity, -Infinity];
   const seen: Seen[] = [];
   const struck: Struck[] = [];
   const zeros: Zero[] = [];
   const pictured: Pictured[] = [];
+  let noughtsDrawn = 0;
+  let noughtsFound = 0;
+  /** The noughts drawn on their own whose middle is at this place of the canvas, within a tenth of the type's size. */
+  const k9 = (list: Nought[], x: number, y: number, em: number): Nought[] => {
+    const here = list.filter((o) => o.filled && Math.abs(o.x - x) <= em * 0.1 && Math.abs(o.y - y) <= em * 0.1 && o.px === em);
+    noughtsFound += here.length;
+    return here;
+  };
   const names = new Set<string>(SHOP_ITEMS.map((it) => it.name));
   // The lines of a long name on the opened tile, and the lines of the names on the grid's tiles.
   const nameLines = new Set<string>(SHOP_ITEMS.flatMap((it) => it.name.split(" ").flatMap((_, i, parts) => (i > 0 ? [parts.slice(0, i).join(" "), parts.slice(i).join(" ")] : []))));
@@ -177,6 +209,8 @@ const read = (): { seen: Seen[]; struck: Struck[]; zeros: Zero[]; pictured: Pict
     if (owned > 0) for (const it of SHOP_ITEMS) ownedCounts[it.id] = owned;
     const k = keeper(W, H);
     renderHouseCardCanvas(k.canvas, full, dollars, config, { ownedCounts, ...(plate ? { plate } : {}) });
+    const k9s = k.noughts;
+    noughtsDrawn += k9s.length;
     for (const word of k.words) {
       if (word.inPicture) {
         // A word inside a picture is seen where the picture stands on the card (the keeper adds the picture's place).
@@ -235,7 +269,24 @@ const read = (): { seen: Seen[]; struck: Struck[]; zeros: Zero[]; pictured: Pict
       if (isPrice && !through && /[0O]/.test(word.text)) {
         // The nought as it is typed: the type's own 0 (with its mark), or the capital O (with none).
         const typedWithO = !word.text.includes("0");
-        zeros.push({ where, text: word.text, face: word.type, inside: ((typedWithO ? t.oInside : t.zeroInside) * em - word.noughtOutline) * (width.across / W) * word.pressed, mark: typedWithO ? false : t.zeroMark });
+        // A typed nought drawn once more on its own, wider and with its own outline (TYPED_NOUGHT of the drawer):
+        // the one whose middle is the middle of the nought's own room in the word. The typewriter's face gives
+        // every character half its size, and the drawer's room between characters follows each.
+        const own = word.type === "mono" ? [...word.text].flatMap((ch, k) => (ch === "0" ? k9(k9s, left + (k * (0.5 + TYPEWRITER_WEIGHT) + 0.25) * em, word.y, em) : [])) : [];
+        const noughtsIn = [...word.text].filter((ch) => ch === "0").length;
+        const drawnOwn = own.length > 0;
+        if (drawnOwn) expect(own.length, `${where}, ${word.text}: each nought of the word is drawn on its own, or none`).toBe(noughtsIn);
+        const wide = drawnOwn ? Math.min(...own.map((o) => o.wide)) : 1;
+        const outlineOf = drawnOwn ? Math.min(...own.map((o) => o.outline)) : word.noughtOutline;
+        const moreOutline = drawnOwn ? Math.max(...own.map((o) => o.outline)) : word.noughtOutline;
+        zeros.push({
+          where, text: word.text, face: word.type,
+          inside: ((typedWithO ? t.oInside : t.zeroInside) * em - moreOutline) * wide * (width.across / W) * word.pressed,
+          mark: typedWithO ? false : t.zeroMark,
+          side: (t.digitStem * em + outlineOf) * wide * (width.across / W) * word.pressed,
+          beside: (t.digitStem * em + word.outline) * (width.across / W) * word.pressed,
+          ownDrawing: drawnOwn,
+        });
       }
     }
   };
@@ -255,7 +306,7 @@ const read = (): { seen: Seen[]; struck: Struck[]; zeros: Zero[]; pictured: Pict
       draw(`${it.id}, the opened tile, the table full`, "detail", tile, 999, 0, { word: "TABLE'S FULL", orders: 0 });
     }
   }
-  return { seen, struck, zeros, pictured, from, widths };
+  return { seen, struck, zeros, pictured, from, widths, noughtsDrawn, noughtsFound };
 };
 
 describe("the print of the buy card in the hand at 25 px a degree, against the bar of the first fresh reading (B1820)", () => {
@@ -322,6 +373,21 @@ describe("the print of the buy card in the hand at 25 px a degree, against the b
     expect(all.zeros.length).toBeGreaterThan(0);
     const shut = all.zeros.filter((z) => Math.floor(z.inside) < BAR.zeroInsidePx || z.mark).map((z) => `${z.text} (${z.where}): ${z.inside.toFixed(1)} px open${z.mark ? ", with a mark" : ""}`);
     expect(shut).toEqual([]);
+  });
+
+  // The reading of the stills of Dec 7, 2026 (the lead's B2256, 2 and 3): from the seat the nought of every plain
+  // price is thinner and paler than the two signs before it, and the price can be taken for one dollar. The
+  // nought was left out of the outline that gives the figures their weight, so its sides were the face's own:
+  // 0.094 of the type's size against 0.159 for the stem of the 1 beside it. The bar: the nought's strokes no
+  // thinner than the one's. Its inside stays 3 px open or more (the row above). On the still itself the bar is
+  // read by tests/shop.canvas.browser.
+  it("the typed nought of a price that stands alone has sides no thinner than the stem of the figures it stands with, their outline counted, and every nought drawn on its own is one of those", () => {
+    const typed = all.zeros.filter((z) => z.face === "mono" && z.text.includes("0"));
+    expect(typed.length).toBeGreaterThan(0);
+    const thin = typed.filter((z) => z.side < z.beside - 1e-9).map((z) => `${z.text} (${z.where}): the nought's sides ${z.side.toFixed(2)} px, the stem beside it ${z.beside.toFixed(2)} px`);
+    console.log(`MEASURED the typed nought of a plain price in the hand (tests/shop.print.test.ts): its sides ${[...new Set(typed.map((z) => z.side.toFixed(2)))].join(", ")} px across, the stem of the figures beside it ${[...new Set(typed.map((z) => z.beside.toFixed(2)))].join(", ")} px, its inside ${[...new Set(typed.map((z) => z.inside.toFixed(2)))].join(", ")} px; ${typed.filter((z) => z.ownDrawing).length} of ${typed.length} drawn on their own`);
+    expect([...new Set(thin)].slice(0, 4), `${thin.length} of ${typed.length} noughts`).toEqual([]);
+    expect(all.noughtsFound).toBe(all.noughtsDrawn);
   });
 
   // The third fresh reading (the lead's B1835): the words of the tonic's label touch its frame. MEASURED in the
