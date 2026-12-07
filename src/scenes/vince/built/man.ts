@@ -392,7 +392,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         const entered = band < SHOULDERS_BAND_MOST_RAD ? enteredOf(s, k, names) : null;
         if (entered) {
           const sip = now.as === "PLAYS" && sips.has(now.name);
-          pace = { before: faceOf(lookTickBefore(s), sip ? 0 : lookOffsAt(sips, entered.before, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince), held).shoulders.yaw, band, sip };
+          pace = { before: faceOf(lookTickBefore(s), sip ? 0 : lookOffsAt(sips, entered.before, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince), held).shoulders.yaw, band, sip };
         }
       }
       face = o.face ?? faceOf(tick, offs, held, pace);

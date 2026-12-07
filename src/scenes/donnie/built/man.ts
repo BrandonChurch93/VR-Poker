@@ -354,7 +354,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       const entered = band < SHOULDERS_BAND_MOST_RAD ? enteredOf(s, k, names) : null;
       if (entered) {
         const sip = now.as === "PLAYS" && sips.has(now.name);
-        pace = { before: faceOf(lookTickBefore(s), sip ? 0 : lookOffAt(sips, entered.before)).shoulders.yaw, band, sip };
+        pace = { before: faceOf(lookTickBefore(s), sip ? 0 : lookOffAt(sips, entered.before, SIP_RELEASE.Donnie)).shoulders.yaw, band, sip };
       }
     }
     let face = o.face ?? faceOf(tick, off, pace);
