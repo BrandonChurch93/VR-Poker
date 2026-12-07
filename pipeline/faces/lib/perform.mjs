@@ -204,6 +204,23 @@ export function perform(inp) {
     // it fills in where the speech shapes open the mouth little, and adds nothing on top of a full
     // open vowel, so the mouth never opens past the head's widest speech shape
     for (let f = 0; f < frames; f++) { let open = 0; for (const n of OPEN_VOWELS) open += add.get(n)[f] * (VOWEL_JAW_COVER[n] ?? 1); jaw[f] += style.jawFromLoudness * loud[f] * (voice ? 1 : talk[f]) * Math.max(0, 1 - open); }
+    // B2365 (2): On a voiced word-initial breath (HH) over the word-start loudness floor,
+    // part the jaw slightly from the first frame over the floor.
+    if (voice) {
+      for (let i = 0; i < spans.length; i++) {
+        const s = spans[i], before = spans[i - 1];
+        if (s.kind !== "aspirate") continue;
+        if (before && s.start - before.end < 0.22) continue;
+        const fStart = Math.max(1, frameOf(s.start));
+        const fEnd = Math.min(last - 1, frameOf(s.end));
+        for (let f = fStart; f <= fEnd; f++) {
+          if (loud[f] > 0) {
+            const targetJaw = (0.03 + 0.08 * loud[f]) / Math.max(0.5, edge[f]);
+            if (jaw[f] < targetJaw) jaw[f] = targetJaw;
+          }
+        }
+      }
+    }
   }
 
   // 4. the rest face and the mood
