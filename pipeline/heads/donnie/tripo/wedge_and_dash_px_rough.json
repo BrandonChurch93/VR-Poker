@@ -1,0 +1,383 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/wedge_and_dash_px.py",
+ "checkout": {
+  "commit": "0ab032d7712107738c9e0084cea2a336ff4b4ca1",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "still": "NAME.rough.x3.rest.rest.png: rest, 26.3 handed to the camera, 1920x1080",
+ "wedgeBox_x0_y0_x1_y1": [
+  1204,
+  746,
+  1214,
+  762
+ ],
+ "dashBox_x0_y0_x1_y1": [
+  1229,
+  772,
+  1247,
+  775
+ ],
+ "darkUnderLum": 60.0,
+ "drawers": {
+  "ss": {
+   "drawer": "swiftshader",
+   "his": {
+    "headSha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+    "drawer": "swiftshader",
+    "pagesCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "pagesFilesThatDifferFromTheCommit": 0,
+    "stillSha256": "755e885ccae6290323cd0e9f3cdf03ef9664f132857f98c6cd1d70ac61a6aa25",
+    "wedge": {
+     "px": 187,
+     "lum_mean": 152.38,
+     "lum_least": 131.41
+    },
+    "dash": {
+     "darkPx": 0,
+     "leastLum": 69.38,
+     "at_x_y": []
+    }
+   },
+   "head": {
+    "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+    "drawer": "swiftshader",
+    "pagesCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "pagesFilesThatDifferFromTheCommit": 0,
+    "stillSha256": "5d65e9734f29b1c2d4d85d5e187db7821905df7851f679c24417c0f16a5ef343",
+    "wedge": {
+     "px": 187,
+     "lum_mean": 116.33,
+     "lum_least": 89.5
+    },
+    "dash": {
+     "darkPx": 35,
+     "leastLum": 10.75,
+     "at_x_y": [
+      [
+       1229,
+       772
+      ],
+      [
+       1230,
+       772
+      ],
+      [
+       1233,
+       772
+      ],
+      [
+       1234,
+       772
+      ],
+      [
+       1235,
+       772
+      ],
+      [
+       1236,
+       772
+      ],
+      [
+       1237,
+       772
+      ],
+      [
+       1238,
+       772
+      ],
+      [
+       1239,
+       772
+      ],
+      [
+       1240,
+       772
+      ],
+      [
+       1241,
+       772
+      ],
+      [
+       1242,
+       772
+      ],
+      [
+       1243,
+       772
+      ],
+      [
+       1244,
+       772
+      ],
+      [
+       1245,
+       772
+      ],
+      [
+       1229,
+       773
+      ],
+      [
+       1234,
+       773
+      ],
+      [
+       1235,
+       773
+      ],
+      [
+       1236,
+       773
+      ],
+      [
+       1237,
+       773
+      ],
+      [
+       1238,
+       773
+      ],
+      [
+       1239,
+       773
+      ],
+      [
+       1240,
+       773
+      ],
+      [
+       1241,
+       773
+      ],
+      [
+       1242,
+       773
+      ],
+      [
+       1243,
+       773
+      ],
+      [
+       1244,
+       773
+      ],
+      [
+       1234,
+       774
+      ],
+      [
+       1235,
+       774
+      ],
+      [
+       1236,
+       774
+      ],
+      [
+       1237,
+       774
+      ],
+      [
+       1238,
+       774
+      ],
+      [
+       1239,
+       774
+      ],
+      [
+       1240,
+       774
+      ],
+      [
+       1241,
+       774
+      ]
+     ]
+    }
+   },
+   "wedgeLum_headOverHis": 0.7634,
+   "dashDarkPx_headLessHis": 35
+  },
+  "gl": {
+   "drawer": "gl",
+   "his": {
+    "headSha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+    "drawer": "gl",
+    "pagesCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "pagesFilesThatDifferFromTheCommit": 0,
+    "stillSha256": "5014f71a9ed81dd6b02153ad6fdcbe17c3b264e95f708c5658981ddd9f346678",
+    "wedge": {
+     "px": 187,
+     "lum_mean": 152.3,
+     "lum_least": 131.41
+    },
+    "dash": {
+     "darkPx": 0,
+     "leastLum": 69.59,
+     "at_x_y": []
+    }
+   },
+   "head": {
+    "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+    "drawer": "gl",
+    "pagesCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "pagesFilesThatDifferFromTheCommit": 0,
+    "stillSha256": "0614e34ce02547ed9da908928bf8b99ed8ca02129207b8fc192cec5de5f783f3",
+    "wedge": {
+     "px": 187,
+     "lum_mean": 116.31,
+     "lum_least": 89.5
+    },
+    "dash": {
+     "darkPx": 35,
+     "leastLum": 10.75,
+     "at_x_y": [
+      [
+       1229,
+       772
+      ],
+      [
+       1230,
+       772
+      ],
+      [
+       1233,
+       772
+      ],
+      [
+       1234,
+       772
+      ],
+      [
+       1235,
+       772
+      ],
+      [
+       1236,
+       772
+      ],
+      [
+       1237,
+       772
+      ],
+      [
+       1238,
+       772
+      ],
+      [
+       1239,
+       772
+      ],
+      [
+       1240,
+       772
+      ],
+      [
+       1241,
+       772
+      ],
+      [
+       1242,
+       772
+      ],
+      [
+       1243,
+       772
+      ],
+      [
+       1244,
+       772
+      ],
+      [
+       1245,
+       772
+      ],
+      [
+       1229,
+       773
+      ],
+      [
+       1234,
+       773
+      ],
+      [
+       1235,
+       773
+      ],
+      [
+       1236,
+       773
+      ],
+      [
+       1237,
+       773
+      ],
+      [
+       1238,
+       773
+      ],
+      [
+       1239,
+       773
+      ],
+      [
+       1240,
+       773
+      ],
+      [
+       1241,
+       773
+      ],
+      [
+       1242,
+       773
+      ],
+      [
+       1243,
+       773
+      ],
+      [
+       1244,
+       773
+      ],
+      [
+       1234,
+       774
+      ],
+      [
+       1235,
+       774
+      ],
+      [
+       1236,
+       774
+      ],
+      [
+       1237,
+       774
+      ],
+      [
+       1238,
+       774
+      ],
+      [
+       1239,
+       774
+      ],
+      [
+       1240,
+       774
+      ],
+      [
+       1241,
+       774
+      ]
+     ]
+    }
+   },
+   "wedgeLum_headOverHis": 0.7637,
+   "dashDarkPx_headLessHis": 35
+  }
+ }
+}
