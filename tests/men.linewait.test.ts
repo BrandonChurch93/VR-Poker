@@ -24,16 +24,30 @@
 //
 // Row (2), drawn: the three men joined from the rough files, seed 2, the first plays of each man, drawn on
 // every tick from the one the handed world first names a play: the man's drawn face shows the play as its line
-// (`Shown.face.line.id`) on a tick if and only if the face player's own step has reached the play's start (the
-// first tick of the face step the tick lies in is at or after the play's start tick, src/faces/line.ts, the
-// faces' owner's), so no tick is lost between the men's hand-over and the face player; and at least one of each
-// man's plays read is taken up for his face between two puppet steps. What the face player's own step still
+// (`Shown.face.line.id`) on a tick if and only if the face player itself, handed the face's row of that tick,
+// says the play (`lineAt` of src/faces/line.ts, the faces' owner's, asked here with `faceRowWorld(world, man)`
+// and the play's file), so no tick is lost between the men's hand-over and the face player; and at least one of
+// each man's plays read is taken up for his face between two puppet steps. What the face player's own step still
 // holds back is printed, not barred here: it is not the men's.
+// The player is asked and its rule is not written here again (Dec 7, 2026): on 90e0d5e6 it says a play from the
+// first tick of the face step the tick lies in, and this row had that rule in its own words (MEASURED there with
+// the player asked: first shown 2 ticks after the start on 28 plays, 3 ticks on 8); on the join's line the
+// faces' e78fbe5e (B2125 (4)) has it say a play from the play's own first tick, and with the rule in its own
+// words this row failed there, MEASURED on a local merge of 90e0d5e6 with ff5c27d6 and Sal's wrist's 19c17709:
+// 8 entries, the three men (Sal, tick 547, row E1.04 begun on tick 545: shown, where this row said not yet).
+// With the player asked, the same merge: faults 0, first shown 2 ticks after the start on 36 plays of 36.
+// So that the row cannot hold merely by agreeing with whatever the player says (the lead's B2650 (1)), a bar of
+// its own, said here from the counts above and not tuned toward: each play is first on his drawn face no later
+// than 3 ticks after the play's first tick (2 ticks are the least the men's step can give, see above; the third
+// is the face player's own step on 90e0d5e6). Seen failing once in scratch on 90e0d5e6 (each man's state as it
+// stood 2 ticks before handed to his drawing and to the player alike): the player and the drawn face differ on 0
+// ticks, each of the 36 plays is first shown 4 ticks after its first tick, and this bar fails with 36 entries.
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { World } from "../src/core/world";
 import { headOf } from "../src/faces/head";
+import { lineAt } from "../src/faces/line";
 import { joinDonnie } from "../src/scenes/donnie/built/man";
 import { faceRowAhead, faceRowWorld } from "../src/scenes/men/facerow";
 import { joinFromDisk, lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
@@ -47,6 +61,8 @@ const FACE_K = config.clock.tickHz / config.faces.stepHz;
 /** Row (1): the longest wait of a face, ticks. */
 const WAIT_MOST_TICKS = 1;
 const SEEDS = [2, 1987, 3];
+/** Row (2): the latest tick after a play's first tick on which his drawn face first shows it (B2650 (1)). */
+const SHOWN_MOST_TICKS = 3;
 /** Row (2): the plays of each man that are drawn. */
 const DRAWN_PLAYS = 12;
 
@@ -104,12 +120,12 @@ describe("the men's faces take a spoken row up at once (B2279 (2))", () => {
     expect(faults, `plays whose face waits more than ${WAIT_MOST_TICKS} tick`).toEqual([]);
   }, 240_000);
 
-  it(`drawn, seed 2, the rough files: from the tick his face's row names a play, each man's drawn face shows that play on every tick the face's own step has reached its start, and on none before (${DRAWN_PLAYS} plays a man)`, async () => {
+  it(`drawn, seed 2, the rough files: from the tick his face's row names a play, each man's drawn face shows that play on every tick the face player says it for his face's row (its rule on the join's line: the faces' e78fbe5e, a play from its own first tick), on no other, and first no later than ${SHOWN_MOST_TICKS} ticks after the play's first tick (${DRAWN_PLAYS} plays a man)`, async () => {
     await readTheList();
     const file = (man: string, part: string): string => repoPath("public", "assets", "men", `${man}-${part}.rough.glb`);
     const held = new Map<string, unknown>();
     const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
-    type Drawn = { drawAt(world: World, tick: number): { face: { line: { id: string | null; state: string; frame: number } } | null } };
+    type Drawn = { stepped?: boolean; drawAt(world: World, tick: number): { face: { line: { id: string | null; state: string; frame: number } } | null } };
     const vb = await parseGlb(file("vince", "body")), vh = await parseGlb(file("vince", "head"));
     const db = await parseGlb(file("donnie", "body")), dh = await parseGlb(file("donnie", "head"));
     const men: Record<Man, Drawn> = {
@@ -126,6 +142,7 @@ describe("the men's faces take a spoken row up at once (B2279 (2))", () => {
     const shownAfter = new Map<number, number>();
     const namedAfter = new Map<number, number>();
     const faults: string[] = [];
+    const late: string[] = [];
     while (!world.game.over && world.tick < 400_000 && (MEN.some((m) => read[m] < DRAWN_PLAYS) || waiting.size > 0)) {
       night.engine.step(1);
       const tick = world.tick;
@@ -143,20 +160,23 @@ describe("the men's faces take a spoken row up at once (B2279 (2))", () => {
       for (const [key, o] of [...waiting]) {
         const face = men[o.man].drawAt(world, tick).face;
         if (!face) { faults.push(`${o.man}, tick ${tick}: no face drawn`); waiting.delete(key); continue; }
-        // The face player's own step (src/faces/line.ts): it reads at the first tick of the face step the tick lies in.
-        const reached = Math.floor(tick / FACE_K) * FACE_K >= o.since;
+        // The face player's own answer for the face's row on this tick (src/faces/line.ts, `lineAt`).
+        const said = lineAt({ man: o.man, world: faceRowWorld(world, o.man) as never, tick, performance: lines.get(o.id), lastPerformance: null, stepped: men[o.man].stepped !== false }, config);
+        const reached = said.id === o.id;
         const shows = face.line.id === o.id;
-        if (shows !== reached) faults.push(`${o.man}, tick ${tick}, row ${o.id} begun on tick ${o.since}, named to his face on tick ${o.named}: the face's step ${reached ? "has" : "has not"} reached the row's start and his drawn face shows ${face.line.id} (${face.line.state})`);
+        if (shows !== reached) faults.push(`${o.man}, tick ${tick}, row ${o.id} begun on tick ${o.since}, named to his face on tick ${o.named}: the face player, handed his face's row, says ${said.id} (${said.state}) and his drawn face shows ${face.line.id} (${face.line.state})`);
         if (shows || tick - o.named >= 2 * FACE_K) {
           if (shows) shownAfter.set(tick - o.since, (shownAfter.get(tick - o.since) ?? 0) + 1);
           else faults.push(`${o.man}, row ${o.id} begun on tick ${o.since}: not on his drawn face by tick ${tick}`);
+          if (shows && tick - o.since > SHOWN_MOST_TICKS) late.push(`${o.man}, row ${o.id} begun on tick ${o.since}, named to his face on tick ${o.named}: first on his drawn face on tick ${tick}, ${tick - o.since} ticks after its first`);
           waiting.delete(key);
         }
       }
     }
     const table = (m: Map<number, number>): string => [...m].sort((a, b) => a[0] - b[0]).map(([w, n]) => `${w} ticks: ${n}`).join(", ");
-    console.log(`MEASURED seed 2 (night.first, the list read), to tick ${world.tick}, the rough files: plays read ${MEN.map((m) => `${m} ${read[m]}`).join(", ")}; of them taken up for his face before his body's puppet step ${MEN.map((m) => `${m} ${ahead[m]}`).join(", ")}; the tick the handed world names the play less its start tick: ${table(namedAfter)}; the tick his DRAWN face first shows the play less its start tick: ${table(shownAfter)} (the face player's own step of ${FACE_K} ticks, src/faces/line.ts, holds a play begun part way through a face step until the tick is in a step that begins at or after the play's start: not this file's bar, printed for the lead); faults ${faults.length}`);
+    console.log(`MEASURED seed 2 (night.first, the list read), to tick ${world.tick}, the rough files: plays read ${MEN.map((m) => `${m} ${read[m]}`).join(", ")}; of them taken up for his face before his body's puppet step ${MEN.map((m) => `${m} ${ahead[m]}`).join(", ")}; the tick the handed world names the play less its start tick: ${table(namedAfter)}; the tick his DRAWN face first shows the play less its start tick: ${table(shownAfter)} (what lies between the two is the face player's own, src/faces/line.ts, a face step of ${FACE_K} ticks: not this file's bar, printed for the lead); faults ${faults.length}; first shown more than ${SHOWN_MOST_TICKS} ticks after the play's first tick: ${late.length}`);
     expect(faults.slice(0, 8)).toEqual([]);
+    expect(late.slice(0, 8), `plays first on a drawn face more than ${SHOWN_MOST_TICKS} ticks after their first tick`).toEqual([]);
     for (const man of MEN) {
       expect(read[man], `${man}: plays read`).toBe(DRAWN_PLAYS);
       expect(ahead[man], `${man}: plays taken up for his face between two puppet steps`).toBeGreaterThanOrEqual(1);
