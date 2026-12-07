@@ -16,9 +16,10 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.jo
 import ear_glbio as g
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--picture', required=True); ap.add_argument('--out', required=True); ap.add_argument('--json'); ap.add_argument('--material', default='donnie_clay_face'); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--picture', required=True); ap.add_argument('--out', required=True); ap.add_argument('--json'); ap.add_argument('--material', default='donnie_clay_face'); ap.add_argument('--replace', action='store_true'); a = ap.parse_args()   # --replace (B1987 (4)): a material that has a roughness picture already takes the new one in its place; the old picture's bytes stay in the file unused (a trial copy's bytes only, said in the json)
     J, B = g.load(a.head); raw = open(a.picture, 'rb').read(); im = Image.open(io.BytesIO(raw)); px = np.asarray(im.convert('RGB')); assert raw[:8] == b'\x89PNG\r\n\x1a\n', 'the picture must be a PNG'
     mi = [i for i, m in enumerate(J['materials']) if m.get('name') == a.material]; assert len(mi) == 1, 'one material of that name is wanted, found %d' % len(mi); m = J['materials'][mi[0]]; pbr = m.setdefault('pbrMetallicRoughness', {})
+    replaced = pbr.pop('metallicRoughnessTexture', None) if a.replace else None
     assert 'metallicRoughnessTexture' not in pbr, 'the material has a roughness picture already'; assert pbr.get('metallicFactor', 1.0) == 0, 'metallicFactor must be 0'
     draws = lambda: sum(len(x['primitives']) for x in J['meshes']); d0 = draws(); was = pbr.get('roughnessFactor', 1.0); vals, cnt = np.unique(px[..., 1], return_counts=True)
     B2 = bytearray(B) + b'\x00' * ((-len(B)) % 4); J['bufferViews'].append({'buffer': 0, 'byteOffset': len(B2), 'byteLength': len(raw)}); B2.extend(raw)
