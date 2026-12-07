@@ -160,6 +160,11 @@ async function measureLaughFlap(): Promise<TierFlapRead[]> {
               for (const m of meshes) m.layers.set(layer);
             };
 
+            // Disable head castShadow during the 3-frame geometric occlusion read so
+            // head-cast shadow on the cigar barrel is not miscounted as skin occlusion.
+            const prevCastShadow = hm.castShadow;
+            hm.castShadow = false;
+
             // 1) Normal render (head + cigar)
             hm.layers.set(0);
             setLayer(cigarMeshes, 0);
@@ -178,6 +183,7 @@ async function measureLaughFlap(): Promise<TierFlapRead[]> {
             v.still("room.v1", 0);
             const neither = readCanvas();
 
+            hm.castShadow = prevCastShadow;
             hm.layers.set(0);
             setLayer(cigarMeshes, 0);
 
