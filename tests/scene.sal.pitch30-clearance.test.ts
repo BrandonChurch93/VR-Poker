@@ -1,0 +1,407 @@
+// B1810 (4): At Sal's 30.0 deg downward head pitch cap (B1811), measure signed clearance in mm
+// on both rough and film tiers through look-at-his-cards (1..3) and laugh (1..3) at that pitch:
+//   - jaw & chin -> collar wings (>= 0 mm)
+//   - jaw & chin -> tie (>= 0 mm)
+//   - cigar -> lapel (>= 0 mm)
+//   - cigar -> chest (>= 0 mm)
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { config } from "../src/core/config";
+import { emptyWorld } from "../src/core/world";
+import { headOf } from "../src/faces/head";
+import type { Performance } from "../src/faces/types";
+import { joinSal, seatSal } from "../src/scenes/sal/built/man";
+import { builtOnDisk, builtPaths, parseGlb } from "../src/scenes/sal/built/testing";
+
+interface Tri {
+  ax: number; ay: number; az: number;
+  bx: number; by: number; bz: number;
+  cx: number; cy: number; cz: number;
+  nx: number; ny: number; nz: number;
+  minX: number; maxX: number; minY: number; maxY: number; minZ: number; maxZ: number;
+}
+
+const PEAK_LAUGH_JAW_OPEN = 0.55;
+const CARDS_LOOK_POINT: [number, number, number] = [0, 0.74, -0.30];
+
+function segIntersectsTri(
+  p0x: number, p0y: number, p0z: number,
+  p1x: number, p1y: number, p1z: number,
+  t: Tri,
+): boolean {
+  const dx = p1x - p0x, dy = p1y - p0y, dz = p1z - p0z;
+  const e1x = t.bx - t.ax, e1y = t.by - t.ay, e1z = t.bz - t.az;
+  const e2x = t.cx - t.ax, e2y = t.cy - t.ay, e2z = t.cz - t.az;
+  const px = dy * e2z - dz * e2y, py = dz * e2x - dx * e2z, pz = dx * e2y - dy * e2x;
+  const det = e1x * px + e1y * py + e1z * pz;
+  if (det > -1e-10 && det < 1e-10) return false;
+  const inv = 1 / det;
+  const tx = p0x - t.ax, ty = p0y - t.ay, tz = p0z - t.az;
+  const u = (tx * px + ty * py + tz * pz) * inv;
+  if (u < 0 || u > 1) return false;
+  const qx = ty * e1z - tz * e1y, qy = tz * e1x - tx * e1z, qz = tx * e1y - ty * e1x;
+  const v = (dx * qx + dy * qy + dz * qz) * inv;
+  if (v < 0 || u + v > 1) return false;
+  const s = (e2x * qx + e2y * qy + e2z * qz) * inv;
+  return s >= 0 && s <= 1;
+}
+
+function trisIntersect(a: Tri, b: Tri): boolean {
+  if (a.maxX < b.minX || a.minX > b.maxX || a.maxY < b.minY || a.minY > b.maxY || a.maxZ < b.minZ || a.minZ > b.maxZ) return false;
+  return (
+    segIntersectsTri(a.ax, a.ay, a.az, a.bx, a.by, a.bz, b) ||
+    segIntersectsTri(a.bx, a.by, a.bz, a.cx, a.cy, a.cz, b) ||
+    segIntersectsTri(a.cx, a.cy, a.cz, a.ax, a.ay, a.az, b) ||
+    segIntersectsTri(b.ax, b.ay, b.az, b.bx, b.by, b.bz, a) ||
+    segIntersectsTri(b.bx, b.by, b.bz, b.cx, b.cy, b.cz, a) ||
+    segIntersectsTri(b.cx, b.cy, b.cz, b.ax, b.ay, b.az, a)
+  );
+}
+
+function closestPointOnTri(px: number, py: number, pz: number, t: Tri): [number, number, number] {
+  const abx = t.bx - t.ax, aby = t.by - t.ay, abz = t.bz - t.az;
+  const acx = t.cx - t.ax, acy = t.cy - t.ay, acz = t.cz - t.az;
+  const apx = px - t.ax, apy = py - t.ay, apz = pz - t.az;
+  const d1 = abx * apx + aby * apy + abz * apz;
+  const d2 = acx * apx + acy * apy + acz * apz;
+  if (d1 <= 0 && d2 <= 0) return [t.ax, t.ay, t.az];
+  const bpx = px - t.bx, bpy = py - t.by, bpz = pz - t.bz;
+  const d3 = abx * bpx + aby * bpy + abz * bpz;
+  const d4 = acx * bpx + acy * bpy + acz * bpz;
+  if (d3 >= 0 && d4 <= d3) return [t.bx, t.by, t.bz];
+  const vc = d1 * d4 - d3 * d2;
+  if (vc <= 0 && d1 >= 0 && d3 <= 0) {
+    const v = d1 / (d1 - d3);
+    return [t.ax + v * abx, t.ay + v * aby, t.az + v * abz];
+  }
+  const cpx = px - t.cx, cpy = py - t.cy, cpz = pz - t.cz;
+  const d5 = abx * cpx + aby * cpy + abz * cpz;
+  const d6 = acx * cpx + acy * cpy + acz * cpz;
+  if (d6 >= 0 && d5 <= d6) return [t.cx, t.cy, t.cz];
+  const vb = d5 * d2 - d1 * d6;
+  if (vb <= 0 && d2 >= 0 && d6 <= 0) {
+    const w = d2 / (d2 - d6);
+    return [t.ax + w * acx, t.ay + w * acy, t.az + w * acz];
+  }
+  const va = d3 * d6 - d5 * d4;
+  if (va <= 0 && d4 - d3 >= 0 && d5 - d6 >= 0) {
+    const w = (d4 - d3) / (d4 - d3 + (d5 - d6));
+    return [t.bx + w * (t.cx - t.bx), t.by + w * (t.cy - t.by), t.bz + w * (t.cz - t.bz)];
+  }
+  const denom = 1 / (va + vb + vc);
+  const v = vb * denom;
+  const w = vc * denom;
+  return [t.ax + abx * v + acx * w, t.ay + aby * v + acy * w, t.az + abz * v + acz * w];
+}
+
+function bakeWorldVerts(m: THREE.Mesh): Float32Array {
+  const pos = m.geometry.getAttribute("position");
+  const n = pos.count;
+  const out = new Float32Array(n * 3);
+  const skinned = (m as THREE.SkinnedMesh).isSkinnedMesh && (m as THREE.SkinnedMesh).skeleton;
+  if (skinned) (m as THREE.SkinnedMesh).skeleton.update();
+  const morphPos = m.geometry.morphAttributes.position;
+  const infl = m.morphTargetInfluences;
+  const activeMorphs: Array<{ attr: THREE.BufferAttribute | THREE.InterleavedBufferAttribute; w: number }> = [];
+  if (morphPos && infl) {
+    for (let k = 0; k < morphPos.length; k++) {
+      const w = infl[k] ?? 0;
+      if (Math.abs(w) > 1e-6) activeMorphs.push({ attr: morphPos[k]!, w });
+    }
+  }
+  const v = new THREE.Vector3();
+  for (let i = 0; i < n; i++) {
+    v.fromBufferAttribute(pos, i);
+    for (let k = 0; k < activeMorphs.length; k++) {
+      const am = activeMorphs[k]!;
+      v.x += am.attr.getX(i) * am.w;
+      v.y += am.attr.getY(i) * am.w;
+      v.z += am.attr.getZ(i) * am.w;
+    }
+    if (skinned) (m as THREE.SkinnedMesh).applyBoneTransform(i, v);
+    v.applyMatrix4(m.matrixWorld);
+    out[i * 3] = v.x;
+    out[i * 3 + 1] = v.y;
+    out[i * 3 + 2] = v.z;
+  }
+  return out;
+}
+
+function buildTris(
+  verts: Float32Array,
+  m: THREE.Mesh,
+  filter?: (a: number, b: number, c: number, mx: number, my: number, mz: number) => boolean,
+): Tri[] {
+  const idx = m.geometry.index;
+  const nTris = idx ? Math.floor(idx.count / 3) : Math.floor(verts.length / 9);
+  const out: Tri[] = [];
+  for (let t = 0; t < nTris; t++) {
+    const a = idx ? idx.getX(t * 3) : t * 3;
+    const b = idx ? idx.getX(t * 3 + 1) : t * 3 + 1;
+    const c = idx ? idx.getX(t * 3 + 2) : t * 3 + 2;
+    const ax = verts[a * 3]!, ay = verts[a * 3 + 1]!, az = verts[a * 3 + 2]!;
+    const bx = verts[b * 3]!, by = verts[b * 3 + 1]!, bz = verts[b * 3 + 2]!;
+    const cx = verts[c * 3]!, cy = verts[c * 3 + 1]!, cz = verts[c * 3 + 2]!;
+    const mx = (ax + bx + cx) / 3, my = (ay + by + cy) / 3, mz = (az + bz + cz) / 3;
+    if (filter && !filter(a, b, c, mx, my, mz)) continue;
+    const e1x = bx - ax, e1y = by - ay, e1z = bz - az;
+    const e2x = cx - ax, e2y = cy - ay, e2z = cz - az;
+    let nx = e1y * e2z - e1z * e2y;
+    let ny = e1z * e2x - e1x * e2z;
+    let nz = e1x * e2y - e1y * e2x;
+    const len = Math.hypot(nx, ny, nz);
+    if (len < 1e-10) continue;
+    nx /= len; ny /= len; nz /= len;
+    out.push({
+      ax, ay, az, bx, by, bz, cx, cy, cz, nx, ny, nz,
+      minX: Math.min(ax, bx, cx), maxX: Math.max(ax, bx, cx),
+      minY: Math.min(ay, by, cy), maxY: Math.max(ay, by, cy),
+      minZ: Math.min(az, bz, cz), maxZ: Math.max(az, bz, cz),
+    });
+  }
+  return out;
+}
+
+function nearestSurfaceDist(px: number, py: number, pz: number, bTris: Tri[]): { d: number; dotN: number } {
+  let minD2 = Infinity;
+  let dotN = 1;
+  for (const b of bTris) {
+    const dx = px < b.minX ? b.minX - px : px > b.maxX ? px - b.maxX : 0;
+    const dy = py < b.minY ? b.minY - py : py > b.maxY ? py - b.maxY : 0;
+    const dz = pz < b.minZ ? b.minZ - pz : pz > b.maxZ ? pz - b.maxZ : 0;
+    if (dx * dx + dy * dy + dz * dz >= minD2) continue;
+    const [qx, qy, qz] = closestPointOnTri(px, py, pz, b);
+    const vx = px - qx, vy = py - qy, vz = pz - qz;
+    const d2 = vx * vx + vy * vy + vz * vz;
+    if (d2 < minD2) {
+      minD2 = d2;
+      dotN = vx * b.nx + vy * b.ny + vz * b.nz;
+    }
+  }
+  return { d: Math.sqrt(minD2), dotN };
+}
+
+function exactSignedDistMm(aTris: Tri[], bTris: Tri[]): { signedMm: number; hitTris: number } {
+  if (aTris.length === 0 || bTris.length === 0) return { signedMm: 999, hitTris: 0 };
+  let bMinX = Infinity, bMaxX = -Infinity, bMinY = Infinity, bMaxY = -Infinity, bMinZ = Infinity, bMaxZ = -Infinity;
+  for (const t of bTris) {
+    if (t.minX < bMinX) bMinX = t.minX;
+    if (t.maxX > bMaxX) bMaxX = t.maxX;
+    if (t.minY < bMinY) bMinY = t.minY;
+    if (t.maxY > bMaxY) bMaxY = t.maxY;
+    if (t.minZ < bMinZ) bMinZ = t.minZ;
+    if (t.maxZ > bMaxZ) bMaxZ = t.maxZ;
+  }
+
+  let hitTris = 0;
+  let maxDepth = 0;
+  const penVerts: Array<[number, number, number]> = [];
+  for (const a of aTris) {
+    if (a.maxX < bMinX || a.minX > bMaxX || a.maxY < bMinY || a.minY > bMaxY || a.maxZ < bMinZ || a.minZ > bMaxZ) continue;
+    let aHit = false;
+    for (const b of bTris) {
+      if (trisIntersect(a, b)) {
+        hitTris++;
+        aHit = true;
+      }
+    }
+    if (aHit) penVerts.push([a.ax, a.ay, a.az], [a.bx, a.by, a.bz], [a.cx, a.cy, a.cz]);
+  }
+  if (hitTris > 0) {
+    for (const [px, py, pz] of penVerts) {
+      const { d, dotN } = nearestSurfaceDist(px, py, pz, bTris);
+      if (dotN < 0 && d > maxDepth) maxDepth = d;
+    }
+    return { signedMm: -Math.max(0.1, maxDepth * 1000), hitTris };
+  }
+
+  let minD = Infinity;
+  for (const a of aTris) {
+    for (const [px, py, pz] of [
+      [a.ax, a.ay, a.az],
+      [a.bx, a.by, a.bz],
+      [a.cx, a.cy, a.cz],
+    ] as const) {
+      const dxB = px < bMinX ? bMinX - px : px > bMaxX ? px - bMaxX : 0;
+      const dyB = py < bMinY ? bMinY - py : py > bMaxY ? py - bMaxY : 0;
+      const dzB = pz < bMinZ ? bMinZ - pz : pz > bMaxZ ? pz - bMaxZ : 0;
+      if (dxB * dxB + dyB * dyB + dzB * dzB >= minD * minD) continue;
+      const { d } = nearestSurfaceDist(px, py, pz, bTris);
+      if (d < minD) minD = d;
+    }
+  }
+  return { signedMm: minD * 1000, hitTris: 0 };
+}
+
+describe.skipIf(!builtOnDisk("film") || !builtOnDisk("rough"))(
+  "B1810 (4): Sal 30.0 deg downward head pitch clearance (jaw/chin vs collar/tie, cigar vs lapel/chest >= 0 mm)",
+  () => {
+    for (const tier of ["rough", "film"] as const) {
+      it(`${tier}: jaw/chin to collar wings & tie and cigar to lapel & chest stay >= 0 mm through look-at-cards and laugh at 30.0 deg pitch`, async () => {
+        const laughPerf: Performance = {
+          v: 1,
+          id: "TEST.LAUGH",
+          man: "Sal",
+          kind: "laugh",
+          silent: true,
+          seconds: 10,
+          hz: 60,
+          frames: 600,
+          timing: { from: "test", checked: true },
+          curves: { jawOpen: Math.round(PEAK_LAUGH_JAW_OPEN * 255) },
+          marks: [],
+          accents: [],
+          mood: [],
+          words: [],
+          looks: [],
+          steps: { hz: 15, per: 4, picks: [] },
+        };
+        const paths = builtPaths(tier);
+        const [bodyGlb, headGlb] = await Promise.all([parseGlb(paths.body), parseGlb(paths.head)]);
+        const man = joinSal({
+          config,
+          body: bodyGlb.scene,
+          animations: bodyGlb.animations,
+          head: headOf("Sal", tier, headGlb.scene),
+          lines: { get: (id) => (id === "TEST.LAUGH" ? laughPerf : null) },
+        });
+        seatSal(man, config);
+        const hm = man.root.getObjectByName("sal_head_mount")!;
+        let headMesh: THREE.Mesh | null = null;
+        const cigarMeshes: THREE.Mesh[] = [];
+        hm.traverse((o) => {
+          const m = o as THREE.Mesh;
+          if (!m.isMesh || !m.geometry) return;
+          if (m.name === "head") headMesh = m;
+          else if (m.name.startsWith("cigar")) cigarMeshes.push(m);
+        });
+        expect(headMesh).not.toBeNull();
+        const hPos = headMesh!.geometry.getAttribute("position");
+        const jawIdx = headMesh!.morphTargetDictionary!["jawOpen"]!;
+        const jawAttr = headMesh!.geometry.morphAttributes.position![jawIdx]!;
+        const isJawVert = new Uint8Array(hPos.count);
+        for (let i = 0; i < hPos.count; i++) {
+          const y = hPos.getY(i), z = hPos.getZ(i);
+          const d = Math.hypot(jawAttr.getX(i), jawAttr.getY(i), jawAttr.getZ(i));
+          if (d > 0.008 && y >= -0.145 && y <= -0.055 && z >= -0.035) isJawVert[i] = 1;
+        }
+        const bodyMeshes: Record<string, THREE.Mesh> = {};
+        man.root.traverse((o) => {
+          const m = o as THREE.Mesh;
+          if (!m.isMesh || !m.geometry) return;
+          if (m.name.startsWith("sal_")) bodyMeshes[m.name] = m;
+        });
+
+        const groups = [
+          {
+            kind: "look-cards",
+            action: "look at his cards" as const,
+            names: ["sal.action.look-at-his-cards.1", "sal.action.look-at-his-cards.2", "sal.action.look-at-his-cards.3"],
+            jaw: 0,
+          },
+          {
+            kind: "laugh",
+            action: "laugh" as const,
+            names: ["sal.action.laugh.1", "sal.action.laugh.2", "sal.action.laugh.3"],
+            jaw: PEAK_LAUGH_JAW_OPEN,
+          },
+        ];
+
+        for (const group of groups) {
+          let minJC = Infinity, minJT = Infinity, minCL = Infinity, minCC = Infinity;
+          let wJC = "", wJT = "", wCL = "", wCC = "";
+          for (let vIdx = 0; vIdx < group.names.length; vIdx++) {
+            const clipName = group.names[vIdx]!;
+            const clip = man.clips.get(clipName)!;
+            const world = emptyWorld(config, 1988);
+            world.men.Sal.action = group.action;
+            world.men.Sal.variant = vIdx;
+            world.men.Sal.actionSince = 0;
+            world.men.Sal.actionUntil = clip.steps * 4 + 10;
+            world.men.Sal.lookPoint = CARDS_LOOK_POINT;
+            world.men.Sal.lookFromPoint = CARDS_LOOK_POINT;
+            world.men.Sal.lookFromEyes = CARDS_LOOK_POINT;
+            world.men.Sal.lookFromShoulders = CARDS_LOOK_POINT;
+            world.men.Sal.lookFromStand = CARDS_LOOK_POINT;
+            world.men.Sal.lookSince = -120;
+
+            if (group.jaw > 0) {
+              world.men.Sal.lineId = "TEST.LAUGH";
+              world.men.Sal.lineSince = 0;
+              world.men.Sal.lineUntil = clip.steps * 4 + 10;
+            }
+
+            const stepInc = Math.max(1, Math.floor(clip.steps / 8));
+            for (let s = 0; s < clip.steps; s += stepInc) {
+              man.drawAt(world, s * 4, { play: { name: clipName, step: s } });
+              if (group.jaw > 0 && headMesh!.morphTargetInfluences) {
+                headMesh!.morphTargetInfluences[jawIdx] = Math.max(headMesh!.morphTargetInfluences[jawIdx] ?? 0, group.jaw);
+              }
+              man.root.updateMatrixWorld(true);
+              const q = new THREE.Quaternion();
+              hm.getWorldQuaternion(q);
+              const fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(q);
+              const pitchDeg = (Math.atan2(-fwd.y, Math.hypot(fwd.x, fwd.z)) * 180) / Math.PI;
+
+              const jawTris = buildTris(bakeWorldVerts(headMesh!), headMesh!, (a, b, c) => !!(isJawVert[a] && isJawVert[b] && isJawVert[c]));
+              const cigarTris: Tri[] = [];
+              for (const cm of cigarMeshes) cigarTris.push(...buildTris(bakeWorldVerts(cm), cm));
+              const jMesh = bodyMeshes["sal_jacket"]!;
+              const lapelTris = buildTris(bakeWorldVerts(jMesh), jMesh, (_a, _b, _c, _mx, my, mz) => my >= 0.78 && mz >= -0.78);
+
+              let collarTris: Tri[], tieTris: Tri[], chestTris: Tri[];
+              if (tier === "film") {
+                const sMesh = bodyMeshes["sal_shirt"]!;
+                collarTris = buildTris(bakeWorldVerts(sMesh), sMesh, (_a, _b, _c, _mx, my, mz) => my >= 0.90 && mz >= -0.68);
+                const tMesh = bodyMeshes["sal_tie"]!;
+                tieTris = buildTris(bakeWorldVerts(tMesh), tMesh);
+                const vMesh = bodyMeshes["sal_waistcoat"]!;
+                chestTris = buildTris(bakeWorldVerts(vMesh), vMesh, (_a, _b, _c, _mx, my) => my >= 0.75);
+              } else {
+                const bMesh = bodyMeshes["sal_body"]!;
+                const bVerts = bakeWorldVerts(bMesh);
+                const colAttr = bMesh.geometry.getAttribute("color");
+                collarTris = buildTris(bVerts, bMesh, (a, b, c, _mx, my, mz) => {
+                  if (my < 0.90 || mz < -0.68) return false;
+                  const r = (colAttr.getX(a) + colAttr.getX(b) + colAttr.getX(c)) / 3;
+                  const g = (colAttr.getY(a) + colAttr.getY(b) + colAttr.getY(c)) / 3;
+                  return r >= 0.30 && g >= 0.22;
+                });
+                tieTris = buildTris(bVerts, bMesh, (a, b, c, mx, my, mz) => {
+                  if (my < 0.78 || mz < -0.70 || Math.abs(mx) > 0.11) return false;
+                  const r = (colAttr.getX(a) + colAttr.getX(b) + colAttr.getX(c)) / 3;
+                  const g = (colAttr.getY(a) + colAttr.getY(b) + colAttr.getY(c)) / 3;
+                  const bl = (colAttr.getZ(a) + colAttr.getZ(b) + colAttr.getZ(c)) / 3;
+                  return (r > g + 0.04 && r < 0.65) || (r > 0.85 && g > 0.85 && bl > 0.85 && Math.abs(mx) < 0.08 && my < 1.04);
+                });
+                chestTris = buildTris(bVerts, bMesh, (a, b, c, mx, my, mz) => {
+                  if (my < 0.75 || my > 1.05 || mz < -0.75 || Math.abs(mx) > 0.30) return false;
+                  const r = (colAttr.getX(a) + colAttr.getX(b) + colAttr.getX(c)) / 3;
+                  const g = (colAttr.getY(a) + colAttr.getY(b) + colAttr.getY(c)) / 3;
+                  return r < 0.30 && g < 0.22;
+                });
+              }
+
+              const rJC = exactSignedDistMm(jawTris, collarTris);
+              const rJT = exactSignedDistMm(jawTris, tieTris);
+              const rCL = exactSignedDistMm(cigarTris, lapelTris);
+              const rCC = exactSignedDistMm(cigarTris, chestTris);
+              const tag = `${clipName}@s${s}(p=${pitchDeg.toFixed(1)}°)`;
+              if (rJC.signedMm < minJC) { minJC = rJC.signedMm; wJC = `${tag} hits=${rJC.hitTris}`; }
+              if (rJT.signedMm < minJT) { minJT = rJT.signedMm; wJT = `${tag} hits=${rJT.hitTris}`; }
+              if (rCL.signedMm < minCL) { minCL = rCL.signedMm; wCL = `${tag} hits=${rCL.hitTris}`; }
+              if (rCC.signedMm < minCC) { minCC = rCC.signedMm; wCC = `${tag} hits=${rCC.hitTris}`; }
+            }
+          }
+          console.log(
+            `MEASURED B1810 ${tier} [${group.kind}]: jaw->collar=${minJC.toFixed(2)}mm (${wJC}), jaw->tie=${minJT.toFixed(2)}mm (${wJT}), cigar->lapel=${minCL.toFixed(2)}mm (${wCL}), cigar->chest=${minCC.toFixed(2)}mm (${wCC})`,
+          );
+          expect(minJC, `${tier} ${group.kind} jaw/chin -> collar wings (${wJC})`).toBeGreaterThanOrEqual(0);
+          expect(minJT, `${tier} ${group.kind} jaw/chin -> tie (${wJT})`).toBeGreaterThanOrEqual(0);
+          expect(minCL, `${tier} ${group.kind} cigar -> lapel (${wCL})`).toBeGreaterThanOrEqual(0);
+          expect(minCC, `${tier} ${group.kind} cigar -> chest (${wCC})`).toBeGreaterThanOrEqual(0);
+        }
+      }, 90_000);
+    }
+  },
+);

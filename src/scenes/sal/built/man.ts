@@ -293,15 +293,26 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   mountHead(body, head);
   // VR frustum-culling safety: skinned meshes deform far outside bind-pose bounds (e.g. sal_ring, hands, jacket)
   // and morph-target head meshes deform beyond rest vertices; rigid meshes (eyes, cigar) keep valid finite bounds.
+  // B1815 (2): collect body meshes carrying the `collarYield` morph target so Sal's collar wings and tie top
+  // yield smoothly under his jaw when his head pitches down or his jaw opens (strictly 0 mm at rest).
+  const collarYieldMeshes: { mesh: THREE.Mesh; index: number }[] = [];
   root.traverse((o) => {
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh) return;
+    const dict = mesh.morphTargetDictionary;
+    if (dict && typeof dict.collarYield === "number" && mesh.morphTargetInfluences) {
+      collarYieldMeshes.push({ mesh, index: dict.collarYield });
+      mesh.morphTargetInfluences[dict.collarYield] = 0;
+    }
     if ((mesh as THREE.SkinnedMesh).isSkinnedMesh || (mesh.morphTargetInfluences && mesh.morphTargetInfluences.length > 0)) {
       mesh.frustumCulled = false;
     } else if (mesh.geometry && !mesh.geometry.boundingSphere) {
       mesh.geometry.computeBoundingSphere();
     }
   });
+  const _cyHeadQ = new THREE.Quaternion();
+  const _cyChestQ = new THREE.Quaternion();
+  const _cyFwd = new THREE.Vector3();
   // Collect the cigar's ember material(s) so puffing flares the glowing red-orange tip.
   const embers: { mat: THREE.MeshStandardMaterial; baseColor: THREE.Color; baseIntensity: number }[] = [];
   if (head.own) {
@@ -1406,6 +1417,30 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       _m2.copy(own.home.matrixWorld).invert().multiply(_m1);
       _m2.decompose(own.node.position, own.node.quaternion, own.node.scale);
       own.node.updateMatrixWorld(true);
+    }
+    // B1815 (2): drive the `collarYield` morph target from Sal's downward head pitch (both world and relative to
+    // chest) and his jaw opening (`jawOpen`), staying strictly 0 mm at rest and during level speech.
+    if (collarYieldMeshes.length > 0) {
+      body.head.getWorldQuaternion(_cyHeadQ);
+      _cyFwd.set(0, 0, 1).applyQuaternion(_cyHeadQ);
+      const worldPitchDeg = (Math.atan2(-_cyFwd.y, Math.hypot(_cyFwd.x, _cyFwd.z)) * 180) / Math.PI;
+      chest.getWorldQuaternion(_cyChestQ);
+      _cyChestQ.invert().multiply(_cyHeadQ);
+      _cyFwd.set(0, 0, 1).applyQuaternion(_cyChestQ);
+      const relPitchDeg = (Math.atan2(-_cyFwd.y, Math.hypot(_cyFwd.x, _cyFwd.z)) * 180) / Math.PI;
+      const relT = Math.max(0, Math.min(1, relPitchDeg / 4.5));
+      const worldT = Math.max(0, Math.min(1, (worldPitchDeg - 12) / 12));
+      const pitchT = Math.min(relT, worldT);
+      const pitchW = pitchT * pitchT * (3 - 2 * pitchT);
+      const jawOpen = Math.max(0, face.shapes.jawOpen ?? 0);
+      const jawGateT = Math.max(0, Math.min(1, (worldPitchDeg - 8) / 8));
+      const jawGate = jawGateT * jawGateT * (3 - 2 * jawGateT);
+      const jawW = Math.min(1, jawOpen / 0.55) * jawGate;
+      const yieldW = Math.max(0, Math.min(1, Math.max(pitchW, jawW)));
+      for (let i = 0; i < collarYieldMeshes.length; i++) {
+        const entry = collarYieldMeshes[i]!;
+        entry.mesh.morphTargetInfluences![entry.index] = yieldW;
+      }
     }
     // B1000 (2): while the cigar is still gliding from a hand toward the lips, it is NOT back in his mouth yet.
     return { now, face, cigar: cigarGlide ? cigarGlide.hand : want, look, order };
