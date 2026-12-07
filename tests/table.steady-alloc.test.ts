@@ -169,6 +169,10 @@
  * of e1cef6b8 with the join's b8784816 (never pushed), where the one file is larger, the worker died in the
  * twelfth row both times it was run: "FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap
  * out of memory", at 2,111 MB. With ten rows the same merge passed (cbce6d52). The bar is this file's own.
+ * The mend is in this file: the one file is loaded by Node itself and not through Vitest's runner, which made
+ * each 5 MB file over and kept it. MEASURED after it, six reads of the file: 197 to 199 MB in use at the last
+ * row, the file in 13.40 to 14.76 s (78.30 to 83.74 s before), the first row's set-up 102.47 to 107.44 MB in
+ * all and 96.39 to 101.42 MB under warmFreePlace, the third row's pass 9.89 to 11.02 MB.
  *
  * WHICH READING THE BARS OF THE THIRD AND FOURTH ROWS STAND ON (the lead's B2320, 3: "say in that row which
  * reading the bar stands on and why"): this file's own, which is the bundle made by esbuild, run here with the
@@ -187,6 +191,7 @@ import inspector from "node:inspector";
 import os from "node:os";
 import path from "node:path";
 import { createRequire } from "node:module";
+import { pathToFileURL } from "node:url";
 import v8 from "node:v8";
 import { describe, expect, it } from "vitest";
 
@@ -327,7 +332,12 @@ const bundled = async (within: Counted = IN_CHANGED): Promise<Made & { counted: 
   const entry = path.join(dir, "entry.ts");
   fs.writeFileSync(entry, `export { startNight } from ${JSON.stringify(path.join(root, "src/capture/worldtake.ts"))};\nexport { warmCallsAgain } from ${JSON.stringify(path.join(root, "src/scenes/table/warm.ts"))};\n`);
   await esbuild.build({ entryPoints: [entry], bundle: true, format: "esm", platform: "node", target: "es2022", outfile: file, logLevel: "silent", plugins: [urls, count] });
-  const made = (await import(file)) as Made;
+  // Loaded by Node itself, not through Vitest's runner (the last row; see the head). A test file's own
+  // `import()` goes through the runner, which makes the 5 MB file over and keeps it; a file Node's `require`
+  // loads has Node's own `import()`.
+  const loader = path.join(dir, "load.cjs");
+  fs.writeFileSync(loader, "module.exports = (at) => import(at);\n");
+  const made = (await (req(loader) as (at: string) => Promise<unknown>)(pathToFileURL(file).href)) as Made;
   loaded++;
   return { startNight: made.startNight, warmCallsAgain: made.warmCallsAgain, counted, file, remove: () => fs.rmSync(dir, { recursive: true, force: true }) };
 };
