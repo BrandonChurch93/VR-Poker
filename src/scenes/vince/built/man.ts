@@ -16,6 +16,7 @@ import { attachVinceProps, type VinceSeatProps } from "../puppet/props";
 import { faceBodyOf, frameOf, poseOf } from "../../sal/puppet/pose";
 import { enteredOf, HOME_PERFORMANCE, performanceAt, playedFor, type Now } from "./played";
 import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../../men/drawn";
+import { faceRowWorld, withBodyBreath } from "../../men/facerow";
 import { makePoser } from "../../men/mix";
 import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_EASE_MINUS, SIP_EASE_PLUS, sipRowOf, type HoldPose, type LookOff, type SipRow } from "../../men/sip";
 
@@ -255,6 +256,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
 
   const drawAt = (world: Readonly<World>, tick: number, o: DrawOptions = {}): Shown => {
     const s = world.men.Vince;
+    const rowWorld = faceRowWorld(world, "Vince");
     const order: string[] = [];
     const now: Now = o.play ? { name: o.play.name, step: o.play.step, as: "PLAYS" } : performanceAt(s, tick, k, names);
 
@@ -313,19 +315,22 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         // commit 0179ee56 on, as Sal's and Donnie's man.ts pass it there). Laid in by a spread so that this file
         // compiles before and after the face's type names it.
         const laugh = s.action === "laugh" ? { since: s.actionSince, until: s.actionUntil, open: told.mouthOpen } : undefined;
-        const read = (): Face =>
+        const faceOf = (w: Readonly<typeof world>): Face =>
           faceAt({
             man: "Vince",
-            world,
+            world: w,
             tick: at,
             config: c,
-            performance: options.lines?.get(s.lineId) ?? null,
-            lastPerformance: options.lines?.get(s.lastLineId) ?? null,
+            performance: options.lines?.get(w.men.Vince.lineId) ?? null,
+            lastPerformance: options.lines?.get(w.men.Vince.lastLineId) ?? null,
             seat: { eyes: [_v.x, _v.y, _v.z], forward, up, eyeHalfM },
             body: { puff: told.puff, smile: told.smile, brow: told.brow, ...(laugh ? { laugh } : {}) },
             stepped: man.stepped,
             head: head.numbers,
           });
+        // His face's row (src/scenes/men/facerow.ts; the lead's B2279 (2)): his face takes a row up on the tick his
+        // step first reads it; his body's `s` keeps the puppet step, and so does the breath, which lifts his chest.
+        const read = (): Face => (rowWorld === world ? faceOf(world) : withBodyBreath(faceOf(rowWorld), faceOf(world)));
         face = eased(keptIn(read(), held), offNow, pace);
         if (head.eyes.left && head.eyes.right) {
           // Read a second time from where his eyes stand once the neck, the head and the shoulders have taken

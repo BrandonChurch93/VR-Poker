@@ -29,6 +29,7 @@ import { makeSipRig, SIP_LIPS_WINDOWS } from "./sip";
 import { makeHeadFit } from "./headfit";
 import { plainName } from "./wear";
 import { makeWristGuard } from "./wrist";
+import { faceRowWorld, withBodyBreath } from "../../men/facerow";
 import { laidOverOf, makeLaughOver, noteLaid, type LaughOverBody } from "../../men/laughover";
 import { cardOnWay, onHoldsWay, shouldersYawAt, sinceBodyStep, withShouldersHeld } from "../../men/lookhold";
 import { ACT_OF_LINE } from "./played";
@@ -1010,16 +1011,20 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     const faceShift = safeTick > MAX_FACE_TICK ? Math.floor(safeTick / MAX_FACE_TICK) * MAX_FACE_TICK : 0;
     const faceTick = Math.max(0, safeTick - faceShift);
     const safeWorld = sanitizeWorld(world);
-    const faceWorld: FaceWorld =
+    // His face's row (src/scenes/men/facerow.ts; the lead's B2279 (2)): taken up on the tick his step first reads
+    // it, up to 3 ticks before his body's puppet step. `safeWorld` stays his body's; only the face player reads this.
+    const rowWorld = faceRowWorld(safeWorld, "Sal");
+    const shifted = (w: Readonly<FaceWorld>): FaceWorld =>
       faceShift === 0
-        ? safeWorld
+        ? w
         : {
-            ...safeWorld,
+            ...w,
             men: {
-              ...safeWorld.men,
-              Sal: shiftManTicks(safeWorld.men.Sal, faceShift),
+              ...w.men,
+              Sal: shiftManTicks(w.men.Sal, faceShift),
             },
           };
+    const faceWorld: FaceWorld = shifted(rowWorld);
     const s = safeWorld.men.Sal;
     const order: string[] = [];
     const play = o.play;
@@ -1318,13 +1323,13 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       const told = faceBodyOf(s, safeTick, safeWorld.seed, SAL, c, man.stepped);
       const puff = Math.max(told.puff, builtPuffAt(now));
       const seat: Seat = { eyes: [_v.x, _v.y, _v.z], forward: [forward.x, forward.y, forward.z], up: [up.x, up.y, up.z] };
-      face = faceAt({
-        man: "Sal",
-        world: faceWorld,
+      const faceInput = (w: Readonly<FaceWorld>, row: Readonly<FaceWorld>) => ({
+        man: "Sal" as const,
+        world: w,
         tick: faceTick,
         config: c,
-        performance: options.lines?.get(s.lineId) ?? null,
-        lastPerformance: options.lines?.get(s.lastLineId) ?? null,
+        performance: options.lines?.get(row.men.Sal.lineId) ?? null,
+        lastPerformance: options.lines?.get(row.men.Sal.lastLineId) ?? null,
         seat,
         body: {
           puff,
@@ -1335,6 +1340,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         stepped: man.stepped,
         head: head.numbers,
       });
+      face = faceAt({ ...faceInput(faceWorld, rowWorld) });
+      // On the ticks his face's row is ahead of his body's, the breath (it lifts his chest) stays his body's row's.
+      if (rowWorld !== safeWorld) face = withBodyBreath(face, faceAt({ ...faceInput(shifted(safeWorld), safeWorld) }));
       // Sal sits at the head of the table, so 3D straight-line gaze sweeps between Vince and Donnie pass
       // close to z = 0 where atan2(x, z) peaks (> 0.35 rad/step) near yaw = 0 while moving slowly near
       // +/-headMaxDegrees.yaw. This stateless odd cubic bijection preserves 0 and +/-M exactly, keeps

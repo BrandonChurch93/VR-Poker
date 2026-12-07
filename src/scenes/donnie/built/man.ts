@@ -14,6 +14,7 @@ import { enteredOf, HOME_PERFORMANCE, performanceAt, playedFor, type Now } from 
 import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../../men/drawn";
 import { cardOnWay, sinceBodyStep, withShouldersHeld } from "../../men/lookhold";
 import { makePoser } from "../../men/mix";
+import { faceRowWorld, withBodyBreath } from "../../men/facerow";
 import { laidOverOf, makeLaughOver, noteLaid, type LaughOverBody } from "../../men/laughover";
 import { ACT_OF_LINE, BOOK } from "./played";
 import { lookEased, lookOffAt, lookPaced, sipRowOf, type HoldPose, type SipRow } from "../../men/sip";
@@ -253,6 +254,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
 
   const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawDonnieOptions = {}): ShownDonnie => {
     const s = world.men.Donnie;
+    const rowWorld = faceRowWorld(world, "Donnie");
     const order: string[] = [];
     const now: Now = o.play ? { name: o.play.name, step: o.play.step, as: "PLAYS" } : performanceAt(s, tick, k, names);
 
@@ -293,14 +295,14 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       const up = _b.set(0, 1, 0).applyQuaternion(_want).toArray();
       const told = faceBodyOf(s, tick, world.seed, DONNIE, c, man.stepped);
       let eyeHalfM: number | undefined;
-      const read = (): Face =>
+      const faceOf = (w: Readonly<typeof world>): Face =>
         faceAt({
           man: "Donnie",
-          world,
+          world: w,
           tick: at,
           config: c,
-          performance: options.lines?.get(s.lineId) ?? null,
-          lastPerformance: options.lines?.get(s.lastLineId) ?? null,
+          performance: options.lines?.get(w.men.Donnie.lineId) ?? null,
+          lastPerformance: options.lines?.get(w.men.Donnie.lastLineId) ?? null,
           seat: { eyes: [_v.x, _v.y, _v.z], forward, up, eyeHalfM },
           body: {
             puff: told.puff,
@@ -311,6 +313,9 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
           stepped: man.stepped,
           head: head?.numbers,
         });
+      // His face's row (src/scenes/men/facerow.ts; the lead's B2279 (2)): his face takes a row up on the tick his
+      // step first reads it; his body's `s` keeps the puppet step, and so does the breath, which lifts his chest.
+      const read = (): Face => (rowWorld === world ? faceOf(world) : withBodyBreath(faceOf(rowWorld), faceOf(world)));
       face = eased(read(), offNow, pace);
       if (head && head.eyes.left && head.eyes.right) {
         // Read a second time from where his eyes stand once the neck, the head and the shoulders have taken

@@ -386,6 +386,16 @@ export interface ManState {
   startledAt?: number | null;
   /** The line he said last (a row of script/lines.json), kept after it ends or is cut. Null until he has said one. */
   lastLineId?: string | null;
+  /**
+   * The row his FACE plays, with its first and last tick, written by the men's system alone (the lead's B2279 (2),
+   * Dec 7, 2026): taken up on the tick his step first reads the play in the world's talk, between two puppet
+   * steps too; `lineId`, `lineSince` and `lineUntil` stay his body's and keep the puppet step. The two differ on
+   * the 1 to 3 ticks between that tick and his next puppet step and nowhere else. Read through
+   * src/scenes/men/facerow.ts. Optional: a state without them is read as `lineId`, `lineSince`, `lineUntil`.
+   */
+  faceLineId?: string | null;
+  faceLineSince?: number;
+  faceLineUntil?: number;
 }
 export type MenSlice = Record<ManName, ManState>;
 
