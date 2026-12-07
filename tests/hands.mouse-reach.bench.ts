@@ -12,6 +12,7 @@ import { graspPose } from "../src/hands/poses";
 import { shoulderFor, shoulderOf } from "../src/hands/sleeve";
 import { BOUND, mouseHands, mouseKeys } from "../src/hands/sources/mouse";
 import { HAND } from "../src/scenes/table/queries";
+import * as tableQueries from "../src/scenes/table/queries";
 import type { TablePort } from "../src/hands/port";
 import { tablePort } from "../src/hands/table-port";
 
@@ -119,7 +120,25 @@ export const bench = (side: HandSide, port: TablePort = tablePort) => {
       if (!sent || sent.tick <= namedTick) continue;
       namedTick = sent.tick;
       const at: [number, number] = [sent.at[0], sent.at[1]];
-      asks.push({ id: sent.id, at, gave: port.freePlace(world, sent.id, at) });
+      // (the table's own call for the place its let-go takes, where it has one: the table's builder, Dec 6, on his
+      // 1e041168: "a bench that wants the place my let-go takes should ask letGoPlace, not freePlaceNear: for a
+      // stack or a card near a man's money the two differ")
+      const letGoPlace = (
+        tableQueries as unknown as {
+          letGoPlace?: (
+            things: unknown,
+            id: string,
+            at: [number, number],
+          ) => [number, number] | null;
+        }
+      ).letGoPlace;
+      asks.push({
+        id: sent.id,
+        at,
+        gave: letGoPlace
+          ? letGoPlace(world.things, sent.id, at)
+          : port.freePlace(world, sent.id, at),
+      });
     }
   };
   const step = (n = 1) => {
