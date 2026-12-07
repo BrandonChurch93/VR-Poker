@@ -1,0 +1,2463 @@
+{
+ "says": "A trace (B2419 (3)): the top band of the lower lip on the two tiers, at rest and at the laugh's peak, from the seat at 26.3 degrees upright, with one part of the light taken away for one draw each, and with one picture of the skin's material taken away for one draw each. The px are lower_lip_top_band.py's on the as-is still (the same still as lower_lip_top_band_on_the_page.json reads: asis here is byte-equal to it); the other stills are light_parts_still.mjs's on the live page of the same checkout, the same view and the same shapes, read on the same px. Nothing is judged here.",
+ "page": {
+  "checkout": {
+   "commit": "4afd7ee6e6d6d15bd2852c9ee32ed0d05734e402",
+   "parents": [
+    "3e498f28da02a1ad1e475427a639589e7980c100"
+   ],
+   "filesThatDifferFromTheCommit": 0
+  },
+  "standsOn": "338e7b9365601bf7fa727939d1049dc8f08feeaf (the join's scratch)",
+  "holdsTheFacesNewest": "77bc1ad8",
+  "holdsTheLightsNewest": "4afd7ee6 (trial_a, B2338 (6))",
+  "doesNotHold": [
+   "a62fce9cb (faces, the laugh's peak jawOpen 0.60 with mouthUpperUp 0.25: laid by hand)",
+   "b9706f05e9bcf950b8b4a55cf1a9acb7ac4ee1b3 (light, a trial)"
+  ]
+ },
+ "stillPx": [
+  1600,
+  900
+ ],
+ "drawer": "llvmpipe (ANGLE on the machine's own GL)",
+ "parts": {
+  "no_<light>": "that one light's strength read as 0 for one draw",
+  "no_light_at_all": "every light's strength read as 0",
+  "no_shadows": "every light's castShadow read as false",
+  "skin_no_normal_picture": "the skin material's normal picture taken away",
+  "skin_no_roughness_picture_roughness_1": "its roughness picture taken away (rough alone has one), roughness 1",
+  "skin_no_roughness_picture_roughness_072": "the same, roughness 0.72 (film's own number)",
+  "skin_no_normal_picture_no_roughness_picture_roughness_072": "both taken away"
+ },
+ "tiers": {
+  "rough": {
+   "headSha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+   "head": "donnie-head.rough.glb",
+   "rest": {
+    "still": "rough.rest.png",
+    "stillSha256": "694e429c2fb3ab147fb98f726ecdafc68531a1711f9da62527f3639f06b28e3b",
+    "face": {
+     "name": "rest, the look held on the place given",
+     "shapes": {}
+    },
+    "bandPx": 308,
+    "bodyPx": 1267,
+    "theHeadsOwnPaintOnTheBand": {
+     "meanColour": [
+      209.4,
+      106.9,
+      108.2
+     ],
+     "lum": 128.8,
+     "greenOverRed": 0.511
+    },
+    "bandLeansUpDeg": {
+     "mean": 37.6,
+     "least": 22.6,
+     "most": 59.4
+    },
+    "lightsAsThePageHadThem": [
+     {
+      "name": "world.light.man-top-sal",
+      "kind": "SpotLight",
+      "strength": 6.2,
+      "castsShadow": false
+     },
+     {
+      "name": "world.light.man-fill-sal",
+      "kind": "SpotLight",
+      "strength": 1.88,
+      "castsShadow": false
+     },
+     {
+      "name": "world.light.man-top-vince",
+      "kind": "SpotLight",
+      "strength": 6.2,
+      "castsShadow": false
+     },
+     {
+      "name": "world.light.man-fill-vince",
+      "kind": "SpotLight",
+      "strength": 1.88,
+      "castsShadow": false
+     },
+     {
+      "name": "world.light.man-top-donnie",
+      "kind": "SpotLight",
+      "strength": 6.2,
+      "castsShadow": false
+     },
+     {
+      "name": "world.light.man-fill-donnie",
+      "kind": "SpotLight",
+      "strength": 1.88,
+      "castsShadow": false
+     },
+     {
+      "name": "world.light.lamp",
+      "kind": "SpotLight",
+      "strength": 4.1074,
+      "castsShadow": true
+     },
+     {
+      "name": "world.light.neon",
+      "kind": "PointLight",
+      "strength": 11.94,
+      "castsShadow": false
+     },
+     {
+      "name": "world.light.fill",
+      "kind": "HemisphereLight",
+      "strength": 1.5,
+      "castsShadow": false
+     },
+     {
+      "name": "world.light.lamp-bounce",
+      "kind": "HemisphereLight",
+      "strength": 1.176,
+      "castsShadow": false
+     }
+    ],
+    "skinMaterialAsThePageHeldIt": {
+     "mesh": "head",
+     "name": "donnie_clay_face",
+     "kind": "MeshStandardMaterial",
+     "roughness": 1,
+     "metalness": 0,
+     "hasColourPicture": true,
+     "hasNormalPicture": true,
+     "normalScale": [
+      1,
+      -1
+     ],
+     "hasRoughnessPicture": true,
+     "hasMetalnessPicture": true,
+     "hasLightPicture": false,
+     "hasAoPicture": false,
+     "envMapIntensity": 1,
+     "hasEnvMap": false,
+     "sceneHasEnvironment": false,
+     "colour": "#ffffff",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "specularIntensity": null,
+     "sheen": null,
+     "clearcoat": null,
+     "side": 0,
+     "hasOnBeforeCompile": true,
+     "toneMapped": true
+    },
+    "shadowFlagsOfTheHeadsDraws": {
+     "eyeball_L": {
+      "castShadow": false,
+      "receiveShadow": true
+     },
+     "eyeball_R": {
+      "castShadow": false,
+      "receiveShadow": true
+     },
+     "head": {
+      "castShadow": false,
+      "receiveShadow": true
+     },
+     "mouth": {
+      "castShadow": false,
+      "receiveShadow": true
+     }
+    },
+    "stills": {
+     "asis": {
+      "stillSha256": "694e429c2fb3ab147fb98f726ecdafc68531a1711f9da62527f3639f06b28e3b",
+      "band": {
+       "meanColour": [
+        255.0,
+        198.0,
+        175.1
+       ],
+       "lum": 208.4,
+       "partWhoseRedIs255": 0.997,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.776
+      },
+      "body": {
+       "meanColour": [
+        227.7,
+        138.1,
+        108.8
+       ],
+       "lum": 155.0,
+       "partWhoseRedIs255": 0.252,
+       "partWhoseRedIs250OrMore": 0.342,
+       "greenOverRed": 0.607
+      }
+     },
+     "asis_again": {
+      "stillSha256": "694e429c2fb3ab147fb98f726ecdafc68531a1711f9da62527f3639f06b28e3b",
+      "band": {
+       "meanColour": [
+        255.0,
+        198.0,
+        175.1
+       ],
+       "lum": 208.4,
+       "partWhoseRedIs255": 0.997,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.776
+      },
+      "body": {
+       "meanColour": [
+        227.7,
+        138.1,
+        108.8
+       ],
+       "lum": 155.0,
+       "partWhoseRedIs255": 0.252,
+       "partWhoseRedIs250OrMore": 0.342,
+       "greenOverRed": 0.607
+      }
+     },
+     "no_fill": {
+      "stillSha256": "2ea9f3ec31ee28bd1d4d6bdc96816609aa0fcd30bce148459615002bca2f7d3a",
+      "band": {
+       "meanColour": [
+        255.0,
+        196.4,
+        173.1
+       ],
+       "lum": 207.2,
+       "partWhoseRedIs255": 0.997,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.77
+      },
+      "body": {
+       "meanColour": [
+        224.1,
+        134.0,
+        105.1
+       ],
+       "lum": 151.0,
+       "partWhoseRedIs255": 0.22,
+       "partWhoseRedIs250OrMore": 0.312,
+       "greenOverRed": 0.598
+      }
+     },
+     "no_lamp": {
+      "stillSha256": "694e429c2fb3ab147fb98f726ecdafc68531a1711f9da62527f3639f06b28e3b",
+      "band": {
+       "meanColour": [
+        255.0,
+        198.0,
+        175.1
+       ],
+       "lum": 208.4,
+       "partWhoseRedIs255": 0.997,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.776
+      },
+      "body": {
+       "meanColour": [
+        227.7,
+        138.1,
+        108.8
+       ],
+       "lum": 155.0,
+       "partWhoseRedIs255": 0.252,
+       "partWhoseRedIs250OrMore": 0.342,
+       "greenOverRed": 0.607
+      }
+     },
+     "no_lamp_bounce": {
+      "stillSha256": "b502a569d9d44767587b548c567302ff5cf76eb649258125ff171f1ba101d92d",
+      "band": {
+       "meanColour": [
+        254.9,
+        187.5,
+        162.1
+       ],
+       "lum": 200.0,
+       "partWhoseRedIs255": 0.994,
+       "partWhoseRedIs250OrMore": 0.997,
+       "greenOverRed": 0.735
+      },
+      "body": {
+       "meanColour": [
+        202.7,
+        110.7,
+        84.7
+       ],
+       "lum": 128.4,
+       "partWhoseRedIs255": 0.11,
+       "partWhoseRedIs250OrMore": 0.17,
+       "greenOverRed": 0.546
+      }
+     },
+     "no_light_at_all": {
+      "stillSha256": "7ee057cee7cedf9f73d9dbccd38cc1d2d493abaa77b824d11a18454856b6eafd",
+      "band": {
+       "meanColour": [
+        17.0,
+        3.4,
+        2.0
+       ],
+       "lum": 6.2,
+       "partWhoseRedIs255": 0.0,
+       "partWhoseRedIs250OrMore": 0.0,
+       "greenOverRed": 0.2
+      },
+      "body": {
+       "meanColour": [
+        103.0,
+        38.2,
+        26.2
+       ],
+       "lum": 51.1,
+       "partWhoseRedIs255": 0.0,
+       "partWhoseRedIs250OrMore": 0.0,
+       "greenOverRed": 0.371
+      }
+     },
+     "no_man_fill_donnie": {
+      "stillSha256": "e5244196cb69c5f126322cbee9f9f4de23fcd433428b5f9063a1b09b0104a9dc",
+      "band": {
+       "meanColour": [
+        255.0,
+        196.9,
+        173.7
+       ],
+       "lum": 207.6,
+       "partWhoseRedIs255": 0.997,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.772
+      },
+      "body": {
+       "meanColour": [
+        218.5,
+        128.5,
+        100.6
+       ],
+       "lum": 145.7,
+       "partWhoseRedIs255": 0.223,
+       "partWhoseRedIs250OrMore": 0.307,
+       "greenOverRed": 0.588
+      }
+     },
+     "no_man_fill_sal": {
+      "stillSha256": "694e429c2fb3ab147fb98f726ecdafc68531a1711f9da62527f3639f06b28e3b",
+      "band": {
+       "meanColour": [
+        255.0,
+        198.0,
+        175.1
+       ],
+       "lum": 208.4,
+       "partWhoseRedIs255": 0.997,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.776
+      },
+      "body": {
+       "meanColour": [
+        227.7,
+        138.1,
+        108.8
+       ],
+       "lum": 155.0,
+       "partWhoseRedIs255": 0.252,
+       "partWhoseRedIs250OrMore": 0.342,
+       "greenOverRed": 0.607
+      }
+     },
+     "no_man_fill_vince": {
+      "stillSha256": "694e429c2fb3ab147fb98f726ecdafc68531a1711f9da62527f3639f06b28e3b",
+      "band": {
+       "meanColour": [
+        255.0,
+        198.0,
+        175.1
+       ],
+       "lum": 208.4,
+       "partWhoseRedIs255": 0.997,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.776
+      },
+      "body": {
+       "meanColour": [
+        227.7,
+        138.1,
+        108.8
+       ],
+       "lum": 155.0,
+       "partWhoseRedIs255": 0.252,
+       "partWhoseRedIs250OrMore": 0.342,
+       "greenOverRed": 0.607
+      }
+     },
+     "no_man_top_donnie": {
+      "stillSha256": "5ace98aad7553877930c782a2b709eaf84e4367d2578c267f8dfb2d1cc6afbc1",
+      "band": {
+       "meanColour": [
+        213.2,
+        101.4,
+        77.3
+       ],
+       "lum": 123.4,
+       "partWhoseRedIs255": 0.0,
+       "partWhoseRedIs250OrMore": 0.0,
+       "greenOverRed": 0.475
+      },
+      "body": {
+       "meanColour": [
+        212.0,
+        110.6,
+        82.3
+       ],
+       "lum": 130.1,
+       "partWhoseRedIs255": 0.0,
+       "partWhoseRedIs250OrMore": 0.0,
+       "greenOverRed": 0.522
+      }
+     },
+     "no_man_top_sal": {
+      "stillSha256": "694e429c2fb3ab147fb98f726ecdafc68531a1711f9da62527f3639f06b28e3b",
+      "band": {
+       "meanColour": [
+        255.0,
+        198.0,
+        175.1
+       ],
+       "lum": 208.4,
+       "partWhoseRedIs255": 0.997,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.776
+      },
+      "body": {
+       "meanColour": [
+        227.7,
+        138.1,
+        108.8
+       ],
+       "lum": 155.0,
+       "partWhoseRedIs255": 0.252,
+       "partWhoseRedIs250OrMore": 0.342,
+       "greenOverRed": 0.607
+      }
+     },
+     "no_man_top_vince": {
+      "stillSha256": "694e429c2fb3ab147fb98f726ecdafc68531a1711f9da62527f3639f06b28e3b",
+      "band": {
+       "meanColour": [
+        255.0,
+        198.0,
+        175.1
+       ],
+       "lum": 208.4,
+       "partWhoseRedIs255": 0.997,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.776
+      },
+      "body": {
+       "meanColour": [
+        227.7,
+        138.1,
+        108.8
+       ],
+       "lum": 155.0,
+       "partWhoseRedIs255": 0.252,
+       "partWhoseRedIs250OrMore": 0.342,
+       "greenOverRed": 0.607
+      }
+     },
+     "no_neon": {
+      "stillSha256": "63572f7495cca220e95361f57180090a479b3a132e2968489542182d2e11a193",
+      "band": {
+       "meanColour": [
+        255.0,
+        198.0,
+        175.1
+       ],
+       "lum": 208.4,
+       "partWhoseRedIs255": 0.997,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.776
+      },
+      "body": {
+       "meanColour": [
+        227.7,
+        138.1,
+        108.8
+       ],
+       "lum": 155.0,
+       "partWhoseRedIs255": 0.252,
+       "partWhoseRedIs250OrMore": 0.342,
+       "greenOverRed": 0.607
+      }
+     },
+     "no_shadows": {
+      "stillSha256": "694e429c2fb3ab147fb98f726ecdafc68531a1711f9da62527f3639f06b28e3b",
+      "band": {
+       "meanColour": [
+        255.0,
+        198.0,
+        175.1
+       ],
+       "lum": 208.4,
+       "partWhoseRedIs255": 0.997,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.776
+      },
+      "body": {
+       "meanColour": [
+        227.7,
+        138.1,
+        108.8
+       ],
+       "lum": 155.0,
+       "partWhoseRedIs255": 0.252,
+       "partWhoseRedIs250OrMore": 0.342,
+       "greenOverRed": 0.607
+      }
+     },
+     "skin_no_normal_picture": {
+      "stillSha256": "854baa9728b9c984805b569d7eb5469622dc02e6ee3e5225de29f080729e8262",
+      "band": {
+       "meanColour": [
+        255.0,
+        193.0,
+        168.8
+       ],
+       "lum": 204.4,
+       "partWhoseRedIs255": 0.997,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.757
+      },
+      "body": {
+       "meanColour": [
+        227.8,
+        138.9,
+        109.6
+       ],
+       "lum": 155.7,
+       "partWhoseRedIs255": 0.287,
+       "partWhoseRedIs250OrMore": 0.347,
+       "greenOverRed": 0.61
+      }
+     },
+     "skin_no_normal_picture_no_roughness_picture_roughness_072": {
+      "stillSha256": "854baa9728b9c984805b569d7eb5469622dc02e6ee3e5225de29f080729e8262",
+      "band": {
+       "meanColour": [
+        255.0,
+        193.0,
+        168.8
+       ],
+       "lum": 204.4,
+       "partWhoseRedIs255": 0.997,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.757
+      },
+      "body": {
+       "meanColour": [
+        227.8,
+        138.9,
+        109.6
+       ],
+       "lum": 155.7,
+       "partWhoseRedIs255": 0.287,
+       "partWhoseRedIs250OrMore": 0.347,
+       "greenOverRed": 0.61
+      }
+     },
+     "skin_no_roughness_picture_roughness_072": {
+      "stillSha256": "694e429c2fb3ab147fb98f726ecdafc68531a1711f9da62527f3639f06b28e3b",
+      "band": {
+       "meanColour": [
+        255.0,
+        198.0,
+        175.1
+       ],
+       "lum": 208.4,
+       "partWhoseRedIs255": 0.997,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.776
+      },
+      "body": {
+       "meanColour": [
+        227.7,
+        138.1,
+        108.8
+       ],
+       "lum": 155.0,
+       "partWhoseRedIs255": 0.252,
+       "partWhoseRedIs250OrMore": 0.342,
+       "greenOverRed": 0.607
+      }
+     },
+     "skin_no_roughness_picture_roughness_1": {
+      "stillSha256": "3c96d66a2dfccaf654764d3f4d0a7fb5381cc36560d732ae0cf08e95a245cde6",
+      "band": {
+       "meanColour": [
+        255.0,
+        197.6,
+        174.6
+       ],
+       "lum": 208.1,
+       "partWhoseRedIs255": 0.997,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.775
+      },
+      "body": {
+       "meanColour": [
+        227.7,
+        138.0,
+        108.7
+       ],
+       "lum": 155.0,
+       "partWhoseRedIs255": 0.251,
+       "partWhoseRedIs250OrMore": 0.342,
+       "greenOverRed": 0.606
+      }
+     }
+    }
+   },
+   "laugh": {
+    "still": "rough.laugh.png",
+    "stillSha256": "8ec9b23625285c0f59e2c551e8d5215def9b4ac55107273d686fbd05497ce4c8",
+    "face": {
+     "name": "laughPeakA62f",
+     "shapes": {
+      "jawOpen": 0.6,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 0.25,
+      "mouthUpperUpRight": 0.25,
+      "browOuterUpLeft": 0.34,
+      "browOuterUpRight": 0.38,
+      "browInnerUp": 0.36
+     },
+     "shapesSetOnHowManyMeshes": {
+      "jawOpen": 2,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 2,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 1,
+      "mouthUpperUpRight": 1,
+      "browInnerUp": 1,
+      "browOuterUpLeft": 1,
+      "browOuterUpRight": 1,
+      "cheekSquintLeft": 1,
+      "cheekSquintRight": 1
+     },
+     "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+    },
+    "bandPx": 308,
+    "bodyPx": 1371,
+    "theHeadsOwnPaintOnTheBand": {
+     "meanColour": [
+      209.4,
+      106.6,
+      107.8
+     ],
+     "lum": 128.5,
+     "greenOverRed": 0.509
+    },
+    "bandLeansUpDeg": {
+     "mean": 6.9,
+     "least": -41.9,
+     "most": 52.2
+    },
+    "lightsAsThePageHadThem": [
+     {
+      "name": "world.light.man-top-sal",
+      "kind": "SpotLight",
+      "strength": 6.2,
+      "castsShadow": false
+     },
+     {
+      "name": "world.light.man-fill-sal",
+      "kind": "SpotLight",
+      "strength": 1.88,
+      "castsShadow": false
+     },
+     {
+      "name": "world.light.man-top-vince",
+      "kind": "SpotLight",
+      "strength": 6.2,
+      "castsShadow": false
+     },
+     {
+      "name": "world.light.man-fill-vince",
+      "kind": "SpotLight",
+      "strength": 1.88,
+      "castsShadow": false
+     },
+     {
+      "name": "world.light.man-top-donnie",
+      "kind": "SpotLight",
+      "strength": 6.2,
+      "castsShadow": false
+     },
+     {
+      "name": "world.light.man-fill-donnie",
+      "kind": "SpotLight",
+      "strength": 1.88,
+      "castsShadow": false
+     },
+     {
+      "name": "world.light.lamp",
+      "kind": "SpotLight",
+      "strength": 4.1074,
+      "castsShadow": true
+     },
+     {
+      "name": "world.light.neon",
+      "kind": "PointLight",
+      "strength": 11.94,
+      "castsShadow": false
+     },
+     {
+      "name": "world.light.fill",
+      "kind": "HemisphereLight",
+      "strength": 1.5,
+      "castsShadow": false
+     },
+     {
+      "name": "world.light.lamp-bounce",
+      "kind": "HemisphereLight",
+      "strength": 1.176,
+      "castsShadow": false
+     }
+    ],
+    "skinMaterialAsThePageHeldIt": {
+     "mesh": "head",
+     "name": "donnie_clay_face",
+     "kind": "MeshStandardMaterial",
+     "roughness": 1,
+     "metalness": 0,
+     "hasColourPicture": true,
+     "hasNormalPicture": true,
+     "normalScale": [
+      1,
+      -1
+     ],
+     "hasRoughnessPicture": true,
+     "hasMetalnessPicture": true,
+     "hasLightPicture": false,
+     "hasAoPicture": false,
+     "envMapIntensity": 1,
+     "hasEnvMap": false,
+     "sceneHasEnvironment": false,
+     "colour": "#ffffff",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "specularIntensity": null,
+     "sheen": null,
+     "clearcoat": null,
+     "side": 0,
+     "hasOnBeforeCompile": true,
+     "toneMapped": true
+    },
+    "shadowFlagsOfTheHeadsDraws": {
+     "eyeball_L": {
+      "castShadow": false,
+      "receiveShadow": true
+     },
+     "eyeball_R": {
+      "castShadow": false,
+      "receiveShadow": true
+     },
+     "head": {
+      "castShadow": false,
+      "receiveShadow": true
+     },
+     "mouth": {
+      "castShadow": false,
+      "receiveShadow": true
+     }
+    },
+    "stills": {
+     "asis": {
+      "stillSha256": "8ec9b23625285c0f59e2c551e8d5215def9b4ac55107273d686fbd05497ce4c8",
+      "band": {
+       "meanColour": [
+        255.0,
+        203.9,
+        182.6
+       ],
+       "lum": 213.2,
+       "partWhoseRedIs255": 1.0,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.8
+      },
+      "body": {
+       "meanColour": [
+        241.1,
+        158.7,
+        128.9
+       ],
+       "lum": 174.0,
+       "partWhoseRedIs255": 0.436,
+       "partWhoseRedIs250OrMore": 0.493,
+       "greenOverRed": 0.658
+      }
+     },
+     "asis_again": {
+      "stillSha256": "8ec9b23625285c0f59e2c551e8d5215def9b4ac55107273d686fbd05497ce4c8",
+      "band": {
+       "meanColour": [
+        255.0,
+        203.9,
+        182.6
+       ],
+       "lum": 213.2,
+       "partWhoseRedIs255": 1.0,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.8
+      },
+      "body": {
+       "meanColour": [
+        241.1,
+        158.7,
+        128.9
+       ],
+       "lum": 174.0,
+       "partWhoseRedIs255": 0.436,
+       "partWhoseRedIs250OrMore": 0.493,
+       "greenOverRed": 0.658
+      }
+     },
+     "no_fill": {
+      "stillSha256": "63ec82e8a001612470d3cd965de4c4959ec723a3dfe7e952ad6cb63cbf0c550e",
+      "band": {
+       "meanColour": [
+        255.0,
+        202.6,
+        181.0
+       ],
+       "lum": 212.2,
+       "partWhoseRedIs255": 1.0,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.795
+      },
+      "body": {
+       "meanColour": [
+        239.2,
+        155.6,
+        125.9
+       ],
+       "lum": 171.2,
+       "partWhoseRedIs255": 0.411,
+       "partWhoseRedIs250OrMore": 0.472,
+       "greenOverRed": 0.651
+      }
+     },
+     "no_lamp": {
+      "stillSha256": "8ec9b23625285c0f59e2c551e8d5215def9b4ac55107273d686fbd05497ce4c8",
+      "band": {
+       "meanColour": [
+        255.0,
+        203.9,
+        182.6
+       ],
+       "lum": 213.2,
+       "partWhoseRedIs255": 1.0,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.8
+      },
+      "body": {
+       "meanColour": [
+        241.1,
+        158.7,
+        128.9
+       ],
+       "lum": 174.0,
+       "partWhoseRedIs255": 0.436,
+       "partWhoseRedIs250OrMore": 0.493,
+       "greenOverRed": 0.658
+      }
+     },
+     "no_lamp_bounce": {
+      "stillSha256": "88743d31ae823faf70d2fa58367222dbf3b780b77e34925eea3a0eb8cbac859d",
+      "band": {
+       "meanColour": [
+        255.0,
+        195.5,
+        171.8
+       ],
+       "lum": 206.4,
+       "partWhoseRedIs255": 0.994,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.767
+      },
+      "body": {
+       "meanColour": [
+        228.4,
+        138.6,
+        109.5
+       ],
+       "lum": 155.6,
+       "partWhoseRedIs255": 0.263,
+       "partWhoseRedIs250OrMore": 0.379,
+       "greenOverRed": 0.607
+      }
+     },
+     "no_light_at_all": {
+      "stillSha256": "c976b04e7384e46d23802f46395c29fa48c8367dc56951bc933f6beb78d861f1",
+      "band": {
+       "meanColour": [
+        23.6,
+        4.2,
+        2.6
+       ],
+       "lum": 8.2,
+       "partWhoseRedIs255": 0.0,
+       "partWhoseRedIs250OrMore": 0.0,
+       "greenOverRed": 0.179
+      },
+      "body": {
+       "meanColour": [
+        110.2,
+        40.4,
+        27.9
+       ],
+       "lum": 54.3,
+       "partWhoseRedIs255": 0.0,
+       "partWhoseRedIs250OrMore": 0.0,
+       "greenOverRed": 0.366
+      }
+     },
+     "no_man_fill_donnie": {
+      "stillSha256": "cf09e1d848383d7010c12dd0551716e76ee47dd892bd66f805ee760180264d10",
+      "band": {
+       "meanColour": [
+        255.0,
+        200.0,
+        177.5
+       ],
+       "lum": 210.1,
+       "partWhoseRedIs255": 0.997,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.784
+      },
+      "body": {
+       "meanColour": [
+        223.1,
+        134.6,
+        106.5
+       ],
+       "lum": 151.4,
+       "partWhoseRedIs255": 0.263,
+       "partWhoseRedIs250OrMore": 0.366,
+       "greenOverRed": 0.603
+      }
+     },
+     "no_man_fill_sal": {
+      "stillSha256": "8ec9b23625285c0f59e2c551e8d5215def9b4ac55107273d686fbd05497ce4c8",
+      "band": {
+       "meanColour": [
+        255.0,
+        203.9,
+        182.6
+       ],
+       "lum": 213.2,
+       "partWhoseRedIs255": 1.0,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.8
+      },
+      "body": {
+       "meanColour": [
+        241.1,
+        158.7,
+        128.9
+       ],
+       "lum": 174.0,
+       "partWhoseRedIs255": 0.436,
+       "partWhoseRedIs250OrMore": 0.493,
+       "greenOverRed": 0.658
+      }
+     },
+     "no_man_fill_vince": {
+      "stillSha256": "8ec9b23625285c0f59e2c551e8d5215def9b4ac55107273d686fbd05497ce4c8",
+      "band": {
+       "meanColour": [
+        255.0,
+        203.9,
+        182.6
+       ],
+       "lum": 213.2,
+       "partWhoseRedIs255": 1.0,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.8
+      },
+      "body": {
+       "meanColour": [
+        241.1,
+        158.7,
+        128.9
+       ],
+       "lum": 174.0,
+       "partWhoseRedIs255": 0.436,
+       "partWhoseRedIs250OrMore": 0.493,
+       "greenOverRed": 0.658
+      }
+     },
+     "no_man_top_donnie": {
+      "stillSha256": "3836ded6370cd1deb6567ba621990e72e22f4e0532924d020717ce8b53195581",
+      "band": {
+       "meanColour": [
+        230.7,
+        121.4,
+        94.2
+       ],
+       "lum": 142.7,
+       "partWhoseRedIs255": 0.0,
+       "partWhoseRedIs250OrMore": 0.0,
+       "greenOverRed": 0.526
+      },
+      "body": {
+       "meanColour": [
+        231.6,
+        132.5,
+        101.5
+       ],
+       "lum": 151.3,
+       "partWhoseRedIs255": 0.0,
+       "partWhoseRedIs250OrMore": 0.0,
+       "greenOverRed": 0.572
+      }
+     },
+     "no_man_top_sal": {
+      "stillSha256": "8ec9b23625285c0f59e2c551e8d5215def9b4ac55107273d686fbd05497ce4c8",
+      "band": {
+       "meanColour": [
+        255.0,
+        203.9,
+        182.6
+       ],
+       "lum": 213.2,
+       "partWhoseRedIs255": 1.0,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.8
+      },
+      "body": {
+       "meanColour": [
+        241.1,
+        158.7,
+        128.9
+       ],
+       "lum": 174.0,
+       "partWhoseRedIs255": 0.436,
+       "partWhoseRedIs250OrMore": 0.493,
+       "greenOverRed": 0.658
+      }
+     },
+     "no_man_top_vince": {
+      "stillSha256": "8ec9b23625285c0f59e2c551e8d5215def9b4ac55107273d686fbd05497ce4c8",
+      "band": {
+       "meanColour": [
+        255.0,
+        203.9,
+        182.6
+       ],
+       "lum": 213.2,
+       "partWhoseRedIs255": 1.0,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.8
+      },
+      "body": {
+       "meanColour": [
+        241.1,
+        158.7,
+        128.9
+       ],
+       "lum": 174.0,
+       "partWhoseRedIs255": 0.436,
+       "partWhoseRedIs250OrMore": 0.493,
+       "greenOverRed": 0.658
+      }
+     },
+     "no_neon": {
+      "stillSha256": "2151eeb548bd981b77151791a6b514614cd7a0ad7905d8f572c32435d0d01f83",
+      "band": {
+       "meanColour": [
+        255.0,
+        203.9,
+        182.6
+       ],
+       "lum": 213.2,
+       "partWhoseRedIs255": 1.0,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.8
+      },
+      "body": {
+       "meanColour": [
+        241.1,
+        158.7,
+        128.9
+       ],
+       "lum": 174.0,
+       "partWhoseRedIs255": 0.436,
+       "partWhoseRedIs250OrMore": 0.493,
+       "greenOverRed": 0.658
+      }
+     },
+     "no_shadows": {
+      "stillSha256": "8ec9b23625285c0f59e2c551e8d5215def9b4ac55107273d686fbd05497ce4c8",
+      "band": {
+       "meanColour": [
+        255.0,
+        203.9,
+        182.6
+       ],
+       "lum": 213.2,
+       "partWhoseRedIs255": 1.0,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.8
+      },
+      "body": {
+       "meanColour": [
+        241.1,
+        158.7,
+        128.9
+       ],
+       "lum": 174.0,
+       "partWhoseRedIs255": 0.436,
+       "partWhoseRedIs250OrMore": 0.493,
+       "greenOverRed": 0.658
+      }
+     },
+     "skin_no_normal_picture": {
+      "stillSha256": "c9d2c9dd17edad8ea514be3a6208074bd6a11795ae1c32f172d1683343398c31",
+      "band": {
+       "meanColour": [
+        255.0,
+        198.2,
+        175.2
+       ],
+       "lum": 208.6,
+       "partWhoseRedIs255": 0.99,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.777
+      },
+      "body": {
+       "meanColour": [
+        240.1,
+        158.2,
+        128.6
+       ],
+       "lum": 173.4,
+       "partWhoseRedIs255": 0.423,
+       "partWhoseRedIs250OrMore": 0.47,
+       "greenOverRed": 0.659
+      }
+     },
+     "skin_no_normal_picture_no_roughness_picture_roughness_072": {
+      "stillSha256": "c9d2c9dd17edad8ea514be3a6208074bd6a11795ae1c32f172d1683343398c31",
+      "band": {
+       "meanColour": [
+        255.0,
+        198.2,
+        175.2
+       ],
+       "lum": 208.6,
+       "partWhoseRedIs255": 0.99,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.777
+      },
+      "body": {
+       "meanColour": [
+        240.1,
+        158.2,
+        128.6
+       ],
+       "lum": 173.4,
+       "partWhoseRedIs255": 0.423,
+       "partWhoseRedIs250OrMore": 0.47,
+       "greenOverRed": 0.659
+      }
+     },
+     "skin_no_roughness_picture_roughness_072": {
+      "stillSha256": "8ec9b23625285c0f59e2c551e8d5215def9b4ac55107273d686fbd05497ce4c8",
+      "band": {
+       "meanColour": [
+        255.0,
+        203.9,
+        182.6
+       ],
+       "lum": 213.2,
+       "partWhoseRedIs255": 1.0,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.8
+      },
+      "body": {
+       "meanColour": [
+        241.1,
+        158.7,
+        128.9
+       ],
+       "lum": 174.0,
+       "partWhoseRedIs255": 0.436,
+       "partWhoseRedIs250OrMore": 0.493,
+       "greenOverRed": 0.658
+      }
+     },
+     "skin_no_roughness_picture_roughness_1": {
+      "stillSha256": "4e5f5fe747653e1fceebabaf1b66f14ef7451421092ea4f0f72a39fe9c590a97",
+      "band": {
+       "meanColour": [
+        255.0,
+        203.6,
+        182.1
+       ],
+       "lum": 213.0,
+       "partWhoseRedIs255": 1.0,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.798
+      },
+      "body": {
+       "meanColour": [
+        241.0,
+        158.6,
+        128.7
+       ],
+       "lum": 173.9,
+       "partWhoseRedIs255": 0.436,
+       "partWhoseRedIs250OrMore": 0.493,
+       "greenOverRed": 0.658
+      }
+     }
+    }
+   }
+  },
+  "film": {
+   "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "head": "donnie-head.film.glb",
+   "rest": {
+    "still": "film.rest.png",
+    "stillSha256": "28e3609a6cc13123b737f8398472ffa7e712d267e5d6316f899bc50bdb032eb9",
+    "face": {
+     "name": "rest, the look held on the place given",
+     "shapes": {}
+    },
+    "bandPx": 308,
+    "bodyPx": 1236,
+    "theHeadsOwnPaintOnTheBand": {
+     "meanColour": [
+      209.7,
+      106.9,
+      108.3
+     ],
+     "lum": 128.8,
+     "greenOverRed": 0.51
+    },
+    "bandLeansUpDeg": {
+     "mean": 36.7,
+     "least": 21.5,
+     "most": 52.1
+    },
+    "lightsAsThePageHadThem": [
+     {
+      "name": "world.light.man-top-sal",
+      "kind": "SpotLight",
+      "strength": 6.2,
+      "castsShadow": true
+     },
+     {
+      "name": "world.light.man-fill-sal",
+      "kind": "SpotLight",
+      "strength": 1.88,
+      "castsShadow": false
+     },
+     {
+      "name": "world.light.man-top-vince",
+      "kind": "SpotLight",
+      "strength": 6.2,
+      "castsShadow": true
+     },
+     {
+      "name": "world.light.man-fill-vince",
+      "kind": "SpotLight",
+      "strength": 1.88,
+      "castsShadow": false
+     },
+     {
+      "name": "world.light.man-top-donnie",
+      "kind": "SpotLight",
+      "strength": 6.2,
+      "castsShadow": true
+     },
+     {
+      "name": "world.light.man-fill-donnie",
+      "kind": "SpotLight",
+      "strength": 1.88,
+      "castsShadow": false
+     },
+     {
+      "name": "world.light.lamp",
+      "kind": "SpotLight",
+      "strength": 4.1074,
+      "castsShadow": true
+     },
+     {
+      "name": "world.light.neon",
+      "kind": "PointLight",
+      "strength": 11.94,
+      "castsShadow": false
+     },
+     {
+      "name": "world.light.fill",
+      "kind": "HemisphereLight",
+      "strength": 1.5,
+      "castsShadow": false
+     },
+     {
+      "name": "world.light.lamp-bounce",
+      "kind": "HemisphereLight",
+      "strength": 1.176,
+      "castsShadow": false
+     }
+    ],
+    "skinMaterialAsThePageHeldIt": {
+     "mesh": "head",
+     "name": "donnie_clay_face",
+     "kind": "MeshStandardMaterial",
+     "roughness": 0.72,
+     "metalness": 0,
+     "hasColourPicture": true,
+     "hasNormalPicture": true,
+     "normalScale": [
+      1,
+      -1
+     ],
+     "hasRoughnessPicture": false,
+     "hasMetalnessPicture": false,
+     "hasLightPicture": false,
+     "hasAoPicture": false,
+     "envMapIntensity": 1,
+     "hasEnvMap": false,
+     "sceneHasEnvironment": false,
+     "colour": "#ffffff",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "specularIntensity": null,
+     "sheen": null,
+     "clearcoat": null,
+     "side": 0,
+     "hasOnBeforeCompile": true,
+     "toneMapped": true
+    },
+    "shadowFlagsOfTheHeadsDraws": {
+     "eyeball_L": {
+      "castShadow": true,
+      "receiveShadow": true
+     },
+     "eyeball_R": {
+      "castShadow": true,
+      "receiveShadow": true
+     },
+     "hair": {
+      "castShadow": true,
+      "receiveShadow": true
+     },
+     "head": {
+      "castShadow": true,
+      "receiveShadow": true
+     },
+     "gums": {
+      "castShadow": true,
+      "receiveShadow": true
+     },
+     "teeth_lower": {
+      "castShadow": true,
+      "receiveShadow": true
+     },
+     "teeth_upper": {
+      "castShadow": true,
+      "receiveShadow": true
+     }
+    },
+    "stills": {
+     "asis": {
+      "stillSha256": "28e3609a6cc13123b737f8398472ffa7e712d267e5d6316f899bc50bdb032eb9",
+      "band": {
+       "meanColour": [
+        254.7,
+        182.5,
+        157.2
+       ],
+       "lum": 196.0,
+       "partWhoseRedIs255": 0.893,
+       "partWhoseRedIs250OrMore": 0.994,
+       "greenOverRed": 0.717
+      },
+      "body": {
+       "meanColour": [
+        225.5,
+        132.8,
+        103.3
+       ],
+       "lum": 150.4,
+       "partWhoseRedIs255": 0.161,
+       "partWhoseRedIs250OrMore": 0.239,
+       "greenOverRed": 0.589
+      }
+     },
+     "asis_again": {
+      "stillSha256": "28e3609a6cc13123b737f8398472ffa7e712d267e5d6316f899bc50bdb032eb9",
+      "band": {
+       "meanColour": [
+        254.7,
+        182.5,
+        157.2
+       ],
+       "lum": 196.0,
+       "partWhoseRedIs255": 0.893,
+       "partWhoseRedIs250OrMore": 0.994,
+       "greenOverRed": 0.717
+      },
+      "body": {
+       "meanColour": [
+        225.5,
+        132.8,
+        103.3
+       ],
+       "lum": 150.4,
+       "partWhoseRedIs255": 0.161,
+       "partWhoseRedIs250OrMore": 0.239,
+       "greenOverRed": 0.589
+      }
+     },
+     "no_fill": {
+      "stillSha256": "0cf9e14895f0a05b90e8b9c258d932ec89f3309cf6a4986c34b1d76a9cd4f400",
+      "band": {
+       "meanColour": [
+        254.3,
+        180.0,
+        154.3
+       ],
+       "lum": 193.9,
+       "partWhoseRedIs255": 0.779,
+       "partWhoseRedIs250OrMore": 0.955,
+       "greenOverRed": 0.708
+      },
+      "body": {
+       "meanColour": [
+        221.4,
+        128.3,
+        99.3
+       ],
+       "lum": 146.0,
+       "partWhoseRedIs255": 0.125,
+       "partWhoseRedIs250OrMore": 0.206,
+       "greenOverRed": 0.579
+      }
+     },
+     "no_lamp": {
+      "stillSha256": "28e3609a6cc13123b737f8398472ffa7e712d267e5d6316f899bc50bdb032eb9",
+      "band": {
+       "meanColour": [
+        254.7,
+        182.5,
+        157.2
+       ],
+       "lum": 196.0,
+       "partWhoseRedIs255": 0.893,
+       "partWhoseRedIs250OrMore": 0.994,
+       "greenOverRed": 0.717
+      },
+      "body": {
+       "meanColour": [
+        225.5,
+        132.8,
+        103.3
+       ],
+       "lum": 150.4,
+       "partWhoseRedIs255": 0.161,
+       "partWhoseRedIs250OrMore": 0.239,
+       "greenOverRed": 0.589
+      }
+     },
+     "no_lamp_bounce": {
+      "stillSha256": "4bb11a6571c0740c4680f3ef53f224245a69fc634877d0c6363dd704a080c3d1",
+      "band": {
+       "meanColour": [
+        249.4,
+        164.3,
+        137.6
+       ],
+       "lum": 180.5,
+       "partWhoseRedIs255": 0.539,
+       "partWhoseRedIs250OrMore": 0.604,
+       "greenOverRed": 0.659
+      },
+      "body": {
+       "meanColour": [
+        196.9,
+        102.8,
+        77.4
+       ],
+       "lum": 121.0,
+       "partWhoseRedIs255": 0.043,
+       "partWhoseRedIs250OrMore": 0.087,
+       "greenOverRed": 0.522
+      }
+     },
+     "no_light_at_all": {
+      "stillSha256": "f49e04b6a31ffd44900190545bb8075309cb6c013b55a46e507a801536f86c5d",
+      "band": {
+       "meanColour": [
+        23.0,
+        5.4,
+        3.6
+       ],
+       "lum": 9.0,
+       "partWhoseRedIs255": 0.0,
+       "partWhoseRedIs250OrMore": 0.0,
+       "greenOverRed": 0.236
+      },
+      "body": {
+       "meanColour": [
+        108.8,
+        40.8,
+        28.1
+       ],
+       "lum": 54.3,
+       "partWhoseRedIs255": 0.0,
+       "partWhoseRedIs250OrMore": 0.0,
+       "greenOverRed": 0.375
+      }
+     },
+     "no_man_fill_donnie": {
+      "stillSha256": "89ccffa42458141abc76e197b4bafb3f5565527f15a2137d966bd9dd884069dd",
+      "band": {
+       "meanColour": [
+        254.5,
+        181.0,
+        155.4
+       ],
+       "lum": 194.8,
+       "partWhoseRedIs255": 0.838,
+       "partWhoseRedIs250OrMore": 0.987,
+       "greenOverRed": 0.711
+      },
+      "body": {
+       "meanColour": [
+        216.2,
+        123.2,
+        95.0
+       ],
+       "lum": 140.9,
+       "partWhoseRedIs255": 0.125,
+       "partWhoseRedIs250OrMore": 0.208,
+       "greenOverRed": 0.57
+      }
+     },
+     "no_man_fill_sal": {
+      "stillSha256": "28e3609a6cc13123b737f8398472ffa7e712d267e5d6316f899bc50bdb032eb9",
+      "band": {
+       "meanColour": [
+        254.7,
+        182.5,
+        157.2
+       ],
+       "lum": 196.0,
+       "partWhoseRedIs255": 0.893,
+       "partWhoseRedIs250OrMore": 0.994,
+       "greenOverRed": 0.717
+      },
+      "body": {
+       "meanColour": [
+        225.5,
+        132.8,
+        103.3
+       ],
+       "lum": 150.4,
+       "partWhoseRedIs255": 0.161,
+       "partWhoseRedIs250OrMore": 0.239,
+       "greenOverRed": 0.589
+      }
+     },
+     "no_man_fill_vince": {
+      "stillSha256": "28e3609a6cc13123b737f8398472ffa7e712d267e5d6316f899bc50bdb032eb9",
+      "band": {
+       "meanColour": [
+        254.7,
+        182.5,
+        157.2
+       ],
+       "lum": 196.0,
+       "partWhoseRedIs255": 0.893,
+       "partWhoseRedIs250OrMore": 0.994,
+       "greenOverRed": 0.717
+      },
+      "body": {
+       "meanColour": [
+        225.5,
+        132.8,
+        103.3
+       ],
+       "lum": 150.4,
+       "partWhoseRedIs255": 0.161,
+       "partWhoseRedIs250OrMore": 0.239,
+       "greenOverRed": 0.589
+      }
+     },
+     "no_man_top_donnie": {
+      "stillSha256": "1bed539363844e9407a299e08855c576e331c02bded4683d722dcc58efd63c74",
+      "band": {
+       "meanColour": [
+        214.4,
+        101.7,
+        77.9
+       ],
+       "lum": 123.9,
+       "partWhoseRedIs255": 0.0,
+       "partWhoseRedIs250OrMore": 0.0,
+       "greenOverRed": 0.474
+      },
+      "body": {
+       "meanColour": [
+        212.3,
+        111.4,
+        82.9
+       ],
+       "lum": 130.8,
+       "partWhoseRedIs255": 0.0,
+       "partWhoseRedIs250OrMore": 0.0,
+       "greenOverRed": 0.525
+      }
+     },
+     "no_man_top_sal": {
+      "stillSha256": "28e3609a6cc13123b737f8398472ffa7e712d267e5d6316f899bc50bdb032eb9",
+      "band": {
+       "meanColour": [
+        254.7,
+        182.5,
+        157.2
+       ],
+       "lum": 196.0,
+       "partWhoseRedIs255": 0.893,
+       "partWhoseRedIs250OrMore": 0.994,
+       "greenOverRed": 0.717
+      },
+      "body": {
+       "meanColour": [
+        225.5,
+        132.8,
+        103.3
+       ],
+       "lum": 150.4,
+       "partWhoseRedIs255": 0.161,
+       "partWhoseRedIs250OrMore": 0.239,
+       "greenOverRed": 0.589
+      }
+     },
+     "no_man_top_vince": {
+      "stillSha256": "28e3609a6cc13123b737f8398472ffa7e712d267e5d6316f899bc50bdb032eb9",
+      "band": {
+       "meanColour": [
+        254.7,
+        182.5,
+        157.2
+       ],
+       "lum": 196.0,
+       "partWhoseRedIs255": 0.893,
+       "partWhoseRedIs250OrMore": 0.994,
+       "greenOverRed": 0.717
+      },
+      "body": {
+       "meanColour": [
+        225.5,
+        132.8,
+        103.3
+       ],
+       "lum": 150.4,
+       "partWhoseRedIs255": 0.161,
+       "partWhoseRedIs250OrMore": 0.239,
+       "greenOverRed": 0.589
+      }
+     },
+     "no_neon": {
+      "stillSha256": "1530294d117c2dcfa3f2319bf28abf7f553dff1b47ac35648204f3e932a87726",
+      "band": {
+       "meanColour": [
+        254.7,
+        182.5,
+        157.2
+       ],
+       "lum": 196.0,
+       "partWhoseRedIs255": 0.893,
+       "partWhoseRedIs250OrMore": 0.994,
+       "greenOverRed": 0.717
+      },
+      "body": {
+       "meanColour": [
+        225.5,
+        132.8,
+        103.3
+       ],
+       "lum": 150.4,
+       "partWhoseRedIs255": 0.161,
+       "partWhoseRedIs250OrMore": 0.239,
+       "greenOverRed": 0.589
+      }
+     },
+     "no_shadows": {
+      "stillSha256": "3a25214c896c36193429168c4f40caccf06ecddd3b66d5a4f174208a36ae1a84",
+      "band": {
+       "meanColour": [
+        255.0,
+        197.0,
+        174.1
+       ],
+       "lum": 207.7,
+       "partWhoseRedIs255": 1.0,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.773
+      },
+      "body": {
+       "meanColour": [
+        226.6,
+        135.3,
+        105.8
+       ],
+       "lum": 152.6,
+       "partWhoseRedIs255": 0.212,
+       "partWhoseRedIs250OrMore": 0.311,
+       "greenOverRed": 0.597
+      }
+     },
+     "skin_no_normal_picture": {
+      "stillSha256": "3e5469569525b1cc35e98db21cc184be3a78c5e9d049ef6338008220ab054266",
+      "band": {
+       "meanColour": [
+        254.2,
+        179.0,
+        153.1
+       ],
+       "lum": 193.1,
+       "partWhoseRedIs255": 0.789,
+       "partWhoseRedIs250OrMore": 0.942,
+       "greenOverRed": 0.704
+      },
+      "body": {
+       "meanColour": [
+        224.0,
+        130.5,
+        101.0
+       ],
+       "lum": 148.2,
+       "partWhoseRedIs255": 0.136,
+       "partWhoseRedIs250OrMore": 0.2,
+       "greenOverRed": 0.582
+      }
+     },
+     "skin_no_normal_picture_no_roughness_picture_roughness_072": {
+      "stillSha256": "3e5469569525b1cc35e98db21cc184be3a78c5e9d049ef6338008220ab054266",
+      "band": {
+       "meanColour": [
+        254.2,
+        179.0,
+        153.1
+       ],
+       "lum": 193.1,
+       "partWhoseRedIs255": 0.789,
+       "partWhoseRedIs250OrMore": 0.942,
+       "greenOverRed": 0.704
+      },
+      "body": {
+       "meanColour": [
+        224.0,
+        130.5,
+        101.0
+       ],
+       "lum": 148.2,
+       "partWhoseRedIs255": 0.136,
+       "partWhoseRedIs250OrMore": 0.2,
+       "greenOverRed": 0.582
+      }
+     },
+     "skin_no_roughness_picture_roughness_072": {
+      "stillSha256": "28e3609a6cc13123b737f8398472ffa7e712d267e5d6316f899bc50bdb032eb9",
+      "band": {
+       "meanColour": [
+        254.7,
+        182.5,
+        157.2
+       ],
+       "lum": 196.0,
+       "partWhoseRedIs255": 0.893,
+       "partWhoseRedIs250OrMore": 0.994,
+       "greenOverRed": 0.717
+      },
+      "body": {
+       "meanColour": [
+        225.5,
+        132.8,
+        103.3
+       ],
+       "lum": 150.4,
+       "partWhoseRedIs255": 0.161,
+       "partWhoseRedIs250OrMore": 0.239,
+       "greenOverRed": 0.589
+      }
+     },
+     "skin_no_roughness_picture_roughness_1": {
+      "stillSha256": "c72de8b9db38c9d120fd9258d34d91a1d6faea6b04ad39ed26111a431b67584d",
+      "band": {
+       "meanColour": [
+        254.7,
+        182.4,
+        157.0
+       ],
+       "lum": 196.0,
+       "partWhoseRedIs255": 0.893,
+       "partWhoseRedIs250OrMore": 0.994,
+       "greenOverRed": 0.716
+      },
+      "body": {
+       "meanColour": [
+        225.5,
+        132.7,
+        103.2
+       ],
+       "lum": 150.3,
+       "partWhoseRedIs255": 0.161,
+       "partWhoseRedIs250OrMore": 0.239,
+       "greenOverRed": 0.589
+      }
+     }
+    }
+   },
+   "laugh": {
+    "still": "film.laugh.png",
+    "stillSha256": "9e518fae878442b180ac714f1aad842cd98dcfda6c360d3f29c406ef62f93781",
+    "face": {
+     "name": "laughPeakA62f",
+     "shapes": {
+      "jawOpen": 0.6,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 0.25,
+      "mouthUpperUpRight": 0.25,
+      "browOuterUpLeft": 0.34,
+      "browOuterUpRight": 0.38,
+      "browInnerUp": 0.36
+     },
+     "shapesSetOnHowManyMeshes": {
+      "jawOpen": 3,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 1,
+      "mouthUpperUpRight": 1,
+      "browInnerUp": 1,
+      "browOuterUpLeft": 1,
+      "browOuterUpRight": 1,
+      "cheekSquintLeft": 1,
+      "cheekSquintRight": 1
+     },
+     "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+    },
+    "bandPx": 308,
+    "bodyPx": 1323,
+    "theHeadsOwnPaintOnTheBand": {
+     "meanColour": [
+      209.2,
+      106.3,
+      107.5
+     ],
+     "lum": 128.3,
+     "greenOverRed": 0.508
+    },
+    "bandLeansUpDeg": {
+     "mean": 10.0,
+     "least": -32.4,
+     "most": 24.6
+    },
+    "lightsAsThePageHadThem": [
+     {
+      "name": "world.light.man-top-sal",
+      "kind": "SpotLight",
+      "strength": 6.2,
+      "castsShadow": true
+     },
+     {
+      "name": "world.light.man-fill-sal",
+      "kind": "SpotLight",
+      "strength": 1.88,
+      "castsShadow": false
+     },
+     {
+      "name": "world.light.man-top-vince",
+      "kind": "SpotLight",
+      "strength": 6.2,
+      "castsShadow": true
+     },
+     {
+      "name": "world.light.man-fill-vince",
+      "kind": "SpotLight",
+      "strength": 1.88,
+      "castsShadow": false
+     },
+     {
+      "name": "world.light.man-top-donnie",
+      "kind": "SpotLight",
+      "strength": 6.2,
+      "castsShadow": true
+     },
+     {
+      "name": "world.light.man-fill-donnie",
+      "kind": "SpotLight",
+      "strength": 1.88,
+      "castsShadow": false
+     },
+     {
+      "name": "world.light.lamp",
+      "kind": "SpotLight",
+      "strength": 4.1074,
+      "castsShadow": true
+     },
+     {
+      "name": "world.light.neon",
+      "kind": "PointLight",
+      "strength": 11.94,
+      "castsShadow": false
+     },
+     {
+      "name": "world.light.fill",
+      "kind": "HemisphereLight",
+      "strength": 1.5,
+      "castsShadow": false
+     },
+     {
+      "name": "world.light.lamp-bounce",
+      "kind": "HemisphereLight",
+      "strength": 1.176,
+      "castsShadow": false
+     }
+    ],
+    "skinMaterialAsThePageHeldIt": {
+     "mesh": "head",
+     "name": "donnie_clay_face",
+     "kind": "MeshStandardMaterial",
+     "roughness": 0.72,
+     "metalness": 0,
+     "hasColourPicture": true,
+     "hasNormalPicture": true,
+     "normalScale": [
+      1,
+      -1
+     ],
+     "hasRoughnessPicture": false,
+     "hasMetalnessPicture": false,
+     "hasLightPicture": false,
+     "hasAoPicture": false,
+     "envMapIntensity": 1,
+     "hasEnvMap": false,
+     "sceneHasEnvironment": false,
+     "colour": "#ffffff",
+     "emissive": "#000000",
+     "emissiveIntensity": 1,
+     "specularIntensity": null,
+     "sheen": null,
+     "clearcoat": null,
+     "side": 0,
+     "hasOnBeforeCompile": true,
+     "toneMapped": true
+    },
+    "shadowFlagsOfTheHeadsDraws": {
+     "eyeball_L": {
+      "castShadow": true,
+      "receiveShadow": true
+     },
+     "eyeball_R": {
+      "castShadow": true,
+      "receiveShadow": true
+     },
+     "hair": {
+      "castShadow": true,
+      "receiveShadow": true
+     },
+     "head": {
+      "castShadow": true,
+      "receiveShadow": true
+     },
+     "gums": {
+      "castShadow": true,
+      "receiveShadow": true
+     },
+     "teeth_lower": {
+      "castShadow": true,
+      "receiveShadow": true
+     },
+     "teeth_upper": {
+      "castShadow": true,
+      "receiveShadow": true
+     }
+    },
+    "stills": {
+     "asis": {
+      "stillSha256": "9e518fae878442b180ac714f1aad842cd98dcfda6c360d3f29c406ef62f93781",
+      "band": {
+       "meanColour": [
+        254.8,
+        176.4,
+        149.2
+       ],
+       "lum": 191.1,
+       "partWhoseRedIs255": 0.948,
+       "partWhoseRedIs250OrMore": 0.984,
+       "greenOverRed": 0.692
+      },
+      "body": {
+       "meanColour": [
+        237.0,
+        146.5,
+        115.6
+       ],
+       "lum": 163.5,
+       "partWhoseRedIs255": 0.161,
+       "partWhoseRedIs250OrMore": 0.275,
+       "greenOverRed": 0.618
+      }
+     },
+     "asis_again": {
+      "stillSha256": "9e518fae878442b180ac714f1aad842cd98dcfda6c360d3f29c406ef62f93781",
+      "band": {
+       "meanColour": [
+        254.8,
+        176.4,
+        149.2
+       ],
+       "lum": 191.1,
+       "partWhoseRedIs255": 0.948,
+       "partWhoseRedIs250OrMore": 0.984,
+       "greenOverRed": 0.692
+      },
+      "body": {
+       "meanColour": [
+        237.0,
+        146.5,
+        115.6
+       ],
+       "lum": 163.5,
+       "partWhoseRedIs255": 0.161,
+       "partWhoseRedIs250OrMore": 0.275,
+       "greenOverRed": 0.618
+      }
+     },
+     "no_fill": {
+      "stillSha256": "ab735e71077b1a06d5c3b0fd994b6ba3ab925e66a18d16e70de871ef939bd9a3",
+      "band": {
+       "meanColour": [
+        254.7,
+        173.5,
+        146.0
+       ],
+       "lum": 188.8,
+       "partWhoseRedIs255": 0.893,
+       "partWhoseRedIs250OrMore": 0.984,
+       "greenOverRed": 0.681
+      },
+      "body": {
+       "meanColour": [
+        234.3,
+        142.8,
+        112.1
+       ],
+       "lum": 160.0,
+       "partWhoseRedIs255": 0.137,
+       "partWhoseRedIs250OrMore": 0.22,
+       "greenOverRed": 0.609
+      }
+     },
+     "no_lamp": {
+      "stillSha256": "9e518fae878442b180ac714f1aad842cd98dcfda6c360d3f29c406ef62f93781",
+      "band": {
+       "meanColour": [
+        254.8,
+        176.4,
+        149.2
+       ],
+       "lum": 191.1,
+       "partWhoseRedIs255": 0.948,
+       "partWhoseRedIs250OrMore": 0.984,
+       "greenOverRed": 0.692
+      },
+      "body": {
+       "meanColour": [
+        237.0,
+        146.5,
+        115.6
+       ],
+       "lum": 163.5,
+       "partWhoseRedIs255": 0.161,
+       "partWhoseRedIs250OrMore": 0.275,
+       "greenOverRed": 0.618
+      }
+     },
+     "no_lamp_bounce": {
+      "stillSha256": "69df9ea08d09d74dd4cf0e2d0d0c47c301413aa86b2bfe8e1f6b04dee6be5dd1",
+      "band": {
+       "meanColour": [
+        250.1,
+        155.8,
+        127.3
+       ],
+       "lum": 173.8,
+       "partWhoseRedIs255": 0.201,
+       "partWhoseRedIs250OrMore": 0.659,
+       "greenOverRed": 0.623
+      },
+      "body": {
+       "meanColour": [
+        218.6,
+        121.8,
+        93.0
+       ],
+       "lum": 140.3,
+       "partWhoseRedIs255": 0.088,
+       "partWhoseRedIs250OrMore": 0.121,
+       "greenOverRed": 0.557
+      }
+     },
+     "no_light_at_all": {
+      "stillSha256": "075db1b46427bc562d4ce6295f46b181258cf7b4a6a26afe965c7d45b7dd2168",
+      "band": {
+       "meanColour": [
+        31.9,
+        7.8,
+        5.3
+       ],
+       "lum": 12.7,
+       "partWhoseRedIs255": 0.0,
+       "partWhoseRedIs250OrMore": 0.0,
+       "greenOverRed": 0.245
+      },
+      "body": {
+       "meanColour": [
+        117.1,
+        43.8,
+        30.4
+       ],
+       "lum": 58.4,
+       "partWhoseRedIs255": 0.0,
+       "partWhoseRedIs250OrMore": 0.0,
+       "greenOverRed": 0.374
+      }
+     },
+     "no_man_fill_donnie": {
+      "stillSha256": "b4dc5608c36c36ee7f4b0647caba576b73432ad170d142f3d87eac389339ee80",
+      "band": {
+       "meanColour": [
+        253.5,
+        166.0,
+        137.9
+       ],
+       "lum": 182.6,
+       "partWhoseRedIs255": 0.672,
+       "partWhoseRedIs250OrMore": 0.903,
+       "greenOverRed": 0.655
+      },
+      "body": {
+       "meanColour": [
+        215.2,
+        120.0,
+        91.8
+       ],
+       "lum": 138.2,
+       "partWhoseRedIs255": 0.089,
+       "partWhoseRedIs250OrMore": 0.119,
+       "greenOverRed": 0.558
+      }
+     },
+     "no_man_fill_sal": {
+      "stillSha256": "9e518fae878442b180ac714f1aad842cd98dcfda6c360d3f29c406ef62f93781",
+      "band": {
+       "meanColour": [
+        254.8,
+        176.4,
+        149.2
+       ],
+       "lum": 191.1,
+       "partWhoseRedIs255": 0.948,
+       "partWhoseRedIs250OrMore": 0.984,
+       "greenOverRed": 0.692
+      },
+      "body": {
+       "meanColour": [
+        237.0,
+        146.5,
+        115.6
+       ],
+       "lum": 163.5,
+       "partWhoseRedIs255": 0.161,
+       "partWhoseRedIs250OrMore": 0.275,
+       "greenOverRed": 0.618
+      }
+     },
+     "no_man_fill_vince": {
+      "stillSha256": "9e518fae878442b180ac714f1aad842cd98dcfda6c360d3f29c406ef62f93781",
+      "band": {
+       "meanColour": [
+        254.8,
+        176.4,
+        149.2
+       ],
+       "lum": 191.1,
+       "partWhoseRedIs255": 0.948,
+       "partWhoseRedIs250OrMore": 0.984,
+       "greenOverRed": 0.692
+      },
+      "body": {
+       "meanColour": [
+        237.0,
+        146.5,
+        115.6
+       ],
+       "lum": 163.5,
+       "partWhoseRedIs255": 0.161,
+       "partWhoseRedIs250OrMore": 0.275,
+       "greenOverRed": 0.618
+      }
+     },
+     "no_man_top_donnie": {
+      "stillSha256": "9ad7592640c84a14f1a0986217ca42f4367b654f7cb74dfdea6411b6a2d02dc6",
+      "band": {
+       "meanColour": [
+        231.5,
+        121.4,
+        94.6
+       ],
+       "lum": 142.9,
+       "partWhoseRedIs255": 0.0,
+       "partWhoseRedIs250OrMore": 0.0,
+       "greenOverRed": 0.524
+      },
+      "body": {
+       "meanColour": [
+        230.6,
+        132.4,
+        101.4
+       ],
+       "lum": 151.1,
+       "partWhoseRedIs255": 0.0,
+       "partWhoseRedIs250OrMore": 0.0,
+       "greenOverRed": 0.574
+      }
+     },
+     "no_man_top_sal": {
+      "stillSha256": "9e518fae878442b180ac714f1aad842cd98dcfda6c360d3f29c406ef62f93781",
+      "band": {
+       "meanColour": [
+        254.8,
+        176.4,
+        149.2
+       ],
+       "lum": 191.1,
+       "partWhoseRedIs255": 0.948,
+       "partWhoseRedIs250OrMore": 0.984,
+       "greenOverRed": 0.692
+      },
+      "body": {
+       "meanColour": [
+        237.0,
+        146.5,
+        115.6
+       ],
+       "lum": 163.5,
+       "partWhoseRedIs255": 0.161,
+       "partWhoseRedIs250OrMore": 0.275,
+       "greenOverRed": 0.618
+      }
+     },
+     "no_man_top_vince": {
+      "stillSha256": "9e518fae878442b180ac714f1aad842cd98dcfda6c360d3f29c406ef62f93781",
+      "band": {
+       "meanColour": [
+        254.8,
+        176.4,
+        149.2
+       ],
+       "lum": 191.1,
+       "partWhoseRedIs255": 0.948,
+       "partWhoseRedIs250OrMore": 0.984,
+       "greenOverRed": 0.692
+      },
+      "body": {
+       "meanColour": [
+        237.0,
+        146.5,
+        115.6
+       ],
+       "lum": 163.5,
+       "partWhoseRedIs255": 0.161,
+       "partWhoseRedIs250OrMore": 0.275,
+       "greenOverRed": 0.618
+      }
+     },
+     "no_neon": {
+      "stillSha256": "ab42e7128f6daab2d865311dd3c65dacecf6e8acfcf3aae6860093cb35b225ce",
+      "band": {
+       "meanColour": [
+        254.8,
+        176.4,
+        149.2
+       ],
+       "lum": 191.1,
+       "partWhoseRedIs255": 0.948,
+       "partWhoseRedIs250OrMore": 0.984,
+       "greenOverRed": 0.692
+      },
+      "body": {
+       "meanColour": [
+        237.0,
+        146.5,
+        115.6
+       ],
+       "lum": 163.5,
+       "partWhoseRedIs255": 0.161,
+       "partWhoseRedIs250OrMore": 0.275,
+       "greenOverRed": 0.618
+      }
+     },
+     "no_shadows": {
+      "stillSha256": "a8cca44f53a505a4d69f6ef080c80d92e449bbafaac5124d331934d5167ff183",
+      "band": {
+       "meanColour": [
+        255.0,
+        200.9,
+        178.8
+       ],
+       "lum": 210.8,
+       "partWhoseRedIs255": 1.0,
+       "partWhoseRedIs250OrMore": 1.0,
+       "greenOverRed": 0.788
+      },
+      "body": {
+       "meanColour": [
+        239.0,
+        153.7,
+        123.5
+       ],
+       "lum": 169.6,
+       "partWhoseRedIs255": 0.364,
+       "partWhoseRedIs250OrMore": 0.435,
+       "greenOverRed": 0.643
+      }
+     },
+     "skin_no_normal_picture": {
+      "stillSha256": "d6f557228020d3db103259e5c82edc6111aee0a5e70b40be35aa297bbd7e7d00",
+      "band": {
+       "meanColour": [
+        254.8,
+        172.7,
+        145.0
+       ],
+       "lum": 188.1,
+       "partWhoseRedIs255": 0.971,
+       "partWhoseRedIs250OrMore": 0.984,
+       "greenOverRed": 0.678
+      },
+      "body": {
+       "meanColour": [
+        236.5,
+        145.4,
+        114.4
+       ],
+       "lum": 162.5,
+       "partWhoseRedIs255": 0.148,
+       "partWhoseRedIs250OrMore": 0.275,
+       "greenOverRed": 0.615
+      }
+     },
+     "skin_no_normal_picture_no_roughness_picture_roughness_072": {
+      "stillSha256": "d6f557228020d3db103259e5c82edc6111aee0a5e70b40be35aa297bbd7e7d00",
+      "band": {
+       "meanColour": [
+        254.8,
+        172.7,
+        145.0
+       ],
+       "lum": 188.1,
+       "partWhoseRedIs255": 0.971,
+       "partWhoseRedIs250OrMore": 0.984,
+       "greenOverRed": 0.678
+      },
+      "body": {
+       "meanColour": [
+        236.5,
+        145.4,
+        114.4
+       ],
+       "lum": 162.5,
+       "partWhoseRedIs255": 0.148,
+       "partWhoseRedIs250OrMore": 0.275,
+       "greenOverRed": 0.615
+      }
+     },
+     "skin_no_roughness_picture_roughness_072": {
+      "stillSha256": "9e518fae878442b180ac714f1aad842cd98dcfda6c360d3f29c406ef62f93781",
+      "band": {
+       "meanColour": [
+        254.8,
+        176.4,
+        149.2
+       ],
+       "lum": 191.1,
+       "partWhoseRedIs255": 0.948,
+       "partWhoseRedIs250OrMore": 0.984,
+       "greenOverRed": 0.692
+      },
+      "body": {
+       "meanColour": [
+        237.0,
+        146.5,
+        115.6
+       ],
+       "lum": 163.5,
+       "partWhoseRedIs255": 0.161,
+       "partWhoseRedIs250OrMore": 0.275,
+       "greenOverRed": 0.618
+      }
+     },
+     "skin_no_roughness_picture_roughness_1": {
+      "stillSha256": "f0feb5c73179c443600539b032735a14f737391a16ef6e515474ffa4443db548",
+      "band": {
+       "meanColour": [
+        254.8,
+        176.2,
+        149.1
+       ],
+       "lum": 191.0,
+       "partWhoseRedIs255": 0.948,
+       "partWhoseRedIs250OrMore": 0.984,
+       "greenOverRed": 0.692
+      },
+      "body": {
+       "meanColour": [
+        236.9,
+        146.4,
+        115.5
+       ],
+       "lum": 163.4,
+       "partWhoseRedIs255": 0.161,
+       "partWhoseRedIs250OrMore": 0.275,
+       "greenOverRed": 0.618
+      }
+     }
+    }
+   }
+  }
+ }
+}
