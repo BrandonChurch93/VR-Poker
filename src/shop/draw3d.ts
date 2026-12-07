@@ -63,6 +63,50 @@ export {
  * level: none where it lies on the felt, none with the lamp out. Raised from 0.16 until the film tier's unlit tab
  * read 4.5 by its core in the eyes' own still: 4.35 at 0.16, 4.57 at 0.18, 4.77 at 0.20 (tests/shop.paper).
  */
+/**
+ * THE THUMB'S SHADE ON THE HELD CARD (the lead's B2014, 3 and B2068, 3): a soft shade on the card's ground beside
+ * the thumb of the hand that holds it, made in the card's own material and there only while the card is in the
+ * grip. Metres on the printed face, x from the card's left edge, y up from its foot, for the left hand (mirrored
+ * across the card for the right). The thumb is a round-ended bar from `a` to `b`, `radiusM` thick (read from the
+ * drawn skin's outline in the rough read-lens still; the hands' builder's joints put it at the same place across
+ * within 1 mm).
+ *
+ * IT HAS A DIRECTION. The shade is the bar moved `throwM` across the face, away from the lamp, `strength` inside
+ * it and falling to nothing `softM` outside it. Where the lamp stands, seen from the held card: `lampDeg` to the
+ * right of straight up the page (11.9 degrees for the left hand, and 16.0 degrees behind the face's own plane;
+ * MEASURED from the room's lamp at rest, its bulb at 0, 1.61, 0, and the card's pose in the preset shop.card.held
+ * 120 ticks after the grip; held in tests/shop.thumbshade.test.ts). So the shade lies down the page and a little
+ * to the left of the thumb, as the dark under a tile's picture does, and none of it past the thumb's tip.
+ * `strength` 0 turns it off; VITE_SHOP_THUMB_SHADE=0 at the build draws the still without it, for a proof's pair.
+ */
+export const CARD_THUMB_SHADE = {
+  strength: Number((import.meta as { env?: Record<string, string | undefined> }).env?.VITE_SHOP_THUMB_SHADE ?? 0.25),
+  softM: 0.008,
+  a: [0.0604, -0.012] as const,
+  b: [0.0612, 0.0118] as const,
+  radiusM: 0.0105,
+  lampDeg: 11.9,
+  throwM: 0.02,
+};
+/** How far, and which way across the face (x to the right, y up the page), the shade is thrown: away from the lamp. Left hand. */
+export const cardThumbShadeThrow = (): [number, number] => {
+  const a = (CARD_THUMB_SHADE.lampDeg * Math.PI) / 180;
+  return [-Math.sin(a) * CARD_THUMB_SHADE.throwM, -Math.cos(a) * CARD_THUMB_SHADE.throwM];
+};
+/**
+ * The shade at a point of the printed face, 0 (none) to `strength`: the material's own sum, step for step, for a
+ * row to read (the left hand's; metres from the card's left edge and up from its foot).
+ */
+export const cardThumbShadeAt = (x: number, y: number, shade: { strength: number; softM: number; a: readonly [number, number]; b: readonly [number, number]; radiusM: number } = CARD_THUMB_SHADE, thrown: readonly [number, number] = cardThumbShadeThrow()): number => {
+  const px = x - thrown[0] - shade.a[0];
+  const py = y - thrown[1] - shade.a[1];
+  const bx = shade.b[0] - shade.a[0];
+  const by = shade.b[1] - shade.a[1];
+  const h = Math.min(1, Math.max(0, (px * bx + py * by) / (bx * bx + by * by)));
+  const d = Math.hypot(px - bx * h, py - by * h) - shade.radiusM;
+  const t = Math.min(1, Math.max(0, d / shade.softM));
+  return shade.strength * (1 - t * t * (3 - 2 * t));
+};
 export const CARD_OWN_LIGHT = 0.18;
 /** The heights over the felt, in metres, between which the own light comes up: none at the first, whole at the second. */
 export const CARD_OWN_LIGHT_LIFT = [0.03, 0.2] as const;
@@ -1855,6 +1899,38 @@ export const buildShopScene = (
     polygonOffsetFactor: -1,
     polygonOffsetUnits: -1,
   });
+  // The thumb's shade (B2068, 3), in the card's own material: three uniforms, no texture read, no draw call.
+  const cardShade = {
+    uShopThumbSeg: { value: new THREE.Vector4(CARD_THUMB_SHADE.a[0], CARD_THUMB_SHADE.a[1], CARD_THUMB_SHADE.b[0], CARD_THUMB_SHADE.b[1]) },
+    uShopThumb: { value: new THREE.Vector3(CARD_THUMB_SHADE.radiusM, CARD_THUMB_SHADE.softM, 0) },
+    uShopThrow: { value: new THREE.Vector2(...cardThumbShadeThrow()) },
+  };
+  if (tex && CARD_THUMB_SHADE.strength > 0) {
+    cardFaceMat.onBeforeCompile = (shader) => {
+      Object.assign(shader.uniforms, cardShade);
+      shader.fragmentShader = shader.fragmentShader
+        .replace(
+          "#include <common>",
+          "#include <common>\nuniform vec4 uShopThumbSeg;\nuniform vec3 uShopThumb;\nuniform vec2 uShopThrow;",
+        )
+        .replace(
+          "#include <map_fragment>",
+          `#include <map_fragment>
+  float shopShade = 1.0;
+  if (uShopThumb.z > 0.0) {
+    vec2 q = vec2(vMapUv.x * ${CARD_WIDTH_M.toFixed(4)}, vMapUv.y * ${CARD_HEIGHT_M.toFixed(4)}) - uShopThrow;
+    vec2 pa = q - uShopThumbSeg.xy;
+    vec2 ba = uShopThumbSeg.zw - uShopThumbSeg.xy;
+    float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
+    float d = length(pa - ba * h) - uShopThumb.x;
+    shopShade = 1.0 - uShopThumb.z * (1.0 - smoothstep(0.0, uShopThumb.y, d));
+    diffuseColor.rgb *= shopShade;
+  }`,
+        )
+        .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\n  totalEmissiveRadiance *= shopShade;");
+    };
+    cardFaceMat.customProgramCacheKey = () => "shop.card.thumb-shade";
+  }
 
   // Card mesh: one shape, one material, one picture, so one draw. The top face (+Y) carries the printed menu;
   // the four edges and the back are given one texel of the picture's bare card stock, outside its border,
@@ -2445,6 +2521,15 @@ export const buildShopScene = (
       }
       cardMesh.updateMatrixWorld(true);
       cardFaceMat.emissiveIntensity = cardOwnLight(cardMesh.position.y - TABLE.feltY, world.room.lamp.level);
+      {
+        // The thumb's shade is there only while a hand has the card in its grip; mirrored across the card for the right.
+        const right = inTheGrip && hc.heldBy === "right";
+        const mx = (x: number): number => (right ? CARD_WIDTH_M - x : x);
+        const thrown = cardThumbShadeThrow();
+        cardShade.uShopThumbSeg.value.set(mx(CARD_THUMB_SHADE.a[0]), CARD_THUMB_SHADE.a[1], mx(CARD_THUMB_SHADE.b[0]), CARD_THUMB_SHADE.b[1]);
+        cardShade.uShopThrow.value.set(right ? -thrown[0] : thrown[0], thrown[1]);
+        cardShade.uShopThumb.value.z = inTheGrip ? CARD_THUMB_SHADE.strength : 0;
+      }
     },
     dispose(): void {
       if (disposed) return;
