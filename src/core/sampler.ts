@@ -249,12 +249,17 @@ export class Sampler {
     camera.aspect = this.width / Math.max(1, this.height);
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld(true);
+    // Three.js compileAsync() logs a warning when KHR_parallel_shader_compile is absent (e.g. SwiftShader);
+    // fall back to synchronous compile() there so real GPUs/headsets still compile asynchronously with 0 warnings.
+    const parallel = renderer.extensions.has("KHR_parallel_shader_compile");
     try {
       renderer.setRenderTarget(sampleTarget);
-      await renderer.compileAsync(scene, camera);
+      if (parallel) await renderer.compileAsync(scene, camera);
+      else renderer.compile(scene, camera);
       renderer.setRenderTarget(null);
       this.quad.material = this.gradeMaterial;
-      await renderer.compileAsync(this.quadScene, this.quadCamera);
+      if (parallel) await renderer.compileAsync(this.quadScene, this.quadCamera);
+      else renderer.compile(this.quadScene, this.quadCamera);
     } finally {
       renderer.setRenderTarget(keepTarget);
       renderer.toneMapping = keepTone;

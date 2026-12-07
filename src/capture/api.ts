@@ -470,12 +470,17 @@ export const createStage = (o: StageOptions) => {
   let ready: Promise<boolean> = (o.beforeBuild ? o.beforeBuild() : Promise.resolve()).then(useNeeded).then(() => {
     if (o.mode !== "capture") {
       let before: number | null = null;
+      // Non-blocking WebGL2 fence bounding live non-XR frames to at most 1 in flight (B2523 (3)):
+      // keeps 0 gl.readPixels stalls on real GPUs while preventing unthrottled software rAF loops from
+      // queueing an unbounded backlog in Chromium's GPU process.
+      let liveFence: WebGLSync | null = null;
       // One loop for the page and for a headset session: the renderer calls it from the window's frames, and
       // from the session's own frames (with the session's frame) while a session runs.
       const loop = (ms: number, xrFrame?: unknown) => {
         // M45: while the WebGL context is lost the night holds. No tick is stepped, nothing is drawn, and the
         // frame is not handed to the session; the time that passes is not caught up at the restore.
         if (contextHold.lost() || compiling) {
+          if (contextHold.lost()) liveFence = null;
           before = null;
           return;
         }
@@ -490,6 +495,13 @@ export const createStage = (o: StageOptions) => {
             before = ms;
             return;
           }
+        }
+        const frozenIdle = !!night && !seated && !stepped && !session && !o.continuousIdle;
+        if (frozenIdle && idleDrawn) return;
+        if (!session && !frozenIdle && !o.syncLiveFrames && liveFence) {
+          if (gl.getSyncParameter(liveFence, gl.SYNC_STATUS) === gl.UNSIGNALED) return;
+          gl.deleteSync(liveFence);
+          liveFence = null;
         }
         // Live play follows real time in whole ticks, at most clock.maxCatchUpTicks for one drawn frame.
         if (night) {
@@ -508,8 +520,6 @@ export const createStage = (o: StageOptions) => {
           }
         }
         before = ms;
-        const frozenIdle = !!night && !seated && !stepped && !session && !o.continuousIdle;
-        if (frozenIdle && idleDrawn) return;
         if (session && night) {
           drawHeadset(night.engine.world);
           if (wantStill) {
@@ -521,6 +531,10 @@ export const createStage = (o: StageOptions) => {
         } else {
           draw(currentTick(), view === "eyes" ? null : view, Boolean(o.syncLiveFrames));
           if (frozenIdle) idleDrawn = true;
+          else if (!o.syncLiveFrames) {
+            liveFence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+            if (liveFence) gl.flush();
+          }
         }
         o.onDrawn?.(gameAt(currentTick())?.world ?? null, ms);
       };
@@ -798,6 +812,8 @@ export const createStage = (o: StageOptions) => {
             headsetHands = null;
             renderer.toneMapping = tone.mapping;
             renderer.toneMappingExposure = tone.exposure;
+            // Drain any pending stereo GPU commands before returning to flat-screen rendering or teardown.
+            if (!contextHold.lost()) gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
             // The session's end is the player standing up: the ticks stop (the page is told through onHeadsetEnd).
             api.stand();
             o.onHeadsetEnd?.();
