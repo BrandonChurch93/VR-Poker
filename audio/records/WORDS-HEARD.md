@@ -7,16 +7,19 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 572 cut files heard; 541 pass (32 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 33 not failed and named to listen to first.
+Counts: 575 cut files heard; 542 pass (32 of them by the second hearing only); 1 a fault by both hearings; 7 a line voiced alone that both hear with the same other word; 34 not failed and named to listen to first.
 
-## A fault by both hearings (0)
-
-None.
-
-## A line voiced alone, both hearings hear the same other word: its one remake (kit/11-TALK.md, section 7) (6)
+## A fault by both hearings (1)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
+| `G4.24` | rest9 | W-w-what did I do? I didn't do anything! | What did I do? I didn't do anything! | What did I do? I didn't do anything! | a fault of the take: both hearings hear a word missing |
+
+## A line voiced alone, both hearings hear the same other word: its one remake (kit/11-TALK.md, section 7) (7)
+
+| Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
+| --- | --- | --- | --- | --- | --- |
+| `A6.53` | rest9 | Raise. Sorry, kid. | Race. Sorry, kid. | Race. Sorry, kid. | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
 | `A8.03` | rest9 | Pair for the new guy. | Prepare for the new guy! | Prepare for the new guy. | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
 | `A10.30` | rest9 | Aw, man. | Oh, man. | Oh, man... | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
 | `B5.02` | rest9 | Easy, twenty's the bet. Nobody needs a hero. | Easy. 20's the bet. Nobody needs a hero. | Easy. 20's the bet. Nobody needs a hero. | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
@@ -24,7 +27,7 @@ None.
 | `B9.06` | rest9 | Lou's in Florida now. | Lose in Florida now. | Lose in Florida now. | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
 | `E2.05` | rest9 | After the draw it's two stacks a bet. That's when it hurts. | After the draw, it's two stacks of bet, that's when it hurts. | After the draw, it's two stacks of bet. Heh, that's when it hurts. | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
 
-## Not failed, to listen to first, with what was heard (33)
+## Not failed, to listen to first, with what was heard (34)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -49,6 +52,7 @@ None.
 | `A6.05` | rest9 | Check. | Check. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `A6.12` | rest9 | Bet. | Bet. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `A6.18` | rest9 | Bet. | Bet. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
+| `A6.60` | rest9 | Again. | again. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `A9.03` | rest9 | Nothing. | Nothing. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `A9.07` | rest9 | Pair. | Pear | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `A9.22` | rest9 | Trips. | Trips. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
@@ -71,7 +75,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (541)
+## Passed (542)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -390,6 +394,7 @@ None.
 | `A6.54` | rest9 | Raise! | RAISE! | not needed | passed |
 | `A6.56` | rest9 | I raise. That's right, me! | I raise. That's right, me! | not needed | passed |
 | `A6.58` | rest9 | Again, and that's the cap. | Again, and that's the cap! | not needed | passed |
+| `A6.60` | rest9 | Again. | again. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `A6.63` | rest9 | Raise it again, I'm not scared. I'm a little scared. | Raise it again! I'm not scared. I'm a little scared. | not needed | passed |
 | `A6.64` | rest9 | Fold. | Fold. | not needed | passed |
 | `A6.70` | rest9 | Fold. | Fold. | not needed | passed |

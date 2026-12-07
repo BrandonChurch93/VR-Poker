@@ -50,6 +50,7 @@ import { readWholeEvents, planWholeEvents, countedNote, shortWords } from "./lib
 import { madeAs, proofLine, LINE_PROOF, LINES_SUM_OVER_SCENE, LINE_PRICE_STOP, LINE_NOTE } from "./lib/lines.mjs";
 import { makePlan, guard, nextCall, shopMayOpen, unitState, SHOP_NOT_BEFORE, checksSay, notKept, keptTake, keptFileId, BAD as BAD_CALL } from "./lib/plan.mjs";
 import { timeCuts, alignerThere, ALIGN_SETUP, heldForItsWords, SECOND_WAY } from "./timing.mjs";
+import { shipsByRuledTake } from "./lib/retime.mjs";
 import { joinBeforeOf, joinFlagsByRow } from "./lib/joins.mjs";
 import { writeGate } from "./gate.mjs";
 import { oneWordTwice, ONE_WORD_ONCE, B559, HALVES, restCutOf } from "./halves.mjs";
@@ -60,7 +61,7 @@ import { writeFaceFields } from "./facefields.mjs";
 import { NOWORD9, burstsOf, burstsLine, burstsWords, STOPSTART9, MEASURED_AGAIN, noWordReasons, SCENE_NOWORD9, sceneKeep } from "./lib/noword.mjs";
 import { restNow } from "./restplan.mjs";
 import { NOTE, NOTE_VOICE, NOTE_LAUGH, notePiece, noteGuard, noteMayBuy, noteCharged, marksOfPiece, notePlan, laughPlan, unitOf, VOICE_UNIT, isNoteRow, noteWhy } from "./lib/note.mjs";
-import { shipSound, shipVoice, shipDecodeTest, bandLevelFaults, listLevels, afterBandLines, noPlaceLines, NO_PLACE_ROWS, isBed, PEAK_MARGIN_DB, PEAK_HOLD_NOT, timingFlags, peakFlags, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
+import { shipSound, shipVoice, shipDecodeTest, bandLevelFaults, listLevels, afterBandLines, noPlaceLines, NO_PLACE_ROWS, isBed, PEAK_MARGIN_DB, PEAK_HOLD_NOT, timingFlags, ruledTakeFlags, peakFlags, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
 import { shipMusic, musicPieces, MIX_AGREE_LU } from "./lib/music.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
@@ -2209,7 +2210,9 @@ const cmdShip = () => {
     for (const id of wanted) {
       const scene = sceneOf(id);
       if (!sceneOk.has(scene)) {
-        const ok = unitState(voiceLedger, scene, "voice", 1, E.paidRetries).state === "bought";
+        // The lead's ruling B2143 (2): a row he placed whose two takes both missed the words check ships from the
+        // take he names (a cut written by pipeline/sound/ruledtake.mjs); the ledger's verdict is not rewritten.
+        const ok = unitState(voiceLedger, scene, "voice", 1, E.paidRetries).state === "bought" || (scene === id && shipsByRuledTake(JSON.parse(fs.readFileSync(path.join(P.voiceCuts, `${id}.json`), "utf8"))));
         sceneOk.set(scene, ok);
         m.notShipped = (m.notShipped ?? []).filter((x) => x.row !== scene);
         if (!ok) m.notShipped.push({ row: scene, take: 1, why: `the scene \`${scene}\` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins` });
@@ -2308,7 +2311,8 @@ const cmdShip = () => {
     m.voice = m.voice.map((e) => {
       const r = rowsHeard[e.id];
       const { listenFirst: _old, ...rest } = e;
-      const timed = [...peakFlags(e, config.mix, ctx.sets[0].name), ...timingFlags(e), ...(joins.get(e.id) ?? [])];
+      const cutFile = path.join(P.voiceCuts, `${e.id}.json`);
+      const timed = [...peakFlags(e, config.mix, ctx.sets[0].name), ...timingFlags(e), ...ruledTakeFlags(fs.existsSync(cutFile) ? JSON.parse(fs.readFileSync(cutFile, "utf8")) : null), ...(joins.get(e.id) ?? [])];
       if (!r || !(r.fault || r.remake || r.listenFirst)) return timed.length ? { ...rest, listenFirst: timed } : rest;
       const said = `speech-to-text (STATED by a tool, not a hearing; two hearings): the row "${r.spoken}"; ${r.first.model} heard "${r.first.heard}"${r.second ? `; ${r.second.model} heard "${r.second.heard}"` : ""}: ${r.verdict}`;
       return { ...rest, listenFirst: [`${r.tail ? VOICE_TAIL : r.fault ? VOICE_FAULT : VOICE_HEARD}: ${said}`, ...timed] };

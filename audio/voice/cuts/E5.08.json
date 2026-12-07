@@ -20,278 +20,278 @@
  "characters": [
   {
    "c": " ",
-   "start": 0.607,
-   "end": 0.62
+   "start": 1.263,
+   "end": 1.263
   },
   {
    "c": " ",
-   "start": 1.22,
-   "end": 1.26
+   "start": 1.263,
+   "end": 1.263
   },
   {
    "c": "D",
-   "start": 1.26,
-   "end": 1.3
+   "start": 1.263,
+   "end": 1.323
   },
   {
    "c": "o",
-   "start": 1.3,
-   "end": 1.34
+   "start": 1.323,
+   "end": 1.343
   },
   {
    "c": " ",
-   "start": 1.34,
-   "end": 1.42
+   "start": 1.343,
+   "end": 1.423
   },
   {
    "c": "t",
-   "start": 1.42,
-   "end": 1.447
+   "start": 1.423,
+   "end": 1.484
   },
   {
    "c": "h",
-   "start": 1.447,
-   "end": 1.473
+   "start": 1.484,
+   "end": 1.504
   },
   {
    "c": "e",
-   "start": 1.473,
-   "end": 1.5
+   "start": 1.504,
+   "end": 1.524
   },
   {
    "c": " ",
-   "start": 1.5,
-   "end": 1.58
+   "start": 1.524,
+   "end": 1.584
   },
   {
    "c": "p",
-   "start": 1.58,
-   "end": 1.62
+   "start": 1.584,
+   "end": 1.664
   },
   {
    "c": "e",
-   "start": 1.62,
-   "end": 1.66
+   "start": 1.664,
+   "end": 1.704
   },
   {
    "c": "a",
-   "start": 1.66,
-   "end": 1.72
+   "start": 1.704,
+   "end": 1.724
   },
   {
    "c": "n",
-   "start": 1.72,
-   "end": 1.78
+   "start": 1.724,
+   "end": 1.845
   },
   {
    "c": "u",
-   "start": 1.78,
-   "end": 1.84
+   "start": 1.845,
+   "end": 1.885
   },
   {
    "c": "t",
-   "start": 1.84,
-   "end": 1.9
+   "start": 1.885,
+   "end": 1.905
   },
   {
    "c": " ",
-   "start": 1.9,
-   "end": 1.98
+   "start": 1.905,
+   "end": 1.945
   },
   {
    "c": "t",
-   "start": 1.98,
-   "end": 1.996
+   "start": 1.945,
+   "end": 1.965
   },
   {
    "c": "h",
-   "start": 1.996,
-   "end": 2.012
+   "start": 1.965,
+   "end": 2.025
   },
   {
    "c": "i",
-   "start": 2.012,
-   "end": 2.028
+   "start": 2.025,
+   "end": 2.045
   },
   {
    "c": "n",
-   "start": 2.028,
-   "end": 2.044
+   "start": 2.045,
+   "end": 2.065
   },
   {
    "c": "g",
-   "start": 2.044,
-   "end": 2.06
+   "start": 2.065,
+   "end": 2.085
   },
   {
    "c": " ",
-   "start": 2.06,
-   "end": 2.14
+   "start": 2.085,
+   "end": 2.165
   },
   {
    "c": "a",
-   "start": 2.14,
-   "end": 2.236
+   "start": 2.165,
+   "end": 2.225
   },
   {
    "c": "g",
-   "start": 2.236,
-   "end": 2.332
+   "start": 2.225,
+   "end": 2.286
   },
   {
    "c": "a",
-   "start": 2.332,
-   "end": 2.428
+   "start": 2.286,
+   "end": 2.306
   },
   {
    "c": "i",
-   "start": 2.428,
-   "end": 2.524
+   "start": 2.306,
+   "end": 2.346
   },
   {
    "c": "n",
-   "start": 2.524,
-   "end": 2.62
+   "start": 2.346,
+   "end": 2.366
   },
   {
    "c": ".",
-   "start": 2.62,
-   "end": 2.7
+   "start": 2.366,
+   "end": 2.366
   },
   {
    "c": " ",
-   "start": 2.7,
-   "end": 2.78
+   "start": 2.366,
+   "end": 2.767
   },
   {
    "c": "I",
-   "start": 2.78,
-   "end": 2.82
+   "start": 2.767,
+   "end": 2.787
   },
   {
    "c": " ",
-   "start": 2.82,
-   "end": 2.86
+   "start": 2.787,
+   "end": 2.867
   },
   {
    "c": "w",
-   "start": 2.86,
-   "end": 2.88
+   "start": 2.867,
+   "end": 2.887
   },
   {
    "c": "a",
-   "start": 2.88,
-   "end": 2.9
+   "start": 2.887,
+   "end": 2.907
   },
   {
    "c": "n",
-   "start": 2.9,
-   "end": 2.92
+   "start": 2.907,
+   "end": 2.947
   },
   {
    "c": "t",
-   "start": 2.92,
-   "end": 2.94
+   "start": 2.947,
+   "end": 2.967
   },
   {
    "c": " ",
-   "start": 2.94,
-   "end": 2.98
+   "start": 2.967,
+   "end": 3.007
   },
   {
    "c": "t",
-   "start": 2.98,
-   "end": 3
+   "start": 3.007,
+   "end": 3.027
   },
   {
    "c": "o",
-   "start": 3,
-   "end": 3.02
+   "start": 3.027,
+   "end": 3.047
   },
   {
    "c": " ",
-   "start": 3.02,
-   "end": 3.1
+   "start": 3.047,
+   "end": 3.088
   },
   {
    "c": "s",
-   "start": 3.1,
-   "end": 3.127
+   "start": 3.088,
+   "end": 3.128
   },
   {
    "c": "e",
-   "start": 3.127,
-   "end": 3.153
+   "start": 3.128,
+   "end": 3.188
   },
   {
    "c": "e",
-   "start": 3.153,
-   "end": 3.18
+   "start": 3.188,
+   "end": 3.208
   },
   {
    "c": " ",
-   "start": 3.18,
-   "end": 3.26
+   "start": 3.208,
+   "end": 3.268
   },
   {
    "c": "V",
-   "start": 3.26,
-   "end": 3.38
+   "start": 3.268,
+   "end": 3.308
   },
   {
    "c": "i",
-   "start": 3.38,
-   "end": 3.41
+   "start": 3.308,
+   "end": 3.348
   },
   {
    "c": "n",
-   "start": 3.41,
-   "end": 3.44
+   "start": 3.348,
+   "end": 3.428
   },
   {
    "c": "c",
-   "start": 3.44,
-   "end": 3.47
+   "start": 3.428,
+   "end": 3.448
   },
   {
    "c": "e",
-   "start": 3.47,
-   "end": 3.5
+   "start": 3.448,
+   "end": 3.489
   },
   {
    "c": " ",
-   "start": 3.5,
-   "end": 3.58
+   "start": 3.489,
+   "end": 3.569
   },
   {
    "c": "l",
-   "start": 3.58,
-   "end": 3.66
+   "start": 3.569,
+   "end": 3.709
   },
   {
    "c": "a",
-   "start": 3.66,
-   "end": 3.74
+   "start": 3.709,
+   "end": 3.749
   },
   {
    "c": "u",
-   "start": 3.74,
-   "end": 3.793
+   "start": 3.749,
+   "end": 3.789
   },
   {
    "c": "g",
-   "start": 3.793,
-   "end": 3.847
+   "start": 3.789,
+   "end": 3.809
   },
   {
    "c": "h",
-   "start": 3.847,
-   "end": 3.9
+   "start": 3.809,
+   "end": 3.849
   },
   {
    "c": ".",
-   "start": 3.9,
-   "end": 4.22
+   "start": 3.849,
+   "end": 3.849
   }
  ],
  "matched": "letter for letter",
@@ -299,65 +299,65 @@
  "wordTimes": [
   {
    "w": "Do",
-   "start": 1.26,
-   "end": 1.34
+   "start": 1.263,
+   "end": 1.343
   },
   {
    "w": "the",
-   "start": 1.42,
-   "end": 1.5
+   "start": 1.423,
+   "end": 1.524
   },
   {
    "w": "peanut",
-   "start": 1.58,
-   "end": 1.9
+   "start": 1.584,
+   "end": 1.905
   },
   {
    "w": "thing",
-   "start": 1.98,
-   "end": 2.06
+   "start": 1.945,
+   "end": 2.085
   },
   {
    "w": "again.",
-   "start": 2.14,
-   "end": 2.62
+   "start": 2.165,
+   "end": 2.366
   },
   {
    "w": "I",
-   "start": 2.78,
-   "end": 2.82
+   "start": 2.767,
+   "end": 2.787
   },
   {
    "w": "want",
-   "start": 2.86,
-   "end": 2.94
+   "start": 2.867,
+   "end": 2.967
   },
   {
    "w": "to",
-   "start": 2.98,
-   "end": 3.02
+   "start": 3.007,
+   "end": 3.047
   },
   {
    "w": "see",
-   "start": 3.1,
-   "end": 3.18
+   "start": 3.088,
+   "end": 3.208
   },
   {
    "w": "Vince",
-   "start": 3.26,
-   "end": 3.5
+   "start": 3.268,
+   "end": 3.489
   },
   {
    "w": "laugh.",
-   "start": 3.58,
-   "end": 3.9
+   "start": 3.569,
+   "end": 3.849
   }
  ],
  "timing": {
-  "passed": false,
-  "state": "not timed: the tool could not place the words",
-  "by": "the service's letter times as they came",
-  "why": "the tool is not sure of \"the\" (score 0.065, at 1.423 to 1.524 s): its own score for the word is under 0.1",
+  "passed": true,
+  "state": "placed by a ruling: the forced aligner's times as they stand, listen-first",
+  "by": "the forced aligner",
+  "why": "the tool is not sure of \"the\" (score 0.065, at 1.423 to 1.524 s): its own score for the word is under 0.1; the row ships the tool's times as they stand all the same, listen-first, at no cost (the lead's ruling B2143 (2), Dec 6, 2026, 10:39 PM MT: placed in the game's list at no credits, listen-first, the timing written from the aligner's times as they stand)",
   "rule": "kit/addenda/009, section 4 (M23)",
   "toleranceSeconds": 0.1,
   "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
@@ -366,6 +366,40 @@
    "from": 0.03,
    "to": 3.99
   },
-  "firstWordAfterSound": 1.23
+  "firstWordAfterSound": 1.233,
+  "ruled": {
+   "rule": "the lead's ruling B2143 (2), Dec 6, 2026, 10:39 PM MT: placed in the game's list at no credits, listen-first, the timing written from the aligner's times as they stand",
+   "fault": "the tool is not sure of \"the\" (score 0.065, at 1.423 to 1.524 s): its own score for the word is under 0.1",
+   "scores": [
+    0.589,
+    0.065,
+    0.608,
+    0.998,
+    1,
+    0.975,
+    0.946,
+    0.994,
+    0.999,
+    0.921,
+    0.997
+   ],
+   "listenFirst": true,
+   "note": "the lead named this row: the forced aligner placed every word inside the file's sound, and its own measure names a fault in its answer (`fault`; `scores`: its own score for each word, 0 to 1). The times ship as the tool gave them, so that a caption and a mouth follow the sound; the row is listen-first for that fault. A tool's times (STATED), heard by nobody: whether the row says its words is UNKNOWN until Brandon has heard it."
+  },
+  "movedBy": {
+   "start": {
+    "w": "Do",
+    "by": 0,
+    "timing": 1.263,
+    "tool": 1.263
+   },
+   "end": {
+    "w": "Do",
+    "by": 0,
+    "timing": 1.343,
+    "tool": 1.343
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
  }
 }

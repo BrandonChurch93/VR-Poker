@@ -71007,6 +71007,62 @@
    "languageBy": "handed to the tool by pipeline/sound/row-languages.json, not guessed by it",
    "when": "Dec 6, 2026, 2:09 AM MT",
    "file": "audio/voice/cuts/D1.157.wav"
+  },
+  "3cde2943373d5cde026cb1fcfdc10da16a4593e652360c15c38a46023bfa9423:small.en": {
+   "text": "again",
+   "words": [
+    {
+     "w": "again",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.452
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 6, 2026, 10:49 PM MT",
+   "file": "out/work/halves/A6.60.take1.remake.first.wav"
+  },
+  "3cde2943373d5cde026cb1fcfdc10da16a4593e652360c15c38a46023bfa9423:medium.en": {
+   "text": "again.",
+   "words": [
+    {
+     "w": "again.",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.496
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 6, 2026, 10:49 PM MT",
+   "file": "out/work/halves/A6.60.take1.remake.first.wav"
+  },
+  "04ced2ec243784570184ad2ef31556180771e54f16b8dd955e15ededc0df8931:small.en": {
+   "text": "again.",
+   "words": [
+    {
+     "w": "again.",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.66
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 6, 2026, 10:50 PM MT",
+   "file": "out/work/halves/A6.60.take1.remake.second.wav"
+  },
+  "04ced2ec243784570184ad2ef31556180771e54f16b8dd955e15ededc0df8931:medium.en": {
+   "text": "Again.",
+   "words": [
+    {
+     "w": "Again.",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.434
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 6, 2026, 10:50 PM MT",
+   "file": "out/work/halves/A6.60.take1.remake.second.wav"
   }
  },
  "rows": {
@@ -99930,6 +99986,204 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 3:41 PM MT"
+  },
+  "A6.60": {
+   "id": "A6.60",
+   "piece": "rest9",
+   "take": "A6.60.take1.remake",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Again.",
+   "cut": {
+    "file": "audio/voice/source/A6.60.take1.remake.wav",
+    "start": 1.24,
+    "end": 2.08
+   },
+   "sha256": "04ced2ec24378457",
+   "first": {
+    "model": "small.en",
+    "heard": "again.",
+    "pass": true,
+    "want": [
+     "again"
+    ],
+    "got": [
+     "again"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": true,
+   "by": "the first hearing",
+   "when": "Dec 6, 2026, 10:55 PM MT"
+  },
+  "A6.53": {
+   "id": "A6.53",
+   "piece": "rest9",
+   "take": "A6.53.take1.remake",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Raise. Sorry, kid.",
+   "cut": {
+    "file": "audio/voice/source/A6.53.take1.remake.wav",
+    "start": 0.1,
+    "end": 2.06
+   },
+   "sha256": "326660b6b149c76d",
+   "first": {
+    "model": "small.en",
+    "heard": "Race. Sorry, kid.",
+    "pass": false,
+    "want": [
+     "raise",
+     "sorry",
+     "kid"
+    ],
+    "got": [
+     "race",
+     "sorry",
+     "kid"
+    ],
+    "missing": [
+     "raise"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "race"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Race. Sorry, kid.",
+    "pass": false,
+    "want": [
+     "raise",
+     "sorry",
+     "kid"
+    ],
+    "got": [
+     "race",
+     "sorry",
+     "kid"
+    ],
+    "missing": [
+     "raise"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "race"
+    ],
+    "syllablesLeftOut": []
+   },
+   "verdict": "both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake",
+   "pass": false,
+   "fault": false,
+   "remake": true,
+   "listenFirst": true,
+   "by": "both hearings",
+   "when": "Dec 6, 2026, 10:55 PM MT"
+  },
+  "G4.24": {
+   "id": "G4.24",
+   "piece": "rest9",
+   "take": "G4.24.take1.remake",
+   "kind": "line",
+   "alone": true,
+   "spoken": "W-w-what did I do? I didn't do anything!",
+   "cut": {
+    "file": "audio/voice/source/G4.24.take1.remake.wav",
+    "start": 0,
+    "end": 4.08
+   },
+   "sha256": "eab4fd223375d545",
+   "first": {
+    "model": "small.en",
+    "heard": "What did I do? I didn't do anything!",
+    "pass": false,
+    "want": [
+     "w",
+     "w",
+     "what",
+     "did",
+     "i",
+     "do",
+     "i",
+     "didnt",
+     "do",
+     "anything"
+    ],
+    "got": [
+     "what",
+     "did",
+     "i",
+     "do",
+     "i",
+     "didnt",
+     "do",
+     "anything"
+    ],
+    "missing": [
+     "w",
+     "w"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "What did I do? I didn't do anything!",
+    "pass": false,
+    "want": [
+     "w",
+     "w",
+     "what",
+     "did",
+     "i",
+     "do",
+     "i",
+     "didnt",
+     "do",
+     "anything"
+    ],
+    "got": [
+     "what",
+     "did",
+     "i",
+     "do",
+     "i",
+     "didnt",
+     "do",
+     "anything"
+    ],
+    "missing": [
+     "w",
+     "w"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "verdict": "a fault of the take: both hearings hear a word missing",
+   "pass": false,
+   "fault": true,
+   "remake": true,
+   "listenFirst": false,
+   "by": "both hearings",
+   "when": "Dec 6, 2026, 10:55 PM MT"
   }
  }
 }

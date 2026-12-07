@@ -1,0 +1,342 @@
+{
+ "id": "B3.05",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.B3.m02",
+ "take": "rest.B3.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[wincing, enjoying it] [inhales sharply] Ohh, that one stung. I felt it from here.",
+ "scene": {
+  "file": "audio/voice/source/rest.B3.m02.take1.wav",
+  "start": 0.15,
+  "end": 5.6
+ },
+ "seconds": 5.45,
+ "words": {
+  "start": 1.53,
+  "end": 5.637
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 1.883,
+   "end": 1.883
+  },
+  {
+   "c": " ",
+   "start": 1.883,
+   "end": 1.883
+  },
+  {
+   "c": "O",
+   "start": 1.883,
+   "end": 1.944
+  },
+  {
+   "c": "h",
+   "start": 1.944,
+   "end": 1.984
+  },
+  {
+   "c": "h",
+   "start": 1.984,
+   "end": 2.004
+  },
+  {
+   "c": ",",
+   "start": 2.004,
+   "end": 2.004
+  },
+  {
+   "c": " ",
+   "start": 2.004,
+   "end": 2.344
+  },
+  {
+   "c": "t",
+   "start": 2.344,
+   "end": 2.364
+  },
+  {
+   "c": "h",
+   "start": 2.364,
+   "end": 2.424
+  },
+  {
+   "c": "a",
+   "start": 2.424,
+   "end": 2.465
+  },
+  {
+   "c": "t",
+   "start": 2.465,
+   "end": 2.485
+  },
+  {
+   "c": " ",
+   "start": 2.485,
+   "end": 2.625
+  },
+  {
+   "c": "o",
+   "start": 2.625,
+   "end": 2.665
+  },
+  {
+   "c": "n",
+   "start": 2.665,
+   "end": 2.705
+  },
+  {
+   "c": "e",
+   "start": 2.705,
+   "end": 2.725
+  },
+  {
+   "c": " ",
+   "start": 2.725,
+   "end": 2.945
+  },
+  {
+   "c": "s",
+   "start": 2.945,
+   "end": 3.146
+  },
+  {
+   "c": "t",
+   "start": 3.146,
+   "end": 3.346
+  },
+  {
+   "c": "u",
+   "start": 3.346,
+   "end": 3.386
+  },
+  {
+   "c": "n",
+   "start": 3.386,
+   "end": 3.426
+  },
+  {
+   "c": "g",
+   "start": 3.426,
+   "end": 3.466
+  },
+  {
+   "c": ".",
+   "start": 3.466,
+   "end": 3.466
+  },
+  {
+   "c": " ",
+   "start": 3.466,
+   "end": 4.108
+  },
+  {
+   "c": "I",
+   "start": 4.108,
+   "end": 4.128
+  },
+  {
+   "c": " ",
+   "start": 4.128,
+   "end": 4.268
+  },
+  {
+   "c": "f",
+   "start": 4.268,
+   "end": 4.348
+  },
+  {
+   "c": "e",
+   "start": 4.348,
+   "end": 4.368
+  },
+  {
+   "c": "l",
+   "start": 4.368,
+   "end": 4.428
+  },
+  {
+   "c": "t",
+   "start": 4.428,
+   "end": 4.448
+  },
+  {
+   "c": " ",
+   "start": 4.448,
+   "end": 4.548
+  },
+  {
+   "c": "i",
+   "start": 4.548,
+   "end": 4.568
+  },
+  {
+   "c": "t",
+   "start": 4.568,
+   "end": 4.588
+  },
+  {
+   "c": " ",
+   "start": 4.588,
+   "end": 4.649
+  },
+  {
+   "c": "f",
+   "start": 4.649,
+   "end": 4.669
+  },
+  {
+   "c": "r",
+   "start": 4.669,
+   "end": 4.729
+  },
+  {
+   "c": "o",
+   "start": 4.729,
+   "end": 4.749
+  },
+  {
+   "c": "m",
+   "start": 4.749,
+   "end": 4.769
+  },
+  {
+   "c": " ",
+   "start": 4.769,
+   "end": 4.869
+  },
+  {
+   "c": "h",
+   "start": 4.869,
+   "end": 4.989
+  },
+  {
+   "c": "e",
+   "start": 4.989,
+   "end": 5.069
+  },
+  {
+   "c": "r",
+   "start": 5.069,
+   "end": 5.109
+  },
+  {
+   "c": "e",
+   "start": 5.109,
+   "end": 5.31
+  },
+  {
+   "c": ".",
+   "start": 5.31,
+   "end": 5.31
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Ohh,",
+   "start": 1.883,
+   "end": 2.004
+  },
+  {
+   "w": "that",
+   "start": 2.344,
+   "end": 2.485
+  },
+  {
+   "w": "one",
+   "start": 2.625,
+   "end": 2.725
+  },
+  {
+   "w": "stung.",
+   "start": 2.945,
+   "end": 3.466
+  },
+  {
+   "w": "I",
+   "start": 4.108,
+   "end": 4.128
+  },
+  {
+   "w": "felt",
+   "start": 4.268,
+   "end": 4.448
+  },
+  {
+   "w": "it",
+   "start": 4.548,
+   "end": 4.588
+  },
+  {
+   "w": "from",
+   "start": 4.649,
+   "end": 4.769
+  },
+  {
+   "w": "here.",
+   "start": 4.869,
+   "end": 5.31
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "placed by a ruling: the forced aligner's times as they stand, listen-first",
+  "by": "the forced aligner",
+  "why": "the tool's \"stung.\" (2.945 to 3.466 s) holds a measured silence of 0.12 s, longer than the tolerance: one word is not said across a silence; the row ships the tool's times as they stand all the same, listen-first, at no cost (the lead's ruling B2143 (2), Dec 6, 2026, 10:39 PM MT: placed in the game's list at no credits, listen-first, the timing written from the aligner's times as they stand)",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "720563f2731b5845",
+  "sound": {
+   "from": 0.03,
+   "to": 5.33
+  },
+  "firstWordAfterSound": 1.853,
+  "wordlessStart": {
+   "start": 0.03,
+   "end": 1.24,
+   "heard": "",
+   "measured": true,
+   "by": "the file's own sound (MEASURED), no hearing",
+   "rule": "the lead's mail B1200 (b), Dec 5, 2026",
+   "note": "the file starts with a sound that is no word of the row: `start` is the file's first sounding slice (MEASURED), `end` the start of the row's first word as the hearing places it, `heard` what that hearing wrote for it (STATED by a tool, not a hearing by a person); every syllable of it is on the config's list of wordless syllables and the script's `sound_lead` asks for a wordless sound there"
+  },
+  "ruled": {
+   "rule": "the lead's ruling B2143 (2), Dec 6, 2026, 10:39 PM MT: placed in the game's list at no credits, listen-first, the timing written from the aligner's times as they stand",
+   "fault": "the tool's \"stung.\" (2.945 to 3.466 s) holds a measured silence of 0.12 s, longer than the tolerance: one word is not said across a silence",
+   "scores": [
+    0.71,
+    0.998,
+    0.999,
+    0.923,
+    0.999,
+    0.983,
+    0.992,
+    0.994,
+    0.447
+   ],
+   "listenFirst": true,
+   "note": "the lead named this row: the forced aligner placed every word inside the file's sound, and its own measure names a fault in its answer (`fault`; `scores`: its own score for each word, 0 to 1). The times ship as the tool gave them, so that a caption and a mouth follow the sound; the row is listen-first for that fault. A tool's times (STATED), heard by nobody: whether the row says its words is UNKNOWN until Brandon has heard it."
+  },
+  "movedBy": {
+   "start": {
+    "w": "Ohh,",
+    "by": 0,
+    "timing": 1.883,
+    "tool": 1.883
+   },
+   "end": {
+    "w": "Ohh,",
+    "by": 0,
+    "timing": 2.004,
+    "tool": 2.004
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

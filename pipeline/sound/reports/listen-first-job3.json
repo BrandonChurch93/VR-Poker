@@ -1,6 +1,6 @@
 {
-  "rows": 276,
-  "withFile": 492,
+  "rows": 282,
+  "withFile": 499,
   "first": [
     {
       "id": "B5.02",
@@ -119,8 +119,7 @@
         "public/audio/mp3/voice/A3.16.mp3"
       ],
       "reasons": [
-        "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"you.\" (score 0, at 1.489 to 1.549 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)",
-        "the first word starts late after the file's first sound (Decision B48): \"Forty\" starts at 0.19 s, the file sounds from 0.03 s, 0.16 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+        "the words were placed by a second way, a hearing's word times (the lead's ruling B1368 (1), Dec 6, 2026, 1:15 AM MT): the tool is not sure of \"you.\" (score 0, at 1.489 to 1.549 s): its own score for the word is under 0.1; its 3 words were placed by the word times of small.en, at no cost (the lead's ruling B1368 (1), Dec 6, 2026, 1:15 AM MT); \"to\" starts at the end of the silence of 0.13 s it held, 0.89 s and not 0.56 s (the lead's ruling B1368 (1), Dec 6, 2026, 1:15 AM MT: a hearing's word that holds a measured silence longer than the tolerance starts at that silence's end). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words. the lead's ruling B1368 (1): where the last word starts stays UNKNOWN between the tools (1.14 s by the hearing, 1.23 s by the service; the aligner's 1.489 s has a score of 0 and is not used). One hearing and not two is taken for this row, since the service's start of the middle word lies on the same side of the silence"
       ]
     },
     {
@@ -394,6 +393,20 @@
       ]
     },
     {
+      "id": "A6.53",
+      "speaker": "Vince",
+      "spoken": "Raise. Sorry, kid.",
+      "files": [
+        "public/audio/opus/voice/A6.53.ogg",
+        "public/audio/mp3/voice/A6.53.mp3"
+      ],
+      "reasons": [
+        "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Raise. Sorry, kid.\"; small.en heard \"Race. Sorry, kid.\"; medium.en heard \"Race. Sorry, kid.\": both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake",
+        "placed in the list by the lead's ruling from a take that missed a check (the lead's ruling B2143 (2), Dec 6, 2026, 10:39 PM MT: placed in the game's list at no credits, listen-first, the timing written from the aligner's times as they stand): this is its take A6.53.take1.remake, take 2, the one without the doubled word (the hearings wrote take 1 \"Race. Sorry. Sorry, kid.\"). The check it missed, as the ledger says: a line voiced alone is not heard with the same other word by both hearings. The row \"Raise. Sorry, kid.\"; small.en wrote \"Race. Sorry, kid.\"; medium.en wrote \"Race. Sorry, kid.\" (STATED by tools, not a hearing). Both its takes missed and no third take was bought. Nobody in the build has heard it: UNKNOWN which words are said",
+        "its one second take, made with settings.stability 1 where every other voice call sent no settings (the lead's mails B766 (1) and B777 (2), Dec 5, 2026): the service states that this setting holds a take closest to its text and is the least moved by a direction (STATED). Read back off the call's history item: {\"text_boost\":false,\"stability\":1,\"similarity\":0.75,\"internal_sampling_config\":null,\"focus\":null}, the setting sent (MEASURED). UNKNOWN what the setting does to how the row sounds beside the man's other rows"
+      ]
+    },
+    {
       "id": "A6.54",
       "speaker": "Donnie",
       "spoken": "Raise!",
@@ -415,6 +428,18 @@
       ],
       "reasons": [
         "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.161 s, the file sounds from 0.03 s, 0.131 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "A6.60",
+      "speaker": "Vince",
+      "spoken": "Again.",
+      "files": [
+        "public/audio/opus/voice/A6.60.ogg",
+        "public/audio/mp3/voice/A6.60.mp3"
+      ],
+      "reasons": [
+        "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Again.\"; small.en heard \"again.\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first"
       ]
     },
     {
@@ -658,8 +683,7 @@
         "public/audio/mp3/voice/A9.11.mp3"
       ],
       "reasons": [
-        "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"Pair!\" (score 0, at 0.552 to 0.654 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)",
-        "the first word starts late after the file's first sound (Decision B48): \"Pair!\" starts at 0.15 s, the file sounds from 0.03 s, 0.12 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+        "the words were placed by a second way, a hearing's word times (the lead's ruling B1301 (2), Dec 5, 2026, 9:49 PM MT): the tool is not sure of \"Pair!\" (score 0, at 0.552 to 0.654 s): its own score for the word is under 0.1; its 1 words were placed by the word times of small.en, at no cost (the lead's ruling B1301 (2), Dec 5, 2026, 9:49 PM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
       ]
     },
     {
@@ -671,7 +695,7 @@
         "public/audio/mp3/voice/A9.20.mp3"
       ],
       "reasons": [
-        "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"'em.\" (score 0, at 2.178 to 2.218 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)"
+        "the words were placed by a second way, a hearing's word times (the lead's ruling B1301 (2), Dec 5, 2026, 9:49 PM MT): the tool is not sure of \"'em.\" (score 0, at 2.178 to 2.218 s): its own score for the word is under 0.1; its 3 words were placed by the word times of small.en, at no cost (the lead's ruling B1301 (2), Dec 5, 2026, 9:49 PM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
       ]
     },
     {
@@ -905,7 +929,7 @@
       ],
       "reasons": [
         "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Aw, man.\"; small.en heard \"Oh, man.\"; medium.en heard \"Oh, man...\": both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake",
-        "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"Aw,\" (score 0.011, at 0.382 to 0.745 s), \"man.\" (score 0.001, at 1.228 to 1.288 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)",
+        "the words were placed by the forced aligner on the words the hearings wrote (the lead's ruling B1368 (2), Dec 6, 2026, 1:15 AM MT: the forced aligner is given the words both hearings wrote and its times go on the row's words by their place; the caption stays (B1165)): the tool is not sure of \"Aw,\" (score 0.011, at 0.382 to 0.745 s), \"man.\" (score 0.001, at 1.228 to 1.288 s): its own score for the word is under 0.1; its 2 words were placed by the forced aligner given the words the hearings wrote (\"Oh, man.\"), each on the row's word in its place, at no cost (the lead's ruling B1368 (2), Dec 6, 2026, 1:15 AM MT: the forced aligner is given the words both hearings wrote and its times go on the row's words by their place; the caption stays (B1165)); the first word starts at the file's first sounding slice, 0.03 s, not at the aligner's 0.382 s (the lead's ruling B1368 (2), Dec 6, 2026, 1:15 AM MT: the first word starts at the file's first sounding slice and ends where the aligner ends it; a ruling, not a tool's reading). The hearings wrote \"Oh, man.\" (STATED by tools: small.en, medium.en), not the row's words; the caption is the script's and is not changed. The first word's start, 0.03 s, is a ruling and not a tool's reading: UNKNOWN to the build what sounds from 0.03 to 0.382 s. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words",
         "its first take, shipped because its one remake was not kept (kit/addenda/009, section 5; the lead's mail B777 (1), Dec 5, 2026): not marked failed and not silent. A10.30: the row \"Aw, man.\"; small.en heard \"Oh, man.\"; medium.en heard \"Oh, man...\" (both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake) (STATED by a tool). UNKNOWN to the build which word is said"
       ]
     },
@@ -1028,8 +1052,7 @@
         "public/audio/mp3/voice/A13.06.mp3"
       ],
       "reasons": [
-        "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"you.\" (score 0.001, at 1.048 to 1.108 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)",
-        "the first word starts late after the file's first sound (Decision B48): \"Still\" starts at 0.241 s, the file sounds from 0.01 s, 0.231 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+        "the words were placed by a second way, a hearing's word times (the lead's ruling B1301 (2), Dec 5, 2026, 9:49 PM MT): the tool is not sure of \"you.\" (score 0.001, at 1.048 to 1.108 s): its own score for the word is under 0.1; its 2 words were placed by the word times of small.en, at no cost (the lead's ruling B1301 (2), Dec 5, 2026, 9:49 PM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
       ]
     },
     {
@@ -1191,6 +1214,21 @@
       ]
     },
     {
+      "id": "B3.05",
+      "speaker": "Sal",
+      "spoken": "Ohh, that one stung. I felt it from here.",
+      "files": [
+        "public/audio/opus/voice/B3.05.ogg",
+        "public/audio/mp3/voice/B3.05.mp3"
+      ],
+      "reasons": [
+        "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Ohh, that one stung. I felt it from here.\"; small.en heard \"Oh, that one stung! I felt it from here!\"; medium.en heard \"Oh, that one stung! I felt it from here!\": both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended",
+        "placed in the list by the lead's ruling with the forced aligner's times as they stand (the lead's ruling B2143 (2), Dec 6, 2026, 10:39 PM MT: placed in the game's list at no credits, listen-first, the timing written from the aligner's times as they stand): the tool's \"stung.\" (2.945 to 3.466 s) holds a measured silence of 0.12 s, longer than the tolerance: one word is not said across a silence (the tool's own measure of its answer, STATED by a tool). The tool placed every word inside the file's sound; its scores for the words, 0 to 1: Ohh, 0.71, that 0.998, one 0.999, stung. 0.923, I 0.999, felt 0.983, it 0.992, from 0.994, here. 0.447. The row had played with a plate and no sound; it is in the list so that it sounds, with a caption and a mouth on these times. Nobody in the build has heard it: UNKNOWN whether it says its words, and how it sounds. For Brandon's ear at Review stop 2; no third take of anything",
+        "the first word starts late after the file's first sound (Decision B48): \"Ohh,\" starts at 1.883 s, the file sounds from 0.03 s, 1.853 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again",
+        "a spoken row whose file starts with a sound that is no word of it (the lead's mail B1200 (b), Dec 5, 2026): from 0.030 to 1.240 s, before the row's first word (MEASURED on the file: its first sounding slice to the end of the last sounding run before the first word as placed). No hearing wrote a syllable for it: both hearings put the row's own first word there (STATED by a tool). UNKNOWN to the build what the sound is; Brandon's ear decides at Review stop 2 whether it stays"
+      ]
+    },
+    {
       "id": "B3.07",
       "speaker": "Vince",
       "spoken": "Should have folded.",
@@ -1262,7 +1300,7 @@
       ],
       "reasons": [
         "a voice row held by its peak (Decision B50): the file that ships measures -21.6 LUFS with its loudest sample at -1.6 dB. To reach mix.voiceLufs (-19) it would be turned up 2.6 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.6 dB. It plays 2 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
-        "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"guy.\" (score 0, at 1.476 to 1.537 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)"
+        "the words were placed by a second way, a hearing's word times (the lead's ruling B1301 (2), Dec 5, 2026, 9:49 PM MT): the tool is not sure of \"guy.\" (score 0, at 1.476 to 1.537 s): its own score for the word is under 0.1; its 3 words were placed by the word times of small.en, at no cost (the lead's ruling B1301 (2), Dec 5, 2026, 9:49 PM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
       ]
     },
     {
@@ -1816,8 +1854,7 @@
         "public/audio/mp3/voice/C11.06.mp3"
       ],
       "reasons": [
-        "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"you?\" (score 0.091, at 0.471 to 0.697 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)",
-        "the first word starts late after the file's first sound (Decision B48): \"Help\" starts at 0.16 s, the file sounds from 0.03 s, 0.13 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+        "the words were placed by a second way, a hearing's word times (the lead's ruling B1301 (2), Dec 5, 2026, 9:49 PM MT): the tool is not sure of \"you?\" (score 0.091, at 0.471 to 0.697 s): its own score for the word is under 0.1; its 2 words were placed by the word times of small.en, at no cost (the lead's ruling B1301 (2), Dec 5, 2026, 9:49 PM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
       ]
     },
     {
@@ -1830,18 +1867,6 @@
       ],
       "reasons": [
         "the first word starts late after the file's first sound (Decision B48): \"Still\" starts at 0.19 s, the file sounds from 0.03 s, 0.16 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
-      ]
-    },
-    {
-      "id": "C11.14",
-      "speaker": "Donnie",
-      "spoken": "Okay, fine! It's a good hand! Happy?",
-      "files": [
-        "public/audio/opus/voice/C11.14.ogg",
-        "public/audio/mp3/voice/C11.14.mp3"
-      ],
-      "reasons": [
-        "the first word starts late after the file's first sound (Decision B48): \"Okay,\" starts at 0.582 s, the file sounds from 0.03 s, 0.552 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
       ]
     },
     {
@@ -1951,7 +1976,7 @@
         "public/audio/mp3/voice/D1.17.mp3"
       ],
       "reasons": [
-        "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"who?\" (score 0.001, at 1.257 to 1.318 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)"
+        "the words were placed by a second way, a hearing's word times (the lead's ruling B1301 (2), Dec 5, 2026, 9:49 PM MT): the tool is not sure of \"who?\" (score 0.001, at 1.257 to 1.318 s): its own score for the word is under 0.1; its 2 words were placed by the word times of small.en, at no cost (the lead's ruling B1301 (2), Dec 5, 2026, 9:49 PM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
       ]
     },
     {
@@ -2108,7 +2133,7 @@
       ],
       "reasons": [
         "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Jag älskar dig.\"; small.en heard \"Yogelskade\"; medium.en heard \"Jörg Elsgårdet\": the two hearings differ from the row and from each other: not a failed take, no remake unattended",
-        "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"dig.\" (score 0.088, at 1.376 to 1.639 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)"
+        "the words were placed by a second way, a hearing's word times (the lead's ruling B1368 (3), Dec 6, 2026, 1:15 AM MT): the tool is not sure of \"dig.\" (score 0.088, at 1.376 to 1.639 s): its own score for the word is under 0.1; its 3 words were placed by the word times of small, told the language sv, at no cost (the lead's ruling B1368 (3), Dec 6, 2026, 1:15 AM MT); \"älskar\" starts at the end of the silence of 0.17 s it held, 0.75 s and not 0.44 s (the lead's ruling B1368 (1), Dec 6, 2026, 1:15 AM MT: a hearing's word that holds a measured silence longer than the tolerance starts at that silence's end). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
       ]
     },
     {
@@ -2650,6 +2675,21 @@
       ]
     },
     {
+      "id": "E2.05",
+      "speaker": "Sal",
+      "spoken": "After the draw it's two stacks a bet. That's when it hurts.",
+      "files": [
+        "public/audio/opus/voice/E2.05.ogg",
+        "public/audio/mp3/voice/E2.05.mp3"
+      ],
+      "reasons": [
+        "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"After the draw it's two stacks a bet. That's when it hurts.\"; small.en heard \"After the draw, it's two stacks of bet, that's when it hurts.\"; medium.en heard \"After the draw, it's two stacks of bet. Heh, that's when it hurts.\": both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake",
+        "placed in the list by the lead's ruling with the forced aligner's times as they stand (the lead's ruling B2143 (2), Dec 6, 2026, 10:39 PM MT: placed in the game's list at no credits, listen-first, the timing written from the aligner's times as they stand): the tool is not sure of \"a\" (score 0.099, at 2.385 to 2.405 s): its own score for the word is under 0.1 (the tool's own measure of its answer, STATED by a tool). The tool placed every word inside the file's sound; its scores for the words, 0 to 1: After 0.967, the 0.995, draw 0.933, it's 0.917, two 0.887, stacks 0.941, a 0.099, bet. 0.978, That's 0.998, when 0.94, it 0.915, hurts. 0.999. The row had played with a plate and no sound; it is in the list so that it sounds, with a caption and a mouth on these times. Nobody in the build has heard it: UNKNOWN whether it says its words, and how it sounds. For Brandon's ear at Review stop 2; no third take of anything",
+        "the first word starts late after the file's first sound (Decision B48): \"After\" starts at 0.18 s, the file sounds from 0.03 s, 0.15 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again",
+        "its first take, shipped because its one remake was not kept (kit/addenda/009, section 5; the lead's mail B777 (1), Dec 5, 2026): not marked failed and not silent. E2.05: the row \"After the draw it's two stacks a bet. That's when it hurts.\"; small.en heard \"After the draw, it's two stacks of bet, that's when it hurts.\"; medium.en heard \"After the draw, it's two stacks of bet. Heh, that's when it hurts.\" (both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake) (STATED by a tool). UNKNOWN to the build which word is said"
+      ]
+    },
+    {
       "id": "E3.02",
       "speaker": "Sal",
       "spoken": "New guy — not so new anymore.",
@@ -2731,6 +2771,19 @@
       ],
       "reasons": [
         "the first word starts late after the file's first sound (Decision B48): \"Don't\" starts at 1.52 s, the file sounds from 0.02 s, 1.5 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
+      "id": "E5.08",
+      "speaker": "Donnie",
+      "spoken": "Do the peanut thing again. I want to see Vince laugh.",
+      "files": [
+        "public/audio/opus/voice/E5.08.ogg",
+        "public/audio/mp3/voice/E5.08.mp3"
+      ],
+      "reasons": [
+        "placed in the list by the lead's ruling with the forced aligner's times as they stand (the lead's ruling B2143 (2), Dec 6, 2026, 10:39 PM MT: placed in the game's list at no credits, listen-first, the timing written from the aligner's times as they stand): the tool is not sure of \"the\" (score 0.065, at 1.423 to 1.524 s): its own score for the word is under 0.1 (the tool's own measure of its answer, STATED by a tool). The tool placed every word inside the file's sound; its scores for the words, 0 to 1: Do 0.589, the 0.065, peanut 0.608, thing 0.998, again. 1, I 0.975, want 0.946, to 0.994, see 0.999, Vince 0.921, laugh. 0.997. The row had played with a plate and no sound; it is in the list so that it sounds, with a caption and a mouth on these times. Nobody in the build has heard it: UNKNOWN whether it says its words, and how it sounds. For Brandon's ear at Review stop 2; no third take of anything",
+        "the first word starts late after the file's first sound (Decision B48): \"Do\" starts at 1.263 s, the file sounds from 0.03 s, 1.233 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
       ]
     },
     {
@@ -3059,6 +3112,18 @@
       ]
     },
     {
+      "id": "G3.12",
+      "speaker": "Donnie",
+      "spoken": "Keep it coming, pal! That's laundry money!",
+      "files": [
+        "public/audio/opus/voice/G3.12.ogg",
+        "public/audio/mp3/voice/G3.12.mp3"
+      ],
+      "reasons": [
+        "placed in the list by the lead's ruling with the forced aligner's times as they stand (the lead's ruling B2143 (2), Dec 6, 2026, 10:39 PM MT: placed in the game's list at no credits, listen-first, the timing written from the aligner's times as they stand): the tool is not sure of \"pal!\" (score 0.069, at 1.047 to 1.309 s): its own score for the word is under 0.1 (the tool's own measure of its answer, STATED by a tool). The tool placed every word inside the file's sound; its scores for the words, 0 to 1: Keep 0.998, it 0.891, coming, 0.941, pal! 0.069, That's 0.922, laundry 0.931, money! 0.54. The row had played with a plate and no sound; it is in the list so that it sounds, with a caption and a mouth on these times. Nobody in the build has heard it: UNKNOWN whether it says its words, and how it sounds. For Brandon's ear at Review stop 2; no third take of anything"
+      ]
+    },
+    {
       "id": "G3.15",
       "speaker": "Vince",
       "spoken": "I'll hold on to that.",
@@ -3241,6 +3306,20 @@
       ]
     },
     {
+      "id": "G4.24",
+      "speaker": "Donnie",
+      "spoken": "W-w-what did I do? I didn't do anything!",
+      "files": [
+        "public/audio/opus/voice/G4.24.ogg",
+        "public/audio/mp3/voice/G4.24.mp3"
+      ],
+      "reasons": [
+        "a voice row both hearings hear wrong: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"W-w-what did I do? I didn't do anything!\"; small.en heard \"What did I do? I didn't do anything!\"; medium.en heard \"What did I do? I didn't do anything!\": a fault of the take: both hearings hear a word missing",
+        "the first word starts late after the file's first sound (Decision B48): \"W-w-what\" starts at 0.643 s, the file sounds from 0.02 s, 0.623 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again",
+        "placed in the list by the lead's ruling from a take that missed a check (the lead's ruling B2143 (2), Dec 6, 2026, 10:39 PM MT: placed in the game's list at no credits, listen-first, the timing written from the aligner's times as they stand): this is its take G4.24.take1.remake, the better of its two takes by the tools, by the sound owner's choice of measure: the forced aligner's least score of a word is 0.643 in it and 0.562 in the first take, the mean of its eight scores 0.901 and 0.875; both hearings wrote both takes alike. The check it missed, as the ledger says: the words heard in each cut file are the row's own words (speech-to-text, two hearings). The row \"W-w-what did I do? I didn't do anything!\"; small.en wrote \"What did I do? I didn't do anything!\"; medium.en wrote \"What did I do? I didn't do anything!\" (STATED by tools, not a hearing). Both its takes missed and no third take was bought. Nobody in the build has heard it: UNKNOWN which words are said"
+      ]
+    },
+    {
       "id": "G5.03",
       "speaker": "Donnie",
       "spoken": "Not the back! Pal, the back is the whole look!",
@@ -3406,7 +3485,7 @@
         "public/audio/mp3/voice/H1.12.mp3"
       ],
       "reasons": [
-        "the first word starts late after the file's first sound (Decision B48): \"Ahh!\" starts at 1.202 s, the file sounds from 0.02 s, 1.182 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+        "the first word starts late after the file's first sound (Decision B48): \"Ahh!\" starts at 0.96 s, the file sounds from 0.02 s, 0.94 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
       ]
     },
     {

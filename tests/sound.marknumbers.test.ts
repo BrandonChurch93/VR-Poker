@@ -124,7 +124,10 @@ describe("the rows the word test names as shared out by characters (the loop sto
     // the list names two rows (A6.53, which has no timing in the list of files; C6.21, which has no word).
     // Since Dec 6, 2026, 2:41 AM MT (the lead's ruling B1398 (2)) no floor stands here, neither 3 nor 2: the list
     // is pinned by id. A row that joins it or leaves it fails this test until a ruling names the row.
-    expect(named).toEqual(["A6.53", "C6.21"]);
+    // Dec 6, 2026, 10:39 PM MT (the lead's ruling B2143 (2)): A6.53 was placed in the list of files from its take 2
+    // and left this list by the rule below. The tool's own rule put in its place the script's first line that has
+    // no timing in the list of files, A11.01 (never bought; B2143 (3)(a) buys it); the join is named to the lead.
+    expect(named).toEqual(["A11.01", "C6.21"]);
     // Until Dec 6, 2026 this line read `toContain("A5.07")`. A5.07's one word was placed by the file's own envelope
     // (the lead's ruling B1337 (2)) and it left the list by the rule below. What the line held is kept without a
     // row's name: the list names a row of the list of files whose word times did not pass, while there is one.

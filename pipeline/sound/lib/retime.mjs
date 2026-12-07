@@ -35,6 +35,10 @@ export const STATE = {
   // The lead's ruling B1368 (2), Dec 6, 2026, 1:15 AM MT: a named line that both hearings wrote with another word
   // in a word's place has its words placed by the forced aligner given the words the hearings wrote (see HEARD_WORDS).
   heardWords: "placed by the forced aligner on the words the hearings wrote, put on the row's words by their place",
+  // The lead's ruling B2143 (2), Dec 6, 2026, 10:39 PM MT: a row he named whose words the tool placed, every one
+  // inside the file's sound, but with a fault of its own measure (a score under the floor, a silence inside a
+  // word) ships the tool's times as they stand, listen-first with that fault as the reason (see RULED_PLACED).
+  ruled: "placed by a ruling: the forced aligner's times as they stand, listen-first",
 };
 export const BY = { service: "the service's letter times as they came", tool: "the forced aligner", none: "nothing to time", heard: "the word times of a speech-to-text hearing of the file", envelope: "the file's own envelope", heardWords: "the forced aligner, given the words the hearings wrote" };
 
@@ -133,6 +137,42 @@ export const HEARD_WORDS = {
 
 /** Is this row one the lead named for the words the hearings wrote (B1368 (2))? Pure. */
 export const namedForHeardWords = (id) => HEARD_WORDS.rows.includes(id);
+
+/**
+ * The lead's ruling B2143 (2), Dec 6, 2026, 10:39 PM MT: seven rows that played with a plate and no sound are
+ * placed in the game's list at no credits, as listen-first rows flagged for Brandon's ear, each with what the
+ * tools wrote beside it. "Their timing files are written from the aligner's times as they stand and marked
+ * listen-first with the reason, so the mouth moves with the sound." ONLY THE LEAD ADDS A ROW (B1082 (2)). For a
+ * row on the list the forced aligner's own answer is used although its own measure names a fault in it (a word's
+ * score under `toolScoreMin`, a silence inside a word longer than the tolerance), as long as it placed every word
+ * and every word lies inside the file's sound; the fault is written beside the times (`timing.ruled.fault`). The
+ * floor of B544 (5) is not moved for any other row. Nobody in the build has heard any of them: how each sounds
+ * and whether it says its words is UNKNOWN until Brandon has heard it at Review stop 2.
+ */
+export const RULED_PLACED = {
+  rows: ["B3.05", "E2.05", "A6.53", "E5.08", "G3.12", "G4.24", "A6.60"],
+  rule: "the lead's ruling B2143 (2), Dec 6, 2026, 10:39 PM MT: placed in the game's list at no credits, listen-first, the timing written from the aligner's times as they stand",
+};
+/** Is this row one the lead placed by his ruling B2143 (2)? Pure. */
+export const placedByRuling = (id) => RULED_PLACED.rows.includes(id);
+/**
+ * The rows of that ruling that had no cut under audio/voice/cuts/: both takes of each missed a check of its words, so
+ * the ledger's road ships neither. The ruling names the take: "A6.53 (take 2, the one without the doubled word)",
+ * "G4.24 (the better of its two takes by the tools)". `pipeline/sound/ruledtake.mjs --row <id>` copies that take's
+ * cut in with a `ruledTake` field, and `ship` lets a cut so marked through; the ledger's verdict of the take is
+ * not rewritten and nothing is charged. G4.24's measure is the sound owner's choice, named as such: the forced
+ * aligner's least score of a word, then its mean (MEASURED Dec 6, 2026: the remake 0.643 and 0.901, the first
+ * take 0.562 and 0.875; both hearings wrote both takes alike, "What did I do? I didn't do anything!").
+ */
+export const RULED_TAKES = {
+  rule: RULED_PLACED.rule,
+  rows: {
+    "A6.53": { take: "A6.53.take1.remake", why: "take 2, the one without the doubled word (the hearings wrote take 1 \"Race. Sorry. Sorry, kid.\")" },
+    "G4.24": { take: "G4.24.take1.remake", why: "the better of its two takes by the tools, by the sound owner's choice of measure: the forced aligner's least score of a word is 0.643 in it and 0.562 in the first take, the mean of its eight scores 0.901 and 0.875; both hearings wrote both takes alike" },
+  },
+};
+/** May this cut ship though the ledger's verdict of its take is not "passed"? Only a ruled row's named take, marked by the ruled road. Pure. */
+export const shipsByRuledTake = (cut) => Boolean(cut && placedByRuling(cut.id) && RULED_TAKES.rows[cut.id] && cut.take === RULED_TAKES.rows[cut.id].take && cut.ruledTake?.rule === RULED_TAKES.rule);
 /** Does this row's first word start at the file's first sounding slice by the lead's ruling (B1368 (2))? Pure. */
 export const firstWordFromSound = (id) => HEARD_WORDS.firstWordFromSound.rows.includes(id);
 
@@ -637,6 +677,16 @@ export const timeRow = (row, aligned, sound, n = TIMING, second = null) => {
         const rule = second.envelopeRule ?? ENVELOPE.rule;
         return { passed: true, state: STATE.envelope, by: BY.envelope, why: `${fault}; its one word was placed on the file's own sound, ${r3(sound.from)} to ${r3(sound.to)} s, at no cost (${rule})`, characters, wordTimes: words3(wordTimes), came: { ...against, inside: out.length === 0, outside: out.map((w) => w.w) }, moved: { start: against.worstStart, end: against.worstEnd }, toolFault: fault, envelope: { rule, from: r3(sound.from), to: r3(sound.to), silenceDbUnderPeak: n.silenceDbUnderPeak, sliceSeconds: n.sliceSeconds, longestSilenceInside: silenceInside(sound, sound.from, sound.to) } };
       }
+    }
+    // The lead's ruling B2143 (2): a row he named ships the forced aligner's times as they stand, listen-first,
+    // when the tool placed every word and every word lies inside the file's sound; the tool's own fault (its
+    // score for a word, a silence inside a word) is written beside the times and is the listen-first reason.
+    if (second?.ruled === true && !aligned.fault && (tool.words ?? []).length === cameWords.length && !outsideSound(tool.words, sound, n).length) {
+      const characters = charactersFromAligned(came, tool.words);
+      const wordTimes = wordsOfTiming(characters);
+      const against = compareWords(cameWords, tool.words, sound, n);
+      const rule = second.ruledRule ?? RULED_PLACED.rule;
+      return { passed: true, state: STATE.ruled, by: BY.tool, why: `${fault}; the row ships the tool's times as they stand all the same, listen-first, at no cost (${rule})`, characters, wordTimes: words3(wordTimes), came: { ...against, inside: out.length === 0, outside: out.map((w) => w.w) }, moved: { start: against.worstStart, end: against.worstEnd }, trimmed: fit.trimmed, toolFault: fault, ruled: { rule, fault, scores: tool.words.map((w) => w.score ?? null), listenFirst: true } };
     }
     // The manager's call M33: the row ships the service's times, not passed, but no word of it may end after the
     // file has stopped sounding. Such an end is moved to the edge of the sounding stretch; nothing else moves.
