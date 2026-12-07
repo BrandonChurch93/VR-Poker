@@ -399,6 +399,22 @@ const fixedPlacesOf = (): FixedPlace[] => {
   fixedPlaces = out;
   return out;
 };
+/**
+ * The fixed places as blockers, made once with the places themselves. blockersOf made each of the 21 anew in
+ * every call: the middle of its outline and the circle around it, a hyp2 for every corner (MEASURED,
+ * tests/table.steady-alloc, the fifteenth row: 30.0 askings of blocker a call, 21 of them these). The places
+ * do not move and nothing writes into a blocker, so the same 21 are given to every call; their numbers are
+ * the ones blocker made each time.
+ */
+let fixedBlockers: Blocker[] | null = null;
+const fixedBlockersOf = (): Blocker[] => {
+  if (fixedBlockers) return fixedBlockers;
+  const places = fixedPlacesOf();
+  const out: Blocker[] = new Array<Blocker>(places.length);
+  for (let n = 0; n < places.length; n++) out[n] = blocker(places[n]!.what, places[n]!.poly);
+  fixedBlockers = out;
+  return out;
+};
 /** Which fixed place a thing (as counted) lies wholly inside, or -1. */
 const fixedPlaceOf = (t: Thing, outline?: Poly): number => {
   const places = fixedPlacesOf();
@@ -442,7 +458,14 @@ const fixedPlaceOf = (t: Thing, outline?: Poly): number => {
  * The rows: tests/table.keptoutlines (the kept equal to the fresh on every reading of the four seeds' whole
  * nights; the answers the same with the map emptied in the middle of a night).
  */
-export interface KeptOutline { kind: string; id: string; x: number; z: number; q0: number; q1: number; q2: number; q3: number; epoch: number; fixed: number; b: Blocker; stand: Blocker }
+export interface KeptOutline { kind: string; id: string; x: number; z: number; q0: number; q1: number; q2: number; q3: number; epoch: number; fixed: number; b: Blocker; stand: Blocker; pile: KeptPile | null }
+/**
+ * The outline around a pile, kept on the kept outline of the first thing of the pile (blockersOf): `rest` are
+ * the others' blockers in the list's order, each one the kept blocker of a thing as it lies. A thing that has
+ * moved has a new kept outline and a new blocker, so a pile with the same first and the same rest, each the
+ * very same blocker, has the same outline around it.
+ */
+export interface KeptPile { rest: Blocker[]; b: Blocker }
 const keptOutlines = new WeakMap<Thing, KeptOutline>();
 /**
  * For the rows alone: `check`, when set, is given every kept outline as it is read (kept or just made);
@@ -459,7 +482,7 @@ export const keptOutlineOf = (t: Thing): KeptOutline => {
   const c: Flat = [t.p[0], t.p[2]];
   let r = -Infinity;
   for (const p of outline) r = Math.max(r, hyp2(p[0] - c[0], p[1] - c[1]));
-  const made: KeptOutline = { kind: t.kind, id: t.id, x: t.p[0], z: t.p[2], q0: t.q[0], q1: t.q[1], q2: t.q[2], q3: t.q[3], epoch: KEPT_OUTLINES.epoch, fixed: fixedPlaceOf(t, outline), b: blocker(t.id, outline), stand: { what: t.id, poly: outline, c, r } };
+  const made: KeptOutline = { kind: t.kind, id: t.id, x: t.p[0], z: t.p[2], q0: t.q[0], q1: t.q[1], q2: t.q[2], q3: t.q[3], epoch: KEPT_OUTLINES.epoch, fixed: fixedPlaceOf(t, outline), b: blocker(t.id, outline), stand: { what: t.id, poly: outline, c, r }, pile: null };
   keptOutlines.set(t, made);
   if (KEPT_OUTLINES.check) KEPT_OUTLINES.check(t, made, false);
   return made;
@@ -473,16 +496,18 @@ export const blockersOf = (list: readonly Thing[], withHands: boolean, except: R
   const out: Blocker[] = [];
   // Things piled on one another (a pile of stacks, the deck) count once: the outline around the pile, under
   // the name of the first of them in the list.
-  const piles: { first: Blocker; points: Flat[]; many: boolean }[] = [];
+  // A pile is its first thing's blocker, that thing's kept outline when it has one, and the others' blockers.
+  const piles: { first: Blocker; kept: KeptOutline | null; rest: Blocker[] | null }[] = [];
   for (const t of list) {
     if (!t || !hasKind(t.kind) || except.has(t.id)) continue;
     if (t.where === "away" || t.where === "man" || t.where === "hand" || t.where === "floor" || t.heldBy !== null) continue;
     const counted = asCounted(list, t);
     if (hyp2(counted.p[0], counted.p[2]) > TABLE.radius + 0.2) continue;
     let b: Blocker;
+    let k: KeptOutline | null = null;
     if (counted === t) {
       // As it lies: its outline, its circle and the place it lies in are kept while it lies so (keptOutlineOf).
-      const k = keptOutlineOf(t);
+      k = keptOutlineOf(t);
       if (k.fixed >= 0) continue; // the place it lies in is kept clear below
       b = k.b;
     } else {
@@ -491,13 +516,35 @@ export const blockersOf = (list: readonly Thing[], withHands: boolean, except: R
       b = blocker(t.id, outline);
     }
     const pile = piles.find((p) => Math.abs(p.first.r - b.r) <= LANDING.pileM / 4 && hyp2(p.first.c[0] - b.c[0], p.first.c[1] - b.c[1]) <= LANDING.pileM);
-    if (pile) {
-      pile.points.push(...b.poly);
-      pile.many = true;
-    } else piles.push({ first: b, points: [...b.poly], many: false });
+    if (pile) (pile.rest ??= []).push(b);
+    else piles.push({ first: b, kept: k, rest: null });
   }
-  for (const p of piles) out.push(p.many ? blocker(p.first.what, hullOf(p.points)) : p.first);
-  for (const f of fixedPlacesOf()) out.push(blocker(f.what, f.poly));
+  for (const p of piles) {
+    const rest = p.rest;
+    if (!rest) {
+      out.push(p.first);
+      continue;
+    }
+    // The outline around a pile is kept while the pile is the same things lying the same (KeptPile). It was
+    // made anew in every call: the corners of all of them in one list, the outline around those, its middle
+    // and its circle (MEASURED, tests/table.steady-alloc, the fifteenth row: 9.0 of the 30.0 askings of
+    // blocker a call). Made anew it is made of the same corners in the same order, so the kept is the same.
+    const was = p.kept ? p.kept.pile : null;
+    let same = was !== null && was.rest.length === rest.length;
+    for (let n = 0; same && n < rest.length; n++) same = was!.rest[n] === rest[n];
+    if (same) {
+      out.push(was!.b);
+      continue;
+    }
+    const points: Flat[] = [...p.first.poly];
+    for (let n = 0; n < rest.length; n++) points.push(...rest[n]!.poly);
+    const around = blocker(p.first.what, hullOf(points));
+    if (p.kept) p.kept.pile = { rest, b: around };
+    out.push(around);
+  }
+  // The fixed places' blockers are kept (fixedBlockersOf): the places do not move.
+  const fixed = fixedBlockersOf();
+  for (let n = 0; n < fixed.length; n++) out.push(fixed[n]!);
   if (withHands) {
     const h = LANDING.handBox;
     for (const side of [1, -1]) {
