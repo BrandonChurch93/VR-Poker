@@ -1,71 +1,138 @@
-// B1404 (4): lamp-scaled sclera fill on Donnie's eye material (donnie_clay_eye, both tiers).
-// Zero new draws, zero new lights; scales by lamp and drops to 0 when the lamp is out;
-// holds the eye specular catchlight untouched via wSpecHold.
-import * as THREE from "three";
+// B2222 (3) / B2252 (1): Donnie's eye whites must be at least as light (Rec.709 luma)
+// as the lower-lid skin directly beneath each eye on both tiers at 13.3 and 26.3 degrees
+// (no lum cut, tight boxes per B2018 (1)).
 import { describe, expect, it } from "vitest";
-import type { FrameInfo } from "../src/core/world";
-import {
-  buildLights,
-  DONNIE_EYE_SCLERA_FILL,
-  injectEyePointShader,
-  type LightsNow,
-} from "../src/world/lights";
+// @ts-expect-error plain JavaScript helper command
+import { frozenSite, serveDirs } from "../tools/lib/frozen.mjs";
+// @ts-expect-error plain JavaScript helper command
+import { launch } from "../tools/lib/browser.mjs";
 
-const frame = (tier: "rough" | "film"): FrameInfo => ({
-  tick: 33,
-  shutter: 0,
-  next: null,
-  frame: 0,
-  seed: 1987,
-  tier,
-  diagnostic: "none",
-  captions: false,
-});
+type Box = readonly [number, number, number, number];
 
-const lightsNow = (lamp: number): LightsNow => ({
-  lamp,
-  neon: 1,
-  bulb: [0, 1.61, 0],
-  pivot: [0, 2.4, 0],
-});
+// 1280x720 seat camera aimed at Donnie [0.827, 1.26, 0], tick 1260, idle, look held on player:
+const BOXES_BY_DEG: Record<string, { L_white: Box; L_lid: Box; R_white: Box; R_lid: Box }> = {
+  "13.3": {
+    L_white: [497, 272, 514, 286],
+    L_lid: [500, 298, 555, 310],
+    R_white: [725, 270, 743, 284],
+    R_lid: [725, 298, 795, 310],
+  },
+  "26.3": {
+    L_white: [568, 316, 577, 323],
+    L_lid: [570, 329, 598, 336],
+    R_white: [682, 315, 691, 322],
+    R_lid: [682, 329, 718, 336],
+  },
+};
 
-const DUMMY_FRAG = `#include <lights_pars_begin>\n#include <lights_fragment_end>\n`;
+const PEAK_SOUND = { seconds: 4.0, bursts: [[0.1, 3.5]], level30: Array(120).fill(-10) };
 
-describe("B1404 (4) Donnie eye sclera fill (both tiers)", () => {
-  it("injects uEyeLamp sclera fill with specular catchlight hold (wSpecHold) and lamp gate", () => {
-    const cfg = { cornea: 0.45, roughness: 0.14, strength: 1.5, salBias: [0, 0] as const };
-    const src = injectEyePointShader(DUMMY_FRAG, cfg, [0, 0], DONNIE_EYE_SCLERA_FILL);
-    expect(src).toContain("uniform float uEyeLamp;");
-    expect(src).toContain("if ( uEyeLamp > 0.0 )");
-    expect(src).toContain("wSpecHold");
-    expect(src).toContain("smoothstep( 0.24, 0.38, diffuseColor.g )");
-  });
+interface BoxStat {
+  r: number;
+  g: number;
+  b: number;
+  lum: number;
+}
 
-  it("tags Donnie's donnie_clay_eye with DONNIE_EYE_SCLERA_FILL, leaves non-eye materials untagged, and drops to 0 when lamp is out", () => {
-    const root = new THREE.Group();
-    const donnieRoot = new THREE.Group();
-    donnieRoot.name = "donnie.built";
-    const donnieEyeMat = new THREE.MeshStandardMaterial({ name: "donnie_clay_eye" });
-    const donnieSkinMat = new THREE.MeshStandardMaterial({ name: "donnie_clay_head" });
-    const eyeR = new THREE.Mesh(new THREE.SphereGeometry(0.01), donnieEyeMat);
-    eyeR.name = "eyeball_R";
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.1), donnieSkinMat);
-    head.name = "head";
-    donnieRoot.add(eyeR, head);
-    root.add(donnieRoot);
+describe("B2252 (1) Donnie eye whites lum >= lower lid skin (13.3 & 26.3 deg, both tiers)", () => {
+  for (const tier of ["rough", "film"] as const) {
+    it(
+      `keeps each Donnie eye white at least as light as its lower lid on ${tier} at 13.3 and 26.3 deg`,
+      async () => {
+        const site = await frozenSite();
+        const served = await serveDirs([site.dir, site.publicDir]);
+        const { browser, page } = await launch({ width: 1280, height: 720 });
+        try {
+          await page.route("**/audio/*/voice/*.json", async (route: { fulfill: (r: Record<string, unknown>) => Promise<void> }) => {
+            await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(PEAK_SOUND) });
+          });
+          await page.goto(
+            `${served.address}?mode=capture&preset=hand.before-draw&seed=1987&tier=${tier}&w=1280&h=720`,
+            { waitUntil: "domcontentloaded" },
+          );
+          await page.waitForFunction(() => "vrPoker" in window, null, { timeout: 60_000 });
 
-    const lights = buildLights(root, [1.2, 2.0, -1.9]);
-    lights.set(lightsNow(1), frame("rough"));
-    expect(lights.eyePoint.uEyeLamp.value).toBe(1);
+          for (const deg of [13.3, 26.3] as const) {
+            const boxes = BOXES_BY_DEG[String(deg)]!;
+            const stats = await page.evaluate(
+              async ({ fovDeg, b }: { fovDeg: number; b: Record<string, Box> }) => {
+                /* eslint-disable @typescript-eslint/no-explicit-any */
+                const api = (window as any).vrPoker;
+                await api.ready;
+                const w = api.state();
+                const SEAT_EYE = [0, 1.25, 0.898];
+                w.tick = 1260;
+                w.talk.speaking.length = 0;
+                const m = w.men.Donnie;
+                m.lineId = null;
+                m.lastLineId = null;
+                m.lineSince = 0;
+                m.lineUntil = 0;
+                m.action = "idle";
+                m.actionSince = 0;
+                m.actionUntil = 0;
+                m.temper = 0;
+                m.tells = [];
+                m.lookPoint = SEAT_EYE;
+                m.lookFromPoint = SEAT_EYE;
+                m.lookFromEyes = SEAT_EYE;
+                m.lookFromShoulders = SEAT_EYE;
+                m.lookFromStand = SEAT_EYE;
+                m.lookSince = 1080;
+                api.setCamera(SEAT_EYE, [0.827, 1.26, 0], fovDeg);
+                const dataUrl: string = api.still("eyes");
+                const img = new Image();
+                await new Promise<void>((res, rej) => {
+                  img.onload = () => res();
+                  img.onerror = () => rej(new Error("img load failed"));
+                  img.src = dataUrl;
+                });
+                const c = document.createElement("canvas");
+                c.width = img.width;
+                c.height = img.height;
+                const ctx = c.getContext("2d")!;
+                ctx.drawImage(img, 0, 0);
+                const out: Record<string, BoxStat> = {};
+                for (const [k, [x0, y0, x1, y1]] of Object.entries(b)) {
+                  const d = ctx.getImageData(x0, y0, x1 - x0, y1 - y0).data;
+                  let sr = 0;
+                  let sg = 0;
+                  let sb = 0;
+                  const n = d.length / 4;
+                  for (let i = 0; i < d.length; i += 4) {
+                    sr += d[i]!;
+                    sg += d[i + 1]!;
+                    sb += d[i + 2]!;
+                  }
+                  const r = sr / n;
+                  const g = sg / n;
+                  const bl = sb / n;
+                  out[k] = { r, g, b: bl, lum: 0.2126 * r + 0.7152 * g + 0.0722 * bl };
+                }
+                return out;
+              },
+              { fovDeg: deg, b: boxes },
+            );
 
-    expect(donnieEyeMat.customProgramCacheKey?.()).toContain(
-      `.sf.${DONNIE_EYE_SCLERA_FILL[0].toFixed(3)}.${DONNIE_EYE_SCLERA_FILL[1].toFixed(3)}.${DONNIE_EYE_SCLERA_FILL[2].toFixed(3)}`,
+            console.log(
+              `[B2252 ${tier} ${deg}deg] L_white=${stats.L_white!.lum.toFixed(1)} L_lid=${stats.L_lid!.lum.toFixed(1)} | R_white=${stats.R_white!.lum.toFixed(1)} R_lid=${stats.R_lid!.lum.toFixed(1)}`,
+            );
+            expect(
+              stats.L_white!.lum,
+              `${tier} ${deg}deg L_white lum=${stats.L_white!.lum.toFixed(1)} < L_lid lum=${stats.L_lid!.lum.toFixed(1)}`,
+            ).toBeGreaterThanOrEqual(stats.L_lid!.lum);
+            expect(
+              stats.R_white!.lum,
+              `${tier} ${deg}deg R_white lum=${stats.R_white!.lum.toFixed(1)} < R_lid lum=${stats.R_lid!.lum.toFixed(1)}`,
+            ).toBeGreaterThanOrEqual(stats.R_lid!.lum);
+          }
+        } finally {
+          await page.goto("about:blank").catch(() => {});
+          await browser.close();
+          await served.close();
+        }
+      },
+      120_000,
     );
-    expect(donnieSkinMat.customProgramCacheKey?.()).not.toContain(".sf.");
-
-    lights.set(lightsNow(0.5), frame("film"));
-    expect(lights.eyePoint.uEyeLamp.value).toBeCloseTo(0.5, 5);
-    lights.set(lightsNow(0), frame("film"));
-    expect(lights.eyePoint.uEyeLamp.value).toBe(0);
-  });
+  }
 });

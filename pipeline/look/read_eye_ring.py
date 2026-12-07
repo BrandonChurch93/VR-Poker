@@ -19,11 +19,12 @@ import sys
 import numpy as np
 from PIL import Image
 
-# Default 640x640 fov=6.0 seat-camera eye boxes (y0, y1, x0, x1)
+# Default 640x640 fov=6.0 seat-camera eye boxes (y0, y1, x0, x1) on hand.before-draw seed 1987 tick 1260
+# Camera from [0, 1.25, 0.898] aimed at sal [0, 1.26, -0.859], vince [-0.859, 1.33, 0], donnie [0.857, 1.26, 0] (B2252 (2)):
 MAN_BOXES = {
-    "sal": (220, 320, 5, 115),       # viewer-L eye
-    "vince": (140, 240, 440, 585),   # viewer-R eye
-    "donnie": (140, 240, 145, 265),  # viewer-L eye
+    "sal": (185, 285, 5, 115),       # viewer-L eye
+    "vince": (240, 350, 130, 270),   # viewer-L eye
+    "donnie": (100, 220, 410, 530),  # viewer-R eye
 }
 
 
