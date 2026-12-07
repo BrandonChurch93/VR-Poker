@@ -273,6 +273,22 @@ describe("a peanut is a thing (B2817, 3)", () => {
     expect(next.id).not.toBe(p.id);
   });
 
+  it("eaten is told: one row in world.things.happened on the tick it is eaten, what \"eaten\", naming the peanut, at the mouth, on \"You\"; no such row on any other tick (the lead's B2860, 3)", () => {
+    const n = night();
+    n.step(2);
+    const p = take(n);
+    const mouth = mouthOf(n.world);
+    carryTo(n, inBowl(n), mouth, 60);
+    n.step(30);
+    const eaten = n.rows.filter((h) => (h.what as string) === "eaten");
+    console.log(`MEASURED a peanut carried to the mouth: ${eaten.length} rows of what "eaten": ${eaten.map((h) => `${h.id} on ${h.on} at (${h.at.map((v) => v.toFixed(3)).join(", ")}), ${(far(h.at, mouth) * 1000).toFixed(1)} mm from the mouth, speed ${h.speed}`).join("; ")}; eaten at tick ${String(p.data.eaten)}.`);
+    expect(eaten.length, "rows of what eaten").toBe(1);
+    expect(eaten[0]!.id).toBe(p.id);
+    expect(eaten[0]!.on).toBe("You");
+    expect(eaten[0]!.speed).toBe(0);
+    expect(far(eaten[0]!.at, mouth), "the row's place from the mouth, metres").toBeLessThanOrEqual(PEANUT.mouthM);
+  });
+
   it(`no more than ${PEANUT.most} lie about: ${PEANUT.most + 8} taken and dropped by the bowl, and ${PEANUT.most} are not away`, () => {
     const n = night();
     n.step(2);

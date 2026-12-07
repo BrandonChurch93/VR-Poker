@@ -1,0 +1,227 @@
+// A MAN'S OWN THING (the lead's B2817 (4), Dec 7, 2026: "A row in world.things.happened when the player's
+// hand closes on a man's own thing (his glass, his cards, his chips), naming the man and the thing. Today:
+// held 0 ticks and no row."; B2860 (5): "the hands' builder refuses the hold on any thing whose owner is a
+// man ..., and the closing is still told. Write your row against that"; the word is "grabbed", B2860 (3)).
+//
+// The table's own step in Node. The hands are set as a test sets them (a wrist, a pinch, what is held): no
+// hands unit is stepped but in the last row, which steps the hands' unit as it is on this branch (src/hands,
+// read, not changed; its refusal of a man's thing, 6a9bb27f on agent/blender-hands, is not on this branch).
+// MEASURED in Node; Headset: UNKNOWN.
+import { describe, expect, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3, type World } from "../src/core/world";
+import { handsSystem } from "../src/hands";
+import { tablePort } from "../src/hands/table-port";
+import { HAND, TABLE, system } from "../src/scenes/table";
+
+const clock = clockNumbers();
+const MEN = ["Sal", "Vince", "Donnie"] as const;
+const far = (a: Vec3, b: Vec3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const night = () => {
+  const world: World = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const rows: { tick: number; h: World["things"]["happened"][number] }[] = [];
+  return {
+    world,
+    rows,
+    tick: () => tick,
+    step: (ticks = 1) => {
+      for (let i = 0; i < ticks; i++, tick++) {
+        world.tick = tick;
+        system.step(world, stillInputs(tick, config), tick, ctx);
+        for (const h of world.things.happened) rows.push({ tick, h });
+      }
+    },
+  };
+};
+type Night = ReturnType<typeof night>;
+const thing = (n: Night, id: string): Thing => {
+  const t = n.world.things.list.find((x) => x.id === id);
+  if (!t) throw new Error(`no thing ${id}`);
+  return t;
+};
+type Side = "left" | "right";
+const handAt = (n: Night, at: Vec3, side: Side = "right"): void => {
+  const o = HAND.gripOffset;
+  n.world.hands[side].wrist = { p: [at[0] - o[0], at[1] - o[1], at[2] - o[2]], q: [0, 0, 0, 1] };
+};
+const close = (n: Night, side: Side = "right", fist = false): void => {
+  if (fist) n.world.hands[side].curl = [0, 1, 1, 1, 1];
+  else n.world.hands[side].pinch = 1;
+};
+const open = (n: Night, side: Side = "right"): void => {
+  n.world.hands[side].pinch = 0;
+  n.world.hands[side].curl = [0, 0, 0, 0, 0];
+};
+const grabbed = (n: Night) => n.rows.filter((r) => (r.h.what as string) === "grabbed");
+/** The open hand goes to `at`, waits two ticks, closes; the rows of what "grabbed" written from the closing tick on, 10 ticks. */
+const closeOn = (n: Night, at: Vec3, side: Side = "right", fist = false) => {
+  open(n, side);
+  handAt(n, at, side);
+  n.step(2);
+  const before = grabbed(n).length;
+  const closingTick = n.tick();
+  close(n, side, fist);
+  n.step(10);
+  return { closingTick, rows: grabbed(n).slice(before) };
+};
+/** One of the man's cards is laid on the felt before him, as his row lies after a deal: his, on the table, at rest. */
+const layHisCard = (n: Night, man: (typeof MEN)[number]): Thing => {
+  const glass = thing(n, `glass.${man}`);
+  const card = n.world.things.list.find((t) => t.kind === "card" && t.where !== "away" && t.owner !== man && t.data.seat !== "You")!;
+  // between his glass and the table's middle, 0.12 m from the glass
+  const d = Math.hypot(glass.p[0], glass.p[2]);
+  card.p = [glass.p[0] - (glass.p[0] / d) * 0.12, TABLE.feltY + 0.0005, glass.p[2] - (glass.p[2] / d) * 0.12];
+  card.q = [0, 0, 0, 1];
+  card.v = [0, 0, 0];
+  card.w = [0, 0, 0];
+  card.owner = man;
+  card.where = "table";
+  card.heldBy = null;
+  card.asleep = true;
+  card.data.seat = man;
+  card.data.spot = "row";
+  card.data.slot = 0;
+  card.data.faceUp = false;
+  card.data.path = false;
+  return card;
+};
+
+describe("a row when the player's hand closes on a man's own thing (B2817, 4)", () => {
+  it("his glass, his chips, his roll and his card, each of the three men, a pinch and a fist, either hand: one row of what \"grabbed\" on the closing tick, naming the thing and the man, at the thing's place; none while the hand stays closed; the thing has not moved and is in no hand", () => {
+    const lines: string[] = [];
+    let closings = 0;
+    for (const man of MEN) {
+      const n = night();
+      n.step(3);
+      const card = layHisCard(n, man);
+      n.step(3);
+      const stacks = n.world.things.list.filter((t) => t.kind === "stack" && t.owner === man && t.where === "table");
+      const topStack = stacks.reduce((a, b) => (b.p[1] > a.p[1] ? b : a));
+      const roll = n.world.things.list.find((t) => t.kind === "roll" && t.owner === man)!;
+      const targets: Thing[] = [thing(n, `glass.${man}`), topStack, roll, card];
+      for (const t of targets) {
+        for (const side of ["right", "left"] as const) {
+          for (const fist of [false, true]) {
+            const was: Vec3 = [t.p[0], t.p[1], t.p[2]];
+            // a stack and a roll are taken from above: the grip point at the thing's top
+            const at: Vec3 = t.kind === "stack" || t.kind === "roll" ? [t.p[0], t.p[1] + 0.01, t.p[2]] : [t.p[0], t.p[1], t.p[2]];
+            const got = closeOn(n, at, side, fist);
+            closings++;
+            expect(got.rows.length, `rows of what grabbed for one closing on ${t.id} (${side}, ${fist ? "fist" : "pinch"})`).toBe(1);
+            const r = got.rows[0]!;
+            expect(r.tick, "the row's tick is the closing tick").toBe(got.closingTick);
+            expect(r.h.on, `the man named for ${t.id}`).toBe(man);
+            if (t.kind === "stack") expect(thing(n, r.h.id).owner, "a stack of his pile is named").toBe(man);
+            else expect(r.h.id).toBe(t.id);
+            expect(r.h.speed).toBe(0);
+            expect(far(r.h.at, thing(n, r.h.id).p), "the row's place from the thing, metres").toBeLessThan(1e-9);
+            expect(far(t.p, was), `${t.id} moved, metres`).toBeLessThan(1e-9);
+            expect(t.heldBy).toBe(null);
+            expect(t.owner).toBe(man);
+            open(n, side);
+            n.step(2);
+          }
+        }
+        lines.push(`${man} ${t.kind} ${t.id}: 4 closings (two hands, a pinch and a fist), 4 rows, each on its closing tick, moved 0.0 mm`);
+      }
+    }
+    console.log(`MEASURED ${closings} closings on a man's own thing, the hands set by the test:\n  ${lines.join("\n  ")}`);
+  });
+
+  it("no row: an open hand at his glass; a closing 0.3 m over it; a hand carried in closed; a closing on the player's own glass, on the whiskey bottle and on the bowl of peanuts; a closing by a hand that holds the player's glass beside a man's", () => {
+    const n = night();
+    n.step(3);
+    const glass = thing(n, "glass.Vince");
+    const counts: Record<string, number> = {};
+    // an open hand at his glass
+    open(n);
+    handAt(n, glass.p);
+    n.step(12);
+    counts["an open hand at his glass"] = grabbed(n).length;
+    // a closing 0.3 m over it
+    let had = grabbed(n).length;
+    counts["a closing 0.3 m over it"] = closeOn(n, [glass.p[0], glass.p[1] + 0.3, glass.p[2]]).rows.length;
+    // carried in closed
+    had = grabbed(n).length;
+    for (let i = 0; i <= 20; i++) {
+      handAt(n, [glass.p[0], glass.p[1] + 0.3 * (1 - i / 20), glass.p[2]]);
+      n.step(1);
+    }
+    n.step(5);
+    counts["a hand carried in closed"] = grabbed(n).length - had;
+    open(n);
+    n.step(2);
+    for (const id of ["glass.You", "whiskey_bottle"]) counts[`a closing on ${id}`] = closeOn(n, thing(n, id).p).rows.length;
+    const bowl = n.world.things.list.find((t) => t.kind === "peanut_bowl")!;
+    counts["a closing in the bowl of peanuts"] = closeOn(n, [bowl.p[0], bowl.p[1] + 0.03, bowl.p[2]]).rows.length;
+    // a hand that holds the player's glass, closing (again) beside a man's glass
+    open(n);
+    n.world.hands.right.holds = null;
+    n.step(2);
+    n.world.hands.right.holds = "glass.You";
+    handAt(n, [glass.p[0] + 0.02, glass.p[1], glass.p[2]]);
+    n.step(2);
+    had = grabbed(n).length;
+    close(n);
+    n.step(10);
+    counts["a hand that holds the player's glass, closing beside his"] = grabbed(n).length - had;
+    console.log(`MEASURED rows of what "grabbed": ${Object.entries(counts).map(([k, v]) => `${k} ${v}`).join("; ")}.`);
+    for (const [k, v] of Object.entries(counts)) expect(v, k).toBe(0);
+  });
+
+  it("of two things in reach the nearer is the one: a closing between the player's glass and a man's glass 0.05 m apart names the man's when it is the nearer and writes no row when the player's is", () => {
+    const n = night();
+    n.step(3);
+    const his = thing(n, "glass.Donnie");
+    const mine = thing(n, "glass.You");
+    // the player's glass is stood beside the man's, 0.05 m clear of it toward the table's middle
+    const d = Math.hypot(his.p[0], his.p[2]);
+    const gap = 0.05 + 2 * 0.0395;
+    mine.p = [his.p[0] - (his.p[0] / d) * gap, mine.p[1], his.p[2] - (his.p[2] / d) * gap];
+    n.step(3);
+    const between = (u: number): Vec3 => [his.p[0] + (mine.p[0] - his.p[0]) * u, his.p[1], his.p[2] + (mine.p[2] - his.p[2]) * u];
+    const nearHis = closeOn(n, between(0.4));
+    open(n);
+    n.step(2);
+    const nearMine = closeOn(n, between(0.6));
+    console.log(`MEASURED the two glasses' middles ${(far(his.p, mine.p) * 1000).toFixed(1)} mm apart: closing 0.4 of the way from his: ${nearHis.rows.map((r) => `${r.h.id} on ${r.h.on}`).join(", ") || "no row"}; 0.6 of the way: ${nearMine.rows.map((r) => `${r.h.id} on ${r.h.on}`).join(", ") || "no row"}.`);
+    expect(nearHis.rows.map((r) => `${r.h.id} on ${r.h.on}`)).toEqual(["glass.Donnie on Donnie"]);
+    expect(nearMine.rows.length).toBe(0);
+  });
+
+  it("with the hands' unit stepped as it is on this branch: the right hand closes on each man's glass; one row on the closing tick names the glass and the man, whatever the hands then hold", () => {
+    const lines: string[] = [];
+    for (const man of MEN) {
+      const world: World = emptyWorld(config, config.seed);
+      const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+      const hands = handsSystem(tablePort);
+      hands.init(world, ctx);
+      system.init(world, ctx);
+      const rows: { tick: number; id: string; on: string }[] = [];
+      const glass = world.things.list.find((t) => t.id === `glass.${man}`)!;
+      const was: Vec3 = [glass.p[0], glass.p[1], glass.p[2]];
+      const o = HAND.gripOffset;
+      let heldTicks = 0;
+      let closingTick = -1;
+      for (let tick = 0; tick < 120; tick++) {
+        world.tick = tick;
+        const inputs = stillInputs(tick, config);
+        const closedNow = tick >= 60 && tick < 100;
+        if (closedNow && closingTick < 0) closingTick = tick;
+        inputs.hands.right = { tracked: true, wrist: { p: [was[0] - o[0], was[1] - o[1], was[2] - o[2]], q: [0, 0, 0, 1] }, pinch: closedNow ? 1 : 0, curl: [0, 0, 0, 0, 0], joints: null };
+        hands.step(world, inputs, tick, ctx);
+        system.step(world, inputs, tick, ctx);
+        if (world.hands.right.holds === glass.id) heldTicks++;
+        for (const h of world.things.happened) if ((h.what as string) === "grabbed") rows.push({ tick, id: h.id, on: h.on });
+      }
+      lines.push(`${man}: closing tick ${closingTick}; rows ${rows.map((r) => `${r.id} on ${r.on} at tick ${r.tick}`).join(", ") || "none"}; the hands held the glass ${heldTicks} ticks; it ended ${(far(glass.p, was) * 1000).toFixed(1)} mm from where it stood`);
+      expect(rows.length, `rows of what grabbed for one closing on glass.${man}`).toBe(1);
+      expect(rows[0]).toEqual({ tick: closingTick, id: `glass.${man}`, on: man });
+    }
+    console.log(`MEASURED with the hands' unit of this branch stepped before the table (its refusal of a man's thing is not on this branch; the ticks held are printed with no bar):\n  ${lines.join("\n  ")}`);
+  });
+});
