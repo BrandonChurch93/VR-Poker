@@ -1,0 +1,188 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/split_points.py",
+ "before": null,
+ "files": {
+  "donnie-head.film.glb": {
+   "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "draws": {
+    "eyeball_L": {
+     "points": 434,
+     "setsThatShareAPlace": 0,
+     "splitSinceBefore": null,
+     "inShapes": {
+      "shapes": 0,
+      "setsCarriedApartOver001Mm": 0,
+      "worst": {
+       "apartMm": 0.0
+      }
+     }
+    },
+    "eyeball_R": {
+     "points": 434,
+     "setsThatShareAPlace": 0,
+     "splitSinceBefore": null,
+     "inShapes": {
+      "shapes": 0,
+      "setsCarriedApartOver001Mm": 0,
+      "worst": {
+       "apartMm": 0.0
+      }
+     }
+    },
+    "hair": {
+     "points": 10542,
+     "setsThatShareAPlace": 5,
+     "splitSinceBefore": null,
+     "inShapes": {
+      "shapes": 0,
+      "setsCarriedApartOver001Mm": 0,
+      "worst": {
+       "apartMm": 0.0
+      }
+     }
+    },
+    "head": {
+     "points": 15723,
+     "setsThatShareAPlace": 1919,
+     "splitSinceBefore": null,
+     "inShapes": {
+      "shapes": 67,
+      "setsCarriedApartOver001Mm": 66,
+      "worst": {
+       "apartMm": 8.2383,
+       "shape": "eyeBlinkLeft",
+       "points": [
+        12719,
+        12747,
+        12757,
+        12758,
+        12842,
+        12843,
+        12856,
+        12891,
+        12979,
+        13042
+       ],
+       "atMm": [
+        55.47,
+        4.36,
+        -4.49
+       ]
+      }
+     }
+    },
+    "gums": {
+     "points": 658,
+     "setsThatShareAPlace": 0,
+     "splitSinceBefore": null,
+     "inShapes": {
+      "shapes": 18,
+      "setsCarriedApartOver001Mm": 0,
+      "worst": {
+       "apartMm": 0.0
+      }
+     }
+    },
+    "teeth_lower": {
+     "points": 460,
+     "setsThatShareAPlace": 0,
+     "splitSinceBefore": null,
+     "inShapes": {
+      "shapes": 18,
+      "setsCarriedApartOver001Mm": 0,
+      "worst": {
+       "apartMm": 0.0
+      }
+     }
+    },
+    "teeth_upper": {
+     "points": 760,
+     "setsThatShareAPlace": 0,
+     "splitSinceBefore": null,
+     "inShapes": {
+      "shapes": 0,
+      "setsCarriedApartOver001Mm": 0,
+      "worst": {
+       "apartMm": 0.0
+      }
+     }
+    }
+   }
+  },
+  "donnie-head.rough.glb": {
+   "headSha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+   "draws": {
+    "eyeball_L": {
+     "points": 110,
+     "setsThatShareAPlace": 0,
+     "splitSinceBefore": null,
+     "inShapes": {
+      "shapes": 0,
+      "setsCarriedApartOver001Mm": 0,
+      "worst": {
+       "apartMm": 0.0
+      }
+     }
+    },
+    "eyeball_R": {
+     "points": 110,
+     "setsThatShareAPlace": 0,
+     "splitSinceBefore": null,
+     "inShapes": {
+      "shapes": 0,
+      "setsCarriedApartOver001Mm": 0,
+      "worst": {
+       "apartMm": 0.0
+      }
+     }
+    },
+    "head": {
+     "points": 6664,
+     "setsThatShareAPlace": 713,
+     "splitSinceBefore": null,
+     "inShapes": {
+      "shapes": 57,
+      "setsCarriedApartOver001Mm": 27,
+      "worst": {
+       "apartMm": 6.3985,
+       "shape": "eyeBlinkLeft",
+       "points": [
+        3220,
+        3234,
+        3235,
+        3277,
+        3278,
+        3279,
+        3288,
+        3289,
+        3290,
+        3291,
+        3328,
+        3512,
+        3516,
+        3549
+       ],
+       "atMm": [
+        56.58,
+        3.75,
+        -5.18
+       ]
+      }
+     }
+    },
+    "mouth": {
+     "points": 868,
+     "setsThatShareAPlace": 0,
+     "splitSinceBefore": null,
+     "inShapes": {
+      "shapes": 15,
+      "setsCarriedApartOver001Mm": 0,
+      "worst": {
+       "apartMm": 0.0
+      }
+     }
+    }
+   }
+  }
+ }
+}

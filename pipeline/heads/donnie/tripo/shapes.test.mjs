@@ -1392,3 +1392,37 @@ describe("Donnie's far eye's dark at the look at his cards from the seat at 26.3
     }
   });
 });
+
+/**
+ * B2319 (3), row first, found while tracing the far eye's specks: a seam of the skin is two or more points at one place, and a tool that
+ * moves one of them by another length than the others opens a slit there. split_points.py counts, in the draw `head`, the sets of points
+ * that share a place at rest (within 0.0001 mm). The pair named at 551429254 has 1,919 on film and 713 on rough. The lid's trial (film
+ * sha256 e7aa375f, not landed; lid_over_disc.py) took the two points of three such sets forward by different lengths: rows 4696 and 7819
+ * stand 0.305 mm apart, 4498 and 7820 0.042 mm, 4386 and 7821 0.029 mm (the first two sets are the four middle points the specks at px
+ * row 390 were traced to).
+ * The first cells ask of the head file as it stands that it keeps as many sets as the named pair. The last asks of a trial that is not
+ * landed, while the json holds one, that no set of the file it was built from is split: it fails until the trial is mended, and a trial
+ * does not land while it fails. What the row cannot say: whether a slit shows on the page. The reader's count of sets that a shape
+ * carries apart is a reading only and no row holds it. The row says nothing of how the eye looks.
+ */
+describe("Donnie's points that share a place at rest stay on one place (B2319 (3))", () => {
+  const doc = JSON.parse(readFileSync(`${DIR}/points_that_share_a_place.json`, "utf8"));
+  const trial = JSON.parse(readFileSync(`${DIR}/points_that_share_a_place_trial_not_landed.json`, "utf8"));
+  for (const [tier, bar] of [["film", 1919], ["rough", 713]]) {
+    it(`${tier}: the draw head keeps ${bar} sets of points that share a place or more, read on this head file`, () => {
+      const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+      const f = doc.files[`donnie-head.${tier}.glb`];
+      console.log(`donnie tripo head, ${tier}: ${f.draws.head.setsThatShareAPlace} sets of points share a place at rest in the draw head (the pair named at 55142925: ${bar})`);
+      expect(f.headSha256).toBe(own);
+      expect(f.draws.head.setsThatShareAPlace).toBeGreaterThanOrEqual(bar);
+    });
+  }
+  it("film, a trial that is not landed: no set of the file it was built from is split", () => {
+    const names = Object.keys(trial.files);
+    for (const n of names) {
+      const h = trial.files[n].draws.head;
+      console.log(`donnie tripo head, film, the trial that is not landed (sha256 ${trial.files[n].headSha256.slice(0, 8)}), built from sha256 ${trial.before.sha256.slice(0, 8)}: ${h.splitSinceBefore.length} sets split${h.splitSinceBefore.map((q) => ` [${q.points}] ${q.nowApartMm} mm`).join("")}`);
+    }
+    for (const n of names) expect(trial.files[n].draws.head.splitSinceBefore.length).toBe(0);
+  });
+});
