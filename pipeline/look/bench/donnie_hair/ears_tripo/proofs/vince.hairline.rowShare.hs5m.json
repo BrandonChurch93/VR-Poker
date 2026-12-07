@@ -1,0 +1,39 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/row_share.py",
+ "rowsFile": "vince.hairline.rows48.json",
+ "rows": 48,
+ "heads": {
+  "hs5m": {
+   "head": "hs5m.glb",
+   "headSha256": "1fcf1ac8f41e3bde8294564ef024cf5dc2c0717684d2ca0fe230efe449de1605",
+   "bytes": 3534640,
+   "largestRow": 5044,
+   "itsShareInThousandths": 0.994,
+   "pointsOfTheFile_allMeshes": 7984
+  },
+  "hs5": {
+   "head": "hs5.glb",
+   "headSha256": "de257aa129034bbe56e428ef791d9712b58e55b369583a8aa197afa71951313b",
+   "bytes": 3534144,
+   "largestRow": 5044,
+   "itsShareInThousandths": 1.053,
+   "pointsOfTheFile_allMeshes": 7984
+  },
+  "hs4m": {
+   "head": "hs4m.glb",
+   "headSha256": "5c90bdf914a6b240d1e750118d6a28400c337219fa24f6e1a132b0e4b1b72885",
+   "bytes": 3530416,
+   "largestRow": 5044,
+   "itsShareInThousandths": 0.993,
+   "pointsOfTheFile_allMeshes": 7973
+  },
+  "hs4": {
+   "head": "hs4.glb",
+   "headSha256": "e20022f23c9a9ab9b2a1e0701dff7fbab74b59a212d0458b873c73b9a9e73851",
+   "bytes": 3531296,
+   "largestRow": 5044,
+   "itsShareInThousandths": 1.053,
+   "pointsOfTheFile_allMeshes": 7973
+  }
+ }
+}

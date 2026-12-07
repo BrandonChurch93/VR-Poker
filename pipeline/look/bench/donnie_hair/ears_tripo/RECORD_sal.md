@@ -1536,3 +1536,10 @@ Made by `hairline_island.py --rows <the 104> --colour own|his --texelsAMm 1.4 --
 
 ### hs5m, A DRY COUNT NAMED 5:50:32 PM MT, Dec 6, BEFORE IT IS RUN (a trial; not drawn; bound nowhere)
 - WHY: Vince's head's builder binds at 1.36 texels a mm; hs5 was made at 1.4. If the lead chooses hs5, the file he would make is hs5 at 1.36. hs5m = `hairline_step.py --hairNotSkin --fadeMm 4 --fadeNormalTo outside --texelsAMm 1.36` on the pair (git blob 9d975468 at a291090d) with `proofs/vince.hairline.rows48.json`. Read: points, bytes, row HS, and the largest row's share of the colour picture (his bar of B1726 (2): 1.000 thousandths), reckoned by me from the file's own unwrapping. No still.
+
+### hs5m, THE DRY COUNT READ 5:51:16 PM MT, Dec 6 (MEASURED; trial copy in /tmp, NOT drawn, offered to nobody; `proofs/vince.hairline.step.hs5m.json`, `proofs/vince.hairline.rowHS.hs5m.json`, `proofs/vince.hairline.rowShare.hs5m.json` by `tools/row_share.py`)
+- THE PAIR: Vince's bound pair, `pipeline/heads/vince/tripo/built/vince-head.rough.glb`, git blob 9d975468 at a291090d (sha256 96aeaba8, 3,517,756 B).
+- hs5m (48 rows at 1.36 texels a mm, the fade as hs4): sha256 1fcf1ac8, 3,534,640 B: +16,884 B on the pair. Points +37: the file 7,984 of 8,000, 16 spare (as hs5). 12,646 triangles in the head's mesh.
+- ROW HS: least 1.204 texels a mm: MET; 0 skin texels of 10,440: MET.
+- The largest row's share of the colour picture, my reckoning from the file's unwrapping: row 5044 (one of the 39), 0.994 thousandths on hs5m; 1.053 on hs5 and hs4 (at 1.4); 0.993 on hs4m. The last two are the numbers Vince's head's builder gave for his own row (1.053 at 1.4, 0.993 at 1.36), so my reckoning agrees with his where both exist; his row itself on hs5m is UNKNOWN to me.
+- UNKNOWN: rows GL, W, S, ST, TM and the look of hs5m; no still of it is drawn.
