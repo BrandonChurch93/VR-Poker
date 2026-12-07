@@ -1,0 +1,201 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/dent_glint_row.py",
+ "box": [
+  1010,
+  540,
+  1070,
+  585
+ ],
+ "darkLumUnder": 40,
+ "skinLumOver": 105,
+ "skinRedOver": 150,
+ "his": {
+  "still": "his.rough.x3.rest.rest.png",
+  "stillSha256": "b21eed40c7d11efa00ae879888e173057e12447ee6beb5e9b2713bc91bf58c4a",
+  "head": {
+   "file": "/tmp/vh/his.inframe.glb",
+   "sha256": "265cdf4902e60c48c7f23f724600c6b30797a43c7b62b051ea51ad6e9b94a54e",
+   "bytes": 105838012
+  },
+  "camera": {
+   "name": "x3",
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    -0.81,
+    1.47,
+    -0.02
+   ],
+   "fovDeg": 26.3
+  },
+  "view": {
+   "name": "rest",
+   "yaw": 0,
+   "pitch": 0
+  },
+  "forward": [
+   0.9996,
+   0.0215,
+   0.0195
+  ],
+  "checkout": {
+   "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+   "filesThatDifferFromTheCommit": 0
+  },
+  "betweenPx": 12,
+  "bodies": 6,
+  "largestBodyPx": 3,
+  "skinPxClosedInByTheLargestBody": 0,
+  "bodiesOf4PxOrMore": [],
+  "darkPx": 1501,
+  "skinPx": 1187
+ },
+ "stills": {
+  "hs5m": {
+   "still": "hs5m.rough.x3.rest.rest.png",
+   "stillSha256": "f29f36a9342c3aa406f7e9a61a60f8828024ec7908934f77eb27eb03dd586d9a",
+   "head": {
+    "file": "/tmp/vh/c/hs5m.glb",
+    "sha256": "1fcf1ac8f41e3bde8294564ef024cf5dc2c0717684d2ca0fe230efe449de1605",
+    "bytes": 3534640
+   },
+   "camera": {
+    "name": "x3",
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     -0.81,
+     1.47,
+     -0.02
+    ],
+    "fovDeg": 26.3
+   },
+   "view": {
+    "name": "rest",
+    "yaw": 0,
+    "pitch": 0
+   },
+   "forward": [
+    0.9996,
+    0.0215,
+    0.0195
+   ],
+   "checkout": {
+    "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+    "filesThatDifferFromTheCommit": 0
+   },
+   "betweenPx": 74,
+   "bodies": 7,
+   "largestBodyPx": 62,
+   "skinPxClosedInByTheLargestBody": 0,
+   "bodiesOf4PxOrMore": [
+    {
+     "px": 62,
+     "box": [
+      1031,
+      564,
+      1047,
+      572
+     ],
+     "meanColour": [
+      95.4,
+      60.5,
+      53.3
+     ]
+    },
+    {
+     "px": 4,
+     "box": [
+      1023,
+      562,
+      1027,
+      565
+     ],
+     "meanColour": [
+      90.0,
+      64.0,
+      55.0
+     ]
+    }
+   ],
+   "darkPx": 1569,
+   "skinPx": 1057,
+   "GD1": {
+    "asks": "the largest body of between px: no more than his file's",
+    "this": 62,
+    "his": 3,
+    "met": false
+   },
+   "GD2": {
+    "asks": "the between px of the box: no more than his file's",
+    "this": 74,
+    "his": 12,
+    "met": false
+   },
+   "met": false
+  },
+  "hs5fn": {
+   "still": "hs5fn.rough.x3.rest.rest.png",
+   "stillSha256": "dcc138352ce5f6f9306f158fae739686ad12b0eeeb959b831d2b416c160a40e1",
+   "head": {
+    "file": "/tmp/vh/c/hs5fn.glb",
+    "sha256": "037a98af199b3881557bd6f36887a517cd1ba83848b25af5fc31ae8048c96028",
+    "bytes": 3548764
+   },
+   "camera": {
+    "name": "x3",
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     -0.81,
+     1.47,
+     -0.02
+    ],
+    "fovDeg": 26.3
+   },
+   "view": {
+    "name": "rest",
+    "yaw": 0,
+    "pitch": 0
+   },
+   "forward": [
+    0.9996,
+    0.0215,
+    0.0195
+   ],
+   "checkout": {
+    "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+    "filesThatDifferFromTheCommit": 0
+   },
+   "betweenPx": 9,
+   "bodies": 6,
+   "largestBodyPx": 2,
+   "skinPxClosedInByTheLargestBody": 0,
+   "bodiesOf4PxOrMore": [],
+   "darkPx": 1647,
+   "skinPx": 1044,
+   "GD1": {
+    "asks": "the largest body of between px: no more than his file's",
+    "this": 2,
+    "his": 3,
+    "met": true
+   },
+   "GD2": {
+    "asks": "the between px of the box: no more than his file's",
+    "this": 9,
+    "his": 12,
+    "met": true
+   },
+   "met": true
+  }
+ }
+}
