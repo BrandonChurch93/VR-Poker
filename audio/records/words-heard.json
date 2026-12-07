@@ -77591,6 +77591,1204 @@
    "model": "small.en",
    "when": "Dec 7, 2026, 2:28 AM MT",
    "file": "out/work/sound/rest-cuts/G5.09.take1/G5.09.wav"
+  },
+  "e9a29bf236a87a30cf7024dc66c8f01187cd6d4b0bacbb2b54e60a0440dbea78:small.en": {
+   "text": "Clippers don't look at me. I got nothing left to cut. Then why is he looking at me Uncle Sal? Why is he looking at me?",
+   "words": [
+    {
+     "w": "Clippers",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.565
+    },
+    {
+     "w": "don't",
+     "start": 0.44,
+     "end": 1.28,
+     "p": 0.733
+    },
+    {
+     "w": "look",
+     "start": 1.28,
+     "end": 1.42,
+     "p": 0.997
+    },
+    {
+     "w": "at",
+     "start": 1.42,
+     "end": 1.56,
+     "p": 0.999
+    },
+    {
+     "w": "me.",
+     "start": 1.56,
+     "end": 1.84,
+     "p": 0.999
+    },
+    {
+     "w": "I",
+     "start": 2.08,
+     "end": 2.3,
+     "p": 0.997
+    },
+    {
+     "w": "got",
+     "start": 2.3,
+     "end": 2.44,
+     "p": 0.983
+    },
+    {
+     "w": "nothing",
+     "start": 2.44,
+     "end": 2.68,
+     "p": 0.992
+    },
+    {
+     "w": "left",
+     "start": 2.68,
+     "end": 2.96,
+     "p": 0.999
+    },
+    {
+     "w": "to",
+     "start": 2.96,
+     "end": 3.16,
+     "p": 0.984
+    },
+    {
+     "w": "cut.",
+     "start": 3.16,
+     "end": 3.68,
+     "p": 0.997
+    },
+    {
+     "w": "Then",
+     "start": 3.68,
+     "end": 3.94,
+     "p": 0.658
+    },
+    {
+     "w": "why",
+     "start": 3.94,
+     "end": 4.1,
+     "p": 0.948
+    },
+    {
+     "w": "is",
+     "start": 4.1,
+     "end": 4.2,
+     "p": 0.832
+    },
+    {
+     "w": "he",
+     "start": 4.2,
+     "end": 4.28,
+     "p": 0.986
+    },
+    {
+     "w": "looking",
+     "start": 4.28,
+     "end": 4.44,
+     "p": 0.982
+    },
+    {
+     "w": "at",
+     "start": 4.44,
+     "end": 4.6,
+     "p": 0.999
+    },
+    {
+     "w": "me",
+     "start": 4.6,
+     "end": 4.84,
+     "p": 0.995
+    },
+    {
+     "w": "Uncle",
+     "start": 4.84,
+     "end": 5.38,
+     "p": 0.191
+    },
+    {
+     "w": "Sal?",
+     "start": 5.38,
+     "end": 5.7,
+     "p": 0.692
+    },
+    {
+     "w": "Why",
+     "start": 5.98,
+     "end": 6.08,
+     "p": 0.951
+    },
+    {
+     "w": "is",
+     "start": 6.08,
+     "end": 6.22,
+     "p": 0.994
+    },
+    {
+     "w": "he",
+     "start": 6.22,
+     "end": 6.32,
+     "p": 0.997
+    },
+    {
+     "w": "looking",
+     "start": 6.32,
+     "end": 6.54,
+     "p": 0.998
+    },
+    {
+     "w": "at",
+     "start": 6.54,
+     "end": 6.72,
+     "p": 0.998
+    },
+    {
+     "w": "me?",
+     "start": 6.72,
+     "end": 6.92,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 10:37 AM MT",
+   "file": "audio/voice/source/rest.G5.m01.take1.third.wav"
+  },
+  "e9a29bf236a87a30cf7024dc66c8f01187cd6d4b0bacbb2b54e60a0440dbea78:medium.en": {
+   "text": "Clippers don't look at me. I got nothing left to cut Tim. Why is he looking at me uncle Sal? Why is he looking at me?",
+   "words": [
+    {
+     "w": "Clippers",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.911
+    },
+    {
+     "w": "don't",
+     "start": 0.46,
+     "end": 1.32,
+     "p": 0.621
+    },
+    {
+     "w": "look",
+     "start": 1.32,
+     "end": 1.46,
+     "p": 0.997
+    },
+    {
+     "w": "at",
+     "start": 1.46,
+     "end": 1.6,
+     "p": 1
+    },
+    {
+     "w": "me.",
+     "start": 1.6,
+     "end": 1.9,
+     "p": 0.999
+    },
+    {
+     "w": "I",
+     "start": 2,
+     "end": 2.32,
+     "p": 0.998
+    },
+    {
+     "w": "got",
+     "start": 2.32,
+     "end": 2.46,
+     "p": 0.997
+    },
+    {
+     "w": "nothing",
+     "start": 2.46,
+     "end": 2.78,
+     "p": 0.995
+    },
+    {
+     "w": "left",
+     "start": 2.78,
+     "end": 2.98,
+     "p": 0.999
+    },
+    {
+     "w": "to",
+     "start": 2.98,
+     "end": 3.16,
+     "p": 0.988
+    },
+    {
+     "w": "cut",
+     "start": 3.16,
+     "end": 3.6,
+     "p": 0.999
+    },
+    {
+     "w": "Tim.",
+     "start": 3.6,
+     "end": 3.96,
+     "p": 0.287
+    },
+    {
+     "w": "Why",
+     "start": 4.08,
+     "end": 4.12,
+     "p": 0.974
+    },
+    {
+     "w": "is",
+     "start": 4.12,
+     "end": 4.2,
+     "p": 0.891
+    },
+    {
+     "w": "he",
+     "start": 4.2,
+     "end": 4.3,
+     "p": 0.999
+    },
+    {
+     "w": "looking",
+     "start": 4.3,
+     "end": 4.48,
+     "p": 0.996
+    },
+    {
+     "w": "at",
+     "start": 4.48,
+     "end": 4.64,
+     "p": 1
+    },
+    {
+     "w": "me",
+     "start": 4.64,
+     "end": 4.92,
+     "p": 0.999
+    },
+    {
+     "w": "uncle",
+     "start": 4.92,
+     "end": 5.44,
+     "p": 0.448
+    },
+    {
+     "w": "Sal?",
+     "start": 5.44,
+     "end": 5.74,
+     "p": 0.503
+    },
+    {
+     "w": "Why",
+     "start": 5.98,
+     "end": 6.12,
+     "p": 0.995
+    },
+    {
+     "w": "is",
+     "start": 6.12,
+     "end": 6.24,
+     "p": 0.998
+    },
+    {
+     "w": "he",
+     "start": 6.24,
+     "end": 6.36,
+     "p": 0.999
+    },
+    {
+     "w": "looking",
+     "start": 6.36,
+     "end": 6.56,
+     "p": 0.998
+    },
+    {
+     "w": "at",
+     "start": 6.56,
+     "end": 6.72,
+     "p": 1
+    },
+    {
+     "w": "me?",
+     "start": 6.72,
+     "end": 6.96,
+     "p": 1
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 7, 2026, 10:37 AM MT",
+   "file": "audio/voice/source/rest.G5.m01.take1.third.wav"
+  },
+  "a52dfd6f2e5735de256ef1ca3ceb891ae024fc9841e0b0a608f8170073d0fcfd:small.en": {
+   "text": "Clippers, don't look at me. I got nothing left to cut.",
+   "words": [
+    {
+     "w": "Clippers,",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.476
+    },
+    {
+     "w": "don't",
+     "start": 0.92,
+     "end": 1.24,
+     "p": 0.99
+    },
+    {
+     "w": "look",
+     "start": 1.24,
+     "end": 1.38,
+     "p": 0.999
+    },
+    {
+     "w": "at",
+     "start": 1.38,
+     "end": 1.52,
+     "p": 0.998
+    },
+    {
+     "w": "me.",
+     "start": 1.52,
+     "end": 1.76,
+     "p": 0.999
+    },
+    {
+     "w": "I",
+     "start": 2.12,
+     "end": 2.26,
+     "p": 0.994
+    },
+    {
+     "w": "got",
+     "start": 2.26,
+     "end": 2.4,
+     "p": 0.915
+    },
+    {
+     "w": "nothing",
+     "start": 2.4,
+     "end": 2.64,
+     "p": 0.884
+    },
+    {
+     "w": "left",
+     "start": 2.64,
+     "end": 2.92,
+     "p": 0.998
+    },
+    {
+     "w": "to",
+     "start": 2.92,
+     "end": 3.12,
+     "p": 0.996
+    },
+    {
+     "w": "cut.",
+     "start": 3.12,
+     "end": 3.4,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 10:37 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.G5.m01.take1.third/G5.01.wav"
+  },
+  "e2a1d5db0e985f2175efa295a79a0531bbf366c8b147a64d9f417fb3dd1f26e1:small.en": {
+   "text": "Uncle Sal, why is he looking at me?",
+   "words": [
+    {
+     "w": "Uncle",
+     "start": 1.22,
+     "end": 1.6,
+     "p": 0.084
+    },
+    {
+     "w": "Sal,",
+     "start": 1.6,
+     "end": 1.94,
+     "p": 0.491
+    },
+    {
+     "w": "why",
+     "start": 2.26,
+     "end": 2.32,
+     "p": 0.964
+    },
+    {
+     "w": "is",
+     "start": 2.32,
+     "end": 2.48,
+     "p": 0.927
+    },
+    {
+     "w": "he",
+     "start": 2.48,
+     "end": 2.56,
+     "p": 0.994
+    },
+    {
+     "w": "looking",
+     "start": 2.56,
+     "end": 2.72,
+     "p": 0.961
+    },
+    {
+     "w": "at",
+     "start": 2.72,
+     "end": 2.96,
+     "p": 0.995
+    },
+    {
+     "w": "me?",
+     "start": 2.96,
+     "end": 3.14,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 10:37 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.G5.m01.take1.third/G5.02.wav"
+  },
+  "e2a1d5db0e985f2175efa295a79a0531bbf366c8b147a64d9f417fb3dd1f26e1:medium.en": {
+   "text": "Then why is he looking at me? Uncle Sal, why is he looking at me?",
+   "words": [
+    {
+     "w": "Then",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.501
+    },
+    {
+     "w": "why",
+     "start": 0.2,
+     "end": 0.36,
+     "p": 0.98
+    },
+    {
+     "w": "is",
+     "start": 0.36,
+     "end": 0.44,
+     "p": 0.485
+    },
+    {
+     "w": "he",
+     "start": 0.44,
+     "end": 0.54,
+     "p": 0.996
+    },
+    {
+     "w": "looking",
+     "start": 0.54,
+     "end": 0.7,
+     "p": 0.927
+    },
+    {
+     "w": "at",
+     "start": 0.7,
+     "end": 0.86,
+     "p": 0.997
+    },
+    {
+     "w": "me?",
+     "start": 0.86,
+     "end": 1.08,
+     "p": 0.992
+    },
+    {
+     "w": "Uncle",
+     "start": 1.58,
+     "end": 1.66,
+     "p": 0.989
+    },
+    {
+     "w": "Sal,",
+     "start": 1.66,
+     "end": 1.98,
+     "p": 0.56
+    },
+    {
+     "w": "why",
+     "start": 2.2,
+     "end": 2.34,
+     "p": 0.977
+    },
+    {
+     "w": "is",
+     "start": 2.34,
+     "end": 2.48,
+     "p": 0.984
+    },
+    {
+     "w": "he",
+     "start": 2.48,
+     "end": 2.6,
+     "p": 0.998
+    },
+    {
+     "w": "looking",
+     "start": 2.6,
+     "end": 2.8,
+     "p": 0.992
+    },
+    {
+     "w": "at",
+     "start": 2.8,
+     "end": 2.96,
+     "p": 0.998
+    },
+    {
+     "w": "me?",
+     "start": 2.96,
+     "end": 3.16,
+     "p": 0.999
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 7, 2026, 10:37 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.G5.m01.take1.third/G5.02.wav"
+  },
+  "3d46e77c06f0c83a943893745a1e29f8b8d8fd6bb85556b1711acb1feb6bd7f4:small.en": {
+   "text": "The jacket! Did it get the jacket? We're good. We're good.",
+   "words": [
+    {
+     "w": "The",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.736
+    },
+    {
+     "w": "jacket!",
+     "start": 0.24,
+     "end": 0.54,
+     "p": 0.86
+    },
+    {
+     "w": "Did",
+     "start": 0.96,
+     "end": 1.1,
+     "p": 0.974
+    },
+    {
+     "w": "it",
+     "start": 1.1,
+     "end": 1.2,
+     "p": 0.508
+    },
+    {
+     "w": "get",
+     "start": 1.2,
+     "end": 1.3,
+     "p": 0.999
+    },
+    {
+     "w": "the",
+     "start": 1.3,
+     "end": 1.42,
+     "p": 0.994
+    },
+    {
+     "w": "jacket?",
+     "start": 1.42,
+     "end": 1.72,
+     "p": 0.995
+    },
+    {
+     "w": "We're",
+     "start": 2.66,
+     "end": 3.14,
+     "p": 0.837
+    },
+    {
+     "w": "good.",
+     "start": 3.14,
+     "end": 3.34,
+     "p": 0.993
+    },
+    {
+     "w": "We're",
+     "start": 3.74,
+     "end": 3.9,
+     "p": 0.991
+    },
+    {
+     "w": "good.",
+     "start": 3.9,
+     "end": 4.06,
+     "p": 0.988
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 10:38 AM MT",
+   "file": "audio/voice/source/C5.06.take1.third.wav"
+  },
+  "fd912f66e072bef7c48a73c86c43206d9fa045160d61be91d617e9690d49cbe2:small.en": {
+   "text": "The jacket! Did it get the jacket? We're good. We're good.",
+   "words": [
+    {
+     "w": "The",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.717
+    },
+    {
+     "w": "jacket!",
+     "start": 0.24,
+     "end": 0.5,
+     "p": 0.83
+    },
+    {
+     "w": "Did",
+     "start": 0.94,
+     "end": 1.08,
+     "p": 0.975
+    },
+    {
+     "w": "it",
+     "start": 1.08,
+     "end": 1.16,
+     "p": 0.477
+    },
+    {
+     "w": "get",
+     "start": 1.16,
+     "end": 1.28,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 1.28,
+     "end": 1.4,
+     "p": 0.993
+    },
+    {
+     "w": "jacket?",
+     "start": 1.4,
+     "end": 1.7,
+     "p": 0.995
+    },
+    {
+     "w": "We're",
+     "start": 2.66,
+     "end": 3.14,
+     "p": 0.835
+    },
+    {
+     "w": "good.",
+     "start": 3.14,
+     "end": 3.3,
+     "p": 0.993
+    },
+    {
+     "w": "We're",
+     "start": 3.72,
+     "end": 3.88,
+     "p": 0.99
+    },
+    {
+     "w": "good.",
+     "start": 3.88,
+     "end": 4.04,
+     "p": 0.987
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 10:38 AM MT",
+   "file": "out/work/sound/rest-cuts/C5.06.take1.third/C5.06.wav"
+  },
+  "17e4564a34bbd0b0938660ea5305f9e3c7bb90eb15d10ccca7fb01b0c4919c98:small.en": {
+   "text": "Clippers don't look at me. I got nothing left to cut then why is he looking at me uncle Sal? Why is he looking at me?",
+   "words": [
+    {
+     "w": "Clippers",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.669
+    },
+    {
+     "w": "don't",
+     "start": 0.46,
+     "end": 1.3,
+     "p": 0.774
+    },
+    {
+     "w": "look",
+     "start": 1.3,
+     "end": 1.44,
+     "p": 0.996
+    },
+    {
+     "w": "at",
+     "start": 1.44,
+     "end": 1.58,
+     "p": 0.999
+    },
+    {
+     "w": "me.",
+     "start": 1.58,
+     "end": 1.84,
+     "p": 0.999
+    },
+    {
+     "w": "I",
+     "start": 1.98,
+     "end": 2.3,
+     "p": 0.998
+    },
+    {
+     "w": "got",
+     "start": 2.3,
+     "end": 2.44,
+     "p": 0.995
+    },
+    {
+     "w": "nothing",
+     "start": 2.44,
+     "end": 2.68,
+     "p": 0.994
+    },
+    {
+     "w": "left",
+     "start": 2.68,
+     "end": 2.96,
+     "p": 0.999
+    },
+    {
+     "w": "to",
+     "start": 2.96,
+     "end": 3.14,
+     "p": 0.99
+    },
+    {
+     "w": "cut",
+     "start": 3.14,
+     "end": 3.6,
+     "p": 0.998
+    },
+    {
+     "w": "then",
+     "start": 3.6,
+     "end": 3.88,
+     "p": 0.324
+    },
+    {
+     "w": "why",
+     "start": 3.88,
+     "end": 4.06,
+     "p": 0.701
+    },
+    {
+     "w": "is",
+     "start": 4.06,
+     "end": 4.16,
+     "p": 0.794
+    },
+    {
+     "w": "he",
+     "start": 4.16,
+     "end": 4.24,
+     "p": 0.99
+    },
+    {
+     "w": "looking",
+     "start": 4.24,
+     "end": 4.44,
+     "p": 0.991
+    },
+    {
+     "w": "at",
+     "start": 4.44,
+     "end": 4.6,
+     "p": 0.983
+    },
+    {
+     "w": "me",
+     "start": 4.6,
+     "end": 4.9,
+     "p": 0.998
+    },
+    {
+     "w": "uncle",
+     "start": 4.9,
+     "end": 5.44,
+     "p": 0.219
+    },
+    {
+     "w": "Sal?",
+     "start": 5.44,
+     "end": 5.7,
+     "p": 0.68
+    },
+    {
+     "w": "Why",
+     "start": 5.9,
+     "end": 5.96,
+     "p": 0.987
+    },
+    {
+     "w": "is",
+     "start": 5.96,
+     "end": 6.08,
+     "p": 0.997
+    },
+    {
+     "w": "he",
+     "start": 6.08,
+     "end": 6.18,
+     "p": 0.997
+    },
+    {
+     "w": "looking",
+     "start": 6.18,
+     "end": 6.4,
+     "p": 0.995
+    },
+    {
+     "w": "at",
+     "start": 6.4,
+     "end": 6.58,
+     "p": 0.997
+    },
+    {
+     "w": "me?",
+     "start": 6.58,
+     "end": 6.8,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 10:39 AM MT",
+   "file": "audio/voice/source/rest.G5.m01.take1.fourth.wav"
+  },
+  "17e4564a34bbd0b0938660ea5305f9e3c7bb90eb15d10ccca7fb01b0c4919c98:medium.en": {
+   "text": "Clippers don't look at me. I got nothing left to cut then why is he looking at me uncle Sal? Why is he looking at me?",
+   "words": [
+    {
+     "w": "Clippers",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.911
+    },
+    {
+     "w": "don't",
+     "start": 0.48,
+     "end": 1.34,
+     "p": 0.604
+    },
+    {
+     "w": "look",
+     "start": 1.34,
+     "end": 1.46,
+     "p": 0.996
+    },
+    {
+     "w": "at",
+     "start": 1.46,
+     "end": 1.6,
+     "p": 0.999
+    },
+    {
+     "w": "me.",
+     "start": 1.6,
+     "end": 1.88,
+     "p": 0.999
+    },
+    {
+     "w": "I",
+     "start": 2,
+     "end": 2.32,
+     "p": 0.998
+    },
+    {
+     "w": "got",
+     "start": 2.32,
+     "end": 2.46,
+     "p": 0.998
+    },
+    {
+     "w": "nothing",
+     "start": 2.46,
+     "end": 2.76,
+     "p": 0.994
+    },
+    {
+     "w": "left",
+     "start": 2.76,
+     "end": 2.96,
+     "p": 0.999
+    },
+    {
+     "w": "to",
+     "start": 2.96,
+     "end": 3.14,
+     "p": 0.993
+    },
+    {
+     "w": "cut",
+     "start": 3.14,
+     "end": 3.56,
+     "p": 0.999
+    },
+    {
+     "w": "then",
+     "start": 3.56,
+     "end": 3.92,
+     "p": 0.727
+    },
+    {
+     "w": "why",
+     "start": 3.92,
+     "end": 4.08,
+     "p": 0.639
+    },
+    {
+     "w": "is",
+     "start": 4.08,
+     "end": 4.16,
+     "p": 0.919
+    },
+    {
+     "w": "he",
+     "start": 4.16,
+     "end": 4.26,
+     "p": 0.994
+    },
+    {
+     "w": "looking",
+     "start": 4.26,
+     "end": 4.48,
+     "p": 0.999
+    },
+    {
+     "w": "at",
+     "start": 4.48,
+     "end": 4.62,
+     "p": 0.991
+    },
+    {
+     "w": "me",
+     "start": 4.62,
+     "end": 5.1,
+     "p": 0.999
+    },
+    {
+     "w": "uncle",
+     "start": 5.1,
+     "end": 5.46,
+     "p": 0.558
+    },
+    {
+     "w": "Sal?",
+     "start": 5.46,
+     "end": 5.74,
+     "p": 0.395
+    },
+    {
+     "w": "Why",
+     "start": 5.92,
+     "end": 5.98,
+     "p": 0.997
+    },
+    {
+     "w": "is",
+     "start": 5.98,
+     "end": 6.1,
+     "p": 0.998
+    },
+    {
+     "w": "he",
+     "start": 6.1,
+     "end": 6.2,
+     "p": 0.999
+    },
+    {
+     "w": "looking",
+     "start": 6.2,
+     "end": 6.44,
+     "p": 0.998
+    },
+    {
+     "w": "at",
+     "start": 6.44,
+     "end": 6.6,
+     "p": 0.999
+    },
+    {
+     "w": "me?",
+     "start": 6.6,
+     "end": 6.84,
+     "p": 0.999
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 7, 2026, 10:39 AM MT",
+   "file": "audio/voice/source/rest.G5.m01.take1.fourth.wav"
+  },
+  "21b57486ee66e3c50b389bbdfb16bc846cce2c865a5c9c1097c01ba2fcfdbf81:small.en": {
+   "text": "Clippers don't look at me. I got nothing left to cut",
+   "words": [
+    {
+     "w": "Clippers",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.634
+    },
+    {
+     "w": "don't",
+     "start": 0.42,
+     "end": 1.26,
+     "p": 0.621
+    },
+    {
+     "w": "look",
+     "start": 1.26,
+     "end": 1.4,
+     "p": 0.995
+    },
+    {
+     "w": "at",
+     "start": 1.4,
+     "end": 1.52,
+     "p": 0.999
+    },
+    {
+     "w": "me.",
+     "start": 1.52,
+     "end": 1.8,
+     "p": 0.999
+    },
+    {
+     "w": "I",
+     "start": 1.92,
+     "end": 2.24,
+     "p": 0.998
+    },
+    {
+     "w": "got",
+     "start": 2.24,
+     "end": 2.4,
+     "p": 0.993
+    },
+    {
+     "w": "nothing",
+     "start": 2.4,
+     "end": 2.64,
+     "p": 0.992
+    },
+    {
+     "w": "left",
+     "start": 2.64,
+     "end": 2.92,
+     "p": 0.999
+    },
+    {
+     "w": "to",
+     "start": 2.92,
+     "end": 3.1,
+     "p": 0.993
+    },
+    {
+     "w": "cut",
+     "start": 3.1,
+     "end": 3.36,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 10:39 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.G5.m01.take1.fourth/G5.01.wav"
+  },
+  "b47fe4dcd1573edda9d450139b4cbed79a713e12c2817fafb46664486cc21c10:small.en": {
+   "text": "Then why's he looking at me? Uncle Sal, why is he looking at me?",
+   "words": [
+    {
+     "w": "Then",
+     "start": 0,
+     "end": 0.16,
+     "p": 0.726
+    },
+    {
+     "w": "why's",
+     "start": 0.16,
+     "end": 0.42,
+     "p": 0.711
+    },
+    {
+     "w": "he",
+     "start": 0.42,
+     "end": 0.5,
+     "p": 0.996
+    },
+    {
+     "w": "looking",
+     "start": 0.5,
+     "end": 0.68,
+     "p": 0.945
+    },
+    {
+     "w": "at",
+     "start": 0.68,
+     "end": 0.86,
+     "p": 0.996
+    },
+    {
+     "w": "me?",
+     "start": 0.86,
+     "end": 1.1,
+     "p": 0.983
+    },
+    {
+     "w": "Uncle",
+     "start": 1.54,
+     "end": 1.68,
+     "p": 0.936
+    },
+    {
+     "w": "Sal,",
+     "start": 1.68,
+     "end": 1.96,
+     "p": 0.938
+    },
+    {
+     "w": "why",
+     "start": 2.1,
+     "end": 2.22,
+     "p": 0.984
+    },
+    {
+     "w": "is",
+     "start": 2.22,
+     "end": 2.34,
+     "p": 0.839
+    },
+    {
+     "w": "he",
+     "start": 2.34,
+     "end": 2.44,
+     "p": 0.991
+    },
+    {
+     "w": "looking",
+     "start": 2.44,
+     "end": 2.62,
+     "p": 0.963
+    },
+    {
+     "w": "at",
+     "start": 2.62,
+     "end": 2.84,
+     "p": 0.997
+    },
+    {
+     "w": "me?",
+     "start": 2.84,
+     "end": 3.06,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 10:39 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.G5.m01.take1.fourth/G5.02.wav"
   }
  },
  "rows": {
@@ -108382,6 +109580,186 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 7, 2026, 2:28 AM MT"
+  },
+  "C5.06": {
+   "id": "C5.06",
+   "piece": "rest9",
+   "take": "C5.06.take1.third",
+   "kind": "line",
+   "alone": true,
+   "spoken": "The jacket! Did it get the jacket? We're good, we're good.",
+   "cut": {
+    "file": "audio/voice/source/C5.06.take1.third.wav",
+    "start": 0.02,
+    "end": 4.4
+   },
+   "sha256": "fd912f66e072bef7",
+   "first": {
+    "model": "small.en",
+    "heard": "The jacket! Did it get the jacket? We're good. We're good.",
+    "pass": true,
+    "want": [
+     "the",
+     "jacket",
+     "did",
+     "it",
+     "get",
+     "the",
+     "jacket",
+     "were",
+     "good",
+     "were",
+     "good"
+    ],
+    "got": [
+     "the",
+     "jacket",
+     "did",
+     "it",
+     "get",
+     "the",
+     "jacket",
+     "were",
+     "good",
+     "were",
+     "good"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 7, 2026, 10:38 AM MT"
+  },
+  "G5.01": {
+   "id": "G5.01",
+   "piece": "rest.G5.m01",
+   "take": "rest.G5.m01.take1.fourth",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Clippers — don't look at me, I got nothing left to cut.",
+   "cut": {
+    "file": "audio/voice/source/rest.G5.m01.take1.fourth.wav",
+    "start": 0.04,
+    "end": 3.62
+   },
+   "sha256": "21b57486ee66e3c5",
+   "first": {
+    "model": "small.en",
+    "heard": "Clippers don't look at me. I got nothing left to cut",
+    "pass": true,
+    "want": [
+     "clippers",
+     "dont",
+     "look",
+     "at",
+     "me",
+     "i",
+     "got",
+     "nothing",
+     "left",
+     "to",
+     "cut"
+    ],
+    "got": [
+     "clippers",
+     "dont",
+     "look",
+     "at",
+     "me",
+     "i",
+     "got",
+     "nothing",
+     "left",
+     "to",
+     "cut"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 7, 2026, 10:39 AM MT"
+  },
+  "G5.02": {
+   "id": "G5.02",
+   "piece": "rest.G5.m01",
+   "take": "rest.G5.m01.take1.fourth",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Then why's he looking at me? Uncle Sal, why is he looking at me?",
+   "cut": {
+    "file": "audio/voice/source/rest.G5.m01.take1.fourth.wav",
+    "start": 3.74,
+    "end": 7.03
+   },
+   "sha256": "b47fe4dcd1573edd",
+   "first": {
+    "model": "small.en",
+    "heard": "Then why's he looking at me? Uncle Sal, why is he looking at me?",
+    "pass": true,
+    "want": [
+     "then",
+     "whys",
+     "he",
+     "looking",
+     "at",
+     "me",
+     "uncle",
+     "sal",
+     "why",
+     "is",
+     "he",
+     "looking",
+     "at",
+     "me"
+    ],
+    "got": [
+     "then",
+     "whys",
+     "he",
+     "looking",
+     "at",
+     "me",
+     "uncle",
+     "sal",
+     "why",
+     "is",
+     "he",
+     "looking",
+     "at",
+     "me"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 7, 2026, 10:39 AM MT"
   }
  }
 }

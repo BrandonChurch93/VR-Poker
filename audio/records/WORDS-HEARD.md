@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 603 cut files heard; 570 pass (34 of them by the second hearing only); 1 a fault by both hearings; 7 a line voiced alone that both hear with the same other word; 34 not failed and named to listen to first.
+Counts: 606 cut files heard; 573 pass (34 of them by the second hearing only); 1 a fault by both hearings; 7 a line voiced alone that both hear with the same other word; 34 not failed and named to listen to first.
 
 ## A fault by both hearings (1)
 
@@ -75,7 +75,7 @@ Counts: 603 cut files heard; 570 pass (34 of them by the second hearing only); 1
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (570)
+## Passed (573)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -349,6 +349,8 @@ Counts: 603 cut files heard; 570 pass (34 of them by the second hearing only); 1
 | `G4.17` | rest.G4.m10 | Are we playing? | Are we playin'? | Are we playing? | passed |
 | `G4.18` | rest.G4.m11 | It's chasing me! Uncle Sal, it's chasing me! | It's chasing me! Uncle Sal, it's chasing me! | not needed | passed |
 | `G4.19` | rest.G4.m11 | Not the bottles! Not the... it's fine. There's nothing good up there. | Not the bottles, not the... It's fine, there's nothing good up there. | not needed | passed |
+| `G5.01` | rest.G5.m01 | Clippers — don't look at me, I got nothing left to cut. | Clippers don't look at me. I got nothing left to cut | not needed | passed |
+| `G5.02` | rest.G5.m01 | Then why's he looking at me? Uncle Sal, why is he looking at me? | Then why's he looking at me? Uncle Sal, why is he looking at me? | not needed | passed |
 | `G5.03` | rest.G5.m02 | Not the back! Pal, the back is the whole look! | Not the back! Pal, the back is the whole look! | not needed | passed |
 | `G5.04` | rest.G5.m02 | Kid, you're gonna want a hat. | Ha ha, kid, you're gonna want a hat. | not needed | passed |
 | `G5.r01` | rest.G5.m02 | (no words: a cue or a wordless sound) | HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA | not needed | passed |
@@ -523,6 +525,7 @@ Counts: 603 cut files heard; 570 pass (34 of them by the second hearing only); 1
 | `C5.02` | rest9 | Ohh! Man down! | Oh, man down! | not needed | passed |
 | `C5.04` | rest9 | My drink! That was a full... that was half a drink! | My drink! That was a full, that was half a drink! | not needed | passed |
 | `C5.05` | rest9 | You'll pour me another. | You'll pour me another. | not needed | passed |
+| `C5.06` | rest9 | The jacket! Did it get the jacket? We're good, we're good. | The jacket! Did it get the jacket? We're good. We're good. | not needed | passed |
 | `C6.07` | rest9 | Don't. | Don't. | not needed | passed |
 | `C6.10` | rest9 | Thanks. | Thanks. | not needed | passed |
 | `C6.11` | rest9 | Hey! Okay, you asked for it. | Hey! Okay, you asked for it! | not needed | passed |

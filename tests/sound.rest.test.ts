@@ -315,11 +315,20 @@ describe("the job's guard", () => {
       for (const key of C.order) {
         const unit = units.find((x) => x.key === key);
         // A take: a ledger row that kept a file. A call that failed and kept nothing is no take.
-        const takes = ledger.filter((l) => l.includes(`,${key},voice,`) && l.includes(REST9.reason) && /\bkept [^\s;]+\.wav/.test(l));
+        const all = ledger.filter((l) => l.includes(`,${key},voice,`) && l.includes(REST9.reason) && /\bkept [^\s;]+\.wav/.test(l));
+        // Takes bought after the cut, on the lead's later ruling B2638 (Brandon's word of Dec 7, 2026, 10:21 AM MST, to
+        // finish the rest of the audio), are that ruling's and are held by its own rows below; each names B2638 and
+        // none names the cut. Every other take of a unit of the cut was made on the cut.
+        const later = all.filter((l) => l.includes("B2638"));
+        for (const t of later) expect(t, key).not.toContain("B2267");
+        const takes = all.filter((l) => !l.includes("B2638"));
         if (takes.length) {
           expect(takes.length, key).toBeLessThanOrEqual(2);
           for (const t of takes) expect(t, key).toContain("B2267");
           if (takes.length === 2) expect(takes[1], key).toContain("remake of take 1 of 1");
+        } else if (later.length) {
+          // Never bought on the cut and bought since on B2638: at most its one take and two more (B2638 (4)).
+          expect(later.length, key).toBeLessThanOrEqual(1 + REST9.b2638.more);
         } else {
           expect(unit, key).toBeDefined();
           expect(unit!.held, key).toEqual([]);

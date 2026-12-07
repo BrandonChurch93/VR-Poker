@@ -146,51 +146,42 @@ describe("the listen-first rows of Job 3, one list with reasons (B559 (6))", () 
     }
   });
 
-  it("the two units not met after the take again are on the list by name, both takes kept, the words heard beside the script's (B2346 (2))", () => {
-    // The lead's mail B2346 (2), Dec 7, 2026, 2:37 AM MT: "Keep both takes of each on your disk and put the two units
-    // on the listen-first list with the words heard beside the script's." The words are read by the tool from each
-    // unit's own record (audio/records/talk.<unit>.md), where the hearings wrote them: STATED by a tool, not an ear.
-    type Heard = { id: string; speaker: string; script: string; small: string; medium: string };
-    type Unit = { unit: string; rows: string[]; by: string; takes: { file: string; onDisk: boolean; bought: string; heard: Heard[] }[] };
+  it("the two units that stood as not met (B2346 (2)) left that list when a later take passed every check (B2638), and every take of them is kept", () => {
+    // The lead's mail B2346 (2), Dec 7, 2026, 2:37 AM MT, put rest.G5.m01 and C5.06 on the listen-first list as not
+    // met, both takes kept. His ruling B2638 (2), (4), 10:25 AM MT, on Brandon's word to finish the rest of the audio,
+    // had one take more bought of each: C5.06's third take and rest.G5.m01's fourth passed every machine check and
+    // shipped. So the file names no unit as not met now and says by which take each left; no take is deleted. The
+    // words heard on the takes that missed stay in each unit's own record: STATED by a tool, not an ear.
+    type Left = { unit: string; rows: string[]; by: string; left: string };
     expect(NOT_MET).toBe("pipeline/sound/rest/listen-notmet.json");
-    const units: Unit[] = notMetUnits();
-    expect(units.map((u: Unit) => u.unit)).toEqual(["rest.G5.m01", "C5.06"]);
+    expect(notMetUnits()).toEqual([]);
+    const file = JSON.parse(readFileSync(join(root, NOT_MET), "utf8")) as { units: unknown[]; left: Left[] };
+    expect(file.units).toEqual([]);
+    expect(file.left.map((u) => u.unit)).toEqual(["rest.G5.m01", "C5.06"]);
     const items = (JSON.parse(readFileSync(join(root, "public/audio/manifest.json"), "utf8")) as { items: Record<string, unknown> }).items;
-    for (const u of units) {
+    const takes: Record<string, string[]> = {
+      "rest.G5.m01": ["take1", "take1.remake", "take1.third", "take1.fourth"],
+      "C5.06": ["take1", "take1.remake", "take1.third"],
+    };
+    for (const u of file.left) {
       expect(u.by, u.unit).toMatch(/the lead's mail B2346 \(2\)/);
-      expect(u.takes.map((t) => t.file), u.unit).toEqual([`audio/voice/source/${u.unit}.take1.wav`, `audio/voice/source/${u.unit}.take1.remake.wav`]);
-      for (const t of u.takes) {
-        expect(t.onDisk, t.file).toBe(true);
-        expect(existsSync(join(root, t.file)), t.file).toBe(true);
-        expect(t.bought, t.file).toMatch(/^Dec 7, 2026, 2:2\d:\d\d AM MT$/);
-        expect(t.heard.length, t.file).toBe(1);
-      }
-      // Not met: no row of the unit is in the game's list.
-      for (const id of u.rows) expect(items[id], id).toBeUndefined();
+      expect(u.left, u.unit).toMatch(/passed every machine check \(bought Dec 7, 2026, 10:3\d:\d\d AM MT on the lead's ruling B2638/);
+      // Every take is kept, the ones that missed too.
+      for (const t of takes[u.unit]) expect(existsSync(join(root, `audio/voice/source/${u.unit}.${t}.wav`)), `${u.unit}.${t}`).toBe(true);
+      // Met: every row of the unit is in the game's list.
+      for (const id of u.rows) expect(items[id], id).toBeDefined();
+      // The record still holds what the hearings wrote on the takes that missed.
+      const record = readFileSync(join(root, `audio/records/talk.${u.unit}.md`), "utf8");
+      expect(record.split(/^(?=## Take )/m).filter((part) => part.startsWith("## Take ")).length, u.unit).toBe(takes[u.unit].length);
     }
-    const [g5, c5] = units;
-    expect(g5.rows).toEqual(["G5.01", "G5.02"]);
-    for (const t of g5.takes) {
-      expect(t.heard[0].id).toBe("G5.02");
-      expect(t.heard[0].script).toBe("Then why's he looking at me? Uncle Sal, why is he looking at me?");
-      expect(t.heard[0].small).toMatch(/^Then why is he looking at me\?/);
-      expect(t.heard[0].medium).toMatch(/^Then why is he looking at me\?/);
-    }
-    expect(c5.rows).toEqual(["C5.06"]);
-    for (const t of c5.takes) {
-      expect(t.heard[0].script).toBe("The jacket! Did it get the jacket? We're good, we're good.");
-      expect(t.heard[0].small).toMatch(/^The jacket! Did we get the jacket\?/);
-      expect(t.heard[0].medium).toMatch(/^The jacket! Did we get the jacket\?/);
-    }
-    // The written list carries them, in the report and in its data, and judges nothing.
+    expect(readFileSync(join(root, "audio/records/talk.rest.G5.m01.md"), "utf8")).toContain('small.en heard "Then why is he looking at me? Uncle Sal, why is he looking at me?"');
+    expect(readFileSync(join(root, "audio/records/talk.C5.06.md"), "utf8")).toContain('small.en heard "The jacket! Did we get the jacket? We\'re good. We\'re good."');
+    // The written list names no unit as not met and judges nothing.
     const md = readFileSync(join(root, "pipeline/sound/reports/listen-first-job3.md"), "utf8");
-    expect(md).toContain("## Not met after the take again: not in the game's list, both takes kept");
-    for (const u of units) for (const t of u.takes) expect(md).toContain(`\`${t.file}\``);
-    expect(md).toContain('small.en heard "Then why is he looking at me? Uncle Sal, why is he looking at me?"');
+    expect(md).not.toContain("## Not met after the take again");
     expect(md).toContain("UNKNOWN");
-    const data = JSON.parse(readFileSync(join(root, "pipeline/sound/reports/listen-first-job3.json"), "utf8")) as { notMet: Unit[]; list: { id: string }[] };
-    expect(data.notMet.map((u) => u.unit)).toEqual(["rest.G5.m01", "C5.06"]);
-    for (const u of data.notMet) for (const id of u.rows) expect(data.list.some((r) => r.id === id), id).toBe(false);
+    const data = JSON.parse(readFileSync(join(root, "pipeline/sound/reports/listen-first-job3.json"), "utf8")) as { notMet: unknown[] };
+    expect(data.notMet).toEqual([]);
   });
   it("H1.10, whose take again passed the machine checks and is held out for its words, is on the list beside them (B2359 (2))", () => {
     // The lead's mail B2359 (2), Dec 7, 2026, 2:51 AM MT: "H1.10 passed the machine checks and is held out by B544 (5),

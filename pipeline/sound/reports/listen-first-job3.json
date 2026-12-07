@@ -1,6 +1,6 @@
 {
-  "rows": 298,
-  "withFile": 527,
+  "rows": 299,
+  "withFile": 530,
   "first": [
     {
       "id": "B5.02",
@@ -3480,6 +3480,18 @@
       ]
     },
     {
+      "id": "G5.02",
+      "speaker": "Donnie",
+      "spoken": "Then why's he looking at me? Uncle Sal, why is he looking at me?",
+      "files": [
+        "public/audio/opus/voice/G5.02.ogg",
+        "public/audio/mp3/voice/G5.02.mp3"
+      ],
+      "reasons": [
+        "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of \"me?\" (score 0, at 3.109 to 3.15 s): its own score for the word is under 0.1; its 14 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
+      ]
+    },
+    {
       "id": "G5.03",
       "speaker": "Donnie",
       "spoken": "Not the back! Pal, the back is the whole look!",
@@ -3714,85 +3726,7 @@
       "by": "the lead's mail B602 (4a), Dec 5, 2026, 3:54 AM MT"
     }
   ],
-  "notMet": [
-    {
-      "unit": "rest.G5.m01",
-      "rows": [
-        "G5.01",
-        "G5.02"
-      ],
-      "by": "the lead's mail B2346 (2), Dec 7, 2026, 2:37 AM MT",
-      "record": "audio/records/talk.rest.G5.m01.md",
-      "takes": [
-        {
-          "file": "audio/voice/source/rest.G5.m01.take1.wav",
-          "onDisk": true,
-          "bought": "Dec 7, 2026, 2:20:25 AM MT",
-          "heard": [
-            {
-              "id": "G5.02",
-              "speaker": "Donnie",
-              "script": "Then why's he looking at me? Uncle Sal, why is he looking at me?",
-              "small": "Then why is he looking at me? Uncle Sal, why is he looking at me?",
-              "medium": "Then why is he looking at me? Uncle Sal, why is he looking at me?"
-            }
-          ]
-        },
-        {
-          "file": "audio/voice/source/rest.G5.m01.take1.remake.wav",
-          "onDisk": true,
-          "bought": "Dec 7, 2026, 2:21:05 AM MT",
-          "heard": [
-            {
-              "id": "G5.02",
-              "speaker": "Donnie",
-              "script": "Then why's he looking at me? Uncle Sal, why is he looking at me?",
-              "small": "Then why is he looking at me? Uncle Sal, why is he looking at me?",
-              "medium": "Then why is he looking at me? Uncle Sal, why is he looking at me?"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "unit": "C5.06",
-      "rows": [
-        "C5.06"
-      ],
-      "by": "the lead's mail B2346 (2), Dec 7, 2026, 2:37 AM MT",
-      "record": "audio/records/talk.C5.06.md",
-      "takes": [
-        {
-          "file": "audio/voice/source/C5.06.take1.wav",
-          "onDisk": true,
-          "bought": "Dec 7, 2026, 2:22:20 AM MT",
-          "heard": [
-            {
-              "id": "C5.06",
-              "speaker": "Donnie",
-              "script": "The jacket! Did it get the jacket? We're good, we're good.",
-              "small": "The jacket! Did we get the jacket? We're good. We're good.",
-              "medium": "The jacket! Did we get the jacket? We're good. We're good."
-            }
-          ]
-        },
-        {
-          "file": "audio/voice/source/C5.06.take1.remake.wav",
-          "onDisk": true,
-          "bought": "Dec 7, 2026, 2:22:53 AM MT",
-          "heard": [
-            {
-              "id": "C5.06",
-              "speaker": "Donnie",
-              "script": "The jacket! Did it get the jacket? We're good, we're good.",
-              "small": "The jacket! Did we get the jacket? We're good, we're good.",
-              "medium": "The jacket! Did we get the jacket? We're good. We're good."
-            }
-          ]
-        }
-      ]
-    }
-  ],
+  "notMet": [],
   "heldOut": [
     {
       "unit": "H1.10",

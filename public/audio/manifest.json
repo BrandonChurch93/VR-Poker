@@ -16869,6 +16869,89 @@
     ]
    }
   },
+  "C5.06": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C5.06",
+     "seconds": 4.38,
+     "loop": null,
+     "lufs": -18.6,
+     "peakDb": -2.3,
+     "index": 0,
+     "id": "C5.06",
+     "take": 1,
+     "source": "audio/voice/cuts/C5.06.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 4.26
+    },
+    "firstWordAfterSound": 0.03,
+    "words": [
+     {
+      "w": "The",
+      "start": 0.06,
+      "end": 0.22
+     },
+     {
+      "w": "jacket!",
+      "start": 0.26,
+      "end": 0.62
+     },
+     {
+      "w": "Did",
+      "start": 0.94,
+      "end": 1.1
+     },
+     {
+      "w": "it",
+      "start": 1.127,
+      "end": 1.153
+     },
+     {
+      "w": "get",
+      "start": 1.18,
+      "end": 1.26
+     },
+     {
+      "w": "the",
+      "start": 1.34,
+      "end": 1.42
+     },
+     {
+      "w": "jacket?",
+      "start": 1.46,
+      "end": 1.82
+     },
+     {
+      "w": "We're",
+      "start": 2.993,
+      "end": 3.1
+     },
+     {
+      "w": "good,",
+      "start": 3.22,
+      "end": 3.34
+     },
+     {
+      "w": "we're",
+      "start": 3.74,
+      "end": 3.82
+     },
+     {
+      "w": "good.",
+      "start": 3.9,
+      "end": 4.14
+     }
+    ]
+   }
+  },
   "C6.01": {
    "kind": "line",
    "pieces": [
@@ -35242,6 +35325,187 @@
     ]
    }
   },
+  "G5.01": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/G5.01",
+     "seconds": 3.58,
+     "loop": null,
+     "lufs": -19.3,
+     "peakDb": -1,
+     "index": 0,
+     "id": "G5.01",
+     "take": 1,
+     "source": "audio/voice/cuts/G5.01.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.46
+    },
+    "firstWordAfterSound": 0.03,
+    "words": [
+     {
+      "w": "Clippers",
+      "start": 0.06,
+      "end": 0.483
+     },
+     {
+      "w": "don't",
+      "start": 1.026,
+      "end": 1.247
+     },
+     {
+      "w": "look",
+      "start": 1.267,
+      "end": 1.408
+     },
+     {
+      "w": "at",
+      "start": 1.488,
+      "end": 1.529
+     },
+     {
+      "w": "me,",
+      "start": 1.589,
+      "end": 1.689
+     },
+     {
+      "w": "I",
+      "start": 2.192,
+      "end": 2.212
+     },
+     {
+      "w": "got",
+      "start": 2.313,
+      "end": 2.434
+     },
+     {
+      "w": "nothing",
+      "start": 2.494,
+      "end": 2.755
+     },
+     {
+      "w": "left",
+      "start": 2.816,
+      "end": 2.957
+     },
+     {
+      "w": "to",
+      "start": 2.997,
+      "end": 3.077
+     },
+     {
+      "w": "cut.",
+      "start": 3.178,
+      "end": 3.459
+     }
+    ]
+   }
+  },
+  "G5.02": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/G5.02",
+     "seconds": 3.29,
+     "loop": null,
+     "lufs": -18.4,
+     "peakDb": -3,
+     "index": 0,
+     "id": "G5.02",
+     "take": 1,
+     "source": "audio/voice/cuts/G5.02.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "placed by a second way: the word times of a hearing",
+    "by": "the word times of a speech-to-text hearing of the file (small.en)",
+    "sound": {
+     "from": 0.03,
+     "to": 3.17
+    },
+    "firstWordAfterSound": 0,
+    "words": [
+     {
+      "w": "Then",
+      "start": 0.03,
+      "end": 0.16
+     },
+     {
+      "w": "why's",
+      "start": 0.16,
+      "end": 0.42
+     },
+     {
+      "w": "he",
+      "start": 0.42,
+      "end": 0.5
+     },
+     {
+      "w": "looking",
+      "start": 0.5,
+      "end": 0.68
+     },
+     {
+      "w": "at",
+      "start": 0.68,
+      "end": 0.86
+     },
+     {
+      "w": "me?",
+      "start": 0.86,
+      "end": 1.1
+     },
+     {
+      "w": "Uncle",
+      "start": 1.54,
+      "end": 1.68
+     },
+     {
+      "w": "Sal,",
+      "start": 1.68,
+      "end": 1.96
+     },
+     {
+      "w": "why",
+      "start": 2.1,
+      "end": 2.22
+     },
+     {
+      "w": "is",
+      "start": 2.22,
+      "end": 2.34
+     },
+     {
+      "w": "he",
+      "start": 2.34,
+      "end": 2.44
+     },
+     {
+      "w": "looking",
+      "start": 2.44,
+      "end": 2.62
+     },
+     {
+      "w": "at",
+      "start": 2.62,
+      "end": 2.84
+     },
+     {
+      "w": "me?",
+      "start": 2.84,
+      "end": 3.06
+     }
+    ]
+   }
+  },
   "G5.03": {
    "kind": "line",
    "pieces": [
@@ -41139,6 +41403,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Brisk.\" starts at 0.142 s, the file sounds from 0.03 s, 0.112 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "G5.02",
+   "id": "G5.02",
+   "piece": "rest.G5.m01",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of \"me?\" (score 0, at 3.109 to 3.15 s): its own score for the word is under 0.1; its 14 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
    ]
   },
   {
@@ -86645,6 +86918,124 @@
     ]
    },
    {
+    "id": "C5.06",
+    "piece": "C5.06",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/C5.06.wav",
+    "gainDb": 0,
+    "seconds": 4.38,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 4.26
+     },
+     "firstWordAfterSound": 0.03,
+     "words": [
+      {
+       "w": "The",
+       "start": 0.06,
+       "end": 0.22
+      },
+      {
+       "w": "jacket!",
+       "start": 0.26,
+       "end": 0.62
+      },
+      {
+       "w": "Did",
+       "start": 0.94,
+       "end": 1.1
+      },
+      {
+       "w": "it",
+       "start": 1.127,
+       "end": 1.153
+      },
+      {
+       "w": "get",
+       "start": 1.18,
+       "end": 1.26
+      },
+      {
+       "w": "the",
+       "start": 1.34,
+       "end": 1.42
+      },
+      {
+       "w": "jacket?",
+       "start": 1.46,
+       "end": 1.82
+      },
+      {
+       "w": "We're",
+       "start": 2.993,
+       "end": 3.1
+      },
+      {
+       "w": "good,",
+       "start": 3.22,
+       "end": 3.34
+      },
+      {
+       "w": "we're",
+       "start": 3.74,
+       "end": 3.82
+      },
+      {
+       "w": "good.",
+       "start": 3.9,
+       "end": 4.14
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C5.06.ogg",
+      "bytes": 37024,
+      "sha256": "4909e394094f9dde",
+      "seconds": 4.38,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 210240 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.380 s on disk against 4.380 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -2.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -18.6,
+      "timing": "public/audio/opus/voice/C5.06.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C5.06.mp3",
+      "bytes": 35540,
+      "sha256": "951d7938bd6c0bcb",
+      "seconds": 4.38,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 210240 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.380 s on disk against 4.380 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.9,
+      "timing": "public/audio/mp3/voice/C5.06.json"
+     }
+    }
+   },
+   {
     "id": "C6.01",
     "piece": "rest.C6.m01",
     "speaker": "Donnie",
@@ -120771,6 +121162,292 @@
      "a voice row both hearings hear wrong: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"W-w-what did I do? I didn't do anything!\"; small.en heard \"What did I do? I didn't do anything!\"; medium.en heard \"What did I do? I didn't do anything!\": a fault of the take: both hearings hear a word missing",
      "the first word starts late after the file's first sound (Decision B48): \"W-w-what\" starts at 0.643 s, the file sounds from 0.02 s, 0.623 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again",
      "placed in the list by the lead's ruling from a take that missed a check (the lead's ruling B2143 (2), Dec 6, 2026, 10:39 PM MT: placed in the game's list at no credits, listen-first, the timing written from the aligner's times as they stand): this is its take G4.24.take1.remake, the better of its two takes by the tools, by the sound owner's choice of measure: the forced aligner's least score of a word is 0.643 in it and 0.562 in the first take, the mean of its eight scores 0.901 and 0.875; both hearings wrote both takes alike. The check it missed, as the ledger says: the words heard in each cut file are the row's own words (speech-to-text, two hearings). The row \"W-w-what did I do? I didn't do anything!\"; small.en wrote \"What did I do? I didn't do anything!\"; medium.en wrote \"What did I do? I didn't do anything!\" (STATED by tools, not a hearing). Both its takes missed and no third take was bought. Nobody in the build has heard it: UNKNOWN which words are said"
+    ]
+   },
+   {
+    "id": "G5.01",
+    "piece": "rest.G5.m01",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/G5.01.wav",
+    "gainDb": 0,
+    "seconds": 3.58,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.46
+     },
+     "firstWordAfterSound": 0.03,
+     "movedBy": {
+      "start": {
+       "w": "nothing",
+       "by": 0.106,
+       "timing": 2.6,
+       "tool": 2.494
+      },
+      "end": {
+       "w": "Clippers",
+       "by": 0.117,
+       "timing": 0.6,
+       "tool": 0.483
+      }
+     },
+     "words": [
+      {
+       "w": "Clippers",
+       "start": 0.06,
+       "end": 0.483
+      },
+      {
+       "w": "don't",
+       "start": 1.026,
+       "end": 1.247
+      },
+      {
+       "w": "look",
+       "start": 1.267,
+       "end": 1.408
+      },
+      {
+       "w": "at",
+       "start": 1.488,
+       "end": 1.529
+      },
+      {
+       "w": "me,",
+       "start": 1.589,
+       "end": 1.689
+      },
+      {
+       "w": "I",
+       "start": 2.192,
+       "end": 2.212
+      },
+      {
+       "w": "got",
+       "start": 2.313,
+       "end": 2.434
+      },
+      {
+       "w": "nothing",
+       "start": 2.494,
+       "end": 2.755
+      },
+      {
+       "w": "left",
+       "start": 2.816,
+       "end": 2.957
+      },
+      {
+       "w": "to",
+       "start": 2.997,
+       "end": 3.077
+      },
+      {
+       "w": "cut.",
+       "start": 3.178,
+       "end": 3.459
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/G5.01.ogg",
+      "bytes": 33698,
+      "sha256": "37eb69851dfc2a51",
+      "seconds": 3.58,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 171840 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.580 s on disk against 3.580 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.0 dB against -1.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -19.3,
+      "timing": "public/audio/opus/voice/G5.01.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/G5.01.mp3",
+      "bytes": 29204,
+      "sha256": "71cba52bdc48e905",
+      "seconds": 3.58,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 171840 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.580 s on disk against 3.580 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.4 dB against -1.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -19.7,
+      "timing": "public/audio/mp3/voice/G5.01.json"
+     }
+    }
+   },
+   {
+    "id": "G5.02",
+    "piece": "rest.G5.m01",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/G5.02.wav",
+    "gainDb": 0,
+    "seconds": 3.29,
+    "timing": {
+     "passed": true,
+     "state": "placed by a second way: the word times of a hearing",
+     "by": "the word times of a speech-to-text hearing of the file (small.en)",
+     "why": "the tool is not sure of \"me?\" (score 0, at 3.109 to 3.15 s): its own score for the word is under 0.1; its 14 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT)",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.17
+     },
+     "firstWordAfterSound": 0,
+     "secondWay": {
+      "model": "small.en",
+      "rule": "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT"
+     },
+     "movedBy": {
+      "start": {
+       "w": "at",
+       "by": 0.2,
+       "timing": 2.82,
+       "tool": 2.62
+      },
+      "end": {
+       "w": "looking",
+       "by": 0.12,
+       "timing": 2.74,
+       "tool": 2.62
+      }
+     },
+     "words": [
+      {
+       "w": "Then",
+       "start": 0.03,
+       "end": 0.16
+      },
+      {
+       "w": "why's",
+       "start": 0.16,
+       "end": 0.42
+      },
+      {
+       "w": "he",
+       "start": 0.42,
+       "end": 0.5
+      },
+      {
+       "w": "looking",
+       "start": 0.5,
+       "end": 0.68
+      },
+      {
+       "w": "at",
+       "start": 0.68,
+       "end": 0.86
+      },
+      {
+       "w": "me?",
+       "start": 0.86,
+       "end": 1.1
+      },
+      {
+       "w": "Uncle",
+       "start": 1.54,
+       "end": 1.68
+      },
+      {
+       "w": "Sal,",
+       "start": 1.68,
+       "end": 1.96
+      },
+      {
+       "w": "why",
+       "start": 2.1,
+       "end": 2.22
+      },
+      {
+       "w": "is",
+       "start": 2.22,
+       "end": 2.34
+      },
+      {
+       "w": "he",
+       "start": 2.34,
+       "end": 2.44
+      },
+      {
+       "w": "looking",
+       "start": 2.44,
+       "end": 2.62
+      },
+      {
+       "w": "at",
+       "start": 2.62,
+       "end": 2.84
+      },
+      {
+       "w": "me?",
+       "start": 2.84,
+       "end": 3.06
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/G5.02.ogg",
+      "bytes": 28851,
+      "sha256": "80ee95e3614abb39",
+      "seconds": 3.29,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 157920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.290 s on disk against 3.290 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.0 dB against -2.9 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -18.4,
+      "timing": "public/audio/opus/voice/G5.02.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/G5.02.mp3",
+      "bytes": 26900,
+      "sha256": "78f42745a654c159",
+      "seconds": 3.29,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 157920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.290 s on disk against 3.290 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.1 dB against -2.9 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.4,
+      "timing": "public/audio/mp3/voice/G5.02.json"
+     }
+    },
+    "listenFirst": [
+     "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of \"me?\" (score 0, at 3.109 to 3.15 s): its own score for the word is under 0.1; its 14 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
     ]
    },
    {
