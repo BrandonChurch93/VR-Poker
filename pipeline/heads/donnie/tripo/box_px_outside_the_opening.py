@@ -11,7 +11,9 @@ Per reading it writes: the head file's sha256, the box, the opening's own box an
 opening and inside it and in the whole box; the px of lum under the reading's near-black bar in the pieces outside the opening
 ("black beside", the count of row A of B2512 (3)); the lit px of skin rows that lie 10 mm and deeper under the skin at rest and are
 joined to the opening (the count of row B of B2512 (3)), and those under 10 mm, as box_px_what.py wrote them; and each outside piece's
-box, px by kind and near-black px.
+box, px by kind and near-black px; and, where the reading was made with the widened reader (B2686 (3)), the skin's front px drawn
+inside the opening (runs of at most 10 px between two px of the opening's piece, groups of 3 px or more) with the groups' boxes, as
+box_px_what.py wrote them (null where the reading was made before the reader was widened).
 It counts nothing itself in a picture and moves no bar; the row of B2488 (3) in shapes.test.mjs (pair rows and under-rows anywhere in
 the box, lining outside the opening) stands as it is.
 """
@@ -26,6 +28,7 @@ def read(f):
     return dict(headSha256=r['head']['sha256'], box=r['box'], opening=dict(box=op['box'], px=op['px']) if op else None, outsideTheOpening=out, insideTheOpening=ins,
                 inTheWholeBox={k: r['kinds'].get(k, {}).get('px', 0) for k in K}, nearBlackPxBeside=sum(p['lumUnderNearBlack'] for p in bes),
                 litSkinPxJoinedToTheOpeningFromUnderTheSkin={'10 mm and deeper at rest': lit(('10 to 20', '20 to 1000')), 'under 10 mm at rest': lit(('0 to 2', '2 to 5', '5 to 10'))},
+                skinsFrontPxDrawnInsideTheOpening=(lambda d: dict(px=d['px'], runsOfAtMostPx=d['runsOfAtMostPx'], groupsOfAtLeastPx=d['groupsOfAtLeastPx'], groups=d['groups'], pxInSmallerGroupsNotCounted=d['pxInSmallerGroupsNotCounted'], pxByRunsOfAtMostPx=d['pxByRunsOfAtMostPx']) if d else None)(r.get('skinDrawnInsideTheOpening')),
                 piecesOutside=[dict(box=p['box'], px=p['px'], pxByKind=p['pxByKind'], nearBlackPx=p['lumUnderNearBlack']) for p in bes])
 if __name__ == '__main__':
     a = sys.argv[1:]; out = None

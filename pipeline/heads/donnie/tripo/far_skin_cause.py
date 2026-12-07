@@ -29,7 +29,7 @@ ap.add_argument('--tier', default='rough'); ap.add_argument('--name', default='f
 sha = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest(); W = np.array([0.2126, 0.7152, 0.0722]); git = lambda *c: subprocess.check_output(('git',) + c, cwd=HERE).decode().strip()
 f = lambda n, D: os.path.join(D, '%s.%s.x3.rest.rest.png' % (n, a.tier)); rgb = lambda p: np.asarray(Image.open(p).convert('RGB')).astype(np.float64)
 look = json.load(open(a.look)); N = nsa.sphere(400000); tree = cKDTree(nsa.grade(N * 0.5 + 0.5, look))
-def undo(im): d, i = tree.query(im.reshape(-1, 3)); return N[i].reshape(im.shape), d.reshape(im.shape[:2])
+def undo(im, yy, xx): d, i = tree.query(im[yy, xx]); return N[i], d  # only the px that are read
 r2 = lambda v: round(float(v), 2); doc = dict(tool='pipeline/heads/donnie/tripo/far_skin_cause.py', checkout=dict(commit=git('rev-parse', 'HEAD'), filesThatDifferFromTheCommit=len([l for l in git('status', '--porcelain').splitlines() if l.strip()])),
                                              look=dict(sha256=sha(a.look), toneCurve=look.get('toneCurve'), exposure=look.get('exposure')), frame='the camera frame: x right, y up, z to the camera', heads={})
 means = {}
@@ -37,12 +37,12 @@ for n in ('his', a.name):
     ls = lbl.lines(f(n, a.lit), f(n, a.grey)); px = dict(far=[(l['y'], l['edgeX'] - k) for l in ls for k in range(4, 9)], rim=[(l['y'], l['edgeX'] - k) for l in ls for k in range(1, 4)])
     recs = {k: json.load(open(f(n, getattr(a, k)) + '.record.json')) for k in ('lit', 'grey', 'normals', 'normalsShape', 'noShadow', 'colour')}
     assert len({r['head']['sha256'] for r in recs.values()}) == 1 and len({r['drawer'] for r in recs.values()}) == 1 and len({r['checkout']['commit'] for r in recs.values()}) == 1
-    G = rgb(f(n, a.grey)) @ W; NS = rgb(f(n, a.noShadow)) @ W; C = rgb(f(n, a.colour)); nN, lN = undo(rgb(f(n, a.normals))); nS, lS = undo(rgb(f(n, a.normalsShape))); out = {}
+    G = rgb(f(n, a.grey)) @ W; NS = rgb(f(n, a.noShadow)) @ W; C = rgb(f(n, a.colour)); imN = rgb(f(n, a.normals)); imS = rgb(f(n, a.normalsShape)); out = {}
     for k, p in px.items():
-        yy = np.array([q[0] for q in p]); xx = np.array([q[1] for q in p]); mN = nN[yy, xx].mean(0); mS = nS[yy, xx].mean(0); means[(n, k)] = (mN, mS)
+        yy = np.array([q[0] for q in p]); xx = np.array([q[1] for q in p]); nN, lN = undo(imN, yy, xx); nS, lS = undo(imS, yy, xx); mN = nN.mean(0); mS = nS.mean(0); means[(n, k)] = (mN, mS)
         out[k] = dict(px=len(p), greyLum_mean=r2(G[yy, xx].mean()), greyNoCastShadowLum_mean=r2(NS[yy, xx].mean()), colourPictureAloneLum_mean=r2((C[yy, xx] @ W).mean()), colourPictureAlone_rgb_mean=[r2(v) for v in C[yy, xx].mean(0)],
                       shadingNormal_meanUnit_xyz=[round(float(v), 3) for v in mN / np.linalg.norm(mN)], shapesNormal_meanUnit_xyz=[round(float(v), 3) for v in mS / np.linalg.norm(mS)],
-                      degBetweenTheShadingAndTheShapesMeans=r2(np.degrees(np.arccos(np.clip(mN @ mS / np.linalg.norm(mN) / np.linalg.norm(mS), -1, 1)))), leftOverOfTheUndoing_mean_shading_shape=[r2(lN[yy, xx].mean()), r2(lS[yy, xx].mean())])
+                      degBetweenTheShadingAndTheShapesMeans=r2(np.degrees(np.arccos(np.clip(mN @ mS / np.linalg.norm(mN) / np.linalg.norm(mS), -1, 1)))), leftOverOfTheUndoing_mean_shading_shape=[r2(lN.mean()), r2(lS.mean())])
     doc['heads'][n] = dict(headSha256=recs['lit']['head']['sha256'], drawer=recs['lit']['drawer'], pagesCommit=recs['lit']['checkout']['commit'], pagesFilesThatDifferFromTheCommit=sum(r['checkout']['filesThatDifferFromTheCommit'] for r in recs.values()),
                            lightsWhoseShadowWasPinnedOff=recs['noShadow'].get('asDrawn', {}).get('lightsWhoseShadowWasPinnedOff') if isinstance(recs['noShadow'].get('asDrawn'), dict) else None, linesRead=len(ls), stills={k: sha(f(n, getattr(a, k))) for k in recs}, **out)
 ang = lambda u, v: r2(np.degrees(np.arccos(np.clip(u @ v / np.linalg.norm(u) / np.linalg.norm(v), -1, 1))))
