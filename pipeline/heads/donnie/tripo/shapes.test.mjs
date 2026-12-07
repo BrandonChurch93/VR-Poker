@@ -1301,8 +1301,9 @@ describe("Donnie's upper lip keeps its height beside the middle in the laugh (B2
  * What the row cannot say: whether the cause is his shape at rest (B970), the page's lamps or the light's grade (not this builder's to
  * change). The reading must be of this very head file. It says nothing of how the lip looks.
  * B2349 (3), (5): the bar 0.060 is taken as a first bar. Read again on the light's trial_a 4afd7ee6 (the mouth box off the lips; the
- * laugh's peak as the faces' a62fce9cb lays it, by hand): 11 lit rows of 15 to 18 on film (0.058 of the width at rest and at the peak),
- * 5 to 6 of 12 to 15 on rough (0.027 to 0.032). The json holds that reading; the one before it is in its history at 3c5972e6.
+ * laugh's peak as the faces' a62fce9cb lays it, by hand): on film 11 lit rows of 18 at rest (0.058 of the width) and 8 of 15 at the peak
+ * (0.042); on rough 6 of 15 (0.032) and 4 of 12 (0.021). The json holds that reading; the one before it is in its history at 3c5972e6.
+ * (At 1346e677 the peak's cells said 11 and 5 lit: the reader had cut the skin under the lower lip short there; its text says how.)
  */
 describe("Donnie's upper lip is lit at the mouth's middle on the page (B2266 (5))", () => {
   const doc = JSON.parse(readFileSync(`${DIR}/lips_on_the_page.json`, "utf8"));
@@ -1330,8 +1331,8 @@ describe("Donnie's upper lip is lit at the mouth's middle on the page (B2266 (5)
  * F3's least). What the row cannot say: whether the cause is his shape at rest (B970), the shapes of the laugh (the row of the band's
  * height, read on the file alone, is the one above), the page's lamps or the light's grade. The reading must be of this very head file.
  * B2349 (3), (5): the bar 0.043 is taken as a first bar. Read again on the light's trial_a 4afd7ee6 (the mouth box off the lips; the
- * laugh's peak as the faces' a62fce9cb lays it, by hand): 7 to 8 lit rows at rest on both tiers (0.037 to 0.043 of the width), 2 to 6
- * at the peak (0.011 to 0.032).
+ * laugh's peak as the faces' a62fce9cb lays it, by hand): 7 to 8 lit rows at rest on both tiers (0.037 to 0.043 of the width), 2 to 5
+ * at the peak (0.011 to 0.026).
  */
 describe("Donnie's upper lip is lit beside the mouth's middle on the page (B2312 (6))", () => {
   const doc = JSON.parse(readFileSync(`${DIR}/lips_on_the_page.json`, "utf8"));

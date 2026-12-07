@@ -1,5 +1,5 @@
 {
- "says": "A reading of the lips on the page, by lips_on_the_page.py on stills drawn with ring_still.mjs from the seat at 26.3 degrees upright (the number handed to setCamera), the look held on the player, the second drawer (llvmpipe), 1600 by 900 px (so the mustache stands about as wide in px as on F3; the reading's parts of the mustache's width do not depend on it, its 40 rows of skin under the lower lip do). Read again for B2349 (3): the page is the light's trial_a 4afd7ee6 (the mouth box cut to the mouth's opening), which is the join's scratch 338e7b93 with the light's two commits 3e498f28 and 4afd7ee6 on it, nothing changed, the named pair handed in (the tree's own Donnie pair is an older one: rough sha256 cb12ef97, film sha256 f434dd40). That tree does not hold the faces' a62fce9cb: the laugh's shapes were handed to the page as a62fce9cb lays its peak (MEASURED in its diff of src/faces/live.ts: jawOpen 0.60, mouthUpperUpLeft and Right 0.25, mouthSmile 1.0, cheekSquint 0.75, mouthLowerDown 1.0, the brows as before). The reading before this one (338e7b93, the box on the lips, the peak of fcd7ef3a6, 1280 by 720 px) stands in this file's history at 3c5972e6. The sheet's numbers are sheet_lip_rows.py's on a /tmp copy of F3, on the mouth's middle column and 0.15 of the mustache's width (28 px of 187) each side.",
+ "says": "A reading of the lips on the page, by lips_on_the_page.py on stills drawn with ring_still.mjs from the seat at 26.3 degrees upright (the number handed to setCamera), the look held on the player, the second drawer (llvmpipe), 1600 by 900 px (so the mustache stands about as wide in px as on F3; the reading's parts of the mustache's width do not depend on it, its 40 rows of skin under the lower lip do). Read again for B2349 (3): the page is the light's trial_a 4afd7ee6 (the mouth box cut to the mouth's opening), which is the join's scratch 338e7b93 with the light's two commits 3e498f28 and 4afd7ee6 on it, nothing changed, the named pair handed in (the tree's own Donnie pair is an older one: rough sha256 cb12ef97, film sha256 f434dd40). That tree does not hold the faces' a62fce9cb: the laugh's shapes were handed to the page as a62fce9cb lays its peak (MEASURED in its diff of src/faces/live.ts: jawOpen 0.60, mouthUpperUpLeft and Right 0.25, mouthSmile 1.0, cheekSquint 0.75, mouthLowerDown 1.0, the brows as before). The reading before this one (338e7b93, the box on the lips, the peak of fcd7ef3a6, 1280 by 720 px) stands in this file's history at 3c5972e6. The sheet's numbers are sheet_lip_rows.py's on a /tmp copy of F3, on the mouth's middle column and 0.15 of the mustache's width (28 px of 187) each side. READ ONCE MORE at the commit after ab9953c1: lips_on_the_page.py traced rows to 110 px under the lips' line at every still height, so on these stills (900 px high) the laugh's skin under the lower lip was cut to its 13 to 22 rows next under the lip (in the lip's shade, lum 136 to 161) on the middle and the +x column; the window now runs in the part of the still's height and 40 rows more, the skin is 40 rows on every column (lum 196 to 211 there), and against it fewer rows of the upper lip count as lit in the laugh (film middle 11 to 8, rough middle 5 to 4, rough +x 6 to 3) and the lower lip's lum over the skin's falls under 1 on those columns (film 1.162 to 0.837 and 1.194 to 0.96, rough 1.108 to 0.846 and 1.269 to 0.896). The rest readings and the -x columns did not change.",
  "page": {
   "checkout": {
    "commit": "4afd7ee6e6d6d15bd2852c9ee32ed0d05734e402",
@@ -397,11 +397,11 @@
        {
         "name": "skin",
         "y": [
-         469,
+         451,
          504
         ],
-        "rows": 36,
-        "lum": 78.5
+        "rows": 54,
+        "lum": 113.5
        },
        {
         "name": "mustache",
@@ -461,10 +461,10 @@
         "name": "skin",
         "y": [
          570,
-         648
+         716
         ],
-        "rows": 79,
-        "lum": 164.8
+        "rows": 147,
+        "lum": 156.1
        }
       ]
      },
@@ -535,11 +535,11 @@
        {
         "name": "skin",
         "y": [
-         469,
+         451,
          482
         ],
-        "rows": 14,
-        "lum": 83.8
+        "rows": 32,
+        "lum": 149.8
        },
        {
         "name": "lining",
@@ -626,10 +626,10 @@
         "name": "skin",
         "y": [
          568,
-         648
+         716
         ],
-        "rows": 81,
-        "lum": 161.3
+        "rows": 149,
+        "lum": 149.9
        }
       ]
      },
@@ -696,11 +696,11 @@
        {
         "name": "skin",
         "y": [
-         469,
+         451,
          483
         ],
-        "rows": 15,
-        "lum": 87.9
+        "rows": 33,
+        "lum": 139.8
        },
        {
         "name": "lining",
@@ -769,10 +769,10 @@
         "name": "skin",
         "y": [
          564,
-         648
+         716
         ],
-        "rows": 85,
-        "lum": 181.3
+        "rows": 153,
+        "lum": 172.8
        }
       ]
      }
@@ -905,13 +905,13 @@
         516,
         530
        ],
-       "lit": 11,
-       "dark": 4,
-       "litOfItsRows": 0.733,
+       "lit": 8,
+       "dark": 7,
+       "litOfItsRows": 0.533,
        "rowsAsPartOfTheMustachesWidth": 0.0789,
-       "litAsPartOfTheMustachesWidth": 0.0579,
-       "lumOfTheLit": 147.0,
-       "lumOfTheDark": 34.6,
+       "litAsPartOfTheMustachesWidth": 0.0421,
+       "lumOfTheLit": 163.5,
+       "lumOfTheDark": 64.0,
        "meanColour": [
         179,
         102,
@@ -961,19 +961,19 @@
        "lit": 21
       },
       "skinUnderTheLowerLip": {
-       "rows": 15,
-       "lum": 141.6
+       "rows": 40,
+       "lum": 196.6
       },
-      "lowerLipsLumOverTheSkins": 1.162,
+      "lowerLipsLumOverTheSkins": 0.837,
       "runs": [
        {
         "name": "skin",
         "y": [
-         451,
+         433,
          493
         ],
-        "rows": 43,
-        "lum": 129.6
+        "rows": 61,
+        "lum": 157.1
        },
        {
         "name": "mustache",
@@ -1069,10 +1069,10 @@
         "name": "skin",
         "y": [
          616,
-         630
+         698
         ],
-        "rows": 15,
-        "lum": 149.9
+        "rows": 83,
+        "lum": 175.3
        }
       ]
      },
@@ -1143,19 +1143,19 @@
        "lit": 23
       },
       "skinUnderTheLowerLip": {
-       "rows": 22,
-       "lum": 136.1
+       "rows": 40,
+       "lum": 169.3
       },
-      "lowerLipsLumOverTheSkins": 1.194,
+      "lowerLipsLumOverTheSkins": 0.96,
       "runs": [
        {
         "name": "skin",
         "y": [
-         451,
+         433,
          488
         ],
-        "rows": 38,
-        "lum": 154.4
+        "rows": 56,
+        "lum": 155.4
        },
        {
         "name": "mustache",
@@ -1242,10 +1242,10 @@
         "name": "skin",
         "y": [
          609,
-         630
+         698
         ],
-        "rows": 22,
-        "lum": 140.6
+        "rows": 90,
+        "lum": 165.6
        }
       ]
      },
@@ -1312,11 +1312,11 @@
        {
         "name": "skin",
         "y": [
-         451,
+         433,
          487
         ],
-        "rows": 37,
-        "lum": 163.7
+        "rows": 55,
+        "lum": 170.6
        },
        {
         "name": "mustache",
@@ -1358,10 +1358,10 @@
         "name": "skin",
         "y": [
          586,
-         630
+         698
         ],
-        "rows": 45,
-        "lum": 182.4
+        "rows": 113,
+        "lum": 186.3
        }
       ]
      }
@@ -1525,11 +1525,11 @@
        {
         "name": "skin",
         "y": [
-         467,
+         449,
          501
         ],
-        "rows": 35,
-        "lum": 83.2
+        "rows": 53,
+        "lum": 121.0
        },
        {
         "name": "lining",
@@ -1598,10 +1598,10 @@
         "name": "skin",
         "y": [
          570,
-         646
+         714
         ],
-        "rows": 77,
-        "lum": 173.3
+        "rows": 145,
+        "lum": 161.3
        }
       ]
      },
@@ -1668,11 +1668,11 @@
        {
         "name": "skin",
         "y": [
-         467,
+         449,
          482
         ],
-        "rows": 16,
-        "lum": 91.5
+        "rows": 34,
+        "lum": 152.2
        },
        {
         "name": "lining",
@@ -1741,10 +1741,10 @@
         "name": "skin",
         "y": [
          568,
-         646
+         714
         ],
-        "rows": 79,
-        "lum": 165.7
+        "rows": 147,
+        "lum": 152.1
        }
       ]
      },
@@ -1811,11 +1811,11 @@
        {
         "name": "skin",
         "y": [
-         467,
+         449,
          486
         ],
-        "rows": 20,
-        "lum": 87.8
+        "rows": 38,
+        "lum": 133.7
        },
        {
         "name": "lining",
@@ -1884,10 +1884,10 @@
         "name": "skin",
         "y": [
          564,
-         646
+         714
         ],
-        "rows": 83,
-        "lum": 182.8
+        "rows": 151,
+        "lum": 176.4
        }
       ]
      }
@@ -2020,13 +2020,13 @@
         517,
         528
        ],
-       "lit": 5,
-       "dark": 7,
-       "litOfItsRows": 0.417,
+       "lit": 4,
+       "dark": 8,
+       "litOfItsRows": 0.333,
        "rowsAsPartOfTheMustachesWidth": 0.0636,
-       "litAsPartOfTheMustachesWidth": 0.0265,
-       "lumOfTheLit": 154.3,
-       "lumOfTheDark": 53.1,
+       "litAsPartOfTheMustachesWidth": 0.0212,
+       "lumOfTheLit": 166.1,
+       "lumOfTheDark": 59.9,
        "meanColour": [
         155,
         81,
@@ -2068,19 +2068,19 @@
        "lit": 27
       },
       "skinUnderTheLowerLip": {
-       "rows": 13,
-       "lum": 161.4
+       "rows": 40,
+       "lum": 211.4
       },
-      "lowerLipsLumOverTheSkins": 1.108,
+      "lowerLipsLumOverTheSkins": 0.846,
       "runs": [
        {
         "name": "skin",
         "y": [
-         451,
+         433,
          492
         ],
-        "rows": 42,
-        "lum": 132.9
+        "rows": 60,
+        "lum": 160.4
        },
        {
         "name": "mustache",
@@ -2167,10 +2167,10 @@
         "name": "skin",
         "y": [
          618,
-         630
+         698
         ],
-        "rows": 13,
-        "lum": 172.7
+        "rows": 81,
+        "lum": 183.2
        }
       ]
      },
@@ -2185,13 +2185,13 @@
         516,
         524
        ],
-       "lit": 6,
-       "dark": 3,
-       "litOfItsRows": 0.667,
+       "lit": 3,
+       "dark": 6,
+       "litOfItsRows": 0.333,
        "rowsAsPartOfTheMustachesWidth": 0.0474,
-       "litAsPartOfTheMustachesWidth": 0.0316,
-       "lumOfTheLit": 130.9,
-       "lumOfTheDark": 56.3,
+       "litAsPartOfTheMustachesWidth": 0.0158,
+       "lumOfTheLit": 166.7,
+       "lumOfTheDark": 75.7,
        "meanColour": [
         170,
         91,
@@ -2233,19 +2233,19 @@
        "lit": 32
       },
       "skinUnderTheLowerLip": {
-       "rows": 14,
-       "lum": 140.5
+       "rows": 40,
+       "lum": 198.9
       },
-      "lowerLipsLumOverTheSkins": 1.269,
+      "lowerLipsLumOverTheSkins": 0.896,
       "runs": [
        {
         "name": "skin",
         "y": [
-         451,
+         433,
          483
         ],
-        "rows": 33,
-        "lum": 164.0
+        "rows": 51,
+        "lum": 166.5
        },
        {
         "name": "lining",
@@ -2323,10 +2323,10 @@
         "name": "skin",
         "y": [
          617,
-         630
+         698
         ],
-        "rows": 14,
-        "lum": 151.5
+        "rows": 82,
+        "lum": 174.2
        }
       ]
      },
@@ -2393,11 +2393,11 @@
        {
         "name": "skin",
         "y": [
-         451,
+         433,
          483
         ],
-        "rows": 33,
-        "lum": 155.9
+        "rows": 51,
+        "lum": 166.2
        },
        {
         "name": "mustache",
@@ -2448,10 +2448,10 @@
         "name": "skin",
         "y": [
          587,
-         630
+         698
         ],
-        "rows": 44,
-        "lum": 189.5
+        "rows": 112,
+        "lum": 187.7
        }
       ]
      }

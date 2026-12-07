@@ -22,6 +22,10 @@ WHAT IS COUNTED per column: the upper lip's rows, and of them the LIT ones: lum 
 40 px rows next under the lower lip (the column's own skin, so the count does not hang on a lamp's strength); the rows from the upper lip's lowest row to the
 lower lip's highest by name; the lower lip's rows and mean lum; the skin's lum under it. Rows are also said as parts of the mustache's rest
 width in px (the width in mm over the mm one px covers at the lip's distance from the camera, by the record's upright angle).
+THE ROWS TRACED run from 70 px over the lips' line to 110 px under it at a still 720 px high, in that part of any other height, and 40
+rows more below, so that the 40 rows of skin under the lower lip are whole in the laugh too. (Before this was written the window was
+70 and 110 px at every height: on a still 900 px high the laugh's skin under the lower lip was cut to its 13 to 22 rows next under the
+lip, which lie in the lip's shade, and the lip's lum over the skin's and the count of lit rows were read against those alone.)
 WHAT IT DOES NOT SAY: whether a lip looks right; which lamp, grade or shape made a row dark (held_px_trace.py's leansUpDeg and the paint
 are kept per row for that question).
 """
@@ -65,7 +69,7 @@ out = dict(tool='pipeline/heads/donnie/tripo/lips_on_the_page.py', still=os.path
            checkout=rec.get('checkout'), tier=rec.get('tier'), camera=rec.get('camera'), face=rec.get('face'), lights=rec.get('lights'), check=coarse.get('check'),
            rules=dict(mustachePaintLumUnder=a.dark, lipPaintRedLessGreenAtLeast=a.red, lipsLineRestYMm=a.line_mm, lipsReachFromTheLineMm=a.reach, lowerLipIsCarriedDownByJawOpenAtLeastMm=a.jaw, litIsThisPartOfTheSkinUnderTheLowerLip=a.lit, besideIsThisPartOfTheMustachesRestWidth=a.beside, mustacheRestWidthMm=a.mustache_mm), columns={})
 for nm, mm in want.items():
-    x = column(mm); t = trace([(x, y) for y in range(max(0, yl - 70), min(h, yl + 110))]); rows = []
+    x = column(mm); t = trace([(x, y) for y in range(max(0, yl - round(70 * h / 720)), min(h, yl + round(110 * h / 720) + 40))]); rows = []
     for p in t['px']:
         d = p.get('drawnByThatRule') or {}; c = p['colour'][:3]
         rows.append(dict(y=p['at'][1], name=name(p), lum=round(float(np.array(c, float) @ LUM), 1), colour=c, paint=d.get('coloursOfTheHeadsOwnPictureThere'), leansUpDeg=d.get('leansUpDeg'), mm=d.get('mmFromTheCamera')))
