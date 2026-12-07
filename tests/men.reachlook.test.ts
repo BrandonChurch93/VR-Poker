@@ -19,11 +19,23 @@
 // reach found no stack and the arm was the clip's own going-over: Vince's wrist went 38.8 mm toward it and on the
 // next tick 72.8 mm from there to the way's first share (even step 70.5 mm). The reach now holds the wrist where
 // it was on that one tick; asserted here: the wrist's step on the action's first tick at most 2 mm.
+//
+// THE SEAT'S SIDE AND THE OTHER (the lead's B2037 (2), Dec 6, 2026). From the faces' merge 31 (in next19 ac150967)
+// a man's head and shoulders together turn no further than 55 degrees from the seat's eye point
+// (src/faces/live.ts, `seatHeadYawBounds`, `MAX_SEAT_HEAD_YAW_DEG`). MEASURED on 9a8240ed (the merge of next19
+// into agent/rough-bodies and its pins), the shoulders' yaw the tick before the ante at this row's 50 degree
+// look: Vince 1.79 degrees to his left (8.43 before the merge) and -6.24 to his right (the same); Donnie 7.13 to
+// his left (the same) and -1.44 to his right (-7.12 before). HALVED by one trial on a scratch copy, the cap out
+// (`seatHeadYawBounds` answering null) and nothing else: 8.43 / -6.24 / 7.13 / -7.12 again, so the cap is the
+// cause. So the premise "the shoulders stand turned over 5 degrees" is held on the seat's side alone; on the
+// side away from the seat the row reads the same bars at the look the cap lets through and prints the
+// shoulders' yaw there. No bar's number is moved.
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { World } from "../src/core/world";
+import { MAX_SEAT_HEAD_YAW_DEG, SEAT_EYE_POINT } from "../src/faces/live";
 import { PUSH_STEPS } from "../src/scenes/men/reach";
 import { frameOf, plainSeatedHead } from "../src/scenes/sal/puppet/pose";
 import { readTheList } from "../src/sound/testing/listread";
@@ -65,8 +77,15 @@ const sidePoint = (who: Man, side: number): number[] => {
   return [eyes[0] + (fr.f[0] * Math.cos(a) + fr.r[0] * Math.sin(a)) * out, eyes[1], eyes[2] + (fr.f[2] * Math.cos(a) + fr.r[2] * Math.sin(a)) * out];
 };
 
+/** On which of his sides the seat's eye point stands: -1 his left, 1 his right, as `sidePoint` counts them. */
+const seatSide = (who: Man): number => {
+  const fr = frameOf(who, config);
+  const eyes = plainSeatedHead(who, config);
+  return Math.sign((SEAT_EYE_POINT[0] - eyes[0]) * fr.r[0] + (SEAT_EYE_POINT[2] - eyes[2]) * fr.r[2]);
+};
+
 describe("the reach's way in begins where the hand was, with the look's yaw of the step before (B1586 (1))", () => {
-  it("each man's first ante on seed 2, come into from a look 50 degrees to either side: the way's start stands, the first tick holds, every wrist step at most the larger of 60 mm and the even step + 2 mm", { timeout: 120_000 }, async () => {
+  it("each man's first ante on seed 2, come into from a look 50 degrees to either side (on his side away from the seat the faces' cap of 55 degrees from the seat bounds the look, and the bars are read at the look it lets through): the way's start stands, the first tick holds, every wrist step at most the larger of 60 mm and the even step + 2 mm", { timeout: 120_000 }, async () => {
     const seated = await seatMen("rough");
     seated.enter();
     await readTheList();
@@ -135,7 +154,7 @@ describe("the reach's way in begins where the hand was, with the look's yaw of t
         const most = Math.max(0, ...moved);
         rows.push({ who, way, most, even });
         lines.push(
-          `${who} ${way.clip} since tick ${way.since}, look from ${way.side < 0 ? "his left" : "his right"} ${SIDE_DEGREES} degrees: shoulders' yaw the tick before ${(way.yawBefore * DEG).toFixed(2)} degrees, on the first tick ${(way.yawFirst * DEG).toFixed(2)}; ` +
+          `${who} ${way.clip} since tick ${way.since}, look from ${way.side < 0 ? "his left" : "his right"} ${SIDE_DEGREES} degrees (${way.side === seatSide(who) ? "the seat's side" : `away from the seat, bounded by the faces' cap of ${MAX_SEAT_HEAD_YAW_DEG} degrees from the seat`}): shoulders' yaw the tick before ${(way.yawBefore * DEG).toFixed(2)} degrees, on the first tick ${(way.yawFirst * DEG).toFixed(2)}; ` +
             `wrist steps ${moved.length}, the way ${(length * 1000).toFixed(1)} mm, even step ${(even * 1000).toFixed(1)} mm, longest ${(most * 1000).toFixed(1)} mm, first ${((each[0] ?? 0) * 1000).toFixed(1)} mm; ` +
             `paced drawings ${way.startOff.length}, the way's start from the wrist of the tick before: at most ${(Math.max(0, ...way.startOff) * 1000).toFixed(2)} mm, on the last ${((way.startOff[way.startOff.length - 1] ?? 0) * 1000).toFixed(2)} mm; the wrist's step on the action's first tick ${(way.firstTickM * 1000).toFixed(2)} mm`,
         );
@@ -143,8 +162,10 @@ describe("the reach's way in begins where the hand was, with the look's yaw of t
     }
     console.log(lines.join("\n"));
     for (const { who, way, most, even } of rows) {
-      // The row tests a turned start: the shoulders stand turned with the look before the ante.
-      expect(Math.abs(way.yawBefore) * DEG, `${who} side ${way.side}: the shoulders' yaw before the ante, degrees`).toBeGreaterThan(5);
+      // The row tests a turned start: the shoulders stand turned with the look before the ante. Held on the seat's
+      // side alone (B2037 (2)): on the other the faces' cap bounds the look, and the yaw there is printed above.
+      expect(Math.abs(seatSide(who)), `${who}: the seat stands to one of his sides`).toBe(1);
+      if (way.side === seatSide(who)) expect(Math.abs(way.yawBefore) * DEG, `${who} side ${way.side} (the seat's): the shoulders' yaw before the ante, degrees`).toBeGreaterThan(5);
       expect(way.wrists.length, `${who} side ${way.side}: steps of the way seen`).toBeGreaterThan(2);
       // The rule itself: the way begins at the wrist of the tick before the action, on every paced drawing.
       expect(way.startOff.length, `${who} side ${way.side}: paced drawings of the way seen`).toBeGreaterThan(2);

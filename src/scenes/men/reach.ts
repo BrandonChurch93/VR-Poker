@@ -690,8 +690,16 @@ export const makeReach = (man: ReachBody, seat: ReachSeat, cfg: ShowcaseConfig, 
    * The clip's step on a step of such a performance. Its way in has `late` steps more than the clip's; they are
    * taken from the clip's steps after the first touch on which the wrist stands (under `stillM` from the step
    * before and to the step after: with no stack under the hand there is nothing to hold), the first ones, so
-   * that the hand's way home is drawn whole. Where the clip has fewer such steps than `late`, its last steps
-   * are not drawn, as in rule (a).
+   * that the hand's way home is drawn whole. WHERE THE CLIP HAS FEWER SUCH STEPS THAN `late` (the lead's B1949 (2),
+   * Dec 6, 2026): up to then its last steps were not drawn, as in rule (a), and those are the hand's way home:
+   * MEASURED on 6dd87155, list read, Donnie's right wrist went home in one tick where the action after began,
+   * 207.3 mm at seed 1987 tick 38888 (donnie.action.call.2, 5 steps late: the file's wrist goes 2.9 to 8.3 mm a
+   * step from its touch to its let go, so no step of it stands under `stillM`, and the 5 steps home, 229 mm,
+   * were the ones left out) and 141.4 mm at seed 3 tick 86216 (donnie.action.raise.2, 4 late, 1 standing).
+   * Now the steps that are still to be left out are the ones the wrist goes least over: one at a time, the
+   * step whose two neighbours that are drawn lie nearest to each other, the first of them where two are the
+   * same, never the clip's last step, and none whose neighbours lie further apart than `stepMostM`. Only where
+   * no such step is left are the clip's last steps not drawn.
    */
   const keptOf = new Map<string, number[]>();
   const stepAfterTopUp = (track: Track, name: string, step: number, late: number): number => {
@@ -707,6 +715,20 @@ export const makeReach = (man: ReachBody, seat: ReachSeat, cfg: ShowcaseConfig, 
         const still = c + 1 < track.steps && at(c).distanceTo(at(c - 1)) < REACH.stillM && at(c + 1).distanceTo(at(c)) < REACH.stillM;
         if (still && left > 0) left--;
         else kept.push(c);
+      }
+      // The steps still to be left out: the ones the wrist goes least over (B1949 (2)).
+      for (; left > 0; left--) {
+        let best = -1;
+        let least = Infinity;
+        for (let i = 0; i + 1 < kept.length; i++) {
+          const gap = at(i === 0 ? first : kept[i - 1]!).distanceTo(at(kept[i + 1]!));
+          if (gap < least) {
+            least = gap;
+            best = i;
+          }
+        }
+        if (best < 0 || least > REACH.stepMostM) break;
+        kept.splice(best, 1);
       }
       keptOf.set(key, kept);
     }
