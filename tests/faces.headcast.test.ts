@@ -1,7 +1,9 @@
 // On rough no head and no eyeball of the three men is in the lamp's shadow pass, and Sal's cigar is (the lead's
 // ruling B1067 (2), Dec 5, 2026). Reads the three rough head files as the game's loader does and runs the line
-// the men's loaders run (`castShadow = userData.castShadow !== false`). No page; no film file is opened.
+// the men's loaders run (`castShadow = userData.castShadow !== false`). No page; no film file is opened, but by the
+// last three rows (B2317 (3)), which read the three film head files and write nothing.
 // The same two lines are held in the drawn game by tests/table.far.browser.test.ts.
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import * as THREE from "three";
 import { parseGlb } from "../src/scenes/sal/built/testing";
@@ -80,4 +82,27 @@ describe("the rough heads and the lamp's shadow pass (B1067 (2))", () => {
       expect([...asTheLoadersDo(scene)]).toEqual([...before]);
     }
   });
+
+  // B2317 (3), Dec 7, 2026: on film a man's two eyeballs are meant to cast (the faces' owner's word to the lead).
+  // MEASURED on the film tier of fa74ecc1, hand.whole frame 960 from the seat: Sal's and Donnie's two eyeballs are
+  // drawn into their own top light's shadow map 16 times each in the still's 16 passes, Vince's not once. Not
+  // culled, not layers, not hidden: `castShadow` is false on them, because the glTF MESHES named eyeball_L,
+  // eyeball_R and toothpick of public/assets/men/vince-head.film.glb carry `extras: { castShadow: false }` (the
+  // NODES of those names carry none), which three's loader copies into `userData`, and
+  // src/scenes/vince/built/load.ts reads it. It is written by pipeline/heads/vince/export_head.py (the lines
+  // `ob.data["castShadow"] = False`) on the lead's B460 (2) of Dec 4, 2026, "on both tiers", and held by a row of
+  // tests/faces.head.vince.test.ts. So Vince's row here fails until the lead rules again and the file's owner
+  // mends the film file; this file's writer mends neither.
+  const filmFile = (man: string): string => `public/assets/men/${man}-head.film.glb`;
+  for (const man of MEN) {
+    it.skipIf(!existsSync(filmFile(man)))(`${man}: on film his head and his two eyeballs cast as the loaders read his file (B2317 (3))`, async () => {
+      const casts = asTheLoadersDo((await parseGlb(filmFile(man))).scene);
+      console.log(`MEASURED ${filmFile(man)}: cast ${[...casts].filter(([, c]) => c).map(([n]) => n).join(", ") || "none"}; cast none ${[...casts].filter(([, c]) => !c).map(([n]) => n).join(", ") || "none"}`);
+      expect(casts.get("head"), "head casts on film").toBe(true);
+      const eyes = [...casts].filter(([n]) => /^eyeball_[LR](_\d+)?$/.test(n));
+      expect(eyes.filter(([n]) => n.startsWith("eyeball_L")).length).toBeGreaterThan(0);
+      expect(eyes.filter(([n]) => n.startsWith("eyeball_R")).length).toBeGreaterThan(0);
+      for (const [name, c] of eyes) expect(c, `${man}'s ${name} casts on film`).toBe(true);
+    });
+  }
 });
