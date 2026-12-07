@@ -1,0 +1,102 @@
+{
+ "what": "the step lip_band's row (lead's B2934 (1)(a)): with jawOpen alone at each weight named, the lower lip's front row stands over the lip's top line by no more than the bar, on both tiers, as the seat's eye sees it through the 13.3 and the 26.3 degree lens. Read from the file's places and moves: for each column of the step (1 file-thousandth apart, within the step's half width of the middle) the front row's point and the point that is the lip's top line at rest, each carried by jawOpen's whole move at that weight; their difference up the picture.",
+ "commit": "404d780ad42fa4ca345bfbdd72a164695ca51f84",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "stepsShares": {
+  "jawOpen": 2.0
+ },
+ "pair": {
+  "film": {
+   "blob": "535e2afdfe2e5b3321af034cb87240a875ef7c5d",
+   "bytes": 9990576
+  },
+  "rough": {
+   "blob": "7d6a709abd59abf51ab9bc914461e245292ceb3b",
+   "bytes": 3540812
+  }
+ },
+ "rows": {
+  "film": {
+   "columnsRead": 25,
+   "columnsLeftOutWhereTheRowsPointIsTheTopLinesPoint": 0,
+   "0.6": {
+    "13.3": {
+     "overPxMost": 2.38,
+     "atColumnFileThousandths": -4.0,
+     "overPxAtTheMiddle": 2.38,
+     "barPx": 1.0,
+     "met": false
+    },
+    "26.3": {
+     "overPxMost": 1.19,
+     "atColumnFileThousandths": -4.0,
+     "overPxAtTheMiddle": 1.19,
+     "barPx": 1.0,
+     "met": false
+    }
+   },
+   "1.0": {
+    "13.3": {
+     "overPxMost": 12.15,
+     "atColumnFileThousandths": -4.0,
+     "overPxAtTheMiddle": 12.15,
+     "barPx": 1.0,
+     "met": false
+    },
+    "26.3": {
+     "overPxMost": 6.06,
+     "atColumnFileThousandths": -4.0,
+     "overPxAtTheMiddle": 6.06,
+     "barPx": 1.0,
+     "met": false
+    }
+   }
+  },
+  "rough": {
+   "columnsRead": 21,
+   "columnsLeftOutWhereTheRowsPointIsTheTopLinesPoint": 4,
+   "0.6": {
+    "13.3": {
+     "overPxMost": 1.43,
+     "atColumnFileThousandths": -4.0,
+     "overPxAtTheMiddle": 1.43,
+     "barPx": 1.0,
+     "met": false
+    },
+    "26.3": {
+     "overPxMost": 0.71,
+     "atColumnFileThousandths": -4.0,
+     "overPxAtTheMiddle": 0.71,
+     "barPx": 1.0,
+     "met": true
+    }
+   },
+   "1.0": {
+    "13.3": {
+     "overPxMost": 9.08,
+     "atColumnFileThousandths": -4.0,
+     "overPxAtTheMiddle": 9.08,
+     "barPx": 1.0,
+     "met": false
+    },
+    "26.3": {
+     "overPxMost": 4.53,
+     "atColumnFileThousandths": -4.0,
+     "overPxAtTheMiddle": 4.53,
+     "barPx": 1.0,
+     "met": false
+    }
+   }
+  }
+ },
+ "notMet": [
+  "film jawOpen 0.6 at 13.3 degrees: 2.38 px over, bar 1.0",
+  "film jawOpen 0.6 at 26.3 degrees: 1.19 px over, bar 1.0",
+  "film jawOpen 1.0 at 13.3 degrees: 12.15 px over, bar 1.0",
+  "film jawOpen 1.0 at 26.3 degrees: 6.06 px over, bar 1.0",
+  "rough jawOpen 0.6 at 13.3 degrees: 1.43 px over, bar 1.0",
+  "rough jawOpen 1.0 at 13.3 degrees: 9.08 px over, bar 1.0",
+  "rough jawOpen 1.0 at 26.3 degrees: 4.53 px over, bar 1.0"
+ ]
+}

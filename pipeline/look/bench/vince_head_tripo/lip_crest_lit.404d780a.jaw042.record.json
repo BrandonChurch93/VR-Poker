@@ -1,0 +1,293 @@
+{
+ "what": "the far case of the nights (the greatest jawOpen Vince reaches, 0.4196, seed 2, line D5.08, tick 19,059: jawOpen 0.42 with no mouthLowerDown), drawn as the row lip_crest_lit draws the laugh's still, before and after the step lip_band's shares went from jawOpen 1, mouthLowerDownLeft 0.5, mouthLowerDownRight 0.5 to jawOpen 2 alone (lead's B2934 (1))",
+ "commit": "404d780ad42fa4ca345bfbdd72a164695ca51f84",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "gamesCommit": "b09bcdfe52a3adfe6f39c46996284419596c6aed",
+ "drawer": {
+  "file": "the mouth's builder's proofb29.mjs, as mailed, copied into the scratch worktree's pipeline/mouth",
+  "sha256": "1f6c3531f12a462a318e87678afbd0ca0ace9880c7592e7ec218ca78a7bc7ba1"
+ },
+ "still": {
+  "man": "Vince",
+  "line": "C6.21",
+  "face": "laugh",
+  "preset": "hand.before-draw",
+  "w": 1280,
+  "h": 720,
+  "cam": "0,1.25,0.898,-0.827,1.26,0,13.3",
+  "uprightDeg": 13.3
+ },
+ "howTheMouthWasSetTo042": "scratch copies of each pair, not in the tree: jawOpen's moves times 0.84 and the moves of mouthLowerDownLeft/Right, mouthSmileLeft/Right and mouthUpperUpLeft/Right times 0, then driven through the laugh's still (laugh's jawOpen 0.5 times 0.84 = 0.42). So the mouth is jawOpen 0.42 alone; the eyes, brows and cheeks are the laugh's and NOT the far frame's (its mouthPress 0.137, squint 0.51, browDown 0.341 are not in it). The far frame itself is not drawn: UNKNOWN.",
+ "pairsUnderThem": "the mouth's builder's fitted files VT21 (film blob 6063a208, rough da505135: 85191cf93's skin with his inside) with the step laid on by lip_band_apply.py; trials, not named",
+ "a": {
+  "is": "before: shares jawOpen 1, mouthLowerDownLeft 0.5, mouthLowerDownRight 0.5 (the step 0.42 of whole)",
+  "picture": "lip_crest_lit.404d780a.jaw042.a.crops.jpg",
+  "scratchPair": {
+   "film": {
+    "blob": "5f34a40cd3b43182ec65727f2346c4a95b7e3413",
+    "bytes": 8454388
+   },
+   "rough": {
+    "blob": "263044fd23ec7ab92454c6c3679fbec1448e8ec9",
+    "bytes": 3139976
+   }
+  },
+  "rows": {
+   "film": {
+    "underTheLowerRow": {
+     "skinPx": 265,
+     "litOverLum": 253,
+     "barPx": 0,
+     "met": false,
+     "theirLumMiddle": 131.9,
+     "theirLumMost": 178.5,
+     "boxOfThemPx": [
+      609,
+      543,
+      681,
+      552
+     ]
+    },
+    "theLeftCornersFold": {
+     "skinPx": 455,
+     "litOverLum": 273,
+     "barPx": 0,
+     "met": false,
+     "theirLumMiddle": 102.4,
+     "theirLumMost": 160.3,
+     "boxOfThemPx": [
+      504,
+      489,
+      559,
+      529
+     ]
+    },
+    "theRightCornersFold": {
+     "skinPx": 344,
+     "litOverLum": 305,
+     "barPx": 0,
+     "met": false,
+     "theirLumMiddle": 149.9,
+     "theirLumMost": 164.8,
+     "boxOfThemPx": [
+      702,
+      480,
+      731,
+      529
+     ]
+    },
+    "overTheUpperRow": {
+     "skinPx": 200,
+     "litOverLum": 49,
+     "barPx": 0,
+     "met": false,
+     "theirLumMiddle": 74.9,
+     "theirLumMost": 129.3,
+     "boxOfThemPx": [
+      560,
+      478,
+      689,
+      491
+     ]
+    }
+   },
+   "rough": {
+    "underTheLowerRow": {
+     "skinPx": 152,
+     "litOverLum": 152,
+     "barPx": 0,
+     "met": false,
+     "theirLumMiddle": 194.4,
+     "theirLumMost": 210.8,
+     "boxOfThemPx": [
+      610,
+      545,
+      676,
+      552
+     ]
+    },
+    "theLeftCornersFold": {
+     "skinPx": 532,
+     "litOverLum": 217,
+     "barPx": 0,
+     "met": false,
+     "theirLumMiddle": 118.4,
+     "theirLumMost": 195.9,
+     "boxOfThemPx": [
+      513,
+      488,
+      559,
+      529
+     ]
+    },
+    "theRightCornersFold": {
+     "skinPx": 298,
+     "litOverLum": 219,
+     "barPx": 0,
+     "met": false,
+     "theirLumMiddle": 183.0,
+     "theirLumMost": 201.5,
+     "boxOfThemPx": [
+      702,
+      482,
+      729,
+      529
+     ]
+    },
+    "overTheUpperRow": {
+     "skinPx": 607,
+     "litOverLum": 25,
+     "barPx": 0,
+     "met": false,
+     "theirLumMiddle": 122.8,
+     "theirLumMost": 157.4,
+     "boxOfThemPx": [
+      564,
+      479,
+      684,
+      487
+     ]
+    }
+   }
+  }
+ },
+ "b": {
+  "is": "after: share jawOpen 2 alone (the step 0.84 of whole)",
+  "picture": "lip_crest_lit.404d780a.jaw042.b.crops.jpg",
+  "scratchPair": {
+   "film": {
+    "blob": "3a0cbf21f75bfa357cb4ef9ab63932e8fe9c31bc",
+    "bytes": 8454388
+   },
+   "rough": {
+    "blob": "0d3d545a1eebd0f39871923fe2d5fe7f6c490738",
+    "bytes": 3139976
+   }
+  },
+  "rows": {
+   "film": {
+    "underTheLowerRow": {
+     "skinPx": 141,
+     "litOverLum": 141,
+     "barPx": 0,
+     "met": false,
+     "theirLumMiddle": 140.2,
+     "theirLumMost": 180.1,
+     "boxOfThemPx": [
+      609,
+      543,
+      681,
+      552
+     ]
+    },
+    "theLeftCornersFold": {
+     "skinPx": 455,
+     "litOverLum": 273,
+     "barPx": 0,
+     "met": false,
+     "theirLumMiddle": 102.4,
+     "theirLumMost": 160.3,
+     "boxOfThemPx": [
+      504,
+      489,
+      559,
+      529
+     ]
+    },
+    "theRightCornersFold": {
+     "skinPx": 344,
+     "litOverLum": 305,
+     "barPx": 0,
+     "met": false,
+     "theirLumMiddle": 149.9,
+     "theirLumMost": 164.8,
+     "boxOfThemPx": [
+      702,
+      480,
+      731,
+      529
+     ]
+    },
+    "overTheUpperRow": {
+     "skinPx": 200,
+     "litOverLum": 49,
+     "barPx": 0,
+     "met": false,
+     "theirLumMiddle": 74.9,
+     "theirLumMost": 129.3,
+     "boxOfThemPx": [
+      560,
+      478,
+      689,
+      491
+     ]
+    }
+   },
+   "rough": {
+    "underTheLowerRow": {
+     "skinPx": 111,
+     "litOverLum": 111,
+     "barPx": 0,
+     "met": false,
+     "theirLumMiddle": 196.6,
+     "theirLumMost": 206.4,
+     "boxOfThemPx": [
+      610,
+      545,
+      676,
+      552
+     ]
+    },
+    "theLeftCornersFold": {
+     "skinPx": 532,
+     "litOverLum": 217,
+     "barPx": 0,
+     "met": false,
+     "theirLumMiddle": 118.4,
+     "theirLumMost": 195.9,
+     "boxOfThemPx": [
+      513,
+      488,
+      559,
+      529
+     ]
+    },
+    "theRightCornersFold": {
+     "skinPx": 298,
+     "litOverLum": 219,
+     "barPx": 0,
+     "met": false,
+     "theirLumMiddle": 183.0,
+     "theirLumMost": 201.5,
+     "boxOfThemPx": [
+      702,
+      482,
+      729,
+      529
+     ]
+    },
+    "overTheUpperRow": {
+     "skinPx": 607,
+     "litOverLum": 25,
+     "barPx": 0,
+     "met": false,
+     "theirLumMiddle": 122.8,
+     "theirLumMost": 157.4,
+     "boxOfThemPx": [
+      564,
+      479,
+      684,
+      487
+     ]
+    }
+   }
+  }
+ },
+ "pictures": "each: film above, rough below; under the lower row, the left corner, the right corner, over the upper row; of each the still, the paint of parts, the still with the counted px marked green. JPEG quality 90.",
+ "notMet": [
+  "underTheLowerRow film: 253 px before, 141 px after, bar 0",
+  "underTheLowerRow rough: 152 px before, 111 px after, bar 0",
+  "the corners and the strip over the upper row: unchanged by the shares, bar 0"
+ ]
+}
