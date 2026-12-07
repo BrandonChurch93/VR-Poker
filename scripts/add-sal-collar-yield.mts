@@ -63,9 +63,12 @@ function bySide(pos: { count: number; getX(i: number): number }, delta: Float32A
   return [left, right];
 }
 // B2344 (4), B2373 (2): the facing beside the neck (scripts/mend-sal-shirt-facing.mts marks its points in the mesh's
-// extras) stands still under both yields: it is the cloth the eye meets where collar and vest have given way. Its
-// points that stand on a point of the rest of the mesh (its first row, on the band) go as that point goes, so the
-// join does not open. 1 = stands still.
+// extras) stands still under the vest's yields: it is the cloth the eye meets where collar and vest have given
+// way. Its points that stand on a point of the rest of the mesh (its first row, on the band) go as that point
+// goes, so the join does not open. 1 = stands still.
+// B2461 (4): under the collar's yield a facing of version 2 goes the way its own mark writes (`under`, micrometres
+// a point: from where it stands at rest to where it lies under the jaw's sweep); `facingUnder` lays that way into
+// the collar's deltas for the points that stand still otherwise. A mark without `under` moves nothing.
 function facingStill(glbPath: string, meshName: string, pos: { count: number; getX(i: number): number; getY(i: number): number; getZ(i: number): number }): Uint8Array {
   const still = new Uint8Array(pos.count);
   const { json } = readGlb(fs.readFileSync(glbPath));
@@ -77,6 +80,23 @@ function facingStill(glbPath: string, meshName: string, pos: { count: number; ge
   for (let i = 0; i < pos.count; i++) if (i < first || i >= first + count) others.add(key(i));
   for (let i = first; i < first + count; i++) if (!others.has(key(i))) still[i] = 1;
   return still;
+}
+function facingUnder(glbPath: string, meshName: string, still: Uint8Array, delta: Float32Array): number {
+  const { json } = readGlb(fs.readFileSync(glbPath));
+  const mark = (json.meshes ?? []).find((m: any) => m.name === meshName)?.extras?.shirtFacing;
+  if (!mark || !Array.isArray(mark.under)) return 0;
+  const [first, count] = mark.points as [number, number];
+  if (mark.under.length !== count * 3) throw new Error(`${meshName}: the facing's mark writes ${mark.under.length} numbers for ${count} points`);
+  let moved = 0;
+  for (let k = 0; k < count; k++) {
+    const i = first + k;
+    const dx = mark.under[k * 3] as number, dy = mark.under[k * 3 + 1] as number, dz = mark.under[k * 3 + 2] as number;
+    if (dx === 0 && dy === 0 && dz === 0) continue;
+    if (!still[i]) throw new Error(`${meshName}: point ${i} of the facing stands on the band and its mark moves it`);
+    delta[i * 3] = dx * 1e-6; delta[i * 3 + 1] = dy * 1e-6; delta[i * 3 + 2] = dz * 1e-6;
+    moved++;
+  }
+  return moved;
 }
 // Shape names this script wrote once and writes no more; taken off a file that still carries them.
 const RETIRED_SHAPES = ["vestYield"];
@@ -499,6 +519,7 @@ function patchGlbWithSparseMorph(
     }
   }
 
+  const filmFacingGives = facingUnder(path.resolve(builtPaths("film").body), "sal_shirt", shirtStill, shirtDelta);
   const filmDeltas = new Map<string, Float32Array>([
     ["sal_shirt", shirtDelta],
     ["sal_tie", tieDelta],
@@ -536,7 +557,7 @@ function patchGlbWithSparseMorph(
     { name: "vestYieldR", deltasByMesh: new Map([["sal_shirt", shirtVestSides[1]], ["sal_waistcoat", vestSides[1]]]) },
   ]);
   console.log(
-    `[film] wingDeg=${WING_DEG} knot=(${KNOT_PITCH_DEG}deg,-${KNOT_DROP_MM}mm,-${KNOT_BACK_MM}mm) chest=(-${CHEST_DROP_MM}mm,-${CHEST_BACK_MM}mm) | verts={LW:${filmLW},RW:${filmRW},chest:${filmChest},knot:${filmKnot}} vest=(out ${VEST_YIELD.outMm}mm, down ${VEST_YIELD.dropMm}mm over ${VEST_YIELD.runMm}mm, a shape a side; verts ${filmVest}, shirt under it ${filmShirtUnder}) | ${filmPatch.oldBytes} -> ${filmPatch.newBytes} B`,
+    `[film] wingDeg=${WING_DEG} knot=(${KNOT_PITCH_DEG}deg,-${KNOT_DROP_MM}mm,-${KNOT_BACK_MM}mm) chest=(-${CHEST_DROP_MM}mm,-${CHEST_BACK_MM}mm) | verts={LW:${filmLW},RW:${filmRW},chest:${filmChest},knot:${filmKnot}} vest=(out ${VEST_YIELD.outMm}mm, down ${VEST_YIELD.dropMm}mm over ${VEST_YIELD.runMm}mm, a shape a side; verts ${filmVest}, shirt under it ${filmShirtUnder}) facing=(${filmFacingGives} points give way with the collar) | ${filmPatch.oldBytes} -> ${filmPatch.newBytes} B`,
   );
 
   // 2. Patch ROUGH tier: classify every collar/shirt/tie index-connected component in sal_body
@@ -693,6 +714,7 @@ function patchGlbWithSparseMorph(
   }
 
   const roughGlb = path.resolve(builtPaths("rough").body);
+  const rFacingGives = facingUnder(roughGlb, "sal_body", rStill, rDelta);
   const rVestDelta = new Float32Array(rPos.count * 3);
   let rVest = 0;
   for (let i = 0; i < rPos.count; i++) {
@@ -708,6 +730,6 @@ function patchGlbWithSparseMorph(
     { name: "vestYieldR", deltasByMesh: new Map([["sal_body", rVestSides[1]]]) },
   ]);
   console.log(
-    `[rough] wingDeg=${WING_DEG} knot=(${KNOT_PITCH_DEG}deg,-${KNOT_DROP_MM}mm,-${KNOT_BACK_MM}mm) chest=(-${CHEST_DROP_MM}mm,-${CHEST_BACK_MM}mm) | verts={LW:${rLW},RW:${rRW},chest:${rChest},knot:${rKnot}} vest=(out ${VEST_YIELD.outMm}mm, down ${VEST_YIELD.dropMm}mm over ${VEST_YIELD.runMm}mm, a shape a side; verts ${rVest}) | ${roughPatch.oldBytes} -> ${roughPatch.newBytes} B`,
+    `[rough] wingDeg=${WING_DEG} knot=(${KNOT_PITCH_DEG}deg,-${KNOT_DROP_MM}mm,-${KNOT_BACK_MM}mm) chest=(-${CHEST_DROP_MM}mm,-${CHEST_BACK_MM}mm) | verts={LW:${rLW},RW:${rRW},chest:${rChest},knot:${rKnot}} vest=(out ${VEST_YIELD.outMm}mm, down ${VEST_YIELD.dropMm}mm over ${VEST_YIELD.runMm}mm, a shape a side; verts ${rVest}) facing=(${rFacingGives} points give way with the collar) | ${roughPatch.oldBytes} -> ${roughPatch.newBytes} B`,
   );
 })();

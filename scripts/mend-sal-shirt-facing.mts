@@ -18,6 +18,24 @@
 // laid again by `npx tsx scripts/add-sal-collar-yield.mts`, then `npm run sal:roughcloth`. That is the order.
 //
 // A second run finds the mark and writes nothing: the bytes of the first run stand (B2344 (1)).
+// A file that carries an OLDER facing (the mark's `v` under VERSION) has that facing taken out by its mark and
+// this one laid in its place; the bytes are those of a first run on the unmended file (MEASURED, B2461 (4)).
+//
+// VERSION 2 (B2461 (4)): the sheet goes from its front height to its side height between 30 and 40 degrees, not
+// 38 and 48. With 38/48 the foot of the film head's neck stood 1 to 15 mm before the sheet at 38 to 42 degrees, so
+// at rest the eye met 73 px of the sheet between neck and coat CUT OFF from the collar by a line of neck one px
+// wide; with 30/40 the sheet covers that foot and the same cream runs on from the leaf's edge beside the neck to
+// the coat. An earlier ramp (28/36) puts the sheet 5 mm before the leaf's own fold at 33 degrees: not taken.
+// The jaw at 30 degrees of pitch goes 6 mm INTO a sheet that stands at 30/40 (tests/scene.sal.pitch30-clearance:
+// look-at-his-cards.1 step 12, MEASURED), so the sheet gives way with the collar: the mark carries, point by
+// point, a share (underShare) of the way from where the sheet stands to where version 1 had it (`under`, in
+// micrometres), and scripts/add-sal-collar-yield.mts writes that way into the shape collarYield. At rest and with
+// the head turned the shape is at 0 and the sheet stands at 30/40; under the jaw it has gone that share down.
+// The shade's rule and its three numbers are version 1's: a point's shade goes with its own height (the side
+// height carries shadeSide), so between 30 and 48 degrees a point that now stands higher is shaded as the side is
+// (up to 25 percent under version 1 at the same angle). With version 1's shade kept at those angles on the higher
+// sheet, the rough page's row of bright px by the jaw reads left 143, right 70 against bars of 60 and 50 at rest
+// (tests/scene.sal.collar.browser.test.ts, MEASURED); with the shade going by the height it reads 47 and 10.
 // pipeline/blender/sal/build_body.py is not changed and does not make this sheet (B2344 (2)).
 import fs from "node:fs";
 import path from "node:path";
@@ -27,7 +45,7 @@ type Tier = "film" | "rough";
 const MARK = "shirtFacing";
 /** The collar's band, told from the rest of the shirt: wholly inside this ring about the neck's axis, and reaching behind it. */
 const BAND = { rhoMax: 0.17, yMin: 1.035, yMax: 1.105, behindZ: -0.1 };
-const VERSION = 1;
+const VERSION = 2;
 
 /** The numbers of the sheet (metres and degrees, in the body file's frame: +x his left, y up, +z his front). */
 const DEFAULTS = {
@@ -42,7 +60,13 @@ const DEFAULTS = {
   /** Film: up to the first angle the sheet begins at the band's foot (under the collar's leaf), from the second at its top row. */
   footFromDeg: 40, footToDeg: 50,
   /** Between these angles the sheet goes from its front height to its side height. */
-  rampFromDeg: 38, rampToDeg: 48,
+  rampFromDeg: 30, rampToDeg: 40,
+  /** Under the jaw the sheet goes toward where it lies with these angles: version 1's. */
+  underRampFromDeg: 38, underRampToDeg: 48,
+  /** How much of the way to that place a point goes with collarYield at 1. MEASURED: at 1 an edge of the sheet is
+   *  3.22 times its length at rest (tests/scene.sal.collar-yield-edges, bar 1.5), at 0.4 1.61, at 0.3 1.41; at 0.3
+   *  the jaw stands 1.81 mm off the sheet in the laugh and 3.81 mm at his cards (pitch30-clearance, film). */
+  underShare: 0.3,
   /** How far out from the band the sheet reaches its height (the shoulder of the profile). */
   shoulder: 0.02,
   /** Kept clear of the coat's inner wall and of the vest's. */
@@ -402,8 +426,9 @@ function mend(tier: Tier, p: Params): void {
   const meshName = tier === "film" ? "sal_shirt" : "sal_body";
   const mesh = json.meshes.find((m: any) => m.name === meshName);
   if (!mesh) throw new Error(`${tier}: no mesh ${meshName}`);
-  if (mesh.extras?.[MARK]) {
-    console.log(`[${tier}] ${path.relative(process.cwd(), file)}: the facing is in the file (${JSON.stringify(mesh.extras[MARK])}); nothing written`);
+  const old = mesh.extras?.[MARK] as { v: number; points: [number, number]; triangles: [number, number]; tookOut: { points: number; triangles: number } } | undefined;
+  if (old && old.v >= VERSION) {
+    console.log(`[${tier}] ${path.relative(process.cwd(), file)}: the facing is in the file (${JSON.stringify({ ...old, under: undefined })}); nothing written`);
     return;
   }
   const stale: number[] = [];
@@ -420,8 +445,20 @@ function mend(tier: Tier, p: Params): void {
   const nPoints = pos.length / 3, nTris = idx.length / 3;
 
   // the shirt's triangles and their pieces
+  // an older facing in the file: its triangles are the file's last, by its own mark; they go, and the pieces
+  // below are told without them (the facing lies ON the band's points)
+  const gone = new Set<number>();
+  if (old) {
+    const [t0, tn] = old.triangles, [p0, pn] = old.points;
+    if (t0 + tn !== nTris || p0 + pn !== nPoints) throw new Error(`${tier}: the older facing's mark (${JSON.stringify(old)}) does not name the mesh's last points and triangles (${nPoints}, ${nTris})`);
+    for (let t = t0; t < nTris; t++) {
+      for (let k = 0; k < 3; k++) if (idx[t * 3 + k]! < p0) throw new Error(`${tier}: triangle ${t} of the older facing uses a point that is not its own`);
+      gone.add(t);
+    }
+  }
   const shirtTris: number[] = [];
   for (let t = 0; t < nTris; t++) {
+    if (gone.has(t)) continue;
     if (tier === "rough") {
       let r = 0, g = 0, b = 0;
       for (let k = 0; k < 3; k++) { const i = idx[t * 3 + k]!; r += col[i * 3]! / 3; g += col[i * 3 + 1]! / 3; b += col[i * 3 + 2]! / 3; }
@@ -431,9 +468,8 @@ function mend(tier: Tier, p: Params): void {
   }
   const parts = pieces(pos, shirtTris, idx);
   // 1. the loose sheet
-  const gone = new Set<number>();
   const goneParts: number[] = [];
-  for (const tris of parts.values()) {
+  for (const tris of old ? [] : parts.values()) {
     const b = boundsOf(pos, idx, tris);
     const loose = tier === "film"
       ? b.min[1]! >= 1.06 && b.max[1]! <= 1.095 && b.max[0]! > 0.2 && b.min[0]! < -0.2
@@ -444,7 +480,7 @@ function mend(tier: Tier, p: Params): void {
   }
   goneParts.sort((a, b) => b - a);
   const expected = tier === "film" ? [636] : [16, 13];
-  if (JSON.stringify(goneParts) !== JSON.stringify(expected)) throw new Error(`${tier}: the loose sheet read as pieces of ${JSON.stringify(goneParts)} triangles, not ${JSON.stringify(expected)}: not the file this mend was written on`);
+  if (!old && JSON.stringify(goneParts) !== JSON.stringify(expected)) throw new Error(`${tier}: the loose sheet read as pieces of ${JSON.stringify(goneParts)} triangles, not ${JSON.stringify(expected)}: not the file this mend was written on`);
 
   // 2. the band: every piece of shirt that lies wholly in the ring round the neck and reaches behind it
   //    (tests/scene.sal.shirt-under.test.ts tells the band by the same rule)
@@ -489,9 +525,21 @@ function mend(tier: Tier, p: Params): void {
   for (let t = 0; t < nTris; t++) if (!gone.has(t)) for (let k = 0; k < 3; k++) outIdx.push(remap[idx[t * 3 + k]!]!);
   const firstPoint = kept, firstTri = outIdx.length / 3;
   const said: string[] = [];
+  const underUm: number[] = [];
+  let gives = 0, farthestUm = 0;
   for (const side of [1, -1] as const) {
     const band = bandPoints.filter((i) => side * pos[i * 3]! > -1e-6).map((i) => ({ x: side * pos[i * 3]!, y: pos[i * 3 + 1]!, z: pos[i * 3 + 2]! }));
     const sheet = sheetOf(tier, p, side, band, vest, coat, bandColour);
+    // where the same sheet lies under the jaw: the same columns and rows with version 1's ramp
+    const under = sheetOf(tier, { ...p, rampFromDeg: p.underRampFromDeg, rampToDeg: p.underRampToDeg }, side, band, vest, coat, bandColour);
+    if (under.pos.length !== sheet.pos.length || JSON.stringify(under.tris) !== JSON.stringify(sheet.tris)) throw new Error(`${tier}: the sheet under the jaw is not the same columns and rows as the sheet at rest`);
+    for (let i = 0; i < sheet.pos.length; i += 3) {
+      const d = [0, 1, 2].map((k) => Math.round((under.pos[i + k]! - sheet.pos[i + k]!) * p.underShare * 1e6));
+      underUm.push(d[0]!, d[1]!, d[2]!);
+      const far = Math.round(Math.hypot(d[0]!, d[1]!, d[2]!));
+      if (far > 0) gives++;
+      if (far > farthestUm) farthestUm = far;
+    }
     const base = outAtt.POSITION!.length / 3;
     outAtt.POSITION!.push(...sheet.pos);
     outAtt.NORMAL!.push(...sheet.nor);
@@ -542,10 +590,10 @@ function mend(tier: Tier, p: Params): void {
   const bin = Buffer.concat(chunks);
   json.buffers[0].byteLength = bin.length;
   mesh.extras = mesh.extras ?? {};
-  mesh.extras[MARK] = { v: VERSION, points: [firstPoint, nNewPoints], triangles: [firstTri, nNewTris], tookOut: { points: nPoints - kept, triangles: gone.size } };
+  mesh.extras[MARK] = { v: VERSION, points: [firstPoint, nNewPoints], triangles: [firstTri, nNewTris], tookOut: old ? old.tookOut : { points: nPoints - kept, triangles: gone.size }, under: underUm };
   const out = writeGlb(json, bin);
   fs.writeFileSync(file, out);
-  console.log(`[${tier}] ${path.relative(process.cwd(), file)}: took out ${gone.size} triangles and ${nPoints - kept} points of the loose sheet; laid ${nNewTris} triangles on ${nNewPoints} points (${said.join("; ")}), points ${firstPoint}.., triangles ${firstTri}..; ${meshName} now ${outAtt.POSITION!.length / 3} points, ${outIdx.length / 3} triangles; file ${out.length} bytes. Now: npx tsx scripts/add-sal-collar-yield.mts, then npm run sal:roughcloth.`);
+  console.log(`[${tier}] ${path.relative(process.cwd(), file)}: took out ${gone.size} triangles and ${nPoints - kept} points of ${old ? `the facing of version ${old.v}` : "the loose sheet"}; laid ${nNewTris} triangles on ${nNewPoints} points (${said.join("; ")}; ${gives} points give way with the collar, the farthest ${(farthestUm / 1000).toFixed(2)} mm), points ${firstPoint}.., triangles ${firstTri}..; ${meshName} now ${outAtt.POSITION!.length / 3} points, ${outIdx.length / 3} triangles; file ${out.length} bytes. Now: npx tsx scripts/add-sal-collar-yield.mts, then npm run sal:roughcloth.`);
 }
 
 for (const tier of ["film", "rough"] as const) mend(tier, PARAMS);
