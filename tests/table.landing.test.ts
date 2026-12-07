@@ -8,6 +8,7 @@ import { emptyWorld, type ThingsSlice, type Vec3 } from "../src/core/world";
 import { restPose } from "../src/hands/poses";
 import { KINDS, SIDE_TABLE, TABLE, insideReach, kindOf, makeThing, serveStart, setPictureT, type Flat, type Kind } from "../src/scenes/table";
 import { holdPointOf } from "../src/scenes/table/cards";
+import { hyp2 } from "../src/scenes/table/hyp";
 import { qTurn, qUnit } from "../src/scenes/table/kinds";
 import { LANDING, arcOver, blockersOf, footprintInto, footprintOf, gapBetween, hullOf, keptFoot, landingFor, landingQ } from "../src/scenes/table/landing";
 
@@ -299,6 +300,153 @@ describe("a thing's outline written into kept lists is footprintOf's, to the las
     expect(own, "footprintOf's list after the failed asking is not the kept one").not.toBe(kept.out);
     for (const p of own) expect(kept.pts.includes(p), "a corner of footprintOf's list is a kept one").toBe(false);
     expect(same(numbers(kept.out), before), "the kept outline after the failed asking and footprintOf").toBe(0);
+  });
+});
+
+// The gap between two outlines, gapBetween, against its steps written out here as they stood on 71b1dae5: a
+// corner of one inside the other gives 0, two edges that cross give 0, else the least way from a corner of one
+// to an edge of the other, asked of segDist, which asked hyp2 (the lead's B2449, 2; tests/table.steady-alloc
+// .test.ts, the tenth row, counts the askings of segDist in gapBetween). What is held here is that no gap
+// moves by a bit: outlines apart, touching, crossing and one inside the other, outlines with a corner twice
+// and with an edge of no length, lists of one and two points, an empty list, and numbers without end or not
+// numbers at all among the corners.
+describe("gapBetween gives the gap its written-out steps give, to the last bit", () => {
+  const cross = (o: Flat, a: Flat, b: Flat) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const segDist = (p: Flat, a: Flat, b: Flat): number => {
+    const dx = b[0] - a[0];
+    const dz = b[1] - a[1];
+    const len2 = dx * dx + dz * dz;
+    const t = len2 > 0 ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / len2)) : 0;
+    return hyp2(p[0] - a[0] - dx * t, p[1] - a[1] - dz * t);
+  };
+  const inside = (p: Flat, poly: Flat[]): boolean => {
+    let sign = 0;
+    for (let i = 0; i < poly.length; i++) {
+      const c = cross(poly[i]!, poly[(i + 1) % poly.length]!, p);
+      if (c === 0) continue;
+      if (sign === 0) sign = Math.sign(c);
+      else if (Math.sign(c) !== sign) return false;
+    }
+    return true;
+  };
+  const written = (a: Flat[], b: Flat[]): number => {
+    if (a.length === 0 || b.length === 0) return Infinity;
+    if (inside(a[0]!, b) || inside(b[0]!, a)) return 0;
+    let least = Infinity;
+    for (let i = 0; i < a.length; i++) {
+      const a0 = a[i]!;
+      const a1 = a[(i + 1) % a.length]!;
+      for (let j = 0; j < b.length; j++) {
+        const b0 = b[j]!;
+        const b1 = b[(j + 1) % b.length]!;
+        if (cross(a0, a1, b0) * cross(a0, a1, b1) < 0 && cross(b0, b1, a0) * cross(b0, b1, a1) < 0) return 0;
+        const d = segDist(a0, b0, b1);
+        if (d < least) least = d;
+        const e = segDist(b0, a0, a1);
+        if (e < least) least = e;
+      }
+    }
+    return least;
+  };
+
+  it("for 60,000 drawn pairs of outlines", () => {
+    let seed = 91207;
+    const next = (): number => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    const PAIRS = 60_000;
+    const SIZES = [0, 1, 2, 3, 4, 4, 4, 5, 8, 8, 12, 24];
+    const ODD = [Infinity, -Infinity, NaN, 0, -0];
+    /** A drawn outline about (cx, cz): a hull of drawn points, or the points as drawn (not an outline at all), a corner twice, an edge of no length. */
+    const drawn = (cx: number, cz: number, wide: number): Flat[] => {
+      const n = SIZES[Math.floor(next() * SIZES.length)]!;
+      const pts: Flat[] = [];
+      for (let i = 0; i < n; i++) pts.push([cx + (next() - 0.5) * wide, cz + (next() - 0.5) * wide]);
+      const way = next();
+      let poly = way < 0.7 ? hullOf(pts) : pts;
+      if (way >= 0.6 && way < 0.7 && poly.length > 0) poly = [...poly, poly[Math.floor(next() * poly.length)]!];
+      if (way >= 0.5 && way < 0.6 && poly.length > 0) {
+        const at = Math.floor(next() * poly.length);
+        poly = [...poly.slice(0, at), [poly[at]![0], poly[at]![1]], ...poly.slice(at)];
+      }
+      return poly;
+    };
+    let read = 0;
+    let zero = 0;
+    let apart = 0;
+    let endless = 0;
+    let notNumbers = 0;
+    let withOdd = 0;
+    const off: string[] = [];
+    for (let k = 0; k < PAIRS; k++) {
+      const wide = 0.02 + next() * 0.3;
+      const a = drawn(0, 0, wide);
+      // The second one: about the first's middle, beside it, or far from it; now and then the first itself, or shifted by one of its own widths.
+      const far = next();
+      const reach = far < 0.4 ? wide * 0.6 : far < 0.8 ? wide * 1.5 : 2;
+      let b = far > 0.98 ? a : far > 0.96 ? a.map((p): Flat => [p[0] + wide, p[1]]) : drawn((next() - 0.5) * reach * 2, (next() - 0.5) * reach * 2, 0.02 + next() * 0.3);
+      if (k % 50 === 49) {
+        // A number without end, a NaN or a zero put in place of one number of one corner.
+        const which = next() < 0.5 && a.length > 0 ? a : b;
+        if (which.length > 0) {
+          const copy = which.map((p): Flat => [p[0], p[1]]);
+          copy[Math.floor(next() * copy.length)]![next() < 0.5 ? 0 : 1] = ODD[Math.floor(next() * ODD.length)]!;
+          if (which === a && a !== b) { const got = gapBetween(copy, b); const want = written(copy, b); if (!Object.is(got, want)) off.push(`pair ${k} (odd in the first): ${got} against ${want}`); }
+          else { b = copy; }
+          withOdd++;
+        }
+      }
+      const got = gapBetween(a, b);
+      const want = written(a, b);
+      if (!Object.is(got, want) && off.length < 20) off.push(`pair ${k}: ${a.length} and ${b.length} corners, ${got} against ${want}`);
+      if (want === 0) zero++;
+      else if (want === Infinity) endless++;
+      else if (want !== want) notNumbers++;
+      else apart++;
+      // And the other way about: the same gap is asked with the two changed over all through the table's code.
+      const gotBack = gapBetween(b, a);
+      const wantBack = written(b, a);
+      if (!Object.is(gotBack, wantBack) && off.length < 20) off.push(`pair ${k}, changed over: ${gotBack} against ${wantBack}`);
+      read += 2;
+    }
+    console.log(`MEASURED ${PAIRS} drawn pairs of outlines, each asked both ways about: ${read} gaps read against the steps written out, ${off.length} off by any bit; ${zero} of the first askings 0 (touching, crossing, one in the other), ${apart} apart, ${endless} without end, ${notNumbers} not a number; ${withOdd} pairs with a number without end, a NaN or a zero put in.`);
+    expect(off, "gaps off by any bit").toEqual([]);
+    expect(read, "gaps read").toBe(PAIRS * 2);
+    expect(zero, "pairs that touch, cross or lie in one another").toBeGreaterThan(PAIRS / 20);
+    expect(apart, "pairs apart").toBeGreaterThan(PAIRS / 4);
+    expect(endless, "pairs with an empty list or a gap without end").toBeGreaterThan(0);
+    expect(withOdd, "pairs with an odd number put in").toBeGreaterThan(PAIRS / 100);
+  });
+
+  it("for every pair of kinds standing and lying at drawn places: the things' own outlines", () => {
+    const things = pictureT();
+    let seed = 81207;
+    const next = (): number => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    const names = Object.keys(KINDS);
+    let read = 0;
+    let zero = 0;
+    const off: string[] = [];
+    for (const one of names) for (const two of names) for (let k = 0; k < 6; k++) {
+      const yawA = next() * Math.PI * 2;
+      const yawB = next() * Math.PI * 2;
+      const far = k < 2 ? 0.03 : k < 4 ? 0.12 : 0.5;
+      const a = outlineAt(things, one, [0, 0], yawA);
+      const b = outlineAt(things, two, [(next() - 0.5) * far * 2, (next() - 0.5) * far * 2], yawB);
+      const got = gapBetween(a, b);
+      const want = written(a, b);
+      if (!Object.is(got, want) && off.length < 20) off.push(`${one} and ${two}, read ${k}: ${got} against ${want}`);
+      if (want === 0) zero++;
+      read++;
+    }
+    console.log(`MEASURED ${names.length} kinds by ${names.length} kinds, 6 places each: ${read} gaps between things' outlines read against the steps written out, ${off.length} off by any bit; ${zero} of them 0.`);
+    expect(off, "gaps off by any bit").toEqual([]);
+    expect(read, "gaps read").toBe(names.length * names.length * 6);
+    expect(zero, "pairs that touch or overlap").toBeGreaterThan(read / 20);
+    expect(read - zero, "pairs apart").toBeGreaterThan(read / 4);
   });
 });
 
