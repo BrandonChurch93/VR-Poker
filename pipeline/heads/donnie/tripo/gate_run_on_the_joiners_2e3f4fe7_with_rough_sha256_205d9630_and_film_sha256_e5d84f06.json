@@ -1,0 +1,45 @@
+{
+ "what": "the gate run by gate_run.sh (as it stood at /tmp/land/gate5.sh) on a scratch tree: tsc, the test files of gate_run_files.txt in one vitest run, then the three long tests one after another; nothing drew beside it",
+ "tree": {
+  "commit_never_pushed": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+  "is": "the joiner's tip 2e3f4fe7c4ede78ab40fc1f389256ea027124119 of agent/whole-game-scratch-next21 with the two head files of agent/head-donnie 6b59d6648feb7912a0102e6b0ee2a1688a6c5f2d laid over public/assets/men/",
+  "rough_sha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+  "film_sha256_starts": "e5d84f06",
+  "files_differing_from_that_commit": 0
+ },
+ "steps_utc": [
+  "tsc exit 0 4 s 13:53:15",
+  "tests exit 1 641 s 14:03:56",
+  "table.dealjoin exit 0 59 s 14:04:55",
+  "shop.economy-stress exit 0 73 s 14:06:08",
+  "hands.playthrough exit 0 49 s 14:06:57",
+  "gate5 done 14:06:57 free 2018 MB"
+ ],
+ "tests_step_summary": [
+  "Test Files  4 failed | 60 passed | 3 skipped (67)",
+  "Tests  6 failed | 284 passed | 6 expected fail | 11 skipped (307)"
+ ],
+ "tests_step_failing": [
+  "FAIL   browser  tests/world.sal.bodymask.test.ts > B1515 (3) Sal rough body in-shader skin mask > film Lab record matches current film assets and light settings",
+  "FAIL   browser  tests/world.sal.bodymask.test.ts > B1515 (3) Sal rough body in-shader skin mask > keeps Sal's rough tie, shirt, and vest within 6 Lab of film at rest and hand skin within 1.0 Lab of baseline",
+  "FAIL   unit  tests/join.portraits.test.ts > the join: the portraits are of the heads the join carries > a portrait's sha256 is that of the film head file under public/assets/men/",
+  "FAIL   unit  tests/join.portraits.test.ts > the join: the portraits are of the heads the join carries > the check does find a portrait drawn from another head, and a man with no row",
+  "FAIL   unit  tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Donnie: lips.measured.json is what is read from his head and body files now",
+  "FAIL   unit  tests/ui.portraits.test.ts > face pictures (B555 (2), B560) > lists every source file drawn from (head and body) with matching sha256 in portraits.json"
+ ],
+ "long": {
+  "table.dealjoin": [
+   "Test Files  1 passed (1)",
+   "Tests  5 passed (5)"
+  ],
+  "shop.economy-stress": [
+   "Test Files  1 passed (1)",
+   "Tests  12 passed (12)"
+  ],
+  "hands.playthrough": [
+   "Test Files  1 passed (1)",
+   "Tests  6 passed (6)"
+  ]
+ },
+ "not_read": "whether the failing rows fail on 2e3f4fe7 without the two head files: not run when this was written; on the joiner's 23d83cb0 alone the 4 files gave 7 failed, 21 passed of 28 (13:49 UTC)"
+}
