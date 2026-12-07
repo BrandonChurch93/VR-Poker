@@ -750,3 +750,43 @@ describe("the call's answers are the ones every point read gave (B1747, 5)", () 
     console.log(`the call's answers against the pinned ones, ${BEFORE.length} calls, MEASURED: the most any differs is ${(most * 1000).toExponential(2)} mm; ${rings} rings gone out over in all, ${read} places read`);
   });
 });
+
+/**
+ * THE PIN BY DONNIE'S MONEY IS THE NEAREST PLACE (the lead's B2100, 2, Dec 6, 2026: "show that 183.0 mm is the
+ * nearest place a stack may lie, by the test's own rays or by your 10 mm grid (the nearest free place of the grid
+ * against the answer, within one step of the grid). If a nearer free place exists, that is a failed row").
+ * Free here is the test's own reading: 5 mm clear of what stands, of the two cards of words, of the other men's
+ * piles and of the fan's row, the whole outline on the felt.
+ */
+describe("the stack asked by a man's money is answered the nearest place it may lie (B2100, 2)", () => {
+  it("seed 2, after the deal, a stack asked (0.44, 0): the answer is no farther than the nearest free place by rays, to 1 mm, and than the nearest of a 10 mm grid", () => {
+    const n = makeWorld(2, true);
+    const stack = moneyOf(n.things, "You").filter((t) => t.kind === "stack")[0]!;
+    takeUp(n, stack.id, [0.1, 0.25]);
+    const at: Flat = [0.44, 0];
+    const answer = freePlaceNear(n.things, stack.id, at)!;
+    expect(answer, "an answer").not.toBeNull();
+    const far = Math.hypot(answer[0] - at[0], answer[1] - at[1]) * 1000;
+    const rays = nearestByRays(n.things, stack, at);
+    const others = [...barring(n.things), ...menPilesFor(n.things, stack)].filter((g) => g !== stack).map((g) => footprintOf(g));
+    others.push(fanRowOutline());
+    const gap = gapAt(n.things, stack, answer, others);
+    let grid = Infinity;
+    let gridAt: Flat = [NaN, NaN];
+    for (let i = -52; i <= 52; i++)
+      for (let j = -52; j <= 52; j++) {
+        const p: Flat = [i / 100, j / 100];
+        const d = Math.hypot(p[0] - at[0], p[1] - at[1]);
+        if (d >= grid) continue;
+        const poly = footprintOf({ ...stack, p: [p[0], stack.p[1], p[1]], q: qLying(yawOf(stack.q)) });
+        if (poly.some((c) => Math.hypot(c[0], c[1]) > TABLE.feltRadius)) continue;
+        if (gapAt(n.things, stack, p, others) >= LAY_CLEAR_M * 1000) { grid = d; gridAt = p; }
+      }
+    console.log(`MEASURED seed 2, after the deal, a stack asked (0.44, 0) by Donnie's money: answered (${answer[0].toFixed(4)}, ${answer[1].toFixed(4)}), ${far.toFixed(1)} mm from the asked place, ${gap.toFixed(2)} mm clear; the nearest free place by rays ${rays.toFixed(1)} mm; the nearest free place of a 10 mm grid (${gridAt[0]}, ${gridAt[1]}), ${(grid * 1000).toFixed(1)} mm`);
+    expect(far, "the answer is not the asked place").toBeGreaterThan(0);
+    expect(gap, "the answer is 5 mm clear of what stands, the two cards, the other men's piles and the fan's row").toBeGreaterThanOrEqual(LAY_CLEAR_M * 1000 - 1e-6);
+    expect(far, "no farther than the nearest free place read by rays, to 1 mm").toBeLessThanOrEqual(rays + 1);
+    expect(far, "no farther than the nearest free place of the 10 mm grid").toBeLessThanOrEqual(grid * 1000);
+    expect(grid * 1000 - far, "and the grid's nearest is within one step of the grid's diagonal of the answer").toBeLessThanOrEqual(10 * Math.SQRT2);
+  });
+});
