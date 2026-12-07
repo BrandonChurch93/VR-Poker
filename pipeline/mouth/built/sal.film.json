@@ -116,6 +116,22 @@
   "largestMoveOfAPointNotSeenAtRestMm": 1.0,
   "movedOverHalfAMillimetre": 128,
   "columnsWithASlitLeft": 0,
+  "heldOffForJawEdges": {
+   "barMm": 3.0,
+   "rounds": 1,
+   "points": [],
+   "where": "longer",
+   "box": {
+    "absXUnder": 36.0,
+    "yFrom": -98.0,
+    "yTo": -81.5,
+    "zOver": 25.0
+   },
+   "skinEdgesOverTheBarLeft": 0,
+   "skinEdgesOverTheBarOfAnotherLengthThanHis": 173,
+   "skinEdges": 68896,
+   "hisEdgesOverTheBar": 642
+  },
   "givenBackAtJawOpen": 0.43,
   "jawOpenDeltaRowsTouched": 291,
   "largestAddedOpeningAtJawOpen0749Mm": 0.742

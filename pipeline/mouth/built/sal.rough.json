@@ -146,8 +146,52 @@
   "largestMoveOfAPointNotSeenAtRestMm": 1.0,
   "movedOverHalfAMillimetre": 102,
   "columnsWithASlitLeft": null,
+  "heldOffForJawEdges": {
+   "barMm": 3.0,
+   "rounds": 2,
+   "points": [
+    {
+     "point": 2971,
+     "restMm": [
+      22.19,
+      -81.05,
+      47.27
+     ],
+     "closingHeldOffMm": 0.691
+    },
+    {
+     "point": 3088,
+     "restMm": [
+      30.0,
+      -84.01,
+      44.97
+     ],
+     "closingHeldOffMm": 0.289
+    },
+    {
+     "point": 3091,
+     "restMm": [
+      30.77,
+      -83.45,
+      43.06
+     ],
+     "closingHeldOffMm": 0.486
+    }
+   ],
+   "where": "longer",
+   "box": {
+    "absXUnder": 36.0,
+    "yFrom": -98.0,
+    "yTo": -81.5,
+    "zOver": 25.0
+   },
+   "skinEdgesOverTheBarLeft": 0,
+   "skinEdgesOverTheBarOfAnotherLengthThanHis": 134,
+   "skinEdges": 16713,
+   "hisEdgesOverTheBar": 483
+  },
   "givenBackAtJawOpen": 0.43,
-  "jawOpenDeltaRowsTouched": 197,
+  "jawOpenDeltaRowsTouched": 194,
   "largestAddedOpeningAtJawOpen0749Mm": 0.742
  },
  "jawSharesSeen": {

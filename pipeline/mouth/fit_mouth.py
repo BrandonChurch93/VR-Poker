@@ -451,6 +451,51 @@ def main():
     P_before_closing = P.copy()
     if fit.get("closeRestLips", True):
         close_rest_lips(P, kept, skin_rows, np.array(loop_rows), turn, fit, report)
+        # closingKeepsJawEdgesUnderMm (B1932 (4); off unless a fit names it, and a fit without it is left byte for byte
+        # as it was). The closing is given back as the jaw opens (3b below), which changes jawOpen's step on the points
+        # the closing moved. Where that leaves an edge of the head's skin, in jawOpen's step, longer than the head's
+        # builder gave it AND longer than this many millimetres, the closing is held off the moved end (or ends) of
+        # that edge: the point stands where he left it, at rest and in every shape, so the rim's edges keep his
+        # lengths (the row of tests/scene.sal.lip-rim.test.ts (a): no edge of the lower lip over 3.0 mm at jawOpen 1).
+        keep_mm = fit.get("closingKeepsJawEdgesUnderMm"); give0 = fit.get("giveBackClosingAtJawOpen")
+        if keep_mm and give0:
+            J0 = np.array(shapes[names.index("jawOpen")], dtype=float)
+            E = np.unique(np.sort(np.concatenate([kept[:, [0, 1]], kept[:, [1, 2]], kept[:, [2, 0]]]).astype(np.int64), axis=1), axis=0)
+            E = E[(part[E[:, 0]] == 0) & (part[E[:, 1]] == 0)]
+            his = np.linalg.norm(J0[E[:, 0]] - J0[E[:, 1]], axis=1)
+            # closingKeepsJawEdgesWhere: "longer" (the edge is longer than his; the default) or "other" (the edge is of
+            # any other length than his, which also holds the closing off edges it made shorter).
+            where = fit.get("closingKeepsJawEdgesWhere", "longer")
+            off = (lambda n, h: n > h + 1e-7) if where == "longer" else (lambda n, h: np.abs(n - h) > 1e-7)
+            # closingKeepsJawEdgesInMm: {"absXUnder":, "yFrom":, "yTo":, "zOver":} keeps the rule to the edges that have
+            # both ends, where they stand at rest after the closing, in this box of the head's frame (the box of the
+            # row it answers). Without it the rule holds over all of the head's skin.
+            box = fit.get("closingKeepsJawEdgesInMm")
+            def inbox(Pn):
+                if not box:
+                    return np.ones(len(E), dtype=bool)
+                m = Pn.astype(float) * 1000.0
+                ok = (np.abs(m[:, 0]) < box["absXUnder"]) & (m[:, 1] > box["yFrom"]) & (m[:, 1] < box["yTo"]) & (m[:, 2] > box["zOver"])
+                return ok[E[:, 0]] & ok[E[:, 1]]
+            held, rounds = [], 0
+            for rounds in range(1, 21):
+                d = P.astype(float) - P_before_closing.astype(float)
+                J1 = J0 - d / float(give0)
+                now = np.linalg.norm(J1[E[:, 0]] - J1[E[:, 1]], axis=1)
+                ends = np.unique(E[(now > float(keep_mm) * 0.001) & off(now, his) & inbox(P)])
+                ends = ends[np.abs(d[ends]).max(1) > 1e-7]
+                if not len(ends):
+                    break
+                held += [{"point": int(r), "restMm": [round(float(x) * 1000, 2) for x in P_before_closing[r]],
+                          "closingHeldOffMm": round(float(np.linalg.norm(d[r])) * 1000, 3)} for r in ends]
+                P[ends] = P_before_closing[ends]
+            d = P.astype(float) - P_before_closing.astype(float)
+            now = np.linalg.norm((J0 - d / float(give0))[E[:, 0]] - (J0 - d / float(give0))[E[:, 1]], axis=1)
+            report["restLipsClosed"]["heldOffForJawEdges"] = {
+                "barMm": float(keep_mm), "rounds": int(rounds), "points": held,
+                "where": where, "box": box, "skinEdgesOverTheBarLeft": int(((now > float(keep_mm) * 0.001) & off(now, his) & inbox(P)).sum()),
+                "skinEdgesOverTheBarOfAnotherLengthThanHis": int(((now > float(keep_mm) * 0.001) & (np.abs(now - his) > 1e-7)).sum()),
+                "skinEdges": int(len(E)), "hisEdgesOverTheBar": int((his > float(keep_mm) * 0.001).sum())}
         Q = P[loop_rows]
     # 3. the jaw
     R, t, share, slide = jaw_model(P, skin_rows, shapes, names, report)
