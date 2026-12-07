@@ -6,7 +6,7 @@
  },
  "files": {
   "trialNotLanded.film.glb": {
-   "headSha256": "e7aa375f801eb9cf6798d8bc60deea74da6e386fe8a597b7145f748e611b758f",
+   "headSha256": "b306c5bf43922cb33b363ac12af8dc33efc85c24d663415051e136224cafd587",
    "draws": {
     "eyeball_L": {
      "points": 434,
@@ -46,45 +46,8 @@
     },
     "head": {
      "points": 15723,
-     "setsThatShareAPlace": 1916,
-     "splitSinceBefore": [
-      {
-       "points": [
-        4498,
-        7820
-       ],
-       "atMmBefore": [
-        -39.235,
-        -5.202,
-        3.846
-       ],
-       "nowApartMm": 0.042
-      },
-      {
-       "points": [
-        4696,
-        7819
-       ],
-       "atMmBefore": [
-        -38.581,
-        -5.434,
-        4.171
-       ],
-       "nowApartMm": 0.305
-      },
-      {
-       "points": [
-        4386,
-        7821
-       ],
-       "atMmBefore": [
-        -37.237,
-        -6.78,
-        3.325
-       ],
-       "nowApartMm": 0.029
-      }
-     ],
+     "setsThatShareAPlace": 1919,
+     "splitSinceBefore": [],
      "inShapes": {
       "shapes": 67,
       "setsCarriedApartOver001Mm": 66,
