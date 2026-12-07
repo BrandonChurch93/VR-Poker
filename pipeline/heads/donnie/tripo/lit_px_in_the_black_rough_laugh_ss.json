@@ -1,0 +1,737 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lit_px_in_the_black.py",
+ "rules": {
+  "litIsLumOfAtLeast": 60.0,
+  "blackIsLumUnder": 30.0,
+  "heldInAtLeastDrawsOf3": 2
+ },
+ "box": [
+  700,
+  515,
+  885,
+  615
+ ],
+ "head": {
+  "file": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/donnie-head.rough.glb",
+  "sha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+  "timesAsked": 1
+ },
+ "drawer": "ss",
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 26.3
+ },
+ "face": {
+  "name": "laughPeakA62f",
+  "shapes": {
+   "jawOpen": 0.6,
+   "mouthSmileLeft": 1,
+   "mouthSmileRight": 1,
+   "cheekSquintLeft": 0.75,
+   "cheekSquintRight": 0.75,
+   "mouthLowerDownLeft": 1,
+   "mouthLowerDownRight": 1,
+   "mouthUpperUpLeft": 0.25,
+   "mouthUpperUpRight": 0.25,
+   "browOuterUpLeft": 0.34,
+   "browOuterUpRight": 0.38,
+   "browInnerUp": 0.36
+  },
+  "shapesSetOnHowManyMeshes": {
+   "jawOpen": 2,
+   "mouthSmileLeft": 1,
+   "mouthSmileRight": 2,
+   "mouthLowerDownLeft": 1,
+   "mouthLowerDownRight": 1,
+   "mouthUpperUpLeft": 1,
+   "mouthUpperUpRight": 1,
+   "browInnerUp": 1,
+   "browOuterUpLeft": 1,
+   "browOuterUpRight": 1,
+   "cheekSquintLeft": 1,
+   "cheekSquintRight": 1
+  },
+  "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+ },
+ "page": {
+  "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+  "filesThatDifferFromTheCommit": [
+   0,
+   0,
+   0
+  ]
+ },
+ "draws": [
+  {
+   "file": "rough.laugh.ss1.png",
+   "sha256": "724f75f6f875fcced983ee801fe363b38442ae413fae43b2811c536df2d8eae3",
+   "counted": 19
+  },
+  {
+   "file": "rough.laugh.ss2.png",
+   "sha256": "724f75f6f875fcced983ee801fe363b38442ae413fae43b2811c536df2d8eae3",
+   "counted": 19
+  },
+  {
+   "file": "rough.laugh.ss3.png",
+   "sha256": "724f75f6f875fcced983ee801fe363b38442ae413fae43b2811c536df2d8eae3",
+   "counted": 19
+  }
+ ],
+ "pxInAtLeastTwoDrawsOfThree": 19,
+ "pxInOneDrawOnly": 0,
+ "groups": [
+  {
+   "px": 1,
+   "box": [
+    749,
+    539,
+    750,
+    540
+   ],
+   "pxAt": [
+    {
+     "at": [
+      749,
+      539
+     ],
+     "inDraws": 3,
+     "colours": [
+      [
+       198,
+       151,
+       108
+      ],
+      [
+       198,
+       151,
+       108
+      ],
+      [
+       198,
+       151,
+       108
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "px": 1,
+   "box": [
+    752,
+    543,
+    753,
+    544
+   ],
+   "pxAt": [
+    {
+     "at": [
+      752,
+      543
+     ],
+     "inDraws": 3,
+     "colours": [
+      [
+       230,
+       187,
+       150
+      ],
+      [
+       230,
+       187,
+       150
+      ],
+      [
+       230,
+       187,
+       150
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "px": 1,
+   "box": [
+    760,
+    546,
+    761,
+    547
+   ],
+   "pxAt": [
+    {
+     "at": [
+      760,
+      546
+     ],
+     "inDraws": 3,
+     "colours": [
+      [
+       206,
+       158,
+       116
+      ],
+      [
+       206,
+       158,
+       116
+      ],
+      [
+       206,
+       158,
+       116
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "px": 1,
+   "box": [
+    761,
+    570,
+    762,
+    571
+   ],
+   "pxAt": [
+    {
+     "at": [
+      761,
+      570
+     ],
+     "inDraws": 3,
+     "colours": [
+      [
+       224,
+       180,
+       141
+      ],
+      [
+       224,
+       180,
+       141
+      ],
+      [
+       224,
+       180,
+       141
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "px": 1,
+   "box": [
+    766,
+    568,
+    767,
+    569
+   ],
+   "pxAt": [
+    {
+     "at": [
+      766,
+      568
+     ],
+     "inDraws": 3,
+     "colours": [
+      [
+       206,
+       158,
+       116
+      ],
+      [
+       206,
+       158,
+       116
+      ],
+      [
+       206,
+       158,
+       116
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "px": 1,
+   "box": [
+    782,
+    550,
+    783,
+    551
+   ],
+   "pxAt": [
+    {
+     "at": [
+      782,
+      550
+     ],
+     "inDraws": 3,
+     "colours": [
+      [
+       182,
+       135,
+       93
+      ],
+      [
+       182,
+       135,
+       93
+      ],
+      [
+       182,
+       135,
+       93
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "px": 1,
+   "box": [
+    793,
+    550,
+    794,
+    551
+   ],
+   "pxAt": [
+    {
+     "at": [
+      793,
+      550
+     ],
+     "inDraws": 3,
+     "colours": [
+      [
+       174,
+       126,
+       85
+      ],
+      [
+       174,
+       126,
+       85
+      ],
+      [
+       174,
+       126,
+       85
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "px": 1,
+   "box": [
+    803,
+    550,
+    804,
+    551
+   ],
+   "pxAt": [
+    {
+     "at": [
+      803,
+      550
+     ],
+     "inDraws": 3,
+     "colours": [
+      [
+       191,
+       143,
+       101
+      ],
+      [
+       191,
+       143,
+       101
+      ],
+      [
+       191,
+       143,
+       101
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "px": 1,
+   "box": [
+    811,
+    547,
+    812,
+    548
+   ],
+   "pxAt": [
+    {
+     "at": [
+      811,
+      547
+     ],
+     "inDraws": 3,
+     "colours": [
+      [
+       137,
+       95,
+       61
+      ],
+      [
+       137,
+       95,
+       61
+      ],
+      [
+       137,
+       95,
+       61
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "px": 1,
+   "box": [
+    818,
+    580,
+    819,
+    581
+   ],
+   "pxAt": [
+    {
+     "at": [
+      818,
+      580
+     ],
+     "inDraws": 3,
+     "colours": [
+      [
+       235,
+       193,
+       157
+      ],
+      [
+       235,
+       193,
+       157
+      ],
+      [
+       235,
+       193,
+       157
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "px": 1,
+   "box": [
+    825,
+    547,
+    826,
+    548
+   ],
+   "pxAt": [
+    {
+     "at": [
+      825,
+      547
+     ],
+     "inDraws": 3,
+     "colours": [
+      [
+       187,
+       140,
+       98
+      ],
+      [
+       187,
+       140,
+       98
+      ],
+      [
+       187,
+       140,
+       98
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "px": 1,
+   "box": [
+    837,
+    544,
+    838,
+    545
+   ],
+   "pxAt": [
+    {
+     "at": [
+      837,
+      544
+     ],
+     "inDraws": 3,
+     "colours": [
+      [
+       194,
+       146,
+       104
+      ],
+      [
+       194,
+       146,
+       104
+      ],
+      [
+       194,
+       146,
+       104
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "px": 1,
+   "box": [
+    839,
+    543,
+    840,
+    544
+   ],
+   "pxAt": [
+    {
+     "at": [
+      839,
+      543
+     ],
+     "inDraws": 3,
+     "colours": [
+      [
+       181,
+       133,
+       92
+      ],
+      [
+       181,
+       133,
+       92
+      ],
+      [
+       181,
+       133,
+       92
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "px": 1,
+   "box": [
+    847,
+    540,
+    848,
+    541
+   ],
+   "pxAt": [
+    {
+     "at": [
+      847,
+      540
+     ],
+     "inDraws": 3,
+     "colours": [
+      [
+       198,
+       151,
+       108
+      ],
+      [
+       198,
+       151,
+       108
+      ],
+      [
+       198,
+       151,
+       108
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "px": 1,
+   "box": [
+    866,
+    551,
+    867,
+    552
+   ],
+   "pxAt": [
+    {
+     "at": [
+      866,
+      551
+     ],
+     "inDraws": 3,
+     "colours": [
+      [
+       224,
+       144,
+       111
+      ],
+      [
+       224,
+       144,
+       111
+      ],
+      [
+       224,
+       144,
+       111
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "px": 2,
+   "box": [
+    867,
+    548,
+    868,
+    550
+   ],
+   "pxAt": [
+    {
+     "at": [
+      867,
+      548
+     ],
+     "inDraws": 3,
+     "colours": [
+      [
+       214,
+       125,
+       94
+      ],
+      [
+       214,
+       125,
+       94
+      ],
+      [
+       214,
+       125,
+       94
+      ]
+     ]
+    },
+    {
+     "at": [
+      867,
+      549
+     ],
+     "inDraws": 3,
+     "colours": [
+      [
+       220,
+       136,
+       104
+      ],
+      [
+       220,
+       136,
+       104
+      ],
+      [
+       220,
+       136,
+       104
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "px": 2,
+   "box": [
+    869,
+    543,
+    870,
+    545
+   ],
+   "pxAt": [
+    {
+     "at": [
+      869,
+      543
+     ],
+     "inDraws": 3,
+     "colours": [
+      [
+       225,
+       133,
+       103
+      ],
+      [
+       225,
+       133,
+       103
+      ],
+      [
+       225,
+       133,
+       103
+      ]
+     ]
+    },
+    {
+     "at": [
+      869,
+      544
+     ],
+     "inDraws": 3,
+     "colours": [
+      [
+       181,
+       91,
+       66
+      ],
+      [
+       181,
+       91,
+       66
+      ],
+      [
+       181,
+       91,
+       66
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
