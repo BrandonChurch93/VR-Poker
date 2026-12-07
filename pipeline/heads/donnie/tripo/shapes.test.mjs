@@ -1183,3 +1183,29 @@ describe("Donnie's rough head carries the hair's bind T15s8 and the lower lids' 
     expect(most).toBeLessThanOrEqual(0.001);
   });
 });
+
+/**
+ * B2266 (5), row first: the mustache in the laugh. Both of the lead's readers found the mustache darker with black hooks at the mouth's
+ * corners in the laugh (sheet w16). Read on the file with no light (paint_front.py: every draw laid flat from the front at the faces'
+ * owner's laughPeak, the nearest kept; the mustache is the dark paint on the head draw's triangles that own texels), the mustache's paint
+ * stands at rest as Brandon's file has it (mean luminance 57.4 film, 58.1 rough against his 57.0 at his own dark places) and in the laugh
+ * most of it is not seen from the front: the skin of the raised upper lip stands in front of its middle and only its two ends are left.
+ * On the approved sheet F3 (sheet_mustache.py on a /tmp copy) the laugh's mustache has 1.001 of its rest px and 0.889 of its rest height
+ * over the middle half of its width. The bars are this builder's own, 0.8 of the sheet's as B1231 (3c) set bars from the sheet: seen
+ * mm2 at 0.80 of rest or more, mean height over the middle half of the width at 0.71 of rest or more. The lead has not ruled on them.
+ * The reading must be of this very head file. The row does not say how the mustache looks, and nothing of its colour.
+ */
+describe("Donnie's mustache stays seen in the laugh (B2266 (5))", () => {
+  const doc = JSON.parse(readFileSync(`${DIR}/mustache_seen_at_the_laugh.json`, "utf8"));
+  for (const tier of ["film", "rough"]) {
+    it(`${tier}: at the laugh's peak the mustache's paint seen from the front is 0.80 of its rest mm2 or more and 0.71 of its rest height or more over the middle half of its width, read on this head file`, () => {
+      const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+      const t = doc.tiers[tier];
+      const p = t.laughAsPartsOfRest;
+      console.log(`donnie tripo head, ${tier}: the mustache's paint seen from the front ${t.rest.mm2} mm2 at rest, ${t.laugh.mm2} at the laugh's peak (${p.mm2} of rest; the sheet ${doc.sheet.laughAsPartsOfRest.px}; bar 0.80); mean height over the middle half of its width ${t.rest.meanHeightMmOverTheMiddleHalfOfTheWidth} mm at rest, ${t.laugh.meanHeightMmOverTheMiddleHalfOfTheWidth} at the peak (${p.meanHeightOverTheMiddleHalf} of rest; the sheet ${doc.sheet.laughAsPartsOfRest.meanHeightOverTheMiddleHalf}; bar 0.71)`);
+      expect(t.headSha256).toBe(own);
+      expect(p.mm2).toBeGreaterThanOrEqual(0.8);
+      expect(p.meanHeightOverTheMiddleHalf).toBeGreaterThanOrEqual(0.71);
+    });
+  }
+});

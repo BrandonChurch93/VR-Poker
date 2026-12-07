@@ -1,0 +1,475 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/paint_front.py",
+ "says": "the mustache's paint as seen flat from the front with no light, at rest and at the laugh's peak, on each tier; the laugh's shapes are the faces' owner's laughPeak (STATED by /root/faces_owner_nine 12:45 AM MT Dec 7 from commit 5989bf68fd01277ff4e632ded97c7f7a6f68d8ab: donniePeakLaughWeights() of tests/faces.donnie-chin.test.ts and LAUGH_MIX_BY_MAN.Donnie of src/faces/live.ts). The sheet's own numbers beside them (sheet_mustache.py on a /tmp copy of the approved F3).",
+ "sheet": {
+  "tool": "pipeline/heads/donnie/tripo/sheet_mustache.py",
+  "sheetCopySha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+  "sheetPx": [
+   2400,
+   1792
+  ],
+  "rest": {
+   "readInBoxPx": [
+    430,
+    430,
+    780,
+    600
+   ],
+   "patchPickedBySize": 0,
+   "px": 4670,
+   "boxPx": [
+    508,
+    467,
+    694,
+    533
+   ],
+   "widthPx": 187,
+   "meanColour": [
+    95,
+    67,
+    62
+   ],
+   "meanLuminance": 72.4,
+   "meanHeightPxOverTheMiddleHalfOfTheWidth": 26.02
+  },
+  "laugh": {
+   "readInBoxPx": [
+    1640,
+    420,
+    2060,
+    640
+   ],
+   "patchPickedBySize": 1,
+   "px": 4674,
+   "boxPx": [
+    1694,
+    452,
+    1905,
+    517
+   ],
+   "widthPx": 212,
+   "meanColour": [
+    86,
+    56,
+    52
+   ],
+   "meanLuminance": 62.0,
+   "meanHeightPxOverTheMiddleHalfOfTheWidth": 23.14
+  },
+  "laughAsPartsOfRest": {
+   "px": 1.001,
+   "width": 1.134,
+   "meanHeightOverTheMiddleHalf": 0.889
+  }
+ },
+ "tiers": {
+  "film": {
+   "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "boxMm": [
+    -60.0,
+    -170.0,
+    60.0,
+    -40.0
+   ],
+   "stepMm": 0.25,
+   "darkUnderLuminance": 70.0,
+   "laughShapes": {
+    "jawOpen": 0.26,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 0.5,
+    "mouthLowerDownRight": 0.5,
+    "mouthUpperUpLeft": 1.0,
+    "mouthUpperUpRight": 1.0,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "drawsThatTookEachShape": {
+    "jawOpen": [
+     "head",
+     "gums",
+     "teeth_lower"
+    ],
+    "mouthSmileLeft": [
+     "head"
+    ],
+    "mouthSmileRight": [
+     "head"
+    ],
+    "cheekSquintLeft": [
+     "head"
+    ],
+    "cheekSquintRight": [
+     "head"
+    ],
+    "mouthLowerDownLeft": [
+     "head"
+    ],
+    "mouthLowerDownRight": [
+     "head"
+    ],
+    "mouthUpperUpLeft": [
+     "head"
+    ],
+    "mouthUpperUpRight": [
+     "head"
+    ],
+    "browOuterUpLeft": [
+     "head"
+    ],
+    "browOuterUpRight": [
+     "head"
+    ],
+    "browInnerUp": [
+     "head"
+    ]
+   },
+   "rest": {
+    "places": 30214,
+    "mm2": 1888.4,
+    "meanColour": [
+     87,
+     49,
+     54
+    ],
+    "meanLuminance": 57.1,
+    "boxMm": [
+     -55.25,
+     -100.0,
+     56.5,
+     -60.5
+    ],
+    "widthMm": 111.75,
+    "heightMmOnColumnsAtPartsOfTheWidthFromItsMiddle": {
+     "-0.35": 16.25,
+     "-0.25": 17.5,
+     "-0.15": 17.5,
+     "-0.07": 17.25,
+     "0.07": 17.75,
+     "0.15": 18.75,
+     "0.25": 17.5,
+     "0.35": 16.25
+    },
+    "meanHeightMmOverTheMiddleHalfOfTheWidth": 16.98
+   },
+   "laugh": {
+    "places": 11500,
+    "mm2": 718.8,
+    "meanColour": [
+     87,
+     49,
+     54
+    ],
+    "meanLuminance": 57.4,
+    "boxMm": [
+     -60.0,
+     -82.25,
+     60.0,
+     -47.75
+    ],
+    "widthMm": 120.0,
+    "heightMmOnColumnsAtPartsOfTheWidthFromItsMiddle": {
+     "-0.35": 5.5,
+     "-0.25": 5.25,
+     "-0.15": 4.25,
+     "-0.07": 3.25,
+     "0.07": 3.25,
+     "0.15": 5.0,
+     "0.25": 7.5,
+     "0.35": 6.25
+    },
+    "meanHeightMmOverTheMiddleHalfOfTheWidth": 3.56
+   },
+   "laughAsPartsOfRest": {
+    "mm2": 0.381,
+    "width": 1.074,
+    "meanHeightOverTheMiddleHalf": 0.21
+   }
+  },
+  "rough": {
+   "headSha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+   "boxMm": [
+    -60.0,
+    -170.0,
+    60.0,
+    -40.0
+   ],
+   "stepMm": 0.25,
+   "darkUnderLuminance": 70.0,
+   "laughShapes": {
+    "jawOpen": 0.26,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 0.5,
+    "mouthLowerDownRight": 0.5,
+    "mouthUpperUpLeft": 1.0,
+    "mouthUpperUpRight": 1.0,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "drawsThatTookEachShape": {
+    "jawOpen": [
+     "head",
+     "mouth"
+    ],
+    "mouthSmileLeft": [
+     "head"
+    ],
+    "mouthSmileRight": [
+     "head",
+     "mouth"
+    ],
+    "cheekSquintLeft": [
+     "head"
+    ],
+    "cheekSquintRight": [
+     "head"
+    ],
+    "mouthLowerDownLeft": [
+     "head"
+    ],
+    "mouthLowerDownRight": [
+     "head"
+    ],
+    "mouthUpperUpLeft": [
+     "head"
+    ],
+    "mouthUpperUpRight": [
+     "head"
+    ],
+    "browOuterUpLeft": [
+     "head"
+    ],
+    "browOuterUpRight": [
+     "head"
+    ],
+    "browInnerUp": [
+     "head"
+    ]
+   },
+   "rest": {
+    "places": 29387,
+    "mm2": 1836.7,
+    "meanColour": [
+     87,
+     49,
+     54
+    ],
+    "meanLuminance": 57.2,
+    "boxMm": [
+     -55.0,
+     -100.0,
+     56.25,
+     -60.75
+    ],
+    "widthMm": 111.25,
+    "heightMmOnColumnsAtPartsOfTheWidthFromItsMiddle": {
+     "-0.35": 15.75,
+     "-0.25": 17.25,
+     "-0.15": 17.25,
+     "-0.07": 15.75,
+     "0.07": 17.75,
+     "0.15": 18.0,
+     "0.25": 17.0,
+     "0.35": 16.0
+    },
+    "meanHeightMmOverTheMiddleHalfOfTheWidth": 16.68
+   },
+   "laugh": {
+    "places": 16302,
+    "mm2": 1018.9,
+    "meanColour": [
+     84,
+     47,
+     52
+    ],
+    "meanLuminance": 55.1,
+    "boxMm": [
+     -60.0,
+     -83.5,
+     60.0,
+     -43.75
+    ],
+    "widthMm": 120.0,
+    "heightMmOnColumnsAtPartsOfTheWidthFromItsMiddle": {
+     "-0.35": 10.75,
+     "-0.25": 5.5,
+     "-0.15": 6.25,
+     "-0.07": 2.75,
+     "0.07": 1.25,
+     "0.15": 5.5,
+     "0.25": 8.25,
+     "0.35": 10.5
+    },
+    "meanHeightMmOverTheMiddleHalfOfTheWidth": 4.22
+   },
+   "laughAsPartsOfRest": {
+    "mm2": 0.555,
+    "width": 1.079,
+    "meanHeightOverTheMiddleHalf": 0.253
+   }
+  }
+ },
+ "paintAtRestAgainstBrandonsFile": {
+  "film": {
+   "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "boxMm": [
+    -52.0,
+    -150.0,
+    52.0,
+    -44.0
+   ],
+   "darkBoxMm": [
+    -50.0,
+    -112.0,
+    50.0,
+    -48.0
+   ],
+   "stepMm": 0.25,
+   "darkUnderLuminance": 70.0,
+   "his": {
+    "file": "donnie_head_tripo_5b6fceb5.glb",
+    "sha256": "dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03",
+    "points": 2547792,
+    "triangles": 4995584,
+    "placedBy": {
+     "mmAUnit": 529.262,
+     "rollDeg": -0.089,
+     "yawDeg": -0.041,
+     "originInTheFilesUnits": [
+      -0.0012,
+      0.51888,
+      0.2155
+     ],
+     "irisFrontMm": 6.0
+    },
+    "placesByKind": {
+     "-1": 10986,
+     "1": 103571,
+     "4": 29201,
+     "6": 32626
+    },
+    "placesNotReached": 10986,
+    "darkPlacesInTheDarkBox": {
+     "places": 27258,
+     "mm2": 1703.6,
+     "meanColour": [
+      87,
+      48,
+      54
+     ],
+     "meanLuminance": 57.0
+    },
+    "kindsOfThem": {
+     "1": 21,
+     "4": 27237
+    },
+    "theHeadFilesPaintAtHisDarkPlaces": {
+     "places": 27258,
+     "mm2": 1703.6,
+     "meanColour": [
+      88,
+      49,
+      54
+     ],
+     "meanLuminance": 57.4,
+     "hisAtTheSamePlaces": {
+      "places": 27258,
+      "mm2": 1703.6,
+      "meanColour": [
+       87,
+       48,
+       54
+      ],
+      "meanLuminance": 57.0
+     },
+     "headLessHisMeanLuminance": 0.4,
+     "saysOnlyAtRest": "a face moves the head file's places; his file has no face"
+    }
+   }
+  },
+  "rough": {
+   "headSha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+   "boxMm": [
+    -52.0,
+    -150.0,
+    52.0,
+    -44.0
+   ],
+   "darkBoxMm": [
+    -50.0,
+    -112.0,
+    50.0,
+    -48.0
+   ],
+   "stepMm": 0.25,
+   "darkUnderLuminance": 70.0,
+   "his": {
+    "file": "donnie_head_tripo_5b6fceb5.glb",
+    "sha256": "dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03",
+    "points": 2547792,
+    "triangles": 4995584,
+    "placedBy": {
+     "mmAUnit": 529.262,
+     "rollDeg": -0.089,
+     "yawDeg": -0.041,
+     "originInTheFilesUnits": [
+      -0.0012,
+      0.51888,
+      0.2155
+     ],
+     "irisFrontMm": 6.0
+    },
+    "placesByKind": {
+     "-1": 10986,
+     "1": 103571,
+     "4": 29201,
+     "6": 32626
+    },
+    "placesNotReached": 10986,
+    "darkPlacesInTheDarkBox": {
+     "places": 27258,
+     "mm2": 1703.6,
+     "meanColour": [
+      87,
+      48,
+      54
+     ],
+     "meanLuminance": 57.0
+    },
+    "kindsOfThem": {
+     "1": 21,
+     "4": 27237
+    },
+    "theHeadFilesPaintAtHisDarkPlaces": {
+     "places": 27258,
+     "mm2": 1703.6,
+     "meanColour": [
+      88,
+      49,
+      55
+     ],
+     "meanLuminance": 58.1,
+     "hisAtTheSamePlaces": {
+      "places": 27258,
+      "mm2": 1703.6,
+      "meanColour": [
+       87,
+       48,
+       54
+      ],
+      "meanLuminance": 57.0
+     },
+     "headLessHisMeanLuminance": 1.1,
+     "saysOnlyAtRest": "a face moves the head file's places; his file has no face"
+    }
+   }
+  }
+ }
+}
