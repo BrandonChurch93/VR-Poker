@@ -1,0 +1,1700 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/pale_rim_line_by_line.py",
+ "box": [
+  1190,
+  730,
+  1280,
+  790
+ ],
+ "checkout": {
+  "commit": "1590faa83f314cb804ee9b34c6783a64d3be2d13",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "tier": "rough",
+ "drawers": {
+  "ss": {
+   "his": {
+    "headSha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+    "headBytes": 94761108,
+    "pagesCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "pagesFilesThatDifferFromTheCommit": 0,
+    "fovDeg": 26.3,
+    "greyPainted": "grey",
+    "pageErrors": [],
+    "litStillSha256": "755e885ccae6290323cd0e9f3cdf03ef9664f132857f98c6cd1d70ac61a6aa25",
+    "greyStillSha256": "6522a97235398f7f88805b9f19b29269a3c94e4c03d535a8814e6bdc01410aa7",
+    "columnsReadUnderTheFoot": 2,
+    "footsLineY": 771,
+    "linesRead": 37,
+    "rimLumAtPx1Out_mean": 100.06,
+    "rimLumAtPx2Out_mean": 84.47,
+    "rimLumAtPx3Out_mean": 68.38,
+    "farSkinLumPx4To8Out_mean": 59.62,
+    "line_mean": 24.68,
+    "linesThatCarryThePaleLine": 31,
+    "theirShareOfHisLinesRead": 0.8378,
+    "step_meanAbsChangeOfLineBetweenNeighbouringLines": 9.11,
+    "neighbouringPairsRead": 35,
+    "linesByPxOutOfTheirBrightestPx": {
+     "1": 29,
+     "2": 5,
+     "3": 1,
+     "4": 2,
+     "5": 0,
+     "6": 0
+    },
+    "byLine": [
+     {
+      "y": 730,
+      "edgeX": 1218,
+      "rim": [
+       97.87,
+       113.15,
+       84.59
+      ],
+      "far": 70.44,
+      "line": 28.1,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 731,
+      "edgeX": 1217,
+      "rim": [
+       98.87,
+       87.52,
+       66.17
+      ],
+      "far": 69.47,
+      "line": 14.72,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 732,
+      "edgeX": 1217,
+      "rim": [
+       95.66,
+       84.59,
+       69.1
+      ],
+      "far": 66.08,
+      "line": 17.03,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 733,
+      "edgeX": 1217,
+      "rim": [
+       101.08,
+       102.8,
+       69.1
+      ],
+      "far": 59.8,
+      "line": 31.19,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 734,
+      "edgeX": 1217,
+      "rim": [
+       107.01,
+       52.46,
+       55.68
+      ],
+      "far": 54.32,
+      "line": 17.4,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 735,
+      "edgeX": 1218,
+      "rim": [
+       100.8,
+       95.66,
+       58.6
+      ],
+      "far": 54.18,
+      "line": 30.84,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 736,
+      "edgeX": 1218,
+      "rim": [
+       105.94,
+       105.01,
+       59.82
+      ],
+      "far": 53.86,
+      "line": 36.39,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 737,
+      "edgeX": 1217,
+      "rim": [
+       98.8,
+       71.02,
+       57.6
+      ],
+      "far": 50.28,
+      "line": 25.53,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 738,
+      "edgeX": 1217,
+      "rim": [
+       78.45,
+       62.96,
+       57.6
+      ],
+      "far": 47.97,
+      "line": 18.37,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 739,
+      "edgeX": 1217,
+      "rim": [
+       59.82,
+       53.39,
+       52.46
+      ],
+      "far": 47.75,
+      "line": 7.47,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 740,
+      "edgeX": 1218,
+      "rim": [
+       108.01,
+       59.53,
+       45.11
+      ],
+      "far": 42.98,
+      "line": 27.9,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 741,
+      "edgeX": 1217,
+      "rim": [
+       52.46,
+       40.25,
+       38.04
+      ],
+      "far": 40.97,
+      "line": 2.62,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 742,
+      "edgeX": 1217,
+      "rim": [
+       59.82,
+       58.82,
+       47.32
+      ],
+      "far": 46.89,
+      "line": 8.42,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 743,
+      "edgeX": 1218,
+      "rim": [
+       99.8,
+       79.17,
+       75.24
+      ],
+      "far": 53.79,
+      "line": 30.94,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 744,
+      "edgeX": 1218,
+      "rim": [
+       106.94,
+       73.02,
+       78.16
+      ],
+      "far": 57.26,
+      "line": 28.78,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 745,
+      "edgeX": 1218,
+      "rim": [
+       116.36,
+       95.59,
+       71.02
+      ],
+      "far": 59.09,
+      "line": 35.24,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 746,
+      "edgeX": 1218,
+      "rim": [
+       102.01,
+       105.01,
+       82.38
+      ],
+      "far": 63.53,
+      "line": 32.94,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 747,
+      "edgeX": 1218,
+      "rim": [
+       119.29,
+       116.08,
+       96.87
+      ],
+      "far": 63.66,
+      "line": 47.09,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 748,
+      "edgeX": 1218,
+      "rim": [
+       122.29,
+       106.94,
+       88.52
+      ],
+      "far": 61.99,
+      "line": 43.93,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 749,
+      "edgeX": 1218,
+      "rim": [
+       122.5,
+       108.94,
+       77.16
+      ],
+      "far": 59.6,
+      "line": 43.27,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 750,
+      "edgeX": 1218,
+      "rim": [
+       107.22,
+       95.66,
+       79.45
+      ],
+      "far": 56.66,
+      "line": 37.45,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 751,
+      "edgeX": 1218,
+      "rim": [
+       115.08,
+       82.31,
+       74.24
+      ],
+      "far": 56.22,
+      "line": 34.32,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 752,
+      "edgeX": 1218,
+      "rim": [
+       124.5,
+       72.31,
+       58.53
+      ],
+      "far": 55.45,
+      "line": 29.67,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 753,
+      "edgeX": 1218,
+      "rim": [
+       119.29,
+       73.31,
+       55.6
+      ],
+      "far": 57.43,
+      "line": 25.3,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 754,
+      "edgeX": 1218,
+      "rim": [
+       98.87,
+       95.66,
+       68.17
+      ],
+      "far": 60.97,
+      "line": 26.59,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 755,
+      "edgeX": 1218,
+      "rim": [
+       108.22,
+       110.15,
+       82.38
+      ],
+      "far": 70.0,
+      "line": 30.25,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 756,
+      "edgeX": 1218,
+      "rim": [
+       135.43,
+       89.73,
+       87.52
+      ],
+      "far": 73.02,
+      "line": 31.2,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 757,
+      "edgeX": 1219,
+      "rim": [
+       90.73,
+       80.38,
+       94.66
+      ],
+      "far": 79.01,
+      "line": 9.58,
+      "brightestPxOut": 3
+     },
+     {
+      "y": 758,
+      "edgeX": 1219,
+      "rim": [
+       121.29,
+       98.8,
+       93.66
+      ],
+      "far": 79.48,
+      "line": 25.1,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 759,
+      "edgeX": 1219,
+      "rim": [
+       107.94,
+       99.87,
+       91.73
+      ],
+      "far": 78.35,
+      "line": 21.5,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 760,
+      "edgeX": 1220,
+      "rim": [
+       114.15,
+       86.52,
+       83.31
+      ],
+      "far": 78.92,
+      "line": 15.74,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 761,
+      "edgeX": 1219,
+      "rim": [
+       74.24,
+       74.24,
+       67.88
+      ],
+      "far": 71.4,
+      "line": 0.72,
+      "brightestPxOut": 4
+     },
+     {
+      "y": 762,
+      "edgeX": 1219,
+      "rim": [
+       88.52,
+       88.52,
+       55.68
+      ],
+      "far": 58.62,
+      "line": 18.95,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 763,
+      "edgeX": 1220,
+      "rim": [
+       94.87,
+       98.8,
+       43.11
+      ],
+      "far": 44.84,
+      "line": 34.09,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 764,
+      "edgeX": 1220,
+      "rim": [
+       90.73,
+       86.52,
+       40.25
+      ],
+      "far": 39.21,
+      "line": 33.29,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 765,
+      "edgeX": 1219,
+      "rim": [
+       105.94,
+       58.82,
+       36.83
+      ],
+      "far": 38.58,
+      "line": 28.61,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 771,
+      "edgeX": 1227,
+      "rim": [
+       51.46,
+       61.74,
+       86.52
+      ],
+      "far": 83.81,
+      "line": -17.23,
+      "brightestPxOut": 4
+     }
+    ]
+   },
+   "file": {
+    "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+    "headBytes": 3542804,
+    "pagesCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "pagesFilesThatDifferFromTheCommit": 0,
+    "fovDeg": 26.3,
+    "greyPainted": "grey",
+    "pageErrors": [],
+    "litStillSha256": "5d65e9734f29b1c2d4d85d5e187db7821905df7851f679c24417c0f16a5ef343",
+    "greyStillSha256": "a6838613f36f2f5d44d7c5671273f1f8c29f0d3550a1918f45c1189ca429db3d",
+    "columnsReadUnderTheFoot": 0,
+    "footsLineY": 774,
+    "linesRead": 28,
+    "rimLumAtPx1Out_mean": 52.72,
+    "rimLumAtPx2Out_mean": 58.97,
+    "rimLumAtPx3Out_mean": 52.64,
+    "farSkinLumPx4To8Out_mean": 47.71,
+    "line_mean": 7.06,
+    "linesThatCarryThePaleLine": 5,
+    "theirShareOfHisLinesRead": 0.1351,
+    "step_meanAbsChangeOfLineBetweenNeighbouringLines": 10.42,
+    "neighbouringPairsRead": 25,
+    "linesByPxOutOfTheirBrightestPx": {
+     "1": 7,
+     "2": 11,
+     "3": 2,
+     "4": 1,
+     "5": 0,
+     "6": 7
+    },
+    "byLine": [
+     {
+      "y": 730,
+      "edgeX": 1216,
+      "rim": [
+       38.97,
+       80.45,
+       77.16
+      ],
+      "far": 62.49,
+      "line": 3.04,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 731,
+      "edgeX": 1216,
+      "rim": [
+       38.97,
+       73.02,
+       72.02
+      ],
+      "far": 66.01,
+      "line": -4.67,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 732,
+      "edgeX": 1216,
+      "rim": [
+       52.46,
+       85.59,
+       73.24
+      ],
+      "far": 65.03,
+      "line": 5.4,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 733,
+      "edgeX": 1217,
+      "rim": [
+       106.01,
+       115.08,
+       100.8
+      ],
+      "far": 62.89,
+      "line": 44.41,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 734,
+      "edgeX": 1217,
+      "rim": [
+       110.22,
+       112.15,
+       72.02
+      ],
+      "far": 57.23,
+      "line": 40.9,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 735,
+      "edgeX": 1216,
+      "rim": [
+       58.53,
+       56.6,
+       55.6
+      ],
+      "far": 54.36,
+      "line": 2.55,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 736,
+      "edgeX": 1216,
+      "rim": [
+       47.32,
+       68.88,
+       55.68
+      ],
+      "far": 53.29,
+      "line": 4.0,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 737,
+      "edgeX": 1216,
+      "rim": [
+       47.32,
+       64.96,
+       56.6
+      ],
+      "far": 50.53,
+      "line": 5.76,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 738,
+      "edgeX": 1216,
+      "rim": [
+       52.46,
+       61.74,
+       54.68
+      ],
+      "far": 48.34,
+      "line": 7.96,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 739,
+      "edgeX": 1217,
+      "rim": [
+       46.32,
+       51.46,
+       52.46
+      ],
+      "far": 47.51,
+      "line": 2.57,
+      "brightestPxOut": 3
+     },
+     {
+      "y": 740,
+      "edgeX": 1216,
+      "rim": [
+       48.32,
+       44.18,
+       44.18
+      ],
+      "far": 44.94,
+      "line": 0.62,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 741,
+      "edgeX": 1216,
+      "rim": [
+       50.46,
+       38.97,
+       39.04
+      ],
+      "far": 43.65,
+      "line": -0.83,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 742,
+      "edgeX": 1217,
+      "rim": [
+       51.25,
+       57.6,
+       52.46
+      ],
+      "far": 46.09,
+      "line": 7.68,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 743,
+      "edgeX": 1216,
+      "rim": [
+       58.82,
+       58.6,
+       49.54
+      ],
+      "far": 52.08,
+      "line": 3.57,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 744,
+      "edgeX": 1216,
+      "rim": [
+       50.46,
+       52.46,
+       47.32
+      ],
+      "far": 52.06,
+      "line": -1.98,
+      "brightestPxOut": 6
+     },
+     {
+      "y": 745,
+      "edgeX": 1217,
+      "rim": [
+       79.17,
+       70.1,
+       47.32
+      ],
+      "far": 47.97,
+      "line": 17.56,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 746,
+      "edgeX": 1218,
+      "rim": [
+       106.01,
+       109.22,
+       89.45
+      ],
+      "far": 44.44,
+      "line": 57.12,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 747,
+      "edgeX": 1217,
+      "rim": [
+       88.73,
+       80.38,
+       52.46
+      ],
+      "far": 39.67,
+      "line": 34.19,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 748,
+      "edgeX": 1216,
+      "rim": [
+       52.46,
+       39.97,
+       38.04
+      ],
+      "far": 38.77,
+      "line": 4.72,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 749,
+      "edgeX": 1216,
+      "rim": [
+       35.83,
+       37.04,
+       36.83
+      ],
+      "far": 37.38,
+      "line": -0.82,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 750,
+      "edgeX": 1216,
+      "rim": [
+       33.9,
+       35.83,
+       34.83
+      ],
+      "far": 36.17,
+      "line": -1.32,
+      "brightestPxOut": 6
+     },
+     {
+      "y": 751,
+      "edgeX": 1216,
+      "rim": [
+       32.69,
+       33.9,
+       33.62
+      ],
+      "far": 35.16,
+      "line": -1.76,
+      "brightestPxOut": 6
+     },
+     {
+      "y": 766,
+      "edgeX": 1218,
+      "rim": [
+       29.76,
+       39.97,
+       42.18
+      ],
+      "far": 42.81,
+      "line": -5.51,
+      "brightestPxOut": 4
+     },
+     {
+      "y": 767,
+      "edgeX": 1218,
+      "rim": [
+       37.04,
+       41.25,
+       42.18
+      ],
+      "far": 42.18,
+      "line": -2.02,
+      "brightestPxOut": 3
+     },
+     {
+      "y": 768,
+      "edgeX": 1219,
+      "rim": [
+       38.97,
+       39.97,
+       40.97
+      ],
+      "far": 41.94,
+      "line": -1.97,
+      "brightestPxOut": 6
+     },
+     {
+      "y": 769,
+      "edgeX": 1220,
+      "rim": [
+       34.62,
+       37.04,
+       39.97
+      ],
+      "far": 41.55,
+      "line": -4.34,
+      "brightestPxOut": 6
+     },
+     {
+      "y": 770,
+      "edgeX": 1221,
+      "rim": [
+       24.62,
+       31.69,
+       37.04
+      ],
+      "far": 41.15,
+      "line": -10.04,
+      "brightestPxOut": 6
+     },
+     {
+      "y": 772,
+      "edgeX": 1222,
+      "rim": [
+       24.34,
+       32.9,
+       36.11
+      ],
+      "far": 40.23,
+      "line": -9.11,
+      "brightestPxOut": 6
+     }
+    ]
+   }
+  },
+  "gl": {
+   "his": {
+    "headSha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+    "headBytes": 94761108,
+    "pagesCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "pagesFilesThatDifferFromTheCommit": 0,
+    "fovDeg": 26.3,
+    "greyPainted": "grey",
+    "pageErrors": [],
+    "litStillSha256": "5014f71a9ed81dd6b02153ad6fdcbe17c3b264e95f708c5658981ddd9f346678",
+    "greyStillSha256": "7ba84dd548d126a368827ce57acd4f6df127a3a96b30c914d9b5c741a6b5222e",
+    "columnsReadUnderTheFoot": 2,
+    "footsLineY": 771,
+    "linesRead": 37,
+    "rimLumAtPx1Out_mean": 99.07,
+    "rimLumAtPx2Out_mean": 83.4,
+    "rimLumAtPx3Out_mean": 68.56,
+    "farSkinLumPx4To8Out_mean": 59.46,
+    "line_mean": 24.22,
+    "linesThatCarryThePaleLine": 30,
+    "theirShareOfHisLinesRead": 0.8108,
+    "step_meanAbsChangeOfLineBetweenNeighbouringLines": 8.68,
+    "neighbouringPairsRead": 35,
+    "linesByPxOutOfTheirBrightestPx": {
+     "1": 29,
+     "2": 5,
+     "3": 1,
+     "4": 2,
+     "5": 0,
+     "6": 0
+    },
+    "byLine": [
+     {
+      "y": 730,
+      "edgeX": 1217,
+      "rim": [
+       113.15,
+       85.52,
+       79.45
+      ],
+      "far": 69.05,
+      "line": 23.65,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 731,
+      "edgeX": 1217,
+      "rim": [
+       99.8,
+       87.73,
+       66.88
+      ],
+      "far": 69.75,
+      "line": 15.05,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 732,
+      "edgeX": 1217,
+      "rim": [
+       95.66,
+       85.31,
+       69.1
+      ],
+      "far": 66.31,
+      "line": 17.04,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 733,
+      "edgeX": 1217,
+      "rim": [
+       101.01,
+       102.01,
+       69.1
+      ],
+      "far": 59.1,
+      "line": 31.6,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 734,
+      "edgeX": 1217,
+      "rim": [
+       107.22,
+       50.54,
+       56.89
+      ],
+      "far": 53.96,
+      "line": 17.59,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 735,
+      "edgeX": 1218,
+      "rim": [
+       101.08,
+       95.66,
+       58.82
+      ],
+      "far": 53.19,
+      "line": 32.0,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 736,
+      "edgeX": 1218,
+      "rim": [
+       105.01,
+       105.94,
+       60.74
+      ],
+      "far": 53.68,
+      "line": 36.89,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 737,
+      "edgeX": 1217,
+      "rim": [
+       98.8,
+       71.31,
+       57.82
+      ],
+      "far": 50.45,
+      "line": 25.53,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 738,
+      "edgeX": 1217,
+      "rim": [
+       78.16,
+       62.96,
+       59.74
+      ],
+      "far": 47.57,
+      "line": 19.39,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 739,
+      "edgeX": 1217,
+      "rim": [
+       58.82,
+       54.39,
+       54.6
+      ],
+      "far": 47.85,
+      "line": 8.09,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 740,
+      "edgeX": 1217,
+      "rim": [
+       61.74,
+       46.11,
+       46.32
+      ],
+      "far": 44.24,
+      "line": 7.15,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 741,
+      "edgeX": 1217,
+      "rim": [
+       53.68,
+       41.18,
+       38.25
+      ],
+      "far": 41.11,
+      "line": 3.26,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 742,
+      "edgeX": 1217,
+      "rim": [
+       61.74,
+       60.74,
+       47.32
+      ],
+      "far": 46.52,
+      "line": 10.08,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 743,
+      "edgeX": 1218,
+      "rim": [
+       100.08,
+       80.38,
+       77.16
+      ],
+      "far": 53.29,
+      "line": 32.58,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 744,
+      "edgeX": 1218,
+      "rim": [
+       107.01,
+       73.31,
+       76.24
+      ],
+      "far": 56.27,
+      "line": 29.24,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 745,
+      "edgeX": 1218,
+      "rim": [
+       116.36,
+       95.59,
+       70.1
+      ],
+      "far": 58.8,
+      "line": 35.21,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 746,
+      "edgeX": 1218,
+      "rim": [
+       101.8,
+       105.94,
+       83.38
+      ],
+      "far": 63.47,
+      "line": 33.57,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 747,
+      "edgeX": 1218,
+      "rim": [
+       119.29,
+       116.36,
+       96.87
+      ],
+      "far": 63.47,
+      "line": 47.37,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 748,
+      "edgeX": 1218,
+      "rim": [
+       122.29,
+       107.94,
+       84.59
+      ],
+      "far": 61.43,
+      "line": 43.51,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 749,
+      "edgeX": 1218,
+      "rim": [
+       122.58,
+       109.94,
+       76.45
+      ],
+      "far": 59.56,
+      "line": 43.43,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 750,
+      "edgeX": 1218,
+      "rim": [
+       107.01,
+       95.87,
+       80.38
+      ],
+      "far": 56.66,
+      "line": 37.76,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 751,
+      "edgeX": 1218,
+      "rim": [
+       115.08,
+       82.59,
+       74.24
+      ],
+      "far": 55.6,
+      "line": 35.03,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 752,
+      "edgeX": 1218,
+      "rim": [
+       113.15,
+       76.24,
+       59.53
+      ],
+      "far": 55.23,
+      "line": 27.74,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 753,
+      "edgeX": 1218,
+      "rim": [
+       113.15,
+       66.88,
+       55.6
+      ],
+      "far": 57.63,
+      "line": 20.91,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 754,
+      "edgeX": 1218,
+      "rim": [
+       97.87,
+       95.66,
+       63.74
+      ],
+      "far": 61.16,
+      "line": 24.6,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 755,
+      "edgeX": 1218,
+      "rim": [
+       106.94,
+       108.94,
+       88.52
+      ],
+      "far": 69.68,
+      "line": 31.78,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 756,
+      "edgeX": 1218,
+      "rim": [
+       135.43,
+       93.66,
+       87.52
+      ],
+      "far": 72.54,
+      "line": 33.0,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 757,
+      "edgeX": 1219,
+      "rim": [
+       89.73,
+       80.16,
+       92.73
+      ],
+      "far": 79.12,
+      "line": 8.42,
+      "brightestPxOut": 3
+     },
+     {
+      "y": 758,
+      "edgeX": 1219,
+      "rim": [
+       126.5,
+       99.8,
+       93.66
+      ],
+      "far": 78.79,
+      "line": 27.86,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 759,
+      "edgeX": 1219,
+      "rim": [
+       107.94,
+       101.01,
+       94.66
+      ],
+      "far": 78.32,
+      "line": 22.88,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 760,
+      "edgeX": 1220,
+      "rim": [
+       114.08,
+       85.31,
+       83.31
+      ],
+      "far": 79.41,
+      "line": 14.82,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 761,
+      "edgeX": 1219,
+      "rim": [
+       70.1,
+       74.24,
+       68.88
+      ],
+      "far": 71.47,
+      "line": -0.4,
+      "brightestPxOut": 4
+     },
+     {
+      "y": 762,
+      "edgeX": 1219,
+      "rim": [
+       88.52,
+       88.73,
+       55.6
+      ],
+      "far": 59.1,
+      "line": 18.52,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 763,
+      "edgeX": 1220,
+      "rim": [
+       94.66,
+       88.73,
+       44.39
+      ],
+      "far": 44.48,
+      "line": 31.45,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 764,
+      "edgeX": 1220,
+      "rim": [
+       102.8,
+       86.31,
+       40.25
+      ],
+      "far": 39.21,
+      "line": 37.24,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 765,
+      "edgeX": 1219,
+      "rim": [
+       105.01,
+       59.82,
+       36.04
+      ],
+      "far": 38.77,
+      "line": 28.19,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 771,
+      "edgeX": 1227,
+      "rim": [
+       52.46,
+       62.96,
+       87.73
+      ],
+      "far": 83.75,
+      "line": -16.03,
+      "brightestPxOut": 4
+     }
+    ]
+   },
+   "file": {
+    "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+    "headBytes": 3542804,
+    "pagesCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "pagesFilesThatDifferFromTheCommit": 0,
+    "fovDeg": 26.3,
+    "greyPainted": "grey",
+    "pageErrors": [],
+    "litStillSha256": "0614e34ce02547ed9da908928bf8b99ed8ca02129207b8fc192cec5de5f783f3",
+    "greyStillSha256": "06fe5025dd4d4d30a763395f7d437c5b6b7a8a897639a9b7ab720ecc11413108",
+    "columnsReadUnderTheFoot": 0,
+    "footsLineY": 774,
+    "linesRead": 27,
+    "rimLumAtPx1Out_mean": 53.38,
+    "rimLumAtPx2Out_mean": 59.94,
+    "rimLumAtPx3Out_mean": 53.24,
+    "farSkinLumPx4To8Out_mean": 48.03,
+    "line_mean": 7.49,
+    "linesThatCarryThePaleLine": 5,
+    "theirShareOfHisLinesRead": 0.1351,
+    "step_meanAbsChangeOfLineBetweenNeighbouringLines": 10.91,
+    "neighbouringPairsRead": 24,
+    "linesByPxOutOfTheirBrightestPx": {
+     "1": 7,
+     "2": 11,
+     "3": 2,
+     "4": 1,
+     "5": 0,
+     "6": 6
+    },
+    "byLine": [
+     {
+      "y": 730,
+      "edgeX": 1216,
+      "rim": [
+       38.97,
+       80.38,
+       75.24
+      ],
+      "far": 62.39,
+      "line": 2.48,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 731,
+      "edgeX": 1216,
+      "rim": [
+       38.97,
+       74.24,
+       71.02
+      ],
+      "far": 66.16,
+      "line": -4.75,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 732,
+      "edgeX": 1216,
+      "rim": [
+       52.46,
+       86.52,
+       72.02
+      ],
+      "far": 64.31,
+      "line": 6.02,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 733,
+      "edgeX": 1217,
+      "rim": [
+       107.22,
+       115.15,
+       100.8
+      ],
+      "far": 62.59,
+      "line": 45.14,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 734,
+      "edgeX": 1217,
+      "rim": [
+       108.94,
+       112.15,
+       72.1
+      ],
+      "far": 56.05,
+      "line": 41.68,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 735,
+      "edgeX": 1216,
+      "rim": [
+       58.82,
+       55.68,
+       54.68
+      ],
+      "far": 54.38,
+      "line": 2.01,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 736,
+      "edgeX": 1216,
+      "rim": [
+       47.32,
+       68.88,
+       56.6
+      ],
+      "far": 53.19,
+      "line": 4.41,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 737,
+      "edgeX": 1216,
+      "rim": [
+       48.32,
+       66.17,
+       56.6
+      ],
+      "far": 51.09,
+      "line": 5.94,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 738,
+      "edgeX": 1216,
+      "rim": [
+       51.75,
+       60.74,
+       54.6
+      ],
+      "far": 48.74,
+      "line": 6.96,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 739,
+      "edgeX": 1217,
+      "rim": [
+       45.39,
+       51.75,
+       52.46
+      ],
+      "far": 46.88,
+      "line": 2.99,
+      "brightestPxOut": 3
+     },
+     {
+      "y": 740,
+      "edgeX": 1216,
+      "rim": [
+       49.32,
+       44.18,
+       45.32
+      ],
+      "far": 44.61,
+      "line": 1.67,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 741,
+      "edgeX": 1216,
+      "rim": [
+       49.25,
+       38.97,
+       39.04
+      ],
+      "far": 43.65,
+      "line": -1.23,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 742,
+      "edgeX": 1217,
+      "rim": [
+       52.46,
+       57.6,
+       53.46
+      ],
+      "far": 46.05,
+      "line": 8.46,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 743,
+      "edgeX": 1216,
+      "rim": [
+       58.82,
+       58.82,
+       48.32
+      ],
+      "far": 52.41,
+      "line": 2.91,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 744,
+      "edgeX": 1216,
+      "rim": [
+       51.46,
+       51.75,
+       48.32
+      ],
+      "far": 51.15,
+      "line": -0.64,
+      "brightestPxOut": 6
+     },
+     {
+      "y": 745,
+      "edgeX": 1217,
+      "rim": [
+       78.45,
+       70.1,
+       47.54
+      ],
+      "far": 47.32,
+      "line": 18.04,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 746,
+      "edgeX": 1218,
+      "rim": [
+       106.94,
+       109.15,
+       90.73
+      ],
+      "far": 44.35,
+      "line": 57.92,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 747,
+      "edgeX": 1217,
+      "rim": [
+       88.73,
+       81.38,
+       50.54
+      ],
+      "far": 39.67,
+      "line": 33.88,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 748,
+      "edgeX": 1216,
+      "rim": [
+       51.46,
+       40.25,
+       38.04
+      ],
+      "far": 38.41,
+      "line": 4.84,
+      "brightestPxOut": 1
+     },
+     {
+      "y": 749,
+      "edgeX": 1216,
+      "rim": [
+       35.83,
+       37.04,
+       36.83
+      ],
+      "far": 37.21,
+      "line": -0.65,
+      "brightestPxOut": 2
+     },
+     {
+      "y": 750,
+      "edgeX": 1216,
+      "rim": [
+       33.9,
+       35.83,
+       34.83
+      ],
+      "far": 36.19,
+      "line": -1.33,
+      "brightestPxOut": 6
+     },
+     {
+      "y": 766,
+      "edgeX": 1218,
+      "rim": [
+       29.76,
+       39.04,
+       42.18
+      ],
+      "far": 42.97,
+      "line": -5.97,
+      "brightestPxOut": 4
+     },
+     {
+      "y": 767,
+      "edgeX": 1218,
+      "rim": [
+       36.83,
+       41.18,
+       42.18
+      ],
+      "far": 42.18,
+      "line": -2.12,
+      "brightestPxOut": 3
+     },
+     {
+      "y": 768,
+      "edgeX": 1219,
+      "rim": [
+       38.04,
+       39.97,
+       40.97
+      ],
+      "far": 41.9,
+      "line": -2.24,
+      "brightestPxOut": 6
+     },
+     {
+      "y": 769,
+      "edgeX": 1220,
+      "rim": [
+       33.9,
+       37.04,
+       39.97
+      ],
+      "far": 41.55,
+      "line": -4.58,
+      "brightestPxOut": 6
+     },
+     {
+      "y": 770,
+      "edgeX": 1221,
+      "rim": [
+       24.62,
+       31.69,
+       37.04
+      ],
+      "far": 41.15,
+      "line": -10.04,
+      "brightestPxOut": 6
+     },
+     {
+      "y": 772,
+      "edgeX": 1222,
+      "rim": [
+       23.41,
+       32.69,
+       36.04
+      ],
+      "far": 40.31,
+      "line": -9.6,
+      "brightestPxOut": 6
+     }
+    ]
+   }
+  }
+ }
+}

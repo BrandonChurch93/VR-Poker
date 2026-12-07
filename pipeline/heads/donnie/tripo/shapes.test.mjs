@@ -1812,3 +1812,59 @@ describe("Donnie's pale rim on the skin at the hair's front edge before the ear,
     for (const drawer of ["ss", "gl"]) expect(got[drawer].ours, `drawer ${drawer}`).toBeGreaterThanOrEqual(0.9 * got[drawer].his);
   });
 });
+
+/**
+ * B2660 (1): the row above is SPLIT, bar by bar, because a head can pass it by a far skin that is darker than his. The reader is
+ * pale_rim_line_by_line.py (same stills, box, hair px, skin px and edge as his tool; it stops if its lines are not his tool's).
+ * The bands are this builder's own proposal, for the lead to move (never down by this builder): each number within 10 in 100 of his
+ * file's on the same drawer. The reason for 10: it is the 0.90 of the row above taken both ways, and his own two drawers differ by
+ * under 2 in 100 on every number below, so the band is five times the drawers' spread and no more.
+ * (i) the rim's lum 1, 2 and 3 px out, each apart. (ii) the far skin's lum 4 to 8 px out. (iii) the line along the edge: the lines
+ * that carry the pale line (a line whose rim less far is half his mean or more) as a share of his lines read, 0.90 or more of his own
+ * share; the step (mean absolute change of rim less far between neighbouring lines) 1.10 or less of his; the columns read under the
+ * foot no fewer than his.
+ * What the rows cannot say: how the rim looks; whether a lum is the shape's, the normal picture's, a cast shadow's or the lamp's.
+ */
+describe("Donnie's pale rim at the hair's front edge, bar by bar (B2660 (1)): rough, at rest, 26.3 handed to the page's camera, both drawers, read on this head file", () => {
+  const read = () => {
+    const r = JSON.parse(readFileSync(`${DIR}/pale_rim_line_by_line_26_3.json`, "utf8"));
+    const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.rough.glb`)).digest("hex");
+    expect(r.checkout.filesThatDifferFromTheCommit).toBe(0);
+    for (const drawer of ["ss", "gl"]) {
+      const d = r.drawers[drawer];
+      expect(d.file.headSha256, `the stills on ${drawer} are of this folder's rough file`).toBe(own);
+      expect(d.file.fovDeg).toBe(26.3);
+      expect(d.file.pagesCommit).toBe(d.his.pagesCommit);
+      expect(d.file.pagesFilesThatDifferFromTheCommit).toBe(0);
+      expect(d.file.pageErrors).toEqual([]);
+      expect(d.file.greyPainted).toBe("grey");
+      expect(d.his.greyPainted).toBe("grey");
+    }
+    return r.drawers;
+  };
+  it("(i) the rim's lum 1, 2 and 3 px out from the hair's edge is each within 10 in 100 of his file's", () => {
+    const D = read();
+    for (const drawer of ["ss", "gl"]) console.log(`donnie tripo head, rough, pale rim bar by bar, drawer ${drawer}: lum 1, 2, 3 px out ${D[drawer].file.rimLumAtPx1Out_mean}, ${D[drawer].file.rimLumAtPx2Out_mean}, ${D[drawer].file.rimLumAtPx3Out_mean} on ${D[drawer].file.linesRead} lines; his file ${D[drawer].his.rimLumAtPx1Out_mean}, ${D[drawer].his.rimLumAtPx2Out_mean}, ${D[drawer].his.rimLumAtPx3Out_mean} on ${D[drawer].his.linesRead} lines`);
+    for (const drawer of ["ss", "gl"]) for (const k of ["rimLumAtPx1Out_mean", "rimLumAtPx2Out_mean", "rimLumAtPx3Out_mean"]) {
+      expect(D[drawer].file[k], `drawer ${drawer}, ${k}, not under`).toBeGreaterThanOrEqual(0.9 * D[drawer].his[k]);
+      expect(D[drawer].file[k], `drawer ${drawer}, ${k}, not over`).toBeLessThanOrEqual(1.1 * D[drawer].his[k]);
+    }
+  });
+  it("(ii) the far skin's lum 4 to 8 px out from the hair's edge is within 10 in 100 of his file's", () => {
+    const D = read();
+    for (const drawer of ["ss", "gl"]) console.log(`donnie tripo head, rough, pale rim bar by bar, drawer ${drawer}: far skin 4 to 8 px out ${D[drawer].file.farSkinLumPx4To8Out_mean}; his file ${D[drawer].his.farSkinLumPx4To8Out_mean}`);
+    for (const drawer of ["ss", "gl"]) {
+      expect(D[drawer].file.farSkinLumPx4To8Out_mean, `drawer ${drawer}, not under`).toBeGreaterThanOrEqual(0.9 * D[drawer].his.farSkinLumPx4To8Out_mean);
+      expect(D[drawer].file.farSkinLumPx4To8Out_mean, `drawer ${drawer}, not over`).toBeLessThanOrEqual(1.1 * D[drawer].his.farSkinLumPx4To8Out_mean);
+    }
+  });
+  it("(iii) the line along the edge: the lines that carry it are 0.90 or more of his share, its step is 1.10 or less of his, and the columns read under the foot are no fewer than his", () => {
+    const D = read();
+    for (const drawer of ["ss", "gl"]) console.log(`donnie tripo head, rough, pale rim bar by bar, drawer ${drawer}: lines that carry the pale line ${D[drawer].file.linesThatCarryThePaleLine} of ${D[drawer].file.linesRead} read (share of his lines read ${D[drawer].file.theirShareOfHisLinesRead}), step ${D[drawer].file.step_meanAbsChangeOfLineBetweenNeighbouringLines}, columns under the foot ${D[drawer].file.columnsReadUnderTheFoot}; his file ${D[drawer].his.linesThatCarryThePaleLine} of ${D[drawer].his.linesRead} (${D[drawer].his.theirShareOfHisLinesRead}), step ${D[drawer].his.step_meanAbsChangeOfLineBetweenNeighbouringLines}, columns ${D[drawer].his.columnsReadUnderTheFoot}`);
+    for (const drawer of ["ss", "gl"]) {
+      expect(D[drawer].file.theirShareOfHisLinesRead, `drawer ${drawer}, the lines that carry the pale line`).toBeGreaterThanOrEqual(0.9 * D[drawer].his.theirShareOfHisLinesRead);
+      expect(D[drawer].file.step_meanAbsChangeOfLineBetweenNeighbouringLines, `drawer ${drawer}, the step`).toBeLessThanOrEqual(1.1 * D[drawer].his.step_meanAbsChangeOfLineBetweenNeighbouringLines);
+      expect(D[drawer].file.columnsReadUnderTheFoot, `drawer ${drawer}, the columns under the foot`).toBeGreaterThanOrEqual(D[drawer].his.columnsReadUnderTheFoot);
+    }
+  });
+});
