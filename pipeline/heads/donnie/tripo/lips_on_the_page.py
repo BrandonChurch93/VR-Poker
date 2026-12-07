@@ -26,6 +26,8 @@ THE ROWS TRACED run from 70 px over the lips' line to 110 px under it at a still
 rows more below, so that the 40 rows of skin under the lower lip are whole in the laugh too. (Before this was written the window was
 70 and 110 px at every height: on a still 900 px high the laugh's skin under the lower lip was cut to its 13 to 22 rows next under the
 lip, which lie in the lip's shade, and the lip's lum over the skin's and the count of lit rows were read against those alone.)
+KEPT PER ROW from the lower lip's top row to 40 rows under its lowest (rowsFromTheLowerLipDown): the still's colour, the head's own paint
+there and how far the triangle leans up, for lower_lip_colour.py (the lip's colour against the skin's in the paint and on the page).
 WHAT IT DOES NOT SAY: whether a lip looks right; which lamp, grade or shape made a row dark (held_px_trace.py's leansUpDeg and the paint
 are kept per row for that question).
 """
@@ -92,7 +94,8 @@ for nm, mm in want.items():
         lowerLip=dict(rows=len(lo), y=[lo[0]['y'], lo[-1]['y']], lum=round(float(np.mean([r['lum'] for r in lo])), 1), meanColour=np.mean([r['colour'] for r in lo], 0).round().astype(int).tolist(), rowsAsPartOfTheMustachesWidth=part(len(lo)),
                       lit=int(sum(1 for r in lo if skin and r['lum'] >= a.lit * skin))),
         skinUnderTheLowerLip=dict(rows=len(under), lum=round(skin, 1) if skin else None), lowerLipsLumOverTheSkins=round(float(np.mean([r['lum'] for r in lo])) / skin, 3) if skin else None,
-        runs=[dict(name=r['name'], y=[r['rows'][0]['y'], r['rows'][-1]['y']], rows=len(r['rows']), lum=round(float(np.mean([q['lum'] for q in r['rows']])), 1)) for r in runs])
+        runs=[dict(name=r['name'], y=[r['rows'][0]['y'], r['rows'][-1]['y']], rows=len(r['rows']), lum=round(float(np.mean([q['lum'] for q in r['rows']])), 1)) for r in runs],
+        rowsFromTheLowerLipDown=[dict(y=r['y'], name=r['name'], colour=r['colour'], paint=r['paint'], leansUpDeg=r['leansUpDeg']) for r in rows if lo[0]['y'] <= r['y'] <= lo[-1]['y'] + 40])
 if a.out: json.dump(out, open(a.out, 'w'), indent=1)
 for nm, c in out['columns'].items():
     if 'upperLip' not in c: print(nm, c['says']); continue
