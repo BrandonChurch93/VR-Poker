@@ -1,0 +1,89 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/still_lighter_px.py",
+ "box_x0_y0_x1_y1": [
+  1215,
+  755,
+  1265,
+  780
+ ],
+ "stepLum": 40,
+ "row": "SP: lighter px no more than 10",
+ "his": {
+  "still": "his.rough.x3.rest.rest.png",
+  "stillSha256": "f2bd9945b85a4f3d0a625abe2c7e26c605ad7a3448f1ed74ea4599dbfcaad24e"
+ },
+ "kinds": {
+  "cb12": {
+   "still": "cb12.rough.x3.rest.rest.png",
+   "stillSha256": "a563037bae73f5bba4e12c1cfc425b07e74f9e6cd8dfc13112f1c5c7655afa6a",
+   "lighterPx": 53,
+   "lighterSpan_x0_y0_x1_y1": [
+    1233,
+    759,
+    1254,
+    771
+   ],
+   "lighterMeanRgb": [
+    122.1,
+    48.8,
+    34.2
+   ],
+   "darkerPx": 125,
+   "SP_met": false
+  },
+  "fr72": {
+   "still": "fr72.rough.x3.rest.rest.png",
+   "stillSha256": "026d6c0ff3f64ce56c9538ef03058812dde01a6be1713e86818c393d580994e3",
+   "lighterPx": 2,
+   "lighterSpan_x0_y0_x1_y1": [
+    1222,
+    756,
+    1223,
+    756
+   ],
+   "lighterMeanRgb": [
+    64.0,
+    36.5,
+    38.5
+   ],
+   "darkerPx": 147,
+   "SP_met": true
+  },
+  "fe83": {
+   "still": "fe83.rough.x3.rest.rest.png",
+   "stillSha256": "0fcaad3f5c5a86a1d9e775730e4fea8324d98060293ef82ad5d3d7982a560338",
+   "lighterPx": 1,
+   "lighterSpan_x0_y0_x1_y1": [
+    1223,
+    756,
+    1223,
+    756
+   ],
+   "lighterMeanRgb": [
+    65.0,
+    37.0,
+    39.0
+   ],
+   "darkerPx": 147,
+   "SP_met": true
+  },
+  "fe80": {
+   "still": "fe80.rough.x3.rest.rest.png",
+   "stillSha256": "f838267ef57c00d12e20879539dc6e519de2f6d5403f01224e21e3ffb51f3493",
+   "lighterPx": 2,
+   "lighterSpan_x0_y0_x1_y1": [
+    1222,
+    756,
+    1223,
+    756
+   ],
+   "lighterMeanRgb": [
+    64.0,
+    36.0,
+    38.5
+   ],
+   "darkerPx": 147,
+   "SP_met": true
+  }
+ }
+}

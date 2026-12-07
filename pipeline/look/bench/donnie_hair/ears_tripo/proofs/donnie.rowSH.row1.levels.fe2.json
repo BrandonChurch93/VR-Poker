@@ -1,0 +1,169 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/side_hair_rows.py",
+ "box_x0_y0_x1_y1": [
+  830,
+  340,
+  1420,
+  1010
+ ],
+ "deep": 4,
+ "shineLumaOver": 80,
+ "rows": {
+  "SL": "lines per 100 px down within 0.25 of his",
+  "SH": "shine px per 1,000 between half and twice his"
+ },
+ "his": {
+  "still": "his.rough.x3.rest.rest.png",
+  "stillSha256": "f2bd9945b85a4f3d0a625abe2c7e26c605ad7a3448f1ed74ea4599dbfcaad24e",
+  "head": "/tmp/earp/g3/his.inframe.glb",
+  "headSha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+  "hairPxRead": 133160,
+  "linesDown": 5494,
+  "linesPer100PxDown": 4.13,
+  "linesPer100PxAcross": 3.52,
+  "downOverAcross": 1.17,
+  "gapDown_middlePx": 8.0,
+  "gapDown_spreadOverMean": 2.026,
+  "gapsDown": 4985,
+  "shinePx": 1958,
+  "shinePxPer1000": 14.7,
+  "meanLuma": 25.48,
+  "hairPxOverLuma": {
+   "60": 17582,
+   "70": 5992,
+   "80": 1958
+  },
+  "largestLuma": 102.8,
+  "luma99th": 82.7,
+  "shinePxBoxInTheStill": [
+   832,
+   342,
+   1417,
+   1007
+  ],
+  "shinePxLines": 232,
+  "shinePxLumaLeastMost": [
+   80.0,
+   102.8
+  ]
+ },
+ "kinds": {
+  "fr72": {
+   "still": "fr72.rough.x3.rest.rest.png",
+   "stillSha256": "026d6c0ff3f64ce56c9538ef03058812dde01a6be1713e86818c393d580994e3",
+   "head": "/tmp/earp/d2/fr72.glb",
+   "headSha256": "b3cccc59dc3bd94e1fa2612c4ef2444f3faf988e52edadea8e6908f8d706571e",
+   "hairPxRead": 132283,
+   "linesDown": 5386,
+   "linesPer100PxDown": 4.07,
+   "linesPer100PxAcross": 2.75,
+   "downOverAcross": 1.48,
+   "gapDown_middlePx": 9.0,
+   "gapDown_spreadOverMean": 1.991,
+   "gapsDown": 4885,
+   "shinePx": 1121,
+   "shinePxPer1000": 8.47,
+   "meanLuma": 27.12,
+   "hairPxOverLuma": {
+    "60": 20621,
+    "70": 7095,
+    "80": 1121
+   },
+   "largestLuma": 92.1,
+   "luma99th": 79.4,
+   "shinePxBoxInTheStill": [
+    832,
+    342,
+    1417,
+    1007
+   ],
+   "shinePxLines": 128,
+   "shinePxLumaLeastMost": [
+    80.0,
+    92.1
+   ],
+   "SL_overHis": 0.985,
+   "SL_met": true,
+   "SH_overHis": 0.576,
+   "SH_met": true
+  },
+  "fe83": {
+   "still": "fe83.rough.x3.rest.rest.png",
+   "stillSha256": "0fcaad3f5c5a86a1d9e775730e4fea8324d98060293ef82ad5d3d7982a560338",
+   "head": "/tmp/earp/d2/fe83.glb",
+   "headSha256": "2fa8dcf11e380a2b6b5f9d3eeed13aacf6181e0a04facfbddcb1175baef64e7b",
+   "hairPxRead": 132283,
+   "linesDown": 5394,
+   "linesPer100PxDown": 4.08,
+   "linesPer100PxAcross": 2.76,
+   "downOverAcross": 1.48,
+   "gapDown_middlePx": 9.0,
+   "gapDown_spreadOverMean": 1.992,
+   "gapsDown": 4893,
+   "shinePx": 1416,
+   "shinePxPer1000": 10.7,
+   "meanLuma": 27.25,
+   "hairPxOverLuma": {
+    "60": 21084,
+    "70": 7736,
+    "80": 1416
+   },
+   "largestLuma": 92.1,
+   "luma99th": 80.3,
+   "shinePxBoxInTheStill": [
+    832,
+    342,
+    1417,
+    1007
+   ],
+   "shinePxLines": 152,
+   "shinePxLumaLeastMost": [
+    80.0,
+    92.1
+   ],
+   "SL_overHis": 0.988,
+   "SL_met": true,
+   "SH_overHis": 0.728,
+   "SH_met": true
+  },
+  "fe80": {
+   "still": "fe80.rough.x3.rest.rest.png",
+   "stillSha256": "f838267ef57c00d12e20879539dc6e519de2f6d5403f01224e21e3ffb51f3493",
+   "head": "/tmp/earp/d2/fe80.glb",
+   "headSha256": "d9bb1276822aa6e40cce8886a99c175a867a3d212d883331b206d57884d34a00",
+   "hairPxRead": 132283,
+   "linesDown": 5416,
+   "linesPer100PxDown": 4.09,
+   "linesPer100PxAcross": 2.78,
+   "downOverAcross": 1.47,
+   "gapDown_middlePx": 9.0,
+   "gapDown_spreadOverMean": 1.996,
+   "gapsDown": 4915,
+   "shinePx": 2011,
+   "shinePxPer1000": 15.2,
+   "meanLuma": 27.49,
+   "hairPxOverLuma": {
+    "60": 21775,
+    "70": 8541,
+    "80": 2011
+   },
+   "largestLuma": 92.1,
+   "luma99th": 81.5,
+   "shinePxBoxInTheStill": [
+    832,
+    342,
+    1417,
+    1007
+   ],
+   "shinePxLines": 193,
+   "shinePxLumaLeastMost": [
+    80.0,
+    92.1
+   ],
+   "SL_overHis": 0.99,
+   "SL_met": true,
+   "SH_overHis": 1.034,
+   "SH_met": true
+  }
+ }
+}
