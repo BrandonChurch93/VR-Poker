@@ -73,6 +73,8 @@ export interface TalkJoinOptions {
    * Read once at the row's start; when false, the talk stamps `notLoaded: true` on `world.talk.started` so
    * `src/sound/system.ts` marks the play row `silent: true` and the player never re-reads the flag on a later tick (B2264).
    * Never asked in a capture, whatever is given here: a take never depends on loading.
+   * The night's first rows, started while the night is made, are asked once more on the night's first step
+   * (`readFirstRows`, below): on the page their files may not be in yet when they start.
    */
   lineReady?: (lineId: string) => boolean;
   /** For the take of a review piece only (src/talk/engine.ts, TalkPicks). Never given in live play: the hook below drops it outside a capture. */
