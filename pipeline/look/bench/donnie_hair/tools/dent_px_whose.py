@@ -12,6 +12,7 @@ Per row with --least px or more of them: its px, its points, its kind by _PART (
 the mean and least roughness texel (green channel times the factor), the mean stored-normal texel. The draw and material are the file's own names.
 `pxOnNoRowOfTheMesh`: lump px the reckoning lays on no row of that draw (their owner is then UNKNOWN to this tool; the counting copy's still answers by colour).
 --flatNormal out.glb: ONE CAUSE, a second copy with the stored-normal texels under the same rows set to no tilt (128, 128, 255), nothing else.
+--flatShare s (with --flatNormal; 1 when not given): the stored normals drawn only s of the way to no tilt (each texel's own normal mixed with 0, 0, 1 and made one long).
 --paint: a copy of the head with the colour texels under those rows (each row's own three corners, filled, no margin) set to --paintColour; `texelsPainted` told.
 """
 import sys, os, io, json, argparse, hashlib
@@ -22,7 +23,7 @@ import ear_glbio as g
 from still_rows import stand, raster
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--still', required=True); ap.add_argument('--box', required=True); ap.add_argument('--json', required=True); ap.add_argument('--body'); ap.add_argument('--pxNpy'); ap.add_argument('--paint'); ap.add_argument('--paintColour', default='0,255,0'); ap.add_argument('--flatNormal'); ap.add_argument('--kindOnly')
+    ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--still', required=True); ap.add_argument('--box', required=True); ap.add_argument('--json', required=True); ap.add_argument('--body'); ap.add_argument('--pxNpy'); ap.add_argument('--paint'); ap.add_argument('--paintColour', default='0,255,0'); ap.add_argument('--flatNormal'); ap.add_argument('--flatShare', type=float, default=1.0); ap.add_argument('--kindOnly')
     ap.add_argument('--mesh', default='head'); ap.add_argument('--hair', type=int, default=6); ap.add_argument('--skin', type=int, default=0); ap.add_argument('--dark', type=float, default=40); ap.add_argument('--skinLum', type=float, default=105); ap.add_argument('--skinRed', type=float, default=150); ap.add_argument('--least', type=int, default=2)
     a = ap.parse_args(); box = [int(v) for v in a.box.split(',')]; x0, y0, x1, y1 = box; J, B = g.load(a.head); mi, pr = g.mesh(J, B, a.mesh); M = g.read_mesh(J, B, a.mesh); T = M['T']; part = M['part'].ravel(); rec = json.load(open(a.still + '.record.json'))
     S = stand(M, rec); ids = raster(S, T, box); im = np.asarray(Image.open(a.still).convert('RGB')).astype(float)[y0:y1, x0:x1]; Y = im @ [0.299, 0.587, 0.114]; skin = (Y > a.skinLum) & (im[..., 0] > a.skinRed); btw = ~skin & (Y >= a.dark)
@@ -58,9 +59,13 @@ def main():
     if a.flatNormal:                                             # ONE CAUSE: the same rows' stored-normal texels set to no tilt (128, 128, 255); the colour picture left as it is
         J, B = g.load(a.head); Vw = J['bufferViews']; raws = [bytes(B[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']]) for v in Vw]; ni2 = J['images'][J['textures'][J['materials'][pr['material']]['normalTexture']['index']]['source']]; h, w = Nn.shape[:2]; mk = Image.new('L', (w, h), 0); d = ImageDraw.Draw(mk)
         for q in rows: d.polygon([(float(UV0[i, 0] * w - 0.5), float(UV0[i, 1] * h - 0.5)) for i in q['points']], fill=255, outline=255)
-        own = np.asarray(mk) > 0; N2 = Nn.astype(np.uint8).copy(); N2[own] = (128, 128, 255); bio = io.BytesIO(); Image.fromarray(N2).save(bio, 'PNG'); raws[ni2['bufferView']] = bio.getvalue(); ni2['mimeType'] = 'image/png'; B2 = bytearray()
+        own = np.asarray(mk) > 0; N2 = Nn.astype(np.uint8).copy()
+        if a.flatShare >= 1.0: N2[own] = (128, 128, 255)
+        else:                                                    # --flatShare s: each texel's stored normal drawn s of the way to no tilt (0, 0, 1) and made one long again
+            v = Nn[own][:, :3].astype(float) / 255.0 * 2.0 - 1.0; v = v * (1.0 - a.flatShare) + np.array([0.0, 0.0, 1.0]) * a.flatShare; v /= np.linalg.norm(v, axis=1)[:, None]; N2[own, :3] = np.clip(np.round((v * 0.5 + 0.5) * 255.0), 0, 255).astype(np.uint8)
+         bio = io.BytesIO(); Image.fromarray(N2).save(bio, 'PNG'); raws[ni2['bufferView']] = bio.getvalue(); ni2['mimeType'] = 'image/png'; B2 = bytearray()
         for v, raw in zip(Vw, raws): B2.extend(b'\x00' * ((-len(B2)) % 4)); v['byteOffset'] = len(B2); v['byteLength'] = len(raw); B2.extend(raw)
-        g.save(a.flatNormal, J, B2); out['flatNormal'] = {'out': os.path.basename(a.flatNormal), 'outSha256': hashlib.sha256(open(a.flatNormal, 'rb').read()).hexdigest(), 'outBytes': os.path.getsize(a.flatNormal), 'rows': len(rows), 'texelsSet': int(own.sum()), 'theirMeanWas': [round(float(v), 1) for v in Nn[own].mean(0)], 'aTrialCopy_boundNowhere': True}
+        g.save(a.flatNormal, J, B2); out['flatNormal'] = {'out': os.path.basename(a.flatNormal), 'outSha256': hashlib.sha256(open(a.flatNormal, 'rb').read()).hexdigest(), 'outBytes': os.path.getsize(a.flatNormal), 'rows': len(rows), 'texelsSet': int(own.sum()), 'theirMeanWas': [round(float(v), 1) for v in Nn[own].mean(0)], 'flatShare': a.flatShare, 'theirMeanIs': [round(float(v), 1) for v in N2[own].mean(0)], 'theirSpreadWas_is': [[round(float(v), 1) for v in Nn[own].std(0)], [round(float(v), 1) for v in N2[own].std(0)]], 'aTrialCopy_boundNowhere': True}
     json.dump(out, open(a.json, 'w'), indent=1); print(out.get('flatNormal')); print({q: out[q] for q in ('draw', 'material', 'lumpPx', 'pxOnNoRowOfTheMesh', 'pxByKindOfRow', 'rowsHoldingThem')}, out.get('paint'))
     for q in rows[:14]: print(q)
 
