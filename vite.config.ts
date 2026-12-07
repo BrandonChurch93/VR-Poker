@@ -53,6 +53,9 @@ const BROWSER_TESTS = [
   "tests/tools.page.test.ts",
   "tests/ui.words.pass5.browser.test.ts",
   "tests/ui.words3d.test.ts",
+  // tests/world.donnie.mouthbox opens a page and draws both tiers (the light's 4afd7ee6); listed here by the
+  // joiner by rule 7 (a new browser test file goes into this list), as the lead's B2345 (5b) rules for such files.
+  "tests/world.donnie.mouthbox.test.ts",
   "tests/world.donnie.sockets.test.ts",
   "tests/world.eye.knee.test.ts",
   "tests/world.sal.bodymask.test.ts",
