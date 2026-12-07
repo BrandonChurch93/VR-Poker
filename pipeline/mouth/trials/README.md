@@ -718,3 +718,33 @@ copy in /tmp of F2's laughing mouth, read the same way (`tplace.py copy`, `vlow.
 | D, the stack: the lower row's tallest column over its median; columns over 1.5 times it (`vlow.py`) | 1.29; 0 | 1.5 or less and 0 columns | 1.27; 0 passes before any mend | 1.24; 0 passes before any mend | 2.07; 35 of 154 columns at 0.69 to 0.91 of the row NOT MET | 1.23; 0 passes before any mend |
 
 Trials on these rows: `chainvl.sh <name>` (the fit `vince.<name>.json`, the stills, the rows).
+
+## B2586 (4): Vince's trials on the four rows, one change each (Dec 7, 8:10 to 9:33 AM)
+
+Every kind is fitted over the pair of commit 85191cf93 (agent/head-vince: pipeline/heads/vince/tripo/built/
+vince-head.rough.glb blob f12b7c71, vince-head.film.glb blob 94558afb) by `chainvl.sh <name>` from
+`vince.<name>.json`; no built head in the tree is changed by any of them. Cells: rough ROOM / rough BENCH / film ROOM /
+film BENCH, the laugh's peak, read as in the section above. SHARE = the tongue's lum over the upper row's (`vshare.py`;
+the copy's band 0.34 to 0.50, read in the room). Through the flesh 0 points over 11 faces and the piece 848 triangles
+rough, 4,234 film in every kind. All MEASURED.
+
+| kind (the one change) | A by lum, 0.50 to 0.80 | B, 0.20 or more | C, 0.40 to 0.60 | D, 1.5 or less, 0 columns | SHARE |
+| --- | --- | --- | --- | --- | --- |
+| VT3n, landed | 0.27 / 0.35 / 0.15 / 0.35 | 0.46 / 0.34 / 0.04 / 0.04 | 0.96 / 0.87 / 1.17 / 0.95 | 1.27 / 1.24 / 2.07 (35 of 154 columns) / 1.23 | room 0.43 / 0.43 |
+| VL1: lowerRowUpAtJawOpenMm -12 | 0.26 / 0.29 / 0.14 / 0.25 | 0.41 / 0.34 / 0.04 / 0.03 | 0.71 / 0.59 / 0.67 / 0.47 | film ROOM 2.69 | not read |
+| VL2: rough gets the roots' cut to -7.0; film's amount -13.5 | 0.25 / 0.28 / 0.17 / 0.24 | 0.40 / 0.34 / 0.04 / 0.03 | 0.64 / 0.51 / 0.67 / 0.44 | film ROOM 2.56 | not read |
+| VL3: rough's amount -14.5; film gets lowerBackSink z -8 to -20, 6 mm | 0.25 / 0.28 / 0.17 / 0.24 | 0.40 / 0.36 / 0.04 / 0.03 | 0.62 / 0.53 / 0.58 / 0.46 | 1.22 / 1.19 / 1.29 / 1.31, 0 columns | not read |
+| VT4: VL3 + the tongue's step -5.5 mm in each smile shape | 0.54 / 0.67 / 0.53 / 0.68 | 0.22 / 0.15 / 0.05 / 0.06 | as VL3 | as VL3 | 0.42 / 0.35 / 0.45 / 0.42 |
+| VT5: VT4 + tongueDown 0.25 back, 1.2 front, the whole depth | 0.66 / 0.73 / 0.53 / 0.68 | 0.27 / 0.16 / 0.17 / 0.12 | as VL3 | as VL3 | 0.30 / 0.23 / 0.34 / 0.30 |
+| VT6: VT4 + tongueDown 0.3 back, 1.3 front over z -33 to -6 | 0.62 / 0.73 / 0.55 / 0.69 | 0.22 / 0.16 / 0.12 / 0.11 | as VL3 | as VL3 | 0.45 / 0.37 / 0.47 / 0.43 |
+| VT7: VT6 with the step -3.5 mm | 0.48 / 0.60 / 0.39 / 0.53 | 0.28 / 0.21 / 0.11 / 0.11 | as VL3 | 1.22 / 1.19 / 1.24 / 1.31 | 0.49 / 0.41 / 0.48 / 0.43 |
+| VT8: VT7 with tongueDown 0.1 back, 1.4 front over z -33 to +16 (rough blob cb6f0240, film aefff408) | 0.55 / 0.64 / 0.43 / 0.57 | 0.36 / 0.26 / 0.23 / 0.18 | 0.62 / 0.53 / 0.58 / 0.46 | 1.22 / 1.19 / 1.24 / 1.31, 0 columns | 0.42 / 0.34 / 0.41 / 0.36 |
+
+NOT MET on VT8: row A on film in the room (0.43), row B on film on the bench (0.18), row C on rough in the room (0.62).
+What the trials showed: rough's room-making at jawOpen steps the lower teeth back up, so the jaw amount alone does not
+lower rough's row in the room; film's stack at the right end of the lower row went with lowerBackSink; the tongue's
+step lowers its top place and, past 7 mm, takes the room its shading needs; on film the lum steps at the tongue's top
+edge where rough's climbs (VT7: 2 to 43 on film, 9 to 24 on rough).
+
+Sheets by lot for the readers (`vlsheet.py`, outside the tree, the keys to the lead alone): vl (VT3n, VT4), vl2 (VT3n,
+VT8). `chainsb1.sh <lot>`: Sal's bar 1 on a lot fitted over the pair of 231c197cb.

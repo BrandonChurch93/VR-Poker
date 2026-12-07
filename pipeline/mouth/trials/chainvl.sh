@@ -10,7 +10,7 @@ for t in ('rough','film'):
 /tmp/mi/chainvr.sh $n /tmp/vin85/$n
 for t in rough film; do
   for v in "vb29/$n/vince_${t}_cam_laugh.png vb29/${n}mask/vince_${t}_cam_laugh.png room" "vbench/$n/vince_${t}_faceFront_laughplain.png vbench/$n/vince_${t}_faceFront_laughmask.png bench"; do set -- $v
-    python3 /tmp/mi/vlow.py /tmp/mouth-proof/$1 /tmp/mouth-proof/$2 "$n $t $3"; python3 /tmp/mi/tplace.py /tmp/mouth-proof/$1 /tmp/mouth-proof/$2 "$n $t $3"; done
+    python3 /tmp/mi/vlow.py /tmp/mouth-proof/$1 /tmp/mouth-proof/$2 "$n $t $3"; python3 /tmp/mi/tplace.py /tmp/mouth-proof/$1 /tmp/mouth-proof/$2 "$n $t $3"; python3 /tmp/mi/vshare.py /tmp/mouth-proof/$1 /tmp/mouth-proof/$2 "$n $t $3" | cut -c1-400; done
   for f in laugh laughGame; do (cd $W && python3 /tmp/mi/lowgeo.py /tmp/vin85/$n/vince-head.$t.glb pipeline/mouth/trials/vince.$n.json $f); done
 done
 echo d > /tmp/mi/chainvl.$n.done
