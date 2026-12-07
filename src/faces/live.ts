@@ -535,6 +535,8 @@ export const lookAtTick = (
   // when the trunk is near rest; the eyes take the remainder of the horizontal aim inside eyeTurnDegrees.
   const seatBounds = seatHeadYawBounds(seat);
   if (seatBounds) {
+    const headYawLim = L.headMaxDegrees.yaw * RAD;
+    const shYawLim = L.shoulderMaxDegrees * RAD;
     const totalYaw = head.yaw + shoulders.yaw;
     if (totalYaw < seatBounds.lo || totalYaw > seatBounds.hi) {
       const clamped = clamp(totalYaw, seatBounds.lo, seatBounds.hi);
