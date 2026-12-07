@@ -134,12 +134,20 @@ describe("B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with p
         const prev = { R: new THREE.Vector3(), L: new THREE.Vector3() };
         const plainCur = { R: new THREE.Vector3(), L: new THREE.Vector3() };
         const plainPrev = { R: new THREE.Vector3(), L: new THREE.Vector3() };
-        /** `befores` as the puppet keeps it: the starts before `actionSince`, newest first. */
+        /**
+         * `befores` as the puppet keeps it, in this row's own copy of the rule: the starts before `actionSince`,
+         * newest first, each for as long as the start over it began before its own mix was whole. The list
+         * goes down until a start that had run 9 puppet steps or more when the next one began (the newest: by
+         * `actionSince`); that one is kept and there it ends. (Till the eighth cutter the copy read "every
+         * start under 9 steps before `actionSince`, and the one before those", the puppet's rule then.)
+         */
         const beforesOf = (starts: readonly Before[], actionSince: number): Before[] => {
           const out: Before[] = [];
+          let nextBegan = actionSince;
           for (const st of starts) {
             out.push(st);
-            if ((actionSince - st.since) / k >= BEFORES_STEPS) break;
+            if ((nextBegan - st.since) / k >= BEFORES_STEPS) break;
+            nextBegan = st.since;
           }
           return out;
         };
