@@ -335,7 +335,20 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       }
       return face;
     };
+    // Through a sip the look is read on the pose of the sip's first step, as in Vince's drawer
+    // (src/scenes/vince/built/man.ts; the lead's B2010 (2)): the faces' reader holds a look past the seat's bound
+    // by where the mount stands (src/faces/live.ts, seatHeadYawBounds), and a sip's own steps turn the mount. His
+    // sips turn it 4.6 degrees and Vince's 26.1 (MEASURED); the cause is one, so the line is one.
+    const heldForSip = !o.face && sips.has(now.name) && now.step > 0;
+    if (heldForSip) {
+      pose(now.name, 0);
+      root.updateMatrixWorld(true);
+    }
     const face = o.face ?? faceOf(tick, off);
+    if (heldForSip) {
+      poseDrawn(drawn);
+      root.updateMatrixWorld(true);
+    }
     order.push("faceAt");
 
     // 3. Apply face (when Phase 5 finished head is mounted) and body look (`neck` + `head`).
