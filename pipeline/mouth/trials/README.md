@@ -847,3 +847,32 @@ VT10 OPENING OVER UPPER 2.30 / 2.36 / 2.71 / 2.66; VT12 (the floor lifted 1.0 mm
 with the upper row lowered, film 1.9 mm, rough 0.9 mm by the file) 1.90 / 1.98 / 1.97 / 1.93 with LOWER OVER UPPER
 0.58 / 0.49 / 0.59 / 0.45. The gum through the skin under the lower lip on rough: VT10 332 / 601 px, VT12 and VT13
 605 / 1,109 px. VT14 (the floor lifted once more) is the next trial.
+
+CORRECTIONS to the three notes above (found 12:36 PM, said in Report 86). (1) `proof.mjs` lays its own sound over every
+voice file (PEAK_SOUND: 4.0 s, one burst 0.1 to 3.5 s, level30 -10 dB), so the page's stills are driven by that and not
+by each row's own file. MEASURED with `peakcmp.ts` (tsx, from the tree): at each row's peak tick the page's sound gives
+jaw 1.000 and hold 1.000 as the row's own sound does (D1.r03 tick 10: hold 0.926 against 1.000), so the six rows above
+stand at the jaw's peak. (2) "The list" named above (SAL_LAUGH_POOL_IDS) was a misreading of "with the list read"; it is
+UNKNOWN whether the proof's page reads the sound's list as the game's take does. (3) The "tick 124" stills of Sal were
+at the page's constant peak (jaw 1.000); on F1.03's own sound tick 124 gives jaw 0.071 (`jawat.ts`). The readers' f124
+is frame 124 at 30 fps = tick 248, where F1.03's own sound gives jaw 0.986; the proof's page cannot draw tick 248 (its
+row ends at tick 240).
+
+B2753, Sal, the join's pair beside L4 (`salpic.sh`; F1.03 tick 136; front 13.3 degrees and seat 26.3 degrees, both
+tiers; the page over merge 31, not the join's tree). Heads: the join's pair of ff5c27d6, rough blob 9a9ba351, film
+c3ea75cb; L4 over 231c197cb, rough a6e7b384, film c01636f2. SEEN: on the join's pair the upper teeth are one bright
+unbroken band on a slant with dark faceted shards under it; on L4 separate teeth with dark lines between them, a V-gap
+between two teeth at the left on rough, ragged lip edges, no lower row, the mouth open far wider than the copy of F1's.
+Dry run of L4's recipe, unchanged, over the heads of 68fc84b0a on agent/sal-k6-on-ff5c27d6 (`fitsalP.sh` with SALIN and
+SALFROM; in rough blob 884d7eb4, film 08b8cfbe; nothing kept in the tree): 0 FAILED lines, throughTheFlesh 0 points
+over 13 faces on both tiers, the lip loop closed (66 / 71 points), the room at rest notCleared 0, the piece 875 and
+4,231 triangles, primitives 5 / 7 and materials 4 / 6 as the head it was laid over; out rough blob 38299bc8, film
+a6490996. No still of that pair was drawn.
+
+B2676 (1), B2753, Vince (rough room / rough bench / film room / film bench; over merge 31, no cut). MEASURED: VT14
+(rough blob 8a70c010, film 8c798609) OPENING OVER UPPER 1.84 / 1.88 / 1.86 / 1.81 (1.6 to 1.9), LOWER OVER UPPER 0.65 /
+0.56 / 0.69 / 0.56 (0.5 to 0.7); FIRST LIFT 0.29 / 0.44 / 0.35 / 0.56 against 0.40 to 0.55; TONGUE ACROSS 0.65 / 1.00 /
+0.62 / 0.93 with 41 / 0 / 42 / 12 columns bare at the right; the rough gum through the skin 81 / 169 px, film 0 / 0.
+VT15 (rough alone: gumDepth.lower 0.55 to 0.38; rough blob 63b50e04; film is VT14's) ISLANDS 0 / 0 px on rough, the
+other rows of rough as VT14's. VT16 (the tongue 7 mm forward at the laugh) is the next trial; `tgeo.py` reads the
+tongue's and the lower row's reach from the file.
