@@ -38,6 +38,21 @@ const TICKS = flag("ticks") ? flag("ticks").split(",").map(Number) : [null];
 // by a scratch tree whose src/capture/api.ts is changed by one line for the measure (renderer.shadowMap.enabled).
 const LINE = flag("line");
 const NOSHADOW = argv.includes("--noshadow");
+// --noChain (B2237 (3)): the lamp's pull chain hangs between the eye and Vince's mouth in the view faceLeft34. With the flag the bench draws its face
+// views (the views whose name begins with `face`) without it, and every other view of the same run with it, as the game does: the built site's own script
+// is changed on its way to the page so that the mesh or group of `room.lamp-chain` is also kept in a list on the page, and the bench sets the list's
+// members not visible before a face view and visible again before any other view. No file of the game is touched, and without the flag the page gets
+// the site's bytes as built. The run says how many places it changed and stops at none; each view's line says whether the chain was drawn.
+const NOCHAIN = argv.includes("--noChain");
+const noChainText = (js) => {
+  let n = 0;
+  const keep = "(globalThis.__benchChain??=[])";
+  const out = js
+    .replace(/=([\w$]+)\(`room\.lamp-chain\.pull`,([\w$]+\[`room\.lamp-chain`\])\)/g, (m, f, g) => { n += 1; return `=(o=>(${keep}.push(o),o))(${f}(\`room.lamp-chain.pull\`,${g}))`; })
+    .replace(/([\w$]+)\[`room\.lamp-chain`\]\.add\(([\w$]+)\)/g, (m, g, o) => { n += 1; return `${g}[\`room.lamp-chain\`].add(${o}),${keep}.push(${o})`; });
+  return { out, n };
+};
+let noChainPlaces = 0;
 mkdirSync(OUT, { recursive: true });
 
 // Where each man's mouth is in the room (metres) and which way he faces; the seat's eye is the player's.
@@ -89,6 +104,13 @@ for (const tier of TIERS) {
   const { page, close } = await openPage({ width: SIZE, height: SIZE, tier, seed: 1987, query: NOSHADOW ? { preset: "night.open", noshadow: "1" } : { preset: "night.open" } });
   try {
     await page.route("**/audio/*/voice/*.json", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(PEAK_SOUND) }));
+    if (NOCHAIN) {
+      await page.route("**/assets/*.js*", async (route) => {
+        const got = await route.fetch(); const { out, n } = noChainText(await got.text());
+        if (n) { noChainPlaces += n; console.log(`noChain: ${n} place(s) changed in ${new URL(route.request().url()).pathname.split("/").pop()}`); }
+        await route.fulfill({ response: got, body: out });
+      });
+    }
     if (SERVE) {
       const body = readFileSync(resolve(SERVE));
       await page.route(`**/${MAN.toLowerCase()}-head.${tier === "rough" ? "rough" : "film"}.glb*`, (route) => route.fulfill({ status: 200, contentType: "model/gltf-binary", body }));
@@ -104,9 +126,16 @@ for (const tier of TIERS) {
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => Boolean(window.vrPoker && window.vrPoker.ready), null, { timeout: 600000 });
     await page.evaluate(() => window.vrPoker.ready);
+    if (NOCHAIN && !noChainPlaces) throw new Error("--noChain changed no place of the built site: the chain is still drawn");
     await page.evaluate(() => window.vrPoker.step(60));
     for (const view of VIEWS) {
       const cam = CAMS[view];
+      if (NOCHAIN) {
+        const hide = view.startsWith("face");
+        const held = await page.evaluate((hide) => { const a = globalThis.__benchChain || []; for (const o of a) o.visible = !hide; return a.length; }, hide);
+        if (!held) throw new Error("--noChain: the page holds no part of the chain to hide or to show");
+        console.log(`noChain: view ${view}: the chain is ${hide ? "hidden (a face view of the bench)" : "drawn, as the game draws it"}; ${held} part(s) held`);
+      }
       for (const expr of FACES) for (const T of expr === "laugh" || expr === "smile" ? TICKS : [null]) {
         const url = await page.evaluate(({ man, lineId, cam, expr, look, T }) => {
           const w = window.vrPoker.state();

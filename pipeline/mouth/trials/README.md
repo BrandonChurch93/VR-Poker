@@ -90,4 +90,22 @@ tongueSpread; C5.05's row (px under lum 20, frames 54 to 57) 271, 505, 486, 338 
 merge 31's own head's 115, 264, 270, 170: NOT MET. WS2 holds the flank up and lightens the root. `q11b.sh`, `q12.sh`,
 `q8c.sh` are the queues as run (the inputs /tmp/vin29 are merge 31's own two heads, sha256 96aeaba8... and 932f9443...).
 
+Dec 7 2026, B2237. Sal, rough (front 13.3 and seat 26.3 degrees upright; the widest speech, then the laugh): T10 lifts the
+lower row 3 mm at viseme_aa (`lowerRowUpMm`) and hides the tongue behind it at the front; T11 is T10 without T9's step
+of the tongue and with the hollow's floor times 1.25 (`hollowFloor`): the top third of the tongue reads 34.4, 34.4,
+33.8, 33.2 (the trial's window is 32 to 40), +22.1 to +22.7 over the dark, nothing over lum 40, and `tgap.py` finds the
+lower row between the tongue and the lip in every column; T12 is T11 with the lower row's normals half turned
+(`oneLight`, part 2 at 0.5): the lifted row reads lum 180 where T11's read 207 (the upper row reads 159 in the laugh).
+`tnamed.py` lays lots side by side with their names (for the lead, not for a reader). `q18b.sh` fits T12 on film.
+Vince, C5.05's row: WS3 (the spread points' normals turned to the top's, `normalsToTop`) moved it by 0 to 5 px; WS4
+(the flank raised) reads 231, 409, 439, 316. `c505parts.py` splits the box by part, read by the mask's hue: at frame 55
+merge 31's own head holds 353 px of the hollow (264 under lum 20) and no tongue px under 20; WS4 343 px of the hollow
+(282 under 20) and 491 px of the tongue (127 under 20) though the spread points' stored red stands at 0.157 to 0.19.
+WS5 and WS6 turn the tongue's normals with the hollow's (`oneLight`, part 3 at 0.5 and 1.0), `q19.sh`.
+`proof.mjs --noChain` (B2237 (3)): the bench's face views are drawn without the lamp's pull chain; the built script is
+changed on its way to the page, no file of the game is touched, every other view of the same run draws the chain.
+`chainrow.py` counts the px that differ between two stills (`q17.sh`: faceLeft34 with and without the flag 63,988 px,
+two draws without it 0 px). `q8d.sh` (with `vface2.sh`, `relq8b.sh`) is Vince's bar 1 with the flag: the flag's own
+check, the shell probe, three draws.
+
 The paths inside these tools (/tmp/mi, /tmp/vin33, /tmp/wt26, /tmp/wtg30) are the trial machine's; they are kept as run.

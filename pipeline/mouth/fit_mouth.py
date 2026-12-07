@@ -581,6 +581,7 @@ def main():
         tsp = tsp.get(a.tier, tsp) if isinstance(tsp.get(a.tier), dict) else tsp
         q_z_own = piece["v"].astype(float)[:, 2]; q_wl = np.array(tsp["wall"], float); q_wl = q_wl[np.argsort(q_wl[:, 0])]
         q_moved, q_rings_said = 0, []
+        spread_rows, spread_top_rows = [], []
         for q_zr in np.unique(q_z_own[pp == 3]):
             q_ring = np.nonzero((pp == 3) & (q_z_own == q_zr))[0]
             if len(q_ring) < 8:
@@ -601,6 +602,7 @@ def main():
             q_tgt[q_sh, 0] = q_sg[q_sh] * (q_wall - float(tsp["shoulderIn"])); q_tgt[q_sh, 1] = q_hy
             q_tgt[q_und, 0] = V[q_ring[q_und], 0] * (q_wall / q_half); q_tgt[q_und, 1] = np.minimum(V[q_ring[q_und], 1], q_sy) - 0.5
             V[q_ring] += q_g_ * (q_tgt - V[q_ring]); q_moved += int(q_side.sum() + q_sh.sum() + q_und.sum())
+            spread_rows += [int(x) for x in q_ring[q_side | q_sh]]; spread_top_rows += [int(x) for x in q_ring[(~q_side) & (q_rel >= 0.75)]]
             q_rings_said.append({"z": round(float(q_zr), 1), "share": round(q_g_, 3), "halfWidthBefore": round(q_half, 1), "wall": round(q_wall, 1), "sides": int(q_side.sum()), "shoulders": int(q_sh.sum()), "under": int(q_und.sum())})
         report["tongueSpread"] = {**{k: tsp[k] for k in ("fromZ", "fullZ", "wall", "shoulderIn", "shoulderDrop", "sideDown", "sideY", "shoulderY") if k in tsp}, "pointsMoved": q_moved, "rings": q_rings_said}
     # tongueGroove (B2215 (2), (4): "a level straight top ... no groove"; off unless a fit names it, and a fit without it
@@ -993,6 +995,14 @@ def main():
             pn[sel] = v / np.maximum(np.linalg.norm(v, axis=1), 1e-12)[:, None]
             turned += len(sel)
         report["oneLight"] = {"toward": [round(float(x), 3) for x in to], "parts": ol.get("parts", {"5": 1.0}), "pointsTurned": turned}
+    # tongueSpread's `normalsToTop` (share; off unless named): the spread sides and shoulders take the mean normal of their
+    # rings' top points by this share, so that the flank is lit as the tongue's top is and not as a wall (WS2, C5.05: the
+    # flank stood dark red to near black in the corner box).
+    if tsp and "normalsToTop" in tsp and spread_rows:
+        q_to = pn[np.array(spread_top_rows)].mean(0); q_to /= np.linalg.norm(q_to); q_s = float(tsp["normalsToTop"])
+        q_v = (1 - q_s) * pn[np.array(spread_rows)] + q_s * q_to
+        pn[np.array(spread_rows)] = q_v / np.maximum(np.linalg.norm(q_v, axis=1), 1e-12)[:, None]
+        report["tongueSpread"]["normalsToTop"] = {"share": q_s, "toward": [round(float(x), 3) for x in q_to], "pointsTurned": len(spread_rows)}
     # normalsUp (B1738 (3)): the upper row hangs with its faces to the front and down, away from the room's light,
     # so the game draws it 59 levels darker than the lower row from one colour (Vince, C6.21 tick 80, seat at 3x; the
     # two rows' stored colours differ by 2 levels). `normalsUp` {part: degrees} turns the named part's normals about
@@ -1232,7 +1242,7 @@ def main():
     report["after"] = {"triangles": int(len(newF)), "points": int(len(newP)), "bytes": int(size),
                        "pieceTriangles": int(len(PF) + len(band) - n_left), "piecePoints": int(n_add), "bandTriangles": int(len(band)),
                        "byPart": {str(p): int((tp2 == p).sum()) for p in MOUTH_PARTS}}
-    report["fit"] = {k: fit[k] for k in ("scale", "origin", "pitchDegrees", "lowerShiftMm", "upperShiftMm", "lowerFollowsLip", "lowerFollowsLipIn", "lowerFollowsLipBack", "lowerRowUpAtJawOpenMm", "ringFollowsLips") if k in fit}
+    report["fit"] = {k: fit[k] for k in ("scale", "origin", "pitchDegrees", "lowerShiftMm", "upperShiftMm", "lowerFollowsLip", "lowerFollowsLipIn", "lowerFollowsLipBack", "lowerRowUpAtJawOpenMm", "lowerRowUpMm", "ringFollowsLips") if k in fit}
     report["lowerRowGoesWithTheLipMm"] = beyond
 
     # ---- the count of points through the flesh, as tests/faces.head.vince.test.ts counts it, on this file ----
