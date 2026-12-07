@@ -61,7 +61,13 @@ export function mouthFromSounds(spans, { hz, frames, per, shapes, loud = null })
     if (s.kind === "aspirate") return; // an H takes the shape of the vowel after it
     if (s.kind === "vowel") {
       const reach = s.stress === 0 ? (s.name === "AH" ? 0.55 : 0.7) : s.stress === 2 ? 0.9 : 1;
-      if (s.glideTo) { targets.push({ t: s.start + 0.38 * length, shape: s.shape, reach, vowel: s }); targets.push({ t: s.start + 0.85 * length, shape: s.glideTo, reach: 0.75 * reach }); }
+      if (s.glideTo) {
+        const openT = { t: s.start + 0.38 * length, shape: s.shape, reach, vowel: s, wordFinal: !(next && next.word === s.word), nextStart: next ? next.start : null };
+        const glideT = { t: s.start + 0.85 * length, shape: s.glideTo, reach: 0.75 * reach };
+        openT.glide = glideT;
+        targets.push(openT);
+        targets.push(glideT);
+      }
       else targets.push({ t: s.start + 0.5 * length, shape: s.shape, reach, vowel: s });
     } else if (s.closed) targets.push({ t: s.start + 0.45 * length, shape: s.shape, reach: 1, hold: s, wordFinal: !(next && next.word === s.word) });
     else if (s.teeth) targets.push({ t: s.start + 0.5 * length, shape: s.shape, reach: 1, hold: s });
@@ -88,6 +94,41 @@ export function mouthFromSounds(spans, { hz, frames, per, shapes, loud = null })
       target.first = bestFirst;
       target.want = want;
       target.t = (bestFirst + (want - 1) / 2) / hz;
+    }
+    // On voiced lines, align each gliding vowel's open peak toward the loudest voice frame inside
+    // its span (and into a trailing voice swell if word-final before quiet), keeping the glide after it.
+    for (let ti = 0; ti < targets.length; ti++) {
+      const target = targets[ti];
+      if (!target.glide || !target.vowel) continue;
+      const s = target.vowel;
+      const length = s.end - s.start;
+      const origF = frameOf(target.t);
+      const nextTarget = targets[ti + 2] || null;
+      const afterLimit = target.wordFinal
+        ? Math.min(s.end + 0.12, nextTarget ? nextTarget.t - 0.06 : last / hz - 0.04)
+        : s.end - 0.1 * length;
+      const lo = frameOf(s.start);
+      const hi = Math.max(lo, frameOf(Math.max(s.end, afterLimit)));
+      let maxL = 0;
+      for (let f = lo; f <= hi; f++) {
+        if ((loud[f] || 0) > maxL) maxL = loud[f] || 0;
+      }
+      if (maxL <= 0.15) continue;
+      if (maxL <= (loud[origF] || 0) + 0.05) continue;
+      let sumF = 0, countF = 0;
+      for (let f = lo; f <= hi; f++) {
+        if ((loud[f] || 0) >= maxL - 0.02) { sumF += f; countF++; }
+      }
+      const peakT = (sumF / Math.max(1, countF)) / hz;
+      const minGlideGap = Math.max(2 / hz, 0.25 * length);
+      const glideCap = nextTarget ? Math.max(target.glide.t, nextTarget.t - 0.03) : Math.min(last / hz - 0.02, Math.max(target.glide.t, s.end + 0.14));
+      const newOpenT = Math.min(peakT, glideCap - minGlideGap);
+      if (newOpenT > target.t + 1 / hz || newOpenT < target.t - 1 / hz) {
+        target.t = newOpenT;
+        if (target.glide.t < newOpenT + minGlideGap) {
+          target.glide.t = Math.min(glideCap, newOpenT + minGlideGap);
+        }
+      }
     }
   }
   const endOfWords = spans.length ? spans[spans.length - 1].end : 0;
