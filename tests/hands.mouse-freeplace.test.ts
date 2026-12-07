@@ -602,6 +602,16 @@ describe("a thing laid by the mouse where another stands (the lead's B1545, 3)",
   // lay 0.0 mm from the place the table's let-go takes; the stack to (-0.4, 0.06), by a man's money, was answered
   // the place itself by freePlace, named there, and lay 157.0 mm from it and 0.0 mm from the let-go's own place
   // (the table's builder, Dec 6, on his 1e041168: "for a stack or a card near a man's money the two differ").
+  //
+  // THE TABLE'S f6183c21 (the lead's B2061: "one function gives both answers"; B2100, 4) tells the hand the place
+  // the let-go takes. MEASURED on a scratch merge with it (next21's 7585d666, the hands' 26fc2091, f6183c21): the
+  // stack let go at (-0.4, 0.06) is told (-0.2435, 0.0730), 157.0 mm from the pointer's place and inside the bound;
+  // the hand lays it there itself and names no place, and it lies 0.00 mm from the place the let-go takes, where it
+  // lay before. So the row reads what the table told the hand. Told a place past the bound (the first two places on
+  // either table; the third on a table before f6183c21, which tells the pointer's place itself): the hand names
+  // what it was told, as before. Told a place it can reach (the third on a table with f6183c21): it names none and
+  // the thing lies within 1 mm of what the hand was told, the laying's own bar (the first row of this file). Which
+  // of the two the third place is, the row reads from the table's answer: the pointer's place itself, or another.
   it(
     "a thing let go over a place just past the bound, where the table's answer is past the bound too: the hand asks once, names the answer, and the thing lies within 10 mm of the place the table's let-go takes",
     async () => {
@@ -623,11 +633,14 @@ describe("a thing laid by the mouse where another stands (the lead's B1545, 3)",
       ];
       for (const [what, px, pz] of rows) {
         let handAsked = 0;
+        let told: [number, number] | null = null;
         const counting: TablePort = {
           ...tablePort,
           freePlace: (world, id, at) => {
             handAsked++;
-            return tablePort.freePlace!(world, id, at);
+            const gave = tablePort.freePlace!(world, id, at);
+            if (gave) told = [gave[0], gave[1]];
+            return gave;
           },
         };
         const b = bench("left", counting);
@@ -685,7 +698,45 @@ describe("a thing laid by the mouse where another stands (the lead's B1545, 3)",
         expect
           .soft(askedOnUp, `${say}: of them on the tick of the button's up`)
           .toBe(1);
-        expect.soft(named, `${say}: a place named`).not.toBeNull();
+        // (what the table told the hand: the pointer's place itself, or another)
+        const toldAt = told as [number, number] | null;
+        const toldOffMm = toldAt
+          ? Math.hypot(toldAt[0] - px, toldAt[1] - pz) * 1000
+          : Infinity;
+        // the third place on a table that tells the hand the let-go's own place (f6183c21): a place it can reach
+        const laidByHand = what === "stack" && px === -0.4 && toldOffMm > 1;
+        console.log(
+          `${say}: the table told the hand ${toldAt ? `(${toldAt[0].toFixed(4)}, ${toldAt[1].toFixed(4)}), ${toldOffMm.toFixed(1)} mm from the pointer's place` : "no place"}; read as ${laidByHand ? "a laying at the place told (no place named)" : "a stroke to the place told (the place named)"}; the farthest a wrist stood from its shoulder ${b.farthest().toFixed(4)} m`,
+        );
+        expect
+          .soft(toldAt, `${say}: the table told the hand a place`)
+          .not.toBeNull();
+        if (laidByHand) {
+          expect
+            .soft(
+              named,
+              `${say}: told a place inside the bound, the hand names none`,
+            )
+            .toBeNull();
+          expect
+            .soft(
+              rest && toldAt
+                ? Math.hypot(rest[0] - toldAt[0], rest[2] - toldAt[1]) * 1000
+                : Infinity,
+              `${say}: how far from the place the hand was told it lies, mm (a laying)`,
+            )
+            .toBeLessThanOrEqual(1);
+        } else {
+          expect.soft(named, `${say}: a place named`).not.toBeNull();
+          expect
+            .soft(
+              named && toldAt
+                ? Math.hypot(named[0] - toldAt[0], named[1] - toldAt[1]) * 1000
+                : Infinity,
+              `${say}: how far the place named is from the place the hand was told, mm`,
+            )
+            .toBeLessThanOrEqual(0.001);
+        }
         expect.soft(b.holder(id), `${say}: let go`).toBeNull();
         expect.soft(rest, `${say}: it came to lie still`).not.toBeNull();
         expect
