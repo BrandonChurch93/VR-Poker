@@ -1336,8 +1336,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
             if (posesMatch(prev, { name: curNow.name, step: 0, as: curNow.as })) {
               // He began this one in the pose the one before left him in: nothing to ease, UNLESS the one
               // before was itself still easing out of the one before it on that step (a sip cut on its
-              // second step by an idle: the drawn pose was still the deal's, 192.1 mm from here). Then this
-              // start is eased as any other, and the chain goes on down.
+              // second step by an idle: the drawn pose was still the deal's, 192.1 mm from here; an idle two
+              // steps old when "puff his cigar" starts: the drawn pose was still the shuffle's, 210.0 mm from
+              // here, tests/scene.sal.idle-start). Then this start is eased as any other, and the chain goes
+              // on down.
               const prevCigar = cigar[prev.name];
               const belowSteps =
                 prev.as === "PLAYS" && prevCigar && clips.get(prev.name)?.steps === prevCigar.steps
@@ -1345,7 +1347,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
                   : TRANSITION_BLEND_STEPS;
               const belowElapsed = Math.floor((curStart - k - history[hi]!.since) / k);
               const below = history[hi + 1];
-              if (history[hi]!.action !== "sip" || !below || !(belowElapsed >= 0 && belowElapsed < belowSteps) || (named && history[hi]!.since <= homingCutAt)) break;
+              if (!below || !(belowElapsed >= 0 && belowElapsed < belowSteps) || (named && history[hi]!.since <= homingCutAt)) break;
               if (posesMatch(beforeNowAt(below, history[hi]!.since - k), { name: prev.name, step: 0, as: prev.as })) break;
             }
             const weight = smoothstep01((elapsed + 1) / (blendSteps + 1));
