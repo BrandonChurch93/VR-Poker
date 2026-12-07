@@ -9,6 +9,13 @@
 // each px of the picture's cut (x 500, y 450, 220 x 160) is read. A px of the body that no px of the body joins to
 // the cut's edge is a px of the neck seen through the head: the same count as pipeline/mouth/count_body.py --apart
 // makes on the page's still with the body painted green.
+// The steepest pitch the game reaches (B2096 (1), read on merge 31's tree): what the face lays on the head (the look,
+// the listening, the laugh's shake, a line's nods) is held so that the whole downward pitch, the body's pose and the
+// head's together, is at most 30.0 degrees below level: MAX_DOWN_HEAD_PITCH_DEG in src/faces/live.ts, held in
+// src/faces/face.ts (B1771 (3) / B1811 (4)). Donnie has no lower cap while he laughs
+// (LAUGH_DOWN_HEAD_PITCH_CAP_BY_MAN of src/faces/live.ts names Sal only), and config/showcase.json
+// faces.live.headMaxDegrees.down is 28, the most the head turns from the trunk. This frame stands him 24.56 degrees
+// down; pipeline/mouth/seat_parts.tool.ts --down 30 stands him at the steepest and tells the piece's parts apart.
 import { readFileSync } from "node:fs";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";

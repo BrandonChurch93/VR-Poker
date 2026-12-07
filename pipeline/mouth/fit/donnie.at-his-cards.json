@@ -1,0 +1,131 @@
+{
+ "what": "world.men.Donnie as the page holds it at the preset hand.before-draw, seed 1987, frame 33 (window.vrPoker.state() after still('room.v1', 33)): he looks at his cards. The same numbers stand in tests/scene.donnie.mouth-neck.test.ts.",
+ "preset": "hand.before-draw",
+ "seed": 1987,
+ "frame": 33,
+ "tick": 4482,
+ "man": {
+  "action": "idle",
+  "variant": 0,
+  "actionSince": 4392,
+  "busyUntil": null,
+  "lookAt": "cards",
+  "lineId": null,
+  "lineSince": 3520,
+  "temper": 0,
+  "tells": [],
+  "args": [],
+  "actionUntil": 4408,
+  "from": [
+   0.497,
+   0.865,
+   0,
+   0.5496,
+   0.79,
+   -0.1711,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "carried": [],
+  "cut": false,
+  "cutOf": null,
+  "lineAtStart": "D4.05",
+  "lineSinceAtStart": 3520,
+  "before": {
+   "action": "look at his cards",
+   "variant": 0,
+   "since": 4292,
+   "line": "D4.05",
+   "lineSince": 3520
+  },
+  "befores": [
+   {
+    "action": "look at his cards",
+    "variant": 0,
+    "since": 4292,
+    "line": "D4.05",
+    "lineSince": 3520
+   }
+  ],
+  "idlePick": 81102,
+  "cards": "held",
+  "lineUntil": 3663,
+  "lookPoint": [
+   0.497,
+   0.865,
+   0
+  ],
+  "lookFromPoint": [
+   0.34766400000000003,
+   0.7824,
+   -0.126104
+  ],
+  "lookFromEyes": [
+   0.398,
+   0.8,
+   -0.143
+  ],
+  "lookFromShoulders": [
+   0.2655925925925926,
+   0.7537037037037037,
+   -0.09855555555555555
+  ],
+  "lookFromStand": [
+   0.398,
+   0.8,
+   -0.143
+  ],
+  "tellSince": {},
+  "tellUntil": {},
+  "lookSince": 4416,
+  "lookUntil": 4560,
+  "lookVariant": 0,
+  "lastVariant": {
+   "ante": 2,
+   "play with his chain": 0,
+   "look at his cards": 0
+  },
+  "nextBusinessAt": 4795,
+  "playerAt": [
+   0,
+   1.2,
+   0.9,
+   -0.18,
+   0.7758,
+   0.42,
+   0.18,
+   0.7758,
+   0.42
+  ],
+  "playerMovedAt": null,
+  "inbox": [],
+  "queue": [],
+  "awaits": [],
+  "startledAt": null,
+  "lastLineId": "D4.05",
+  "head": [
+   0.8384,
+   1.287,
+   -0.0003
+  ],
+  "mouth": [
+   0.7261,
+   1.1263,
+   -0.0002
+  ],
+  "handL": [
+   0.497,
+   0.865,
+   0
+  ],
+  "handR": [
+   0.5496,
+   0.79,
+   -0.1711
+  ]
+ }
+}
