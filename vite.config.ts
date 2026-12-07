@@ -17,6 +17,15 @@ const facts = (): Plugin => {
 // Software WebGL (SwiftShader) saturates every CPU core when multiple browsers run side by side
 // or beside unit tests; running them in a dedicated sequential group after unit tests removes
 // that contention without changing any test, assertion, or timeout inside tests/.
+//
+// Four files of the light's (tests/world.donnie.sockets, tests/world.eye.knee, tests/world.sal.sockets,
+// tests/world.vince.eyewhite) stood in `unit` although each opens a page and draws both tiers, the film tier
+// among them. Side by side on 4 cores three of them fell on their TIME and passed alone (the back reader on
+// 748043e0 and the joiner on e225c54c: tests/world.vince.eyewhite's film row, the film hooks of
+// tests/world.sal.sockets and tests/world.eye.knee). Moved here by the joiner on the lead's B2107 (4), so that
+// each runs alone; no test, assertion or limit inside tests/ is changed. What a named command runs now:
+//   npx vitest run --project unit tests/world.       runs the world's unit files WITHOUT the four
+//   npx vitest run --project browser tests/world.    runs the four and tests/world.sal.bodymask, one at a time
 const BROWSER_TESTS = [
   "tests/engine.headset.test.ts",
   "tests/engine.headsetgrade.test.ts",
@@ -43,7 +52,11 @@ const BROWSER_TESTS = [
   "tests/tools.page.test.ts",
   "tests/ui.words.pass5.browser.test.ts",
   "tests/ui.words3d.test.ts",
+  "tests/world.donnie.sockets.test.ts",
+  "tests/world.eye.knee.test.ts",
   "tests/world.sal.bodymask.test.ts",
+  "tests/world.sal.sockets.test.ts",
+  "tests/world.vince.eyewhite.test.ts",
 ];
 
 // Whole-night files and the rows that have fallen on their TIME, not on their value, when they ran beside
