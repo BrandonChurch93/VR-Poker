@@ -25,13 +25,15 @@ import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { HandSide, Inputs, InputSource, Vec3, World } from "../src/core/world";
+import { qAxis, qMul, rot } from "../src/hands/math";
 import { scriptedHands, type ScriptStep } from "../src/hands/sources/scripted";
 import { tablePort } from "../src/hands/table-port";
 import { SHOP_ITEMS } from "../src/shop/catalog";
 import { FLIGHT_SECONDS, throwsHeard } from "../src/shop/hears";
 
 type Man = "Sal" | "Vince" | "Donnie";
-interface Lead { from: number; ticks: number; hold: number; to: Vec3 }
+/** A wrist led to a place and back. `work`: while it stays there the index finger closes and opens twice and the hand then turns over (120 degrees about the way it points) for the last third. */
+interface Lead { side: HandSide; from: number; ticks: number; hold: number; to: Vec3; work: boolean }
 
 /** A night whose inputs are the hands' own scripted source from the first tick; `press` is pressed once, on tick 30. */
 const nightByHands = (press: string | null) => {
@@ -50,15 +52,30 @@ const nightByHands = (press: string | null) => {
         // The right wrist goes to the place and comes back, at one speed each way, and stays `hold` ticks between.
         const k = n - lead.from;
         const u = k < lead.ticks ? (k + 1) / lead.ticks : k < lead.ticks + lead.hold ? 1 : 1 - (k - lead.ticks - lead.hold + 1) / lead.ticks;
-        const p = inputs.hands.right.wrist.p;
-        inputs.hands.right.wrist = { p: [p[0] + (lead.to[0] - p[0]) * u, p[1] + (lead.to[1] - p[1]) * u, p[2] + (lead.to[2] - p[2]) * u], q: inputs.hands.right.wrist.q };
+        const hand = inputs.hands[lead.side];
+        const p = hand.wrist.p;
+        let q = hand.wrist.q;
+        if (lead.work && k >= lead.ticks && k < lead.ticks + lead.hold) {
+          const h = (k - lead.ticks) / lead.hold;
+          // Two closings of the index finger in the first two thirds; the hand turned over in the last third.
+          if (h < 2 / 3) hand.pinch = Math.floor(h * 6) % 2 === 0 ? 1 : 0;
+          else q = qMul(q, qAxis(rot(q, [0, 0, -1]), (2 * Math.PI) / 3));
+        }
+        hand.wrist = { p: [p[0] + (lead.to[0] - p[0]) * u, p[1] + (lead.to[1] - p[1]) * u, p[2] + (lead.to[2] - p[2]) * u], q };
       }
       n++;
       return inputs;
     },
   } as unknown as InputSource;
   night.setSource(source);
-  return { night, world, hands, leadRight: (to: Vec3, ticks: number, hold: number) => (lead = { from: n, ticks, hold, to }) };
+  return {
+    night,
+    world,
+    hands,
+    leadRight: (to: Vec3, ticks: number, hold: number) => (lead = { side: "right", from: n, ticks, hold, to, work: false }),
+    /** The hand that holds a thing is led to the place and works the thing there. */
+    leadAndWork: (side: HandSide, to: Vec3, ticks: number, hold: number) => (lead = { side, from: n, ticks, hold, to, work: true }),
+  };
 };
 
 /** Plays `ticks` ticks and reads what the hands, the table and the shop raised in them. */
@@ -182,6 +199,55 @@ describe("the room's own things and a man's own thing, by the hands' own take an
     // And not when the hand let it go longer ago than a flight lasts.
     n.world.hands.more.left.letGoAt = n.world.tick - FLIGHT_SECONDS * config.clock.tickHz - 1;
     expect(throwsHeard(n.world, n.world.tick, config.clock.tickHz, new Set())).toEqual([]);
+  });
+});
+
+describe("a held thing worked at Vince: the hand takes it, is led to within a forearm of him, closes the index finger twice and turns over (kit/13-SHOP.md, section 5: what you do, what it does)", () => {
+  // What the thing does at the table, read from the shop's own slice of the world or from the events it raised.
+  type Got = { events: string[]; world: World; quartersMade: number };
+  const did = (prefix: string) => (g: Got) => g.events.some((e) => e.startsWith(prefix));
+  const rows: readonly [string, string, (g: Got) => boolean][] = [
+    ["lighter", "flicked: the flame is lit (world.shop.lighterLit) or held to him (use.lighter.flame)", (g) => g.world.shop.lighterLit || did("use.lighter.")(g)],
+    ["whiskey_bottle", "poured on him: hands.drink.vince", did("hands.drink.vince")],
+    ["beer", "poured on him: hands.drink.vince", did("hands.drink.vince")],
+    ["glass", "the drink thrown in his face: hands.drink.vince", did("hands.drink.vince")],
+    ["quarters", "the roll cracked: loose quarters are made, or use.quarters", (g) => g.quartersMade > 0 || did("use.quarters.")(g)],
+    ["camera", "pointed and pressed: the flash (world.shop.flashTick)", (g) => g.world.shop.flashTick !== null],
+    ["boombox", "play pressed: the tape plays (world.shop.boomboxPlaying)", (g) => g.world.shop.boomboxPlaying],
+    ["hairspray", "sprayed at him: use.hairspray", did("use.hairspray.")],
+    ["flare", "struck: it burns (world.shop.flare)", (g) => g.world.shop.flare !== null],
+    ["firecrackers", "lit or one thrown: use.firecrackers, or the bang (world.shop.bangTick)", (g) => g.world.shop.bangTick !== null || did("use.firecrackers.")(g)],
+    ["bottle_rocket", "lit: use.bottle_rocket.launch", did("use.bottle_rocket.")],
+    ["extinguisher", "the pin pulled and squeezed: the blast (world.shop.blast)", (g) => g.world.shop.blast !== null],
+    ["clippers", "switched on and run through his hair: use.clippers", did("use.clippers.")],
+    ["tonic", "opened and shaken on his head: use.tonic", did("use.tonic.")],
+  ];
+  it.fails.each(rows)("%s, %s: NOT MET (B2793)", (item, _what, worked) => {
+    const n = nightByHands(`shop.buy:${item}`);
+    const { night, world, hands } = n;
+    const before = new Set(world.things.list.map((t) => t.id));
+    let id: string | null = null;
+    for (let i = 0; i < 2400 && id === null; i++) {
+      night.engine.step(1);
+      const t = world.things.list.find((x) => !before.has(x.id) && x.id.startsWith("bought"));
+      if (t && t.asleep) id = t.id;
+    }
+    expect(id, `the ${item} was not served in 2,400 ticks`).not.toBeNull();
+    night.engine.step(120);
+    hands.add([{ do: "take", hand: "left", thing: id! }]);
+    const taken = play(n, 150, id, "left");
+    const eyes = eyesOf(world, "Vince");
+    // A forearm short of his face, on the line from the player's own head.
+    const head = world.hands.head.p;
+    const d = Math.hypot(eyes[0] - head[0], eyes[1] - head[1], eyes[2] - head[2]);
+    const at: Vec3 = [eyes[0] + ((head[0] - eyes[0]) * 0.25) / d, eyes[1] + 0.05, eyes[2] + ((head[2] - eyes[2]) * 0.25) / d];
+    n.leadAndWork("left", at, 40, 90);
+    const got = play(n, 300, id, "left");
+    const quartersMade = (night.set.shop.engine() as unknown as { looseQuartersMade?: number }).looseQuartersMade ?? 0;
+    expect(
+      worked({ events: [...taken.heard, ...got.heard], world, quartersMade }),
+      `the ${item} did nothing at the table. The hand held it ${taken.held} ticks at the take and ${got.held} of 300 while it was led and worked; the shop heard: ${got.heard.join(", ") || "nothing"}`,
+    ).toBe(true);
   });
 });
 
