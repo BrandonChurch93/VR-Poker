@@ -108,4 +108,32 @@ changed on its way to the page, no file of the game is touched, every other view
 two draws without it 0 px). `q8d.sh` (with `vface2.sh`, `relq8b.sh`) is Vince's bar 1 with the flag: the flag's own
 check, the shell probe, three draws.
 
+T12 on film (`q18b.sh`): the two floors, the window and `tgap.py` hold on all four rows, the hollow reads 10.4 to 11.8
+(the bar is 12 to 15). T13 gives film its own hollow floor and a flatter tongue (`q20.sh`): the hollow reads 12.1 and
+12.5 in the laugh and the front laugh's top third stands +19.6 over the dark (the floor is +20). `tpair.py` lays the
+standing tongue against a trial in eight pairs, the lot drawn for each pair. `ttop.py` reads the tongue's top edge on
+the mask (B2215 (2), the level top): the longest run of columns within 3 px and the middle's dip; P9 reads 97 to 99
+columns of 165 to 169 from the front, T12 110 of 147 on film at the widest speech with a dip of +1.0 px: the groove
+stopped at z -48 and the outline is the far rings'. `tongueGroove` takes `dome` and `width` (off unless named); T14
+runs the groove to the last ring, 2.2 mm deep, with a dome of 2 mm (`q22.sh`, rough first).
+Vince: WS5 and WS6 read 215, 390, 421, 300 and 249, 343, 372, 338. `q21.sh` is a measure and not a row: the same
+frames of WS4 with the lamp's shadow map off (the scratch tree reads `?noshadow`; without it it draws as before).
+`q21.sh`'s measure is void: its four frames came out byte for byte the frames of WS4 (the same sha256), so the query
+changed nothing in what was drawn; why is not known.
+
+T14 on rough (`q22.sh`): the top's longest level run reads 61 of 115 columns from the front and 58 of 70 from the seat
+at the widest speech, but the whole top went down behind the lower row: 707 px of tongue from the front where T12
+shows 1,362, and 15 px in the laugh where T12 shows 333. Not taken. `tongueGroove` takes `rise` (mm): the ring's upper
+points lifted by rise times (1 - the square of their share of the half width), the sides left where they are; T15 is
+T13 with the groove 2.0 mm deep to the last ring and a rise of 3.0 mm (`q23b.sh`, rough first, with the byte check of
+the two fits that name none of `width`, `dome`, `rise`: Vince's WN and Sal's T12 on rough).
+
+Vince, bar 1 (`q8e.sh`, with `vface2.sh` and `probesum.py`): `proof.mjs --noChain` hides the lamp's pull chain before
+the views named `face*` and shows it before every other view of the same run. Its check (`q8d.sh`, step 0): the still
+of faceLeft34 drawn with the per-view flag against q17's still drawn with the chain taken out for the whole run
+(`chainon`, the flag on): 0 px differ; the seat against q17's still without the flag (`chainoff1`): 0 px differ.
+`q8d.sh` was stopped by its builder at its first probe run on a misreading of those two names and started again as
+`q8e.sh` from the probes. WS7 is a measure for C5.05's row and is named to no merge: WS4 with the hollow's own colours
+times 3.2 (WS4: 1.6).
+
 The paths inside these tools (/tmp/mi, /tmp/vin33, /tmp/wt26, /tmp/wtg30) are the trial machine's; they are kept as run.

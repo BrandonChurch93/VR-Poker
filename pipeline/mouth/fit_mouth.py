@@ -623,9 +623,19 @@ def main():
             if abs(V[q_top, 0]) > 1e-6:
                 continue
             q_g_ = float(np.clip(min(q_z_hi + 6.0 - q_zr, q_zr - (q_z_lo - 6.0)) / 6.0, 0.0, 1.0))
-            if q_g_ > 0:
+            if q_g_ > 0 and ("width" in tgr or "dome" in tgr or "rise" in tgr):
+                # `width` (a share of the ring's half width): the groove is a bell over the ring's upper points and not the middle point alone;
+                # `dome` (mm): the ring's upper points fall toward the sides by dome times the square of their share of the half width, so that
+                # the top's outline is an arch and not a level line (B2215 (2), read by trials/ttop.py). Off unless named.
+                # `rise` (mm): the arch the other way about, the upper points lifted by rise times (1 - that square): the sides stay and the
+                # middle stands up (T14's dome let the whole top down behind the lower row: 707 px of tongue where T12 showed 1,362).
+                q_half = float(np.abs(V[q_ring, 0]).max()); q_up = q_ring[V[q_ring, 1] >= np.median(V[q_ring, 1])]
+                q_u = np.abs(V[q_up, 0]) / max(q_half, 1e-9); q_bell = np.exp(-(q_u / float(tgr.get("width", 1e-6))) ** 2)
+                V[q_up, 1] -= (float(tgr["mm"]) * q_bell + float(tgr.get("dome", 0.0)) * q_u ** 2 - float(tgr.get("rise", 0.0)) * (1.0 - q_u ** 2)) * q_g_; groove_share[q_up] = q_g_ * q_bell
+                q_said_g.append({"z": round(float(q_zr), 1), "share": round(q_g_, 3), "upperPoints": int(len(q_up)), "halfWidthMm": round(q_half, 1)})
+            elif q_g_ > 0:
                 V[q_top, 1] -= float(tgr["mm"]) * q_g_; groove_share[q_top] = q_g_; q_said_g.append({"z": round(float(q_zr), 1), "share": round(q_g_, 3)})
-        report["tongueGroove"] = {**{k: tgr[k] for k in ("mm", "fromZ", "toZ", "gain") if k in tgr}, "pointsLowered": q_said_g}
+        report["tongueGroove"] = {**{k: tgr[k] for k in ("mm", "fromZ", "toZ", "gain", "width", "dome", "rise") if k in tgr}, "pointsLowered": q_said_g}
     # A body whose neck runs up inside the head (neck_front.py reads where) is drawn there, lit, behind the teeth of
     # the open mouth, unless the hollow closes in front of it. `neck.frontMm` is the neck's front in the head's frame
     # at steps to the side ([|x|, z] in mm). The arches are first drawn in a little from `archFrom` (the piece's own
