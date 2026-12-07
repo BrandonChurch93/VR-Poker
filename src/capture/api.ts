@@ -31,6 +31,21 @@ import { eyesFovDegrees, gameViews, type ViewNumbers } from "./views";
 import { allPresetNames, defaultGamePreset, defaultPreset, gamePresets, isGamePreset, presets } from "./presets";
 import { parseTake, sha256Hex, takeText, type HandMove, type Take, type TakeInputs, type Vec3 } from "./take";
 import { isWorldTake, makeWorldTake, parseWorldTake, startNight, worldAt, worldTakeText, wristsBeforeAt, type StartedNight, type TakeOptions, type WorldTake } from "./worldtake";
+import { captionsForView } from "../ui/system";
+import type { SeatView } from "../ui/placer";
+
+const cameraSeatView = (camera: THREE.PerspectiveCamera): SeatView => {
+  camera.updateMatrixWorld(true);
+  const q = camera.quaternion;
+  const fovYDegrees = camera.fov;
+  const fovXDegrees = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(fovYDegrees) / 2) * camera.aspect));
+  return {
+    eye: [camera.position.x, camera.position.y, camera.position.z],
+    q: [q.x, q.y, q.z, q.w],
+    fovYDegrees,
+    fovXDegrees,
+  };
+};
 
 export type { Mode };
 /** The modes of kit/05. `probe` and `face` are stubs in Phase 2: they say so and show the game. */
@@ -298,10 +313,16 @@ export const createStage = (o: StageOptions) => {
     const world = game.world;
     const named: ViewNumbers | null = free ? { from: free.place, aim: free.aim, up: [0, 1, 0], fovDegrees: free.fieldOfView } : viewName && g.views[viewName] ? g.views[viewName] : null;
     g.aim(named, world, width / height);
+    // B2099 (2): When drawing from a camera other than the player's eyes, place captions against the drawn camera
+    // without mutating `world.ui.captions`; live play and the eyes view (`named === null`) stay untouched to the bit.
+    const drawWorld: World =
+      named && captions && world.ui.captionsOn && world.ui.captions.length > 0
+        ? { ...world, ui: { ...world.ui, captions: captionsForView(world, cameraSeatView(g.camera), config) } }
+        : world;
     const samples = tier === "rough" ? 1 : config.tiers[tier].samples;
     const msaaSamples = tier === "rough" ? config.tiers.rough.samples : 0;
     const info = { tick: world.tick, shutter: 0, next: game.next, frame: game.frame, seed: world.seed, tier, diagnostic, captions };
-    g.draw(world, { ...info, wristsBefore: game.wristsBefore });
+    g.draw(drawWorld, { ...info, wristsBefore: game.wristsBefore });
     // The plates of the page's words this frame is drawn with, read from the scene (info().plates; B1730 (1)).
     platesDrawn = platesIn(g.scene);
     let unpaint = g.paint(diagnostic);
@@ -320,7 +341,7 @@ export const createStage = (o: StageOptions) => {
         samples > 1
           ? ({ shutter }) => {
               unpaint();
-              g.draw(world, { ...info, shutter, wristsBefore: game.wristsBefore });
+              g.draw(drawWorld, { ...info, shutter, wristsBefore: game.wristsBefore });
               unpaint = g.paint(diagnostic);
             }
           : undefined,

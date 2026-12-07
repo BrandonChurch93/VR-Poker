@@ -4,7 +4,11 @@ import { startNight } from "../src/capture/worldtake";
 import { gameViews } from "../src/capture/views";
 import { config } from "../src/core/config";
 import { readTheList } from "../src/sound/testing/listread";
-import { eyesView, type SeatView } from "../src/ui/placer";
+import { boxOfPlacement, eyesView, overlaps, rectOfBox, type SeatView } from "../src/ui/placer";
+import { captionsForView, faceBox, playerCardsBox, trialEPlayerObstacles } from "../src/ui/system";
+import type { World } from "../src/core/world";
+
+const MEN = ["Sal", "Vince", "Donnie"] as const;
 
 function roomV1View(aspect = config.formats.preview.width / config.formats.preview.height): SeatView {
   const v1 = gameViews["room.v1"];
@@ -32,7 +36,6 @@ function wordsBoxCutByEdge(
   const right = new THREE.Vector3(1, 0, 0).applyQuaternion(q);
   const up = new THREE.Vector3(0, 1, 0).applyQuaternion(q);
   const center = new THREE.Vector3(...place.p);
-  // Inset slightly for the words' box inside the plate margin (8% X, 14% Y).
   const hw = (place.widthM / 2) * (1 - 2 * 0.08);
   const hh = (place.heightM / 2) * (1 - 2 * 0.14);
   for (const sx of [-1, 1]) {
@@ -46,30 +49,75 @@ function wordsBoxCutByEdge(
   return false;
 }
 
+function playerHandBoxesOf(world: Readonly<World>) {
+  const { cardsHandObstacles, reachObstacles, restObstacles } = trialEPlayerObstacles(world, config);
+  const out = [...cardsHandObstacles, ...reachObstacles, ...restObstacles];
+  const cards = playerCardsBox(world);
+  if (cards) out.push(cards);
+  return out;
+}
+
 describe("B2099 (3): caption plates stay inside the drawn camera view edge", () => {
   beforeAll(async () => {
     await readTheList();
   }, 30000);
 
-  it("row 1: hand.whole (seeds 1987 and 2) drawn from room.v1 has 0 frames with a caption words box cut by the view edge", () => {
+  it("row 1: hand.whole (seeds 1987 and 2) drawn from room.v1 has 0 frames cut by view edge and clears speaker head and player hands", () => {
     const v1 = roomV1View();
-    const counts: Record<number, { capFrames: number; cutFrames: number }> = {};
     for (const seed of [1987, 2]) {
       const { engine } = startNight({ preset: "hand.whole", seed, captions: true, autoplay: true, mode: "capture" });
       let capFrames = 0;
       let cutFrames = 0;
+      let headOverlaps = 0;
+      let handOverlaps = 0;
+      let firstHeadFrame = -1;
+      let firstHandFrame = -1;
       for (let f = 0; f < 6840 && !engine.world.game.over; f++) {
-        const caps = engine.world.ui.captions;
-        if (caps.length > 0) {
+        const w = engine.world;
+        const origCaps = w.ui.captions;
+        if (origCaps.length > 0) {
           capFrames++;
-          if (caps.some((c) => c.place && wordsBoxCutByEdge(v1, c.place))) cutFrames++;
+          // Verify null view returns exact reference untouched (eyes/live invariance).
+          expect(captionsForView(w, null, config)).toBe(origCaps);
+          const beforeJson = JSON.stringify(origCaps);
+          const drawnCaps = captionsForView(w, v1, config);
+          // Verify world.ui.captions is not mutated by drawing from room.v1.
+          expect(JSON.stringify(w.ui.captions)).toBe(beforeJson);
+
+          let frameCut = false;
+          let frameHead = false;
+          let frameHand = false;
+          const handBoxes = playerHandBoxesOf(w);
+          for (const c of drawnCaps) {
+            if (!c.place) continue;
+            if (wordsBoxCutByEdge(v1, c.place)) frameCut = true;
+            const pr = rectOfBox(v1, boxOfPlacement(c.place));
+            if (!pr) continue;
+            for (const m of MEN) {
+              const hr = rectOfBox(v1, faceBox(w, m, config));
+              if (hr && overlaps(pr, hr)) frameHead = true;
+            }
+            for (const hb of handBoxes) {
+              const hbr = rectOfBox(v1, hb);
+              if (hbr && overlaps(pr, hbr)) frameHand = true;
+            }
+          }
+          if (frameCut) cutFrames++;
+          if (frameHead) {
+            headOverlaps++;
+            if (firstHeadFrame < 0) firstHeadFrame = f;
+          }
+          if (frameHand) {
+            handOverlaps++;
+            if (firstHandFrame < 0) firstHandFrame = f;
+          }
         }
         engine.step(1);
       }
-      counts[seed] = { capFrames, cutFrames };
+      expect(cutFrames, `hand.whole s${seed} room.v1 cut: ${cutFrames}/${capFrames}`).toBe(0);
+      expect(headOverlaps, `hand.whole s${seed} room.v1 speaker head overlap: ${headOverlaps}/${capFrames} (first f=${firstHeadFrame})`).toBe(0);
+      expect(handOverlaps, `hand.whole s${seed} room.v1 player hands/cards overlap: ${handOverlaps}/${capFrames} (first f=${firstHandFrame})`).toBe(0);
     }
-    expect(counts[1987].cutFrames, `hand.whole s1987 room.v1: ${counts[1987].cutFrames}/${counts[1987].capFrames}`).toBe(0);
-    expect(counts[2].cutFrames, `hand.whole s2 room.v1: ${counts[2].cutFrames}/${counts[2].capFrames}`).toBe(0);
   }, 60000);
 
   it("row 2: eyes view over hand.whole and night.first (seeds 2 and 1987) has 0 frames with a caption words box cut by the view edge", () => {

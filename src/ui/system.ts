@@ -17,7 +17,7 @@ import { KINDS } from "../scenes/table/kinds";
 import { captionParts, type CaptionPart } from "../talk/captions";
 import { LINE } from "../talk/data";
 import { captionSize, handNameSize } from "./cards";
-import { boxOfPlacement, eyesView, eyesViewInto, overlaps, placeCaption, rectOfBox, rectOfPlacement, stillGood, stillInView, turn, turnedTo, warmupPlacer, type Box, type Placement, type PlacerInput } from "./placer";
+import { boxOfPlacement, eyesView, eyesViewInto, overlaps, placeCaption, rectOfBox, rectOfPlacement, stillGood, stillInView, turn, turnedTo, warmupPlacer, type Box, type Placement, type PlacerInput, type SeatView } from "./placer";
 import { ui } from "./tuning";
 
 export const PRESS_HELP = "watch.help";
@@ -1692,6 +1692,50 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
   } else {
     (u as { refusalPlace?: Placement | null }).refusalPlace = null;
   }
+};
+
+/**
+ * B2099 (2): Re-places the world's active captions against a non-eyes drawn camera view
+ * (e.g. room.v1 for film capture) without mutating `world.ui.captions`.
+ * When `view` is null (the player's eyes / live play), returns `world.ui.captions` untouched.
+ */
+export const captionsForView = (
+  world: Readonly<World>,
+  view: SeatView | null,
+  c: ShowcaseConfig,
+): Caption[] => {
+  const existing = world.ui.captions;
+  if (!view || !world.ui.captionsOn || existing.length === 0 || !world.men) return existing;
+  const cache = uiCacheOf(world);
+  const { faces, obstacles } = menFacesAndObstacles(world, c, undefined, cache);
+  const cards = playerCardsBox(world);
+  const { cardsHandObstacles, reachObstacles, restObstacles } = trialEPlayerObstacles(world, c);
+  const taken: Box[] = [];
+  const out: Caption[] = [];
+  for (const cap of existing) {
+    const sz = captionSize(cap.text.split("\n"), c);
+    const placed = placeCaption(
+      {
+        view,
+        speaker: faces[MEN.indexOf(cap.speaker)],
+        faces,
+        cardsHandObstacles,
+        reachObstacles: restObstacles.length > 0 ? [...reachObstacles, ...restObstacles] : reachObstacles,
+        obstacles,
+        tableObstacles: [],
+        softObstacles: [],
+        cards,
+        taken: taken.length > 0 ? taken : undefined,
+        textScale: TRIAL_E_TEXT_SCALE,
+        widthCaps: sz.widthCaps,
+        heightCaps: sz.heightCaps,
+      },
+      c,
+    );
+    taken.push(boxOfPlacement(placed));
+    out.push({ ...cap, place: { ...placed, sinceTick: cap.place?.sinceTick ?? world.tick } });
+  }
+  return out;
 };
 
 // The drawing, in a browser only: the file with three.js in it is loaded by build and by nothing else.
