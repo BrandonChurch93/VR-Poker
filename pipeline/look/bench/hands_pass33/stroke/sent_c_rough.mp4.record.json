@@ -1,0 +1,83 @@
+{
+ "made": "Dec 6, 2026, 5:49 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "31a6e419145216b982c944a7c623a9f11877ced2",
+ "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+ "lookSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "what": "live play, ?handsBound=1: a thing of his own taken, held over a place of the far felt, the button let up; one clip from the eyes, a frame every 2 tick(s), 20 ticks before the button up to 120 after",
+ "tier": "rough",
+ "preset": "hand.before-draw",
+ "format": "1280x720, 30 frames a second, h264",
+ "reading": {
+  "seed": 1987,
+  "thing": "stack.You.0",
+  "kind": "stack",
+  "layAt": [
+   -0.3225622037071735,
+   0.743,
+   0.30038693319447335
+  ],
+  "hand": "left",
+  "place": [
+   0,
+   0.74,
+   -0.3
+  ],
+  "pointer": [
+   0,
+   -0.27428348299655275
+  ],
+  "settledAfter": [
+   61,
+   61,
+   81,
+   61
+  ],
+  "ticksBeforeTheButtonUp": 20,
+  "ticksAfter": 120,
+  "ticksAFrame": 2,
+  "frames": 71,
+  "framesASecond": 30,
+  "letGoTicksAfterTheButtonUp": 5,
+  "wristStepsMmFromTheButtonUpToTheLetGo": [
+   33.33,
+   33.33,
+   33.33,
+   33.33,
+   33.33,
+   16.48
+  ],
+  "placesNamedInTheHandsSlice": [
+   {
+    "after": 5,
+    "id": "stack.You.0",
+    "at": [
+     -2.8309925736991204e-08,
+     -0.3000000176893713
+    ],
+    "tick": 4680
+   }
+  ],
+  "firstTickLyingStillToTheEnd": 19,
+  "stillMovingAtTheLastFrame": false,
+  "thingAtTheLastFrame": [
+   -0.019708550278402702,
+   0.743,
+   -0.1585223537101395
+  ],
+  "whereAtTheLastFrame": "table",
+  "fromThePlaceAcrossTheFeltMm": 142.84380054379398
+ },
+ "tree": "340be05a24a79bdfe8d1c5c4b802e4e683ffa6fe",
+ "commitIs": "a scratch merge, never pushed: the table's 5ab4917a73474857f19127184733ffaf65d1e2b0 + the hands' 163208bc573de9a187b0b047264758193ea7d873 + one commit of one line, a stand-in `export const LET_GO_TAKES_PLACE = true` at the end of src/scenes/table/index.ts. The table in this tree does not read the place the hand names: the thing flies on at the hand's speed as it does today.",
+ "tool": "pipeline/look/bench/hands_tools/stroke_clip.mjs (as of 163208bc)"
+}

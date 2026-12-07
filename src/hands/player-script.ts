@@ -16,7 +16,8 @@ import type { TableView } from "../game/events";
 import type { PlayerInput, Step } from "../game/game";
 import { gameNumbers, ticksOf } from "../game/numbers";
 import { madeUpNightPlayer } from "../game/player";
-import type { TablePort } from "./port";
+import { rot } from "./math";
+import type { TablePort, ThingShape } from "./port";
 import { scriptedHands, type ScriptedHands, type ScriptedOptions, type ScriptStep } from "./sources/scripted";
 
 export const FAN = "fan.You";
@@ -31,8 +32,12 @@ export interface PlayerHands extends ScriptedHands {
   notScripted: string[];
 }
 
-/** The lines that make one move with the hands, from where the things are now. Null: no script for it. */
-export const scriptFor = (c: ShowcaseConfig, port: TablePort, world: Readonly<World>, input: PlayerInput, fanInRight: boolean): ScriptStep[] | null => {
+/**
+ * The lines that make one move with the hands, from where the things are now. Null: no script for it.
+ * `laid`: the ids of the stacks his hands have been sent past his line in this hand, kept by the caller and added
+ * to here (see WHOSE PILE below). Left out: any lying stack named stack.You.* inside the ring is taken as his.
+ */
+export const scriptFor = (c: ShowcaseConfig, port: TablePort, world: Readonly<World>, input: PlayerInput, fanInRight: boolean, laid?: string[]): ScriptStep[] | null => {
   const layout = port.layout(world);
   const all = port.playerCards(world);
   // New cards dealt to his row while his hand holds the rest: the fan goes down on the row and all of it is taken up again.
@@ -48,20 +53,36 @@ export const scriptFor = (c: ShowcaseConfig, port: TablePort, world: Readonly<Wo
       : fanInRight || !port.shape(world, FAN)
         ? []
         : [{ do: "take", hand: "right", thing: FAN }, { do: "look", hand: "right" }];
-  // free spots past the line, on the player's side of the centre
-  const taken = port
-    .playerMoney(world)
-    .filter((m) => m.pastLine)
-    .map((m) => [m.p[0], m.p[2]] as [number, number]);
-  const spot = (): [number, number] => {
-    for (const z of [0.09, 0.045, 0, -0.045])
-      for (const x of [0, -0.05, 0.05, -0.1, 0.1]) {
-        if (Math.hypot(x, z) > layout.lineRadius - 0.035) continue;
-        if (taken.some((t) => Math.hypot(t[0] - x, t[1] - z) < 0.045)) continue;
-        taken.push([x, z]);
-        return [x, z];
-      }
-    return [0, 0.02];
+  // WHERE HIS BET IS LAID PAST HIS LINE: ONE PILE, LAID ON PURPOSE (the lead's B1776, 3, Dec 6, 2026: "no stack of a
+  // bet ends resting on another unless it is laid as a pile on purpose ... the spots spaced by the stack's own
+  // rectangle"). Before this the spots stood 45 to 50 mm apart, (0, 0.09) first, for stacks 134 by 63 mm.
+  // MEASURED, hand.whole: a stack at (0, 0.09) lies 24 mm over the ranking card's near edge (z 0.0973), and on a
+  // merge with the table's 0f884438 the stacks laid at (0, 0.09), (-0.05, 0.09) and (0.05, 0.09) ended at
+  // (0, 0.079), (-0.050, 0.053) and (0.056, 0.077), the second one stack's height up on the first. Spaced by the
+  // rectangle as it may be turned, four spots at most fit inside the ring his line's rule gives (the middle
+  // within lineRadius less 35 mm of the centre), and the other men's money lies there too. So his bet is one
+  // pile: where a stack of his lies past his line, the next is laid on it where it stands (the put's `on`);
+  // where none lies, at the place nearest BET_AT where the stack's own rectangle, turned each way of BET_TURNS
+  // about how the first stack lies, is BET_CLEAR_M from the outline of every thing on the table. Found once,
+  // when the bet is planned; no call of the table's is made for it.
+  // WHOSE PILE (the lead's B1806, 2, Dec 6, 2026: no man's stack into the player's pile). A stack's name outlives
+  // its owner: the pot goes to its winner and stack.You.12 is Sal's from then on, anted by the table into the heap
+  // at the centre. MEASURED, hand.whole seed 2, tick 7570: read by the name alone, his ante was laid at
+  // (0.005, -0.025) three levels up on Sal's ante, 63.0 mm into two more stacks of the heap. So his pile is the
+  // stacks his own hands were sent past his line in THIS hand (`laid`, the caller's), where they still lie.
+  const pastHisLine = port
+    .all(world)
+    .filter((o) => o.kind === "stack" && o.where === "table" && (laid ? laid.includes(o.id) : o.id.startsWith("stack.You.")) && Math.hypot(o.p[0], o.p[2]) < layout.lineRadius - BET_INSIDE_M + 1e-6)
+    // the top of the nearest pile to the bet's place
+    .sort((a, b) => Math.hypot(a.p[0] - BET_AT[0]!, a.p[2] - BET_AT[1]!) - Math.hypot(b.p[0] - BET_AT[0]!, b.p[2] - BET_AT[1]!) || b.p[1] - a.p[1]);
+  let pile: string | null = pastHisLine[0]?.id ?? null;
+  let place: [number, number] | null = pastHisLine[0] ? [pastHisLine[0].p[0], pastHisLine[0].p[2]] : null;
+  const spot = (id: string, but: ReadonlySet<string>): { at: [number, number]; on?: string } => {
+    place ??= betPlace(world, port, layout.lineRadius, but, port.shape(world, id));
+    const on = pile;
+    pile = id;
+    if (laid && !laid.includes(id)) laid.push(id);
+    return on ? { at: place, on } : { at: place };
   };
   switch (input.do) {
     case "push_stacks": {
@@ -84,15 +105,23 @@ export const scriptFor = (c: ShowcaseConfig, port: TablePort, world: Readonly<Wo
         if (cover) picks.push(cover.id);
       }
       const out: ScriptStep[] = [];
-      // More than one thing: a reach back to his pile for each would take longer than the commit time, and
-      // the first stack would be read as a bet of its own. So he gathers them first in one small pile just
-      // short of the line (nothing is counted there), then slides them over one after the other from there.
-      const gather: [number, number] = [-0.1, layout.lineRadius + 0.075];
-      const staged = picks.slice(0, -1);
-      for (const id of staged) out.push({ do: "take", hand: "left", thing: id }, { do: "put", hand: "left", at: gather });
-      if (picks.length > 0) out.push({ do: "take", hand: "left", thing: picks[picks.length - 1] }, { do: "put", hand: "left", at: spot() });
-      // the gathered pile, from its top down
-      for (const id of [...staged].reverse()) out.push({ do: "take", hand: "left", thing: id }, { do: "put", hand: "left", at: spot() });
+      // EACH STACK GOES FROM WHERE IT LIES STRAIGHT OVER HIS LINE; NOTHING IS GATHERED ON HIS SIDE FIRST (the lead's
+      // B1747, 2 and 3, Dec 6, 2026: "The hand gathers at a free place", "clear of the house card and of the fan's
+      // row by 3 mm or more with the widest stack's outline"). Before this he laid all but one in a small pile
+      // short of the line and slid them over from there. MEASURED, hand.whole, seeds 5 and 9: a stack is 134 by
+      // 63 mm from above (the port's flatHalf), the pile's place was searched with a circle of its smaller half
+      // and came out (-0.090, 0.340), where a stack lies 21.5 mm over the house card and 13.2 mm inside his own
+      // row of cards; on a merge with the table's 3b5b7123 (no thing ends on the house card) each stack laid
+      // there slid 22.2 to 24.7 mm after the let-go. Searched again with the stack's own rectangle, turned 5
+      // degrees either way of how each stack lies, wholly on the felt and 5 mm clear of every thing's outline, of
+      // his row and of his line: no place within 450 mm of the old one where the laying hand has the room the
+      // search asked before; without that room the nearest is 329 mm off on seed 5, at (0.215, 0.140), past the
+      // house card on the right, and 202 mm off on seed 9, at (-0.230, 0.080): no one set place, and none nearer
+      // the line than his own piles. THE REASON GIVEN FOR GATHERING DOES NOT HOLD: straight from his piles the
+      // game reads the bet whole (seed 5: one raise of 4 stacks, $40) and 337 ticks sooner (tick 6646 against
+      // 6983), with no line of the night started or dropped before the bet's end.
+      const all = new Set(picks);
+      for (const id of picks) out.push({ do: "take", hand: "left", thing: id }, { do: "put", hand: "left", ...spot(id, all) });
       return out.length ? [...(newOnes.length > 0 ? lookFirst : []), ...out, { do: "rest", hand: "left" }] : null;
     }
     case "knock":
@@ -121,6 +150,98 @@ export const scriptFor = (c: ShowcaseConfig, port: TablePort, world: Readonly<Wo
   }
 };
 
+/** His bet's place past his line (planStep, spot): where it is wanted, how far inside his line, how it is searched, metres. */
+const BET_AT = [0, 0.04];
+const BET_INSIDE_M = 0.035;
+const BET_STEP_M = 0.005;
+const BET_FAR_M = 0.12;
+const BET_CLEAR_M = 0.005;
+const BET_NEAR_M = 0.45;
+const BET_STACK_M = [0.067, 0.0315];
+const BET_TURNS = [-0.1745, 0, 0.1745, 0.3491];
+type Flat2 = [number, number];
+const cornersAt = (x: number, z: number, ax: readonly number[], az: readonly number[], half: readonly number[]): Flat2[] =>
+  ([[1, 1], [1, -1], [-1, -1], [-1, 1]] as Flat2[]).map(([a, b]): Flat2 => [x + a * half[0]! * ax[0]! + b * half[1]! * az[0]!, z + a * half[0]! * ax[2]! + b * half[1]! * az[2]!]);
+const segOff = (p: Flat2, a: Flat2, b: Flat2): number => {
+  const dx = b[0] - a[0];
+  const dz = b[1] - a[1];
+  const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / (dx * dx + dz * dz || 1)));
+  return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dz);
+};
+/** Whether the point lies in the convex outline. */
+const inOutline = (p: Flat2, P: Flat2[]): boolean => {
+  let side = 0;
+  for (let i = 0; i < P.length; i++) {
+    const a = P[i]!;
+    const b = P[(i + 1) % P.length]!;
+    const c = Math.sign((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]));
+    if (c === 0) continue;
+    if (side === 0) side = c;
+    else if (c !== side) return false;
+  }
+  return true;
+};
+/** How far apart two convex outlines are (0: they touch or one lies into the other). */
+const outlinesOff = (A: Flat2[], B: Flat2[]): number => {
+  if (A.some((p) => inOutline(p, B)) || B.some((p) => inOutline(p, A))) return 0;
+  const turn = (p: Flat2, q: Flat2, r: Flat2): number => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]));
+  let d = Infinity;
+  for (let i = 0; i < A.length; i++)
+    for (let j = 0; j < B.length; j++) {
+      const a0 = A[i]!;
+      const a1 = A[(i + 1) % A.length]!;
+      const b0 = B[j]!;
+      const b1 = B[(j + 1) % B.length]!;
+      // two sides that cross: the outlines lie into each other with no corner of one inside the other
+      if (turn(a0, a1, b0) !== turn(a0, a1, b1) && turn(b0, b1, a0) !== turn(b0, b1, a1)) return 0;
+      d = Math.min(d, segOff(a0, b0, b1), segOff(a1, b0, b1), segOff(b0, a0, a1), segOff(b1, a0, a1));
+    }
+  return d;
+};
+/** How far a round thing's circle is from a convex outline (0: it touches or lies into it). */
+const roundOff = (c: Flat2, r: number, P: Flat2[]): number => {
+  if (inOutline(c, P)) return 0;
+  let d = Infinity;
+  for (let i = 0; i < P.length; i++) d = Math.min(d, segOff(c, P[i]!, P[(i + 1) % P.length]!));
+  return Math.max(0, d - r);
+};
+const betPlace = (world: Readonly<World>, port: TablePort, lineRadius: number, but: ReadonlySet<string>, stack: ThingShape | null): [number, number] => {
+  // (only what lies within BET_NEAR_M of the centre can come near a place past his line)
+  const things = port.all(world).filter((o) => o.where === "table" && !but.has(o.id) && Math.hypot(o.p[0], o.p[2]) < BET_NEAR_M);
+  const outlines = things.filter((o) => o.flat).map((o) => cornersAt(o.p[0], o.p[2], rot(o.q, [1, 0, 0]), rot(o.q, [0, 0, 1]), [o.flatHalf?.[0] ?? o.radius, o.flatHalf?.[1] ?? o.halfLength ?? o.radius]));
+  const rounds = things.filter((o) => !o.flat);
+  const half = stack?.flatHalf ?? BET_STACK_M;
+  const lies = stack ? rot(stack.q, [1, 0, 0]) : [1, 0, 0];
+  const yaw = Math.atan2(-lies[2]!, lies[0]!);
+  const free = (x: number, z: number): boolean => {
+    if (Math.hypot(x, z) > lineRadius - BET_INSIDE_M) return false;
+    for (const d of BET_TURNS) {
+      const c = Math.cos(yaw + d);
+      const s = Math.sin(yaw + d);
+      const P = cornersAt(x, z, [c, 0, -s], [s, 0, c], half);
+      if (!outlines.every((O) => outlinesOff(P, O) >= BET_CLEAR_M)) return false;
+      if (!rounds.every((o) => roundOff([o.p[0], o.p[2]], o.radius, P) >= BET_CLEAR_M)) return false;
+    }
+    return true;
+  };
+  const wanted: [number, number] = [BET_AT[0]!, BET_AT[1]!];
+  if (free(wanted[0], wanted[1])) return wanted;
+  let best: [number, number] | null = null;
+  let bestD = Infinity;
+  const n = Math.round(BET_FAR_M / BET_STEP_M);
+  for (let i = -n; i <= n; i++)
+    for (let k = -n; k <= n; k++) {
+      const d = Math.hypot(i, k) * BET_STEP_M;
+      if (d > BET_FAR_M + 1e-9 || d >= bestD - 1e-9) continue;
+      const x = wanted[0] + i * BET_STEP_M;
+      const z = wanted[1] + k * BET_STEP_M;
+      if (!free(x, z)) continue;
+      best = [x, z];
+      bestD = d;
+    }
+  return best ?? wanted;
+};
+
 /** The made-up player's hands by the night's own random, so a test over a whole night can ask what line is in play. */
 const MADE = new WeakMap<object, ScriptedHands>();
 export const handsDoing = (random: Random): ReturnType<ScriptedHands["doing"]> => MADE.get(random)?.doing() ?? null;
@@ -133,7 +254,7 @@ export const playerHands = (c: ShowcaseConfig, port: TablePort, random: Random, 
   const commitTicks = ticksOf(n, n.commitSeconds);
   const plans: PlayerHands["plans"] = [];
   const notScripted: string[] = [];
-  let s = { tick: -1, step: -1, tries: 0, input: null as PlayerInput | "keep_keys" | null, startTick: 0, given: false, idleSince: -1, lookedHand: -1 };
+  let s = { tick: -1, step: -1, tries: 0, input: null as PlayerInput | "keep_keys" | null, startTick: 0, given: false, idleSince: -1, lookedHand: -1, pile: { hand: -1, ids: [] as string[] } };
 
   const think = (world: Readonly<World>, tick: number) => {
     const game = world.game;
@@ -163,7 +284,9 @@ export const playerHands = (c: ShowcaseConfig, port: TablePort, random: Random, 
     if (s.input === null || s.input === "keep_keys") return;
     if (!s.given) {
       if (tick < s.startTick || !inner.idle()) return;
-      const lines = scriptFor(c, port, world, s.input, inner.holding("right") === FAN);
+      // his pile is of one hand: a new hand starts with none
+      if (s.pile.hand !== view.handNumber) s.pile = { hand: view.handNumber, ids: [] };
+      const lines = scriptFor(c, port, world, s.input, inner.holding("right") === FAN, s.pile.ids);
       if (!lines) notScripted.push(`${tick}: ${JSON.stringify(s.input)}`);
       else {
         // he looks at his cards before his first move with them in front of him
@@ -204,7 +327,7 @@ export const playerHands = (c: ShowcaseConfig, port: TablePort, random: Random, 
     save: () => JSON.parse(JSON.stringify({ s, inner: inner.save() })),
     load(state: unknown) {
       const copy = JSON.parse(JSON.stringify(state)) as { s: typeof s; inner: unknown };
-      s = copy.s;
+      s = { ...copy.s, pile: copy.s.pile ?? { hand: -1, ids: [] } };
       inner.load(copy.inner);
     },
   };

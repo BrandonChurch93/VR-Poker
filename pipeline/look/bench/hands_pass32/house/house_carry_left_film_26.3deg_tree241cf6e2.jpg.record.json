@@ -1,0 +1,168 @@
+{
+  "made": "Dec 6, 2026, 4:09 PM MT",
+  "agent": "hands_unit_twentyfive",
+  "commit": "00897c5796068dfa22c6578aa23d37c33976a08c",
+  "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+  "lookSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "the hands' fixed test view house_carry_left",
+  "marks": null,
+  "tier": "film",
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "frame": 0,
+  "handsDir": "/tmp/wp/wt2/public/models/hands",
+  "smallShadows": true,
+  "sleeve": "as the shot says",
+  "view": "house_carry_left",
+  "page": "seat",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.8999999999999999
+    ],
+    "aim": [
+      -0.1653806912627197,
+      0.9061441891846059,
+      0.48456829515263666
+    ],
+    "fov": 26.27556255681157
+  },
+  "mmPerPx": null,
+  "note": "the left hand alone: the house card carried over the felt, from the player's eyes at 26.3 degrees upright (the seat's 70 degrees at 3x, ruling B1821, 2)",
+  "hands": [
+    {
+      "side": "left",
+      "wrist": {
+        "p": [
+          -0.17116872339007683,
+          0.8854969328671464,
+          0.554024680680922
+        ],
+        "q": [
+          0.07486497297878547,
+          -0.04144181493003907,
+          0.0031139770173491646,
+          0.9963273131573408
+        ]
+      },
+      "pinch": 0,
+      "curl": [
+        0.463,
+        0.124,
+        0.112,
+        0.125,
+        0.187
+      ],
+      "around": 0,
+      "grip": "house_card",
+      "gripName": "pinch",
+      "tipErrs": {
+        "thumb-tip": 0,
+        "index-finger-tip": 0,
+        "middle-finger-tip": 0,
+        "ring-finger-tip": 0,
+        "pinky-finger-tip": 0
+      },
+      "inside": [
+        {
+          "thing": "house_card",
+          "deepestMm": 0,
+          "pointsOver1mm": 0,
+          "pointsWithin20mm": 27285
+        }
+      ],
+      "joints": {
+        "wrist": [
+          -0.17117,
+          0.8855,
+          0.55402
+        ],
+        "thumb-tip": [
+          -0.13106,
+          0.8689,
+          0.46633
+        ],
+        "index-finger-tip": [
+          -0.12628,
+          0.88971,
+          0.42478
+        ],
+        "middle-finger-tip": [
+          -0.15027,
+          0.89054,
+          0.41161
+        ],
+        "ring-finger-tip": [
+          -0.17615,
+          0.8897,
+          0.42113
+        ],
+        "pinky-finger-tip": [
+          -0.20039,
+          0.88714,
+          0.44103
+        ],
+        "middle-finger-phalanx-proximal": [
+          -0.15629,
+          0.89626,
+          0.48383
+        ]
+      }
+    }
+  ],
+  "things": [
+    {
+      "kind": "house_card",
+      "shape": "box",
+      "size": [
+        0.19,
+        0.001,
+        0.125
+      ],
+      "pose": {
+        "p": [
+          -0.15999999999999998,
+          0.88,
+          0.42000000000000004
+        ],
+        "q": [
+          -0.04154799332789159,
+          -0.022618630470165896,
+          0.9988800111515367,
+          -0.0009408124072650698
+        ]
+      }
+    }
+  ],
+  "stats": {
+    "calls": 5617,
+    "triangles": 33198530,
+    "points": 0,
+    "lines": 0,
+    "samples": 16,
+    "geometries": 133,
+    "textures": 159,
+    "programs": 97,
+    "perSample": {
+      "calls": 350,
+      "triangles": 2074906
+    }
+  },
+  "seconds": 191.9,
+  "tablesOwnCards": null,
+  "kept_as": "JPEG at quality 90 (ruling B908, 3b): no number in this record is read from the picture's pixels",
+  "png_sha256": "ce6123992149867c2573cebcd09facfd40d811e36ea8c6a3d78c74d3f845a505",
+  "tree": "241cf6e2983525b8685902d1ed69e59e5a0e436f",
+  "lens_degrees_upright": 26.27556255681157,
+  "drawn_from": "scratch merge 00897c5796068dfa22c6578aa23d37c33976a08c (tree 241cf6e2983525b8685902d1ed69e59e5a0e436f), never pushed, nothing changed in it: the joiner's e5146c06 with 3b5b7123 back, the table's tip 03924e031c4ef1b0b4978e90d355e43588d649d6 and the hands' 05e6c457dc8dba3393d5fd61efb0366dec7ca536 merged; it holds the heads' 3868d8ba8923698fc8ce122e179cd03dc7731033 (git merge-base --is-ancestor). Rulings B1732 (5), B1849 (6), B1865 (5)."
+}

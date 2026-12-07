@@ -107,7 +107,7 @@ const topChipStackId = (world: Readonly<World>): string =>
   [...tablePort.playerMoney(world)].sort((a, b) => b.p[1] - a.p[1])[0]!.id;
 
 /** Where the loose card of the first row is laid: on the felt, on no other thing. */
-const LOOSE_AT: [number, number] = [-0.085, 0.31];
+const LOOSE_AT: [number, number] = [0.21, 0.14];
 
 describe("Simultaneous same-prop contention", () => {
   it("grants at most one owner when both hands pinch the exact same chip stack, fan, house card, or loose card on the same tick", () => {
@@ -136,9 +136,14 @@ describe("Simultaneous same-prop contention", () => {
         // Place one player card loose on the felt at a clear spot in front of the player. (The spot was (0.02, 0.30),
         // which lies on the house card, 0.19 by 0.125 m at (0.055, 0.290). MEASURED on the table's 3b5b7123, by which
         // no thing ends on the house card: the card slid off it at 0.3 m/s, 82.5 mm in the 18 ticks before the
-        // pinch, the left hand closed on the house card and the right on nothing. LOOSE_AT is clear of the house
-        // card by 13 mm, of the ashtray by 15 mm, of his row by 19 mm and of his roll by 28 mm, and the row below
-        // reads that the card has not moved when the hands close.)
+        // pinch, the left hand closed on the house card and the right on nothing. The spot was then (-0.085, 0.31),
+        // 13 mm clear of the house card where it lay. The table's 0e33b7f5 lays the house card at (0.010, 0.29),
+        // 45 mm left (the lead's B1749, 1: "the card moves, the hands' rest does not"; B1768, 4). MEASURED on a
+        // merge with it: (-0.085, 0.31) is 31.7 mm inside the card's new outline and the loose card lay 34.75 mm
+        // from where it was laid when the hands closed. Between the card's new left edge (-0.085) and his roll
+        // (its right edge -0.145) a card 63.5 mm wide has no room. LOOSE_AT is the place clearest of every thing
+        // with the house card at EITHER place, on a 5 mm grid: 39.2 mm (the nearest a die), the square about each
+        // round thing read. The row below reads that the card has not moved when the hands close.)
         const card = engine.world.things.list.find((t) => t.kind === "card" && t.data.seat === "You")!;
         card.data.spot = "loose";
         card.heldBy = null;
