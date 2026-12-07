@@ -22,13 +22,20 @@ What it does not say: how the eye looks, or how the ring reads at the table's ow
 """
 import argparse, hashlib, json, os
 import numpy as np
+def magenta(R, G, B, iris):
+    """The px of a pupil marked magenta (pupil_mark.py mark --pupil magenta): R over 40, R and B each over twice G, B over a third of R and
+    under one and a half times R, and joined through such px and the iris's px to a px of the iris's mark (the page holds other px of
+    such colours away from the eyes; under a lid the mark is drawn dim and its B falls under 40 before its R does)."""
+    from scipy import ndimage
+    m = (R > 40) & (R > 2 * G) & (B > 2 * G) & (3 * B > R) & (3 * R > 2 * B); lab, _ = ndimage.label(m | iris, structure=np.ones((3, 3))); keep = np.unique(lab[iris])
+    return m & np.isin(lab, keep[keep > 0])
 from PIL import Image
 ap = argparse.ArgumentParser()
 for k in ('tier', 'named', 'marked', 'mark-report', 'out'): ap.add_argument('--' + k, required=True)
 a = ap.parse_args(); sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 rec = lambda p: json.load(open(p + '.record.json')); rn, rm = rec(a.named), rec(a.marked); M = json.load(open(a.mark_report)); assert rn['head']['sha256'] == M['readSha256'] and rm['head']['sha256'] == M['sha256'], 'the stills are not of the head file and its marked copy'; assert rn['camera'] == rm['camera'] and abs(rn['camera']['fovDeg'] - 26.3) < 1e-6 and rn['checkout']['filesThatDifferFromTheCommit'] == 0 and rm['checkout']['filesThatDifferFromTheCommit'] == 0
 N = np.asarray(Image.open(a.named).convert('RGB')).astype(np.float64); K = np.asarray(Image.open(a.marked).convert('RGB')).astype(np.float64); assert N.shape == K.shape
-lum = N @ np.array([0.2126, 0.7152, 0.0722]); R, G, B = K[..., 0], K[..., 1], K[..., 2]; green = (G > 40) & (G > 2 * R) & (G > 2 * B); blue = (B > 40) & (B > 2 * R) & (B > 2 * G)
+lum = N @ np.array([0.2126, 0.7152, 0.0722]); R, G, B = K[..., 0], K[..., 1], K[..., 2]; blue = (B > 40) & (B > 2 * R) & (B > 2 * G); green = ((G > 40) & (G > 2 * R) & (G > 2 * B)) | magenta(R, G, B, blue)
 xs = np.nonzero(green.any(0))[0]; gaps = np.diff(xs); cut = xs[int(np.argmax(gaps))] + gaps.max() // 2; Y, X = np.mgrid[0:N.shape[0], 0:N.shape[1]]; eyes = []
 for i, side in enumerate((X <= cut, X > cut)):
     g = green & side; n = int(g.sum()); cy, cx = float(Y[g].mean()), float(X[g].mean()); rp = float(np.sqrt(n / np.pi)); dx, dy = X - cx, Y - cy; d = np.hypot(dx, dy)

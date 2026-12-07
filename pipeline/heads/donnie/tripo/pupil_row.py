@@ -19,12 +19,19 @@ file's own. What it does not say: how the eye looks.
 """
 import argparse, json, subprocess, sys, os, hashlib
 import numpy as np
+def magenta(R, G, B, iris):
+    """The px of a pupil marked magenta (pupil_mark.py mark --pupil magenta): R over 40, R and B each over twice G, B over a third of R and
+    under one and a half times R, and joined through such px and the iris's px to a px of the iris's mark (the page holds other px of
+    such colours away from the eyes; under a lid the mark is drawn dim and its B falls under 40 before its R does)."""
+    from scipy import ndimage
+    m = (R > 40) & (R > 2 * G) & (B > 2 * G) & (3 * B > R) & (3 * R > 2 * B); lab, _ = ndimage.label(m | iris, structure=np.ones((3, 3))); keep = np.unique(lab[iris])
+    return m & np.isin(lab, keep[keep > 0])
 from PIL import Image
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 
 def eyes_of(still):
     c = np.asarray(Image.open(still).convert('RGB'), float); R, G, B = c[..., 0], c[..., 1], c[..., 2]
-    pup = (G > 40) & (G > 2 * R) & (G > 2 * B); iri = (B > 40) & (B > 2 * R) & (B > 2 * G); cols = np.where((pup | iri).any(0))[0]; out = []
+    iri = (B > 40) & (B > 2 * R) & (B > 2 * G); pup = ((G > 40) & (G > 2 * R) & (G > 2 * B)) | magenta(R, G, B, iri); cols = np.where((pup | iri).any(0))[0]; out = []
     if not len(cols): return out
     gaps = np.diff(cols); cut = int(cols[int(np.argmax(gaps))]) + 1 if len(gaps) and gaps.max() > 8 else None
     for (s, e) in ([(0, cut), (cut, c.shape[1])] if cut else [(0, c.shape[1])]):
