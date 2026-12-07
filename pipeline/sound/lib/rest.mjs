@@ -57,6 +57,31 @@ export const REST9 = {
     order: ["rest.G5.m01", "rest.G4.m11", "H1.04", "C5.06", "H1.10", "G3.08", "G3.14", "G2.03", "G3.13", "G2.01", "G1.01", "H1.06", "G1.03", "G4.03", "G5.11", "G4.21", "G5.10", "H1.17", "B9.09", "C9.03", "G5.09", "G2.02", "G5.16", "C11.13", "D3.23"],
     notBought: { planned: 439, keys: ["D3.24", "G3.04", "C6.09", "H2.04", "C1.03", "H2.05", "H2.07", "H2.08", "H2.01", "H2.06", "G5.15", "H2.02", "H2.03", "rest.D1.m15"] },
   },
+  // The lead's ruling B2638, Dec 7, 2026, 10:25 AM MT: "BRANDON'S WORD, 10:21 AM MST, Dec 7, verbatim: \"I also think
+  // you're OK to finish generating the rest of the audio.\" The lead reads it as the second choice of the question of
+  // 7:17 AM: the ElevenLabs budget is 26,400 from now (25,000 and the raise of 1,400) ... (2) Buy one take of each of
+  // the 23 rows that have no voice file (your table of 7:13 AM: 20 units, 681 credits), in this order: the two units
+  // not met (G5.01 with G5.02; C5.06), the four never reached (G2.02, G5.16, C11.13, D3.23), then ranks 26 to 39.
+  // H1.10 stays held out (B2359 (2)). (3) The voice model and every setting as for the rows already bought: V4,
+  // Brandon's word. No setting is lowered to save credits ... (4) Each take goes through your machine checks as
+  // before. A unit that misses may be bought again, at most two more takes of that unit; after that it comes to me
+  // with its numbers. (5) The hard stop: no call that would carry the meter past 26,400. If the plan cannot end
+  // under it, stop before that call and mail me; I ask Brandon." `groups`: his three groups, each a list of the
+  // plan's units in his order. `more`: the takes a unit may have after its one take of this ruling. A call of it is
+  // asked for with `scene --rest <unit> --b2638`, a take again with `--more "<the check missed>"` beside it. No
+  // setting is sent. The tool's own cap (`elevenlabs.cap` of config/showcase.json, not the sound's file) stands
+  // beside this stop and is not read here.
+  b2638: {
+    rule: "the lead's ruling B2638, Dec 7, 2026, 10:25 AM MT, on Brandon's word of 10:21 AM MST",
+    tag: "B2638",
+    budget: 26400,
+    more: 2,
+    groups: [
+      ["rest.G5.m01", "C5.06"],
+      ["G2.02", "G5.16", "C11.13", "D3.23"],
+      ["D3.24", "G3.04", "C6.09", "H2.04", "C1.03", "H2.05", "H2.07", "H2.08", "H2.01", "H2.06", "G5.15", "H2.02", "H2.03", "rest.D1.m15"],
+    ],
+  },
   // The kit's remake, bought right after the miss (B827 (2); kit/11-TALK.md, section 7: "at once, once, logged with
   // the reason ... A line voiced alone is remade alone"; a scene is its whole call again). `owed`: the remake the lead
   // names as owed. `afterRows`: the ledger held 607 rows when B827 came; a unit whose first take is a later row has
@@ -185,6 +210,19 @@ export const ownGateDue = ({ unpushed, stopping = false, every = OWN_GATE.every 
 
 /** The parts of the script whose rows are the shop's: none of them is bought unless its id is on the lead's list. */
 export const SHOP_PARTS = ["G", "H"];
+
+/**
+ * The takes a unit of this job may come to have, in the order they are bought: the file each is kept under and
+ * the words its ledger row begins with (or, for the first, holds). The fourth and the fifth exist only for a unit
+ * that stood as not met after two takes and then has its takes of B2638.
+ */
+export const REST_TAKES = [
+  { stem: (key) => `${key}.take1`, says: "take 1 of 1" },
+  { stem: (key) => `${key}.take1.remake`, says: "remake of take 1 of 1" },
+  { stem: (key) => `${key}.take1.third`, says: "third take of the row" },
+  { stem: (key) => `${key}.take1.fourth`, says: "fourth take of the row" },
+  { stem: (key) => `${key}.take1.fifth`, says: "fifth take of the row" },
+];
 
 export const isRest9Row = (r) => String(r.note ?? "").includes(REST9.reason);
 /** Credits charged so far for this job: every closed row's charge; a row still open counts at its planned credits. */
@@ -443,8 +481,47 @@ export const secondNowOrder = (units) => [
  * The note of a second take begins as the note of every remake does ("remake of take 1 of 1"), so that the rules
  * that read the ledger (lib/plan.mjs, `unitState`, `keptTake`) know it.
  */
-export const rest9Guard = (rows, unit, units, planned, { second = null, retry = null, third = null, ceiling = REST9.ceiling, paidRetries = 1, lead = false, leadOrder = [...REST9.b2143.order.flat(), ...REST9.b2267.order], cut = REST9.b2267 } = {}) => {
+export const rest9Guard = (rows, unit, units, planned, { second = null, retry = null, third = null, ceiling = REST9.ceiling, paidRetries = 1, lead = false, leadOrder = [...REST9.b2143.order.flat(), ...REST9.b2267.order], cut = REST9.b2267, b2638 = false, more = null, rule = REST9.b2638 } = {}) => {
   const charged = rest9Charged(rows);
+  // The lead's ruling B2638: one take of each unit of his list, in his order; a take that missed is made again with
+  // its reason, at most `rule.more` times; no call past his hard stop, by what the ledger charged; and a take again
+  // leaves the planned credits of every unit of his list that has no take of this ruling yet. Which take of the
+  // unit a call is (and so its file and the words its ledger row begins with) is read from the ledger's good rows
+  // of the unit: a unit that stood as not met after two takes has its take of this ruling as its third.
+  if (b2638) {
+    const R = rule;
+    const order = R.groups.flat();
+    const no = (why) => ({ ok: false, charged, why });
+    const total = rows.reduce((t, r) => t + (num(r.credits_charged) ?? num(r.planned_credits) ?? 0), 0);
+    const dearR = rows.find((r) => isRest9Row(r) && (num(r.credits_charged) ?? 0) > (num(r.planned_credits) ?? 0) * (1 + REST9.chargeOverPlanStops));
+    if (dearR) return no(`${dearR.row_id} was charged ${dearR.credits_charged} credits against ${dearR.planned_credits} planned, more than ${Math.round(REST9.chargeOverPlanStops * 100)} in 100 over: the buying stops and the lead is told (B514).`);
+    if (second || third) return no(`${unit.key}: a call of ${R.tag} is asked for with --b2638 alone, and a take again with --more "<the check missed>" beside it (${R.rule}).`);
+    if (retry) return no(`${unit.key}: a call of ${R.tag} that failed goes to the lead with what was tried before any call again (${R.rule}).`);
+    if (unit.held.length) return no(`${unit.key} is held: ${unit.held.join("; ")}.`);
+    if (!order.includes(unit.key)) return no(`${unit.key} is not a unit of the lead's list (${order.join(", ")}; ${R.rule}).`);
+    if (total + planned > R.budget) return no(`${unit.key} is planned at ${planned} credits and the ledger stands at ${total}: the call would carry it to ${total + planned}, past ${R.budget}. Stop before this call and mail the lead; he asks Brandon (${R.rule}).`);
+    const is638 = (r) => isRest9Row(r) && r.note.includes(R.tag);
+    const goodR = rows.filter((r) => isRest9Row(r) && r.row_id === unit.key && (num(r.credits_charged) ?? 0) > 0 && !/failed call|refused|thrown away|cut off/i.test(r.note));
+    const mine638 = goodR.filter(is638);
+    const says = (r) => (/check not passed|checks passed/.test(r.note) ? (r.note.lastIndexOf("check not passed") > r.note.lastIndexOf("checks passed") ? "not passed" : "passed") : "not measured");
+    const n = goodR.length + 1;
+    const T = REST_TAKES[n - 1];
+    if (more) {
+      if (!mine638.length) return no(`${unit.key} has no take of ${R.tag} to make again.`);
+      if (mine638.some((r) => says(r) === "passed")) return no(`${unit.key} has a take of ${R.tag} that passed its checks: a take is made again only after a miss.`);
+      if (says(mine638[mine638.length - 1]) === "not measured") return no(`${unit.key}: its last take is not measured yet (scene --rest ${unit.key} --measure).`);
+      if (mine638.length > R.more || !T) return no(`${unit.key} has had its take of ${R.tag} and ${R.more} more: it comes to the lead with its numbers (${R.rule}).`);
+      const owed = units.filter((x) => order.includes(x.key) && x.key !== unit.key && !rows.some((r) => is638(r) && r.row_id === x.key)).reduce((t, x) => t + x.credits, 0);
+      if (total + planned + owed > R.budget) return no(`${unit.key}'s take again is planned at ${planned} credits and the ledger stands at ${total}: with the ${owed} credits of first takes still owed to the units of the lead's list that have none, that is ${total + planned + owed}, past ${R.budget}. Stop and mail the lead (${R.rule}).`);
+      return { ok: true, charged, sum: charged + planned, n, stem: T.stem(unit.key), note: `${T.says}: ${String(more).replace(/checks? (not )?passed/g, "check").replace(/;/g, ",")}; ${REST9.reason}: take ${mine638.length + 1} of at most ${R.more + 1} of the unit on ${R.tag} (4), the unit as sent the first time, no setting, under the hard stop at ${R.budget} (${R.rule})` };
+    }
+    if (mine638.length) return no(`${unit.key} has its take of ${R.tag} in the ledger: a take again is asked for with --more "<the check missed>".`);
+    const nextKey = order.find((k) => !rows.some((r) => is638(r) && r.row_id === k));
+    if (nextKey !== unit.key) return no(`the lead's list's next unit is ${nextKey}, not ${unit.key} (${R.rule}).`);
+    if (n === 1) return { ok: true, charged, sum: charged + planned, n, stem: T.stem(unit.key), note: `${REST9.reason}: take 1 of 1, a first take of a spoken line never bought, one take of each unit with no voice file on ${R.tag} (2), under the hard stop at ${R.budget} (${R.rule})` };
+    if (n === 3) return { ok: true, charged, sum: charged + planned, n, stem: T.stem(unit.key), note: `${T.says}: the unit's take and its one take again each missed a check and it stood as not met (B2337 (2)), one take more, the unit as sent the first time, no setting; ${REST9.reason}: one take of each unit with no voice file on ${R.tag} (2), under the hard stop at ${R.budget} (${R.rule})` };
+    return no(`${unit.key} has ${goodR.length} take${goodR.length === 1 ? "" : "s"} in the ledger made on older rulings: its take of ${R.tag} is the lead's to rule (${R.rule}).`);
+  }
   // The lead's ruling B2143 (3), (4): a first take of a line never bought, in his order, held by his floor of free
   // credits and not by the job's old ceiling; no second and no third take now. Only when the call asks for it.
   if (lead) {

@@ -9,9 +9,9 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { unitState } from "../pipeline/sound/lib/plan.mjs";
+import { unitState, keptTake, keptFileId } from "../pipeline/sound/lib/plan.mjs";
 // @ts-expect-error a plain module with no types
-import { REST9, isRest9Row, rest9Charged, restUnits, restWalk, shareVoiced, rest9Guard, playsOf, B626, shipOrStay, secondWhy, SECOND_WHY9, OWN_GATE, ownGateDue } from "../pipeline/sound/lib/rest.mjs";
+import { REST9, REST_TAKES, isRest9Row, rest9Charged, restUnits, restWalk, shareVoiced, rest9Guard, playsOf, B626, shipOrStay, secondWhy, SECOND_WHY9, OWN_GATE, ownGateDue } from "../pipeline/sound/lib/rest.mjs";
 // @ts-expect-error a plain module with no types
 import { planRow, closeRow } from "../pipeline/sound/lib/ledger.mjs";
 // @ts-expect-error a plain module with no types
@@ -325,6 +325,123 @@ describe("the job's guard", () => {
           expect(unit!.held, key).toEqual([]);
           expect(unit!.plays, key).toBeGreaterThan(0);
         }
+      }
+    });
+  });
+  // The lead's ruling B2638, Dec 7, 2026, 10:25 AM MT, on Brandon's word of 10:21 AM MST ("I also think you're OK to
+  // finish generating the rest of the audio."): "Buy one take of each of the 23 rows that have no voice file ... 20
+  // units, 681 credits, in this order: the two units not met (G5.01 with G5.02; C5.06), the four never reached (G2.02,
+  // G5.16, C11.13, D3.23), then ranks 26 to 39"; "A unit that misses may be bought again, at most two more takes of
+  // that unit; after that it comes to me with its numbers"; "The hard stop: no call that would carry the meter past
+  // 26,400."
+  describe("one take of each unit with no voice file, on Brandon's word to finish (B2638)", () => {
+    const R = REST9.b2638;
+    const a2 = u.find((x) => x.key === "A1.02")!;
+    const unit = (key: string, credits = 10) => ({ ...a2, key, credits, held: [] }) as Unit;
+    const three = [unit("A1.02"), unit("A1.01"), unit("D1.01")];
+    const on = { b2638: true, rule: { ...R, groups: [["A1.02"], ["A1.01", "D1.01"]] } };
+    const tail = (stem: string, passed: boolean) => `kept ${stem}.wav; ${passed ? "checks passed" : "check not passed: words heard"}`;
+    it("the numbers are the lead's: 26,400, 20 units in three groups of 2, 4 and 14 in his order, and at most two takes more", () => {
+      expect(R.rule).toContain("B2638");
+      expect([R.budget, R.more, R.groups.map((g: string[]) => g.length)]).toEqual([26400, 2, [2, 4, 14]]);
+      expect(R.groups[0]).toEqual(["rest.G5.m01", "C5.06"]);
+      expect(R.groups[1]).toEqual(["G2.02", "G5.16", "C11.13", "D3.23"]);
+      expect(R.groups[2]).toEqual(REST9.b2267.notBought.keys);
+      expect(R.groups.flat()).not.toContain("H1.10");
+      expect(REST_TAKES.map((t: { stem: (k: string) => string }) => t.stem("X1.01"))).toEqual(["X1.01.take1", "X1.01.take1.remake", "X1.01.take1.third", "X1.01.take1.fourth", "X1.01.take1.fifth"]);
+    });
+    it("a first take goes in his order and no other, and is not asked for twice; a unit outside his list is refused; so are --second, --third and --retry", () => {
+      const g = rest9Guard([], three[0], three, 10, on);
+      expect(g.ok).toBe(true);
+      expect(g.note).toContain(`${REST9.reason}: take 1 of 1`);
+      expect(g.note).toContain("B2638");
+      expect(g.note).not.toMatch(/checks passed|check not passed|;/);
+      expect(g.stem).toBe("A1.02.take1");
+      expect(rest9Guard([], three[1], three, 10, on).why).toContain("next unit is A1.02");
+      const one = bought([], "A1.02", 10, 10, tail("A1.02.take1", true), g.note);
+      expect(rest9Guard(one, three[0], three, 10, on).why).toContain("has its take of B2638");
+      expect(rest9Guard(one, three[1], three, 10, on).ok).toBe(true);
+      expect(rest9Guard([], unit("G1.01"), three, 10, on).why).toContain("is not a unit of the lead's list");
+      expect(rest9Guard([], three[0], three, 10, { ...on, second: "x" }).ok).toBe(false);
+      expect(rest9Guard([], three[0], three, 10, { ...on, third: "x" }).ok).toBe(false);
+      expect(rest9Guard([], three[0], three, 10, { ...on, retry: "x" }).why).toContain("goes to the lead");
+      expect(rest9Guard([], { ...three[0], held: ["a hold"] }, three, 10, on).why).toContain("is held");
+    });
+    it("a unit that stood as not met (two takes on an older ruling) has its one take of B2638 as the row's third take, under its own file", () => {
+      const old = bought(bought([], "A1.02", 10, 10, tail("A1.02.take1", false)), "A1.02", 10, 10, tail("A1.02.take1.remake", false), `remake of take 1 of 1: words; ${REST9.reason}`);
+      const g = rest9Guard(old, three[0], three, 10, on);
+      expect(g.ok).toBe(true);
+      expect(g.note).toMatch(/^third take of the row: /);
+      expect(g.note).toContain("B2638");
+      expect(g.stem).toBe("A1.02.take1.third");
+      const third = bought(old, "A1.02", 10, 10, tail("A1.02.take1.third", true), g.note);
+      expect(unitState(third, "A1.02", "voice", 1).state).toBe("bought");
+    });
+    it("a take that missed is made again with its reason, at most twice; not unmeasured, not after a pass; the fourth and fifth takes of a row are read as its takes", () => {
+      const g1 = rest9Guard([], three[0], three, 10, on);
+      const unmeasured = bought([], "A1.02", 10, 10, "kept A1.02.take1.wav", g1.note);
+      expect(rest9Guard(unmeasured, three[0], three, 10, { ...on, more: "x" }).why).toContain("is not measured");
+      const passed = bought([], "A1.02", 10, 10, tail("A1.02.take1", true), g1.note);
+      expect(rest9Guard(passed, three[0], three, 10, { ...on, more: "x" }).why).toContain("passed");
+      expect(rest9Guard([], three[0], three, 10, { ...on, more: "x" }).why).toContain("has no take of B2638 to make again");
+      const m1 = bought([], "A1.02", 10, 10, tail("A1.02.take1", false), g1.note);
+      const g2 = rest9Guard(m1, three[0], three, 10, { ...on, more: "the words heard" });
+      expect(g2.ok).toBe(true);
+      expect(g2.note).toMatch(/^remake of take 1 of 1: the words heard; /);
+      expect(g2.note).toContain("B2638");
+      expect(g2.stem).toBe("A1.02.take1.remake");
+      const m2 = bought(m1, "A1.02", 10, 10, tail("A1.02.take1.remake", false), g2.note);
+      const g3 = rest9Guard(m2, three[0], three, 10, { ...on, more: "the words heard" });
+      expect(g3.ok).toBe(true);
+      expect(g3.note).toMatch(/^third take of the row: the words heard; /);
+      expect(g3.stem).toBe("A1.02.take1.third");
+      const m3 = bought(m2, "A1.02", 10, 10, tail("A1.02.take1.third", false), g3.note);
+      const no = rest9Guard(m3, three[0], three, 10, { ...on, more: "again" });
+      expect(no.ok).toBe(false);
+      expect(no.why).toContain("comes to the lead with its numbers");
+      expect(unitState(m3, "A1.02", "voice", 1).state).toBe("failed");
+      // A unit that stood as not met: its three takes of B2638 are the row's third, fourth and fifth.
+      const old = bought(bought([], "A1.02", 10, 10, tail("A1.02.take1", false)), "A1.02", 10, 10, tail("A1.02.take1.remake", false), `remake of take 1 of 1: words; ${REST9.reason}`);
+      const t3 = rest9Guard(old, three[0], three, 10, on);
+      const o3 = bought(old, "A1.02", 10, 10, tail("A1.02.take1.third", false), t3.note);
+      const t4 = rest9Guard(o3, three[0], three, 10, { ...on, more: "w" });
+      expect([t4.ok, t4.stem]).toEqual([true, "A1.02.take1.fourth"]);
+      expect(t4.note).toMatch(/^fourth take of the row: w; /);
+      const o4 = bought(o3, "A1.02", 10, 10, tail("A1.02.take1.fourth", false), t4.note);
+      const t5 = rest9Guard(o4, three[0], three, 10, { ...on, more: "w" });
+      expect([t5.ok, t5.stem]).toEqual([true, "A1.02.take1.fifth"]);
+      const o5 = bought(o4, "A1.02", 10, 10, tail("A1.02.take1.fifth", true), t5.note);
+      expect(unitState(o4, "A1.02", "voice", 1).state).toBe("failed");
+      expect(unitState(o5, "A1.02", "voice", 1).state).toBe("bought");
+      expect(keptTake(["A1.02.take1", "A1.02.take1.remake", "A1.02.take1.third", "A1.02.take1.fourth", "A1.02.take1.fifth"], o5)).toBe("A1.02.take1.fifth");
+      expect(keptFileId("A1.02.take1.fourth.wav")).toBe("A1.02");
+      expect(keptFileId("rest.G5.m01.take1.fifth.json")).toBe("rest.G5.m01");
+      expect(rest9Guard(o5, three[0], three, 10, { ...on, more: "w" }).ok).toBe(false);
+    });
+    it("the hard stop is 26,400 by what the ledger charged, and a take again leaves the credits of every first take still owed", () => {
+      const spent = bought([], "X9.99", 26390, 26390, "kept y.wav", "another job");
+      expect(rest9Guard(spent, three[0], three, 10, on).ok).toBe(true); // 26,400
+      const over = rest9Guard(spent, three[0], three, 11, on);
+      expect(over.ok).toBe(false);
+      expect(over.why).toContain("past 26400");
+      expect(over.why).toContain("B2638");
+      // A take again: A1.01 and D1.01 have no take yet and are planned at 10 each.
+      const g1 = rest9Guard([], three[0], three, 10, on);
+      const m1 = bought(bought([], "X9.99", 26360, 26360, "kept y.wav", "another job"), "A1.02", 10, 10, tail("A1.02.take1", false), g1.note);
+      expect(rest9Guard(m1, three[0], three, 10, { ...on, more: "w" }).ok).toBe(true); // 26,370 + 10 + 20 owed
+      const owed = rest9Guard(m1, three[0], three, 11, { ...on, more: "w" });
+      expect(owed.ok).toBe(false);
+      expect(owed.why).toContain("20 credits of first takes");
+    });
+    it("every unit of his list is a unit of the plan as it stands and not held, or has a voice file by a take made on B2638", () => {
+      const units = restNow().units as Unit[];
+      const ledger = readFileSync(join(root, "audio/LEDGER.csv"), "utf8").split("\n");
+      for (const key of R.groups.flat()) {
+        const unitNow = units.find((x) => x.key === key);
+        const takes = ledger.filter((l) => l.includes(`,${key},voice,`) && l.includes(REST9.reason) && l.includes("B2638") && /\bkept [^\s;]+\.wav/.test(l));
+        expect(takes.length, key).toBeLessThanOrEqual(1 + R.more);
+        if (unitNow) expect(unitNow.held, key).toEqual([]);
+        else expect(takes.length, key).toBeGreaterThan(0);
       }
     });
   });
