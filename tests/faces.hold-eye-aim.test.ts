@@ -2,8 +2,9 @@
 // Row: With the glass up (applied head & shoulders yaw eased toward 0 by a hold) and the look
 // settled on a named man, the drawn shoulders', head's, and eyes' yaw together point within 2.0 deg
 // of him, or the eye stands at its clamp (lim.in/out * eyeUse).
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
+import { readTheList } from "../src/sound/testing/listread";
 import { config } from "../src/core/config";
 import type { Vec3, World } from "../src/core/world";
 import { HEAD_NUMBERS_STATED, faceAt, liveOf, lookAtTick, reaimFaceEyes, turnTo } from "../src/faces";
@@ -28,6 +29,9 @@ const isAtYawClamp = (yawRad: number, left: boolean): boolean => {
 };
 
 describe("B2125 (3) / B2093 (4): eye aim counts with the applied yaw of head and shoulders during a hold", () => {
+  beforeAll(async () => {
+    await readTheList();
+  });
   it("Vince with glass up (full hold & half hold) looking at Sal: drawn shoulders + head + eyes point within 2.0 deg of Sal, or eye is at clamp", () => {
     const played = startNight({ preset: "night.first", seed: 1987, mode: "capture", autoplay: true });
     const w = played.engine.world as World;

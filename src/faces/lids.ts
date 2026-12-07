@@ -57,7 +57,12 @@ export const applyLidRule = (shapes: Record<string, number>, input: LidRuleInput
     const balGain = side === "Left" ? (downBal?.left ?? 0) : (downBal?.right ?? 0);
     const sideBal = down > 0.1 ? balGain * down : 0;
     // B1744 (6)(d): convex handoff over a blink on downward look + per-man half-blink L/R balance.
-    const blinkEff = Math.min(1, blink + (side === "Right" ? halfBlinkRight * 4 * blink * (1 - blink) : 0));
+    // B2766 (3): blink's tail (0 < blink < 1) yields under active eye/cheek squeeze so it does not stack
+    // on top of the squeeze (at D2.10 f35: eyeBlink ~0.20..0.22 matching K1); full blinks (blink === 1)
+    // still close to shut and non-squint blinks stay unchanged.
+    const squeeze = Math.min(1, (shapes[sk] ?? 0) * 0.5 + (shapes[ck] ?? 0) * 0.8);
+    const tailScale = blink > 0 && blink < 1 && squeeze > 0 ? 1 - (1 - blink) * squeeze * 0.85 : 1;
+    const blinkEff = Math.min(1, blink + (side === "Right" ? halfBlinkRight * 4 * blink * (1 - blink) : 0)) * tailScale;
     if (down > 0) {
       const baseDown = down > 0.1 && downBal ? down * downBal.downScale : down;
       shapes[dk] = baseDown * (1 - blink);

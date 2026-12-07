@@ -2,8 +2,9 @@
 // (the body's pose with our head turn) is no more than 25.0 degrees below level at any tick
 // for Sal, Vince, or Donnie; the eyes take what is left up to their own limit.
 // Opens the page (headless Chromium), so the file is in the `browser` list of vite.config.ts.
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { makeWorldTake, worldAt } from "../src/capture/worldtake";
+import { readTheList } from "../src/sound/testing/listread";
 import { config } from "../src/core/config";
 import { faceAt } from "../src/faces/face";
 import { HEAD_NUMBERS_STATED, lookAtTick, MAX_DOWN_HEAD_PITCH_DEG } from "../src/faces/live";
@@ -16,6 +17,9 @@ const RAD = Math.PI / 180;
 const DEG = 180 / Math.PI;
 
 describe("B1771 (3) / B1811 (4): downward head pitch cap (30.0 deg whole pitch)", () => {
+  beforeAll(async () => {
+    await readTheList();
+  });
   it("caps bodyDownPitch + head.pitch at 30.0 deg and hands the remainder to the eyes", () => {
     const bodyDeg = 11.48;
     const bodyRad = bodyDeg * RAD;

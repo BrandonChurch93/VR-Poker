@@ -2,8 +2,9 @@
 // onto the two parts in shares that add to 1, and NEVER by a quotient `targetTotal / totalYaw`.
 // Neither part may stand further from its own unbounded value than `|delta|` on any tick of
 // night.first seed 2 with the face smooth (`stepped: false`), with tick 33,339 named explicitly.
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
+import { readTheList } from "../src/sound/testing/listread";
 import { config } from "../src/core/config";
 import type { World } from "../src/core/world";
 import { faceAt } from "../src/faces";
@@ -26,6 +27,9 @@ function seatWithYawOffset(base: Seat, yawRad: number): Seat {
 }
 
 describe("B2369 (2): seat head-yaw bound lays difference in shares summing to 1 (never a quotient)", () => {
+  beforeAll(async () => {
+    await readTheList();
+  });
   it("opposing-sign tick (Vince ~-3.2 deg head, +3.15 deg shoulders, sum -0.05 deg): neither part moves by more than |delta|", () => {
     const L = liveOf(config);
     const headLim = L.headMaxDegrees.yaw * RAD;
