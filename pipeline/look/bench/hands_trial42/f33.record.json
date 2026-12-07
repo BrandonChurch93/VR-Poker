@@ -1,0 +1,8 @@
+{
+ "what": "a sheet for readers, rows in an order drawn by lot; trial stills from a scratch tree, not proofs",
+ "agent": "hands_unit_twentyfive",
+ "tree": "810a43c14b2fe1dc87329bfca38dc64e9db1c0b7 with trial hand files laid over public/models/hands for each still and taken off after it (0 changes left)",
+ "still": "pipeline/look/bench/hands_tools/still_long.mjs --view eyes --tier film --preset hand.before-draw --seed 1987 --frame 30, 2720x1530",
+ "crops": "left column a copy of the approved picture R5 H5 (0.70-1.0 by 0.72-1.0 of it), then our left sleeve (0.24-0.46 by 0.80-1.0) and right sleeve (0.54-0.76 by 0.80-1.0); every crop at its own full size",
+ "sha256": "03b49f19ab230c4b0a01ef76cabe670affceb8be1e0dffd1092ac5c1bed80d3f"
+}
