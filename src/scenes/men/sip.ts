@@ -336,3 +336,15 @@ export const lookEased = (face: Face, share: number | Readonly<LookOff>): Face =
     shoulders: { yaw: face.shoulders.yaw * keep },
   };
 };
+
+/**
+ * The face with the look's turn of the shoulders kept within `band` of `before` (radians; the pace after a change
+ * of action: src/scenes/men/drawn.ts, `shouldersBandAt`), and the head's yaw with what the shoulders leave: the
+ * sum of the two is the reader's. The same object where the shoulders stand inside the band.
+ */
+export const lookPaced = (face: Face, before: number, band: number): Face => {
+  // Inside the band the face handed in is handed back, the same object (a caller tells by it that nothing was changed).
+  if (Math.abs(face.shoulders.yaw - before) <= band) return face;
+  const to = before + Math.max(-band, Math.min(band, face.shoulders.yaw - before));
+  return { ...face, head: { ...face.head, yaw: face.head.yaw + face.shoulders.yaw - to }, shoulders: { yaw: to } };
+};
