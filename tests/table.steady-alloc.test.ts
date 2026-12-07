@@ -185,6 +185,20 @@
  * letgo.ts: 60 calls of standingFor, 8,280 objects (138.0 a call), 17,568 pushes (292.8 a call), and over
  * eight reads 1.19 to 1.46 MB in its own frame, the middle 1.31, of a pass of 9.97 to 11.15 MB. Headset: UNKNOWN.
  *
+ * THE FIFTEENTH ROW, blocker under blockersOf (landing.ts). After the fourteenth's mend the page's built
+ * bundle by the probe, four reads of the pass on fe3307e8: 7.51 to 7.74 MB, the largest hyp2 0.85 to 0.99 MB,
+ * then laid 0.66 to 0.68, blocker 0.53 to 0.59, blockersOf 0.53 to 0.60. hyp2 is asked 351,523 times in the
+ * pass in Node; a number of its comes back on the heap where the frame that asks is not made fast, and on the
+ * page such frames were blocker (0.16 MB of hyp2's), groundYAt (0.14) and blockersOf (0.12). blockersOf makes
+ * a blocker anew in every call for each of the 21 fixed places (the pot's disc and four seats' five card
+ * places), which do not move: the middle of its outline and the circle around it, a hyp2 for every corner.
+ * The row counts in Node, over the same pass, inside blockersOf: where blocker is asked by name, under 21 a
+ * call (none for a fixed place); and what blocker makes in its own frame under blockersOf, under 0.08 MB
+ * (half of what it made before). SEEN FAILING on fe3307e8: blockersOf called 39 times, blocker asked 1,170
+ * times (30.0 a call), 936 objects, 936 lists with something in them, 5,577 pushes; blocker's own frame under
+ * it over eight reads 0.13 to 0.20 MB (0.13, 0.15, 0.16, 0.16, 0.17, 0.17, 0.19, 0.20), blockersOf's own
+ * 0.18 to 0.23 MB, of a pass of 8.58 to 10.00 MB. Headset: UNKNOWN.
+ *
  * THE LAST ROW, what this file's own worker holds. Every row above makes the night's engine in one file and
  * loads it, and a file once loaded is never let go. The last row reads the heap in use when the rows above
  * are done: under half of the heap Node gives a process here (v8's heap_size_limit; 2,096 MB on this
@@ -224,7 +238,7 @@ const req = createRequire(import.meta.url);
 /** The one files this worker has loaded: each row above the last loads one. */
 let loaded = 0;
 /** The rows above the last. */
-const ROWS_ABOVE = 14;
+const ROWS_ABOVE = 15;
 const TICKS = 7200;
 const SEED = 2;
 const FN = "changedSince";
@@ -302,10 +316,22 @@ const BOXED_BAR = 2.56;
 const STANDING = "standingFor";
 /** What is counted in the fourteenth: letgo.ts, inside standingFor. */
 const IN_STANDING: Counted = { file: /src[\\/]scenes[\\/]table[\\/]letgo\.ts$/, fn: STANDING };
-/** Objects it may make in a call where it is written: what it gives back, its two lists made at their full length, and one for the one outline kept free. */
+/** Objects it may make in a call where it is written: what it gives back, its two lists made once, and one for the one outline kept free. */
 const STANDING_OBJECTS_A_CALL = 4;
 /** Half of the 1.31 MB (the middle of eight reads) it made in its own frame over one pass of the warm calls made again (see the head). */
 const STANDING_BAR = 0.65;
+/** What a sliding thing must stay clear of, landing.ts: made for every reading of a place a thing may be let go at. */
+const BLOCKERS = "blockersOf";
+/** What makes one of them from an outline, landing.ts: its middle and the circle around it. */
+const BLOCKER = "blocker";
+/** What is counted in the fifteenth: landing.ts, inside blockersOf, and where it asks blocker by name. */
+const IN_BLOCKERS: Counted = { file: /src[\\/]scenes[\\/]table[\\/]landing\.ts$/, fn: BLOCKERS, asks: BLOCKER };
+/** The fixed places: the pot's disc and each of four seats' five card places. They do not move. */
+const FIXED_PLACES = 21;
+/** Askings of blocker written in blockersOf that it may make in a call: under one for each fixed place (it made 30.0 before, 21 of them for the fixed places; see the head). */
+const BLOCKER_ASKS_A_CALL = FIXED_PLACES - 1;
+/** Half of the 0.165 MB (between the two middle reads of eight) blocker made in its own frame under blockersOf over one pass of the warm calls made again (see the head). */
+const BLOCKER_BAR = 0.08;
 interface Night { engine: { step: (ticks: number) => void; world: { tick: number; things: unknown }; ctx: { clock: unknown } } }
 interface Made { startNight: (o: Record<string, unknown>) => Night; warmCallsAgain: (things: unknown, clock: unknown) => () => number }
 interface HeapNode { callFrame: { functionName: string; url: string }; selfSize: number; children?: HeapNode[] }
@@ -787,6 +813,46 @@ describe("what changedSince makes on a tick (things.ts; the lead's B2023, 4)", (
       expect(tally.calls, `calls of ${STANDING} in the pass (the count counts)`).toBeGreaterThanOrEqual(asked);
       expect(tally.objects, `objects made in ${STANDING} over ${tally.calls} calls (at most ${STANDING_OBJECTS_A_CALL} a call, none for a thing it reads)`).toBeLessThanOrEqual(STANDING_OBJECTS_A_CALL * tally.calls);
       expect(own / (1024 * 1024), `MB made in ${STANDING}'s own frame in the pass, by V8's sampling`).toBeLessThan(STANDING_BAR);
+    } finally {
+      session.disconnect();
+      b.remove();
+    }
+  });
+
+  it(`night.first of seed ${SEED}, the warm pass's calls made again after the set-up: ${BLOCKERS} asks ${BLOCKER} for no fixed place (under ${FIXED_PLACES} askings a call), and ${BLOCKER} makes under ${BLOCKER_BAR} MB under it`, async () => {
+    const tally: Tally = { calls: 0, arrays: 0, objects: 0, pushes: 0, empty: 0, asks: 0 };
+    (globalThis as unknown as { __tableAlloc: Tally }).__tableAlloc = tally;
+    const b = await bundled(IN_BLOCKERS);
+    const session = new inspector.Session();
+    session.connect();
+    const post = <T>(method: string, params?: object): Promise<T> => new Promise((done, fail) => session.post(method, params, (err, got) => (err ? fail(err) : done(got as T))));
+    try {
+      expect(b.counted, `functions named ${BLOCKERS} found in landing.ts`).toBe(1);
+      const night = b.startNight({ preset: "night.first", seed: SEED, autoplay: true, mode: "capture" });
+      const again = b.warmCallsAgain(night.engine.world.things, night.engine.ctx.clock);
+      tally.calls = tally.arrays = tally.objects = tally.pushes = tally.empty = tally.asks = 0;
+      await post("HeapProfiler.enable");
+      await post("HeapProfiler.startSampling", { samplingInterval: 4096, includeObjectsCollectedByMajorGC: true, includeObjectsCollectedByMinorGC: true });
+      const asked = again();
+      const { profile } = await post<{ profile: { head: HeapNode } }>("HeapProfiler.stopSampling");
+      let all = 0;
+      let own = 0;
+      let made = 0;
+      // What blocker makes under blockersOf: blocker's own frame where blockersOf's frame is the one that asked it.
+      const sum = (n: HeapNode, asker: boolean) => {
+        const mine = n.callFrame.url.endsWith(path.basename(b.file));
+        all += n.selfSize;
+        if (mine && n.callFrame.functionName === BLOCKERS) own += n.selfSize;
+        if (mine && asker && n.callFrame.functionName === BLOCKER) made += n.selfSize;
+        for (const c of n.children ?? []) sum(c, mine && n.callFrame.functionName === BLOCKERS);
+      };
+      sum(profile.head, false);
+      const mb = (bytes: number) => (bytes / (1024 * 1024)).toFixed(2);
+      console.log(`MEASURED night.first, seed ${SEED}, one pass of the warm calls made again after the set-up (the counters in ${BLOCKERS} are in the code while the MB are read): ${asked} free-place calls, ${BLOCKERS} called ${tally.calls} times; where it is written it asked ${BLOCKER} ${tally.asks} times (${(tally.asks / Math.max(1, tally.calls)).toFixed(1)} a call), made ${tally.objects} objects, ${tally.empty} empty lists, ${tally.arrays} lists with something in them, and pushed ${tally.pushes} times; ${BLOCKER} made ${mb(made)} MB in its own frame under it, and ${BLOCKERS} ${mb(own)} MB in its own, of ${mb(all)} MB in all (V8's sampling, every 4096 bytes). Headset: UNKNOWN.`);
+      expect(asked, "free-place calls in the pass (6 things, 4 places, 2 rooms)").toBe(48);
+      expect(tally.calls, `calls of ${BLOCKERS} in the pass (the count counts)`).toBeGreaterThan(0);
+      expect(tally.asks, `askings of ${BLOCKER} written in ${BLOCKERS} over ${tally.calls} calls (under ${FIXED_PLACES} a call: none for a fixed place)`).toBeLessThanOrEqual(BLOCKER_ASKS_A_CALL * tally.calls);
+      expect(made / (1024 * 1024), `MB made in ${BLOCKER}'s own frame under ${BLOCKERS} in the pass, by V8's sampling`).toBeLessThan(BLOCKER_BAR);
     } finally {
       session.disconnect();
       b.remove();
