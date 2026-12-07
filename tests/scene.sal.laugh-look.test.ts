@@ -14,6 +14,14 @@
 // men's rule `saidToOf` (src/scenes/men/saidto.ts) gives a row with no `to` a face, and the look is held
 // to the row's last tick. This file keeps that so: it reads the list and fails when it is not read.
 //
+// B2680 (4): THE ROW'S LENGTH IN THE STATE AND ITS FACE FILE'S LENGTH. The fault lies in how a take is
+// made: a take with no list read ends F1.03's row in the state at tick 48 (`lineUntil` 48, `lineSince`
+// 0) while its face file is 534 frames at 60 a second, 533 ticks. The row `lengths` below fails when the
+// two are more than 2 ticks apart in the take a face is drawn from. Seen failing with this file's list
+// read taken out (485, 163 and 428 ticks apart on F1.03, C6.21, F1.33); with the list read, 0 apart on
+// all three. The same measure on a silent-lengths take, made here before the list is read, is printed
+// with no bar on it: that night is Node's old night and this file does not say how long it must be.
+//
 // WHAT IS NOT IN THIS FILE: a look on "deck" under an action of his hands that has its own look (the
 // shuffle, squaring the deck). Those ticks are counted and printed, with no bar on them: the ruling names
 // the wander, and the deck is not in the wander's list.
@@ -21,6 +29,8 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { makeWorldTake, startNight, worldAt } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import { readPerformance } from "../src/faces/performance";
 import { LIST_READ, readTheList, type ListRead } from "../src/sound/testing/listread";
 
 interface BeatRow {
@@ -35,12 +45,63 @@ const TABLE = JSON.parse(readFileSync(resolve("src/scenes/men/laughbeats.json"),
 const ON_THE_TABLE = new Set(["cards", "table", "pot", "glass"]);
 const FACES = new Set(["You", "Sal", "Vince", "Donnie"]);
 
+/** Test Talk's three rows of tests/faces.seat-head-turn.test.ts: the row and the man who says it. */
+const TALK_ROWS = [
+  ["F1.03", "Sal"],
+  ["C6.21", "Vince"],
+  ["F1.33", "Donnie"],
+] as const;
+/** B2680 (4): more than this many ticks between the state's row and its face file fails. */
+const APART_MOST = 2;
+
+interface Lengths {
+  line: string;
+  /** `lineUntil - lineSince` of the man's state on a tick the row is his; -1: the row is never his in the take. */
+  state: number;
+  /** The face file's length in ticks: its last frame's tick. */
+  file: number;
+  apart: number;
+  said: string;
+}
+
+/** How long the row lasts in the take's state, and how long its face file is, in ticks. */
+const lengthsOf = (line: string, man: "Sal" | "Vince" | "Donnie", seed: number): Lengths => {
+  const perf = readPerformance(JSON.parse(readFileSync(resolve(`public/faces/${line}.json`), "utf8")))!;
+  const file = Math.ceil(((perf.frames - 1) * config.clock.tickHz) / perf.hz);
+  const take = makeWorldTake({ preset: "night.first", seed, line, captions: false });
+  let state = -1;
+  let since = -1;
+  let until = -1;
+  for (let t = 0; t <= file + 120 && state < 0; t++) {
+    const s = worldAt(take, t).men[man];
+    if (s.lineId !== line) continue;
+    since = s.lineSince;
+    until = s.lineUntil;
+    state = until - since;
+  }
+  const apart = state < 0 ? Number.POSITIVE_INFINITY : Math.abs(state - file);
+  return { line, state, file, apart, said: `${line} (${man}): the state's row ${since} to ${until}, ${state} ticks; its face file ${perf.frames} frames at ${perf.hz}, ${file} ticks; ${apart} apart` };
+};
+
 describe("B2673: Sal's look while a laugh row of his sounds (the list read)", () => {
   let read: ListRead;
+  /** B2680 (4): the same measure on a take with silent lengths, made before the list is read. Printed, no bar. */
+  let silent: Lengths[] = [];
 
   beforeAll(async () => {
+    silent = TALK_ROWS.map(([line, man]) => lengthsOf(line, man, 1988));
     read = await readTheList();
     console.log(read.said);
+  });
+
+  it(`B2680 (4) lengths: in the take a face is drawn from, a spoken row lasts in the state as long as its face file, ${APART_MOST} ticks apart at most`, () => {
+    for (const l of silent) console.log(`B2680 (4) silent lengths (no bar): ${l.said}`);
+    const now = TALK_ROWS.map(([line, man]) => lengthsOf(line, man, 1988));
+    for (const l of now) console.log(`B2680 (4) ${read.timed}: ${l.said}`);
+    for (const l of now) {
+      expect(l.state, `${l.line} is the man's row in the take`).toBeGreaterThanOrEqual(0);
+      expect(l.apart, l.said).toBeLessThanOrEqual(APART_MOST);
+    }
   });
 
   it("the list is read, and F1.03 lasts its voice file's length", () => {
