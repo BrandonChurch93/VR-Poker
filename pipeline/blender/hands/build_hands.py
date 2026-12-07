@@ -163,6 +163,13 @@ HAND = {
 # band between the hand and the cuff (ruling B417, 2b). On the back of the wrist the cuff's lip arches back over the
 # watch (WATCH_LIP_BACK_M) as far as it did, so the same share of the case shows there.
 WATCH_CENTER_B = np.array([0.0, -0.0125, 0.0185], dtype=np.float64)
+# The hem's edge over the sleeve in the cloth's colour sheet (ruling B2522, 4: "along the seam a rope of even beads
+# with a dark gap line under it that the copy does not have"). tests/hands.cuff-hem-edge.test.ts holds what they give.
+HEM_RIM_EVEN = 0.20      # the pale rim on the hem's edge: the same along the whole seam
+HEM_SHADE_V = 0.1945     # the middle of the shade under the hem, the sheet's v
+HEM_SHADE_W = 0.0020     # its half width (the shade is 1.67 of this wide at half its depth: 0.018 of the cuff)
+HEM_SHADE_MIX = 0.90     # how far the cloth goes over to the shade's one colour at the middle
+HEM_SHADE_OF = 0.85      # that colour, as a share of the warp's
 # How far the left cuff's lip arches back at the middle of the back of the wrist, metres (11 mm with the watch at
 # y_b = -0.002; 10.5 mm more with the watch 10.5 mm further up the arm).
 WATCH_LIP_BACK_M = 0.0215
@@ -537,21 +544,38 @@ def generate_textures(level):
     fade_mix = np.clip(0.15 * wear + 0.30 * worn + cuff_edge_fade, 0.0, 0.60)[..., None]
     denim_lin = denim_lin * (1.0 - fade_mix) + denim_fade[None, None, :] * fade_mix
 
-    # Subtle patchy frayed cotton edge right at wrist lip (v ~ 0.008) & cuff seam ridge (v ~ 0.189)
+    # Patchy frayed cotton at the wrist's lip (v ~ 0.008); at the hem over the sleeve (v ~ 0.189) an EVEN pale rim.
+    # The hem's rim was patchy too (0.22 + 0.78 * fray_patch): from the seat the pale patches, one to two ribs long,
+    # read as a rope of beads along the seam (ruling B2522, 4; MEASURED by one-change trials on the rough tier, Dec 7,
+    # 2026: with the patches out the rope is gone, with the height's ribs flattened there instead it stays).
     fray_patch = np.clip((fray_n - 0.35) / 0.65, 0.0, 1.0)
     fray_mask = (
         np.exp(-((vv - 0.008) / 0.0036) ** 2) * (0.20 + 0.80 * fray_patch)
-        + np.exp(-((vv - 0.189) / 0.0036) ** 2) * (0.22 + 0.78 * fray_patch)
+        + np.exp(-((vv - 0.189) / 0.0036) ** 2) * HEM_RIM_EVEN
     )
     fray_mask = np.clip(fray_mask * 0.44, 0.0, 0.48)[..., None]
     denim_lin = denim_lin * (1.0 - fray_mask) + fray_col[None, None, :] * fray_mask
 
-    # Crisp dark seam tuck shadow at cuff-to-sleeve join (v = 0.194) and placket overlap edge (u = 0.465)
+    # The shade under the hem (v = HEM_SHADE_V) and the placket's overlapping edge (u = 0.465). The hem's was the
+    # colour times 0.42 over 0.0040 of v: the pale ribs ran on through it at 0.8 of their size on the cuff, and from
+    # the seat the line read as a saw's teeth under the rope (the same trials: with the patches out and this left,
+    # the teeth stay; with this out too, no line at all, the mesh's step of 1.6 mm alone draws none on the rough
+    # tier). Now the cloth goes over to ONE dark colour there (HEM_SHADE_MIX of the way to HEM_SHADE_OF of the warp's
+    # colour), so the ribs sink into the shade as they do under the hems of H3 and H5, and the line is narrower
+    # (MEASURED on a /tmp copy of H5 by hem_edge.py: the line 0.034 of the cuff's length wide; ours 0.065 to 0.07).
+    # The height keeps the groove it had (the normal's sheet is as it was).
+    # The numbers, MEASURED on rough stills from the seat (hem_edge.py, the right cuff; the line's luma over the
+    # sleeve's, and its width on an 83-px cuff): half width 0.0030, 0.85 of the way to 0.30 of the warp: 0.30, 5.5 px
+    # (too dark; before this 0.53, 6 px, with the teeth); 0.0020, 0.75 to 0.30: 0.46 but the ribs on the rough tier at
+    # 0.69 of the cuff's; 0.0020, 0.90 to 0.50: 0.35; 0.0020, 0.90 to 0.85 (these): 0.41, 4.5 px, ribs 0.29 (film)
+    # and 0.50 (rough) of the cuff's. The copy of H5: 0.47, 5.5 px on a 163-px cuff, ribs 0.42 to 0.54.
     seam_groove = np.exp(-((vv - 0.194) / 0.0040) ** 2)
     in_cuff_v = (vv >= 0.008) & (vv <= 0.192)
     placket_groove = np.exp(-((uu - 0.465) / 0.0036) ** 2) * np.where(in_cuff_v, 1.0, 0.0)
     groove_all = np.maximum(seam_groove, placket_groove * 0.85)
-    denim_lin *= (1.0 - 0.58 * groove_all[..., None])
+    denim_lin *= (1.0 - 0.58 * (placket_groove * 0.85)[..., None])
+    hem_shade = (HEM_SHADE_MIX * np.exp(-((vv - HEM_SHADE_V) / HEM_SHADE_W) ** 2))[..., None]
+    denim_lin = denim_lin * (1.0 - hem_shade) + (denim_warp * HEM_SHADE_OF)[None, None, :] * hem_shade
 
     # The cuff's stitch rows as the approved pictures have them (ruling B2479, 3). MEASURED on /tmp copies of H3 and
     # H4, cuffs seen square-on: ONE row near the wrist's edge, 0.06 to 0.07 of the cuff's length in; TWIN rows near
