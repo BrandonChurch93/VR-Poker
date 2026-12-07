@@ -1,0 +1,550 @@
+{
+ "says": "A TRIAL, not landed and named to no one (B2445 (3), B2033 (2)): film's fleck under the lower lip at the laugh. Every number here is read by a tool of this folder; nothing here says how the place looks.",
+ "named": {
+  "file": "donnie-head.film.glb",
+  "sha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96"
+ },
+ "trial": {
+  "file": "t2.film.glb (in /tmp, not in git)",
+  "sha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
+  "bytes": 9884164,
+  "madeBy": "rows_back.py --box=-40,40,-125,-105,0,40 --margin 1.0, mixes: the laugh's peak times 0.25, 0.5, 0.75 and 1",
+  "itsReport": "rows_back_trial_film_box_under_the_lower_lip_margin_1_mm_laugh_alone_not_landed.json"
+ },
+ "whatDiffersInTheFile": {
+  "by": "glb_rows_diff.py",
+  "onlyRow": "draw head, shape jawOpen, POSITION",
+  "pointsThatDiffer": 60,
+  "mostMm": 4.676,
+  "everyOtherRowDrawPictureAndNode": "equal"
+ },
+ "stills": {
+  "tool": "ring_still.mjs",
+  "checkout": {
+   "commit": "23d83cb093fd31e830ac37b22ac8524db8f2a72b",
+   "parents": [
+    "b8784816a6e6476f559825fc664125c57e29562f",
+    "3304148b57c0cf70b13e25ef9ce30968404528e8"
+   ],
+   "filesThatDifferFromTheCommit": 0
+  },
+  "treeHolds": "the joiner's b8784816 (with fa74ecc1, 338e7b93, the heads' 77bc1ad8) merged with this branch's 3304148b; not the faces' a62fce9cb or 689a0fa4 (the laugh's peak is laid by hand: jawOpen 0.6, mouthSmile 1, cheekSquint 0.75, mouthLowerDown 1, mouthUpperUp 0.25, browOuterUpLeft 0.34, browOuterUpRight 0.38, browInnerUp 0.36); not the light's trial 4afd7ee6",
+  "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+  "lights": [
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-top-sal",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "castsShadow": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-sal",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "castsShadow": false
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-top-vince",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "castsShadow": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-vince",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "castsShadow": false
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-top-donnie",
+    "strength": 6.2,
+    "colour": "#ffe6c2",
+    "castsShadow": true
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.man-fill-donnie",
+    "strength": 1.88,
+    "colour": "#ffe6c2",
+    "castsShadow": false
+   },
+   {
+    "kind": "SpotLight",
+    "name": "world.light.lamp",
+    "strength": 4.1074,
+    "colour": "#ffe6c2",
+    "castsShadow": true
+   },
+   {
+    "kind": "PointLight",
+    "name": "world.light.neon",
+    "strength": 11.94,
+    "colour": "#ff3d8c",
+    "castsShadow": false
+   },
+   {
+    "kind": "HemisphereLight",
+    "name": "world.light.fill",
+    "strength": 1.5,
+    "colour": "#6a5a4a",
+    "castsShadow": false
+   },
+   {
+    "kind": "HemisphereLight",
+    "name": "world.light.lamp-bounce",
+    "strength": 1.176,
+    "colour": "#ffe6c2",
+    "castsShadow": false
+   }
+  ],
+  "camera": "from the seat 0,1.25,0.898 to 0.827,1.26,0, the look held on the player, 1600 by 900 px; 26.3 or 13.3 handed to setCamera",
+  "drawers": {
+   "gl": "ANGLE on Mesa's llvmpipe",
+   "ss": "SwiftShader"
+  }
+ },
+ "theRowOnBothDrawers": {
+  "by": "doubled_rows_cover.py with held_px_trace.py",
+  "named": {
+   "gl": {
+    "pairsJustInFrontOfTheSkinAtTheLaughsPeak": 2,
+    "boxTracedPx": [
+     750,
+     610,
+     829,
+     664
+    ],
+    "pxTraced": 4400,
+    "pxDrawnByARowOfThosePairs": 8,
+    "pxDrawnOverTheSkinByARowThatLiesUnderItAtRest": 9,
+    "thoseRows": [
+     18674,
+     23722
+    ]
+   },
+   "ss": {
+    "pairsJustInFrontOfTheSkinAtTheLaughsPeak": 2,
+    "boxTracedPx": [
+     750,
+     610,
+     829,
+     664
+    ],
+    "pxTraced": 4400,
+    "pxDrawnByARowOfThosePairs": 8,
+    "pxDrawnOverTheSkinByARowThatLiesUnderItAtRest": 9,
+    "thoseRows": [
+     18674,
+     23722
+    ]
+   }
+  },
+  "trial": {
+   "gl": {
+    "pairsJustInFrontOfTheSkinAtTheLaughsPeak": 0,
+    "boxTracedPx": [
+     750,
+     610,
+     829,
+     664
+    ],
+    "pxTraced": 4400,
+    "pxDrawnByARowOfThosePairs": 0,
+    "pxDrawnOverTheSkinByARowThatLiesUnderItAtRest": 0,
+    "thoseRows": []
+   },
+   "ss": {
+    "pairsJustInFrontOfTheSkinAtTheLaughsPeak": 0,
+    "boxTracedPx": [
+     750,
+     610,
+     829,
+     664
+    ],
+    "pxTraced": 4400,
+    "pxDrawnByARowOfThosePairs": 0,
+    "pxDrawnOverTheSkinByARowThatLiesUnderItAtRest": 0,
+    "thoseRows": []
+   }
+  }
+ },
+ "stillsThatDifferOver8Of255": [
+  {
+   "still": "jaw1-gl",
+   "pxThatDiffer": 26,
+   "box": [
+    787,
+    662,
+    801,
+    667
+   ],
+   "middleColourA": [
+    206,
+    127,
+    94
+   ],
+   "middleColourB": [
+    171,
+    85,
+    60
+   ]
+  },
+  {
+   "still": "laugh-gl",
+   "pxThatDiffer": 23,
+   "box": [
+    786,
+    636,
+    809,
+    639
+   ],
+   "middleColourA": [
+    244,
+    185,
+    152
+   ],
+   "middleColourB": [
+    251,
+    199,
+    171
+   ]
+  },
+  {
+   "still": "laugh-ss",
+   "pxThatDiffer": 23,
+   "box": [
+    786,
+    636,
+    803,
+    639
+   ],
+   "middleColourA": [
+    244,
+    185,
+    152
+   ],
+   "middleColourB": [
+    251,
+    200,
+    171
+   ]
+  },
+  {
+   "still": "laugh13-gl",
+   "pxThatDiffer": 71,
+   "box": [
+    770,
+    822,
+    804,
+    828
+   ],
+   "middleColourA": [
+    236,
+    169,
+    136
+   ],
+   "middleColourB": [
+    251,
+    200,
+    171
+   ]
+  },
+  {
+   "still": "rest-gl",
+   "pxThatDiffer": 0
+  },
+  {
+   "still": "widest-gl",
+   "pxThatDiffer": 36,
+   "box": [
+    785,
+    688,
+    816,
+    694
+   ],
+   "middleColourA": [
+    219,
+    142,
+    107
+   ],
+   "middleColourB": [
+    229,
+    155,
+    120
+   ]
+  }
+ ],
+ "stillsThatDifferAtAll": [
+  {
+   "still": "jaw1-gl",
+   "pxThatDiffer": 49,
+   "box": [
+    787,
+    661,
+    802,
+    667
+   ]
+  },
+  {
+   "still": "laugh-gl",
+   "pxThatDiffer": 39,
+   "box": [
+    785,
+    635,
+    809,
+    639
+   ]
+  },
+  {
+   "still": "laugh-ss",
+   "pxThatDiffer": 39,
+   "box": [
+    785,
+    635,
+    809,
+    639
+   ]
+  },
+  {
+   "still": "laugh13-gl",
+   "pxThatDiffer": 110,
+   "box": [
+    770,
+    822,
+    818,
+    828
+   ]
+  },
+  {
+   "still": "rest-gl",
+   "pxThatDiffer": 0
+  },
+  {
+   "still": "widest-gl",
+   "pxThatDiffer": 68,
+   "box": [
+    781,
+    688,
+    816,
+    694
+   ]
+  }
+ ],
+ "nearBlackPx": {
+  "by": "dark_px_in_box.py",
+  "widestSpeech": {
+   "box": [
+    760,
+    670,
+    830,
+    700
+   ],
+   "darkUnder": 60,
+   "named": {
+    "nearBlackPx": 185,
+    "withSkinAboveAndBelowWithin6Px": 74
+   },
+   "trial": {
+    "nearBlackPx": 185,
+    "withSkinAboveAndBelowWithin6Px": 76
+   },
+   "pxOfTheBoxThatDiffer": 27,
+   "pxOfTheBox": 2100
+  },
+  "jawOpen1": {
+   "box": [
+    700,
+    620,
+    860,
+    700
+   ],
+   "darkUnder": 60,
+   "named": {
+    "nearBlackPx": 395,
+    "withSkinAboveAndBelowWithin6Px": 17
+   },
+   "trial": {
+    "nearBlackPx": 395,
+    "withSkinAboveAndBelowWithin6Px": 17
+   },
+   "pxOfTheBoxThatDiffer": 21,
+   "pxOfTheBox": 12800
+  }
+ },
+ "pocketBehindTheLowerLip": {
+  "by": "pocket_through.py",
+  "named": [
+   {
+    "face": {
+     "jawOpen": 0.678
+    },
+    "pointsRead": 554,
+    "comeThrough": 112,
+    "mostMmInFront": 5.23,
+    "middleMmInFront": 2.97,
+    "inTheOpening": 0
+   },
+   {
+    "face": {
+     "viseme_aa": 1,
+     "jawOpen": 0.749
+    },
+    "pointsRead": 554,
+    "comeThrough": 201,
+    "mostMmInFront": 20.65,
+    "middleMmInFront": 5.27,
+    "inTheOpening": 16
+   }
+  ],
+  "trial": [
+   {
+    "face": {
+     "jawOpen": 0.678
+    },
+    "pointsRead": 554,
+    "comeThrough": 112,
+    "mostMmInFront": 4.45,
+    "middleMmInFront": 2.12,
+    "inTheOpening": 0
+   },
+   {
+    "face": {
+     "viseme_aa": 1,
+     "jawOpen": 0.749
+    },
+    "pointsRead": 554,
+    "comeThrough": 199,
+    "mostMmInFront": 20.65,
+    "middleMmInFront": 5.01,
+    "inTheOpening": 16
+   }
+  ]
+ },
+ "sheet": {
+  "file": "donnie_film_chin_under_the_lower_lip_two_head_files_by_lot_laugh_26.3_laugh_13.3_widest_speech_26.3_full_size.png",
+  "sha256": "6eec4d5cde56cd670b936ffa0218eecae31a6c595d1b2ec64c6b3c6a49bee978",
+  "keySha256": "01210f69d97297d3d288027f40b8d0740ea26edc41280c126bd5409d8e333648",
+  "by": "lot_sheet.py",
+  "rows": [
+   "the laugh's peak, 26.3, px 640,520 to 960,700",
+   "the laugh's peak, 13.3, px 640,720 to 960,900",
+   "widest speech, 26.3, px 640,580 to 960,760"
+  ],
+  "drawer": "gl",
+  "size": "each cell at the still's own px"
+ },
+ "notRead": [
+  "the trial on the head's own vitest rows (the file is not in the folder)",
+  "SwiftShader at 13.3, at widest speech and at jawOpen 1",
+  "any view but the seat's"
+ ],
+ "atFourMixesByDoubledRowsCover": {
+  "named": {
+   "laughPeak": {
+    "pairsJustInFrontOfTheSkin": 2,
+    "skinBehindThemMm": [
+     [
+      1.16,
+      1.64,
+      1.76,
+      null
+     ],
+     [
+      1.43,
+      1.48,
+      1.12,
+      1.78
+     ]
+    ]
+   },
+   "jawOpen1": {
+    "pairsJustInFrontOfTheSkin": 0,
+    "skinBehindThemMm": []
+   },
+   "jawOpen0678": {
+    "pairsJustInFrontOfTheSkin": 2,
+    "skinBehindThemMm": [
+     [
+      4.24,
+      4.51,
+      4.91,
+      3.23
+     ],
+     [
+      4.72,
+      4.54,
+      4.61,
+      4.95
+     ]
+    ]
+   },
+   "jawOpen03": {
+    "pairsJustInFrontOfTheSkin": 2,
+    "skinBehindThemMm": [
+     [
+      0.12,
+      0.68,
+      0.29,
+      null
+     ],
+     [
+      0.2,
+      0.67,
+      null,
+      0.31
+     ]
+    ]
+   }
+  },
+  "trial": {
+   "laughPeak": {
+    "pairsJustInFrontOfTheSkin": 0,
+    "skinBehindThemMm": []
+   },
+   "jawOpen1": {
+    "pairsJustInFrontOfTheSkin": 2,
+    "skinBehindThemMm": [
+     [
+      4.7,
+      3.8,
+      4.89,
+      null
+     ],
+     [
+      4.79,
+      3.79,
+      null,
+      4.92
+     ]
+    ]
+   },
+   "jawOpen0678": {
+    "pairsJustInFrontOfTheSkin": 2,
+    "skinBehindThemMm": [
+     [
+      1.88,
+      1.58,
+      1.85,
+      2.2
+     ],
+     [
+      1.91,
+      1.59,
+      2.14,
+      1.86
+     ]
+    ]
+   },
+   "jawOpen03": {
+    "pairsJustInFrontOfTheSkin": 0,
+    "skinBehindThemMm": []
+   }
+  },
+  "says": "jawOpen 0.678 alone and jawOpen 1 are not mended by this trial: the same two pairs stand in front there on both files; the pocket's own rows (pocket_through.py, below) stay failing"
+ }
+}
