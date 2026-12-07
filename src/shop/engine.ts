@@ -37,6 +37,7 @@ import {
   secondsToTicks,
   SHOP_EVENT_BY_NAME,
   SHOP_ITEM_BY_ID,
+  TABLE_NAMES_THE_SHOP_RAISES,
   type RaisedShopEvent,
   type ShopCategory,
   type ShopItemId,
@@ -1084,6 +1085,13 @@ export class ShopEngine {
         this.config,
       );
       resolutions.push(res);
+      // One of the talk's own names (catalog.ts, TABLE_NAMES_THE_SHOP_RAISES): no row of script/shop_events.json,
+      // so the temper answered it with nothing. It is raised as it is, for the giver to hand to the game.
+      const tableName = TABLE_NAMES_THE_SHOP_RAISES.get(item.event);
+      if (tableName) {
+        this.raisedEvents.push({ event: item.event, tick: this.ensureValidTick(), man: tableName.man, moment: null, temperDelta: 0 });
+        continue;
+      }
       if (!res.debounced) {
         for (const s of res.sounds) this.sounds.push(s);
         for (const ev of res.raisedEvents) this.recordShopEvent(ev);
