@@ -1,0 +1,91 @@
+{
+  "made": "Dec 7, 2026, 12:08 AM MT",
+  "agent": "lead",
+  "commit": "68bb6ae65daf72529963c1511c2e256e1e061fc8",
+  "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+  "lookSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "what": "the same frame from the place of the player's eyes through a narrow lens, to read the card",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.8999999999999999
+    ],
+    "aim": [
+      -0.075,
+      0.99,
+      0.47
+    ],
+    "fov": 28.2156
+  },
+  "pixelsToADegreeAtTheMiddle": 25,
+  "cardFromTheEyesM": 0.4844,
+  "frame": 394,
+  "take": {
+    "preset": "shop.card.held",
+    "ticks": 789,
+    "sha256": "6bfd565bc25d6c552b0d2c8f849d5cda8cb5f0c2534bcf61cbb27555e55bfdeb",
+    "script": [
+      {
+        "tick": 659,
+        "presses": [
+          "shop.category:Bad ideas"
+        ]
+      }
+    ]
+  },
+  "worldShop": {
+    "cardOpen": true,
+    "card": {
+      "view": "grid",
+      "category": "Bad ideas",
+      "selected": null,
+      "hovered": null,
+      "focus": null,
+      "dollars": 200
+    }
+  },
+  "lamp": {
+    "on": true,
+    "level": 1,
+    "pulls": 0
+  },
+  "cardHeldBy": "left",
+  "cardDrawnAt": {
+    "shown": true,
+    "centre": [
+      -0.075,
+      0.99,
+      0.47
+    ],
+    "scale": 1
+  },
+  "leftWrist": [
+    -0.0691086,
+    0.8598388,
+    0.5037774
+  ],
+  "loadSeconds": 7.67,
+  "drawSeconds": 3.16,
+  "file": {
+    "format": "JPEG, quality 90, 4:4:4, turned from the tool's PNG",
+    "pngSha256": "132f84ce86108a92e518a9af0a8e0b5d8f815af14c35c710f221851d09761d9e",
+    "pngBytes": 1365747
+  }
+}

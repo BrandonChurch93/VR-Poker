@@ -1,0 +1,48 @@
+{
+  "what": "a pixel counts as print when its luminance (linear, 0.2126 R + 0.7152 G + 0.0722 B) is under half the median of its crop; heights are rows with print in the columns named",
+  "pixelsToADegreeAtTheMiddle": 25,
+  "struckPriceInTheGrid": {
+    "1 of $15, second tile, against the crop of the tile's two figures": {
+      "crop": [
+        600,
+        308,
+        665,
+        340
+      ],
+      "columns": [
+        628,
+        638
+      ],
+      "cropMedian": 0.2225,
+      "rows": [
+        316,
+        334
+      ],
+      "heightPx": 19
+    },
+    "the same 1, against a crop of the 1 alone": {
+      "crop": [
+        626,
+        308,
+        642,
+        340
+      ],
+      "columns": [
+        626,
+        642
+      ],
+      "cropMedian": 0.1626,
+      "rows": [
+        316,
+        333
+      ],
+      "heightPx": 18
+    },
+    "byTheMeasure": {
+      "capitalPx": 17,
+      "of": "tests/shop.print, rounded"
+    },
+    "note": "the strike crosses the 1 and its ends are counted with the 1's rows where they lie in the columns named"
+  },
+  "readBy": "the shop's builder's script over this file (/tmp/b2025/build67.py, outside the repo)"
+}

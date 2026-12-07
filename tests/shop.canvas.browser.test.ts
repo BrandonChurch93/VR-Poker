@@ -21,6 +21,16 @@
 // 15.3 px. The figures stand with the measure's 12 and not with the still's 15.
 //
 // No bar moves here. The bar is B1820's: 12 px high or more.
+//
+// THE NOUGHT ON THE STILL FROM THE SEAT (the lead's B2256, 3; Dec 7, 2026). A fresh reader of the rough still of
+// the lying card found the nought of every plain price thinner and paler than the two signs before it, so that
+// the price can be taken for one dollar. The bar: the nought's darkest px at least 0.8 of the one's on the rough
+// still from the seat. The second group of rows has the page draw that still (the take hand.before-draw, frame
+// 33, from the player's eyes through a lens aimed at the card that holds 25 px to a degree, 1280 by 720: the
+// still the reader was given), finds each plain price's 1 and 0 on it from the card's own canvas (each
+// character's room across the canvas by the browser's measure, one size of the type high, carried to the still
+// through the card's place and the lens), and reads the darkest pixel of each against the paper about the price:
+// (paper + 0.05) / (darkest + 0.05) in linear light, the number the reader's "to 1" is.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 // @ts-expect-error plain JavaScript helpers shared with the tools
 import { openPage } from "../tools/lib/page.mjs";
@@ -156,5 +166,143 @@ describe("the card's own canvas in the real browser: the rows of ink of a plain 
         expect(STILL_PX - Math.round(g.seen), `${ch} of ${g.word} at ${g.at.join(",")}: ${g.seen.toFixed(1)} px on the canvas, ${STILL_PX} in the still`).toBeGreaterThan(1);
       }
     }
+  });
+});
+
+/** The bar of B2256 (3): the nought's darkest px, as a contrast to the paper, of the one's. */
+const NOUGHT_OF_ONE = 0.8;
+
+interface SeatFigure { ch: string; word: string; contrast: number; darkest: number; paper: number; box: [number, number, number, number] }
+
+describe("the rough still of the lying card from the seat: the nought of a plain price against its one (B2256, 3)", () => {
+  const FORMAT = config.formats.preview;
+  const FRAME = 33;
+  const FOV = +((2 * Math.atan(FORMAT.height / 2 / PX_PER_TAN) * 180) / Math.PI).toFixed(2);
+  let figures: SeatFigure[] = [];
+  let drew: CardCanvas["drew"] | null = null;
+  let centreOff = Infinity;
+  let closePage: (() => Promise<void>) | null = null;
+
+  beforeAll(async () => {
+    // The card where it lies in that take, by the game itself.
+    const night = startNight({ preset: "hand.before-draw", seed: config.seed });
+    for (let i = 0; i < FRAME * (config.clock.tickHz / config.clock.captureFps); i++) night.engine.step(1);
+    const pose = cardPoseOfWorld(night.engine.world)!;
+    expect(pose.how).toBe("lying");
+    const { page, close } = await openPage({ width: FORMAT.width, height: FORMAT.height, tier: "rough", seed: config.seed, query: { preset: "hand.before-draw" } });
+    closePage = close;
+    const got = (await page.evaluate(async ({ seed, frame, place, aim, fov }: { seed: number; frame: number; place: number[]; aim: number[]; fov: number }) => {
+      const w = window as unknown as { vrPoker: { makeTake(o: unknown): Promise<{ text: string }>; loadTake(t: string): Promise<unknown>; setCamera(place: number[], aim: number[], fov: number): unknown; still(view: string, frame: number): Promise<string> }; vrPokerShop: { canvas(): unknown; card(): { centre: number[]; scale: number } } };
+      const t = await w.vrPoker.makeTake({ preset: "hand.before-draw", seed });
+      await w.vrPoker.loadTake(t.text);
+      w.vrPoker.setCamera(place, aim, fov);
+      let url = "";
+      let canvas: unknown = null;
+      // The card's canvas waits for its two faces; the still is drawn until the canvas has been, and once more.
+      for (let i = 0; i < 40 && !canvas; i++) {
+        url = await w.vrPoker.still("eyes", frame);
+        canvas = w.vrPokerShop.canvas();
+        if (!canvas) await new Promise((r) => setTimeout(r, 250));
+      }
+      if (!canvas) return null;
+      url = await w.vrPoker.still("eyes", frame);
+      const img = new Image();
+      await new Promise<void>((res, rej) => { img.onload = () => res(); img.onerror = () => rej(new Error("the still did not load")); img.src = url; });
+      const c = document.createElement("canvas");
+      c.width = img.naturalWidth;
+      c.height = img.naturalHeight;
+      const ctx = c.getContext("2d")!;
+      ctx.drawImage(img, 0, 0);
+      const data = ctx.getImageData(0, 0, c.width, c.height).data;
+      let bin = "";
+      for (let i = 0; i < data.length; i += 32768) bin += String.fromCharCode(...data.subarray(i, i + 32768));
+      return { canvas, card: w.vrPokerShop.card(), width: c.width, height: c.height, rgba: btoa(bin) };
+    }, { seed: config.seed, frame: FRAME, place: [...EYES], aim: pose.p.map((v) => +v.toFixed(4)), fov: FOV })) as { canvas: CardCanvas; card: { centre: number[]; scale: number }; width: number; height: number; rgba: string } | null;
+    if (!got) throw new Error("the page drew no card canvas");
+    drew = got.canvas.drew;
+    centreOff = Math.hypot(got.card.centre[0] - pose.p[0], got.card.centre[1] - pose.p[1], got.card.centre[2] - pose.p[2]);
+    expect([got.width, got.height]).toEqual([FORMAT.width, FORMAT.height]);
+    const px = Buffer.from(got.rgba, "base64");
+    const lin = (v: number): number => { const c = v / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+    const light = (x: number, y: number): number => { const i = (y * got.width + x) * 4; return 0.2126 * lin(px[i]) + 0.7152 * lin(px[i + 1]) + 0.0722 * lin(px[i + 2]); };
+    // The lens: at the eyes, aimed at the card's middle, `FOV` degrees up and down.
+    const aim = pose.p.map((v) => +v.toFixed(4));
+    const sub = (a: readonly number[], b: readonly number[]): number[] => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+    const dot = (a: readonly number[], b: readonly number[]): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const unit = (a: number[]): number[] => { const n = Math.hypot(a[0], a[1], a[2]); return [a[0] / n, a[1] / n, a[2] / n]; };
+    const cross = (a: number[], b: number[]): number[] => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    /** A vector turned by a unit quaternion. */
+    const rot = (q: readonly number[], v: readonly number[]): number[] => {
+      const t = cross([q[0], q[1], q[2]], [...v]).map((c) => 2 * c);
+      const u = cross([q[0], q[1], q[2]], t);
+      return [v[0] + q[3] * t[0] + u[0], v[1] + q[3] * t[1] + u[1], v[2] + q[3] * t[2] + u[2]];
+    };
+    const fwd = unit(sub(aim, EYES));
+    const right = unit(cross(fwd, [0, 1, 0]));
+    const up = cross(right, fwd);
+    const F = FORMAT.height / 2 / Math.tan((FOV * Math.PI) / 360);
+    const cw = got.canvas.width;
+    const ch = got.canvas.height;
+    /** A point of the card's canvas on the still. */
+    const onStill = (cx: number, cy: number): [number, number] => {
+      const local: Vec3 = [(cx / cw - 0.5) * CARD_WIDTH_M * pose.scale, CARD_THICKNESS_M * 0.5 * pose.scale, (cy / ch - 0.5) * CARD_HEIGHT_M * pose.scale];
+      const turned = rot(pose.q, local);
+      const d = sub([pose.p[0] + turned[0], pose.p[1] + turned[1], pose.p[2] + turned[2]], EYES);
+      return [FORMAT.width / 2 + (F * dot(d, right)) / dot(d, fwd), FORMAT.height / 2 - (F * dot(d, up)) / dot(d, fwd)];
+    };
+    /** The whole pixels of the still inside a rectangle of the canvas. */
+    const boxOf = (x0: number, y0: number, x1: number, y1: number): [number, number, number, number] => {
+      const pts = [onStill(x0, y0), onStill(x1, y0), onStill(x0, y1), onStill(x1, y1)];
+      return [Math.ceil(Math.min(...pts.map((q) => q[0]))), Math.ceil(Math.min(...pts.map((q) => q[1]))), Math.floor(Math.max(...pts.map((q) => q[0]))), Math.floor(Math.max(...pts.map((q) => q[1])))];
+    };
+    const fills = got.canvas.words.filter((w) => w.how === "fill" && !w.moved);
+    const isPrice = (w: KeptWord): boolean => /^\$[\d,]+$/.test(w.text);
+    const typed = (w: KeptWord): boolean => w.font.includes(SHOP_FACES.typewriter.family);
+    for (const [i, w] of fills.entries()) {
+      if (!isPrice(w) || !typed(w)) continue;
+      const next = fills[i + 1];
+      if (next && isPrice(next) && !typed(next)) continue; // a struck price: the pen's price follows it
+      const em = Number(/(\d+(?:\.\d+)?)px/.exec(w.font)?.[1] ?? 0);
+      const whole = w.edges[w.edges.length - 1];
+      const pressed = w.most !== null && w.most > 0 && whole > w.most ? w.most / whole : 1;
+      const left = w.align === "right" ? w.x - whole * pressed : w.align === "center" ? w.x - (whole * pressed) / 2 : w.x;
+      // The paper: the median light of the price's own box, half a size of the type more on every side.
+      const about = boxOf(left - em / 2, w.y - em, left + whole * pressed + em / 2, w.y + em);
+      const lights: number[] = [];
+      for (let y = about[1]; y <= about[3]; y++) for (let x = about[0]; x <= about[2]; x++) lights.push(light(x, y));
+      lights.sort((a, b) => a - b);
+      const paper = lights[Math.floor(lights.length / 2)];
+      for (let k = 0; k < w.text.length; k++) {
+        const chr = w.text[k];
+        if (chr !== "1" && chr !== "0") continue;
+        const box = boxOf(left + w.edges[k] * pressed, w.y - em / 2, left + w.edges[k + 1] * pressed, w.y + em / 2);
+        let darkest = Infinity;
+        for (let y = box[1]; y <= box[3]; y++) for (let x = box[0]; x <= box[2]; x++) darkest = Math.min(darkest, light(x, y));
+        figures.push({ ch: chr, word: w.text, contrast: (paper + 0.05) / (darkest + 0.05), darkest, paper, box });
+      }
+    }
+  }, 240_000);
+  afterAll(async () => { await closePage?.(); });
+
+  it("the still is the lying card's first tab from the seat, the card where the game lays it, and plain prices with a 1 and a 0 are on it", () => {
+    expect([drew?.view, drew?.category]).toEqual(["grid", "Buy it again"]);
+    expect(centreOff).toBeLessThan(1e-4);
+    for (const ch of ["1", "0"]) expect(figures.filter((f) => f.ch === ch).length, ch).toBeGreaterThan(0);
+    for (const f of figures) expect(f.paper / Math.max(1e-9, f.darkest), `${f.ch} of ${f.word} at ${f.box.join(",")}: ink is in its box`).toBeGreaterThan(1.5);
+  });
+
+  it(`the nought's darkest px stands against the paper at ${NOUGHT_OF_ONE} or more of what its one's darkest px does, in every plain price on the still`, () => {
+    const lines: string[] = [];
+    const short: string[] = [];
+    for (let i = 0; i + 1 < figures.length; i++) {
+      const [one, nought] = [figures[i], figures[i + 1]];
+      if (one.ch !== "1" || nought.ch !== "0" || one.word !== nought.word) continue;
+      const line = `${one.word} at ${one.box[0]},${one.box[1]}: the 1 ${one.contrast.toFixed(1)} to 1, the 0 ${nought.contrast.toFixed(1)} to 1 (${(nought.contrast / one.contrast).toFixed(2)} of it; paper ${one.paper.toFixed(3)})`;
+      lines.push(line);
+      if (nought.contrast < NOUGHT_OF_ONE * one.contrast) short.push(line);
+    }
+    console.log(`MEASURED on the rough still of the lying card from the seat (tests/shop.canvas.browser.test.ts; ${FORMAT.width} by ${FORMAT.height}, ${FOV} degrees, frame ${FRAME} of hand.before-draw), the darkest px of each figure against the paper: ${lines.join(" | ")}`);
+    expect(lines.length).toBeGreaterThan(0);
+    expect(short).toEqual([]);
   });
 });

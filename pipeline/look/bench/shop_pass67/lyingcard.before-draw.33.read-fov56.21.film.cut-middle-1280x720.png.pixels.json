@@ -1,0 +1,131 @@
+{
+  "what": "luminance (linear, 0.2126 R + 0.7152 G + 0.0722 B) of single pixels as parts of the paper's (the median of a crop 25 by 14 px about the price). The columns of the 1 and of the 0 are set by hand from a map of each crop on the rough still and used on both stills; rows are the figure's six. Contrast is (paper + 0.05) / (darkest + 0.05). The nought's inside: the lightest pixel in the columns between its two outermost, in the three rows about its middle.",
+  "pixelsToADegreeAtTheMiddle": 25,
+  "plainPrices": {
+    "first tile": {
+      "crop": [
+        557,
+        342,
+        582,
+        356
+      ],
+      "rows": [
+        343,
+        348
+      ],
+      "paperLight": 0.634,
+      "the 1": {
+        "columns": [
+          566,
+          570
+        ],
+        "darkestOfPaper": 0.3,
+        "contrastToPaper": 2.9
+      },
+      "the 0": {
+        "columns": [
+          571,
+          577
+        ],
+        "darkestOfPaper": 0.26,
+        "contrastToPaper": 3.2,
+        "insideLightestOfPaper": 0.86
+      },
+      "noughtOfOne": 1.11
+    },
+    "third tile": {
+      "crop": [
+        770,
+        342,
+        795,
+        356
+      ],
+      "rows": [
+        343,
+        348
+      ],
+      "paperLight": 0.633,
+      "the 1": {
+        "columns": [
+          779,
+          783
+        ],
+        "darkestOfPaper": 0.22,
+        "contrastToPaper": 3.6
+      },
+      "the 0": {
+        "columns": [
+          784,
+          789
+        ],
+        "darkestOfPaper": 0.3,
+        "contrastToPaper": 2.9,
+        "insideLightestOfPaper": 0.87
+      },
+      "noughtOfOne": 0.79
+    },
+    "fifth tile": {
+      "crop": [
+        665,
+        380,
+        690,
+        394
+      ],
+      "rows": [
+        381,
+        386
+      ],
+      "paperLight": 0.616,
+      "the 1": {
+        "columns": [
+          674,
+          678
+        ],
+        "darkestOfPaper": 0.31,
+        "contrastToPaper": 2.8
+      },
+      "the 0": {
+        "columns": [
+          679,
+          684
+        ],
+        "darkestOfPaper": 0.29,
+        "contrastToPaper": 2.9,
+        "insideLightestOfPaper": 0.9
+      },
+      "noughtOfOne": 1.05
+    },
+    "sixth tile": {
+      "crop": [
+        775,
+        380,
+        800,
+        394
+      ],
+      "rows": [
+        381,
+        386
+      ],
+      "paperLight": 0.614,
+      "the 1": {
+        "columns": [
+          784,
+          788
+        ],
+        "darkestOfPaper": 0.29,
+        "contrastToPaper": 2.9
+      },
+      "the 0": {
+        "columns": [
+          789,
+          795
+        ],
+        "darkestOfPaper": 0.26,
+        "contrastToPaper": 3.1,
+        "insideLightestOfPaper": 0.93
+      },
+      "noughtOfOne": 1.06
+    }
+  },
+  "readBy": "the shop's builder's script over this file (/tmp/b2025/build68.py, outside the repo)"
+}

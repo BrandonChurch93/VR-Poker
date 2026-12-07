@@ -1,0 +1,92 @@
+{
+  "what": "luminance (linear, 0.2126 R + 0.7152 G + 0.0722 B) of single pixels as parts of the paper's (the median of the crop about the figure). The figure's and the 8's columns and rows are set by hand from a map of each crop. Past the figure: the pixels of the strike's row and its two neighbours beyond the figure's columns that are under 0.7 of the paper's light, in an unbroken run from the figure. Contrast is (lighter + 0.05) / (darker + 0.05).",
+  "pixelsToADegreeAtTheMiddle": 25,
+  "struck $15": {
+    "crop": [
+      608,
+      338,
+      662,
+      351
+    ],
+    "paperLight": 0.641,
+    "figureColumns": [
+      626,
+      650
+    ],
+    "strikeRow": 344,
+    "pastTheFigure": {
+      "left": {
+        "px": 4,
+        "darkestOfPaper": 0.3,
+        "contrastToPaper": 2.8
+      },
+      "right": {
+        "px": 1,
+        "darkestOfPaper": 0.58,
+        "contrastToPaper": 1.6
+      }
+    }
+  },
+  "struck $8": {
+    "crop": [
+      516,
+      376,
+      560,
+      389
+    ],
+    "paperLight": 0.626,
+    "figureColumns": [
+      530,
+      545
+    ],
+    "strikeRow": 382,
+    "pastTheFigure": {
+      "left": {
+        "px": 4,
+        "darkestOfPaper": 0.22,
+        "contrastToPaper": 3.6
+      },
+      "right": {
+        "px": 2,
+        "darkestOfPaper": 0.56,
+        "contrastToPaper": 1.7
+      }
+    }
+  },
+  "the 8 of the struck $8": {
+    "columns": [
+      539,
+      545
+    ],
+    "rows": [
+      379,
+      385
+    ],
+    "darkestPixelOfPaper": 0.04,
+    "upperOpening": {
+      "rows": [
+        380,
+        381
+      ],
+      "columns": [
+        540,
+        544
+      ],
+      "lightestPixelOfPaper": 0.56,
+      "contrastToTheDigitsDarkestPixel": 5.2
+    },
+    "lowerOpening": {
+      "rows": [
+        383,
+        384
+      ],
+      "columns": [
+        540,
+        544
+      ],
+      "lightestPixelOfPaper": 0.7,
+      "contrastToTheDigitsDarkestPixel": 6.3
+    }
+  },
+  "readBy": "the shop's builder's script over this file (/tmp/b2025/build67.py, outside the repo)"
+}
