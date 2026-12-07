@@ -45,7 +45,13 @@ self.addEventListener("activate", (event) => {
 
 const isNetworkFirst = (url) => {
   const p = url.pathname;
-  return p.endsWith("/") || p.endsWith("/index.html") || p.endsWith("/packs/manifest.json") || p.endsWith("/lobby-still.json");
+  return (
+    p.endsWith("/") ||
+    p.endsWith("/index.html") ||
+    p.endsWith("/packs/manifest.json") ||
+    p.endsWith("/lobby-still.json") ||
+    p.endsWith("/lobby-still.png")
+  );
 };
 
 self.addEventListener("fetch", (event) => {
