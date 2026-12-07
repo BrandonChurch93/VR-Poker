@@ -207,3 +207,84 @@ describe("a thing's outline is the hull of its eight corners turned by qTurn, to
     expect(rounds, "round outlines met").toBeGreaterThan(0);
   });
 });
+
+// The outline around a set of points, hullOf, against its steps written out here as they stood on 22b60e6c:
+// the points copied and put in order by the engine's own sort (by x, then by z), the lower half and the upper
+// half walked, the two joined (the lead's B2341, 5: "then the pass's largest maker"; tests/table.steady-alloc
+// .test.ts, the sixth row, reads what hullOf makes). What is held here is that no outline moves: the same
+// points, the very same ones, in the same order, for sets with points twice, points in a line and points on a
+// grid, and for the sizes the warm pass hands it (8, 24, 28, 32 and 128 points). Sets with a NaN are not read:
+// no order of such a set is one order.
+describe("hullOf gives the outline its written-out steps give: the same points in the same order", () => {
+  const cross = (o: Flat, a: Flat, b: Flat) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const written = (points: Flat[]): Flat[] => {
+    const p = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    if (p.length < 3) return p;
+    const lower: Flat[] = [];
+    for (const q of p) {
+      while (lower.length >= 2 && cross(lower[lower.length - 2]!, lower[lower.length - 1]!, q) <= 0) lower.pop();
+      lower.push(q);
+    }
+    const upper: Flat[] = [];
+    for (let i = p.length - 1; i >= 0; i--) {
+      const q = p[i]!;
+      while (upper.length >= 2 && cross(upper[upper.length - 2]!, upper[upper.length - 1]!, q) <= 0) upper.pop();
+      upper.push(q);
+    }
+    lower.pop();
+    upper.pop();
+    return lower.concat(upper);
+  };
+
+  it("for 20,000 drawn sets of 0 to 128 points", () => {
+    let seed = 71207;
+    const next = (): number => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    const SETS = 20_000;
+    const SIZES = [0, 1, 2, 3, 4, 5, 8, 8, 8, 13, 24, 28, 32, 64, 128];
+    let read = 0;
+    let corners = 0;
+    let most = 0;
+    const off: string[] = [];
+    for (let k = 0; k < SETS; k++) {
+      const n = SIZES[Math.floor(next() * SIZES.length)]!;
+      const way = k % 5; // 0 any place on the felt, 1 a grid of 5 by 5 (points twice and in lines), 2 one line, 3 round outlines side by side, 4 some of the points handed in twice
+      const points: Flat[] = [];
+      for (let i = 0; i < n; i++) {
+        if (way === 0) points.push([next() * 1.2 - 0.6, next() * 1.2 - 0.6]);
+        else if (way === 1) points.push([Math.floor(next() * 5) * 0.05, Math.floor(next() * 5) * 0.05]);
+        else if (way === 2) points.push([Math.floor(next() * 9) * 0.01, 0.25]);
+        else if (way === 3) {
+          const c = Math.floor(i / LANDING.roundSides);
+          const a = ((i % LANDING.roundSides) / LANDING.roundSides) * Math.PI * 2;
+          points.push([c * 0.03 + 0.02 * Math.cos(a), 0.02 * Math.sin(a)]);
+        } else if (i > 0 && next() < 0.3) points.push(points[Math.floor(next() * i)]!);
+        else points.push([next() * 0.4 - 0.2, next() * 0.4 - 0.2]);
+      }
+      const before = [...points];
+      const want = written(points);
+      const got = hullOf(points);
+      read++;
+      corners += want.length;
+      most = Math.max(most, want.length);
+      const same = got.length === want.length && got.every((q, i) => q === want[i]) && points.length === before.length && points.every((q, i) => q === before[i]) && got !== points;
+      if (!same && off.length < 5) off.push(`set ${k} (${n} points, way ${way}): ${got.length} corners against ${want.length}`);
+    }
+    console.log(`MEASURED hullOf against its written-out steps: ${read.toLocaleString("en-US")} sets of 0 to 128 points, ${corners.toLocaleString("en-US")} corners (the most in one outline ${most}), ${off.length} sets not the same points in the same order; the list handed in is left as it was and is not the list given back`);
+    expect(read).toBe(SETS);
+    expect(most, "the most corners in one outline (the sets are not all small)").toBeGreaterThan(16);
+    expect(off, "sets whose outline is not the same points in the same order (the first five)").toEqual([]);
+  });
+
+  it("an outline given once is not changed by the next asking", () => {
+    const a = hullOf([[0, 0], [0.1, 0], [0.1, 0.1], [0, 0.1], [0.05, 0.05]]);
+    const kept = a.map((q) => q);
+    const b = hullOf([[1, 1], [1.2, 1], [1.2, 1.3], [1, 1.3], [1.1, 1.1], [1.1, 1.2], [1.05, 1.05]]);
+    expect(a.length).toBe(4);
+    expect(b.length).toBe(4);
+    expect(a.every((q, i) => q === kept[i]), "the first outline's points after the second asking").toBe(true);
+    expect(a).not.toBe(b);
+  });
+});
