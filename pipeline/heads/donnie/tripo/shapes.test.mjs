@@ -1070,3 +1070,25 @@ describe("Donnie's eyes: each painted disc on his painted disc, and no near-blac
     }
   }
 });
+
+/**
+ * B2129 (4): point 1457 (the skin point at the sideburn's foot whose rows 3050 and 6097 the hair's builder read). His two rows, as HIS
+ * readers count them on stills drawn by HIS tool in his game tree (rows_c_and_sp.py writes them down with every still's sha256):
+ * row C, the px under lum 60 on the line y 570 of the 70 degree still with the head turned toPlayer, no more than 2; row SP, the px
+ * lighter than his file's still in the box 1215,755,1265,780 of the 26.3 degree still at rest, no more than 10. Both bars are the hair's
+ * builder's. The lead's word: both read on ONE copy, and no head file is named before both are met; so the row reads the rough file
+ * that stands in this folder and nothing else. It says nothing of how the sideburn looks.
+ */
+describe("Donnie's rough head at point 1457: the hair's builder's rows C and SP are both met on the one file (B2129 (4))", () => {
+  const file = `${DIR}/point_1457_rows_c_and_sp.json`;
+  const doc = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { heads: {} };
+  it("rough: row C no more than 2 px on the line and row SP no more than 10 lighter px, on this file's own two stills", () => {
+    const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.rough.glb`)).digest("hex");
+    const hit = Object.entries(doc.heads).find(([, h]) => h.sha256 === own);
+    expect(hit, `no reading of this rough head file (sha256 ${own.slice(0, 8)}) in point_1457_rows_c_and_sp.json`).toBeTruthy();
+    const [, h] = hit;
+    console.log(`donnie tripo head, rough, sha256 ${own.slice(0, 8)}: row C ${h.rowC.hairPxOnTheLine} px on the line y 570 (x ${h.rowC.firstLastX}; bar ${doc.rowC.barPx}; his file ${doc.hisFile.rowC.hairPxOnTheLine}); row SP ${h.rowSP.lighterPx} lighter px in the box (bar ${doc.rowSP.barPx}), ${h.rowSP.darkerPx} darker; readers at ${doc.readers.commit.slice(0, 8)} on ${doc.readers.branch}`);
+    expect(h.rowC.hairPxOnTheLine).toBeLessThanOrEqual(doc.rowC.barPx);
+    expect(h.rowSP.lighterPx).toBeLessThanOrEqual(doc.rowSP.barPx);
+  });
+});
