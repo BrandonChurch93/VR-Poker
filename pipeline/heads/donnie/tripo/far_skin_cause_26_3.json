@@ -1,0 +1,165 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/far_skin_cause.py",
+ "checkout": {
+  "commit": "5a3633db53b1045ba54720d8805e9b1f4d1d9300",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "look": {
+  "sha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+  "toneCurve": "aces",
+  "exposure": 1.0
+ },
+ "frame": "the camera frame: x right, y up, z to the camera",
+ "heads": {
+  "his": {
+   "headSha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+   "drawer": "swiftshader",
+   "pagesCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+   "pagesFilesThatDifferFromTheCommit": 0,
+   "lightsWhoseShadowWasPinnedOff": [
+    "world.light.lamp"
+   ],
+   "linesRead": 37,
+   "stills": {
+    "lit": "755e885ccae6290323cd0e9f3cdf03ef9664f132857f98c6cd1d70ac61a6aa25",
+    "grey": "6522a97235398f7f88805b9f19b29269a3c94e4c03d535a8814e6bdc01410aa7",
+    "normals": "455b71cd6b6c76bb68de1316f7e7626f2cbc613bd1f27a4ce0e7b1a4f678d7f8",
+    "normalsShape": "0cb48f734ec882ca9b5455c96f7315c11819b91092bf10ba77f7b5d94f17248b",
+    "noShadow": "6522a97235398f7f88805b9f19b29269a3c94e4c03d535a8814e6bdc01410aa7",
+    "colour": "a1b4f99af3a399dd7b8f59ffcb787a18f41fc10b6704e33216748ef7cffb743d"
+   },
+   "far": {
+    "px": 185,
+    "greyLum_mean": 59.62,
+    "greyNoCastShadowLum_mean": 59.62,
+    "colourPictureAloneLum_mean": 175.44,
+    "colourPictureAlone_rgb_mean": [
+     233.63,
+     160.6,
+     151.05
+    ],
+    "shadingNormal_meanUnit_xyz": [
+     0.375,
+     0.137,
+     0.917
+    ],
+    "shapesNormal_meanUnit_xyz": [
+     0.422,
+     0.107,
+     0.9
+    ],
+    "degBetweenTheShadingAndTheShapesMeans": 3.35,
+    "leftOverOfTheUndoing_mean_shading_shape": [
+     0.25,
+     0.32
+    ]
+   },
+   "rim": {
+    "px": 111,
+    "greyLum_mean": 84.3,
+    "greyNoCastShadowLum_mean": 84.3,
+    "colourPictureAloneLum_mean": 146.37,
+    "colourPictureAlone_rgb_mean": [
+     208.55,
+     130.09,
+     124.5
+    ],
+    "shadingNormal_meanUnit_xyz": [
+     -0.456,
+     0.171,
+     0.874
+    ],
+    "shapesNormal_meanUnit_xyz": [
+     0.067,
+     0.093,
+     0.993
+    ],
+    "degBetweenTheShadingAndTheShapesMeans": 31.48,
+    "leftOverOfTheUndoing_mean_shading_shape": [
+     0.68,
+     0.26
+    ]
+   }
+  },
+  "file": {
+   "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+   "drawer": "swiftshader",
+   "pagesCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+   "pagesFilesThatDifferFromTheCommit": 0,
+   "lightsWhoseShadowWasPinnedOff": [
+    "world.light.lamp"
+   ],
+   "linesRead": 28,
+   "stills": {
+    "lit": "5d65e9734f29b1c2d4d85d5e187db7821905df7851f679c24417c0f16a5ef343",
+    "grey": "a6838613f36f2f5d44d7c5671273f1f8c29f0d3550a1918f45c1189ca429db3d",
+    "normals": "40c2a7d1eb2c3632d617d665595a8a85ebb8d004011a9b31af3bc355ddf211ba",
+    "normalsShape": "6c42850c410a66fe443d8530893e3cb5cd4f1bf1b69213f32a19c58251f3785f",
+    "noShadow": "a6838613f36f2f5d44d7c5671273f1f8c29f0d3550a1918f45c1189ca429db3d",
+    "colour": "ac35c2b0d65b26e60c05feda2bfae4abc9724dd1a7725cbac4492243f6237d69"
+   },
+   "far": {
+    "px": 140,
+    "greyLum_mean": 47.71,
+    "greyNoCastShadowLum_mean": 47.71,
+    "colourPictureAloneLum_mean": 175.08,
+    "colourPictureAlone_rgb_mean": [
+     233.17,
+     160.27,
+     150.74
+    ],
+    "shadingNormal_meanUnit_xyz": [
+     0.403,
+     0.063,
+     0.913
+    ],
+    "shapesNormal_meanUnit_xyz": [
+     0.445,
+     -0.061,
+     0.893
+    ],
+    "degBetweenTheShadingAndTheShapesMeans": 7.62,
+    "leftOverOfTheUndoing_mean_shading_shape": [
+     0.23,
+     0.34
+    ]
+   },
+   "rim": {
+    "px": 84,
+    "greyLum_mean": 54.77,
+    "greyNoCastShadowLum_mean": 54.77,
+    "colourPictureAloneLum_mean": 162.38,
+    "colourPictureAlone_rgb_mean": [
+     224.01,
+     146.4,
+     139.13
+    ],
+    "shadingNormal_meanUnit_xyz": [
+     0.088,
+     0.034,
+     0.996
+    ],
+    "shapesNormal_meanUnit_xyz": [
+     0.439,
+     -0.119,
+     0.891
+    ],
+    "degBetweenTheShadingAndTheShapesMeans": 22.88,
+    "leftOverOfTheUndoing_mean_shading_shape": [
+     0.24,
+     0.31
+    ]
+   }
+  }
+ },
+ "between": {
+  "far": {
+   "degBetweenTheTwoHeadsShadingNormalMeans": 4.53,
+   "degBetweenTheTwoHeadsShapesNormalMeans": 9.75
+  },
+  "rim": {
+   "degBetweenTheTwoHeadsShadingNormalMeans": 33.38,
+   "degBetweenTheTwoHeadsShapesNormalMeans": 25.42
+  }
+ }
+}
