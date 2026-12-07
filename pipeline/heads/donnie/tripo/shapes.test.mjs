@@ -1523,3 +1523,69 @@ describe("Donnie's lower lip's height on the page is no more than 0.140 of the m
     }
   }
 });
+
+/**
+ * B2338 (9), row first: the mustache's colour, in the head's own paint and on the page. Read by mustache_on_the_page.py
+ * (mustache_on_the_page.json) on the stills lips_on_the_page.json names (the light's trial_a 4afd7ee6; from the seat at 26.3 degrees
+ * upright; the laugh's peak as the faces' a62fce9cb lays it, by hand). On the approved sheet F3 (a /tmp copy; sheet_mustache.py's colour
+ * rule finds the px, which is not the page's rule): mean 95, 67, 62, lum 72.4, green over red 0.699 at rest; 86, 56, 52, lum 62.0, 0.654
+ * in the laugh (the readers' 95 to 105 and 0.72 to 0.74 are by their own measure). The bars are this builder's own and the lead has not
+ * ruled on them: F3's with a quarter's room, so lum 54.3 and green over red 0.524 or more at rest, 46.5 and 0.490 in the laugh.
+ * Two cells a tier and state. The first reads the head's own paint with no light on the mustache's px (Brandon's paint, B970 and
+ * B2295 (7): no repaint). The second reads the still. Where the first passes and the second fails, the page draws the paint darker and
+ * redder than it is; the json holds the drawn lum over the paint's. What the row cannot say: which of the lamps' colour, the tone curve
+ * or the grade does it. The readings must be of this very head file. It says nothing of how the mustache looks.
+ */
+describe("Donnie's mustache's colour against F3's with a quarter's room (B2338 (9))", () => {
+  const doc = JSON.parse(readFileSync(`${DIR}/mustache_on_the_page.json`, "utf8"));
+  for (const tier of ["film", "rough"]) {
+    for (const [state, says, lum, gr] of [["rest", "at rest", 54.3, 0.524], ["laugh", "at the laugh's peak", 46.5, 0.49]]) {
+      const own = () => createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+      it(`${tier}, ${says}: the head's own paint on the mustache's px, with no light, is lum ${lum} or more and green over red ${gr} or more, read on this head file`, () => {
+        const p = doc.tiers[tier][state].inTheHeadsOwnPaint;
+        console.log(`donnie tripo head, ${tier}, ${says}, the head's own paint on the mustache's ${doc.tiers[tier][state].px} px (F3 on the sheet lum ${doc.sheetF3[state].onTheSheet.lum}, ${doc.sheetF3[state].onTheSheet.greenOverRed}): ${p.meanColour.join(", ")}, lum ${p.lum}, green over red ${p.greenOverRed}`);
+        expect(doc.tiers[tier].headSha256).toBe(own());
+        expect(p.lum).toBeGreaterThanOrEqual(lum);
+        expect(p.greenOverRed).toBeGreaterThanOrEqual(gr);
+      });
+      it(`${tier}, ${says}, on the page from the seat at 26.3 degrees upright: the mustache's px are drawn at lum ${lum} or more and green over red ${gr} or more, read on this head file`, () => {
+        const t = doc.tiers[tier][state];
+        console.log(`donnie tripo head, ${tier}, ${says}, the page ${doc.page.checkout.commit.slice(0, 8)} (${doc.page.checkout.filesThatDifferFromTheCommit} files differ): the mustache's ${t.px} px drawn ${t.onThePage.meanColour.join(", ")}, lum ${t.onThePage.lum}, green over red ${t.onThePage.greenOverRed}; ${t.inTheHeadsOwnPaint.drawnLumOverThePaints} of the paint's lum`);
+        expect(doc.tiers[tier].headSha256).toBe(own());
+        expect(t.onThePage.lum).toBeGreaterThanOrEqual(lum);
+        expect(t.onThePage.greenOverRed).toBeGreaterThanOrEqual(gr);
+      });
+    }
+  }
+});
+
+/**
+ * B2338 (9), row first: the mustache's ends and its thickness on the page, by the same reader, as parts of the mustache's own width on
+ * the picture. On F3: the ends' lowest rows stand 0.091 and 0.102 of the width under the mouth's line at rest (17 and 19 px of 187),
+ * 0.057 and 0.076 in the laugh; the tip stands 0.037 and 0.054 of the width wide on the row 0.02 of the width over its lowest row at
+ * rest, 0.033 and 0.047 in the laugh; the height over the middle half of the width is 0.139 at rest and 0.109 in the laugh.
+ * The bars are this builder's own and the lead has not ruled on them, F3's with a quarter's room: each end hangs no more than 0.127 at
+ * rest and 0.094 in the laugh (F3's greater); each tip is 0.028 wide or more at rest and 0.025 in the laugh (F3's lesser); the height
+ * over the middle half is no more than 0.174 at rest and 0.137 in the laugh.
+ * His file rules the mustache's shape and paint at rest (B970): where a rest cell fails, the row says so and no more. It says nothing of
+ * how the mustache looks.
+ */
+describe("Donnie's mustache's ends and thickness on the page against F3's with a quarter's room (B2338 (9))", () => {
+  const doc = JSON.parse(readFileSync(`${DIR}/mustache_on_the_page.json`, "utf8"));
+  for (const tier of ["film", "rough"]) {
+    for (const [state, says, hang, tip, high] of [["rest", "at rest", 0.127, 0.028, 0.174], ["laugh", "at the laugh's peak", 0.094, 0.025, 0.137]]) {
+      it(`${tier}, ${says}, from the seat at 26.3 degrees upright: each end hangs no more than ${hang} of the mustache's width under the mouth's line, each tip is ${tip} of it wide or more, the middle half is no more than ${high} high, read on this head file`, () => {
+        const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+        const t = doc.tiers[tier][state];
+        const ends = Object.entries(t.ends);
+        console.log(`donnie tripo head, ${tier}, ${says}, the page ${doc.page.checkout.commit.slice(0, 8)} (${doc.page.checkout.filesThatDifferFromTheCommit} files differ): the mustache ${t.widthPx} px wide, the mouth's line y ${t.mouthsLineY}; ${ends.map(([n, e]) => `${n} hangs ${e.hangsUnderTheMouthsLine.px} px, ${e.hangsUnderTheMouthsLine.asPartOfTheWidth}, its tip ${e.widthOfTheTipAtPartsOfTheWidthOverItsLowestRow["0.02"]} wide`).join("; ")}; the middle half ${t.meanHeightOverTheMiddleHalfOfTheWidth.asPartOfTheWidth} high`);
+        expect(doc.tiers[tier].headSha256).toBe(own);
+        for (const [, e] of ends) {
+          expect(e.hangsUnderTheMouthsLine.asPartOfTheWidth).toBeLessThanOrEqual(hang);
+          expect(e.widthOfTheTipAtPartsOfTheWidthOverItsLowestRow["0.02"]).toBeGreaterThanOrEqual(tip);
+        }
+        expect(t.meanHeightOverTheMiddleHalfOfTheWidth.asPartOfTheWidth).toBeLessThanOrEqual(high);
+      });
+    }
+  }
+});
