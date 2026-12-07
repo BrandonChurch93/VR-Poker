@@ -1794,11 +1794,12 @@ describe("Donnie's laugh on the page: no lit px hangs in the black of the open m
 describe("Donnie's rough head carries the hair's fold's texels step nc1 and differs from the rough before it in 17 px of the normal picture alone (B2529 (1))", () => {
   const BEFORE = "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2";
   const own = () => createHash("sha256").update(readFileSync(`${DIR}/donnie-head.rough.glb`)).digest("hex");
-  it("rough: the draws, the materials' numbers, the nodes and the skins are those of the rough before it; of the pictures the normal one alone differs", () => {
-    const r = JSON.parse(readFileSync(`${DIR}/fold_texels_nc1_rows_sha256_fa1c1f2c_against_sha256_90406a6d.json`, "utf8"));
+  it("rough: a chain of two readings. Sha256 205d9630 against the rough before it (sha256 90406a6d): the draws, the materials' numbers, the nodes and the skins are the same and of the pictures the normal one alone differs. This folder's rough against sha256 205d9630: the shapes jawOpen and viseme_aa of the draw head differ at 42 points each and nothing else does", () => {
+    const STEP = "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6";
+    const r = JSON.parse(readFileSync(`${DIR}/fold_texels_nc1_rows_sha256_205d9630_against_sha256_90406a6d.json`, "utf8"));
     console.log(`donnie tripo head, rough, the step nc1 against sha256 ${r.a.sha256.slice(0, 8)}: read on sha256 ${r.b.sha256.slice(0, 8)} (${r.b.bytes} B); pictures' bytes ${r.pictures.a.map((p) => p.bytes).join(",")} then ${r.pictures.b.map((p) => p.bytes).join(",")}`);
     expect(r.a.sha256).toBe(BEFORE);
-    expect(r.b.sha256, "the reading is of this folder's rough file").toBe(own());
+    expect(r.b.sha256, "the first reading ends at the step's own file").toBe(STEP);
     for (const [name, d] of Object.entries(r.draws)) {
       expect(d.primitives[0], name).toBe(d.primitives[1]);
       for (const [row, v] of Object.entries(d.rows)) expect(v.equal, `${name} ${row}`).toBe(true);
@@ -1815,6 +1816,26 @@ describe("Donnie's rough head carries the hair's fold's texels step nc1 and diff
       if (m === "equal") continue;
       for (const k of Object.keys(m.a)) if (k !== "normalTexture") expect(m.b[k], `${name} ${k}`).toEqual(m.a[k]);
     }
+    // the second reading (B2757 (1)): this folder's rough (the rows back of B2686 (1)) against the step's own file
+    const c = JSON.parse(readFileSync(`${DIR}/rows_back_c7_rows_sha256_fa1c1f2c_against_sha256_205d9630.json`, "utf8"));
+    const cd = c.draws.head.shapes.differ;
+    console.log(`donnie tripo head, rough, sha256 ${c.b.sha256.slice(0, 8)} against sha256 ${c.a.sha256.slice(0, 8)}: the draw head's shapes that differ ${Object.entries(cd).map(([k, v]) => `${k} ${v.pointsThatDiffer} points (most ${v.mostMm} mm)`).join(", ")}`);
+    expect(c.a.sha256, "the second reading starts at the step's own file").toBe(STEP);
+    expect(c.b.sha256, "the second reading is of this folder's rough file").toBe(own());
+    for (const [name, d] of Object.entries(c.draws)) {
+      expect(d.primitives[0], name).toBe(d.primitives[1]);
+      for (const [row, v] of Object.entries(d.rows)) expect(v.equal, `${name} ${row}`).toBe(true);
+      expect(d.shapes.count[0], name).toBe(d.shapes.count[1]);
+      expect(d.shapeNamesEqual, name).toBe(true);
+      if (name !== "head") expect(Object.keys(d.shapes.differ), name).toEqual([]);
+    }
+    expect(Object.keys(cd).sort()).toEqual(["jawOpen:POSITION", "viseme_aa:POSITION"]);
+    expect(cd["jawOpen:POSITION"].pointsThatDiffer).toBe(42);
+    expect(cd["viseme_aa:POSITION"].pointsThatDiffer).toBe(42);
+    expect(c.nodesEqual).toBe(true);
+    expect(c.skinsEqual).toBe(true);
+    expect(c.pictures.a.map((p) => p.sha256)).toEqual(c.pictures.b.map((p) => p.sha256));
+    for (const [name, m] of Object.entries(c.materials)) expect(m, name).toBe("equal");
   });
   it("rough: 17 px of the normal picture differ, in one row of it, and no px of another picture", () => {
     const r = JSON.parse(readFileSync(`${DIR}/fold_texels_nc1_pictures_sha256_fa1c1f2c_against_sha256_90406a6d.json`, "utf8"));
