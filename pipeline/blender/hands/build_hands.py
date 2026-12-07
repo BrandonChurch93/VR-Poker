@@ -541,7 +541,11 @@ def generate_textures(level):
     paths["denim_rough"] = os.path.join(TEX_DIR, "denim_rough.png")
     save_png((denim_rough * 255.0).astype(np.uint8), paths["denim_rough"])
 
-    h_denim = np.clip(0.52 * weave_h + 0.14 * dn2 - 0.36 * groove_all + 0.38 * stitch_mask - 0.12 * stitch_trough, 0.0, 1.0)
+    # The fine ripple that stood here (0.14 * dn2, a noise of 28 cells) is out: from the seat it moved no pixel of the
+    # sleeves by more than 4 of 255 (MEASURED Dec 7, 2026, film, both sleeves; two blind readers took the two stills
+    # for one picture), and it broke the weave's repeat, which is what the PNG packs: denim_normal was 1,839,477
+    # bytes with it and is 1,004,581 without, 834,896 bytes of the left film file's 10,000,000.
+    h_denim = np.clip(0.52 * weave_h - 0.36 * groove_all + 0.38 * stitch_mask - 0.12 * stitch_trough, 0.0, 1.0)
     paths["denim_normal"] = os.path.join(TEX_DIR, "denim_normal.png")
     height_to_normal_png(h_denim, strength=3.4, out_path=paths["denim_normal"])
 
