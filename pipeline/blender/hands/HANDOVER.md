@@ -48,3 +48,20 @@ with an odd count (121) the normal picture's PNG grows from 1.01 MB to 1.48 MB o
 - MEASURED on ours from the seat at pass 51: rough 166, 83, 50 (1.32, r/g 1.99, g/b 1.66), film 158, 94, 77
   (1.12, 1.68, 1.22). On the colour sheet the thread reads 157, 81, 24 (film) and 156, 81, 29 (rough).
 - The sheet's colour is `stitch_col` in `build_hands.py`. The row for it is not committed until the mend is.
+
+### The button, as measured before its mend (pass 53, begun)
+
+- Tools: `pipeline/look/bench/hands_tools/button_measure.py` (the brass in a box of a picture: its size along its
+  own two axes, its median colour, how even it is) and `pipeline/blender/hands/swap_factors.py` (carries a material's
+  own three numbers, here the film tier's `hand_brass`, from a fresh build into the standing files).
+- MEASURED on the approved H5 copy (box 2040,1150,2160,1250, `--over 65`): 51 x 22 px (wide over long 0.44),
+  149, 101, 70, red over green 1.48, green over blue 1.44; 0.08 of its px lighter than 1.25 of its median luma,
+  0.02 darker than 0.75.
+- MEASURED on ours from the seat at pass 52 (boxes R 1708,1370,1768,1430; L 955,1360,1015,1420): 34 x 24 px (0.72),
+  165 to 168, 98 to 101, 29 to 31, red over green 1.66 to 1.68, green over blue 3.26 to 3.38; 0.24 to 0.27 lighter,
+  0.21 to 0.24 darker.
+- A change of the button's shape goes into the standing files by `swap_cloth.py --parts cloth,button`, which wants
+  the same counts of points and triangles and two fresh builds that differ in nothing else: so the old build and a
+  build with the new shape but the old material numbers; the material then by `swap_factors.py` (film) and
+  `swap_sheets.py --names rough_sheet_colour,rough_sheet_orm` (rough) from a build with the new numbers.
+  Two builds must not run at once: both write the same texture folder.
