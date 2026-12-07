@@ -11,6 +11,7 @@
 //   5. Everything else is UNKNOWN (the code and the file do not say which) or NONE (no part): he then holds
 //      the home pose, the first step of HOME_PERFORMANCE. Nothing is guessed in between.
 import type { ManState } from "../../../core/world";
+import { laughOnBeats } from "../../men/laughs";
 import { ACTIONS, LOOK_ACTIONS, LOOK_VARIANTS } from "../puppet/actions";
 
 /** The puppet's action -> the part id, as src/scenes/sal/parts.ts has it (tests/scene.sal.played.test.ts holds the two equal). */
@@ -135,12 +136,14 @@ export const playedFor = (action: string, variant: number, names: ReadonlySet<st
   return { kind: "PLAYS", name: `${part}.${clampedVariant + 1}`, why: variants === 1 ? "one in the puppet, one in the file" : `variant v plays ${part}.<v + 1> (${variants} and ${inFile})` };
 };
 
-/** Rule 3: the act's performance, when this action began with the line whose act it is (within one puppet step of the line). */
+/** Rule 3: the act's performance, when this action began with the line whose act it is (within one puppet step of the line), or is the row's laugh begun on the row's beats (src/scenes/men/laughs.ts, `laughOnBeats`). */
 export const actFor = (s: Readonly<Pick<ManState, "action" | "actionSince" | "lineId" | "lineSince" | "lastLineId">>, k: number, names: ReadonlySet<string>): string | null => {
   const line = s.lineId ?? s.lastLineId ?? null;
   if (line === null || ownProp(ACT_OF_LINE, line) !== s.action) return null;
   const late = s.actionSince - s.lineSince;
-  if (!Number.isFinite(late) || !Number.isFinite(k) || late < 0 || late >= 2 * k) return null;
+  // A laugh led by the row's beats begins on the row's first beat, not with the line: it is the row's own all the same (B2298 (4)).
+  const onBeats = s.action === "laugh" && laughOnBeats(line, s.lineSince, s.actionSince, k);
+  if (!onBeats && (!Number.isFinite(late) || !Number.isFinite(k) || late < 0 || late >= 2 * k)) return null;
   const name = `sal.act.${line}.1`;
   return names.has(name) ? name : null;
 };
