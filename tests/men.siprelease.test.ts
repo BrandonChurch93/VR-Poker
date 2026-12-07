@@ -34,14 +34,14 @@ import { config } from "../src/core/config";
 import type { World } from "../src/core/world";
 import { headOf } from "../src/faces/head";
 import { joinDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
-import { lookOffAt, lookOffsAt, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_EASE_STEPS, SIP_RELEASE, sipShareAt, type SipRow } from "../src/scenes/men/sip";
+import { lookOffAt, lookOffsAt, SIP_EASE_MINUS, SIP_EASE_PLUS, releaseFallOf, SIP_EASE_STEPS, SIP_RELEASE, sipShareAt, type SipRow } from "../src/scenes/men/sip";
 import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
 import { joinVince, seatVince } from "../src/scenes/vince/built/man";
 
 const SEEDS = [2, 1987, 3] as const;
 type Man = "Vince" | "Donnie";
 const MEN: readonly Man[] = ["Vince", "Donnie"];
-/** The bar for Vince, radians of the head's turn in one drawn step while a sip gives the look back (B2145 (3)). */
+/** The bar for both men (Vince: B2145 (3); Donnie: B2284 (3)), radians of the head's turn in one drawn step while a sip gives the look back. */
 const UNDER_RAD = 0.24;
 /** The tick the ruling names. */
 const NAMED = { seed: 1987, tick: 111320 } as const;
@@ -103,9 +103,8 @@ describe("the head's step while a sip gives the look back, over whole nights of 
     expect(k).toBe(4);
   });
 
-  it("Vince's own release is the six drawn steps after `back`, each giving back the same sixth; nothing up to `back` is changed; Donnie has none", () => {
+  it("Vince's own release is the six drawn steps after `back`, each giving back the same sixth; nothing up to `back` is changed", () => {
     const row: SipRow = { grab: 12, back: 39, steps: 60, top: 25, lowers: 30 };
-    expect(SIP_RELEASE.Donnie).toBeUndefined();
     const own = SIP_RELEASE.Vince!;
     expect(own.fall.length).toBe(SIP_EASE_STEPS);
     expect(own.fall.reduce((a, b) => a + b, 0)).toBeCloseTo(1, 12);
@@ -134,7 +133,41 @@ describe("the head's step while a sip gives the look back, over whole nights of 
     }
   });
 
-  it("Vince's head turns under 0.24 rad in every drawn step on which his sip's share comes off; Donnie's is printed", async () => {
+  it("Donnie's own release: a tenth each on a sip's last two fast steps, a list of its own for the sip that ends a step sooner; no fall over the common share's largest; nothing up to `back` is changed", () => {
+    const own = SIP_RELEASE.Donnie!;
+    // His three sips as the made file of his body's clips has them (src/scenes/donnie/built/seconds.json).
+    const his = Object.entries((JSON.parse(readFileSync(new URL("../src/scenes/donnie/built/seconds.json", import.meta.url), "utf8")) as { sips: Record<string, SipRow> }).sips);
+    expect(his.map(([name, row]) => `${name} ${row.steps - 1 - row.back}`)).toEqual(["donnie.action.sip.1 6", "donnie.action.sip.2 5", "donnie.action.sip.3 6"]);
+    expect(Object.keys(own.short ?? {})).toEqual(["5"]);
+    let common = 0, largest = 0;
+    for (const [name, row] of his) {
+      const fall = releaseFallOf(row, own);
+      const left = row.steps - 1 - row.back;
+      // Every step the clip has after `back` is his release's (B706 (1): nothing again 6 steps after `back`).
+      expect(fall.length, name).toBe(left);
+      expect(fall.length).toBeLessThanOrEqual(SIP_EASE_STEPS);
+      expect(fall).toBe(left === 5 ? own.short![5] : own.fall);
+      expect(fall.reduce((a, b) => a + b, 0), name).toBeCloseTo(1, 12);
+      // The two fast steps that end the clip: a tenth each (the wrist's steps there are the long ones).
+      expect(fall.slice(-2), name).toEqual([0.1, 0.1]);
+      for (let s = 0; s <= row.back; s++) expect(sipShareAt(row, s, own), `${name} step ${s}`).toBe(sipShareAt(row, s));
+      for (let s = row.back + 1; s < row.steps; s++) {
+        expect(sipShareAt(row, s - 1, own) - sipShareAt(row, s, own), `${name} step ${s}`).toBeCloseTo(fall[s - row.back - 1]!, 12);
+        common = Math.max(common, sipShareAt(row, s - 1) - sipShareAt(row, s));
+      }
+      expect(sipShareAt(row, row.steps - 1, own)).toBe(0);
+      largest = Math.max(largest, ...fall);
+      const rows = new Map([["sip", row]]);
+      for (let s = row.back; s < row.steps; s++) expect(lookOffAt(rows, { as: "PLAYS", name: "sip", step: s } as never, own)).toBe(sipShareAt(row, s, own));
+    }
+    console.log(`MEASURED the largest part of the look's turn given back in one drawn step in Donnie's sips: the common share ${common.toFixed(3)}, his own ${largest.toFixed(3)}`);
+    expect(largest).toBeLessThan(common);
+    // A sip with fewer steps after `back` than a list has keeps the common share (as Vince's does).
+    const tight: SipRow = { grab: 6, back: 29, steps: 34, top: 15, lowers: 20 };
+    for (let s = 0; s < tight.steps; s++) expect(sipShareAt(tight, s, own)).toBe(sipShareAt(tight, s));
+  });
+
+  it("Vince's head and Donnie's turn under 0.24 rad in every drawn step on which a sip's share comes off (Donnie's bar: the lead's B2284 (3))", async () => {
     const drawn = await men();
     const notUnder: string[] = [];
     for (const seed of SEEDS) {
@@ -145,7 +178,7 @@ describe("the head's step while a sip gives the look back, over whole nights of 
         if (seed === NAMED.seed && m === "Vince") console.log(`MEASURED the named tick: ${r.named ?? `no sip gives the look back at tick ${NAMED.tick} of seed ${NAMED.seed} in this night`}`);
         for (const o of r.notUnder) console.log(`NOT UNDER ${o}`);
         expect(r.steps).toBeGreaterThan(0);
-        if (m === "Vince") notUnder.push(...r.notUnder);
+        notUnder.push(...r.notUnder);
       }
     }
     expect(notUnder).toEqual([]);

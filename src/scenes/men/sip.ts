@@ -162,13 +162,33 @@ export const SIP_EASE_STEPS = 6;
  * 0.241 of it each on top of the clip's own turn of the head. What was read for it is in tests/men.siprelease's
  * head. His value: the same six steps (the lead's B706 (1): "nothing again 6 steps after it"), each giving back
  * the same sixth, so that no step carries more than 0.167 of the turn.
- * Donnie has none: his steps on which a sip gives the look back read under the bar (tests/men.siprelease prints
- * them), and his rows stay as they are.
+ *
+ * Donnie (the lead's B2182 (5): his far wrists; the seam with the men's builder: before the grab his, after
+ * `back` here). MEASURED with the look's shoulders' yaw at rest 20.0 degrees (src/scenes/men/sipyaw.tool.ts,
+ * rough): after `back` his right wrist's own steps are slow ones beside the glass and then three fast ones home
+ * (sip.1 steps 30 to 35 with the yaw at 0: 26.5, 26.6, 26.7, 47.8, 46.8, 46.9 mm; sip.2 steps 29 to 33: 39.8,
+ * 39.9, 47.8, 46.8, 46.8), and with the common share the turn coming back lengthens the second fast one over the
+ * bar (at 20.0: sip.1 51.2, 66.2, 54.6; sip.2 54.1, 72.9, 57.6). Two things bound his release. The fast steps:
+ * the first of them takes a large part of the turn and stays short, the two after it take a tenth each. The slow
+ * steps: the hand is still at the standing glass, and a turn given back too soon carries it through the glass
+ * (MEASURED with 0.28, 0.28, 0.28, 0.08, 0.08 for all three sips: 18 reads of the hand more than 2 mm inside the
+ * wall and 14 inside the hollow at 20.0, the deepest 18.3 mm, where the common share reads 0). So sip.1 and sip.3,
+ * six steps after `back`, keep nearly the common share on the three slow steps, and sip.2, whose clip ends a step
+ * sooner and whose hand leaves the glass faster, has a list of its own (`short`, by the steps left after `back`).
+ * Nothing comes 6 steps after `back` (B706 (1)). No fall is larger than the common share's largest in his clips
+ * (0.296 in sip.2).
  */
 export interface SipRelease {
   fall: readonly number[];
+  /** The list of a sip with exactly this many drawn steps after `back`, where a clip that ends sooner needs its own. */
+  short?: Readonly<Record<number, readonly number[]>>;
 }
-export const SIP_RELEASE: Readonly<Partial<Record<"Vince" | "Donnie", SipRelease>>> = { Vince: { fall: Array.from({ length: SIP_EASE_STEPS }, () => 1 / SIP_EASE_STEPS) } };
+export const SIP_RELEASE: Readonly<Partial<Record<"Vince" | "Donnie", SipRelease>>> = {
+  Vince: { fall: Array.from({ length: SIP_EASE_STEPS }, () => 1 / SIP_EASE_STEPS) },
+  Donnie: { fall: [0.09, 0.2, 0.25, 0.26, 0.1, 0.1], short: { 5: [0.26, 0.28, 0.26, 0.1, 0.1] } },
+};
+/** The falls of a man's own release in this sip: its list for the steps the clip has after `back`, else the man's. */
+export const releaseFallOf = (row: Readonly<SipRow>, release: Readonly<SipRelease>): readonly number[] => release.short?.[row.steps - 1 - row.back] ?? release.fall;
 
 /**
  * The share of the look's turn taken off at a step of a sip: 0 up to `grab` - 6, 1 from `grab` to `back`, 0 from
@@ -176,11 +196,12 @@ export const SIP_RELEASE: Readonly<Partial<Record<"Vince" | "Donnie", SipRelease
  */
 export const sipShareAt = (row: Readonly<SipRow>, step: number, release?: Readonly<SipRelease>): number => {
   if (step >= row.grab && step <= row.back) return 1;
-  if (release && step > row.back && release.fall.length <= row.steps - 1 - row.back) {
+  const fall = release ? releaseFallOf(row, release) : null;
+  if (fall && step > row.back && fall.length <= row.steps - 1 - row.back) {
     const done = step - row.back;
-    if (done >= release.fall.length) return 0;
+    if (done >= fall.length) return 0;
     let left = 1;
-    for (let i = 0; i < done; i++) left -= release.fall[i]!;
+    for (let i = 0; i < done; i++) left -= fall[i]!;
     return Math.min(1, Math.max(0, left));
   }
   if (step < row.grab) {
