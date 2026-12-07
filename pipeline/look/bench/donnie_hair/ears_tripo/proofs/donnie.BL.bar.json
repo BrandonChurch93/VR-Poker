@@ -1,0 +1,114 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/back_lines_bar.py",
+ "bend": "donnie.BL1.rest.json",
+ "box_x0_y0_x1_y1": [
+  1280,
+  560,
+  1350,
+  598
+ ],
+ "bars": {
+  "BLn_atMost": 5.64,
+  "BLc_atMostDeg": 18.25,
+  "largestBreak_underDeg": 15.7,
+  "whose": "the lead, B2501 (4): 1.25 times his file's 4.51 and 14.6; the break under 15.7"
+ },
+ "his": {
+  "still": "his.rough.x3.rest.rest.png",
+  "stillSha256": "f5bdec70c808cbce1b6fbf0685adce3eb24052b65d70df8af67b2ffae72e0dce",
+  "BLn": 4.511,
+  "BLc": 14.6
+ },
+ "kinds": {
+  "landed": {
+   "head": "donnie-head.rough.landed2.glb",
+   "headSha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+   "still": "landed.rough.x3.rest.rest.png",
+   "stillSha256": "8ebc0c7aa5ec54792a9a5903eb2a56919176077a360334067eafdf380d2b7544",
+   "BLn": 9.286,
+   "BLn_met": false,
+   "BLc": 20.0,
+   "BLc_met": false,
+   "largestBreakDeg": 31.3,
+   "largestBreak_edge": [
+    4904,
+    4907
+   ],
+   "largestBreak_met": false,
+   "edgesUnderTheBox": 18,
+   "BL_met": false
+  },
+  "nc1": {
+   "head": "nc1.glb",
+   "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+   "still": "nc1.rough.x3.rest.rest.png",
+   "stillSha256": "305e64065980f8b65898fcee8325417cd489a86c416790bc5afd5667c4862a9c",
+   "BLn": 9.248,
+   "BLn_met": false,
+   "BLc": 18.86,
+   "BLc_met": false,
+   "largestBreakDeg": 31.3,
+   "largestBreak_edge": [
+    4904,
+    4907
+   ],
+   "largestBreak_met": false,
+   "edgesUnderTheBox": 18,
+   "BL_met": false
+  },
+  "L3": {
+   "head": "L3.glb",
+   "headSha256": "daee74e573adb785ec73baa0ec8fde50ddd2e6a4f23fefe1a1f2c8cfd3f34f34",
+   "still": "L3.rough.x3.rest.rest.png",
+   "stillSha256": "3a297eeec284fa4d419dea49b566e809b2e652628cca6850c589eed0c0a307f8",
+   "BLn": 9.662,
+   "BLn_met": false,
+   "BLc": 15.01,
+   "BLc_met": true,
+   "largestBreakDeg": 36.4,
+   "largestBreak_edge": [
+    4904,
+    4907
+   ],
+   "largestBreak_met": false,
+   "edgesUnderTheBox": 18,
+   "BL_met": false
+  },
+  "ft5": {
+   "head": "ft5.glb",
+   "headSha256": "784c7ceeb43d77357ebe879e6f7fef64480d9a8c1b8ea12695b88d6da7b64953",
+   "still": "ft5.rough.x3.rest.rest.png",
+   "stillSha256": "a3a87279b991c6edf4449416bae2477f372bf773695e2ac365f8a673f44786d2",
+   "BLn": 9.624,
+   "BLn_met": false,
+   "BLc": 14.92,
+   "BLc_met": true,
+   "largestBreakDeg": 36.3,
+   "largestBreak_edge": [
+    4904,
+    4907
+   ],
+   "largestBreak_met": false,
+   "edgesUnderTheBox": 18,
+   "BL_met": false
+  },
+  "ss10": {
+   "head": "ss10.glb",
+   "headSha256": "342efb70dab450a97e704628770df343111282c159d18b4a2d0c036ca56e0a23",
+   "still": "ss10.rough.x3.rest.rest.png",
+   "stillSha256": "7ee2584af632bb360109c32d54f4d199c0147a0c2838615ab11ffc2f856edd2c",
+   "BLn": 9.474,
+   "BLn_met": false,
+   "BLc": 18.88,
+   "BLc_met": false,
+   "largestBreakDeg": 38.3,
+   "largestBreak_edge": [
+    4904,
+    4907
+   ],
+   "largestBreak_met": false,
+   "edgesUnderTheBox": 18,
+   "BL_met": false
+  }
+ }
+}
