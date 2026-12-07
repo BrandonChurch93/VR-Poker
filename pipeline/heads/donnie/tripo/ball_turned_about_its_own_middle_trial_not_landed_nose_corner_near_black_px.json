@@ -1,0 +1,1147 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/nose_corner_dark_px.py",
+ "stillsBy": "pipeline/heads/donnie/tripo/ring_still.mjs",
+ "nearBlackUnderSum": 60,
+ "boxes": {
+  "13.3": [
+   706,
+   262,
+   736,
+   292
+  ],
+  "26.3": [
+   673,
+   304,
+   690,
+   330
+  ]
+ },
+ "bar": 0,
+ "whoseBar": "the lead's, B2150 (4) (b)",
+ "heads": {
+  "turned.rough": {
+   "sha256": "1015a8a80a520228b92e74f78645353366fe0664c6f68ac87daed064b1f63b82",
+   "tier": "rough",
+   "stills": {
+    "13.3": {
+     "still": "tn.rough.held.13.3.gl.png",
+     "stillSha256": "c8ababb5f4a067fe44a3357170866133571202b5aea0f63815e747537fb90dd1",
+     "box": [
+      706,
+      262,
+      736,
+      292
+     ],
+     "nearBlackPx": 3,
+     "nearBlackPxAre": [
+      [
+       719,
+       277,
+       [
+        35,
+        9,
+        5
+       ]
+      ],
+      [
+       718,
+       278,
+       [
+        37,
+        11,
+        6
+       ]
+      ],
+      [
+       717,
+       279,
+       [
+        39,
+        12,
+        7
+       ]
+      ]
+     ],
+     "ofThemJoinedToANearBlackPatchOver60Px": 0,
+     "drawerAsked": "gl",
+     "checkout": {
+      "commit": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8",
+      "parents": [
+       "165cafa098757cda647e010bc67fd7e0b19f48c9",
+       "f379a9d3adefb7ac8de3a4f6cd142f2caad7d09b"
+      ],
+      "filesThatDifferFromTheCommit": 0
+     },
+     "camera": {
+      "placeM": [
+       0,
+       1.25,
+       0.898
+      ],
+      "aimM": [
+       0.827,
+       1.26,
+       0
+      ],
+      "fovDeg": 13.3
+     },
+     "lookHeldOnM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+     "eyeShapesThePageHadSetAtTheStill": {
+      "eyeBlinkLeft": 0.0101,
+      "eyeLookDownLeft": 0.057,
+      "eyeLookOutLeft": 0.4296,
+      "eyeBlinkRight": 0.0101,
+      "eyeLookDownRight": 0.057,
+      "eyeLookInRight": 0.5989
+     },
+     "ballsTurnAtTheStillDeg": {
+      "eyeball_L": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 13.75
+      },
+      "eyeball_R": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 17.97
+      }
+     }
+    },
+    "26.3": {
+     "still": "tn.rough.held.26.3.gl.png",
+     "stillSha256": "28090626584c8781d185cf5ff16cd93ea386a9e4ea042a3413849c488a20e8dd",
+     "box": [
+      673,
+      304,
+      690,
+      330
+     ],
+     "nearBlackPx": 0,
+     "nearBlackPxAre": [],
+     "ofThemJoinedToANearBlackPatchOver60Px": 0,
+     "drawerAsked": "gl",
+     "checkout": {
+      "commit": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8",
+      "parents": [
+       "165cafa098757cda647e010bc67fd7e0b19f48c9",
+       "f379a9d3adefb7ac8de3a4f6cd142f2caad7d09b"
+      ],
+      "filesThatDifferFromTheCommit": 0
+     },
+     "camera": {
+      "placeM": [
+       0,
+       1.25,
+       0.898
+      ],
+      "aimM": [
+       0.827,
+       1.26,
+       0
+      ],
+      "fovDeg": 26.3
+     },
+     "lookHeldOnM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+     "eyeShapesThePageHadSetAtTheStill": {
+      "eyeBlinkLeft": 0.0101,
+      "eyeLookDownLeft": 0.057,
+      "eyeLookOutLeft": 0.4296,
+      "eyeBlinkRight": 0.0101,
+      "eyeLookDownRight": 0.057,
+      "eyeLookInRight": 0.5989
+     },
+     "ballsTurnAtTheStillDeg": {
+      "eyeball_L": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 13.75
+      },
+      "eyeball_R": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 17.97
+      }
+     }
+    }
+   }
+  },
+  "turned.film": {
+   "sha256": "44082ac77f275f8a502d4311311e245736dfef4f1243f27f77b813340dbb8762",
+   "tier": "film",
+   "stills": {
+    "13.3": {
+     "still": "tn.film.held.13.3.gl.png",
+     "stillSha256": "7a0783e89ad787621a1156d01683e0753fcdb3f3c771dfbeeca04a0e9253bff3",
+     "box": [
+      706,
+      262,
+      736,
+      292
+     ],
+     "nearBlackPx": 37,
+     "nearBlackPxAre": [
+      [
+       726,
+       262,
+       [
+        38,
+        8,
+        4
+       ]
+      ],
+      [
+       727,
+       262,
+       [
+        35,
+        7,
+        4
+       ]
+      ],
+      [
+       728,
+       262,
+       [
+        32,
+        6,
+        3
+       ]
+      ],
+      [
+       729,
+       262,
+       [
+        30,
+        5,
+        3
+       ]
+      ],
+      [
+       730,
+       262,
+       [
+        28,
+        5,
+        3
+       ]
+      ],
+      [
+       731,
+       262,
+       [
+        25,
+        4,
+        2
+       ]
+      ],
+      [
+       732,
+       262,
+       [
+        22,
+        3,
+        2
+       ]
+      ],
+      [
+       725,
+       263,
+       [
+        39,
+        8,
+        5
+       ]
+      ],
+      [
+       726,
+       263,
+       [
+        36,
+        7,
+        4
+       ]
+      ],
+      [
+       727,
+       263,
+       [
+        34,
+        7,
+        4
+       ]
+      ],
+      [
+       728,
+       263,
+       [
+        32,
+        6,
+        3
+       ]
+      ],
+      [
+       729,
+       263,
+       [
+        31,
+        6,
+        3
+       ]
+      ],
+      [
+       730,
+       263,
+       [
+        30,
+        5,
+        3
+       ]
+      ],
+      [
+       724,
+       264,
+       [
+        40,
+        9,
+        5
+       ]
+      ],
+      [
+       725,
+       264,
+       [
+        38,
+        8,
+        4
+       ]
+      ],
+      [
+       726,
+       264,
+       [
+        36,
+        7,
+        4
+       ]
+      ],
+      [
+       727,
+       264,
+       [
+        34,
+        7,
+        4
+       ]
+      ],
+      [
+       728,
+       264,
+       [
+        33,
+        7,
+        4
+       ]
+      ],
+      [
+       729,
+       264,
+       [
+        31,
+        6,
+        3
+       ]
+      ],
+      [
+       723,
+       265,
+       [
+        41,
+        9,
+        5
+       ]
+      ],
+      [
+       724,
+       265,
+       [
+        38,
+        8,
+        4
+       ]
+      ],
+      [
+       725,
+       265,
+       [
+        37,
+        7,
+        4
+       ]
+      ],
+      [
+       726,
+       265,
+       [
+        35,
+        7,
+        4
+       ]
+      ],
+      [
+       727,
+       265,
+       [
+        34,
+        7,
+        4
+       ]
+      ],
+      [
+       722,
+       266,
+       [
+        42,
+        9,
+        5
+       ]
+      ],
+      [
+       723,
+       266,
+       [
+        40,
+        8,
+        5
+       ]
+      ],
+      [
+       724,
+       266,
+       [
+        38,
+        8,
+        4
+       ]
+      ],
+      [
+       725,
+       266,
+       [
+        36,
+        7,
+        4
+       ]
+      ],
+      [
+       726,
+       266,
+       [
+        35,
+        7,
+        4
+       ]
+      ],
+      [
+       722,
+       267,
+       [
+        42,
+        9,
+        5
+       ]
+      ],
+      [
+       723,
+       267,
+       [
+        41,
+        9,
+        5
+       ]
+      ],
+      [
+       724,
+       267,
+       [
+        39,
+        9,
+        5
+       ]
+      ],
+      [
+       725,
+       267,
+       [
+        37,
+        8,
+        4
+       ]
+      ],
+      [
+       723,
+       268,
+       [
+        42,
+        10,
+        6
+       ]
+      ],
+      [
+       724,
+       268,
+       [
+        40,
+        9,
+        5
+       ]
+      ],
+      [
+       723,
+       269,
+       [
+        43,
+        10,
+        6
+       ]
+      ],
+      [
+       711,
+       281,
+       [
+        43,
+        10,
+        5
+       ]
+      ]
+     ],
+     "ofThemJoinedToANearBlackPatchOver60Px": 36,
+     "drawerAsked": "gl",
+     "checkout": {
+      "commit": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8",
+      "parents": [
+       "165cafa098757cda647e010bc67fd7e0b19f48c9",
+       "f379a9d3adefb7ac8de3a4f6cd142f2caad7d09b"
+      ],
+      "filesThatDifferFromTheCommit": 0
+     },
+     "camera": {
+      "placeM": [
+       0,
+       1.25,
+       0.898
+      ],
+      "aimM": [
+       0.827,
+       1.26,
+       0
+      ],
+      "fovDeg": 13.3
+     },
+     "lookHeldOnM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+     "eyeShapesThePageHadSetAtTheStill": {
+      "eyeBlinkLeft": 0.0101,
+      "eyeLookDownLeft": 0.057,
+      "eyeLookOutLeft": 0.4296,
+      "eyeBlinkRight": 0.0101,
+      "eyeLookDownRight": 0.057,
+      "eyeLookInRight": 0.5989
+     },
+     "ballsTurnAtTheStillDeg": {
+      "eyeball_L": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 13.75
+      },
+      "eyeball_R": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 17.97
+      }
+     }
+    },
+    "26.3": {
+     "still": "tn.film.held.26.3.gl.png",
+     "stillSha256": "ec1ce7983eecb42ec7ba90964b1775a1dd4b23171b878343ed151f594b5d7cec",
+     "box": [
+      673,
+      304,
+      690,
+      330
+     ],
+     "nearBlackPx": 57,
+     "nearBlackPxAre": [
+      [
+       673,
+       304,
+       [
+        40,
+        10,
+        5
+       ]
+      ],
+      [
+       674,
+       304,
+       [
+        39,
+        9,
+        5
+       ]
+      ],
+      [
+       675,
+       304,
+       [
+        37,
+        9,
+        5
+       ]
+      ],
+      [
+       676,
+       304,
+       [
+        33,
+        7,
+        4
+       ]
+      ],
+      [
+       677,
+       304,
+       [
+        30,
+        6,
+        3
+       ]
+      ],
+      [
+       678,
+       304,
+       [
+        27,
+        5,
+        3
+       ]
+      ],
+      [
+       679,
+       304,
+       [
+        26,
+        5,
+        2
+       ]
+      ],
+      [
+       680,
+       304,
+       [
+        27,
+        5,
+        3
+       ]
+      ],
+      [
+       681,
+       304,
+       [
+        27,
+        5,
+        3
+       ]
+      ],
+      [
+       682,
+       304,
+       [
+        30,
+        6,
+        3
+       ]
+      ],
+      [
+       683,
+       304,
+       [
+        35,
+        8,
+        4
+       ]
+      ],
+      [
+       684,
+       304,
+       [
+        38,
+        9,
+        5
+       ]
+      ],
+      [
+       673,
+       305,
+       [
+        41,
+        10,
+        6
+       ]
+      ],
+      [
+       674,
+       305,
+       [
+        40,
+        10,
+        5
+       ]
+      ],
+      [
+       675,
+       305,
+       [
+        37,
+        8,
+        5
+       ]
+      ],
+      [
+       676,
+       305,
+       [
+        32,
+        7,
+        4
+       ]
+      ],
+      [
+       677,
+       305,
+       [
+        31,
+        6,
+        3
+       ]
+      ],
+      [
+       678,
+       305,
+       [
+        30,
+        6,
+        3
+       ]
+      ],
+      [
+       679,
+       305,
+       [
+        30,
+        6,
+        3
+       ]
+      ],
+      [
+       680,
+       305,
+       [
+        30,
+        6,
+        3
+       ]
+      ],
+      [
+       681,
+       305,
+       [
+        32,
+        7,
+        4
+       ]
+      ],
+      [
+       682,
+       305,
+       [
+        37,
+        9,
+        5
+       ]
+      ],
+      [
+       674,
+       306,
+       [
+        39,
+        9,
+        5
+       ]
+      ],
+      [
+       675,
+       306,
+       [
+        36,
+        8,
+        5
+       ]
+      ],
+      [
+       676,
+       306,
+       [
+        37,
+        9,
+        5
+       ]
+      ],
+      [
+       677,
+       306,
+       [
+        36,
+        8,
+        4
+       ]
+      ],
+      [
+       678,
+       306,
+       [
+        33,
+        7,
+        4
+       ]
+      ],
+      [
+       679,
+       306,
+       [
+        29,
+        6,
+        3
+       ]
+      ],
+      [
+       680,
+       306,
+       [
+        37,
+        9,
+        5
+       ]
+      ],
+      [
+       674,
+       307,
+       [
+        39,
+        9,
+        5
+       ]
+      ],
+      [
+       675,
+       307,
+       [
+        37,
+        9,
+        5
+       ]
+      ],
+      [
+       676,
+       307,
+       [
+        38,
+        9,
+        5
+       ]
+      ],
+      [
+       677,
+       307,
+       [
+        40,
+        10,
+        5
+       ]
+      ],
+      [
+       673,
+       308,
+       [
+        41,
+        10,
+        6
+       ]
+      ],
+      [
+       674,
+       308,
+       [
+        40,
+        10,
+        5
+       ]
+      ],
+      [
+       675,
+       308,
+       [
+        39,
+        9,
+        5
+       ]
+      ],
+      [
+       676,
+       308,
+       [
+        39,
+        9,
+        5
+       ]
+      ],
+      [
+       687,
+       308,
+       [
+        38,
+        8,
+        5
+       ]
+      ],
+      [
+       689,
+       308,
+       [
+        9,
+        1,
+        0
+       ]
+      ],
+      [
+       673,
+       309,
+       [
+        42,
+        10,
+        6
+       ]
+      ],
+      [
+       674,
+       309,
+       [
+        42,
+        10,
+        6
+       ]
+      ],
+      [
+       685,
+       309,
+       [
+        40,
+        9,
+        5
+       ]
+      ],
+      [
+       686,
+       309,
+       [
+        24,
+        4,
+        2
+       ]
+      ],
+      [
+       687,
+       309,
+       [
+        35,
+        7,
+        4
+       ]
+      ],
+      [
+       688,
+       309,
+       [
+        20,
+        3,
+        1
+       ]
+      ],
+      [
+       673,
+       310,
+       [
+        42,
+        11,
+        6
+       ]
+      ],
+      [
+       684,
+       310,
+       [
+        35,
+        7,
+        4
+       ]
+      ],
+      [
+       685,
+       310,
+       [
+        26,
+        4,
+        2
+       ]
+      ],
+      [
+       686,
+       310,
+       [
+        24,
+        3,
+        2
+       ]
+      ],
+      [
+       683,
+       311,
+       [
+        36,
+        7,
+        4
+       ]
+      ],
+      [
+       684,
+       311,
+       [
+        32,
+        6,
+        3
+       ]
+      ],
+      [
+       685,
+       311,
+       [
+        27,
+        4,
+        2
+       ]
+      ],
+      [
+       682,
+       312,
+       [
+        39,
+        8,
+        4
+       ]
+      ],
+      [
+       683,
+       312,
+       [
+        34,
+        7,
+        4
+       ]
+      ],
+      [
+       681,
+       313,
+       [
+        41,
+        9,
+        5
+       ]
+      ],
+      [
+       682,
+       313,
+       [
+        37,
+        8,
+        4
+       ]
+      ],
+      [
+       681,
+       314,
+       [
+        43,
+        10,
+        6
+       ]
+      ]
+     ],
+     "ofThemJoinedToANearBlackPatchOver60Px": 40,
+     "drawerAsked": "gl",
+     "checkout": {
+      "commit": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8",
+      "parents": [
+       "165cafa098757cda647e010bc67fd7e0b19f48c9",
+       "f379a9d3adefb7ac8de3a4f6cd142f2caad7d09b"
+      ],
+      "filesThatDifferFromTheCommit": 0
+     },
+     "camera": {
+      "placeM": [
+       0,
+       1.25,
+       0.898
+      ],
+      "aimM": [
+       0.827,
+       1.26,
+       0
+      ],
+      "fovDeg": 26.3
+     },
+     "lookHeldOnM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+     "eyeShapesThePageHadSetAtTheStill": {
+      "eyeBlinkLeft": 0.0101,
+      "eyeLookDownLeft": 0.057,
+      "eyeLookOutLeft": 0.4296,
+      "eyeBlinkRight": 0.0101,
+      "eyeLookDownRight": 0.057,
+      "eyeLookInRight": 0.5989
+     },
+     "ballsTurnAtTheStillDeg": {
+      "eyeball_L": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 13.75
+      },
+      "eyeball_R": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 17.97
+      }
+     }
+    }
+   }
+  }
+ }
+}

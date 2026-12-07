@@ -1,0 +1,58 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/eye_axis.py",
+ "read": {
+  "file": "donnie-head.film.glb",
+  "sha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+  "bytes": 9884164
+ },
+ "eyes": {
+  "eyeball_L": {
+   "points": 434,
+   "forwardWasToHisLeftDeg": 6.07,
+   "forwardWasDownDeg": 0.23,
+   "turnedDeg": 6.07,
+   "forwardIsFromTheHeadsForwardDeg": 0.0,
+   "ballsRadiusMm": 23.75,
+   "thePaintedDiscsMiddleMovedOnTheBallMm": 2.52,
+   "radiiLeastMiddleMostMmBeforeAndAfter": [
+    [
+     23.5,
+     23.752,
+     25.1
+    ],
+    [
+     23.5,
+     23.752,
+     25.1
+    ]
+   ]
+  },
+  "eyeball_R": {
+   "points": 434,
+   "forwardWasToHisLeftDeg": -4.23,
+   "forwardWasDownDeg": -1.31,
+   "turnedDeg": 4.43,
+   "forwardIsFromTheHeadsForwardDeg": 0.0,
+   "ballsRadiusMm": 23.62,
+   "thePaintedDiscsMiddleMovedOnTheBallMm": 1.82,
+   "radiiLeastMiddleMostMmBeforeAndAfter": [
+    [
+     23.5,
+     23.615,
+     25.1
+    ],
+    [
+     23.5,
+     23.615,
+     25.1
+    ]
+   ]
+  }
+ },
+ "wrote": {
+  "file": "tn.film.glb",
+  "sha256": "44082ac77f275f8a502d4311311e245736dfef4f1243f27f77b813340dbb8762",
+  "bytes": 9884156
+ },
+ "everythingElse": "as it was: the head, its shapes, the mouth, the hair, the pictures, the balls' middles, colours and triangles"
+}

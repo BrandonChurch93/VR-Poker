@@ -9,7 +9,8 @@ handed to setCamera) with its record beside it; the head's sha256, tier, camera 
 when R + G + B is under 60 (of 765). The box is fixed per number handed to setCamera: 13.3 -> 706,262,736,292; 26.3 -> 673,304,690,330
 (x0, y0, x1, y1, the last not counted): where the two lids meet at the nose side of the picture's right eye on the named pair. Said per
 still: the count, each px and its colour, and whether any counted px is joined (by its sides or corners, in the whole still) to a
-near-black patch of over 60 px: that would be the pupil come into the box, not the corner, and is said, not hidden.
+near-black patch of over 60 px: a larger dark thing come into the box (the pupil; or, on film, where the lids cast, the dark band under the
+upper lid), said, not hidden and not taken off the count.
 """
 import argparse, hashlib, json, os
 import numpy as np
