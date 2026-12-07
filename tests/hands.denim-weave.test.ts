@@ -202,6 +202,11 @@ const weaveOf = (
 // The approved pictures' least and most, by weave_measure.py (H5 0.330, H3 0.378).
 const FINE_LEAST = 0.33;
 const FINE_MOST = 0.38;
+// The film's sheet stands in the upper part of that bar: the film's page draws a pixel from 16 samples, which
+// average a thread about 4 px across. MEASURED from the seat, eyes at rest, film, with the lens at 0 (Dec 7, 2026):
+// a sheet that reads 0.346 gives 0.311 on the left sleeve and 0.252 on the right; one that reads 0.377 gives 0.330
+// and 0.265. (With the lens as config/look.json has it, 0.0015 m, the 0.346 sheet gives 0.156 and 0.103.)
+const FILM_FINE_LEAST = 0.365;
 // The sheet's mean in linear light, as sRGB, that keeps the sleeve's colour from the eyes, and how far a channel may
 // stand from it.
 const LIGHT_HELD = [68.8, 97.6, 137.5];
@@ -233,7 +238,7 @@ describe("the denim of his sleeves reads as woven cloth", () => {
         `${side} film: fine ${got.fine.toFixed(3)}, coarse ${got.coarse.toFixed(3)}, light ${got.light.map((v) => v.toFixed(1)).join(", ")}`,
       );
       console.log(rows[rows.length - 1]);
-      expect(got.fine).toBeGreaterThanOrEqual(FINE_LEAST);
+      expect(got.fine).toBeGreaterThanOrEqual(FILM_FINE_LEAST);
       expect(got.fine).toBeLessThanOrEqual(FINE_MOST);
       expect(got.coarse).toBeGreaterThanOrEqual(BROAD_LEAST);
       expect(got.coarse).toBeLessThanOrEqual(BROAD_MOST);
