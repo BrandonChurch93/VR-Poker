@@ -100,7 +100,9 @@ export const captionsAskedOf = (o) => {
  */
 /** The record's field words, for each state of wordsSeenOf (B1870 (ii): three states told apart, and two more that are neither). */
 const WORDS_SAID = { "words shown whole": "shown whole", "words not shown whole": "not shown whole", "no words in the row": "none in the row", "no word owed in these frames": "none owed in these frames", "words not read": "not read" };
-export const captionsRecordOf = ({ asked = null, pageFirst, pageLast, take = null, plates = null, words = null }) => {
+/** The record's field plateWords where the letters were not read (B1906 (2)). */
+const LETTERS_NOT_READ = "not read";
+export const captionsRecordOf = ({ asked = null, pageFirst, pageLast, take = null, plates = null, words = null, letters = null }) => {
   const read = typeof pageFirst === "boolean" || typeof pageLast === "boolean";
   const page = read ? pageFirst === true || pageLast === true : asked === "on";
   // B1856 (2): true only when the plate was MEASURED whole in the picture; the switches alone do not say it.
@@ -108,19 +110,29 @@ export const captionsRecordOf = ({ asked = null, pageFirst, pageLast, take = nul
   const seenWords = words
     ? ` The plates in the picture: MEASURED from window.vrPoker.info().plateBoxes after each frame. The words owed (B1870 (i)): a frame inside the span of a word the script gives the row (script/lines.json, the word times of public/audio/manifest.json), from 2 frames after the word begins, owes the speaker's plate ${words.atLeast} or more inside the frame (what stands in front of a plate is not read). The field words says one of: "shown whole" (captions true: the switches on, every owed frame has it, and no plate drawn is cut), "not shown whole" (captions false), "none in the row" (no words in the row: the lines that sound have none in the script; captions null, neither true nor false), "none owed in these frames" (a piece of a row cut clear of its words; captions null), "not read" (captions false). A frame in which a file sounds and the script gives no word at that time is counted apart (voicedNoWordFrames) and does not make captions false. This clip: ${words.state ?? "words not read"}.`
     : " The plates in the picture: NOT MEASURED (this page gives no info().plateBoxes, or a chunk was drawn before the tool read them), so captions is not said true (B1856 (2)).";
+  // B1906 (2): the plate's letters beside the script's line. A plate whole in the picture with other words than the
+  // script's, or with none, is not captions true; nor is one whose letters were not read.
+  const plateWords = letters?.state ?? LETTERS_NOT_READ;
+  const seenLetters = letters
+    ? ` The plate's letters (B1906 (2)): MEASURED from the page's own list after each frame, the words it hangs (window.vrPoker.state().ui.captions[i].text of each caption with a place), not a reading of px; set beside the row's line in script/lines.json (spoken) of the tool's tree in the field letters. The field plateWords says one of: "as the script" (every part hung is found in the row's line as whole words, in order; a line break stands for a space), "differ" (captions false), "a plate with no words" (captions false), "none hung", "not read" (not said true). This clip: ${plateWords}.`
+    : " The plate's letters: NOT READ (this page gives no state().ui.captions, the tree has no script/lines.json, or a chunk was drawn before the tool read them), so captions is not said true (B1906 (2)).";
+  const bySwitchAndPlace = !(page && take !== false) ? false : state === "words shown whole" ? true : state === "no words in the row" || state === "no word owed in these frames" ? null : false;
+  const lettersFail = plateWords === "differ" || plateWords === "a plate with no words" || (plateWords === LETTERS_NOT_READ && (words?.plateFrames ?? 0) > 0);
   return {
-    captions: !(page && take !== false) ? false : state === "words shown whole" ? true : state === "no words in the row" || state === "no word owed in these frames" ? null : false,
+    captions: bySwitchAndPlace === true ? plateWords === "as the script" : bySwitchAndPlace === null ? (lettersFail ? false : null) : false,
     words: WORDS_SAID[state],
+    plateWords,
     captionsRead: {
       what: (read
         ? "MEASURED by the recorder: window.vrPoker.info().captions just after the clip's first and last frames were drawn (the page's switch a frame is drawn with), and the take's own switch (its field captions). true: the plates of the page's words are drawn wherever a man speaks in the clip. " + (plates ? "The frames that hold a plate are counted from window.vrPoker.info().plates after each frame was drawn." : "It reads the switches, not which frames hold a plate (this page gives no info().plates).")
-        : "NOT READ: the page gave no switch; this is what the command asked, and the take's own switch.") + seenWords,
+        : "NOT READ: the page gave no switch; this is what the command asked, and the take's own switch.") + seenWords + seenLetters,
       asked,
       pageFirst: typeof pageFirst === "boolean" ? pageFirst : null,
       pageLast: typeof pageLast === "boolean" ? pageLast : null,
       take: typeof take === "boolean" ? take : null,
       plates,
       words,
+      letters,
     },
   };
 };
@@ -177,7 +189,11 @@ export const wordsRowOf = (frame, read, { spansOf = null, ticksPerFrame = 2, sla
   // The page uses its sheets in order, whoever speaks (MEASURED: Vince's C6.21 is drawn on the sheet ui.caption.Sal),
   // so a plate is named by the speaker of the caption at its place in the page's list, where the page says them.
   const speakers = Array.isArray(read.speakers) && read.speakers.length === read.boxes.length ? read.speakers : null;
-  const row = { frame, sounds, plates: read.boxes.map((b, i) => ({ man: speakers ? speakers[i] : (b.sheet ?? b.man ?? null), box: b.box ?? null, seen: b.seen })) };
+  // B1906 (2): the words the page hangs on each plate (the captions of its list that have a place, in the sheets' order).
+  // A plate the list gives no words (the two differ in number) carries text null: a plate with no words.
+  const hung = Array.isArray(read.hung) ? read.hung : null;
+  const lettersOf = (i) => (!hung ? {} : hung.length === read.boxes.length ? { lineId: hung[i].lineId ?? null, text: typeof hung[i].text === "string" ? hung[i].text : null, part: hung[i].fromTick ?? null } : { lineId: null, text: null, part: null });
+  const row = { frame, sounds, plates: read.boxes.map((b, i) => ({ man: speakers ? speakers[i] : (b.sheet ?? b.man ?? null), box: b.box ?? null, seen: b.seen, ...lettersOf(i) })), ...(hung ? { listed: hung.length } : {}) };
   // B1870 (i): the words the script gives the lines that sound at this frame's tick. Not read (no field owed) where
   // the page gives no tick or no lines, or a line that sounds is not a row the tool holds.
   if (typeof spansOf !== "function" || typeof read.tick !== "number" || !Array.isArray(read.lines)) return row;
@@ -228,10 +244,85 @@ export const wordSpansReader = (lines, list, tickHz = 60) => {
   };
 };
 
+/** `spokenOf(lineId)`: the line the script gives a row to hang (script/lines.json, `spoken` of a row of kind "line"); "" for a row with no words; null where the script does not hold the row. */
+export const spokenReader = (lines) => {
+  const rows = new Map((Array.isArray(lines) ? lines : []).map((r) => [r.id, r]));
+  return (lineId) => {
+    const r = rows.get(lineId);
+    return r ? (r.kind === "line" ? String(r.spoken ?? "") : "") : null;
+  };
+};
+
+/** Where `text` stands in `script` at or after `at`, as whole words (a space or an end on each side); -1 where it does not. */
+const placeOfWords = (script, text, at) => {
+  for (let i = script.indexOf(text, at); i >= 0; i = script.indexOf(text, i + 1)) {
+    const end = i + text.length;
+    if ((i === 0 || script[i - 1] === " ") && (end === script.length || script[end] === " ")) return i;
+  }
+  return -1;
+};
+
+/**
+ * The plate's words beside the script's line (the lead's B1906 (2)). The words are the ones the page hangs: the
+ * text of each caption of its list that has a place (state().ui.captions[i].text), taken after each frame was
+ * drawn; never a reading of px. The line is the row's `spoken` in script/lines.json of the tool's tree
+ * (`spokenOf`). A long line hangs in parts, each part in rows: a line break stands for a space, and the parts of
+ * a row, in the order they were hung, must each be found in the script's line as whole words after the part
+ * before. `asTheScript` false: a part is not so found, the script gives the row no words, or it holds no such
+ * row. `wholeLine`: the parts set end to end are the whole line (false for a piece cut from a row). A plate that
+ * hangs with no words (empty, or a plate in the scene that the page's list gives no words) is counted apart and
+ * fails as well. state: "differ" | "a plate with no words" | "as the script" | "none hung". Null: not read (the
+ * page gave no list, a chunk carries no rows, or the tree has no script). Pure.
+ */
+export const plateWordsOf = (done, spokenOf) => {
+  if (typeof spokenOf !== "function" || !Array.isArray(done) || !done.length || done.some((d) => !Array.isArray(d.words))) return null;
+  const rows = done.flatMap((d) => d.words);
+  if (rows.some((r) => typeof r.listed !== "number")) return null;
+  const plain = (s) => String(s).replace(/\s+/g, " ").trim();
+  const lines = new Map();
+  const bare = [];
+  let plateFrames = 0;
+  for (const r of rows) {
+    if (r.plates.length) plateFrames++;
+    let bareHere = false;
+    for (const p of r.plates) {
+      const text = typeof p.text === "string" ? plain(p.text) : "";
+      if (!text) {
+        bareHere = true;
+        continue;
+      }
+      let l = lines.get(p.lineId);
+      if (!l) {
+        const s = spokenOf(p.lineId);
+        l = { lineId: p.lineId, speaker: p.man, script: typeof s === "string" ? plain(s) : null, hung: [], asTheScript: true, wholeLine: false, frames: 0, first: r.frame, last: r.frame, differs: null, at: 0, part: undefined };
+        lines.set(p.lineId, l);
+      }
+      l.frames++;
+      l.last = r.frame;
+      if (l.hung.length && l.part === p.part && l.hung[l.hung.length - 1] === text) continue;
+      l.part = p.part;
+      l.hung.push(text);
+      const i = l.script === null ? -1 : placeOfWords(l.script, text, l.at);
+      if (i < 0) {
+        l.asTheScript = false;
+        l.differs ??= { frame: r.frame, hung: text };
+      } else l.at = i + text.length;
+    }
+    if (bareHere) bare.push(r.frame);
+  }
+  const out = [...lines.values()].map(({ at, part, ...l }) => ({ ...l, wholeLine: l.asTheScript && l.hung.join(" ") === l.script }));
+  return {
+    state: out.some((l) => !l.asTheScript) ? "differ" : bare.length ? "a plate with no words" : out.length ? "as the script" : "none hung",
+    plateFrames,
+    lines: out,
+    plateNoWords: { frames: bare.length, first: bare[0] ?? null, last: bare[bare.length - 1] ?? null },
+  };
+};
+
 /** The line the tool prints for such a frame: the plate's box in px inside the frame and the share of it seen. */
 export const wordsLineOf = (row) =>
   `  frame ${row.frame}: ${row.sounds ? "a line sounds" : "no line sounds"}${!row.sounds || !Array.isArray(row.owed) ? "" : row.owed.length ? `, the word ${row.owed.map((o) => JSON.stringify(o.w)).join(" and ")} owed` : row.wordNow ? ", a word begun, its plate not yet owed" : row.rowWords ? ", no word at this time" : ", no words in the row"}; ` +
-  (row.plates.length ? row.plates.map((b) => `${b.man}'s plate ${b.box ? `at [${b.box.join(", ")}] px` : "behind the camera"}, ${b.seen} of it in the picture`).join("; ") : "no plate is drawn");
+  (row.plates.length ? row.plates.map((b) => `${b.man}'s plate ${typeof b.text === "string" ? `${JSON.stringify(b.text)} ` : ""}${b.box ? `at [${b.box.join(", ")}] px` : "behind the camera"}, ${b.seen} of it in the picture`).join("; ") : "no plate is drawn");
 
 /**
  * Over every chunk: the frames in which a line sounds, those with a plate, those whose every plate is `atLeast`
@@ -466,9 +557,13 @@ const run = async (argv) => {
     // B1870 (i): the words the script gives each row, and their checked times (script/lines.json and
     // public/audio/manifest.json of this tree). A tree without one of them: the words are not read.
     let spansOf = null;
+    // B1906 (2): the line the script gives each row, to set beside the words the page hangs.
+    let spokenOf = null;
     try {
       const tree = join(dirname(self), "..");
-      spansOf = wordSpansReader(JSON.parse(readFileSync(join(tree, "script/lines.json"), "utf8")), JSON.parse(readFileSync(join(tree, "public/audio/manifest.json"), "utf8")), take.clock.tickHz);
+      const scriptRows = JSON.parse(readFileSync(join(tree, "script/lines.json"), "utf8"));
+      spokenOf = spokenReader(scriptRows);
+      spansOf = wordSpansReader(scriptRows, JSON.parse(readFileSync(join(tree, "public/audio/manifest.json"), "utf8")), take.clock.tickHz);
     } catch {
       spansOf = null;
     }
@@ -515,7 +610,7 @@ const run = async (argv) => {
           const world = window.vrPoker.state?.();
           const speaking = world?.talk?.speaking;
           const said = world?.ui?.captions;
-          return { mouths: i.mouths, plates: i.plates, boxes: i.plateBoxes, speaking: Array.isArray(speaking) ? speaking.length : null, speakers: Array.isArray(said) ? said.filter((c) => c.place).map((c) => c.speaker) : null, tick: world?.tick, lines: Array.isArray(speaking) ? speaking.map((l) => ({ lineId: l.lineId, speaker: l.speaker, startTick: l.startTick, endTick: l.endTick })) : null };
+          return { mouths: i.mouths, plates: i.plates, boxes: i.plateBoxes, speaking: Array.isArray(speaking) ? speaking.length : null, speakers: Array.isArray(said) ? said.filter((c) => c.place).map((c) => c.speaker) : null, hung: Array.isArray(said) ? said.filter((c) => c.place).map((c) => ({ lineId: c.lineId, speaker: c.speaker, text: c.text, fromTick: c.fromTick })) : null, tick: world?.tick, lines: Array.isArray(speaking) ? speaking.map((l) => ({ lineId: l.lineId, speaker: l.speaker, startTick: l.startTick, endTick: l.endTick })) : null };
         });
         const mouthRow = mouthsRowOf(frameIdx, seenNow.mouths);
         if (mouthRow === null) mouthRows = null;
@@ -622,7 +717,7 @@ const run = async (argv) => {
     writeJson(`${out}.record.json`, {
       ...base, what: "clip", name,
       take: { preset: take.preset, seed: take.seed, sha256: takeSha256, file: o.take ? resolve(o.take) : null, kept: shown(join(dir, "take.json")), ticks: take.ticks, tickHz: take.clock.tickHz },
-      view, tier, samples: info.samples, format, ...captionsRecordOf({ asked: captionsAskedOf(o), pageFirst: state.captionsFirst ?? endInfo.captions, pageLast: state.captionsLast ?? endInfo.captions, take: typeof take.captions === "boolean" ? take.captions : null, plates: platesOfChunks(state.done), words: wordsSeenOf(state.done) }), from: plan.from, frames: plan.frames, fps, seconds: plan.seconds, frameCountIsLengthTimesRate: p.video.frames === plan.seconds * fps,
+      view, tier, samples: info.samples, format, ...captionsRecordOf({ asked: captionsAskedOf(o), pageFirst: state.captionsFirst ?? endInfo.captions, pageLast: state.captionsLast ?? endInfo.captions, take: typeof take.captions === "boolean" ? take.captions : null, plates: platesOfChunks(state.done), words: wordsSeenOf(state.done), letters: plateWordsOf(state.done, spokenOf) }), from: plan.from, frames: plan.frames, fps, seconds: plan.seconds, frameCountIsLengthTimesRate: p.video.frames === plan.seconds * fps,
       drawnAlone, drawnAloneMeasured, chunk: plan.chunk, chunks: plan.chunks.length, chunksUsedAgain: usedAgain, site: { ...state.site, what: "a built copy of the site (vite build), made when the clip began and kept until it was done; every frame was drawn from it" }, where: process.env.VRPOKER_CLIP_DETACHED ? "detached" : "here", frameSeconds, estimateSeconds: state.estimateSeconds ?? null, drawSeconds: state.drawSeconds, secondsThisRun: Number(seconds(started).toFixed(1)), freeDiskGb: freeGb, framesDeleted: !readdirSync(dir).some((f) => f.startsWith("chunk-")),
       renderer: endInfo.renderer, standIns, stats, mouths: mouthsRecordOf(state.done),
       sound: { mixCode, mix: cfg.mix, stats: m.stats, levelRule: m.rule,
