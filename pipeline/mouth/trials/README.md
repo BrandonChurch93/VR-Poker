@@ -895,3 +895,16 @@ lip's edge over the row 6 / 4 / 3 / 0; the lower row 0 px in all four; the tongu
 VT16 (the tongue 7 mm forward at the laugh; rough blob e0eeafb1, film 61a4027a), rough room / rough bench / film room /
 film bench: TONGUE ACROSS 0.70 / 1.00 / 0.69 / 0.93 with 35 / 0 / 35 / 11 columns bare at the right (VT14/VT15: 41 / 0 /
 42 / 12); FIRST LIFT 0.31 / 0.46 / 0.37 / 0.56; OPENING OVER UPPER 1.84 / 1.88 / 1.86 / 1.81; ISLANDS 0 px in all four.
+
+VT17 to VT19 (B2676 (5), (2): the hollow's shade by height, `hollowShade`, one change against VT16; `vright.py` reads the
+lower 0.4 of the gap between the rows in the columns without the tongue at the picture's right, over the same in the
+tongue's columns). BARE OVER TONGUE, rough room / rough bench / film room / film bench: VT16 0.12 / no bare columns /
+0.11 / 0.11, the bare run's upper / middle / lower third 11.4 / 10.8 / 12.3 lum on rough room and 4.5 / 5.8 / 7.7 on
+film room. VT17 (top 0.8, bottom 8.0 over the bag's whole height, rough only): 0.62, thirds 54.9 / 57.4 / 65.7, the
+hollow 119,35,28 beside the tongue's 131,45,39, one flat red. VT18 (1.0, 7.0, -146 to -112 mm, rough only): 0.29,
+thirds 21.0 / 21.6 / 30.7, a dark wedge between the tongue's end and the lit far wall. VT19 (1.0, 10.0, -146 to
+-100 mm; rough blob a9987f2b, film 10f74309): 0.53 / no bare columns / 0.54 / 0.48; thirds 38.2 / 43.2 / 57.1 on rough
+room, 16.0 / 23.8 / 40.6 on film room, 9.1 / 15.5 / 27.5 on film bench. VT19's other rows: OPENING OVER UPPER 1.84 /
+1.88 / 1.86 / 1.81; LOWER OVER UPPER 0.65 / 0.56 / 0.69 / 0.56; FIRST LIFT 0.33 / 0.48 / 0.33 / 0.44; TONGUE ACROSS
+0.70 / 1.00 / 0.69 / 0.93 (the tongue's own columns do not move with a shade); ISLANDS 0 px in all four; 0 points
+through the flesh in the 11 faces of each tier. Over merge 31, without the light's cut.
