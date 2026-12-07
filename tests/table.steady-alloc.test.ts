@@ -101,7 +101,18 @@ const bundled = async (): Promise<{ startNight: (o: Record<string, unknown>) => 
       });
     },
   };
-  await esbuild.build({ entryPoints: [path.join(root, "src/capture/worldtake.ts")], bundle: true, format: "esm", platform: "node", target: "es2022", outfile: file, logLevel: "silent", plugins: [count] });
+  // A file the page takes by Vite's `?url` (the shop's two faces of type, src/shop/type.ts, on the join) is no
+  // code: here it is its own path as a string, as Vite gives its address, and nothing of it is read. Without
+  // this the bundle is not made on a tree that holds such a file and the row measures nothing (the joiner,
+  // 10:23 PM MT, Dec 6, 2026, on f2f4d8d8: "No loader is configured for \".ttf\" files").
+  const urls = {
+    name: "files taken by ?url are their paths",
+    setup(build: { onResolve: (o: { filter: RegExp }, f: (a: { path: string; resolveDir: string }) => { path: string; namespace: string }) => void; onLoad: (o: { filter: RegExp; namespace: string }, f: (a: { path: string }) => { contents: string; loader: "js" }) => void }) {
+      build.onResolve({ filter: /\?url$/ }, (a) => ({ path: path.resolve(a.resolveDir, a.path.replace(/\?url$/, "")), namespace: "url-path" }));
+      build.onLoad({ filter: /.*/, namespace: "url-path" }, (a) => ({ contents: `export default ${JSON.stringify(a.path)};`, loader: "js" }));
+    },
+  };
+  await esbuild.build({ entryPoints: [path.join(root, "src/capture/worldtake.ts")], bundle: true, format: "esm", platform: "node", target: "es2022", outfile: file, logLevel: "silent", plugins: [urls, count] });
   const made = (await import(file)) as { startNight: (o: Record<string, unknown>) => Night };
   return { startNight: made.startNight, counted, file, remove: () => fs.rmSync(dir, { recursive: true, force: true }) };
 };
