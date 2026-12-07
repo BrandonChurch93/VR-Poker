@@ -10,8 +10,8 @@
  "stretchedUnderTexelsAMm": 0.5,
  "trianglesToldMost": 12,
  "bar": {
-  "film": null,
-  "rough": null
+  "film": 10.0,
+  "rough": 10.0
  },
- "barNote": "set in the commit that follows the first reading, before any trial of a mend is read"
+ "barNote": "mm2 of streak in stretched triangles, at most, each tier. Set in the commit that carries the first reading (read from c4508dfe with zero +changes on the pairs of 85191cf9 and of 138bdecc alike: film 271.66 mm2 in 71 stretched triangles with 0.5 mm2 or more, rough 257.31 mm2 in 33), before any trial of a mend is read. His file reads 0 by the row's own making: it is what the places are set against. 10 mm2 is under 4 in 100 of either reading; along the 150 mm of the front hairline it is a strip 0.07 mm high, under a fifth of a px at 26.3 degrees upright from the seat (0.39 mm a px). A bar is not widened to pass."
 }
