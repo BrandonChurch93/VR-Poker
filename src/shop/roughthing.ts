@@ -600,6 +600,9 @@ export const makeStillSheet = (): StillSheet | null => {
     labels,
     faces,
     placeOf(tex): number | null {
+      // A label made before the card's two faces are in carries the device's type till it is drawn again
+      // (src/shop/props3d.ts): no copy of it is taken, and the answer is not kept against it.
+      if (tex.userData?.shopLabel && tex.userData.lettersAwaited === true) return null;
       const key = pictureKey(tex);
       const known = places.get(key);
       if (known !== undefined) return known;
