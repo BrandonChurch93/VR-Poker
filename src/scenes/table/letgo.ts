@@ -200,6 +200,13 @@ const pointGap = (poly: readonly Flat[], x: number, z: number): number => {
   }
   return within ? 0 : Math.sqrt(least);
 };
+/**
+ * What the askings of a way have asked since a reader last set it to 0 (tests/table.slideback): the points held
+ * against what stands (a cell of the grid, a sample of a leg), and how many standing things those points were
+ * held against in all (a point asked before the squares are sorted counts every thing that stands). Two
+ * numbers that nothing in the game reads.
+ */
+export const WAY_TALLY = { points: 0, held: 0 };
 /** How far pointGap may lie from clearanceAt's own reading of a point (a corner of 1e-7 m), metres, with room. */
 const POINT_GAP_SLACK_M = 1e-6;
 /**
@@ -210,16 +217,119 @@ const POINT_GAP_SLACK_M = 1e-6;
  * it; within that of `need`, clearanceAt's own reading (gapBetween) says.
  */
 const clearBy = (st: readonly Standing[], x: number, z: number, r: number, need: number, under = -Infinity): boolean => {
-  for (const g of st) {
-    if (under >= g.top - 1e-6) continue;
-    const lim = g.r + r + need + 1e-9;
-    const dx = x - g.x;
-    const dz = z - g.z;
-    if (lim <= 0 || dx * dx + dz * dz >= lim * lim) continue;
-    const d = pointGap(g.poly, x, z) - r;
-    if (d >= need + POINT_GAP_SLACK_M) continue;
-    if (d < need - POINT_GAP_SLACK_M) return false;
-    if (gapBetween(g.poly, [[x, z], [x + 1e-7, z], [x, z + 1e-7]]) - r < need) return false;
+  for (const g of st) if (!clearOfOne(g, x, z, r, need, under)) return false;
+  return true;
+};
+/** clearBy's reading of one standing thing: true when it leaves the circle at (x, z) clear by `need`. */
+const clearOfOne = (g: Standing, x: number, z: number, r: number, need: number, under: number): boolean => {
+  if (under >= g.top - 1e-6) return true;
+  const lim = g.r + r + need + 1e-9;
+  const dx = x - g.x;
+  const dz = z - g.z;
+  if (lim <= 0 || dx * dx + dz * dz >= lim * lim) return true;
+  const d = pointGap(g.poly, x, z) - r;
+  if (d >= need + POINT_GAP_SLACK_M) return true;
+  if (d < need - POINT_GAP_SLACK_M) return false;
+  return !(gapBetween(g.poly, [[x, z], [x + 1e-7, z], [x, z + 1e-7]]) - r < need);
+};
+
+// ---- the felt in squares: what one asking of a way holds a point against (the lead's B2029, 4) ----
+// MEASURED on b6586141 by phase: 52 of 242 askings of a way over 2.0 ms, the worst 30.80 ms; each cell of the
+// grid and each sample of a leg was held against the circle of every standing thing (92 to 113 of them on a
+// full table). Once an asking (one that goes on past SQ_AFTER points), the standing things are sorted into
+// squares of the felt: a thing goes into every square that the box round its circle touches (the circle: its
+// reach, the asker's radius, the widest margin a way asks, and room); a point is then held, by clearOfOne and
+// so with clearBy's own answer, only against the things of its square. A thing that is in no list of a
+// point's square is one whose circle clearOfOne would have passed over. The lists are numbers kept from
+// asking to asking; nothing is made for them once they are as long as the fullest table needs.
+/** The side of a square, metres. */
+const SQ_M = 0.05;
+/** The squares reach this far from the middle each way; a point or a thing past it counts to the outermost square. */
+const SQ_HALF_M = TABLE.feltRadius;
+const SQ_WIDE = Math.ceil((2 * SQ_HALF_M) / SQ_M);
+/** How many points an asking holds against every thing that stands, after its straight way, before it sorts what stands into the squares. */
+const SQ_AFTER = 160;
+/** The widest margin a way asks of a point (a cell: LET_GO.routeClearM; a sample of a leg: LET_GO.standClearM at most), metres. */
+const SQ_NEED_M = Math.max(LET_GO.routeClearM, LET_GO.standClearM);
+/** Where each square's list begins in SQ_LIST (one more than there are squares: the last is the end). */
+const SQ_START = new Int32Array(SQ_WIDE * SQ_WIDE + 1);
+const SQ_AT = new Int32Array(SQ_WIDE * SQ_WIDE);
+/** The lists, square after square: the places in `st` of the things a point of the square is held against. */
+let SQ_LIST = new Int32Array(4096);
+const sqOf = (v: number): number => {
+  const i = Math.floor((v + SQ_HALF_M) / SQ_M);
+  return i >= SQ_WIDE ? SQ_WIDE - 1 : i > 0 ? i : 0;
+};
+/** Sorts `st` into the squares, for a circle of radius `r` asked for no more than SQ_NEED_M. */
+const sortIntoSquares = (st: readonly Standing[], r: number): void => {
+  SQ_START.fill(0);
+  // First how many go into each square, then where each list begins, then the things, in the order of `st`.
+  for (let pass = 0; pass < 2; pass++) {
+    for (let k = 0; k < st.length; k++) {
+      const g = st[k];
+      // A point is barred by `g` only within g.r + r + need + 1e-9 of its middle (clearOfOne); with room.
+      const lim = g.r + r + SQ_NEED_M + 1e-6;
+      if (lim <= 0) continue;
+      // (A thing whose place or reach is not a number is in no square by this sum: it goes into every one.)
+      const lost = lim !== lim || g.x !== g.x || g.z !== g.z;
+      const ix0 = lost ? 0 : sqOf(g.x - lim);
+      const ix1 = lost ? SQ_WIDE - 1 : sqOf(g.x + lim);
+      const iz0 = lost ? 0 : sqOf(g.z - lim);
+      const iz1 = lost ? SQ_WIDE - 1 : sqOf(g.z + lim);
+      for (let ix = ix0; ix <= ix1; ix++) for (let iz = iz0; iz <= iz1; iz++) {
+        const q = ix * SQ_WIDE + iz;
+        if (pass === 0) SQ_START[q + 1]++;
+        else SQ_LIST[SQ_AT[q]++] = k;
+      }
+    }
+    if (pass === 1) break;
+    for (let q = 0; q < SQ_WIDE * SQ_WIDE; q++) {
+      SQ_START[q + 1] += SQ_START[q];
+      SQ_AT[q] = SQ_START[q];
+    }
+    const all = SQ_START[SQ_WIDE * SQ_WIDE];
+    if (all > SQ_LIST.length) SQ_LIST = new Int32Array(Math.max(all, 2 * SQ_LIST.length));
+  }
+};
+// ---- what the search for a way keeps of the grid's cells, from asking to asking ----
+// Rows of numbers as long as the grid has cells, made once: an asking made its own before (five rows, 240 KB),
+// and a made thing for every cell it put on its heap.
+/** The grid reaches this many cells from the middle each way. */
+const WAY_HALF = Math.ceil(TABLE.feltRadius / LET_GO.gridM);
+const WAY_WIDE = 2 * WAY_HALF + 1;
+/** What is known of each cell: 0 not asked yet, 1 it may be passed, 2 it may not. */
+const WAY_OPEN = new Uint8Array(WAY_WIDE * WAY_WIDE);
+/** The cells the end's flood has come to. */
+const WAY_SEEN = new Uint8Array(WAY_WIDE * WAY_WIDE);
+const WAY_LINE = new Int32Array(WAY_WIDE * WAY_WIDE);
+/** The way so far to each cell, the cell it was come to from, and its straight way left to the end's cell (not a number: not asked yet). */
+const WAY_COST = new Float64Array(WAY_WIDE * WAY_WIDE);
+const WAY_CAME = new Int32Array(WAY_WIDE * WAY_WIDE);
+const WAY_LEFT = new Float64Array(WAY_WIDE * WAY_WIDE);
+/** How far each cell's middle lies from the table's: Math.hypot of its two places, as the search asked it of each cell. */
+const WAY_FAR = new Float64Array(WAY_WIDE * WAY_WIDE);
+for (let ix = -WAY_HALF; ix <= WAY_HALF; ix++) for (let iz = -WAY_HALF; iz <= WAY_HALF; iz++) WAY_FAR[(ix + WAY_HALF) * WAY_WIDE + (iz + WAY_HALF)] = Math.hypot(ix * LET_GO.gridM, iz * LET_GO.gridM);
+/** A step's length in cells, to each of the nine neighbours: Math.hypot of the step, as the search asked it at every step. */
+const WAY_STEP = new Float64Array(9);
+for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) WAY_STEP[(dx + 1) * 3 + dz + 1] = Math.hypot(dx, dz);
+/** The heap: f and the cell, side by side. They grow when a search needs more and are kept. */
+let WAY_HEAP_F = new Float64Array(4096);
+let WAY_HEAP_ID = new Int32Array(4096);
+/** How far each cell of the 13 by 13 block round an end lies from the end; -1 once it has been asked. */
+const NEAR_FAR = new Float64Array(169);
+/**
+ * clearBy(st, x, z, r, need) for a point of a way, after sortIntoSquares(st, r): the same answer, the point
+ * held only against the things of its square. A margin wider than the squares were sorted for, or a point
+ * that is not a number and so is in no square, is asked of every thing, as before.
+ */
+const clearBySquares = (st: readonly Standing[], x: number, z: number, r: number, need: number): boolean => {
+  if (!(need <= SQ_NEED_M) || x !== x || z !== z) return clearBy(st, x, z, r, need);
+  WAY_TALLY.points++;
+  const q = sqOf(x) * SQ_WIDE + sqOf(z);
+  const end = SQ_START[q + 1];
+  for (let i = SQ_START[q]; i < end; i++) {
+    WAY_TALLY.held++;
+    if (!clearOfOne(st[SQ_LIST[i]], x, z, r, need, -Infinity)) return false;
   }
   return true;
 };
@@ -990,9 +1100,31 @@ const slideWay = (st: readonly Standing[], from: Flat, to: Flat, r: number): Fla
   // LANDING's rule, not the way's): within LET_GO.nearM of either end the way may be as near as that end is.
   const floorA = Math.min(LET_GO.standClearM, clearanceAt(st, from[0], from[1], r));
   const floorB = Math.min(LET_GO.standClearM, clearanceAt(st, to[0], to[1], r));
-  const nearStart = (x: number, z: number) => Math.hypot(x - from[0], z - from[1]) <= LET_GO.nearM;
-  const nearEnd = (x: number, z: number) => Math.hypot(x - to[0], z - to[1]) <= LET_GO.nearM;
+  // (Math.hypot is never less than the longer of its two: a point farther than LET_GO.nearM along either is not asked it.)
+  const nearTo = (dx: number, dz: number) => !(dx > LET_GO.nearM || -dx > LET_GO.nearM || dz > LET_GO.nearM || -dz > LET_GO.nearM) && Math.hypot(dx, dz) <= LET_GO.nearM;
+  const nearStart = (x: number, z: number) => nearTo(x - from[0], z - from[1]);
+  const nearEnd = (x: number, z: number) => nearTo(x - to[0], z - to[1]);
   const floorAt = (x: number, z: number): number => Math.min(nearStart(x, z) ? floorA : LET_GO.standClearM, nearEnd(x, z) ? floorB : LET_GO.standClearM);
+  // The straight way is asked first, each of its points of every thing that stands, as it was; and so are
+  // the first SQ_AFTER points after it (an end that is shut in is answered within them, and sorting what
+  // stands would cost such an asking more than it saves). An asking that goes on past them sorts what stands
+  // into the squares of the felt, once: a point after that is held against its square's things. The answer
+  // for a point is the same by either.
+  let sorted = false;
+  let straight = true;
+  let asked = 0;
+  const clearHere = (x: number, z: number, need: number): boolean => {
+    if (!sorted) {
+      if (straight || asked++ < SQ_AFTER) {
+        WAY_TALLY.points++;
+        WAY_TALLY.held += st.length;
+        return clearBy(st, x, z, r, need);
+      }
+      sortIntoSquares(st, r);
+      sorted = true;
+    }
+    return clearBySquares(st, x, z, r, need);
+  };
   /** True when the circle slid straight from `a` to `b` is clear at every sample (near the two ends: as clear as the end). */
   const legClear = (a: Flat, b: Flat): boolean => {
     const far = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -1001,17 +1133,22 @@ const slideWay = (st: readonly Standing[], from: Flat, to: Flat, r: number): Fla
       const x = a[0] + ((b[0] - a[0]) * i) / steps;
       const z = a[1] + ((b[1] - a[1]) * i) / steps;
       if (Math.hypot(x, z) + r > TABLE.feltRadius + 1e-9) return false;
-      if (!clearBy(st, x, z, r, floorAt(x, z) - 1e-9)) return false;
+      if (!clearHere(x, z, floorAt(x, z) - 1e-9)) return false;
     }
     return true;
   };
   if (legClear(from, to)) return [to];
+  straight = false;
   const g = LET_GO.gridM;
-  const n = Math.ceil(TABLE.feltRadius / g);
-  const wide = 2 * n + 1;
+  const n = WAY_HALF;
+  const wide = WAY_WIDE;
   const idOf = (ix: number, iz: number) => (ix + n) * wide + (iz + n);
   // What is known of each cell: 0 not asked yet, 1 it may be passed, 2 it may not.
-  const open = new Uint8Array(wide * wide);
+  const open = WAY_OPEN;
+  open.fill(0);
+  const cost = WAY_COST;
+  const came = WAY_CAME;
+  const leftOf = WAY_LEFT;
   const passable = (ix: number, iz: number): boolean => {
     if (ix < -n || ix > n || iz < -n || iz > n) return false;
     const id = idOf(ix, iz);
@@ -1021,25 +1158,39 @@ const slideWay = (st: readonly Standing[], from: Flat, to: Flat, r: number): Fla
     const z = iz * g;
     // Clear by LET_GO.routeClearM; near either end, by as much as that end is, if that is less.
     const need = nearStart(x, z) || nearEnd(x, z) ? Math.min(LET_GO.routeClearM, floorAt(x, z)) : LET_GO.routeClearM;
-    const ok = Math.hypot(x, z) + r <= TABLE.feltRadius - LET_GO.edgeM && clearBy(st, x, z, r, need);
+    const ok = WAY_FAR[id] + r <= TABLE.feltRadius - LET_GO.edgeM && clearHere(x, z, need);
     open[id] = ok ? 1 : 2;
+    // What the search keeps of a cell is set when the cell is first asked: nothing is read of a cell not asked.
+    cost[id] = Infinity;
+    came[id] = -1;
+    leftOf[id] = NaN;
     return ok;
   };
   // The cells nearest the two ends that may be passed.
   // (The nearest first, and of two as near the one the rows of the block come to first: the cell that was
-  // answered when every cell of the block was asked, with only the cells up to it asked; B1972, 4.)
-  const cellNear = (at: Flat): [number, number] | null => {
+  // answered when every cell of the block was asked, with only the cells up to it asked; B1972, 4. The block
+  // is not sorted for it: the nearest cell not yet asked is looked for each time, which is the same order.)
+  const cellNear = (at: Flat): number => {
     const cx = Math.round(at[0] / g);
     const cz = Math.round(at[1] / g);
-    const block: { d: number; k: number; ix: number; iz: number }[] = [];
-    for (let dx = -6; dx <= 6; dx++) for (let dz = -6; dz <= 6; dz++) block.push({ d: Math.hypot((cx + dx) * g - at[0], (cz + dz) * g - at[1]), k: block.length, ix: cx + dx, iz: cz + dz });
-    block.sort((p, q) => p.d - q.d || p.k - q.k);
-    for (const c of block) if (passable(c.ix, c.iz)) return [c.ix, c.iz];
-    return null;
+    let k = 0;
+    for (let dx = -6; dx <= 6; dx++) for (let dz = -6; dz <= 6; dz++) NEAR_FAR[k++] = Math.hypot((cx + dx) * g - at[0], (cz + dz) * g - at[1]);
+    for (let tried = 0; tried < NEAR_FAR.length; tried++) {
+      let best = -1;
+      for (let q = 0; q < NEAR_FAR.length; q++) if (NEAR_FAR[q] >= 0 && (best < 0 || NEAR_FAR[q] < NEAR_FAR[best])) best = q;
+      if (best < 0) break;
+      NEAR_FAR[best] = -1;
+      const ix = cx + Math.floor(best / 13) - 6;
+      const iz = cz + (best % 13) - 6;
+      if (passable(ix, iz)) return idOf(ix, iz);
+    }
+    return -1;
   };
-  const a = cellNear(from);
-  const b = cellNear(to);
-  if (!a || !b) return null;
+  const startId = cellNear(from);
+  const endId = cellNear(to);
+  if (startId < 0 || endId < 0) return null;
+  const bx = Math.floor(endId / wide) - n;
+  const bz = (endId % wide) - n;
   // SHUT IN (the lead's B1972, 4: the refused keys' way home, 93 to 117 ms on one tick). Where the end is shut
   // in by what stands (the keys' home among the player's stacks), the search below asked every cell the start
   // can reach before it said "no way". The cells the end can reach are counted first, by the same steps as the
@@ -1047,16 +1198,18 @@ const slideWay = (st: readonly Standing[], from: Flat, to: Flat, r: number): Fla
   // the start's cell is not among them, there is no way, and that is the search's own answer. Reached, or
   // LET_GO.shutInCells counted, the search goes as it did; what was asked of a cell is not asked again.
   {
-    const startId = idOf(a[0], a[1]);
-    const seen = new Uint8Array(wide * wide);
-    const line: number[] = [b[0], b[1]];
-    seen[idOf(b[0], b[1])] = 1;
+    const seen = WAY_SEEN;
+    seen.fill(0);
+    const line = WAY_LINE;
+    let count = 1;
+    line[0] = endId;
+    seen[endId] = 1;
     let joined = seen[startId] === 1;
     let at = 0;
-    while (!joined && at < line.length && line.length / 2 < LET_GO.shutInCells) {
-      const ix = line[at]!;
-      const iz = line[at + 1]!;
-      at += 2;
+    while (!joined && at < count && count < LET_GO.shutInCells) {
+      const here = line[at++];
+      const ix = Math.floor(here / wide) - n;
+      const iz = (here % wide) - n;
       for (let dx = -1; dx <= 1 && !joined; dx++) for (let dz = -1; dz <= 1; dz++) {
         if (dx === 0 && dz === 0) continue;
         const jx = ix + dx;
@@ -1067,66 +1220,99 @@ const slideWay = (st: readonly Standing[], from: Flat, to: Flat, r: number): Fla
         if (seen[id] === 1) continue;
         seen[id] = 1;
         if (id === startId) { joined = true; break; }
-        line.push(jx, jz);
+        line[count++] = id;
       }
     }
-    if (!joined && at >= line.length) return null;
+    if (!joined && at >= count) return null;
   }
   // The shortest way, cell to cell (eight neighbours): the cells in the order of the way so far plus the straight way left.
-  const cost = new Float64Array(wide * wide).fill(Infinity);
-  const came = new Int32Array(wide * wide).fill(-1);
-  const heap: { f: number; id: number; ix: number; iz: number }[] = [];
-  const push = (e: { f: number; id: number; ix: number; iz: number }) => {
-    heap.push(e);
-    let i = heap.length - 1;
+  // The heap is two rows of numbers kept from asking to asking (the least f first; of two the same, the lesser
+  // cell), and a cell's straight way left is asked once: the order the cells come off it is the order they
+  // came off the heap of made things it was.
+  let heapN = 0;
+  const push = (f: number, id: number) => {
+    if (heapN === WAY_HEAP_F.length) {
+      const f2 = new Float64Array(2 * heapN);
+      f2.set(WAY_HEAP_F);
+      WAY_HEAP_F = f2;
+      const id2 = new Int32Array(2 * heapN);
+      id2.set(WAY_HEAP_ID);
+      WAY_HEAP_ID = id2;
+    }
+    const hf = WAY_HEAP_F;
+    const hid = WAY_HEAP_ID;
+    let i = heapN++;
     while (i > 0) {
       const up = (i - 1) >> 1;
-      if (heap[up].f < e.f || (heap[up].f === e.f && heap[up].id <= e.id)) break;
-      heap[i] = heap[up];
+      if (hf[up] < f || (hf[up] === f && hid[up] <= id)) break;
+      hf[i] = hf[up];
+      hid[i] = hid[up];
       i = up;
     }
-    heap[i] = e;
+    hf[i] = f;
+    hid[i] = id;
   };
-  const pop = () => {
-    const top = heap[0];
-    const last = heap.pop()!;
-    if (heap.length > 0) {
+  /** Takes the first off the heap: its cell; its f is left in `topF`. */
+  let topF = 0;
+  const pop = (): number => {
+    const hf = WAY_HEAP_F;
+    const hid = WAY_HEAP_ID;
+    topF = hf[0];
+    const top = hid[0];
+    heapN--;
+    const lastF = hf[heapN];
+    const lastId = hid[heapN];
+    if (heapN > 0) {
       let i = 0;
       for (;;) {
         let c = 2 * i + 1;
-        if (c >= heap.length) break;
-        if (c + 1 < heap.length && (heap[c + 1].f < heap[c].f || (heap[c + 1].f === heap[c].f && heap[c + 1].id < heap[c].id))) c++;
-        if (last.f < heap[c].f || (last.f === heap[c].f && last.id <= heap[c].id)) break;
-        heap[i] = heap[c];
+        if (c >= heapN) break;
+        if (c + 1 < heapN && (hf[c + 1] < hf[c] || (hf[c + 1] === hf[c] && hid[c + 1] < hid[c]))) c++;
+        if (lastF < hf[c] || (lastF === hf[c] && lastId <= hid[c])) break;
+        hf[i] = hf[c];
+        hid[i] = hid[c];
         i = c;
       }
-      heap[i] = last;
+      hf[i] = lastF;
+      hid[i] = lastId;
     }
     return top;
   };
-  const left = (ix: number, iz: number) => Math.hypot(ix - b[0], iz - b[1]);
-  const endId = idOf(b[0], b[1]);
-  cost[idOf(a[0], a[1])] = 0;
-  push({ f: left(a[0], a[1]), id: idOf(a[0], a[1]), ix: a[0], iz: a[1] });
+  const left = (id: number, ix: number, iz: number): number => {
+    const kept = leftOf[id];
+    if (kept === kept) return kept;
+    return (leftOf[id] = Math.hypot(ix - bx, iz - bz));
+  };
+  cost[startId] = 0;
+  push(left(startId, Math.floor(startId / wide) - n, (startId % wide) - n), startId);
   let found = false;
-  while (heap.length > 0) {
-    const e = pop();
-    if (e.id === endId) { found = true; break; }
-    const sofar = cost[e.id];
-    if (e.f > sofar + left(e.ix, e.iz) + 1e-9) continue;
+  while (heapN > 0) {
+    const eid = pop();
+    if (eid === endId) { found = true; break; }
+    const ex = Math.floor(eid / wide) - n;
+    const ez = (eid % wide) - n;
+    const sofar = cost[eid];
+    if (topF > sofar + left(eid, ex, ez) + 1e-9) continue;
     for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) {
       if (dx === 0 && dz === 0) continue;
-      const ix = e.ix + dx;
-      const iz = e.iz + dz;
-      if (!passable(ix, iz)) continue;
+      const ix = ex + dx;
+      const iz = ez + dz;
+      // (What is known of a cell is read where it is kept; a cell not asked yet is asked, as before.)
+      if (ix < -n || ix > n || iz < -n || iz > n) continue;
+      const id = eid + dx * wide + dz;
+      if (open[id] === 0 ? !passable(ix, iz) : open[id] === 2) continue;
       // A step across a corner is taken only between two cells that may both be passed.
-      if (dx !== 0 && dz !== 0 && (!passable(e.ix + dx, e.iz) || !passable(e.ix, e.iz + dz))) continue;
-      const id = idOf(ix, iz);
-      const c = sofar + Math.hypot(dx, dz);
+      if (dx !== 0 && dz !== 0) {
+        const side = eid + dx * wide;
+        if (open[side] === 0 ? !passable(ix, ez) : open[side] === 2) continue;
+        const fore = eid + dz;
+        if (open[fore] === 0 ? !passable(ex, iz) : open[fore] === 2) continue;
+      }
+      const c = sofar + WAY_STEP[(dx + 1) * 3 + dz + 1];
       if (c >= cost[id]) continue;
       cost[id] = c;
-      came[id] = e.id;
-      push({ f: c + left(ix, iz), id, ix, iz });
+      came[id] = eid;
+      push(c + left(id, ix, iz), id);
     }
   }
   if (!found) return null;
