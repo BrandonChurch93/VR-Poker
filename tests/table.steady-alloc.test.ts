@@ -268,8 +268,14 @@
  * bytecode offset 908 of lack (where it reads the at-home mark of a thing), and passed 5 of 8: when the engine
  * makes lack fast is not the same from run to run, so a form that comes late is caught only in some. With the
  * engine made to make its fast code at the call that asks for it (--no-concurrent-recompilation) the same
- * code read 0 throws 2 of 2, so that way of running is not this row's. Headset: UNKNOWN; the trace is Node's
- * on this machine.
+ * code read 0 throws 2 of 2, so that way of running is not this row's.
+ * After the mends (the at-home marks one kind of store, letgo.ts; one function and one copy for one laid
+ * thing, queries.ts, held by tests/table.onemaking.test.ts): this row 40 of 40 reads, and the seventeenth
+ * row's MB line 0.03 to 0.10 MB in 90 reads alone, none red, where it read 0.79 and 1.02 MB in 2 of 30 before
+ * (MEASURED, Dec 7, 2026, on 9d5a0ecc and 9d512b6f; the 30 reads before and after, each with its collections
+ * and what the engine did to lack, are in the message of commit 1d00aea8). Not proven: that no fourth late
+ * form exists. The fan is not among the warm calls, and its cards are handed in by another function.
+ * Headset: UNKNOWN; the trace is Node's on this machine.
  *
  * THE LAST ROW, what this file's own worker holds. Every row above makes the night's engine in one file and
  * loads it, and a file once loaded is never let go. The last row reads the heap in use when the rows above
