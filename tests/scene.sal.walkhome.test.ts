@@ -19,6 +19,9 @@
 //          than HOMING_STEPS puppet steps after that cut, gone at the first start HOMING_STEPS or more after
 //          it; a second sip cut while the first walk home still runs takes the field (one glass, one cigar:
 //          they are in the second sip's hands), with its own cut tick.
+//   Row 4. The count is long enough (B2111 (3)): at every cut point both wrists are where a state with no
+//          cut sip in it draws them (within 0.1 mm) before HOMING_STEPS puppet steps after the cut, the
+//          number the puppet writes the field by. The longest walk home is printed.
 import * as THREE from "three";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { config, clockNumbers } from "../src/core/config";
@@ -76,6 +79,8 @@ interface PointRead {
   cigarReturnMm: number;
   cigarReturnAt: number;
   cigarSeatMm: number;
+  /** Drawn steps from the cut to the last one a wrist is off where a state without the cut sip draws it. */
+  walkSteps: number;
 }
 
 /** The cigar's mouth end in its own node's frame (as tests/scene.sal.b1000-cigar-return reads it). */
@@ -157,6 +162,12 @@ describe("B2105 (3) + B2108: the walk home of Sal's cut sip, every drawn step fr
       return gc;
     };
     const world = emptyWorld(config, 2);
+    // The same ticks with no cut sip in the state, drawn on the second body: where the walk home ends.
+    const plainWorld = emptyWorld(config, 2);
+    const plainR = grabMan!.root.getObjectByName("hand_R")!;
+    const plainL = grabMan!.root.getObjectByName("hand_L")!;
+    const offR = new THREE.Vector3();
+    const offL = new THREE.Vector3();
     const curR = new THREE.Vector3();
     const curL = new THREE.Vector3();
     const prevR = new THREE.Vector3();
@@ -235,6 +246,7 @@ describe("B2105 (3) + B2108: the walk home of Sal's cut sip, every drawn step fr
           cigarReturnMm: 0,
           cigarReturnAt: -1,
           cigarSeatMm: 0,
+          walkSteps: 0,
         };
         let hasPrev = false;
         let wasHeld = false;
@@ -271,6 +283,17 @@ describe("B2105 (3) + B2108: the walk home of Sal's cut sip, every drawn step fr
           }
           prevR.copy(curR);
           prevL.copy(curL);
+          if (tick >= cutAt) {
+            plainWorld.tick = tick;
+            const ps = plainWorld.men.Sal as unknown as Record<string, unknown>;
+            if (tick < idleAt) Object.assign(ps, { action: CUTTER, variant: 0, actionSince: cutAt, actionUntil: idleAt, cut: false, cutOf: null, before: null, befores: [], homing: null });
+            else Object.assign(ps, { action: "idle", variant: 0, actionSince: idleAt, actionUntil: idleAt + 4000, cut: false, cutOf: null, before: cutterB, befores: [cutterB], homing: null });
+            grabMan!.drawAt(plainWorld, tick);
+            grabMan!.root.updateMatrixWorld(true);
+            plainR.getWorldPosition(offR);
+            plainL.getWorldPosition(offL);
+            if (Math.max(offR.distanceTo(curR), offL.distanceTo(curL)) * 1000 > 0.1) read.walkSteps = stepsAfterCut + 1;
+          }
 
           // The glass: in the hand between `grab` and `back` of the row the drawer plays, else at its place.
           const gRow = shown.now.as === "PLAYS" && sal.clips.get(shown.now.name)?.steps === GLASS_ROWS[shown.now.name]?.steps ? GLASS_ROWS[shown.now.name] : undefined;
@@ -418,4 +441,20 @@ describe("B2105 (3) + B2108: the walk home of Sal's cut sip, every drawn step fr
     // A second cut sip after the first field's time is over is written the same way.
     expect(after(one, cut1 + 200 * k, { ...sip2, since: cut1 + 150 * k })).toEqual({ ...sip2, since: cut1 + 150 * k, cutAt: cut1 + 200 * k });
   });
+
+  built(
+    "row 4: every walk home is over before the puppet's count of steps for the field",
+    () => {
+      const all = sweep();
+      const longest = all.reduce((a, b) => (b.walkSteps > a.walkSteps ? b : a));
+      const count = (puppet as unknown as Record<string, unknown>).HOMING_STEPS;
+      console.log(`MEASURED walk home, its length: the longest ${longest.walkSteps} puppet steps (${longest.label}); the puppet's count ${String(count)}; drawn ${WALK_STEPS} steps after each cut`);
+      expect(typeof count, "src/scenes/sal/puppet/system.ts exports HOMING_STEPS, the count the field is written by").toBe("number");
+      expect(count, "this file's count is the puppet's").toBe(HOMING_STEPS);
+      expect(longest.walkSteps, "a walk home is drawn at all").toBeGreaterThan(0);
+      const late = all.filter((r) => r.walkSteps >= (count as number));
+      expect(late.length, `walks home not over ${String(count)} steps after the cut; the longest: ${longest.label}, ${longest.walkSteps} steps`).toBe(0);
+    },
+    60_000,
+  );
 });
