@@ -1,0 +1,79 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/stem_motion_row.py",
+ "box": [
+  1700,
+  530,
+  1775,
+  590
+ ],
+ "hairLum": 60.0,
+ "insetPx": 2,
+ "lowestLinesLeftOut": 2,
+ "kinds": {
+  "F1": {
+   "frames": 8,
+   "shareOfThePxReadThatAreHairOnTheLastFrame": 0.9993,
+   "onEveryFrame": 0.9993,
+   "stills": [
+    "F1.rough.x1s00.rest.rest.png",
+    "F1.rough.x1s01.rest.rest.png",
+    "F1.rough.x1s02.rest.rest.png",
+    "F1.rough.x1s03.rest.rest.png",
+    "F1.rough.x1s04.rest.rest.png",
+    "F1.rough.x1s05.rest.rest.png",
+    "F1.rough.x1s06.rest.rest.png",
+    "F1.rough.x1s07.rest.rest.png"
+   ],
+   "stillsSha256": [
+    "8a508c0bf8df740d",
+    "a8e2ce24ab182010",
+    "7494a85407c55ffa",
+    "7d927054b8f7afed",
+    "e48e3f1a1a6636f2",
+    "ca3b606200452966",
+    "494065f1ac276def",
+    "f7780ab9e780ac18"
+   ],
+   "pxRead": 1468,
+   "MV_meanChangeOfAPx_lumAFrame": 0.1589,
+   "MV_asShareOfThePxMeanLum": 0.01662,
+   "largestMeanChangeOfOnePx": 5.687,
+   "shareOfPxChangingOver1Lum": 0.0204,
+   "shareOfPxChangingOver3Lum": 0.0027,
+   "meanLum": 9.561,
+   "theBoxMeanLum_byFrame": [
+    9.492,
+    9.5,
+    9.522,
+    9.537,
+    9.578,
+    9.591,
+    9.624,
+    9.646
+   ],
+   "theBoxMeanLum_meanChangeAFrame": 0.0219,
+   "shiftSummedFrameByFrame_px_xy": [
+    0.4645,
+    -0.0188
+   ],
+   "theBoxMeanLum_wobbleAboutAStraightLine_rmsAsShareOfItsMean": 0.00076,
+   "theBoxMeanLum_lastLessFirstAsShareOfItsMean": 0.016,
+   "shiftBox": [
+    1470,
+    370,
+    1900,
+    830
+   ],
+   "shiftOfFrame1_px_xy": [
+    0.0661,
+    -0.0055
+   ],
+   "shiftOfTheLastFrame_px_xy": [
+    0.4624,
+    -0.0184
+   ],
+   "theBoxMeanLum_rangeOverTheFrames": 0.153,
+   "theBoxMeanLum_rangeAsShareOfItsMean": 0.016
+  }
+ }
+}
