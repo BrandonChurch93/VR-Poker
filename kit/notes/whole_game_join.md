@@ -3108,3 +3108,16 @@ All MEASURED on `a06ad906f3f76394233b1aea113d2205bf2e9fb1`, alone on the joiner'
 - STATED by the men's builder and by the wrist: src/scenes/sal/built/man.ts blob c8460d36 (line after) drops and doubles no line of either.
 - STATED by the sound's owner (1:24 PM): YES to src/sound/PLAYED.md of the shop's 466abdfb; where it meets his 9e470d0d the file is made again by `npm run sound:played`, not merged by hand.
 - The push of 68f47cc3 is held until the lead answers (991).
+
+### Heartbeat, clock read 1:44:46 PM MT (Dec 7): the lay that moved the night is the sound's 99c489f2; B2803 read
+
+- B2803 (1:29 PM): the five men's pin rows go as NOT MET on the scratch push of 68f47cc3; the join moves no pin (B2382); the men's builder finds them again on the pushed tree and his commit rides the line after, ahead of the faces' eb0d4b5d. No line reaches main with one of the five failing. The faces' eb0d4b5d stays laid last; its three marks are named by the lead (tests/faces.eye-disc-drawn; tests/faces.sal-laugh-eye-arch; tests/faces.sal-laugh-iris).
+- MEASURED in the thin worktree /tmp/wt/bis, `npx vitest run --project unit tests/men.pacebefore tests/men.salholdstands` on 70ea57cd: 2 files, 12 rows, 7 passed, the same 5 failed.
+- MEASURED by a probe (one untracked file tests/zz.nightlen.test.ts, removed after each read; `npx vitest run --project unit tests/zz.nightlen`, 1 file, 1 row; night.first, autoplay, the list read, last tick of seeds 2 / 1987 / 3):
+  - 013c84c5, 0d91cf4e, f3e1f61d: 71,388 / 122,025 / 102,010.
+  - 80389ffe (the sound's 99c489f2), febf9968, 8e7c681f, 70ea57cd: 71,632 / 122,309 / 102,170 (+244 / +284 / +160 ticks).
+  - So the first lay that moves the night is the sound's 99c489f2 (seven bought rows of talk in the list). Named to the lead (993), the men's builder and the sound's owner.
+- Reads of 68f47cc3 so far, MEASURED, `npx vitest run --project unit <filters>`: three whole-night files 3 files 23 of 23; the sound's step 100 files 1,252 passed 1 skipped 0 failed; the hands' group 70 files 460 of 461 (tests/hands.stroke-calls on time beside 69 files and beside the probe: least of 3 reads 8.22 ms against 2; named row, read alone three times before the push).
+- Line after (local, wg-n4 in /tmp/wt/m3), laid over the shop's 466abdfb (91a01bda): the light's d781c66c as 89d2c6865f3600bc2129e22baa2ea526debe33c5, the light's 9b6779a9 as 88494c5e76c30a410111cbbe97aed1d23a209bce. The faces' eb0d4b5d comes off the top and is laid again last.
+- REFUSED under B446: Sal's head's 288858c90 (tsc not 0, wrong three files, not on a merge with the join's tip); its second line d1e68e093 is held: Sal's head is named to nobody by the lead's word.
+- HELD for the lead's word on marks (994): the shop's e81295a7 (six new mark lines in tests/shop.by-hands.test.ts; form 1 12 in 4 files to 16 in 5 files; both forms 16 to 22 lines).
