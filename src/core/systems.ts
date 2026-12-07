@@ -4,7 +4,7 @@
 import { gameSystem, type GameSetup } from "../game/system";
 import { handsSystem, movesSystem, tablePort } from "../hands";
 import { system as donnie } from "../scenes/donnie";
-import { system as room } from "../scenes/room";
+import { streetDoor, system as room } from "../scenes/room";
 import { system as sal } from "../scenes/sal";
 import { soundPlaces } from "../scenes/sal/puppet/rest";
 import { system as things } from "../scenes/table";
@@ -14,7 +14,7 @@ import { soundingSpanOf } from "../sound/book";
 import { shopSystem, type ShopSystem } from "../shop";
 import { system as ui } from "../ui/system";
 import { madeUpPlayerByName } from "./standins/moves";
-import { talkJoin, type TalkJoin, type TalkJoinOptions, type TalkPicks } from "../talk";
+import { sirenDue, sirensOf, talkJoin, type TalkJoin, type TalkJoinOptions, type TalkPicks } from "../talk";
 import { config as showcase, type ShowcaseConfig } from "./config";
 import type { System } from "./world";
 
@@ -34,6 +34,10 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
   // same in every mode (the page, a take, the tests): the built man's pinned mouth where one is pinned, else
   // the stand-in's mouth at rest (src/scenes/sal/puppet/rest.ts). A place is written into the sound's log.
   setPlaces(soundPlaces(setup.config ?? showcase));
+  // The street's door (kit/addenda/014, M54 and M69): the room's street asks the talk from when a siren is due and
+  // reads the sirens that started. The two calls are handed to it here, as the places are handed to the sound, so
+  // that no file of the room imports the talk (src/scenes/room/street.ts says why: the ring of sound, room, talk).
+  streetDoor({ sirenDue, sirensOf });
   // The talk times a line by its voice file where the sound has one, and in live play waits for a line's
   // file to be loaded; in a capture it never asks whether one is loaded (src/talk).
   // `picks`: the rows of a review piece, given by the preset review.hand alone (src/capture/worldtake.ts) and
