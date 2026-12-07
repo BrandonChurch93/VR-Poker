@@ -1,0 +1,256 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/dent_px_whose.py",
+ "head": "hs5m.glb",
+ "headSha256": "1fcf1ac8f41e3bde8294564ef024cf5dc2c0717684d2ca0fe230efe449de1605",
+ "headBytes": 3534640,
+ "still": "hs5m.rough.x3.rest.rest.png",
+ "stillSha256": "f29f36a9342c3aa406f7e9a61a60f8828024ec7908934f77eb27eb03dd586d9a",
+ "box": [
+  1010,
+  540,
+  1070,
+  585
+ ],
+ "body": "1029,562,1049,574",
+ "draw": "head",
+ "primitive": 0,
+ "material": "clay_head",
+ "pictures": {
+  "colour": {
+   "name": "his_colour",
+   "size": [
+    1024,
+    1024
+   ],
+   "coordinateSet": 0
+  },
+  "normal": {
+   "name": "his_normal",
+   "size": [
+    1024,
+    1024
+   ],
+   "coordinateSet": 0
+  },
+  "roughness": {
+   "name": "his_roughness_one_number",
+   "size": [
+    4,
+    4
+   ],
+   "coordinateSet": 1,
+   "factor": 1
+  }
+ },
+ "lumpPx": 62,
+ "pxOnNoRowOfTheMesh": 0,
+ "pxByKindOfRow": {
+  "allHair": 62
+ },
+ "rowsHoldingThem": 4,
+ "rows": [
+  {
+   "row": 5763,
+   "px": 48,
+   "points": [
+    4039,
+    4031,
+    4057
+   ],
+   "pointsPart": [
+    6,
+    6,
+    6
+   ],
+   "kind": "allHair",
+   "colourTexelBox": [
+    272,
+    4,
+    284,
+    28
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    99.6,
+    61.6,
+    53.7
+   ],
+   "colourTexelMeanRgb": [
+    52.5,
+    32.9,
+    39.4
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    130.9,
+    219.0,
+    198.1
+   ]
+  },
+  {
+   "row": 4982,
+   "px": 6,
+   "points": [
+    4056,
+    4038,
+    4039
+   ],
+   "pointsPart": [
+    6,
+    6,
+    6
+   ],
+   "kind": "allHair",
+   "colourTexelBox": [
+    260,
+    9,
+    277,
+    38
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    65.3,
+    43.8,
+    41.0
+   ],
+   "colourTexelMeanRgb": [
+    33.7,
+    24.8,
+    34.5
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    154.3,
+    242.2,
+    175.3
+   ]
+  },
+  {
+   "row": 5764,
+   "px": 6,
+   "points": [
+    4039,
+    4057,
+    4056
+   ],
+   "pointsPart": [
+    6,
+    6,
+    6
+   ],
+   "kind": "allHair",
+   "colourTexelBox": [
+    272,
+    9,
+    284,
+    38
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    102.2,
+    75.8,
+    67.8
+   ],
+   "colourTexelMeanRgb": [
+    29.5,
+    20.0,
+    34.2
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    135.0,
+    233.0,
+    197.3
+   ]
+  },
+  {
+   "row": 5768,
+   "px": 2,
+   "points": [
+    7425,
+    4058,
+    7427
+   ],
+   "pointsPart": [
+    6,
+    6,
+    6
+   ],
+   "kind": "allHair",
+   "colourTexelBox": [
+    366,
+    230,
+    375,
+    271
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    64.5,
+    37.0,
+    38.5
+   ],
+   "colourTexelMeanRgb": [
+    32.0,
+    22.0,
+    34.5
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    151.0,
+    245.0,
+    171.0
+   ]
+  }
+ ],
+ "paint": {
+  "out": "hs5g.glb",
+  "outSha256": "c94d72ebe0fbe7eb875d2244657b22f7296e61c15e79d9127c864db2bd4cec88",
+  "outBytes": 4133780,
+  "colour": [
+   0,
+   255,
+   0
+  ],
+  "rowsPainted": 4,
+  "texelsPainted": 617,
+  "theColourPictureIsNowPng": true,
+  "aTrialCopy_boundNowhere": true
+ },
+ "flatNormal": {
+  "out": "hs5fn.glb",
+  "outSha256": "037a98af199b3881557bd6f36887a517cd1ba83848b25af5fc31ae8048c96028",
+  "outBytes": 3548764,
+  "rows": 4,
+  "texelsSet": 617,
+  "theirMeanWas": [
+   122.1,
+   116.7,
+   228.3
+  ],
+  "aTrialCopy_boundNowhere": true
+ }
+}
