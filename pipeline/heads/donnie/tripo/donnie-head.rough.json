@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.rough.glb",
- "bytes": 3530536,
- "sha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+ "bytes": 3530428,
+ "sha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
  "fit": {
   "tool": "fit.py",
   "tier": "rough",
@@ -1642,7 +1642,8 @@
   "shapesPositionsAlone",
   "eyeDisc",
   "lidFollow",
-  "carry_points_into.py (the hair's bind T15s8 with the lower lids' rim of 3a673d34)"
+  "carry_points_into.py (the hair's bind T15s8 with the lower lids' rim of 3a673d34)",
+  "lip_moves_from_film.py (the lower lip's moves from film, B2419 (1))"
  ],
  "noseShut": {
   "tool": "nose_shut.py",
@@ -8000,5 +8001,126 @@
    }
   },
   "notReadYetOnThisFile": "the rough readings of this folder that name a head file's sha256 (the rows of shapes.test.mjs that end 'read on this head file' and the others the test ties to the file) were read on sha256 729b8e4f; they are read again on this file in the commits that follow, and until then those rows fail"
+ },
+ "lowerLipMovesFromFilm": {
+  "what": "the lower lip's moves in the shapes carried over from the film file on a patch of the lower lip's front, so the lip does not stand higher in the laugh than film's (the lead, B2419 (1): both readers picked this file blind on sheet n38 against the named sha256 70f50376). No rest point is moved; the pictures, the draws and the hair are not touched.",
+  "command": "python3 lip_moves_from_film.py --rough donnie-head.rough.glb --film donnie-head.film.glb --out OUT --x 26,34 --y=-93,-96,-108,-113 (run twice, the same sha256 both times)",
+  "sha256Before": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+  "sha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+  "bytesBefore": 3530536,
+  "bytes": 3530428,
+  "report": {
+   "tool": "pipeline/heads/donnie/tripo/lip_moves_from_film.py",
+   "rough": "donnie-head.rough.glb",
+   "roughSha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+   "film": "donnie-head.film.glb",
+   "filmSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "patchMm": {
+    "x": [
+     26.0,
+     34.0
+    ],
+    "y": [
+     -93.0,
+     -96.0,
+     -108.0,
+     -113.0
+    ],
+    "zInFrontOf": 10.0,
+    "restNormalsZAtLeast": 0.2
+   },
+   "skinPointsInThePatch": 55,
+   "ofThemAtFullWeight": 25,
+   "nearestPlaceOnFilmsSkinMm": {
+    "mean": 0.056,
+    "most": 0.178
+   },
+   "pointsWithAMoveChanged": 55,
+   "shapesWhoseBytesChanged": 38,
+   "mostAMoveChangedMm": 5.94,
+   "shapesByMostChangeMm": {
+    "jawOpen": 5.94,
+    "viseme_aa": 3.25,
+    "viseme_O": 2.74,
+    "viseme_U": 2.04,
+    "viseme_TH": 1.99,
+    "mouthShrugLower": 1.99,
+    "mouthFunnel": 1.94,
+    "mouthLowerDownRight": 1.73,
+    "viseme_CH": 1.69,
+    "mouthLowerDownLeft": 1.63,
+    "mouthLeft": 1.59,
+    "viseme_E": 1.55,
+    "mouthSmileLeft": 1.48,
+    "viseme_RR": 1.48,
+    "viseme_kk": 1.32,
+    "mouthPucker": 1.2
+   },
+   "restPointsChanged": 0,
+   "bytesBefore": 3530536,
+   "bytesAfter": 3530428,
+   "outSha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2"
+  },
+  "againstTheRoughBefore": {
+   "tool": "pipeline/heads/donnie/tripo/glb_rows_diff.py",
+   "reading": "lower_lip_moves_from_film_sha256_90406a6d_against_sha256_70f50376.json",
+   "draws": {
+    "eyeball_L": {
+     "rowsEqual": true,
+     "shapesThatDiffer": 0
+    },
+    "eyeball_R": {
+     "rowsEqual": true,
+     "shapesThatDiffer": 0
+    },
+    "head": {
+     "rowsEqual": true,
+     "shapesThatDiffer": 38
+    },
+    "mouth": {
+     "rowsEqual": true,
+     "shapesThatDiffer": 0
+    }
+   },
+   "shapesOfTheDrawHeadThatDiffer": 38,
+   "mostMm": 5.942,
+   "materials": {
+    "donnie_clay_eye": "equal",
+    "donnie_clay_face": "equal",
+    "donnie_clay_mouth": "equal"
+   },
+   "pictures": {
+    "a": [
+     {
+      "bytes": 445752,
+      "sha256": "383c5e5e388558e2"
+     },
+     {
+      "bytes": 887222,
+      "sha256": "a8cbd12f5590cb86"
+     },
+     {
+      "bytes": 893,
+      "sha256": "2f8a0e1fca6049c4"
+     }
+    ],
+    "b": [
+     {
+      "bytes": 445752,
+      "sha256": "383c5e5e388558e2"
+     },
+     {
+      "bytes": 887222,
+      "sha256": "a8cbd12f5590cb86"
+     },
+     {
+      "bytes": 893,
+      "sha256": "2f8a0e1fca6049c4"
+     }
+    ]
+   },
+   "nodesEqual": true,
+   "skinsEqual": true
+  }
  }
 }
