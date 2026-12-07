@@ -30,6 +30,8 @@ const BROWSER_TESTS = [
   "tests/engine.headset.test.ts",
   "tests/engine.headsetgrade.test.ts",
   "tests/faces.downward-head-cap.test.ts",
+  // tests/faces.eye-disc-drawn opens a page (the faces' 689a0fa4 brought it unlisted); listed here by the joiner by rule 7.
+  "tests/faces.eye-disc-drawn.test.ts",
   "tests/faces.vince-laugh-brow.test.ts",
   "tests/join.drawlines.test.ts",
   "tests/join.glass.test.ts",
@@ -45,6 +47,10 @@ const BROWSER_TESTS = [
   "tests/shop.canvas.browser.test.ts",
   "tests/room.shaders.test.ts",
   "tests/scene.sal.collar.browser.test.ts",
+  // The faces' three browser files of 689a0fa4, listed by the joiner on the lead's B2345 (5b) with the faces' owner's yes.
+  "tests/scene.sal.eye-glint.browser.test.ts",
+  "tests/scene.sal.lid-rim.browser.test.ts",
+  "tests/scene.sal.under-eye-color.browser.test.ts",
   "tests/table.far.browser.test.ts",
   "tests/table.wholehand.browser.test.ts",
   "tests/tools.bed.test.ts",
