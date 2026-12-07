@@ -120,5 +120,31 @@ tests/talk.mouth-drawn.test.ts tests/scene.donnie.*.test.ts tests/scene.men.*.te
 - `faces.sal-whole-blink`, film and rough (3.12 mm and 4.00 mm against 0.5): STATED by the lead
   (B2580 (5)) to be named beforehand by the joiner on that tip and Sal's head's.
 
+### The top shade on the pair (B2601 (2))
+
+STATED by the lead (B2601 (2)): the shade may land on this branch's tip before the readers are in, if
+every row of these files passes with no bar moved and the shade's row was seen failing first.
+
+The shade's row failed on 37c23a803, 3cb4d7f61 and 4d2d39fb2 (0.935 on film, 0.935 on rough against
+0.68). The first trial shade missed the tone's bar on rough: 0.958 of his chin's skin against 0.96.
+MEASURED why (python over the rough file's `teeth_upper` draw): the tone's row reads the median of the
+38 points of the row's front 6 mm; the shade darkens the upper ones of them and the median steps from
+0.8105 to the next point's colour, 0.8058, under each of four shades tried. The one step that brings
+both rows inside, with no bar moved: the rough upper row's `teethLift` from 2.5 to 2.7.
+
+`fit/donnie.json` now names `teethTopShade` (film 5.5 to 9.0 gain 0.3; rough 5.0 to 11.0 gain 0.05) and
+`teethLift` by tier (film 1: 2.5, 2: 4; rough 1: 2.7, 2: 4).
+
+MEASURED (`pipeline/mouth/build.sh donnie 3304148b57c0cf70b13e25ef9ce30968404528e8`, twice): film
+0acab09cc2d1..., 7,717,048 B; rough 0845d67f0edb..., 3,465,960 B. MEASURED on that pair by bytes in a
+tree at 3cb4d7f61 (`npx vitest run --project unit` on the six files): 27 passed of 27; shade 0.548 film,
+0.638 rough; upper row's tone 1.022 film (1.034 before), 0.970 rough (0.960 before); lower row's tone
+1.051 film, 1.019 rough. MEASURED (`bash /tmp/don/gate_donnie.sh` in a tree at 4d2d39fb2 with the pair
+laid in): tsc exit 0; 270 tests, 4 failed: the two of `scene.men.holds` on "Donnie rough" and the two
+of `faces.sal-whole-blink`, neither this builder's (STATED by the lead, B2595 (6)).
+
+NOT MET: no reader has seen the shade. In the lit stills from the seat the copy of F3's upper row is
+not read against it by any row; what the row reads is the paint before any lamp.
+
 The pair landed before, at 4f416593e, was built on the head pair of 3a673d341 (film e70918780ea4...,
 7,689,264 B; rough 8ee54a9a74dc..., 3,341,872 B) and is no longer in the tree.
