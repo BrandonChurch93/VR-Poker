@@ -21,7 +21,9 @@ SAID: the pairs; of them covered at rest; per mix the pairs just in front of the
 rest, how far the mix carries it, how far in front the skin stood at rest, which skin rows stand behind it at the mix, how far behind,
 and how far the mix carries those; beside them and against no bar, how many pairs covered at rest have a place not covered at the mix.
 ON THE PAGE (--page-trace T.json --page-trace-mix NAME): T.json is held_px_trace.py's output for every px of a box of a still of the
-same head file at that mix; counted are the px that the page draws from a row of the pairs found just in front of the skin.
+same head file at that mix; counted are the px that the page draws from a row of the pairs found just in front of the skin; and, of
+any row of the draw, pair or not: the px drawn from a row that lies under the skin at rest (its four places covered, as above) where on
+the px's own line a triangle of the skin (owns texels, no pair's, its front to the camera) stands within --near mm behind it.
 WHAT IT DOES NOT SAY: what the page shows outside the traced box or from another camera, and how a face looks.
 """
 import argparse, hashlib, json, os, sys
@@ -75,8 +77,18 @@ for nm, mix in mixes.items():
 if a.page_trace:
     tr = json.load(open(a.page_trace)); assert tr['head']['sha256'] == out['headSha256'], 'the trace is of another head file'; mine = {r for b in out['mixes'][a.page_trace_mix]['they'] for r in b['rows']}; xs = [p['at'][0] for p in tr['px']]; ys = [p['at'][1] for p in tr['px']]
     got = [dict(at=p['at'], colour=p['colour'], row=p['drawnByThatRule']['triangleRow'], thePaintThere=p['drawnByThatRule'].get('coloursOfTheHeadsOwnPictureThere')) for p in tr['px'] if (p.get('drawnByThatRule') or {}).get('draw') == 'head' and p['drawnByThatRule']['triangleRow'] in mine]
-    out['mixes'][a.page_trace_mix]['onThePage'] = dict(by='pipeline/heads/donnie/tripo/held_px_trace.py on one still: each px of a box traced to the triangle the page draws there', still=tr['still'], camera=tr['camera'], shapesLaid=tr['shapesLaid'],
+    under = {}; over = []
+    for p in tr['px']:
+        dr = p.get('drawnByThatRule') or {}
+        if dr.get('draw') != 'head': continue
+        r = dr['triangleRow']
+        if r not in under: under[r] = all(front(P, (r, r)))
+        if not under[r]: continue
+        bh = [b for b in (p.get('behindIt') or []) if b.get('draw') == 'head' and b.get('faces') == 'front' and b['triangleRow'] < own and not inpair[b['triangleRow']] and b['mmBehindTheNearest'] <= a.near]
+        if bh: over.append(dict(at=p['at'], colour=p['colour'], row=r, ofAPair=bool(inpair[r]), ownsTexels=bool(r < own), skinBehindRow=bh[0]['triangleRow'], skinBehindMm=bh[0]['mmBehindTheNearest']))
+    out['mixes'][a.page_trace_mix]['onThePage'] = dict(pxDrawnOverTheSkinByARowThatLiesUnderItAtRest=len(over), thosePx=over, thoseRows=sorted({o['row'] for o in over}),by='pipeline/heads/donnie/tripo/held_px_trace.py on one still: each px of a box traced to the triangle the page draws there', still=tr['still'], camera=tr['camera'], shapesLaid=tr['shapesLaid'],
         boxTracedPx=[min(xs), min(ys), max(xs), max(ys)], pxTraced=len(tr['px']), pxDrawnByARowOfThosePairs=len(got), they=got)
+    print(f"   on the page: {len(over)} px drawn over the skin by a row that lies under it at rest (pair or not), rows {sorted({o['row'] for o in over})}")
     print(f"   on the page ({tr['still']['file']}, box {out['mixes'][a.page_trace_mix]['onThePage']['boxTracedPx']}): {len(got)} px drawn by a row of those pairs: " + '; '.join(f"{g['at']} row {g['row']} {g['colour']}" for g in got[:10]))
 if a.out: json.dump(out, open(a.out, 'w'), indent=1)
 print(f"{out['head']}: {len(pairs)} pairs ({out['pairsWithARowThatOwnsTexels']} with a row that owns texels), {len(covered)} covered at rest; viewer {json.dumps(viewer)[:200]}")

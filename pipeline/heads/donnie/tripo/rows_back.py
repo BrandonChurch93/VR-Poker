@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""rows_back.py: the points of named triangle rows of the head draw kept behind the outer skin at given mixes, by jawOpen's move along z alone (numpy).
+
+    python3 rows_back.py --glb IN.glb --rows 18352,18674,23722 --mixes '{"laughPeak":{...},"jawOpen1":{"jawOpen":1}}' [--margin 2.0] [--reach 30]
+                         [--out OUT.glb] [--report r.json]          (IN.json beside IN.glb, or --json)
+
+WHY (B2445 (3)): rows of the pocket behind the lower lip that the file draws from the front (turn_out.py's doubled rows, and linings) lie
+under the chin's skin at rest and come in front of it as the jaw opens, so the page draws them over the skin at the laugh
+(doubled_rows_cover.py reads it). This sends back only those rows' points, and only in jawOpen.
+THE POINTS: the points of --rows and every point of the draw that stands at one of their places at rest (within 0.001 mm; the doubles' made points are such).
+THE OUTER SKIN: the draw's triangles that own texels (rows under fit.linings.trianglesThatOwnTexels of the json), that hold none of THE
+POINTS, whose normal at the mix has z over 0 (it faces the head's own forward).
+THE NEED of a point at a mix, straight along the head's z: with an outer-skin triangle straight in front, --margin less its distance (0 when
+it stands --margin or more behind); with none in front and one straight behind within --reach mm, its distance and --margin; else 0.
+THE MOVE: each mix must hold jawOpen; a point's need at the mix divided by jawOpen's share there is what jawOpen's move of the point loses
+along z; of the mixes the greatest is taken; points at one place take the greatest of theirs. One pass; the needs left after are printed.
+Nothing else is written: no point at rest, no triangle, no normal, no colour, no other shape, no other draw, no x or y of jawOpen.
+What it does not read: how the place looks. That takes the stills from the seat and doubled_rows_cover.py on the file it wrote.
+"""
+import argparse, hashlib, json, os, sys
+import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import glbedit
+
+ap = argparse.ArgumentParser(); ap.add_argument('--glb', required=True); ap.add_argument('--json', default=''); ap.add_argument('--rows', required=True); ap.add_argument('--mixes', required=True)
+ap.add_argument('--margin', type=float, default=2.0); ap.add_argument('--reach', type=float, default=30.0); ap.add_argument('--out', default=''); ap.add_argument('--report', default=''); a = ap.parse_args()
+for p in (a.glb, a.out): assert '/references/' not in os.path.abspath(p)
+sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
+mixes = json.loads(a.mixes) if a.mixes.lstrip().startswith('{') else json.load(open(a.mixes)); rows = [int(r) for r in a.rows.split(',')]
+J, B = glbedit.load(a.glb); m = glbedit.read(J, B, 'head'); names = list(m['names']); T = np.asarray(m['T']).reshape(-1, 3).astype(np.int64); S0 = np.asarray(m['S'], np.float64); S = S0.copy()
+P = np.asarray(m['P'], np.float64) * 1000; own = json.load(open(a.json or a.glb[:-4] + '.json'))['fit']['linings']['trianglesThatOwnTexels']; ji = names.index('jawOpen')
+_, grp = np.unique(np.round(P * 1e3).astype(np.int64), axis=0, return_inverse=True); grp = grp.reshape(-1)
+K = np.nonzero(np.isin(grp, np.unique(grp[T[rows].reshape(-1)])))[0]; isK = np.zeros(len(P), bool); isK[K] = True; To = T[:own][~isK[T[:own]].any(1)]
+
+
+def pose(Sx, mix):
+    Q = P.copy()
+    for n, w in mix.items(): Q += w * Sx[names.index(n)] * 1000
+    return Q
+
+
+def hits(Q):
+    """for each of THE POINTS: (least distance to an outer-skin triangle straight in front, least distance to one straight behind); inf when none"""
+    A, Bb, C = Q[To[:, 0]], Q[To[:, 1]], Q[To[:, 2]]; fwd = np.cross(Bb - A, C - A)[:, 2] > 0; A, Bb, C = A[fwd], Bb[fwd], C[fwd]
+    lox = np.minimum(np.minimum(A[:, 0], Bb[:, 0]), C[:, 0]); hix = np.maximum(np.maximum(A[:, 0], Bb[:, 0]), C[:, 0]); loy = np.minimum(np.minimum(A[:, 1], Bb[:, 1]), C[:, 1]); hiy = np.maximum(np.maximum(A[:, 1], Bb[:, 1]), C[:, 1])
+    fr = np.full(len(K), np.inf); bk = np.full(len(K), np.inf)
+    for k, i in enumerate(K):
+        x, y, z = Q[i]; c = np.nonzero((lox <= x) & (hix >= x) & (loy <= y) & (hiy >= y))[0]
+        if not len(c): continue
+        p, q, d = A[c], Bb[c], C[c]; den = (q[:, 1] - d[:, 1]) * (p[:, 0] - d[:, 0]) + (d[:, 0] - q[:, 0]) * (p[:, 1] - d[:, 1]); ok = np.abs(den) > 1e-12; den = np.where(ok, den, 1)
+        w0 = ((q[:, 1] - d[:, 1]) * (x - d[:, 0]) + (d[:, 0] - q[:, 0]) * (y - d[:, 1])) / den; w1 = ((d[:, 1] - p[:, 1]) * (x - d[:, 0]) + (p[:, 0] - d[:, 0]) * (y - d[:, 1])) / den; w2 = 1 - w0 - w1
+        t = w0 * p[:, 2] + w1 * q[:, 2] + w2 * d[:, 2] - z; hit = ok & (w0 >= 0) & (w1 >= 0) & (w2 >= 0)
+        if (hit & (t > 0)).any(): fr[k] = t[hit & (t > 0)].min()
+        if (hit & (t <= 0)).any(): bk[k] = (-t[hit & (t <= 0)]).min()
+    return fr, bk
+
+
+def need(Sx, mix):
+    fr, bk = hits(pose(Sx, mix)); s = np.where(np.isfinite(fr), np.maximum(a.margin - fr, 0), np.where(np.isfinite(bk) & (bk <= a.reach), bk + a.margin, 0))
+    g = np.zeros(int(grp.max()) + 1); np.maximum.at(g, grp[K], s); return g[grp[K]], fr, bk
+
+
+r3 = lambda v: [None if not np.isfinite(x) else round(float(x), 2) for x in v]
+before = {}; back = np.zeros(len(K))
+for n, mix in mixes.items():
+    if not mix.get('jawOpen'): raise SystemExit(n + ' holds no jawOpen')
+    s, fr, bk = need(S, mix); before[n] = dict(mostNeedMm=round(float(s.max()), 3), pointsWithANeed=int((s > 0).sum()), mmToTheSkinInFront=r3(fr), mmToTheSkinBehind=r3(bk)); back = np.maximum(back, s / mix['jawOpen'])
+S[ji][K, 2] -= back / 1000; after = {}
+for n, mix in mixes.items():
+    s, fr, bk = need(S, mix); after[n] = dict(mostNeedMm=round(float(s.max()), 3), pointsWithANeed=int((s > 0).sum()), mmToTheSkinInFront=r3(fr), mmToTheSkinBehind=r3(bk))
+ch = np.abs(S[ji] - S0[ji]).max(1) * 1000
+out = dict(tool='pipeline/heads/donnie/tripo/rows_back.py', read=dict(file=os.path.basename(a.glb), sha256=sha(a.glb), bytes=os.path.getsize(a.glb)), rows=rows, mixes=mixes, marginMm=a.margin, reachMm=a.reach,
+           thePoints=[int(k) for k in K], thePointsPlacesAtRest=int(len(np.unique(grp[K]))), outerSkinTriangles=int(len(To)), jawOpensMoveOfEachPointLosesAlongZMm=[round(float(v), 3) for v in back],
+           pointsWhoseMoveChanged=int((ch > 0).sum()), mostAPointsMoveChangedMm=round(float(ch.max()), 3), jawOpensMostMoveMm=dict(before=round(float(np.linalg.norm(S0[ji], axis=1).max()) * 1000, 3), after=round(float(np.linalg.norm(S[ji], axis=1).max()) * 1000, 3)),
+           before=before, after=after)
+if a.out:
+    m2 = dict(m); m2['S'] = S.astype(np.asarray(m['S']).dtype); J2, B2 = glbedit.replace(J, B, 'head', m2); glbedit.save(a.out, J2, B2)
+    J3, B3 = glbedit.load(a.out); m3 = glbedit.read(J3, B3, 'head'); S3 = np.asarray(m3['S'], np.float64); other = [i for i in range(len(names)) if i != ji]
+    out['wrote'] = dict(file=os.path.basename(a.out), sha256=sha(a.out), bytes=os.path.getsize(a.out)); out['mostAnyOtherShapeChanged'] = float(np.abs(S3[other] - S0[other]).max())
+    out['mostXOrYOfJawOpenChanged'] = float(np.abs(S3[ji][:, :2] - S0[ji][:, :2]).max()); out['pointsAtRestMovedMost'] = float(np.abs(np.asarray(m3['P'], np.float64) - np.asarray(m['P'], np.float64)).max())
+    out['pointsOfJawOpenChangedOnTheFileRead'] = int((np.abs(S3[ji] - S0[ji]).max(1) > 0).sum())
+    out['trianglesSame'] = bool(np.array_equal(np.asarray(m3['T']), np.asarray(m['T']))); out['normalsSame'] = bool(np.array_equal(np.asarray(m3['N']), np.asarray(m['N'])))
+    out['everyOtherDrawsBytesSame'] = 'not read here: glb_rows_diff.py reads it'
+if a.report: json.dump(out, open(a.report, 'w'), indent=1)
+print(json.dumps({k: v for k, v in out.items() if k not in ('mixes',)}, indent=None)[:3000])
