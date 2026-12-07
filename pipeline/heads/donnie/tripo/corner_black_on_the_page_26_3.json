@@ -7,7 +7,7 @@
    "pose": "you+widestSpeech",
    "still": {
     "file": "donnie-head.rough.you+widestSpeech.png",
-    "sha256": "b43393b9ad5229dca42053fb8b93c300c5d42aad06823d1707c7b0c89bbfab2e"
+    "sha256": "4703ee4ef8243dc8838ea46dff289c15bbb460a0bfc9c5cf25c69f58dfdc848e"
    },
    "draw": "head",
    "rows": [
@@ -24,11 +24,11 @@
     499
    ],
    "boxPx": 943,
-   "blackPx": 562,
+   "blackPx": 422,
    "ofThemOnTheRows": 40,
    "ofThemElsewhere": {
-    "mouth": 379,
-    "head": 143
+    "mouth": 380,
+    "head": 2
    },
    "theRowsPx": {
     "2918": {
@@ -50,7 +50,7 @@
      "facesTheCamera": true
     }
    },
-   "mouthBagPxInTheBox": 386,
+   "mouthBagPxInTheBox": 387,
    "camera": {
     "placeM": [
      0,
@@ -70,7 +70,7 @@
    ],
    "head": {
     "file": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/donnie-head.rough.glb",
-    "sha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+    "sha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
     "bytes": 3542804,
     "timesAsked": 1
    },
@@ -95,55 +95,47 @@
      0,
      7519
     ],
-    "px": 166,
-    "blackPx": 141,
-    "beforeTheSkinMm": [
-     0.02,
-     2.06,
-     6.66
-    ],
-    "byBagRow": {
-     "8967": 2,
-     "8969": 1,
-     "8970": 1,
-     "8971": 27,
-     "8972": 9,
-     "8973": 2,
-     "8974": 69,
-     "8975": 37,
-     "8976": 9,
-     "8977": 9
-    },
-    "skinRowsBehind": [
-     560,
-     1202,
-     1203,
-     1204,
-     1205,
-     1208,
-     2926,
-     3844,
-     3948,
-     3954,
-     3955,
-     3956,
-     3960,
-     3965,
-     4022,
-     4031,
-     4050,
-     4051,
-     6436,
-     6465,
-     6466,
-     6471
-    ]
+    "px": 0,
+    "blackPx": 0,
+    "beforeTheSkinMm": null,
+    "byBagRow": {},
+    "skinRowsBehind": []
    }
   }
  },
  "readAgain": {
-  "says": "read again on checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8 (the joiner's 2e3f4fe7c4ede78ab40fc1f389256ea027124119 with this branch's two head files) of rough sha256 205d9630, from the still and dump of one run of neck_probe.mjs; rows 2918 to 2920 are still the three slivers at the left corner in this file (0.31, 0.31 and 0.61 mm2 at rest)",
+  "says": "B2711 (1): read again on rough sha256 fa1c1f2c (the corner rows back, commit 86a104da), handed to neck_probe.mjs by --head on the same scratch checkout b08c7556; `before` is the reading of rough sha256 205d9630 on that page, theReadingBeforeThat the one before it. Said before: read again on checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8 (the joiner's 2e3f4fe7c4ede78ab40fc1f389256ea027124119 with this branch's two head files) of rough sha256 205d9630, from the still and dump of one run of neck_probe.mjs; rows 2918 to 2920 are still the three slivers at the left corner in this file (0.31, 0.31 and 0.61 mm2 at rest)",
   "before": {
+   "ofThemOnTheRows": 40,
+   "blackPx": 562,
+   "boxPx": 943,
+   "ofThemElsewhere": {
+    "mouth": 379,
+    "head": 143
+   },
+   "bagBeforeTheSkinPx": 166,
+   "bagBeforeTheSkinBlackPx": 141,
+   "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+   "checkout": {
+    "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "parents": [
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   }
+  },
+  "now": {
+   "ofThemOnTheRows": 40,
+   "blackPx": 422,
+   "boxPx": 943,
+   "ofThemElsewhere": {
+    "mouth": 380,
+    "head": 2
+   },
+   "bagBeforeTheSkinPx": 0,
+   "bagBeforeTheSkinBlackPx": 0
+  },
+  "theReadingBeforeThat": {
    "headSha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
    "checkout": {
     "commit": "f09537558fc4a9799ea2203cf0bade71c09c86f4",
@@ -158,17 +150,6 @@
    "ofThemElsewhere": {
     "mouth": 380,
     "head": 154
-   },
-   "bagBeforeTheSkinPx": 166,
-   "bagBeforeTheSkinBlackPx": 141
-  },
-  "now": {
-   "ofThemOnTheRows": 40,
-   "blackPx": 562,
-   "boxPx": 943,
-   "ofThemElsewhere": {
-    "mouth": 379,
-    "head": 143
    },
    "bagBeforeTheSkinPx": 166,
    "bagBeforeTheSkinBlackPx": 141

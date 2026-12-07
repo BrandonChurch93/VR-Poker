@@ -4,7 +4,7 @@
   "rough": {
    "tool": "pipeline/heads/donnie/tripo/chin_before_neck.py",
    "tier": "rough",
-   "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+   "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
    "body": {
     "file": "/tmp/w/j2/public/assets/men/donnie-body.rough.glb",
     "sha256": "7244158f065171462b837cba2625546cfe9c9bffc20efd6b90bdc63568b6f62c",
@@ -100,7 +100,7 @@
      ],
      "headDegBelowLevel": 24.56,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 4350,
+     "pxOfTheChinsBoxSeen": 4388,
      "bodyDrawnFirst": 821,
      "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
      "counted": 821,
@@ -155,7 +155,7 @@
      ],
      "headDegBelowLevel": 24.56,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 485,
+     "pxOfTheChinsBoxSeen": 489,
      "bodyDrawnFirst": 93,
      "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
      "counted": 93,
@@ -288,7 +288,7 @@
      ],
      "headDegBelowLevel": 24.56,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 4353,
+     "pxOfTheChinsBoxSeen": 4393,
      "bodyDrawnFirst": 806,
      "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
      "counted": 806,
@@ -343,7 +343,7 @@
      ],
      "headDegBelowLevel": 24.56,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 485,
+     "pxOfTheChinsBoxSeen": 488,
      "bodyDrawnFirst": 90,
      "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
      "counted": 90,
@@ -476,7 +476,7 @@
      ],
      "headDegBelowLevel": -0.78,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 8753,
+     "pxOfTheChinsBoxSeen": 8916,
      "bodyDrawnFirst": 800,
      "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
      "counted": 800,
@@ -531,7 +531,7 @@
      ],
      "headDegBelowLevel": -0.78,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 966,
+     "pxOfTheChinsBoxSeen": 985,
      "bodyDrawnFirst": 89,
      "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
      "counted": 89,
@@ -586,7 +586,7 @@
      ],
      "headDegBelowLevel": -0.78,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 11343,
+     "pxOfTheChinsBoxSeen": 11347,
      "bodyDrawnFirst": 35,
      "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
      "counted": 35,
@@ -641,7 +641,7 @@
      ],
      "headDegBelowLevel": -0.78,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 1264,
+     "pxOfTheChinsBoxSeen": 1265,
      "bodyDrawnFirst": 5,
      "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
      "counted": 5,
@@ -696,7 +696,7 @@
      ],
      "headDegBelowLevel": 30.0,
      "fitOfTheHeadsFrameMm": 0.0,
-     "pxOfTheChinsBoxSeen": 3587,
+     "pxOfTheChinsBoxSeen": 3604,
      "bodyDrawnFirst": 1177,
      "headsSkinFirstWithTheBodyLessThanLeastBehind": 0,
      "counted": 1177,
@@ -1948,6 +1948,7 @@
      "down+laughPeak at 70.0": 8
     }
    }
-  }
+  },
+  "onTheLandedRough": "B2711 (1): rough read again from neck_probe.mjs's dumps of the eight poses on rough sha256 fa1c1f2c (the corner rows back, commit 86a104da), handed by --head on the same scratch checkout b08c7556: every count of rough as on sha256 205d9630; the px of the chin's box seen differ in 9 rows (4350 -> 4388, 485 -> 489, 4353 -> 4393, 485 -> 488, 8753 -> 8916, 966 -> 985, 11343 -> 11347, 1264 -> 1265, 3587 -> 3604). Film's reading stands."
  }
 }
