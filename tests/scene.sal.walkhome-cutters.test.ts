@@ -24,6 +24,13 @@
 //          45.0 mm. B2220 (3), Dec 7, 2026: with the wrist carried straight on a named walk the largest read
 //          is 24.0 mm (cut by "deal the draw"), and the pin is 30.0 mm: no more than a quarter over what was
 //          read, so that a mover is seen.
+//   Row 8 (B2517 (4), B2589 (6)), under the ninth cutter, "push the pot", from the same run: push the pot is
+//          his left hand's; his right comes down from the sip to stand over his money, held over it by the
+//          lift of his money's box (on, never switched off for this action). On every drawn step from the cut
+//          to WALK_STEPS after it, at all 193 cut points, no joint of his right forearm, hand and fingers
+//          (17), no fingertip (5, 35 mm beyond the last joint, as the lift reads it) and no point at a
+//          quarter, a half and three quarters of his forearm (the sleeve) stands under the piles' top inside
+//          his money's box: 0 mm. Points, not the skin: the thickness of his hand and sleeve is not read.
 // B2220 (2), Dec 7, 2026: the row is read in two parts for each cutter, from one run of the cut points.
 //   - The walks the state names (a sip cut at its step 9 or later, 166 cut points): 0 over the bar, and the pin.
 //   - The sips cut before their step 9 (27 cut points), which the state does not name and which leave by the
@@ -58,7 +65,8 @@ const WALK_STEPS = 64;
 const FIRST = { action: "deal", variant: 1, steps: 72 };
 /** The actions that cut the sip; `steps` null is the idle itself, which runs on. Lengths as in the nights. */
 /** `earlyNotMet`: NOT MET (B2220 (2)), the cut points before the sip's step 9 that are over the bar, as read on Dec 7, 2026. */
-const CUTTERS: readonly { action: string; variant: number; steps: number | null; earlyNotMet: number; look?: readonly [number, number, number]; first?: { action: string; variant: number; steps: number }; namedHeld?: true }[] = [
+/** `money`: row 8 is read under this cutter (his right hand over his money, B2517 (4), B2589 (6)). */
+const CUTTERS: readonly { action: string; variant: number; steps: number | null; earlyNotMet: number; look?: readonly [number, number, number]; first?: { action: string; variant: number; steps: number }; money?: true }[] = [
   { action: "call for the cards", variant: 0, steps: 13, earlyNotMet: 0 },
   { action: "deal the draw", variant: 0, steps: 20, earlyNotMet: 0 },
   { action: "ante", variant: 2, steps: 13, earlyNotMet: 0 },
@@ -81,12 +89,22 @@ const CUTTERS: readonly { action: string; variant: number; steps: number | null;
   // have it twice: seed 1987, tick 72,856, sip.3 cut at its step 4, hand_L 134.7 mm on the cutter's step 4
   // where the same state without the cut sip draws 41.3 mm; seed 3, tick 97,632, sip.2 cut at its step 4,
   // hand_L 124.4 mm (41.1 mm).
-  // `namedHeld` (B2517 (3)): the ninth cutter's row of the walks the state names is not made here; it is held
-  // back until its own mend. Read on Dec 7, 2026: 2 of 193 cut points, hand_R 61.1 mm (sip.1 cut at its step
-  // 48, 12 steps after the cut, the cutter's own 0.8 mm) and 60.4 mm (sip.1 cut at its step 21, 21 steps
-  // after, own 0.3 mm), against the pin of 30.0 mm. The two rows of the sips cut before their step 9 stand.
-  { action: "push the pot", variant: 0, steps: 34, earlyNotMet: 0, first: { action: "show his cards", variant: 0, steps: 18 }, namedHeld: true },
+  // Its row of the walks the state names was held back by name till its own mend (B2517 (3)); it is made
+  // since B2576 (2). Read on Dec 7, 2026 before that mend: 2 of 193 cut points, hand_R 61.1 mm (sip.1 cut at
+  // its step 48, 12 steps after the cut, the cutter's own 0.8 mm) and 60.4 mm (sip.1 cut at its step 21, 21
+  // steps after, own 0.3 mm), against the pin of 30.0 mm. Push the pot is his left hand's; his right comes
+  // down from the sip to stand over his money, and the lift that keeps it over his money's box came on in
+  // full on one step (67 mm, then 27 mm) as the point beyond his little finger crossed the box's corner.
+  { action: "push the pot", variant: 0, steps: 34, earlyNotMet: 0, first: { action: "show his cards", variant: 0, steps: 18 }, money: true },
 ];
+/**
+ * Row 8's own copy of the rule of his money's box (src/scenes/sal/built/man.ts): the stacks, the roll and the
+ * bills on the table inside these bounds on the felt are his money; the piles' top is the highest of them
+ * (a stack's and a bill's place and 32 mm, the roll's and 52 mm).
+ */
+const MONEY_BOX = { x0: -0.45, x1: -0.04, z0: -0.46, z1: -0.12 };
+/** How far beyond a finger's last joint its tip is read (m), as the lift reads it. */
+const FINGERTIP_M = 0.035;
 
 interface Over {
   /** The sip's step it was cut at. */
@@ -124,6 +142,8 @@ describe("B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with p
     earlyPoints: number;
     namedExcess: number;
     namedWorst: Over | null;
+    /** Row 8, where the cutter has it: the drawn steps read, those with a point under the piles' top inside the box, the deepest. */
+    money: { top: number; things: number; points: number; steps: number; under: number; deepestMm: number; deepest: string } | null;
   }
   const reads = new Map<number, Read>();
   const readOf = (ci: number): Read => {
@@ -160,6 +180,49 @@ describe("B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with p
             nextBegan = st.since;
           }
           return out;
+        };
+        // Row 8: every joint of his right forearm, hand and fingers, each fingertip, and three points along
+        // his forearm (the sleeve), read on every drawn step from the cut on.
+        const moneyThings = world.things.list.filter(
+          (t) => t.where === "table" && (t.kind === "stack" || t.kind === "roll" || t.kind === "bill") && t.p[0] >= MONEY_BOX.x0 && t.p[0] <= MONEY_BOX.x1 && t.p[2] >= MONEY_BOX.z0 && t.p[2] <= MONEY_BOX.z1,
+        );
+        const moneyTop = moneyThings.reduce((top, t) => Math.max(top, t.p[1] + (t.kind === "roll" ? 0.052 : 0.032)), 0);
+        const rightJoints: THREE.Object3D[] = [];
+        man!.root.traverse((o) => {
+          if (/^(?:forearm|hand|(?:index|middle|ring|little|thumb)_[123])_R$/.test(o.name)) rightJoints.push(o);
+        });
+        const rightTips = rightJoints.filter((o) => /_3_R$/.test(o.name));
+        const foreR = man!.root.getObjectByName("forearm_R")!;
+        const money = cutter.money ? { top: moneyTop, things: moneyThings.length, points: rightJoints.length + rightTips.length + 3, steps: 0, under: 0, deepestMm: 0, deepest: "" } : null;
+        const mp = new THREE.Vector3();
+        const mq = new THREE.Vector3();
+        const readMoney = (label: string, after: number): void => {
+          if (!money) return;
+          let most = 0;
+          const note = (what: string): void => {
+            if (mp.x < MONEY_BOX.x0 || mp.x > MONEY_BOX.x1 || mp.z < MONEY_BOX.z0 || mp.z > MONEY_BOX.z1 || mp.y >= money.top) return;
+            const mm = (money.top - mp.y) * 1000;
+            if (mm > most) most = mm;
+            if (mm > money.deepestMm) {
+              money.deepestMm = mm;
+              money.deepest = `${what} at (${mp.x.toFixed(3)}, ${mp.y.toFixed(3)}, ${mp.z.toFixed(3)}), ${label}, ${after} steps after the cut`;
+            }
+          };
+          for (const o of rightJoints) {
+            o.getWorldPosition(mp);
+            note(o.name);
+          }
+          for (const o of rightTips) {
+            mp.set(0, FINGERTIP_M, 0).applyMatrix4(o.matrixWorld);
+            note(`the tip of ${o.name}`);
+          }
+          foreR.getWorldPosition(mq);
+          for (const share of [0.25, 0.5, 0.75]) {
+            hands.R.getWorldPosition(mp).lerp(mq, 1 - share);
+            note(`his forearm at ${share} of its length`);
+          }
+          money.steps += 1;
+          if (most > 0) money.under += 1;
         };
         const over: Over[] = [];
         const points = new Set<string>();
@@ -205,6 +268,7 @@ describe("B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with p
               }
               man!.drawAt(world, tick);
               plainMan!.drawAt(plainWorld, tick);
+              if (tick >= cutAt) readMoney(label, (tick - cutAt) / k);
               for (const h of ["R", "L"] as const) {
                 hands[h].getWorldPosition(cur[h]);
                 plainHands[h].getWorldPosition(plainCur[h]);
@@ -234,7 +298,12 @@ describe("B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with p
         console.log(
           `MEASURED walk home, cut by "${cutter.action}"${cutter.look ? ", his look on Vince" : ""}: ${points.size} of ${cutPoints} cut points with a wrist step over ${WRIST_MOST_MM} mm that is more than ${WRIST_MOST_MM} mm over the cutter's own (${over.length} steps): ${namedPoints} on the walks the state names (the sip cut at its step ${BEFORES_STEPS} or later), ${earlyPoints} on sips cut before that${worst ? `; the worst ${say(worst)}` : ""}. PIN, the named walks' largest excess of a step over ${WRIST_MOST_MM} mm above the cutter's own: ${namedExcess.toFixed(1)} mm${namedWorst ? ` (${say(namedWorst)})` : ""}, held at ${NAMED_EXCESS_PIN_MM.toFixed(1)} mm`,
         );
-        return { cutPoints, named, namedPoints, early, earlyPoints, namedExcess, namedWorst };
+        if (money) {
+          console.log(
+            `MEASURED walk home, cut by "${cutter.action}", his right hand over his money: ${money.under} of ${money.steps} drawn steps (the cut to ${WALK_STEPS} steps after it, ${cutPoints} cut points) with a point under the piles' top (${money.top.toFixed(3)} m, ${money.things} things) inside his money's box, of ${money.points} points read on each (${rightJoints.length} joints of his right forearm, hand and fingers, ${rightTips.length} fingertips, 3 along his forearm); the deepest ${money.deepestMm.toFixed(1)} mm${money.deepest ? `: ${money.deepest}` : ""}`,
+          );
+        }
+        return { cutPoints, named, namedPoints, early, earlyPoints, namedExcess, namedWorst, money };
     })();
     reads.set(ci, read);
     return read;
@@ -244,7 +313,7 @@ describe("B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with p
 
   CUTTERS.forEach((cutter, ci) => {
     const by = `cut by "${cutter.action}"${cutter.look ? ", his look on Vince" : ""}`;
-    if (!cutter.namedHeld) built(
+    built(
       `row 6, ${by}, the walks the state names (a sip cut at its step ${BEFORES_STEPS} or later): no wrist moves over ${WRIST_MOST_MM} mm in a drawn step and more than ${WRIST_MOST_MM} mm over the cutter's own, from the cut to idle; the pin of the largest excess is no more than ${NAMED_EXCESS_PIN_MM.toFixed(1)} mm`,
       () => {
         const read = readOf(ci);
@@ -272,5 +341,20 @@ describe("B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with p
       },
       120_000,
     );
+    if (cutter.money) {
+      built(
+        `row 8, ${by}: on every drawn step from the cut to idle, no joint or fingertip of his right hand and no point of his right forearm stands under his piles' top inside his money's box (0 mm)`,
+        () => {
+          const read = readOf(ci);
+          const money = read.money!;
+          expect(money.things, "his money stands on the felt").toBeGreaterThan(0);
+          expect(money.points).toBe(25);
+          expect(money.steps).toBe(193 * (WALK_STEPS + 1));
+          expect(money.under, `drawn steps with a point under the piles' top inside his money's box; the deepest ${money.deepestMm.toFixed(1)} mm: ${money.deepest}`).toBe(0);
+          expect(money.deepestMm).toBe(0);
+        },
+        120_000,
+      );
+    }
   });
 });
