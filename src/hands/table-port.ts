@@ -177,7 +177,7 @@ export const tableFollowingHands = (table: System): System => ({
 export const PLAYER_FAN_STEP: number = (table as unknown as { fanStepOf?: (seat: string) => number }).fanStepOf?.("You") ?? TABLE_FAN.step;
 
 export const realTablePort = (): TablePort => {
-  const shapeOf = (t: Thing): ThingShape => ({ id: t.id, kind: t.kind, p: t.p, q: t.q, radius: radiusOf(t), halfHeight: isFlat(t) ? Math.min(halfOf(t), 0.004) : halfOf(t), ...(isFlat(t) ? { flatHalf: [kindOf(t.kind).size[0] / 2, kindOf(t.kind).size[2] / 2] as [number, number] } : {}), ...(t.kind === "card" ? { halfLength: CARD_HALF_LONG_M } : {}), flat: isFlat(t), where: t.where });
+  const shapeOf = (t: Thing): ThingShape => ({ id: t.id, kind: t.kind, p: t.p, q: t.q, radius: radiusOf(t), halfHeight: isFlat(t) ? Math.min(halfOf(t), 0.004) : halfOf(t), ...(isFlat(t) ? { flatHalf: [kindOf(t.kind).size[0] / 2, kindOf(t.kind).size[2] / 2] as [number, number] } : {}), ...(t.kind === "card" ? { halfLength: CARD_HALF_LONG_M } : {}), flat: isFlat(t), where: t.where, owner: t.owner });
   const fanShape = (world: Readonly<World>): ThingShape | null => {
     const held = heldFan(world);
     if (held.length > 0) {
