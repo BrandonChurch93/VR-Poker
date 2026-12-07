@@ -35,11 +35,15 @@
 // sip's share of the mix, only where a sip is mixed with nothing cut. Read with that mend: 2 of the 18 are left,
 // "fold" variants 1 and 2 after an idle of 1 step, 85.5 mm in the sip's step 7 against the sip's own 25.2 mm
 // (0.3 mm over the bar; the bar is not moved for it). The mark stays, bound to the 2 by name, NOT MET.
-//   Row 3. What the mend may not move, the nights of seeds 2, 1987 and 3 with the list read: the drawn steps in
-//          which a wrist moves over 60 mm are no more than the 4,721 read on c18015a91 (1,090 + 1,965 + 1,666).
-//   Row 4. The same nights: he sips 51 times; the sips with a wrist step over 60 mm from the sip's start to its
-//          step 9 are among the 8 named as read on c18015a91, none is larger than it was read there, and there
-//          is no 9th: none of the nights' sips becomes a start over the bar.
+//   Rows 3 and 4 (B2824): what the mend may not move, held as a comparison inside one tree, not as a pin on a
+//          night's count (a pin falls at every other builder's lay). The nights of seeds 2, 1987 and 3 with the
+//          list read are drawn on two bodies in the same run, one with the mend's term off (the drawer's
+//          `sipGuardByShare: false`, an argument the tests alone give) and one as the page draws.
+//   Row 3. The drawn steps in which a wrist moves over 60 mm with the mend are no more than without it.
+//   Row 4. Each of his sips with a wrist step over 60 mm from the sip's start to its step 9 with the mend is
+//          such a sip without it, and its largest such step is no larger. The counts are printed, bound to nothing.
+// Read on 62a996362 (my branch's nights): 4,721 and 4,721; 51 sips; 8 such sips with the mend and without.
+// On the join's line of 0d91cf4e: 4,760 and 4,760; 42 sips; 1 and 1 (Report 73).
 import * as THREE from "three";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
@@ -73,22 +77,8 @@ const NOT_MET_SIP_LEFT: readonly string[] = [
 ];
 /** NOT MET (B2798): the largest step among them, read to a tenth of a millimetre. */
 const NOT_MET_SIP_LEFT_MOST_MM = 85.5;
-/** B2798 (1): the nights read, and the drawn steps over the bar in the three together on c18015a91 (seed 2: 1,090; seed 1987: 1,965; seed 3: 1,666). */
+/** B2798 (1): the nights read by rows 3 and 4. */
 const NIGHT_SEEDS: readonly number[] = [2, 1987, 3];
-const NIGHTS_OVER_MOST = 4721;
-/** B2798 (1): his sips in the three nights. */
-const NIGHTS_SIPS = 51;
-/** B2798 (1): the sips of the nights with a wrist step over the bar from the start to step 9, by the sip's start, and the largest such step as read on c18015a91 (mm). */
-const NIGHTS_SIPS_OVER: Readonly<Record<string, number>> = {
-  "seed 2 tick 56708": 60.4, // hand_R in its step 1
-  "seed 2 tick 60948": 65.2, // hand_R in its step 1
-  "seed 1987 tick 19228": 63.4, // hand_R in its step 1
-  "seed 1987 tick 110260": 61.1, // hand_R in its step 1
-  "seed 1987 tick 116904": 68.0, // hand_R in its step 1 (61.8 mm in its step 2)
-  "seed 3 tick 35036": 78.9, // hand_L in its step 6
-  "seed 3 tick 53364": 69.1, // hand_R in its step 1
-  "seed 3 tick 84856": 68.7, // hand_L in its step 4 (64.6 mm in its step 5)
-};
 /** Every action that ends into the idle in the nights of seeds 2, 1987 and 3 (the list of tests/scene.sal.plainchange row 7). */
 const ENDED: readonly { action: string; variant: number; steps: number; times: number }[] = [
   { action: "ante", variant: 0, steps: 13, times: 15 }, // seed 2 tick 15188
@@ -310,32 +300,45 @@ describe("Report 64: a start out of an idle under 9 steps old, the glass standin
   );
 });
 
-describe("B2798 (1): the nights of seeds 2, 1987 and 3, what a mend of the sip's start may not move", () => {
-  interface NightsRead {
+describe("B2798 (1), B2824: the nights of seeds 2, 1987 and 3 drawn with the mend's term off and on", () => {
+  interface Drawn {
     over: number;
     bySeed: string[];
-    sips: number;
     /** The largest wrist step over the bar from a sip's start to its step START_STEPS, by the sip's start. */
     sipsOver: Map<string, { mm: number; say: string }>;
+  }
+  interface NightsRead {
+    sips: number;
+    /** The mend's term off: the guard's side toward the grip in full, as before B2798. */
+    without: Drawn;
+    /** As the page draws. */
+    withIt: Drawn;
   }
   let keptNights: Promise<NightsRead> | null = null;
   const nights = (): Promise<NightsRead> =>
     (keptNights ??= (async (): Promise<NightsRead> => {
       const k = clockNumbers(config).tickHz / config.clock.puppetStepHz;
-      const out: NightsRead = { over: 0, bySeed: [], sips: 0, sipsOver: new Map() };
+      const out: NightsRead = { sips: 0, without: { over: 0, bySeed: [], sipsOver: new Map() }, withIt: { over: 0, bySeed: [], sipsOver: new Map() } };
       for (const seed of NIGHT_SEEDS) {
-        const man = await joinFromDisk("rough");
-        seatSal(man, config);
-        const hands = { R: man.root.getObjectByName("hand_R")!, L: man.root.getObjectByName("hand_L")! };
+        const bodies = [
+          { man: await joinFromDisk("rough"), options: { sipGuardByShare: false }, into: out.without },
+          { man: await joinFromDisk("rough"), options: {}, into: out.withIt },
+        ].map((b) => {
+          seatSal(b.man, config);
+          return {
+            ...b,
+            hands: { R: b.man.root.getObjectByName("hand_R")!, L: b.man.root.getObjectByName("hand_L")! },
+            cur: { R: new THREE.Vector3(), L: new THREE.Vector3() },
+            prev: { R: new THREE.Vector3(), L: new THREE.Vector3() },
+            over: 0,
+          };
+        });
         await readTheList();
         const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
         const world = night.engine.world;
-        const cur = { R: new THREE.Vector3(), L: new THREE.Vector3() };
-        const prev = { R: new THREE.Vector3(), L: new THREE.Vector3() };
         let has = false;
         let lastAction = "";
         let lastSince = -1;
-        let over = 0;
         let steps = 0;
         while (!world.game.over) {
           night.engine.step(k);
@@ -345,52 +348,56 @@ describe("B2798 (1): the nights of seeds 2, 1987 and 3, what a mend of the sip's
             lastAction = s.action;
             lastSince = s.actionSince;
           }
-          man.drawAt(world, world.tick);
           steps++;
-          for (const h of ["R", "L"] as const) {
-            hands[h].getWorldPosition(cur[h]);
-            if (has) {
-              const mm = cur[h].distanceTo(prev[h]) * 1000;
-              if (mm > WRIST_MOST_MM) {
-                over++;
-                const step = (world.tick - s.actionSince) / k;
-                if (s.action === "sip" && step <= START_STEPS) {
-                  const name = `seed ${seed} tick ${s.actionSince}`;
-                  const had = out.sipsOver.get(name);
-                  if (!had || mm > had.mm) out.sipsOver.set(name, { mm, say: `${name}, hand_${h} ${mm.toFixed(1)} mm in its step ${step}` });
+          const step = (world.tick - s.actionSince) / k;
+          for (const b of bodies) {
+            b.man.drawAt(world, world.tick, b.options);
+            for (const h of ["R", "L"] as const) {
+              b.hands[h].getWorldPosition(b.cur[h]);
+              if (has) {
+                const mm = b.cur[h].distanceTo(b.prev[h]) * 1000;
+                if (mm > WRIST_MOST_MM) {
+                  b.over++;
+                  if (s.action === "sip" && step <= START_STEPS) {
+                    const name = `seed ${seed} tick ${s.actionSince}`;
+                    const had = b.into.sipsOver.get(name);
+                    if (!had || mm > had.mm) b.into.sipsOver.set(name, { mm, say: `${name}, hand_${h} ${mm.toFixed(1)} mm in its step ${step}` });
+                  }
                 }
               }
+              b.prev[h].copy(b.cur[h]);
             }
-            prev[h].copy(cur[h]);
           }
           has = true;
         }
-        out.over += over;
-        out.bySeed.push(`seed ${seed}: ${over} of ${steps} drawn steps`);
-        man.dispose();
+        for (const b of bodies) {
+          b.into.over += b.over;
+          b.into.bySeed.push(`seed ${seed}: ${b.over} of ${steps} drawn steps`);
+          b.man.dispose();
+        }
       }
-      console.log(
-        `MEASURED the nights of seeds ${NIGHT_SEEDS.join(", ")}: ${out.over} drawn steps with a wrist over ${WRIST_MOST_MM} mm (${out.bySeed.join("; ")}); ${out.sips} sips, ${out.sipsOver.size} with a wrist step over ${WRIST_MOST_MM} mm from the start to step ${START_STEPS}: ${[...out.sipsOver.values()].map((o) => o.say).join("; ")}`,
-      );
+      const said = (d: Drawn): string => `${d.over} drawn steps with a wrist over ${WRIST_MOST_MM} mm (${d.bySeed.join("; ")}), ${d.sipsOver.size} sips with such a step from the start to step ${START_STEPS}: ${[...d.sipsOver.values()].map((o) => o.say).join("; ")}`;
+      console.log(`MEASURED the nights of seeds ${NIGHT_SEEDS.join(", ")}, ${out.sips} sips. WITHOUT the mend's term: ${said(out.without)}. WITH it: ${said(out.withIt)}`);
       return out;
     })());
 
   built(
-    `row 3: in the nights of seeds ${NIGHT_SEEDS.join(", ")} a wrist moves over ${WRIST_MOST_MM} mm in no more than ${NIGHTS_OVER_MOST} drawn steps`,
+    `row 3: in the nights of seeds ${NIGHT_SEEDS.join(", ")} a wrist moves over ${WRIST_MOST_MM} mm in no more drawn steps with the mend's term than without it`,
     async () => {
       const n = await nights();
-      expect(n.over, n.bySeed.join("; ")).toBeLessThanOrEqual(NIGHTS_OVER_MOST);
+      expect(n.without.over, "drawn steps over the bar without the mend's term: the nights were drawn").toBeGreaterThan(0);
+      expect(n.withIt.over, `with: ${n.withIt.bySeed.join("; ")}; without: ${n.without.bySeed.join("; ")}`).toBeLessThanOrEqual(n.without.over);
     },
     480_000,
   );
   built(
-    `row 4: of his ${NIGHTS_SIPS} sips in those nights, those with a wrist step over ${WRIST_MOST_MM} mm from the start to step ${START_STEPS} are among the ${Object.keys(NIGHTS_SIPS_OVER).length} named, none larger than it was read`,
+    `row 4: in those nights each of his sips with a wrist step over ${WRIST_MOST_MM} mm from the start to step ${START_STEPS} with the mend's term is such a sip without it, and none is larger`,
     async () => {
       const n = await nights();
-      expect(n.sips, "his sips in the three nights").toBe(NIGHTS_SIPS);
-      const notNamed = [...n.sipsOver.entries()].filter(([name]) => !(name in NIGHTS_SIPS_OVER)).map(([, o]) => o.say);
-      expect(notNamed, "sips of the nights over the bar at their start that NIGHTS_SIPS_OVER does not name").toEqual([]);
-      for (const [name, o] of n.sipsOver) expect(Math.round(o.mm * 10) / 10, o.say).toBeLessThanOrEqual(NIGHTS_SIPS_OVER[name]!);
+      expect(n.sips, "his sips in the three nights").toBeGreaterThan(0);
+      const notThere = [...n.withIt.sipsOver.entries()].filter(([name]) => !n.without.sipsOver.has(name)).map(([, o]) => o.say);
+      expect(notThere, "sips over the bar at their start with the mend's term that are not so without it").toEqual([]);
+      for (const [name, o] of n.withIt.sipsOver) expect(Math.round(o.mm * 10) / 10, `${o.say}; without: ${n.without.sipsOver.get(name)!.say}`).toBeLessThanOrEqual(Math.round(n.without.sipsOver.get(name)!.mm * 10) / 10);
     },
     480_000,
   );

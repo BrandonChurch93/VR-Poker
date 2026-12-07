@@ -202,6 +202,8 @@ export interface JoinOptions {
   stepped?: boolean;
 }
 export interface DrawOptions {
+  /** For the tests alone (B2824): false turns the standing glass's guard's side toward the grip in full for a sip begun out of an idle, as before B2798. Left out: by the sip's share of the mix. */
+  sipGuardByShare?: boolean;
   /** For a bench: play this performance at this step, whatever world.men.Sal says. */
   play?: { name: string; step: number };
   /** For a bench and the tests: this face in place of faceAt's. */
@@ -1918,7 +1920,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       // wrist 98 mm round the glass in one step while the mix alone moved it 2.6 mm (Report 67). Out of an idle
       // only: a sip begun straight out of another action keeps the full turn (Report 70: by share, the sip out of
       // "shuffle" at seed 3 tick 35,036 put a second step of that wrist over 60 mm).
-      const sipMixed = !!sipRowNow && !!blendBase && blendChain.length > 0 && !cutSipEase && !carryingCutSip && s.cut !== true && s.before?.action === "idle";
+      const sipMixed = !!sipRowNow && !!blendBase && blendChain.length > 0 && !cutSipEase && !carryingCutSip && s.cut !== true && s.before?.action === "idle" && o.sipGuardByShare !== false;
       const towardGrip: boolean | number = sipRowNow ? (sipMixed ? blendChain[0]!.weight : true) : cutReachShare();
       // What is kept of the guard's work on the steps before (see the mix above): never less than that.
       const leftHand = reachArms[0]!.hand;
