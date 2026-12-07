@@ -525,14 +525,14 @@ export const createStage = (o: StageOptions) => {
           // The night is over, or the player left the table: the session ends, and with it the player stands up.
           if (night.engine.world.ui.screen === "over") void session.end();
         } else {
-          if (!frozenIdle && !o.syncLiveFrames && liveFence) {
+          if (!frozenIdle && !o.continuousIdle && !o.syncLiveFrames && liveFence) {
             if (gl.getSyncParameter(liveFence, gl.SYNC_STATUS) === gl.UNSIGNALED) return;
             gl.deleteSync(liveFence);
             liveFence = null;
           }
           draw(currentTick(), view === "eyes" ? null : view, Boolean(o.syncLiveFrames));
           if (frozenIdle) idleDrawn = true;
-          else if (!o.syncLiveFrames) {
+          else if (!o.continuousIdle && !o.syncLiveFrames) {
             liveFence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
             if (liveFence) gl.flush();
           }
