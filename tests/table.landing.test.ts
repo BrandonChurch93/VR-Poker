@@ -9,7 +9,7 @@ import { restPose } from "../src/hands/poses";
 import { KINDS, SIDE_TABLE, TABLE, insideReach, kindOf, makeThing, serveStart, setPictureT, type Flat, type Kind } from "../src/scenes/table";
 import { holdPointOf } from "../src/scenes/table/cards";
 import { qTurn, qUnit } from "../src/scenes/table/kinds";
-import { LANDING, arcOver, blockersOf, footprintOf, gapBetween, hullOf, landingFor, landingQ } from "../src/scenes/table/landing";
+import { LANDING, arcOver, blockersOf, footprintInto, footprintOf, gapBetween, hullOf, keptFoot, landingFor, landingQ } from "../src/scenes/table/landing";
 
 const pictureT = (): ThingsSlice => {
   const world = emptyWorld(config, config.seed);
@@ -205,6 +205,100 @@ describe("a thing's outline is the hull of its eight corners turned by qTurn, to
     console.log(`MEASURED ${Object.keys(KINDS).length} kinds in ${turns.length} turns each: ${boxes} outlines read corner by corner against qTurn's, ${rounds} round ones by their count of corners.`);
     expect(boxes, "outlines read corner by corner").toBeGreaterThan(Object.keys(KINDS).length * 8);
     expect(rounds, "round outlines met").toBeGreaterThan(0);
+  });
+});
+
+// The outline written into lists the caller keeps, footprintInto (the lead's B2402: the set-up under
+// warmFreePlace, the next maker by the page's built bundle; tests/table.steady-alloc.test.ts, the ninth row,
+// counts the askings of footprintOf in lack). What is held here is that no outline moves and none is spoiled:
+// for every kind in the same 40 turns, footprintInto gives the same count of corners and the same numbers in
+// the same order as footprintOf, by Object.is; it gives back the kept list and writes over the outline it
+// gave before; and footprintOf asked after it, or after an asking that failed, still gives a list of its own
+// and leaves the kept lists as they were.
+describe("a thing's outline written into kept lists is footprintOf's, to the last bit", () => {
+  const things = pictureT();
+  let seed = 20261208;
+  const next = (): number => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  const turns: [number, number, number, number][] = [[0, 0, 0, 1], [0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 1, 0], [0, 0.7071067811865476, 0, 0.7071067811865476], [0.7071067811865476, 0, 0, 0.7071067811865476], [0, 0, 0.7071067811865476, 0.7071067811865476], [0.5, 0.5, 0.5, 0.5]];
+  while (turns.length < 32) {
+    const yaw = next() * Math.PI * 2;
+    turns.push([0, Math.sin(yaw / 2), 0, Math.cos(yaw / 2)]);
+  }
+  while (turns.length < 40) turns.push([next() * 2 - 1, next() * 2 - 1, next() * 2 - 1, next() * 2 - 1]);
+  const thingAt = (kindName: string, turn: [number, number, number, number]) => {
+    const at: Flat = [next() * 0.8 - 0.4, next() * 0.8 - 0.4];
+    return makeThing({ ...things, list: [], made: {} } as ThingsSlice, kindName, [at[0], TABLE.feltY + kindOf(kindName).size[1] / 2, at[1]], { q: turn });
+  };
+  const numbers = (poly: readonly Flat[]): number[] => poly.flatMap((p) => [p[0], p[1]]);
+  const same = (a: readonly number[], b: readonly number[]): number => {
+    if (a.length !== b.length) return -1;
+    let off = 0;
+    for (let i = 0; i < a.length; i++) if (!Object.is(a[i], b[i])) off++;
+    return off;
+  };
+
+  it("for every kind in 40 turns: the same numbers in the same order, in the one kept list", () => {
+    const kept = keptFoot();
+    let read = 0;
+    let rounds = 0;
+    let offBy = 0;
+    for (const kindName of Object.keys(KINDS)) {
+      for (const turn of turns) {
+        const t = thingAt(kindName, turn);
+        const want = numbers(footprintOf(t));
+        const got = footprintInto(t, kept);
+        expect(got, `${kindName}, turn ${turn.join(", ")}: the list given back is the kept one`).toBe(kept.out);
+        const off = same(numbers(got), want);
+        expect(off, `${kindName}, turn ${turn.join(", ")}: numbers off by any bit (-1: another count of corners)`).toBe(0);
+        if (off !== 0) offBy++;
+        if (got.length === LANDING.roundSides && kindOf(kindName).shape === "disc") rounds++;
+        read++;
+      }
+    }
+    console.log(`MEASURED ${Object.keys(KINDS).length} kinds in ${turns.length} turns each: ${read} outlines written into one set of kept lists and read number by number against footprintOf's, ${offBy} off by any bit; ${rounds} of them round.`);
+    expect(read, "outlines read").toBe(Object.keys(KINDS).length * turns.length);
+    expect(rounds, "round outlines met").toBeGreaterThan(0);
+  });
+
+  it("the next asking writes over the outline given before; footprintOf asked after it gives a list of its own and writes nothing into the kept lists", () => {
+    const kept = keptFoot();
+    const names = Object.keys(KINDS);
+    let read = 0;
+    for (let i = 0; i < names.length; i++) {
+      const a = thingAt(names[i]!, turns[i % turns.length]!);
+      const b = thingAt(names[(i + 1) % names.length]!, turns[(i + 7) % turns.length]!);
+      const first = footprintInto(a, kept);
+      const firstNumbers = numbers(first);
+      // footprintOf asked next: its own list, and the kept lists as they were.
+      const own = footprintOf(b);
+      expect(own, `${names[i]}: footprintOf's list after footprintInto is not the kept one`).not.toBe(kept.out);
+      for (const p of own) expect(kept.pts.includes(p), `${names[i]}: a corner of footprintOf's list is a kept one`).toBe(false);
+      expect(same(numbers(kept.out), firstNumbers), `${names[i]}: the kept outline after footprintOf was asked of another thing`).toBe(0);
+      // And asked twice more: a list of its own each time.
+      expect(footprintOf(b), `${names[i]}: footprintOf's second list`).not.toBe(own);
+      // The next asking with the kept lists writes over the first.
+      const second = footprintInto(b, kept);
+      expect(second, `${names[i]}: the second asking gives back the same kept list`).toBe(first);
+      expect(same(numbers(second), numbers(own)), `${names[i]}: the second outline against footprintOf's`).toBe(0);
+      read++;
+    }
+    expect(read, "pairs read").toBe(names.length);
+  });
+
+  it("an asking that fails takes the kept lists with it: footprintOf asked next writes nothing into them", () => {
+    const kept = keptFoot();
+    const t = thingAt("lighter", turns[9]!);
+    const before = numbers(footprintInto(t, kept));
+    const unknown = { ...t, kind: "no such kind" };
+    expect(() => footprintInto(unknown, kept), "a thing of no kind").toThrow();
+    const other = thingAt("whiskey_bottle", turns[4]!);
+    const own = footprintOf(other);
+    expect(own, "footprintOf's list after the failed asking is not the kept one").not.toBe(kept.out);
+    for (const p of own) expect(kept.pts.includes(p), "a corner of footprintOf's list is a kept one").toBe(false);
+    expect(same(numbers(kept.out), before), "the kept outline after the failed asking and footprintOf").toBe(0);
   });
 });
 

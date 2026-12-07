@@ -105,7 +105,7 @@ const HULL_WALK: Flat[] = [];
  * (tests/table.landing.test.ts): 20,000 drawn sets of 0 to 128 points, the same points in the same order as
  * the lines before. Sets with a NaN are not read.
  */
-export const hullOf = (points: Flat[]): Poly => {
+export const hullOf = (points: Flat[], into?: Flat[]): Poly => {
   const n = points.length;
   const p = HULL_ORDER;
   for (let i = 0; i < n; i++) {
@@ -121,7 +121,12 @@ export const hullOf = (points: Flat[]): Poly => {
     for (let j = i; j > lo; j--) p[j] = p[j - 1];
     p[lo] = q;
   }
-  if (n < 3) return p.slice(0, n);
+  if (n < 3) {
+    if (!into) return p.slice(0, n);
+    into.length = n;
+    for (let i = 0; i < n; i++) into[i] = p[i];
+    return into;
+  }
   const h = HULL_WALK;
   let k = 0;
   for (let i = 0; i < n; i++) {
@@ -135,14 +140,39 @@ export const hullOf = (points: Flat[]): Poly => {
     while (k >= least && cross(h[k - 2], h[k - 1], q) <= 0) k--;
     h[k++] = q;
   }
-  return h.slice(0, k - 1);
+  if (!into) return h.slice(0, k - 1);
+  into.length = k - 1;
+  for (let i = 0; i < k - 1; i++) into[i] = h[i];
+  return into;
+};
+/**
+ * LISTS A CALLER KEEPS FOR ONE OUTLINE AT A TIME. footprintOf asked through footprintInto with these writes the outline's numbers into
+ * `pts` and gives back `out`, and makes no list; the next asking with the same lists writes over the outline
+ * given before. So they are for an outline that is read and dropped before the next is asked (the laid thing
+ * at each place the ring search reads, letgo.ts), never for one that is kept. No map (B1768, 1).
+ */
+export interface KeptFoot { pts: Flat[]; box: Flat[]; out: Flat[] }
+export const keptFoot = (): KeptFoot => {
+  const pts = Array.from({ length: Math.max(8, LANDING.roundSides) }, (): Flat => [0, 0]);
+  return { pts, box: pts.slice(0, 8), out: [] };
 };
 /** The headings of a round outline's corners, read once: the same numbers each outline had from Math.cos and Math.sin (B1768, 2). */
 const ROUND_COS: readonly number[] = Array.from({ length: LANDING.roundSides }, (_, i) => Math.cos((i / LANDING.roundSides) * Math.PI * 2));
 const ROUND_SIN: readonly number[] = Array.from({ length: LANDING.roundSides }, (_, i) => Math.sin((i / LANDING.roundSides) * Math.PI * 2));
-const roundPoly = (x: number, z: number, r: number): Poly => {
+const roundPoly = (x: number, z: number, r: number, kept: KeptFoot | undefined): Poly => {
   const n = LANDING.roundSides;
   const out = r / Math.cos(Math.PI / n); // drawn around the circle, so it never under-covers
+  if (kept) {
+    const poly = kept.out;
+    poly.length = n;
+    for (let i = 0; i < n; i++) {
+      const p = kept.pts[i]!;
+      p[0] = x + out * ROUND_COS[i]!;
+      p[1] = z + out * ROUND_SIN[i]!;
+      poly[i] = p;
+    }
+    return poly;
+  }
   const poly: Poly = new Array<Flat>(n);
   for (let i = 0; i < n; i++) poly[i] = [x + out * ROUND_COS[i]!, z + out * ROUND_SIN[i]!];
   return poly;
@@ -220,8 +250,18 @@ export const depthBetween = (a: Poly, b: Poly): number => {
   return Number.isFinite(least) ? least : 0;
 };
 
-/** A thing's outline seen from above, as it lies or stands now. */
+/** The lists the next asking of footprintOf writes into; set by footprintInto alone and taken at once. */
+let footKept: KeptFoot | undefined;
+/**
+ * A thing's outline seen from above, as it lies or stands now. A list of its own each time, but when asked
+ * through footprintInto below: then it is written into the caller's kept lists and no list is made. The
+ * numbers are the same either way (tests/table.landing.test.ts). The kept lists are not a second thing
+ * handed in, so that a walk that hands a place in a list as a second thing (`.map`) cannot hand it lists to
+ * write into; they are taken and forgotten on the first line, before anything can fail.
+ */
 export const footprintOf = (t: Thing): Poly => {
+  const kept = footKept;
+  footKept = undefined;
   const kind = kindOf(t.kind);
   const q = qUnit(t.q);
   // The turn of kinds.ts's qTurn, worked out here number by number in qTurn's own order, so that the outline is
@@ -238,11 +278,12 @@ export const footprintOf = (t: Thing): Poly => {
   const upY = 2 * (z * 0 - x * 0);
   const upZ = 2 * (x * 1 - y * 0);
   const up1 = 1 + qw * upY + (z * upX - x * upZ);
-  if (kind.shape === "disc" && Math.abs(up1) > 0.99) return roundPoly(t.p[0], t.p[2], kind.size[0] / 2);
+  if (kind.shape === "disc" && Math.abs(up1) > 0.99) return roundPoly(t.p[0], t.p[2], kind.size[0] / 2, kept);
   const w = kind.size[0];
   const h = kind.size[1];
   const d = kind.size[2];
-  const corners: Flat[] = [];
+  const corners: Flat[] = kept ? kept.box : [];
+  let n = 0;
   for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) for (let k = 0; k < 2; k++) {
     const v0 = (i === 0 ? -0.5 : 0.5) * w;
     const v1 = (j === 0 ? -0.5 : 0.5) * h;
@@ -250,9 +291,20 @@ export const footprintOf = (t: Thing): Poly => {
     const tx = 2 * (y * v2 - z * v1);
     const ty = 2 * (z * v0 - x * v2);
     const tz = 2 * (x * v1 - y * v0);
-    corners.push([t.p[0] + (v0 + qw * tx + (y * tz - z * ty)), t.p[2] + (v2 + qw * tz + (x * ty - y * tx))]);
+    const cx = t.p[0] + (v0 + qw * tx + (y * tz - z * ty));
+    const cz = t.p[2] + (v2 + qw * tz + (x * ty - y * tx));
+    if (kept) {
+      const c = corners[n++]!;
+      c[0] = cx;
+      c[1] = cz;
+    } else corners.push([cx, cz]);
   }
-  return hullOf(corners);
+  return hullOf(corners, kept?.out);
+};
+/** The same outline written into `kept` (see KeptFoot): no list is made; the next asking with `kept` writes over it. */
+export const footprintInto = (t: Thing, kept: KeptFoot): Poly => {
+  footKept = kept;
+  return footprintOf(t);
 };
 
 export interface Blocker {
@@ -282,7 +334,7 @@ interface FixedPlace { what: string; poly: Poly; c: Flat; r: number; round: bool
 let fixedPlaces: FixedPlace[] | null = null;
 const fixedPlacesOf = (): FixedPlace[] => {
   if (fixedPlaces) return fixedPlaces;
-  const out: FixedPlace[] = [{ what: "the pot's disc", poly: roundPoly(0, 0, LINE.potDiscRadius), c: [0, 0], r: LINE.potDiscRadius, round: true, yaw: 0, w: 0, d: 0 }];
+  const out: FixedPlace[] = [{ what: "the pot's disc", poly: roundPoly(0, 0, LINE.potDiscRadius, undefined), c: [0, 0], r: LINE.potDiscRadius, round: true, yaw: 0, w: 0, d: 0 }];
   const card = kindOf("card").size;
   for (const seat of SEAT_NAMES) for (let slot = 0; slot < 5; slot++) {
     const at = rowPlace(seat, slot);
@@ -437,7 +489,7 @@ const leastGap = (poly: Poly, blockers: readonly Blocker[], stopAt: number, atMo
 
 /** The outline of a kind standing at a place in a turn, seen from above. */
 export const shapeAt = (kind: Kind, x: number, z: number, yaw: number): Poly =>
-  kind.shape === "disc" ? roundPoly(x, z, kind.size[0] / 2) : boxPoly(x, z, kind.size[0], kind.size[2], yaw);
+  kind.shape === "disc" ? roundPoly(x, z, kind.size[0] / 2, undefined) : boxPoly(x, z, kind.size[0], kind.size[2], yaw);
 /** The radius of the circle a kind sweeps as it slides, whatever its turn. */
 const sweepOf = (kind: Kind): number => (kind.shape === "disc" ? kind.size[0] / 2 : hyp2(kind.size[0], kind.size[2]) / 2);
 
@@ -750,7 +802,7 @@ export const arcOver = (list: readonly Thing[], kind: Kind, from: Vec3, down: Fl
   if (far < 1e-9) return arc;
   const ux = (down[0] - from[0]) / far;
   const uz = (down[1] - from[2]) / far;
-  const own = yaw === undefined ? roundPoly(from[0], from[2], sweep) : shapeAt(kind, from[0], from[2], yaw);
+  const own = yaw === undefined ? roundPoly(from[0], from[2], sweep, undefined) : shapeAt(kind, from[0], from[2], yaw);
   for (const thing of list) {
     if (!thing || !hasKind(thing.kind) || except.has(thing.id) || thing.heldBy !== null || (thing.where !== "table" && thing.where !== "air")) continue;
     const t = asCounted(list, thing);
