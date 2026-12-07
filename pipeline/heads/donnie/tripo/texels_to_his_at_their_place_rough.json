@@ -1,0 +1,94 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/texels_to_his_at_their_place.py",
+ "boxMm": "95,112,-40,0,-100,-60",
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+  "trianglesRead": 11653,
+  "skinSamples": 4260,
+  "hairSamples": 7255
+ },
+ "head": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+  "bytes": 3542804
+ },
+ "normalPicture": [
+  1024,
+  1024
+ ],
+ "mmATexelOnTheseRowsMiddle": 0.684,
+ "minMmOut": 2.4,
+ "overDeg": 8.0,
+ "wideMm": 1.0,
+ "hisAtTheSamePlace": "the mean of the normals his file draws on its nearest skin-painted samples (at most 4, at least 2) within wideMm of the texel's place; none where a hair-painted sample of his stands within one texel of ours",
+ "texelsUnderSkinRowsInTheBox": 4538,
+ "skinPainted": 3306,
+ "hairPainted": 691,
+ "skinTexelsAtMinMmOutOrMore": {
+  "texelsRead": 3076,
+  "withHisAtTheSamePlace": 2924,
+  "withHisHairWithinOneTexel": 0,
+  "withFewerThanTwoOfHisSkinSamplesThatNear": 152,
+  "degFromHis": {
+   "mean": 1.9,
+   "middle": 0.6,
+   "most": 98.7
+  },
+  "overTheBar": 142,
+  "ofThemDegFromHis": {
+   "mean": 24.3,
+   "middle": 17.8,
+   "most": 98.7
+  },
+  "box_x0_y0_x1_y1": [
+   540,
+   307,
+   798,
+   669
+  ],
+  "upPart_y_onThem": {
+   "ours": -0.287,
+   "his": -0.103
+  },
+  "byMmOut": [
+   {
+    "mmOut": [
+     2.4,
+     4.0
+    ],
+    "read": 188,
+    "overTheBar": 56
+   },
+   {
+    "mmOut": [
+     4.0,
+     6.0
+    ],
+    "read": 293,
+    "overTheBar": 44
+   },
+   {
+    "mmOut": [
+     6.0,
+     8.0
+    ],
+    "read": 328,
+    "overTheBar": 26
+   },
+   {
+    "mmOut": [
+     8.0,
+     99.0
+    ],
+    "read": 2115,
+    "overTheBar": 16
+   }
+  ]
+ },
+ "withinHalfATexelInstead": {
+  "says": "how many of the texels read have ANY skin sample of his within half a texel (his_rim_normals.py's reach)",
+  "texels": 1653,
+  "of": 3076
+ }
+}

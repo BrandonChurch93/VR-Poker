@@ -1957,3 +1957,50 @@ describe("Donnie's pale rim at the hair's front edge, bar by bar (B2660 (1)): ro
     }
   });
 });
+
+/**
+ * The lead's B2711 (2): both readers named two places beside the strip at rest, the darker straight-edged wedge of skin and the flat
+ * foot with its black dash. The rows stand before any mend (B1679 (1)). wedge_and_dash_px.py reads the two places of the rest still at
+ * 26.3 on the head file and on Brandon's file drawn the same way, on both drawers; texels_to_his_at_their_place.py reads the skin texels
+ * of the normal picture 2.4 mm or more out from the hair against the normal his file draws at the same place (B1442, B2660 (2)).
+ * The bars are step bars of the builder's own, in the form the lead set for the rim (within 10 in 100 of his file's on the same drawer).
+ */
+describe("Donnie's skin beside the hair's front edge before the ear: the wedge and the dash (B2711 (2)): rough, at rest, 26.3 handed to the page's camera, read on this head file", () => {
+  const own = () => createHash("sha256").update(readFileSync(`${DIR}/donnie-head.rough.glb`)).digest("hex");
+  const px = () => {
+    const r = JSON.parse(readFileSync(`${DIR}/wedge_and_dash_px_rough.json`, "utf8"));
+    expect(r.checkout.filesThatDifferFromTheCommit).toBe(0);
+    for (const drawer of ["ss", "gl"]) {
+      const d = r.drawers[drawer];
+      expect(d.head.headSha256, `the still on ${drawer} is of this folder's rough file`).toBe(own());
+      expect(d.head.pagesCommit).toBe(d.his.pagesCommit);
+      expect(d.head.pagesFilesThatDifferFromTheCommit).toBe(0);
+    }
+    return r;
+  };
+  it("the wedge: the mean lum of the box 1204,746 to 1214,762 is within 10 in 100 of his file's, both drawers", () => {
+    const r = px();
+    expect(r.wedgeBox_x0_y0_x1_y1).toEqual([1204, 746, 1214, 762]);
+    for (const drawer of ["ss", "gl"]) console.log(`donnie tripo head, rough, the wedge, drawer ${drawer}: mean lum ${r.drawers[drawer].head.wedge.lum_mean}; his file ${r.drawers[drawer].his.wedge.lum_mean}; the head's over his ${r.drawers[drawer].wedgeLum_headOverHis} (bar 0.90 to 1.10)`);
+    for (const drawer of ["ss", "gl"]) {
+      expect(r.drawers[drawer].wedgeLum_headOverHis, `drawer ${drawer}, not under`).toBeGreaterThanOrEqual(0.9);
+      expect(r.drawers[drawer].wedgeLum_headOverHis, `drawer ${drawer}, not over`).toBeLessThanOrEqual(1.1);
+    }
+  });
+  it("the dash: the px under lum 60 in the box 1229,772 to 1247,775 are no more than his file's, both drawers", () => {
+    const r = px();
+    expect(r.dashBox_x0_y0_x1_y1).toEqual([1229, 772, 1247, 775]);
+    expect(r.darkUnderLum).toBe(60);
+    for (const drawer of ["ss", "gl"]) console.log(`donnie tripo head, rough, the dash, drawer ${drawer}: ${r.drawers[drawer].head.dash.darkPx} px under lum 60 (least ${r.drawers[drawer].head.dash.leastLum}); his file ${r.drawers[drawer].his.dash.darkPx} (least ${r.drawers[drawer].his.dash.leastLum})`);
+    for (const drawer of ["ss", "gl"]) expect(r.drawers[drawer].head.dash.darkPx, `drawer ${drawer}`).toBeLessThanOrEqual(r.drawers[drawer].his.dash.darkPx);
+  });
+  it("the texels: 0 skin texels 2.4 mm or more out from the hair stand over 8 degrees from the normal his file draws at the same place", () => {
+    const r = JSON.parse(readFileSync(`${DIR}/texels_to_his_at_their_place_rough.json`, "utf8")), t = r.skinTexelsAtMinMmOutOrMore;
+    expect(r.head.sha256).toBe(own());
+    expect(r.boxMm).toBe("95,112,-40,0,-100,-60");
+    expect(r.minMmOut).toBe(2.4);
+    expect(r.overDeg).toBe(8);
+    console.log(`donnie tripo head, rough, skin texels 2.4 mm or more out in the box ${r.boxMm} mm: ${t.overTheBar} of ${t.withHisAtTheSamePlace} over 8 degrees from his at the same place (bar 0; of them mean ${t.ofThemDegFromHis.mean}, most ${t.ofThemDegFromHis.most}); ${t.withFewerThanTwoOfHisSkinSamplesThatNear} texels have none of his that near; by mm out ${JSON.stringify(t.byMmOut)}`);
+    expect(t.overTheBar).toBe(0);
+  });
+});
