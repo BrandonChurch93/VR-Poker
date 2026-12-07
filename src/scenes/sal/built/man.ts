@@ -75,6 +75,106 @@ export const BREATH_M = SAL.idle.breathM;
 /** The bone the shoulders' turn and the breath go on: it carries both arms and the neck. */
 export const CHEST = "chest";
 
+// B2184 (1): the vest's sheet beside the neck as one flat four-cornered patch, in the body's space at rest (metres,
+// his left side; the right side is the same with x turned), and the jaw's lower edge as four points a side of the
+// head's file (its own units; the two sides meet the vest at different places on the jaw, so each side has its own
+// four), each moved by the jaw's opening as the head's `jawOpen` shape moves the skin there. A line along the rim
+// read a corner that stood outward of it, sunk in the sheet, as far: the patch reads it as touching.
+// Patch and points were read from the files and then fitted, no number moved more than 8 mm, on 1,493 poses a tier
+// (the laugh at five jaw openings, the look's way down to his cards, rest at the jaw's openings): a side where the
+// jaw stood in the vest of 08a9b498 reads 6.6 mm at most, a side where it stood 15 mm clear or more reads 15.3 mm
+// at least (MEASURED, both tiers, each side).
+const VEST_PATCH = [0.134, 1.0676, 0.1683, 0.1552, 1.0765, 0.1677, 0.1528, 1.0074, 0.2013, 0.08, 1.0146, 0.2083] as const;
+const VEST_JAW_L = [0.0915, -0.1199, -0.0288, 0.0849, -0.143, -0.0167, 0.0735, -0.1455, 0.0008, 0.0658, -0.1479, 0.0053] as const;
+const VEST_JAW_R = [0.0603, -0.1383, 0.0021, 0.048, -0.133, 0.0169, 0.07, -0.1315, -0.0025, 0.083, -0.1265, -0.0008] as const;
+const VEST_JAW_OPEN = [0, -0.0095, -0.0033] as const;
+/** The reading at which the vest's shape is whole, and the reading from which it is nothing (metres). */
+export const VEST_NEAR_M = 0.0075, VEST_FAR_M = 0.015;
+
+// The patch's plane (its normal toward the front) and, for each of its four edges, the edge's start, its run and
+// the direction in the plane that points into the patch: worked once, when the file is read.
+const VEST_PLANE = ((): Float64Array => {
+  const q = VEST_PATCH;
+  const out = new Float64Array(3 + 4 * 9);
+  const ux = q[6] - q[0], uy = q[7] - q[1], uz = q[8] - q[2];
+  const vx = q[9] - q[3], vy = q[10] - q[4], vz = q[11] - q[5];
+  let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+  const nl = Math.hypot(nx, ny, nz) * (nz < 0 ? -1 : 1);
+  nx /= nl; ny /= nl; nz /= nl;
+  out[0] = nx; out[1] = ny; out[2] = nz;
+  const cx = (q[0] + q[3] + q[6] + q[9]) / 4, cy = (q[1] + q[4] + q[7] + q[10]) / 4, cz = (q[2] + q[5] + q[8] + q[11]) / 4;
+  for (let k = 0; k < 4; k++) {
+    const a = k * 3, b = ((k + 1) % 4) * 3, o = 3 + k * 9;
+    const ex = q[b]! - q[a]!, ey = q[b + 1]! - q[a + 1]!, ez = q[b + 2]! - q[a + 2]!;
+    let mx = ny * ez - nz * ey, my = nz * ex - nx * ez, mz = nx * ey - ny * ex;
+    if ((cx - q[a]!) * mx + (cy - q[a + 1]!) * my + (cz - q[a + 2]!) * mz < 0) { mx = -mx; my = -my; mz = -mz; }
+    out[o] = q[a]!; out[o + 1] = q[a + 1]!; out[o + 2] = q[a + 2]!;
+    out[o + 3] = ex; out[o + 4] = ey; out[o + 5] = ez;
+    out[o + 6] = mx; out[o + 7] = my; out[o + 8] = mz;
+  }
+  return out;
+})();
+
+// The two sides' readings (0 his left, 1 his right) in metres, and in [2] the jaw's opening they are read at: kept
+// here so that the frame hands no number through a call, in or back (a number handed through a call that is not
+// folded into its caller is put on the heap: 16 B a call, MEASURED).
+const VEST_READ = new Float64Array(3);
+
+/** Reads how far the jaw's lower edge of each side stands in front of the vest's patch, into VEST_READ, at the
+ *  jaw's opening in VEST_READ[2]: 0 when a point of it is at the patch or behind it. `m` carries a point of the
+ *  head's file to the body's space at rest (column-major, as THREE keeps it). Nothing is allocated. */
+function vestRead(m: ArrayLike<number>): void {
+  const P = VEST_PLANE;
+  const jawOpen = VEST_READ[2]!;
+  for (let s = 0; s < 2; s++) {
+    const side = 1 - 2 * s;
+    const pts = s === 0 ? VEST_JAW_L : VEST_JAW_R;
+    let least = Infinity;
+    for (let k = 0; k < 12; k += 3) {
+      const hx = (pts[k]! + VEST_JAW_OPEN[0] * jawOpen) * side;
+      const hy = pts[k + 1]! + VEST_JAW_OPEN[1] * jawOpen;
+      const hz = pts[k + 2]! + VEST_JAW_OPEN[2] * jawOpen;
+      // The point in the body's space at rest, turned to his left side.
+      const px = (m[0]! * hx + m[4]! * hy + m[8]! * hz + m[12]!) * side;
+      const py = m[1]! * hx + m[5]! * hy + m[9]! * hz + m[13]!;
+      const pz = m[2]! * hx + m[6]! * hy + m[10]! * hz + m[14]!;
+      let inside = true, edge = Infinity;
+      for (let o = 3; o < 39; o += 9) {
+        const rx = px - P[o]!, ry = py - P[o + 1]!, rz = pz - P[o + 2]!;
+        if (rx * P[o + 6]! + ry * P[o + 7]! + rz * P[o + 8]! < 0) inside = false;
+        const ex = P[o + 3]!, ey = P[o + 4]!, ez = P[o + 5]!;
+        const t = Math.max(0, Math.min(1, (rx * ex + ry * ey + rz * ez) / (ex * ex + ey * ey + ez * ez)));
+        const dx = rx - ex * t, dy = ry - ey * t, dz = rz - ez * t;
+        const d = dx * dx + dy * dy + dz * dz;
+        if (d < edge) edge = d;
+      }
+      const h = (px - P[3]!) * P[0]! + (py - P[4]!) * P[1]! + (pz - P[5]!) * P[2]!;
+      const d = inside ? Math.max(h, 0) : Math.sqrt(edge);
+      if (d < least) least = d;
+    }
+    VEST_READ[s] = least;
+  }
+}
+
+/** The reading of one side (1 his left, -1 his right), in metres: for the rows and the tools, not for the frame. */
+export function vestSideClearance(m: ArrayLike<number>, jawOpen: number, side: 1 | -1): number {
+  VEST_READ[2] = jawOpen;
+  vestRead(m);
+  return VEST_READ[side === 1 ? 0 : 1]!;
+}
+
+/** The two shapes' weights for this pose, written to io[0] (vestYieldL) and io[1] (vestYieldR), with the jaw's
+ *  opening read from io[2]: whole at VEST_NEAR_M or nearer, nothing at VEST_FAR_M or farther. Nothing is allocated
+ *  and no number is handed in or back. */
+export function vestWeightsInto(io: Float64Array, m: ArrayLike<number>): void {
+  VEST_READ[2] = io[2]!;
+  vestRead(m);
+  for (let s = 0; s < 2; s++) {
+    const t = Math.max(0, Math.min(1, (VEST_FAR_M - VEST_READ[s]!) / (VEST_FAR_M - VEST_NEAR_M)));
+    io[s] = t * t * (3 - 2 * t);
+  }
+}
+
 interface Track {
   node: THREE.Object3D;
   to: "quaternion" | "position" | "scale";
@@ -302,6 +402,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   // B1815 (2): collect body meshes carrying the `collarYield` morph target so Sal's collar wings and tie top
   // yield smoothly under his jaw when his head pitches down or his jaw opens (strictly 0 mm at rest).
   const collarYieldMeshes: { mesh: THREE.Mesh; index: number }[] = [];
+  // B2086 (3) / B2116 (1) / B2171: and the meshes carrying `vestYieldL` and `vestYieldR`, the vest's upper rim on
+  // each side of the neck, which gives way under the jaw's lower corner of that side (0 at rest;
+  // scripts/add-sal-collar-yield.mts bakes the shapes).
+  const vestYieldMeshes: { mesh: THREE.Mesh; left: number; right: number }[] = [];
   root.traverse((o) => {
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh) return;
@@ -310,12 +414,29 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       collarYieldMeshes.push({ mesh, index: dict.collarYield });
       mesh.morphTargetInfluences[dict.collarYield] = 0;
     }
+    if (dict && typeof dict.vestYieldL === "number" && typeof dict.vestYieldR === "number" && mesh.morphTargetInfluences) {
+      vestYieldMeshes.push({ mesh, left: dict.vestYieldL, right: dict.vestYieldR });
+      mesh.morphTargetInfluences[dict.vestYieldL] = 0;
+      mesh.morphTargetInfluences[dict.vestYieldR] = 0;
+    }
     if ((mesh as THREE.SkinnedMesh).isSkinnedMesh || (mesh.morphTargetInfluences && mesh.morphTargetInfluences.length > 0)) {
       mesh.frustumCulled = false;
     } else if (mesh.geometry && !mesh.geometry.boundingSphere) {
       mesh.geometry.computeBoundingSphere();
     }
   });
+  // B2171 (4): what the vest's weight is read from. The vest's rim is carried whole by the chest bone (MEASURED:
+  // every point of the zone weighs 1.000 on `chest`), so the rim's line stands still in the body's space at rest
+  // and the jaw's corners are brought to it: rest <- chest's bind <- chest's world, inverted <- the head mesh's world.
+  let vestChestBind: THREE.Matrix4 | null = null;
+  for (let i = 0; i < vestYieldMeshes.length && !vestChestBind; i++) {
+    const skeleton = (vestYieldMeshes[i]!.mesh as THREE.SkinnedMesh).skeleton as THREE.Skeleton | undefined;
+    const at = skeleton ? skeleton.bones.indexOf(chest as THREE.Bone) : -1;
+    if (skeleton && at >= 0) vestChestBind = skeleton.boneInverses[at]!.clone().invert();
+  }
+  const vestJawMesh = head.skins.find((skin) => skin.mesh.name === "head" && skin.at.jawOpen !== undefined)?.mesh ?? null;
+  const _vyM = new THREE.Matrix4();
+  const _vyW = new Float64Array(3);
   const _cyHeadQ = new THREE.Quaternion();
   const _cyChestQ = new THREE.Quaternion();
   const _cyFwd = new THREE.Vector3();
@@ -1564,7 +1685,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     }
     // B1815 (2): drive the `collarYield` morph target from Sal's downward head pitch (both world and relative to
     // chest) and his jaw opening (`jawOpen`), staying strictly 0 mm at rest and during level speech.
-    if (collarYieldMeshes.length > 0) {
+    if (collarYieldMeshes.length > 0 || vestYieldMeshes.length > 0) {
       body.head.getWorldQuaternion(_cyHeadQ);
       _cyFwd.set(0, 0, 1).applyQuaternion(_cyHeadQ);
       const worldPitchDeg = (Math.atan2(-_cyFwd.y, Math.hypot(_cyFwd.x, _cyFwd.z)) * 180) / Math.PI;
@@ -1584,6 +1705,25 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       for (let i = 0; i < collarYieldMeshes.length; i++) {
         const entry = collarYieldMeshes[i]!;
         entry.mesh.morphTargetInfluences![entry.index] = yieldW;
+      }
+      // B2184 (1): each side of the vest goes by how near the jaw's lower edge of that side stands to the vest's
+      // patch in this pose, not by the pitch nor by the jaw's number: whole at VEST_NEAR_M or nearer, nothing at
+      // VEST_FAR_M or farther. One matrix inverted and two multiplied, eight points carried, each against four
+      // edges and a plane; nothing is allocated.
+      if (vestYieldMeshes.length > 0) {
+        _vyW[0] = 0;
+        _vyW[1] = 0;
+        if (vestChestBind && vestJawMesh) {
+          vestJawMesh.updateWorldMatrix(true, false);
+          _vyM.copy(chest.matrixWorld).invert().premultiply(vestChestBind).multiply(vestJawMesh.matrixWorld);
+          _vyW[2] = jawOpen;
+          vestWeightsInto(_vyW, _vyM.elements);
+        }
+        for (let i = 0; i < vestYieldMeshes.length; i++) {
+          const entry = vestYieldMeshes[i]!;
+          entry.mesh.morphTargetInfluences![entry.left] = _vyW[0]!;
+          entry.mesh.morphTargetInfluences![entry.right] = _vyW[1]!;
+        }
       }
     }
     // B1000 (2): while the cigar is still gliding from a hand toward the lips, it is NOT back in his mouth yet.

@@ -8,6 +8,8 @@ Owner of this folder: the body builder. One file here is NOT the body's: `sal.js
 
 ## One command
 
+B2344 (2), Dec 7: this recipe no longer makes the game's body. The two files in `public/assets/men` are the committed files mended in place (`scripts/mend-sal-shirt-facing.mts`, then `scripts/add-sal-collar-yield.mts`, then `npm run sal:roughcloth`); nobody runs `make_body.sh` to make a game file.
+
 ```
 bash pipeline/blender/install.sh            # Blender with no window, once
 bash pipeline/blender/look/fetch_templates.sh   # the head's starting file, once on a fresh clone (step 0 runs it when missing)

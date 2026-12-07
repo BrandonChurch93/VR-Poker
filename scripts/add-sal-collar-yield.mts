@@ -5,15 +5,19 @@
 //   - the tie's knot moves as ONE rigid piece (pitch back + slight drop/back shift),
 //   - the hidden shirt chest yoke behind the lapel shifts rigidly clear of the jaw,
 //   - 0.0000 mm displacement at rest (weight = 0),
+//   - the vest's upper rim beside the neck moves outward and down under the jaw's lower corners (the shapes
+//     `vestYieldL` and `vestYieldR`, B2086 (3) / B2116 (1) / B2171; held by the second row of tests/scene.sal.pitch30-clearance.test.ts),
 //   - both tests/scene.sal.collar-yield-edges.test.ts (<= 1.5x) and
 //     tests/scene.sal.pitch30-clearance.test.ts (>= 0 mm) pass on both tiers.
 //
-// Idempotent: strips any existing `collarYield` morph target before baking a fresh one.
+// Idempotent: strips any existing `collarYield` morph target before baking a fresh one, and takes the old shape's
+// accessors, views and bytes off the file's end with it, so a second run gives the bytes of the first
+// (B2086 (4), tests/scene.sal.collar-yield-script.test.ts).
 import fs from "node:fs";
 import path from "node:path";
 import * as THREE from "three";
 import { config } from "../src/core/config";
-import { joinFromDisk } from "../src/scenes/sal/built/testing";
+import { builtPaths, joinFromDisk } from "../src/scenes/sal/built/testing";
 
 const WING_DEG = 26;
 const KNOT_PITCH_DEG = 26;
@@ -21,6 +25,63 @@ const KNOT_DROP_MM = 18;
 const KNOT_BACK_MM = 17;
 const CHEST_DROP_MM = 16;
 const CHEST_BACK_MM = 16;
+
+// B2086 (3) / B2116 (1) / B2171 / B2184: the vest's upper rim beside the neck gives way under the jaw's lower
+// corners. The shapes `vestYieldL` (his left, +x) and `vestYieldR` (his right, -x) move the vest's cloth outward
+// from the neck and down by an amount that is whole inside the zone the jaw reaches and runs out to nothing around
+// it; one function of the point at rest, so corners that share a place move alike. One amount for both tiers. Down
+// and back (5c05c3b7: 28 and 28 mm film, 20 and 20 mm rough) left the jaw in the vest through the laugh with the
+// mouth shut at the shape's whole weight (rough -15.27 mm, film -1.47 mm, MEASURED); outward 24 mm and down 20 mm
+// stands clear by 4.65 mm rough and 4.07 mm film over the laugh at five jaw openings and the look's way down to his
+// cards (MEASURED on every second step). Each side is its own shape so that the side the jaw is not over stays
+// where it is.
+const VEST_YIELD = { outMm: 24, dropMm: 20, runMm: 80 } as const;
+// Whole between these |x|; running out over 90 mm toward the middle and over 80 mm toward the shoulder. With these
+// amounts the longest edge of shirt or vest read 1.441x (rough) and 1.450x (film) its length at rest; over 70 mm
+// it read 1.534x (MEASURED; the bar is 1.5x). The amount is nothing at the middle, so the two sides share no
+// moved point.
+const VEST_X0 = 0.09, VEST_X1 = 0.16, VEST_X_RUN_IN = 0.09, VEST_X_RUN_OUT = 0.08;
+const VEST_Y0 = 0.985; // whole from this height up, running out below it over runMm
+const VEST_Z0 = 0.15, VEST_Z_RUN = 0.05; // whole from this depth forward, running out behind it over 50 mm
+const smooth01 = (t: number): number => { const c = Math.max(0, Math.min(1, t)); return c * c * (3 - 2 * c); };
+function vestYieldDelta(x: number, y: number, z: number): [number, number, number] {
+  const v = VEST_YIELD;
+  const ax = Math.abs(x);
+  const wx = ax < VEST_X0 ? smooth01(1 - (VEST_X0 - ax) / VEST_X_RUN_IN) : ax > VEST_X1 ? smooth01(1 - (ax - VEST_X1) / VEST_X_RUN_OUT) : 1;
+  const wy = smooth01((y - (VEST_Y0 - v.runMm / 1000)) / (v.runMm / 1000));
+  const wz = smooth01((z - (VEST_Z0 - VEST_Z_RUN)) / VEST_Z_RUN);
+  const w = wx * wy * wz;
+  return [Math.sign(x) * (v.outMm / 1000) * w, (-v.dropMm / 1000) * w, 0];
+}
+// One mesh's moves, parted by the side of the point at rest: [his left (+x), his right (-x)].
+function bySide(pos: { count: number; getX(i: number): number }, delta: Float32Array): [Float32Array, Float32Array] {
+  const left = new Float32Array(delta.length), right = new Float32Array(delta.length);
+  for (let i = 0; i < pos.count; i++) {
+    const to = pos.getX(i) >= 0 ? left : right;
+    to[i * 3] = delta[i * 3]!; to[i * 3 + 1] = delta[i * 3 + 1]!; to[i * 3 + 2] = delta[i * 3 + 2]!;
+  }
+  return [left, right];
+}
+// B2344 (4), B2373 (2): the facing beside the neck (scripts/mend-sal-shirt-facing.mts marks its points in the mesh's
+// extras) stands still under both yields: it is the cloth the eye meets where collar and vest have given way. Its
+// points that stand on a point of the rest of the mesh (its first row, on the band) go as that point goes, so the
+// join does not open. 1 = stands still.
+function facingStill(glbPath: string, meshName: string, pos: { count: number; getX(i: number): number; getY(i: number): number; getZ(i: number): number }): Uint8Array {
+  const still = new Uint8Array(pos.count);
+  const { json } = readGlb(fs.readFileSync(glbPath));
+  const mark = (json.meshes ?? []).find((m: any) => m.name === meshName)?.extras?.shirtFacing;
+  if (!mark) return still;
+  const [first, count] = mark.points as [number, number];
+  const key = (i: number): string => `${Math.round(pos.getX(i) * 1e5)},${Math.round(pos.getY(i) * 1e5)},${Math.round(pos.getZ(i) * 1e5)}`;
+  const others = new Set<string>();
+  for (let i = 0; i < pos.count; i++) if (i < first || i >= first + count) others.add(key(i));
+  for (let i = first; i < first + count; i++) if (!others.has(key(i))) still[i] = 1;
+  return still;
+}
+// Shape names this script wrote once and writes no more; taken off a file that still carries them.
+const RETIRED_SHAPES = ["vestYield"];
+// The rough vest's corners, by the colour of b13717c7 as tests/scene.sal.pitch30-clearance.test.ts reads them.
+const roughVestColoured = (r: number, _g: number, b: number): boolean => r < 0.2 && b > r && b > 0.1;
 
 function rotatePointAroundAxis(
   px: number, py: number, pz: number,
@@ -163,16 +224,21 @@ function writeGlb(json: any, bin: Buffer): Buffer {
   return out;
 }
 
-function stripExistingCollarYield(json: any): void {
+// Takes the old shape of that name off every mesh and gives back the accessors its targets named.
+function stripExistingShape(json: any, shape: string): number[] {
+  const stale: number[] = [];
   for (const mesh of json.meshes ?? []) {
     const names: string[] | undefined = mesh.extras?.targetNames;
     if (!names) continue;
-    const idx = names.indexOf("collarYield");
+    const idx = names.indexOf(shape);
     if (idx < 0) continue;
     names.splice(idx, 1);
     if (mesh.weights && idx < mesh.weights.length) mesh.weights.splice(idx, 1);
     for (const prim of mesh.primitives ?? []) {
-      if (prim.targets && idx < prim.targets.length) prim.targets.splice(idx, 1);
+      if (prim.targets && idx < prim.targets.length) {
+        const [gone] = prim.targets.splice(idx, 1);
+        for (const a of Object.values(gone ?? {})) if (typeof a === "number") stale.push(a);
+      }
       if (prim.targets && prim.targets.length === 0) delete prim.targets;
     }
     if (names.length === 0) {
@@ -181,16 +247,64 @@ function stripExistingCollarYield(json: any): void {
       if (mesh.weights && mesh.weights.length === 0) delete mesh.weights;
     }
   }
+  return stale;
 }
 
+// B2086 (4): the old shape's accessors, views and bytes leave the file with its name, so a second run gives the bytes
+// of the first. This script writes them last (accessors, views and bytes each at the end of their list), so they are
+// taken off the end and nothing else changes its number: an accessor goes only if it was the old shape's, nothing in
+// the file names it any more and it is the last; a view only if such an accessor named it, no accessor or image left
+// names it and it is the last; the binary is cut at the first of those views only if no view left reaches past the
+// cut. What another tool left unread in the file (and what earlier runs of this script left before this mend) is not
+// touched: the bytes of everything that stays are the bytes it had.
+function dropStaleTail(json: any, bin: Buffer, stale: number[]): Buffer {
+  const named = new Set<number>();
+  for (const mesh of json.meshes ?? []) {
+    for (const prim of mesh.primitives ?? []) {
+      for (const a of Object.values(prim.attributes ?? {})) named.add(a as number);
+      if (typeof prim.indices === "number") named.add(prim.indices);
+      for (const t of prim.targets ?? []) for (const a of Object.values(t)) named.add(a as number);
+    }
+  }
+  for (const skin of json.skins ?? []) if (typeof skin.inverseBindMatrices === "number") named.add(skin.inverseBindMatrices);
+  for (const anim of json.animations ?? []) for (const smp of anim.samplers ?? []) { named.add(smp.input); named.add(smp.output); }
+  const staleSet = new Set(stale.filter((a) => !named.has(a)));
+  const staleViews = new Set<number>();
+  while (json.accessors.length > 0 && staleSet.has(json.accessors.length - 1)) {
+    const acc = json.accessors.pop();
+    if (typeof acc.bufferView === "number") staleViews.add(acc.bufferView);
+    if (acc.sparse) { staleViews.add(acc.sparse.indices.bufferView); staleViews.add(acc.sparse.values.bufferView); }
+  }
+  const used = new Set<number>();
+  for (const acc of json.accessors) {
+    if (typeof acc.bufferView === "number") used.add(acc.bufferView);
+    if (acc.sparse) { used.add(acc.sparse.indices.bufferView); used.add(acc.sparse.values.bufferView); }
+  }
+  for (const img of json.images ?? []) if (typeof img.bufferView === "number") used.add(img.bufferView);
+  let cut = bin.length;
+  while (json.bufferViews.length > 0 && staleViews.has(json.bufferViews.length - 1) && !used.has(json.bufferViews.length - 1)) {
+    const view = json.bufferViews.pop();
+    if ((view.buffer ?? 0) === 0) cut = Math.min(cut, view.byteOffset ?? 0);
+  }
+  if (cut >= bin.length) return bin;
+  for (const view of json.bufferViews) if ((view.buffer ?? 0) === 0 && (view.byteOffset ?? 0) + view.byteLength > cut) return bin;
+  return bin.subarray(0, cut);
+}
+
+// The shapes are written in the order given, each mesh's `collarYield` before its `vestYieldL` and `vestYieldR`, so the bytes of a
+// file do not turn on the order of a map.
 function patchGlbWithSparseMorph(
   glbPath: string,
-  deltasByMesh: Map<string, Float32Array>,
+  shapes: { name: string; deltasByMesh: Map<string, Float32Array> }[],
 ): { oldBytes: number; newBytes: number; sparseCounts: Record<string, number> } {
   const orig = fs.readFileSync(glbPath);
   const oldBytes = orig.length;
-  const { json, bin } = readGlb(orig);
-  stripExistingCollarYield(json);
+  const read = readGlb(orig);
+  const json = read.json;
+  const stale: number[] = [];
+  for (const name of RETIRED_SHAPES) stale.push(...stripExistingShape(json, name));
+  for (const shape of shapes) stale.push(...stripExistingShape(json, shape.name));
+  const bin = dropStaleTail(json, read.bin, stale);
 
   const binChunks: Buffer[] = [bin];
   let binLen = bin.length;
@@ -212,8 +326,8 @@ function patchGlbWithSparseMorph(
   };
 
   const sparseCounts: Record<string, number> = {};
-  for (const mesh of json.meshes ?? []) {
-    const delta = deltasByMesh.get(mesh.name);
+  for (const shape of shapes) for (const mesh of json.meshes ?? []) {
+    const delta = shape.deltasByMesh.get(mesh.name);
     if (!delta) continue;
     const prim = mesh.primitives?.[0];
     if (!prim) continue;
@@ -233,7 +347,7 @@ function patchGlbWithSparseMorph(
       if (dy < minY) minY = dy; if (dy > maxY) maxY = dy;
       if (dz < minZ) minZ = dz; if (dz > maxZ) maxZ = dz;
     }
-    sparseCounts[mesh.name] = indices.length;
+    sparseCounts[`${shape.name}:${mesh.name}`] = indices.length;
     if (indices.length === 0) continue;
 
     const useU16 = vCount <= 65535;
@@ -273,7 +387,7 @@ function patchGlbWithSparseMorph(
     mesh.extras = mesh.extras ?? {};
     mesh.extras.targetNames = mesh.extras.targetNames ?? [];
     prim.targets.push({ POSITION: accIdx });
-    mesh.extras.targetNames.push("collarYield");
+    mesh.extras.targetNames.push(shape.name);
     mesh.weights = mesh.weights ?? [];
     mesh.weights.push(0);
   }
@@ -298,6 +412,7 @@ function patchGlbWithSparseMorph(
   const shirtPos = shirtMesh.geometry.getAttribute("position");
   const shirtDelta = new Float32Array(shirtPos.count * 3);
   const shirtComps = findComponents(shirtMesh.geometry, true);
+  const shirtStill = facingStill(path.resolve(builtPaths("film").body), "sal_shirt", shirtPos);
 
   const leftWingPts: number[] = [];
   const rightWingPts: number[] = [];
@@ -341,6 +456,7 @@ function patchGlbWithSparseMorph(
       filmChest += c.verts.length;
     } else {
       for (const i of c.verts) {
+        if (shirtStill[i]) continue; // the facing is not one of the clouds the rough pieces are told by
         staticShirtPts.push(shirtPos.getX(i), shirtPos.getY(i), shirtPos.getZ(i));
       }
     }
@@ -387,10 +503,40 @@ function patchGlbWithSparseMorph(
     ["sal_shirt", shirtDelta],
     ["sal_tie", tieDelta],
   ]);
-  const filmGlb = path.resolve("public/assets/men/sal-body.film.glb");
-  const filmPatch = patchGlbWithSparseMorph(filmGlb, filmDeltas);
+  // The shirt under the vest goes with it (every point of sal_shirt but the wings'), by the same function of the
+  // point at rest: with the vest alone moved, the shirt stood through it (2,541 px of the film close cell at his
+  // cards turned from vest to shirt in the unlit pass, MEASURED).
+  const shirtVestDelta = new Float32Array(shirtPos.count * 3);
+  let filmShirtUnder = 0;
+  for (const c of shirtComps) {
+    if (c.verts.length > 1500 && (c.min[0] > 0 || c.max[0] < 0)) continue;
+    for (const i of c.verts) {
+      if (shirtStill[i]) continue;
+      const [dx, dy, dz] = vestYieldDelta(shirtPos.getX(i), shirtPos.getY(i), shirtPos.getZ(i));
+      shirtVestDelta[i * 3] = dx; shirtVestDelta[i * 3 + 1] = dy; shirtVestDelta[i * 3 + 2] = dz;
+      if (Math.abs(dy) >= 1e-6 || Math.abs(dz) >= 1e-6) filmShirtUnder++;
+    }
+  }
+  const vestMesh = filmMeshes["sal_waistcoat"]!;
+  const vestPos = vestMesh.geometry.getAttribute("position");
+  const vestDelta = new Float32Array(vestPos.count * 3);
+  let filmVest = 0;
+  for (let i = 0; i < vestPos.count; i++) {
+    const [dx, dy, dz] = vestYieldDelta(vestPos.getX(i), vestPos.getY(i), vestPos.getZ(i));
+    vestDelta[i * 3] = dx; vestDelta[i * 3 + 1] = dy; vestDelta[i * 3 + 2] = dz;
+    if (Math.abs(dy) >= 1e-6 || Math.abs(dz) >= 1e-6) filmVest++;
+  }
+  // The file read is the file written (B2086 (4)): where builtPaths finds the body (FACES_BODY_DIR, else out/work/sal,
+  // else public/assets/men), so a row can run the script on copies and the shape is never baked from one file into another.
+  const shirtVestSides = bySide(shirtPos, shirtVestDelta), vestSides = bySide(vestPos, vestDelta);
+  const filmGlb = path.resolve(builtPaths("film").body);
+  const filmPatch = patchGlbWithSparseMorph(filmGlb, [
+    { name: "collarYield", deltasByMesh: filmDeltas },
+    { name: "vestYieldL", deltasByMesh: new Map([["sal_shirt", shirtVestSides[0]], ["sal_waistcoat", vestSides[0]]]) },
+    { name: "vestYieldR", deltasByMesh: new Map([["sal_shirt", shirtVestSides[1]], ["sal_waistcoat", vestSides[1]]]) },
+  ]);
   console.log(
-    `[film] wingDeg=${WING_DEG} knot=(${KNOT_PITCH_DEG}deg,-${KNOT_DROP_MM}mm,-${KNOT_BACK_MM}mm) chest=(-${CHEST_DROP_MM}mm,-${CHEST_BACK_MM}mm) | verts={LW:${filmLW},RW:${filmRW},chest:${filmChest},knot:${filmKnot}} | ${filmPatch.oldBytes} -> ${filmPatch.newBytes} B`,
+    `[film] wingDeg=${WING_DEG} knot=(${KNOT_PITCH_DEG}deg,-${KNOT_DROP_MM}mm,-${KNOT_BACK_MM}mm) chest=(-${CHEST_DROP_MM}mm,-${CHEST_BACK_MM}mm) | verts={LW:${filmLW},RW:${filmRW},chest:${filmChest},knot:${filmKnot}} vest=(out ${VEST_YIELD.outMm}mm, down ${VEST_YIELD.dropMm}mm over ${VEST_YIELD.runMm}mm, a shape a side; verts ${filmVest}, shirt under it ${filmShirtUnder}) | ${filmPatch.oldBytes} -> ${filmPatch.newBytes} B`,
   );
 
   // 2. Patch ROUGH tier: classify every collar/shirt/tie index-connected component in sal_body
@@ -418,7 +564,16 @@ function patchGlbWithSparseMorph(
   const rComps = findComponents(roughBody.geometry, false);
 
   let rLW = 0, rRW = 0, rChest = 0, rKnot = 0;
+  const rShirtUnder = new Uint8Array(rPos.count);
+  const rStill = facingStill(path.resolve(builtPaths("rough").body), "sal_body", rPos);
+  const rMark = (readGlb(fs.readFileSync(path.resolve(builtPaths("rough").body))).json.meshes ?? []).find((m: any) => m.name === "sal_body")?.extras?.shirtFacing;
+  const rFacing = (i: number): boolean => !!rMark && i >= rMark.points[0] && i < rMark.points[0] + rMark.points[1];
   for (const c of rComps) {
+    // The facing's own pieces are told by the mark, not by colour and nearness: still, but for the corners on the band.
+    if (c.verts.every(rFacing)) {
+      for (const i of c.verts) if (!rStill[i]) rShirtUnder[i] = 1;
+      continue;
+    }
     // Only inspect components in the upper chest / collar / tie zone
     if (c.max[1] < 0.80 || c.max[2] < 0.06 || c.min[0] > 0.34 || c.max[0] < -0.34) continue;
 
@@ -490,6 +645,8 @@ function patchGlbWithSparseMorph(
     }
 
     const best = Math.max(vLW, vRW, vChest, vStatic);
+    // The rough shirt under the vest: every shirt-coloured piece that is not a wing goes with the vest's shape.
+    if (best !== vLW && best !== vRW) for (const i of c.verts) rShirtUnder[i] = 1;
     if (best === vStatic) {
       // Catch front chest-yoke fragments (z >= 0.16, y in [0.90, 1.05]) whose decimated faces sit slightly
       // further from the film chest cloud
@@ -535,9 +692,22 @@ function patchGlbWithSparseMorph(
     }
   }
 
-  const roughGlb = path.resolve("public/assets/men/sal-body.rough.glb");
-  const roughPatch = patchGlbWithSparseMorph(roughGlb, new Map([["sal_body", rDelta]]));
+  const roughGlb = path.resolve(builtPaths("rough").body);
+  const rVestDelta = new Float32Array(rPos.count * 3);
+  let rVest = 0;
+  for (let i = 0; i < rPos.count; i++) {
+    if (!roughVestColoured(rCol.getX(i), rCol.getY(i), rCol.getZ(i)) && !rShirtUnder[i]) continue;
+    const [dx, dy, dz] = vestYieldDelta(rPos.getX(i), rPos.getY(i), rPos.getZ(i));
+    rVestDelta[i * 3] = dx; rVestDelta[i * 3 + 1] = dy; rVestDelta[i * 3 + 2] = dz;
+    if (Math.abs(dy) >= 1e-6 || Math.abs(dz) >= 1e-6) rVest++;
+  }
+  const rVestSides = bySide(rPos, rVestDelta);
+  const roughPatch = patchGlbWithSparseMorph(roughGlb, [
+    { name: "collarYield", deltasByMesh: new Map([["sal_body", rDelta]]) },
+    { name: "vestYieldL", deltasByMesh: new Map([["sal_body", rVestSides[0]]]) },
+    { name: "vestYieldR", deltasByMesh: new Map([["sal_body", rVestSides[1]]]) },
+  ]);
   console.log(
-    `[rough] wingDeg=${WING_DEG} knot=(${KNOT_PITCH_DEG}deg,-${KNOT_DROP_MM}mm,-${KNOT_BACK_MM}mm) chest=(-${CHEST_DROP_MM}mm,-${CHEST_BACK_MM}mm) | verts={LW:${rLW},RW:${rRW},chest:${rChest},knot:${rKnot}} | ${roughPatch.oldBytes} -> ${roughPatch.newBytes} B`,
+    `[rough] wingDeg=${WING_DEG} knot=(${KNOT_PITCH_DEG}deg,-${KNOT_DROP_MM}mm,-${KNOT_BACK_MM}mm) chest=(-${CHEST_DROP_MM}mm,-${CHEST_BACK_MM}mm) | verts={LW:${rLW},RW:${rRW},chest:${rChest},knot:${rKnot}} vest=(out ${VEST_YIELD.outMm}mm, down ${VEST_YIELD.dropMm}mm over ${VEST_YIELD.runMm}mm, a shape a side; verts ${rVest}) | ${roughPatch.oldBytes} -> ${roughPatch.newBytes} B`,
   );
 })();
