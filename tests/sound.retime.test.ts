@@ -859,9 +859,14 @@ describe("a sound outside the row's words is written into its timing (the lead's
     // finds 0.992 s of sound before its first word (0.03 to 1.022 s, MEASURED; the two hearings wrote the row's
     // words in order and no word before them, STATED by tools; what the sound is: UNKNOWN). It joined by the
     // rule's own measure when it shipped; the join is named to the lead in the report of that buying.
-    it("the rows are the nine of the lead's mails, G4.24 and E8.07, by id: six before the first word, five after the last; a row that joins or leaves fails here until a mail names it", () => {
+    // The lead's ruling B2638 (2), Dec 7, 2026, 10:25 AM MT (the third group): a first take of C1.03 was bought and
+    // shipped. The rule finds 0.287 s of sound after its last word (0.973 to 1.52 s, the loudest slice at 1.06 s,
+    // 12.7 dB under the file's peak, MEASURED; the hearing wrote the row's two words and no word after them, STATED
+    // by a tool; what the sound is: UNKNOWN). It joined by the rule's own measure when it shipped; the join is named
+    // to the lead in the report of that buying.
+    it("the rows are the nine of the lead's mails, G4.24, E8.07 and C1.03, by id: six before the first word, six after the last; a row that joins or leaves fails here until a mail names it", () => {
       expect(withField.filter((id) => items[id].timing!.soundOutsideWords!.before)).toEqual(["A10.39", "A12.04", "D2.34", "E8.07", "G4.24", "H1.12"]);
-      expect(withField.filter((id) => items[id].timing!.soundOutsideWords!.after)).toEqual(["A7.05", "B1.04", "D1.15", "D1.124", "D1.158"]);
+      expect(withField.filter((id) => items[id].timing!.soundOutsideWords!.after)).toEqual(["A7.05", "B1.04", "C1.03", "D1.15", "D1.124", "D1.158"]);
     });
 
     it("every line whose timing passed carries the field where the rule finds a stretch, with the rule's start and end, and nowhere else", () => {

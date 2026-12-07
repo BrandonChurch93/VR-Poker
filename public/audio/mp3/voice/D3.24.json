@@ -1,0 +1,228 @@
+{
+ "id": "D3.24",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "D3.24",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "D3.24.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[sharp, an offended host] New guy, eyes up! I'm talking.",
+ "scene": {
+  "file": "audio/voice/source/D3.24.take1.wav",
+  "start": 0.04,
+  "end": 2.56
+ },
+ "seconds": 2.52,
+ "words": {
+  "start": 0.12,
+  "end": 2.68
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.108,
+   "end": 0.12
+  },
+  {
+   "c": "N",
+   "start": 0.12,
+   "end": 0.147
+  },
+  {
+   "c": "e",
+   "start": 0.147,
+   "end": 0.173
+  },
+  {
+   "c": "w",
+   "start": 0.173,
+   "end": 0.2
+  },
+  {
+   "c": " ",
+   "start": 0.2,
+   "end": 0.28
+  },
+  {
+   "c": "g",
+   "start": 0.28,
+   "end": 0.36
+  },
+  {
+   "c": "u",
+   "start": 0.36,
+   "end": 0.44
+  },
+  {
+   "c": "y",
+   "start": 0.44,
+   "end": 0.52
+  },
+  {
+   "c": ",",
+   "start": 0.52,
+   "end": 0.68
+  },
+  {
+   "c": " ",
+   "start": 0.68,
+   "end": 0.84
+  },
+  {
+   "c": "e",
+   "start": 0.84,
+   "end": 0.9
+  },
+  {
+   "c": "y",
+   "start": 0.9,
+   "end": 0.96
+  },
+  {
+   "c": "e",
+   "start": 0.96,
+   "end": 1.02
+  },
+  {
+   "c": "s",
+   "start": 1.02,
+   "end": 1.08
+  },
+  {
+   "c": " ",
+   "start": 1.08,
+   "end": 1.16
+  },
+  {
+   "c": "u",
+   "start": 1.16,
+   "end": 1.24
+  },
+  {
+   "c": "p",
+   "start": 1.24,
+   "end": 1.32
+  },
+  {
+   "c": "!",
+   "start": 1.32,
+   "end": 1.48
+  },
+  {
+   "c": " ",
+   "start": 1.48,
+   "end": 1.64
+  },
+  {
+   "c": "I",
+   "start": 1.64,
+   "end": 1.72
+  },
+  {
+   "c": "'",
+   "start": 1.72,
+   "end": 1.76
+  },
+  {
+   "c": "m",
+   "start": 1.76,
+   "end": 1.8
+  },
+  {
+   "c": " ",
+   "start": 1.8,
+   "end": 1.88
+  },
+  {
+   "c": "t",
+   "start": 1.88,
+   "end": 2.12
+  },
+  {
+   "c": "a",
+   "start": 2.12,
+   "end": 2.16
+  },
+  {
+   "c": "l",
+   "start": 2.16,
+   "end": 2.2
+  },
+  {
+   "c": "k",
+   "start": 2.2,
+   "end": 2.24
+  },
+  {
+   "c": "i",
+   "start": 2.24,
+   "end": 2.28
+  },
+  {
+   "c": "n",
+   "start": 2.28,
+   "end": 2.32
+  },
+  {
+   "c": "g",
+   "start": 2.32,
+   "end": 2.36
+  },
+  {
+   "c": ".",
+   "start": 2.36,
+   "end": 2.68
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "New",
+   "start": 0.12,
+   "end": 0.2
+  },
+  {
+   "w": "guy,",
+   "start": 0.28,
+   "end": 0.52
+  },
+  {
+   "w": "eyes",
+   "start": 0.84,
+   "end": 1.08
+  },
+  {
+   "w": "up!",
+   "start": 1.16,
+   "end": 1.32
+  },
+  {
+   "w": "I'm",
+   "start": 1.64,
+   "end": 1.8
+  },
+  {
+   "w": "talking.",
+   "start": 1.88,
+   "end": 2.36
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "2b4eafd6e64edf97",
+  "sound": {
+   "from": 0.03,
+   "to": 2.4
+  },
+  "firstWordAfterSound": 0.09
+ }
+}

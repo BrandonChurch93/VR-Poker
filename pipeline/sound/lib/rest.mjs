@@ -234,6 +234,12 @@ export const REST_TAKES = [
 export const isRest9Row = (r) => String(r.note ?? "").includes(REST9.reason);
 /** Credits charged so far for this job: every closed row's charge; a row still open counts at its planned credits. */
 export const rest9Charged = (rows) => rows.filter(isRest9Row).reduce((t, r) => t + (num(r.credits_charged) ?? num(r.planned_credits) ?? 0), 0);
+/**
+ * Of that, what the takes of the lead's ruling B2638 charged (each such row names B2638 in its note). Those takes are
+ * held by that ruling's hard stop on the whole ledger (REST9.b2638.budget) and not by the job's old ceiling, so what
+ * the ceiling held is the job's charge less this.
+ */
+export const rest9ChargedB2638 = (rows) => rest9Charged(rows.filter((r) => String(r.note ?? "").includes("B2638")));
 
 /** A conversation by the kit's method (kit/11-TALK.md, section 7; lib/lines.mjs): a `sequence` moment, or a moment that answers a row. */
 const conversation = (m) => Boolean(m) && (m.play === "sequence" || Boolean(m.reply_to));

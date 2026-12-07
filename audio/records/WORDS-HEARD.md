@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 610 cut files heard; 577 pass (34 of them by the second hearing only); 1 a fault by both hearings; 7 a line voiced alone that both hear with the same other word; 34 not failed and named to listen to first.
+Counts: 626 cut files heard; 593 pass (35 of them by the second hearing only); 1 a fault by both hearings; 7 a line voiced alone that both hear with the same other word; 34 not failed and named to listen to first.
 
 ## A fault by both hearings (1)
 
@@ -75,7 +75,7 @@ Counts: 610 cut files heard; 577 pass (34 of them by the second hearing only); 1
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (577)
+## Passed (593)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -241,6 +241,9 @@ Counts: 610 cut files heard; 577 pass (34 of them by the second hearing only); 1
 | `D1.156` | rest.D1.m14 | I forget. It was a long time ago, but I meant it. | I forget. It was a long time ago, but I meant it. | not needed | passed |
 | `D1.158` | rest.D1.m14 | How do you know that? | How do you know that? | not needed | passed |
 | `D1.159` | rest.D1.m14 | Consulting. | Consulting. | not needed | passed |
+| `D1.164` | rest.D1.m15 | They're not... are they? | They're not, are they? | not needed | passed |
+| `D1.165` | rest.D1.m15 | Where were we? | Whew, where were we? | not needed | passed |
+| `D1.166` | rest.D1.m15 | You were losing. | You were losing. | not needed | passed |
 | `D2.29` | rest.D2.m02 | I went out with a lady wrestler for a while — professional. The Velvet Hammer. | I went out with a lady wrestler for a while, professional, the Velvet Hammer. | not needed | passed |
 | `D2.30` | rest.D2.m02 | You're making that up. | Hahaha, you're making that up. | not needed | passed |
 | `D2.31` | rest.D2.m02 | I'm not! She could lift me over her head. She did it at dinner once. | I'm not! She could lift me over her head! She did it at dinner once. | not needed | passed |
@@ -514,6 +517,7 @@ Counts: 610 cut files heard; 577 pass (34 of them by the second hearing only); 1
 | `B12.19` | rest9 | No keys? Then it's good night, new guy. | No keys? Then it's good night, new guy. | not needed | passed |
 | `B12.22` | rest9 | Look who found some money. | Look who found some money! | not needed | passed |
 | `C1.01` | rest9 | That's the good stuff. Well, that's the stuff. | That's the good stuff. Well, that's the stuff. | not needed | passed |
+| `C1.03` | rest9 | Pace yourself. | Pace yourself. | not needed | passed |
 | `C1.07` | rest9 | Glass! We're not animals. We're mostly not animals. | Glass. We're not animals. We're mostly not animals. | not needed | passed |
 | `C2.01` | rest9 | Help yourself, it's on the house. I'm the house, you're welcome. | Help yourself, it's on the house. I'm the house, you're welcome. | not needed | passed |
 | `C2.09` | rest9 | Little more... little more... I'll say when. When! | Little more, little more, I'll say when, when! | not needed | passed |
@@ -527,6 +531,7 @@ Counts: 610 cut files heard; 577 pass (34 of them by the second hearing only); 1
 | `C5.05` | rest9 | You'll pour me another. | You'll pour me another. | not needed | passed |
 | `C5.06` | rest9 | The jacket! Did it get the jacket? We're good, we're good. | The jacket! Did it get the jacket? We're good. We're good. | not needed | passed |
 | `C6.07` | rest9 | Don't. | Don't. | not needed | passed |
+| `C6.09` | rest9 | That's two, I'm counting. | That's two. I'm camping. | That's two. I'm counting. | passed |
 | `C6.10` | rest9 | Thanks. | Thanks. | not needed | passed |
 | `C6.11` | rest9 | Hey! Okay, you asked for it. | Hey! Okay, you asked for it! | not needed | passed |
 | `C7.02` | rest9 | Wrong game, new guy. | Wrong game new guy | not needed | passed |
@@ -555,6 +560,7 @@ Counts: 610 cut files heard; 577 pass (34 of them by the second hearing only); 1
 | `D3.07` | rest9 | Anyway. | ...anyway. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `D3.10` | rest9 | Kid, finish the story. | Kid, finish the story. | not needed | passed |
 | `D3.23` | rest9 | Pal, you listening? This is the good part. | Pal, you listening? This is the good part! | not needed | passed |
+| `D3.24` | rest9 | New guy, eyes up! I'm talking. | New guy, eyes up! I'm talking! | not needed | passed |
 | `D4.02` | rest9 | He sends a postcard. Well, he sent one. | He sends a postcard. Well, he sent one. | not needed | passed |
 | `D4.03` | rest9 | He didn't get a vote. | He didn't get a vote. | not needed | passed |
 | `D4.05` | rest9 | I heard he doesn't even like Florida. | I heard he doesn't even like Florida. | not needed | passed |
@@ -598,6 +604,7 @@ Counts: 610 cut files heard; 577 pass (34 of them by the second hearing only); 1
 | `G2.03` | rest9 | Careful with it, that's crystal... it's glass. It's a glass. | Careful with it. That's crystal. It's glass. It's a glass. | not needed | passed |
 | `G2.06` | rest9 | Those are the honest ones. The other ones aren't on the card. | Those are the honest ones. The other ones aren't on the card. | not needed | passed |
 | `G3.01` | rest9 | Darts — the board's on the wall. I'm not the board. | Darts the board's on the wall. I'm not the board | not needed | passed |
+| `G3.04` | rest9 | What did I say? I said I'm not the board! | What did I say? I said I'm not the board! | not needed | passed |
 | `G3.05` | rest9 | Like that. | Like that. | not needed | passed |
 | `G3.06` | rest9 | Whoa! Watch the face, pal! I meet people with this face! | Whoa! Watch the face, pal! I meet people with this face! | not needed | passed |
 | `G3.07` | rest9 | A pinky ball! Pal — over here! I'm open! | A pinkie ball! Pal! Over here! I'm open! | A pinky ball! Pal! Over here! I'm open! | passed |
@@ -627,6 +634,7 @@ Counts: 610 cut files heard; 577 pass (34 of them by the second hearing only); 1
 | `G5.10` | rest9 | Hair tonic, works every time... what? Don't look at me like that. | Hairtonic. Works every time. What? Don't look at me like that! | Hair tonic. Works every time. What? Don't look at me like that! | passed |
 | `G5.11` | rest9 | It's back! It's back, and it's better than before! Is it better? It's better. | It's back! It's back! And it's better than before! Is it better? It's better! | not needed | passed |
 | `G5.12` | rest9 | We're even. | We're even. | not needed | passed |
+| `G5.15` | rest9 | Whose deal is it... mine, it's always mine. I just wanted to do that. | Whose deal is it? Mine. It's always mine. I just wanted to do that. | not needed | passed |
 | `G5.16` | rest9 | What, is it thinning? Is it thinning? Uncle Sal, is it thinning? | What? Is it thinning? Is it thinning? Uncle Sal, is it thinning? | not needed | passed |
 | `G5.17` | rest9 | I have hair. | I have hair. | not needed | passed |
 | `H1.01` | rest9 | You get one. That was the one. | You get one, that was the one. | not needed | passed |
@@ -646,6 +654,14 @@ Counts: 610 cut files heard; 577 pass (34 of them by the second hearing only); 1
 | `H1.15` | rest9 | New rule. Nobody touches the hair. | New rule. Nobody touches the hair. | not needed | passed |
 | `H1.16` | rest9 | Get your own. The box is right there. | Get your own. The box is right there. | not needed | passed |
 | `H1.17` | rest9 | Easy, easy! That's real gold... it's gold colored. | Easy, easy. That's real gold. It's gold-colored. | not needed | passed |
+| `H2.01` | rest9 | New guy, I'm a patient man. Ask anybody... don't ask Vince. | New guy, I'm a patient man. Ask anybody. Don't ask Vince. | not needed | passed |
+| `H2.02` | rest9 | That's a fine, it's on the card... it's not on the card. It's still a fine. | That's a fine. It's on the card. It's not on the card. It's still a fine. | not needed | passed |
+| `H2.03` | rest9 | There's another one. Keep going, new guy, you're my best customer. | There's another one! Keep going, new guy! You're my best customer! | not needed | passed |
+| `H2.04` | rest9 | Last time. | Last time. | not needed | passed |
+| `H2.05` | rest9 | You get it back after the hand. | You get it back after the hand. | not needed | passed |
+| `H2.06` | rest9 | Okay, pal, now I'm getting mad. I'm serious. This is my serious face. | Okay, pal. Now I'm getting mad. I'm serious. This is my serious face. | not needed | passed |
+| `H2.07` | rest9 | Ha! How do you like it... sorry. You okay? | Ha! How do you like it? Sorry. You okay? | not needed | passed |
+| `H2.08` | rest9 | And I'll do it again... please don't make me do it again. | And I'll do it again. Please don't make me do it again. | not needed | passed |
 | `D2.01` | weather | Did I ever tell you guys I dated the weather girl? Channel nine. | Did I ever tell you guys I dated the Weather Girl? Channel 9! | not needed | passed |
 | `D2.03` | weather | True story, six weeks. And when she pointed at the map on TV? That was a signal — for me. | True story six weeks and when she pointed at the map on TV, that was a signal for me | not needed | passed |
 | `D2.05` | weather | Like if she pointed at the coast, that meant she was thinking about me. | Like if she pointed at the coast, that meant she was thinking about me. | not needed | passed |

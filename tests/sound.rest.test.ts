@@ -263,7 +263,15 @@ describe("the job's guard", () => {
       expect([C.notBought.keys[0], C.notBought.keys[13]]).toEqual(["D3.24", "rest.D1.m15"]);
       expect(new Set([...REST9.b2143.order.flat(), ...C.order, ...C.notBought.keys]).size).toBe(7 + 25 + 14);
       const ledger = readFileSync(join(root, "audio/LEDGER.csv"), "utf8").split("\n");
-      for (const key of C.notBought.keys) expect(ledger.filter((l) => l.includes(`,${key},voice,`)), key).toEqual([]);
+      // None of them in the ledger by the cut. Since Dec 7, 2026, 11:21 AM MT the 14 are bought on the lead's later
+      // ruling B2638 (2) (Brandon's word of 10:21 AM MST to finish the rest of the audio): those rows name B2638 and
+      // none names the cut, and a unit has at most its one take and two more (B2638 (4)).
+      for (const key of C.notBought.keys) {
+        const rows = ledger.filter((l) => l.includes(`,${key},voice,`));
+        expect(rows.filter((l) => !l.includes("B2638")), key).toEqual([]);
+        for (const l of rows) expect(l, key).not.toContain("B2267");
+        expect(rows.length, key).toBeLessThanOrEqual(1 + REST9.b2638.more);
+      }
     });
     it("a call of the cut stops at 750 free credits by what the ledger charged; a unit of B2143's first group keeps its 150; after that group the next unit is rank 1", () => {
       const spent = bought([], "X9.99", 24000, 24000, "kept y.wav", "another job");
@@ -586,7 +594,14 @@ describe("the plan on the real files", () => {
       expect(u.held.some((h) => h.includes("the tag held a clause")), u.key).toBe(false);
     }
     expect(REST9.tagHeld.freed).toContain("B869 (2)");
-    expect(units.filter((x) => !x.held.length && x.keep.some((id) => REST9.tagHeld.ids.includes(id))).length).toBeGreaterThan(0);
+    // Until Dec 7, 2026, 11:26 AM MT a unit that kept such a row and was not held still stood in the plan, and this
+    // line asked for one. The last of them were bought on the lead's ruling B2638 (2): every one of the 33 rows has a
+    // voice file now. The line holds what it held: such a unit is never held; while one stands it is free, and when
+    // none stands every such row has its voice.
+    const withTag = units.filter((x) => x.keep.some((id) => REST9.tagHeld.ids.includes(id)));
+    expect(withTag.filter((x) => x.held.length)).toEqual([]);
+    if (!withTag.length) expect(REST9.tagHeld.ids.filter((id: string) => !now.voiced.has(id))).toEqual([]);
+    else expect(withTag.filter((x) => !x.held.length).length).toBeGreaterThan(0);
     expect(Math.max(...units.map((x) => x.characters))).toBeLessThanOrEqual(now.config.elevenlabs.dialogueMaxCharacters);
   });
 
