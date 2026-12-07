@@ -76,11 +76,16 @@ const measureCardEyeConvergence = async (
   const qR = new THREE.Quaternion();
   eL.getWorldQuaternion(qL);
   eR.getWorldQuaternion(qR);
-  // Remove each eyeball's baked rest quaternion so (0, 0, 1) is the true gaze ray in world space.
+  // Remove each eyeball's baked rest quaternion so the ball's forward in the head's own space is the gaze ray in world space.
   qL.multiply(head.eyeRest.left.clone().invert());
   qR.multiply(head.eyeRest.right.clone().invert());
-  const dL = new THREE.Vector3(0, 0, 1).applyQuaternion(qL).normalize();
-  const dR = new THREE.Vector3(0, 0, 1).applyQuaternion(qR).normalize();
+  // B2174 (1): a ball that stands turned in its file (head.numbers.eyeOwnDegrees, src/faces/heads.own.json) looks down
+  // its own forward, not the node's +z; a head with no entry keeps (0, 0, 1).
+  const ownDeg = head.numbers.eyeOwnDegrees;
+  const forwardOf = (a?: { yaw: number; pitch: number }) =>
+    new THREE.Vector3(0, 0, 1).applyEuler(new THREE.Euler(((a?.pitch ?? 0) * Math.PI) / 180, ((a?.yaw ?? 0) * Math.PI) / 180, 0, "YXZ"));
+  const dL = forwardOf(ownDeg?.left).applyQuaternion(qL).normalize();
+  const dR = forwardOf(ownDeg?.right).applyQuaternion(qR).normalize();
 
   const lp = new THREE.Vector3(...(w.men[man].lookPoint as [number, number, number]));
   const m = rayMeet(pL, dL, pR, dR);
