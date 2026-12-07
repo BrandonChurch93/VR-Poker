@@ -203,356 +203,44 @@
    "stills": {
     "13.3": {
      "still": "named.film.held.13.3.gl.png",
-     "stillSha256": "9a5ff76f9285e5a2236090476ed5d3e5e4db5831f31b49d0094da2a21c625780",
+     "stillSha256": "73c0834a3f3bf2e944a748b7601c7aaefd86d18f5a21a9bd8113fc349f80981d",
      "box": [
-      706,
-      262,
-      736,
-      292
+      750,
+      259,
+      780,
+      289
      ],
-     "nearBlackPx": 37,
-     "nearBlackPxAre": [
-      [
-       726,
-       262,
-       [
-        38,
-        8,
-        4
-       ]
-      ],
-      [
-       727,
-       262,
-       [
-        35,
-        7,
-        4
-       ]
-      ],
-      [
-       728,
-       262,
-       [
-        32,
-        6,
-        3
-       ]
-      ],
-      [
-       729,
-       262,
-       [
-        30,
-        5,
-        3
-       ]
-      ],
-      [
-       730,
-       262,
-       [
-        28,
-        5,
-        3
-       ]
-      ],
-      [
-       731,
-       262,
-       [
-        25,
-        4,
-        2
-       ]
-      ],
-      [
-       732,
-       262,
-       [
-        22,
-        3,
-        2
-       ]
-      ],
-      [
-       725,
-       263,
-       [
-        39,
-        8,
-        5
-       ]
-      ],
-      [
-       726,
-       263,
-       [
-        36,
-        7,
-        4
-       ]
-      ],
-      [
-       727,
-       263,
-       [
-        34,
-        7,
-        4
-       ]
-      ],
-      [
-       728,
-       263,
-       [
-        32,
-        6,
-        3
-       ]
-      ],
-      [
-       729,
-       263,
-       [
-        31,
-        6,
-        3
-       ]
-      ],
-      [
-       730,
-       263,
-       [
-        30,
-        5,
-        3
-       ]
-      ],
-      [
-       724,
-       264,
-       [
-        40,
-        9,
-        5
-       ]
-      ],
-      [
-       725,
-       264,
-       [
-        38,
-        8,
-        4
-       ]
-      ],
-      [
-       726,
-       264,
-       [
-        36,
-        7,
-        4
-       ]
-      ],
-      [
-       727,
-       264,
-       [
-        34,
-        7,
-        4
-       ]
-      ],
-      [
-       728,
-       264,
-       [
-        33,
-        7,
-        4
-       ]
-      ],
-      [
-       729,
-       264,
-       [
-        31,
-        6,
-        3
-       ]
-      ],
-      [
-       723,
-       265,
-       [
-        41,
-        9,
-        5
-       ]
-      ],
-      [
-       724,
-       265,
-       [
-        38,
-        8,
-        4
-       ]
-      ],
-      [
-       725,
-       265,
-       [
-        37,
-        7,
-        4
-       ]
-      ],
-      [
-       726,
-       265,
-       [
-        35,
-        7,
-        4
-       ]
-      ],
-      [
-       727,
-       265,
-       [
-        34,
-        7,
-        4
-       ]
-      ],
-      [
-       722,
-       266,
-       [
-        42,
-        9,
-        5
-       ]
-      ],
-      [
-       723,
-       266,
-       [
-        40,
-        8,
-        5
-       ]
-      ],
-      [
-       724,
-       266,
-       [
-        38,
-        8,
-        4
-       ]
-      ],
-      [
-       725,
-       266,
-       [
-        36,
-        7,
-        4
-       ]
-      ],
-      [
-       726,
-       266,
-       [
-        35,
-        7,
-        4
-       ]
-      ],
-      [
-       722,
-       267,
-       [
-        42,
-        9,
-        5
-       ]
-      ],
-      [
-       723,
-       267,
-       [
-        41,
-        9,
-        5
-       ]
-      ],
-      [
-       724,
-       267,
-       [
-        39,
-        9,
-        5
-       ]
-      ],
-      [
-       725,
-       267,
-       [
-        37,
-        8,
-        4
-       ]
-      ],
-      [
-       723,
-       268,
-       [
-        42,
-        10,
-        6
-       ]
-      ],
-      [
-       724,
-       268,
-       [
-        40,
-        9,
-        5
-       ]
-      ],
-      [
-       723,
-       269,
-       [
-        43,
-        10,
-        6
-       ]
-      ],
-      [
-       711,
-       281,
-       [
-        43,
-        10,
-        5
-       ]
+     "boxLaidOnTheEyeBy": {
+      "markedStill": "wb.film.held.13.3.gl.png",
+      "markedStillSha256": "859a64c0de3c6bbdb06172e4db138c5dfe925e88f9f78a0b2e648dcac0c175cb",
+      "markedCopySha256": "9b844b8f678186773a9531a0db2c8843911942316799c53f8e5df0b88c4f233b",
+      "xEnd": 764,
+      "yMid": 274,
+      "picturesRightEyesBallBoxPx": [
+       764,
+       257,
+       847,
+       292
       ]
-     ],
-     "ofThemJoinedToANearBlackPatchOver60Px": 36,
+     },
+     "inTheFixedBox": {
+      "box": [
+       706,
+       262,
+       736,
+       292
+      ],
+      "nearBlackPx": 0
+     },
+     "ofThemOnTheBallInTheMarkedStill": 0,
+     "nearBlackPx": 0,
+     "nearBlackPxAre": [],
+     "ofThemJoinedToANearBlackPatchOver60Px": 0,
      "drawerAsked": "gl",
      "checkout": {
-      "commit": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8",
+      "commit": "f09537558fc4a9799ea2203cf0bade71c09c86f4",
       "parents": [
-       "165cafa098757cda647e010bc67fd7e0b19f48c9",
-       "f379a9d3adefb7ac8de3a4f6cd142f2caad7d09b"
+       "75eaf0d881e49173de93a9a003b10c55776f139f"
       ],
       "filesThatDifferFromTheCommit": 0
      },
@@ -574,558 +262,66 @@
       1.25,
       0.898
      ],
-     "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
      "eyeShapesThePageHadSetAtTheStill": {
-      "eyeBlinkLeft": 0.0101,
-      "eyeLookDownLeft": 0.057,
-      "eyeLookOutLeft": 0.4296,
-      "eyeBlinkRight": 0.0101,
-      "eyeLookDownRight": 0.057,
-      "eyeLookInRight": 0.5989
+      "eyeBlinkLeft": 0.0107,
+      "eyeLookDownLeft": 0.0579,
+      "eyeLookOutLeft": 0.0637,
+      "eyeBlinkRight": 0.0107,
+      "eyeLookDownRight": 0.0579,
+      "eyeLookInRight": 0.2081
      },
      "ballsTurnAtTheStillDeg": {
       "eyeball_L": {
-       "downInTheNodesOwnAxes": 2.96,
-       "toHisLeft": 13.75
+       "downInTheNodesOwnAxes": 2.77,
+       "toHisLeft": -4.04
       },
       "eyeball_R": {
-       "downInTheNodesOwnAxes": 2.96,
-       "toHisLeft": 17.97
+       "downInTheNodesOwnAxes": 4.31,
+       "toHisLeft": 10.48
       }
      }
     },
     "26.3": {
      "still": "named.film.held.26.3.gl.png",
-     "stillSha256": "ad6922b23feaee8c38f3ee29f68854d5c37c0d6f4513d8ab4b86049262506cba",
+     "stillSha256": "b4de4a54ae3cb070b590862cf59be7d0baabc89eb9c435ecef93aebf37eabd1b",
      "box": [
-      673,
+      695,
       304,
-      690,
+      712,
       330
      ],
-     "nearBlackPx": 57,
-     "nearBlackPxAre": [
-      [
-       673,
-       304,
-       [
-        40,
-        10,
-        5
-       ]
-      ],
-      [
-       674,
-       304,
-       [
-        39,
-        9,
-        5
-       ]
-      ],
-      [
-       675,
-       304,
-       [
-        37,
-        9,
-        5
-       ]
-      ],
-      [
-       676,
-       304,
-       [
-        33,
-        7,
-        4
-       ]
-      ],
-      [
-       677,
-       304,
-       [
-        30,
-        6,
-        3
-       ]
-      ],
-      [
-       678,
-       304,
-       [
-        27,
-        5,
-        3
-       ]
-      ],
-      [
-       679,
-       304,
-       [
-        26,
-        5,
-        2
-       ]
-      ],
-      [
-       680,
-       304,
-       [
-        27,
-        5,
-        3
-       ]
-      ],
-      [
-       681,
-       304,
-       [
-        27,
-        5,
-        3
-       ]
-      ],
-      [
-       682,
-       304,
-       [
-        30,
-        6,
-        3
-       ]
-      ],
-      [
-       683,
-       304,
-       [
-        35,
-        8,
-        4
-       ]
-      ],
-      [
-       684,
-       304,
-       [
-        38,
-        9,
-        5
-       ]
-      ],
-      [
-       673,
-       305,
-       [
-        41,
-        10,
-        6
-       ]
-      ],
-      [
-       674,
-       305,
-       [
-        40,
-        10,
-        5
-       ]
-      ],
-      [
-       675,
-       305,
-       [
-        37,
-        8,
-        5
-       ]
-      ],
-      [
-       676,
-       305,
-       [
-        32,
-        7,
-        4
-       ]
-      ],
-      [
-       677,
-       305,
-       [
-        31,
-        6,
-        3
-       ]
-      ],
-      [
-       678,
-       305,
-       [
-        30,
-        6,
-        3
-       ]
-      ],
-      [
-       679,
-       305,
-       [
-        30,
-        6,
-        3
-       ]
-      ],
-      [
-       680,
-       305,
-       [
-        30,
-        6,
-        3
-       ]
-      ],
-      [
-       681,
-       305,
-       [
-        32,
-        7,
-        4
-       ]
-      ],
-      [
-       682,
-       305,
-       [
-        37,
-        9,
-        5
-       ]
-      ],
-      [
-       674,
-       306,
-       [
-        39,
-        9,
-        5
-       ]
-      ],
-      [
-       675,
-       306,
-       [
-        36,
-        8,
-        5
-       ]
-      ],
-      [
-       676,
-       306,
-       [
-        37,
-        9,
-        5
-       ]
-      ],
-      [
-       677,
-       306,
-       [
-        36,
-        8,
-        4
-       ]
-      ],
-      [
-       678,
-       306,
-       [
-        33,
-        7,
-        4
-       ]
-      ],
-      [
-       679,
-       306,
-       [
-        29,
-        6,
-        3
-       ]
-      ],
-      [
-       680,
-       306,
-       [
-        37,
-        9,
-        5
-       ]
-      ],
-      [
-       674,
-       307,
-       [
-        39,
-        9,
-        5
-       ]
-      ],
-      [
-       675,
-       307,
-       [
-        37,
-        9,
-        5
-       ]
-      ],
-      [
-       676,
-       307,
-       [
-        38,
-        9,
-        5
-       ]
-      ],
-      [
-       677,
-       307,
-       [
-        40,
-        10,
-        5
-       ]
-      ],
-      [
-       673,
-       308,
-       [
-        41,
-        10,
-        6
-       ]
-      ],
-      [
-       674,
-       308,
-       [
-        40,
-        10,
-        5
-       ]
-      ],
-      [
-       675,
-       308,
-       [
-        39,
-        9,
-        5
-       ]
-      ],
-      [
-       676,
-       308,
-       [
-        39,
-        9,
-        5
-       ]
-      ],
-      [
-       687,
-       308,
-       [
-        38,
-        8,
-        5
-       ]
-      ],
-      [
-       689,
-       308,
-       [
-        9,
-        1,
-        0
-       ]
-      ],
-      [
-       673,
+     "boxLaidOnTheEyeBy": {
+      "markedStill": "wb.film.held.26.3.gl.png",
+      "markedStillSha256": "d49348e184f5ff05e707955d6a0f3058023aada06bb27ff608210354951604b1",
+      "markedCopySha256": "9b844b8f678186773a9531a0db2c8843911942316799c53f8e5df0b88c4f233b",
+      "xEnd": 702,
+      "yMid": 317,
+      "picturesRightEyesBallBoxPx": [
+       702,
        309,
-       [
-        42,
-        10,
-        6
-       ]
-      ],
-      [
-       674,
-       309,
-       [
-        42,
-        10,
-        6
-       ]
-      ],
-      [
-       685,
-       309,
-       [
-        40,
-        9,
-        5
-       ]
-      ],
-      [
-       686,
-       309,
-       [
-        24,
-        4,
-        2
-       ]
-      ],
-      [
-       687,
-       309,
-       [
-        35,
-        7,
-        4
-       ]
-      ],
-      [
-       688,
-       309,
-       [
-        20,
-        3,
-        1
-       ]
-      ],
-      [
-       673,
-       310,
-       [
-        42,
-        11,
-        6
-       ]
-      ],
-      [
-       684,
-       310,
-       [
-        35,
-        7,
-        4
-       ]
-      ],
-      [
-       685,
-       310,
-       [
-        26,
-        4,
-        2
-       ]
-      ],
-      [
-       686,
-       310,
-       [
-        24,
-        3,
-        2
-       ]
-      ],
-      [
-       683,
-       311,
-       [
-        36,
-        7,
-        4
-       ]
-      ],
-      [
-       684,
-       311,
-       [
-        32,
-        6,
-        3
-       ]
-      ],
-      [
-       685,
-       311,
-       [
-        27,
-        4,
-        2
-       ]
-      ],
-      [
-       682,
-       312,
-       [
-        39,
-        8,
-        4
-       ]
-      ],
-      [
-       683,
-       312,
-       [
-        34,
-        7,
-        4
-       ]
-      ],
-      [
-       681,
-       313,
-       [
-        41,
-        9,
-        5
-       ]
-      ],
-      [
-       682,
-       313,
-       [
-        37,
-        8,
-        4
-       ]
-      ],
-      [
-       681,
-       314,
-       [
-        43,
-        10,
-        6
-       ]
+       742,
+       325
       ]
-     ],
-     "ofThemJoinedToANearBlackPatchOver60Px": 40,
+     },
+     "inTheFixedBox": {
+      "box": [
+       673,
+       304,
+       690,
+       330
+      ],
+      "nearBlackPx": 0
+     },
+     "ofThemOnTheBallInTheMarkedStill": 0,
+     "nearBlackPx": 0,
+     "nearBlackPxAre": [],
+     "ofThemJoinedToANearBlackPatchOver60Px": 0,
      "drawerAsked": "gl",
      "checkout": {
-      "commit": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8",
+      "commit": "f09537558fc4a9799ea2203cf0bade71c09c86f4",
       "parents": [
-       "165cafa098757cda647e010bc67fd7e0b19f48c9",
-       "f379a9d3adefb7ac8de3a4f6cd142f2caad7d09b"
+       "75eaf0d881e49173de93a9a003b10c55776f139f"
       ],
       "filesThatDifferFromTheCommit": 0
      },
@@ -1147,25 +343,49 @@
       1.25,
       0.898
      ],
-     "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
      "eyeShapesThePageHadSetAtTheStill": {
-      "eyeBlinkLeft": 0.0101,
-      "eyeLookDownLeft": 0.057,
-      "eyeLookOutLeft": 0.4296,
-      "eyeBlinkRight": 0.0101,
-      "eyeLookDownRight": 0.057,
-      "eyeLookInRight": 0.5989
+      "eyeBlinkLeft": 0.0107,
+      "eyeLookDownLeft": 0.0579,
+      "eyeLookOutLeft": 0.0637,
+      "eyeBlinkRight": 0.0107,
+      "eyeLookDownRight": 0.0579,
+      "eyeLookInRight": 0.2081
      },
      "ballsTurnAtTheStillDeg": {
       "eyeball_L": {
-       "downInTheNodesOwnAxes": 2.96,
-       "toHisLeft": 13.75
+       "downInTheNodesOwnAxes": 2.77,
+       "toHisLeft": -4.04
       },
       "eyeball_R": {
-       "downInTheNodesOwnAxes": 2.96,
-       "toHisLeft": 17.97
+       "downInTheNodesOwnAxes": 4.31,
+       "toHisLeft": 10.48
       }
      }
+    }
+   },
+   "onTheFacesPage131f55d0ThisFileRead": {
+    "13.3": {
+     "nearBlackPx": 37,
+     "box": [
+      706,
+      262,
+      736,
+      292
+     ],
+     "stillSha256": "9a5ff76f9285e5a2236090476ed5d3e5e4db5831f31b49d0094da2a21c625780",
+     "checkout": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8"
+    },
+    "26.3": {
+     "nearBlackPx": 57,
+     "box": [
+      673,
+      304,
+      690,
+      330
+     ],
+     "stillSha256": "ad6922b23feaee8c38f3ee29f68854d5c37c0d6f4513d8ab4b86049262506cba",
+     "checkout": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8"
     }
    }
   }

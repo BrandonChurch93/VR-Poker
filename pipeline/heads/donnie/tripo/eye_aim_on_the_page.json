@@ -198,13 +198,12 @@
     "theirMiddleToHisLeftDeg": 0.92
    },
    "onThePage": {
-    "record": "held26.film.png.record.json",
-    "stillSha256": "68c59e9309aac46de421c7e38b00a4d81bf91ebac73a7dcc95a5195504d0c490",
+    "record": "fh26.film.png.record.json",
+    "stillSha256": "46b9c3d93a577e820dd9d2decba509f35fa01498e0fddb2559fd17ff5f93ed73",
     "checkout": {
-     "commit": "45daec19e43c1248c89d875ece80d181dc0604e3",
+     "commit": "f09537558fc4a9799ea2203cf0bade71c09c86f4",
      "parents": [
-      "b09bcdfe52a3adfe6f39c46996284419596c6aed",
-      "dfc68299f851bf0706bd05c4118effb29e336bf3"
+      "75eaf0d881e49173de93a9a003b10c55776f139f"
      ],
      "filesThatDifferFromTheCommit": 0
     },
@@ -228,77 +227,77 @@
      ],
      "fovDeg": 26.3
     },
-    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
     "eyes": {
      "eyeball_L": {
       "ballsMiddleInTheRoomM": [
-       0.82731,
-       1.29314,
-       0.0692
+       0.84184,
+       1.29305,
+       0.07514
       ],
       "hangsOn": "donnie_head",
       "forwardInTheRoom": [
-       -0.63539,
-       -0.05148,
-       0.77047
+       -0.72214,
+       -0.04965,
+       0.68996
       ],
       "lineToTheSeatInTheRoom": [
-       -0.70599,
-       -0.03681,
-       0.70726
+       -0.71464,
+       -0.03654,
+       0.69853
       ],
-      "angleToTheLineToTheSeatDeg": 5.5,
-      "forwardStandsToHisLeftOfTheLineDeg": 5.44,
-      "forwardStandsBelowTheLineDeg": 0.83,
+      "angleToTheLineToTheSeatDeg": 0.99,
+      "forwardStandsToHisLeftOfTheLineDeg": -0.65,
+      "forwardStandsBelowTheLineDeg": 0.75,
       "inTheHeadsFrame": {
-       "forwardToHisLeftDeg": 19.83,
-       "forwardDownDeg": 3.18,
-       "lineToTheSeatToHisLeftDeg": 14.39,
-       "lineToTheSeatDownDeg": 2.34
+       "forwardToHisLeftDeg": 2.04,
+       "forwardDownDeg": 3.01,
+       "lineToTheSeatToHisLeftDeg": 2.69,
+       "lineToTheSeatDownDeg": 2.26
       },
       "theTurnThePageHadSetDeg": {
-       "downInTheNodesOwnAxes": 2.96,
-       "toHisLeft": 13.75
+       "downInTheNodesOwnAxes": 2.77,
+       "toHisLeft": -4.04
       },
       "theFilesOwnForwardAtNoTurn": 6.07,
-      "theHeadsForwardToTheLineToTheSeatDeg": 14.57,
-      "theForwardsLinePassesTheLooksPlaceByMm": 112.2,
-      "seatM": 1.172
+      "theHeadsForwardToTheLineToTheSeatDeg": 3.51,
+      "theForwardsLinePassesTheLooksPlaceByMm": 20.5,
+      "seatM": 1.178
      },
      "eyeball_R": {
       "ballsMiddleInTheRoomM": [
-       0.78319,
-       1.29166,
-       -0.00565
+       0.78426,
+       1.29157,
+       0.01008
       ],
       "hangsOn": "donnie_head",
       "forwardInTheRoom": [
-       -0.71422,
-       -0.02462,
-       0.69948
+       -0.66961,
+       -0.04964,
+       0.74105
       ],
       "lineToTheSeatInTheRoom": [
-       -0.65455,
-       -0.03481,
-       0.75522
+       -0.66159,
+       -0.03507,
+       0.74904
       ],
-      "angleToTheLineToTheSeatDeg": 4.72,
-      "forwardStandsToHisLeftOfTheLineDeg": -4.68,
-      "forwardStandsBelowTheLineDeg": -0.58,
+      "angleToTheLineToTheSeatDeg": 1.06,
+      "forwardStandsToHisLeftOfTheLineDeg": -0.65,
+      "forwardStandsBelowTheLineDeg": 0.84,
       "inTheHeadsFrame": {
-       "forwardToHisLeftDeg": 13.74,
-       "forwardDownDeg": 1.64,
-       "lineToTheSeatToHisLeftDeg": 18.42,
-       "lineToTheSeatDownDeg": 2.22
+       "forwardToHisLeftDeg": 6.24,
+       "forwardDownDeg": 3.01,
+       "lineToTheSeatToHisLeftDeg": 6.89,
+       "lineToTheSeatDownDeg": 2.17
       },
       "theTurnThePageHadSetDeg": {
-       "downInTheNodesOwnAxes": 2.96,
-       "toHisLeft": 17.97
+       "downInTheNodesOwnAxes": 4.31,
+       "toHisLeft": 10.48
       },
       "theFilesOwnForwardAtNoTurn": -4.23,
-      "theHeadsForwardToTheLineToTheSeatDeg": 18.55,
-      "theForwardsLinePassesTheLooksPlaceByMm": 98.4,
-      "seatM": 1.197
+      "theHeadsForwardToTheLineToTheSeatDeg": 7.22,
+      "theForwardsLinePassesTheLooksPlaceByMm": 21.9,
+      "seatM": 1.185
      }
     }
    }

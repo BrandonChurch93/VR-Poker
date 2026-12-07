@@ -6,8 +6,8 @@
    "tool": "pipeline/heads/donnie/tripo/corner_black.py",
    "pose": "you+widestSpeech",
    "still": {
-    "file": "rh.rough.you+widestSpeech.png",
-    "sha256": "01c147ddc66f15de7e196a7d70a602974b44416ef3065bd35c63f7a42d2b6593"
+    "file": "donnie-head.rough.you+widestSpeech.png",
+    "sha256": "713bb0767ffe62ed84a32b525482ca9cea9fca47fb90643101de16318a13059c"
    },
    "draw": "head",
    "rows": [
@@ -24,16 +24,16 @@
     499
    ],
    "boxPx": 943,
-   "blackPx": 392,
-   "ofThemOnTheRows": 38,
+   "blackPx": 575,
+   "ofThemOnTheRows": 41,
    "ofThemElsewhere": {
-    "mouth": 212,
-    "head": 142
+    "mouth": 380,
+    "head": 154
    },
    "theRowsPx": {
     "2918": {
      "px": 10,
-     "blackPx": 8,
+     "blackPx": 10,
      "mm2": 24.28,
      "facesTheCamera": true
     },
@@ -45,12 +45,12 @@
     },
     "2920": {
      "px": 43,
-     "blackPx": 30,
+     "blackPx": 31,
      "mm2": 110.63,
      "facesTheCamera": true
     }
    },
-   "mouthBagPxInTheBox": 220,
+   "mouthBagPxInTheBox": 386,
    "camera": {
     "placeM": [
      0,
@@ -69,20 +69,20 @@
     720
    ],
    "head": {
-    "file": "/tmp/turn/rh.rough.glb",
-    "sha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
-    "bytes": 3417676,
+    "file": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/donnie-head.rough.glb",
+    "sha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+    "bytes": 3530536,
     "timesAsked": 1
    },
    "body": {
     "file": "/tmp/w/j2/public/assets/men/donnie-body.rough.glb",
-    "sha256": "cb459396142f43980be0674c567dbdad37729bbc34ab3d66251ab2691d3e230c",
+    "sha256": "914fca2484bd95906d72820d89e88bf7402a6c302ebf85b89d50e32625153354",
     "is": "the men's own file as the page asks for it"
    },
    "checkout": {
-    "commit": "b3390463016da82fed78ab928ade6c3a2da2fecf",
+    "commit": "f09537558fc4a9799ea2203cf0bade71c09c86f4",
     "parents": [
-     "5d23fbb95aef9d4a614075cbdc03afa38b1cceba"
+     "75eaf0d881e49173de93a9a003b10c55776f139f"
     ],
     "filesThatDifferFromTheCommit": 0
    },

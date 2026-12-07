@@ -7,41 +7,6 @@
   "asked": "--man donnie --json"
  },
  "tiers": {
-  "film": {
-   "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
-   "stillSha256": "db41b7543a7c16ca4efcbfbd8e0ff574f4b77433aa16f7d35025beb47eeaf416",
-   "checkout": "d6f74a66ff8b2c3f1fc624d7dc315ac750acd29b",
-   "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
-   "camera": {
-    "placeM": [
-     0,
-     1.32,
-     0.85
-    ],
-    "aimM": [
-     0.999,
-     1.255,
-     -0.205
-    ],
-    "fovDeg": 6
-   },
-   "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.32,0.85] since 1080; still of view eyes",
-   "ringL": 15.1,
-   "ringLab": [
-    15.1,
-    21.1,
-    15.6
-   ],
-   "ringRgb": [
-    68.6,
-    23.6,
-    16.4
-   ],
-   "pupilL": 0.3,
-   "step": 14.7,
-   "ringPx": 3347,
-   "radiusPx": 56.4
-  },
   "rough": {
    "headSha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
    "stillSha256": "fd5790c39dc24db487f8a0a0e2515345a9d9bbb141a193e5f6a6fc23bf7cdb40",
@@ -99,6 +64,65 @@
     "step": 16.5,
     "ringPx": 2122,
     "radiusPx": 50.7
+   }
+  },
+  "film": {
+   "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "stillSha256": "9bf97ce27c6aeb1c27da7031f522073bb817d1b194c1e31ca9770890b7e342a4",
+   "checkout": "f09537558fc4a9799ea2203cf0bade71c09c86f4",
+   "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+   "camera": {
+    "placeM": [
+     0,
+     1.32,
+     0.85
+    ],
+    "aimM": [
+     0.999,
+     1.255,
+     -0.205
+    ],
+    "fovDeg": 6
+   },
+   "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.32,0.85] since 1080; still of view eyes",
+   "ringL": 15.7,
+   "ringLab": [
+    15.7,
+    20.5,
+    15.8
+   ],
+   "ringRgb": [
+    69.5,
+    25.5,
+    17.4
+   ],
+   "pupilL": 8.9,
+   "step": 6.8,
+   "ringPx": 387,
+   "radiusPx": 53.9,
+   "withABoxLaidOnTheEyeAgainstNoBar": {
+    "why": "the reader's own box for Donnie is fixed in the picture (y 140 to 240, x 145 to 265); when the page stands the head otherwise the iris leaves it and the reader reads a part of the disc",
+    "boxPxY0Y1X0X1": [
+     130,
+     245,
+     200,
+     350
+    ],
+    "ringL": 15.7,
+    "ringLab": [
+     15.7,
+     19.3,
+     14.8
+    ],
+    "ringRgb": [
+     67.8,
+     26.5,
+     18.9
+    ],
+    "pupilL": 0.3,
+    "step": 15.3,
+    "ringPx": 2016,
+    "radiusPx": 47.3
    }
   }
  }
