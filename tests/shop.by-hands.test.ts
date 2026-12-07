@@ -176,12 +176,16 @@ describe("each of the eighteen things, bought, taken in the hand and thrown at V
     ["camera", "hands.throw.vince"],
   ];
   it.each(metWithTheHands)("%s: the shop raises %s", isHeard);
-  // Not met: the hand never holds the glass; the boombox and the extinguisher do not reach him.
-  const notMet: readonly [string, string][] = [
-    ["glass", "hands.drink.vince"],
+  // Met with the table's throw that meets a man's post and the table's side in one piece of its way (its "hit" is
+  // written on the man), on the join b27bceff: the two rows passed under their marks there (MEASURED Dec 7, 2026,
+  // 3:50 PM MT) and the marks are struck, the rows as they were.
+  const metWithTheTable: readonly [string, string][] = [
     ["boombox", "hands.throw.vince"],
     ["extinguisher", "hands.throw.vince"],
   ];
+  it.each(metWithTheTable)("%s: the shop raises %s", isHeard);
+  // Not met: the bought glass thrown at Vince raises no hands.drink.vince.
+  const notMet: readonly [string, string][] = [["glass", "hands.drink.vince"]];
   it.fails.each(notMet)("%s: the shop raises %s: NOT MET (B2793)", isHeard);
 
   it("every one of the eighteen has its row above", () => {
@@ -269,9 +273,11 @@ describe("a held thing worked at Vince: the hand takes it, is led to within a fo
   ];
   // NOT MET today, each for a cause outside the shop's files (named in the row's own words below).
   const notMet: Record<string, string> = {
-    beer: "the table gives a bought beer no drink (src/scenes/table/bought.ts, `fill`: glass and whiskey_bottle alone), so it says no \"spill\"",
     quarters: "nothing says a held thing struck the rail",
   };
+  // The beer stood here ("the table gives a bought beer no drink … so it says no spill") until the table's 56e9a407
+  // (the bought beer made full): the row passed under its mark on the join b9939e9f (MEASURED Dec 7, 2026, 3:49 PM
+  // MT) and is a plain row now, as it was.
   // The glass and the camera stood here ("the hand does not hold a bought glass", "the hand does not hold the camera")
   // until the hands' 64e26756: both rows passed under their marks on the join 0d0d8acf (MEASURED Dec 7, 2026, 3:06 PM
   // MT) and are plain rows now, as they were.
