@@ -10,7 +10,9 @@
 //   Row 2. Neither held thing is dropped in the air. The glass (in the hand at the steps the drawer plays
 //          between `grab` and `back` of the sip's row, stiff in `holds.L` as the table carries it): at the
 //          step it is let go it stands within 5 mm and 1 degree of its place (b707's bar of the hold at a
-//          set-down), and it moves no more than 60 mm and 15 degrees in any drawn step (b1197's bars). The
+//          set-down), and it moves in no drawn step further or through a larger turn than the glass's
+//          fastest step in a sip that runs whole, measured here on the same drawer over the three sips
+//          (b707's bar of a cut glass, B772; a whole sal.action.sip.2 moves it 78.7 mm in one step). The
 //          cigar: its mouth end moves no more than 5 mm in the step it goes back to the mouth, and is within
 //          5 mm of its seat at every step the drawer says it is in the mouth (b1000's bars).
 //   Row 3. The rule of the field (B2108 (4)): written at a start that cuts a sip, kept at every start less
@@ -34,8 +36,8 @@ const built = it.skipIf(!there);
 
 const GLASS_ROWS = glassSteps.performances as Readonly<Record<string, { grab: number; back: number; steps: number }>>;
 const WRIST_MOST_MM = 60;
-const GLASS_MOST_MM = 60;
-const GLASS_MOST_DEG = 15;
+/** Room for the arithmetic of two readings of the same step (mm, degrees). */
+const SAME_STEP = 0.05;
 const SET_DOWN_MOST_MM = 5;
 const SET_DOWN_MOST_DEG = 1;
 const CIGAR_MOST_MM = 5;
@@ -108,6 +110,8 @@ describe("B2105 (3) + B2108: the walk home of Sal's cut sip, every drawn step fr
   let man: BuiltSal | null = null;
   let grabMan: BuiltSal | null = null;
   let reads: PointRead[] | null = null;
+  /** The glass's fastest step in a sip that runs whole: the bar of a cut glass. */
+  const whole = { mm: 0, deg: 0, at: "" };
 
   beforeAll(async () => {
     if (!there) return;
@@ -170,6 +174,41 @@ describe("B2105 (3) + B2108: the walk home of Sal's cut sip, every drawn step fr
     const prevMouth = new THREE.Vector3();
     const seatMouth = new THREE.Vector3();
     const out: PointRead[] = [];
+
+    // The sips run whole, first: the glass's fastest step in them.
+    for (const variant of [0, 1, 2]) {
+      const name = `sal.action.sip.${variant + 1}`;
+      const row = GLASS_ROWS[name]!;
+      const gc = grabOf(name, row.grab);
+      let hasPrev = false;
+      for (let step = 0; step < row.steps; step++) {
+        const tick = 1000 + step * k;
+        world.tick = tick;
+        Object.assign(world.men.Sal as unknown as Record<string, unknown>, { action: "sip", variant, actionSince: 1000, actionUntil: 1000 + row.steps * k, cut: false, cutOf: null, before: null, befores: [], homing: null });
+        const shown = sal.drawAt(world, tick);
+        sal.root.updateMatrixWorld(true);
+        if (shown.now.step > row.grab && shown.now.step < row.back) {
+          sal.body.holds.L.getWorldPosition(holdP);
+          sal.body.holds.L.getWorldQuaternion(holdQ);
+          glassQ.copy(holdQ).multiply(gc.qInv);
+          glassP.copy(holdP).add(rel.copy(restP).sub(gc.p).applyQuaternion(glassQ));
+        } else {
+          glassP.copy(restP);
+          glassQ.copy(restQ);
+        }
+        if (hasPrev) {
+          const mm = glassP.distanceTo(prevGlassP) * 1000;
+          if (mm > whole.mm) {
+            whole.mm = mm;
+            whole.at = `${name} step ${step}`;
+          }
+          whole.deg = Math.max(whole.deg, (prevGlassQ.angleTo(glassQ) * 180) / Math.PI);
+        }
+        prevGlassP.copy(glassP);
+        prevGlassQ.copy(glassQ);
+        hasPrev = true;
+      }
+    }
 
     for (const variant of [0, 1, 2]) {
       const name = `sal.action.sip.${variant + 1}`;
@@ -322,13 +361,14 @@ describe("B2105 (3) + B2108: the walk home of Sal's cut sip, every drawn step fr
       const all = sweep();
       expect(all.length, "cut points drawn").toBe(CUT_POINTS);
       const dropped = all.filter((r) => r.setDownMm > SET_DOWN_MOST_MM || r.setDownDeg > SET_DOWN_MOST_DEG);
-      const fast = all.filter((r) => r.glassMm > GLASS_MOST_MM || r.glassDeg > GLASS_MOST_DEG);
+      expect(whole.mm, "the glass moves in a sip that runs whole").toBeGreaterThan(0);
+      const fast = all.filter((r) => r.glassMm > whole.mm + SAME_STEP || r.glassDeg > whole.deg + SAME_STEP);
       const cigar = all.filter((r) => r.cigarReturnMm > CIGAR_MOST_MM || r.cigarSeatMm > CIGAR_MOST_MM);
       const worstDown = all.reduce((a, b) => (b.setDownMm > a.setDownMm ? b : a));
       const worstGlass = all.reduce((a, b) => (b.glassMm > a.glassMm ? b : a));
       const worstCigar = all.reduce((a, b) => (b.cigarReturnMm > a.cigarReturnMm ? b : a));
       console.log(
-        `MEASURED walk home, held things: glass let go off its place at ${dropped.length} of ${all.length} cut points (worst ${worstDown.setDownMm.toFixed(1)} mm, ${worstDown.label}, ${worstDown.setDownAt} steps after the cut); glass step over ${GLASS_MOST_MM} mm or ${GLASS_MOST_DEG} deg at ${fast.length} (worst ${worstGlass.glassMm.toFixed(1)} mm, ${worstGlass.label}, at ${worstGlass.glassAt}); cigar over ${CIGAR_MOST_MM} mm at ${cigar.length} (worst return ${worstCigar.cigarReturnMm.toFixed(1)} mm, ${worstCigar.label}, at ${worstCigar.cigarReturnAt})`,
+        `MEASURED walk home, held things: glass let go off its place at ${dropped.length} of ${all.length} cut points (worst ${worstDown.setDownMm.toFixed(1)} mm, ${worstDown.label}, ${worstDown.setDownAt} steps after the cut); glass step over a whole sip's fastest (${whole.mm.toFixed(1)} mm at ${whole.at}, ${whole.deg.toFixed(1)} deg) at ${fast.length} (worst ${worstGlass.glassMm.toFixed(1)} mm, ${worstGlass.label}, at ${worstGlass.glassAt}); cigar over ${CIGAR_MOST_MM} mm at ${cigar.length} (worst return ${worstCigar.cigarReturnMm.toFixed(1)} mm, ${worstCigar.label}, at ${worstCigar.cigarReturnAt})`,
       );
       const bad = all.filter((r) => dropped.includes(r) || fast.includes(r) || cigar.includes(r));
       const lines = bad
