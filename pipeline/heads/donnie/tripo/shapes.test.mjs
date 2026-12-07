@@ -1035,3 +1035,38 @@ describe("Donnie's eyes at rest on the file: neither eye stands further open tha
     });
   }
 });
+
+/**
+ * B2150 (4), rows first. (a) Each ball's painted disc against his painted disc: the middle of the pupil's points with no aim laid,
+ * seen from the front, against his disc's middle by its edge (eyes_from_his.py read it on his picture; it stands in this folder's
+ * donnie-head.<tier>.json), no more than 0.5 mm apart. disc_against_his.py reads it on the file and writes beside it, against no bar,
+ * how far each ball's forward lies from the head's forward and how far the two forwards lie apart (the page turns each ball from the
+ * head's forward, so that angle is how far the two eyes' lines part under any look). (b) On the page's own stills with the look held on
+ * the player, from the seat, 13.3 and 26.3 handed to setCamera: the near-black px (R + G + B under 60) in the box at the nose corner of
+ * the picture's right eye, 0 (nose_corner_dark_px.py; the named pair reads 4 at 13.3). (c) is the opening's row above. Neither row says
+ * how an eye looks.
+ */
+describe("Donnie's eyes: each painted disc on his painted disc, and no near-black px at the nose corner with the look held on the player (B2150 (4))", () => {
+  const discs = existsSync(`${DIR}/disc_against_his_on_the_file.json`) ? JSON.parse(readFileSync(`${DIR}/disc_against_his_on_the_file.json`, "utf8")) : { heads: {} };
+  const corner = existsSync(`${DIR}/nose_corner_near_black_px_on_the_page.json`) ? JSON.parse(readFileSync(`${DIR}/nose_corner_near_black_px_on_the_page.json`, "utf8")) : { heads: {} };
+  for (const tier of ["rough", "film"]) {
+    const own = () => createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+    it(`${tier}: (a) each disc's middle is no more than 0.5 mm from his painted disc's middle, seen from the front, with no aim laid`, () => {
+      const hit = Object.values(discs.heads).find((h) => h.sha256 === own());
+      expect(hit, `no reading of this ${tier} head file (sha256 ${own().slice(0, 8)}) in disc_against_his_on_the_file.json`).toBeTruthy();
+      const L = hit.eyes.eyeball_L, R = hit.eyes.eyeball_R;
+      console.log(`donnie tripo head, ${tier}, sha256 ${own().slice(0, 8)}, no aim laid: eyeball_L's disc ${L.apartFromHisMm} mm from his painted disc's middle, eyeball_R's ${R.apartFromHisMm} mm (bar ${discs.barMm}); forwards from the head's forward ${L.forwardFromTheHeadsForwardDeg} and ${R.forwardFromTheHeadsForwardDeg} degrees, the two forwards ${hit.theTwoForwardsApartDeg} degrees apart (no bar)`);
+      expect(L.apartFromHisMm).toBeLessThanOrEqual(discs.barMm);
+      expect(R.apartFromHisMm).toBeLessThanOrEqual(discs.barMm);
+    });
+    for (const fov of ["13.3", "26.3"]) {
+      it(`${tier}: (b) held on the player from the seat, ${fov} handed to setCamera: near-black px in the nose corner's box 0`, () => {
+        const hit = Object.values(corner.heads).find((h) => h.sha256 === own());
+        expect(hit && hit.stills[fov], `no still of this ${tier} head file (sha256 ${own().slice(0, 8)}) at ${fov} in nose_corner_near_black_px_on_the_page.json`).toBeTruthy();
+        const s = hit.stills[fov];
+        console.log(`donnie tripo head, ${tier}, sha256 ${own().slice(0, 8)}, held on the player, ${fov}: ${s.nearBlackPx} near-black px in the box ${s.box} (drawer asked: ${s.drawerAsked}); they are ${JSON.stringify(s.nearBlackPxAre)}`);
+        expect(s.nearBlackPx).toBe(0);
+      });
+    }
+  }
+});

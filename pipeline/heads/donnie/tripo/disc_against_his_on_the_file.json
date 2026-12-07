@@ -1,0 +1,145 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/disc_against_his.py",
+ "barMm": 0.5,
+ "whoseBar": "the lead's, B2150 (4) (a)",
+ "hisPaintedDiscsMiddleByItsEdgeFromTheFrontMm": {
+  "eyeball_L": [
+   45.28,
+   1.48
+  ],
+  "eyeball_R": [
+   -45.84,
+   0.63
+  ]
+ },
+ "hisFrom": {
+  "file": "donnie-head.film.json",
+  "block": "eyesFromHis",
+  "tool": "eyes_from_his.py"
+ },
+ "unit": "mm in the head's frame, degrees",
+ "heads": {
+  "named.rough": {
+   "sha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+   "file": "donnie-head.rough.glb",
+   "eyes": {
+    "eyeball_L": {
+     "ballsMiddleMm": [
+      42.79,
+      1.57,
+      -19.08
+     ],
+     "discsMiddleMm": [
+      45.41,
+      1.47,
+      5.43
+     ],
+     "hisPaintedDiscsMiddleMm": [
+      45.28,
+      1.48
+     ],
+     "apartFromHisMm": 0.13,
+     "towardTheNoseOfHisMm": -0.13,
+     "upOfHisMm": -0.01,
+     "forwardFromTheHeadsForwardDeg": 6.1,
+     "forwardToHisLeftDeg": 6.09,
+     "forwardDownDeg": 0.23,
+     "ballsRadiusLeastMiddleMostMm": [
+      23.5,
+      23.64,
+      25.1
+     ]
+    },
+    "eyeball_R": {
+     "ballsMiddleMm": [
+      -44.09,
+      0.09,
+      -19.32
+     ],
+     "discsMiddleMm": [
+      -45.92,
+      0.66,
+      5.26
+     ],
+     "hisPaintedDiscsMiddleMm": [
+      -45.84,
+      0.63
+     ],
+     "apartFromHisMm": 0.08,
+     "towardTheNoseOfHisMm": -0.08,
+     "upOfHisMm": 0.03,
+     "forwardFromTheHeadsForwardDeg": 4.45,
+     "forwardToHisLeftDeg": -4.25,
+     "forwardDownDeg": -1.32,
+     "ballsRadiusLeastMiddleMostMm": [
+      23.5,
+      23.64,
+      25.1
+     ]
+    }
+   },
+   "theTwoForwardsApartDeg": 10.46
+  },
+  "named.film": {
+   "sha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "file": "donnie-head.film.glb",
+   "eyes": {
+    "eyeball_L": {
+     "ballsMiddleMm": [
+      42.79,
+      1.57,
+      -19.08
+     ],
+     "discsMiddleMm": [
+      45.41,
+      1.47,
+      5.6
+     ],
+     "hisPaintedDiscsMiddleMm": [
+      45.28,
+      1.48
+     ],
+     "apartFromHisMm": 0.13,
+     "towardTheNoseOfHisMm": -0.13,
+     "upOfHisMm": -0.01,
+     "forwardFromTheHeadsForwardDeg": 6.07,
+     "forwardToHisLeftDeg": 6.07,
+     "forwardDownDeg": 0.23,
+     "ballsRadiusLeastMiddleMostMm": [
+      23.5,
+      23.752,
+      25.1
+     ]
+    },
+    "eyeball_R": {
+     "ballsMiddleMm": [
+      -44.09,
+      0.09,
+      -19.32
+     ],
+     "discsMiddleMm": [
+      -45.92,
+      0.66,
+      5.42
+     ],
+     "hisPaintedDiscsMiddleMm": [
+      -45.84,
+      0.63
+     ],
+     "apartFromHisMm": 0.09,
+     "towardTheNoseOfHisMm": -0.08,
+     "upOfHisMm": 0.03,
+     "forwardFromTheHeadsForwardDeg": 4.43,
+     "forwardToHisLeftDeg": -4.23,
+     "forwardDownDeg": -1.31,
+     "ballsRadiusLeastMiddleMostMm": [
+      23.5,
+      23.615,
+      25.1
+     ]
+    }
+   },
+   "theTwoForwardsApartDeg": 10.41
+  }
+ }
+}
