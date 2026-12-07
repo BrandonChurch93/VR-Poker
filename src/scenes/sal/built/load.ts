@@ -1,7 +1,7 @@
 // LOADS THE BUILT SAL: the body's file, the head's file and the face files of his lines. Browser only
 // (GLTFLoader fetches). It throws when anything is missing; built/index.ts catches that and draws the stand-in.
 import * as THREE from "three";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { loadGlb } from "../../../core/prefetch";
 import type { ShowcaseConfig, Tier } from "../../../core/config";
 import { headFile, headSetOf, loadHead } from "../../../faces/head";
 import { loadFaceIndex, loadPerformances } from "../../../faces/store";
@@ -26,7 +26,7 @@ export interface LoadOptions {
 
 export const loadBuiltSal = async (o: LoadOptions): Promise<BuiltSal> => {
   // The rough tier loads the rough files; preview and film the film files (the face player's own rule, headSetOf).
-  const [head, gltf] = await Promise.all([loadHead({ man: "Sal", tier: o.tier, url: o.files.head }), new GLTFLoader().loadAsync(headFile(o.files.body, o.tier))]);
+  const [head, gltf] = await Promise.all([loadHead({ man: "Sal", tier: o.tier, url: o.files.head }), loadGlb(headFile(o.files.body, o.tier))]);
   let lines;
   if (o.facesUrl) {
     const index = await loadFaceIndex(o.facesUrl);

@@ -239,6 +239,28 @@ export class Sampler {
     return this.sum;
   }
 
+  /** Pre-compiles scene shaders into the linear sample target and grading quad ahead of the first frame (B2523 (2)). */
+  async compileAsync(scene: THREE.Scene, camera: THREE.PerspectiveCamera, msaaSamples = 0): Promise<void> {
+    const { renderer } = this;
+    const sampleTarget = this.sampleTarget(msaaSamples);
+    const keepTarget = renderer.getRenderTarget();
+    const keepTone = renderer.toneMapping;
+    renderer.toneMapping = THREE.NoToneMapping;
+    camera.aspect = this.width / Math.max(1, this.height);
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld(true);
+    try {
+      renderer.setRenderTarget(sampleTarget);
+      await renderer.compileAsync(scene, camera);
+      renderer.setRenderTarget(null);
+      this.quad.material = this.gradeMaterial;
+      await renderer.compileAsync(this.quadScene, this.quadCamera);
+    } finally {
+      renderer.setRenderTarget(keepTarget);
+      renderer.toneMapping = keepTone;
+    }
+  }
+
   /** Draws one frame to the canvas. Leaves the camera as it found it. */
   render(o: FrameOptions) {
     const { renderer } = this;

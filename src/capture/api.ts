@@ -86,6 +86,12 @@ export interface StageOptions {
   beforeBuild?: () => Promise<unknown>;
   /** When true (e.g. ?stats=1 or ?mode=probe), keeps drawing every animation frame before Sit down. Otherwise a live night draws frozen tick 0 once and again only on resize or a picture-changing update (B2353 (2)). */
   continuousIdle?: boolean;
+  /** B2523 (2): defaults to false on live play (true in capture/tests) so synchronous shader info-log checks do not stall live startup. */
+  checkShaderErrors?: boolean;
+  /** B2523 (2): defaults to true on live play so scene programs pre-compile asynchronously during the load screen. */
+  compileAhead?: boolean;
+  /** B2523 (3): defaults to false so live animation-loop frames omit the 1 px gl.readPixels sync stall; capture and still() always keep it. */
+  syncLiveFrames?: boolean;
 }
 
 const note = (text: string) => console.warn(`VR Poker: ${text}`);
@@ -159,6 +165,8 @@ export const createStage = (o: StageOptions) => {
   const gl = o.canvas.getContext("webgl2", { antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: "high-performance" });
   if (!gl) throw new Error("no-webgl2");
   const renderer = new THREE.WebGLRenderer({ canvas: o.canvas, context: gl });
+  // B2523 (2): turn off synchronous shader error checks on the live page's path; capture mode and tests keep it on.
+  renderer.debug.checkShaderErrors = o.checkShaderErrors ?? o.mode !== "live";
   renderer.setPixelRatio(1);
   renderer.setSize(o.width, o.height, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -198,6 +206,8 @@ export const createStage = (o: StageOptions) => {
   let seated = o.mode !== "live";
   /** True once the frozen tick-0 view has been drawn on a live night; cleared on resize or any picture-changing update (B2353 (2)). */
   let idleDrawn = false;
+  /** True while async shader pre-compilation is running so the live loop does not draw concurrently (B2523 (2)). */
+  let compiling = false;
   const markIdleDirty = () => {
     idleDrawn = false;
   };
@@ -300,6 +310,22 @@ export const createStage = (o: StageOptions) => {
     const now = games.current() ?? built;
     gameScene = now.scene;
     gameMen = now.men;
+    // B2523 (2): on the live page's path, compile scene programs ahead during the load screen with compileAsync.
+    if ((o.compileAhead ?? o.mode === "live") && night) {
+      const world = night.engine.world;
+      const g = now.scene;
+      g.aim(null, world, width / height);
+      g.draw(world, { tick: world.tick, shutter: 0, next: null, frame: -1, seed: world.seed, tier, diagnostic, captions, wristsBefore: night.wristsBefore() });
+      const unpaint = g.paint(diagnostic);
+      sampler.setSize(width, height);
+      compiling = true;
+      try {
+        await sampler.compileAsync(g.scene, g.camera, tier === "rough" ? config.tiers.rough.samples : 0);
+      } finally {
+        compiling = false;
+        unpaint();
+      }
+    }
     return now.scene;
   };
   // The grade's numbers come from the one place every folder reads them (src/world, kit/REQUESTS.md row 5).
@@ -307,15 +333,16 @@ export const createStage = (o: StageOptions) => {
     const g = gradeNumbers();
     return { exposure: g.exposure, gain: g.gain, lift: g.lift, saturation: g.saturation, toneCurve: diagnostic === "linear" ? "none" : g.toneCurve };
   };
-  const count = (samples: number) => {
+  const count = (samples: number, sync = true) => {
     // Reading one pixel back makes the call wait until the frame is really drawn.
-    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+    // B2523 (3): omitted on live animation-loop frames alone; capture frames and still() keep it.
+    if (sync) gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
     const r = renderer.info.render;
     last = { calls: r.calls, triangles: r.triangles, points: r.points, lines: r.lines, samples, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, programs: renderer.info.programs?.length ?? 0 };
   };
 
   /** Draws one frame of the game: every system's draw() for every sample, each at its place in the open shutter. */
-  const drawGame = (game: { world: World; sceneTick: number; next: World | null; frame: number; wristsBefore?: readonly WristsAt[] }, viewName: string | null) => {
+  const drawGame = (game: { world: World; sceneTick: number; next: World | null; frame: number; wristsBefore?: readonly WristsAt[] }, viewName: string | null, sync = true) => {
     const g = gameScene;
     if (!g) throw new Error("The game's scene is not built yet: wait for vrPoker.ready.");
     const world = game.world;
@@ -359,7 +386,7 @@ export const createStage = (o: StageOptions) => {
     plateBoxesDrawn = plateBoxesIn(g.scene, g.camera, width, height);
     // Each seen head's jaw as the mesh this frame was drawn with holds it (info().mouths; B1856 (4)).
     mouthsDrawn = mouthsIn(g.scene);
-    count(samples);
+    count(samples, sync);
   };
 
   /**
@@ -382,7 +409,7 @@ export const createStage = (o: StageOptions) => {
   };
 
   /** Draws one frame: the men at the whole tick, everything else spread over the open shutter. */
-  const draw = (tick: number, viewName: string | null) => {
+  const draw = (tick: number, viewName: string | null, sync = true) => {
     const game = gameAt(tick);
     if (game) {
       // A capture's frame has a number; a live or autopilot frame has -1 (src/core/world.ts, FrameInfo).
@@ -390,7 +417,7 @@ export const createStage = (o: StageOptions) => {
       const next = worldTake && Math.floor(tick) + 1 <= worldTake.ticks ? worldAt(worldTake, Math.floor(tick) + 1) : null;
       // The wrists of the ticks before this one, for the hands' drawing: read from the take, or kept by the night as it steps.
       const wristsBefore = worldTake ? wristsBeforeAt(worldTake, Math.floor(tick)) : night?.wristsBefore();
-      drawGame({ ...game, next, frame, wristsBefore }, viewName);
+      drawGame({ ...game, next, frame, wristsBefore }, viewName, sync);
       return;
     }
     const s = stage;
@@ -430,7 +457,7 @@ export const createStage = (o: StageOptions) => {
       // The shutter: hands, loose things, smoke, the fan and the light move within the frame. The men do not.
       beforeSample: samples > 1 ? ({ shutter }) => s.applyMoving(useSeed, source, tick + shutter * open) : undefined,
     });
-    count(samples);
+    count(samples, sync);
   };
 
   const currentTick = () => (take || worldTake ? tickOfFrame(clock, frameIndex) : night ? night.engine.world.tick : sim.tick);
@@ -448,7 +475,7 @@ export const createStage = (o: StageOptions) => {
       const loop = (ms: number, xrFrame?: unknown) => {
         // M45: while the WebGL context is lost the night holds. No tick is stepped, nothing is drawn, and the
         // frame is not handed to the session; the time that passes is not caught up at the restore.
-        if (contextHold.lost()) {
+        if (contextHold.lost() || compiling) {
           before = null;
           return;
         }
@@ -492,7 +519,7 @@ export const createStage = (o: StageOptions) => {
           // The night is over, or the player left the table: the session ends, and with it the player stands up.
           if (night.engine.world.ui.screen === "over") void session.end();
         } else {
-          draw(currentTick(), view === "eyes" ? null : view);
+          draw(currentTick(), view === "eyes" ? null : view, Boolean(o.syncLiveFrames));
           if (frozenIdle) idleDrawn = true;
         }
         o.onDrawn?.(gameAt(currentTick())?.world ?? null, ms);
