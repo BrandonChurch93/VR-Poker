@@ -439,7 +439,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     upper.quaternion.copy(_rParent.invert()).multiply(_rQ).multiply(_rNow);
     upper.updateWorldMatrix(false, true);
   };
-  const liftBlendClearance = (onlySide?: "L" | "R", salStacksTopY = 0, restRightWeight = 0): void => {
+  const liftBlendClearance = (onlySide?: "L" | "R", salStacksTopY = 0, restRightWeight = 0, stackShare = 1): void => {
     root.updateMatrixWorld(true);
     for (const { side, arm, probes, tips } of blendArms) {
       if (!arm || (onlySide && side !== onlySide)) continue;
@@ -461,7 +461,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
             const dz = z < -0.46 ? -0.46 - z : z > -0.12 ? z - -0.12 : 0;
             const edgeDist = Math.hypot(dx, dz);
             if (edgeDist < 0.1) {
-              stackW = 1 - smoothstep01(edgeDist / 0.1);
+              stackW = (1 - smoothstep01(edgeDist / 0.1)) * stackShare;
               const stackTop = top + (salStacksTopY - top) * stackW;
               if (stackTop > top) top = stackTop;
             }
@@ -1270,6 +1270,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // Pure function of `(world.men.Sal, tick)`: changes only on puppet steps, zero cross-frame state.
     const blendChain: { pose: Now; weight: number }[] = [];
     let blendBase: Now | null = null;
+    let blendBaseAction: string | null = null;
     let cigarGlide: { hand: "L" | "R"; mat: THREE.Matrix4; weight: number } | null = null;
     if (carryingCutSip && cutSipCigarReturn > 0 && cutSipCigarReturn < 1 && own && want !== "head" && inHandNow) {
       cigarGlide = { hand: want, mat: inHandNow, weight: cutSipCigarReturn };
@@ -1317,6 +1318,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
             carryWeight *= 1 - weight;
             blendChain.push({ pose: curNow, weight });
             blendBase = prev;
+            blendBaseAction = history[hi]!.action;
             if (!cigarGlide && own && want === "head") {
               const prevHand = cigarWanted(prev);
               if (prevHand !== "head" && cigar[prev.name]) {
@@ -1342,6 +1344,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           }
           blendChain.length = 0;
           blendBase = cutSipEase.backPose;
+          blendBaseAction = null;
           let sum = 1 - wh;
           for (let i = 0; i < poses.length; i++) {
             let share = wh * weights[i]!;
@@ -1418,7 +1421,20 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         for (const arm of reachArms) reachWrist(arm, arm.at);
       }
       const blendRestW = now.name.includes(".idle-at-the-table.") ? (blendChain[0]?.weight ?? 1) : restRightNow;
-      liftBlendClearance(undefined, salStacksTopY, blendRestW);
+      // His money is cleared as far as the poses that clear it share the mix. A pose in which his hand was at
+      // his money (the guard off, as that pose was drawn) keeps its own share out, so the guard comes on with
+      // the mix and not in one step (after "pull in the pot" it stood on in full at a share of 0.022).
+      let stackShare = 1;
+      if (
+        !touchesMoney &&
+        (blendBaseAction === "push a bet" || blendBaseAction === "pull in the pot" || blendBaseAction === "lose") &&
+        restRightWeightAt(blendBase.name, blendBase.step) <= 0
+      ) {
+        let baseShare = 1;
+        for (const seg of blendChain) baseShare *= 1 - seg.weight;
+        stackShare = 1 - baseShare;
+      }
+      liftBlendClearance(undefined, salStacksTopY, blendRestW, stackShare);
     } else {
       pose(now.name, now.step);
       if (salStacksTopY > 0) {
