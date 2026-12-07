@@ -29,8 +29,9 @@ import { makeSipRig, SIP_LIPS_WINDOWS } from "./sip";
 import { makeHeadFit } from "./headfit";
 import { plainName } from "./wear";
 import { makeWristGuard } from "./wrist";
+import { faceRowWorld, withBodyBreath } from "../../men/facerow";
 import { laidOverOf, makeLaughOver, noteLaid, type LaughOverBody } from "../../men/laughover";
-import { onHoldsWay, shouldersYawAt, withShouldersHeld } from "../../men/lookhold";
+import { cardOnWay, onHoldsWay, shouldersYawAt, sinceBodyStep, withShouldersHeld } from "../../men/lookhold";
 import { ACT_OF_LINE } from "./played";
 
 /**
@@ -1010,16 +1011,20 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     const faceShift = safeTick > MAX_FACE_TICK ? Math.floor(safeTick / MAX_FACE_TICK) * MAX_FACE_TICK : 0;
     const faceTick = Math.max(0, safeTick - faceShift);
     const safeWorld = sanitizeWorld(world);
-    const faceWorld: FaceWorld =
+    // His face's row (src/scenes/men/facerow.ts; the lead's B2279 (2)): taken up on the tick his step first reads
+    // it, up to 3 ticks before his body's puppet step. `safeWorld` stays his body's; only the face player reads this.
+    const rowWorld = faceRowWorld(safeWorld, "Sal");
+    const shifted = (w: Readonly<FaceWorld>): FaceWorld =>
       faceShift === 0
-        ? safeWorld
+        ? w
         : {
-            ...safeWorld,
+            ...w,
             men: {
-              ...safeWorld.men,
-              Sal: shiftManTicks(safeWorld.men.Sal, faceShift),
+              ...w.men,
+              Sal: shiftManTicks(w.men.Sal, faceShift),
             },
           };
+    const faceWorld: FaceWorld = shifted(rowWorld);
     const s = safeWorld.men.Sal;
     const order: string[] = [];
     const play = o.play;
@@ -1318,13 +1323,13 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       const told = faceBodyOf(s, safeTick, safeWorld.seed, SAL, c, man.stepped);
       const puff = Math.max(told.puff, builtPuffAt(now));
       const seat: Seat = { eyes: [_v.x, _v.y, _v.z], forward: [forward.x, forward.y, forward.z], up: [up.x, up.y, up.z] };
-      face = faceAt({
-        man: "Sal",
-        world: faceWorld,
+      const faceInput = (w: Readonly<FaceWorld>, row: Readonly<FaceWorld>) => ({
+        man: "Sal" as const,
+        world: w,
         tick: faceTick,
         config: c,
-        performance: options.lines?.get(s.lineId) ?? null,
-        lastPerformance: options.lines?.get(s.lastLineId) ?? null,
+        performance: options.lines?.get(row.men.Sal.lineId) ?? null,
+        lastPerformance: options.lines?.get(row.men.Sal.lastLineId) ?? null,
         seat,
         body: {
           puff,
@@ -1335,6 +1340,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         stepped: man.stepped,
         head: head.numbers,
       });
+      face = faceAt({ ...faceInput(faceWorld, rowWorld) });
+      // On the ticks his face's row is ahead of his body's, the breath (it lifts his chest) stays his body's row's.
+      if (rowWorld !== safeWorld) face = withBodyBreath(face, faceAt({ ...faceInput(shifted(safeWorld), safeWorld) }));
       // Sal sits at the head of the table, so 3D straight-line gaze sweeps between Vince and Donnie pass
       // close to z = 0 where atan2(x, z) peaks (> 0.35 rad/step) near yaw = 0 while moving slowly near
       // +/-headMaxDegrees.yaw. This stateless odd cubic bijection preserves 0 and +/-M exactly, keeps
@@ -1363,6 +1371,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       // B1694 (2): while the sip's hold is on its way (its first step to the step before `grab`) a look does
       // not begin to turn his shoulders: they stay where the look had them on the sip's first tick, and the
       // eyes carry what they do not turn (src/scenes/men/lookhold.ts). The head is not touched.
+      let heldForSip = false;
       if (!play && now === rawNow && rawNow.as === "PLAYS" && s.action === "sip") {
         const wayRow = clips.get(rawNow.name)?.steps === SIP_GLASS_WINDOWS[rawNow.name]?.steps ? SIP_GLASS_WINDOWS[rawNow.name] : undefined;
         if (onHoldsWay(rawNow.step, wayRow)) {
@@ -1373,7 +1382,17 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           const top = _b.set(0, 1, 0).applyQuaternion(_man);
           const atRest: Seat = { eyes: seatedHead("Sal", c), forward: [ahead.x, ahead.y, ahead.z], up: [top.x, top.y, top.z] };
           face = withShouldersHeld(face, shouldersYawAt(faceWorld, "Sal", first, c, atRest, head.numbers), head.numbers, c);
+          heldForSip = true;
         }
+      }
+      // A card of his on its way between row and hand (the table's `stepFanWays`: the way stands on the tick his
+      // body steps and goes on the others): between two steps of his body the look does not turn his shoulders,
+      // they stand where the look had them on his body's last step, so his hold goes on his body's steps alone.
+      // Not under the sip's own hold above, which has them stand already
+      // (src/scenes/men/lookhold.ts; tests/table.fansteps: no way goes on while his hold steps).
+      if (!play && !heldForSip) {
+        const gone = sinceBodyStep(safeTick, s.actionSince, k);
+        if (gone > 0 && cardOnWay(safeWorld, "Sal")) face = withShouldersHeld(face, shouldersYawAt(faceWorld, "Sal", Math.max(0, faceTick - gone), c, seat, head.numbers), head.numbers, c);
       }
     }
     face = sanitizeFace(face);

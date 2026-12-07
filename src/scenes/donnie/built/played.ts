@@ -3,6 +3,7 @@
 import type { ManState } from "../../../core/world";
 import { ACTIONS, LOOK_ACTIONS, LOOK_VARIANTS } from "../../sal/puppet/actions";
 import { clipStepsOf, drawnAt, enteredAt, type Book, type Drawn } from "../../men/drawn";
+import { laughOnBeats } from "../../men/laughs";
 import { PUSH_STEPS } from "../../men/pushsteps";
 import type { SipRow } from "../../men/sip";
 import table from "./seconds.json";
@@ -109,7 +110,9 @@ export const actFor = (
   const line = s.lineId ?? s.lastLineId ?? null;
   if (line === null || ACT_OF_LINE[line] !== s.action) return null;
   const late = s.actionSince - s.lineSince;
-  if (late < 0 || late >= 2 * k) return null;
+  // A laugh led by the row's beats begins on the row's first beat, not with the line: it is the row's own all the same (B2298 (4)).
+  const onBeats = s.action === "laugh" && laughOnBeats(line, s.lineSince, s.actionSince, k);
+  if (!onBeats && (late < 0 || late >= 2 * k)) return null;
   const name = `donnie.act.${line}.1`;
   return names.has(name) ? name : null;
 };
