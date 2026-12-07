@@ -5,6 +5,9 @@
 // The five leads of his rows are played here, the right wrist led from where the scripted hands rest it to a place
 // given from the man's eyes and back: a slap and a fist at Vince's cheek, a pat on Donnie's shoulder, a hand on
 // Sal's crown and on Donnie's crown.
+// (Since the head's ball stands at world.men.<man>.head, the lead's B2867, the two leads to a crown are given from
+// that place and no longer from the layout's eyes, which lie 0.12 to 0.17 m under it: MEASURED, aimed from the eyes
+// they met the face's side of the ball, Sal face 25, head 29, hair 0 and Donnie face 81. The bar is as it was.)
 //
 // HELD HERE: on every tick the hand is held back within reach of a man, world.hands.more.right.blockedBy is a row
 // with that man, a part of the seven, the wrist's speed in metres a second and "fist" or "open"; on every tick it
@@ -31,7 +34,7 @@ interface Row {
   tick: number;
   by: HeldBackBy;
 }
-const led = (man: Man, off: Vec3, ticks: number, hold: number, fist: boolean) => {
+const led = (man: Man, off: Vec3, ticks: number, hold: number, fist: boolean, fromHead = false) => {
   const night = startNight({ preset: "night.later", seed: 1987 });
   const world = night.engine.world;
   const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
@@ -61,7 +64,10 @@ const led = (man: Man, off: Vec3, ticks: number, hold: number, fist: boolean) =>
   night.setSource(source);
   night.engine.step(30);
   const eyes = tablePort.layout(world).menEyes[man];
-  to = [eyes[0] + off[0], eyes[1] + off[1], eyes[2] + off[2]];
+  // a lead to his crown is given from the middle of his head as his own row has it (world.men.<man>.head: the
+  // head's ball stands there, the lead's B2867); the others from the layout's eyes, as the shop's rows give them
+  const base = fromHead ? (world.men[man].head ?? eyes) : eyes;
+  to = [base[0] + off[0], base[1] + off[1], base[2] + off[2]];
   from = n;
   const rows: Row[] = [];
   let heldBack = 0;
@@ -82,12 +88,12 @@ const led = (man: Man, off: Vec3, ticks: number, hold: number, fist: boolean) =>
   return { rows, heldBack, unsaid, saidFree, leadSpeed };
 };
 
-const LEADS: Array<{ name: string; man: Man; off: Vec3; ticks: number; hold: number; fist: boolean; parts: string[] }> = [
+const LEADS: Array<{ name: string; man: Man; off: Vec3; ticks: number; hold: number; fist: boolean; parts: string[]; fromHead?: boolean }> = [
   { name: "a slap on Vince's cheek", man: "Vince", off: [0.06, -0.04, 0], ticks: 8, hold: 2, fist: false, parts: ["face"] },
   { name: "a fist at Vince's face", man: "Vince", off: [0.06, -0.04, 0], ticks: 8, hold: 2, fist: true, parts: ["face"] },
   { name: "a pat on Donnie's shoulder", man: "Donnie", off: [-0.02, -0.28, 0.14], ticks: 40, hold: 30, fist: false, parts: ["shoulder"] },
-  { name: "a hand on Sal's crown", man: "Sal", off: [0, 0.1, 0.02], ticks: 50, hold: 40, fist: false, parts: ["hair"] },
-  { name: "a hand on Donnie's crown", man: "Donnie", off: [-0.02, 0.1, 0], ticks: 40, hold: 60, fist: false, parts: ["hair"] },
+  { name: "a hand on Sal's crown", man: "Sal", off: [0, 0.1, 0.02], ticks: 50, hold: 40, fist: false, parts: ["hair"], fromHead: true },
+  { name: "a hand on Donnie's crown", man: "Donnie", off: [-0.02, 0.1, 0], ticks: 40, hold: 60, fist: false, parts: ["hair"], fromHead: true },
 ];
 
 describe("a hand held back by a man says by whom", () => {
@@ -95,7 +101,7 @@ describe("a hand held back by a man says by whom", () => {
     const read = await readTheList();
     console.log(`[held-back-by] list read: ${read.said.split("\n")[0]}`);
     for (const l of LEADS) {
-      const got = led(l.man, l.off, l.ticks, l.hold, l.fist);
+      const got = led(l.man, l.off, l.ticks, l.hold, l.fist, l.fromHead === true);
       const count = (key: (r: Row) => string) => {
         const c: Record<string, number> = {};
         for (const r of got.rows) c[key(r)] = (c[key(r)] ?? 0) + 1;
