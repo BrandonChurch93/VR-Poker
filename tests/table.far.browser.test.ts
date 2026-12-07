@@ -137,16 +137,22 @@ describe("the rough heads and the lamp's pass in the drawn game (B1067 (2))", ()
   }, 180000);
 });
 
-// The lead's rulings B1765 (2) and B1943 (2), Dec 6, 2026: the heads stay out of the lamp's pass on rough, and
-// what that loses is pinned here so that it cannot grow unseen. hand.whole from the seat at 1280 by 720, the
-// heads in the pass against out in one page; frames 920 and 980 the same bytes on every tree read. The pixels
-// that differ at 930, 940, 950, 960, 970 and 2280, and the largest steps of 255, MEASURED:
-//   a06ad906 and main's tip aa7af350: 106, 131, 398, 678, 505, 12 px; steps 6, 7, 12, 13, 18, 11.
-//   83d52402 (batch (a)):             106, 132, 409, 678, 504, 12 px; steps 7, 8, 12, 14, 19, 11.
-//   81685149 (the scratch after (a)): 0 px at all six (Sal's own head's shadow is not seen at these frames there).
-// The bounds are the largest of these (678 px, 19 of 255, the lead's word B1943 (2)); they go upward only with
-// the lead's word.
-const LOSS = { take: "hand.whole", same: [920, 980], differ: [930, 940, 950, 960, 970, 2280], mostPx: 678, mostStep: 19 };
+// The lead's rulings B1765 (2), B1969 and B2032 (1) to (3), Dec 6, 2026: the heads stay out of the lamp's pass
+// on rough, and that this loses nothing seen is pinned here. hand.whole from the seat at 1280 by 720, the heads
+// in the pass against out in one page. MEASURED on 81685149 (the join's scratch after batch (a)): every tenth
+// frame 0 to 3420, 343 of 343 the same bytes both ways. The twelve frames below are the ten that differed on
+// earlier heads and the two that bound the first run of them:
+//   a06ad906 and main's tip aa7af350: 930 106 px, 940 131, 950 398, 960 678, 970 505 (steps 6, 7, 12, 13, 18);
+//     1040 8 px, 1110 6, 1120 195, 2280 12, 3160 54 (steps 11, 16, 13, 11, 5); 920 and 980 the same bytes.
+//   83d52402 (batch (a)): 930 106 px, 940 132, 950 409, 960 678, 970 504, 2280 12 (steps 7, 8, 12, 14, 19, 11).
+//   81685149 and ac150967 (next19, merged under this commit): the twelve the same bytes, 1 draw more in the pass.
+// Two rows, so that each ends under half its limit (MEASURED on ac150967 with this file, alone on the packer's
+// machine: 84,453 ms and 56,296 ms of 180,000). If a head's pose brings a shadow back at one of them the
+// row goes red with the pixels that differ and the largest step, and the lead rules again; the bound goes
+// upward only with the lead's word.
+const HEADS_TAKE = "hand.whole";
+const HEADS_FRAMES_A = [920, 930, 940, 950, 960, 970, 980, 2280];
+const HEADS_FRAMES_B = [1040, 1110, 1120, 3160];
 interface LossRow {
   frame: number;
   shapes: number;
@@ -155,84 +161,88 @@ interface LossRow {
   px: number;
   step: number;
 }
-describe("what the rough heads out of the lamp's pass lose (B1765 (2))", () => {
-  it(`${LOSS.take} from the seat at 1280 by 720, the heads in the lamp's pass against out: frames ${LOSS.same.join(" and ")} are the same bytes; ${LOSS.differ.join(", ")} differ by no more than ${LOSS.mostPx} px and ${LOSS.mostStep} of 255`, async () => {
-    const { page, close } = await openPage({ width: 1280, height: 720, tier: "rough", seed: config.seed, query: { preset: LOSS.take, headsCast: "1" } });
-    let rows: LossRow[] = [];
-    try {
-      rows = (await page.evaluate(
-        async ({ seed, take, frames }: { seed: number; take: string; frames: number[] }) => {
-          /* eslint-disable @typescript-eslint/no-explicit-any */
-          const game = (window as any).vrPoker;
-          const made = await game.makeTake({ preset: take, seed });
-          await game.loadTake(made.text);
-          game.still("room.v1", 0);
-          let scene = (window as any).vrPokerWorld.lights.group;
-          while (scene.parent) scene = scene.parent;
-          const all = scene.getObjectByName("the game");
-          const pixels = async (url: string): Promise<Uint8ClampedArray> => {
-            const img = new Image();
-            await new Promise<void>((res, rej) => {
-              img.onload = () => res();
-              img.onerror = () => rej(new Error("the picture did not load"));
-              img.src = url;
-            });
-            const c = document.createElement("canvas");
-            c.width = img.width;
-            c.height = img.height;
-            const ctx = c.getContext("2d", { willReadFrequently: true })!;
-            ctx.drawImage(img, 0, 0);
-            return ctx.getImageData(0, 0, img.width, img.height).data;
+const headsInAgainstOut = async (frames: number[]): Promise<LossRow[]> => {
+  const { page, close } = await openPage({ width: 1280, height: 720, tier: "rough", seed: config.seed, query: { preset: HEADS_TAKE, headsCast: "1" } });
+  let rows: LossRow[] = [];
+  try {
+    rows = (await page.evaluate(
+      async ({ seed, take, frames }: { seed: number; take: string; frames: number[] }) => {
+        /* eslint-disable @typescript-eslint/no-explicit-any */
+        const game = (window as any).vrPoker;
+        const made = await game.makeTake({ preset: take, seed });
+        await game.loadTake(made.text);
+        game.still("room.v1", 0);
+        let scene = (window as any).vrPokerWorld.lights.group;
+        while (scene.parent) scene = scene.parent;
+        const all = scene.getObjectByName("the game");
+        const pixels = async (url: string): Promise<Uint8ClampedArray> => {
+          const img = new Image();
+          await new Promise<void>((res, rej) => {
+            img.onload = () => res();
+            img.onerror = () => rej(new Error("the picture did not load"));
+            img.src = url;
+          });
+          const c = document.createElement("canvas");
+          c.width = img.width;
+          c.height = img.height;
+          const ctx = c.getContext("2d", { willReadFrequently: true })!;
+          ctx.drawImage(img, 0, 0);
+          return ctx.getImageData(0, 0, img.width, img.height).data;
+        };
+        const out: { frame: number; shapes: number; drawsOut: number; drawsIn: number; px: number; step: number }[] = [];
+        for (const frame of frames) {
+          // The shapes are found again at each frame: the game may swap what hangs under a mount.
+          const heads: any[] = [];
+          const walk = (o: any, under: boolean): void => {
+            const u = under || /^(sal|vince|donnie)_head_mount$/.test(o.name);
+            if (u && o.isMesh && o.castShadow && (o.name === "head" || /^eyeball_[LR](_\d+)?$/.test(o.name))) heads.push(o);
+            for (const c of o.children) walk(c, u);
           };
-          const out: { frame: number; shapes: number; drawsOut: number; drawsIn: number; px: number; step: number }[] = [];
-          for (const frame of frames) {
-            // The shapes are found again at each frame: the game may swap what hangs under a mount.
-            const heads: any[] = [];
-            const walk = (o: any, under: boolean): void => {
-              const u = under || /^(sal|vince|donnie)_head_mount$/.test(o.name);
-              if (u && o.isMesh && o.castShadow && (o.name === "head" || /^eyeball_[LR](_\d+)?$/.test(o.name))) heads.push(o);
-              for (const c of o.children) walk(c, u);
-            };
-            walk(all, false);
-            for (const o of heads) o.castShadow = false;
-            const off = game.still("room.v1", frame) as string;
-            const drawsOut = game.stats().calls as number;
-            for (const o of heads) o.castShadow = true;
-            const on = game.still("room.v1", frame) as string;
-            const drawsIn = game.stats().calls as number;
-            let px = 0;
-            let step = 0;
-            if (off !== on) {
-              const a = await pixels(off);
-              const b = await pixels(on);
-              for (let i = 0; i < a.length; i += 4) {
-                const d = Math.max(Math.abs(a[i]! - b[i]!), Math.abs(a[i + 1]! - b[i + 1]!), Math.abs(a[i + 2]! - b[i + 2]!));
-                if (d > 0) px++;
-                if (d > step) step = d;
-              }
+          walk(all, false);
+          for (const o of heads) o.castShadow = false;
+          const off = game.still("room.v1", frame) as string;
+          const drawsOut = game.stats().calls as number;
+          for (const o of heads) o.castShadow = true;
+          const on = game.still("room.v1", frame) as string;
+          const drawsIn = game.stats().calls as number;
+          let px = 0;
+          let step = 0;
+          if (off !== on) {
+            const a = await pixels(off);
+            const b = await pixels(on);
+            for (let i = 0; i < a.length; i += 4) {
+              const d = Math.max(Math.abs(a[i]! - b[i]!), Math.abs(a[i + 1]! - b[i + 1]!), Math.abs(a[i + 2]! - b[i + 2]!));
+              if (d > 0) px++;
+              if (d > step) step = d;
             }
-            out.push({ frame, shapes: heads.length, drawsOut, drawsIn, px, step });
           }
-          return out;
-          /* eslint-enable @typescript-eslint/no-explicit-any */
-        },
-        { seed: config.seed, take: LOSS.take, frames: [...LOSS.same, ...LOSS.differ].sort((a, b) => a - b) },
-      )) as LossRow[];
-    } finally {
-      await close();
-    }
-    console.log(`MEASURED rough, ${LOSS.take}, room.v1, 1280 by 720, the heads in the lamp's pass against out: ${rows.map((r) => `frame ${r.frame} ${r.px} px, step ${r.step}, ${r.drawsIn} draws against ${r.drawsOut}`).join("; ")}`);
-    expect(rows.map((r) => r.frame)).toEqual([...LOSS.same, ...LOSS.differ].sort((a, b) => a - b));
-    for (const r of rows) {
-      // The reading is a reading only if the heads were switched: three or more shapes, and more draws with them in.
-      expect(r.shapes, `frame ${r.frame}: the head and eyeball shapes switched`).toBeGreaterThanOrEqual(3);
-      expect(r.drawsIn, `frame ${r.frame}: draws with the heads in the pass`).toBeGreaterThan(r.drawsOut);
-      if (LOSS.same.includes(r.frame)) {
-        expect(r.px, `frame ${r.frame}: pixels that differ`).toBe(0);
-      } else {
-        expect(r.px, `frame ${r.frame}: pixels that differ`).toBeLessThanOrEqual(LOSS.mostPx);
-        expect(r.step, `frame ${r.frame}: the largest step of 255`).toBeLessThanOrEqual(LOSS.mostStep);
-      }
-    }
+          out.push({ frame, shapes: heads.length, drawsOut, drawsIn, px, step });
+        }
+        return out;
+        /* eslint-enable @typescript-eslint/no-explicit-any */
+      },
+      { seed: config.seed, take: HEADS_TAKE, frames },
+    )) as LossRow[];
+  } finally {
+    await close();
+  }
+  console.log(`MEASURED rough, ${HEADS_TAKE}, room.v1, 1280 by 720, the heads in the lamp's pass against out: ${rows.map((r) => `frame ${r.frame} ${r.px} px, step ${r.step}, ${r.drawsIn} draws against ${r.drawsOut}`).join("; ")}`);
+  return rows;
+};
+const sameBytes = (rows: LossRow[], frames: number[]): void => {
+  expect(rows.map((r) => r.frame)).toEqual(frames);
+  for (const r of rows) {
+    // The reading is a reading only if the heads were switched: three or more shapes, and more draws with them in.
+    expect(r.shapes, `frame ${r.frame}: the head and eyeball shapes switched`).toBeGreaterThanOrEqual(3);
+    expect(r.drawsIn, `frame ${r.frame}: draws with the heads in the pass`).toBeGreaterThan(r.drawsOut);
+    expect(r.px, `frame ${r.frame}: pixels that differ (the largest step ${r.step} of 255)`).toBe(0);
+  }
+};
+describe("what the rough heads out of the lamp's pass lose (B1765 (2), B2032)", () => {
+  it(`${HEADS_TAKE} from the seat at 1280 by 720, the heads in the lamp's pass against out: frames ${HEADS_FRAMES_A.join(", ")} are the same bytes`, async () => {
+    sameBytes(await headsInAgainstOut(HEADS_FRAMES_A), HEADS_FRAMES_A);
+  }, 180000);
+  it(`the same at the frames ${HEADS_FRAMES_B.join(", ")}, which differed on earlier heads: the same bytes`, async () => {
+    sameBytes(await headsInAgainstOut(HEADS_FRAMES_B), HEADS_FRAMES_B);
   }, 180000);
 });
