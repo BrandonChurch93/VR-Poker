@@ -1,0 +1,252 @@
+{
+ "what": "the front hairline on the rough head (lead's B2063 (5), B2091 (2), (3), B2101 (4)). Four stills a head, Vince at the page's rest, Brandon's file drawn the same way in the head file's frame: x3 and x1 are the hair's builder's game_three_views.mjs (the seat's place 0,1.25,0.898; x3 26.3 degrees upright aimed at -0.81,1.47,-0.02; x1 70 degrees upright aimed at 0,1.25,-0.88; 1920 by 1080 px; --on-top, view rest:0:0); bt26 and bt70 are holes.mjs with the game's bone turn (gameTurn yawDeg -30, pitchDeg 0, neckShare 0.4; place 0,1.2,0.9; aim -0.83,1.285,0.0; 26.3 and 70 degrees upright; 1920 px; lit only; --ride file). ROW GD (B2091 (2)): the hair's builder's rule GD by his own reader dent_glint_row.py in his boxes; in each view the between px of the box and the largest body of between px are each at most Brandon's file's own count in the same box of the same view plus GD.addPx. ROW MO2 (B2101 (4)): reader mo2's crumb rule in mo2's boxes on cells cut and saved as sheet x5's were; in each of x5's four rows the head's count is at most his file's count on sheet x5 itself plus MO2.addPx. The edge's distance from his file's edge is read and told and is no bar (B2101 (4)). hairline_px.sh draws and hairline_px.py reads.",
+ "hisCommit": "513508375cc545d15ebd7c2f25120e287cc5329e",
+ "hisBranch": "agent/head-donnie-hair",
+ "under": "pipeline/look/bench/donnie_hair",
+ "restViews": {
+  "tool": "tools/game_three_views.mjs",
+  "args": [
+   "--man",
+   "vince",
+   "--on-top",
+   "--tier",
+   "rough",
+   "--views",
+   "rest:0:0",
+   "--cams",
+   "x3:26.3:-0.81:1.47:-0.02,x1:70:0:1.25:-0.88"
+  ]
+ },
+ "hisFileInFrame": {
+  "load": "tripo/tripo_load.py",
+  "glb": "tripo/his_arrays_glb.py",
+  "frames": "tripo/hair.on_head.frames.json",
+  "key": "vince.rough",
+  "sha256": "265cdf4902e60c48c7f23f724600c6b30797a43c7b62b051ea51ad6e9b94a54e"
+ },
+ "boneTurn": {
+  "face": {
+   "rest": {
+    "shapes": {
+     "eyeLookDownLeft": 0.12,
+     "eyeLookDownRight": 0.12,
+     "mouthPressLeft": 0.3,
+     "mouthPressRight": 0.3,
+     "mouthFrownLeft": 0.25,
+     "mouthFrownRight": 0.3,
+     "browOuterUpLeft": 0.25,
+     "vince_toothpickBite": 0.5
+    },
+    "eyes": {
+     "left": {
+      "yawToHisLeftDeg": 0.0,
+      "pitchDownDeg": 3.12
+     },
+     "right": {
+      "yawToHisLeftDeg": -0.0,
+      "pitchDownDeg": 3.12
+     }
+    },
+    "gameTurn": {
+     "yawDeg": -30,
+     "pitchDeg": 0,
+     "neckShare": 0.4
+    }
+   }
+  },
+  "shot": "--tier rough --litonly 1 --px 1920 --place 0,1.2,0.9 --aim -0.83,1.285,0.0 --fov 26.3 --name at26p3 --place2 0,1.2,0.9 --aim2 -0.83,1.285,0.0 --fov2 70 --name2 at70 --ride file",
+  "rawframe": "1,0,0,0"
+ },
+ "views": {
+  "x3": {
+   "gdBox": [
+    1010,
+    540,
+    1070,
+    585
+   ],
+   "hisStated": "12 between px, largest body 3 (lead's B2091 (2); the hair's builder at 9:05 PM MT)"
+  },
+  "x1": {
+   "gdBox": [
+    309,
+    359,
+    343,
+    384
+   ],
+   "hisStated": "3 between px, largest body 1"
+  },
+  "bt26": {
+   "gdBox": [
+    940,
+    345,
+    1010,
+    385
+   ],
+   "hisStated": "59 between px, largest body 19 (through the hair's builder's hook)"
+  },
+  "bt70": {
+   "gdBox": [
+    952,
+    753,
+    978,
+    770
+   ],
+   "hisStated": "6 between px, largest body 3 (through the hair's builder's hook)"
+  }
+ },
+ "GD": {
+  "reader": "tools/dent_glint_row.py",
+  "dark": 40,
+  "skinLum": 105,
+  "skinRed": 150,
+  "addPx": 1
+ },
+ "MO2": {
+  "x5": "ears_tripo/proofs/vince.x5.blind.rough.jpg",
+  "x5Sha256": "d066ec5182270085f9b1147d8b25650047cbd41ba59c5bfe54e7eae26093fcb4",
+  "sheetSize": [
+   1630,
+   806
+  ],
+  "sheetGround": [
+   30,
+   30,
+   30
+  ],
+  "jpegQuality": 88,
+  "jpegSubsampling": 2,
+  "jpegAsMeasuredOnX5": "x5's own tables are PIL's at quality 88, 4:2:0",
+  "hairLumUnder": 60,
+  "chromaUnder": 30,
+  "lumOver": 75,
+  "lumUnder": 230,
+  "addPx": 3,
+  "rows": {
+   "1": {
+    "view": "x3",
+    "cutAt": [
+     860,
+     450
+    ],
+    "cellAt": [
+     0,
+     52
+    ],
+    "cellStep": 326,
+    "boxInCell": [
+     89,
+     70,
+     207,
+     135
+    ],
+    "hisOnX5": 1,
+    "readSize": [
+     320,
+     209
+    ],
+    "cutSize": [
+     320,
+     210
+    ]
+   },
+   "2": {
+    "view": "x1",
+    "cutAt": [
+     230,
+     290
+    ],
+    "cellAt": [
+     0,
+     281
+    ],
+    "cellStep": 206,
+    "boxInCell": [
+     46,
+     52,
+     112,
+     95
+    ],
+    "hisOnX5": 0,
+    "readSize": [
+     200,
+     138
+    ],
+    "cutSize": [
+     200,
+     140
+    ]
+   },
+   "3": {
+    "view": "bt26",
+    "cutAt": [
+     820,
+     250
+    ],
+    "cellAt": [
+     0,
+     438
+    ],
+    "cellStep": 326,
+    "boxInCell": [
+     0,
+     55,
+     228,
+     132
+    ],
+    "hisOnX5": 14,
+    "readSize": [
+     320,
+     209
+    ],
+    "cutSize": [
+     320,
+     210
+    ]
+   },
+   "4": {
+    "view": "bt70",
+    "cutAt": [
+     865,
+     690
+    ],
+    "cellAt": [
+     0,
+     667
+    ],
+    "cellStep": 206,
+    "boxInCell": [
+     49,
+     44,
+     123,
+     82
+    ],
+    "hisOnX5": 0,
+    "readSize": [
+     200,
+     138
+    ],
+    "cutSize": [
+     200,
+     140
+    ]
+   }
+  },
+  "asTheHairsBuilderSaid": "x5: tools/grid_sheet.py, each cell the still's box cut one px a px (320 by 210 and 200 by 140), PIL save(quality=88) and nothing else set; mo2's script reads 320 by 209 and 200 by 138 of each cell"
+ },
+ "boneTurnCheck": {
+  "what": "lead's B2091 (3): holes.mjs' two bone-turn views must give rule GD the counts the hair's builder's hook gave on the hs5 pair's rough (sha256 1fcf1ac8..., commit 03eeadc5), within 2 px; hand the file in as hs5=<file> and the rows say both",
+  "hs5RoughSha256Starts": "1fcf1ac8",
+  "hookStated": {
+   "bt26": {
+    "betweenPx": 328,
+    "largestBodyPx": 292
+   },
+   "bt70": {
+    "betweenPx": 35,
+    "largestBodyPx": 28
+   }
+  },
+  "withinPx": 2
+ }
+}
