@@ -1002,3 +1002,30 @@ MEASURED, cells rough room / rough bench / film room / film bench:
   film 1.0 mm); VT28 takes back 0.75 and 0.8 mm a shape of the first and leaves the second.
 - Bare columns at the right end (tongue across, NOT MET): VT24 38 / 0 / 35 / 11; VT28 35 / 0 / 33 / 3.
 `vrep.py` draws a named picture for a report (not a sheet for readers).
+
+## B2890, B2897, B2914, B2935 (4:13 PM MT, clock read): Sal's upper row by the mask; Sal's head's 5e7c5e7b2
+
+Sal's upper row at D2.10, frame 35, film, front at 13.3 degrees upright, over merge 31 (`salrow.sh`, `salrow2.sh`,
+`salrow.py`; `maskhead.py` with MASKNOSKIN=1 leaves the skin out, so what the skin covers of a part is the difference).
+MEASURED, join (film 28d6c4d5) / before (51e127a6) / fitted (541fe8a3, L4 on c16ca651f's pair):
+upper row seen 9,605 / 9,603 / 9,378 px; with the skin left out 10,591 / - / 14,565 (the skin covers 0.09 / - / 0.36);
+columns from the left corner to the cigar with 7 px or more of the row 266 of 346 / 266 / 281 of 332; at the midline
+the row's lower edge 52 / - / 33 px below the lip's edge, covered 0 / - / 17 px; at the left third 25 / - / 29 px below,
+covered 10 / - / 23 px; the readers' pale wedge on the join is the upper row (7,994 of 9,369 pale px; 1,334 the cigar).
+The fitted row's pale px 163, 135, 105 against the join's 208, 177, 153 and F1's copy 195, 169, 148: NOT MET by 35 Lum,
+paint or shade UNKNOWN (B2935 (2)). The lower row: 0 px seen on all three (it stands behind the lower lip at this frame).
+
+Sal's head's pair moved to 5e7c5e7b2 (rough a7ea6f3f, film ff893d6b). `landsal.sh 5e7c5e7b2` = build.sh: rough 8a93a493
+(3,282,820 B), film ede9e074 (5,268,096 B); 0 points through the flesh over 13 faces on both tiers; 875 / 4,231
+triangles. One commit of five files on the joiner's tip 4d0d1f05b: 9795b8123 (made by a second index). Settled with
+Sal's head's builder (4:10 PM): his pipeline keeps the fitted _PART 1 to 5 byte for byte on changes away from the lips;
+where the lip loop's points, the skin round the lips or their moves change, the refit is the one command
+`bash pipeline/mouth/build.sh sal <his commit> public/assets/men`.
+Bar 7 (`gateinhand.sh`: the faces' group without browser files in /tmp/wt231 with a tip laid by files; 109 files, 481
+rows): on 044fe2afd (474cb154d + L4 on c16ca651f's pair) 8 failed; the control on 4d0d1f05b with 5e7c5e7b2's unfitted
+pair 3 failed (faces.laugh 1 row; faces.sal-laugh-eye-arch 2 rows "Expect test to fail"), 471 passed, 7 expected fail.
+`slot.sh` takes its lock off on any exit (B2935 (4)): a stopped chain had left the lock and cost 8 minutes.
+Vince, B2897 (4): the ragged pale strip along the upper lip's edge at film's left corner is the head's skin by the part
+mask (130 px skin, 6 skin from behind, 1 lining). B2897 (3): VT28's upper row the readers' way, room rough 194, 169, 162
+Lum 176 sat 0.16, room film 193, 167, 150 Lum 173 sat 0.22 (the copy 188, 169, 155; bar within 10 Lum, sat under 0.24).
+`vlsheet.py` takes VLROWS=room,seat and `vb29s.sh` draws the seat at 26.3 degrees for the sheet VT24 against VT28.

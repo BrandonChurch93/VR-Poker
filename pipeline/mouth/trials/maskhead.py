@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""maskhead.py <head.glb> <out.glb>: a head file for a px mask of what an opening shows. The head's draw is given an unlit
+"""maskhead.py <head.glb> <out.glb>: (env MASKNOSKIN=1, B2890 (1): every all-skin triangle is left out of the first draw and the second draw is not added, so the
+still shows the piece alone where the skin would hide it: what of a row the lips cover is the row's px in this still less its px in the usual mask's still.)
+ a head file for a px mask of what an opening shows. The head's draw is given an unlit
 material and each of its points one flat colour by _PART (0 skin grey, 1 red, 2 green, 3 yellow, 4 magenta, 5 white),
 and a second draw is added on the same points with every all-skin triangle turned round, unlit cyan: it is drawn only
 where the skin is seen from behind (the game draws the head's front faces only). A tool of the proof, never shipped."""
@@ -28,6 +30,8 @@ def accessor(bv, ct, count, typ, norm=False):
     g['accessors'].append(a); return len(g['accessors']) - 1
 aA = accessor(add(colA.tobytes(), 34962), 5121, n, 'VEC4', True); aB = accessor(add(colB.tobytes(), 34962), 5121, n, 'VEC4', True)
 aI = accessor(add(flip.tobytes(), 34963), 5125, flip.size, 'SCALAR')
+NOSKIN = __import__('os').environ.get('MASKNOSKIN') == '1'
+if NOSKIN: keep = I[~skin].copy(); pr['indices'] = accessor(add(keep.tobytes(), 34963), 5125, keep.size, 'SCALAR')
 for nm in ('mask_head_front', 'mask_head_behind'):
     g['materials'].append({'name': nm, 'doubleSided': False, 'pbrMetallicRoughness': {'baseColorFactor': [1, 1, 1, 1], 'metallicFactor': 0, 'roughnessFactor': 1}, 'extensions': {'KHR_materials_unlit': {}}})
 used = g.setdefault('extensionsUsed', [])
@@ -37,7 +41,7 @@ pr['material'] = k; pr['attributes']['COLOR_0'] = aA; pr['attributes'].pop('TEXC
 p2 = {'attributes': {q: v for q, v in pr['attributes'].items()}, 'indices': aI, 'material': k + 1, 'mode': pr.get('mode', 4)}
 p2['attributes']['COLOR_0'] = aB
 if 'targets' in pr: p2['targets'] = pr['targets']
-mesh['primitives'].append(p2)
+if not NOSKIN: mesh['primitives'].append(p2)
 while len(binb) % 4: binb.append(0)
 g['buffers'][0]['byteLength'] = len(binb)
 js = json.dumps(g, separators=(',', ':')).encode(); js += b' ' * ((4 - len(js) % 4) % 4)

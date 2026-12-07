@@ -1,5 +1,5 @@
 #!/bin/bash
-# landsal.sh: B2831 (1): the fitted pair for Sal built by the repo's own build.sh from his pair of d568e754a (agent/sal-k6-on-ff5c27d6,
+# landsal.sh [head's commit]: the one command of the refit (B2914 (2)); the commit named must be fetched. First written for B2831 (1): the fitted pair for Sal built by the repo's own build.sh from his pair of d568e754a (agent/sal-k6-on-ff5c27d6,
 # public/assets/men), after fit/sal.json took L4's recipe (trials/sal.L4.json); the blobs are printed beside the trial's
 # (/tmp/sald5/L4: rough 88be288f, film a6490996), which is the kind both readers read on sheet sl5 ("L4d5").
 cd /home/user/workspace/VR-Poker || exit 1

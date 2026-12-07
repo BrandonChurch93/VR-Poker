@@ -2,8 +2,8 @@
  "man": "sal",
  "tier": "rough",
  "in": "sal-head.rough.glb",
- "inSha256": "14c094cd681753c204613c2b13cf5b6a7ba0ab05a7ed8845390e8cd7b32aff94",
- "inFromCommit": "c16ca651f",
+ "inSha256": "5e0886aa2265bbc01ca781898fce6bb92904e16967a0661b4471e1a07540d2ca",
+ "inFromCommit": "5e7c5e7b2",
  "before": {
   "triangles": 12366,
   "points": 6975,
@@ -907,7 +907,7 @@
  "after": {
   "triangles": 11709,
   "points": 6525,
-  "bytes": 3281776,
+  "bytes": 3282820,
   "pieceTriangles": 875,
   "piecePoints": 583,
   "bandTriangles": 78,
