@@ -63,4 +63,24 @@ describe("B2338 (1) & B2442 (5)-(6): help-card gaze gate & seat-view lens", () =
     const away = readingFocusTarget(world, false);
     expect(away.depthM, `helpOpen still locks focus to ${away.depthM} m even when looking 40 deg away`).toBeNull();
   });
+
+  it("B2442 (5) (m37): thin lens is off (radiusM=0) on the seat's view on film and acts only while reading", () => {
+    const base = look.lens;
+    const { world, ctx, inputs } = makeWorld([0, 1.25, 0.898], [0, 0, 0, 1]);
+    uiSystem.step(world, inputs, 1, ctx);
+    const seatLens = lensForEyes(world, base);
+    expect(seatLens.radiusM).toBe(0);
+    expect(seatLens.focusM).toBeCloseTo(base.focusM, 4);
+
+    // When reading the help card within 30 deg, the reading lens engages with non-zero radiusM.
+    world.hands.left.wrist = { p: [-0.05, 1.15, 0.50], q: [0, 0, 0, 1] };
+    world.ui.helpOpen = true;
+    for (let t = 2; t <= 22; t++) {
+      world.tick = t;
+      uiSystem.step(world, inputs, t, ctx);
+    }
+    const readLens = lensForEyes(world, base);
+    expect(readLens.radiusM).toBeGreaterThan(0);
+    expect(readLens.focusM).toBeLessThan(0.6);
+  });
 });
