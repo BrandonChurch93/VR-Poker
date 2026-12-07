@@ -1,0 +1,297 @@
+{
+ "commit": "d01b71e6c264a875c750d48dae0e16d58189af14",
+ "changes": 0,
+ "camera": {
+  "place": [
+   0,
+   1.2,
+   0.8999999999999999
+  ],
+  "aim": [
+   0.01,
+   0.7414,
+   0.29
+  ],
+  "fov": 30
+ },
+ "frame": 33,
+ "tick": 66,
+ "hands": {
+  "left": {
+   "tracked": true,
+   "wrist": {
+    "p": [
+     -0.18,
+     0.7758043,
+     0.42
+    ],
+    "q": [
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   "pinch": 0,
+   "curl": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "holds": null,
+   "grip": null,
+   "gripBlend": 0
+  },
+  "right": {
+   "tracked": true,
+   "wrist": {
+    "p": [
+     0.18,
+     0.7758043,
+     0.42
+    ],
+    "q": [
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   "pinch": 0,
+   "curl": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "holds": null,
+   "grip": null,
+   "gripBlend": 0
+  },
+  "head": {
+   "p": [
+    0,
+    1.2,
+    0.9
+   ],
+   "q": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  "reading": [],
+  "moves": [],
+  "presses": [],
+  "cardsTapped": null,
+  "autoplay": false,
+  "more": {
+   "left": {
+    "real": {
+     "p": [
+      -0.18,
+      0.77,
+      0.42
+     ],
+     "q": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "v": [
+     0,
+     0,
+     0
+    ],
+    "w": [
+     0,
+     0,
+     0
+    ],
+    "thing": null,
+    "thingInHand": null,
+    "thingFrom": null,
+    "twoStage": false,
+    "closedAt": -1,
+    "stage": 0,
+    "stageSince": 0,
+    "grabbedAt": -1,
+    "letGoAt": -1,
+    "lastHeld": null,
+    "blocked": true,
+    "lag": 0.0058043,
+    "wasClosed": false,
+    "heightBefore": 0.0205,
+    "knockAt": -1,
+    "tapAt": -1,
+    "cardsTap": null,
+    "strike": null,
+    "seen": {
+     "pinch": 0,
+     "curl": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "solids": 114.45481551791048,
+     "settled": true
+    }
+   },
+   "right": {
+    "real": {
+     "p": [
+      0.18,
+      0.77,
+      0.42
+     ],
+     "q": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "v": [
+     0,
+     0,
+     0
+    ],
+    "w": [
+     0,
+     0,
+     0
+    ],
+    "thing": null,
+    "thingInHand": null,
+    "thingFrom": null,
+    "twoStage": false,
+    "closedAt": -1,
+    "stage": 0,
+    "stageSince": 0,
+    "grabbedAt": -1,
+    "letGoAt": -1,
+    "lastHeld": null,
+    "blocked": true,
+    "lag": 0.0058043,
+    "wasClosed": false,
+    "heightBefore": 0.0205,
+    "knockAt": -1,
+    "tapAt": -1,
+    "cardsTap": null,
+    "strike": null,
+    "seen": {
+     "pinch": 0,
+     "curl": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "solids": 114.45481551791048,
+     "settled": true
+    }
+   },
+   "watch": {
+    "up": false,
+    "touching": null,
+    "touchingSince": 0,
+    "given": false,
+    "helpAt": -1,
+    "helpOpen": false
+   },
+   "reader": {
+    "toldStacks": 0,
+    "toldCards": [],
+    "toldKeys": false,
+    "refusedCards": "",
+    "seenStacks": "",
+    "seenCards": "",
+    "seenKeys": false,
+    "stacksSince": 0,
+    "cardsSince": 4309,
+    "keysSince": 0,
+    "showSince": -1,
+    "showGiven": false,
+    "cardsHeldTick": -1,
+    "upSince": -1,
+    "upByHand": false,
+    "seenBySince": {
+     "Donnie": -1,
+     "Vince": -1,
+     "Sal": -1
+    },
+    "seenByGiven": {
+     "Donnie": false,
+     "Vince": false,
+     "Sal": false
+    }
+   },
+   "knocks": [],
+   "knockMoves": []
+  }
+ },
+ "card": {
+  "id": "house_card",
+  "kind": "house_card",
+  "p": [
+   0.01,
+   0.7404999999999999,
+   0.29
+  ],
+  "q": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "v": [
+   0,
+   0,
+   0
+  ],
+  "w": [
+   0,
+   0,
+   0
+  ],
+  "asleep": true,
+  "heldBy": null,
+  "where": "table",
+  "owner": "You",
+  "data": {
+   "rest": 0,
+   "on": "felt",
+   "place": "house_card",
+   "homeX": 0.01,
+   "homeZ": 0.29,
+   "homeYaw": 0,
+   "path": false
+  }
+ },
+ "shopCard": {
+  "view": "grid",
+  "category": "Buy it again",
+  "selected": null,
+  "hovered": null,
+  "focus": null,
+  "dollars": 190
+ },
+ "cardDrawnAt": {
+  "shown": true,
+  "centre": [
+   0.01,
+   0.7414,
+   0.29
+  ],
+  "scale": 1
+ }
+}

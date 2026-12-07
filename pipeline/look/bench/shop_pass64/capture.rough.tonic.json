@@ -1,0 +1,53 @@
+{
+  "commit": "a03b9acb72e607042720216c756c8619ad55e203",
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "shots": [
+    {
+      "name": "card.tile.tonic.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "detail",
+        "category": "Bad ideas",
+        "selected": "tonic",
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      }
+    }
+  ],
+  "captionsUp": [],
+  "errors": [],
+  "quietStretches": [
+    [
+      589,
+      590
+    ],
+    [
+      729,
+      1091
+    ],
+    [
+      1228,
+      2130
+    ]
+  ],
+  "waitedTicks": 459,
+  "files": [
+    "card.tile.tonic.read.rough.png"
+  ],
+  "faces": {
+    "typewriter": true,
+    "pen": true,
+    "set": [
+      "\"Shop Typewriter\" bold normal loaded",
+      "\"Shop Pen\" bold italic loaded"
+    ]
+  }
+}

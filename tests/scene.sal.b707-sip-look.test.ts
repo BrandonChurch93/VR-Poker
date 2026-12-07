@@ -321,9 +321,16 @@ describe("B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 ra
             expect(world.game.over, `seed ${seed} reached night end`).toBe(true);
             // B1071 (2): per-night floors at half of today's whole-night counts rounded down
             // (today: seed 2 = 81/6/16, seed 3 = 231/15/54, seed 1987 = 353/22/79).
+            // Seed 3's three floors counted again by the joiner on next20's last tree 4a9d9ac8 (the lead's
+            // B2087 (4)) by the same rule, half of the night's counts rounded down: 196/14/25 gives 98/7/12 where
+            // 115/7/27 stood. Seeds 2 and 1987 stay. Mover: the talk's 26f44378 (the join's merge a7c24d7b), which
+            // moves seed 3's played night (it ends on tick 96,416 here where 96,388 stood). MEASURED by the joiner
+            // by halving: 23e7abd1 (before that merge) reads hold 165, boundary 16, cut 30; a7c24d7b and 47464872
+            // (the talk's 7f67aa38) read hold 196, boundary 14, cut 25. The bars of the row (5 mm, 1 deg, 2 mm,
+            // 0.30 rad) are untouched.
             const floorBySeed: Record<number, { hold: number; boundary: number; cut: number }> = {
               2: { hold: 40, boundary: 3, cut: 8 },
-              3: { hold: 115, boundary: 7, cut: 27 },
+              3: { hold: 98, boundary: 7, cut: 12 },
               1987: { hold: 176, boundary: 11, cut: 39 },
             };
             const floor = floorBySeed[seed]!;

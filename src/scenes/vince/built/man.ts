@@ -16,7 +16,7 @@ import { attachVinceProps, type VinceSeatProps } from "../puppet/props";
 import { faceBodyOf, frameOf, poseOf } from "../../sal/puppet/pose";
 import { enteredOf, HOME_PERFORMANCE, performanceAt, playedFor, type Now } from "./played";
 import { makePoser } from "../../men/mix";
-import { lookEased, lookOffAt, lookOffsAt, SIP_EASE_PLUS, sipRowOf, type HoldPose, type LookOff, type SipRow } from "../../men/sip";
+import { lookEased, lookOffAt, lookOffsAt, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, sipRowOf, type HoldPose, type LookOff, type SipRow } from "../../men/sip";
 
 export const BREATH_M = VINCE.idle.breathM;
 export const CHEST = "chest";
@@ -264,9 +264,9 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     poseDrawn(drawn);
     root.updateMatrixWorld(true);
     // While he drinks the head is the clip's: the share of the look's turn taken off on this step.
-    const off = lookOffAt(sips, now);
+    const off = lookOffAt(sips, now, SIP_RELEASE.Vince);
     // His own ease on the plus side of the shoulders' yaw (src/scenes/men/sip.ts, SIP_EASE_PLUS): the two shares.
-    const offs = lookOffsAt(sips, now, SIP_EASE_PLUS.Vince);
+    const offs = lookOffsAt(sips, now, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince);
     order.push("action");
 
     // 2. With his built head: the faces' reader gives the face of this tick (his line's shapes, the blink, where
@@ -378,7 +378,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
       if (!o.face) {
         yawBefore = (d) => {
           root.updateMatrixWorld(true);
-          return faceOf(lookTickBefore(s), lookOffsAt(sips, d, SIP_EASE_PLUS.Vince)).shoulders.yaw;
+          return faceOf(lookTickBefore(s), lookOffsAt(sips, d, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince)).shoulders.yaw;
         };
       }
       order.push("faceAt");

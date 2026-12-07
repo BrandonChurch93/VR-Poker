@@ -1,3 +1,20 @@
+// WHAT MOVED IN THIS FILE ON DEC 6, 2026, AND WHY (the lead's B1820, 4b and 4c; B1828, 4; B1835; B1845).
+// Three fresh readers read stills of the card in the hand at 25 px a degree (fr1 2:10 PM, fr2 2:44 PM, fr3). They
+// read the tabs, the names and the unstruck prices right at the stills' own size, and: guessed at four struck
+// digits of the grid (a 6 not ruled out of a struck 5: the strike crossed its lower bowl), read OWNED on a tile
+// only just (capitals 5 px), named no bottle, bowl or tool of the grid from its picture alone, and took the nought
+// of a plain price for an 8. The lead's bar from the first reading: a capital or digit 12 px high and strokes of
+// 3 px. The mends he ordered change what this file held of a tile:
+//   - the picture's place: it was one middle and one size (0.462 of the tile's height, 0.6 of its shorter side);
+//     it is now the whole of what is left over the price (`tilePicture`), no smaller than it was, and the badges
+//     lie over its upper part (B1820, 4b and 4c; B1845, 2 and 5);
+//   - the strike of a struck price is one thin pen line across the whole old figure from its lower left to its
+//     upper right (B1845, 4; B1202 held it level through the middle);
+//   - the struck price in the grid is the size of a price alone (it was 0.88 of it);
+//   - the badges OWNED and SHORT are in the bar's type (OWNED's was 0.020 of the width on the big view, and its box
+//     0.046 of the height in the grid);
+//   - the longest name on the big view runs on two lines.
+// A tile carries no name: B1239's pin stands as it was (B1845, 2). The rows of the print itself are tests/shop.print.
 import * as THREE from "three";
 import { describe, expect, it, vi } from "vitest";
 import { config } from "../src/core/config";
@@ -30,7 +47,10 @@ import {
   OWNED_LOOK,
   PLATE_LOOK,
   renderHouseCardCanvas,
-  TILE_ICON,
+  TILE_PRINT,
+  tilePicture,
+  PICTURE_REACH,
+  STRIKE,
 } from "../src/shop/draw3d";
 import { createHouseCardState, type HouseCardState } from "../src/shop/menu";
 import type { ShopPlate } from "../src/shop/plate";
@@ -48,6 +68,14 @@ interface TextDrawRecord {
   readonly maxWidth?: number;
   readonly isLocalTransformed: boolean;
 }
+
+/** The lines a thing's name is drawn in on its big view: the whole name, or its two parts one over the other. */
+const nameOnPage = (texts: readonly TextDrawRecord[], name: string): TextDrawRecord[] => {
+  const whole = texts.filter((t) => t.text === name);
+  if (whole.length > 0) return whole;
+  const parts = texts.filter((t) => t.text.length > 0 && (name.startsWith(`${t.text} `) || name.endsWith(` ${t.text}`)));
+  return [...parts].sort((a, b) => a.y - b.y);
+};
 
 interface RectDrawRecord {
   readonly kind: "roundRect" | "fillRect";
@@ -81,10 +109,10 @@ const parseFontPx = (font: string): number => {
   return m ? Number(m[1]) : 16;
 };
 
-/** Realistic proportional width estimator for Courier New (monospace) and Georgia (serif). */
+/** A width estimator for the typewriter's face and the pen's (as it was for Courier New and Georgia: 0.61 and 0.58 of the size a character). */
 const estimateTextWidth = (text: string, font: string): number => {
   const px = parseFontPx(font);
-  const ratio = font.includes("Georgia") ? 0.58 : 0.61;
+  const ratio = font.includes("Shop Pen") ? 0.58 : 0.61;
   return text.length * px * ratio;
 };
 
@@ -537,15 +565,19 @@ describe("Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll
               }
             }
 
-            // Icon vertical zone stays strictly below top badges and above bottom price labels
-            // (the picture's place as the drawer holds it: these two numbers are the ones below)
-            expect(TILE_ICON).toEqual({ cy: 0.462, size: 0.6 });
-            const iconCy = rect.y + rect.h * 0.462;
-            const iconSize = Math.min(rect.w, rect.h) * 0.6;
-            const iconTop = iconCy - iconSize * 0.34;
-            const iconBottom = iconCy + iconSize * 0.41;
+            // The picture's place (the head of this file): the whole of what is left over the price, from the
+            // tile's upper edge down, and no smaller than it was (0.6 of the tile's shorter side). The badges lie
+            // in it, over the picture's upper part (the lead's B1820, 4b; B1845, 5), inside the tile and above
+            // the price.
+            const pic = tilePicture(rect, res.w, res.h);
+            const iconTop = pic.cy - pic.size * PICTURE_REACH.over;
+            const iconBottom = pic.cy + pic.size * PICTURE_REACH.under;
+            expect(iconTop, `${res.label} ${tile.id} picture over the tile's edge`).toBeGreaterThanOrEqual(rect.y + 1);
+            expect(pic.size, `${res.label} ${tile.id} picture's size`).toBeGreaterThanOrEqual(Math.min(rect.w, rect.h) * 0.6);
+            expect(pic.size, `${res.label} ${tile.id} picture inside the tile's sides`).toBeLessThanOrEqual(rect.w * 0.9);
             for (const br of badgeRects) {
-              expect(br.y + br.h, `${res.label} ${tile.id} badge collides with icon`).toBeLessThan(iconTop);
+              expect(br.y, `${res.label} ${tile.id} badge over the tile's edge`).toBeGreaterThanOrEqual(rect.y + 1);
+              expect(br.y + br.h, `${res.label} ${tile.id} badge on the price`).toBeLessThanOrEqual(iconBottom);
             }
             const priceTexts = tileTexts.filter((t) => t.text.startsWith("$"));
             expect(priceTexts.length).toBeGreaterThanOrEqual(1);
@@ -562,31 +594,40 @@ describe("Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll
 
             // A tile carries the picture and the price and no name (kit/13-SHOP.md section 3; the lead's
             // B1239): the thing's name is nowhere on the grid. And no price is made smaller than its size: the
-            // struck one keeps 0.88 of the price's size, the new one beside it 1.04, the one price alone the
-            // whole of it.
+            // struck one is the price's own size (the head of this file), the new one beside it 1.04, the one
+            // price alone the whole of it.
             const itemOfTile = items.find((it) => it.id === tile.id)!;
             expect(
               uiTexts.filter((t) => t.text === itemOfTile.name),
               `${res.label} ${tile.id} name on the grid (${sc.label})`,
             ).toEqual([]);
-            // The struck price's line is the pen's, level, through the price's middle and as long as the price
-            // with 2 px over at each end (B1202): one line a struck price, none on a tile with one price.
+            expect(
+              tileTexts.filter((t) => !t.text.startsWith("$") && t.text !== "SHORT" && !t.text.startsWith("OWNED")).map((t) => t.text),
+              `${res.label} ${tile.id} other text on the tile (${sc.label})`,
+            ).toEqual([]);
+            // The struck price's line is the pen's (the head of this file; B1845, 4): ONE line across the whole
+            // old figure, from its lower left to its upper right, no thicker than half a digit's stroke; none on a
+            // tile with one price. The digits' foot and head are the bundled typewriter's face's (src/shop/type/):
+            // its line lies 0.25 of the type's size under the middle the drawer aims at and its lowest digit
+            // stands 0.635 high. The width's bound is kept at half of 0.135, the 1's stem in the device's type
+            // this row was first written against; the bundled face's 1 with its outline is 0.159.
             const penLines = cap.strokeSegments.filter(
               (sg) => sg.strokeStyle === "#041038" && sg.x0 >= rect.x && sg.x1 <= rect.x + rect.w && sg.y0 >= rect.y && sg.y0 <= rect.y + rect.h,
             );
             expect(penLines.length, `${res.label} ${tile.id} pen lines (${sc.label})`).toBe(priceTexts.length === 2 ? 1 : 0);
             if (priceTexts.length === 2) {
               const struck = priceTexts[0];
-              expect(penLines[0].y0, `${res.label} ${tile.id} the strike is level`).toBe(penLines[0].y1);
-              expect(penLines[0].y0, `${res.label} ${tile.id} the strike is at the price's middle`).toBe(struck.y);
-              expect(penLines[0].x0).toBeCloseTo(struck.left - 2, 6);
-              expect(penLines[0].x1).toBeCloseTo(struck.right + 2, 6);
+              expect(penLines[0].x0, `${res.label} ${tile.id} the strike begins at the figure's left`).toBeCloseTo(struck.left, 6);
+              expect(penLines[0].x1, `${res.label} ${tile.id} the strike ends at the figure's right`).toBeCloseTo(struck.right, 6);
+              expect(penLines[0].y0, `${res.label} ${tile.id} the strike begins at the digits' foot`).toBeCloseTo(struck.y + struck.fontPx * 0.25, 6);
+              expect(penLines[0].y1, `${res.label} ${tile.id} the strike ends at the digits' head`).toBeCloseTo(struck.y - struck.fontPx * 0.385, 6);
+              expect(STRIKE.width, "the strike's width, of the struck type's size").toBeLessThanOrEqual(0.135 / 2);
             }
             const priceFontPx = Math.round(res.w * GRID_PRICE_FONT_RATIO);
             expect(
               priceTexts.map((pt) => pt.fontPx),
               `${res.label} ${tile.id} price type made smaller (${sc.label})`,
-            ).toEqual(priceTexts.length === 2 ? [Math.round(priceFontPx * 0.88), Math.round(priceFontPx * 1.04)] : [priceFontPx]);
+            ).toEqual(priceTexts.length === 2 ? [priceFontPx, Math.round(priceFontPx * 1.04)] : [priceFontPx]);
           }
         }
       }
@@ -610,9 +651,7 @@ describe("Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll
       const out: string[] = [];
       layout.tiles.forEach((tile, n) => {
         const rect = uvBoxToCanvasRect(tile.uv, res.w, res.h);
-        const size = Math.min(rect.w, rect.h) * TILE_ICON.size;
-        const cx = rect.x + rect.w / 2;
-        const cy = rect.y + rect.h * TILE_ICON.cy;
+        const { cx, cy, size } = tilePicture(rect, res.w, res.h);
         // the picture's whole square, wider than what is drawn in it
         const picture: FingerBox = { left: cx - size / 2, right: cx + size / 2, top: cy - size / 2, bottom: cy + size / 2 };
         if (underFinger(picture, fingers, res.w, res.h)) out.push(`${category} tile ${n + 1} ${tile.id} picture`);
@@ -672,9 +711,10 @@ describe("Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll
       const out: string[] = [];
       const box = (r: { x: number; y: number; w: number; h: number }): FingerBox => ({ left: r.x, right: r.x + r.w, top: r.y, bottom: r.y + r.h });
       const texts = cap.texts.filter((t) => !t.isLocalTransformed);
-      const name = texts.filter((t) => t.text === item.name);
-      expect(name.length, `${id}: the name is on the page`).toBe(1);
-      if (underFinger(name[0], fingers, res.w, res.h)) out.push(`${id} name`);
+      // the name: whole on one line, or on two where it does not go into the column (the head of this file)
+      const name = nameOnPage(texts, item.name);
+      expect(name.map((t) => t.text).join(" "), `${id}: the name is on the page`).toBe(item.name);
+      if (name.some((line) => underFinger(line, fingers, res.w, res.h))) out.push(`${id} name`);
       const prices = texts.filter((t) => t.text.startsWith("$"));
       expect(prices.length, `${id}: a price is on the page`).toBeGreaterThanOrEqual(1);
       if (prices.some((pt) => underFinger(pt, fingers, res.w, res.h))) out.push(`${id} price`);
@@ -886,11 +926,15 @@ describe("Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll
           }
 
           // Item name stays strictly inside right column and above divider (h * 0.27)
-          const nameText = uiTexts.find((t) => t.text === item.name);
-          expect(nameText, `${res.label} ${item.id} missing name`).toBeDefined();
-          expect(nameText!.left).toBeGreaterThanOrEqual(colLeft - 0.5);
-          expect(nameText!.right).toBeLessThanOrEqual(colRight + 0.5);
-          expect(nameText!.bottom).toBeLessThan(res.h * 0.27);
+          // (whole on one line, or on two where it does not go into the column: the head of this file)
+          const nameLinesOnPage = nameOnPage(uiTexts, item.name);
+          expect(nameLinesOnPage.map((t) => t.text).join(" "), `${res.label} ${item.id} missing name`).toBe(item.name);
+          for (const line of nameLinesOnPage) {
+            expect(line.left).toBeGreaterThanOrEqual(colLeft - 0.5);
+            expect(line.right).toBeLessThanOrEqual(colRight + 0.5);
+            expect(line.bottom).toBeLessThan(res.h * 0.27);
+          }
+          const nameText = nameLinesOnPage[0];
 
           // Price texts stay below divider, above BUY button, and inside right column
           const priceTexts = uiTexts.filter((t) => t.text.startsWith("$"));
@@ -1223,7 +1267,8 @@ describe("Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll
             // its own type kept, in the ink, inside the box
             const words = cap.texts.filter((t) => t.text === label && !t.isLocalTransformed);
             expect(words, where).toHaveLength(1);
-            expect(words[0].fontPx, where).toBe(Math.round(res.w * 0.020));
+            // (the bar's type since Dec 6, 2026, the head of this file: it was 0.020 of the width)
+            expect(words[0].fontPx, where).toBe(Math.round(res.w * 0.034));
             expect(words[0].left, where).toBeGreaterThanOrEqual(badge.x);
             expect(words[0].right, where).toBeLessThanOrEqual(badge.x + badge.w);
             expect(words[0].top, where).toBeGreaterThanOrEqual(badge.y);
@@ -1257,7 +1302,8 @@ describe("Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll
             const rect = uvBoxToCanvasRect(tile.uv, res.w, res.h);
             const mine = badges.filter((b) => b.x >= rect.x && b.x + b.w <= rect.x + rect.w && b.y >= rect.y && b.y + b.h <= rect.y + rect.h);
             expect(mine, `${where} ${tile.id}`).toHaveLength(1);
-            expect(mine[0].h, `${where} ${tile.id}`).toBe(Math.round(res.h * 0.046));
+            // (the box of the bar's type since Dec 6, 2026, the head of this file: it was 0.046 of the height)
+            expect(mine[0].h, `${where} ${tile.id}`).toBe(Math.round(res.w * TILE_PRINT.badgeH));
             if (hovered === null) tiles += 1;
           }
           for (const label of ["OWNED", "OWNED x2"]) for (const ink of inks.get(label) ?? []) expect(ink, `${where} ${label}`).toBe(OWNED_LOOK.ink);

@@ -155,7 +155,12 @@ const nightOf = (seed: number): Read => {
  * next19 (it ends 136 ticks sooner). STATED in tests/men.headturn.test.ts, not halved here: the shop's 5e2c4150
  * ("seed 3's night ends on 96,388 where 96,524 stood").
  */
-const PINNED: Record<number, number> = { 2: 28, 3: 36, 1987: 37 };
+// Seed 3, 36 -> 35: counted again by the men's builder on the merge of the join's next21 013c84c5 into
+// agent/rough-bodies (the lead's B2113 (1)), the test's own MEASURED line (35 by the old rule too; last tick 96,413
+// where 96,388 stood; silent lengths). Mover: the talk's 26f44378 (the join's merge a7c24d7b), which moves seed 3's
+// played night: MEASURED by the joiner by halving on next20, where his own pin went 32 -> 35 by the same commit.
+// Seeds 2 and 1987 read their pins 28 and 37 there (last ticks 67,059 and 113,921).
+const PINNED: Record<number, number> = { 2: 28, 3: 35, 1987: 37 };
 
 describe("the men: a new look and the stand-in's own from-point (lookFromStand)", () => {
   for (const seed of [2, 3, 1987]) {

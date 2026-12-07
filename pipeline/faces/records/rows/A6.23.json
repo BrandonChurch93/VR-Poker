@@ -33,14 +33,14 @@
    "closed": true,
    "teeth": false,
    "start": 0.098,
-   "end": 0.257
+   "end": 0.177
   },
   {
    "word": 0,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 0.257,
+   "start": 0.177,
    "end": 0.463
   },
   {

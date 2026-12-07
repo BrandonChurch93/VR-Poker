@@ -227,4 +227,10 @@ export interface Said {
   asked?: boolean;
   /** True on a line called while its sound was not loaded: it is said silent with its caption, for its silent length. */
   notLoaded?: boolean;
+  /**
+   * On an entry of a story only (the lead's B1966, point 3, and B2047, point 5): the names of the story's conditions
+   * that were not true on the tick this entry began, read once more apart from the reading that let it begin.
+   * Left out when all are true. The checker (check.ts) names every entry that carries it.
+   */
+  needsUntrue?: string[];
 }

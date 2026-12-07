@@ -354,7 +354,10 @@ describe("Pass 18: Table & Props spatial audio placement, gain/rate bounds & sou
     // `thenHoldCache` in draw.ts (the lead's B960 (2), Dec 5, 2026): a built man's left hold as his slice and a
     // tick gone by give it, kept per built man under the whole of that question as its key (48 at the most),
     // for a card that has left his fan; no cooldown and no sound is in it.
-    const ALLOWED_WEAKMAPS: Record<string, string> = { seen: "things.ts", grabHoldCache: "draw.ts", thenHoldCache: "draw.ts" };
+    // `keptOutlines` in landing.ts (the lead's B1881 (1), Dec 6, 2026: "The kept outlines: ALLOWED, one map by
+    // name ... No second map without a ruling."): a thing's outline seen from above, kept per thing under its
+    // kind, its id, its place and its turn; no cooldown and no sound is in it. Its rows: tests/table.keptoutlines.
+    const ALLOWED_WEAKMAPS: Record<string, string> = { seen: "things.ts", grabHoldCache: "draw.ts", thenHoldCache: "draw.ts", keptOutlines: "landing.ts" };
     const tableDir = join(process.cwd(), "src", "scenes", "table");
     const tsFiles = readdirSync(tableDir).filter((f) => f.endsWith(".ts")).sort();
     const weakMapDecls: string[] = [];

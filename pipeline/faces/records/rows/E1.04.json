@@ -262,14 +262,14 @@
    "closed": true,
    "teeth": false,
    "start": 3.184,
-   "end": 3.287
+   "end": 3.263
   },
   {
    "word": 6,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 3.287,
+   "start": 3.263,
    "end": 3.386
   },
   {
@@ -302,14 +302,14 @@
    "closed": true,
    "teeth": false,
    "start": 4.025,
-   "end": 4.134
+   "end": 4.104
   },
   {
    "word": 8,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 4.134,
+   "start": 4.104,
    "end": 4.247
   },
   {
@@ -358,14 +358,14 @@
    "closed": true,
    "teeth": false,
    "start": 5.027,
-   "end": 5.136
+   "end": 5.106
   },
   {
    "word": 10,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 5.136,
+   "start": 5.106,
    "end": 5.249
   },
   {

@@ -154,11 +154,11 @@
  ],
  "closures": 0,
  "lipToTeeth": 0,
- "pastTop": 8,
+ "pastTop": 4,
  "wordless": [
   {
    "sound": "laugh",
-   "size": 1,
+   "size": 0.918,
    "from": 1,
    "to": 76,
    "pulses": 5
@@ -176,7 +176,7 @@
   ]
  ],
  "warnings": [
-  "8 values were past the top of a shape's range before they were kept inside it"
+  "4 values were past the top of a shape's range before they were kept inside it"
  ],
  "presets": "pipeline/blender/sal/sal.json",
  "rules": 1,

@@ -218,6 +218,45 @@ describe("things at rest", () => {
     for (let tick = 5; tick < 605; tick++) system.step(world, stillInputs(tick, config), tick, ctx);
     expect(JSON.stringify(world.things.list)).toBe(before);
   });
+  it("a sleeper over a card that comes to be held up by the ranking card is woken on that tick, with the step's memory as without it (B1206)", () => {
+    // MEASURED Dec 6, 2026 in the 10,000 ticks above, with a stack turned aside 300 ticks before: a card of the
+    // player's row, laid from its way with its middle on the ranking card's edge, lay on the card as on a pile
+    // for one tick and was held up by it from the next, at the same place and the same height; a bill that lay
+    // on another bill beside it, its middle over that card, slept on 0.2 mm inside it ("tick 7692: bill.4 rests
+    // -0.0002 m off what is under it"), because the step's memory saw nothing change.
+    const off = (forget: boolean): string[] => {
+      const world = emptyWorld(config, config.seed);
+      const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+      system.init(world, ctx);
+      const things = world.things;
+      const card = cardsOf(things)[0]!;
+      // The house card was not at its place on that tick of the night; here it is put away.
+      thingById(things, "house_card")!.where = "away";
+      const under = makeThing(things, "bill", [0.03, 1, 0.262], { where: "air" });
+      const over = makeThing(things, "bill", [0.0326, 1, 0.2591], { where: "air" });
+      layAt(things, under, 0.03, 0.262, [0, 0, 0, 1]);
+      layAt(things, over, 0.0326, 0.2591, [0, 0, 0, 1]);
+      for (let tick = 0; tick < 3; tick++) stepFreeThings(things, clock, tick);
+      expect(over.asleep && undersideOf(over) - (TABLE.feltY + 2 * halfOf(under)) < 1e-9).toBe(true);
+      layAt(things, card, 0.0474, 0.2225, [0, 0, 0, 1]);
+      const problems: string[] = [];
+      for (let tick = 3; tick < 33; tick++) {
+        if (forget) forgetWhatWasSeen(things);
+        stepFreeThings(things, clock, tick);
+        for (const t of things.list) {
+          if (!isFree(t) || !t.asleep) continue;
+          const gap = undersideOf(t) - supportOf(things.list, t);
+          if (Math.abs(gap) > 1e-6) problems.push(`tick ${tick}: ${t.id} rests ${(gap * 1000).toFixed(2)} mm off what is under it`);
+        }
+      }
+      // The bill is at rest again at the end, on the card: the bar above was read of it.
+      expect(over.asleep).toBe(true);
+      expect(undersideOf(over) - supportOf(things.list, card)).toBeGreaterThan(2 * halfOf(card) - 1e-9);
+      return problems;
+    };
+    expect(off(false)).toEqual([]);
+    expect(off(true)).toEqual([]);
+  });
   it("a thing that leaves the table lands on the floor and stays there", () => {
     const world = emptyWorld(config, config.seed);
     const ctx: Ctx = { config, random: createRandom(config.seed), clock };

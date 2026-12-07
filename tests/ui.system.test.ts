@@ -214,7 +214,7 @@ describe("the ui system", () => {
       expect(caption.place).not.toBe(null);
       const inputs = stillInputs(tick, config);
       const faces = (["Sal", "Vince", "Donnie"] as const).map((man) => faceBox(world, man, config));
-      expect(stillGood({ view: seatView(inputs.head.p, inputs.head.q), speaker: faces[0], faces, cards: playerCardsBox(world), ...captionSize(rows) }, caption.place!)).toBe(true);
+      expect(stillGood({ view: seatView(inputs.head.p, inputs.head.q), speaker: faces[0], faces, cards: playerCardsBox(world), ...captionSize(rows), textScale: 0.8 }, caption.place!)).toBe(true);
       // One line, one plate (D3): it keeps its place and width across all parts of the line so the face picture never hops.
       expect(caption.place!.sinceTick).toBe(parts[0].startTick);
     }

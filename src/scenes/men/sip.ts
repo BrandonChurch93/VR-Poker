@@ -152,6 +152,45 @@ const smooth = (t: number): number => {
 export const SIP_EASE_STEPS = 6;
 
 /**
+ * A MAN'S OWN WAY OF GIVING THE LOOK BACK AFTER `back` (the lead's B2145 (3) and B2182 (3), Dec 6, 2026: "the
+ * release is spread so that the head's step there is under 0.24 rad", "sipShareAt after back").
+ * `fall`: the part of the look's turn given back on each drawn step after `back`, the first of them on the step
+ * after `back`; they sum to 1. A clip with fewer steps after `back` than `fall` has: the common share.
+ *
+ * Vince: the common share gives back 0.074, 0.185, 0.241, 0.241, 0.185, 0.074 of the turn on the six steps after
+ * `back` (eased). A look begun while he drinks is all given back in those steps, and the two middle ones carry
+ * 0.241 of it each on top of the clip's own turn of the head. What was read for it is in tests/men.siprelease's
+ * head. His value: the same six steps (the lead's B706 (1): "nothing again 6 steps after it"), each giving back
+ * the same sixth, so that no step carries more than 0.167 of the turn.
+ *
+ * Donnie (the lead's B2182 (5): his far wrists; the seam with the men's builder: before the grab his, after
+ * `back` here). MEASURED with the look's shoulders' yaw at rest 20.0 degrees (src/scenes/men/sipyaw.tool.ts,
+ * rough): after `back` his right wrist's own steps are slow ones beside the glass and then three fast ones home
+ * (sip.1 steps 30 to 35 with the yaw at 0: 26.5, 26.6, 26.7, 47.8, 46.8, 46.9 mm; sip.2 steps 29 to 33: 39.8,
+ * 39.9, 47.8, 46.8, 46.8), and with the common share the turn coming back lengthens the second fast one over the
+ * bar (at 20.0: sip.1 51.2, 66.2, 54.6; sip.2 54.1, 72.9, 57.6). Two things bound his release. The fast steps:
+ * the first of them takes a large part of the turn and stays short, the two after it take a tenth each. The slow
+ * steps: the hand is still at the standing glass, and a turn given back too soon carries it through the glass
+ * (MEASURED with 0.28, 0.28, 0.28, 0.08, 0.08 for all three sips: 18 reads of the hand more than 2 mm inside the
+ * wall and 14 inside the hollow at 20.0, the deepest 18.3 mm, where the common share reads 0). So sip.1 and sip.3,
+ * six steps after `back`, keep nearly the common share on the three slow steps, and sip.2, whose clip ends a step
+ * sooner and whose hand leaves the glass faster, has a list of its own (`short`, by the steps left after `back`).
+ * Nothing comes 6 steps after `back` (B706 (1)). No fall is larger than the common share's largest in his clips
+ * (0.296 in sip.2).
+ */
+export interface SipRelease {
+  fall: readonly number[];
+  /** The list of a sip with exactly this many drawn steps after `back`, where a clip that ends sooner needs its own. */
+  short?: Readonly<Record<number, readonly number[]>>;
+}
+export const SIP_RELEASE: Readonly<Partial<Record<"Vince" | "Donnie", SipRelease>>> = {
+  Vince: { fall: Array.from({ length: SIP_EASE_STEPS }, () => 1 / SIP_EASE_STEPS) },
+  Donnie: { fall: [0.09, 0.2, 0.25, 0.26, 0.1, 0.1], short: { 5: [0.26, 0.28, 0.26, 0.1, 0.1] } },
+};
+/** The falls of a man's own release in this sip: its list for the steps the clip has after `back`, else the man's. */
+export const releaseFallOf = (row: Readonly<SipRow>, release: Readonly<SipRelease>): readonly number[] => release.short?.[row.steps - 1 - row.back] ?? release.fall;
+
+/**
  * A MAN'S OWN COUNT of drawn steps the look's turn is eased out over before `grab` and in over after `back`
  * (the lead's B1750 (1), Dec 6, 2026: "the turn is taken off over as many ticks as keep every step of the wrist
  * at 40 mm or less, eased at both ends"). No value: `SIP_EASE_STEPS`.
@@ -169,10 +208,19 @@ export const SIP_EASE_STEPS_OF: Readonly<Partial<Record<"Vince" | "Donnie", numb
 
 /**
  * The share of the look's turn taken off at a step of a sip: 0 up to `grab` - `steps`, 1 from `grab` to `back`,
- * 0 from `back` + `steps` (`steps`: 6, or the man's own count).
+ * 0 from `back` + `steps` (`steps`: 6, or the man's own count, SIP_EASE_STEPS_OF). With a man's own `release` the
+ * steps after `back` are his (SIP_RELEASE) and `steps` is not read there; the rest is not changed.
  */
-export const sipShareAt = (row: Readonly<SipRow>, step: number, steps: number = SIP_EASE_STEPS): number => {
+export const sipShareAt = (row: Readonly<SipRow>, step: number, release?: Readonly<SipRelease>, steps: number = SIP_EASE_STEPS): number => {
   if (step >= row.grab && step <= row.back) return 1;
+  const fall = release ? releaseFallOf(row, release) : null;
+  if (fall && step > row.back && fall.length <= row.steps - 1 - row.back) {
+    const done = step - row.back;
+    if (done >= fall.length) return 0;
+    let left = 1;
+    for (let i = 0; i < done; i++) left -= fall[i]!;
+    return Math.min(1, Math.max(0, left));
+  }
   if (step < row.grab) {
     const over = Math.min(steps, row.grab);
     return over <= 0 ? 0 : smooth((step - (row.grab - over)) / over);
@@ -187,11 +235,11 @@ export const sipShareAt = (row: Readonly<SipRow>, step: number, steps: number = 
  * in one drawn step, over the 0.30 bar of tests/men.headturn.test.ts). Out of a sip into another performance it
  * falls with the going-over as the pose does (src/scenes/men/drawn.ts).
  */
-export const lookOffAt = (rows: ReadonlyMap<string, SipRow>, d: Readonly<Drawn>, steps: number = SIP_EASE_STEPS): number => {
+export const lookOffAt = (rows: ReadonlyMap<string, SipRow>, d: Readonly<Drawn>, release?: Readonly<SipRelease>, steps: number = SIP_EASE_STEPS): number => {
   const row = d.as === "PLAYS" ? rows.get(d.name) : undefined;
-  const own = row ? sipShareAt(row, d.step, steps) : 0;
+  const own = row ? sipShareAt(row, d.step, release, steps) : 0;
   if (!d.from || d.mix === undefined) return own;
-  const before = lookOffAt(rows, d.from, steps);
+  const before = lookOffAt(rows, d.from, release, steps);
   return before > own ? before + (own - before) * d.mix : own;
 };
 
@@ -221,10 +269,53 @@ export const lookOffAt = (rows: ReadonlyMap<string, SipRow>, d: Readonly<Drawn>,
 export interface SipEasePlus {
   steps: number;
   before: number;
-  /** Where given: after `back` the turn stays all off for this many steps and is then put back over `steps`. */
+  /**
+   * The share's own rise on each of its steps, the last of them on the step `before` steps before the grab; they
+   * sum to 1 and `steps` is their count. Given, it is read in place of the eased rise.
+   */
+  rise?: readonly number[];
+  /**
+   * Where given: after `back` the turn stays all off for this many steps and is then put back over `steps`.
+   * Not read where the man has a release of his own (SIP_RELEASE; the lead's B706 (1), B2211 (2)).
+   */
   after?: number;
 }
 export const SIP_EASE_PLUS: Readonly<Partial<Record<"Vince" | "Donnie", SipEasePlus>>> = { Vince: { steps: 8, before: 2 }, Donnie: { steps: 8, before: 3, after: 3 } };
+
+/**
+ * A MAN'S OWN EASE BEFORE THE GRAB WHERE HIS SHOULDERS ARE TURNED TO THE MINUS SIDE (the lead's B2120 (3), Dec 6,
+ * 2026: "a longer or eased taking-off, so that the share's largest step times the yaw it meets stays at or under
+ * 3.0 degrees. No bar is raised"). Read as the plus side's is (`sipSharePlusAt`): `steps` drawn steps ending
+ * `before` steps before the grab.
+ *
+ * Vince: the common share moves 0.241 a drawn step in its middle (6 steps, eased). MEASURED over the nights of
+ * seeds 2, 1987 and 3 (silent lengths, his rough files): his shoulders stand at up to -15.07 degrees where a sip
+ * begins, and 9 drawn steps of his sips' beginnings turned them 3.21 to 3.88 degrees (tests/men.sipbegin, the
+ * holds' builder's row). His grab is on step 12. His share on this side rises 0.03, 0.04, 0.04 on steps 4, 5
+ * and 6 and then 0.89 / 6 (0.1483) on each of steps 7 to 12: 2.24 degrees a step at -15.07, 2.97 at the
+ * shoulders' bound of 20.
+ * WHY THIS RISE. Three things were read for each shape tried (MEASURED, Dec 6, 2026, his rough files):
+ *  (a) the share's largest step times 20 degrees, against the lead's 3.0;
+ *  (b) his right wrist's longest drawn step at -20.0 and -16.1 degrees of the shoulders (src/scenes/men/
+ *      sipyaw.tool.ts, the bar 60 mm), which rises with what the share moves on steps 4 and 5, where his hand
+ *      leaves the table fastest and a cut sip comes home through them;
+ *  (c) his head's turn in one drawn step at tick 27,896 of the night of seed 1987 (tests/men.headturn; his sip
+ *      from tick 27,872, its step 6), where the look itself turns the head 0.21 rad in that step and every 0.01 of
+ *      the share moved there adds 0.004 rad; the night's largest elsewhere is 0.2331 rad.
+ *    the common ease (6 eased steps):   (a) 4.81   (b) 58.4 mm, 0 steps over       (c) under 0.2331
+ *    10 eased steps:                    (a) 2.96   (b) 64.5 mm, 78 and 38 over     (c) under 0.2331
+ *    8 even steps:                      (a) 2.50   (b) 65.8 mm, 38 and 38 over     (c) not read
+ *    7 even steps:                      (a) 2.86   (b) 54.7 mm, 0 over             (c) 0.2636
+ *    6 even steps:                      (a) 3.33   (b) 55.6 mm, 0 over             (c) not read
+ *    0.10, then 0.15 six times:         (a) 3.00   (b) 54.7 mm, 0 over             (c) 0.2527
+ *    0.02, 0.08, then 0.15 six times:   (a) 3.00   (b) 55.8 mm, 0 over             (c) 0.2448
+ *    0.06, 0.04, then 0.15 six times:   (a) 3.00   (b) 59.5 mm, 0 over             (c) 0.2288
+ *    0.08, 0.04, then 0.1467 six times: (a) 2.93   (b) 61.4 mm, 38 and 38 over     (c) not read
+ *    this rise:                         (a) 2.97   (b) 57.7 mm, 0 over             (c) see tests/men.headturn's pin
+ * Donnie has none: his grab is on step 5 or 6 and the share has no more steps than those.
+ */
+const VINCE_MINUS_RISE: readonly number[] = [0.03, 0.04, 0.04, ...Array.from({ length: 6 }, () => 0.89 / 6)];
+export const SIP_EASE_MINUS: Readonly<Partial<Record<"Vince" | "Donnie", SipEasePlus>>> = { Vince: { steps: VINCE_MINUS_RISE.length, before: 0, rise: VINCE_MINUS_RISE } };
 
 /** The shoulders' yaw of the look, radians, from which the plus side's share is taken whole (3 degrees); at 0 and under, none of it. */
 export const SIP_EASE_PLUS_FULL_RAD = (3 * Math.PI) / 180;
@@ -234,18 +325,25 @@ export const SIP_EASE_PLUS_FULL_RAD = (3 * Math.PI) / 180;
  * the common share (the easing back in after `back` is not changed). No value, or a clip whose grab comes within
  * `before` steps of its start: the common share.
  */
-export const sipSharePlusAt = (row: Readonly<SipRow>, step: number, ease: Readonly<SipEasePlus> | undefined, steps: number = SIP_EASE_STEPS): number => {
-  if (!ease) return sipShareAt(row, step, steps);
+export const sipSharePlusAt = (row: Readonly<SipRow>, step: number, ease: Readonly<SipEasePlus> | undefined, release?: Readonly<SipRelease>, steps: number = SIP_EASE_STEPS): number => {
+  if (!ease) return sipShareAt(row, step, release, steps);
   if (step >= row.grab) {
-    if (ease.after === undefined || step <= row.back) return sipShareAt(row, step, steps);
+    if (release || ease.after === undefined || step <= row.back) return sipShareAt(row, step, release, steps);
     const from = row.back + ease.after;
     const room = row.steps - 1 - from;
-    if (room <= 0) return sipShareAt(row, step, steps);
+    if (room <= 0) return sipShareAt(row, step, release, steps);
     return 1 - smooth((step - from) / Math.min(ease.steps, room));
   }
   const end = row.grab - ease.before;
-  if (end <= 0) return sipShareAt(row, step, steps);
+  if (end <= 0) return sipShareAt(row, step, undefined, steps);
   const over = Math.min(ease.steps, end);
+  if (ease.rise) {
+    // A clip with fewer steps before its grab than the rise has: the common share.
+    if (ease.rise.length > end) return sipShareAt(row, step, undefined, steps);
+    let sum = 0;
+    for (let i = 0; i < ease.rise.length; i++) if (step >= end - ease.rise.length + 1 + i) sum += ease.rise[i]!;
+    return Math.min(1, sum);
+  }
   return smooth((step - (end - over)) / over);
 };
 
@@ -253,33 +351,42 @@ export const sipSharePlusAt = (row: Readonly<SipRow>, step: number, ease: Readon
 export interface LookOff {
   off: number;
   plus: number;
+  /** The same read with the minus side's share, where the man has one (SIP_EASE_MINUS). */
+  minus?: number;
 }
-const plusOffAt = (rows: ReadonlyMap<string, SipRow>, d: Readonly<Drawn>, ease: Readonly<SipEasePlus>, steps: number): number => {
+const plusOffAt = (rows: ReadonlyMap<string, SipRow>, d: Readonly<Drawn>, ease: Readonly<SipEasePlus>, release: Readonly<SipRelease> | undefined, steps: number): number => {
   const row = d.as === "PLAYS" ? rows.get(d.name) : undefined;
-  const own = row ? sipSharePlusAt(row, d.step, ease, steps) : 0;
+  const own = row ? sipSharePlusAt(row, d.step, ease, release, steps) : 0;
   if (!d.from || d.mix === undefined) return own;
-  const before = plusOffAt(rows, d.from, ease, steps);
+  const before = plusOffAt(rows, d.from, ease, release, steps);
   return before > own ? before + (own - before) * d.mix : own;
 };
 export const lookOffsAt = (
   rows: ReadonlyMap<string, SipRow>,
   d: Readonly<Drawn>,
   ease: Readonly<SipEasePlus> | undefined,
+  easeMinus?: Readonly<SipEasePlus>,
+  release?: Readonly<SipRelease>,
   steps: number = SIP_EASE_STEPS,
 ): LookOff => {
-  const off = lookOffAt(rows, d, steps);
-  return { off, plus: ease ? plusOffAt(rows, d, ease, steps) : off };
+  const off = lookOffAt(rows, d, release, steps);
+  return { off, plus: ease ? plusOffAt(rows, d, ease, release, steps) : off, ...(easeMinus ? { minus: plusOffAt(rows, d, easeMinus, release, steps) } : {}) };
 };
 
 /**
  * The face with `off` of the look's turn of head, neck and shoulders taken away (0: the same object). Everything
  * else is the reader's. Given the two shares, the one taken is `off` where the look's own shoulders' yaw is 0 or
  * on the minus side, `plus` from 3 degrees on the plus side, and between them it rises smoothly with the yaw
- * (no jump of the head where a look crosses the middle).
+ * (no jump of the head where a look crosses the middle). With a `minus` share it is that one from 3 degrees on
+ * the minus side, reached the same way.
  */
 export const lookEased = (face: Face, share: number | Readonly<LookOff>): Face => {
   const off =
-    typeof share === "number" ? share : share.off + (share.plus - share.off) * smooth(face.shoulders.yaw / SIP_EASE_PLUS_FULL_RAD);
+    typeof share === "number"
+      ? share
+      : face.shoulders.yaw < 0 && share.minus !== undefined
+        ? share.off + (share.minus - share.off) * smooth(-face.shoulders.yaw / SIP_EASE_PLUS_FULL_RAD)
+        : share.off + (share.plus - share.off) * smooth(face.shoulders.yaw / SIP_EASE_PLUS_FULL_RAD);
   if (off <= 0) return face;
   const keep = 1 - Math.min(1, off);
   return {

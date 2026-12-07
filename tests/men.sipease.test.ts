@@ -154,6 +154,10 @@ describe("Vince's hand against his standing glass at every turn of the look (src
 // glass_way, points of the hand stood up to 14.1 mm inside his standing glass from +12.1 degrees on (36 reads in
 // the wall and 36 in the hollow at +20.0).
 // The rows of the file fail on dbefe066's: its far rows count steps over 60 mm and it has no `turning`.
+// ON THE MERGE WITH THE RELEASES (55a1196b, Dec 7, 2026): the functions take the man's release before the count.
+// Where a release is handed (his drawer hands SIP_RELEASE.Donnie; the lead's B706 (1), B2211 (2)) the steps after
+// the back are the release's and neither the count nor `after` is read there. These rows read the functions with
+// no release, as before.
 describe("Donnie's own ease (B1750 (1))", () => {
   const his: SipRow = { grab: 11, back: 34, steps: 46, top: 20, lowers: 25 };
   const n = SIP_EASE_STEPS_OF.Donnie!;
@@ -163,33 +167,33 @@ describe("Donnie's own ease (B1750 (1))", () => {
     expect(SIP_EASE_STEPS_OF.Vince).toBeUndefined();
   });
   it("the minus side: 0 at the sip's first step, whole from the grab to the back, 0 at its last, eased at both ends, no step over 1.5 / 11", () => {
-    expect(sipShareAt(his, 0, n)).toBe(0);
-    for (let s = his.grab; s <= his.back; s++) expect(sipShareAt(his, s, n)).toBe(1);
-    expect(sipShareAt(his, his.steps - 1, n)).toBe(0);
+    expect(sipShareAt(his, 0, undefined, n)).toBe(0);
+    for (let s = his.grab; s <= his.back; s++) expect(sipShareAt(his, s, undefined, n)).toBe(1);
+    expect(sipShareAt(his, his.steps - 1, undefined, n)).toBe(0);
     // 11 steps each way: the half stands between the 5th and the 6th
-    expect(sipShareAt(his, 5, n) + sipShareAt(his, 6, n)).toBeCloseTo(1, 12);
-    expect(sipShareAt(his, 5, n)).toBeLessThan(0.5);
-    expect(sipShareAt(his, his.back + 5, n) + sipShareAt(his, his.back + 6, n)).toBeCloseTo(1, 12);
-    expect(sipShareAt(his, his.back + 5, n)).toBeGreaterThan(0.5);
-    for (let s = 1; s < his.steps; s++) expect(Math.abs(sipShareAt(his, s, n) - sipShareAt(his, s - 1, n))).toBeLessThanOrEqual(1.5 / 11 + 1e-9);
+    expect(sipShareAt(his, 5, undefined, n) + sipShareAt(his, 6, undefined, n)).toBeCloseTo(1, 12);
+    expect(sipShareAt(his, 5, undefined, n)).toBeLessThan(0.5);
+    expect(sipShareAt(his, his.back + 5, undefined, n) + sipShareAt(his, his.back + 6, undefined, n)).toBeCloseTo(1, 12);
+    expect(sipShareAt(his, his.back + 5, undefined, n)).toBeGreaterThan(0.5);
+    for (let s = 1; s < his.steps; s++) expect(Math.abs(sipShareAt(his, s, undefined, n) - sipShareAt(his, s - 1, undefined, n))).toBeLessThanOrEqual(1.5 / 11 + 1e-9);
     // eased at both ends: the first and the last step of each taking-off are its smallest
-    expect(sipShareAt(his, 1, n) - sipShareAt(his, 0, n)).toBeLessThan(0.03);
-    expect(sipShareAt(his, his.grab, n) - sipShareAt(his, his.grab - 1, n)).toBeLessThan(0.03);
+    expect(sipShareAt(his, 1, undefined, n) - sipShareAt(his, 0, undefined, n)).toBeLessThan(0.03);
+    expect(sipShareAt(his, his.grab, undefined, n) - sipShareAt(his, his.grab - 1, undefined, n)).toBeLessThan(0.03);
     // without the count the share is the common one
-    for (let s = 0; s < his.steps; s++) expect(sipShareAt(his, s)).toBe(sipShareAt(his, s, SIP_EASE_STEPS));
+    for (let s = 0; s < his.steps; s++) expect(sipShareAt(his, s)).toBe(sipShareAt(his, s, undefined, SIP_EASE_STEPS));
   });
   it("the plus side: all off from 3 steps before the grab to 3 after the back, over 8 steps each way, eased at both ends, no step over 1.5 / 8", () => {
-    expect(sipSharePlusAt(his, 0, plus, n)).toBe(0);
-    for (let s = his.grab - 3; s <= his.back + 3; s++) expect(sipSharePlusAt(his, s, plus, n)).toBe(1);
-    expect(sipSharePlusAt(his, 4, plus, n)).toBeCloseTo(0.5, 12);
-    expect(sipSharePlusAt(his, his.back + 7, plus, n)).toBeCloseTo(0.5, 12);
-    expect(sipSharePlusAt(his, his.steps - 1, plus, n)).toBe(0);
-    for (let s = 1; s < his.steps; s++) expect(Math.abs(sipSharePlusAt(his, s, plus, n) - sipSharePlusAt(his, s - 1, plus, n))).toBeLessThanOrEqual(1.5 / 8 + 1e-9);
-    expect(sipSharePlusAt(his, 1, plus, n) - sipSharePlusAt(his, 0, plus, n)).toBeLessThan(0.05);
-    expect(sipSharePlusAt(his, his.grab - 3, plus, n) - sipSharePlusAt(his, his.grab - 4, plus, n)).toBeLessThan(0.05);
+    expect(sipSharePlusAt(his, 0, plus, undefined, n)).toBe(0);
+    for (let s = his.grab - 3; s <= his.back + 3; s++) expect(sipSharePlusAt(his, s, plus, undefined, n)).toBe(1);
+    expect(sipSharePlusAt(his, 4, plus, undefined, n)).toBeCloseTo(0.5, 12);
+    expect(sipSharePlusAt(his, his.back + 7, plus, undefined, n)).toBeCloseTo(0.5, 12);
+    expect(sipSharePlusAt(his, his.steps - 1, plus, undefined, n)).toBe(0);
+    for (let s = 1; s < his.steps; s++) expect(Math.abs(sipSharePlusAt(his, s, plus, undefined, n) - sipSharePlusAt(his, s - 1, plus, undefined, n))).toBeLessThanOrEqual(1.5 / 8 + 1e-9);
+    expect(sipSharePlusAt(his, 1, plus, undefined, n) - sipSharePlusAt(his, 0, plus, undefined, n)).toBeLessThan(0.05);
+    expect(sipSharePlusAt(his, his.grab - 3, plus, undefined, n) - sipSharePlusAt(his, his.grab - 4, plus, undefined, n)).toBeLessThan(0.05);
     // a clip with no room after the back for the 3 steps: the common share there
     const tight: SipRow = { ...his, steps: his.back + 3 };
-    for (let s = his.back + 1; s < tight.steps; s++) expect(sipSharePlusAt(tight, s, plus, n)).toBe(sipShareAt(tight, s, n));
+    for (let s = his.back + 1; s < tight.steps; s++) expect(sipSharePlusAt(tight, s, plus, undefined, n)).toBe(sipShareAt(tight, s, undefined, n));
   });
   it("Vince's share after the grab is the common one, as before (he has no `after`)", () => {
     expect(SIP_EASE_PLUS.Vince!.after).toBeUndefined();
@@ -198,9 +202,9 @@ describe("Donnie's own ease (B1750 (1))", () => {
   it("the two shares for what is drawn carry his count", () => {
     const rows = new Map<string, SipRow>([["sip.1", his]]);
     for (let s = 0; s < his.steps; s++) {
-      const both = lookOffsAt(rows, { as: "PLAYS", name: "sip.1", step: s } as Drawn, plus, n);
-      expect(both.off).toBe(sipShareAt(his, s, n));
-      expect(both.plus).toBe(sipSharePlusAt(his, s, plus, n));
+      const both = lookOffsAt(rows, { as: "PLAYS", name: "sip.1", step: s } as Drawn, plus, undefined, undefined, n);
+      expect(both.off).toBe(sipShareAt(his, s, undefined, n));
+      expect(both.plus).toBe(sipSharePlusAt(his, s, plus, undefined, n));
     }
   });
 });

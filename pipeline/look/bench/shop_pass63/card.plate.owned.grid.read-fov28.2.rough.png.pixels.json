@@ -1,0 +1,44 @@
+{
+  "what": "a pixel counts as print when its luminance (linear, 0.2126 R + 0.7152 G + 0.0722 B) is under half the median of its crop; a pale word's pixel when over half the crop's greatest; heights are rows with print, strokes the commonest run of print along a row",
+  "pixelsToADegreeAtTheMiddle": 25,
+  "ownedInTheGrid": {
+    "crop": [
+      482,
+      253,
+      548,
+      269
+    ],
+    "letters": [
+      {
+        "heightPx": 15,
+        "firstStrokePx": 3,
+        "widthPx": 12
+      },
+      {
+        "heightPx": 14,
+        "firstStrokePx": 9,
+        "widthPx": 11
+      },
+      {
+        "heightPx": 14,
+        "firstStrokePx": 3,
+        "widthPx": 9
+      },
+      {
+        "heightPx": 14,
+        "firstStrokePx": 8,
+        "widthPx": 9
+      },
+      {
+        "heightPx": 14,
+        "firstStrokePx": 3,
+        "widthPx": 9
+      }
+    ],
+    "byTheMeasure": {
+      "capitalPx": 13.6,
+      "strokePx": 3.5
+    }
+  },
+  "readBy": "the shop's builder's script over this file; the constants PIXELS of tests/shop.print are these numbers"
+}

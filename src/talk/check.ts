@@ -117,6 +117,13 @@ export const brokenRules = (said: readonly Said[], happenings: readonly Happenin
     if (BLOCK(s.moment) === "D2") broken.push(`${at(s.tick)}: the story ${s.moment} was broken in the middle of ${s.lineId}`);
     cutMoments.add(`${nightOf(s.tick)}|${s.moment}`);
   }
+  // A story's conditions are asked each time an entry of it is about to begin (section 3; the lead's B1966, point 3).
+  // The talk marks an entry that began with one of them not true (Said.needsUntrue): each is named here.
+  // What this cannot see (the lead's B2088, point 1): the mark is read when the entry begins, and inside a tick the game asks the talk before a man's move lands.
+  // So an entry begun on the very tick of Donnie's bluffing move was asked with the condition true: it is not marked and does not count as begun untrue (tests/talk.sametick.test.ts binds what follows).
+  for (const s of said) {
+    if (s.what !== "stop" && s.needsUntrue && s.needsUntrue.length) broken.push(`${at(s.tick)}: ${s.lineId} of the story ${s.moment} begins while a condition of the story is not true (${s.needsUntrue.join(", ")})`);
+  }
   // A cut exchange is never heard again: checked above for lines after the stop; a line of the same
   // moment before the stop is the exchange itself.
   // Sal never says both his A7 line and his A10 line for one win.

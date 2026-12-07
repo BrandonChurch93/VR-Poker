@@ -14,7 +14,7 @@ import { enteredOf, HOME_PERFORMANCE, performanceAt, playedFor, type Now } from 
 import { makePoser } from "../../men/mix";
 import { laidOverOf, makeLaughOver, noteLaid, type LaughOverBody } from "../../men/laughover";
 import { ACT_OF_LINE, BOOK } from "./played";
-import { lookEased, lookOffAt, lookOffsAt, SIP_EASE_PLUS, SIP_EASE_STEPS_OF, sipRowOf, type HoldPose, type LookOff, type SipRow } from "../../men/sip";
+import { lookEased, lookOffAt, lookOffsAt, SIP_EASE_PLUS, SIP_EASE_STEPS_OF, SIP_RELEASE, sipRowOf, type HoldPose, type LookOff, type SipRow } from "../../men/sip";
 import { attachDonnieProps, type DonnieProps, type DonniePropState } from "./props";
 
 /** Chest rise at full breath in (metres), matching Donnie's puppet idle config. */
@@ -261,10 +261,11 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     poseDrawn(drawn);
     root.updateMatrixWorld(true);
     // While he drinks the head is the clip's: the share of the look's turn taken off on this step.
-    // His own count of steps the turn is taken off over (src/scenes/men/sip.ts, SIP_EASE_STEPS_OF).
-    const off = lookOffAt(sips, now, SIP_EASE_STEPS_OF.Donnie);
+    // His own count of steps the turn is taken off over (src/scenes/men/sip.ts, SIP_EASE_STEPS_OF) and his own
+    // release after `back` (SIP_RELEASE).
+    const off = lookOffAt(sips, now, SIP_RELEASE.Donnie, SIP_EASE_STEPS_OF.Donnie);
     // His own ease on the plus side of the shoulders' yaw (src/scenes/men/sip.ts, SIP_EASE_PLUS): the two shares.
-    const offs = lookOffsAt(sips, now, SIP_EASE_PLUS.Donnie, SIP_EASE_STEPS_OF.Donnie);
+    const offs = lookOffsAt(sips, now, SIP_EASE_PLUS.Donnie, undefined, SIP_RELEASE.Donnie, SIP_EASE_STEPS_OF.Donnie);
     order.push("action");
 
     // 2. Face / live look / breath calculation.
@@ -377,7 +378,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
               let yaw = face.shoulders.yaw;
               if (!o.face) {
                 root.updateMatrixWorld(true);
-                yaw = faceOf(lookTickBefore(s), lookOffsAt(sips, d, SIP_EASE_PLUS.Donnie, SIP_EASE_STEPS_OF.Donnie)).shoulders.yaw;
+                yaw = faceOf(lookTickBefore(s), lookOffsAt(sips, d, SIP_EASE_PLUS.Donnie, undefined, SIP_RELEASE.Donnie, SIP_EASE_STEPS_OF.Donnie)).shoulders.yaw;
               }
               yawOnTop(chest, yaw);
               riseOnTop(chest, breathM);

@@ -64,7 +64,13 @@ export const movesSystem = (port: TablePort): System => {
       const units = past.money.reduce((s, m) => s + m.units, 0);
       const seen = past.money.map((m) => m.id).sort().join(",");
       const busy = port.playerThingsBusy(world, "money");
-      if (units < r.toldStacks) r.toldStacks = units; // slid back, taken into the pot or picked up again
+      // slid back, taken into the pot or picked up again: what is told comes down to what lies there. NOT WHILE HIS
+      // MONEY IS BUSY (the lead's B1776, 2, Dec 6, 2026). MEASURED before this, a merge with the table's f18eb4f9,
+      // tests/hands.bet.test.ts row 2: his two stacks, told as a push of 2 at tick 5157, lay on the pot's stacks;
+      // the stack under them was taken on tick 5158 and both dropped 6.0 mm, awake for 6 ticks; the count of what
+      // sleeps past his line went 2, 0, 1, what was told came down to 0, and the one left was read as a new push
+      // of 1 at tick 5259, which the game refused (out of turn). What sleeps is counted only once all of it sleeps.
+      if (!busy && units < r.toldStacks) r.toldStacks = units;
       if (seen !== r.seenStacks || busy || r.stacksSince < 0) r.stacksSince = tick;
       r.seenStacks = seen;
       const fresh = units - r.toldStacks;
