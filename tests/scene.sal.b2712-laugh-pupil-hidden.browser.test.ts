@@ -4,8 +4,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { spawn, type ChildProcess } from 'node:child_process';
 import { createRequire } from 'node:module';
 import path from 'node:path';
-import { readTheList } from '../src/sound/testing/listread.ts';
-import { makeWorldTake, worldTakeText } from '../src/capture/worldtake.ts';
+import { readTheList } from '../src/sound/testing/listread';
+import { makeWorldTake, worldTakeText } from '../src/capture/worldtake';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const require = createRequire(path.join(ROOT, 'package.json'));
@@ -92,7 +92,7 @@ describe('sal laughing pupil hidden share (B2712 (2))', () => {
         await page.goto(`${baseUrl}?mode=capture&preset=night.first&line=F1.03&seed=1988&tier=${tier}&dart=0&width=64&height=48`, { waitUntil: 'domcontentloaded' });
         await page.waitForFunction(() => Boolean((window as any).vrPoker?.ready), null, { timeout: 90_000 });
         await page.evaluate(() => (window as any).vrPoker.ready);
-        const patches = await page.evaluate(async ({ seatEye, w, h, tkText }) => {
+        const patches = await page.evaluate(async ({ seatEye, w, h, tkText }: any) => {
           const v = (window as any).vrPoker;
           v.setCaptions(false);
           await v.loadTake(tkText);

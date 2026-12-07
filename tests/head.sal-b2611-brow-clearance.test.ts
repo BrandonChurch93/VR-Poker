@@ -117,7 +117,7 @@ function measureMinInnerClearanceMm(
   posMm: Float32Array,
   innerBrowVs: number[],
   skinTris: number[],
-): { minMm: number; below030: number; below020: number } {
+): { minMm: number; minV: number; below030: number; below020: number } {
   const nTri = skinTris.length / 3;
   const triN = new Float32Array(nTri * 3);
   for (let t = 0; t < nTri; t++) {

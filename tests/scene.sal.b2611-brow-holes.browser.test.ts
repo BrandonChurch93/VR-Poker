@@ -190,7 +190,7 @@ describe('sal brow holes and lower-edge bites (B2611/B2617)', () => {
           await page.waitForFunction(() => Boolean((window as any).vrPoker?.ready), null, { timeout: 90_000 });
           await page.evaluate(() => (window as any).vrPoker.ready);
           const shotBoxes = { close13: BOXES.close13[shot.key], seat70: BOXES.seat70[shot.key] };
-          const patches = await page.evaluate(async ({ seatEye, w, h, shot, shotBoxes }) => {
+          const patches = await page.evaluate(async ({ seatEye, w, h, shot, shotBoxes }: any) => {
             const v = (window as any).vrPoker;
             v.setCaptions(false);
             const tk = await v.makeTake({ preset: shot.preset, seed: shot.seed, captions: false, line: shot.line });
