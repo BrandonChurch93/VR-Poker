@@ -46,6 +46,14 @@ file; the rulings are named by their numbers in the lead's mail.
     along its length, so a crease across it is a few px wide.
   - Occlusion alone (the roughness sheet's red channel at 0.4 in the creases, `occlusionTexture` set): the sleeves'
     mean falls by 1.2 and 1.9 lum on film and the count stands. It lands only after a blind read (ruling B2694, 2).
+  - What the seat sees of the sleeve at rest (MEASURED on a still with the rough sheet's denim tile painted as a
+    code, hue for u and a line each 20 mm): only u 0.33 to 0.67 round the arm and the first 65 mm up from the hem,
+    0.075 of the picture. Along the arm 20 mm is about 15 px, round it about 42 px. `fold_measure.py` wears 10 px off
+    the outline, so it counts on a band about 190 by 30 px; a dent further up the arm than 52 mm is not counted.
+  - How much a dent darkens there (MEASURED, 3 px blur, against the standing still): soft dents 12 mm wide with slopes
+    up to 0.44 by 3 to 5 lum; 11 mm wide with slopes up to 0.94 by 6 to 8, up to 1.41 by 10 to 12; occlusion 0.5 on
+    the floor by 13 to 19 on a cloth of lum 67 to 86. The forearm's own shading spreads 11 lum (one deviation) round
+    its 40 px surround, so a dent on a lit part must fall by more than that part stands over its surround to count.
 
 ## Carrying a change into the standing hand files
 
