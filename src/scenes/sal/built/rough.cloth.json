@@ -2,7 +2,7 @@
  "about": "Made by `npm run sal:roughcloth` (tools/sal_rough_cloth.mjs) from the rough body file. Do not edit by hand; after any change of that file run the command again and commit this file with it. tie: the colour the build painted on the corners (COLOR_0, linear) of the tie's triangles in mesh sal_body, taken over each triangle's mean corner colour: mean, the least and greatest red, the least and greatest green over red and blue over red. The tie's triangles are those with a corner off the one UV all other corners share (only the tie is laid on the picture sal_tie_stripes_rough). tests/scene.sal.collar.test.ts counts the tie's knot by place and by this colour, and holds this file to the sha256 of the file on the disk.",
  "from": {
   "file": "public/assets/men/sal-body.rough.glb",
-  "sha256": "2be15b5ad476a46745eed17e042ea36f50451566769095f7982913f5cd4df6da"
+  "sha256": "0e8ef9f171c01a723e60fff99d638a5d0490e0046fbd3a079057808ccc515133"
  },
  "mesh": "sal_body",
  "triangles": 2646,
