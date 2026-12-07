@@ -4,9 +4,10 @@
 //   (2) Seated player page hides builder's text and fills window width at 16:9 down to 1,280 px wide.
 //   (3) Cold load makes < 60 HTTP requests (0 failed, 0 console errors); second load serves >= 90% of
 //       bytes from Cache Storage via the Service Worker even with Cache-Control: no-store.
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
-import { extname, normalize, resolve } from "node:path";
+import { tmpdir } from "node:os";
+import { extname, join, normalize, resolve } from "node:path";
 import { execSync } from "node:child_process";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Browser } from "playwright-core";
@@ -37,6 +38,7 @@ interface Hit {
 
 describe("B2821 (1)-(3): built site lobby still, full-width player layout, packed cold load & SW cache", () => {
   const distDir = resolve(process.cwd(), "dist");
+  let activeDir = distDir;
   let server: Server;
   let baseUrl = "";
   let browser: Browser;
@@ -49,8 +51,9 @@ describe("B2821 (1)-(3): built site lobby still, full-width player layout, packe
     server = createServer((req, res) => {
       const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
       const rel = urlPath === "/" ? "index.html" : urlPath.replace(/^\/+/, "");
-      const full = resolve(distDir, normalize(rel));
-      if (!full.startsWith(distDir) || !existsSync(full) || statSync(full).isDirectory()) {
+      const root = activeDir;
+      const full = resolve(root, normalize(rel));
+      if (!full.startsWith(root) || !existsSync(full) || statSync(full).isDirectory()) {
         serverHits.push({ path: urlPath, status: 404, bytes: 0 });
         res.writeHead(404, { "cache-control": "no-store" });
         res.end("not found");
@@ -181,6 +184,108 @@ describe("B2821 (1)-(3): built site lobby still, full-width player layout, packe
 
     expect(warmHits.filter((h) => h.status >= 400)).toEqual([]);
     expect(cachedPct).toBeGreaterThanOrEqual(90);
+
+    // ---- B2868 (3a): UPGRADE TO NEWER BUILD (NEW PACK HASH + NEW COMMIT + NEW SW CACHE) ----
+    // Simulate a newer deploy on the same origin: one pack's hash changes, old pack is removed,
+    // page commit + lobby-still.json commit + sw.js CACHE_NAME all advance to commitB.
+    const tmpRoot = mkdtempSync(join(tmpdir(), "vrp-upgrade-"));
+    try {
+      const manifestA = JSON.parse(readFileSync(join(distDir, "packs/manifest.json"), "utf8")) as {
+        commit: string;
+        faces: string;
+        audioIndex: string;
+        audioPacks: string[];
+      };
+      const commitA = manifestA.commit;
+      const commitB = "b286800000000000000000000000000000000001";
+      const oldFacesRel = manifestA.faces;
+      const newFacesRel = "packs/faces.b2868new.json";
+
+      // Copy minimal top-level + packs + assets needed for Build B, symlinking unchanged heavy dirs if needed.
+      // Instead of copying 240 MB, copy only the changed files into tmpRoot and serve with fallback to distDir
+      // EXCEPT the removed oldFacesRel (which must 404 if requested!).
+      cpSync(join(distDir, "index.html"), join(tmpRoot, "index.html"));
+      cpSync(join(distDir, "lobby-still.png"), join(tmpRoot, "lobby-still.png"));
+      cpSync(join(distDir, "sw.js"), join(tmpRoot, "sw.js"));
+      cpSync(join(distDir, "packs"), join(tmpRoot, "packs"), { recursive: true });
+      cpSync(join(distDir, "assets"), join(tmpRoot, "assets"), { recursive: true });
+
+      // Replace old faces pack with new hashed faces pack and remove old one.
+      cpSync(join(tmpRoot, oldFacesRel), join(tmpRoot, newFacesRel));
+      rmSync(join(tmpRoot, oldFacesRel));
+
+      // Update packs/manifest.json
+      const manifestB = { ...manifestA, commit: commitB, faces: newFacesRel };
+      writeFileSync(join(tmpRoot, "packs/manifest.json"), JSON.stringify(manifestB, null, 2) + "\n");
+
+      // Update lobby-still.json with commitB
+      const stillMetaA = JSON.parse(readFileSync(join(distDir, "lobby-still.json"), "utf8")) as Record<string, unknown>;
+      writeFileSync(join(tmpRoot, "lobby-still.json"), JSON.stringify({ ...stillMetaA, commit: commitB }, null, 2) + "\n");
+
+      // Update main JS bundle hash + embedded commit string from commitA -> commitB
+      const htmlA = readFileSync(join(tmpRoot, "index.html"), "utf8");
+      const jsMatch = htmlA.match(/src="(\.\/assets\/index-[^"]+\.js)"/);
+      expect(jsMatch).not.toBeNull();
+      const oldJsRel = jsMatch![1].replace(/^\.\//, "");
+      const newJsRel = "assets/index-b2868new.js";
+      const jsText = readFileSync(join(tmpRoot, oldJsRel), "utf8").split(commitA).join(commitB);
+      writeFileSync(join(tmpRoot, newJsRel), jsText);
+      rmSync(join(tmpRoot, oldJsRel));
+      writeFileSync(join(tmpRoot, "index.html"), htmlA.split(oldJsRel).join(newJsRel));
+
+      // Update sw.js CACHE_NAME to commitB
+      const swText = readFileSync(join(tmpRoot, "sw.js"), "utf8").replace(
+        /const CACHE_NAME = "[^"]+";/,
+        `const CACHE_NAME = "vr-poker-${commitB.slice(0, 12)}";`,
+      );
+      writeFileSync(join(tmpRoot, "sw.js"), swText);
+
+      // Symlink unchanged heavy asset directories (models, baked, audio) into tmpRoot so Build B is complete
+      // while oldFacesRel and oldJsRel are truly absent (404 if requested).
+      const { symlinkSync } = await import("node:fs");
+      for (const dir of ["models", "baked", "audio"]) {
+        if (existsSync(join(distDir, dir))) symlinkSync(join(distDir, dir), join(tmpRoot, dir));
+      }
+
+      activeDir = tmpRoot;
+      serverHits = [];
+      await page.goto(`${baseUrl}/?seed=2`, { waitUntil: "load" });
+      await page.waitForFunction(() => Boolean((window as unknown as { vrPoker?: { ready?: Promise<unknown> } }).vrPoker?.ready));
+      await page.evaluate(() => (window as unknown as { vrPoker: { ready: Promise<unknown> } }).vrPoker.ready);
+      await page.waitForFunction(() => {
+        const btn = document.getElementById("sit") as HTMLButtonElement | null;
+        return Boolean(btn && !btn.disabled);
+      });
+      await page.waitForTimeout(1500);
+
+      const upgradeHits = [...serverHits];
+      const upgradeFailed = upgradeHits.filter((h) => h.status >= 400);
+      const hitPaths = upgradeHits.map((h) => h.path);
+      const after = await page.evaluate(async () => {
+        const metaRes = await fetch("./lobby-still.json");
+        const meta = metaRes.ok ? ((await metaRes.json()) as Partial<LobbyStillMeta>) : null;
+        const info = (window as unknown as { vrPoker: { info(): { hashes?: { commit?: string } } } }).vrPoker.info();
+        const cacheKeys = "caches" in window ? await caches.keys() : [];
+        return { meta, pageCommit: info?.hashes?.commit ?? "", cacheKeys };
+      });
+      console.log(
+        `B2868 (3a) upgrade: ${upgradeHits.length} requests (${upgradeFailed.length} failed), pageCommit=${after.pageCommit.slice(0, 12)}, stillCommit=${(after.meta?.commit ?? "").slice(0, 12)}, caches=${JSON.stringify(after.cacheKeys)}`,
+      );
+      expect(upgradeFailed).toEqual([]);
+      expect(hitPaths).toContain(`/${newFacesRel}`);
+      expect(hitPaths).toContain(`/${newJsRel}`);
+      expect(hitPaths).toContain("/lobby-still.png");
+      expect(hitPaths).not.toContain(`/${oldFacesRel}`);
+      expect(hitPaths).not.toContain(`/${oldJsRel}`);
+      expect(after.pageCommit).toBe(commitB);
+      expect(checkLobbyStillCommit(after.pageCommit, after.meta).ok).toBe(true);
+      expect(after.cacheKeys).toContain(`vr-poker-${commitB.slice(0, 12)}`);
+      expect(after.cacheKeys).not.toContain(`vr-poker-${commitA.slice(0, 12)}`);
+    } finally {
+      activeDir = distDir;
+      rmSync(tmpRoot, { recursive: true, force: true });
+    }
+
     expect(errors).toEqual([]);
     await context.close();
   }, 240_000);
