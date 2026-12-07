@@ -1,0 +1,90 @@
+{
+ "made": "Dec 6, 2026, 10:42 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "a8741a9e6228f21e029a56b95646412601fb674c",
+ "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+ "lookSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "what": "live play, ?handsBound=1: a thing of his own taken, held over a place of the far felt, the button let up; one clip from the eyes, a frame every 2 tick(s), 30 ticks before the button up to 150 after",
+ "tier": "rough",
+ "preset": "hand.before-draw",
+ "format": "1280x720, 30 frames a second, h264",
+ "reading": {
+  "seed": 1987,
+  "thing": "stack.You.0",
+  "kind": "stack",
+  "layAt": [
+   -0.3225622037071735,
+   0.743,
+   0.30038693319447335
+  ],
+  "hand": "left",
+  "place": [
+   0,
+   0.74,
+   -0.3
+  ],
+  "pointer": [
+   0,
+   -0.27428348299655275
+  ],
+  "settledAfter": [
+   61,
+   61,
+   80,
+   61
+  ],
+  "ticksBeforeTheButtonUp": 30,
+  "ticksAfter": 150,
+  "ticksAFrame": 2,
+  "frames": 91,
+  "framesASecond": 30,
+  "letGoTicksAfterTheButtonUp": 5,
+  "wristStepsMmFromTheButtonUpToTheLetGo": [
+   33.33,
+   33.33,
+   33.33,
+   33.33,
+   33.33,
+   16.48
+  ],
+  "placesNamedInTheHandsSlice": [
+   {
+    "after": 5,
+    "id": "stack.You.0",
+    "at": [
+     0,
+     -0.2999999999999998
+    ],
+    "tick": 4685
+   }
+  ],
+  "firstRestAfterTheLetGo": {
+   "ticksAfterTheButtonUp": 22,
+   "thing": [
+    0,
+    0.743,
+    -0.2999999999999998
+   ],
+   "fromThePlaceAcrossTheFeltMm": 1.6653345369377348e-13
+  },
+  "movesAgainTicksAfterTheButtonUp": null,
+  "firstTickLyingStillToTheEnd": 22,
+  "stillMovingAtTheLastFrame": false,
+  "thingAtTheLastFrame": [
+   0,
+   0.743,
+   -0.2999999999999998
+  ],
+  "whereAtTheLastFrame": "table",
+  "fromThePlaceAcrossTheFeltMm": 1.6653345369377348e-13
+ }
+}
