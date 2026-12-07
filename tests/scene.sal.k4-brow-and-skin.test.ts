@@ -13,9 +13,15 @@ type K4BrowStats = {
   roughCrumbsDark: number;
   roughCrumbsMinLum: number;
   roughCrumbsSkinMed: number;
+  filmRightDotDark: number;
+  filmRightDotMinLum: number;
+  filmRightDotSkinMed: number;
+  roughRightDotDark: number;
+  roughRightDotMinLum: number;
+  roughRightDotSkinMed: number;
 };
 
-function measureK4Item1(): K4BrowStats {
+function measureK4Brows(): K4BrowStats {
   const filmPath = path.join(ROOT, "public/assets/men/sal-head.film.glb");
   const roughPath = path.join(ROOT, "public/assets/men/sal-head.rough.glb");
   const py = `
@@ -46,6 +52,12 @@ f_flap = film[356:368, 295:325]
 r_skin = float(np.median(rough[128:135, 56:88]))
 r_sub = rough[119:130, 56:88]
 
+fr_skin = float(np.median(film[382:395, 465:520]))
+fr_sub = film[358:385, 465:520]
+
+rr_skin = float(np.median(rough[128:135, 102:134]))
+rr_sub = rough[119:130, 102:134]
+
 print(json.dumps({
     "filmCrumbsDark": int((f_sub < f_skin - 25.0).sum()),
     "filmCrumbsMinLum": float(f_sub.min()),
@@ -55,6 +67,12 @@ print(json.dumps({
     "roughCrumbsDark": int((r_sub < r_skin - 25.0).sum()),
     "roughCrumbsMinLum": float(r_sub.min()),
     "roughCrumbsSkinMed": r_skin,
+    "filmRightDotDark": int((fr_sub < fr_skin - 25.0).sum()),
+    "filmRightDotMinLum": float(fr_sub.min()),
+    "filmRightDotSkinMed": fr_skin,
+    "roughRightDotDark": int((rr_sub < rr_skin - 25.0).sum()),
+    "roughRightDotMinLum": float(rr_sub.min()),
+    "roughRightDotSkinMed": rr_skin,
 }))
 `;
   const out = execFileSync("python3", ["-c", py, filmPath, roughPath], { encoding: "utf8" });
@@ -63,12 +81,21 @@ print(json.dumps({
 
 describe("B2004 (2) k4 Sal head brow under-edge crumbs and skin rows", () => {
   it("k4 item 1: viewer-left brow under-edge has 0 dark crumbs on upper lid and 0 torn hanging flap px on film and rough", () => {
-    const s = measureK4Item1();
+    const s = measureK4Brows();
     console.log(
       `MEASURED k4 item 1 (brow under-edge crumbs): filmCrumbs=${s.filmCrumbsDark} (minLum=${s.filmCrumbsMinLum.toFixed(1)}, skinMed=${s.filmCrumbsSkinMed.toFixed(1)}), filmFlap=${s.filmFlapDark} (minLum=${s.filmFlapMinLum.toFixed(1)}), roughCrumbs=${s.roughCrumbsDark} (minLum=${s.roughCrumbsMinLum.toFixed(1)}, skinMed=${s.roughCrumbsSkinMed.toFixed(1)})`,
     );
     expect(s.filmCrumbsDark, "film viewer-left lid under brow dark crumb px").toBe(0);
     expect(s.filmFlapDark, "film viewer-left brow hanging flap dark px").toBe(0);
     expect(s.roughCrumbsDark, "rough viewer-left lid under brow dark crumb/flap px").toBe(0);
+  });
+
+  it("k4 item 2: viewer-right brow underside has 0 dark dot px on upper lid on film and rough", () => {
+    const s = measureK4Brows();
+    console.log(
+      `MEASURED k4 item 2 (dark dot under right brow): filmRightDot=${s.filmRightDotDark} (minLum=${s.filmRightDotMinLum.toFixed(1)}, skinMed=${s.filmRightDotSkinMed.toFixed(1)}), roughRightDot=${s.roughRightDotDark} (minLum=${s.roughRightDotMinLum.toFixed(1)}, skinMed=${s.roughRightDotSkinMed.toFixed(1)})`,
+    );
+    expect(s.filmRightDotDark, "film viewer-right lid under brow dark dot px").toBe(0);
+    expect(s.roughRightDotDark, "rough viewer-right lid under brow dark dot px").toBe(0);
   });
 });
