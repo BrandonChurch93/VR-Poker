@@ -367,6 +367,15 @@
    "to": 3.99
   },
   "firstWordAfterSound": 1.233,
+  "wordlessStart": {
+   "start": 0.03,
+   "end": 1.263,
+   "heard": "",
+   "measured": true,
+   "by": "the file's own sound (MEASURED), no hearing",
+   "rule": "the lead's ruling B2180 (2), Dec 6, 2026",
+   "note": "the file sounds before the row's first word and the script's `sound_lead` asks for a wordless sound there: `start` is the file's first sounding slice and `end` the end of that sound as the lead named it, read off the file (MEASURED); `heard` is empty, for no hearing wrote a syllable for it. What the sound is: UNKNOWN until a person has heard it"
+  },
   "ruled": {
    "rule": "the lead's ruling B2143 (2), Dec 6, 2026, 10:39 PM MT: placed in the game's list at no credits, listen-first, the timing written from the aligner's times as they stand",
    "fault": "the tool is not sure of \"the\" (score 0.065, at 1.423 to 1.524 s): its own score for the word is under 0.1",

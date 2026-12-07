@@ -995,8 +995,15 @@ export const shipVoice = (rowId, ctx) => {
 /** The flags the timing check gives a shipped voice row for the list to listen to first, or []. Pure. */
 /** The lead's ruling B2143 (2): a row with no cut, placed from the take he names, "flagged for Brandon's ear with what the tools wrote beside each". */
 export const RULED_TAKE = "placed in the list by the lead's ruling from a take that missed a check";
+/** The lead's ruling B2143 (4): a first take of his order that missed on its words, shipped listen-first with no second take. */
+export const FIRST_TAKE_MISSED = "a first take that missed on its words, in the list by the lead's ruling";
 /** The listen-first reason of a cut written by pipeline/sound/ruledtake.mjs; none for any other cut. Pure. */
-export const ruledTakeFlags = (cut) => (cut?.ruledTake ? [`${RULED_TAKE} (${cut.ruledTake.rule}): this is its take ${cut.ruledTake.take}, ${cut.ruledTake.why}. The check it missed, as the ledger says: ${cut.ruledTake.missed}. ${cut.ruledTake.heard} (STATED by tools, not a hearing). Both its takes missed and no third take was bought. Nobody in the build has heard it: UNKNOWN which words are said`] : []);
+export const ruledTakeFlags = (cut) => {
+  if (!cut?.ruledTake) return [];
+  const t = cut.ruledTake;
+  if (/B2143 \(4\)/.test(t.rule)) return [`${FIRST_TAKE_MISSED} (${t.rule}): this is its take ${t.take}, ${t.why}. The check it missed, as the ledger says: ${t.missed}. ${t.heard} (STATED by tools, not a hearing). It has no second take now. Nobody in the build has heard it: UNKNOWN which words are said`];
+  return [`${RULED_TAKE} (${t.rule}): this is its take ${t.take}, ${t.why}. The check it missed, as the ledger says: ${t.missed}. ${t.heard} (STATED by tools, not a hearing). Both its takes missed and no third take was bought. Nobody in the build has heard it: UNKNOWN which words are said`];
+};
 
 export const timingFlags = (e) => {
   const t = e?.timing;

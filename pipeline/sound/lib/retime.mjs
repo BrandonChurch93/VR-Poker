@@ -52,8 +52,12 @@ export const WORDLESS_START = {
   // (0.03 to 1.24 s), so the caption starts at the first word and the mouth follows the wordless rule". Its start is
   // not a hearing's syllables (both hearings put the row's own "Ohh," there, STATED): it is the MEASURED sound
   // before the first word, and `span` is the span the lead named. What the sound is stays UNKNOWN until heard.
-  rows: [{ id: "C4.05", by: "B827" }, { id: "D2.41", by: "B854" }, { id: "C6.04", by: "B1082" }, { id: "B3.05", by: "B1200", span: { start: 0.03, end: 1.24 } }],
-  rules: { "C6.04": "the lead's mail B1082 (1), Dec 5, 2026", "B3.05": "the lead's mail B1200 (b), Dec 5, 2026" },
+  // E5.08 (B2180 (2), Dec 6, 2026, 11:22 PM MT): "add its wordless start, MEASURED (the file's first sound to the
+  // first word at 1.263 s), row first, as B3.05 carries its own." Its file sounds without a break from 0.03 s past
+  // its first word (one sounding run, 0.03 to 1.56 s, MEASURED), so no silence ends the span: `toFirstWord` ends
+  // it at the first word's start, as he names it. What the sound is stays UNKNOWN until heard.
+  rows: [{ id: "C4.05", by: "B827" }, { id: "D2.41", by: "B854" }, { id: "C6.04", by: "B1082" }, { id: "B3.05", by: "B1200", span: { start: 0.03, end: 1.24 } }, { id: "E5.08", by: "B2180", span: { start: 0.03, end: 1.263 }, toFirstWord: true }],
+  rules: { "C6.04": "the lead's mail B1082 (1), Dec 5, 2026", "B3.05": "the lead's mail B1200 (b), Dec 5, 2026", "E5.08": "the lead's ruling B2180 (2), Dec 6, 2026" },
 };
 
 /**
@@ -78,8 +82,10 @@ export const measuredWordlessStart = (id, sound, wordTimes, asked) => {
   const row = WORDLESS_START.rows.find((r) => r.id === id && r.span);
   if (!row || !asked.has(id) || !(wordTimes ?? []).length) return null;
   const before = (sound.runs ?? []).filter(([, b]) => b <= wordTimes[0].start + EPS);
-  if (!before.length) return null;
-  const span = { start: r3(sound.from), end: r3(before[before.length - 1][1]) };
+  // `toFirstWord` (E5.08, B2180 (2)): the file sounds on into the first word, so the span ends at the word's start.
+  if (!row.toFirstWord && !before.length) return null;
+  if (row.toFirstWord && !(sound.from < wordTimes[0].start)) return null;
+  const span = { start: r3(sound.from), end: row.toFirstWord ? r3(wordTimes[0].start) : r3(before[before.length - 1][1]) };
   if (Math.abs(span.start - row.span.start) > 0.005 || Math.abs(span.end - row.span.end) > 0.005) return null;
   return { ...span, measured: true, rule: wordlessRuleOf(id) };
 };
@@ -171,8 +177,31 @@ export const RULED_TAKES = {
     "G4.24": { take: "G4.24.take1.remake", why: "the better of its two takes by the tools, by the sound owner's choice of measure: the forced aligner's least score of a word is 0.643 in it and 0.562 in the first take, the mean of its eight scores 0.901 and 0.875; both hearings wrote both takes alike" },
   },
 };
-/** May this cut ship though the ledger's verdict of its take is not "passed"? Only a ruled row's named take, marked by the ruled road. Pure. */
-export const shipsByRuledTake = (cut) => Boolean(cut && placedByRuling(cut.id) && RULED_TAKES.rows[cut.id] && cut.take === RULED_TAKES.rows[cut.id].take && cut.ruledTake?.rule === RULED_TAKES.rule);
+/**
+ * The lead's ruling B2143 (4), Dec 6, 2026, 10:39 PM MT, on the first takes bought by his (3): "A first take that
+ * misses on its words ships listen-first (addendum 009 section 5) and gets no second take now." No list of rows:
+ * the ruling names a kind of take. `pipeline/sound/ruledtake.mjs --row <id>` copies the cut of such a take in with
+ * a `ruledTake` field after reading in the ledger that the call was made on B2143 (3), that it is the unit's one
+ * take, and that every check it missed is one of `wordsChecks` (the checks of the words a tool heard; a take that
+ * missed any other check ships nothing and is named to the lead). The row's word times come by the roads that
+ * stand for every row of the lines without a voice (no word time is ruled here); a row no road places is held out
+ * as B544 (5) says and is named to the lead. Nobody in the build has heard any of them: which words are said is
+ * UNKNOWN until Brandon has heard the row at Review stop 2.
+ */
+export const FIRST_TAKES = {
+  rule: "the lead's ruling B2143 (4), Dec 6, 2026, 10:39 PM MT: a first take that misses on its words ships listen-first (addendum 009 section 5) and gets no second take now",
+  ledgerReason: "B2143 (3)",
+  wordsChecks: ["the words heard in each cut file are the row's own words", "a line voiced alone is not heard with the same other word by both hearings", "a one-word line is said once in its take"],
+};
+/** Did the take miss on its words and on nothing else? `missed` is the ledger's own phrase ("a + b" for two checks). Pure. */
+export const missedOnWords = (missed) => {
+  const each = String(missed ?? "").split(" + ").map((x) => x.trim()).filter(Boolean);
+  return each.length > 0 && each.every((x) => FIRST_TAKES.wordsChecks.some((c) => x.startsWith(c)));
+};
+/** May this cut ship as a first take of the lead's order that missed on its words (B2143 (4))? Only one the ruled road wrote, of a take 1. Pure. */
+export const shipsByFirstTake = (cut) => Boolean(cut && cut.ruledTake?.rule === FIRST_TAKES.rule && cut.take === cut.ruledTake.take && /\.take1$/.test(cut.take ?? "") && missedOnWords(cut.ruledTake.missed));
+/** May this cut ship though the ledger's verdict of its take is not "passed"? Only a ruled row's named take, marked by the ruled road, or a first take of B2143 (4). Pure. */
+export const shipsByRuledTake = (cut) => Boolean(cut && placedByRuling(cut.id) && RULED_TAKES.rows[cut.id] && cut.take === RULED_TAKES.rows[cut.id].take && cut.ruledTake?.rule === RULED_TAKES.rule) || shipsByFirstTake(cut);
 /** Does this row's first word start at the file's first sounding slice by the lead's ruling (B1368 (2))? Pure. */
 export const firstWordFromSound = (id) => HEARD_WORDS.firstWordFromSound.rows.includes(id);
 

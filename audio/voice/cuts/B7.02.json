@@ -1,0 +1,640 @@
+{
+ "id": "B7.02",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "B7.02",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "B7.02.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, then dry] I can see your cards. I wouldn't worry, they're bad.",
+ "scene": {
+  "file": "audio/voice/source/B7.02.take1.wav",
+  "start": 0.14,
+  "end": 3.86
+ },
+ "seconds": 3.72,
+ "words": {
+  "start": 0.02,
+  "end": 3.86
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.08,
+   "end": 0.08
+  },
+  {
+   "c": "I",
+   "start": 0.08,
+   "end": 0.101
+  },
+  {
+   "c": " ",
+   "start": 0.101,
+   "end": 0.181
+  },
+  {
+   "c": "c",
+   "start": 0.181,
+   "end": 0.241
+  },
+  {
+   "c": "a",
+   "start": 0.241,
+   "end": 0.261
+  },
+  {
+   "c": "n",
+   "start": 0.261,
+   "end": 0.282
+  },
+  {
+   "c": " ",
+   "start": 0.282,
+   "end": 0.382
+  },
+  {
+   "c": "s",
+   "start": 0.382,
+   "end": 0.442
+  },
+  {
+   "c": "e",
+   "start": 0.442,
+   "end": 0.503
+  },
+  {
+   "c": "e",
+   "start": 0.503,
+   "end": 0.523
+  },
+  {
+   "c": " ",
+   "start": 0.523,
+   "end": 0.563
+  },
+  {
+   "c": "y",
+   "start": 0.563,
+   "end": 0.603
+  },
+  {
+   "c": "o",
+   "start": 0.603,
+   "end": 0.623
+  },
+  {
+   "c": "u",
+   "start": 0.623,
+   "end": 0.684
+  },
+  {
+   "c": "r",
+   "start": 0.684,
+   "end": 0.704
+  },
+  {
+   "c": " ",
+   "start": 0.704,
+   "end": 0.764
+  },
+  {
+   "c": "c",
+   "start": 0.764,
+   "end": 1.005
+  },
+  {
+   "c": "a",
+   "start": 1.005,
+   "end": 1.026
+  },
+  {
+   "c": "r",
+   "start": 1.026,
+   "end": 1.126
+  },
+  {
+   "c": "d",
+   "start": 1.126,
+   "end": 1.186
+  },
+  {
+   "c": "s",
+   "start": 1.186,
+   "end": 1.206
+  },
+  {
+   "c": ".",
+   "start": 1.206,
+   "end": 1.206
+  },
+  {
+   "c": " ",
+   "start": 1.206,
+   "end": 1.87
+  },
+  {
+   "c": "I",
+   "start": 1.87,
+   "end": 1.89
+  },
+  {
+   "c": " ",
+   "start": 1.89,
+   "end": 1.971
+  },
+  {
+   "c": "w",
+   "start": 1.971,
+   "end": 1.991
+  },
+  {
+   "c": "o",
+   "start": 1.991,
+   "end": 2.031
+  },
+  {
+   "c": "u",
+   "start": 2.031,
+   "end": 2.051
+  },
+  {
+   "c": "l",
+   "start": 2.051,
+   "end": 2.091
+  },
+  {
+   "c": "d",
+   "start": 2.091,
+   "end": 2.131
+  },
+  {
+   "c": "n",
+   "start": 2.131,
+   "end": 2.172
+  },
+  {
+   "c": "'",
+   "start": 2.172,
+   "end": 2.192
+  },
+  {
+   "c": "t",
+   "start": 2.192,
+   "end": 2.212
+  },
+  {
+   "c": " ",
+   "start": 2.212,
+   "end": 2.272
+  },
+  {
+   "c": "w",
+   "start": 2.272,
+   "end": 2.333
+  },
+  {
+   "c": "o",
+   "start": 2.333,
+   "end": 2.353
+  },
+  {
+   "c": "r",
+   "start": 2.353,
+   "end": 2.433
+  },
+  {
+   "c": "r",
+   "start": 2.433,
+   "end": 2.514
+  },
+  {
+   "c": "y",
+   "start": 2.514,
+   "end": 2.534
+  },
+  {
+   "c": ",",
+   "start": 2.534,
+   "end": 2.534
+  },
+  {
+   "c": " ",
+   "start": 2.534,
+   "end": 2.916
+  },
+  {
+   "c": "t",
+   "start": 2.916,
+   "end": 2.956
+  },
+  {
+   "c": "h",
+   "start": 2.956,
+   "end": 2.976
+  },
+  {
+   "c": "e",
+   "start": 2.976,
+   "end": 3.016
+  },
+  {
+   "c": "y",
+   "start": 3.016,
+   "end": 3.056
+  },
+  {
+   "c": "'",
+   "start": 3.056,
+   "end": 3.077
+  },
+  {
+   "c": "r",
+   "start": 3.077,
+   "end": 3.117
+  },
+  {
+   "c": "e",
+   "start": 3.117,
+   "end": 3.137
+  },
+  {
+   "c": " ",
+   "start": 3.137,
+   "end": 3.177
+  },
+  {
+   "c": "b",
+   "start": 3.177,
+   "end": 3.358
+  },
+  {
+   "c": "a",
+   "start": 3.358,
+   "end": 3.459
+  },
+  {
+   "c": "d",
+   "start": 3.459,
+   "end": 3.579
+  },
+  {
+   "c": ".",
+   "start": 3.579,
+   "end": 3.579
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I",
+   "start": 0.08,
+   "end": 0.101
+  },
+  {
+   "w": "can",
+   "start": 0.181,
+   "end": 0.282
+  },
+  {
+   "w": "see",
+   "start": 0.382,
+   "end": 0.523
+  },
+  {
+   "w": "your",
+   "start": 0.563,
+   "end": 0.704
+  },
+  {
+   "w": "cards.",
+   "start": 0.764,
+   "end": 1.206
+  },
+  {
+   "w": "I",
+   "start": 1.87,
+   "end": 1.89
+  },
+  {
+   "w": "wouldn't",
+   "start": 1.971,
+   "end": 2.212
+  },
+  {
+   "w": "worry,",
+   "start": 2.272,
+   "end": 2.534
+  },
+  {
+   "w": "they're",
+   "start": 2.916,
+   "end": 3.137
+  },
+  {
+   "w": "bad.",
+   "start": 3.177,
+   "end": 3.579
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "fee752199cab3d9f",
+  "sound": {
+   "from": 0.03,
+   "to": 3.6
+  },
+  "firstWordAfterSound": 0.05,
+  "movedBy": {
+   "start": {
+    "w": "bad.",
+    "by": 0.163,
+    "timing": 3.34,
+    "tool": 3.177
+   },
+   "end": {
+    "w": "cards.",
+    "by": 0.094,
+    "timing": 1.3,
+    "tool": 1.206
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.004,
+   "end": 0.02
+  },
+  {
+   "c": "I",
+   "start": 0.02,
+   "end": 0.1
+  },
+  {
+   "c": " ",
+   "start": 0.1,
+   "end": 0.18
+  },
+  {
+   "c": "c",
+   "start": 0.18,
+   "end": 0.233
+  },
+  {
+   "c": "a",
+   "start": 0.233,
+   "end": 0.287
+  },
+  {
+   "c": "n",
+   "start": 0.287,
+   "end": 0.34
+  },
+  {
+   "c": " ",
+   "start": 0.34,
+   "end": 0.42
+  },
+  {
+   "c": "s",
+   "start": 0.42,
+   "end": 0.447
+  },
+  {
+   "c": "e",
+   "start": 0.447,
+   "end": 0.473
+  },
+  {
+   "c": "e",
+   "start": 0.473,
+   "end": 0.5
+  },
+  {
+   "c": " ",
+   "start": 0.5,
+   "end": 0.58
+  },
+  {
+   "c": "y",
+   "start": 0.58,
+   "end": 0.62
+  },
+  {
+   "c": "o",
+   "start": 0.62,
+   "end": 0.66
+  },
+  {
+   "c": "u",
+   "start": 0.66,
+   "end": 0.7
+  },
+  {
+   "c": "r",
+   "start": 0.7,
+   "end": 0.74
+  },
+  {
+   "c": " ",
+   "start": 0.74,
+   "end": 0.82
+  },
+  {
+   "c": "c",
+   "start": 0.82,
+   "end": 0.916
+  },
+  {
+   "c": "a",
+   "start": 0.916,
+   "end": 1.012
+  },
+  {
+   "c": "r",
+   "start": 1.012,
+   "end": 1.108
+  },
+  {
+   "c": "d",
+   "start": 1.108,
+   "end": 1.204
+  },
+  {
+   "c": "s",
+   "start": 1.204,
+   "end": 1.3
+  },
+  {
+   "c": ".",
+   "start": 1.3,
+   "end": 1.58
+  },
+  {
+   "c": " ",
+   "start": 1.58,
+   "end": 1.86
+  },
+  {
+   "c": "I",
+   "start": 1.86,
+   "end": 1.94
+  },
+  {
+   "c": " ",
+   "start": 1.94,
+   "end": 2.02
+  },
+  {
+   "c": "w",
+   "start": 2.02,
+   "end": 2.036
+  },
+  {
+   "c": "o",
+   "start": 2.036,
+   "end": 2.052
+  },
+  {
+   "c": "u",
+   "start": 2.052,
+   "end": 2.068
+  },
+  {
+   "c": "l",
+   "start": 2.068,
+   "end": 2.084
+  },
+  {
+   "c": "d",
+   "start": 2.084,
+   "end": 2.1
+  },
+  {
+   "c": "n",
+   "start": 2.1,
+   "end": 2.14
+  },
+  {
+   "c": "'",
+   "start": 2.14,
+   "end": 2.16
+  },
+  {
+   "c": "t",
+   "start": 2.16,
+   "end": 2.18
+  },
+  {
+   "c": " ",
+   "start": 2.18,
+   "end": 2.26
+  },
+  {
+   "c": "w",
+   "start": 2.26,
+   "end": 2.42
+  },
+  {
+   "c": "o",
+   "start": 2.42,
+   "end": 2.46
+  },
+  {
+   "c": "r",
+   "start": 2.46,
+   "end": 2.5
+  },
+  {
+   "c": "r",
+   "start": 2.5,
+   "end": 2.54
+  },
+  {
+   "c": "y",
+   "start": 2.54,
+   "end": 2.58
+  },
+  {
+   "c": ",",
+   "start": 2.58,
+   "end": 2.9
+  },
+  {
+   "c": " ",
+   "start": 2.9,
+   "end": 2.94
+  },
+  {
+   "c": "t",
+   "start": 2.94,
+   "end": 2.95
+  },
+  {
+   "c": "h",
+   "start": 2.95,
+   "end": 2.96
+  },
+  {
+   "c": "e",
+   "start": 2.96,
+   "end": 2.97
+  },
+  {
+   "c": "y",
+   "start": 2.97,
+   "end": 2.98
+  },
+  {
+   "c": "'",
+   "start": 2.98,
+   "end": 3.033
+  },
+  {
+   "c": "r",
+   "start": 3.033,
+   "end": 3.087
+  },
+  {
+   "c": "e",
+   "start": 3.087,
+   "end": 3.14
+  },
+  {
+   "c": " ",
+   "start": 3.14,
+   "end": 3.34
+  },
+  {
+   "c": "b",
+   "start": 3.34,
+   "end": 3.407
+  },
+  {
+   "c": "a",
+   "start": 3.407,
+   "end": 3.473
+  },
+  {
+   "c": "d",
+   "start": 3.473,
+   "end": 3.54
+  },
+  {
+   "c": ".",
+   "start": 3.54,
+   "end": 3.86
+  }
+ ]
+}

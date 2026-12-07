@@ -304,7 +304,7 @@
    "measured": true,
    "by": "the file's own sound (MEASURED), no hearing",
    "rule": "the lead's mail B1200 (b), Dec 5, 2026",
-   "note": "the file starts with a sound that is no word of the row: `start` is the file's first sounding slice (MEASURED), `end` the start of the row's first word as the hearing places it, `heard` what that hearing wrote for it (STATED by a tool, not a hearing by a person); every syllable of it is on the config's list of wordless syllables and the script's `sound_lead` asks for a wordless sound there"
+   "note": "the file sounds before the row's first word and the script's `sound_lead` asks for a wordless sound there: `start` is the file's first sounding slice and `end` the end of that sound as the lead named it, read off the file (MEASURED); `heard` is empty, for no hearing wrote a syllable for it. What the sound is: UNKNOWN until a person has heard it"
   },
   "ruled": {
    "rule": "the lead's ruling B2143 (2), Dec 6, 2026, 10:39 PM MT: placed in the game's list at no credits, listen-first, the timing written from the aligner's times as they stand",

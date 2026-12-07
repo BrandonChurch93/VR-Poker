@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 575 cut files heard; 542 pass (32 of them by the second hearing only); 1 a fault by both hearings; 7 a line voiced alone that both hear with the same other word; 34 not failed and named to listen to first.
+Counts: 583 cut files heard; 550 pass (32 of them by the second hearing only); 1 a fault by both hearings; 7 a line voiced alone that both hear with the same other word; 34 not failed and named to listen to first.
 
 ## A fault by both hearings (1)
 
@@ -75,7 +75,7 @@ Counts: 575 cut files heard; 542 pass (32 of them by the second hearing only); 1
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (542)
+## Passed (550)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -159,6 +159,8 @@ Counts: 575 cut files heard; 542 pass (32 of them by the second hearing only); 1
 | `B12.15` | rest.B12.m04 | Well, that's the car. Long walk, new guy. Take a peanut for the road. | Well, that's the car. Long walk, new guy. Take a peanut for the road. | not needed | passed |
 | `B12.16` | rest.B12.m04 | I'll call you a cab. You got cab money? Right. | I'll call you a cab. You got cab money? Right. | not needed | passed |
 | `B12.17` | rest.B12.m04 | Pleasure doing business. | Pleasure doing business. | not needed | passed |
+| `B13.01` | rest.B13.m01 | Nothing?! He had nothing?! | Nothing?! He had NOTHING?! | not needed | passed |
+| `B13.02` | rest.B13.m01 | He bluffed you, uncle Sal! | He bluffed you, Uncle Sal! | not needed | passed |
 | `B13.05` | rest.B13.m02 | You tried to bluff me? I invented lying. | You tried to bluff me? I invented lying! | not needed | passed |
 | `B13.06` | rest.B13.m02 | Gutsy, pal. Dumb, but gutsy. | Gutsy, pal. Dumb, but gutsy. | not needed | passed |
 | `B2.01` | rest.B2.m01 | Look at that, the new guy can play. | Look at that! The new guy can play! | not needed | passed |
@@ -316,6 +318,8 @@ Counts: 575 cut files heard; 542 pass (32 of them by the second hearing only); 1
 | `E5.09` | rest.E5.m03 | I didn't laugh. | I didn't laugh. | not needed | passed |
 | `E8.05` | rest.E8.m03 | He's puffing. | He's puffing. | not needed | passed |
 | `E8.06` | rest.E8.m03 | I am not puffing! | I AM NOT PUFFING! | not needed | passed |
+| `E8.07` | rest.E8.m04 | Nobody reads Vince. Twenty years I've known him. I don't even know his last name. | Nobody reads Vince. 20 years I've known him. I don't even know his last name. | not needed | passed |
+| `E8.08` | rest.E8.m04 | You never asked. | You never asked. | not needed | passed |
 | `E9.03` | rest.E9.m02 | Tell nobody about this place. Tell them it's a laundromat. | Tell nobody about this place. Tell them it's a laundromat. | not needed | passed |
 | `E9.04` | rest.E9.m02 | Later, pal! Call me! ...You don't have my number. I'll call you. | Later pal, call me. You don't have my number. I'll call you. | not needed | passed |
 | `E9.05` | rest.E9.m02 | Next week, pal. | next week, pal. | not needed | passed |
@@ -454,6 +458,7 @@ Counts: 575 cut files heard; 542 pass (32 of them by the second hearing only); 1
 | `A10.37` | rest9 | Nobody talk to me for one hand. | Hmm, nobody talk to me for one hand. | not needed | passed |
 | `A10.38` | rest9 | Damn. | Damn. | not needed | passed |
 | `A10.39` | rest9 | Well played. | Well played. | not needed | passed |
+| `A11.04` | rest9 | I can't believe that worked. | I can't believe that worked! | not needed | passed |
 | `A11.05` | rest9 | You'll never know. | You'll never know. | not needed | passed |
 | `A11.07` | rest9 | I was testing you. | I was testing you. | not needed | passed |
 | `A11.11` | rest9 | Okay, so — I was lying. | Okay, so... I was lying. | not needed | passed |
@@ -474,6 +479,8 @@ Counts: 575 cut files heard; 542 pass (32 of them by the second hearing only); 1
 | `B2.r01` | rest9 | (no words: a cue or a wordless sound) | Hahaha | not needed | passed |
 | `B3.01` | rest9 | Tough break, pal. | Tough break, pal. | not needed | passed |
 | `B3.09` | rest9 | You're due, pal. You're so due. | You're due, pal. You're so due. | not needed | passed |
+| `B4.01` | rest9 | Five in a row. You come here to play or to watch? | Five in a row. You come here to play or to watch? | not needed | passed |
+| `B4.04` | rest9 | I got furniture that bets more than you. | I got furniture that bets more than you! | not needed | passed |
 | `B4.07` | rest9 | You can knock for free, new guy — free. I don't say that word a lot. | You can knock for free, new guy. Free. I don't say that word a lot. | not needed | passed |
 | `B5.01` | rest9 | Whoa, whoa, it's ten. Take the rest back, hero. | Whoa, whoa! It's 10! Take the rest back, hero! | not needed | passed |
 | `B5.07` | rest9 | Pal, no, pal... okay, pal, yes! | Pal, no, Pal! Okay, Pal, yes! | not needed | passed |
@@ -482,6 +489,7 @@ Counts: 575 cut files heard; 542 pass (32 of them by the second hearing only); 1
 | `B6.04` | rest9 | Today, new guy. | Today, new guy. | not needed | passed |
 | `B6.06` | rest9 | The cards won't change. | The cards won't change. | not needed | passed |
 | `B7.01` | rest9 | I can see your cards. | I can see your cards. | not needed | passed |
+| `B7.02` | rest9 | I can see your cards. I wouldn't worry, they're bad. | I can see your cards, I wouldn't worry, they're bad. | not needed | passed |
 | `B7.03` | rest9 | Nice pair. | Nice pair. | not needed | passed |
 | `B7.07` | rest9 | I'm not looking, I'm not looking... okay, I looked. | I'm not looking. I'm not looking. Okay, I looked. | not needed | passed |
 | `B7.11` | rest9 | New guy, you're showing the whole table your hand. | New guy, you're showing the whole table your hand. | not needed | passed |

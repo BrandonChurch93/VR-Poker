@@ -71063,6 +71063,1074 @@
    "model": "medium.en",
    "when": "Dec 6, 2026, 10:50 PM MT",
    "file": "out/work/halves/A6.60.take1.remake.second.wav"
+  },
+  "05f23ec15ec39c5f86eeea00b8b08e7eccd0cda1c09f0fced741d7726c805f07:small.en": {
+   "text": "Phew, I can't believe that worked!",
+   "words": [
+    {
+     "w": "Phew,",
+     "start": 0,
+     "end": 0.6,
+     "p": 0.529
+    },
+    {
+     "w": "I",
+     "start": 0.9,
+     "end": 1.22,
+     "p": 0.985
+    },
+    {
+     "w": "can't",
+     "start": 1.22,
+     "end": 1.86,
+     "p": 0.994
+    },
+    {
+     "w": "believe",
+     "start": 1.86,
+     "end": 1.96,
+     "p": 0.993
+    },
+    {
+     "w": "that",
+     "start": 1.96,
+     "end": 2.24,
+     "p": 0.988
+    },
+    {
+     "w": "worked!",
+     "start": 2.24,
+     "end": 2.64,
+     "p": 0.994
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 6, 2026, 11:12 PM MT",
+   "file": "audio/voice/source/A11.04.take1.wav"
+  },
+  "44d83fb9dd72789d5215ed0c60d8465209383d61839ad66ba0743a75c6f96b7e:small.en": {
+   "text": "I can't believe that worked!",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.468
+    },
+    {
+     "w": "can't",
+     "start": 0.48,
+     "end": 1.76,
+     "p": 0.989
+    },
+    {
+     "w": "believe",
+     "start": 1.76,
+     "end": 1.78,
+     "p": 0.993
+    },
+    {
+     "w": "that",
+     "start": 1.78,
+     "end": 2.06,
+     "p": 0.981
+    },
+    {
+     "w": "worked!",
+     "start": 2.06,
+     "end": 2.44,
+     "p": 0.993
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 6, 2026, 11:12 PM MT",
+   "file": "out/work/sound/rest-cuts/A11.04.take1/A11.04.wav"
+  },
+  "fc52ccf2a964f883b072e1d5b77ae797f5e4a130f1191c63870754f6eea7ae7c:small.en": {
+   "text": "Five in a row. You come here to play or to watch?",
+   "words": [
+    {
+     "w": "Five",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.586
+    },
+    {
+     "w": "in",
+     "start": 0.44,
+     "end": 0.66,
+     "p": 0.98
+    },
+    {
+     "w": "a",
+     "start": 0.66,
+     "end": 0.8,
+     "p": 0.998
+    },
+    {
+     "w": "row.",
+     "start": 0.8,
+     "end": 1.14,
+     "p": 0.989
+    },
+    {
+     "w": "You",
+     "start": 1.54,
+     "end": 1.68,
+     "p": 0.989
+    },
+    {
+     "w": "come",
+     "start": 1.68,
+     "end": 1.88,
+     "p": 0.992
+    },
+    {
+     "w": "here",
+     "start": 1.88,
+     "end": 2.1,
+     "p": 0.994
+    },
+    {
+     "w": "to",
+     "start": 2.1,
+     "end": 2.26,
+     "p": 0.998
+    },
+    {
+     "w": "play",
+     "start": 2.26,
+     "end": 2.56,
+     "p": 0.998
+    },
+    {
+     "w": "or",
+     "start": 2.56,
+     "end": 2.78,
+     "p": 0.915
+    },
+    {
+     "w": "to",
+     "start": 2.78,
+     "end": 2.92,
+     "p": 0.967
+    },
+    {
+     "w": "watch?",
+     "start": 2.92,
+     "end": 3.26,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 6, 2026, 11:13 PM MT",
+   "file": "audio/voice/source/B4.01.take1.wav"
+  },
+  "f639572105f7d07facd2a8369c20a800bf4c4e953156ef60d9959734e2a2f12d:small.en": {
+   "text": "Five in a row. You come here to play or to watch?",
+   "words": [
+    {
+     "w": "Five",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.55
+    },
+    {
+     "w": "in",
+     "start": 0.44,
+     "end": 0.64,
+     "p": 0.981
+    },
+    {
+     "w": "a",
+     "start": 0.64,
+     "end": 0.8,
+     "p": 0.998
+    },
+    {
+     "w": "row.",
+     "start": 0.8,
+     "end": 1.12,
+     "p": 0.982
+    },
+    {
+     "w": "You",
+     "start": 1.58,
+     "end": 1.66,
+     "p": 0.99
+    },
+    {
+     "w": "come",
+     "start": 1.66,
+     "end": 1.88,
+     "p": 0.993
+    },
+    {
+     "w": "here",
+     "start": 1.88,
+     "end": 2.1,
+     "p": 0.994
+    },
+    {
+     "w": "to",
+     "start": 2.1,
+     "end": 2.24,
+     "p": 0.998
+    },
+    {
+     "w": "play",
+     "start": 2.24,
+     "end": 2.54,
+     "p": 0.998
+    },
+    {
+     "w": "or",
+     "start": 2.54,
+     "end": 2.78,
+     "p": 0.934
+    },
+    {
+     "w": "to",
+     "start": 2.78,
+     "end": 2.9,
+     "p": 0.957
+    },
+    {
+     "w": "watch?",
+     "start": 2.9,
+     "end": 3.24,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 6, 2026, 11:13 PM MT",
+   "file": "out/work/sound/rest-cuts/B4.01.take1/B4.01.wav"
+  },
+  "8c2df6cf9312d38fbdade678cfcf9164341b496b7b2275a2c00d38a36bffe3f4:small.en": {
+   "text": "I can see your cards. I wouldn't worry. They're bad.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.914
+    },
+    {
+     "w": "can",
+     "start": 0.3,
+     "end": 0.42,
+     "p": 0.981
+    },
+    {
+     "w": "see",
+     "start": 0.42,
+     "end": 0.68,
+     "p": 0.996
+    },
+    {
+     "w": "your",
+     "start": 0.68,
+     "end": 0.84,
+     "p": 0.992
+    },
+    {
+     "w": "cards.",
+     "start": 0.84,
+     "end": 1.34,
+     "p": 0.995
+    },
+    {
+     "w": "I",
+     "start": 1.98,
+     "end": 2.08,
+     "p": 0.988
+    },
+    {
+     "w": "wouldn't",
+     "start": 2.08,
+     "end": 2.4,
+     "p": 0.995
+    },
+    {
+     "w": "worry.",
+     "start": 2.4,
+     "end": 2.66,
+     "p": 0.997
+    },
+    {
+     "w": "They're",
+     "start": 3.08,
+     "end": 3.28,
+     "p": 0.978
+    },
+    {
+     "w": "bad.",
+     "start": 3.28,
+     "end": 3.56,
+     "p": 0.979
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 6, 2026, 11:13 PM MT",
+   "file": "audio/voice/source/B7.02.take1.wav"
+  },
+  "fee752199cab3d9ff531837c5e51db4dfb37f57e46fd938394cff61851e5462a:small.en": {
+   "text": "I can see your cards, I wouldn't worry, they're bad.",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.16,
+     "p": 0.935
+    },
+    {
+     "w": "can",
+     "start": 0.16,
+     "end": 0.28,
+     "p": 0.981
+    },
+    {
+     "w": "see",
+     "start": 0.28,
+     "end": 0.54,
+     "p": 0.997
+    },
+    {
+     "w": "your",
+     "start": 0.54,
+     "end": 0.7,
+     "p": 0.992
+    },
+    {
+     "w": "cards,",
+     "start": 0.7,
+     "end": 1.22,
+     "p": 0.995
+    },
+    {
+     "w": "I",
+     "start": 1.7,
+     "end": 1.94,
+     "p": 0.959
+    },
+    {
+     "w": "wouldn't",
+     "start": 1.94,
+     "end": 2.26,
+     "p": 0.99
+    },
+    {
+     "w": "worry,",
+     "start": 2.26,
+     "end": 2.54,
+     "p": 0.998
+    },
+    {
+     "w": "they're",
+     "start": 2.92,
+     "end": 3.14,
+     "p": 0.968
+    },
+    {
+     "w": "bad.",
+     "start": 3.14,
+     "end": 3.42,
+     "p": 0.987
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 6, 2026, 11:13 PM MT",
+   "file": "out/work/sound/rest-cuts/B7.02.take1/B7.02.wav"
+  },
+  "d450b9b125151a55d049ab0d55d351f0a75c6e443afc105ebf2e7d5aaf837aaa:small.en": {
+   "text": "Wanna see? Haha! Nothing! I had nothing!",
+   "words": [
+    {
+     "w": "Wanna",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.916
+    },
+    {
+     "w": "see?",
+     "start": 0.42,
+     "end": 0.76,
+     "p": 0.973
+    },
+    {
+     "w": "Haha!",
+     "start": 1.36,
+     "end": 1.5,
+     "p": 0.588
+    },
+    {
+     "w": "Nothing!",
+     "start": 1.9,
+     "end": 2.06,
+     "p": 0.908
+    },
+    {
+     "w": "I",
+     "start": 2.42,
+     "end": 2.52,
+     "p": 0.997
+    },
+    {
+     "w": "had",
+     "start": 2.52,
+     "end": 2.78,
+     "p": 0.979
+    },
+    {
+     "w": "nothing!",
+     "start": 2.78,
+     "end": 3.16,
+     "p": 0.815
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 6, 2026, 11:13 PM MT",
+   "file": "audio/voice/source/A11.01.take1.wav"
+  },
+  "d450b9b125151a55d049ab0d55d351f0a75c6e443afc105ebf2e7d5aaf837aaa:medium.en": {
+   "text": "Wanna see? Haha! Nothing! I had nothing!",
+   "words": [
+    {
+     "w": "Wanna",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.868
+    },
+    {
+     "w": "see?",
+     "start": 0.42,
+     "end": 0.78,
+     "p": 0.981
+    },
+    {
+     "w": "Haha!",
+     "start": 1.3,
+     "end": 1.56,
+     "p": 0.552
+    },
+    {
+     "w": "Nothing!",
+     "start": 1.84,
+     "end": 2.18,
+     "p": 0.939
+    },
+    {
+     "w": "I",
+     "start": 2.48,
+     "end": 2.56,
+     "p": 0.998
+    },
+    {
+     "w": "had",
+     "start": 2.56,
+     "end": 2.8,
+     "p": 0.979
+    },
+    {
+     "w": "nothing!",
+     "start": 2.8,
+     "end": 3.3,
+     "p": 0.882
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 6, 2026, 11:14 PM MT",
+   "file": "audio/voice/source/A11.01.take1.wav"
+  },
+  "c068f3177d822d25d5086f3f287741f83900885b84cc7748206f23886ce4e2d2:small.en": {
+   "text": "Wanna see? Haha! Nothing! I had nothing!",
+   "words": [
+    {
+     "w": "Wanna",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.873
+    },
+    {
+     "w": "see?",
+     "start": 0.36,
+     "end": 0.7,
+     "p": 0.971
+    },
+    {
+     "w": "Haha!",
+     "start": 1.26,
+     "end": 1.42,
+     "p": 0.549
+    },
+    {
+     "w": "Nothing!",
+     "start": 1.84,
+     "end": 2,
+     "p": 0.903
+    },
+    {
+     "w": "I",
+     "start": 2.34,
+     "end": 2.46,
+     "p": 0.997
+    },
+    {
+     "w": "had",
+     "start": 2.46,
+     "end": 2.7,
+     "p": 0.976
+    },
+    {
+     "w": "nothing!",
+     "start": 2.7,
+     "end": 3.06,
+     "p": 0.818
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 6, 2026, 11:14 PM MT",
+   "file": "out/work/sound/rest-cuts/A11.01.take1/A11.01.wav"
+  },
+  "c068f3177d822d25d5086f3f287741f83900885b84cc7748206f23886ce4e2d2:medium.en": {
+   "text": "Wanna see? Haha! Nothing! I had nothing!",
+   "words": [
+    {
+     "w": "Wanna",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.862
+    },
+    {
+     "w": "see?",
+     "start": 0.36,
+     "end": 0.72,
+     "p": 0.981
+    },
+    {
+     "w": "Haha!",
+     "start": 1.24,
+     "end": 1.54,
+     "p": 0.547
+    },
+    {
+     "w": "Nothing!",
+     "start": 1.76,
+     "end": 2.12,
+     "p": 0.934
+    },
+    {
+     "w": "I",
+     "start": 2.4,
+     "end": 2.48,
+     "p": 0.997
+    },
+    {
+     "w": "had",
+     "start": 2.48,
+     "end": 2.74,
+     "p": 0.976
+    },
+    {
+     "w": "nothing!",
+     "start": 2.74,
+     "end": 3.22,
+     "p": 0.857
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 6, 2026, 11:14 PM MT",
+   "file": "out/work/sound/rest-cuts/A11.01.take1/A11.01.wav"
+  },
+  "b43f79f8ee515bd0823bc73b8d4290742c47e4b0478b5c89545e3079dd469754:small.en": {
+   "text": "NOTHING?! HE HAD NOTHING?! Hehehe, he bluffed you Uncle Sal!",
+   "words": [
+    {
+     "w": "NOTHING?!",
+     "start": 0,
+     "end": 1.2,
+     "p": 0.663
+    },
+    {
+     "w": "HE",
+     "start": 1.2,
+     "end": 1.38,
+     "p": 0.69
+    },
+    {
+     "w": "HAD",
+     "start": 1.38,
+     "end": 1.58,
+     "p": 0.986
+    },
+    {
+     "w": "NOTHING?!",
+     "start": 1.58,
+     "end": 2.56,
+     "p": 0.948
+    },
+    {
+     "w": "Hehehe,",
+     "start": 2.56,
+     "end": 3.32,
+     "p": 0.349
+    },
+    {
+     "w": "he",
+     "start": 3.36,
+     "end": 3.58,
+     "p": 0.937
+    },
+    {
+     "w": "bluffed",
+     "start": 3.58,
+     "end": 4.18,
+     "p": 0.731
+    },
+    {
+     "w": "you",
+     "start": 4.18,
+     "end": 4.42,
+     "p": 0.991
+    },
+    {
+     "w": "Uncle",
+     "start": 4.42,
+     "end": 4.62,
+     "p": 0.632
+    },
+    {
+     "w": "Sal!",
+     "start": 4.62,
+     "end": 5.14,
+     "p": 0.969
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 6, 2026, 11:14 PM MT",
+   "file": "audio/voice/source/rest.B13.m01.take1.wav"
+  },
+  "09114ae7c66e0030ecf401efd48db7cedcb73cd88145ccc19f8ddf2946490a36:small.en": {
+   "text": "Nothing?! He had NOTHING?!",
+   "words": [
+    {
+     "w": "Nothing?!",
+     "start": 0,
+     "end": 1.16,
+     "p": 0.417
+    },
+    {
+     "w": "He",
+     "start": 1.16,
+     "end": 1.36,
+     "p": 0.788
+    },
+    {
+     "w": "had",
+     "start": 1.36,
+     "end": 1.56,
+     "p": 0.976
+    },
+    {
+     "w": "NOTHING?!",
+     "start": 1.56,
+     "end": 2.32,
+     "p": 0.761
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 6, 2026, 11:14 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.B13.m01.take1/B13.01.wav"
+  },
+  "d5cf0e1096729965e3fbf8338a5a40df6f5a9f96ba84eb95997dfe1036efbe3a:small.en": {
+   "text": "He bluffed you, Uncle Sal!",
+   "words": [
+    {
+     "w": "He",
+     "start": 0,
+     "end": 1.08,
+     "p": 0.559
+    },
+    {
+     "w": "bluffed",
+     "start": 1.08,
+     "end": 1.72,
+     "p": 0.787
+    },
+    {
+     "w": "you,",
+     "start": 1.72,
+     "end": 2,
+     "p": 0.995
+    },
+    {
+     "w": "Uncle",
+     "start": 2.1,
+     "end": 2.22,
+     "p": 0.986
+    },
+    {
+     "w": "Sal!",
+     "start": 2.22,
+     "end": 2.66,
+     "p": 0.977
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 6, 2026, 11:14 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.B13.m01.take1/B13.02.wav"
+  },
+  "006a64f4852357402cfc1a80e83e5ba98dd987f7636d79f6742e83e842886bd4:small.en": {
+   "text": "I got furniture that bets more than you!",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.944
+    },
+    {
+     "w": "got",
+     "start": 0.22,
+     "end": 0.38,
+     "p": 0.884
+    },
+    {
+     "w": "furniture",
+     "start": 0.38,
+     "end": 0.94,
+     "p": 0.898
+    },
+    {
+     "w": "that",
+     "start": 0.94,
+     "end": 1.3,
+     "p": 0.995
+    },
+    {
+     "w": "bets",
+     "start": 1.3,
+     "end": 1.62,
+     "p": 0.9
+    },
+    {
+     "w": "more",
+     "start": 1.62,
+     "end": 1.9,
+     "p": 0.999
+    },
+    {
+     "w": "than",
+     "start": 1.9,
+     "end": 2.08,
+     "p": 0.983
+    },
+    {
+     "w": "you!",
+     "start": 2.08,
+     "end": 2.34,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 6, 2026, 11:14 PM MT",
+   "file": "audio/voice/source/B4.04.take1.wav"
+  },
+  "a202813eecdb913443558af615f697a92ba95dd3fa86f9c513d2688dccb13826:small.en": {
+   "text": "I got furniture that bets more than you!",
+   "words": [
+    {
+     "w": "I",
+     "start": 0,
+     "end": 0.18,
+     "p": 0.914
+    },
+    {
+     "w": "got",
+     "start": 0.18,
+     "end": 0.36,
+     "p": 0.899
+    },
+    {
+     "w": "furniture",
+     "start": 0.36,
+     "end": 0.94,
+     "p": 0.904
+    },
+    {
+     "w": "that",
+     "start": 0.94,
+     "end": 1.28,
+     "p": 0.995
+    },
+    {
+     "w": "bets",
+     "start": 1.28,
+     "end": 1.6,
+     "p": 0.899
+    },
+    {
+     "w": "more",
+     "start": 1.6,
+     "end": 1.88,
+     "p": 0.998
+    },
+    {
+     "w": "than",
+     "start": 1.88,
+     "end": 2.06,
+     "p": 0.984
+    },
+    {
+     "w": "you!",
+     "start": 2.06,
+     "end": 2.3,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 6, 2026, 11:15 PM MT",
+   "file": "out/work/sound/rest-cuts/B4.04.take1/B4.04.wav"
+  },
+  "606f77c503629657553d6ff268cd1babc14782f34ba3204a7215ee5fdd42d787:small.en": {
+   "text": "Nobody reads Vince. 20 years I've known him. I don't even know his last name. You never asked.",
+   "words": [
+    {
+     "w": "Nobody",
+     "start": 0.7,
+     "end": 1.28,
+     "p": 0.732
+    },
+    {
+     "w": "reads",
+     "start": 1.28,
+     "end": 1.86,
+     "p": 0.986
+    },
+    {
+     "w": "Vince.",
+     "start": 1.86,
+     "end": 2.28,
+     "p": 0.916
+    },
+    {
+     "w": "20",
+     "start": 3.04,
+     "end": 3.26,
+     "p": 0.573
+    },
+    {
+     "w": "years",
+     "start": 3.26,
+     "end": 3.6,
+     "p": 0.988
+    },
+    {
+     "w": "I've",
+     "start": 3.6,
+     "end": 3.92,
+     "p": 0.923
+    },
+    {
+     "w": "known",
+     "start": 3.92,
+     "end": 4.08,
+     "p": 0.981
+    },
+    {
+     "w": "him.",
+     "start": 4.08,
+     "end": 4.28,
+     "p": 0.991
+    },
+    {
+     "w": "I",
+     "start": 4.72,
+     "end": 4.9,
+     "p": 0.988
+    },
+    {
+     "w": "don't",
+     "start": 4.9,
+     "end": 5.02,
+     "p": 0.996
+    },
+    {
+     "w": "even",
+     "start": 5.02,
+     "end": 5.14,
+     "p": 0.991
+    },
+    {
+     "w": "know",
+     "start": 5.14,
+     "end": 5.36,
+     "p": 0.998
+    },
+    {
+     "w": "his",
+     "start": 5.36,
+     "end": 5.48,
+     "p": 0.999
+    },
+    {
+     "w": "last",
+     "start": 5.48,
+     "end": 5.7,
+     "p": 0.998
+    },
+    {
+     "w": "name.",
+     "start": 5.7,
+     "end": 6.12,
+     "p": 0.999
+    },
+    {
+     "w": "You",
+     "start": 6.62,
+     "end": 6.74,
+     "p": 0.926
+    },
+    {
+     "w": "never",
+     "start": 6.74,
+     "end": 7,
+     "p": 0.994
+    },
+    {
+     "w": "asked.",
+     "start": 7,
+     "end": 7.5,
+     "p": 0.994
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 6, 2026, 11:15 PM MT",
+   "file": "audio/voice/source/rest.E8.m04.take1.wav"
+  },
+  "30dee148a103aba1bcffdbdab182e9d34df43db6a3bc980d32f226ebf92b5b08:small.en": {
+   "text": "Nobody reads Vince. 20 years I've known him. I don't even know his last name.",
+   "words": [
+    {
+     "w": "Nobody",
+     "start": 0.92,
+     "end": 1.36,
+     "p": 0.787
+    },
+    {
+     "w": "reads",
+     "start": 1.36,
+     "end": 1.8,
+     "p": 0.981
+    },
+    {
+     "w": "Vince.",
+     "start": 1.8,
+     "end": 2.24,
+     "p": 0.932
+    },
+    {
+     "w": "20",
+     "start": 3,
+     "end": 3.22,
+     "p": 0.579
+    },
+    {
+     "w": "years",
+     "start": 3.22,
+     "end": 3.56,
+     "p": 0.982
+    },
+    {
+     "w": "I've",
+     "start": 3.56,
+     "end": 3.9,
+     "p": 0.916
+    },
+    {
+     "w": "known",
+     "start": 3.9,
+     "end": 4.04,
+     "p": 0.982
+    },
+    {
+     "w": "him.",
+     "start": 4.04,
+     "end": 4.24,
+     "p": 0.992
+    },
+    {
+     "w": "I",
+     "start": 4.66,
+     "end": 4.86,
+     "p": 0.99
+    },
+    {
+     "w": "don't",
+     "start": 4.86,
+     "end": 4.98,
+     "p": 0.996
+    },
+    {
+     "w": "even",
+     "start": 4.98,
+     "end": 5.1,
+     "p": 0.994
+    },
+    {
+     "w": "know",
+     "start": 5.1,
+     "end": 5.32,
+     "p": 0.998
+    },
+    {
+     "w": "his",
+     "start": 5.32,
+     "end": 5.44,
+     "p": 0.998
+    },
+    {
+     "w": "last",
+     "start": 5.44,
+     "end": 5.64,
+     "p": 0.998
+    },
+    {
+     "w": "name.",
+     "start": 5.64,
+     "end": 6.02,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 6, 2026, 11:15 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.E8.m04.take1/E8.07.wav"
+  },
+  "7c9c64bcc83a90e514ff02925f28e02fd0e16c40444e6420128246f6440eeed7:small.en": {
+   "text": "You never asked.",
+   "words": [
+    {
+     "w": "You",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.674
+    },
+    {
+     "w": "never",
+     "start": 0.26,
+     "end": 0.52,
+     "p": 0.994
+    },
+    {
+     "w": "asked.",
+     "start": 0.52,
+     "end": 0.96,
+     "p": 0.989
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 6, 2026, 11:15 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.E8.m04.take1/E8.08.wav"
   }
  },
  "rows": {
@@ -100184,6 +101252,418 @@
    "listenFirst": false,
    "by": "both hearings",
    "when": "Dec 6, 2026, 10:55 PM MT"
+  },
+  "A11.04": {
+   "id": "A11.04",
+   "piece": "rest9",
+   "take": "A11.04.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "I can't believe that worked.",
+   "cut": {
+    "file": "audio/voice/source/A11.04.take1.wav",
+    "start": 0.17,
+    "end": 3.07
+   },
+   "sha256": "44d83fb9dd72789d",
+   "first": {
+    "model": "small.en",
+    "heard": "I can't believe that worked!",
+    "pass": true,
+    "want": [
+     "i",
+     "cant",
+     "believe",
+     "that",
+     "worked"
+    ],
+    "got": [
+     "i",
+     "cant",
+     "believe",
+     "that",
+     "worked"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 6, 2026, 11:12 PM MT"
+  },
+  "B4.01": {
+   "id": "B4.01",
+   "piece": "rest9",
+   "take": "B4.01.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Five in a row. You come here to play or to watch?",
+   "cut": {
+    "file": "audio/voice/source/B4.01.take1.wav",
+    "start": 0.01,
+    "end": 3.66
+   },
+   "sha256": "f639572105f7d07f",
+   "first": {
+    "model": "small.en",
+    "heard": "Five in a row. You come here to play or to watch?",
+    "pass": true,
+    "want": [
+     "five",
+     "in",
+     "a",
+     "row",
+     "you",
+     "come",
+     "here",
+     "to",
+     "play",
+     "or",
+     "to",
+     "watch"
+    ],
+    "got": [
+     "five",
+     "in",
+     "a",
+     "row",
+     "you",
+     "come",
+     "here",
+     "to",
+     "play",
+     "or",
+     "to",
+     "watch"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 6, 2026, 11:13 PM MT"
+  },
+  "B7.02": {
+   "id": "B7.02",
+   "piece": "rest9",
+   "take": "B7.02.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "I can see your cards. I wouldn't worry, they're bad.",
+   "cut": {
+    "file": "audio/voice/source/B7.02.take1.wav",
+    "start": 0.14,
+    "end": 3.86
+   },
+   "sha256": "fee752199cab3d9f",
+   "first": {
+    "model": "small.en",
+    "heard": "I can see your cards, I wouldn't worry, they're bad.",
+    "pass": true,
+    "want": [
+     "i",
+     "can",
+     "see",
+     "your",
+     "cards",
+     "i",
+     "wouldnt",
+     "worry",
+     "theyre",
+     "bad"
+    ],
+    "got": [
+     "i",
+     "can",
+     "see",
+     "your",
+     "cards",
+     "i",
+     "wouldnt",
+     "worry",
+     "theyre",
+     "bad"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 6, 2026, 11:13 PM MT"
+  },
+  "B13.01": {
+   "id": "B13.01",
+   "piece": "rest.B13.m01",
+   "take": "rest.B13.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Nothing?! He had nothing?!",
+   "cut": {
+    "file": "audio/voice/source/rest.B13.m01.take1.wav",
+    "start": 0.02,
+    "end": 2.42
+   },
+   "sha256": "09114ae7c66e0030",
+   "first": {
+    "model": "small.en",
+    "heard": "Nothing?! He had NOTHING?!",
+    "pass": true,
+    "want": [
+     "nothing",
+     "he",
+     "had",
+     "nothing"
+    ],
+    "got": [
+     "nothing",
+     "he",
+     "had",
+     "nothing"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 6, 2026, 11:14 PM MT"
+  },
+  "B13.02": {
+   "id": "B13.02",
+   "piece": "rest.B13.m01",
+   "take": "rest.B13.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "He bluffed you, uncle Sal!",
+   "cut": {
+    "file": "audio/voice/source/rest.B13.m01.take1.wav",
+    "start": 2.45,
+    "end": 5.49
+   },
+   "sha256": "d5cf0e1096729965",
+   "first": {
+    "model": "small.en",
+    "heard": "He bluffed you, Uncle Sal!",
+    "pass": true,
+    "want": [
+     "he",
+     "bluffed",
+     "you",
+     "uncle",
+     "sal"
+    ],
+    "got": [
+     "he",
+     "bluffed",
+     "you",
+     "uncle",
+     "sal"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 6, 2026, 11:14 PM MT"
+  },
+  "B4.04": {
+   "id": "B4.04",
+   "piece": "rest9",
+   "take": "B4.04.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "I got furniture that bets more than you.",
+   "cut": {
+    "file": "audio/voice/source/B4.04.take1.wav",
+    "start": 0.02,
+    "end": 2.55
+   },
+   "sha256": "a202813eecdb9134",
+   "first": {
+    "model": "small.en",
+    "heard": "I got furniture that bets more than you!",
+    "pass": true,
+    "want": [
+     "i",
+     "got",
+     "furniture",
+     "that",
+     "bets",
+     "more",
+     "than",
+     "you"
+    ],
+    "got": [
+     "i",
+     "got",
+     "furniture",
+     "that",
+     "bets",
+     "more",
+     "than",
+     "you"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 6, 2026, 11:15 PM MT"
+  },
+  "E8.07": {
+   "id": "E8.07",
+   "piece": "rest.E8.m04",
+   "take": "rest.E8.m04.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Nobody reads Vince. Twenty years I've known him. I don't even know his last name.",
+   "cut": {
+    "file": "audio/voice/source/rest.E8.m04.take1.wav",
+    "start": 0.04,
+    "end": 6.35
+   },
+   "sha256": "30dee148a103aba1",
+   "first": {
+    "model": "small.en",
+    "heard": "Nobody reads Vince. 20 years I've known him. I don't even know his last name.",
+    "pass": true,
+    "want": [
+     "nobody",
+     "reads",
+     "vince",
+     "twenty",
+     "years",
+     "ive",
+     "known",
+     "him",
+     "i",
+     "dont",
+     "even",
+     "know",
+     "his",
+     "last",
+     "name"
+    ],
+    "got": [
+     "nobody",
+     "reads",
+     "vince",
+     "twenty",
+     "years",
+     "ive",
+     "known",
+     "him",
+     "i",
+     "dont",
+     "even",
+     "know",
+     "his",
+     "last",
+     "name"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 6, 2026, 11:15 PM MT"
+  },
+  "E8.08": {
+   "id": "E8.08",
+   "piece": "rest.E8.m04",
+   "take": "rest.E8.m04.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "You never asked.",
+   "cut": {
+    "file": "audio/voice/source/rest.E8.m04.take1.wav",
+    "start": 6.5,
+    "end": 7.8
+   },
+   "sha256": "7c9c64bcc83a90e5",
+   "first": {
+    "model": "small.en",
+    "heard": "You never asked.",
+    "pass": true,
+    "want": [
+     "you",
+     "never",
+     "asked"
+    ],
+    "got": [
+     "you",
+     "never",
+     "asked"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 6, 2026, 11:15 PM MT"
   }
  }
 }

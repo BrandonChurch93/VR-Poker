@@ -15,8 +15,29 @@ export const REST9 = {
   // 23,000 and 2,000 back for Brandon's asks once he has heard the rows ... Order: the owed remakes first (B7.17; C5.02
   // only if (4) does not pass it), then your list as it stands, plays a night for each credit, each unit with its kit
   // remake inside the line, no third take of anything ... Stop when the next unit does not fit." It was 7,500.
-  ceiling: 11800,
-  ledgerMax: 23000,
+  // The lead's ruling B2180 (3), Dec 6, 2026, 11:22 PM MT: "The buyer's cap: move REST9.ledgerMax from 23,000 to
+  // 24,850 ... The floor of 150 stands." The job's ceiling is that same line seen from the job: 24,850 less the
+  // 11,180 credits the ledger holds of other jobs (22,974 less the job's 11,794, MEASURED before the first call
+  // made on B2143 (3)) is 13,670. They were 11,800 and 23,000.
+  ceiling: 13670,
+  ledgerMax: 24850,
+  // The lead's ruling B2143 (3) and (4), Dec 6, 2026, 10:39 PM MT: "BOUGHT, inside the 2,026 free credits: a first
+  // take of each of the 52 spoken lines never bought, by the plan's own calls (scenes as scenes), with the same voice
+  // model and settings as the rows that passed, in this order ... A first take that misses on its words ships
+  // listen-first (addendum 009 section 5) and gets no second take now. Second takes are bought only after (3) is
+  // through, the most played rows first, and never under a floor of 150 free credits. At the floor, stop and tell
+  // me." A call made on it (`scene --rest <unit> --b2143`) is held by the floor: the ledger's total with the call
+  // never over `budget - floorFree` (the same number as `ledgerMax` since B2180 (3)); and by B2180 (3): "First takes
+  // only: no second take of any row without a word of mine. A first take that fails your checks goes to
+  // listen-first with its reason and is not bought again." `order`: his groups, each a list of the plan's units, bought in this order and no other.
+  // Group (a), "the rows that begin with no press": A11.04, B4.01, B7.02, A11.01, B13.01 with B13.02, B4.04, E8.07
+  // with E8.08. The later groups are added here as each is begun, from his mail, never from memory.
+  b2143: {
+    rule: "the lead's ruling B2143 (3) and (4), Dec 6, 2026, 10:39 PM MT",
+    budget: 25000,
+    floorFree: 150,
+    order: [["A11.04", "B4.01", "B7.02", "A11.01", "rest.B13.m01", "B4.04", "rest.E8.m04"]],
+  },
   // The kit's remake, bought right after the miss (B827 (2); kit/11-TALK.md, section 7: "at once, once, logged with
   // the reason ... A line voiced alone is remade alone"; a scene is its whole call again). `owed`: the remake the lead
   // names as owed. `afterRows`: the ledger held 607 rows when B827 came; a unit whose first take is a later row has
@@ -403,8 +424,32 @@ export const secondNowOrder = (units) => [
  * The note of a second take begins as the note of every remake does ("remake of take 1 of 1"), so that the rules
  * that read the ledger (lib/plan.mjs, `unitState`, `keptTake`) know it.
  */
-export const rest9Guard = (rows, unit, units, planned, { second = null, retry = null, third = null, ceiling = REST9.ceiling, paidRetries = 1 } = {}) => {
+export const rest9Guard = (rows, unit, units, planned, { second = null, retry = null, third = null, ceiling = REST9.ceiling, paidRetries = 1, lead = false, leadOrder = REST9.b2143.order.flat() } = {}) => {
   const charged = rest9Charged(rows);
+  // The lead's ruling B2143 (3), (4): a first take of a line never bought, in his order, held by his floor of free
+  // credits and not by the job's old ceiling; no second and no third take now. Only when the call asks for it.
+  if (lead) {
+    const L = REST9.b2143;
+    const total = rows.reduce((t, r) => t + (num(r.credits_charged) ?? num(r.planned_credits) ?? 0), 0);
+    const dearL = rows.find((r) => isRest9Row(r) && (num(r.credits_charged) ?? 0) > (num(r.planned_credits) ?? 0) * (1 + REST9.chargeOverPlanStops));
+    if (dearL) return { ok: false, charged, why: `${dearL.row_id} was charged ${dearL.credits_charged} credits against ${dearL.planned_credits} planned, more than ${Math.round(REST9.chargeOverPlanStops * 100)} in 100 over: the buying stops and the lead is told (B514).` };
+    if (second || third) return { ok: false, charged, why: `${unit.key}: a first take of the lead's order gets no second take now, and no third (${L.rule}).` };
+    if (unit.held.length) return { ok: false, charged, why: `${unit.key} is held: ${unit.held.join("; ")}.` };
+    if (!leadOrder.includes(unit.key)) return { ok: false, charged, why: `${unit.key} is not a unit of the lead's order (${leadOrder.join(", ")}; ${L.rule}).` };
+    if (total + planned > L.budget - L.floorFree) return { ok: false, charged, why: `${unit.key} is planned at ${planned} credits and the ledger stands at ${total} of ${L.budget}: with it ${L.budget - total - planned} credits would be free, under the floor of ${L.floorFree} free credits. Stop and tell the lead (${L.rule}).` };
+    const mineL = rows.filter((r) => isRest9Row(r) && r.row_id === unit.key);
+    if (retry) {
+      const goodL = mineL.filter((r) => (num(r.credits_charged) ?? 0) > 0 && !/failed call|refused|thrown away|cut off/i.test(r.note));
+      if (!mineL.length) return { ok: false, charged, why: `${unit.key} has no failed call to make again.` };
+      if (goodL.length) return { ok: false, charged, why: `${unit.key} has its take.` };
+      if (mineL.filter((r) => /retry of take 1\b/.test(r.note)).length >= paidRetries) return { ok: false, charged, why: `${unit.key} has had its ${paidRetries} retry.` };
+      return { ok: true, charged, sum: charged + planned, note: `retry of take 1 of 1: ${retry}; ${REST9.reason}` };
+    }
+    if (mineL.length) return { ok: false, charged, why: `${unit.key} has its take in the ledger: one take of every line before any second take.` };
+    const nextKey = leadOrder.find((k) => !rows.some((r) => isRest9Row(r) && r.row_id === k));
+    if (nextKey !== unit.key) return { ok: false, charged, why: `the lead's order's next unit is ${nextKey}, not ${unit.key} (${L.rule}).` };
+    return { ok: true, charged, sum: charged + planned, note: `${REST9.reason}: take 1 of 1, a first take of a spoken line never bought, in the lead's order and over his floor of ${L.floorFree} free credits (${L.rule})` };
+  }
   const mine = rows.filter((r) => isRest9Row(r) && r.row_id === unit.key);
   const bad = (r) => /failed call|refused|thrown away|cut off/i.test(r.note);
   const good = mine.filter((r) => (num(r.credits_charged) ?? 0) > 0 && !bad(r));
