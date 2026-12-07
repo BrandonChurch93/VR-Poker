@@ -8,6 +8,9 @@ WHY (B2445 (3)): rows of the pocket behind the lower lip that the file draws fro
 under the chin's skin at rest and come in front of it as the jaw opens, so the page draws them over the skin at the laugh
 (doubled_rows_cover.py reads it). This sends back only those rows' points, and only in jawOpen.
 THE POINTS: the points of --rows and every point of the draw that stands at one of their places at rest (within 0.001 mm; the doubles' made points are such).
+With --box x0,x1,y0,y1,z0,z1 (mm at rest) instead of --rows: every point of the draw in the box (of any row, linings too) that at rest has,
+straight in front of it along z and between --least-under and --under mm away, a forward-facing triangle that owns texels and holds no
+point at its place; and the points at their places. With --box a point's margin is --margin or its own distance under the skin at rest, the lesser.
 THE OUTER SKIN: the draw's triangles that own texels (rows under fit.linings.trianglesThatOwnTexels of the json), that hold none of THE
 POINTS, whose normal at the mix has z over 0 (it faces the head's own forward).
 THE NEED of a point at a mix, straight along the head's z: with an outer-skin triangle straight in front, --margin less its distance (0 when
@@ -22,15 +25,29 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import glbedit
 
-ap = argparse.ArgumentParser(); ap.add_argument('--glb', required=True); ap.add_argument('--json', default=''); ap.add_argument('--rows', required=True); ap.add_argument('--mixes', required=True)
-ap.add_argument('--margin', type=float, default=2.0); ap.add_argument('--reach', type=float, default=30.0); ap.add_argument('--out', default=''); ap.add_argument('--report', default=''); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument('--glb', required=True); ap.add_argument('--json', default=''); ap.add_argument('--rows', default=''); ap.add_argument('--box', default=''); ap.add_argument('--mixes', required=True)
+ap.add_argument('--under', type=float, default=15.0); ap.add_argument('--least-under', type=float, default=0.2); ap.add_argument('--margin', type=float, default=2.0); ap.add_argument('--reach', type=float, default=30.0); ap.add_argument('--out', default=''); ap.add_argument('--report', default=''); a = ap.parse_args()
 for p in (a.glb, a.out): assert '/references/' not in os.path.abspath(p)
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
-mixes = json.loads(a.mixes) if a.mixes.lstrip().startswith('{') else json.load(open(a.mixes)); rows = [int(r) for r in a.rows.split(',')]
+mixes = json.loads(a.mixes) if a.mixes.lstrip().startswith('{') else json.load(open(a.mixes)); rows = [int(r) for r in a.rows.split(',') if r]
+if bool(rows) == bool(a.box): raise SystemExit('give --rows or --box, one of them')
 J, B = glbedit.load(a.glb); m = glbedit.read(J, B, 'head'); names = list(m['names']); T = np.asarray(m['T']).reshape(-1, 3).astype(np.int64); S0 = np.asarray(m['S'], np.float64); S = S0.copy()
 P = np.asarray(m['P'], np.float64) * 1000; own = json.load(open(a.json or a.glb[:-4] + '.json'))['fit']['linings']['trianglesThatOwnTexels']; ji = names.index('jawOpen')
 _, grp = np.unique(np.round(P * 1e3).astype(np.int64), axis=0, return_inverse=True); grp = grp.reshape(-1)
-K = np.nonzero(np.isin(grp, np.unique(grp[T[rows].reshape(-1)])))[0]; isK = np.zeros(len(P), bool); isK[K] = True; To = T[:own][~isK[T[:own]].any(1)]
+if rows: K = np.nonzero(np.isin(grp, np.unique(grp[T[rows].reshape(-1)])))[0]
+else:
+    bx = [float(v) for v in a.box.split(',')]; cand = np.nonzero((P[:, 0] >= bx[0]) & (P[:, 0] <= bx[1]) & (P[:, 1] >= bx[2]) & (P[:, 1] <= bx[3]) & (P[:, 2] >= bx[4]) & (P[:, 2] <= bx[5]))[0]; cand = np.intersect1d(cand, np.unique(T)); cg = set(grp[cand].tolist())
+    A, Bb, C = P[T[:own, 0]], P[T[:own, 1]], P[T[:own, 2]]; fw = np.cross(Bb - A, C - A)[:, 2] > 0; keep = []
+    for i in cand:                                             # a forward-facing triangle that owns texels, holding none of the box's places the point shares, straight in front within --under mm
+        x, y, z = P[i]; c = np.nonzero(fw & (np.minimum(np.minimum(A[:, 0], Bb[:, 0]), C[:, 0]) <= x) & (np.maximum(np.maximum(A[:, 0], Bb[:, 0]), C[:, 0]) >= x) & (np.minimum(np.minimum(A[:, 1], Bb[:, 1]), C[:, 1]) <= y) & (np.maximum(np.maximum(A[:, 1], Bb[:, 1]), C[:, 1]) >= y))[0]
+        c = c[(grp[T[c]] != grp[i]).all(1)]
+        if not len(c): continue
+        p_, q, d = A[c], Bb[c], C[c]; den = (q[:, 1] - d[:, 1]) * (p_[:, 0] - d[:, 0]) + (d[:, 0] - q[:, 0]) * (p_[:, 1] - d[:, 1]); ok = np.abs(den) > 1e-12; den = np.where(ok, den, 1)
+        w0 = ((q[:, 1] - d[:, 1]) * (x - d[:, 0]) + (d[:, 0] - q[:, 0]) * (y - d[:, 1])) / den; w1 = ((d[:, 1] - p_[:, 1]) * (x - d[:, 0]) + (p_[:, 0] - d[:, 0]) * (y - d[:, 1])) / den; w2 = 1 - w0 - w1
+        t = w0 * p_[:, 2] + w1 * q[:, 2] + w2 * d[:, 2] - z; hit = ok & (w0 >= 0) & (w1 >= 0) & (w2 >= 0) & (t > a.least_under) & (t <= a.under)
+        if hit.any(): keep.append(i)
+    K = np.nonzero(np.isin(grp, np.unique(grp[np.array(keep, int)])))[0]
+isK = np.zeros(len(P), bool); isK[K] = True; To = T[:own][~isK[T[:own]].any(1)]
 
 
 def pose(Sx, mix):
@@ -56,21 +73,24 @@ def hits(Q):
 
 
 def need(Sx, mix):
-    fr, bk = hits(pose(Sx, mix)); s = np.where(np.isfinite(fr), np.maximum(a.margin - fr, 0), np.where(np.isfinite(bk) & (bk <= a.reach), bk + a.margin, 0))
+    fr, bk = hits(pose(Sx, mix)); s = np.where(np.isfinite(fr), np.maximum(MARGIN - fr, 0), np.where(np.isfinite(bk) & (bk <= a.reach), bk + MARGIN, 0))
     g = np.zeros(int(grp.max()) + 1); np.maximum.at(g, grp[K], s); return g[grp[K]], fr, bk
 
 
+MARGIN = np.full(len(K), a.margin)
+if not rows: fr0, _ = hits(P); MARGIN = np.minimum(a.margin, np.where(np.isfinite(fr0), fr0, 0.0))  # with --box no point is asked to stand further under the skin than it stands at rest
 r3 = lambda v: [None if not np.isfinite(x) else round(float(x), 2) for x in v]
+summ = lambda s, fr, bk: dict(mostNeedMm=round(float(s.max()), 3), pointsWithANeed=int((s > 0).sum()), pointsWithNoSkinInFrontAndSkinBehindWithinReach=int((~np.isfinite(fr) & np.isfinite(bk) & (bk <= a.reach)).sum()), **(dict(mmToTheSkinInFront=r3(fr), mmToTheSkinBehind=r3(bk)) if len(K) <= 60 else {}))
 before = {}; back = np.zeros(len(K))
 for n, mix in mixes.items():
     if not mix.get('jawOpen'): raise SystemExit(n + ' holds no jawOpen')
-    s, fr, bk = need(S, mix); before[n] = dict(mostNeedMm=round(float(s.max()), 3), pointsWithANeed=int((s > 0).sum()), mmToTheSkinInFront=r3(fr), mmToTheSkinBehind=r3(bk)); back = np.maximum(back, s / mix['jawOpen'])
+    s, fr, bk = need(S, mix); before[n] = summ(s, fr, bk); back = np.maximum(back, s / mix['jawOpen'])
 S[ji][K, 2] -= back / 1000; after = {}
 for n, mix in mixes.items():
-    s, fr, bk = need(S, mix); after[n] = dict(mostNeedMm=round(float(s.max()), 3), pointsWithANeed=int((s > 0).sum()), mmToTheSkinInFront=r3(fr), mmToTheSkinBehind=r3(bk))
+    s, fr, bk = need(S, mix); after[n] = summ(s, fr, bk)
 ch = np.abs(S[ji] - S0[ji]).max(1) * 1000
 out = dict(tool='pipeline/heads/donnie/tripo/rows_back.py', read=dict(file=os.path.basename(a.glb), sha256=sha(a.glb), bytes=os.path.getsize(a.glb)), rows=rows, mixes=mixes, marginMm=a.margin, reachMm=a.reach,
-           thePoints=[int(k) for k in K], thePointsPlacesAtRest=int(len(np.unique(grp[K]))), outerSkinTriangles=int(len(To)), jawOpensMoveOfEachPointLosesAlongZMm=[round(float(v), 3) for v in back],
+           boxMm=a.box or None, thePoints=[int(k) for k in K] if len(K) <= 60 else len(K), thePointsPlacesAtRest=int(len(np.unique(grp[K]))), outerSkinTriangles=int(len(To)), jawOpensMoveOfEachPointLosesAlongZMm=[round(float(v), 3) for v in back] if len(K) <= 60 else dict(most=round(float(back.max()), 3), pointsOverNone=int((back > 0).sum())),
            pointsWhoseMoveChanged=int((ch > 0).sum()), mostAPointsMoveChangedMm=round(float(ch.max()), 3), jawOpensMostMoveMm=dict(before=round(float(np.linalg.norm(S0[ji], axis=1).max()) * 1000, 3), after=round(float(np.linalg.norm(S[ji], axis=1).max()) * 1000, 3)),
            before=before, after=after)
 if a.out:

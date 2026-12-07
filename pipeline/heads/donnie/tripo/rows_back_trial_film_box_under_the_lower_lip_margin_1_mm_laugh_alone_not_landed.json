@@ -1,0 +1,139 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/rows_back.py",
+ "read": {
+  "file": "donnie-head.film.glb",
+  "sha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+  "bytes": 9884164
+ },
+ "rows": [],
+ "mixes": {
+  "laughPeakTimes0.25": {
+   "jawOpen": 0.15,
+   "mouthSmileLeft": 0.25,
+   "mouthSmileRight": 0.25,
+   "cheekSquintLeft": 0.1875,
+   "cheekSquintRight": 0.1875,
+   "mouthLowerDownLeft": 0.25,
+   "mouthLowerDownRight": 0.25,
+   "mouthUpperUpLeft": 0.0625,
+   "mouthUpperUpRight": 0.0625,
+   "browOuterUpLeft": 0.085,
+   "browOuterUpRight": 0.095,
+   "browInnerUp": 0.09
+  },
+  "laughPeakTimes0.50": {
+   "jawOpen": 0.3,
+   "mouthSmileLeft": 0.5,
+   "mouthSmileRight": 0.5,
+   "cheekSquintLeft": 0.375,
+   "cheekSquintRight": 0.375,
+   "mouthLowerDownLeft": 0.5,
+   "mouthLowerDownRight": 0.5,
+   "mouthUpperUpLeft": 0.125,
+   "mouthUpperUpRight": 0.125,
+   "browOuterUpLeft": 0.17,
+   "browOuterUpRight": 0.19,
+   "browInnerUp": 0.18
+  },
+  "laughPeakTimes0.75": {
+   "jawOpen": 0.45,
+   "mouthSmileLeft": 0.75,
+   "mouthSmileRight": 0.75,
+   "cheekSquintLeft": 0.5625,
+   "cheekSquintRight": 0.5625,
+   "mouthLowerDownLeft": 0.75,
+   "mouthLowerDownRight": 0.75,
+   "mouthUpperUpLeft": 0.1875,
+   "mouthUpperUpRight": 0.1875,
+   "browOuterUpLeft": 0.255,
+   "browOuterUpRight": 0.285,
+   "browInnerUp": 0.27
+  },
+  "laughPeakTimes1.00": {
+   "jawOpen": 0.6,
+   "mouthSmileLeft": 1.0,
+   "mouthSmileRight": 1.0,
+   "cheekSquintLeft": 0.75,
+   "cheekSquintRight": 0.75,
+   "mouthLowerDownLeft": 1.0,
+   "mouthLowerDownRight": 1.0,
+   "mouthUpperUpLeft": 0.25,
+   "mouthUpperUpRight": 0.25,
+   "browOuterUpLeft": 0.34,
+   "browOuterUpRight": 0.38,
+   "browInnerUp": 0.36
+  }
+ },
+ "marginMm": 1.0,
+ "reachMm": 30.0,
+ "boxMm": "-40,40,-125,-105,0,40",
+ "thePoints": 313,
+ "thePointsPlacesAtRest": 180,
+ "outerSkinTriangles": 18625,
+ "jawOpensMoveOfEachPointLosesAlongZMm": {
+  "most": 4.676,
+  "pointsOverNone": 60
+ },
+ "pointsWhoseMoveChanged": 60,
+ "mostAPointsMoveChangedMm": 4.676,
+ "jawOpensMostMoveMm": {
+  "before": 51.773,
+  "after": 51.773
+ },
+ "before": {
+  "laughPeakTimes0.25": {
+   "mostNeedMm": 0.0,
+   "pointsWithANeed": 0,
+   "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 0
+  },
+  "laughPeakTimes0.50": {
+   "mostNeedMm": 0.866,
+   "pointsWithANeed": 16,
+   "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 0
+  },
+  "laughPeakTimes0.75": {
+   "mostNeedMm": 1.841,
+   "pointsWithANeed": 31,
+   "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 13
+  },
+  "laughPeakTimes1.00": {
+   "mostNeedMm": 2.806,
+   "pointsWithANeed": 60,
+   "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 36
+  }
+ },
+ "after": {
+  "laughPeakTimes0.25": {
+   "mostNeedMm": 0.0,
+   "pointsWithANeed": 0,
+   "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 0
+  },
+  "laughPeakTimes0.50": {
+   "mostNeedMm": 0.0,
+   "pointsWithANeed": 0,
+   "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 0
+  },
+  "laughPeakTimes0.75": {
+   "mostNeedMm": 0.0,
+   "pointsWithANeed": 2,
+   "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 0
+  },
+  "laughPeakTimes1.00": {
+   "mostNeedMm": 0.0,
+   "pointsWithANeed": 21,
+   "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 0
+  }
+ },
+ "wrote": {
+  "file": "t2.film.glb",
+  "sha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
+  "bytes": 9884164
+ },
+ "mostAnyOtherShapeChanged": 0.0,
+ "mostXOrYOfJawOpenChanged": 0.0,
+ "pointsAtRestMovedMost": 0.0,
+ "pointsOfJawOpenChangedOnTheFileRead": 60,
+ "trianglesSame": true,
+ "normalsSame": true,
+ "everyOtherDrawsBytesSame": "not read here: glb_rows_diff.py reads it"
+}
