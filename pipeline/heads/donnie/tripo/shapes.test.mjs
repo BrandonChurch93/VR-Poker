@@ -1007,3 +1007,31 @@ describe("Donnie's chin on the page: the body is drawn before no px of the chin'
     }
   }
 });
+
+/**
+ * B2072 (2), (3): on the trial under his disc both readers read one eye as standing wider open, with white on both sides. The row, on
+ * the file, at rest, straight from the front, flat: eye_opening.py reads where each ball shows through the lids (eye_ground.py's own
+ * rule) and his painted eye's reach in Brandon's file (only read, never in git), and writes eye_opening_on_the_file.json with each head
+ * file's sha256. The bars are his own file's numbers: (i) eyeball_L's seen area against eyeball_R's no more than his painted eyes' own
+ * (1.042 in his file); (ii) each eye's seen area no more than his painted eye's. The reading must be of this very head file. The row
+ * does not say how the eye looks, and nothing of the page's look, light or camera is in it; the page's count of the whites by side
+ * (white_sides.py) is written down beside it against no bar.
+ */
+describe("Donnie's eyes at rest on the file: neither eye stands further open than his painted eye, nor the left against the right further than his (B2072 (3))", () => {
+  const file = `${DIR}/eye_opening_on_the_file.json`;
+  const doc = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { heads: {} };
+  for (const tier of ["rough", "film"]) {
+    it(`${tier}: each eye's seen area is no more than his painted eye's, and eyeball_L's against eyeball_R's no more than his`, () => {
+      const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+      const hit = Object.entries(doc.heads).find(([, h]) => h.sha256 === own);
+      expect(hit, `no reading of this ${tier} head file (sha256 ${own.slice(0, 8)}) in eye_opening_on_the_file.json`).toBeTruthy();
+      const [, h] = hit;
+      const his = doc.hisFile.eyes.eyeball_L_against_eyeball_R.area;
+      const L = h.eyes.eyeball_L, R = h.eyes.eyeball_R;
+      console.log(`donnie tripo head, ${tier}, sha256 ${own.slice(0, 8)}, at rest from the front: eyeball_R seen ${R.areaMm2} mm2 (${R.againstHis.area} of his painted eye), ${R.wideMm} wide, ${R.highMm} high; eyeball_L ${L.areaMm2} mm2 (${L.againstHis.area} of his), ${L.wideMm} wide, ${L.highMm} high; L against R ${h.eyeball_L_against_eyeball_R.area} (his ${his}); white past the disc, nose side / outer side, mm2: R ${R.whitePastTheDiscOnTheNoseSideMm2} / ${R.whitePastTheDiscOnTheOuterSideMm2}, L ${L.whitePastTheDiscOnTheNoseSideMm2} / ${L.whitePastTheDiscOnTheOuterSideMm2}`);
+      expect(h.eyeball_L_against_eyeball_R.area).toBeLessThanOrEqual(his);
+      expect(R.againstHis.area).toBeLessThanOrEqual(1);
+      expect(L.againstHis.area).toBeLessThanOrEqual(1);
+    });
+  }
+});
