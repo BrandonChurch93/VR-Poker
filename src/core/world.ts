@@ -1022,6 +1022,8 @@ export interface Page {
   readonly mode: Mode;
   /** Resolves when everything the first frame needs is loaded. */
   readonly ready: Promise<unknown>;
+  /** Resolves when the button's share of both sound and face files is in (B2250 (3)). */
+  readonly buttonReady?: Promise<unknown>;
   /** True when this browser can start a headset session. */
   canHeadset(): Promise<boolean>;
   /**

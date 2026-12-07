@@ -2,6 +2,7 @@
 // the pipeline's (pipeline/faces/FORMAT.md). A row with no file, or with a file this player cannot
 // read, is kept as null: it then plays with a resting mouth (CONTRACT, section 5).
 import { sound } from "../sound";
+import { loadRank } from "../sound/loader";
 import { readManifest, setFolder, type Manifest, type SetName } from "../sound/manifest";
 import { readLaughSound } from "./laugh-sound";
 import { readPerformance } from "./performance";
@@ -85,8 +86,111 @@ const resolveManifestAndSet = async (
   return { manifest, setName, manifestUrl };
 };
 
+/**
+ * Live-page deferral (B2200 (2)): when enabled before the first drawn frame, `loadFaceIndex` and
+ * `loadPerformances` return immediately without fetching `faces/index.json` or `faces/*.json`.
+ * `beginDeferredFaces()` starts those fetches after the first frame is drawn; `isFaceLineReady`
+ * stays false for every row whose face file is not yet in so no speaking row starts ahead of its face.
+ */
+let facesDeferred = false;
+let deferredUrl: string | null = null;
+let deferredIndex: FaceIndex | null = null;
+let deferredIndexDone = false;
+let deferredHeld = new Map<string, Performance | null>();
+let deferredRun: Promise<void> | null = null;
+let deferredButtonReady: Promise<void> = Promise.resolve();
+let resolveDeferredButton: (() => void) | null = null;
+
+export const deferFaces = (on: boolean): void => {
+  facesDeferred = on;
+  deferredUrl = null;
+  deferredIndex = null;
+  deferredIndexDone = false;
+  deferredHeld = new Map<string, Performance | null>();
+  deferredRun = null;
+  resolveDeferredButton?.();
+  resolveDeferredButton = null;
+  if (on) {
+    deferredButtonReady = new Promise<void>((resolve) => {
+      resolveDeferredButton = resolve;
+    });
+  } else {
+    deferredButtonReady = Promise.resolve();
+  }
+};
+
+/** Resolves when the button's share of deferred face files is in (B2250 (3)). Immediately resolved when deferral is off. */
+export const facesButtonReady = (): Promise<void> => (facesDeferred ? deferredButtonReady : Promise.resolve());
+
+/** True when a line's face file is ready (or the line has no face file, or deferral is off). */
+export const isFaceLineReady = (lineId: string): boolean => {
+  if (!facesDeferred) return true;
+  if (!deferredIndexDone) return false;
+  if (!deferredIndex || !(lineId in deferredIndex.rows)) return true;
+  return deferredHeld.has(lineId);
+};
+
+/** Begins fetching `faces/index.json` and all listed `faces/*.json` in night order (button's share first, B2250 (3)). */
+export const beginDeferredFaces = (): Promise<void> => {
+  if (!facesDeferred || !deferredUrl) {
+    resolveDeferredButton?.();
+    resolveDeferredButton = null;
+    return Promise.resolve();
+  }
+  if (deferredRun) return deferredRun;
+  const url = deferredUrl;
+  const held = deferredHeld;
+  const finishButton = () => {
+    resolveDeferredButton?.();
+    resolveDeferredButton = null;
+  };
+  const fetchBatch = async (ids: readonly string[]) => {
+    const workers = Math.min(8, ids.length);
+    let cursor = 0;
+    await Promise.all(
+      Array.from({ length: workers }, async () => {
+        while (cursor < ids.length) {
+          const id = ids[cursor++]!;
+          const perf = await loadPerformance(url, id);
+          held.set(id, perf);
+        }
+      }),
+    );
+  };
+  deferredRun = (async () => {
+    let index: FaceIndex | null = null;
+    try {
+      const answer = await fetch(join(url, "index.json"));
+      if (answer.ok) index = (await answer.json()) as FaceIndex;
+    } catch {
+      index = null;
+    }
+    deferredIndex = index;
+    deferredIndexDone = true;
+    if (!index) {
+      finishButton();
+      return;
+    }
+    const entries = Object.keys(index.rows).map((id) => ({ id, order: loadRank(id, "line") }));
+    entries.sort((a, b) => a.order.rank - b.order.rank);
+    const buttonIds = entries.filter((e) => e.order.stage === "button").map((e) => e.id);
+    const nightIds = entries.filter((e) => e.order.stage !== "button").map((e) => e.id);
+    try {
+      await fetchBatch(buttonIds);
+    } finally {
+      finishButton();
+    }
+    await fetchBatch(nightIds);
+  })();
+  return deferredRun;
+};
+
 /** The index of all rows, or null when it is not there yet. */
 export const loadFaceIndex = async (url: string): Promise<FaceIndex | null> => {
+  if (facesDeferred) {
+    deferredUrl = url;
+    return { v: 1, hz: 60, stepHz: 15, rows: {} };
+  }
   try {
     const answer = await fetch(join(url, "index.json"));
     if (!answer.ok) return null;
@@ -137,6 +241,16 @@ export const loadPerformances = async (options: {
   manifest?: Manifest | null;
   set?: SetName | null;
 }): Promise<Performances> => {
+  if (facesDeferred) {
+    deferredUrl = options.url;
+    const held = deferredHeld;
+    return {
+      get: (id) => (id ? (held.get(id) ?? null) : null),
+      get missing() {
+        return [...held.entries()].filter(([, p]) => p === null).map(([id]) => id);
+      },
+    };
+  }
   const held = new Map<string, Performance | null>();
   const perfOpts: LoadPerformanceOptions = {};
   if ("manifest" in options) perfOpts.manifest = options.manifest;

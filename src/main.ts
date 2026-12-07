@@ -24,6 +24,7 @@ import { canHeadset } from "./core/headset";
 import type { Page, World } from "./core/world";
 import type { PlayerInput } from "./game/game";
 import { NoSoundError, sound, SOUND_IS_SHIPPED } from "./sound";
+import { beginDeferredFaces, deferFaces, facesButtonReady } from "./faces/store";
 import { wordTimesList } from "./capture/wordtimes";
 import { useWordlessStarts } from "./faces/laugh-sound";
 import { useWordTimes } from "./talk/captions";
@@ -154,6 +155,10 @@ const makeStage = (): Api => {
       if (!shown) {
         shown = true;
         showGameFrame();
+        if (mode === "live") {
+          sound.beginLoading();
+          void beginDeferredFaces();
+        }
       }
       // The first line says what is drawn, from the page's own state (M53): nothing when no stand-in is drawn.
       const drawn = api.drawn();
@@ -270,7 +275,8 @@ const start = async (): Promise<Api> => {
     loadWordTimes();
   } else {
     // Which set of sound files this browser decodes (kit/addenda/005, road A). Nothing plays before "Sit down".
-    const began = await sound.prepare();
+    // In live mode (B2200 (2)), queued voice/sfx clips and face performance files wait until after the first drawn frame.
+    const began = await sound.prepare(mode === "live" ? { deferLoad: true } : undefined);
     if (sound.mustFail(began)) {
       if (began.state === "cannot-decode") showNoSound();
       else showFailedStart();
@@ -278,6 +284,7 @@ const start = async (): Promise<Api> => {
     }
     loadWordTimes();
   }
+  if (mode === "live") deferFaces(true);
   let api: Api;
   try {
     api = makeStage();
@@ -337,6 +344,10 @@ started.catch((e) => {
 const page: Page = {
   mode,
   ready: started,
+  buttonReady:
+    mode === "live" && SOUND_IS_SHIPPED
+      ? started.then(() => Promise.all([sound.buttonReady(), facesButtonReady()]).then(() => undefined))
+      : undefined,
   // navigator.xr.isSessionSupported("immersive-vr") (src/core/headset.ts). Never run on a headset: proven in the emulator only.
   canHeadset: async () => {
     if (mode !== "live") return false;
@@ -346,11 +357,14 @@ const page: Page = {
   async sitDown(options) {
     // In the press itself, before anything is awaited: a browser lets sound start only from a press.
     let sounds = sound.sitDown();
+    if (mode === "live") void beginDeferredFaces();
     const api = await started;
     // The press came before the sound's start had answered: asked again, still inside the browser's allowance for that press.
     if (!sounds) sounds = sound.sitDown();
     // With no sound files on main nothing was asked of the sound, and the game runs silent.
     if (!sounds && mode !== "capture" && SOUND_IS_SHIPPED) throw new NoSoundError(sound.started() ?? { state: "cannot-decode", set: null, reason: "the sound's start has not answered", probes: [] });
+    // B2250 (3): Sit down waits until the button's share of both sound and face files is in.
+    if (mode === "live" && SOUND_IS_SHIPPED) await Promise.all([sound.buttonReady(), facesButtonReady()]);
     if (options?.headset) {
       // The session is asked for from the press. Where the browser refuses it the night is played on the page, with mouse hands.
       try {

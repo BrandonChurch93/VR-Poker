@@ -69,7 +69,8 @@ export interface TalkJoinOptions {
   /** The measured length of a line's voice file in seconds, or undefined for a line with none (the sound's `lineSeconds`). */
   lineSeconds?: (lineId: string) => number | undefined;
   /**
-   * May this line be called now (the sound's `lineReady`: false only while its voice file is on the way)?
+   * May this line be called now (the one `lineReady` flag shared with the sound player: false while
+   * either its voice file or its face file is still on the way)?
    * Never asked in a capture, whatever is given here: a take never depends on loading.
    */
   lineReady?: (lineId: string) => boolean;

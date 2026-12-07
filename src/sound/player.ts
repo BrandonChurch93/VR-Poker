@@ -125,6 +125,8 @@ export interface PlayerDeps {
   guard?: boolean | "curve" | "limiter";
   /** false: no panner is made when the player is made. Only for the measure of that panner itself (sound:liveplaced). */
   tableAtLoad?: boolean;
+  /** Unified row-ready flag shared with the talk (B2250 (3)): when false for a line, the player keeps that row silent too. */
+  lineReady?: (lineId: string) => boolean;
 }
 
 /** The rule of levels a row falls under (src/sound/levels.ts): the same answer as the mixer's. */
@@ -260,7 +262,7 @@ export const guardCurve = (thresholdDb: number, ceilingDb: number, reachDb: numb
   return curve;
 };
 
-export const createPlayer = ({ audio, loader, config, clock, guard = true, tableAtLoad = true }: PlayerDeps) => {
+export const createPlayer = ({ audio, loader, config, clock, guard = true, tableAtLoad = true, lineReady }: PlayerDeps) => {
   const mix = config.mix;
   // THE TABLE OF HEAD SHAPES, ASKED FOR AT LOAD (the lead, 2 December 2026). A browser may load the
   // table a placed sound needs only when the first panner asks for it, and may give nothing at the
@@ -615,6 +617,8 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
   };
 
   const play = (row: SoundEvent, worldTick: number) => {
+    // B2250 (3): When the unified lineReady flag is false, the talk holds this row silent; do not play its voice file.
+    if (row.kind === "line" && lineReady && !lineReady(row.id)) return;
     // A row is written during its own tick and read after it: one tick old is on time.
     const lateTicks = Math.max(0, worldTick - row.tick - 1);
     const late = lateTicks / clock.tickHz > TUNING.lateSeconds;
