@@ -2,7 +2,10 @@
 """normal_rebase.py: a TRIAL on a COPY. A named skin point's stored normal is turned, and the normal picture's texels under that point's
 rows are written anew so that every one of them draws the same normal on the page as it drew before (numpy, Pillow).
 
-    python3 normal_rebase.py --glb IN.glb --out /tmp/OUT.glb --points 1457 [--to share|rows|x,y,z] [--part 1.0] [--report r.json]
+    python3 normal_rebase.py --glb IN.glb --out /tmp/OUT.glb --points 1457 [--to share|rows|x,y,z] [--part 1.0] [--leave-the-picture] [--report r.json]
+
+--leave-the-picture: the OTHER trial, for reading against this one: the stored normal is turned and NO texel is written, so the normals
+drawn in those rows move away from the ones drawn before (and so from Brandon's); how far is said as the texels' `drawnAgainstWanted`.
 
 WHY (the lead, B2129 (4); the hair's builder's rows C and SP): point 1457's stored normal is Brandon's own at that place (2.6 degrees from
 his file's normal 0.05 mm away), but there his surface has a small fold facing down while the rough's wide rows through the point face
@@ -26,7 +29,7 @@ import numpy as np
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
 import bake_normal as bn
-ap = argparse.ArgumentParser(); ap.add_argument('--glb', required=True); ap.add_argument('--out', required=True); ap.add_argument('--points', required=True); ap.add_argument('--to', default='share'); ap.add_argument('--part', type=float, default=1.0)
+ap = argparse.ArgumentParser(); ap.add_argument('--glb', required=True); ap.add_argument('--out', required=True); ap.add_argument('--points', required=True); ap.add_argument('--to', default='share'); ap.add_argument('--part', type=float, default=1.0); ap.add_argument('--leave-the-picture', action='store_true')
 ap.add_argument('--material', default='donnie_clay_face'); ap.add_argument('--report'); a = ap.parse_args(); assert '/references/' not in a.glb and os.path.abspath(a.out).startswith('/tmp/'), 'a trial copy is written under /tmp'
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest(); deg = lambda u, v: np.degrees(np.arccos(np.clip((bn.unit(u) * bn.unit(v)).sum(-1), -1, 1))); r3 = lambda v: [round(float(x), 4) for x in v]
 R = bn.skin_of(a.glb, a.material); J, B = R['J'], bytearray(R['B']); P, N, UV, T = R['P'], R['N'].copy(), R['UV'], R['T']; part = R.get('part', np.zeros(len(P), int)); assert not R['tangents']
@@ -61,7 +64,9 @@ for p in pts:
                               degFromItsSkinRowsMeanBefore=round(float(deg(N0[p], rm)), 1), degFromItsSkinRowsMeanAfter=round(float(deg(new, rm)), 1), degFromTheMeanOfWhatItsTexelsDrawBefore=round(float(deg(N0[p], bn.unit((want * wp[:, None]).sum(0)))), 1), degFromTheMeanOfWhatItsTexelsDrawAfter=round(float(deg(new, bn.unit((want * wp[:, None]).sum(0)))), 1))
 Nn = bn.unit((N[T[tt]] * wt[:, :, None]).sum(1)); Tn, Bn = bn.frame(e1[tt], e2[tt], d1[tt], d2[tt], Nn); M = np.stack([Tn, Bn, Nn], axis=2); good = np.abs(np.linalg.det(M)) > 1e-6
 abc = np.zeros((len(tt), 3)); abc[:, 2] = 1.0; abc[good] = np.linalg.solve(M[good], want[good][:, :, None])[:, :, 0]; abc[:, 1] *= -1.0; over = abc[:, 2] < 0.1; abc[over] = (0.0, 0.0, 1.0); abc[:, :2] /= R['scale']; abc = bn.unit(abc)
-new8 = np.clip(np.round((abc * 0.5 + 0.5) * 255), 0, 255).astype(np.uint8); back = bn.shaded(Tn, Bn, Nn, new8 / 255.0, R['scale'], False); err = deg(back, want); tilt0 = deg(No, want); tilt1 = deg(Nn, want); old8 = pic8[yy, xx].copy(); pic8[yy, xx] = new8
+new8 = np.clip(np.round((abc * 0.5 + 0.5) * 255), 0, 255).astype(np.uint8); back = bn.shaded(Tn, Bn, Nn, new8 / 255.0, R['scale'], False); err = deg(back, want); tilt0 = deg(No, want); tilt1 = deg(Nn, want); old8 = pic8[yy, xx].copy()
+if a.leave_the_picture: new8 = old8.copy(); back = bn.shaded(Tn, Bn, Nn, new8 / 255.0, R['scale'], False); err = deg(back, want)   # the stored normal alone is turned: the picture's texels stay, so what they draw moves; err says by how much
+pic8[yy, xx] = new8
 q = lambda v: dict(middle=round(float(np.median(v)), 2), most=round(float(v.max()), 2))
 rep.update(texels=dict(written=int(len(tt)), ofThemChanged=int((new8 != old8).any(1).sum()), alsoUnderARowThatHoldsNoNamedPoint=shared, thePictureCannotHoldWrittenFlat=int(over.sum()), flatBefore=int((old8 == (128, 128, 255)).all(1).sum()), tiltBeforeDeg=q(tilt0), tiltAfterDeg=q(tilt1), tiltOver45Before=int((tilt0 > 45).sum()), tiltOver45After=int((tilt1 > 45).sum()), drawnNormalFromTheOneWantedDeg=q(err), box_x0_y0_x1_y1=[int(xx.min()), int(yy.min()), int(xx.max()), int(yy.max())]))
 # write: the points' NORMAL in place, then the picture
