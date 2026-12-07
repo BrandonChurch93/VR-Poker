@@ -160,14 +160,14 @@
    "closed": true,
    "teeth": false,
    "start": 2.081,
-   "end": 2.196
+   "end": 2.16
   },
   {
    "word": 3,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 2.196,
+   "start": 2.16,
    "end": 2.31
   },
   {
@@ -301,11 +301,11 @@
  ],
  "closures": 3,
  "lipToTeeth": 0,
- "pastTop": 34,
+ "pastTop": 25,
  "wordless": [
   {
    "sound": "gasp",
-   "size": 0.75,
+   "size": 0.571,
    "from": 1,
    "to": 40,
    "pulses": 1
@@ -325,7 +325,7 @@
   ]
  ],
  "warnings": [
-  "34 values were past the top of a shape's range before they were kept inside it"
+  "25 values were past the top of a shape's range before they were kept inside it"
  ],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
  "rules": 1,

@@ -54,14 +54,14 @@
    "closed": true,
    "teeth": false,
    "start": 0,
-   "end": 0.08
+   "end": 0.067
   },
   {
    "word": 0,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
+   "start": 0.067,
    "end": 0.118
   },
   {

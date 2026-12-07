@@ -1,0 +1,107 @@
+{
+  "made": "Dec 6, 2026, 4:32 PM MT",
+  "agent": "lead",
+  "commit": "29e8d16317d829a1d24b71ac85dee2a1d31528fc",
+  "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+  "lookSha256": "11ace45b327208cc58807714791aa6689a37dc197a7281453e11a06727ce2789",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "what": "the house card in the left hand with the words an order puts on it, from the place of the player's eyes through a narrow lens, to read the card",
+  "thing": "lighter",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.8999999999999999
+    ],
+    "aim": [
+      -0.075,
+      0.99,
+      0.47
+    ],
+    "fov": 28.2156
+  },
+  "pixelsToADegreeAtTheMiddle": 25,
+  "cardFromTheEyesM": 0.4844,
+  "frame": 464,
+  "stillAtTick": 928,
+  "take": {
+    "preset": "shop.card.held",
+    "ticks": 929,
+    "sha256": "38020539f6dfd85e3dc7d4837d0f97966d8c09564cd000eaf0cf395b2968d2d8",
+    "script": [
+      {
+        "tick": 659,
+        "presses": [
+          "shop.category:Buy it again"
+        ]
+      },
+      {
+        "tick": 689,
+        "presses": [
+          "shop.tile:lighter"
+        ]
+      },
+      {
+        "tick": 719,
+        "presses": [
+          "shop.buy"
+        ]
+      },
+      {
+        "tick": 749,
+        "presses": [
+          "shop.buy"
+        ]
+      }
+    ]
+  },
+  "worldShop": {
+    "cardOpen": true,
+    "card": {
+      "view": "detail",
+      "category": "Buy it again",
+      "selected": "lighter",
+      "hovered": null,
+      "focus": null,
+      "dollars": 180
+    },
+    "ordersOfTheThingWaiting": 2,
+    "boughtOfTheThing": 0
+  },
+  "cardHeldBy": "left",
+  "cardDrawnAt": {
+    "shown": true,
+    "centre": [
+      -0.075,
+      0.99,
+      0.47
+    ],
+    "scale": 1
+  },
+  "loadSeconds": 9.16,
+  "drawSeconds": 5.8,
+  "file": {
+    "format": "JPEG, quality 90, 4:4:4, turned from the tool's PNG",
+    "pngSha256": "576b8d9ebc37ae1fa18b5ccad166823a775b3008c2f68ade0d91a47a8f2738f4",
+    "pngBytes": 1297483
+  },
+  "lens": {
+    "fovDegreesUpright": 28.2156,
+    "pixelsToADegreeAtTheMiddle": 25
+  }
+}

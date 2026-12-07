@@ -23,6 +23,7 @@ import { SAL_REACH, servePalm, serveSide, serveStart } from "./bought";
 import { footprintOf, gapBetween } from "./landing";
 import { halfOf, wake } from "./things";
 import { unstampMove } from "./handsteps";
+import { hyp2, hyp3 } from "./hyp";
 
 export const TAKE_WAY = {
   /** From since + this the thing is Sal's: no hand takes it. */
@@ -96,7 +97,7 @@ export const takeWayPoints = (kind: Kind, rest: Vec3, level: number, side: 1 | -
   const flat = (p: Vec3): Flat => [side * p[0] - off[0], p[2] - off[2]];
   const beside = (p: Vec3): Flat => {
     const c = flat(p);
-    const far = Math.hypot(c[0], c[1]);
+    const far = hyp2(c[0], c[1]);
     const least = TABLE.radius + reach + TAKE_WAY.edgeClearM;
     return far >= least || far < 1e-9 ? c : [(c[0] * least) / far, (c[1] * least) / far];
   };
@@ -132,7 +133,7 @@ const lies = (g: Thing | null | undefined): g is Thing =>
   Boolean(g && typeof g === "object" && hasKind(g.kind) && Array.isArray(g.p) && g.where === "table" && g.heldBy === null && !g.data?.path);
 const reachOf = (t: Thing): number => {
   let r = 0;
-  for (const p of footprintOf(t)) r = Math.max(r, Math.hypot(p[0] - t.p[0], p[1] - t.p[2]));
+  for (const p of footprintOf(t)) r = Math.max(r, hyp2(p[0] - t.p[0], p[1] - t.p[2]));
   return r;
 };
 const farFromLeg = (c: Flat, a: Flat, b: Flat): number => {
@@ -140,7 +141,7 @@ const farFromLeg = (c: Flat, a: Flat, b: Flat): number => {
   const dz = b[1] - a[1];
   const len2 = dx * dx + dz * dz;
   const u = len2 > 0 ? Math.max(0, Math.min(1, ((c[0] - a[0]) * dx + (c[1] - a[1]) * dz) / len2)) : 0;
-  return Math.hypot(a[0] + dx * u - c[0], a[1] + dz * u - c[1]);
+  return hyp2(a[0] + dx * u - c[0], a[1] + dz * u - c[1]);
 };
 
 /**
@@ -178,12 +179,12 @@ export const mayTakeOff = (list: readonly Thing[], thing: Thing): boolean => {
   if (!Array.isArray(list) || !lies(thing)) return false;
   if (typeof thing.data.bought !== "string" || thing.data.bought.length === 0) return false;
   if (typeof thing.data.takeSince === "number" || thing.data.tip === true) return false;
-  if (thing.asleep !== true && Math.hypot(thing.v[0], thing.v[1], thing.v[2]) > TAKE_WAY.restSpeed) return false;
+  if (thing.asleep !== true && hyp3(thing.v[0], thing.v[1], thing.v[2]) > TAKE_WAY.restSpeed) return false;
   if (![thing.p[0], thing.p[1], thing.p[2]].every(Number.isFinite)) return false;
   const kind = kindOf(thing.kind);
   const poly = footprintOf(thing);
   // On the felt, the whole of it.
-  for (const p of poly) if (Math.hypot(p[0], p[1]) > TABLE.feltRadius) return false;
+  for (const p of poly) if (hyp2(p[0], p[1]) > TABLE.feltRadius) return false;
   // Within Sal's reach as a served thing is left at rest (bought.ts, SAL_REACH): the point of it nearest his
   // shoulder is within his fingertips' reach, and TAKE_WAY.reachSlackM more for a thing of an order of several.
   const q = qUnit(thing.q);
@@ -193,7 +194,7 @@ export const mayTakeOff = (list: readonly Thing[], thing: Thing): boolean => {
   for (const g of list) {
     if (!g || g === thing || g.id === thing.id || !hasKind(g.kind) || !Array.isArray(g.p) || g.where === "away") continue;
     if (!(g.p[1] > thing.p[1])) continue;
-    if (Math.hypot(g.p[0] - thing.p[0], g.p[2] - thing.p[2]) > 0.6) continue;
+    if (hyp2(g.p[0] - thing.p[0], g.p[2] - thing.p[2]) > 0.6) continue;
     if (gapBetween(poly, footprintOf(g)) <= 0) return false;
   }
   return true;

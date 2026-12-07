@@ -1,0 +1,84 @@
+{
+ "correction": "MEASURED: stills drawn by this builder before 1:53 PM MT, Dec 6, 2026 were handed 45.15 to setCamera, which takes the upright angle (src/capture/api.ts camera.fov): 1.68x, not 3x. None of them is in this folder. Every still here is drawn at 26.3 degrees upright.",
+ "besideV2": {
+  "what": "B1753 (1): how much more of the neck shows from the seat at rest, beside V2 (a copy outside the repo, 2720 by 1530)",
+  "rough": {
+   "headPx": 451,
+   "hairTopRow": 51,
+   "chinRow": 502,
+   "underTheChinsMiddleColumns560to600": {
+    "lowestSkinRowBefore": [
+     492,
+     499,
+     502
+    ],
+    "lowestSkinRowAfter": [
+     492,
+     499,
+     502
+    ],
+    "morePx": 0
+   },
+   "column640MorePx": 15,
+   "tallestNewColumnPx": 19,
+   "tallestAsShareOfHead": 0.042
+  },
+  "V2": {
+   "headPx": 328,
+   "neckUnderTheChinPx": [
+    55,
+    69
+   ],
+   "shareOfHead": [
+    0.17,
+    0.21
+   ],
+   "atOurScalePx": [
+    76,
+    95
+   ],
+   "note": "the chin's edge on V2 is judged by shading; no point of a file"
+  }
+ },
+ "collarGapB1797": {
+  "what": "which mark stands off P3 against a third mark (the jacket's back outline just under the collar's back; the collar's own back is under the hair on P3)",
+  "P3": {
+   "sha256": "c88eacf0a391995f82546d8a373b283b765ff91efa0211a217b599cb2c074772",
+   "headPx": 342,
+   "jacketFrontTopX": 1153,
+   "ribFrontX": 1159,
+   "backOutlineX": 1341,
+   "backOutlineRow": 425,
+   "edgeToBack": 0.55,
+   "ribToBack": 0.532
+  },
+  "bodyRoughOf2fbdb30f": {
+   "still": "side, camera 0.827,1.24,1.4 aimed 0.827,1.24,0, 22 degrees upright, pose rest",
+   "headPx": 450.8,
+   "jacketFrontTopX": 579.7,
+   "ribFrontX": [
+    645.0,
+    651
+   ],
+   "backOutlineX": 826,
+   "backOutlineRow": 570,
+   "edgeToBack": 0.546,
+   "ribToBack": [
+    0.402,
+    0.388
+   ]
+  },
+  "says": "the jacket's front edge differs 0.004 of the head's height from P3 against the back mark; the rib band's front end differs 0.130 to 0.144 (45 to 49 mm): the band is short"
+ },
+ "byLot": {
+  "what": "B1731 (4): out/donnie_neck.film.seat26.3.bylot.jpg, eight cells (widestSpeech, you, sal, you+widestSpeech; before and after) from the seat at 26.3 degrees upright, film tier, in an order drawn once by lot; the key is with the lead alone and not in this folder"
+ },
+ "sheets": {
+  "fovUprightDeg": 26.3,
+  "note": "every sheet of this folder, seat3x and side, is drawn at 26.3 degrees upright (B1809 (1)); 'seat3x' is the seat's 70 magnified 3x by the tangent of the half angle (B1821 (2))",
+  "poseOrderLeftToRight": "see numbers.*.json"
+ },
+ "after": {
+  "note": "MEASURED 2:49 PM MT Dec 6 2026: the lead read these and ruled a new collar (B1825); the body in the 'after' cells is 2fbdb30f's, the one with the ring at the neck"
+ }
+}

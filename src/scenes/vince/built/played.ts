@@ -3,8 +3,10 @@
 import type { ManState } from "../../../core/world";
 import { ACTIONS, LOOK_ACTIONS, LOOK_VARIANTS } from "../../sal/puppet/actions";
 import { clipStepsOf, drawnAt, enteredAt, type Book, type Drawn } from "../../men/drawn";
+import { PUSH_STEPS } from "../../men/pushsteps";
 import type { SipRow } from "../../men/sip";
 import table from "./seconds.json";
+import arms from "./arms.json";
 
 /** The puppet's action -> the part id, matching src/scenes/vince/parts.ts (verified by tests/scene.vince.body.test.ts). */
 export const PART_OF: Readonly<Record<string, string>> = {
@@ -124,6 +126,16 @@ export const CLIP_NAMES: ReadonlySet<string> = new Set(Object.keys(CLIP_STEPS));
 export const SIPS: Readonly<Record<string, SipRow>> = (table as { sips?: Record<string, SipRow> }).sips ?? {};
 
 /** What the scene knows of his file, for what is drawn of him (src/scenes/men/drawn.ts). */
+/** The arms' own turns of a performance's step, from the file's table (whole numbers there, one part in `parts`). */
+const ARMS_HELD = new Map<string, readonly number[]>();
+const ARMS = (name: string, step: number): readonly number[] | null => {
+  const row = (arms.turns as Record<string, number[][]>)[name]?.[step];
+  if (!row) return null;
+  const key = `${name}:${step}`;
+  let own = ARMS_HELD.get(key);
+  if (!own) ARMS_HELD.set(key, (own = row.map((x) => x / arms.parts)));
+  return own;
+};
 export const BOOK: Book = {
   home: HOME_PERFORMANCE,
   nameOf: (start, k, names) =>
@@ -131,6 +143,15 @@ export const BOOK: Book = {
     playedFor(start.action, start.variant, names).name,
   stepsOf: (name) => CLIP_STEPS[name] ?? null,
   sipOf: (name) => SIPS[name] ?? null,
+  arms: arms.chain,
+  armsOf: (name, step) => ARMS(name, step),
+  ownStepOf: (name, step) => {
+    for (const [touch, letGo] of PUSH_STEPS[name] ?? []) {
+      if (step <= touch) return touch;
+      if (step <= letGo) return step;
+    }
+    return null;
+  },
 };
 
 /** What is drawn: a performance at a step, and for the first steps after a change the pose he was in, mixed under it (`from`, `mix`). */

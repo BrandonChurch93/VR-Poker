@@ -15,6 +15,9 @@ const smooth = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 const bump = (f, peak, rise, fall) => (f <= peak ? smooth((f - (peak - rise)) / Math.max(1, rise)) : smooth((peak + fall - f) / Math.max(1, fall)));
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const OPEN_VOWELS = ["viseme_aa", "viseme_E", "viseme_I", "viseme_O", "viseme_U"];
+// B2062 (4): Narrow vowels (viseme_I ~11 mm, viseme_U ~14 mm, viseme_E ~19 mm) open the lips far less
+// than wide vowels (viseme_aa/viseme_O ~28-37 mm), so they only partially cover loudness-driven jawOpen.
+const VOWEL_JAW_COVER = { viseme_aa: 1, viseme_O: 1, viseme_E: 0.55, viseme_U: 0.35, viseme_I: 0.25 };
 const SMALL_WORDS = new Set("a an the of to and in on at it is i'm i you he she we they for but or so as be was are that this with my your his its me him".split(" "));
 const isMouthShape = (n) => n.startsWith("viseme_") || n.startsWith("jaw") || n.startsWith("mouth") || n === "tongueOut";
 const isLowerFace = (n) => isMouthShape(n) || n.startsWith("cheek") || n.startsWith("nose");
@@ -124,7 +127,8 @@ export function perform(inp) {
   // 2. the mouth from the words
   const spans = wordless ? [] : soundSpans(words, times, data.table);
   // 3 (first half). loudness of the sound, needed here to hold a word to the end of its sound
-  const heard = voice ? relativeLoudness(loudness(voice, hz, frames)) : null;
+  const rawLoud = voice ? loudness(voice, hz, frames) : null;
+  const heard = rawLoud ? relativeLoudness(rawLoud) : null;
   let held = 0, led = 0;
   if (heard && !wordless) {
     // The tool marks the heart of a word, not its first and last sound (MEASURED, style.json
@@ -136,7 +140,15 @@ export function perform(inp) {
       const s = spans[i], before = spans[i - 1], next = spans[i + 1];
       if (lead > 0 && (!before || (before.word !== s.word && times[s.word].start - times[before.word].end >= quiet))) {
         const from = Math.max(before ? before.end + 0.03 : 0, s.start - lead);
-        if (from < s.start) { s.start = from; led++; }
+        if (from < s.start) {
+          const oldStart = s.start;
+          s.start = from;
+          if (s.closed && next && next.word === s.word) {
+            const shiftedEnd = Math.max(from + per / hz, Math.min(s.end, oldStart + 1 / hz));
+            if (shiftedEnd < s.end) { s.end = shiftedEnd; next.start = shiftedEnd; }
+          }
+          led++;
+        }
       }
       if (next && next.word === s.word) continue; // not the last sound of its word
       if (s.closed || s.teeth || data.style.mouthLead.holdToTheSound === false) continue;
@@ -149,7 +161,7 @@ export function perform(inp) {
       if (until > s.end + 1 / hz) { s.end = until; held++; }
     }
   }
-  const mouth = mouthFromSounds(spans, { hz, frames, per, shapes: shapes.visemes });
+  const mouth = mouthFromSounds(spans, { hz, frames, per, shapes: shapes.visemes, loud: heard });
   const { closed, teeth, talk } = mouth;
   if (mouth.dropped) warnings.push(`${mouth.dropped} lip-to-teeth hold(s) had no room beside a closure and were left out`);
   // the first and last frames of a file are a resting mouth: everything the line adds fades in and out
@@ -191,7 +203,24 @@ export function perform(inp) {
     const jaw = curve(add, "jawOpen");
     // it fills in where the speech shapes open the mouth little, and adds nothing on top of a full
     // open vowel, so the mouth never opens past the head's widest speech shape
-    for (let f = 0; f < frames; f++) { let open = 0; for (const n of OPEN_VOWELS) open += add.get(n)[f]; jaw[f] += style.jawFromLoudness * loud[f] * (voice ? 1 : talk[f]) * Math.max(0, 1 - open); }
+    for (let f = 0; f < frames; f++) { let open = 0; for (const n of OPEN_VOWELS) open += add.get(n)[f] * (VOWEL_JAW_COVER[n] ?? 1); jaw[f] += style.jawFromLoudness * loud[f] * (voice ? 1 : talk[f]) * Math.max(0, 1 - open); }
+    // B2365 (2): On a voiced word-initial breath (HH) over the word-start loudness floor,
+    // part the jaw slightly from the first frame over the floor.
+    if (voice) {
+      for (let i = 0; i < spans.length; i++) {
+        const s = spans[i], before = spans[i - 1];
+        if (s.kind !== "aspirate") continue;
+        if (before && s.start - before.end < 0.22) continue;
+        const fStart = Math.max(1, frameOf(s.start));
+        const fEnd = Math.min(last - 1, frameOf(s.end));
+        for (let f = fStart; f <= fEnd; f++) {
+          if (loud[f] > 0) {
+            const targetJaw = (0.03 + 0.08 * loud[f]) / Math.max(0.5, edge[f]);
+            if (jaw[f] < targetJaw) jaw[f] = targetJaw;
+          }
+        }
+      }
+    }
   }
 
   // 4. the rest face and the mood
@@ -220,7 +249,7 @@ export function perform(inp) {
   const marks = mouth.marks.slice(), accents = [], looks = [], pulseNotes = [];
   const stretches = [];
   if (wordless) stretches.push({ from: 1, to: last - 1, text: row.text || row.tag || "" });
-  else if (voice && row.sound_lead) stretches.push({ from: 1, to: frameOf(times[0].start - 0.05), text: row.sound_lead });
+  else if (voice && row.sound_lead) stretches.push({ from: 1, to: frameOf(times[0].start - 0.05), text: row.sound_lead, lead: true });
   // a sound outside the row's words, as the sound's timing names it (items.<row>.timing.soundOutsideWords,
   // B1398 (4)(b) + B1409 (3)): read against its own loudest frame, pulse size scaled by stretch level vs row loud level with floor > 0.02
   const outside = !wordless && voice && voice.timing ? voice.timing.soundOutsideWords : null;
@@ -236,7 +265,15 @@ export function perform(inp) {
       const baseJaw = size * (kind.pulse.jawOpen || 0);
       const scale = baseJaw > 0 ? Math.max(OUTSIDE_WORDS_FLOOR / baseJaw, m) : m;
       pulseSize = size * scale;
-    } else if (voice) pulses = pulsesOf(loud, st.from, st.to);
+    } else if (voice) {
+      pulses = pulsesOf(loud, st.from, st.to);
+      if (st.lead && pulses.length && rawLoud) {
+        let clipPeak = 0; for (let f = 0; f < frames; f++) clipPeak = Math.max(clipPeak, rawLoud[f]);
+        let leadPeak = 0; for (let f = st.from; f <= st.to; f++) leadPeak = Math.max(leadPeak, rawLoud[f]);
+        const scale = clipPeak > 0 ? Math.min(1, leadPeak / clipPeak) : 0;
+        pulseSize = size * scale;
+      }
+    }
     else { pulses = []; const n = kind.silentPulses, a = Math.round(0.2 * hz), b = last - Math.round(0.45 * hz); for (let i = 0; i < n; i++) pulses.push({ frame: Math.round(n === 1 ? a + 4 : a + ((b - a) * i) / (n - 1)), level: 1 - 0.15 * i }); }
     pulseNotes.push({ sound: kind.kind, size: Math.round(pulseSize * 1000) / 1000, from: st.from, to: st.to, pulses: pulses.length });
     if (!pulses.length) { warnings.push(`no pulse was found in the wordless stretch "${st.text}" (frames ${st.from} to ${st.to})`); continue; }
@@ -254,9 +291,10 @@ export function perform(inp) {
       // a laugh: the sheet face is the peak of the biggest pulse, not the start of every one
       const sheet = presets[kind.sheet];
       if (!sheet) throw new Error(`row ${row.id}: the man has no sheet face "${kind.sheet}"`);
+      const sheetSize = st.lead ? pulseSize : size;
       for (const name of new Set([...Object.keys(sheet), ...Object.keys(neutral)])) {
         const c = curve(add, name), b = curve(base, name);
-        for (let f = 0; f < frames; f++) c[f] += size * (0.45 * worn[f] + 0.55 * beat[f]) * ((sheet[name] || 0) - b[f]);
+        for (let f = 0; f < frames; f++) c[f] += sheetSize * (0.45 * worn[f] + 0.55 * beat[f]) * ((sheet[name] || 0) - b[f]);
       }
     }
     for (const p of pulses) { marks.push(["open", Math.max(0, p.frame - 1), Math.min(last, p.frame + 1), p.frame]); accents.push(["beat", p.frame, Math.round((p.level / top) * 100) / 100, 3, 7]); }

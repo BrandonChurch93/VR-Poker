@@ -1,0 +1,176 @@
+{
+  "what": "luminance (linear, 0.2126 R + 0.7152 G + 0.0722 B) of single pixels as parts of the paper's (the median of a crop 25 by 14 px about the price). The columns of the 1 and of the 0 are set by hand from a map of each crop on the rough still and used on both stills; rows are the figure's six. Contrast is (paper + 0.05) / (darkest + 0.05). The nought's inside: the lightest pixel in the columns between its two outermost, in the three rows about its middle.",
+  "pixelsToADegreeAtTheMiddle": 25,
+  "plainPrices": {
+    "first tile": {
+      "crop": [
+        557,
+        342,
+        582,
+        356
+      ],
+      "rows": [
+        343,
+        348
+      ],
+      "paperLight": 0.634,
+      "the 1": {
+        "columns": [
+          566,
+          570
+        ],
+        "darkestOfPaper": 0.3,
+        "contrastToPaper": 2.9
+      },
+      "the 0": {
+        "columns": [
+          571,
+          577
+        ],
+        "darkestOfPaper": 0.26,
+        "contrastToPaper": 3.2,
+        "insideLightestOfPaper": 0.86
+      },
+      "noughtOfOne": 1.11
+    },
+    "third tile": {
+      "crop": [
+        770,
+        342,
+        795,
+        356
+      ],
+      "rows": [
+        343,
+        348
+      ],
+      "paperLight": 0.633,
+      "the 1": {
+        "columns": [
+          779,
+          783
+        ],
+        "darkestOfPaper": 0.22,
+        "contrastToPaper": 3.6
+      },
+      "the 0": {
+        "columns": [
+          784,
+          789
+        ],
+        "darkestOfPaper": 0.3,
+        "contrastToPaper": 2.9,
+        "insideLightestOfPaper": 0.87
+      },
+      "noughtOfOne": 0.79
+    },
+    "fifth tile": {
+      "crop": [
+        665,
+        380,
+        690,
+        394
+      ],
+      "rows": [
+        381,
+        386
+      ],
+      "paperLight": 0.616,
+      "the 1": {
+        "columns": [
+          674,
+          678
+        ],
+        "darkestOfPaper": 0.31,
+        "contrastToPaper": 2.8
+      },
+      "the 0": {
+        "columns": [
+          679,
+          684
+        ],
+        "darkestOfPaper": 0.29,
+        "contrastToPaper": 2.9,
+        "insideLightestOfPaper": 0.9
+      },
+      "noughtOfOne": 1.05
+    },
+    "sixth tile": {
+      "crop": [
+        775,
+        380,
+        800,
+        394
+      ],
+      "rows": [
+        381,
+        386
+      ],
+      "paperLight": 0.614,
+      "the 1": {
+        "columns": [
+          784,
+          788
+        ],
+        "darkestOfPaper": 0.29,
+        "contrastToPaper": 2.9
+      },
+      "the 0": {
+        "columns": [
+          789,
+          795
+        ],
+        "darkestOfPaper": 0.26,
+        "contrastToPaper": 3.1,
+        "insideLightestOfPaper": 0.93
+      },
+      "noughtOfOne": 1.06
+    }
+  },
+  "struckEight": {
+    "what": "the struck 8 of the fourth tile. paperLight: the median luminance of the crop's pixels lighter than half of its lightest. map: every pixel of the crop [x0, y0, x1, y1), luminance in hundredths of the paper's, a row of the still to a line. insideLightestOfPaper: for each row of the figure, the lightest pixel in the columns between its two sides (539 to 541). Columns and rows set by hand from the map on the rough still and used on both stills.",
+    "crop": [
+      528,
+      376,
+      548,
+      388
+    ],
+    "sides": [
+      537,
+      543
+    ],
+    "inside": [
+      539,
+      541
+    ],
+    "rows": [
+      379,
+      385
+    ],
+    "paperLight": 0.602,
+    "insideLightestOfPaper": {
+      "379": 0.48,
+      "380": 0.03,
+      "381": 0.02,
+      "382": 0.15,
+      "383": 0.59,
+      "384": 0.5,
+      "385": 0.52
+    },
+    "map": [
+      " 98  98  98  98  97  97  98  98  99  99 100 100 101 102 104 106 107 108 108 108",
+      "103 103 102  98  94  96 101 104 105 106 106 106 106 106 106 108 108 108 108 108",
+      "108 105  97  77  58  69  92 102 106 107 103  97  91  90  93 100 105 108 108 108",
+      "101  87  64  29   6  11  40  75  93  93  75  48  29  23  31  58  86  99 101 101",
+      " 74  40  10   3   3   3   5  20  52  53  21   3   2   2   2   5  31  59  65  72",
+      " 44  19   5   3   3   5  12  30  45  34  10   2   2   2   2  11  43  67  74  79",
+      " 90  71  44  24  13   7  21  63  85  69  25   8  15  15   6  21  72  99 104 105",
+      "105 100  92  80  55  19  10  49  78  56  18  30  59  53  21  13  62  99 108 108",
+      " 90  73  71  70  58  27  21  59  82  57  21  23  50  50  27  33  73 100 108 108",
+      " 83  48  23  13  19  40  67  91 102  92  68  50  46  52  64  81  98 106 108 108",
+      "103  92  70  49  59  85 101 106 108 107 104 100  97  98 102 105 108 108 108 108",
+      "106 106 102  97  98 103 106 107 107 107 107 107 106 106 107 107 107 107 107 107"
+    ]
+  },
+  "readBy": "the shop's builder's script over this file (/tmp/b2025/build68.py, outside the repo)"
+}

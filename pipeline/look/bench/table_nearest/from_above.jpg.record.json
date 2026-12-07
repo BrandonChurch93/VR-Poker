@@ -1,0 +1,18 @@
+{
+ "what": "the table from above as the let-go's call reads it: a stack (left) and the keys (right) in the player's hand, each named (0.44, 0); the named place, the answer, the other men's money, the other things, and each place of a 5 mm grid the call says is free for the thing's middle",
+ "commit": "7f9f8210bbc27efadace494de350318c95cb7f7c",
+ "changes": "+0 changes (git status --short empty before the two commands; git describe --dirty names the commit with no -dirty)",
+ "made": "Dec 6, 2026, 7:28 PM MT",
+ "madeBy": "npx tsx pipeline/look/bench/table_nearest/plan.ts pipeline/look/bench/table_nearest/plan.json, then python3 pipeline/look/bench/table_nearest/plan.py pipeline/look/bench/table_nearest/plan.json pipeline/look/bench/table_nearest/from_above.jpg",
+ "seed": 1987,
+ "format": "2920x1780",
+ "jpeg": "quality 90, no chroma subsampling",
+ "kind": "a drawing of outlines (footprintOf) and of the call's answers, not a picture of the room: no light, no cloth",
+ "heads": "no man and no head is drawn",
+ "numbers": {
+  "a stack": "the answer (0.2874, -0.1010), 183.0 mm from the named place; 1,706 of 5,929 places of the grid free",
+  "the keys": "the answer (0.3111, -0.1139), 172.0 mm from the named place; 1,865 of 5,929 places of the grid free",
+  "read from": "plan.ts's own print and plan.json; none is read from this JPEG's pixels"
+ },
+ "headset": "UNKNOWN"
+}

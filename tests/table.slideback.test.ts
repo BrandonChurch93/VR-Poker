@@ -17,12 +17,12 @@
 // from above, and how far its underside is over the standing thing's top (the true distance is never less than
 // either). A thing on the felt has its underside under every standing thing's top, so for a slide on the felt
 // the reading is the outlines' gap, as it was.
-import { describe, expect, it } from "vitest";
+import { afterAll, afterEach, describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Thing, type ThingsSlice } from "../src/core/world";
 import {
-  HOME_WAY, LET_GO, OFF_THE_CARD, TABLE, footprintOf, gapBetween, halfOf, hasKind, hold, layAt, makeThing, maySlideBack, qLying, slideBack, system, thingById, yawOf,
+  HOME_WAY, LET_GO, OFF_THE_CARD, TABLE, WAY_TALLY, footprintOf, gapBetween, halfOf, hasKind, hold, kindOf, layAt, makeThing, maySlideBack, qLying, slideBack, system, thingById, yawOf,
   type SlideBack,
 } from "../src/scenes/table";
 
@@ -31,8 +31,11 @@ type Flat = [number, number];
 const deg = (d: number) => (d * Math.PI) / 180;
 const mm = (m: number) => (m * 1000).toFixed(1);
 
+interface Made { things: ThingsSlice; step: () => void }
+/** Every world a row made, read at the row's end (B1461, 2). */
+const made: Made[] = [];
 /** The table's own world. `bare`: every thing taken off it, so that a row lays only what it reads. */
-const makeWorld = (bare: boolean) => {
+const makeWorld = (bare: boolean): Made => {
   const world = emptyWorld(config, config.seed);
   const ctx: Ctx = { config, random: createRandom(config.seed), clock };
   system.init(world, ctx);
@@ -44,9 +47,79 @@ const makeWorld = (bare: boolean) => {
     tick++;
   };
   for (let i = 0; i < 10; i++) step();
+  made.push({ things: world.things, step });
   return { things: world.things, step };
 };
-type Made = ReturnType<typeof makeWorld>;
+/** How far two outlines (each convex) lie in one another, metres: the least way that parts them; 0 when they do not overlap. */
+const overlapOf = (a: Flat[], b: Flat[]): number => {
+  let least = Infinity;
+  for (const poly of [a, b]) {
+    for (let i = 0; i < poly.length; i++) {
+      const p = poly[i]!;
+      const q = poly[(i + 1) % poly.length]!;
+      const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      if (len < 1e-12) continue;
+      const n: Flat = [(q[1] - p[1]) / len, -(q[0] - p[0]) / len];
+      const span = (pts: Flat[]): [number, number] => {
+        let lo = Infinity;
+        let hi = -Infinity;
+        for (const c of pts) { const d = c[0] * n[0] + c[1] * n[1]; lo = Math.min(lo, d); hi = Math.max(hi, d); }
+        return [lo, hi];
+      };
+      const [alo, ahi] = span(a);
+      const [blo, bhi] = span(b);
+      const over = Math.min(ahi, bhi) - Math.max(alo, blo);
+      if (over <= 0) return 0;
+      least = Math.min(least, over);
+    }
+  }
+  return least === Infinity ? 0 : least;
+};
+/**
+ * THE LEAD'S B1461 (2): "at rest no thing's outline overlaps the outline of a pile or of a standing thing at its
+ * own height unless it lies on it. Bar: 0 such pairs at rest (over 0.01 mm) in every row of
+ * tests/table.slideback.test.ts". The pairs of things at rest on the table whose outlines lie over 0.01 mm in
+ * one another and whose heights share over 0.1 mm, one of them a pile or a standing thing (its top 4 mm or more
+ * over the felt). A thing that lies on another shares no height with it.
+ */
+let laidPairs = 0;
+let potPairs = 0;
+const pairsInOneAnother = (things: ThingsSlice): string[] => {
+  const out: string[] = [];
+  const list = things.list.filter((g) => hasKind(g.kind) && g.where === "table" && g.heldBy === null && !g.data.path && Math.hypot(g.p[0], g.p[2]) < TABLE.radius + 0.2);
+  for (let i = 0; i < list.length; i++) {
+    for (let j = i + 1; j < list.length; j++) {
+      const a = list[i]!;
+      const b = list[j]!;
+      const high = (g: Thing) => g.p[1] + halfOf(g) - TABLE.feltY >= 0.004;
+      if (!high(a) && !high(b)) continue;
+      if (Math.hypot(a.p[0] - b.p[0], a.p[2] - b.p[2]) > 0.4) continue;
+      const shared = Math.min(a.p[1] + halfOf(a), b.p[1] + halfOf(b)) - Math.max(a.p[1] - halfOf(a), b.p[1] - halfOf(b));
+      if (shared <= 1e-4) continue;
+      const deep = overlapOf(footprintOf(a) as Flat[], footprintOf(b) as Flat[]);
+      if (deep <= 1e-5) continue;
+      // A man's two piles as the table lays them lie in one another at every level (MEASURED here: 28 pairs,
+      // 12.8 to 38.3 mm, on the table as laid): counted apart, not the slide's doing.
+      if (a.data.spot === "pile" && b.data.spot === "pile" && a.owner === b.owner) { laidPairs++; continue; }
+      // The pot's own stacks as a night laid them (the row of the hands' case copies seed 2's first pot: two
+      // stacks that lie on a third and in one another by 61.5 mm): counted apart too; the pot's lay, not the slide's.
+      if (a.data.spot === "pot" && b.data.spot === "pot") { potPairs++; continue; }
+      out.push(`${a.id} in ${b.id} by ${(deep * 1000).toFixed(2)} mm`);
+    }
+  }
+  return out;
+};
+afterEach(() => {
+  let pairs: string[] = [];
+  for (const m of made.splice(0)) {
+    for (let i = 0; i < 60; i++) m.step();
+    pairs = pairs.concat(pairsInOneAnother(m.things));
+  }
+  expect(pairs, "pairs at rest with their outlines in one another at their own height (B1461, 2)").toEqual([]);
+});
+afterAll(() => {
+  console.log(`MEASURED over every world of this file at its row's end: 0 pairs at rest in one another at their own height but these, counted apart: ${laidPairs} of a man's own two piles as the table lays them, ${potPairs} of the pot's own stacks as a night laid them`);
+});
 const lay = (things: ThingsSlice, kind: string, id: string, at: Flat, yawDeg = 0, more: { owner?: string; data?: Record<string, string | number | boolean | null> } = {}): Thing => {
   const t = makeThing(things, kind, [0, 0, 0], { id, ...(more.owner ? { owner: more.owner } : {}), data: { ...(more.data ?? {}) } });
   layAt(things, t, at[0], at[1], qLying(deg(yawDeg)));
@@ -296,6 +369,31 @@ describe("the slide played backward: a thing of the player's comes back over the
     console.log(`MEASURED over a wall of dice: ${readOver.ticks} ticks, least gap ${mm(readOver.gap)} mm (${readOver.gapTo}), longest step ${readOver.stepMm.toFixed(1)} mm`);
   });
 
+  it("asked to go round a wall of dice: a point of the way's search is held against fewer than a fifth of the things that stand (B2029, 4)", () => {
+    // The lead's B2029 (4), Dec 6, 2026: "The way's search, found or not (worst 27.38 ms): NOT MET by name ... the
+    // bar: 0 of the 242 askings over 2.0 ms on the 13 row files, with the same ways." MEASURED on b6586141 by a
+    // probe, by phase: this asking is the worst of the 242 (30.80 ms the first time in a file, 28.49 ms of it in
+    // the search); every cell of the grid and every sample of a leg was held against the circle of every thing
+    // that stands. Here the count of it, which no machine's speed moves: the wall's 35 dice stand, and no point
+    // more than 0.1 m from the wall can be reached by any of them.
+    const walled = makeWorld(true);
+    const s = hisStack(walled.things, "stack.You.far", [0.02, -0.05], 0);
+    let n = 0;
+    for (let x = -0.51; x <= 0.511; x += 0.03) lay(walled.things, "die", `die.wall.${n++}`, [x, 0.2]);
+    for (let i = 0; i < 20; i++) walled.step();
+    const standing = walled.things.list.filter((g) => g.where === "table" && g.heldBy === null && !kindOf(g.kind).flat).length;
+    WAY_TALLY.points = 0;
+    WAY_TALLY.held = 0;
+    const over = slideBack(walled.things, s, [0.02, 0.4], true)!;
+    const points = WAY_TALLY.points;
+    const held = WAY_TALLY.held;
+    expect(over.lifted, "no way round: the lifted way, as before").toBe(true);
+    console.log(`MEASURED a way asked round a wall of ${n} dice, none found: ${points} points held against what stands (cells of the grid and samples of legs), ${held} times a thing was held against a point, ${(held / points).toFixed(2)} a point; ${standing} things stand that are not flat`);
+    expect(points, "the search asked points").toBeGreaterThan(1000);
+    expect(standing, "the wall stands").toBeGreaterThanOrEqual(n);
+    expect(held / points, "things held against a point, on average, against a fifth of what stands").toBeLessThan(standing / 5);
+  });
+
   it("a place asked for that it may not be set down on (a glass stands there, or it lies over the ranking card): no lifted way; it stops short as before", () => {
     // A glass between AND a glass on the place asked for: stopped short of the first, on the felt.
     const made = makeWorld(true);
@@ -445,7 +543,11 @@ describe("the slide played backward: a thing of the player's comes back over the
   });
 
   it("on the table as it is laid: a stack, a card and the keys of the player's past his line, asked back to three places before his seat: 21 of 21 arrive, nothing else moved over 0.5 mm, 2 mm clear on every tick, no step over 50 mm (B1396 4)", () => {
-    const starts: Flat[] = [[0, 0], [-0.1, 0.02], [0.1, 0.02], [-0.06, -0.08], [0.08, -0.06], [-0.17, 0.07], [0.2, 0.08]];
+    // The sixth start was (-0.17, 0.07): with the ashtray at (-0.163, 0.184) (the lead's B1897, 3 and B1931, 2)
+    // a card and the keys laid there lie with their outlines over the ashtray's (gap 0.00 mm) and are no case.
+    // It is laid 10 mm farther from the ashtray: MEASURED there the card is 9.15 mm clear and the keys 8.98 mm.
+    // The ashtray lies at (-0.152, 0.182) since the lead's B2219 and B2240, farther from this start; the start is kept.
+    const starts: Flat[] = [[0, 0], [-0.1, 0.02], [0.1, 0.02], [-0.06, -0.08], [0.08, -0.06], [-0.17, 0.06], [0.2, 0.08]];
     const waits: Flat[] = [[-0.06, 0.42], [0, 0.42], [0.1, 0.42]];
     const lines: string[] = [];
     for (const kind of ["stack", "card", "keys"] as const) {

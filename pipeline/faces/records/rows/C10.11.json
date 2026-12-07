@@ -56,14 +56,14 @@
    "closed": true,
    "teeth": false,
    "start": 1.525,
-   "end": 1.65
+   "end": 1.604
   },
   {
    "word": 1,
    "sound": "IY1",
    "closed": false,
    "teeth": false,
-   "start": 1.65,
+   "start": 1.604,
    "end": 1.768
   }
  ],
@@ -73,7 +73,7 @@
  "wordless": [
   {
    "sound": "groan",
-   "size": 0.75,
+   "size": 0.724,
    "from": 1,
    "to": 62,
    "pulses": 2

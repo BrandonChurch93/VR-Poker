@@ -14,7 +14,8 @@ import { SIM, clampInRoom, clampVelocity, groundAt, halfOf, isFlat, isFree, keep
 import { FAN, cardsOf, dropHomeWay, fanCardPose, holdPointOf, homeWayTicks, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
 import { dollarsWorth, isMoney, isPastLineOf, moneyOf, moneySpotOf, potPlace, stacksWorth } from "./money";
 import { moneySpots } from "./layout";
-import { forgetLetGo, letGo } from "./letgo";
+import { SHORT_UNREAD, forgetLetGo, freeBesideStanding, isLetGoThing, letGo, letGoShortAt, sendTo, standingFor } from "./letgo";
+import { hyp2, hyp3 } from "./hyp";
 
 /**
  * The hand as the table sees it. STAND-IN NUMBERS, not the config's: the hands unit (src/hands) owns the
@@ -133,10 +134,10 @@ const reachTo = (t: Thing, point: Vec3): number => {
     const yaw = yawOf(t.q);
     const lx = dx * Math.cos(yaw) - dz * Math.sin(yaw);
     const lz = dx * Math.sin(yaw) + dz * Math.cos(yaw);
-    flatFar = Math.hypot(Math.max(0, Math.abs(lx) - kind.size[0] / 2), Math.max(0, Math.abs(lz) - kind.size[2] / 2));
-  } else flatFar = Math.max(0, Math.hypot(dx, dz) - Math.max(radiusOf(t), isFlat(t) ? kind.size[0] / 2 : 0));
+    flatFar = hyp2(Math.max(0, Math.abs(lx) - kind.size[0] / 2), Math.max(0, Math.abs(lz) - kind.size[2] / 2));
+  } else flatFar = Math.max(0, hyp2(dx, dz) - Math.max(radiusOf(t), isFlat(t) ? kind.size[0] / 2 : 0));
   const tall = Math.max(0, Math.abs(point[1] - t.p[1]) - halfOf(t));
-  return Math.hypot(flatFar, tall);
+  return hyp2(flatFar, tall);
 };
 /** Everything a hand at `point` could take, nearest first; of things equally near, the one on top. */
 export const grabbable = (things: ThingsSlice, point: Vec3, radius: number = HAND.grabRadiusM): Grabbable[] => {
@@ -242,8 +243,30 @@ const dropFree = (t: Thing, v: Vec3, w: Vec3) => {
   letFly(t, v, w);
 };
 
+/** A thing is at its own place, and a place asked is a thing's own place, to within this (a tenth of a millimetre). */
+export const OWN_PLACE_M = 0.0001;
+/** For the five let-go things (the lead's B1658 (1), Dec 6, 2026): "a place asked within 1 mm of home is home." */
+export const HOME_ASKED_M = 0.001;
 /** The ranking card finds its own place again when it is let go this near it (as the fan finds its row, OWN_ROW_NEAR_M). */
 export const RANKING_PLACE_NEAR_M = 0.15;
+/**
+ * The ranking card's place, when the card let go gently over (x, z) is laid there by layRankingHome: (x, z)
+ * and the place on the felt, nearer than RANKING_PLACE_NEAR_M, and nothing standing or lying in the place.
+ * Else null. Read by layRankingHome and by freePlaceNear, so that the call answers where release lays it.
+ */
+const rankingHomeFrom = (things: ThingsSlice, t: Thing, x: number, z: number): NonNullable<ReturnType<typeof homeOf>> | null => {
+  if (t.kind !== "ranking_card") return null;
+  const home = homeOf(things, t);
+  if (!home || groundAt(x, z).name !== "felt" || groundAt(home.at[0], home.at[1]).name !== "felt") return null;
+  if (!(hyp2(x - home.at[0], z - home.at[1]) < RANKING_PLACE_NEAR_M)) return null;
+  const outline = shapeAt(kindOf(t.kind), home.at[0], home.at[1], yawOf(home.q));
+  for (const g of things.list) {
+    if (!g || g === t || g.where !== "table" || g.heldBy !== null) continue;
+    if (Math.abs(g.p[0] - home.at[0]) > 0.5 || Math.abs(g.p[2] - home.at[1]) > 0.5) continue;
+    if (gapBetween(outline, footprintOf(g)) < REST_CLEAR_M) return null;
+  }
+  return home;
+};
 /**
  * The ranking card put down near its place lies at its place, turned as it lay there (the lead's B1235, 1,
  * Dec 5, 2026: "The place stays (0, 0.170, yaw 90)"). Before, it lay where the hand left it and turned as
@@ -254,20 +277,180 @@ export const RANKING_PLACE_NEAR_M = 0.15;
  * slides off what it lies over (things.ts, slipOffCard). True when it was laid.
  */
 const layRankingHome = (things: ThingsSlice, t: Thing, v: Vec3): boolean => {
-  if (t.kind !== "ranking_card" || Math.hypot(v[0], v[1], v[2]) >= LAY_DOWN_SPEED) return false;
-  const home = homeOf(things, t);
-  if (!home || groundAt(t.p[0], t.p[2]).name !== "felt" || groundAt(home.at[0], home.at[1]).name !== "felt") return false;
-  if (!(Math.hypot(t.p[0] - home.at[0], t.p[2] - home.at[1]) < RANKING_PLACE_NEAR_M)) return false;
-  const outline = shapeAt(kindOf(t.kind), home.at[0], home.at[1], yawOf(home.q));
-  for (const g of things.list) {
-    if (!g || g === t || g.where !== "table" || g.heldBy !== null) continue;
-    if (Math.abs(g.p[0] - home.at[0]) > 0.5 || Math.abs(g.p[2] - home.at[1]) > 0.5) continue;
-    if (gapBetween(outline, footprintOf(g)) < REST_CLEAR_M) return false;
-  }
+  if (hyp3(v[0], v[1], v[2]) >= LAY_DOWN_SPEED) return false;
+  const home = rankingHomeFrom(things, t, t.p[0], t.p[2]);
+  if (!home) return false;
   // Not on that tick (the lead's B1271, 2: "a thing the player lets go does not jump"): it goes there over the
   // ticks of its way home (cards.ts, startHomeWay) and is laid there at the way's end.
   startHomeWay(things, t, home.at, home.q);
   return true;
+};
+
+/** Where the cards of the fan let go gently with their middle at `mid` are laid: his own row's places near them, else a row about `mid` (release). */
+const fanPlaces = (cards: readonly Thing[], mid: Flat): Flat[] => {
+  const own = ROWS.You;
+  const ownRow = hyp2(mid[0] - own.at[0], mid[1] - own.at[1]) < OWN_ROW_NEAR_M;
+  const step = hyp2(own.step[0], own.step[1]);
+  return cards.map((t, i): Flat => {
+    const at: Flat = ownRow ? rowPlace("You", Number(t.data.slot)) : [mid[0] + (i - (cards.length - 1) / 2) * step, mid[1]];
+    const far = hyp2(at[0], at[1]);
+    const most = TABLE.feltRadius - kindOf("card").size[2] / 2;
+    const keep = far > most ? most / far : 1;
+    return [at[0] * keep, at[1] * keep];
+  });
+};
+
+/**
+ * FOR THE HAND THAT LAYS A THING DOWN (the lead's B1545, 3): where the thing `id`, asked for the place `at`
+ * (x, z on the table), is to be laid so that no standing thing moves and the laid thing stays: `at` itself
+ * when it is free, else the nearest free place beside what stands there (letgo.ts, freeBesideStanding:
+ * LAY_CLEAR_M, 5 mm, clear of every standing thing and of the two cards of words, wholly on the felt; an asked
+ * place not wholly on the felt is not free, B1606, 3). The fan's row (fanRowOutline) with 5 mm about it is
+ * kept free of every thing but the fan (B1603, 4: "The row is kept free instead"). FAN_ID stands for the
+ * player's cards as one: `at` is the row's middle, the cards are counted where release lays them, and an
+ * answer that is not `at` says the row asked for is not free. (No place is offered within FAN_ROW_EDGE_M of
+ * the ring about his own row where release changes from his row's places to a row about the middle.)
+ * The thing is counted lying, or standing, turned about the upright axis as it is now. One thing is not: the
+ * ranking card asked nearer its own place than RANKING_PLACE_NEAR_M is answered its place, where release
+ * lays it turned as it lay there (rankingHomeFrom), when that place is free.
+ * Nothing is remembered and nothing is moved by this. null: no such thing, or no free place on the felt.
+ *
+ * `roomM`, FOR A THING THAT WILL BE SENT (the lead's B1711 (1) and (2), Dec 6, 2026: "A thing that will be SENT
+ * is given a place with room about it; a place under 6 mm long on the stroke's line is no place to send to";
+ * "the margin as you named it, one argument in metres added to each clearance the call reads, 0 by default so
+ * that every call of today answers as today"). Over 0, the answer is a place where the thing stays and stays
+ * at every place within `roomM` of it too: each clearance read is that much greater (the 5 mm, the let-go's
+ * LANDING.clearM, the felt's edge, the way past the player's line for the roll and the keys), a stack or a
+ * pile bars the place as a standing thing does (letgo.ts, freeBesideStanding), and no place is answered for
+ * being the thing's own home or the ranking card's place (there the thing stays, but not beside it). The
+ * ranking card is answered no place within `roomM` of where release would lay it at its own place.
+ *
+ * WHAT IT COSTS (the lead's B1735 (2) and B1747 (5), Dec 6, 2026: one call for the keys cost 479 ms with a
+ * margin, against the hands' stroke's 2.0 ms). The rings are read as they were, point by point in the same
+ * order, so the answer is the same; but each bar of one thing now says how far about a barred place no place
+ * is free (letgo.ts, freeBesideStanding), and the points within that are not read. `tally`, when given, counts
+ * the rings gone out over and the places read on them.
+ */
+const FAN_ROW_EDGE_M = 0.005;
+/**
+ * The fan's row seen from above (the lead's B1603, 4: "The row is kept free instead"): the one rectangle about
+ * the player's five card places, the cards lying as release lays them.
+ */
+export const fanRowOutline = (): Flat[] => {
+  const own = ROWS.You;
+  const len = hyp2(own.step[0], own.step[1]);
+  const u: Flat = [own.step[0] / len, own.step[1] / len];
+  const v: Flat = [-u[1], u[0]];
+  const card: Thing = { id: "", kind: "card", p: [0, TABLE.feltY, 0], q: qLying(own.yaw), v: [0, 0, 0], w: [0, 0, 0], where: "table", heldBy: null, asleep: true, data: {} } as Thing;
+  let u0 = Infinity, u1 = -Infinity, v0 = Infinity, v1 = -Infinity;
+  for (let slot = 0; slot < 5; slot++) {
+    const at = rowPlace("You", slot);
+    for (const p of footprintOf({ ...card, p: [at[0], TABLE.feltY, at[1]] })) {
+      const a = p[0] * u[0] + p[1] * u[1];
+      const b = p[0] * v[0] + p[1] * v[1];
+      u0 = Math.min(u0, a); u1 = Math.max(u1, a); v0 = Math.min(v0, b); v1 = Math.max(v1, b);
+    }
+  }
+  return [[u0, v0], [u1, v0], [u1, v1], [u0, v1]].map(([a, b]): Flat => [a! * u[0] + b! * v[0], a! * u[1] + b! * v[1]]);
+};
+/**
+ * ONE FUNCTION GIVES BOTH ANSWERS (the lead's B2061, Dec 6, 2026: "one function gives both answers ... By
+ * B1951 (4) the let-go's answer is the right one by a man's money: freePlaceNear takes the same keep-out").
+ * The place the hand is told (freePlaceNear, no margin) and the place the let-go takes for a named place
+ * (letGoPlace, releaseTo) were two readings: the let-go's read a lying thing (a stack, a playing card)
+ * against the piles of every man but its own (B1951 (4): "a stack named among a man's money does not come
+ * down inside a pile; the let-go's answer counts the men's piles as taken"), the hand's did not. So the hand
+ * was told a place among a man's money and the let-go took the thing somewhere else. MEASURED before this
+ * (tests/table.sameplace on cc92b9c3): a stack, 2,335 of 8,405 places of a 10 mm grid on the felt told one
+ * place and taken to another, the farthest 203.0 mm apart; the keys 0 of 8,405. The finding is the hands'
+ * builder's: asked (-0.4, 0.07), told that place, taken to (-0.2440, 0.0730), 156.0 mm away.
+ * Now both are the let-go's reading. Its own man's piles are not read, nor the pot for money: a stack is
+ * laid on his own money and into the pot as before.
+ */
+export const freePlaceNear = (things: ThingsSlice, id: string, at: readonly [number, number], roomM = 0, tally?: { rings: number; read: number }): [number, number] | null =>
+  placeNear(things, id, at, roomM, tally);
+/** The place the let-go takes for a named place (releaseTo): freePlaceNear's answer with no margin, by name. */
+export const letGoPlace = (things: ThingsSlice, id: string, at: readonly [number, number]): [number, number] | null => freePlaceNear(things, id, at);
+const placeNear = (things: ThingsSlice, id: string, at: readonly [number, number], roomM: number, tally: { rings: number; read: number } | undefined): [number, number] | null => {
+  const room = Number.isFinite(roomM) && roomM > 0 ? roomM : 0;
+  if (id === FAN_ID) {
+    const held = playersFan(things);
+    const cards = (held.length > 0 ? held : cardsOf(things).filter((t) => t.data.seat === "You" && spotOf(t) === "row")).sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
+    if (cards.length === 0) return null;
+    const lying = qLying(ROWS.You.yaw);
+    const laid = (mid: Flat, asked: boolean): Thing[] | null => {
+      if (!asked && Math.abs(hyp2(mid[0] - ROWS.You.at[0], mid[1] - ROWS.You.at[1]) - OWN_ROW_NEAR_M) < FAN_ROW_EDGE_M) return null;
+      return fanPlaces(cards, mid).map((p, i): Thing => ({ ...cards[i]!, p: [p[0], TABLE.feltY, p[1]], q: lying }));
+    };
+    return freeBesideStanding(things.list, new Set(cards.map((t) => t.id)), laid, [at[0], at[1]], { roomM: room, tally });
+  }
+  const t = thingById(things, id);
+  if (!t) return null;
+  // The ranking card asked near its own place: release lays it AT its place, turned as it lay there, wherever
+  // within RANKING_PLACE_NEAR_M the hand lets it go (layRankingHome). So its place is the answer, when the place
+  // is free by this call's own reading too (5 mm clear, as it lies there, not as the hand holds it).
+  // A thing's own home is free for itself (B1630, 5): a neighbour that stands at its own home counts the rest
+  // gap against the thing's own place, not the 5 mm.
+  const atItsHome = (g: Thing): boolean => {
+    const h = homeOf(things, g);
+    return !!h && hyp2(g.p[0] - h.at[0], g.p[2] - h.at[1]) <= OWN_PLACE_M;
+  };
+  const keptFree = [fanRowOutline()];
+  const only = new Set([t.id]);
+  // What the thing is read against, made once for every reading of this call (B1768, 2).
+  // A thing that is not flat is read against the stacks and piles too (B1849, 2). Its own home is not: at its
+  // home a thing stays (stepLetGoRest), and the keys' home lies nearer his own stacks than the rest gap.
+  // A lying thing is read against the other men's piles (B1951, 4; B2061), and one that is
+  // not money against the pot's money too (the lead's B1972, 3: a card named on the ante's stack came to rest
+  // on it, 12 mm high). Money is not barred from the pot's money (B2029, 6: "stacks are not barred").
+  const own = t.owner ?? (typeof t.data.seat === "string" ? t.data.seat : "You");
+  const notMoney = !isMoney(t);
+  const menPile = (g: Thing): boolean => (g.owner !== null && g.owner !== own && g.data.spot === "pile") || (notMoney && isMoney(g) && moneySpotOf(g) === "pot");
+  const ready = standingFor(things.list, only, keptFree, room, isFlat(t) ? menPile : true);
+  let homeReady: typeof ready | null = isFlat(t) ? ready : null;
+  const readyAtHome = (): typeof ready => (homeReady ??= standingFor(things.list, only, keptFree, room));
+  const rankingHome = room > 0 ? null : rankingHomeFrom(things, t, at[0], at[1]);
+  if (rankingHome) {
+    const there: Thing = { ...t, p: [rankingHome.at[0], t.p[1], rankingHome.at[1]], q: rankingHome.q };
+    const atHome = freeBesideStanding(things.list, only, (_mid, asked) => (asked ? [there] : null), [rankingHome.at[0], rankingHome.at[1]], { keptFree, askedOnly: true, atItsHome, ready });
+    if (atHome) return atHome;
+  }
+  const q = qLying(yawOf(t.q));
+  const laid = (mid: Flat): Thing[] => [{ ...t, p: [mid[0], t.p[1], mid[1]], q, data: { ...t.data, tip: false } }];
+  const home = homeOf(things, t);
+  /** Its own home, when that is free for it (B1630, 5), else null. */
+  const ownHome = (): Flat | null => (home ? freeBesideStanding(things.list, only, laid, [home.at[0], home.at[1]], { keptFree, askedOnly: true, atItsHome, ready: readyAtHome() }) : null);
+  const farFromHome = home ? hyp2(at[0] - home.at[0], at[1] - home.at[1]) : Infinity;
+  if (!isLetGoThing(t)) {
+    if (room === 0 && farFromHome <= OWN_PLACE_M) {
+      const atHome = ownHome();
+      if (atHome) return atHome;
+    }
+    return freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, roomM: room, tally, one: true, ready });
+  }
+  // One of the five let-go things (B1658, 1): only a place where the let-go leaves it. Asked within 1 mm of
+  // its home, its home. Else the asked place where it stays; else the nearer of its home (where a thing let
+  // go that may not stay is sent) and the nearest place beside the asked one where it stays.
+  if (room === 0 && farFromHome <= HOME_ASKED_M) {
+    const atHome = ownHome();
+    if (atHome) return atHome;
+  }
+  const leaves = letGoShortAt(things.list, t, room, ready);
+  // The ranking card let go gently nearer its place than RANKING_PLACE_NEAR_M is laid at its place (layRankingHome): it stays nowhere else that near.
+  // With room asked for: nor at a place with such a place within `room` of it (read at the place and at 8 points about it).
+  const laidHomeFrom = (x: number, z: number): boolean => {
+    if (rankingHomeFrom(things, t, x, z) !== null) return true;
+    if (room === 0 || t.kind !== "ranking_card" || !home || hyp2(x - home.at[0], z - home.at[1]) >= RANKING_PLACE_NEAR_M + room) return false;
+    for (let k = 0; k < 8; k++) if (rankingHomeFrom(things, t, x + room * Math.cos((k * Math.PI) / 4), z + room * Math.sin((k * Math.PI) / 4)) !== null) return true;
+    return false;
+  };
+  const short = (g: Thing, outline: Flat[]): number => leaves(g, outline) || (laidHomeFrom(g.p[0], g.p[2]) ? SHORT_UNREAD : 0);
+  // With room asked for no home is read: the asked place and the rings are one reading.
+  if (room > 0) return freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, short, roomM: room, tally, one: true, ready });
+  const asked = freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, askedOnly: true, short, roomM: room, tally, one: true, ready });
+  if (asked) return asked;
+  const atHome = ownHome();
+  return freeBesideStanding(things.list, only, laid, [at[0], at[1]], { keptFree, short, withinM: atHome ? farFromHome : Infinity, roomM: room, tally, one: true, ready }) ?? atHome;
 };
 
 /**
@@ -275,6 +458,30 @@ const layRankingHome = (things: ThingsSlice, t: Thing, v: Vec3): boolean => {
  * the fan laid gently over the felt (a row), the ranking card let go gently near its place (layRankingHome),
  * and the five things of letgo.ts (the roll, the keys, the two cards of words, the player's own glass).
  */
+/**
+ * The table's let-go takes a place the hand names (the lead's B1908 (2), way (a), and B1909 (5), Dec 6, 2026).
+ * Read by src/hands/table-port.ts: while this is true a hand may name the place of the thing it lets go, as
+ * `world.hands.more[side].sentTo = { id, at: [x, z], tick }` on the tick it lets go (index.ts reads it there).
+ */
+export const LET_GO_TAKES_PLACE = true;
+/**
+ * A hand lets the thing `id` go and names the place `at` it sends it to (B1908, 2). The place taken is the
+ * one this file's own call answers for `at` (letGoPlace: freePlaceNear with no margin, the men's piles taken
+ * for a lying thing): `at` itself where the thing may lie there, else the free place nearest it. The thing goes there on a computed way (letgo.ts, sendTo) and
+ * is laid turned about the upright as the hand had it; a playing card face down, unless its face looked up
+ * in the hand (the fan's rule of release). False, with nothing written, for the fan, for a thing in no hand,
+ * for a place that is no number or has no free place near: the caller lets it go as ever (release).
+ */
+export const releaseTo = (things: ThingsSlice, id: string, at: readonly [number, number]): boolean => {
+  if (id === FAN_ID || !Array.isArray(at) || !Number.isFinite(at[0]) || !Number.isFinite(at[1])) return false;
+  const t = thingById(things, id);
+  if (!t || t.heldBy === null) return false;
+  const place = letGoPlace(things, id, [at[0], at[1]]);
+  if (!place) return false;
+  const faceUp = t.kind !== "card" || qTurn(t.q, [0, 1, 0])[1] > 0.6;
+  return sendTo(things, t, place, qLying(yawOf(t.q), faceUp));
+};
+
 export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 0, 0]): void => {
   const sv = clampVelocity(v, SIM.maxSpeed);
   const sw = sanitizeSpin(w);
@@ -282,22 +489,13 @@ export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 
     const cards = playersFan(things).sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
     if (cards.length === 0) return;
     const mid: Flat = [cards.reduce((s, t) => s + t.p[0], 0) / cards.length, cards.reduce((s, t) => s + t.p[2], 0) / cards.length];
-    const speed = Math.hypot(sv[0], sv[1], sv[2]);
+    const speed = hyp3(sv[0], sv[1], sv[2]);
     const ground = groundAt(mid[0], mid[1]);
     // The faces looked up when the fan was let go: it is laid face up (a show). Otherwise face down.
     const faceUp = cards.reduce((s, t) => s + qTurn(t.q, [0, 1, 0])[1], 0) / cards.length > 0.6;
     if (ground.name === "felt" && speed < LAY_DOWN_SPEED) {
-      const own = ROWS.You;
-      const ownRow = Math.hypot(mid[0] - own.at[0], mid[1] - own.at[1]) < OWN_ROW_NEAR_M;
-      const step = Math.hypot(own.step[0], own.step[1]);
-      const lying = qLying(own.yaw, faceUp);
-      const places = cards.map((t, i): Flat => {
-        const at: Flat = ownRow ? rowPlace("You", Number(t.data.slot)) : [mid[0] + (i - (cards.length - 1) / 2) * step, mid[1]];
-        const far = Math.hypot(at[0], at[1]);
-        const most = TABLE.feltRadius - kindOf("card").size[2] / 2;
-        const keep = far > most ? most / far : 1;
-        return [at[0] * keep, at[1] * keep];
-      });
+      const lying = qLying(ROWS.You.yaw, faceUp);
+      const places = fanPlaces(cards, mid);
       // Not laid on that tick (the lead's B1271, 2: "a thing the player lets go does not jump ... the fan's row
       // rule the same"): each card goes to its place in the row over the ticks of a way home (cards.ts,
       // startHomeWay), all five in the ticks of the one that needs the most, and lies there at the way's end.
@@ -335,7 +533,7 @@ export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 
  * hold (the first ticks of a night, the ticks after a jump) count as standing still.
  */
 export const throwOf = (was: readonly Vec3[] | undefined, now: Vec3): { v: Vec3; record: Vec3[] } => {
-  const speed = Math.hypot(now[0], now[1], now[2]);
+  const speed = hyp3(now[0], now[1], now[2]);
   if (!Number.isFinite(speed) || speed > HAND.jumpSpeed) return { v: [0, 0, 0], record: [] };
   const record = [...(was ?? []), [now[0], now[1], now[2]] as Vec3].slice(-HAND.throwTicks);
   const v: Vec3 = [0, 0, 0];
@@ -351,7 +549,7 @@ export const throwOf = (was: readonly Vec3[] | undefined, now: Vec3): { v: Vec3;
 export const readKnock = (things: ThingsSlice, side: HandSide, was: Vec3, now: Vec3, holds: string | null, tickHz: number): ThingHappening | null => {
   if (holds !== null) return null;
   if (!was.every(Number.isFinite) || !now.every(Number.isFinite)) return null;
-  if (Math.hypot(now[0], now[2]) > TABLE.radius) return null;
+  if (hyp2(now[0], now[2]) > TABLE.radius) return null;
   const ground = groundAt(now[0], now[2]);
   const speed = (was[1] - now[1]) * tickHz;
   if (!(was[1] - ground.y > KNOCK.nearM && now[1] - ground.y <= KNOCK.nearM && speed >= KNOCK.minSpeed)) return null;
@@ -369,7 +567,7 @@ export const knockAt = (things: ThingsSlice, side: HandSide, at: Vec3, speed: nu
   things.happened.push(knock);
   for (const t of things.list) {
     if (!isFree(t) || t.where !== "table" || isFlat(t) || kindOf(t.kind).mass > KNOCK.hopLightestKg) continue;
-    const far = Math.hypot(t.p[0] - safeAt[0], t.p[2] - safeAt[2]);
+    const far = hyp2(t.p[0] - safeAt[0], t.p[2] - safeAt[2]);
     if (far > KNOCK.hopRadiusM) continue;
     wake(t);
     t.v[1] = Math.min(KNOCK.hopMost, safeSpeed * KNOCK.hopPerSpeed) * (1 - far / KNOCK.hopRadiusM);
@@ -394,7 +592,7 @@ export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: strin
   if (!was.every(Number.isFinite) || !now.every(Number.isFinite)) return [];
   const mx = now[0] - was[0];
   const mz = now[2] - was[2];
-  const moved = Math.hypot(mx, mz);
+  const moved = hyp2(mx, mz);
   if (!Number.isFinite(moved) || moved < 1e-6) return [];
   const palm = now[1] - HAND.palmBelowM;
   const handSpeed = Math.min(moved * tickHz, HAND.pushMostSpeed);
@@ -407,18 +605,20 @@ export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: strin
     const dx = t.p[0] - now[0];
     const dz = t.p[2] - now[2];
     const reach = HAND.pushRadiusM + (isFlat(t) ? Math.min(kindOf(t.kind).size[0], kindOf(t.kind).size[2]) / 2 : radiusOf(t));
-    const far = Math.hypot(dx, dz);
+    const far = hyp2(dx, dz);
     if (far > reach || dx * mx + dz * mz <= 0) continue;
     // Was the hand at it a tick ago? The thing is looked for where it was then (it has moved since by its
     // own speed), and the hand at the height it had then.
     const wx = t.p[0] - t.v[0] / tickHz - was[0];
     const wz = t.p[2] - t.v[2] / tickHz - was[2];
-    const wasAtIt = Math.hypot(wx, wz) <= reach + 1e-3 && t.p[1] + halfOf(t) >= was[1] - HAND.palmBelowM && t.p[1] - halfOf(t) <= was[1] + HAND.palmBelowM;
+    const wasAtIt = hyp2(wx, wz) <= reach + 1e-3 && t.p[1] + halfOf(t) >= was[1] - HAND.palmBelowM && t.p[1] - halfOf(t) <= was[1] + HAND.palmBelowM;
     const speed = wasAtIt ? handSpeed : Math.min(handSpeed, HAND.easeMostSpeed, ((reach - far) * tickHz) / HAND.easeTicks);
     // Never slower than this along the hand's way: it is pushed, not passed through.
     const along = t.v[0] * ux + t.v[2] * uz;
     if (along < speed) { t.v[0] = ux * speed; t.v[2] = uz * speed; }
     wake(t);
+    // For slipOffCard (things.ts): a thing a hand pushes on this tick goes as the hand pushes it.
+    t.data.pushed = true;
     if (kindOf(t.kind).tips && speed > HAND.tipPushSpeed) tipOver(things, t);
     pushed.push(t.id);
   }
@@ -467,7 +667,7 @@ export const comeBack = (things: ThingsSlice, t: Thing, tick: number, clock: Clo
   if (!home) return false;
   const from = clampInRoom(t.p);
   let man = by ?? MEN[0];
-  if (!by) for (const m of MEN) if (Math.hypot(from[0] - SEATS[m].at[0], from[2] - SEATS[m].at[1]) < Math.hypot(from[0] - SEATS[man].at[0], from[2] - SEATS[man].at[1])) man = m;
+  if (!by) for (const m of MEN) if (hyp2(from[0] - SEATS[m].at[0], from[2] - SEATS[m].at[1]) < hyp2(from[0] - SEATS[man].at[0], from[2] - SEATS[man].at[1])) man = m;
   const hold = holdPointOf(man);
   t.p = [hold[0], hold[1], hold[2]];
   t.heldBy = null;

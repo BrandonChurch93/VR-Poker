@@ -10,6 +10,7 @@ import { startNight } from "../src/capture/worldtake";
 import { config, clockNumbers } from "../src/core/config";
 import glassSteps from "../src/scenes/sal/built/glass.json";
 import { seatSal, SIP_LOOK_EASE_STEPS, sipLookWeight, type BuiltSal } from "../src/scenes/sal/built/man";
+import { BEFORES_MOST, BEFORES_STEPS, beforesAfterStart } from "../src/scenes/sal/puppet/system";
 import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
 import { placeOf, TABLE } from "../src/scenes/table/layout";
 import { kindOf } from "../src/scenes/table/kinds";
@@ -132,6 +133,8 @@ describe("B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 ra
   let sharedClipMan: BuiltSal | null = null;
   let tableReady = false;
   const seedRuns = new Map<number, SeedRunState>();
+  /** The longest list of `befores` on any man's slice, by night: read on every puppet step the rows below walk. */
+  const longestBefores = new Map<number, { most: number; man: string; tick: number; over: boolean }>();
 
   beforeAll(async () => {
     if (!there) return;
@@ -229,6 +232,13 @@ describe("B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 ra
           while (!world.game.over && (part.endTick === null || world.tick < part.endTick)) {
             run.night.engine.step(k);
             run.stepCount++;
+            const longest = longestBefores.get(seed) ?? { most: 0, man: "", tick: -1, over: false };
+            for (const [name, slice] of Object.entries(world.men)) {
+              const n = (slice as { befores?: readonly unknown[] }).befores?.length ?? 0;
+              if (n > longest.most) Object.assign(longest, { most: n, man: name, tick: world.tick });
+            }
+            longest.over = world.game.over;
+            longestBefores.set(seed, longest);
             const sal = world.men.Sal;
             const isSipAction = sal.action === "sip";
             if (isSipAction) run.postSipTail = 90;
@@ -321,9 +331,16 @@ describe("B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 ra
             expect(world.game.over, `seed ${seed} reached night end`).toBe(true);
             // B1071 (2): per-night floors at half of today's whole-night counts rounded down
             // (today: seed 2 = 81/6/16, seed 3 = 231/15/54, seed 1987 = 353/22/79).
+            // Seed 3's three floors counted again by the joiner on next20's last tree 4a9d9ac8 (the lead's
+            // B2087 (4)) by the same rule, half of the night's counts rounded down: 196/14/25 gives 98/7/12 where
+            // 115/7/27 stood. Seeds 2 and 1987 stay. Mover: the talk's 26f44378 (the join's merge a7c24d7b), which
+            // moves seed 3's played night (it ends on tick 96,416 here where 96,388 stood). MEASURED by the joiner
+            // by halving: 23e7abd1 (before that merge) reads hold 165, boundary 16, cut 30; a7c24d7b and 47464872
+            // (the talk's 7f67aa38) read hold 196, boundary 14, cut 25. The bars of the row (5 mm, 1 deg, 2 mm,
+            // 0.30 rad) are untouched.
             const floorBySeed: Record<number, { hold: number; boundary: number; cut: number }> = {
               2: { hold: 40, boundary: 3, cut: 8 },
-              3: { hold: 115, boundary: 7, cut: 27 },
+              3: { hold: 98, boundary: 7, cut: 12 },
               1987: { hold: 176, boundary: 11, cut: 39 },
             };
             const floor = floorBySeed[seed]!;
@@ -350,4 +367,37 @@ describe("B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 ra
       );
     }
   }
+
+  // The lead's B2476 (3), Dec 7, 2026: `befores` holds 16 starts at the most (`BEFORES_MOST`), and the rule
+  // throws rather than let a 17th go silently. This row reads how long the list ever is on the nights the
+  // rows above walk to their end (seeds 1987, 2 and 3, every man's slice on every puppet step): under 16.
+  built("the longest list of befores in the three nights is under the most it may hold (16)", () => {
+    const said: string[] = [];
+    for (const { seed } of SEED_PARTS) {
+      const longest = longestBefores.get(seed);
+      expect(longest, `seed ${seed}: the rows above walked the night`).toBeDefined();
+      expect(longest!.over, `seed ${seed}: walked to its end`).toBe(true);
+      expect(longest!.most, `seed ${seed}: a list was read`).toBeGreaterThan(0);
+      expect(longest!.most, `seed ${seed}: the longest list, ${longest!.man} at tick ${longest!.tick}`).toBeLessThan(BEFORES_MOST);
+      said.push(`seed ${seed} ${longest!.most} starts (${longest!.man}, first at tick ${longest!.tick})`);
+    }
+    console.log(`MEASURED befores, the longest list in the three nights, every man, every puppet step: ${said.join("; ")}; the most it may hold ${BEFORES_MOST}`);
+  });
+
+  // The same ruling: no start leaves the list silently to keep it under its most. Starts one puppet step
+  // apart, each begun inside the mix of the one before: 16 are kept, a 17th throws.
+  it("the rule keeps 16 starts that fall inside each other's mix, and throws where a 17th would have to be kept", () => {
+    const k = clockNumbers(config).tickHz / config.clock.puppetStepHz;
+    const T = 4000;
+    const starts = (n: number): { since: number }[] => Array.from({ length: n }, (_, i) => ({ since: T - (i + 1) * k }));
+    expect(BEFORES_MOST).toBe(16);
+    expect(beforesAfterStart(starts(16), T, k).length).toBe(16);
+    expect(() => beforesAfterStart(starts(17), T, k)).toThrow(/befores/);
+    // And a start that had run its 9 steps ends the chain: it is kept, nothing under it is.
+    const whole = [{ since: T - 2 * k }, { since: T - (2 + BEFORES_STEPS) * k }, { since: T - 40 * k }];
+    expect(beforesAfterStart(whole, T, k)).toEqual(whole.slice(0, 2));
+    // Three starts inside each other's 9 steps, the newest begun 9 steps after the middle one: all three.
+    const three = [{ since: T - 6 * k }, { since: T - 9 * k }, { since: T - 81 * k }];
+    expect(beforesAfterStart(three, T, k)).toEqual(three);
+  });
 });

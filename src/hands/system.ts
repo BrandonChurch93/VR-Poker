@@ -715,6 +715,12 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       more.knockMoves = [];
       world.hands.cardsTapped = null;
       world.hands.presses = Array.isArray(inputs.presses) ? inputs.presses.filter((name) => !name.startsWith("move:")) : [];
+      // THE PLACE A SOURCE NAMES FOR THE THING A HAND LETS GO (the lead's B1909: HandInput.sentTo, set by a source
+      // only on the tick on which its hand lets go). It is in the hands' slice on that one tick (state.ts, sentTo):
+      // a place named the tick before is taken off here, and what each hand held as the tick began is kept to tell
+      // a let-go by.
+      const heldBefore: Record<HandSide, string | null> = { left: world.hands.left.holds, right: world.hands.right.holds };
+      for (const side of HAND_SIDES) if (more[side].sentTo !== undefined) delete more[side].sentTo;
       const fallbackHead: Pose = finiteBounded3(world.hands.head?.p)
         ? { p: world.hands.head.p, q: qSafe(world.hands.head.q) }
         : { p: [0, ctx.config.seat.eyeHeightM, ctx.config.seat.tableDiameterM / 2 + 0.3], q: [0, 0, 0, 1] };
@@ -724,6 +730,17 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       world.hands.head = head;
       let allSkipped = true;
       for (const side of HAND_SIDES) if (!stepHand(world, side, inputs.hands[side], safeTick, ctx)) allSkipped = false;
+      // the place named is written on the tick the hand let the thing go; named on any other tick (nothing held, the
+      // thing still held, another thing taken, or a place that is no pair of numbers on the table) it is dropped and
+      // counted (more.sentToDropped: absent until the first one)
+      for (const side of HAND_SIDES) {
+        const to = inputs.hands[side]?.sentTo;
+        if (to === undefined) continue;
+        const was = heldBefore[side];
+        const fits = Array.isArray(to) && to.length === 2 && Number.isFinite(to[0]) && Number.isFinite(to[1]) && Math.abs(to[0]) < 10 && Math.abs(to[1]) < 10;
+        if (fits && was !== null && world.hands[side].holds === null) more[side].sentTo = { id: was, at: [to[0], to[1]], tick: safeTick };
+        else more.sentToDropped = (more.sentToDropped ?? 0) + 1;
+      }
       // the watch reads the two hands, the head and whether the help is open; with none of them changed and no held press running, it stays as it is
       const w = more.watch;
       if (!(allSkipped && headStill && w.helpOpen === world.ui.helpOpen && (w.touching === null || w.given))) stepWatch(world, safeTick, ctx);

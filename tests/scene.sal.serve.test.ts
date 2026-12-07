@@ -1,5 +1,5 @@
 // SAL'S SERVE (rulings B368, B385, B388):
-//   1. Across EVERY bought kind (17 felt + boombox byFloor), both hands and both tiers (film, rough):
+//   1. Across EVERY bought kind (17 felt + boombox byFloor), both hands and both tiers (film, rough; one row a tier):
 //      (a) elbow interior angle <= 174 deg at every tick and carry grip within 10 mm of the prop (B385 #2b, B388 #2a);
 //      (b) largest elbow angle rate between consecutive ticks <= 400 deg/s, reported with kind and tick (B388 #2b).
 //   2. Nothing of his passes through the rail, the felt, his glass, his cards, or the cigar across all 3 phases.
@@ -109,13 +109,15 @@ const trunkForwardPitchDeg = (root: THREE.Object3D): number => {
 };
 
 describe.skipIf(!builtOnDisk("film"))("Sal's serve (B368 / B385 / B388)", () => {
-  it("1. every bought kind (both hands, film & rough): grip <= 10 mm, elbow <= 174 deg, elbow rate <= 400 deg/s", async () => {
-    const allItems = Object.keys(BOUGHT);
-    expect(allItems.length).toBeGreaterThanOrEqual(18);
-    const seenHands = new Set<"L" | "R">();
+  // B2299 (4) / B2317 (2): one row a tier. As one row over both tiers it read 25,022 ms of its 30,000 ms limit
+  // (man.drawAt 23,155 ms of it in 2,844 calls); every figure and bar is as it stood, and each tier's row keeps the
+  // both-hands check.
+  for (const tier of ["film", "rough"] as const) {
+    it.skipIf(!builtOnDisk(tier))(`1 (${tier}). every bought kind (both hands): grip <= 10 mm, elbow <= 174 deg, elbow rate <= 400 deg/s`, async () => {
+      const allItems = Object.keys(BOUGHT);
+      expect(allItems.length).toBeGreaterThanOrEqual(18);
+      const seenHands = new Set<"L" | "R">();
 
-    for (const tier of ["film", "rough"] as const) {
-      if (!builtOnDisk(tier)) continue;
       const man = await joinFromDisk(tier);
       seatSal(man, config);
 
@@ -246,9 +248,9 @@ describe.skipIf(!builtOnDisk("film"))("Sal's serve (B368 / B385 / B388)", () => 
         `MEASURED serve all ${allItems.length} kinds (${tier}, ${feltCount} felt + ${floorCount} floor): worstGrip=${tierWorstErrMm.toFixed(3)} mm (<=10), worstElbow=${tierWorstElbow.toFixed(2)} deg (${tierWorstElbowItem}, <=174), worstRate=${tierWorstRate.toFixed(1)} deg/s (${tierWorstRateItem} at slideOffset=${tierWorstRateTick}, <=400)`,
       );
       man.dispose();
-    }
-    expect(seenHands.has("L") && seenHands.has("R")).toBe(true);
-  });
+      expect(seenHands.has("L") && seenHands.has("R")).toBe(true);
+    });
+  }
 
   it("2. nothing of his passes through the rail, the felt, his glass, his cards, or the cigar across all 3 phases", async () => {
     const man = await joinFromDisk("film");

@@ -88,6 +88,14 @@ export const CUFF = {
   /** The band that rides whole, from the wrist up the arm, and the cloth behind it that gathers as it rides, metres. */
   bandM: 0.045,
   blendM: 0.07,
+  /**
+   * The cuff's button on the cloth as drawn (clay-pose.ts, seatCuffButton): its underside lies this far under the
+   * cloth's face, metres; the face is the cloth within buttonFaceM of its highest point under the button, read
+   * within buttonReach of the button's own half width.
+   */
+  buttonSinkM: 0.0005,
+  buttonFaceM: 0.003,
+  buttonReach: 1.25,
   /** How far the band rides back with the watch turned full to the eyes, metres. */
   rideM: 0.036,
   /** The watch's face to the eyes (the cosine between its way out and the line to them): no ride below, full ride above. */

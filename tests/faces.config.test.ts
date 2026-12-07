@@ -138,9 +138,9 @@ const broad = (c: ShowcaseConfig, seeds: number[], ticks: number, modes: boolean
 
 const sha = (text: string) => createHash("sha256").update(text).digest("hex");
 
-// Re-pinned for B1811 (4) (30.0 deg downward head pitch cap) + Sal a5cfb472 lid balance.
-// Previous pin (B1744 (6)-(7)): { faces: 32400, bytes: 62617839, sha256: "8759284f17f6de071362104640fa976eccf742f6f3e9cffe4864afc16ef8b74b" }.
-const BEFORE = { faces: 32400, bytes: 62631282, sha256: "c18528fffd9493b5b501b286cb12eb887ab085b50cf2f374c37e5a9d93a98f76" };
+// Re-pinned for B2177 (1) look head-ease lengthening with turn size above 50 deg in src/faces/live.ts.
+// Previous pin (B2125 (4)): { faces: 32400, bytes: 62450748, sha256: "31f080849babf2c8060b65986ad93ba819f20deec926d88f9698336a59d6f865" }.
+const BEFORE = { faces: 32400, bytes: 62449080, sha256: "02a7810bd58ebef3314a2ec9f7afb33c17df68728c866aeb93aaa511e3a087e6" };
 
 describe("the live layer's numbers come from config.faces.live", () => {
   it("the same seed and input give the same faces as before the move, tick for tick, byte for byte", () => {

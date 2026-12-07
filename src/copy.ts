@@ -81,6 +81,8 @@ export const copy = {
   /** The note under the picture while the game is played on the page on plain stand-in shapes (Phase 2). */
   seated: {
     gameNote: "VR Poker: Phase 2. The whole game on plain stand-in shapes.",
+    /** The note under the picture when the scene's own list of stand-ins is not empty (B2246 (2)). */
+    stillBeingBuilt: "VR Poker, still being built.",
     /**
      * The note when something built is drawn beside stand-ins (the manager's call M53, Dec 2, 2026; B208). The
      * sentence and the names are the manager's own, word for word. `units` holds the kit's units in plain words,

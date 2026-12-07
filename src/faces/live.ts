@@ -9,7 +9,7 @@ import type { Vec3 } from "../core/world";
 import type { ManName } from "../game/events";
 import { MEN } from "./names";
 import { LAUGH_TAIL_EASE_SECONDS, laughSoundAt, wordlessLaughAt, wordlessStartOf, type LaughSound, type WordlessStart } from "./laugh-sound";
-import type { Accent, BodyFace, FaceWorld, HeadNumbers, Performance, Seat, Turn } from "./types";
+import type { Accent, AppliedLook, BodyFace, FaceWorld, HeadNumbers, Performance, Seat, Turn } from "./types";
 
 /** A mix of shapes: a value for each shape name it moves. */
 type Mix = Record<string, number>;
@@ -345,6 +345,66 @@ export const UPWARD_HEAD_SHARE = 0.5;
 /** B1771 (3) / B1811 (4): Cap the head's whole downward pitch (body pose + our look) to <= 30.0 deg below level. */
 export const MAX_DOWN_HEAD_PITCH_DEG = 30.0;
 
+/**
+ * B1868 (1), (3), (5), (6): Fixed player seat eye point [0, 1.32, 0.90] (does not follow headset pose;
+ * no new input into faces.live) and seat-relative horizontal head-turn cap.
+ * 60 deg still left Donnie's far iris at 0 px on rough in F1.33 voiced frame 97 (both 70 deg 1x and
+ * 26.286 deg 3x); per B1868 (6) we move to 55 deg, which keeps both irises visible (>= 2 px at 70 deg 1x,
+ * >= 16 px at 26.286 deg 3x) in every non-blink voiced frame of C6.21 and F1.33.
+ */
+export const SEAT_EYE_POINT: Vec3 = [0, 1.32, 0.9];
+export const MAX_SEAT_HEAD_YAW_DEG = 55.0;
+
+const SEAT_CAP_EASE_START_DEG = 48.0;
+const SEAT_CAP_EASE_END_DEG = 68.0;
+
+/**
+ * Allowed [lo, hi] horizontal total yaw (head.yaw + shoulders.yaw, rad, in the trunk's frame)
+ * so the head's forward axis stays within MAX_SEAT_HEAD_YAW_DEG of SEAT_EYE_POINT.
+ * Smoothly eases weight from 1 (|seatYaw| <= 48 deg, all rest trunks) to 0 (|seatYaw| >= 68 deg)
+ * so body actions that turn the trunk past 55 deg (e.g. Vince's sip) never cause a one-tick yaw jump.
+ */
+export const seatHeadYawBounds = (seat: Seat): { lo: number; hi: number; weight: number } | null => {
+  const seatYaw = turnTo(seat, SEAT_EYE_POINT).yaw;
+  const absDeg = Math.abs(seatYaw) / RAD;
+  if (absDeg >= SEAT_CAP_EASE_END_DEG) return null;
+  const capRad = MAX_SEAT_HEAD_YAW_DEG * RAD;
+  let weight = 1;
+  if (absDeg > SEAT_CAP_EASE_START_DEG) {
+    const t = (absDeg - SEAT_CAP_EASE_START_DEG) / (SEAT_CAP_EASE_END_DEG - SEAT_CAP_EASE_START_DEG);
+    weight = 1 - t * t * (3 - 2 * t);
+  }
+  return { lo: seatYaw - capRad, hi: seatYaw + capRad, weight };
+};
+
+/**
+ * B1815 (3): Per-man downward head-pitch cap (whole pitch = body + head, deg) while a laugh's jaw is open.
+ * Sal's scene's builder MEASURED -2.0 deg (2.0 deg above level) at jawOpen=0.55 for <= 12.0 mm collar/tie
+ * yield on both rough and film. Eased smoothly by jawOpen / jawRef (0.45 = Sal's laugh peak) so rest and
+ * jawOpen=0 keep MAX_DOWN_HEAD_PITCH_DEG (30.0 deg) while peak laugh jaw lifts the head to -2.0 deg.
+ */
+export const LAUGH_DOWN_HEAD_PITCH_CAP_BY_MAN: Partial<
+  Record<ManName, { capDeg: number; jawRef: number }>
+> = {
+  Sal: { capDeg: -2.0, jawRef: 0.45 },
+};
+/** B1959 (3): Ease Sal's laugh head-pitch cap over 16 ticks (4 drawn steps, 0.267 s) so no drawn step exceeds 0.30 rad. */
+export const LAUGH_PITCH_CAP_EASE_TICKS = 16;
+
+export const downHeadPitchCapDeg = (
+  man: ManName,
+  jawOpen: number,
+  laughActive: boolean,
+  laughEase?: number,
+): number => {
+  if (!laughActive) return MAX_DOWN_HEAD_PITCH_DEG;
+  const rule = LAUGH_DOWN_HEAD_PITCH_CAP_BY_MAN[man];
+  if (!rule) return MAX_DOWN_HEAD_PITCH_DEG;
+  const t = laughEase !== undefined ? clamp(laughEase, 0, 1) : jawOpen > 0 ? clamp(jawOpen / rule.jawRef, 0, 1) : 0;
+  if (t <= 0) return MAX_DOWN_HEAD_PITCH_DEG;
+  return MAX_DOWN_HEAD_PITCH_DEG + (rule.capDeg - MAX_DOWN_HEAD_PITCH_DEG) * t;
+};
+
 const headShareOf = (g: number, comfort: number, max: number, share: number): number => {
   const mag = Math.abs(g);
   return Math.sign(g) * Math.min(max, Math.max(share * mag, mag - comfort));
@@ -352,6 +412,8 @@ const headShareOf = (g: number, comfort: number, max: number, share: number): nu
 
 export interface LookOut {
   eyes: { left: Turn; right: Turn };
+  /** Each eyeball's own angle the aim takes off (radians); only when a look is laid and the head carries them. */
+  eyesOwn?: { left: Turn; right: Turn };
   head: { yaw: number; pitch: number };
   shoulders: { yaw: number };
   point: Vec3;
@@ -375,13 +437,46 @@ type LookSlice = { lookPoint?: Vec3; lookFromPoint?: Vec3; lookSince?: number; l
 
 const lerp3 = (a: Vec3, b: Vec3, k: number): Vec3 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
 
+/**
+ * B2177 (1): Turns up to this many degrees keep `faces.live.headSeconds` (0.5 s); wider turns lengthen the
+ * head's ease proportionally so no 4-tick drawn step stands over the 0.24 rad pin.
+ */
+const HEAD_TURN_EASE_REF_DEG = 50;
+
+/** Nominal seated eye position for a man from config.seat (same geometry as plainSeatedHead). */
+const nominalSeatEyes = (man: ManName, c: ShowcaseConfig): Vec3 => {
+  const r = c.seat.tableDiameterM / 2 + 0.259;
+  const h = c.seat.vinceStandingM * (c.seat.heightsRelativeToVince[man] ?? 1);
+  const y = c.seat.seatHeightM + 0.495 * h;
+  if (man === "Sal") return [0, y, -r];
+  if (man === "Vince") return [-r, y, 0];
+  return [r, y, 0];
+};
+
+/**
+ * B2177 (1): Head ease duration for a look from `from` to `to`. Never shorter than `L.headSeconds`;
+ * lengthens linearly with the look's angular turn above HEAD_TURN_EASE_REF_DEG.
+ */
+const headSecondsForLook = (man: ManName, from: Vec3, to: Vec3, c: ShowcaseConfig): number => {
+  const L = liveOf(c);
+  const eyes = nominalSeatEyes(man, c);
+  const ax = from[0] - eyes[0], ay = from[1] - eyes[1], az = from[2] - eyes[2];
+  const bx = to[0] - eyes[0], by = to[1] - eyes[1], bz = to[2] - eyes[2];
+  const la = Math.hypot(ax, ay, az);
+  const lb = Math.hypot(bx, by, bz);
+  if (la < 1e-6 || lb < 1e-6) return L.headSeconds;
+  const turnRad = Math.acos(clamp((ax * bx + ay * by + az * bz) / (la * lb), -1, 1));
+  return L.headSeconds * Math.max(1, turnRad / (HEAD_TURN_EASE_REF_DEG * RAD));
+};
+
 /** How far each part is on its way at a tick: the eyes lead, the head follows, the shoulders last. Each 0 to 1. */
-const lookShares = (since: number, c: ShowcaseConfig): { eyes: number; head: number; shoulders: number } => {
+const lookShares = (since: number, c: ShowcaseConfig, headSeconds?: number): { eyes: number; head: number; shoulders: number } => {
   const hz = c.clock.tickHz;
   const L = liveOf(c);
+  const hSec = headSeconds ?? L.headSeconds;
   return {
     eyes: ease(since / Math.max(1, L.eyeSeconds * hz)),
-    head: ease((since - L.headDelaySeconds * hz) / Math.max(1, L.headSeconds * hz)),
+    head: ease((since - L.headDelaySeconds * hz) / Math.max(1, hSec * hz)),
     shoulders: ease((since - L.shoulderDelaySeconds * hz) / Math.max(1, L.shoulderSeconds * hz)),
   };
 };
@@ -401,12 +496,65 @@ export const lookFromNow = (world: Readonly<FaceWorld>, man: ManName, tick: numb
   const m = world.men[man] as LookSlice | undefined;
   const to: Vec3 = m?.lookPoint ?? [0, 0, 0];
   const head: Vec3 = m?.lookFromPoint ?? to;
-  const k = lookShares(tick - (m?.lookSince ?? 0), c);
+  const k = lookShares(tick - (m?.lookSince ?? 0), c, headSecondsForLook(man, head, to, c));
   return { eyes: lerp3(m?.lookFromEyes ?? head, to, k.eyes), head: lerp3(head, to, k.head), shoulders: lerp3(m?.lookFromShoulders ?? head, to, k.shoulders) };
 };
 
 /** The eyes, the head and the shoulders of a look at a tick. The eyes lead, the head follows, the shoulders last. */
-export const lookAtTick = (world: Readonly<FaceWorld>, man: ManName, tick: number, c: ShowcaseConfig, seat: Seat | undefined, numbers: HeadNumbers): LookOut => {
+/**
+ * B2369 (2) / B1868: Apply a seat head-yaw bound to (headYaw, shYaw) by laying the difference
+ * `delta = targetTotal - totalYaw` onto the two parts in shares that add to 1, never by a quotient
+ * `targetTotal / totalYaw`. Neither part ever moves further from its unbounded value than `|delta|`.
+ */
+export const applySeatYawBound = (
+  headYaw: number,
+  shYaw: number,
+  seatBounds: { lo: number; hi: number; weight: number },
+  headYawLim: number,
+  shYawLim: number,
+): { headYaw: number; shYaw: number; delta: number } => {
+  const totalYaw = headYaw + shYaw;
+  if (totalYaw >= seatBounds.lo && totalYaw <= seatBounds.hi) {
+    return { headYaw, shYaw, delta: 0 };
+  }
+  const clamped = clamp(totalYaw, seatBounds.lo, seatBounds.hi);
+  const targetTotal = totalYaw + (clamped - totalYaw) * seatBounds.weight;
+  const delta = targetTotal - totalYaw;
+  if (headYaw * shYaw > 0 && totalYaw * delta < 0) {
+    // Same sign, bound pulls total toward/past 0: lay `delta` in non-negative shares summing to 1.
+    const magSum = Math.abs(headYaw) + Math.abs(shYaw);
+    const wHead = magSum > 0 ? Math.abs(headYaw) / magSum : 1;
+    const newHead = clamp(headYaw + delta * wHead, -headYawLim, headYawLim);
+    const rem = delta - (newHead - headYaw);
+    const newSh = clamp(shYaw + rem, -shYawLim, shYawLim);
+    return { headYaw: newHead, shYaw: newSh, delta };
+  }
+  if (headYaw * shYaw < 0 && shYaw * delta < 0) {
+    // B2120 (2): Opposite signs where shoulders carry the total past the bound — take the cut from
+    // shoulders first (only shrinking toward 0, never amplifying), then any remainder from head.
+    const shCut = Math.sign(delta) * Math.min(Math.abs(delta), Math.abs(shYaw));
+    const newSh = clamp(shYaw + shCut, -shYawLim, shYawLim);
+    const rem = delta - (newSh - shYaw);
+    const newHead = clamp(headYaw + rem, -headYawLim, headYawLim);
+    return { headYaw: newHead, shYaw: newSh, delta };
+  }
+  // Opposite signs where head carries the total past the bound (or total already on bound's side of 0):
+  // take the cut from head first, leaving shoulders untouched unless head hits its limit.
+  const newHead = clamp(headYaw + delta, -headYawLim, headYawLim);
+  const rem = delta - (newHead - headYaw);
+  const newSh = clamp(shYaw + rem, -shYawLim, shYawLim);
+  return { headYaw: newHead, shYaw: newSh, delta };
+};
+
+export const lookAtTick = (
+  world: Readonly<FaceWorld>,
+  man: ManName,
+  tick: number,
+  c: ShowcaseConfig,
+  seat: Seat | undefined,
+  numbers: HeadNumbers,
+  applied?: AppliedLook | null,
+): LookOut => {
   const m = world.men[man];
   const hz = c.clock.tickHz;
   const L = liveOf(c);
@@ -426,7 +574,7 @@ export const lookAtTick = (world: Readonly<FaceWorld>, man: ManName, tick: numbe
   const since = tick - (m.lookSince ?? 0);
   const g1 = turnTo(seat, m.lookPoint);
   const g0 = m.lookFromPoint ? turnTo(seat, m.lookFromPoint) : g1;
-  const { eyes: ke, head: kh, shoulders: ks } = lookShares(since, c);
+  const { eyes: ke, head: kh, shoulders: ks } = lookShares(since, c, headSecondsForLook(man, m.lookFromPoint ?? m.lookPoint, m.lookPoint, c));
   const shouldersOf = (yaw: number) => {
     const over = Math.abs(yaw) - L.shoulderFromDegrees * RAD;
     return over > 0 ? Math.sign(yaw) * Math.min(L.shoulderMaxDegrees * RAD, over * L.shoulderShare) : 0;
@@ -463,6 +611,14 @@ export const lookAtTick = (world: Readonly<FaceWorld>, man: ManName, tick: numbe
     gy = lerp(g0.yaw, g1.yaw, ke);
     gp = lerp(g0.pitch, g1.pitch, ke);
   }
+  // B1868 (1), (2), (6) / B2369 (2): Keep the head's forward axis within MAX_SEAT_HEAD_YAW_DEG of SEAT_EYE_POINT
+  // when the trunk is near rest; lay the difference onto head and shoulders in shares summing to 1 (never a quotient).
+  const seatBounds = seatHeadYawBounds(seat);
+  if (seatBounds) {
+    const bound = applySeatYawBound(head.yaw, shoulders.yaw, seatBounds, L.headMaxDegrees.yaw * RAD, L.shoulderMaxDegrees * RAD);
+    head = { yaw: bound.headYaw, pitch: head.pitch };
+    shoulders = { yaw: bound.shYaw };
+  }
   // He looks away again: nobody stares at the player all night.
   let away = false;
   if (m.lookAt === "You" && since > 0) {
@@ -476,14 +632,54 @@ export const lookAtTick = (world: Readonly<FaceWorld>, man: ManName, tick: numbe
       gp += L.glanceDegrees.pitch * RAD;
     }
   }
+  // B2125 (3) / B2093 (4): When the caller passes the applied yaw/pitch of the drawn head and
+  // shoulders (e.g. after a glass-hold / sip eases them), count with those drawn angles so the
+  // eyes aim at the target from the head that is actually drawn.
+  if (applied) {
+    head = { yaw: applied.headYaw, pitch: applied.headPitch ?? head.pitch };
+    shoulders = { yaw: applied.shouldersYaw };
+  }
   const ey = gy - head.yaw - shoulders.yaw + dart.yaw;
   const ep = gp - head.pitch + dart.pitch;
   // Each eye aims at the point itself, so the two turn in toward a near thing.
+  // Use the 3D distance projected into the eye's pitched XZ plane and each eye's +/-half offset
+  // so the two gaze lines converge at the target's true distance even on steep downward looks (B2031 (5)).
   const half = seat.eyeHalfM ?? 0.04;
-  const far = Math.hypot(g1.x, g1.z);
-  const toe = far > 1e-6 ? Math.atan2(half, far) : 0;
+  const dist3d = Math.hypot(
+    m.lookPoint[0] - seat.eyes[0],
+    m.lookPoint[1] - seat.eyes[1],
+    m.lookPoint[2] - seat.eyes[2],
+  );
+  const clampedEp = clamp(ep, -lim.up * RAD * L.eyeUse, lim.down * RAD * L.eyeUse);
+  let yawL = ey;
+  let yawR = ey;
+  if (dist3d > 1e-6) {
+    const r = dist3d * Math.cos(clampedEp);
+    const px = r * Math.sin(ey);
+    const pz = r * Math.cos(ey);
+    yawL = Math.atan2(px - half, pz);
+    yawR = Math.atan2(px + half, pz);
+  }
+  let left = eyeOf(yawL, ep, true);
+  let right = eyeOf(yawR, ep, false);
+  // If one eye clamps at its yaw limit, shift the other eye by the same clamp delta so the
+  // two gaze lines preserve their vergence angle and still meet at the target's distance (B2031 (5)).
+  const dL = left.yaw - yawL;
+  const dR = right.yaw - yawR;
+  if (Math.abs(dR) > 1e-6 && Math.abs(dL) <= 1e-6) {
+    left = eyeOf(yawL + dR, ep, true);
+  } else if (Math.abs(dL) > 1e-6 && Math.abs(dR) <= 1e-6) {
+    right = eyeOf(yawR + dL, ep, false);
+  }
+  // B2174 (1): a look is laid, so each ball is aimed by its own forward: its own angle at rest goes with the
+  // look for applyFace to take off. `left` and `right` stay the turn from the head's forward (the lids follow those).
+  const ownDeg = numbers.eyeOwnDegrees;
+  const eyesOwn = ownDeg
+    ? { left: { yaw: ownDeg.left.yaw * RAD, pitch: ownDeg.left.pitch * RAD }, right: { yaw: ownDeg.right.yaw * RAD, pitch: ownDeg.right.pitch * RAD } }
+    : undefined;
   return {
-    eyes: { left: eyeOf(ey - toe, ep, true), right: eyeOf(ey + toe, ep, false) },
+    eyes: { left, right },
+    ...(eyesOwn ? { eyesOwn } : {}),
     head,
     shoulders,
     point: [m.lookPoint[0], m.lookPoint[1], m.lookPoint[2]],
@@ -628,9 +824,9 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
     },
   },
   Donnie: {
-    // B819 (2): peak matches Donnie head builder's Preset A (jawOpen 0.5, mouthSmile 1.0,
-    // cheekSquint 0.75, mouthLowerDown 1.0, and nothing else), split across hold + pulse so the
-    // laugh still pulses with the sound's bursts.
+    // B819 (2) / B2266 (1) / B2307 (4) / B2312 (5)(b): peak matches m23 middle cell chosen by both readers
+    // (jawOpen 0.60, mouthUpperUp 0.25, mouthSmile 1.0, cheekSquint 0.75, mouthLowerDown 1.0), split across
+    // hold + pulse so the laugh still pulses with the sound's bursts.
     hold: {
       mouthSmileLeft: 0.75,
       mouthSmileRight: 0.75,
@@ -650,15 +846,15 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
       noseSneerRight: 0.0,
     },
     pulse: {
-      jawOpen: 0.50,
+      jawOpen: 0.60,
       mouthSmileLeft: 0.25,
       mouthSmileRight: 0.25,
       cheekSquintLeft: 0.25,
       cheekSquintRight: 0.25,
       mouthLowerDownLeft: 0.60,
       mouthLowerDownRight: 0.60,
-      mouthUpperUpLeft: 0.0,
-      mouthUpperUpRight: 0.0,
+      mouthUpperUpLeft: 0.25,
+      mouthUpperUpRight: 0.25,
       eyeBlinkLeft: 0.0,
       eyeBlinkRight: 0.0,
       eyeSquintLeft: 0.0,

@@ -21,6 +21,8 @@ import { lensForEyes } from "./focus";
 import type { Card } from "../game/events";
 import { buildGameScene, type GameScene } from "./gamescene";
 import { assetsOf, builtUnits, manInfoOf, standInUnitsOf, type ManInfo } from "./meninfo";
+import { mouthsIn, type Mouth } from "./mouths";
+import { plateBoxesIn, platesIn, type PlateBox } from "./plates";
 import { tierScenes } from "./tierscenes";
 import { builtState } from "../scenes/sal/built";
 import { menDrawn } from "../scenes/sal/puppet/limit";
@@ -29,6 +31,21 @@ import { eyesFovDegrees, gameViews, type ViewNumbers } from "./views";
 import { allPresetNames, defaultGamePreset, defaultPreset, gamePresets, isGamePreset, presets } from "./presets";
 import { parseTake, sha256Hex, takeText, type HandMove, type Take, type TakeInputs, type Vec3 } from "./take";
 import { isWorldTake, makeWorldTake, parseWorldTake, startNight, worldAt, worldTakeText, wristsBeforeAt, type StartedNight, type TakeOptions, type WorldTake } from "./worldtake";
+import { captionsForView } from "../ui/system";
+import type { SeatView } from "../ui/placer";
+
+const cameraSeatView = (camera: THREE.PerspectiveCamera): SeatView => {
+  camera.updateMatrixWorld(true);
+  const q = camera.quaternion;
+  const fovYDegrees = camera.fov;
+  const fovXDegrees = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(fovYDegrees) / 2) * camera.aspect));
+  return {
+    eye: [camera.position.x, camera.position.y, camera.position.z],
+    q: [q.x, q.y, q.z, q.w],
+    fovYDegrees,
+    fovXDegrees,
+  };
+};
 
 export type { Mode };
 /** The modes of kit/05. `probe` and `face` are stubs in Phase 2: they say so and show the game. */
@@ -67,6 +84,8 @@ export interface StageOptions {
   holdTimers?: HoldTimers;
   /** Called once, before the page's scene is built (a capture reads the list of sounds here, so a line lasts what it lasts in live play). */
   beforeBuild?: () => Promise<unknown>;
+  /** When true (e.g. ?stats=1 or ?mode=probe), keeps drawing every animation frame before Sit down. Otherwise a live night draws frozen tick 0 once and again only on resize or a picture-changing update (B2353 (2)). */
+  continuousIdle?: boolean;
 }
 
 const note = (text: string) => console.warn(`VR Poker: ${text}`);
@@ -167,10 +186,22 @@ export const createStage = (o: StageOptions) => {
   let worldTake: WorldTake | null = null;
   let remembered = false;
   let gameScene: GameScene | null = null;
+  /** `info().plates`: set by every capture frame's draw; null before the first. */
+  let platesDrawn: number | null = null;
+  /** `info().plateBoxes`: where each plate lay in the last capture frame, px, and the share of it inside the frame; null before the first. */
+  let plateBoxesDrawn: PlateBox[] | null = null;
+  /** `info().mouths`: each seen head's jawOpen as the mesh of the last capture frame held it; null before the first. */
+  let mouthsDrawn: Mouth[] | null = null;
   /** What info() says of the men of the scene in use (B208, 4c). */
   let gameMen: Record<string, ManInfo> | null = null;
   /** Live play waits for "Sit down" (kit/02): the first view is drawn, and no tick is stepped until sit(). Autopilot plays by itself. */
   let seated = o.mode !== "live";
+  /** True once the frozen tick-0 view has been drawn on a live night; cleared on resize or any picture-changing update (B2353 (2)). */
+  let idleDrawn = false;
+  const markIdleDirty = () => {
+    idleDrawn = false;
+  };
+  if (typeof window !== "undefined") window.addEventListener("resize", markIdleDirty);
   /** Presses waiting for the next tick: the keys of live play, and press() from a test. */
   const pressed: string[] = [];
   const keysSource: InputSource = { name: "keys", at: (tick) => ({ ...stillInputs(tick, config), presses: pressed.splice(0) }) };
@@ -290,10 +321,18 @@ export const createStage = (o: StageOptions) => {
     const world = game.world;
     const named: ViewNumbers | null = free ? { from: free.place, aim: free.aim, up: [0, 1, 0], fovDegrees: free.fieldOfView } : viewName && g.views[viewName] ? g.views[viewName] : null;
     g.aim(named, world, width / height);
+    // B2099 (2): When drawing from a camera other than the player's eyes, place captions against the drawn camera
+    // without mutating `world.ui.captions`; live play and the eyes view (`named === null`) stay untouched to the bit.
+    const drawWorld: World =
+      named && captions && world.ui.captionsOn && world.ui.captions.length > 0
+        ? { ...world, ui: { ...world.ui, captions: captionsForView(world, cameraSeatView(g.camera), config) } }
+        : world;
     const samples = tier === "rough" ? 1 : config.tiers[tier].samples;
     const msaaSamples = tier === "rough" ? config.tiers.rough.samples : 0;
     const info = { tick: world.tick, shutter: 0, next: game.next, frame: game.frame, seed: world.seed, tier, diagnostic, captions };
-    g.draw(world, { ...info, wristsBefore: game.wristsBefore });
+    g.draw(drawWorld, { ...info, wristsBefore: game.wristsBefore });
+    // The plates of the page's words this frame is drawn with, read from the scene (info().plates; B1730 (1)).
+    platesDrawn = platesIn(g.scene);
     let unpaint = g.paint(diagnostic);
     const turn = Math.max(0, Math.floor(world.tick / ticksPerFrame(clock)));
     sampler.setSize(width, height);
@@ -310,12 +349,16 @@ export const createStage = (o: StageOptions) => {
         samples > 1
           ? ({ shutter }) => {
               unpaint();
-              g.draw(world, { ...info, shutter, wristsBefore: game.wristsBefore });
+              g.draw(drawWorld, { ...info, shutter, wristsBefore: game.wristsBefore });
               unpaint = g.paint(diagnostic);
             }
           : undefined,
     });
     unpaint();
+    // Where each plate lies in this frame and how much of it is inside the frame (info().plateBoxes; B1856 (2)); read after the draw, when the world matrices are current.
+    plateBoxesDrawn = plateBoxesIn(g.scene, g.camera, width, height);
+    // Each seen head's jaw as the mesh this frame was drawn with holds it (info().mouths; B1856 (4)).
+    mouthsDrawn = mouthsIn(g.scene);
     count(samples);
   };
 
@@ -438,6 +481,8 @@ export const createStage = (o: StageOptions) => {
           }
         }
         before = ms;
+        const frozenIdle = !!night && !seated && !stepped && !session && !o.continuousIdle;
+        if (frozenIdle && idleDrawn) return;
         if (session && night) {
           drawHeadset(night.engine.world);
           if (wantStill) {
@@ -446,7 +491,10 @@ export const createStage = (o: StageOptions) => {
           }
           // The night is over, or the player left the table: the session ends, and with it the player stands up.
           if (night.engine.world.ui.screen === "over") void session.end();
-        } else draw(currentTick(), view === "eyes" ? null : view);
+        } else {
+          draw(currentTick(), view === "eyes" ? null : view);
+          if (frozenIdle) idleDrawn = true;
+        }
         o.onDrawn?.(gameAt(currentTick())?.world ?? null, ms);
       };
       renderer.setAnimationLoop(loop);
@@ -475,7 +523,10 @@ export const createStage = (o: StageOptions) => {
     e.preventDefault();
     contextHold.lose();
   });
-  o.canvas.addEventListener("webglcontextrestored", () => contextHold.restore());
+  o.canvas.addEventListener("webglcontextrestored", () => {
+    contextHold.restore();
+    markIdleDirty();
+  });
 
   const api = {
     /** The hold on a lost WebGL context (M45): its state, and for a test the timer's end now. */
@@ -514,6 +565,12 @@ export const createStage = (o: StageOptions) => {
       puppetStepHz: clock.puppetStepHz,
       faceStepHz: clock.faceStepHz,
       captions,
+      /** How many plates of the page's words the last capture frame was drawn with (src/capture/plates.ts); null before any. */
+      plates: platesDrawn,
+      /** Each such plate's box in the frame, px from the top left, and the share of its area inside the frame (src/capture/plates.ts); null before any. */
+      plateBoxes: plateBoxesDrawn,
+      /** Each seen head's `jawOpen` (0 to 1) as the mesh of the last capture frame held it (src/capture/mouths.ts); null before any. */
+      mouths: mouthsDrawn,
       diagnostic,
       diagnostics,
       versions: { three: THREE.REVISION, sdk: facts.sdk },
@@ -548,6 +605,7 @@ export const createStage = (o: StageOptions) => {
       width = nw;
       height = nh;
       renderer.setSize(width, height, false);
+      markIdleDirty();
       return { width, height };
     },
     setTier: async (t: Tier) => {
@@ -560,20 +618,25 @@ export const createStage = (o: StageOptions) => {
       // is built again at this tier if it was built at another (B208, 2a).
       if (stage) await useSet(setOf(t));
       if (games.current()) await useGame();
+      markIdleDirty();
       return tier;
     },
     setDiagnostic: (name: string) => {
       diagnostic = diagnostics.includes(name) ? name : "none";
       if (diagnostic !== name) note(`diagnostic view ${name} is not built yet; showing none.`);
       stage?.setDiagnostic(diagnostic);
+      markIdleDirty();
       return diagnostic;
     },
     setCaptions: (on: boolean) => {
       captions = !!on;
       // The switch of capture (captions.captureSwitch) and of the review menu: it sets the ui's own flag from outside.
       if (night) night.engine.world.ui.captionsOn = captions;
+      markIdleDirty();
       return captions;
     },
+    /** Requests one redraw of the frozen tick-0 view before Sit down (e.g. after a picture-changing file arrives, B2353 (2)). */
+    redraw: markIdleDirty,
     /** Loads a take (the object or its text). Everything it needs is loaded before a frame is drawn. */
     loadTake: async (t: Take | WorldTake | string) => {
       const given: unknown = typeof t === "string" ? JSON.parse(t) : t;
@@ -629,6 +692,7 @@ export const createStage = (o: StageOptions) => {
     /** The free camera of capture. With no place, the camera goes back to the player's eyes. */
     setCamera: (place?: Vec3 | null, aim?: Vec3, fieldOfView?: number) => {
       free = place && aim ? { place: [...place] as Vec3, aim: [...aim] as Vec3, fieldOfView: fieldOfView ?? eyesFovDegrees(config, o.canvas.width / Math.max(1, o.canvas.height)) } : null;
+      markIdleDirty();
       return free;
     },
     /** For tests: the clock stops following real time and is stepped that many ticks. */
@@ -643,6 +707,7 @@ export const createStage = (o: StageOptions) => {
     },
     /** Starts the game's state again at tick 0, with a seed and a preset if given. */
     reset: (newSeed?: number, newPreset?: string) => {
+      markIdleDirty();
       if (Number.isInteger(newSeed) && (newSeed as number) >= 0) seed = newSeed as number;
       take = null;
       worldTake = null;
@@ -745,12 +810,16 @@ export const createStage = (o: StageOptions) => {
     /** "Sit down" was pressed: live play steps from the next drawn frame. Before it the first view stands still at the night's first tick. */
     sit: () => {
       seated = true;
+      markIdleDirty();
       // M45: sat down on a context still lost: the count starts again.
       contextHold.again();
       return night ? night.engine.world.tick : 0;
     },
     /** The night is over or the player left the table: the ticks stop. */
-    stand: () => void (seated = o.mode !== "live"),
+    stand: () => {
+      seated = o.mode !== "live";
+      markIdleDirty();
+    },
     /** Has "Sit down" been pressed (always true outside live play). */
     seated: () => seated,
     /** True: the made-up player plays the player's moves from the next tick. */

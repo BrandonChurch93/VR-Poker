@@ -19,7 +19,7 @@ import type { ThingsSlice, Vec3 } from "../../core/world";
 import { clockNumbers } from "../../core/config";
 import type { ClockNumbers } from "../../core/tick";
 import { GO_WAY_KEYS, stepPaths } from "./cards";
-import { stepGoWays, stepLetGoRest } from "./letgo";
+import { AHEAD_TALLY, stepGoWays, stepLetGoRest } from "./letgo";
 import { homeOf, release } from "./queries";
 import { stepFreeThings } from "./things";
 
@@ -41,8 +41,11 @@ export interface RestAhead {
   atRest: boolean;
   /** Where it lies at the end: "table", or "floor" and the rest of Thing.where. */
   where: string;
+  /** The rule that sent it on by a way (letgo.ts, `data.letGoRule`; the lead's B1865, 2), the last when there were more; null when none did. */
+  rule: string | null;
 }
 
+const ruleOf = (t: { data: Record<string, unknown> }): string | null => (typeof t.data.letGoRule === "string" ? t.data.letGoRule : null);
 const onAWay = (data: Record<string, unknown>): boolean => data.path === true || GO_WAY_KEYS.some((key) => key in data);
 
 /**
@@ -51,6 +54,7 @@ const onAWay = (data: Record<string, unknown>): boolean => data.path === true ||
  * copy. Null when there is no such thing or it is in no hand.
  */
 export const restOfLetGo = (things: ThingsSlice, id: string, from: Vec3, v: Vec3, tick = 0, w: Vec3 = [0, 0, 0], clock: ClockNumbers = clockNumbers()): RestAhead | null => {
+  AHEAD_TALLY.rests++;
   if (!things.list.some((t) => t && t.id === id && t.heldBy !== null)) return null;
   const copy = structuredClone(things);
   const t = copy.list.find((x) => x && x.id === id)!;
@@ -67,7 +71,7 @@ export const restOfLetGo = (things: ThingsSlice, id: string, from: Vec3, v: Vec3
     still = t.p[0] === was[0] && t.p[1] === was[1] && t.p[2] === was[2] ? still + 1 : 0;
     // A thing of letgo.ts is at rest when the rule of the rest has let it stay (its mark is taken off) or it is off the table; any other when it has stood still.
     const marked = t.data.letGo === true && t.where === "table";
-    if (!onAWay(t.data) && !marked && (t.asleep || still >= REST_AHEAD.stillTicks) && still >= 1) return { at: [t.p[0], t.p[1], t.p[2]], flew, ticks: i + 1, atRest: true, where: t.where };
+    if (!onAWay(t.data) && !marked && (t.asleep || still >= REST_AHEAD.stillTicks) && still >= 1) return { at: [t.p[0], t.p[1], t.p[2]], flew, ticks: i + 1, atRest: true, where: t.where, rule: ruleOf(t) };
   }
-  return { at: [t.p[0], t.p[1], t.p[2]], flew, ticks: REST_AHEAD.mostTicks, atRest: false, where: t.where };
+  return { at: [t.p[0], t.p[1], t.p[2]], flew, ticks: REST_AHEAD.mostTicks, atRest: false, where: t.where, rule: ruleOf(t) };
 };

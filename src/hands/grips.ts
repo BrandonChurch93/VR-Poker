@@ -396,10 +396,24 @@ export const gripFor = (side: HandSide, shape: ThingShape): Grip => {
   }
   return genericGripFor(side, shape);
 };
-/** The generic grip of a thing for one hand (pinch or fist), whatever its kind. */
+/**
+ * The generic grip of a thing for one hand (pinch or fist), whatever its kind.
+ * KEPT ONCE MADE, as the wrapped grips are (wrapGrip, above). The grip is a function of the hand's side and of the
+ * thing's kind, radius, half height, flatness and, for the fan, its count and step: nothing else of the shape is
+ * read, and no caller writes to a grip. MEASURED before this (Dec 6, 2026, the mouse's left hand holding a stack at
+ * the bound, 600 ticks): 6.9 ms a tick, 60.2% of it in this function, which closed four fingers and the thumb onto
+ * the thing again on every call (the carry asks several times a tick). The stand-in is still noted on every call.
+ */
+const generic = new Map<string, Grip>();
 export const genericGripFor = (side: HandSide, shape: ThingShape): Grip => {
   const name = gripNameFor(shape);
   standIn(name === "pinch" ? "hands.grip.pinch" : "hands.grip.fist");
+  const key = `${side}|${shape.kind}|${shape.radius}|${shape.halfHeight}|${shape.flat}|${shape.count ?? ""}|${shape.step ?? ""}`;
+  let made = generic.get(key);
+  if (!made) generic.set(key, (made = genericGripMade(side, shape, name)));
+  return made;
+};
+const genericGripMade = (side: HandSide, shape: ThingShape, name: GripName): Grip => {
   if (name === "pinch") {
     const t = THUMB_SIDE(side);
     const body = gripBody(shape);

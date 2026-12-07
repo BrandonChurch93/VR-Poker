@@ -92,14 +92,14 @@
    "closed": true,
    "teeth": false,
    "start": 0.965,
-   "end": 1.085
+   "end": 1.044
   },
   {
    "word": 1,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 1.085,
+   "start": 1.044,
    "end": 1.21
   },
   {

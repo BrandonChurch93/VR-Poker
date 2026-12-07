@@ -1,0 +1,9 @@
+{
+ "what": "a sheet for readers, PNG, every crop at its own full size; at each row's left the same sleeve of a copy of H5 (a window of the cell's size at the picture's foot); then three kinds under A, B, C in an order drawn by lot afresh for every row; the key is not in the repo",
+ "agent": "hands_unit_twentyfive",
+ "made": "Dec 7, 2026, 4:52 AM MT",
+ "tool": "pipeline/look/bench/hands_tools/kinds_sheet.py",
+ "stills": "still_long.mjs's flags: --view eyes --tier film|rough --preset hand.before-draw --seed 1987 --frame 30, 2720x1530; rows 1 and 2 film, rows 3 and 4 rough; left sleeve 0.24-0.46 by 0.80-1.0 of the still, right sleeve 0.54-0.76 by 0.80-1.0",
+ "trees": "one kind from 78a2642e9bac238f15e04a8176803c09f0179ab1 (clean, the proofs of hands_pass43), one from 73024335968935d59f9cd85fd5ae5a9408c98cea (clean, the proofs of hands_pass45), one a trial: 697bb50c99ea14192be4eb8f9e4faa40b77b237a with trial colour sheets laid into the four hand files and taken off after the stills (0 changes left). All three hold the heads' 596cc0eb and the join 81685149",
+ "sha256": "a09cf16bffabd5c4023e1217626da90ec83fb9e33864534958e41f3b7993f18f"
+}

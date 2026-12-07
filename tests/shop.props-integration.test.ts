@@ -1,3 +1,8 @@
+// B1953 (the lead, Dec 6, 2026): the lifted buy card gives a share of its own picture as light (CARD_OWN_LIGHT in
+// src/shop/draw3d.ts), on the material, where this file reads it. The row named below is reworded to what it is
+// for: no light of the card's own with the lamp out, and none where the card lies on the felt. It read the letter
+// of the material before (emissive colour 0, no emissiveMap). Seen failing first on a tree that gave the light at
+// lamp 0 and lying. Row: "verifies film vs rough parity (identical slot placement, world bounds, bounded draw calls) and zero unintended emissive materials at ?lamp=0".
 import * as THREE from "three";
 import { describe, expect, it, vi } from "vitest";
 import { config } from "../src/core/config";
@@ -95,6 +100,7 @@ const makeMockCanvas = (width: number, height: number): HTMLCanvasElement => {
     restore: vi.fn(),
     translate: vi.fn(),
     rotate: vi.fn(),
+    scale: vi.fn(),
     beginPath: vi.fn(),
     closePath: vi.fn(),
     moveTo: vi.fn(),
@@ -184,8 +190,9 @@ describe("Shop Pass 20 — End-to-end 18-prop table clearance, active-effect wir
       for (const m of mats) {
         expect(m).toBeInstanceOf(THREE.MeshStandardMaterial);
         const std = m as THREE.MeshStandardMaterial;
-        expect(std.emissive.getHex() === 0x000000 || std.emissiveIntensity === 0).toBe(true);
-        expect(std.emissiveMap).toBeNull();
+        // B1953: no light of the card's own at ?lamp=0; the light it can give is its own picture's.
+        expect(std.emissiveIntensity).toBe(0);
+        expect(std.emissiveMap).toBe(std.map);
       }
     }
 

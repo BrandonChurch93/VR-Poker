@@ -8,11 +8,13 @@ import type { Quat, Thing, ThingsSlice } from "../../core/world";
 import type { SeatName } from "../../game/events";
 import { config } from "../../core/config";
 import { valueAt } from "../../core/random";
-import { LINE, SEATS, TABLE, moneySpots, type Flat } from "./layout";
+import { LINE, REST_CLEAR_M, SEATS, TABLE, moneySpots, type Flat } from "./layout";
+import { footprintOf, gapBetween } from "./landing";
 import { kindOf, qLying } from "./kinds";
-import { layAt, makeThing } from "./things";
+import { isLow, layAt, makeThing } from "./things";
 import { holdPointOf, startPath } from "./cards";
 import { stampTop, type MoveBy } from "./handsteps";
+import { hyp2 } from "./hyp";
 
 const game = config.game;
 
@@ -29,7 +31,7 @@ export const potOf = (things: ThingsSlice): Thing[] => things.list.filter((t) =>
 export const worthOf = (list: readonly Thing[]): number => list.reduce((sum, t) => sum + stacksWorth(t), 0);
 
 /** True when a place is past the line: nearer the table's centre than the stitched ring. The same rule for every seat. */
-export const isPastTheLine = (at: Flat): boolean => Math.hypot(at[0], at[1]) < LINE.radius;
+export const isPastTheLine = (at: Flat): boolean => hyp2(at[0], at[1]) < LINE.radius;
 
 /**
  * True when a place is across ONE seat's line from that seat: inside the ring, or beyond the table's centre
@@ -39,7 +41,7 @@ export const isPastTheLine = (at: Flat): boolean => Math.hypot(at[0], at[1]) < L
  * of Vince, and on the own half of Sal (he deals; the pile is by his deck) and of Donnie.
  */
 export const isPastLineOf = (seat: SeatName, at: Flat): boolean => {
-  if (Math.hypot(at[0], at[1]) < LINE.radius) return true;
+  if (hyp2(at[0], at[1]) < LINE.radius) return true;
   const f = SEATS[seat].facing;
   return -f[0] * at[0] - f[1] * at[1] < 0;
 };
@@ -139,10 +141,101 @@ export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, t
   return take;
 };
 
+/** A piece of the pot lies at a heap place, or is on its way to one, when it is this near the place across the felt. */
+const HEAP_AT_M = 1e-6;
+/** How many heap places past the n-th are read for a free one. */
+const HEAP_TRIES = 96;
+/**
+ * THE HEAP PLACE A PIECE GOES TO (the lead's B1829 (1), Dec 6, 2026: "toPot and potPlace take heap places that
+ * are free of what lies in the player's ring"). The n-th place of the heap (potPlace), as before, when what the
+ * heap did not lay leaves it free; else the next place after it that is free and that no piece of the heap lies
+ * at or goes to. Before, the n-th place was taken whatever lay there, and a man's stack came to lie into the
+ * pile the player's hands had laid inside the ring (MEASURED on 0e33b7f5 by the hands' row
+ * tests/hands.betpile-men: 58 pairs on seeds 1987, 2, 5 and 9).
+ * What the heap did not lay: a thing that is no card (nor the ranking card nor the house card), at rest on the
+ * table (in no hand, on no path), some of it inside the line's ring, and not at a heap place. A piece of the
+ * heap on its way holds the place it goes to. A place a piece goes ON to (not the n-th) is also REST_CLEAR_M
+ * clear of the ranking card and the house card: MEASURED without that on night.first, seed 5, a piece that
+ * went on came to rest on the ranking card (tests/table.rideover, 68,544 thing-ticks). Free: the piece's outline at the place, turned as it will
+ * lie, REST_CLEAR_M or more from each of those.
+ * THE N-TH PLACE TOO IS THAT CLEAR OF THE TWO CARDS (Dec 6, 2026). Before, the n-th place was taken whether or
+ * not a piece there lay over a card's edge. MEASURED with the ranking card's middle at z 0.161 (the lead's
+ * B1897, 2) on night.first, seed 5: stack.You.16 went to the 11th place (-0.0130, 0.0583), its outline reaching
+ * z 0.1318, and lay at rest on the card, 11,250 thing-ticks of tests/table.rideover's bar. Of the first 60
+ * places 12 put a stack's outline over the ranking card at z 0.170 and 13 at z 0.161.
+ * With nothing of the kind in the ring and the n-th place clear of the cards the answer is potPlace(n), unless
+ * a piece that went on holds it.
+ * WHEN NONE OF THE PLACES READ IS FREE (Dec 6, 2026): the first of them, from the n-th on, that no piece holds
+ * and that is REST_CLEAR_M clear of the two cards; the n-th only when there is none. Before, the n-th was taken
+ * whatever lay there, a card too. The keys staked lie in the heap's middle as the pot's and are no money: their
+ * outline bars most of the heap's places, and once the few left are held every piece fell through to its n-th
+ * place. MEASURED before (tests/table.potfree, the keys in the middle, the men push 45 stacks): 5 of 45 sent
+ * to a place over a card, 0.0 mm from it; and on night.first, seed 5, with the ranking card's middle at z 0.161:
+ * Sal's call, the 11th piece, sent to (-0.0130, 0.0583), lay at rest on the ranking card, its underside 0.80 mm
+ * over the felt (tests/table.rideover, ticks 47913 to 47917).
+ */
+export const freePotPlace = (things: ThingsSlice, t: Thing, n: number): { at: Flat; yaw: number } => {
+  const first = potPlace(n);
+  const notTheHeaps: Flat[][] = [];
+  const lows: Flat[][] = [];
+  const heapAt: Flat[] = [];
+  let places: Flat[] | null = null;
+  const placeOfHeap = (x: number, z: number): boolean => {
+    if (!places) places = Array.from({ length: n + HEAP_TRIES + 1 }, (_, k) => potPlace(k).at);
+    return places.some((at) => hyp2(x - at[0], z - at[1]) <= HEAP_AT_M);
+  };
+  for (const g of things.list) {
+    if (!g || g === t || g.kind === "card" || g.heldBy !== null) continue;
+    // The ranking card and the house card lie flat and low: no place is taken where the piece would lie nearer
+    // than REST_CLEAR_M to one of them (see `free`).
+    if (isLow(g.kind)) {
+      if (g.where === "table" && g.data.path !== true) lows.push(footprintOf(g));
+      continue;
+    }
+    const ofPot = isMoney(g) && moneySpotOf(g) === "pot";
+    // on its way (in the air or on the felt): a piece of the heap holds the place it goes to
+    if (g.data.path === true) {
+      if (ofPot && Number.isFinite(Number(g.data.toX)) && Number.isFinite(Number(g.data.toZ))) heapAt.push([Number(g.data.toX), Number(g.data.toZ)]);
+      continue;
+    }
+    if (g.where !== "table") continue;
+    if (ofPot && placeOfHeap(g.p[0], g.p[2])) {
+      heapAt.push([g.p[0], g.p[2]]);
+      continue;
+    }
+    const outline = footprintOf(g);
+    if (isPastTheLine([g.p[0], g.p[2]]) || outline.some((c) => isPastTheLine(c))) notTheHeaps.push(outline);
+  }
+  if (notTheHeaps.length === 0 && lows.length === 0) return first;
+  const outlineAt = (place: { at: Flat; yaw: number }): Flat[] => footprintOf({ ...t, p: [place.at[0], t.p[1], place.at[1]], q: qLying(place.yaw) });
+  const offTheCards = (outline: Flat[]): boolean => {
+    for (const other of lows) if (gapBetween(outline, other) < REST_CLEAR_M) return false;
+    return true;
+  };
+  const free = (place: { at: Flat; yaw: number }): boolean => {
+    const outline = outlineAt(place);
+    for (const other of notTheHeaps) if (gapBetween(outline, other) < REST_CLEAR_M) return false;
+    return offTheCards(outline);
+  };
+  // A place a piece went on to is held: the next piece's n-th place may be that one.
+  const held = (place: { at: Flat }): boolean => heapAt.some((at) => hyp2(place.at[0] - at[0], place.at[1] - at[1]) <= HEAP_AT_M);
+  if (!held(first) && free(first)) return first;
+  for (let k = n + 1; k <= n + HEAP_TRIES; k++) {
+    const place = potPlace(k);
+    if (!held(place) && free(place)) return place;
+  }
+  // None is free of what the heap did not lay: the first that no piece holds and that is clear of the two cards.
+  for (let k = n; k <= n + HEAP_TRIES; k++) {
+    const place = k === n ? first : potPlace(k);
+    if (!held(place) && offTheCards(outlineAt(place))) return place;
+  }
+  return first;
+};
+
 /** One piece of money becomes the pot's and goes to its place in the middle. */
 export const toPot = (things: ThingsSlice, t: Thing, tick: number, clock: ClockNumbers, delayTicks = 0, by?: MoveBy) => {
   const n = potOf(things).length;
-  const place = potPlace(n);
+  const place = freePotPlace(things, t, n);
   t.data.spot = "pot";
   t.data.pile = -1;
   t.owner = null;

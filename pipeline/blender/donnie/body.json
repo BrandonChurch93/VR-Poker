@@ -45,7 +45,7 @@
     "note": "Origin of Donnie's head file (midway between the eyes, head's own axes)."
   },
   "trunk": {
-    "note": "Outer bomber jacket profile: [z, halfWidthX, depthFront, depthBack, centerY, squareness]",
+    "note": "Outer bomber jacket profile: [z, halfWidthX, depthFront, depthBack, centerY, squareness]. Dec 6, 2026 (B1902 (4)): the top row's depthBack 0.100 -> 0.114, so the rim stands 12 mm further back at the nape: with the rim in at the front (jacket.collar.band.rimIn) and the yoke on it, the jacket's front edge stood 0.497 of the head's height in front of its back outline under the collar against P3's 0.550 (tests/men.collargap.test.ts); with this row it stands 0.533.",
     "profile": [
       [0.72, 0.168, 0.112, 0.118, 0.0, 2.2],
       [0.78, 0.175, 0.118, 0.124, 0.0, 2.2],
@@ -56,7 +56,7 @@
       [1.15, 0.214, 0.162, 0.154, -0.01, 2.5],
       [1.22, 0.208, 0.144, 0.146, -0.013, 2.4],
       [1.28, 0.168, 0.122, 0.126, -0.015, 2.2],
-      [1.335, 0.106, 0.096, 0.100, -0.016, 2.0]
+      [1.335, 0.106, 0.096, 0.114, -0.016, 2.0]
     ],
     "bones": {
       "hipsBelow": 0.84,
@@ -78,8 +78,55 @@
       "fromZ": 1.312,
       "toZ": 1.362,
       "radiusOutM": 0.092,
-      "thickM": 0.011,
-      "openHalfDeg": 42
+      "thickM": 0.015,
+      "openHalfDeg": 64,
+      "fitToNeck": {
+        "what": "B1440 (2), Dec 6, 2026: the collar's ring fitted to the head's own neck. neckMm is the neck's skin read off the head's files of the heads' merge 17 (94c82264) with the head level: its radius about the ring's middle (z +15.727 mm in the body file) in mm, at 7 heights from the collar's foot to its top, at anglesDeg from his front (the two sides' mean, the lesser of the two tiers, smoothed 1-2-1). The wall stands buryM inside that skin; it dives endTuckM more at the opening's edge, fading over endTuckDeg; round the back (backFromDeg to backFullDeg) it widens to backM, where the head's neck swings to with the head 28 degrees down. radiusOutM is not read while fitToNeck stands. Another head's neck needs this table read again: pipeline/look/bench/men_ring/README.md.",
+        "anglesDeg": [30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180],
+        "neckMm": [
+          [59.5, 58.5, 58.5, 59.5, 61.5, 63.0, 63.5, 64.5, 65.0, 65.5, 66.0],
+          [62.0, 59.5, 58.0, 59.5, 62.0, 63.0, 63.5, 64.5, 65.5, 66.5, 67.0],
+          [65.0, 60.5, 57.5, 58.5, 62.5, 64.5, 65.5, 67.0, 68.0, 69.0, 69.0],
+          [67.5, 62.5, 59.5, 60.5, 65.0, 67.5, 68.5, 71.0, 73.0, 74.0, 74.5],
+          [66.5, 62.5, 60.0, 63.0, 68.5, 71.5, 74.5, 77.5, 79.5, 80.0, 81.0],
+          [70.5, 67.0, 63.0, 65.0, 71.0, 75.5, 79.5, 83.5, 85.5, 86.5, 87.5],
+          [74.5, 71.0, 65.5, 67.0, 73.0, 78.5, 84.0, 89.0, 91.0, 92.0, 93.0]
+        ],
+        "buryM": 0.003,
+        "endTuckM": 0.01,
+        "endTuckDeg": 22,
+        "backM": 0.085,
+        "backFromDeg": 100,
+        "backFullDeg": 150
+      },
+      "band": {
+        "what": "B1825, Dec 6, 2026: the collar is one ribbed band on the jacket's rim, as P3 draws it; the ring at the neck (fromZ, toZ, openHalfDeg, fitToNeck) is not built while this stands. frontBackM (B1902 (4)): the band's front end stands this far behind the jacket's front edge's top along his front-to-back axis, on the rim; the rise runs from the band's own front end. frontM: the band's height at its front end, on the jacket's front edge's top. topRiseM and yokeRiseM: how far over the edge's top the band's top and its foot stand from riseRunM behind the edge's top (along his front-to-back axis) round the back; between, the top rises with the run to the power topPower and the foot to footPower. The yoke is the jacket's satin from the level rim up to the band's foot, lapM under it and into the jacket. thickM: both, inward. proudM: the band's face stands this far out of the yoke's (footProudM at its foot). fluteM, flutes: the rib's flutes (film tier). segs, roughSegs: columns. P3's marks (px on a head 342 px high): front 24, top 80 and foot 52 at 87 px behind the edge's top. tests/men.collarband.test.ts reads it.",
+        "frontBackM": 0.0085,
+        "frontM": 0.024,
+        "topRiseM": 0.08,
+        "yokeRiseM": 0.052,
+        "riseRunM": 0.087,
+        "topPower": 1.0,
+        "leanInPerM": 0.26,
+        "endsDense": 0.0,
+        "rimIn": {
+          "what": "B1863 (6), Dec 6, 2026: the rim comes in at the front with the band (build_body.py rim_in): toward the neck's axis by inM and up by upM from fullDeg round to the front, nothing from noneDeg round to the nape, fading to nothing downM under the rim.",
+          "inM": 0.008,
+          "upM": 0,
+          "fullDeg": 42,
+          "noneDeg": 70,
+          "downM": 0.045
+        },
+        "footPower": 2.0,
+        "lapM": 0.002,
+        "thickM": 0.005,
+        "proudM": 0.002,
+        "footProudM": 0.0005,
+        "fluteM": 0.0012,
+        "flutes": 36,
+        "segs": 96,
+        "roughSegs": 24
+      }
     },
     "pockets": {
       "x0": 0.115,
@@ -102,6 +149,7 @@
     "toZ": 1.335,
     "insetM": 0.014,
     "neckDropFrontM": 0.036,
+    "lidSinkM": 0.07,
     "crewRibWidthM": 0.014
   },
   "chain": {

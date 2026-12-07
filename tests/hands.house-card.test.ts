@@ -191,8 +191,8 @@ describe("the house card in the hand", () => {
       ]);
       const first = [...by];
       // The card let go there does not stay where the table lets no thing lie (over the ashtray and his stacks,
-      // the lead's B1396, 2): it goes to its home, and at its home the right hand is the nearer. The second carry
-      // is the other hand's all the same: the first hand takes his own glass and keeps it (the switch of hands
+      // the lead's B1396, 2): it goes to its home, and at its home the right hand is the nearer or the two are
+      // a tie (below). The second carry is the other hand's all the same: the first hand takes a thing of his own and keeps it (the switch of hands
       // leaves it in that hand), and a thing of his own goes to the hand the mouse is on when the nearer hand
       // holds a thing (the lead's B1286, 1).
       for (
@@ -201,8 +201,15 @@ describe("the house card in the hand", () => {
         i++
       )
         step(1);
-      const glass = "glass.You";
       const keeper = first[0];
+      // The thing of his own the first hand takes and keeps lies on that hand's side, so that the rule gives it to
+      // that hand (B1286, 1; the keys by B1275, 5): his glass at his right, his keys at his left. (With the card's
+      // home at x = 0.01 the right hand's grasp was the nearer and the first carry was the right hand's on either
+      // side; at x = 0, the table's 051005be, the two are a tie and the hand the mouse is on takes it.)
+      const own =
+        keeper === "right"
+          ? "glass.You"
+          : tablePort.all(world).find((s) => s.kind === "keys")!.id;
       if (mouse.active() !== keeper) {
         mouse.push(world.tick, { type: "key", code: switchCode, down: true });
         step(3);
@@ -210,11 +217,11 @@ describe("the house card in the hand", () => {
         step(18);
       }
       for (const seconds of [0.3, 0.15, 0.1]) {
-        to(tablePort.shape(world, glass)!.p, seconds);
+        to(tablePort.shape(world, own)!.p, seconds);
         step(12);
       }
       mouse.push(world.tick, { type: "down" });
-      for (let i = 0; i < 300 && world.hands[keeper].holds !== glass; i++)
+      for (let i = 0; i < 300 && world.hands[keeper].holds !== own; i++)
         step(1);
       step(40);
       mouse.push(world.tick, { type: "key", code: switchCode, down: true });
@@ -225,14 +232,14 @@ describe("the house card in the hand", () => {
       step(18);
       expect(
         world.hands[keeper].holds,
-        `${side}: the ${keeper} hand keeps his glass`,
-      ).toBe(glass);
+        `${side}: the ${keeper} hand keeps the thing of his own it took (${own})`,
+      ).toBe(own);
       // the second: taken where it lies, and back to where it lay
       carry([[0, feltY, 0.1], lay]);
       expect(
         world.hands[keeper].holds,
-        `${side}: the ${keeper} hand has his glass still`,
-      ).toBe(glass);
+        `${side}: the ${keeper} hand has it still (${own})`,
+      ).toBe(own);
       expect(
         dist(tablePort.shape(world, id)!.p, lay),
         `${side}: the card is back where it lay, metres`,

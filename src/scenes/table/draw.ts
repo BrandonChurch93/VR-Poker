@@ -20,6 +20,7 @@ import { rankingCardTexture } from "../../ui/words3d";
 import { forInstances, instancesOf, type Instances } from "../../core/instances";
 import { CARD_UV_OFFSET_ATTR, cardAtlasOffset, cardFaceAtlasTexture, forCardFaces } from "./card-atlas";
 import * as worldLights from "../../world/lights";
+import { hyp2, hyp3, hyp4 } from "./hyp";
 
 /**
  * The light's own number for the held-card fill (the lead's B1244, 3): `HELD_CARD_FILL_UNIFORM` of
@@ -95,7 +96,7 @@ export const cardInFront = (card: Pose, front: Pose, out: [number, number, numbe
   if (own(ux, uy, uz, 1) < CARD_FRONT_SHADE.leastAlike) return null;
   const rx = 1 - 2 * (fy * fy + fz * fz), ry = 2 * (fx * fy + fz * fw), rz = 2 * (fx * fz - fy * fw);
   const ax = own(rx, ry, rz, 0), az = own(rx, ry, rz, 2);
-  const long = Math.hypot(ax, az);
+  const long = hyp2(ax, az);
   if (!(long > 1e-6)) return null;
   out[0] = own(dx, dy, dz, 0);
   out[1] = own(dx, dy, dz, 2);
@@ -112,7 +113,7 @@ export const cardFrontShade = (x: number, z: number, front: readonly number[]): 
   const dx = x - (front[0] ?? 0), dz = z - (front[1] ?? 0);
   const ex = Math.abs(dx * ax + dz * az) - (c.halfWideM - c.cornerM);
   const ez = Math.abs(-dx * az + dz * ax) - (c.halfLongM - c.cornerM);
-  const out = Math.hypot(Math.max(ex, 0), Math.max(ez, 0)) + Math.min(Math.max(ex, ez), 0) - c.cornerM;
+  const out = hyp2(Math.max(ex, 0), Math.max(ez, 0)) + Math.min(Math.max(ex, ez), 0) - c.cornerM;
   const t = Math.min(1, Math.max(0, out / c.widthM));
   return 1 - c.depth * (1 - t * t * (3 - 2 * t));
 };
@@ -480,6 +481,44 @@ export const thinShadowCover = (kindName: string, tier: Stage["tier"]): number |
  * shadow no taller than the thing is thick. On the film tier each casts as before.
  */
 export const FLAT_ON_THE_TOP: ReadonlySet<string> = new Set(["tablefelt", "tablethe-line", "tablerailtape", "every card", "ranking_card"]);
+
+/**
+ * THE TAPE STANDS CLEAR OF THE RAIL (the lead's B1538, Dec 6, 2026: "the brown rail shows through the grey tape
+ * on the front-left rail as a seam 1 px wide"; "the tape stands clear of the rail so that no sample flips: lift
+ * it by the least height that ends the flip and say it in mm, or give its material a polygon offset").
+ *
+ * MEASURED on the two files (tests/table.audit.test.ts reads them the same way): in table.rough.glb the rail's
+ * faces stand over the tape's by up to 0.725 mm (2.5 % of the rail's face under the tape): a crossing of the
+ * two shapes, drawn the same in every one of 20 draws, not a tie in the depth. In table.film.glb the tape is
+ * 0.236 mm or more over the rail everywhere. So the tape is lifted, each corner along its own normal, when
+ * the file is loaded: by 1.0 mm on the rough file (0.5 mm leaves the rail over it by 0.217 mm, 0.8 mm leaves
+ * it 0.086 mm clear, 1.0 mm leaves it 0.285 mm clear, as much as the film file has) and by nothing on the film
+ * file. Not a polygon offset: an offset that hides 0.725 mm from the seat would draw the tape over what stands
+ * some 18 mm over it from 3 m, since a step of the depth is that much longer there.
+ */
+export const TAPE_LIFT_M: Readonly<Record<"rough" | "film", number>> = { rough: 0.001, film: 0 };
+/** The corners `positions` (x, y, z in turn), each moved `m` along its own normal: a new array. */
+export const liftedAlongNormals = (positions: ArrayLike<number>, normals: ArrayLike<number>, m: number): Float32Array => {
+  const out = new Float32Array(positions.length);
+  for (let i = 0; i < positions.length; i++) out[i] = positions[i]! + normals[i]! * m;
+  return out;
+};
+const liftTape = (g: THREE.BufferGeometry, m: number): void => {
+  const p = g.getAttribute("position");
+  const n = g.getAttribute("normal");
+  if (m === 0 || !p || !n) return;
+  const at = new Float32Array(p.count * 3);
+  const up = new Float32Array(p.count * 3);
+  for (let i = 0; i < p.count; i++) {
+    at[i * 3] = p.getX(i); at[i * 3 + 1] = p.getY(i); at[i * 3 + 2] = p.getZ(i);
+    up[i * 3] = n.getX(i); up[i * 3 + 1] = n.getY(i); up[i * 3 + 2] = n.getZ(i);
+  }
+  const lifted = liftedAlongNormals(at, up, m);
+  for (let i = 0; i < p.count; i++) p.setXYZ(i, lifted[i * 3]!, lifted[i * 3 + 1]!, lifted[i * 3 + 2]!);
+  p.needsUpdate = true;
+  g.computeBoundingBox();
+  g.computeBoundingSphere();
+};
 
 /** Whether a solid shape of the table is drawn into the lamp's shadow picture on a tier. */
 export const castsOnTier = (shape: string, tier: Stage["tier"]): boolean => tier === "film" || !FLAT_ON_THE_TOP.has(shape);
@@ -980,6 +1019,7 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
     ]);
     tableGltf.scene.traverse((obj) => {
       if (obj instanceof THREE.Mesh) {
+        if (obj.name === "tablerailtape") liftTape(obj.geometry, TAPE_LIFT_M[set]);
         ensureBounds(obj.geometry);
         obj.castShadow = tableShapeCasts(obj.name, obj.userData, tier);
         obj.receiveShadow = true;
@@ -1684,7 +1724,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       drawQuat[0] = 0; drawQuat[1] = 0; drawQuat[2] = 0; drawQuat[3] = 1;
       return drawQuat;
     }
-    const n = Math.hypot(q0, q1, q2, q3);
+    const n = hyp4(q0, q1, q2, q3);
     if (!Number.isFinite(n) || n < 1e-12) {
       drawQuat[0] = 0; drawQuat[1] = 0; drawQuat[2] = 0; drawQuat[3] = 1;
       return drawQuat;
@@ -1871,7 +1911,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       const glass = list.find((t) => t && t.id === `glass.${name}`);
       const state = world.men?.[name];
       if (!man || !glass || !state || !frame || !Number.isFinite(frame.tick)) return;
-      if (state.action !== "sip" && !(state.cut === true && state.cutOf?.action === "sip")) return;
+      if (state.action !== "sip" && !(state.cut === true && state.cutOf?.action === "sip") && state.homing?.action !== "sip") return;
       if (glass.where !== "table" || glass.data.on !== "felt" || tiltOf(glass) >= 0.25) return;
       const now = nowOf(man);
       const row = rowOf(now, man.clips.get(now.name)?.steps);
@@ -2014,7 +2054,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       const lean = Math.cos(tilt);
       const topY = pos[1] + lean * kind.size[1] * (liquid.fill - 0.5);
       const bottomY = pos[1] - (kind.size[1] / 2) * Math.abs(lean) - (kind.size[0] / 2) * Math.sin(tilt) + baseLift;
-      const maxTall = Math.hypot(kind.size[0], kind.size[1]);
+      const maxTall = hyp2(kind.size[0], kind.size[1]);
       const tall = Math.max(0.001, Math.min(fitted ? fitted.most : maxTall, topY - bottomY));
       liquidPos[0] = pos[0];
       liquidPos[1] = bottomY + tall / 2;
@@ -2025,7 +2065,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       // The bottle is not round: its whiskey is turned about the upright as the bottle is. A glass's stays unturned.
       let turned: readonly number[] = UPRIGHT;
       if (fitted && fitted.shape < 0) {
-        const about = Math.hypot(quat[1], quat[3]);
+        const about = hyp2(quat[1], quat[3]);
         if (about > 1e-6) turned = [0, quat[1] / about, 0, quat[3] / about];
       }
       const row = liquidInstances.put(liquidPos, turned, liquidScale);
@@ -2043,7 +2083,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
         for (let j = 0; j < heldCardsN; j++) {
           const other = heldCards[j]!;
           if (j === i || other.code !== card.code) continue;
-          const apart = Math.hypot(other.p[0] - card.p[0], other.p[1] - card.p[1], other.p[2] - card.p[2]);
+          const apart = hyp3(other.p[0] - card.p[0], other.p[1] - card.p[1], other.p[2] - card.p[2]);
           if (apart >= nearest || !cardInFront(card, other, cardFrontTry)) continue;
           nearest = apart;
           card.front[0] = cardFrontTry[0]; card.front[1] = cardFrontTry[1]; card.front[2] = cardFrontTry[2]; card.front[3] = cardFrontTry[3];

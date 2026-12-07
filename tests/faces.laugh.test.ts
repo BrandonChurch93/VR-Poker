@@ -143,7 +143,7 @@ describe("body laugh on the face (B534 / B538)", () => {
       }
       peakJaw[man] = p2.shapes.jawOpen!;
     }
-    // B1493 (4): Vince's jaw stays smaller than Sal/Donnie (peak jawOpen cut 0.36 -> 0.25 to match F2 chin drop within 15%)
+    // B1493 (4) / B2266 (1): Vince's jaw stays smaller than Sal and Donnie (peak jawOpen cut 0.36 -> 0.25 to match F2 chin drop within 15%)
     expect(peakJaw.Vince).toBeLessThan(peakJaw.Sal);
     expect(peakJaw.Vince).toBeLessThan(peakJaw.Donnie);
     expect(peakJaw.Vince).toBeGreaterThanOrEqual(0.17);

@@ -8,12 +8,12 @@ import type { Random, StreamState } from "../../core/random";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Quat, Vec3, World } from "../../core/world";
 import { bareSpotNear } from "../bare";
 import { gripFor } from "../grips";
-import { add, clamp01, cross, dist, lerp, lerp3, norm, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
+import { add, clamp01, cross, dist, dot, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, pressPose, pullPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
 import type { TablePort, ThingShape } from "../port";
 import { BOUND, REACH, leanFor, rideShare } from "../reach";
-import { jointsOf, qFacing } from "../skeleton";
-import { shoulderOf } from "../sleeve";
+import { HAND, handPoints, jointsOf, qFacing } from "../skeleton";
+import { elbowFor, shoulderOf } from "../sleeve";
 
 /** One line of a script. Places on the table are [x, z] in room metres. */
 export type ScriptStep =
@@ -21,7 +21,7 @@ export type ScriptStep =
   /** Reach for a thing and take it. */
   | { do: "take"; hand: HandSide; thing: string }
   /** Carry what the hand holds to a place on the felt and lay it down; `face` "up" turns the palm up first. */
-  | { do: "put"; hand: HandSide; at: [number, number]; face?: "down" | "up" }
+  | { do: "put"; hand: HandSide; at: [number, number]; face?: "down" | "up"; on?: string }
   /** Throw what the hand holds toward a place on the felt. */
   | { do: "toss"; hand: HandSide; toward: [number, number] }
   /** Let go at once, wherever the hand is (a fumble). */
@@ -49,6 +49,10 @@ interface Phase {
   ease?: "both" | "in" | "out" | "even";
   /** Set when the phase begins. */
   holds?: string | null;
+  /** Set when the phase begins, for that one tick: the place [x, z] the hand names for the thing it lets go (HandInput.sentTo; the lead's B1909). */
+  names?: [number, number];
+  /** Set when the phase begins: the fingers the phase's way starts from (letGo: as the grip had them). */
+  fingers?: { pinch: number; curl: FiveFingers };
   gaze?: Vec3;
 }
 interface HandNow extends HandPose {
@@ -67,6 +71,12 @@ interface State {
   stream: StreamState;
   /** How far the head has leaned from its place over the seat, after the shoulder of the hand that reaches (../reach.ts). Kept only on that flag. */
   lean?: Vec3;
+  /**
+   * A hand that was turned to keep off a standing thing (keptOff): where it ended (`at`) and where it would have
+   * ended not turned (`was`). The next reach from `at` takes the time of the way from `was`, so that no line of the
+   * night starts on another tick for the turn.
+   */
+  turned?: Partial<Record<HandSide, { at: Vec3; was: Vec3 }>>;
 }
 export interface ScriptedHands extends InputSource {
   /** Adds lines to the end of the script. */
@@ -92,6 +102,8 @@ const easeOf = (kind: Phase["ease"], u: number) => (kind === "even" ? u : kind =
 /** The last stroke of a put past the reach's bound (ruling B1319, 2 c and d; ./mouse.ts, STROKE): ticks at one speed, and the fastest it is made. */
 const STROKE_TICKS = 4;
 const STROKE_MOST = 4.5;
+/** The last stroke's one speed on a table whose let-go takes a named place (the lead's B1908, 2), metres a second: the same as the mouse's (mouse.ts, STROKE.setSpeed). */
+const STROKE_SET = 2.0;
 
 export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random, script: readonly ScriptStep[] = [], options: ScriptedOptions = {}): ScriptedHands => {
   const stream = random.stream("hands.motion");
@@ -106,7 +118,8 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
 
   /** A reach from where the hand is to a pose: its time by hands.motion, an arc, a bow of its own. */
   const reach = (hand: HandSide, from: Vec3, to: HandPose, more: Partial<Phase> = {}): Phase => {
-    const d = dist(from, to.p);
+    const t = s.turned?.[hand];
+    const d = dist(t && dist(from, t.at) < 1e-6 ? t.was : from, to.p);
     const [lo, hi] = c.hands.motion.reachSecondsPerMetre;
     const side = norm(cross(sub(to.p, from), [0, 1, 0]));
     return { hand, to, ticks: Math.max(ticks(0.28), ticks(d * stream.range(lo, hi))), lift: 0.02 + d * stream.range(0.1, 0.18), bow: scale(side, d * stream.range(-0.08, 0.08)), ease: "both", ...more };
@@ -123,7 +136,11 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
       case "take": {
         const shape = port.shape(world, step.thing);
         if (!shape) return skip(step);
-        return take(step.hand, shape, graspPose(step.hand, c, shape));
+        const pose = graspPose(step.hand, c, shape);
+        const phases = take(step.hand, shape, pose, undefined, takenOff(world, step.hand, shape, pose));
+        // (phases[1] is the reach to the grip: see overWhatStands)
+        if (phases[1]) phases[1] = overWhatStands(world, step.hand, phases[1], shape.id);
+        return phases;
       }
       case "pull": {
         const card = port.playerCards(world).find((k) => k.place === step.card);
@@ -174,7 +191,12 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
         const shape = heldShape(world, step.hand);
         if (!shape) return skip(step);
         const up = step.face === "up";
-        const at: Vec3 = [step.at[0], feltY + shape.halfHeight + (up ? 0.03 : 0.002), step.at[1]];
+        // LAID ON THE THING `on` WHERE IT STANDS (the lead's B1747, 3: "the second and later stacks are laid on the
+        // pile where it stands, not at the asked place"): read when the put begins, the asked place when that
+        // thing is not on the table.
+        const base = step.on ? port.shape(world, step.on) : null;
+        const over = base && base.where === "table" ? [base.p[0], base.p[2]] : step.at;
+        const at: Vec3 = [over[0]!, feltY + shape.halfHeight + (up ? 0.03 : 0.002), over[1]!];
         const pose = carryPose(step.hand, c, shape, at, up ? "up" : "down");
         const sent = strokeTo(world, step.hand, shape, at, up ? "up" : "down", pose);
         if (sent && "near" in sent) return [eyesFirst(step.hand, at), reach(step.hand, s[step.hand].p, sent.near), pause(step.hand, stream.range(0.04, 0.1)), ...letGo(step.hand, sent.near)];
@@ -184,10 +206,21 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
             reach(step.hand, s[step.hand].p, sent.wait),
             pause(step.hand, stream.range(0.04, 0.1)),
             { hand: step.hand, ticks: STROKE_TICKS, to: sent.let, ease: "even" },
-            { hand: step.hand, ticks: 1, to: sent.gone, ease: "even", holds: null },
+            { hand: step.hand, ticks: 1, to: sent.gone, ease: "even", holds: null, ...(port.letGoTakesPlace === true ? { names: [at[0], at[2]] as [number, number] } : {}) },
             ...letGo(step.hand, sent.gone),
           ];
-        return [eyesFirst(step.hand, at), reach(step.hand, s[step.hand].p, pose), pause(step.hand, stream.range(0.04, 0.1)), ...letGo(step.hand, pose)];
+        // A STACK LAID ON A PILE IS LAID AT THE PILE'S TOP. MEASURED before this, hand.whole, seed 5, on a merge with
+        // the table's 2380c62a: the third stack of the pile he gathers at (-0.090, 0.340) was let go with the hand
+        // at the height of a stack laid on the felt, 12 mm into the two under it, lay at (-0.090, 0.755, 0.340) on
+        // tick 6412 and was at (-0.113, 0.755, 0.349) five ticks later, 24.6 mm off, the hand not having moved; the
+        // hand that came for it then stood with a finger's end 9.4 mm inside his roll's outline. The reach keeps
+        // the time of the way to the pose on the felt (layDown), so no line of the night moves for it.
+        const top = shape.kind === "stack" ? Math.max(feltY, ...port.all(world).filter((o) => o.kind === "stack" && o.where === "table" && o.id !== shape.id && Math.hypot(o.p[0] - at[0], o.p[2] - at[2]) < o.radius).map((o) => o.p[1] + o.halfHeight)) : feltY;
+        if (top > feltY + 1e-6) {
+          const on: Vec3 = [at[0], at[1] + top - feltY, at[2]];
+          return layDown(world, step.hand, shape, on, carryPose(step.hand, c, shape, on, up ? "up" : "down"), pose);
+        }
+        return layDown(world, step.hand, shape, at, pose);
       }
       case "toss": {
         const shape = heldShape(world, step.hand);
@@ -247,7 +280,7 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
       }
       case "rest": {
         const pose = restPose(step.hand, c);
-        return [reach(step.hand, s[step.hand].p, pose, { gaze: [0, feltY, 0] })];
+        return [overWhatStands(world, step.hand, reach(step.hand, s[step.hand].p, pose, { gaze: [0, feltY, 0] }))];
       }
       case "watch": {
         const pose = step.up ? watchPose(c, headAt) : restPose("left", c);
@@ -274,15 +307,17 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
     skipped.push(`${s.tick}: ${JSON.stringify(step)}`);
     return [];
   };
-  const take = (hand: HandSide, shape: ThingShape, pose: HandPose, from?: Vec3): Phase[] => {
+  /** A take. `turned`: the pose takenOff turned the grasp to; the reach keeps the time and the arc of the way to the pose not turned. */
+  const take = (hand: HandSide, shape: ThingShape, asked: HandPose, from?: Vec3, turned?: HandPose): Phase[] => {
+    const pose = turned ?? asked;
     const over: HandPose | null = from ? { ...pose, p: add(pose.p, from) } : null;
     const grip = gripFor(hand, shape);
     const closed = closedFor(grip);
     const settle = stream.range(0.004, 0.008);
     const up: Vec3 = [0, 1, 0];
-    return [
+    const out: Phase[] = [
       eyesFirst(hand, shape.p),
-      ...(over ? [reach(hand, s[hand].p, over), reach(hand, over.p, pose, { lift: 0.002, bow: [0, 0, 0] })] : [reach(hand, s[hand].p, pose)]),
+      ...(over ? [reach(hand, s[hand].p, over), reach(hand, over.p, pose, { lift: 0.002, bow: [0, 0, 0] })] : [{ ...reach(hand, s[hand].p, asked), to: pose }]),
       pause(hand, stream.range(c.hands.motion.holdBeforeGrabSeconds[0], c.hands.motion.holdBeforeGrabSeconds[1])),
       { hand, ticks: ticks(0.1), to: { ...pose, ...closed }, holds: shape.id, ease: "both" },
       pause(hand, c.hands.checks.blendInSeconds * (shape.flat ? 2 : 1)),
@@ -291,6 +326,8 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
       { hand, ticks: ticks(stream.range(0.1, 0.14)), to: { ...pose, ...closed, p: add(pose.p, scale(up, 0.012)) }, ease: "both" },
       ...(over ? [reach(hand, pose.p, { ...over, ...closed }, { lift: 0.002, bow: [0, 0, 0] })] : []),
     ];
+    if (pose !== asked && !over) s.turned = { ...s.turned, [hand]: { at: add(pose.p, scale(up, 0.012)), was: add(asked.p, scale(up, 0.012)) } };
+    return out;
   };
   /**
    * A PUT PAST THE REACH'S BOUND (ruling B1319, 2 c, d and 4; on the bound's flag, ../reach.ts BOUND). The hand never
@@ -304,7 +341,12 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
    * from the stream.
    */
   const strokeTo = (world: Readonly<World>, hand: HandSide, shape: ThingShape, at: Vec3, palm: "down" | "up", pose: HandPose): { wait: HandPose; let: HandPose; gone: HandPose } | { near: HandPose } | null => {
-    if (!BOUND.on || REACH.on || !port.restOf) return null;
+    // ON A TABLE WHOSE LET-GO TAKES A NAMED PLACE (the lead's B1908, 2; port.letGoTakesPlace) the stroke is made at
+    // STROKE_SET and asks the table's play nothing: the place is named on the tick of the let-go (the phase's
+    // `names`), and the table brings the thing there. The fan, which is not one thing of the table's, is laid at
+    // the bound's edge as before.
+    const takes = port.letGoTakesPlace === true;
+    if (!BOUND.on || REACH.on || (!port.restOf && !takes)) return null;
     if (shape.kind !== "stack" && shape.kind !== "card" && shape.kind !== "fan" && shape.kind !== "keys") return null;
     const S = shoulderOf(hand, c);
     const R = BOUND.reachM + BOUND.leanMostM - 2e-6;
@@ -324,6 +366,7 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
       return r ? z - r[2] : null;
     };
     const speedFor = (z: number): number | null => {
+      if (takes) return shape.kind === "fan" ? null : STROKE_SET;
       const D = z - at[2];
       const most = restBy(z, STROKE_MOST);
       if (most === null) return null;
@@ -364,12 +407,190 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
     }
     return near;
   };
-  const letGo = (hand: HandSide, pose: HandPose): Phase[] => [
-    { hand, ticks: ticks(0.1), to: { ...pose, pinch: 0, curl: CURLS.open }, holds: null, ease: "both" },
-    { hand, ticks: ticks(stream.range(0.16, 0.24)), to: { ...pose, pinch: 0, curl: CURLS.open, p: add(pose.p, [0, 0.035, 0.03]) }, ease: "both", lift: 0.006 },
-  ];
+  /**
+   * AN EMPTY HAND KEEPS OFF WHAT STANDS (the lead's B1658, 4 a: "an empty hand on its way to rest or to a grip keeps
+   * its solid 10 mm clear of every standing thing it does not reach for, or waits above it"). MEASURED before this,
+   * hand.whole, tests/hands.keepoff.test.ts: the left hand laying a discard at (-0.07, 0.085) stood with its wrist
+   * 27.5 mm from the ashtray's middle and 2.2 mm under its top (seeds 1987, 2, 5, 9), and moved the ashtray 21.6 mm
+   * in the night of seed 2 and 129.8 mm in that of seed 5; laying a stack by his piles on seed 5 it stood 31.5 mm from
+   * his roll's middle, 24.2 mm under its top. The hand comes at a place from its shoulder (poses.ts, reachTurn), and
+   * a thing that stands on that line stands under the wrist.
+   *
+   * So the pose a thing is laid down with is turned about the thing's own place, the least of KEEP_OFF_TURNS_DEG to
+   * either side at which the open hand's solid (the hands' own balls, system.ts: wrist, palm, finger ends,
+   * knuckles, the watch's two) is KEEP_OFF_M clear of every thing on the table that is not flat: where it lets
+   * go, where it has risen and where letGo takes it after; with the wrist bent no more than KEEP_OFF_BEND_DEG off
+   * the forearm as the arm is solved, and no farther from the shoulder than the pose it had. Where no turn alone
+   * does, the wrist is raised about the thing's place as well (the least of KEEP_OFF_TIPS_DEG, and with it the
+   * least turn; no more than KEEP_OFF_FARTHER_M farther from the shoulder): MEASURED with the turn alone, the first
+   * discard's hand at (-0.07, 0.085) stood with its wrist 27.5 mm from the ashtray's middle on 22 to 25 ticks of
+   * a night, no turn clearing it. Where neither does, the pose stays. The thing lies turned as the hand is.
+   * NOT MENDED HERE: a place that is itself inside a standing thing's outline. MEASURED, seeds 5 and 9: the
+   * player's script gathers his stacks at (-0.1, 0.235) (player-script.ts, gather), 62 to 69 mm from the middle
+   * of the ashtray, whose radius is 69 mm: the stack is laid on the ashtray's rim and no pose is clear there.
+   */
+  const KEEP_OFF_M = 0.01;
+  const KEEP_OFF_TURNS_DEG = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60];
+  const KEEP_OFF_BEND_DEG = 60;
+  const KEEP_OFF_TIPS_DEG = [0, 5, 10, 15, 20, 25, 30];
+  /** A pose with its wrist raised may stand this much farther from the shoulder than the pose it had, metres. */
+  const KEEP_OFF_FARTHER_M = 0.02;
+  /** The share of letGo's way back that is the rise alone: the hand comes away upward before it travels (the lead's B1692, 3). */
+  const LET_GO_UP_SHARE = 0.55;
+  const LET_GO_RISE: Vec3 = [0, 0.035, 0.03];
+  const solidClear = (world: Readonly<World>, hand: HandSide, pose: Pose, but: string, pinch = 0, curl: FiveFingers = CURLS.open): number => {
+    const points = handPoints(hand, pose, pinch, curl);
+    const balls: { c: Vec3; r: number }[] = [
+      { c: pose.p, r: HAND.wristRadius },
+      { c: add(pose.p, rot(pose.q, HAND.palmCollider)), r: HAND.palmRadius },
+      ...points.tips.map((c) => ({ c, r: HAND.tipRadius })),
+      ...points.knuckles.map((c) => ({ c, r: HAND.knuckleRadius })),
+      ...(hand === "left" ? HAND.watchColliders.map((w) => ({ c: add(pose.p, rot(pose.q, w.at)), r: w.r })) : []),
+    ];
+    let clear = Infinity;
+    for (const o of port.all(world)) {
+      if (o.flat || o.where !== "table" || o.id === but) continue;
+      const top = o.p[1] + o.halfHeight;
+      for (const b of balls) {
+        const across = Math.max(0, Math.hypot(b.c[0] - o.p[0], b.c[2] - o.p[2]) - o.radius);
+        clear = Math.min(clear, Math.hypot(across, Math.max(0, b.c[1] - top)) - b.r);
+      }
+    }
+    return clear;
+  };
+  const keptOff = (world: Readonly<World>, hand: HandSide, shape: ThingShape, at: Vec3, pose: HandPose): HandPose => {
+    // (the hand lets go closed and opens over LET_GO's first ticks: MEASURED with the open hand alone read, seeds 5
+    // and 9, the left hand that had laid a stack at his bet's place stood, on the two ticks after the let-go, with
+    // the end of finger 4 half curled 2.0 mm from the ashtray, the wrist 43.6 mm over its top)
+    // First a pose clear closed, half open and open; where there is none, of the poses clear open the one that is
+    // clearest closed and half open.
+    const half = (to: HandPose): FiveFingers => to.curl.map((k, i) => (k + CURLS.open[i]!) / 2) as unknown as FiveFingers;
+    const open = (to: HandPose): boolean =>
+      solidClear(world, hand, to, shape.id) >= KEEP_OFF_M + 0.001 &&
+      solidClear(world, hand, { p: add(to.p, [0, LET_GO_RISE[1], 0]), q: to.q }, shape.id) >= KEEP_OFF_M + 0.001 &&
+      solidClear(world, hand, { p: add(to.p, LET_GO_RISE), q: to.q }, shape.id) >= KEEP_OFF_M + 0.001;
+    const closing = (to: HandPose): number => Math.min(solidClear(world, hand, to, shape.id, to.pinch, to.curl), solidClear(world, hand, to, shape.id, to.pinch / 2, half(to)));
+    let best: HandPose | null = null;
+    let bestClear = -Infinity;
+    if (open(pose)) {
+      bestClear = closing(pose);
+      if (bestClear >= KEEP_OFF_M + 0.001) return pose;
+      best = pose;
+    }
+    const inHand = gripFor(hand, shape).thingInHand.p;
+    const S = shoulderOf(hand, c);
+    const bend = (to: HandPose): number => (Math.acos(Math.max(-1, Math.min(1, dot(rot(to.q, [0, 0, 1]), norm(sub(elbowFor(hand, { p: to.p, q: to.q }).elbow, to.p)))))) * 180) / Math.PI;
+    // the wrist raised about the thing's place (KEEP_OFF_TIPS_DEG), then turned about it: the least tip first, and
+    // with it the least turn
+    for (const tip of KEEP_OFF_TIPS_DEG)
+      for (const deg of tip === 0 ? KEEP_OFF_TURNS_DEG : [0, ...KEEP_OFF_TURNS_DEG])
+        for (const way of deg === 0 ? [1] : [1, -1]) {
+          const turned = qMul(qAxis([0, 1, 0], (way * deg * Math.PI) / 180), pose.q);
+          const out = sub(wristFor(turned, inHand, at), at);
+          const flat = Math.hypot(out[0], out[2]);
+          const across: Vec3 = flat > 1e-6 ? [out[2] / flat, 0, -out[0] / flat] : [1, 0, 0];
+          const q = tidyQ(tip === 0 ? turned : qMul(qAxis(across, (-tip * Math.PI) / 180), turned));
+          const to: HandPose = { ...pose, q, p: tidy3(wristFor(q, inHand, at)) };
+          if (!(dist(to.p, S) <= dist(pose.p, S) + (tip === 0 ? 1e-6 : KEEP_OFF_FARTHER_M) && bend(to) <= KEEP_OFF_BEND_DEG && open(to))) continue;
+          const clear = closing(to);
+          if (clear >= KEEP_OFF_M + 0.001) return to;
+          if (clear > bestClear + 1e-9) {
+            bestClear = clear;
+            best = to;
+          }
+        }
+    return best ?? pose;
+  };
+  /**
+   * THE HAND THAT COMES FOR A STACK KEEPS OFF WHAT STANDS BESIDE IT (the lead's B1658, 4 a: "an empty hand on its
+   * way ... to a grip keeps its solid 10 mm clear of every standing thing it does not reach for"). MEASURED before
+   * this, hand.whole, seed 5, tests/hands.keepoff.test.ts: the left hand that came for a stack of the gathered
+   * pile at (-0.090, 0.340) stood with its wrist at (-0.157, 0.447) and the end of its finger 3 inside his roll's
+   * outline at (-0.172, 0.292), 9.4 mm inside it at the nearest, on 57 ticks of the night. A stack is round: the
+   * grasp is turned about the stack's own middle, the least of KEEP_OFF_TURNS_DEG to either side at which the
+   * open hand's solid is KEEP_OFF_M clear of every other thing that stands, with the wrist bent no more than
+   * KEEP_OFF_BEND_DEG and no more than KEEP_OFF_FARTHER_M farther from the shoulder. Where no turn does, the
+   * grasp stays. No draw from the stream.
+   */
+  const takenOff = (world: Readonly<World>, hand: HandSide, shape: ThingShape, pose: HandPose): HandPose => {
+    if (shape.kind !== "stack" || shape.where !== "table") return pose;
+    const ok = (to: HandPose): boolean => solidClear(world, hand, to, shape.id) >= KEEP_OFF_M + 0.001;
+    if (ok(pose)) return pose;
+    const S = shoulderOf(hand, c);
+    const bend = (to: HandPose): number => (Math.acos(Math.max(-1, Math.min(1, dot(rot(to.q, [0, 0, 1]), norm(sub(elbowFor(hand, { p: to.p, q: to.q }).elbow, to.p)))))) * 180) / Math.PI;
+    for (const deg of KEEP_OFF_TURNS_DEG)
+      for (const way of [1, -1]) {
+        const turn = qAxis([0, 1, 0], (way * deg * Math.PI) / 180);
+        const to: HandPose = { ...pose, q: tidyQ(qMul(turn, pose.q)), p: tidy3(add(shape.p, rot(turn, sub(pose.p, shape.p)))) };
+        if (dist(to.p, S) <= dist(pose.p, S) + KEEP_OFF_FARTHER_M && bend(to) <= KEEP_OFF_BEND_DEG && ok(to)) return to;
+      }
+    return pose;
+  };
+  /** A thing laid down with a pose that keptOff may have turned: the reach keeps the time and the arc of the way to the pose not turned (`timed`: to the pose on the felt, for a stack laid on a pile). */
+  const layDown = (world: Readonly<World>, hand: HandSide, shape: ThingShape, at: Vec3, pose: HandPose, timed: HandPose = pose): Phase[] => {
+    const eyes = eyesFirst(hand, at);
+    const way = reach(hand, s[hand].p, timed);
+    const wait = pause(hand, stream.range(0.04, 0.1));
+    const to = keptOff(world, hand, shape, at, pose);
+    const gone = letGo(hand, to, shape);
+    if (to !== timed) s.turned = { ...s.turned, [hand]: { at: tidy3(add(to.p, LET_GO_RISE)), was: add(timed.p, LET_GO_RISE) } };
+    return [eyes, { ...way, to }, wait, ...gone];
+  };
+  // THE EMPTY HAND'S WAY TO REST OR TO A GRIP GOES OVER WHAT STANDS (the lead's B1658, 4: "an empty hand on its way to rest or
+  // to a grip keeps its solid 10 mm clear of every standing thing it does not reach for, or waits above it").
+  // MEASURED before this, hand.whole seed 5, tick 6593: the left hand on its way from a stack laid at his bet's
+  // pile to the next stack of his piles (a take of stack.You.9) passed his roll (roll.You.0 at (-0.172, 0.292)) with the end of its thumb 8.8 mm from it, the wrist
+  // 31.2 mm over its top, on one tick (15.8 and 13.8 mm on the ticks beside it). The way is read ahead tick by tick
+  // as the phase will be played (the same ease, arc, bow and fingers): where the solid comes nearer than
+  // KEEP_OFF_M + REST_OVER_MORE_M to a standing thing, the arc is raised by the least of REST_OVER_LIFTS_M that
+  // clears it (`but`: the thing reached for). The way's ticks, its bow and its end are kept, and no number is drawn.
+  const REST_OVER_LIFTS_M = [0.01, 0.02, 0.03, 0.045, 0.06, 0.08];
+  /** The solid hand follows the asked one a little behind (system.ts): the way read ahead is kept this much clearer, metres. */
+  const REST_OVER_MORE_M = 0.004;
+  const overWhatStands = (world: Readonly<World>, hand: HandSide, ph: Phase, but = ""): Phase => {
+    const to = ph.to;
+    if (!to || s[hand].holds !== null) return ph;
+    const from = s[hand];
+    const least = (lift: number): number => {
+      let clear = Infinity;
+      for (let i = 1; i <= ph.ticks; i++) {
+        const u = clamp01(i / ph.ticks);
+        const e = easeOf(ph.ease, u);
+        const arc = Math.sin(Math.PI * e);
+        const f = easeBoth(clamp01(u * 1.5));
+        const at: Pose = { p: add(lerp3(from.p, to.p, e), add([0, lift * arc, 0], scale(ph.bow ?? [0, 0, 0], arc))), q: qSlerp(from.q, to.q, e) };
+        clear = Math.min(clear, solidClear(world, hand, at, but, lerp(from.pinch, to.pinch, f), from.curl.map((v, k) => lerp(v, to.curl[k]!, f)) as unknown as FiveFingers));
+      }
+      return clear;
+    };
+    const lift = ph.lift ?? 0;
+    if (least(lift) >= KEEP_OFF_M + REST_OVER_MORE_M) return ph;
+    for (const more of REST_OVER_LIFTS_M) if (least(lift + more) >= KEEP_OFF_M + REST_OVER_MORE_M) return { ...ph, lift: lift + more };
+    return ph;
+  };
+  // UP FIRST, THEN BACK (the lead's B1692, 3, Dec 6, 2026: "the put comes away upward before it travels"). MEASURED
+  // before this: the hand that had let go rose 0.035 m and went back 0.03 m in one line, both at once. The line's
+  // own ticks are kept, shared between the rise and the way back, so no tick of the night moves.
+  // THE FINGERS OPEN FROM WHERE THE GRIP HAD THEM (`held`, a thing laid down). While a thing is held the hand shows
+  // the grip's own fingers (system.ts), whatever the source sends closed; let go, it shows the source's. MEASURED
+  // before this, hand.whole seeds 1987, 2, 5 and 9, the first discard's put: the left hand held the card with the
+  // last three fingers at 0.30, stood at 0.82 on the one tick it let go, then 0.50 and 0.18: closed on nothing for
+  // one tick, the end of finger 2 9.8 mm from the ashtray on that tick (tests/hands.keepoff.test.ts, bar 10 mm).
+  const letGo = (hand: HandSide, pose: HandPose, held?: ThingShape): Phase[] => {
+    const whole = ticks(stream.range(0.16, 0.24));
+    const up = Math.max(1, Math.min(whole - 1, Math.round(whole * LET_GO_UP_SHARE)));
+    const grip = held && held.kind !== "fan" ? gripFor(hand, held) : null;
+    return [
+      { hand, ticks: ticks(0.1), to: { ...pose, pinch: 0, curl: CURLS.open }, holds: null, ease: "both", ...(grip ? { fingers: { pinch: grip.pinch, curl: grip.curl } } : {}) },
+      { hand, ticks: up, to: { ...pose, pinch: 0, curl: CURLS.open, p: add(pose.p, [0, LET_GO_RISE[1], 0]) }, ease: "both", lift: 0.006 },
+      { hand, ticks: whole - up, to: { ...pose, pinch: 0, curl: CURLS.open, p: add(pose.p, LET_GO_RISE) }, ease: "both", lift: 0.006 },
+    ];
+  };
 
+  /** The place a hand names for the thing it lets go THIS tick (a phase's `names`); null on every other tick. Not in the saved state: it is one tick's. */
+  let named: { hand: HandSide; at: [number, number] } | null = null;
   const stepOnce = (world: Readonly<World>) => {
+    named = null;
     stream.load(s.stream);
     while (s.phases.length === 0 && s.step < steps.length) {
       s.phases = expand(steps[s.step++], world);
@@ -380,8 +601,13 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
     if (ph) {
       const h = s[ph.hand];
       if (s.phaseTick === 0) {
+        if (ph.fingers) {
+          h.pinch = ph.fingers.pinch;
+          h.curl = ph.fingers.curl;
+        }
         s.from = { p: h.p, q: h.q, pinch: h.pinch, curl: h.curl };
         if (ph.holds !== undefined) h.holds = ph.holds;
+        if (ph.names) named = { hand: ph.hand, at: ph.names };
         if (ph.gaze) s.gazeTo = ph.gaze;
       }
       s.phaseTick++;
@@ -434,6 +660,7 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
     const wrist: Pose = { p: wristNow(side), q: h.q };
     const out: HandInput = { tracked: true, wrist, pinch: h.pinch, curl: h.curl, joints: jointsOf(side, wrist, h.pinch, h.curl) };
     if (!options.fingersOnly) out.holds = h.holds;
+    if (named && named.hand === side) out.sentTo = [named.at[0], named.at[1]];
     return out;
   };
   const headTurn = (): Quat => qFacing(norm(sub(s.gaze, headNow())), [0, -1, 0.0001]);

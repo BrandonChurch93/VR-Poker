@@ -6,9 +6,19 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { Tier } from "../core/config";
 import type { ManName } from "../game/events";
 import { roughHeadCastsNone } from "./headcast";
+import { applyStrandTile } from "./strand-tile";
 import { HEAD_NUMBERS_STATED } from "./live";
 import { OWN_THING, PARTS, headNumbersOf, rideMOf, rideOf } from "./names";
 import type { Face, HeadNumbers } from "./types";
+import headsOwn from "./heads.own.json";
+
+/** A head's numbers that its file does not carry (heads.own.json): each ball's own angle with no look laid. Undefined for a man with no entry. */
+export const eyeOwnDegreesOf = (man: ManName, set: "film" | "rough"): HeadNumbers["eyeOwnDegrees"] => {
+  const entry = (headsOwn as unknown as Record<string, Record<string, { eyeOwnDegrees?: HeadNumbers["eyeOwnDegrees"] }> | undefined>)[man]?.[set]?.eyeOwnDegrees;
+  if (!entry) return undefined;
+  const ok = (t: { yaw: number; pitch: number } | undefined) => !!t && Number.isFinite(t.yaw) && Number.isFinite(t.pitch);
+  return ok(entry.left) && ok(entry.right) ? { left: { yaw: entry.left.yaw, pitch: entry.left.pitch }, right: { yaw: entry.right.yaw, pitch: entry.right.pitch } } : undefined;
+};
 
 export interface Head {
   man: ManName;
@@ -56,13 +66,20 @@ export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D
     skins.push({ mesh, at: mesh.morphTargetDictionary });
     for (const name of Object.keys(mesh.morphTargetDictionary)) if (!names.includes(name)) names.push(name);
   });
+  // Donnie's rough hair strand tile (kind T15s8, B2200 (3)): wired only onto meshes carrying `_flow`.
+  applyStrandTile(root);
   const headNode = root.getObjectByName(PARTS.head);
   if (!headNode) throw new Error(`faces: the head file of ${man} holds no node named ${PARTS.head}`);
   if (skins.length === 0) throw new Error(`faces: the head file of ${man} carries no named shapes`);
   const left = root.getObjectByName(PARTS.eyeLeft) ?? null;
   const right = root.getObjectByName(PARTS.eyeRight) ?? null;
   if (!left || !right) console.warn(`faces: the head file of ${man} has no ${PARTS.eyeLeft} or ${PARTS.eyeRight}: the eyes will not turn`);
+  const eyeRest = {
+    left: left ? left.quaternion.clone() : new THREE.Quaternion(),
+    right: right ? right.quaternion.clone() : new THREE.Quaternion(),
+  };
   const own = headNumbersOf(headNode.userData);
+  const eyeOwn = eyeOwnDegreesOf(man, set);
   // The own thing, by the name of its node. Its ride comes from the file (`extras.rideM` of that node) or not at all.
   const thing = OWN_THING[man] ? root.getObjectByName(OWN_THING[man]!) ?? null : null;
   return {
@@ -73,8 +90,8 @@ export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D
     names,
     missing: [],
     eyes: { left, right },
-    eyeRest: { left: left ? left.quaternion.clone() : new THREE.Quaternion(), right: right ? right.quaternion.clone() : new THREE.Quaternion() },
-    numbers: own ?? HEAD_NUMBERS_STATED,
+    eyeRest,
+    numbers: eyeOwn ? { ...(own ?? HEAD_NUMBERS_STATED), eyeOwnDegrees: eyeOwn } : own ?? HEAD_NUMBERS_STATED,
     numbersFrom: own ? "file" : "stated",
     own: thing ? { node: thing, rest: [thing.position.x, thing.position.y, thing.position.z], rideM: rideMOf(thing.userData), home: thing.parent ?? root, restTurn: thing.quaternion.clone(), restSize: thing.scale.clone(), heldBy: null } : null,
   };
@@ -89,6 +106,7 @@ export const loadHead = async (options: { man: ManName; tier: Tier; url: string 
 
 const turn = new THREE.Quaternion();
 const euler = new THREE.Euler(0, 0, 0, "YXZ");
+const ownTurn = new THREE.Quaternion();
 
 /** Puts a Face on a Head: sets every shape the head carries and turns the two eyeballs. Changes nothing else. */
 export const applyFace = (head: Head, face: Face): void => {
@@ -109,6 +127,14 @@ export const applyFace = (head: Head, face: Face): void => {
     const eye = head.eyes[side];
     if (!eye) continue;
     euler.set(face.eyes[side].pitch, face.eyes[side].yaw, 0, "YXZ");
-    eye.quaternion.copy(turn.setFromEuler(euler)).multiply(head.eyeRest[side]);
+    eye.quaternion.copy(turn.setFromEuler(euler));
+    // B2174 (1): a look is laid and this ball stands turned in its file: its own angle is taken off first, so that
+    // the look turns the ball's own forward. With no look laid (`eyesOwn` not there) the ball stands as the file has it.
+    const ownAngle = face.eyesOwn?.[side];
+    if (ownAngle) {
+      euler.set(ownAngle.pitch, ownAngle.yaw, 0, "YXZ");
+      eye.quaternion.multiply(ownTurn.setFromEuler(euler).invert());
+    }
+    eye.quaternion.multiply(head.eyeRest[side]);
   }
 };

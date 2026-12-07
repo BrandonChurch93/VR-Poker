@@ -176,7 +176,7 @@ const stepTalk = (world: World, ctx: Ctx, tick: number) => {
     const before = ends.get(key);
     if (before && before.lineId !== line.lineId) stop(key, before.lineId);
     if (before?.lineId === line.lineId) continue;
-    addSound(world, { id: line.lineId, kind: "line", source, at: placeOf(source, world, ctx.config), key });
+    addSound(world, { id: line.lineId, kind: "line", source, at: placeOf(source, world, ctx.config), key, ...(line.notLoaded ? { silent: true } : {}) });
     ends.set(key, { lineId: line.lineId, endTick: line.endTick });
   }
 };
