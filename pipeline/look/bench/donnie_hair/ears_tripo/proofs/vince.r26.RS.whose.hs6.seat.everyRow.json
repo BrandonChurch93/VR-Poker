@@ -1,0 +1,1243 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/dent_px_whose.py",
+ "head": "hs6.glb",
+ "headSha256": "38c78a03cc45ec5a16b0b1d9a9789f869c06745eafabea5ec4f0fba9706692cd",
+ "headBytes": 3534928,
+ "still": "hs6.rough.x1.rest.rest.png",
+ "stillSha256": "1d6cdf55ff084b8322f59e711eed043225335ffe98ab7da7d8fc75a9380b6208",
+ "box": [
+  295,
+  355,
+  350,
+  385
+ ],
+ "body": null,
+ "draw": "head",
+ "primitive": 0,
+ "material": "clay_head",
+ "pictures": {
+  "colour": {
+   "name": "his_colour",
+   "size": [
+    1024,
+    1024
+   ],
+   "coordinateSet": 0
+  },
+  "normal": {
+   "name": "his_normal",
+   "size": [
+    1024,
+    1024
+   ],
+   "coordinateSet": 0
+  },
+  "roughness": {
+   "name": "his_roughness_one_number",
+   "size": [
+    4,
+    4
+   ],
+   "coordinateSet": 1,
+   "factor": 1
+  }
+ },
+ "lumpPx": 69,
+ "pxOnNoRowOfTheMesh": 0,
+ "pxByKindOfRow": {
+  "allSkin": 55,
+  "hairAndSkin": 4,
+  "allHair": 10
+ },
+ "rowsHoldingThem": 27,
+ "rows": [
+  {
+   "row": 1688,
+   "px": 10,
+   "points": [
+    2067,
+    717,
+    2057
+   ],
+   "pointsPart": [
+    0,
+    0,
+    0
+   ],
+   "kind": "allSkin",
+   "colourTexelBox": [
+    784,
+    578,
+    805,
+    586
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    228.3,
+    148.6,
+    124.2
+   ],
+   "colourTexelMeanRgb": [
+    226.9,
+    149.1,
+    138.3
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    113.1,
+    83.6,
+    245.9
+   ]
+  },
+  {
+   "row": 1734,
+   "px": 8,
+   "points": [
+    2156,
+    1266,
+    2112
+   ],
+   "pointsPart": [
+    0,
+    0,
+    0
+   ],
+   "kind": "allSkin",
+   "colourTexelBox": [
+    693,
+    580,
+    708,
+    586
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    219.8,
+    132.5,
+    107.6
+   ],
+   "colourTexelMeanRgb": [
+    222.5,
+    149.0,
+    136.6
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    97.5,
+    99.0,
+    247.9
+   ]
+  },
+  {
+   "row": 4280,
+   "px": 5,
+   "points": [
+    2037,
+    2055,
+    2069
+   ],
+   "pointsPart": [
+    0,
+    0,
+    0
+   ],
+   "kind": "allSkin",
+   "colourTexelBox": [
+    740,
+    583,
+    756,
+    586
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    219.6,
+    138.2,
+    122.8
+   ],
+   "colourTexelMeanRgb": [
+    176.6,
+    122.0,
+    121.2
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    155.8,
+    103.8,
+    247.4
+   ]
+  },
+  {
+   "row": 1719,
+   "px": 4,
+   "points": [
+    2131,
+    2156,
+    2112
+   ],
+   "pointsPart": [
+    0,
+    0,
+    0
+   ],
+   "kind": "allSkin",
+   "colourTexelBox": [
+    693,
+    585,
+    708,
+    588
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    184.2,
+    98.5,
+    79.5
+   ],
+   "colourTexelMeanRgb": [
+    183.8,
+    127.2,
+    121.5
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    96.8,
+    126.5,
+    237.5
+   ]
+  },
+  {
+   "row": 4259,
+   "px": 4,
+   "points": [
+    2036,
+    2057,
+    593
+   ],
+   "pointsPart": [
+    0,
+    0,
+    0
+   ],
+   "kind": "allSkin",
+   "colourTexelBox": [
+    765,
+    577,
+    785,
+    583
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    218.8,
+    135.2,
+    115.8
+   ],
+   "colourTexelMeanRgb": [
+    218.8,
+    148.2,
+    143.0
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    139.8,
+    70.8,
+    240.8
+   ]
+  },
+  {
+   "row": 4269,
+   "px": 4,
+   "points": [
+    2067,
+    551,
+    717
+   ],
+   "pointsPart": [
+    0,
+    0,
+    0
+   ],
+   "kind": "allSkin",
+   "colourTexelBox": [
+    800,
+    578,
+    816,
+    586
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    237.8,
+    168.8,
+    148.2
+   ],
+   "colourTexelMeanRgb": [
+    214.2,
+    150.5,
+    142.5
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    98.8,
+    89.0,
+    245.5
+   ]
+  },
+  {
+   "row": 4255,
+   "px": 3,
+   "points": [
+    2037,
+    593,
+    2082
+   ],
+   "pointsPart": [
+    0,
+    0,
+    0
+   ],
+   "kind": "allSkin",
+   "colourTexelBox": [
+    750,
+    577,
+    766,
+    584
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    236.0,
+    158.0,
+    134.3
+   ],
+   "colourTexelMeanRgb": [
+    224.3,
+    151.7,
+    140.0
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    149.7,
+    86.3,
+    245.7
+   ]
+  },
+  {
+   "row": 4268,
+   "px": 3,
+   "points": [
+    2067,
+    2054,
+    551
+   ],
+   "pointsPart": [
+    0,
+    0,
+    0
+   ],
+   "kind": "allSkin",
+   "colourTexelBox": [
+    804,
+    581,
+    827,
+    590
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    244.3,
+    169.7,
+    151.7
+   ],
+   "colourTexelMeanRgb": [
+    219.3,
+    145.0,
+    140.7
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    96.7,
+    93.7,
+    246.7
+   ]
+  },
+  {
+   "row": 4274,
+   "px": 3,
+   "points": [
+    2057,
+    2036,
+    2068
+   ],
+   "pointsPart": [
+    0,
+    0,
+    0
+   ],
+   "kind": "allSkin",
+   "colourTexelBox": [
+    767,
+    580,
+    785,
+    585
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    239.7,
+    161.3,
+    139.7
+   ],
+   "colourTexelMeanRgb": [
+    225.0,
+    147.7,
+    139.7
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    130.7,
+    70.0,
+    241.0
+   ]
+  },
+  {
+   "row": 5785,
+   "px": 3,
+   "points": [
+    7416,
+    4055,
+    4038
+   ],
+   "pointsPart": [
+    6,
+    6,
+    6
+   ],
+   "kind": "allHair",
+   "colourTexelBox": [
+    558,
+    99,
+    572,
+    138
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    213.0,
+    136.7,
+    116.7
+   ],
+   "colourTexelMeanRgb": [
+    83.0,
+    52.7,
+    58.7
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    123.7,
+    156.0,
+    232.7
+   ]
+  },
+  {
+   "row": 5787,
+   "px": 3,
+   "points": [
+    4055,
+    7415,
+    4054
+   ],
+   "pointsPart": [
+    6,
+    6,
+    6
+   ],
+   "kind": "allHair",
+   "colourTexelBox": [
+    545,
+    103,
+    560,
+    136
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    192.0,
+    107.3,
+    94.0
+   ],
+   "colourTexelMeanRgb": [
+    91.0,
+    61.0,
+    65.3
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    58.0,
+    194.0,
+    197.3
+   ]
+  },
+  {
+   "row": 1680,
+   "px": 2,
+   "points": [
+    2082,
+    2055,
+    2037
+   ],
+   "pointsPart": [
+    0,
+    0,
+    0
+   ],
+   "kind": "allSkin",
+   "colourTexelBox": [
+    740,
+    580,
+    756,
+    585
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    227.5,
+    148.5,
+    132.0
+   ],
+   "colourTexelMeanRgb": [
+    173.5,
+    120.0,
+    119.0
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    150.0,
+    108.0,
+    251.5
+   ]
+  },
+  {
+   "row": 4254,
+   "px": 2,
+   "points": [
+    2037,
+    2036,
+    593
+   ],
+   "pointsPart": [
+    0,
+    0,
+    0
+   ],
+   "kind": "allSkin",
+   "colourTexelBox": [
+    755,
+    577,
+    768,
+    584
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    234.0,
+    156.5,
+    132.5
+   ],
+   "colourTexelMeanRgb": [
+    218.0,
+    150.0,
+    139.0
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    147.5,
+    68.5,
+    238.5
+   ]
+  },
+  {
+   "row": 4364,
+   "px": 2,
+   "points": [
+    2112,
+    1266,
+    1334
+   ],
+   "pointsPart": [
+    0,
+    0,
+    0
+   ],
+   "kind": "allSkin",
+   "colourTexelBox": [
+    680,
+    580,
+    698,
+    586
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    173.5,
+    88.5,
+    70.0
+   ],
+   "colourTexelMeanRgb": [
+    199.5,
+    140.5,
+    134.0
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    93.5,
+    103.0,
+    248.0
+   ]
+  },
+  {
+   "row": 2948,
+   "px": 1,
+   "points": [
+    593,
+    2057,
+    140
+   ],
+   "pointsPart": [
+    0,
+    0,
+    0
+   ],
+   "kind": "allSkin",
+   "colourTexelBox": [
+    765,
+    568,
+    789,
+    581
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    245.0,
+    168.0,
+    143.0
+   ],
+   "colourTexelMeanRgb": [
+    231.0,
+    154.0,
+    136.0
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    124.0,
+    75.0,
+    244.0
+   ]
+  },
+  {
+   "row": 2954,
+   "px": 1,
+   "points": [
+    717,
+    140,
+    2057
+   ],
+   "pointsPart": [
+    0,
+    0,
+    0
+   ],
+   "kind": "allSkin",
+   "colourTexelBox": [
+    784,
+    568,
+    801,
+    581
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    241.0,
+    163.0,
+    138.0
+   ],
+   "colourTexelMeanRgb": [
+    227.0,
+    149.0,
+    137.0
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    121.0,
+    74.0,
+    243.0
+   ]
+  },
+  {
+   "row": 4258,
+   "px": 1,
+   "points": [
+    7074,
+    7075,
+    2038
+   ],
+   "pointsPart": [
+    0,
+    0,
+    6
+   ],
+   "kind": "hairAndSkin",
+   "colourTexelBox": [
+    164,
+    654,
+    182,
+    668
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    234.0,
+    144.0,
+    120.0
+   ],
+   "colourTexelMeanRgb": [
+    230.0,
+    146.0,
+    135.0
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    210.0,
+    118.0,
+    224.0
+   ]
+  },
+  {
+   "row": 4275,
+   "px": 1,
+   "points": [
+    2057,
+    2068,
+    2067
+   ],
+   "pointsPart": [
+    0,
+    0,
+    0
+   ],
+   "kind": "allSkin",
+   "colourTexelBox": [
+    777,
+    580,
+    805,
+    586
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    189.0,
+    100.0,
+    80.0
+   ],
+   "colourTexelMeanRgb": [
+    228.0,
+    148.0,
+    137.0
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    123.0,
+    71.0,
+    242.0
+   ]
+  },
+  {
+   "row": 4278,
+   "px": 1,
+   "points": [
+    7074,
+    2038,
+    7071
+   ],
+   "pointsPart": [
+    0,
+    6,
+    0
+   ],
+   "kind": "hairAndSkin",
+   "colourTexelBox": [
+    169,
+    654,
+    200,
+    672
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    231.0,
+    141.0,
+    117.0
+   ],
+   "colourTexelMeanRgb": [
+    231.0,
+    148.0,
+    134.0
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    201.0,
+    112.0,
+    230.0
+   ]
+  },
+  {
+   "row": 4279,
+   "px": 1,
+   "points": [
+    2055,
+    2070,
+    2069
+   ],
+   "pointsPart": [
+    0,
+    0,
+    0
+   ],
+   "kind": "allSkin",
+   "colourTexelBox": [
+    731,
+    584,
+    755,
+    588
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    196.0,
+    115.0,
+    100.0
+   ],
+   "colourTexelMeanRgb": [
+    212.0,
+    158.0,
+    156.0
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    178.0,
+    90.0,
+    239.0
+   ]
+  },
+  {
+   "row": 4322,
+   "px": 1,
+   "points": [
+    2129,
+    7073,
+    7072
+   ],
+   "pointsPart": [
+    6,
+    0,
+    0
+   ],
+   "kind": "hairAndSkin",
+   "colourTexelBox": [
+    165,
+    674,
+    181,
+    693
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    228.0,
+    137.0,
+    113.0
+   ],
+   "colourTexelMeanRgb": [
+    226.0,
+    147.0,
+    134.0
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    187.0,
+    118.0,
+    240.0
+   ]
+  },
+  {
+   "row": 4326,
+   "px": 1,
+   "points": [
+    7073,
+    2038,
+    7075
+   ],
+   "pointsPart": [
+    0,
+    6,
+    0
+   ],
+   "kind": "hairAndSkin",
+   "colourTexelBox": [
+    164,
+    663,
+    182,
+    675
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    201.0,
+    106.0,
+    86.0
+   ],
+   "colourTexelMeanRgb": [
+    226.0,
+    146.0,
+    135.0
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    209.0,
+    115.0,
+    225.0
+   ]
+  },
+  {
+   "row": 4365,
+   "px": 1,
+   "points": [
+    2156,
+    1319,
+    1266
+   ],
+   "pointsPart": [
+    0,
+    0,
+    0
+   ],
+   "kind": "allSkin",
+   "colourTexelBox": [
+    697,
+    580,
+    713,
+    586
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    233.0,
+    151.0,
+    128.0
+   ],
+   "colourTexelMeanRgb": [
+    214.0,
+    150.0,
+    141.0
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    99.0,
+    96.0,
+    248.0
+   ]
+  },
+  {
+   "row": 4982,
+   "px": 1,
+   "points": [
+    4056,
+    7421,
+    4039
+   ],
+   "pointsPart": [
+    6,
+    6,
+    6
+   ],
+   "kind": "allHair",
+   "colourTexelBox": [
+    861,
+    481,
+    877,
+    507
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    169.0,
+    88.0,
+    71.0
+   ],
+   "colourTexelMeanRgb": [
+    32.0,
+    20.0,
+    30.0
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    164.0,
+    155.0,
+    247.0
+   ]
+  },
+  {
+   "row": 5766,
+   "px": 1,
+   "points": [
+    4059,
+    4040,
+    4041
+   ],
+   "pointsPart": [
+    6,
+    6,
+    6
+   ],
+   "kind": "allHair",
+   "colourTexelBox": [
+    899,
+    471,
+    915,
+    495
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    174.0,
+    84.0,
+    67.0
+   ],
+   "colourTexelMeanRgb": [
+    18.0,
+    20.0,
+    33.0
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    152.0,
+    137.0,
+    252.0
+   ]
+  },
+  {
+   "row": 5767,
+   "px": 1,
+   "points": [
+    4059,
+    4041,
+    4060
+   ],
+   "pointsPart": [
+    6,
+    6,
+    6
+   ],
+   "kind": "allHair",
+   "colourTexelBox": [
+    899,
+    471,
+    916,
+    498
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    229.0,
+    139.0,
+    115.0
+   ],
+   "colourTexelMeanRgb": [
+    19.0,
+    17.0,
+    30.0
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    188.0,
+    129.0,
+    240.0
+   ]
+  },
+  {
+   "row": 5788,
+   "px": 1,
+   "points": [
+    4055,
+    7416,
+    7415
+   ],
+   "pointsPart": [
+    6,
+    6,
+    6
+   ],
+   "kind": "allHair",
+   "colourTexelBox": [
+    558,
+    103,
+    570,
+    138
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    178.0,
+    98.0,
+    83.0
+   ],
+   "colourTexelMeanRgb": [
+    106.0,
+    71.0,
+    75.0
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    96.0,
+    135.0,
+    251.0
+   ]
+  }
+ ]
+}
