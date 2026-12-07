@@ -13,5 +13,17 @@
   "film": 10.0,
   "rough": 10.0
  },
- "barNote": "mm2 of streak in stretched triangles, at most, each tier. Set in the commit that carries the first reading (read from c4508dfe with zero +changes on the pairs of 85191cf9 and of 138bdecc alike: film 271.66 mm2 in 71 stretched triangles with 0.5 mm2 or more, rough 257.31 mm2 in 33), before any trial of a mend is read. His file reads 0 by the row's own making: it is what the places are set against. 10 mm2 is under 4 in 100 of either reading; along the 150 mm of the front hairline it is a strip 0.07 mm high, under a fifth of a px at 26.3 degrees upright from the seat (0.39 mm a px). A bar is not widened to pass."
+ "barNote": "mm2 of streak in stretched triangles, at most, each tier. Set in the commit that carries the first reading (read from c4508dfe with zero +changes on the pairs of 85191cf9 and of 138bdecc alike: film 271.66 mm2 in 71 stretched triangles with 0.5 mm2 or more, rough 257.31 mm2 in 33), before any trial of a mend is read. His file reads 0 by the row's own making: it is what the places are set against. 10 mm2 is under 4 in 100 of either reading; along the 150 mm of the front hairline it is a strip 0.07 mm high, under a fifth of a px at 26.3 degrees upright from the seat (0.39 mm a px). A bar is not widened to pass.",
+ "fromTheSeat": {
+  "what": "the streaks as the player sees them (lead's B2541 (3)), told beside the bound reading and with no bar: Vince as the page holds him at rest turned to the seat (holes.mjs, the game's bone turn yawDeg -30, neckShare 0.4, the page's rest face of hairline_px.json), the lens at the seat's place 0,1.2,0.9 aimed at -0.83,1.285,0.0. The head's points as the page held them are drawn again through that lens into the px grid of a picture pxOfAPicture px wide and high with the upright angle over its height; each px whose nearest triangle is one the row reads is judged at the place its middle sees as the row judges a place. Counted: the px that are a streak in a stretched triangle; beside them all streak px and the px under the hairline that show. 70 degrees upright is the seat at 1x, 26.3 at 3x, 13.3 at 6x (lead's B1821). At 13.3 degrees the hairline stands over the picture's upper edge with this aim: the count is of the lens' own px grid, and how many of the px lie inside the frame is said.",
+  "pxOfAPicture": [
+   1920,
+   1080
+  ],
+  "uprightDeg": {
+   "at70": 70,
+   "at26p3": 26.3,
+   "at13p3": 13.3
+  }
+ }
 }

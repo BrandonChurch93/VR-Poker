@@ -10,12 +10,14 @@ copied into the tree. Ends 1 where a bound reading stands over its bar.
 import hashlib, io, json, os, struct, subprocess, sys
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 from scipy.spatial import cKDTree
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mouth_read as mr
 
 here = os.path.dirname(os.path.abspath(__file__)); C = json.load(open(os.path.join(here, "hairline_streaks.json"))); K = json.load(open(os.path.join(here, "tripo.json")))
 folder, src, out, commit, changes = sys.argv[1:6]
+SEAT = sys.argv[6] if len(sys.argv) > 6 else None                    # a folder of one holes.mjs run with dumps (hairline_streaks_seat.sh): the count from the seat, told beside
 lum = lambda c: 0.2126 * c[:, 0] + 0.7152 * c[:, 1] + 0.0722 * c[:, 2]
 Image.MAX_IMAGE_PIXELS = None
 
@@ -45,6 +47,53 @@ mm = np.memmap(src, dtype=np.uint8, mode="r", offset=off)
 def acc0(i, dt, n):
     a = J["accessors"][i]; bv = J["bufferViews"][a["bufferView"]]; o = bv.get("byteOffset", 0) + a.get("byteOffset", 0)
     return np.frombuffer(mm[o:o + a["count"] * n * np.dtype(dt).itemsize].tobytes(), dtype=dt).reshape(-1, n)
+
+
+def seat_px(tier, P, T, UV, PIC, Tn_i, stretched, tone):
+    """The streaks as the player sees them (lead's B2541 (3)), told beside the bound reading: the head's points where the
+    page held them turned to the seat (holes.mjs's dump, the game's bone turn), drawn again through the seat's lens into the
+    px of the page's own picture (pxOfAPicture wide and high, the upright angle over its height). Each px whose nearest
+    triangle is one the row reads takes the place of that triangle the px's middle sees, and that place is judged as the
+    row judges its places (his nearest place skin under his hairline; the file's colour there darker than his by darkBy
+    with the row's own tone taken out). The picture's frame is not a bound: a px is counted where the lens' own px grid
+    puts it, and how many of them lie inside the frame is said."""
+    import base64, glob
+    V = C["fromTheSeat"]; W_, H_ = V["pxOfAPicture"]; out_ = {}
+    dumps = sorted(glob.glob(os.path.join(SEAT, "%s.*.dump.json" % tier))); rowsf = sorted(glob.glob(os.path.join(SEAT, "%s.*.rows.json" % tier)))
+    assert dumps and rowsf, "no dump of the %s tier in %s" % (tier, SEAT)
+    d_ = json.load(open(dumps[0])); hd = [m for m in d_["head"] if m["name"] == "head"][0]; Pw = np.frombuffer(base64.b64decode(hd["points"]), "<f4").reshape(-1, 3).astype(float)
+    assert len(Pw) == len(P), (len(Pw), len(P)); cam = json.load(open(rowsf[0]))[0]
+    eye = np.array(cam["placeM"], float); f = np.array(cam["aimM"], float) - eye; f /= np.linalg.norm(f); r = np.cross(f, [0, 1, 0]); r /= np.linalg.norm(r); u = np.cross(r, f)
+    dd = Pw - eye; z = dd @ f; zone = np.full(len(T), -1, dtype=np.int64); zone[Tn_i] = np.arange(len(Tn_i)); Td = np.where(P[T][:, :, 1].max(1) > 0)[0]
+    for name, fov in V["uprightDeg"].items():
+        s = (H_ / 2) / np.tan(np.radians(fov) / 2); x = W_ / 2 + s * (dd @ r) / z; y = H_ / 2 - s * (dd @ u) / z
+        zp = np.unique(T[Tn_i]); bx0, bx1 = int(np.floor(x[zp].min())) - 2, int(np.ceil(x[zp].max())) + 2; by0, by1 = int(np.floor(y[zp].min())) - 2, int(np.ceil(y[zp].max())) + 2
+        w_, h_ = bx1 - bx0 + 1, by1 - by0 + 1; zb = np.full((h_, w_), np.inf); tb = np.full((h_, w_), -1, dtype=np.int64); wb = np.zeros((h_, w_, 3))
+        for ti in Td:
+            a, b, c = T[ti]; xs = x[[a, b, c]] - bx0; ys = y[[a, b, c]] - by0
+            x0 = max(int(np.floor(xs.min())), 0); x1 = min(int(np.ceil(xs.max())), w_ - 1); y0 = max(int(np.floor(ys.min())), 0); y1 = min(int(np.ceil(ys.max())), h_ - 1)
+            if x0 > x1 or y0 > y1:
+                continue
+            den = (ys[1] - ys[2]) * (xs[0] - xs[2]) + (xs[2] - xs[1]) * (ys[0] - ys[2])
+            if abs(den) < 1e-12:
+                continue
+            gx, gy = np.meshgrid(np.arange(x0, x1 + 1) + 0.5, np.arange(y0, y1 + 1) + 0.5)
+            w0 = ((ys[1] - ys[2]) * (gx - xs[2]) + (xs[2] - xs[1]) * (gy - ys[2])) / den; w1 = ((ys[2] - ys[0]) * (gx - xs[2]) + (xs[0] - xs[2]) * (gy - ys[2])) / den; w2 = 1 - w0 - w1
+            ins = (w0 >= 0) & (w1 >= 0) & (w2 >= 0)
+            if not ins.any():
+                continue
+            q0, q1, q2 = w0 / z[a], w1 / z[b], w2 / z[c]; zz = 1.0 / (q0 + q1 + q2); sub = zb[y0:y1 + 1, x0:x1 + 1]; nearer = ins & (zz < sub); sub[nearer] = zz[nearer]
+            tb[y0:y1 + 1, x0:x1 + 1][nearer] = ti; wsub = wb[y0:y1 + 1, x0:x1 + 1]; wsub[nearer] = np.stack([q0 * zz, q1 * zz, q2 * zz], -1)[nearer]
+        yy, xx = np.where((tb >= 0) & (zone[np.clip(tb, 0, None)] >= 0)); t_ = tb[yy, xx]; w3 = wb[yy, xx]
+        S_ = (P[T[t_]] * w3[:, :, None]).sum(1); SUV_ = (UV[T[t_]] * w3[:, :, None]).sum(1); ok_ = (S_[:, 1] >= C["aboveEyeLineM"]) & (S_[:, 2] >= C["frontOfZM"])
+        d2, nb2 = tree.query(S_); near2 = ok_ & (d2 < C["reachM"]); hp2 = H[nb2]; dh2, _ = hair_tree.query(hp2)
+        under2 = near2 & (kind[nb2] == 1) & (dh2 <= C["bandM"]) & (dh2 >= C["clearM"]); st2 = under2 & (lum(picture(PIC, SUV_)) - tone - lum(HC[nb2]) <= -C["darkBy"]); str2 = st2 & stretched[zone[t_]]
+        inframe = (xx + bx0 >= 0) & (xx + bx0 < W_) & (yy + by0 >= 0) & (yy + by0 < H_); img = np.zeros((h_, w_), dtype=bool); img[yy[str2], xx[str2]] = True; lab, n_ = ndimage.label(img)
+        zmid = float(np.median(z[zp])); cols = np.unique(xx[str2])
+        out_[name] = {"uprightDeg": fov, "mmAPxAtTheHairline": round(zmid / s * 1e3, 3), "pxUnderTheHairlineThatShow": int(under2.sum()), "streakPx": int(st2.sum()), "streakPxInStretchedTriangles": int(str2.sum()),
+                      "ofThoseInsideThePicturesFrame": int((str2 & inframe).sum()), "joinedBodies": int(n_), "largestJoinedBodyPx": int(ndimage.sum(img, lab, range(1, n_ + 1)).max()) if n_ else 0,
+                      "pxColumnsWithAStreakPx": int(len(cols)), "tallestRunInOneColumnPx": int(max((img[:, c_].sum() for c_ in cols), default=0))}
+    return {"what": V["what"], "pxOfAPicture": [W_, H_], "lens": {"placeM": cam["placeM"], "aimM": cam["aimM"]}, "gameTurn": cam.get("gameTurn"), "face": cam.get("face"), "views": out_}
 
 
 pr0 = J["meshes"][0]["primitives"][0]; F = K["frame"]; s_ = F["metresAUnit"]; origin = np.array([F["middleX"], F["eyeLineY"], F["irisFrontZ"] - F["eyeballRadiusM"] / s_])
@@ -105,6 +154,10 @@ for tier in ("film", "rough"):
                    "streakMm2ByDarkerThan": {str(v): round(float(SA[under & (off_ <= -v)].sum()), 2) for v in (20, 30, 45, 60)},
                    "streakMm2ByHisRightAndHisLeft": [round(float(SA[streak & (S[:, 0] < 0)].sum()), 2), round(float(SA[streak & (S[:, 0] >= 0)].sum()), 2)],
                    "inHisHair": {"places": int(inhair.sum()), "areaMm2": round(float(SA[inhair].sum()), 1), "theBuildsToneLum": round(tone_h, 2), "paleMm2": round(float(SA[pale].sum()), 2)}}}
+    if SEAT:
+        r["noBar"]["fromTheSeat"] = seat_px(tier, P, T, UV, PIC, Tn_i, stretched, tone)
+        print("%-5s from the seat: %s" % (tier, "; ".join("%s (%.1f degrees upright, %.2f mm a px): %d streak px in stretched triangles, largest joined body %d, %d columns, tallest run %d; all streak px %d of %d under the hairline" % (
+            n_, v_["uprightDeg"], v_["mmAPxAtTheHairline"], v_["streakPxInStretchedTriangles"], v_["largestJoinedBodyPx"], v_["pxColumnsWithAStreakPx"], v_["tallestRunInOneColumnPx"], v_["streakPx"], v_["pxUnderTheHairlineThatShow"]) for n_, v_ in r["noBar"]["fromTheSeat"]["views"].items())))
     if r["met"] is False:
         not_met.append("%s: %.2f mm2 of streak under the hairline in %d stretched triangles, bar %s" % (tier, r["streakMm2InStretchedTriangles"], r["stretchedTrianglesWithHalfAMm2OrMore"], bar))
     rows[tier] = r
@@ -115,7 +168,7 @@ for tier in ("film", "rough"):
         list(r["noBar"]["streakMm2ByDarkerThan"].values()), r["noBar"]["streakMm2ByHisRightAndHisLeft"][0], r["noBar"]["streakMm2ByHisRightAndHisLeft"][1], r["noBar"]["inHisHair"]["paleMm2"], r["noBar"]["inHisHair"]["areaMm2"], r["noBar"]["placesBeyondReachOfHisSurfaceMm2"]))
 print("\n".join(not_met) if not_met else ("all bound readings met" if all(v is not None for v in (C["bar"] or {}).values()) else "no bar is set yet: a reading"))
 json.dump({"what": C["what"], "commit": commit, "changes": "zero +changes" if str(changes) == "0" else "+%s changes" % changes, "headMirrored": False,
-           "ran": "python3 -B pipeline/heads/vince/tripo/hairline_streaks.py <folder with the pair> <Brandon's file> <out json> <commit> <changes>",
+           "ran": "python3 -B pipeline/heads/vince/tripo/hairline_streaks.py <folder with the pair> <Brandon's file> <out json> <commit> <changes>" + (" <the folder of hairline_streaks_seat.sh's holes.mjs run>" if SEAT else ""),
            "brandonsFile": {"sha256": K["sha256"], "inGit": False}, "pairsBlobs": blobs, "read": {k: C[k] for k in ("placeEveryM", "reachM", "aboveEyeLineM", "frontOfZM", "bandM", "clearM", "darkBy", "stretchedUnderTexelsAMm")},
            "bar": C["bar"], "barNote": C["barNote"], "rows": rows, "notMet": not_met}, open(out, "w"), indent=1)
 sys.exit(1 if not_met else 0)
