@@ -20,7 +20,11 @@ the widest empty gap of columns. For each eye, from the picture's left:
                          --step px (3) or more from the median of the edge over the 11 columns around it (the eye's first and last 3 columns left out). Said: the columns, the steps'
                          count, the greatest step in px and its column.
   crossed                columns where pixels that are not the ball's lie between the highest and the lowest ball pixel (the lid or
-                         something else crossing the ball), and how many such pixels.
+                         something else crossing the ball), and how many such pixels. Left out and said (pxOfTheHighlightsRimLeftOut):
+                         pixels that are not the ball's by colour where MARKED stands over 40 in a channel from NAMED, joined to the
+                         ball: the rim of the lamp's highlight on the counting copy, where the ball shows (B2947 (1)). A lid, skin or
+                         lining crossing the ball reads alike in both stills and stays counted; so does the highlight's white middle
+                         where the ball does not enclose it.
   twoPxInsideTheEnds     the same eye read only in the columns 2 px or more inside each end of its opening: how many such columns, each
                          edge's greatest distance in px from the straight line through its two neighbour columns (a slope from the
                          eye's turn is then no step), and the crossing pixels in those columns. For a narrow, turned eye (B1844 (7)).
@@ -49,8 +53,12 @@ lab, n_ = ndimage.label(raw, structure=np.ones((3, 3))); keep = np.unique(lab[ma
 holes = ndimage.binary_fill_holes(ball) & ~ball; hl, hn = ndimage.label(holes, structure=np.ones((3, 3))); lamp = 0
 for i in range(1, hn + 1):  # the lamp's highlight on the ball: an enclosed patch that holds a pixel with every channel over 200
     if (K.min(2)[hl == i] > 200).any(): ball |= hl == i; lamp += int((hl == i).sum())
+# the highlight's rim on the counting copy (B2947 (1)): px that are not the ball's by colour, where MARKED stands over 40 in a channel from NAMED, joined to the ball. There the ball
+# shows through the lamp's highlight (a blend of the mark with white). Such px are left out of the first reading's crossing count and said; the edges and the ball's px are as before.
+_d = np.abs(K - N).max(2) > 40; _l, _ = ndimage.label(ball | _d, structure=np.ones((3, 3))); _k = np.unique(_l[ball]); RIM = np.isin(_l, _k[_k > 0]) & ~ball
 lin = np.where(N / 255 <= 0.04045, N / 255 / 12.92, ((N / 255 + 0.055) / 1.055) ** 2.4); Y = lin @ np.array([0.2126, 0.7152, 0.0722]); L = np.where(Y > 0.008856, 116 * np.cbrt(Y) - 16, 903.3 * Y)
-def read(ball):
+def read(ball, rim=None):
+    rim = np.zeros_like(ball) if rim is None else rim
     big = np.zeros(W, bool)
     for x in range(W): big[x] = ball[:, x].sum() >= 3
     cols = np.where(big)[0]; cut = int(cols[int(np.argmax(np.diff(cols)))]) + 1; eyes = []
@@ -60,7 +68,7 @@ def read(ball):
     for s, e in ((0, cut), (cut, W)):
         cs = np.array([x for x in range(s, e) if big[x]]); top = np.array([np.where(ball[:, x])[0].min() for x in cs]); bot = np.array([np.where(ball[:, x])[0].max() for x in cs])
         x0, x1, y0, y1 = int(cs.min()), int(cs.max()), int(top.min()), int(bot.max())
-        crossed = [(int(x), int((~ball[t:b + 1, x]).sum())) for x, t, b in zip(cs, top, bot) if (~ball[t:b + 1, x]).any()]
+        crossed = [(int(x), int((~ball[t:b + 1, x] & ~rim[t:b + 1, x]).sum())) for x, t, b in zip(cs, top, bot) if (~ball[t:b + 1, x] & ~rim[t:b + 1, x]).any()]; rimOut = int(sum((~ball[t:b + 1, x] & rim[t:b + 1, x]).sum() for x, t, b in zip(cs, top, bot)))
         near = np.zeros_like(ball); n = a.near
         for dy in range(-n, n + 1):
             for dx in range(-n, n + 1):
@@ -73,11 +81,11 @@ def read(ball):
         ins = [i for i in range(1, len(cs) - 1) if cs[i] - cs[0] >= 2 and cs[-1] - cs[i] >= 2 and cs[i + 1] - cs[i - 1] == 2]
         def off(v): d = [abs(float(v[i]) - (float(v[i - 1]) + float(v[i + 1])) / 2) for i in ins]; return dict(greatestPx=round(max(d), 1), atColumn=int(cs[ins[int(np.argmax(d))]])) if d else None
         inside = dict(columnsRead=len(ins), lowerEdgeFromTheLineThroughItsTwoNeighbours=off(bot), upperEdgeFromTheLineThroughItsTwoNeighbours=off(top), crossedPx=int(sum(n_ for x, n_ in crossed if any(cs[i] == x for i in ins))))
-        eyes.append(dict(boxPx=[x0, y0, x1, y1], columns=len(cs), ballPx=int(ball[:, s:e].sum()), lowerEdge=edge(bot, cs), upperEdge=edge(top, cs), crossed=dict(columns=len(crossed), px=int(sum(c[1] for c in crossed)), atColumns=[c[0] for c in crossed]), twoPxInsideTheEnds=inside,
+        eyes.append(dict(boxPx=[x0, y0, x1, y1], columns=len(cs), ballPx=int(ball[:, s:e].sum()), lowerEdge=edge(bot, cs), upperEdge=edge(top, cs), crossed=dict(columns=len(crossed), px=int(sum(c[1] for c in crossed)), atColumns=[c[0] for c in crossed], pxOfTheHighlightsRimLeftOut=rimOut), twoPxInsideTheEnds=inside,
                          darkBeside=dict(px=int(dark.sum()), underTheBallsLowestPx=under, boxPx=[int(dx_.min()), int(dy_.min()), int(dx_.max()), int(dy_.max())] if len(dx_) else None),
                          darkOnTheLowerLid=dict(px=int(dl.sum()), bandsMedianLuma=round(med, 1), boxPx=[int(lx.min()), int(ly.min()), int(lx.max()), int(ly.max())] if len(lx) else None)))
     return eyes
-eyes = read(ball)
+eyes = read(ball, RIM)
 # beside it, against no bar: every px where MARKED stands over 40 in a channel from NAMED is taken as the ball too, when joined to the ball
 differ = np.abs(K - N).max(2) > 40; lab2, _ = ndimage.label(ball | differ, structure=np.ones((3, 3))); keep2 = np.unique(lab2[ball]); ball2 = np.isin(lab2, keep2[keep2 > 0])
 encl = ndimage.binary_fill_holes(ball2) & ~ball2; ball2 |= encl   # the highlight's middle reads alike in both stills (both go to white): a patch wholly enclosed by the ball is taken as the ball here
