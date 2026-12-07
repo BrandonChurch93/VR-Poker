@@ -593,4 +593,121 @@ describe("a thing laid by the mouse where another stands (the lead's B1545, 3)",
     },
     LONG,
   );
+
+  // A PLACE JUST PAST THE BOUND (the hands' dfdfc77e: a place past the bound by less than one step of the stroke,
+  // 33.3 mm, is a laying, which asks the table once on its tick, the lead's B1979, 2). Where the table's answer is
+  // itself past the bound the hand cannot lay the thing there: it sends it by the stroke and names the answer.
+  // MEASURED by a probe before this row stood (a scratch merge of the join 81685149 with 6e144ba9 reverted, the
+  // table's 1e041168 and the hands' 3c9413ca; the left hand): the stack to (-0.1, 0.04) and the keys to (-0.1, 0.07)
+  // lay 0.0 mm from the place the table's let-go takes; the stack to (-0.4, 0.06), by a man's money, was answered
+  // the place itself by freePlace, named there, and lay 157.0 mm from it and 0.0 mm from the let-go's own place
+  // (the table's builder, Dec 6, on his 1e041168: "for a stack or a card near a man's money the two differ").
+  it(
+    "a thing let go over a place just past the bound, where the table's answer is past the bound too: the hand asks once, names the answer, and the thing lies within 10 mm of the place the table's let-go takes",
+    async () => {
+      const read = await readTheList();
+      console.log(`list read: ${read.said}`);
+      if (!tablePort.freePlace || tablePort.letGoTakesPlace !== true) {
+        console.log(
+          "NOT READ on this tree: its table has no let-go that takes a named place (the row is read on a merge with the table's)",
+        );
+        return;
+      }
+      HOVER.onArm = true;
+      BOUND.on = true;
+      const feltY = config.seat.tableHeightM;
+      const rows: [string, number, number][] = [
+        ["stack", -0.1, 0.04],
+        ["keys", -0.1, 0.07],
+        ["stack", -0.4, 0.06],
+      ];
+      for (const [what, px, pz] of rows) {
+        let handAsked = 0;
+        const counting: TablePort = {
+          ...tablePort,
+          freePlace: (world, id, at) => {
+            handAsked++;
+            return tablePort.freePlace!(world, id, at);
+          },
+        };
+        const b = bench("left", counting);
+        const id =
+          what === "keys"
+            ? tablePort.all(b.world).find((s) => s.kind === "keys")!.id
+            : ownThings(b)[0];
+        const say = `${id} in the left hand, let go at (${px}, ${pz})`;
+        expect(b.take(id), `${say}: taken`).toBe("left");
+        b.mark();
+        expect(
+          b.to([px, feltY, pz], 0.0001),
+          `${say}: the place is in the frame`,
+        ).toBe(true);
+        for (let i = 0; i < 90; i++) b.step(1);
+        expect(b.holder(id), `${say}: held`).toBe("left");
+        const before = handAsked;
+        b.mouse.push(b.world.tick, { type: "up" });
+        let rest: Vec3 | null = null;
+        let was = [...tablePort.shape(b.world, id)!.p] as Vec3;
+        let still = 0;
+        let named: [number, number] | null = null;
+        let askedOnUp = -1;
+        for (let i = 0; i < 200; i++) {
+          b.step(1);
+          if (i === 0) askedOnUp = handAsked - before;
+          const sentTo = (
+            b.world.hands.more.left as {
+              sentTo?: { id: string; at: [number, number] } | null;
+            }
+          ).sentTo;
+          if (sentTo && named === null) named = [sentTo.at[0], sentTo.at[1]];
+          const now = [...tablePort.shape(b.world, id)!.p] as Vec3;
+          still =
+            b.holder(id) === null && dist(now, was) < 1e-9 ? still + 1 : 0;
+          was = now;
+          if (rest === null && still === 3) rest = now;
+        }
+        // (the bench, not the hand, asks the table for the place its let-go takes on the naming tick: b.answer)
+        const takes = b.answer(id);
+        const off =
+          rest && takes
+            ? Math.hypot(rest[0] - takes[0], rest[2] - takes[1]) * 1000
+            : Infinity;
+        const big = b.bigStep();
+        console.log(
+          `${say}: the hand asked the table ${handAsked - before} times, ${askedOnUp} of them on the tick of the button's up; it named ${named ? `(${named[0].toFixed(4)}, ${named[1].toFixed(4)}), ${(Math.hypot(named[0] - px, named[1] - pz) * 1000).toFixed(1)} mm from the pointer's place` : "no place"}; the table's let-go takes ${takes ? `(${takes[0].toFixed(4)}, ${takes[1].toFixed(4)})` : "no place"}; it lies ${rest ? `(${rest[0].toFixed(4)}, ${rest[2].toFixed(4)}), ${off.toFixed(2)} mm from that place and ${(Math.hypot(rest[0] - px, rest[2] - pz) * 1000).toFixed(1)} mm from the pointer's` : "not still"}; the largest step of a wrist ${big.mm.toFixed(2)} mm; his glass moved ${b.glassPushedMm().toFixed(2)} mm`,
+        );
+        expect
+          .soft(
+            handAsked - before,
+            `${say}: calls of the table's free place from the hand (the laying's one, B1979, 2)`,
+          )
+          .toBe(1);
+        expect
+          .soft(askedOnUp, `${say}: of them on the tick of the button's up`)
+          .toBe(1);
+        expect.soft(named, `${say}: a place named`).not.toBeNull();
+        expect.soft(b.holder(id), `${say}: let go`).toBeNull();
+        expect.soft(rest, `${say}: it came to lie still`).not.toBeNull();
+        expect
+          .soft(
+            off,
+            `${say}: how far from the place the table's let-go takes it lies, mm`,
+          )
+          .toBeLessThanOrEqual(10);
+        expect
+          .soft(
+            b.glassPushedMm(),
+            `${say}: his glass moved with no hand closed on it, mm`,
+          )
+          .toBe(0);
+        expect
+          .soft(
+            big.mm,
+            `${say}: the largest step of a wrist, mm (the ${big.side} wrist at tick ${big.tick})`,
+          )
+          .toBeLessThanOrEqual(REACH_STEP_MM + 0.01);
+      }
+    },
+    LONG,
+  );
 });
