@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.rough.glb",
- "bytes": 3417676,
- "sha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+ "bytes": 3530536,
+ "sha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
  "fit": {
   "tool": "fit.py",
   "tier": "rough",
@@ -1641,7 +1641,8 @@
   "jawChin",
   "shapesPositionsAlone",
   "eyeDisc",
-  "lidFollow"
+  "lidFollow",
+  "carry_points_into.py (the hair's bind T15s8 with the lower lids' rim of 3a673d34)"
  ],
  "noseShut": {
   "tool": "nose_shut.py",
@@ -7902,5 +7903,102 @@
   },
   "trianglesSame": true,
   "normalsSame": true
+ },
+ "hairsBindT15s8": {
+  "what": "the hair's builder's bind T15s8 (his file donnie-head.rough.T15s8n, sha256 dbb2735deaf4774c633fc3c3bcadd326b6d74ffe30c10240e883e6ac24ebc37e, 3,530,536 B, made by him from the rough sha256 cb12ef97) with the 8 lower lid points of the named rough carried into it, so that the lower lids' rim of 3a673d34 stands (the lead, B2216 (1), (2))",
+  "tool": "pipeline/heads/donnie/tripo/carry_points_into.py",
+  "sha256Before": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+  "sha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+  "bytes": 3530536,
+  "carried": {
+   "tool": "pipeline/heads/donnie/tripo/carry_points_into.py",
+   "into": {
+    "sha256": "dbb2735deaf4774c633fc3c3bcadd326b6d74ffe30c10240e883e6ac24ebc37e",
+    "bytes": 3530536
+   },
+   "from": {
+    "sha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07"
+   },
+   "points": [
+    1169,
+    1283,
+    1552,
+    1733,
+    3012,
+    3013,
+    3138,
+    3179
+   ],
+   "restMovedMm": {
+    "1169": 1.897,
+    "1283": 1.141,
+    "1552": 1.312,
+    "1733": 1.626,
+    "3012": 1.312,
+    "3013": 1.897,
+    "3138": 1.251,
+    "3179": 0.38
+   },
+   "shapes": {
+    "eyeBlinkLeft": {
+     "pointsOfTheNamedThatTheShapeCarries": 2,
+     "movedMm": {
+      "1733": 1.626,
+      "3179": 0.38
+     }
+    },
+    "eyeBlinkRight": {
+     "pointsOfTheNamedThatTheShapeCarries": 6,
+     "movedMm": {
+      "1169": 1.897,
+      "1283": 1.141,
+      "1552": 1.312,
+      "3012": 1.312,
+      "3013": 1.897,
+      "3138": 1.251
+     }
+    }
+   },
+   "out": {
+    "sha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+    "bytes": 3530536
+   }
+  },
+  "againstTheRoughBefore": "glb_rows_diff.py (hairs_bind_T15s8_with_the_named_lid_points_sha256_70f50376.json): 9 points of the draw head at rest, all the hair's builder's (4813, 4817, 4820, 4844, 4975, 4976, 6463, 6464, 6472; 5.45 mm at the most); two new rows on the draw head, _FLOW (one number a point) and _FLOWG (three); a roughness picture (893 B) on donnie_clay_face with the factor 1 where the factor was 0.72 with no picture; the normal picture 887,222 B where it was 882,473 B. Every other row, triangle, shape, material number and the colour picture are equal.",
+  "counts": {
+   "draws": 4,
+   "triangles": 13951,
+   "points": 7752,
+   "pictures": 3
+  },
+  "thePageNeeds": "the hair's builder's handover (donnie.T15s8.tile.handover.txt, his): the tile tl18.tile.json (sha256 a464595a, 2,196 B) and the shader lines that read _FLOW, _FLOWG and the roughness picture are the page's builder's to lay; where the tile lives is not said yet. Without them the page draws this file with its own material and the two rows unread.",
+  "rowsNotMetByName": {
+   "whoRead": "the hair's builder, on this very file with the tile tl18, game tree 4bd5686b, readers tools/still_line_px.py and tools/still_lighter_px.py on agent/head-donnie-hair (97a797107 or before); STATED to this folder by his mail of 12:02 AM MT Dec 7",
+   "rowC": {
+    "px": 3,
+    "at": "y 570, x 1726 to 1728, 70 degrees, turned",
+    "bar": 2,
+    "hisFile": 1,
+    "stillSha256": "36762694"
+   },
+   "rowSP": {
+    "lighterPx": 11,
+    "box": [
+     1215,
+     755,
+     1265,
+     780
+    ],
+    "at": "26.3 degrees, at rest",
+    "bar": 10,
+    "stillSha256": "1a09b013"
+   },
+   "setAsideBy": "B2207 and B2216 (2): B2129 (4) set aside for the T15 bind alone, rows C and SP NOT MET by name; the gate of B2216 (3) was 'over 3 px' and 'over 11'",
+   "theRoughBeforeInTheSameDraw": {
+    "rowC": 3,
+    "rowSP": 53
+   }
+  },
+  "notReadYetOnThisFile": "the rough readings of this folder that name a head file's sha256 (the rows of shapes.test.mjs that end 'read on this head file' and the others the test ties to the file) were read on sha256 729b8e4f; they are read again on this file in the commits that follow, and until then those rows fail"
  }
 }

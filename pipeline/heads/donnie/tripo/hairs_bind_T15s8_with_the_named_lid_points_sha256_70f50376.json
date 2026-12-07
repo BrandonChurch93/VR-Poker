@@ -1,5 +1,9 @@
 {
- "what": "TRIAL COPY, NOT LANDED, named to no one as a head file: the hair's builder's file for the bind T15s8 (sha256 dbb2735d, made from rough sha256 cb12ef97) with the 8 lower-lid points of the named rough (sha256 729b8e4f, 3a673d34) carried into it by carry_points_into.py.",
+ "landed": {
+  "by": "the lead's B2216 (2), (3): the file that lands is this one, once the hair's builder had read rows C and SP on it and neither stood over 3 px or over 11",
+  "asTheRoughHeadFileOf": "the commit that carries this line",
+  "whatStoodHereBefore": "TRIAL COPY, NOT LANDED, named to no one as a head file: the hair's builder's file for the bind T15s8 (sha256 dbb2735d, made from rough sha256 cb12ef97) with the 8 lower-lid points of the named rough (sha256 729b8e4f, 3a673d34) carried into it by carry_points_into.py."
+ },
  "made": {
   "tool": "pipeline/heads/donnie/tripo/carry_points_into.py",
   "into": {
