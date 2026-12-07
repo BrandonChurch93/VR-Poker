@@ -1,0 +1,124 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/crown_along_share.py",
+ "box": [
+  930,
+  345,
+  1280,
+  500
+ ],
+ "finePx": 1.0,
+ "broadPx": 10.0,
+ "hairPx": "lum under 100 and red under 140, worn in 3 px",
+ "stills": {
+  "cb12": {
+   "still": "cb12.rough.x3.rest.rest.png",
+   "stillSha256": "a563037bae73f5bba4e12c1cfc425b07e74f9e6cd8dfc13112f1c5c7655afa6a",
+   "hairPx": 40462,
+   "alongShare": 0.0657,
+   "hairPxWhereTheWayIsPlain": 39459,
+   "alongShare_whereTheWayIsPlain": 0.0652,
+   "fineOneWayness_weighedMean": 0.9092,
+   "meanSlopeStrength": 3.674
+  },
+  "n05p10": {
+   "still": "n05p10.rough.x3.rest.rest.png",
+   "stillSha256": "b6f438cc5cc1a847b95a471974ba46a930974616f646accd6659122be4457777",
+   "hairPx": 40741,
+   "alongShare": 0.1299,
+   "hairPxWhereTheWayIsPlain": 38480,
+   "alongShare_whereTheWayIsPlain": 0.123,
+   "fineOneWayness_weighedMean": 0.7905,
+   "meanSlopeStrength": 3.384
+  },
+  "n3p10": {
+   "still": "n3p10.rough.x3.rest.rest.png",
+   "stillSha256": "764dfc44488fdce09403138983a60097b147ba145135ce1697c7b54a51bbab14",
+   "hairPx": 40740,
+   "alongShare": 0.0887,
+   "hairPxWhereTheWayIsPlain": 39094,
+   "alongShare_whereTheWayIsPlain": 0.0855,
+   "fineOneWayness_weighedMean": 0.8615,
+   "meanSlopeStrength": 2.969
+  },
+  "n6": {
+   "still": "n6.rough.x3.rest.rest.png",
+   "stillSha256": "ad253040ced76e252201200c82252f7948c70980f74af048f2f78a3dab8cbaf5",
+   "hairPx": 40489,
+   "alongShare": 0.0617,
+   "hairPxWhereTheWayIsPlain": 38735,
+   "alongShare_whereTheWayIsPlain": 0.0599,
+   "fineOneWayness_weighedMean": 0.9223,
+   "meanSlopeStrength": 3.252
+  },
+  "n05": {
+   "still": "n05.rough.x3.rest.rest.png",
+   "stillSha256": "270910b29be132de1a4afdc5121a8c5736b0f0d1ed848a9fef24e031e139e47d",
+   "hairPx": 40512,
+   "alongShare": 0.1472,
+   "hairPxWhereTheWayIsPlain": 37868,
+   "alongShare_whereTheWayIsPlain": 0.1426,
+   "fineOneWayness_weighedMean": 0.757,
+   "meanSlopeStrength": 4.852
+  },
+  "n3": {
+   "still": "n3.rough.x3.rest.rest.png",
+   "stillSha256": "4604f87d219cc4748092c7c5aee1e2de6b865fff719bb61c9b6b87aa59820796",
+   "hairPx": 40527,
+   "alongShare": 0.0982,
+   "hairPxWhereTheWayIsPlain": 38890,
+   "alongShare_whereTheWayIsPlain": 0.0972,
+   "fineOneWayness_weighedMean": 0.8416,
+   "meanSlopeStrength": 4.333
+  },
+  "tl6": {
+   "still": "tl6.rough.x3.rest.rest.png",
+   "stillSha256": "d664f27be53a19d95632c02355d57928a8b1d4040c51f53eda2058e7db541d68",
+   "hairPx": 40524,
+   "alongShare": 0.0419,
+   "hairPxWhereTheWayIsPlain": 39056,
+   "alongShare_whereTheWayIsPlain": 0.0411,
+   "fineOneWayness_weighedMean": 0.9397,
+   "meanSlopeStrength": 5.875
+  },
+  "tl2": {
+   "still": "tl2.rough.x3.rest.rest.png",
+   "stillSha256": "4492d04b590e337924b2915e4b0b648fa79d83d0513fb59d2cf36d1794efd66c",
+   "hairPx": 40744,
+   "alongShare": 0.0848,
+   "hairPxWhereTheWayIsPlain": 39143,
+   "alongShare_whereTheWayIsPlain": 0.083,
+   "fineOneWayness_weighedMean": 0.8599,
+   "meanSlopeStrength": 4.488
+  },
+  "tl5": {
+   "still": "tl5.rough.x3.rest.rest.png",
+   "stillSha256": "725bccaa8a1f9ba28fea1a1221d55f855c58350270e63158060cf55b43555cfd",
+   "hairPx": 40737,
+   "alongShare": 0.0813,
+   "hairPxWhereTheWayIsPlain": 38725,
+   "alongShare_whereTheWayIsPlain": 0.0784,
+   "fineOneWayness_weighedMean": 0.8678,
+   "meanSlopeStrength": 4.614
+  },
+  "tl7": {
+   "still": "tl7.rough.x3.rest.rest.png",
+   "stillSha256": "3679dbb1a6a93206f12505536000d3c493a30fb9483fb945ea57e20b64b591f9",
+   "hairPx": 40736,
+   "alongShare": 0.048,
+   "hairPxWhereTheWayIsPlain": 39586,
+   "alongShare_whereTheWayIsPlain": 0.0473,
+   "fineOneWayness_weighedMean": 0.9294,
+   "meanSlopeStrength": 4.108
+  },
+  "film20fb": {
+   "still": "film20fb.film.x3.rest.rest.png",
+   "stillSha256": "d9eaa512a78871e6a699155ae546a9ec8e2e0f2b8eff7298c383aa8ec6a8022c",
+   "hairPx": 37353,
+   "alongShare": 0.037,
+   "hairPxWhereTheWayIsPlain": 36378,
+   "alongShare_whereTheWayIsPlain": 0.0362,
+   "fineOneWayness_weighedMean": 0.9449,
+   "meanSlopeStrength": 5.49
+  }
+ }
+}
