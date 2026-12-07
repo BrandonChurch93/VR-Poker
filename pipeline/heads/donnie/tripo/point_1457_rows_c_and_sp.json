@@ -729,6 +729,204 @@
    },
    "stillsBy": "the hair's builder, on his bench tree 4bd5686b with tile tl18 (sha256 a464595a) put on by the bench; handed over 12:22 AM MT Dec 7 with their records; the readers run here are his at 656f81298 (he names 97a797107 or before)",
    "setAside": "B2207 / B2216 (2): rows C and SP are set aside for the T15 bind alone, NOT MET by name"
+  },
+  "rough_sha256_fa1c1f2c_on_the_scratch_checkout_b08c7556": {
+   "sha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+   "rowC": {
+    "hairPxOnTheLine": 12,
+    "firstLastX": [
+     1728,
+     1739
+    ],
+    "met": false,
+    "lines": {
+     "568": {
+      "hairPx": 12,
+      "firstLastX": [
+       1728,
+       1739
+      ],
+      "leastLum": 1.6
+     },
+     "569": {
+      "hairPx": 12,
+      "firstLastX": [
+       1728,
+       1739
+      ],
+      "leastLum": 1.9
+     },
+     "570": {
+      "hairPx": 12,
+      "firstLastX": [
+       1728,
+       1739
+      ],
+      "leastLum": 0.3
+     },
+     "571": {
+      "hairPx": 12,
+      "firstLastX": [
+       1728,
+       1739
+      ],
+      "leastLum": 1.6
+     },
+     "572": {
+      "hairPx": 12,
+      "firstLastX": [
+       1728,
+       1739
+      ],
+      "leastLum": 1.0
+     }
+    },
+    "lumOnTheLine": [
+     214,
+     213,
+     212,
+     212,
+     213,
+     213,
+     214,
+     216,
+     216,
+     215,
+     214,
+     213,
+     212,
+     211,
+     211,
+     209,
+     208,
+     205,
+     202,
+     202,
+     201,
+     198,
+     196,
+     194,
+     195,
+     193,
+     190,
+     190,
+     190,
+     187,
+     185,
+     180,
+     177,
+     175,
+     174,
+     175,
+     178,
+     179,
+     178,
+     180,
+     177,
+     174,
+     178,
+     161,
+     123,
+     108,
+     102,
+     96,
+     20,
+     0,
+     34,
+     24,
+     37,
+     44,
+     34,
+     4,
+     20,
+     21,
+     3,
+     2
+    ],
+    "stillSha256": "e99510ccf851501e3beb719b21c4083e1c62c810040a71eea52ad0b9ccf9c8ee",
+    "record": {
+     "checkout": {
+      "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+      "filesThatDifferFromTheCommit": 0
+     },
+     "head": {
+      "file": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/donnie-head.rough.glb",
+      "sha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+      "bytes": 3542804,
+      "timesAsked": 1
+     },
+     "drawer": "swiftshader",
+     "cameraOfThisStill": {
+      "name": "x1",
+      "fov": 70,
+      "aim": [
+       0,
+       1.25,
+       -0.88
+      ],
+      "rise": 0,
+      "side": 0
+     }
+    }
+   },
+   "rowSP": {
+    "lighterPx": 26,
+    "met": false,
+    "darkerPx": 188,
+    "lighterSpan_x0_y0_x1_y1": [
+     1223,
+     756,
+     1251,
+     770
+    ],
+    "lighterMeanRgb": [
+     67.5,
+     40.2,
+     40.3
+    ],
+    "stillSha256": "704c6371e8b8d18d37fb4f42f784e16906e5712f6408bfb9e6c5bd52c693bd0d",
+    "record": {
+     "checkout": {
+      "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+      "filesThatDifferFromTheCommit": 0
+     },
+     "head": {
+      "file": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/donnie-head.rough.glb",
+      "sha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+      "bytes": 3542804,
+      "timesAsked": 1
+     },
+     "drawer": "swiftshader",
+     "cameraOfThisStill": {
+      "name": "x3",
+      "fov": 26.3,
+      "aim": [
+       0.698,
+       1.32,
+       0.041
+      ],
+      "rise": 0,
+      "side": 0
+     }
+    }
+   },
+   "bothMetOnThisOneCopy": false,
+   "readAgain": {
+    "says": "B2711 (1): read on the rough file of commit 86a104da (sha256 fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20), handed by --heads on the scratch checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8, NOT on the hair's builder's game tree 4bd5686b that the older entries were drawn on. On this page his own file reads 10 hair px on row C's line (the older entries' his file: 1), so the line does not cross the same place of the picture as on his tree and this entry's numbers are not set against the older entries'. His file's numbers on this page are kept beside this entry.",
+    "hisFileOnThisPage": {
+     "rowC": {
+      "stillSha256": "a4495b7332d3964656683ddca8d410e3ea69c44faa31f69b1b20535fee9f894e",
+      "hairPxOnTheLine": 10,
+      "firstLastX": [
+       1730,
+       1739
+      ]
+     },
+     "rowSP": {
+      "stillSha256": "d10db36ba80a5fa9b5a9e9ec5e970745beaedcf79e4801628c85e411eaeed37b"
+     }
+    }
+   }
   }
  }
 }
