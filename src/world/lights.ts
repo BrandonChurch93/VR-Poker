@@ -194,7 +194,7 @@ export interface EyePointUniforms {
  * Lifted from 0.85 to 3.0 so the catchlight clears >= 235 lum on the dark disc
  * on both tiers while leaving every pixel outside the eyes unchanged.
  */
-export const EYE_SPEC_KNEE = 3.0;
+export const EYE_SPEC_KNEE = 3.60;
 
 /**
  * Lamp-scaled sclera fill on Vince's `clay_eye` material (B1355 (4) / B1377 (6) / B1570 (3)).
@@ -210,10 +210,10 @@ export const VINCE_EYE_SCLERA_TARGET: readonly [number, number, number] = [0.80,
  * Lifts Sal's eye whites to V1's target with zero new draws and zero new lights;
  * scales with `now.lamp` and drops to 0 when the lamp is out.
  */
-export const SAL_EYE_SCLERA_FILL_ROUGH: readonly [number, number, number] = [2.52, 0.97, 0.54];
-export const SAL_EYE_SCLERA_FILL_FILM: readonly [number, number, number] = [1.26, 0.40, 0.19];
-/** Linear diffuse radiance target `[R, G, B]` for Sal's shade-gated sclera fill (B1424 (3)): backs off as direct+indirect light rises so rest, laugh, and turns all stay within 12 of V1 with 0 px at 255 on both tiers. */
-export const SAL_EYE_SCLERA_TARGET: readonly [number, number, number] = [1.06, 0.40, 0.225];
+export const SAL_EYE_SCLERA_FILL_ROUGH: readonly [number, number, number] = [0.54, 0.54, 0.48];
+export const SAL_EYE_SCLERA_FILL_FILM: readonly [number, number, number] = [0.54, 0.54, 0.48];
+/** B2737 (1) / w64 (4/4): Sal uses neutral lamp-scaled sclera fill (`SAL_EYE_SCLERA_FILL_*`) with no flat orange target so sclera keeps natural shading and stays under 235. */
+export const SAL_EYE_SCLERA_TARGET: readonly [number, number, number] | null = null;
 
 /**
  * Lamp-scaled sclera fill on Donnie's `donnie_clay_eye` material (both tiers; B1404 (4)).
@@ -345,7 +345,11 @@ export const injectEyePointShader = (
     "    vec3 wHalf = normalize( wLightDir + geometryViewDir );",
     "    float wLean = dot( wHalf, wForward );",
     "    if ( wLean > 0.0 ) {",
-    `      vec3 wAt = ( sqrt( ${keep2.toFixed(6)} * ( wLean * wLean - 1.0 ) + 1.0 ) - ${keep.toFixed(6)} * wLean ) * wHalf + ${keep.toFixed(6)} * wForward;`,
+    "      vec3 wTan = wHalf - wLean * wForward;",
+    "      float wTanLen = length( wTan );",
+    "      vec3 wHalfCap = ( wTanLen > 0.42 ) ? normalize( wForward * sqrt( 1.0 - 0.42 * 0.42 ) + ( wTan / wTanLen ) * 0.42 ) : wHalf;",
+    "      float wLeanCap = dot( wHalfCap, wForward );",
+    `      vec3 wAt = ( sqrt( ${keep2.toFixed(6)} * ( wLeanCap * wLeanCap - 1.0 ) + 1.0 ) - ${keep.toFixed(6)} * wLeanCap ) * wHalfCap + ${keep.toFixed(6)} * wForward;`,
     "      vec3 wBall = normalize( geometryPosition - modelViewMatrix[ 3 ].xyz );",
     "      vec3 wCornea = wBall - wAt + wHalf;",
     "      wCornea /= max( length( wCornea ), 0.0001 );",
@@ -426,7 +430,7 @@ export const tagBuiltEyes = (
             : underDonnie && mat.name === "donnie_clay_eye"
               ? DONNIE_EYE_SCLERA_FILL
               : null;
-    const scleraTarget =
+    const scleraTarget: readonly [number, number, number] | null =
       underVince && mat.name === "clay_eye"
         ? VINCE_EYE_SCLERA_TARGET
         : underSal && (mat.name === "clay_eye_atlas" || mat.name === "clay_eye.001")
@@ -439,8 +443,12 @@ export const tagBuiltEyes = (
       underDonnie && mat.name === "donnie_clay_eye" ? [0.50, 0.64] : null;
     const prevCompile = mat.onBeforeCompile;
     const prevKey = mat.customProgramCacheKey;
+    const targetKey = (t: readonly [number, number, number] | null): string =>
+      t
+        ? `.st.${t[0].toFixed(3)}.${t[1].toFixed(3)}.${t[2].toFixed(3)}${scleraPull ? ".p" : ""}${donnieShade ? `.ds.${donnieShade[0].toFixed(2)}.${donnieShade[1].toFixed(2)}` : ""}`
+        : "";
     const scleraKey = scleraFill
-      ? `.sf.${scleraFill[0].toFixed(3)}.${scleraFill[1].toFixed(3)}.${scleraFill[2].toFixed(3)}${scleraTarget ? `.st.${scleraTarget[0].toFixed(3)}.${scleraTarget[1].toFixed(3)}.${scleraTarget[2].toFixed(3)}${scleraPull ? ".p" : ""}${donnieShade ? `.ds.${donnieShade[0].toFixed(2)}.${donnieShade[1].toFixed(2)}` : ""}` : ""}`
+      ? `.sf.${scleraFill[0].toFixed(3)}.${scleraFill[1].toFixed(3)}.${scleraFill[2].toFixed(3)}${targetKey(scleraTarget)}`
       : "";
     const keySuffix = `|world.eye-point.${cfg.cornea.toFixed(3)}.${cfg.roughness.toFixed(3)}.${bias[0].toFixed(3)}.${bias[1].toFixed(3)}${scleraKey}`;
     mat.onBeforeCompile = (shader, renderer) => {
