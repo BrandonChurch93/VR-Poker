@@ -395,9 +395,14 @@ def generate_textures(level):
     # 2. Mid-Blue Denim Cuff & Sleeve PBR maps (H3/H4/H5: crisp diagonal 3x1 twill weave
     #    readable on BOTH film and rough, frayed pale cotton edge wear, TWO THIN rows of
     #    thin orange-brown thread — NEVER wide pink bands!)
-    denim_warp = hex_to_linear_rgb("#203e68")   # rich mid-blue indigo warp
-    denim_weft = hex_to_linear_rgb("#88a5c8")   # crisp pale cotton weft for unmistakable twill
-    denim_fade = hex_to_linear_rgb("#4c6e98")   # natural worn indigo fade
+    #    The weave's strength (ruling B2060, 7): on H3, H4 and H5 the sleeve's fine part reads 0.330 to 0.378 of its
+    #    smooth part (pipeline/look/bench/hands_tools/weave_measure.py); these sheets read 0.149 with the even ribs of
+    #    #203e68 and #88a5c8. The warp is darker and the weft paler, the weft lies in floats of its own paleness, and
+    #    the smooth part's median stays where it stood (86.6), so the sleeve is no lighter for it.
+    #    tests/hands.denim-weave.test.ts holds both numbers.
+    denim_warp = hex_to_linear_rgb("#0d284d")   # dark indigo warp
+    denim_weft = hex_to_linear_rgb("#a4ccff")   # pale cotton weft
+    denim_fade = hex_to_linear_rgb("#31629b")   # worn indigo
     fray_col   = hex_to_linear_rgb("#9fb5cf")   # subtle pale frayed cotton edge
 
     u_grid = np.linspace(0.0, 1.0, res, endpoint=False)
@@ -421,7 +426,15 @@ def generate_textures(level):
     wear = np.clip(0.32 * dn1 + 0.20 * dn2 + 0.12 * warp_slub, 0.0, 1.0)
 
     # Base woven denim color: crisp indigo warp + pale cotton twill flecks
-    weft_mix = np.clip(0.06 + 0.24 * twill_rib + 0.07 * wear, 0.0, 0.42)[..., None]
+    # The weft shows in floats: each stretch of a rib has its own paleness, none of it quite dark (the floor of 0.20).
+    # The colour's rib starts later in the phase than the height's (0.56 against 0.50): a narrower, paler thread.
+    # The height, the normal and the roughness keep the rib they had.
+    fleck_n = tileable_noise_2d(res, 200, SEED + 105)
+    # (three steps of paleness, not a ramp: the sheet's PNG is 1.10 MB with them and 1.29 MB without, and the left
+    # film file must stay under 10 MB)
+    fleck = 0.20 + 0.80 * np.round(np.clip((fleck_n - 0.20) / 0.50, 0.0, 1.0) * 2.0) / 2.0
+    rib_colour = np.clip((phase - 0.56) / 0.14, 0.0, 1.0) * np.clip((0.98 - phase) / 0.10, 0.0, 1.0)
+    weft_mix = np.clip(0.02 + 0.66 * rib_colour * fleck + 0.07 * wear, 0.0, 0.90)[..., None]
     denim_lin = denim_warp[None, None, :] * (1.0 - weft_mix) + denim_weft[None, None, :] * weft_mix
 
     # Natural indigo fading along sleeve creases & cuff fold ridges
@@ -429,7 +442,10 @@ def generate_textures(level):
         np.exp(-((vv - 0.012) / 0.010) ** 2) * 0.28
         + np.exp(-((vv - 0.186) / 0.011) ** 2) * 0.36
     )
-    fade_mix = np.clip(0.15 * wear + cuff_edge_fade, 0.0, 0.44)[..., None]
+    # Worn patches a third of the sheet across, as the sleeves of H3 and H4 carry
+    patch_n = tileable_noise_2d(res, 3, SEED + 106)
+    worn = np.clip((patch_n - 0.42) / 0.40, 0.0, 1.0)
+    fade_mix = np.clip(0.15 * wear + 0.30 * worn + cuff_edge_fade, 0.0, 0.60)[..., None]
     denim_lin = denim_lin * (1.0 - fade_mix) + denim_fade[None, None, :] * fade_mix
 
     # Subtle patchy frayed cotton edge right at wrist lip (v ~ 0.008) & cuff seam ridge (v ~ 0.189)
