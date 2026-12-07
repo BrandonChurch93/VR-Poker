@@ -1,0 +1,78 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/back_lines_bar.py",
+ "bend": "donnie.BL5.rest.json",
+ "box_x0_y0_x1_y1": [
+  1280,
+  560,
+  1350,
+  598
+ ],
+ "bars": {
+  "BLn_atMost": 5.64,
+  "BLc_atMostDeg": 18.25,
+  "largestBreak_underDeg": 15.7,
+  "whose": "the lead, B2501 (4): 1.25 times his file's 4.51 and 14.6; the break under 15.7"
+ },
+ "his": {
+  "still": "his.rough.x3.rest.rest.png",
+  "stillSha256": "f5bdec70c808cbce1b6fbf0685adce3eb24052b65d70df8af67b2ffae72e0dce",
+  "BLn": 4.511,
+  "BLc": 14.6
+ },
+ "kinds": {
+  "landed": {
+   "head": "donnie-head.rough.landed2.glb",
+   "headSha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+   "still": "landed.rough.x3.rest.rest.png",
+   "stillSha256": "8ebc0c7aa5ec54792a9a5903eb2a56919176077a360334067eafdf380d2b7544",
+   "BLn": 9.286,
+   "BLn_met": false,
+   "BLc": 20.0,
+   "BLc_met": false,
+   "largestBreakDeg": 31.3,
+   "largestBreak_edge": [
+    4904,
+    4907
+   ],
+   "largestBreak_met": false,
+   "edgesUnderTheBox": 18,
+   "BL_met": false
+  },
+  "bl4p": {
+   "head": "bl4p.glb",
+   "headSha256": "41cbb2167619832a02a7098228625217e15652f66856631fc18abccbf184872f",
+   "still": "bl4p.rough.x3.rest.rest.png",
+   "stillSha256": "1322dbdff46ea54fd34f02047fd1538caea199b5cc9406f6cd5c5a08df6cbfe3",
+   "BLn": 10.15,
+   "BLn_met": false,
+   "BLc": 12.0,
+   "BLc_met": true,
+   "largestBreakDeg": 89.6,
+   "largestBreak_edge": [
+    6712,
+    6829
+   ],
+   "largestBreak_met": false,
+   "edgesUnderTheBox": 225,
+   "BL_met": false
+  },
+  "bl4r": {
+   "head": "bl4r.glb",
+   "headSha256": "a1b6e64bd3deaafc7ca4963cffa1dae4a0e2f4bb410e82f0be5312030ca3403d",
+   "still": "bl4r.rough.x3.rest.rest.png",
+   "stillSha256": "885ce9dfabad72607557d6900c5a297cae101e3edc986afa9ebb8ed60c526a00",
+   "BLn": 10.639,
+   "BLn_met": false,
+   "BLc": 11.61,
+   "BLc_met": true,
+   "largestBreakDeg": 88.8,
+   "largestBreak_edge": [
+    6712,
+    6829
+   ],
+   "largestBreak_met": false,
+   "edgesUnderTheBox": 225,
+   "BL_met": false
+  }
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/stem_beads_row.py",
+ "box": [
+  1170,
+  600,
+  1260,
+  760
+ ],
+ "third": "lower",
+ "hairPx": "lum under 60, worn in 2 px",
+ "finePx": 1.0,
+ "broadPx": 10.0,
+ "stills": {
+  "his": {
+   "still": "his.rough.x3.rest.rest.png",
+   "stillSha256": "f5bdec70c808cbce1b6fbf0685adce3eb24052b65d70df8af67b2ffae72e0dce",
+   "hairPx": 1644,
+   "linesY_ofTheThird": [
+    706,
+    760
+   ],
+   "hairLinesY_inTheBox": [
+    600,
+    760
+   ],
+   "stepAlongOverStepAcross": 0.1626,
+   "stepAlong_mean": 0.862,
+   "stepAcross_mean": 5.3,
+   "bandsWay_degFromLevel_fallingToTheRightPositive": 0.49,
+   "meanLum": 10.39
+  },
+  "landed": {
+   "still": "landed.rough.x3.rest.rest.png",
+   "stillSha256": "8ebc0c7aa5ec54792a9a5903eb2a56919176077a360334067eafdf380d2b7544",
+   "hairPx": 2222,
+   "linesY_ofTheThird": [
+    706,
+    760
+   ],
+   "hairLinesY_inTheBox": [
+    600,
+    760
+   ],
+   "stepAlongOverStepAcross": 0.2771,
+   "stepAlong_mean": 1.594,
+   "stepAcross_mean": 5.753,
+   "bandsWay_degFromLevel_fallingToTheRightPositive": 7.65,
+   "meanLum": 12.41,
+   "atOrUnderTheBar": false
+  },
+  "bl4p": {
+   "still": "bl4p.rough.x3.rest.rest.png",
+   "stillSha256": "1322dbdff46ea54fd34f02047fd1538caea199b5cc9406f6cd5c5a08df6cbfe3",
+   "hairPx": 2222,
+   "linesY_ofTheThird": [
+    706,
+    760
+   ],
+   "hairLinesY_inTheBox": [
+    600,
+    760
+   ],
+   "stepAlongOverStepAcross": 0.2771,
+   "stepAlong_mean": 1.594,
+   "stepAcross_mean": 5.753,
+   "bandsWay_degFromLevel_fallingToTheRightPositive": 7.65,
+   "meanLum": 12.41,
+   "atOrUnderTheBar": false
+  }
+ },
+ "bar_hisPlus0.05": 0.2126
+}
