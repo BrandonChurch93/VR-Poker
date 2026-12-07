@@ -12,7 +12,7 @@ import type { Pose, Quat, Thing, Vec3, World } from "../../core/world";
 import { pathAt, pathEnd, wayLeftOf, wayShareOf } from "./cards";
 import { qLying } from "./kinds";
 import type { ManName } from "../../game/events";
-import { aloneSteps, handStepsOf, hasGiver, landingTickOf, moveOf, placeOnMove, waitingForHisAction, type HandMove, type HandSteps, type MovePart } from "./handsteps";
+import { aloneSteps, handStepsOf, hasGiver, landingTickOf, moveOf, placeOnMove, touchTickOf, waitingForHisAction, type HandMove, type HandSteps, type MovePart } from "./handsteps";
 
 const fin = (v: unknown, fallback = 0): number => {
   const n = Number(v);
@@ -35,6 +35,43 @@ export const stepsOnMove = (list: readonly Thing[], t: Thing): { move: HandMove;
   if (steps) return { move, steps };
   const alone = hasGiver(move.seat) ? aloneSteps(move, Number(t.data.mvKnown)) : null;
   return alone ? { ...alone, alone: true } : null;
+};
+
+/** A move that goes alone from where the thing lay, from `at` on (as `aloneSteps`): it stands until then. */
+const aloneFrom = (move: HandMove, at: number): { move: HandMove; steps: HandSteps; alone: true } => ({
+  move: { ...move, cutAt: at },
+  steps: { touch: Number.MAX_SAFE_INTEGER, letGo: Number.MAX_SAFE_INTEGER, holdAt: () => [move.from[0], move.from[1], move.from[2]] },
+  alone: true,
+});
+
+/**
+ * THE DRAWN STACK WAITS FOR THE TICK ITS MAN'S SCENE NAMES (the lead's B2817 (1); handsteps.ts,
+ * `registerTouchTick`). `on` is what the stack is drawn by with no tick named (the giver's steps, a move that
+ * goes alone, or null: drawn where the world has it). With no tick named, or one at or before the tick the
+ * stack first moves by `on`, `on` is given back as it is: the draw is as it was, to the last bit.
+ * With a later tick named the stack stands where it lay until that tick, and then:
+ *   - the giver's hand still has it by its own steps (the named tick is at or before its let go, and his
+ *     action is not cut before it): it rides at the giver's hold from the named tick, as it sits in the hold
+ *     at that tick (no jump), and is let go as the giver says;
+ *   - else (the giver's hand has let go, his action was cut, or there are no steps): it goes alone from
+ *     where it lay to its landing place, as a move cut before the touch does, in 0.2 s or more.
+ * While `Infinity` is named it stands. Its first step away from where it lay is after the named tick.
+ * Only the drawing: nothing of the world is read but the move, and nothing is written.
+ */
+const withNamedTouch = (world: Readonly<World>, t: Thing, on: { move: HandMove; steps: HandSteps; alone?: true } | null, tick: number): { move: HandMove; steps: HandSteps; alone?: true } | null => {
+  if (t.kind !== "stack" || typeof t.data.mvSeat !== "string" || t.heldBy !== null) return on;
+  const move = on ? on.move : moveOf(t, landingOf(world.things.list, t));
+  if (!move) return on;
+  const named = touchTickOf(move, tick, world);
+  if (named === null) return on;
+  if (!on) return named <= move.first ? on : aloneFrom(move, named);
+  const { steps } = on;
+  const cut = move.cutAt !== null && move.cutAt <= steps.letGo ? move.cutAt : null;
+  const movesFirst = cut !== null && cut < steps.touch ? cut : steps.touch;
+  if (named <= movesFirst) return on;
+  const ridesUntil = cut === null ? steps.letGo : cut;
+  if (named <= ridesUntil) return { move, steps: { touch: named, letGo: steps.letGo, holdAt: steps.holdAt } };
+  return aloneFrom(move, named);
 };
 
 /** What `drawnOnMove` says: the place and the turn, what the thing is doing, and whether it is drawn at all. */
@@ -87,7 +124,7 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove |
   // His action for the move is not written yet (a puppet step at most): at a seat with a giver the thing waits where it lay.
   const waits = t.heldBy === null ? waitingForHisAction(t) : null;
   if (waits) return hasGiver(t.data.mvSeat as ManName) ? { p: waits, q: qLying(fin(t.data.fromYaw, 0), t.kind === "card" ? t.data.mvFace === true : true), part: "stands", hidden: notOutYet(t) } : null;
-  const on = stepsOnMove(list, t);
+  const on = withNamedTouch(world, t, stepsOnMove(list, t), tick);
   if (!on) return null;
   const { move, steps } = on;
   const tickHz = config.clock.tickHz;
