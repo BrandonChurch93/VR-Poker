@@ -5,6 +5,7 @@
 // double/triple rings, red/green bullseye, and sisal grain.
 import * as THREE from "three";
 import { worldMaterial, type BakedLight, type Tier } from "../../world";
+import { getBakedDartboard } from "../../world/baked";
 import { places } from "./layout";
 
 // Standard clockface dartboard order clockwise from 12 o'clock (20 at top).
@@ -161,36 +162,42 @@ export const dartboardTexture = (tier: Tier): THREE.DataTexture => {
   const cached = dartboardTextures.get(size);
   if (cached) return cached;
 
-  const data = new Uint8Array(size * size * 4);
-  // 2x2 supersampling for crisp anti-aliased radial wedges, rings, and numbers.
-  const offsets = [-0.25, 0.25];
-  for (let py = 0; py < size; py++) {
-    for (let px = 0; px < size; px++) {
-      let sr = 0;
-      let sg = 0;
-      let sb = 0;
-      for (const oy of offsets) {
-        const ny = ((py + 0.5 + oy) / size) * 2 - 1;
-        for (const ox of offsets) {
-          const nx = ((px + 0.5 + ox) / size) * 2 - 1;
-          const c = sampleBoard(nx, ny);
-          sr += c[0];
-          sg += c[1];
-          sb += c[2];
+  const baked = getBakedDartboard(size);
+  let data: Uint8Array;
+  if (baked) {
+    data = baked;
+  } else {
+    data = new Uint8Array(size * size * 4);
+    // 2x2 supersampling for crisp anti-aliased radial wedges, rings, and numbers.
+    const offsets = [-0.25, 0.25];
+    for (let py = 0; py < size; py++) {
+      for (let px = 0; px < size; px++) {
+        let sr = 0;
+        let sg = 0;
+        let sb = 0;
+        for (const oy of offsets) {
+          const ny = ((py + 0.5 + oy) / size) * 2 - 1;
+          for (const ox of offsets) {
+            const nx = ((px + 0.5 + ox) / size) * 2 - 1;
+            const c = sampleBoard(nx, ny);
+            sr += c[0];
+            sg += c[1];
+            sb += c[2];
+          }
         }
+        // Subtle vintage sisal bristle grain & gentle age vignette.
+        const nx = ((px + 0.5) / size) * 2 - 1;
+        const ny = ((py + 0.5) / size) * 2 - 1;
+        const r = Math.hypot(nx, ny);
+        const grain = 0.94 + 0.12 * hash2(px, py);
+        const vig = 1.0 - 0.12 * Math.min(1, r * r);
+        const scale = (grain * vig) / 4;
+        const idx = (py * size + px) * 4;
+        data[idx] = Math.max(0, Math.min(255, Math.round(sr * scale)));
+        data[idx + 1] = Math.max(0, Math.min(255, Math.round(sg * scale)));
+        data[idx + 2] = Math.max(0, Math.min(255, Math.round(sb * scale)));
+        data[idx + 3] = 255;
       }
-      // Subtle vintage sisal bristle grain & gentle age vignette.
-      const nx = ((px + 0.5) / size) * 2 - 1;
-      const ny = ((py + 0.5) / size) * 2 - 1;
-      const r = Math.hypot(nx, ny);
-      const grain = 0.94 + 0.12 * hash2(px, py);
-      const vig = 1.0 - 0.12 * Math.min(1, r * r);
-      const scale = (grain * vig) / 4;
-      const idx = (py * size + px) * 4;
-      data[idx] = Math.max(0, Math.min(255, Math.round(sr * scale)));
-      data[idx + 1] = Math.max(0, Math.min(255, Math.round(sg * scale)));
-      data[idx + 2] = Math.max(0, Math.min(255, Math.round(sb * scale)));
-      data[idx + 3] = 255;
     }
   }
 

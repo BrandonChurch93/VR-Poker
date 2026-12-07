@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { look } from "../core/config";
 import { STAND_IN_COLOUR } from "../core/parts";
 import { groupGains, layerPixels, materialNumbers, type MaterialName, type MaterialNumbers } from "./look";
+import { getBakedLayer } from "./baked";
 import { makeLayer, type Layer } from "./textures";
 
 export type Tier = "rough" | "preview" | "film";
@@ -19,7 +20,7 @@ export const layerOf = (name: MaterialName, tier: Tier): { layer: Layer; texture
   const key = `${name}.${px}`;
   let kept = layers.get(key);
   if (!kept) {
-    const layer = makeLayer(materialNumbers(name).layer, px);
+    const layer = getBakedLayer(name, px) ?? makeLayer(materialNumbers(name).layer, px);
     const texture = new THREE.DataTexture(layer.data, px, px, THREE.RGBAFormat, THREE.UnsignedByteType);
     texture.name = `world.layer.${key}`;
     texture.colorSpace = THREE.NoColorSpace;
