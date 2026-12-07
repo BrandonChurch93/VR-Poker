@@ -2,7 +2,7 @@
 """The strand count's forecasts, row by row over the whole hair (Donnie, after SB2's corner was read), and a TRIAL that re-fits them. Trial copies only; nothing bound.
 
   READ   python3 -B flow_forecast_refit.py --head head.glb --json out.json
-  TRIAL  python3 -B flow_forecast_refit.py --head head.glb --refit trial.glb --json out.json [--lamC 0.3] [--lamN 0.002] [--zone x0,x1,y0,y1,z0,z1] [--noNormal] [--onlyOff deg]
+  TRIAL  python3 -B flow_forecast_refit.py --head head.glb --refit trial.glb --json out.json [--lamC 0.3] [--lamN 0.002] [--zone x0,x1,y0,y1,z0,z1] [--noNormal] [--onlyOff deg] [--turnDeg d --turnZone x0,x1,y0,y1,z0,z1 --soft mm]
 
 THE DRAW (src/faces/strand-tile.ts lines 10, 11): at a px of a three-point row the count is c = mix(c_i - G_i . P_i) + mix(G_i) . P = the mix, by the px's place,
 of each point's own straight forecast f_i(P) = c_i + G_i . (P - P_i) (c_i = `_FLOW`, G_i = `_FLOWG`). Where the three forecasts agree at P the count's slope in
@@ -17,7 +17,9 @@ normal (N x G, the file's way AT the point, is not changed by it). Least squares
 each shared edge's middle the forecasts of its two points and of the two rows' third points agree (3 lines an edge), points at one place keep one count; against
 --lamC x dc and --lamN x a (the cost of a change: dc of 1 mm costs as a disagreement of lamC mm; a of 1 as lamN metres). No point, row, normal, texel or
 unwrapping changes; only `_FLOW` and `_FLOWG` of hair points. --onlyOff deg (fg3): only the points of all-hair rows whose drawn way stands over deg off the
-file's way at the row's middle (as read BEFORE) are let free; every other hair point is held as it is. Told: the same READ before and after, and the changes' sizes.
+file's way at the row's middle (as read BEFORE) are let free; every other hair point is held as it is. --turnDeg d (row FT's trial): BEFORE the fit the slope G of
+every hair point inside --turnZone (mm) is turned d degrees about the point's own stored normal (the strand's way N x G turns with it, the rate keeps), the turn
+falling smoothly to nothing over --soft mm outside the zone; the BEFORE reading of --onlyOff is then made on the turned slopes, and the turned points are let free. Told: the same READ before and after, and the changes' sizes.
 """
 import sys, os, json, argparse, hashlib
 import numpy as np
@@ -61,7 +63,7 @@ def read(P, Th, c, G, zone_of):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--json', required=True); ap.add_argument('--refit'); ap.add_argument('--lamC', type=float, default=0.3); ap.add_argument('--lamN', type=float, default=0.002)
-    ap.add_argument('--zone'); ap.add_argument('--noNormal', action='store_true'); ap.add_argument('--onlyOff', type=float); ap.add_argument('--mesh', default='head'); ap.add_argument('--hair', type=int, default=6); a = ap.parse_args()
+    ap.add_argument('--zone'); ap.add_argument('--noNormal', action='store_true'); ap.add_argument('--onlyOff', type=float); ap.add_argument('--turnDeg', type=float); ap.add_argument('--turnZone'); ap.add_argument('--soft', type=float, default=0.0); ap.add_argument('--mesh', default='head'); ap.add_argument('--hair', type=int, default=6); a = ap.parse_args()
     J, B = g.load(a.head); mi, pr = g.mesh(J, B, a.mesh); M = g.read_mesh(J, B, a.mesh); T = M['T']; P = M['P']; N = unit(M['N']); part = M['part'].ravel()
     if '_FLOWG' not in pr['attributes']: print('STOP: the head carries no point row _FLOWG'); sys.exit(2)
     c = g.acc(J, B, pr['attributes']['_FLOW']).astype(np.float64).ravel(); G = g.acc(J, B, pr['attributes']['_FLOWG']).astype(np.float64); Th = T[(part[T] == a.hair).all(1)]; hp = np.unique(Th)
@@ -69,10 +71,15 @@ def main():
     before, pairs = read(P, Th, c, G, zone_of); out = {'tool': 'pipeline/look/bench/donnie_hair/tools/flow_forecast_refit.py', 'head': a.head, 'headSha256': hashlib.sha256(open(a.head, 'rb').read()).hexdigest(), 'allHairRows': int(len(Th)), 'hairPoints': int(len(hp)), 'before': before}
     for k, v in before.items(): print('BEFORE', k, v)
     if a.refit:
-        free = np.ones(len(hp), bool)
+        free = np.ones(len(hp), bool); turned = np.zeros(len(P), bool)
+        if a.turnDeg is not None:
+            z = [float(v) / 1000 for v in a.turnZone.split(',')]; Q = P[hp]; lo = np.array([z[0], z[2], z[4]]); hi = np.array([z[1], z[3], z[5]]); dist = np.linalg.norm(np.maximum(np.maximum(lo - Q, Q - hi), 0), axis=1)
+            w = np.ones(len(hp)) if a.soft <= 0 else np.clip(1 - dist / (a.soft / 1000), 0, 1); w = w * w * (3 - 2 * w) if a.soft > 0 else (dist <= 0).astype(float); th = np.radians(a.turnDeg) * w; n = N[hp]; v = G[hp]
+            G = G.copy(); G[hp] = v * np.cos(th)[:, None] + np.cross(n, v) * np.sin(th)[:, None] + n * ((n * v).sum(1) * (1 - np.cos(th)))[:, None]; turned[hp[w > 0]] = True
+            out['turn'] = {'deg': a.turnDeg, 'zoneMm': a.turnZone, 'softMm': a.soft, 'pointsTurned': int((w > 0).sum()), 'pointsTurnedInFull': int((w >= 1).sum())}; mid0, pairs0 = read(P, Th, c, G, zone_of); out['afterTheTurnBeforeTheFit'] = mid0
         if a.zone: z = [float(v) / 1000 for v in a.zone.split(',')]; Q = P[hp]; free = (Q[:, 0] >= z[0]) & (Q[:, 0] <= z[1]) & (Q[:, 1] >= z[2]) & (Q[:, 1] <= z[3]) & (Q[:, 2] >= z[4]) & (Q[:, 2] <= z[5])
         if a.onlyOff is not None:
-            n_, _, gw_, mid_ = geometry(P, Th); gf_, gd_, _ = slope_at(P, Th, n_, gw_, c, G, mid_, np.full((len(Th), 3), 1 / 3)); off = lines_angle(gf_, gd_) > a.onlyOff; fp = np.zeros(len(P), bool); fp[np.unique(Th[off])] = True; free &= fp[hp]; out['rowsOverTheAngle'] = int(off.sum())
+            n_, _, gw_, mid_ = geometry(P, Th); gf_, gd_, _ = slope_at(P, Th, n_, gw_, c, G, mid_, np.full((len(Th), 3), 1 / 3)); off = lines_angle(gf_, gd_) > a.onlyOff; fp = np.zeros(len(P), bool); fp[np.unique(Th[off])] = True; free &= (fp[hp] | turned[hp]); out['rowsOverTheAngle'] = int(off.sum())
         nh = len(hp); ix = -np.ones(len(P), int); ix[hp] = np.arange(nh); nv = nh * (1 if a.noNormal else 2); R, Cc, V, rhs = [], [], [], []; r = 0
         def line(terms, Q):      # sum over (sign, point) of sign x f_point(Q) = 0
             nonlocal r; b = 0.0
