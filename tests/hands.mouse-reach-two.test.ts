@@ -279,7 +279,8 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
             const off = Math.hypot(at[0] - ans[0], at[2] - ans[1]) * 1000;
             ansMost = Math.max(ansMost, ansOff);
             // (the table's rule that sent it on by a way, if one did: the lead's B1865, 2; the table's 40811bae)
-            const ruleRead = b.world.things.list.find((t) => t.id === id)?.data.letGoRule;
+            const ruleRead = b.world.things.list.find((t) => t.id === id)?.data
+              .letGoRule;
             const rule = typeof ruleRead === "string" ? ruleRead : "none";
             if (process.env.REACH_ROWS)
               console.log(
@@ -392,6 +393,11 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
         expect(b.holder(card.id), `${say}: let go`).toBeNull();
         expect(still, `${say}: the card lies still`).toBe(6);
         const rest = was;
+        // (on a table whose let-go takes the place the hand names, the lead's B1908, 2 and B1950, 1, the table's
+        // own answer is its free place for the named place, not where a slide would end: the bench asks it on the
+        // tick the place is named)
+        const given = tablePort.letGoTakesPlace ? b.answer(card.id) : null;
+        if (given) told = [given[0], rest[1], given[1]];
         const offMm = Math.hypot(rest[0] - px, rest[2] - pz) * 1000;
         if (process.env.REACH_ROWS)
           console.log(

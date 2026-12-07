@@ -101,9 +101,31 @@ export const bench = (side: HandSide, port: TablePort = tablePort) => {
   let glassWas = glassAt();
   let glassPushedMm = 0;
   let glassSettling = 0;
+  // A PLACE THE HAND NAMED AND DID NOT ASK FOR (the lead's B1950, 1: "the hand names the pointer's place bare and
+  // makes no freePlace call; the table's let-go finds the free place"; where the place is taken "the thing rests at
+  // the table's own answer"). On the tick the hands' slice names a place for the thing it lets go (more[side].sentTo)
+  // the bench, not the hand, asks the table's free place for that place, and the answer is kept as the table's
+  // answer for the thing: the rows read the distance from it as before (B1603, 5).
+  let namedTick = -1;
+  const readNamed = () => {
+    if (!port.freePlace) return;
+    const more = world.hands.more as unknown as Record<
+      string,
+      | { sentTo?: { id: string; at: [number, number]; tick: number } | null }
+      | undefined
+    >;
+    for (const x of HAND_SIDES) {
+      const sent = more[x]?.sentTo;
+      if (!sent || sent.tick <= namedTick) continue;
+      namedTick = sent.tick;
+      const at: [number, number] = [sent.at[0], sent.at[1]];
+      asks.push({ id: sent.id, at, gave: port.freePlace(world, sent.id, at) });
+    }
+  };
   const step = (n = 1) => {
     for (let i = 0; i < n; i++) {
       engine.step(1);
+      readNamed();
       const now = glassAt();
       if (glassHeld()) {
         glassStood = null;
