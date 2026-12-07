@@ -120,6 +120,27 @@ export const BREATH_M = SAL.idle.breathM;
  * after a step and the hold stepped 28.0 mm there (seed 2, tick 42,171; tests/men.salholdstands).
  */
 export const STEP_BREATH_RIDE_M = 0.001;
+/**
+ * The top of the money standing in his stacks' place on the table (stacks, the roll, bills), metres up in the
+ * room; 0 with none. His right hand is lifted clear of it (`liftBlendClearance`). Read from the world's things on
+ * the tick drawn, so it changes on the tick the money lands or leaves, whole step of his body or not
+ * (tests/scene.sal.body-wholestep tells those ticks apart by this number).
+ */
+export const moneyTopInSalsPlace = (world: unknown): number => {
+  const list = (world as { things?: { list?: readonly Thing[] } } | null | undefined)?.things?.list;
+  let top = 0;
+  if (list) {
+    for (const t of list) {
+      if (!t || t.where !== "table") continue;
+      if (t.kind !== "stack" && t.kind !== "roll" && t.kind !== "bill") continue;
+      if (t.p[0] >= -0.45 && t.p[0] <= -0.04 && t.p[2] >= -0.46 && t.p[2] <= -0.12) {
+        const topY = t.p[1] + (t.kind === "roll" ? 0.052 : 0.032);
+        if (topY > top) top = topY;
+      }
+    }
+  }
+  return top;
+};
 /** The bone the shoulders' turn and the breath go on: it carries both arms and the neck. */
 export const CHEST = "chest";
 
@@ -1466,19 +1487,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     const restRightNow = now.name.includes(".idle-at-the-table.") ? 1 : restRightWeightAt(now.name, now.step);
     let salStacksTopY = 0;
     const touchesMoney = s.action === "push a bet" || s.action === "pull in the pot" || s.action === "lose";
-    if (!touchesMoney || restRightNow > 0) {
-      const list = (safeWorld as { things?: { list?: readonly Thing[] } }).things?.list;
-      if (list) {
-        for (const t of list) {
-          if (!t || t.where !== "table") continue;
-          if (t.kind !== "stack" && t.kind !== "roll" && t.kind !== "bill") continue;
-          if (t.p[0] >= -0.45 && t.p[0] <= -0.04 && t.p[2] >= -0.46 && t.p[2] <= -0.12) {
-            const topY = t.p[1] + (t.kind === "roll" ? 0.052 : 0.032);
-            if (topY > salStacksTopY) salStacksTopY = topY;
-          }
-        }
-      }
-    }
+    if (!touchesMoney || restRightNow > 0) salStacksTopY = moneyTopInSalsPlace(safeWorld);
     if (blendBase && blendChain.length > 0) {
       const base = blendBase;
       const straight = !!cutSipEase && Number.isFinite(homingCutAt);
