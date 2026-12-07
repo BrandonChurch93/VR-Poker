@@ -40,14 +40,14 @@
    "closed": true,
    "teeth": false,
    "start": 0.238,
-   "end": 0.343
+   "end": 0.317
   },
   {
    "word": 0,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.343,
+   "start": 0.317,
    "end": 0.46
   },
   {

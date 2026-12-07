@@ -47,14 +47,14 @@
    "closed": true,
    "teeth": false,
    "start": 0.18,
-   "end": 0.303
+   "end": 0.259
   },
   {
    "word": 0,
    "sound": "OW1",
    "closed": false,
    "teeth": false,
-   "start": 0.303,
+   "start": 0.259,
    "end": 0.45
   },
   {
