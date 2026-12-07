@@ -79,10 +79,33 @@ export const cardPoseOfWorld = (world: Readonly<World>, c: ShowcaseConfig = defa
   return { p: [hc.p[0], hc.p[1] + 0.0009, hc.p[2]], q, scale: 1, how: "lying", heldBy: null };
 };
 
-/** A point of the room in the card's own frame, in metres of the card as it is printed (the scale taken out). */
-export const cardLocal = (pose: CardPose, room: Vec3): Vec3 => {
-  const l = rot(qConj(pose.q), sub(room, pose.p));
-  return [l[0] / pose.scale, l[1] / pose.scale, l[2] / pose.scale];
+// The two things `cardLocal` works with when it is handed an array to write into: the card's turn turned back, and
+// the point as it stands from the card's middle. Written anew on each such call, read at once, never given out.
+const LOCAL_TURN: Quat = [0, 0, 0, 1];
+const LOCAL_FROM: Vec3 = [0, 0, 0];
+/**
+ * A point of the room in the card's own frame, in metres of the card as it is printed (the scale taken out).
+ * Handed `out`, it writes the point there and makes no array; handed none, it makes the arrays it always made. The
+ * sums are the same ones in the same order either way (the hands' `qConj`, `sub` and `rot`), so the same bits:
+ * held in tests/shop.finger-alloc.test.ts. `out` may not be `room`.
+ */
+export const cardLocal = (pose: CardPose, room: Vec3, out?: Vec3): Vec3 => {
+  if (!out) {
+    const l = rot(qConj(pose.q), sub(room, pose.p));
+    return [l[0] / pose.scale, l[1] / pose.scale, l[2] / pose.scale];
+  }
+  LOCAL_TURN[0] = -pose.q[0];
+  LOCAL_TURN[1] = -pose.q[1];
+  LOCAL_TURN[2] = -pose.q[2];
+  LOCAL_TURN[3] = pose.q[3];
+  LOCAL_FROM[0] = room[0] - pose.p[0];
+  LOCAL_FROM[1] = room[1] - pose.p[1];
+  LOCAL_FROM[2] = room[2] - pose.p[2];
+  rot(LOCAL_TURN, LOCAL_FROM, out);
+  out[0] = out[0] / pose.scale;
+  out[1] = out[1] / pose.scale;
+  out[2] = out[2] / pose.scale;
+  return out;
 };
 /** The point of the printed face with the texture's (u, v), in the room. */
 export const cardPointOfUv = (pose: CardPose, u: number, v: number, lift = 0): Vec3 => {
@@ -141,24 +164,73 @@ const INDEX_CHAIN: Vec3[] = [
  * shown curls, the index's chain, the chain's tip turned into the room), so the same number to the last bit; the
  * thumb's chain, the three other fingers', the knuckles and the pinch point are not made (the lead's B1449, 3: this
  * read stood at 2.72 s of the shop's 3.53 s in a night's take, MEASURED by the sound's owner). Held against
- * handPoints in tests/shop.touchtip.test.ts.
+ * handPoints in tests/shop.touchtip.test.ts. Handed `out`, the point is written there and no array is made for it
+ * (the hands' `toRoom` writes into the array it is handed); handed none, the point is a new array.
  */
-export const indexTipOf = (side: HandSide, wrist: Pose, pinch: number, curl: FiveFingers): Vec3 => toRoom(wrist, fingerChain(side, 1, shownCurls(pinch, curl)[1], INDEX_CHAIN)[3]);
+export const indexTipOf = (side: HandSide, wrist: Pose, pinch: number, curl: FiveFingers, out?: Vec3): Vec3 => toRoom(wrist, fingerChain(side, 1, shownCurls(pinch, curl)[1], INDEX_CHAIN)[3], out);
 
-/** Where the index fingertip of one hand is against the card. */
-export const fingerOnCard = (world: Readonly<World>, side: HandSide, pose: CardPose, state: Readonly<HouseCardState>, c: ShowcaseConfig = defaultConfig): FingerOnCard => {
-  const none: FingerOnCard = { side, uv: null, gapM: Infinity, touching: false, hit: { kind: "none" }, tip: null };
+/** Nothing is printed there. One object for every answer that says so: it is never written to. */
+const NO_HIT: HouseCardHitResult = Object.freeze({ kind: "none" }) as HouseCardHitResult;
+
+/**
+ * An answer of `fingerOnCard` that is kept and written anew on each call, with the arrays it writes into (the
+ * lead's B2078, 4). `f` is the answer; `f.uv` is `uv` or null, `f.tip` is `tip` or null; `local` is the fingertip
+ * in the card's own frame. Whoever keeps one reads `f` before the next call with it and gives out copies only.
+ */
+export interface KeptFinger {
+  f: FingerOnCard;
+  uv: [number, number];
+  tip: Vec3;
+  local: Vec3;
+}
+export const keptFinger = (side: HandSide): KeptFinger => ({ f: { side, uv: null, gapM: Infinity, touching: false, hit: NO_HIT, tip: null }, uv: [0, 0], tip: [0, 0, 0], local: [0, 0, 0] });
+
+/** The answer that says there is no fingertip to read, or none over the face: new, or written into the kept one. */
+const fingerOff = (side: HandSide, gapM: number, tip: Vec3 | null, kept: KeptFinger | undefined): FingerOnCard => {
+  if (!kept) return { side, uv: null, gapM, touching: false, hit: NO_HIT, tip };
+  const f = kept.f;
+  f.side = side;
+  f.uv = null;
+  f.gapM = gapM;
+  f.touching = false;
+  f.hit = NO_HIT;
+  f.tip = tip;
+  return f;
+};
+
+/**
+ * Where the index fingertip of one hand is against the card.
+ *
+ * Handed `kept`, it writes its answer into `kept.f` and makes no array and no object here: the fingertip goes into
+ * `kept.tip`, its place on the card into `kept.local`, the u and v into `kept.uv` (the lead's B2078, 4; before, each
+ * call made the answer, the answer for "nothing", the fingertip, three arrays for the card's frame and the u and v:
+ * 10.47 MB of a night of 7,200 ticks by one reading of a heap probe, Dec 6). Handed none, the answer and its arrays
+ * are new, as they were.
+ * The numbers are the same bits either way. Held in tests/shop.finger-alloc.test.ts.
+ */
+export const fingerOnCard = (world: Readonly<World>, side: HandSide, pose: CardPose, state: Readonly<HouseCardState>, c: ShowcaseConfig = defaultConfig, kept?: KeptFinger): FingerOnCard => {
   const hand = world.hands?.[side];
-  if (!hand || !hand.wrist || !finite(hand.wrist.p, 3) || !finite(hand.wrist.q, 4) || !finite(hand.curl, 5) || !Number.isFinite(hand.pinch)) return none;
-  const tip = indexTipOf(side, hand.wrist, hand.pinch, hand.curl);
-  if (!finite(tip, 3)) return none;
-  const l = cardLocal(pose, tip);
+  if (!hand || !hand.wrist || !finite(hand.wrist.p, 3) || !finite(hand.wrist.q, 4) || !finite(hand.curl, 5) || !Number.isFinite(hand.pinch)) return fingerOff(side, Infinity, null, kept);
+  const tip = indexTipOf(side, hand.wrist, hand.pinch, hand.curl, kept?.tip);
+  if (!finite(tip, 3)) return fingerOff(side, Infinity, null, kept);
+  const l = cardLocal(pose, tip, kept?.local);
   const u = l[0] / CARD_WIDTH_M + 0.5;
   const v = 0.5 - l[2] / CARD_HEIGHT_M;
   const gapM = (l[1] - CARD_THICKNESS_M * 0.5) * pose.scale - HAND.tipRadius;
-  if (u < 0 || u > 1 || v < 0 || v > 1) return { ...none, gapM, tip };
+  if (u < 0 || u > 1 || v < 0 || v > 1) return fingerOff(side, gapM, tip, kept);
   const touching = gapM <= TOUCH.touchM && gapM >= -TOUCH.throughM;
-  return { side, uv: [u, v], gapM, touching, hit: hitTestHouseCardUv(u, v, state, c), tip };
+  const hit = hitTestHouseCardUv(u, v, state, c);
+  if (!kept) return { side, uv: [u, v], gapM, touching, hit, tip };
+  const f = kept.f;
+  kept.uv[0] = u;
+  kept.uv[1] = v;
+  f.side = side;
+  f.uv = kept.uv;
+  f.gapM = gapM;
+  f.touching = touching;
+  f.hit = hit;
+  f.tip = tip;
+  return f;
 };
 
 /** What the reading remembers of one hand between ticks. */
@@ -166,9 +238,13 @@ interface FingerLatch {
   /** The fingertip has been off the face since its last touch. */
   armed: boolean;
   lastTapTick: number;
-  /** Where the fingertip was on the tick before, room space. */
-  tipBefore: Vec3 | null;
+  /** Where the fingertip was on the tick before, room space: the latch's own array, written anew each tick. */
+  tipBefore: Vec3;
+  /** There was a fingertip on the tick before. */
+  hasTipBefore: boolean;
 }
+/** A copy of an answer that stands whatever is read later. */
+const copyOfFinger = (f: FingerOnCard): FingerOnCard => ({ side: f.side, uv: f.uv ? [f.uv[0], f.uv[1]] : null, gapM: f.gapM, touching: f.touching, hit: f.hit, tip: f.tip ? [f.tip[0], f.tip[1], f.tip[2]] : null });
 export interface CardTouchReader {
   /**
    * The presses the player's fingers give the card on this tick, in order. `state` is the card as it is before
@@ -181,9 +257,12 @@ export interface CardTouchReader {
 }
 
 export const createCardTouchReader = (c: ShowcaseConfig = defaultConfig): CardTouchReader => {
-  const fresh = (): Record<HandSide, FingerLatch> => ({ left: { armed: false, lastTapTick: -Infinity, tipBefore: null }, right: { armed: false, lastTapTick: -Infinity, tipBefore: null } });
+  const fresh = (): Record<HandSide, FingerLatch> => ({ left: { armed: false, lastTapTick: -Infinity, tipBefore: [0, 0, 0], hasTipBefore: false }, right: { armed: false, lastTapTick: -Infinity, tipBefore: [0, 0, 0], hasTipBefore: false } });
   let cardBefore: Vec3 | null = null;
   let latch = fresh();
+  // Each hand's answer is kept and written anew on each tick (B2078, 4): `fingerOnCard` makes nothing for it. What
+  // has to outlast the tick is copied: the fingertip into the latch's own array, and `last()` gives copies.
+  const keptFingers: Record<HandSide, KeptFinger> = { left: keptFinger("left"), right: keptFinger("right") };
   let heldBefore: HandSide | null = null;
   let hovered: string | null = null;
   // The plate (BUY or BACK) a fingertip tapped last, and where it stood on the face. While that fingertip has not
@@ -229,15 +308,20 @@ export const createCardTouchReader = (c: ShowcaseConfig = defaultConfig): CardTo
         if (pose.heldBy === side) {
           // the hand that holds the card does not tap it, and after letting go it has to come off the face first
           l.armed = false;
-          l.tipBefore = null;
+          l.hasTipBefore = false;
           if (plateTapped?.side === side) plateTapped = null;
           continue;
         }
-        const f = fingerOnCard(world, side, pose, state, c);
+        const f = fingerOnCard(world, side, pose, state, c, keptFingers[side]);
         fingers.push(f);
         // how fast the fingertip itself comes at the face, room space
-        const toward = f.tip && l.tipBefore ? -((f.tip[0] - l.tipBefore[0]) * normal[0] + (f.tip[1] - l.tipBefore[1]) * normal[1] + (f.tip[2] - l.tipBefore[2]) * normal[2]) * hz : 0;
-        l.tipBefore = f.tip;
+        const toward = f.tip && l.hasTipBefore ? -((f.tip[0] - l.tipBefore[0]) * normal[0] + (f.tip[1] - l.tipBefore[1]) * normal[1] + (f.tip[2] - l.tipBefore[2]) * normal[2]) * hz : 0;
+        if (f.tip) {
+          l.tipBefore[0] = f.tip[0];
+          l.tipBefore[1] = f.tip[1];
+          l.tipBefore[2] = f.tip[2];
+          l.hasTipBefore = true;
+        } else l.hasTipBefore = false;
         if (f.gapM >= TOUCH.armM) l.armed = true;
         const cardStill = cardSpeed <= TOUCH.cardStillMetresPerSecond;
         let stillOnThePlate = false;
@@ -276,7 +360,8 @@ export const createCardTouchReader = (c: ShowcaseConfig = defaultConfig): CardTo
       seen = { pose, fingers, presses };
       return presses;
     },
-    last: () => seen,
+    // The fingers' answers are the kept ones, written anew on the next tick: what is given out is a copy of each.
+    last: () => ({ pose: seen.pose, fingers: seen.fingers.map(copyOfFinger), presses: seen.presses }),
     reset() {
       latch = fresh();
       cardBefore = null;
