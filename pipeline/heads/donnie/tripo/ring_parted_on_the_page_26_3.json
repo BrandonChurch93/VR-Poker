@@ -100,7 +100,7 @@
    ]
   },
   "rough": {
-   "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+   "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
    "named": {
     "still": "n26.rough.png",
     "sha256": "019239a87e404e273001d722b13540f9952cb4eb934b421b110ee9ca39354ca9"
@@ -108,7 +108,7 @@
    "marked": {
     "still": "wb26.rough.png",
     "sha256": "99e78d59a56ade1003e44bc734c5a6a3fef7828a786b8dec9398eb422a349aa7",
-    "headSha256": "101d0e21a4c8f22b8cfa500234a48843e5ff4798876e6b4bbce49a311b1d28b7"
+    "headSha256": "f1dfe3f4020614c3420b9b569366c5aa608b12d1aeec3da03a74e1061b1eada6"
    },
    "checkout": {
     "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
@@ -148,8 +148,8 @@
     "eyeLookInRight": 0.5954
    },
    "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
-   "namedStillsHeadSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
-   "markedStillsHeadSha256": "101d0e21a4c8f22b8cfa500234a48843e5ff4798876e6b4bbce49a311b1d28b7",
+   "namedStillsHeadSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+   "markedStillsHeadSha256": "f1dfe3f4020614c3420b9b569366c5aa608b12d1aeec3da03a74e1061b1eada6",
    "eyesFromThePicturesLeft": [
     {
      "pupilsMiddlePx": [
@@ -192,5 +192,5 @@
    ]
   }
  },
- "readAgain": "both tiers read again on checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8 (the joiner's 2e3f4fe7c4ede78ab40fc1f389256ea027124119 with this branch's two head files, rough sha256 205d9630 and film sha256 e5d84f06); the counting copies mark the pupil magenta (pupil_mark.py mark --pupil magenta): on this page the light's shader draws an eyeball px of high green in the white's colour, so a green pupil mark is drawn as white; the reader takes a magenta px for the pupil only where it is joined to the iris's mark. Before (rough sha256 90406a6d, film sha256 657a61c8, older pages), ringLum left and right eye of the picture: rough 35.0 and 28.6, film 34.1 and 27.0."
+ "readAgain": "both tiers read again on checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8 (the joiner's 2e3f4fe7c4ede78ab40fc1f389256ea027124119 with this branch's two head files, rough sha256 205d9630 and film sha256 e5d84f06); the counting copies mark the pupil magenta (pupil_mark.py mark --pupil magenta): on this page the light's shader draws an eyeball px of high green in the white's colour, so a green pupil mark is drawn as white; the reader takes a magenta px for the pupil only where it is joined to the iris's mark. Before (rough sha256 90406a6d, film sha256 657a61c8, older pages), ringLum left and right eye of the picture: rough 35.0 and 28.6, film 34.1 and 27.0. B2711 (1): rough read again on sha256 fa1c1f2c (the corner rows back, commit 86a104da), handed to the tools by --head on the same scratch checkout b08c7556; its counting copies were marked anew from that file. Every number of rough reads as on sha256 205d9630; only the sha256s differ (4 values)."
 }

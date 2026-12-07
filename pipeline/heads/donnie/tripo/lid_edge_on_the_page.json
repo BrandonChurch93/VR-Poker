@@ -276,8 +276,8 @@
     "sha256": "0047cadb89b9aa8ca39e5f13a7f9b0096d8881ebfb79ff86103c31a53d703599"
    },
    "tier": "rough",
-   "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
-   "markedCopySha256": "101d0e21a4c8f22b8cfa500234a48843e5ff4798876e6b4bbce49a311b1d28b7",
+   "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+   "markedCopySha256": "f1dfe3f4020614c3420b9b569366c5aa608b12d1aeec3da03a74e1061b1eada6",
    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
    "camera": {
     "placeM": [
@@ -529,5 +529,5 @@
    }
   }
  },
- "readAgain": "both tiers read again on checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8 (the joiner's 2e3f4fe7c4ede78ab40fc1f389256ea027124119 with this branch's two head files, rough sha256 205d9630 and film sha256 e5d84f06); the counting copies mark the pupil magenta (pupil_mark.py mark --pupil magenta): on this page the light's shader draws an eyeball px of high green in the white's colour, so a green pupil mark is drawn as white. Before (rough sha256 90406a6d, film sha256 657a61c8, older pages), left and right eye of the picture: rough ballPx 972 and 1187, crossed px 20 and 26, darkBeside 30 and 31; film ballPx 1215 and 1429, crossed px 0 and 1, darkBeside 162 and 204."
+ "readAgain": "both tiers read again on checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8 (the joiner's 2e3f4fe7c4ede78ab40fc1f389256ea027124119 with this branch's two head files, rough sha256 205d9630 and film sha256 e5d84f06); the counting copies mark the pupil magenta (pupil_mark.py mark --pupil magenta): on this page the light's shader draws an eyeball px of high green in the white's colour, so a green pupil mark is drawn as white. Before (rough sha256 90406a6d, film sha256 657a61c8, older pages), left and right eye of the picture: rough ballPx 972 and 1187, crossed px 20 and 26, darkBeside 30 and 31; film ballPx 1215 and 1429, crossed px 0 and 1, darkBeside 162 and 204. B2711 (1): rough read again on sha256 fa1c1f2c (the corner rows back, commit 86a104da), handed to the tools by --head on the same scratch checkout b08c7556; its counting copies were marked anew from that file. Every number of rough reads as on sha256 205d9630; only the sha256s differ (2 values)."
 }

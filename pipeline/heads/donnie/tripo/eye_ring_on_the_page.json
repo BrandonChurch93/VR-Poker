@@ -8,7 +8,7 @@
  },
  "tiers": {
   "rough": {
-   "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+   "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
    "stillSha256": "a1f6a582a3176e512bd2582fe50dc65573ce4b4969b68ba300beb4cab5d959c0",
    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
    "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
@@ -78,5 +78,5 @@
    "radiusPx": 46.4
   }
  },
- "readAgain": "both tiers read again on checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8 (the joiner's 2e3f4fe7c4ede78ab40fc1f389256ea027124119 with this branch's two head files, rough sha256 205d9630 and film sha256 e5d84f06) by the same reader, no box laid on the eye. Before: rough (sha256 90406a6d on 23d83cb0) ringL 16.2, pupilL 0.4, step 15.8, ringPx 1875; film (sha256 657a61c8 on f0953755) ringL 15.7, pupilL 8.9, step 6.8, ringPx 387 by the reader's own box."
+ "readAgain": "both tiers read again on checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8 (the joiner's 2e3f4fe7c4ede78ab40fc1f389256ea027124119 with this branch's two head files, rough sha256 205d9630 and film sha256 e5d84f06) by the same reader, no box laid on the eye. Before: rough (sha256 90406a6d on 23d83cb0) ringL 16.2, pupilL 0.4, step 15.8, ringPx 1875; film (sha256 657a61c8 on f0953755) ringL 15.7, pupilL 8.9, step 6.8, ringPx 387 by the reader's own box. B2711 (1): rough read again on sha256 fa1c1f2c (the corner rows back, commit 86a104da), handed to the tools by --head on the same scratch checkout b08c7556; its counting copies were marked anew from that file. 1 values of rough differ from the reading before."
 }

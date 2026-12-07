@@ -20,7 +20,7 @@
  "whoseBar": "the lead's, B2150 (4) (b)",
  "heads": {
   "named.rough": {
-   "sha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+   "sha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
    "tier": "rough",
    "stills": {
     "13.3": {
@@ -35,7 +35,7 @@
      "boxLaidOnTheEyeBy": {
       "markedStill": "wb13gl.rough.png",
       "markedStillSha256": "7389f10b872da802e2142c91e916062f444644e3332fedd5cf6864d9a85962d8",
-      "markedCopySha256": "101d0e21a4c8f22b8cfa500234a48843e5ff4798876e6b4bbce49a311b1d28b7",
+      "markedCopySha256": "f1dfe3f4020614c3420b9b569366c5aa608b12d1aeec3da03a74e1061b1eada6",
       "xEnd": 720,
       "yMid": 274,
       "picturesRightEyesBallBoxPx": [
@@ -116,7 +116,7 @@
      "boxLaidOnTheEyeBy": {
       "markedStill": "wb26gl.rough.png",
       "markedStillSha256": "2bdbe2a4c81a9568150f71c3eda56d39b69b5b24c25b96a6bfd35b7c54d4a1e3",
-      "markedCopySha256": "101d0e21a4c8f22b8cfa500234a48843e5ff4798876e6b4bbce49a311b1d28b7",
+      "markedCopySha256": "f1dfe3f4020614c3420b9b569366c5aa608b12d1aeec3da03a74e1061b1eada6",
       "xEnd": 680,
       "yMid": 317,
       "picturesRightEyesBallBoxPx": [
@@ -382,5 +382,5 @@
   }
  },
  "boxesNote": "the fixed boxes; a still read with --marked carries its own box, laid on the eye (see the tool)",
- "readAgain": "read again on checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8 (the joiner's 2e3f4fe7 with this branch's two head files, rough sha256 205d9630 and film sha256 e5d84f06), the whole-ball counting copies with the pupil marked magenta (pupil_mark.py mark --pupil magenta). Every count reads as in the reading before (rough sha256 90406a6d, film sha256 657a61c8): 0 near-black px in the four stills."
+ "readAgain": "read again on checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8 (the joiner's 2e3f4fe7 with this branch's two head files, rough sha256 205d9630 and film sha256 e5d84f06), the whole-ball counting copies with the pupil marked magenta (pupil_mark.py mark --pupil magenta). Every count reads as in the reading before (rough sha256 90406a6d, film sha256 657a61c8): 0 near-black px in the four stills. B2711 (1): rough read again on sha256 fa1c1f2c (the corner rows back, commit 86a104da), handed to the tools by --head on the same scratch checkout b08c7556; its counting copies were marked anew from that file."
 }
