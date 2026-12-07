@@ -1,0 +1,54 @@
+{
+  "commit": "223877c8ef6430797a3278f9411772d88b25f27d",
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "shots": [
+    {
+      "name": "card.tab1.buy-it-again.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "grid",
+        "category": "Buy it again",
+        "selected": null,
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      }
+    }
+  ],
+  "captionsUp": [],
+  "errors": [],
+  "quietStretches": [
+    [
+      589,
+      590
+    ],
+    [
+      729,
+      1091
+    ],
+    [
+      1228,
+      2130
+    ]
+  ],
+  "waitedTicks": 459,
+  "files": [
+    "card.tab1.buy-it-again.rough.png",
+    "card.tab1.buy-it-again.read.rough.png"
+  ],
+  "faces": {
+    "typewriter": true,
+    "pen": true,
+    "set": [
+      "\"Shop Typewriter\" bold normal loaded",
+      "\"Shop Pen\" bold italic loaded"
+    ]
+  }
+}
