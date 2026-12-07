@@ -56,6 +56,22 @@ export {
 } from "./card";
 
 // Exact physical dimensions of house_card from src/scenes/table/kinds.ts (0.19 m x 0.125 m).
+/**
+ * The lifted card's own light (the lead's B1917, 2): held up to the eyes the card's face turns from the lamp, and
+ * black print on its paper stood under 4.5 to 1 from the seat (3.14 on a tile, 2.78 on an unlit tab, MEASURED
+ * Dec 6, 2026). So the face gives this share of its own picture back as light while it is lifted, times the lamp's
+ * level: none where it lies on the felt, none with the lamp out. Raised from 0.16 until the film tier's unlit tab
+ * read 4.5 by its core in the eyes' own still: 4.35 at 0.16, 4.57 at 0.18, 4.77 at 0.20 (tests/shop.paper).
+ */
+export const CARD_OWN_LIGHT = 0.18;
+/** The heights over the felt, in metres, between which the own light comes up: none at the first, whole at the second. */
+export const CARD_OWN_LIGHT_LIFT = [0.03, 0.2] as const;
+/** The share of its picture the card's face gives as light, at a height over the felt and a level of the lamp. */
+export const cardOwnLight = (overFeltM: number, lampLevel: number, whole: number = CARD_OWN_LIGHT): number => {
+  if (!Number.isFinite(overFeltM) || !Number.isFinite(lampLevel)) return 0;
+  const up = Math.min(1, Math.max(0, (overFeltM - CARD_OWN_LIGHT_LIFT[0]) / (CARD_OWN_LIGHT_LIFT[1] - CARD_OWN_LIGHT_LIFT[0])));
+  return whole * up * up * (3 - 2 * up) * Math.min(1, Math.max(0, lampLevel));
+};
 export const CARD_WIDTH_M = 0.19;
 export const CARD_HEIGHT_M = 0.125;
 export const CARD_THICKNESS_M = 0.0016;
@@ -1781,6 +1797,11 @@ export const buildShopScene = (
     roughness: 1.0,
     metalness: 0.0,
     envMapIntensity: 0.0,
+    // The card's own light: its own picture again, none until the card is lifted with the lamp on (see draw and
+    // CARD_OWN_LIGHT). On the material, where the shop's rows read it (the lead's B1953).
+    emissive: tex ? 0xffffff : 0xc4b28d,
+    emissiveMap: tex,
+    emissiveIntensity: 0,
     vertexColors: true,
     polygonOffset: true,
     polygonOffsetFactor: -1,
@@ -2295,6 +2316,7 @@ export const buildShopScene = (
         cardMesh.rotation.set(safeRot[0], safeRot[1], safeRot[2]);
         cardMesh.scale.setScalar(safeScale);
         cardMesh.updateMatrixWorld(true);
+        cardFaceMat.emissiveIntensity = cardOwnLight(cardMesh.position.y - TABLE.feltY, world.room.lamp.level);
         syncStandInCardVisibility(true);
         return;
       }
@@ -2362,6 +2384,7 @@ export const buildShopScene = (
         cardMesh.scale.setScalar(1);
       }
       cardMesh.updateMatrixWorld(true);
+      cardFaceMat.emissiveIntensity = cardOwnLight(cardMesh.position.y - TABLE.feltY, world.room.lamp.level);
     },
     dispose(): void {
       if (disposed) return;

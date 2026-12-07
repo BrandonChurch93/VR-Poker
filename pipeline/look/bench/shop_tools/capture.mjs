@@ -3,7 +3,7 @@
 // every picture is the world of a scripted take at one frame, with no bench override, so what is
 // drawn is what the shop's code does with the presses a script (or, later, a hand) gives it.
 //
-//   node pipeline/look/bench/shop_tools/capture.mjs --out /tmp/shop_passNN --tier film|rough [--only card,close,seat,lamp] [--things a,b] [--read-ppd 25] [--tabs 1,3] [--lamp-out] [--allow-changes]
+//   node pipeline/look/bench/shop_tools/capture.mjs --out /tmp/shop_passNN --tier film|rough [--only card,close,seat,lamp] [--things a,b] [--read-ppd 25] [--tabs 1,3] [--eyes-only] [--png] [--lamp-out] [--allow-changes]
 //
 // The pictures are written OUTSIDE the tree (kit/addenda/015): --out must not be inside the repo. Each
 // picture gets a .record.json that names the full commit; with anything changed or untracked in the
@@ -242,7 +242,8 @@ const pageErrors = (o) => o.consoleLines.filter((l) => /^(error|pageerror)/.test
 
 const EYES = [0, cfg.seat.eyeHeightM, cfg.seat.tableDiameterM / 2 + 0.3];
 const FELT_Y = cfg.seat.tableHeightM;
-const ext = tier === "film" ? "jpg" : "jpg";
+// --png: the things' stills kept as the page's own PNG, for a still whose pixels are counted (the paper's lying card).
+const ext = has("png") ? "png" : "jpg";
 
 const run = async () => {
   const summary = { commit: fullCommit, changes: changes.length, tier, format: { width: WIDTH, height: HEIGHT }, preset: PRESET, seed: SEED, shots: [], captionsUp: [], errors: [], ...(FREE_LENS.lens ? { narrowLens: FREE_LENS.lens } : {}) };
@@ -285,6 +286,11 @@ const run = async () => {
           const drawn = await page.evaluate(() => window.vrPokerShop.card());
           const common = { frame, take: { preset: "shop.card.held", ticks: made.ticks, sha256: made.sha256, script }, worldShop: { cardOpen: shop.cardOpen, card: shop.card ?? null }, lamp: lampSaid, cardHeldBy: heldBy, cardDrawnAt: drawn, leftWrist: wrist, loadSeconds: o.loadSeconds };
           save(name, d.dataUrl, { what: "the house card open on one tab, in the left hand, from the player's eyes", view: "eyes", ...common, drawSeconds: d.drawSeconds });
+          // --eyes-only: the eyes' own still alone (the film tier's narrow still is no measure of the card's print).
+          if (has("eyes-only")) {
+            summary.shots.push({ name, cardOpen: shop.cardOpen, card: shop.card ?? null });
+            continue;
+          }
           // The same frame from the same eyes through a narrow lens, to read the card's words and prices.
           const camera = { place: EYES, aim: drawn.centre.map((v) => +v.toFixed(4)), fov: READ_FOV };
           const d2 = await draw(page, "eyes", frame, camera);
