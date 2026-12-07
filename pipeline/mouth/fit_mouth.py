@@ -568,6 +568,18 @@ def main():
     upper_rows = (pp == 1) | ((pp == 4) & (pj <= 0.5))      # the upper row and its gum: `upperShiftMm`, the piece's own millimetres
     if "upperShiftMm" in fit:                                # a fit without the knob is left byte for byte as it was
         V[upper_rows] += np.array(fit["upperShiftMm"], float)
+    # tongueWide {"x": k, "upMm": u, "fromZ": z}: the tongue alone (part 3), in the piece's own frame, k times as wide
+    # about its middle line and u mm up, both eased in over 6 mm behind the piece's z `fromZ` (without `fromZ`: the
+    # whole tongue). A value one man's fit names, for a head whose rows stand wider than the piece's tongue fills
+    # (B2648 (2)); the piece itself is not changed. A fit without the knob is left byte for byte as it was
+    # (tests/pipeline.mouth.bytes.test.ts).
+    tw = fit.get("tongueWide")
+    if tw:
+        tgm = pp == 3
+        e = np.ones(len(V)) if "fromZ" not in tw else np.clip((float(tw["fromZ"]) - V[:, 2]) / 6.0, 0.0, 1.0)
+        V[tgm, 0] *= (1.0 + (float(tw.get("x", 1.0)) - 1.0) * e[tgm])
+        V[tgm, 1] += float(tw.get("upMm", 0.0)) * e[tgm]
+        report["tongueWide"] = dict(tw)
     # A body whose neck runs up inside the head (neck_front.py reads where) is drawn there, lit, behind the teeth of
     # the open mouth, unless the hollow closes in front of it. `neck.frontMm` is the neck's front in the head's frame
     # at steps to the side ([|x|, z] in mm). The arches are first drawn in a little from `archFrom` (the piece's own
