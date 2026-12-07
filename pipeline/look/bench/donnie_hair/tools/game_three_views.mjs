@@ -77,6 +77,7 @@ const putPart = (page) => page.evaluate(({ part }) => {
   });
   return { how: part, on };
 }, { part });
+const colourNearest = process.argv.includes("--colourNearest");   // part e5: with --colourFirstLevel, the nearest texel alone is read (nothing between texels)
 const colourFirstLevel = process.argv.includes("--colourFirstLevel");   // B2035 (3), part e4: the BUILT head's colour picture is read at its first level only (no smaller levels: minFilter linear), all else as it is
 const settle = Number(flag("settle", "3"));   // see drawView: how many times more a still is drawn to bring the turn of the head to the one asked
 const onTop = process.argv.includes("--on-top");   // the turn put on top of what the page gives the head at that frame, in place of the head's whole turn in the room
@@ -293,7 +294,7 @@ try {
       tiled.from = strandTile[name]; tiled.sha256 = sha(strandTile[name]); if (!tiled.on.length) throw new Error("no draw of the head carries the point row _FLOW");
     }
     const parted = part ? await putPart(page) : null;
-    const firstLevel = colourFirstLevel ? await page.evaluate(() => { const T = window.__THREE_REF; const on = []; window.__HV.head.traverse((o) => { if (!o.isMesh) return; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) if (m && m.map) { const was = m.map.minFilter; m.map.minFilter = T.LinearFilter; m.map.generateMipmaps = false; m.map.needsUpdate = true; m.needsUpdate = true; on.push({ draw: o.name, material: m.name, minFilterWas: was, minFilterNow: m.map.minFilter, picturePx: m.map.image ? m.map.image.width : null }); } }); return { how: "the colour picture at its first level only", on }; }) : null;
+    const firstLevel = colourFirstLevel ? await page.evaluate(({ nearest }) => { const T = window.__THREE_REF; const on = []; window.__HV.head.traverse((o) => { if (!o.isMesh) return; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) if (m && m.map) { const was = m.map.minFilter; const magWas = m.map.magFilter; m.map.minFilter = nearest ? T.NearestFilter : T.LinearFilter; if (nearest) m.map.magFilter = T.NearestFilter; m.map.generateMipmaps = false; m.map.needsUpdate = true; m.needsUpdate = true; on.push({ draw: o.name, material: m.name, minFilterWas: was, minFilterNow: m.map.minFilter, magFilterWas: magWas, magFilterNow: m.map.magFilter, picturePx: m.map.image ? m.map.image.width : null }); } }); return { how: "the colour picture at its first level only" + (nearest ? ", the nearest texel alone" : ""), on }; }, { nearest: colourNearest }) : null;
     for (const cam of (cams.length ? cams : [null])) for (const pose of (face ? ["rest", face.name] : ["rest"]).filter((q) => !posesOnly || posesOnly.includes(q))) {
       if (cam) await page.evaluate(({ place, aim, fov }) => window.vrPoker.setCamera(place, aim, fov), { place, aim: cam.aim, fov: cam.fov });
       const heldOn = await page.evaluate(({ shapes }) => { window.__FACE = shapes; return window.__HELD; }, { shapes: pose === "rest" ? null : face.shapes });
