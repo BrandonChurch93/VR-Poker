@@ -101,5 +101,25 @@
    },
    "note": "drawn on merge 25 (219d1e6a) with a scratch copy of holes.mjs before this file was in the tree"
   }
+ },
+ "speechAaRow": {
+  "note": "a row of its own for speech's widest shape (lead's B1859 (2)): in viseme_aa at 1 the skin behind the upper lip hangs before the upper teeth as a band, because the fold goes with its lip as one piece and no lift is made in a speech shape. Counted as the stills above are: the draw is the head's one draw (node head, mesh head, its first and only primitive, the skin's material), of it the points the file names in extras.skinBehindTheLips drawn pure green and every other point of that draw black; the mouth's builder's fits are not in the picture, only the teeth, gums, tongue and lining this file holds, drawn black. The bar is this builder's own: no more px than the same pair shows at the laugh's peak (a291090d's counts there), since the lead set no number; it is not the pair before's count in this shape, which is the fault itself.",
+  "face": "speechAa",
+  "draw": {
+   "node": "head",
+   "mesh": "head",
+   "primitive": 0,
+   "pointsNamedBy": "extras.skinBehindTheLips"
+  },
+  "bar": {
+   "film": 3036,
+   "rough": 2855
+  },
+  "read": {
+   "a291090d6d1d0217106253d2d574cb394bd8d70d": {
+    "film": 7632,
+    "rough": 8439
+   }
+  }
  }
 }
