@@ -73,6 +73,8 @@ type TypeName = keyof typeof TYPE;
 /** `n`: the place of a word (its outline, when it has one) or a ruled line in the order the drawer asked for them: what is asked later lies over what was asked before. */
 interface Word { text: string; type: TypeName; px: number; x: number; y: number; align: string; pressed: number; outline: number; noughtOutline: number; fill: string; inPicture: boolean; n: number }
 interface Rule { x0: number; y0: number; x1: number; y1: number; width: number; style: string; n: number }
+/** A filled shape of four straight sides, drawn where the canvas is whole (not inside a picture's own drawing): its corners in the order asked. */
+interface Fill { points: [number, number][]; style: string; n: number }
 /**
  * A nought drawn on its own: the one character 0, its middle at `x`, drawn `wide` times as wide as the face has it
  * (the canvas is widened across and not up for it, and nothing else is done to the canvas) with an outline of
@@ -85,8 +87,9 @@ const PEN_WIDE: Record<string, number> = { "0": 0.687, "1": 0.322, "2": 0.65, "3
 const widthOf = (text: string, type: TypeName): number => (type === "pen" ? [...text].reduce((sum, ch) => sum + (PEN_WIDE[ch] ?? 0.55), 0) : text.length * (0.5 + TYPEWRITER_WEIGHT));
 
 /** A canvas that keeps the words and the ruled lines asked of it and draws nothing. */
-const keeper = (w: number, h: number): { canvas: HTMLCanvasElement; words: Word[]; rules: Rule[]; noughts: Nought[] } => {
+const keeper = (w: number, h: number): { canvas: HTMLCanvasElement; words: Word[]; rules: Rule[]; noughts: Nought[]; fills: Fill[] } => {
   const words: Word[] = [];
+  const fills: Fill[] = [];
   const noughts: Nought[] = [];
   // How many times as wide the canvas draws: the product of the widenings across (and not up) asked for while
   // nothing else has been done to the canvas.
@@ -112,6 +115,7 @@ const keeper = (w: number, h: number): { canvas: HTMLCanvasElement; words: Word[
     beginPath: () => { path = []; },
     moveTo: (x: number, y: number) => { path.push([x, y]); },
     lineTo: (x: number, y: number) => { path.push([x, y]); },
+    fill: () => { if (path.length === 4 && moved === 0 && stretch === 1) fills.push({ points: path.map((q) => [q[0], q[1]] as [number, number]), style: now.fillStyle as string, n: asked++ }); },
     stroke: () => { if (path.length === 2 && moved === 0) rules.push({ x0: path[0][0], y0: path[0][1], x1: path[1][0], y1: path[1][1], width: now.lineWidth as number, style: now.strokeStyle as string, n: asked++ }); },
     strokeText: (text: string, x0: number, y0: number) => {
       if (stretch !== 1 && moved === 0) {
@@ -144,7 +148,7 @@ const keeper = (w: number, h: number): { canvas: HTMLCanvasElement; words: Word[
     get: (t, k: string) => (k in does ? does[k] : k in t ? t[k] : () => undefined),
     set: (t, k: string, v) => { t[k] = v; return true; },
   });
-  return { canvas: { width: w, height: h, getContext: () => ctx } as unknown as HTMLCanvasElement, words, rules, noughts };
+  return { canvas: { width: w, height: h, getContext: () => ctx } as unknown as HTMLCanvasElement, words, rules, noughts, fills };
 };
 
 /** The rough tier's canvas of the card, the one the stills are drawn with (tests/shop.card-layout, RESOLUTIONS). */
@@ -563,5 +567,106 @@ describe("the strike on a sale tile of the grid, from the seat, on the card wher
       expect(o.share, `${o.of}: the ${o.digit}'s opening ${o.opening.join(" to ")} kept clear`).toBeGreaterThanOrEqual(o.digit === "8" ? 1 : 0.6);
     }
     console.log(`MEASURED the closed openings of the struck digits against the strike's band (the share of each opening's height left clear, by the measure): ${[...new Set(all.map((o) => `${o.digit} ${o.opening.join(" to ")}: ${o.share.toFixed(2)}`))].join("; ")}`);
+  });
+});
+
+// The pen's dollar sign. Permanent Marker's own (src/shop/type/) is an S with a stub over its head and nothing
+// under its foot: no stroke runs through it. A fresh reader of the card from the seat (Dec 7, 2026; the lead's
+// B2256, 2) called the hand-written dollar sign a squiggle. A hand writes the sign with a stroke through the S
+// that stands out over it and under it, and that is what tells it from an S or a 5 at a few px.
+//
+// What these rows can say, by the measure of this file: that each pen's price carries one four-sided filled
+// shape in the pen's colour, upright, through the neck of its dollar sign, no wider than the stem of the pen's
+// 1, standing over the sign's head and reaching its foot; on the sale tiles of the lying card, how wide it is
+// from the seat, how far it stands over the head there and how far its lower end stays from the tile's edge.
+// What they cannot say: what a reader calls it.
+//
+// The sign, of the type's size, read on the file's own glyph drawn 1,000 px high: its head 0.732 over the type's
+// line and its foot 0.023 under it; its neck (the narrowest run of the S between its two bows) 0.317 to 0.405
+// from the sign's left.
+const PEN_DOLLAR = { head: 0.732, foot: 0.023, neck: [0.317, 0.405] } as const;
+interface PenBar { where: string; id: string; text: string; bars: number; lean: number; middle: number; widthOfType: number; past: [number, number]; wideSeen: number; pastSeen: [number, number]; insideTile: boolean; clear: number; clearSeen: number }
+const penBars = (): { grid: PenBar[]; opened: PenBar[] } => {
+  const eye = lyingEye();
+  const t = TYPE.pen;
+  const grid: PenBar[] = [];
+  const opened: PenBar[] = [];
+  const barOf = (where: string, id: string, penned: Word, found: Fill[], w: number, h: number, inTile: ((x: number, y: number) => boolean) | null, tileFoot: number): PenBar => {
+    const none: PenBar = { where, id, text: penned.text, bars: found.length, lean: 0, middle: 0, widthOfType: 0, past: [0, 0], wideSeen: 0, pastSeen: [0, 0], insideTile: false, clear: 0, clearSeen: 0 };
+    if (found.length === 0) return none;
+    const em = penned.px;
+    const left = penned.align === "right" ? penned.x - widthOf(penned.text, "pen") * em : penned.x;
+    const byHeight = [...found[0].points].sort((a, b) => a[1] - b[1]);
+    const [over, under] = [byHeight.slice(0, 2), byHeight.slice(2)];
+    const mid = (two: [number, number][]): [number, number] => [(two[0][0] + two[1][0]) / 2, (two[0][1] + two[1][1]) / 2];
+    const [top, bottom] = [mid(over), mid(under)];
+    const wide = Math.min(Math.abs(over[0][0] - over[1][0]), Math.abs(under[0][0] - under[1][0]));
+    const line = penned.y + ((t.ascent - t.descent) / 2) * em;
+    const [head, foot] = [line - PEN_DOLLAR.head * em, line + PEN_DOLLAR.foot * em];
+    const seen = seenOn(eye, (top[0] + bottom[0]) / 2, penned.y, w, h);
+    return {
+      ...none, lean: (top[0] - bottom[0]) / (bottom[1] - top[1]), middle: ((top[0] + bottom[0]) / 2 - left) / em, widthOfType: wide / em,
+      past: [(head - top[1]) / em, (bottom[1] - foot) / em], wideSeen: (wide / w) * seen.across, pastSeen: [((head - top[1]) / w) * seen.up, ((bottom[1] - foot) / w) * seen.up],
+      insideTile: inTile !== null && found[0].points.every((q) => inTile(q[0], q[1])), clear: (tileFoot - Math.max(under[0][1], under[1][1])) / em, clearSeen: ((tileFoot - Math.max(under[0][1], under[1][1])) / w) * seen.up,
+    };
+  };
+  for (const [tier, w] of [["rough", 512], ["film", 1024]] as const) {
+    const h = Math.round(w * (CARD_HEIGHT_M / CARD_WIDTH_M));
+    for (const category of SHOP_CATEGORIES) {
+      const state: HouseCardState = { ...createHouseCardState(config), open: true, view: "grid", category, hoveredItemId: null, selectedItemId: null };
+      const k = keeper(w, h);
+      renderHouseCardCanvas(k.canvas, state, 999, config, { ownedCounts: {} });
+      for (const tile of getHouseCardLayout(state, config).tiles) {
+        const rect = uvBoxToCanvasRect(tile.uv, w, h);
+        const inTile = (x: number, y: number): boolean => x >= rect.x && x <= rect.x + rect.w && y >= rect.y && y <= rect.y + rect.h;
+        const penned = k.words.find((o) => !o.inPicture && o.type === "pen" && /^\$[\d,]+$/.test(o.text) && inTile(o.x, o.y));
+        if (!penned) continue;
+        grid.push(barOf(`${tier}, ${category}`, tile.id, penned, k.fills.filter((f) => f.style === CARD_PALETTE.penBlue && inTile(f.points[0][0], f.points[0][1])), w, h, inTile, rect.y + rect.h));
+      }
+      for (const it of itemsInCategory(category, config)) {
+        const k2 = keeper(w, h);
+        renderHouseCardCanvas(k2.canvas, { ...state, view: "detail", selectedItemId: it.id }, 999, config, { ownedCounts: {} });
+        const penned = k2.words.find((o) => !o.inPicture && o.type === "pen" && /^\$[\d,]+$/.test(o.text));
+        if (!penned) continue;
+        opened.push(barOf(`${tier}, the opened tile`, it.id, penned, k2.fills.filter((f) => f.style === CARD_PALETTE.penBlue), w, h, null, h));
+      }
+    }
+  }
+  return { grid, opened };
+};
+
+describe("the pen's dollar sign carries the pen's stroke through it (B2256, 2)", () => {
+  const bars = penBars();
+  const said = (x: PenBar): string => `${x.text} of ${x.id} (${x.where})`;
+
+  it("each pen's price, on the eight sale tiles of the grid and on the eight opened tiles, on both tiers' canvases, carries one four-sided shape in the pen's colour: upright, its middle in the neck of the dollar sign, a tenth of the type's size wide or more and no wider than the stem of the pen's 1, a tenth of the type's size or more over the sign's head and down to the sign's foot or past it", () => {
+    expect(bars.grid.map((x) => x.id).sort()).toEqual([...SALE_TILES, ...SALE_TILES].sort());
+    expect(bars.opened.map((x) => x.id).sort()).toEqual([...SALE_TILES, ...SALE_TILES].sort());
+    for (const x of [...bars.grid, ...bars.opened]) {
+      expect(x.bars, `${said(x)}: shapes in the pen's colour`).toBe(1);
+      expect(Math.abs(x.lean), `${said(x)}: how far the bar leans, across to up`).toBeLessThanOrEqual(0.1);
+      expect(x.middle, `${said(x)}: the bar's middle from the sign's left, of the type's size`).toBeGreaterThanOrEqual(PEN_DOLLAR.neck[0]);
+      expect(x.middle, `${said(x)}: the bar's middle from the sign's left, of the type's size`).toBeLessThanOrEqual(PEN_DOLLAR.neck[1]);
+      expect(x.widthOfType, `${said(x)}: the bar's width, of the type's size`).toBeGreaterThanOrEqual(0.1);
+      expect(x.widthOfType, `${said(x)}: the bar's width, of the type's size`).toBeLessThanOrEqual(TYPE.pen.digitStem);
+      expect(x.past[0], `${said(x)}: the bar over the sign's head, of the type's size`).toBeGreaterThanOrEqual(0.1);
+      expect(x.past[1], `${said(x)}: the bar under the sign's foot, of the type's size`).toBeGreaterThanOrEqual(0);
+    }
+  });
+
+  // Under the foot the tile leaves little: by this measure the pen's sign ends 0.157 of the type's size over the
+  // tile's lower edge, where the tile's own line is drawn. A bar that ended 0.056 over that edge ran into the
+  // line on the rough still from the seat (Dec 7, 2026). The bar ends a tenth of the type's size or more over the
+  // edge, so under the foot it has 0.057 at most: its px from the seat there are told, with no bar on them.
+  it("from the seat, on the sale tiles of the card where it lies, the bar is 1 px wide or more and stands 1 px or more over the sign's head; its lower end is a tenth of the type's size or more clear of the tile's lower edge; its four corners are inside the tile", () => {
+    expect(bars.grid.length).toBe(16);
+    for (const x of bars.grid) {
+      expect(x.wideSeen, `${said(x)}: the bar's width from the seat, px`).toBeGreaterThanOrEqual(1);
+      expect(x.pastSeen[0], `${said(x)}: the bar over the sign's head, px from the seat`).toBeGreaterThanOrEqual(1);
+      expect(x.insideTile, `${said(x)}: the bar's four corners inside the tile`).toBe(true);
+      expect(x.clear, `${said(x)}: from the bar's lower end to the tile's lower edge, of the type's size`).toBeGreaterThanOrEqual(0.1);
+    }
+    const least = (f: (x: PenBar) => number): number => Math.min(...bars.grid.map(f));
+    console.log(`MEASURED the bar of the pen's dollar sign on the sale tiles of the lying card from the seat (px at ${config.captions.readingPixelsPerDegree} to a degree, by the measure; the least of the sixteen): wide ${least((x) => x.wideSeen).toFixed(2)}; over the sign's head ${least((x) => x.pastSeen[0]).toFixed(2)}, under its foot ${least((x) => x.pastSeen[1]).toFixed(2)}; its lower end to the tile's lower edge ${least((x) => x.clear).toFixed(3)} of the type's size, ${Math.min(...bars.grid.map((x) => x.clearSeen)).toFixed(2)} px`);
   });
 });

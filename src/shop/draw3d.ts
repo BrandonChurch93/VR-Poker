@@ -297,6 +297,21 @@ export const GRID_SALE_FIGURES = 1.4;
 export const PEN_OF_TYPE = 1.04;
 
 /**
+ * The pen's stroke through its dollar sign, as parts of the pen's type's size (the lead's B2256, 2, Dec 7, 2026: a
+ * fresh reader of the card from the seat called the hand-written dollar sign a squiggle). Permanent Marker's own
+ * sign is an S with a stub over its head and nothing under its foot, and the neck between its two bows is 0.09
+ * of the type's size wide: on the still from the seat, 8 px high, the neck stood at 0.38 of the paper's light or
+ * lighter between bows at 0.16 or darker.
+ * The stroke is upright, through the neck of the S (`at`, from the sign's left), `width` wide (the stem of the
+ * pen's 1 is 0.137), from `over` above the middle the figure is drawn by to `under` below it: the sign's head
+ * stands 0.32 over that middle and its foot 0.44 under it in the browser's own drawing of the face. It stands
+ * 0.16 over the head and ends at the foot (0.03 past it): on a sale tile of the grid the pen's figure stands
+ * 0.13 of its size over the tile's edge, where the tile's own line is drawn, and a stroke that went 0.08 under
+ * the foot ran into that line on the still from the seat. Its end stays a tenth of the size clear of the edge.
+ */
+export const PEN_DOLLAR_STROKE = { at: 0.36, width: 0.11, over: 0.48, under: 0.47 } as const;
+
+/**
  * The type of the card's small print, as a part of the canvas' width: the tabs' size. The first fresh reading of
  * the card in the hand (fr1, Dec 6 2026) read the tabs right at the stills' own size and guessed at every print
  * smaller than they are, and the lead's bar from it (B1820, 3) is a capital 12 px high and strokes of 3 px at
@@ -1335,6 +1350,18 @@ const drawPrice = (
     // and its other strokes are wider, and an outline would close its nought (B1845, 6: 3 px open or more).
     ctx.textAlign = align === "right" ? "right" : "left";
     ctx.fillText(newText, newX, y - effFontPx * 0.03);
+    // The pen's stroke through its dollar sign (PEN_DOLLAR_STROKE).
+    const penPx = Math.round(effFontPx * PEN_OF_TYPE);
+    const penY = y - effFontPx * 0.03;
+    const barX = (align === "right" ? newX - newW : newX) + penPx * PEN_DOLLAR_STROKE.at;
+    const barHalf = (penPx * PEN_DOLLAR_STROKE.width) / 2;
+    ctx.beginPath();
+    ctx.moveTo(barX - barHalf, penY - penPx * PEN_DOLLAR_STROKE.over);
+    ctx.lineTo(barX + barHalf, penY - penPx * PEN_DOLLAR_STROKE.over);
+    ctx.lineTo(barX + barHalf, penY + penPx * PEN_DOLLAR_STROKE.under);
+    ctx.lineTo(barX - barHalf, penY + penPx * PEN_DOLLAR_STROKE.under);
+    ctx.closePath();
+    ctx.fill();
   } else {
     const newText = formatShopDollars(price);
     ctx.font = `bold ${fontPx}px ${TYPEWRITER}`;
