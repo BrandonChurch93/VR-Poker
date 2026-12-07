@@ -23,14 +23,26 @@
  * timed after every tick (the form the lead ruled for the hands' row, B1950 (2): "the least of the three
  * worsts is bound at 2.0 ms, all three printed. The control loop ... is read beside each run and printed").
  * And what does not move with the machine: the keys lie at their home at the end, on the table.
+ *
+ * THE WORD FOR "NOTHING HAS MOVED" (the lead's B2029 (3), Dec 6, 2026: "'Nothing has moved' by three sums: say
+ * the cost in ms of reading every number instead, on tests/table.refusedkeys. Under 0.2 ms a tick, take the
+ * exact reading."). What the keys worked out on the ticks before they leave is used only if the word for where
+ * everything lies (letgo.ts, stampOf) is the same on the tick they leave. It was three sums of the other
+ * things' numbers, each weighted by the thing's order in the list. MEASURED here on this file's eight runs, 72
+ * calls, both readings timed in the same calls, twice: the three sums 0.035 ms a call, worst call 0.24 and 0.27
+ * ms; every number bit for bit 0.066 and 0.075 ms a call, worst call 0.35 and 0.89 ms (a first call). One call
+ * a tick, on three ticks of a let-go. The row: one thing moved 3d along x and -d along z, where the row's own
+ * reading of the three sums of before is the same to the last bit after as before; the word is another.
+ * SEEN FAILING on the sums (30cfd86e's letgo.ts with the one line that hands stampOf out): every such move
+ * found gave the same word.
  */
 import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
-import { emptyWorld, stillInputs, type Ctx, type Quat, type Vec3, type World } from "../src/core/world";
+import { emptyWorld, stillInputs, type Ctx, type Quat, type Thing, type Vec3, type World } from "../src/core/world";
 import type { Card, SeatName } from "../src/game/events";
 import * as table from "../src/scenes/table";
-import { HAND, LET_GO, SEAT_NAMES, TABLE, cardOfThing, dealHands, deckCards, freePlaceNear, halfOf, sendRefusedHome, system, thingById } from "../src/scenes/table";
+import { HAND, LET_GO, SEAT_NAMES, TABLE, cardOfThing, dealHands, deckCards, freePlaceNear, halfOf, hasKind, homeOf, letGoStampOf, sendRefusedHome, system, thingById } from "../src/scenes/table";
 
 const clock = clockNumbers();
 const SEEDS = [1987, 2, 5, 9];
@@ -142,5 +154,53 @@ describe("the refused keys' way home (letgo.ts, stepLetGoRest; the lead's B1972,
     console.log(`MEASURED the refused keys' way home, the table's step on each of ${TICKS} ticks from the button-up (this machine; Headset: UNKNOWN):\n${lines.join("\n")}\nthe worst of the leasts: ${worst.ms.toFixed(2)} ms (${worst.said})`);
     expect(notHome, "the keys lie at their home at the end of every read").toEqual([]);
     expect(leasts.filter((l) => l.ms > TICK_MS).map((l) => `${l.said}: ${l.ms.toFixed(2)} ms`), `no run's least worst tick is over ${TICK_MS} ms`).toEqual([]);
+  });
+
+  it("a thing moved so that the three sums of before are the same to the last bit: the word for where everything lies is another (B2029, 3)", () => {
+    const n = setUp(2);
+    const list = n.things.list;
+    const keys = list.find((t) => t.kind === "keys")!;
+    expect(keys, "the keys are on the table").toBeDefined();
+    const home = homeOf(n.things, keys);
+    /** The three sums as letgo.ts read them before (30cfd86e, stampOf), the row's own writing of them. */
+    const sumsOfBefore = (): string => {
+      let k = 0;
+      let a = 0;
+      let b = 0;
+      let c = 0;
+      for (const g of list) {
+        if (!g || g === keys || !hasKind(g.kind)) continue;
+        k++;
+        a += k * (g.p[0] + 2 * g.p[1] + 3 * g.p[2]);
+        b += k * (g.q[0] + 2 * g.q[1] + 3 * g.q[2] + 4 * g.q[3]);
+        c += k * (halfOf(g) + (g.where === "table" ? 1 : 0) + (g.heldBy === null ? 2 : 0) + (g.data?.path ? 4 : 0) + (typeof g.data?.takeSince === "number" ? 8 : 0) + (g.data?.tip === true ? 16 : 0));
+      }
+      return `${k} ${a} ${b} ${c}`;
+    };
+    const sums = sumsOfBefore();
+    const word = letGoStampOf(list, keys, home);
+    expect(letGoStampOf(list, keys, home), "the word read twice with nothing moved").toBe(word);
+    const same: string[] = [];
+    let found = 0;
+    const others: Thing[] = list.filter((g) => g && g !== keys && hasKind(g.kind) && g.where === "table");
+    for (const g of others) {
+      const [x, , z] = g.p;
+      // d in steps of 1/4096 m, up to 16 mm: 3d along x and -d along z leave x + 2y + 3z the same in the reals.
+      for (let i = 1; i <= 64 && found < 40; i++) {
+        const d = i / 4096;
+        g.p[0] = x + 3 * d;
+        g.p[2] = z - d;
+        if (sumsOfBefore() === sums) {
+          found++;
+          if (letGoStampOf(list, keys, home) === word) same.push(`${g.id} moved ${(3000 * d).toFixed(2)} mm along x and ${(-1000 * d).toFixed(2)} mm along z`);
+        }
+        g.p[0] = x;
+        g.p[2] = z;
+      }
+    }
+    console.log(`MEASURED seed 2, after the deal, ${others.length} other things on the table: ${found} moves of one thing (3d along x, -d along z) leave the three sums of before the same to the last bit; the word for where everything lies is the same after ${same.length} of them`);
+    expect(found, "moves found that the three sums of before do not see (the count counts)").toBeGreaterThan(0);
+    expect(same, "moves the word does not see").toEqual([]);
+    expect(letGoStampOf(list, keys, home), "the word with everything put back").toBe(word);
   });
 });

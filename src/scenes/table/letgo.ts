@@ -1407,26 +1407,50 @@ export const sendTo = (things: ThingsSlice, t: Thing, to: Flat, q: Quat): boolea
  * beside it and no map) with a word for where everything lay (stampOf). On the tick it leaves they are used only if that word is still the same: the same things in
  * the same places give the same goal and the same way. Otherwise both are worked out then, as before.
  */
-interface Plan { stamp: string; goal: { at: Flat; q: Quat } | null; way?: Flat[] | null }
+interface Plan { goal: { at: Flat; q: Quat } | null; way?: Flat[] | null }
 /**
  * Where every thing but `t` is, how it is turned and how high it reaches, `t`'s own place and its home, as one
- * word. The others are three sums weighted by their order in the list, not a list of every number: two
- * changes on one tick that cancel in all three to the last bit would not be seen. None is known.
+ * word: every number itself, bit for bit (the lead's B2029, 3: "take the exact reading"), not sums of them.
+ * The numbers are written into one kept row of doubles and the row's own bytes are the word, four letters a
+ * number; two changes that cancel in a sum do not cancel here (tests/table.refusedkeys.test.ts).
  */
+const STAMP_PER = 9;
+let stampN = new Float64Array(0);
+let stampW = new Uint16Array(stampN.buffer);
 const stampOf = (list: readonly Thing[], t: Thing, home: Home): string => {
-  let n = 0;
-  let a = 0;
-  let b = 0;
-  let c = 0;
-  for (const g of list) {
-    if (!g || g === t || !hasKind(g.kind)) continue;
-    n++;
-    a += n * (g.p[0] + 2 * g.p[1] + 3 * g.p[2]);
-    b += n * (g.q[0] + 2 * g.q[1] + 3 * g.q[2] + 4 * g.q[3]);
-    c += n * (halfOf(g) + (g.where === "table" ? 1 : 0) + (g.heldBy === null ? 2 : 0) + (g.data?.path ? 4 : 0) + (typeof g.data?.takeSince === "number" ? 8 : 0) + (g.data?.tip === true ? 16 : 0));
+  const need = (list.length + 3) * STAMP_PER;
+  if (stampN.length < need) {
+    stampN = new Float64Array(need * 2);
+    stampW = new Uint16Array(stampN.buffer);
   }
-  return `${n} ${a} ${b} ${c} ${t.p[0]} ${t.p[1]} ${t.p[2]} ${t.q[0]} ${t.q[1]} ${t.q[2]} ${t.q[3]} ${t.data?.tip === true} ${home ? `${home.at[0]} ${home.at[1]} ${home.q[0]} ${home.q[1]} ${home.q[2]} ${home.q[3]}` : "no home"}`;
+  const n = stampN;
+  let k = 0;
+  for (let i = 0; i < list.length; i++) {
+    const g = list[i];
+    if (!g || g === t || !hasKind(g.kind)) continue;
+    n[k] = g.p[0]; n[k + 1] = g.p[1]; n[k + 2] = g.p[2];
+    n[k + 3] = g.q[0]; n[k + 4] = g.q[1]; n[k + 5] = g.q[2]; n[k + 6] = g.q[3];
+    n[k + 7] = halfOf(g);
+    n[k + 8] = i * 32 + (g.where === "table" ? 1 : 0) + (g.heldBy === null ? 2 : 0) + (g.data?.path ? 4 : 0) + (typeof g.data?.takeSince === "number" ? 8 : 0) + (g.data?.tip === true ? 16 : 0);
+    k += STAMP_PER;
+  }
+  n[k] = t.p[0]; n[k + 1] = t.p[1]; n[k + 2] = t.p[2];
+  n[k + 3] = t.q[0]; n[k + 4] = t.q[1]; n[k + 5] = t.q[2]; n[k + 6] = t.q[3];
+  n[k + 7] = t.data?.tip === true ? 1 : 0;
+  n[k + 8] = home ? 1 : 0;
+  k += STAMP_PER;
+  if (home) {
+    n[k] = home.at[0]; n[k + 1] = home.at[1];
+    n[k + 2] = home.q[0]; n[k + 3] = home.q[1]; n[k + 4] = home.q[2]; n[k + 5] = home.q[3];
+    k += 6;
+  }
+  let word = "";
+  const words = k * 4;
+  for (let o = 0; o < words; o += 4096) word += String.fromCharCode.apply(null, stampW.subarray(o, Math.min(words, o + 4096)) as unknown as number[]);
+  return word;
 };
+/** stampOf, for the row that two changes which cancel in a sum are seen (tests/table.refusedkeys.test.ts). */
+export const letGoStampOf = stampOf;
 /** The way home over the felt for a thing that is not flat, standing up as it will go (null: none), and what stands, the piles with it. */
 const slideHomeOf = (list: readonly Thing[], t: Thing, goal: { at: Flat; q: Quat }, tipsUp: boolean): Flat[] | null => {
   const st = standingOf(list, t, true);
@@ -1436,7 +1460,7 @@ const slideHomeOf = (list: readonly Thing[], t: Thing, goal: { at: Flat; q: Quat
   return slideWay(st, [t.p[0], t.p[2]], goal.at, r);
 };
 const forget = (t: Thing) => {
-  for (const key of ["letGo", "letGoTries", "letGoRest", "letGoRefused", "letGoPlan"]) if (key in t.data) delete t.data[key];
+  for (const key of ["letGo", "letGoTries", "letGoRest", "letGoRefused", "letGoPlan", "letGoStamp"]) if (key in t.data) delete t.data[key];
 };
 /**
  * The game refused what lies past the player's line (B1370, 1): each of his rolls (`what` "roll") or the keys
@@ -1478,6 +1502,7 @@ export const stepLetGoRest = (things: ThingsSlice, homeOf: (things: ThingsSlice,
     if (t.heldBy !== null || t.where === "hand" || t.data.path || !t.asleep) {
       if ("letGoRest" in t.data) delete t.data.letGoRest;
       if ("letGoPlan" in t.data) delete t.data.letGoPlan;
+      if ("letGoStamp" in t.data) delete t.data.letGoStamp;
       continue;
     }
     if (t.where !== "table") { forget(t); continue; } // on the floor: the rule of the strays (queries.ts, bringBackStrays)
@@ -1497,13 +1522,14 @@ export const stepLetGoRest = (things: ThingsSlice, homeOf: (things: ThingsSlice,
       // Ahead of the tick it leaves on (Plan): the goal two ticks before, the way over the felt one tick before.
       if (rested === LET_GO.restTicks - 2) {
         const goal = goalOf(list, t, home);
-        const plan: Plan = { stamp: stampOf(list, t, home), goal: goal ? { at: [goal.at[0], goal.at[1]], q: [goal.q[0], goal.q[1], goal.q[2], goal.q[3]] } : null };
+        t.data.letGoStamp = stampOf(list, t, home);
+        const plan: Plan = { goal: goal ? { at: [goal.at[0], goal.at[1]], q: [goal.q[0], goal.q[1], goal.q[2], goal.q[3]] } : null };
         t.data.letGoPlan = JSON.stringify(plan);
       } else if (rested === LET_GO.restTicks - 1 && "letGoPlan" in t.data) {
         const plan = JSON.parse(String(t.data.letGoPlan)) as Plan;
-        if (plan.stamp !== stampOf(list, t, home)) delete t.data.letGoPlan;
+        if (t.data.letGoStamp !== stampOf(list, t, home)) { delete t.data.letGoPlan; delete t.data.letGoStamp; }
         else if (plan.goal && !isFlat(t)) {
-          const next: Plan = { stamp: plan.stamp, goal: plan.goal, way: slideHomeOf(list, t, plan.goal, tipsUp) };
+          const next: Plan = { goal: plan.goal, way: slideHomeOf(list, t, plan.goal, tipsUp) };
           t.data.letGoPlan = JSON.stringify(next);
         }
       }
@@ -1512,7 +1538,8 @@ export const stepLetGoRest = (things: ThingsSlice, homeOf: (things: ThingsSlice,
     delete t.data.letGoRest;
     const kept = "letGoPlan" in t.data ? (JSON.parse(String(t.data.letGoPlan)) as Plan) : null;
     if (kept) delete t.data.letGoPlan;
-    const plan = kept && kept.stamp === stampOf(list, t, home) ? kept : null;
+    const plan = kept && t.data.letGoStamp === stampOf(list, t, home) ? kept : null;
+    if ("letGoStamp" in t.data) delete t.data.letGoStamp;
     const goal = plan ? plan.goal : goalOf(list, t, home);
     if (!goal) { forget(t); continue; }
     t.data.letGoTries = tries + 1;
