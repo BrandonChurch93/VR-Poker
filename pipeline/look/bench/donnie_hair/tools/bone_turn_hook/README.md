@@ -1,0 +1,9 @@
+# bone_turn_hook (the hair's builder; B2091 (4); written 9:27:42 PM MT, Dec 6)
+
+The hook that drew the two bone-turn views of sheet x5 (`ears_tripo/proofs/vince.x5.blind.rough.jpg`) and of rows GD and FS "with the bone turn". Until this commit it was in git nowhere.
+
+- `api.ts.dbg.patch`: the hook itself, two lines in `src/capture/api.ts` (blob 9b325d4f to 134305a6) that hand the page's THREE, renderer, GLTFLoader and game scene to `window.__dbg`. It is laid on a scratch copy of the game tree only; no file of `src` in git is changed by this tool or this commit.
+- `vince.rest.turned30.faces.json`: the face handed to holes.mjs (rest; gameTurn yawDeg -30, pitchDeg 0, neckShare 0.4).
+- `bone_turn_views.sh ROOT WORK HOLES OUT name=head.glb ... [his=RAW.glb]`: makes WORK from ROOT by hard links, lays the patch on a copy of the one file, lays HOLES (Vince's head's builder's `pipeline/heads/vince/tripo/holes.mjs`, git blob 2195504c69c32fea302a206386e6c602a510a379 at 559f87b5 on agent/head-vince as he STATED; the script refuses another blob; the file is not copied into this branch), lays each head as `public/assets/men/vince-head.rough.glb` and draws `rough.rest.at26p3.lit.png` and `rough.rest.at70.lit.png` (1920 px; place 0,1.2,0.9; aim -0.83,1.285,0.0; fov 26.3 and 70; --tier rough --litonly 1 --ride file).
+
+MEASURED 9:27:42 PM MT: run from this folder on ROOT /tmp/join (commit 4bd5686b, tree 214c9d06), WORK a new copy, head `/tmp/vh/c/hs6.glb` sha256 38c78a03: the two stills have sha256 cb7ed19a9709e3b2 (26.3) and aa9981e18ecddf1e (70), the same as the stills the rows and the sheet were read on (`/tmp/vh/bt/hs6/`). ROOT after the run: 0 tracked files differ, its api.ts still blob 9b325d4f. NOT MEASURED here: the pair's and his file's stills drawn again through this script (only hs6 was drawn again).

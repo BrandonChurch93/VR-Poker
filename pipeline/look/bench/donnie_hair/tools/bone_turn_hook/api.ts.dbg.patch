@@ -1,0 +1,20 @@
+diff --git a/src/capture/api.ts b/src/capture/api.ts
+index 9b325d4f..134305a6 100644
+--- a/src/capture/api.ts
++++ b/src/capture/api.ts
+@@ -3,6 +3,7 @@
+ // frame is a pure function of its take, its frame index, the format, the tier and the committed inputs.
+ import { createContextHold, type HoldTimers } from "../core/contexthold";
+ import * as THREE from "three";
++import { GLTFLoader as DbgGLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+ import facts from "virtual:vr-poker-facts";
+ import { clockNumbers, config, look, type Tier } from "../core/config";
+ import { valueAt } from "../core/random";
+@@ -78,6 +79,7 @@ export const createStage = (o: StageOptions) => {
+   const gl = o.canvas.getContext("webgl2", { antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: "high-performance" });
+   if (!gl) throw new Error("no-webgl2");
+   const renderer = new THREE.WebGLRenderer({ canvas: o.canvas, context: gl });
++  (window as unknown as { __dbg: unknown }).__dbg = { THREE, renderer, GLTFLoader: DbgGLTFLoader, get g() { return gameScene; } };
+   renderer.setPixelRatio(1);
+   renderer.setSize(o.width, o.height, false);
+   renderer.outputColorSpace = THREE.SRGBColorSpace;

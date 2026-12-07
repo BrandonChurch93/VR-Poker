@@ -1,0 +1,29 @@
+{
+ "rest": {
+  "shapes": {
+   "eyeLookDownLeft": 0.12,
+   "eyeLookDownRight": 0.12,
+   "mouthPressLeft": 0.3,
+   "mouthPressRight": 0.3,
+   "mouthFrownLeft": 0.25,
+   "mouthFrownRight": 0.3,
+   "browOuterUpLeft": 0.25,
+   "vince_toothpickBite": 0.5
+  },
+  "eyes": {
+   "left": {
+    "yawToHisLeftDeg": 0.0,
+    "pitchDownDeg": 3.12
+   },
+   "right": {
+    "yawToHisLeftDeg": -0.0,
+    "pitchDownDeg": 3.12
+   }
+  },
+  "gameTurn": {
+   "yawDeg": -30,
+   "pitchDeg": 0,
+   "neckShare": 0.4
+  }
+ }
+}
