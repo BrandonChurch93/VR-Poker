@@ -1,0 +1,198 @@
+{
+ "picture": "pipeline/look/bench/vince_head_tripo/vince_eyes_no_look_by_lot_at13p3.jpg",
+ "commit": "f03f9668ed928f035a38bcb56f70359d72b368ff",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "cells": "each row: the lettered cell is his file as it came; the two numbered cells are the pair with the page's look and the pair with no look and no shape, in an order drawn by lot for that row; the cells are cut as disc_lot.json's (boxInBallGaps, cellPx). The key is with the lead alone and in no record.",
+ "rows": [
+  {
+   "row": 1,
+   "hisFilesCell": "A",
+   "theTwoByLot": [
+    "1",
+    "2"
+   ],
+   "tier": "film",
+   "held": "on the player",
+   "uprightDeg": 13.3,
+   "tick": 4868,
+   "presetStartsAtTick": 4308,
+   "hisLook": {
+    "lookAt": "You",
+    "lookPoint": [
+     0,
+     1.2,
+     0.9
+    ],
+    "lookSince": 4824,
+    "action": "idle",
+    "cards": "held",
+    "tells": []
+   },
+   "blinkStandsInIt": false,
+   "mostEyeBlinkOnTheSkinWithThePagesLook": 0.0527,
+   "stillPx": 1920,
+   "boxOfTheStillPx": [
+    243,
+    656,
+    1559,
+    1254
+   ],
+   "pxBetweenTheBallsMiddles": 730.6,
+   "cellPxAStillPx": 1.003
+  },
+  {
+   "row": 2,
+   "hisFilesCell": "B",
+   "theTwoByLot": [
+    "3",
+    "4"
+   ],
+   "tier": "film",
+   "held": "at his cards",
+   "uprightDeg": 13.3,
+   "tick": 4980,
+   "presetStartsAtTick": 4308,
+   "hisLook": {
+    "lookAt": "cards",
+    "lookPoint": [
+     -0.499,
+     0.865,
+     0
+    ],
+    "lookSince": 4908,
+    "action": "idle",
+    "cards": "held",
+    "tells": []
+   },
+   "blinkStandsInIt": false,
+   "mostEyeBlinkOnTheSkinWithThePagesLook": 0,
+   "stillPx": 1920,
+   "boxOfTheStillPx": [
+    201,
+    608,
+    1388,
+    1148
+   ],
+   "pxBetweenTheBallsMiddles": 456.7,
+   "cellPxAStillPx": 1.112
+  },
+  {
+   "row": 3,
+   "hisFilesCell": "C",
+   "theTwoByLot": [
+    "5",
+    "6"
+   ],
+   "tier": "rough",
+   "held": "on the player",
+   "uprightDeg": 13.3,
+   "tick": 4868,
+   "presetStartsAtTick": 4308,
+   "hisLook": {
+    "lookAt": "You",
+    "lookPoint": [
+     0,
+     1.2,
+     0.9
+    ],
+    "lookSince": 4824,
+    "action": "idle",
+    "cards": "held",
+    "tells": []
+   },
+   "blinkStandsInIt": false,
+   "mostEyeBlinkOnTheSkinWithThePagesLook": 0.0527,
+   "stillPx": 1920,
+   "boxOfTheStillPx": [
+    243,
+    656,
+    1559,
+    1254
+   ],
+   "pxBetweenTheBallsMiddles": 730.6,
+   "cellPxAStillPx": 1.003
+  },
+  {
+   "row": 4,
+   "hisFilesCell": "D",
+   "theTwoByLot": [
+    "7",
+    "8"
+   ],
+   "tier": "rough",
+   "held": "at his cards",
+   "uprightDeg": 13.3,
+   "tick": 4980,
+   "presetStartsAtTick": 4308,
+   "hisLook": {
+    "lookAt": "cards",
+    "lookPoint": [
+     -0.499,
+     0.865,
+     0
+    ],
+    "lookSince": 4908,
+    "action": "idle",
+    "cards": "held",
+    "tells": []
+   },
+   "blinkStandsInIt": false,
+   "mostEyeBlinkOnTheSkinWithThePagesLook": 0,
+   "stillPx": 1920,
+   "boxOfTheStillPx": [
+    201,
+    608,
+    1388,
+    1148
+   ],
+   "pxBetweenTheBallsMiddles": 456.7,
+   "cellPxAStillPx": 1.112
+  }
+ ],
+ "hisFile": {
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+  "inTheTree": false,
+  "standsIn": {
+   "points": 2531473,
+   "triangles": 4999726,
+   "parent": "vince_head"
+  }
+ },
+ "thePair": {
+  "heldAt": "pipeline/heads/vince/tripo/built",
+  "pipeline/heads/vince/tripo/built/vince-head.film.glb": {
+   "blob": "02dce9943b354864f1bc4c030d4d304075f59957",
+   "bytes": 9990032
+  },
+  "pipeline/heads/vince/tripo/built/vince-head.rough.glb": {
+   "blob": "72bde5e93e9774e32b5ad219ef5def5f6a61df3e",
+   "bytes": 3540212
+  }
+ },
+ "theOldHead": {
+  "heldAt": "public/assets/men/",
+  "public/assets/men/vince-head.film.glb": "4810ec7ffe74ba2adf509117648e8bce085217aa",
+  "public/assets/men/vince-head.rough.glb": "b0ede468a8eff56dc4aca65e168e21c111056300"
+ },
+ "theTicksRun": "the page's own clock, hand.deal, seed 2, from the preset's start to each row's tick",
+ "blinkStandsInIt": false,
+ "notAsAsked": [],
+ "theReading": "no_look.f03f9668.rows.json",
+ "camera": {
+  "placeM": [
+   0,
+   1.32,
+   0.9
+  ],
+  "aimInHeadM": [
+   0,
+   -0.002,
+   0.03
+  ],
+  "uprightDeg": 13.3,
+  "pxOfAStill": 1920,
+  "box": "disc_lot.json's boxInBallGaps for the row times the px between the two balls' middles wide, about the point midway between them, 1320 by 600 px a cell (Lanczos)"
+ },
+ "theHeadsCommitDrawnOn": "06199b4e5f4381e22c0ea5642d7374509c2456ea"
+}

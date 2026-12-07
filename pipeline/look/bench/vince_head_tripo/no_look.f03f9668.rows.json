@@ -1,0 +1,1269 @@
+{
+ "what": "the eyes with no look and no shape (lead's B2548 (4): the still that splits the ball's turn from the lids). Vince as the page holds him at two ticks of hand.deal, seed 2 (held on the player; at his cards), drawn by the page's own draw through the lot sheet's lens at 13.3 degrees upright (cards_cells.mjs). Three stills a tier and tick: WITH THE PAGE'S LOOK (the page's own shapes and balls' turns), WITH NO LOOK AND NO SHAPE (cards_cells.mjs --nolook 1: straight before every draw every shape of the head's meshes is set to 0 and each ball to the turn its node has in the head file; the head's own turn stays the page's), and HIS FILE as it came standing where the built head stands (--raw; his file carries no look: its eye is painted as it stands at rest). For each eye THE BOX is far_eye_dark.json's boxHalfPx (at 1920 px a still) each way about the middle of the ball's dark disc as it would show with the head's other parts undrawn in that still; THE DARK is far_eye_dark.json's: the largest joined piece in the box of the px with luma under lumaUnder and red less blue under redLessBlueUnder. Read: the pair's dark px against his file's in the same box, with no look and with the page's look. With no look the ball stands as his file's eye is painted, so what the pair's dark lacks of his there is the lids' and the cap's standing at rest; what it lacks more with the page's look is the ball's turn and the look's own lid shapes.",
+ "beside": "told beside: the dark's width, height and middle in px on each; how far the pair's dark's middle stands from his file's in px (picture's right and down are plus); cards_cells.mjs's own counts of each ball's px and dark px as drawn and with the head's other parts undrawn; how far each ball stands turned from the file's rest turn with the page's look; the eye shapes on the skin with the page's look. THE SHOWING PAINTED DISC: cards_cells.mjs's own unlit picture of each ball as drawn (--keepreads: the ball with its own painted picture, all else plain blue): the px of the ball whose painted picture is under paintedDiscUnder of 255 are the painted disc's px that show, whatever light the page lays on them; said against his file's dark px in the box, and how the page's still draws those very px: dark by the dark's own rule, over paleOver of luma (the page's bright dot), or between. So the pair's dark is split: what the lids and the cap leave showing of the painted disc, and what the page's light takes from the dark of it.",
+ "bar": null,
+ "barNote": "no bar is ruled (lead's B2548 (4)): a reading.",
+ "commit": "f03f9668ed928f035a38bcb56f70359d72b368ff",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "theHeadsCommitDrawnOn": "06199b4e5f4381e22c0ea5642d7374509c2456ea",
+ "preset": "hand.deal",
+ "seed": 2,
+ "uprightDeg": 13.3,
+ "pxOfAStill": 1920,
+ "lens": {
+  "placeM": [
+   0,
+   1.32,
+   0.9
+  ],
+  "aimInHeadM": [
+   0,
+   -0.002,
+   0.03
+  ]
+ },
+ "theDark": {
+  "boxHalfPx": [
+   120,
+   130
+  ],
+  "lumaUnder": 85,
+  "redLessBlueUnder": 25
+ },
+ "blinkStandsInIt": false,
+ "hisFile": {
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+  "inTheTree": false,
+  "standsIn": {
+   "points": 2531473,
+   "triangles": 4999726,
+   "parent": "vince_head"
+  }
+ },
+ "thePair": {
+  "heldAt": "pipeline/heads/vince/tripo/built",
+  "pipeline/heads/vince/tripo/built/vince-head.film.glb": {
+   "blob": "02dce9943b354864f1bc4c030d4d304075f59957",
+   "bytes": 9990032
+  },
+  "pipeline/heads/vince/tripo/built/vince-head.rough.glb": {
+   "blob": "72bde5e93e9774e32b5ad219ef5def5f6a61df3e",
+   "bytes": 3540212
+  }
+ },
+ "theOldHead": {
+  "heldAt": "public/assets/men/",
+  "public/assets/men/vince-head.film.glb": "4810ec7ffe74ba2adf509117648e8bce085217aa",
+  "public/assets/men/vince-head.rough.glb": "b0ede468a8eff56dc4aca65e168e21c111056300"
+ },
+ "rows": {
+  "film": {
+   "player": {
+    "tick": 4868,
+    "presetStartsAtTick": 4308,
+    "hisLook": {
+     "lookAt": "You",
+     "lookPoint": [
+      0,
+      1.2,
+      0.9
+     ],
+     "lookSince": 4824,
+     "action": "idle",
+     "cards": "held",
+     "tells": []
+    },
+    "shapesOnTheSkinWithThePagesLook": {
+     "eyeBlinkLeft": 0.0527,
+     "eyeLookDownLeft": 0.0882,
+     "eyeLookInLeft": 0.2411,
+     "eyeBlinkRight": 0.0527,
+     "eyeLookDownRight": 0.0882,
+     "eyeLookOutRight": 0.0666,
+     "cheekSquintLeft": 0.0084
+    },
+    "mostEyeBlinkOnTheSkinWithThePagesLook": 0.0527,
+    "blinkStandsInIt": false,
+    "noLookAsDrawn": {
+     "theBallsTurnsInTheFile": {
+      "eyeball_L": [
+       -0.12383076323781927,
+       0.051079896405576086,
+       0.0012612126389665815,
+       0.9909869805410231
+      ],
+      "eyeball_R": [
+       -0.11728353518475568,
+       -0.04666864031986862,
+       0.001748454877453422,
+       0.9919997748441289
+      ]
+     },
+     "asDrawn": {
+      "drawsHeld": 20,
+      "shapeValuesSetTo0OverAllDraws": 128,
+      "largestShapeValueLeftOnTheHeadsMeshes": 0,
+      "ballsTurnsAfterTheLastDraw": {
+       "eyeball_L": [
+        -0.12383076323781927,
+        0.051079896405576086,
+        0.0012612126389665815,
+        0.9909869805410231
+       ],
+       "eyeball_R": [
+        -0.11728353518475568,
+        -0.04666864031986862,
+        0.001748454877453422,
+        0.9919997748441289
+       ]
+      }
+     }
+    },
+    "eyes": {
+     "his left": {
+      "withNoLookAndNoShape": {
+       "thePairsDark": {
+        "px": 8452,
+        "allDarkPxInTheBox": 8452,
+        "widePx": 142,
+        "highPx": 90,
+        "middlePx": [
+         1317.1,
+         939.2
+        ],
+        "boxPx": [
+         1199,
+         781,
+         1439,
+         1041
+        ]
+       },
+       "hisFilesDark": {
+        "px": 11472,
+        "allDarkPxInTheBox": 11632,
+        "widePx": 169,
+        "highPx": 101,
+        "middlePx": [
+         1328.1,
+         930.8
+        ],
+        "boxPx": [
+         1199,
+         781,
+         1439,
+         1041
+        ]
+       },
+       "theShowingPaintedDisc": {
+        "px": 10424,
+        "overHisFilesDark": 0.909,
+        "ofThemPaintedUnderTheDarksLuma": 10214,
+        "drawnDarkByThePage": 8452,
+        "drawnPaleByThePage": 143,
+        "drawnBetweenByThePage": 1829
+       },
+       "share": 0.737,
+       "thePairsDarksMiddleFromHisPx": [
+        -11.0,
+        8.4
+       ],
+       "cardsCellsOwnCounts": {
+        "ballsPxAsDrawn": 25186,
+        "darkPxAsDrawn": 10424,
+        "darkPxWithTheHeadsOtherPartsUndrawn": 17110,
+        "shareOfTheDiscBehindOtherPartsOfTheHead": 0.391
+       },
+       "theBallStandsTurnedFromTheFilesRestTurnDeg": {
+        "whole": 0.0,
+        "toHisLeft": 0.0,
+        "down": 0.0
+       }
+      },
+      "withThePagesLook": {
+       "thePairsDark": {
+        "px": 9637,
+        "allDarkPxInTheBox": 9637,
+        "widePx": 151,
+        "highPx": 94,
+        "middlePx": [
+         1292.9,
+         951.0
+        ],
+        "boxPx": [
+         1178,
+         795,
+         1418,
+         1055
+        ]
+       },
+       "hisFilesDark": {
+        "px": 11467,
+        "allDarkPxInTheBox": 11736,
+        "widePx": 167,
+        "highPx": 101,
+        "middlePx": [
+         1328.0,
+         930.8
+        ],
+        "boxPx": [
+         1178,
+         795,
+         1418,
+         1055
+        ]
+       },
+       "theShowingPaintedDisc": {
+        "px": 11462,
+        "overHisFilesDark": 1.0,
+        "ofThemPaintedUnderTheDarksLuma": 11302,
+        "drawnDarkByThePage": 9637,
+        "drawnPaleByThePage": 142,
+        "drawnBetweenByThePage": 1683
+       },
+       "share": 0.84,
+       "thePairsDarksMiddleFromHisPx": [
+        -35.1,
+        20.2
+       ],
+       "cardsCellsOwnCounts": {
+        "ballsPxAsDrawn": 23162,
+        "darkPxAsDrawn": 11462,
+        "darkPxWithTheHeadsOtherPartsUndrawn": 18457,
+        "shareOfTheDiscBehindOtherPartsOfTheHead": 0.379
+       },
+       "theBallStandsTurnedFromTheFilesRestTurnDeg": {
+        "whole": 8.5,
+        "toHisLeft": -7.2,
+        "down": 4.52
+       }
+      },
+      "thePairsDarkWithThePagesLookOverWithNoLook": 1.14
+     },
+     "his right": {
+      "withNoLookAndNoShape": {
+       "thePairsDark": {
+        "px": 7932,
+        "allDarkPxInTheBox": 7932,
+        "widePx": 143,
+        "highPx": 86,
+        "middlePx": [
+         534.0,
+         946.9
+        ],
+        "boxPx": [
+         419,
+         788,
+         659,
+         1048
+        ]
+       },
+       "hisFilesDark": {
+        "px": 11462,
+        "allDarkPxInTheBox": 11674,
+        "widePx": 209,
+        "highPx": 98,
+        "middlePx": [
+         548.5,
+         935.8
+        ],
+        "boxPx": [
+         419,
+         788,
+         659,
+         1048
+        ]
+       },
+       "theShowingPaintedDisc": {
+        "px": 10112,
+        "overHisFilesDark": 0.882,
+        "ofThemPaintedUnderTheDarksLuma": 9885,
+        "drawnDarkByThePage": 7932,
+        "drawnPaleByThePage": 151,
+        "drawnBetweenByThePage": 2029
+       },
+       "share": 0.692,
+       "thePairsDarksMiddleFromHisPx": [
+        -14.5,
+        11.1
+       ],
+       "cardsCellsOwnCounts": {
+        "ballsPxAsDrawn": 28275,
+        "darkPxAsDrawn": 10112,
+        "darkPxWithTheHeadsOtherPartsUndrawn": 17003,
+        "shareOfTheDiscBehindOtherPartsOfTheHead": 0.405
+       },
+       "theBallStandsTurnedFromTheFilesRestTurnDeg": {
+        "whole": 0.01,
+        "toHisLeft": -0.0,
+        "down": 0.0
+       }
+      },
+      "withThePagesLook": {
+       "thePairsDark": {
+        "px": 8185,
+        "allDarkPxInTheBox": 8216,
+        "widePx": 143,
+        "highPx": 87,
+        "middlePx": [
+         527.4,
+         962.5
+        ],
+        "boxPx": [
+         413,
+         803,
+         653,
+         1063
+        ]
+       },
+       "hisFilesDark": {
+        "px": 11408,
+        "allDarkPxInTheBox": 11620,
+        "widePx": 203,
+        "highPx": 98,
+        "middlePx": [
+         548.0,
+         936.0
+        ],
+        "boxPx": [
+         413,
+         803,
+         653,
+         1063
+        ]
+       },
+       "theShowingPaintedDisc": {
+        "px": 10286,
+        "overHisFilesDark": 0.902,
+        "ofThemPaintedUnderTheDarksLuma": 10057,
+        "drawnDarkByThePage": 8216,
+        "drawnPaleByThePage": 152,
+        "drawnBetweenByThePage": 1918
+       },
+       "share": 0.717,
+       "thePairsDarksMiddleFromHisPx": [
+        -20.6,
+        26.5
+       ],
+       "cardsCellsOwnCounts": {
+        "ballsPxAsDrawn": 25801,
+        "darkPxAsDrawn": 10286,
+        "darkPxWithTheHeadsOtherPartsUndrawn": 17386,
+        "shareOfTheDiscBehindOtherPartsOfTheHead": 0.408
+       },
+       "theBallStandsTurnedFromTheFilesRestTurnDeg": {
+        "whole": 4.99,
+        "toHisLeft": -2.1,
+        "down": 4.53
+       }
+      },
+      "thePairsDarkWithThePagesLookOverWithNoLook": 1.032
+     }
+    }
+   },
+   "cards": {
+    "tick": 4980,
+    "presetStartsAtTick": 4308,
+    "hisLook": {
+     "lookAt": "cards",
+     "lookPoint": [
+      -0.499,
+      0.865,
+      0
+     ],
+     "lookSince": 4908,
+     "action": "idle",
+     "cards": "held",
+     "tells": []
+    },
+    "shapesOnTheSkinWithThePagesLook": {
+     "eyeLookDownLeft": 0.45,
+     "eyeLookInLeft": 0.1317,
+     "eyeLookDownRight": 0.45,
+     "eyeLookInRight": 0.3287
+    },
+    "mostEyeBlinkOnTheSkinWithThePagesLook": 0,
+    "blinkStandsInIt": false,
+    "noLookAsDrawn": {
+     "theBallsTurnsInTheFile": {
+      "eyeball_L": [
+       -0.12383076323781927,
+       0.051079896405576086,
+       0.0012612126389665815,
+       0.9909869805410231
+      ],
+      "eyeball_R": [
+       -0.11728353518475568,
+       -0.04666864031986862,
+       0.001748454877453422,
+       0.9919997748441289
+      ]
+     },
+     "asDrawn": {
+      "drawsHeld": 20,
+      "shapeValuesSetTo0OverAllDraws": 64,
+      "largestShapeValueLeftOnTheHeadsMeshes": 0,
+      "ballsTurnsAfterTheLastDraw": {
+       "eyeball_L": [
+        -0.12383076323781927,
+        0.051079896405576086,
+        0.0012612126389665815,
+        0.9909869805410231
+       ],
+       "eyeball_R": [
+        -0.11728353518475568,
+        -0.04666864031986862,
+        0.001748454877453422,
+        0.9919997748441289
+       ]
+      }
+     }
+    },
+    "eyes": {
+     "his left": {
+      "withNoLookAndNoShape": {
+       "thePairsDark": {
+        "px": 1030,
+        "allDarkPxInTheBox": 1030,
+        "widePx": 35,
+        "highPx": 54,
+        "middlePx": [
+         1176.7,
+         927.8
+        ],
+        "boxPx": [
+         1049,
+         774,
+         1289,
+         1034
+        ]
+       },
+       "hisFilesDark": {
+        "px": 1959,
+        "allDarkPxInTheBox": 2887,
+        "widePx": 87,
+        "highPx": 67,
+        "middlePx": [
+         1185.4,
+         923.8
+        ],
+        "boxPx": [
+         1049,
+         774,
+         1289,
+         1034
+        ]
+       },
+       "theShowingPaintedDisc": {
+        "px": 1136,
+        "overHisFilesDark": 0.58,
+        "ofThemPaintedUnderTheDarksLuma": 1119,
+        "drawnDarkByThePage": 1030,
+        "drawnPaleByThePage": 0,
+        "drawnBetweenByThePage": 106
+       },
+       "share": 0.526,
+       "thePairsDarksMiddleFromHisPx": [
+        -8.7,
+        4.0
+       ],
+       "cardsCellsOwnCounts": {
+        "ballsPxAsDrawn": 2795,
+        "darkPxAsDrawn": 1136,
+        "darkPxWithTheHeadsOtherPartsUndrawn": 6029,
+        "shareOfTheDiscBehindOtherPartsOfTheHead": 0.812
+       },
+       "theBallStandsTurnedFromTheFilesRestTurnDeg": {
+        "whole": 0.0,
+        "toHisLeft": 0.0,
+        "down": 0.0
+       }
+      },
+      "withThePagesLook": {
+       "thePairsDark": {
+        "px": 285,
+        "allDarkPxInTheBox": 285,
+        "widePx": 15,
+        "highPx": 31,
+        "middlePx": [
+         1173.9,
+         950.7
+        ],
+        "boxPx": [
+         1021,
+         840,
+         1261,
+         1100
+        ]
+       },
+       "hisFilesDark": {
+        "px": 1959,
+        "allDarkPxInTheBox": 1960,
+        "widePx": 87,
+        "highPx": 67,
+        "middlePx": [
+         1185.4,
+         923.8
+        ],
+        "boxPx": [
+         1021,
+         840,
+         1261,
+         1100
+        ]
+       },
+       "theShowingPaintedDisc": {
+        "px": 347,
+        "overHisFilesDark": 0.177,
+        "ofThemPaintedUnderTheDarksLuma": 331,
+        "drawnDarkByThePage": 284,
+        "drawnPaleByThePage": 0,
+        "drawnBetweenByThePage": 63
+       },
+       "share": 0.145,
+       "thePairsDarksMiddleFromHisPx": [
+        -11.5,
+        26.9
+       ],
+       "cardsCellsOwnCounts": {
+        "ballsPxAsDrawn": 1172,
+        "darkPxAsDrawn": 347,
+        "darkPxWithTheHeadsOtherPartsUndrawn": 5585,
+        "shareOfTheDiscBehindOtherPartsOfTheHead": 0.938
+       },
+       "theBallStandsTurnedFromTheFilesRestTurnDeg": {
+        "whole": 23.62,
+        "toHisLeft": -4.11,
+        "down": 23.28
+       }
+      },
+      "thePairsDarkWithThePagesLookOverWithNoLook": 0.277
+     },
+     "his right": {
+      "withNoLookAndNoShape": {
+       "thePairsDark": {
+        "px": 3799,
+        "allDarkPxInTheBox": 3801,
+        "widePx": 83,
+        "highPx": 67,
+        "middlePx": [
+         690.7,
+         952.1
+        ],
+        "boxPx": [
+         576,
+         788,
+         816,
+         1048
+        ]
+       },
+       "hisFilesDark": {
+        "px": 5462,
+        "allDarkPxInTheBox": 5510,
+        "widePx": 238,
+        "highPx": 81,
+        "middlePx": [
+         704.0,
+         945.1
+        ],
+        "boxPx": [
+         576,
+         788,
+         816,
+         1048
+        ]
+       },
+       "theShowingPaintedDisc": {
+        "px": 4147,
+        "overHisFilesDark": 0.759,
+        "ofThemPaintedUnderTheDarksLuma": 3985,
+        "drawnDarkByThePage": 3801,
+        "drawnPaleByThePage": 0,
+        "drawnBetweenByThePage": 346
+       },
+       "share": 0.696,
+       "thePairsDarksMiddleFromHisPx": [
+        -13.3,
+        7.0
+       ],
+       "cardsCellsOwnCounts": {
+        "ballsPxAsDrawn": 20727,
+        "darkPxAsDrawn": 4147,
+        "darkPxWithTheHeadsOtherPartsUndrawn": 9687,
+        "shareOfTheDiscBehindOtherPartsOfTheHead": 0.572
+       },
+       "theBallStandsTurnedFromTheFilesRestTurnDeg": {
+        "whole": 0.01,
+        "toHisLeft": -0.0,
+        "down": 0.0
+       }
+      },
+      "withThePagesLook": {
+       "thePairsDark": {
+        "px": 3060,
+        "allDarkPxInTheBox": 3060,
+        "widePx": 85,
+        "highPx": 66,
+        "middlePx": [
+         689.0,
+         998.6
+        ],
+        "boxPx": [
+         574,
+         859,
+         814,
+         1119
+        ]
+       },
+       "hisFilesDark": {
+        "px": 5468,
+        "allDarkPxInTheBox": 5848,
+        "widePx": 240,
+        "highPx": 81,
+        "middlePx": [
+         703.8,
+         945.1
+        ],
+        "boxPx": [
+         574,
+         859,
+         814,
+         1119
+        ]
+       },
+       "theShowingPaintedDisc": {
+        "px": 3321,
+        "overHisFilesDark": 0.607,
+        "ofThemPaintedUnderTheDarksLuma": 3265,
+        "drawnDarkByThePage": 3060,
+        "drawnPaleByThePage": 0,
+        "drawnBetweenByThePage": 261
+       },
+       "share": 0.56,
+       "thePairsDarksMiddleFromHisPx": [
+        -14.8,
+        53.5
+       ],
+       "cardsCellsOwnCounts": {
+        "ballsPxAsDrawn": 13771,
+        "darkPxAsDrawn": 3321,
+        "darkPxWithTheHeadsOtherPartsUndrawn": 5272,
+        "shareOfTheDiscBehindOtherPartsOfTheHead": 0.37
+       },
+       "theBallStandsTurnedFromTheFilesRestTurnDeg": {
+        "whole": 25.3,
+        "toHisLeft": 10.29,
+        "down": 23.24
+       }
+      },
+      "thePairsDarkWithThePagesLookOverWithNoLook": 0.805
+     }
+    }
+   }
+  },
+  "rough": {
+   "player": {
+    "tick": 4868,
+    "presetStartsAtTick": 4308,
+    "hisLook": {
+     "lookAt": "You",
+     "lookPoint": [
+      0,
+      1.2,
+      0.9
+     ],
+     "lookSince": 4824,
+     "action": "idle",
+     "cards": "held",
+     "tells": []
+    },
+    "shapesOnTheSkinWithThePagesLook": {
+     "eyeBlinkLeft": 0.0527,
+     "eyeLookDownLeft": 0.0882,
+     "eyeLookInLeft": 0.2411,
+     "eyeBlinkRight": 0.0527,
+     "eyeLookDownRight": 0.0882,
+     "eyeLookOutRight": 0.0666,
+     "cheekSquintLeft": 0.0084
+    },
+    "mostEyeBlinkOnTheSkinWithThePagesLook": 0.0527,
+    "blinkStandsInIt": false,
+    "noLookAsDrawn": {
+     "theBallsTurnsInTheFile": {
+      "eyeball_L": [
+       -0.12374577439606409,
+       0.052225702540302434,
+       0.001112851336321425,
+       0.990938050977554
+      ],
+      "eyeball_R": [
+       -0.11718097456082298,
+       -0.047176642720878174,
+       0.001811621011885816,
+       0.991987752752962
+      ]
+     },
+     "asDrawn": {
+      "drawsHeld": 5,
+      "shapeValuesSetTo0OverAllDraws": 8,
+      "largestShapeValueLeftOnTheHeadsMeshes": 0,
+      "ballsTurnsAfterTheLastDraw": {
+       "eyeball_L": [
+        -0.12374577439606409,
+        0.052225702540302434,
+        0.001112851336321425,
+        0.990938050977554
+       ],
+       "eyeball_R": [
+        -0.11718097456082298,
+        -0.047176642720878174,
+        0.001811621011885816,
+        0.991987752752962
+       ]
+      }
+     }
+    },
+    "eyes": {
+     "his left": {
+      "withNoLookAndNoShape": {
+       "thePairsDark": {
+        "px": 8561,
+        "allDarkPxInTheBox": 8566,
+        "widePx": 143,
+        "highPx": 91,
+        "middlePx": [
+         1317.5,
+         939.3
+        ],
+        "boxPx": [
+         1199,
+         781,
+         1439,
+         1041
+        ]
+       },
+       "hisFilesDark": {
+        "px": 11472,
+        "allDarkPxInTheBox": 11632,
+        "widePx": 169,
+        "highPx": 101,
+        "middlePx": [
+         1328.1,
+         930.8
+        ],
+        "boxPx": [
+         1199,
+         781,
+         1439,
+         1041
+        ]
+       },
+       "theShowingPaintedDisc": {
+        "px": 10363,
+        "overHisFilesDark": 0.903,
+        "ofThemPaintedUnderTheDarksLuma": 10148,
+        "drawnDarkByThePage": 8560,
+        "drawnPaleByThePage": 143,
+        "drawnBetweenByThePage": 1660
+       },
+       "share": 0.746,
+       "thePairsDarksMiddleFromHisPx": [
+        -10.6,
+        8.5
+       ],
+       "cardsCellsOwnCounts": {
+        "ballsPxAsDrawn": 24746,
+        "darkPxAsDrawn": 10363,
+        "darkPxWithTheHeadsOtherPartsUndrawn": 17119,
+        "shareOfTheDiscBehindOtherPartsOfTheHead": 0.395
+       },
+       "theBallStandsTurnedFromTheFilesRestTurnDeg": {
+        "whole": 0.0,
+        "toHisLeft": 0.0,
+        "down": -0.0
+       }
+      },
+      "withThePagesLook": {
+       "thePairsDark": {
+        "px": 9772,
+        "allDarkPxInTheBox": 9772,
+        "widePx": 152,
+        "highPx": 94,
+        "middlePx": [
+         1293.4,
+         951.7
+        ],
+        "boxPx": [
+         1178,
+         795,
+         1418,
+         1055
+        ]
+       },
+       "hisFilesDark": {
+        "px": 11467,
+        "allDarkPxInTheBox": 11736,
+        "widePx": 167,
+        "highPx": 101,
+        "middlePx": [
+         1328.0,
+         930.8
+        ],
+        "boxPx": [
+         1178,
+         795,
+         1418,
+         1055
+        ]
+       },
+       "theShowingPaintedDisc": {
+        "px": 11334,
+        "overHisFilesDark": 0.988,
+        "ofThemPaintedUnderTheDarksLuma": 11165,
+        "drawnDarkByThePage": 9768,
+        "drawnPaleByThePage": 149,
+        "drawnBetweenByThePage": 1417
+       },
+       "share": 0.852,
+       "thePairsDarksMiddleFromHisPx": [
+        -34.6,
+        20.9
+       ],
+       "cardsCellsOwnCounts": {
+        "ballsPxAsDrawn": 22491,
+        "darkPxAsDrawn": 11334,
+        "darkPxWithTheHeadsOtherPartsUndrawn": 18451,
+        "shareOfTheDiscBehindOtherPartsOfTheHead": 0.386
+       },
+       "theBallStandsTurnedFromTheFilesRestTurnDeg": {
+        "whole": 8.5,
+        "toHisLeft": -7.2,
+        "down": 4.53
+       }
+      },
+      "thePairsDarkWithThePagesLookOverWithNoLook": 1.141
+     },
+     "his right": {
+      "withNoLookAndNoShape": {
+       "thePairsDark": {
+        "px": 8110,
+        "allDarkPxInTheBox": 8119,
+        "widePx": 145,
+        "highPx": 89,
+        "middlePx": [
+         534.1,
+         946.8
+        ],
+        "boxPx": [
+         419,
+         788,
+         659,
+         1048
+        ]
+       },
+       "hisFilesDark": {
+        "px": 11462,
+        "allDarkPxInTheBox": 11674,
+        "widePx": 209,
+        "highPx": 98,
+        "middlePx": [
+         548.5,
+         935.8
+        ],
+        "boxPx": [
+         419,
+         788,
+         659,
+         1048
+        ]
+       },
+       "theShowingPaintedDisc": {
+        "px": 10115,
+        "overHisFilesDark": 0.882,
+        "ofThemPaintedUnderTheDarksLuma": 9871,
+        "drawnDarkByThePage": 8114,
+        "drawnPaleByThePage": 156,
+        "drawnBetweenByThePage": 1845
+       },
+       "share": 0.708,
+       "thePairsDarksMiddleFromHisPx": [
+        -14.4,
+        11.0
+       ],
+       "cardsCellsOwnCounts": {
+        "ballsPxAsDrawn": 28856,
+        "darkPxAsDrawn": 10115,
+        "darkPxWithTheHeadsOtherPartsUndrawn": 17002,
+        "shareOfTheDiscBehindOtherPartsOfTheHead": 0.405
+       },
+       "theBallStandsTurnedFromTheFilesRestTurnDeg": {
+        "whole": 0.0,
+        "toHisLeft": -0.0,
+        "down": 0.0
+       }
+      },
+      "withThePagesLook": {
+       "thePairsDark": {
+        "px": 8406,
+        "allDarkPxInTheBox": 8465,
+        "widePx": 146,
+        "highPx": 88,
+        "middlePx": [
+         527.1,
+         962.3
+        ],
+        "boxPx": [
+         412,
+         803,
+         652,
+         1063
+        ]
+       },
+       "hisFilesDark": {
+        "px": 11399,
+        "allDarkPxInTheBox": 11611,
+        "widePx": 202,
+        "highPx": 98,
+        "middlePx": [
+         547.9,
+         936.0
+        ],
+        "boxPx": [
+         412,
+         803,
+         652,
+         1063
+        ]
+       },
+       "theShowingPaintedDisc": {
+        "px": 10330,
+        "overHisFilesDark": 0.906,
+        "ofThemPaintedUnderTheDarksLuma": 10079,
+        "drawnDarkByThePage": 8463,
+        "drawnPaleByThePage": 154,
+        "drawnBetweenByThePage": 1713
+       },
+       "share": 0.737,
+       "thePairsDarksMiddleFromHisPx": [
+        -20.8,
+        26.3
+       ],
+       "cardsCellsOwnCounts": {
+        "ballsPxAsDrawn": 26226,
+        "darkPxAsDrawn": 10330,
+        "darkPxWithTheHeadsOtherPartsUndrawn": 17389,
+        "shareOfTheDiscBehindOtherPartsOfTheHead": 0.406
+       },
+       "theBallStandsTurnedFromTheFilesRestTurnDeg": {
+        "whole": 4.99,
+        "toHisLeft": -2.1,
+        "down": 4.53
+       }
+      },
+      "thePairsDarkWithThePagesLookOverWithNoLook": 1.036
+     }
+    }
+   },
+   "cards": {
+    "tick": 4980,
+    "presetStartsAtTick": 4308,
+    "hisLook": {
+     "lookAt": "cards",
+     "lookPoint": [
+      -0.499,
+      0.865,
+      0
+     ],
+     "lookSince": 4908,
+     "action": "idle",
+     "cards": "held",
+     "tells": []
+    },
+    "shapesOnTheSkinWithThePagesLook": {
+     "eyeLookDownLeft": 0.45,
+     "eyeLookInLeft": 0.1317,
+     "eyeLookDownRight": 0.45,
+     "eyeLookInRight": 0.3287
+    },
+    "mostEyeBlinkOnTheSkinWithThePagesLook": 0,
+    "blinkStandsInIt": false,
+    "noLookAsDrawn": {
+     "theBallsTurnsInTheFile": {
+      "eyeball_L": [
+       -0.12374577439606409,
+       0.052225702540302434,
+       0.001112851336321425,
+       0.990938050977554
+      ],
+      "eyeball_R": [
+       -0.11718097456082298,
+       -0.047176642720878174,
+       0.001811621011885816,
+       0.991987752752962
+      ]
+     },
+     "asDrawn": {
+      "drawsHeld": 5,
+      "shapeValuesSetTo0OverAllDraws": 4,
+      "largestShapeValueLeftOnTheHeadsMeshes": 0,
+      "ballsTurnsAfterTheLastDraw": {
+       "eyeball_L": [
+        -0.12374577439606409,
+        0.052225702540302434,
+        0.001112851336321425,
+        0.990938050977554
+       ],
+       "eyeball_R": [
+        -0.11718097456082298,
+        -0.047176642720878174,
+        0.001811621011885816,
+        0.991987752752962
+       ]
+      }
+     }
+    },
+    "eyes": {
+     "his left": {
+      "withNoLookAndNoShape": {
+       "thePairsDark": {
+        "px": 1165,
+        "allDarkPxInTheBox": 1202,
+        "widePx": 38,
+        "highPx": 56,
+        "middlePx": [
+         1175.7,
+         928.1
+        ],
+        "boxPx": [
+         1048,
+         774,
+         1288,
+         1034
+        ]
+       },
+       "hisFilesDark": {
+        "px": 1959,
+        "allDarkPxInTheBox": 2887,
+        "widePx": 87,
+        "highPx": 67,
+        "middlePx": [
+         1185.4,
+         923.8
+        ],
+        "boxPx": [
+         1048,
+         774,
+         1288,
+         1034
+        ]
+       },
+       "theShowingPaintedDisc": {
+        "px": 1198,
+        "overHisFilesDark": 0.612,
+        "ofThemPaintedUnderTheDarksLuma": 1172,
+        "drawnDarkByThePage": 1156,
+        "drawnPaleByThePage": 0,
+        "drawnBetweenByThePage": 42
+       },
+       "share": 0.595,
+       "thePairsDarksMiddleFromHisPx": [
+        -9.7,
+        4.3
+       ],
+       "cardsCellsOwnCounts": {
+        "ballsPxAsDrawn": 2837,
+        "darkPxAsDrawn": 1198,
+        "darkPxWithTheHeadsOtherPartsUndrawn": 6044,
+        "shareOfTheDiscBehindOtherPartsOfTheHead": 0.802
+       },
+       "theBallStandsTurnedFromTheFilesRestTurnDeg": {
+        "whole": 0.0,
+        "toHisLeft": 0.0,
+        "down": -0.0
+       }
+      },
+      "withThePagesLook": {
+       "thePairsDark": {
+        "px": 323,
+        "allDarkPxInTheBox": 346,
+        "widePx": 19,
+        "highPx": 32,
+        "middlePx": [
+         1173.5,
+         951.2
+        ],
+        "boxPx": [
+         1020,
+         840,
+         1260,
+         1100
+        ]
+       },
+       "hisFilesDark": {
+        "px": 1959,
+        "allDarkPxInTheBox": 1960,
+        "widePx": 87,
+        "highPx": 67,
+        "middlePx": [
+         1185.4,
+         923.8
+        ],
+        "boxPx": [
+         1020,
+         840,
+         1260,
+         1100
+        ]
+       },
+       "theShowingPaintedDisc": {
+        "px": 341,
+        "overHisFilesDark": 0.174,
+        "ofThemPaintedUnderTheDarksLuma": 321,
+        "drawnDarkByThePage": 322,
+        "drawnPaleByThePage": 0,
+        "drawnBetweenByThePage": 19
+       },
+       "share": 0.165,
+       "thePairsDarksMiddleFromHisPx": [
+        -11.9,
+        27.4
+       ],
+       "cardsCellsOwnCounts": {
+        "ballsPxAsDrawn": 1170,
+        "darkPxAsDrawn": 341,
+        "darkPxWithTheHeadsOtherPartsUndrawn": 5593,
+        "shareOfTheDiscBehindOtherPartsOfTheHead": 0.939
+       },
+       "theBallStandsTurnedFromTheFilesRestTurnDeg": {
+        "whole": 23.62,
+        "toHisLeft": -4.09,
+        "down": 23.28
+       }
+      },
+      "thePairsDarkWithThePagesLookOverWithNoLook": 0.277
+     },
+     "his right": {
+      "withNoLookAndNoShape": {
+       "thePairsDark": {
+        "px": 4162,
+        "allDarkPxInTheBox": 4190,
+        "widePx": 86,
+        "highPx": 72,
+        "middlePx": [
+         690.4,
+         951.8
+        ],
+        "boxPx": [
+         576,
+         788,
+         816,
+         1048
+        ]
+       },
+       "hisFilesDark": {
+        "px": 5462,
+        "allDarkPxInTheBox": 5510,
+        "widePx": 238,
+        "highPx": 81,
+        "middlePx": [
+         704.0,
+         945.1
+        ],
+        "boxPx": [
+         576,
+         788,
+         816,
+         1048
+        ]
+       },
+       "theShowingPaintedDisc": {
+        "px": 4263,
+        "overHisFilesDark": 0.78,
+        "ofThemPaintedUnderTheDarksLuma": 4093,
+        "drawnDarkByThePage": 4154,
+        "drawnPaleByThePage": 0,
+        "drawnBetweenByThePage": 109
+       },
+       "share": 0.762,
+       "thePairsDarksMiddleFromHisPx": [
+        -13.6,
+        6.7
+       ],
+       "cardsCellsOwnCounts": {
+        "ballsPxAsDrawn": 19597,
+        "darkPxAsDrawn": 4263,
+        "darkPxWithTheHeadsOtherPartsUndrawn": 9701,
+        "shareOfTheDiscBehindOtherPartsOfTheHead": 0.561
+       },
+       "theBallStandsTurnedFromTheFilesRestTurnDeg": {
+        "whole": 0.0,
+        "toHisLeft": -0.0,
+        "down": 0.0
+       }
+      },
+      "withThePagesLook": {
+       "thePairsDark": {
+        "px": 3513,
+        "allDarkPxInTheBox": 3520,
+        "widePx": 88,
+        "highPx": 73,
+        "middlePx": [
+         689.1,
+         996.6
+        ],
+        "boxPx": [
+         574,
+         859,
+         814,
+         1119
+        ]
+       },
+       "hisFilesDark": {
+        "px": 5468,
+        "allDarkPxInTheBox": 5848,
+        "widePx": 240,
+        "highPx": 81,
+        "middlePx": [
+         703.8,
+         945.1
+        ],
+        "boxPx": [
+         574,
+         859,
+         814,
+         1119
+        ]
+       },
+       "theShowingPaintedDisc": {
+        "px": 3571,
+        "overHisFilesDark": 0.653,
+        "ofThemPaintedUnderTheDarksLuma": 3498,
+        "drawnDarkByThePage": 3513,
+        "drawnPaleByThePage": 0,
+        "drawnBetweenByThePage": 58
+       },
+       "share": 0.642,
+       "thePairsDarksMiddleFromHisPx": [
+        -14.7,
+        51.5
+       ],
+       "cardsCellsOwnCounts": {
+        "ballsPxAsDrawn": 13104,
+        "darkPxAsDrawn": 3571,
+        "darkPxWithTheHeadsOtherPartsUndrawn": 5203,
+        "shareOfTheDiscBehindOtherPartsOfTheHead": 0.314
+       },
+       "theBallStandsTurnedFromTheFilesRestTurnDeg": {
+        "whole": 25.29,
+        "toHisLeft": 10.28,
+        "down": 23.24
+       }
+      },
+      "thePairsDarkWithThePagesLookOverWithNoLook": 0.844
+     }
+    }
+   }
+  }
+ },
+ "notAsAsked": []
+}
