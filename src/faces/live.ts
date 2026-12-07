@@ -531,9 +531,38 @@ export const lookAtTick = (world: Readonly<FaceWorld>, man: ManName, tick: numbe
     if (totalYaw < seatBounds.lo || totalYaw > seatBounds.hi) {
       const clamped = clamp(totalYaw, seatBounds.lo, seatBounds.hi);
       const targetTotal = totalYaw + (clamped - totalYaw) * seatBounds.weight;
-      const scale = Math.abs(totalYaw) > 1e-9 ? targetTotal / totalYaw : 0;
-      head = { yaw: head.yaw * scale, pitch: head.pitch };
-      shoulders = { yaw: shoulders.yaw * scale };
+      const delta = targetTotal - totalYaw;
+      if (head.yaw * shoulders.yaw > 0 && totalYaw * delta < 0) {
+        if (targetTotal * totalYaw >= 0) {
+          // Both parts point to the same side and the bound shrinks total toward 0 (scale in [0, 1]).
+          const scale = targetTotal / totalYaw;
+          head = { yaw: head.yaw * scale, pitch: head.pitch };
+          shoulders = { yaw: shoulders.yaw * scale };
+        } else {
+          // Bound pulls same-sign total past 0: zero shoulders (continuous with scale -> 0) and put remainder on head.
+          const newHead = clamp(targetTotal, -headYawLim, headYawLim);
+          const newSh = clamp(targetTotal - newHead, -shYawLim, shYawLim);
+          head = { yaw: newHead, pitch: head.pitch };
+          shoulders = { yaw: newSh };
+        }
+      } else if (head.yaw * shoulders.yaw < 0 && shoulders.yaw * delta < 0) {
+        // B2120 (2): Opposite signs where shoulders carry the total past the bound — take the cut from
+        // shoulders first (only shrinking toward 0, never amplifying), then any remainder from head.
+        const shCut = Math.sign(delta) * Math.min(Math.abs(delta), Math.abs(shoulders.yaw));
+        const newSh = clamp(shoulders.yaw + shCut, -shYawLim, shYawLim);
+        const rem = delta - (newSh - shoulders.yaw);
+        const newHead = clamp(head.yaw + rem, -headYawLim, headYawLim);
+        head = { yaw: newHead, pitch: head.pitch };
+        shoulders = { yaw: newSh };
+      } else {
+        // B2120 (2): Opposite signs where head carries the total past the bound (or total already on
+        // the bound's side of 0): take the cut from head first, leaving shoulders untouched unless head hits its limit.
+        const newHead = clamp(head.yaw + delta, -headYawLim, headYawLim);
+        const rem = delta - (newHead - head.yaw);
+        const newSh = clamp(shoulders.yaw + rem, -shYawLim, shYawLim);
+        head = { yaw: newHead, pitch: head.pitch };
+        shoulders = { yaw: newSh };
+      }
     }
   }
   // He looks away again: nobody stares at the player all night.
