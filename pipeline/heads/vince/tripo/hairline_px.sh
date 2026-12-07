@@ -28,10 +28,9 @@ rm -rf "$TMPD/arrays"
 [ "$(sha256sum "$HISGLB" | cut -c1-64)" = "$(q hisFileInFrame.sha256)" ] || { echo "Brandon's file in the head's frame is not the file the cfg names" >&2; exit 2; }
 HEADS=""; LAST=""; for k in "$@"; do n="${k%%=*}"; f="$(readlink -f "${k#*=}")"; HEADS="$HEADS${HEADS:+,}$n=$f"; LAST="$f"; mkdir -p "$WORK/$n"; done
 mkdir -p "$WORK/his"
-# at rest, his tool: one opening of the page for the heads, one for his file (each on its own two ports)
-node "$U/$(q restViews.tool)" --root "$GAME" $(q restViews.args) --heads "$HEADS" --out "$WORK/rest" > "$WORK/rest.log" 2>&1 &
-node "$U/$(q restViews.tool)" --root "$GAME" $(q restViews.args) --port 4495 --heads "last=$LAST" --his "$HISGLB" --out "$WORK/resthis" > "$WORK/resthis.log" 2>&1 &
-wait
+# at rest, his tool: one opening of the page for the heads, one for his file (one after the other: two servers of one tree started at once did not both come up)
+node "$U/$(q restViews.tool)" --root "$GAME" $(q restViews.args) --heads "$HEADS" --out "$WORK/rest" > "$WORK/rest.log" 2>&1
+node "$U/$(q restViews.tool)" --root "$GAME" $(q restViews.args) --heads "last=$LAST" --his "$HISGLB" --out "$WORK/resthis" > "$WORK/resthis.log" 2>&1
 [ -f "$WORK/resthis/his.rough.x3.rest.rest.png" ] || { tail -12 "$WORK/resthis.log" >&2; exit 2; }
 # the bone turn, holes.mjs: each head in turn as the game tree's rough file, then his file with the last head in place for the frame
 cp $HERE/holes.mjs "$GAME/src/world/bench/holes.mjs"; FACE="$(q boneTurn.face)"; SHOT="$(q boneTurn.shot)"; RAWF="$(q boneTurn.rawframe)"
