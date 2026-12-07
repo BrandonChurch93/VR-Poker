@@ -99,6 +99,16 @@ describe("the peanut's wire: a peanut in Sal's glass starts the men's lines abou
     expect(own.map((l) => l.lineId)).toEqual(["C6.19", "C6.20", "C6.21", "C6.22", "C6.23", "C6.24"]);
   });
 
+  it("a second peanut in Sal's glass, after the six lines: it is sent again, the talk is told again, and no line of the row is said twice", () => {
+    const SECOND = 2_700;
+    const { night, told, lines } = play({ [PRESS_TICK]: [inGlass("Sal")], [SECOND]: [inGlass("Sal")] }, SECOND + 1_500);
+    expect(night.set.shop.refusedPresses(), "the shop refused a press").toEqual([]);
+    const raised = night.set.shop.dispatchedEvents().filter((e) => e.event === EVENT);
+    expect(raised.map((e) => e.dispatchedTick)).toEqual([night.startTick + PRESS_TICK, night.startTick + SECOND]);
+    expect(told.filter((t) => t.name === EVENT).length).toBe(2);
+    expect(lines.filter((l) => l.momentId === MOMENT_ID).map((l) => l.lineId)).toEqual(["C6.19", "C6.20", "C6.21", "C6.22", "C6.23", "C6.24"]);
+  });
+
   it.each(["Vince", "Donnie"])("the peanuts used on %s's glass: the press is taken, and nothing is sent (the script has lines for Sal's glass alone)", (man) => {
     const { night, told, lines } = play({ [PRESS_TICK]: [inGlass(man)] }, 900);
     expect(night.set.shop.refusedPresses(), "the shop refused the press").toEqual([]);
