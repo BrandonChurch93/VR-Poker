@@ -51,6 +51,17 @@
  * two of headings in each call, and one more for each of 9,606 rings), 5.23 and 5.28 MB (two reads; 5.35 to
  * 5.44 MB by a probe of the same calls under tsx). The bar of 1.36 MB is a quarter of 5.44; this file's own,
  * not a ruling. The pass's MB in all are printed and not bound.
+ *
+ * THE FOURTH ROW, the next maker under the warm pass, named before its mend (B2229, 4): a thing's outline on
+ * the felt, footprintOf (landing.ts), asked for the laid thing at every place the ring search reads. The same
+ * pass of the 48 calls made again, landing.ts counted inside footprintOf: it makes at most 8 lists with
+ * something in them a call (its corners), and under 8.1 MB in its own frame and in the walks it starts (V8's
+ * `next`, which steps a `for ... of` and a list taken apart by name, counted to the function that starts it).
+ * SEEN FAILING (MEASURED, Dec 7, 2026) on 7a780372's landing.ts: 5,552 calls, 79,612 such lists (14.3 a call;
+ * 24 for each of 3,220 boxes: seven lists of the two signs, eight corners before the turn, eight after, the
+ * way up; 1 for each of 2,332 round things standing), 10.60 and 10.83 MB in its own frame and 5.43 and 5.69 MB
+ * in its walks, of a pass of 47.27 and 47.28 MB. The bar of 8.1 MB is half of 16.2; this file's own, not a
+ * ruling. That the outline's numbers are the same to the last bit is held by tests/table.landing.test.ts.
  * Headset: UNKNOWN; the MB are Node's on this machine.
  */
 import fs from "node:fs";
@@ -86,6 +97,14 @@ interface Counted { file: RegExp; fn: string }
 const IN_CHANGED: Counted = { file: /src[\\/]scenes[\\/]table[\\/]things\.ts$/, fn: FN };
 /** What is counted in the third: letgo.ts, inside freeBesideStanding. */
 const IN_RINGS: Counted = { file: /src[\\/]scenes[\\/]table[\\/]letgo\.ts$/, fn: RINGS };
+/** A thing's outline on the felt, landing.ts: asked for the laid thing at every place the ring search reads. */
+const FOOT = "footprintOf";
+/** Lists with something in them it may make in a call: its eight corners (a round thing standing makes none here). */
+const FOOT_A_CALL = 8;
+/** What is counted in the fourth: landing.ts, inside footprintOf. */
+const IN_FOOT: Counted = { file: /src[\\/]scenes[\\/]table[\\/]landing\.ts$/, fn: FOOT };
+/** Half of the 16.2 MB it made in its own frame and in the walks it started over one pass of the warm calls made again (see the head). */
+const FOOT_BAR = 8.1;
 interface Night { engine: { step: (ticks: number) => void; world: { tick: number; things: unknown }; ctx: { clock: unknown } } }
 interface Made { startNight: (o: Record<string, unknown>) => Night; warmCallsAgain: (things: unknown, clock: unknown) => () => number }
 interface HeapNode { callFrame: { functionName: string; url: string }; selfSize: number; children?: HeapNode[] }
@@ -262,6 +281,46 @@ describe("what changedSince makes on a tick (things.ts; the lead's B2023, 4)", (
       expect(tally.calls, `calls of ${RINGS} in the pass (the count counts)`).toBeGreaterThanOrEqual(asked);
       expect(tally.empty, `empty lists made in ${RINGS} over ${tally.calls} calls (at most ${EMPTY_A_CALL} a call, none for a ring)`).toBeLessThanOrEqual(EMPTY_A_CALL * tally.calls);
       expect(own / (1024 * 1024), `MB made in ${RINGS}'s own frame in the pass, by V8's sampling`).toBeLessThan(RINGS_BAR);
+    } finally {
+      session.disconnect();
+      b.remove();
+    }
+  });
+
+  it(`night.first of seed ${SEED}, the warm pass's calls made again after the set-up: ${FOOT} makes at most ${FOOT_A_CALL} lists with something in them a call, and under ${FOOT_BAR} MB in its own frame and in the walks it starts`, async () => {
+    const tally: Tally = { calls: 0, arrays: 0, objects: 0, pushes: 0, empty: 0 };
+    (globalThis as unknown as { __tableAlloc: Tally }).__tableAlloc = tally;
+    const b = await bundled(IN_FOOT);
+    const session = new inspector.Session();
+    session.connect();
+    const post = <T>(method: string, params?: object): Promise<T> => new Promise((done, fail) => session.post(method, params, (err, got) => (err ? fail(err) : done(got as T))));
+    try {
+      expect(b.counted, `functions named ${FOOT} found in landing.ts`).toBe(1);
+      const night = b.startNight({ preset: "night.first", seed: SEED, autoplay: true, mode: "capture" });
+      const again = b.warmCallsAgain(night.engine.world.things, night.engine.ctx.clock);
+      tally.calls = tally.arrays = tally.objects = tally.pushes = tally.empty = 0;
+      await post("HeapProfiler.enable");
+      await post("HeapProfiler.startSampling", { samplingInterval: 4096, includeObjectsCollectedByMajorGC: true, includeObjectsCollectedByMinorGC: true });
+      const asked = again();
+      const { profile } = await post<{ profile: { head: HeapNode } }>("HeapProfiler.stopSampling");
+      let all = 0;
+      let own = 0;
+      let walks = 0;
+      // `next` is V8's own step of a walk (`for ... of`, or a list taken apart by name); it is counted to the function that starts it.
+      const sum = (n: HeapNode, inFoot: boolean) => {
+        const foot = n.callFrame.functionName === FOOT && n.callFrame.url.endsWith(path.basename(b.file));
+        all += n.selfSize;
+        if (foot) own += n.selfSize;
+        if (inFoot && n.callFrame.functionName === "next" && n.callFrame.url === "") walks += n.selfSize;
+        for (const c of n.children ?? []) sum(c, foot);
+      };
+      sum(profile.head, false);
+      const mb = (bytes: number) => (bytes / (1024 * 1024)).toFixed(2);
+      console.log(`MEASURED night.first, seed ${SEED}, one pass of the warm calls made again after the set-up (the counters in ${FOOT} are in the code while the MB are read): ${asked} free-place calls, ${FOOT} called ${tally.calls} times; it made ${tally.arrays} lists with something in them (${(tally.arrays / Math.max(1, tally.calls)).toFixed(1)} a call) and ${tally.empty} empty; by V8's sampling the pass made ${mb(all)} MB, ${mb(own)} MB of them in ${FOOT}'s own frame and ${mb(walks)} MB in the walks it starts. Headset: UNKNOWN.`);
+      expect(asked, "free-place calls in the pass (6 things, 4 places, 2 rooms)").toBe(48);
+      expect(tally.calls, `calls of ${FOOT} in the pass (the count counts)`).toBeGreaterThanOrEqual(asked);
+      expect(tally.arrays, `lists with something in them made in ${FOOT} over ${tally.calls} calls (at most ${FOOT_A_CALL} a call)`).toBeLessThanOrEqual(FOOT_A_CALL * tally.calls);
+      expect((own + walks) / (1024 * 1024), `MB made in ${FOOT}'s own frame and the walks it starts in the pass, by V8's sampling`).toBeLessThan(FOOT_BAR);
     } finally {
       session.disconnect();
       b.remove();

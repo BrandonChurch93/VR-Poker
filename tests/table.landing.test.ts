@@ -8,7 +8,8 @@ import { emptyWorld, type ThingsSlice, type Vec3 } from "../src/core/world";
 import { restPose } from "../src/hands/poses";
 import { KINDS, SIDE_TABLE, TABLE, insideReach, kindOf, makeThing, serveStart, setPictureT, type Flat, type Kind } from "../src/scenes/table";
 import { holdPointOf } from "../src/scenes/table/cards";
-import { LANDING, arcOver, blockersOf, footprintOf, gapBetween, landingFor, landingQ } from "../src/scenes/table/landing";
+import { qTurn, qUnit } from "../src/scenes/table/kinds";
+import { LANDING, arcOver, blockersOf, footprintOf, gapBetween, hullOf, landingFor, landingQ } from "../src/scenes/table/landing";
 
 const pictureT = (): ThingsSlice => {
   const world = emptyWorld(config, config.seed);
@@ -149,5 +150,60 @@ describe("where a thing sent across the table lands", () => {
       expect(wrist[2]).toBeGreaterThan(h.z0);
       expect(wrist[2]).toBeLessThan(h.z1);
     }
+  });
+});
+
+// The outline of a thing on the felt, to the last bit (the lead's B2278, 5: the warm pass's makers, row first;
+// tests/table.steady-alloc.test.ts, the fourth row, counts what footprintOf makes). What is held here is that
+// the numbers do not move: for every kind, in 40 turns each (lying, standing, tipped, and turns not of length
+// one), footprintOf gives the hull of the eight corners turned by kinds.ts's qTurn, number for number, and a
+// round thing standing gives the round outline exactly when qTurn's way up says so.
+describe("a thing's outline is the hull of its eight corners turned by qTurn, to the last bit", () => {
+  const things = pictureT();
+  let seed = 20261207;
+  const next = (): number => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  const turns: [number, number, number, number][] = [[0, 0, 0, 1], [0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 1, 0], [0, 0.7071067811865476, 0, 0.7071067811865476], [0.7071067811865476, 0, 0, 0.7071067811865476], [0, 0, 0.7071067811865476, 0.7071067811865476], [0.5, 0.5, 0.5, 0.5]];
+  while (turns.length < 32) {
+    const yaw = next() * Math.PI * 2;
+    turns.push([0, Math.sin(yaw / 2), 0, Math.cos(yaw / 2)]);
+  }
+  while (turns.length < 40) turns.push([next() * 2 - 1, next() * 2 - 1, next() * 2 - 1, next() * 2 - 1]);
+
+  it("for every kind in 40 turns", () => {
+    let boxes = 0;
+    let rounds = 0;
+    for (const kindName of Object.keys(KINDS)) {
+      const kind = kindOf(kindName);
+      for (const turn of turns) {
+        const at: Flat = [next() * 0.8 - 0.4, next() * 0.8 - 0.4];
+        const t = makeThing({ ...things, list: [], made: {} } as ThingsSlice, kindName, [at[0], TABLE.feltY + kind.size[1] / 2, at[1]], { q: turn });
+        const q = qUnit(t.q);
+        const up = qTurn(q, [0, 1, 0]);
+        const got = footprintOf(t);
+        if (kind.shape === "disc" && Math.abs(up[1]) > 0.99) {
+          rounds++;
+          expect(got.length, `${kindName} standing, turn ${turn.join(", ")}: the round outline's corners`).toBe(LANDING.roundSides);
+          continue;
+        }
+        boxes++;
+        const [w, h, d] = kind.size;
+        const corners: Flat[] = [];
+        for (const sx of [-0.5, 0.5]) for (const sy of [-0.5, 0.5]) for (const sz of [-0.5, 0.5]) {
+          const c = qTurn(q, [sx * w, sy * h, sz * d]);
+          corners.push([t.p[0] + c[0], t.p[2] + c[2]]);
+        }
+        const want = hullOf(corners);
+        expect(got.length, `${kindName}, turn ${turn.join(", ")}: corners of the outline`).toBe(want.length);
+        for (let i = 0; i < want.length; i++) {
+          expect(Object.is(got[i]![0], want[i]![0]) && Object.is(got[i]![1], want[i]![1]), `${kindName}, turn ${turn.join(", ")}, corner ${i}: ${got[i]} against ${want[i]}`).toBe(true);
+        }
+      }
+    }
+    console.log(`MEASURED ${Object.keys(KINDS).length} kinds in ${turns.length} turns each: ${boxes} outlines read corner by corner against qTurn's, ${rounds} round ones by their count of corners.`);
+    expect(boxes, "outlines read corner by corner").toBeGreaterThan(Object.keys(KINDS).length * 8);
+    expect(rounds, "round outlines met").toBeGreaterThan(0);
   });
 });
