@@ -1,0 +1,78 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/dark_px_in_box.py",
+ "box": [
+  583,
+  536,
+  656,
+  595
+ ],
+ "darkUnder": 60,
+ "a": {
+  "still": "named.film.widest.gl.png",
+  "sha256": "410f3bb5bd190277dee7f256a00a1f3fea9e5aebd464e2d1821b5ad4b9345f30",
+  "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+  "tier": "film",
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 26.3
+  },
+  "face": {
+   "name": "widest speech",
+   "shapes": {
+    "viseme_aa": 1,
+    "jawOpen": 0.749
+   },
+   "shapesSetOnHowManyMeshes": {
+    "jawOpen": 3,
+    "viseme_aa": 3
+   },
+   "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+  },
+  "nearBlackPx": 128,
+  "nearBlackPxWithSkinAboveAndBelowWithin6Px": 118
+ },
+ "b": {
+  "still": "pb2.film.widest.gl.png",
+  "sha256": "628413861b555d3c4bfc3ff375351177ff66d3f8328043e7802792754535ba7c",
+  "headSha256": "d80d9721874cf72a75725a414883096851d52632eb41ca7d1ea460075838a18a",
+  "tier": "film",
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 26.3
+  },
+  "face": {
+   "name": "widest speech",
+   "shapes": {
+    "viseme_aa": 1,
+    "jawOpen": 0.749
+   },
+   "shapesSetOnHowManyMeshes": {
+    "jawOpen": 3,
+    "viseme_aa": 3
+   },
+   "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+  },
+  "nearBlackPx": 12,
+  "nearBlackPxWithSkinAboveAndBelowWithin6Px": 12
+ },
+ "pxOfTheBoxThatDiffer": 348,
+ "pxOfTheBox": 4307
+}
