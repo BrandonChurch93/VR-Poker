@@ -1,6 +1,6 @@
 # The lines without a voice: the plan, with no call made
 
-Written Dec 7, 2026, 10:42:46 AM MT by `node pipeline/sound/restplan.mjs --write` (kit/notes/brief-sound-ninth-owner.md, Job 3). Every number here is MEASURED on the files named unless it is labelled otherwise. Nobody has heard a voice.
+Written Dec 7, 2026, 10:52:49 AM MT by `node pipeline/sound/restplan.mjs --write` (kit/notes/brief-sound-ninth-owner.md, Job 3). Every number here is MEASURED on the files named unless it is labelled otherwise. Nobody has heard a voice.
 
 ## What it is counted from
 
@@ -16,7 +16,7 @@ Yes: the tags' characters are billed like any other. MEASURED on the 451 kept vo
 
 ## Every row without a voice, each counted alone
 
-51 rows: 21 lines, 29 wordless sounds and 1 cues. 895 characters spoken, 2330 sent with the tone tags (a wordless row is sent as its text in brackets and ` ...`). **1025 credits** at the ledger's price. The ledger stands at 24413 of 25000: 587 are left.
+51 rows: 21 lines, 29 wordless sounds and 1 cues. 895 characters spoken, 2330 sent with the tone tags (a wordless row is sent as its text in brackets and ` ...`). **1025 credits** at the ledger's price. The ledger stands at 24413 of 26400: 1987 are left.
 
 | man | rows | lines | sounds | cues | characters spoken | characters sent | credits |
 | --- | --- | --- | --- | --- | --- | --- | --- |
