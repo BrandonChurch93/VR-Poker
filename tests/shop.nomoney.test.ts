@@ -74,10 +74,15 @@
 // the sound's commit), now 31,706 (B1675, 2). (Those three ticks are of the nights before the table's 051005be.)
 import { beforeAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
-import { config } from "../src/core/config";
-import { stillInputs, type ShopSlice } from "../src/core/world";
-import { SHOP_FULL_PLATE_SECONDS } from "../src/shop/cap";
+import { clockNumbers, config } from "../src/core/config";
+import { emptyWorld, stillInputs, type ShopSlice, type Thing, type World } from "../src/core/world";
+import { setPictureT } from "../src/scenes/table";
+import { stepBought } from "../src/scenes/table/bought";
+import { stepPaths } from "../src/scenes/table/cards";
+import { nonPotDollars } from "../src/shop/buying";
+import { SHOP_CAP, SHOP_FULL_PLATE_SECONDS, SHOP_WAIT_LIMIT_SECONDS } from "../src/shop/cap";
 import { secondsToTicks, SHOP_ITEMS, type ShopItemId } from "../src/shop/catalog";
+import { createShopEngine } from "../src/shop/engine";
 import { plateFromWorld, plateOf, plateText } from "../src/shop/plate";
 import { readTheList } from "../src/sound/testing/listread";
 import { readStands } from "./shop.stand-helper";
@@ -130,7 +135,23 @@ interface Left {
   earComing: number;
   /** How many buy.short the shop had raised in the night before the tick it left. */
   shortsBefore: number;
+  /** How many orders the engine's list of those that left for want of dollars names on the tick it left. */
+  shortsListed: number;
 }
+
+/**
+ * THE GUARD'S TICK (the lead's B2381 (2), Dec 7, 2026). The line read "no event of the shop's on the tick the
+ * guard took it off". That read a tick and not an order: the shop's events carry no order, and when the guard
+ * takes an order off the serve asks the next in line on the same tick (src/shop/buying.ts), which may leave for
+ * want of dollars with its `buy.short`. STATED by the street's builder on his night of seed 122 (the join's
+ * cea01a8e with his 9f336b9b): the guard takes the darts off on tick 45,930 and the ball leaves for want of
+ * dollars on that tick, with one buy.short. Ruled a fault of the measure, and the line restated: "on the tick the
+ * guard takes an order off, the shop's events are exactly one buy.short for each order in the engine's short list
+ * on that tick, and none besides." The guard's own take raises nothing.
+ */
+const guardsTickLine = (events: readonly string[], shortsListed: number, name: string): void => {
+  expect(events, `${name}: the shop's events on the tick the guard took it off, one buy.short for each of the ${shortsListed} orders in the engine's list of those that left for want of dollars on that tick and none besides`).toEqual(Array.from({ length: shortsListed }, () => "buy.short"));
+};
 
 /** The talk's lockout in ticks: a line said less than this long ago is not said again (src/talk/engine.ts). */
 const LOCKOUT_TICKS = secondsToTicks(config.talk.lockoutSeconds, config);
@@ -203,6 +224,7 @@ const playNight = (seed: number, sweep: boolean, upTo: number, only?: readonly {
         earLines: [],
         earComing: 0,
         shortsBefore: shop.raisedEvents.filter((e) => e.event === "buy.short" && e.tick < w.tick).length,
+        shortsListed: shop.shortOrders.filter((d) => d.tick === w.tick).length,
       };
       // the engine's own lists name it once, on this tick
       const list = left.by === "guard" ? shop.fullOrders : shop.shortOrders;
@@ -395,11 +417,11 @@ describe("the eleven orders that left for want of dollars, by their seeds: the p
     it(`seed ${night.seed}, the head still: ${words.join("; ")}${night.left.length === 1 ? "; the night's one unserved order to that tick" : ""}`, () => {
       expect(said, "list read").toMatch(/THE LIST READ/);
       const got = playNight(night.seed, false, last.left + PLATE_TICKS + 2);
-      console.log(`MEASURED seed ${night.seed}, the head still, the orders that left unserved: ${got.map((o) => `${o.item} pressed ${o.pressed}, left ${o.left} by ${o.by} with ${o.dollars} dollars against ${o.price}, events ${o.events.join(",") || "none"}, on the tick before ${o.eventsBefore.join(",") || "none"}; the plate ${o.word} for ${o.ticksSaid} ticks, then ${o.after}; the engine's plate apart on ${o.apart} ticks`).join(" | ")}`);
+      console.log(`MEASURED seed ${night.seed}, the head still, the orders that left unserved: ${got.map((o) => `${o.item} pressed ${o.pressed}, left ${o.left} by ${o.by} with ${o.dollars} dollars against ${o.price}, events ${o.events.join(",") || "none"}, on the tick before ${o.eventsBefore.join(",") || "none"}, orders in the engine's short list on that tick ${o.shortsListed}; the plate ${o.word} for ${o.ticksSaid} ticks, then ${o.after}; the engine's plate apart on ${o.apart} ticks`).join(" | ")}`);
       expect(got.map(({ item, pressed, left, dollars, price, by }) => ({ item, pressed, left, dollars, price, by }))).toEqual(night.left.map(({ item, pressed, left, dollars, price, by }) => ({ item, pressed, left, dollars, price, by })));
       for (const [i, o] of got.entries()) {
         if (o.by === "guard") {
-          expect(o.events, `${o.item}: no event of the shop's on the tick the guard took it off`).toEqual([]);
+          guardsTickLine(o.events, o.shortsListed, o.item);
           expect([o.word, o.ticksSaid, o.after], `${o.item}: the plate from the tick the guard took it off`).toEqual(["TABLE'S FULL", PLATE_TICKS, "BUY"]);
         } else {
           if (night.left[i].settled === "before") {
@@ -414,6 +436,121 @@ describe("the eleven orders that left for want of dollars, by their seeds: the p
       expect(got.filter((o) => o.by === "guard").length, "orders the guard took off").toBe(1);
     }, 60_000);
   }
+});
+
+// THE GUARD'S TAKE AND A WANT OF DOLLARS ON ONE TICK, ON TWO THINGS: A MADE NIGHT (the lead's B2381 (2b), (2c) and
+// (3), Dec 7, 2026). The case has no row on a seed; it is held here on a night of the test's own, the shop's
+// engine and the table's serve with no game: seven single things are bought and stand in the room (the cap is
+// eight), the table lets none of them go, and then the darts (three things, no room) and the ball (one thing,
+// room) are pressed with the dollars there and the dollars are lost. The darts are first in line: the guard takes
+// them off when their wait is at its limit, and on that tick the serve asks the next in line, the ball, which
+// leaves for want of dollars.
+const WAIT_LIMIT = secondsToTicks(SHOP_WAIT_LIMIT_SECONDS, config);
+const SEVEN: readonly ShopItemId[] = ["lighter", "glass", "whiskey_bottle", "peanuts", "hairspray", "beer", "quarters"];
+interface MadeTick { tick: number; events: string[]; plates: Record<"darts" | "ball", string>; apart: number }
+const madeNight = (): { leftOn: Record<"darts" | "ball", number>; pressed: number; dollars: number; full: { item: string; tick: number }[]; short: { item: string; tick: number }[]; ticks: MadeTick[]; standing: number } => {
+  const shop = createShopEngine({ wallet: { looseStacks: 4_000, rolls: 0, potDollars: 0 } });
+  shop.mayTakeOff = () => false;
+  const w: World = emptyWorld(config, config.seed);
+  setPictureT(w.things);
+  const clock = clockNumbers();
+  const isBought = (t: Thing): boolean => !!t && t.where !== "away" && typeof t.data?.bought === "string";
+  let tick = 0;
+  let heard = 0;
+  const step = (): string[] => {
+    tick += 1;
+    const raised = shop.raisedEvents.length;
+    w.sound.events.length = 0;
+    w.things.happened.length = 0;
+    stepBought(w, tick, clock);
+    stepPaths(w.things, tick);
+    w.hands.head = { p: [0.1, 2.6, 2.4], q: headQ(0, -47.7) } as World["hands"]["head"];
+    shop.readWorld(w);
+    shop.step();
+    heard = shop.syncWorld(w, heard);
+    return shop.raisedEvents.slice(raised).map((e) => e.event);
+  };
+  const idle = (): boolean => w.shop.serve === null && w.shop.orders.length === 0 && shop.buying.queue.length === 0;
+  for (const item of SEVEN) {
+    expect(shop.buyDirect(item).order, item).not.toBeNull();
+    let ran = 0;
+    do { step(); ran += 1; } while (!idle() && ran < 4000);
+    expect(idle(), `${item} is served`).toBe(true);
+  }
+  for (let i = 0; i < 400; i++) step();
+  expect(w.things.list.filter(isBought).length, "things standing in the room").toBe(SHOP_CAP.things - 1);
+  const pressed = tick;
+  const darts = shop.buyDirect("darts").order!;
+  const ball = shop.buyDirect("ball").order!;
+  expect([darts, ball].every((o) => o), "both orders are made, the dollars there").toBe(true);
+  // The dollars are lost while the two stand in line.
+  shop.wallet.looseStacks = 0;
+  const dollars = nonPotDollars(shop.wallet, config);
+  const leftOn: Record<"darts" | "ball", number> = { darts: 0, ball: 0 };
+  const ticks: MadeTick[] = [];
+  for (let i = 0; i < WAIT_LIMIT + PLATE_TICKS + 20; i++) {
+    const events = step();
+    for (const [name, o] of [["darts", darts], ["ball", ball]] as const) if (leftOn[name] === 0 && !shop.buying.queue.some((x) => x.orderId === o.orderId)) leftOn[name] = tick;
+    const plates = { darts: plateText(plateFromWorld(w.shop, "darts")), ball: plateText(plateFromWorld(w.shop, "ball")) };
+    const apart = (["darts", "ball"] as const).filter((item) => JSON.stringify(shop.plate(item)) !== JSON.stringify(plateFromWorld(w.shop, item))).length;
+    ticks.push({ tick, events, plates, apart });
+    expect(w.shop.serve, `tick ${tick}: no serve`).toBeNull();
+  }
+  const base = tick - shop.tick;
+  return { leftOn, pressed, dollars, full: shop.fullOrders.map((f) => ({ item: f.itemId, tick: f.tick + base })), short: shop.shortOrders.map((f) => ({ item: f.itemId, tick: f.tick + base })), ticks, standing: w.things.list.filter(isBought).length };
+};
+
+describe("the guard's take and a want of dollars on one tick, on two things: a made night (B2381, 2 and 3)", () => {
+  let night: ReturnType<typeof madeNight>;
+  /** The tick the guard takes the darts off, and what that tick gave. */
+  let T = 0;
+  let onT: MadeTick;
+  beforeAll(() => {
+    night = madeNight();
+    T = night.leftOn.darts;
+    onT = night.ticks.find((t) => t.tick === T) ?? { tick: T, events: ["the tick was not played"], plates: { darts: "", ball: "" }, apart: 0 };
+  }, 60_000);
+  const runs = (item: "darts" | "ball"): [string, number][] => {
+    const out: [string, number][] = [];
+    for (const t of night.ticks) {
+      if (out.length > 0 && out[out.length - 1][0] === t.plates[item]) out[out.length - 1][1] += 1;
+      else out.push([t.plates[item], 1]);
+    }
+    return out;
+  };
+
+  it(`the night: seven things stand, the darts and the ball are pressed and the dollars lost; the guard takes the darts off ${WAIT_LIMIT} ticks after the press, and on that tick the ball leaves for want of dollars (0 against 10); each is in its own list of the engine's, on that tick`, () => {
+    console.log(`MEASURED the made night (tests/shop.nomoney.test.ts): pressed on tick ${night.pressed} with ${night.standing} things standing, the dollars then ${night.dollars}; the darts left on ${night.leftOn.darts}, the ball on ${night.leftOn.ball}; by the guard ${night.full.map((f) => `${f.item}@${f.tick}`).join(",") || "none"}; for want of dollars ${night.short.map((f) => `${f.item}@${f.tick}`).join(",") || "none"}; the shop's events on tick ${T}: ${onT.events.join(",") || "none"}; the darts' plate ${runs("darts").map(([word, n]) => `${word} ${n} ticks`).join(", ")}; the ball's plate ${runs("ball").map(([word, n]) => `${word} ${n} ticks`).join(", ")}; ticks the engine's plates and the world's differ ${night.ticks.reduce((n, t) => n + t.apart, 0)}`);
+    expect(night.dollars, "the player's dollars while the two stand in line").toBe(0);
+    expect(SHOP_ITEMS.find((i) => i.id === "ball")!.price, "the ball's price").toBe(10);
+    expect(T - night.pressed, "ticks from the press to the guard's take").toBe(WAIT_LIMIT);
+    expect(night.leftOn, "the ticks the two left").toEqual({ darts: T, ball: T });
+    expect(night.full, "the engine's list of orders the guard took off").toEqual([{ item: "darts", tick: T }]);
+    expect(night.short, "the engine's list of orders that left for want of dollars").toEqual([{ item: "ball", tick: T }]);
+    expect(night.standing, "things standing at the end").toBe(SHOP_CAP.things - 1);
+  });
+
+  it("on that tick the shop's events are exactly one buy.short, the ball's, and none besides: the restated line holds (B2381, 2b); the shop raises no other event from the press to the night's end", () => {
+    guardsTickLine(onT.events, night.short.filter((f) => f.tick === T).length, "darts");
+    expect(onT.events).toEqual(["buy.short"]);
+    expect(night.ticks.filter((t) => t.tick !== T).flatMap((t) => t.events), "the shop's events on the other ticks").toEqual([]);
+  });
+
+  it("the control (B2381, 2c): with one event more on that tick the line fails, a second buy.short or any other event; with the ball's buy.short gone it fails too; so the measure is seen to bite", () => {
+    const listed = night.short.filter((f) => f.tick === T).length;
+    expect(() => guardsTickLine([...onT.events, "buy.short"], listed, "darts, a second buy.short pushed")).toThrow(/none besides/);
+    expect(() => guardsTickLine([...onT.events, "buy.clippers"], listed, "darts, another event pushed")).toThrow(/none besides/);
+    expect(() => guardsTickLine(["buy.clippers", ...onT.events], listed, "darts, another event pushed before")).toThrow(/none besides/);
+    expect(() => guardsTickLine([], listed, "darts, the ball's buy.short gone")).toThrow(/none besides/);
+    expect(() => guardsTickLine(onT.events, listed, "darts, as the night gave it")).not.toThrow();
+  });
+
+  it(`the plates (B2381, 3): the darts' says TABLE'S FULL from that tick for ${PLATE_TICKS} ticks, then BUY, and never NO MONEY; the ball's says NO MONEY from that tick for ${PLATE_TICKS} ticks, then BUY, and never TABLE'S FULL; before it both say ORDERED; the engine's plates and the world's are one on every tick`, () => {
+    expect(PLATE_TICKS).toBe(180);
+    expect(runs("darts")).toEqual([["ORDERED", WAIT_LIMIT - 1], ["TABLE'S FULL", PLATE_TICKS], ["BUY", 21]]);
+    expect(runs("ball")).toEqual([["ORDERED", WAIT_LIMIT - 1], ["NO MONEY", PLATE_TICKS], ["BUY", 21]]);
+    expect(night.ticks.reduce((n, t) => n + t.apart, 0), "ticks the engine's plates and the world's differ").toBe(0);
+  });
 });
 
 describe("by ear: an order lost for dollars inside G1.02's lockout begins no line (B1549, 4; B1602, 2b), the list read", () => {
