@@ -30,6 +30,8 @@ const SAL_FILM_INPUTS = [
   "src/world/materials.ts",
   "src/scenes/sal/built/man.ts",
   "src/scenes/sal/puppet/system.ts",
+  // B2583 (2): a change of the film focus (src/capture/focus.ts) asks for a new record.
+  "src/capture/focus.ts",
 ] as const;
 
 const sha256File = (relPath: string): string =>
