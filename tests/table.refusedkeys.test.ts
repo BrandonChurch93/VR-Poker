@@ -1,0 +1,146 @@
+/**
+ * THE REFUSED KEYS' WAY HOME COSTS NO TICK OVER 2.0 MS (the lead's B1972 (4), Dec 6, 2026: "the whole step of
+ * 100 to 111 ms on one tick about 99 ticks after the button comes up with the keys. On a headset that would be
+ * several frames; its true cost there is UNKNOWN. Read it yourself on your tree: which call, how often, by
+ * parts of the step; a row: no tick over 2.0 ms in the 200 ticks after a button-up with the keys, seen
+ * failing."). Headset: UNKNOWN; every ms here is this machine's.
+ *
+ * WHAT IT WAS, MEASURED on 1e041168 (seeds 1987, 2, 5, 9; the keys named at the let-go's answer for (0.44, 0)
+ * and at (0.3, -0.33)): the keys come to rest 13 and 18 ticks after the button-up; the game refuses them
+ * game.commitSeconds (72 ticks) later (index.ts calls sendRefusedHome on its `move_refused`); they lie
+ * LET_GO.restTicks (6) more, and on that one tick, once, stepLetGoRest asks slideWay for their way home over
+ * the felt: 93 to 117 ms of a step of 95 to 143 ms. There is no way over the felt (the keys' home, at
+ * (-0.390, 0.200), is shut in by the player's own stacks for a thing 46 mm wide from its middle), so the
+ * search asks every place of the grid it can reach before it says so: 3,653 to 3,679 places asked, 35,307 to
+ * 36,478 outline gaps (gapBetween) for them, 9.2 a place. Beside it on the same tick: goalOf 0.62 to 1.38 ms
+ * (the home's own place, read against every thing within 0.5 m), liftedWay 2.0 to 4.0 ms (the same asking at
+ * each 5 mm of the line), standingOf twice. Then the keys go home by the lifted way.
+ *
+ * WHAT IS HELD: the keys let go with a place named, by the stroke of tests/table.namedplace; the refusal 72
+ * ticks after they have come to rest, by the call the table's show makes; 200 ticks from the button-up, each
+ * timed about the table's step. Each run is made three times from the start and the least of the three worst
+ * ticks is held to 2.0 ms, all three printed, with a control of plain arithmetic (pieces of about 0.25 ms)
+ * timed after every tick (the form the lead ruled for the hands' row, B1950 (2): "the least of the three
+ * worsts is bound at 2.0 ms, all three printed. The control loop ... is read beside each run and printed").
+ * And what does not move with the machine: the keys lie at their home at the end, on the table.
+ */
+import { describe, expect, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Quat, type Vec3, type World } from "../src/core/world";
+import type { Card, SeatName } from "../src/game/events";
+import * as table from "../src/scenes/table";
+import { HAND, LET_GO, SEAT_NAMES, TABLE, cardOfThing, dealHands, deckCards, freePlaceNear, halfOf, sendRefusedHome, system, thingById } from "../src/scenes/table";
+
+const clock = clockNumbers();
+const SEEDS = [1987, 2, 5, 9];
+/** The bar (B1972, 4): no tick over this, ms. */
+const TICK_MS = 2.0;
+const READS = 3;
+const TICKS = 200;
+/** The places the hands' builder sent the keys to (6:29 PM MT). */
+const ASKED: [number, number][] = [[0.44, 0], [0.3, -0.33]];
+const STROKE = { ticks: 5, stepM: 2.0 / 60, overM: 0.03 };
+/** The keys' own home (layout.ts). */
+const HOME: [number, number] = [-0.39, 0.2];
+
+const work = (n: number) => {
+  let x = 0;
+  for (let i = 0; i < n; i++) x += Math.sin(i * 0.001) * Math.cos(x);
+  return x;
+};
+
+const setUp = (seed: number) => {
+  const world: World = emptyWorld(config, seed);
+  const ctx: Ctx = { config, random: createRandom(seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const step = (ticks = 1) => {
+    for (let i = 0; i < ticks; i++, tick++) {
+      world.tick = tick;
+      system.step(world, stillInputs(tick, config), tick, ctx);
+    }
+  };
+  step(5);
+  const deck = deckCards(world.things).reverse().map(cardOfThing);
+  const hands = Object.fromEntries(SEAT_NAMES.map((seat, s) => [seat, [0, 1, 2, 3, 4].map((k) => deck[k * SEAT_NAMES.length + s])])) as Record<SeatName, Card[]>;
+  step(dealHands(world.things, hands, SEAT_NAMES, 0, clock, 1 / clock.tickHz) + 2);
+  return { world, things: world.things, step, tick: () => tick };
+};
+
+interface Read { worst: number; worstTick: number; over: string[]; rested: number; refusedAt: number; leftAt: number; ends: [number, number]; where: string; ctl: { mid: number; worst: number; over: number }; named: [number, number] }
+const oneRead = (seed: number, asked: [number, number]): Read => {
+  const n = setUp(seed);
+  const t = thingById(n.things, "keys")!;
+  const y = TABLE.feltY + STROKE.overM + halfOf(t);
+  const seat: [number, number] = [0, 0.3];
+  const far = Math.hypot(asked[0] - seat[0], asked[1] - seat[1]);
+  const u: [number, number] = [(asked[0] - seat[0]) / far, (asked[1] - seat[1]) / far];
+  const at = (k: number): Vec3 => [seat[0] + u[0] * (0.02 + k * STROKE.stepM), y, seat[1] + u[1] * (0.02 + k * STROKE.stepM)];
+  const grip = (p: Vec3) => {
+    const o = HAND.gripOffset;
+    n.world.hands.right.wrist = { p: [p[0] - o[0], p[1] - o[1], p[2] - o[2]], q: [0, 0, 0, 1] as Quat };
+  };
+  grip(at(0));
+  n.world.hands.right.holds = "keys";
+  n.step(12);
+  expect(t.heldBy, "the keys are in his right hand").toBe("right");
+  for (let k = 1; k < STROKE.ticks; k++) { grip(at(k)); n.step(); }
+  const own = (table as unknown as { letGoPlace?: typeof freePlaceNear }).letGoPlace ?? freePlaceNear;
+  const named = own(n.things, "keys", asked) ?? asked;
+  // The button comes up: the place named for that one tick.
+  grip(at(STROKE.ticks));
+  n.world.hands.right.holds = null;
+  const more = n.world.hands.more.right as unknown as { sentTo?: unknown };
+  more.sentTo = { id: "keys", at: [named[0], named[1]], tick: n.tick() };
+  const ms: number[] = [];
+  const ctl: number[] = [];
+  let rested = -1;
+  let refusedAt = -1;
+  let leftAt = -1;
+  for (let k = 0; k < TICKS; k++) {
+    if (k === 1) delete more.sentTo;
+    if (rested < 0 && k > 0 && t.asleep && t.data.path !== true && t.where === "table") rested = k;
+    if (rested >= 0 && k === rested + Math.round(config.game.commitSeconds * clock.tickHz)) {
+      // The game refuses them (index.ts, show, on `move_refused` for stake_keys).
+      expect(sendRefusedHome(n.things, "keys"), "the keys are marked as refused").toEqual(["keys"]);
+      refusedAt = k;
+    }
+    const t0 = performance.now();
+    n.step();
+    ms.push(performance.now() - t0);
+    if (refusedAt >= 0 && leftAt < 0 && t.data.path === true) leftAt = k;
+    const c0 = performance.now();
+    work(12000);
+    ctl.push(performance.now() - c0);
+  }
+  const worst = Math.max(...ms);
+  const sorted = [...ctl].sort((a, b) => a - b);
+  return {
+    worst, worstTick: ms.indexOf(worst), over: ms.map((m, k) => `${k}: ${m.toFixed(2)}`).filter((_, k) => ms[k] > TICK_MS), rested, refusedAt, leftAt,
+    ends: [t.p[0], t.p[2]], where: t.where, named,
+    ctl: { mid: sorted[sorted.length >> 1], worst: sorted[sorted.length - 1], over: ctl.filter((m) => m > TICK_MS).length },
+  };
+};
+
+describe("the refused keys' way home (letgo.ts, stepLetGoRest; the lead's B1972, 4)", () => {
+  it("no tick over 2.0 ms in the 200 ticks after a button-up with the keys, the game refusing them: the least of three reads' worst ticks, on four seeds and two places; the keys lie at their home at the end", { timeout: 120_000 }, () => {
+    for (let i = 0; i < 300; i++) work(12000);
+    const lines: string[] = [];
+    const leasts: { said: string; ms: number }[] = [];
+    const notHome: string[] = [];
+    for (const seed of SEEDS) for (const asked of ASKED) {
+      const reads: Read[] = [];
+      for (let k = 0; k < READS; k++) reads.push(oneRead(seed, asked));
+      const least = Math.min(...reads.map((r) => r.worst));
+      const said = `seed ${seed}, the keys named (${reads[0].named[0].toFixed(3)}, ${reads[0].named[1].toFixed(3)}) for (${asked[0]}, ${asked[1]})`;
+      leasts.push({ said, ms: least });
+      for (const r of reads) if (r.where !== "table" || Math.hypot(r.ends[0] - HOME[0], r.ends[1] - HOME[1]) > 1e-3) notHome.push(`${said}: at (${r.ends[0].toFixed(4)}, ${r.ends[1].toFixed(4)}), ${r.where}`);
+      lines.push(`${said}: at rest ${reads[0].rested} ticks after the button-up, refused at ${reads[0].refusedAt}, on their way home from ${reads[0].leftAt}; the worst tick of each read ${reads.map((r) => `${r.worst.toFixed(2)} ms (tick ${r.worstTick})`).join(", ")}; the least ${least.toFixed(2)} ms; ticks over 2.0 ms in each read: ${reads.map((r) => `[${r.over.join(", ")}]`).join(" ")}; the control's middle, worst and count over 2.0 ms: ${reads.map((r) => `${r.ctl.mid.toFixed(2)}, ${r.ctl.worst.toFixed(2)}, ${r.ctl.over}`).join("; ")}`);
+    }
+    const worst = leasts.reduce((a, b) => (b.ms > a.ms ? b : a));
+    console.log(`MEASURED the refused keys' way home, the table's step on each of ${TICKS} ticks from the button-up (this machine; Headset: UNKNOWN):\n${lines.join("\n")}\nthe worst of the leasts: ${worst.ms.toFixed(2)} ms (${worst.said})`);
+    expect(notHome, "the keys lie at their home at the end of every read").toEqual([]);
+    expect(leasts.filter((l) => l.ms > TICK_MS).map((l) => `${l.said}: ${l.ms.toFixed(2)} ms`), `no run's least worst tick is over ${TICK_MS} ms`).toEqual([]);
+  });
+});
