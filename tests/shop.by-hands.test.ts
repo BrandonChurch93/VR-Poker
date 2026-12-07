@@ -269,9 +269,52 @@ describe("a held thing worked at Vince: the hand takes it, is led to within a fo
       worked({ events: [...taken.heard, ...got.heard], world, quartersMade }),
       `the ${item} did nothing at the table. The hand held it ${taken.held} ticks at the take and ${got.held} of 300 while it was led and worked; the shop heard: ${got.heard.join(", ") || "nothing"}`,
     ).toBe(true);
+    // Nothing is heard but the thing's own events (the lead's B2828): no pat of the hand that holds it, no other thing's use.
+    const own = (e: string) => e.startsWith(`use.${item}.`) || (["whiskey_bottle", "beer", "glass"].includes(item) && e === "hands.drink.vince");
+    expect([...taken.heard, ...got.heard].filter(onAMan).filter((e) => !own(e)), `the ${item} worked at Vince raised events that are not its own`).toEqual([]);
   };
   it.each(rows.filter(([item]) => !(item in notMet)))("%s, %s", (item, _what, worked) => act(item, worked));
   it.fails.each(rows.filter(([item]) => item in notMet).map(([item, what, worked]) => [item, what, notMet[item]!, worked] as const))("%s, %s: NOT MET (B2793): %s", (item, _what, _why, worked) => act(item, worked));
+});
+
+describe("the clippers' zone (the lead's B2818, 2)", () => {
+  it.fails("the clippers run under Donnie's nose cut his mustache: the zone is read from where the hand runs them: NOT MET (B2818): the shop names the zone by the man alone (src/shop/hears.ts, zoneOf)", () => {
+    const n = nightByHands("shop.buy:clippers");
+    const { night, world, hands } = n;
+    const before = new Set(world.things.list.map((t) => t.id));
+    let id: string | null = null;
+    for (let i = 0; i < 2400 && id === null; i++) {
+      night.engine.step(1);
+      const t = world.things.list.find((x) => !before.has(x.id) && x.id.startsWith("bought"));
+      if (t && t.asleep) id = t.id;
+    }
+    expect(id, "the clippers were not served in 2,400 ticks").not.toBeNull();
+    night.engine.step(120);
+    hands.add([{ do: "take", hand: "left", thing: id! }]);
+    play(n, 150, id, "left");
+    const eyes = eyesOf(world, "Donnie");
+    const head = world.hands.head.p;
+    const d = Math.hypot(eyes[0] - head[0], eyes[1] - head[1], eyes[2] - head[2]);
+    // A forearm short of his face on the line from the player's head, and under his nose: 0.07 m below his eyes.
+    n.leadAndWork("left", [eyes[0] + ((head[0] - eyes[0]) * 0.25) / d, eyes[1] - 0.07, eyes[2] + ((head[2] - eyes[2]) * 0.25) / d], 40, 90);
+    const got = play(n, 300, id, "left");
+    expect(got.heard.filter((e) => e.startsWith("use.clippers.")), `the clippers under Donnie's nose; the shop heard: ${got.heard.join(", ") || "nothing"}`).toContain("use.clippers.mustache.donnie");
+  });
+});
+
+describe("a night the made-up player plays (autoplay): the shop hears nothing of his hands (the lead's B2828, 1)", () => {
+  const nights: readonly [string, number][] = [
+    ["night.first", 2],
+    ["night.later", 1987],
+    ["night.first", 7],
+  ];
+  it.each(nights)("%s, seed %i, 36,000 ticks: no throw, no work, no pour and no touch on a man is heard", (preset, seed) => {
+    const night = startNight({ preset, seed, mode: "capture", autoplay: true });
+    for (let i = 0; i < 36_000; i++) night.engine.step(1);
+    expect(night.engine.world.game.started, "the game did not start").toBe(true);
+    expect(night.engine.world.game.stepNumber, "the game did not go on").toBeGreaterThan(0);
+    expect(night.set.shop.heardByHands().map((h) => `${h.tick} ${h.by} ${h.what}`), `game step ${night.engine.world.game.stepNumber}`).toEqual([]);
+  });
 });
 
 describe("a thing held to the lit lighter in the other hand (kit/13-SHOP.md, section 5: \"Light the fuse with the lighter\"; \"spray it through the lighter's flame\")", () => {
