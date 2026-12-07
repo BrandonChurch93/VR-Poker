@@ -257,6 +257,11 @@ export const getHouseCardLayout = (
  * in the key: HOUSE_CARD_LAYOUT's own numbers, which nothing writes after the file is loaded. The boxes of the
  * kept regions are frozen: an answer gives out the region's own box. `getHouseCardLayout` itself is as it was:
  * whoever asks it gets a new layout.
+ *
+ * The answers are kept with the regions, one for each, made when the card is laid out and frozen: a hit test of
+ * the card asked about before makes nothing (it made its answer anew, 1 object, where a fingertip was over a
+ * region). A kept answer is never written again: a card laid out anew gets new answers, and one given out before
+ * stands as it was given. Whoever is handed an answer reads it and cannot write to it.
  */
 let hitKept: {
   view: unknown;
@@ -266,7 +271,16 @@ let hitKept: {
   thingCategories: unknown[];
   tabs: unknown[];
   regions: readonly HouseCardHitRegion[];
+  answers: readonly HouseCardHitResult[];
 } | null = null;
+/** The answer where there is nothing: off the face, or between the regions. One, and it cannot be written to. */
+const NOTHING_HIT: HouseCardHitResult = Object.freeze({ kind: "none" });
+const answerOf = (region: HouseCardHitRegion): HouseCardHitResult =>
+  Object.freeze(
+    region.id !== undefined
+      ? { kind: region.kind, id: region.id, press: region.press, uv: region.uv }
+      : { kind: region.kind, press: region.press, uv: region.uv },
+  );
 const sameThings = (k: { thingIds: unknown[]; thingCategories: unknown[] }, items: readonly ShopItem[]): boolean => {
   if (k.thingIds.length !== items.length) return false;
   for (let i = 0; i < items.length; i++) if (k.thingIds[i] !== items[i].id || k.thingCategories[i] !== items[i].category) return false;
@@ -277,16 +291,16 @@ const sameTabs = (k: { tabs: unknown[] }, categories: readonly ShopCategory[]): 
   for (let i = 0; i < categories.length; i++) if (k.tabs[i] !== categories[i]) return false;
   return true;
 };
-const hitRegionsOf = (state: Readonly<HouseCardState>, c: ShowcaseConfig): readonly HouseCardHitRegion[] => {
+const hitKeptOf = (state: Readonly<HouseCardState>, c: ShowcaseConfig): NonNullable<typeof hitKept> => {
   const items = c.shop.items as readonly ShopItem[];
   const categories = c.shop.categories as readonly ShopCategory[];
   const k = hitKept;
   if (k !== null && k.view === state.view && k.category === state.category && k.selectedItemId === state.selectedItemId && sameThings(k, items) && sameTabs(k, categories)) {
-    return k.regions;
+    return k;
   }
   const regions = getHouseCardLayout(state, c).regions;
   for (const region of regions) Object.freeze(region.uv);
-  hitKept = {
+  return (hitKept = {
     view: state.view,
     category: state.category,
     selectedItemId: state.selectedItemId,
@@ -294,8 +308,8 @@ const hitRegionsOf = (state: Readonly<HouseCardState>, c: ShowcaseConfig): reado
     thingCategories: items.map((it) => it.category),
     tabs: categories.slice(),
     regions,
-  };
-  return regions;
+    answers: regions.map(answerOf),
+  });
 };
 
 /**
@@ -309,19 +323,15 @@ export const hitTestHouseCardUv = (
   c: ShowcaseConfig = config,
 ): HouseCardHitResult => {
   if (!Number.isFinite(u) || !Number.isFinite(v) || u < 0 || u > 1 || v < 0 || v > 1) {
-    return { kind: "none" };
+    return NOTHING_HIT;
   }
-  const regions = hitRegionsOf(state, c);
+  const kept = hitKeptOf(state, c);
+  const regions = kept.regions;
   for (let i = 0; i < regions.length; i++) {
-    const region = regions[i];
-    const box = region.uv;
-    if (u >= box[0] && u <= box[2] && v >= box[1] && v <= box[3]) {
-      return region.id !== undefined
-        ? { kind: region.kind, id: region.id, press: region.press, uv: region.uv }
-        : { kind: region.kind, press: region.press, uv: region.uv };
-    }
+    const box = regions[i].uv;
+    if (u >= box[0] && u <= box[2] && v >= box[1] && v <= box[3]) return kept.answers[i];
   }
-  return { kind: "none" };
+  return NOTHING_HIT;
 };
 
 /** Converts a hit-test result into the corresponding `shop.hover:*` press name for shopSystem. */

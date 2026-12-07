@@ -18,8 +18,11 @@
 // the five in place between two hit tests on one card and wants the new layout's answer, and for each it loads a
 // copy of the file that keeps the regions without that key and sees the old answer come back there.
 //
-// What one hit test still makes: its answer, 1 object, which the caller keeps (`FingerOnCard.hit`). The box in an
-// answer is the kept region's own and cannot be written to.
+// What one hit test still makes: nothing. Its answer is kept with the region it is the answer for, made when the
+// card is laid out and under the same key, and it cannot be written to, nor can its box; off the face and outside
+// every region the answer is one kept answer for "nothing". Until Dec 7, 2026 each hit test made its answer anew, 1
+// object, because the touch's reader kept it; the reader's answers are kept ones now (tests/shop.finger-alloc) and
+// read the hit without writing to it.
 import fs from "node:fs";
 import { createRequire } from "node:module";
 import os from "node:os";
@@ -139,7 +142,7 @@ describe("the card's hit test keeps the regions of the card it was last asked ab
   beforeAll(async () => { c = await loadCounted(); });
   afterAll(() => { c?.cleanup(); delete (globalThis as unknown as Record<string, unknown>).__shopHitReal; });
 
-  it("a hit test of the same card as the one before makes no array and 1 object, its answer: nothing of the card is laid out again", () => {
+  it("a hit test of the same card as the one before makes no array and no object: its answer is the kept one, and nothing of the card is laid out again", () => {
     const r = rng(2045);
     const made: string[] = [];
     const seen = new Map<string, number>();
@@ -156,7 +159,7 @@ describe("the card's hit test keeps the regions of the card it was last asked ab
         asked += 1;
         const what = `${c.counts.arrays} arrays and ${c.counts.objects} objects`;
         seen.set(what, (seen.get(what) ?? 0) + 1);
-        if (c.counts.arrays !== 0 || c.counts.objects !== 1) made.push(`card ${i} (${state.view}, ${state.category}, ${state.selectedItemId}) at ${u.toFixed(3)}, ${v.toFixed(3)}: ${what}`);
+        if (c.counts.arrays !== 0 || c.counts.objects !== 0) made.push(`card ${i} (${state.view}, ${state.category}, ${state.selectedItemId}) at ${u.toFixed(3)}, ${v.toFixed(3)}: ${what}`);
       }
     }
     console.log(`MEASURED one hit test of the card asked about before, over ${asked} hit tests (tests/shop.hit-alloc.test.ts), made in src/shop/card.ts and src/shop/catalog.ts, and in how many: ${[...seen].sort((a, b) => b[1] - a[1]).map(([what, n]) => `${what} in ${n}`).join("; ")}`);
@@ -206,7 +209,7 @@ describe("the card's hit test keeps the regions of the card it was last asked ab
     expect(differ, `${differ} of ${asked} answers differ`).toBe(0);
   });
 
-  it("the box in an answer is the kept region's own: the same box for the same region again, and it cannot be written to", () => {
+  it("the answer is the kept region's own: the same answer and the same box for the same region again, and neither can be written to; off the face and between the regions the answer is one kept answer for nothing, which cannot be written to either", () => {
     const grid: HouseCardState = { ...createHouseCardState(), open: true, category: SHOP_CATEGORIES[0], view: "grid", selectedItemId: null };
     const tile = getHouseCardLayout(grid).tiles[0];
     const u = (tile.uv[0] + tile.uv[2]) / 2;
@@ -214,13 +217,35 @@ describe("the card's hit test keeps the regions of the card it was last asked ab
     const a = hitTestHouseCardUv(u, v, grid);
     const b = hitTestHouseCardUv(u, v, grid);
     expect(a).toEqual({ kind: "tile", id: tile.id, press: tile.press, uv: tile.uv });
-    expect(b).not.toBe(a);
+    expect(b).toBe(a);
     expect(b.uv).toBe(a.uv);
+    expect(Object.isFrozen(a)).toBe(true);
     expect(Object.isFrozen(a.uv)).toBe(true);
+    expect(() => { (a as { press?: string }).press = "shop.buy"; }).toThrow();
     expect(() => { (a.uv as unknown as number[])[0] = 9; }).toThrow();
     expect(hitTestHouseCardUv(u, v, grid)).toEqual({ kind: "tile", id: tile.id, press: tile.press, uv: tile.uv });
+    // Another card, then this one again: the answer is this card's, with the same words in it.
+    const other = hitTestHouseCardUv(u, v, { ...grid, category: SHOP_CATEGORIES[1] });
+    expect(other).not.toBe(a);
+    expect(hitTestHouseCardUv(u, v, grid)).toEqual({ kind: "tile", id: tile.id, press: tile.press, uv: tile.uv });
+    expect(a).toEqual({ kind: "tile", id: tile.id, press: tile.press, uv: tile.uv });
+    // Nothing there: off the face, a number that is not one, and a point of the face no region holds.
+    const off = hitTestHouseCardUv(1.2, 0.5, grid);
+    const none: HouseCardHitResult[] = [off, hitTestHouseCardUv(Number.NaN, 0.5, grid)];
+    for (let k = 0; k < 400 && none.length < 3; k++) {
+      const got = hitTestHouseCardUv((k % 20) / 20 + 0.001, Math.floor(k / 20) / 20 + 0.001, grid);
+      if (got.kind === "none") none.push(got);
+    }
+    expect(none.length).toBe(3);
+    for (const n of none) {
+      expect(n).toEqual({ kind: "none" });
+      expect(n).toBe(off);
+    }
+    expect(Object.isFrozen(off)).toBe(true);
+    expect(() => { (off as { kind: string }).kind = "tile"; }).toThrow();
     // The layout asked for by name is a new one each time, and open to its caller as before.
     expect(Object.isFrozen(getHouseCardLayout(grid).tiles[0].uv)).toBe(false);
+    expect(Object.isFrozen(getHouseCardLayout(grid).regions[0])).toBe(false);
   });
 
   it("two hit tests on one card with something the layout reads changed between them give the new layout's answer; a copy that keeps the regions without that key gives the old one", async () => {
