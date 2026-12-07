@@ -1,0 +1,527 @@
+{
+ "picture": "pipeline/look/bench/vince_head_tripo/vince_his_file_two_drawers_at13p3.jpg",
+ "commit": "6577cc8605b7dcc1440c033a879991a83d968720",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "what": "his file at the two ticks drawn by two drawers, side by side (lead's B2685 (a) and (4)). THE LOADER'S: cards_cells.mjs --raw, his file as it came with its own material as the loader gives it, standing where the built head stands in the page's room and light; the page's change for the mesh named head (src/world/lights.ts: the felt's light, the brow band's tint, the skin's grade) is not on it. THE PAGE'S: cards_cells.mjs --raw --rawpage 1, the same file at the same place, its points written into the built head mesh's own axes and its material, with his own pictures and numbers, carrying the shader change the page laid on the built head's material. A row a tick and an eye; the cell marked A is the loader's, the cell marked B the page's; the cells are cut as lid_top_sheet.json's. Read at the same px in both stills, by lid_fold_drawn.py's own places (his file alone says where the line, the fold and the hollow are): the mean luma of the dark line along the upper lid's edge, of the dark fold over the upper lid and of the hollow under the brow, each over the mean luma of the skin beside it; how dark it is drawn is 1 less that share. Read beside them from the same run: the pair's own stills with no look and no shape. A reading, bound nowhere",
+ "theDrawerOfEachCell": {
+  "A": {
+   "drawer": "the loader's",
+   "hisFilesMaterial": "as his file's loader gives it; the page's change for the mesh named head is not on it"
+  },
+  "B": {
+   "drawer": "the page's",
+   "hisFilesMaterial": "his file's own pictures and numbers, carrying the page's change for the mesh named head",
+   "thePagesChangeTakenFrom": {
+    "name": "clay_head",
+    "kind": "MeshStandardMaterial",
+    "lettersOfItsShaderChange": 7844,
+    "itsOwnProgramKey": true
+   },
+   "hisMaterials": [
+    {
+     "name": "tripo_material_7c7742e0-6c09-436e-be8b-89d18c54d8ab",
+     "kind": "MeshStandardMaterial",
+     "roughness": 1,
+     "metalness": 1,
+     "envMapIntensity": 1,
+     "pictures": [
+      "map",
+      "normalMap",
+      "roughnessMap",
+      "metalnessMap"
+     ]
+    }
+   ],
+   "hisMeshesSetIntoTheBuiltHeadsAxes": 1
+  }
+ },
+ "rows": [
+  {
+   "row": 1,
+   "held": "on the player",
+   "eye": "his left",
+   "uprightDeg": 13.3,
+   "cells": {
+    "A": {
+     "drawer": "the loader's",
+     "boxOfTheStillPx": [
+      986,
+      692,
+      1546,
+      1072
+     ],
+     "theDarkLineAlongTheUpperLidsEdge": {
+      "px": 1585,
+      "pxBesideIt": 3289,
+      "luma": 33.2,
+      "lumaBesideIt": 142.3,
+      "dark": 0.766
+     },
+     "theDarkFoldOverTheUpperLid": {
+      "px": 8540,
+      "pxBesideIt": 7625,
+      "luma": 50.5,
+      "lumaBesideIt": 154.8,
+      "dark": 0.674
+     },
+     "theHollowUnderTheBrow": {
+      "px": 17618,
+      "pxBesideIt": 33780,
+      "luma": 77.8,
+      "lumaBesideIt": 84.4,
+      "dark": 0.077
+     }
+    },
+    "B": {
+     "drawer": "the page's",
+     "boxOfTheStillPx": [
+      986,
+      692,
+      1546,
+      1072
+     ],
+     "theDarkLineAlongTheUpperLidsEdge": {
+      "px": 1585,
+      "pxBesideIt": 3289,
+      "luma": 54.0,
+      "lumaBesideIt": 136.2,
+      "dark": 0.604
+     },
+     "theDarkFoldOverTheUpperLid": {
+      "px": 8540,
+      "pxBesideIt": 7625,
+      "luma": 77.4,
+      "lumaBesideIt": 149.1,
+      "dark": 0.481
+     },
+     "theHollowUnderTheBrow": {
+      "px": 17618,
+      "pxBesideIt": 33780,
+      "luma": 92.3,
+      "lumaBesideIt": 102.6,
+      "dark": 0.1
+     }
+    }
+   },
+   "tick": 4868,
+   "presetStartsAtTick": 4308,
+   "stillPx": 1920,
+   "cellPxAStillPx": 1.25,
+   "thePairsOwnStillsWithNoLookAndNoShape_readBeside": {
+    "film": {
+     "theDarkLineAlongTheUpperLidsEdge": {
+      "luma": 56.9,
+      "lumaBesideIt": 124.3,
+      "dark": 0.542
+     },
+     "theDarkFoldOverTheUpperLid": {
+      "luma": 78.7,
+      "lumaBesideIt": 144.0,
+      "dark": 0.453
+     },
+     "theHollowUnderTheBrow": {
+      "luma": 88.7,
+      "lumaBesideIt": 100.3,
+      "dark": 0.115
+     }
+    },
+    "rough": {
+     "theDarkLineAlongTheUpperLidsEdge": {
+      "luma": 46.1,
+      "lumaBesideIt": 141.0,
+      "dark": 0.673
+     },
+     "theDarkFoldOverTheUpperLid": {
+      "luma": 82.6,
+      "lumaBesideIt": 152.8,
+      "dark": 0.459
+     },
+     "theHollowUnderTheBrow": {
+      "luma": 93.1,
+      "lumaBesideIt": 105.3,
+      "dark": 0.116
+     }
+    }
+   }
+  },
+  {
+   "row": 2,
+   "held": "on the player",
+   "eye": "his right",
+   "uprightDeg": 13.3,
+   "cells": {
+    "A": {
+     "drawer": "the loader's",
+     "boxOfTheStillPx": [
+      256,
+      698,
+      816,
+      1078
+     ],
+     "theDarkLineAlongTheUpperLidsEdge": {
+      "px": 2113,
+      "pxBesideIt": 4416,
+      "luma": 47.2,
+      "lumaBesideIt": 130.9,
+      "dark": 0.64
+     },
+     "theDarkFoldOverTheUpperLid": {
+      "px": 9940,
+      "pxBesideIt": 8875,
+      "luma": 56.3,
+      "lumaBesideIt": 148.3,
+      "dark": 0.621
+     },
+     "theHollowUnderTheBrow": {
+      "px": 22060,
+      "pxBesideIt": 40641,
+      "luma": 73.7,
+      "lumaBesideIt": 77.8,
+      "dark": 0.053
+     }
+    },
+    "B": {
+     "drawer": "the page's",
+     "boxOfTheStillPx": [
+      256,
+      698,
+      816,
+      1078
+     ],
+     "theDarkLineAlongTheUpperLidsEdge": {
+      "px": 2113,
+      "pxBesideIt": 4416,
+      "luma": 65.1,
+      "lumaBesideIt": 114.7,
+      "dark": 0.433
+     },
+     "theDarkFoldOverTheUpperLid": {
+      "px": 9940,
+      "pxBesideIt": 8875,
+      "luma": 71.3,
+      "lumaBesideIt": 134.2,
+      "dark": 0.469
+     },
+     "theHollowUnderTheBrow": {
+      "px": 22060,
+      "pxBesideIt": 40641,
+      "luma": 86.8,
+      "lumaBesideIt": 94.0,
+      "dark": 0.077
+     }
+    }
+   },
+   "tick": 4868,
+   "presetStartsAtTick": 4308,
+   "stillPx": 1920,
+   "cellPxAStillPx": 1.25,
+   "thePairsOwnStillsWithNoLookAndNoShape_readBeside": {
+    "film": {
+     "theDarkLineAlongTheUpperLidsEdge": {
+      "luma": 51.4,
+      "lumaBesideIt": 113.0,
+      "dark": 0.545
+     },
+     "theDarkFoldOverTheUpperLid": {
+      "luma": 71.0,
+      "lumaBesideIt": 133.6,
+      "dark": 0.469
+     },
+     "theHollowUnderTheBrow": {
+      "luma": 76.6,
+      "lumaBesideIt": 93.0,
+      "dark": 0.176
+     }
+    },
+    "rough": {
+     "theDarkLineAlongTheUpperLidsEdge": {
+      "luma": 40.5,
+      "lumaBesideIt": 118.1,
+      "dark": 0.657
+     },
+     "theDarkFoldOverTheUpperLid": {
+      "luma": 73.5,
+      "lumaBesideIt": 137.4,
+      "dark": 0.465
+     },
+     "theHollowUnderTheBrow": {
+      "luma": 74.2,
+      "lumaBesideIt": 96.2,
+      "dark": 0.229
+     }
+    }
+   }
+  },
+  {
+   "row": 3,
+   "held": "at his cards",
+   "eye": "his left",
+   "uprightDeg": 13.3,
+   "cells": {
+    "A": {
+     "drawer": "the loader's",
+     "boxOfTheStillPx": [
+      743,
+      614,
+      1303,
+      994
+     ],
+     "theDarkLineAlongTheUpperLidsEdge": {
+      "px": 194,
+      "pxBesideIt": 381,
+      "luma": 142.3,
+      "lumaBesideIt": 115.3,
+      "dark": -0.234
+     },
+     "theDarkFoldOverTheUpperLid": {
+      "px": 2660,
+      "pxBesideIt": 2375,
+      "luma": 74.7,
+      "lumaBesideIt": 85.0,
+      "dark": 0.122
+     },
+     "theHollowUnderTheBrow": {
+      "px": 2769,
+      "pxBesideIt": 5540,
+      "luma": 58.1,
+      "lumaBesideIt": 84.0,
+      "dark": 0.308
+     }
+    },
+    "B": {
+     "drawer": "the page's",
+     "boxOfTheStillPx": [
+      743,
+      614,
+      1303,
+      994
+     ],
+     "theDarkLineAlongTheUpperLidsEdge": {
+      "px": 194,
+      "pxBesideIt": 381,
+      "luma": 151.8,
+      "lumaBesideIt": 145.6,
+      "dark": -0.043
+     },
+     "theDarkFoldOverTheUpperLid": {
+      "px": 2660,
+      "pxBesideIt": 2375,
+      "luma": 110.6,
+      "lumaBesideIt": 124.1,
+      "dark": 0.109
+     },
+     "theHollowUnderTheBrow": {
+      "px": 2769,
+      "pxBesideIt": 5540,
+      "luma": 109.8,
+      "lumaBesideIt": 121.9,
+      "dark": 0.099
+     }
+    }
+   },
+   "tick": 4980,
+   "presetStartsAtTick": 4308,
+   "stillPx": 1920,
+   "cellPxAStillPx": 1.25,
+   "thePairsOwnStillsWithNoLookAndNoShape_readBeside": {
+    "film": {
+     "theDarkLineAlongTheUpperLidsEdge": {
+      "luma": 136.7,
+      "lumaBesideIt": 134.8,
+      "dark": -0.014
+     },
+     "theDarkFoldOverTheUpperLid": {
+      "luma": 107.3,
+      "lumaBesideIt": 122.6,
+      "dark": 0.125
+     },
+     "theHollowUnderTheBrow": {
+      "luma": 112.0,
+      "lumaBesideIt": 116.1,
+      "dark": 0.035
+     }
+    },
+    "rough": {
+     "theDarkLineAlongTheUpperLidsEdge": {
+      "luma": 152.2,
+      "lumaBesideIt": 138.9,
+      "dark": -0.095
+     },
+     "theDarkFoldOverTheUpperLid": {
+      "luma": 109.6,
+      "lumaBesideIt": 128.1,
+      "dark": 0.144
+     },
+     "theHollowUnderTheBrow": {
+      "luma": 117.0,
+      "lumaBesideIt": 121.8,
+      "dark": 0.039
+     }
+    }
+   }
+  },
+  {
+   "row": 4,
+   "held": "at his cards",
+   "eye": "his right",
+   "uprightDeg": 13.3,
+   "cells": {
+    "A": {
+     "drawer": "the loader's",
+     "boxOfTheStillPx": [
+      286,
+      622,
+      846,
+      1002
+     ],
+     "theDarkLineAlongTheUpperLidsEdge": {
+      "px": 2565,
+      "pxBesideIt": 5352,
+      "luma": 20.6,
+      "lumaBesideIt": 61.5,
+      "dark": 0.665
+     },
+     "theDarkFoldOverTheUpperLid": {
+      "px": 9436,
+      "pxBesideIt": 8425,
+      "luma": 50.6,
+      "lumaBesideIt": 64.0,
+      "dark": 0.208
+     },
+     "theHollowUnderTheBrow": {
+      "px": 18526,
+      "pxBesideIt": 37779,
+      "luma": 80.5,
+      "lumaBesideIt": 49.7,
+      "dark": -0.62
+     }
+    },
+    "B": {
+     "drawer": "the page's",
+     "boxOfTheStillPx": [
+      286,
+      622,
+      846,
+      1002
+     ],
+     "theDarkLineAlongTheUpperLidsEdge": {
+      "px": 2565,
+      "pxBesideIt": 5352,
+      "luma": 46.4,
+      "lumaBesideIt": 84.8,
+      "dark": 0.453
+     },
+     "theDarkFoldOverTheUpperLid": {
+      "px": 9436,
+      "pxBesideIt": 8425,
+      "luma": 81.9,
+      "lumaBesideIt": 95.2,
+      "dark": 0.14
+     },
+     "theHollowUnderTheBrow": {
+      "px": 18526,
+      "pxBesideIt": 37779,
+      "luma": 93.6,
+      "lumaBesideIt": 82.8,
+      "dark": -0.13
+     }
+    }
+   },
+   "tick": 4980,
+   "presetStartsAtTick": 4308,
+   "stillPx": 1920,
+   "cellPxAStillPx": 1.25,
+   "thePairsOwnStillsWithNoLookAndNoShape_readBeside": {
+    "film": {
+     "theDarkLineAlongTheUpperLidsEdge": {
+      "luma": 49.7,
+      "lumaBesideIt": 85.1,
+      "dark": 0.417
+     },
+     "theDarkFoldOverTheUpperLid": {
+      "luma": 82.3,
+      "lumaBesideIt": 95.3,
+      "dark": 0.136
+     },
+     "theHollowUnderTheBrow": {
+      "luma": 68.1,
+      "lumaBesideIt": 81.2,
+      "dark": 0.161
+     }
+    },
+    "rough": {
+     "theDarkLineAlongTheUpperLidsEdge": {
+      "luma": 59.9,
+      "lumaBesideIt": 85.8,
+      "dark": 0.302
+     },
+     "theDarkFoldOverTheUpperLid": {
+      "luma": 82.3,
+      "lumaBesideIt": 96.4,
+      "dark": 0.146
+     },
+     "theHollowUnderTheBrow": {
+      "luma": 65.1,
+      "lumaBesideIt": 83.9,
+      "dark": 0.224
+     }
+    }
+   }
+  }
+ ],
+ "hisFile": {
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+  "inTheTree": false,
+  "standsIn": {
+   "points": 2531473,
+   "triangles": 4999726,
+   "parent": "vince_head"
+  }
+ },
+ "thePairReadBeside": {
+  "heldAt": "pipeline/heads/vince/tripo/built",
+  "vince-head.film.glb": {
+   "blob": "2aab1793a13eee70be1631bbe1f94f128f146b73",
+   "bytes": 9990128
+  },
+  "vince-head.rough.glb": {
+   "blob": "98cd3998a190ae04a31b8c51e77dd494336d7a06",
+   "bytes": 3540236
+  },
+  "itsStillsDrawnAt": "a9aa9f54d3337e81d0490f479e9c648f62cf0f67, zero +changes, by no_look.sh's own lines; the pair's two blobs are the same there as here"
+ },
+ "theOldHead": {
+  "heldAt": "public/assets/men/",
+  "public/assets/men/vince-head.film.glb": "4810ec7ffe74ba2adf509117648e8bce085217aa",
+  "public/assets/men/vince-head.rough.glb": "b0ede468a8eff56dc4aca65e168e21c111056300"
+ },
+ "theStills": {
+  "drawnAt": "the commit named here",
+  "sha256": {
+   "his file, the loader's, cards": "c663e3336cad8f6b566d8fd0d63ff6f66ad5a7b8c0fdeabbef351bf287989a5f",
+   "his file, the loader's, player": "1dcd16bff0153651a49ae95bfd47a331b7ce3c671073b5ce44b9bb13aec83d2b",
+   "his file, the page's, cards": "1dc86f1d2087fcb3115a674fde76022a4e2c94f8a67b83fa39a7f845df9f9131",
+   "his file, the page's, player": "269d249a18b7fec456925fa6e71e9ea8df085d93dccf695b5454df74f8107243"
+  }
+ },
+ "theTicksRun": "the page's own clock, hand.deal, seed 2, from the preset's start to each row's tick",
+ "blinkStandsInIt": false,
+ "blinkNote": "his file carries no shape, so no blink can stand in a cell; the built head is hidden in all four stills",
+ "camera": {
+  "placeM": [
+   0,
+   1.32,
+   0.9
+  ],
+  "aimInHeadM": [
+   0,
+   -0.002,
+   0.03
+  ],
+  "uprightDeg": 13.3,
+  "pxOfAStill": 1920,
+  "box": "560 by 380 px of a still about the eye's ball's middle, 70 px raised, 700 by 475 px a cell (Lanczos)"
+ },
+ "theHeadsCommitDrawnOn": "06199b4e5f4381e22c0ea5642d7374509c2456ea"
+}
