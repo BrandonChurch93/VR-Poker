@@ -93,6 +93,19 @@
 //     stand inside the width of their pins and are left as they are; Donnie's of seed 2 is now 0.2657 rad at tick
 //     48,356 (show his cards, line A9.11) where 0.2460 at tick 44,756 (lean back, a cut) stood.
 // The bar stays 0.30 rad and holds for each of the six.
+//
+// DONNIE'S THREE PINS ON THE SIDE BRANCH agent/men-glass-holds-farwrists ALONE (the lead's B1766 (3) and B1780 (2),
+// Dec 6, 2026; the holds' builder's pins by B1444 (3)(ii); they rule nowhere else and are merged nowhere without the
+// lead's word). MEASURED on 505f9922 against its parent 7feb965b, silent lengths, 4:55 PM MT, old -> new: seed 2
+// 0.2657 (tick 48,356) -> 0.2460 (tick 48,356, show his cards, line A9.11); seed 1987 0.2355 (tick 64,932, idle) ->
+// 0.2482 (tick 109,720, idle); seed 3 0.2354 (tick 75,040, idle) -> 0.2841 (tick 37,964, lean back, a cut), the
+// nearest of the six to the bar, 0.0159 rad under it. Vince's three read as before (0.2518 / 0.2420 / 0.2487).
+// The cause: 505f9922 changes Donnie's three sips and nothing else of the night (they reach over 11 steps and are
+// 46, 46 and 48 steps long where they were 36, 34 and 38). STATED from src/scenes/men/known.ts, businessGate: a
+// business he picks himself begins only if its longest performance ends before his next known action can begin,
+// so fewer of the longer sips begin; MEASURED on walked nights with the sound's list read, seeds 2 / 1987 / 3: his
+// sips begun 15 -> 9, 26 -> 23, 21 -> 15, the first action start that differs a sip of his that is not begun, and
+// no line's tick, no night's length and no action start of Sal's or Vince's moved. The bar stays 0.30 rad.
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
@@ -115,7 +128,7 @@ const PIN_WIDTH_RAD = 0.005;
 /** What the two held men read today, radians, seeds 2 / 1987 / 3 (B734 (2)). */
 const TODAY: Record<"Vince" | "Donnie", Record<number, number>> = {
   Vince: { 2: 0.2518, 1987: 0.2415, 3: 0.2518 },
-  Donnie: { 2: 0.2657, 1987: 0.2382, 3: 0.2359 },
+  Donnie: { 2: 0.246, 1987: 0.2482, 3: 0.2841 },
 };
 
 const k = config.clock.tickHz / config.clock.puppetStepHz;

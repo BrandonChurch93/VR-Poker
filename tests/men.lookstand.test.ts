@@ -137,8 +137,18 @@ const nightOf = (seed: number): Read => {
  * that is later) is the large one: 40 / 58 / 72 became 27 / 35 / 37, new looks 2,186 -> 2,096, 3,122 -> 2,966
  * and 3,643 -> 3,576, and those begun under 0.6 s after the look before 374 -> 308, 545 -> 462 and 615 -> 514.
  * STATED why: a look that is held longer is followed by fewer young looks. The two bars above are as they were.
+ * ON THE SIDE BRANCH agent/men-glass-holds-farwrists ALONE (the lead's B1766 (3) and B1780 (2), Dec 6, 2026; the
+ * holds' builder's pins by B1444 (3)(ii); they rule nowhere else and are merged nowhere without the lead's word):
+ * 24 / 32 / 43 on seeds 2 / 3 / 1987 where 27 / 35 / 37 stood, MEASURED on 505f9922 against its parent 7feb965b,
+ * silent lengths, 4:55 PM MT; wrong=0 and big===bigOld on all three; new looks 2,096 -> 2,110, 2,966 -> 2,990 and
+ * 3,576 -> 3,579; those begun under 0.6 s after the look before 308 -> 314, 462 -> 459 and 514 -> 524; the largest
+ * such first step of seed 2 0.8687 rad (Donnie, tick 15,396) -> 1.2991 rad (Donnie, tick 13,456), of seeds 3 and
+ * 1987 as before; the last ticks as before. The cause: 505f9922 makes Donnie's three sips longer (46, 46 and 48
+ * steps where 36, 34 and 38) and changes nothing else of the night; fewer of them begin (src/scenes/men/known.ts,
+ * businessGate, STATED; on walked nights with the list read his sips begun 15 -> 9, 21 -> 15 and 26 -> 23 on seeds
+ * 2 / 3 / 1987, MEASURED), so his looks fall on other ticks. The two bars above are as they were.
  */
-const PINNED: Record<number, number> = { 2: 27, 3: 35, 1987: 37 };
+const PINNED: Record<number, number> = { 2: 24, 3: 32, 1987: 43 };
 
 describe("the men: a new look and the stand-in's own from-point (lookFromStand)", () => {
   for (const seed of [2, 3, 1987]) {
