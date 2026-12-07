@@ -16,6 +16,10 @@ WHAT A PX IS
                                            own dark behind the lips, not the mouth's piece), whichever way it faces
   "the skin's back"                        a row of the skin that owns texels, seen from behind
   'the skin'                               a front row of the head's skin that owns texels
+PIECES: the px that are not the skin's front and not 'no triangle' are joined into pieces (two px are of one piece when they touch by a
+side or a corner). Said for each piece of at least --piece (3) px, largest first: its box, its px by kind, how many are black, dark and
+pale, its rows with the most px, and whether it touches 'no triangle' px. The largest piece that holds the head's own lining or another
+draw is the mouth's opening itself; the others stand beside it.
 --map M.png writes the box at its full size, one flat colour a kind, no words: skin 200,200,200; lining 60,60,160; pair 220,40,40; under-row
 240,160,0; the skin's back 160,0,160; another draw 0,150,60; no triangle 0,0,0.
 SAID for each kind: px, how many are black (R + G + B under --black), dark (under --dark), pale (over --pale), the mean colour, the rows
@@ -26,7 +30,7 @@ import argparse, collections, hashlib, json, os
 import numpy as np
 from PIL import Image
 ap = argparse.ArgumentParser(); ap.add_argument('--still', required=True); ap.add_argument('--trace', required=True); ap.add_argument('--cover', required=True); ap.add_argument('--mix', required=True); ap.add_argument('--box', required=True)
-ap.add_argument('--dark', type=int, default=300); ap.add_argument('--black', type=int, default=60); ap.add_argument('--pale', type=int, default=600); ap.add_argument('--out'); ap.add_argument('--map'); a = ap.parse_args()
+ap.add_argument('--dark', type=int, default=300); ap.add_argument('--black', type=int, default=60); ap.add_argument('--pale', type=int, default=600); ap.add_argument('--out'); ap.add_argument('--map'); ap.add_argument('--piece', type=int, default=3); a = ap.parse_args()
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest(); LUM = np.array([0.2126, 0.7152, 0.0722]); x0, y0, x1, y1 = [int(v) for v in a.box.split(',')]
 im = np.asarray(Image.open(a.still).convert('RGB')).astype(int); T = json.load(open(a.trace)); assert T['still']['sha256'] == sha(a.still), 'the trace is not of this still'
 C = json.load(open(a.cover)); assert C['headSha256'] == T['head']['sha256'], 'the cover is not of the trace\'s head file'; P = C['mixes'][a.mix]['onThePage']; assert P['still']['sha256'] == sha(a.still), 'the cover is not of this still'
@@ -49,6 +53,23 @@ out = dict(tool='pipeline/heads/donnie/tripo/box_px_what.py', still=dict(file=os
            rules=dict(blackUnder=a.black, darkUnder=a.dark, paleOver=a.pale), kinds={k: tell(v) for k, v in sorted(kinds.items(), key=lambda kv: -len(kv[1]))},
            blackPxByKind=dict(collections.Counter(p['what'] for p in allpx if p['sum'] < a.black).most_common()), darkPxByKind=dict(collections.Counter(p['what'] for p in allpx if p['sum'] < a.dark).most_common()),
            trianglesThatOwnTexels=own, pxNotTheSkinsFront=lst(lambda p: p['what'] not in ('the skin', 'no triangle', "the head's own lining") and not p['what'].startswith('another draw')))
+from scipy import ndimage
+grid = np.zeros((y1 - y0, x1 - x0), bool); at = {tuple(p['at']): p for p in allpx}
+for p in allpx:
+    if p['what'] not in ('the skin', 'no triangle'): grid[p['at'][1] - y0, p['at'][0] - x0] = True
+lab, n = ndimage.label(grid, structure=np.ones((3, 3), int)); none = np.zeros_like(grid)
+for p in allpx:
+    if p['what'] == 'no triangle': none[p['at'][1] - y0, p['at'][0] - x0] = True
+pieces = []
+for i in range(1, n + 1):
+    ys, xs = np.nonzero(lab == i)
+    if len(ys) < a.piece: continue
+    v = [at[(int(x) + x0, int(y) + y0)] for x, y in zip(xs, ys)]
+    pieces.append(dict(box=[int(xs.min()) + x0, int(ys.min()) + y0, int(xs.max()) + x0 + 1, int(ys.max()) + y0 + 1], px=len(v), pxByKind=dict(collections.Counter(p['what'] for p in v).most_common()),
+                       black=sum(p['sum'] < a.black for p in v), dark=sum(p['sum'] < a.dark for p in v), pale=sum(p['sum'] > a.pale for p in v),
+                       rowsWithTheMostPx={k: dict(collections.Counter(str(p['row']) for p in v if p['what'] == k).most_common(6)) for k in sorted({p['what'] for p in v})},
+                       touchesNoTriangle=bool((ndimage.binary_dilation(lab == i, structure=np.ones((3, 3), int)) & none).any())))
+pieces.sort(key=lambda p: -p['px']); out['pieces'] = pieces
 if a.map:
     col = {'the skin': (200, 200, 200), "the head's own lining": (60, 60, 160), "a pair's row": (220, 40, 40), 'a row that lies under the skin at rest': (240, 160, 0), "the skin's back": (160, 0, 160), 'no triangle': (0, 0, 0)}
     m = np.zeros((y1 - y0, x1 - x0, 3), np.uint8)
