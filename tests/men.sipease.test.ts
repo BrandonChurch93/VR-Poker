@@ -24,6 +24,7 @@ import {
   SIP_EASE_PLUS,
   SIP_EASE_PLUS_FULL_RAD,
   SIP_EASE_STEPS,
+  SIP_EASE_STEPS_OF,
   sipShareAt,
   sipSharePlusAt,
   type SipRow,
@@ -33,9 +34,11 @@ const row: SipRow = { grab: 12, back: 30, steps: 46, top: 20, lowers: 24 };
 const DEG = Math.PI / 180;
 
 describe("the value by man (B1651 (5))", () => {
-  it("Vince: over 8 steps that end 2 steps before the grab; Donnie: none, and the common ease stays 6 steps", () => {
+  // Donnie had none up to Dec 6, 2026 (B1651 (5)); the lead's B1750 (1) of that day gives him his own, on his
+  // longer sips: see the rows at the foot of this file.
+  it("Vince: over 8 steps that end 2 steps before the grab; Donnie: over 8 that end 3 before it, and the same after the back; the common ease stays 6 steps", () => {
     expect(SIP_EASE_PLUS.Vince).toEqual({ steps: 8, before: 2 });
-    expect(SIP_EASE_PLUS.Donnie).toBeUndefined();
+    expect(SIP_EASE_PLUS.Donnie).toEqual({ steps: 8, before: 3, after: 3 });
     expect(SIP_EASE_STEPS).toBe(6);
     expect(SIP_EASE_PLUS_FULL_RAD).toBeCloseTo(3 * DEG, 12);
   });
@@ -132,5 +135,96 @@ describe("Vince's hand against his standing glass at every turn of the look (src
     expect(file.insideMm).toBe(2);
     const reading = his.filter((r) => r.hand.readsInWall + r.hand.readsInHollow > 0 || r.hand.deepestMm > file.insideMm);
     expect(reading.map((r) => `${r.tier} ${r.yawAtRest}: ${r.hand.readsInWall} in the wall, ${r.hand.readsInHollow} in the hollow, deepest ${r.hand.deepestMm} mm`)).toEqual([]);
+  });
+});
+
+// DONNIE'S OWN EASE OF THE LOOK'S TURN ON HIS LONGER SIPS (the lead's B1750 (1), Dec 6, 2026: "the turn is taken
+// off over as many ticks as keep every step of the wrist at 40 mm or less, eased at both ends. Row first: 0 ticks
+// over 60 mm"). MEASURED on his film body before it (dbefe066, the tool's rows): every step of his right wrist
+// over 60 mm (124 at -20.0 degrees of the shoulders at rest, 58 at -16.0, 32 at +12.1, 102 at +15.9, 102 at +20.0;
+// the longest 73.0 mm) stood on a step in which the look's shoulders turned: his sips grabbed at step 5 or 6, so
+// the whole turn came off in 5 or 6 steps (up to 5.92 degrees a step) over a reach that itself went 47 mm a step.
+// The mend is two as one. His three sips reach over 11 steps (pipeline/blender/donnie/actions.json: glass_off at
+// 5, glass_way at 7, glass_grab at 11, the way home its mirror; sip.1 and sip.3 are 10 drawn steps longer, sip.2
+// 12), the shortest reach that keeps 40 mm (the lead's B1780 (2); a reach of 10 read 44.7 mm at +15.9 and 49.4 mm
+// at +20.0 while the shoulders turned). And the turn comes off over the steps the reach has: on the minus side
+// over all 11 (SIP_EASE_STEPS_OF), on the plus side over the first 8, all off 3 steps before the grab, and after
+// the back it stays off 3 steps and is put back over 8 (SIP_EASE_PLUS). Why the plus side ends sooner, MEASURED
+// on both tiers on a reach of 10 steps: with the turn still on while the hand stands between glass_off and
+// glass_way, points of the hand stood up to 14.1 mm inside his standing glass from +12.1 degrees on (36 reads in
+// the wall and 36 in the hollow at +20.0).
+// The rows of the file fail on dbefe066's: its far rows count steps over 60 mm and it has no `turning`.
+describe("Donnie's own ease (B1750 (1))", () => {
+  const his: SipRow = { grab: 11, back: 34, steps: 46, top: 20, lowers: 25 };
+  const n = SIP_EASE_STEPS_OF.Donnie!;
+  const plus = SIP_EASE_PLUS.Donnie!;
+  it("a count over his clips' grab, so each clip eases over the steps it has; Vince has none", () => {
+    expect(SIP_EASE_STEPS_OF.Donnie).toBe(16);
+    expect(SIP_EASE_STEPS_OF.Vince).toBeUndefined();
+  });
+  it("the minus side: 0 at the sip's first step, whole from the grab to the back, 0 at its last, eased at both ends, no step over 1.5 / 11", () => {
+    expect(sipShareAt(his, 0, n)).toBe(0);
+    for (let s = his.grab; s <= his.back; s++) expect(sipShareAt(his, s, n)).toBe(1);
+    expect(sipShareAt(his, his.steps - 1, n)).toBe(0);
+    // 11 steps each way: the half stands between the 5th and the 6th
+    expect(sipShareAt(his, 5, n) + sipShareAt(his, 6, n)).toBeCloseTo(1, 12);
+    expect(sipShareAt(his, 5, n)).toBeLessThan(0.5);
+    expect(sipShareAt(his, his.back + 5, n) + sipShareAt(his, his.back + 6, n)).toBeCloseTo(1, 12);
+    expect(sipShareAt(his, his.back + 5, n)).toBeGreaterThan(0.5);
+    for (let s = 1; s < his.steps; s++) expect(Math.abs(sipShareAt(his, s, n) - sipShareAt(his, s - 1, n))).toBeLessThanOrEqual(1.5 / 11 + 1e-9);
+    // eased at both ends: the first and the last step of each taking-off are its smallest
+    expect(sipShareAt(his, 1, n) - sipShareAt(his, 0, n)).toBeLessThan(0.03);
+    expect(sipShareAt(his, his.grab, n) - sipShareAt(his, his.grab - 1, n)).toBeLessThan(0.03);
+    // without the count the share is the common one
+    for (let s = 0; s < his.steps; s++) expect(sipShareAt(his, s)).toBe(sipShareAt(his, s, SIP_EASE_STEPS));
+  });
+  it("the plus side: all off from 3 steps before the grab to 3 after the back, over 8 steps each way, eased at both ends, no step over 1.5 / 8", () => {
+    expect(sipSharePlusAt(his, 0, plus, n)).toBe(0);
+    for (let s = his.grab - 3; s <= his.back + 3; s++) expect(sipSharePlusAt(his, s, plus, n)).toBe(1);
+    expect(sipSharePlusAt(his, 4, plus, n)).toBeCloseTo(0.5, 12);
+    expect(sipSharePlusAt(his, his.back + 7, plus, n)).toBeCloseTo(0.5, 12);
+    expect(sipSharePlusAt(his, his.steps - 1, plus, n)).toBe(0);
+    for (let s = 1; s < his.steps; s++) expect(Math.abs(sipSharePlusAt(his, s, plus, n) - sipSharePlusAt(his, s - 1, plus, n))).toBeLessThanOrEqual(1.5 / 8 + 1e-9);
+    expect(sipSharePlusAt(his, 1, plus, n) - sipSharePlusAt(his, 0, plus, n)).toBeLessThan(0.05);
+    expect(sipSharePlusAt(his, his.grab - 3, plus, n) - sipSharePlusAt(his, his.grab - 4, plus, n)).toBeLessThan(0.05);
+    // a clip with no room after the back for the 3 steps: the common share there
+    const tight: SipRow = { ...his, steps: his.back + 3 };
+    for (let s = his.back + 1; s < tight.steps; s++) expect(sipSharePlusAt(tight, s, plus, n)).toBe(sipShareAt(tight, s, n));
+  });
+  it("Vince's share after the grab is the common one, as before (he has no `after`)", () => {
+    expect(SIP_EASE_PLUS.Vince!.after).toBeUndefined();
+    for (let s = row.grab; s < row.steps; s++) expect(sipSharePlusAt(row, s, SIP_EASE_PLUS.Vince)).toBe(sipShareAt(row, s));
+  });
+  it("the two shares for what is drawn carry his count", () => {
+    const rows = new Map<string, SipRow>([["sip.1", his]]);
+    for (let s = 0; s < his.steps; s++) {
+      const both = lookOffsAt(rows, { as: "PLAYS", name: "sip.1", step: s } as Drawn, plus, n);
+      expect(both.off).toBe(sipShareAt(his, s, n));
+      expect(both.plus).toBe(sipSharePlusAt(his, s, plus, n));
+    }
+  });
+});
+
+describe("Donnie at every turn of the look (src/scenes/men/sipyaw.rows.json)", () => {
+  interface SideRead { stepsOver: number; longestMm: number; turning?: { stepsOver: number; longestMm: number } }
+  interface PartRead { reads: number; readsInWall: number; readsInHollow: number; deepestMm: number }
+  interface YawRow { man: string; tier: string; yawAtRest: number; R: SideRead; L: SideRead; hand: PartRead; forearmAndCuff: PartRead }
+  const file = JSON.parse(readFileSync(new URL("../src/scenes/men/sipyaw.rows.json", import.meta.url), "utf8")) as { barMm: number; turnBarMm?: number; insideMm: number; rows: YawRow[] };
+  const his = file.rows.filter((r) => r.man === "Donnie");
+  it("no step of either wrist over 60 mm, on either tier, from -20 to +20 degrees, his sips whole and cut after every step", () => {
+    expect(his.length).toBe(26);
+    expect(file.barMm).toBe(60);
+    const reading = his.filter((r) => r.R.stepsOver + r.L.stepsOver > 0);
+    expect(reading.map((r) => `${r.tier} ${r.yawAtRest}: R ${r.R.stepsOver} steps (longest ${r.R.longestMm} mm), L ${r.L.stepsOver} steps (longest ${r.L.longestMm} mm)`)).toEqual([]);
+  });
+  it("no step of either wrist over 40 mm on a step in which the look's shoulders turn", () => {
+    expect(file.turnBarMm).toBe(40);
+    const reading = his.filter((r) => !r.R.turning || !r.L.turning || r.R.turning.stepsOver + r.L.turning.stepsOver > 0 || r.R.turning.longestMm > 40 || r.L.turning.longestMm > 40);
+    expect(reading.map((r) => `${r.tier} ${r.yawAtRest}: R ${r.R.turning?.stepsOver} steps (longest ${r.R.turning?.longestMm} mm), L ${r.L.turning?.stepsOver} steps (longest ${r.L.turning?.longestMm} mm)`)).toEqual([]);
+  });
+  it("no point of his hand, his forearm or his cuff more than 2 mm inside his standing glass, its wall or its hollow", () => {
+    expect(file.insideMm).toBe(2);
+    const reading = his.filter((r) => r.hand.readsInWall + r.hand.readsInHollow + r.forearmAndCuff.readsInWall + r.forearmAndCuff.readsInHollow > 0 || r.hand.deepestMm > file.insideMm || r.forearmAndCuff.deepestMm > file.insideMm);
+    expect(reading.map((r) => `${r.tier} ${r.yawAtRest}: hand ${r.hand.readsInWall} in the wall, ${r.hand.readsInHollow} in the hollow, deepest ${r.hand.deepestMm} mm; forearm and cuff ${r.forearmAndCuff.readsInWall} and ${r.forearmAndCuff.readsInHollow}, deepest ${r.forearmAndCuff.deepestMm} mm`)).toEqual([]);
   });
 });

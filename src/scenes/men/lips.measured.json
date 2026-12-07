@@ -193,7 +193,7 @@
       ],
       "sips": {
         "donnie.action.sip.1": {
-          "step": 15,
+          "step": 20,
           "rimLowestToLipsMm": 0.3,
           "rimNearestToLipsMm": 0.3,
           "tiltDeg": 53.3,
@@ -222,7 +222,7 @@
           ]
         },
         "donnie.action.sip.2": {
-          "step": 14,
+          "step": 20,
           "rimLowestToLipsMm": 0.3,
           "rimNearestToLipsMm": 0.3,
           "tiltDeg": 53.3,
@@ -251,7 +251,7 @@
           ]
         },
         "donnie.action.sip.3": {
-          "step": 20,
+          "step": 25,
           "rimLowestToLipsMm": 0.3,
           "rimNearestToLipsMm": 0.3,
           "tiltDeg": 53.3,
@@ -305,7 +305,7 @@
       ],
       "sips": {
         "donnie.action.sip.1": {
-          "step": 15,
+          "step": 20,
           "rimLowestToLipsMm": 0.3,
           "rimNearestToLipsMm": 0.3,
           "tiltDeg": 53.3,
@@ -334,7 +334,7 @@
           ]
         },
         "donnie.action.sip.2": {
-          "step": 14,
+          "step": 20,
           "rimLowestToLipsMm": 0.3,
           "rimNearestToLipsMm": 0.3,
           "tiltDeg": 53.3,
@@ -363,7 +363,7 @@
           ]
         },
         "donnie.action.sip.3": {
-          "step": 17,
+          "step": 22,
           "rimLowestToLipsMm": 0.3,
           "rimNearestToLipsMm": 0.3,
           "tiltDeg": 53.3,
