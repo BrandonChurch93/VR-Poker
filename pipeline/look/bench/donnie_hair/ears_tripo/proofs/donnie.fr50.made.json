@@ -1,0 +1,35 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/rough_rows_value.py",
+ "head": "T15s8f.glb",
+ "headSha256": "ca31eedadbc7a2ba32cc3d85ca3d84c4757d6315065f9cf8c7bb7d8cad2bfa9d",
+ "headBytes": 4423360,
+ "rowsJson": "donnie.T15s8f.made.json",
+ "rows": 41,
+ "roughnessPicture": {
+  "name": "donnie_clay_face-roughness.trial",
+  "size": [
+   256,
+   256
+  ],
+  "coordinateSet": 0,
+  "factor": 1.0
+ },
+ "valueAsked": 0.5,
+ "greenWritten": 128,
+ "valueWritten": 0.502,
+ "texelsSet": 119,
+ "theirRoughnessBefore_least_mean_most": [
+  0.7216,
+  0.8542,
+  0.8588
+ ],
+ "texelsThatTouchThemAndAreNotSet": 71,
+ "thoseByRoughness": {
+  "0.72": 31,
+  "0.86": 40
+ },
+ "out": "fr50.glb",
+ "outSha256": "6982623736a838ff5dda2eb9db8185e003727ff14cbc3c88ec45e5e466e2f03f",
+ "outBytes": 4423424,
+ "aTrialCopy_boundNowhere": true
+}
