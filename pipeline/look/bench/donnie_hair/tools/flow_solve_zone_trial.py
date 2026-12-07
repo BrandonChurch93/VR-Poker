@@ -7,6 +7,9 @@
 --keepRate (added for bl4d): the file's slope `_FLOWG` in this zone has a smaller rate than the counts themselves rise by (the solve of bl4bs and bl4bn came out
 at 1.43 times the rate), so a fit to the slope's way AND rate fights the held counts at the zone's border. With --keepRate each row wants the WAY of the file's
 slope at the rate the row's own present counts rise by.
+--acrossWeight w (added for bl4i, j): each row's equation is parted into the part ALONG the strands (the count is to stay level along the file's way: weight 1)
+and the part ACROSS them (the rate: weight w). At w = 1 it is the fit as before; at a small w the WAY is asked for and the rate is left nearly free, so a field of
+ways that no single count can follow at fixed rates is followed by letting the rate give.
 --slope fit|turn|keep (added for bl4d, e, f): fit = step 2 as written below; turn = a free point's slope takes the fitted way in its own normal's plane and keeps
 its own rate and its own part along the normal; keep = step 2 is left out, only the count moves.
 
@@ -31,7 +34,7 @@ import ear_glbio as g
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--out', required=True); ap.add_argument('--zone', required=True); ap.add_argument('--json', required=True)
-    ap.add_argument('--keep', type=float, default=0.001); ap.add_argument('--freeFrom', type=int, default=0, help='only points numbered this or over are free (the new points of a split kind; the old points keep count and slope)'); ap.add_argument('--keepRate', action='store_true', help='each row wants the way of the file but its own present rate'); ap.add_argument('--slope', default='fit', choices=['fit', 'turn', 'keep']); ap.add_argument('--mesh', default='head'); ap.add_argument('--hair', type=int, default=6); a = ap.parse_args()
+    ap.add_argument('--keep', type=float, default=0.001); ap.add_argument('--freeFrom', type=int, default=0, help='only points numbered this or over are free (the new points of a split kind; the old points keep count and slope)'); ap.add_argument('--keepRate', action='store_true', help='each row wants the way of the file but its own present rate'); ap.add_argument('--acrossWeight', type=float, default=1.0, help='the weight of the part of each row\'s equation ACROSS the strands (the rate); the part ALONG them (the way) weighs 1'); ap.add_argument('--slope', default='fit', choices=['fit', 'turn', 'keep']); ap.add_argument('--mesh', default='head'); ap.add_argument('--hair', type=int, default=6); a = ap.parse_args()
     J, B = g.load(a.head); mi, pr = g.mesh(J, B, a.mesh); at = pr['attributes']; z = [float(v) / 1000 for v in a.zone.split(',')]
     P = g.acc(J, B, at['POSITION']).astype(np.float64); N = g.acc(J, B, at['NORMAL']).astype(np.float64); part = np.round(g.acc(J, B, at['_PART']).ravel()); T = g.acc(J, B, pr['indices']).reshape(-1, 3).astype(np.int64)
     c = g.acc(J, B, at['_FLOW']).astype(np.float64).ravel(); G = g.acc(J, B, at['_FLOWG']).astype(np.float64); Th = T[(part[T] == a.hair).all(1)]
@@ -42,6 +45,11 @@ def main():
     gw = np.stack([np.cross(fn, P[rows[:, (k + 2) % 3]] - P[rows[:, (k + 1) % 3]]) / A2[:, None] for k in range(3)], 1)          # the slope of each point's weight over the row, [rows, 3 points, xyz]
     Gm = G[rows].mean(1); want = Gm - (Gm * fn).sum(1)[:, None] * fn; w = np.sqrt(area / area.mean())
     if a.keepRate: now = (c[rows][:, :, None] * gw).sum(1); want = want / np.maximum(np.linalg.norm(want, axis=1, keepdims=True), 1e-20) * np.linalg.norm(now, axis=1, keepdims=True)
+    if a.acrossWeight != 1.0:                                                                                                   # each row's three equations turned to: along the strands, across them (weighed), along the row's normal (nothing)
+        u = want / np.maximum(np.linalg.norm(want, axis=1, keepdims=True), 1e-20); t = np.cross(fn, u); Q = np.stack([t, a.acrossWeight * u, fn], 1)
+        gw = np.einsum('rxy,rky->rkx', Q, gw); wantq = np.einsum('rxy,ry->rx', Q, want)
+    else: wantq = want
+    gwq = gw
     ri, ci, vv = [], [], []; rhs = np.zeros(len(rows) * 3 + len(fp))
     for r in range(len(rows)):
         for k in range(3):
@@ -49,11 +57,11 @@ def main():
             for x in range(3):
                 if p in col and freeplace[v]: ri.append(r * 3 + x); ci.append(col[p]); vv.append(w[r] * gw[r, k, x])
                 else: rhs[r * 3 + x] -= w[r] * gw[r, k, x] * c[v]
-        rhs[r * 3:r * 3 + 3] += w[r] * want[r]
+        rhs[r * 3:r * 3 + 3] += w[r] * wantq[r]
     scale = float(np.abs(gw).mean()); c0 = np.array([c[np.nonzero((pid == p) & hp)[0][0]] for p in fp])
     for i in range(len(fp)): ri.append(len(rows) * 3 + i); ci.append(i); vv.append(a.keep * scale); rhs[len(rows) * 3 + i] = a.keep * scale * c0[i]
     M = sp.csr_matrix((vv, (ri, ci)), shape=(len(rhs), len(fp))); sol = lsqr(M, rhs, atol=1e-12, btol=1e-12, iter_lim=20000)[0]
-    c2 = c.copy()
+    c2 = c.copy(); gw = np.stack([np.cross(fn, P[rows[:, (k + 2) % 3]] - P[rows[:, (k + 1) % 3]]) / A2[:, None] for k in range(3)], 1)
     for v in np.nonzero(freeplace)[0]: c2[v] = sol[col[int(pid[v])]]
     flat = (c2[rows][:, :, None] * gw).sum(1); G2 = G.copy()                                                                    # each row's flat slope of the new count
     byplace = {}
@@ -74,7 +82,7 @@ def main():
     fv = np.nonzero(freeplace)[0]; w0 = np.cross(N[fv], G[fv]); w1 = np.cross(N[fv], G2[fv]); tn = lambda X, n: X - (X * n).sum(1)[:, None] * n; r0 = np.linalg.norm(tn(G[fv], N[fv]), axis=1); r1 = np.linalg.norm(tn(G2[fv], N[fv]), axis=1)
     left = ang(want, flat); turn = ang(w0, w1); dc = np.abs(c2[fv] - c[fv]) * 1000
     g.put(J, B, at['_FLOW'], c2.astype(np.float32).reshape(-1, 1)); g.put(J, B, at['_FLOWG'], G2.astype(np.float32)); g.save(a.out, J, B)
-    out = {'tool': 'pipeline/look/bench/donnie_hair/tools/flow_solve_zone_trial.py', 'head': a.head, 'headSha256': hashlib.sha256(open(a.head, 'rb').read()).hexdigest(), 'zoneMm': a.zone, 'keep': a.keep, 'freeFrom': a.freeFrom, 'keepRate': bool(a.keepRate), 'slope': a.slope,
+    out = {'tool': 'pipeline/look/bench/donnie_hair/tools/flow_solve_zone_trial.py', 'head': a.head, 'headSha256': hashlib.sha256(open(a.head, 'rb').read()).hexdigest(), 'zoneMm': a.zone, 'keep': a.keep, 'freeFrom': a.freeFrom, 'keepRate': bool(a.keepRate), 'acrossWeight': a.acrossWeight, 'slope': a.slope,
            'trial': a.out, 'trialSha256': hashlib.sha256(open(a.out, 'rb').read()).hexdigest(), 'freePoints': int(freeplace.sum()), 'freePlaces': int(len(fp)), 'rowsInTheFit': int(len(rows)),
            'changeOfCount_mm': {'mean': round(float(dc.mean()), 3), 'most': round(float(dc.max()), 3), 'pointsOver1mm': int((dc > 1).sum())}, 'leastCountAfter': round(float(c2[hp].min()), 5),
            'turnOfTheFreePointsWayDeg': {'mean': round(float(turn.mean()), 2), 'most': round(float(turn.max()), 2), 'over10': int((turn > 10).sum())},
