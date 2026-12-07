@@ -1,7 +1,7 @@
 """Row PL3, the pleats parted from the relief's lumps by where the corners lie (B1937 (2), Donnie). A reading; nothing is made.
 
   python3 -B pleats_edges_row.py --stills 'name=still.png:head.glb[,name=still.png:head.glb...]' --box x0,y0,x1,y1 --json out.json
-        [--near 1.5] [--hair 6] [--mesh head] [--marks out.jpg] and the settings of tools/pleats_row.py (row PL), the same defaults:
+        [--near 1.5] [--shift K] [--hair 6] [--mesh head] [--marks out.jpg] and the settings of tools/pleats_row.py (row PL), the same defaults:
         [--hairLum 90] [--inset 3] [--grad 1.0] [--tensor 2.0] [--coh 0.5] [--energy 4.0] [--step 6] [--turn 20] [--pile 12]
 
 A pleat comes from a strand direction that runs straight inside a three-point row of the head and bends at the row's edge, so a pleat's corners lie on the
@@ -15,6 +15,8 @@ PL3 = (corner px near an edge / corner px) over (lined px near an edge / lined p
 Told beside, no bar: the same over the px with a turn read (a corner can only be found among those), the same for the piled corner px, the share of the
 box's hair px that the stood rows say are hair (`standAgreement`: how far the standing can be trusted), the count of rows and edges drawn.
 A still of Brandon's file is read against the edges of the BUILT head named beside it (his own rows are smaller than a px): that reading is the chance check.
+--shift K: the chance check: PL3 read again with the same edges moved K px off their places eight ways (right, left, down, up, the four slants): what PL3
+reads when the corners have no tie to the edges; the spread of those eight is the row's own noise on that still.
 --marks: every still's box at twice the size: the edges cyan, corner px magenta, corner px near an edge yellow.
 """
 import sys, os, json, argparse, hashlib
@@ -56,7 +58,7 @@ def edge_distance(S, T, rows, box):
     return D, E
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--stills', required=True); ap.add_argument('--box', required=True); ap.add_argument('--json', required=True); ap.add_argument('--marks'); ap.add_argument('--near', type=float, default=1.5); ap.add_argument('--hair', type=int, default=6); ap.add_argument('--mesh', default='head')
+    ap = argparse.ArgumentParser(); ap.add_argument('--stills', required=True); ap.add_argument('--box', required=True); ap.add_argument('--json', required=True); ap.add_argument('--marks'); ap.add_argument('--near', type=float, default=1.5); ap.add_argument('--hair', type=int, default=6); ap.add_argument('--mesh', default='head'); ap.add_argument('--shift', type=float, default=0)
     ap.add_argument('--hairLum', type=float, default=90); ap.add_argument('--inset', type=int, default=3); ap.add_argument('--grad', type=float, default=1.0); ap.add_argument('--tensor', type=float, default=2.0); ap.add_argument('--coh', type=float, default=0.5)
     ap.add_argument('--energy', type=float, default=4.0); ap.add_argument('--step', type=int, default=6); ap.add_argument('--turn', type=float, default=20); ap.add_argument('--pile', type=int, default=12)
     a = ap.parse_args(); box = [int(v) for v in a.box.split(',')]; x0, y0, x1, y1 = box; sha = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()
@@ -71,6 +73,11 @@ def main():
              'linedPx': int(lined.sum()), 'pxWithATurnRead': int(read.sum()), 'cornerPx': int(corner.sum()), 'piledCornerPx': int(piled.sum()), 'shareOfTheBoxNearAnEdge': round(float(near.mean()), 4),
              'shareNearAnEdge': {'linedPx': round(sh(lined), 4), 'pxWithATurnRead': round(sh(read), 4), 'cornerPx': round(sh(corner), 4), 'piledCornerPx': round(sh(piled), 4)},
              'PL3_cornerShareOverLinedShare': ratio(corner, lined), 'toldBeside': {'cornerShareOverTurnReadShare': ratio(corner, read), 'piledCornerShareOverLinedShare': ratio(piled, lined), 'piledCornerShareOverTurnReadShare': ratio(piled, read)}}
+        if a.shift > 0:                                          # the chance check: the same edges moved off their places
+            q = int(np.ceil(a.shift)) + 1; big = [x0 - q, y0 - q, x1 + q, y1 + q]; idb = sr.raster(S2, T, big); rb = [int(r) for r in np.unique(idb[idb >= 0]) if anyh[r]]; Db, _ = edge_distance(S2, T, rb, big); k = int(round(a.shift)); k2 = int(round(a.shift * 0.7071)); got = []
+            for dx, dy in ((k, 0), (-k, 0), (0, k), (0, -k), (k2, k2), (k2, -k2), (-k2, k2), (-k2, -k2)):
+                ns = Db[q + dy:q + dy + (y1 - y0), q + dx:q + dx + (x1 - x0)] <= a.near; shs = lambda m: float((m & ns).sum()) / max(int(m.sum()), 1); got.append(round(shs(corner) / shs(lined), 3) if shs(lined) > 0 and corner.sum() else None)
+            e['chanceCheck_PL3WithTheEdgesMoved'] = {'movedByPx': a.shift, 'theEightMoves': 'right, left, down, up and the four slants', 'PL3': got, 'least': min(got), 'most': max(got), 'mean': round(float(np.mean(got)), 3)}
         out['stills'][name] = e; cells.append((name, im, corner, near, S2, E))
     if a.marks:
         k = 2; w, h = (x1 - x0) * k, (y1 - y0) * k; Sh = Image.new('RGB', (w * len(cells) + 6 * (len(cells) - 1), h + 22), (30, 30, 30)); d = ImageDraw.Draw(Sh)
@@ -80,6 +87,6 @@ def main():
             Sh.paste(c, (i * (w + 6), 22)); d.text((i * (w + 6) + 4, 4), '%s: PL3 %s' % (name, out['stills'][name]['PL3_cornerShareOverLinedShare']), fill=(255, 255, 255))
         Sh.save(a.marks, quality=90)
     json.dump(out, open(a.json, 'w'), indent=1)
-    for n, e in out['stills'].items(): print(n, '| PL3', e['PL3_cornerShareOverLinedShare'], '| beside', e['toldBeside'], '| near', e['shareNearAnEdge'], '| rows', e['rowsWithAHairCornerDrawnInTheBox'], 'edges', e['edges'], '| stand', e['standAgreement_hairPxOnHairRows'], '| corner', e['cornerPx'], 'lined', e['linedPx'])
+    for n, e in out['stills'].items(): print(n, '| PL3', e['PL3_cornerShareOverLinedShare'], '| moved', e.get('chanceCheck_PL3WithTheEdgesMoved', {}).get('PL3'), '| beside', e['toldBeside'], '| near', e['shareNearAnEdge'], '| rows', e['rowsWithAHairCornerDrawnInTheBox'], 'edges', e['edges'], '| stand', e['standAgreement_hairPxOnHairRows'], '| corner', e['cornerPx'], 'lined', e['linedPx'])
 
 if __name__ == '__main__': main()
