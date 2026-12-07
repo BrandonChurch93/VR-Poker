@@ -1,0 +1,83 @@
+{
+ "made": "Dec 5, 2026, 8:42 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "dfebd11895799acd05a348dde1972df35914d834",
+ "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+ "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "what": "live play: the pointer on a thing on the far felt, the button not pressed, the wrists standing still; one still from the eyes",
+ "tier": "rough",
+ "preset": "hand.before-draw",
+ "format": "1360x765",
+ "query": {
+  "mode": "live",
+  "preset": "hand.before-draw"
+ },
+ "thing": "glass.Vince",
+ "shoulderM": [
+  0.2,
+  1.04,
+  0.9
+ ],
+ "aimed": {
+  "tick": 4610,
+  "settledAfter": [
+   61,
+   61
+  ],
+  "pointer": [
+   -0.29292947547652,
+   -0.3118215983913187
+  ],
+  "thingAt": [
+   -0.39,
+   0.7825,
+   -0.112
+  ],
+  "rightWrist": [
+   0.0546972,
+   0.8495766,
+   0.4813908
+  ],
+  "leftWrist": [
+   -0.14,
+   0.825,
+   0.52
+  ],
+  "rightFromShoulderM": 0.4822941397944205,
+  "rightHolds": null
+ },
+ "drawn_from": {
+  "scratch_merge": "dfebd11895799acd05a348dde1972df35914d834 (never pushed)",
+  "light": "8c7ba5a32d334530d33b7111d102e8589c8ea897",
+  "heads": "048b3f94e44ed35f29e8019d5c703571b1911282",
+  "hands": "8de72526b2dea984b6ec017782a7ccc5e178ca5a"
+ },
+ "jpeg": "quality 90 of the still's PNG, same size",
+ "sleeve_read_from_this_jpeg": {
+  "size": [
+   1360,
+   765
+  ],
+  "columns680to1079": {
+   "pixels": 9281,
+   "lowestRow": 764,
+   "onTheBottom40Rows": 4833,
+   "onTheRight40Columns": 0
+  },
+  "columns680to1359": {
+   "pixels": 9336,
+   "lowestRow": 764,
+   "onTheBottom40Rows": 4871,
+   "onTheRight40Columns": 0
+  }
+ }
+}

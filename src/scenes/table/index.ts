@@ -8,23 +8,26 @@
 //   3. things on a computed path move to where the path is at this tick
 //   4. the free things take clock.physicsSubsteps steps of the same length
 //   5. glasses lose what they lean past; strays of shop.alwaysComeBack are put back
-import type { Ctx, FrameInfo, HandSide, Inputs, ManState, Stage, System, Vec3, World } from "../../core/world";
+import type { Ctx, FrameInfo, HandSide, Inputs, ManState, Stage, System, Thing, Vec3, World } from "../../core/world";
 import { HAND_SIDES } from "../../core/world";
 import type { Card, GameEvent, ManName, SeatName } from "../../game/events";
 import { indexOf } from "../../game/cards";
 import { config, type ShowcaseConfig } from "../../core/config";
 import { SIM, clampVelocity, sanitizeSpin, stepFreeThings } from "./things";
-import { DEAL_GAP_SECONDS, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, layFanOnItsWay, leavesOf, salLaysCardsDown, spotOf, stepFanWays, takeRowUp, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
+import { DEAL_GAP_SECONDS, beginShowTurn, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, layFanOnItsWay, leavesOf, salLaysCardsDown, showRowOnItsWay, spotOf, stepFanWays, takeRowUp, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
 // The dealer's marks and the place of his hand, as the page draws him (the men's slice is the engine's owner's too).
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
 import { poseOf } from "../sal/puppet/pose";
 import { breakRoll, bringStacks, potOf, potTo, pushToPot, stacksWorth, takeWhereItLies, toPot } from "./money";
-import { FAN_ID, bringBackStrays, carry, heldPoseOf, gripPointOf, gripPoseOf, hold, pastTheLine, pushWith, readKnock, release, knockAt, throwOf } from "./queries";
+import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, release, releaseTo, knockAt, throwOf } from "./queries";
+import { sendRefusedHome, stepGoWays, stepLetGoRest } from "./letgo";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
 import { handsTuning } from "../../hands/tuning";
 import { setTable } from "./setup";
+import { warmFreePlace } from "./warm";
 import { stepLiquids } from "./glass";
 import { stepBought } from "./bought";
+import { stepTakenOff } from "./takeoff";
 import { forgetSteps, stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
 
 export * from "./layout";
@@ -37,6 +40,9 @@ export * from "./setup";
 export * from "./glass";
 export * from "./landing";
 export * from "./bought";
+export * from "./letgo";
+export * from "./ahead";
+export * from "./takeoff";
 
 type Clock = Ctx["clock"];
 
@@ -85,7 +91,7 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
     case "move": {
       if (e.kind === "move" && e.move === "fold") {
         let n = 0;
-        if (cardsAt(things, "fan", e.seat).length > 0 && e.seat !== "You") layFanOnItsWay(things, e.seat, false);
+        if (cardsAt(things, "fan", e.seat).length > 0 && e.seat !== "You") layFanOnItsWay(things, e.seat, false, tick);
         const folded = handOf(things, e.seat).filter((t) => t.heldBy === null);
         for (const t of folded) {
           discard(things, t, tick, clock, n * 4, e.seat === "You" ? undefined : { seat: e.seat, kind: "fold", nth: n, of: folded.length });
@@ -129,7 +135,7 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
     }
     case "cards_swapped":
       if (e.count > 0) {
-        if (e.seat !== "You" && cardsAt(things, "fan", e.seat).length > 0) layFanOnItsWay(things, e.seat, false);
+        if (e.seat !== "You" && cardsAt(things, "fan", e.seat).length > 0) layFanOnItsWay(things, e.seat, false, tick);
         matchHand(world, e.seat, tick, clock);
       }
       break;
@@ -140,13 +146,21 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
     case "hand_shown":
       // His cards go down face up in his row. The player's are left alone while a hand of his holds them.
       if (cardsAt(things, "fan", e.seat).every((t) => t.heldBy === null)) {
+        // His row still on its way down from his hand (cards.ts, startHomeWay) comes to lie face up.
+        showRowOnItsWay(things, e.seat);
+        const turned: Thing[] = [];
         for (const t of cardsAt(things, "row", e.seat)) {
           if (t.data.path) continue;
           t.data.spot = "fan";
           // It lies in the row already: it is turned over where it lies, with no way down from the hand.
-          if (e.seat !== "You" && typeof t.data.fanUp !== "number") t.data.fanUp = 0;
+          if (e.seat !== "You" && typeof t.data.fanUp !== "number") {
+            t.data.fanUp = 0;
+            if (t.data.faceUp !== true) turned.push(t);
+          }
         }
-        layFanOnItsWay(things, e.seat, true);
+        layFanOnItsWay(things, e.seat, true, tick);
+        // Turned over where it lies over SHOW_TURN_TICKS ticks, not in one (the lead's B1066, 1).
+        for (const t of turned) beginShowTurn(t);
       }
       break;
     case "pot_pushed": {
@@ -160,6 +174,13 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
       if (keys && keys.heldBy === null && !pastTheLine(things, "You").keys) toPot(things, keys, tick, clock);
       break;
     }
+    case "move_refused":
+      // The roll or the keys he put past his line and the game did not take (B1370, 1) go home by the slide
+      // (letgo.ts). Too few stacks for the move is not that: they stay there and it is still his turn.
+      // Keys that are the middle's (staked and taken, or lost) are not his to take home.
+      if (e.tried === "stake_keys" && view?.player.hasKeys !== false) sendRefusedHome(things, "keys");
+      if (e.tried === "push_stacks" && e.reason !== "too_few") sendRefusedHome(things, "roll");
+      break;
     default:
       break;
   }
@@ -224,7 +245,7 @@ const syncSalFan = (world: World, tick: number) => {
   if (!sal) return;
   const things = world.things;
   if (salLaysCardsDown(sal, tick)) {
-    if (cardsAt(things, "fan", "Sal").length > 0) layFanOnItsWay(things, "Sal", false);
+    if (cardsAt(things, "fan", "Sal").length > 0) layFanOnItsWay(things, "Sal", false, tick);
     return;
   }
   if (sal.cards === "held") {
@@ -236,12 +257,24 @@ const syncSalFan = (world: World, tick: number) => {
 };
 
 const handPoint = (world: World, side: HandSide): Vec3 => gripPointOf(world.hands[side].wrist);
+/**
+ * The place a hand names for the thing `id` it lets go on the tick `tick` (the hands' system writes
+ * `world.hands.more[side].sentTo = { id, at: [x, z], tick }` on that tick only; B1909, 5), read as plain
+ * data; null when it names none for this thing on this tick.
+ */
+const sentPlaceOf = (more: unknown, id: string, tick: number): [number, number] | null => {
+  const sent = (more as { sentTo?: unknown } | null | undefined)?.sentTo as { id?: unknown; at?: unknown; tick?: unknown } | null | undefined;
+  if (!sent || typeof sent !== "object" || sent.id !== id || sent.tick !== tick) return null;
+  const at: unknown = sent.at;
+  if (!Array.isArray(at) || at.length < 2 || typeof at[0] !== "number" || typeof at[1] !== "number" || !Number.isFinite(at[0]) || !Number.isFinite(at[1])) return null;
+  return [at[0], at[1]];
+};
 
 export const system: System = {
   name: "things",
   slot: "things",
 
-  init(world: World) {
+  init(world: World, ctx: Ctx) {
     world.things.list = [];
     world.things.made = {};
     world.things.happened = [];
@@ -250,6 +283,8 @@ export const system: System = {
     // A new night: no hand's steps of the night before are kept (handsteps.ts; the lead's B844, 1).
     forgetSteps();
     for (const side of HAND_SIDES) world.things.handWas[side] = { p: safeVec3(handPoint(world, side)), holds: null };
+    // The free-place call's first cost is paid here, outside any tick, once in a process (warm.ts, warmFreePlace; B1768, 2).
+    warmFreePlace(world.things, ctx.clock);
   },
 
   step(world: World, _inputs: Inputs, tick: number, ctx: Ctx) {
@@ -265,6 +300,8 @@ export const system: System = {
     // The shop's serve of the tick before (the shop steps after the things too): a bought thing is made
     // when it begins to slide, and what the shop sent away is taken away (bought.ts; ruling B357).
     stepBought(world, safeTick, clock);
+    // The thing the shop named for Sal to take off the table by hand (takeoff.ts; B930, 2): his from the touch, before the hands of this tick.
+    stepTakenOff(things, world.shop?.takeOff, safeTick);
     // Whose hand moves what began its way on this tick, and what his action was (B528): handsteps.ts.
     stampMen(things.list, world.men, safeTick, clock.tickHz, clock.tickHz / clock.puppetStepHz);
 
@@ -289,7 +326,13 @@ export const system: System = {
       const v = clampVelocity(thrown.v, SIM.maxSpeed);
       const w = thrown.record.length > 0 ? sanitizeSpin(rawW) : ([0, 0, 0] as Vec3);
       if (was.holds !== hand.holds) {
-        if (was.holds !== null) release(things, was.holds, v, w);
+        if (was.holds !== null) {
+          // A hand that names the place of what it lets go on this tick (src/hands: more[side].sentTo; the lead's
+          // B1908 (2) and B1909 (5), (7)): the thing is brought there. With no place named, or none that can be
+          // taken, it is let go with the hand's motion as ever.
+          const sent = sentPlaceOf(more, was.holds, safeTick);
+          if (!sent || !releaseTo(things, was.holds, sent)) release(things, was.holds, v, w);
+        }
         if (hand.holds !== null) hold(things, hand.holds, side, grip);
       }
       if (hand.holds !== null) carry(things, hand.holds, side, grip);
@@ -306,6 +349,7 @@ export const system: System = {
 
     // 3 and 4. Paths, then the free things.
     stepPaths(things, safeTick);
+    stepGoWays(things);
     // A man's body steps on the ticks that are whole puppet steps from his action's start (src/scenes/men/drawn.ts).
     // This step makes the state of `safeTick + 1`, which is the tick it is drawn at.
     const perStep = clock.tickHz / clock.puppetStepHz;
@@ -318,6 +362,8 @@ export const system: System = {
       perStep,
     );
     stepFreeThings(things, clock, safeTick);
+    // What the player let go and has come to lie where it may not stay goes on to its home (letgo.ts; B1295, 3).
+    stepLetGoRest(things, homeOf);
 
     // 5. Liquids and strays.
     stepLiquids(things);
@@ -338,4 +384,5 @@ let drawer: ((world: Readonly<World>, frame: FrameInfo) => void) | null = null;
 export const setDrawer = (fn: typeof drawer) => {
   drawer = fn;
 };
-export { FAN_ID, potOf, stacksWorth };
+export { FAN_ID, fanRowOutline, freePlaceNear, potOf, stacksWorth };
+export { LAY_CLEAR_M } from "./letgo";

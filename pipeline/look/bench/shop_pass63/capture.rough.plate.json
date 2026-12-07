@@ -1,0 +1,206 @@
+{
+  "commit": "29e8d16317d829a1d24b71ac85dee2a1d31528fc",
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "shots": [
+    {
+      "name": "card.plate.ordered.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "detail",
+        "category": "Buy it again",
+        "selected": "lighter",
+        "hovered": null,
+        "focus": null,
+        "dollars": 190
+      },
+      "waiting": 1,
+      "bought": 0
+    },
+    {
+      "name": "card.plate.ordered-x2.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "detail",
+        "category": "Buy it again",
+        "selected": "lighter",
+        "hovered": null,
+        "focus": null,
+        "dollars": 180
+      },
+      "waiting": 2,
+      "bought": 0
+    },
+    {
+      "name": "card.plate.owned.grid.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "grid",
+        "category": "Buy it again",
+        "selected": null,
+        "hovered": null,
+        "focus": null,
+        "dollars": 190
+      },
+      "waiting": 0,
+      "bought": 1
+    },
+    {
+      "name": "card.plate.owned.tile.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "detail",
+        "category": "Buy it again",
+        "selected": "lighter",
+        "hovered": null,
+        "focus": null,
+        "dollars": 190
+      },
+      "waiting": 0,
+      "bought": 1
+    },
+    {
+      "name": "card.plate.owned-x2.grid.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "grid",
+        "category": "Buy it again",
+        "selected": null,
+        "hovered": null,
+        "focus": null,
+        "dollars": 180
+      },
+      "waiting": 0,
+      "bought": 2
+    },
+    {
+      "name": "card.plate.owned-x2.tile.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "detail",
+        "category": "Buy it again",
+        "selected": "lighter",
+        "hovered": null,
+        "focus": null,
+        "dollars": 180
+      },
+      "waiting": 0,
+      "bought": 2
+    },
+    {
+      "name": "card.plate.no-money.fixture.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "detail",
+        "category": "Buy it again",
+        "selected": "lighter",
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      },
+      "waiting": 0,
+      "bought": 0
+    },
+    {
+      "name": "card.plate.tables-full.fixture.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "detail",
+        "category": "Buy it again",
+        "selected": "lighter",
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      },
+      "waiting": 0,
+      "bought": 0
+    },
+    {
+      "name": "card.plate.short.grid.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "grid",
+        "category": "Buy it again",
+        "selected": null,
+        "hovered": null,
+        "focus": null,
+        "dollars": 10
+      },
+      "waiting": 0,
+      "bought": 0,
+      "shortOf": "whiskey_bottle",
+      "boughtFirst": [
+        "boombox",
+        "camera",
+        "extinguisher",
+        "bottle_rocket",
+        "clippers"
+      ]
+    },
+    {
+      "name": "card.plate.short.tile.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "detail",
+        "category": "Buy it again",
+        "selected": "whiskey_bottle",
+        "hovered": null,
+        "focus": null,
+        "dollars": 10
+      },
+      "waiting": 0,
+      "bought": 0,
+      "shortOf": "whiskey_bottle",
+      "boughtFirst": [
+        "boombox",
+        "camera",
+        "extinguisher",
+        "bottle_rocket",
+        "clippers"
+      ]
+    }
+  ],
+  "captionsUp": [],
+  "errors": [],
+  "quietStretches": [
+    [
+      589,
+      590
+    ],
+    [
+      729,
+      1091
+    ],
+    [
+      1228,
+      2130
+    ]
+  ],
+  "waitedTicks": 459,
+  "files": [
+    "card.plate.ordered.read.rough.png",
+    "card.plate.ordered-x2.read.rough.png",
+    "card.plate.owned.grid.read.rough.png",
+    "card.plate.owned.tile.read.rough.png",
+    "card.plate.owned-x2.grid.read.rough.png",
+    "card.plate.owned-x2.tile.read.rough.png",
+    "card.plate.no-money.fixture.read.rough.png",
+    "card.plate.tables-full.fixture.read.rough.png",
+    "card.plate.short.grid.read.rough.png",
+    "card.plate.short.tile.read.rough.png"
+  ],
+  "faces": {
+    "typewriter": true,
+    "pen": true,
+    "set": [
+      "\"Shop Typewriter\" bold normal loaded",
+      "\"Shop Pen\" bold italic loaded"
+    ]
+  }
+}

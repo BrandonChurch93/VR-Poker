@@ -7,6 +7,7 @@ import {
   LINE, PLACES, REACH_LINE, REST_CLEAR_M, SEATS, SEAT_NAMES, TABLE, cardsAt, edgeOf, footprintOf, gapBetween, insideReach, isPastTheLine, kindOf,
   lineFromPlayersEdgeM, potOf, reachPastPlayersEdgeM, setPictureT, setTable, shapeAt, moneyOf, undersideOf, supportOf, type Flat, type Place,
 } from "../src/scenes/table";
+import { yawOf } from "../src/scenes/table/kinds";
 
 const seat = config.seat;
 const tol = seat.layoutToleranceM;
@@ -155,6 +156,52 @@ describe("picture T: the framing checks", () => {
       expect(wrongWith(outline, things, card), id).toEqual([]);
     }
   });
+  it("keeps the ranking card at (0, 0.161) turned 90 degrees, 5.0 mm or more from every thing at rest (B1235 1; B1899 2)", () => {
+    // The lead's B1235 (1), Dec 5, 2026: the place stays and does not go across the gold line; the bar for
+    // it is no overlap with any thing of picture T at rest and 5.0 mm or more to each.
+    // The lead's B1897 (1, 2) and B1899 (2), Dec 6, 2026: "The B1235 (1) bar on the ranking card's middle stands
+    // ... the ranking card's middle to z 0.161, the house card to (0.000, z)"; "Lay the ranking card's middle at
+    // z 0.161 and the house card at (0.000, 0.281), the ashtray after it ... The 5.0 mm bar and the gold line's
+    // bar both hold there." The ashtray (B1897, 3: "its least move that keeps 5.0 mm
+    // from every thing"; B1931, 2: "The ashtray's place is (-0.163, 0.184), 13.60 mm from where it lay") lies at
+    // (-0.163, 0.184). MEASURED there: 5.68 mm from the player's roll, 6.71 mm from the house card, 19.95 mm from
+    // the ranking card. The least move on a 1 mm grid that keeps 5.0 mm is 11.40 mm, to (-0.159, 0.181); MEASURED
+    // with the ashtray there three rows that are not of this file fail (tests/table.serve.promises: the darts
+    // lose their place (-0.18, 0.04) and go by the floor, 2 rows; tests/table.cardstop: the house card pushed
+    // left goes 0.958 mm against more than 1 mm). With it at (-0.162, 0.184), 12.65 mm, tests/table.rankingput's
+    // own row for the ashtray fails at 1.5 m/s by 0.9 mm; of the 99 places of the grid within 18 mm that keep
+    // 5.0 mm, 41 fail that row. Before: the ranking card at (0, 0.170), the house card at (0.010, 0.29), the
+    // ashtray at (-0.150, 0.188). MEASURED then: the house card 5.0 mm, a die 6.0, a stack of Sal's 6.9.
+    // The lead's B2219 and B2240, Dec 7, 2026: with the ashtray at (-0.163, 0.184) two rows of tests/room.views
+    // failed (the ashtray 165.56 px from where V3 draws it against its stated 140, V3's fit at yaw -69.15 against
+    // -68.9; from V1's pixel 545.07 px against a stated 570 held to 15 px). "The approved pictures are the bar ...
+    // If one of the three places needs the room the ashtray stands in ... move that place and not the ashtray."
+    // The ashtray's places where the room's rows hold are a band 3 to 7 mm wide (125 places of a 1 mm grid);
+    // the house card at (0.000, 0.281) lay 1.45 mm or less from every one of them. So the ashtray lies at
+    // (-0.152, 0.182), 6.3 mm from T's (-0.150, 0.188), and the house card at (0.005, 0.286), 7.07 mm from
+    // where it lay. MEASURED there: the ashtray 5.61 mm from the house card, 8.95 mm from the ranking card;
+    // the house card 10.0 mm from the ranking card. With x held at 0.000 the house card must lie at z 0.293 and
+    // tests/table.letgo's row of the house card with its home taken fails (0.256 m from its home against 0.25).
+    // MEASURED here: a die 6.0 mm, a stack of Sal's 6.9, the ashtray 8.9.
+    const things = pictureT();
+    const card = things.list.find((t) => t.id === "ranking_card")!;
+    expect([card.p[0], card.p[2]]).toEqual([0, 0.161]);
+    const house = things.list.find((t) => t.id === "house_card")!;
+    expect([house.p[0], house.p[2]], "the house card's place").toEqual([0.005, 0.286]);
+    const ashtray = things.list.find((t) => t.id === "ashtray")!;
+    expect([ashtray.p[0], ashtray.p[2]], "the ashtray's place").toEqual([-0.152, 0.182]);
+    const ashtrayGaps = things.list.filter((o) => o !== ashtray && o.where === "table").map((o) => gapBetween(footprintOf(ashtray), footprintOf(o)) * 1000);
+    expect(Math.min(...ashtrayGaps), "the ashtray 5.0 mm or more from every thing").toBeGreaterThanOrEqual(5 - 1e-6);
+    expect((yawOf(card.q) * 180) / Math.PI).toBeCloseTo(90, 9);
+    expect(card.p[2], "its middle on the player's side of the gold line").toBeGreaterThan(LINE.radius);
+    const outline = footprintOf(card);
+    const gaps = things.list
+      .filter((o) => o !== card && o.where === "table")
+      .map((o) => ({ id: o.id, mm: gapBetween(outline, footprintOf(o)) * 1000 }))
+      .sort((a, b) => a.mm - b.mm);
+    for (const g of gaps) expect(g.mm, `the ranking card and ${g.id}`).toBeGreaterThanOrEqual(5 - 1e-6);
+    expect(gaps.slice(0, 3).map((g) => `${g.id} ${g.mm.toFixed(1)}`)).toEqual(["dice.0 6.0", "stack.Sal.14 6.9", "ashtray 8.9"]);
+  });
   it("measures a laid card as it lies: cases that must fail, and the one the old arithmetic passed wrongly", () => {
     const things = pictureT();
     const ranking = things.list.find((t) => t.id === "ranking_card")!;
@@ -163,16 +210,18 @@ describe("picture T: the framing checks", () => {
     const box = { ...kindOf("ranking_card"), size: [0.105, 0.0008, 0.1454] as [number, number, number] };
     const laid = (x: number, z: number, yawDeg: number): Outline => shapeAt(box, x, z, (yawDeg * Math.PI) / 180);
     const turned = 90;
-    // At [0, 0.17], lying sideways: clear of everything, 5.0 mm from the house card.
-    expect(wrongWith(laid(0, 0.17, turned), things, ranking)).toEqual([]);
-    expect(leastGap(laid(0, 0.17, turned), things, ranking)).toBeCloseTo(0.005, 4);
-    // 1. The card 6 mm nearer the house card: it lies on it. Must fail.
-    expect(wrongWith(laid(0, 0.176, turned), things, ranking)).toEqual(["covers house_card"]);
+    // At [0, 0.161] (B1899, 2), lying sideways: clear of everything, 6.0 mm from a die and 10.0 mm from the
+    // house card (the house card lay 5.0 mm from it until B2219 took it 5 mm on toward the player; the cases
+    // below are laid 5 mm on with it, so each is as near the house card as it was).
+    expect(wrongWith(laid(0, 0.161, turned), things, ranking)).toEqual([]);
+    expect(leastGap(laid(0, 0.161, turned), things, ranking)).toBeCloseTo(0.006, 4);
+    // 1. The card 11 mm nearer the house card: it lies on it. Must fail.
+    expect(wrongWith(laid(0, 0.172, turned), things, ranking)).toEqual(["covers house_card"]);
     // 2. The card at the same place, not turned: its long side runs into the house card. Must fail.
-    expect(wrongWith(laid(0, 0.17, 0), things, ranking)).toContain("covers house_card");
+    expect(wrongWith(laid(0, 0.161, 0), things, ranking)).toContain("covers house_card");
     // The gap is REST_CLEAR_M, not "more than nothing": 2.5 mm from the house card fails, 3.5 mm passes.
-    expect(wrongWith(laid(0, 0.1725, turned), things, ranking)).toEqual(["too near house_card"]);
-    expect(wrongWith(laid(0, 0.1715, turned), things, ranking)).toEqual([]);
+    expect(wrongWith(laid(0, 0.1685, turned), things, ranking)).toEqual(["too near house_card"]);
+    expect(wrongWith(laid(0, 0.1675, turned), things, ranking)).toEqual([]);
     // A corner past the felt's edge fails.
     expect(wrongWith(laid(0, TABLE.feltRadius - 0.04, turned), things, ranking)).toContain("a corner off the felt");
     // 3. A card turned 90 degrees beside the ashtray. The old arithmetic, kept here to show what it got wrong,

@@ -1,0 +1,57 @@
+{
+  "id": "b1644_sal_film_furrows_3x",
+  "ruling": "B1644 (7)",
+  "tier": "film",
+  "pose": "D2.10 tick 18 at 3x from seat",
+  "head_commits": {
+    "sal": "4f4646b9a (Merge 24 / Sal c985bde8)",
+    "brandon_raw": "sal_head_tripo_d1bfb1bd.glb (sha256 cafbfc00ba20383432a8a6bca0604a43e3e80ce02b9b2fd04f66cddc301989cc)"
+  },
+  "brow_roi_stats": {
+    "1. As it stands": {
+      "meanL": 133.92,
+      "stdL": 45.1,
+      "meanAbsGx_horizGrad": 3.732,
+      "p95AbsGx": 14.59,
+      "meanAbsGy_vertGrad": 5.448,
+      "meanDiffVsAsStands": 0.0,
+      "maxDiffVsAsStands": 0.0
+    },
+    "2. Lamp shadow off": {
+      "meanL": 134.62,
+      "stdL": 45.44,
+      "meanAbsGx_horizGrad": 3.757,
+      "p95AbsGx": 15.0,
+      "meanAbsGy_vertGrad": 5.503,
+      "meanDiffVsAsStands": 0.7,
+      "maxDiffVsAsStands": 27.3
+    },
+    "3. Normal map flat": {
+      "meanL": 134.85,
+      "stdL": 44.99,
+      "meanAbsGx_horizGrad": 2.926,
+      "p95AbsGx": 11.42,
+      "meanAbsGy_vertGrad": 4.753,
+      "meanDiffVsAsStands": 3.89,
+      "maxDiffVsAsStands": 65.22
+    },
+    "4. Both off": {
+      "meanL": 135.6,
+      "stdL": 45.33,
+      "meanAbsGx_horizGrad": 2.934,
+      "p95AbsGx": 11.59,
+      "meanAbsGy_vertGrad": 4.781,
+      "meanDiffVsAsStands": 4.38,
+      "maxDiffVsAsStands": 65.22
+    },
+    "5. Brandon file untouched": {
+      "meanL": 100.5,
+      "stdL": 65.36,
+      "meanAbsGx_horizGrad": 6.552,
+      "p95AbsGx": 30.98,
+      "meanAbsGy_vertGrad": 9.963,
+      "meanDiffVsAsStands": 57.34,
+      "maxDiffVsAsStands": 162.18
+    }
+  }
+}

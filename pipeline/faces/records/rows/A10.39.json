@@ -64,14 +64,14 @@
    "closed": true,
    "teeth": false,
    "start": 1.248,
-   "end": 1.422
+   "end": 1.327
   },
   {
    "word": 1,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 1.422,
+   "start": 1.327,
    "end": 1.534
   },
   {
@@ -94,7 +94,15 @@
  "closures": 1,
  "lipToTeeth": 0,
  "pastTop": 0,
- "wordless": [],
+ "wordless": [
+  {
+   "sound": "sound",
+   "size": 0.297,
+   "from": 2,
+   "to": 52,
+   "pulses": 1
+  }
+ ],
  "leanedOn": [
   "Well"
  ],

@@ -285,6 +285,22 @@ def tileable_noise_2d(res, cells, seed):
     return (c00 * (1.0 - su) + c10 * su) * (1.0 - sv) + (c01 * (1.0 - su) + c11 * su) * sv
 
 
+def tileable_noise_uv(res, cells_u, cells_v, seed):
+    """tileable_noise_2d with its own count of cells each way: `cells_u` across the sheet, `cells_v` up it."""
+    rng = np.random.default_rng(seed)
+    grid = rng.random((cells_v, cells_u), dtype=np.float64)
+    uu, vv = np.meshgrid(np.linspace(0.0, cells_u, res, endpoint=False), np.linspace(0.0, cells_v, res, endpoint=False))
+    i0 = np.floor(uu).astype(np.int64) % cells_u
+    j0 = np.floor(vv).astype(np.int64) % cells_v
+    i1 = (i0 + 1) % cells_u
+    j1 = (j0 + 1) % cells_v
+    fu = uu - np.floor(uu)
+    fv = vv - np.floor(vv)
+    su = fu * fu * (3.0 - 2.0 * fu)
+    sv = fv * fv * (3.0 - 2.0 * fv)
+    return (grid[j0, i0] * (1.0 - su) + grid[j0, i1] * su) * (1.0 - sv) + (grid[j1, i0] * (1.0 - su) + grid[j1, i1] * su) * sv
+
+
 def height_to_normal_png(height, strength, out_path):
     """Convert 2D height field [0..1] to tangent-space normal map PNG (Non-Color)."""
     h = np.asarray(height, dtype=np.float64)
@@ -301,6 +317,20 @@ def height_to_normal_png(height, strength, out_path):
 # ---------------------------------------------------------------------------
 # Procedural PBR Textures (computed in linear light, explicit sRGB conversion)
 # ---------------------------------------------------------------------------
+# The sleeve's broad light and dark: how far a patch moves the weft's floats' paleness and the pale thread's width.
+BROAD_FLOATS = 0.16
+BROAD_FLOATS_LESS = 0.03
+BROAD_THREAD = 0.035
+# The pale thread across one rib of the twill, by level: where in the rib's phase it starts, how much of the phase its
+# edge takes to come up, and how far it goes toward the weft's colour. The film's page draws each pixel from 16
+# samples, which average a thread about 4 px across: from the seat with the lens at 0 the film sheet read 0.311
+# (left sleeve) and 0.252 (right) where the approved pictures read 0.330 to 0.378 and the rough sheet, one sample,
+# 0.39 to 0.41. So the film's thread is narrower, harder at its edge and paler: the sheet's own fine weave goes from
+# 0.346 to 0.377 (the bar is 0.33 to 0.38), its mean light stays within 0.6 of where it stood, and the harder edge
+# makes the PNG 57 kB smaller. The rough sheet keeps the numbers it had.
+PALE_THREAD = {"film": (0.64, 0.10, 0.80), "rough": (0.56, 0.14, 0.66)}
+
+
 def generate_textures(level):
     res = 1024 if level == "film" else 512
     dial_res = 512 if level == "film" else 256
@@ -395,9 +425,14 @@ def generate_textures(level):
     # 2. Mid-Blue Denim Cuff & Sleeve PBR maps (H3/H4/H5: crisp diagonal 3x1 twill weave
     #    readable on BOTH film and rough, frayed pale cotton edge wear, TWO THIN rows of
     #    thin orange-brown thread — NEVER wide pink bands!)
-    denim_warp = hex_to_linear_rgb("#203e68")   # rich mid-blue indigo warp
-    denim_weft = hex_to_linear_rgb("#88a5c8")   # crisp pale cotton weft for unmistakable twill
-    denim_fade = hex_to_linear_rgb("#4c6e98")   # natural worn indigo fade
+    #    The weave's strength (ruling B2060, 7): on H3, H4 and H5 the sleeve's fine part reads 0.330 to 0.378 of its
+    #    smooth part (pipeline/look/bench/hands_tools/weave_measure.py); these sheets read 0.149 with the even ribs of
+    #    #203e68 and #88a5c8. The warp is darker and the weft paler, the weft lies in floats of its own paleness, and
+    #    the smooth part's median stays where it stood (86.6), so the sleeve is no lighter for it.
+    #    tests/hands.denim-weave.test.ts holds both numbers.
+    denim_warp = hex_to_linear_rgb("#0d284d")   # dark indigo warp
+    denim_weft = hex_to_linear_rgb("#a4ccff")   # pale cotton weft
+    denim_fade = hex_to_linear_rgb("#31629b")   # worn indigo
     fray_col   = hex_to_linear_rgb("#9fb5cf")   # subtle pale frayed cotton edge
 
     u_grid = np.linspace(0.0, 1.0, res, endpoint=False)
@@ -421,7 +456,30 @@ def generate_textures(level):
     wear = np.clip(0.32 * dn1 + 0.20 * dn2 + 0.12 * warp_slub, 0.0, 1.0)
 
     # Base woven denim color: crisp indigo warp + pale cotton twill flecks
-    weft_mix = np.clip(0.06 + 0.24 * twill_rib + 0.07 * wear, 0.0, 0.42)[..., None]
+    # The weft shows in floats: each stretch of a rib has its own paleness, none of it quite dark (the floor of 0.20).
+    # The colour's rib starts later in the phase than the height's (0.56 against 0.50): a narrower, paler thread.
+    # The height, the normal and the roughness keep the rib they had.
+    fleck_n = tileable_noise_2d(res, 200, SEED + 105)
+    # (three steps of paleness, not a ramp: the sheet's PNG is 1.10 MB with them and 1.29 MB without, and the left
+    # film file must stay under 10 MB)
+    # The sleeve's broad light and dark (ruling B2256, 5): on H3, H4 and H5 the sleeve's coarse part (weave_measure.py:
+    # the luma between a blur of 0.03 of the sleeve's width and one four times as wide) reads 0.064 to 0.087 of its
+    # smooth part; from the eyes at rest these sheets read 0.027 to 0.055. `broad` is a field of soft patches about a
+    # tenth of the sheet across and twice as long up the arm, above the cuff's band only. Where it stands high more of
+    # the weft's floats are pale and the pale thread is wider; where it stands low, fewer and narrower. No colour is
+    # multiplied: a float keeps one of its three steps and the thread's width moves by whole steps of the weave's own
+    # phase (1/256 of a rib), so the sheet's PNG stays the size it was (the left film file has 25 kB to spare under
+    # 10 MB; the same patches multiplied into the colour cost 465 kB). tests/hands.denim-weave.test.ts holds the number.
+    broad = 0.7 * tileable_noise_uv(res, 18, 10, SEED + 107) + 0.3 * tileable_noise_uv(res, 9, 5, SEED + 108)
+    broad = (broad - broad.mean()) / broad.std()
+    above_band = np.clip((vv - 0.20) / 0.06, 0.0, 1.0)
+    broad = broad * (above_band * above_band * (3.0 - 2.0 * above_band))
+    # (BROAD_FLOATS_LESS keeps the sheet's mean where it stood: the three steps do not take the patches evenly)
+    fleck = 0.20 + 0.80 * np.round(np.clip((fleck_n + BROAD_FLOATS * broad - BROAD_FLOATS_LESS - 0.20) / 0.50, 0.0, 1.0) * 2.0) / 2.0
+    rib_wider = np.round(BROAD_THREAD * broad * 256.0) / 256.0
+    thread_from, thread_edge, thread_pale = PALE_THREAD["film" if level == "film" else "rough"]
+    rib_colour = np.clip((phase - thread_from + rib_wider) / thread_edge, 0.0, 1.0) * np.clip((0.98 - phase) / 0.10, 0.0, 1.0)
+    weft_mix = np.clip(0.02 + thread_pale * rib_colour * fleck + 0.07 * wear, 0.0, 0.90)[..., None]
     denim_lin = denim_warp[None, None, :] * (1.0 - weft_mix) + denim_weft[None, None, :] * weft_mix
 
     # Natural indigo fading along sleeve creases & cuff fold ridges
@@ -429,7 +487,10 @@ def generate_textures(level):
         np.exp(-((vv - 0.012) / 0.010) ** 2) * 0.28
         + np.exp(-((vv - 0.186) / 0.011) ** 2) * 0.36
     )
-    fade_mix = np.clip(0.15 * wear + cuff_edge_fade, 0.0, 0.44)[..., None]
+    # Worn patches a third of the sheet across, as the sleeves of H3 and H4 carry
+    patch_n = tileable_noise_2d(res, 3, SEED + 106)
+    worn = np.clip((patch_n - 0.42) / 0.40, 0.0, 1.0)
+    fade_mix = np.clip(0.15 * wear + 0.30 * worn + cuff_edge_fade, 0.0, 0.60)[..., None]
     denim_lin = denim_lin * (1.0 - fade_mix) + denim_fade[None, None, :] * fade_mix
 
     # Subtle patchy frayed cotton edge right at wrist lip (v ~ 0.008) & cuff seam ridge (v ~ 0.189)
@@ -480,7 +541,14 @@ def generate_textures(level):
     paths["denim_rough"] = os.path.join(TEX_DIR, "denim_rough.png")
     save_png((denim_rough * 255.0).astype(np.uint8), paths["denim_rough"])
 
-    h_denim = np.clip(0.52 * weave_h + 0.14 * dn2 - 0.36 * groove_all + 0.38 * stitch_mask - 0.12 * stitch_trough, 0.0, 1.0)
+    # The fine ripple that stood here (0.14 * dn2, a noise of 28 cells) is out: from the seat it moved no pixel of the
+    # sleeves by more than 4 of 255 (MEASURED Dec 7, 2026, film, both sleeves; two blind readers took the two stills
+    # for one picture), and it broke the weave's repeat, which is what the PNG packs: denim_normal was 1,839,477
+    # bytes with it and is 1,004,581 without, 834,896 bytes of the left film file's 10,000,000.
+    # On the rough tier the stills with and without it differ by up to 11 of 255 from the eyes (224 px over 4), and two
+    # blind readers could not part them at 1x or at 2x (sheet k36, ruling B2417): rough_sheet_normal was 923,025 bytes
+    # with it and is 602,835 without. tests/hands.denim-weave.test.ts holds both pictures' bytes.
+    h_denim = np.clip(0.52 * weave_h - 0.36 * groove_all + 0.38 * stitch_mask - 0.12 * stitch_trough, 0.0, 1.0)
     paths["denim_normal"] = os.path.join(TEX_DIR, "denim_normal.png")
     height_to_normal_png(h_denim, strength=3.4, out_path=paths["denim_normal"])
 
@@ -1589,6 +1657,18 @@ SEAM_CLOSE_U = 0.08
 # tests/hands.sleeve-end.test.ts reads it off the built files), and the size its folds keep past its first part.
 SLEEVE_FAR_END_M = 0.52
 SLEEVE_FAR_FOLD = 1.0
+# How far the cuff's hem stands proud of the sleeve under it, metres, and over how much of the sleeve from the hem
+# its gathers and wrinkles come in (tests/hands.cuff-hem.test.ts reads the step off the built files).
+HEM_STEP_M = 0.0016
+SLEEVE_GATHER_IN_M = 0.020
+# Where the cuff's placket and its brass button lie round the wrist: turned this many of the rough tier's 28 strips
+# from the thumb's side onto the back of the wrist (9 strips: the placket's line 6.3 degrees short of the back's
+# middle by the cloth's own count round, the button's middle 9.2 degrees short of it as the eye measures round the
+# arm; 12 strips, 43.2 degrees past it, stood the right button edge on at the sleeve's outline from the seat), and
+# how far behind the cuff's edge at the hand the button's middle is, metres (tests/hands.cuff-button.test.ts reads
+# the button's place off the built files).
+PLACKET_TURN_STRIPS = 9
+BUTTON_BEHIND_HEM_M = 0.024
 
 
 def _smooth01(x):
@@ -1639,11 +1719,16 @@ def build_denim_cuff(side, level):
         v_uv = 0.016 + u * 0.170
         profile.append((dy, rx, rz, v_uv, "cuff"))
 
-    # 4. Soft turned lower cuff edge overhanging the sleeve seam (real rolled denim lip + tuck!)
-    profile.append((-cuff_len - 0.0018, 0.0456, 0.0320, 0.188, "seam"))
-    profile.append((-cuff_len - 0.0038, 0.0442, 0.0306, 0.192, "seam"))
-    profile.append((-cuff_len - 0.0045, 0.0394, 0.0264, 0.196, "seam"))
-    profile.append((-cuff_len - 0.0075, 0.0408, 0.0280, 0.204, "sleeve"))
+    # 4. The cuff's turned hem over the sleeve. The hem stands HEM_STEP_M proud of the sleeve under it: two layers of
+    # denim, as on H3 and H5, where the dark line under the hem is 0.008 to 0.027 of the sleeve's width (seam_measure.py
+    # on /tmp copies). It was a step of 6.2 mm (45.6 mm down to a tuck at 39.4 mm) whose face is turned to the player's
+    # eyes: from his seat it read as a dark band 0.044 to 0.074 of the sleeve's width (tests/hands.cuff-hem.test.ts).
+    hem_rx, hem_rz = 0.0456, 0.0320
+    under_rx, under_rz = hem_rx - HEM_STEP_M, hem_rz - HEM_STEP_M
+    profile.append((-cuff_len - 0.0018, hem_rx, hem_rz, 0.188, "seam"))
+    profile.append((-cuff_len - 0.0038, hem_rx - 0.0006, hem_rz - 0.0006, 0.192, "seam"))
+    profile.append((-cuff_len - 0.0045, under_rx, under_rz, 0.196, "seam"))
+    profile.append((-cuff_len - 0.0075, under_rx, under_rz, 0.204, "sleeve"))
 
     # 5. Main forearm sleeve with rich sculpted gathers & diagonal denim wrinkles (matching H3!)
     y_seam_abs = abs(y_start_base - cuff_len - 0.0075)
@@ -1651,8 +1736,9 @@ def build_denim_cuff(side, level):
     for k in range(1, rings_sleeve + 1):
         u = k / float(rings_sleeve)
         dy = -cuff_len - 0.0075 - u * sleeve_span
-        rx = 0.0410 + 0.0150 * (u ** 0.85)
-        rz = 0.0282 + 0.0138 * (u ** 0.85)
+        # from the ring under the hem out to the same far end as before (56.0 by 42.0 mm)
+        rx = under_rx + (0.0560 - under_rx) * (u ** 0.85)
+        rz = under_rz + (0.0420 - under_rz) * (u ** 0.85)
         v_uv = 0.206 + u * 0.794
         profile.append((dy, rx, rz, v_uv, "sleeve"))
 
@@ -1673,9 +1759,19 @@ def build_denim_cuff(side, level):
         far_fold_of[len(profile)] = (1.0 + along, SLEEVE_FAR_FOLD if level == "film" else 0.0)
         profile.append((dy, 0.0560, 0.0420, v_uv, "sleeve"))
 
-    # Place u=0.50 placket & brass tack button on thumb-side front (angled 32 deg toward palm)
-    # so the brass cuff button sits clearly in view on Open Palm (H3 Pose 1) AND Rest (H5)!
-    th_placket = -math.radians(32.0) if t > 0 else (math.pi + math.radians(32.0))
+    # The placket (the sheet's u = 0.50) and the brass button lie on the back of the cuff, at its middle: H5 shows
+    # the right cuff's button on the top of the cuff from the seat.
+    # Before, they lay on the thumb's side, 32 degrees toward the palm, and from the eyes at rest the button was a
+    # sliver at the frame's lower edge (MEASURED Dec 6, 2026: 115 px of brass on the rough tier, 61 px on film,
+    # against 700 px in H5). The thumb's side is +x on the left hand (t > 0) and -x on the right.
+    #
+    # The cloth is turned round the arm by a whole number of its strips (PLACKET_TURN_STRIPS of the rough tier's 28,
+    # twice as many of the film tier's 56), so its points stand at the same angles round the arm as they stood: the
+    # page reads the cuff's lip by the angle (src/hands/clay-pose.ts, cuffLip, 24 places round the arm), and a turn
+    # by a part of a strip left a place at the back of the right arm with no point of the lip in it (MEASURED on a
+    # trial at 35 degrees: a blade of cloth drawn forward over the back of the right hand).
+    placket_turn = 2.0 * math.pi * PLACKET_TURN_STRIPS / 28.0
+    th_placket = (-math.radians(32.0) + placket_turn) if t > 0 else (math.pi + math.radians(32.0) - placket_turn)
 
     ring_verts = []
     for idx_r, (dy, rx, rz, v_uv, region) in enumerate(profile):
@@ -1706,6 +1802,12 @@ def build_denim_cuff(side, level):
                     rad_x += 0.0018 * dorsal_w
                 elif region == "inner":
                     rad_z += 0.0038 * dorsal_w
+                elif region == "sleeve":
+                    # the sleeve under the hem is lifted with it and comes down over SLEEVE_GATHER_IN_M, so the hem's
+                    # step is the same round the whole wrist (it stood 4.4 mm higher here, 10.5 mm in all)
+                    keep = 1.0 - _smooth01((-dy - cuff_len - 0.0075) / SLEEVE_GATHER_IN_M)
+                    rad_z += 0.0044 * dorsal_w * keep
+                    rad_x += 0.0018 * dorsal_w * keep
 
             # Real sculpted 3D geometry for the turned cuff band, soft edges, placket overlap & sleeve wrinkles
             fold = 0.0
@@ -1751,7 +1853,23 @@ def build_denim_cuff(side, level):
                     cross_f *= _smooth01(u_frac / SEAM_CLOSE_U) * _smooth01((1.0 - u_frac) / SEAM_CLOSE_U)
                     fold += (diag1 + diag2 + cross_f) * far[1]
                 else:
-                    fold += gather + diag1 + diag2 + cross_f
+                    # Under the hem the sleeve keeps the cuff's own soft shape (and the placket's lift), and its gathers
+                    # and wrinkles come in over SLEEVE_GATHER_IN_M up the arm. At their full size on the first ring
+                    # (up to 6 mm in and out) they opened the step under the hem to 10 mm in places and stood the
+                    # sleeve proud of the hem in others.
+                    g = _smooth01((-dy - cuff_len - 0.0075) / SLEEVE_GATHER_IN_M)
+                    dy_h = -cuff_len - 0.0045
+                    hem_fold = math.sin(th * 3.0 + dy_h * 28.0 + 0.6) * 0.0009 + math.cos(th * 5.0 - dy_h * 18.0) * 0.0005
+                    if 0.462 <= u_frac <= 0.548:
+                        if u_frac < 0.474:
+                            step = (u_frac - 0.462) / 0.012
+                            hem_fold += (step * step * (3.0 - 2.0 * step)) * 0.0028
+                        elif u_frac <= 0.532:
+                            hem_fold += 0.0028
+                        else:
+                            step = 1.0 - (u_frac - 0.532) / 0.016
+                            hem_fold += (step * step * (3.0 - 2.0 * step)) * 0.0028
+                    fold += (gather + diag1 + diag2 + cross_f) * g + hem_fold * (1.0 - g)
 
             x = cx * (rad_x + fold)
             z = cz * (rad_z + fold) - 0.002
@@ -1798,7 +1916,10 @@ def build_denim_cuff(side, level):
 
     # Antique Brass Tack Button seated on the raised outer-wrist cuff placket (H3 & H4)
     bm_btn = bmesh.new()
-    btn_r = 0.0060  # 12 mm denim jacket tack button
+    # 15 mm across. The approved pictures hold the button at 0.16 of the cuff's width (H4) and 0.215 and 0.225 of the
+    # wrist's (H4, H5): 14.2, 15.0 and 15.7 mm on this cuff (88.8 mm) and wrist (69.8 mm). It stood at 12 mm
+    # (tests/hands.cuff-button.test.ts, row 5).
+    btn_r = 0.0075
     btn_h = 0.0028
     btn_segs = 22 if level == "film" else 12
     # Main flanged disc
@@ -1816,7 +1937,7 @@ def build_denim_cuff(side, level):
     add_ellipsoid_bm(bm_btn, (0.0, 0.0, btn_h * 0.56), (btn_r * 0.30, btn_r * 0.30, 0.0008), u_segs=btn_segs, v_segs=6)
     cx_b, cz_b = math.cos(th_placket), math.sin(th_placket)
     rx_b, rz_b = 0.0468, 0.0332
-    btn_pos = Vector((cx_b * rx_b, y_start_base - 0.024, cz_b * rz_b - 0.002))
+    btn_pos = Vector((cx_b * rx_b, y_start_base - BUTTON_BEHIND_HEM_M, cz_b * rz_b - 0.002))
     btn_nrm = Vector((cx_b / rx_b, 0.0, cz_b / rz_b)).normalized()
     M_btn = Matrix.Translation(btn_pos) @ btn_nrm.to_track_quat("Z", "Y").to_matrix().to_4x4()
     bmesh.ops.transform(bm_btn, matrix=M_btn, verts=bm_btn.verts)

@@ -1,0 +1,97 @@
+{
+  "made": "Dec 6, 2026, 9:50 AM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "6f5c0fbab9dc4d94b716a483c1357749abe0030d",
+  "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+  "lookSha256": "11ace45b327208cc58807714791aa6689a37dc197a7281453e11a06727ce2789",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "the house card at 3x, from the seat, on a tick the shop keeps an order of the lighter that left for want of dollars",
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "preset": "night.later",
+  "seed": 18,
+  "autoplay": true,
+  "takeSha256": "33dcdbca61b460e7f60dfb7d64e78d0c4e944ec1cac0648a90a52c4429346027",
+  "takeTicks": 1500,
+  "script": "7 rows: the presses of Buy 30:boombox,60:camera,90:extinguisher,120:bottle_rocket,150:tonic,180:lighter and no round, and ONE press more, shop.tile:lighter on tick 1183: it opens that thing's page on the card and buys nothing",
+  "theShopsRowsAreTheNightsWithoutThatPress": true,
+  "item": "lighter",
+  "price": 10,
+  "leftForWantOfDollarsOnTick": 1181,
+  "dollarsOnThatTick": 0,
+  "shopOnThatTick": {
+    "orders": [],
+    "serve": null,
+    "full": [],
+    "short": [
+      {
+        "item": "lighter",
+        "tick": 1181
+      }
+    ],
+    "cardOpen": true,
+    "card": {
+      "view": "detail",
+      "category": "Buy it again",
+      "selected": "lighter",
+      "hovered": null,
+      "focus": null,
+      "dollars": 0
+    },
+    "bought": 5
+  },
+  "theShopKeepsItToTick": 1360,
+  "frame": 606,
+  "tick": 1212,
+  "ticksAfterItLeft": 31,
+  "dollarsOnTheDrawnTick": 0,
+  "shopOnTheDrawnTick": {
+    "orders": [],
+    "serve": null,
+    "full": [],
+    "short": [
+      {
+        "item": "lighter",
+        "tick": 1181
+      }
+    ],
+    "cardOpen": true,
+    "card": {
+      "view": "detail",
+      "category": "Buy it again",
+      "selected": "lighter",
+      "hovered": null,
+      "focus": null,
+      "dollars": 0
+    },
+    "bought": 5
+  },
+  "view": "free camera",
+  "times": 3,
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.8999999999999999
+    ],
+    "aim": [
+      0,
+      0.766,
+      0.24
+    ],
+    "fov": 26.27556255681157
+  },
+  "file": "nomoney_seed18_tick1212_3x_rough.jpg",
+  "pageErrors": []
+}

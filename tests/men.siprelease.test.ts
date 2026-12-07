@@ -1,0 +1,221 @@
+// THE HEAD'S STEP WHILE A SIP GIVES THE LOOK BACK (the lead's B2145 (3), B2163 (3), Dec 6, 2026): "the release is
+// spread so that the head's step there is under 0.24 rad, row first on that tick".
+//
+// The tick: seed 1987, tick 111,320, Vince's sip.1 on step 43. A look at the player begun inside the sip (tick
+// 111,288) is given back as the sip's share comes off (src/scenes/men/sip.ts, `sipShareAt`: 1.000, 0.926, 0.741,
+// 0.500, 0.259, 0.074, 0 over steps 39 to 45), on top of the clip's own turn of the head's mount home. MEASURED by
+// the holds' builder's probe: the head's step there is 0.1946 rad on agent/men-glass-holds-lookheld 3f1c8cd6, and
+// 0.2940 rad with the faces' 6.0 degree eye cap c43292ee laid on it (scratch a1941b8c; the faces' owner's own
+// reading too): the cap makes the head take 43.1 degrees of that look where 30.3 stood, and the share gives back
+// 0.241 of it in the one step.
+//
+// What it reads, so that it still reads the fault when a night moves and the tick with it: whole nights of seeds
+// 2, 1987 and 3 (the kept nights of tests/men.headturn), Vince and Donnie drawn by their own `drawAt` on every
+// drawn step (4 ticks), rough files, silent lengths, lines from the disk. A step is read when the share the sip
+// has taken off (`sipOff`) is smaller on it than on the drawn step before: the look is being given back. On each
+// such step the head's step is the angle between the mount's turn in the room on it and on the step before, as
+// tests/men.headturn reads it.
+//
+// The bar: Vince's head's step under 0.24 rad on every such step (the lead's number, said here and not tuned
+// toward). Donnie's is printed and does not fail: the ruling names Vince's step, and Donnie's has no number yet.
+// The tick 111,320 of seed 1987 is printed by name while that night still has a sip giving the look back there.
+//
+// THE MEND (the lead's B2182 (3), written on top of the men's c51ac0e8): Vince's own release in
+// src/scenes/men/sip.ts, SIP_RELEASE: the six steps after `back` each give back the same sixth of the look's turn
+// (0.167 where the common share's two middle steps give back 0.241 each). Its shape has a row of its own below.
+// MEASURED with the faces' cap c43292ee laid on (a scratch, never pushed): 9 of Vince's steps were not under
+// 0.24 rad with the common share (0.2940 at the named tick; 0.2669 and 0.2619 on steps 42 and 43 of four other
+// sips); with his own release 0, the named tick 0.2381 and no other step over 0.1923.
+import { readFileSync } from "node:fs";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { headOf } from "../src/faces/head";
+import { joinDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
+import { lookOffAt, lookOffsAt, SIP_EASE_MINUS, SIP_EASE_PLUS, releaseFallOf, SIP_EASE_STEPS, SIP_RELEASE, sipShareAt, type SipRow } from "../src/scenes/men/sip";
+import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
+import { joinVince, seatVince } from "../src/scenes/vince/built/man";
+
+const SEEDS = [2, 1987, 3] as const;
+type Man = "Vince" | "Donnie";
+const MEN: readonly Man[] = ["Vince", "Donnie"];
+/** The bar for both men (Vince: B2145 (3); Donnie: B2284 (3)), radians of the head's turn in one drawn step while a sip gives the look back. */
+const UNDER_RAD = 0.24;
+/** The tick the ruling names. */
+const NAMED = { seed: 1987, tick: 111320 } as const;
+
+const k = config.clock.tickHz / config.clock.puppetStepHz;
+const file = (man: string, part: string): string => repoPath("public", "assets", "men", `${man}-${part}.rough.glb`);
+
+interface Shown { drawn: { name: string; step: number }; sipOff: number }
+interface Drawer { drawAt(world: World, tick: number): Shown; root: THREE.Object3D; body: { mount: THREE.Object3D } }
+const men = async (): Promise<Record<Man, Drawer>> => {
+  const held = new Map<string, unknown>();
+  const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
+  const vb = await parseGlb(file("vince", "body")), vh = await parseGlb(file("vince", "head"));
+  const vince = joinVince({ config, body: vb.scene, animations: vb.animations, tier: "rough", head: headOf("Vince", "rough", vh.scene), lines } as never);
+  seatVince(vince, config);
+  const db = await parseGlb(file("donnie", "body")), dh = await parseGlb(file("donnie", "head"));
+  const donnie = joinDonnie({ config, body: db.scene, animations: db.animations, head: headOf("Donnie", "rough", dh.scene), lines } as never);
+  seatDonnie(donnie, config);
+  return { Vince: vince as unknown as Drawer, Donnie: donnie as unknown as Drawer };
+};
+
+interface Read { steps: number; most: number; at: string; notUnder: string[]; named: string | null }
+const night = (seed: number, drawn: Record<Man, Drawer>): Record<Man, Read> => {
+  const played = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+  const q = new THREE.Quaternion();
+  const was = {} as Record<Man, { q: THREE.Quaternion; off: number } | null>;
+  const read = {} as Record<Man, Read>;
+  for (const m of MEN) { was[m] = null; read[m] = { steps: 0, most: 0, at: "none", notUnder: [], named: null }; }
+  for (;;) {
+    const w = played.engine.world as World;
+    if (w.game.over || w.tick >= 200000) break;
+    played.engine.step(1);
+    if (w.tick % k !== 0) continue;
+    for (const m of MEN) {
+      const man = drawn[m];
+      const shown = man.drawAt(w, w.tick);
+      man.root.updateMatrixWorld(true);
+      man.body.mount.getWorldQuaternion(q);
+      const before = was[m];
+      if (before === null) { was[m] = { q: q.clone(), off: shown.sipOff }; continue; }
+      const rad = before.q.angleTo(q);
+      const gaveBack = shown.sipOff < before.off;
+      const where = `seed ${seed} ${m} tick ${w.tick} (${shown.drawn.name} step ${shown.drawn.step}): the head's step ${rad.toFixed(4)} rad; the share taken off ${before.off.toFixed(3)} to ${shown.sipOff.toFixed(3)}`;
+      before.q.copy(q);
+      before.off = shown.sipOff;
+      if (!gaveBack) continue;
+      const r = read[m];
+      r.steps++;
+      if (rad > r.most) { r.most = rad; r.at = where; }
+      if (!(rad < UNDER_RAD)) r.notUnder.push(where);
+      if (seed === NAMED.seed && w.tick === NAMED.tick) r.named = where;
+    }
+  }
+  return read;
+};
+
+describe("the head's step while a sip gives the look back, over whole nights of seeds 2, 1987 and 3 (B2145 (3))", () => {
+  it("a drawn step is 4 ticks", () => {
+    expect(k).toBe(4);
+  });
+
+  it("Vince's own release is the six drawn steps after `back`, each giving back the same sixth; nothing up to `back` is changed", () => {
+    const row: SipRow = { grab: 12, back: 39, steps: 60, top: 25, lowers: 30 };
+    const own = SIP_RELEASE.Vince!;
+    expect(own.fall.length).toBe(SIP_EASE_STEPS);
+    expect(own.fall.reduce((a, b) => a + b, 0)).toBeCloseTo(1, 12);
+    for (let s = 0; s <= row.back; s++) expect(sipShareAt(row, s, own), `step ${s}`).toBe(sipShareAt(row, s));
+    for (let s = row.back + 1; s < row.steps; s++) {
+      const gaveBack = sipShareAt(row, s - 1, own) - sipShareAt(row, s, own);
+      expect(gaveBack, `step ${s}`).toBeCloseTo(s <= row.back + SIP_EASE_STEPS ? 1 / SIP_EASE_STEPS : 0, 12);
+    }
+    for (let s = row.back + SIP_EASE_STEPS; s < row.steps; s++) expect(sipShareAt(row, s, own)).toBe(0);
+    // The common share's largest step after `back`, for the two to be read side by side.
+    let common = 0;
+    for (let s = row.back + 1; s < row.steps; s++) common = Math.max(common, sipShareAt(row, s - 1) - sipShareAt(row, s));
+    console.log(`MEASURED the largest part of the look's turn given back in one drawn step: the common share ${common.toFixed(3)}, Vince's own ${(1 / SIP_EASE_STEPS).toFixed(3)}`);
+    expect(common).toBeGreaterThan(1 / SIP_EASE_STEPS);
+    // A clip with fewer steps after `back` than his release has: the common share.
+    const short: SipRow = { ...row, steps: row.back + 4 };
+    for (let s = 0; s < short.steps; s++) expect(sipShareAt(short, s, own)).toBe(sipShareAt(short, s));
+    // What the drawer takes: every share of his, the plus side's and the minus side's too, is his release after `back`.
+    const rows = new Map([["sip", row]]);
+    const plays = (step: number) => ({ as: "PLAYS", name: "sip", step }) as never;
+    for (let s = row.back; s < row.steps; s++) {
+      const share = sipShareAt(row, s, own);
+      expect(lookOffAt(rows, plays(s), own)).toBe(share);
+      expect(lookOffsAt(rows, plays(s), SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, own)).toEqual({ off: share, plus: share, minus: share });
+      expect(lookOffAt(rows, plays(s))).toBe(sipShareAt(row, s));
+    }
+  });
+
+  it("Donnie's own release: a tenth each on a sip's last two fast steps, a list of its own for the sip that ends a step sooner; no fall over the common share's largest; nothing up to `back` is changed", () => {
+    const own = SIP_RELEASE.Donnie!;
+    // His three sips as the made file of his body's clips has them (src/scenes/donnie/built/seconds.json).
+    const his = Object.entries((JSON.parse(readFileSync(new URL("../src/scenes/donnie/built/seconds.json", import.meta.url), "utf8")) as { sips: Record<string, SipRow> }).sips);
+    expect(his.map(([name, row]) => `${name} ${row.steps - 1 - row.back}`)).toEqual(["donnie.action.sip.1 6", "donnie.action.sip.2 5", "donnie.action.sip.3 6"]);
+    expect(Object.keys(own.short ?? {})).toEqual(["5"]);
+    let common = 0, largest = 0;
+    for (const [name, row] of his) {
+      const fall = releaseFallOf(row, own);
+      const left = row.steps - 1 - row.back;
+      // Every step the clip has after `back` is his release's (B706 (1): nothing again 6 steps after `back`).
+      expect(fall.length, name).toBe(left);
+      expect(fall.length).toBeLessThanOrEqual(SIP_EASE_STEPS);
+      expect(fall).toBe(left === 5 ? own.short![5] : own.fall);
+      expect(fall.reduce((a, b) => a + b, 0), name).toBeCloseTo(1, 12);
+      // The two fast steps that end the clip: a tenth each (the wrist's steps there are the long ones).
+      expect(fall.slice(-2), name).toEqual([0.1, 0.1]);
+      for (let s = 0; s <= row.back; s++) expect(sipShareAt(row, s, own), `${name} step ${s}`).toBe(sipShareAt(row, s));
+      for (let s = row.back + 1; s < row.steps; s++) {
+        expect(sipShareAt(row, s - 1, own) - sipShareAt(row, s, own), `${name} step ${s}`).toBeCloseTo(fall[s - row.back - 1]!, 12);
+        common = Math.max(common, sipShareAt(row, s - 1) - sipShareAt(row, s));
+      }
+      expect(sipShareAt(row, row.steps - 1, own)).toBe(0);
+      largest = Math.max(largest, ...fall);
+      const rows = new Map([["sip", row]]);
+      for (let s = row.back; s < row.steps; s++) expect(lookOffAt(rows, { as: "PLAYS", name: "sip", step: s } as never, own)).toBe(sipShareAt(row, s, own));
+    }
+    console.log(`MEASURED the largest part of the look's turn given back in one drawn step in Donnie's sips: the common share ${common.toFixed(3)}, his own ${largest.toFixed(3)}`);
+    expect(largest).toBeLessThan(common);
+    // A sip with fewer steps after `back` than a list has keeps the common share (as Vince's does).
+    const tight: SipRow = { grab: 6, back: 29, steps: 34, top: 15, lowers: 20 };
+    for (let s = 0; s < tight.steps; s++) expect(sipShareAt(tight, s, own)).toBe(sipShareAt(tight, s));
+  });
+
+  it("Vince's head and Donnie's turn under 0.24 rad in every drawn step on which a sip's share comes off (Donnie's bar: the lead's B2284 (3))", async () => {
+    const drawn = await men();
+    const notUnder: string[] = [];
+    for (const seed of SEEDS) {
+      const read = night(seed, drawn);
+      for (const m of MEN) {
+        const r = read[m];
+        console.log(`MEASURED seed ${seed} ${m}: ${r.steps} drawn steps on which a sip gives the look back; ${r.notUnder.length} not under ${UNDER_RAD.toFixed(2)} rad; largest: ${r.at}`);
+        if (seed === NAMED.seed && m === "Vince") console.log(`MEASURED the named tick: ${r.named ?? `no sip gives the look back at tick ${NAMED.tick} of seed ${NAMED.seed} in this night`}`);
+        for (const o of r.notUnder) console.log(`NOT UNDER ${o}`);
+        expect(r.steps).toBeGreaterThan(0);
+        notUnder.push(...r.notUnder);
+      }
+    }
+    expect(notUnder).toEqual([]);
+  }, 900_000);
+});
+
+// THE WRISTS' STEPS AFTER `back` (the lead's B2182 (5), Dec 7, 2026: Donnie's far wrists; the seam with the men's
+// builder: before the grab his, after `back` the holds' builder's). The file is the tool's reading of every sip
+// whole and cut after each step at 13 turns of the look's shoulders on both tiers, held to the tree by
+// `npx tsx src/scenes/men/sipyaw.tool.ts --check`; this row reads the file and walks nothing. Each wrist's steps
+// stand in it by where in the sip they are drawn. The bar is the file's own, 60 mm in one drawn step.
+// MEASURED before Donnie's own release (SIP_RELEASE.Donnie in src/scenes/men/sip.ts), rough, the look's shoulders'
+// yaw at rest 20.0 degrees: his right wrist 66.2 mm on step 34 of sip.1, 72.9 on step 32 of sip.2, 66.2 on step
+// 36 of sip.3, with the common share. The steps before the grab are the men's builder's half: printed here by
+// name as NOT MET, a count and not a proof, and they do not fail this row.
+describe("the wrists' steps after `back` at every turn of the look (src/scenes/men/sipyaw.rows.json)", () => {
+  interface Over { stepsOver: number; longestMm: number }
+  type Wrist = Over & { beforeGrab?: Over; between?: Over; afterBack?: Over; rest?: Over };
+  interface YawRow { man: string; tier: string; yawAtRest: number; R: Wrist; L: Wrist }
+  const file = JSON.parse(readFileSync(new URL("../src/scenes/men/sipyaw.rows.json", import.meta.url), "utf8")) as { barMm: number; rows: YawRow[] };
+  it("no step of a wrist of Vince's or Donnie's is over 60 mm after `back` or at rest after a sip, on either tier, at any turn of the look", () => {
+    expect(file.barMm).toBe(60);
+    expect(file.rows.length).toBe(52);
+    const over: string[] = [];
+    for (const r of file.rows) for (const side of ["R", "L"] as const) {
+      const w = r[side];
+      expect(w.afterBack && w.rest && w.beforeGrab && w.between, `${r.man} ${r.tier} ${r.yawAtRest} ${side}: the file gives the steps by where in the sip they are drawn`).toBeTruthy();
+      for (const [place, o] of [["after back", w.afterBack!], ["at rest", w.rest!]] as const) {
+        if (o.stepsOver > 0 || o.longestMm > file.barMm) over.push(`${r.man} ${r.tier} ${r.yawAtRest} ${side} ${place}: ${o.stepsOver} steps over ${file.barMm} mm, the longest ${o.longestMm} mm`);
+      }
+      for (const [place, o] of [["before the grab", w.beforeGrab!], ["between the grab and back", w.between!]] as const) {
+        if (o.stepsOver > 0) console.log(`NOT MET, a count and not a proof (B2182 (5), B1582 (2)): ${r.man} ${r.tier} ${r.yawAtRest} ${side} ${place}: ${o.stepsOver} steps over ${file.barMm} mm, the longest ${o.longestMm} mm`);
+      }
+      expect(w.beforeGrab!.stepsOver + w.between!.stepsOver + w.afterBack!.stepsOver + w.rest!.stepsOver, `${r.man} ${r.tier} ${r.yawAtRest} ${side}: the four places hold every step over the bar`).toBe(w.stepsOver);
+    }
+    const far = file.rows.filter((r) => r.man === "Donnie" && r.yawAtRest >= 19.9).map((r) => `${r.tier}: ${r.R.afterBack?.longestMm} mm`);
+    console.log(`MEASURED Donnie's right wrist after \`back\` at the farthest turn of the look in the file, the longest step: ${far.join("; ")}`);
+    expect(over).toEqual([]);
+  });
+});

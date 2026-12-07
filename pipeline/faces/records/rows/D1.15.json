@@ -226,7 +226,15 @@
  "closures": 0,
  "lipToTeeth": 1,
  "pastTop": 0,
- "wordless": [],
+ "wordless": [
+  {
+   "sound": "sound",
+   "size": 0.75,
+   "from": 135,
+   "to": 182,
+   "pulses": 2
+  }
+ ],
  "leanedOn": [
   "Vince",
   "do",

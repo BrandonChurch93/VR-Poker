@@ -166,14 +166,14 @@
    "closed": true,
    "teeth": false,
    "start": 0,
-   "end": 0.075
+   "end": 0.067
   },
   {
    "word": 0,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.075,
+   "start": 0.067,
    "end": 0.15
   },
   {

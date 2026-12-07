@@ -47,14 +47,14 @@
    "closed": true,
    "teeth": false,
    "start": 0.18,
-   "end": 0.303
+   "end": 0.259
   },
   {
    "word": 0,
    "sound": "OW1",
    "closed": false,
    "teeth": false,
-   "start": 0.303,
+   "start": 0.259,
    "end": 0.45
   },
   {
@@ -141,7 +141,15 @@
  "closures": 2,
  "lipToTeeth": 1,
  "pastTop": 0,
- "wordless": [],
+ "wordless": [
+  {
+   "sound": "sound",
+   "size": 0.2,
+   "from": 98,
+   "to": 127,
+   "pulses": 0
+  }
+ ],
  "leanedOn": [
   "Moment"
  ],
@@ -152,7 +160,9 @@
    0.6
   ]
  ],
- "warnings": [],
+ "warnings": [
+  "no pulse was found in the wordless stretch \"\" (frames 98 to 127)"
+ ],
  "presets": "pipeline/blender/sal/sal.json",
  "rules": 1,
  "sound": "audio/voice/cuts/A7.05.wav"

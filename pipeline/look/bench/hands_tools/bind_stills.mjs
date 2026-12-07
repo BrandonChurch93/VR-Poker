@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // THE BUILT HANDS AND THE WATCH IN THEIR BIND POSE, FOR A NEW SKIN TO BE DRAWN OVER (ruling B977, 3).
 //
-//   node pipeline/look/bench/hands_tools/bind_stills.mjs --out <folder> [--tier film] [--size 2048] [--trial 1]
+//   node pipeline/look/bench/hands_tools/bind_stills.mjs --out <folder> [--tier film] [--size 2048] [--trial 1] [--spread 8 --sides left]
 //
 // The film tier's own files (public/models/hands/<side>-hand.<tier>.glb) are loaded as they are and drawn as their
 // bones stand in the file (no pose is set): no perspective, a plain mid-grey ground, an even white light from every
@@ -11,6 +11,13 @@
 // side (from the fingers' end, and across the arm), back. Two frames of each hand: the arm (fingertips to the elbow,
 // 0.26 m up the arm; the sleeve's mesh runs on to 0.52 m and leaves the frame) and the hand (to 0.06 m up the sleeve). measures.json holds the sizes in mm, read from the same vertices.
 // The axes are the wrist bone's: x across the hand, y out of the back of the hand, -z toward the fingers.
+// --spread <mm> (ruling B1033, 3a): the same stills of the hand with its four fingers spread, the camera and frame
+// those of the bind pose. Each finger is turned about its knuckle (its proximal bone's joint), about the way out of the
+// back of the hand; the thumb and the forearm's stub stay. The angle between two neighbours is raised a degree at a
+// time until the gap between their skins is <mm> or more at every station from the web's end to the tips, or to 20
+// degrees. The web's end is where, in the bind pose, the gap first stays at 1.5 mm or more (stations 2 mm long,
+// along the first finger of the pair from its knuckle's joint). The watch is not drawn; spread_<tier>.json holds the
+// angles and the gaps.
 import { createServer } from "node:http";
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, resolve, extname } from "node:path";
@@ -24,6 +31,8 @@ const size = Number(a.flag("size", "2048"));
 const FOREARM = 0.26; // the forearm bone, src/hands (elbow to wrist joint)
 const HAND_UP = 0.06;
 const trial = a.flag("trial", "0") === "1";
+const spread = Number(a.flag("spread", "0"));
+const sides = a.flag("sides", "left,right").split(",");
 // The commit is read once, before this run writes anything: its own stills would else count as changes.
 const { execFileSync } = await import("node:child_process");
 const gitOut = (...g) => execFileSync("git", g, { cwd: REPO, encoding: "utf8" }).trim();
@@ -74,8 +83,45 @@ window.shoot = async (side, tier) => {
     head.position.copy(cam.position); head.target.position.copy(c); head.target.updateMatrixWorld(true);
     renderer.render(scene, cam); return canvas.toDataURL("image/jpeg", 0.9); };
   const out = { side, tier, stills: {}, measures: {} };
+  // ---- the fingers spread (B1033, 3a): the frame stays the bind pose's (handPts and tipZ are read before the turn)
+  const tipZBind = box(pts["hand_clay"])[2][0];
+  if (${spread} > 0) {
+    const WANT = ${spread}, CAP = 20, WEB = 1.5;
+    const clayMesh = meshes.find((m) => /hand_clay/.test(m.name) || /hand_clay/.test(m.parent ? m.parent.name : ""));
+    const FINGERS = ["index-finger", "middle-finger", "ring-finger", "pinky-finger"];
+    const sk = clayMesh.skeleton, si = clayMesh.geometry.getAttribute("skinIndex"), sw = clayMesh.geometry.getAttribute("skinWeight");
+    const own = FINGERS.map(() => []);
+    for (let i = 0; i < si.count; i += 2) { const w = [0, 0, 0, 0];
+      for (let k = 0; k < 4; k++) { const n = sk.bones[si.getComponent(i, k)].name; const f = FINGERS.findIndex((x) => n.startsWith(x + "-phalanx") || n === x + "-tip"); if (f >= 0) w[f] += sw.getComponent(i, k); }
+      const f = w.indexOf(Math.max(...w)); if (w[f] >= 0.5) own[f].push(i); }
+    const knuckle = FINGERS.map((f) => gltf.scene.getObjectByName(f + "-phalanx-proximal")); const rest = knuckle.map((b) => b.quaternion.clone());
+    const setAngles = (deg) => { knuckle.forEach((b, k) => { b.quaternion.copy(rest[k]); b.updateWorldMatrix(true, false);
+        const pq = b.parent.getWorldQuaternion(new THREE.Quaternion()), wq = b.getWorldQuaternion(new THREE.Quaternion());
+        b.quaternion.copy(pq.invert().multiply(new THREE.Quaternion().setFromAxisAngle(axes[1], (-thumbSign * deg[k] * Math.PI) / 180)).multiply(wq)); });
+      scene.updateMatrixWorld(true); for (const m of meshes) if (m.isSkinnedMesh) m.skeleton.update(); };
+    const posed = (list) => { const v = V(); return list.map((i) => { clayMesh.getVertexPosition(i, v); v.applyMatrix4(clayMesh.matrixWorld).applyMatrix4(inv); return [v.x, v.z, -v.y]; }); };
+    // the gap between two fingers' skins by station: for every point of finger a, the nearest point of finger b
+    const profile = (fa, fb) => { const A = posed(own[fa]), B = posed(own[fb]); const k = bone(FINGERS[fa] + "-phalanx-proximal"), t = bone(FINGERS[fa] + "-tip"); const ax = t.clone().sub(k).normalize(); const bins = {};
+      for (const p of A) { let best = Infinity; for (const q of B) { const d = (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2; if (d < best) best = d; }
+        const s = Math.floor((((p[0] - k.x) * ax.x + (p[1] - k.y) * ax.y + (p[2] - k.z) * ax.z) * 1000) / 2) * 2; bins[s] = Math.min(bins[s] ?? Infinity, Math.sqrt(best) * 1000); }
+      return bins; };
+    const PAIRS = [[0, 1], [1, 2], [2, 3]]; const r1 = (x) => Math.round(x * 10) / 10;
+    const bindGaps = PAIRS.map(([x, y]) => profile(x, y));
+    const webEnd = bindGaps.map((b) => { const ss = Object.keys(b).map(Number).sort((p, q) => p - q); for (let i = 0; i < ss.length; i++) if (ss[i] >= 0 && ss.slice(i).every((s) => b[s] >= WEB)) return ss[i]; return null; });
+    const least = (b, from) => Math.min(...Object.keys(b).map(Number).filter((s) => s >= from).map((s) => b[s]));
+    const between = [0, 0, 0]; const anglesOf = (d) => [d[1] / 2 + d[0], d[1] / 2, -d[1] / 2, -d[1] / 2 - d[2]];
+    for (const p of [1, 0, 2]) { for (;;) { setAngles(anglesOf(between)); if (least(profile(...PAIRS[p]), webEnd[p]) >= WANT || between[p] >= CAP) break; between[p] += 1; } }
+    setAngles(anglesOf(between));
+    const after = PAIRS.map(([x, y]) => profile(x, y));
+    const row = (b) => Object.fromEntries(Object.keys(b).map(Number).sort((p, q) => p - q).filter((s) => s >= 0).map((s) => [s, r1(b[s])]));
+    out.spread = { wantMm: WANT, capDeg: CAP, pairs: ["index to middle", "middle to ring", "ring to pinky"], betweenNeighboursDeg: between,
+      eachFingerTowardTheThumbDeg: Object.fromEntries(FINGERS.map((f, k) => [f, anglesOf(between)[k]])), webEndMmFromTheKnuckleJoint: webEnd,
+      leastGapFromTheWebEndBindMm: bindGaps.map((b, i) => r1(least(b, webEnd[i]))), leastGapFromTheWebEndSpreadMm: after.map((b, i) => r1(least(b, webEnd[i]))),
+      gapByStationBindMm: bindGaps.map(row), gapByStationSpreadMm: after.map(row), pointsOfEachFinger: own.map((o) => o.length),
+      note: "a station is 2 mm long, along the pair's first finger from its knuckle's joint; the gap is from each second point of that finger's skin to the nearest second point of its neighbour's" };
+  }
   // ---- the hand, the watch hidden
-  const up = dir(0, 0, -1); const tipZ = box(pts["hand_clay"])[2][0];
+  const up = dir(0, 0, -1); const tipZ = tipZBind;
   show((n) => !isWatch(n));
   // two frames, each at one scale for its four stills: the arm (fingertips to the elbow, FOREARM m up the arm from the wrist joint; the sleeve runs on out of the frame) and the hand (fingertips to HAND_UP m up the sleeve)
   out.frames = {};
@@ -105,7 +151,7 @@ window.shoot = async (side, tier) => {
   M.tipToTipMm = { indexToMiddle: mm(tips[0].distanceTo(tips[1])), middleToRing: mm(tips[1].distanceTo(tips[2])), ringToPinky: mm(tips[2].distanceTo(tips[3])), thumbToIndex: mm(thumb.distanceTo(tips[0])) };
   M.triangles = Object.fromEntries(meshes.map((m) => [m.name, (m.geometry.index ? m.geometry.index.count : m.geometry.getAttribute("position").count) / 3]));
   // ---- the watch alone
-  if (watchPts.length) {
+  if (watchPts.length && !(${spread} > 0)) {
     const cs = pts["watch_case"], dl = pts["watch_dial"], st = pts["watch_strap"]; const cb = box(cs), db = box(dl), sb = box(st);
     // the dial's own face: the way out of it is the thin way of the dial's box
     const thin = [0, 1, 2].sort((p, q) => (db[p][1] - db[p][0]) - (db[q][1] - db[q][0]))[0];
@@ -124,7 +170,7 @@ window.shoot = async (side, tier) => {
     out.stills.watch_back = draw(watchPts, dir(0, -1, 0), up, wh);
     out.watchMmPerPx = (2 * wh * 1000) / ${size};
   }
-  out.lights = window.lights;
+  out.lights = window.lights; out.measures.spread = out.spread ?? null;
   return out;
 };
 window.ready = true;
@@ -142,16 +188,16 @@ try {
   await page.goto(`http://127.0.0.1:${server.address().port}/bind.html`);
   await page.waitForFunction("window.ready === true", null, { timeout: 120000 });
   const all = {};
-  for (const side of ["left", "right"]) {
+  for (const side of sides) {
     const r = await page.evaluate(([s, t]) => window.shoot(s, t), [side, tier]);
     for (const [name, url] of Object.entries(r.stills)) {
       const file = join(out, `${name.startsWith("watch") ? name : side + "_" + name}_${tier}.jpg`);
       writeFileSync(file, Buffer.from(url.split(",")[1], "base64"));
-      writeFileSync(file + ".record.json", JSON.stringify(rec({ what: `the built ${name.startsWith("watch") ? "watch alone" : side + " hand and cuff, the watch hidden"} in the file's bind pose: ${name.replace(/_/g, " ")}`, tier, file: `public/models/hands/${side}-hand.${tier}.glb`, size, mmPerPx: Math.round((name.startsWith("watch") ? r.watchMmPerPx : r.frames[name.split("_")[0]].mmPerPx) * 10000) / 10000, ...(name.startsWith("watch") ? {} : { framedFromTheWristJointMm: r.frames[name.split("_")[0]].fromTheWristJointMm.map((v) => Math.round(v * 10) / 10) }), light: `an even white light from every side (${r.lights.ENV}) and one from the eye (${r.lights.HEAD}); no shadows; three's standard material, not the page's shaders`, ground: "#808080", perspective: "none" }), null, 2) + "\n");
+      writeFileSync(file + ".record.json", JSON.stringify(rec({ what: `the built ${name.startsWith("watch") ? "watch alone" : side + " hand and cuff, the watch hidden"} in the file's ${spread > 0 ? "bind pose with the four fingers spread about their knuckles (the gap asked: " + spread + " mm; the frame is the bind pose's)" : "bind pose"}: ${name.replace(/_/g, " ")}`, tier, file: `public/models/hands/${side}-hand.${tier}.glb`, size, mmPerPx: Math.round((name.startsWith("watch") ? r.watchMmPerPx : r.frames[name.split("_")[0]].mmPerPx) * 10000) / 10000, ...(name.startsWith("watch") ? {} : { framedFromTheWristJointMm: r.frames[name.split("_")[0]].fromTheWristJointMm.map((v) => Math.round(v * 10) / 10) }), light: `an even white light from every side (${r.lights.ENV}) and one from the eye (${r.lights.HEAD}); no shadows; three's standard material, not the page's shaders`, ground: "#808080", perspective: "none" }), null, 2) + "\n");
     }
     all[side] = { frames: r.frames, mmPerPxWatch: r.watchMmPerPx ?? null, ...r.measures };
     console.log(`[bind] ${side}: ${Object.keys(r.stills).join(", ")}`);
   }
-  writeFileSync(join(out, `measures_${tier}.json`), JSON.stringify({ ...rec({ what: "sizes of the built hands, cuffs and watch in the bind pose, mm", tier }), measures: all }, null, 1) + "\n");
+  writeFileSync(join(out, `${spread > 0 ? "spread" : "measures"}_${tier}.json`), JSON.stringify({ ...rec({ what: spread > 0 ? "the spread of the four fingers (angles, gaps by station) and the sizes of the bind pose, mm" : "sizes of the built hands, cuffs and watch in the bind pose, mm", tier }), measures: all }, null, 1) + "\n");
   console.log(JSON.stringify(all, null, 0).slice(0, 6000));
 } finally { if (consoleLines.length) console.log(consoleLines.slice(0, 8).join("\n")); await browser.close(); server.close(); }

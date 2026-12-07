@@ -30,6 +30,7 @@ export interface FocusTarget {
 const COS_IN_15 = Math.cos((15 * Math.PI) / 180);
 const COS_OUT_20 = Math.cos((20 * Math.PI) / 180);
 const COS_CLOSE_30 = Math.cos((30 * Math.PI) / 180);
+const COS_FAN_35 = Math.cos((35 * Math.PI) / 180);
 const COS_FACE_60 = Math.cos((60 * Math.PI) / 180);
 const FOCUS_COC_PX = 1;
 const FOCUS_REF_HEIGHT_PX = 1530;
@@ -137,7 +138,15 @@ export const readingFocusTarget = (world: Readonly<World>, prevHeldEngaged = fal
           worldPt(seat.p, seat.q, [r, dialY, r]),
         );
       }
-      consider(depthOf(worldPt(wrist.p, wrist.q, centerLocal)), 0.85, corners);
+      const centerWorld = worldPt(wrist.p, wrist.q, centerLocal);
+      const hdx = centerWorld[0] - eye[0];
+      const hdy = centerWorld[1] - eye[1];
+      const hdz = centerWorld[2] - eye[2];
+      const hDist = Math.hypot(hdx, hdy, hdz);
+      const hDepth = hdx * fx + hdy * fy + hdz * fz;
+      if (hDist > 1e-6 && hDepth / hDist >= COS_CLOSE_30) {
+        consider(hDepth, 0.85, corners);
+      }
     } else {
       const seat = watchSeat(wrist);
       const dialY = WATCH_SEAT.dialAboveSeatMm / 1000;
@@ -155,6 +164,12 @@ export const readingFocusTarget = (world: Readonly<World>, prevHeldEngaged = fal
 
   const cosGazeLimit = prevHeldEngaged ? COS_OUT_20 : COS_IN_15;
   let heldHit = false;
+  // B1324 (3): Track player-held card fans (>= 2 cards in one hand facing the eye within 35 deg of gaze)
+  // so a raised fan read off-centre (~25-32 deg) is brought inside film's thin-lens focus.
+  const fanByHand: Record<"left" | "right", { depths: number[]; corners: Vec3[] }> = {
+    left: { depths: [], corners: [] },
+    right: { depths: [], corners: [] },
+  };
   for (const t of world.things.list) {
     if (t.where !== "hand") continue;
     if (t.heldBy !== "left" && t.heldBy !== "right") continue;
@@ -167,14 +182,11 @@ export const readingFocusTarget = (world: Readonly<World>, prevHeldEngaged = fal
     if (dist < 1e-6) continue;
     const d = dx * fx + dy * fy + dz * fz;
     if (d < 0.15 || d > 0.7) continue;
-    const isCloseReadCard = (t.kind === "ranking_card" || t.kind === "house_card") && d <= 0.35;
-    if (d / dist < (isCloseReadCard ? COS_CLOSE_30 : cosGazeLimit)) continue;
     const rawNormal = turn([0, 1, 0], t.q);
     const nl = Math.hypot(rawNormal[0], rawNormal[1], rawNormal[2]);
     if (nl < 1e-6) continue;
     const cosFace = (rawNormal[0] * -dx + rawNormal[1] * -dy + rawNormal[2] * -dz) / (nl * dist);
     if (cosFace < COS_FACE_60) continue;
-    heldHit = true;
     const [w, thick, h] = kindOf(t.kind).size;
     const hw = w / 2;
     const hh = h / 2;
@@ -185,7 +197,23 @@ export const readingFocusTarget = (world: Readonly<World>, prevHeldEngaged = fal
       worldPt(t.p, t.q, [-hw, hy, hh]),
       worldPt(t.p, t.q, [hw, hy, hh]),
     ];
+    if (t.kind === "card" && d / dist >= COS_FAN_35) {
+      const bucket = fanByHand[t.heldBy];
+      bucket.depths.push(d);
+      bucket.corners.push(...corners);
+    }
+    const isCloseReadCard = (t.kind === "ranking_card" || t.kind === "house_card") && d <= 0.35;
+    if (d / dist < (isCloseReadCard ? COS_CLOSE_30 : cosGazeLimit)) continue;
+    heldHit = true;
     consider(d, 0.7, corners);
+  }
+  for (const side of ["left", "right"] as const) {
+    const bucket = fanByHand[side];
+    if (bucket.depths.length >= 2) {
+      const meanD = bucket.depths.reduce((a, b) => a + b, 0) / bucket.depths.length;
+      heldHit = true;
+      consider(meanD, 0.7, bucket.corners);
+    }
   }
 
   return { depthM: best, heldEngaged: heldHit, maxInvDelta: bestInvDelta };
@@ -215,14 +243,22 @@ export const stepReadingFocus = (
   return { blend: s * s * (3 - 2 * s), nearM: state.nearM, heldEngaged, maxInvDelta: state.maxInvDelta ?? 0 };
 };
 
-/** Resolves the thin-lens focus for the player's eyes view on desktop tier=film. */
+/**
+ * Resolves the thin-lens focus for the player's eyes view on desktop tier=film.
+ * B2442 (5) (m37): neither blind reader parted the far-only lens from no-lens at 1x or 2x,
+ * so the thin lens is off (radiusM = 0) on the seat's view and engages only while reading
+ * (watch, help card within 30 deg, or held cards). Note vs V1's copy: V1's near edges measure
+ * 1.3-2.2 px wide vs 1.0-1.2 px with no lens; cce21c89f's seat focus-follows-look row is withdrawn.
+ */
 export const lensForEyes = (world: Readonly<World>, base: LensConfig): LensConfig => {
   const f = (world.ui as { focus?: FocusRamp } | undefined)?.focus;
-  if (!f || f.blend <= 0 || !Number.isFinite(f.nearM)) return base;
+  if (!f || f.blend <= 0 || !Number.isFinite(f.nearM)) {
+    return { radiusM: 0, focusM: base.focusM };
+  }
   const t = Math.max(0, Math.min(1, f.blend));
   const share = readingRadiusShare(f.maxInvDelta ?? 0, base.radiusM);
   return {
-    radiusM: base.radiusM * (1 + (share - 1) * t),
+    radiusM: base.radiusM * share * t,
     focusM: base.focusM + (f.nearM - base.focusM) * t,
   };
 };

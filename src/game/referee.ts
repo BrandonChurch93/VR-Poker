@@ -34,6 +34,8 @@ export class Referee {
   private readonly stacks: Record<SeatName, number>;
   private pot = 0;
   private house = 0;
+  /** B1379 (2). The stacks the happenings have said were given back at this night's end (player_left, then night_ended). */
+  private givenBack = 0;
   private made = 0;
   private readonly startTotal: number;
   private inHand = new Set<SeatName>();
@@ -72,6 +74,19 @@ export class Referee {
   }
   expectedTotal(): number {
     return this.startTotal + this.made;
+  }
+
+  /** B1379 (2). Dollars given back to the player out of what the house took: whole stacks, never more than the house has. */
+  private countGivenBack(e: GameEvent, dollars: number): void {
+    if (dollars === 0) return;
+    const stacks = dollars / this.n.stackValue;
+    if (!Number.isInteger(stacks) || stacks < 0 || stacks > this.house) {
+      this.wrong(e, `says $${dollars} more was given back; the house holds ${this.house} stacks`);
+      return;
+    }
+    this.stacks.You += stacks;
+    this.house -= stacks;
+    this.givenBack += stacks;
   }
 
   private wrong(e: GameEvent, text: string): void {
@@ -405,12 +420,15 @@ export class Referee {
         this.refused[e.reason] = (this.refused[e.reason] ?? 0) + 1;
         break;
       case "player_left":
+        this.countGivenBack(e, e.givenBack ?? 0);
         if (e.dollars !== this.stacks.You * this.n.stackValue) this.wrong(e, "the money the player leaves with is not what the referee counts");
         if (e.midHand) this.inHand.delete("You");
         this.handOpen = false;
         break;
       case "night_ended":
         if (this.handOpen) this.wrong(e, "the night ended with a hand left unfinished");
+        // night_ended says all that was given back at the night's end; what player_left said is part of it.
+        this.countGivenBack(e, (e.givenBack ?? 0) - this.givenBack * this.n.stackValue);
         if (e.playerDollars !== this.stacks.You * this.n.stackValue) this.wrong(e, "the player's money at the end is not what the referee counts");
         this.nightOver = true;
         break;

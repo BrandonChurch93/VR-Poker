@@ -164,6 +164,8 @@ export interface TableView {
   salBald(): boolean;
   /** Donnie's mustache is whole. */
   donnieMustacheWhole(): boolean;
+  /** The player's dollars on the table right now (B1421, 4); null or left out where the table is not known. */
+  playerDollars?(): number | null;
 }
 
 /** A table with nothing known: nobody holds cards. The hair facts are true until Phase 6 (addendum 001, section 3). */
@@ -225,4 +227,10 @@ export interface Said {
   asked?: boolean;
   /** True on a line called while its sound was not loaded: it is said silent with its caption, for its silent length. */
   notLoaded?: boolean;
+  /**
+   * On an entry of a story only (the lead's B1966, point 3, and B2047, point 5): the names of the story's conditions
+   * that were not true on the tick this entry began, read once more apart from the reading that let it begin.
+   * Left out when all are true. The checker (check.ts) names every entry that carries it.
+   */
+  needsUntrue?: string[];
 }

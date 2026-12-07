@@ -75,17 +75,39 @@ export const HOUSE_CARD_LAYOUT = {
   tabY: 0.068,
   tabH: 0.115,
   gridX: 0.055,
-  gridY: 0.22,
-  gridH: 0.72,
+  gridY: 0.205,
+  gridH: 0.515,
   gridGapX3: 0.022,
   gridGapX4: 0.016,
-  gridGapY: 0.032,
+  gridGapY: 0.026,
   gridRows: 2,
+  /**
+   * The band at the card's lower edge that carries no tile, as a part of the card's height (the lead's B1260, 2):
+   * the fingers of the hand that holds the card come up over its lower edge and lie on the face. Measured on the
+   * take `shop.card.in-hand`, from the eyes, the skin reaches 0.257 to 0.263 of the height (32 to 33 mm of 125)
+   * between 0.56 and 0.80 of the width with the left hand; the right hand is its mirror, so the band is the whole
+   * width. The grid ends where the band begins: gridY + gridH = 1 - heldFingersBand.
+   */
+  heldFingersBand: 0.28,
+  /**
+   * What is printed in that band (the lead's B1315, 6), and nothing else is: no word, no plate, no price.
+   * One rule in the border's ink closes the grid, a row's gap under the tiles (of the card's height); the big view
+   * has no grid and no rule. The coffee ring is one stain at one place in both views: its middle (x of the width,
+   * y of the height) and its radius (of the width), under the rule, right of the big view's picture frame, whole
+   * on the card. It lies over the border's two lines at the lower edge; the band is 0.28 of the height and the
+   * ring that stood under the tiles (radius 0.11 of the width) does not fit in it.
+   */
+  bandRuleY: 0.746,
+  bandRingX: 0.8,
+  bandRingY: 0.875,
+  bandRingR: 0.072,
   detailRightX: 0.46,
   detailRightW: 0.48,
-  detailBtnH: 0.17,
-  detailBuyY: 0.50,
-  detailBackY: 0.72,
+  // The thing's big view: BUY over BACK, both above the band the holding hand's fingers lie in (the lead's
+  // B1282, 2). They were 0.17 high at 0.50 and 0.72, and BACK then lay under the fingers (25% of its box).
+  detailBtnH: 0.135,
+  detailBuyY: 0.43,
+  detailBackY: 0.585,
 } as const;
 
 /**
@@ -223,6 +245,74 @@ export const getHouseCardLayout = (
 };
 
 /**
+ * The hit regions of the card the hit test was last asked about, kept from one hit test to the next. The shop's
+ * touch asks on every tick for each fingertip over the face, and the card is nearly always the one it asked about
+ * the tick before; the card was laid out anew for every point (15.05 MB of `getHouseCardLayout` and 3.55 MB of its
+ * tabs and tiles over a night of 7,200 ticks, MEASURED by HeapProfiler sampling on the scratch merge c832752d).
+ *
+ * The regions are kept by everything `getHouseCardLayout` reads, by value and not by which list it is: the card's
+ * view, category and selected thing; every thing's name and category, and how many; every tab's name, and how
+ * many. All of it is read again at every hit test, so a card or a config changed in place is laid out again
+ * (tests/shop.hit-alloc.test.ts drops each of the five in a copy and sees the old answer come back). What is not
+ * in the key: HOUSE_CARD_LAYOUT's own numbers, which nothing writes after the file is loaded. The boxes of the
+ * kept regions are frozen: an answer gives out the region's own box. `getHouseCardLayout` itself is as it was:
+ * whoever asks it gets a new layout.
+ *
+ * The answers are kept with the regions, one for each, made when the card is laid out and frozen: a hit test of
+ * the card asked about before makes nothing (it made its answer anew, 1 object, where a fingertip was over a
+ * region). A kept answer is never written again: a card laid out anew gets new answers, and one given out before
+ * stands as it was given. Whoever is handed an answer reads it and cannot write to it.
+ */
+let hitKept: {
+  view: unknown;
+  category: unknown;
+  selectedItemId: unknown;
+  thingIds: unknown[];
+  thingCategories: unknown[];
+  tabs: unknown[];
+  regions: readonly HouseCardHitRegion[];
+  answers: readonly HouseCardHitResult[];
+} | null = null;
+/** The answer where there is nothing: off the face, or between the regions. One, and it cannot be written to. */
+const NOTHING_HIT: HouseCardHitResult = Object.freeze({ kind: "none" });
+const answerOf = (region: HouseCardHitRegion): HouseCardHitResult =>
+  Object.freeze(
+    region.id !== undefined
+      ? { kind: region.kind, id: region.id, press: region.press, uv: region.uv }
+      : { kind: region.kind, press: region.press, uv: region.uv },
+  );
+const sameThings = (k: { thingIds: unknown[]; thingCategories: unknown[] }, items: readonly ShopItem[]): boolean => {
+  if (k.thingIds.length !== items.length) return false;
+  for (let i = 0; i < items.length; i++) if (k.thingIds[i] !== items[i].id || k.thingCategories[i] !== items[i].category) return false;
+  return true;
+};
+const sameTabs = (k: { tabs: unknown[] }, categories: readonly ShopCategory[]): boolean => {
+  if (k.tabs.length !== categories.length) return false;
+  for (let i = 0; i < categories.length; i++) if (k.tabs[i] !== categories[i]) return false;
+  return true;
+};
+const hitKeptOf = (state: Readonly<HouseCardState>, c: ShowcaseConfig): NonNullable<typeof hitKept> => {
+  const items = c.shop.items as readonly ShopItem[];
+  const categories = c.shop.categories as readonly ShopCategory[];
+  const k = hitKept;
+  if (k !== null && k.view === state.view && k.category === state.category && k.selectedItemId === state.selectedItemId && sameThings(k, items) && sameTabs(k, categories)) {
+    return k;
+  }
+  const regions = getHouseCardLayout(state, c).regions;
+  for (const region of regions) Object.freeze(region.uv);
+  return (hitKept = {
+    view: state.view,
+    category: state.category,
+    selectedItemId: state.selectedItemId,
+    thingIds: items.map((it) => it.id),
+    thingCategories: items.map((it) => it.category),
+    tabs: categories.slice(),
+    regions,
+    answers: regions.map(answerOf),
+  });
+};
+
+/**
  * Hit-tests a normalized Three.js UV point `(u, v)` on the house card's printed top face
  * against the active view's tabs, item tiles, or Detail View BUY/BACK buttons.
  */
@@ -233,18 +323,15 @@ export const hitTestHouseCardUv = (
   c: ShowcaseConfig = config,
 ): HouseCardHitResult => {
   if (!Number.isFinite(u) || !Number.isFinite(v) || u < 0 || u > 1 || v < 0 || v > 1) {
-    return { kind: "none" };
+    return NOTHING_HIT;
   }
-  const layout = getHouseCardLayout(state, c);
-  for (const region of layout.regions) {
-    const [u0, v0, u1, v1] = region.uv;
-    if (u >= u0 && u <= u1 && v >= v0 && v <= v1) {
-      return region.id !== undefined
-        ? { kind: region.kind, id: region.id, press: region.press, uv: region.uv }
-        : { kind: region.kind, press: region.press, uv: region.uv };
-    }
+  const kept = hitKeptOf(state, c);
+  const regions = kept.regions;
+  for (let i = 0; i < regions.length; i++) {
+    const box = regions[i].uv;
+    if (u >= box[0] && u <= box[2] && v >= box[1] && v <= box[3]) return kept.answers[i];
   }
-  return { kind: "none" };
+  return NOTHING_HIT;
 };
 
 /** Converts a hit-test result into the corresponding `shop.hover:*` press name for shopSystem. */

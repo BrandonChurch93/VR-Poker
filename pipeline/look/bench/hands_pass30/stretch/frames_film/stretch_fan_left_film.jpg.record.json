@@ -1,0 +1,270 @@
+{
+ "made": "Dec 5, 2026, 5:01 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "5fa854fd57d4272bc6e71f6387a0a9ef12e9db08",
+ "what": "the film tier: the left hand alone: the fan of five held up to look; the player's own eyes, 3x, aimed at the knuckles. The frame whole, 2720x1530, as run_views.ts drew it; JPEG at quality 90 of the PNG whose sha256 is below; no number is read from this file's pixels. No man's head is in the frame (looked at whole). The draws and triangles under stats count the whole room with the old heads in it, out of the frame: old head.",
+ "command": "run_views.ts --out out/work/... --tier film --only stretch_fan_left",
+ "renderMade": "Dec 5, 2026, 4:03 PM MT",
+ "pngSha256": "a04ad8394f8fb3b45e5f65a114939b02584c8cf72e75a4baf08c64490f46e6e9",
+ "tier": "film",
+ "preset": "hand.before-draw",
+ "seed": 1987,
+ "view": "stretch_fan_left",
+ "page": "seat",
+ "camera": {
+  "place": [
+   0,
+   1.2,
+   0.8999999999999999
+  ],
+  "aim": [
+   -0.2660024874871824,
+   0.9404362020408197,
+   0.5275392399683358
+  ],
+  "fov": 23.333333333333332
+ },
+ "configSha256": "a1cae07c143da5978627f3e432f77611961781637d32a01e8b95d0e78ee94418",
+ "lookSha256": "4620080c7905fcd614aea6bcc9a0447cd4cb5890600685c2f30eda9143dc9de9",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "hands": [
+  {
+   "side": "left",
+   "wrist": {
+    "p": [
+     -0.31078882271666375,
+     0.9619039374248239,
+     0.5806176907810308
+    ],
+    "q": [
+     0.39747035276398524,
+     0.08434525643601758,
+     -0.8005204067754644,
+     -0.44053456167077354
+    ]
+   },
+   "pinch": 0,
+   "curl": [
+    0.24,
+    0.258,
+    0.325,
+    0.75,
+    0.8
+   ],
+   "around": 0,
+   "grip": "fan",
+   "gripName": "card fan",
+   "tipErrs": {
+    "thumb-tip": 0,
+    "index-finger-tip": 0,
+    "middle-finger-tip": 0,
+    "ring-finger-tip": 0,
+    "pinky-finger-tip": 0
+   },
+   "inside": [
+    {
+     "thing": "card",
+     "deepestMm": 0,
+     "pointsOver1mm": 0,
+     "pointsWithin20mm": 12678
+    },
+    {
+     "thing": "card",
+     "deepestMm": 0,
+     "pointsOver1mm": 0,
+     "pointsWithin20mm": 13410
+    },
+    {
+     "thing": "card",
+     "deepestMm": 0.14,
+     "pointsOver1mm": 0,
+     "pointsWithin20mm": 13557
+    },
+    {
+     "thing": "card",
+     "deepestMm": 0,
+     "pointsOver1mm": 0,
+     "pointsWithin20mm": 13178
+    },
+    {
+     "thing": "card",
+     "deepestMm": 0.14,
+     "pointsOver1mm": 0,
+     "pointsWithin20mm": 13224
+    }
+   ],
+   "joints": {
+    "wrist": [
+     -0.31079,
+     0.9619,
+     0.58062
+    ],
+    "thumb-tip": [
+     -0.24785,
+     1.0009,
+     0.50655
+    ],
+    "index-finger-tip": [
+     -0.21292,
+     0.97964,
+     0.49297
+    ],
+    "middle-finger-tip": [
+     -0.19514,
+     0.96735,
+     0.51121
+    ],
+    "ring-finger-tip": [
+     -0.22285,
+     0.96662,
+     0.56283
+    ],
+    "pinky-finger-tip": [
+     -0.23049,
+     0.94029,
+     0.56763
+    ],
+    "middle-finger-phalanx-proximal": [
+     -0.26228,
+     0.95336,
+     0.52733
+    ]
+   }
+  }
+ ],
+ "things": [
+  {
+   "kind": "card",
+   "shape": "box",
+   "size": [
+    0.0635,
+    0.0003,
+    0.089
+   ],
+   "pose": {
+    "p": [
+     -0.2710541347484892,
+     1.0093843409421834,
+     0.48140844431105945
+    ],
+    "q": [
+     0.28928980468290455,
+     0.1351640070456595,
+     -0.052109934506326255,
+     0.9462170231144832
+    ]
+   }
+  },
+  {
+   "kind": "card",
+   "shape": "box",
+   "size": [
+    0.0635,
+    0.0003,
+    0.089
+   ],
+   "pose": {
+    "p": [
+     -0.25633584751512484,
+     1.0087370012527384,
+     0.4786580754172603
+    ],
+    "q": [
+     0.28264224581841596,
+     0.040024572484919765,
+     -0.08073042734528786,
+     0.9549837656090122
+    ]
+   }
+  },
+  {
+   "kind": "card",
+   "shape": "box",
+   "size": [
+    0.0635,
+    0.0003,
+    0.089
+   ],
+   "pose": {
+    "p": [
+     -0.24152543787464892,
+     1.0064562143434261,
+     0.47841041893689074
+    ],
+    "q": [
+     0.27317061123940733,
+     -0.055514774439862406,
+     -0.1085442865784869,
+     0.9542086065557925
+    ]
+   }
+  },
+  {
+   "kind": "card",
+   "shape": "box",
+   "size": [
+    0.0635,
+    0.0003,
+    0.089
+   ],
+   "pose": {
+    "p": [
+     -0.227209120621798,
+     1.0026526945177434,
+     0.4806881065468794
+    ],
+    "q": [
+     0.26096953820947844,
+     -0.15049943710715857,
+     -0.13527360556955673,
+     0.9438992908109276
+    ]
+   }
+  },
+  {
+   "kind": "card",
+   "shape": "box",
+   "size": [
+    0.0635,
+    0.0003,
+    0.089
+   ],
+   "pose": {
+    "p": [
+     -0.21395341264701265,
+     0.9974978626352998,
+     0.4854130924244562
+    ],
+    "q": [
+     0.24616093529907002,
+     -0.2439803610034181,
+     -0.16065131392219,
+     0.9241588243978429
+    ]
+   }
+  }
+ ],
+ "stats": {
+  "calls": 3797,
+  "triangles": 23594668,
+  "points": 0,
+  "lines": 0,
+  "samples": 16,
+  "geometries": 143,
+  "textures": 151,
+  "programs": 93,
+  "perSample": {
+   "calls": 236.25,
+   "triangles": 1474664.625
+  }
+ },
+ "seconds": 585.3
+}

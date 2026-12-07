@@ -16,7 +16,7 @@ import { stillInputs } from "../src/core/world";
 import { LINES } from "../src/talk/data";
 import { captionSize, capPxFor, handNameCard, helpCard, rankingCard } from "../src/ui/cards";
 import { capMetresFor, seatView } from "../src/ui/placer";
-import { PRESS_HELP } from "../src/ui/system";
+import { PRESS_HELP, TRIAL_E_TEXT_SCALE } from "../src/ui/system";
 import { handsTuning } from "../src/hands/tuning";
 import { KINDS } from "../src/scenes/table/kinds";
 import { ui } from "../src/ui/tuning";
@@ -116,10 +116,11 @@ describe("the words in the room, as drawn", () => {
       expect(got.cardsPixels).toBe(bare.cardsPixels);
       // And the caption is really painted: it hides some wall.
       expect(got.wallPixels).toBeLessThan(bare.wallPixels - 2000);
-      // A capital letter stands at least captions.textHeightDegrees tall to the eye.
+      // A capital letter stands at least max(1.0°, captions.textHeightDegrees * TRIAL_E_TEXT_SCALE) tall to the eye (B1659 (3)(a) / B1677 (3)).
       const rows = got.ui.captions[0].text.split("\n");
       const heightCaps = captionSize(rows, config).heightCaps;
-      expect(smallestCapital(drawn[0].corners, heightCaps)).toBeGreaterThanOrEqual(config.captions.textHeightDegrees - 1e-4);
+      const minCapDeg = Math.max(1.0, config.captions.textHeightDegrees * TRIAL_E_TEXT_SCALE);
+      expect(smallestCapital(drawn[0].corners, heightCaps)).toBeGreaterThanOrEqual(minCapDeg - 1e-4);
       const capDegrees = drawn[0].degreesTall / heightCaps;
       // The texture has enough pixels that a capital is not stretched: at least a screen pixel a texture pixel.
       const capOnScreenPx = capDegrees * got.pixelsPerDegree;

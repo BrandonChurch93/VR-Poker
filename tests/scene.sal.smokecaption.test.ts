@@ -8,7 +8,7 @@ import { emptyWorld, type FrameInfo } from "../src/core/world";
 import { builtCigarTip, builtSal, builtState } from "../src/scenes/sal/built";
 import { cigarTipNow, cigarTipOf } from "../src/scenes/sal/built/measure";
 import salPlaces from "../src/scenes/sal/built/places.json";
-import { placesOf } from "../src/scenes/sal/built/places.tool";
+import { headSkirtBelowY, placesOf } from "../src/scenes/sal/built/places.tool";
 import { BUILT_FILES_ON_MAIN } from "../src/scenes/sal/built/shipped";
 import { joinFromDisk } from "../src/scenes/sal/built/testing";
 import { SAL } from "../src/scenes/sal/character";
@@ -161,11 +161,18 @@ describe("Call 226 pt 4: built cigar smoke start and built head caption box", ()
       const box155 = headBox(world, "Sal", config, { Sal: scaled.head });
       const poseOff = manPose(world, "Sal").head.map((n, i) => n - trunkAtRest(SAL, config).head[i]!);
       const skin = man.head.skins[0]!.mesh;
+      const skirtBelowY = headSkirtBelowY(skin);
       man.root.updateWorldMatrix(true, true);
       const v = new THREE.Vector3();
       let outside = 0;
+      let excludedSkirt = 0;
       for (let i = 0; i < skin.geometry.attributes.position!.count; i++) {
-        skin.getVertexPosition(i, v).applyMatrix4(skin.matrixWorld);
+        skin.getVertexPosition(i, v);
+        if (v.y < skirtBelowY) {
+          excludedSkirt++;
+          continue;
+        }
+        v.applyMatrix4(skin.matrixWorld);
         const vx = v.x + poseOff[0]!;
         const vy = v.y + poseOff[1]!;
         const vz = v.z + poseOff[2]!;
@@ -175,6 +182,7 @@ describe("Call 226 pt 4: built cigar smoke start and built head caption box", ()
           vz < box155.min[2] - 1e-3 || vz > box155.max[2] + 1e-3
         ) outside++;
       }
+      expect(excludedSkirt).toBe(75);
       expect(outside).toBe(0);
 
       // Caption placed against the 1.55x headBox sits completely clear of the 1.55x head in the seat view
@@ -191,6 +199,34 @@ describe("Call 226 pt 4: built cigar smoke start and built head caption box", ()
       console.log(
         `MEASURED Call 226 pt 4: built cigarTip ${tipAtRest!.map((n) => n.toFixed(4)).join(", ")} (vs static ${look.smoke.thread.starts[0]!.join(", ")}); 1.55x head radius ${scaled.head.radiusM.toFixed(4)} m (crown maxY ${box155.max[1].toFixed(4)} m), caption clear=${!overlaps(capRect, headRect)}`,
       );
+    } finally {
+      if (prevBody === undefined) delete process.env.FACES_BODY_DIR;
+      else process.env.FACES_BODY_DIR = prevBody;
+      if (prevHead === undefined) delete process.env.FACES_HEAD_DIR;
+      else process.env.FACES_HEAD_DIR = prevHead;
+    }
+  });
+
+  it("B1471 (3): Sal film head skin leaves out exactly 75 neck-skirt vertices under headSkirtBelowY", async () => {
+    const prevBody = process.env.FACES_BODY_DIR;
+    const prevHead = process.env.FACES_HEAD_DIR;
+    process.env.FACES_BODY_DIR = "public/assets/men";
+    process.env.FACES_HEAD_DIR = "public/assets/men";
+    try {
+      const man = await joinFromDisk("film");
+      const skin = man.head.skins[0]!.mesh;
+      const skirtBelowY = headSkirtBelowY(skin);
+      const pos = skin.geometry.attributes.position!;
+      const v = new THREE.Vector3();
+      let excludedSkirt = 0;
+      let includedHead = 0;
+      for (let i = 0; i < pos.count; i++) {
+        skin.getVertexPosition(i, v);
+        if (v.y < skirtBelowY) excludedSkirt++;
+        else includedHead++;
+      }
+      expect(excludedSkirt).toBe(75);
+      expect(includedHead).toBe(pos.count - 75);
     } finally {
       if (prevBody === undefined) delete process.env.FACES_BODY_DIR;
       else process.env.FACES_BODY_DIR = prevBody;

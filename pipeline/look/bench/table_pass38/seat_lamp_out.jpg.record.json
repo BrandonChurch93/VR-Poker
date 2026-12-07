@@ -1,0 +1,33 @@
+{
+ "what": "the seat view (room.v1), lamp out: the bottle, the player's glass before it and Donnie's glass behind it; Sal's glass; Vince's glass; the ashtray; the ranking card, each at 3x, top to bottom; the left tree's still on the left, the right tree's on the right",
+ "left": {
+  "tree": {
+   "commit": "55bb11c6694c3eec8eeee832f6028f3d65f02018",
+   "parents": [
+    "497f8022da98334ea71a30ed51d35ee3cca670da",
+    "b164efe793e4232cec3d678eead2d07ddf0c1591"
+   ],
+   "made": "Dec 5, 2026, 10:13 PM MT"
+  },
+  "note": "scratch 55bb11c6 (never pushed): the joiner's bc8c0ed8 + the heads' c05cb12f + the table's b164efe7, before step (a)"
+ },
+ "right": {
+  "tree": {
+   "commit": "db7a258b7b1a33fb5ac634aa1120dfc618efc6e8",
+   "parents": [
+    "497f8022da98334ea71a30ed51d35ee3cca670da",
+    "3df2c76eb55f69e99c1c271fdf69519ad007d9a1"
+   ],
+   "made": "Dec 5, 2026, 10:24 PM MT"
+  },
+  "note": "scratch db7a258b (never pushed): the same base + the table's 3df2c76eb55f69e99c1c271fdf69519ad007d9a1, step (a)"
+ },
+ "commit": "db7a258b7b1a33fb5ac634aa1120dfc618efc6e8",
+ "tier": "rough",
+ "format": "1280x720",
+ "preset": "hand.before-draw",
+ "frame": 33,
+ "heads": "c05cb12fa07821d796baff1e361bb065b7cceaa7 (origin agent/tripo-heads-in-game, merge 7), in both trees",
+ "madeBy": "pipeline/look/bench/table_pass38/draw.sh in each tree, then sheets.py",
+ "numbers": "none is read from this JPEG's pixels; counts.json is read from the PNG stills"
+}

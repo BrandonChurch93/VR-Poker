@@ -1,0 +1,33 @@
+{
+ "glass_far.jpg": [
+  {
+   "pixels": 11773,
+   "box": [
+    849,
+    528,
+    1026,
+    703
+   ],
+   "gapPx": 14.3,
+   "from": [
+    1026,
+    685
+   ],
+   "to": [
+    1039,
+    691
+   ],
+   "betweenRgb": [
+    22.2,
+    28.9,
+    39.1
+   ],
+   "betweenBlueOrGrey": "9 of 9",
+   "widerBandPieceReachesAnEdge": true,
+   "widerBandPiecePixels": 26676
+  }
+ ],
+ "house_far.jpg": [],
+ "ranking_far.jpg": [],
+ "roll_far.jpg": []
+}

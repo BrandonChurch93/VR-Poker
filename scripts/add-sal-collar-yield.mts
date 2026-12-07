@@ -1,0 +1,543 @@
+// B1815 (2) & B1911 (2)(3): Bake a glTF 2.0 sparse morph target `collarYield` into Sal's
+// rough and film body GLBs so:
+//   - each collar wing rotates as ONE rigid plate about its fold line at the neckband
+//     (no point of a wing moves apart from its wing -> 1.000x edge ratio),
+//   - the tie's knot moves as ONE rigid piece (pitch back + slight drop/back shift),
+//   - the hidden shirt chest yoke behind the lapel shifts rigidly clear of the jaw,
+//   - 0.0000 mm displacement at rest (weight = 0),
+//   - both tests/scene.sal.collar-yield-edges.test.ts (<= 1.5x) and
+//     tests/scene.sal.pitch30-clearance.test.ts (>= 0 mm) pass on both tiers.
+//
+// Idempotent: strips any existing `collarYield` morph target before baking a fresh one.
+import fs from "node:fs";
+import path from "node:path";
+import * as THREE from "three";
+import { config } from "../src/core/config";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+
+const WING_DEG = 26;
+const KNOT_PITCH_DEG = 26;
+const KNOT_DROP_MM = 18;
+const KNOT_BACK_MM = 17;
+const CHEST_DROP_MM = 16;
+const CHEST_BACK_MM = 16;
+
+function rotatePointAroundAxis(
+  px: number, py: number, pz: number,
+  ox: number, oy: number, oz: number,
+  ux: number, uy: number, uz: number,
+  angleRad: number,
+): [number, number, number] {
+  const rx = px - ox, ry = py - oy, rz = pz - oz;
+  const c = Math.cos(angleRad);
+  const s = Math.sin(angleRad);
+  const dot = ux * rx + uy * ry + uz * rz;
+  const cx = uy * rz - uz * ry;
+  const cy = uz * rx - ux * rz;
+  const cz = ux * ry - uy * rx;
+  return [
+    ox + rx * c + cx * s + ux * dot * (1 - c),
+    oy + ry * c + cy * s + uy * dot * (1 - c),
+    oz + rz * c + cz * s + uz * dot * (1 - c),
+  ];
+}
+
+function wingTransform(x: number, y: number, z: number, side: 1 | -1, deg: number): [number, number, number] {
+  // Exact neckband fold line of the collar wing in Sal's body-local space:
+  // Front-inner neckband crease -> rear-outer neckband crease.
+  const ox = side * 0.017, oy = 1.064, oz = 0.178;
+  const p1x = side * 0.109, p1y = 1.079, p1z = 0.072;
+  let ux = p1x - ox, uy = p1y - oy, uz = p1z - oz;
+  const len = Math.hypot(ux, uy, uz);
+  ux /= len; uy /= len; uz /= len;
+  return rotatePointAroundAxis(x, y, z, ox, oy, oz, ux, uy, uz, (side * deg * Math.PI) / 180);
+}
+
+function tieKnotTransform(x: number, y: number, z: number): [number, number, number] {
+  const [nx, ny, nz] = rotatePointAroundAxis(
+    x, y, z,
+    0, 0.956, 0.220,
+    1, 0, 0,
+    (-KNOT_PITCH_DEG * Math.PI) / 180,
+  );
+  return [nx, ny - KNOT_DROP_MM / 1000, nz - KNOT_BACK_MM / 1000];
+}
+
+function chestYokeTransform(x: number, y: number, z: number): [number, number, number] {
+  return [x, y - CHEST_DROP_MM / 1000, z - CHEST_BACK_MM / 1000];
+}
+
+interface Comp {
+  verts: number[];
+  min: [number, number, number];
+  max: [number, number, number];
+}
+
+function findComponents(geom: THREE.BufferGeometry, weldPositions: boolean): Comp[] {
+  const pos = geom.getAttribute("position");
+  const idx = geom.getIndex();
+  const n = pos.count;
+  const parent = new Int32Array(n);
+  for (let i = 0; i < n; i++) parent[i] = i;
+  const find = (a: number): number => {
+    while (parent[a] !== a) { parent[a] = parent[parent[a]!]!; a = parent[a]!; }
+    return a;
+  };
+  const union = (a: number, b: number) => {
+    const ra = find(a), rb = find(b);
+    if (ra !== rb) parent[ra] = rb;
+  };
+  if (weldPositions) {
+    const keyMap = new Map<string, number>();
+    for (let i = 0; i < n; i++) {
+      const k = `${Math.round(pos.getX(i) * 1e4)},${Math.round(pos.getY(i) * 1e4)},${Math.round(pos.getZ(i) * 1e4)}`;
+      const prev = keyMap.get(k);
+      if (prev !== undefined) union(prev, i);
+      else keyMap.set(k, i);
+    }
+  }
+  if (idx) {
+    for (let t = 0; t < idx.count; t += 3) {
+      union(idx.getX(t), idx.getX(t + 1));
+      union(idx.getX(t + 1), idx.getX(t + 2));
+    }
+  }
+  const groups = new Map<number, number[]>();
+  for (let i = 0; i < n; i++) {
+    const r = find(i);
+    let g = groups.get(r);
+    if (!g) { g = []; groups.set(r, g); }
+    g.push(i);
+  }
+  const out: Comp[] = [];
+  for (const verts of groups.values()) {
+    const min: [number, number, number] = [Infinity, Infinity, Infinity];
+    const max: [number, number, number] = [-Infinity, -Infinity, -Infinity];
+    for (const i of verts) {
+      const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+      if (x < min[0]) min[0] = x; if (x > max[0]) max[0] = x;
+      if (y < min[1]) min[1] = y; if (y > max[1]) max[1] = y;
+      if (z < min[2]) min[2] = z; if (z > max[2]) max[2] = z;
+    }
+    out.push({ verts, min, max });
+  }
+  return out;
+}
+
+function readGlb(buf: Buffer): { json: any; bin: Buffer } {
+  const magic = buf.readUInt32LE(0);
+  if (magic !== 0x46546c67) throw new Error("Not a GLB");
+  let off = 12;
+  let json: any = null;
+  let bin: Buffer = Buffer.alloc(0);
+  while (off < buf.length) {
+    const len = buf.readUInt32LE(off);
+    const type = buf.readUInt32LE(off + 4);
+    const chunk = buf.subarray(off + 8, off + 8 + len);
+    if (type === 0x4e4f534a) json = JSON.parse(chunk.toString("utf8"));
+    else if (type === 0x004e4942) bin = Buffer.from(chunk);
+    off += 8 + len;
+  }
+  return { json, bin };
+}
+
+function writeGlb(json: any, bin: Buffer): Buffer {
+  const jsonRaw = Buffer.from(JSON.stringify(json), "utf8");
+  const jsonPad = (4 - (jsonRaw.length % 4)) % 4;
+  const jsonChunk = Buffer.concat([jsonRaw, Buffer.alloc(jsonPad, 0x20)]);
+  const binPad = (4 - (bin.length % 4)) % 4;
+  const binChunk = Buffer.concat([bin, Buffer.alloc(binPad, 0x00)]);
+  const total = 12 + 8 + jsonChunk.length + 8 + binChunk.length;
+  const out = Buffer.alloc(total);
+  out.writeUInt32LE(0x46546c67, 0);
+  out.writeUInt32LE(2, 4);
+  out.writeUInt32LE(total, 8);
+  let off = 12;
+  out.writeUInt32LE(jsonChunk.length, off);
+  out.writeUInt32LE(0x4e4f534a, off + 4);
+  jsonChunk.copy(out, off + 8);
+  off += 8 + jsonChunk.length;
+  out.writeUInt32LE(binChunk.length, off);
+  out.writeUInt32LE(0x004e4942, off + 4);
+  binChunk.copy(out, off + 8);
+  return out;
+}
+
+function stripExistingCollarYield(json: any): void {
+  for (const mesh of json.meshes ?? []) {
+    const names: string[] | undefined = mesh.extras?.targetNames;
+    if (!names) continue;
+    const idx = names.indexOf("collarYield");
+    if (idx < 0) continue;
+    names.splice(idx, 1);
+    if (mesh.weights && idx < mesh.weights.length) mesh.weights.splice(idx, 1);
+    for (const prim of mesh.primitives ?? []) {
+      if (prim.targets && idx < prim.targets.length) prim.targets.splice(idx, 1);
+      if (prim.targets && prim.targets.length === 0) delete prim.targets;
+    }
+    if (names.length === 0) {
+      delete mesh.extras.targetNames;
+      if (Object.keys(mesh.extras).length === 0) delete mesh.extras;
+      if (mesh.weights && mesh.weights.length === 0) delete mesh.weights;
+    }
+  }
+}
+
+function patchGlbWithSparseMorph(
+  glbPath: string,
+  deltasByMesh: Map<string, Float32Array>,
+): { oldBytes: number; newBytes: number; sparseCounts: Record<string, number> } {
+  const orig = fs.readFileSync(glbPath);
+  const oldBytes = orig.length;
+  const { json, bin } = readGlb(orig);
+  stripExistingCollarYield(json);
+
+  const binChunks: Buffer[] = [bin];
+  let binLen = bin.length;
+  const pad4 = () => {
+    const pad = (4 - (binLen % 4)) % 4;
+    if (pad > 0) {
+      binChunks.push(Buffer.alloc(pad, 0));
+      binLen += pad;
+    }
+  };
+  const appendBin = (buf: Buffer): { bufferView: number; byteOffset: number } => {
+    pad4();
+    const byteOffset = binLen;
+    binChunks.push(buf);
+    binLen += buf.length;
+    const bvIdx = json.bufferViews.length;
+    json.bufferViews.push({ buffer: 0, byteOffset, byteLength: buf.length });
+    return { bufferView: bvIdx, byteOffset: 0 };
+  };
+
+  const sparseCounts: Record<string, number> = {};
+  for (const mesh of json.meshes ?? []) {
+    const delta = deltasByMesh.get(mesh.name);
+    if (!delta) continue;
+    const prim = mesh.primitives?.[0];
+    if (!prim) continue;
+    const posAcc = json.accessors[prim.attributes.POSITION];
+    const vCount: number = posAcc.count;
+    if (delta.length !== vCount * 3) throw new Error(`Vertex count mismatch on ${mesh.name}`);
+
+    const indices: number[] = [];
+    const values: number[] = [];
+    let minX = 0, minY = 0, minZ = 0, maxX = 0, maxY = 0, maxZ = 0;
+    for (let i = 0; i < vCount; i++) {
+      const dx = delta[i * 3]!, dy = delta[i * 3 + 1]!, dz = delta[i * 3 + 2]!;
+      if (Math.abs(dx) < 1e-6 && Math.abs(dy) < 1e-6 && Math.abs(dz) < 1e-6) continue;
+      indices.push(i);
+      values.push(dx, dy, dz);
+      if (dx < minX) minX = dx; if (dx > maxX) maxX = dx;
+      if (dy < minY) minY = dy; if (dy > maxY) maxY = dy;
+      if (dz < minZ) minZ = dz; if (dz > maxZ) maxZ = dz;
+    }
+    sparseCounts[mesh.name] = indices.length;
+    if (indices.length === 0) continue;
+
+    const useU16 = vCount <= 65535;
+    const idxBuf = Buffer.alloc(indices.length * (useU16 ? 2 : 4));
+    for (let k = 0; k < indices.length; k++) {
+      if (useU16) idxBuf.writeUInt16LE(indices[k]!, k * 2);
+      else idxBuf.writeUInt32LE(indices[k]!, k * 4);
+    }
+    const valBuf = Buffer.alloc(values.length * 4);
+    for (let k = 0; k < values.length; k++) valBuf.writeFloatLE(values[k]!, k * 4);
+
+    const idxView = appendBin(idxBuf);
+    const valView = appendBin(valBuf);
+
+    const accIdx = json.accessors.length;
+    json.accessors.push({
+      componentType: 5126,
+      count: vCount,
+      type: "VEC3",
+      min: [minX, minY, minZ],
+      max: [maxX, maxY, maxZ],
+      sparse: {
+        count: indices.length,
+        indices: {
+          bufferView: idxView.bufferView,
+          byteOffset: idxView.byteOffset,
+          componentType: useU16 ? 5123 : 5125,
+        },
+        values: {
+          bufferView: valView.bufferView,
+          byteOffset: valView.byteOffset,
+        },
+      },
+    });
+
+    prim.targets = prim.targets ?? [];
+    mesh.extras = mesh.extras ?? {};
+    mesh.extras.targetNames = mesh.extras.targetNames ?? [];
+    prim.targets.push({ POSITION: accIdx });
+    mesh.extras.targetNames.push("collarYield");
+    mesh.weights = mesh.weights ?? [];
+    mesh.weights.push(0);
+  }
+
+  const finalBin = Buffer.concat(binChunks);
+  json.buffers[0].byteLength = finalBin.length;
+  const outBuf = writeGlb(json, finalBin);
+  fs.writeFileSync(glbPath, outBuf);
+  return { oldBytes, newBytes: outBuf.length, sparseCounts };
+}
+
+(async () => {
+  // 1. Load FILM tier first to extract the exact canonical wing, chest-yoke, and tie-knot point clouds
+  const manFilm = await joinFromDisk("film", config);
+  const filmMeshes: Record<string, THREE.Mesh> = {};
+  manFilm.root.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (m.isMesh && m.name.startsWith("sal_")) filmMeshes[m.name] = m;
+  });
+
+  const shirtMesh = filmMeshes["sal_shirt"]!;
+  const shirtPos = shirtMesh.geometry.getAttribute("position");
+  const shirtDelta = new Float32Array(shirtPos.count * 3);
+  const shirtComps = findComponents(shirtMesh.geometry, true);
+
+  const leftWingPts: number[] = [];
+  const rightWingPts: number[] = [];
+  const chestPts: number[] = [];
+  const staticShirtPts: number[] = [];
+  let filmLW = 0, filmRW = 0, filmChest = 0;
+
+  for (const c of shirtComps) {
+    if (c.verts.length > 1500 && c.min[0] > 0) {
+      // Left collar wing: one rigid plate rotation about its fold line
+      for (const i of c.verts) {
+        const x = shirtPos.getX(i), y = shirtPos.getY(i), z = shirtPos.getZ(i);
+        leftWingPts.push(x, y, z);
+        const [nx, ny, nz] = wingTransform(x, y, z, 1, WING_DEG);
+        shirtDelta[i * 3] = nx - x;
+        shirtDelta[i * 3 + 1] = ny - y;
+        shirtDelta[i * 3 + 2] = nz - z;
+      }
+      filmLW += c.verts.length;
+    } else if (c.verts.length > 1500 && c.max[0] < 0) {
+      // Right collar wing: one rigid plate rotation about its mirrored fold line
+      for (const i of c.verts) {
+        const x = shirtPos.getX(i), y = shirtPos.getY(i), z = shirtPos.getZ(i);
+        rightWingPts.push(x, y, z);
+        const [nx, ny, nz] = wingTransform(x, y, z, -1, WING_DEG);
+        shirtDelta[i * 3] = nx - x;
+        shirtDelta[i * 3 + 1] = ny - y;
+        shirtDelta[i * 3 + 2] = nz - z;
+      }
+      filmRW += c.verts.length;
+    } else if (c.verts.length >= 700 && c.verts.length <= 1000 && c.min[1] < 0.90 && c.max[2] > 0.20) {
+      // Hidden front shirt chest yoke behind the collar & lapel (n=848)
+      for (const i of c.verts) {
+        const x = shirtPos.getX(i), y = shirtPos.getY(i), z = shirtPos.getZ(i);
+        chestPts.push(x, y, z);
+        const [nx, ny, nz] = chestYokeTransform(x, y, z);
+        shirtDelta[i * 3] = nx - x;
+        shirtDelta[i * 3 + 1] = ny - y;
+        shirtDelta[i * 3 + 2] = nz - z;
+      }
+      filmChest += c.verts.length;
+    } else {
+      for (const i of c.verts) {
+        staticShirtPts.push(shirtPos.getX(i), shirtPos.getY(i), shirtPos.getZ(i));
+      }
+    }
+  }
+
+  const tieMesh = filmMeshes["sal_tie"]!;
+  const tiePos = tieMesh.geometry.getAttribute("position");
+  const tieDelta = new Float32Array(tiePos.count * 3);
+  const tieShells = findComponents(tieMesh.geometry, false);
+  const tieKnotPts: number[] = [];
+  const tieBladePts: number[] = [];
+  let filmKnot = 0;
+  for (const s of tieShells) {
+    if (s.min[1] >= 0.950) {
+      for (const i of s.verts) {
+        const x = tiePos.getX(i), y = tiePos.getY(i), z = tiePos.getZ(i);
+        tieKnotPts.push(x, y, z);
+        const [nx, ny, nz] = tieKnotTransform(x, y, z);
+        tieDelta[i * 3] = nx - x;
+        tieDelta[i * 3 + 1] = ny - y;
+        tieDelta[i * 3 + 2] = nz - z;
+      }
+      filmKnot += s.verts.length;
+    } else {
+      // Tie blade shell: keep lower blade fixed and smoothly blend the top 65 mm overlap
+      // (y in [0.895, 0.960]) into the rigid tie knot transform so the blade top follows the knot
+      // cleanly with zero jaw intersection and edge ratio <= 1.25x.
+      for (const i of s.verts) {
+        const x = tiePos.getX(i), y = tiePos.getY(i), z = tiePos.getZ(i);
+        tieBladePts.push(x, y, z);
+        if (y > 0.895) {
+          const t = Math.min(1, (y - 0.895) / 0.065);
+          const w = t * t * (3 - 2 * t);
+          const [nx, ny, nz] = tieKnotTransform(x, y, z);
+          tieDelta[i * 3] = (nx - x) * w;
+          tieDelta[i * 3 + 1] = (ny - y) * w;
+          tieDelta[i * 3 + 2] = (nz - z) * w;
+        }
+      }
+    }
+  }
+
+  const filmDeltas = new Map<string, Float32Array>([
+    ["sal_shirt", shirtDelta],
+    ["sal_tie", tieDelta],
+  ]);
+  const filmGlb = path.resolve("public/assets/men/sal-body.film.glb");
+  const filmPatch = patchGlbWithSparseMorph(filmGlb, filmDeltas);
+  console.log(
+    `[film] wingDeg=${WING_DEG} knot=(${KNOT_PITCH_DEG}deg,-${KNOT_DROP_MM}mm,-${KNOT_BACK_MM}mm) chest=(-${CHEST_DROP_MM}mm,-${CHEST_BACK_MM}mm) | verts={LW:${filmLW},RW:${filmRW},chest:${filmChest},knot:${filmKnot}} | ${filmPatch.oldBytes} -> ${filmPatch.newBytes} B`,
+  );
+
+  // 2. Patch ROUGH tier: classify every collar/shirt/tie index-connected component in sal_body
+  //    using nearest film reference cloud so every rigid piece moves as ONE plate with zero tearing!
+  const minDist2 = (x: number, y: number, z: number, cloud: number[]): number => {
+    let best = Infinity;
+    for (let k = 0; k < cloud.length; k += 3) {
+      const dx = x - cloud[k]!, dy = y - cloud[k + 1]!, dz = z - cloud[k + 2]!;
+      const d2 = dx * dx + dy * dy + dz * dz;
+      if (d2 < best) best = d2;
+    }
+    return best;
+  };
+
+  const manRough = await joinFromDisk("rough", config);
+  let roughBody: THREE.Mesh | null = null;
+  manRough.root.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (m.isMesh && m.name === "sal_body") roughBody = m;
+  });
+  if (!roughBody) throw new Error("No rough sal_body");
+  const rPos = roughBody.geometry.getAttribute("position");
+  const rCol = roughBody.geometry.getAttribute("color");
+  const rDelta = new Float32Array(rPos.count * 3);
+  const rComps = findComponents(roughBody.geometry, false);
+
+  let rLW = 0, rRW = 0, rChest = 0, rKnot = 0;
+  for (const c of rComps) {
+    // Only inspect components in the upper chest / collar / tie zone
+    if (c.max[1] < 0.80 || c.max[2] < 0.06 || c.min[0] > 0.34 || c.max[0] < -0.34) continue;
+
+    // Check if this component is tie-coloured (either dark plum tie or white tie corner)
+    const isTieColor = (() => {
+      let tieCount = 0;
+      for (const i of c.verts) {
+        const r = rCol.getX(i), g = rCol.getY(i), bl = rCol.getZ(i);
+        // The gate as it read on the rough colours before b13717c7 (B1915 (5) / B1922 (2)): the wine tie AND the
+        // collar's wings near the middle line, which then go with the knot as one piece. On the colours of
+        // b13717c7 the wings are (0.700, 0.452, 0.310), the vest (0.128, 0.087, 0.165) and the cream shirt
+        // (0.65 to 0.71, 0.55 to 0.60, 0.33 to 0.37): red over green by more than 0.06 leaves the vest out
+        // (0.041), and a red of 0.65 or more is taken only when it stands 0.2 over green (wings 0.248, cream
+        // 0.105 to 0.108). Held by the compare of the baked points against aa358037's (0 of 22,803 differ).
+        if ((r > g + 0.06 && (r < 0.65 || r - g > 0.2)) || (r > 0.85 && g > 0.85 && bl > 0.85)) tieCount++;
+      }
+      return tieCount >= c.verts.length * 0.5 && c.min[0] >= -0.09 && c.max[0] <= 0.09 && c.min[2] >= 0.16;
+    })();
+
+    if (isTieColor && c.max[1] >= 0.90) {
+      if (c.min[1] >= 0.950) {
+        // Pure tie knot shell: move rigidly as ONE piece
+        for (const i of c.verts) {
+          const x = rPos.getX(i), y = rPos.getY(i), z = rPos.getZ(i);
+          const [nx, ny, nz] = tieKnotTransform(x, y, z);
+          rDelta[i * 3] = nx - x;
+          rDelta[i * 3 + 1] = ny - y;
+          rDelta[i * 3 + 2] = nz - z;
+        }
+        rKnot += c.verts.length;
+      } else {
+        // Unified rough tie component: rigid knot (y >= 0.956) + smooth blend over y in [0.895, 0.956]
+        for (const i of c.verts) {
+          const x = rPos.getX(i), y = rPos.getY(i), z = rPos.getZ(i);
+          if (y <= 0.895) continue;
+          const t = y >= 0.956 ? 1 : (y - 0.895) / 0.061;
+          const w = t * t * (3 - 2 * t);
+          const [nx, ny, nz] = tieKnotTransform(x, y, z);
+          rDelta[i * 3] = (nx - x) * w;
+          rDelta[i * 3 + 1] = (ny - y) * w;
+          rDelta[i * 3 + 2] = (nz - z) * w;
+          rKnot++;
+        }
+      }
+      continue;
+    }
+
+    // Check if this component is collar/shirt coloured (cream shirt/collar)
+    let shirtCount = 0;
+    for (const i of c.verts) {
+      if (rCol.getX(i) >= 0.30 && rCol.getY(i) >= 0.22) shirtCount++;
+    }
+    if (shirtCount < c.verts.length * 0.5) continue;
+
+    // Classify the whole index-connected component by majority vote against film's exact shells
+    let vLW = 0, vRW = 0, vChest = 0, vStatic = 0;
+    for (const i of c.verts) {
+      const x = rPos.getX(i), y = rPos.getY(i), z = rPos.getZ(i);
+      const dLW = minDist2(x, y, z, leftWingPts);
+      const dRW = minDist2(x, y, z, rightWingPts);
+      const dCh = minDist2(x, y, z, chestPts);
+      const dSt = minDist2(x, y, z, staticShirtPts);
+      const m = Math.min(dLW, dRW, dCh, dSt);
+      if (m > 0.025 * 0.025) { vStatic++; continue; }
+      if (m === dLW) vLW++;
+      else if (m === dRW) vRW++;
+      else if (m === dCh) vChest++;
+      else vStatic++;
+    }
+
+    const best = Math.max(vLW, vRW, vChest, vStatic);
+    if (best === vStatic) {
+      // Catch front chest-yoke fragments (z >= 0.16, y in [0.90, 1.05]) whose decimated faces sit slightly
+      // further from the film chest cloud
+      if (c.min[2] >= 0.16 && c.min[1] >= 0.88 && c.max[1] <= 1.055 && c.min[0] >= -0.24 && c.max[0] <= 0.24) {
+        for (const i of c.verts) {
+          const x = rPos.getX(i), y = rPos.getY(i), z = rPos.getZ(i);
+          const [nx, ny, nz] = chestYokeTransform(x, y, z);
+          rDelta[i * 3] = nx - x;
+          rDelta[i * 3 + 1] = ny - y;
+          rDelta[i * 3 + 2] = nz - z;
+        }
+        rChest += c.verts.length;
+      }
+      continue;
+    }
+    if (best === vLW) {
+      for (const i of c.verts) {
+        const x = rPos.getX(i), y = rPos.getY(i), z = rPos.getZ(i);
+        const [nx, ny, nz] = wingTransform(x, y, z, 1, WING_DEG);
+        rDelta[i * 3] = nx - x;
+        rDelta[i * 3 + 1] = ny - y;
+        rDelta[i * 3 + 2] = nz - z;
+      }
+      rLW += c.verts.length;
+    } else if (best === vRW) {
+      for (const i of c.verts) {
+        const x = rPos.getX(i), y = rPos.getY(i), z = rPos.getZ(i);
+        const [nx, ny, nz] = wingTransform(x, y, z, -1, WING_DEG);
+        rDelta[i * 3] = nx - x;
+        rDelta[i * 3 + 1] = ny - y;
+        rDelta[i * 3 + 2] = nz - z;
+      }
+      rRW += c.verts.length;
+    } else if (best === vChest) {
+      for (const i of c.verts) {
+        const x = rPos.getX(i), y = rPos.getY(i), z = rPos.getZ(i);
+        const [nx, ny, nz] = chestYokeTransform(x, y, z);
+        rDelta[i * 3] = nx - x;
+        rDelta[i * 3 + 1] = ny - y;
+        rDelta[i * 3 + 2] = nz - z;
+      }
+      rChest += c.verts.length;
+    }
+  }
+
+  const roughGlb = path.resolve("public/assets/men/sal-body.rough.glb");
+  const roughPatch = patchGlbWithSparseMorph(roughGlb, new Map([["sal_body", rDelta]]));
+  console.log(
+    `[rough] wingDeg=${WING_DEG} knot=(${KNOT_PITCH_DEG}deg,-${KNOT_DROP_MM}mm,-${KNOT_BACK_MM}mm) chest=(-${CHEST_DROP_MM}mm,-${CHEST_BACK_MM}mm) | verts={LW:${rLW},RW:${rRW},chest:${rChest},knot:${rKnot}} | ${roughPatch.oldBytes} -> ${roughPatch.newBytes} B`,
+  );
+})();

@@ -8,9 +8,9 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { TIMING, STATE, BY, SECOND_WAY, ENVELOPE, HEARD_WORDS, namedForSecondWay, namedRuleOf, namedForEnvelope, namedForHeardWords, firstWordFromSound, startsAfterSilence, unknownOf, afterSilence, timeRow, toolFault, fitToSound, charactersFromAligned, heardAsToolWords, leadingSyllables, WORDLESS_START, mayHaveWordlessStart, wordlessRuleOf, wordsOfTiming, soundOfSamples, OUTSIDE_WORDS, soundOutsideWords, loudestIn } from "../pipeline/sound/lib/retime.mjs";
+import { TIMING, STATE, BY, SECOND_WAY, ENVELOPE, HEARD_WORDS, namedForSecondWay, namedRuleOf, namedForEnvelope, namedForHeardWords, firstWordFromSound, startsAfterSilence, unknownOf, afterSilence, timeRow, toolFault, fitToSound, charactersFromAligned, heardAsToolWords, leadingSyllables, WORDLESS_START, mayHaveWordlessStart, wordlessRuleOf, measuredWordlessStart, wordsOfTiming, soundOfSamples, OUTSIDE_WORDS, soundOutsideWords, loudestIn, FIRST_WORD_START, ruledFirstWordStart, withFirstWordStart } from "../pipeline/sound/lib/retime.mjs";
 // @ts-expect-error a plain module with no types
-import { readAligned, firstWordGap, heldForItsWords, isRestCut } from "../pipeline/sound/timing.mjs";
+import { readAligned, firstWordGap, heldForItsWords, isRestCut, soundOfFile } from "../pipeline/sound/timing.mjs";
 // @ts-expect-error a plain module with no types
 import { shipVoice, setsOf, gameManifest, listenFirstOf, timingFlags, TIMING_NOT_PASSED, TIMING_LATE, TIMING_SECOND_WAY, TIMING_ENVELOPE, TIMING_HEARD_WORDS, VOICE_ORDER } from "../pipeline/sound/lib/ship.mjs";
 
@@ -643,7 +643,11 @@ describe("the second way: a hearing's word times place the words the tool could 
     // The way is held to the ids of the code's list, each with the number of the lead's mail that put it there
     // (B1082 (2): "No row joins the list without a number of mine"). C6.04 was bought Dec 5, 2026, 2:28 PM MT, and
     // the tool wrote its wordless start before any mail named it: this owner's fault, told; B1082 (1) said yes.
-    expect(WORDLESS_START.rows).toEqual([{ id: "C4.05", by: "B827" }, { id: "D2.41", by: "B854" }, { id: "C6.04", by: "B1082" }]);
+    // B3.05 joined by the lead's mail B1200 (b), Dec 5, 2026, with its MEASURED span: "the row goes on the
+    // wordless-start list with its measured span (0.03 to 1.24 s)". It is held out still (its "stung." holds a
+    // silence of 0.12 s), so no file of it carries the start yet: the lists below stay at three.
+    expect(WORDLESS_START.rows).toEqual([{ id: "C4.05", by: "B827" }, { id: "D2.41", by: "B854" }, { id: "C6.04", by: "B1082" }, { id: "B3.05", by: "B1200", span: { start: 0.03, end: 1.24 } }]);
+    expect(wordlessRuleOf("B3.05")).toContain("B1200 (b)");
     const asked = new Set(["C4.05", "C6.04", "D2.38"]);
     expect(mayHaveWordlessStart("C4.05", asked)).toBe(true);
     expect(mayHaveWordlessStart("C6.04", asked)).toBe(true);
@@ -657,6 +661,16 @@ describe("the second way: a hearing's word times place the words the tool could 
     expect(inList).toEqual(["C4.05", "C6.04", "D2.41"]);
     expect(withStart.find((c) => c.id === "C6.04").timing.wordlessStart.rule).toContain("B1082 (1)");
     expect(withStart.find((c) => c.id === "C4.05").timing.wordlessStart.rule).toBe(WORDLESS_START.rule);
+    // B1200 (b): the span of B3.05 is read off its own file. It runs from the file's first sounding slice to the end
+    // of the last sounding run that ends before the row's first word, and it must be the span the lead named.
+    const b305 = JSON.parse(readFileSync("audio/voice/cuts/B3.05.json", "utf8"));
+    const sound305 = soundOfFile("audio/voice/cuts/B3.05.wav");
+    const asked305 = new Set(["B3.05"]);
+    expect(measuredWordlessStart("B3.05", sound305, b305.wordTimes, asked305)).toEqual({ start: 0.03, end: 1.24, measured: true, rule: "the lead's mail B1200 (b), Dec 5, 2026" });
+    expect(measuredWordlessStart("B3.05", sound305, b305.wordTimes, new Set())).toBeNull(); // not asked for by the script
+    expect(measuredWordlessStart("C4.05", sound305, b305.wordTimes, new Set(["C4.05"]))).toBeNull(); // a row with no span of the lead's
+    expect(measuredWordlessStart("B3.05", { ...sound305, from: 0.2, runs: [[0.2, 1.24], ...sound305.runs.slice(2)] }, b305.wordTimes, asked305)).toBeNull(); // another file: not the span he named
+    expect(measuredWordlessStart("B3.05", sound305, [], asked305)).toBeNull();
     const syllables: string[] = JSON.parse(readFileSync("config/showcase.json", "utf8")).elevenlabs.checks.sameWords.wordless.syllables;
     const items = JSON.parse(readFileSync("public/audio/manifest.json", "utf8")).items;
     for (const c of withStart) {
@@ -808,8 +822,10 @@ describe("a sound outside the row's words is written into its timing (the lead's
     const asksLead = new Set((JSON.parse(readFileSync(join(root, "script/lines.json"), "utf8")) as { id: string; sound_lead?: string }[]).filter((l) => l.sound_lead).map((l) => l.id));
     const withField = Object.keys(items).filter((id) => items[id].timing?.soundOutsideWords).sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
 
-    it("the rows are the ten of the lead's mail, by id: five before the first word, five after the last; a row that joins or leaves fails here until a mail names it", () => {
-      expect(withField.filter((id) => items[id].timing!.soundOutsideWords!.before)).toEqual(["A10.39", "A12.04", "C11.14", "D2.34", "H1.12"]);
+    // The lead's ruling B1420 (3), Dec 6, 2026, 3:23 AM MT: C11.14's stretch before its first word "is taken as the first
+    // sound of Okay drawn out": the word starts there, so the row left this list by his word. Ten rows before, nine now.
+    it("the rows are the nine of the lead's mails, by id: four before the first word, five after the last; a row that joins or leaves fails here until a mail names it", () => {
+      expect(withField.filter((id) => items[id].timing!.soundOutsideWords!.before)).toEqual(["A10.39", "A12.04", "D2.34", "H1.12"]);
       expect(withField.filter((id) => items[id].timing!.soundOutsideWords!.after)).toEqual(["A7.05", "B1.04", "D1.15", "D1.124", "D1.158"]);
     });
 
@@ -835,7 +851,7 @@ describe("a sound outside the row's words is written into its timing (the lead's
       expect(read).toBeGreaterThan(500);
     });
 
-    it("the cut's own JSON of each of the ten names the rule and what is UNKNOWN, and the timing file that ships holds the same stretch", () => {
+    it("the cut's own JSON of each of the nine names the rule and what is UNKNOWN, and the timing file that ships holds the same stretch", () => {
       for (const id of withField) {
         const cut = JSON.parse(readFileSync(join(root, `audio/voice/cuts/${id}.json`), "utf8"));
         expect(cut.timing.soundOutsideWords.rule, id).toBe(OUTSIDE_WORDS.rule);
@@ -844,5 +860,62 @@ describe("a sound outside the row's words is written into its timing (the lead's
         expect({ ...(before ? { before } : {}), ...(after ? { after } : {}) }, id).toEqual(items[id].timing!.soundOutsideWords);
       }
     });
+  });
+});
+
+describe("the start of a row's first word where the lead ruled it (the lead's ruling B1420 (2) and (3), Dec 6, 2026, 3:23 AM MT)", () => {
+  type Letter = { c: string; start: number; end: number };
+  const shipped = (id: string) => (JSON.parse(readFileSync(join(root, "public/audio/manifest.json"), "utf8")) as { items: Record<string, { timing: { passed: boolean; sound: { from: number; to: number }; words: Word[]; soundOutsideWords?: { before?: { start: number; end: number } } } }> }).items[id].timing;
+  const cutOf = (id: string) => JSON.parse(readFileSync(join(root, `audio/voice/cuts/${id}.json`), "utf8")) as { characters: Letter[]; charactersAsCame?: Letter[]; wordTimes: Word[]; timing: { firstWordStart?: { from: number; to: number; asked: number; rule: string; unknown: string } } };
+  // The first letter of the first word starts at the ruled start and ends later; what stands before it ends there.
+  const firstLetterAt = (id: string, to: number) => {
+    const cut = cutOf(id);
+    const i = cut.characters.findIndex((ch) => /[\p{L}\p{N}]/u.test(ch.c));
+    expect(cut.characters[i].start, id).toBe(to);
+    expect(cut.characters[i].end, id).toBeGreaterThan(to);
+    for (const ch of cut.characters.slice(0, i)) expect(ch.end, id).toBe(to);
+    for (let k = i + 1; k < cut.characters.length; k++) expect(cut.characters[k].start, id + " letter " + k).toBeGreaterThanOrEqual(cut.characters[k - 1].end - 1e-9);
+  };
+
+  it("H1.12: the first word starts at 0.96 s and not at 1.202 s; it ends where it ended, no other word moves, and the sound before it stays a sound outside the words", () => {
+    expect(Object.keys(FIRST_WORD_START.rows).sort()).toEqual(["C11.14", "H1.12"]); // B1082 (2): the lead alone adds a row
+    expect(ruledFirstWordStart("H1.12")!.at).toBe(0.96);
+    expect(ruledFirstWordStart("A1.01")).toBeNull();
+    const t = shipped("H1.12");
+    expect(t.passed).toBe(true);
+    expect(t.words.map((w) => [w.w, w.start, w.end])).toEqual([["Ahh!", 0.96, 1.302], ["Cold!", 1.643, 2.044], ["Okay,", 2.565, 2.805], ["okay.", 3.066, 3.326], ["I", 3.887, 3.907], ["probably", 4.128, 4.508], ["had", 4.568, 4.689], ["that", 4.749, 4.869], ["coming.", 4.929, 5.19]]);
+    const cut = cutOf("H1.12");
+    expect(cut.wordTimes).toEqual(t.words);
+    expect(cut.timing.firstWordStart).toMatchObject({ from: 1.202, to: 0.96, asked: 0.96, rule: FIRST_WORD_START.rows["H1.12"].rule, unknown: FIRST_WORD_START.unknown });
+    // the sound before the word: from the file's first sounding slice to the word's new start
+    expect([t.soundOutsideWords!.before!.start, t.soundOutsideWords!.before!.end]).toEqual([t.sound.from, 0.96]);
+    // the rule itself, on made-up letters: the first letter starts earlier and ends where it ended; nothing else moves
+    const letters: Letter[] = [{ c: " ", start: 1.2, end: 1.2 }, { c: "A", start: 1.2, end: 1.24 }, { c: "h", start: 1.24, end: 1.3 }, { c: "!", start: 1.3, end: 1.3 }, { c: " ", start: 1.3, end: 1.6 }, { c: "C", start: 1.6, end: 2 }];
+    const moved = withFirstWordStart(letters, { from: 0.02, to: 5 }, { at: 0.96, rule: "r" })!;
+    expect(moved.firstWordStart).toEqual({ from: 1.2, to: 0.96, asked: 0.96, rule: "r" });
+    expect(moved.characters).toEqual([{ c: " ", start: 0.96, end: 0.96 }, { c: "A", start: 0.96, end: 1.24 }, ...letters.slice(2)]);
+    expect(wordsOfTiming(moved.characters).map((w: Word) => [w.w, w.start, w.end])).toEqual([["Ah!", 0.96, 1.3], ["C", 1.6, 2]]);
+    // nothing to move: no rule, no letter, the start already there, a start not before the first letter's end
+    expect(withFirstWordStart(letters, { from: 0.02, to: 5 }, null)).toBeNull();
+    expect(withFirstWordStart([{ c: " ", start: 0, end: 0 }], { from: 0.02, to: 5 }, { at: 0.5, rule: "r" })).toBeNull();
+    expect(withFirstWordStart(letters, { from: 0.02, to: 5 }, { at: 1.2, rule: "r" })).toBeNull();
+    expect(withFirstWordStart(letters, { from: 0.02, to: 5 }, { at: 1.24, rule: "r" })).toBeNull();
+    firstLetterAt("H1.12", 0.96);
+  });
+
+  it("C11.14: the first word starts where the file first sounds, 0.03 s, for the ruling's 0 s, and not at 0.582 s; no other word moves and the row has no sound before its words any more", () => {
+    expect(ruledFirstWordStart("C11.14")!.at).toBe(0);
+    const t = shipped("C11.14");
+    expect(t.passed).toBe(true);
+    expect(t.sound.from).toBe(0.03);
+    expect(t.words.map((w) => [w.w, w.start, w.end])).toEqual([["Okay,", 0.03, 0.942], ["fine!", 1.183, 1.584], ["It's", 1.925, 2.045], ["a", 2.085, 2.126], ["good", 2.206, 2.406], ["hand!", 2.507, 2.888], ["Happy?", 3.228, 3.69]]);
+    const cut = cutOf("C11.14");
+    expect(cut.wordTimes).toEqual(t.words);
+    expect(cut.timing.firstWordStart).toMatchObject({ from: 0.582, to: 0.03, asked: 0, rule: FIRST_WORD_START.rows["C11.14"].rule });
+    expect(t.soundOutsideWords).toBeUndefined();
+    // a word never starts before the file's first sounding slice: 0 s asked, the slice's start given
+    const letters: Letter[] = [{ c: "O", start: 0.582, end: 0.722 }, { c: "k", start: 0.722, end: 0.942 }];
+    expect(withFirstWordStart(letters, { from: 0.03, to: 3.73 }, { at: 0, rule: "r" })).toEqual({ characters: [{ c: "O", start: 0.03, end: 0.722 }, letters[1]], firstWordStart: { from: 0.582, to: 0.03, asked: 0, rule: "r" } });
+    firstLetterAt("C11.14", 0.03);
   });
 });

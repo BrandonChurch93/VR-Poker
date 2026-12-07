@@ -165,7 +165,7 @@ export const toHappenings = (e: GameEvent, view: GameView | null, cfg: { stackVa
 };
 
 /** The talk's read-only facts, read from the game's view of the table and live shop hair state. */
-const factsFrom = (
+export const factsFrom = (
   latest: () => GameView | null,
   hair?: { salBald?: () => boolean; donnieMustacheWhole?: () => boolean },
 ): TableView => ({
@@ -175,6 +175,7 @@ const factsFrom = (
   stillIn: (seat) => latest()?.stillIn.includes(seat) ?? true,
   salBald: () => (hair?.salBald ? hair.salBald() : true),
   donnieMustacheWhole: () => (hair?.donnieMustacheWhole ? hair.donnieMustacheWhole() : true),
+  playerDollars: () => latest()?.seats.You?.dollars ?? null,
 });
 
 /**

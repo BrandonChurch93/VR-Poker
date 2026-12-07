@@ -458,4 +458,88 @@ describe("the frame-time readout and the probe", () => {
     expect(svg).toContain(`viewBox="0 0 ${config.formats.preview.width} ${config.formats.preview.height}"`);
     for (const colour of svg.match(/#[0-9a-fA-F]{3,8}\b/g) ?? []) expect(["#000", "#000000", "#fff", "#ffffff"]).not.toContain(colour.toLowerCase());
   });
+
+  it("B2353 (2): on a live night, frozen tick 0 draws once before Sit down and again only on resize; stats and probe draw as before", async () => {
+    const countWebglDraws = () => {
+      const w = window as unknown as { __drawnFrames: number; __frameHadDraw: boolean };
+      w.__drawnFrames = 0;
+      w.__frameHadDraw = false;
+      const proto = WebGL2RenderingContext.prototype as unknown as Record<string, (...a: unknown[]) => unknown>;
+      for (const fn of ["drawElements", "drawArrays"]) {
+        const orig = proto[fn];
+        proto[fn] = function (this: WebGL2RenderingContext, ...args: unknown[]) {
+          w.__frameHadDraw = true;
+          return orig.apply(this, args);
+        };
+      }
+    };
+    const pumpCount = async (page: BrowserPage, frames: number) =>
+      page.evaluate((n) => {
+        const w = window as unknown as { pump(c: number, stepMs: number): void; __frameHadDraw: boolean; __drawnFrames: number };
+        for (let i = 0; i < n; i++) {
+          w.__frameHadDraw = false;
+          w.pump(1, 16);
+          if (w.__frameHadDraw) w.__drawnFrames++;
+        }
+        return w.__drawnFrames;
+      }, frames);
+
+    const waitReady = async (page: BrowserPage) => {
+      await page.waitForFunction(
+        () => Boolean((window as unknown as { vrPoker?: { ready?: unknown } }).vrPoker?.ready),
+        undefined,
+        { polling: 50, timeout: 60_000 },
+      );
+      await page.evaluate(() => (window as unknown as { vrPoker: { ready: Promise<unknown> } }).vrPoker.ready);
+    };
+
+    // 1. Live night: frame 0 draws once across 5 pumped animation frames, then once more after a resize.
+    const live = await openPage({ main: null, query: "?seed=1987", init: [countWebglDraws] });
+    try {
+      await waitReady(live.page);
+      const beforeResize = await pumpCount(live.page, 5);
+      expect(beforeResize).toBe(1);
+
+      await live.page.evaluate(() => (window as unknown as { vrPoker: { setFormat(w: number, h: number): void } }).vrPoker.setFormat(960, 540));
+      const afterResize = await pumpCount(live.page, 3);
+      expect(afterResize).toBe(2);
+    } finally {
+      await live.page.context().browser()!.close();
+    }
+
+    // 2. ?stats=1 and ?mode=probe keep drawing continuously on every pumped frame as before.
+    for (const query of ["?seed=1987&stats=1", "?seed=1987&mode=probe"]) {
+      const continuous = await openPage({ main: null, query, init: [countWebglDraws] });
+      try {
+        await waitReady(continuous.page);
+        const drawn = await pumpCount(continuous.page, 3);
+        expect(drawn).toBe(3);
+      } finally {
+        await continuous.page.context().browser()!.close();
+      }
+    }
+  }, 120000);
+
+  it("B2353 (2): Sit down button becomes enabled on the rough tier in headless Chromium within bound", async () => {
+    // Bound set from five fresh loads of the committed build with headroom for a busy machine (B2353 (2)).
+    const BUTTON_ENABLED_BOUND_MS = 35_000;
+    const { browser, page } = await launch({ width: 1280, height: 720, frameLimit: true });
+    open.push(browser);
+    try {
+      await page.goto(`${base}/?seed=1987`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+      const t0 = Date.now();
+      await page.waitForFunction(
+        () => {
+          const btn = document.querySelector("#sit") as HTMLButtonElement | null;
+          return !!btn && !btn.disabled && document.body.dataset.picture === "game";
+        },
+        undefined,
+        { timeout: BUTTON_ENABLED_BOUND_MS },
+      );
+      const elapsedMs = Date.now() - t0;
+      expect(elapsedMs).toBeLessThan(BUTTON_ENABLED_BOUND_MS);
+    } finally {
+      await browser.close();
+    }
+  }, 60000);
 });

@@ -52,9 +52,9 @@ export const happeningInWords = (e: GameEvent, n: GameNumbers): string => {
     case "night_started":
       return `The night starts. The player sits down with ${money(e.startDollars)}. Night ${e.nightNumber}${e.lastNightBust ? ", after a night that ended bust" : ""}. Seed ${e.seed}.`;
     case "night_ended":
-      return `The night is over: ${END_WORDS[e.reason]}. ${e.handsPlayed} hands were started. The player has ${money(e.playerDollars)}.`;
+      return `The night is over: ${END_WORDS[e.reason]}. ${e.handsPlayed} hands were started. The player has ${money(e.playerDollars)}${e.givenBack ? `, ${money(e.givenBack)} of it given back for what was paid for and not handed over` : ""}.`;
     case "player_left":
-      return `The player leaves the table${e.midHand ? " in the middle of the hand: his cards are folded and the pot stays in the middle" : ""}, with ${money(e.dollars)}.`;
+      return `The player leaves the table${e.midHand ? " in the middle of the hand: his cards are folded and the pot stays in the middle" : ""}, with ${money(e.dollars)}${e.givenBack ? `, ${money(e.givenBack)} of it given back for what was paid for and not handed over` : ""}.`;
     case "hand_started":
       return e.keysHand ? `The hand for the keys.` : `The hand starts (${e.phase} in the night)${e.carriedStacks ? `; ${stacksWord(e.carriedStacks)} carried over from a split pot lie in the middle` : ""}.`;
     case "ante_called":
@@ -168,7 +168,29 @@ export interface TranscriptOptions {
   readonly refereeProblems?: readonly string[];
   /** A line about the talk: whether it was joined. */
   readonly talkNote?: string;
+  /**
+   * The talk's own notes of the night (a line passed over, a moment not said, a story that waits), printed in tick
+   * order as lines of their own kind (the lead's B1966, point 2). Left out, nothing of them is printed and the
+   * printout is what it was without them, byte for byte.
+   */
+  readonly talkNotes?: readonly NoteOfTheTalk[];
 }
+
+/** One note the talk kept: the tick, the moment, the line where the note is about one line, and the note in plain words. */
+export interface NoteOfTheTalk {
+  readonly tick: number;
+  readonly moment: string;
+  readonly lineId?: string;
+  readonly note: string;
+}
+
+/** The words every printed note of the talk starts with, after its time. */
+export const TALK_NOTE_STARTS = "The talk notes: ";
+
+const noteInWords = (note: NoteOfTheTalk): string => {
+  const about = [note.moment ? `moment ${note.moment}` : "", note.lineId ? `line ${note.lineId}` : ""].filter(Boolean).join(", ");
+  return `${TALK_NOTE_STARTS}${note.note}${about ? ` [${about}]` : ""}`;
+};
 
 /** The whole night in words. */
 export const nightInWords = (events: readonly GameEvent[], n: GameNumbers, options: TranscriptOptions = {}): string => {
@@ -180,12 +202,21 @@ export const nightInWords = (events: readonly GameEvent[], n: GameNumbers, optio
   out.push(`Each line: the time from the start of the night [minutes:seconds tick], then what happened. ${n.tickHz} ticks are one second.`);
   out.push(`The player is a made-up one whose moves come from the seed. A "Why" after a man's move is the rule of his play that decided it; after the player's, what he holds and the rule or chance of the made-up player that decided it. Lines that start "For the reader" show the cards; no one at the table is told them.`);
   if (options.talkNote) out.push(options.talkNote);
+  // The talk's notes, only when they are asked for: in tick order, each after the happenings of its own tick.
+  const notes = options.talkNotes ? options.talkNotes.map((note, i) => ({ note, i })).sort((a, b) => a.note.tick - b.note.tick || a.i - b.i) : null;
+  if (notes) out.push(`Lines that start "The talk notes" are notes the talk kept of what it did not say, passed over or held back. They are no happenings.`);
+  let nextNote = 0;
+  const printNotesBefore = (tick: number) => {
+    if (!notes) return;
+    for (; nextNote < notes.length && notes[nextNote].note.tick < tick; nextNote++) out.push(`${stamp(notes[nextNote].note.tick, n.tickHz)} ${noteInWords(notes[nextNote].note)}`);
+  };
   let hand = -1;
   let hands = 0;
   let moves = 0;
   let refused = 0;
   let lines = 0;
   for (const e of events) {
+    printNotesBefore(e.tick);
     if (e.kind === "hand_started" && e.hand !== hand) {
       hand = e.hand;
       hands++;
@@ -200,6 +231,7 @@ export const nightInWords = (events: readonly GameEvent[], n: GameNumbers, optio
     if (e.kind === "line_said") lines++;
     out.push(`${stamp(e.tick, n.tickHz)} ${happeningInWords(e, n)}`);
   }
+  printNotesBefore(Number.POSITIVE_INFINITY);
   out.push("");
   // The lines of cards for the reader are no happenings at the table, so they are counted apart.
   const forReader = events.filter((e) => e.kind === "reader_cards").length;
@@ -207,6 +239,7 @@ export const nightInWords = (events: readonly GameEvent[], n: GameNumbers, optio
     `In all: ${events.length - forReader} happenings, ${hands} hands, ${moves} moves, ${refused} tries not counted, ${lines} lines said` +
       (forReader > 0 ? `; and ${forReader} lines of cards for the reader, which are no happenings.` : "."),
   );
+  if (notes) out.push(`The talk kept ${notes.length} ${notes.length === 1 ? "note" : "notes"}, printed above in tick order; they are no happenings and are not counted as such.`);
   if (options.refereeProblems) {
     out.push(
       options.refereeProblems.length === 0

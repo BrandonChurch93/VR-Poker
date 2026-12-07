@@ -1,6 +1,20 @@
 // THE STAND-IN'S HEAD GOES ON FROM WHERE IT IS WHEN A NEW LOOK BEGINS (the lead's ruling of Dec 2, 2026,
 // 6:06 PM MT; CONTRACT.md, section L).
 //
+// ON WHICH TREE THE PINS ARE READ (the lead's B1620 (4), B1774 (2) and B1775 (4), Dec 6, 2026): the three pinned
+// counts (27 / 35 / 37) are read on the merge of the heads' merge 27 (83797695) into agent/rough-bodies at
+// 2e4cedee, which is this branch from that merge on. Before that merge they were 38 / 58 / 71, read on a scratch
+// merge of the join's next15 a06ad906 with this branch, and this branch alone read 44 / 64 / 64.
+//
+// PINNED ANEW BY THE LEAD'S B1957 (1) (Dec 6, 2026, 6:23 PM MT): 28 / 37 / 37 on seeds 2 / 3 / 1987 where
+// 27 / 35 / 37 stood. THE CAUSE: from b9cc7e27 the runs of the laugh that the row's beats begin draw their
+// variant from their own stream (`<unit>.laughbeats`) and no longer from the man's `.variant` stream
+// (src/scenes/sal/puppet/system.ts), so the draws of the night after such a run move, and with them the night:
+// MEASURED on b9cc7e27, silent lengths, heads Donnie ef5ea05b / 44f8e93c, Sal 75eb3ce4 / c1b1e482, Vince
+// 2d8722f1 / babffd8c (public/assets/men/<man>-head.<rough|film>.glb): seed 2 last tick 67,059, 2,080 new looks,
+// 305 young, 28 over 0.5 rad (the old rule 28); seed 3 last tick 96,524, 2,977 new looks, 464 young, 37 (the old
+// rule 37); seed 1987 37 as before. The two rule rows are untouched and hold on all three nights.
+//
 // WHAT THIS GUARDS. A man's slice holds four from-points of a look. Three are the faces' (`lookFromEyes`,
 // `lookFromPoint` for the head, `lookFromShoulders`): the faces' head waits 0.1 s and takes 0.5 s. The
 // fourth, `lookFromStand`, is the stand-in's own: its head arrives in 3 to 6 puppet steps (0.2 to 0.4 s).
@@ -113,27 +127,40 @@ const nightOf = (seed: number): Read => {
  * on seeds 2 / 3 / 1987 where 17 / 33 / 33 stood (seed 2 up 2, seed 3 down 3, seed 1987 up 3); wrong=0 and
  * big<=bigOld on all three. The faces' owner MEASURED 27 / 27 on seeds 3 / 1987 on its own merge, which has not
  * the leans; the joiner 28 / 28 on 191904fc. The count moves with any change that moves the men's night.
- * COUNTED BY HAND BY THE JOINER (the lead's B835 (5)) on the join's batch at d4af5470, MEASURED Dec 5, 2026,
- * 10:45 AM MT: 15 / 31 / 38 on seeds 2 / 3 / 1987 where 19 / 30 / 36 stood (seed 2 down 4, seed 3 up 1, seed
- * 1987 up 2); wrong=0 and big===bigOld on all three. The mover is the faces' 1fb310a0 (19 / 30 / 36 on the merge
- * before it, 4e82cd12; 15 / 31 / 38 on its merge, 07021917: MEASURED). Its reason, STATED by the faces' owner: Sal's
- * pendingLaugh is queued after a pot push (src/scenes/sal/puppet/system.ts), which moves the men's night. The
- * standing chains are unmoved: tests/men.rowswhole.test.ts 3 of 3 on d4af5470 (MEASURED).
- * COUNTED BY HAND BY THE JOINER (the lead's B835 (5)) on the join's batch for the eleventh whole test at df15152f,
- * MEASURED Dec 5, 2026, 2:15 PM MT: 17 / 30 / 35 on seeds 2 / 3 / 1987 where 15 / 31 / 38 stood (seed 2 up 2, seed
- * 3 down 1, seed 1987 down 3); wrong=0 and big===bigOld on all three. The count moved three times inside the
- * batch, each MEASURED on the join's own merges: 22 / 27 / 38 on 656f5a01 (Sal's f4ddd9d4 merged, with the table's
- * 6a54a970, the hands' d8774e92, the shop's 753ab209 and the light's aeb730f9 under it: which of the five, not
- * isolated); 19 / 27 / 39 on a6053796 (Sal's b5a45067 and the faces' f10af3e2 merged), the same on 5a91b0cf (the
- * sound's b7330004) and on 7e7cf896 (the men's 3d4e0993); 17 / 30 / 35 on 129f4152 (Sal's aec69cdb merged; 19 / 27
- * / 39 still on 02a42cb2, the merge before it) and on df15152f. No mover has said why; the count moves with any change that moves
- * the men's night.
- * Dec 5, 3:57 PM MT: 22 / 25 / 38 counted on 2abc67ed, the tree for the eleventh WITHOUT Sal's b5a45067 and aec69cdb
- * (the lead's B1128 (2)), wrong 0 and big equal to the old rule's on all three.
- * Dec 5, 4:15 PM MT: 15 / 31 / 38 counted on af61f94a, the same tree WITHOUT Sal's f4ddd9d4 as well (B963 (3), the
- * lead's B1156): the counts of ad6669fb, wrong 0 and big equal to the old rule's on all three.
+ * RE-PINNED A SECOND TIME (the lead's B1581 (1), Dec 6, 2026) to what reads on a scratch merge, never pushed, of
+ * the join's next15 a06ad906 with agent/rough-bodies at e099d8e3, MEASURED 9:01 to 9:04 AM MT, silent lengths:
+ * 38 / 58 / 71 on seeds 2 / 3 / 1987 where 19 / 30 / 36 stood; wrong=0 and big===bigOld on all three. Three
+ * commits moved it. 4f81dcf1 (the join's lines of B720 in Sal's puppet) and 4682421d (Vince's longer sips) moved
+ * the men's night (named by going back commit by commit, reported 8:14 AM MT); at 220c8373 this branch read
+ * 19 / 28 / 34. e099d8e3 (while a man's own row sounds his look is on the one it is said to) is the large one:
+ * on this branch 19 / 28 / 34 became 44 / 64 / 64, new looks on seed 2 1,993 -> 2,159 and those begun under 0.6 s after the look
+ * before 235 -> 360. STATED why: a row's first step now always turns him to the one the row is said to, however
+ * young the look before it is, and a row is never known before its first tick. ON THIS BRANCH ALONE the test
+ * reads 44 / 64 / 64 and fails by this pin (the heads and the join's lines differ): the pin is the joined tree's.
+ * RE-PINNED A THIRD TIME (the lead's B1775 (3) and (4), Dec 6, 2026) on the merge of the heads' merge 27
+ * (83797695) into agent/rough-bodies at 2e4cedee, MEASURED 1:18 to 1:25 PM MT, silent lengths, Donnie's head
+ * blobs ef5ea05b27 (rough) and 44f8e93c04 (film): 27 / 35 / 37 on seeds 2 / 3 / 1987 where 38 / 58 / 71 stood;
+ * wrong=0 and big===bigOld on all three. Two things moved it. The merge itself, before the faces' line was
+ * carried, read 40 / 58 / 72 (seed 2 up 2, seed 1987 up 1). The faces' owner's line carried into Sal's puppet
+ * (3868d8ba: the look at a man's own line is held 1.2 s by his tempo at the least, or to the row's end where
+ * that is later) is the large one: 40 / 58 / 72 became 27 / 35 / 37, new looks 2,186 -> 2,096, 3,122 -> 2,966
+ * and 3,643 -> 3,576, and those begun under 0.6 s after the look before 374 -> 308, 545 -> 462 and 615 -> 514.
+ * STATED why: a look that is held longer is followed by fewer young looks. The two bars above are as they were.
+ * PINNED A FOURTH TIME (the lead's B1957 (1), Dec 6, 2026): 28 / 37 / 37; the cause is said in the file's head.
+ * PINNED A FIFTH TIME (the lead's B2010 (1), Dec 6, 2026) on the merge of next19 ac150967 into this branch
+ * (b777b5cc): 28 / 36 / 37 on seeds 2 / 3 / 1987 where 28 / 37 / 37 stood. MEASURED there, silent lengths, heads
+ * public/assets/men/<man>-head.<rough|film>.glb Vince 9d975468 / b695b9d3, Sal 9a9ba351 / c3ea75cb, Donnie
+ * f0d99bea / 38f35269: seed 3 last tick 96,388 (96,524 before the merge), 2,975 new looks (2,977), 467 young
+ * (464), 36 over 0.5 rad (the old rule 36); seeds 2 and 1987 as pinned. The night of seed 3 is another night in
+ * next19 (it ends 136 ticks sooner). STATED in tests/men.headturn.test.ts, not halved here: the shop's 5e2c4150
+ * ("seed 3's night ends on 96,388 where 96,524 stood").
  */
-const PINNED: Record<number, number> = { 2: 15, 3: 31, 1987: 38 };
+// Seed 3, 36 -> 35: counted again by the men's builder on the merge of the join's next21 013c84c5 into
+// agent/rough-bodies (the lead's B2113 (1)), the test's own MEASURED line (35 by the old rule too; last tick 96,413
+// where 96,388 stood; silent lengths). Mover: the talk's 26f44378 (the join's merge a7c24d7b), which moves seed 3's
+// played night: MEASURED by the joiner by halving on next20, where his own pin went 32 -> 35 by the same commit.
+// Seeds 2 and 1987 read their pins 28 and 37 there (last ticks 67,059 and 113,921).
+const PINNED: Record<number, number> = { 2: 28, 3: 35, 1987: 37 };
 
 describe("the men: a new look and the stand-in's own from-point (lookFromStand)", () => {
   for (const seed of [2, 3, 1987]) {

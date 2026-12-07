@@ -1,0 +1,48 @@
+{
+  "commit": "9d4526b83eed91021cca2cc4632f8406d6e9e9dd",
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "loadSeconds": 6.83,
+  "plays": [
+    {
+      "play": "in-hand",
+      "preset": "shop.card.in-hand",
+      "ticks": 960,
+      "changes": [
+        "79 taken-up",
+        "228 tag",
+        "314 tile",
+        "406 buy",
+        "498 back",
+        "633 laid-down"
+      ],
+      "boughtAtTheEnd": [
+        "flare"
+      ],
+      "cardAtTheEnd": {
+        "open": false,
+        "view": "grid",
+        "category": "Bad ideas",
+        "selected": null,
+        "dollars": 180,
+        "heldBy": null
+      }
+    }
+  ],
+  "errors": [],
+  "files": [
+    "cardhands.in-hand.03.tag.eyes.rough.png",
+    "cardhands.in-hand.03.tag.read.rough.png",
+    "cardhands.in-hand.04.tile.eyes.rough.png",
+    "cardhands.in-hand.04.tile.read.rough.png",
+    "cardhands.in-hand.05.buy.eyes.rough.png",
+    "cardhands.in-hand.05.buy.read.rough.png",
+    "cardhands.in-hand.06.back.eyes.rough.png",
+    "cardhands.in-hand.06.back.read.rough.png"
+  ]
+}

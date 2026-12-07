@@ -1,0 +1,263 @@
+{
+ "made": "Dec 5, 2026, 5:11 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "8a6e3b354b494d2cc24acb53706417f9f2fd1a68",
+ "changes": 0,
+ "command": "stretch_dump.mts --tier rough --raw out/work/stretch2 --dump <r>; stretch_dump.mts --tier film --raw out/work/stretch2 --dump <f>; outline_all.py --raw out/work/stretch2 --dumps <r> --film-dumps <f> --out outline_all.json --sheet outline_sheet.jpg",
+ "note": "the hand files are this commit's (public/models/hands). Only the pose and the camera are read from the frames' records in out/work/stretch2 (rough frames drawn at 5fa854fd); those numbers are the same as in the six committed film frames' records (stretch/frames_film), compared by script: 6 of 6 the same. No frame's pixels are read, and nothing in this shows a man.",
+ "what": "the two clays' outlines as the frame's camera sees them, drawn on white, 1340 squares of the frame's own pixel grid: rows the fan, the glass, the chip; columns the left hand, the right hand. Blue: the rough clay's outline; green: the film clay's; orange: what the film fills and the rough leaves open; a red ring: where the rough outline lies farthest from the film's. JPEG at quality 90; no number is read from this file's pixels.",
+ "numbers": {
+  "fan_left": {
+   "frameCommit": "5fa854fd57d4272bc6e71f6387a0a9ef12e9db08",
+   "roughTriangles": 6834,
+   "filmTriangles": 133910,
+   "roughOutlinePx": 5955,
+   "leftOutAtTheWristsEndPx": 0,
+   "fromTheFilmsOutlinePx": {
+    "mean": 0.86,
+    "the95th": 2.0,
+    "most": 10.05
+   },
+   "over2Px": 219,
+   "over4Px": 22,
+   "insideTheFilmsFill": {
+    "share": 0.983,
+    "mostPx": 10.05
+   },
+   "outsideTheFilmsFill": {
+    "share": 0.017,
+    "mostPx": 1.41
+   },
+   "theFarthestAtPx": [
+    1465,
+    448
+   ],
+   "filledPx": {
+    "rough": 788123,
+    "film": 792680
+   },
+   "theFilmFillsAndTheRoughLeavesOpenPx": {
+    "all": 4659,
+    "pieces": 578,
+    "theLargest": 209,
+    "theLargestAtPx": [
+     1237,
+     1067
+    ]
+   },
+   "theRoughFillsAndTheFilmLeavesOpenPx": 102,
+   "mmAPxAtTheHand": 0.135,
+   "atTheWristsEndPx": null
+  },
+  "fan_right": {
+   "frameCommit": "5fa854fd57d4272bc6e71f6387a0a9ef12e9db08",
+   "roughTriangles": 6842,
+   "filmTriangles": 133544,
+   "roughOutlinePx": 5896,
+   "leftOutAtTheWristsEndPx": 0,
+   "fromTheFilmsOutlinePx": {
+    "mean": 0.84,
+    "the95th": 2.0,
+    "most": 13.0
+   },
+   "over2Px": 195,
+   "over4Px": 29,
+   "insideTheFilmsFill": {
+    "share": 0.976,
+    "mostPx": 13.0
+   },
+   "outsideTheFilmsFill": {
+    "share": 0.024,
+    "mostPx": 2.24
+   },
+   "theFarthestAtPx": [
+    1265,
+    442
+   ],
+   "filledPx": {
+    "rough": 767497,
+    "film": 771740
+   },
+   "theFilmFillsAndTheRoughLeavesOpenPx": {
+    "all": 4398,
+    "pieces": 630,
+    "theLargest": 260,
+    "theLargestAtPx": [
+     1231,
+     438
+    ]
+   },
+   "theRoughFillsAndTheFilmLeavesOpenPx": 155,
+   "mmAPxAtTheHand": 0.137,
+   "atTheWristsEndPx": null
+  },
+  "glass_left": {
+   "frameCommit": "5fa854fd57d4272bc6e71f6387a0a9ef12e9db08",
+   "roughTriangles": 6834,
+   "filmTriangles": 133910,
+   "roughOutlinePx": 4504,
+   "leftOutAtTheWristsEndPx": 0,
+   "fromTheFilmsOutlinePx": {
+    "mean": 0.83,
+    "the95th": 2.0,
+    "most": 17.03
+   },
+   "over2Px": 132,
+   "over4Px": 48,
+   "insideTheFilmsFill": {
+    "share": 0.974,
+    "mostPx": 17.03
+   },
+   "outsideTheFilmsFill": {
+    "share": 0.026,
+    "mostPx": 2.0
+   },
+   "theFarthestAtPx": [
+    1648,
+    737
+   ],
+   "filledPx": {
+    "rough": 406697,
+    "film": 409763
+   },
+   "theFilmFillsAndTheRoughLeavesOpenPx": {
+    "all": 3194,
+    "pieces": 549,
+    "theLargest": 132,
+    "theLargestAtPx": [
+     1695,
+     738
+    ]
+   },
+   "theRoughFillsAndTheFilmLeavesOpenPx": 128,
+   "mmAPxAtTheHand": 0.162,
+   "atTheWristsEndPx": null
+  },
+  "glass_right": {
+   "frameCommit": "5fa854fd57d4272bc6e71f6387a0a9ef12e9db08",
+   "roughTriangles": 6842,
+   "filmTriangles": 133544,
+   "roughOutlinePx": 4540,
+   "leftOutAtTheWristsEndPx": 0,
+   "fromTheFilmsOutlinePx": {
+    "mean": 1.05,
+    "the95th": 2.0,
+    "most": 27.07
+   },
+   "over2Px": 199,
+   "over4Px": 86,
+   "insideTheFilmsFill": {
+    "share": 0.967,
+    "mostPx": 27.07
+   },
+   "outsideTheFilmsFill": {
+    "share": 0.033,
+    "mostPx": 3.0
+   },
+   "theFarthestAtPx": [
+    1067,
+    595
+   ],
+   "filledPx": {
+    "rough": 405911,
+    "film": 409006
+   },
+   "theFilmFillsAndTheRoughLeavesOpenPx": {
+    "all": 3278,
+    "pieces": 552,
+    "theLargest": 151,
+    "theLargestAtPx": [
+     1721,
+     1070
+    ]
+   },
+   "theRoughFillsAndTheFilmLeavesOpenPx": 183,
+   "mmAPxAtTheHand": 0.164,
+   "atTheWristsEndPx": null
+  },
+  "chip_left": {
+   "frameCommit": "5fa854fd57d4272bc6e71f6387a0a9ef12e9db08",
+   "roughTriangles": 6834,
+   "filmTriangles": 133910,
+   "roughOutlinePx": 3030,
+   "leftOutAtTheWristsEndPx": 0,
+   "fromTheFilmsOutlinePx": {
+    "mean": 0.54,
+    "the95th": 1.41,
+    "most": 2.24
+   },
+   "over2Px": 21,
+   "over4Px": 0,
+   "insideTheFilmsFill": {
+    "share": 0.968,
+    "mostPx": 2.24
+   },
+   "outsideTheFilmsFill": {
+    "share": 0.032,
+    "mostPx": 2.0
+   },
+   "theFarthestAtPx": [
+    1182,
+    695
+   ],
+   "filledPx": {
+    "rough": 327243,
+    "film": 328592
+   },
+   "theFilmFillsAndTheRoughLeavesOpenPx": {
+    "all": 1459,
+    "pieces": 465,
+    "theLargest": 83,
+    "theLargestAtPx": [
+     926,
+     1102
+    ]
+   },
+   "theRoughFillsAndTheFilmLeavesOpenPx": 110,
+   "mmAPxAtTheHand": 0.175,
+   "atTheWristsEndPx": null
+  },
+  "chip_right": {
+   "frameCommit": "5fa854fd57d4272bc6e71f6387a0a9ef12e9db08",
+   "roughTriangles": 6842,
+   "filmTriangles": 133544,
+   "roughOutlinePx": 3030,
+   "leftOutAtTheWristsEndPx": 0,
+   "fromTheFilmsOutlinePx": {
+    "mean": 0.59,
+    "the95th": 1.41,
+    "most": 3.61
+   },
+   "over2Px": 46,
+   "over4Px": 0,
+   "insideTheFilmsFill": {
+    "share": 0.972,
+    "mostPx": 3.0
+   },
+   "outsideTheFilmsFill": {
+    "share": 0.028,
+    "mostPx": 3.61
+   },
+   "theFarthestAtPx": [
+    1253,
+    1121
+   ],
+   "filledPx": {
+    "rough": 326918,
+    "film": 328383
+   },
+   "theFilmFillsAndTheRoughLeavesOpenPx": {
+    "all": 1580,
+    "pieces": 461,
+    "theLargest": 78,
+    "theLargestAtPx": [
+     1669,
+     830
+    ]
+   },
+   "theRoughFillsAndTheFilmLeavesOpenPx": 115,
+   "mmAPxAtTheHand": 0.176,
+   "atTheWristsEndPx": null
+  }
+ }
+}

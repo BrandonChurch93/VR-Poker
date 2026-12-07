@@ -8,7 +8,8 @@ import { emptyWorld, type ThingsSlice, type Vec3 } from "../src/core/world";
 import { restPose } from "../src/hands/poses";
 import { KINDS, SIDE_TABLE, TABLE, insideReach, kindOf, makeThing, serveStart, setPictureT, type Flat, type Kind } from "../src/scenes/table";
 import { holdPointOf } from "../src/scenes/table/cards";
-import { LANDING, arcOver, blockersOf, footprintOf, gapBetween, landingFor, landingQ } from "../src/scenes/table/landing";
+import { qTurn, qUnit } from "../src/scenes/table/kinds";
+import { LANDING, arcOver, blockersOf, footprintOf, gapBetween, hullOf, landingFor, landingQ } from "../src/scenes/table/landing";
 
 const pictureT = (): ThingsSlice => {
   const world = emptyWorld(config, config.seed);
@@ -149,5 +150,141 @@ describe("where a thing sent across the table lands", () => {
       expect(wrist[2]).toBeGreaterThan(h.z0);
       expect(wrist[2]).toBeLessThan(h.z1);
     }
+  });
+});
+
+// The outline of a thing on the felt, to the last bit (the lead's B2278, 5: the warm pass's makers, row first;
+// tests/table.steady-alloc.test.ts, the fourth row, counts what footprintOf makes). What is held here is that
+// the numbers do not move: for every kind, in 40 turns each (lying, standing, tipped, and turns not of length
+// one), footprintOf gives the hull of the eight corners turned by kinds.ts's qTurn, number for number, and a
+// round thing standing gives the round outline exactly when qTurn's way up says so.
+describe("a thing's outline is the hull of its eight corners turned by qTurn, to the last bit", () => {
+  const things = pictureT();
+  let seed = 20261207;
+  const next = (): number => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  const turns: [number, number, number, number][] = [[0, 0, 0, 1], [0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 1, 0], [0, 0.7071067811865476, 0, 0.7071067811865476], [0.7071067811865476, 0, 0, 0.7071067811865476], [0, 0, 0.7071067811865476, 0.7071067811865476], [0.5, 0.5, 0.5, 0.5]];
+  while (turns.length < 32) {
+    const yaw = next() * Math.PI * 2;
+    turns.push([0, Math.sin(yaw / 2), 0, Math.cos(yaw / 2)]);
+  }
+  while (turns.length < 40) turns.push([next() * 2 - 1, next() * 2 - 1, next() * 2 - 1, next() * 2 - 1]);
+
+  it("for every kind in 40 turns", () => {
+    let boxes = 0;
+    let rounds = 0;
+    for (const kindName of Object.keys(KINDS)) {
+      const kind = kindOf(kindName);
+      for (const turn of turns) {
+        const at: Flat = [next() * 0.8 - 0.4, next() * 0.8 - 0.4];
+        const t = makeThing({ ...things, list: [], made: {} } as ThingsSlice, kindName, [at[0], TABLE.feltY + kind.size[1] / 2, at[1]], { q: turn });
+        const q = qUnit(t.q);
+        const up = qTurn(q, [0, 1, 0]);
+        const got = footprintOf(t);
+        if (kind.shape === "disc" && Math.abs(up[1]) > 0.99) {
+          rounds++;
+          expect(got.length, `${kindName} standing, turn ${turn.join(", ")}: the round outline's corners`).toBe(LANDING.roundSides);
+          continue;
+        }
+        boxes++;
+        const [w, h, d] = kind.size;
+        const corners: Flat[] = [];
+        for (const sx of [-0.5, 0.5]) for (const sy of [-0.5, 0.5]) for (const sz of [-0.5, 0.5]) {
+          const c = qTurn(q, [sx * w, sy * h, sz * d]);
+          corners.push([t.p[0] + c[0], t.p[2] + c[2]]);
+        }
+        const want = hullOf(corners);
+        expect(got.length, `${kindName}, turn ${turn.join(", ")}: corners of the outline`).toBe(want.length);
+        for (let i = 0; i < want.length; i++) {
+          expect(Object.is(got[i]![0], want[i]![0]) && Object.is(got[i]![1], want[i]![1]), `${kindName}, turn ${turn.join(", ")}, corner ${i}: ${got[i]} against ${want[i]}`).toBe(true);
+        }
+      }
+    }
+    console.log(`MEASURED ${Object.keys(KINDS).length} kinds in ${turns.length} turns each: ${boxes} outlines read corner by corner against qTurn's, ${rounds} round ones by their count of corners.`);
+    expect(boxes, "outlines read corner by corner").toBeGreaterThan(Object.keys(KINDS).length * 8);
+    expect(rounds, "round outlines met").toBeGreaterThan(0);
+  });
+});
+
+// The outline around a set of points, hullOf, against its steps written out here as they stood on 22b60e6c:
+// the points copied and put in order by the engine's own sort (by x, then by z), the lower half and the upper
+// half walked, the two joined (the lead's B2341, 5: "then the pass's largest maker"; tests/table.steady-alloc
+// .test.ts, the sixth row, reads what hullOf makes). What is held here is that no outline moves: the same
+// points, the very same ones, in the same order, for sets with points twice, points in a line and points on a
+// grid, and for the sizes the warm pass hands it (8, 24, 28, 32 and 128 points). Sets with a NaN are not read:
+// no order of such a set is one order.
+describe("hullOf gives the outline its written-out steps give: the same points in the same order", () => {
+  const cross = (o: Flat, a: Flat, b: Flat) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const written = (points: Flat[]): Flat[] => {
+    const p = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    if (p.length < 3) return p;
+    const lower: Flat[] = [];
+    for (const q of p) {
+      while (lower.length >= 2 && cross(lower[lower.length - 2]!, lower[lower.length - 1]!, q) <= 0) lower.pop();
+      lower.push(q);
+    }
+    const upper: Flat[] = [];
+    for (let i = p.length - 1; i >= 0; i--) {
+      const q = p[i]!;
+      while (upper.length >= 2 && cross(upper[upper.length - 2]!, upper[upper.length - 1]!, q) <= 0) upper.pop();
+      upper.push(q);
+    }
+    lower.pop();
+    upper.pop();
+    return lower.concat(upper);
+  };
+
+  it("for 20,000 drawn sets of 0 to 128 points", () => {
+    let seed = 71207;
+    const next = (): number => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    const SETS = 20_000;
+    const SIZES = [0, 1, 2, 3, 4, 5, 8, 8, 8, 13, 24, 28, 32, 64, 128];
+    let read = 0;
+    let corners = 0;
+    let most = 0;
+    const off: string[] = [];
+    for (let k = 0; k < SETS; k++) {
+      const n = SIZES[Math.floor(next() * SIZES.length)]!;
+      const way = k % 5; // 0 any place on the felt, 1 a grid of 5 by 5 (points twice and in lines), 2 one line, 3 round outlines side by side, 4 some of the points handed in twice
+      const points: Flat[] = [];
+      for (let i = 0; i < n; i++) {
+        if (way === 0) points.push([next() * 1.2 - 0.6, next() * 1.2 - 0.6]);
+        else if (way === 1) points.push([Math.floor(next() * 5) * 0.05, Math.floor(next() * 5) * 0.05]);
+        else if (way === 2) points.push([Math.floor(next() * 9) * 0.01, 0.25]);
+        else if (way === 3) {
+          const c = Math.floor(i / LANDING.roundSides);
+          const a = ((i % LANDING.roundSides) / LANDING.roundSides) * Math.PI * 2;
+          points.push([c * 0.03 + 0.02 * Math.cos(a), 0.02 * Math.sin(a)]);
+        } else if (i > 0 && next() < 0.3) points.push(points[Math.floor(next() * i)]!);
+        else points.push([next() * 0.4 - 0.2, next() * 0.4 - 0.2]);
+      }
+      const before = [...points];
+      const want = written(points);
+      const got = hullOf(points);
+      read++;
+      corners += want.length;
+      most = Math.max(most, want.length);
+      const same = got.length === want.length && got.every((q, i) => q === want[i]) && points.length === before.length && points.every((q, i) => q === before[i]) && got !== points;
+      if (!same && off.length < 5) off.push(`set ${k} (${n} points, way ${way}): ${got.length} corners against ${want.length}`);
+    }
+    console.log(`MEASURED hullOf against its written-out steps: ${read.toLocaleString("en-US")} sets of 0 to 128 points, ${corners.toLocaleString("en-US")} corners (the most in one outline ${most}), ${off.length} sets not the same points in the same order; the list handed in is left as it was and is not the list given back`);
+    expect(read).toBe(SETS);
+    expect(most, "the most corners in one outline (the sets are not all small)").toBeGreaterThan(16);
+    expect(off, "sets whose outline is not the same points in the same order (the first five)").toEqual([]);
+  });
+
+  it("an outline given once is not changed by the next asking", () => {
+    const a = hullOf([[0, 0], [0.1, 0], [0.1, 0.1], [0, 0.1], [0.05, 0.05]]);
+    const kept = a.map((q) => q);
+    const b = hullOf([[1, 1], [1.2, 1], [1.2, 1.3], [1, 1.3], [1.1, 1.1], [1.1, 1.2], [1.05, 1.05]]);
+    expect(a.length).toBe(4);
+    expect(b.length).toBe(4);
+    expect(a.every((q, i) => q === kept[i]), "the first outline's points after the second asking").toBe(true);
+    expect(a).not.toBe(b);
   });
 });

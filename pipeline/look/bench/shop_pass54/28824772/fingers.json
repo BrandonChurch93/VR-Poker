@@ -1,0 +1,477 @@
+{
+ "what": "which cells of the house card's face are under a hand, take shop.card.in-hand, tick 230 (2 ticks after the tab Bad ideas is tapped; the left hand holds, the right forefinger is on the tab)",
+ "how": "tools/occ.py then tools/occ2.py: the card's face as 400 x 400 cells, each cell's place in the picture from the record's camera and the card's pose (tools/fing.ts, run from the shop's tree), a cell is under a hand when its pixel is skin (R >= 150, R - G >= 55, B >= 55, G >= 85) or the cuff's cloth (B > R + 20, B > 120); u from the card's left edge, v up from its lower edge",
+ "readLens": {
+  "before d175a5a9 (read on the tool's PNG, not committed; the committed JPEG gives tile 7 3976, tile 8 656, tile 6 48, tile 4 382)": {
+   "tiles": {
+    "tile 1": {
+     "u": [
+      0.055,
+      0.266
+     ],
+     "v": [
+      0.436,
+      0.78
+     ],
+     "cellsUnderAHand": 0,
+     "cells": 11592
+    },
+    "tile 2": {
+     "u": [
+      0.281,
+      0.492
+     ],
+     "v": [
+      0.436,
+      0.78
+     ],
+     "cellsUnderAHand": 0,
+     "cells": 11592
+    },
+    "tile 3": {
+     "u": [
+      0.508,
+      0.719
+     ],
+     "v": [
+      0.436,
+      0.78
+     ],
+     "cellsUnderAHand": 0,
+     "cells": 11592
+    },
+    "tile 4": {
+     "u": [
+      0.735,
+      0.945
+     ],
+     "v": [
+      0.436,
+      0.78
+     ],
+     "cellsUnderAHand": 376,
+     "cells": 11592
+    },
+    "tile 5": {
+     "u": [
+      0.055,
+      0.266
+     ],
+     "v": [
+      0.06,
+      0.404
+     ],
+     "cellsUnderAHand": 0,
+     "cells": 11592
+    },
+    "tile 6": {
+     "u": [
+      0.281,
+      0.492
+     ],
+     "v": [
+      0.06,
+      0.404
+     ],
+     "cellsUnderAHand": 53,
+     "cells": 11592
+    },
+    "tile 7": {
+     "u": [
+      0.508,
+      0.719
+     ],
+     "v": [
+      0.06,
+      0.404
+     ],
+     "cellsUnderAHand": 3984,
+     "cells": 11592
+    },
+    "tile 8": {
+     "u": [
+      0.735,
+      0.945
+     ],
+     "v": [
+      0.06,
+      0.404
+     ],
+     "cellsUnderAHand": 659,
+     "cells": 11592
+    }
+   },
+   "bandUnderTheGrid": {
+    "vTop": 0.06,
+    "cellsUnderAHand": 2154,
+    "highestV": 0.06
+   },
+   "backPlatesBox": {
+    "u": [
+     0.46,
+     0.94
+    ],
+    "v": [
+     0.11,
+     0.28
+    ],
+    "cellsUnderAHand": 3275,
+    "cells": 13056
+   }
+  },
+  "after 28824772 (read on cardhands.in-hand.03.tag.read.rough.png, committed)": {
+   "tiles": {
+    "tile 1": {
+     "u": [
+      0.055,
+      0.266
+     ],
+     "v": [
+      0.55,
+      0.795
+     ],
+     "cellsUnderAHand": 0,
+     "cells": 8232
+    },
+    "tile 2": {
+     "u": [
+      0.281,
+      0.492
+     ],
+     "v": [
+      0.55,
+      0.795
+     ],
+     "cellsUnderAHand": 0,
+     "cells": 8232
+    },
+    "tile 3": {
+     "u": [
+      0.508,
+      0.719
+     ],
+     "v": [
+      0.55,
+      0.795
+     ],
+     "cellsUnderAHand": 0,
+     "cells": 8232
+    },
+    "tile 4": {
+     "u": [
+      0.735,
+      0.945
+     ],
+     "v": [
+      0.55,
+      0.795
+     ],
+     "cellsUnderAHand": 644,
+     "cells": 8232
+    },
+    "tile 5": {
+     "u": [
+      0.055,
+      0.266
+     ],
+     "v": [
+      0.28,
+      0.524
+     ],
+     "cellsUnderAHand": 0,
+     "cells": 8232
+    },
+    "tile 6": {
+     "u": [
+      0.281,
+      0.492
+     ],
+     "v": [
+      0.28,
+      0.524
+     ],
+     "cellsUnderAHand": 0,
+     "cells": 8232
+    },
+    "tile 7": {
+     "u": [
+      0.508,
+      0.719
+     ],
+     "v": [
+      0.28,
+      0.524
+     ],
+     "cellsUnderAHand": 0,
+     "cells": 8232
+    },
+    "tile 8": {
+     "u": [
+      0.735,
+      0.945
+     ],
+     "v": [
+      0.28,
+      0.524
+     ],
+     "cellsUnderAHand": 0,
+     "cells": 8232
+    }
+   },
+   "bandUnderTheGrid": {
+    "vTop": 0.28,
+    "cellsUnderAHand": 7206,
+    "highestV": 0.26
+   },
+   "backPlatesBox": {
+    "u": [
+     0.46,
+     0.94
+    ],
+    "v": [
+     0.11,
+     0.28
+    ],
+    "cellsUnderAHand": 3282,
+    "cells": 13056
+   }
+  }
+ },
+ "eyesLens": {
+  "before d175a5a9 (the tool's PNG, not committed)": {
+   "tiles": {
+    "tile 1": {
+     "u": [
+      0.055,
+      0.266
+     ],
+     "v": [
+      0.436,
+      0.78
+     ],
+     "cellsUnderAHand": 0,
+     "cells": 11592
+    },
+    "tile 2": {
+     "u": [
+      0.281,
+      0.492
+     ],
+     "v": [
+      0.436,
+      0.78
+     ],
+     "cellsUnderAHand": 0,
+     "cells": 11592
+    },
+    "tile 3": {
+     "u": [
+      0.508,
+      0.719
+     ],
+     "v": [
+      0.436,
+      0.78
+     ],
+     "cellsUnderAHand": 0,
+     "cells": 11592
+    },
+    "tile 4": {
+     "u": [
+      0.735,
+      0.945
+     ],
+     "v": [
+      0.436,
+      0.78
+     ],
+     "cellsUnderAHand": 339,
+     "cells": 11592
+    },
+    "tile 5": {
+     "u": [
+      0.055,
+      0.266
+     ],
+     "v": [
+      0.06,
+      0.404
+     ],
+     "cellsUnderAHand": 0,
+     "cells": 11592
+    },
+    "tile 6": {
+     "u": [
+      0.281,
+      0.492
+     ],
+     "v": [
+      0.06,
+      0.404
+     ],
+     "cellsUnderAHand": 72,
+     "cells": 11592
+    },
+    "tile 7": {
+     "u": [
+      0.508,
+      0.719
+     ],
+     "v": [
+      0.06,
+      0.404
+     ],
+     "cellsUnderAHand": 4077,
+     "cells": 11592
+    },
+    "tile 8": {
+     "u": [
+      0.735,
+      0.945
+     ],
+     "v": [
+      0.06,
+      0.404
+     ],
+     "cellsUnderAHand": 672,
+     "cells": 11592
+    }
+   },
+   "bandUnderTheGrid": {
+    "vTop": 0.06,
+    "cellsUnderAHand": 2412,
+    "highestV": 0.06
+   },
+   "backPlatesBox": {
+    "u": [
+     0.46,
+     0.94
+    ],
+    "v": [
+     0.11,
+     0.28
+    ],
+    "cellsUnderAHand": 3389,
+    "cells": 13056
+   }
+  },
+  "after 28824772 (the tool's PNG, not committed; the committed JPEG gives 0 on tiles 5 to 8 and 569 on tile 4)": {
+   "tiles": {
+    "tile 1": {
+     "u": [
+      0.055,
+      0.266
+     ],
+     "v": [
+      0.55,
+      0.795
+     ],
+     "cellsUnderAHand": 0,
+     "cells": 8232
+    },
+    "tile 2": {
+     "u": [
+      0.281,
+      0.492
+     ],
+     "v": [
+      0.55,
+      0.795
+     ],
+     "cellsUnderAHand": 0,
+     "cells": 8232
+    },
+    "tile 3": {
+     "u": [
+      0.508,
+      0.719
+     ],
+     "v": [
+      0.55,
+      0.795
+     ],
+     "cellsUnderAHand": 0,
+     "cells": 8232
+    },
+    "tile 4": {
+     "u": [
+      0.735,
+      0.945
+     ],
+     "v": [
+      0.55,
+      0.795
+     ],
+     "cellsUnderAHand": 597,
+     "cells": 8232
+    },
+    "tile 5": {
+     "u": [
+      0.055,
+      0.266
+     ],
+     "v": [
+      0.28,
+      0.524
+     ],
+     "cellsUnderAHand": 0,
+     "cells": 8232
+    },
+    "tile 6": {
+     "u": [
+      0.281,
+      0.492
+     ],
+     "v": [
+      0.28,
+      0.524
+     ],
+     "cellsUnderAHand": 0,
+     "cells": 8232
+    },
+    "tile 7": {
+     "u": [
+      0.508,
+      0.719
+     ],
+     "v": [
+      0.28,
+      0.524
+     ],
+     "cellsUnderAHand": 0,
+     "cells": 8232
+    },
+    "tile 8": {
+     "u": [
+      0.735,
+      0.945
+     ],
+     "v": [
+      0.28,
+      0.524
+     ],
+     "cellsUnderAHand": 0,
+     "cells": 8232
+    }
+   },
+   "bandUnderTheGrid": {
+    "vTop": 0.28,
+    "cellsUnderAHand": 7623,
+    "highestV": 0.278
+   },
+   "backPlatesBox": {
+    "u": [
+     0.46,
+     0.94
+    ],
+    "v": [
+     0.11,
+     0.28
+    ],
+    "cellsUnderAHand": 3403,
+    "cells": 13056
+   }
+  }
+ },
+ "note": "tile 4 (upper row, right) is under the pointing hand, not the holding one. Read on the read lens's JPEG instead of its PNG the after frame gives 1 cell on tile 5 and 8 on tile 7: the JPEG's colour at the pictures' red edges, which is why the PNG is the file kept for that frame."
+}

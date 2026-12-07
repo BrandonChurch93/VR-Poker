@@ -1,0 +1,397 @@
+{
+  "about": "Made by `npm run men:holds`. Do not edit by hand. MEASURED on the head and body files named in src/scenes/men/holds.measured.json `files` (each set's `head` here is its head file's sha256): for each sip, at the held step where the rim's lowest point comes nearest the point between the lips of the BUILT head (as the table draws it, tick = step x 4, with breath), that point, the rim's lowest point and the right hold in the man's build frame (x as his body file has it, y = -(the file's z), z up; metres) and `moveM` = `lipsM` less `rimLowestM`: the move that carries the rim's lowest point to the lips with the tilt as it is. For whoever poses the sips (the lead's B1257 (2) and B1266): the lips' step is aimed at `lipsM`, read from this file at build, so a new head never asks a new number. Bars (B1195, B1266): `rimLowestToLipsMm` at most 6, `tiltDeg` at most 60, `nearestPadMm` 0 to 3 with `handDeepestMm` not under -1. `handDeepestMm` reads the hand's surface (B1276 (4): its points and the triangles between them), `handDeepestPointMm` its points alone.",
+  "Vince": {
+    "rough": {
+      "head": "b4e389f56a133da746b2e695fea84afd92276fbe51cccfb99c22376252a2c1d2",
+      "lipsInHeadMm": [
+        -1,
+        -110.6,
+        174.6
+      ],
+      "eyesM": [
+        0.0001,
+        -0.171,
+        1.276
+      ],
+      "lipsAtHomeM": [
+        -0.0009,
+        -0.1877,
+        1.1511
+      ],
+      "lipsFromEyesM": [
+        -0.001,
+        -0.0167,
+        -0.1249
+      ],
+      "sips": {
+        "vince.action.sip.1": {
+          "step": 23,
+          "rimLowestToLipsMm": 0.4,
+          "rimNearestToLipsMm": 0.3,
+          "tiltDeg": 53.3,
+          "nearestPadMm": 1.3,
+          "handDeepestMm": -0.5,
+          "handDeepestPointMm": 1.3,
+          "lipsM": [
+            -0.0123,
+            -0.21,
+            1.227
+          ],
+          "rimLowestM": [
+            -0.0119,
+            -0.2101,
+            1.2269
+          ],
+          "holdM": [
+            -0.0397,
+            -0.2771,
+            1.2846
+          ],
+          "moveM": [
+            -0.0004,
+            0.0001,
+            0.0001
+          ]
+        },
+        "vince.action.sip.2": {
+          "step": 23,
+          "rimLowestToLipsMm": 0.4,
+          "rimNearestToLipsMm": 0.3,
+          "tiltDeg": 53.3,
+          "nearestPadMm": 1.3,
+          "handDeepestMm": -0.5,
+          "handDeepestPointMm": 1.3,
+          "lipsM": [
+            -0.0123,
+            -0.21,
+            1.227
+          ],
+          "rimLowestM": [
+            -0.0119,
+            -0.2101,
+            1.2269
+          ],
+          "holdM": [
+            -0.0397,
+            -0.2771,
+            1.2846
+          ],
+          "moveM": [
+            -0.0004,
+            0.0001,
+            0.0001
+          ]
+        }
+      }
+    },
+    "film": {
+      "head": "4aeed55d339aa5f1ed4a0b715e08f5590484371a84c3c29a39ea2ffa3b7e565c",
+      "lipsInHeadMm": [
+        -1.2,
+        -109.8,
+        175.9
+      ],
+      "eyesM": [
+        0.0001,
+        -0.171,
+        1.276
+      ],
+      "lipsAtHomeM": [
+        -0.0011,
+        -0.1892,
+        1.1513
+      ],
+      "lipsFromEyesM": [
+        -0.0012,
+        -0.0182,
+        -0.1247
+      ],
+      "sips": {
+        "vince.action.sip.1": {
+          "step": 23,
+          "rimLowestToLipsMm": 0.3,
+          "rimNearestToLipsMm": 0.3,
+          "tiltDeg": 53.3,
+          "nearestPadMm": 1.3,
+          "handDeepestMm": 1.3,
+          "handDeepestPointMm": 1.3,
+          "lipsM": [
+            -0.0126,
+            -0.2113,
+            1.2278
+          ],
+          "rimLowestM": [
+            -0.0129,
+            -0.2113,
+            1.228
+          ],
+          "holdM": [
+            -0.0407,
+            -0.2783,
+            1.2857
+          ],
+          "moveM": [
+            0.0003,
+            0,
+            -0.0002
+          ]
+        },
+        "vince.action.sip.2": {
+          "step": 23,
+          "rimLowestToLipsMm": 0.3,
+          "rimNearestToLipsMm": 0.3,
+          "tiltDeg": 53.3,
+          "nearestPadMm": 1.3,
+          "handDeepestMm": 1.3,
+          "handDeepestPointMm": 1.3,
+          "lipsM": [
+            -0.0126,
+            -0.2113,
+            1.2278
+          ],
+          "rimLowestM": [
+            -0.0129,
+            -0.2113,
+            1.228
+          ],
+          "holdM": [
+            -0.0407,
+            -0.2783,
+            1.2857
+          ],
+          "moveM": [
+            0.0003,
+            0,
+            -0.0002
+          ]
+        }
+      }
+    }
+  },
+  "Donnie": {
+    "rough": {
+      "head": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+      "lipsInHeadMm": [
+        -0.9,
+        -90.5,
+        111.9
+      ],
+      "eyesM": [
+        -0.0006,
+        -0.1116,
+        1.2486
+      ],
+      "lipsAtHomeM": [
+        -0.0009,
+        -0.1274,
+        1.1409
+      ],
+      "lipsFromEyesM": [
+        -0.0003,
+        -0.0158,
+        -0.1077
+      ],
+      "sips": {
+        "donnie.action.sip.1": {
+          "step": 15,
+          "rimLowestToLipsMm": 0.3,
+          "rimNearestToLipsMm": 0.3,
+          "tiltDeg": 53.3,
+          "nearestPadMm": 1.7,
+          "handDeepestMm": 1.1,
+          "handDeepestPointMm": 1.7,
+          "lipsM": [
+            0.0016,
+            -0.1587,
+            1.1937
+          ],
+          "rimLowestM": [
+            0.0016,
+            -0.1587,
+            1.194
+          ],
+          "holdM": [
+            -0.0706,
+            -0.2127,
+            1.2361
+          ],
+          "moveM": [
+            0,
+            0,
+            -0.0003
+          ]
+        },
+        "donnie.action.sip.2": {
+          "step": 14,
+          "rimLowestToLipsMm": 0.3,
+          "rimNearestToLipsMm": 0.3,
+          "tiltDeg": 53.3,
+          "nearestPadMm": 1.7,
+          "handDeepestMm": 1.1,
+          "handDeepestPointMm": 1.7,
+          "lipsM": [
+            0.0016,
+            -0.1587,
+            1.1937
+          ],
+          "rimLowestM": [
+            0.0016,
+            -0.1587,
+            1.194
+          ],
+          "holdM": [
+            -0.0706,
+            -0.2127,
+            1.2361
+          ],
+          "moveM": [
+            0,
+            0,
+            -0.0003
+          ]
+        },
+        "donnie.action.sip.3": {
+          "step": 15,
+          "rimLowestToLipsMm": 0.3,
+          "rimNearestToLipsMm": 0.3,
+          "tiltDeg": 53.3,
+          "nearestPadMm": 1.7,
+          "handDeepestMm": 1.1,
+          "handDeepestPointMm": 1.7,
+          "lipsM": [
+            0.0016,
+            -0.1587,
+            1.1937
+          ],
+          "rimLowestM": [
+            0.0016,
+            -0.1587,
+            1.194
+          ],
+          "holdM": [
+            -0.0706,
+            -0.2127,
+            1.2361
+          ],
+          "moveM": [
+            0,
+            0,
+            -0.0003
+          ]
+        }
+      }
+    },
+    "film": {
+      "head": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+      "lipsInHeadMm": [
+        -1.5,
+        -90.1,
+        111.8
+      ],
+      "eyesM": [
+        -0.0006,
+        -0.1116,
+        1.2486
+      ],
+      "lipsAtHomeM": [
+        -0.0015,
+        -0.1274,
+        1.1414
+      ],
+      "lipsFromEyesM": [
+        -0.0009,
+        -0.0158,
+        -0.1072
+      ],
+      "sips": {
+        "donnie.action.sip.1": {
+          "step": 15,
+          "rimLowestToLipsMm": 0.3,
+          "rimNearestToLipsMm": 0.3,
+          "tiltDeg": 53.3,
+          "nearestPadMm": 1.7,
+          "handDeepestMm": 1,
+          "handDeepestPointMm": 1.7,
+          "lipsM": [
+            0.001,
+            -0.1586,
+            1.1942
+          ],
+          "rimLowestM": [
+            0.0013,
+            -0.1586,
+            1.1943
+          ],
+          "holdM": [
+            -0.0709,
+            -0.2126,
+            1.2364
+          ],
+          "moveM": [
+            -0.0003,
+            0,
+            -0.0001
+          ]
+        },
+        "donnie.action.sip.2": {
+          "step": 14,
+          "rimLowestToLipsMm": 0.3,
+          "rimNearestToLipsMm": 0.3,
+          "tiltDeg": 53.3,
+          "nearestPadMm": 1.7,
+          "handDeepestMm": 1,
+          "handDeepestPointMm": 1.7,
+          "lipsM": [
+            0.001,
+            -0.1586,
+            1.1942
+          ],
+          "rimLowestM": [
+            0.0013,
+            -0.1586,
+            1.1943
+          ],
+          "holdM": [
+            -0.0709,
+            -0.2126,
+            1.2364
+          ],
+          "moveM": [
+            -0.0003,
+            0,
+            -0.0001
+          ]
+        },
+        "donnie.action.sip.3": {
+          "step": 17,
+          "rimLowestToLipsMm": 0.3,
+          "rimNearestToLipsMm": 0.3,
+          "tiltDeg": 53.3,
+          "nearestPadMm": 1.7,
+          "handDeepestMm": 1,
+          "handDeepestPointMm": 1.7,
+          "lipsM": [
+            0.001,
+            -0.1586,
+            1.1942
+          ],
+          "rimLowestM": [
+            0.0013,
+            -0.1586,
+            1.1943
+          ],
+          "holdM": [
+            -0.0709,
+            -0.2126,
+            1.2364
+          ],
+          "moveM": [
+            -0.0003,
+            0,
+            -0.0001
+          ]
+        }
+      }
+    }
+  }
+}

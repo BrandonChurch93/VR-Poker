@@ -10,7 +10,7 @@
   "checked": true,
   "field": "items.H1.12.timing.passed",
   "file": "public/audio/opus/voice/H1.12.json",
-  "sha": "efb22c35398f154a"
+  "sha": "49f0ed5fb5e63972"
  },
  "lead": {
   "seconds": 0.062,
@@ -22,7 +22,7 @@
    "word": "Ahh",
    "sounds": "AA1",
    "from": "dictionary",
-   "start": 1.202,
+   "start": 0.96,
    "end": 1.302
   },
   {
@@ -88,7 +88,7 @@
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 1.14,
+   "start": 0.898,
    "end": 1.302
   },
   {
@@ -185,14 +185,14 @@
    "closed": true,
    "teeth": false,
    "start": 4.066,
-   "end": 4.165
+   "end": 4.145
   },
   {
    "word": 5,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 4.165,
+   "start": 4.145,
    "end": 4.202
   },
   {
@@ -335,7 +335,15 @@
  "closures": 3,
  "lipToTeeth": 0,
  "pastTop": 0,
- "wordless": [],
+ "wordless": [
+  {
+   "sound": "sound",
+   "size": 0.607,
+   "from": 1,
+   "to": 55,
+   "pulses": 4
+  }
+ ],
  "leanedOn": [
   "Ahh",
   "Cold",

@@ -3,13 +3,13 @@
 // A phase's pass or fail lines (kit/08-BUILD-ORDER.md gives each phase's gate). The gate decides nothing:
 // it runs the checks that can be run and looks in kit/PROGRESS.md for what must be logged.
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { args } from "./lib/page.mjs";
 import { root, at, git, config } from "./lib/paths.mjs";
-import { testsLine, determinismLine, hostcheckLine, captureLine, emulatorFresh, emulatorLine, asItWas, liveLine, partsLine, judgedLine, sectionOf, statusLine } from "./lib/gate2.mjs";
+import { testsLine, testsRunLine, failedRowsOf, determinismLine, hostcheckLine, captureLine, emulatorFresh, emulatorLine, asItWas, liveLine, partsLine, judgedLine, sectionOf, statusLine } from "./lib/gate2.mjs";
 
 const short = (s, n = 150) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
 
@@ -151,7 +151,22 @@ const phase0 = () => {
   logged("the script counts (step 13)", "Tool record", /^- .*make_moments.*$/m, "no line about make_moments");
   logged("the Metal Cabin report read (step 14)", "Workspace record", /^- .*(Metal Cabin|metal-cabin).*$/m, "no line about the Metal Cabin report");
   run("make_moments.py --check", "python3", ["script/make_moments.py", "--check"]);
-  run("the tests, with config validation and its failure cases", "npx", ["vitest", "run"]);
+  // The tests: the bar is vitest's exit code, as it was; a red run names its failed rows (the lead's B1622 (5)).
+  {
+    const reportFile = at("out", "work", "gate-phase0.vitest.json");
+    mkdirSync(at("out", "work"), { recursive: true });
+    rmSync(reportFile, { force: true });
+    const r = spawnSync("npx", ["vitest", "run", "--reporter=default", "--reporter=json", `--outputFile=${reportFile}`], { cwd: root, encoding: "utf8", maxBuffer: 256 * 2 ** 20 });
+    writeFileSync(at("out", "work", "gate-phase0.vitest.log"), (r.stdout || "") + (r.stderr || ""));
+    let report = null;
+    try {
+      report = JSON.parse(readFileSync(reportFile, "utf8"));
+    } catch {
+      report = null;
+    }
+    const l = testsRunLine(report, r.status, root, "out/work/gate-phase0.vitest.json (the run's own output: out/work/gate-phase0.vitest.log)");
+    say(l.ok, "the tests, with config validation and its failure cases", l.detail);
+  }
   run("the typecheck", "npx", ["tsc", "--noEmit"]);
 };
 
@@ -183,7 +198,7 @@ const phase1 = () => {
   named("money is never made or lost except where the rules say", /money is never made or lost except where the rules say/);
   named("10,000 simulated hands with legal and illegal moves", /plays at least 10,000 hands to the end|no illegal move is ever accepted, and no hand fails to finish/);
   group("the talk tests (kit/11-TALK.md, section 9)", /^tests\/talk-/);
-  say(r.status === 0 && !!report && report.numFailedTests === 0, "every test of the repo", report ? `${report.numPassedTests} of ${report.numTotalTests} passed in ${report.testResults.length} files` : `vitest gave no report (exit ${r.status})`);
+  say(r.status === 0 && !!report && report.numFailedTests === 0, "every test of the repo", report ? `${report.numPassedTests} of ${report.numTotalTests} passed in ${report.testResults.length} files${failedRowsOf(report, root).length ? `; failed: ${short(failedRowsOf(report, root).slice(0, 12).join("; "), 2400)}` : ""}` : `vitest gave no report (exit ${r.status})`);
   run("the typecheck", "npx", ["tsc", "--noEmit"]);
   run("make_moments.py --check", "python3", ["script/make_moments.py", "--check"]);
   // Three nights kept, each as nights.json says it is.
@@ -239,7 +254,7 @@ const phase2 = () => {
   } catch {
     report = null;
   }
-  line("every test of the repo, and the typecheck", testsLine(report, tests.exit, quiet("npx", ["tsc", "--noEmit"]).exit));
+  line("every test of the repo, and the typecheck", testsLine(report, tests.exit, quiet("npx", ["tsc", "--noEmit"]).exit, root));
   // d. The repeatability proof on the whole hand.
   const determinismFile = at("out", "work", "determinism", "determinism.json");
   rmSync(determinismFile, { force: true });
@@ -318,7 +333,7 @@ const phase7 = () => {
   } catch {
     report = null;
   }
-  line("every test of the repo, and the typecheck", testsLine(report, tests.exit, quiet("npx", ["tsc", "--noEmit"]).exit));
+  line("every test of the repo, and the typecheck", testsLine(report, tests.exit, quiet("npx", ["tsc", "--noEmit"]).exit, root));
   // d. Determinism on the whole hand.
   const determinismFile = at("out", "work", "determinism", "determinism.json");
   rmSync(determinismFile, { force: true });

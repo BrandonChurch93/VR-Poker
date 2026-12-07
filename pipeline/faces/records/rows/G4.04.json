@@ -84,14 +84,14 @@
    "closed": true,
    "teeth": false,
    "start": 0.341,
-   "end": 0.497
+   "end": 0.42
   },
   {
    "word": 1,
    "sound": "AO1",
    "closed": false,
    "teeth": false,
-   "start": 0.497,
+   "start": 0.42,
    "end": 0.699
   },
   {
@@ -223,7 +223,7 @@
    "end": 2.258
   }
  ],
- "closures": 2,
+ "closures": 1,
  "lipToTeeth": 0,
  "pastTop": 24,
  "wordless": [],

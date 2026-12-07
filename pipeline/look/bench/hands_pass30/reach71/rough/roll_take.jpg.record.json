@@ -1,0 +1,124 @@
+{
+ "made": "Dec 5, 2026, 10:29 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "1d6547b648eedfc66ac8269ee3ec5a0794269c2e",
+ "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+ "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "what": "live play: the pointer on one of the player's own things, the button pressed and held; one still from the eyes at the tick a wrist is farthest from its shoulder at rest",
+ "tier": "rough",
+ "preset": "hand.before-draw",
+ "format": "1360x765",
+ "query": {
+  "mode": "live",
+  "preset": "hand.before-draw"
+ },
+ "thing": "roll.You.0",
+ "carryTo": null,
+ "mouseFirstPutOnTheOtherHand": false,
+ "shouldersAtRestM": {
+  "left": [
+   -0.2,
+   1.04,
+   0.9
+  ],
+  "right": [
+   0.2,
+   1.04,
+   0.9
+  ]
+ },
+ "reading": {
+  "thing": "roll.You.0",
+  "lay": [
+   -0.172,
+   0.767,
+   0.292
+  ],
+  "firstTickHolding": 16,
+  "takenBy": "left",
+  "farthest": {
+   "ticksAfterThePress": 56,
+   "leftM": 0.6362229379347698,
+   "rightM": 0.42327364769577847,
+   "heldBy": "left"
+  },
+  "mostOverAllTicks": {
+   "leftM": 0.6362229379347698,
+   "rightM": 0.47161089040574544
+  },
+  "ticksRead": 56
+ },
+ "onTheStillsPage": {
+  "tick": 4718,
+  "wrists": [
+   -0.2290045,
+   0.8219239,
+   0.3030233,
+   0.1399998,
+   0.8634769,
+   0.5199998
+  ],
+  "leftM": 0.6362229379347698,
+  "rightM": 0.42327364769577847,
+  "leftHolds": "roll.You.0",
+  "rightHolds": null,
+  "thingAt": [
+   -0.1826798,
+   0.7969239,
+   0.254248
+  ],
+  "glassMovedMm": 0
+ },
+ "sameWristsAsTheReading": true,
+ "kept_as": "JPEG quality 90 of the PNG the page drew",
+ "png_sha256": "8d7ab5494de2df2ba5255c0461633c5575f5bb846cb0137280ce360161bf5b60",
+ "drawn_from": {
+  "scratch_merge": "1d6547b648eedfc66ac8269ee3ec5a0794269c2e (never pushed; clean, zero changes)",
+  "heads": "c05cb12fa07821d796baff1e361bb065b7cceaa7",
+  "hands": "4bab90ae519da4fcbe7319e77f14a8a05ddbc0ab"
+ },
+ "sleeveRead": {
+  "size": [
+   1360,
+   765
+  ],
+  "pieces": [
+   {
+    "pixels": 18915,
+    "box": [
+     267,
+     585,
+     512,
+     764
+    ],
+    "onTheBottom40Rows": 5940,
+    "onTheLeft40Columns": 0,
+    "onTheRight40Columns": 0,
+    "reachesAnEdge": true
+   },
+   {
+    "pixels": 7044,
+    "box": [
+     806,
+     697,
+     937,
+     764
+    ],
+    "onTheBottom40Rows": 4720,
+    "onTheLeft40Columns": 0,
+    "onTheRight40Columns": 0,
+    "reachesAnEdge": true
+   }
+  ],
+  "endInTheAir": 0
+ }
+}

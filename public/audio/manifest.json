@@ -18358,22 +18358,11 @@
      "from": 0.03,
      "to": 3.73
     },
-    "firstWordAfterSound": 0.552,
-    "soundOutsideWords": {
-     "before": {
-      "start": 0.03,
-      "end": 0.582,
-      "sounds": 0.382,
-      "loudest": {
-       "at": 0.18,
-       "dbUnderPeak": 0
-      }
-     }
-    },
+    "firstWordAfterSound": 0,
     "words": [
      {
       "w": "Okay,",
-      "start": 0.582,
+      "start": 0.03,
       "end": 0.942
      },
      {
@@ -34163,22 +34152,22 @@
      "from": 0.02,
      "to": 5.29
     },
-    "firstWordAfterSound": 1.182,
+    "firstWordAfterSound": 0.94,
     "soundOutsideWords": {
      "before": {
       "start": 0.02,
-      "end": 1.202,
-      "sounds": 1.042,
+      "end": 0.96,
+      "sounds": 0.8,
       "loudest": {
-       "at": 1.18,
-       "dbUnderPeak": 0.1
+       "at": 0.19,
+       "dbUnderPeak": 4.6
       }
      }
     },
     "words": [
      {
       "w": "Ahh!",
-      "start": 1.202,
+      "start": 0.96,
       "end": 1.302
      },
      {
@@ -37516,15 +37505,6 @@
    ]
   },
   {
-   "row": "C11.14",
-   "id": "C11.14",
-   "piece": "C11.14",
-   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
-   "why": [
-    "the first word starts late after the file's first sound (Decision B48): \"Okay,\" starts at 0.582 s, the file sounds from 0.03 s, 0.552 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
-   ]
-  },
-  {
    "row": "C14.02",
    "id": "C14.02",
    "piece": "head",
@@ -38395,7 +38375,7 @@
    "piece": "H1.12",
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
-    "the first word starts late after the file's first sound (Decision B48): \"Ahh!\" starts at 1.202 s, the file sounds from 0.02 s, 1.182 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    "the first word starts late after the file's first sound (Decision B48): \"Ahh!\" starts at 0.96 s, the file sounds from 0.02 s, 0.94 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -86723,18 +86703,7 @@
       "from": 0.03,
       "to": 3.73
      },
-     "firstWordAfterSound": 0.552,
-     "soundOutsideWords": {
-      "before": {
-       "start": 0.03,
-       "end": 0.582,
-       "sounds": 0.382,
-       "loudest": {
-        "at": 0.18,
-        "dbUnderPeak": 0
-       }
-      }
-     },
+     "firstWordAfterSound": 0,
      "movedBy": {
       "start": {
        "w": "Happy?",
@@ -86752,7 +86721,7 @@
      "words": [
       {
        "w": "Okay,",
-       "start": 0.582,
+       "start": 0.03,
        "end": 0.942
       },
       {
@@ -86826,10 +86795,7 @@
       "lufs": -17.3,
       "timing": "public/audio/mp3/voice/C11.14.json"
      }
-    },
-    "listenFirst": [
-     "the first word starts late after the file's first sound (Decision B48): \"Okay,\" starts at 0.582 s, the file sounds from 0.03 s, 0.552 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
-    ]
+    }
    },
    {
     "id": "C11.15",
@@ -116263,15 +116229,15 @@
       "from": 0.02,
       "to": 5.29
      },
-     "firstWordAfterSound": 1.182,
+     "firstWordAfterSound": 0.94,
      "soundOutsideWords": {
       "before": {
        "start": 0.02,
-       "end": 1.202,
-       "sounds": 1.042,
+       "end": 0.96,
+       "sounds": 0.8,
        "loudest": {
-        "at": 1.18,
-        "dbUnderPeak": 0.1
+        "at": 0.19,
+        "dbUnderPeak": 4.6
        }
       }
      },
@@ -116292,7 +116258,7 @@
      "words": [
       {
        "w": "Ahh!",
-       "start": 1.202,
+       "start": 0.96,
        "end": 1.302
       },
       {
@@ -116378,7 +116344,7 @@
      }
     },
     "listenFirst": [
-     "the first word starts late after the file's first sound (Decision B48): \"Ahh!\" starts at 1.202 s, the file sounds from 0.02 s, 1.182 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+     "the first word starts late after the file's first sound (Decision B48): \"Ahh!\" starts at 0.96 s, the file sounds from 0.02 s, 0.94 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {

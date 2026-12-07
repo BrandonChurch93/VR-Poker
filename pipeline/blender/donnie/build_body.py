@@ -325,6 +325,29 @@ def angle_for_x(x_target, z, off=0.0):
     return math.asin(max(-0.99, min(0.99, sin_a)))
 
 
+def rim_in(p):
+    """B1863 (6): the jacket's rim comes in toward the neck at the front, with the band on it. A point of the jacket,
+    its zipper, its yoke or its band within downM under the rim (jacket.bodyTopZ) and within noneDeg round from his
+    front about the neck's axis moves toward that axis by up to inM and up by up to upM: all of it from fullDeg round
+    to the front, nothing from noneDeg round to the nape, nothing downM under the rim. Without
+    jacket.collar.band.rimIn the point is returned as it came."""
+    RI = (B["jacket"]["collar"].get("band") or {}).get("rimIn")
+    if not RI:
+        return p
+    zr = float(B["jacket"]["bodyTopZ"])
+    g = smooth((float(p[2]) - DZ - (zr - float(RI["downM"]))) / float(RI["downM"]))
+    dx, dy = float(p[0]), float(p[1]) - NECK_Y
+    r = math.hypot(dx, dy)
+    if g <= 0.0 or r < 1e-6:
+        return p
+    deg = math.degrees(math.atan2(abs(dx), -dy))
+    w = g * (1.0 - smooth((deg - float(RI["fullDeg"])) / (float(RI["noneDeg"]) - float(RI["fullDeg"]))))
+    if w <= 0.0:
+        return p
+    k = min(float(RI["inM"]) * w, 0.9 * r) / r
+    return np.array([float(p[0]) - dx * k, float(p[1]) - dy * k, float(p[2]) + float(RI["upM"]) * w])
+
+
 # ---------------------------------------------------------------- Tube builder
 def chain_path(joints, fillet=0.03):
     pts = [np.asarray(j, float) for j in joints]
@@ -446,6 +469,13 @@ def build_trunk_clothes():
         P_t.append(row)
         C_t.append([0.0, float(TOR(z)[3]), z + DZ])
     grid(p_tee, P_t, wgrid(P_t), closed=True, caps=(True, True), centre=C_t)
+    # The tee's lid gives the jaw room (the lead's B1717 (6), B1731 (3), Dec 6, 2026): the lid that closes the tee at the
+    # top is a fan from its rim to one middle point, and the head's chin at the widest speech shape with the head 28
+    # degrees down came 28 mm below it. The middle point is sunk by tee.lidSinkM, so the lid is a funnel under the
+    # chin; no triangle more, no shape key. tests/men.neckseen.test.ts reads the jaw's set against it.
+    if T.get("lidSinkM"):
+        x, y, z = p_tee.v[-1]
+        p_tee.v[-1] = (x, y, z - float(T["lidSinkM"]))
 
     # B. Black satin bomber jacket body (open front, rounded blouson with sculpted diagonal chest/waist satin folds)
     p_jac = part("donnie_jacket_body", "donnie_cloth_satin_black")
@@ -472,7 +502,7 @@ def build_trunk_clothes():
             diag_front = 0.0036 * chest_env * math.sin(13.0 * t_j - 4.2 * a_sym)
             back_env = math.sin(math.pi * t_j) * max(0.0, -math.cos(a_sym)) ** 1.5
             diag_back = 0.0038 * back_env * math.sin(11.0 * t_j + 3.6 * (math.pi - a_sym))
-            row.append(trunk_pt(a, z, off=blouson + gather + diag_front + diag_back))
+            row.append(rim_in(trunk_pt(a, z, off=blouson + gather + diag_front + diag_back)))
         P_j.append(row)
         C_j.append([0.0, float(TOR(z)[3]), z + DZ])
     grid(p_jac, P_j, wgrid(P_j), closed=False, thick=J["thickM"], centre=C_j)
@@ -502,18 +532,106 @@ def build_trunk_clothes():
     a0_c = math.radians(COL["openHalfDeg"])
     angs_c = np.linspace(a0_c, 2.0 * math.pi - a0_c, na_c)
     P_c, C_c = [], []
-    for k, z in enumerate(zs_c):
-        t = k / max(1, nz_c - 1)
-        r = COL["radiusOutM"] + 0.007 * (1.0 - t)
-        row = []
-        for a in angs_c:
-            rib = 0.0020 * math.cos(32.0 * a)
-            x = (r + rib) * math.sin(a)
-            y = NECK_Y - (r + rib) * math.cos(a)
-            row.append(np.array([x, y, z + DZ]))
-        P_c.append(row)
-        C_c.append([0.0, NECK_Y, z + DZ])
-    grid(p_rib, P_c, [[{"chest": 1.0} for _ in row] for row in P_c], closed=False, thick=COL["thickM"], centre=C_c)
+    FIT = COL.get("fitToNeck")
+
+    def collar_inner_r(a, t):
+        """The collar's inside wall about (0, NECK_Y), fitted to the head's own neck (body.json jacket.collar.fitToNeck).
+        `neckMm` is the neck's skin as read off the head's files with the head level: its radius about the ring's middle
+        at 7 heights from the collar's foot to its top, at `anglesDeg` from his front, the two sides folded together.
+        The wall stands `buryM` inside that skin, so no gap shows beside the neck; toward the opening's edge it dives a
+        further `endTuckM` (over `endTuckDeg`), so the collar's ends lie down on the neck; round the back it widens to
+        `backM`, where the head's neck swings to when the head goes 28 degrees down."""
+        deg = abs(math.degrees(math.atan2(math.sin(a), math.cos(a))))
+        A = [float(x) for x in FIT["anglesDeg"]]
+        rows = FIT["neckMm"]
+        f = min(max(t, 0.0), 1.0) * (len(rows) - 1)
+        k0 = min(int(f), len(rows) - 2)
+        fk = f - k0
+        d = min(max(deg, A[0]), A[-1])
+        i0 = max(0, min(len(A) - 2, max(i for i in range(len(A)) if A[i] <= d)))
+        fa = (d - A[i0]) / (A[i0 + 1] - A[i0])
+        at = lambda k, i: float(rows[k][i]) * 0.001
+        neck = (at(k0, i0) * (1 - fa) + at(k0, i0 + 1) * fa) * (1 - fk) + (at(k0 + 1, i0) * (1 - fa) + at(k0 + 1, i0 + 1) * fa) * fk
+        e = 1.0 - min(1.0, max(0.0, (deg - COL["openHalfDeg"]) / float(FIT["endTuckDeg"])))
+        level = neck - float(FIT["buryM"]) - float(FIT["endTuckM"]) * e * e * (3.0 - 2.0 * e)
+        w = min(1.0, max(0.0, (deg - float(FIT["backFromDeg"])) / (float(FIT["backFullDeg"]) - float(FIT["backFromDeg"]))))
+        w = w * w * (3.0 - 2.0 * w)
+        return level + (float(FIT["backM"]) - level) * w
+
+    # D. The collar (the lead's B1825, Dec 6, 2026): one ribbed band on the jacket's own neckline, as the approved P3
+    # draws it from the front and from the side: from the nape round both sides and down the front edges to the
+    # zipper's top, open in a V in front. Read off a copy of P3 (head 342 px high, about a mm a px at his scale): at
+    # its front end the band stands 24 px over the jacket's front edge's top; 87 px behind that its top stands 80 px
+    # and its foot 52 px over the edge's top, and from there it runs level into the hair. So the jacket's rim rises
+    # with the band: a yoke of the jacket's satin from the level rim (bodyTopZ) up to the band's foot (nothing at the
+    # front edge's top, yokeRiseM from riseRunM behind it round the back), and the band on the yoke's top. Both stand
+    # on the rim's own outline (trunk_pt at bodyTopZ): the head's skin in the two looks stands 87 to 99 mm from the
+    # neck's axis at his sides and the rim 97 to 115 (MEASURED off the head's files before this was built), so the band
+    # does not lean in. tests/men.collarband.test.ts reads it against P3's marks; tests/men.neckseen.test.ts the jaw.
+    BAND = COL.get("band")
+    if BAND:
+        zr = J["bodyTopZ"]
+        a_top = angle_for_x(x_open_jacket(zr), zr, off=0.0)
+        y_edge = float(rim_in(trunk_pt(a_top, zr))[1])
+        n_b = (int(BAND["roughSegs"]) if LEVEL == "rough" else int(BAND["segs"])) + 1
+        # endsDense: the columns stand closer at the two front ends than at the nape (the step at an end is
+        # 1 - endsDense of the mean step), so that the rough's few columns follow the rim where it comes in
+        dense = float(BAND.get("endsDense", 0.0))
+        col_at = lambda t: t - dense * math.sin(2.0 * math.pi * t) / (2.0 * math.pi)
+        # frontBackM: the band's front end stands this far behind the jacket's front edge's top along his front-to-back
+        # axis, on the rim (P3: the band ends behind the zipper's top, tests/men.collargap.test.ts). The rise runs from
+        # the band's own front end, as P3's marks do.
+        a_start = a_top
+        if float(BAND.get("frontBackM", 0.0)) > 0.0:
+            lo, hi = a_top, math.pi / 2.0
+            for _ in range(40):
+                mid = 0.5 * (lo + hi)
+                if float(rim_in(trunk_pt(mid, zr))[1]) - y_edge < float(BAND["frontBackM"]):
+                    lo = mid
+                else:
+                    hi = mid
+            a_start = 0.5 * (lo + hi)
+        y_start = float(rim_in(trunk_pt(a_start, zr))[1])
+        angs_b = [a_start + (2.0 * math.pi - 2.0 * a_start) * col_at(i / (n_b - 1)) for i in range(n_b)]
+        def band_u(a):
+            return min(1.0, max(0.0, (float(rim_in(trunk_pt(a, zr))[1]) - y_start) / float(BAND["riseRunM"])))
+        foot_h = lambda a: float(BAND["yokeRiseM"]) * band_u(a) ** float(BAND["footPower"])
+        top_h = lambda a: float(BAND["frontM"]) + (float(BAND["topRiseM"]) - float(BAND["frontM"])) * band_u(a) ** float(BAND["topPower"])
+        def at_h(a, h, off):
+            # leanInPerM: the yoke and the band lean in toward his middle as they rise (P3's shoulders slope up into
+            # the collar), sideways only: by the point's sideways share about the neck's axis, so nothing at the nape
+            p = rim_in(trunk_pt(a, zr, off=off))
+            x = float(p[0])
+            share = abs(x) / max(1e-6, math.hypot(x, float(p[1]) - NECK_Y))
+            return np.array([math.copysign(max(0.0, abs(x) - float(BAND.get("leanInPerM", 0.0)) * max(0.0, h) * share), x), p[1], p[2] + h])
+        ny = 2 if LEVEL == "rough" else 4
+        P_y = [[at_h(a, -float(BAND["lapM"]) + (foot_h(a) + 2.0 * float(BAND["lapM"])) * (k / (ny - 1)), 0.0) for a in angs_b] for k in range(ny)]
+        C_y = [[0.0, float(TOR(zr)[3]), zr + DZ + 0.03] for _ in range(ny)]
+        grid(p_jac, P_y, [[{"chest": 1.0} for _ in row] for row in P_y], closed=False, thick=float(BAND["thickM"]), centre=C_y)
+        nb = 2 if LEVEL == "rough" else 4
+        flute = 0.0 if LEVEL == "rough" else float(BAND["fluteM"])
+        P_b = []
+        for k in range(nb):
+            t = k / (nb - 1)
+            proud = float(BAND["footProudM"]) + (float(BAND["proudM"]) - float(BAND["footProudM"])) * min(1.0, 3.0 * t)
+            P_b.append([at_h(a, foot_h(a) + (top_h(a) - foot_h(a)) * t, proud + (flute * math.cos(float(BAND["flutes"]) * a) if k else 0.0)) for a in angs_b])
+        grid(p_rib, P_b, [[{"chest": 1.0} for _ in row] for row in P_b], closed=False, thick=float(BAND["thickM"]), centre=[[0.0, float(TOR(zr)[3]), zr + DZ + 0.03] for _ in range(nb)])
+        print("RECORD collar band: front end foot", [round(float(v), 4) for v in P_b[0][0]], "top", [round(float(v), 4) for v in P_b[-1][0]], "side foot", [round(float(v), 4) for v in P_b[0][(n_b - 1) // 4]], "top", [round(float(v), 4) for v in P_b[-1][(n_b - 1) // 4]], "nape foot", [round(float(v), 4) for v in P_b[0][(n_b - 1) // 2]], "top", [round(float(v), 4) for v in P_b[-1][(n_b - 1) // 2]], "columns", n_b)
+    else:
+        for k, z in enumerate(zs_c):
+            t = k / max(1, nz_c - 1)
+            r = COL["radiusOutM"] + 0.007 * (1.0 - t)
+            row = []
+            for a in angs_c:
+                if FIT:
+                    r = collar_inner_r(a, t) + COL["thickM"]
+                rib = 0.0020 * math.cos(32.0 * a)
+                x = (r + rib) * math.sin(a)
+                y = NECK_Y - (r + rib) * math.cos(a)
+                row.append(np.array([x, y, z + DZ]))
+            P_c.append(row)
+            C_c.append([0.0, NECK_Y, z + DZ])
+        grid(p_rib, P_c, [[{"chest": 1.0} for _ in row] for row in P_c], closed=False, thick=COL["thickM"], centre=C_c)
 
     # E. Cream satin slanted welt pockets (left + mirrored right)
     PK = J["pockets"]
@@ -551,7 +669,7 @@ def build_trunk_clothes():
         for idx_dx, dx in enumerate((-ZP["widthM"] * 0.5 + tooth_in, 0.0, ZP["widthM"] * 0.5)):
             lift = blouson + 0.0026 + (tooth_out if idx_dx < 2 else 0.0)
             a = angle_for_x(x_edge + dx, z, off=lift)
-            row.append(trunk_pt(a, z, off=lift))
+            row.append(rim_in(trunk_pt(a, z, off=lift)))
         P_z.append(row)
     grid(p_zip, P_z, wgrid(P_z), closed=False, thick=ZP["thickM"], out=(0.0, -1.0, 0.0), mirror=True)
 
@@ -1021,6 +1139,13 @@ def build_arms_and_hands():
 
 # ---------------------------------------------------------------- 4. Clay neck & clean clay stand-in head
 def build_neck():
+    # B1395 (1), Dec 6, 2026: the body's neck piece is out of Donnie's body files; his head brings its own neck
+    # (the heads' pair 86a2d783). The seated film file gets none. The rough parts file still gets it, as the
+    # last triangles of donnie_skin: the rough pack's shadow set is thinned from the whole of donnie_skin, so the
+    # body casts the neck's shadow as before, and the pack leaves the piece out of the main draw by the plan's
+    # "shadowOnly" (pipeline/blender/donnie/rough_pack.json). The standing stills keep it.
+    if POSE == "seated" and LEVEL == "film":
+        return
     ST = B["standing"]
     p_skin = part("donnie_skin", "donnie_clay_skin")
     z0 = ST["neckBaseZ"] - 0.025 + DZ

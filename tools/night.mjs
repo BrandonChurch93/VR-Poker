@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// npm run night -- [--seed n] [--quiet] [--hook file] [--gate] [--seeds a,b,c]
+// npm run night -- [--seed n] [--quiet] [--hook file] [--notes] [--gate] [--seeds a,b,c]
 // Prints and saves one whole simulated night in words: every hand, who bet what and why a man did
 // it (kit/08-BUILD-ORDER.md, Phase 1). The night has no picture: src/game/night.ts plays it with a
 // made-up player whose moves come from the seed, and src/game/transcript.ts puts it in words.
@@ -8,6 +8,10 @@
 //   --hook file    a module that joins the talk: its default export (or its export nightHook) is
 //                  either a hook or a function (seed, gameNumbers) that gives one. See NightHook in
 //                  src/game/events.ts.
+//   --notes        with --hook: the talk's own notes (a line passed over, a moment not said, a story that
+//                  waits) are printed in tick order as lines of their own kind, and the one night is saved
+//                  beside the plain one as night.s<seed>.notes.txt. Left out, no note is printed and every
+//                  printout is what it was, byte for byte. It is not for --gate: the kept nights are pinned.
 //   --gate         the three kept nights of the Phase 1 gate, written to out/night/ and named with
 //                  the config key export.files.nightTranscript
 //   --seeds a,b,c  the seeds of those three nights; left out, the three in GATE_SEEDS below
@@ -60,10 +64,27 @@ const talkNote =
 const sha = (text) => createHash("sha256").update(text).digest("hex");
 const END = { left: "the player left the table", kept_keys: "the player ran out of money and kept his keys", lost_keys_hand: "the player lost the hand for his keys" };
 
+// The word --notes: the talk's notes are printed too. Off when the word is not given.
+const withNotes = flag("notes", false) !== false;
+if (withNotes && typeof hookFile !== "string") {
+  console.error("--notes wants --hook file: the notes are the talk's, and no talk is joined.");
+  process.exit(1);
+}
+if (withNotes && flag("gate", false)) {
+  console.error("--notes is not for --gate: the three kept nights are pinned and are printed without the talk's notes.");
+  process.exit(1);
+}
+
 const play = async (seed, title) => {
   const started = performance.now();
-  const night = runNight({ seed, hook: await hookOf(seed) });
-  const text = nightInWords(night.events, numbers, { title, refereeProblems: night.refereeProblems, talkNote });
+  const hook = await hookOf(seed);
+  const night = runNight({ seed, hook });
+  let notes = {};
+  if (withNotes) {
+    if (!hook || typeof hook.takeNotes !== "function") throw new Error(`--notes: the hook in ${hookFile} keeps no notes (it has no takeNotes).`);
+    notes = { talkNotes: hook.takeNotes() };
+  }
+  const text = nightInWords(night.events, numbers, { title, refereeProblems: night.refereeProblems, talkNote, ...notes });
   return { night, text, ms: performance.now() - started };
 };
 const summary = (seed, night, text, ms) =>
@@ -104,7 +125,7 @@ if (flag("gate", false)) {
     process.exit(1);
   }
   const { night, text, ms } = await play(seed, `VR Poker - a night on paper, seed ${seed}`);
-  const file = join(workDir("night"), `night.s${seed}.txt`);
+  const file = join(workDir("night"), withNotes ? `night.s${seed}.notes.txt` : `night.s${seed}.txt`);
   writeFileSync(file, text);
   if (!flag("quiet", false)) process.stdout.write(text + "\n");
   console.log(`Saved: ${relative(root, file)}`);

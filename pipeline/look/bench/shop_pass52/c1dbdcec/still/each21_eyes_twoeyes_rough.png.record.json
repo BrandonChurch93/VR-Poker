@@ -1,0 +1,64 @@
+{
+  "made": "Dec 5, 2026, 5:48 PM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "c1dbdceccd8dfe7eed2f6719d2fe3ecd731316c8",
+  "configSha256": "b26843e84a2b5e5f4901e8fb721483a3ede8503d05103593a040b8e983f1a62d",
+  "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "several bought things in the room at once, the seat's frame drawn through a pair of cameras (an ArrayCamera of two, made by the tool; not a headset's session): the left eye's picture is the left half",
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "preset": "shop.camera",
+  "script": [],
+  "frame": 560,
+  "takeSha256": "75c1c11277b1aeae3c29342019228c47151a4e5ca261f2d77d4c5e742c5f84eb",
+  "asked": [
+    "camera"
+  ],
+  "oneStillAsked": "(the flag of src/shop/roughthing.ts)",
+  "eyeFromTheSeatsCameraM": 0.032,
+  "rightEyesTableHeldBackByTheTool": false,
+  "eyes": [
+    {
+      "eye": "left",
+      "writtenAnew": 1,
+      "rows": 14,
+      "texels": [
+        11,
+        14
+      ],
+      "farthestFromThisEyesSums": 0,
+      "cameraAtX": -0.032
+    },
+    {
+      "eye": "right",
+      "writtenAnew": 1,
+      "rows": 14,
+      "texels": [
+        11,
+        14
+      ],
+      "farthestFromThisEyesSums": 0,
+      "cameraAtX": 0.032
+    }
+  ],
+  "drawsOfTheSceneInTheStill": 1,
+  "halfPicture": [
+    640,
+    720
+  ],
+  "oneStillShapeThere": true,
+  "visible": true
+}

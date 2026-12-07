@@ -11,10 +11,12 @@
 //      grip". `tableGripOf` is that grip point, in the table's own terms; `tableFollowingHands` makes
 //      the table's system use it without a change to the table's files. The table's own line for it:
 //      in src/scenes/table/index.ts, `const grip = tableGripOf(world, side) ?? gripPoseOf(hand.wrist)`.
+import { clockNumbers } from "../core/config";
 import type { HandSide, Pose, Quat, System, Thing, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
 // Only what src/scenes/table/index.ts exports is read here.
-import { FAN as TABLE_FAN, FAN_ID, FAN_PLATE_BELOW_MIDDLES_M, HAND as TABLE_HAND, LINE, ROOM, TABLE, cardsOf, eyesOf, faceOf, gripPointOf, gripPoseOf, halfOf, isFlat, isFree, isMoney, isPastLineOf, kindOf, moneyOf, radiusOf, spotOf, stacksWorth } from "../scenes/table";
+import { FAN as TABLE_FAN, FAN_ID, FAN_PLATE_BELOW_MIDDLES_M, HAND as TABLE_HAND, LINE, ROOM, ROWS, TABLE, eyesOf, faceOf, gripPointOf, gripPoseOf, halfOf, isFlat, isFree, isMoney, isPastLineOf, kindOf, moneySpotOf, radiusOf, spotOf, stacksWorth } from "../scenes/table";
+import * as table from "../scenes/table";
 import { add, dist, qAxis, qMul, rot, scale, sub } from "./math";
 import type { PastTheLine, PlayerCard, Solid, TableLayout, TablePort, ThingShape } from "./port";
 import { moreOf } from "./system";
@@ -25,17 +27,96 @@ const FAN_OUT_M = FAN_PLATE_BELOW_MIDDLES_M;
 /** Half the long side of a card (the table's own number for the kind). */
 const CARD_HALF_LONG_M = kindOf("card").size[2] / 2;
 const FAN_SIZE = { radius: 0.06, halfHeight: 0.002 } as const;
+/** The most ticks a thing let go is played ahead for restOf (10 s: no slide or toss on the table lasts as long). */
+const REST_MOST_TICKS = 600;
 /** From the table's frame of a held fan (z the faces' way, y up the cards) to the hands' fan thing (y the face, -z up the cards), and back. */
 const TO_THING: Quat = qAxis([1, 0, 0], Math.PI / 2);
 const TO_HOLD: Quat = qAxis([1, 0, 0], -Math.PI / 2);
 
 const side = (t: Thing): HandSide | null => (t.heldBy === "left" || t.heldBy === "right" ? t.heldBy : null);
 const mine = (t: Thing) => t.kind === "card" && t.data.seat === "You" && spotOf(t) !== "deck" && spotOf(t) !== "discards";
-const playersCards = (world: Readonly<World>) => cardsOf(world.things).filter(mine).sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
+/**
+ * WHAT THE PORT THROWS AWAY (ruling B2090, 3; the row tests/hands.table-port-alloc.test.ts). MEASURED with the page's
+ * garbage harness on a merge with next20, night.first seed 2, 7,200 ticks: 82.45 and 85.90 MB in two reads were made
+ * under this file, 33.0 MB of it by pastTheLine, 30.1 MB by solids, 18.1 MB by playerCards and 2.5 MB by layout, all
+ * of them asked on every tick (moves.ts and system.ts). What was thrown away: an array of all 52 cards and two more
+ * arrays to find his five, twice a tick; a card's whole answer for each of his five to keep those past the line; two
+ * numbers in an array for every question of the line; and the men's bodies and the table's sizes, written out anew
+ * each time though they do not move; and the table's question of the line, which makes numbers on the heap, asked
+ * for every thing of his that lay asleep. By the row's own count the file made 90.14 and 89.05 MB before and makes
+ * 2.85 to 3.09 MB now. The answers are the same as before, value for value (the same row).
+ */
+/** His cards by place: one pass over the things and no array but the answer's. A later thing of the same place stands after an earlier one, as a stable sort leaves them. */
+const playersCards = (world: Readonly<World>): Thing[] => {
+  const out: Thing[] = [];
+  const list = world.things.list;
+  // (by number and not `for … of`: before the engine has made the loop fast, each turn of `of` makes an object)
+  for (let n = 0; n < list.length; n++) {
+    const t = list[n];
+    if (!mine(t)) continue;
+    const place = Number(t.data.slot);
+    let at = out.length;
+    while (at > 0 && Number(out[at - 1].data.slot) > place) at--;
+    out.push(t);
+    for (let i = out.length - 1; i > at; i--) out[i] = out[i - 1];
+    out[at] = t;
+  }
+  return out;
+};
 const lyingRow = (world: Readonly<World>) => playersCards(world).filter((t) => spotOf(t) === "row" && !t.data.path && t.heldBy === null);
 const heldFan = (world: Readonly<World>) => playersCards(world).filter((t) => spotOf(t) === "fan" && side(t) !== null);
-const flat = (p: Vec3): [number, number] => [p[0], p[2]];
 const lies = (t: Thing) => t.where === "table" && t.heldBy === null && !t.data.path;
+/**
+ * Is this thing past the player's line? The table is asked once for a place: its question makes numbers on the heap
+ * each time (it takes a square root by Math.hypot), and a thing that lies asleep was asked on every tick. The answer
+ * is kept by the thing, with the place and the line it was asked for, and asked again when either differs. The two
+ * numbers the table's question takes are kept here and written over: the table reads them and keeps nothing.
+ */
+const AT: [number, number] = [0.5, 0.5];
+const asked = new WeakMap<Thing, { x: number; z: number; line: number; past: boolean }>();
+const pastLine = (t: Thing): boolean => {
+  const x = t.p[0];
+  const z = t.p[2];
+  const was = asked.get(t);
+  if (was !== undefined && was.x === x && was.z === z && was.line === LINE.radius) return was.past;
+  AT[0] = x;
+  AT[1] = z;
+  const past = isPastLineOf("You", AT);
+  if (was === undefined) asked.set(t, { x, z, line: LINE.radius, past });
+  else {
+    was.x = x;
+    was.z = z;
+    was.line = LINE.radius;
+    was.past = past;
+  }
+  return past;
+};
+/** His money in his pile: what the table's moneyOf(things, "You") keeps, asked of one thing. */
+const inHisPile = (t: Thing): boolean => isMoney(t) && t.owner === "You" && moneySpotOf(t) === "pile";
+/** Sets a card's answer into a list kept by place. */
+const setIn = (out: PlayerCard[], card: PlayerCard): void => {
+  let at = out.length;
+  while (at > 0 && out[at - 1].place > card.place) at--;
+  out.push(card);
+  for (let i = out.length - 1; i > at; i--) out[i] = out[i - 1];
+  out[at] = card;
+};
+const deepFrozen = <T>(x: T): T => {
+  if (typeof x === "object" && x !== null && !Object.isFrozen(x)) {
+    Object.freeze(x);
+    for (const v of Object.values(x)) deepFrozen(v);
+  }
+  return x;
+};
+/** The table's slide played backward (letgo.ts, slideBack), where the table in this tree has it. */
+type SlideBackCall = (things: World["things"], t: Thing, to: [number, number], round?: boolean) => { ticks: number; ends: [number, number]; arrives: boolean; stoppedBy: string; shortM: number } | null;
+const tableSlideBack = (table as unknown as { slideBack?: SlideBackCall }).slideBack;
+/** The table's own play ahead of a let-go (src/scenes/table/ahead.ts, restOfLetGo), where the table in this tree has it (the lead's B1408, 3). */
+type RestOfLetGoCall = (things: World["things"], id: string, from: Vec3, v: Vec3, tick?: number) => { at: Vec3; flew: boolean; ticks: number; atRest: boolean; where: string } | null;
+const tableRestOfLetGo = (table as unknown as { restOfLetGo?: RestOfLetGoCall }).restOfLetGo;
+/** The table's nearest free place for a thing laid down (its call freePlaceNear, the lead's B1545, 3), where the table in this tree has it. */
+type FreePlaceNearCall = (things: World["things"], id: string, at: [number, number]) => [number, number] | null;
+const tableFreePlaceNear = (table as unknown as { freePlaceNear?: FreePlaceNearCall }).freePlaceNear;
 
 /** The table's hold of a fan or of a single card, from where the hands' grip has the thing. */
 const holdOf = (thing: Pose, up: number): Pose => ({ p: add(thing.p, rot(thing.q, [0, 0, up])), q: qMul(thing.q, TO_HOLD) });
@@ -88,15 +169,22 @@ export const tableFollowingHands = (table: System): System => ({
   },
 });
 
+/**
+ * The turn from one card to the next in the player's own fan as the table draws it (rulings B1271, 1 and B1286, 6):
+ * the table's `fanStepOf("You")` from its commit f9dd156c on, and a man's step on a table that has no such name yet.
+ * The fan's hold is chosen by it (grips.ts, fanHold). The lookup goes when f9dd156c is on main.
+ */
+export const PLAYER_FAN_STEP: number = (table as unknown as { fanStepOf?: (seat: string) => number }).fanStepOf?.("You") ?? TABLE_FAN.step;
+
 export const realTablePort = (): TablePort => {
-  const shapeOf = (t: Thing): ThingShape => ({ id: t.id, kind: t.kind, p: t.p, q: t.q, radius: radiusOf(t), halfHeight: isFlat(t) ? Math.min(halfOf(t), 0.004) : halfOf(t), ...(t.kind === "card" ? { halfLength: CARD_HALF_LONG_M } : {}), flat: isFlat(t), where: t.where });
+  const shapeOf = (t: Thing): ThingShape => ({ id: t.id, kind: t.kind, p: t.p, q: t.q, radius: radiusOf(t), halfHeight: isFlat(t) ? Math.min(halfOf(t), 0.004) : halfOf(t), ...(isFlat(t) ? { flatHalf: [kindOf(t.kind).size[0] / 2, kindOf(t.kind).size[2] / 2] as [number, number] } : {}), ...(t.kind === "card" ? { halfLength: CARD_HALF_LONG_M } : {}), flat: isFlat(t), where: t.where });
   const fanShape = (world: Readonly<World>): ThingShape | null => {
     const held = heldFan(world);
     if (held.length > 0) {
       const hand = side(held[0])!;
       const thing = world.hands[hand].holds === FAN_ID ? moreOf(world)[hand]?.thing : null;
       const pose = thing ?? fanThing(gripPoseOf(world.hands[hand].wrist));
-      return { id: FAN_ID, kind: "fan", p: pose.p, q: pose.q, ...FAN_SIZE, flat: true, where: "hand", count: held.length };
+      return { id: FAN_ID, kind: "fan", p: pose.p, q: pose.q, ...FAN_SIZE, flat: true, where: "hand", count: held.length, step: PLAYER_FAN_STEP };
     }
     const row = lyingRow(world);
     // the row is taken up when every card dealt to him has landed
@@ -104,7 +192,7 @@ export const realTablePort = (): TablePort => {
     const q = row[Math.floor(row.length / 2)].q;
     const mid: Vec3 = [0, 0, 0];
     for (const t of row) for (let a = 0; a < 3; a++) mid[a] += t.p[a] / row.length;
-    return { id: FAN_ID, kind: "fan", p: add(mid, rot(q, [0, 0, FAN_OUT_M])), q, ...FAN_SIZE, flat: true, where: "table", count: row.length };
+    return { id: FAN_ID, kind: "fan", p: add(mid, rot(q, [0, 0, FAN_OUT_M])), q, ...FAN_SIZE, flat: true, where: "table", count: row.length, step: PLAYER_FAN_STEP };
   };
   const cardOf = (t: Thing): PlayerCard => ({
     id: t.id,
@@ -114,9 +202,14 @@ export const realTablePort = (): TablePort => {
     heldBy: side(t),
     inFan: spotOf(t) === "fan" || spotOf(t) === "row",
     onFelt: lies(t),
-    pastLine: isPastLineOf("You", flat(t.p)),
+    pastLine: pastLine(t),
     atRest: t.asleep && !t.data.path,
   });
+  // The table's sizes and the men's bodies do not move: each is written out once and handed out again, frozen, so
+  // a caller that wrote into one would be stopped and not change it for the next. The five numbers of the table
+  // are looked at on each call and the answer made anew if one has changed.
+  let laid: TableLayout | null = null;
+  let solid: Solid[] | null = null;
   const grabbableBy = (world: Readonly<World>, hand: HandSide | null): ThingShape[] => {
     const other: HandSide | null = hand === null ? null : hand === "left" ? "right" : "left";
     const out: ThingShape[] = [];
@@ -133,7 +226,11 @@ export const realTablePort = (): TablePort => {
     return out;
   };
   const port: TablePort = {
-    layout: (): TableLayout => ({ feltY: TABLE.feltY, tableRadius: TABLE.radius, lineRadius: LINE.radius, feltRadius: TABLE.feltRadius, railRise: TABLE.railRise, menEyes: { Sal: eyesOf("Sal"), Vince: eyesOf("Vince"), Donnie: eyesOf("Donnie") } }),
+    layout: (): TableLayout => {
+      if (laid === null || laid.feltY !== TABLE.feltY || laid.tableRadius !== TABLE.radius || laid.lineRadius !== LINE.radius || laid.feltRadius !== TABLE.feltRadius || laid.railRise !== TABLE.railRise)
+        laid = deepFrozen<TableLayout>({ feltY: TABLE.feltY, tableRadius: TABLE.radius, lineRadius: LINE.radius, feltRadius: TABLE.feltRadius, railRise: TABLE.railRise, menEyes: { Sal: eyesOf("Sal"), Vince: eyesOf("Vince"), Donnie: eyesOf("Donnie") } });
+      return laid;
+    },
     shape: (world, id) => {
       if (id === FAN_ID) return fanShape(world);
       const t = world.things.list.find((x) => x.id === id);
@@ -146,38 +243,151 @@ export const realTablePort = (): TablePort => {
         .sort((a, b) => a.d - b.d || b.s.p[1] - a.s.p[1] || (a.s.id < b.s.id ? -1 : 1))
         .map((x) => x.s),
     all: (world) => grabbableBy(world, null),
-    pastTheLine: (world): PastTheLine => ({
-      money: moneyOf(world.things, "You").filter((t) => lies(t) && t.asleep && isPastLineOf("You", flat(t.p))).map((t) => ({ id: t.id, units: stacksWorth(t) })),
-      cards: playersCards(world).map(cardOf).filter((c) => c.onFelt && c.pastLine && c.atRest && c.heldBy === null),
-      keys: world.things.list.some((t) => t.kind === "keys" && lies(t) && t.asleep && isPastLineOf("You", flat(t.p))),
-    }),
-    playerMoney: (world) => moneyOf(world.things, "You").filter((t) => lies(t) && t.asleep).map((t) => ({ id: t.id, units: stacksWorth(t), pastLine: isPastLineOf("You", flat(t.p)), p: t.p })),
-    playerCards: (world) => playersCards(world).map(cardOf),
-    keysOverLine: (world) => world.things.list.some((t) => t.kind === "keys" && t.heldBy === null && t.where !== "away" && t.where !== "man" && isPastLineOf("You", flat(t.p))),
-    playerThingsBusy: (world, what) =>
-      world.things.list.some((t) => {
+    pastTheLine: (world): PastTheLine => {
+      const money: PastTheLine["money"] = [];
+      const cards: PlayerCard[] = [];
+      let keys = false;
+      const list = world.things.list;
+      for (let n = 0; n < list.length; n++) {
+        const t = list[n];
+        // what lies asleep past his line; a card of his is answered for only when it is one of them
+        const his = inHisPile(t);
+        if (!his && t.kind !== "keys" && !mine(t)) continue;
+        if (!lies(t) || !t.asleep || !pastLine(t)) continue;
+        if (his) money.push({ id: t.id, units: stacksWorth(t) });
+        else if (t.kind === "keys") keys = true;
+        else if (side(t) === null) setIn(cards, cardOf(t));
+      }
+      return { money, cards, keys };
+    },
+    playerMoney: (world) => {
+      const out: { id: string; units: number; pastLine: boolean; p: Vec3 }[] = [];
+      const list = world.things.list;
+      for (let n = 0; n < list.length; n++) {
+        const t = list[n];
+        if (inHisPile(t) && lies(t) && t.asleep) out.push({ id: t.id, units: stacksWorth(t), pastLine: pastLine(t), p: t.p });
+      }
+      return out;
+    },
+    playerCards: (world) => {
+      const out: PlayerCard[] = [];
+      const list = world.things.list;
+      for (let n = 0; n < list.length; n++) if (mine(list[n])) setIn(out, cardOf(list[n]));
+      return out;
+    },
+    keysOverLine: (world) => {
+      const list = world.things.list;
+      for (let n = 0; n < list.length; n++) {
+        const t = list[n];
+        if (t.kind === "keys" && t.heldBy === null && t.where !== "away" && t.where !== "man" && pastLine(t)) return true;
+      }
+      return false;
+    },
+    playerThingsBusy: (world, what) => {
+      const list = world.things.list;
+      for (let n = 0; n < list.length; n++) {
+        const t = list[n];
         const is = what === "money" ? isMoney(t) && t.owner === "You" : what === "cards" ? mine(t) : t.kind === "keys";
-        if (!is) return false;
+        if (!is) continue;
         // in a hand, in the air, on a computed path, or still sliding on the felt
         if (t.heldBy === "left" || t.heldBy === "right" || t.where === "air" || t.data.path === true) return true;
         if (t.where === "table" && !t.asleep) {
           // A motionless prop on the player's own side with rest >= 1 can stay awake due to
           // sub-nanometre pushApart contact between non-flat props; don't let it deadlock commits.
           const moving = Math.hypot(t.v[0], t.v[1], t.v[2]) > 1e-4 || Math.hypot(t.w[0], t.w[1], t.w[2]) > 1e-3;
-          return moving || Number(t.data.rest ?? 0) < 1 || isPastLineOf("You", flat(t.p));
+          if (moving || Number(t.data.rest ?? 0) < 1 || pastLine(t)) return true;
         }
-        return false;
-      }),
-    solids: (): Solid[] => [
-      ...(["Sal", "Vince", "Donnie"] as const).flatMap((name): Solid[] => {
-        const e = eyesOf(name);
-        return [
-          { kind: "ball", name: `${name}.head`, c: e, r: 0.13 },
-          { kind: "ball", name: `${name}.body`, c: [e[0], e[1] - 0.35, e[2]], r: 0.22 },
-        ];
-      }),
-      { kind: "room", name: "walls", min: [ROOM.x0, 0, ROOM.z0], max: [ROOM.x1, ROOM.ceiling, ROOM.z1] },
-    ],
+      }
+      return false;
+    },
+    // the table's own steps on a copy of its things (things.ts, stepFreeThings; queries.ts, release): nothing of the world is written
+    // the table's own slide played backward: read first on a copy, straight and then round what stands between,
+    // and asked of the table the way that ends nearer the place
+    ...(typeof tableSlideBack === "function"
+      ? {
+          slideBack: (world: World, id: string, to: [number, number]) => {
+            const t = world.things.list.find((x) => x.id === id);
+            if (!t) return null;
+            const read = (round: boolean) => {
+              const copy = structuredClone(world.things);
+              return tableSlideBack(copy, copy.list.find((x) => x.id === id)!, to, round);
+            };
+            const straight = read(false);
+            if (!straight) return null;
+            const round = straight.arrives ? null : read(true);
+            const r = tableSlideBack(world.things, t, to, round !== null && round.ticks > 0 && round.shortM < straight.shortM - 1e-6);
+            return r ? { ticks: r.ticks, ends: [r.ends[0], r.ends[1]] as [number, number], arrives: r.arrives, stoppedBy: r.stoppedBy } : null;
+          },
+          // the same two reads on a copy and the same choice between them, and the world left as it is
+          slideBackAhead: (world: Readonly<World>, id: string, to: [number, number]) => {
+            if (!world.things.list.some((x) => x.id === id)) return null;
+            const read = (round: boolean) => {
+              const copy = structuredClone(world.things);
+              return tableSlideBack(copy, copy.list.find((x) => x.id === id)!, to, round);
+            };
+            const straight = read(false);
+            if (!straight) return null;
+            const round = straight.arrives ? null : read(true);
+            const r = round !== null && round.ticks > 0 && round.shortM < straight.shortM - 1e-6 ? round : straight;
+            return { ticks: r.ticks, ends: [r.ends[0], r.ends[1]] as [number, number], arrives: r.arrives };
+          },
+        }
+      : {}),
+    // the table's free place, asked of the table itself (a table without the call: left out, the hand lays the thing where the pointer stands)
+    // the table's let-go takes a named place (the lead's B1908, 2), where the table in this tree says so
+    ...((table as unknown as { LET_GO_TAKES_PLACE?: boolean }).LET_GO_TAKES_PLACE === true ? { letGoTakesPlace: true } : {}),
+    ...(typeof tableFreePlaceNear === "function" ? { freePlace: (world: Readonly<World>, id: string, at: [number, number]) => tableFreePlaceNear(world.things as World["things"], id, at) } : {}),
+    rowOfFan: (world) => {
+      const held = heldFan(world);
+      if (held.length === 0) return null;
+      const mid: Vec3 = [0, 0, 0];
+      for (const t of held) for (let a = 0; a < 3; a++) mid[a] += t.p[a] / held.length;
+      return { own: [ROWS.You.at[0], ROWS.You.at[1]], mid, past: (x, z) => isPastLineOf("You", [x, z]) };
+    },
+    playersLying: (world, id) =>
+      world.things.list.some((t) => t.id === id && lies(t) && (t.kind === "keys" || (isMoney(t) && t.owner === "You") || (mine(t) && spotOf(t) !== "fan"))),
+    // the table's own play ahead where this tree's table has it (B1408, 3): none of the table's steps are kept here
+    ...(typeof tableRestOfLetGo === "function"
+      ? {
+          letGoAhead: (world: Readonly<World>, id: string, from: Vec3, v: Vec3) => {
+            const r = tableRestOfLetGo(world.things as World["things"], id, from, v, world.tick);
+            return r ? { at: [r.at[0], r.at[1], r.at[2]] as Vec3, flew: r.flew } : null;
+          },
+        }
+      : {}),
+    restOf: (world, id, from, v) => {
+      if (typeof tableRestOfLetGo === "function") {
+        const r = tableRestOfLetGo(world.things as World["things"], id, from, v, world.tick);
+        return r ? [r.at[0], r.at[1], r.at[2]] : null;
+      }
+      // a tree whose table has no such call: the let-go's fall and slide by the free things' step alone
+      if (!world.things.list.some((t) => t.id === id && t.heldBy !== null)) return null;
+      const copy = structuredClone(world.things);
+      const t = copy.list.find((x) => x.id === id)!;
+      t.p = [from[0], from[1], from[2]];
+      table.release(copy, id, [v[0], v[1], v[2]]);
+      const clock = clockNumbers();
+      let still = 0;
+      for (let i = 0; i < REST_MOST_TICKS && still < 3; i++) {
+        const was = [t.p[0], t.p[1], t.p[2]];
+        table.stepFreeThings(copy, clock, world.tick + i);
+        still = t.asleep || (t.p[0] === was[0] && t.p[1] === was[1] && t.p[2] === was[2]) ? still + 1 : 0;
+      }
+      return [t.p[0], t.p[1], t.p[2]];
+    },
+    solids: (): Solid[] => {
+      solid ??= deepFrozen<Solid[]>([
+        ...(["Sal", "Vince", "Donnie"] as const).flatMap((name): Solid[] => {
+          const e = eyesOf(name);
+          return [
+            { kind: "ball", name: `${name}.head`, c: e, r: 0.13 },
+            { kind: "ball", name: `${name}.body`, c: [e[0], e[1] - 0.35, e[2]], r: 0.22 },
+          ];
+        }),
+        { kind: "room", name: "walls", min: [ROOM.x0, 0, ROOM.z0], max: [ROOM.x1, ROOM.ceiling, ROOM.z1] },
+      ]);
+      return solid;
+    },
   };
   return port;
 };

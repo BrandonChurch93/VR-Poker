@@ -1,0 +1,84 @@
+{
+ "made": "Dec 6, 2026, 6:31 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "2a21e8dccb049d72ddefdad4556c0c9b470f637f",
+ "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+ "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "what": "live play, ?handsBound=1: a thing of his own taken, held over a place of the far felt, the button let up; one clip from the eyes, a frame every 2 tick(s), 30 ticks before the button up to 80 after",
+ "tier": "rough",
+ "preset": "hand.before-draw",
+ "format": "1280x720, 30 frames a second, h264",
+ "reading": {
+  "seed": 1987,
+  "thing": "stack.You.0",
+  "kind": "stack",
+  "layAt": [
+   -0.3225622037071735,
+   0.743,
+   0.30038693319447335
+  ],
+  "hand": "left",
+  "place": [
+   0,
+   0.74,
+   -0.3
+  ],
+  "pointer": [
+   0,
+   -0.27428348299655275
+  ],
+  "settledAfter": [
+   61,
+   61,
+   81,
+   61
+  ],
+  "ticksBeforeTheButtonUp": 30,
+  "ticksAfter": 80,
+  "ticksAFrame": 2,
+  "frames": 56,
+  "framesASecond": 30,
+  "letGoTicksAfterTheButtonUp": 5,
+  "wristStepsMmFromTheButtonUpToTheLetGo": [
+   33.33,
+   33.33,
+   33.33,
+   33.33,
+   33.33,
+   16.48
+  ],
+  "placesNamedInTheHandsSlice": [
+   {
+    "after": 5,
+    "id": "stack.You.0",
+    "at": [
+     0,
+     -0.2999999999999998
+    ],
+    "tick": 4686
+   }
+  ],
+  "firstTickLyingStillToTheEnd": 22,
+  "stillMovingAtTheLastFrame": false,
+  "thingAtTheLastFrame": [
+   0,
+   0.743,
+   -0.2999999999999998
+  ],
+  "whereAtTheLastFrame": "table",
+  "fromThePlaceAcrossTheFeltMm": 1.6653345369377348e-13
+ },
+ "tree": "ba885e956ca21d3b0c7f7bc0cff8390c3b680e1a",
+ "commitIs": "a scratch merge, never pushed: the table's 05322c1f02e2d41bb3725e55c5e2c821f3b06e4f + the hands' agent/blender-hands at 0e50e19339e861ab84d6ffc455f88f916a62667f; nothing else",
+ "heads": "this tree holds neither the heads' tip 596cc0eb nor the join 81685149d621a5d33b1e02ed0f02d7c00887bc05: the men in the picture are of an older head",
+ "tool": "pipeline/look/bench/hands_tools/stroke_clip.mjs (as of 163208bc)"
+}

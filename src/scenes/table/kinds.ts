@@ -2,6 +2,7 @@
 // The sizes that picture T shows are read from T (src/scenes/table/layout.ts says how); the weights and the
 // sliding numbers are the builder's, from the real things. None of them is a number of the config.
 import type { Quat, Vec3 } from "../../core/world";
+import { hyp3, hyp4 } from "./hyp";
 
 export interface Kind {
   /** The row of parts/PARTS.json this kind is the stand-in of. */
@@ -157,7 +158,7 @@ export const qTurn = (q: Quat, v: Vec3): Vec3 => {
 };
 export const qUnit = (q: Quat): Quat => {
   if (!Array.isArray(q) || q.length < 4 || !Number.isFinite(q[0]) || !Number.isFinite(q[1]) || !Number.isFinite(q[2]) || !Number.isFinite(q[3])) return [0, 0, 0, 1];
-  const n = Math.hypot(q[0], q[1], q[2], q[3]);
+  const n = hyp4(q[0], q[1], q[2], q[3]);
   if (!Number.isFinite(n) || n < 1e-12) return [0, 0, 0, 1];
   return [q[0] / n, q[1] / n, q[2] / n, q[3] / n];
 };
@@ -196,6 +197,6 @@ export const qFromAxes = (x: Vec3, y: Vec3, z: Vec3): Quat => {
 };
 export const cross = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 export const unit = (a: Vec3): Vec3 => {
-  const n = Math.hypot(a[0], a[1], a[2]) || 1;
+  const n = hyp3(a[0], a[1], a[2]) || 1;
   return [a[0] / n, a[1] / n, a[2] / n];
 };

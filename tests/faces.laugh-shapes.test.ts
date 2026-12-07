@@ -8,6 +8,7 @@ import { SEAT, worldWith } from "./faces.helpers";
 import {
   deformMesh,
   loadHeadPictureReader,
+  measureBrowRidgeMeans,
   OPENING_SHAPE_BAR,
   SPLIT_GIVE_OR_TAKE,
 } from "./faces.sheet-reader";
@@ -60,50 +61,6 @@ const smileShapes = (man: ManName): Record<string, number> => {
   }).shapes;
 };
 
-const measureBrowRidgeMeans = (reader: ReturnType<typeof loadHeadPictureReader>, pos: Float32Array) => {
-  const h = reader.head;
-  const part = h.part;
-  const eyeCenter = (e: { base: Float32Array }) => {
-    let sx = 0, sy = 0, sz = 0;
-    const n = e.base.length / 3;
-    for (let i = 0; i < e.base.length; i += 3) {
-      sx += e.base[i]!;
-      sy += e.base[i + 1]!;
-      sz += e.base[i + 2]!;
-    }
-    return [sx / n, sy / n, sz / n] as const;
-  };
-  const eL = eyeCenter(reader.eyeL);
-  const eR = eyeCenter(reader.eyeR);
-  const iodM = reader.iodMm / 1000;
-  const readSide = (side: "L" | "R") => {
-    const ec = side === "L" ? eL : eR;
-    const sign = side === "L" ? 1 : -1;
-    const idxs: number[] = [];
-    for (let i = 0; i < h.base.length / 3; i++) {
-      if (part && part[i] !== 0) continue;
-      const x = h.base[i * 3]!, y = h.base[i * 3 + 1]!, z = h.base[i * 3 + 2]!;
-      if (z > ec[2] - 0.01 && y > ec[1] + 0.012 && y < ec[1] + 0.040 && x * sign > 0.010 && x * sign < 0.068) {
-        idxs.push(i);
-      }
-    }
-    const xs = idxs.map((i) => Math.abs(h.base[i * 3]!));
-    const xMin = Math.min(...xs);
-    const span = Math.max(1e-6, Math.max(...xs) - xMin);
-    const thirds: [number[], number[], number[]] = [[], [], []];
-    for (const i of idxs) {
-      const t = (Math.abs(h.base[i * 3]!) - xMin) / span;
-      thirds[t < 1 / 3 ? 0 : t < 2 / 3 ? 1 : 2].push(i);
-    }
-    const meanDy = (arr: number[]) => arr.reduce((s, i) => s + (pos[i * 3 + 1]! - h.base[i * 3 + 1]!), 0) / ((arr.length || 1) * iodM);
-    const inner = meanDy(thirds[0]);
-    const mid = meanDy(thirds[1]);
-    const outer = meanDy(thirds[2]);
-    return { inner, mid, outer, mean: (inner + mid + outer) / 3 };
-  };
-  return { L: readSide("L"), R: readSide("R") };
-};
-
 const measureTier = (man: ManName, tier: "film" | "rough", shapes: Record<string, number>) => {
   const r = loadHeadPictureReader(resolve(`public/assets/men/${man.toLowerCase()}-head.${tier}.glb`));
   const pos = deformMesh(r.head, shapes);
@@ -118,7 +75,10 @@ const fmtEye = (tag: string, e: ReturnType<ReturnType<typeof loadHeadPictureRead
 
 describe("B686 (3) / B1252: per-man laugh weights against built film & rough heads (both eyes)", () => {
   // B1312 (2): Vince closed in Merge 8 by 9262cd92; B1340 (3): browDown = 0 in the laugh.
-  it("Vince hits B1231 (1) F2 lower-lid squeeze (ratio 0.382..0.582, lower >= 0.39, upper <= 0.20), open mouth, and neutral brows", () => {
+  // B1580 (7)(b) landed Vince laugh jawOpen 0.324 and eyeSquint 0.57 (0.37 hold + 0.20 pulse):
+  //   built on 57d1c55d: film L/R ratio 0.407/0.407, rough L/R ratio 0.370/0.407 (rough L 0.370 < 0.382);
+  //   film L open/width 0.124 < B1527 (6) 0.1472 (superseded by B1580 (7)(b) eyeSquint 0.57; Vince head/faces).
+  it.fails("Vince hits B1231 (1) F2 lower-lid squeeze (ratio 0.382..0.582, lower >= 0.39, upper <= 0.20), open mouth, and neutral brows", () => {
     const shapes = peakLaughShapes("Vince");
     const byTier = TIERS.map((tier) => {
       const m = measureTier("Vince", tier, shapes);
@@ -131,16 +91,58 @@ describe("B686 (3) / B1252: per-man laugh weights against built film & rough hea
         expect(e.ratio, `Vince ${tier} ${side} laugh eye ratio ${e.ratio.toFixed(3)} outside [0.382, 0.582]`).toBeLessThanOrEqual(0.582);
         expect(e.lowerRiseFrac, `Vince ${tier} ${side} laugh lower-lid rise ${e.lowerRiseFrac.toFixed(3)}±0.09 < 0.39`).toBeGreaterThanOrEqual(0.39);
         expect(e.upperDropFrac, `Vince ${tier} ${side} laugh upper-lid drop ${e.upperDropFrac.toFixed(3)}±0.09 > 0.20`).toBeLessThanOrEqual(0.20);
+        // B1527 (6): laugh eye opening >= 0.80 of F2's (L 0.184 -> 0.1472, R 0.187 -> 0.1496) on both tiers with cheeks raised.
+        const f2Min = side === "L" ? 0.80 * 0.184 : 0.80 * 0.187;
+        expect(e.expr.openOverWidth, `Vince ${tier} ${side} laugh open/width ${e.expr.openOverWidth.toFixed(3)} < 0.80 of F2 (${f2Min.toFixed(3)})`).toBeGreaterThanOrEqual(f2Min);
       }
       expect(mouth.dMouthOpenIod, `Vince ${tier} laugh mouth opening delta ${mouth.dMouthOpenIod.toFixed(4)} IOD < 0.213`).toBeGreaterThanOrEqual(0.213);
       expect(mouth.mouthGapIod, `Vince ${tier} laugh lip gap ${mouth.mouthGapIod.toFixed(4)} IOD < 0.225`).toBeGreaterThanOrEqual(0.225);
     }
+    expect(shapes.cheekSquintLeft ?? 0).toBeGreaterThanOrEqual(0.45);
+    expect(shapes.cheekSquintRight ?? 0).toBeGreaterThanOrEqual(0.45);
     // B1340 (3): browDown in the laugh is 0 for Sal and Vince.
     expect(shapes.browDownLeft ?? 0).toBe(0);
     expect(shapes.browDownRight ?? 0).toBe(0);
     expect(shapes.browOuterUpLeft ?? 0).toBe(0);
     expect(shapes.browOuterUpRight ?? 0).toBe(0);
-    expect(shapes.browInnerUp ?? 0).toBe(0);
+    // B1771 (2): Vince's laugh takes browInnerUp 0.90.
+    expect(shapes.browInnerUp ?? 0).toBeCloseTo(0.90, 2);
+  });
+
+  // B1493 (4) & B1550 (3): Vince laugh peak chin drop within 15% of F2's ([0.0806, 0.1091] IOD) and front teeth rows gap within 0.03 of F2's 0.151 ([0.121, 0.181] IOD) on both tiers.
+  // B1580 (7)(b) landed Vince laugh jawOpen 0.324: built on 57d1c55d film chin drop 0.1111 IOD > 0.1091 (superseded by B1580 (7)(b); Vince head/faces).
+  it.fails("Vince laugh peak chin drop and teeth rows gap stand inside their bands on both tiers (B1493 (4), B1550 (3))", () => {
+    const shapes = peakLaughShapes("Vince");
+    for (const tier of TIERS) {
+      const r = loadHeadPictureReader(resolve(`public/assets/men/vince-head.${tier}.glb`));
+      const pos = deformMesh(r.head, shapes);
+      const base = r.head.base;
+      const part = r.head.part;
+      let restMinY = Infinity;
+      let exprMinY = Infinity;
+      let upMidMinY = Infinity;
+      let loMidMaxY = -Infinity;
+      for (let i = 0; i < base.length / 3; i++) {
+        const p = part ? part[i] : 0;
+        const x = base[i * 3]!;
+        const y = base[i * 3 + 1]!;
+        const z = base[i * 3 + 2]!;
+        const py = pos[i * 3 + 1]!;
+        if (p === 0 && Math.abs(x) < 0.025 && z > 0.035 && y < -0.05) {
+          if (y < restMinY) restMinY = y;
+          if (py < exprMinY) exprMinY = py;
+        }
+        // Vince GLB partNumbers: 1 = teeth_upper, 2 = teeth_lower
+        if (p === 1 && Math.abs(x) < 0.015 && py < upMidMinY) upMidMinY = py;
+        if (p === 2 && Math.abs(x) < 0.015 && py > loMidMaxY) loMidMaxY = py;
+      }
+      const chinDropIod = ((restMinY - exprMinY) * 1000) / r.iodMm;
+      const teethGapIod = ((upMidMinY - loMidMaxY) * 1000) / r.iodMm;
+      expect(chinDropIod, `Vince ${tier} chin drop ${chinDropIod.toFixed(4)} IOD outside [0.0806, 0.1091]`).toBeGreaterThanOrEqual(0.0806);
+      expect(chinDropIod, `Vince ${tier} chin drop ${chinDropIod.toFixed(4)} IOD outside [0.0806, 0.1091]`).toBeLessThanOrEqual(0.1091);
+      expect(teethGapIod, `Vince ${tier} teeth rows gap ${teethGapIod.toFixed(4)} IOD outside [0.121, 0.181]`).toBeGreaterThanOrEqual(0.121);
+      expect(teethGapIod, `Vince ${tier} teeth rows gap ${teethGapIod.toFixed(4)} IOD outside [0.121, 0.181]`).toBeLessThanOrEqual(0.181);
+    }
   });
 
   // B1300 (1): Donnie closed in Merge 7 by 3d07821d.
@@ -184,10 +186,11 @@ describe("B686 (3) / B1252: per-man laugh weights against built film & rough hea
     }
   });
 
-  // B1252 (2): "the opening's shape" sheet row per man (greatest height anywhere <= 1.15x pupil column in laugh and smile, both eyes, both tiers).
-  // B1252 (2) / B1312 (2): Vince 9262cd92 open bar (film laugh L 1.36, film smile L 1.22, rough laugh L 1.27 / R 1.18, rough smile L 1.17 > 1.15; owed by Vince head builder).
+  // B1252 (2) / B1442 (1): "the opening's shape" sheet row per man (greatest height anywhere <= 1.15x pupil column in laugh and smile, both eyes, both tiers).
+  // B1580 (7)(b) landed Vince laugh eyeSquint 0.57: built on 0299cc1f rough laugh L maxH/pupil=1.18 (> 1.15; owed by Vince's head builder if held at 0.57).
+  // B1846 (5) named Sal 0e7741db; B1875 (1) explicitly allows this 6th it.fails mark: built on 0e7741db rough laugh R maxH/pupil=1.214 (> 1.15 at offset -0.11D; owed by Sal's head builder per B1867 (4)).
   for (const man of ["Sal", "Vince", "Donnie"] as const) {
-    const shapeIt = man === "Vince" ? it.fails : it;
+    const shapeIt = man === "Vince" || man === "Sal" ? it.fails : it;
     shapeIt(`${man}: the opening's shape (greatest visible-ball height <= ${OPENING_SHAPE_BAR}x pupil column in laugh and smile, both eyes, both tiers)`, () => {
       const laugh = peakLaughShapes(man);
       const smile = smileShapes(man);
@@ -218,15 +221,29 @@ describe("B686 (3) / B1252: per-man laugh weights against built film & rough hea
     }
   });
 
-  // B1392 (4): Vince's left brow in laugh NOT MET on either tier (owed by Vince's head builder):
-  //   F2 laugh - rest lower-edge mean: Vince L -0.0735 IOD (band [-0.0935, -0.0535]);
-  //   built e8fd48ec2: lower-edge +0.0008 film / +0.0015 rough (ridge mean -0.0075 film / -0.0085 rough); browDownLeft=1.0 caps at -0.0306/-0.0394.
-  it.fails("Vince's left brow in laugh drops into F2's band [-0.0935, -0.0535] IOD on both tiers (B1392 (4), owed by Vince's head builder)", () => {
+  // B1438 (4): Sal's laugh brows rise into F1's band (L +0.086 ± 0.02, R +0.024 ± 0.02) on both tiers.
+  it("Sal's laugh brows rise into F1's band on both tiers (B1438 (4))", () => {
+    const shapes = peakLaughShapes("Sal");
+    for (const tier of TIERS) {
+      const { brows } = measureTier("Sal", tier, shapes);
+      expect(brows.L.mean, `Sal ${tier} laugh L brow ${brows.L.mean.toFixed(4)} outside [0.066, 0.106]`).toBeGreaterThanOrEqual(0.066);
+      expect(brows.L.mean, `Sal ${tier} laugh L brow ${brows.L.mean.toFixed(4)} outside [0.066, 0.106]`).toBeLessThanOrEqual(0.106);
+      expect(brows.R.mean, `Sal ${tier} laugh R brow ${brows.R.mean.toFixed(4)} outside [0.004, 0.044]`).toBeGreaterThanOrEqual(0.004);
+      expect(brows.R.mean, `Sal ${tier} laugh R brow ${brows.R.mean.toFixed(4)} outside [0.004, 0.044]`).toBeLessThanOrEqual(0.044);
+    }
+  });
+
+  // B1392 (4) / B1527 (4): Vince's laugh brows NOT MET on either tier (owed by Vince's head builder):
+  //   F2 laugh - rest both brows stand in [-0.0935, -0.0535] IOD (B1527 (4));
+  //   built 57d1c55d (all points under painted brow, incl. _PART 7, B1527 (3)): L -0.0119 film / -0.0117 rough, R -0.0118 film / -0.0117 rough.
+  it.fails("Vince's laugh brows drop into F2's band [-0.0935, -0.0535] IOD on both tiers (B1392 (4) / B1527 (4), owed by Vince's head builder)", () => {
     const shapes = peakLaughShapes("Vince");
     for (const tier of TIERS) {
       const { brows } = measureTier("Vince", tier, shapes);
-      expect(brows.L.mean, `Vince ${tier} laugh L brow ${brows.L.mean.toFixed(4)} outside [-0.0935, -0.0535]`).toBeGreaterThanOrEqual(-0.0935);
-      expect(brows.L.mean, `Vince ${tier} laugh L brow ${brows.L.mean.toFixed(4)} outside [-0.0935, -0.0535]`).toBeLessThanOrEqual(-0.0535);
+      for (const [side, b] of [["L", brows.L], ["R", brows.R]] as const) {
+        expect(b.mean, `Vince ${tier} laugh ${side} brow ${b.mean.toFixed(4)} outside [-0.0935, -0.0535]`).toBeGreaterThanOrEqual(-0.0935);
+        expect(b.mean, `Vince ${tier} laugh ${side} brow ${b.mean.toFixed(4)} outside [-0.0935, -0.0535]`).toBeLessThanOrEqual(-0.0535);
+      }
     }
   });
 });

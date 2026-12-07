@@ -1,0 +1,8 @@
+{
+ "made": "Dec 5, 2026, 2:39 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "0d434522895c4340c340cb149bd5b42ed023dfe3",
+ "before": "3a63c64635441d0ebd2c3032c499270bd6cb7404",
+ "what": "pixel by pixel, before and after the one set of sheets",
+ "command": "python (PIL, numpy) over out/work/sheets/{before,after,after2,after3}"
+}
