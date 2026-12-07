@@ -1,0 +1,227 @@
+// THE PINS OF tests/shop.nomoney.test.ts, FOUND AGAIN BY COMMAND (the lead's B2863 (3), Dec 7, 2026).
+//
+//   npx tsx tests/shop.nomoney.pins.tool.ts                      plays the file's nights whole and prints old and new for every pin; writes nothing
+//   npx tsx tests/shop.nomoney.pins.tool.ts --check              the same, and ends with 1 when any pin is not as the file has it
+//   npx tsx tests/shop.nomoney.pins.tool.ts --write              writes tests/shop.nomoney.pins.json when only ticks moved
+//   npx tsx tests/shop.nomoney.pins.tool.ts --write --accept 1,93,122,made
+//                                                                 the same, and takes what the named nights now give
+//
+// WHY: the rows of tests/shop.nomoney.test.ts carry ticks of whole autoplayed nights. A night's ticks move whenever
+// its length moves: a voice file's length in public/audio/manifest.json (the sound's lay of Dec 7, 2026 failed 21 of
+// the file's 32 rows), a place on the table (the table's 051005be and 6a92fe0b before it). Each such lay cost a
+// search by hand; this plays the very nights the rows play (tests/shop.nomoney-nights.ts), each to its END, and
+// reads every pin again.
+//
+// WHAT IT WRITES, AND WHAT IT REFUSES. A night whose pinned orders are the same orders (the same thing, the same
+// press, the same way of leaving, the same dollars against the same price) with the same word on the plate for the
+// same 180 ticks, and no order more in the row's reach, has only MOVED TICKS: old and new are printed, and --write
+// writes them. A night in which an order, a word or a plate's kind DIFFERS is printed with what was pinned and what
+// the night gives, and for each pinned order that no longer leaves unserved, what became of it (served on which
+// tick, or no order of that press at all). While one such night is not named with --accept, NOTHING is written
+// and the tool ends with 2: that night is the builder's to look at by hand. --accept takes, for a named night, the
+// orders the row would read (the same count where the night has them, and any more that leave within the plate's
+// 180 ticks after the last), and only where each still holds the row's own case (for want of dollars: NO MONEY for
+// 180 ticks then BUY, inside G1.02's lockout, no line of G1.m02 begun; the guard's: TABLE'S FULL for 180 ticks
+// then BUY, one guard's order). A night that has lost its case is never written: a seed is to be found for it.
+//
+// The file it writes is a made file: never edited by hand. It changes no row, no bar and no time limit.
+import { readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import type { ShopItemId } from "../src/shop/catalog";
+import { readTheList } from "../src/sound/testing/listread";
+import { LOCKOUT_TICKS, PLATE_TICKS, playNight, type Left, type Tally } from "./shop.nomoney-nights";
+
+const FILE = join(dirname(fileURLToPath(import.meta.url)), "shop.nomoney.pins.json");
+const ME = "tests/shop.nomoney.pins.tool.ts";
+const WHOLE = 100_000_000;
+
+type NightSet = "ten" | "thirteen" | "further, still" | "further, round";
+interface NightOrder { item: ShopItemId; pressed: number; left: number; dollars: number; price: number; g102: number }
+interface GuardOrder { item: ShopItemId; pressed: number; left: number; dollars: number; price: number; by: "short" | "guard"; settled?: "before" }
+interface Served { item: ShopItemId; pressed: number; served: number }
+interface Pins {
+  what: string;
+  nights: { set: NightSet; seed: number; left: NightOrder[] }[];
+  seed93: { served: number; byTheGuard: number; lastTick: number; over: boolean; darts: Served[]; pressedOn26131: Served[] };
+  guard: { seed: number; left: GuardOrder[] }[];
+  made: { lighterLeft: number; g102: number };
+}
+
+const args = process.argv.slice(2);
+const write = args.includes("--write");
+const check = args.includes("--check");
+const acceptAt = args.indexOf("--accept");
+const accept = new Set(acceptAt >= 0 ? (args[acceptAt + 1] ?? "").split(",").filter(Boolean) : []);
+
+const looksRound = (set: NightSet): boolean => set === "ten" || set === "further, round";
+const newTally = (): Tally => ({ served: [], byTheGuard: -1, lastTick: -1, over: false });
+const move = (name: string, was: number, now: number): string => (was === now ? `${name} ${was} as pinned` : `${name} ${was} -> ${now}`);
+const shown = (o: Left): string => `${o.item} pressed ${o.pressed}, left ${o.left} by ${o.by} with ${o.dollars} dollars against ${o.price}; the plate ${o.word} for ${o.ticksSaid} ticks, then ${o.after}; the last G1.02 before it ${o.lastG102 ?? "never"}`;
+/** What became of a pinned order that no longer leaves unserved. */
+const became = (o: { item: ShopItemId; pressed: number }, got: Left[], tally: Tally): string => {
+  const left = got.find((g) => g.item === o.item && g.pressed === o.pressed);
+  if (left) return `the ${o.item} pressed on ${o.pressed} leaves on ${left.left} by ${left.by}`;
+  const served = tally.served.find((g) => g.item === o.item && g.pressed === o.pressed);
+  if (served) return `the ${o.item} pressed on ${o.pressed} is SERVED on ${served.served}`;
+  return `the ${o.item} pressed on ${o.pressed}: no order of that press is served or leaves unserved in the night (over on ${tally.lastTick}); the press made none, or it stood in the queue at the end`;
+};
+
+/** An order that left for want of dollars and holds the row's case: the word, its 180 ticks, the one plate, the buy.short. */
+const shortHolds = (o: Left, settledBefore: boolean): string | null => {
+  if (o.by !== "short") return `it left by ${o.by}`;
+  if (!(o.dollars < o.price)) return `${o.dollars} dollars are not under the price ${o.price}`;
+  if (o.word !== "NO MONEY" || o.ticksSaid !== PLATE_TICKS || o.after !== "BUY") return `the plate says ${o.word} for ${o.ticksSaid} ticks, then ${o.after}`;
+  if (o.apart !== 0) return `the engine's plate and the world's differ on ${o.apart} ticks`;
+  if (settledBefore ? !(o.eventsBefore.length === 1 && o.eventsBefore[0] === "buy.short" && o.events.length === 0) : !o.events.includes("buy.short")) return `the shop's events on its tick [${o.events.join(",")}], on the tick before [${o.eventsBefore.join(",")}]`;
+  return null;
+};
+/** The ear's case over it: inside the lockout of a G1.02, and no line of the moment begun or coming. */
+const earHolds = (o: Left): string | null => {
+  if (o.lastG102 === null) return "no G1.02 began before it left";
+  if (!(o.left - o.lastG102 < LOCKOUT_TICKS)) return `it left ${o.left - o.lastG102} ticks after the last G1.02, outside the lockout of ${LOCKOUT_TICKS}`;
+  if (o.earLines.length > 0 || o.earComing > 0) return `lines of G1.m02 begun [${o.earLines.join(",")}], coming on ${o.earComing} ticks`;
+  return null;
+};
+const guardHolds = (o: Left): string | null => {
+  if (o.by !== "guard") return `it left by ${o.by}`;
+  if (o.word !== "TABLE'S FULL" || o.ticksSaid !== PLATE_TICKS || o.after !== "BUY") return `the plate says ${o.word} for ${o.ticksSaid} ticks, then ${o.after}`;
+  if (o.apart !== 0) return `the engine's plate and the world's differ on ${o.apart} ticks`;
+  return null;
+};
+/** The orders a row would read with `count` pinned: the first `count` that left, and any more that leave within the row's reach after the last of them. */
+const inReach = (got: Left[], count: number): Left[] => {
+  const first = got.slice(0, count);
+  if (first.length === 0) return first;
+  const reach = first[first.length - 1].left + PLATE_TICKS + 2;
+  return got.filter((o) => o.left < reach);
+};
+
+const main = async (): Promise<void> => {
+  const said = (await readTheList()).said;
+  if (!/THE LIST READ/.test(said)) throw new Error(`the list of voice files was not read: ${said.slice(0, 200)}`);
+  const pins = JSON.parse(readFileSync(FILE, "utf8")) as Pins;
+  const next = JSON.parse(JSON.stringify(pins)) as Pins;
+  const lines: string[] = [];
+  const refused: string[] = [];
+  let moved = 0;
+  const differs = (key: string, name: string, why: string, pinned: string, gives: string, more: string[]): boolean => {
+    const taken = accept.has(key);
+    lines.push(`${name}: DIFFERS (${why})${taken ? ", TAKEN by --accept" : ", NOT WRITTEN"}`);
+    lines.push(`    pinned: ${pinned}`);
+    lines.push(`    the night gives: ${gives}`);
+    for (const m of more) lines.push(`    ${m}`);
+    if (!taken) refused.push(key);
+    return taken;
+  };
+
+  // The eleven orders that left for want of dollars, by their nights.
+  for (const [i, night] of pins.nights.entries()) {
+    const key = String(night.seed);
+    const name = `seed ${night.seed} (${night.set})`;
+    const tally = newTally();
+    const got = playNight(night.seed, looksRound(night.set), WHOLE, undefined, PLATE_TICKS, tally, ME);
+    const row = inReach(got, night.left.length);
+    const same = row.length === night.left.length && row.every((o, k) => o.item === night.left[k].item && o.pressed === night.left[k].pressed && o.dollars === night.left[k].dollars && o.price === night.left[k].price);
+    const broken = row.map((o) => shortHolds(o, false) ?? earHolds(o)).find((w) => w !== null) ?? null;
+    const asPins = (): NightOrder[] => row.map((o) => ({ item: o.item, pressed: o.pressed, left: o.left, dollars: o.dollars, price: o.price, g102: o.lastG102 ?? -1 }));
+    if (same && broken === null) {
+      const fresh = asPins();
+      const changed = fresh.some((o, k) => o.left !== night.left[k].left || o.g102 !== night.left[k].g102);
+      if (changed) moved += 1;
+      lines.push(`${name}: ${changed ? "TICKS MOVED" : "as pinned"}: ${fresh.map((o, k) => `the ${o.item} pressed on ${o.pressed}: ${move("left", night.left[k].left, o.left)}, ${move("the last G1.02", night.left[k].g102, o.g102)}`).join("; ")}`);
+      next.nights[i].left = fresh;
+      continue;
+    }
+    const why = row.length === 0 ? "no order leaves unserved in the night: the case is lost in this seed" : broken !== null ? `an order of the row does not hold the case: ${broken}` : "other orders";
+    const taken = differs(key, name, why, night.left.map((o) => `${o.item} pressed ${o.pressed}, left ${o.left} with ${o.dollars} dollars against ${o.price}`).join(" | "), row.map(shown).join(" | ") || "none", night.left.filter((o) => !row.some((g) => g.item === o.item && g.pressed === o.pressed)).map((o) => became(o, got, tally)));
+    if (taken && row.length > 0 && broken === null) next.nights[i].left = asPins();
+    else if (taken) refused.push(`${key} (it holds no case to take)`);
+  }
+
+  // Seed 93: what the night gives.
+  {
+    const tally = newTally();
+    const got = playNight(93, false, WHOLE, undefined, PLATE_TICKS, tally, ME);
+    const was = pins.seed93;
+    const darts = tally.served.filter((o) => o.item === "darts");
+    const at = tally.served.filter((o) => o.pressed === 26131);
+    const fresh: Pins["seed93"] = { served: tally.served.length, byTheGuard: tally.byTheGuard, lastTick: tally.lastTick, over: tally.over, darts, pressedOn26131: at };
+    const kind = (s: Pins["seed93"]): string => JSON.stringify([s.served, s.byTheGuard, s.over, s.darts.map((o) => o.pressed), s.pressedOn26131.map((o) => o.item)]);
+    const holds = got.length === 0 && tally.byTheGuard === 0 && tally.over;
+    if (holds && kind(fresh) === kind(was)) {
+      const changed = JSON.stringify(fresh) !== JSON.stringify(was);
+      if (changed) moved += 1;
+      lines.push(`seed 93: ${changed ? "TICKS MOVED" : "as pinned"}: ${move("over on", was.lastTick, fresh.lastTick)}; the darts served on ${was.darts.map((o) => o.served).join(", ")} -> ${darts.map((o) => o.served).join(", ")}; ${was.pressedOn26131.map((o, k) => move(`the ${o.item} pressed on 26131 served on`, o.served, at[k].served)).join("; ") || "the press on 26131 makes no order, as pinned"}`);
+      next.seed93 = fresh;
+    } else {
+      const taken = differs("93", "seed 93", holds ? "the night's orders" : "an order leaves unserved, the guard takes one off, or the night is not over: the row's case is lost", JSON.stringify(was), `${JSON.stringify(fresh)}; unserved: ${got.map(shown).join(" | ") || "none"}`, []);
+      if (taken && holds) next.seed93 = fresh;
+      else if (taken) refused.push("93 (it holds no case to take)");
+    }
+  }
+
+  // The guard's nights.
+  for (const [i, night] of pins.guard.entries()) {
+    const key = String(night.seed);
+    const name = `seed ${night.seed} (the guard)`;
+    const tally = newTally();
+    const got = playNight(night.seed, false, WHOLE, undefined, PLATE_TICKS, tally, ME);
+    const row = inReach(got, night.left.length);
+    const settled = (o: Left): boolean => o.by === "short" && o.eventsBefore.length === 1 && o.eventsBefore[0] === "buy.short" && o.events.length === 0;
+    const same = row.length === night.left.length && row.every((o, k) => o.item === night.left[k].item && o.pressed === night.left[k].pressed && o.by === night.left[k].by && o.dollars === night.left[k].dollars && o.price === night.left[k].price && settled(o) === (night.left[k].settled === "before"));
+    const broken = row.map((o) => (o.by === "guard" ? guardHolds(o) : shortHolds(o, settled(o)))).find((w) => w !== null) ?? (row.filter((o) => o.by === "guard").length === 1 ? null : `${row.filter((o) => o.by === "guard").length} orders taken off by the guard in the row's reach, where the row has one`);
+    const asPins = (): GuardOrder[] => row.map((o) => ({ item: o.item, pressed: o.pressed, left: o.left, dollars: o.dollars, price: o.price, by: o.by, ...(settled(o) ? { settled: "before" as const } : {}) }));
+    if (same && broken === null) {
+      const fresh = asPins();
+      const changed = fresh.some((o, k) => o.left !== night.left[k].left);
+      if (changed) moved += 1;
+      lines.push(`${name}: ${changed ? "TICKS MOVED" : "as pinned"}: ${fresh.map((o, k) => `the ${o.item} pressed on ${o.pressed} (${o.by}): ${move("left", night.left[k].left, o.left)}`).join("; ")}`);
+      next.guard[i].left = fresh;
+      continue;
+    }
+    // To take a night that differs: the orders that left up to the first the guard took off.
+    const firstGuard = got.findIndex((o) => o.by === "guard");
+    const offered = firstGuard < 0 ? [] : inReach(got, firstGuard + 1);
+    const offeredBroken = offered.length === 0 ? "the guard takes no order off in the night: the case is lost in this seed" : (offered.map((o) => (o.by === "guard" ? guardHolds(o) : shortHolds(o, settled(o)))).find((w) => w !== null) ?? (offered.filter((o) => o.by === "guard").length === 1 ? null : "more than one guard's order in the row's reach"));
+    const taken = differs(key, name, broken ?? "other orders", night.left.map((o) => `${o.item} pressed ${o.pressed}, left ${o.left} by ${o.by}`).join(" | "), (offered.length ? offered : row).map(shown).join(" | ") || "none", night.left.filter((o) => !offered.some((g) => g.item === o.item && g.pressed === o.pressed)).map((o) => became(o, got, tally)));
+    if (taken && offeredBroken === null) next.guard[i].left = offered.map((o) => ({ item: o.item, pressed: o.pressed, left: o.left, dollars: o.dollars, price: o.price, by: o.by, ...(settled(o) ? { settled: "before" as const } : {}) }));
+    else if (taken) refused.push(`${key} (${offeredBroken})`);
+  }
+
+  // The made night of seed 18: six presses, the lighter leaves, G1.02 begins once.
+  {
+    const MADE: readonly { tick: number; item: ShopItemId }[] = [{ tick: 30, item: "boombox" }, { tick: 60, item: "camera" }, { tick: 90, item: "extinguisher" }, { tick: 120, item: "bottle_rocket" }, { tick: 150, item: "tonic" }, { tick: 180, item: "lighter" }];
+    const got = playNight(18, false, pins.made.lighterLeft + 4000, MADE, 1200, undefined, ME);
+    const o = got[0];
+    const holds = o !== undefined && o.item === "lighter" && o.pressed === 181 && o.dollars === 0 && o.price === 10 && shortHolds(o, false) === null && o.shortsBefore === 0 && o.lastG102 === null && o.earLines.length === 1 && o.earLines[0].startsWith("G1.02@") && got.filter((g) => g.left <= o.left + 1200).length === 1;
+    if (holds) {
+      const fresh = { lighterLeft: o.left, g102: Number(o.earLines[0].slice("G1.02@".length)) };
+      const changed = fresh.lighterLeft !== pins.made.lighterLeft || fresh.g102 !== pins.made.g102;
+      if (changed) moved += 1;
+      lines.push(`the made night of seed 18: ${changed ? "TICKS MOVED" : "as pinned"}: ${move("the lighter left", pins.made.lighterLeft, fresh.lighterLeft)}, ${move("G1.02 began", pins.made.g102, fresh.g102)}`);
+      next.made = fresh;
+    } else {
+      differs("made", "the made night of seed 18", "the lighter does not leave as the row has it, or G1.02 does not begin once after it", JSON.stringify(pins.made), got.map((g) => `${shown(g)}; buy.short before ${g.shortsBefore}; lines of G1.m02 in 1,200 ticks [${g.earLines.join(",")}]`).join(" | ") || "none", []);
+      if (accept.has("made")) refused.push("made (it holds no case to take: the row is to be looked at by hand)");
+    }
+  }
+
+  console.log(`\nTHE PINS OF tests/shop.nomoney.test.ts, each night played whole (${ME}):`);
+  for (const l of lines) console.log(`  ${l}`);
+  const fresh = `${JSON.stringify(next, null, 1)}\n`;
+  const same = fresh === readFileSync(FILE, "utf8");
+  if (refused.length > 0) {
+    console.log(`\nNOTHING WRITTEN: ${refused.length} night(s) differ by more than ticks and are not taken: ${refused.join("; ")}. Look at each by hand; then name it with --accept.`);
+    process.exitCode = 2;
+    return;
+  }
+  if (same) console.log("\ntests/shop.nomoney.pins.json is as the nights give it.");
+  else if (write) {
+    writeFileSync(FILE, fresh);
+    console.log(`\nWRITTEN: tests/shop.nomoney.pins.json (${moved} night(s) with moved ticks${accept.size ? `; taken by --accept: ${[...accept].join(", ")}` : ""}).`);
+  } else console.log(`\nNOT WRITTEN (no --write): tests/shop.nomoney.pins.json is not as the nights give it (${moved} night(s) with moved ticks).`);
+  if (check && !same) process.exitCode = 1;
+};
+
+void main();
