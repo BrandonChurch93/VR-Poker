@@ -496,4 +496,98 @@ describe("B2200 (2) live-page deferral: first drawn frame waits for no face or s
     expect(stats.notLoaded).toBeGreaterThanOrEqual(1);
     expect(stats.skipped.some((s) => s.id === silentRow!.lineId)).toBe(true);
   });
+
+  it("B2286 (4): page order (night made before first frame, button share loaded, Sit down, first tick) plays E1.01", async () => {
+    // Stub fetch for faces/index.json and faces/*.json (button share includes E1.01).
+    const e101FaceRaw = readFileSync(join(ROOT, "public/faces/E1.01.json"), "utf8");
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+      if (url.endsWith("faces/index.json")) {
+        return new Response(JSON.stringify(realIndex), { status: 200, headers: { "content-type": "application/json" } });
+      }
+      if (url.endsWith("faces/E1.01.json")) {
+        return new Response(e101FaceRaw, { status: 200, headers: { "content-type": "application/json" } });
+      }
+      return new Response(firstRaw, { status: 200, headers: { "content-type": "application/json" } });
+    });
+
+    const manifestRaw = JSON.parse(readFileSync(join(ROOT, "public/audio/manifest.json"), "utf8"));
+    const encoder = new TextEncoder();
+    const manifestBytes = encoder.encode(JSON.stringify(manifestRaw)).buffer;
+    const voiceBytes = new Uint8Array([1, 2, 3, 4]).buffer;
+    const otherBytes = new Uint8Array([0, 2, 3, 4]).buffer;
+    const fakeAudio = new FakeAudio();
+
+    // 1. Page startup order (src/main.ts): defer faces and sound clip fetches BEFORE making the night.
+    deferFaces(true);
+    const testSound = createSound(
+      {
+        fetchBytes: async (url) => {
+          if (url.endsWith("manifest.json")) return manifestBytes;
+          if (url.includes("/voice/")) return voiceBytes;
+          return otherBytes;
+        },
+        decode: async (bytes) => {
+          const isVoice = new Uint8Array(bytes)[0] === 1;
+          const duration = isVoice ? 7.77 : 4.0;
+          return { length: Math.round(48000 * duration), duration, sampleRate: 48000, numberOfChannels: 1 } as unknown as AudioBuffer;
+        },
+        makeAudio: () => fakeAudio,
+      },
+      { manifestUrl: "audio/manifest.json", shipped: true },
+    );
+    testSound.setExtraLineReady((lineId) => isFaceLineReady(lineId));
+    const start = await testSound.prepare({ deferLoad: true });
+    expect(start.state).toBe("ready");
+
+    // 2. Make the night BEFORE first drawn frame and BEFORE loading begins (game.init queues E1.01 while lineReady is false).
+    await loadFaceIndex("faces");
+    expect(testSound.lineReady("E1.01")).toBe(false);
+    const talk = talkJoin({
+      lineSeconds: testSound.lineSeconds,
+      lineReady: testSound.lineReady,
+    });
+    const game = gameSystem({ hook: talk.hook });
+    const engine = createEngine({
+      seed: 1987,
+      mode: "live",
+      systems: [game, talk.system, testSound.system],
+      config,
+    });
+
+    // 3. First frame drawn -> begin deferred loading of both sound and faces, then wait for button share (Sit down gate).
+    testSound.beginLoading();
+    const facesLoadP = beginDeferredFaces();
+    try {
+      await Promise.all([testSound.buttonReady(), facesButtonReady()]);
+      expect(testSound.lineReady("E1.01")).toBe(true);
+
+      // 4. Sit down and step the first tick.
+      expect(testSound.sitDown()).toBe(true);
+      engine.step(1);
+      fakeAudio.currentTime = 1 / config.clock.tickHz;
+      testSound.system.draw?.(engine.world, {
+        tick: engine.world.tick,
+        shutter: 0,
+        next: null,
+        frame: -1,
+        seed: 1987,
+        tier: "rough",
+        diagnostic: "none",
+        captions: true,
+      });
+
+      // 5. E1.01 must NOT be stamped notLoaded, its play row must NOT be marked silent, and its voice file must play.
+      const e101Started = engine.world.talk.started.find((s) => s.lineId === "E1.01");
+      expect(e101Started).toBeDefined();
+      expect(e101Started?.notLoaded).toBeUndefined();
+      const e101Play = engine.world.sound.events.find((e) => e.id === "E1.01" && e.action === "play");
+      expect(e101Play).toBeDefined();
+      expect(e101Play?.silent).toBeUndefined();
+      expect(fakeAudio.starts.filter((src) => src.buffer?.duration === 7.77).length).toBeGreaterThanOrEqual(1);
+    } finally {
+      await facesLoadP;
+      fetchSpy.mockRestore();
+    }
+  });
 });
