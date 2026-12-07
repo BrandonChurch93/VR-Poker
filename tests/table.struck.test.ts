@@ -3,13 +3,16 @@
 // B2860 (3)).
 //
 // The table's own step in Node. The hand is set as a test sets it (a wrist, what is held): no hands unit is
-// stepped. The shop's slice is written by hand as the shop's engine writes it (tests/table.made.test.ts).
+// stepped, but in the last row, where the hands' unit of this branch is stepped before the table and takes
+// the roll itself. The shop's slice is written by hand as the shop's engine writes it (tests/table.made.test.ts).
 // MEASURED in Node; Headset: UNKNOWN.
 import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Quat, type Thing, type Vec3, type World } from "../src/core/world";
-import { HAND, KNOCK, SEATS, STRUCK, TABLE, kindOf, lowPointOf, makeThing, system } from "../src/scenes/table";
+import { handsSystem } from "../src/hands";
+import { tablePort } from "../src/hands/table-port";
+import { HAND, KNOCK, SEATS, STRUCK, TABLE, gripPointOf, kindOf, lowPointOf, makeThing, system } from "../src/scenes/table";
 
 const clock = clockNumbers();
 const hz = clock.tickHz;
@@ -274,6 +277,60 @@ describe("a held thing struck on the rail (B2817, 6)", () => {
     expect(Math.abs(v0 - 5), "the speed it left the hand with").toBeLessThan(0.3);
     expect(hit, "a hit row on Vince").toBeTruthy();
     expect(landed.length, "landed rows").toBeGreaterThanOrEqual(1);
+  });
+  it("with the hands' unit stepped before the table: the right hand closes on a roll of quarters lying on the felt (a pinch, a fist), has it from the closing tick, carries it over the rail and brings it down at 0.6, 1, 2 and 4 m/s: one struck row each, naming the roll, on the rail, its speed the hand's to within 0.05 m/s; the roll is still in the hand", () => {
+    const lines: string[] = [];
+    const half = kindOf("quarters").size[1] / 2;
+    const lay: Vec3 = [0.1, TABLE.feltY + half, 0.3];
+    const over: Vec3 = [0.1, railTop + half + 0.25, RAIL_Z];
+    const down: Vec3 = [0.1, railTop + half - 0.02, RAIL_Z];
+    for (const mode of ["pinch", "fist"] as const) {
+      for (const speed of [0.6, 1, 2, 4]) {
+        const world: World = emptyWorld(config, config.seed);
+        const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+        const hands = handsSystem(tablePort);
+        hands.init?.(world, ctx);
+        system.init?.(world, ctx);
+        let wrist: Vec3 = [0.3, 1.1, 0.75];
+        let roll: Thing | null = null;
+        let heldFrom = -1;
+        let leastOver = Infinity;
+        const rows: { tick: number; on: string; speed: number; at: Vec3 }[] = [];
+        for (let tick = 0; tick < 400; tick++) {
+          world.tick = tick;
+          if (tick === 3) roll = makeThing(world.things, "quarters", lay, { id: "bought.1", owner: "You", data: { bought: "bought.1", item: "quarters" } });
+          const inputs = stillInputs(tick, config);
+          // The wrist the headset would hand in: to the roll, closed at tick 100, up over the rail, then down at `speed`.
+          const gp = gripPointOf({ p: wrist, q: NO_TURN });
+          let want: Vec3 = gp;
+          let pace = 0.6;
+          if (tick >= 10 && tick < 100) want = [lay[0], lay[1] + 0.01, lay[2]];
+          else if (tick >= 130 && tick < 260) want = over;
+          else if (tick >= 260) {
+            want = down;
+            pace = speed;
+          }
+          const d: Vec3 = [want[0] - gp[0], want[1] - gp[1], want[2] - gp[2]];
+          const k = Math.min(1, pace / hz / Math.max(Math.sqrt(d[0] ** 2 + d[1] ** 2 + d[2] ** 2), 1e-9));
+          wrist = [wrist[0] + d[0] * k, wrist[1] + d[1] * k, wrist[2] + d[2] * k];
+          const closed = tick >= 100;
+          inputs.hands.right = { tracked: true, wrist: { p: wrist, q: NO_TURN }, pinch: closed && mode === "pinch" ? 1 : 0, curl: closed && mode === "fist" ? [0.9, 0.9, 0.9, 0.9, 0.9] : [0, 0, 0, 0, 0], joints: null };
+          hands.step(world, inputs, tick, ctx);
+          system.step(world, inputs, tick, ctx);
+          if (heldFrom < 0 && world.hands.right.holds === "bought.1") heldFrom = tick;
+          if (roll && tick >= 260) leastOver = Math.min(leastOver, lowPointOf(kindOf("quarters"), roll.p, roll.q)[1] - railTop);
+          for (const h of world.things.happened) if ((h.what as string) === "struck") rows.push({ tick, on: h.on, speed: h.speed, at: h.at });
+        }
+        lines.push(`${mode}, ${speed} m/s: held from tick ${heldFrom}; ${rows.map((r) => `struck on ${r.on} ${r.speed.toFixed(2)} m/s at tick ${r.tick}`).join("; ") || "no row"}; its low point came to ${(leastOver * 1000).toFixed(1)} mm over the rail's top; in the hand at the end: ${String(world.hands.right.holds)}`);
+        expect(heldFrom, `${mode}, ${speed}: the tick the hand had the roll`).toBe(100);
+        expect(rows.length, `${mode}, ${speed}: struck rows`).toBe(1);
+        expect(rows[0].on).toBe("rail");
+        expect(Math.abs(rows[0].speed - speed), `${mode}, ${speed}: the row's speed against the hand's`).toBeLessThan(0.05);
+        expect(rows[0].tick).toBeGreaterThanOrEqual(260);
+        expect(world.hands.right.holds, `${mode}, ${speed}: still in the hand`).toBe("bought.1");
+      }
+    }
+    console.log(`MEASURED with the hands' unit stepped, a roll of quarters taken off the felt and brought down on the rail:\n  ${lines.join("\n  ")}`);
   });
 });
 void KNOCK;
