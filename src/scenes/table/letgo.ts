@@ -44,9 +44,9 @@ import type { ClockNumbers } from "../../core/tick";
 import type { Quat, Thing, ThingsSlice, Vec3 } from "../../core/world";
 import { clockNumbers } from "../../core/config";
 import { LINE, REST_CLEAR_M, SEATS, TABLE, type Flat } from "./layout";
-import { hasKind, kindOf, qLying, qTurn, qUnit, yawOf } from "./kinds";
+import { type Kind, hasKind, kindOf, qLying, qTurn, qUnit, yawOf } from "./kinds";
 import { LANDING, blockersOf, depthBetween, footprintInto, footprintOf, gapBetween, keptFoot, keptOutlineOf, type Blocker, type KeptFoot } from "./landing";
-import { MEN_SOLIDS, OFF_THE_CARD, SIM, clampVelocity, clearOfCard, deepInCard, depthInCard, footprintHolds, gapToCard, groundAt, halfOf, isFlat, isLow, layAt, letFly, pileAt, radiusOf, standsYet, stepAlone, wake } from "./things";
+import { MEN_SOLIDS, OFF_THE_CARD, SIM, clampVelocity, clearOfCard, deepInCard, depthInCard, footprintHolds, gapToCard, groundAt, groundYAt, halfOf, isFlat, isLow, layAt, letFly, pileAt, radiusOf, standsYet, stepAlone, wake } from "./things";
 import { GO_WAY_KEYS, HOME_WAY, startHomeWay } from "./cards";
 import { isPastLineOf } from "./money";
 import { unstampMove } from "./handsteps";
@@ -582,6 +582,40 @@ const leastGapTo = (poly: Flat[], c: Flat, r: number, blockers: readonly Blocker
  * not in the repo; headless Chrome for Testing 159.0.8154.6). That the numbers are hyp2's to the last bit is
  * held by tests/table.freeplace.test.ts, which reads both ways. Headset: UNKNOWN.
  */
+/**
+ * Whether a corner of `poly` lies farther from the table's middle than `most`: `hyp2(p[0], p[1]) > most` of
+ * any corner, with hyp2's steps written here and the corners read by their number. What letGoShortAt gives
+ * back asked it of every place with a walk by `for ... of` and a call of hyp2 at each corner; where the engine
+ * has not made the code fast, such a walk makes an object at every step and each call a number (the
+ * thirteenth row of tests/table.steady-alloc.test.ts). MEASURED on the page's built bundle by a probe (not in
+ * the repo; headless Chrome for Testing 159.0.8154.6), one pass of the warm calls made again, turn about:
+ * 9.17 to 10.11 MB before (8 reads), 8.11 to 9.10 MB with this and the place's own hyp2 read once (8 reads).
+ * That the answer is the walk's is held by tests/table.freeplace.test.ts. Headset: UNKNOWN.
+ */
+export const cornerBeyond = (poly: readonly Flat[], most: number): boolean => {
+  for (let i = 0; i < poly.length; i++) {
+    const p = poly[i]!;
+    const a = p[0];
+    const b = p[1];
+    const ax = a < 0 ? -a : a;
+    const bz = b < 0 ? -b : b;
+    let h = 0;
+    if (ax === Infinity) h = ax;
+    else if (bz === Infinity) h = bz;
+    else if (ax !== ax) h = ax;
+    else if (bz !== bz) h = bz;
+    else {
+      const max = ax > bz ? ax : bz;
+      if (max !== 0) {
+        const n0 = ax / max;
+        const n1 = bz / max;
+        h = Math.sqrt(n0 * n0 + n1 * n1) * max;
+      }
+    }
+    if (h > most) return true;
+  }
+  return false;
+};
 export const farthestCorner = (poly: readonly Flat[], x: number, z: number): number => {
   let far = 0;
   for (let i = 0; i < poly.length; i++) {
@@ -698,22 +732,33 @@ export const letGoShortAt = (list: readonly Thing[], t: Thing, roomM = 0, ready?
   const st: Standing[] = !falls
     ? []
     : ready
-      ? ready.standing.flatMap((b, i) => (ready.from[i]! >= 0 && !isFlat(ready.every[ready.from[i]!]!.g) ? [{ id: b.what, x: b.c[0], z: b.c[1], r: b.r, top: Infinity, poly: b.poly }] : []))
+      ? ready.standing.flatMap((b, i) => (ready.from[i]! >= 0 && !isFlat(ready.every[ready.from[i]!]!) ? [{ id: b.what, x: b.c[0], z: b.c[1], r: b.r, top: Infinity, poly: b.poly }] : []))
       : standingOf(list, t);
   /** The laid thing's reach: the same at every place of one call (it is laid turned the same). */
   let reach = -1;
+  /** How far from the middle a corner may lie: the same at every place of one call. */
+  const feltIn = TABLE.feltRadius - roomM + 1e-6;
+  /** How long the line's heading is: the same at every place of one call. */
+  const fLong = hisToMove ? hyp2(f[0], f[1]) : 1;
   // `outline`: the thing's outline there, when the caller has made it already (B1768, 2); else it is made here.
   return (there: Thing, outline?: Flat[]): number => {
     const x = there.p[0];
     const z = there.p[2];
     // How far it is to the nearest place past his line (under 0: past it by that much), where the roll and the keys stay whatever lies there.
-    const toLine = hisToMove ? Math.min(hyp2(x, z) - LINE.radius, (-f[0] * x - f[1] * z) / hyp2(f[0], f[1])) : Infinity;
+    const mid = hyp2(x, z);
+    const toLine = hisToMove ? Math.min(mid - LINE.radius, (-f[0] * x - f[1] * z) / fLong) : Infinity;
     if (!(hisToMove && (roomM > 0 ? toLine <= -roomM : isPastLineOf("You", [x, z])))) {
-      if (groundAt(x, z).name !== "felt") return SHORT_UNREAD;
+      // Off the felt: things.ts's groundAt names a place "felt" exactly when it is no farther from the middle
+      // than the felt's radius. That is read here with nothing made, where groundAt makes an object to say so
+      // (tests/table.steady-alloc.test.ts, the twelfth row; tests/table.freeplace.test.ts holds the two alike).
+      if (!(mid <= TABLE.feltRadius)) return SHORT_UNREAD;
       const poly = outline ?? footprintOf(there);
-      for (const p of poly) if (hyp2(p[0], p[1]) > TABLE.feltRadius - roomM + 1e-6) return SHORT_UNREAD;
-      const r = reachOf(there);
-      if (!isFlat(there) && !onFelt(x, z, r + roomM)) return Math.max(SHORT_UNREAD, Math.min(hyp2(x, z) + r + roomM - (TABLE.feltRadius - LET_GO.edgeM), toLine + roomM));
+      if (cornerBeyond(poly, feltIn)) return SHORT_UNREAD;
+      // Its reach: how far its farthest corner is from its middle, read off the outline in hand. reachOf made
+      // the outline anew for the same number at every place (the eleventh row); farthestCorner's steps are
+      // hyp2's own, so the number is reachOf's to the last bit (tests/table.freeplace.test.ts).
+      const r = farthestCorner(poly, x, z);
+      if (!isFlat(there) && !onFelt(x, z, r + roomM)) return Math.max(SHORT_UNREAD, Math.min(mid + r + roomM - (TABLE.feltRadius - LET_GO.edgeM), toLine + roomM));
       const far = shortOfGap(poly, [x, z], r, blockers, want);
       if (far !== 0) return Math.max(SHORT_UNREAD, Math.min(far, toLine + roomM));
     }
@@ -723,12 +768,13 @@ export const letGoShortAt = (list: readonly Thing[], t: Thing, roomM = 0, ready?
       if (reach < 0) reach = reachOf(there);
       const r = reach;
       // What it lacks is how far about this place no place is free either: a step moves its circle no more than the step.
-      const over = hyp2(x, z) + r + roomM - (TABLE.feltRadius - LET_GO.edgeM);
+      const over = mid + r + roomM - (TABLE.feltRadius - LET_GO.edgeM);
       if (over > 0) return Math.max(SHORT_UNREAD, over);
       // (clearanceAt's reading, asked only of the standing things whose circles are that near: the same answer.)
       const need = LET_GO.standClearM + roomM;
       let lacks = 0;
-      for (const g of st) {
+      for (let i = 0; i < st.length; i++) {
+        const g = st[i]!;
         if (hyp2(x - g.x, z - g.z) - g.r - r >= need) continue;
         const gap = gapBetween(g.poly, [[x, z], [x + 1e-7, z], [x, z + 1e-7]]) - r;
         if (need - gap > lacks) lacks = need - gap;
@@ -843,10 +889,30 @@ export interface ReadAgainst {
   standing: Blocker[];
   /** For each of `standing`: which of `every` it is, or -1 for an outline kept free. */
   from: number[];
-  every: { g: Thing; kind: ReturnType<typeof kindOf>; r: number }[];
+  /** Each thing on the table that is read: the thing itself. Its kind is read off it where it is asked (kindOf). */
+  every: Thing[];
+  /** For each of `every`: its reach, half the length of its kind's box from corner to corner. */
+  reach: Float64Array;
   /** Which of `every` are low (the two cards of words). */
   low: number[];
 }
+/**
+ * A kind's reach, half the length of its box from corner to corner, kept by the kind's list of sizes itself.
+ * It was worked out anew for every thing on the table in every call of standingFor: three sizes read, a root
+ * and a halving, each of which makes a number on the heap where the engine has not made the code fast
+ * (MEASURED, V8's sampling: of the samples in standingFor's own frame 138 to 146 of about 180 were single
+ * numbers of 16 bytes). The number kept is the one that was worked out, to the last bit. No file writes into
+ * a kind's sizes; a kind given another list of sizes gets its own number.
+ */
+const REACHES = new Map<readonly number[], number>();
+const reachOfKind = (kind: Kind): number => {
+  let r = REACHES.get(kind.size);
+  if (r === undefined) {
+    r = hyp3(kind.size[0], kind.size[1], kind.size[2]) / 2;
+    REACHES.set(kind.size, r);
+  }
+  return r;
+};
 export const standingFor = (list: readonly Thing[], except: ReadonlySet<string>, keptFree: readonly Flat[][], room: number, pilesStand: boolean | ((g: Thing) => boolean) = false): ReadAgainst => {
   const standing: Blocker[] = [];
   const from: number[] = [];
@@ -855,25 +921,42 @@ export const standingFor = (list: readonly Thing[], except: ReadonlySet<string>,
     standing.push({ what: "kept free", poly: [...poly], c, r: Math.max(...poly.map((p) => hyp2(p[0] - c[0], p[1] - c[1]))) });
     from.push(-1);
   }
-  const every: ReadAgainst["every"] = [];
+  // The things read and their reaches: two lists made once at the length of what is read and written from
+  // their start. No object is made for a thing (it made one for each thing on the table in every call: MEASURED
+  // 138.0 objects and 292.8 pushes a call, tests/table.steady-alloc, the fourteenth row). The reach is the same
+  // number as before, to the last bit. The things read are counted first: made at the whole list's length the
+  // two lists were 4,112 bytes each in every call (MEASURED, V8's sampling, 146 of the frame's samples), most
+  // of it for things that are not on the table.
+  let read = 0;
+  for (let i = 0; i < list.length; i++) {
+    const g = list[i];
+    if (g && hasKind(g.kind) && !except.has(g.id) && g.where === "table" && g.heldBy === null) read++;
+  }
+  const every: Thing[] = new Array<Thing>(read);
+  const reach = new Float64Array(read);
+  let n = 0;
   const low: number[] = [];
-  for (const g of list) {
+  // The list is walked by its index: a walk with `for ... of` makes an object at every step where the engine
+  // has not made the code fast (the thirteenth row found the same in letGoShortAt).
+  for (let i = 0; i < list.length; i++) {
+    const g = list[i];
     if (!g || !hasKind(g.kind) || except.has(g.id) || g.where !== "table" || g.heldBy !== null) continue;
-    const kind = kindOf(g.kind);
-    every.push({ g, kind, r: hyp3(kind.size[0], kind.size[1], kind.size[2]) / 2 });
-    if (isLow(g.kind)) low.push(every.length - 1);
+    every[n] = g;
+    reach[n] = reachOfKind(kindOf(g.kind));
+    n++;
+    if (isLow(g.kind)) low.push(n - 1);
     // What lies flat does not bar a laid thing; with room asked for, a pile does (a sent thing slides on the felt).
     // And with no room asked for, a pile bars a thing that is not flat (`pilesStand`; the lead's B1849, 2: "the
     // no-margin call reads stacks and piles as standing for a thing that is not flat, so every place it answers
     // is a place the let-go takes"): the keys were answered a place inside the outline of a man's stacks, which
     // no slide reaches. `pilesStand` given as a rule: the piles it names bar, the others do not (queries.ts,
     // letGoPlace: a lying thing let go with a named place is read against the men's piles; B1951, 4).
-    if (isFlat(g) && ((room === 0 && !(typeof pilesStand === "function" ? pilesStand(g) : pilesStand)) || isLow(g.kind) || g.p[1] + halfOf(g) - groundAt(g.p[0], g.p[2]).y < LET_GO.pileM)) continue;
+    if (isFlat(g) && ((room === 0 && !(typeof pilesStand === "function" ? pilesStand(g) : pilesStand)) || isLow(g.kind) || g.p[1] + halfOf(g) - groundYAt(g.p[0], g.p[2]) < LET_GO.pileM)) continue;
     // Its outline as it lies, kept while it lies so (landing.ts, keptOutlineOf; B1881, 1).
     standing.push(keptOutlineOf(g).stand);
-    from.push(every.length - 1);
+    from.push(n - 1);
   }
-  return { standing, from, every, low };
+  return { standing, from, every, reach, low };
 };
 /**
  * THE RING SEARCH'S LISTS, KEPT FROM CALL TO CALL (the lead's B2278, 5, Dec 7, 2026: "the warm pass,
@@ -895,9 +978,9 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
   const one = opts.one === true;
   const room = Number.isFinite(opts.roomM) && opts.roomM! > 0 ? opts.roomM! : 0;
   const lay = LAY_CLEAR_M + room;
-  const { standing, from, every, low } = opts.ready ?? standingFor(list, except, keptFree, room);
+  const { standing, from, every, reach, low } = opts.ready ?? standingFor(list, except, keptFree, room);
   /** For the asked place when it is the thing's own home: which of `every` stand at their own homes; the standing things away from their homes, and those at home. */
-  const atHome: boolean[] = atItsHome ? every.map((e) => atItsHome(e.g)) : [];
+  const atHome: boolean[] = atItsHome ? every.map((g) => atItsHome(g)) : [];
   const away: Blocker[] = [];
   const homed: Blocker[] = [];
   if (atItsHome) for (let i = 0; i < standing.length; i++) (from[i]! >= 0 && atHome[from[i]!] ? homed : away).push(standing[i]!);
@@ -936,16 +1019,15 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
       } else if (leastGapTo(poly, c, r, standing, lay) < lay - LAY_TIE_M) return SHORT_UNREAD;
       if (isLow(t.kind)) {
         for (let i = 0; i < every.length; i++) {
-          const e = every[i]!;
-          if (hyp2(e.g.p[0] - c[0], e.g.p[2] - c[1]) > r + e.r + 2 * lay) continue;
-          const deep = deepInCard(t, c[0], c[1], e.g, e.kind, e.g.p[0], e.g.p[2], clearOf(asked, atHome[i] === true));
+          const g = every[i]!;
+          if (hyp2(g.p[0] - c[0], g.p[2] - c[1]) > r + reach[i]! + 2 * lay) continue;
+          const deep = deepInCard(t, c[0], c[1], g, kindOf(g.kind), g.p[0], g.p[2], clearOf(asked, atHome[i] === true));
           if (deep > 0) return one ? deep : SHORT_UNREAD;
         }
       } else {
         for (const i of low) {
-          const l = every[i]!;
-          const card = l.g;
-          if (hyp2(card.p[0] - c[0], card.p[2] - c[1]) > r + l.r + 2 * lay) continue;
+          const card = every[i]!;
+          if (hyp2(card.p[0] - c[0], card.p[2] - c[1]) > r + reach[i]! + 2 * lay) continue;
           const clear = clearOf(asked, atHome[i] === true);
           const deep = deepInCard(card, card.p[0], card.p[2], t, kind, c[0], c[1], clear);
           if (deep === 0) continue;

@@ -172,8 +172,12 @@ export const IDLE_PICKS = 720720;
 export const BEFORES_STEPS = 9;
 
 /**
- * The most starts `befores` holds. The rule below never lets a start go silently to stay under it: it throws
- * where a 17th would have to be kept (tests/scene.sal.b707-sip-look reads the longest list of the nights).
+ * The most starts `befores` holds. Where a 17th would have to be kept the rule below keeps the newest 16 and
+ * the oldest goes (the lead's B2622 (1), Dec 7, 2026). It threw there till then (his B2476 (3)), and a player
+ * reached it: he knocks out of turn again and again, Sal starts "wave it back" each time inside the last
+ * start's 9 steps, and the game's own step threw on his input (tests/hands.audio-and-haptics, the 1,000 ticks
+ * of knocks). tests/scene.sal.befores-knocks walks that knocking; tests/scene.sal.b707-sip-look reads the
+ * longest list of the nights, which stays under the most.
  */
 export const BEFORES_MOST = 16;
 /**
@@ -193,9 +197,8 @@ export const beforesAfterStart = <B extends { since: number }>(starts: readonly 
   const list: B[] = [];
   let above = T;
   for (const b of starts) {
-    if (list.length >= BEFORES_MOST) {
-      throw new Error(`befores: ${BEFORES_MOST} starts are kept at tick ${T} and the rule keeps one more (since ${b.since}); none is dropped silently`);
-    }
+    // The newest 16 are kept; the oldest goes. Nothing here may throw: this runs in the game's own step.
+    if (list.length >= BEFORES_MOST) break;
     list.push(b);
     if (above - b.since >= BEFORES_STEPS * k) break;
     above = b.since;

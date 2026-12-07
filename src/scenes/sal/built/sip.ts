@@ -109,7 +109,13 @@ interface GrabCache {
 
 export interface SipRig {
   /** Applies B893 lips-and-fill-tilt left-arm IK when `now` is inside a sip carry window. Returns true if applied. */
-  apply(world: SipWorld, now: { name: string; step: number; as: string }): boolean;
+  /**
+   * `quietShapes` (B2610 (1)): his face's shapes at this tick with no row said, handed over while a row's
+   * file is on his face. The rim is then aimed at his lips as those shapes have them: his clench, his frown and
+   * the sip's own mouth move the aim, his speech does not (a row moves his lips up to 20 mm from one step to
+   * the next, and his hand went with them). Left out: the lips as the head has them now.
+   */
+  apply(world: SipWorld, now: { name: string; step: number; as: string }, quietShapes?: Readonly<Record<string, number>> | null): boolean;
   /** B1162 (5)(a): shifts Sal's left hand to a clean outer-wall grip on sip clips (0 points > 2 mm inside glass). */
   applySipGrip(name: string, step: number): void;
   /** B1162 (5)(a) & B1288 (4): keeps Sal's empty left hand out of his standing glass (wall or hollow) on every non-carried tick. Returns true if moved. */
@@ -676,8 +682,23 @@ export const makeSipRig = (
   const _vLipLower = new THREE.Vector3();
   const _vHeadFwd = new THREE.Vector3();
   const _vHeadUp = new THREE.Vector3();
-  const readLiveLipsWorld = (own: NonNullable<Head["own"]>, out: THREE.Vector3): void => {
+  const readLiveLipsWorld = (own: NonNullable<Head["own"]>, out: THREE.Vector3, quietShapes?: Readonly<Record<string, number>> | null): void => {
     if (!cachedLipSource) cachedLipSource = resolveLipSource();
+    if (quietShapes && !cachedLipSource.anchor) {
+      // Read with the shapes of his face with no row said, then put back what the head wears.
+      const kept = head.skins.map(({ mesh }) => mesh.morphTargetInfluences!.slice());
+      for (const { mesh, at } of head.skins) {
+        const values = mesh.morphTargetInfluences!;
+        for (const name in at) values[at[name]!] = quietShapes[name] ?? 0;
+      }
+      readLiveLipsWorld(own, out, null);
+      head.skins.forEach(({ mesh }, i) => {
+        const values = mesh.morphTargetInfluences!;
+        const was = kept[i]!;
+        for (let j = 0; j < values.length; j++) values[j] = was[j]!;
+      });
+      return;
+    }
     if (cachedLipSource.anchor) {
       cachedLipSource.anchor.getWorldPosition(out);
       return;
@@ -720,7 +741,7 @@ export const makeSipRig = (
   };
 
   return {
-    apply(world, now) {
+    apply(world, now, quietShapes) {
       if (now.as !== "PLAYS" || !upper || !fore || !hand) return false;
       const w = sipLipsWeight(now.name, now.step);
       if (w <= 0) return false;
@@ -752,7 +773,7 @@ export const makeSipRig = (
       // Sal's lips target in world space, read live from the loaded head (B999 (3), B1038 (2)).
       const own = head.own;
       if (!own) return false;
-      readLiveLipsWorld(own, _vLips);
+      readLiveLipsWorld(own, _vLips, quietShapes);
 
       // Horizontal forward direction of Sal's head (+Z in head local -> world, projected horizontal).
       _vFwd.set(0, 0, 1).transformDirection(own.home.matrixWorld);
