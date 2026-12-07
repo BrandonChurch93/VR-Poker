@@ -3,7 +3,7 @@ which three-point row and which texels of the colour, normal and roughness pictu
 A reading and a trial copy; nothing is bound.
 
   python3 -B dent_px_whose.py --head head.glb --still still.png --box x0,y0,x1,y1 --json out.json [--body x0,y0,x1,y1] [--pxNpy marks.npy] [--paint out.glb] [--paintColour 0,255,0]
-        [--mesh head] [--hair 6] [--skin 0] [--dark 40] [--skinLum 105] [--skinRed 150] [--least 2]
+        [--mesh head] [--hair 6] [--skin 0] [--dark 40] [--skinLum 105] [--skinRed 150] [--least 2] [--kindOnly allHair]
 
 The px are laid on the head's rows by tools/still_rows.py (`stand`, `raster`: the still's own record; the nearest front-facing row of the --mesh draw at each px).
 --body: only the between px inside this box are asked (the lump's own body); without it all the box's between px.
@@ -22,7 +22,7 @@ import ear_glbio as g
 from still_rows import stand, raster
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--still', required=True); ap.add_argument('--box', required=True); ap.add_argument('--json', required=True); ap.add_argument('--body'); ap.add_argument('--pxNpy'); ap.add_argument('--paint'); ap.add_argument('--paintColour', default='0,255,0'); ap.add_argument('--flatNormal')
+    ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--still', required=True); ap.add_argument('--box', required=True); ap.add_argument('--json', required=True); ap.add_argument('--body'); ap.add_argument('--pxNpy'); ap.add_argument('--paint'); ap.add_argument('--paintColour', default='0,255,0'); ap.add_argument('--flatNormal'); ap.add_argument('--kindOnly')
     ap.add_argument('--mesh', default='head'); ap.add_argument('--hair', type=int, default=6); ap.add_argument('--skin', type=int, default=0); ap.add_argument('--dark', type=float, default=40); ap.add_argument('--skinLum', type=float, default=105); ap.add_argument('--skinRed', type=float, default=150); ap.add_argument('--least', type=int, default=2)
     a = ap.parse_args(); box = [int(v) for v in a.box.split(',')]; x0, y0, x1, y1 = box; J, B = g.load(a.head); mi, pr = g.mesh(J, B, a.mesh); M = g.read_mesh(J, B, a.mesh); T = M['T']; part = M['part'].ravel(); rec = json.load(open(a.still + '.record.json'))
     S = stand(M, rec); ids = raster(S, T, box); im = np.asarray(Image.open(a.still).convert('RGB')).astype(float)[y0:y1, x0:x1]; Y = im @ [0.299, 0.587, 0.114]; skin = (Y > a.skinLum) & (im[..., 0] > a.skinRed); btw = ~skin & (Y >= a.dark)
@@ -41,6 +41,7 @@ def main():
         w1 = ((px[:, 0] - p[0, 0]) * (p[2, 1] - p[0, 1]) - (p[2, 0] - p[0, 0]) * (px[:, 1] - p[0, 1])) / d; w2 = ((p[1, 0] - p[0, 0]) * (px[:, 1] - p[0, 1]) - (px[:, 0] - p[0, 0]) * (p[1, 1] - p[0, 1])) / d; W = np.stack([1 - w1 - w2, w1, w2], 1)
         u0 = W @ UV0[T[t]]; ur = W @ UVr[T[t]]; c = tex(C, u0); n = tex(Nn, u0); r = tex(R, ur)[:, 1] / 255.0 * rf; byKind[names[kind[t]]] = byKind.get(names[kind[t]], 0) + int(m.sum())
         if m.sum() < a.least: continue
+        if a.kindOnly and names[kind[t]] != a.kindOnly: continue      # --kindOnly allHair: rows of one kind alone are told, painted and flattened (the px by kind are still all counted)
         def tb(uv, P_): h, w = P_.shape[:2]; q = uv[T[t]] * [w, h]; return [int(np.floor(q[:, 0].min())), int(np.floor(q[:, 1].min())), int(np.ceil(q[:, 0].max())), int(np.ceil(q[:, 1].max()))]
         rows.append({'row': int(t), 'px': int(m.sum()), 'points': [int(i) for i in T[t]], 'pointsPart': [int(part[i]) for i in T[t]], 'kind': names[kind[t]], 'colourTexelBox': tb(UV0, C), 'roughnessTexelBox': tb(UVr, R),
                      'stillMeanRgb': [round(float(v), 1) for v in im[yy[m], xx[m]].mean(0)], 'colourTexelMeanRgb': [round(float(v), 1) for v in c.mean(0)], 'roughnessMean': round(float(r.mean()), 3), 'roughnessLeast': round(float(r.min()), 3), 'normalTexelMeanRgb': [round(float(v), 1) for v in n.mean(0)]})
