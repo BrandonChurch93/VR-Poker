@@ -102,7 +102,7 @@ export const faceAt = (input: FaceInput): Face => {
       if (copy) lineValues = copy;
     }
   }
-  const look = lookAtTick(world, man, tick, c, input.seat, numbers);
+  const look = lookAtTick(world, man, tick, c, input.seat, numbers, input.appliedLook);
   const laughSound = input.laughSound ?? input.performance?.sound ?? line.file?.sound ?? input.lastPerformance?.sound ?? null;
   const { adds, headYaw, headPitch, laughSoundActive } = addsAt(world, man, tick, c, input.body, line, laughSound, input.wordlessStart);
   // A blink always goes through (except none starts in a laugh's first 0.4 s): stepped, the step shows the most shut the lids are inside it.
@@ -208,8 +208,8 @@ export const faceAt = (input: FaceInput): Face => {
   const laughLine = line.file ?? input.performance ?? input.lastPerformance ?? null;
   const breath = breathAt(world, man, tick, c, laughLine);
 
-  let finalHeadYaw = look.head.yaw + headYaw;
-  if (input.seat && headYaw !== 0) {
+  let finalHeadYaw = input.appliedLook ? input.appliedLook.headYaw : look.head.yaw + headYaw;
+  if (!input.appliedLook && input.seat && headYaw !== 0) {
     const bounds = seatHeadYawBounds(input.seat);
     if (bounds) {
       const total = finalHeadYaw + look.shoulders.yaw;
@@ -220,6 +220,7 @@ export const faceAt = (input: FaceInput): Face => {
       }
     }
   }
+  const finalPitch = input.appliedLook?.headPitch !== undefined ? input.appliedLook.headPitch : pitch;
 
   return {
     man,
@@ -227,7 +228,7 @@ export const faceAt = (input: FaceInput): Face => {
     step,
     shapes,
     eyes: look.eyes,
-    head: { yaw: finalHeadYaw, pitch, roll: 0 },
+    head: { yaw: finalHeadYaw, pitch: finalPitch, roll: 0 },
     shoulders: look.shoulders,
     breath,
     blink,
@@ -235,6 +236,37 @@ export const faceAt = (input: FaceInput): Face => {
     line: { id: line.id, state: line.state, frame: line.frame, closed: line.closed, silent: line.file?.silent ?? false, mood: lineMood(line) },
     layers: { mouth: line.values && line.ease < 1 ? "line" : "live", lids: lineLook ? "line-look" : "live", ease: line.ease },
   };
+};
+
+/**
+ * B2125 (3) / B2093 (4): Re-aim a face's eyes and eye-look shapes for the head and shoulders yaw/pitch
+ * actually drawn on the man (e.g. after `keptIn` and `lookEased` during a glass hold).
+ */
+export const reaimFaceEyes = (
+  face: Face,
+  world: Readonly<FaceInput["world"]>,
+  tick: number,
+  config: FaceInput["config"],
+  seat?: FaceInput["seat"],
+  head?: FaceInput["head"],
+): Face => {
+  const numbers = head ?? HEAD_NUMBERS_STATED;
+  const look = lookAtTick(world, face.man, tick, config, seat, numbers, {
+    headYaw: face.head.yaw,
+    headPitch: face.head.pitch,
+    shouldersYaw: face.shoulders.yaw,
+  });
+  const eyeLook: Record<string, number> = {};
+  eyeShapes(look.eyes, numbers, eyeLook);
+  const top = config.faces.checks.maxShapeValue;
+  const shapes: Record<string, number> = { ...face.shapes };
+  for (const name of Object.keys(shapes)) {
+    if (isEyeLook(name)) {
+      const v = eyeLook[name] ?? 0;
+      shapes[name] = v > top ? top : v > 0 ? v : 0;
+    }
+  }
+  return { ...face, eyes: look.eyes, shapes };
 };
 
 /** The lids of a blink alone, for a test or a still: every shape at rest, the lids at their shut value. */

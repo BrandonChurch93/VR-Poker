@@ -9,7 +9,7 @@ import type { Vec3 } from "../core/world";
 import type { ManName } from "../game/events";
 import { MEN } from "./names";
 import { LAUGH_TAIL_EASE_SECONDS, laughSoundAt, wordlessLaughAt, wordlessStartOf, type LaughSound, type WordlessStart } from "./laugh-sound";
-import type { Accent, BodyFace, FaceWorld, HeadNumbers, Performance, Seat, Turn } from "./types";
+import type { Accent, AppliedLook, BodyFace, FaceWorld, HeadNumbers, Performance, Seat, Turn } from "./types";
 
 /** A mix of shapes: a value for each shape name it moves. */
 type Mix = Record<string, number>;
@@ -466,7 +466,15 @@ export const lookFromNow = (world: Readonly<FaceWorld>, man: ManName, tick: numb
 };
 
 /** The eyes, the head and the shoulders of a look at a tick. The eyes lead, the head follows, the shoulders last. */
-export const lookAtTick = (world: Readonly<FaceWorld>, man: ManName, tick: number, c: ShowcaseConfig, seat: Seat | undefined, numbers: HeadNumbers): LookOut => {
+export const lookAtTick = (
+  world: Readonly<FaceWorld>,
+  man: ManName,
+  tick: number,
+  c: ShowcaseConfig,
+  seat: Seat | undefined,
+  numbers: HeadNumbers,
+  applied?: AppliedLook | null,
+): LookOut => {
   const m = world.men[man];
   const hz = c.clock.tickHz;
   const L = liveOf(c);
@@ -577,6 +585,13 @@ export const lookAtTick = (world: Readonly<FaceWorld>, man: ManName, tick: numbe
       gy += (valueAt(ms, 7, m.lookSince, round) < 0.5 ? -1 : 1) * L.glanceDegrees.yaw * RAD;
       gp += L.glanceDegrees.pitch * RAD;
     }
+  }
+  // B2125 (3) / B2093 (4): When the caller passes the applied yaw/pitch of the drawn head and
+  // shoulders (e.g. after a glass-hold / sip eases them), count with those drawn angles so the
+  // eyes aim at the target from the head that is actually drawn.
+  if (applied) {
+    head = { yaw: applied.headYaw, pitch: applied.headPitch ?? head.pitch };
+    shoulders = { yaw: applied.shouldersYaw };
   }
   const ey = gy - head.yaw - shoulders.yaw + dart.yaw;
   const ep = gp - head.pitch + dart.pitch;
