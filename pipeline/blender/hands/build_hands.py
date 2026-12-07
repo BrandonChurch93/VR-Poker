@@ -285,6 +285,49 @@ def tileable_noise_2d(res, cells, seed):
     return (c00 * (1.0 - su) + c10 * su) * (1.0 - sv) + (c01 * (1.0 - su) + c11 * su) * sv
 
 
+FLOATS_PER_RIB_STEP = 3   # floats along a rib in the length of one rib's spacing (a whole number times twill_v wraps)
+
+
+def _hash32(a, b, salt):
+    """One 32-bit hash of two whole-number fields (lowbias32): the same bits on any machine."""
+    h = (a.astype(np.uint32) * np.uint32(73856093)) ^ (b.astype(np.uint32) * np.uint32(19349663)) ^ np.uint32(salt)
+    h ^= h >> np.uint32(16)
+    h *= np.uint32(0x7FEB352D)
+    h ^= h >> np.uint32(15)
+    h *= np.uint32(0x846CA68B)
+    h ^= h >> np.uint32(16)
+    return h
+
+
+def float_paleness(uu, vv, twill_u, twill_v, spread):
+    """The paleness of each of the weft's floats, drawn from `spread` so that neighbours do not share it.
+
+    A noise field gave each stretch of a rib its paleness; neighbouring stretches agreed, and from the seat the
+    floats stood in dark and pale clumps 5 to 15 px across that read as stains or a print (ruling B2366, 3 and 4;
+    MEASURED on stills by parts, Dec 7, 2026: with the floats' paleness level the forearm's mottle fell from 0.094
+    and 0.081 to 0.052 and 0.050 and its dark spots from 5 and 6 to 2 and 1). Here a rib is cut into floats a third
+    of a rib's spacing long, and every three floats in a row along it take the lower, the middle and the upper third
+    of `spread` once each, in an order drawn by lot; the cuts of one rib do not meet its neighbour's. So no stretch
+    of three floats is paler or darker than another, and the values are the ones the noise had: the sheet's mean
+    and its broad light and dark stand where they stood.
+
+    A rib is a helix round the arm: the rib that leaves the sheet at u = 1 comes back at u = 0, `twill_u` ribs on
+    and `twill_v` spacings back along itself, and the floats are numbered so that they meet there.
+    """
+    rib = np.floor(uu * twill_u + vv * twill_v).astype(np.int64)
+    turn = np.floor_divide(rib, int(twill_u))
+    helix = rib - turn * int(twill_u)
+    start = (_hash32(helix, helix * 0, 0x51ED) % np.uint32(3000)).astype(np.float64) / 1000.0
+    along = (vv * twill_u - uu * twill_v) * FLOATS_PER_RIB_STEP + int(twill_v) * FLOATS_PER_RIB_STEP * turn + start
+    float_at = np.floor(along).astype(np.int64)
+    three = np.floor_divide(float_at, 3)
+    orders = np.array([[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]])
+    third = orders[(_hash32(helix, three, 0xA511) % np.uint32(6)).astype(np.int64), float_at - 3 * three]
+    within = (_hash32(helix, float_at, 0xF10A) >> np.uint32(8)).astype(np.float64) / float(1 << 24)
+    ranked = np.sort(spread.ravel())
+    return ranked[np.minimum(((third + within) / 3.0 * ranked.size).astype(np.int64), ranked.size - 1)]
+
+
 def tileable_noise_uv(res, cells_u, cells_v, seed):
     """tileable_noise_2d with its own count of cells each way: `cells_u` across the sheet, `cells_v` up it."""
     rng = np.random.default_rng(seed)
@@ -459,7 +502,8 @@ def generate_textures(level):
     # The weft shows in floats: each stretch of a rib has its own paleness, none of it quite dark (the floor of 0.20).
     # The colour's rib starts later in the phase than the height's (0.56 against 0.50): a narrower, paler thread.
     # The height, the normal and the roughness keep the rib they had.
-    fleck_n = tileable_noise_2d(res, 200, SEED + 105)
+    # Each float's paleness is its own (float_paleness, above); the noise only says how the values are spread.
+    fleck_n = float_paleness(uu, vv, twill_u, twill_v, tileable_noise_2d(res, 200, SEED + 105))
     # (three steps of paleness, not a ramp: the sheet's PNG is 1.10 MB with them and 1.29 MB without, and the left
     # film file must stay under 10 MB)
     # The sleeve's broad light and dark (ruling B2256, 5): on H3, H4 and H5 the sleeve's coarse part (weave_measure.py:
@@ -509,25 +553,38 @@ def generate_textures(level):
     groove_all = np.maximum(seam_groove, placket_groove * 0.85)
     denim_lin *= (1.0 - 0.58 * groove_all[..., None])
 
-    # TWO THIN parallel rows of crisp orange-brown thread matching H3/H5 (rich ochre-brown #9e5218,
-    # thin ~0.8 mm thread with crisp edges + tiny dark needle trough so it NEVER reads as pink bands!)
+    # The cuff's stitch rows as the approved pictures have them (ruling B2479, 3). MEASURED on /tmp copies of H3 and
+    # H4, cuffs seen square-on: ONE row near the wrist's edge, 0.06 to 0.07 of the cuff's length in; TWIN rows near
+    # the seam at 0.745 to 0.76 and 0.89 to 0.905 of it (0.143 to 0.150 apart; H5's right cuff 0.155); each row 3 to
+    # 4 px wide on a cuff 147 to 153 px long (0.020 to 0.027); a stitch every 10 to 13 px along a row (0.068 to 0.088)
+    # with short gaps. The cuff's band is v 0.008 (the lip) to 0.192 (the seam). Before this the sheet held twin rows
+    # at both ends, 0.076 of the cuff apart and 0.010 wide, 136 stitches round with gaps of 0.38 of a stitch: half as
+    # far apart, half as wide and half as long. tests/hands.cuff-stitch.test.ts holds the rows.
     stitch_col = hex_to_linear_rgb("#9e5218")
     stitch_mask = np.zeros((res, res), dtype=np.float64)
     stitch_trough = np.zeros((res, res), dtype=np.float64)
-    dash_u = np.clip(0.5 + 4.5 * (0.62 - ((uu * 136.0) % 1.0)), 0.0, 1.0)
-    # Two thin parallel rows near wrist edge (v=0.022, 0.036) & near cuff seam (v=0.162, 0.176)
-    for sv in (0.022, 0.036, 0.162, 0.176):
-        band = np.exp(-((vv - sv) / 0.00105) ** 4)
-        trough = np.exp(-((vv - sv) / 0.0020) ** 2) * (1.0 - band)
+    STITCH_HALF = 0.00232        # a row's width at half its height is 1.824 of this: 0.0042 of v, 0.023 of the cuff
+    STITCH_TROUGH = 0.0044       # the needle's trough beside a row
+    STITCH_ROUND = 78.0          # stitches round the cuff (a whole number: the row meets itself at the sheet's edge);
+                                 # the sheet's u is 1.08 times as long on the cuff as its v, so one is 0.075 of the cuff
+    STITCH_ON = 0.80             # the share of a stitch's length that is thread
+    CUFF_LIP_V, CUFF_SEAM_V = 0.008, 0.192
+    cuff_at = lambda share: CUFF_LIP_V + share * (CUFF_SEAM_V - CUFF_LIP_V)
+    STITCH_ROWS_V = (cuff_at(0.065), cuff_at(0.752), cuff_at(0.898))
+    dash_u = np.clip(0.5 + 9.0 * (STITCH_ON - ((uu * STITCH_ROUND) % 1.0)), 0.0, 1.0)
+    for sv in STITCH_ROWS_V:
+        band = np.exp(-((vv - sv) / STITCH_HALF) ** 4)
+        trough = np.exp(-((vv - sv) / STITCH_TROUGH) ** 2) * (1.0 - band)
         stitch_mask = np.maximum(stitch_mask, band * dash_u)
         stitch_trough = np.maximum(stitch_trough, trough * 0.55)
 
-    # Fine vertical placket topstitching along the overlapping placket edge (u = 0.474 and 0.530)
-    dash_v = np.clip(0.5 + 4.5 * (0.62 - ((vv * 136.0) % 1.0)), 0.0, 1.0)
-    in_cuff_st = (vv >= 0.020) & (vv <= 0.179)
+    # The placket's topstitching along its overlapping edge (u = 0.474 and 0.530), the same thread, from the wrist's
+    # row to the far row of the seam's twins
+    dash_v = np.clip(0.5 + 9.0 * (STITCH_ON - ((vv * STITCH_ROUND / 1.08) % 1.0)), 0.0, 1.0)
+    in_cuff_st = (vv >= STITCH_ROWS_V[0]) & (vv <= STITCH_ROWS_V[2] + STITCH_HALF)
     for su in (0.474, 0.530):
-        band = np.exp(-((uu - su) / 0.00105) ** 4)
-        trough = np.exp(-((uu - su) / 0.0020) ** 2) * (1.0 - band)
+        band = np.exp(-((uu - su) / (STITCH_HALF / 1.08)) ** 4)
+        trough = np.exp(-((uu - su) / (STITCH_TROUGH / 1.08)) ** 2) * (1.0 - band)
         stitch_mask = np.maximum(stitch_mask, band * dash_v * in_cuff_st)
         stitch_trough = np.maximum(stitch_trough, trough * 0.55 * in_cuff_st)
 
