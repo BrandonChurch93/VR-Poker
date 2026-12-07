@@ -200,15 +200,20 @@ export const BEFORES_MOST = 16;
  * mix still its own, and Sal's left wrist went 106.9 mm on the idle's first step
  * (tests/scene.sal.walkhome-cutters, the eighth cutter). Every list the old rule wrote is the head of the
  * list this one writes; this one is longer only where three starts fall inside each other's 9 steps.
+ *
+ * `keepSteps` is the man's own count where his character names one (`beforesKeepSteps`, the lead's B2709 (1),
+ * Dec 7, 2026): a built man whose drawer walks a cut action home over more than 9 steps and reads it from
+ * this list. Left out it is BEFORES_STEPS, and the list is the one written before. The most stays 16 for
+ * every count (tests/scene.sal.befores-keep).
  */
-export const beforesAfterStart = <B extends { since: number }>(starts: readonly B[], T: number, k: number): B[] => {
+export const beforesAfterStart = <B extends { since: number }>(starts: readonly B[], T: number, k: number, keepSteps: number = BEFORES_STEPS): B[] => {
   const list: B[] = [];
   let above = T;
   for (const b of starts) {
     // The newest 16 are kept; the oldest goes. Nothing here may throw: this runs in the game's own step.
     if (list.length >= BEFORES_MOST) break;
     list.push(b);
-    if (above - b.since >= BEFORES_STEPS * k) break;
+    if (above - b.since >= keepSteps * k) break;
     above = b.since;
   }
   return list;
@@ -437,7 +442,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       // The starts before this one, newest first (asked by the scene's third owner, Dec 2, 2026, 2:45 PM MT):
       // each start for as long as the start over it began before its own mix was whole (`beforesAfterStart`
       // above). A drawer that eases out of a row finds the rows it was still easing out of in it.
-      s.befores = beforesAfterStart([s.before, ...s.befores], T, k);
+      s.befores = beforesAfterStart([s.before, ...s.befores], T, k, ch.beforesKeepSteps);
       // The same list kept BEFORES_LONG_STEPS back (the lead's B2549 (3), Dec 7, 2026): `befores` is its head.
       const long = [];
       for (const b of [s.before, ...s.beforesLong]) {
