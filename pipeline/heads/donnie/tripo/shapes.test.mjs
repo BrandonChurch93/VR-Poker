@@ -1438,3 +1438,88 @@ describe("Donnie's points that share a place at rest stay on one place (B2319 (3
     for (const n of names) expect(trial.files[n].draws.head.splitSinceBefore.length).toBe(0);
   });
 });
+
+/**
+ * B2338 (8), row first: the lower lip against the skin under it, in the head's own paint and on the page. Read by lower_lip_colour.py
+ * (lower_lip_on_the_page.json) on the stills lips_on_the_page.json names (the light's trial_a 4afd7ee6, the mouth box off the lips; from
+ * the seat at 26.3 degrees upright; the laugh's peak as the faces' a62fce9cb lays it, by hand), on three columns: the mouth's middle and
+ * 0.15 of the mustache's rest width each side. The measure is the skin's green over red less the lip's (the 40 rows of skin under the
+ * lip). On the approved sheet F3, by the same reader on a /tmp copy: 0.126 to 0.149 at rest, 0.137 to 0.163 in the laugh (the readers'
+ * 0.14 to 0.19 is by their own measure). The bar is this builder's own and the lead has not ruled on it: 0.095 or more (F3's least by
+ * this reader with a quarter's room, as B2349 (5) takes first bars).
+ * Two cells a tier and state. The first reads the head's own paint with no light, on the same px. The second reads the still. Where the
+ * first passes and the second fails, the red is in the paint and is not on the page: the json holds, per column, how many of the lip's
+ * rows the still draws with red at 250 of 255 or more (a channel at its end no longer follows the paint) and how far the rows lean up.
+ * What the row cannot say: whether the lamps, the grade or the paint should change for it. The readings must be of this very head file.
+ */
+describe("Donnie's lower lip is redder than the skin under it (B2338 (8))", () => {
+  const doc = JSON.parse(readFileSync(`${DIR}/lower_lip_on_the_page.json`, "utf8"));
+  for (const tier of ["film", "rough"]) {
+    for (const [state, says] of [["rest", "at rest"], ["laugh", "at the laugh's peak"]]) {
+      const cols = () => Object.entries(doc.tiers[tier][state].columns);
+      const own = () => createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+      it(`${tier}, ${says}: in the head's own paint, with no light, the lower lip's green over red is 0.095 or more under the skin's on the three columns, read on this head file`, () => {
+        console.log(`donnie tripo head, ${tier}, ${says}, the head's own paint (F3 on the sheet 0.126 to 0.163; bar 0.095): ${cols().map(([n, c]) => `${n} lip ${c.inTheHeadsOwnPaint.lip} skin ${c.inTheHeadsOwnPaint.skin} by ${c.inTheHeadsOwnPaint.redderThanTheSkinBy}`).join("; ")}`);
+        expect(doc.tiers[tier].headSha256).toBe(own());
+        for (const [, c] of cols()) expect(c.inTheHeadsOwnPaint.redderThanTheSkinBy).toBeGreaterThanOrEqual(0.095);
+      });
+      it(`${tier}, ${says}, on the page from the seat at 26.3 degrees upright: the lower lip's green over red is 0.095 or more under the skin's on the three columns, read on this head file`, () => {
+        console.log(`donnie tripo head, ${tier}, ${says}, the page ${doc.page.checkout.commit.slice(0, 8)} (${doc.page.checkout.filesThatDifferFromTheCommit} files differ) (F3 0.126 to 0.163; bar 0.095): ${cols().map(([n, c]) => `${n} x ${c.x}: lip ${c.greenOverRed.lip} skin ${c.greenOverRed.skin} by ${c.greenOverRed.redderThanTheSkinBy}, red at 250 or more on ${c.redAt250OrMore.lipRows} of ${c.redAt250OrMore.ofRows} rows of the lip and ${c.redAt250OrMore.skinRows} of ${c.redAt250OrMore.ofSkinRows} of the skin, leaning up ${c.leansUpDeg.lip} and ${c.leansUpDeg.skin} degrees`).join("; ")}`);
+        expect(doc.tiers[tier].headSha256).toBe(own());
+        for (const [, c] of cols()) expect(c.greenOverRed.redderThanTheSkinBy).toBeGreaterThanOrEqual(0.095);
+      });
+    }
+  }
+});
+
+/**
+ * B2338 (8), row first: the bright rim along the lower lip's top. The rim is the brightest of the lip's top 4 rows on a column; the
+ * measure is its lum over the median lum of the lip's other rows, and its lum. On F3 by the same reader: at rest 0.87 to 1.04 of the
+ * body at lum 113 to 158; in the laugh 1.15 to 1.31 at lum 155 to 175. The bars are this builder's own and the lead has not ruled on
+ * them: F3's most with a quarter's room, so at rest no more than 1.29 of the body and lum 198, in the laugh no more than 1.64 and 219.
+ * Two cells a tier and state. The first reads the head's own paint with no light on the rim's rows: no brighter than the paint of the
+ * lip's other rows. The second reads the still. Where the first passes and the second fails, the rim is not painted: the json holds how
+ * far the rim's rows lean up against the lip's other rows and how many of them the still draws with red at 250 or more.
+ * What the row cannot say: whether his shape at rest (B970: the lip's top leans up), the lamps or the grade should change for it.
+ */
+describe("Donnie's lower lip's top rim is no brighter over the lip's body than F3's with a quarter's room (B2338 (8))", () => {
+  const doc = JSON.parse(readFileSync(`${DIR}/lower_lip_on_the_page.json`, "utf8"));
+  for (const tier of ["film", "rough"]) {
+    for (const [state, says, over, lum] of [["rest", "at rest", 1.29, 198], ["laugh", "at the laugh's peak", 1.64, 219]]) {
+      const cols = () => Object.entries(doc.tiers[tier][state].columns);
+      const own = () => createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+      it(`${tier}, ${says}: in the head's own paint, with no light, the rim's rows are no brighter than the lip's other rows on the three columns, read on this head file`, () => {
+        console.log(`donnie tripo head, ${tier}, ${says}, the head's own paint: ${cols().map(([n, c]) => `${n} rim lum ${c.rimInTheHeadsOwnPaint.lum} over the body's ${c.rimInTheHeadsOwnPaint.bodyLum}: ${c.rimInTheHeadsOwnPaint.overTheBody}`).join("; ")}`);
+        expect(doc.tiers[tier].headSha256).toBe(own());
+        for (const [, c] of cols()) expect(c.rimInTheHeadsOwnPaint.overTheBody).toBeLessThanOrEqual(1.0);
+      });
+      it(`${tier}, ${says}, on the page from the seat at 26.3 degrees upright: the rim is no more than ${over} of the lip's body and no more than lum ${lum} on the three columns, read on this head file`, () => {
+        console.log(`donnie tripo head, ${tier}, ${says}, the page ${doc.page.checkout.commit.slice(0, 8)} (${doc.page.checkout.filesThatDifferFromTheCommit} files differ) (bars ${over} and lum ${lum}): ${cols().map(([n, c]) => `${n} x ${c.x}: rim lum ${c.rim.lum} at y ${c.rim.y} over the body's ${c.rim.bodyLum}: ${c.rim.overTheBody}; the rim's rows lean up ${c.rimInTheHeadsOwnPaint.leansUpDeg} degrees against the body's ${c.rimInTheHeadsOwnPaint.bodyLeansUpDeg}, red at 250 or more on ${c.rimInTheHeadsOwnPaint.redAt250OrMore} of ${c.rimInTheHeadsOwnPaint.ofRows}`).join("; ")}`);
+        expect(doc.tiers[tier].headSha256).toBe(own());
+        for (const [, c] of cols()) { expect(c.rim.overTheBody).toBeLessThanOrEqual(over); expect(c.rim.lum).toBeLessThanOrEqual(lum); }
+      });
+    }
+  }
+});
+
+/**
+ * B2338 (8), row first: the lower lip's height on the page, measured this builder's own way against F3: the rows of a column that show
+ * the lower lip, as part of the mustache's rest width (so a still of another size reads the same). On F3 by the same reader: 0.096 to
+ * 0.128 at rest (18 to 24 rows of a 187 px mustache) and 0.123 in the laugh (23 rows on the three columns). The bar is B2349 (5)'s for
+ * the laugh, no more than 0.140, and this builder asks the same at rest (not ruled). What the row cannot say: which shape of the laugh
+ * carries the rough's lip over the bar (lip_profile.py's row on the file alone asks that), nor how the lip looks.
+ */
+describe("Donnie's lower lip's height on the page is no more than 0.140 of the mustache's rest width (B2338 (8))", () => {
+  const doc = JSON.parse(readFileSync(`${DIR}/lower_lip_on_the_page.json`, "utf8"));
+  for (const tier of ["film", "rough"]) {
+    for (const [state, says] of [["rest", "at rest"], ["laugh", "at the laugh's peak"]]) {
+      it(`${tier}, ${says}, from the seat at 26.3 degrees upright: the lower lip's rows on the three columns are no more than 0.140 of the mustache's rest width, read on this head file`, () => {
+        const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+        const cols = Object.entries(doc.tiers[tier][state].columns);
+        console.log(`donnie tripo head, ${tier}, ${says}, the page ${doc.page.checkout.commit.slice(0, 8)} (${doc.page.checkout.filesThatDifferFromTheCommit} files differ) (F3 0.096 to 0.128; bar 0.140): ${cols.map(([n, c]) => `${n} x ${c.x}: ${c.rows} rows, ${c.rowsAsPartOfTheMustachesWidth}`).join("; ")}`);
+        expect(doc.tiers[tier].headSha256).toBe(own);
+        for (const [, c] of cols) expect(c.rowsAsPartOfTheMustachesWidth).toBeLessThanOrEqual(0.14);
+      });
+    }
+  }
+});
