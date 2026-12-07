@@ -2863,3 +2863,26 @@ A correction: the heading before this one says 12:01 AM; the clock read 11:59 PM
 - Shop's stream on the tree with these changes, MEASURED: 66 files, 739 rows: 736 passed, 1 failed (tests/shop.card-rest's print row, same name), 2 expected failures; 738 to 739 by the new row of tests/shop.print.
 - STATED by the lead (B2289, 1:23 AM): the table's place stands as pushed (6a92fe0b: house card (0.005, 0.286), ashtray (-0.152, 0.182)); the shop's pins take it. Fetched: 6a92fe0be3a4b0eb80624df1d7586153b4ac7da2 (refs/keep/table-6a92fe0b); its merge base with next21 44612915 is 6db29687.
 - Free disk: 1066 MB. Edits outside the shop's folders: none.
+
+## 1:46 AM MT, Dec 7 — the strike off the struck 8's waist: its commit, the chain, the stills (shop_pass68)
+
+- Heads drawn from: the clean scratch 21df49a1903673cc4064204e873e1fc5bd42f5a5 (the join's next21 44612915 + the shop's 86582550c812ad43d20c25bbd859b6e5b511118c), 0 changes, tool without --allow-changes. Nothing in this entry comes from an older head, except the "before" numbers, which are read from the stills of shop_pass67 (scratch 00fc5e9a).
+- Pushed 1:42 AM: 86582550 (src/shop/draw3d.ts, tests/shop.print.test.ts, tests/shop.card-layout.test.ts). MEASURED on 21df49a1: tsc 0; tests/shop.* 66 files, 739 rows: 736 passed, 1 failed (tests/shop.card-rest "the lying card's print from the seat ...", the same row, 1.96 in 100 against 1), 2 expected failures, 216.68 s; tests/talk* 217 of 217, 186.83 s; tests/table.dealjoin 5 of 5, 58.35 s; tests/shop.economy-stress 12 of 12, 70.00 s; tests/hands.playthrough 6 of 6, 46.95 s; tests/shop.canvas.browser 5 of 5.
+- The stills (pipeline/look/bench/shop_pass68/): the lying card from the seat, take hand.before-draw frame 33, rough 1280 by 720 at 25 px a degree (PNG, numbers read from it), film 2720 by 1530 (JPEG q90) and its middle 1280 by 720 cut (PNG, numbers read from it). The rough still is the same file, px for px, as the one read with changes in the tree before the commit (0 px differ).
+- The struck 8 of the fourth tile, MEASURED with one method on both passes' stills (the lightest px of each row between the 8's two sides, columns 539 to 541, as parts of the paper's light; the map of the crop is in each .pixels.json):
+
+| row of the still | rough, shop_pass67 | rough, shop_pass68 | film cut, shop_pass67 | film cut, shop_pass68 |
+|---|---|---|---|---|
+| 379 | 0.04 | 0.04 | 0.50 | 0.48 |
+| 380 | 0.85 | 0.02 | 0.47 | 0.03 |
+| 381 | 0.23 | 0.01 | 0.52 | 0.02 |
+| 382 | 0.21 | 0.22 | 0.23 | 0.15 |
+| 383 | 0.95 | 0.95 | 0.59 | 0.59 |
+| 384 | 0.32 | 0.32 | 0.50 | 0.50 |
+| 385 | 0.58 | 0.58 | 0.52 | 0.52 |
+
+- Read from the table: on the rough still the band lay on rows 381 and 382 (the waist) and now lies on rows 380 and 381. Row 380 was the 8's upper opening (0.85 of the paper's light); it is now 0.02. Row 383, the lower opening, is 0.95 on both. So on this still the struck 8 has one opening left, the lower one; before it had two with a thick bar between. On the film cut row 380 went from 0.47 to 0.03 and row 383 is 0.59 on both.
+- A fault in my own words, corrected here: the commit message of 86582550 and the entry before this one say the lower opening's lightest px is "1.02 or 1.03" of the paper's light and the upper one's was "0.92" with the line on the waist. Those were read with another window and another paper (I cannot reproduce them); with the method above, which is written out in the .pixels.json, they are 0.95 and 0.85. The upper opening's 0.02 with the taken line is the same by both.
+- The four plain prices on these stills (the nought's darkest px against the one's, contrast to paper): rough 7.2/11.1, 9.2/11.2, 9.0/10.2, 9.4/9.7; film cut 2.9/3.2, 3.6/2.9, 2.8/2.9, 2.9/3.1: as on shop_pass67.
+- What still differs from the plan: B2256 (3) asks a struck 8 that keeps its waist open and that a fresh reader names as 8. By the measure the band is clear of the waist (0.022 of the 8's height). On the still from the seat the 8 is six to seven px high and the band 1.2 px: the upper opening is gone. UNKNOWN: what a fresh reader names it; the slanted line (0.2 to 0.97) was read with changes in the tree only (upper opening 0.02 too); the headset.
+- The proofs add 3.90 MB (3.01 MB of it PNG). Free disk: 1063 MB. Edits outside the shop's folders: none.
