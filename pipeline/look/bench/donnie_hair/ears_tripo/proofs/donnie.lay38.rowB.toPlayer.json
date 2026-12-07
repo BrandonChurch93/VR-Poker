@@ -1,0 +1,91 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/roll_strand_lines.py",
+ "box_x0_y0_x1_y1": [
+  1550,
+  412,
+  1725,
+  455
+ ],
+ "hairPx": "not (r over 110 and r - b over 30 and g over 90)",
+ "shrinkPx": 2,
+ "deepLevels": 4.0,
+ "lineLongPx": 5,
+ "standWhenAtLeastThisShareOfHis": 0.5,
+ "his": {
+  "still": "his.rough.x1.rest.toPlayer.png",
+  "stillSha256": "a4495b7332d3964656683ddca8d410e3ea69c44faa31f69b1b20535fee9f894e",
+  "record": {
+   "head": {
+    "file": "/tmp/earp/g3/his.inframe.glb",
+    "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+    "bytes": 94761108
+   },
+   "checkout": {
+    "commit": "2e3f4fe7c4ede78ab40fc1f389256ea027124119",
+    "filesThatDifferFromTheCommit": 0
+   },
+   "view": {
+    "name": "toPlayer",
+    "yaw": 30.09,
+    "pitch": 0.55
+   }
+  }
+ },
+ "kinds": {
+  "nc1": {
+   "still": "nc1.rough.x1.rest.toPlayer.png",
+   "stillSha256": "e99510ccf851501e3beb719b21c4083e1c62c810040a71eea52ad0b9ccf9c8ee",
+   "record": {
+    "head": {
+     "file": "/tmp/earp/d3/nc1step.glb",
+     "sha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+     "bytes": 3542804
+    },
+    "checkout": {
+     "commit": "2e3f4fe7c4ede78ab40fc1f389256ea027124119",
+     "filesThatDifferFromTheCommit": 0
+    },
+    "view": {
+     "name": "toPlayer",
+     "yaw": 30.09,
+     "pitch": 0.55
+    },
+    "cameraOfThisStill": {
+     "name": "x1",
+     "fov": 70,
+     "aim": [
+      0,
+      1.25,
+      -0.88
+     ],
+     "rise": 0,
+     "side": 0
+    }
+   },
+   "his": {
+    "pxMeasured": 6478,
+    "valleyPx": 1547,
+    "valleyPxPer1000": 238.81,
+    "pieces": 142,
+    "lines": 43,
+    "pxInLines": 1392,
+    "pxInLinesPer1000": 214.88,
+    "pxInPiecesThatAreNoLinePer1000": 23.93,
+    "longestLinePx": 36
+   },
+   "this": {
+    "pxMeasured": 6478,
+    "valleyPx": 971,
+    "valleyPxPer1000": 149.89,
+    "pieces": 130,
+    "lines": 37,
+    "pxInLines": 776,
+    "pxInLinesPer1000": 119.79,
+    "pxInPiecesThatAreNoLinePer1000": 30.1,
+    "longestLinePx": 36
+   },
+   "shareOfHis": 0.557,
+   "strandsStand": true
+  }
+ }
+}

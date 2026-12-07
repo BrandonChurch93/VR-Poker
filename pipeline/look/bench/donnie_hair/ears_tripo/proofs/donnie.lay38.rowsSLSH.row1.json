@@ -1,0 +1,91 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/side_hair_rows.py",
+ "box_x0_y0_x1_y1": [
+  830,
+  340,
+  1420,
+  1010
+ ],
+ "deep": 4,
+ "shineLumaOver": 80,
+ "rows": {
+  "SL": "lines per 100 px down within 0.25 of his",
+  "SH": "shine px per 1,000 between half and twice his"
+ },
+ "his": {
+  "still": "his.rough.x3.rest.rest.png",
+  "stillSha256": "d10db36ba80a5fa9b5a9e9ec5e970745beaedcf79e4801628c85e411eaeed37b",
+  "head": "/tmp/earp/g3/his.inframe.glb",
+  "headSha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+  "hairPxRead": 133753,
+  "linesDown": 5684,
+  "linesPer100PxDown": 4.25,
+  "linesPer100PxAcross": 3.54,
+  "downOverAcross": 1.2,
+  "gapDown_middlePx": 8.0,
+  "gapDown_spreadOverMean": 2.025,
+  "gapsDown": 5169,
+  "shinePx": 3301,
+  "shinePxPer1000": 24.68,
+  "meanLuma": 28.38,
+  "hairPxOverLuma": {
+   "60": 23598,
+   "70": 9489,
+   "80": 3301
+  },
+  "largestLuma": 101.8,
+  "luma99th": 85.1,
+  "shinePxBoxInTheStill": [
+   832,
+   342,
+   1417,
+   1007
+  ],
+  "shinePxLines": 258,
+  "shinePxLumaLeastMost": [
+   80.0,
+   101.8
+  ]
+ },
+ "kinds": {
+  "nc1": {
+   "still": "nc1.rough.x3.rest.rest.png",
+   "stillSha256": "704c6371e8b8d18d37fb4f42f784e16906e5712f6408bfb9e6c5bd52c693bd0d",
+   "head": "/tmp/earp/d3/nc1step.glb",
+   "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+   "hairPxRead": 133182,
+   "linesDown": 5769,
+   "linesPer100PxDown": 4.33,
+   "linesPer100PxAcross": 2.85,
+   "downOverAcross": 1.52,
+   "gapDown_middlePx": 9.0,
+   "gapDown_spreadOverMean": 2.025,
+   "gapsDown": 5268,
+   "shinePx": 6996,
+   "shinePxPer1000": 52.53,
+   "meanLuma": 31.13,
+   "hairPxOverLuma": {
+    "60": 29145,
+    "70": 15028,
+    "80": 6996
+   },
+   "largestLuma": 98.1,
+   "luma99th": 90.1,
+   "shinePxBoxInTheStill": [
+    832,
+    342,
+    1417,
+    1007
+   ],
+   "shinePxLines": 275,
+   "shinePxLumaLeastMost": [
+    80.0,
+    98.1
+   ],
+   "SL_overHis": 1.019,
+   "SL_met": true,
+   "SH_overHis": 2.128,
+   "SH_met": false
+  }
+ }
+}
