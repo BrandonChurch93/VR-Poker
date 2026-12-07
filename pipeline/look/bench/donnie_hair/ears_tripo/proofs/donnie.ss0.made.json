@@ -1,0 +1,353 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/flow_still_points_trial.py",
+ "head": "/tmp/earp/iv2/donnie-head.rough.landed2.glb",
+ "headSha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+ "points": [
+  4855,
+  4860,
+  4879
+ ],
+ "scale": 0.0,
+ "trial": "/tmp/earp/d3/ss0.glb",
+ "trialSha256": "95428b6121e4bd0e9d8217a03c89863fa6463969f96487a19168a270ebe1fbe1",
+ "rowsHoldingANamedPoint": 14,
+ "ofThemNotAllHair": 0,
+ "rows": {
+  "11206": {
+   "points": [
+    4840,
+    4847,
+    4879
+   ],
+   "allHair": true,
+   "areaMm2": 92.38,
+   "normalsOffTheFaceDeg": [
+    20.5,
+    29.6,
+    19.2
+   ],
+   "rateBefore": [
+    0.624,
+    0.585,
+    0.434
+   ],
+   "rateAfter": [
+    0.624,
+    0.585,
+    0.0
+   ]
+  },
+  "11222": {
+   "points": [
+    4894,
+    4852,
+    4855
+   ],
+   "allHair": true,
+   "areaMm2": 161.82,
+   "normalsOffTheFaceDeg": [
+    48.3,
+    70.7,
+    39.8
+   ],
+   "rateBefore": [
+    0.294,
+    0.224,
+    0.327
+   ],
+   "rateAfter": [
+    0.294,
+    0.224,
+    0.0
+   ]
+  },
+  "11224": {
+   "points": [
+    4907,
+    4855,
+    4753
+   ],
+   "allHair": true,
+   "areaMm2": 415.35,
+   "normalsOffTheFaceDeg": [
+    22.3,
+    48.4,
+    28.5
+   ],
+   "rateBefore": [
+    0.682,
+    0.28,
+    0.664
+   ],
+   "rateAfter": [
+    0.682,
+    0.0,
+    0.664
+   ]
+  },
+  "11479": {
+   "points": [
+    4847,
+    4900,
+    4879
+   ],
+   "allHair": true,
+   "areaMm2": 150.64,
+   "normalsOffTheFaceDeg": [
+    15.7,
+    16.5,
+    23.4
+   ],
+   "rateBefore": [
+    0.645,
+    0.525,
+    0.42
+   ],
+   "rateAfter": [
+    0.645,
+    0.525,
+    0.0
+   ]
+  },
+  "11483": {
+   "points": [
+    4753,
+    4855,
+    4852
+   ],
+   "allHair": true,
+   "areaMm2": 76.63,
+   "normalsOffTheFaceDeg": [
+    27.5,
+    42.0,
+    18.0
+   ],
+   "rateBefore": [
+    0.679,
+    0.306,
+    0.48
+   ],
+   "rateAfter": [
+    0.679,
+    0.0,
+    0.48
+   ]
+  },
+  "11541": {
+   "points": [
+    4855,
+    4860,
+    4879
+   ],
+   "allHair": true,
+   "areaMm2": 124.42,
+   "normalsOffTheFaceDeg": [
+    19.7,
+    23.1,
+    27.3
+   ],
+   "rateBefore": [
+    0.38,
+    0.495,
+    0.405
+   ],
+   "rateAfter": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "11542": {
+   "points": [
+    4904,
+    4860,
+    4855
+   ],
+   "allHair": true,
+   "areaMm2": 57.84,
+   "normalsOffTheFaceDeg": [
+    21.6,
+    88.6,
+    88.2
+   ],
+   "rateBefore": [
+    0.775,
+    0.099,
+    0.018
+   ],
+   "rateAfter": [
+    0.775,
+    0.0,
+    0.0
+   ]
+  },
+  "11550": {
+   "points": [
+    4855,
+    4879,
+    4894
+   ],
+   "allHair": true,
+   "areaMm2": 163.12,
+   "normalsOffTheFaceDeg": [
+    47.4,
+    54.4,
+    55.8
+   ],
+   "rateBefore": [
+    0.278,
+    0.285,
+    0.236
+   ],
+   "rateAfter": [
+    0.0,
+    0.0,
+    0.236
+   ]
+  },
+  "11558": {
+   "points": [
+    4850,
+    4860,
+    4904
+   ],
+   "allHair": true,
+   "areaMm2": 143.9,
+   "normalsOffTheFaceDeg": [
+    12.2,
+    36.3,
+    34.1
+   ],
+   "rateBefore": [
+    0.693,
+    0.434,
+    0.703
+   ],
+   "rateAfter": [
+    0.693,
+    0.0,
+    0.703
+   ]
+  },
+  "11563": {
+   "points": [
+    4840,
+    4879,
+    4860
+   ],
+   "allHair": true,
+   "areaMm2": 76.03,
+   "normalsOffTheFaceDeg": [
+    43.7,
+    42.4,
+    35.0
+   ],
+   "rateBefore": [
+    0.485,
+    0.358,
+    0.448
+   ],
+   "rateAfter": [
+    0.485,
+    0.0,
+    0.0
+   ]
+  },
+  "11569": {
+   "points": [
+    4855,
+    4907,
+    4904
+   ],
+   "allHair": true,
+   "areaMm2": 99.4,
+   "normalsOffTheFaceDeg": [
+    57.2,
+    26.8,
+    15.8
+   ],
+   "rateBefore": [
+    0.223,
+    0.644,
+    0.804
+   ],
+   "rateAfter": [
+    0.0,
+    0.644,
+    0.804
+   ]
+  },
+  "11578": {
+   "points": [
+    4840,
+    4860,
+    4850
+   ],
+   "allHair": true,
+   "areaMm2": 133.06,
+   "normalsOffTheFaceDeg": [
+    34.7,
+    42.7,
+    4.9
+   ],
+   "rateBefore": [
+    0.548,
+    0.406,
+    0.703
+   ],
+   "rateAfter": [
+    0.548,
+    0.0,
+    0.703
+   ]
+  },
+  "11616": {
+   "points": [
+    4889,
+    4879,
+    4900
+   ],
+   "allHair": true,
+   "areaMm2": 149.86,
+   "normalsOffTheFaceDeg": [
+    10.0,
+    22.0,
+    18.9
+   ],
+   "rateBefore": [
+    0.527,
+    0.424,
+    0.521
+   ],
+   "rateAfter": [
+    0.527,
+    0.0,
+    0.521
+   ]
+  },
+  "11617": {
+   "points": [
+    4879,
+    4889,
+    4894
+   ],
+   "allHair": true,
+   "areaMm2": 193.69,
+   "normalsOffTheFaceDeg": [
+    24.7,
+    7.9,
+    25.0
+   ],
+   "rateBefore": [
+    0.415,
+    0.531,
+    0.371
+   ],
+   "rateAfter": [
+    0.0,
+    0.531,
+    0.371
+   ]
+  }
+ }
+}

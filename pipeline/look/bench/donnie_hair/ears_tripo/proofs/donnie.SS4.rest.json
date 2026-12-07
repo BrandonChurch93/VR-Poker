@@ -1,0 +1,114 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/rim_breaks_row.py",
+ "box_x0_y0_x1_y1": [
+  1276,
+  555,
+  1316,
+  559
+ ],
+ "litOverLum": 50,
+ "darkUnderLum": 15,
+ "stills": {
+  "his": {
+   "still": "his.rough.x3.rest.rest.png",
+   "stillSha256": "f5bdec70c808cbce1b6fbf0685adce3eb24052b65d70df8af67b2ffae72e0dce",
+   "theLinesY": 558,
+   "above": {
+    "litPx": 21,
+    "firstLit": 1280,
+    "lastLit": 1300,
+    "runs": 1,
+    "darkPxBetween": 0,
+    "pxBetweenNotLit": 0
+   },
+   "theLine": {
+    "litPx": 35,
+    "firstLit": 1277,
+    "lastLit": 1311,
+    "runs": 1,
+    "darkPxBetween": 0,
+    "pxBetweenNotLit": 0
+   },
+   "overTheThree": {
+    "litPx": 56,
+    "runs": 2,
+    "darkPxBetween": 0
+   }
+  },
+  "landed": {
+   "still": "landed.rough.x3.rest.rest.png",
+   "stillSha256": "8ebc0c7aa5ec54792a9a5903eb2a56919176077a360334067eafdf380d2b7544",
+   "theLinesY": 558,
+   "above": {
+    "litPx": 1,
+    "firstLit": 1285,
+    "lastLit": 1285,
+    "runs": 1,
+    "darkPxBetween": 0,
+    "pxBetweenNotLit": 0
+   },
+   "theLine": {
+    "litPx": 14,
+    "firstLit": 1280,
+    "lastLit": 1309,
+    "runs": 4,
+    "darkPxBetween": 14,
+    "pxBetweenNotLit": 16
+   },
+   "overTheThree": {
+    "litPx": 15,
+    "runs": 5,
+    "darkPxBetween": 14
+   }
+  },
+  "ss10": {
+   "still": "ss10.rough.x3.rest.rest.png",
+   "stillSha256": "7ee2584af632bb360109c32d54f4d199c0147a0c2838615ab11ffc2f856edd2c",
+   "theLinesY": 558,
+   "above": {
+    "litPx": 2,
+    "firstLit": 1300,
+    "lastLit": 1301,
+    "runs": 1,
+    "darkPxBetween": 0,
+    "pxBetweenNotLit": 0
+   },
+   "theLine": {
+    "litPx": 14,
+    "firstLit": 1280,
+    "lastLit": 1312,
+    "runs": 6,
+    "darkPxBetween": 15,
+    "pxBetweenNotLit": 19
+   },
+   "overTheThree": {
+    "litPx": 16,
+    "runs": 7,
+    "darkPxBetween": 15
+   }
+  },
+  "ss0": {
+   "still": "ss0.rough.x3.rest.rest.png",
+   "stillSha256": "8e0d2c8b75d7d15b4a6b2ac4f84c3caf59296bc82142dcdb2e3f7fc76097f95b",
+   "theLinesY": 558,
+   "above": {
+    "litPx": 0,
+    "runs": 0,
+    "darkPxBetween": 0
+   },
+   "theLine": {
+    "litPx": 11,
+    "firstLit": 1280,
+    "lastLit": 1312,
+    "runs": 4,
+    "darkPxBetween": 20,
+    "pxBetweenNotLit": 22
+   },
+   "overTheThree": {
+    "litPx": 11,
+    "runs": 4,
+    "darkPxBetween": 20
+   }
+  }
+ }
+}
