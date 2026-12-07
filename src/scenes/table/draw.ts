@@ -10,7 +10,7 @@ import { CRATE, LINE, REACH_LINE, ROOM, SEATS, SEAT_HEIGHT_M, SEAT_NAMES, SIDE_T
 import { KINDS, hasKind, kindOf, qTurn } from "./kinds";
 import { fanCardPose, fanUpOf, fanWayPose, fanWayShare, rideWayPose, rowCardPose, salFanHoldAt, salFanUp, showTurnOf, spotOf, wayFromOf, wayShareOf } from "./cards";
 import { drawnOnMove } from "./onmove";
-import { holdsLiquid, liquidOf, salHoldsGlassAt, salSipGlassPose, salSipGlassRow, tiltOf } from "./glass";
+import { drawsLiquid, liquidOf, salHoldsGlassAt, salSipGlassPose, salSipGlassRow, tiltOf } from "./glass";
 import { setDrawer } from "./index";
 import { builtState } from "../sal/built";
 import { heldBy, mayCarryGlass, sipHomeTicks, type GlassRow, type HeldBody, type HeldNow } from "../men/holds";
@@ -2020,7 +2020,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
           }
         }
       }
-      if (!holdsLiquid(t)) continue;
+      if (!drawsLiquid(t)) continue;
       const kind = kindOf(t.kind);
       // With the models: the whiskey is fitted to its vessel (WHISKEY_FIT). Without them the plain column of before.
       const fit = glb ? whiskeyFitOf(t.kind) : null;

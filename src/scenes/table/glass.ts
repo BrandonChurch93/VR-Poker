@@ -20,7 +20,7 @@ export const holdsLiquid = (t: Thing): boolean => Boolean(t && hasKind(t.kind) &
  * column is the whiskey's own colour and width, fitted to the glass and the whiskey bottle, and a beer bottle
  * is brown glass. Its beer is counted, poured and spilt all the same (the lead's B2817 (5)).
  */
-export const drawsLiquid = (t: Thing): boolean => holdsLiquid(t);
+export const drawsLiquid = (t: Thing): boolean => holdsLiquid(t) && t.kind !== "beer_bottle";
 /** How far the glass leans from upright, radians. */
 export const tiltOf = (t: Thing): number => {
   const q = qUnit(t.q);
