@@ -13,7 +13,11 @@
 //   EATEN: a peanut in the player's hand that comes within `mouthM` of his mouth is away; it is counted
 //     (`world.things.made["peanut.eaten"]`) and the thing keeps the tick (`data.eaten`).
 //   NO MORE THAN `most` lie about: one more made, and the oldest lying free is away.
-import type { Thing, ThingsSlice, Vec3, World } from "../../core/world";
+import { HAND_SIDES, type HandState, type Thing, type ThingsSlice, type Vec3, type World } from "../../core/world";
+import { handsTuning } from "../../hands/tuning";
+import { qTurn } from "./kinds";
+import { gripPointOf } from "./queries";
+import { clampInRoom, halfOf, makeThing, radiusOf, tipped, wake } from "./things";
 
 /** The numbers. Lengths in metres. */
 export const PEANUT = {
@@ -43,7 +47,81 @@ export const mouthOf = (world: Readonly<World>): Vec3 => {
 /** The peanuts that are not away, oldest first. */
 export const peanutsOf = (things: Readonly<ThingsSlice>): Thing[] => things.list.filter((t) => t && t.kind === "peanut" && t.where !== "away");
 
+/** The hand is closed: a pinch or a fist, by the hands' own numbers (src/hands/system.ts, isClosed). */
+const closed = (h: Readonly<HandState>): boolean => h.pinch >= handsTuning.grabPinch || (h.curl[2] + h.curl[3] + h.curl[4]) / 3 >= handsTuning.grabFist;
+
+/** Stands free on its foot where a thing can come down into it: on a ground, in no hand, on no way, not over. */
+const standsOpen = (g: Thing): boolean => g.where === "table" && g.heldBy === null && !g.data.path && typeof g.data.takeSince !== "number" && !tipped(g) && qTurn(g.q, [0, 1, 0])[1] >= 0.99;
+
+/** The bowl whose opening the point is in, or null. */
+const bowlAt = (things: ThingsSlice, at: Vec3): Thing | null => {
+  for (const b of things.list) {
+    if (!b || b.kind !== "peanut_bowl" || !standsOpen(b)) continue;
+    const half = halfOf(b);
+    if (Math.hypot(at[0] - b.p[0], at[2] - b.p[2]) <= PEANUT.inBowlM && at[1] >= b.p[1] - half && at[1] <= b.p[1] + half + PEANUT.overBowlM) return b;
+  }
+  return null;
+};
+
+const sendAway = (t: Thing): void => {
+  t.heldBy = null;
+  t.where = "away";
+  t.v = [0, 0, 0];
+  t.w = [0, 0, 0];
+  t.asleep = true;
+};
+
+/** Whether the hand was closed on the tick before is kept in the world, beside the counts (`made`): 1 closed, 0 open. */
+const closedKey = (side: string): string => `peanut.closed.${side}`;
+
 /** One tick of the peanuts, after the hands and the free things of the tick. */
-export const stepPeanuts = (_world: World, _tick: number): void => {
-  // rows first: nothing yet
+export const stepPeanuts = (world: World, tick: number): void => {
+  const things = world.things;
+  // MADE: an empty hand that closes in a bowl.
+  for (const side of HAND_SIDES) {
+    const hand = world.hands[side];
+    const now = closed(hand);
+    const was = things.made[closedKey(side)] === 1;
+    things.made[closedKey(side)] = now ? 1 : 0;
+    if (!now || was || hand.holds !== null) continue;
+    const at = gripPointOf(hand.wrist);
+    if (!at.every(Number.isFinite)) continue;
+    const bowl = bowlAt(things, at);
+    if (!bowl) continue;
+    // No more than `most` lie about: the oldest that is in no hand goes.
+    const about = peanutsOf(things);
+    for (let n = 0; about.length - n >= PEANUT.most; n++) {
+      const oldest = about.find((t) => t.heldBy === null && t.where !== "away");
+      if (!oldest) break;
+      sendAway(oldest);
+    }
+    const t = makeThing(things, "peanut", at, { owner: "You", where: "air", data: { from: bowl.id, madeAt: tick } });
+    wake(t);
+  }
+  let mouth: Vec3 | null = null;
+  for (const t of things.list) {
+    if (!t || t.kind !== "peanut" || t.where === "away") continue;
+    // EATEN: in the player's hand, at his mouth.
+    if (t.heldBy !== null) {
+      mouth ??= mouthOf(world);
+      if (mouth.every(Number.isFinite) && Math.hypot(t.p[0] - mouth[0], t.p[1] - mouth[1], t.p[2] - mouth[2]) <= PEANUT.mouthM) {
+        sendAway(t);
+        t.data.eaten = tick;
+        things.made["peanut.eaten"] = (things.made["peanut.eaten"] ?? 0) + 1;
+      }
+      continue;
+    }
+    // IN A GLASS: free, not going up, at the mouth of a glass that stands open.
+    if (t.data.path || t.v[1] > 0.01) continue;
+    for (const g of things.list) {
+      if (!g || g.kind !== "glass" || !standsOpen(g)) continue;
+      const rim = g.p[1] + halfOf(g);
+      if (Math.hypot(t.p[0] - g.p[0], t.p[2] - g.p[2]) > Math.min(PEANUT.inGlassM, radiusOf(g)) || t.p[1] < rim - 0.01 || t.p[1] - halfOf(t) > rim + PEANUT.overGlassM) continue;
+      things.happened.push({ what: "landed", id: t.id, at: clampInRoom([t.p[0], rim, t.p[2]]), speed: Math.hypot(t.v[0], t.v[1], t.v[2]), on: g.id });
+      g.data.peanuts = (typeof g.data.peanuts === "number" ? g.data.peanuts : 0) + 1;
+      sendAway(t);
+      t.data.inGlass = g.id;
+      break;
+    }
+  }
 };

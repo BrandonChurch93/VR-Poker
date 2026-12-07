@@ -28,6 +28,7 @@ import { warmFreePlace } from "./warm";
 import { stepLiquids } from "./glass";
 import { stepBought } from "./bought";
 import { stepTakenOff } from "./takeoff";
+import { stepPeanuts } from "./peanut";
 import { forgetSteps, stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
 
 export * from "./layout";
@@ -364,6 +365,8 @@ export const system: System = {
     stepFreeThings(things, clock, safeTick);
     // What the player let go and has come to lie where it may not stay goes on to its home (letgo.ts; B1295, 3).
     stepLetGoRest(things, homeOf);
+    // Peanuts: one made when an empty hand closes in a bowl; eaten at the mouth; in a glass (peanut.ts; B2817, 3).
+    stepPeanuts(world, safeTick);
 
     // 5. Liquids and strays.
     stepLiquids(things);

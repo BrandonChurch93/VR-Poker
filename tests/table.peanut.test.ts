@@ -102,7 +102,8 @@ describe("a peanut is a thing (B2817, 3)", () => {
     const p = first[0]!;
     expect(p.kind).toBe("peanut");
     expect(p.data.from, "the bowl it came from").toBe(bowl.id);
-    expect(far(p.p, at), "the peanut from the hand's grip point, metres").toBeLessThan(0.005);
+    const fromGrip = far(p.p, at);
+    expect(fromGrip, "the peanut from the hand's grip point, metres").toBeLessThan(0.005);
     n.step(20);
     expect(n.world.things.made.peanut, "peanuts made while the hand stays closed").toBe(1);
     open(n);
@@ -134,7 +135,7 @@ describe("a peanut is a thing (B2817, 3)", () => {
     close(n, "left");
     n.step(3);
     expect(n.world.things.made.peanut, "peanuts made by a hand that holds the player's glass").toBe(3);
-    console.log(`MEASURED the bowl ${bowl.id} at (${bowl.p.map((v) => v.toFixed(3)).join(", ")}), ${String(bowl.data.on)}: 3 peanuts made by 3 closings in it (two pinches, a fist), 0 by an open hand, a closed hand that stays, one carried in closed, one closed beside it and one that holds a glass; the first ${(far(p.p, at) * 1000).toFixed(1)} mm from the grip point on its tick.`);
+    console.log(`MEASURED the bowl ${bowl.id} at (${bowl.p.map((v) => v.toFixed(3)).join(", ")}), ${String(bowl.data.on)}: 3 peanuts made by 3 closings in it (two pinches, a fist), 0 by an open hand, a closed hand that stays, one carried in closed, one closed beside it and one that holds a glass; the first ${(fromGrip * 1000).toFixed(1)} mm from the grip point on its tick.`);
   });
 
   it("held and thrown: it goes where the hand goes; let go with the hand's motion it flies over 0.3 m, and a landed or hit row names it", () => {
