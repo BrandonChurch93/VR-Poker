@@ -33,7 +33,7 @@ export { sounding, isSounding, quiet, resound, useBook, forceOfSpeed, gainOfForc
 export { radioAt, radioRound } from "./radio";
 export { setPlaces, clearPlaces, placeOf } from "./places";
 export { bookFromManifest, lineSecondsFrom, lineTimingFrom, readManifest, type LineTiming, type Manifest, type WordTime, type WordlessStart } from "./manifest";
-export { createLoader, statsLine, MANIFEST_URL, type Loader, type SoundStart, type StartState } from "./loader";
+export { createLoader, isFirstNightLine, loadRank, statsLine, MANIFEST_URL, type Loader, type SoundStart, type StartState } from "./loader";
 export { createPlayer, bandOf, busOf, checkBands, levelClassOf, liveLevelOf, type Player } from "./player";
 export { SoundListError, gainDbOf, classOf, isBedRow, bedIdsFrom, fallsWithDistance, turnedDownUnderVoice, targetLufsOf, plainDbOf, type LevelAnswer, type LevelClass, type LevelPiece, type MixLevels } from "./levels";
 export { createSoundSystem, lineKey, RADIO_KEY, STATIC_KEY } from "./system";
@@ -76,6 +76,8 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
   let sat = false;
   let list: Manifest | null = null;
   let listing: Promise<Manifest | null> | null = null;
+  let extraLineReady: ((lineId: string) => boolean) | null = null;
+  const lineReady = (lineId: string): boolean => (loader?.lineReady(lineId) ?? true) && (extraLineReady ? extraLineReady(lineId) : true);
 
   /**
    * For a capture: reads the list of sounds and nothing else, so that a line lasts in a capture what
@@ -105,7 +107,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
    */
   const mustFail = (s: SoundStart | null = start): boolean => !s || s.state === "cannot-decode" || (s.state === "nothing-shipped" && shipped);
 
-  const prepare = (): Promise<SoundStart> => {
+  const prepare = (prepareOptions?: { deferLoad?: boolean }): Promise<SoundStart> => {
     if (preparing) return preparing;
     preparing = (async () => {
       try {
@@ -149,7 +151,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
         }
         // Made at load, and silent: its master level is 0 and the context is not resumed before the press.
         player = createPlayer({ audio: context, loader, config: c, clock });
-        loader.begin();
+        if (!prepareOptions?.deferLoad) loader.begin();
       }
       return start;
     })();
@@ -201,8 +203,13 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     sitDown(): boolean {
       if (mustFail(start)) return false;
       sat = true;
+      loader?.begin();
       if (player) void player.resume();
       return true;
+    },
+    /** Starts fetching queued voice/sfx clips when `prepare({ deferLoad: true })` deferred them until after frame 0. */
+    beginLoading(): void {
+      loader?.begin();
     },
     /** The night ended or the player left: silent again. */
     standUp() {
@@ -213,8 +220,12 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
     buttonReady: (): Promise<void> => prepare().then(() => loader?.buttonReady),
     /** True only when the line's sound is decoded and can start on this tick. */
     isLineLoaded: (lineId: string): boolean => loader?.isLineLoaded(lineId) ?? false,
-    /** May the talk engine call this line now. False only while its voice file is still on the way. */
-    lineReady: (lineId: string): boolean => loader?.lineReady(lineId) ?? true,
+    /** Read by talk at line start (B2264): true only when the row's voice file and any registered extra gate (e.g. face file) are both in. */
+    lineReady,
+    /** Registers an extra readiness gate (e.g. face file ready) combined into `lineReady`, read by talk at line start (B2264). */
+    setExtraLineReady: (fn: ((lineId: string) => boolean) | null): void => {
+      extraLineReady = fn;
+    },
     /** The measured length of a line's voice file, from the list; undefined: the line plays silent, timed by its words. */
     lineSeconds: (lineId: string): number | undefined => (loader ? loader.lineSeconds(lineId) : list ? lineSecondsFrom(list)(lineId) : undefined),
     /** A line's word times and checked start and end as the list carries them; undefined when it carries none, or before the list is read. */

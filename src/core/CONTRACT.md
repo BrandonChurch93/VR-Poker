@@ -101,6 +101,7 @@ Things the player does that are not a move of the hand (a drink, the lighter, a 
 | `loop` | loops until a `stop` with its `key` |
 | `key` | names one playing sound for a later `stop` or `set`; null for a one-shot |
 | `offsetTicks`, `fadeTicks` | where in the file it starts; the fade in or out |
+| `silent` | optional boolean (`true` only): absent unless the line started with its voice or face file not yet loaded (section O) |
 
 Add a row only with `addSound(world, { id, ... })`; left-out fields get the plain values (play, sound, no place, gain 1, take 0, rate 1). A line that is cut off is a `stop` row with the line's `key` (`line:<speaker>`). Sound never changes a pixel or a decision: no system reads the log to decide anything.
 
@@ -247,3 +248,14 @@ With the key true:
   3. `drawn`: `drawnSeconds(unit, action, variant)`, as before.
   The scene's table has neither `drawPieces` nor `drawnByPlace` today, so nothing moves. `useRowTable` is for a test or a trial alone. The test: `tests/men.rowseconds.test.ts`.
 - The test: `tests/men.rowswhole.test.ts`. Key false: the three standing nights, to the tick and the chained sha256. Key true: every ordered row whole, no order dropped, the player's step never held, no step held longer than the row it waited behind.
+
+## O. Deferred live-page loading and silent lines (Dec 7, 2026; the lead's rulings B2250, B2264, B2309, B2345 (2))
+
+Three optional fields on `src/core/world.ts` keep deferred live-page loading (sound and face files loaded after frame 0) from cutting into a line mid-way or letting "Sit down" press before the button's share is ready. All three are optional and absent unless used; none appears in a capture or in a normal loaded line.
+
+| Field | Type / where | Who writes it | Who reads it | Meaning |
+| --- | --- | --- | --- | --- |
+| `notLoaded` | `SpokenLine.notLoaded?: true` on `world.talk.started` (`src/core/world.ts`) | `src/talk/system.ts` (copied from `said.notLoaded` when `lineReady(lineId)` was false at the line's start; never written in capture) | `src/sound/system.ts` (only to set `silent: true` on the matching `SoundEvent`) | Marks a spoken line that started before its voice or face file was in, so it stays silent for its whole silent length even if its files arrive mid-line. Absent when the line started loaded. |
+| `silent` | `SoundEvent.silent?: true` on `world.sound.events` (`src/core/world.ts`, carried by `addSound`) | `src/sound/system.ts` via `addSound(world, { ..., silent: true })` when the matching `world.talk.started` row has `notLoaded: true` | `src/sound/player.ts` (`sync()` skips the row and records it in `skip(row)` without re-reading `lineReady`) | Marks a play row that must stay silent and must not be picked up late if its audio file arrives during the line's silent length. Absent on normal play rows. |
+| `buttonReady` | `Page.buttonReady?: Promise<void>` (`src/core/world.ts`, page interface, not in `World`) | `src/main.ts` (live mode with shipped sound: waits for `sound.buttonReady()`, `facesButtonReady()`, and `waitForButtonLines(world, sound)` inside the button's decode bound) | `src/ui/page/page.ts` (`mountPage` disables "Sit down" with `aria-busy="true"` until `buttonReady` settles) | Gates the "Sit down" button until the button's share of sound and face files is in and opening lines have decoded (or reached the button's bound). Absent in capture and when sound is not shipped. |
+

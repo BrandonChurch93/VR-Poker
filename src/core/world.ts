@@ -496,6 +496,8 @@ export interface SpokenLine {
   /** Set when it was cut off, to the tick of the cut. */
   cutTick: number | null;
   momentId: string | null;
+  /** Set when the talk started this line silent because its voice or face file was not loaded at start; absent when loaded (B2264). */
+  notLoaded?: boolean;
 }
 /** world.talk, owned by src/talk. */
 export interface TalkSlice {
@@ -541,6 +543,8 @@ export interface SoundEvent {
   /** Ticks into the file to start from (the radio's place); ticks to fade in or out over. */
   offsetTicks: number;
   fadeTicks: number;
+  /** True when the talk started this line silent (notLoaded at start): player passes it over via skip(row) without re-asking (B2264). */
+  silent?: boolean;
 }
 /** world.sound, owned by src/sound. */
 export interface SoundSlice {
@@ -1024,6 +1028,7 @@ export const addSound = (
     key: row.key ?? null,
     offsetTicks: row.offsetTicks ?? 0,
     fadeTicks: row.fadeTicks ?? 0,
+    ...(row.silent ? { silent: true } : {}),
   };
   world.sound.events.push(event);
   return event;
@@ -1035,6 +1040,8 @@ export interface Page {
   readonly mode: Mode;
   /** Resolves when everything the first frame needs is loaded. */
   readonly ready: Promise<unknown>;
+  /** Resolves when the button's share of both sound and face files is in (B2250 (3)). */
+  readonly buttonReady?: Promise<unknown>;
   /** True when this browser can start a headset session. */
   canHeadset(): Promise<boolean>;
   /**

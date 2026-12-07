@@ -69,7 +69,9 @@ export interface TalkJoinOptions {
   /** The measured length of a line's voice file in seconds, or undefined for a line with none (the sound's `lineSeconds`). */
   lineSeconds?: (lineId: string) => number | undefined;
   /**
-   * May this line be called now (the sound's `lineReady`: false only while its voice file is on the way)?
+   * May this line be called now (false while either its voice file or its face file is still on the way)?
+   * Read once at the row's start; when false, the talk stamps `notLoaded: true` on `world.talk.started` so
+   * `src/sound/system.ts` marks the play row `silent: true` and the player never re-reads the flag on a later tick (B2264).
    * Never asked in a capture, whatever is given here: a take never depends on loading.
    */
   lineReady?: (lineId: string) => boolean;
@@ -249,7 +251,7 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
               }
             }
           }
-          const line: SpokenLine = { lineId: playId, speaker: said.speaker as ManName, what: said.what, startTick: said.tick, endTick, cutTick: null, momentId: said.moment || null };
+          const line: SpokenLine = { lineId: playId, speaker: said.speaker as ManName, what: said.what, startTick: said.tick, endTick, cutTick: null, momentId: said.moment || null, ...(said.notLoaded ? { notLoaded: true } : {}) };
           t.coming.push(line);
         }
         // Lines whose tick has come start; lines that are over or cut are no longer being said.
