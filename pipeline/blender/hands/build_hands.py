@@ -321,6 +321,14 @@ def height_to_normal_png(height, strength, out_path):
 BROAD_FLOATS = 0.16
 BROAD_FLOATS_LESS = 0.03
 BROAD_THREAD = 0.035
+# The pale thread across one rib of the twill, by level: where in the rib's phase it starts, how much of the phase its
+# edge takes to come up, and how far it goes toward the weft's colour. The film's page draws each pixel from 16
+# samples, which average a thread about 4 px across: from the seat with the lens at 0 the film sheet read 0.311
+# (left sleeve) and 0.252 (right) where the approved pictures read 0.330 to 0.378 and the rough sheet, one sample,
+# 0.39 to 0.41. So the film's thread is narrower, harder at its edge and paler: the sheet's own fine weave goes from
+# 0.346 to 0.377 (the bar is 0.33 to 0.38), its mean light stays within 0.6 of where it stood, and the harder edge
+# makes the PNG 57 kB smaller. The rough sheet keeps the numbers it had.
+PALE_THREAD = {"film": (0.64, 0.10, 0.80), "rough": (0.56, 0.14, 0.66)}
 
 
 def generate_textures(level):
@@ -469,8 +477,9 @@ def generate_textures(level):
     # (BROAD_FLOATS_LESS keeps the sheet's mean where it stood: the three steps do not take the patches evenly)
     fleck = 0.20 + 0.80 * np.round(np.clip((fleck_n + BROAD_FLOATS * broad - BROAD_FLOATS_LESS - 0.20) / 0.50, 0.0, 1.0) * 2.0) / 2.0
     rib_wider = np.round(BROAD_THREAD * broad * 256.0) / 256.0
-    rib_colour = np.clip((phase - 0.56 + rib_wider) / 0.14, 0.0, 1.0) * np.clip((0.98 - phase) / 0.10, 0.0, 1.0)
-    weft_mix = np.clip(0.02 + 0.66 * rib_colour * fleck + 0.07 * wear, 0.0, 0.90)[..., None]
+    thread_from, thread_edge, thread_pale = PALE_THREAD["film" if level == "film" else "rough"]
+    rib_colour = np.clip((phase - thread_from + rib_wider) / thread_edge, 0.0, 1.0) * np.clip((0.98 - phase) / 0.10, 0.0, 1.0)
+    weft_mix = np.clip(0.02 + thread_pale * rib_colour * fleck + 0.07 * wear, 0.0, 0.90)[..., None]
     denim_lin = denim_warp[None, None, :] * (1.0 - weft_mix) + denim_weft[None, None, :] * weft_mix
 
     # Natural indigo fading along sleeve creases & cuff fold ridges
