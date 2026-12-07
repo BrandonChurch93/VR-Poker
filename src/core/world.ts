@@ -307,8 +307,9 @@ export interface ManState {
    * `before`. It holds a start for as long as the start over it began before its own mix was whole: the list
    * goes down from the newest until a start that had run 9 puppet steps or more (the stand-in's longest
    * eased move at a cut, `CUT_MOVE_MOST_SECONDS`) when the next one began (the newest: by `actionSince`),
-   * which is kept, and there the chain ends; 16 starts at the most, and the rule throws rather than drop a
-   * 17th (`beforesAfterStart` of src/scenes/sal/puppet/system.ts; till Dec 7, 2026: every start under 9
+   * which is kept, and there the chain ends; 16 starts at the most: the rule keeps the newest 16 starts,
+   * lets the oldest go, and no step throws (`beforesAfterStart` of src/scenes/sal/puppet/system.ts, the
+   * lead's B2622 (1); till Dec 7, 2026: every start under 9
    * puppet steps before `actionSince` and the one before those, always the head of this list). For a drawer that eases out of a row: when an action starts inside the ease of the start before,
    * it finds from this list the rows he was still easing out of, and keeps no history of its own (asked by
    * the scene's third owner, Dec 2, 2026, 2:45 PM MT). Written with `before`, on the same starts; empty
