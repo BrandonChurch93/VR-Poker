@@ -254,5 +254,23 @@
       ]
     ]
   },
-  "leaveOutNote": "B1960 (3). Rough triangles of the piece that stand on edge (88.5 to 90.0 degrees) to the four eyes of the seat in the smile, the laugh or the widest speech and were drawn as lone px in front of what closes them: two of the tongue's lower right flank (rows 11482, 11483 of the file before, _PART 3) and three of the lower gum (_PART 4: row 11380, and rows 11434, 11429 of its inner side wall on his left). Seven points 0.5 mm deeper moved the px and took none away (trial A). Left out: painted count outside the cigar's box 0 in 16 stills (three px of one painted draw of the smile read the plain value in a second draw of the same file: the still's own flip), green probe 0 px in 8 of 8, and against the file with the rows in, 0 px over 12 levels in 20 plain stills but the nostril's px and one flipping px."
+  "leaveOutNote": "B1960 (3). Rough triangles of the piece that stand on edge (88.5 to 90.0 degrees) to the four eyes of the seat in the smile, the laugh or the widest speech and were drawn as lone px in front of what closes them: two of the tongue's lower right flank (rows 11482, 11483 of the file before, _PART 3) and three of the lower gum (_PART 4: row 11380, and rows 11434, 11429 of its inner side wall on his left). Seven points 0.5 mm deeper moved the px and took none away (trial A). Left out: painted count outside the cigar's box 0 in 16 stills (three px of one painted draw of the smile read the plain value in a second draw of the same file: the still's own flip), green probe 0 px in 8 of 8, and against the file with the rows in, 0 px over 12 levels in 20 plain stills but the nostril's px and one flipping px.",
+  "tongueStepIn": {
+    "mouthSmileLeft": [
+      0,
+      -6.41,
+      -5.128
+    ],
+    "mouthSmileRight": [
+      0,
+      -6.41,
+      -5.128
+    ]
+  },
+  "tongueShade": {
+    "from": 0,
+    "to": -20,
+    "gain": 0.06
+  },
+  "tongueNote": "B2139 (1), trial T3 carried after both blind readers named it nearest the copy of F1 in all seven rows. tongueStepIn: in each of the two smile shapes at weight 1 the tongue alone goes 6.41 mm down and 5.128 mm back (head's frame); both at 1 in the laugh, so 12.82 mm down and 10.256 mm back there, and nothing in a face with no smile. tongueShade: the tongue's stored colours are darkened with depth, times 1 at z 0 to times 0.06 at z -20 and behind, z in the piece's own millimetres (the tip stands at -10, the root at -62.6), so the tip keeps 0.53 of its colour and all behind -20 keeps 0.06. MEASURED on trial copies of the pair 9b9243fd7 (film blob c3ea75cb), fit P9 with the two keys, stills of the game over merge 31, laugh, tongue's px over the opening's px (teeth, tongue, gums, hollow; part masks): film front 13.3 degrees 6.4 percent, seat 26.3 degrees 11.0 percent, tongue's mean lum 28.6 and 27.3; as it stood 28.0 and 33.5 percent at lum 104. Widest speech, film: 13.3 and 17.6 percent. Not measured on a later pair."
 }
