@@ -2,7 +2,10 @@
 // file laid in over the page's own, for his reader pipeline/look/read_eye_ring.py (ff7d6d88a). Reads only; adds nothing to the scene.
 //
 //   node ring_still.mjs --root CHECKOUT --tier rough|film [--head HEAD.glb] --out STILL.png [--port N]
-//                       [--place x,y,z] [--aim x,y,z] [--fov DEG] [--look x,y,z] [--px W,H]
+//                       [--place x,y,z] [--aim x,y,z] [--fov DEG] [--look x,y,z] [--px W,H] [--face NAME] [--shapes '{"jawOpen":0.5}']
+// --face NAME --shapes JSON (B2041 (2)): the page first draws its own still at that state; then the shapes named are set on every mesh of his
+// head that carries them, every other shape whose name does not begin with "eye" is set to 0, the eye shapes stay as the page had set them,
+// the influences are held against the page's own writing while the still is drawn again, and then put back. The record names the face.
 // Without the second line's flags the still is his closeup as written below, unchanged. With them the same state is drawn from another place
 // (the seat: --place 0,1.25,0.898 --aim 0.827,1.26,0 --fov 17 or 8.55 --px 1280,720) with Donnie's look held on --look (the player's eyes at
 // the seat) instead of on his camera. The record then says the place, aim, angle, look and size as given, and in every case the eye shapes the
@@ -26,6 +29,7 @@ const head = flag("head", "") ? path.resolve(flag("head", "")) : null; const VIT
 const v3 = (n, d) => { const t = flag(n, ""); return t ? t.split(",").map(Number) : d; };
 const PLACE = v3("place", [0, 1.32, 0.85]); const AIM = v3("aim", [0.999, 1.255, -0.205]); const FOV = Number(flag("fov", "6.0")); const LOOK = v3("look", [0, 1.32, 0.85]); const PX = v3("px", [640, 640]);
 const hisOwn = !["place", "aim", "fov", "look", "px"].some((n) => process.argv.includes("--" + n));
+const FACE = flag("face", ""); const SHAPES = FACE ? JSON.parse(flag("shapes", "{}")) : null;
 const sha = (f) => createHash("sha256").update(fs.readFileSync(f)).digest("hex");
 const git = (c) => execSync(`git ${c}`, { cwd: root }).toString().trim();
 const { chromium } = createRequire(path.join(root, "package.json"))("playwright");
@@ -48,13 +52,23 @@ try {
   await page.goto(`http://127.0.0.1:${VITE}/${url}`, { waitUntil: "domcontentloaded", timeout: 300000 });
   await page.waitForFunction(() => window.vrPoker && window.vrPoker.ready, null, { timeout: 600000 });
   await page.evaluate(() => window.vrPoker.ready);
-  const { data, eyeShapes, ballsTurnDeg, ballsPlaceM, lights, ballsInTheRoom } = await page.evaluate(({ PLACE, AIM, FOV, LOOK }) => {
+  const { shapesSetOnMeshes, data, eyeShapes, ballsTurnDeg, ballsPlaceM, lights, ballsInTheRoom } = await page.evaluate(({ PLACE, AIM, FOV, LOOK, SHAPES }) => {
     const api = window.vrPoker, w = api.state(); w.tick = 1260; w.talk.speaking.length = 0; const m = w.men.Donnie; m.lineId = m.lastLineId = null; m.lineSince = m.lineUntil = 0;
     m.action = "idle"; m.actionSince = m.actionUntil = 0; m.temper = 0; m.tells = [];
     m.lookPoint = m.lookFromPoint = m.lookFromEyes = m.lookFromShoulders = m.lookFromStand = LOOK; m.lookSince = 1080;
-    api.setCamera(PLACE, AIM, FOV); const data = api.still("eyes"); const eyeShapes = {};
+    api.setCamera(PLACE, AIM, FOV); let data = api.still("eyes"); const eyeShapes = {};
     const mount = window.__WORLD_ROOT && window.__WORLD_ROOT.getObjectByName("donnie_head_mount");
     if (mount) mount.traverse((o) => { if (o.isMesh && o.morphTargetDictionary) for (const [k, i] of Object.entries(o.morphTargetDictionary)) if (k.startsWith("eye") && o.morphTargetInfluences[i]) eyeShapes[k] = +o.morphTargetInfluences[i].toFixed(4); });
+    let shapesSetOnMeshes = null;
+    if (SHAPES) {
+      if (!mount) throw new Error("no donnie_head_mount");
+      const meshes = []; mount.traverse((o) => { if (o.isMesh && o.morphTargetDictionary) meshes.push(o); }); shapesSetOnMeshes = {};
+      const kept = meshes.map((m) => m.morphTargetInfluences.slice());
+      for (const m of meshes) for (const [k, i] of Object.entries(m.morphTargetDictionary)) { if (k in SHAPES) { m.morphTargetInfluences[i] = SHAPES[k]; shapesSetOnMeshes[k] = (shapesSetOnMeshes[k] ?? 0) + 1; } else if (!k.startsWith("eye")) m.morphTargetInfluences[i] = 0; }
+      const real = meshes.map((m) => m.morphTargetInfluences);
+      meshes.forEach((m) => { m.morphTargetInfluences = new Proxy(m.morphTargetInfluences, { set: () => true }); });
+      try { data = api.still("eyes"); } finally { meshes.forEach((m, i) => { m.morphTargetInfluences = real[i]; for (let k = 0; k < kept[i].length; k++) m.morphTargetInfluences[k] = kept[i][k]; }); }
+    }
     const ballsTurnDeg = {}; const T = window.__THREE_REF;
     if (mount && T) for (const n of ["eyeball_L", "eyeball_R"]) { const b = mount.getObjectByName(n); if (b) { const e = new T.Euler().setFromQuaternion(b.quaternion, "YXZ"); ballsTurnDeg[n] = { downInTheNodesOwnAxes: +((e.x * 180) / Math.PI).toFixed(2), toHisLeft: +((e.y * 180) / Math.PI).toFixed(2) }; } }
     const lights = []; const root = window.__WORLD_ROOT;
@@ -62,13 +76,13 @@ try {
     const ballsPlaceM = {}; if (mount && T) for (const n of ["eyeball_L", "eyeball_R"]) { const b = mount.getObjectByName(n); if (b) ballsPlaceM[n] = b.getWorldPosition(new T.Vector3()).toArray().map((v) => +v.toFixed(5)); }
     // B1919 (2) (a): where each ball and what it hangs on stand in the room at the still (read only), for eye_aim.py
     const ballsInTheRoom = {}; if (mount && T) for (const n of ["eyeball_L", "eyeball_R"]) { const b = mount.getObjectByName(n); if (b) ballsInTheRoom[n] = { world: b.matrixWorld.elements.map((v) => +v.toFixed(7)), hangsOn: b.parent.name, hangsOnWorld: b.parent.matrixWorld.elements.map((v) => +v.toFixed(7)), turn: b.quaternion.toArray().map((v) => +v.toFixed(7)) }; }
-    return { data, eyeShapes: mount ? eyeShapes : null, ballsTurnDeg: mount ? ballsTurnDeg : null, ballsPlaceM: mount ? ballsPlaceM : null, lights: root ? lights : null, ballsInTheRoom: mount ? ballsInTheRoom : null };
-  }, { PLACE, AIM, FOV, LOOK });
+    return { shapesSetOnMeshes, data, eyeShapes: mount ? eyeShapes : null, ballsTurnDeg: mount ? ballsTurnDeg : null, ballsPlaceM: mount ? ballsPlaceM : null, lights: root ? lights : null, ballsInTheRoom: mount ? ballsInTheRoom : null };
+  }, { PLACE, AIM, FOV, LOOK, SHAPES });
   fs.writeFileSync(out, Buffer.from(data.split(",")[1], "base64"));
   const own = path.join(root, `public/assets/men/donnie-head.${tier}.glb`);
   fs.writeFileSync(out + ".record.json", JSON.stringify({ tool: "pipeline/heads/donnie/tripo/ring_still.mjs", checkout: { commit: git("rev-parse HEAD"), parents: git("rev-list --parents -n 1 HEAD").split(" ").slice(1), filesThatDifferFromTheCommit: git("status --porcelain").split("\n").filter(Boolean).length },
     page: url, tier, head: head ? { file: head, sha256: sha(head), timesAsked: served } : { file: own, sha256: sha(own), is: "the checkout's own" },
     lookJsonSha256: sha(path.join(root, "config/look.json")), camera: { placeM: PLACE, aimM: AIM, fovDeg: FOV }, px: PX, state: `tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [${LOOK}] since 1080; still of view eyes`,
-    angle: hisOwn ? "the upright angle 6.0 degrees from the light's builder's place (not the seat's 3x or 6x)" : `the number ${FOV} handed to the page's setCamera from the place given; seat_angle.py reads what upright angle the picture has`, eyeShapes: "the page's own at that state", eyeShapesThePageHadSetAtTheStill: eyeShapes, ballsTurnAtTheStillDeg: ballsTurnDeg, eyeballsMiddlesInTheRoomM: ballsPlaceM, lookHeldOnM: hisOwn ? undefined : LOOK, eyeballsInTheRoom: ballsInTheRoom ?? undefined, lights: lights ?? undefined, face: hisOwn ? undefined : { name: "rest, the look held on the place given", shapes: {} }, pageErrors: errors, pngSha256: sha(out) }, null, 1));
+    angle: hisOwn ? "the upright angle 6.0 degrees from the light's builder's place (not the seat's 3x or 6x)" : `the number ${FOV} handed to the page's setCamera from the place given; seat_angle.py reads what upright angle the picture has`, eyeShapes: "the page's own at that state", eyeShapesThePageHadSetAtTheStill: eyeShapes, ballsTurnAtTheStillDeg: ballsTurnDeg, eyeballsMiddlesInTheRoomM: ballsPlaceM, lookHeldOnM: hisOwn ? undefined : LOOK, eyeballsInTheRoom: ballsInTheRoom ?? undefined, lights: lights ?? undefined, face: hisOwn ? undefined : FACE ? { name: FACE, shapes: SHAPES, shapesSetOnHowManyMeshes: shapesSetOnMeshes, otherShapes: "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them" } : { name: "rest, the look held on the place given", shapes: {} }, pageErrors: errors, pngSha256: sha(out) }, null, 1));
   console.log(JSON.stringify({ out, errors: errors.length, served }));
 } finally { await browser.close(); stop(); }
