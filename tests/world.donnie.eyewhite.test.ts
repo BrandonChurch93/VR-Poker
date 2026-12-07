@@ -25,6 +25,14 @@ const BOXES_BY_DEG: Record<string, { L_white: Box; L_lid: Box; R_white: Box; R_l
   },
 };
 
+// B2262 (4) close-view (13.3 deg, 640x360) upper-lid band vs mid-sclera boxes on both eyes:
+const SHADE_BOXES_13_3: Record<"L_upper" | "L_mid" | "R_upper" | "R_mid", Box> = {
+  L_upper: [249, 137, 256, 139],
+  L_mid: [249, 140, 256, 143],
+  R_upper: [363, 135, 371, 137],
+  R_mid: [363, 139, 371, 142],
+};
+
 const PEAK_SOUND = { seconds: 4.0, bursts: [[0.1, 3.5]], level30: Array(120).fill(-10) };
 
 interface BoxStat {
@@ -53,7 +61,8 @@ describe("B2252 (1) Donnie eye whites lum >= lower lid skin (13.3 & 26.3 deg, bo
           await page.waitForFunction(() => "vrPoker" in window, null, { timeout: 60_000 });
 
           for (const deg of [13.3, 26.3] as const) {
-            const boxes = BOXES_BY_DEG[String(deg)]!;
+            const boxes: Record<string, Box> =
+              deg === 13.3 ? { ...BOXES_BY_DEG[String(deg)]!, ...SHADE_BOXES_13_3 } : { ...BOXES_BY_DEG[String(deg)]! };
             const stats = await page.evaluate(
               async ({ fovDeg, b }: { fovDeg: number; b: Record<string, Box> }) => {
                 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -125,6 +134,18 @@ describe("B2252 (1) Donnie eye whites lum >= lower lid skin (13.3 & 26.3 deg, bo
               stats.R_white!.lum,
               `${tier} ${deg}deg R_white lum=${stats.R_white!.lum.toFixed(1)} < R_lid lum=${stats.R_lid!.lum.toFixed(1)}`,
             ).toBeGreaterThanOrEqual(stats.R_lid!.lum);
+
+            if (deg === 13.3) {
+              const lDrop = stats.L_mid!.lum - stats.L_upper!.lum;
+              const rDrop = stats.R_mid!.lum - stats.R_upper!.lum;
+              const sideDrop = stats.L_mid!.lum - stats.R_mid!.lum;
+              console.log(
+                `[B2262(4) ${tier} 13.3deg shade] L_upper=${stats.L_upper!.lum.toFixed(1)} L_mid=${stats.L_mid!.lum.toFixed(1)} (drop=${lDrop.toFixed(1)}) | R_upper=${stats.R_upper!.lum.toFixed(1)} R_mid=${stats.R_mid!.lum.toFixed(1)} (drop=${rDrop.toFixed(1)}) | sideDrop(L-R)=${sideDrop.toFixed(1)}`,
+              );
+              expect(lDrop, `${tier} 13.3deg L upper-lid shade drop=${lDrop.toFixed(1)} < 12`).toBeGreaterThanOrEqual(12);
+              expect(rDrop, `${tier} 13.3deg R upper-lid shade drop=${rDrop.toFixed(1)} < 12`).toBeGreaterThanOrEqual(12);
+              expect(sideDrop, `${tier} 13.3deg shaded-side drop (L_mid - R_mid)=${sideDrop.toFixed(1)} < 10`).toBeGreaterThanOrEqual(10);
+            }
           }
         } finally {
           await page.goto("about:blank").catch(() => {});
