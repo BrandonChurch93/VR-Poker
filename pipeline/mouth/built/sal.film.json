@@ -457,6 +457,28 @@
    "tongueFarthestMm": 2.85,
    "tonguePoints": 7
   },
+  "mouthSmileLeft": {
+   "into": "mouthSmileLeft",
+   "points": 18,
+   "farthestMm": 10.6,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "the tongue",
+   "tongueFarthestMm": 10.6,
+   "tonguePoints": 18
+  },
+  "mouthSmileRight": {
+   "into": "mouthSmileRight",
+   "points": 18,
+   "farthestMm": 10.6,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "the tongue",
+   "tongueFarthestMm": 10.6,
+   "tonguePoints": 18
+  },
   "viseme_RR": {
    "into": "viseme_RR",
    "points": 5,
@@ -513,6 +535,39 @@
    "farthestIs": "the tongue",
    "tongueFarthestMm": 0.85,
    "tonguePoints": 1
+  },
+  "mouthSmile both": {
+   "into": "mouthSmileRight",
+   "points": 25,
+   "farthestMm": 10.1,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "the tongue",
+   "tongueFarthestMm": 10.1,
+   "tonguePoints": 25
+  },
+  "face laugh": {
+   "into": "mouthSmileRight",
+   "points": 1,
+   "farthestMm": 0.85,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "the tongue",
+   "tongueFarthestMm": 0.85,
+   "tonguePoints": 1
+  },
+  "face laughBuilder": {
+   "into": "jawOpen",
+   "points": 47,
+   "farthestMm": 2.35,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "the tongue",
+   "tongueFarthestMm": 2.35,
+   "tonguePoints": 47
   },
   "face aaWidest": {
    "into": "viseme_aa",
@@ -658,6 +713,24 @@
  ],
  "teethLight": 1.0,
  "teethLift": 1.0,
+ "tongueShade": {
+  "from": 0,
+  "to": -20,
+  "gain": 0.06,
+  "tonguePointsShaded": 122
+ },
+ "tongueStepIn": {
+  "mouthSmileLeft": [
+   0,
+   -6.41,
+   -5.128
+  ],
+  "mouthSmileRight": [
+   0,
+   -6.41,
+   -5.128
+  ]
+ },
  "colourOverOne": 0,
  "mouthNode": {
   "atMm": [
@@ -677,7 +750,7 @@
  "after": {
   "triangles": 49288,
   "points": 26221,
-  "bytes": 5209760,
+  "bytes": 5213172,
   "pieceTriangles": 4231,
   "piecePoints": 2366,
   "bandTriangles": 119,
