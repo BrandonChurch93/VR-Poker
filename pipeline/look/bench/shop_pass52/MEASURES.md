@@ -2928,3 +2928,37 @@ Heads: readings on 29d5ab6e (next21 44612915 + table 6a92fe0b + shop cd17256b) w
   the measure (0.13 in the browser's drawing), so a stroke under the foot has that much room and no more.
 - STATED by the lead (B2328): cd17256b taken; the buy.short's tick stays as it is, a named difference; the
   knuckle taken as within the first row's rule; a fresh reader is reading the struck 8.
+
+## 2:32 AM MT, Dec 7 — the still's row of the nought fails on the table's pair; the dollar sign's bar held back
+
+Heads: scratches 29d5ab6e (next21 44612915 + table 6a92fe0b + shop cd17256b) and 943de561 (the same with shop
+23bbdcb6, not pushed). Old-place numbers are from 21df49a1 (next21 + 86582550), the card at (0, 0.281).
+
+- MEASURED, tests/shop.canvas.browser on 29d5ab6e (43.77 s) and on 943de561 (44.65 s): 5 rows, 4 passed, 1 failed,
+  the same row with the same numbers on both: "the nought's darkest px stands against the paper at 0.8 or more of
+  what its one's darkest px does, in every plain price on the still": "$10 at 674,383: the 1 7.9 to 1, the 0 5.7
+  to 1 (0.73 of it; paper 0.647)". The four plain prices: 6.6 and 6.8 (1.04), 8.2 and 7.2 (0.87), 7.9 and 5.7
+  (0.73), 10.4 and 10.4 (1.00).
+- MEASURED on 21df49a1, the same row, the same drawing, the card 5.6 mm away: 10.5 and 11.6 (1.11), 10.2 and 10.9
+  (1.07), 6.6 and 10.2 (1.55), 10.1 and 10.1 (1.00).
+- So the same 1 reads 6.6 to 10.5 to 1 and the same 0 reads 5.7 to 11.6 to 1 by where its strokes fall on the
+  still's pixels (the strokes are 1 to 2 px wide there). The row's ratio of two single darkest px moves with the
+  card's place; it passed at the old place and fails at the new with no change of the drawing. No pin is moved
+  and no weight is changed to make it pass at this place.
+- MEASURED, the chain on 943de561: tsc 0; tests/shop.* 66 files, 742 rows: 740 passed, 0 failed, 2 expected
+  failures, 220.91 s (740 to 742 by the two new rows of tests/shop.print's group "the pen's dollar sign carries
+  the pen's stroke through it (B2256, 2)"); talk 217 of 217, 193.33 s; table.dealjoin 5 of 5, 58.61 s;
+  shop.economy-stress 12 of 12, 71.52 s; hands.playthrough 6 of 6, 46.38 s.
+- 23bbdcb6 is not pushed. MEASURED on the rough still from clean 943de561 (/tmp, not committed): the bar's lower
+  end runs into the tile's line (whiskey's tile: the bar's column at 0.08 in row 348, 0.35 in row 349, the tile's
+  line in row 350; beer's tile: 0.03 in row 387, 0.15 in row 388, the line in row 389 at 0.76 under the bar
+  against 0.86 beside it). The bar is to end at the sign's foot, a tenth of the type's size clear of the tile's
+  edge; the commit is made again.
+- MEASURED on the pen's face's own glyphs drawn 1,000 px high: the 1 is one stroke 0.251 wide and 0.738 high with
+  no flag and no foot, leaning 5 to 7 degrees; the 0 is a loop 0.631 wide and 0.784 high whose long axis leans 22
+  degrees; the typewriter's 0 leans 0.0. From the seat a lean is seen 1.4 times as steep (the card's width is
+  seen at 0.65 px a canvas px across and 0.46 up it).
+- STATED by the fresh reader (the lead's B2343): the same figures on all three stills; the struck 8 the least
+  sure; the pen's 0 a D or a 6, its 1 a 7 or a slash, its 2 a Z, its sign a squiggle; p3's slanted strike not
+  taken. What he could not name: the ring at the right of the bottom strip is the card's coffee ring
+  (drawCoffeeRing), and the bowl of the sixth tile is the peanuts.
