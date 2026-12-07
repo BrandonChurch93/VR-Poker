@@ -33,6 +33,8 @@ const LOOK = [0, 1.25, 0.898] as const;
 const FOV = 13.3;
 const W = 640;
 const H = 480;
+const CELL_EYE = EYE, CELL_FOV = FOV, CELL_W = W, CELL_H = H;
+type View = { eye: readonly [number, number, number]; fov: number; w: number; h: number };
 /** the upper lip's inner face: skin of the mouth's box (the head file's own frame at rest, metres) whose triangle stands more than this far behind the lip's foremost point */
 const BEHIND_THE_LIP = 0.003;
 const LIP_BOX = { x: 0.03, yLow: -0.1, yHigh: -0.07, zLow: 0.02 };
@@ -61,7 +63,7 @@ const peak = (): Record<string, number> => {
 };
 
 type Row = { px: number; columns: number; first: number; last: number; centre: number; tallest: number };
-const rowOf = (part: Uint8Array, which: number): Row => {
+const rowOf = (part: Uint8Array, which: number, W = CELL_W, H = CELL_H): Row => {
   const perColumn = new Int32Array(W);
   let px = 0;
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (part[y * W + x] === which) { perColumn[x]!++; px++; }
@@ -77,7 +79,9 @@ const rowOf = (part: Uint8Array, which: number): Row => {
 };
 
 /** At each px of the cell, the part of his head's file nearest the eye (0 skin and hair, 1 to 5 the mouth's parts), 9 his body, 255 nothing. */
-const cell = async (set: Set, from: "seat" | "face" | "seat, his head upright" = "seat"): Promise<{ part: Uint8Array; mouth: Record<string, number>; headDownDeg: number; turnedFromTheEyeDeg: number; leanDeg: number }> => {
+const cell = async (set: Set, from: "seat" | "face" | "seat, his head upright" = "seat", view?: View): Promise<{ part: Uint8Array; mouth: Record<string, number>; headDownDeg: number; turnedFromTheEyeDeg: number; leanDeg: number }> => {
+  // the cell: this file's own (640 x 480 at 13.3 degrees from 0, 1.32, 0.90) unless a view is given (the band's rows, B2941 (4)(a))
+  const EYE = view?.eye ?? CELL_EYE, FOV = view?.fov ?? CELL_FOV, W = view?.w ?? CELL_W, H = view?.h ?? CELL_H;
   const [body, headFile] = await Promise.all([parseGlb(`public/assets/men/donnie-body.${set}.glb`), parseGlb(`public/assets/men/donnie-head.${set}.glb`)]);
   const head = headOf("Donnie", set, headFile.scene);
   const m = joinDonnie({ config, body: body.scene, animations: body.animations, head });
@@ -209,8 +213,8 @@ const cell = async (set: Set, from: "seat" | "face" | "seat, his head upright" =
 };
 
 type Rim = { rows: number; gum: number; hollow: number; lipInner: number; gumAndHollow: number; columns: number };
-const rimOf = (part: Uint8Array): Rim => {
-  const upper = rowOf(part, 1);
+const rimOf = (part: Uint8Array, W = CELL_W, H = CELL_H): Rim => {
+  const upper = rowOf(part, 1, W, H);
   const third = Math.floor(upper.columns / 3);
   const all: number[] = [], gum: number[] = [], hollow: number[] = [], down: number[] = [];
   for (let x = upper.first + third; x <= upper.last - third; x++) {
@@ -248,5 +252,40 @@ describe("the rim over Donnie's upper teeth at his laugh's peak, from the seat i
       expect(rim.columns).toBeGreaterThan(12);
       expect(rim.gumAndHollow, `gum and hollow stand ${rim.gumAndHollow} px rows above his upper teeth (gum ${rim.gum}, hollow ${rim.hollow}); beside, no bar: the lip's inner face ${rim.lipInner}, all three ${rim.rows}`).toBeLessThanOrEqual(F3_RIM_ROWS);
     }, 60_000);
+  }
+});
+
+// THE BAND BETWEEN HIS UPPER LIP AND HIS UPPER TEETH AS THE READERS' SHEET HOLDS IT (B2941 (4)(a), lead, Dec 7, 2026, 4:12 PM MT).
+//
+// Both blind readers on sheet s59: "a dark band of the hollow's colour between the upper lip and the upper teeth in
+// every cell (6 to 7 px at the middle in row 1, 2 in row 2, 4 in row 3, 1 in row 4); the copy has none, its lip lies
+// straight on the teeth." The sheet's rows: rough close, rough from the seat, film close, film from the seat. The row
+// is asked "by parts (the lip's inner rim, the hollow's wall, or the row's place)".
+//
+// So the same count as above, in the sheet's two views (1600 x 900 from the seat's eye 0, 1.25, 0.898, at 26.3
+// degrees and at 70, the picture as the seat holds it, not turned upright): in each column of the middle third of
+// his upper row, the px right above the row's top px that are gum (4), hollow (5) or the lip's inner face (7, as
+// above: skin of the mouth's box more than 3 mm behind the lip's foremost point). The bar is the copy's 0 on all
+// three together, the median of the columns; the print says each part. The row above keeps its own bar (gum and
+// hollow 0) and its own cell. What is the lip's inner face is the head's own skin and not this fit's to move
+// (B2469, B2941 (4)(a)): the print is what goes to Donnie's head's builder.
+const SEAT_EYE = [0, 1.25, 0.898] as const;
+const BAND_VIEWS = [
+  { name: "close (1600 x 900 at 26.3 degrees from the seat's eye)", view: { eye: SEAT_EYE, fov: 26.3, w: 1600, h: 900 } },
+  { name: "from the seat (1600 x 900 at 70 degrees)", view: { eye: SEAT_EYE, fov: 70, w: 1600, h: 900 } },
+] as const;
+const F3_BAND_ROWS = 0;
+
+describe("the band between Donnie's upper lip and his upper teeth at his laugh's peak, as the readers' sheet holds it (B2941 (4)(a))", () => {
+  for (const set of ["rough", "film"] as const) {
+    for (const { name, view } of BAND_VIEWS) {
+      it(`${set}, ${name}: no px row of gum, hollow or the lip's inner face stands between his lip and his upper teeth in the middle third of the row (F3's ${F3_BAND_ROWS})`, async () => {
+        const { part } = await cell(set, "seat", view);
+        const rim = rimOf(part, view.w, view.h);
+        console.log(`Donnie ${set}, ${name}, laugh's peak: the band over his upper teeth ${rim.rows} px rows (median of ${rim.columns} columns of the row's middle third; bar ${F3_BAND_ROWS}); by parts, each a median of its own: the lip's inner face ${rim.lipInner}, gum ${rim.gum}, hollow ${rim.hollow}`);
+        expect(rim.columns, "the picture holds the middle third of his upper row").toBeGreaterThanOrEqual(4);
+        expect(rim.rows, `the band stands ${rim.rows} px rows between his lip and his upper teeth: the lip's inner face ${rim.lipInner}, gum ${rim.gum}, hollow ${rim.hollow}`).toBeLessThanOrEqual(F3_BAND_ROWS);
+      }, 60_000);
+    }
   }
 });
