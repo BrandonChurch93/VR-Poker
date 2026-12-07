@@ -10,6 +10,7 @@
 //        [--skin-parts]                the head's skin material on the live page with its normal picture, its roughness picture, or both taken away for one draw each
 // Also writes no_<name> for every other light the page has (the other men's lamps), and no_light_at_all.
 // Writes DIR/<part>.png for part in: asis, no_lamp, no_man_top_donnie, no_man_fill_donnie, no_neon, no_fill, no_lamp_bounce, no_shadows,
+// page_diagnostic_linear_no_tone_curve (the page's own diagnostic view with the tone curve read as none),
 // and DIR/record.json (checkout, head's sha256, camera, the lights as the page had them, pngs' sha256). Read the px with light_parts_read.py.
 import { spawn, execSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -77,6 +78,8 @@ try {
     const known = ["world.light.lamp", "world.light.man-top-donnie", "world.light.man-fill-donnie", "world.light.neon", "world.light.fill", "world.light.lamp-bounce"];
     for (const o of all) if (o.name && !known.includes(o.name)) one(o.name, "no_" + o.name.replace(/^world\.light\./, "").replace(/[^a-z0-9]+/gi, "_"));
     { const wasI = all.map((o) => o.intensity); all.forEach((o) => hold(o, "intensity", 0)); try { stills.no_light_at_all = api.still("eyes"); } finally { all.forEach((o, i) => free(o, "intensity", wasI[i])); } }
+    // the page's own diagnostic view "linear" (src/capture/api.ts: the grade's tone curve read as none; gain, lift and saturation stay): one draw, then back to none
+    if (typeof api.setDiagnostic === "function") { try { if (api.setDiagnostic("linear") === "linear") stills.page_diagnostic_linear_no_tone_curve = api.still("eyes"); } finally { api.setDiagnostic("none"); } }
     // --skin-parts: the head's own skin material as the page holds it, with one picture or number of it taken away for one draw (the live page alone; no file is written)
     const skins = []; if (mount) mount.traverse((o) => { if (o.isMesh) for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (m && !skins.some((s) => s.m === m)) skins.push({ m, mesh: o.name }); });
     const col = (c) => (c && c.isColor ? "#" + c.getHexString() : null);
