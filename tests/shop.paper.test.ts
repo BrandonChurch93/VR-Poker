@@ -5,7 +5,7 @@
 // card's own light, in src/shop alone; the paper's colour is not made lighter (a lighter paper showed 47.9% of
 // the lying card at 250 red or more, MEASURED Dec 6, 2026).
 //
-// HOW IT IS READ. These rows count the pixels of the cuts kept in pipeline/look/bench/shop_paper/, lossless cuts
+// HOW IT IS READ. These rows count the pixels of the cuts kept in pipeline/look/bench/shop_paper2/, lossless cuts
 // of stills the still tool drew from a clean commit (paper.json names it, with no changes, and the own light the
 // tree had). Rough tier: the card in the hand through the read lens, 25 px a degree. Film tier: a cut of the
 // eyes' own still of the same frame (the film tier's narrow still stands out of focus, B1917, 3).
@@ -22,6 +22,9 @@
 // card 0% at 250 red or more in the hand on both tiers, 0.23% lying under the lamp.
 // So in that commit the two rows that read the cuts are expected failures, said by name; the proofs' commit that
 // follows brings the cuts of the tree with the own light and makes both plain rows.
+// THE PROOFS' COMMIT (Dec 6, 2026): the cuts of the tree with the own light at 0.18 are kept in
+// pipeline/look/bench/shop_paper2/, drawn from the clean scratch 7ad5b56a (next19 81685149 + c273fefb); the cuts
+// of the branch as it was stay where they were pushed, in pipeline/look/bench/shop_paper/. Both rows are plain.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { inflateSync } from "node:zlib";
@@ -33,7 +36,7 @@ import { TABLE } from "../src/scenes/table/layout";
 import { buildShopScene, CARD_OWN_LIGHT, CARD_OWN_LIGHT_LIFT, cardOwnLight } from "../src/shop/draw3d";
 import { createHouseCardState } from "../src/shop/menu";
 
-const DIR = resolve(process.cwd(), "pipeline/look/bench/shop_paper");
+const DIR = resolve(process.cwd(), "pipeline/look/bench/shop_paper2");
 
 interface Cut {
   readonly file: string;
@@ -227,7 +230,7 @@ describe("the buy card's paper under black print, from the seat with the lamp on
     }
   });
 
-  it.fails("the cuts are of this tree's card: drawn from a clean commit, with the own light the tree has", () => {
+  it("the cuts are of this tree's card: drawn from a clean commit, with the own light the tree has", () => {
     expect(paper.drawnFrom).toMatch(/^[0-9a-f]{40}$/);
     expect(paper.changes).toBe(0);
     expect(paper.ownLight).toBe(CARD_OWN_LIGHT);
@@ -235,7 +238,7 @@ describe("the buy card's paper under black print, from the seat with the lamp on
     expect(have).toEqual(["film held", "rough held", "rough lying"]);
   });
 
-  it.fails("black print stands 4.5 to 1 or more by its core on a tile and on an unlit tab, on both tiers, and no more than 2% of the card shows red at 250 or more", () => {
+  it("black print stands 4.5 to 1 or more by its core on a tile and on an unlit tab, on both tiers, and no more than 2% of the card shows red at 250 or more", () => {
     const read: Record<string, number> = {};
     for (const c of paper.cuts) {
       const png = cutOf(c);
