@@ -2024,12 +2024,16 @@ describe("Donnie's skin beside the hair's front edge before the ear: the wedge a
       expect(r.drawers[drawer].wedgeLum_headOverHis, `drawer ${drawer}, not over`).toBeLessThanOrEqual(1.1);
     }
   });
-  it("the dash: the px under lum 60 in the box 1229,772 to 1247,775 are no more than his file's, both drawers", () => {
+  it("the dash and the bright bar beside it under the foot: the px under lum 60 in the box 1229,772 to 1247,775 and the px over lum 165 in the box 1219,772 to 1228,774 are each no more than his file's, both drawers (B2711 (2), B2807)", () => {
     const r = px();
     expect(r.dashBox_x0_y0_x1_y1).toEqual([1229, 772, 1247, 775]);
     expect(r.darkUnderLum).toBe(60);
+    expect(r.barBox_x0_y0_x1_y1, "the reading is not made with the reader that counts the bright bar").toEqual([1219, 772, 1228, 774]);
+    expect(r.brightOverLum).toBe(165);
+    for (const drawer of ["ss", "gl"]) console.log(`donnie tripo head, rough, the bright bar, drawer ${drawer}: ${r.drawers[drawer].head.bar.brightPx} px over lum 165 (most ${r.drawers[drawer].head.bar.mostLum}); his file ${r.drawers[drawer].his.bar.brightPx} (most ${r.drawers[drawer].his.bar.mostLum})`);
     for (const drawer of ["ss", "gl"]) console.log(`donnie tripo head, rough, the dash, drawer ${drawer}: ${r.drawers[drawer].head.dash.darkPx} px under lum 60 (least ${r.drawers[drawer].head.dash.leastLum}); his file ${r.drawers[drawer].his.dash.darkPx} (least ${r.drawers[drawer].his.dash.leastLum})`);
-    for (const drawer of ["ss", "gl"]) expect(r.drawers[drawer].head.dash.darkPx, `drawer ${drawer}`).toBeLessThanOrEqual(r.drawers[drawer].his.dash.darkPx);
+    for (const drawer of ["ss", "gl"]) expect(r.drawers[drawer].head.dash.darkPx, `the dash, drawer ${drawer}`).toBeLessThanOrEqual(r.drawers[drawer].his.dash.darkPx);
+    for (const drawer of ["ss", "gl"]) expect(r.drawers[drawer].head.bar.brightPx, `the bright bar, drawer ${drawer}`).toBeLessThanOrEqual(r.drawers[drawer].his.bar.brightPx);
   });
   it("the texels: 0 skin texels 2.4 mm or more out from the hair stand over 8 degrees from the normal his file draws at the same place", () => {
     const r = JSON.parse(readFileSync(`${DIR}/texels_to_his_at_their_place_rough.json`, "utf8")), t = r.skinTexelsAtMinMmOutOrMore;
