@@ -12,6 +12,10 @@ WHAT A PX IS
   'another draw: NAME'                     a draw of the head file that is not the skin (the mouth's piece, an eye)
   "a pair's row"                           a row of a doubled pair that the cover finds just in front of the skin at this mix
   'a row that lies under the skin at rest' any other row that lies under the skin at rest and is drawn over it at this mix
+  "a skin row from under the skin at rest, no skin close behind"
+                                           a row of the head's draw that owns texels (it is drawn in the skin's paint) and lies under the skin at
+                                           rest (covered from this camera at its four places), with no skin within the cover's --near mm behind
+                                           it here; each such px carries how many mm under the skin its row lies at rest (B2512 (3))
   "the head's own lining"                  a row of the head's draw that owns no texels (mouth_dark.py's and the linings' rows: the head file's
                                            own dark behind the lips, not the mouth's piece), whichever way it faces
   "the skin's back"                        a row of the skin that owns texels, seen from behind
@@ -20,8 +24,9 @@ PIECES: the px that are not the skin's front and not 'no triangle' are joined in
 side or a corner). Said for each piece of at least --piece (3) px, largest first: its box, its px by kind, how many are black, dark and
 pale, its rows with the most px, and whether it touches 'no triangle' px. The largest piece that holds the head's own lining or another
 draw is the mouth's opening itself; the others stand beside it.
---map M.png writes the box at its full size, one flat colour a kind, no words: skin 200,200,200; lining 60,60,160; pair 220,40,40; under-row
+--map M.png writes the box at its full size, one flat colour a kind, no words: skin 200,200,200; a skin row from under the skin 110,110,230; lining 60,60,160; pair 220,40,40; under-row
 240,160,0; the skin's back 160,0,160; another draw 0,150,60; no triangle 0,0,0.
+Also counted by lum: near black (lum under --near-black, 30) and lit (lum of --lit, 60, or more), and of the lit those on rows that own texels.
 SAID for each kind: px, how many are black (R + G + B under --black), dark (under --dark), pale (over --pale), the mean colour, the rows
 with the most px, and where the head's paint is known the mean of the drawn lum over the paint's. Then the lists of the black px and the
 pale px that are not 'the skin', each with its row. lum is 0.2126 R + 0.7152 G + 0.0722 B.
@@ -30,29 +35,30 @@ import argparse, collections, hashlib, json, os
 import numpy as np
 from PIL import Image
 ap = argparse.ArgumentParser(); ap.add_argument('--still', required=True); ap.add_argument('--trace', required=True); ap.add_argument('--cover', required=True); ap.add_argument('--mix', required=True); ap.add_argument('--box', required=True)
-ap.add_argument('--dark', type=int, default=300); ap.add_argument('--black', type=int, default=60); ap.add_argument('--pale', type=int, default=600); ap.add_argument('--out'); ap.add_argument('--map'); ap.add_argument('--piece', type=int, default=3); a = ap.parse_args()
+ap.add_argument('--dark', type=int, default=300); ap.add_argument('--black', type=int, default=60); ap.add_argument('--pale', type=int, default=600); ap.add_argument('--out'); ap.add_argument('--map'); ap.add_argument('--piece', type=int, default=3); ap.add_argument('--near-black', type=float, default=30.0); ap.add_argument('--lit', type=float, default=60.0); a = ap.parse_args()
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest(); LUM = np.array([0.2126, 0.7152, 0.0722]); x0, y0, x1, y1 = [int(v) for v in a.box.split(',')]
 im = np.asarray(Image.open(a.still).convert('RGB')).astype(int); T = json.load(open(a.trace)); assert T['still']['sha256'] == sha(a.still), 'the trace is not of this still'
 C = json.load(open(a.cover)); assert C['headSha256'] == T['head']['sha256'], 'the cover is not of the trace\'s head file'; P = C['mixes'][a.mix]['onThePage']; assert P['still']['sha256'] == sha(a.still), 'the cover is not of this still'
-own = C['trianglesThatOwnTexels']; pair = {tuple(q['at']) for q in P['they']}; under = {tuple(q['at']): q for q in P['thosePx']}; px = {tuple(p['at']): p for p in T['px']}
+own = C['trianglesThatOwnTexels']; pair = {tuple(q['at']) for q in P['they']}; under = {tuple(q['at']): q for q in P['thosePx']}; ins = {tuple(q['at']): q for q in P['thoseInsidePx'] if q['ownsTexels']}; px = {tuple(p['at']): p for p in T['px']}
 box = [(x, y) for y in range(y0, y1) for x in range(x0, x1)]; assert all(q in px for q in box), 'the trace does not hold every px of the box'
-kinds = collections.defaultdict(list)
+kinds = collections.defaultdict(list); SKIN_UNDER = 'a skin row from under the skin at rest, no skin close behind'
 for q in box:
     t = px[q].get('drawnByThatRule'); c = im[q[1], q[0]]
-    k = 'no triangle' if not t else 'another draw: ' + t['draw'] if t['draw'] != 'head' else "a pair's row" if q in pair else 'a row that lies under the skin at rest' if q in under else "the head's own lining" if t['triangleRow'] >= own else "the skin's back" if t['faces'] != 'front' else 'the skin'
+    k = 'no triangle' if not t else 'another draw: ' + t['draw'] if t['draw'] != 'head' else "a pair's row" if q in pair else 'a row that lies under the skin at rest' if q in under else SKIN_UNDER if q in ins else "the head's own lining" if t['triangleRow'] >= own else "the skin's back" if t['faces'] != 'front' else 'the skin'
     pc = t.get('coloursOfTheHeadsOwnPictureThere') if t else None
-    kinds[k].append(dict(at=list(q), colour=[int(v) for v in c], sum=int(c.sum()), row=t['triangleRow'] if t else None, draw=t['draw'] if t else None,
-                         overPaint=round(float(c @ LUM) / max(1e-6, float(np.array(pc[:3], float) @ LUM)), 3) if pc else None, skinBehindMm=under[q].get('skinBehindMm') if q in under else None))
+    kinds[k].append(dict(at=list(q), colour=[int(v) for v in c], sum=int(c.sum()), lum=float(c @ LUM), ownsTexels=bool(t and t['draw'] == 'head' and t['triangleRow'] < own), row=t['triangleRow'] if t else None, draw=t['draw'] if t else None,
+                         overPaint=round(float(c @ LUM) / max(1e-6, float(np.array(pc[:3], float) @ LUM)), 3) if pc else None, skinBehindMm=under[q].get('skinBehindMm') if q in under else None, mmUnderTheSkinAtRest=ins[q]['mmUnderTheSkinAtRest'] if q in ins else None))
 def tell(v):
     cs = np.array([p['colour'] for p in v], float); op = [p['overPaint'] for p in v if p['overPaint'] is not None]
-    return dict(px=len(v), black=sum(p['sum'] < a.black for p in v), dark=sum(p['sum'] < a.dark for p in v), pale=sum(p['sum'] > a.pale for p in v), meanColour=[round(float(c), 1) for c in cs.mean(0)],
+    return dict(px=len(v), black=sum(p['sum'] < a.black for p in v), dark=sum(p['sum'] < a.dark for p in v), pale=sum(p['sum'] > a.pale for p in v), lumUnderNearBlack=sum(p['lum'] < a.near_black for p in v), lumOfLitOrMore=sum(p['lum'] >= a.lit for p in v),
+                litOrMoreOnRowsThatOwnTexels=sum(p['lum'] >= a.lit and p['ownsTexels'] for p in v), meanColour=[round(float(c), 1) for c in cs.mean(0)],
                 rowsWithTheMostPx=dict(collections.Counter(str(p['row']) for p in v).most_common(8)), meanDrawnLumOverThePaints=round(float(np.mean(op)), 3) if op else None)
 allpx = [p | dict(what=k) for k, v in kinds.items() for p in v]
 def lst(f): return [dict(at=p['at'], colour=p['colour'], what=p['what'], row=p['row'], skinBehindMm=p['skinBehindMm']) for p in allpx if f(p)]
 out = dict(tool='pipeline/heads/donnie/tripo/box_px_what.py', still=dict(file=os.path.basename(a.still), sha256=sha(a.still)), head=T['head'], camera=T['camera'], mix=a.mix, box=[x0, y0, x1, y1], pxOfTheBox=len(box),
-           rules=dict(blackUnder=a.black, darkUnder=a.dark, paleOver=a.pale), kinds={k: tell(v) for k, v in sorted(kinds.items(), key=lambda kv: -len(kv[1]))},
+           rules=dict(blackUnder=a.black, darkUnder=a.dark, paleOver=a.pale, nearBlackIsLumUnder=a.near_black, litIsLumOfAtLeast=a.lit), kinds={k: tell(v) for k, v in sorted(kinds.items(), key=lambda kv: -len(kv[1]))},
            blackPxByKind=dict(collections.Counter(p['what'] for p in allpx if p['sum'] < a.black).most_common()), darkPxByKind=dict(collections.Counter(p['what'] for p in allpx if p['sum'] < a.dark).most_common()),
-           trianglesThatOwnTexels=own, pxNotTheSkinsFront=lst(lambda p: p['what'] not in ('the skin', 'no triangle', "the head's own lining") and not p['what'].startswith('another draw')))
+           trianglesThatOwnTexels=own, pxNotTheSkinsFront=lst(lambda p: p['what'] not in ('the skin', 'no triangle', "the head's own lining", SKIN_UNDER) and not p['what'].startswith('another draw')))
 from scipy import ndimage
 grid = np.zeros((y1 - y0, x1 - x0), bool); at = {tuple(p['at']): p for p in allpx}
 for p in allpx:
@@ -60,18 +66,22 @@ for p in allpx:
 lab, n = ndimage.label(grid, structure=np.ones((3, 3), int)); none = np.zeros_like(grid)
 for p in allpx:
     if p['what'] == 'no triangle': none[p['at'][1] - y0, p['at'][0] - x0] = True
-pieces = []
+pieces = []; DEEP = [(0, 2), (2, 5), (5, 10), (10, 20), (20, 1000)]
 for i in range(1, n + 1):
     ys, xs = np.nonzero(lab == i)
     if len(ys) < a.piece: continue
     v = [at[(int(x) + x0, int(y) + y0)] for x, y in zip(xs, ys)]
     pieces.append(dict(box=[int(xs.min()) + x0, int(ys.min()) + y0, int(xs.max()) + x0 + 1, int(ys.max()) + y0 + 1], px=len(v), pxByKind=dict(collections.Counter(p['what'] for p in v).most_common()),
                        black=sum(p['sum'] < a.black for p in v), dark=sum(p['sum'] < a.dark for p in v), pale=sum(p['sum'] > a.pale for p in v),
+                       lumUnderNearBlack=sum(p['lum'] < a.near_black for p in v), lumUnderNearBlackByKind=dict(collections.Counter(p['what'] for p in v if p['lum'] < a.near_black).most_common()),
+                       skinRowsFromUnderTheSkin=dict(px=sum(p['what'] == SKIN_UNDER for p in v), lit=sum(p['what'] == SKIN_UNDER and p['lum'] >= a.lit for p in v),
+                           litByMmUnderTheSkinAtRest={f'{lo} to {hi}': sum(p['what'] == SKIN_UNDER and p['lum'] >= a.lit and lo <= p['mmUnderTheSkinAtRest'] < hi for p in v) for lo, hi in DEEP},
+                           litRowsWithTheMostPx={r: dict(px=n, mmUnderTheSkinAtRest=next(p['mmUnderTheSkinAtRest'] for p in v if str(p['row']) == r and p['what'] == SKIN_UNDER)) for r, n in collections.Counter(str(p['row']) for p in v if p['what'] == SKIN_UNDER and p['lum'] >= a.lit).most_common(8)}),
                        rowsWithTheMostPx={k: dict(collections.Counter(str(p['row']) for p in v if p['what'] == k).most_common(6)) for k in sorted({p['what'] for p in v})},
                        touchesNoTriangle=bool((ndimage.binary_dilation(lab == i, structure=np.ones((3, 3), int)) & none).any())))
 pieces.sort(key=lambda p: -p['px']); out['pieces'] = pieces
 if a.map:
-    col = {'the skin': (200, 200, 200), "the head's own lining": (60, 60, 160), "a pair's row": (220, 40, 40), 'a row that lies under the skin at rest': (240, 160, 0), "the skin's back": (160, 0, 160), 'no triangle': (0, 0, 0)}
+    col = {'the skin': (200, 200, 200), SKIN_UNDER: (110, 110, 230), "the head's own lining": (60, 60, 160), "a pair's row": (220, 40, 40), 'a row that lies under the skin at rest': (240, 160, 0), "the skin's back": (160, 0, 160), 'no triangle': (0, 0, 0)}
     m = np.zeros((y1 - y0, x1 - x0, 3), np.uint8)
     for p in allpx: m[p['at'][1] - y0, p['at'][0] - x0] = col.get(p['what'], (0, 150, 60))
     Image.fromarray(m).save(a.map)
