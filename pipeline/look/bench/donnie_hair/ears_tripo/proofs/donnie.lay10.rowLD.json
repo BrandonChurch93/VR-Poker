@@ -1,0 +1,46 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hair_line_way.py",
+ "box_x0_y0_x1_y1": [
+  1230,
+  520,
+  1270,
+  640
+ ],
+ "row": "LD: the way within 4 degrees of his",
+ "his": {
+  "still": "his.rough.x3.rest.rest.png",
+  "stillSha256": "f5bdec70c808cbce1b6fbf0685adce3eb24052b65d70df8af67b2ffae72e0dce",
+  "hairPxRead": 4176,
+  "wayDegFromLevel_fallingToTheRightPositive": -10.87,
+  "oneWayness": 0.9279
+ },
+ "kinds": {
+  "landed": {
+   "still": "landed.rough.x3.rest.rest.png",
+   "stillSha256": "8ebc0c7aa5ec54792a9a5903eb2a56919176077a360334067eafdf380d2b7544",
+   "hairPxRead": 4176,
+   "wayDegFromLevel_fallingToTheRightPositive": -12.79,
+   "oneWayness": 0.9473,
+   "LD_offHisDeg": -1.92,
+   "LD_met": true
+  },
+  "fr72L": {
+   "still": "fr72L.rough.x3.rest.rest.png",
+   "stillSha256": "77001fda77466b51c32b912278a97cc726f6a4e21f9c0b293eac8072b778b497",
+   "hairPxRead": 4176,
+   "wayDegFromLevel_fallingToTheRightPositive": -13.04,
+   "oneWayness": 0.9673,
+   "LD_offHisDeg": -2.17,
+   "LD_met": true
+  },
+  "fL12": {
+   "still": "fL12.rough.x3.rest.rest.png",
+   "stillSha256": "a06a2b76b5cf1c8d0da39b0dba22baab8b78d2a53fa60db558d8dcb83669af40",
+   "hairPxRead": 4176,
+   "wayDegFromLevel_fallingToTheRightPositive": -12.23,
+   "oneWayness": 0.9623,
+   "LD_offHisDeg": -1.36,
+   "LD_met": true
+  }
+ }
+}

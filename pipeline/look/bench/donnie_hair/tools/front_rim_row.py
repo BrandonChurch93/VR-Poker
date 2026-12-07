@@ -9,7 +9,8 @@ On each line y of the box the front edge is the first hair px met coming from --
 still) that has skin on every px from --far's first to --far's last px out from it and hair on the 3 px behind it. Lines without such an edge are left out.
 rim = mean lum of the px --near's first to last px out from the edge; skin = mean lum of the px --far's first to last px out. Printed for each still:
 lines read, rim less skin at the mean and the middle over the lines, the most of the near px less skin (mean over lines), the mean skin lum,
-and the lines where rim less skin is over 10 lum. No bar is set here (the lead's: his file's own reading on the same tree less a quarter).
+and the lines where rim less skin is over 10 lum. Also told: the mean lum at each px out from the edge (2 px inside the hair to the far's last
+px), the lightest px between the edge and the far px less skin (mean over lines) and how far out it stands (middle). No bar is set here (the lead's: his file's own reading on the same tree less a quarter).
 """
 import sys, os, json, argparse, hashlib
 import numpy as np
@@ -28,11 +29,15 @@ def read(path, box, a):
                 rows.append((y, x, float(L[y, near].mean()), float(L[y, near].max()), float(L[y, far].mean())))
             break
     r = np.array(rows) if rows else np.zeros((0, 5)); d = r[:, 2] - r[:, 4]
+    prof = [round(float(np.mean([L[int(y), int(x) + sg * k] for y, x in r[:, :2]])), 1) for k in range(-2, f1 + 1)] if len(r) else None      # mean lum by px out from the edge, -2 (hair) to the far's last
+    mostAt = [int(np.argmax([L[int(y), int(x) + sg * k] for k in range(n0, f0)])) + n0 for y, x in r[:, :2]] if len(r) else []
     return {'still': os.path.basename(path), 'stillSha256': hashlib.sha256(open(path, 'rb').read()).hexdigest(), 'linesRead': int(len(r)), 'linesOfTheBox': int(y1 - y0),
             'rimLessSkin_mean': round(float(d.mean()), 2) if len(r) else None, 'rimLessSkin_middle': round(float(np.median(d)), 2) if len(r) else None,
             'mostOfTheNearPxLessSkin_mean': round(float((r[:, 3] - r[:, 4]).mean()), 2) if len(r) else None, 'skinLum_mean': round(float(r[:, 4].mean()), 2) if len(r) else None,
             'rimLum_mean': round(float(r[:, 2].mean()), 2) if len(r) else None, 'linesWhereRimLessSkinIsOver10': int((d > 10).sum()), 'edgeX_least_most': [int(r[:, 1].min()), int(r[:, 1].max())] if len(r) else None,
-            'linesY_first_last': [int(r[:, 0].min()), int(r[:, 0].max())] if len(r) else None}
+            'linesY_first_last': [int(r[:, 0].min()), int(r[:, 0].max())] if len(r) else None,
+            'meanLumByPxOutFromTheEdge_minus2ToFarsLast': prof, 'lightestPxBeforeTheFar_pxOut_middle': float(np.median(mostAt)) if mostAt else None,
+            'lightestPxBeforeTheFarLessSkin_mean': round(float(np.mean([max(L[int(y), int(x) + sg * k] for k in range(n0, f0)) for y, x in r[:, :2]]) - r[:, 4].mean()), 2) if len(r) else None}
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--stills', required=True); ap.add_argument('--box', required=True); ap.add_argument('--side', default='left', choices=['left', 'right']); ap.add_argument('--hairLum', type=float, default=60)
