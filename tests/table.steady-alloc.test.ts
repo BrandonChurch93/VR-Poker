@@ -62,6 +62,17 @@
  * way up; 1 for each of 2,332 round things standing), 10.60 and 10.83 MB in its own frame and 5.43 and 5.69 MB
  * in its walks, of a pass of 47.27 and 47.28 MB. The bar of 8.1 MB is half of 16.2; this file's own, not a
  * ruling. That the outline's numbers are the same to the last bit is held by tests/table.landing.test.ts.
+ *
+ * WHICH READING THE BARS OF THE THIRD AND FOURTH ROWS STAND ON (the lead's B2320, 3: "say in that row which
+ * reading the bar stands on and why"): this file's own, which is the bundle made by esbuild, run here with the
+ * counters in, over one pass of the calls made again after the set-up. They do not stand on the probe under
+ * tsx (the table's init alone, no night, no counters; not in the repo), which read the set-up at 199.59 and
+ * 206.78 MB where this file's first row read 177.57 and 179.11 MB on the same code (MEASURED, Dec 7, 2026).
+ * Why this reading: a row can hold only what it reads itself on every run. Why the pass made again and not
+ * the set-up: on one commit (7a780372) the set-up read 176.59 and 181.09 MB alone and 190.29 MB beside the
+ * battery, a spread of 13.70 MB, while the pass made again read 46.44 to 47.21 MB over eight reads, the one
+ * beside the battery among them, a spread of 0.77 MB. Why the two ways differ is not proven; the probe's code
+ * is built another way (each file apart, each function named through a helper).
  * Headset: UNKNOWN; the MB are Node's on this machine.
  */
 import fs from "node:fs";
