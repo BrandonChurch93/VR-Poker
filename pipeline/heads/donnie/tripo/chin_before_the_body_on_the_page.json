@@ -4,7 +4,7 @@
   "rough": {
    "tool": "pipeline/heads/donnie/tripo/chin_before_neck.py",
    "tier": "rough",
-   "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+   "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
    "body": {
     "file": "/tmp/w/j2/public/assets/men/donnie-body.rough.glb",
     "sha256": "7244158f065171462b837cba2625546cfe9c9bffc20efd6b90bdc63568b6f62c",

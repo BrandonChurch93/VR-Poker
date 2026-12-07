@@ -6,7 +6,7 @@
  },
  "rowAsked": "--box 1190,730,1280,790 --near 1,3 --far 4,8 --footWithin 3",
  "checkout": {
-  "commit": "41c825d468be30a7dc5eb13394aef791ba5ba220",
+  "commit": "08a38cfb62a42a77f50d8d0dd872158321ff2d67",
   "filesThatDifferFromTheCommit": 0
  },
  "tier": "rough",
@@ -124,7 +124,7 @@
      "drawer": "swiftshader",
      "pagesCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
      "pagesFilesThatDifferFromTheCommit": 0,
-     "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+     "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
      "headBytes": 3542804,
      "format": [
       1920,
@@ -151,7 +151,7 @@
      "drawer": "swiftshader",
      "pagesCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
      "pagesFilesThatDifferFromTheCommit": 0,
-     "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+     "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
      "headBytes": 3542804,
      "format": [
       1920,
@@ -332,7 +332,7 @@
      "drawer": "gl",
      "pagesCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
      "pagesFilesThatDifferFromTheCommit": 0,
-     "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+     "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
      "headBytes": 3542804,
      "format": [
       1920,
@@ -359,7 +359,7 @@
      "drawer": "gl",
      "pagesCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
      "pagesFilesThatDifferFromTheCommit": 0,
-     "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+     "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
      "headBytes": 3542804,
      "format": [
       1920,
@@ -429,6 +429,6 @@
   }
  },
  "readAgain": {
-  "says": "B2711 (1): read again on the rough file of commit 86a104da (sha256 fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20), handed by --heads on the scratch checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8, at rest, 26.3, both drawers, lit and grey. The values that differ from the reading on sha256 205d9630: none (the head file's own sha256 alone)."
+  "says": "B2851 (2): read again on the rough file of commit b4aebe5aac6b24d6806396e0e0729ad4478fe793 (sha256 22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5), handed by --heads on the scratch checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8, at rest, 26.3, both drawers, lit and grey. The values that differ from the reading on sha256 fa1c1f2c: none (the head file's own sha256 alone)."
  }
 }

@@ -1,6 +1,6 @@
 {
  "tool": "pipeline/heads/donnie/tripo/dark_part_of_each_eye.py",
- "what": "the dark part of each eye (the ball's px under Lum 60) and its joined pieces, from the seat, the look held on the player, on stills of ring_still.mjs with the head file and with pupil_mark.py --whole-ball's counting copy; the key says the face, the number handed to setCamera and the drawer; no close still is read yet",
+ "what": "the dark part of each eye (the ball's px under Lum 60) and its joined pieces, from the seat, the look held on the player, on stills of ring_still.mjs with the head file and with pupil_mark.py --whole-ball's counting copy; the key says the face, the number handed to setCamera and the drawer; rest_close_gl is ring_still.mjs's own close still of the eyes (camera at 0,1.32,0.85 aimed at 0.999,1.255,-0.205, 6 degrees, 640 x 640; the picture-right eye is cut by the picture's edge), which may not be the close cell the readers were shown",
  "tiers": {
   "rough": {
    "rest_26.3_ss": {
@@ -592,6 +592,119 @@
        50.0,
        37.0
       ]
+     }
+    ]
+   },
+   "rest_close_gl": {
+    "tool": "pipeline/heads/donnie/tripo/dark_part_of_each_eye.py",
+    "named": {
+     "still": "nclose.rough.png",
+     "sha256": "3b1dee7d11fa2a1aaa6006355b118cef44be692bda84429d1636ecf3c33d917c"
+    },
+    "marked": {
+     "still": "wbclose.rough.png",
+     "sha256": "b2235a2e235d725e5dc98f3c626970801e1fcd41bee38aa78af9024147e81561"
+    },
+    "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+    "markedCopySha256": "dcaea82f7e8463b49d885566df0b91653659c8155a93f13053aa5043fabb988b",
+    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "camera": {
+     "placeM": [
+      0,
+      1.32,
+      0.85
+     ],
+     "aimM": [
+      0.999,
+      1.255,
+      -0.205
+     ],
+     "fovDeg": 6
+    },
+    "px": [
+     640,
+     640
+    ],
+    "face": null,
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.32,0.85] since 1080; still of view eyes",
+    "eyeShapesThePageHadSet": null,
+    "lumUnder": 60,
+    "eyesFromThePicturesLeft": [
+     {
+      "boxPx": [
+       114,
+       149,
+       259,
+       221
+      ],
+      "ballPx": 6902,
+      "discPx": 2976,
+      "darkPx": 3064,
+      "pieces": 4,
+      "largestPx": 3061,
+      "pxInOtherPieces": 3,
+      "otherPieces": [
+       {
+        "px": 1,
+        "boxPx": [
+         131,
+         166,
+         131,
+         166
+        ]
+       },
+       {
+        "px": 1,
+        "boxPx": [
+         127,
+         169,
+         127,
+         169
+        ]
+       },
+       {
+        "px": 1,
+        "boxPx": [
+         122,
+         173,
+         122,
+         173
+        ]
+       }
+      ],
+      "darkPxBesideTheBallNotTheBalls": 313,
+      "discPxNotDark": 1127,
+      "ofThemTheHighlight": 1127,
+      "discNotDarkMeanColour": null
+     },
+     {
+      "boxPx": [
+       569,
+       151,
+       639,
+       221
+      ],
+      "ballPx": 3196,
+      "discPx": 652,
+      "darkPx": 355,
+      "pieces": 2,
+      "largestPx": 352,
+      "pxInOtherPieces": 3,
+      "otherPieces": [
+       {
+        "px": 3,
+        "boxPx": [
+         579,
+         181,
+         581,
+         183
+        ]
+       }
+      ],
+      "darkPxBesideTheBallNotTheBalls": 109,
+      "discPxNotDark": 300,
+      "ofThemTheHighlight": 300,
+      "discNotDarkMeanColour": null
      }
     ]
    }
@@ -1231,6 +1344,145 @@
       "darkPxBesideTheBallNotTheBalls": 90,
       "discPxNotDark": 55,
       "ofThemTheHighlight": 55,
+      "discNotDarkMeanColour": null
+     }
+    ]
+   },
+   "rest_close_gl": {
+    "tool": "pipeline/heads/donnie/tripo/dark_part_of_each_eye.py",
+    "named": {
+     "still": "nclose.film.png",
+     "sha256": "b268662215f8216fd48084a4fe3da4de00e331968851dbc8593e89b7d2394c33"
+    },
+    "marked": {
+     "still": "wbclose.film.png",
+     "sha256": "e422d6c7c7904075178d57be7613c665fd611a729c158f95ce2821df54e599d8"
+    },
+    "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+    "markedCopySha256": "f950ffa25b1f7fb83c47f36537f5715188df0d626c3dc143481c5abe750cf397",
+    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+    "camera": {
+     "placeM": [
+      0,
+      1.32,
+      0.85
+     ],
+     "aimM": [
+      0.999,
+      1.255,
+      -0.205
+     ],
+     "fovDeg": 6
+    },
+    "px": [
+     640,
+     640
+    ],
+    "face": null,
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.32,0.85] since 1080; still of view eyes",
+    "eyeShapesThePageHadSet": null,
+    "lumUnder": 60,
+    "eyesFromThePicturesLeft": [
+     {
+      "boxPx": [
+       109,
+       147,
+       258,
+       222
+      ],
+      "ballPx": 7328,
+      "discPx": 3088,
+      "darkPx": 3376,
+      "pieces": 8,
+      "largestPx": 3364,
+      "pxInOtherPieces": 12,
+      "otherPieces": [
+       {
+        "px": 3,
+        "boxPx": [
+         163,
+         147,
+         165,
+         147
+        ]
+       },
+       {
+        "px": 3,
+        "boxPx": [
+         141,
+         155,
+         142,
+         156
+        ]
+       },
+       {
+        "px": 2,
+        "boxPx": [
+         138,
+         159,
+         139,
+         159
+        ]
+       },
+       {
+        "px": 1,
+        "boxPx": [
+         155,
+         148,
+         155,
+         148
+        ]
+       },
+       {
+        "px": 1,
+        "boxPx": [
+         152,
+         149,
+         152,
+         149
+        ]
+       },
+       {
+        "px": 1,
+        "boxPx": [
+         186,
+         149,
+         186,
+         149
+        ]
+       },
+       {
+        "px": 1,
+        "boxPx": [
+         149,
+         150,
+         149,
+         150
+        ]
+       }
+      ],
+      "darkPxBesideTheBallNotTheBalls": 271,
+      "discPxNotDark": 995,
+      "ofThemTheHighlight": 995,
+      "discNotDarkMeanColour": null
+     },
+     {
+      "boxPx": [
+       565,
+       152,
+       639,
+       223
+      ],
+      "ballPx": 3450,
+      "discPx": 695,
+      "darkPx": 393,
+      "pieces": 1,
+      "largestPx": 393,
+      "pxInOtherPieces": 0,
+      "otherPieces": [],
+      "darkPxBesideTheBallNotTheBalls": 33,
+      "discPxNotDark": 302,
+      "ofThemTheHighlight": 302,
       "discNotDarkMeanColour": null
      }
     ]

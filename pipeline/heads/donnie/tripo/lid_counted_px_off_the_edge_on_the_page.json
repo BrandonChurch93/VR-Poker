@@ -5,7 +5,7 @@
  "readings": {
   "rough": {
    "first": {
-    "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+    "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
     "checkout": {
      "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
      "parents": [
@@ -94,7 +94,7 @@
     "count": 1
    },
    "cards": {
-    "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+    "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
     "checkout": {
      "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
      "parents": [
@@ -371,6 +371,6 @@
   }
  },
  "readAgain": {
-  "says": "B2711 (1): rough's two readings were drawn again on the rough file of commit 86a104da (sha256 fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20), handed by --head on the scratch checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8 (0 files differ), three draws each, and laid over rough's entry alone. Film's entry is read again as well on the film file of this folder (sha256 e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f) on the same scratch checkout: the first frames in three draws; the look at his cards in ONE draw so far (its second and third draws were stopped for B2711 (1) and are still to be drawn), so that row has no number yet. Film before, on sha256 657a61c8: first 0, cards 0. Before, on sha256 70f50376 and the page of f0953755: first 1 px, cards 5 px (tick 4555); now first 1 px, cards 6 px (tick 4545). The page's checkout differs between the two readings, so the cards' change is not shown to be the head file's."
+  "says": "B2851 (2): rough's two readings were drawn again on the rough file of commit b4aebe5aac6b24d6806396e0e0729ad4478fe793 (sha256 22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5), handed by --head on the scratch checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8, three draws each, and laid over rough's entry alone: first 1 px (tick 1905), cards 6 px (tick 4545); on sha256 fa1c1f2c they read first 1 px (tick 1905), cards 6 px (tick 4545). Film's entry is not read again here: it stays as written before. BEFORE THIS: B2711 (1): rough's two readings were drawn again on the rough file of commit 86a104da (sha256 fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20), handed by --head on the scratch checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8 (0 files differ), three draws each, and laid over rough's entry alone. Film's entry is read again as well on the film file of this folder (sha256 e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f) on the same scratch checkout: the first frames in three draws; the look at his cards in ONE draw so far (its second and third draws were stopped for B2711 (1) and are still to be drawn), so that row has no number yet. Film before, on sha256 657a61c8: first 0, cards 0. Before, on sha256 70f50376 and the page of f0953755: first 1 px, cards 5 px (tick 4555); now first 1 px, cards 6 px (tick 4545). The page's checkout differs between the two readings, so the cards' change is not shown to be the head file's."
  }
 }
