@@ -2561,3 +2561,18 @@ All MEASURED on `a06ad906f3f76394233b1aea113d2205bf2e9fb1`, alone on the joiner'
 - STATED by the whole reader (`/root/whole_read_third_reader`): whole read of 4a9d9ac8 began 8:57:46 PM, nights group first; a depth-1 fetch by sha; no Blender on his machine.
 - STATED by the second reader on ac150967 (8:59 PM): browser group 4 files ended of 26, all passed (engine.headset 7 of 7, 698,013 ms; page.opaquesort 5 of 5); failed rows so far 1 (the collar's rough row).
 - Named for the batch after next20: hands `agent/hands-on-next20` = 1712449a1351b67fc80a8f673f4e6c3b61607d18 (a merge on 399243c1; tests/hands.buycard fails there, NOT MET by B2060; his gate 431 of 432); faces cc0d5e8176f66d9cb147ed422069dc5c3b898ddd; Sal's scene's second builder's fc5d48e3 (bodymask's test) and 08a9b498ca71a267ad13c334a6beb35979c4f4cc (the collar yield, changes both sal-body .glb files; B446 asked of him on 4a9d9ac8); talk 03f1a0d4; table 30cfd86e; men's b8af1f4f; packer 6f1d242e (he reads his gate on 4a9d9ac8); the light's 9d25fed3.
+
+### Heartbeat, 9:22 PM MT, Dec 6 (clock read 21:22:30 before this was written)
+
+- MEASURED on next20's tip 4a9d9ac8: `npx vitest run --project browser tests/ui. tests/page.` 8 files passed of 8, 37 of 37, 1,623.45 s, exit 0. On bf5aab1b: `--project browser tests/faces.` 2 files, 5 of 5, 60.08 s.
+- FAILED ROWS on next20's tip, four, none on time, all pinned numbers of a played night (sent to the lead in (928)):
+  1. `tests/men.headturn.test.ts`: seed 3 Vince 0.2220 rad at tick 48,624, pinned 0.24 (STATED by the whole reader).
+  2. `tests/scene.sal.b707-sip-look.test.ts`, seed 3 ticks 90000..end: cut-sip samples 25 against the floor 27; end tick 96,416 (STATED by the whole reader).
+  3. `tests/men.lookstand.test.ts`, seed 3: 35 against the pinned 32; last tick 96,413 (STATED by the whole reader).
+  4. `tests/shop.nomoney.test.ts`, the seed 93 row (the lighter left by the guard on 31,706): no order left unserved by tick 31,888 (STATED by the back reader on 3b7c7225, twice, and by the shop's builder on 399243c1).
+  MEASURED on ac150967 (my nights group, 20 files, 96 of 96): seed 3 ended on 96,388; Vince seed 3 0.2400 at tick 92,852; b707 seed 3 cum(hold=165 boundary=16 cut=30); men.lookstand 3 of 3.
+  Likely mover, STATED, being halved: the talk's merges (he said at naming that seed 3's night moves from tick 73,441 and ends on 96,413). My miss: I did not name these files as expected to fall before the whole read began (B700).
+- Halving now, on my machine, nothing beside: `npx vitest run --project unit tests/men.headturn tests/men.lookstand tests/scene.sal.b707-sip-look tests/shop.nomoney` on 23e7abd1 (before the talk's first merge), a7c24d7b (the talk's 26f44378), 47464872 (the talk's 7f67aa38).
+- STATED by the back reader: tree 4 (b274280d) the talk's command 23 files, 352 of 352; tree 5 (3b7c7225) `--project unit tests/shop.` 60 files, 698 passed, 1 failed (row 4 above), 2 expected fail of 701, tests/shop.card-rest 6 of 6; tree 6 (748043e0) the world command 25 files: 3 files fell ON TIME side by side (world.vince.eyewhite film row 180,000 ms; world.sal.sockets film hook 180,000 ms; world.eye.knee film hook 240,000 ms); he reads each again alone (B1073 (1)).
+- STATED by the packer on 4a9d9ac8 + his two files: tests/engine.headset alone 5 of 7 (a page closed at line 252), then again alone 7 of 7, 709.13 s; tests/table.far.browser 5 of 5, 222.83 s. What closed the page UNKNOWN.
+- B446 given for Sal's scene's 08a9b498 (STATED): on a scratch merge with 4a9d9ac8, 0 conflicts, tsc 0, 69.13 / 82.26 / 77.98 s, 23 of 23; on 08a9b498 itself 105.07 / 122.58 / 91.01 s.
