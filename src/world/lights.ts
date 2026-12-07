@@ -518,6 +518,17 @@ export const PLAYER_HAND_CUFF_GRADE = {
   scale: [0.82, 0.88, 0.92] as readonly [number, number, number],
 } as const;
 
+/**
+ * B2140 (3): Short-reach warm point light at the player's raised fan hand position so the raised hand
+ * and its denim cuff stay lit together without moving the resting hands on the table (distance 0.45 m).
+ */
+export const PLAYER_FAN_LIGHT = {
+  position: [0.32, 1.24, 0.62] as readonly [number, number, number],
+  distance: 0.45,
+  decay: 2,
+  strength: 0.48,
+} as const;
+
 /** Player-hand denim cuff mesh names without `_part` (`film` tier) that receive the cuff lift directly. */
 export const HAND_CUFF_LIFT_NAMES: ReadonlySet<string> = new Set([
   "left_denim_cuff",
@@ -691,11 +702,20 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   const neon = new THREE.PointLight(new THREE.Color(g.neon.colour), 0, g.neon.reachM, 2);
   neon.name = "world.light.neon";
   neon.position.set(neonAt[0], neonAt[1], neonAt[2]);
+  const playerFan = new THREE.PointLight(
+    new THREE.Color(g.lamp.colour),
+    0,
+    PLAYER_FAN_LIGHT.distance,
+    PLAYER_FAN_LIGHT.decay,
+  );
+  playerFan.name = "world.light.player-fan";
+  playerFan.castShadow = false;
+  playerFan.position.set(PLAYER_FAN_LIGHT.position[0], PLAYER_FAN_LIGHT.position[1], PLAYER_FAN_LIGHT.position[2]);
   const fill = new THREE.HemisphereLight(new THREE.Color(g.fill.sky), new THREE.Color(g.fill.ground), 0);
   fill.name = "world.light.fill";
   const bounce = new THREE.HemisphereLight(new THREE.Color(g.lamp.bounce.sky), new THREE.Color(g.lamp.bounce.ground), 0);
   bounce.name = "world.light.lamp-bounce";
-  group.add(lamp, lamp.target, neon, fill, bounce);
+  group.add(lamp, lamp.target, neon, playerFan, fill, bounce);
   if (g.lamp.wide.strength > 0) group.add(wide, wide.target);
   parent.add(group);
   const down = new THREE.Vector3();
@@ -765,6 +785,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
       : g.neon.reachM;
     neon.distance = THREE.MathUtils.lerp(g.neon.reachM, neonReachLit, Math.min(1, Math.max(0, now.lamp)));
     neon.intensity = live.neon;
+    playerFan.intensity = Math.max(0, now.lamp) * PLAYER_FAN_LIGHT.strength;
     fill.intensity = live.fill;
     bounce.intensity = live.bounce;
     const eyeCfg = eyesPointConfig();
