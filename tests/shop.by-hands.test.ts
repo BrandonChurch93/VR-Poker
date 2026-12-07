@@ -57,8 +57,8 @@ const nightByHands = (press: string | null) => {
         let q = hand.wrist.q;
         if (lead.work && k >= lead.ticks && k < lead.ticks + lead.hold) {
           const h = (k - lead.ticks) / lead.hold;
-          // Two closings of the index finger in the first two thirds; the hand turned over in the last third.
-          if (h < 2 / 3) hand.pinch = Math.floor(h * 6) % 2 === 0 ? 1 : 0;
+          // The index finger open, closed, open, closed in the first two thirds; the hand turned over in the last third.
+          if (h < 2 / 3) hand.pinch = Math.floor(h * 6) % 2 === 1 ? 1 : 0;
           else q = qMul(q, qAxis(rot(q, [0, 0, -1]), (2 * Math.PI) / 3));
         }
         hand.wrist = { p: [p[0] + (lead.to[0] - p[0]) * u, p[1] + (lead.to[1] - p[1]) * u, p[2] + (lead.to[2] - p[2]) * u], q };
@@ -73,6 +73,8 @@ const nightByHands = (press: string | null) => {
     world,
     hands,
     leadRight: (to: Vec3, ticks: number, hold: number) => (lead = { side: "right", from: n, ticks, hold, to, work: false }),
+    /** A wrist led to a place and back, the fingers left as the source has them. */
+    leadTo: (side: HandSide, to: Vec3, ticks: number, hold: number) => (lead = { side, from: n, ticks, hold, to, work: false }),
     /** The hand that holds a thing is led to the place and works the thing there. */
     leadAndWork: (side: HandSide, to: Vec3, ticks: number, hold: number) => (lead = { side, from: n, ticks, hold, to, work: true }),
   };
@@ -202,7 +204,7 @@ describe("the room's own things and a man's own thing, by the hands' own take an
   });
 });
 
-describe("a held thing worked at Vince: the hand takes it, is led to within a forearm of him, closes the index finger twice and turns over (kit/13-SHOP.md, section 5: what you do, what it does)", () => {
+describe("a held thing worked at Vince: the hand takes it, is led to within a forearm of him, closes the index finger twice and turns over (kit/13-SHOP.md, section 5: what you do, what it does; the two things with a fuse have their own rows, with the lighter)", () => {
   // What the thing does at the table, read from the shop's own slice of the world or from the events it raised.
   type Got = { events: string[]; world: World; quartersMade: number };
   const did = (prefix: string) => (g: Got) => g.events.some((e) => e.startsWith(prefix));
@@ -213,16 +215,21 @@ describe("a held thing worked at Vince: the hand takes it, is led to within a fo
     ["glass", "the drink thrown in his face: hands.drink.vince", did("hands.drink.vince")],
     ["quarters", "the roll cracked: loose quarters are made, or use.quarters", (g) => g.quartersMade > 0 || did("use.quarters.")(g)],
     ["camera", "pointed and pressed: the flash (world.shop.flashTick)", (g) => g.world.shop.flashTick !== null],
-    ["boombox", "play pressed: the tape plays (world.shop.boomboxPlaying)", (g) => g.world.shop.boomboxPlaying],
+    ["boombox", "play pressed: the tape plays (world.shop.boomboxPlaying, or use.boombox.play where the second closing stopped it)", (g) => g.world.shop.boomboxPlaying || did("use.boombox.play")(g)],
     ["hairspray", "sprayed at him: use.hairspray", did("use.hairspray.")],
     ["flare", "struck: it burns (world.shop.flare)", (g) => g.world.shop.flare !== null],
-    ["firecrackers", "lit or one thrown: use.firecrackers, or the bang (world.shop.bangTick)", (g) => g.world.shop.bangTick !== null || did("use.firecrackers.")(g)],
-    ["bottle_rocket", "lit: use.bottle_rocket.launch", did("use.bottle_rocket.")],
-    ["extinguisher", "the pin pulled and squeezed: the blast (world.shop.blast)", (g) => g.world.shop.blast !== null],
+    ["extinguisher", "the pin pulled and squeezed: the blast (world.shop.blast, or use.extinguisher.blast.vince where the finger opened again)", (g) => g.world.shop.blast !== null || did("use.extinguisher.blast.vince")(g)],
     ["clippers", "switched on and run through his hair: use.clippers", did("use.clippers.")],
     ["tonic", "opened and shaken on his head: use.tonic", did("use.tonic.")],
   ];
-  it.fails.each(rows)("%s, %s: NOT MET (B2793)", (item, _what, worked) => {
+  // NOT MET today, each for a cause outside the shop's files (named in the row's own words below).
+  const notMet: Record<string, string> = {
+    beer: "the table gives a bought beer no drink (src/scenes/table/bought.ts, `fill`: glass and whiskey_bottle alone), so it says no \"spill\"",
+    glass: "the hand does not hold a bought glass",
+    quarters: "nothing says a held thing struck the rail",
+    camera: "the hand does not hold the camera",
+  };
+  const act = (item: string, worked: (g: Got) => boolean) => {
     const n = nightByHands(`shop.buy:${item}`);
     const { night, world, hands } = n;
     const before = new Set(world.things.list.map((t) => t.id));
@@ -248,6 +255,49 @@ describe("a held thing worked at Vince: the hand takes it, is led to within a fo
       worked({ events: [...taken.heard, ...got.heard], world, quartersMade }),
       `the ${item} did nothing at the table. The hand held it ${taken.held} ticks at the take and ${got.held} of 300 while it was led and worked; the shop heard: ${got.heard.join(", ") || "nothing"}`,
     ).toBe(true);
+  };
+  it.each(rows.filter(([item]) => !(item in notMet)))("%s, %s", (item, _what, worked) => act(item, worked));
+  it.fails.each(rows.filter(([item]) => item in notMet).map(([item, what, worked]) => [item, what, notMet[item]!, worked] as const))("%s, %s: NOT MET (B2793): %s", (item, _what, _why, worked) => act(item, worked));
+});
+
+describe("a thing held to the lit lighter in the other hand (kit/13-SHOP.md, section 5: \"Light the fuse with the lighter\"; \"spray it through the lighter's flame\")", () => {
+  const rows: readonly [string, string, boolean][] = [
+    ["firecrackers", "use.firecrackers.string", false],
+    ["bottle_rocket", "use.bottle_rocket.launch", false],
+    ["hairspray", "use.hairspray.fire", true],
+  ];
+  it.each(rows)("%s: the left hand takes the room's lighter and flicks it, the right takes the bought thing and brings it to the flame: %s", (item, event, work) => {
+    const n = nightByHands(`shop.buy:${item}`);
+    const { night, world, hands } = n;
+    const before = new Set(world.things.list.map((t) => t.id));
+    let id: string | null = null;
+    for (let i = 0; i < 2400 && id === null; i++) {
+      night.engine.step(1);
+      const t = world.things.list.find((x) => !before.has(x.id) && x.id.startsWith("bought"));
+      if (t && t.asleep) id = t.id;
+    }
+    expect(id, `the ${item} was not served in 2,400 ticks`).not.toBeNull();
+    night.engine.step(120);
+    hands.add([{ do: "take", hand: "left", thing: "lighter" }]);
+    const lighter = play(n, 150, "lighter", "left");
+    hands.add([{ do: "take", hand: "right", thing: id! }]);
+    const taken = play(n, 150, id, "right");
+    // The lighter is flicked where the left hand holds it: the index finger opens and closes, twice.
+    n.leadAndWork("left", world.hands.left.wrist.p, 2, 60);
+    const flick = play(n, 80, "lighter", "left");
+    const flame = world.things.list.find((t) => t.id === "lighter")!.p;
+    const from = world.things.list.find((t) => t.id === id)!.p;
+    const wrist = world.hands.right.wrist.p;
+    // The right wrist is led so that the thing it holds comes to the lighter.
+    const to: Vec3 = [wrist[0] + flame[0] - from[0], wrist[1] + flame[1] - from[1] + 0.05, wrist[2] + flame[2] - from[2]];
+    if (work) n.leadAndWork("right", to, 40, 90);
+    else n.leadTo("right", to, 40, 90);
+    const got = play(n, 300, id, "right");
+    const least = Math.hypot(...world.things.list.find((t) => t.id === id)!.p.map((v, i) => v - flame[i]!));
+    expect(
+      [...flick.heard, ...got.heard].filter((e) => e === event),
+      `no ${event}. The left hand held the lighter ${lighter.held} of 150 ticks, the right held the ${item} ${taken.held} of 150 and ${got.held} of 300; lit: ${world.shop.lighterLit}; the thing ended ${least.toFixed(3)} m from the lighter; the shop heard: ${[...flick.heard, ...got.heard].join(", ") || "nothing"}`,
+    ).toEqual([event]);
   });
 });
 

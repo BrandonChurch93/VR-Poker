@@ -31,7 +31,7 @@ import {
 import { createShopEngine, type ShopEngine } from "./engine";
 import * as tableScene from "../scenes/table";
 import { handsOfPress, HANDS_PRESS, IN_THE_ROOM_FROM_THE_START, SHOP_GAGS, USE_PRESS, useOfPress, type GagStep } from "./gags";
-import { throwsHeard } from "./hears";
+import { newWorkMemory, poursHeard, throwsHeard, worksHeard } from "./hears";
 import type { ItemUseAction } from "./items";
 import { cardStateOfWorld, createCardTouchReader, type CardTouchReader } from "./touch";
 import { isValidTick, sanitizeNonNegFinite, sanitizeSafeDollars, sanitizeWalletCount } from "./memory";
@@ -445,6 +445,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
   let refused: RefusedShopPress[] = [];
   /** The flights of thrown things already answered (src/shop/hears.ts): "<thing id>@<tick the hand let go>". */
   let heardThrows = new Set<string>();
+  let workMemory = newWorkMemory();
   // The gag being played: the step that is next, and the tick its wait ends on (null until what it needs is there).
   let gag: { name: string; steps: readonly GagStep[]; next: number; readyAt: number | null } | null = null;
   let touch: CardTouchReader = createCardTouchReader(baseConfig);
@@ -546,6 +547,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       givenCursor = 0;
       refused = [];
       heardThrows = new Set();
+      workMemory = newWorkMemory();
       gag = null;
       touch = createCardTouchReader(ctx.config);
       soundCursor = engine.syncWorld(world, soundCursor);
@@ -609,6 +611,14 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           if ("hand" in thrown.act) engine.handOnMan(thrown.act.hand);
           else if (usableNow(engine, thrown.act.use.item)) giveUse(engine, thrown.act.use);
           else engine.handOnMan({ kind: "throw_other", man: thrown.man });
+        }
+        // What the hand that holds a thing did with it: the index finger closed on it anew, or it came to a man.
+        for (const use of worksHeard(world, inputs, workMemory)) if (usableNow(engine, use.item)) giveUse(engine, use);
+        // A glass or a bottle the hand poured out at a man: the table's own row "spill".
+        for (const { man, act } of poursHeard(world, workMemory)) {
+          if ("hand" in act) engine.handOnMan(act.hand);
+          else if (usableNow(engine, act.use.item)) giveUse(engine, act.use);
+          else engine.handOnMan({ kind: "drink_splash", man });
         }
       }
 
