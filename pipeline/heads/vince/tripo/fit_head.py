@@ -1348,12 +1348,22 @@ def lay(Hd, name):
         # round, each such triangle that stands over lookSideUnturn.overDeg at one of lookSideUnturn.weights has its
         # three points take the mean of their three moves, so it goes as one piece; the copies of a place go as one;
         # only skin moves, nothing moves at rest, no other shape changes.
+        # The upper lid's end is not brought back by it (lead's B2172 (4): lid_nose_end.py's row). MEASURED on film with
+        # the mean alone and lookSideNoLift off: the near upper lid's reach at the nose end at his cards 1.60 and
+        # 0.93 mm against 1.82 and 1.24 on 559f87b5's pair, whose own eyeLookInRight turns 15 triangles over; one of
+        # them (points 639, 652, 646, sides 2.1 to 3.9 mm) lies in the lid's body at its nose end with its points
+        # carried 1.72 to 3.78 mm along the lens's right, and the mean brought the leading point and its neighbours
+        # back. So a turned triangle with a point of the upper lid's body (the blink of that side carries it down by
+        # lookSideUnturn.lidBodyBlinkDownM or more) is unturned from behind: its points go followShare of the way
+        # toward the move of its leading point (the one furthest along the three's mean move), round by round; the
+        # leading point stays. A turned triangle with no such point takes the mean as before.
         LU = K["lidRise"].get("lookSideUnturn")
         if LU and nm_.startswith(("eyeLookIn", "eyeLookOut")):
             sd_ = "Left" if nm_.endswith("Left") else "Right"; tk_ = Hd["tri"][(part[Hd["tri"]] == 0).all(1)]
             n0_ = np.cross(Y[tk_[:, 1]] - Y[tk_[:, 0]], Y[tk_[:, 2]] - Y[tk_[:, 0]]); a0_ = np.linalg.norm(n0_, axis=1); tm_ = lid_v[sd_][tk_].mean(1)
             nr_ = (np.linalg.norm(tm_, axis=1) < LU["withinM"]) & (tm_[:, 2] > 0) & (a0_ > 0); tk_, n0_, a0_ = tk_[nr_], n0_[nr_], a0_[nr_]
             full = np.zeros((len(P), 3)); full[ix] = nd; was_ = full.copy(); sk_ = part == 0; tw_ = winv[tk_]
+            lead_ = np.zeros(nW, dtype=bool); lead_[winv[sk_ & (blink_nd[sd_][:, 1] <= -LU["lidBodyBlinkDownM"])]] = True
 
             def over_(F_, deg_):
                 b_ = np.zeros(len(tk_), dtype=bool)
@@ -1368,7 +1378,11 @@ def lay(Hd, name):
                     break
                 Fw_ = np.zeros((nW, 3)); Fw_[winv[sk_]] = full[sk_]
                 for t3_ in tw_[b_]:
-                    Fw_[t3_] = Fw_[t3_].mean(0)
+                    m3_ = Fw_[t3_]
+                    if lead_[t3_].any():
+                        u3_ = m3_.mean(0); u3_ = u3_ / max(float(np.linalg.norm(u3_)), 1e-12); Fw_[t3_] = m3_ + LU["followShare"] * (m3_[int(np.argmax(m3_ @ u3_))] - m3_)
+                    else:
+                        Fw_[t3_] = m3_.mean(0)
                 full[sk_] = Fw_[winv[sk_]]
             ch_ = np.linalg.norm(full - was_, axis=1)
             rec.setdefault("lookSideUnturn", {})[nm_] = {"trianglesRead": int(len(tk_)), "turnedOverBefore": before_, "turnedOverAfter": int(over_(full, 90.0).sum()), "rounds": int(rounds_),
