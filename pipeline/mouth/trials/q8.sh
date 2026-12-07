@@ -1,7 +1,7 @@
 #!/bin/bash
-# q8.sh: after q6.sh: Vince's trial WN, what bar 1 (B2139 (4), B2178 (1), (3)) still wants on the face views: (a) film smile and rest with the far sheet and the blue
+# q8.sh: after q9.sh's rough part: Vince's trial WN, what bar 1 (B2139 (4), B2178 (1), (3)) still wants on the face views: (a) film smile and rest with the far sheet and the blue
 # body; (b) the shell probe (bake.py --probe) at the seat and the three face views, rough then film, the four faces: its px stand beside the bar's rows
-while [ ! -f /tmp/mi/q6.done ]; do sleep 5; done
+while [ ! -f /tmp/mi/q9.rough.done ]; do sleep 5; done
 export VFLAGS="--faceTurn -35.8 --faceAim -0.7352,1.2257,0.0768"; W=/home/user/workspace/VR-Poker
 /tmp/mi/vface.sh film /tmp/vin33/WNf /tmp/mouth-proof/vin33/WNf 24524 faceFront,faceLeft34,faceRight34 smile rest
 echo a > /tmp/mi/q8.a.done
