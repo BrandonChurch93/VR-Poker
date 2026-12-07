@@ -17,6 +17,9 @@ const LID_OF_THE_LINE = /^eye(Blink|Squint|Wide)/;
 // B2152 (4) / B2266 (1): Scale Donnie's spoken jawOpen so his widest speech chin drop stays <= his laugh peak
 // (28.32 mm -> ~17.5 mm <= 18.41 mm at laugh peak) while preserving Pearson jaw-loudness correlation.
 const DONNIE_SPEECH_JAW_SCALE = 0.62;
+// B2443 (1): Scale Sal's spoken jawOpen by 0.62 (q41 blind read: B nearest F1's copy in mouth opening
+// height/width on both tiers; grimace stays NOT MET by name).
+export const SAL_SPEECH_JAW_SCALE = 0.62;
 /** Downward head pitch (rad, positive = down) carries the upper lids down with the dip, clamped so it never shuts the eye. */
 const PITCH_LID_PER_RAD = 1.1;
 const PITCH_LID_MAX = 0.35;
@@ -42,6 +45,7 @@ export const faceAt = (input: FaceInput): Face => {
   //   letter the mouth is the word's own.
   // - (1) Lower-lid lift at laugh beats (per-man weights from LAUGH_BEAT_SQUINT_BY_MAN).
   let lineValues = line.values;
+  let beatFloorJaw = 0;
   if (lineValues && line.file && line.ease < 1 && line.frame >= 0) {
     const perf = line.file;
     const firstWord = perf.words.length > 0 ? perf.words[0]![0] : perf.frames;
@@ -78,7 +82,10 @@ export const faceAt = (input: FaceInput): Face => {
           }
           const curShrug = v.mouthShrugLower ?? 0;
           v.mouthShrugLower = Math.min(curShrug, 0.05 + fade * Math.max(0, curShrug - 0.05));
-          if (kJaw > 0) v.jawOpen = Math.max(v.jawOpen ?? 0, kJaw * 0.35 * (nb.jawOpen ?? 0));
+          if (kJaw > 0) {
+            beatFloorJaw = kJaw * 0.35 * (nb.jawOpen ?? 0);
+            v.jawOpen = Math.max(v.jawOpen ?? 0, beatFloorJaw);
+          }
           // B1667 (2): Sal high-arc laugh brows (browInnerUp 0.90, browOuterUp L/R 0.65, eased out with kSmile).
           const innerFloor = man === "Sal" ? 0.90 : (nb.browInnerUp ?? 0);
           v.browInnerUp = Math.max(v.browInnerUp ?? 0, kSmile * innerFloor);
@@ -124,7 +131,10 @@ export const faceAt = (input: FaceInput): Face => {
       // A spoken line owns the mouth: nothing is added to a mouth shape while it has it.
       if (isMouthShape(name, man, c)) {
         mine = fileValue ?? 0;
-        if (man === "Donnie" && name === "jawOpen" && mine > 0) mine *= DONNIE_SPEECH_JAW_SCALE;
+        if (name === "jawOpen" && mine > 0) {
+          if (man === "Donnie") mine *= DONNIE_SPEECH_JAW_SCALE;
+          else if (man === "Sal") mine = Math.max(mine * SAL_SPEECH_JAW_SCALE, beatFloorJaw);
+        }
       }
       // On a look the line marks, its lids are its own.
       else if (lineLook && LID_OF_THE_LINE.test(name)) mine = fileValue ?? 0;
