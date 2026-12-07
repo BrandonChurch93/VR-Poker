@@ -175,13 +175,13 @@
    "end": 2.67
   }
  ],
- "closures": 2,
+ "closures": 1,
  "lipToTeeth": 0,
  "pastTop": 0,
  "wordless": [
   {
    "sound": "sigh",
-   "size": 0.75,
+   "size": 0.132,
    "from": 1,
    "to": 39,
    "pulses": 1

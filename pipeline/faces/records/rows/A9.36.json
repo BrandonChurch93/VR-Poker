@@ -130,14 +130,14 @@
    "closed": true,
    "teeth": false,
    "start": 0.578,
-   "end": 0.718
+   "end": 0.657
   },
   {
    "word": 1,
    "sound": "UW1",
    "closed": false,
    "teeth": false,
-   "start": 0.718,
+   "start": 0.657,
    "end": 0.863
   },
   {
