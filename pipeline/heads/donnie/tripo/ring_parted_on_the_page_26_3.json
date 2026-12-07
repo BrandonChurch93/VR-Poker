@@ -8,7 +8,7 @@
  },
  "tiers": {
   "film": {
-   "headSha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
+   "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
    "named": {
     "still": "n26.film.png",
     "sha256": "b0b390c3323f6d08dd7a52d071797fe4b79efe1bfbf8113018accbe8beb8a2a5"
@@ -16,7 +16,7 @@
    "marked": {
     "still": "wb26.film.png",
     "sha256": "ea0c07df5f4665cdfbb501fdfd0efe2518b0dd8e58af9b940bb7ff4020c3de57",
-    "headSha256": "02c03f210bb18615255863fe7a46dabb33547816a100450915b22ceb067f7bae"
+    "headSha256": "f950ffa25b1f7fb83c47f36537f5715188df0d626c3dc143481c5abe750cf397"
    },
    "checkout": {
     "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
@@ -56,8 +56,8 @@
     "eyeLookInRight": 0.5954
    },
    "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
-   "namedStillsHeadSha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
-   "markedStillsHeadSha256": "02c03f210bb18615255863fe7a46dabb33547816a100450915b22ceb067f7bae",
+   "namedStillsHeadSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+   "markedStillsHeadSha256": "f950ffa25b1f7fb83c47f36537f5715188df0d626c3dc143481c5abe750cf397",
    "eyesFromThePicturesLeft": [
     {
      "pupilsMiddlePx": [
@@ -100,7 +100,7 @@
    ]
   },
   "rough": {
-   "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+   "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
    "named": {
     "still": "n26.rough.png",
     "sha256": "019239a87e404e273001d722b13540f9952cb4eb934b421b110ee9ca39354ca9"
@@ -108,7 +108,7 @@
    "marked": {
     "still": "wb26.rough.png",
     "sha256": "99e78d59a56ade1003e44bc734c5a6a3fef7828a786b8dec9398eb422a349aa7",
-    "headSha256": "f1dfe3f4020614c3420b9b569366c5aa608b12d1aeec3da03a74e1061b1eada6"
+    "headSha256": "dcaea82f7e8463b49d885566df0b91653659c8155a93f13053aa5043fabb988b"
    },
    "checkout": {
     "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
@@ -148,8 +148,8 @@
     "eyeLookInRight": 0.5954
    },
    "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
-   "namedStillsHeadSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
-   "markedStillsHeadSha256": "f1dfe3f4020614c3420b9b569366c5aa608b12d1aeec3da03a74e1061b1eada6",
+   "namedStillsHeadSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+   "markedStillsHeadSha256": "dcaea82f7e8463b49d885566df0b91653659c8155a93f13053aa5043fabb988b",
    "eyesFromThePicturesLeft": [
     {
      "pupilsMiddlePx": [

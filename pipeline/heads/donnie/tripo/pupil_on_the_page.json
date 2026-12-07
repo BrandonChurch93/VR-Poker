@@ -8,8 +8,8 @@
  "marked": "pipeline/heads/donnie/tripo/pupil_mark.py mark: pupil green, iris blue, a trial copy for counting",
  "tiers": {
   "rough": {
-   "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
-   "markedCopySha256": "360049cb49acf716a7a8e356341de7f5a963c10913fa563777aca45b556dc6e2",
+   "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+   "markedCopySha256": "717f24e11d5c407dc0f1beb367b869e3a3fcea2e6ca50c33133de8d45d008a27",
    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
    "look": {
     "named": {
@@ -178,8 +178,8 @@
    }
   },
   "film": {
-   "headSha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
-   "markedCopySha256": "85e6c57c0e2ed1d593c5d4d0f298d2579bc67308bc6b9ef8009f7909e88afd8c",
+   "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+   "markedCopySha256": "ec153b165b1a5ee033da2c6e6883dc85cf11705924f22d8485b535a1977b53fb",
    "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
    "look": {
     "named": {
@@ -347,6 +347,5 @@
     ]
    }
   }
- },
- "readAgain": "both tiers read again on checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8 (the joiner's 2e3f4fe7c4ede78ab40fc1f389256ea027124119 with this branch's two head files, rough sha256 205d9630 and film sha256 e5d84f06); the counting copies mark the pupil magenta (pupil_mark.py mark --pupil magenta): on this page the light's shader draws an eyeball px of high green in the white's colour, so a green pupil mark is drawn as white. Before (rough sha256 90406a6d, film sha256 657a61c8, green mark, older pages), pupilPx left and right eye of the picture: rough look 214 and 285, cards 63 and 71; film look 243 and 287, cards 87 and 70; irisPx: rough look 415 and 528, cards 155 and 212; film look 454 and 553, cards 112 and 30. B2711 (1): rough read again on sha256 fa1c1f2c (the corner rows back, commit 86a104da), handed to the tools by --head on the same scratch checkout b08c7556; its counting copies were marked anew from that file. Every number of rough reads as on sha256 205d9630; only the sha256s differ (2 values)."
+ }
 }
