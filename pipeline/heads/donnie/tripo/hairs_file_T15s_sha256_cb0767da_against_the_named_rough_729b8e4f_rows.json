@@ -1,0 +1,270 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/glb_rows_diff.py",
+ "a": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+  "bytes": 3417676
+ },
+ "b": {
+  "file": "donnie-head.rough.T15s.cb0767da.glb",
+  "sha256": "cb0767dae5eb006a124d7578a89926f756ea001760143243285244371d1870b5",
+  "bytes": 4414188
+ },
+ "draws": {
+  "eyeball_L": {
+   "primitives": [
+    1,
+    1
+   ],
+   "rows": {
+    "COLOR_0": {
+     "equal": true
+    },
+    "NORMAL": {
+     "equal": true
+    },
+    "POSITION": {
+     "equal": true
+    },
+    "indices": {
+     "equal": true
+    }
+   },
+   "shapes": {
+    "count": [
+     0,
+     0
+    ],
+    "differ": {}
+   },
+   "shapeNamesEqual": true
+  },
+  "eyeball_R": {
+   "primitives": [
+    1,
+    1
+   ],
+   "rows": {
+    "COLOR_0": {
+     "equal": true
+    },
+    "NORMAL": {
+     "equal": true
+    },
+    "POSITION": {
+     "equal": true
+    },
+    "indices": {
+     "equal": true
+    }
+   },
+   "shapes": {
+    "count": [
+     0,
+     0
+    ],
+    "differ": {}
+   },
+   "shapeNamesEqual": true
+  },
+  "head": {
+   "primitives": [
+    1,
+    1
+   ],
+   "rows": {
+    "COLOR_0": {
+     "equal": true
+    },
+    "NORMAL": {
+     "equal": true
+    },
+    "POSITION": {
+     "equal": false,
+     "pointsThatDiffer": 17,
+     "rows": [
+      1169,
+      1283,
+      1552,
+      1733,
+      3012,
+      3013,
+      3138,
+      3179,
+      4813,
+      4817,
+      4820,
+      4844,
+      4975,
+      4976,
+      6463,
+      6464,
+      6472
+     ],
+     "mostMm": 5.45
+    },
+    "TEXCOORD_0": {
+     "equal": true
+    },
+    "_FLOW": {
+     "onlyIn": "b",
+     "pointsNotZero": 1585,
+     "of": 6664
+    },
+    "_FLOWG": {
+     "onlyIn": "b",
+     "pointsNotZero": 1586,
+     "of": 6664
+    },
+    "_PART": {
+     "equal": true
+    },
+    "indices": {
+     "equal": true
+    }
+   },
+   "shapes": {
+    "count": [
+     57,
+     57
+    ],
+    "differ": {
+     "eyeBlinkLeft:POSITION": {
+      "equal": false,
+      "pointsThatDiffer": 2,
+      "rows": [
+       1733,
+       3179
+      ],
+      "mostMm": 1.626
+     },
+     "eyeBlinkRight:POSITION": {
+      "equal": false,
+      "pointsThatDiffer": 6,
+      "rows": [
+       1169,
+       1283,
+       1552,
+       3012,
+       3013,
+       3138
+      ],
+      "mostMm": 1.897
+     }
+    }
+   },
+   "shapeNamesEqual": true
+  },
+  "mouth": {
+   "primitives": [
+    1,
+    1
+   ],
+   "rows": {
+    "COLOR_0": {
+     "equal": true
+    },
+    "NORMAL": {
+     "equal": true
+    },
+    "POSITION": {
+     "equal": true
+    },
+    "_PART": {
+     "equal": true
+    },
+    "indices": {
+     "equal": true
+    }
+   },
+   "shapes": {
+    "count": [
+     15,
+     15
+    ],
+    "differ": {}
+   },
+   "shapeNamesEqual": true
+  }
+ },
+ "materials": {
+  "donnie_clay_eye": "equal",
+  "donnie_clay_face": {
+   "a": {
+    "baseColorFactor": null,
+    "metallicFactor": 0,
+    "roughnessFactor": 0.72,
+    "doubleSided": false,
+    "baseColorTexture": {
+     "bytes": 445752,
+     "sha256": "383c5e5e388558e2"
+    },
+    "normalTexture": {
+     "bytes": 882473,
+     "sha256": "cc9c204570980fcd"
+    },
+    "normalScale": 1,
+    "extensions": null
+   },
+   "b": {
+    "baseColorFactor": null,
+    "metallicFactor": 0,
+    "roughnessFactor": 1.0,
+    "doubleSided": false,
+    "baseColorTexture": {
+     "bytes": 445752,
+     "sha256": "383c5e5e388558e2"
+    },
+    "metallicRoughnessTexture": {
+     "bytes": 893,
+     "sha256": "2f8a0e1fca6049c4"
+    },
+    "normalTexture": {
+     "bytes": 887222,
+     "sha256": "a8cbd12f5590cb86"
+    },
+    "normalScale": 1,
+    "extensions": null
+   }
+  },
+  "donnie_clay_mouth": "equal"
+ },
+ "pictures": {
+  "a": [
+   {
+    "bytes": 445752,
+    "sha256": "383c5e5e388558e2"
+   },
+   {
+    "bytes": 882473,
+    "sha256": "cc9c204570980fcd"
+   }
+  ],
+  "b": [
+   {
+    "bytes": 445752,
+    "sha256": "383c5e5e388558e2"
+   },
+   {
+    "bytes": 887222,
+    "sha256": "a8cbd12f5590cb86"
+   },
+   {
+    "bytes": 889,
+    "sha256": "aa355f465c45a631"
+   },
+   {
+    "bytes": 893,
+    "sha256": "2f8a0e1fca6049c4"
+   }
+  ]
+ },
+ "picturesNoMaterialUses": {
+  "a": [],
+  "b": [
+   2
+  ]
+ },
+ "nodesEqual": true,
+ "skinsEqual": true
+}
