@@ -48,6 +48,15 @@ const MEN = {
   Donnie: { lineId: "F1.31", mouth: [0.859, 1.23, 0], facing: [-1, 0, 0] },
 }[MAN];
 if (LINE) MEN.lineId = LINE;
+// --looks vince=-0.859,1.23,0;sal=0,1.2,-0.859 draws each still once for each named place his look rests on, in place
+// of the seat's eye (the file's name then carries _look-<name>). --lamp 0 draws with the room's lamp at that level
+// (world.room.lamp.level, 0 dark to 1 full; 0 also sets it off), the file's name carrying _lamp<level>. Without
+// either word the stills and their names are as they were (B2360 (3) two: the teeth's tone with his head turned to
+// each neighbour, thrown back, and with the lamp out).
+// A look may carry a lamp level of its own after an @ (dark=0,1.25,0.898@0); the looks without one are then drawn at 1.
+const LAMP = flag("lamp") === null ? null : Number(flag("lamp"));
+const LOOKS = flag("looks") ? flag("looks").split(";").map((s) => { const [name, rest] = s.split("="); const [at, lamp] = rest.split("@"); return { name, at: at.split(",").map(Number), lamp: lamp === undefined ? null : Number(lamp) }; }) : [{ name: null, at: SEAT_EYE, lamp: null }];
+const OWN_LAMPS = LOOKS.some((l) => l.lamp !== null);
 const seatFov = 70;
 const zoom = (times) => (2 * Math.atan(Math.tan((seatFov * Math.PI) / 360) / times) * 180) / Math.PI;
 const turned = ([x, y, z], deg) => { const a = (deg * Math.PI) / 180; return [x * Math.cos(a) + z * Math.sin(a), y, -x * Math.sin(a) + z * Math.cos(a)]; };
@@ -101,8 +110,8 @@ for (const tier of TIERS) {
     await page.evaluate(() => window.vrPoker.step(60));
     for (const view of VIEWS) {
       const cam = CAMS[view];
-      for (const expr of FACES) for (const T of expr === "laugh" || expr === "smile" ? TICKS : [null]) {
-        const url = await page.evaluate(({ man, lineId, cam, expr, look, T }) => {
+      for (const expr of FACES) for (const T of expr === "laugh" || expr === "smile" ? TICKS : [null]) for (const lk of LOOKS) {
+        const url = await page.evaluate(({ man, lineId, cam, expr, look, T, lamp }) => {
           const w = window.vrPoker.state();
           const baseTick = 1200;
           w.tick = baseTick + (T ?? 60);
@@ -120,10 +129,11 @@ for (const tier of TIERS) {
           }
           m.lookPoint = look; m.lookFromPoint = look; m.lookFromEyes = look; m.lookFromShoulders = look; m.lookFromStand = look;
           m.lookSince = baseTick - 120;
+          if (lamp !== null) { w.room.lamp.on = lamp > 0; w.room.lamp.level = lamp; }
           window.vrPoker.setCamera(cam.from, cam.aim, cam.fov);
           return window.vrPoker.still("eyes");
-        }, { man: MAN, lineId: MEN.lineId, cam, expr, look: SEAT_EYE, T });
-        const file = `${OUT}/${MAN.toLowerCase()}_${tier}_${view}_${SERVE ? AS : expr}${T === null ? "" : `_t${T}`}.png`;
+        }, { man: MAN, lineId: MEN.lineId, cam, expr, look: lk.at, T, lamp: lk.lamp !== null ? lk.lamp : OWN_LAMPS ? 1 : LAMP });
+        const file = `${OUT}/${MAN.toLowerCase()}_${tier}_${view}_${SERVE ? AS : expr}${T === null ? "" : `_t${T}`}${lk.name ? `_look-${lk.name}` : ""}${lk.lamp !== null ? `_lamp${lk.lamp}` : LAMP === null ? "" : `_lamp${LAMP}`}.png`;
         writeFileSync(file, pngOf(url));
         if (T !== null) {
           const back = await page.evaluate((man) => { const w = window.vrPoker.state(); return { tick: w.tick, since: w.men[man].actionSince, action: w.men[man].action }; }, MAN);

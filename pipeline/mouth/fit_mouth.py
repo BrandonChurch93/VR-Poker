@@ -1116,11 +1116,25 @@ def main():
         report["teethLight"] = tl
         # teethLift: the teeth's middle tones brought up toward their palest point, c -> 1 - (1 - c) ** teethLift, a number
         # of 1 or more a tier (1: nothing). 0 stays 0 and 1 stays 1, the order of the shading is kept, nothing passes 1.
+        # A row may have a lift of its own (B2360 (3) one: the lower row reads under the upper from one paint):
+        # {"1": upper, "2": lower}, whole or under a tier's name. A fit with one number is left byte for byte as it was.
         lift = fit.get("teethLift", 1.0)
-        lift = float(lift.get(a.tier, 1.0)) if isinstance(lift, dict) else float(lift)
-        assert lift >= 1.0, "teethLift is 1 or more: it never darkens"
-        pc[tooth] = 1.0 - (1.0 - np.clip(pc[tooth], 0.0, 1.0)) ** lift
-        report["teethLift"] = lift
+        if isinstance(lift, dict) and a.tier in lift:
+            lift = lift[a.tier]
+        if isinstance(lift, dict) and ("1" in lift or "2" in lift):
+            said = {}
+            for prt in (1, 2):
+                lf = float(lift.get(str(prt), 1.0))
+                assert lf >= 1.0, "teethLift is 1 or more: it never darkens"
+                row = tooth & (pp_all == prt)
+                pc[row] = 1.0 - (1.0 - np.clip(pc[row], 0.0, 1.0)) ** lf
+                said[str(prt)] = lf
+            report["teethLift"] = said
+        else:
+            lift = float(lift.get(a.tier, 1.0)) if isinstance(lift, dict) else float(lift)
+            assert lift >= 1.0, "teethLift is 1 or more: it never darkens"
+            pc[tooth] = 1.0 - (1.0 - np.clip(pc[tooth], 0.0, 1.0)) ** lift
+            report["teethLift"] = lift
         # teethBackShade {"from": z, "to": z, "gain": g [, "lower": g]}: the teeth darken toward the back of the arch as a
         # mouth's own do (the readers on Sal's m1 and my eye on Vince's trial: "white blocks at the right end of the
         # lower row"). z is the piece's own millimetres (0 at the front teeth, about -35 at the last); a tooth's colour
