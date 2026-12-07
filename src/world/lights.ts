@@ -506,10 +506,16 @@ export const HAND_SKIN_NAMES: ReadonlySet<string> = new Set([
   "right_hand_clay",
 ]);
 
-/** B1332 (2): Unified player-hand skin lift & de-orange grade (identical on `rough` `_part < 0.5` and `film` clay meshes). */
+/** B1332 (2) / B2089 (3): Unified player-hand skin grade (identical on `rough` `_part < 0.5` and `film` clay meshes). */
 export const PLAYER_HAND_SKIN_GRADE = {
-  desat: 0.34,
-  scale: [2.15, 2.25, 2.38] as readonly [number, number, number],
+  desat: 0.18,
+  scale: [0.62, 0.63, 0.68] as readonly [number, number, number],
+} as const;
+
+/** B2089 (3) / B2154 (1): Unified player-hand denim cuff & sleeve grade (identical on `rough` `_part == 1` and `film` denim cuff/sleeve meshes). */
+export const PLAYER_HAND_CUFF_GRADE = {
+  desat: 0.28,
+  scale: [0.68, 0.73, 0.77] as readonly [number, number, number],
 } as const;
 
 /** Player-hand denim cuff mesh names without `_part` (`film` tier) that receive the cuff lift directly. */
@@ -799,6 +805,10 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
           const hsDesat = PLAYER_HAND_SKIN_GRADE.desat;
           const skinLiftGlsl = `float sY = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(sY), ${hsDesat.toFixed(4)}) * vec3(${hsR.toFixed(4)}, ${hsG.toFixed(4)}, ${hsB.toFixed(4)});`;
+          const [hcR, hcG, hcB] = PLAYER_HAND_CUFF_GRADE.scale;
+          const hcDesat = PLAYER_HAND_CUFF_GRADE.desat;
+          const cuffLiftGlsl = `float cY = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(cY), ${hcDesat.toFixed(4)}) * vec3(${hcR.toFixed(4)}, ${hcG.toFixed(4)}, ${hcB.toFixed(4)});`;
           const prevCompile = mat.onBeforeCompile;
           const prevKey = mat.customProgramCacheKey?.bind(mat);
           mat.customProgramCacheKey = () =>
@@ -825,8 +835,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   if (vHandPart < 0.5) {
     ${skinLiftGlsl}
   } else if (vHandPart > 0.5 && vHandPart < 1.5) {
-    float cY = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
-    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(cY), 0.18) * vec3(1.65, 2.20, 2.00);
+    ${cuffLiftGlsl}
   }
 }`,
               );
@@ -855,8 +864,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
                 "#include <map_fragment>",
                 "world.lights:handCuffMap",
                 `if (dot(uHandFillColor, vec3(1.0)) > 0.0001) {
-  float cY = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
-  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(cY), 0.18) * vec3(1.65, 2.20, 2.00);
+  ${cuffLiftGlsl}
 }`,
               );
               fs = injectBlockOnce(
