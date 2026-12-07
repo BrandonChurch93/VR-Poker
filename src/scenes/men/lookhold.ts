@@ -54,3 +54,23 @@ export const withShouldersHeld = <F extends { eyes: { left: Turn; right: Turn };
   };
   return { ...face, eyes: { left: eye(face.eyes.left, true), right: eye(face.eyes.right, false) }, shoulders: { yaw: heldYaw } };
 };
+
+/**
+ * True while a card of the man's is on its way between his row and his hand and no path moves it (the table's
+ * `data.fanUp`, src/scenes/table/cards.ts `stepFanWays`; the same cards that function calls `on`).
+ */
+export const cardOnWay = (world: unknown, man: string): boolean => {
+  const list = (world as { things?: { list?: readonly ({ kind?: unknown; where?: unknown; heldBy?: unknown; data?: Record<string, unknown> } | null | undefined)[] } } | null | undefined)?.things?.list;
+  if (!Array.isArray(list)) return false;
+  for (const t of list) {
+    if (!t || t.kind !== "card" || !t.data || t.data.seat !== man || typeof t.data.fanUp !== "number" || !Number.isFinite(t.data.fanUp) || t.data.path) continue;
+    if ((t.data.spot === "fan" || t.data.spot === "row") && t.where !== "away" && t.heldBy === null) return true;
+  }
+  return false;
+};
+
+/** The ticks gone since the man's body's last step: his body steps on the ticks a whole number of puppet steps from his action's start (src/scenes/men/drawn.ts). */
+export const sinceBodyStep = (tick: number, actionSince: number, k: number): number => {
+  if (!Number.isFinite(tick) || !Number.isFinite(actionSince) || !(k > 1)) return 0;
+  return (((tick - actionSince) % k) + k) % k;
+};

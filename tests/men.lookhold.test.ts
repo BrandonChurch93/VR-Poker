@@ -25,7 +25,7 @@ import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { emptyWorld, type ManState } from "../src/core/world";
-import { onHoldsWay } from "../src/scenes/men/lookhold";
+import { cardOnWay, onHoldsWay, sinceBodyStep } from "../src/scenes/men/lookhold";
 import { seatSal, type BuiltSal } from "../src/scenes/sal/built/man";
 import glass from "../src/scenes/sal/built/glass.json";
 import { joinFromDisk } from "../src/scenes/sal/built/testing";
@@ -50,6 +50,32 @@ describe("the rule alone", () => {
     expect(onHoldsWay(-1, row)).toBe(false);
     expect(onHoldsWay(NaN, row)).toBe(false);
     expect(onHoldsWay(3, undefined)).toBe(false);
+  });
+
+  // The lead's B2254 (2), Dec 7, 2026: a card of his on its way between row and hand (the table's `stepFanWays`)
+  // goes on between two steps of his body, so on those ticks the look does not turn his shoulders. The whole
+  // night's row is the table's own, tests/table.fansteps (0 ticks over 5 mm), and is not copied here.
+  it("a card is on its way between row and hand while it has a count of the way and no path", () => {
+    const card = (data: Record<string, unknown>, more: Record<string, unknown> = {}) => ({ things: { list: [null, { kind: "chip", data: { seat: "Sal", fanUp: 3, spot: "fan" }, where: "table", heldBy: null }, { kind: "card", where: "table", heldBy: null, data, ...more }] } });
+    expect(cardOnWay(card({ seat: "Sal", fanUp: 3, spot: "fan" }), "Sal")).toBe(true);
+    expect(cardOnWay(card({ seat: "Sal", fanUp: 0, spot: "row" }), "Sal")).toBe(true);
+    expect(cardOnWay(card({ seat: "Sal", fanUp: 3, spot: "fan" }), "Donnie")).toBe(false);
+    expect(cardOnWay(card({ seat: "Sal", spot: "fan" }), "Sal")).toBe(false);
+    expect(cardOnWay(card({ seat: "Sal", fanUp: NaN, spot: "fan" }), "Sal")).toBe(false);
+    expect(cardOnWay(card({ seat: "Sal", fanUp: 3, spot: "fan", path: true }), "Sal")).toBe(false);
+    expect(cardOnWay(card({ seat: "Sal", fanUp: 3, spot: "deck" }), "Sal")).toBe(false);
+    expect(cardOnWay(card({ seat: "Sal", fanUp: 3, spot: "fan" }, { where: "away" }), "Sal")).toBe(false);
+    expect(cardOnWay(card({ seat: "Sal", fanUp: 3, spot: "fan" }, { heldBy: "player" }), "Sal")).toBe(false);
+    expect(cardOnWay(null, "Sal")).toBe(false);
+    expect(cardOnWay({}, "Sal")).toBe(false);
+  });
+
+  it("the ticks gone since his body's last step: 0 on the ticks whole puppet steps from his action's start", () => {
+    expect([100, 101, 102, 103, 104].map((t) => sinceBodyStep(t, 100, 4))).toEqual([0, 1, 2, 3, 0]);
+    expect(sinceBodyStep(99, 100, 4)).toBe(3);
+    expect(sinceBodyStep(NaN, 100, 4)).toBe(0);
+    expect(sinceBodyStep(101, NaN, 4)).toBe(0);
+    expect(sinceBodyStep(101, 100, 1)).toBe(0);
   });
 });
 

@@ -44,6 +44,34 @@ export const AHEAD_BONES: Readonly<Record<"L" | "R", readonly string[]>> = {
   L: ["shoulder_L", "upper_arm_L", "forearm_L"],
   R: ["shoulder_R", "upper_arm_R", "forearm_R"],
 };
+/**
+ * THE LOOK'S TURN OF THE SHOULDERS PACED AFTER A CHANGE OF ACTION (the lead's B2092 (2), B2113 (6), B2153 (3) and
+ * B2183, Dec 6, 2026: "a wrist's pace in drawn.ts that counts the look's turn of the shoulders"). The lay-out above
+ * paces the wrists as the arms carry them; the look's turn of the shoulders (the bone that carries both arms) came
+ * on top of it, unpaced. MEASURED on c51ac0e8, three nights with the list read (seeds 2, 1987, 3), 4 ticks over
+ * WRIST_PACE_M, each a step the lay-out or the clip had at 47 to 58 mm with the shoulders turning on it: Vince R
+ * 65.3 mm (seed 2 tick 71,388: a cut out of a sip, the sip's share of the look given back 0.741 -> 0.593 on a look
+ * of 8.4 degrees, the shoulders -2.19 -> -3.55), Donnie R 61.0 mm (seed 1987 tick 6,064: the look's own fall 5.24
+ * -> 2.49 degrees on his sip's step 1), Vince L 61.2 and 61.4 mm (seed 3 ticks 87,492 and 87,496: the look's own
+ * return, 1.55 degrees a step).
+ * The pace: on the action's drawn step `i` (1 on its first) the shoulders' yaw of the look stands no further from
+ * where it stood on the step before the action's first than `shouldersBandAt(i)`: SHOULDERS_PACE_RAD a step through
+ * the steps a going-over may last (OVER_MOST_STEPS), SHOULDERS_FREE_RAD a step after them. The head takes what the
+ * shoulders leave (`lookPaced`, src/scenes/men/sip.ts), so the look's whole turn is what the faces' reader gave.
+ * In a sip the pace is laid before the sip's taking-off of the look's turn, which then takes off what is left by
+ * its own shares: at the grab the shoulders stand at 0 as before.
+ * SHOULDERS_PACE_RAD, STARTING NUMBER 0.25 degrees: the lay-out leaves 2.0 mm between its aim and the bar, and at
+ * 71,388 the wrist goes 6.6 mm for a degree of the shoulders (MEASURED: 65.3 mm with -1.36 degrees, 56.0 mm with
+ * +0.05), so a quarter of a degree is 1.7 mm. SHOULDERS_FREE_RAD, STARTING NUMBER 1.5 degrees. From the step on
+ * which the band is SHOULDERS_BAND_MOST_RAD (twice the most the faces' reader turns the shoulders,
+ * config faces.live.shoulderMaxDegrees 20) nothing is paced and the step before is not read.
+ */
+export const SHOULDERS_PACE_RAD = (0.25 * Math.PI) / 180;
+export const SHOULDERS_FREE_RAD = (1.5 * Math.PI) / 180;
+export const SHOULDERS_BAND_MOST_RAD = (40 * Math.PI) / 180;
+/** How far from where it stood before the action's first step the look's turn of the shoulders may stand on the action's drawn step `i` (1 on its first), radians. */
+export const shouldersBandAt = (i: number): number =>
+  i <= 0 ? 0 : SHOULDERS_PACE_RAD * Math.min(i, OVER_MOST_STEPS) + SHOULDERS_FREE_RAD * Math.max(0, i - OVER_MOST_STEPS);
 /** The rungs of the ladder from 0 to 1 a going-over's mixes stand on. STARTING NUMBER: 100 (a fifth is 20 rungs). */
 export const MIX_RUNGS = 100;
 

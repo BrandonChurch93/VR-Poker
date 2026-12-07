@@ -15,8 +15,9 @@ import { VINCE } from "../character";
 import { attachVinceProps, type VinceSeatProps } from "../puppet/props";
 import { faceBodyOf, frameOf, poseOf } from "../../sal/puppet/pose";
 import { enteredOf, HOME_PERFORMANCE, performanceAt, playedFor, type Now } from "./played";
+import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../../men/drawn";
 import { makePoser } from "../../men/mix";
-import { lookEased, lookOffAt, lookOffsAt, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, sipRowOf, type HoldPose, type LookOff, type SipRow } from "../../men/sip";
+import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, sipRowOf, type HoldPose, type LookOff, type SipRow } from "../../men/sip";
 
 export const BREATH_M = VINCE.idle.breathM;
 export const CHEST = "chest";
@@ -290,7 +291,10 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         const scale = Math.abs(total) > 1e-9 ? to / total : 0;
         return { ...f, head: { ...f.head, yaw: f.head.yaw * scale }, shoulders: { yaw: f.shoulders.yaw * scale } };
       };
-      const faceOf = (at: number, offNow: number | LookOff, held: { lo: number; hi: number; weight: number } | null = null): Face => {
+      type Pace = { before: number; band: number; sip: boolean };
+      const eased = (f: Face, offNow: number | LookOff, pace: Pace | null): Face =>
+        !pace ? lookEased(f, offNow) : pace.sip ? lookEased(lookPaced(f, pace.before, pace.band), offNow) : lookPaced(lookEased(f, offNow), pace.before, pace.band);
+      const faceOf = (at: number, offNow: number | LookOff, held: { lo: number; hi: number; weight: number } | null = null, pace: Pace | null = null): Face => {
         let face: Face;
         if (head.eyes.left && head.eyes.right) {
           _v.copy(head.eyes.left.getWorldPosition(_a)).add(head.eyes.right.getWorldPosition(_b)).multiplyScalar(0.5);
@@ -322,7 +326,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
             stepped: man.stepped,
             head: head.numbers,
           });
-        face = lookEased(keptIn(read(), held), offNow);
+        face = eased(keptIn(read(), held), offNow, pace);
         if (head.eyes.left && head.eyes.right) {
           // Read a second time from where his eyes stand once the neck, the head and the shoulders have taken
           // their turns: a turn of the head carries the eyes some centimetres to the side, and aimed from where
@@ -347,7 +351,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
           body.head.quaternion.copy(_keepHead);
           chest.quaternion.copy(_keepChest);
           root.updateMatrixWorld(true);
-          face = lookEased(keptIn(read(), held), offNow);
+          face = eased(keptIn(read(), held), offNow, pace);
         }
         return face;
       };
@@ -374,7 +378,19 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         poseDrawn(drawn);
         root.updateMatrixWorld(true);
       }
-      face = o.face ?? faceOf(tick, offs, held);
+      // The look's turn of the shoulders paced after a change of action (src/scenes/men/drawn.ts, `shouldersBandAt`):
+      // where it stood on the step before the action's first, read as that step was drawn (in a sip: before the
+      // sip's taking-off, which is laid on the paced turn).
+      let pace: Pace | null = null;
+      if (!o.face && !o.play) {
+        const band = shouldersBandAt(Math.floor((tick - s.actionSince) / k) + 1);
+        const entered = band < SHOULDERS_BAND_MOST_RAD ? enteredOf(s, k, names) : null;
+        if (entered) {
+          const sip = now.as === "PLAYS" && sips.has(now.name);
+          pace = { before: faceOf(lookTickBefore(s), sip ? 0 : lookOffsAt(sips, entered.before, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince), held).shoulders.yaw, band, sip };
+        }
+      }
+      face = o.face ?? faceOf(tick, offs, held, pace);
       if (!o.face) {
         yawBefore = (d) => {
           root.updateMatrixWorld(true);
