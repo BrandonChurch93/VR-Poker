@@ -2962,3 +2962,14 @@ Heads: scratches 29d5ab6e (next21 44612915 + table 6a92fe0b + shop cd17256b) and
   sure; the pen's 0 a D or a 6, its 1 a 7 or a slash, its 2 a Z, its sign a squiggle; p3's slanted strike not
   taken. What he could not name: the ring at the right of the bottom strip is the card's coffee ring
   (drawCoffeeRing), and the bowl of the sixth tile is the peanuts.
+
+## 2:47 AM MT, Dec 7 — the dollar sign's bar ends clear of the tile's edge; the nought's still row read by ink across the stroke; the pen's 1 and 0
+
+Heads: scratch bee1bc94 = t0 a0a18a47 (next21 44612915 + the table's 6a92fe0b) + 4ce91772 (the dollar sign's rows and bar, NOT pushed: the lead's B2354 (2) holds it until a fresh reader has named the sign).
+
+- MEASURED on bee1bc94, clean tree: tsc 0; shop 66 files 742 rows: 740 passed, 0 failed, 2 expected failures, 216.02 s; talk 21 files 217 of 217, 196.33 s; tests/table.dealjoin 5 of 5, 58.86 s; tests/shop.economy-stress 12 of 12, 68.76 s; tests/hands.playthrough 6 of 6, 46.17 s. tests/shop.canvas.browser: 4 passed, 1 failed, 49.13 s, the failing row the same by name as on 29d5ab6e without the change (the nought's darkest px: 1.04, 0.87, 0.73, 1.00).
+- MEASURED by the rows on 4ce91772: the bar 1.77 px wide at the seat, 1.37 px over the sign's head, 0.49 px under its foot, its lower end 0.106 of the type (1.03 px) clear of the tile's edge.
+- The nought's still row (B2354, 1: a fault of the measure). MEASURED on the rough stills of both places of the card (old: 21df49a1; new: 943de561), ink a stroke takes out of the paper summed across the stroke on the figure's middle row(s), px of full ink, cut at the valley on both sides: old place, the 1 / the 0's left / right / the lesser side over the 1: 1.61 1.93 1.87 1.16 | 1.61 1.74 1.75 1.08 | 1.59 1.94 1.95 1.22 | 1.85 1.75 1.69 0.92. New place: 1.60 1.85 1.74 1.08 | 1.69 1.71 1.67 0.99 | 1.51 1.93 1.82 1.21 | 1.70 1.66 1.67 0.98. The lead words the row; no pin moved, no weight changed. UNKNOWN: a third place.
+- The pen's 1 and 0 (B2343, 4; B2354, 3: the shear's row, B1871 not lifted). MEASURED on the face's own glyphs, 1,000 px: the 0's long axis 22.1 degrees from the upright, the 1's 7.0; the shear that stands each upright is 0.164 (the 0) and 0.114 (the 1) of the height. The 0 is 0.287 of the type wide at 0.2 of its height from the top, 0.553 at the middle, 0.603 at 0.8: a loop with a narrow top; a shear leaves these widths as they are. The face's O and o are the same loop. Seen from the seat the card shows 0.65 px across to 0.46 up per px of its canvas, so the pen's 0 (0.631 by 0.784 of the type) stands 1.14 times as wide as high there. UNKNOWN: what a reader names them once sheared.
+- Named difference kept: tests/shop.buy.short's tick 22,328 on the event against 22,329 in the engine's list, seed 122 (B2328, 2: left as it is).
+- Free: 1039 MB.
