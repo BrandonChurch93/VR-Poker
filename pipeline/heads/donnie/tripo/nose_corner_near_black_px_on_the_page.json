@@ -20,64 +20,49 @@
  "whoseBar": "the lead's, B2150 (4) (b)",
  "heads": {
   "named.rough": {
-   "sha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+   "sha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
    "tier": "rough",
    "stills": {
     "13.3": {
      "still": "named.rough.held.13.3.gl.png",
-     "stillSha256": "b2a3105f8c114080c3e7cecd00f0ca1db3212925ebf837f819d1056998fec3ab",
+     "stillSha256": "b6656eeab29d4e9742b00668a8c2b8eec6c610c1561e384a1fea94e3da3e18a7",
      "box": [
-      706,
-      262,
-      736,
-      292
+      750,
+      260,
+      780,
+      290
      ],
-     "nearBlackPx": 4,
-     "nearBlackPxAre": [
-      [
-       720,
-       276,
-       [
-        39,
-        10,
-        5
-       ]
-      ],
-      [
-       719,
-       277,
-       [
-        35,
-        9,
-        5
-       ]
-      ],
-      [
-       718,
-       278,
-       [
-        37,
-        11,
-        6
-       ]
-      ],
-      [
-       717,
-       279,
-       [
-        39,
-        12,
-        7
-       ]
+     "boxLaidOnTheEyeBy": {
+      "markedStill": "wb.rough.held.13.3.gl.png",
+      "markedStillSha256": "d7de1ac4db6fcc8e1e7c53ad9f4835eff553f9f3c11652598b7ee68b8fd8fa72",
+      "markedCopySha256": "3cc5ed76dd528306324d6669855db8f62046b817412ca933b48a698930230b08",
+      "xEnd": 764,
+      "yMid": 275,
+      "picturesRightEyesBallBoxPx": [
+       764,
+       258,
+       847,
+       292
       ]
-     ],
+     },
+     "inTheFixedBox": {
+      "box": [
+       706,
+       262,
+       736,
+       292
+      ],
+      "nearBlackPx": 0
+     },
+     "ofThemOnTheBallInTheMarkedStill": 0,
+     "nearBlackPx": 0,
+     "nearBlackPxAre": [],
      "ofThemJoinedToANearBlackPatchOver60Px": 0,
      "drawerAsked": "gl",
      "checkout": {
-      "commit": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8",
+      "commit": "f09537558fc4a9799ea2203cf0bade71c09c86f4",
       "parents": [
-       "165cafa098757cda647e010bc67fd7e0b19f48c9",
-       "f379a9d3adefb7ac8de3a4f6cd142f2caad7d09b"
+       "75eaf0d881e49173de93a9a003b10c55776f139f"
       ],
       "filesThatDifferFromTheCommit": 0
      },
@@ -99,44 +84,76 @@
       1.25,
       0.898
      ],
-     "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
      "eyeShapesThePageHadSetAtTheStill": {
-      "eyeBlinkLeft": 0.0101,
-      "eyeLookDownLeft": 0.057,
-      "eyeLookOutLeft": 0.4296,
-      "eyeBlinkRight": 0.0101,
-      "eyeLookDownRight": 0.057,
-      "eyeLookInRight": 0.5989
+      "eyeBlinkLeft": 0.0107,
+      "eyeLookDownLeft": 0.0579,
+      "eyeLookOutLeft": 0.0637,
+      "eyeBlinkRight": 0.0107,
+      "eyeLookDownRight": 0.0579,
+      "eyeLookInRight": 0.2081
      },
      "ballsTurnAtTheStillDeg": {
       "eyeball_L": {
-       "downInTheNodesOwnAxes": 2.96,
-       "toHisLeft": 13.75
+       "downInTheNodesOwnAxes": 2.77,
+       "toHisLeft": -4.06
       },
       "eyeball_R": {
-       "downInTheNodesOwnAxes": 2.96,
-       "toHisLeft": 17.97
+       "downInTheNodesOwnAxes": 4.32,
+       "toHisLeft": 10.5
       }
      }
     },
     "26.3": {
      "still": "named.rough.held.26.3.gl.png",
-     "stillSha256": "6b6bd24cabf6e2c683d0d7e3dfb46cf85456f834db461999eeeb352fad453258",
+     "stillSha256": "d7b38e3d3deaecdf43fcd69a6aa4ca00df671a55a1557b295766917f6ed1d364",
      "box": [
-      673,
+      695,
       304,
-      690,
+      712,
       330
      ],
-     "nearBlackPx": 0,
-     "nearBlackPxAre": [],
+     "boxLaidOnTheEyeBy": {
+      "markedStill": "wb.rough.held.26.3.gl.png",
+      "markedStillSha256": "db23370093329df7038618f198bf44f4cac0c6ba6a03c20ee0d8832e24fed885",
+      "markedCopySha256": "3cc5ed76dd528306324d6669855db8f62046b817412ca933b48a698930230b08",
+      "xEnd": 702,
+      "yMid": 317,
+      "picturesRightEyesBallBoxPx": [
+       702,
+       309,
+       743,
+       325
+      ]
+     },
+     "inTheFixedBox": {
+      "box": [
+       673,
+       304,
+       690,
+       330
+      ],
+      "nearBlackPx": 0
+     },
+     "ofThemOnTheBallInTheMarkedStill": 1,
+     "nearBlackPx": 1,
+     "nearBlackPxAre": [
+      [
+       711,
+       322,
+       [
+        40,
+        10,
+        6
+       ]
+      ]
+     ],
      "ofThemJoinedToANearBlackPatchOver60Px": 0,
      "drawerAsked": "gl",
      "checkout": {
-      "commit": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8",
+      "commit": "f09537558fc4a9799ea2203cf0bade71c09c86f4",
       "parents": [
-       "165cafa098757cda647e010bc67fd7e0b19f48c9",
-       "f379a9d3adefb7ac8de3a4f6cd142f2caad7d09b"
+       "75eaf0d881e49173de93a9a003b10c55776f139f"
       ],
       "filesThatDifferFromTheCommit": 0
      },
@@ -158,23 +175,23 @@
       1.25,
       0.898
      ],
-     "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
      "eyeShapesThePageHadSetAtTheStill": {
-      "eyeBlinkLeft": 0.0101,
-      "eyeLookDownLeft": 0.057,
-      "eyeLookOutLeft": 0.4296,
-      "eyeBlinkRight": 0.0101,
-      "eyeLookDownRight": 0.057,
-      "eyeLookInRight": 0.5989
+      "eyeBlinkLeft": 0.0107,
+      "eyeLookDownLeft": 0.0579,
+      "eyeLookOutLeft": 0.0637,
+      "eyeBlinkRight": 0.0107,
+      "eyeLookDownRight": 0.0579,
+      "eyeLookInRight": 0.2081
      },
      "ballsTurnAtTheStillDeg": {
       "eyeball_L": {
-       "downInTheNodesOwnAxes": 2.96,
-       "toHisLeft": 13.75
+       "downInTheNodesOwnAxes": 2.77,
+       "toHisLeft": -4.06
       },
       "eyeball_R": {
-       "downInTheNodesOwnAxes": 2.96,
-       "toHisLeft": 17.97
+       "downInTheNodesOwnAxes": 4.32,
+       "toHisLeft": 10.5
       }
      }
     }
@@ -1152,5 +1169,6 @@
     }
    }
   }
- }
+ },
+ "boxesNote": "the fixed boxes; a still read with --marked carries its own box, laid on the eye (see the tool)"
 }

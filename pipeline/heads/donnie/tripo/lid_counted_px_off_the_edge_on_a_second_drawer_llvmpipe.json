@@ -5,12 +5,11 @@
  "readings": {
   "rough": {
    "first": {
-    "headSha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+    "headSha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
     "checkout": {
-     "commit": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8",
+     "commit": "f09537558fc4a9799ea2203cf0bade71c09c86f4",
      "parents": [
-      "165cafa098757cda647e010bc67fd7e0b19f48c9",
-      "f379a9d3adefb7ac8de3a4f6cd142f2caad7d09b"
+      "75eaf0d881e49173de93a9a003b10c55776f139f"
      ],
      "changedFiles": 0
     },
@@ -21,18 +20,18 @@
     "tick": 1905,
     "action": "idle",
     "cut": {
-     "x": 283,
-     "y": 294,
+     "x": 281,
+     "y": 295,
      "w": 340,
      "h": 140
     },
     "eyeShapesThePageHadSet": {
-     "eyeBlinkLeft": 0.0172,
-     "eyeLookDownLeft": 0.0575,
+     "eyeBlinkLeft": 0.0199,
+     "eyeLookDownLeft": 0.0666,
      "eyeLookInLeft": 0.9,
-     "eyeBlinkRight": 0.0172,
-     "eyeLookDownRight": 0.0575,
-     "eyeLookOutRight": 0.9
+     "eyeBlinkRight": 0.0199,
+     "eyeLookDownRight": 0.0666,
+     "eyeLookOutRight": 0.7067
     },
     "drawer": {
      "renderer": "ANGLE (Mesa, llvmpipe (LLVM 22.1.2 256 bits), OpenGL 4.6)",
@@ -41,33 +40,33 @@
     },
     "draws": [
      {
-      "a4Sha256": "c40da2190983fce7ff2bcc7631af2d69d7d5a0786ed9e182bbee81f6f1d2cb13",
-      "counted": 36,
+      "a4Sha256": "9e183efdd5fde5c4a08c7f7b3361f27628742c723e0460ca4e6e5d55c30e9be7",
+      "counted": 48,
       "countedThatTouchNoPxOfABall": [],
-      "countedOnTheOpeningsOwnEdge": 36,
+      "countedOnTheOpeningsOwnEdge": 48,
       "openingsWholeEdgePx": {
-       "eyeball_L": 207,
-       "eyeball_R": 106
+       "eyeball_L": 215,
+       "eyeball_R": 110
       }
      },
      {
-      "a4Sha256": "c40da2190983fce7ff2bcc7631af2d69d7d5a0786ed9e182bbee81f6f1d2cb13",
-      "counted": 36,
+      "a4Sha256": "9e183efdd5fde5c4a08c7f7b3361f27628742c723e0460ca4e6e5d55c30e9be7",
+      "counted": 48,
       "countedThatTouchNoPxOfABall": [],
-      "countedOnTheOpeningsOwnEdge": 36,
+      "countedOnTheOpeningsOwnEdge": 48,
       "openingsWholeEdgePx": {
-       "eyeball_L": 207,
-       "eyeball_R": 106
+       "eyeball_L": 215,
+       "eyeball_R": 110
       }
      },
      {
-      "a4Sha256": "c40da2190983fce7ff2bcc7631af2d69d7d5a0786ed9e182bbee81f6f1d2cb13",
-      "counted": 36,
+      "a4Sha256": "9e183efdd5fde5c4a08c7f7b3361f27628742c723e0460ca4e6e5d55c30e9be7",
+      "counted": 48,
       "countedThatTouchNoPxOfABall": [],
-      "countedOnTheOpeningsOwnEdge": 36,
+      "countedOnTheOpeningsOwnEdge": 48,
       "openingsWholeEdgePx": {
-       "eyeball_L": 207,
-       "eyeball_R": 106
+       "eyeball_L": 215,
+       "eyeball_R": 110
       }
      }
     ],
@@ -75,12 +74,11 @@
     "count": 0
    },
    "cards": {
-    "headSha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+    "headSha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
     "checkout": {
-     "commit": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8",
+     "commit": "f09537558fc4a9799ea2203cf0bade71c09c86f4",
      "parents": [
-      "165cafa098757cda647e010bc67fd7e0b19f48c9",
-      "f379a9d3adefb7ac8de3a4f6cd142f2caad7d09b"
+      "75eaf0d881e49173de93a9a003b10c55776f139f"
      ],
      "changedFiles": 0
     },
@@ -104,33 +102,33 @@
     },
     "draws": [
      {
-      "a4Sha256": "b52d5babe01d31838c466ef9d78c647d632c551bd0e42b231bede69f822d2693",
-      "counted": 31,
+      "a4Sha256": "cf26507e13fc12fc5aab6414846456adcb242a34143ca79d48a0e8c93c763871",
+      "counted": 32,
       "countedThatTouchNoPxOfABall": [],
-      "countedOnTheOpeningsOwnEdge": 31,
+      "countedOnTheOpeningsOwnEdge": 32,
       "openingsWholeEdgePx": {
-       "eyeball_L": 194,
-       "eyeball_R": 108
+       "eyeball_L": 196,
+       "eyeball_R": 106
       }
      },
      {
-      "a4Sha256": "b52d5babe01d31838c466ef9d78c647d632c551bd0e42b231bede69f822d2693",
-      "counted": 31,
+      "a4Sha256": "cf26507e13fc12fc5aab6414846456adcb242a34143ca79d48a0e8c93c763871",
+      "counted": 32,
       "countedThatTouchNoPxOfABall": [],
-      "countedOnTheOpeningsOwnEdge": 31,
+      "countedOnTheOpeningsOwnEdge": 32,
       "openingsWholeEdgePx": {
-       "eyeball_L": 194,
-       "eyeball_R": 108
+       "eyeball_L": 196,
+       "eyeball_R": 106
       }
      },
      {
-      "a4Sha256": "b52d5babe01d31838c466ef9d78c647d632c551bd0e42b231bede69f822d2693",
-      "counted": 31,
+      "a4Sha256": "cf26507e13fc12fc5aab6414846456adcb242a34143ca79d48a0e8c93c763871",
+      "counted": 32,
       "countedThatTouchNoPxOfABall": [],
-      "countedOnTheOpeningsOwnEdge": 31,
+      "countedOnTheOpeningsOwnEdge": 32,
       "openingsWholeEdgePx": {
-       "eyeball_L": 194,
-       "eyeball_R": 108
+       "eyeball_L": 196,
+       "eyeball_R": 106
       }
      }
     ],

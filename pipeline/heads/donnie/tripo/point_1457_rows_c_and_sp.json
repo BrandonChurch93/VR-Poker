@@ -214,7 +214,168 @@
    },
    "bothMetOnThisOneCopy": false
   },
-  "named": {
+  "sbN": {
+   "sha256": "5e9db3a058cabf16739e52d8eb20136253c2c11abcbdb99eda310f387936709a",
+   "rowC": {
+    "hairPxOnTheLine": 3,
+    "firstLastX": [
+     1726,
+     1728
+    ],
+    "met": false,
+    "lines": {
+     "568": {
+      "hairPx": 13,
+      "firstLastX": [
+       1727,
+       1739
+      ],
+      "leastLum": 0.7
+     },
+     "569": {
+      "hairPx": 11,
+      "firstLastX": [
+       1726,
+       1736
+      ],
+      "leastLum": 0.7
+     },
+     "570": {
+      "hairPx": 3,
+      "firstLastX": [
+       1726,
+       1728
+      ],
+      "leastLum": 17.9
+     },
+     "571": {
+      "hairPx": 0,
+      "firstLastX": null,
+      "leastLum": 100.2
+     },
+     "572": {
+      "hairPx": 0,
+      "firstLastX": null,
+      "leastLum": 119.1
+     }
+    },
+    "lumOnTheLine": [
+     174,
+     171,
+     169,
+     169,
+     170,
+     172,
+     173,
+     175,
+     176,
+     174,
+     173,
+     171,
+     169,
+     168,
+     167,
+     165,
+     162,
+     157,
+     154,
+     152,
+     151,
+     149,
+     146,
+     143,
+     143,
+     141,
+     138,
+     137,
+     138,
+     134,
+     131,
+     126,
+     121,
+     119,
+     119,
+     120,
+     123,
+     124,
+     123,
+     124,
+     121,
+     118,
+     123,
+     105,
+     72,
+     61,
+     57,
+     53,
+     18,
+     95,
+     142,
+     94,
+     94,
+     94,
+     168,
+     167,
+     184,
+     184,
+     183,
+     183
+    ],
+    "stillSha256": "667d6820ea80e55f3b1251b0c4ddb61ec253fff475a860633adfe0c9f43eb7dd",
+    "record": {
+     "checkout": {
+      "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+      "filesThatDifferFromTheCommit": 0
+     },
+     "head": {
+      "file": "/tmp/n1457/h/sbN.glb",
+      "sha256": "5e9db3a058cabf16739e52d8eb20136253c2c11abcbdb99eda310f387936709a",
+      "bytes": 3417676,
+      "timesAsked": 1
+     },
+     "cameraOfThisStill": {
+      "name": "x1",
+      "fov": 70,
+      "aim": [
+       0,
+       1.25,
+       -0.88
+      ]
+     }
+    }
+   },
+   "rowSP": {
+    "lighterPx": 0,
+    "met": true,
+    "darkerPx": 148,
+    "lighterSpan_x0_y0_x1_y1": null,
+    "lighterMeanRgb": null,
+    "stillSha256": "a53d00e2bc176f596872b97f82ebd9365018af4a1f3931672f06b826e67649df",
+    "record": {
+     "checkout": {
+      "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+      "filesThatDifferFromTheCommit": 0
+     },
+     "head": {
+      "file": "/tmp/n1457/h/sbN.glb",
+      "sha256": "5e9db3a058cabf16739e52d8eb20136253c2c11abcbdb99eda310f387936709a",
+      "bytes": 3417676,
+      "timesAsked": 1
+     },
+     "cameraOfThisStill": {
+      "name": "x3",
+      "fov": 26.3,
+      "aim": [
+       0.698,
+       1.32,
+       0.041
+      ]
+     }
+    }
+   },
+   "bothMetOnThisOneCopy": false
+  },
+  "theNamedRoughBeforeTheHairsBind_729b8e4f": {
    "sha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
    "rowC": {
     "hairPxOnTheLine": 3,
@@ -384,8 +545,8 @@
    },
    "bothMetOnThisOneCopy": false
   },
-  "sbN": {
-   "sha256": "5e9db3a058cabf16739e52d8eb20136253c2c11abcbdb99eda310f387936709a",
+  "named": {
+   "sha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
    "rowC": {
     "hairPxOnTheLine": 3,
     "firstLastX": [
@@ -400,7 +561,7 @@
        1727,
        1739
       ],
-      "leastLum": 0.7
+      "leastLum": 0.6
      },
      "569": {
       "hairPx": 11,
@@ -480,27 +641,27 @@
      53,
      18,
      95,
-     142,
-     94,
-     94,
-     94,
-     168,
+     146,
+     99,
+     105,
+     107,
+     169,
      167,
      184,
      184,
      183,
      183
     ],
-    "stillSha256": "667d6820ea80e55f3b1251b0c4ddb61ec253fff475a860633adfe0c9f43eb7dd",
+    "stillSha256": "367626944d8c4cb0389007809fb34187ad3fa7d529b7dcd8ead1a3f735ffd0d6",
     "record": {
      "checkout": {
       "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
       "filesThatDifferFromTheCommit": 0
      },
      "head": {
-      "file": "/tmp/n1457/h/sbN.glb",
-      "sha256": "5e9db3a058cabf16739e52d8eb20136253c2c11abcbdb99eda310f387936709a",
-      "bytes": 3417676,
+      "file": "/tmp/earp/d2/b70f.glb",
+      "sha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+      "bytes": 3530536,
       "timesAsked": 1
      },
      "cameraOfThisStill": {
@@ -515,21 +676,30 @@
     }
    },
    "rowSP": {
-    "lighterPx": 0,
-    "met": true,
-    "darkerPx": 148,
-    "lighterSpan_x0_y0_x1_y1": null,
-    "lighterMeanRgb": null,
-    "stillSha256": "a53d00e2bc176f596872b97f82ebd9365018af4a1f3931672f06b826e67649df",
+    "lighterPx": 11,
+    "met": false,
+    "darkerPx": 144,
+    "lighterSpan_x0_y0_x1_y1": [
+     1223,
+     756,
+     1245,
+     760
+    ],
+    "lighterMeanRgb": [
+     70.9,
+     39.8,
+     43.7
+    ],
+    "stillSha256": "1a09b013bdea82de0ed1d8335e4729cb05e123fa6628771390dcbf5eee4624e0",
     "record": {
      "checkout": {
       "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
       "filesThatDifferFromTheCommit": 0
      },
      "head": {
-      "file": "/tmp/n1457/h/sbN.glb",
-      "sha256": "5e9db3a058cabf16739e52d8eb20136253c2c11abcbdb99eda310f387936709a",
-      "bytes": 3417676,
+      "file": "/tmp/earp/d2/b70f.glb",
+      "sha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+      "bytes": 3530536,
       "timesAsked": 1
      },
      "cameraOfThisStill": {
@@ -543,7 +713,22 @@
      }
     }
    },
-   "bothMetOnThisOneCopy": false
+   "bothMetOnThisOneCopy": false,
+   "hisFileTheseTwoWereReadAgainst": {
+    "rowC": {
+     "stillSha256": "ee156c97a2d8d36bbb7e9513c3212307952468bc551f4bca87bac6463e018dd1",
+     "hairPxOnTheLine": 1,
+     "firstLastX": [
+      1730,
+      1730
+     ]
+    },
+    "rowSP": {
+     "stillSha256": "f2bd9945b85a4f3d0a625abe2c7e26c605ad7a3448f1ed74ea4599dbfcaad24e"
+    }
+   },
+   "stillsBy": "the hair's builder, on his bench tree 4bd5686b with tile tl18 (sha256 a464595a) put on by the bench; handed over 12:22 AM MT Dec 7 with their records; the readers run here are his at 656f81298 (he names 97a797107 or before)",
+   "setAside": "B2207 / B2216 (2): rows C and SP are set aside for the T15 bind alone, NOT MET by name"
   }
  }
 }

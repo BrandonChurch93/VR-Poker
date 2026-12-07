@@ -5,12 +5,11 @@
  "readings": {
   "rough": {
    "first": {
-    "headSha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+    "headSha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
     "checkout": {
-     "commit": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8",
+     "commit": "f09537558fc4a9799ea2203cf0bade71c09c86f4",
      "parents": [
-      "165cafa098757cda647e010bc67fd7e0b19f48c9",
-      "f379a9d3adefb7ac8de3a4f6cd142f2caad7d09b"
+      "75eaf0d881e49173de93a9a003b10c55776f139f"
      ],
      "changedFiles": 0
     },
@@ -21,64 +20,85 @@
     "tick": 1905,
     "action": "idle",
     "cut": {
-     "x": 283,
-     "y": 294,
+     "x": 281,
+     "y": 295,
      "w": 340,
      "h": 140
     },
     "eyeShapesThePageHadSet": {
-     "eyeBlinkLeft": 0.0172,
-     "eyeLookDownLeft": 0.0575,
+     "eyeBlinkLeft": 0.0199,
+     "eyeLookDownLeft": 0.0666,
      "eyeLookInLeft": 0.9,
-     "eyeBlinkRight": 0.0172,
-     "eyeLookDownRight": 0.0575,
-     "eyeLookOutRight": 0.9
+     "eyeBlinkRight": 0.0199,
+     "eyeLookDownRight": 0.0666,
+     "eyeLookOutRight": 0.7067
     },
     "drawer": {
-     "renderer": "SwiftShader (the page's builder's probe's drawer; stills written before the drawer's name was)"
+     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+     "maxSamples": 4
     },
     "draws": [
      {
-      "a4Sha256": "73b1d2656423ff548fa34c226ae10ccb4f2808dbf36ef765a5dac1acd875b9cf",
-      "counted": 35,
-      "countedThatTouchNoPxOfABall": [],
-      "countedOnTheOpeningsOwnEdge": 35,
+      "a4Sha256": "420aa7490c42b39d499289919493ebc326ab8e7508391c1b318d0653d970f1b0",
+      "counted": 43,
+      "countedThatTouchNoPxOfABall": [
+       [
+        450,
+        345
+       ]
+      ],
+      "countedOnTheOpeningsOwnEdge": 42,
       "openingsWholeEdgePx": {
-       "eyeball_L": 208,
-       "eyeball_R": 106
+       "eyeball_L": 215,
+       "eyeball_R": 108
       }
      },
      {
-      "a4Sha256": "73b1d2656423ff548fa34c226ae10ccb4f2808dbf36ef765a5dac1acd875b9cf",
-      "counted": 35,
-      "countedThatTouchNoPxOfABall": [],
-      "countedOnTheOpeningsOwnEdge": 35,
+      "a4Sha256": "420aa7490c42b39d499289919493ebc326ab8e7508391c1b318d0653d970f1b0",
+      "counted": 43,
+      "countedThatTouchNoPxOfABall": [
+       [
+        450,
+        345
+       ]
+      ],
+      "countedOnTheOpeningsOwnEdge": 42,
       "openingsWholeEdgePx": {
-       "eyeball_L": 208,
-       "eyeball_R": 106
+       "eyeball_L": 215,
+       "eyeball_R": 108
       }
      },
      {
-      "a4Sha256": "73b1d2656423ff548fa34c226ae10ccb4f2808dbf36ef765a5dac1acd875b9cf",
-      "counted": 35,
-      "countedThatTouchNoPxOfABall": [],
-      "countedOnTheOpeningsOwnEdge": 35,
+      "a4Sha256": "420aa7490c42b39d499289919493ebc326ab8e7508391c1b318d0653d970f1b0",
+      "counted": 43,
+      "countedThatTouchNoPxOfABall": [
+       [
+        450,
+        345
+       ]
+      ],
+      "countedOnTheOpeningsOwnEdge": 42,
       "openingsWholeEdgePx": {
-       "eyeball_L": 208,
-       "eyeball_R": 106
+       "eyeball_L": 215,
+       "eyeball_R": 108
       }
      }
     ],
-    "touchNoneInTwoDrawsOfThree": [],
-    "count": 0
+    "touchNoneInTwoDrawsOfThree": [
+     [
+      450,
+      345
+     ]
+    ],
+    "count": 1
    },
    "cards": {
-    "headSha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+    "headSha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
     "checkout": {
-     "commit": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8",
+     "commit": "f09537558fc4a9799ea2203cf0bade71c09c86f4",
      "parents": [
-      "165cafa098757cda647e010bc67fd7e0b19f48c9",
-      "f379a9d3adefb7ac8de3a4f6cd142f2caad7d09b"
+      "75eaf0d881e49173de93a9a003b10c55776f139f"
      ],
      "changedFiles": 0
     },
@@ -96,78 +116,128 @@
     },
     "eyeShapesThePageHadSet": null,
     "drawer": {
-     "renderer": "SwiftShader (the page's builder's probe's drawer; stills written before the drawer's name was)"
+     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+     "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+     "maxSamples": 4
     },
     "draws": [
      {
-      "a4Sha256": "2fcd6cc353c77199cfb33e900d0b8ca4081fd4743bc41fd1c6362c7506adcda1",
-      "counted": 33,
+      "a4Sha256": "bc46eb93eafb1b8a5ee12c72793891ec89714168dc806a3432f1d8f912ab1fe0",
+      "counted": 36,
       "countedThatTouchNoPxOfABall": [
        [
-        632,
-        476
+        631,
+        475
        ],
        [
-        784,
-        474
+        742,
+        428
+       ],
+       [
+        745,
+        436
+       ],
+       [
+        746,
+        439
+       ],
+       [
+        820,
+        468
        ]
       ],
       "countedOnTheOpeningsOwnEdge": 31,
       "openingsWholeEdgePx": {
        "eyeball_L": 196,
-       "eyeball_R": 108
+       "eyeball_R": 106
       }
      },
      {
-      "a4Sha256": "2fcd6cc353c77199cfb33e900d0b8ca4081fd4743bc41fd1c6362c7506adcda1",
-      "counted": 33,
+      "a4Sha256": "bc46eb93eafb1b8a5ee12c72793891ec89714168dc806a3432f1d8f912ab1fe0",
+      "counted": 36,
       "countedThatTouchNoPxOfABall": [
        [
-        632,
-        476
+        631,
+        475
        ],
        [
-        784,
-        474
+        742,
+        428
+       ],
+       [
+        745,
+        436
+       ],
+       [
+        746,
+        439
+       ],
+       [
+        820,
+        468
        ]
       ],
       "countedOnTheOpeningsOwnEdge": 31,
       "openingsWholeEdgePx": {
        "eyeball_L": 196,
-       "eyeball_R": 108
+       "eyeball_R": 106
       }
      },
      {
-      "a4Sha256": "2fcd6cc353c77199cfb33e900d0b8ca4081fd4743bc41fd1c6362c7506adcda1",
-      "counted": 33,
+      "a4Sha256": "bc46eb93eafb1b8a5ee12c72793891ec89714168dc806a3432f1d8f912ab1fe0",
+      "counted": 36,
       "countedThatTouchNoPxOfABall": [
        [
-        632,
-        476
+        631,
+        475
        ],
        [
-        784,
-        474
+        742,
+        428
+       ],
+       [
+        745,
+        436
+       ],
+       [
+        746,
+        439
+       ],
+       [
+        820,
+        468
        ]
       ],
       "countedOnTheOpeningsOwnEdge": 31,
       "openingsWholeEdgePx": {
        "eyeball_L": 196,
-       "eyeball_R": 108
+       "eyeball_R": 106
       }
      }
     ],
     "touchNoneInTwoDrawsOfThree": [
      [
-      632,
-      476
+      631,
+      475
      ],
      [
-      784,
-      474
+      742,
+      428
+     ],
+     [
+      745,
+      436
+     ],
+     [
+      746,
+      439
+     ],
+     [
+      820,
+      468
      ]
     ],
-    "count": 2
+    "count": 5
    }
   },
   "film": {
