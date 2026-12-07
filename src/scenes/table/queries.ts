@@ -392,9 +392,12 @@ const placeNear = (things: ThingsSlice, id: string, at: readonly [number, number
   // What the thing is read against, made once for every reading of this call (B1768, 2).
   // A thing that is not flat is read against the stacks and piles too (B1849, 2). Its own home is not: at its
   // home a thing stays (stepLetGoRest), and the keys' home lies nearer his own stacks than the rest gap.
-  // For the let-go's answer a lying thing is read against the other men's piles (letGoPlace).
+  // For the let-go's answer a lying thing is read against the other men's piles (letGoPlace), and one that is
+  // not money against the pot's money too (the lead's B1972, 3: a card named on the ante's stack came to rest
+  // on it, 12 mm high). Money is not barred from the pot's money (B2029, 6: "stacks are not barred").
   const own = t.owner ?? (typeof t.data.seat === "string" ? t.data.seat : "You");
-  const menPile = (g: Thing): boolean => g.owner !== null && g.owner !== own && g.data.spot === "pile";
+  const notMoney = !isMoney(t);
+  const menPile = (g: Thing): boolean => (g.owner !== null && g.owner !== own && g.data.spot === "pile") || (notMoney && isMoney(g) && moneySpotOf(g) === "pot");
   const ready = standingFor(things.list, only, keptFree, room, isFlat(t) ? (menStand ? menPile : false) : true);
   let homeReady: typeof ready | null = isFlat(t) ? ready : null;
   const readyAtHome = (): typeof ready => (homeReady ??= standingFor(things.list, only, keptFree, room));

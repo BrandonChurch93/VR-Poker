@@ -45,7 +45,7 @@ import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Quat, type Thing, type Vec3, type World } from "../src/core/world";
 import type { Card, SeatName } from "../src/game/events";
 import * as table from "../src/scenes/table";
-import { HAND, LET_GO, SEAT_NAMES, TABLE, cardOfThing, dealHands, deckCards, footprintOf, freePlaceNear, gapBetween, groundAt, halfOf, hasKind, kindOf, system, thingById } from "../src/scenes/table";
+import { HAND, LET_GO, SEAT_NAMES, TABLE, cardOfThing, dealHands, deckCards, footprintOf, freePlaceNear, gapBetween, groundAt, halfOf, hasKind, kindOf, system, thingById, toPot } from "../src/scenes/table";
 import type { ThingsSlice } from "../src/core/world";
 
 const clock = clockNumbers();
@@ -75,6 +75,8 @@ const answerFor = (things: ThingsSlice, id: string, at: readonly [number, number
 /** A man's pile: money that lies as a pile before a seat that is not `seat`, a pile's height or more over the felt. */
 const menPiles = (things: ThingsSlice, seat: string): Thing[] =>
   things.list.filter((g) => hasKind(g.kind) && kindOf(g.kind).flat && g.where === "table" && g.heldBy === null && g.owner !== null && g.owner !== seat && g.data.spot === "pile" && g.p[1] + halfOf(g) - groundAt(g.p[0], g.p[2]).y >= LET_GO.pileM);
+/** The pot's money: what lies on the table as the pot's (money.ts, toPot). */
+const potMoney = (things: ThingsSlice): Thing[] => things.list.filter((g) => hasKind(g.kind) && g.where === "table" && g.heldBy === null && g.data.spot === "pot");
 
 const setUp = (seed: number) => {
   const world: World = emptyWorld(config, seed);
@@ -94,6 +96,19 @@ const setUp = (seed: number) => {
   return { world, things: world.things, step, tick: () => tick };
 };
 type Made = ReturnType<typeof setUp>;
+/** The ante: one stack of each seat's becomes the pot's (money.ts, toPot, the game's own call), stepped until all of it lies. */
+const ante = (n: Made) => {
+  for (const seat of SEAT_NAMES) {
+    const stack = n.things.list.find((g) => g.kind === "stack" && g.owner === seat && g.where === "table" && g.data.spot === "pile");
+    expect(stack, `${seat} has a stack for the ante`).toBeDefined();
+    toPot(n.things, stack!, n.tick(), clock);
+  }
+  const ofPot = () => n.things.list.filter((g) => g.data.spot === "pot");
+  for (let i = 0; i < 400 && ofPot().some((g) => g.data.path || !g.asleep || g.where !== "table"); i++) n.step();
+  n.step(10);
+  expect(ofPot().every((g) => g.where === "table" && !g.data.path && g.asleep), "the ante lies on the table").toBe(true);
+  expect(potMoney(n.things).length, "pieces of the pot's money").toBe(SEAT_NAMES.length);
+};
 const gripAt = (n: Made, at: Vec3) => {
   const o = HAND.gripOffset;
   n.world.hands.right.wrist = { p: [at[0] - o[0], at[1] - o[1], at[2] - o[2]], q: [0, 0, 0, 1] as Quat };
@@ -148,13 +163,14 @@ const nearestOnGrid = (things: ThingsSlice, id: string, named: [number, number],
   return null;
 };
 
-interface Read { pileGapMm: number; pileWhich: string; what: string; asked: [number, number]; named: [number, number]; answer: [number, number] | null; rest: [number, number]; where: string; ticks: number; offFelt: number; throughStanding: string[]; throughLying: string[]; downOnLying: string[]; falls: number; rests: number; stepMs: number; farMm: number; fromAnswerMm: number }
+interface Read { potGapMm: number; potWhich: string; underMm: number; pileGapMm: number; pileWhich: string; what: string; asked: [number, number]; named: [number, number]; answer: [number, number] | null; rest: [number, number]; where: string; ticks: number; offFelt: number; throughStanding: string[]; throughLying: string[]; downOnLying: string[]; falls: number; rests: number; stepMs: number; farMm: number; fromAnswerMm: number }
 /**
  * One let-go: the thing taken, the stroke made toward the place, the place named on the tick of the let-go
  * (`name` false: nothing named), then stepped to its rest.
  */
-const letGoAt = (seed: number, what: (typeof WHAT)[number], askedAt: [number, number] | ((n: Made) => [number, number]), mouse: boolean, name = true): Read => {
+const letGoAt = (seed: number, what: (typeof WHAT)[number], askedAt: [number, number] | ((n: Made) => [number, number]), mouse: boolean, name = true, prepare?: (n: Made) => void): Read => {
   const n = setUp(seed);
+  prepare?.(n);
   const asked = typeof askedAt === "function" ? askedAt(n) : askedAt;
   const id = idOf(n, what);
   const t = thingById(n.things, id)!;
@@ -228,8 +244,20 @@ const letGoAt = (seed: number, what: (typeof WHAT)[number], askedAt: [number, nu
       if (gap < pileGapMm) { pileGapMm = gap; pileWhich = g.id; }
     }
   }
+  // At rest: its outline's gap to the nearest piece of the pot's money, and how high its underside is over the felt.
+  let potGapMm = Infinity;
+  let potWhich = "";
+  {
+    const poly = footprintOf(t);
+    for (const g of potMoney(n.things)) {
+      if (g === t) continue;
+      const gap = gapBetween(poly, footprintOf(g)) * 1000;
+      if (gap < potGapMm) { potGapMm = gap; potWhich = g.id; }
+    }
+  }
+  const underMm = (t.p[1] - halfOf(t) - groundAt(t.p[0], t.p[2]).y) * 1000;
   return {
-    pileGapMm, pileWhich, what, asked, named, answer, rest, where: t.where, ticks, offFelt, throughStanding, throughLying, downOnLying,
+    potGapMm, potWhich, underMm, pileGapMm, pileWhich, what, asked, named, answer, rest, where: t.where, ticks, offFelt, throughStanding, throughLying, downOnLying,
     falls: after.falls - before.falls, rests: after.rests - before.rests, stepMs,
     farMm: Math.hypot(rest[0] - named[0], rest[1] - named[1]) * 1000,
     fromAnswerMm: answer ? Math.hypot(rest[0] - answer[0], rest[1] - answer[1]) * 1000 : Infinity,
@@ -329,6 +357,27 @@ describe("a thing let go with a named place is brought there (the lead's B1908, 
       expect(noneFound, "places where the grid finds no free place within 10 mm past the answer").toEqual([]);
     });
   }
+  for (const seed of SEEDS) it(`seed ${seed}: a card named on the pot's money rests flat on the felt and clear of the pot; 0 of the tested places 12 mm high (B1972, 3)`, () => {
+    // The places: the middle of each piece of the ante, the pot's own middle, and the two the hands' builder sent
+    // (his card named (-0.07, 0.085) with the ante's stack at (0, 0.09) came to rest on it, 12 mm high).
+    const picks: ((n: Made) => [number, number])[] = [
+      ...SEAT_NAMES.map((_, k) => (n: Made): [number, number] => { const g = potMoney(n.things)[k]!; return [g.p[0], g.p[2]]; }),
+      () => [0, 0], () => [-0.07, 0.085], () => [0, 0.09],
+    ];
+    const reads = picks.map((pick) => letGoAt(seed, "a card", pick, false, true, ante));
+    const least = reads.reduce((a, r) => (r.potGapMm < a.potGapMm ? r : a), reads[0]!);
+    const highest = reads.reduce((a, r) => (r.underMm > a.underMm ? r : a), reads[0]!);
+    console.log(
+      `MEASURED seed ${seed}, a card named on the pot's money after an ante of one stack a seat: ${reads.length} let-goes; at rest the least gap to the pot's money ${least.potGapMm.toFixed(2)} mm (named ${said(least.named)} rests ${said(least.rest)}, ${least.potWhich}); ` +
+        `the highest underside over the felt ${highest.underMm.toFixed(2)} mm (named ${said(highest.named)} rests ${said(highest.rest)}); over 1 mm high ${reads.filter((r) => r.underMm > 1).length}; ` +
+        `the least gap to a man's pile ${Math.min(...reads.map((r) => r.pileGapMm)).toFixed(2)} mm; from the named place the farthest ${Math.max(...reads.map((r) => r.farMm)).toFixed(1)} mm; from the let-go's answer the worst ${Math.max(...reads.map((r) => r.fromAnswerMm)).toFixed(2)} mm`,
+    );
+    expect(reads.filter((r) => !(r.underMm <= 1)).map((r) => `named ${said(r.named)} rests ${said(r.rest)}: underside ${r.underMm.toFixed(1)} mm over the felt`), "cards that rest over the felt (12 mm on the ante's stack before)").toEqual([]);
+    expect(reads.filter((r) => !(r.potGapMm > 0)).map((r) => `named ${said(r.named)} rests ${said(r.rest)}: on ${r.potWhich}`), "cards that rest on the pot's money").toEqual([]);
+    expect(reads.filter((r) => !(r.pileGapMm > 0)).map((r) => `named ${said(r.named)} rests ${said(r.rest)}: in ${r.pileWhich}`), "cards that rest inside a man's pile").toEqual([]);
+    expect(reads.filter((r) => r.where !== "table").map((r) => `named ${said(r.named)}: ${r.where}`), "cards not at rest on the table").toEqual([]);
+    expect(reads.filter((r) => !(r.fromAnswerMm <= REST_M * 1000)).map((r) => `named ${said(r.named)} answered ${said(r.answer)} rests ${said(r.rest)}`), "cards that rest farther than 10 mm from the let-go's answer").toEqual([]);
+  });
   it("the count counts: the keys let go with no place named have their fall played ahead inside the tick", () => {
     const r = letGoAt(1987, "the keys", [0, 0.05], true, false);
     console.log(`MEASURED the keys let go at the stroke's speed with no place named: ${r.falls} falls played ahead, ${r.rests} rests asked; at rest ${said(r.rest)}, ${r.farMm.toFixed(1)} mm from the place that was not named`);
