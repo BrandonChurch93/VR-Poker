@@ -34,9 +34,9 @@
     "donnie.action.pull-in-the-pot.2": 22,
     "donnie.action.pull-in-the-pot.3": 25,
     "donnie.action.top-up-his-money.1": 21,
-    "donnie.action.sip.1": 46,
-    "donnie.action.sip.2": 46,
-    "donnie.action.sip.3": 48,
+    "donnie.action.sip.1": 41,
+    "donnie.action.sip.2": 40,
+    "donnie.action.sip.3": 43,
     "donnie.action.lean-back.1": 29,
     "donnie.action.lean-back.2": 25,
     "donnie.action.lean-back.3": 31,
@@ -54,21 +54,21 @@
     "donnie.action.sip.1": {
       "grab": 11,
       "back": 34,
-      "steps": 46,
+      "steps": 41,
       "top": 20,
       "lowers": 25
     },
     "donnie.action.sip.2": {
       "grab": 11,
       "back": 34,
-      "steps": 46,
+      "steps": 40,
       "top": 20,
       "lowers": 25
     },
     "donnie.action.sip.3": {
       "grab": 11,
       "back": 36,
-      "steps": 48,
+      "steps": 43,
       "top": 20,
       "lowers": 27
     }

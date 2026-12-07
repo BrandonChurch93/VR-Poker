@@ -5,9 +5,9 @@
     "vince-head.rough.glb": "58bf73b17f19b71a2cf17e8dcf56e59c0e620151b7df35d7baa85f4705718aff",
     "vince-body.film.glb": "291d4e8f5d6b80702d2974e418f91219a4fe7a32b07acb5e4b6d36c89bec6861",
     "vince-head.film.glb": "8d6282fbeae31525501d11060a14fd80d88303022d724604b92e6c8c177e49a1",
-    "donnie-body.rough.glb": "1dfccda3c5ced30f6f49b9924ef9d26738e2e93de997d8a4483e4baa7a84edcc",
+    "donnie-body.rough.glb": "56dad15cb7ce3275088206afadd7591256d6ca2c40c77515fae9f610ef64adbb",
     "donnie-head.rough.glb": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
-    "donnie-body.film.glb": "9d35f0b48c50b03627b8a4aa2fa2795e1390b442a3bc24dd55297fceb9542047",
+    "donnie-body.film.glb": "5e7f4d2dd50231b0ed92fd2621062b11c248603ce4b7a217d33ca9f7facb1d68",
     "donnie-head.film.glb": "f434dd404c949a36e6c818f4aa84f37c1da3f5f3e432f0ffe9d00d7964b4aeb7"
   },
   "fans": {
@@ -80,7 +80,7 @@
     "Donnie": {
       "rough": {
         "performances": 47,
-        "heldSteps": 1007,
+        "heldSteps": 991,
         "downSteps": 147,
         "at": {
           "name": "donnie.action.idle-at-the-table.1",
@@ -112,7 +112,7 @@
       },
       "film": {
         "performances": 47,
-        "heldSteps": 1007,
+        "heldSteps": 991,
         "downSteps": 147,
         "at": {
           "name": "donnie.action.idle-at-the-table.1",
@@ -347,7 +347,7 @@
       "donnie.action.sip.1": {
         "grab": 11,
         "back": 34,
-        "steps": 46,
+        "steps": 41,
         "backFromGrabMm": 0,
         "backFromGrabDeg": 0,
         "carriedFromRestAtGrabMm": 0,
@@ -397,7 +397,7 @@
       "donnie.action.sip.2": {
         "grab": 11,
         "back": 34,
-        "steps": 46,
+        "steps": 40,
         "backFromGrabMm": 0,
         "backFromGrabDeg": 0,
         "carriedFromRestAtGrabMm": 0,
@@ -447,7 +447,7 @@
       "donnie.action.sip.3": {
         "grab": 11,
         "back": 36,
-        "steps": 48,
+        "steps": 43,
         "backFromGrabMm": 0,
         "backFromGrabDeg": 0,
         "carriedFromRestAtGrabMm": 0,
@@ -499,7 +499,7 @@
       "donnie.action.sip.1": {
         "grab": 11,
         "back": 34,
-        "steps": 46,
+        "steps": 41,
         "backFromGrabMm": 0,
         "backFromGrabDeg": 0,
         "carriedFromRestAtGrabMm": 0,
@@ -549,7 +549,7 @@
       "donnie.action.sip.2": {
         "grab": 11,
         "back": 34,
-        "steps": 46,
+        "steps": 40,
         "backFromGrabMm": 0,
         "backFromGrabDeg": 0,
         "carriedFromRestAtGrabMm": 0,
@@ -599,7 +599,7 @@
       "donnie.action.sip.3": {
         "grab": 11,
         "back": 36,
-        "steps": 48,
+        "steps": 43,
         "backFromGrabMm": 0,
         "backFromGrabDeg": 0,
         "carriedFromRestAtGrabMm": 0,
