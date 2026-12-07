@@ -1,0 +1,103 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hair_rows_curved_split_trial.py",
+ "head": "/tmp/earp/iv2/donnie-head.rough.landed2.glb",
+ "headSha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+ "headBytes": 3530428,
+ "his": "/tmp/earp/g3/his.inframe.glb",
+ "hisSha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+ "hisPointsRoundTheZone": 28382,
+ "hisRowsRoundTheZone": 54945,
+ "zoneMm": "85,118,-50,20,-120,-55",
+ "minLenMm": 8.0,
+ "maxMoveMm": 1.5,
+ "hisSmoothMm": 3.0,
+ "trial": "/tmp/earp/d3/bl4u.glb",
+ "trialSha256": "d2dab4877752a85e0050b649592220675e2e6e45850df34550de0cc18c570404",
+ "trialBytes": 5616916,
+ "passes": [
+  {
+   "pass": 1,
+   "edgesSplit_pointsAdded": 22,
+   "rowsAfter": 11935
+  },
+  {
+   "pass": 2,
+   "edgesSplit_pointsAdded": 40,
+   "rowsAfter": 12015
+  },
+  {
+   "pass": 3,
+   "edgesSplit_pointsAdded": 29,
+   "rowsAfter": 12073
+  },
+  {
+   "pass": 4,
+   "edgesSplit_pointsAdded": 23,
+   "rowsAfter": 12119
+  }
+ ],
+ "pointsBefore": 6664,
+ "pointsAfter": 6778,
+ "pointsAdded": 114,
+ "barPoints": 8000,
+ "roomUnderTheBarOfPoints": 1222,
+ "rowsBefore": 11891,
+ "rowsAfter": 12119,
+ "rowsAdded": 228,
+ "newPlaces": 114,
+ "newPlacesOnHisSurface": 104,
+ "newPlacesOnTheCurveBetweenTheEndsNormals": 10,
+ "newPlacesDrawnBackToTheCap": 9,
+ "newPlacesOffTheirEdgesMiddleMm_leastMedianMost": [
+  0.01,
+  0.33,
+  1.5
+ ],
+ "newPlacesOffTheOldShapeMm_leastMedianMost": [
+  0.01,
+  0.53,
+  1.5
+ ],
+ "noOldPointMoved": true,
+ "theZonesOldHairPoints": 23,
+ "theirDistanceFromHisSurfaceMm_leastMedianMost": [
+  0.0,
+  0.29,
+  1.98
+ ],
+ "placesWhoseNormalIsReckonedAnew_points": 137,
+ "ofThemOldPoints": 23,
+ "oldPointsNormalsTurnedDeg_leastMedianMost": [
+  0.0,
+  1.47,
+  15.94
+ ],
+ "ownSide": true,
+ "pointsWithNoRowOfTheirOwnSide_normalKept": 9,
+ "theNormalPicture": {
+  "done": true,
+  "picture": "donnie_clay_face-normal.rough",
+  "size": [
+   1024,
+   1024
+  ],
+  "rowsReExpressed": 184,
+  "texelsReExpressed": 937,
+  "ofThemLiftedTo0.1OverTheNewFrame": 0,
+  "rimTexelsUnderNoRowSetFromTheNearest": 87,
+  "texelsWhoseValueChanged": 974,
+  "litDirectionOffWhatItWasDeg_notLifted_medianAndMost": [
+   0.14,
+   0.37
+  ]
+ },
+ "newPointsMovedByAShape_summedOverShapes": 0,
+ "allHairRowsWhollyInTheZone": 249,
+ "theirAreaMm2_leastMeanMost": [
+  0.5,
+  7.5,
+  43.4
+ ],
+ "longestAllHairEdgeLeftInTheZoneMm": 38.49,
+ "aTrialCopy_boundNowhere": true
+}
