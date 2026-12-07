@@ -1,11 +1,23 @@
 // B1626 (3): from the seat at rest on both tiers, Sal's tie knot stays visible over a pixel floor
 // taken from trial (f)'s stills, and the under-chin gap box has 0 px of the rough salmon wedge
-// and 0 px of the film dark-red strip at rest and at tick 124.
+// and 0 px of the film dark-red strip at rest and at his rest after the laugh.
+//
+// THE TWO MOMENTS AFTER THE START ARE FOUND BY HIS POSE, NOT BY A TICK'S NUMBER (the lead's B2461 (2), Dec 7,
+// 2026; tests/scene.sal.moments.ts has the rule and why): the laugh's peak (the first tick of the laugh on which
+// his chest stands furthest off its rest), where tick 58 stood, and his rest after the laugh (the first tick
+// after it with the head's yaw under 2 degrees and nothing of the laugh laid over), where tick 124 stood. With no
+// such rest in the ticks read, the row says so and reads the last tick read, its yaw named. The bars, the boxes
+// and the camera are as they were (B2298). The page's night is checked against the one read in Node on each of
+// the two ticks (the world's tick, his action and the tick it began on).
 //
 // Opens headless Chromium via openPage: listed in BROWSER_TESTS in vite.config.ts.
 import { describe, expect, it } from "vitest";
 // @ts-expect-error plain JavaScript helper command
 import { openPage } from "../tools/lib/page.mjs";
+import { momentsOf, sayMoment, type Moment } from "./scene.sal.moments";
+
+/** The night the page plays; tests/scene.sal.moments.ts plays the same one in Node. */
+const ASK = { preset: "night.later", seed: 1987, line: "D2.10" } as const;
 
 const EYE = [0, 1.25, 0.90];
 const AIM = [0.04, 1.01, -0.58];
@@ -445,17 +457,29 @@ async function measureFrame(
 describe("B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and vest pixels, CIELAB, and film tie specular", () => {
   const restLab: Partial<Record<"rough" | "film", { collar: [number, number, number]; tie: [number, number, number]; vest: [number, number, number] }>> = {};
   const restStripes: Partial<Record<"rough" | "film", TieStripeMetrics>> = {};
-  let filmTieSpec: { rest: { p95Lum: number; washPct: number }; t58: { p95Lum: number; washPct: number } } | undefined;
-  let roughJawRim: { restLeft: number; restRight: number; t124Left: number; t124Right: number } | undefined;
+  let filmTieSpec: { rest: { p95Lum: number; washPct: number }; peak: { p95Lum: number; washPct: number } } | undefined;
+  let roughJawRim: { restLeft: number; restRight: number; afterLeft: number; afterRight: number } | undefined;
+  let peakAt: Moment | undefined;
+  let afterAt: Moment | undefined;
+  let afterIsRest = false;
 
   for (const tier of ["rough", "film"] as const) {
-    it(`${tier}: tie knot stays over floor at rest and under-chin box has 0 wedge / 0 strip px at rest and tick 124`, async () => {
+    it(`${tier}: tie knot stays over floor at rest and under-chin box has 0 wedge / 0 strip px at rest and at his rest after the laugh`, async () => {
+      const moments = await momentsOf(ASK);
+      const peak = moments.peak;
+      const after = moments.rest ?? moments.last;
+      peakAt = peak;
+      afterAt = after;
+      afterIsRest = moments.rest !== null;
+      console.log(
+        `MEASURED B2461(2) ${tier} moments of ${ASK.preset}, seed ${ASK.seed}, row ${ASK.line} (read in Node on the rough bones): his laugh on ticks ${moments.laugh.from} to ${moments.laugh.to - 1}; the peak ${sayMoment(peak)}; ${moments.rest ? "his rest after it" : "NO REST AFTER IT in the ticks read (head's yaw under 2 deg and nothing of the laugh laid over); read instead the last tick read,"} ${sayMoment(after)}`,
+      );
       const { page, close } = await openPage({
         width: 512,
         height: 384,
         tier,
-        seed: 1987,
-        query: { preset: "night.later", line: "D2.10", captions: "0" },
+        seed: ASK.seed,
+        query: { preset: ASK.preset, line: ASK.line, captions: "0" },
       });
       try {
         const restUrl = await page.evaluate(([eye, aim, fov]: [number[], number[], number]) => {
@@ -467,11 +491,18 @@ describe("B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and v
         restLab[tier] = { collar: rest.collarLab, tie: rest.tieLab, vest: rest.vestLab };
         restStripes[tier] = rest.tieStripes;
 
-        const t58Url = await page.evaluate(() => {
-          const w = window as unknown as { vrPoker: { step: (n: number) => void; still: (s: string) => string } };
-          w.vrPoker.step(58);
-          return w.vrPoker.still("eyes");
-        });
+        type PageSal = { tick: number; action: string; since: number };
+        const stepTo = (n: number): Promise<{ url: string; sal: PageSal }> =>
+          page.evaluate((ticks: number) => {
+            const w = window as unknown as { vrPoker: { step: (n: number) => void; still: (s: string) => string; state: () => { tick: number; men: { Sal: { action: string; actionSince: number } } } } };
+            w.vrPoker.step(ticks);
+            const url = w.vrPoker.still("eyes");
+            const st = w.vrPoker.state();
+            return { url, sal: { tick: st.tick, action: st.men.Sal.action, since: st.men.Sal.actionSince } };
+          }, n);
+        const atPeak = await stepTo(peak.tick);
+        expect(atPeak.sal, `${tier}: the page's night on the peak's tick is the one read in Node`).toEqual({ tick: moments.start + peak.tick, action: peak.action, since: peak.actionSince });
+        const t58Url = atPeak.url;
         if (tier === "rough") {
           const t58Url2 = await page.evaluate(() => {
             const w = window as unknown as { vrPoker: { still: (s: string) => string } };
@@ -507,33 +538,31 @@ describe("B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and v
             }
             return { diffPx, maxDelta };
           }, [t58Url, t58Url2]);
-          console.log(`MEASURED B1790(4) rough t58 two-draw diff: diffPx=${detDiff.diffPx} maxDelta=${detDiff.maxDelta}`);
+          console.log(`MEASURED B1790(4) rough peak two-draw diff: diffPx=${detDiff.diffPx} maxDelta=${detDiff.maxDelta}`);
         }
         const t58 = await measureFrame(page, t58Url, [0.40, 0.72]);
         if (tier === "film") {
           filmTieSpec = {
             rest: { p95Lum: rest.tieP95Lum, washPct: rest.tieWashPct },
-            t58: { p95Lum: t58.tieP95Lum, washPct: t58.tieWashPct },
+            peak: { p95Lum: t58.tieP95Lum, washPct: t58.tieWashPct },
           };
         }
 
-        const t124Url = await page.evaluate(() => {
-          const w = window as unknown as { vrPoker: { step: (n: number) => void; still: (s: string) => string } };
-          w.vrPoker.step(66);
-          return w.vrPoker.still("eyes");
-        });
+        const atAfter = await stepTo(after.tick - peak.tick);
+        expect(atAfter.sal, `${tier}: the page's night on the tick of his rest after the laugh is the one read in Node`).toEqual({ tick: moments.start + after.tick, action: after.action, since: after.actionSince });
+        const t124Url = atAfter.url;
         const t124 = await measureFrame(page, t124Url);
         if (tier === "rough") {
           roughJawRim = {
             restLeft: rest.leftJawRimPx,
             restRight: rest.rightJawRimPx,
-            t124Left: t124.leftJawRimPx,
-            t124Right: t124.rightJawRimPx,
+            afterLeft: t124.leftJawRimPx,
+            afterRight: t124.rightJawRimPx,
           };
         }
 
         console.log(
-          `MEASURED B1626 ${tier} pixels: rest(knot=${rest.knotPx}, wedge=${rest.wedgePx}, strip=${rest.stripPx}, collarPx=${rest.collarPx}, tiePx=${rest.tiePx}, vestPx=${rest.vestPx}) t58(tieP95=${t58.tieP95Lum.toFixed(1)}, wash=${t58.tieWashPct.toFixed(1)}%) t124(knot=${t124.knotPx}, wedge=${t124.wedgePx}, strip=${t124.stripPx})`,
+          `MEASURED B1626 ${tier} pixels: rest(knot=${rest.knotPx}, wedge=${rest.wedgePx}, strip=${rest.stripPx}, collarPx=${rest.collarPx}, tiePx=${rest.tiePx}, vestPx=${rest.vestPx}) peak at tick ${peak.tick}(tieP95=${t58.tieP95Lum.toFixed(1)}, wash=${t58.tieWashPct.toFixed(1)}%) after at tick ${after.tick}(knot=${t124.knotPx}, wedge=${t124.wedgePx}, strip=${t124.stripPx})`,
         );
 
         expect(rest.knotPx).toBeGreaterThanOrEqual(KNOT_FLOOR_PX[tier]);
@@ -563,15 +592,15 @@ describe("B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and v
     expect(dTiers).toBeLessThanOrEqual(MAX_COLLAR_LAB_DIST);
   });
 
-  it("B1712 (1): film tie blade lies within V1 specular bar (p95Lum <= 135.2, washPct <= 6.0%) at rest and tick 58", () => {
+  it("B1712 (1): film tie blade lies within V1 specular bar (p95Lum <= 135.2, washPct <= 6.0%) at rest and at the laugh's peak", () => {
     expect(filmTieSpec).toBeDefined();
     console.log(
-      `MEASURED B1712(1) film tie specular: rest(p95Lum=${filmTieSpec!.rest.p95Lum.toFixed(1)}, wash=${filmTieSpec!.rest.washPct.toFixed(1)}%) t58(p95Lum=${filmTieSpec!.t58.p95Lum.toFixed(1)}, wash=${filmTieSpec!.t58.washPct.toFixed(1)}%)`,
+      `MEASURED B1712(1) film tie specular: rest(p95Lum=${filmTieSpec!.rest.p95Lum.toFixed(1)}, wash=${filmTieSpec!.rest.washPct.toFixed(1)}%) peak at tick ${peakAt!.tick}(p95Lum=${filmTieSpec!.peak.p95Lum.toFixed(1)}, wash=${filmTieSpec!.peak.washPct.toFixed(1)}%)`,
     );
     expect(filmTieSpec!.rest.p95Lum).toBeLessThanOrEqual(MAX_TIE_P95_LUM);
     expect(filmTieSpec!.rest.washPct).toBeLessThanOrEqual(MAX_TIE_WASH_PCT);
-    expect(filmTieSpec!.t58.p95Lum).toBeLessThanOrEqual(MAX_TIE_P95_LUM);
-    expect(filmTieSpec!.t58.washPct).toBeLessThanOrEqual(MAX_TIE_WASH_PCT);
+    expect(filmTieSpec!.peak.p95Lum).toBeLessThanOrEqual(MAX_TIE_P95_LUM);
+    expect(filmTieSpec!.peak.washPct).toBeLessThanOrEqual(MAX_TIE_WASH_PCT);
   });
 
   it("B1703 (3) & B1712 (2): drawn tie at rest stands within 6 CIELAB units of V1 on both tiers and tiers within 6 of each other", () => {
@@ -606,15 +635,15 @@ describe("B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and v
     expect(dTiers).toBeLessThanOrEqual(MAX_COLLAR_LAB_DIST);
   });
 
-  it("B1712 (6): rough collar-rim strip beside left jaw and specks by right jaw stay tucked at rest and tick 124", () => {
+  it("B1712 (6): rough collar-rim strip beside left jaw and specks by right jaw stay tucked at rest and at his rest after the laugh", () => {
     expect(roughJawRim).toBeDefined();
     console.log(
-      `MEASURED B1712(6) rough jaw-rim px: rest(left=${roughJawRim!.restLeft}, right=${roughJawRim!.restRight}) t124(left=${roughJawRim!.t124Left}, right=${roughJawRim!.t124Right})`,
+      `MEASURED B1712(6) rough jaw-rim px: rest(left=${roughJawRim!.restLeft}, right=${roughJawRim!.restRight}) ${afterIsRest ? "his rest after the laugh" : "NO REST AFTER THE LAUGH, the last tick read"} at tick ${afterAt!.tick}, head's yaw ${afterAt!.yawDeg.toFixed(2)} deg(left=${roughJawRim!.afterLeft}, right=${roughJawRim!.afterRight})`,
     );
     expect(roughJawRim!.restLeft).toBeLessThanOrEqual(60);
     expect(roughJawRim!.restRight).toBeLessThanOrEqual(50);
-    expect(roughJawRim!.t124Left).toBeLessThanOrEqual(70);
-    expect(roughJawRim!.t124Right).toBeLessThanOrEqual(80);
+    expect(roughJawRim!.afterLeft).toBeLessThanOrEqual(70);
+    expect(roughJawRim!.afterRight).toBeLessThanOrEqual(80);
   });
 
   it("B1759 (3) & B1790 (2): built tie at rest shows V1's diagonal stripes within 1.5x V1 contrast and knot wrap within 15 deg of V1 on both tiers", () => {
