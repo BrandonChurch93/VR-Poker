@@ -971,3 +971,34 @@ skipped, no mark changed. The faces' tests (bar 7) are NOT run on this pair: the
 231c197cb on merge 31's tree, 3 failed, the same three as the control, 0 rows differing; not called MET.
 A newer pair of Sal's head was named at 2:34 PM MT by its builder (f89b5ffd8 on agent/sal-k6-on-ff5c27d6: rough blob
 99bf4728, film 51e127a6, both files changed against d568e754a); L4 is not fitted to it here.
+
+## B2861, B2870 (3:17 PM MT, clock read): Sal on the pair of c16ca651f; Vince VT24 to VT28
+
+Names. VT24 = VT21 with the tongue's tint by tier (accepted as measured, B2870 (3)). VT25 and VT26 are two rough trials
+of the tongue's width made before B2870 came (neither moved the bare columns in the room; kept as recipes, not carried).
+What B2861 (5) called "VT24" and B2870 (3) called "VT25" is VT27 here. VT28 is the lower teeth's share.
+
+Sal. The joiner did not lay 6d78b11c9 (no files by path, B1284; one Sal pair on the line). Sal's head's new pair
+(c16ca651f on agent/sal-k6-on-ff5c27d6: rough blob 99bf4728, film 51e127a6) came to agent/whole-game-inhand at
+474cb154d. `landsal.sh c16ca651f` (build.sh with fit/sal.json as it stands, pieceOptions empty) gives rough a1fe051c
+(3,281,776 B), film 541fe8a3 (5,262,192 B); MEASURED by the fit: 0 points through the flesh over 13 faces on both
+tiers, the piece 875 and 4,231 triangles. Those two files, fit/sal.json and built/sal.{rough,film}.json are the one
+commit 044fe2afd on agent/mouth-inside-inhand, made on 474cb154d by a second index (read-tree, update-index, write-tree,
+commit-tree), the only branch besides this one that B2870 (2) lets this builder push.
+`fitsalP.sh` is mended (B2861 (2)): it now makes the piece from the fit's pieceOptions (or env SALPIECE) and hands it to
+fit_mouth.py with --piece; until this mend it handed none, so every kind of the L series carried the plain piece.
+
+Vince (pair 85191cf93, the game's room on b29's view over merge 31, the laugh's peak; `vbox.py`, `vopen.py`, `vright.py`).
+VT27 = VT24 with the lining's fall of shade on rough 1.0 to 3.6 (10.0 before; film keeps 10.0); rough blob d55f479b.
+VT28 = VT27 with the lower row's lift a smile shape rough +0.65 to -0.10 mm, film +1.10 to +0.30 mm; rough b4fade87,
+film 77cad68c; 0 points through the flesh over 11 faces, 848 / 4,234 triangles.
+MEASURED, cells rough room / rough bench / film room / film bench:
+- UNDER THE TEETH Lum (bar 15 to 22 in the rough room): VT21 34.0 / 29.1 / 16.0 / -; VT27 17.0 / 15.0 (rough alone);
+  VT28 17.3 / 15.2 / 16.6 / 12.1. BESIDE THE TONGUE VT28 rough room 64, 13, 10 Lum 27.8.
+- RIM OVER TONGUE (columns with a dark line over the tongue's top): VT21 14 of 78 / 30 of 147; VT27 0 / 0; VT28 0 in all four.
+- LOWER OVER GAP (bar 0.22 to 0.30): VT10 0.25 / 0.20 / 0.23 / -; VT21 0.36 / 0.30 / 0.37 / -; VT27 0.36 / 0.30;
+  VT28 0.28 / 0.22 / 0.28 / 0.23. Cause by the recipes: between VT10 and VT21 the lower row was lifted at the laugh
+  (rough +1.0 mm a smile shape, film +1.1; two shapes at the laugh) and the upper row brought down (rough 0.45 mm,
+  film 1.0 mm); VT28 takes back 0.75 and 0.8 mm a shape of the first and leaves the second.
+- Bare columns at the right end (tongue across, NOT MET): VT24 38 / 0 / 35 / 11; VT28 35 / 0 / 33 / 3.
+`vrep.py` draws a named picture for a report (not a sheet for readers).
