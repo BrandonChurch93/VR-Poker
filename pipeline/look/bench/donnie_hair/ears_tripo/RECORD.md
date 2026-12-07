@@ -699,3 +699,15 @@ Kinds (`hair_normal_bake.py`, 111,732 texels of the crown and sides baked, 1,178
 - The reader: `tools/pleats_across_edges_row.py` (its words stand at its head). It reads the bend itself: at every px along a drawn edge of 12 px or more, the lines' directions 4 px to either hand of the edge, on the two rows that meet there; the chance read is the same pair of points moved 10 px eight ways and kept when both lie in one row.
 - PL4 = (share of places across an edge turning 20 degrees or more) over (share of places inside a row turning 20 degrees or more). Near 1 says chance.
 - THE BAR, said before the read: PL4 no more than the pair's own reading. It counts as a row only if it reads failing on tl10 and passing on the pair, if his file's still against the pair's rows reads near 1, and if the eight moves one by one do not span the gap.
+
+### ROW PL4, FIRST READ 6:00:43 PM MT, Dec 6 (MEASURED; reader at 83b5eccbd; `proofs/donnie.r26.rowPL4.first.json`, marks `proofs/donnie.r26.rowPL4.marks.jpg`; 26.3 degrees upright, at rest, tree 4bd5686b, box 1170,400,1400,670; 321 edges read in every still; the pair `public/assets/men/donnie-head.rough.glb`, git blob f0d99bea at 20fb5d52, sha256 cb12ef97)
+- PL4 | places across an edge, share turning 20 degrees or more | places inside a row, share turning | the eight moves one by one, least to most:
+  his file's still against the pair's rows 0.655 | 2,289, 0.0310 | 8,302, 0.0473 | 0.457 to 1.232.
+  the pair 1.342 | 1,426, 0.1410 | 4,970, 0.1050 | 0.948 to 2.055.
+  tl6 1.700 | 1,936, 0.0517 | 7,733, 0.0304 | 0.846 to 2.311.
+  tl10 1.952 | 2,631, 0.0494 | 10,073, 0.0253 | 1.404 to 10.732.
+  tl11 1.831 | 2,661, 0.0470 | 10,176, 0.0256 | 1.248 to 3.650.
+- By the conditions said before the read PL4 DOES NOT COUNT AS A ROW: his file's still reads 0.655, not near 1; the eight moves one by one span more than the gap between the pair and tl10 on every still (the turning places are 3 to 5 in 100 of some 2,000, so each share rests on about 100 places).
+- Told beside by the same reader, the mean turn across an edge / inside a row (degrees), and their quotient: his 6.05 / 6.56 = 0.92 | the pair 10.34 / 9.68 = 1.07 | tl6 6.73 / 5.20 = 1.29 | tl10 5.96 / 4.32 = 1.38 | tl11 6.36 / 4.81 = 1.32. The noise of that quotient is UNKNOWN (the reader does not tell it move by move).
+- The three readings give one order: his file, the pair, tl6, tl11, tl10 (PL3 1.013, 1.059, 1.271, 1.308, 1.324).
+- NOT DONE: no third wording; it is asked for first (B1937 (2)).
