@@ -192,12 +192,28 @@ describe("the room's own things and a man's own thing, by the hands' own take an
     expect(got.heard, `the shop did not hear glass.You thrown at Vince. The hand held it ${got.held} ticks; the table's rows for it: ${got.tableRows.join(", ") || "none"}; the shop heard: ${got.heard.join(", ") || "nothing"}`).toContain("hands.drink.vince");
   });
 
-  it.fails("the hand takes hold of Vince's own glass (he holds on, pulls back or covers it): NOT MET (B2793)", () => {
+  it.each(["Vince", "Donnie", "Sal"] as const)("the hand closes on %s's own glass (he holds on, pulls back or covers it; it cannot be taken): hands.grab.glass.<man> once", (man) => {
     const n = nightByHands(null);
     n.night.engine.step(30);
-    n.hands.add([{ do: "take", hand: "left", thing: "glass.Vince" }, { do: "rest", hand: "left" }]);
-    const got = play(n, 360, "glass.Vince", "left");
-    expect(got.heard, `the shop heard nothing of a hand on Vince's glass. The hand held it ${got.held} ticks; the table's rows for it: ${got.tableRows.join(", ") || "none"}`).not.toEqual([]);
+    const glass = `glass.${man}`;
+    n.hands.add([{ do: "take", hand: "left", thing: glass }, { do: "rest", hand: "left" }]);
+    const got = play(n, 360, glass, "left");
+    const event = `hands.grab.glass.${man.toLowerCase()}`;
+    expect(got.heard.filter(onAMan), `the hand on ${glass}. The hand held it ${got.held} ticks; the table's rows for it: ${got.tableRows.join(", ") || "none"}; the shop heard: ${got.heard.join(", ") || "nothing"}`).toEqual([event]);
+  });
+
+  // "They cannot be taken" (section 6). MEASURED Dec 7, 2026, 2:23 PM MT: the scripted left hand takes Donnie's glass and
+  // Sal's and carries each to its own resting place on the player's side; Vince's it knocks and does not hold.
+  it.fails.each(["Donnie", "Sal"] as const)("%s's own glass cannot be taken: the hand that closed on it does not carry it off: NOT MET (B2793): the hands give the hold of a man's glass", (man) => {
+    const n = nightByHands(null);
+    n.night.engine.step(30);
+    const glass = `glass.${man}`;
+    const thing = () => n.world.things.list.find((t) => t.id === glass)!;
+    const home = [...thing().p];
+    n.hands.add([{ do: "take", hand: "left", thing: glass }, { do: "rest", hand: "left" }]);
+    const got = play(n, 360, glass, "left");
+    const moved = Math.hypot(thing().p[0] - home[0]!, thing().p[2] - home[2]!);
+    expect({ heldTicks: got.held, movedM: Number(moved.toFixed(3)) > 0.05 }, `${glass} was held ${got.held} of 360 ticks and ended ${moved.toFixed(3)} m from where it stood (where: ${thing().where})`).toEqual({ heldTicks: 0, movedM: false });
   });
 
   it("a thing no hand of the player let go is no throw of his: a die that hits a man by itself is not heard", () => {
@@ -308,7 +324,7 @@ describe("a night the made-up player plays (autoplay): the shop hears nothing of
     ["night.later", 1987],
     ["night.first", 7],
   ];
-  it.each(nights)("%s, seed %i, 36,000 ticks: no throw, no work, no pour and no touch on a man is heard", (preset, seed) => {
+  it.each(nights)("%s, seed %i, 36,000 ticks: no throw, no work, no pour, no touch on a man and no hold on a man's glass is heard", (preset, seed) => {
     const night = startNight({ preset, seed, mode: "capture", autoplay: true });
     for (let i = 0; i < 36_000; i++) night.engine.step(1);
     expect(night.engine.world.game.started, "the game did not start").toBe(true);

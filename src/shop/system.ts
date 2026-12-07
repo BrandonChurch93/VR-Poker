@@ -31,7 +31,7 @@ import {
 import { createShopEngine, type ShopEngine } from "./engine";
 import * as tableScene from "../scenes/table";
 import { handsOfPress, HANDS_PRESS, IN_THE_ROOM_FROM_THE_START, SHOP_GAGS, USE_PRESS, useOfPress, type GagStep } from "./gags";
-import { newWorkMemory, poursHeard, throwsHeard, touchesHeard, worksHeard } from "./hears";
+import { grabsHeard, newWorkMemory, poursHeard, throwsHeard, touchesHeard, worksHeard } from "./hears";
 import type { ItemUseAction } from "./items";
 import { cardStateOfWorld, createCardTouchReader, type CardTouchReader } from "./touch";
 import { isValidTick, sanitizeNonNegFinite, sanitizeSafeDollars, sanitizeWalletCount } from "./memory";
@@ -60,10 +60,10 @@ export interface RefusedShopPress {
   readonly why: "not a use" | "not a hand on a man" | "not served tonight";
 }
 
-/** One thing the shop heard of the player's hands (src/shop/hears.ts), with the tick: a throw, a held thing worked, a pour, a bare hand on a man. */
+/** One thing the shop heard of the player's hands (src/shop/hears.ts), with the tick: a throw, a held thing worked, a pour, a bare hand on a man, a hold on a man's own glass. */
 export interface HeardByHands {
   readonly tick: number;
-  readonly by: "throw" | "work" | "pour" | "touch";
+  readonly by: "throw" | "work" | "pour" | "touch" | "grab";
   /** A use as "<item>.<kind>", a hand on a man as "<kind>.<man>". */
   readonly what: string;
 }
@@ -630,6 +630,11 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         // An empty hand of the player's that landed on a man.
         for (const act of touchesHeard(world, inputs, safeTick, engine.config.clock.tickHz, workMemory)) {
           note("touch", act);
+          engine.handOnMan(act);
+        }
+        // A hand of the player's that took hold of a man's own glass.
+        for (const act of grabsHeard(world, safeTick, engine.config.clock.tickHz, workMemory)) {
+          note("grab", act);
           engine.handOnMan(act);
         }
         // What the hand that holds a thing did with it: the index finger closed on it anew, or it came to a man.
