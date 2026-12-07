@@ -24,7 +24,7 @@ import puffSteps from "./puff.json";
 import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, type CigarStepsRow, type Now } from "./played";
 import { makeServeRig, servePlanAt, type ServePlan } from "./serve";
 import { makeTakeOffTracker, type ShopTakeOff } from "./takeoff";
-import { makeSipRig, SIP_LIPS_WINDOWS } from "./sip";
+import { makeSipRig, SIP_LIPS_WINDOWS, sipLipsWeight } from "./sip";
 import { makeHeadFit } from "./headfit";
 import { plainName } from "./wear";
 import { makeWristGuard } from "./wrist";
@@ -1704,6 +1704,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // 2. The face. The seat is his own, at this tick, before any look: the point between his eyes, and the way
     // the bone `head` faces and its up as the action left them.
     let face = o.face;
+    // His face's shapes with no row said, for the rim's aim at his lips (see where it is read).
+    let quietShapes: Record<string, number> | null = null;
     if (!face) {
       const eyeL = head.eyes.left;
       const eyeR = head.eyes.right;
@@ -1717,23 +1719,46 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       const up = _b.set(0, 1, 0).applyQuaternion(_want);
       const told = faceBodyOf(s, safeTick, safeWorld.seed, SAL, c, man.stepped);
       const puff = Math.max(told.puff, builtPuffAt(now));
+      const performance = options.lines?.get(s.lineId) ?? null;
+      const lastPerformance = options.lines?.get(s.lastLineId) ?? null;
+      const seat = { eyes: [_v.x, _v.y, _v.z] as [number, number, number], forward: [forward.x, forward.y, forward.z] as [number, number, number], up: [up.x, up.y, up.z] as [number, number, number] };
+      const bodyTold = {
+        puff,
+        smile: told.smile,
+        brow: told.brow,
+        laugh: s.action === "laugh" ? { since: s.actionSince, until: s.actionUntil, open: told.mouthOpen } : undefined,
+      };
       face = faceAt({
         man: "Sal",
         world: faceWorld,
         tick: faceTick,
         config: c,
-        performance: options.lines?.get(s.lineId) ?? null,
-        lastPerformance: options.lines?.get(s.lastLineId) ?? null,
-        seat: { eyes: [_v.x, _v.y, _v.z], forward: [forward.x, forward.y, forward.z], up: [up.x, up.y, up.z] },
-        body: {
-          puff,
-          smile: told.smile,
-          brow: told.brow,
-          laugh: s.action === "laugh" ? { since: s.actionSince, until: s.actionUntil, open: told.mouthOpen } : undefined,
-        },
+        performance,
+        lastPerformance,
+        seat,
+        body: bodyTold,
         stepped: man.stepped,
         head: head.numbers,
       });
+      // B2610 (1): with a row's file on his face and the glass on its way to or from his lips, the rim is aimed
+      // at his lips as his face has them with no row said (the same face at the same tick, the row taken out
+      // of the state), so his hand does not move with his speech. With no row's file: the lips as they are.
+      if ((performance || lastPerformance) && now.as === "PLAYS" && sipLipsWeight(now.name, now.step) > 0) {
+        quietShapes = sanitizeFace(
+          faceAt({
+            man: "Sal",
+            world: { ...faceWorld, men: { ...faceWorld.men, Sal: { ...faceWorld.men.Sal, lineId: null, lastLineId: null } } },
+            tick: faceTick,
+            config: c,
+            performance: null,
+            lastPerformance: null,
+            seat,
+            body: bodyTold,
+            stepped: man.stepped,
+            head: head.numbers,
+          }),
+        ).shapes;
+      }
       // Sal sits at the head of the table, so 3D straight-line gaze sweeps between Vince and Donnie pass
       // close to z = 0 where atan2(x, z) peaks (> 0.35 rad/step) near yaw = 0 while moving slowly near
       // +/-headMaxDegrees.yaw. This stateless odd cubic bijection preserves 0 and +/-M exactly, keeps
@@ -1858,7 +1883,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       order.push("serve");
     }
     root.updateMatrixWorld(true);
-    if (!servePlan && !(blendBase && blendChain.length > 0) && sipRig.apply(safeWorld, now)) {
+    if (!servePlan && !(blendBase && blendChain.length > 0) && sipRig.apply(safeWorld, now, quietShapes)) {
       order.push("sip");
     }
     if (!servePlan && !play) {
