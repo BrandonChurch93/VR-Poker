@@ -25,6 +25,13 @@
  * as "the number, or else NaN", and a number that may be one of two things is boxed on the heap each time it
  * is read (137 things, 7 numbers, each tick). Read plainly it is 2.42 to 2.63 MB (five reads). The bar of 7.3
  * MB is a tenth of what was made before; it is this file's own, chosen by the table's builder, not a ruling.
+ *
+ * THE SECOND FUNCTION, the same night and the same sampling: stepLetGoRest (letgo.ts), which the table's step
+ * calls on every tick, makes under 8.3 MB. SEEN FAILING (MEASURED, Dec 6, 2026) on 86a0afa6's letgo.ts: 82.78
+ * MB, on a night where 0 of its 986,400 looks at a thing found one let go. What made them: every thing of the
+ * list was walked by `for ... of` and asked for `data.letGo`, which most things' data do not have; walked by
+ * its number and asked for its kind first (five kinds can be let go), 0.77 MB. The bar of 8.3 MB is a tenth of
+ * what was made before; this file's own, not a ruling.
  * Headset: UNKNOWN; the MB are Node's on this machine.
  */
 import fs from "node:fs";
@@ -40,6 +47,10 @@ const SEED = 2;
 const FN = "changedSince";
 /** A tenth of the 73.16 MB changedSince made on these 7,200 ticks before it read its numbers plainly. */
 const MB_BAR = 7.3;
+/** The rest of the let-go things, letgo.ts: looked at on every tick of the table's step. */
+const REST = "stepLetGoRest";
+/** A tenth of the 82.78 MB stepLetGoRest made on these 7,200 ticks before it read a thing's kind first. */
+const REST_BAR = 8.3;
 
 interface Tally { calls: number; arrays: number; objects: number; pushes: number }
 interface Night { engine: { step: (ticks: number) => void; world: { tick: number } } }
@@ -96,7 +107,7 @@ const bundled = async (): Promise<{ startNight: (o: Record<string, unknown>) => 
 };
 
 describe("what changedSince makes on a tick (things.ts; the lead's B2023, 4)", () => {
-  it(`night.first of seed ${SEED}, ${TICKS} ticks: changedSince is called, makes 0 arrays, 0 objects and 0 pushes, and under ${MB_BAR} MB`, async () => {
+  it(`night.first of seed ${SEED}, ${TICKS} ticks: changedSince is called, makes 0 arrays, 0 objects and 0 pushes, and under ${MB_BAR} MB; ${REST} makes under ${REST_BAR} MB`, async () => {
     const tally: Tally = { calls: 0, arrays: 0, objects: 0, pushes: 0 };
     (globalThis as unknown as { __tableAlloc: Tally }).__tableAlloc = tally;
     const b = await bundled();
@@ -113,17 +124,20 @@ describe("what changedSince makes on a tick (things.ts; the lead's B2023, 4)", (
       const { profile } = await post<{ profile: { head: HeapNode } }>("HeapProfiler.stopSampling");
       let all = 0;
       let own = 0;
+      let rest = 0;
       const sum = (n: HeapNode) => {
         all += n.selfSize;
         if (n.callFrame.functionName === FN && n.callFrame.url.endsWith(path.basename(b.file))) own += n.selfSize;
+        if (n.callFrame.functionName === REST && n.callFrame.url.endsWith(path.basename(b.file))) rest += n.selfSize;
         for (const c of n.children ?? []) sum(c);
       };
       sum(profile.head);
       const mb = (bytes: number) => (bytes / (1024 * 1024)).toFixed(2);
-      console.log(`MEASURED night.first, seed ${SEED}, ${TICKS} ticks (silent lengths, captions off; the counters in ${FN} are in the code while the MB are read): ${FN} called ${tally.calls} times; it made ${tally.arrays} arrays, ${tally.objects} objects, ${tally.pushes} pushes; by V8's sampling the night made ${mb(all)} MB, ${mb(own)} MB of them in ${FN}. Headset: UNKNOWN.`);
+      console.log(`MEASURED night.first, seed ${SEED}, ${TICKS} ticks (silent lengths, captions off; the counters in ${FN} are in the code while the MB are read): ${FN} called ${tally.calls} times; it made ${tally.arrays} arrays, ${tally.objects} objects, ${tally.pushes} pushes; by V8's sampling the night made ${mb(all)} MB, ${mb(own)} MB of them in ${FN} and ${mb(rest)} MB in ${REST}. Headset: UNKNOWN.`);
       expect(tally.calls, `calls of ${FN} in ${TICKS} ticks (the count counts)`).toBeGreaterThanOrEqual(TICKS);
       expect({ arrays: tally.arrays, objects: tally.objects, pushes: tally.pushes }, `what ${FN} made in ${TICKS} ticks`).toEqual({ arrays: 0, objects: 0, pushes: 0 });
       expect(own / (1024 * 1024), `MB made in ${FN} in ${TICKS} ticks, by V8's sampling`).toBeLessThan(MB_BAR);
+      expect(rest / (1024 * 1024), `MB made in ${REST} in ${TICKS} ticks, by V8's sampling`).toBeLessThan(REST_BAR);
     } finally {
       session.disconnect();
       b.remove();

@@ -1468,8 +1468,13 @@ export const forgetLetGo = (t: Thing): void => forget(t);
  */
 export const stepLetGoRest = (things: ThingsSlice, homeOf: (things: ThingsSlice, t: Thing) => Home): string[] => {
   const went: string[] = [];
-  for (const t of things.list) {
-    if (!t || t.data?.letGo !== true || !hasKind(t.kind)) continue;
+  // Walked by its number and asked for its kind first: only the five kinds are ever marked let go (letGo,
+  // liftedWay's caller, sendRefusedHome), and asking every thing of the list for `data.letGo` made 82 MB a
+  // 7,200-tick night where nothing was let go (tests/table.steady-alloc.test.ts).
+  const all = things.list;
+  for (let i = 0; i < all.length; i++) {
+    const t = all[i];
+    if (!t || !KINDS_LET_GO.has(t.kind) || t.data?.letGo !== true || !hasKind(t.kind)) continue;
     if (t.heldBy !== null || t.where === "hand" || t.data.path || !t.asleep) {
       if ("letGoRest" in t.data) delete t.data.letGoRest;
       if ("letGoPlan" in t.data) delete t.data.letGoPlan;
