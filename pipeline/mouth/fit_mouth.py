@@ -896,6 +896,16 @@ def main():
     # ---- the new draw ----
     used_rows = np.nonzero(used)[0]
     remap = -np.ones(len(P), dtype=np.int64); remap[used_rows] = np.arange(len(used_rows))
+    # A head may name points by their number in its extras (Vince's: extras.skinBehindTheLips, which tests/faces.head.vince.test.ts reads
+    # for the lower lip's fold). The fit takes points out and numbers the rest again, so each such list is numbered again here and the
+    # points that went out with the old inside leave it; before, the lists kept the head's old numbers and named other points.
+    for holder in (draw["node"], draw["mesh"]):
+        ex = holder.get("extras") or {}
+        for key in fit.get("pointLists", ["skinBehindTheLips"]):
+            if isinstance(ex.get(key), list):
+                old = np.array(ex[key], dtype=np.int64); stay = old[used[old]]
+                ex[key] = [int(x) for x in remap[stay]]
+                report.setdefault("pointLists", {})[key] = {"named": int(len(old)), "kept": int(len(stay)), "wentOutWithTheOldInside": int(len(old) - len(stay))}
     n_old = len(used_rows)
     newF = np.concatenate([remap[kept], PF + n_old, band + n_old])
     newP = np.concatenate([P[used_rows], X, Qc]).astype(P.dtype)
@@ -1237,6 +1247,17 @@ def main():
         elif k == "COLOR_0":
             c = np.ones((n_add, arr.shape[1])); c[:, :3] = pc
             new_attrs[k] = np.concatenate([arr[used_rows], c])
+        elif k == "TANGENT":
+            # A head that carries the normal picture's frame at every point (Vince's rough tier, tests/faces.head.vince.test.ts: a unit
+            # tangent, square to its normal, hand +1) gets one for each point of the piece too: any unit direction square to the point's
+            # own normal, since the piece reads one flat texel of the normal picture (128, 128, 255) and the frame's turn changes nothing
+            # drawn. Before, every new point carried a copy of one old tooth's tangent (furthest from square 0.996 on Vince's rough).
+            nn = newN[n_old:].astype(float); ln = np.linalg.norm(nn, axis=1, keepdims=True); nn = np.where(ln > 1e-9, nn / np.maximum(ln, 1e-9), [0.0, 0.0, 1.0])
+            ax = np.where(np.abs(nn[:, :1]) < 0.9, [[1.0, 0.0, 0.0]], [[0.0, 1.0, 0.0]])
+            tg = ax - nn * (ax * nn).sum(1, keepdims=True); tg /= np.linalg.norm(tg, axis=1, keepdims=True)
+            t4 = np.ones((n_add, arr.shape[1])); t4[:, :3] = tg
+            new_attrs[k] = np.concatenate([arr[used_rows], t4])
+            report["tangentsOfThePiece"] = {"points": int(n_add), "furthestFromSquare": float(np.abs((tg * nn).sum(1)).max())}
         else:
             new_attrs[k] = np.concatenate([arr[used_rows], np.tile(arr[like], (n_add, 1))])
 
