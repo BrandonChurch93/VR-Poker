@@ -1334,8 +1334,13 @@ def lay(Hd, name):
         if K["lidRise"].get("lookSideNoLift") and nm_.startswith(("eyeLookIn", "eyeLookOut")):
             sd_ = "Left" if nm_.endswith("Left") else "Right"
             u_ = lid_v[sd_][ix] / np.maximum(np.linalg.norm(lid_v[sd_][ix], axis=1), 1e-9)[:, None]
-            off_ = np.maximum((nd * u_).sum(1), 0.0); nd = nd - off_[:, None] * u_
-            rec.setdefault("lookSideNoLift", {})[nm_] = {"pointsOverHalfAMm": int((off_ > 5e-4).sum()), "mostTakenOutMm": round(float(off_.max() * 1e3), 2)}
+            off_ = np.maximum((nd * u_).sum(1), 0.0)
+            # the skin's points alone: the old head's two shapes that look to his left also carry three to nine points
+            # of the mouth's lining by up to 0.5 mm, and the first build with this step (79752ce2) took their outward
+            # part too, after which the teeth's tuck at the sideEye face gave five of the mouth's shapes other moves
+            # of the lining. The lining, the teeth, the gums and the tongue are the mouth's builder's (lead's B1647).
+            not_skin_ = part[ix] != 0; left_ = int((not_skin_ & (off_ > 0)).sum()); off_[not_skin_] = 0.0; nd = nd - off_[:, None] * u_
+            rec.setdefault("lookSideNoLift", {})[nm_] = {"pointsOverHalfAMm": int((off_ > 5e-4).sum()), "mostTakenOutMm": round(float(off_.max() * 1e3), 2), "pointsNotOfTheSkinLeftAsTheyCame": left_}
         # The smile lifts the lips' middle less (lead's B1568 (4): the upper lip's edge stood straight at the laugh
         # where F2's is an arc, its corners over its middle by some 0.07 of the mouth's width, and the edge stood
         # over the upper row's gum line). The old head's mouthSmile carried the lips' middle up nearly as far as
