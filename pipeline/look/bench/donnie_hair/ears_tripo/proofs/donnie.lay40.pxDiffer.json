@@ -1,0 +1,55 @@
+{
+ "what": "px that differ between the stills of bl5g and of the landed file (nc1), whole still and row boxes; lay40",
+ "stills": {
+  "x1.rest": {
+   "nc1Sha256": "21a459114a6ca83826d7a212634ed4eaff0d302628d645ad41613d651ded9e5b",
+   "bl5gSha256": "ddb7ffce97784b52f0ef0397e88ee7bd9feb40af0faa2a4f3a8d8fcf137f9c9d",
+   "pxThatDiffer": 139,
+   "inside_x0_y0_x1_y1": [
+    1832,
+    430,
+    1851,
+    468
+   ],
+   "largestStepOf255": 56
+  },
+  "x1.toPlayer": {
+   "nc1Sha256": "e99510ccf851501e3beb719b21c4083e1c62c810040a71eea52ad0b9ccf9c8ee",
+   "bl5gSha256": "e99510ccf851501e3beb719b21c4083e1c62c810040a71eea52ad0b9ccf9c8ee",
+   "pxThatDiffer": 0,
+   "inside_x0_y0_x1_y1": null,
+   "largestStepOf255": 0
+  },
+  "x3.rest": {
+   "nc1Sha256": "704c6371e8b8d18d37fb4f42f784e16906e5712f6408bfb9e6c5bd52c693bd0d",
+   "bl5gSha256": "b5591512362da1092fbe453fe77a8d8ec175dd1e0a5580c1458caf2387388975",
+   "pxThatDiffer": 352,
+   "inside_x0_y0_x1_y1": [
+    1338,
+    467,
+    1365,
+    544
+   ],
+   "largestStepOf255": 64
+  },
+  "x3.toPlayer": {
+   "nc1Sha256": "898c1d18f6cdcde54a9bf6267d5519537656a3ae01a8391d6dd52f28b6fa50f3",
+   "bl5gSha256": "898c1d18f6cdcde54a9bf6267d5519537656a3ae01a8391d6dd52f28b6fa50f3",
+   "pxThatDiffer": 0,
+   "inside_x0_y0_x1_y1": null,
+   "largestStepOf255": 0
+  }
+ },
+ "boxes": {
+  "x1.rest pulse 1700,530,1775,590": 0,
+  "x1.rest pulse shift 1470,370,1900,830": 139,
+  "x1.rest row A whole 1540,385,1810,500": 0,
+  "x1.toPlayer row C 1700,540,1740,572": 0,
+  "x3.rest foot 1190,730,1280,790": 0,
+  "x3.rest side 1110,420,1320,720": 0,
+  "x3.rest sideburn 1170,600,1260,760": 0,
+  "x3.rest row X 930,345,1280,500": 0,
+  "x3.rest BL 1280,560,1350,598": 0,
+  "x3.rest SS 1276,555,1316,560": 0
+ }
+}
