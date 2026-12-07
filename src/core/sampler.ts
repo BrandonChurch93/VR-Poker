@@ -242,6 +242,10 @@ export class Sampler {
   /** Pre-compiles scene shaders into the linear sample target and grading quad ahead of the first frame (B2523 (2)). */
   async compileAsync(scene: THREE.Scene, camera: THREE.PerspectiveCamera, msaaSamples = 0): Promise<void> {
     const { renderer } = this;
+    // Only pre-compile via compileAsync when KHR_parallel_shader_compile is supported (real GPUs / Quest 3);
+    // without the extension, Three.js logs a warning and falls back to synchronous compile, which on SwiftShader
+    // queues 63 unawaited program links right before vrPoker.ready resolves and stalls immediate teardown.
+    if (!renderer.extensions.has("KHR_parallel_shader_compile")) return;
     const sampleTarget = this.sampleTarget(msaaSamples);
     const keepTarget = renderer.getRenderTarget();
     const keepTone = renderer.toneMapping;
@@ -249,17 +253,12 @@ export class Sampler {
     camera.aspect = this.width / Math.max(1, this.height);
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld(true);
-    // Three.js compileAsync() logs a warning when KHR_parallel_shader_compile is absent (e.g. SwiftShader);
-    // fall back to synchronous compile() there so real GPUs/headsets still compile asynchronously with 0 warnings.
-    const parallel = renderer.extensions.has("KHR_parallel_shader_compile");
     try {
       renderer.setRenderTarget(sampleTarget);
-      if (parallel) await renderer.compileAsync(scene, camera);
-      else renderer.compile(scene, camera);
+      await renderer.compileAsync(scene, camera);
       renderer.setRenderTarget(null);
       this.quad.material = this.gradeMaterial;
-      if (parallel) await renderer.compileAsync(this.quadScene, this.quadCamera);
-      else renderer.compile(this.quadScene, this.quadCamera);
+      await renderer.compileAsync(this.quadScene, this.quadCamera);
     } finally {
       renderer.setRenderTarget(keepTarget);
       renderer.toneMapping = keepTone;
