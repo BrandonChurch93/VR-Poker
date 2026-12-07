@@ -498,11 +498,6 @@ export const createStage = (o: StageOptions) => {
         }
         const frozenIdle = !!night && !seated && !stepped && !session && !o.continuousIdle;
         if (frozenIdle && idleDrawn) return;
-        if (!session && !frozenIdle && !o.syncLiveFrames && liveFence) {
-          if (gl.getSyncParameter(liveFence, gl.SYNC_STATUS) === gl.UNSIGNALED) return;
-          gl.deleteSync(liveFence);
-          liveFence = null;
-        }
         // Live play follows real time in whole ticks, at most clock.maxCatchUpTicks for one drawn frame.
         if (night) {
           if (!stepped && seated && before !== null) night.engine.follow(ms - before);
@@ -519,6 +514,7 @@ export const createStage = (o: StageOptions) => {
             sim.setScript(presets[preset].hands(clock));
           }
         }
+        const firstTick = before === null;
         before = ms;
         if (session && night) {
           drawHeadset(night.engine.world);
@@ -529,12 +525,18 @@ export const createStage = (o: StageOptions) => {
           // The night is over, or the player left the table: the session ends, and with it the player stands up.
           if (night.engine.world.ui.screen === "over") void session.end();
         } else {
+          if (!frozenIdle && !o.syncLiveFrames && liveFence) {
+            if (gl.getSyncParameter(liveFence, gl.SYNC_STATUS) === gl.UNSIGNALED) return;
+            gl.deleteSync(liveFence);
+            liveFence = null;
+          }
           draw(currentTick(), view === "eyes" ? null : view, Boolean(o.syncLiveFrames));
           if (frozenIdle) idleDrawn = true;
           else if (!o.syncLiveFrames) {
             liveFence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
             if (liveFence) gl.flush();
           }
+          if (firstTick) before = Math.max(ms, performance.now());
         }
         o.onDrawn?.(gameAt(currentTick())?.world ?? null, ms);
       };
