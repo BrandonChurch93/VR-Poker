@@ -21,6 +21,14 @@ file; the rulings are named by their numbers in the lead's mail.
   joined patch more than 2.5 lum under its surround), one of them a long crease, 0 patches where the ribs step, and
   the outline no further off a straight line than it stood. First find what makes the ribs step under a fold, and
   hold it with a row at 0.
+- What makes the ribs step under a fold (trial of Dec 7, 2026, `pipeline/look/bench/hands_tools/rib_turn.py`): the
+  weave is laid flat on each face, so where the cloth tilts across a dent the rib's line turns at the edge between
+  two faces. Pass 46's dents (4.8 mm deep, 7 round the arm) turn it by up to 72.9 degrees at one edge on the rough
+  tier's 28 strips by 14 rings (98 and 65 edges over 34 degrees) and by up to 52.9 on the same dents at 56 by 30
+  (181 and 88 edges over 34). Finer faces make the patches smaller and bend their borders along the crease; they do
+  not take the turn away. The files as they stood at pass 53 turn the rib by 33.1 degrees at most on the rough tier.
+- The thin lens is not in it: from the seat it is off (`lensForEyes` in `src/capture/focus.ts`, ruling B2442, 5). A
+  still of pass 46's film files with `lens.radiusM` at 0 is the same still, pixel for pixel.
 
 ## Carrying a change into the standing hand files
 
