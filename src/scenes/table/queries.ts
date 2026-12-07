@@ -15,6 +15,7 @@ import { FAN, cardsOf, dropHomeWay, fanCardPose, holdPointOf, homeWayTicks, isCa
 import { dollarsWorth, isMoney, isPastLineOf, moneyOf, moneySpotOf, potPlace, stacksWorth } from "./money";
 import { moneySpots } from "./layout";
 import { SHORT_UNREAD, forgetLetGo, freeBesideStanding, isLetGoThing, letGo, letGoShortAt, sendTo, standingFor } from "./letgo";
+import { hyp2, hyp3 } from "./hyp";
 
 /**
  * The hand as the table sees it. STAND-IN NUMBERS, not the config's: the hands unit (src/hands) owns the
@@ -133,10 +134,10 @@ const reachTo = (t: Thing, point: Vec3): number => {
     const yaw = yawOf(t.q);
     const lx = dx * Math.cos(yaw) - dz * Math.sin(yaw);
     const lz = dx * Math.sin(yaw) + dz * Math.cos(yaw);
-    flatFar = Math.hypot(Math.max(0, Math.abs(lx) - kind.size[0] / 2), Math.max(0, Math.abs(lz) - kind.size[2] / 2));
-  } else flatFar = Math.max(0, Math.hypot(dx, dz) - Math.max(radiusOf(t), isFlat(t) ? kind.size[0] / 2 : 0));
+    flatFar = hyp2(Math.max(0, Math.abs(lx) - kind.size[0] / 2), Math.max(0, Math.abs(lz) - kind.size[2] / 2));
+  } else flatFar = Math.max(0, hyp2(dx, dz) - Math.max(radiusOf(t), isFlat(t) ? kind.size[0] / 2 : 0));
   const tall = Math.max(0, Math.abs(point[1] - t.p[1]) - halfOf(t));
-  return Math.hypot(flatFar, tall);
+  return hyp2(flatFar, tall);
 };
 /** Everything a hand at `point` could take, nearest first; of things equally near, the one on top. */
 export const grabbable = (things: ThingsSlice, point: Vec3, radius: number = HAND.grabRadiusM): Grabbable[] => {
@@ -257,7 +258,7 @@ const rankingHomeFrom = (things: ThingsSlice, t: Thing, x: number, z: number): N
   if (t.kind !== "ranking_card") return null;
   const home = homeOf(things, t);
   if (!home || groundAt(x, z).name !== "felt" || groundAt(home.at[0], home.at[1]).name !== "felt") return null;
-  if (!(Math.hypot(x - home.at[0], z - home.at[1]) < RANKING_PLACE_NEAR_M)) return null;
+  if (!(hyp2(x - home.at[0], z - home.at[1]) < RANKING_PLACE_NEAR_M)) return null;
   const outline = shapeAt(kindOf(t.kind), home.at[0], home.at[1], yawOf(home.q));
   for (const g of things.list) {
     if (!g || g === t || g.where !== "table" || g.heldBy !== null) continue;
@@ -276,7 +277,7 @@ const rankingHomeFrom = (things: ThingsSlice, t: Thing, x: number, z: number): N
  * slides off what it lies over (things.ts, slipOffCard). True when it was laid.
  */
 const layRankingHome = (things: ThingsSlice, t: Thing, v: Vec3): boolean => {
-  if (Math.hypot(v[0], v[1], v[2]) >= LAY_DOWN_SPEED) return false;
+  if (hyp3(v[0], v[1], v[2]) >= LAY_DOWN_SPEED) return false;
   const home = rankingHomeFrom(things, t, t.p[0], t.p[2]);
   if (!home) return false;
   // Not on that tick (the lead's B1271, 2: "a thing the player lets go does not jump"): it goes there over the
@@ -288,11 +289,11 @@ const layRankingHome = (things: ThingsSlice, t: Thing, v: Vec3): boolean => {
 /** Where the cards of the fan let go gently with their middle at `mid` are laid: his own row's places near them, else a row about `mid` (release). */
 const fanPlaces = (cards: readonly Thing[], mid: Flat): Flat[] => {
   const own = ROWS.You;
-  const ownRow = Math.hypot(mid[0] - own.at[0], mid[1] - own.at[1]) < OWN_ROW_NEAR_M;
-  const step = Math.hypot(own.step[0], own.step[1]);
+  const ownRow = hyp2(mid[0] - own.at[0], mid[1] - own.at[1]) < OWN_ROW_NEAR_M;
+  const step = hyp2(own.step[0], own.step[1]);
   return cards.map((t, i): Flat => {
     const at: Flat = ownRow ? rowPlace("You", Number(t.data.slot)) : [mid[0] + (i - (cards.length - 1) / 2) * step, mid[1]];
-    const far = Math.hypot(at[0], at[1]);
+    const far = hyp2(at[0], at[1]);
     const most = TABLE.feltRadius - kindOf("card").size[2] / 2;
     const keep = far > most ? most / far : 1;
     return [at[0] * keep, at[1] * keep];
@@ -337,7 +338,7 @@ const FAN_ROW_EDGE_M = 0.005;
  */
 export const fanRowOutline = (): Flat[] => {
   const own = ROWS.You;
-  const len = Math.hypot(own.step[0], own.step[1]);
+  const len = hyp2(own.step[0], own.step[1]);
   const u: Flat = [own.step[0] / len, own.step[1] / len];
   const v: Flat = [-u[1], u[0]];
   const card: Thing = { id: "", kind: "card", p: [0, TABLE.feltY, 0], q: qLying(own.yaw), v: [0, 0, 0], w: [0, 0, 0], where: "table", heldBy: null, asleep: true, data: {} } as Thing;
@@ -378,7 +379,7 @@ const placeNear = (things: ThingsSlice, id: string, at: readonly [number, number
     if (cards.length === 0) return null;
     const lying = qLying(ROWS.You.yaw);
     const laid = (mid: Flat, asked: boolean): Thing[] | null => {
-      if (!asked && Math.abs(Math.hypot(mid[0] - ROWS.You.at[0], mid[1] - ROWS.You.at[1]) - OWN_ROW_NEAR_M) < FAN_ROW_EDGE_M) return null;
+      if (!asked && Math.abs(hyp2(mid[0] - ROWS.You.at[0], mid[1] - ROWS.You.at[1]) - OWN_ROW_NEAR_M) < FAN_ROW_EDGE_M) return null;
       return fanPlaces(cards, mid).map((p, i): Thing => ({ ...cards[i]!, p: [p[0], TABLE.feltY, p[1]], q: lying }));
     };
     return freeBesideStanding(things.list, new Set(cards.map((t) => t.id)), laid, [at[0], at[1]], { roomM: room, tally });
@@ -392,7 +393,7 @@ const placeNear = (things: ThingsSlice, id: string, at: readonly [number, number
   // gap against the thing's own place, not the 5 mm.
   const atItsHome = (g: Thing): boolean => {
     const h = homeOf(things, g);
-    return !!h && Math.hypot(g.p[0] - h.at[0], g.p[2] - h.at[1]) <= OWN_PLACE_M;
+    return !!h && hyp2(g.p[0] - h.at[0], g.p[2] - h.at[1]) <= OWN_PLACE_M;
   };
   const keptFree = [fanRowOutline()];
   const only = new Set([t.id]);
@@ -419,7 +420,7 @@ const placeNear = (things: ThingsSlice, id: string, at: readonly [number, number
   const home = homeOf(things, t);
   /** Its own home, when that is free for it (B1630, 5), else null. */
   const ownHome = (): Flat | null => (home ? freeBesideStanding(things.list, only, laid, [home.at[0], home.at[1]], { keptFree, askedOnly: true, atItsHome, ready: readyAtHome() }) : null);
-  const farFromHome = home ? Math.hypot(at[0] - home.at[0], at[1] - home.at[1]) : Infinity;
+  const farFromHome = home ? hyp2(at[0] - home.at[0], at[1] - home.at[1]) : Infinity;
   if (!isLetGoThing(t)) {
     if (room === 0 && farFromHome <= OWN_PLACE_M) {
       const atHome = ownHome();
@@ -439,7 +440,7 @@ const placeNear = (things: ThingsSlice, id: string, at: readonly [number, number
   // With room asked for: nor at a place with such a place within `room` of it (read at the place and at 8 points about it).
   const laidHomeFrom = (x: number, z: number): boolean => {
     if (rankingHomeFrom(things, t, x, z) !== null) return true;
-    if (room === 0 || t.kind !== "ranking_card" || !home || Math.hypot(x - home.at[0], z - home.at[1]) >= RANKING_PLACE_NEAR_M + room) return false;
+    if (room === 0 || t.kind !== "ranking_card" || !home || hyp2(x - home.at[0], z - home.at[1]) >= RANKING_PLACE_NEAR_M + room) return false;
     for (let k = 0; k < 8; k++) if (rankingHomeFrom(things, t, x + room * Math.cos((k * Math.PI) / 4), z + room * Math.sin((k * Math.PI) / 4)) !== null) return true;
     return false;
   };
@@ -488,7 +489,7 @@ export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 
     const cards = playersFan(things).sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
     if (cards.length === 0) return;
     const mid: Flat = [cards.reduce((s, t) => s + t.p[0], 0) / cards.length, cards.reduce((s, t) => s + t.p[2], 0) / cards.length];
-    const speed = Math.hypot(sv[0], sv[1], sv[2]);
+    const speed = hyp3(sv[0], sv[1], sv[2]);
     const ground = groundAt(mid[0], mid[1]);
     // The faces looked up when the fan was let go: it is laid face up (a show). Otherwise face down.
     const faceUp = cards.reduce((s, t) => s + qTurn(t.q, [0, 1, 0])[1], 0) / cards.length > 0.6;
@@ -532,7 +533,7 @@ export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 
  * hold (the first ticks of a night, the ticks after a jump) count as standing still.
  */
 export const throwOf = (was: readonly Vec3[] | undefined, now: Vec3): { v: Vec3; record: Vec3[] } => {
-  const speed = Math.hypot(now[0], now[1], now[2]);
+  const speed = hyp3(now[0], now[1], now[2]);
   if (!Number.isFinite(speed) || speed > HAND.jumpSpeed) return { v: [0, 0, 0], record: [] };
   const record = [...(was ?? []), [now[0], now[1], now[2]] as Vec3].slice(-HAND.throwTicks);
   const v: Vec3 = [0, 0, 0];
@@ -548,7 +549,7 @@ export const throwOf = (was: readonly Vec3[] | undefined, now: Vec3): { v: Vec3;
 export const readKnock = (things: ThingsSlice, side: HandSide, was: Vec3, now: Vec3, holds: string | null, tickHz: number): ThingHappening | null => {
   if (holds !== null) return null;
   if (!was.every(Number.isFinite) || !now.every(Number.isFinite)) return null;
-  if (Math.hypot(now[0], now[2]) > TABLE.radius) return null;
+  if (hyp2(now[0], now[2]) > TABLE.radius) return null;
   const ground = groundAt(now[0], now[2]);
   const speed = (was[1] - now[1]) * tickHz;
   if (!(was[1] - ground.y > KNOCK.nearM && now[1] - ground.y <= KNOCK.nearM && speed >= KNOCK.minSpeed)) return null;
@@ -566,7 +567,7 @@ export const knockAt = (things: ThingsSlice, side: HandSide, at: Vec3, speed: nu
   things.happened.push(knock);
   for (const t of things.list) {
     if (!isFree(t) || t.where !== "table" || isFlat(t) || kindOf(t.kind).mass > KNOCK.hopLightestKg) continue;
-    const far = Math.hypot(t.p[0] - safeAt[0], t.p[2] - safeAt[2]);
+    const far = hyp2(t.p[0] - safeAt[0], t.p[2] - safeAt[2]);
     if (far > KNOCK.hopRadiusM) continue;
     wake(t);
     t.v[1] = Math.min(KNOCK.hopMost, safeSpeed * KNOCK.hopPerSpeed) * (1 - far / KNOCK.hopRadiusM);
@@ -591,7 +592,7 @@ export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: strin
   if (!was.every(Number.isFinite) || !now.every(Number.isFinite)) return [];
   const mx = now[0] - was[0];
   const mz = now[2] - was[2];
-  const moved = Math.hypot(mx, mz);
+  const moved = hyp2(mx, mz);
   if (!Number.isFinite(moved) || moved < 1e-6) return [];
   const palm = now[1] - HAND.palmBelowM;
   const handSpeed = Math.min(moved * tickHz, HAND.pushMostSpeed);
@@ -604,13 +605,13 @@ export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: strin
     const dx = t.p[0] - now[0];
     const dz = t.p[2] - now[2];
     const reach = HAND.pushRadiusM + (isFlat(t) ? Math.min(kindOf(t.kind).size[0], kindOf(t.kind).size[2]) / 2 : radiusOf(t));
-    const far = Math.hypot(dx, dz);
+    const far = hyp2(dx, dz);
     if (far > reach || dx * mx + dz * mz <= 0) continue;
     // Was the hand at it a tick ago? The thing is looked for where it was then (it has moved since by its
     // own speed), and the hand at the height it had then.
     const wx = t.p[0] - t.v[0] / tickHz - was[0];
     const wz = t.p[2] - t.v[2] / tickHz - was[2];
-    const wasAtIt = Math.hypot(wx, wz) <= reach + 1e-3 && t.p[1] + halfOf(t) >= was[1] - HAND.palmBelowM && t.p[1] - halfOf(t) <= was[1] + HAND.palmBelowM;
+    const wasAtIt = hyp2(wx, wz) <= reach + 1e-3 && t.p[1] + halfOf(t) >= was[1] - HAND.palmBelowM && t.p[1] - halfOf(t) <= was[1] + HAND.palmBelowM;
     const speed = wasAtIt ? handSpeed : Math.min(handSpeed, HAND.easeMostSpeed, ((reach - far) * tickHz) / HAND.easeTicks);
     // Never slower than this along the hand's way: it is pushed, not passed through.
     const along = t.v[0] * ux + t.v[2] * uz;
@@ -666,7 +667,7 @@ export const comeBack = (things: ThingsSlice, t: Thing, tick: number, clock: Clo
   if (!home) return false;
   const from = clampInRoom(t.p);
   let man = by ?? MEN[0];
-  if (!by) for (const m of MEN) if (Math.hypot(from[0] - SEATS[m].at[0], from[2] - SEATS[m].at[1]) < Math.hypot(from[0] - SEATS[man].at[0], from[2] - SEATS[man].at[1])) man = m;
+  if (!by) for (const m of MEN) if (hyp2(from[0] - SEATS[m].at[0], from[2] - SEATS[m].at[1]) < hyp2(from[0] - SEATS[man].at[0], from[2] - SEATS[man].at[1])) man = m;
   const hold = holdPointOf(man);
   t.p = [hold[0], hold[1], hold[2]];
   t.heldBy = null;

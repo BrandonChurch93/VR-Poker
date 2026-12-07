@@ -14,6 +14,14 @@
 // 131.3), blue over red 1.16 against 1.46 before and 1.37 to 1.49 in the approved pictures; with the sheet held
 // here it is (103.6, 127.8, 147.9), blue over red 1.43. The sheet's own mean stands above the old one because a
 // weave that reads stronger loses more light in the picture's tone curve.
+//
+// The sleeve's broad light and dark (ruling B2256, 5): the luma's coarse part (the smooth part less a blur four times
+// as wide) has a standard deviation too; over the same median, by weave_measure.py the approved pictures' sleeves
+// read 0.064 (H4), 0.074 (H5), 0.081 and 0.087 (H3). MEASURED on stills from the eyes at rest (hand.before-draw, seed
+// 1987, frame 30, the two sleeves' boxes of weave_measure.py's head): with the sheets at 0.018 the sleeves read 0.055
+// and 0.027 on the rough tier and 0.049 and 0.040 on film; with a trial sheet at 0.042 they read 0.087, 0.086, 0.072
+// and 0.085, and at 0.059, 0.107, 0.122, 0.090 and 0.114. The sheets stand at 0.039 (film) and 0.038 (rough), under
+// the first trial's, and are held within 0.005 of that.
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -155,7 +163,7 @@ const weaveOf = (
   w: number,
   h: number,
   sleeveWidthPx: number,
-): { fine: number; light: number[] } => {
+): { fine: number; coarse: number; light: number[] } => {
   const luma = new Float64Array(w * h);
   const sum = [0, 0, 0];
   for (let y = 0; y < h; y++)
@@ -167,30 +175,45 @@ const weaveOf = (
     }
   const sigma = 0.03 * sleeveWidthPx;
   const smooth = blur(luma, w, h, sigma);
+  const wide = blur(luma, w, h, sigma * 4);
   const k = Math.ceil(3 * sigma);
   const fine: number[] = [];
+  const coarse: number[] = [];
   const mids: number[] = [];
   for (let y = k; y < h - k; y++)
     for (let x = k; x < w - k; x++) {
       fine.push(luma[y * w + x] - smooth[y * w + x]);
+      coarse.push(smooth[y * w + x] - wide[y * w + x]);
       mids.push(smooth[y * w + x]);
     }
-  const mean = fine.reduce((a, b) => a + b, 0) / fine.length;
-  const sd = Math.sqrt(
-    fine.reduce((a, b) => a + (b - mean) ** 2, 0) / fine.length,
-  );
+  const sdOf = (v: number[]): number => {
+    const mean = v.reduce((a, b) => a + b, 0) / v.length;
+    return Math.sqrt(v.reduce((a, b) => a + (b - mean) ** 2, 0) / v.length);
+  };
   mids.sort((a, b) => a - b);
   const mid = (mids[(mids.length - 1) >> 1] + mids[mids.length >> 1]) / 2;
-  return { fine: sd / mid, light: sum.map((v) => toSrgb(v / (w * h))) };
+  return {
+    fine: sdOf(fine) / mid,
+    coarse: sdOf(coarse) / mid,
+    light: sum.map((v) => toSrgb(v / (w * h))),
+  };
 };
 
 // The approved pictures' least and most, by weave_measure.py (H5 0.330, H3 0.378).
 const FINE_LEAST = 0.33;
 const FINE_MOST = 0.38;
+// The film's sheet stands in the upper part of that bar: the film's page draws a pixel from 16 samples, which
+// average a thread about 4 px across. MEASURED from the seat, eyes at rest, film, with the lens at 0 (Dec 7, 2026):
+// a sheet that reads 0.346 gives 0.311 on the left sleeve and 0.252 on the right; one that reads 0.377 gives 0.330
+// and 0.265. (With the lens as config/look.json has it, 0.0015 m, the 0.346 sheet gives 0.156 and 0.103.)
+const FILM_FINE_LEAST = 0.365;
 // The sheet's mean in linear light, as sRGB, that keeps the sleeve's colour from the eyes, and how far a channel may
 // stand from it.
 const LIGHT_HELD = [68.8, 97.6, 137.5];
 const LIGHT_WITHIN = 3;
+// The sheet's coarse part: 0.039 as built, and 0.005 either way.
+const BROAD_LEAST = 0.034;
+const BROAD_MOST = 0.044;
 
 // The rough tier's one sheet: the denim's place on it (pipeline/blender/hands/build_hands.py, ROUGH_SHEET_AT and
 // ROUGH_SHEET_PAD): a 544 px square at (720, 0) counted from the sheet's foot, with 16 px of padding, so the tile
@@ -200,7 +223,7 @@ const ROUGH_DENIM = { x: 736, fromFoot: 528, size: 512 };
 describe("the denim of his sleeves reads as woven cloth", () => {
   const rows: string[] = [];
   for (const side of ["left", "right"] as const) {
-    it(`${side}, film: the weave's fine part is within the approved pictures' and the sheet's colour is held`, () => {
+    it(`${side}, film: the weave's fine part is within the approved pictures', its coarse part is held and the sheet's colour is held`, () => {
       const p = pictureOf(`${side}-hand.film.glb`, "denim_color");
       // The sleeve above the cuff's band: the sheet's upper 0.78 (the band lies below v = 0.2, the sheet's foot).
       const got = weaveOf(
@@ -212,17 +235,19 @@ describe("the denim of his sleeves reads as woven cloth", () => {
         p.width / Math.PI,
       );
       rows.push(
-        `${side} film: fine ${got.fine.toFixed(3)}, light ${got.light.map((v) => v.toFixed(1)).join(", ")}`,
+        `${side} film: fine ${got.fine.toFixed(3)}, coarse ${got.coarse.toFixed(3)}, light ${got.light.map((v) => v.toFixed(1)).join(", ")}`,
       );
       console.log(rows[rows.length - 1]);
-      expect(got.fine).toBeGreaterThanOrEqual(FINE_LEAST);
+      expect(got.fine).toBeGreaterThanOrEqual(FILM_FINE_LEAST);
       expect(got.fine).toBeLessThanOrEqual(FINE_MOST);
+      expect(got.coarse).toBeGreaterThanOrEqual(BROAD_LEAST);
+      expect(got.coarse).toBeLessThanOrEqual(BROAD_MOST);
       for (let c = 0; c < 3; c++)
         expect(Math.abs(got.light[c] - LIGHT_HELD[c])).toBeLessThanOrEqual(
           LIGHT_WITHIN,
         );
     });
-    it(`${side}, rough: the weave's fine part is within the approved pictures' and the sheet's colour is held`, () => {
+    it(`${side}, rough: the weave's fine part is within the approved pictures', its coarse part is held and the sheet's colour is held`, () => {
       const p = pictureOf(`${side}-hand.rough.glb`, "rough_sheet_colour");
       const { x, fromFoot, size } = ROUGH_DENIM;
       const got = weaveOf(
@@ -234,11 +259,13 @@ describe("the denim of his sleeves reads as woven cloth", () => {
         size / Math.PI,
       );
       rows.push(
-        `${side} rough: fine ${got.fine.toFixed(3)}, light ${got.light.map((v) => v.toFixed(1)).join(", ")}`,
+        `${side} rough: fine ${got.fine.toFixed(3)}, coarse ${got.coarse.toFixed(3)}, light ${got.light.map((v) => v.toFixed(1)).join(", ")}`,
       );
       console.log(rows[rows.length - 1]);
       expect(got.fine).toBeGreaterThanOrEqual(FINE_LEAST);
       expect(got.fine).toBeLessThanOrEqual(FINE_MOST);
+      expect(got.coarse).toBeGreaterThanOrEqual(BROAD_LEAST);
+      expect(got.coarse).toBeLessThanOrEqual(BROAD_MOST);
       for (let c = 0; c < 3; c++)
         expect(Math.abs(got.light[c] - LIGHT_HELD[c])).toBeLessThanOrEqual(
           LIGHT_WITHIN,

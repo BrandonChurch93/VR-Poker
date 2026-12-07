@@ -7,8 +7,8 @@
   "sha256": {
     "public/assets/men/sal-body.film.glb": "a53be856b830e67c438155ed1615a6425875c6d8cfd2b5dc8c3d596f4021dda3",
     "public/assets/men/sal-head.film.glb": "ed95a2126f343fd0a02e9e42c03dffe2ce65fd4f1f8b2dfa970493255c3f8d85",
-    "public/models/hands/left-hand.film.glb": "276959347c576f694b4867337323733c4a61dbe756600faa92f6f8f3907e417d",
-    "public/models/hands/right-hand.film.glb": "71d0bfcaaed5d0f581c19fcb988fc3bab1769fe4405be6cf7725e3c45be0010f",
+    "public/models/hands/left-hand.film.glb": "e4c61d57c81f0a2da06d04a6ce748a7ed34cfff4fe5b45ffda1dc45f0344cbcd",
+    "public/models/hands/right-hand.film.glb": "c14d2236dab3ef40b6ade246049b29de99e235d927a9c76a351a22de65819a54",
     "public/models/room/room.film.glb": "109a419a8fa2e3a243cd3ba45c5369548715c2597934d609095a9b9e3c7edfd6",
     "public/models/table/table.film.glb": "c0df122f56c6d8476bfd0a913fd83db4bc7431df40f66a8a41afa8cad8e6ebec",
     "config/look.json": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
@@ -72,7 +72,7 @@
     "camera": "eyes",
     "film": {
       "left_hand": {
-        "pixels": 8406,
+        "pixels": 8356,
         "median": [
           218,
           159,
@@ -88,7 +88,7 @@
         "lumaSpread": 117
       },
       "right_hand": {
-        "pixels": 7596,
+        "pixels": 7592,
         "median": [
           210,
           149,
@@ -104,18 +104,18 @@
         "lumaSpread": 105
       },
       "cuffs": {
-        "pixels": 10863,
+        "pixels": 10441,
         "median": [
           86,
           93,
           111
         ],
         "over240RedPercent": 0,
-        "saturation": 0.23,
+        "saturation": 0.22,
         "luma5_50_95": [
-          63,
+          61,
           92,
-          122
+          120
         ],
         "lumaSpread": 58
       }

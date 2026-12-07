@@ -148,6 +148,7 @@ const recordCanvasRoundedRects = (
     restore: vi.fn(),
     translate: vi.fn(),
     rotate: vi.fn(),
+    scale: vi.fn(),
     beginPath: vi.fn(() => {
       cur = null;
       quadCount = 0;

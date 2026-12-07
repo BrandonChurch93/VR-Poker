@@ -12,8 +12,9 @@
 // `new`, map, filter, slice and concat that runs inside the three files, and nothing made outside them.
 //
 // What one call still makes, and why: the hands' `shownCurls` makes its answer (1 array, the hands' own), and the
-// fingertip itself is 1 new array (made in the hands' `rot`, for `toRoom`), because the reader keeps it from one
-// tick to the next (`tipBefore`) and gives it out (`FingerOnCard.tip`). The chain's 5 (four points and their list)
+// fingertip itself is 1 new array (made in the hands' `rot`, for `toRoom`) where the caller hands it no array to
+// write into. The reader hands it one from B2078 (4) on (tests/shop.finger-alloc.test.ts), and copies the
+// fingertip into its latch for the next tick. The chain's 5 (four points and their list)
 // are the ones that go: 7 arrays a call before, 2 after. The hands' `shownCurls` also makes objects of its own (the
 // thumb's angles, one to each curl it tries); they are the hands' and this row reads them without holding them.
 import fs from "node:fs";
@@ -140,7 +141,7 @@ describe("the index fingertip of the shop's touch makes no chain of its own (B20
     expect(made.slice(0, 3), `${made.length} of 400 calls`).toEqual([]);
   });
 
-  it("the fingertip is a new array each call and the earlier ones stand: the reader keeps one from tick to tick", () => {
+  it("the fingertip is a new array each call where none is handed to it, and the earlier ones stand", () => {
     const ps = poses(50, 20451);
     const kept: { tip: Vec3; was: Vec3 }[] = [];
     for (const p of ps) for (const side of ["left", "right"] as const) {

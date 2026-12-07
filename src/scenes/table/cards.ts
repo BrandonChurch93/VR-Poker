@@ -13,6 +13,7 @@ import { cross, hasKind, kindOf, qAxis, qFromAxes, qLying, qMul, qTurn, qUnit, u
 import glassSteps from "../sal/built/glass.json";
 import { clampInRoom, groundAt, halfOf, keepOut, layAt, makeThing, pileAt, pileUnder, thingById, wake } from "./things";
 import { stampMove, unstampMove, type MoveBy } from "./handsteps";
+import { hyp2, hyp3 } from "./hyp";
 
 export const CARD_COUNT = 52;
 export const cardId = (index: number) => `card.${index}`;
@@ -123,7 +124,7 @@ export const startPath = (
     Number.isFinite(rawAt[1]) ? rawAt[1] : TABLE.feltY + halfOf(t),
     Number.isFinite(rawAt[2]) ? rawAt[2] : 0,
   ];
-  const far = Math.hypot(safeTo[0] - at[0], safeTo[1] - at[2]);
+  const far = hyp2(safeTo[0] - at[0], safeTo[1] - at[2]);
   const ticks = (seconds: number) => Math.max(1, Math.round(seconds * clock.tickHz));
   // A slide is for a thing that lies on the top itself; from the top of a pile or from a hand it is a short flight.
   const slideOnly = options.slideOnly === true && options.from === undefined && Math.abs(t.p[1] - halfOf(t) - groundAt(t.p[0], t.p[2]).y) < 1e-6 && groundAt(safeTo[0], safeTo[1]).y === groundAt(t.p[0], t.p[2]).y;
@@ -260,7 +261,7 @@ export const homeWayTicks = (things: ThingsSlice, t: Thing, to: [number, number]
   const fromQ = qUnit(t.q);
   const endQ = qUnit(toQ);
   const endY = groundAt(to[0], to[1]).y + Math.min(pileAt(things.list, t, to[0], to[1]), 1) + halfOf(t);
-  const far = Math.hypot(to[0] - t.p[0], endY - t.p[1], to[1] - t.p[2]);
+  const far = hyp3(to[0] - t.p[0], endY - t.p[1], to[1] - t.p[2]);
   const turn = (2 * Math.acos(Math.min(1, Math.abs(fromQ[0] * endQ[0] + fromQ[1] * endQ[1] + fromQ[2] * endQ[2] + fromQ[3] * endQ[3]))) * 180) / Math.PI;
   const ticks = Math.max(HOME_WAY.leastTicks, Math.ceil((1.5 * far) / HOME_WAY.stepM), Math.ceil((1.5 * turn) / HOME_WAY.turnDegrees));
   return Number.isFinite(ticks) ? ticks : HOME_WAY.leastTicks;
@@ -798,7 +799,7 @@ const faceTurnOf = (a: Quat, b: Quat, open = false, near?: number): { na: Vec3; 
   const na = qTurn(a, [0, 1, 0]);
   const nb = qTurn(b, [0, 1, 0]);
   const axis = cross(na, nb);
-  const sin = Math.hypot(axis[0], axis[1], axis[2]);
+  const sin = hyp3(axis[0], axis[1], axis[2]);
   const cos = na[0] * nb[0] + na[1] * nb[1] + na[2] * nb[2];
   // The same normal at both ends (a turn about it alone), or the opposite one (no one straight way): one axis.
   if (sin < 1e-6) return null;
@@ -1016,7 +1017,7 @@ export const rideWayPose = (base: Pose, inHand: Pose, worldHand: Readonly<Vec3>,
 const rideOn = (t: Thing, tick: number) => {
   const d = t.data;
   if (!d.path || typeof d.fanUp !== "number" || typeof d.fanDx !== "number") return;
-  const far = Math.hypot(Number(d.fanDx), Number(d.fanDy), Number(d.fanDz));
+  const far = hyp3(Number(d.fanDx), Number(d.fanDy), Number(d.fanDz));
   const most = Math.max(1, pathEnd(t) - (Number.isFinite(tick) ? tick : 0) - 2);
   const of = Math.min(most, Math.max(FAN_WAY_TICKS, Math.ceil(far / RIDE_STEP_M)));
   if (!(d.fanUp > 0) || !Number.isFinite(far) || !Number.isFinite(of)) return dropWay(t);

@@ -121,8 +121,11 @@ export const hasLineFile = (world: World, lineId: string): boolean => joins.get(
 // table is calm in a hand where no exchange or story has started. Whoever writes the row of
 // `street.siren_pass` calls these two, in a system that steps after the game:
 //   sirenDue(world)        on the tick its seeded schedule says a siren is due;
-//   sirenStartTick(world)  each tick: on the one tick it equals the world's tick, the siren starts and the
-//                          row is written. The talk's clock stands at the world's tick once the game has stepped.
+//   sirensOf(world)        each tick: on the one tick a siren's `startTick` equals the world's tick, that siren
+//                          starts and the row is written. The talk's clock stands at the world's tick once the
+//                          game has stepped. The room's street (src/scenes/room/street.ts) reads this list and
+//                          not `sirenStartTick`, which is null again when the quiet ends: the street moves the
+//                          sound's place until its file ends, after the quiet.
 // From that tick the men are quiet until the siren's sound ends by the shipped file's own numbers
 // (`soundingSpanOf`, handed in as `soundingSpan`), or until D1.m15 ends if that is later.
 
@@ -141,6 +144,20 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
   // Lines asked for since the last step. They are handed to the talk engine inside the system's own step,
   // after the game has stepped the tick, so the talk's clock is never moved from outside the tick order.
   let wanted: string[] = [];
+  // THE NIGHT'S FIRST ROW IS READ ONCE MORE ON THE NIGHT'S FIRST STEP (the lead's B2286 (3), road (i)).
+  // The game tells the talk of the night's start while the night is made, so the night's first row is started,
+  // and its sound asked for, before the first tick is stepped. The page's order is: night made, files in, first
+  // tick. Read at the making alone, that row would be silent on every night of the page. So the first thing
+  // asked of the talk once the night is made (the game's first call of its step, or this system's own step) asks
+  // the engine to read once more the rows it started at the making: a row whose sound is in by then is said with
+  // its file's length and is not marked. Once a night, and never in a capture (no question is asked there).
+  let made = false;
+  let readOnce = false;
+  const readFirstRows = () => {
+    if (!made || readOnce || !talk) return;
+    readOnce = true;
+    talk.talk.readAgain();
+  };
   const join: TalkJoin = {
     talk: () => talk,
     sayLine: (_world, lineId) => {
@@ -154,7 +171,9 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
     hook: (world, ctx) => {
       // The game is made before the talk's own init runs (it steps earlier), so the talk is made here, once a night.
       joins.set(world, join);
-      talk = talkForANight({
+      made = false;
+      readOnce = false;
+      const night = talkForANight({
         seed: world.seed,
         memory: { ...world.talk.memory, heard: [...world.talk.memory.heard] },
         config: ctx.config,
@@ -168,13 +187,33 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
         salBald: options.salBald,
         donnieMustacheWhole: options.donnieMustacheWhole,
       });
-      return talk;
+      talk = night;
+      // What the game is handed: the night's talk itself, with the first rows read once more before the first
+      // thing the game asks of it after the night is made.
+      return {
+        ...night,
+        tell: (e, v) => {
+          readFirstRows();
+          return night.tell(e, v);
+        },
+        step: (tick, v) => {
+          readFirstRows();
+          return night.step(tick, v);
+        },
+        mayMove: (seat, tick, v) => {
+          readFirstRows();
+          return night.mayMove(seat, tick, v);
+        },
+      };
     },
     system: {
       name: "talk",
       slot: "talk",
       init(world) {
         joins.set(world, join);
+        // The game's init runs before this one (it steps earlier): the night is made, and what the talk is asked
+        // from here on is asked on a tick.
+        made = true;
         world.talk.started = [];
         world.talk.speaking = [];
         world.talk.coming = [];
@@ -184,6 +223,7 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
         const t = world.talk;
         t.started = [];
         if (!talk) return;
+        readFirstRows();
         for (const lineId of wanted) talk.sayLine(lineId, tick);
         wanted = [];
         for (const said of talk.takeSaid()) {

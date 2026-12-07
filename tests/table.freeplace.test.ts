@@ -367,13 +367,27 @@ describe("where the hand lays a thing down (B1545, 3)", () => {
     expect(lies).toBeLessThanOrEqual(1);
     expect(corner).toBeLessThanOrEqual(TABLE.feltRadius);
   });
-  it("the house card and the ranking card, 5.000 mm apart at their places, asked over their own places are answered their own places (a tie is not under the bar)", () => {
+  // The layout had the two cards of words 5.000 mm apart until the lead's B2219 and B2240 (Dec 7, 2026) took the
+  // house card from (0.000, 0.281) to (0.005, 0.286), 10.00 mm from the ranking card, for the ashtray's room. The
+  // tie is still the case this row and the two after it hold, so they lay the ranking card and its home 5.000 mm
+  // from the house card where it lies now, toward it (the ranking card at (0, 0.166); nothing else is within 5 mm
+  // of it there).
+  const cardsATieApart = (list: readonly Thing[]): void => {
+    const house = list.find((t) => t.kind === "house_card")!;
+    const ranking = list.find((t) => t.kind === "ranking_card")!;
+    const far = gapBetween(footprintOf(house), footprintOf(ranking)) - LAY_CLEAR_M;
+    ranking.p = [ranking.p[0], ranking.p[1], ranking.p[2] + far];
+    ranking.data.homeX = ranking.p[0];
+    ranking.data.homeZ = ranking.p[2];
+  };
+  it("the house card and the ranking card, laid 5.000 mm apart as the layout had them, asked over their own places are answered their own places (a tie is not under the bar)", () => {
     const n = makeWorld(1987);
+    cardsATieApart(n.things.list);
     const house = n.things.list.find((t) => t.kind === "house_card")!;
     const ranking = n.things.list.find((t) => t.kind === "ranking_card")!;
     const apart = gapBetween(footprintOf(house), footprintOf(ranking)) * 1000;
-    console.log(`the house card and the ranking card lie ${apart.toFixed(6)} mm apart at their places`);
-    expect(Math.abs(apart - LAY_CLEAR_M * 1000), "the layout's gap is the bar's number").toBeLessThan(1e-6);
+    console.log(`the house card at its place and the ranking card laid at (${ranking.p[0].toFixed(3)}, ${ranking.p[2].toFixed(3)}) lie ${apart.toFixed(6)} mm apart`);
+    expect(Math.abs(apart - LAY_CLEAR_M * 1000), "the gap is the bar's number").toBeLessThan(1e-6);
     for (const t of [house, ranking]) {
       const at: Flat = [t.p[0], t.p[2]];
       expect(freePlaceNear(n.things, t.id, at), `${t.id} over its own place`).toEqual(at);
@@ -382,9 +396,11 @@ describe("where the hand lays a thing down (B1545, 3)", () => {
   // The lead's B1630 (5), Dec 6, 2026: "a thing's own home is free for itself. Asked over its own place a thing
   // is answered its own place, 0 mm off, while each neighbour within 5 mm stands at its own home too; the 5 mm
   // count against a thing that is away from its home." The layout had the roll and the ashtray 4.29 mm apart and
-  // has the two cards of words 5.00 mm apart. The lead's B1897 (3) and B1931 (2) took the ashtray to (-0.163, 0.184),
-  // 5.68 mm from the roll: for the first two rows the ashtray and its home are laid 4.29 mm from the roll, along the
-  // line of the two middles, as the layout had them.
+  // had the two cards of words 5.00 mm apart. The lead's B1897 (3) and B1931 (2) took the ashtray to (-0.163, 0.184),
+  // 5.68 mm from the roll, and B2219 and B2240 to (-0.152, 0.182), 9.79 mm from it: for the first two rows the
+  // ashtray and its home are laid 4.29 mm from the roll, along the line of the two middles, as the layout had
+  // them. For the last two the ranking card and its home are laid 5.00 mm from the house card, as far apart as the
+  // layout had them (see `cardsATieApart`).
   for (const [who, neighbour] of [["roll.You.0", "ashtray"], ["ashtray", "roll.You.0"], ["house_card", "ranking_card"], ["ranking_card", "house_card"]] as const) {
     it(`${who} asked over its own place is answered its own place, 0 mm off, while ${neighbour} stands at its own home; with ${neighbour} 1 mm off its home toward it, the 5 mm count`, () => {
       const find = (n: ReturnType<typeof makeWorld>, name: string): Thing => n.things.list.find((g) => g.id === name || g.kind === name)!;
@@ -393,6 +409,7 @@ describe("where the hand lays a thing down (B1545, 3)", () => {
       const g = find(n, neighbour);
       expect(t, who).toBeTruthy();
       expect(g, neighbour).toBeTruthy();
+      if (who === "house_card" || neighbour === "house_card") cardsATieApart(n.things.list);
       if (who === "ashtray" || neighbour === "ashtray") {
         const ash = find(n, "ashtray");
         const roll = find(n, "roll.You.0");
@@ -675,31 +692,34 @@ describe("the call's answers are the ones every point read gave (B1747, 5)", () 
   // 27 were read again on the commit that lays the ranking card at (0, 0.161), the house card at (0.000, 0.281) and
   // the ashtray at (-0.163, 0.184) (the lead's B1897, B1899 and B1931, Dec 6, 2026): the answers about the three
   // move with them. Before and after are in that commit's message.
+  // 14 were read again on the commit that lays the ashtray at (-0.152, 0.182) and the house card at (0.005, 0.286)
+  // (the lead's B2219 and B2240, Dec 7, 2026): 12 asked (-0.09, 0.34) or (0, 0.17), by the two, and the house card's
+  // own two. Before and after are in that commit's message.
     const BEFORE: [string, Flat, number, Flat][] = [
     ["keys", [0.44, 0], 0, [0.3111032802226158, -0.11388430809655269]],
     ["keys", [0.44, 0], 0.01, [0.3005223227900363, -0.12305274300117505]],
     ["keys", [0.3, 0.2], 0, [0.22969946608974734, 0.22310486814360614]],
     ["keys", [0.3, 0.2], 0.01, [0.21968990938061567, 0.22462294346146064]],
-    ["keys", [-0.09, 0.34], 0, [-0.28578275978531203, 0.20467405654920828]],
-    ["keys", [-0.09, 0.34], 0.01, [0.16118305766980776, 0.2555484071219131]],
+    ["keys", [-0.09, 0.34], 0, [-0.2749116220892351, 0.20491228029044245]],
+    ["keys", [-0.09, 0.34], 0.01, [0.1659364920893878, 0.24791030450164991]],
     ["keys", [0, 0.17], 0, [-0.011480158169167967, 0.05758467200416617]],
     ["keys", [0, 0.17], 0.01, [-0.011729591836217454, 0.04756055915124506]],
     ["roll.You.0", [0.44, 0], 0, [0.4672489074422174, 0.06447865571803955]],
     ["roll.You.0", [0.44, 0], 0.01, [0.3150179854718012, -0.11226529314295289]],
     ["roll.You.0", [0.3, 0.2], 0, [0.24151466757801987, 0.2205782868939688]],
     ["roll.You.0", [0.3, 0.2], 0.01, [0.23179099399810066, 0.2230549669319405]],
-    ["roll.You.0", [-0.09, 0.34], 0, [-0.13890738003669031, 0.32960441545911207]],
-    ["roll.You.0", [-0.09, 0.34], 0.01, [-0.14953505157902414, 0.31939471831100247]],
+    ["roll.You.0", [-0.09, 0.34], 0, [-0.1337827486841698, 0.32960428368707434]],
+    ["roll.You.0", [-0.09, 0.34], 0.01, [-0.1440727743641218, 0.3190206036176735]],
     ["roll.You.0", [0, 0.17], 0, [-0.01221236098588686, 0.06974104409505152]],
     ["roll.You.0", [0, 0.17], 0.01, [-0.013455868547401667, 0.059818605918988924]],
     ["glass.You", [0.44, 0], 0, [0.4395003272864306, 0.18099931029476152]],
     ["glass.You", [0.44, 0], 0.01, [0.245730624644187, 0.04313246803583457]],
     ["glass.You", [0.3, 0.2], 0, [0.23551575140225323, 0.22158197587766237]],
     ["glass.You", [0.3, 0.2], 0.01, [0.22611608727568394, 0.22500334858665252]],
-    ["glass.You", [-0.09, 0.34], 0, [-0.27895350177188455, 0.21062622302745235]],
-    ["glass.You", [-0.09, 0.34], 0.01, [0.15479897446148702, 0.3070992081766362]],
-    ["glass.You", [0, 0.17], 0, [0.14229167306445914, 0.20269678541565067]],
-    ["glass.You", [0, 0.17], 0.01, [0.15400472261945244, 0.20954169205921194]],
+    ["glass.You", [-0.09, 0.34], 0, [-0.2667036496553462, 0.21062913698022753]],
+    ["glass.You", [-0.09, 0.34], 0.01, [0.1598441050662004, 0.307107399560547]],
+    ["glass.You", [0, 0.17], 0, [0.14455465069042306, 0.20174827497313513]],
+    ["glass.You", [0, 0.17], 0.01, [0.1575646831721853, 0.20764798290544792]],
     // Two of the 64 are read again on the commit by which freePlaceNear takes the let-go's keep-out (B2061): a stack
     // is read against the other men's piles. Asked (0.44, 0), by Donnie's money: was (0.44074938941720143,
     // 0.058995240617370076), 59.0 mm from the asked place and among his piles; the place the let-go took then is the
@@ -717,9 +737,9 @@ describe("the call's answers are the ones every point read gave (B1747, 5)", () 
     ["house_card", [0.44, 0], 0.01, [0.2683623754322273, -0.25333086237711433]],
     ["house_card", [0.3, 0.2], 0, [0.09314556622899664, 0.28852255774251934]],
     ["house_card", [0.3, 0.2], 0.01, [0.2608007222618305, -0.2533083019588392]],
-    ["house_card", [-0.09, 0.34], 0, [-0.008073892395342813, 0.30038797035305886]],
+    ["house_card", [-0.09, 0.34], 0, [0.0017297794977462616, 0.3001798097280429]],
     ["house_card", [-0.09, 0.34], 0.01, [0.16138480486479675, -0.2539955217702307]],
-    ["house_card", [0, 0.17], 0, [0, 0.281]],
+    ["house_card", [0, 0.17], 0, [0.005, 0.286]],
     ["house_card", [0, 0.17], 0.01, [0.16110330630871236, -0.2533848423082734]],
     ["ranking_card", [0.44, 0], 0, [0.24285513604014622, 0.06631668428269627]],
     ["ranking_card", [0.44, 0], 0.01, [0.23281562280794962, 0.07399076866435618]],
@@ -733,16 +753,16 @@ describe("the call's answers are the ones every point read gave (B1747, 5)", () 
     ["ashtray", [0.44, 0], 0.01, [0.222330063857557, 0.01199161789521568]],
     ["ashtray", [0.3, 0.2], 0, [0.2088298482199462, 0.2183576530199798]],
     ["ashtray", [0.3, 0.2], 0.01, [0.2218659375309694, 0.12257217372232618]],
-    ["ashtray", [-0.09, 0.34], 0, [-0.16190267756148768, 0.1848516678804159]],
-    ["ashtray", [-0.09, 0.34], 0.01, [-0.166103619082274, 0.1735751245679295]],
+    ["ashtray", [-0.09, 0.34], 0, [-0.1547151029375013, 0.18604885368472035]],
+    ["ashtray", [-0.09, 0.34], 0.01, [-0.15890421547841832, 0.17479343509017647]],
     ["ashtray", [0, 0.17], 0, [-0.005746953411148756, 0.033120591298434865]],
     ["ashtray", [0, 0.17], 0.01, [-0.00599592215105305, 0.023122333496346237]],
     ["whiskey_bottle", [0.44, 0], 0, [0.31055866238088903, -0.11477778580969131]],
     ["whiskey_bottle", [0.44, 0], 0.01, [0.2983662206572363, -0.12362796022375107]],
     ["whiskey_bottle", [0.3, 0.2], 0, [0.3, 0.2]],
     ["whiskey_bottle", [0.3, 0.2], 0.01, [0.3, 0.2]],
-    ["whiskey_bottle", [-0.09, 0.34], 0, [-0.2804580362145668, 0.20928375601597612]],
-    ["whiskey_bottle", [-0.09, 0.34], 0.01, [0.15698291918605278, 0.268947641627207]],
+    ["whiskey_bottle", [-0.09, 0.34], 0, [-0.2705282030657068, 0.20908564670798313]],
+    ["whiskey_bottle", [-0.09, 0.34], 0.01, [0.1619746994616912, 0.2612297592285609]],
     ["whiskey_bottle", [0, 0.17], 0, [-0.010723374875132882, 0.05650546607308621]],
     ["whiskey_bottle", [0, 0.17], 0.01, [-0.01196772619339994, 0.04657887729501149]],
   ];
