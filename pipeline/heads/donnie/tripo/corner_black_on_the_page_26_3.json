@@ -7,7 +7,7 @@
    "pose": "you+widestSpeech",
    "still": {
     "file": "donnie-head.rough.you+widestSpeech.png",
-    "sha256": "713bb0767ffe62ed84a32b525482ca9cea9fca47fb90643101de16318a13059c"
+    "sha256": "b43393b9ad5229dca42053fb8b93c300c5d42aad06823d1707c7b0c89bbfab2e"
    },
    "draw": "head",
    "rows": [
@@ -24,11 +24,11 @@
     499
    ],
    "boxPx": 943,
-   "blackPx": 575,
-   "ofThemOnTheRows": 41,
+   "blackPx": 562,
+   "ofThemOnTheRows": 40,
    "ofThemElsewhere": {
-    "mouth": 380,
-    "head": 154
+    "mouth": 379,
+    "head": 143
    },
    "theRowsPx": {
     "2918": {
@@ -45,7 +45,7 @@
     },
     "2920": {
      "px": 43,
-     "blackPx": 31,
+     "blackPx": 30,
      "mm2": 110.63,
      "facesTheCamera": true
     }
@@ -70,19 +70,19 @@
    ],
    "head": {
     "file": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/donnie-head.rough.glb",
-    "sha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
-    "bytes": 3530536,
+    "sha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+    "bytes": 3542804,
     "timesAsked": 1
    },
    "body": {
     "file": "/tmp/w/j2/public/assets/men/donnie-body.rough.glb",
-    "sha256": "914fca2484bd95906d72820d89e88bf7402a6c302ebf85b89d50e32625153354",
+    "sha256": "7244158f065171462b837cba2625546cfe9c9bffc20efd6b90bdc63568b6f62c",
     "is": "the men's own file as the page asks for it"
    },
    "checkout": {
-    "commit": "f09537558fc4a9799ea2203cf0bade71c09c86f4",
+    "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
     "parents": [
-     "75eaf0d881e49173de93a9a003b10c55776f139f"
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
     ],
     "filesThatDifferFromTheCommit": 0
    },
@@ -139,6 +139,39 @@
      6471
     ]
    }
+  }
+ },
+ "readAgain": {
+  "says": "read again on checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8 (the joiner's 2e3f4fe7c4ede78ab40fc1f389256ea027124119 with this branch's two head files) of rough sha256 205d9630, from the still and dump of one run of neck_probe.mjs; rows 2918 to 2920 are still the three slivers at the left corner in this file (0.31, 0.31 and 0.61 mm2 at rest)",
+  "before": {
+   "headSha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+   "checkout": {
+    "commit": "f09537558fc4a9799ea2203cf0bade71c09c86f4",
+    "parents": [
+     "75eaf0d881e49173de93a9a003b10c55776f139f"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   },
+   "ofThemOnTheRows": 41,
+   "blackPx": 575,
+   "boxPx": 943,
+   "ofThemElsewhere": {
+    "mouth": 380,
+    "head": 154
+   },
+   "bagBeforeTheSkinPx": 166,
+   "bagBeforeTheSkinBlackPx": 141
+  },
+  "now": {
+   "ofThemOnTheRows": 40,
+   "blackPx": 562,
+   "boxPx": 943,
+   "ofThemElsewhere": {
+    "mouth": 379,
+    "head": 143
+   },
+   "bagBeforeTheSkinPx": 166,
+   "bagBeforeTheSkinBlackPx": 141
   }
  }
 }
