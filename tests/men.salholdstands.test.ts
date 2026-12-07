@@ -39,6 +39,13 @@ const HOLD_MOST_MM = 5;
 const YAW_STANDS_DEG = 0.005;
 const K = config.clock.tickHz / config.clock.puppetStepHz;
 const SEEDS = [2, 1987, 3] as const;
+/**
+ * The bar on the fifteen named ticks, the lead's B2409 (4) (Dec 7, 2026): 0.5 mm. WHY not 0: the hold is solved on
+ * his face as it stood on his body's last step, then his live face is laid back, and his live breath lifts his
+ * chest between two steps; his arm rides that. MEASURED on cb91bd57: 0.19 mm at the most (tick 42,171). The bar is
+ * the lead's, said here and not tuned toward; before the mend each of these ticks read over 5 mm, 28.1 mm at the most.
+ */
+const NAMED_MOST_MM = 0.5;
 /** The fifteen ticks of seed 2 the lead's B2270 (2) names (the probe's, on 5609903a). */
 const NAMED = new Set([5025, 8642, 28425, 28426, 32017, 32019, 42171, 44789, 50409, 50410, 53338, 53625, 53627, 53641, 58174]);
 
@@ -83,6 +90,10 @@ describe("Sal's left hold between two steps of his body, his shoulders standing,
       console.log(`MEASURED seed ${seed} (night.first, ${said}), ${world.tick} ticks, Sal alone, his face smooth: ticks between two steps of his body with his shoulders' yaw standing ${stood}; his left hold's furthest step on them ${most.toFixed(1)} mm (${mostAt}); over ${HOLD_MOST_MM} mm: ${over.length}${over.length ? `: ${over.join("; ")}` : ""}${seed === 2 ? `; of the ${NAMED.size} ticks the lead's B2270 (2) names, ${named} are such ticks, his left hold's furthest step on them ${namedMost.toFixed(2)} mm (tick ${namedAt})` : ""}`);
       expect(stood, "ticks read").toBeGreaterThan(10_000);
       expect(over, `ticks his left hold goes over ${HOLD_MOST_MM} mm with his shoulders standing`).toEqual([]);
+      if (seed === 2) {
+        expect(named, "the named ticks that are such ticks").toBe(NAMED.size);
+        expect(namedMost, `his left hold's furthest step on the ${NAMED.size} named ticks, mm`).toBeLessThanOrEqual(NAMED_MOST_MM);
+      }
     }, 300_000);
   }
 });

@@ -17,6 +17,7 @@ import { faceBodyOf, frameOf, poseOf } from "../../sal/puppet/pose";
 import { enteredOf, HOME_PERFORMANCE, performanceAt, playedFor, type Now } from "./played";
 import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../../men/drawn";
 import { faceRowWorld, withBodyBreath } from "../../men/facerow";
+import { yawKeptIn } from "../../men/lookhold";
 import { makePoser } from "../../men/mix";
 import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_EASE_MINUS, SIP_EASE_PLUS, sipRowOf, type HoldPose, type LookOff, type SipRow } from "../../men/sip";
 
@@ -284,14 +285,16 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
       // off. The bones are left as they were. Read for this drawing, and by the reach for the step before the
       // action's first (below).
       // The look's whole turn (the head's and the shoulders' yaw) kept inside `held`, the bound the faces' reader
-      // gave on the sip's first step, by the reader's own sum (src/faces/live.ts, where the bound is used).
+      // gave on the sip's first step, by the reader's own sum (src/faces/live.ts, where the bound is used). The
+      // bound moves the sum by a difference laid on the two parts and never by a quotient (the lead's B2369 (3),
+      // Dec 7, 2026; `yawKeptIn` in src/scenes/men/lookhold.ts says why and how the shares go; the row is
+      // tests/men.keptin).
       const keptIn = (f: Face, held: { lo: number; hi: number; weight: number } | null): Face => {
         if (!held) return f;
         const total = f.head.yaw + f.shoulders.yaw;
         if (total >= held.lo && total <= held.hi) return f;
-        const to = total + (Math.min(Math.max(total, held.lo), held.hi) - total) * held.weight;
-        const scale = Math.abs(total) > 1e-9 ? to / total : 0;
-        return { ...f, head: { ...f.head, yaw: f.head.yaw * scale }, shoulders: { yaw: f.shoulders.yaw * scale } };
+        const kept = yawKeptIn(f.head.yaw, f.shoulders.yaw, held);
+        return { ...f, head: { ...f.head, yaw: kept.head }, shoulders: { yaw: kept.shoulders } };
       };
       type Pace = { before: number; band: number; sip: boolean };
       const eased = (f: Face, offNow: number | LookOff, pace: Pace | null): Face =>

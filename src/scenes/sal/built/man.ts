@@ -1426,7 +1426,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         const gone = sinceBodyStep(safeTick, s.actionSince, k);
         if (gone > 0 && cardOnWay(safeWorld, "Sal")) face = withShouldersHeld(face, shouldersYawAt(faceWorld, "Sal", Math.max(0, faceTick - gone), c, seat, head.numbers), head.numbers, c);
       }
-      if (!play && !man.stepped) {
+      // Not under a serve's plan: the serve lays his hands itself and the step's face is not read there
+      // (`stepRead` below), so the serve pays nothing for it (Sal's scene's second builder's note, Dec 7, 2026).
+      if (!play && !man.stepped && !servePlan) {
         const gone = sinceBodyStep(safeTick, s.actionSince, k);
         if (gone > 0 && faceTick >= gone) {
           const toldThen = faceBodyOf(s, safeTick - gone, safeWorld.seed, SAL, c, man.stepped);
