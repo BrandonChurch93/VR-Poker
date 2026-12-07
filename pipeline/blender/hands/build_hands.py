@@ -285,6 +285,22 @@ def tileable_noise_2d(res, cells, seed):
     return (c00 * (1.0 - su) + c10 * su) * (1.0 - sv) + (c01 * (1.0 - su) + c11 * su) * sv
 
 
+def tileable_noise_uv(res, cells_u, cells_v, seed):
+    """tileable_noise_2d with its own count of cells each way: `cells_u` across the sheet, `cells_v` up it."""
+    rng = np.random.default_rng(seed)
+    grid = rng.random((cells_v, cells_u), dtype=np.float64)
+    uu, vv = np.meshgrid(np.linspace(0.0, cells_u, res, endpoint=False), np.linspace(0.0, cells_v, res, endpoint=False))
+    i0 = np.floor(uu).astype(np.int64) % cells_u
+    j0 = np.floor(vv).astype(np.int64) % cells_v
+    i1 = (i0 + 1) % cells_u
+    j1 = (j0 + 1) % cells_v
+    fu = uu - np.floor(uu)
+    fv = vv - np.floor(vv)
+    su = fu * fu * (3.0 - 2.0 * fu)
+    sv = fv * fv * (3.0 - 2.0 * fv)
+    return (grid[j0, i0] * (1.0 - su) + grid[j0, i1] * su) * (1.0 - sv) + (grid[j1, i0] * (1.0 - su) + grid[j1, i1] * su) * sv
+
+
 def height_to_normal_png(height, strength, out_path):
     """Convert 2D height field [0..1] to tangent-space normal map PNG (Non-Color)."""
     h = np.asarray(height, dtype=np.float64)
@@ -301,6 +317,12 @@ def height_to_normal_png(height, strength, out_path):
 # ---------------------------------------------------------------------------
 # Procedural PBR Textures (computed in linear light, explicit sRGB conversion)
 # ---------------------------------------------------------------------------
+# The sleeve's broad light and dark: how far a patch moves the weft's floats' paleness and the pale thread's width.
+BROAD_FLOATS = 0.16
+BROAD_FLOATS_LESS = 0.03
+BROAD_THREAD = 0.035
+
+
 def generate_textures(level):
     res = 1024 if level == "film" else 512
     dial_res = 512 if level == "film" else 256
@@ -432,8 +454,22 @@ def generate_textures(level):
     fleck_n = tileable_noise_2d(res, 200, SEED + 105)
     # (three steps of paleness, not a ramp: the sheet's PNG is 1.10 MB with them and 1.29 MB without, and the left
     # film file must stay under 10 MB)
-    fleck = 0.20 + 0.80 * np.round(np.clip((fleck_n - 0.20) / 0.50, 0.0, 1.0) * 2.0) / 2.0
-    rib_colour = np.clip((phase - 0.56) / 0.14, 0.0, 1.0) * np.clip((0.98 - phase) / 0.10, 0.0, 1.0)
+    # The sleeve's broad light and dark (ruling B2256, 5): on H3, H4 and H5 the sleeve's coarse part (weave_measure.py:
+    # the luma between a blur of 0.03 of the sleeve's width and one four times as wide) reads 0.064 to 0.087 of its
+    # smooth part; from the eyes at rest these sheets read 0.027 to 0.055. `broad` is a field of soft patches about a
+    # tenth of the sheet across and twice as long up the arm, above the cuff's band only. Where it stands high more of
+    # the weft's floats are pale and the pale thread is wider; where it stands low, fewer and narrower. No colour is
+    # multiplied: a float keeps one of its three steps and the thread's width moves by whole steps of the weave's own
+    # phase (1/256 of a rib), so the sheet's PNG stays the size it was (the left film file has 25 kB to spare under
+    # 10 MB; the same patches multiplied into the colour cost 465 kB). tests/hands.denim-weave.test.ts holds the number.
+    broad = 0.7 * tileable_noise_uv(res, 18, 10, SEED + 107) + 0.3 * tileable_noise_uv(res, 9, 5, SEED + 108)
+    broad = (broad - broad.mean()) / broad.std()
+    above_band = np.clip((vv - 0.20) / 0.06, 0.0, 1.0)
+    broad = broad * (above_band * above_band * (3.0 - 2.0 * above_band))
+    # (BROAD_FLOATS_LESS keeps the sheet's mean where it stood: the three steps do not take the patches evenly)
+    fleck = 0.20 + 0.80 * np.round(np.clip((fleck_n + BROAD_FLOATS * broad - BROAD_FLOATS_LESS - 0.20) / 0.50, 0.0, 1.0) * 2.0) / 2.0
+    rib_wider = np.round(BROAD_THREAD * broad * 256.0) / 256.0
+    rib_colour = np.clip((phase - 0.56 + rib_wider) / 0.14, 0.0, 1.0) * np.clip((0.98 - phase) / 0.10, 0.0, 1.0)
     weft_mix = np.clip(0.02 + 0.66 * rib_colour * fleck + 0.07 * wear, 0.0, 0.90)[..., None]
     denim_lin = denim_warp[None, None, :] * (1.0 - weft_mix) + denim_weft[None, None, :] * weft_mix
 
