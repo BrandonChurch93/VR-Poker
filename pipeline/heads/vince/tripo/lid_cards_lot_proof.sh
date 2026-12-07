@@ -24,7 +24,7 @@ g() { python3 -c "import json,sys; v=json.load(open(sys.argv[1]))[sys.argv[2]]; 
 python3 - "$J" "$WORK/faces.json" "$WORK/rest.json" <<'P'
 import json, sys
 F = json.load(open(sys.argv[1]))["faces"]
-lit = lambda f: {k: v for k, v in f.items() if k != "probeDepth"}                    # probeEyes stays: the row then says where the balls' middles stand in the still
+lit = lambda f: dict(f)   # probeDepth stays: holes.mjs says where the balls' middles stand in the still only where it is asked for the skin's distance (his file's row too: the built head stands hidden under it)
 json.dump({k: lit(F[k]) for k in ("d018", "d045")}, open(sys.argv[2], "w")); json.dump({"rest": lit(F["rest"])}, open(sys.argv[3], "w"))
 P
 FRAME="$(python3 -c "
