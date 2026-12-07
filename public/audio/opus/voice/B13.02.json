@@ -1,0 +1,221 @@
+{
+ "id": "B13.02",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.B13.m01",
+ "take": "rest.B13.m01.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[gleeful, rubbing it in] [laughs] He bluffed you, uncle Sal!",
+ "scene": {
+  "file": "audio/voice/source/rest.B13.m01.take1.wav",
+  "start": 2.45,
+  "end": 5.49
+ },
+ "seconds": 3.04,
+ "words": {
+  "start": 1.166,
+  "end": 3.15
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.986,
+   "end": 0.986
+  },
+  {
+   "c": " ",
+   "start": 0.986,
+   "end": 0.986
+  },
+  {
+   "c": "H",
+   "start": 0.986,
+   "end": 1.067
+  },
+  {
+   "c": "e",
+   "start": 1.067,
+   "end": 1.087
+  },
+  {
+   "c": " ",
+   "start": 1.087,
+   "end": 1.288
+  },
+  {
+   "c": "b",
+   "start": 1.288,
+   "end": 1.429
+  },
+  {
+   "c": "l",
+   "start": 1.429,
+   "end": 1.57
+  },
+  {
+   "c": "u",
+   "start": 1.57,
+   "end": 1.59
+  },
+  {
+   "c": "f",
+   "start": 1.59,
+   "end": 1.631
+  },
+  {
+   "c": "f",
+   "start": 1.631,
+   "end": 1.691
+  },
+  {
+   "c": "e",
+   "start": 1.691,
+   "end": 1.731
+  },
+  {
+   "c": "d",
+   "start": 1.731,
+   "end": 1.752
+  },
+  {
+   "c": " ",
+   "start": 1.752,
+   "end": 1.812
+  },
+  {
+   "c": "y",
+   "start": 1.812,
+   "end": 1.892
+  },
+  {
+   "c": "o",
+   "start": 1.892,
+   "end": 1.913
+  },
+  {
+   "c": "u",
+   "start": 1.913,
+   "end": 1.933
+  },
+  {
+   "c": ",",
+   "start": 1.933,
+   "end": 1.933
+  },
+  {
+   "c": " ",
+   "start": 1.933,
+   "end": 2.074
+  },
+  {
+   "c": "u",
+   "start": 2.074,
+   "end": 2.094
+  },
+  {
+   "c": "n",
+   "start": 2.094,
+   "end": 2.154
+  },
+  {
+   "c": "c",
+   "start": 2.154,
+   "end": 2.255
+  },
+  {
+   "c": "l",
+   "start": 2.255,
+   "end": 2.275
+  },
+  {
+   "c": "e",
+   "start": 2.275,
+   "end": 2.315
+  },
+  {
+   "c": " ",
+   "start": 2.315,
+   "end": 2.416
+  },
+  {
+   "c": "S",
+   "start": 2.416,
+   "end": 2.819
+  },
+  {
+   "c": "a",
+   "start": 2.819,
+   "end": 2.879
+  },
+  {
+   "c": "l",
+   "start": 2.879,
+   "end": 2.899
+  },
+  {
+   "c": "!",
+   "start": 2.899,
+   "end": 2.899
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "He",
+   "start": 0.986,
+   "end": 1.087
+  },
+  {
+   "w": "bluffed",
+   "start": 1.288,
+   "end": 1.752
+  },
+  {
+   "w": "you,",
+   "start": 1.812,
+   "end": 1.933
+  },
+  {
+   "w": "uncle",
+   "start": 2.074,
+   "end": 2.315
+  },
+  {
+   "w": "Sal!",
+   "start": 2.416,
+   "end": 2.899
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "d5cf0e1096729965",
+  "sound": {
+   "from": 0.03,
+   "to": 2.92
+  },
+  "firstWordAfterSound": 0.956,
+  "movedBy": {
+   "start": {
+    "w": "He",
+    "by": 0.18,
+    "timing": 1.166,
+    "tool": 0.986
+   },
+   "end": {
+    "w": "He",
+    "by": 0.143,
+    "timing": 1.23,
+    "tool": 1.087
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

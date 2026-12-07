@@ -148,9 +148,9 @@ export const playedTable = (rows, files, papers = null, plan = null) => {
     return { id: r.id, group: r.group, source: r.source ?? "", when: r.when ?? "", plays: p, named: named.get(r.id), will: p.length ? null : willOf(plan ? (plan.entries.find((e) => e.id === r.id) ?? null) : null), stated: stated ? stated.get(r.id) : null, plan: plan ? (plan.entries.find((e) => e.id === r.id) ?? null) : null, planHolds: plan ? planHolds(plan.entries.find((e) => e.id === r.id) ?? null, plan) : null };
   });
   // The plan's faults: what is wrong in an entry, and (the lead's ruling B234) every entry that is not RULED.
-  const faults = plan ? [...planFaults(out, plan, stated), ...notRuled(plan.entries)] : [];
+  const faults = plan ? [...planFaults(out, plan, stated), ...notRuled(plan.entries), ...noteFaults(plan.notes ?? [])] : [];
   // `unknown`: the rows nothing plays today. `ruled`: those of them with a unit and a phase the lead ruled. `open`: those that still say UNKNOWN.
-  return { rows: out, played: out.filter((r) => r.plays.length).map((r) => r.id), unknown: out.filter((r) => !r.plays.length).map((r) => r.id), ruled: out.filter((r) => !r.plays.length && r.will !== "UNKNOWN").map((r) => r.id), open: out.filter((r) => r.will === "UNKNOWN").map((r) => r.id), unread, missingRoads, waiting, files: files.length, planned: !!plan, faults };
+  return { rows: out, played: out.filter((r) => r.plays.length).map((r) => r.id), unknown: out.filter((r) => !r.plays.length).map((r) => r.id), ruled: out.filter((r) => !r.plays.length && r.will !== "UNKNOWN").map((r) => r.id), open: out.filter((r) => r.will === "UNKNOWN").map((r) => r.id), unread, missingRoads, waiting, notes: plan?.notes ?? [], files: files.length, planned: !!plan, faults };
 };
 
 /**
@@ -330,7 +330,27 @@ export const readPlan = (root = ROOT) => {
   const file = JSON.parse(readFileSync(join(root, PLAN), "utf8"));
   const table = kitTable(readFileSync(join(root, KIT_TABLE), "utf8"));
   if (!table.length) throw new Error(`The table "Part or group | Unit | Method section" is not found in ${KIT_TABLE}: the kit's words for the units cannot be read.`);
-  return { entries: file.entries, units, phaseOf: phaseOfUnits(units, order), kitWords: kitWordsOf(table) };
+  return { entries: file.entries, units, phaseOf: phaseOfUnits(units, order), kitWords: kitWordsOf(table), notes: file.notes ?? [] };
+};
+
+/**
+ * THE RULED LINES (the lead's ruling B2384 (3), Dec 7, 2026): `notes` of `src/sound/plan.json` holds the
+ * lines the lead ruled to be written in this file, each { ruling, line }. The tool prints each line as
+ * it stands there, under a heading of its own, after everything it reads from the code; it reads none of
+ * them from the code. A note with no decision's number, or whose line does not end on that number in
+ * brackets, or that stands twice, is a fault: the tool writes nothing and says which.
+ */
+export const NOTES_HEADING = "## What the lead ruled to be written in this file";
+export const noteFaults = (notes) => {
+  if (!Array.isArray(notes)) return ["notes: not a list"];
+  const faults = [];
+  notes.forEach((n, i) => {
+    const at = `notes[${i}]`;
+    if (typeof n?.ruling !== "string" || !/^B\d+( \(\d+\))?$/.test(n.ruling)) faults.push(`${at}: no ruling of the lead's (a decision's number, as "B2359 (3)")`);
+    else if (typeof n.line !== "string" || !n.line.endsWith(`(${n.ruling}).`)) faults.push(`${at}: its line does not end on its ruling, "(${n.ruling})."`);
+    else if (notes.findIndex((m) => m?.line === n.line) !== i) faults.push(`${at}: the same line stands twice`);
+  });
+  return faults;
 };
 
 /**
@@ -467,6 +487,12 @@ export const playedText = (t) => {
   o.push("", "## Functions that write a row and wait for a caller", "", "No file of `src/` calls these yet, so their rows are not played today and stay planned.", "");
   for (const w of t.waiting ?? []) o.push(`- ${w.file}, \`${w.name}\`: ${cell(w.why)}`);
   if (!(t.waiting ?? []).length) o.push("none");
+  // The lines the lead ruled into the file (B2384 (3)): as they stand in the plan, and only where there are some.
+  const notes = t.notes ?? [];
+  if (notes.length) {
+    o.push("", NOTES_HEADING, "", `Each line below is a ruling of the lead's, kept in \`${PLAN}\` (\`notes\`) and printed here as it stands there. None is read from the code, and the tool checks none against it.`, "");
+    for (const n of notes) o.push(`- ${n.line}`);
+  }
   return o.join("\n") + "\n";
 };
 

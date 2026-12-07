@@ -74,3 +74,27 @@
 - Wrong words by a speech-to-text check (`kit/addenda/009`, section 5, M24; faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz; small.en then medium.en; a tool's word, not a hearing): a fault by both hearings: A6.60; a line voiced alone that both hearings hear with the same other word: none; to listen to first: none
 - The timing that ships: checked against each file's own sound when the row is shipped (`kit/addenda/009`, section 4; `audio/records/TIMING.md`)
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
+## Cut at the silence between its two halves (Dec 6, 2026, 10:54:20 PM MT)
+
+- Rule: `kit/addenda/009`, section 6 (M27). No call was made and no credits were spent: `node pipeline/sound/halves.mjs --line A6.60`
+- The row's words: "Again.". Sent: "[flat, no change at all] Again."
+- Take `audio/voice/source/A6.60.take1.remake.wav` (sha256 8d116b9ffbaad530): sounding runs 0.140 to 0.900, 1.390 to 1.930 s; the silence between the halves 0.900 to 1.390 s (0.490 s; silence is 40 dB under the take's own peak, in slices of 10 ms, MEASURED); the service's letters lie at 1.440 to 1.920 s, in the second stretch
+  - A6.60.take1.remake, first stretch, 0.000 to 1.050 s: small.en heard "again"; medium.en heard "again." (STATED by a tool, faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz; not a hearing by a person)
+  - A6.60.take1.remake, second stretch, 1.240 to 2.080 s: small.en heard "again."; medium.en heard "Again." (STATED by a tool, faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz; not a hearing by a person)
+- Measured on each stretch (the lead's ruling B544 (3), Dec 5, 2026, 1:55 AM MT; the pitch by autocorrelation, frames of 0.04 s every 0.005 s, the sound owner's numbers):
+  - A6.60.take1.remake, first stretch: 1 sound in it (PASS: one only); quiet kept 0.140 s before and 0.150 s after its sound (PASS: 0.04 s or more each side); both ends of the cut in a slice under the silence line (PASS); the loudest sample outside its sound 41.7 dB under the take's peak; the pitch over its last voiced 150 ms falls: -5.21 semitones, 92 to 68 Hz by the line through 30 frames (PASS: falls, or holds within 1 semitone); level of its sound -20.5 dB against -26.1 to -14.8 dB over Vince's 148 other kept lines (PASS); both hearings hear the row's words once (PASS)
+  - A6.60.take1.remake, second stretch: 1 sound in it (PASS: one only); quiet kept 0.150 s before and 0.150 s after its sound (PASS: 0.04 s or more each side); both ends of the cut in a slice under the silence line (PASS); the loudest sample outside its sound 42.5 dB under the take's peak; the pitch over its last voiced 150 ms falls: -6.00 semitones, 103 to 73 Hz by the line through 30 frames (PASS: falls, or holds within 1 semitone); level of its sound -20.8 dB against -26.1 to -14.8 dB over Vince's 148 other kept lines (PASS); both hearings hear the row's words once (PASS)
+- Both stretches are kept in the work folder (not in git): `out/work/halves/A6.60.take1.remake.first.wav`, `out/work/halves/A6.60.take1.remake.second.wav`
+- Kept: the second stretch of `A6.60.take1.remake`, 1.240 to 2.080 s (0.840 s), the one in which the service's letters lie: `audio/voice/cuts/A6.60.wav` (sha256 04ced2ec24378457)
+- The other stretch, kept for Brandon and not shipped: `audio/voice/cuts/other/A6.60.wav` (0.000 to 1.050 s). The whole takes stay in `audio/voice/source/`
+- Timing data of the file: the service's times, moved to the file's start; letters 0.200 to 0.680 s
+- Checks that need no ears, on the file written:
+  - PASS: no clipping: 0 samples at full scale
+  - PASS: not silent: the file's loudest sample is -4.5 dB
+  - PASS: the file holds its cut: 0.840 s on disk against 0.840 s cut
+  - PASS: the file holds the row's words once: no second silence between two sounds: 1 sounding run, no silence of 0.2 s or longer between two
+  - PASS: no bracketed direction is spoken aloud, as far as timing can tell: the file's first sound is at 0.150 s and its first letter at 0.200 s
+  - PASS: the timing data starts with the sound (kit/addenda/009, section 4, M23: 0.1 s): 0.050 s apart
+- The row ships named among those to listen to first (M27).
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)

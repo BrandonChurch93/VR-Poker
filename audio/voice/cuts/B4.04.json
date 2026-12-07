@@ -1,0 +1,510 @@
+{
+ "id": "B4.04",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "B4.04",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "B4.04.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[exasperated, big] I got furniture that bets more than you.",
+ "scene": {
+  "file": "audio/voice/source/B4.04.take1.wav",
+  "start": 0.02,
+  "end": 2.55
+ },
+ "seconds": 2.53,
+ "words": {
+  "start": 0.14,
+  "end": 2.62
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "c": "I",
+   "start": 0.12,
+   "end": 0.141
+  },
+  {
+   "c": " ",
+   "start": 0.141,
+   "end": 0.221
+  },
+  {
+   "c": "g",
+   "start": 0.221,
+   "end": 0.281
+  },
+  {
+   "c": "o",
+   "start": 0.281,
+   "end": 0.341
+  },
+  {
+   "c": "t",
+   "start": 0.341,
+   "end": 0.361
+  },
+  {
+   "c": " ",
+   "start": 0.361,
+   "end": 0.602
+  },
+  {
+   "c": "f",
+   "start": 0.602,
+   "end": 0.703
+  },
+  {
+   "c": "u",
+   "start": 0.703,
+   "end": 0.723
+  },
+  {
+   "c": "r",
+   "start": 0.723,
+   "end": 0.803
+  },
+  {
+   "c": "n",
+   "start": 0.803,
+   "end": 0.883
+  },
+  {
+   "c": "i",
+   "start": 0.883,
+   "end": 0.964
+  },
+  {
+   "c": "t",
+   "start": 0.964,
+   "end": 1.044
+  },
+  {
+   "c": "u",
+   "start": 1.044,
+   "end": 1.064
+  },
+  {
+   "c": "r",
+   "start": 1.064,
+   "end": 1.084
+  },
+  {
+   "c": "e",
+   "start": 1.084,
+   "end": 1.124
+  },
+  {
+   "c": " ",
+   "start": 1.124,
+   "end": 1.165
+  },
+  {
+   "c": "t",
+   "start": 1.165,
+   "end": 1.205
+  },
+  {
+   "c": "h",
+   "start": 1.205,
+   "end": 1.225
+  },
+  {
+   "c": "a",
+   "start": 1.225,
+   "end": 1.245
+  },
+  {
+   "c": "t",
+   "start": 1.245,
+   "end": 1.265
+  },
+  {
+   "c": " ",
+   "start": 1.265,
+   "end": 1.406
+  },
+  {
+   "c": "b",
+   "start": 1.406,
+   "end": 1.486
+  },
+  {
+   "c": "e",
+   "start": 1.486,
+   "end": 1.566
+  },
+  {
+   "c": "t",
+   "start": 1.566,
+   "end": 1.626
+  },
+  {
+   "c": "s",
+   "start": 1.626,
+   "end": 1.647
+  },
+  {
+   "c": " ",
+   "start": 1.647,
+   "end": 1.727
+  },
+  {
+   "c": "m",
+   "start": 1.727,
+   "end": 1.807
+  },
+  {
+   "c": "o",
+   "start": 1.807,
+   "end": 1.847
+  },
+  {
+   "c": "r",
+   "start": 1.847,
+   "end": 1.887
+  },
+  {
+   "c": "e",
+   "start": 1.887,
+   "end": 1.908
+  },
+  {
+   "c": " ",
+   "start": 1.908,
+   "end": 1.948
+  },
+  {
+   "c": "t",
+   "start": 1.948,
+   "end": 1.968
+  },
+  {
+   "c": "h",
+   "start": 1.968,
+   "end": 2.008
+  },
+  {
+   "c": "a",
+   "start": 2.008,
+   "end": 2.028
+  },
+  {
+   "c": "n",
+   "start": 2.028,
+   "end": 2.048
+  },
+  {
+   "c": " ",
+   "start": 2.048,
+   "end": 2.108
+  },
+  {
+   "c": "y",
+   "start": 2.108,
+   "end": 2.189
+  },
+  {
+   "c": "o",
+   "start": 2.189,
+   "end": 2.289
+  },
+  {
+   "c": "u",
+   "start": 2.289,
+   "end": 2.369
+  },
+  {
+   "c": ".",
+   "start": 2.369,
+   "end": 2.369
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I",
+   "start": 0.12,
+   "end": 0.141
+  },
+  {
+   "w": "got",
+   "start": 0.221,
+   "end": 0.361
+  },
+  {
+   "w": "furniture",
+   "start": 0.602,
+   "end": 1.124
+  },
+  {
+   "w": "that",
+   "start": 1.165,
+   "end": 1.265
+  },
+  {
+   "w": "bets",
+   "start": 1.406,
+   "end": 1.647
+  },
+  {
+   "w": "more",
+   "start": 1.727,
+   "end": 1.908
+  },
+  {
+   "w": "than",
+   "start": 1.948,
+   "end": 2.048
+  },
+  {
+   "w": "you.",
+   "start": 2.108,
+   "end": 2.369
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "a202813eecdb9134",
+  "sound": {
+   "from": 0.03,
+   "to": 2.41
+  },
+  "firstWordAfterSound": 0.09,
+  "movedBy": {
+   "start": {
+    "w": "that",
+    "by": 0.055,
+    "timing": 1.22,
+    "tool": 1.165
+   },
+   "end": {
+    "w": "got",
+    "by": 0.179,
+    "timing": 0.54,
+    "tool": 0.361
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.124,
+   "end": 0.14
+  },
+  {
+   "c": "I",
+   "start": 0.14,
+   "end": 0.18
+  },
+  {
+   "c": " ",
+   "start": 0.18,
+   "end": 0.22
+  },
+  {
+   "c": "g",
+   "start": 0.22,
+   "end": 0.327
+  },
+  {
+   "c": "o",
+   "start": 0.327,
+   "end": 0.433
+  },
+  {
+   "c": "t",
+   "start": 0.433,
+   "end": 0.54
+  },
+  {
+   "c": " ",
+   "start": 0.54,
+   "end": 0.58
+  },
+  {
+   "c": "f",
+   "start": 0.58,
+   "end": 0.62
+  },
+  {
+   "c": "u",
+   "start": 0.62,
+   "end": 0.68
+  },
+  {
+   "c": "r",
+   "start": 0.68,
+   "end": 0.74
+  },
+  {
+   "c": "n",
+   "start": 0.74,
+   "end": 0.8
+  },
+  {
+   "c": "i",
+   "start": 0.8,
+   "end": 0.86
+  },
+  {
+   "c": "t",
+   "start": 0.86,
+   "end": 0.92
+  },
+  {
+   "c": "u",
+   "start": 0.92,
+   "end": 0.98
+  },
+  {
+   "c": "r",
+   "start": 0.98,
+   "end": 1.04
+  },
+  {
+   "c": "e",
+   "start": 1.04,
+   "end": 1.1
+  },
+  {
+   "c": " ",
+   "start": 1.1,
+   "end": 1.22
+  },
+  {
+   "c": "t",
+   "start": 1.22,
+   "end": 1.25
+  },
+  {
+   "c": "h",
+   "start": 1.25,
+   "end": 1.28
+  },
+  {
+   "c": "a",
+   "start": 1.28,
+   "end": 1.31
+  },
+  {
+   "c": "t",
+   "start": 1.31,
+   "end": 1.34
+  },
+  {
+   "c": " ",
+   "start": 1.34,
+   "end": 1.42
+  },
+  {
+   "c": "b",
+   "start": 1.42,
+   "end": 1.54
+  },
+  {
+   "c": "e",
+   "start": 1.54,
+   "end": 1.58
+  },
+  {
+   "c": "t",
+   "start": 1.58,
+   "end": 1.62
+  },
+  {
+   "c": "s",
+   "start": 1.62,
+   "end": 1.66
+  },
+  {
+   "c": " ",
+   "start": 1.66,
+   "end": 1.74
+  },
+  {
+   "c": "m",
+   "start": 1.74,
+   "end": 1.78
+  },
+  {
+   "c": "o",
+   "start": 1.78,
+   "end": 1.82
+  },
+  {
+   "c": "r",
+   "start": 1.82,
+   "end": 1.86
+  },
+  {
+   "c": "e",
+   "start": 1.86,
+   "end": 1.9
+  },
+  {
+   "c": " ",
+   "start": 1.9,
+   "end": 1.98
+  },
+  {
+   "c": "t",
+   "start": 1.98,
+   "end": 2
+  },
+  {
+   "c": "h",
+   "start": 2,
+   "end": 2.02
+  },
+  {
+   "c": "a",
+   "start": 2.02,
+   "end": 2.04
+  },
+  {
+   "c": "n",
+   "start": 2.04,
+   "end": 2.06
+  },
+  {
+   "c": " ",
+   "start": 2.06,
+   "end": 2.14
+  },
+  {
+   "c": "y",
+   "start": 2.14,
+   "end": 2.22
+  },
+  {
+   "c": "o",
+   "start": 2.22,
+   "end": 2.3
+  },
+  {
+   "c": "u",
+   "start": 2.3,
+   "end": 2.38
+  },
+  {
+   "c": ".",
+   "start": 2.38,
+   "end": 2.62
+  }
+ ]
+}

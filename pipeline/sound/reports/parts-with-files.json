@@ -1,7 +1,7 @@
 {
  "note": "Made by pipeline/sound/partslist.mjs --write. No call.",
  "total": 783,
- "own": 692,
+ "own": 734,
  "groups": {
   "sound": {
    "rows": 132,
@@ -13,7 +13,7 @@
   },
   "voice": {
    "rows": 645,
-   "own": 557
+   "own": 599
   },
   "mix": {
    "rows": 1,
@@ -1740,6 +1740,13 @@
    ]
   },
   {
+   "part": "sound.voice.A6.53",
+   "files": [
+    "public/audio/opus/voice/A6.53.ogg",
+    "public/audio/mp3/voice/A6.53.mp3"
+   ]
+  },
+  {
    "part": "sound.voice.A6.54",
    "files": [
     "public/audio/opus/voice/A6.54.ogg",
@@ -1758,6 +1765,13 @@
    "files": [
     "public/audio/opus/voice/A6.58.ogg",
     "public/audio/mp3/voice/A6.58.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.A6.60",
+   "files": [
+    "public/audio/opus/voice/A6.60.ogg",
+    "public/audio/mp3/voice/A6.60.mp3"
    ]
   },
   {
@@ -2258,6 +2272,20 @@
    ]
   },
   {
+   "part": "sound.voice.A11.01",
+   "files": [
+    "public/audio/opus/voice/A11.01.ogg",
+    "public/audio/mp3/voice/A11.01.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.A11.04",
+   "files": [
+    "public/audio/opus/voice/A11.04.ogg",
+    "public/audio/mp3/voice/A11.04.mp3"
+   ]
+  },
+  {
    "part": "sound.voice.A11.05",
    "files": [
     "public/audio/opus/voice/A11.05.ogg",
@@ -2482,6 +2510,13 @@
    ]
   },
   {
+   "part": "sound.voice.B3.05",
+   "files": [
+    "public/audio/opus/voice/B3.05.ogg",
+    "public/audio/mp3/voice/B3.05.mp3"
+   ]
+  },
+  {
    "part": "sound.voice.B3.07",
    "files": [
     "public/audio/opus/voice/B3.07.ogg",
@@ -2493,6 +2528,20 @@
    "files": [
     "public/audio/opus/voice/B3.09.ogg",
     "public/audio/mp3/voice/B3.09.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.B4.01",
+   "files": [
+    "public/audio/opus/voice/B4.01.ogg",
+    "public/audio/mp3/voice/B4.01.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.B4.04",
+   "files": [
+    "public/audio/opus/voice/B4.04.ogg",
+    "public/audio/mp3/voice/B4.04.mp3"
    ]
   },
   {
@@ -2570,6 +2619,13 @@
    "files": [
     "public/audio/opus/voice/B7.01.ogg",
     "public/audio/mp3/voice/B7.01.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.B7.02",
+   "files": [
+    "public/audio/opus/voice/B7.02.ogg",
+    "public/audio/mp3/voice/B7.02.mp3"
    ]
   },
   {
@@ -2675,6 +2731,13 @@
    "files": [
     "public/audio/opus/voice/B9.07.ogg",
     "public/audio/mp3/voice/B9.07.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.B9.09",
+   "files": [
+    "public/audio/opus/voice/B9.09.ogg",
+    "public/audio/mp3/voice/B9.09.mp3"
    ]
   },
   {
@@ -2808,6 +2871,20 @@
    "files": [
     "public/audio/opus/voice/B12.22.ogg",
     "public/audio/mp3/voice/B12.22.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.B13.01",
+   "files": [
+    "public/audio/opus/voice/B13.01.ogg",
+    "public/audio/mp3/voice/B13.01.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.B13.02",
+   "files": [
+    "public/audio/opus/voice/B13.02.ogg",
+    "public/audio/mp3/voice/B13.02.mp3"
    ]
   },
   {
@@ -2955,6 +3032,13 @@
    "files": [
     "public/audio/opus/voice/C5.05.ogg",
     "public/audio/mp3/voice/C5.05.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.C5.06",
+   "files": [
+    "public/audio/opus/voice/C5.06.ogg",
+    "public/audio/mp3/voice/C5.06.mp3"
    ]
   },
   {
@@ -3119,6 +3203,13 @@
    ]
   },
   {
+   "part": "sound.voice.C9.03",
+   "files": [
+    "public/audio/opus/voice/C9.03.ogg",
+    "public/audio/mp3/voice/C9.03.mp3"
+   ]
+  },
+  {
    "part": "sound.voice.C9.04",
    "files": [
     "public/audio/opus/voice/C9.04.ogg",
@@ -3228,6 +3319,13 @@
    "files": [
     "public/audio/opus/voice/C11.10.ogg",
     "public/audio/mp3/voice/C11.10.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.C11.13",
+   "files": [
+    "public/audio/opus/voice/C11.13.ogg",
+    "public/audio/mp3/voice/C11.13.mp3"
    ]
   },
   {
@@ -4253,6 +4351,13 @@
    ]
   },
   {
+   "part": "sound.voice.D3.23",
+   "files": [
+    "public/audio/opus/voice/D3.23.ogg",
+    "public/audio/mp3/voice/D3.23.mp3"
+   ]
+  },
+  {
    "part": "sound.voice.D3.27",
    "files": [
     "public/audio/opus/voice/D3.27.ogg",
@@ -4484,6 +4589,13 @@
    ]
   },
   {
+   "part": "sound.voice.E2.05",
+   "files": [
+    "public/audio/opus/voice/E2.05.ogg",
+    "public/audio/mp3/voice/E2.05.mp3"
+   ]
+  },
+  {
    "part": "sound.voice.E3.02",
    "files": [
     "public/audio/opus/voice/E3.02.ogg",
@@ -4568,6 +4680,13 @@
    ]
   },
   {
+   "part": "sound.voice.E5.08",
+   "files": [
+    "public/audio/opus/voice/E5.08.ogg",
+    "public/audio/mp3/voice/E5.08.mp3"
+   ]
+  },
+  {
    "part": "sound.voice.E5.09",
    "files": [
     "public/audio/opus/voice/E5.09.ogg",
@@ -4600,6 +4719,20 @@
    "files": [
     "public/audio/opus/voice/E8.06.ogg",
     "public/audio/mp3/voice/E8.06.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.E8.07",
+   "files": [
+    "public/audio/opus/voice/E8.07.ogg",
+    "public/audio/mp3/voice/E8.07.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.E8.08",
+   "files": [
+    "public/audio/opus/voice/E8.08.ogg",
+    "public/audio/mp3/voice/E8.08.mp3"
    ]
   },
   {
@@ -4750,10 +4883,45 @@
    ]
   },
   {
+   "part": "sound.voice.G1.01",
+   "files": [
+    "public/audio/opus/voice/G1.01.ogg",
+    "public/audio/mp3/voice/G1.01.mp3"
+   ]
+  },
+  {
    "part": "sound.voice.G1.02",
    "files": [
     "public/audio/opus/voice/G1.02.ogg",
     "public/audio/mp3/voice/G1.02.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.G1.03",
+   "files": [
+    "public/audio/opus/voice/G1.03.ogg",
+    "public/audio/mp3/voice/G1.03.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.G2.01",
+   "files": [
+    "public/audio/opus/voice/G2.01.ogg",
+    "public/audio/mp3/voice/G2.01.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.G2.02",
+   "files": [
+    "public/audio/opus/voice/G2.02.ogg",
+    "public/audio/mp3/voice/G2.02.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.G2.03",
+   "files": [
+    "public/audio/opus/voice/G2.03.ogg",
+    "public/audio/mp3/voice/G2.03.mp3"
    ]
   },
   {
@@ -4834,6 +5002,13 @@
    ]
   },
   {
+   "part": "sound.voice.G3.08",
+   "files": [
+    "public/audio/opus/voice/G3.08.ogg",
+    "public/audio/mp3/voice/G3.08.mp3"
+   ]
+  },
+  {
    "part": "sound.voice.G3.09",
    "files": [
     "public/audio/opus/voice/G3.09.ogg",
@@ -4852,6 +5027,27 @@
    "files": [
     "public/audio/opus/voice/G3.11.ogg",
     "public/audio/mp3/voice/G3.11.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.G3.12",
+   "files": [
+    "public/audio/opus/voice/G3.12.ogg",
+    "public/audio/mp3/voice/G3.12.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.G3.13",
+   "files": [
+    "public/audio/opus/voice/G3.13.ogg",
+    "public/audio/mp3/voice/G3.13.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.G3.14",
+   "files": [
+    "public/audio/opus/voice/G3.14.ogg",
+    "public/audio/mp3/voice/G3.14.mp3"
    ]
   },
   {
@@ -4929,6 +5125,13 @@
    "files": [
     "public/audio/opus/voice/G4.02.ogg",
     "public/audio/mp3/voice/G4.02.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.G4.03",
+   "files": [
+    "public/audio/opus/voice/G4.03.ogg",
+    "public/audio/mp3/voice/G4.03.mp3"
    ]
   },
   {
@@ -5030,10 +5233,31 @@
    ]
   },
   {
+   "part": "sound.voice.G4.18",
+   "files": [
+    "public/audio/opus/voice/G4.18.ogg",
+    "public/audio/mp3/voice/G4.18.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.G4.19",
+   "files": [
+    "public/audio/opus/voice/G4.19.ogg",
+    "public/audio/mp3/voice/G4.19.mp3"
+   ]
+  },
+  {
    "part": "sound.voice.G4.20",
    "files": [
     "public/audio/opus/voice/G4.20.ogg",
     "public/audio/mp3/voice/G4.20.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.G4.21",
+   "files": [
+    "public/audio/opus/voice/G4.21.ogg",
+    "public/audio/mp3/voice/G4.21.mp3"
    ]
   },
   {
@@ -5048,6 +5272,27 @@
    "files": [
     "public/audio/opus/voice/G4.23.ogg",
     "public/audio/mp3/voice/G4.23.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.G4.24",
+   "files": [
+    "public/audio/opus/voice/G4.24.ogg",
+    "public/audio/mp3/voice/G4.24.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.G5.01",
+   "files": [
+    "public/audio/opus/voice/G5.01.ogg",
+    "public/audio/mp3/voice/G5.01.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.G5.02",
+   "files": [
+    "public/audio/opus/voice/G5.02.ogg",
+    "public/audio/mp3/voice/G5.02.mp3"
    ]
   },
   {
@@ -5093,6 +5338,27 @@
    ]
   },
   {
+   "part": "sound.voice.G5.09",
+   "files": [
+    "public/audio/opus/voice/G5.09.ogg",
+    "public/audio/mp3/voice/G5.09.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.G5.10",
+   "files": [
+    "public/audio/opus/voice/G5.10.ogg",
+    "public/audio/mp3/voice/G5.10.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.G5.11",
+   "files": [
+    "public/audio/opus/voice/G5.11.ogg",
+    "public/audio/mp3/voice/G5.11.mp3"
+   ]
+  },
+  {
    "part": "sound.voice.G5.12",
    "files": [
     "public/audio/opus/voice/G5.12.ogg",
@@ -5111,6 +5377,13 @@
    "files": [
     "public/audio/opus/voice/G5.14.ogg",
     "public/audio/mp3/voice/G5.14.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.G5.16",
+   "files": [
+    "public/audio/opus/voice/G5.16.ogg",
+    "public/audio/mp3/voice/G5.16.mp3"
    ]
   },
   {
@@ -5142,10 +5415,24 @@
    ]
   },
   {
+   "part": "sound.voice.H1.04",
+   "files": [
+    "public/audio/opus/voice/H1.04.ogg",
+    "public/audio/mp3/voice/H1.04.mp3"
+   ]
+  },
+  {
    "part": "sound.voice.H1.05",
    "files": [
     "public/audio/opus/voice/H1.05.ogg",
     "public/audio/mp3/voice/H1.05.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.H1.06",
+   "files": [
+    "public/audio/opus/voice/H1.06.ogg",
+    "public/audio/mp3/voice/H1.06.mp3"
    ]
   },
   {
@@ -5209,6 +5496,13 @@
    "files": [
     "public/audio/opus/voice/H1.16.ogg",
     "public/audio/mp3/voice/H1.16.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.H1.17",
+   "files": [
+    "public/audio/opus/voice/H1.17.ogg",
+    "public/audio/mp3/voice/H1.17.mp3"
    ]
   }
  ]

@@ -1,0 +1,353 @@
+{
+ "id": "H1.17",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "H1.17",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "H1.17.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[protective, then honest] Easy, easy! That's real gold... it's gold colored.",
+ "scene": {
+  "file": "audio/voice/source/H1.17.take1.wav",
+  "start": 0.05,
+  "end": 4.58
+ },
+ "seconds": 4.53,
+ "words": {
+  "start": 0.11,
+  "end": 4.67
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.241,
+   "end": 0.241
+  },
+  {
+   "c": "E",
+   "start": 0.241,
+   "end": 0.281
+  },
+  {
+   "c": "a",
+   "start": 0.281,
+   "end": 0.381
+  },
+  {
+   "c": "s",
+   "start": 0.381,
+   "end": 0.541
+  },
+  {
+   "c": "y",
+   "start": 0.541,
+   "end": 0.561
+  },
+  {
+   "c": ",",
+   "start": 0.561,
+   "end": 0.561
+  },
+  {
+   "c": " ",
+   "start": 0.561,
+   "end": 0.922
+  },
+  {
+   "c": "e",
+   "start": 0.922,
+   "end": 0.982
+  },
+  {
+   "c": "a",
+   "start": 0.982,
+   "end": 1.102
+  },
+  {
+   "c": "s",
+   "start": 1.102,
+   "end": 1.263
+  },
+  {
+   "c": "y",
+   "start": 1.263,
+   "end": 1.283
+  },
+  {
+   "c": "!",
+   "start": 1.283,
+   "end": 1.283
+  },
+  {
+   "c": " ",
+   "start": 1.283,
+   "end": 1.704
+  },
+  {
+   "c": "T",
+   "start": 1.704,
+   "end": 1.724
+  },
+  {
+   "c": "h",
+   "start": 1.724,
+   "end": 1.784
+  },
+  {
+   "c": "a",
+   "start": 1.784,
+   "end": 1.824
+  },
+  {
+   "c": "t",
+   "start": 1.824,
+   "end": 1.864
+  },
+  {
+   "c": "'",
+   "start": 1.864,
+   "end": 1.884
+  },
+  {
+   "c": "s",
+   "start": 1.884,
+   "end": 1.924
+  },
+  {
+   "c": " ",
+   "start": 1.924,
+   "end": 2.065
+  },
+  {
+   "c": "r",
+   "start": 2.065,
+   "end": 2.145
+  },
+  {
+   "c": "e",
+   "start": 2.145,
+   "end": 2.225
+  },
+  {
+   "c": "a",
+   "start": 2.225,
+   "end": 2.265
+  },
+  {
+   "c": "l",
+   "start": 2.265,
+   "end": 2.285
+  },
+  {
+   "c": " ",
+   "start": 2.285,
+   "end": 2.425
+  },
+  {
+   "c": "g",
+   "start": 2.425,
+   "end": 2.646
+  },
+  {
+   "c": "o",
+   "start": 2.646,
+   "end": 2.726
+  },
+  {
+   "c": "l",
+   "start": 2.726,
+   "end": 2.806
+  },
+  {
+   "c": "d",
+   "start": 2.806,
+   "end": 2.826
+  },
+  {
+   "c": ".",
+   "start": 2.826,
+   "end": 2.826
+  },
+  {
+   "c": ".",
+   "start": 2.826,
+   "end": 2.826
+  },
+  {
+   "c": ".",
+   "start": 2.826,
+   "end": 2.826
+  },
+  {
+   "c": " ",
+   "start": 2.826,
+   "end": 3.347
+  },
+  {
+   "c": "i",
+   "start": 3.347,
+   "end": 3.387
+  },
+  {
+   "c": "t",
+   "start": 3.387,
+   "end": 3.428
+  },
+  {
+   "c": "'",
+   "start": 3.428,
+   "end": 3.448
+  },
+  {
+   "c": "s",
+   "start": 3.448,
+   "end": 3.468
+  },
+  {
+   "c": " ",
+   "start": 3.468,
+   "end": 3.588
+  },
+  {
+   "c": "g",
+   "start": 3.588,
+   "end": 3.668
+  },
+  {
+   "c": "o",
+   "start": 3.668,
+   "end": 3.748
+  },
+  {
+   "c": "l",
+   "start": 3.748,
+   "end": 3.788
+  },
+  {
+   "c": "d",
+   "start": 3.788,
+   "end": 3.828
+  },
+  {
+   "c": " ",
+   "start": 3.828,
+   "end": 3.929
+  },
+  {
+   "c": "c",
+   "start": 3.929,
+   "end": 4.069
+  },
+  {
+   "c": "o",
+   "start": 4.069,
+   "end": 4.109
+  },
+  {
+   "c": "l",
+   "start": 4.109,
+   "end": 4.189
+  },
+  {
+   "c": "o",
+   "start": 4.189,
+   "end": 4.249
+  },
+  {
+   "c": "r",
+   "start": 4.249,
+   "end": 4.269
+  },
+  {
+   "c": "e",
+   "start": 4.269,
+   "end": 4.31
+  },
+  {
+   "c": "d",
+   "start": 4.31,
+   "end": 4.33
+  },
+  {
+   "c": ".",
+   "start": 4.33,
+   "end": 4.33
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Easy,",
+   "start": 0.241,
+   "end": 0.561
+  },
+  {
+   "w": "easy!",
+   "start": 0.922,
+   "end": 1.283
+  },
+  {
+   "w": "That's",
+   "start": 1.704,
+   "end": 1.924
+  },
+  {
+   "w": "real",
+   "start": 2.065,
+   "end": 2.285
+  },
+  {
+   "w": "gold...",
+   "start": 2.425,
+   "end": 2.826
+  },
+  {
+   "w": "it's",
+   "start": 3.347,
+   "end": 3.468
+  },
+  {
+   "w": "gold",
+   "start": 3.588,
+   "end": 3.828
+  },
+  {
+   "w": "colored.",
+   "start": 3.929,
+   "end": 4.33
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "dcb77e8364761d95",
+  "sound": {
+   "from": 0.03,
+   "to": 4.41
+  },
+  "firstWordAfterSound": 0.211,
+  "movedBy": {
+   "start": {
+    "w": "Easy,",
+    "by": 0.131,
+    "timing": 0.11,
+    "tool": 0.241
+   },
+   "end": {
+    "w": "easy!",
+    "by": 0.107,
+    "timing": 1.39,
+    "tool": 1.283
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import soundsRaw from "../sound/sounds.json";
 // @ts-expect-error a plain script of node, with no types of its own
-import { gameRows, holdsWhere, KIT_TABLE, kitTable, kitWordsOf, MARKS, notRuled, phaseOfUnits, planCell, planCounts, planFaults, planHolds, playedTable, playedText, readPapers, readPlan, readTree, ROADS, statedOf, statedText, unitsOf, willOf } from "../src/sound/testing/played.mjs";
+import { gameRows, holdsWhere, noteFaults, NOTES_HEADING, KIT_TABLE, kitTable, kitWordsOf, MARKS, notRuled, phaseOfUnits, planCell, planCounts, planFaults, planHolds, playedTable, playedText, readPapers, readPlan, readTree, ROADS, statedOf, statedText, unitsOf, willOf } from "../src/sound/testing/played.mjs";
 
 const own = (soundsRaw as { sounds: { id: string; group: string }[] }).sounds.filter((r) => r.group !== "shop");
 const file = readFileSync("src/sound/PLAYED.md", "utf8");
@@ -447,6 +447,44 @@ describe("the tool, on a made-up tree", () => {
     expect(more.files).toBe(one.files + 1);
     expect(playedText(more)).toBe(playedText(one));
     expect(file).not.toContain("Files read");
+  });
+
+  it("B2384 (3): the lines the lead ruled into the file are kept in src/sound/plan.json and printed by the tool under a heading of their own; a line that does not end on its ruling is a fault", () => {
+    // The lead's mail B2384 (3), Dec 7, 2026, 3:14 AM MT: "The ruled notes go into src/sound/plan.json and the tool
+    // prints them under a heading of their own ... The two lines as you word them stand."
+    const notes = [
+      { ruling: "B2359 (3)", line: "C1.03 (Vince, \"Pace yourself.\"): the game's list holds no voice file for it; when it plays no file sounds, it lasts its silent length and its caption is shared out over that time by characters (B2359 (3))." },
+      { ruling: "B2359 (7)", line: "A line whose file is not on the site: a wait on it costs its whole bound once a press (B2359 (7))." },
+    ];
+    const plan = readPlan();
+    expect(plan.notes).toEqual(notes);
+    expect(noteFaults(plan.notes)).toEqual([]);
+    const t = playedTable(gameRows(), readTree(), readPapers(), plan);
+    expect(t.notes).toEqual(notes);
+    expect(t.faults).toEqual([]);
+    // In the file: the heading once, after every other heading, and each line once, as it stands in the plan.
+    expect(NOTES_HEADING).toBe("## What the lead ruled to be written in this file");
+    expect(file.split("\n").filter((l) => l === NOTES_HEADING).length).toBe(1);
+    const headings = file.split("\n").filter((l) => l.startsWith("## "));
+    expect(headings[headings.length - 1]).toBe(NOTES_HEADING);
+    for (const n of notes) expect(file.split("\n").filter((l) => l === `- ${n.line}`).length, n.ruling).toBe(1);
+    expect(file.indexOf(`- ${notes[0].line}`)).toBeGreaterThan(file.indexOf(NOTES_HEADING));
+    expect(file.indexOf(`- ${notes[1].line}`)).toBeGreaterThan(file.indexOf(`- ${notes[0].line}`));
+    // On the made-up tree: no note, no heading; a note, the heading and its line.
+    const bare = playedTable(rows, files);
+    expect(bare.notes).toEqual([]);
+    expect(playedText(bare)).not.toContain(NOTES_HEADING);
+    const made = playedText({ ...bare, notes: [{ ruling: "B1 (2)", line: "A made-up thing is silent (B1 (2))." }] });
+    expect(made).toContain(`${NOTES_HEADING}\n`);
+    expect(made.endsWith("- A made-up thing is silent (B1 (2)).\n")).toBe(true);
+    // Faults: no ruling, a ruling that is not a decision's number, a line that does not end on its ruling, the same line twice.
+    expect(noteFaults([{ ruling: "B1 (2)", line: "A made-up thing is silent (B1 (2))." }])).toEqual([]);
+    expect(noteFaults([{ line: "A made-up thing is silent." }]).length).toBe(1);
+    expect(noteFaults([{ ruling: "the lead", line: "A made-up thing is silent (the lead)." }]).length).toBe(1);
+    expect(noteFaults([{ ruling: "B1 (2)", line: "A made-up thing is silent (B3)." }]).length).toBe(1);
+    expect(noteFaults([{ ruling: "B1", line: "" }]).length).toBe(1);
+    expect(noteFaults([{ ruling: "B1", line: "It is so (B1)." }, { ruling: "B1", line: "It is so (B1)." }]).length).toBe(1);
+    expect(noteFaults("x").length).toBe(1);
   });
 
   it("a road that is no longer in the code is a failure of the tool, not a silence", () => {

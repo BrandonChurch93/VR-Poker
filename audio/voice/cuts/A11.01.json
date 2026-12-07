@@ -1,0 +1,485 @@
+{
+ "id": "A11.01",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A11.01",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A11.01.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[gleeful, bursting] Want to see? [laughs] Nothing, I had nothing!",
+ "scene": {
+  "file": "audio/voice/source/A11.01.take1.wav",
+  "start": 0.07,
+  "end": 3.63
+ },
+ "seconds": 3.56,
+ "words": {
+  "start": 0.09,
+  "end": 3.69
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.101,
+   "end": 0.101
+  },
+  {
+   "c": "W",
+   "start": 0.101,
+   "end": 0.181
+  },
+  {
+   "c": "a",
+   "start": 0.181,
+   "end": 0.241
+  },
+  {
+   "c": "n",
+   "start": 0.241,
+   "end": 0.261
+  },
+  {
+   "c": "t",
+   "start": 0.261,
+   "end": 0.282
+  },
+  {
+   "c": " ",
+   "start": 0.282,
+   "end": 0.322
+  },
+  {
+   "c": "t",
+   "start": 0.322,
+   "end": 0.362
+  },
+  {
+   "c": "o",
+   "start": 0.362,
+   "end": 0.382
+  },
+  {
+   "c": " ",
+   "start": 0.382,
+   "end": 0.483
+  },
+  {
+   "c": "s",
+   "start": 0.483,
+   "end": 0.563
+  },
+  {
+   "c": "e",
+   "start": 0.563,
+   "end": 0.644
+  },
+  {
+   "c": "e",
+   "start": 0.644,
+   "end": 0.664
+  },
+  {
+   "c": "?",
+   "start": 0.664,
+   "end": 0.664
+  },
+  {
+   "c": " ",
+   "start": 0.664,
+   "end": 1.79
+  },
+  {
+   "c": " ",
+   "start": 0.664,
+   "end": 1.79
+  },
+  {
+   "c": "N",
+   "start": 1.79,
+   "end": 1.911
+  },
+  {
+   "c": "o",
+   "start": 1.911,
+   "end": 1.991
+  },
+  {
+   "c": "t",
+   "start": 1.991,
+   "end": 2.011
+  },
+  {
+   "c": "h",
+   "start": 2.011,
+   "end": 2.092
+  },
+  {
+   "c": "i",
+   "start": 2.092,
+   "end": 2.112
+  },
+  {
+   "c": "n",
+   "start": 2.112,
+   "end": 2.152
+  },
+  {
+   "c": "g",
+   "start": 2.152,
+   "end": 2.172
+  },
+  {
+   "c": ",",
+   "start": 2.172,
+   "end": 2.172
+  },
+  {
+   "c": " ",
+   "start": 2.172,
+   "end": 2.414
+  },
+  {
+   "c": "I",
+   "start": 2.414,
+   "end": 2.434
+  },
+  {
+   "c": " ",
+   "start": 2.434,
+   "end": 2.554
+  },
+  {
+   "c": "h",
+   "start": 2.554,
+   "end": 2.635
+  },
+  {
+   "c": "a",
+   "start": 2.635,
+   "end": 2.675
+  },
+  {
+   "c": "d",
+   "start": 2.675,
+   "end": 2.695
+  },
+  {
+   "c": " ",
+   "start": 2.695,
+   "end": 2.896
+  },
+  {
+   "c": "n",
+   "start": 2.896,
+   "end": 3.037
+  },
+  {
+   "c": "o",
+   "start": 3.037,
+   "end": 3.118
+  },
+  {
+   "c": "t",
+   "start": 3.118,
+   "end": 3.158
+  },
+  {
+   "c": "h",
+   "start": 3.158,
+   "end": 3.258
+  },
+  {
+   "c": "i",
+   "start": 3.258,
+   "end": 3.278
+  },
+  {
+   "c": "n",
+   "start": 3.278,
+   "end": 3.319
+  },
+  {
+   "c": "g",
+   "start": 3.319,
+   "end": 3.339
+  },
+  {
+   "c": "!",
+   "start": 3.339,
+   "end": 3.339
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "ruledTake": {
+  "rule": "the lead's ruling B2143 (4), Dec 6, 2026, 10:39 PM MT: a first take that misses on its words ships listen-first (addendum 009 section 5) and gets no second take now",
+  "take": "A11.01.take1",
+  "why": "the one take of this line, made alone",
+  "missed": "the words heard in each cut file are the row's own words (speech-to-text, two hearings)",
+  "heard": "The row \"Want to see? Nothing, I had nothing!\"; small.en wrote \"Wanna see? Haha! Nothing! I had nothing!\"; medium.en wrote \"Wanna see? Haha! Nothing! I had nothing!\"",
+  "ledgerRow": "Dec 6, 2026, 11:13:44 PM MT",
+  "sha256": "c068f3177d822d25",
+  "note": "The one take of this row's call missed a check of its words (the ledger's verdict of the take stands as written). The lead's ruling ships it listen-first with no second take now; nothing was charged by the placing. Nobody in the build has heard it: UNKNOWN which words are said."
+ },
+ "wordTimes": [
+  {
+   "w": "Want",
+   "start": 0.101,
+   "end": 0.282
+  },
+  {
+   "w": "to",
+   "start": 0.322,
+   "end": 0.382
+  },
+  {
+   "w": "see?",
+   "start": 0.483,
+   "end": 0.664
+  },
+  {
+   "w": "Nothing,",
+   "start": 1.79,
+   "end": 2.172
+  },
+  {
+   "w": "I",
+   "start": 2.414,
+   "end": 2.434
+  },
+  {
+   "w": "had",
+   "start": 2.554,
+   "end": 2.695
+  },
+  {
+   "w": "nothing!",
+   "start": 2.896,
+   "end": 3.339
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "c068f3177d822d25",
+  "sound": {
+   "from": 0.03,
+   "to": 3.44
+  },
+  "firstWordAfterSound": 0.071,
+  "movedBy": {
+   "start": {
+    "w": "I",
+    "by": 0.076,
+    "timing": 2.49,
+    "tool": 2.414
+   },
+   "end": {
+    "w": "see?",
+    "by": 0.146,
+    "timing": 0.81,
+    "tool": 0.664
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.08,
+   "end": 0.09
+  },
+  {
+   "c": "W",
+   "start": 0.09,
+   "end": 0.13
+  },
+  {
+   "c": "a",
+   "start": 0.13,
+   "end": 0.17
+  },
+  {
+   "c": "n",
+   "start": 0.17,
+   "end": 0.21
+  },
+  {
+   "c": "t",
+   "start": 0.21,
+   "end": 0.25
+  },
+  {
+   "c": " ",
+   "start": 0.25,
+   "end": 0.33
+  },
+  {
+   "c": "t",
+   "start": 0.33,
+   "end": 0.37
+  },
+  {
+   "c": "o",
+   "start": 0.37,
+   "end": 0.41
+  },
+  {
+   "c": " ",
+   "start": 0.41,
+   "end": 0.49
+  },
+  {
+   "c": "s",
+   "start": 0.49,
+   "end": 0.597
+  },
+  {
+   "c": "e",
+   "start": 0.597,
+   "end": 0.703
+  },
+  {
+   "c": "e",
+   "start": 0.703,
+   "end": 0.81
+  },
+  {
+   "c": "?",
+   "start": 0.81,
+   "end": 0.93
+  },
+  {
+   "c": " ",
+   "start": 0.93,
+   "end": 1.05
+  },
+  {
+   "c": " ",
+   "start": 1.73,
+   "end": 1.77
+  },
+  {
+   "c": "N",
+   "start": 1.77,
+   "end": 1.839
+  },
+  {
+   "c": "o",
+   "start": 1.839,
+   "end": 1.907
+  },
+  {
+   "c": "t",
+   "start": 1.907,
+   "end": 1.976
+  },
+  {
+   "c": "h",
+   "start": 1.976,
+   "end": 2.044
+  },
+  {
+   "c": "i",
+   "start": 2.044,
+   "end": 2.113
+  },
+  {
+   "c": "n",
+   "start": 2.113,
+   "end": 2.181
+  },
+  {
+   "c": "g",
+   "start": 2.181,
+   "end": 2.25
+  },
+  {
+   "c": ",",
+   "start": 2.25,
+   "end": 2.37
+  },
+  {
+   "c": " ",
+   "start": 2.37,
+   "end": 2.49
+  },
+  {
+   "c": "I",
+   "start": 2.49,
+   "end": 2.53
+  },
+  {
+   "c": " ",
+   "start": 2.53,
+   "end": 2.57
+  },
+  {
+   "c": "h",
+   "start": 2.57,
+   "end": 2.65
+  },
+  {
+   "c": "a",
+   "start": 2.65,
+   "end": 2.73
+  },
+  {
+   "c": "d",
+   "start": 2.73,
+   "end": 2.81
+  },
+  {
+   "c": " ",
+   "start": 2.81,
+   "end": 2.89
+  },
+  {
+   "c": "n",
+   "start": 2.89,
+   "end": 2.959
+  },
+  {
+   "c": "o",
+   "start": 2.959,
+   "end": 3.027
+  },
+  {
+   "c": "t",
+   "start": 3.027,
+   "end": 3.096
+  },
+  {
+   "c": "h",
+   "start": 3.096,
+   "end": 3.164
+  },
+  {
+   "c": "i",
+   "start": 3.164,
+   "end": 3.233
+  },
+  {
+   "c": "n",
+   "start": 3.233,
+   "end": 3.301
+  },
+  {
+   "c": "g",
+   "start": 3.301,
+   "end": 3.37
+  },
+  {
+   "c": "!",
+   "start": 3.37,
+   "end": 3.69
+  }
+ ]
+}
