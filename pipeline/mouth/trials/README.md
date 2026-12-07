@@ -780,3 +780,20 @@ part mask. At the laugh, 13.3 degrees upright (rough room / rough bench / film r
 31 / 102, VT9 295 / 121 / 31 / 102; LINING LIT, VT3n 132 / 259 / 187 / 161, VT9 144 / 279 / 205 / 202. By the mask the
 red strip over the upper row's left end and the red wedge under the lower row's middle on film in the room are the
 head's own skin (grey in the mask), not the piece.
+
+Bar 1 on L4, film (/tmp/sal231f/L4/sal-head.film.glb blob c01636f2), the same draw, 16 stills: far sheet over the
+piece 0 px in all 16; the painted body in the box of the opening 0 px in all 16; the shell's px 500 over the eight
+near stills (45 to 82 a still, y 225 to 284), 0 at the seat and the front. So bar 1 on L4 reads 0 px and 0 px on both
+tiers over seat, front and both near views laid by his face, at rest, smile, laugh and the widest speech.
+
+The short group of lower teeth, L4 against P12T3H (`chainsb3.sh P12T3H rough`: the two near views, laugh and widest
+speech, rough blob 2391382b; 4 stills, 0 px and 0 px, shell's 43 px). SEEN side by side: the lower row shows as a
+short group of teeth at the middle of the lower lip in P12T3H as in L4, at the laugh and at the widest speech, from
+both sides; it stands a little taller in P12T3H at the laugh. So the group is not L4's lowering. On film (L4) at the
+widest speech one back tooth stands over the front lower teeth from both sides.
+
+VT10 = VT9 with one change on film alone, the tongue's step -5.0 mm in each smile shape (film blob 0d67bd93; rough is
+VT9's, blob a64c83cb). MEASURED, cells as above: row A 0.54 / 0.63 / 0.54 / 0.67, all four in 0.50 to 0.80; row B
+0.36 / 0.27 / 0.20 (0.2000, at the line) / 0.16; row C 0.57 / 0.46 / 0.58 / 0.46; row D 1.25 / 1.22 / 1.29 / 1.31
+with 0 columns over; SHARE 0.43 / 0.35 / 0.39 / 0.34. NOT MET: row B on film on the bench (0.16). Sheet by lot vl3
+(VT3n, VT10), outside the tree, the key to the lead alone.
