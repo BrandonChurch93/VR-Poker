@@ -1,34 +1,34 @@
 {
  "what": "The order of buying for the lines without a voice (kit/notes/brief-sound-ninth-owner.md, Job 3). Written by node pipeline/sound/restplan.mjs --write; no call.",
- "written": "Dec 7, 2026, 11:57:49 AM MT",
- "price": 0.43972044263249854,
+ "written": "Dec 7, 2026, 12:21:55 PM MT",
+ "price": 0.43971519815716453,
  "ceiling": 13670,
  "sources": {
   "script/lines.json": "230a7aa2e00a2904247b059b8fdaa6000e90666a0aee94193ab1637c4dcd71c3",
   "script/moments.json": "57e8009b6d0696c6d1f1a55929f30cabf53a048ebfa7d1a70cd657167581dd96",
-  "public/audio/manifest.json": "4b4a6476de1709028d6e7aba2848beda42d028ebbbf3de5cad6a07282b9ba8d8",
+  "public/audio/manifest.json": "9e4205eb04fa57f5680a37410aa0c8bbd769fbb645018bd7df6d4aa3acc8f4b6",
   "pipeline/sound/rest/voice-plays-by-line.json": "5dcc34533889c0127990ec74e4bce0d720e3ec42ba7946a2832bcfa8f259b62c",
   "pipeline/sound/rest/shop-ids.json": "ebc4cb68a20a7b50c4d5402269d6253b5cb798b39088d031456782b83dea880f"
  },
  "sums": {
   "none": {
-   "rows": 31,
-   "lines": 1,
+   "rows": 30,
+   "lines": 0,
    "sounds": 29,
    "cues": 1,
-   "spoken": 48,
-   "characters": 1056,
-   "credits": 465
+   "spoken": 0,
+   "characters": 974,
+   "credits": 429
   },
   "byMan": {
    "Sal": {
-    "rows": 16,
-    "lines": 1,
+    "rows": 15,
+    "lines": 0,
     "sounds": 14,
     "cues": 1,
-    "spoken": 48,
-    "characters": 591,
-    "credits": 260
+    "spoken": 0,
+    "characters": 509,
+    "credits": 224
    },
    "Vince": {
     "rows": 4,
@@ -67,37 +67,28 @@
     "spoken": 0,
     "characters": 954,
     "credits": 420
-   },
-   "H": {
-    "rows": 1,
-    "lines": 1,
-    "sounds": 0,
-    "cues": 0,
-    "spoken": 48,
-    "characters": 82,
-    "credits": 37
    }
   },
   "shop": {
-   "rows": 1,
-   "lines": 1,
+   "rows": 0,
+   "lines": 0,
    "sounds": 0,
    "cues": 0,
-   "spoken": 48,
-   "characters": 82,
-   "credits": 37
+   "spoken": 0,
+   "characters": 0,
+   "credits": 0
   },
   "shopLines": {
-   "rows": 1,
-   "lines": 1,
+   "rows": 0,
+   "lines": 0,
    "sounds": 0,
    "cues": 0,
-   "spoken": 48,
-   "characters": 82,
-   "credits": 37
+   "spoken": 0,
+   "characters": 0,
+   "credits": 0
   },
-  "asUnits": 481,
-  "units": 31,
+  "asUnits": 444,
+  "units": 30,
   "scenes": 0
  },
  "share": {
@@ -114,8 +105,8 @@
    },
    "doing": {
     "plays": 719.1824999999997,
-    "withVoice": 718.8649999999997,
-    "share": 0.9995585265214323
+    "withVoice": 719.1824999999997,
+    "share": 1
    }
   },
   "afterCeiling": {
@@ -131,8 +122,8 @@
    },
    "doing": {
     "plays": 719.1824999999997,
-    "withVoice": 718.8649999999997,
-    "share": 0.9995585265214323
+    "withVoice": 719.1824999999997,
+    "share": 1
    }
   },
   "boughtOnceIfPassed": {
@@ -148,8 +139,8 @@
    },
    "doing": {
     "plays": 719.1824999999997,
-    "withVoice": 718.8649999999997,
-    "share": 0.9995585265214323
+    "withVoice": 719.1824999999997,
+    "share": 1
    }
   },
   "everything": {
@@ -171,12 +162,12 @@
   }
  },
  "insideTheCeiling": {
-  "charged": 13889,
+  "charged": 14077,
   "chargedOnB2638": 835,
   "units": 0,
   "rows": 0,
   "creditsToCome": 0,
-  "endsAt": 13889
+  "endsAt": 14077
  },
  "pastTheCeiling": {
   "units": 0,
@@ -187,10 +178,12 @@
   "units": [
    "F1.05",
    "D2.r02",
-   "H1.10"
+   "F1.01",
+   "F1.17",
+   "F1.02"
   ],
-  "rows": 3,
-  "credits": 65,
+  "rows": 5,
+  "credits": 79,
   "oneMoreTake": {
    "units": [],
    "rows": 0,
@@ -200,17 +193,19 @@
    "units": [
     "F1.05",
     "D2.r02",
-    "H1.10"
+    "F1.01",
+    "F1.17",
+    "F1.02"
    ],
-   "rows": 3,
-   "credits": 65
+   "rows": 5,
+   "credits": 79
   }
  },
  "afterSecondTakes": {
   "units": [],
   "rows": 0,
   "credits": 0,
-  "endsAt": 13889,
+  "endsAt": 14077,
   "share": {
    "first": {
     "plays": 485.6474999999996,
@@ -224,8 +219,8 @@
    },
    "doing": {
     "plays": 719.1824999999997,
-    "withVoice": 718.8649999999997,
-    "share": 0.9995585265214323
+    "withVoice": 719.1824999999997,
+    "share": 1
    }
   }
  },
@@ -272,26 +267,6 @@
   },
   {
    "n": 3,
-   "key": "H1.10",
-   "how": "line",
-   "moment": "H1.m10",
-   "ids": [
-    "H1.10"
-   ],
-   "keep": [
-    "H1.10"
-   ],
-   "characters": 82,
-   "credits": 37,
-   "plays": 0.1058,
-   "mostPlayed": "H1.10",
-   "place": 0.00286,
-   "perCredit": 0.00286,
-   "held": [],
-   "first": null
-  },
-  {
-   "n": 4,
    "key": "F1.43",
    "how": "line",
    "moment": null,
@@ -311,7 +286,7 @@
    "first": null
   },
   {
-   "n": 5,
+   "n": 4,
    "key": "F1.42",
    "how": "line",
    "moment": null,
@@ -331,7 +306,7 @@
    "first": null
   },
   {
-   "n": 6,
+   "n": 5,
    "key": "F1.07",
    "how": "line",
    "moment": null,
@@ -351,7 +326,7 @@
    "first": null
   },
   {
-   "n": 7,
+   "n": 6,
    "key": "F1.45",
    "how": "line",
    "moment": null,
@@ -371,7 +346,7 @@
    "first": null
   },
   {
-   "n": 8,
+   "n": 7,
    "key": "F1.37",
    "how": "line",
    "moment": null,
@@ -391,7 +366,7 @@
    "first": null
   },
   {
-   "n": 9,
+   "n": 8,
    "key": "F1.08",
    "how": "line",
    "moment": null,
@@ -411,7 +386,7 @@
    "first": null
   },
   {
-   "n": 10,
+   "n": 9,
    "key": "F1.13",
    "how": "line",
    "moment": null,
@@ -431,7 +406,7 @@
    "first": null
   },
   {
-   "n": 11,
+   "n": 10,
    "key": "F1.06",
    "how": "line",
    "moment": null,
@@ -451,7 +426,7 @@
    "first": null
   },
   {
-   "n": 12,
+   "n": 11,
    "key": "F1.11",
    "how": "line",
    "moment": null,
@@ -471,7 +446,7 @@
    "first": null
   },
   {
-   "n": 13,
+   "n": 12,
    "key": "F1.46",
    "how": "line",
    "moment": null,
@@ -491,7 +466,7 @@
    "first": null
   },
   {
-   "n": 14,
+   "n": 13,
    "key": "F1.30",
    "how": "line",
    "moment": null,
@@ -511,7 +486,7 @@
    "first": null
   },
   {
-   "n": 15,
+   "n": 14,
    "key": "F1.38",
    "how": "line",
    "moment": null,
@@ -531,7 +506,7 @@
    "first": null
   },
   {
-   "n": 16,
+   "n": 15,
    "key": "F1.39",
    "how": "line",
    "moment": null,
@@ -551,7 +526,7 @@
    "first": null
   },
   {
-   "n": 17,
+   "n": 16,
    "key": "F1.14",
    "how": "line",
    "moment": null,
@@ -571,7 +546,7 @@
    "first": null
   },
   {
-   "n": 18,
+   "n": 17,
    "key": "F1.40",
    "how": "line",
    "moment": null,
@@ -591,7 +566,7 @@
    "first": null
   },
   {
-   "n": 19,
+   "n": 18,
    "key": "F1.01",
    "how": "line",
    "moment": null,
@@ -611,7 +586,7 @@
    "first": null
   },
   {
-   "n": 20,
+   "n": 19,
    "key": "F1.17",
    "how": "line",
    "moment": null,
@@ -631,7 +606,7 @@
    "first": null
   },
   {
-   "n": 21,
+   "n": 20,
    "key": "F1.02",
    "how": "line",
    "moment": null,
@@ -651,7 +626,7 @@
    "first": null
   },
   {
-   "n": 22,
+   "n": 21,
    "key": "F1.09",
    "how": "line",
    "moment": null,
@@ -671,7 +646,7 @@
    "first": null
   },
   {
-   "n": 23,
+   "n": 22,
    "key": "F1.21",
    "how": "line",
    "moment": null,
@@ -691,7 +666,7 @@
    "first": null
   },
   {
-   "n": 24,
+   "n": 23,
    "key": "F1.41",
    "how": "line",
    "moment": null,
@@ -711,7 +686,7 @@
    "first": null
   },
   {
-   "n": 25,
+   "n": 24,
    "key": "F1.12",
    "how": "line",
    "moment": null,
@@ -731,7 +706,7 @@
    "first": null
   },
   {
-   "n": 26,
+   "n": 25,
    "key": "F1.16",
    "how": "line",
    "moment": null,
@@ -751,7 +726,7 @@
    "first": null
   },
   {
-   "n": 27,
+   "n": 26,
    "key": "F1.36",
    "how": "line",
    "moment": null,
@@ -771,7 +746,7 @@
    "first": null
   },
   {
-   "n": 28,
+   "n": 27,
    "key": "F1.44",
    "how": "line",
    "moment": null,
@@ -791,7 +766,7 @@
    "first": null
   },
   {
-   "n": 29,
+   "n": 28,
    "key": "F1.28",
    "how": "line",
    "moment": null,
@@ -811,7 +786,7 @@
    "first": null
   },
   {
-   "n": 30,
+   "n": 29,
    "key": "F1.10",
    "how": "line",
    "moment": null,
@@ -831,7 +806,7 @@
    "first": null
   },
   {
-   "n": 31,
+   "n": 30,
    "key": "F1.15",
    "how": "line",
    "moment": null,

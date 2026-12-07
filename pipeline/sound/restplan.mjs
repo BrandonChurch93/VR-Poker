@@ -126,13 +126,15 @@ const run = () => {
     for (const o of out.values()) o.credits = Math.ceil(o.characters * price);
     return out;
   };
-  const all = sum(none, () => "all").get("all");
+  // A group that holds no row sums to noughts: the shop's last rows without a voice were bought by the lead's B2728 (2).
+  const one = (rows) => sum(rows, () => "all").get("all") ?? { rows: 0, lines: 0, sounds: 0, cues: 0, spoken: 0, characters: 0, credits: 0 };
+  const all = one(none);
   const byMan = sum(none, (l) => l.speaker);
   const byPart = sum(none, (l) => l.part);
   const byManPart = sum(none, (l) => `${l.speaker} ${l.part}`);
   const shopRows = none.filter((l) => shop.has(l.id));
-  const shopAll = sum(shopRows, () => "all").get("all");
-  const shopLines = sum(shopRows.filter((l) => l.kind === "line"), () => "all").get("all");
+  const shopAll = one(shopRows);
+  const shopLines = one(shopRows.filter((l) => l.kind === "line"));
   const shopByPart = sum(shopRows, (l) => (SHOP_PARTS.includes(l.part) ? `part ${l.part}` : `block ${l.block}`));
   const asUnits = units.reduce((t, u) => t + u.credits, 0);
   const scenes = units.filter((u) => u.how === "scene");

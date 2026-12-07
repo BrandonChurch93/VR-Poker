@@ -81867,6 +81867,1162 @@
    "model": "small.en",
    "when": "Dec 7, 2026, 11:55 AM MT",
    "file": "audio/voice/cuts/C11.13.wav"
+  },
+  "ff2fd29c772f9c998f52ecbfa73fcc352210aeb05cd6627ec3517487acec6289:small.en": {
+   "text": "Kid, get me a towel. A clean one. Forget it.",
+   "words": [
+    {
+     "w": "Kid,",
+     "start": 0,
+     "end": 1.38,
+     "p": 0.342
+    },
+    {
+     "w": "get",
+     "start": 1.84,
+     "end": 2.2,
+     "p": 0.962
+    },
+    {
+     "w": "me",
+     "start": 2.2,
+     "end": 2.34,
+     "p": 0.998
+    },
+    {
+     "w": "a",
+     "start": 2.34,
+     "end": 2.48,
+     "p": 0.986
+    },
+    {
+     "w": "towel.",
+     "start": 2.48,
+     "end": 2.82,
+     "p": 0.998
+    },
+    {
+     "w": "A",
+     "start": 3.56,
+     "end": 3.72,
+     "p": 0.986
+    },
+    {
+     "w": "clean",
+     "start": 3.72,
+     "end": 4,
+     "p": 0.998
+    },
+    {
+     "w": "one.",
+     "start": 4,
+     "end": 4.52,
+     "p": 0.998
+    },
+    {
+     "w": "Forget",
+     "start": 5.02,
+     "end": 5.16,
+     "p": 0.976
+    },
+    {
+     "w": "it.",
+     "start": 5.16,
+     "end": 5.58,
+     "p": 0.995
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 12:15 PM MT",
+   "file": "audio/voice/source/H1.10.take1.third.wav"
+  },
+  "e0cd97ca7fde32c95f64a69104ae329ff7f2d2d4447b554639fe1c77044486a2:small.en": {
+   "text": "Kid, get me a towel. A clean one. Forget it.",
+   "words": [
+    {
+     "w": "Kid,",
+     "start": 0,
+     "end": 1.22,
+     "p": 0.385
+    },
+    {
+     "w": "get",
+     "start": 1.7,
+     "end": 2.02,
+     "p": 0.965
+    },
+    {
+     "w": "me",
+     "start": 2.02,
+     "end": 2.18,
+     "p": 0.998
+    },
+    {
+     "w": "a",
+     "start": 2.18,
+     "end": 2.32,
+     "p": 0.985
+    },
+    {
+     "w": "towel.",
+     "start": 2.32,
+     "end": 2.64,
+     "p": 0.999
+    },
+    {
+     "w": "A",
+     "start": 3.38,
+     "end": 3.56,
+     "p": 0.99
+    },
+    {
+     "w": "clean",
+     "start": 3.56,
+     "end": 3.82,
+     "p": 0.998
+    },
+    {
+     "w": "one.",
+     "start": 3.82,
+     "end": 4.28,
+     "p": 0.999
+    },
+    {
+     "w": "Forget",
+     "start": 4.82,
+     "end": 5.1,
+     "p": 0.978
+    },
+    {
+     "w": "it.",
+     "start": 5.1,
+     "end": 5.42,
+     "p": 0.996
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 12:16 PM MT",
+   "file": "out/work/sound/rest-cuts/H1.10.take1.third/H1.10.wav"
+  },
+  "8d799822e9e50ff6cf127d1ca904b57235acb92b4da00103be86ec3d33028cad:small.en": {
+   "text": "Hahahaha",
+   "words": [
+    {
+     "w": "Hahahaha",
+     "start": 0,
+     "end": 1.56,
+     "p": 0.374
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 12:16 PM MT",
+   "file": "audio/voice/source/D2.r02.take1.third.wav"
+  },
+  "06d5f35cbb01fd7e488f3155c7a88a245a6a4a4669e512790c271eeb9ef434d2:small.en": {
+   "text": "Hahahaha",
+   "words": [
+    {
+     "w": "Hahahaha",
+     "start": 0,
+     "end": 1.5,
+     "p": 0.37
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 12:16 PM MT",
+   "file": "out/work/sound/rest-cuts/D2.r02.take1.third/D2.r02.wav"
+  },
+  "6c8e647cb590cbab17c1634446c8092700ede2a54e856fb04c0098080199dfab:small.en": {
+   "text": "Hahaha",
+   "words": [
+    {
+     "w": "Hahaha",
+     "start": 0,
+     "end": 1.24,
+     "p": 0.45
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 12:16 PM MT",
+   "file": "audio/voice/source/F1.01.take1.wav"
+  },
+  "818990bf79cacebb00211002ae941410221f369b942b57d13308faf0e28ec3fb:small.en": {
+   "text": "Ha, ha, ha.",
+   "words": [
+    {
+     "w": "Ha,",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.078
+    },
+    {
+     "w": "ha,",
+     "start": 0.7,
+     "end": 0.9,
+     "p": 0.887
+    },
+    {
+     "w": "ha.",
+     "start": 0.9,
+     "end": 1.08,
+     "p": 0.967
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 12:16 PM MT",
+   "file": "out/work/sound/rest-cuts/F1.01.take1/F1.01.wav"
+  },
+  "c4591e31366d1b1ee1ee1b7ce19e7fb8b85804f02e41a51083d5631f5abc2907:small.en": {
+   "text": "Hahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahah Hahahahah Hahahahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah H",
+   "words": [
+    {
+     "w": "Hahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahah",
+     "start": 3.06,
+     "end": 4.46,
+     "p": 0.633
+    },
+    {
+     "w": "Hahahahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.451
+    },
+    {
+     "w": "Hahahahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.508
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.692
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.727
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.725
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.763
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.808
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.803
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.822
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.829
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.833
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.84
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.836
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.849
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.852
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.859
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.86
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.861
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.859
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.88
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.879
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.885
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.89
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.887
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.894
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.892
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.896
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.896
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.907
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.908
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.907
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.908
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.894
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.904
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.899
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.902
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.91
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.903
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.909
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.906
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.898
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.909
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.905
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.916
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.914
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.902
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.899
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.91
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.902
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.91
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.903
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.911
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.902
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.907
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.915
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.905
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.899
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.902
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.902
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.906
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.912
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.899
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.908
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.911
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.9
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.899
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.908
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.904
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.897
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.902
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.899
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.9
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.899
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.888
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.905
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.903
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.901
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.892
+    },
+    {
+     "w": "Hahah",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.879
+    },
+    {
+     "w": "H",
+     "start": 4.46,
+     "end": 4.46,
+     "p": 0.831
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 12:17 PM MT",
+   "file": "audio/voice/source/F1.02.take1.wav"
+  },
+  "1b3795486d62d82a9919941febd0bfbd7f483848809452df8ceac75888fab595:small.en": {
+   "text": "Ha ha ha ha ha ha ha ha ha!",
+   "words": [
+    {
+     "w": "Ha",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.042
+    },
+    {
+     "w": "ha",
+     "start": 0.48,
+     "end": 0.76,
+     "p": 0.696
+    },
+    {
+     "w": "ha",
+     "start": 0.76,
+     "end": 1.34,
+     "p": 0.931
+    },
+    {
+     "w": "ha",
+     "start": 1.34,
+     "end": 1.84,
+     "p": 0.75
+    },
+    {
+     "w": "ha",
+     "start": 1.84,
+     "end": 2.84,
+     "p": 0.662
+    },
+    {
+     "w": "ha",
+     "start": 2.84,
+     "end": 3.36,
+     "p": 0.667
+    },
+    {
+     "w": "ha",
+     "start": 3.36,
+     "end": 3.44,
+     "p": 0.585
+    },
+    {
+     "w": "ha",
+     "start": 3.44,
+     "end": 3.44,
+     "p": 0.526
+    },
+    {
+     "w": "ha!",
+     "start": 3.44,
+     "end": 3.44,
+     "p": 0.527
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 12:17 PM MT",
+   "file": "out/work/sound/rest-cuts/F1.02.take1/F1.02.wav"
+  },
+  "24419bdc031b55cf0a21b6f8231f3fad4c88cfb9e080d671a6b09656d461a1ba:small.en": {
+   "text": "Hehehehehehehehehe",
+   "words": [
+    {
+     "w": "Hehehehehehehehehe",
+     "start": 1.54,
+     "end": 2.94,
+     "p": 0.623
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 12:17 PM MT",
+   "file": "audio/voice/source/F1.05.take1.third.wav"
+  },
+  "15e4d50885efaebbdd5fa6ac68b86c12de7a1ea11b2360802ecc0d2b25fc8723:small.en": {
+   "text": "Hehehehehehehehehehe",
+   "words": [
+    {
+     "w": "Hehehehehehehehehehe",
+     "start": 0,
+     "end": 2.7,
+     "p": 0.627
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 12:17 PM MT",
+   "file": "out/work/sound/rest-cuts/F1.05.take1.third/F1.05.wav"
+  },
+  "a633b7a74aa1937af54e9c926478e795746f136228ad03109163e91899eb579e:small.en": {
+   "text": "Phew, phew.",
+   "words": [
+    {
+     "w": "Phew,",
+     "start": 0,
+     "end": 0.64,
+     "p": 0.268
+    },
+    {
+     "w": "phew.",
+     "start": 1.1,
+     "end": 1.86,
+     "p": 0.807
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 12:17 PM MT",
+   "file": "audio/voice/source/F1.17.take1.wav"
+  },
+  "b1e4bd9f33573818f070be4e6b77619f8fc4e62bf1e0df15af1d42fc4192db45:small.en": {
+   "text": "Phew. Phew.",
+   "words": [
+    {
+     "w": "Phew.",
+     "start": 0,
+     "end": 0.7,
+     "p": 0.294
+    },
+    {
+     "w": "Phew.",
+     "start": 1.36,
+     "end": 1.84,
+     "p": 0.893
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 12:17 PM MT",
+   "file": "out/work/sound/rest-cuts/F1.17.take1/F1.17.wav"
+  },
+  "524ef59462fc45d69e6753e495b11c10b4f4f46cb0f4e1988d96d0394a6c6ead:small.en": {
+   "text": "Hehehehehehe",
+   "words": [
+    {
+     "w": "Hehehehehehe",
+     "start": 0,
+     "end": 1.72,
+     "p": 0.52
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 12:18 PM MT",
+   "file": "audio/voice/source/D2.r02.take1.fourth.wav"
+  },
+  "96c9d62704dd6c9d8b72914d1a8713a69cf7042e4a171f073d71bfab725cb49a:small.en": {
+   "text": "Hahaha",
+   "words": [
+    {
+     "w": "Hahaha",
+     "start": 0,
+     "end": 1.1,
+     "p": 0.451
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 12:18 PM MT",
+   "file": "out/work/sound/rest-cuts/D2.r02.take1.fourth/D2.r02.wav"
+  },
+  "8220ec641926c0a796991b4a63c4bcdeb4572390f2deb8bc98ab3447ba1af94a:small.en": {
+   "text": "Heh heh heh heh.",
+   "words": [
+    {
+     "w": "Heh",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.297
+    },
+    {
+     "w": "heh",
+     "start": 0.44,
+     "end": 1.16,
+     "p": 0.727
+    },
+    {
+     "w": "heh",
+     "start": 1.16,
+     "end": 1.44,
+     "p": 0.773
+    },
+    {
+     "w": "heh.",
+     "start": 1.44,
+     "end": 1.64,
+     "p": 0.568
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 12:18 PM MT",
+   "file": "audio/voice/source/F1.01.take1.remake.wav"
+  },
+  "7823254c22c39888e5890c9e7f2f5c70c591b2caa7317e24adc4ffd24f4119d0:small.en": {
+   "text": "Heh, heh, heh.",
+   "words": [
+    {
+     "w": "Heh,",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.301
+    },
+    {
+     "w": "heh,",
+     "start": 0.62,
+     "end": 1.08,
+     "p": 0.946
+    },
+    {
+     "w": "heh.",
+     "start": 1.08,
+     "end": 1.36,
+     "p": 0.981
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 12:18 PM MT",
+   "file": "out/work/sound/rest-cuts/F1.01.take1.remake/F1.01.wav"
+  },
+  "83bc8f6f424ca252bd10cb7f8c3c01c6b14177f9b18229b5e62e85290da21a4e:small.en": {
+   "text": "Ha ha ha ha! Three or four beats!",
+   "words": [
+    {
+     "w": "Ha",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.115
+    },
+    {
+     "w": "ha",
+     "start": 0.42,
+     "end": 0.74,
+     "p": 0.707
+    },
+    {
+     "w": "ha",
+     "start": 0.74,
+     "end": 1.18,
+     "p": 0.896
+    },
+    {
+     "w": "ha!",
+     "start": 1.18,
+     "end": 1.44,
+     "p": 0.515
+    },
+    {
+     "w": "Three",
+     "start": 1.84,
+     "end": 2.36,
+     "p": 0.798
+    },
+    {
+     "w": "or",
+     "start": 2.36,
+     "end": 2.58,
+     "p": 0.979
+    },
+    {
+     "w": "four",
+     "start": 2.58,
+     "end": 2.86,
+     "p": 0.965
+    },
+    {
+     "w": "beats!",
+     "start": 2.86,
+     "end": 3.22,
+     "p": 0.99
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 12:18 PM MT",
+   "file": "audio/voice/source/F1.02.take1.remake.wav"
+  },
+  "8e2ffc328a8b0cecfbddf12cb6a5bd63081424f59660cee9e6e5791e70212de3:small.en": {
+   "text": "Ha ha ha ha ha! Three or four beats!",
+   "words": [
+    {
+     "w": "Ha",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.107
+    },
+    {
+     "w": "ha",
+     "start": 0.44,
+     "end": 0.76,
+     "p": 0.703
+    },
+    {
+     "w": "ha",
+     "start": 0.76,
+     "end": 1.2,
+     "p": 0.899
+    },
+    {
+     "w": "ha",
+     "start": 1.2,
+     "end": 1.44,
+     "p": 0.502
+    },
+    {
+     "w": "ha!",
+     "start": 1.44,
+     "end": 1.66,
+     "p": 0.32
+    },
+    {
+     "w": "Three",
+     "start": 1.86,
+     "end": 2.36,
+     "p": 0.754
+    },
+    {
+     "w": "or",
+     "start": 2.36,
+     "end": 2.56,
+     "p": 0.981
+    },
+    {
+     "w": "four",
+     "start": 2.56,
+     "end": 2.84,
+     "p": 0.961
+    },
+    {
+     "w": "beats!",
+     "start": 2.84,
+     "end": 3.22,
+     "p": 0.991
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 12:18 PM MT",
+   "file": "out/work/sound/rest-cuts/F1.02.take1.remake/F1.02.wav"
+  },
+  "8e2ffc328a8b0cecfbddf12cb6a5bd63081424f59660cee9e6e5791e70212de3:medium.en": {
+   "text": "Hahahahaha! Three or four beats!",
+   "words": [
+    {
+     "w": "Hahahahaha!",
+     "start": 1.14,
+     "end": 1.78,
+     "p": 0.508
+    },
+    {
+     "w": "Three",
+     "start": 2.1,
+     "end": 2.36,
+     "p": 0.692
+    },
+    {
+     "w": "or",
+     "start": 2.36,
+     "end": 2.58,
+     "p": 0.968
+    },
+    {
+     "w": "four",
+     "start": 2.58,
+     "end": 2.84,
+     "p": 0.972
+    },
+    {
+     "w": "beats!",
+     "start": 2.84,
+     "end": 3.3,
+     "p": 0.983
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 7, 2026, 12:18 PM MT",
+   "file": "out/work/sound/rest-cuts/F1.02.take1.remake/F1.02.wav"
+  },
+  "dbf34a898d280fcaa0fe21d18d51fd97ad7887272f522f40608ed6c6f116def8:small.en": {
+   "text": "Hehehehehehehehehe",
+   "words": [
+    {
+     "w": "Hehehehehehehehehe",
+     "start": 0,
+     "end": 2.78,
+     "p": 0.623
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 12:18 PM MT",
+   "file": "audio/voice/source/F1.05.take1.fourth.wav"
+  },
+  "39aacdeebc111cf84c45f76fa83976437f4c646ad67bf916fd756cbbcfc6c8f6:small.en": {
+   "text": "Heh heh heh heh heh heh.",
+   "words": [
+    {
+     "w": "Heh",
+     "start": 0,
+     "end": 0.6,
+     "p": 0.125
+    },
+    {
+     "w": "heh",
+     "start": 0.6,
+     "end": 1,
+     "p": 0.854
+    },
+    {
+     "w": "heh",
+     "start": 1,
+     "end": 2.04,
+     "p": 0.971
+    },
+    {
+     "w": "heh",
+     "start": 2.04,
+     "end": 2.26,
+     "p": 0.899
+    },
+    {
+     "w": "heh",
+     "start": 2.26,
+     "end": 2.36,
+     "p": 0.822
+    },
+    {
+     "w": "heh.",
+     "start": 2.36,
+     "end": 2.48,
+     "p": 0.756
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 12:18 PM MT",
+   "file": "out/work/sound/rest-cuts/F1.05.take1.fourth/F1.05.wav"
+  },
+  "0b9f336f0b8beeab60208362ce8cde66724d307d1c56f0062e38153bdda655ee:small.en": {
+   "text": "Whew.",
+   "words": [
+    {
+     "w": "Whew.",
+     "start": 0,
+     "end": 0.98,
+     "p": 0.504
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 12:19 PM MT",
+   "file": "audio/voice/source/F1.17.take1.remake.wav"
+  },
+  "9b25ab62439b0e3537cfca20608bca82347e41fac884c8a3b68ad4854438d105:small.en": {
+   "text": "Whew.",
+   "words": [
+    {
+     "w": "Whew.",
+     "start": 0,
+     "end": 0.96,
+     "p": 0.502
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 12:19 PM MT",
+   "file": "out/work/sound/rest-cuts/F1.17.take1.remake/F1.17.wav"
   }
  },
  "rows": {
@@ -111576,16 +112732,16 @@
   "H1.10": {
    "id": "H1.10",
    "piece": "rest9",
-   "take": "H1.10.take1.remake",
+   "take": "H1.10.take1.third",
    "kind": "line",
    "alone": true,
    "spoken": "Kid, get me a towel... a clean one... forget it.",
    "cut": {
-    "file": "audio/voice/source/H1.10.take1.remake.wav",
-    "start": 0.19,
-    "end": 5.82
+    "file": "audio/voice/source/H1.10.take1.third.wav",
+    "start": 0.17,
+    "end": 5.76
    },
-   "sha256": "8f559e944451753e",
+   "sha256": "e0cd97ca7fde32c9",
    "first": {
     "model": "small.en",
     "heard": "Kid, get me a towel. A clean one. Forget it.",
@@ -111627,7 +112783,7 @@
    "remake": false,
    "listenFirst": false,
    "by": "the first hearing",
-   "when": "Dec 7, 2026, 2:24 AM MT"
+   "when": "Dec 7, 2026, 12:16 PM MT"
   },
   "G3.08": {
    "id": "G3.08",
