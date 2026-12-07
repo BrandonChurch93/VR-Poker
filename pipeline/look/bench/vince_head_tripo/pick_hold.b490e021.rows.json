@@ -1,0 +1,168 @@
+{
+ "what": "Where the toothpick stands against the two rows of teeth at the laugh's peak (lead's B2685 (c), B1859 (5): both readers of the mouth's sheet note that in F2's laugh the toothpick is held between the teeth, and on the built head it lies at the mouth's corner outside the teeth or in front of the lip). Files only, both tiers: the head is laid in tripo.json's toothpick.faces.laughAtJaw050 and the stick is moved by the page's own rule (the node's rest place and the sum of weight times the file's extras.rideM; a move only, one direction kept). Read: the least distance from a point of the stick to a point of the upper row, to a point of the lower row and to a point of the skin; the stick's inner end (the end of its own long axis that stands farther in) against the upper row's lower edge and the lower row's upper edge within besideMm of it in x; and how far the two rows stand apart there. BOUND (proposed, the lead rules): the stick's surface stands at most bar.toTheUpperRowAtMostMm from the upper row, as F2's stick, whose inner end lies against the lower edge of his upper left teeth. Read beside it and bound nowhere: the same at rest. That a stick is IN a tooth is another row's (B1796 (7)).",
+ "commit": "b490e02116302e8992751b9085989a8517ee965d",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "ran": "python3 -B pipeline/heads/vince/tripo/pick_hold.py <folder with the pair> <out json> <commit> <changes>",
+ "pair": {
+  "pipeline/heads/vince/tripo/built/vince-head.film.glb": "2aab1793a13eee70be1631bbe1f94f128f146b73",
+  "pipeline/heads/vince/tripo/built/vince-head.rough.glb": "98cd3998a190ae04a31b8c51e77dd494336d7a06"
+ },
+ "bar": {
+  "toTheUpperRowAtMostMm": 1.0,
+  "proposedBy": "Vince's head builder; the lead rules"
+ },
+ "besideMm": 2.5,
+ "theLaugh": {
+  "startTick": null,
+  "blinkStandsInIt": false,
+  "note": "files only: the laugh's peak is tripo.json's toothpick.faces.laughAtJaw050 laid on the file; no clock runs, so no tick and no blink"
+ },
+ "rows": {
+  "film": {
+   "theLaughsPeak": {
+    "shapes": {
+     "jawOpen": 0.5,
+     "mouthSmileLeft": 1.0,
+     "mouthSmileRight": 1.0,
+     "mouthLowerDownLeft": 0.5,
+     "mouthLowerDownRight": 0.5,
+     "mouthUpperUpLeft": 0.16,
+     "mouthUpperUpRight": 0.16,
+     "cheekSquintLeft": 0.5,
+     "cheekSquintRight": 0.5,
+     "noseSneerLeft": 0.11,
+     "noseSneerRight": 0.11,
+     "eyeSquintLeft": 0.57,
+     "eyeSquintRight": 0.57
+    },
+    "theRideM": [
+     0.009033,
+     -0.018069,
+     -0.01857
+    ],
+    "theSticksInnerEndM": [
+     0.03043,
+     -0.12247,
+     0.03422
+    ],
+    "theSticksThickestMm": 6.0,
+    "leastFromAPointOfTheStickMm": {
+     "toTheUpperRow": 12.41,
+     "toTheLowerRow": 14.52,
+     "toTheSkin": 2.05
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 14.07,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 6.99,
+     "theRowsStandApartMm": 21.06,
+     "theInnerEndBehindTheUpperRowsFrontMm": 4.05,
+     "theInnerEndBehindTheLowerRowsFrontMm": -20.99
+    },
+    "barToTheUpperRowAtMostMm": 1.0,
+    "met": false
+   },
+   "rest_readNotBound": {
+    "shapes": {},
+    "theRideM": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "theSticksInnerEndM": [
+     0.0214,
+     -0.1044,
+     0.05279
+    ],
+    "theSticksThickestMm": 6.0,
+    "leastFromAPointOfTheStickMm": {
+     "toTheUpperRow": 4.66,
+     "toTheLowerRow": 8.96,
+     "toTheSkin": 0.61
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -6.54,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 4.86,
+     "theRowsStandApartMm": -1.68,
+     "theInnerEndBehindTheUpperRowsFrontMm": -5.73,
+     "theInnerEndBehindTheLowerRowsFrontMm": -10.26
+    }
+   }
+  },
+  "rough": {
+   "theLaughsPeak": {
+    "shapes": {
+     "jawOpen": 0.5,
+     "mouthSmileLeft": 1.0,
+     "mouthSmileRight": 1.0,
+     "mouthLowerDownLeft": 0.5,
+     "mouthLowerDownRight": 0.5,
+     "mouthUpperUpLeft": 0.16,
+     "mouthUpperUpRight": 0.16,
+     "cheekSquintLeft": 0.5,
+     "cheekSquintRight": 0.5,
+     "noseSneerLeft": 0.11,
+     "noseSneerRight": 0.11,
+     "eyeSquintLeft": 0.57,
+     "eyeSquintRight": 0.57
+    },
+    "theRideM": [
+     0.008358,
+     -0.019857,
+     -0.019568
+    ],
+    "theSticksInnerEndM": [
+     0.02937,
+     -0.1248,
+     0.03465
+    ],
+    "theSticksThickestMm": 6.0,
+    "leastFromAPointOfTheStickMm": {
+     "toTheUpperRow": 16.03,
+     "toTheLowerRow": 14.63,
+     "toTheSkin": 3.25
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": 17.63,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 6.84,
+     "theRowsStandApartMm": 24.47,
+     "theInnerEndBehindTheUpperRowsFrontMm": 3.79,
+     "theInnerEndBehindTheLowerRowsFrontMm": -22.27
+    },
+    "barToTheUpperRowAtMostMm": 1.0,
+    "met": false
+   },
+   "rest_readNotBound": {
+    "shapes": {},
+    "theRideM": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "theSticksInnerEndM": [
+     0.02102,
+     -0.10495,
+     0.05422
+    ],
+    "theSticksThickestMm": 6.0,
+    "leastFromAPointOfTheStickMm": {
+     "toTheUpperRow": 8.51,
+     "toTheLowerRow": 12.79,
+     "toTheSkin": 2.35
+    },
+    "atTheInnerEndsX": {
+     "theUpperRowsLowerEdgeOverTheInnerEndMm": -3.5,
+     "theInnerEndOverTheLowerRowsUpperEdgeMm": 2.98,
+     "theRowsStandApartMm": -0.52,
+     "theInnerEndBehindTheUpperRowsFrontMm": -11.73,
+     "theInnerEndBehindTheLowerRowsFrontMm": -16.44
+    }
+   }
+  }
+ },
+ "met": false,
+ "notMet": [
+  "film, the laugh's peak: the stick stands 12.41 mm from the upper row against 1.0",
+  "rough, the laugh's peak: the stick stands 16.03 mm from the upper row against 1.0"
+ ]
+}
