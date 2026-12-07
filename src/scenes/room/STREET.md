@@ -4,6 +4,60 @@ The room's events: when a car passes outside, when a horn sounds far off, from w
 
 Nobody in the build has heard any of this. Every number below is labelled MEASURED (read from a run named beside it), STATED (decided, with its reason) or UNKNOWN.
 
+## Dec 7, 2026: the street laid on the scratch, and every row that moves with it (the lead's B2342 (3))
+
+Written by the street's builder, Dec 7, 2026, 3:09 AM MT. Everything below this section is of Dec 3 and its numbers are of the tree of that day (join 32); where the two differ, this section is the newer reading. The street is on `agent/room-street-on-next21` at c4161835, which holds the scratch's fa74ecc1. "Before" is fa74ecc1 alone; "now" is c4161835. Each file was read alone (`npx vitest run --project <its project> <file>`), MEASURED unless a word says otherwise.
+
+What changed in the street since Dec 3: it no longer imports the talk. The talk's two calls (`sirenDue`, `sirensOf`) are handed to it (`streetDoor` in `street.ts`) by `makeSystems` in `src/core/systems.ts`. With the import the tree had one ring of 12 files (the sound reads the room's index, the room's index exports the street, the street imported the talk, the talk imports the sound) and 24 of the sound's 78 test files failed. `tests/room.street.joined.test.ts` holds both: a siren due is called in a whole night, and no room file imports the talk or the sound.
+
+The three nights with the street on and with the street's own switch off (`streetOff(world)`), read as `tests/men.rowswhole.test.ts` reads them (key `config.game.orderedRowsWhole` false, last tick, first 16 of the chained sha256 of `world.game` and `world.talk`):
+
+| Seed | Street off (the standing night) | Street on |
+| --- | --- | --- |
+| 2 | 67,059, e2a102439332e890, 13 hands | 67,079, fd4397abb6f27e6c, 13 hands |
+| 3 | 96,413, e29b0a4233f47c91, 18 hands | 96,453, e717324755d08cc6, 18 hands |
+| 1987 | 113,921, 17f7f3c7b2c59215, 23 hands | 113,921, bb9ca9c57a656d0f, 23 hands |
+
+With the switch off the three nights are the standing ones to the chain. The gate's count is empty and `engineUntil` is written on 0 ticks, on and off.
+
+### The rows that move
+
+| File, before and now | Row | It holds | It reads now | Owner, and where it stands |
+| --- | --- | --- | --- | --- |
+| `tests/livesound.played.test.ts`, 16 passed; 13 passed, 3 failed | "the rows it marks as played are the rows the code plays now" | PLAYED.md marks 19 rows | the code plays 22: `street.car_pass`, `street.horn_far`, `street.siren_pass` added | The sound's owner. Written by him in 9f336b9b (STATED by him: 16 passed there) |
+| the same | "B206, the plan: ... none has both" | 0 rows in both | 3: the three street rows, played at `street.ts` 221, 225, 212 and in `plan.json` | the same |
+| the same | "B234, the file: all 69 entries are RULED ..." | 69 entries | stops on the same 3 rows; 66 entries is the sound's owner's number (STATED) | the same |
+| `tests/livesound.listread.test.ts`, 5 passed; 4 passed, 1 failed | "seed 2: the list read ends in tick 71,388 with 1,941 sound rows; silent lengths in tick 67,059 with 1,869 ..." | 71,388 and 1,941; 67,059 and 1,869 | 71,348 and 2,557 (car 400, siren 218, horn 1); 67,079 and 2,431 (car 320, siren 240) | The sound's owner, in 9f336b9b, with one literal of `tests/sound.marknumbers.test.ts` (67059 to 67079, STATED by him) |
+| `tests/talk.siren.test.ts`, 13 passed; 11 passed, 2 failed | "a night in which no siren is due is the night as it stands" | 0 sirens in seed 2 | 2 | The talk's builder: 1a502d98 (its three calls pass the street off) and 29e18bc5 (the street-on nights pinned). STATED by him: 14 passed on c4161835 with them |
+| the same | "a siren due: two a night (minutes 7 and 14) > the nights are read" | last ticks 66,283 / 96,601 / 113,784 (seeds 2 / 3 / 1987) | 66,283 / 96,312 / 113,921, with 3 / 4 / 4 sirens | the same |
+| `tests/men.lookstand.test.ts`, 3 passed; 0 passed, 3 failed | "seed N: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives" | `PINNED` 28 / 35 / 37 (seeds 2 / 3 / 1987) | 29 / 49 / 33. The bar before the pin (`big <= bigOld`) fails in none | The men's builder. Open |
+| `tests/men.rowswhole.test.ts`, 3 passed; 2 passed, 1 failed | "with the key false the three nights are the standing ones, no step waits at the gate and nothing of it is written" | `STANDING`: the "street off" column above | the "street on" column above (the row stops on seed 2's last tick; the six numbers are read by the same loop in a file of my own, not kept) | The men's builder. Open: new standing readings, or `streetOff(world)` and the readings stay |
+| `tests/men.headturn.test.ts`, 3 passed; 2 passed, 1 failed | "Vince's and Donnie's built heads turn no further than 0.30 rad in one drawn step ..." | pins (width 0.005): seed 2 Vince 0.2431, seed 2 Donnie 0.2342, seed 1987 Donnie 0.2246 | 0.2356 at tick 25900; 0.2269 at tick 14476; 0.2431 at tick 38564. The bar holds: no turn over 0.30 rad | The faces' owner (B2265). Open |
+| `tests/shop.nomoney.test.ts`, 25 passed; 23 passed, 2 failed (read on cea01a8e and on cea01a8e with 9f336b9b merged) | "seed 122, the head still: the quarters pressed on 19831 leaves on 22329 ..." | after the first order, one: by guard, quarters, pressed 41431, left 48693, price 10 | two: by guard, darts, pressed 40831, left 45930, price 20; by short, ball, pressed 41131, left 45930, price 10 | The shop's builder. Open: whether the row's bar holds when both leave on one tick is his to say (B2371 (4)) |
+| the same | "seed 9 of the ten nights: the darts leaves on 16096 ... the peanuts leaves on 22428, 975 ticks after the last G1.02 began (21453) ..." | the peanuts' last G1.02 on 21453 | 21458 (970 ticks before); both leaving ticks as held; no line of G1.m02 begun, none coming | The shop's builder. Open |
+
+### Two files that hold no number: the engine's night against the night on paper
+
+`tests/engine.test.ts` (23 passed before; 22 passed, 1 failed now: "plays the night on paper, happening for happening, with the real talk joined") and `tests/engine.keysnight.test.ts` (3 passed before; 1 passed, 2 failed now: "seed 5 to tick 51400 ..." and "seed 3 to tick 93300 ...") compare the engine's night with `runNight` of `src/game/night.ts`, which has no room and so no street. There is no number in them to write anew. MEASURED with a file of my own, not kept:
+
+| Night | Street on | Street off |
+| --- | --- | --- |
+| seed 5 to tick 51,400 | 756 happenings; first differ at index 446: the engine says D1.164 at tick 32,020 (D1.m15, set off by talk.siren), the paper E4.04 at 31,919 | 755 happenings, the same as the paper |
+| seed 3 to tick 93,300 | 1,342; first differ at index 319: D1.164 at 22,361 against E4.04 at 22,333 | 1,339, the same |
+| seed 2 to the end | 998 against the paper's 996, last tick 67,079; first differ at index 458: D1.164 at 31,750 against E4.04 at 31,658 | 996, the same, last tick 67,059 |
+| seed 3 to the end | 1,387 against 1,383, last tick 96,453; first differ at index 319 | 1,383, the same, last tick 96,413 |
+
+So each of the three rows passes as written if its night calls `streetOff(engine.world)` before the first tick, and fails while the paper has no siren. The two roads are the lead's of Dec 2 (6:35 PM MT) as d6013785 on `origin/agent/core-street` took them, not laid here: the night on paper gets the room's sirens (`paperNight`, due from the start of the hands of `sirenHands`), or the test switches the street off. Which one is the lead's word; the joiner writes it.
+
+### Read and not moved by the street
+
+- The room's 19 files: 112 passed, 2 failed, both in `tests/room.views.test.ts`; the same 2 fail on fa74ecc1.
+- The talk's other 20 files: 204 passed, 0 failed.
+- Of the sound's 78 files, 24 failed with the ring; 22 of them pass again with the counts of fa74ecc1. The other 54 passed with the ring and were not read again after it was opened.
+- The 29 night files: 26 pass (193 rows); the three that fail are in the table. `tests/men.cuts.test.ts`, which Dec 3's table below names, passes today (5 passed).
+- Of the engine's 15 files, 13 pass; read with them and passing: `tests/capture.focus`, `tests/copy.seated`.
+- NOT READ by me: the other units' unit files (the back reader reads the whole unit group on cea01a8e with 9f336b9b merged), and the browser files that import the room other than `tests/engine.headset` and `tests/engine.headsetgrade` (both pass).
+
 ## The files
 
 | File | What it holds |
