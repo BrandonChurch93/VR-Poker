@@ -40,10 +40,17 @@ const LONG = 600_000;
 // untrue. On seed 3 Donnie's story D2.m02 no longer goes on with D2.34 at tick 73,441 while Donnie is bluffing; it
 // goes on at 74,635, and the night runs 25 ticks longer. No line is added or lost. Seeds 2 and 1987 do not move.
 // The same reading as tests/talk.siren.test.ts. MEASURED on the merge of agent/talk with the join's tip ac1509673.
+// WRITTEN ANEW WITH THE STREET IN THE ROOM (the lead's B2342 (3) and B2427 (2), Dec 7, 2026; the men's builder's
+// yes, 4:07 AM MT). The room's street (src/scenes/room/street.ts) tells the talk a siren is due and D1.m15 is
+// played, so the standing night is another night: seed 2 e2a102439332e890, last tick 67,059 became
+// fd4397abb6f27e6c, 67,079; seed 3 e29b0a4233f47c91, 96,413 became e717324755d08cc6, 96,453; seed 1987
+// 17f7f3c7b2c59215 became bb9ca9c57a656d0f, last tick 113,921 as before. With the street's own switch off
+// (`streetOff(world)`, tests only) the three nights read the old three to the chain (MEASURED by the street's
+// builder on c4161835). The same three are pinned by the talk's builder in tests/talk.siren.test.ts (29e18bc5).
 const STANDING: Record<number, { chain: string; lastTick: number }> = {
-  2: { chain: "e2a102439332e890", lastTick: 67059 },
-  1987: { chain: "17f7f3c7b2c59215", lastTick: 113921 },
-  3: { chain: "e29b0a4233f47c91", lastTick: 96413 },
+  2: { chain: "fd4397abb6f27e6c", lastTick: 67079 },
+  1987: { chain: "bb9ca9c57a656d0f", lastTick: 113921 },
+  3: { chain: "e717324755d08cc6", lastTick: 96453 },
 };
 const ON = { ...config, game: { ...config.game, orderedRowsWhole: true } } as typeof config;
 // The key false is named too, so that the nights of "today" stay today's when the join turns the key in the config.

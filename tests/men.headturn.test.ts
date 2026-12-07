@@ -156,9 +156,19 @@ const PIN_WIDTH_RAD = 0.005;
 // pins' width there (Vince 0.2431 / 0.2331; Donnie 0.2342 / 0.2246 / 0.2288).
 const EXPECTED_FAILURE = { man: "Vince", seed: 3, rad: 0.2798, tick: 81228 } as const;
 let expectedFailureRead: { rad: number; tick: number } | null = null;
+// THREE PINS WRITTEN ANEW WITH THE STREET IN THE ROOM (the lead's B2342 (3) and B2427 (2), Dec 7, 2026; the faces'
+// owner's yes, 3:15 AM MT). The room's street (src/scenes/room/street.ts) tells the talk a siren is due, the talk
+// plays D1.m15 and the men's night is another night from there. MEASURED by the street's builder on the merge of
+// the scratch's b8784816 into agent/room-street-on-next21 (3568e3d3), this file alone, 4:32 to 4:35 AM MT, silent
+// lengths (the test reads no list), old pin -> read: seed 2 Vince 0.2431 (tick 65,728, idle) -> 0.2356 (tick
+// 25,900, idle, a cut); seed 2 Donnie 0.2342 (tick 44,752, lean back) -> 0.2269 (tick 14,476, idle); seed 1987
+// Donnie 0.2246 (tick 19,756, idle, line D1.99) -> 0.2431 (tick 38,564, fix his hair, line D1.164, the siren's
+// line). The bar of 0.30 rad holds on all of them. The other three pins stay: seed 1987 Vince reads 0.2331 and
+// seed 3 Donnie 0.2271, inside their pins' width; seed 3 Vince reads 0.2204 at tick 91,608 and stays the marked
+// reading below, not a pin. STATED by the faces' owner: a last pin is due once his 60902dfd and the street are joined.
 const TODAY: Record<"Vince" | "Donnie", Record<number, number>> = {
-  Vince: { 2: 0.2431, 1987: 0.2341, 3: 0.24 },
-  Donnie: { 2: 0.2342, 1987: 0.2246, 3: 0.2321 },
+  Vince: { 2: 0.2356, 1987: 0.2341, 3: 0.24 },
+  Donnie: { 2: 0.2269, 1987: 0.2431, 3: 0.2321 },
 };
 
 const k = config.clock.tickHz / config.clock.puppetStepHz;

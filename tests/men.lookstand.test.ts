@@ -160,7 +160,14 @@ const nightOf = (seed: number): Read => {
 // where 96,388 stood; silent lengths). Mover: the talk's 26f44378 (the join's merge a7c24d7b), which moves seed 3's
 // played night: MEASURED by the joiner by halving on next20, where his own pin went 32 -> 35 by the same commit.
 // Seeds 2 and 1987 read their pins 28 and 37 there (last ticks 67,059 and 113,921).
-const PINNED: Record<number, number> = { 2: 28, 3: 35, 1987: 37 };
+// PINNED ANEW WITH THE STREET IN THE ROOM (the lead's B2342 (3) and B2427 (2), Dec 7, 2026; the men's builder's yes,
+// 4:07 AM MT): 29 / 49 / 33 on seeds 2 / 3 / 1987 where 28 / 35 / 37 stood. The room's street tells the talk a
+// siren is due, D1.m15 is played and the men's night is another night from there (last ticks 67,079 / 96,453 /
+// 113,921 where 67,059 / 96,413 / 113,921 stood). The bar before the pin (no more than the old rule gives) holds
+// on all three: by the old rule 29 / 49 / 33 too (STATED by the men's builder, read by him on his cb91bd57 with
+// the scratch's b8784816 and the street's 8264f2ad). His caution: the count moves with anything that moves the
+// men's night, and the faces' 60902dfd is not in that tree; the three are read again on the join that holds it.
+const PINNED: Record<number, number> = { 2: 29, 3: 49, 1987: 33 };
 
 describe("the men: a new look and the stand-in's own from-point (lookFromStand)", () => {
   for (const seed of [2, 3, 1987]) {

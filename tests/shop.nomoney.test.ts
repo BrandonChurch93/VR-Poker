@@ -287,7 +287,7 @@ const NIGHTS: { set: NightSet; seed: number; left: { item: ShopItemId; pressed: 
   { set: "further, round", seed: 22, left: [{ item: "flare", pressed: 2431, left: 4153, dollars: 0, price: 20, g102: 2796 }, { item: "hairspray", pressed: 7531, left: 10707, dollars: 10, price: 20, g102: 2796 }] },
   { set: "ten", seed: 6, left: [{ item: "firecrackers", pressed: 2131, left: 2722, dollars: 10, price: 20, g102: 2484 }] },
   { set: "ten", seed: 7, left: [{ item: "bottle_rocket", pressed: 2131, left: 4888, dollars: 0, price: 30, g102: 2442 }] },
-  { set: "ten", seed: 9, left: [{ item: "darts", pressed: 15331, left: 16096, dollars: 10, price: 20, g102: 12042 }, { item: "peanuts", pressed: 20431, left: 22428, dollars: 0, price: 10, g102: 21453 }] },
+  { set: "ten", seed: 9, left: [{ item: "darts", pressed: 15331, left: 16096, dollars: 10, price: 20, g102: 12042 }, { item: "peanuts", pressed: 20431, left: 22428, dollars: 0, price: 10, g102: 21458 }] },
 ];
 
 /** A night of the list is played once for the file: the plate's row and the ear's row read the same play. */
