@@ -1,0 +1,38 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/strand_flow_bend_trial.py",
+ "head": "tl10.glb",
+ "headSha256": "aa9db38252d0021cc6a637fbb297372ca612e806bcc1d95ad99f388247b8e6f5",
+ "headBytes": 4304388,
+ "points": 6664,
+ "hairPoints": 1586,
+ "hairPlaces": 1387,
+ "allHairRows": 2728,
+ "cDiffersBetweenPointsOfOnePlace_most_m": 0.0,
+ "rateOfC_atThePlaces_p5_middle_p95": [
+  0.212,
+  0.61,
+  1.12
+ ],
+ "angleBetweenARowsOwnSlopeAndItsCornersRow_deg": {
+  "mean": 30.54,
+  "middle_p95": [
+   22.806,
+   84.354
+  ],
+  "cornersOver20Deg_share": 0.5578
+ },
+ "aPointsForecastMissesItsNeighboursC_mm": {
+  "mean": 1.538,
+  "middle_p95_most": [
+   1.079,
+   4.56,
+   29.916
+  ]
+ },
+ "rowBytes_asWritten_float32x3OnAllPoints": 79968,
+ "rowBytes_reckoned_twoFloat32OnTheHairPointsAlone_withUint16Index": 15860,
+ "out": "tl13.glb",
+ "outSha256": "37dcd47ebffa1afa12a5e86ac5c81e99d14b9dc6ccbd5d459bbe0b76a72b8acc",
+ "outBytes": 4384632,
+ "bytesMore": 80244
+}
