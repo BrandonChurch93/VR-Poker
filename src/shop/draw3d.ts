@@ -284,6 +284,16 @@ export const raycastHouseCard = (
 export const GRID_PRICE_FONT_RATIO = 0.0315;
 
 /**
+ * The two figures of a sale tile (the struck old price and the pen's new one beside it), as a multiple of the
+ * size of a price that stands alone in the grid (the lead's B2147, 5, Dec 6, 2026). Two readers of the card as it
+ * lies on the table, seen from the seat at 25 px a degree, did not read the first figure of the beer's tile nor
+ * see a strike: the digits stood 4 to 5 px high there with strokes of 1 px. It is the most the narrowest sale
+ * tile (the tab of seven, four to a row) holds at its own width. A price that stands alone keeps
+ * GRID_PRICE_FONT_RATIO (B1871).
+ */
+export const GRID_SALE_FIGURES = 1.4;
+
+/**
  * The type of the card's small print, as a part of the canvas' width: the tabs' size. The first fresh reading of
  * the card in the hand (fr1, Dec 6 2026) read the tabs right at the stills' own size and guessed at every print
  * smaller than they are, and the lead's bar from it (B1820, 3) is a capital 12 px high and strokes of 3 px at
@@ -305,6 +315,9 @@ export const TILE_PRINT = {
   pictureTop: 0.009,
   /** The picture's box ends this far over the price's middle, of W (the dollar sign's upper half and a gap). */
   pictureOverPrice: 0.018,
+  /** On a sale tile, whose figures are GRID_SALE_FIGURES of a plain price's: the same two, for the larger type. */
+  salePriceUp: 0.039,
+  salePictureOverPrice: 0.0265,
   /** The badge's height, of W; its inset from the tile's side, of W; the gap between two badges, of W. */
   badgeH: 0.0275,
   badgeInsetX: 0.008,
@@ -322,9 +335,11 @@ export const tilePicture = (
   rect: { x: number; y: number; w: number; h: number },
   canvasW: number,
   canvasH: number,
+  sale = false,
 ): { cx: number; cy: number; size: number } => {
   const top = rect.y + canvasH * TILE_PRINT.pictureTop;
-  const bottom = rect.y + rect.h - canvasH * TILE_PRINT.priceUp - canvasW * TILE_PRINT.pictureOverPrice;
+  // On a sale tile the larger figures stand higher and the picture ends higher over them.
+  const bottom = rect.y + rect.h - canvasH * (sale ? TILE_PRINT.salePriceUp : TILE_PRINT.priceUp) - canvasW * (sale ? TILE_PRINT.salePictureOverPrice : TILE_PRINT.pictureOverPrice);
   const size = Math.min(Math.max(1, bottom - top) / (PICTURE_REACH.over + PICTURE_REACH.under), rect.w * 0.9);
   return { cx: rect.x + rect.w / 2, cy: top + size * PICTURE_REACH.over, size };
 };
@@ -385,6 +400,17 @@ const DIGIT_REACH = { head: 0.385, foot: 0.25 } as const;
  * part of the struck type's size (a digit's stroke is 0.135 of it in the type the proof machine draws).
  */
 export const STRIKE = { width: 0.067 } as const;
+
+/**
+ * The pen's strike on a sale tile of the grid (the lead's B2190, 1, Dec 6, 2026, which lifts B1845, 4 for the sale
+ * tiles alone): in the pen's colour, `width` of the struck type's size thick, drawn beneath the figure's ink, its
+ * ends standing `past` of the type's size beyond the figure on both sides. It is one straight line that rises from
+ * left to right: `from` and `to` are its height at the figure's left and right edges, as parts of the digits'
+ * height over their foot. It runs nearly level under the digits' middle, where the 8's waist and the 3's bar are
+ * ink: run from the digits' foot to their head, a line this thick lies across the 8's upper opening (the rows are
+ * tests/shop.print's). The struck price of the opened tile keeps STRIKE.
+ */
+export const SALE_STRIKE = { width: 0.13, past: 0.18, from: 0.41, to: 0.55 } as const;
 
 /**
  * Ergonomic open-on-felt pose for the house card when the buy menu is open and not held in hand.
@@ -494,6 +520,9 @@ export const computeHeldCardPose = (
 };
 
 // Repriced items get Sal's hand-corrected blue pen price next to the struck typewriter price (kit/13-SHOP.md §3).
+/** Whether Sal has put a thing's price up: its tile is a sale tile, with the struck old price and the pen's new one. */
+export const isRepriced = (itemId: string): boolean => Object.prototype.hasOwnProperty.call(OLD_PRICE, itemId);
+
 const OLD_PRICE: Partial<Record<ShopItemId, number>> = {
   whiskey_bottle: 15,
   beer: 8,
@@ -1172,6 +1201,7 @@ const drawPrice = (
   align: CanvasTextAlign = "right",
   maxWidth?: number,
   struckOfPrice = 0.88,
+  saleTile = false,
 ): void => {
   const oldP =
     typeof itemId === "string" && Object.prototype.hasOwnProperty.call(OLD_PRICE, itemId)
@@ -1208,6 +1238,24 @@ const drawPrice = (
     const newX = align === "right" ? x : x + oldW + gap;
 
     ctx.textAlign = align === "right" ? "right" : "left";
+    const oldLeft = align === "right" ? oldX - oldW : oldX;
+    const digits = ctx.measureText(oldText.slice(1));
+    const over = (digits as Partial<TextMetrics>).actualBoundingBoxAscent;
+    const under = (digits as Partial<TextMetrics>).actualBoundingBoxDescent;
+    const head = y - (typeof over === "number" && Number.isFinite(over) && over > 0 ? over : struckPx * DIGIT_REACH.head);
+    const foot = y + (typeof under === "number" && Number.isFinite(under) && under > 0 ? under : struckPx * DIGIT_REACH.foot);
+    if (saleTile) {
+      // The pen's strike on a sale tile (B2190, 1): beneath the figure's ink, its ends past the figure.
+      const yAt = (part: number): number => foot + (head - foot) * part;
+      const rise = (yAt(SALE_STRIKE.to) - yAt(SALE_STRIKE.from)) / oldW;
+      const past = struckPx * SALE_STRIKE.past;
+      ctx.strokeStyle = PALETTE.penBlue;
+      ctx.lineWidth = struckPx * SALE_STRIKE.width;
+      ctx.beginPath();
+      ctx.moveTo(oldLeft - past, yAt(SALE_STRIKE.from) - rise * past);
+      ctx.lineTo(oldLeft + oldW + past, yAt(SALE_STRIKE.to) + rise * past);
+      ctx.stroke();
+    }
     ctx.fillStyle = PALETTE.ink;
     ctx.strokeStyle = PALETTE.ink;
     ctx.lineWidth = Math.max(0.7, struckPx * (0.025 + TYPEWRITER_WEIGHT));
@@ -1215,19 +1263,15 @@ const drawPrice = (
     ctx.strokeText(oldText, oldX, y);
     ctx.fillText(oldText, oldX, y);
 
-    // The pen's strike: one thin line across the whole old figure, from its lower left to its upper right.
-    const oldLeft = align === "right" ? oldX - oldW : oldX;
-    const digits = ctx.measureText(oldText.slice(1));
-    const over = (digits as Partial<TextMetrics>).actualBoundingBoxAscent;
-    const under = (digits as Partial<TextMetrics>).actualBoundingBoxDescent;
-    const head = y - (typeof over === "number" && Number.isFinite(over) && over > 0 ? over : struckPx * DIGIT_REACH.head);
-    const foot = y + (typeof under === "number" && Number.isFinite(under) && under > 0 ? under : struckPx * DIGIT_REACH.foot);
-    ctx.strokeStyle = PALETTE.penBlue;
-    ctx.lineWidth = struckPx * STRIKE.width;
-    ctx.beginPath();
-    ctx.moveTo(oldLeft, foot);
-    ctx.lineTo(oldLeft + oldW, head);
-    ctx.stroke();
+    if (!saleTile) {
+      // The pen's strike: one thin line across the whole old figure, from its lower left to its upper right.
+      ctx.strokeStyle = PALETTE.penBlue;
+      ctx.lineWidth = struckPx * STRIKE.width;
+      ctx.beginPath();
+      ctx.moveTo(oldLeft, foot);
+      ctx.lineTo(oldLeft + oldW, head);
+      ctx.stroke();
+    }
 
     ctx.font = `bold italic ${Math.round(effFontPx * 1.04)}px ${PEN}`;
 
@@ -1652,7 +1696,8 @@ export const renderHouseCardCanvas = (
       ctx.stroke();
     }
 
-    const picture = tilePicture(rect, w, h);
+    const sale = isRepriced(tile.id);
+    const picture = tilePicture(rect, w, h, sale);
     ctx.save();
     if (!affordable) ctx.globalAlpha = 0.45;
     drawItemIcon(ctx, tile.id, picture.cx, picture.cy, picture.size);
@@ -1703,7 +1748,7 @@ export const renderHouseCardCanvas = (
       );
     }
 
-    const priceY = y + cellH - h * TILE_PRINT.priceUp;
+    const priceY = y + cellH - h * (sale ? TILE_PRINT.salePriceUp : TILE_PRINT.priceUp);
 
     const priceInsetX = w * 0.015;
     drawPrice(
@@ -1712,10 +1757,11 @@ export const renderHouseCardCanvas = (
       tile.price,
       x + cellW - priceInsetX,
       priceY,
-      Math.round(w * GRID_PRICE_FONT_RATIO),
+      Math.round(w * GRID_PRICE_FONT_RATIO * (sale ? GRID_SALE_FIGURES : 1)),
       "right",
       Math.max(1, cellW - priceInsetX * 2),
       1,
+      sale,
     );
   }
 };
