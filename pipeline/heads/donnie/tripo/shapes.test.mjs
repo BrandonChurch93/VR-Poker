@@ -760,3 +760,33 @@ describe("Donnie's left mouth corner at the widest speech shape, 26.3 degrees fr
     expect(b.px).toBe(0);
   });
 });
+
+/**
+ * B1919 (2) (a): both blind readers of the seat's own sheet read both eyes as turned to the picture's right, past the viewer, while the
+ * look is held on the player. The lead: with no aim laid, do the two eyeballs' forwards lie within 1 degree of the head's forward; if
+ * not it is the file's. eye_aim.py writes eye_aim_on_the_page.json: on the file, each ball's forward (its middle through the middle of
+ * the pupil's points) against the head's +z; on the page (ring_still.mjs, the look held on the player's eyes at the seat, 26.3 handed to
+ * the camera), each ball's forward in the room against the line from the ball to the place the look is held on. The file's bar is the
+ * lead's (1 degree). The page's bar (1 degree) is this builder's, proposed, until the lead rules. Both readings must be of this very head
+ * file. The rows do not say how the eyes look.
+ */
+describe("Donnie's eyes' forwards, on the file and at the look held on the player (B1919 (2) (a))", () => {
+  const file = JSON.parse(readFileSync(`${DIR}/eye_aim_on_the_page.json`, "utf8"));
+  for (const tier of ["film", "rough"]) {
+    const own = () => createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+    it(`${tier}: with no aim laid each eyeball's forward lies within 1 degree of the head's forward`, () => {
+      const r = file.tiers[tier], f = r.onTheFile;
+      console.log(`donnie tripo head, ${tier}, no aim laid: eyeball_L's forward ${f.eyeball_L.toHisLeftDeg} deg to his left and ${f.eyeball_L.downDeg} down (${f.eyeball_L.angleToTheHeadsForwardDeg} from the head's forward), eyeball_R's ${f.eyeball_R.toHisLeftDeg} and ${f.eyeball_R.downDeg} (${f.eyeball_R.angleToTheHeadsForwardDeg}); the two stand ${f.theTwoForwardsApartDeg} deg apart (bar 1 from the head's forward)`);
+      expect(r.head.sha256).toBe(own());
+      for (const n of ["eyeball_L", "eyeball_R"]) expect(f[n].angleToTheHeadsForwardDeg, n).toBeLessThanOrEqual(1);
+    });
+    it(`${tier}: at the look held on the player each eye's forward lies within 1 degree of its line to the seat, read on this head file`, () => {
+      const r = file.tiers[tier], p = r.onThePage;
+      for (const n of ["eyeball_L", "eyeball_R"]) { const e = p.eyes[n]; console.log(`donnie tripo head, ${tier}, look held on the player, ${n}: ${e.angleToTheLineToTheSeatDeg} deg between its forward and its line to the seat (${e.forwardStandsToHisLeftOfTheLineDeg} to his left of the line, ${e.forwardStandsBelowTheLineDeg} below it); the page had turned it ${e.theTurnThePageHadSetDeg.toHisLeft} to his left, the line stands ${e.inTheHeadsFrame.lineToTheSeatToHisLeftDeg} to his left of the head's forward; the forward's line passes the look's place by ${e.theForwardsLinePassesTheLooksPlaceByMm} mm at ${e.seatM} m (bar 1 deg)`); }
+      expect(r.head.sha256).toBe(own());
+      expect(p.checkout.filesThatDifferFromTheCommit).toBe(0);
+      expect(p.camera.fovDeg).toBe(26.3);
+      for (const n of ["eyeball_L", "eyeball_R"]) expect(p.eyes[n].angleToTheLineToTheSeatDeg, n).toBeLessThanOrEqual(1);
+    });
+  }
+});

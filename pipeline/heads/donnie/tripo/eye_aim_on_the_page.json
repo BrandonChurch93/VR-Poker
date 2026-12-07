@@ -1,0 +1,308 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/eye_aim.py",
+ "what": "B1919 (2) (a): each eyeball's forward (the ball's middle through the middle of the pupil's points) on the file with no aim laid, against the head's forward (+z); and on the page at the look held on the player (ring_still.mjs with the seat's flags, 26.3 handed to the page's camera), against the line from the ball's middle to the place the look is held on",
+ "tiers": {
+  "rough": {
+   "tool": "pipeline/heads/donnie/tripo/eye_aim.py",
+   "head": {
+    "file": "donnie-head.rough.glb",
+    "sha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07"
+   },
+   "barDeg": 1.0,
+   "onTheFile": {
+    "eyeball_L": {
+     "points": 110,
+     "pupilPoints": 13,
+     "ballsMiddleInTheHeadsFrameMm": [
+      42.79,
+      1.57,
+      -19.08
+     ],
+     "forwardInTheHeadsFrame": [
+      0.10617,
+      -0.00403,
+      0.99434
+     ],
+     "toHisLeftDeg": 6.09,
+     "downDeg": 0.23,
+     "angleToTheHeadsForwardDeg": 6.1
+    },
+    "eyeball_R": {
+     "points": 110,
+     "pupilPoints": 13,
+     "ballsMiddleInTheHeadsFrameMm": [
+      -44.09,
+      0.09,
+      -19.32
+     ],
+     "forwardInTheHeadsFrame": [
+      -0.07405,
+      0.02299,
+      0.99699
+     ],
+     "toHisLeftDeg": -4.25,
+     "downDeg": -1.32,
+     "angleToTheHeadsForwardDeg": 4.45
+    },
+    "theTwoForwardsApartDeg": 10.46,
+    "theirMiddleToHisLeftDeg": 0.92
+   },
+   "onThePage": {
+    "record": "held26.rough.png.record.json",
+    "stillSha256": "3366f46e409efd2233f8ab0bb95217f1590757a808463eaf6c91dcb384618c5b",
+    "checkout": {
+     "commit": "45daec19e43c1248c89d875ece80d181dc0604e3",
+     "parents": [
+      "b09bcdfe52a3adfe6f39c46996284419596c6aed",
+      "dfc68299f851bf0706bd05c4118effb29e336bf3"
+     ],
+     "filesThatDifferFromTheCommit": 0
+    },
+    "tier": "rough",
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "lookHeldOnM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "eyes": {
+     "eyeball_L": {
+      "ballsMiddleInTheRoomM": [
+       0.82731,
+       1.29314,
+       0.0692
+      ],
+      "hangsOn": "donnie_head",
+      "forwardInTheRoom": [
+       -0.63504,
+       -0.05149,
+       0.77076
+      ],
+      "lineToTheSeatInTheRoom": [
+       -0.70599,
+       -0.03681,
+       0.70726
+      ],
+      "angleToTheLineToTheSeatDeg": 5.52,
+      "forwardStandsToHisLeftOfTheLineDeg": 5.46,
+      "forwardStandsBelowTheLineDeg": 0.84,
+      "inTheHeadsFrame": {
+       "forwardToHisLeftDeg": 19.85,
+       "forwardDownDeg": 3.18,
+       "lineToTheSeatToHisLeftDeg": 14.39,
+       "lineToTheSeatDownDeg": 2.34
+      },
+      "theTurnThePageHadSetDeg": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 13.75
+      },
+      "theFilesOwnForwardAtNoTurn": 6.09,
+      "theHeadsForwardToTheLineToTheSeatDeg": 14.57,
+      "theForwardsLinePassesTheLooksPlaceByMm": 112.8,
+      "seatM": 1.172
+     },
+     "eyeball_R": {
+      "ballsMiddleInTheRoomM": [
+       0.78319,
+       1.29166,
+       -0.00565
+      ],
+      "hangsOn": "donnie_head",
+      "forwardInTheRoom": [
+       -0.71445,
+       -0.02452,
+       0.69926
+      ],
+      "lineToTheSeatInTheRoom": [
+       -0.65455,
+       -0.03481,
+       0.75522
+      ],
+      "angleToTheLineToTheSeatDeg": 4.73,
+      "forwardStandsToHisLeftOfTheLineDeg": -4.7,
+      "forwardStandsBelowTheLineDeg": -0.58,
+      "inTheHeadsFrame": {
+       "forwardToHisLeftDeg": 13.72,
+       "forwardDownDeg": 1.64,
+       "lineToTheSeatToHisLeftDeg": 18.42,
+       "lineToTheSeatDownDeg": 2.22
+      },
+      "theTurnThePageHadSetDeg": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 17.97
+      },
+      "theFilesOwnForwardAtNoTurn": -4.25,
+      "theHeadsForwardToTheLineToTheSeatDeg": 18.55,
+      "theForwardsLinePassesTheLooksPlaceByMm": 98.8,
+      "seatM": 1.197
+     }
+    }
+   }
+  },
+  "film": {
+   "tool": "pipeline/heads/donnie/tripo/eye_aim.py",
+   "head": {
+    "file": "donnie-head.film.glb",
+    "sha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96"
+   },
+   "barDeg": 1.0,
+   "onTheFile": {
+    "eyeball_L": {
+     "points": 434,
+     "pupilPoints": 49,
+     "ballsMiddleInTheHeadsFrameMm": [
+      42.79,
+      1.57,
+      -19.08
+     ],
+     "forwardInTheHeadsFrame": [
+      0.10572,
+      -0.00401,
+      0.99439
+     ],
+     "toHisLeftDeg": 6.07,
+     "downDeg": 0.23,
+     "angleToTheHeadsForwardDeg": 6.07
+    },
+    "eyeball_R": {
+     "points": 434,
+     "pupilPoints": 49,
+     "ballsMiddleInTheHeadsFrameMm": [
+      -44.09,
+      0.09,
+      -19.32
+     ],
+     "forwardInTheHeadsFrame": [
+      -0.07374,
+      0.02289,
+      0.99701
+     ],
+     "toHisLeftDeg": -4.23,
+     "downDeg": -1.31,
+     "angleToTheHeadsForwardDeg": 4.43
+    },
+    "theTwoForwardsApartDeg": 10.41,
+    "theirMiddleToHisLeftDeg": 0.92
+   },
+   "onThePage": {
+    "record": "held26.film.png.record.json",
+    "stillSha256": "68c59e9309aac46de421c7e38b00a4d81bf91ebac73a7dcc95a5195504d0c490",
+    "checkout": {
+     "commit": "45daec19e43c1248c89d875ece80d181dc0604e3",
+     "parents": [
+      "b09bcdfe52a3adfe6f39c46996284419596c6aed",
+      "dfc68299f851bf0706bd05c4118effb29e336bf3"
+     ],
+     "filesThatDifferFromTheCommit": 0
+    },
+    "tier": "film",
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "lookHeldOnM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "eyes": {
+     "eyeball_L": {
+      "ballsMiddleInTheRoomM": [
+       0.82731,
+       1.29314,
+       0.0692
+      ],
+      "hangsOn": "donnie_head",
+      "forwardInTheRoom": [
+       -0.63539,
+       -0.05148,
+       0.77047
+      ],
+      "lineToTheSeatInTheRoom": [
+       -0.70599,
+       -0.03681,
+       0.70726
+      ],
+      "angleToTheLineToTheSeatDeg": 5.5,
+      "forwardStandsToHisLeftOfTheLineDeg": 5.44,
+      "forwardStandsBelowTheLineDeg": 0.83,
+      "inTheHeadsFrame": {
+       "forwardToHisLeftDeg": 19.83,
+       "forwardDownDeg": 3.18,
+       "lineToTheSeatToHisLeftDeg": 14.39,
+       "lineToTheSeatDownDeg": 2.34
+      },
+      "theTurnThePageHadSetDeg": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 13.75
+      },
+      "theFilesOwnForwardAtNoTurn": 6.07,
+      "theHeadsForwardToTheLineToTheSeatDeg": 14.57,
+      "theForwardsLinePassesTheLooksPlaceByMm": 112.2,
+      "seatM": 1.172
+     },
+     "eyeball_R": {
+      "ballsMiddleInTheRoomM": [
+       0.78319,
+       1.29166,
+       -0.00565
+      ],
+      "hangsOn": "donnie_head",
+      "forwardInTheRoom": [
+       -0.71422,
+       -0.02462,
+       0.69948
+      ],
+      "lineToTheSeatInTheRoom": [
+       -0.65455,
+       -0.03481,
+       0.75522
+      ],
+      "angleToTheLineToTheSeatDeg": 4.72,
+      "forwardStandsToHisLeftOfTheLineDeg": -4.68,
+      "forwardStandsBelowTheLineDeg": -0.58,
+      "inTheHeadsFrame": {
+       "forwardToHisLeftDeg": 13.74,
+       "forwardDownDeg": 1.64,
+       "lineToTheSeatToHisLeftDeg": 18.42,
+       "lineToTheSeatDownDeg": 2.22
+      },
+      "theTurnThePageHadSetDeg": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 17.97
+      },
+      "theFilesOwnForwardAtNoTurn": -4.23,
+      "theHeadsForwardToTheLineToTheSeatDeg": 18.55,
+      "theForwardsLinePassesTheLooksPlaceByMm": 98.4,
+      "seatM": 1.197
+     }
+    }
+   }
+  }
+ }
+}
