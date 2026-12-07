@@ -1,0 +1,177 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/silhouette_cover_px.py",
+ "heads": {
+  "landed": {
+   "file": "/tmp/earp/iv2/donnie-head.rough.landed2.glb",
+   "sha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+   "points": 6664,
+   "rows": 11891
+  },
+  "bl4r": {
+   "file": "/tmp/earp/d3/bl4r.glb",
+   "sha256": "a1b6e64bd3deaafc7ca4963cffa1dae4a0e2f4bb410e82f0be5312030ca3403d",
+   "points": 7195,
+   "rows": 12953
+  }
+ },
+ "A": "landed",
+ "B": "bl4r",
+ "stills": {
+  "x3rest": {
+   "still": "/tmp/earp/g63/landed.rough.x3.rest.rest.png",
+   "recordOf": "/tmp/earp/g63/landed.rough.x3.rest.rest.png.record.json",
+   "size": [
+    1920,
+    1080
+   ],
+   "pxCovered": {
+    "landed": 323380,
+    "bl4r": 323392
+   },
+   "pxHair": {
+    "landed": 123378,
+    "bl4r": 123390
+   },
+   "outline_pxCoveredBy_landed_alone": 0,
+   "outline_pxCoveredBy_bl4r_alone": 12,
+   "outline_boxOfTheChange": [
+    1365,
+    545,
+    1372,
+    566
+   ],
+   "hairOn_landed_notOn_bl4r": {
+    "againstOtherRowsOfTheHead": 0,
+    "againstNoRow": 0
+   },
+   "hairOn_bl4r_notOn_landed": {
+    "againstOtherRowsOfTheHead": 0,
+    "againstNoRow": 12
+   },
+   "pxChanged": 12,
+   "boxOfAllChangedPx": [
+    1365,
+    545,
+    1372,
+    566
+   ]
+  },
+  "x3toPlayer": {
+   "still": "/tmp/earp/g63/landed.rough.x3.rest.toPlayer.png",
+   "recordOf": "/tmp/earp/g63/landed.rough.x3.rest.toPlayer.png.record.json",
+   "size": [
+    1920,
+    1080
+   ],
+   "pxCovered": {
+    "landed": 281593,
+    "bl4r": 281610
+   },
+   "pxHair": {
+    "landed": 88740,
+    "bl4r": 88757
+   },
+   "outline_pxCoveredBy_landed_alone": 11,
+   "outline_pxCoveredBy_bl4r_alone": 28,
+   "outline_boxOfTheChange": [
+    1253,
+    544,
+    1256,
+    601
+   ],
+   "hairOn_landed_notOn_bl4r": {
+    "againstOtherRowsOfTheHead": 0,
+    "againstNoRow": 11
+   },
+   "hairOn_bl4r_notOn_landed": {
+    "againstOtherRowsOfTheHead": 0,
+    "againstNoRow": 28
+   },
+   "pxChanged": 39,
+   "boxOfAllChangedPx": [
+    1253,
+    544,
+    1256,
+    601
+   ]
+  },
+  "x1rest": {
+   "still": "/tmp/earp/g63/landed.rough.x1.rest.rest.png",
+   "recordOf": "/tmp/earp/g63/landed.rough.x1.rest.rest.png.record.json",
+   "size": [
+    1920,
+    1080
+   ],
+   "pxCovered": {
+    "landed": 97299,
+    "bl4r": 97303
+   },
+   "pxHair": {
+    "landed": 38901,
+    "bl4r": 38905
+   },
+   "outline_pxCoveredBy_landed_alone": 0,
+   "outline_pxCoveredBy_bl4r_alone": 4,
+   "outline_boxOfTheChange": [
+    1852,
+    472,
+    1858,
+    484
+   ],
+   "hairOn_landed_notOn_bl4r": {
+    "againstOtherRowsOfTheHead": 0,
+    "againstNoRow": 0
+   },
+   "hairOn_bl4r_notOn_landed": {
+    "againstOtherRowsOfTheHead": 0,
+    "againstNoRow": 4
+   },
+   "pxChanged": 4,
+   "boxOfAllChangedPx": [
+    1852,
+    472,
+    1858,
+    484
+   ]
+  },
+  "x1toPlayer": {
+   "still": "/tmp/earp/g63/landed.rough.x1.rest.toPlayer.png",
+   "recordOf": "/tmp/earp/g63/landed.rough.x1.rest.toPlayer.png.record.json",
+   "size": [
+    1920,
+    1080
+   ],
+   "pxCovered": {
+    "landed": 76024,
+    "bl4r": 76021
+   },
+   "pxHair": {
+    "landed": 24352,
+    "bl4r": 24349
+   },
+   "outline_pxCoveredBy_landed_alone": 3,
+   "outline_pxCoveredBy_bl4r_alone": 0,
+   "outline_boxOfTheChange": [
+    1770,
+    493,
+    1772,
+    497
+   ],
+   "hairOn_landed_notOn_bl4r": {
+    "againstOtherRowsOfTheHead": 0,
+    "againstNoRow": 3
+   },
+   "hairOn_bl4r_notOn_landed": {
+    "againstOtherRowsOfTheHead": 0,
+    "againstNoRow": 0
+   },
+   "pxChanged": 3,
+   "boxOfAllChangedPx": [
+    1770,
+    493,
+    1772,
+    497
+   ]
+  }
+ }
+}

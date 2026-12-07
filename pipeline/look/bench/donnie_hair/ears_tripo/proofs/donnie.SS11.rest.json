@@ -1,0 +1,213 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/rim_breaks_row.py",
+ "box_x0_y0_x1_y1": [
+  1276,
+  555,
+  1316,
+  560
+ ],
+ "litOverLum": 50,
+ "darkUnderLum": 15,
+ "stills": {
+  "his": {
+   "still": "his.rough.x3.rest.rest.png",
+   "stillSha256": "f5bdec70c808cbce1b6fbf0685adce3eb24052b65d70df8af67b2ffae72e0dce",
+   "theLinesY": 559,
+   "everyLine": {
+    "555": {
+     "litPx": 0,
+     "runs": 0,
+     "darkPxBetween": 0
+    },
+    "556": {
+     "litPx": 0,
+     "runs": 0,
+     "darkPxBetween": 0
+    },
+    "557": {
+     "litPx": 21,
+     "firstLit": 1280,
+     "lastLit": 1300,
+     "runs": 1,
+     "darkPxBetween": 0,
+     "pxBetweenNotLit": 0
+    },
+    "558": {
+     "litPx": 35,
+     "firstLit": 1277,
+     "lastLit": 1311,
+     "runs": 1,
+     "darkPxBetween": 0,
+     "pxBetweenNotLit": 0
+    },
+    "559": {
+     "litPx": 40,
+     "firstLit": 1276,
+     "lastLit": 1315,
+     "runs": 1,
+     "darkPxBetween": 0,
+     "pxBetweenNotLit": 0
+    }
+   },
+   "SS_darkPxBetweenLitPx_overEveryLineOfTheBox": 0,
+   "litPx_overEveryLineOfTheBox": 96,
+   "SS_met_noDarkPxBetweenLitPx": true,
+   "above": {
+    "litPx": 35,
+    "firstLit": 1277,
+    "lastLit": 1311,
+    "runs": 1,
+    "darkPxBetween": 0,
+    "pxBetweenNotLit": 0
+   },
+   "theLine": {
+    "litPx": 40,
+    "firstLit": 1276,
+    "lastLit": 1315,
+    "runs": 1,
+    "darkPxBetween": 0,
+    "pxBetweenNotLit": 0
+   },
+   "overTheThree": {
+    "litPx": 75,
+    "runs": 2,
+    "darkPxBetween": 0
+   }
+  },
+  "landed": {
+   "still": "landed.rough.x3.rest.rest.png",
+   "stillSha256": "8ebc0c7aa5ec54792a9a5903eb2a56919176077a360334067eafdf380d2b7544",
+   "theLinesY": 558,
+   "everyLine": {
+    "555": {
+     "litPx": 0,
+     "runs": 0,
+     "darkPxBetween": 0
+    },
+    "556": {
+     "litPx": 0,
+     "runs": 0,
+     "darkPxBetween": 0
+    },
+    "557": {
+     "litPx": 1,
+     "firstLit": 1285,
+     "lastLit": 1285,
+     "runs": 1,
+     "darkPxBetween": 0,
+     "pxBetweenNotLit": 0
+    },
+    "558": {
+     "litPx": 14,
+     "firstLit": 1280,
+     "lastLit": 1309,
+     "runs": 4,
+     "darkPxBetween": 14,
+     "pxBetweenNotLit": 16
+    },
+    "559": {
+     "litPx": 4,
+     "firstLit": 1298,
+     "lastLit": 1301,
+     "runs": 1,
+     "darkPxBetween": 0,
+     "pxBetweenNotLit": 0
+    }
+   },
+   "SS_darkPxBetweenLitPx_overEveryLineOfTheBox": 14,
+   "litPx_overEveryLineOfTheBox": 19,
+   "SS_met_noDarkPxBetweenLitPx": false,
+   "above": {
+    "litPx": 1,
+    "firstLit": 1285,
+    "lastLit": 1285,
+    "runs": 1,
+    "darkPxBetween": 0,
+    "pxBetweenNotLit": 0
+   },
+   "theLine": {
+    "litPx": 14,
+    "firstLit": 1280,
+    "lastLit": 1309,
+    "runs": 4,
+    "darkPxBetween": 14,
+    "pxBetweenNotLit": 16
+   },
+   "below": {
+    "litPx": 4,
+    "firstLit": 1298,
+    "lastLit": 1301,
+    "runs": 1,
+    "darkPxBetween": 0,
+    "pxBetweenNotLit": 0
+   },
+   "overTheThree": {
+    "litPx": 19,
+    "runs": 6,
+    "darkPxBetween": 14
+   }
+  },
+  "bl4r": {
+   "still": "bl4r.rough.x3.rest.rest.png",
+   "stillSha256": "885ce9dfabad72607557d6900c5a297cae101e3edc986afa9ebb8ed60c526a00",
+   "theLinesY": 559,
+   "everyLine": {
+    "555": {
+     "litPx": 0,
+     "runs": 0,
+     "darkPxBetween": 0
+    },
+    "556": {
+     "litPx": 0,
+     "runs": 0,
+     "darkPxBetween": 0
+    },
+    "557": {
+     "litPx": 0,
+     "runs": 0,
+     "darkPxBetween": 0
+    },
+    "558": {
+     "litPx": 4,
+     "firstLit": 1281,
+     "lastLit": 1299,
+     "runs": 4,
+     "darkPxBetween": 10,
+     "pxBetweenNotLit": 15
+    },
+    "559": {
+     "litPx": 9,
+     "firstLit": 1276,
+     "lastLit": 1302,
+     "runs": 2,
+     "darkPxBetween": 7,
+     "pxBetweenNotLit": 18
+    }
+   },
+   "SS_darkPxBetweenLitPx_overEveryLineOfTheBox": 17,
+   "litPx_overEveryLineOfTheBox": 13,
+   "SS_met_noDarkPxBetweenLitPx": false,
+   "above": {
+    "litPx": 4,
+    "firstLit": 1281,
+    "lastLit": 1299,
+    "runs": 4,
+    "darkPxBetween": 10,
+    "pxBetweenNotLit": 15
+   },
+   "theLine": {
+    "litPx": 9,
+    "firstLit": 1276,
+    "lastLit": 1302,
+    "runs": 2,
+    "darkPxBetween": 7,
+    "pxBetweenNotLit": 18
+   },
+   "overTheThree": {
+    "litPx": 13,
+    "runs": 6,
+    "darkPxBetween": 17
+   }
+  }
+ }
+}
