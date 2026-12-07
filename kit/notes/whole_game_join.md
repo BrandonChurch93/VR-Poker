@@ -3224,3 +3224,14 @@ All MEASURED unless marked.
 - Laid, not pushed until its rows are read: 8c893532 the faces' ee5bb956 (five commits). Marks: 28 lines in 13 files, the same.
 - The chain on 4d0d1f05, unit: the sound's group 100 files, 1,252 passed, 1 skipped; the hands' group 74 files, 467 of 467; the men's group running.
 - STATED by the third reader on 4d0d1f05, browser group so far: blink-slit film red (9 px against 6), eye-glint rough red, collar B1712 (6) red (240 against 80), collar B1712 (1) passed, the two hook marks, tests/faces.eye-disc-drawn Row B Vince tick 64 red (10.14 and 8.84 px against 7; the faces' 7aff8c2e is its mend).
+
+### Heartbeat, clock read 4:54:57 PM MT (Dec 7): three lays on my machine over 5417033e, none pushed until its rows are read
+
+All MEASURED unless marked.
+
+- Side branch as pushed: 5417033ed3717864b5d2cc434a3c2858ff47b4bf. next21 unchanged: 0d91cf4e45264b84bd30bea970abf08e2dab3f07.
+- Laid, not pushed: 8c893532fb3e3eb80a70f418d38e9242d225acda the faces' ee5bb956 (five commits) -> a5ba310dce0f3d3d9146278c598f5d90a6bf24ab the glass holds' pair 7f2dd1c0 + 3b3e8c97 -> 45cbfd61819a3154baa8f7d38a9a037b9ebc40e6 the first mouth's 9795b812 (Sal's head pair of 5e7c5e7b2 with his piece fitted). Marks, both forms, on each: 28 lines in 13 files.
+- On 8c893532: npx tsc --noEmit exit 0. Unit, `npx vitest run --project unit tests/faces. tests/table.dealjoin tests/shop.economy-stress tests/hands.playthrough` (56 files, 256 rows): 244 passed, 6 expected failures, 2 skipped, 4 failed. The four: tests/faces.laugh-squeeze (Sal F1.03, 0.500 against 0.536; named), tests/faces.smile-scowl (107.7% against 92%; named), tests/faces.sal-laugh-eye-arch one marked row "Expect test to fail" (a mark that passes; the faces' owner strikes it), tests/faces.c621-breath (ENOENT: the sound file was not checked out in my thin worktree; read again alone with the file checked out: 1 of 1). tests/faces.laugh 7 of 7 (it failed on 9f8836b5 at the back reader, 0.1386 against 0.2235; the faces' 284b5e34 is its mend). The three whole-night files 5 of 5, 12 of 12, 6 of 6.
+- On 8c893532, browser, tests/faces.eye-disc-drawn (1 file, 8 rows), twice beside the chain's unit group: rough 3 passed + 1 expected failure (Vince's Row B rough passes); the film rows 4 not run, "Hook timed out in 180000ms" both times. The same file on 5417033e beside the same load is being read to say whether the lay turned it.
+- On 45cbfd61 the record's row for public/assets/men/sal-head.film.glb no longer equals the file: the record and the made files are made again before any push of it.
+- The chain on 4d0d1f05: the men's unit group running since 4:26 PM.
