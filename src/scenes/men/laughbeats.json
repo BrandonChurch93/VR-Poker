@@ -1,0 +1,181 @@
+{
+ "made": "the faces of the heads' merge 22, bf79c0dd (agent/tripo-heads-in-game), Dec 6, 2026",
+ "rows": {
+  "F1.01": {
+   "sound": null,
+   "silent": true,
+   "kind": "sound",
+   "beats": [12, 23, 34, 45],
+   "end": 72,
+   "letters": null
+  },
+  "F1.02": {
+   "sound": null,
+   "silent": true,
+   "kind": "sound",
+   "beats": [12, 23, 34, 45],
+   "end": 72,
+   "letters": null
+  },
+  "F1.03": {
+   "sound": "f7c7de3661f2c697",
+   "silent": false,
+   "kind": "sound",
+   "beats": [14, 26, 33, 45, 56, 67, 88, 109, 135, 148, 156, 164, 173, 184, 204, 251, 260, 268, 284, 303, 322, 351, 364, 372, 381, 390, 399, 412, 426, 433, 443, 460, 483, 496, 505, 513],
+   "end": 533,
+   "letters": null
+  },
+  "F1.04": {
+   "sound": "d1d592fbc5e10f47",
+   "silent": false,
+   "kind": "sound",
+   "beats": [15, 28, 40, 58, 71, 98, 117, 133, 148, 163, 178],
+   "end": 213,
+   "letters": null
+  },
+  "F1.05": {
+   "sound": null,
+   "silent": true,
+   "kind": "sound",
+   "beats": [12, 23, 34, 45],
+   "end": 72,
+   "letters": null
+  },
+  "F1.31": {
+   "sound": "7e06ac7814817052",
+   "silent": false,
+   "kind": "sound",
+   "beats": [16, 25, 35, 47, 68, 78, 89, 101],
+   "end": 124,
+   "letters": null
+  },
+  "F1.32": {
+   "sound": "a805e9c38c643c72",
+   "silent": false,
+   "kind": "sound",
+   "beats": [16, 32, 48, 66, 130, 149, 168, 185, 201, 256, 272, 288, 304, 319, 339],
+   "end": 389,
+   "letters": null
+  },
+  "F1.33": {
+   "sound": "fe7d0f4d0615e2bb",
+   "silent": false,
+   "kind": "sound",
+   "beats": [23, 34, 48, 62, 81, 92, 107, 122, 137, 151, 163, 178, 194, 209, 228, 241, 255, 270, 286, 304, 317, 332, 347, 362, 377, 392, 407, 422, 437, 451],
+   "end": 476,
+   "letters": null
+  },
+  "F1.34": {
+   "sound": "182726d566eedae8",
+   "silent": false,
+   "kind": "sound",
+   "beats": [4, 17, 26, 37, 69, 81, 90, 99, 110, 121],
+   "end": 131,
+   "letters": null
+  },
+  "F1.35": {
+   "sound": "da46172bb9fe27d6",
+   "silent": false,
+   "kind": "sound",
+   "beats": [14, 24, 36, 52, 70, 98, 110, 121, 134, 170, 184, 198, 212, 227, 241, 268, 279, 292, 306, 322],
+   "end": 341,
+   "letters": null
+  },
+  "D2.106": {
+   "sound": "25f38ebdb7803ed9",
+   "silent": false,
+   "kind": "sound",
+   "beats": [15],
+   "end": 32,
+   "letters": null
+  },
+  "B2.r01": {
+   "sound": "998689f6518f38ec",
+   "silent": false,
+   "kind": "sound",
+   "beats": [20, 33, 46, 59],
+   "end": 82,
+   "letters": null
+  },
+  "D1.r01": {
+   "sound": "d9b4c9aad350b2ac",
+   "silent": false,
+   "kind": "sound",
+   "beats": [15, 28, 41],
+   "end": 76,
+   "letters": null
+  },
+  "D2.r02": {
+   "sound": null,
+   "silent": true,
+   "kind": "sound",
+   "beats": [12, 23, 34, 45],
+   "end": 72,
+   "letters": null
+  },
+  "D1.r03": {
+   "sound": "bf73d42c5ce1f033",
+   "silent": false,
+   "kind": "sound",
+   "beats": [11, 23, 31, 38, 53, 67],
+   "end": 137,
+   "letters": null
+  },
+  "G5.r01": {
+   "sound": "057df9a594a2e999",
+   "silent": false,
+   "kind": "sound",
+   "beats": [15, 28, 49, 61, 70, 78, 90, 129, 142, 152, 160],
+   "end": 197,
+   "letters": null
+  },
+  "B6.r01": {
+   "sound": "a20ecacdee882f83",
+   "silent": false,
+   "kind": "sound",
+   "beats": [12, 21, 30, 40, 52],
+   "end": 97,
+   "letters": null
+  },
+  "D1.r02": {
+   "sound": "c12953f8c6efa927",
+   "silent": false,
+   "kind": "sound",
+   "beats": [4, 20, 30, 41],
+   "end": 53,
+   "letters": null
+  },
+  "C10.r01": {
+   "sound": "1f031901d9f1fe0c",
+   "silent": false,
+   "kind": "sound",
+   "beats": [16, 27, 38, 48, 57, 71, 83, 96, 110],
+   "end": 134,
+   "letters": null
+  },
+  "D2.10": {
+   "sound": "102e7d2063498ecf",
+   "silent": false,
+   "kind": "line",
+   "beats": [18, 51, 58, 70, 105],
+   "end": 212,
+   "letters": 194
+  },
+  "D2.38": {
+   "sound": "0a4729da896784ca",
+   "silent": false,
+   "kind": "line",
+   "beats": [7, 14, 27, 38, 59],
+   "end": 147,
+   "letters": 139
+  },
+  "D2.78": {
+   "sound": "a6fbcbe3bce0a0f0",
+   "silent": false,
+   "kind": "line",
+   "beats": [5, 21, 37],
+   "end": 117,
+   "letters": 100
+  }
+ }
+}

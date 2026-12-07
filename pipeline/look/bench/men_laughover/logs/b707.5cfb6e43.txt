@@ -1,0 +1,24 @@
+
+ RUN  v4.1.12 /tmp/gen/ctree
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > whole night seed 1987 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=1987: maxHeadRad=0.2966 maxHoldMm=0.000 maxHoldDeg=0.025 maxMouthMm=1.179 maxCutStepMm=208.15 maxWholeSipStepMm=238.45 (hold=329 boundary=27 cut=42)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > whole night seed 2 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=2: maxHeadRad=0.2482 maxHoldMm=0.000 maxHoldDeg=0.025 maxMouthMm=0.000 maxCutStepMm=118.85 maxWholeSipStepMm=238.45 (hold=106 boundary=10 cut=31)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > whole night seed 3 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=3: maxHeadRad=0.2966 maxHoldMm=0.000 maxHoldDeg=0.025 maxMouthMm=1.179 maxCutStepMm=211.59 maxWholeSipStepMm=238.45 (hold=142 boundary=14 cut=28)
+
+ ✓ tests/scene.sal.b707-sip-look.test.ts (4 tests) 130762ms
+     ✓ eases look out over grab-6..grab, holds nil on grab..back, eases in over back..back+6, and keeps eyes on target  319ms
+     ✓ whole night seed 1987 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  55817ms
+     ✓ whole night seed 2 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  30229ms
+     ✓ whole night seed 3 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  44395ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  18:10:22
+   Duration  132.85s (transform 1.56s, setup 0ms, import 1.92s, tests 130.76s, environment 0ms)
+
+EXIT 0 Sun Dec  6 11:12:35 MST 2026

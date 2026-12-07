@@ -1,0 +1,31 @@
+seed 1: ended true at tick 100686
+seed 2: ended true at tick 71388
+seed 3: ended true at tick 102266
+seed 4: ended true at tick 133960
+seed 5: ended true at tick 97536
+seed 6: ended true at tick 101029
+seed 7: ended true at tick 72878
+seed 8: ended true at tick 109930
+seed 9: ended true at tick 143557
+seed 10: ended true at tick 99888
+Vince: sayings of his own rows 859; letters 7270; said while not acting 5025; of those with the look's head more than 12 degrees down 727 (14.47% of the letters not acting)
+  by night (seeds 1,2,3,4,5,6,7,8,9,10): 93, 39, 45, 106, 73, 61, 57, 80, 93, 80
+  by where the look is: Sal 306, You 280, Donnie 141
+  by whom the row is said to (script/lines.json, to): the table 283, Sal 174, you 137, Donnie 133
+  by when the look began: look begun inside the row 719, look begun before the row 8
+  by the ticks since that look began: 0 to 12 527, 13 to 24 200
+  by where the look before it was: pot 232, cards 212, discards 103, glass 61, table 48, deck 44, You 15, Donnie 12
+  by row: A5.09 115, A6.73 72, A6.38 54, A6.07 34, A6.70 32, B5.04 25, D2.63 21, B12.07 20, B12.10 18, B3.07 17, D2.103 16, B7.01 16, D1.127 15, D2.40 14, D2.112 13, D2.68 12, D1.18 11, A4.07 11, D1.125 11, A12.10 10
+  the furthest down the look's head stands on a letter while not acting: 28.00 degrees (seed 1 tick 2405 row E1.19 look You)
+  rows of his with no face file or no words (no letter counted): D2.r01, D2.r04
+Donnie: sayings of his own rows 1357; letters 16657; said while not acting 11981; of those with the look's head more than 12 degrees down 831 (6.94% of the letters not acting)
+  by night (seeds 1,2,3,4,5,6,7,8,9,10): 88, 74, 90, 91, 95, 71, 67, 78, 94, 83
+  by where the look is: You 346, Sal 274, Vince 211
+  by whom the row is said to (script/lines.json, to): the table 487, Vince 123, Sal 111, you 110
+  by when the look began: look begun inside the row 826, look begun before the row 5
+  by the ticks since that look began: 0 to 12 536, 13 to 24 295
+  by where the look before it was: cards 299, pot 273, discards 64, glass 44, table 40, deck 40, You 39, Sal 17, Vince 15
+  by row: A9.24 53, A9.05 52, A6.43 49, A6.11 45, A6.82 33, A6.79 33, A6.27 31, A6.63 29, E4.09 26, D2.100 26, D4.05 25, D2.31 24, D2.05 22, D2.107 20, E1.03 18, C2.12 18, E8.02 16, A11.11 16, D1.126 16, A5.15 15
+  the furthest down the look's head stands on a letter while not acting: 28.00 degrees (seed 1 tick 37723 row D2.98 look Vince)
+  rows of his with no face file or no words (no letter counted): D1.r02, F1.31, F1.32, F1.33, F1.34, F1.35
+HD_EXIT 0

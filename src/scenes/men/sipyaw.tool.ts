@@ -1,6 +1,8 @@
 // The sips at every turn of the look's shoulders (the lead's B1467 (1)(a), B1444 (2), B1487 (3): the reader of record).
 //
 //   npx tsx src/scenes/men/sipyaw.tool.ts [--tier film|rough] [--man Vince|Donnie] [--dir <folder holding <man>-body.<tier>.glb>]
+//   npx tsx src/scenes/men/sipyaw.tool.ts --write   (both men, both tiers, the tree's bodies: the rows to sipyaw.rows.json)
+//   npx tsx src/scenes/men/sipyaw.tool.ts --check   (the same reading against the file; exit 1 if a row differs)
 //
 // tests/men.sipcuthome.test.ts's own world and drawing (man.drawAt, the sound's list read, seed 2's night at its first ticks),
 // with the look written so that the look's shoulders' yaw at rest stands at each of a row of turns from -20 to 20 degrees
@@ -11,9 +13,25 @@
 // way to rest for a cut up to the grab or from the back. A cut between the grab and the back carries the glass and is not read
 // against it here (the night's rows read it). At -20 the look's point falls behind the man (about -96 degrees round); the row is
 // printed and is not a bar's.
+// THE LOOK'S POINT IS HANDED OVER AS THE PUPPET HANDS IT (the lead's B1598 (3), B1604 (3)): where the tree has the men's
+// src/scenes/men/lookbound.ts, each point goes through `heldLookPoint(point, seatedHead(man), frameOf(man).f, null)`, the call
+// of src/scenes/sal/puppet/system.ts `lookPointOf`, so a point more than 90 degrees round from his front at rest is held at 90
+// on its side. Where the tree has no such file the point is written raw, and the tool says which in its first line for each man.
 // With `--dir` another commit's body files are read by THIS tree's engine, clips' step counts and heads.
-// It writes nothing and has no bar of its own: it prints counts.
+// It has no bar of its own: it prints counts. With `--write` the same rows go to src/scenes/men/sipyaw.rows.json (the lead's
+// B1582 (3)), each named by the look's shoulders' yaw AT REST (on the tick before the sip's first step), with for each man the
+// `band`: the outermost rows on each side of 0 between which every row reads 0 on both tiers (no wrist step over 60 mm, no
+// point of the hand, the forearm or the cuff more than 2 mm inside his standing glass), and the first row past it on each side;
+// null where the row nearest 0 itself reads; and the `wristBand`, the same by the wrists' steps alone.
+// Between a band's end and the first reading row nothing is read. A unit test can read the band from the file, no night walked.
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
+type Part = { reads: number; readsInWall: number; readsInHollow: number; deepestMm: number };
+type Row = { man: string; tier: string; lookDegrees: number; yawAtRest: number; R: { stepsOver: number; longestMm: number }; L: { stepsOver: number; longestMm: number }; hand: Part; forearmAndCuff: Part; reads0: boolean };
+const ROWS: Row[] = [];
+const BODIES: Record<string, string> = {};
+const r1 = (x: number): number => Math.round(x * 10) / 10;
 const main = async () => {
   const arg = (name: string): string | undefined => {
     const i = process.argv.indexOf(name);
@@ -23,7 +41,36 @@ const main = async () => {
   const tree = T.replace(/\/src$/, "");
   const dir = arg("--dir");
   const only = arg("--man") ? [arg("--man") as string] : [];
+  const write = process.argv.includes("--write"), check = process.argv.includes("--check");
+  if ((write || check) && (arg("--tier") || only.length || dir)) throw new Error("--write and --check read both men on both tiers from the tree's bodies: no --tier, --man or --dir with them");
   for (const tier of arg("--tier") ? [arg("--tier") as string] : ["rough", "film"]) await read(T, tree, tier, only, dir);
+  if (!write && !check) return;
+  // the band: from the row nearest 0 outward on each side while every row reads 0 on both tiers; null where the row nearest 0 reads
+  const bandBy = (man: string, is0: (r: Row) => boolean): unknown => {
+    const yaws = [...new Set(ROWS.filter((r) => r.man === man).map((r) => r.yawAtRest))].sort((a, b) => a - b);
+    const clean = (y: number) => ROWS.filter((r) => r.man === man && r.yawAtRest === y).every(is0);
+    const mid = yaws.reduce((a, y) => (Math.abs(y) < Math.abs(a) ? y : a));
+    if (!clean(mid)) return null;
+    let lo = yaws.indexOf(mid), hi = lo;
+    while (lo > 0 && clean(yaws[lo - 1]!)) lo--;
+    while (hi + 1 < yaws.length && clean(yaws[hi + 1]!)) hi++;
+    return { from: yaws[lo]!, to: yaws[hi]!, firstReadingBelow: lo > 0 ? yaws[lo - 1]! : null, firstReadingAbove: hi + 1 < yaws.length ? yaws[hi + 1]! : null };
+  };
+  const band: Record<string, unknown> = {}, wristBand: Record<string, unknown> = {};
+  for (const man of ["Vince", "Donnie"]) {
+    band[man] = bandBy(man, (r) => r.reads0);
+    wristBand[man] = bandBy(man, (r) => r.R.stepsOver + r.L.stepsOver === 0);
+  }
+  const out = {
+    about: "Made by `npx tsx src/scenes/men/sipyaw.tool.ts --write`. Do not edit by hand. MEASURED on the body files named in `bodies` (sha256): every sip whole and cut after each step, with the look's shoulders' yaw at rest (degrees, on the tick before the sip's first step) at each row. `band` is by the yaw at rest only: `from` and `to` are the outermost rows between which every row reads 0 on both tiers (wrists, hand, forearm and cuff); null where the row nearest 0 itself reads. `wristBand` is the same by the two wrists' steps alone. Nothing is read between a band's end and the first reading row. The rows are this tree's own: the file is made again by the command wherever the men's code or bodies change, never picked from a side.",
+    barMm: 60, insideMm: 2, bodies: BODIES, band, wristBand, rows: ROWS,
+  };
+  const file = `${T}/scenes/men/sipyaw.rows.json`;
+  const text = `${JSON.stringify(out, null, 1)}\n`;
+  if (write) { writeFileSync(file, text); console.log(`written ${file.replace(`${tree}/`, "")}: ${ROWS.length} rows; band ${JSON.stringify(band)}; wristBand ${JSON.stringify(wristBand)}`); return; }
+  const same = readFileSync(file, "utf8") === text;
+  console.log(`${same ? "same" : "DIFFERS"}  ${file.replace(`${tree}/`, "")}: ${ROWS.length} rows; band ${JSON.stringify(band)}; wristBand ${JSON.stringify(wristBand)}`);
+  if (!same) process.exitCode = 1;
 };
 const read = async (T: string, tree: string, tier: string, only: string[], dir: string | undefined) => {
   const THREE = await import("three");
@@ -37,6 +84,11 @@ const read = async (T: string, tree: string, tier: string, only: string[], dir: 
   const { readTheList } = await import(`${T}/sound/testing/listread`);
   const { headOf } = await import(`${T}/faces/head`);
   const { kindOf } = await import(`${T}/scenes/table/kinds`);
+  // the men's bound on a look's point, where this tree has it (see the head of this file)
+  const bound: any = await import(`${T}/scenes/men/lookbound`).catch(() => null);
+  const { seatedHead } = await import(`${T}/scenes/sal/puppet/rest`);
+  const { frameOf } = await import(`${T}/scenes/sal/puppet/pose`);
+  const handed = bound?.heldLookPoint ? "handed through heldLookPoint, as the puppet hands it" : "written raw (this tree has no src/scenes/men/lookbound.ts)";
   const k = config.clock.tickHz / config.clock.puppetStepHz;
   const BAR = 60, IN_MM = 2, NEAR = 0.25, ARM_NEAR = 0.55;
   const WANT = [-20, -16, -12, -9, -6, -3, 0, 3, 6, 9, 12, 16, 20];
@@ -173,10 +225,11 @@ const read = async (T: string, tree: string, tier: string, only: string[], dir: 
     const asWas = { lookPoint: s.lookPoint, lookFromPoint: s.lookFromPoint, lookFromEyes: s.lookFromEyes, lookFromShoulders: s.lookFromShoulders, lookSince: s.lookSince };
     restAt(T0); const yawWas = yawNow();
     const rp = man.root.getWorldPosition(new THREE.Vector3());
-    const lookAt = (deg: number) => { const a = (deg * Math.PI) / 180; const p = [rp.x + 2 * Math.sin(a), rp.y + 1.2, rp.z + 2 * Math.cos(a)]; Object.assign(s, { lookPoint: p, lookFromPoint: p, lookFromEyes: null, lookFromShoulders: null, lookSince: 0 }); };
+    const lookAt = (deg: number) => { const a = (deg * Math.PI) / 180; const raw = [rp.x + 2 * Math.sin(a), rp.y + 1.2, rp.z + 2 * Math.cos(a)]; const p = bound?.heldLookPoint ? bound.heldLookPoint(raw, seatedHead(who, config), frameOf(who, config).f, null) : raw; Object.assign(s, { lookPoint: p, lookFromPoint: p, lookFromEyes: null, lookFromShoulders: null, lookSince: 0 }); };
     const scan: { deg: number; yaw: number }[] = [];
     for (let deg = -180; deg < 180; deg += 1) { lookAt(deg); restAt(T0); scan.push({ deg, yaw: yawNow() }); }
     const yaws = scan.map((x) => x.yaw);
+    console.log(`${who} ${tier}: the look's point ${handed}`);
     console.log(`${who} ${tier}: glass.${who} stands with its middle at ${thing.p.map((x: number) => x.toFixed(4)).join(", ")}; hand ${count(parts.hand)} points, forearm and cuff ${count(parts.arm)} points; the look's shoulders' yaw at rest in the test's own world ${yawWas.toFixed(1)} degrees; over a round of looks ${Math.min(...yaws).toFixed(1)} to ${Math.max(...yaws).toFixed(1)} degrees`);
     Object.assign(s, asWas);
     for (const want of WANT) {
@@ -241,6 +294,15 @@ const read = async (T: string, tree: string, tier: string, only: string[], dir: 
       for (const side of ["R", "L"] as const) console.log(`  ${side} wrist: steps over ${BAR} mm ${over[side].length}; the longest ${worst[side].mm.toFixed(1)} mm (${worst[side].where})${over[side].length ? `; ${over[side].slice(0, 4).join("; ")}` : ""}`);
       console.log(`  R hand against his standing glass: ${g(hg.hand)}`);
       console.log(`  R forearm and cuff against his standing glass: ${g(hg.arm)}`);
+      {
+        const part = (r: typeof hg.hand): Part => ({ reads: r.reads, readsInWall: r.wall, readsInHollow: r.hollow, deepestMm: r1(r.mm) });
+        const file = `${dirOf(low)}/${low}-body.${tier}.glb`;
+        BODIES[`${low}-body.${tier}.glb`] = createHash("sha256").update(readFileSync(file)).digest("hex");
+        const side = (x: "R" | "L") => ({ stepsOver: over[x].length, longestMm: r1(worst[x].mm) });
+        const row: Row = { man: who, tier, lookDegrees: pick.deg, yawAtRest: r1(pick.yaw), R: side("R"), L: side("L"), hand: part(hg.hand), forearmAndCuff: part(hg.arm), reads0: false };
+        row.reads0 = row.R.stepsOver + row.L.stepsOver + row.hand.readsInWall + row.hand.readsInHollow + row.forearmAndCuff.readsInWall + row.forearmAndCuff.readsInHollow === 0;
+        ROWS.push(row);
+      }
     }
     Object.assign(s, asWas);
   }

@@ -1,0 +1,100 @@
+
+ RUN  v4.1.12 /tmp/gen/ctree
+
+stdout | tests/men.laughover.test.ts > the laugh's end (B1581 (3)) > F1.03 said to Sal at rest: after the laugh stops its size falls evenly to 0 on the row's last sounding tick
+MEASURED F1.03: the action laugh's last tick 520 of the row, the last beat 513, the sound's end 533; the rule falls from tick 521 to 0 on tick 533 over 3 puppet steps (sizes 1.00 0.67 0.33); drawn laid over from tick null (sizes 0.00 0.00 0.00); the head's way from the action alone, mm: 0.0 0.0 0.0; after the end 0 steps of 16 with anything laid; the head's longest step, mm: 54.0 while his action is the laugh, 1.9 on the falling steps, 2.7 after the end (the first step after it 2.4)
+
+stdout | tests/men.laughover.test.ts > the laugh's end (B1581 (3)) > F1.04 said to Sal at rest: after the laugh stops its size falls evenly to 0 on the row's last sounding tick
+MEASURED F1.04: the action laugh's last tick 184 of the row, the last beat 178, the sound's end 213; the rule falls from tick 185 to 0 on tick 213 over 7 puppet steps (sizes 1.00 0.86 0.71 0.57 0.43 0.29 0.14); drawn laid over from tick null (sizes 0.00 0.00 0.00 0.00 0.00 0.00 0.00); the head's way from the action alone, mm: 0.0 0.0 0.0 0.0 0.0 0.0 0.0; after the end 0 steps of 16 with anything laid; the head's longest step, mm: 54.0 while his action is the laugh, 12.4 on the falling steps, 8.6 after the end (the first step after it 8.6)
+
+stdout | tests/men.laughover.test.ts > the laugh's end (B1581 (3)) > F1.32 said to Donnie at rest: after the laugh stops its size falls evenly to 0 on the row's last sounding tick
+MEASURED F1.32: the action laugh's last tick 344 of the row, the last beat 339, the sound's end 389; the rule falls from tick 345 to 0 on tick 389 over 11 puppet steps (sizes 1.00 0.91 0.82 0.73 0.64 0.55 0.45 0.36 0.27 0.18 0.09); drawn laid over from tick null (sizes 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00); the head's way from the action alone, mm: 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0; after the end 0 steps of 16 with anything laid; the head's longest step, mm: 22.7 while his action is the laugh, 7.5 on the falling steps, 0.8 after the end (the first step after it 0.1)
+
+stdout | tests/men.laughover.test.ts > a laugh cut under its own line goes on from the pose he left > D2.38 said to Sal at rest, his laugh cut for idle part way: the head turns no more than 0.3 rad in any puppet step to the line's end
+MEASURED D2.38 Sal (rough), the laugh sal.act.D2.38.1 cut for idle on its step 8 (the laugh 4280 to 4376, the line 4275 to 4347), 8.75 puppet steps before the line's end: the head's largest turn in one puppet step 0.0276 rad with the laugh laid over, 0.0276 rad with the action alone; laid on 0 steps; by step from the cut: +0: 0.0276 (alone 0.0276, size 0.00); +4: 0.0046 (alone 0.0046, size 0.00); +8: 0.0134 (alone 0.0134, size 0.00); +12: 0.0172 (alone 0.0172, size 0.00); +16: 0.0188 (alone 0.0188, size 0.00); +20: 0.0185 (alone 0.0185, size 0.00); +24: 0.0162 (alone 0.0162, size 0.00); +28: 0.0124 (alone 0.0124, size 0.00); +32: 0.0076 (alone 0.0076, size 0.00); +36: 0.0025 (alone 0.0025, size 0.00); +40: 0.0002 (alone 0.0002, size 0.00); +44: 0.0002 (alone 0.0002, size 0.00)
+
+stdout | tests/men.laughover.test.ts > a laugh cut under its own line goes on from the pose he left > D2.78 said to Donnie at rest, his laugh cut for idle part way: the head turns no more than 0.3 rad in any puppet step to the line's end
+MEASURED D2.78 Donnie (rough), the laugh donnie.act.D2.78.1 cut for idle on its step 5 (the laugh 4280 to 4392, the line 4275 to 4392), 23 puppet steps before the line's end: the head's largest turn in one puppet step 0.0608 rad with the laugh laid over, 0.0608 rad with the action alone; laid on 0 steps; by step from the cut: +0: 0.0608 (alone 0.0608, size 0.00); +4: 0.0353 (alone 0.0353, size 0.00); +8: 0.0130 (alone 0.0130, size 0.00); +12: 0.0182 (alone 0.0182, size 0.00); +16: 0.0181 (alone 0.0181, size 0.00); +20: 0.0096 (alone 0.0096, size 0.00); +24: 0.0076 (alone 0.0076, size 0.00); +28: 0.0058 (alone 0.0058, size 0.00); +32: 0.0042 (alone 0.0042, size 0.00); +36: 0.0027 (alone 0.0027, size 0.00); +40: 0.0377 (alone 0.0377, size 0.00); +44: 0.0120 (alone 0.0120, size 0.00); +48: 0.0411 (alone 0.0411, size 0.00); +52: 0.0163 (alone 0.0163, size 0.00); +56: 0.0076 (alone 0.0076, size 0.00); +60: 0.0000 (alone 0.0000, size 0.00); +64: 0.0000 (alone 0.0000, size 0.00); +68: 0.0000 (alone 0.0000, size 0.00); +72: 0.0000 (alone 0.0000, size 0.00); +76: 0.0000 (alone 0.0000, size 0.00); +80: 0.0000 (alone 0.0000, size 0.00); +84: 0.0000 (alone 0.0000, size 0.00); +88: 0.0000 (alone 0.0000, size 0.00); +92: 0.0000 (alone 0.0000, size 0.00); +96: 0.0000 (alone 0.0000, size 0.00); +100: 0.0000 (alone 0.0000, size 0.00)
+
+ ❯ tests/men.laughover.test.ts (9 tests | 9 failed) 10173ms
+     × D2.10 said while Sal's action is shuffle: read on the beats, the hands within 2 mm of the action alone, the head carried 1496ms
+     × D2.38 said while Sal's action is shuffle: read on the beats, the hands within 2 mm of the action alone, the head carried 1063ms
+     × D2.38 said while Sal's action is deal: read on the beats, the hands within 2 mm of the action alone, the head carried 1005ms
+     × D2.78 said while Donnie's action is look at his cards: read on the beats, the hands within 2 mm of the action alone, the head carried 943ms
+     × F1.03 said to Sal at rest: after the laugh stops its size falls evenly to 0 on the row's last sounding tick 1237ms
+     × F1.04 said to Sal at rest: after the laugh stops its size falls evenly to 0 on the row's last sounding tick 1000ms
+     × F1.32 said to Donnie at rest: after the laugh stops its size falls evenly to 0 on the row's last sounding tick 1071ms
+     × D2.38 said to Sal at rest, his laugh cut for idle part way: the head turns no more than 0.3 rad in any puppet step to the line's end 930ms
+     × D2.78 said to Donnie at rest, his laugh cut for idle part way: the head turns no more than 0.3 rad in any puppet step to the line's end 900ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/men.laughover.test.ts > the laugh laid over an action (B1581 (2)) > D2.10 said while Sal's action is shuffle: read on the beats, the hands within 2 mm of the action alone, the head carried
+AssertionError: tick 17: drawn laid over where the rule lays it: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/men.laughover.test.ts:130:100
+    128|         const rule = laughOverOf(m, w.tick, K);
+    129|         if (shown.laughOver) laidTicks++;
+    130|         expect(shown.laughOver !== undefined, `tick ${t}: drawn laid o…
+       |                                                                                                    ^
+    131|         if (rule && shown.laughOver !== undefined && shown.laughOver <…
+    132|         places(handBones).forEach((p, j) => (handsMost = Math.max(hand…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  tests/men.laughover.test.ts > the laugh laid over an action (B1581 (2)) > D2.38 said while Sal's action is shuffle: read on the beats, the hands within 2 mm of the action alone, the head carried
+ FAIL  tests/men.laughover.test.ts > the laugh laid over an action (B1581 (2)) > D2.38 said while Sal's action is deal: read on the beats, the hands within 2 mm of the action alone, the head carried
+ FAIL  tests/men.laughover.test.ts > the laugh laid over an action (B1581 (2)) > D2.78 said while Donnie's action is look at his cards: read on the beats, the hands within 2 mm of the action alone, the head carried
+AssertionError: tick 5: drawn laid over where the rule lays it: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/men.laughover.test.ts:130:100
+    128|         const rule = laughOverOf(m, w.tick, K);
+    129|         if (shown.laughOver) laidTicks++;
+    130|         expect(shown.laughOver !== undefined, `tick ${t}: drawn laid o…
+       |                                                                                                    ^
+    131|         if (rule && shown.laughOver !== undefined && shown.laughOver <…
+    132|         places(handBones).forEach((p, j) => (handsMost = Math.max(hand…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  tests/men.laughover.test.ts > the laugh's end (B1581 (3)) > F1.03 said to Sal at rest: after the laugh stops its size falls evenly to 0 on the row's last sounding tick
+ FAIL  tests/men.laughover.test.ts > the laugh's end (B1581 (3)) > F1.04 said to Sal at rest: after the laugh stops its size falls evenly to 0 on the row's last sounding tick
+ FAIL  tests/men.laughover.test.ts > the laugh's end (B1581 (3)) > F1.32 said to Donnie at rest: after the laugh stops its size falls evenly to 0 on the row's last sounding tick
+AssertionError: a laugh is drawn laid over after the laugh's stop: expected null not to be null
+ ❯ tests/men.laughover.test.ts:192:82
+    190|       for (let j = 1; j < falling.length; j++) expect(falling[j]!.rule…
+    191|       // Drawn: once it is drawn it is drawn on every step to the end,…
+    192|       expect(drawnFrom, "a laugh is drawn laid over after the laugh's …
+       |                                                                                  ^
+    193|       for (const s of falling) {
+    194|         if (s.t >= drawnFrom!) expect(s.drawn, `tick ${s.t}: drawn lai…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  tests/men.laughover.test.ts > a laugh cut under its own line goes on from the pose he left > D2.38 said to Sal at rest, his laugh cut for idle part way: the head turns no more than 0.3 rad in any puppet step to the line's end
+ FAIL  tests/men.laughover.test.ts > a laugh cut under its own line goes on from the pose he left > D2.78 said to Donnie at rest, his laugh cut for idle part way: the head turns no more than 0.3 rad in any puppet step to the line's end
+AssertionError: the laugh is laid over after the cut: expected 0 to be greater than 0
+ ❯ tests/men.laughover.test.ts:258:65
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed (9)
+   Start at  17:53:44
+   Duration  12.24s (transform 1.47s, setup 0ms, import 1.90s, tests 10.17s, environment 0ms)
+
+EXIT 1
