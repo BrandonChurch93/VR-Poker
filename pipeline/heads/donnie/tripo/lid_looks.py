@@ -19,6 +19,9 @@ in 30, out 32, up 22, down 26; the most a look uses is 0.9 of that, config/showc
   held            the look held on the player from the seat: his left ball 13.75 degrees out, his right 17.97 degrees in, both 2.96 degrees
                   down; eyeLookOutLeft 0.4296, eyeLookInRight 0.5989, eyeLookDown 0.114, eyeBlink 0.0101 (the shapes the page had set in the
                   held stills' records)
+  heldEachBallOnItsOwnLine   the same look on the faces' page 75eaf0d8, where each ball is aimed along its own forward (B2174 (2)): his
+                  left ball 4.04 degrees to his right and 2.77 down, his right 10.48 degrees to his left and 4.31 down; eyeLookOutLeft
+                  0.0637, eyeLookInRight 0.2081, eyeLookDown 0.0579, eyeBlink 0.0107 (the film still's record on scratch f0953755)
 Each look is read twice: lidsAtRest (the ball turned, no shape laid: what the rest shape alone does) and pagesLids (the ball turned and the
 look's shapes laid: what the page draws). Straight from the front, every column of each ball's box at 0.1 mm, a place is the ball's where
 the ball is the nearest surface. Said per tier, look, reading and ball:
@@ -49,6 +52,7 @@ LOOKS = {  # per ball: yaw (+ to his left), pitch (+ down), degrees; the head's 
     'up': dict(L=(0, -19.8), R=(0, -19.8), shapes={'eyeLookUpLeft': 0.9, 'eyeLookUpRight': 0.9}),
     'downAtTheCards': dict(L=(-14.565, 9.11), R=(-4.08, 9.11), shapes={'eyeLookDownLeft': 0.3504, 'eyeLookDownRight': 0.3504, 'eyeBlinkLeft': 0.0347, 'eyeBlinkRight': 0.0347, 'eyeLookInLeft': 0.4855, 'eyeLookOutRight': 0.1275}),
     'held': dict(L=(13.75, 2.96), R=(17.97, 2.96), shapes={'eyeLookOutLeft': 0.4296, 'eyeLookInRight': 0.5989, 'eyeLookDownLeft': 0.114, 'eyeLookDownRight': 0.114, 'eyeBlinkLeft': 0.0101, 'eyeBlinkRight': 0.0101}),
+    'heldEachBallOnItsOwnLine': dict(L=(-4.04, 2.77), R=(10.48, 4.31), shapes={'eyeLookOutLeft': 0.0637, 'eyeLookInRight': 0.2081, 'eyeLookDownLeft': 0.0579, 'eyeLookDownRight': 0.0579, 'eyeBlinkLeft': 0.0107, 'eyeBlinkRight': 0.0107}),
 }
 def turn(yaw, pitch):
     y, p = np.radians(yaw), np.radians(pitch); Ry = np.array([[np.cos(y), 0, np.sin(y)], [0, 1, 0], [-np.sin(y), 0, np.cos(y)]]); Rx = np.array([[1, 0, 0], [0, np.cos(p), -np.sin(p)], [0, np.sin(p), np.cos(p)]]); return Ry @ Rx

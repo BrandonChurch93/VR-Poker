@@ -699,13 +699,17 @@ describe("Donnie's lower lids' edge on the file: its own step, and beside his pa
  * edge's own step under 0.5 mm; under 0.5 mm from his painted line in every column read. The reading must be of this very head file.
  * The cause read so far (B1961 (1), B1971 (2)): the painted disc stands 1.6 mm proud of the white's ball and comes through the lid's skin
  * once the ball turns; lid_looks.py prints that as discThroughTheSkin (mm2 seen from the front), which no row holds to a bar.
+ * B2189 (3), row first: the look `heldEachBallOnItsOwnLine` is the look held on the player as the faces' page 75eaf0d8 turns the balls
+ * (each along its own forward, B2174 (2)); `held` keeps the turns of the older page. The tooth both readers found in the picture-left
+ * lower lid's edge on film is read there: the film still at 13.3 shows the ball's disc 0.10 to 0.41 mm in front of the lid's skin
+ * (rows 2798 and 1338 of draw head) on 9 columns (held_px_trace.py), and this row reads the same edge's own step on the file.
  * The rows do not say how the eye looks.
  */
 describe("Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3))", () => {
   const doc = JSON.parse(readFileSync(`${DIR}/lid_looks_on_the_file.json`, "utf8"));
   for (const tier of ["film", "rough"]) {
     for (const ball of ["eyeball_R", "eyeball_L"]) {
-      for (const look of ["towardTheNose", "away", "up", "downAtTheCards", "held"]) {
+      for (const look of ["towardTheNose", "away", "up", "downAtTheCards", "held", "heldEachBallOnItsOwnLine"]) {
         it(`${tier}, ${ball}, ${look}: the lower edge's own step is under 0.5 mm and it stands under 0.5 mm from his painted line in every column read, read on this head file`, () => {
           const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
           const r = doc.tiers[tier].looks[look].pagesLids[ball];
