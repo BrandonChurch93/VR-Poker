@@ -12,7 +12,7 @@
     "public/models/room/room.film.glb": "109a419a8fa2e3a243cd3ba45c5369548715c2597934d609095a9b9e3c7edfd6",
     "public/models/table/table.film.glb": "c0df122f56c6d8476bfd0a913fd83db4bc7431df40f66a8a41afa8cad8e6ebec",
     "config/look.json": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
-    "src/world/lights.ts": "b6e6ebfa61dd20662944181217b33d3664e4c94064e0caa4b481d87f7cfd8893",
+    "src/world/lights.ts": "bc2c8b9ca3abec9b345bdc5ce252e2e9edfa9a1d070f408cbb7548706d466c9f",
     "src/world/look.ts": "46d47b227862ed8559d7bb13de6b95a763e35111aa49d0725acc7b89c2d725f9",
     "src/world/materials.ts": "3345450265f79045c8847d23f3c8dda8d56f9807dd86a10142b9c1066815d3d6",
     "src/hands/built.ts": "5c241f5d44d3b32594a9884a500ac250337a6991ecf49ad72e20f562f1ec8932",
