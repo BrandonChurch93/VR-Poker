@@ -208,4 +208,35 @@ same four views at the widest speech (one draw). What lets the shell through in 
 `killq30.sh` stops queue 30 after its first rough draw. C5.05 on this pair, px under lum 20 in frames 54 to 57 on
 rough: WN 403, 682, 664, 446; WS4 260, 427, 439, 315; WS7 147, 196, 209, 175.
 
+Dec 7, 2:25 AM, after B2316 and B2330. Sal on the pair 9b9243fd7 still (the next sheet for the readers is drawn on the
+reconciled pair once Sal's head names it). P10 on film (blob cc161bbf, piece 4,231 triangles, 0 points through the flesh
+over 13 faces) holds the row of B2303 (1): the two lower middle teeth at the widest speech 24 and 18 px from the front,
+12 and 10 at the seat; rough (blob 7a4f1b02, piece 875) 13 and 13, 7 and 7. Not mended on P10 by its own count: the
+tongue's level top (95 to 97 columns from the front on film) and no groove (1.4 and 1.2 px). P11 is P10 built on the
+piece of `--tongueRound` (`p11r.sh`); that piece changes the ring's shape and adds a groove at once, which is two
+changes in one trial. P11 rough (blob 4f35ae9c, 11,731 triangles, piece 897, 0 through the flesh): the longest straight
+piece of the tongue's top outline at the laugh from the front 29 px (`tstraight.py`; P9 56, P10 52; the row's bar is 32
+or under), the teeth 13 and 13, 7 and 7, the level run 87 columns from the front, the groove 0.9 and 0.7 px.
+
+`rootrow.py <stills dir> <tier> <view> <face>` reads two rows on the plain still and the part mask. GUMROW: for each
+column of a row of teeth, what stands at the tooth's root end (gum, lip, the dark, the tongue). On P10 the gum is 0 px
+in every still but one px (film, seat, widest speech), and the root end meets the lit lip in 258 of 261 columns of the
+upper row at the laugh from the front on film (267 of 282 on rough) and in 293 of 293 of the lower row at the widest
+speech (272 of 272 on rough). HOLLOWROW: the hollow's lum, its spread (the 90th centile less the 10th) and its thirds:
+spread 3.4 on film at the laugh and the widest speech from the front, 7.1 and 10.3 on rough.
+
+Vince, the dotted px of the shell (pair of 85191cf93, rough, the widest speech, faceLeft34, the trace tree, one draw
+each). `slivers.py` and `shellat3.py`: 15 thin rows of the piece (least height 0.08 to 0.22 mm) and 35 of the 70 green
+px within 1 px of them. `weldgeo.py` (8 piece points moved onto a neighbour, 12 rows left with no area): 70 px, the
+same 70. Shell pushed against each point's normal (`bake.py --probe-out winding`): 70, the same 70. `pieceout.py`
+(control, the piece's 848 rows given no area): 20,707 green px, g 221 at the median. `shellgrow.py` (the shell's points
+moved away from the shell's middle): 1.2 percent further (0.1 to 1.27 mm) leaves 11 of the 70; 5 percent further (0.42
+to 5.27 mm) leaves 0 of the 70 (and 3,928 new px where the grown shell comes out of the skin). The head's material is
+one-sided. At the bench probe's 130 px the still with the far sheet and the blue body is green in 0. On film the same
+face draws 0 green px in the mouth's box and 2 px at x 893, y 836 to 837 outside it. Read: the 70 px go when the shell
+stands further behind the wall, so they are the shell near the wall and not a gap in the piece; how the picture comes
+to draw a shell that the trace puts 0.5 to 3.5 mm behind the wall is UNKNOWN. Draw 1 of three of the far sheet with the
+blue body, rough, seat and the three face views: 0 px of the far sheet over the piece and 0 px of blue over the piece's
+picture at the widest speech, the laugh, the smile and rest.
+
 The paths inside these tools (/tmp/mi, /tmp/vin33, /tmp/wt26, /tmp/wtg30) are the trial machine's; they are kept as run.
