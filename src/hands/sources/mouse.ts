@@ -1211,6 +1211,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   };
   /** The ticks over which a carry that a line has just begun comes up to its lag (0.2 s). */
   const CARRY_EASE_TICKS = 12;
+  /** The ticks of those after which the lag is whole (the share's curve, where the carry's step is made). */
+  const CARRY_FULL_TICKS = 10;
   /** How far a hand that has laid a thing down rises before it goes back, metres: the flat of the hand (PUSH.grip and PUSH.belowM under it) is then over a thing 0.03 m tall beside it (the ashtray). */
   const PUT_UP_M = 0.05;
   const knock = (world: Readonly<World>, side: HandSide) => {
@@ -1552,15 +1554,21 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // before this, real table, seed 2: the keys' wrist stepped 5.18 mm in the first tick of the carry (19 ticks
     // after the hold; 4.25 mm from their home). So over the carry's first CARRY_EASE_TICKS the lag's share comes
     // in from nothing to its own.
-    // (BY THE SQUARE OF THE TICKS, not in equal parts. MEASURED with equal parts on a scratch merge of the join
+    // (SLOWLY AT FIRST, not in equal parts. MEASURED with equal parts on a scratch merge of the join
     // 81685149, the table's 1e041168 and cd52fb07, tests/hands.mouse-reach, the stroke in reverse: the keys came
     // back to the right hand by the table's slide, the pointer past the bound; on a table that takes a named place
     // the stroke is made at the set speed, its run is 0.167 m and the place the hand waits at lay 170.2 mm from
     // where it took the keys (about 107 mm on a table that takes none): the carry's first two steps were 3.12 and
     // 6.13 mm, the second 20 ticks after the hold, where the bar is 5. In equal parts the first step is as large
-    // as the way is long; by the square the first steps are 0.26 and 1.04 mm of that way and the lag is its own
-    // after the same 12 ticks.)
-    const eased = h.mode === "carry" && h.carried < CARRY_EASE_TICKS ? ((h.carried + 1) / CARRY_EASE_TICKS) ** 2 : 1;
+    // as the way is long. The share now comes in slowly, then fast, then slowly, and is whole after CARRY_FULL_TICKS
+    // of the 12 (x cubed times 6 x squared - 15 x + 10, x the part of those ticks gone): of that way the first
+    // steps are 0.32 and 2.17 mm, and the shares of the 12 ticks add up to 7.5 where equal parts add up to 6.5, so
+    // the hand is at its place no later. (NOT the square of x, which was here for one commit, 06f88967: its shares
+    // add up to 4.5, the hand came 2 ticks later, and tests/hands.mouse-fanrow read a wrist's step of 1.884 mm on
+    // tick 61 of the hold, where the bar is 1 from tick 61 and equal parts read 0.774. The same curve over all 12
+    // ticks, shares 6.5, read 1.029 there.)
+    const easedX = Math.min(1, (h.carried + 1) / CARRY_FULL_TICKS);
+    const eased = h.mode === "carry" && h.carried < CARRY_EASE_TICKS ? easedX * easedX * easedX * (easedX * (6 * easedX - 15) + 10) : 1;
     if (h.mode === "carry" && h.carried < 999) h.carried++;
     const step = scale(sub(goal, h.p), 0.22 * eased);
     const top = 2.2 / hz;
