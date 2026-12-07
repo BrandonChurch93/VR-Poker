@@ -1,0 +1,75 @@
+{
+ "what": "lip_band.py's step made on a built pair, in place (a trial)",
+ "commit": "a1363efc2eeac0a17c082b8b58a69f7d21401746",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "step": {
+  "shapes": {
+   "jawOpen": 1.0,
+   "mouthLowerDownLeft": 0.5,
+   "mouthLowerDownRight": 0.5
+  },
+  "halfWidthM": 0.011,
+  "fullWithinM": 0.006,
+  "columnsEveryM": 0.001,
+  "columnHalfM": 0.0032,
+  "boxHalfM": 0.014,
+  "goesWithTheJawUnderM": -0.008,
+  "frontZOverM": 0.05,
+  "aboveYM": -0.125,
+  "frontWithinM": 0.002,
+  "frontDeepM": 0.006,
+  "underM": 0.008,
+  "shelfUnderM": 0.0004,
+  "shelfBackM": 0.0006,
+  "shelfDeepM": 0.0025,
+  "note": "lead's B2862 (3)(a) and B2884 (3)(a): lip_band.py says what the step does and what was measured. Lengths in the file's units (not metres). The shares are those of the laugh's peak (jawOpen 0.5, each mouthLowerDown 0.5), so that the band is laid whole there; at jawOpen 1 alone it is laid whole too, at all three whole it goes twice as far. lip_band_apply.py makes the step on a pair that is already built (a trial); fit_head.py does not call it yet."
+ },
+ "film": {
+  "frontRowAndUnderItRaised": 20,
+  "greatestRiseM": 0.004400171339511871,
+  "bandLaidBehind": 51,
+  "greatestBandMoveM": 0.0035852559566497827,
+  "bandTallAtTheMiddleM": 0.004400171339511871,
+  "shapes": {
+   "jawOpen": 1.0,
+   "mouthLowerDownLeft": 0.5,
+   "mouthLowerDownRight": 0.5
+  },
+  "pointsNewToAShapesList": {
+   "jawOpen": 0,
+   "mouthLowerDownLeft": 0,
+   "mouthLowerDownRight": 0
+  },
+  "restPlacesMoved": 0,
+  "bytesBefore": 8454388,
+  "bytesAfter": 8454388,
+  "sha256Before": "ff152002d3478ec07a772eacf3e286d33de7751b8d34946ea87b49d3516c7df8",
+  "sha256After": "40ac395df66f3c5bb9d995a4281318e5af3ca501410aa446a0bc8b53b285a62e",
+  "points": 24524
+ },
+ "rough": {
+  "frontRowAndUnderItRaised": 6,
+  "greatestRiseM": 0.003592967987060547,
+  "bandLaidBehind": 12,
+  "greatestBandMoveM": 0.0021296211242675805,
+  "bandTallAtTheMiddleM": 0.003592967987060547,
+  "shapes": {
+   "jawOpen": 1.0,
+   "mouthLowerDownLeft": 0.5,
+   "mouthLowerDownRight": 0.5
+  },
+  "pointsNewToAShapesList": {
+   "jawOpen": 0,
+   "mouthLowerDownLeft": 0,
+   "mouthLowerDownRight": 0
+  },
+  "restPlacesMoved": 0,
+  "bytesBefore": 3139976,
+  "bytesAfter": 3139976,
+  "sha256Before": "85e99286536096fd306bdaf4c9d49a7b720e95bf0ea60e41fb0dacf5ca66fac8",
+  "sha256After": "9753ade293089237be8543c756b5eff0e7e030044daaea9ac02fd4e9bf31311b",
+  "points": 6240
+ },
+ "madeOn": "85191cf93d310283f156554357230d20db9931a6 (the named pair) with the first mouth's builder's piece VT21 fitted by him (film blob 6063a20819e643cad7aebb14e1773e3e8e3b521d, rough blob da505135f9d0c30b62d9bb025a80ec06fc994d47; his files, in no commit)"
+}
