@@ -1,0 +1,17 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/mouth_draws_trial.py",
+ "read": {
+  "file": "donnie-head.film.glb",
+  "sha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02"
+ },
+ "kind": "out-node",
+ "nodesOfTheMouthsMaterial": [
+  "gums"
+ ],
+ "wrote": {
+  "file": "film.out-node.glb",
+  "sha256": "63837bab98a40e984cd5e685491cf4d7e468eb5fca38c2b306d0b9cfc53b1763",
+  "bytes": 9884164
+ },
+ "is_": "a trial copy for reading, never a head file"
+}

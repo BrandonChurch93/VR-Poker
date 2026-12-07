@@ -1,0 +1,390 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/mouth_draws_px.py",
+ "box": [
+  700,
+  560,
+  885,
+  695
+ ],
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 26.3
+ },
+ "face": {
+  "name": "widest speech",
+  "shapes": {
+   "viseme_aa": 1,
+   "jawOpen": 0.749
+  },
+  "shapesSetOnHowManyMeshes": {
+   "jawOpen": 3,
+   "viseme_aa": 3
+  },
+  "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+ },
+ "drawer": "gl",
+ "page": {
+  "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+  "parents": [
+   "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+  ],
+  "filesThatDifferFromTheCommit": 0
+ },
+ "landed": {
+  "file": "landed.film.the_widest_speech.gl.png",
+  "sha256": "8d12ff31d6b690c165031297d7a656172719e1cee99ab491435d0aaffd76f408",
+  "head": {
+   "file": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/donnie-head.film.glb",
+   "sha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+   "timesAsked": 1
+  },
+  "px000": 3924,
+  "pxUnderLum30": 6782,
+  "skinColouredPx": 16839
+ },
+ "stills": {
+  "paint": {
+   "file": "film.paint.widest.gl.png",
+   "sha256": "adf119de02e20600f67ae43a9ce77f14be4035a59ff46dc4fcd38b51250e000b",
+   "head": {
+    "file": "/tmp/md/film.paint.glb",
+    "sha256": "76fc104047c10ce47ae3e535d6e6baa3603954120ce40ff79bdc8215f8061950",
+    "timesAsked": 1
+   },
+   "magentaPx": 616,
+   "theirBox": [
+    773,
+    607,
+    843,
+    635
+   ],
+   "ofThem000InTheLanded": 99,
+   "ofThemUnderLum30InTheLanded": 479,
+   "ofThemLum30OrMoreInTheLanded": 137,
+   "landed000NotMagenta": 3825,
+   "landedUnderLum30NotMagenta": 6303,
+   "pxThatDifferFromTheLandedAndAreNotMagenta": 298,
+   "groups": [
+    {
+     "box": [
+      758,
+      621,
+      770,
+      628
+     ],
+     "px": 84,
+     "pxThatDiffer": 0,
+     "skinColouredLanded": 61,
+     "skinColouredHere": 61,
+     "px000Landed": 0,
+     "px000Here": 0
+    },
+    {
+     "box": [
+      848,
+      571,
+      856,
+      579
+     ],
+     "px": 64,
+     "pxThatDiffer": 0,
+     "skinColouredLanded": 15,
+     "skinColouredHere": 15,
+     "px000Landed": 7,
+     "px000Here": 7
+    },
+    {
+     "box": [
+      857,
+      583,
+      861,
+      587
+     ],
+     "px": 16,
+     "pxThatDiffer": 0,
+     "skinColouredLanded": 12,
+     "skinColouredHere": 12,
+     "px000Landed": 0,
+     "px000Here": 0
+    },
+    {
+     "box": [
+      755,
+      612,
+      756,
+      615
+     ],
+     "px": 3,
+     "pxThatDiffer": 0,
+     "skinColouredLanded": 3,
+     "skinColouredHere": 3,
+     "px000Landed": 0,
+     "px000Here": 0
+    }
+   ]
+  },
+  "out-node": {
+   "file": "film.out-node.widest.gl.png",
+   "sha256": "872094b0b2234f898560ce8ba20315f34f1a55f2bf60eb274c7fe2888ca3275f",
+   "head": {
+    "file": "/tmp/md/film.out-node.glb",
+    "sha256": "63837bab98a40e984cd5e685491cf4d7e468eb5fca38c2b306d0b9cfc53b1763",
+    "timesAsked": 1
+   },
+   "pxThatDifferFromTheLanded": 838,
+   "ofTheLanded000": {
+    "still000": 3822,
+    "skinColoured": 0,
+    "skinColouredMean": null,
+    "other": 102,
+    "otherMean": [
+     35.9,
+     11.4,
+     6.4
+    ]
+   },
+   "px000": 3822,
+   "skinColouredPx": 16821,
+   "skinColouredPxThatWere000": 0,
+   "groups": [
+    {
+     "box": [
+      758,
+      621,
+      770,
+      628
+     ],
+     "px": 84,
+     "pxThatDiffer": 0,
+     "skinColouredLanded": 61,
+     "skinColouredHere": 61,
+     "px000Landed": 0,
+     "px000Here": 0
+    },
+    {
+     "box": [
+      848,
+      571,
+      856,
+      579
+     ],
+     "px": 64,
+     "pxThatDiffer": 0,
+     "skinColouredLanded": 15,
+     "skinColouredHere": 15,
+     "px000Landed": 7,
+     "px000Here": 7
+    },
+    {
+     "box": [
+      857,
+      583,
+      861,
+      587
+     ],
+     "px": 16,
+     "pxThatDiffer": 0,
+     "skinColouredLanded": 12,
+     "skinColouredHere": 12,
+     "px000Landed": 0,
+     "px000Here": 0
+    },
+    {
+     "box": [
+      755,
+      612,
+      756,
+      615
+     ],
+     "px": 3,
+     "pxThatDiffer": 0,
+     "skinColouredLanded": 3,
+     "skinColouredHere": 3,
+     "px000Landed": 0,
+     "px000Here": 0
+    }
+   ]
+  },
+  "out-lining": {
+   "file": "film.out-lining.widest.gl.png",
+   "sha256": "2084410477943b29b1d9c1705d8a67df0dd97e4e9e8bb743c7c080e8f4c20177",
+   "head": {
+    "file": "/tmp/md/film.out-lining.glb",
+    "sha256": "d68ae775ede9bb2fa13e35de52d11ee6ec6d086dc459deca02be74da9753f6a2",
+    "timesAsked": 1
+   },
+   "pxThatDifferFromTheLanded": 3437,
+   "ofTheLanded000": {
+    "still000": 2978,
+    "skinColoured": 27,
+    "skinColouredMean": [
+     150.9,
+     123.0,
+     101.1
+    ],
+    "other": 919,
+    "otherMean": [
+     24.8,
+     16.3,
+     12.0
+    ]
+   },
+   "px000": 3801,
+   "skinColouredPx": 16882,
+   "skinColouredPxThatWere000": 27,
+   "groups": [
+    {
+     "box": [
+      758,
+      621,
+      770,
+      628
+     ],
+     "px": 84,
+     "pxThatDiffer": 54,
+     "skinColouredLanded": 61,
+     "skinColouredHere": 52,
+     "px000Landed": 0,
+     "px000Here": 0
+    },
+    {
+     "box": [
+      848,
+      571,
+      856,
+      579
+     ],
+     "px": 64,
+     "pxThatDiffer": 23,
+     "skinColouredLanded": 15,
+     "skinColouredHere": 15,
+     "px000Landed": 7,
+     "px000Here": 20
+    },
+    {
+     "box": [
+      857,
+      583,
+      861,
+      587
+     ],
+     "px": 16,
+     "pxThatDiffer": 8,
+     "skinColouredLanded": 12,
+     "skinColouredHere": 7,
+     "px000Landed": 0,
+     "px000Here": 0
+    },
+    {
+     "box": [
+      755,
+      612,
+      756,
+      615
+     ],
+     "px": 3,
+     "pxThatDiffer": 2,
+     "skinColouredLanded": 3,
+     "skinColouredHere": 3,
+     "px000Landed": 0,
+     "px000Here": 0
+    }
+   ]
+  },
+  "out-both": {
+   "file": "film.out-both.widest.gl.png",
+   "sha256": "2faa1f7ee9b8283f607668f132a002ef1c47cfc0e6d75a1cf665de097f05ed72",
+   "head": {
+    "file": "/tmp/md/film.out-both.glb",
+    "sha256": "1630af9e032385571002acbaeec1e1302dd12087ac3cdbb577b41f889e891087",
+    "timesAsked": 1
+   },
+   "pxThatDifferFromTheLanded": 7124,
+   "ofTheLanded000": {
+    "still000": 250,
+    "skinColoured": 105,
+    "skinColouredMean": [
+     160.8,
+     132.1,
+     109.8
+    ],
+    "other": 3569,
+    "otherMean": [
+     28.0,
+     18.8,
+     13.8
+    ]
+   },
+   "px000": 250,
+   "skinColouredPx": 16943,
+   "skinColouredPxThatWere000": 105,
+   "groups": [
+    {
+     "box": [
+      758,
+      621,
+      770,
+      628
+     ],
+     "px": 84,
+     "pxThatDiffer": 54,
+     "skinColouredLanded": 61,
+     "skinColouredHere": 52,
+     "px000Landed": 0,
+     "px000Here": 0
+    },
+    {
+     "box": [
+      848,
+      571,
+      856,
+      579
+     ],
+     "px": 64,
+     "pxThatDiffer": 30,
+     "skinColouredLanded": 15,
+     "skinColouredHere": 17,
+     "px000Landed": 7,
+     "px000Here": 0
+    },
+    {
+     "box": [
+      857,
+      583,
+      861,
+      587
+     ],
+     "px": 16,
+     "pxThatDiffer": 8,
+     "skinColouredLanded": 12,
+     "skinColouredHere": 7,
+     "px000Landed": 0,
+     "px000Here": 0
+    },
+    {
+     "box": [
+      755,
+      612,
+      756,
+      615
+     ],
+     "px": 3,
+     "pxThatDiffer": 2,
+     "skinColouredLanded": 3,
+     "skinColouredHere": 3,
+     "px000Landed": 0,
+     "px000Here": 0
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,120 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/mouth_draws_px.py",
+ "box": [
+  700,
+  515,
+  885,
+  615
+ ],
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 26.3
+ },
+ "face": {
+  "name": "laughPeakA62f",
+  "shapes": {
+   "jawOpen": 0.6,
+   "mouthSmileLeft": 1,
+   "mouthSmileRight": 1,
+   "cheekSquintLeft": 0.75,
+   "cheekSquintRight": 0.75,
+   "mouthLowerDownLeft": 1,
+   "mouthLowerDownRight": 1,
+   "mouthUpperUpLeft": 0.25,
+   "mouthUpperUpRight": 0.25,
+   "browOuterUpLeft": 0.34,
+   "browOuterUpRight": 0.38,
+   "browInnerUp": 0.36
+  },
+  "shapesSetOnHowManyMeshes": {
+   "jawOpen": 2,
+   "mouthSmileLeft": 1,
+   "mouthSmileRight": 2,
+   "mouthLowerDownLeft": 1,
+   "mouthLowerDownRight": 1,
+   "mouthUpperUpLeft": 1,
+   "mouthUpperUpRight": 1,
+   "browInnerUp": 1,
+   "browOuterUpLeft": 1,
+   "browOuterUpRight": 1,
+   "cheekSquintLeft": 1,
+   "cheekSquintRight": 1
+  },
+  "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+ },
+ "drawer": "gl",
+ "page": {
+  "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+  "parents": [
+   "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+  ],
+  "filesThatDifferFromTheCommit": 0
+ },
+ "landed": {
+  "file": "landed.rough.the_laugh.gl.png",
+  "sha256": "0001aec59785e6ec915c452eedca3d29e9abd837c42ac2d4ce9491352c2b173c",
+  "head": {
+   "file": "/tmp/cn/d2.rough.glb",
+   "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+   "timesAsked": 1
+  },
+  "px000": 3913,
+  "pxUnderLum30": 5097,
+  "skinColouredPx": 12314
+ },
+ "stills": {
+  "paint": {
+   "file": "rough.paint.laugh.gl.png",
+   "sha256": "9904462d1b11ede235e82c8c1dcf7bf441b0607086f75591d382801936cb405c",
+   "head": {
+    "file": "/tmp/md/rough.paint.glb",
+    "sha256": "08b6bb9ef1874063a6818a454ee017db890202306b9e3bedc1cac6adaec21da8",
+    "timesAsked": 1
+   },
+   "magentaPx": 4587,
+   "theirBox": [
+    747,
+    525,
+    863,
+    593
+   ],
+   "ofThem000InTheLanded": 1843,
+   "ofThemUnderLum30InTheLanded": 2341,
+   "ofThemLum30OrMoreInTheLanded": 2246,
+   "landed000NotMagenta": 2070,
+   "landedUnderLum30NotMagenta": 2756,
+   "pxThatDifferFromTheLandedAndAreNotMagenta": 396,
+   "groups": []
+  },
+  "out-node": {
+   "file": "rough.out-node.laugh.gl.png",
+   "sha256": "8b18c79cb35a87aec9074ae49a66254505547105f977f851b9903501ded63f00",
+   "head": {
+    "file": "/tmp/md/rough.out-node.glb",
+    "sha256": "a9efcecce1d3d78596f1b7852b112759c91aad5105f931b7311da89c272928f2",
+    "timesAsked": 1
+   },
+   "pxThatDifferFromTheLanded": 2915,
+   "ofTheLanded000": {
+    "still000": 3913,
+    "skinColoured": 0,
+    "skinColouredMean": null,
+    "other": 0,
+    "otherMean": null
+   },
+   "px000": 6877,
+   "skinColouredPx": 10115,
+   "skinColouredPxThatWere000": 0,
+   "groups": []
+  }
+ }
+}
