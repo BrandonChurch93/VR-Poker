@@ -1,0 +1,316 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/seat_hair_light.py",
+ "box_x0_y0_x1_y1": [
+  1550,
+  412,
+  1725,
+  455
+ ],
+ "hairPx": "not (r over 110 and r - b over 30 and g over 90)",
+ "shrinkPx": 2,
+ "L": "(greatest + least of 8-bit r, g, b) / 2, 0..255",
+ "bars": {
+  "meanL_within": 1.5,
+  "darkestTenth_within": 3.0
+ },
+ "his": {
+  "still": "his.rough.x1.rest.toPlayer.png",
+  "stillSha256": "1260a55e619fdb3043dbb8cb5f6ca834534badd66e48acfc957ec0f990fe4b93",
+  "record": {
+   "head": {
+    "file": "/tmp/earp/g3/his.inframe.glb",
+    "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+    "bytes": 94761108,
+    "howItStands": "Brandon's file from its arrays, already in the head file's frame, under <man>_head with the built head's draws hidden; drawn by the built head's material as the page patched it, his colour and normal pictures put in",
+    "trianglesLoaded": 3088604,
+    "builtDrawsHidden": [
+     "eyeball_L",
+     "eyeball_R",
+     "head",
+     "mouth"
+    ],
+    "drawnByTheHeadsMaterial": {
+     "from": "donnie_clay_face",
+     "patchedOnBeforeCompile": true,
+     "patchedCacheKey": true,
+     "roughness": 0.72,
+     "metalness": 0,
+     "draws": [
+      {
+       "draw": "his_file_from_arrays",
+       "hisMaterial": "tripo_material_d80c96f8-d76e-4d0a-90ef-816611d148ee",
+       "hisRoughnessWas": 1,
+       "hisRoughnessPictureDropped": true,
+       "hisMetalnessWas": 1
+      }
+     ]
+    }
+   },
+   "checkout": {
+    "commit": "63b0103dd48b9e148c35fcb206824f68a80da677",
+    "filesThatDifferFromTheCommit": 0
+   },
+   "view": {
+    "name": "toPlayer",
+    "yaw": 30.09,
+    "pitch": 0.55
+   },
+   "turn": "the head's whole turn in the room"
+  }
+ },
+ "hisHairPxInTheBox": 7334,
+ "kinds": {
+  "landed": {
+   "still": "landed.rough.x1.rest.toPlayer.png",
+   "stillSha256": "5c6775320b81c99d099d95e1280dd4faa3265512641d9bbcab07a1df7bad6a71",
+   "record": {
+    "head": {
+     "file": "/tmp/earp/iv/donnie-head.rough.landed.glb",
+     "sha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+     "bytes": 3530536,
+     "timesAsked": 1
+    },
+    "checkout": {
+     "commit": "63b0103dd48b9e148c35fcb206824f68a80da677",
+     "filesThatDifferFromTheCommit": 0
+    },
+    "view": {
+     "name": "toPlayer",
+     "yaw": 30.09,
+     "pitch": 0.55
+    },
+    "turn": "the head's whole turn in the room",
+    "cameraOfThisStill": {
+     "name": "x1",
+     "fov": 70,
+     "aim": [
+      0,
+      1.25,
+      -0.88
+     ]
+    }
+   },
+   "hairPxInTheBox": 7345,
+   "pxMeasured": 6478,
+   "his": {
+    "meanL": 42.59,
+    "darkestTenth_meanL": 4.13,
+    "tenthHundredthOfL": 5.5,
+    "meanRgb": [
+     54.23,
+     31.17,
+     31.64
+    ],
+    "meanGrey_rgbOver3": 39.01,
+    "meanCieLstar": 15.1,
+    "pxUnder_L20": 1951
+   },
+   "this": {
+    "meanL": 43.54,
+    "darkestTenth_meanL": 3.94,
+    "tenthHundredthOfL": 5.0,
+    "meanRgb": [
+     55.45,
+     31.8,
+     32.6
+    ],
+    "meanGrey_rgbOver3": 39.95,
+    "meanCieLstar": 15.51,
+    "pxUnder_L20": 1985
+   },
+   "meanL_minusHis": 0.95,
+   "darkestTenth_minusHis": -0.19,
+   "meanBarMet": true,
+   "darkBarMet": true
+  },
+  "sa4fhr100": {
+   "still": "sa4fhr100.rough.x1.rest.toPlayer.png",
+   "stillSha256": "c3772c19b597c0af0143bd78d4660a6a03fa86773fca5307faedc5557f6f7e5e",
+   "record": {
+    "head": {
+     "file": "/tmp/earp/d2/sa4fhr100.glb",
+     "sha256": "60b319f94cc65f579374697c940229538d2f8d7186c3edafd5a5a36063e10b22",
+     "bytes": 3542324,
+     "timesAsked": 1
+    },
+    "checkout": {
+     "commit": "6de2ef3303c51553d56e670cb9c3acc4440c6077",
+     "filesThatDifferFromTheCommit": 0
+    },
+    "view": {
+     "name": "toPlayer",
+     "yaw": 30.09,
+     "pitch": 0.55
+    },
+    "turn": "the head's whole turn in the room",
+    "cameraOfThisStill": {
+     "name": "x1",
+     "fov": 70,
+     "aim": [
+      0,
+      1.25,
+      -0.88
+     ]
+    }
+   },
+   "hairPxInTheBox": 7345,
+   "pxMeasured": 6478,
+   "his": {
+    "meanL": 42.59,
+    "darkestTenth_meanL": 4.13,
+    "tenthHundredthOfL": 5.5,
+    "meanRgb": [
+     54.23,
+     31.17,
+     31.64
+    ],
+    "meanGrey_rgbOver3": 39.01,
+    "meanCieLstar": 15.1,
+    "pxUnder_L20": 1951
+   },
+   "this": {
+    "meanL": 42.44,
+    "darkestTenth_meanL": 3.94,
+    "tenthHundredthOfL": 5.0,
+    "meanRgb": [
+     54.28,
+     30.71,
+     31.83
+    ],
+    "meanGrey_rgbOver3": 38.94,
+    "meanCieLstar": 15.03,
+    "pxUnder_L20": 1991
+   },
+   "meanL_minusHis": -0.15,
+   "darkestTenth_minusHis": -0.19,
+   "meanBarMet": true,
+   "darkBarMet": true
+  },
+  "sa4fhr97": {
+   "still": "sa4fhr97.rough.x1.rest.toPlayer.png",
+   "stillSha256": "bd5dee5fc01dff334c2dbccefba168f7893a7c5a6fd4699f375a47f7c1f4be50",
+   "record": {
+    "head": {
+     "file": "/tmp/earp/d2/sa4fhr97.glb",
+     "sha256": "1ff4675c08b86753c65441acf904f4f933d3fe9eb73025ed8823e0e39ec9bbe6",
+     "bytes": 3542328,
+     "timesAsked": 1
+    },
+    "checkout": {
+     "commit": "6de2ef3303c51553d56e670cb9c3acc4440c6077",
+     "filesThatDifferFromTheCommit": 0
+    },
+    "view": {
+     "name": "toPlayer",
+     "yaw": 30.09,
+     "pitch": 0.55
+    },
+    "turn": "the head's whole turn in the room",
+    "cameraOfThisStill": {
+     "name": "x1",
+     "fov": 70,
+     "aim": [
+      0,
+      1.25,
+      -0.88
+     ]
+    }
+   },
+   "hairPxInTheBox": 7345,
+   "pxMeasured": 6478,
+   "his": {
+    "meanL": 42.59,
+    "darkestTenth_meanL": 4.13,
+    "tenthHundredthOfL": 5.5,
+    "meanRgb": [
+     54.23,
+     31.17,
+     31.64
+    ],
+    "meanGrey_rgbOver3": 39.01,
+    "meanCieLstar": 15.1,
+    "pxUnder_L20": 1951
+   },
+   "this": {
+    "meanL": 42.49,
+    "darkestTenth_meanL": 3.94,
+    "tenthHundredthOfL": 5.0,
+    "meanRgb": [
+     54.33,
+     30.76,
+     31.86
+    ],
+    "meanGrey_rgbOver3": 38.98,
+    "meanCieLstar": 15.06,
+    "pxUnder_L20": 1990
+   },
+   "meanL_minusHis": -0.1,
+   "darkestTenth_minusHis": -0.19,
+   "meanBarMet": true,
+   "darkBarMet": true
+  },
+  "sa2fhr100": {
+   "still": "sa2fhr100.rough.x1.rest.toPlayer.png",
+   "stillSha256": "2488bbf747b9a802cffddfee93883d7a81d84f9fca49b1699f1d424d0846ea3f",
+   "record": {
+    "head": {
+     "file": "/tmp/earp/d2/sa2fhr100.glb",
+     "sha256": "7f8fa74d431f105fe618af18cc9cc4595ef66a79a3527bae5d128f148f479cd1",
+     "bytes": 3542564,
+     "timesAsked": 1
+    },
+    "checkout": {
+     "commit": "6de2ef3303c51553d56e670cb9c3acc4440c6077",
+     "filesThatDifferFromTheCommit": 0
+    },
+    "view": {
+     "name": "toPlayer",
+     "yaw": 30.09,
+     "pitch": 0.55
+    },
+    "turn": "the head's whole turn in the room",
+    "cameraOfThisStill": {
+     "name": "x1",
+     "fov": 70,
+     "aim": [
+      0,
+      1.25,
+      -0.88
+     ]
+    }
+   },
+   "hairPxInTheBox": 7345,
+   "pxMeasured": 6478,
+   "his": {
+    "meanL": 42.59,
+    "darkestTenth_meanL": 4.13,
+    "tenthHundredthOfL": 5.5,
+    "meanRgb": [
+     54.23,
+     31.17,
+     31.64
+    ],
+    "meanGrey_rgbOver3": 39.01,
+    "meanCieLstar": 15.1,
+    "pxUnder_L20": 1951
+   },
+   "this": {
+    "meanL": 42.44,
+    "darkestTenth_meanL": 3.94,
+    "tenthHundredthOfL": 5.0,
+    "meanRgb": [
+     54.28,
+     30.71,
+     31.83
+    ],
+    "meanGrey_rgbOver3": 38.94,
+    "meanCieLstar": 15.03,
+    "pxUnder_L20": 1991
+   },
+   "meanL_minusHis": -0.15,
+   "darkestTenth_minusHis": -0.19,
+   "meanBarMet": true,
+   "darkBarMet": true
+  }
+ }
+}

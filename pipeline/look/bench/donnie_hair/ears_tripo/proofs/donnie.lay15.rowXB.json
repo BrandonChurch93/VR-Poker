@@ -1,0 +1,57 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/crown_ripple_blocks.py",
+ "box": [
+  930,
+  345,
+  1280,
+  500
+ ],
+ "blockPx": 16,
+ "finePx": 1.0,
+ "broadPx": 10.0,
+ "hairPx": "lum under 100 and red under 140, worn in 3 px; a block is read where half its px or more are hair",
+ "stills": {
+  "his": {
+   "still": "his.rough.x3.rest.rest.png",
+   "stillSha256": "f5bdec70c808cbce1b6fbf0685adce3eb24052b65d70df8af67b2ffae72e0dce",
+   "blocksRead": 142,
+   "alongShare_middle": 0.0223,
+   "alongShare_90th": 0.1487,
+   "alongShare_most": 0.8156,
+   "blocksOverHisMost": 0,
+   "blocksOverHis90th": 15,
+   "hisMost": 0.8156,
+   "his90th": 0.1487,
+   "boxOfTheBlocksOverHisMost": null,
+   "blocksOverHisMost_x_y_share_meanLum": []
+  },
+  "landed": {
+   "still": "landed.rough.x3.rest.rest.png",
+   "stillSha256": "8ebc0c7aa5ec54792a9a5903eb2a56919176077a360334067eafdf380d2b7544",
+   "blocksRead": 142,
+   "alongShare_middle": 0.0625,
+   "alongShare_90th": 0.2292,
+   "alongShare_most": 0.6629,
+   "blocksOverHisMost": 0,
+   "blocksOverHis90th": 30,
+   "hisMost": 0.8156,
+   "his90th": 0.1487,
+   "boxOfTheBlocksOverHisMost": null,
+   "blocksOverHisMost_x_y_share_meanLum": []
+  },
+  "sa4fhr97": {
+   "still": "sa4fhr97.rough.x3.rest.rest.png",
+   "stillSha256": "4b59b4aefc96ec91c79e491720e13deb29e44a0794f91be4d3b89216f2655278",
+   "blocksRead": 142,
+   "alongShare_middle": 0.0594,
+   "alongShare_90th": 0.2213,
+   "alongShare_most": 0.6216,
+   "blocksOverHisMost": 0,
+   "blocksOverHis90th": 27,
+   "hisMost": 0.8156,
+   "his90th": 0.1487,
+   "boxOfTheBlocksOverHisMost": null,
+   "blocksOverHisMost_x_y_share_meanLum": []
+  }
+ }
+}
