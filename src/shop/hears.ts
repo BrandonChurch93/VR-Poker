@@ -327,10 +327,13 @@ const eyesHeight = (world: Readonly<World>, man: ManName): number => {
   return isPlace(head) ? head[1] : eyesOf(man)[1];
 };
 /**
- * A real wrist no further than this from the middle of a man's built head (world.men.<man>.head) is on his head,
- * held back or not: the radius of the ball the hands stand round a head (src/hands/table-port.ts, r 0.13). The
- * shop's own measure (the lead's B2863, 4): the hands' ball stood at the layout's stand-in eyes, 0.12 to 0.17 m
- * under the built head, and a hand on the built crown met nothing.
+ * A STAND-IN (the lead's B2911, 2), to be struck in the commit that takes the hands' head ball under the shop's
+ * branch. A real wrist no further than this from the middle of a man's built head (world.men.<man>.head) is on his
+ * head, held back or not. The number is the hands' OLD radius of a head's ball (src/hands/table-port.ts, r 0.13)
+ * and must not live in two places: while the hands' ball stands at the layout's stand-in eyes, 0.12 to 0.17 m
+ * under the built head, a hand on the built crown is held back by nothing and blockedBy names no man there. With
+ * the hands' ball at the built head, blockedBy.man alone is the witness, and the two crown rows of
+ * tests/shop.by-hands.test.ts pass with this out. src/shop/HEARS.md has the table of these constants.
  */
 export const HEAD_TOUCH_M = 0.13;
 /** A slow hand on a man has come to rest at or under this speed, metres a second: where it rests names the act. */

@@ -409,7 +409,7 @@ describe("a bare hand on a man: the right wrist led to him (kit/13-SHOP.md, sect
     const got = play(n, 2 * ticks + hold + 120, null, "right");
     expect(
       got.heard.filter((e) => e.startsWith("hands.")),
-      `the hand on ${man} is to raise ${event} once. The hands held the clay hand back (world.hands.more.right.blocked) on ${got.heldBack} ticks; the shop heard: ${got.heard.join(", ") || "nothing"}`,
+      `the hand on ${man} is to raise ${event} once. The hands held the clay hand back (world.hands.more.right.blocked) on ${got.heldBack} ticks; on the crown of a built head the shop hears by HEAD_TOUCH_M, a STAND-IN until the hands' head ball stands at the built head (the lead's B2911, 2); the shop heard: ${got.heard.join(", ") || "nothing"}`,
     ).toEqual([event]);
   });
 });
