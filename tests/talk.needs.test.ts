@@ -1,8 +1,8 @@
 // THE NEEDS OF EVERY LINE BEGUN, READ ON THE NIGHT ITSELF (the lead's B1954, point 3).
 // kit/11-TALK.md, section 3: "A moment or entry whose `needs` are not all true is not played." The checker of
 // section 9 (src/talk/check.ts) reads only what was said and cannot tell whether a line's needs were true. This
-// row can: it plays the game's own night on paper (src/game/night.ts, the talk as its hook) for seeds 2, 3 and
-// 1987, keeps what the talk was told and what the table looked like on each tick, and for every line begun reads
+// row can: it plays the game's own night on paper (src/game/night.ts, the talk as its hook) for seeds 1 to 10
+// and 1987 (the lead's B2002, point 2: widened from seeds 2, 3 and 1987, which are the three kept nights), keeps what the talk was told and what the table looked like on each tick, and for every line begun reads
 // each named condition of its moment and of its entry by the row's own reading of the night, not the engine's.
 //
 // How each condition is read (the tests themselves are the ones of src/talk/conditions.ts; the facts are the row's):
@@ -31,7 +31,7 @@ import { conditionTrue, type ConditionFacts } from "../src/talk/conditions";
 import { MOMENT } from "../src/talk/data";
 import type { Happening, Man, Said, Seat, TableView } from "../src/talk/facts";
 
-const SEEDS = [2, 3, 1987];
+const SEEDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1987];
 const SEATS: Seat[] = ["You", "Donnie", "Sal", "Vince"];
 const G = config.game;
 
