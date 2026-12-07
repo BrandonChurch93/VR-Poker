@@ -22,7 +22,7 @@
   "film": {
    "tool": "pipeline/heads/donnie/tripo/lip_profile.py",
    "head": "donnie-head.film.glb",
-   "headSha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
+   "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
    "skinTriangles": 18675,
    "mixes": {
     "laughPeak": {
@@ -1151,7 +1151,7 @@
   "rough": {
    "tool": "pipeline/heads/donnie/tripo/lip_profile.py",
    "head": "donnie-head.rough.glb",
-   "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+   "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
    "skinTriangles": 7241,
    "mixes": {
     "laughPeak": {

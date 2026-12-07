@@ -4,7 +4,7 @@
   "film": {
    "tool": "pipeline/heads/donnie/tripo/doubled_rows_cover.py",
    "head": "donnie-head.film.glb",
-   "headSha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
+   "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
    "viewer": {
     "kind": "the camera of a still, put into the head's frame",
     "cameraPlaceM": [
@@ -66,7 +66,7 @@
       "by": "pipeline/heads/donnie/tripo/held_px_trace.py on one still: each px of a box traced to the triangle the page draws there",
       "still": {
        "file": "film.laugh.png",
-       "sha256": "6737689197e66e97ef7d70f6c983e644f7dea7197ad8a18d2ea54523fb72fb3d"
+       "sha256": "61d4a28f9b8e700684138afd27ef98851fc3e32b0eb84196ea03e8c82179ca0e"
       },
       "camera": {
        "placeM": [
@@ -119,7 +119,7 @@
   "rough": {
    "tool": "pipeline/heads/donnie/tripo/doubled_rows_cover.py",
    "head": "donnie-head.rough.glb",
-   "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+   "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
    "viewer": {
     "kind": "the camera of a still, put into the head's frame",
     "cameraPlaceM": [
@@ -173,7 +173,7 @@
      },
      "pairsJustInFrontOfTheSkin": 0,
      "they": [],
-     "pairsCoveredAtRestWithAPlaceNotCoveredAtTheMix": 64,
+     "pairsCoveredAtRestWithAPlaceNotCoveredAtTheMix": 65,
      "onThePage": {
       "pxDrawnOverTheSkinByARowThatLiesUnderItAtRest": 19,
       "thosePx": [
@@ -494,7 +494,7 @@
       "by": "pipeline/heads/donnie/tripo/held_px_trace.py on one still: each px of a box traced to the triangle the page draws there",
       "still": {
        "file": "rough.laugh.png",
-       "sha256": "bab355f200e13c8a8cf74f5ac39e204dc5c412c8bb2770a0e31bdb24010a9730"
+       "sha256": "0001aec59785e6ec915c452eedca3d29e9abd837c42ac2d4ce9491352c2b173c"
       },
       "camera": {
        "placeM": [

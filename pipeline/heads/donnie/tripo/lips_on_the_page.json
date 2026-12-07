@@ -8,7 +8,7 @@
    ],
    "filesThatDifferFromTheCommit": 0
   },
-  "says": "a scratch commit never pushed: the joiner's tip 2e3f4fe7c4ede78ab40fc1f389256ea027124119 of agent/whole-game-scratch-next21 with the two head files of agent/head-donnie 6b59d6648feb7912a0102e6b0ee2a1688a6c5f2d laid over public/assets/men/. It holds the faces' a62fce9cb, 689a0fa4 and 60902dfd and the light's 4afd7ee6, 2ed3193b and 789537d1; src/world/lights.ts sha256 02b89821. The laugh's peak is laid by hand with the shapes the faces' a62fce9cb lays. B2711 (1): rough's two stills were drawn again on this same scratch commit with this folder's rough file of commit 86a104daa63137d59b26e2e75aadfe04d1a7f217 (sha256 fa1c1f2c, the corner rows back) handed to ring_still.mjs by --head; film's stills and readings are those of the reading before (film sha256 e5d84f06, not changed).",
+  "says": "a scratch commit never pushed: the joiner's tip 2e3f4fe7c4ede78ab40fc1f389256ea027124119 of agent/whole-game-scratch-next21 with the two head files of agent/head-donnie 6b59d6648feb7912a0102e6b0ee2a1688a6c5f2d laid over public/assets/men/. It holds the faces' a62fce9cb, 689a0fa4 and 60902dfd and the light's 4afd7ee6, 2ed3193b and 789537d1; src/world/lights.ts sha256 02b89821. The laugh's peak is laid by hand with the shapes the faces' a62fce9cb lays. B2834 (2): the four stills were drawn again on this same scratch commit with this folder's head files handed to ring_still.mjs by --head: rough of commit b4aebe5aac6b24d6806396e0e0729ad4478fe793 (sha256 22389dbb) and film of commit 3e1e7bad799013f47d8f01de12b5037be18e8e15 (sha256 e4ee031d).",
   "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
   "drawerAsked": [
    "gl"
@@ -256,7 +256,7 @@
  },
  "tiers": {
   "film": {
-   "headSha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
+   "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
    "rest": {
     "still": "film.rest.png",
     "stillSha256": "12f163d9d439b02e8362d486546941396224ffe3d5636f41123d0d0a60c76d0e",
@@ -379,11 +379,11 @@
        {
         "name": "skin",
         "y": [
-         451,
+         449,
          504
         ],
-        "rows": 54,
-        "lum": 113.5
+        "rows": 56,
+        "lum": 117.2
        },
        {
         "name": "mustache",
@@ -443,10 +443,10 @@
         "name": "skin",
         "y": [
          570,
-         716
+         714
         ],
-        "rows": 147,
-        "lum": 156.1
+        "rows": 145,
+        "lum": 155.7
        }
       ]
      },
@@ -517,11 +517,11 @@
        {
         "name": "skin",
         "y": [
-         451,
+         449,
          482
         ],
-        "rows": 32,
-        "lum": 149.8
+        "rows": 34,
+        "lum": 152.9
        },
        {
         "name": "lining",
@@ -608,10 +608,10 @@
         "name": "skin",
         "y": [
          568,
-         716
+         714
         ],
-        "rows": 149,
-        "lum": 149.9
+        "rows": 147,
+        "lum": 149.4
        }
       ]
      },
@@ -678,11 +678,11 @@
        {
         "name": "skin",
         "y": [
-         451,
+         449,
          483
         ],
-        "rows": 33,
-        "lum": 139.8
+        "rows": 35,
+        "lum": 142.1
        },
        {
         "name": "lining",
@@ -751,10 +751,10 @@
         "name": "skin",
         "y": [
          564,
-         716
+         714
         ],
-        "rows": 153,
-        "lum": 172.8
+        "rows": 151,
+        "lum": 172.7
        }
       ]
      }
@@ -795,7 +795,7 @@
    },
    "laugh": {
     "still": "film.laugh.png",
-    "stillSha256": "6737689197e66e97ef7d70f6c983e644f7dea7197ad8a18d2ea54523fb72fb3d",
+    "stillSha256": "61d4a28f9b8e700684138afd27ef98851fc3e32b0eb84196ea03e8c82179ca0e",
     "camera": {
      "placeM": [
       0,
@@ -1264,10 +1264,10 @@
        "byName": {
         "lining": {
          "rows": 42,
-         "lum": 15.0
+         "lum": 19.9
         }
        },
-       "rowsUnderLum40": 38,
+       "rowsUnderLum40": 37,
        "asPartOfTheMustachesWidth": 0.2239
       },
       "lowerLip": {
@@ -1325,7 +1325,7 @@
          566
         ],
         "rows": 42,
-        "lum": 15.0
+        "lum": 19.9
        },
        {
         "name": "lowerLip",
@@ -1384,7 +1384,7 @@
    }
   },
   "rough": {
-   "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+   "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
    "rest": {
     "still": "rough.rest.png",
     "stillSha256": "cf0ad13f0c3874b69bdc380a2a3ea09caea6e68bb8a61d4da53d47ea944f26b4",
@@ -1910,7 +1910,7 @@
    },
    "laugh": {
     "still": "rough.laugh.png",
-    "stillSha256": "bab355f200e13c8a8cf74f5ac39e204dc5c412c8bb2770a0e31bdb24010a9730",
+    "stillSha256": "0001aec59785e6ec915c452eedca3d29e9abd837c42ac2d4ce9491352c2b173c",
     "camera": {
      "placeM": [
       0,

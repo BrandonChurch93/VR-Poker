@@ -8,7 +8,7 @@
    ],
    "filesThatDifferFromTheCommit": 0
   },
-  "says": "a scratch commit never pushed: the joiner's tip 2e3f4fe7c4ede78ab40fc1f389256ea027124119 of agent/whole-game-scratch-next21 with the two head files of agent/head-donnie 6b59d6648feb7912a0102e6b0ee2a1688a6c5f2d laid over public/assets/men/. It holds the faces' a62fce9cb, 689a0fa4 and 60902dfd and the light's 4afd7ee6, 2ed3193b and 789537d1; src/world/lights.ts sha256 02b89821. The laugh's peak is laid by hand with the shapes the faces' a62fce9cb lays. B2711 (1): rough's two stills were drawn again on this same scratch commit with this folder's rough file of commit 86a104daa63137d59b26e2e75aadfe04d1a7f217 (sha256 fa1c1f2c, the corner rows back) handed to ring_still.mjs by --head; film's stills and readings are those of the reading before (film sha256 e5d84f06, not changed).",
+  "says": "a scratch commit never pushed: the joiner's tip 2e3f4fe7c4ede78ab40fc1f389256ea027124119 of agent/whole-game-scratch-next21 with the two head files of agent/head-donnie 6b59d6648feb7912a0102e6b0ee2a1688a6c5f2d laid over public/assets/men/. It holds the faces' a62fce9cb, 689a0fa4 and 60902dfd and the light's 4afd7ee6, 2ed3193b and 789537d1; src/world/lights.ts sha256 02b89821. The laugh's peak is laid by hand with the shapes the faces' a62fce9cb lays. B2834 (2): the four stills were drawn again on this same scratch commit with this folder's head files handed to ring_still.mjs by --head: rough of commit b4aebe5aac6b24d6806396e0e0729ad4478fe793 (sha256 22389dbb) and film of commit 3e1e7bad799013f47d8f01de12b5037be18e8e15 (sha256 e4ee031d).",
   "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
   "drawerAsked": [
    "gl"
@@ -443,7 +443,7 @@
  },
  "tiers": {
   "film": {
-   "headSha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
+   "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
    "rest": {
     "tool": "pipeline/heads/donnie/tripo/lower_lip_colour.py",
     "picture": "film.rest.png",
@@ -753,7 +753,7 @@
    "laugh": {
     "tool": "pipeline/heads/donnie/tripo/lower_lip_colour.py",
     "picture": "film.laugh.png",
-    "pictureSha256": "6737689197e66e97ef7d70f6c983e644f7dea7197ad8a18d2ea54523fb72fb3d",
+    "pictureSha256": "61d4a28f9b8e700684138afd27ef98851fc3e32b0eb84196ea03e8c82179ca0e",
     "lipsRowsFrom": "lips_on_the_page.py on that still and this head file",
     "mustachePx": 190.1,
     "skinRows": 40,
@@ -997,8 +997,8 @@
        "overTheSkin": 1.125
       },
       "lumOfEachRowFromTwoOverTheLipDown": [
-       169,
-       188,
+       179,
+       190,
        193,
        193,
        195,
@@ -1060,7 +1060,7 @@
    }
   },
   "rough": {
-   "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+   "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
    "rest": {
     "tool": "pipeline/heads/donnie/tripo/lower_lip_colour.py",
     "picture": "rough.rest.png",
@@ -1372,7 +1372,7 @@
    "laugh": {
     "tool": "pipeline/heads/donnie/tripo/lower_lip_colour.py",
     "picture": "rough.laugh.png",
-    "pictureSha256": "bab355f200e13c8a8cf74f5ac39e204dc5c412c8bb2770a0e31bdb24010a9730",
+    "pictureSha256": "0001aec59785e6ec915c452eedca3d29e9abd837c42ac2d4ce9491352c2b173c",
     "lipsRowsFrom": "lips_on_the_page.py on that still and this head file",
     "mustachePx": 188.7,
     "skinRows": 40,
