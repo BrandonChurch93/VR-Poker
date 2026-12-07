@@ -24,7 +24,7 @@ const donniePeakLaughWeights = (): Record<string, number> => {
   return out;
 };
 
-const measureChinDropMm = (glbPath: string, weights: Record<string, number>) => {
+const loadChinReader = (glbPath: string) => {
   const meshes = readHeadGlb(glbPath);
   const head = meshes.get("head") ?? Array.from(meshes.values())[0]!;
   const def1 = deformMesh(head, { jawOpen: 1 });
@@ -40,39 +40,50 @@ const measureChinDropMm = (glbPath: string, weights: Record<string, number>) => 
       chinIdx = i;
     }
   }
-  const def = deformMesh(head, weights);
-  const dropMm = (head.base[chinIdx + 1]! - def[chinIdx + 1]!) * 1000;
-  let jawDeg: number | null = null;
   const lt = meshes.get("teeth_lower");
-  if (lt) {
-    const dt = deformMesh(lt, weights);
-    const n = lt.base.length / 3;
-    let cy0 = 0, cz0 = 0, cy1 = 0, cz1 = 0;
-    for (let i = 0; i < lt.base.length; i += 3) {
-      cy0 += lt.base[i + 1]!; cz0 += lt.base[i + 2]!;
-      cy1 += dt[i + 1]!; cz1 += dt[i + 2]!;
+  return (weights: Record<string, number>) => {
+    const def = deformMesh(head, weights);
+    const dropMm = (head.base[chinIdx + 1]! - def[chinIdx + 1]!) * 1000;
+    let jawDeg: number | null = null;
+    if (lt) {
+      const dt = deformMesh(lt, weights);
+      const n = lt.base.length / 3;
+      let cy0 = 0, cz0 = 0, cy1 = 0, cz1 = 0;
+      for (let i = 0; i < lt.base.length; i += 3) {
+        cy0 += lt.base[i + 1]!; cz0 += lt.base[i + 2]!;
+        cy1 += dt[i + 1]!; cz1 += dt[i + 2]!;
+      }
+      cy0 /= n; cz0 /= n; cy1 /= n; cz1 /= n;
+      let num = 0, den = 0;
+      for (let i = 0; i < lt.base.length; i += 3) {
+        const y0 = lt.base[i + 1]! - cy0, z0 = lt.base[i + 2]! - cz0;
+        const y1 = dt[i + 1]! - cy1, z1 = dt[i + 2]! - cz1;
+        num += y0 * z1 - z0 * y1;
+        den += y0 * y1 + z0 * z1;
+      }
+      jawDeg = Math.abs((Math.atan2(num, den) * 180) / Math.PI);
     }
-    cy0 /= n; cz0 /= n; cy1 /= n; cz1 /= n;
-    let num = 0, den = 0;
-    for (let i = 0; i < lt.base.length; i += 3) {
-      const y0 = lt.base[i + 1]! - cy0, z0 = lt.base[i + 2]! - cz0;
-      const y1 = dt[i + 1]! - cy1, z1 = dt[i + 2]! - cz1;
-      num += y0 * z1 - z0 * y1;
-      den += y0 * y1 + z0 * z1;
-    }
-    jawDeg = Math.abs((Math.atan2(num, den) * 180) / Math.PI);
-  }
-  return { dropMm, jawDeg };
+    return { dropMm, jawDeg };
+  };
 };
 
-describe("B2152 (4): Donnie's chin drop at widest speech <= laugh peak", () => {
-  it("Donnie's chin drops no farther at widest spoken line through faceAt than at his laugh peak", () => {
+describe("B2152 (4) / B2312 (5)(a): Donnie's chin drop at widest speech (highest jawOpen AND widest chin drop) <= laugh peak", () => {
+  it("Donnie's chin drops no farther at widest spoken line (by jawOpen and by viseme_aa chin drop) through faceAt than at his laugh peak", () => {
+    const glb = resolve("public/assets/men/donnie-head.film.glb");
+    const measureChinDropMm = loadChinReader(glb);
     const dir = resolve("public/faces");
     const files = readdirSync(dir).filter((f) => f.endsWith(".json") && f !== "index.json");
-    let worstFile = "";
-    let worstFrame = 0;
+    let worstJawFile = "";
+    let worstJawFrame = 0;
     let worstJaw = -1;
-    let worstWeights: Record<string, number> = {};
+    let worstJawWeights: Record<string, number> = {};
+
+    let worstDropFile = "";
+    let worstDropFrame = 0;
+    let worstDropMm = -1;
+    let worstDropJaw = 0;
+    let worstDropAA = 0;
+    let worstDropDeg: number | null = null;
 
     const dummyWorld = {
       seed: 1987,
@@ -88,39 +99,62 @@ describe("B2152 (4): Donnie's chin drop at widest speech <= laugh peak", () => {
       const raw = JSON.parse(readFileSync(resolve(dir, f), "utf8"));
       const perf = readPerformance(raw);
       if (!perf || perf.man !== "Donnie") continue;
-      let peakFrame = 0;
+      let peakJawFrame = 0;
       let peakJaw = -1;
+      let peakAAFrame = 0;
+      let peakAA = -1;
       const jawCurve = perf.curves.jawOpen;
+      const aaCurve = perf.curves.viseme_aa;
       for (let i = 0; i < perf.frames; i++) {
         const j = (typeof jawCurve === "number" ? jawCurve : (jawCurve?.[i] ?? 0)) / 255;
         if (j > peakJaw) {
           peakJaw = j;
-          peakFrame = i;
+          peakJawFrame = i;
+        }
+        const aa = (typeof aaCurve === "number" ? aaCurve : (aaCurve?.[i] ?? 0)) / 255;
+        if (aa > peakAA) {
+          peakAA = aa;
+          peakAAFrame = i;
         }
       }
-      if (peakJaw <= 0.3) continue;
-      const tick = 600 + Math.round((peakFrame / perf.hz) * config.clock.tickHz);
-      const w: FaceWorld = {
-        ...dummyWorld,
-        men: { ...dummyWorld.men, Donnie: { ...dummyWorld.men.Donnie, lineId: perf.id, lineSince: 600 } },
-      };
-      const face = faceAt({ man: "Donnie", world: w, tick, config, performance: perf, stepped: false });
-      const jaw = face.shapes.jawOpen ?? 0;
-      if (jaw > worstJaw) {
-        worstJaw = jaw;
-        worstFile = f;
-        worstFrame = peakFrame;
-        worstWeights = { ...face.shapes };
+      const cands = new Set<number>();
+      if (peakJaw > 0.3) cands.add(peakJawFrame);
+      if (peakAA > 0.5) cands.add(peakAAFrame);
+      for (const frame of cands) {
+        const tick = 600 + Math.round((frame / perf.hz) * config.clock.tickHz);
+        const w: FaceWorld = {
+          ...dummyWorld,
+          men: { ...dummyWorld.men, Donnie: { ...dummyWorld.men.Donnie, lineId: perf.id, lineSince: 600 } },
+        };
+        const face = faceAt({ man: "Donnie", world: w, tick, config, performance: perf, stepped: false });
+        const jaw = face.shapes.jawOpen ?? 0;
+        if (jaw > worstJaw) {
+          worstJaw = jaw;
+          worstJawFile = f;
+          worstJawFrame = frame;
+          worstJawWeights = { ...face.shapes };
+        }
+        const m = measureChinDropMm(face.shapes);
+        if (m.dropMm > worstDropMm) {
+          worstDropMm = m.dropMm;
+          worstDropFile = f;
+          worstDropFrame = frame;
+          worstDropJaw = jaw;
+          worstDropAA = face.shapes.viseme_aa ?? 0;
+          worstDropDeg = m.jawDeg;
+        }
       }
     }
 
-    const glb = resolve("public/assets/men/donnie-head.film.glb");
     const laughWeights = donniePeakLaughWeights();
-    const speech = measureChinDropMm(glb, worstWeights);
-    const laugh = measureChinDropMm(glb, laughWeights);
+    const speechJaw = measureChinDropMm(worstJawWeights);
+    const laugh = measureChinDropMm(laughWeights);
     console.log(
-      `MEASURED B2152 (4) Donnie: widest speech ${worstFile}#${worstFrame} jawOpen=${worstJaw.toFixed(3)} chinDrop=${speech.dropMm.toFixed(2)}mm (${speech.jawDeg?.toFixed(2)}deg) vs laugh peak jawOpen=${(laughWeights.jawOpen ?? 0).toFixed(3)} chinDrop=${laugh.dropMm.toFixed(2)}mm (${laugh.jawDeg?.toFixed(2)}deg) | F3 ref=12.61mm`,
+      `MEASURED B2152 (4) / B2312 (5)(a) Donnie: highest-jawOpen ${worstJawFile}#${worstJawFrame} jawOpen=${worstJaw.toFixed(3)} chinDrop=${speechJaw.dropMm.toFixed(2)}mm (${speechJaw.jawDeg?.toFixed(2)}deg) | ` +
+        `widest-chin-drop ${worstDropFile}#${worstDropFrame} jawOpen=${worstDropJaw.toFixed(3)} viseme_aa=${worstDropAA.toFixed(3)} chinDrop=${worstDropMm.toFixed(2)}mm (${worstDropDeg?.toFixed(2)}deg) | ` +
+        `vs laugh peak jawOpen=${(laughWeights.jawOpen ?? 0).toFixed(3)} mouthUpperUp=${(laughWeights.mouthUpperUpLeft ?? 0).toFixed(3)} chinDrop=${laugh.dropMm.toFixed(2)}mm (${laugh.jawDeg?.toFixed(2)}deg) | F3 ref=12.61mm`,
     );
-    expect(speech.dropMm).toBeLessThanOrEqual(laugh.dropMm);
+    expect(speechJaw.dropMm, "highest-jawOpen speech chin drop <= laugh peak").toBeLessThanOrEqual(laugh.dropMm);
+    expect(worstDropMm, "widest viseme_aa speech chin drop <= laugh peak").toBeLessThanOrEqual(laugh.dropMm);
   });
 });

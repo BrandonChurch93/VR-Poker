@@ -815,9 +815,9 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
     },
   },
   Donnie: {
-    // B819 (2) / B2266 (1): peak matches Donnie head builder's Preset A (jawOpen 0.5, mouthSmile 1.0,
-    // cheekSquint 0.75, mouthLowerDown 1.0, mouthUpperUp 0.0), split across hold + pulse so the
-    // laugh still pulses with the sound's bursts. B2266 (1) took back 5264c163d's B2188 (4) change.
+    // B819 (2) / B2266 (1) / B2307 (4) / B2312 (5)(b): peak matches m23 middle cell chosen by both readers
+    // (jawOpen 0.60, mouthUpperUp 0.25, mouthSmile 1.0, cheekSquint 0.75, mouthLowerDown 1.0), split across
+    // hold + pulse so the laugh still pulses with the sound's bursts.
     hold: {
       mouthSmileLeft: 0.75,
       mouthSmileRight: 0.75,
@@ -837,15 +837,15 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
       noseSneerRight: 0.0,
     },
     pulse: {
-      jawOpen: 0.50,
+      jawOpen: 0.60,
       mouthSmileLeft: 0.25,
       mouthSmileRight: 0.25,
       cheekSquintLeft: 0.25,
       cheekSquintRight: 0.25,
       mouthLowerDownLeft: 0.60,
       mouthLowerDownRight: 0.60,
-      mouthUpperUpLeft: 0.0,
-      mouthUpperUpRight: 0.0,
+      mouthUpperUpLeft: 0.25,
+      mouthUpperUpRight: 0.25,
       eyeBlinkLeft: 0.0,
       eyeBlinkRight: 0.0,
       eyeSquintLeft: 0.0,
