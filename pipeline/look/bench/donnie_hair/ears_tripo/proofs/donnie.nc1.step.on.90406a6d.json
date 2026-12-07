@@ -1,0 +1,276 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/fold_texels_step.py",
+ "head": "donnie-head.rough.landed2.glb",
+ "headSha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+ "headBytes": 3530428,
+ "spec": "fold_texels_step.donnie.json",
+ "specSha256": "00b375f04c469028be0a009c4333fa6d99f470c227de66ed8ab3947af12d431e",
+ "edges": "4855-4860",
+ "edgesLargestGapMm": 0.0,
+ "foldOverDeg": 40,
+ "reachTexels": 1.0,
+ "texelsExpected": 17,
+ "texelsChanged": 17,
+ "texelsSetFromTheirOwnRow": 17,
+ "texelsSetToTheRowsLean": 0,
+ "farthestTakenFromTexels": 3.0,
+ "theNormalPicture": "donnie_clay_face-normal.rough",
+ "pxBox_x0_y0_x1_y1": [
+  274,
+  750,
+  297,
+  751
+ ],
+ "theNormalPictureIsNowPng": true,
+ "theOneLine": "two_heads_differ: 17 px of the normal picture, nothing else",
+ "everythingElseTheSame": true,
+ "out": "nc1step.glb",
+ "outSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+ "outBytes": 3542804,
+ "named": {
+  "4855-4860": {
+   "rows": [
+    11541,
+    11542
+   ],
+   "isAFold": true,
+   "leansApartDeg": 107.0,
+   "sides": {
+    "11541": {
+     "texelsWithinReach": 28,
+     "wrongSide": 17,
+     "alongX": "ooXXXXXXXXXXXooooooXXXXXXooo",
+     "leanOfTheRow_xyz": [
+      0.038,
+      0.878,
+      0.477
+     ],
+     "texels_x_y_rgb": [
+      [
+       272,
+       750,
+       150,
+       243,
+       176
+      ],
+      [
+       273,
+       750,
+       146,
+       211,
+       222
+      ],
+      [
+       274,
+       750,
+       125,
+       31,
+       210
+      ],
+      [
+       275,
+       750,
+       123,
+       9,
+       174
+      ],
+      [
+       276,
+       750,
+       123,
+       5,
+       161
+      ],
+      [
+       277,
+       750,
+       121,
+       2,
+       151
+      ],
+      [
+       278,
+       750,
+       120,
+       2,
+       151
+      ],
+      [
+       279,
+       750,
+       120,
+       3,
+       155
+      ],
+      [
+       280,
+       750,
+       123,
+       3,
+       154
+      ],
+      [
+       281,
+       750,
+       125,
+       2,
+       152
+      ],
+      [
+       282,
+       750,
+       123,
+       2,
+       147
+      ],
+      [
+       283,
+       750,
+       123,
+       1,
+       142
+      ],
+      [
+       284,
+       750,
+       123,
+       1,
+       139
+      ],
+      [
+       285,
+       750,
+       124,
+       232,
+       200
+      ],
+      [
+       286,
+       750,
+       128,
+       128,
+       255
+      ],
+      [
+       287,
+       750,
+       128,
+       127,
+       255
+      ],
+      [
+       288,
+       750,
+       126,
+       245,
+       177
+      ],
+      [
+       289,
+       750,
+       124,
+       245,
+       177
+      ],
+      [
+       290,
+       750,
+       123,
+       245,
+       177
+      ],
+      [
+       291,
+       750,
+       131,
+       2,
+       148
+      ],
+      [
+       292,
+       750,
+       123,
+       49,
+       228
+      ],
+      [
+       293,
+       750,
+       135,
+       3,
+       156
+      ],
+      [
+       294,
+       750,
+       133,
+       26,
+       204
+      ],
+      [
+       295,
+       750,
+       136,
+       5,
+       161
+      ],
+      [
+       296,
+       750,
+       131,
+       18,
+       193
+      ],
+      [
+       297,
+       750,
+       115,
+       212,
+       222
+      ],
+      [
+       298,
+       750,
+       112,
+       229,
+       203
+      ],
+      [
+       299,
+       750,
+       103,
+       222,
+       210
+      ]
+     ]
+    },
+    "11542": {
+     "texelsWithinReach": 2,
+     "wrongSide": 0,
+     "alongX": "oo",
+     "leanOfTheRow_xyz": [
+      -0.052,
+      -0.712,
+      0.7
+     ],
+     "texels_x_y_rgb": [
+      [
+       284,
+       749,
+       116,
+       27,
+       205
+      ],
+      [
+       285,
+       749,
+       117,
+       34,
+       214
+      ]
+     ]
+    }
+   }
+  }
+ }
+}
