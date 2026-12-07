@@ -2845,3 +2845,21 @@ A correction: the heading before this one says 12:01 AM; the clock read 11:59 PM
 - UNKNOWN: what a fresh reader names the price as now; the headset.
 - STATED by the lead (B2273, B2274, B2278, 1:02 to 1:13 AM): the table's place is not settled; nothing for the shop's builder before the table's next commit.
 - Free disk: 1097 MB. Edits outside the shop's folders: none.
+
+## 1:30 AM MT, Dec 7 — B2256 (3), the strike and the struck 8's waist: the row seen failing, six lines read on the rough still
+
+- Heads drawn from: next21 44612915; scratch 00fc5e9a = 44612915 + 3e3859c9. Everything below is from that scratch with changes in the tree (not proofs), but the line "as it stood", which is shop_pass67's rough still (0 changes).
+- The row first, MEASURED failing on the file as it stood (tests/shop.print, a new row: the strike's band does not lie on the waist of a struck 8; at the 8's middle it stands clear of the waist's ink, and the opening under the waist is whole): the band's nearer edge to the waist -0.158 of the 8's height (it lies on it).
+- The face's 8, MEASURED on src/shop/type/Lekton-Bold.ttf at 1000 px: 0.653 of the type's size high, 0.427 wide; ink at its middle column 0 to 0.136, 0.443 to 0.579 (the waist), 0.867 to 1 of its height; the upper opening 0.198 of the type's size wide. The band (0.13 of the type's size, B2190 (1)) is 0.20 of the 8's height; the upper opening is 0.288 of it.
+- Six lines read on a rough still of the lying card from the seat (1280 by 720, 25 px to a degree; the struck 8 is six px high there, rows 379 to 384, its upper opening one px row, 380, its lower one px row, 383). The lightest px of the upper opening and of the lower one, as parts of the paper's light, MEASURED:
+  - as it stood, 0.41 to 0.55 of the digits' height (on the waist): 0.92 and 1.03.
+  - level at 0.68: 0.19 and 1.02. Level at 0.78: 0.02 and 1.01. Level at 0.85: 0.30 and 1.03.
+  - slanted 0.04 to 0.97: 0.05 and 1.03. Slanted 0.25 to 0.9: 0.02 and 1.03. Slanted 0.2 to 0.97: 0.02 and 1.03.
+  - nearly level 0.66 to 0.74 (the one taken): 0.02 and 1.02.
+- So on that still no line that stands off the waist leaves the 8's upper opening a px of paper: the band is 1.2 px thick there and the opening one row. Which px row the band falls on changes the number (0.19 at 0.68, 0.02 at 0.72) and the card's place is about to move by 5 mm, so no row is built on these px.
+- Taken: SALE_STRIKE from 0.66 to 0.74 (nearly level, about two thirds, rising as before). By the measure: the band 0.022 of the 8's height clear of the waist at the 8's middle (0.14 px from the seat), the lower opening whole (1.00, it was 0.86), the upper opening 0.31 kept (it was 0.92), the 4's opening 0.62 (as it was). The slanted line 0.2 to 0.97 reads by the measure: 0.068 clear of the waist, 1.00, 0.24, 0.60.
+- STATED, my own look at 4x crops, not a fresh eye: with the slanted line the struck 8 looked like a 6 to me, with the level line like an 8 with a heavy head. UNKNOWN: what a fresh reader names either.
+- Rows set again by this, with B2256 (3) as the cause: tests/shop.print's openings row (it asked the 8's two openings 0.85 or more each; the upper one now has no bar, its share is told; the lower one is asked whole; the 4's 0.6 stands); tests/shop.card-layout's two written-out heights of the line (0.41 and 0.55 to 0.66 and 0.74).
+- Shop's stream on the tree with these changes, MEASURED: 66 files, 739 rows: 736 passed, 1 failed (tests/shop.card-rest's print row, same name), 2 expected failures; 738 to 739 by the new row of tests/shop.print.
+- STATED by the lead (B2289, 1:23 AM): the table's place stands as pushed (6a92fe0b: house card (0.005, 0.286), ashtray (-0.152, 0.182)); the shop's pins take it. Fetched: 6a92fe0be3a4b0eb80624df1d7586153b4ac7da2 (refs/keep/table-6a92fe0b); its merge base with next21 44612915 is 6db29687.
+- Free disk: 1066 MB. Edits outside the shop's folders: none.
