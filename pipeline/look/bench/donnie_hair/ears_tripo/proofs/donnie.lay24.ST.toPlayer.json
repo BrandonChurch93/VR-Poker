@@ -1,0 +1,370 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/stem_1x_rows.py",
+ "box": [
+  1700,
+  540,
+  1750,
+  590
+ ],
+ "hairPx": "lum under 60",
+ "skinPx": "red over 110, red less blue over 30, green over 90",
+ "nearPxOut": [
+  2,
+  3
+ ],
+ "farPxOut": [
+  6,
+  10
+ ],
+ "footWithin": 3,
+ "stills": {
+  "his": {
+   "lumReadOn": null,
+   "lumReadOnSha256": null,
+   "still": "his.rough.x1.rest.toPlayer.png",
+   "stillSha256": "1260a55e619fdb3043dbb8cb5f6ca834534badd66e48acfc957ec0f990fe4b93",
+   "STL": {
+    "spanPx": 577,
+    "lum_mean": 13.71,
+    "lum_middle": 3.56,
+    "shareUnderLum20": 0.7383,
+    "shareOverLum40": 0.1334
+   },
+   "STF": {
+    "linesRead": 37,
+    "rimLessSkin_mean": 3.15,
+    "rimLessSkin_middle": 9.97,
+    "rimLum_mean": 151.14,
+    "skinLum_mean": 147.98,
+    "linesY_first_last": [
+     540,
+     576
+    ],
+    "meanLumByPxOut_2InsideToFarsLast": [
+     11.01,
+     13.66,
+     37.61,
+     109.51,
+     154.86,
+     147.41,
+     146.24,
+     143.94,
+     146.08,
+     147.31,
+     147.23,
+     150.29,
+     149.01
+    ]
+   },
+   "STB": {
+    "columnsRead": 4,
+    "rimLessSkin_mean": 33.44,
+    "rimLessSkin_middle": 45.92,
+    "lum1To3PxBelowTheFoot_mean": 135.37,
+    "skinLum_mean": 106.62,
+    "columnsX_first_last": [
+     1735,
+     1738
+    ],
+    "footY_least_most": [
+     575,
+     576
+    ]
+   },
+   "STN": {
+    "footsLineY": 576,
+    "lessHis_px": 0
+   }
+  },
+  "landed": {
+   "lumReadOn": null,
+   "lumReadOnSha256": null,
+   "still": "landed.rough.x1.rest.toPlayer.png",
+   "stillSha256": "5c6775320b81c99d099d95e1280dd4faa3265512641d9bbcab07a1df7bad6a71",
+   "STL": {
+    "spanPx": 635,
+    "lum_mean": 10.42,
+    "lum_middle": 3.14,
+    "shareUnderLum20": 0.8016,
+    "shareOverLum40": 0.0504
+   },
+   "STF": {
+    "linesRead": 38,
+    "rimLessSkin_mean": -19.31,
+    "rimLessSkin_middle": -6.89,
+    "rimLum_mean": 130.09,
+    "skinLum_mean": 149.4,
+    "linesY_first_last": [
+     540,
+     577
+    ],
+    "meanLumByPxOut_2InsideToFarsLast": [
+     8.89,
+     6.44,
+     26.02,
+     117.15,
+     128.35,
+     131.83,
+     137.62,
+     144.33,
+     148.97,
+     148.49,
+     148.86,
+     149.81,
+     150.89
+    ]
+   },
+   "STB": {
+    "columnsRead": 7,
+    "rimLessSkin_mean": -2.87,
+    "rimLessSkin_middle": -8.02,
+    "lum1To3PxBelowTheFoot_mean": 101.29,
+    "skinLum_mean": 107.29,
+    "columnsX_first_last": [
+     1729,
+     1738
+    ],
+    "footY_least_most": [
+     575,
+     577
+    ]
+   },
+   "STN": {
+    "footsLineY": 577,
+    "lessHis_px": 1
+   }
+  },
+  "sa4fhr97": {
+   "lumReadOn": null,
+   "lumReadOnSha256": null,
+   "still": "sa4fhr97.rough.x1.rest.toPlayer.png",
+   "stillSha256": "bd5dee5fc01dff334c2dbccefba168f7893a7c5a6fd4699f375a47f7c1f4be50",
+   "STL": {
+    "spanPx": 636,
+    "lum_mean": 9.63,
+    "lum_middle": 3.06,
+    "shareUnderLum20": 0.8145,
+    "shareOverLum40": 0.0393
+   },
+   "STF": {
+    "linesRead": 38,
+    "rimLessSkin_mean": -19.31,
+    "rimLessSkin_middle": -6.89,
+    "rimLum_mean": 130.09,
+    "skinLum_mean": 149.4,
+    "linesY_first_last": [
+     540,
+     577
+    ],
+    "meanLumByPxOut_2InsideToFarsLast": [
+     7.46,
+     5.85,
+     25.97,
+     117.13,
+     128.35,
+     131.83,
+     137.62,
+     144.33,
+     148.97,
+     148.49,
+     148.86,
+     149.81,
+     150.89
+    ]
+   },
+   "STB": {
+    "columnsRead": 7,
+    "rimLessSkin_mean": -2.87,
+    "rimLessSkin_middle": -8.02,
+    "lum1To3PxBelowTheFoot_mean": 101.29,
+    "skinLum_mean": 107.29,
+    "columnsX_first_last": [
+     1729,
+     1738
+    ],
+    "footY_least_most": [
+     575,
+     577
+    ]
+   },
+   "STN": {
+    "footsLineY": 577,
+    "lessHis_px": 1
+   }
+  },
+  "tb1S": {
+   "lumReadOn": null,
+   "lumReadOnSha256": null,
+   "still": "tb1S.rough.x1.rest.toPlayer.png",
+   "stillSha256": "2fa806a13c7ea044a7cf5aaf48d8e13bfed05f95facb6b8330f8790cc79e5b91",
+   "STL": {
+    "spanPx": 633,
+    "lum_mean": 13.02,
+    "lum_middle": 3.35,
+    "shareUnderLum20": 0.7156,
+    "shareOverLum40": 0.0727
+   },
+   "STF": {
+    "linesRead": 38,
+    "rimLessSkin_mean": -19.31,
+    "rimLessSkin_middle": -6.89,
+    "rimLum_mean": 130.09,
+    "skinLum_mean": 149.4,
+    "linesY_first_last": [
+     540,
+     577
+    ],
+    "meanLumByPxOut_2InsideToFarsLast": [
+     9.42,
+     6.55,
+     26.58,
+     117.25,
+     128.35,
+     131.83,
+     137.62,
+     144.33,
+     148.97,
+     148.49,
+     148.86,
+     149.81,
+     150.89
+    ]
+   },
+   "STB": {
+    "columnsRead": 7,
+    "rimLessSkin_mean": -2.87,
+    "rimLessSkin_middle": -8.02,
+    "lum1To3PxBelowTheFoot_mean": 101.29,
+    "skinLum_mean": 107.29,
+    "columnsX_first_last": [
+     1729,
+     1738
+    ],
+    "footY_least_most": [
+     575,
+     577
+    ]
+   },
+   "STN": {
+    "footsLineY": 577,
+    "lessHis_px": 1
+   }
+  },
+  "fg1": {
+   "lumReadOn": null,
+   "lumReadOnSha256": null,
+   "still": "fg1.rough.x1.rest.toPlayer.png",
+   "stillSha256": "62ec39c849254eeee8e781a03d26116ef4e73395664c8563468e9ced4d05f199",
+   "STL": {
+    "spanPx": 637,
+    "lum_mean": 9.55,
+    "lum_middle": 3.14,
+    "shareUnderLum20": 0.8257,
+    "shareOverLum40": 0.0471
+   },
+   "STF": {
+    "linesRead": 38,
+    "rimLessSkin_mean": -19.31,
+    "rimLessSkin_middle": -6.89,
+    "rimLum_mean": 130.09,
+    "skinLum_mean": 149.4,
+    "linesY_first_last": [
+     540,
+     577
+    ],
+    "meanLumByPxOut_2InsideToFarsLast": [
+     8.76,
+     5.78,
+     25.33,
+     117.09,
+     128.35,
+     131.83,
+     137.62,
+     144.33,
+     148.97,
+     148.49,
+     148.86,
+     149.81,
+     150.89
+    ]
+   },
+   "STB": {
+    "columnsRead": 7,
+    "rimLessSkin_mean": -2.87,
+    "rimLessSkin_middle": -8.02,
+    "lum1To3PxBelowTheFoot_mean": 101.29,
+    "skinLum_mean": 107.29,
+    "columnsX_first_last": [
+     1729,
+     1738
+    ],
+    "footY_least_most": [
+     575,
+     577
+    ]
+   },
+   "STN": {
+    "footsLineY": 577,
+    "lessHis_px": 1
+   }
+  },
+  "fg1b": {
+   "lumReadOn": null,
+   "lumReadOnSha256": null,
+   "still": "fg1b.rough.x1.rest.toPlayer.png",
+   "stillSha256": "c455b84c3b7df2f59621531500ff0c71df19016ce7d560eb57afeefbfa80823d",
+   "STL": {
+    "spanPx": 635,
+    "lum_mean": 13.46,
+    "lum_middle": 3.35,
+    "shareUnderLum20": 0.6929,
+    "shareOverLum40": 0.0898
+   },
+   "STF": {
+    "linesRead": 38,
+    "rimLessSkin_mean": -19.31,
+    "rimLessSkin_middle": -6.89,
+    "rimLum_mean": 130.09,
+    "skinLum_mean": 149.4,
+    "linesY_first_last": [
+     540,
+     577
+    ],
+    "meanLumByPxOut_2InsideToFarsLast": [
+     11.3,
+     7.55,
+     26.76,
+     117.21,
+     128.35,
+     131.83,
+     137.62,
+     144.33,
+     148.97,
+     148.49,
+     148.86,
+     149.81,
+     150.89
+    ]
+   },
+   "STB": {
+    "columnsRead": 7,
+    "rimLessSkin_mean": -2.87,
+    "rimLessSkin_middle": -8.02,
+    "lum1To3PxBelowTheFoot_mean": 101.29,
+    "skinLum_mean": 107.29,
+    "columnsX_first_last": [
+     1729,
+     1738
+    ],
+    "footY_least_most": [
+     575,
+     577
+    ]
+   },
+   "STN": {
+    "footsLineY": 577,
+    "lessHis_px": 1
+   }
+  }
+ }
+}
