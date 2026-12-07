@@ -1,0 +1,76 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/side_hair_rows.py",
+ "box_x0_y0_x1_y1": [
+  1110,
+  420,
+  1320,
+  720
+ ],
+ "deep": 4,
+ "shineLumaOver": 80,
+ "rows": {
+  "SL": "lines per 100 px down within 0.25 of his",
+  "SH": "shine px per 1,000 between half and twice his"
+ },
+ "his": {
+  "still": "his.rough.x3.rest.rest.png",
+  "stillSha256": "f2bd9945b85a4f3d0a625abe2c7e26c605ad7a3448f1ed74ea4599dbfcaad24e",
+  "head": "/tmp/earp/g3/his.inframe.glb",
+  "headSha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+  "hairPxRead": 46249,
+  "linesDown": 2564,
+  "linesPer100PxDown": 5.54,
+  "linesPer100PxAcross": 2.29,
+  "downOverAcross": 2.42,
+  "gapDown_middlePx": 9.0,
+  "gapDown_spreadOverMean": 1.02,
+  "gapsDown": 2358,
+  "shinePx": 320,
+  "shinePxPer1000": 6.92,
+  "meanLuma": 21.36
+ },
+ "kinds": {
+  "T12s8": {
+   "still": "T12s8.rough.x3.rest.rest.png",
+   "stillSha256": "4e083030a1828c8cdcddde9ad3665ada6fac6bc788b24851580a60ffb0d4d165",
+   "head": "/tmp/earp/d2/T12s.glb",
+   "headSha256": "dda839aeb95bc11cf24c923dc3554cf73b0c4446e5cc7808a6e6648559a26772",
+   "hairPxRead": 46380,
+   "linesDown": 2886,
+   "linesPer100PxDown": 6.22,
+   "linesPer100PxAcross": 2.34,
+   "downOverAcross": 2.66,
+   "gapDown_middlePx": 8.0,
+   "gapDown_spreadOverMean": 1.0,
+   "gapsDown": 2681,
+   "shinePx": 179,
+   "shinePxPer1000": 3.86,
+   "meanLuma": 20.62,
+   "SL_overHis": 1.123,
+   "SL_met": true,
+   "SH_overHis": 0.558,
+   "SH_met": true
+  },
+  "T12s8r88": {
+   "still": "T12s8r88.rough.x3.rest.rest.png",
+   "stillSha256": "21f651d77d8e44b294682a53bec1e85afb9bbc6922f503c08964342b58eb4081",
+   "head": "/tmp/earp/d2/T12s8r88.glb",
+   "headSha256": "2aec28dc53ce2c689d3186e38c4320ac10bd6c5d35d95eec6237e5b4cfccb339",
+   "hairPxRead": 46380,
+   "linesDown": 2869,
+   "linesPer100PxDown": 6.19,
+   "linesPer100PxAcross": 2.28,
+   "downOverAcross": 2.71,
+   "gapDown_middlePx": 8.0,
+   "gapDown_spreadOverMean": 0.997,
+   "gapsDown": 2664,
+   "shinePx": 27,
+   "shinePxPer1000": 0.58,
+   "meanLuma": 19.96,
+   "SL_overHis": 1.117,
+   "SL_met": true,
+   "SH_overHis": 0.084,
+   "SH_met": false
+  }
+ }
+}
