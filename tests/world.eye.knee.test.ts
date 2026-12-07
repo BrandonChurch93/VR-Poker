@@ -112,7 +112,7 @@ const measureTier = async (tier: "rough" | "film"): Promise<TierResult> => {
           for (let dy = -8; dy <= 8; dy++) {
             for (let dx = -8; dx <= 8; dx++) {
               const r2 = dx * dx + dy * dy;
-              if (r2 < 16 || r2 > 64) continue;
+              if (r2 < 9 || r2 > 36) continue;
               const px = mx + dx;
               const py = my + dy;
               if (px >= x0 && px < x1 && py >= y0 && py < y1) ring.push(lumAt(d, px, py));
