@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.film.glb",
  "bytes": 9884164,
- "sha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+ "sha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
  "fit": {
   "tool": "fit.py",
   "tier": "film",
@@ -1461,7 +1461,8 @@
   "neckPaintFeather12",
   "lookDownLids",
   "jawChin",
-  "eyeDisc"
+  "eyeDisc",
+  "rows_back.py (the rows under the chin's skin kept behind it through the laugh, by jawOpen's z alone, B2445 (3), B2512 (2))"
  ],
  "unfold": {
   "tool": "unfold.py",
@@ -5087,5 +5088,163 @@
   },
   "trianglesSame": true,
   "normalsSame": true
+ },
+ "chinRowsBackAtTheLaugh": {
+  "what": "the points of the head's draw that lie under the chin's skin at rest, in a box under the lower lip, kept behind the outer skin through the laugh (the laugh's peak times 0.25, 0.5, 0.75 and 1) by jawOpen's move along z alone, so that the doubled rows of the pocket are not drawn over the chin's skin at the laugh (the lead, B2445 (3): the fleck on film's chin; B2512 (2): the dash stands in the named file and not in this one on sheet h50, both readers, STATED by the lead)",
+  "command": "python3 rows_back.py --glb donnie-head.film.glb --box=-40,40,-125,-105,0,40 --margin 1.0 --mixes MIXES --out OUT (MIXES: the laugh's peak, jawOpen 0.6, mouthSmile 1, cheekSquint 0.75, mouthLowerDown 1, mouthUpperUp 0.25, browOuterUpLeft 0.34, browOuterUpRight 0.38, browInnerUp 0.36, times 0.25, 0.5, 0.75 and 1; run twice, the same sha256 both times)",
+  "sha256Before": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+  "sha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
+  "bytesBefore": 9884164,
+  "bytes": 9884164,
+  "report": {
+   "tool": "pipeline/heads/donnie/tripo/rows_back.py",
+   "read": {
+    "file": "donnie-head.film.glb",
+    "sha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+    "bytes": 9884164
+   },
+   "rows": [],
+   "mixes": {
+    "laughPeakTimes0.25": {
+     "jawOpen": 0.15,
+     "mouthSmileLeft": 0.25,
+     "mouthSmileRight": 0.25,
+     "cheekSquintLeft": 0.1875,
+     "cheekSquintRight": 0.1875,
+     "mouthLowerDownLeft": 0.25,
+     "mouthLowerDownRight": 0.25,
+     "mouthUpperUpLeft": 0.0625,
+     "mouthUpperUpRight": 0.0625,
+     "browOuterUpLeft": 0.085,
+     "browOuterUpRight": 0.095,
+     "browInnerUp": 0.09
+    },
+    "laughPeakTimes0.50": {
+     "jawOpen": 0.3,
+     "mouthSmileLeft": 0.5,
+     "mouthSmileRight": 0.5,
+     "cheekSquintLeft": 0.375,
+     "cheekSquintRight": 0.375,
+     "mouthLowerDownLeft": 0.5,
+     "mouthLowerDownRight": 0.5,
+     "mouthUpperUpLeft": 0.125,
+     "mouthUpperUpRight": 0.125,
+     "browOuterUpLeft": 0.17,
+     "browOuterUpRight": 0.19,
+     "browInnerUp": 0.18
+    },
+    "laughPeakTimes0.75": {
+     "jawOpen": 0.45,
+     "mouthSmileLeft": 0.75,
+     "mouthSmileRight": 0.75,
+     "cheekSquintLeft": 0.5625,
+     "cheekSquintRight": 0.5625,
+     "mouthLowerDownLeft": 0.75,
+     "mouthLowerDownRight": 0.75,
+     "mouthUpperUpLeft": 0.1875,
+     "mouthUpperUpRight": 0.1875,
+     "browOuterUpLeft": 0.255,
+     "browOuterUpRight": 0.285,
+     "browInnerUp": 0.27
+    },
+    "laughPeakTimes1.00": {
+     "jawOpen": 0.6,
+     "mouthSmileLeft": 1.0,
+     "mouthSmileRight": 1.0,
+     "cheekSquintLeft": 0.75,
+     "cheekSquintRight": 0.75,
+     "mouthLowerDownLeft": 1.0,
+     "mouthLowerDownRight": 1.0,
+     "mouthUpperUpLeft": 0.25,
+     "mouthUpperUpRight": 0.25,
+     "browOuterUpLeft": 0.34,
+     "browOuterUpRight": 0.38,
+     "browInnerUp": 0.36
+    }
+   },
+   "marginMm": 1.0,
+   "reachMm": 30.0,
+   "boxMm": "-40,40,-125,-105,0,40",
+   "thePoints": 313,
+   "thePointsPlacesAtRest": 180,
+   "outerSkinTriangles": 18625,
+   "jawOpensMoveOfEachPointLosesAlongZMm": {
+    "most": 4.676,
+    "pointsOverNone": 60
+   },
+   "pointsWhoseMoveChanged": 60,
+   "mostAPointsMoveChangedMm": 4.676,
+   "jawOpensMostMoveMm": {
+    "before": 51.773,
+    "after": 51.773
+   },
+   "before": {
+    "laughPeakTimes0.25": {
+     "mostNeedMm": 0.0,
+     "pointsWithANeed": 0,
+     "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 0
+    },
+    "laughPeakTimes0.50": {
+     "mostNeedMm": 0.866,
+     "pointsWithANeed": 16,
+     "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 0
+    },
+    "laughPeakTimes0.75": {
+     "mostNeedMm": 1.841,
+     "pointsWithANeed": 31,
+     "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 13
+    },
+    "laughPeakTimes1.00": {
+     "mostNeedMm": 2.806,
+     "pointsWithANeed": 60,
+     "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 36
+    }
+   },
+   "after": {
+    "laughPeakTimes0.25": {
+     "mostNeedMm": 0.0,
+     "pointsWithANeed": 0,
+     "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 0
+    },
+    "laughPeakTimes0.50": {
+     "mostNeedMm": 0.0,
+     "pointsWithANeed": 0,
+     "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 0
+    },
+    "laughPeakTimes0.75": {
+     "mostNeedMm": 0.0,
+     "pointsWithANeed": 2,
+     "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 0
+    },
+    "laughPeakTimes1.00": {
+     "mostNeedMm": 0.0,
+     "pointsWithANeed": 21,
+     "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 0
+    }
+   },
+   "writtenBy": "glbedit.replace: the draw made anew from its arrays",
+   "wrote": {
+    "file": "donnie-head.film.glb",
+    "sha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
+    "bytes": 9884164
+   },
+   "mostAnyOtherShapeChanged": 0.0,
+   "mostXOrYOfJawOpenChanged": 0.0,
+   "pointsAtRestMovedMost": 0.0,
+   "pointsOfJawOpenChangedOnTheFileRead": 60,
+   "trianglesSame": true,
+   "normalsSame": true,
+   "everyOtherDrawsBytesSame": "not read here: glb_rows_diff.py reads it"
+  },
+  "againstTheFilmBefore": {
+   "tool": "pipeline/heads/donnie/tripo/glb_rows_diff.py",
+   "reading": "chin_rows_back_at_the_laugh_sha256_e5d84f06_against_sha256_657a61c8.json",
+   "onlyRowThatDiffers": "draw head, shape jawOpen, POSITION",
+   "pointsThatDiffer": 60,
+   "everyOtherRowDrawPictureMaterialNodeAndSkin": "equal"
+  },
+  "readBeforeTheLanding": "fleck_under_the_lower_lip_at_the_laugh_trial_film_sha256_e5d84f06_beside_file_sha256_657a61c8_not_landed.json (the trial of that name is this file)",
+  "whatItDoesNotMend": "jawOpen 0.678 alone and jawOpen 1 (the same two pairs stand in front of the skin there), the pocket that comes out through the skin under the lower lip at the widest speech (pocket_through.py: 199 of 554 points), the black slit and the mouth's floor at the widest speech (B2512 (3))",
+  "notReadYetOnThisFile": "the film readings of this folder that name a head file's sha256 were read on sha256 657a61c8; they are read again in the commits that follow"
  }
 }
