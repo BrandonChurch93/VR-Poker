@@ -26,6 +26,9 @@ pale, its rows with the most px, and whether it touches 'no triangle' px. The la
 draw is the mouth's opening itself; the others stand beside it.
 --map M.png writes the box at its full size, one flat colour a kind, no words: skin 200,200,200; a skin row from under the skin 110,110,230; lining 60,60,160; pair 220,40,40; under-row
 240,160,0; the skin's back 160,0,160; another draw 0,150,60; no triangle 0,0,0.
+The px of the kind "a skin row from under the skin at rest, no skin close behind" stand with the skin when the pieces are joined (as they
+did before that kind was named) and are told on their own, by how many mm under the skin their row lies at rest (0 to 2, 2 to 5, 5 to 10,
+10 to 20, 20 and more): px, lit px, near-black px, the lit ones' box, mean colour and rows.
 Also counted by lum: near black (lum under --near-black, 30) and lit (lum of --lit, 60, or more), and of the lit those on rows that own texels.
 SAID for each kind: px, how many are black (R + G + B under --black), dark (under --dark), pale (over --pale), the mean colour, the rows
 with the most px, and where the head's paint is known the mean of the drawn lum over the paint's. Then the lists of the black px and the
@@ -59,14 +62,21 @@ out = dict(tool='pipeline/heads/donnie/tripo/box_px_what.py', still=dict(file=os
            rules=dict(blackUnder=a.black, darkUnder=a.dark, paleOver=a.pale, nearBlackIsLumUnder=a.near_black, litIsLumOfAtLeast=a.lit), kinds={k: tell(v) for k, v in sorted(kinds.items(), key=lambda kv: -len(kv[1]))},
            blackPxByKind=dict(collections.Counter(p['what'] for p in allpx if p['sum'] < a.black).most_common()), darkPxByKind=dict(collections.Counter(p['what'] for p in allpx if p['sum'] < a.dark).most_common()),
            trianglesThatOwnTexels=own, pxNotTheSkinsFront=lst(lambda p: p['what'] not in ('the skin', 'no triangle', "the head's own lining", SKIN_UNDER) and not p['what'].startswith('another draw')))
+su = kinds.get(SKIN_UNDER, []); DEEP = [(0, 2), (2, 5), (5, 10), (10, 20), (20, 1000)]
+def deep(lo, hi):
+    v = [p for p in su if lo <= p['mmUnderTheSkinAtRest'] < hi]; lit = [p for p in v if p['lum'] >= a.lit]
+    return dict(px=len(v), lit=len(lit), nearBlack=sum(p['lum'] < a.near_black for p in v), boxOfTheLit=[min(p['at'][0] for p in lit), min(p['at'][1] for p in lit), max(p['at'][0] for p in lit) + 1, max(p['at'][1] for p in lit) + 1] if lit else None,
+                meanColourOfTheLit=[round(float(c), 1) for c in np.array([p['colour'] for p in lit], float).mean(0)] if lit else None,
+                litRowsWithTheMostPx=dict(collections.Counter(str(p['row']) for p in lit).most_common(8)))
+out['skinRowsFromUnderTheSkinByMmUnderItAtRest'] = {f'{lo} to {hi}': deep(lo, hi) for lo, hi in DEEP}
 from scipy import ndimage
 grid = np.zeros((y1 - y0, x1 - x0), bool); at = {tuple(p['at']): p for p in allpx}
 for p in allpx:
-    if p['what'] not in ('the skin', 'no triangle'): grid[p['at'][1] - y0, p['at'][0] - x0] = True
+    if p['what'] not in ('the skin', 'no triangle', SKIN_UNDER): grid[p['at'][1] - y0, p['at'][0] - x0] = True
 lab, n = ndimage.label(grid, structure=np.ones((3, 3), int)); none = np.zeros_like(grid)
 for p in allpx:
     if p['what'] == 'no triangle': none[p['at'][1] - y0, p['at'][0] - x0] = True
-pieces = []; DEEP = [(0, 2), (2, 5), (5, 10), (10, 20), (20, 1000)]
+pieces = []
 for i in range(1, n + 1):
     ys, xs = np.nonzero(lab == i)
     if len(ys) < a.piece: continue
@@ -74,9 +84,6 @@ for i in range(1, n + 1):
     pieces.append(dict(box=[int(xs.min()) + x0, int(ys.min()) + y0, int(xs.max()) + x0 + 1, int(ys.max()) + y0 + 1], px=len(v), pxByKind=dict(collections.Counter(p['what'] for p in v).most_common()),
                        black=sum(p['sum'] < a.black for p in v), dark=sum(p['sum'] < a.dark for p in v), pale=sum(p['sum'] > a.pale for p in v),
                        lumUnderNearBlack=sum(p['lum'] < a.near_black for p in v), lumUnderNearBlackByKind=dict(collections.Counter(p['what'] for p in v if p['lum'] < a.near_black).most_common()),
-                       skinRowsFromUnderTheSkin=dict(px=sum(p['what'] == SKIN_UNDER for p in v), lit=sum(p['what'] == SKIN_UNDER and p['lum'] >= a.lit for p in v),
-                           litByMmUnderTheSkinAtRest={f'{lo} to {hi}': sum(p['what'] == SKIN_UNDER and p['lum'] >= a.lit and lo <= p['mmUnderTheSkinAtRest'] < hi for p in v) for lo, hi in DEEP},
-                           litRowsWithTheMostPx={r: dict(px=n, mmUnderTheSkinAtRest=next(p['mmUnderTheSkinAtRest'] for p in v if str(p['row']) == r and p['what'] == SKIN_UNDER)) for r, n in collections.Counter(str(p['row']) for p in v if p['what'] == SKIN_UNDER and p['lum'] >= a.lit).most_common(8)}),
                        rowsWithTheMostPx={k: dict(collections.Counter(str(p['row']) for p in v if p['what'] == k).most_common(6)) for k in sorted({p['what'] for p in v})},
                        touchesNoTriangle=bool((ndimage.binary_dilation(lab == i, structure=np.ones((3, 3), int)) & none).any())))
 pieces.sort(key=lambda p: -p['px']); out['pieces'] = pieces
