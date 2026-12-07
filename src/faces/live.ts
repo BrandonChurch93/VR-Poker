@@ -355,17 +355,26 @@ export const MAX_DOWN_HEAD_PITCH_DEG = 30.0;
 export const SEAT_EYE_POINT: Vec3 = [0, 1.32, 0.9];
 export const MAX_SEAT_HEAD_YAW_DEG = 55.0;
 
+const SEAT_CAP_EASE_START_DEG = 48.0;
+const SEAT_CAP_EASE_END_DEG = 68.0;
+
 /**
  * Allowed [lo, hi] horizontal total yaw (head.yaw + shoulders.yaw, rad, in the trunk's frame)
  * so the head's forward axis stays within MAX_SEAT_HEAD_YAW_DEG of SEAT_EYE_POINT.
- * Returns null when |seatYaw| > MAX_SEAT_HEAD_YAW_DEG (trunk turned away from rest by a body action),
- * so the cap never binds during a serve/reach/shop and never forces the head past headMaxDegrees.
+ * Smoothly eases weight from 1 (|seatYaw| <= 48 deg, all rest trunks) to 0 (|seatYaw| >= 68 deg)
+ * so body actions that turn the trunk past 55 deg (e.g. Vince's sip) never cause a one-tick yaw jump.
  */
-export const seatHeadYawBounds = (seat: Seat): { lo: number; hi: number } | null => {
+export const seatHeadYawBounds = (seat: Seat): { lo: number; hi: number; weight: number } | null => {
   const seatYaw = turnTo(seat, SEAT_EYE_POINT).yaw;
+  const absDeg = Math.abs(seatYaw) / RAD;
+  if (absDeg >= SEAT_CAP_EASE_END_DEG) return null;
   const capRad = MAX_SEAT_HEAD_YAW_DEG * RAD;
-  if (Math.abs(seatYaw) > capRad) return null;
-  return { lo: seatYaw - capRad, hi: seatYaw + capRad };
+  let weight = 1;
+  if (absDeg > SEAT_CAP_EASE_START_DEG) {
+    const t = (absDeg - SEAT_CAP_EASE_START_DEG) / (SEAT_CAP_EASE_END_DEG - SEAT_CAP_EASE_START_DEG);
+    weight = 1 - t * t * (3 - 2 * t);
+  }
+  return { lo: seatYaw - capRad, hi: seatYaw + capRad, weight };
 };
 
 /**
@@ -513,7 +522,8 @@ export const lookAtTick = (world: Readonly<FaceWorld>, man: ManName, tick: numbe
     const totalYaw = head.yaw + shoulders.yaw;
     if (totalYaw < seatBounds.lo || totalYaw > seatBounds.hi) {
       const clamped = clamp(totalYaw, seatBounds.lo, seatBounds.hi);
-      const scale = Math.abs(totalYaw) > 1e-9 ? clamped / totalYaw : 0;
+      const targetTotal = totalYaw + (clamped - totalYaw) * seatBounds.weight;
+      const scale = Math.abs(totalYaw) > 1e-9 ? targetTotal / totalYaw : 0;
       head = { yaw: head.yaw * scale, pitch: head.pitch };
       shoulders = { yaw: shoulders.yaw * scale };
     }
