@@ -6,7 +6,16 @@ import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { emptyWorld, type FrameInfo } from "../src/core/world";
 import { blinkAt } from "../src/faces/live";
-import { buildLights, injectEyePointShader, VINCE_EYE_SCLERA_FILL, type LightsNow } from "../src/world/lights";
+import {
+  buildLights,
+  injectEyePointShader,
+  VINCE_EYE_SCLERA_FILL,
+  VINCE_EYE_SCLERA_TARGET,
+  VINCE_EYE_LID_SHADE,
+  VINCE_EYE_WHITE_FLOORS,
+  checkVinceEyeWhiteFloors,
+  type LightsNow,
+} from "../src/world/lights";
 // @ts-expect-error plain JavaScript helper command
 import { frozenSite, serveDirs } from "../tools/lib/frozen.mjs";
 // @ts-expect-error plain JavaScript helper command
@@ -149,9 +158,13 @@ describe("B1355 (4) / B1377 (6) / B1570 (3) / B1757 (3) Vince clay_eye shade-gat
     lights.set(lightsNow(1), frame("film"));
     expect(lights.eyePoint.uEyeLamp.value).toBe(1);
 
-    // Vince's clay_eye carries shade-gated .st. target (not iris, not Sal's clay_eye)
+    // Vince's clay_eye carries neutral-warm .sf. fill + .ls. upper-lid shade with no flat-orange .st. target (B2808 / w71)
+    expect(VINCE_EYE_SCLERA_TARGET).toBeNull();
+    expect(VINCE_EYE_SCLERA_FILL).toEqual([0.54, 0.44, 0.35]);
+    expect(VINCE_EYE_LID_SHADE).toEqual({ floor: 0.15, lo: -0.25, hi: 0.05 });
     expect(vinceSclera.customProgramCacheKey?.()).toContain(".sf.");
-    expect(vinceSclera.customProgramCacheKey?.()).toContain(".st.");
+    expect(vinceSclera.customProgramCacheKey?.()).toContain(".ls.");
+    expect(vinceSclera.customProgramCacheKey?.()).not.toContain(".st.");
     expect(vinceIris.customProgramCacheKey?.()).not.toContain(".sf.");
     expect(salEyeMat.customProgramCacheKey?.()).not.toContain(".sf.");
 
@@ -160,6 +173,28 @@ describe("B1355 (4) / B1377 (6) / B1570 (3) / B1757 (3) Vince clay_eye shade-gat
     expect(lights.eyePoint.uEyeLamp.value).toBeCloseTo(0.4, 5);
     lights.set(lightsNow(0), frame("rough"));
     expect(lights.eyePoint.uEyeLamp.value).toBe(0);
+  });
+
+  it("B2808 / w71 floors: rejects flat plate (>0.30 within 3), px > 235, and lid-shade drop < 25 on both tiers", () => {
+    expect(VINCE_EYE_WHITE_FLOORS).toEqual({
+      minLidShadeDrop: 25,
+      maxPxOver235: 0,
+      maxFlatPlateFrac: 0.3,
+    });
+    // As-is rough fails all three (drop 0.1, >235: 197, flat plate 0.86)
+    expect(checkVinceEyeWhiteFloors({ lidShadeDrop: 0.1, pxOver235: 197, flatPlateFrac: 0.86 })).toEqual([
+      "lid_drop",
+      "over_235",
+      "flat_plate",
+    ]);
+    // As-is film fails >235 and flat plate (0.57)
+    expect(checkVinceEyeWhiteFloors({ lidShadeDrop: 59.8, pxOver235: 6, flatPlateFrac: 0.57 })).toEqual([
+      "over_235",
+      "flat_plate",
+    ]);
+    // w71 trial clears all three on rough (drop 47.8, 0 over 235, plate 0.23) and film (drop 87.3, 0 over 235, plate 0.12)
+    expect(checkVinceEyeWhiteFloors({ lidShadeDrop: 47.8, pxOver235: 0, flatPlateFrac: 0.23 })).toEqual([]);
+    expect(checkVinceEyeWhiteFloors({ lidShadeDrop: 87.3, pxOver235: 0, flatPlateFrac: 0.12 })).toEqual([]);
   });
 
   it("teeth (B1757 (3)): fails with lids closed down to 19 px of visible sclera", () => {
