@@ -36,6 +36,12 @@ Vince's body in his mouth (B2139 (4); pair a291090d, trial copies):
 - MEASURED Dec 6 2026, fit WA (and H alike), body apart from the edge, px: rough widest speech seat 6,064, front
   1,503, left three-quarter 0, right three-quarter 31,795; rough laugh 102, 1, 0, 1,238; film widest speech 6,149,
   2,757, 0, 31,996. The far sheet reads 0 over the piece in every one: the body hides it.
+  STRUCK (B2178 (1), Dec 6 2026): every left three-quarter number above and in Reports 49 and 50 on Vince (far sheet
+  and body alike, WA, H, W4f and WN) was read on the view left34, which stands 78.5 degrees to his left and holds part
+  of his mouth only (244 of the piece's 549 rough points outside the picture); they stand for no bar. The numbers
+  named right three-quarter were read 9.2 degrees to his right and those named front 35.8 degrees to his left; they
+  stand as stills of those angles and for no bar. From now the mouth's rows are read at the seat and at faceFront,
+  faceLeft34, faceRight34.
 - `fit/trials/vince.WN.json`: WA plus a `neck` entry read by `neck_front.py --low -200 --high -120` (the hollow's back
   wall 3 mm in front of the body's neck). `vwn.sh`, `vwnf.sh`: its fit and rows; `vm31.sh`: a head as it lies.
 - `straces.sh`: Sal's plain bake traced from the front (B2139 (3)).
