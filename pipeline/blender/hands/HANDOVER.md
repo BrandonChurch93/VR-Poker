@@ -164,3 +164,17 @@ with an odd count (121) the normal picture's PNG grows from 1.01 MB to 1.48 MB o
   (at most 1.8 px at scale 0.64), the width's is a guard (at most 6.9 px), the lum is not bound.
   With the sign turned, tried from the seat (not a proof): fall 2.8, 6.3 (film left, right), 4.8, 7.7 (rough);
   width 8.0, 4.5, 7.0, 3.0; fold rows as they stood (hollows 4 / 3 film, long creases 2 / 2).
+- 1:45 PM Dec 7. Pass 54 (the sign): code d84eae87, merge bd4a6de4 (the join's 0d91cf4e + d84eae87, on
+  agent/hands-on-next21-w), proofs 618245a9 (hands_pass54: the seat at rest and the watch brought up, both tiers).
+  The hands' group with both projects on the merge: 69 of 69 files, 475 of 475. The sheet by lot c54_sign.png and
+  its key went to the lead at 1:31 PM; NOTHING is named to the joiner before the readers answer. If the readers
+  choose "before" for the clay, turn the clay's HEIGHT picture, not the writer.
+  The hem after the sign (film left, right, rough left, right): fall 2.8, 6.3, 4.8, 7.7 px (bar 1.8); width 8.0,
+  4.5, 7.0, 3.0 (guard 6.9, the left sleeves over it).
+- The hem's tool, pipeline/blender/hands/hem_flat.py (in the repo, NOT yet applied to the standing files and not
+  called by build_hands.py; the block to put after add_shine_to_glb and its test wait in /tmp/wp/p56/keep/). Tried in
+  memory from the seat on pass 54's files: fall 3.4, 3.1, 2.2, 2.6 px; width 5.0, 2.0, 5.5, 0.0; lowest lum 78, 81,
+  43, 76. Still failing the fall's bar; on the right sleeves the dark line nearly goes. Sheet c55_hem.png went to
+  the lead at 1:45 PM. What still differs: the copy has a step and one dark line; ours has a light band under the
+  line because the height picture there is a groove whose rising wall now faces the lamp. Next: the height picture
+  at the hem as a step, the shade's edge on the cuff's side sharper.
