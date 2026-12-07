@@ -336,7 +336,21 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     if (ch.homing) {
       const named = s as ManState & { homing?: Homing | null };
       const next = homingAfterStart(named.homing ?? null, { tick: T, cut, cutOf: s.cutOf }, k, ch.homing.actions, ch.homing.steps);
-      if (next !== null || named.homing !== undefined) named.homing = next;
+      if (next !== null || named.homing !== undefined) {
+        const first = named.homing === undefined;
+        named.homing = next;
+        // The key has one place in his slice, before his places, whether they are written or not (a night
+        // nobody draws does not write them, and its text must be the text of the night that does,
+        // tests/scene.sal.slice-keys): on its first writing his places are set anew after it, as they are.
+        if (first) {
+          for (const key of ["head", "mouth", "handL", "handR"] as const) {
+            const at = s[key];
+            if (at === undefined) continue;
+            delete s[key];
+            s[key] = at;
+          }
+        }
+      }
     }
     // What he was doing before, at every start, an idle's too, cut or not (asked by the scene's third owner,
     // Dec 2, 2026, 2:19 PM MT): a drawer whose row is longer than the action eases out of it from this.
