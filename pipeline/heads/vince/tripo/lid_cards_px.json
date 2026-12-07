@@ -100,7 +100,7 @@
  "nearWallOverItsOwnRestPx": 7,
  "nearStepOverItsOwnRestMm": 1.0,
  "farCornerFillWithinOfItsOwnRest": 0.05,
- "lidCardsLot": {"boxInBallGaps": [2.6], "cellPx": [1040, 600], "note": "lid_cards_lot_proof.sh's by-lot sheet (lead's B2030 (2)): each cell is the box boxInBallGaps times the px between the two balls' middles wide about the point midway between them, cellPx px a cell"},
+ "lidCardsLot": {"boxInBallGaps": [2.6], "cellPx": [1040, 600], "aimHeadInTheRoomM": [-0.7138, 1.3324, 0.0021], "note": "lid_cards_lot_proof.sh's by-lot sheet (lead's B2030 (2)): each cell is the box boxInBallGaps times the px between the two balls' middles wide about the point midway between them, cellPx px a cell"},
  "lookDownDegAtOne": 26,
  "eyeballRadiusM": 0.028
 }

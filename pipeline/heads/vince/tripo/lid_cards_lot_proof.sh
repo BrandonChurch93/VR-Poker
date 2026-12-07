@@ -6,7 +6,7 @@
 # rest, named (a letter); the two cells after it are the pair before and the pair of this tree, in an order drawn by lot
 # for each row (numbers). Each cell is the same box of its still: lidCardsLot.boxInBallGaps times the px between the two
 # balls' middles, about the point midway between them; the 26.3 cells are drawn twice as large so the two angles fill
-# the same cell. No cell says which pair it is. The key goes to the file named fourth, outside the tree, and into no
+# the same cell. One run of holes.mjs a file draws both angles. No cell says which pair it is. The key goes to the file named fourth, outside the tree, and into no
 # record. Run from a tree with nothing uncommitted:
 #   bash pipeline/heads/vince/tripo/lid_cards_lot_proof.sh <scratch worktree of the game> <Brandon's file> <the commit of the pair before> <key file, outside the tree> <the sheet's name, without .jpg>
 # A sheet already in the tree is not drawn again (lead's B1812 (7)). Two render processes at a time.
@@ -24,27 +24,25 @@ g() { python3 -c "import json,sys; v=json.load(open(sys.argv[1]))[sys.argv[2]]; 
 python3 - "$J" "$WORK/faces.json" "$WORK/rest.json" <<'P'
 import json, sys
 F = json.load(open(sys.argv[1]))["faces"]
-lit = lambda f: {k: v for k, v in f.items() if k not in ("probeEyes", "probeDepth")}
+lit = lambda f: {k: v for k, v in f.items() if k != "probeDepth"}                    # probeEyes stays: the row then says where the balls' middles stand in the still
 json.dump({k: lit(F[k]) for k in ("d018", "d045")}, open(sys.argv[2], "w")); json.dump({"rest": lit(F["rest"])}, open(sys.argv[3], "w"))
 P
 FRAME="$(python3 -c "
 import json; F = json.load(open('$HERE/tripo.json'))['frame']; s = F['metresAUnit']
 print(','.join(repr(x) for x in (s, F['middleX'], F['eyeLineY'], F['irisFrontZ'] - F['eyeballRadiusM'] / s)))")"
 cp $HERE/holes.mjs "$GAME/src/world/bench/holes.mjs"; GAMEC="$(git -C "$GAME" rev-parse HEAD)"
-SHOT="--litonly 1 --px $(g px) --place $(g place) --aim $(g aim) --fov $(g uprightDeg) --name x --only nothing --place2 $(g place) --aim2head $(g aimHead) --aim2follows 1 --ride file"
-shot() { echo "$SHOT --fov2 $1 --name2 $2"; }
+# one run a file draws both angles: the first place looks at the room's point where aimHead stands at this turn of the head
+# (lidCardsLot.aimHeadInTheRoomM, as holes.mjs printed it), the second follows aimHead itself
+SHOT="--litonly 1 --px $(g px) --place $(g place) --aim $(python3 -c "import json; print(','.join(str(x) for x in json.load(open('$J'))['lidCardsLot']['aimHeadInTheRoomM']))") --fov 26.3 --name at26p3 --place2 $(g place) --aim2head $(g aimHead) --aim2follows 1 --fov2 13.3 --name2 at13p3 --ride file"
 cd "$GAME"
 for b in before after; do
   cp "$WORK/$b/vince-head.film.glb" public/assets/men/vince-head.film.glb; cp "$WORK/$b/vince-head.rough.glb" public/assets/men/vince-head.rough.glb
   for t in film rough; do
-    node src/world/bench/holes.mjs --tier $t $(shot 26.3 at26p3) --out "$WORK/$b/$t.26" --faces "$(cat "$WORK/faces.json")" > "$WORK/$b/$t.26.log" 2>&1 &
-    node src/world/bench/holes.mjs --tier $t $(shot 13.3 at13p3) --out "$WORK/$b/$t.13" --faces "$(cat "$WORK/faces.json")" > "$WORK/$b/$t.13.log" 2>&1 &
-    wait
+    node src/world/bench/holes.mjs --tier $t $SHOT --out "$WORK/$b/$t" --faces "$(cat "$WORK/faces.json")" > "$WORK/$b/$t.log" 2>&1 &
   done
+  wait
 done
-node src/world/bench/holes.mjs --tier rough $(shot 26.3 at26p3) --out "$WORK/his/26" --faces "$(cat "$WORK/rest.json")" --raw "$SRC" --rawframe "$FRAME" > "$WORK/his/26.log" 2>&1 &
-node src/world/bench/holes.mjs --tier rough $(shot 13.3 at13p3) --out "$WORK/his/13" --faces "$(cat "$WORK/rest.json")" --raw "$SRC" --rawframe "$FRAME" > "$WORK/his/13.log" 2>&1 &
-wait
+node src/world/bench/holes.mjs --tier rough $SHOT --out "$WORK/his" --faces "$(cat "$WORK/rest.json")" --raw "$SRC" --rawframe "$FRAME" > "$WORK/his.log" 2>&1
 cd "$ROOT"
 python3 - "$WORK" "$OUT" "$NOW" "$CH" "$BEFORE" "$GAMEC" "$GAME" "$KEY" "$SHEET" "$SRC" <<'P'
 import glob, hashlib, json, os, random, subprocess, sys
@@ -68,8 +66,8 @@ i = 0
 for r, (tier, face, name) in enumerate(rowsOf):
     order = list(what); rng.shuffle(order); y = r * (H + G); ang = 26.3 if name == "at26p3" else 13.3
     for c, b in enumerate(["his"] + order):
-        if b == "his": im, gap = still(f"{work}/his/{name[2:4]}", "rough", "rest", name); mark = chr(ord("A") + r)
-        else: i += 1; im, gap = still(f"{work}/{b}/{tier}.{name[2:4]}", tier, face, name); mark = str(i); key[mark] = {"tier": tier, "lookDown": 0.18 if face == "d018" else 0.45, "uprightDeg": ang, "file": what[b]}
+        if b == "his": im, gap = still(f"{work}/his", "rough", "rest", name); mark = chr(ord("A") + r)
+        else: i += 1; im, gap = still(f"{work}/{b}/{tier}", tier, face, name); mark = str(i); key[mark] = {"tier": tier, "lookDown": 0.18 if face == "d018" else 0.45, "uprightDeg": ang, "file": what[b]}
         x = c * (W + G); sheet.paste(im, (x, y)); d.rectangle((x + 8, y + 8, x + 86, y + 60), fill=(255, 255, 255)); d.text((x + 16, y + 10), mark, fill=(0, 0, 0), font=font)
     told.append({"row": r + 1, "hisFilesCell": chr(ord("A") + r), "theTwoByLot": [str(i - 1), str(i)], "tier": tier, "lookDownOfBothLids": 0.18 if face == "d018" else 0.45, "uprightDeg": ang})
 name = f"{out}/{sheetname}.jpg"; sheet.save(name, quality=90)
@@ -81,8 +79,8 @@ rec = {"picture": name, "commit": now, "changes": "zero +changes" if int(ch) == 
        "rows": told, "hisFile": {"sha256": sha(src), "inTheTree": False},
        "theTwoPairsByLot": [{"commit": before, B + "vince-head.film.glb": blob(f"{work}/before/vince-head.film.glb"), B + "vince-head.rough.glb": blob(f"{work}/before/vince-head.rough.glb")},
                             {"commit": now, B + "vince-head.film.glb": blob(f"{work}/after/vince-head.film.glb"), B + "vince-head.rough.glb": blob(f"{work}/after/vince-head.rough.glb")}],
-       "faces": {k: {q: v for q, v in C["faces"][k].items() if q not in ("probeEyes", "probeDepth")} for k in ("d018", "d045", "rest")}, "noTickRuns": True, "blinkStandsInIt": False,
-       "camera": {"placeM": C["place"], "aimInHeadM": C["aimHead"], "follows": True, "uprightDegOfTheStills": [26.3, 13.3], "pxOfAStill": C["px"],
+       "faces": {k: {q: v for q, v in C["faces"][k].items() if q != "probeDepth"} for k in ("d018", "d045", "rest")}, "noTickRuns": True, "blinkStandsInIt": False,
+       "camera": {"placeM": C["place"], "aimInHeadM": C["aimHead"], "follows": "the 13.3 stills follow aimInHeadM; the 26.3 stills look at the room's point where it stands at this turn of the head, lidCardsLot.aimHeadInTheRoomM", "aimHeadInTheRoomM": L["aimHeadInTheRoomM"], "uprightDegOfTheStills": [26.3, 13.3], "pxOfAStill": C["px"],
                   "box": "boxInBallGaps %s times the px between the two balls' middles wide, about the point midway between them, %d by %d px a cell; the 26.3 cells are enlarged about twice (Lanczos) to fill the same cell" % (L["boxInBallGaps"][0], W, H)},
        "theHeadsCommitDrawnOn": gamec, "game": {"scratchWorktreeCommit": gamec, "scratchWorktreeChanged": git("status", "--porcelain", "--untracked-files=no").splitlines()}}
 json.dump(rec, open(name.replace(".jpg", ".record.json"), "w"), indent=1); open(name.replace(".jpg", ".record.json"), "a").write("\n")
