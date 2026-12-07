@@ -1,0 +1,47 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/normal_lock_band_trial.py",
+ "head": "ft5.glb",
+ "headSha256": "784c7ceeb43d77357ebe879e6f7fef64480d9a8c1b8ea12695b88d6da7b64953",
+ "headBytes": 3542220,
+ "rowsJson": "donnie.fh33.made.json",
+ "rows": 41,
+ "normalPicture": {
+  "name": "donnie_clay_face-normal.rough",
+  "size": [
+   1024,
+   1024
+  ],
+  "wasStoredAs": "image/png"
+ },
+ "period_mm": 4.3,
+ "lean_deg": 8.0,
+ "phase": 0.0,
+ "feather_texels": 3.0,
+ "rowsWithNoSlope": 1,
+ "texelsSet": 1651,
+ "texelBox_x0_y0_x1_y1": [
+  295,
+  702,
+  361,
+  746
+ ],
+ "cSpan_mm": [
+  14.34,
+  106.7
+ ],
+ "wavesInTheSpan": 21.48,
+ "texelsAWave_least_middle_most": [
+  1.29,
+  2.13,
+  9.91
+ ],
+ "turned_deg_mean_most": [
+  4.24,
+  8.08
+ ],
+ "aTrialCopy_boundNowhere": true,
+ "out": "lk8.glb",
+ "outSha256": "5b1a39f89f5e2f8dc99eca34a8f802c0c5674f52b095d471c7ea2b9d8bf48f2d",
+ "outBytes": 3542336,
+ "theNormalPictureIsNowPng": true
+}
