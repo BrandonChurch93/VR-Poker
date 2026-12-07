@@ -125,33 +125,57 @@ export function mouthFromSounds(spans, { hz, frames, per, shapes, loud = null })
     }
     // On voiced lines, align each gliding vowel's open peak toward the loudest voice frame inside
     // its span (and into a trailing voice swell if word-final before quiet), keeping the glide after it.
+    // B2062 (4): never cross a quiet dip/pause or another target, never average twin peaks across a
+    // valley, and only move when the landing frame is strictly louder than the original frame.
     for (let ti = 0; ti < targets.length; ti++) {
       const target = targets[ti];
       if (!target.glide || !target.vowel) continue;
       const s = target.vowel;
       const length = s.end - s.start;
       const origF = frameOf(target.t);
+      const origL = loud[origF] || 0;
       const nextTarget = targets[ti + 2] || null;
-      const afterLimit = target.wordFinal
+      const minGlideGap = Math.max(2 / hz, 0.25 * length);
+      const glideCap = nextTarget
+        ? Math.max(target.glide.t, nextTarget.t - 0.03)
+        : Math.min(last / hz - 0.02, Math.max(target.glide.t, s.end + 0.14));
+      const maxOpenT = glideCap - minGlideGap;
+      let searchEnd = target.wordFinal
         ? Math.min(s.end + 0.12, nextTarget ? nextTarget.t - 0.06 : last / hz - 0.04)
         : s.end - 0.1 * length;
+      searchEnd = Math.min(searchEnd, maxOpenT);
       const lo = frameOf(s.start);
-      const hi = Math.max(lo, frameOf(Math.max(s.end, afterLimit)));
+      let hi = Math.max(lo, frameOf(searchEnd));
+      // For word-final glides extending past s.end, stop before any quiet dip so we never jump across a pause.
+      const sEndF = frameOf(s.end);
+      if (target.wordFinal && hi > sEndF) {
+        let stopF = sEndF;
+        while (stopF < hi && (loud[stopF + 1] || 0) >= 0.08) stopF++;
+        hi = stopF;
+      }
       let maxL = 0;
+      let bestF = origF;
       for (let f = lo; f <= hi; f++) {
-        if ((loud[f] || 0) > maxL) maxL = loud[f] || 0;
+        const lv = loud[f] || 0;
+        if (lv > maxL + 0.005 || (Math.abs(lv - maxL) <= 0.005 && Math.abs(f - origF) < Math.abs(bestF - origF))) {
+          if (lv > maxL) maxL = lv;
+          bestF = f;
+        }
       }
       if (maxL <= 0.15) continue;
-      if (maxL <= (loud[origF] || 0) + 0.05) continue;
-      let sumF = 0, countF = 0;
-      for (let f = lo; f <= hi; f++) {
-        if ((loud[f] || 0) >= maxL - 0.02) { sumF += f; countF++; }
-      }
-      const peakT = (sumF / Math.max(1, countF)) / hz;
-      const minGlideGap = Math.max(2 / hz, 0.25 * length);
-      const glideCap = nextTarget ? Math.max(target.glide.t, nextTarget.t - 0.03) : Math.min(last / hz - 0.02, Math.max(target.glide.t, s.end + 0.14));
-      const newOpenT = Math.min(peakT, glideCap - minGlideGap);
-      if (newOpenT > target.t + 1 / hz || newOpenT < target.t - 1 / hz) {
+      if (maxL <= origL + 0.05) continue;
+      // If loudness is still climbing past the right boundary into the next word, hi is a rising ramp, not this vowel's peak.
+      if (bestF === hi && hi < last && (loud[hi + 1] || 0) > (loud[hi] || 0) + 0.01) continue;
+      // Contiguous plateau around bestF (never average across a dip/pause between twin peaks).
+      let pLo = bestF;
+      while (pLo > lo && (loud[pLo - 1] || 0) >= maxL - 0.02) pLo--;
+      let pHi = bestF;
+      while (pHi < hi && (loud[pHi + 1] || 0) >= maxL - 0.02) pHi++;
+      const peakT = (0.5 * (pLo + pHi)) / hz;
+      const newOpenT = Math.max(s.start, Math.min(peakT, maxOpenT));
+      const newF = frameOf(newOpenT);
+      if ((loud[newF] || 0) <= origL + 0.05) continue;
+      if (Math.abs(newOpenT - target.t) > 1 / hz) {
         target.t = newOpenT;
         if (target.glide.t < newOpenT + minGlideGap) {
           target.glide.t = Math.min(glideCap, newOpenT + minGlideGap);
