@@ -173,6 +173,18 @@
  * calls of letGoShortAt, 2,014 places read, 1,995 walks, hyp2 asked 25,947 times (12.9 a place). This row
  * reads no MB. Headset: UNKNOWN.
  *
+ * THE FOURTEENTH ROW, the largest maker left in the pass by the page's built bundle: standingFor (letgo.ts),
+ * which makes what a laid thing is read against, once for each reading of a free place and once more for the
+ * thing's home. The page's built bundle by the probe (not in the repo), four reads of the pass on 8314e5eb:
+ * 8.42 to 9.91 MB, of them 0.93 to 1.11 MB in standingFor's own frame (the next: hyp2 0.85 to 0.96, lack 0.54
+ * to 0.88, laid 0.69 to 0.74, blocker 0.59 to 0.72). It made an object for each thing on the table in every
+ * call (the thing, its kind and its reach) and four lists that grew a push at a time. The row counts in
+ * Node, over the same pass, inside standingFor: the objects made where it is written, at most 4 a call (what
+ * it gives back, the two lists it makes at their full length at once, and one for the one outline kept free);
+ * and its own frame's MB, under 0.65 (half of the middle of what it made before). SEEN FAILING on 8314e5eb's
+ * letgo.ts: 60 calls of standingFor, 8,280 objects (138.0 a call), 17,568 pushes (292.8 a call), and over
+ * eight reads 1.19 to 1.46 MB in its own frame, the middle 1.31, of a pass of 9.97 to 11.15 MB. Headset: UNKNOWN.
+ *
  * THE LAST ROW, what this file's own worker holds. Every row above makes the night's engine in one file and
  * loads it, and a file once loaded is never let go. The last row reads the heap in use when the rows above
  * are done: under half of the heap Node gives a process here (v8's heap_size_limit; 2,096 MB on this
@@ -212,7 +224,7 @@ const req = createRequire(import.meta.url);
 /** The one files this worker has loaded: each row above the last loads one. */
 let loaded = 0;
 /** The rows above the last. */
-const ROWS_ABOVE = 13;
+const ROWS_ABOVE = 14;
 const TICKS = 7200;
 const SEED = 2;
 const FN = "changedSince";
@@ -286,6 +298,14 @@ const IN_SHORT_WALKS: Counted = { file: /src[\\/]scenes[\\/]table[\\/]letgo\.ts$
 const BOXED = ["hyp2", "segDist", "gapBetween", "depthBetween", "shortOfGap"] as const;
 /** A quarter of the 10.24 MB those frames made over one pass of the warm calls made again (see the head). */
 const BOXED_BAR = 2.56;
+/** What a laid thing is read against, letgo.ts: made once for each reading of a free place (and once more for its home). */
+const STANDING = "standingFor";
+/** What is counted in the fourteenth: letgo.ts, inside standingFor. */
+const IN_STANDING: Counted = { file: /src[\\/]scenes[\\/]table[\\/]letgo\.ts$/, fn: STANDING };
+/** Objects it may make in a call where it is written: what it gives back, its two lists made at their full length, and one for the one outline kept free. */
+const STANDING_OBJECTS_A_CALL = 4;
+/** Half of the 1.31 MB (the middle of eight reads) it made in its own frame over one pass of the warm calls made again (see the head). */
+const STANDING_BAR = 0.65;
 interface Night { engine: { step: (ticks: number) => void; world: { tick: number; things: unknown }; ctx: { clock: unknown } } }
 interface Made { startNight: (o: Record<string, unknown>) => Night; warmCallsAgain: (things: unknown, clock: unknown) => () => number }
 interface HeapNode { callFrame: { functionName: string; url: string }; selfSize: number; children?: HeapNode[] }
@@ -731,6 +751,42 @@ describe("what changedSince makes on a tick (things.ts; the lead's B2023, 4)", (
       expect(tally.arrays + tally.empty, `lists written in ${HULL} over ${tally.calls} calls`).toBe(0);
       expect(tally.pushes, `pushes written in ${HULL} over ${tally.calls} calls`).toBe(0);
       expect((own + started) / (1024 * 1024), `MB made in ${HULL}'s own frame and in all it starts in the pass, by V8's sampling`).toBeLessThan(HULL_BAR);
+    } finally {
+      session.disconnect();
+      b.remove();
+    }
+  });
+
+  it(`night.first of seed ${SEED}, the warm pass's calls made again after the set-up: ${STANDING} makes at most ${STANDING_OBJECTS_A_CALL} objects a call, none for a thing it reads, and under ${STANDING_BAR} MB in its own frame`, async () => {
+    const tally: Tally = { calls: 0, arrays: 0, objects: 0, pushes: 0, empty: 0, asks: 0 };
+    (globalThis as unknown as { __tableAlloc: Tally }).__tableAlloc = tally;
+    const b = await bundled(IN_STANDING);
+    const session = new inspector.Session();
+    session.connect();
+    const post = <T>(method: string, params?: object): Promise<T> => new Promise((done, fail) => session.post(method, params, (err, got) => (err ? fail(err) : done(got as T))));
+    try {
+      expect(b.counted, `functions named ${STANDING} found in letgo.ts`).toBe(1);
+      const night = b.startNight({ preset: "night.first", seed: SEED, autoplay: true, mode: "capture" });
+      const again = b.warmCallsAgain(night.engine.world.things, night.engine.ctx.clock);
+      tally.calls = tally.arrays = tally.objects = tally.pushes = tally.empty = 0;
+      await post("HeapProfiler.enable");
+      await post("HeapProfiler.startSampling", { samplingInterval: 4096, includeObjectsCollectedByMajorGC: true, includeObjectsCollectedByMinorGC: true });
+      const asked = again();
+      const { profile } = await post<{ profile: { head: HeapNode } }>("HeapProfiler.stopSampling");
+      let all = 0;
+      let own = 0;
+      const sum = (n: HeapNode) => {
+        all += n.selfSize;
+        if (n.callFrame.functionName === STANDING && n.callFrame.url.endsWith(path.basename(b.file))) own += n.selfSize;
+        for (const c of n.children ?? []) sum(c);
+      };
+      sum(profile.head);
+      const mb = (bytes: number) => (bytes / (1024 * 1024)).toFixed(2);
+      console.log(`MEASURED night.first, seed ${SEED}, one pass of the warm calls made again after the set-up (the counters in ${STANDING} are in the code while the MB are read): ${asked} free-place calls, ${STANDING} called ${tally.calls} times; where it is written it made ${tally.objects} objects (${(tally.objects / Math.max(1, tally.calls)).toFixed(1)} a call), ${tally.empty} empty lists, ${tally.arrays} lists with something in them, and pushed ${tally.pushes} times (${(tally.pushes / Math.max(1, tally.calls)).toFixed(1)} a call); in its own frame ${mb(own)} MB of ${mb(all)} MB in all (V8's sampling, every 4096 bytes). Headset: UNKNOWN.`);
+      expect(asked, "free-place calls in the pass (6 things, 4 places, 2 rooms)").toBe(48);
+      expect(tally.calls, `calls of ${STANDING} in the pass (the count counts)`).toBeGreaterThanOrEqual(asked);
+      expect(tally.objects, `objects made in ${STANDING} over ${tally.calls} calls (at most ${STANDING_OBJECTS_A_CALL} a call, none for a thing it reads)`).toBeLessThanOrEqual(STANDING_OBJECTS_A_CALL * tally.calls);
+      expect(own / (1024 * 1024), `MB made in ${STANDING}'s own frame in the pass, by V8's sampling`).toBeLessThan(STANDING_BAR);
     } finally {
       session.disconnect();
       b.remove();
