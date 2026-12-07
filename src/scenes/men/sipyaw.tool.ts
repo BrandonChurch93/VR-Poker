@@ -24,11 +24,17 @@
 // point of the hand, the forearm or the cuff more than 2 mm inside his standing glass), and the first row past it on each side;
 // null where the row nearest 0 itself reads; and the `wristBand`, the same by the wrists' steps alone.
 // Between a band's end and the first reading row nothing is read. A unit test can read the band from the file, no night walked.
+// WHILE THE SHOULDERS TURN (the lead's B1750 (1), Dec 6, 2026: "the turn is taken off over as many ticks as keep every step of
+// the wrist at 40 mm or less"): each wrist's `turning` is its steps on which the look's shoulders' yaw moved 0.05 degrees or
+// more from the drawn step before: how many of them are over 40 mm, and the longest. A step on which the shoulders stand is
+// the clip's own or the way's own and is counted by the 60 mm bar alone.
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
+const TURN_BAR = 40, TURN_DEGREES = 0.05;
 type Part = { reads: number; readsInWall: number; readsInHollow: number; deepestMm: number };
-type Row = { man: string; tier: string; lookDegrees: number; yawAtRest: number; R: { stepsOver: number; longestMm: number }; L: { stepsOver: number; longestMm: number }; hand: Part; forearmAndCuff: Part; reads0: boolean };
+type Side = { stepsOver: number; longestMm: number; turning: { stepsOver: number; longestMm: number } };
+type Row = { man: string; tier: string; lookDegrees: number; yawAtRest: number; R: Side; L: Side; hand: Part; forearmAndCuff: Part; reads0: boolean };
 const ROWS: Row[] = [];
 const BODIES: Record<string, string> = {};
 const r1 = (x: number): number => Math.round(x * 10) / 10;
@@ -63,7 +69,7 @@ const main = async () => {
   }
   const out = {
     about: "Made by `npx tsx src/scenes/men/sipyaw.tool.ts --write`. Do not edit by hand. MEASURED on the body files named in `bodies` (sha256): every sip whole and cut after each step, with the look's shoulders' yaw at rest (degrees, on the tick before the sip's first step) at each row. `band` is by the yaw at rest only: `from` and `to` are the outermost rows between which every row reads 0 on both tiers (wrists, hand, forearm and cuff); null where the row nearest 0 itself reads. `wristBand` is the same by the two wrists' steps alone. Nothing is read between a band's end and the first reading row. The rows are this tree's own: the file is made again by the command wherever the men's code or bodies change, never picked from a side.",
-    barMm: 60, insideMm: 2, bodies: BODIES, band, wristBand, rows: ROWS,
+    barMm: 60, turnBarMm: TURN_BAR, turnDegrees: TURN_DEGREES, insideMm: 2, bodies: BODIES, band, wristBand, rows: ROWS,
   };
   const file = `${T}/scenes/men/sipyaw.rows.json`;
   const text = `${JSON.stringify(out, null, 1)}\n`;
@@ -236,12 +242,16 @@ const read = async (T: string, tree: string, tier: string, only: string[], dir: 
       const pick = scan.reduce((a, x) => (Math.abs(x.yaw - want) < Math.abs(a.yaw - want) ? x : a));
       lookAt(pick.deg);
       const over: Record<"R" | "L", string[]> = { R: [], L: [] };
+      const turning = { R: { over: 0, mm: 0, where: "" }, L: { over: 0, mm: 0, where: "" } };
       const worst: Record<"R" | "L", { mm: number; where: string }> = { R: { mm: 0, where: "" }, L: { mm: 0, where: "" } };
       const hg = { hand: { reads: 0, wall: 0, hollow: 0, mm: 0, where: "", list: [] as string[] }, arm: { reads: 0, wall: 0, hollow: 0, mm: 0, where: "", list: [] as string[] } };
       let yawLo = Infinity, yawHi = -Infinity, cuts = 0, holdAtGrab = NaN, nearAtGrab = NaN;
+      let lastYaw = NaN;
       const step = (was: any, now: any, where: string) => {
+        const y = yawNow(); const turns = Math.abs(y - lastYaw) >= TURN_DEGREES; lastYaw = y;
         for (const side of ["R", "L"] as const) {
           const moved = was[side].distanceTo(now[side]) * 1000;
+          if (turns) { if (moved > turning[side].mm) turning[side] = { ...turning[side], mm: moved, where }; if (moved > TURN_BAR) turning[side].over++; }
           if (moved > worst[side].mm) worst[side] = { mm: moved, where };
           if (moved > BAR) over[side].push(`${where}: ${moved.toFixed(1)} mm`);
         }
@@ -260,7 +270,7 @@ const read = async (T: string, tree: string, tier: string, only: string[], dir: 
         const sip = { action: "sip", variant: variantOf(name, man.sips.size), since: T0, line: null, lineSince: 0 };
         const whole = () => write({ action: "sip", variant: sip.variant, actionSince: T0, actionUntil: T0 + row.steps * k, before: rest, befores: [rest], cut: false, cutOf: null });
         // the sip whole, from the rest before it to 8 steps of the rest after it
-        let was = restAt(T0 - k); { const y = yawNow(); yawLo = Math.min(yawLo, y); yawHi = Math.max(yawHi, y); }
+        let was = restAt(T0 - k); lastYaw = yawNow(); { const y = yawNow(); yawLo = Math.min(yawLo, y); yawHi = Math.max(yawHi, y); }
         for (let st = 0; st < row.steps + 8; st++) {
           if (st < row.steps) whole();
           else write({ action: "idle", variant: 0, actionSince: T0 + row.steps * k, actionUntil: T0 + (row.steps + 4) * k, before: sip, befores: [sip, rest], cut: false, cutOf: null });
@@ -275,7 +285,7 @@ const read = async (T: string, tree: string, tier: string, only: string[], dir: 
         for (let last = 0; last < row.steps - 1; last++) {
           cuts++;
           whole();
-          was = at(T0 + last * k);
+          was = at(T0 + last * k); lastYaw = yawNow();
           const since = T0 + (last + 1) * k;
           const stands = last <= row.grab || last >= row.back;
           const n = longestWayToRest(row) + 8;
@@ -292,13 +302,14 @@ const read = async (T: string, tree: string, tier: string, only: string[], dir: 
       const g = (r: typeof hg.hand) => `${r.reads} reads, more than ${IN_MM} mm inside its wall at ${r.wall}, its hollow at ${r.hollow}, the deepest ${r.mm.toFixed(1)} mm${r.mm > 0 ? ` (${r.where})` : ""}${r.list.length ? `; EACH: ${r.list.slice(0, 8).join(" | ")}` : ""}`;
       console.log(`${who} ${tier} look ${pick.deg} degrees round, the shoulders' yaw at rest ${pick.yaw.toFixed(1)} (drawn before the sips ${yawLo.toFixed(1)} to ${yawHi.toFixed(1)}); the hold ${holdAtGrab.toFixed(1)} mm from the glass's middle at the grab and the hand's nearest point ${nearAtGrab.toFixed(1)} mm outside its wall there; ${cuts} cuts and the sips whole:`);
       for (const side of ["R", "L"] as const) console.log(`  ${side} wrist: steps over ${BAR} mm ${over[side].length}; the longest ${worst[side].mm.toFixed(1)} mm (${worst[side].where})${over[side].length ? `; ${over[side].slice(0, 4).join("; ")}` : ""}`);
+      for (const side of ["R", "L"] as const) console.log(`  ${side} wrist while the shoulders turn: steps over ${TURN_BAR} mm ${turning[side].over}; the longest ${turning[side].mm.toFixed(1)} mm${turning[side].where ? ` (${turning[side].where})` : ""}`);
       console.log(`  R hand against his standing glass: ${g(hg.hand)}`);
       console.log(`  R forearm and cuff against his standing glass: ${g(hg.arm)}`);
       {
         const part = (r: typeof hg.hand): Part => ({ reads: r.reads, readsInWall: r.wall, readsInHollow: r.hollow, deepestMm: r1(r.mm) });
         const file = `${dirOf(low)}/${low}-body.${tier}.glb`;
         BODIES[`${low}-body.${tier}.glb`] = createHash("sha256").update(readFileSync(file)).digest("hex");
-        const side = (x: "R" | "L") => ({ stepsOver: over[x].length, longestMm: r1(worst[x].mm) });
+        const side = (x: "R" | "L"): Side => ({ stepsOver: over[x].length, longestMm: r1(worst[x].mm), turning: { stepsOver: turning[x].over, longestMm: r1(turning[x].mm) } });
         const row: Row = { man: who, tier, lookDegrees: pick.deg, yawAtRest: r1(pick.yaw), R: side("R"), L: side("L"), hand: part(hg.hand), forearmAndCuff: part(hg.arm), reads0: false };
         row.reads0 = row.R.stepsOver + row.L.stepsOver + row.hand.readsInWall + row.hand.readsInHollow + row.forearmAndCuff.readsInWall + row.forearmAndCuff.readsInHollow === 0;
         ROWS.push(row);
