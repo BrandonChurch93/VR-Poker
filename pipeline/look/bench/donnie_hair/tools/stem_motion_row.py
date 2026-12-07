@@ -19,7 +19,7 @@ W3 = np.array([0.2126, 0.7152, 0.0722])
 def lum(p): return np.asarray(Image.open(p).convert('RGB')).astype(float) @ W3
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--kinds', required=True); ap.add_argument('--box', required=True); ap.add_argument('--hairLum', type=float, default=60.0); ap.add_argument('--inset', type=int, default=2); ap.add_argument('--json', required=True); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('--kinds', required=True); ap.add_argument('--box', required=True); ap.add_argument('--hairLum', type=float, default=60.0); ap.add_argument('--inset', type=int, default=2); ap.add_argument('--json', required=True); ap.add_argument('--shiftBox', help='x0,y0,x1,y1: also tell how far the picture moved in this box from the first frame to the second and to the last, in px, and the range of the stem box mean lum over the frames'); a = ap.parse_args()
     x0, y0, x1, y1 = [int(v) for v in a.box.split(',')]; out = {'tool': 'pipeline/look/bench/donnie_hair/tools/stem_motion_row.py', 'box': [x0, y0, x1, y1], 'hairLum': a.hairLum, 'insetPx': a.inset, 'kinds': {}}
     for kv in a.kinds.split(','):
         name, fs = kv.split('=', 1); fs = fs.split('+'); L = [lum(f) for f in fs]; hair = L[0] < a.hairLum; m = np.zeros(L[0].shape, bool); lines = []
@@ -34,6 +34,12 @@ def main():
                               'MV_meanChangeOfAPx_lumAFrame': round(float(d.mean()), 4), 'MV_asShareOfThePxMeanLum': round(float(d.mean() / max(1e-9, S.mean())), 5), 'largestMeanChangeOfOnePx': round(float(per.max()), 3),
                               'shareOfPxChangingOver1Lum': round(float((per > 1).mean()), 4), 'shareOfPxChangingOver3Lum': round(float((per > 3).mean()), 4), 'meanLum': round(float(S.mean()), 3),
                               'theBoxMeanLum_byFrame': [round(float(v), 3) for v in box], 'theBoxMeanLum_meanChangeAFrame': round(float(np.abs(np.diff(box)).mean()), 4)}
+        if a.shiftBox:      # how far the picture really moved: the last frame against the first, least squares on lum smoothed by 3 px (shift = -d . slope / slope^2), in px, x then y; y under 0 = the picture moved up
+            import scipy.ndimage as nd
+            sx0, sy0, sx1, sy1 = [int(v) for v in a.shiftBox.split(',')]; A0 = nd.gaussian_filter(L[0], 3); gy, gx = np.gradient(A0); gx = gx[sy0:sy1, sx0:sx1]; gy = gy[sy0:sy1, sx0:sx1]; M = np.array([[(gx * gx).sum(), (gx * gy).sum()], [(gx * gy).sum(), (gy * gy).sum()]]); sh = []
+            for q in (1, len(L) - 1): dd = (nd.gaussian_filter(L[q], 3) - A0)[sy0:sy1, sx0:sx1]; sh.append([round(float(v), 4) for v in np.linalg.solve(M, -np.array([(dd * gx).sum(), (dd * gy).sum()]))])
+            out['kinds'][name]['shiftBox'] = [sx0, sy0, sx1, sy1]; out['kinds'][name]['shiftOfFrame1_px_xy'] = sh[0]; out['kinds'][name]['shiftOfTheLastFrame_px_xy'] = sh[1]
+            out['kinds'][name]['theBoxMeanLum_rangeOverTheFrames'] = round(float(box.max() - box.min()), 3); out['kinds'][name]['theBoxMeanLum_rangeAsShareOfItsMean'] = round(float((box.max() - box.min()) / max(1e-9, box.mean())), 4)
         k = out['kinds'][name]; print(name, {q: k[q] for q in k if q not in ('stills', 'stillsSha256', 'theBoxMeanLum_byFrame')})
     json.dump(out, open(a.json, 'w'), indent=1)
 

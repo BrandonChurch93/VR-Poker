@@ -1,0 +1,148 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/tile_reach_of_heads.py",
+ "files": [
+  {
+   "path": "/tmp/join63/public/assets/men/donnie-body.film.glb",
+   "sha256": "5a7e305471ad24abd21dfc0ea6d3367968fc6dbe3b78808b04974d80732c8737",
+   "primitives": 13,
+   "primitivesWithFlow": 0,
+   "meshesWithFlow": [],
+   "meshesWithPart": []
+  },
+  {
+   "path": "/tmp/join63/public/assets/men/donnie-body.rough.glb",
+   "sha256": "7244158f065171462b837cba2625546cfe9c9bffc20efd6b90bdc63568b6f62c",
+   "primitives": 3,
+   "primitivesWithFlow": 0,
+   "meshesWithFlow": [],
+   "meshesWithPart": []
+  },
+  {
+   "path": "/tmp/join63/public/assets/men/donnie-head.film.glb",
+   "sha256": "f434dd404c949a36e6c818f4aa84f37c1da3f5f3e432f0ffe9d00d7964b4aeb7",
+   "primitives": 7,
+   "primitivesWithFlow": 0,
+   "meshesWithFlow": [],
+   "meshesWithPart": []
+  },
+  {
+   "path": "/tmp/join63/public/assets/men/donnie-head.rough.glb",
+   "sha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+   "primitives": 4,
+   "primitivesWithFlow": 0,
+   "meshesWithFlow": [],
+   "meshesWithPart": [
+    "head",
+    "mouth"
+   ]
+  },
+  {
+   "path": "/tmp/join63/public/assets/men/sal-body.film.glb",
+   "sha256": "a53be856b830e67c438155ed1615a6425875c6d8cfd2b5dc8c3d596f4021dda3",
+   "primitives": 10,
+   "primitivesWithFlow": 0,
+   "meshesWithFlow": [],
+   "meshesWithPart": []
+  },
+  {
+   "path": "/tmp/join63/public/assets/men/sal-body.rough.glb",
+   "sha256": "2be15b5ad476a46745eed17e042ea36f50451566769095f7982913f5cd4df6da",
+   "primitives": 2,
+   "primitivesWithFlow": 0,
+   "meshesWithFlow": [],
+   "meshesWithPart": []
+  },
+  {
+   "path": "/tmp/join63/public/assets/men/sal-head.film.glb",
+   "sha256": "ed95a2126f343fd0a02e9e42c03dffe2ce65fd4f1f8b2dfa970493255c3f8d85",
+   "primitives": 7,
+   "primitivesWithFlow": 0,
+   "meshesWithFlow": [],
+   "meshesWithPart": [
+    "head"
+   ]
+  },
+  {
+   "path": "/tmp/join63/public/assets/men/sal-head.rough.glb",
+   "sha256": "7e9b950c4522c2936fc1bfbca58f420a9df080fa7c6240758217d3754a449249",
+   "primitives": 5,
+   "primitivesWithFlow": 0,
+   "meshesWithFlow": [],
+   "meshesWithPart": [
+    "head.001"
+   ]
+  },
+  {
+   "path": "/tmp/join63/public/assets/men/vince-body.film.glb",
+   "sha256": "291d4e8f5d6b80702d2974e418f91219a4fe7a32b07acb5e4b6d36c89bec6861",
+   "primitives": 9,
+   "primitivesWithFlow": 0,
+   "meshesWithFlow": [],
+   "meshesWithPart": []
+  },
+  {
+   "path": "/tmp/join63/public/assets/men/vince-body.rough.glb",
+   "sha256": "7449c25d72a33951b0c1af7075a15f645423d4268d5b80d254920eaab2fa5b66",
+   "primitives": 3,
+   "primitivesWithFlow": 0,
+   "meshesWithFlow": [],
+   "meshesWithPart": []
+  },
+  {
+   "path": "/tmp/join63/public/assets/men/vince-head.film.glb",
+   "sha256": "8d6282fbeae31525501d11060a14fd80d88303022d724604b92e6c8c177e49a1",
+   "primitives": 4,
+   "primitivesWithFlow": 0,
+   "meshesWithFlow": [],
+   "meshesWithPart": [
+    "head"
+   ]
+  },
+  {
+   "path": "/tmp/join63/public/assets/men/vince-head.rough.glb",
+   "sha256": "58bf73b17f19b71a2cf17e8dcf56e59c0e620151b7df35d7baa85f4705718aff",
+   "primitives": 4,
+   "primitivesWithFlow": 0,
+   "meshesWithFlow": [],
+   "meshesWithPart": [
+    "head"
+   ]
+  },
+  {
+   "path": "/tmp/earp/iv/donnie-head.rough.landed.glb",
+   "sha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+   "primitives": 4,
+   "primitivesWithFlow": 1,
+   "meshesWithFlow": [
+    "head"
+   ],
+   "meshesWithPart": [
+    "head",
+    "mouth"
+   ]
+  },
+  {
+   "path": "/tmp/vh/c/pair85.glb",
+   "sha256": "b4e389f56a133da746b2e695fea84afd92276fbe51cccfb99c22376252a2c1d2",
+   "primitives": 4,
+   "primitivesWithFlow": 0,
+   "meshesWithFlow": [],
+   "meshesWithPart": [
+    "head"
+   ]
+  },
+  {
+   "path": "/tmp/earp/d2/sa4fhr97.glb",
+   "sha256": "1ff4675c08b86753c65441acf904f4f933d3fe9eb73025ed8823e0e39ec9bbe6",
+   "primitives": 4,
+   "primitivesWithFlow": 1,
+   "meshesWithFlow": [
+    "head"
+   ],
+   "meshesWithPart": [
+    "head",
+    "mouth"
+   ]
+  }
+ ]
+}

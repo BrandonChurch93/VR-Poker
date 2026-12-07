@@ -1,0 +1,218 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/stem_motion_row.py",
+ "box": [
+  1700,
+  530,
+  1775,
+  590
+ ],
+ "hairLum": 60.0,
+ "insetPx": 2,
+ "kinds": {
+  "his": {
+   "frames": 8,
+   "stills": [
+    "his.rough.x1m0.rest.rest.png",
+    "his.rough.x1m1.rest.rest.png",
+    "his.rough.x1m2.rest.rest.png",
+    "his.rough.x1m3.rest.rest.png",
+    "his.rough.x1m4.rest.rest.png",
+    "his.rough.x1m5.rest.rest.png",
+    "his.rough.x1m6.rest.rest.png",
+    "his.rough.x1m7.rest.rest.png"
+   ],
+   "stillsSha256": [
+    "ffdbdc6192e88192",
+    "a8a430ae862af558",
+    "41173c205ec7e1a9",
+    "11e4b254472a6199",
+    "aa14a5537ae9aae8",
+    "dea6d47b517b508b",
+    "13708addb6291356",
+    "943f7195ff9e251f"
+   ],
+   "pxRead": 1359,
+   "MV_meanChangeOfAPx_lumAFrame": 1.7732,
+   "MV_asShareOfThePxMeanLum": 0.13514,
+   "largestMeanChangeOfOnePx": 9.962,
+   "shareOfPxChangingOver1Lum": 0.4106,
+   "shareOfPxChangingOver3Lum": 0.2701,
+   "meanLum": 13.121,
+   "theBoxMeanLum_byFrame": [
+    13.022,
+    12.992,
+    12.989,
+    13.099,
+    13.207,
+    13.228,
+    13.239,
+    13.19
+   ],
+   "theBoxMeanLum_meanChangeAFrame": 0.0477
+  },
+  "mvL0": {
+   "frames": 8,
+   "stills": [
+    "mvL0.rough.x1m0.rest.rest.png",
+    "mvL0.rough.x1m1.rest.rest.png",
+    "mvL0.rough.x1m2.rest.rest.png",
+    "mvL0.rough.x1m3.rest.rest.png",
+    "mvL0.rough.x1m4.rest.rest.png",
+    "mvL0.rough.x1m5.rest.rest.png",
+    "mvL0.rough.x1m6.rest.rest.png",
+    "mvL0.rough.x1m7.rest.rest.png"
+   ],
+   "stillsSha256": [
+    "e3414a0280e83dac",
+    "591d9c9af9bb87bf",
+    "4bf137f7b2862bef",
+    "3b15ac32134ae8fe",
+    "f2575b9d66afa305",
+    "bf90c0afb6ece361",
+    "e9bb3eacc2c5ac8d",
+    "9903216bf9164c83"
+   ],
+   "pxRead": 1468,
+   "MV_meanChangeOfAPx_lumAFrame": 0.9538,
+   "MV_asShareOfThePxMeanLum": 0.12054,
+   "largestMeanChangeOfOnePx": 35.907,
+   "shareOfPxChangingOver1Lum": 0.2888,
+   "shareOfPxChangingOver3Lum": 0.0858,
+   "meanLum": 7.912,
+   "theBoxMeanLum_byFrame": [
+    7.617,
+    7.731,
+    7.846,
+    7.96,
+    8.037,
+    8.042,
+    8.03,
+    8.036
+   ],
+   "theBoxMeanLum_meanChangeAFrame": 0.0631
+  },
+  "mvS0": {
+   "frames": 8,
+   "stills": [
+    "mvS0.rough.x1m0.rest.rest.png",
+    "mvS0.rough.x1m1.rest.rest.png",
+    "mvS0.rough.x1m2.rest.rest.png",
+    "mvS0.rough.x1m3.rest.rest.png",
+    "mvS0.rough.x1m4.rest.rest.png",
+    "mvS0.rough.x1m5.rest.rest.png",
+    "mvS0.rough.x1m6.rest.rest.png",
+    "mvS0.rough.x1m7.rest.rest.png"
+   ],
+   "stillsSha256": [
+    "349229914f32e02b",
+    "c28a0453221bdf90",
+    "b33d0be0675a76dc",
+    "10a056b72ca224f6",
+    "e44bbf532e50caf2",
+    "49bcbb86e7a1d65a",
+    "f0f302a22a571b71",
+    "028987b27e5c4682"
+   ],
+   "pxRead": 1468,
+   "MV_meanChangeOfAPx_lumAFrame": 0.8722,
+   "MV_asShareOfThePxMeanLum": 0.13445,
+   "largestMeanChangeOfOnePx": 35.907,
+   "shareOfPxChangingOver1Lum": 0.2738,
+   "shareOfPxChangingOver3Lum": 0.0668,
+   "meanLum": 6.487,
+   "theBoxMeanLum_byFrame": [
+    6.199,
+    6.294,
+    6.377,
+    6.516,
+    6.623,
+    6.623,
+    6.649,
+    6.617
+   ],
+   "theBoxMeanLum_meanChangeAFrame": 0.0688
+  },
+  "mvS1": {
+   "frames": 8,
+   "stills": [
+    "mvS1.rough.x1m0.rest.rest.png",
+    "mvS1.rough.x1m1.rest.rest.png",
+    "mvS1.rough.x1m2.rest.rest.png",
+    "mvS1.rough.x1m3.rest.rest.png",
+    "mvS1.rough.x1m4.rest.rest.png",
+    "mvS1.rough.x1m5.rest.rest.png",
+    "mvS1.rough.x1m6.rest.rest.png",
+    "mvS1.rough.x1m7.rest.rest.png"
+   ],
+   "stillsSha256": [
+    "3db8c3248e234a34",
+    "2c3eefbd0648e2b1",
+    "ce03c9a1d8fa3bb9",
+    "0a3e4e80cbcd9600",
+    "e4c8fd37201d022b",
+    "d4f04fda81bdcc72",
+    "dc7ff87a8ccee319",
+    "e9c1744f49dbdf8e"
+   ],
+   "pxRead": 1468,
+   "MV_meanChangeOfAPx_lumAFrame": 1.3844,
+   "MV_asShareOfThePxMeanLum": 0.14714,
+   "largestMeanChangeOfOnePx": 35.907,
+   "shareOfPxChangingOver1Lum": 0.4012,
+   "shareOfPxChangingOver3Lum": 0.1574,
+   "meanLum": 9.408,
+   "theBoxMeanLum_byFrame": [
+    9.515,
+    9.578,
+    9.616,
+    9.716,
+    9.563,
+    9.321,
+    9.074,
+    8.885
+   ],
+   "theBoxMeanLum_meanChangeAFrame": 0.1474
+  },
+  "mvS2": {
+   "frames": 8,
+   "stills": [
+    "mvS2.rough.x1m0.rest.rest.png",
+    "mvS2.rough.x1m1.rest.rest.png",
+    "mvS2.rough.x1m2.rest.rest.png",
+    "mvS2.rough.x1m3.rest.rest.png",
+    "mvS2.rough.x1m4.rest.rest.png",
+    "mvS2.rough.x1m5.rest.rest.png",
+    "mvS2.rough.x1m6.rest.rest.png",
+    "mvS2.rough.x1m7.rest.rest.png"
+   ],
+   "stillsSha256": [
+    "0c98eb094a753d3b",
+    "ba086d6fb13d98f9",
+    "4a3f8fb76b634397",
+    "59001c48aa14e4ed",
+    "3977392cfbaa3155",
+    "4727133aee2516bf",
+    "758d25e0fedfba65",
+    "8a5267cf0abdf616"
+   ],
+   "pxRead": 1468,
+   "MV_meanChangeOfAPx_lumAFrame": 1.6875,
+   "MV_asShareOfThePxMeanLum": 0.15566,
+   "largestMeanChangeOfOnePx": 35.907,
+   "shareOfPxChangingOver1Lum": 0.4755,
+   "shareOfPxChangingOver3Lum": 0.2057,
+   "meanLum": 10.841,
+   "theBoxMeanLum_byFrame": [
+    11.544,
+    11.464,
+    11.34,
+    11.267,
+    10.68,
+    10.238,
+    10.081,
+    10.113
+   ],
+   "theBoxMeanLum_meanChangeAFrame": 0.2136
+  }
+ }
+}
