@@ -1,0 +1,40 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/pocket_through.py",
+ "head": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07"
+ },
+ "boxMm": [
+  -60.0,
+  60.0,
+  -130.0,
+  -112.0
+ ],
+ "faces": [
+  {
+   "face": {
+    "jawOpen": 0.678
+   },
+   "pointsRead": 13,
+   "comeThrough": 0,
+   "mostMmInFront": null,
+   "middleMmInFront": null,
+   "withNoOuterSkinStraightBehind": 0,
+   "boxAtRestMm": null,
+   "points": []
+  },
+  {
+   "face": {
+    "viseme_aa": 1,
+    "jawOpen": 0.749
+   },
+   "pointsRead": 13,
+   "comeThrough": 0,
+   "mostMmInFront": null,
+   "middleMmInFront": null,
+   "withNoOuterSkinStraightBehind": 0,
+   "boxAtRestMm": null,
+   "points": []
+  }
+ ]
+}

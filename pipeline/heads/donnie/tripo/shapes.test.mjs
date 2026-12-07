@@ -871,3 +871,71 @@ describe("Donnie's eyes' forwards, on the file and at the look held on the playe
     });
   }
 });
+
+/**
+ * B2072 (b): the black slit under the lower lip on film at the page's widest speech (128 near-black px in the box face-on, on both
+ * drawers). MEASURED on the page (dark_line.py on neck_probe.mjs's dump): at 205 of its 206 dark px the skin's own mouth pocket stands in
+ * front, seen from its back, and what is drawn first is the pocket's floor; with the fold unturned (the row above reading 0 on a trial)
+ * the count stays at 128. The cause in the file: in jawOpen and viseme_aa the outer skin under the lower lip goes back by 33 to 49 mm,
+ * the pocket behind it by 18 to 26 mm, so the pocket comes out through the skin. This row reads that (pocket_through.py reads the same):
+ * a skin point (draw head; on rough _PART 0) is READ when at rest it lies within 60 mm of x 0 and between 130 and 112 mm under the head's
+ * origin and a ray from it straight forward (+z) meets a skin triangle that faces forward and does not hold it (it stands behind the outer
+ * skin). It has COME THROUGH at a face when that ray, cast from the moved point against the moved skin, meets no such triangle. The bar
+ * is 0 at the two widest faces of the page's speech.
+ */
+const pocketThrough = (glb, face, box = [-60, 60, -130, -112]) => {
+  const part = glb.parts.get("head");
+  const head = part.primitives[0];
+  const n = head.positions.length / 3;
+  const P = new Float64Array(3 * n), Q = new Float64Array(3 * n);
+  for (let i = 0; i < 3 * n; i++) { P[i] = (head.positions[i] + part.translation[i % 3]) * 1000; Q[i] = P[i]; }
+  for (const [name, w] of Object.entries(face)) {
+    const s = head.shapes.get(name);
+    if (!s) throw new Error(`the head has no shape ${name}`);
+    for (let i = 0; i < 3 * n; i++) Q[i] += w * s[i] * 1000;
+  }
+  const skin = (i) => !head.partOfPoint || head.partOfPoint[i] === 0;
+  const tris = [];
+  const used = new Uint8Array(n);
+  for (let t = 0; t < head.indices.length; t += 3) {
+    const [a, b, c] = [head.indices[t], head.indices[t + 1], head.indices[t + 2]];
+    if (skin(a) && skin(b) && skin(c)) { tris.push([a, b, c]); used[a] = used[b] = used[c] = 1; }
+  }
+  // is there a forward-facing skin triangle straight in front (+z) of point i, not holding it?
+  const covered = (X, i) => {
+    const x = X[3 * i], y = X[3 * i + 1], z = X[3 * i + 2];
+    for (const [a, b, c] of tris) {
+      if (a === i || b === i || c === i) continue;
+      const ax = X[3 * a], ay = X[3 * a + 1], bx = X[3 * b], by = X[3 * b + 1], cx = X[3 * c], cy = X[3 * c + 1];
+      if (x < Math.min(ax, bx, cx) || x > Math.max(ax, bx, cx) || y < Math.min(ay, by, cy) || y > Math.max(ay, by, cy)) continue;
+      const nz = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+      if (!(nz > 0)) continue;
+      const den = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy);
+      if (Math.abs(den) <= 1e-12) continue;
+      const w0 = ((by - cy) * (x - cx) + (cx - bx) * (y - cy)) / den, w1 = ((cy - ay) * (x - cx) + (ax - cx) * (y - cy)) / den, w2 = 1 - w0 - w1;
+      if (w0 < 0 || w1 < 0 || w2 < 0) continue;
+      if (w0 * X[3 * a + 2] + w1 * X[3 * b + 2] + w2 * X[3 * c + 2] - z > 1e-6) return true;
+    }
+    return false;
+  };
+  let read = 0, through = 0;
+  for (let i = 0; i < n; i++) {
+    if (!used[i] || P[3 * i] < box[0] || P[3 * i] > box[1] || P[3 * i + 1] < box[2] || P[3 * i + 1] > box[3]) continue;
+    if (!covered(P, i)) continue;
+    read++;
+    if (!covered(Q, i)) through++;
+  }
+  return { read, through };
+};
+
+describe("Donnie's mouth pocket does not come out through the skin under the lower lip at the page's widest speech (B2072 (b))", () => {
+  for (const tier of ["film", "rough"]) {
+    for (const [name, face] of [["jawOpen 0.678 alone", { jawOpen: 0.678 }], ["viseme_aa 1 with jawOpen 0.749", { viseme_aa: 1, jawOpen: 0.749 }]]) {
+      it(`${tier}, ${name}: no point of the pocket behind the lower lip stands in front of the outer skin`, () => {
+        const r = pocketThrough(readGlb(new Uint8Array(readFileSync(`${DIR}/donnie-head.${tier}.glb`))), face);
+        console.log(`donnie tripo head, ${tier}, ${name}: ${r.through} of ${r.read} points of the pocket behind the lower lip come through the outer skin`);
+        expect(r.through).toBe(0);
+      });
+    }
+  }
+});
