@@ -26,14 +26,16 @@
 // price 15 high (its strokes are not counted: the pen's stroke runs into them); and in the grid with a lighter
 // owned the OWNED badge's capital 14 and its stems 3. The measure reads the glyph's own size and its outline, so
 // it reads the same or less than a still: within 1 px for the tab and the badge, 3 px under for the outlined
-// figures of the prices (two expected failures, PIXELS below).
+// figures of the prices (two expected failures, each marked by hand with the two numbers that disagree in its
+// name: the lead's B2025, 3).
 //
-// The rows that the bar is not met in are expected failures (it.fails), one to a kind of print, so that a mend
-// turns its own row plain. NOT MET at be7046b9, the commit these rows came in with: the struck prices (9.9 px in
+// The rows that the bar was not met in were expected failures (it.fails), one to a kind of print, so that a mend
+// turned its own row plain. NOT MET at be7046b9, the commit these rows came in with: the struck prices (9.9 px in
 // the grid; the strike through the digits' middles everywhere), the badges OWNED, OWNED xN and SHORT (5 px in the
 // grid, 7.2 on the opened tile), the plain 0 (2 px open, with a mark), and the names by the longest one alone
 // ("Boombox with Donnie's tape" pressed to 0.82 of its width: its stems 2.5 px). The mends that followed turned
-// every one of those rows plain; NOT_MET below is empty and stays as the place for the next kind that falls short.
+// every one of those rows plain, and every row of the bar is a plain row. No row in this file chooses its own mark
+// when it runs (B2025, 3): a kind that falls short later is marked by hand, with the ruling's number in its name.
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
@@ -142,8 +144,6 @@ const KINDS = [
   "ORDERED", "ORDERED xN", "NO MONEY", "TABLE'S FULL", "BUY", "the struck BUY", "BACK",
 ] as const;
 type Kind = (typeof KINDS)[number];
-/** The kinds the bar is not met in (Dec 6, 2026): each is an expected failure until its mend. */
-const NOT_MET: ReadonlySet<Kind> = new Set<Kind>([]);
 
 interface Seen { kind: Kind; text: string; where: string; capital: number; stroke: number; word: Word }
 interface Struck { where: string; text: string; lines: number; faults: string[]; widthOfStroke: number }
@@ -263,21 +263,30 @@ describe("the print of the buy card in the hand at 25 px a degree, against the b
     console.log(`MEASURED the print of the card in the hand (px at ${config.captions.readingPixelsPerDegree} to a degree; the card's whole width ${all.widths[0].toFixed(1)} to ${all.widths[1].toFixed(1)} px where its words lie, ${all.from.toFixed(4)} m from the eyes; the rough tier's ${W} px canvas; the least of each kind, capital then stroke): ${table.map((r) => `${r.kind} ${r.capital.toFixed(1)} / ${r.stroke.toFixed(1)} ("${r.text}", ${r.at})`).join("; ")}`);
   });
 
-  // The measure against the pixels of the stills (the head of this file): [kind, capital, stroke, agrees]. The
-  // measure is the glyph's own size and its outline; the browser sets a glyph on whole pixels and softens its
-  // edge, so a still shows as much or more. Where the two part by more than 1 px the row is an expected failure.
+  // The measure against the pixels of the stills (the head of this file): [kind, capital, stroke]. The measure is
+  // the glyph's own size and its outline; the browser sets a glyph on whole pixels and softens its edge, so a still
+  // shows as much or more. Every mark in this file is written by hand (the lead's B2025, 3): no row chooses at run
+  // time whether it is an expected failure.
   const whole = (kind: Kind): [number, number] => { const r = table.find((x) => x.kind === kind)!; return [Math.round(r.capital), Math.round(r.stroke)]; };
-  const PIXELS: [Kind, number, number | null, boolean][] = [["tab", 14, 4, true], ["price", 15, 3, false], ["struck price in the grid", 15, null, false], ["OWNED in the grid", 14, 3, true]];
-  for (const [kind, capital, stroke, agrees] of PIXELS) {
-    (agrees ? it : it.fails)(`${kind}: the measure agrees with the pixels of a still within 1 px (${capital} px high${stroke === null ? "" : `, a stroke ${stroke} px`} there)`, () => {
-      const [c, s] = whole(kind);
-      expect(Math.abs(c - capital), `${kind}: capital ${c} px by the measure, ${capital} px in the still`).toBeLessThanOrEqual(1);
-      if (stroke !== null) expect(Math.abs(s - stroke), `${kind}: stroke ${s} px by the measure, ${stroke} px in the still`).toBeLessThanOrEqual(1);
-    });
-  }
+  const agreesWithStill = (kind: Kind, capital: number, stroke: number | null): void => {
+    const [c, s] = whole(kind);
+    expect(Math.abs(c - capital), `${kind}: capital ${c} px by the measure, ${capital} px in the still`).toBeLessThanOrEqual(1);
+    if (stroke !== null) expect(Math.abs(s - stroke), `${kind}: stroke ${s} px by the measure, ${stroke} px in the still`).toBeLessThanOrEqual(1);
+  };
+  it("tab: the measure agrees with the pixels of a still within 1 px (14 px high, a stroke 4 px there)", () => agreesWithStill("tab", 14, 4));
+  it("OWNED in the grid: the measure agrees with the pixels of a still within 1 px (14 px high, a stroke 3 px there)", () => agreesWithStill("OWNED in the grid", 14, 3));
+  // NOT MET, marked by hand (B2025, 3). The two numbers that disagree stand in each row's name: the measure reads
+  // the figure's own height, the still shows the figure with its outline. A mend that brings the two within 1 px
+  // turns the row red, and the mark is then taken off by hand.
+  it.fails("price: NOT MET (B2025): the measure agrees with the pixels of a still within 1 px; the measure reads 12 px high, the still 15 px (a stroke 3 px in both)", () => agreesWithStill("price", 15, 3));
+  it.fails("struck price in the grid: NOT MET (B2025): the measure agrees with the pixels of a still within 1 px; the measure reads 12 px high, the still 15 px", () => agreesWithStill("struck price in the grid", 15, null));
+  it("the two numbers in the names of the rows marked NOT MET (B2025) are the ones read: 12 px by the measure for the price and for the struck price in the grid, 3 px for the price's stroke", () => {
+    expect(whole("price")).toEqual([12, 3]);
+    expect(whole("struck price in the grid")[0]).toBe(12);
+  });
 
   for (const kind of KINDS) {
-    (NOT_MET.has(kind) ? it.fails : it)(`${kind}: the capital or digit is ${BAR.capitalPx} px high or more and the stroke ${BAR.strokePx} px or more`, () => {
+    it(`${kind}: the capital or digit is ${BAR.capitalPx} px high or more and the stroke ${BAR.strokePx} px or more`, () => {
       const r = table.find((x) => x.kind === kind)!;
       expect(Math.round(r.capital), `${kind}: capital ${r.capital.toFixed(1)} px ("${r.text}", ${r.at})`).toBeGreaterThanOrEqual(BAR.capitalPx);
       expect(Math.round(r.stroke), `${kind}: stroke ${r.stroke.toFixed(1)} px ("${r.text}", ${r.at})`).toBeGreaterThanOrEqual(BAR.strokePx);
