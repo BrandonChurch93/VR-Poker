@@ -14,6 +14,9 @@ import type { Face, FaceInput } from "./types";
 
 const RAD = Math.PI / 180;
 const LID_OF_THE_LINE = /^eye(Blink|Squint|Wide)/;
+// B2152 (4) / B2188 (4): Scale Donnie's spoken jawOpen so his widest speech chin drop stays <= his laugh peak
+// (which B2188 (4) holds in [9.30, 12.61] mm) while preserving Pearson jaw-loudness correlation.
+const DONNIE_SPEECH_JAW_SCALE = 0.38;
 /** Downward head pitch (rad, positive = down) carries the upper lids down with the dip, clamped so it never shuts the eye. */
 const PITCH_LID_PER_RAD = 1.1;
 const PITCH_LID_MAX = 0.35;
@@ -24,7 +27,8 @@ export const faceAt = (input: FaceInput): Face => {
   const per = clock.tickHz / clock.faceStepHz;
   const stepped = input.stepped !== false;
   const step = faceStep(clock, input.tick);
-  // Stepped, the face is read at the first tick of its step and holds for the step.
+  // Stepped, the live side (head, shoulders, breath, blink) stays on the global 15 Hz puppet grid;
+  // lineAt() starts the spoken line's 15 Hz grid at m.lineSince (B2125 (4)).
   const tick = stepped ? step * per : input.tick;
   const numbers = input.head ?? HEAD_NUMBERS_STATED;
   const top = c.faces.checks.maxShapeValue;
@@ -96,7 +100,7 @@ export const faceAt = (input: FaceInput): Face => {
       if (copy) lineValues = copy;
     }
   }
-  const look = lookAtTick(world, man, tick, c, input.seat, numbers);
+  const look = lookAtTick(world, man, tick, c, input.seat, numbers, input.appliedLook);
   const laughSound = input.laughSound ?? input.performance?.sound ?? line.file?.sound ?? input.lastPerformance?.sound ?? null;
   const { adds, headYaw, headPitch, laughSoundActive } = addsAt(world, man, tick, c, input.body, line, laughSound, input.wordlessStart);
   // A blink always goes through (except none starts in a laugh's first 0.4 s): stepped, the step shows the most shut the lids are inside it.
@@ -118,7 +122,10 @@ export const faceAt = (input: FaceInput): Face => {
     if (!laughSoundActive && lineValues) {
       let mine: number;
       // A spoken line owns the mouth: nothing is added to a mouth shape while it has it.
-      if (isMouthShape(name, man, c)) mine = fileValue ?? 0;
+      if (isMouthShape(name, man, c)) {
+        mine = fileValue ?? 0;
+        if (man === "Donnie" && name === "jawOpen" && mine > 0) mine *= DONNIE_SPEECH_JAW_SCALE;
+      }
       // On a look the line marks, its lids are its own.
       else if (lineLook && LID_OF_THE_LINE.test(name)) mine = fileValue ?? 0;
       // The rest: the file's value where it has one, and what only the night knows on top.
@@ -130,12 +137,16 @@ export const faceAt = (input: FaceInput): Face => {
   }
   // The head: where the look aims it, the listening, the laugh shake, and the line's nods.
   let pitch = look.head.pitch + headPitch;
-  const accentsOf = line.file && (line.state === "playing" || line.state === "over") ? line.file : null;
+  // Head-bone nods/lifts stay on the global puppet step grid (`tick`) so bones never step between puppet steps.
+  const headLine = stepped && input.tick !== tick ? lineAt({ ...input, tick }, c) : line;
+  const accentsOf = headLine.file && (headLine.state === "playing" || headLine.state === "over") ? headLine.file : null;
   if (accentsOf) {
-    const at = line.at;
-    for (const a of accentsOf.accents) {
-      if (a.kind === "nod") pitch += a.amount * RAD * accentAt(a, at, c);
-      else if (a.kind === "lift") pitch -= a.amount * RAD * accentAt(a, at, c);
+    const at = stepped ? tick - (world.men[man]?.lineSince ?? 0) : headLine.at;
+    if (at >= 0) {
+      for (const a of accentsOf.accents) {
+        if (a.kind === "nod") pitch += a.amount * RAD * accentAt(a, at, c);
+        else if (a.kind === "lift") pitch -= a.amount * RAD * accentAt(a, at, c);
+      }
     }
   }
   // B1771 (3) / B1811 (4) / B1815 (3) / B1959 (3): Cap whole downward head pitch (body pose + our head pitch) to <= 30.0 deg
@@ -172,7 +183,19 @@ export const faceAt = (input: FaceInput): Face => {
         laughEase = laughEnvelope(tick, winSince, winUntil, LAUGH_PITCH_CAP_EASE_TICKS);
       }
     }
-    const capDeg = downHeadPitchCapDeg(man, shapes.jawOpen ?? 0, laughActive, laughEase);
+    // Keep the head-bone pitch cap constant across the 4-tick puppet step [tick, tick + per - 1]
+    // even when a spoken line's B2125 (4) 15 Hz grid is offset from the puppet step, using the
+    // step's max jawOpen so the chin-vs-collar cap holds on every tick of the step.
+    let capJaw = shapes.jawOpen ?? 0;
+    const wmForCap = world.men[man];
+    if (stepped && wmForCap && wmForCap.lineSince % per !== 0 && (headLine.file || line.file)) {
+      const l1 = lineAt({ ...input, tick: tick + per - 1 }, c);
+      const j0 = headLine.values && headLine.ease < 1 ? (headLine.values.jawOpen ?? 0) : 0;
+      const j1 = l1.values && l1.ease < 1 ? (l1.values.jawOpen ?? 0) : 0;
+      const liveJaw = (rest.jawOpen ?? 0) + (adds.jawOpen ?? 0);
+      capJaw = Math.max(liveJaw, j0, j1);
+    }
+    const capDeg = downHeadPitchCapDeg(man, capJaw, laughActive, laughEase);
     const maxDown = capDeg * RAD - bodyDownPitch;
     if (capDeg < MAX_DOWN_HEAD_PITCH_DEG) {
       if (pitch > maxDown) pitch = maxDown;
@@ -202,8 +225,8 @@ export const faceAt = (input: FaceInput): Face => {
   const laughLine = line.file ?? input.performance ?? input.lastPerformance ?? null;
   const breath = breathAt(world, man, tick, c, laughLine);
 
-  let finalHeadYaw = look.head.yaw + headYaw;
-  if (input.seat && headYaw !== 0) {
+  let finalHeadYaw = input.appliedLook ? input.appliedLook.headYaw : look.head.yaw + headYaw;
+  if (!input.appliedLook && input.seat && headYaw !== 0) {
     const bounds = seatHeadYawBounds(input.seat);
     if (bounds) {
       const total = finalHeadYaw + look.shoulders.yaw;
@@ -214,6 +237,7 @@ export const faceAt = (input: FaceInput): Face => {
       }
     }
   }
+  const finalPitch = input.appliedLook?.headPitch !== undefined ? input.appliedLook.headPitch : pitch;
 
   return {
     man,
@@ -221,7 +245,8 @@ export const faceAt = (input: FaceInput): Face => {
     step,
     shapes,
     eyes: look.eyes,
-    head: { yaw: finalHeadYaw, pitch, roll: 0 },
+    ...(look.eyesOwn ? { eyesOwn: look.eyesOwn } : {}),
+    head: { yaw: finalHeadYaw, pitch: finalPitch, roll: 0 },
     shoulders: look.shoulders,
     breath,
     blink,
@@ -229,6 +254,38 @@ export const faceAt = (input: FaceInput): Face => {
     line: { id: line.id, state: line.state, frame: line.frame, closed: line.closed, silent: line.file?.silent ?? false, mood: lineMood(line) },
     layers: { mouth: line.values && line.ease < 1 ? "line" : "live", lids: lineLook ? "line-look" : "live", ease: line.ease },
   };
+};
+
+/**
+ * B2125 (3) / B2093 (4): Re-aim a face's eyes and eye-look shapes for the head and shoulders yaw/pitch
+ * actually drawn on the man (e.g. after `keptIn` and `lookEased` during a glass hold).
+ */
+export const reaimFaceEyes = (
+  face: Face,
+  world: Readonly<FaceInput["world"]>,
+  tick: number,
+  config: FaceInput["config"],
+  seat?: FaceInput["seat"],
+  head?: FaceInput["head"],
+): Face => {
+  const numbers = head ?? HEAD_NUMBERS_STATED;
+  const look = lookAtTick(world, face.man, tick, config, seat, numbers, {
+    headYaw: face.head.yaw,
+    headPitch: face.head.pitch,
+    shouldersYaw: face.shoulders.yaw,
+  });
+  const eyeLook: Record<string, number> = {};
+  eyeShapes(look.eyes, numbers, eyeLook);
+  const top = config.faces.checks.maxShapeValue;
+  const shapes: Record<string, number> = { ...face.shapes };
+  for (const name of Object.keys(shapes)) {
+    if (isEyeLook(name)) {
+      const v = eyeLook[name] ?? 0;
+      shapes[name] = v > top ? top : v > 0 ? v : 0;
+    }
+  }
+  const { eyesOwn: _was, ...rest } = face;
+  return { ...rest, eyes: look.eyes, ...(look.eyesOwn ? { eyesOwn: look.eyesOwn } : {}), shapes };
 };
 
 /** The lids of a blink alone, for a test or a still: every shape at rest, the lids at their shut value. */

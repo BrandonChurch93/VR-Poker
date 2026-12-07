@@ -56,7 +56,14 @@ describe("the same seed and input give the same faces", () => {
       const a = faces[i - 1]!;
       const b = faces[i]!;
       if (a.man !== b.man || a.step !== b.step) continue;
-      expect(JSON.stringify({ ...b, tick: 0 })).toBe(JSON.stringify({ ...a, tick: 0 }));
+      // Live/body parts (head, shoulders, breath, eyes, blink, gaze) always hold for the whole global 15 Hz step.
+      const bodyOnly = (f: Face) => ({ head: f.head, shoulders: f.shoulders, breath: f.breath, eyes: f.eyes, blink: f.blink, gaze: f.gaze });
+      expect(JSON.stringify(bodyOnly(b))).toBe(JSON.stringify(bodyOnly(a)));
+      // B2125 (4): while speaking, the line's 15 Hz grid starts at lineSince, so the mouth may step mid-puppet-step;
+      // outside a line boundary/step change, the whole face holds identically.
+      if (a.line.id === b.line.id && a.line.state === b.line.state && a.line.frame === b.line.frame) {
+        expect(JSON.stringify({ ...b, tick: 0 })).toBe(JSON.stringify({ ...a, tick: 0 }));
+      }
     }
   });
 });
