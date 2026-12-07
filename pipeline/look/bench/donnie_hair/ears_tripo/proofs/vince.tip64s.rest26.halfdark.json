@@ -1,0 +1,47 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/edge_half_dark_mo2.py",
+ "rule": "reader mo2's, tools/readers_rules/x5_rule.mo2.py, on the stills",
+ "view": "rest26",
+ "his": {
+  "still": "/tmp/vh/t64s/his.rough.x3.rest.rest.png",
+  "stillSha256": "d9c71e789f39d2d0297e850fbcb89bbb720c165867cc8502172979bd4e4b402a",
+  "boxInTheStill": [
+   949,
+   520,
+   1066,
+   584
+  ],
+  "hairPx": 4182,
+  "halfDarkPx": 50,
+  "columnsWithHalfDark": 49,
+  "columns": 118,
+  "greyCrumbPx": 0,
+  "steps2": 1,
+  "steps3": 0,
+  "largestStep": 2,
+  "columnsWithoutHair": 0
+ },
+ "kinds": {
+  "pair85": {
+   "still": "/tmp/vh/t64s/pair85.rough.x3.rest.rest.png",
+   "stillSha256": "89b44f945e3fce9ff8bd6fbe7df226a0ffad0366f82abd3cdd02b1876bc5e8f3",
+   "boxInTheStill": [
+    949,
+    520,
+    1066,
+    584
+   ],
+   "hairPx": 3969,
+   "halfDarkPx": 92,
+   "columnsWithHalfDark": 63,
+   "columns": 118,
+   "greyCrumbPx": 0,
+   "steps2": 4,
+   "steps3": 1,
+   "largestStep": 3,
+   "columnsWithoutHair": 0,
+   "ofHis": 1.84,
+   "edgeMeanDistanceFromHisPx": 1.91
+  }
+ }
+}
