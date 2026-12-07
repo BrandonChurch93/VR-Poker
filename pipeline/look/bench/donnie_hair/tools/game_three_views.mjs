@@ -78,6 +78,7 @@ const putPart = (page) => page.evaluate(({ part }) => {
   return { how: part, on };
 }, { part });
 const colourNearest = process.argv.includes("--colourNearest");   // part e5: with --colourFirstLevel, the nearest texel alone is read (nothing between texels)
+const tileBias = flag("tileBias", null);   // --tileBias b (a number, e.g. -1.5), a CAUSE TEST at draw time: the page's own read of its strand tile is given a level bias of b (texture2D's third number) in the compiled shader of the head's materials; no file of src is touched
 const tileFirstLevel = process.argv.includes("--tileFirstLevel");   // B2340, a CAUSE TEST at draw time: the PAGE'S OWN strand tile (src/faces/strand-tile.ts, uniform uStrandTile) is read at its first level only (minFilter linear, no smaller levels), all else as it is; no file of src is touched
 const colourFirstLevel = process.argv.includes("--colourFirstLevel");   // B2035 (3), part e4: the BUILT head's colour picture is read at its first level only (no smaller levels: minFilter linear), all else as it is
 const settle = Number(flag("settle", "3"));   // see drawView: how many times more a still is drawn to bring the turn of the head to the one asked
@@ -329,6 +330,13 @@ try {
       }, { tile });
       tiled.from = strandTile[name]; tiled.sha256 = sha(strandTile[name]); if (!tiled.on.length) throw new Error("no draw of the head carries the point row _FLOW");
     }
+    const tileBiased = tileBias !== null ? await page.evaluate(({ bias }) => {
+      const on = []; window.__TILE_BIASED = []; const was = "texture2D(uStrandTile, vec2(c_ / uStrandTileM, 0.5))"; const is = "texture2D(uStrandTile, vec2(c_ / uStrandTileM, 0.5), " + Number(bias).toFixed(3) + ")";
+      window.__HV.head.traverse((o) => { if (!o.isMesh) return; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) { if (!m || m.__tileBiased) continue; m.__tileBiased = true; const old = m.onBeforeCompile; const oldKey = m.customProgramCacheKey;
+        m.onBeforeCompile = function (sh, r) { if (old) old.call(this, sh, r); const n = sh.fragmentShader.split(was).length - 1; if (n) sh.fragmentShader = sh.fragmentShader.split(was).join(is); window.__TILE_BIASED.push({ material: m.name, readsOfTheTileChanged: n }); };
+        m.customProgramCacheKey = function () { return (oldKey ? oldKey.call(this) : "") + "|tileBias" + bias; }; m.needsUpdate = true; on.push({ draw: o.name, material: m.name, hadItsOwnPatch: Boolean(old) }); } });
+      return { how: "the page's own read of its strand tile given a level bias", bias: Number(bias), on };
+    }, { bias: tileBias }) : null;
     const tileLevel = tileFirstLevel ? await page.evaluate(() => {
       const T = window.__THREE_REF; const on = []; window.__TILE_SEEN = [];
       window.__HV.head.traverse((o) => { if (!o.isMesh) return; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) { if (!m || m.__tileFirst) continue; m.__tileFirst = true; const old = m.onBeforeCompile; const oldKey = m.customProgramCacheKey;
@@ -343,7 +351,7 @@ try {
       const heldOn = await page.evaluate(({ shapes }) => { window.__FACE = shapes; return window.__HELD; }, { shapes: pose === "rest" ? null : face.shapes });
       for (const v of views) {
         const r = await drawView(page, v); const f = cam ? `${out}/${name}.${tier}.${cam.name}.${pose}.${v.name}.png` : `${out}/${name}.${tier}.${v.name}.png`; fs.writeFileSync(f, pngOf(r.url)); delete r.url;
-        record(f, { ...(cam ? { camera: { name: cam.name, placeM: place, aimM: cam.aim, fovDeg: cam.fov } } : {}), roughnessMipsPutOn: folded, normalLevelsPutOn: levelled, strandTilePutOn: tiled, pagesTileFirstLevel: tileLevel ? { ...tileLevel, tileSeenAtCompile: await page.evaluate(() => window.__TILE_SEEN) } : null, lightPartPutOn: parted, colourFirstLevelPutOn: firstLevel, man, head: { file, sha256: sha(file), bytes: fs.statSync(file).size, timesAsked: served }, cameraOfThisStill: cam, pose, faceHeld: pose === "rest" ? null : { ...face, onDraws: heldOn }, view: v, turn: onTop ? "on top of the page's own" : "the head's whole turn in the room", stood, asDrawn: r, pageErrors: errors });
+        record(f, { ...(cam ? { camera: { name: cam.name, placeM: place, aimM: cam.aim, fovDeg: cam.fov } } : {}), roughnessMipsPutOn: folded, normalLevelsPutOn: levelled, strandTilePutOn: tiled, pagesTileBias: tileBiased ? { ...tileBiased, seenAtCompile: await page.evaluate(() => window.__TILE_BIASED) } : null, pagesTileFirstLevel: tileLevel ? { ...tileLevel, tileSeenAtCompile: await page.evaluate(() => window.__TILE_SEEN) } : null, lightPartPutOn: parted, colourFirstLevelPutOn: firstLevel, man, head: { file, sha256: sha(file), bytes: fs.statSync(file).size, timesAsked: served }, cameraOfThisStill: cam, pose, faceHeld: pose === "rest" ? null : { ...face, onDraws: heldOn }, view: v, turn: onTop ? "on top of the page's own" : "the head's whole turn in the room", stood, asDrawn: r, pageErrors: errors });
         console.log(JSON.stringify({ wrote: f, view: v, forward: r.headsForwardInTheRoom, stills: r.stillsOfThisView, under: r.headUnderThePivot, errors: errors.length }));
       }
     }
