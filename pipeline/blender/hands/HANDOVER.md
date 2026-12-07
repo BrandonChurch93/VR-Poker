@@ -157,3 +157,10 @@ with an odd count (121) the normal picture's PNG grows from 1.01 MB to 1.48 MB o
 - Order from the lead (B2755): the green's sign is its own pass BEFORE the hem. In work, uncommitted at 12:46 PM:
   pipeline/blender/hands/normal_picture.py (the writer's maths, build_hands.py calls it), tests/hands.normal-sign.test.ts
   (in vite.config.ts's browser list). The hem's two files wait in /tmp (hem_flat.py, tests/hands.cuff-hem-flat.test.ts).
+- 1:08 PM Dec 7 (ruling B2780): the sign is turned for all four normal pictures (GREEN_SIGN +1 in
+  normal_picture.py); the four hand files carry the turned pictures by swap_sheets.py from a fresh build (meshes as
+  they lay). The clay's and the strap's turn go on the sheet by lot as rows of their own; if the readers choose
+  "before" for the clay, the clay's HEIGHT picture is turned, not the writer. Then the hem: the fall's bar binds
+  (at most 1.8 px at scale 0.64), the width's is a guard (at most 6.9 px), the lum is not bound.
+  With the sign turned, tried from the seat (not a proof): fall 2.8, 6.3 (film left, right), 4.8, 7.7 (rough);
+  width 8.0, 4.5, 7.0, 3.0; fold rows as they stood (hollows 4 / 3 film, long creases 2 / 2).
