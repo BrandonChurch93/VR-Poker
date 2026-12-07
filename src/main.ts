@@ -181,11 +181,18 @@ const makeStage = (): Api => {
         lines.push(SOUND_IS_SHIPPED ? sound.statsLine() : `${sound.statsLine()} [the game runs silent: the sound files are not on main yet, so none is asked for]`);
       }
       const text = lines.join("\n");
-      if (noteBox.textContent !== text) noteBox.textContent = text;
+      if (noteBox.textContent !== text) {
+        noteBox.textContent = text;
+        if (noteBox.hidden) console.info("[vr-poker]", text);
+      }
     },
   });
   (window as unknown as { vrPoker: Api }).vrPoker = api;
   if (mode !== "capture") {
+    // B2821 (2): Builder's text is off the player-facing page by default (sent to console and behind `),
+    // shown immediately only when ?stats=1 or ?mode=probe is requested.
+    let noteOpen = address.stats || mode === "probe";
+    noteBox.hidden = !noteOpen;
     noteBox.style.whiteSpace = "pre-line";
     // The note is words only and sits under the picture (index.html), never on it. It takes no pointer, so a
     // press that ends on it is never the note's own.
@@ -202,6 +209,12 @@ const makeStage = (): Api => {
       const held = new Set<string>();
       window.addEventListener("keydown", (e) => {
         if (e.metaKey || e.ctrlKey || e.altKey || !api.seated() || !world) return;
+        if (e.code === "Backquote" && !e.repeat && !focused()) {
+          e.preventDefault();
+          noteOpen = !noteOpen;
+          noteBox.hidden = !noteOpen;
+          return;
+        }
         if (mode === "live" && mouseTakesKey(world, e.code, focused())) {
           // A key of the mouse hands: the page's own doing of it (Tab moving the focus, Space scrolling) is stopped.
           e.preventDefault();

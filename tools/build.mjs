@@ -4,11 +4,13 @@
 // server code, no Blender and no Python (kit/05-ARCHITECTURE.md, Hosting and the live address).
 // First the startup validation runs with what is on disk, so a bad config stops the build loudly.
 // Then the sizes are printed against budgets.site; a file over the hosted limit fails the build.
-import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { build, createServer } from "vite";
 import { root, config, at, workDir, commit, mountainTime } from "./lib/paths.mjs";
 import { diskFacts } from "./lib/facts.mjs";
+import { captureLobbyStill } from "./lobby-still.mjs";
+import { packDistAssets } from "./pack-assets.mjs";
 
 const cfg = config();
 const t0 = process.hrtime.bigint();
@@ -32,6 +34,17 @@ console.log("Config: valid with what is on disk.");
 await build({ root, logLevel: "warn" });
 
 const dist = at("dist");
+const buildCommit = commit();
+// B2821 (3): Pack faces/*.json + laugh-sound sidecars + audio/opus/*.ogg into content-hashed packs and write dist/sw.js.
+const packed = packDistAssets({ distDir: dist, commitSha: buildCommit });
+console.log(
+  `Packs: ${packed.packedFaceCount} faces + ${packed.packedSidecarCount} sidecars -> ${packed.facesRel}; ${packed.packedOggCount} audio files -> ${packed.audioPackCount} packs; sw cache ${packed.cacheName}.`,
+);
+// B2821 (1): Capture the lobby still from this exact built folder so its commit matches the page's.
+if (process.env.VRP_SKIP_LOBBY_STILL !== "1") {
+  const still = await captureLobbyStill({ distDir: dist, commitSha: buildCommit });
+  console.log(`Lobby still: dist/lobby-still.png (${(still.bytes / 1024).toFixed(1)} KB, commit ${still.meta.commit.slice(0, 9)}).`);
+}
 const files = [];
 const walk = (dir) => {
   for (const name of readdirSync(dir)) {
@@ -56,6 +69,19 @@ if (files[0].bytes > b.largestFileMb * 1e6) fails.push(`the largest file, ${file
 if (total > b.totalMb * 1e6) fails.push(`the site is ${mb(total)}, over budgets.site.totalMb (${b.totalMb})`);
 if (codeBytes > b.firstLoadMb * 1e6) fails.push(`the page and the code it asks for at once are ${mb(codeBytes)}, over budgets.site.firstLoadMb (${b.firstLoadMb})`);
 if (absolute.length) fails.push(`index.html asks for paths that are not relative: ${absolute.join(", ")}`);
+// B2821 (1): Verify lobby-still.png and lobby-still.json exist and match this build's commit.
+if (process.env.VRP_SKIP_LOBBY_STILL !== "1") {
+  const stillPng = join(dist, "lobby-still.png");
+  const stillMetaPath = join(dist, "lobby-still.json");
+  if (!existsSync(stillPng) || !existsSync(stillMetaPath)) {
+    fails.push("dist/lobby-still.png or dist/lobby-still.json is missing");
+  } else {
+    const stillMeta = JSON.parse(readFileSync(stillMetaPath, "utf8"));
+    if (stillMeta.commit !== buildCommit) {
+      fails.push(`dist/lobby-still.json commit (${stillMeta.commit}) differs from build commit (${buildCommit})`);
+    }
+  }
+}
 
 console.log(`Site: dist/, ${files.length} files, ${mb(total)} of ${b.totalMb} MB.`);
 console.log(`Largest file: ${files[0].file}, ${mb(files[0].bytes)} of ${b.largestFileMb} MB.`);
