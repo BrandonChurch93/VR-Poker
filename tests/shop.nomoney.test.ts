@@ -94,6 +94,24 @@
 //     and both orders left.
 //   seed 122 (over on 49,793, 39 served): the quarters pressed on 41,431 are SERVED on 45,656; the guard's one
 //     order of the night is the hairspray pressed on 42,331.
+//   BY RULE OR A FAULT (the lead's B2896; MEASURED Dec 7, 2026, 3:30 PM MT, seeds 1, 166 and 122 played whole,
+//   every press of Buy that made no order read: 88, 68 and 125 of them). Two rules of kit/13-SHOP.md, section 4,
+//   account for every one, and no fault was found:
+//   (1) "With too little money the Buy button is struck through and Sal answers a tap on it": a press makes no
+//     order and raises buy.short when what the shop counts free to spend (the dollars off the pot less the prices
+//     of the unpaid orders that wait: ShopEngine.availableDollars, placePurchaseOrder in src/shop/buying.ts) is
+//     under the price. Seed 1's hairspray on 13,831: 0 free against 20, six orders standing; its glass on 16,531:
+//     0 free against 10, the unpaid camera (40) standing. All but three of the 281 presses are of this kind; the
+//     three (seed 1's on 33,631 and 33,931, seed 166's on 26,731) fall after the night is over, when the shop
+//     reads no press (src/shop/system.ts) and raises nothing.
+//   (2) An order pressed with its price free is dropped with buy.short when its turn comes and the dollars off
+//     the pot are under the price (lost at cards while it waited; stepServeQueue in src/shop/buying.ts), and the
+//     next order is asked on the same tick. Seed 1's camera (pressed 13,231 with 40 free; 20 against 40 on 16,798).
+//     Seed 166's ball (17,131) and quarters (17,431): both 0 against 10 on 20,007, the tick after the darts before
+//     them left the line; two buy.short on that tick. The ball left on 18,409 before; a row that plays to the old
+//     tick reads an empty list. Seed 122's quarters (19,831): 0 against 10 on 22,349, the game refusing the spend
+//     (settleTakingPayment, its buy.short on the tick before).
+//   The guard's rule (B907, 2a) takes seed 122's hairspray (42,331) off on 48,995, unpaid, no room, the limit past.
 //   The ticks of this file stand in tests/shop.nomoney.pins.json, a made file; they are found again by
 //   `npx tsx tests/shop.nomoney.pins.tool.ts` (the lead's B2863 (3)), which writes when only ticks moved and
 //   refuses when an order, a word or a plate's kind differs.

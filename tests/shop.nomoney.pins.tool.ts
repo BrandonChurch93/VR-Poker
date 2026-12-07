@@ -65,7 +65,7 @@ const became = (o: { item: ShopItemId; pressed: number }, got: Left[], tally: Ta
   const served = tally.served.find((g) => g.item === o.item && g.pressed === o.pressed);
   if (served) return `the ${o.item} pressed on ${o.pressed} is SERVED on ${served.served}`;
   const none = tally.noOrder?.find((g) => g.item === o.item && g.pressed === o.pressed);
-  if (none) return `the ${o.item} pressed on ${o.pressed}: the press makes NO ORDER; the shop's events at the press [${none.events.join(",")}], with ${none.dollars} dollars and ${none.standing} orders standing`;
+  if (none) return `the ${o.item} pressed on ${o.pressed}: the press makes NO ORDER; the shop's events at the press [${none.events.join(",")}], with ${none.dollars} dollars, ${none.standing} orders standing, ${none.free} free to spend against the price ${none.price}`;
   return `the ${o.item} pressed on ${o.pressed}: no order of that press is served or leaves unserved in the night (over on ${tally.lastTick}), and no press of it is read on that tick; it stood in the queue at the end, or the press fell on another tick`;
 };
 
