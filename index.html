@@ -33,10 +33,13 @@
       #still img { width: min(100cqw, calc(100cqh * 16 / 9)); height: min(100cqh, calc(100cqw * 9 / 16)); max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
       body[data-page]:not([data-page="seated"])[data-picture="still"] #view { display: none; }
       body[data-page]:not([data-page="seated"])[data-picture="game"] #still { display: none; }
-      body[data-page]:not([data-page="seated"]) #panel { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px 24px; padding: 14px 24px 16px; background: var(--wall); border-top: 1px solid var(--edge); }
+      body[data-page]:not([data-page="seated"]) #panel { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px 24px; padding: 14px 24px 16px; background: var(--wall); border-top: 1px solid var(--edge); }
       body[data-page]:not([data-page="seated"]) #note { display: none; }
+      #load-bar { position: absolute; top: 0; left: 0; height: 3px; width: 0%; background: var(--brass); pointer-events: none; transition: width 120ms linear; }
+      @media (prefers-reduced-motion: reduce) { #load-bar { transition: none; } }
       #title { grid-column: 1; margin: 0; font-size: 18px; font-weight: 600; letter-spacing: 0.04em; color: var(--quiet); }
       #controls { grid-column: 2; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+      #load-label { grid-column: 3; justify-self: start; font-size: 15px; color: var(--quiet); white-space: nowrap; font-variant-numeric: tabular-nums; }
       #say { grid-column: 1 / -1; margin: 0; text-align: center; font-size: 17px; max-width: 46em; justify-self: center; }
       #say:empty { display: none; }
       #small { display: flex; gap: 18px; }

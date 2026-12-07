@@ -289,4 +289,205 @@ describe("B2821 (1)-(3): built site lobby still, full-width player layout, packe
     expect(errors).toEqual([]);
     await context.close();
   }, 240_000);
+
+  it("B2881 (2): loading label and brass top-edge bar show monotonically 0->100 while aria-busy, hide when ready, honour reduced-motion, and warm load < 300 ms or absent", async () => {
+    const installObserver = async (page: import("playwright").Page) => {
+      await page.addInitScript(() => {
+        const state = {
+          samples: [] as Array<{
+            t: number;
+            busy: boolean;
+            disabled: boolean;
+            labelShown: boolean;
+            labelText: string;
+            barShown: boolean;
+            barWidth: string;
+            barBg: string;
+            barTransition: string;
+            barHeight: number;
+            barTop: number;
+            panelTop: number;
+            labelTop: number;
+            stageBottom: number;
+          }>,
+          pcts: [] as number[],
+          reached100WhileBusy: false,
+          firstLabelShownAt: null as number | null,
+          lastLabelShownAt: null as number | null,
+        };
+        (window as unknown as { __loadObs: typeof state }).__loadObs = state;
+        const sample = () => {
+          const sit = document.getElementById("sit") as HTMLButtonElement | null;
+          const label = document.getElementById("load-label");
+          const bar = document.getElementById("load-bar");
+          const panel = document.getElementById("panel");
+          const stage = document.getElementById("stage");
+          if (!sit) return;
+          const isShown = (el: Element | null) => {
+            if (!el) return false;
+            const cs = getComputedStyle(el);
+            return !(el as HTMLElement).hidden && cs.display !== "none" && cs.visibility !== "hidden";
+          };
+          const busy = sit.getAttribute("aria-busy") === "true";
+          const disabled = sit.disabled;
+          const labelShown = isShown(label);
+          const labelText = (label?.textContent ?? "").trim();
+          const barShown = isShown(bar);
+          const now = performance.now();
+          if (labelShown) {
+            if (state.firstLabelShownAt === null) state.firstLabelShownAt = now;
+            state.lastLabelShownAt = now;
+            const m = /^Loading the room (\d+)%$/.exec(labelText);
+            if (m) {
+              const p = Number(m[1]);
+              state.pcts.push(p);
+              if (p === 100 && disabled) state.reached100WhileBusy = true;
+            }
+          }
+          const barCs = bar ? getComputedStyle(bar) : null;
+          const barRect = bar ? bar.getBoundingClientRect() : null;
+          const panelRect = panel ? panel.getBoundingClientRect() : null;
+          const labelRect = label ? label.getBoundingClientRect() : null;
+          const stageRect = stage ? stage.getBoundingClientRect() : null;
+          if (state.samples.length < 400) {
+            state.samples.push({
+              t: now,
+              busy,
+              disabled,
+              labelShown,
+              labelText,
+              barShown,
+              barWidth: bar ? (bar as HTMLElement).style.width : "",
+              barBg: barCs?.backgroundColor ?? "",
+              barTransition: barCs?.transitionDuration ?? "",
+              barHeight: barRect?.height ?? 0,
+              barTop: barRect?.top ?? 0,
+              panelTop: panelRect?.top ?? 0,
+              labelTop: labelRect?.top ?? 0,
+              stageBottom: stageRect?.bottom ?? 0,
+            });
+          }
+        };
+        const mo = new MutationObserver(sample);
+        const start = () => {
+          if (document.body) mo.observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true });
+          const tick = () => {
+            sample();
+            requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        };
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
+        else start();
+      });
+    };
+
+    // 1. Cold load
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+    const page = await ctx.newPage();
+    page.setDefaultTimeout(120_000);
+    await installObserver(page);
+    await page.goto(`${baseUrl}/?seed=2`, { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => {
+      const btn = document.getElementById("sit") as HTMLButtonElement | null;
+      return Boolean(btn && !btn.disabled);
+    });
+    await page.waitForTimeout(200);
+    const cold = await page.evaluate(() => {
+      const obs = (window as unknown as {
+        __loadObs: {
+          samples: Array<{
+            busy: boolean;
+            disabled: boolean;
+            labelShown: boolean;
+            labelText: string;
+            barShown: boolean;
+            barBg: string;
+            barHeight: number;
+            barTop: number;
+            panelTop: number;
+            labelTop: number;
+            stageBottom: number;
+          }>;
+          pcts: number[];
+          reached100WhileBusy: boolean;
+        };
+      }).__loadObs;
+      const label = document.getElementById("load-label");
+      const bar = document.getElementById("load-bar");
+      const shownNow = (el: Element | null) =>
+        Boolean(el && !(el as HTMLElement).hidden && getComputedStyle(el).display !== "none");
+      return {
+        ...obs,
+        afterLabelShown: shownNow(label),
+        afterBarShown: shownNow(bar),
+      };
+    });
+    const busySamples = cold.samples.filter((s) => s.busy && s.disabled && s.labelShown);
+    expect(busySamples.length).toBeGreaterThan(0);
+    expect(cold.pcts.length).toBeGreaterThan(0);
+    for (let i = 1; i < cold.pcts.length; i++) {
+      expect(cold.pcts[i]).toBeGreaterThanOrEqual(cold.pcts[i - 1]);
+    }
+    expect(cold.reached100WhileBusy).toBe(true);
+    expect(cold.afterLabelShown).toBe(false);
+    expect(cold.afterBarShown).toBe(false);
+    const firstBusy = busySamples[0];
+    expect(firstBusy.barShown).toBe(true);
+    expect(firstBusy.barBg).toBe("rgb(224, 173, 79)"); // var(--brass)
+    expect(firstBusy.barHeight).toBeGreaterThan(0);
+    expect(firstBusy.barHeight).toBeLessThanOrEqual(4);
+    expect(Math.abs(firstBusy.barTop - firstBusy.panelTop)).toBeLessThanOrEqual(2);
+    expect(firstBusy.labelTop).toBeGreaterThanOrEqual(firstBusy.stageBottom - 0.5);
+
+    // Wait for SW ready so second load is genuinely warm
+    await page.evaluate(async () => {
+      if ("serviceWorker" in navigator) await navigator.serviceWorker.ready;
+    });
+    await page.waitForTimeout(800);
+
+    // 2. Warm load
+    const warmPage = await ctx.newPage();
+    warmPage.setDefaultTimeout(120_000);
+    await installObserver(warmPage);
+    await warmPage.goto(`${baseUrl}/?seed=2`, { waitUntil: "domcontentloaded" });
+    await warmPage.waitForFunction(() => {
+      const btn = document.getElementById("sit") as HTMLButtonElement | null;
+      return Boolean(btn && !btn.disabled);
+    });
+    const warm = await warmPage.evaluate(() => {
+      const obs = (window as unknown as {
+        __loadObs: { firstLabelShownAt: number | null; lastLabelShownAt: number | null };
+      }).__loadObs;
+      const shownMs =
+        obs.firstLabelShownAt !== null && obs.lastLabelShownAt !== null
+          ? obs.lastLabelShownAt - obs.firstLabelShownAt
+          : 0;
+      return { shown: obs.firstLabelShownAt !== null, shownMs };
+    });
+    console.log(`B2881 (2) warm load label: shown=${warm.shown}, shownMs=${warm.shownMs.toFixed(1)}`);
+    expect(warm.shownMs).toBeLessThan(300);
+    await ctx.close();
+
+    // 3. Reduced motion (cold load)
+    const rmCtx = await browser.newContext({ viewport: { width: 1280, height: 720 }, reducedMotion: "reduce" });
+    const rmPage = await rmCtx.newPage();
+    rmPage.setDefaultTimeout(120_000);
+    await installObserver(rmPage);
+    await rmPage.goto(`${baseUrl}/?seed=2`, { waitUntil: "domcontentloaded" });
+    await rmPage.waitForFunction(() => {
+      const btn = document.getElementById("sit") as HTMLButtonElement | null;
+      return Boolean(btn && !btn.disabled);
+    });
+    const rm = await rmPage.evaluate(() => {
+      const obs = (window as unknown as {
+        __loadObs: { samples: Array<{ busy: boolean; labelShown: boolean; barTransition: string }> };
+      }).__loadObs;
+      const busy = obs.samples.filter((s) => s.busy && s.labelShown);
+      return { busyCount: busy.length, barTransition: busy[0]?.barTransition ?? "" };
+    });
+    expect(rm.busyCount).toBeGreaterThan(0);
+    expect(rm.barTransition).toBe("0s");
+    await rmCtx.close();
+  }, 240_000);
 });

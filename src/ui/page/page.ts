@@ -7,6 +7,7 @@
 // (?stats=1, ?mode=probe) and to see the night end. Nothing here reaches a pixel of the game or a
 // decision, and nothing here makes a sound.
 import { copy } from "../../copy";
+import { onPackProgress } from "../../core/packs";
 import type { Page } from "../../core/world";
 import { ui } from "../tuning";
 import { createWindow, probeText, statsLine, summarise, type FrameSummary } from "./meter";
@@ -83,12 +84,18 @@ export const buildPage = (): PageHandle => {
   document.getElementById("view")?.setAttribute("aria-label", copy.page.pictureName);
 
   // ---- the controls ----
+  const loadBar = el("div", { id: "load-bar", "aria-hidden": "true", hidden: "" });
+  const loadLabel = el("span", { id: "load-label", role: "status", "aria-live": "polite", hidden: "" });
   const say = el("p", { id: "say", role: "status" });
   const sit = el("button", { id: "sit", type: "button", "aria-label": copy.page.sitDownName }, copy.page.sitDown);
   const howOpen = el("button", { id: "how-open", type: "button", class: "small", "aria-haspopup": "dialog" }, copy.page.howToPlay);
   const creditsOpen = el("button", { id: "credits-open", type: "button", class: "small", "aria-haspopup": "dialog" }, copy.page.credits);
   const controls = el("div", { id: "controls" }, sit, el("div", { id: "small" }, howOpen, creditsOpen));
-  const panel = el("div", { id: "panel" }, el("h1", { id: "title" }, copy.title), say, controls);
+  const panel = el("div", { id: "panel" }, loadBar, el("h1", { id: "title" }, copy.title), say, controls, loadLabel);
+  const hideLoading = () => {
+    loadLabel.hidden = true;
+    loadBar.hidden = true;
+  };
   const main = el("main", { id: "page" });
   stage.replaceWith(main);
   main.append(stage, panel);
@@ -158,7 +165,10 @@ export const buildPage = (): PageHandle => {
     controls.hidden = !playable;
     sit.textContent = next === "sitting" ? copy.page.sitting : copy.page.sitDown;
     sit.setAttribute("aria-busy", String(next === "sitting"));
-    if (!playable) sit.disabled = false;
+    if (!playable) {
+      sit.disabled = false;
+      hideLoading();
+    }
     panel.hidden = next === "seated";
     if (!playable) for (const box of [howTo, credits]) if (box.open) box.close();
   };
@@ -324,16 +334,40 @@ export const buildPage = (): PageHandle => {
       if (given.buttonReady) {
         sit.disabled = true;
         sit.setAttribute("aria-busy", "true");
-        given.buttonReady.then(
-          () => {
+        const warm = typeof navigator !== "undefined" && Boolean(navigator.serviceWorker?.controller);
+        let shownPct = 0;
+        const setLoadPct = (raw: number) => {
+          shownPct = Math.max(shownPct, Math.min(100, Math.round(raw)));
+          loadLabel.textContent = `Loading the room ${shownPct}%`;
+          loadBar.style.width = `${shownPct}%`;
+        };
+        let unsub: (() => void) | null = null;
+        if (!warm && state === "first") {
+          loadLabel.hidden = false;
+          loadBar.hidden = false;
+          setLoadPct(0);
+          unsub = onPackProgress(({ pct }) => {
+            if (!loadLabel.hidden) setLoadPct(pct);
+          });
+        }
+        const finishButtonReady = () => {
+          if (unsub) {
+            unsub();
+            unsub = null;
+          }
+          const done = () => {
+            hideLoading();
             sit.disabled = false;
             if (state !== "sitting") sit.setAttribute("aria-busy", "false");
-          },
-          () => {
-            sit.disabled = false;
-            if (state !== "sitting") sit.setAttribute("aria-busy", "false");
-          },
-        );
+          };
+          if (!warm && !loadLabel.hidden && state === "first") {
+            setLoadPct(100);
+            setTimeout(done, 20);
+          } else {
+            done();
+          }
+        };
+        given.buttonReady.then(finishButtonReady, finishButtonReady);
       }
     },
     fail,
