@@ -570,6 +570,22 @@ const leastGapTo = (poly: Flat[], c: Flat, r: number, blockers: readonly Blocker
   return least;
 };
 /**
+ * How far the farthest corner of an outline is from a point (0 for an outline of no corners). One asking of
+ * hyp2 a corner, in one place: lack asked it twice a corner where it was written, and in the page's built
+ * bundle each of those askings made its own on the heap (tests/table.steady-alloc.test.ts, the sixth row).
+ * Read there in three forms before this one was kept: with a second function of this file for the length out
+ * over the edge the pass made 17.61 and 17.86 MB where it had made 18.06 to 18.80; with that length written
+ * in lack as it is, 15.47 and 15.75 MB (a probe; not in the repo). Headset: UNKNOWN.
+ */
+export const farthestCorner = (poly: readonly Flat[], x: number, z: number): number => {
+  let far = 0;
+  for (let i = 0; i < poly.length; i++) {
+    const p = poly[i]!;
+    far = Math.max(far, hyp2(p[0] - x, p[1] - z));
+  }
+  return far;
+};
+/**
  * 0 where the outline is `want` or more from every one of the blockers; else how far at least it must be moved
  * to be so: what it lacks of `want` to the one it lacks the most of, and where the two overlap, how deep they
  * lie in one another as well (every outline here is convex: a hull, a 16-sided round, a box). So that a search
@@ -874,12 +890,10 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
       // One thing laid with its middle at the place (`one`) is moved whole from place to place, so each bar says
       // how far about this place no place is free of it. The fan is not: within his own row's reach its cards lie
       // at the row's places wherever the middle is asked, so of the fan a bar says only that this place is barred.
-      let r = 0;
-      let out = 0;
-      for (const p of poly) {
-        r = Math.max(r, hyp2(p[0] - c[0], p[1] - c[1]));
-        out = Math.max(out, hyp2(p[0], p[1]) - (TABLE.feltRadius - (asked ? 0 : LET_GO.edgeM) - room));
-      }
+      const r = farthestCorner(poly, c[0], c[1]);
+      // How far it lies out over the felt's edge: the corner farthest from the middle is the one farthest out, so
+      // this is the greatest of every corner's own length less the edge, to the last bit (tests/table.freeplace.test.ts).
+      const out = poly.length === 0 ? 0 : Math.max(0, farthestCorner(poly, 0, 0) - (TABLE.feltRadius - (asked ? 0 : LET_GO.edgeM) - room));
       if (out > 0) return one ? Math.max(SHORT_UNREAD, out) : SHORT_UNREAD;
       // Read first: it says how far about this place need not be read at all.
       if (short) {
