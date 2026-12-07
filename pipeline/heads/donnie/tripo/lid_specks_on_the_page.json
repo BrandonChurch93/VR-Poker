@@ -1,0 +1,177 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lid_specks_page.py",
+ "probe": {
+  "file": "tools/donnie-lid-probe.mjs",
+  "branch": "agent/ui-b1659-trial-e",
+  "commit": "e28cb2754b3f8a498796a5831259277569f64c5e",
+  "sha256": "a954b0b9392961e4c85026dee697c493942865e31738c5cc82b3de9b6b200e0f"
+ },
+ "checkout": {
+  "commit": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8",
+  "parents": [
+   "165cafa098757cda647e010bc67fd7e0b19f48c9",
+   "f379a9d3adefb7ac8de3a4f6cd142f2caad7d09b"
+  ],
+  "changedFiles": 0
+ },
+ "tier": "rough",
+ "headSha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+ "camera": {
+  "fovDeg": 13.3
+ },
+ "seed": 2,
+ "tick": 4555,
+ "headShapes": {
+  "eyeBlinkLeft": 0.0347,
+  "eyeLookDownLeft": 0.3504,
+  "eyeLookInLeft": 0.4855,
+  "eyeBlinkRight": 0.0347,
+  "eyeLookDownRight": 0.3504,
+  "eyeLookOutRight": 0.1275
+ },
+ "balls": {
+  "eyeball_L": {
+   "px": 23,
+   "at": [
+    [
+     761,
+     465
+    ],
+    [
+     747,
+     444
+    ],
+    [
+     795,
+     454
+    ],
+    [
+     769,
+     467
+    ],
+    [
+     768,
+     467
+    ],
+    [
+     770,
+     467
+    ],
+    [
+     806,
+     447
+    ],
+    [
+     774,
+     467
+    ],
+    [
+     750,
+     454
+    ],
+    [
+     747,
+     448
+    ],
+    [
+     784,
+     474
+    ],
+    [
+     753,
+     458
+    ],
+    [
+     757,
+     462
+    ],
+    [
+     756,
+     461
+    ],
+    [
+     758,
+     463
+    ],
+    [
+     763,
+     467
+    ],
+    [
+     763,
+     466
+    ],
+    [
+     801,
+     450
+    ],
+    [
+     803,
+     449
+    ],
+    [
+     809,
+     445
+    ],
+    [
+     767,
+     467
+    ],
+    [
+     812,
+     443
+    ],
+    [
+     753,
+     442
+    ]
+   ]
+  },
+  "eyeball_R": {
+   "px": 10,
+   "at": [
+    [
+     616,
+     451
+    ],
+    [
+     627,
+     472
+    ],
+    [
+     619,
+     463
+    ],
+    [
+     628,
+     473
+    ],
+    [
+     616,
+     457
+    ],
+    [
+     632,
+     476
+    ],
+    [
+     631,
+     474
+    ],
+    [
+     633,
+     474
+    ],
+    [
+     616,
+     458
+    ],
+    [
+     621,
+     466
+    ]
+   ]
+  }
+ },
+ "total": 33
+}

@@ -691,6 +691,59 @@ describe("Donnie's lower lids' edge on the file: its own step, and beside his pa
 });
 
 /**
+ * B1971 (3): the same two readers of the lower lid's edge, not only at the file's rest but with each ball at the ends of the looks the
+ * page draws: toward the nose (eyeLookIn at the page's 0.9 of 30 degrees), away (eyeLookOut, 0.9 of 32), up (eyeLookUp, 0.9 of 22), down at
+ * the cards (the page's own shapes at hand.whole, seed 2, tick 4555: eyeLookDown 0.3504, eyeBlink 0.0347, eyeLookInLeft 0.4855, eyeLookOutRight 0.1275) and the look held on the player.
+ * lid_looks.py turns the ball about its middle as src/faces/head.ts does and lays the look's own shapes on the lids (the reading
+ * 'pagesLids'); it writes lid_looks_on_the_file.json. His painted line is carried with the skin 0.5 mm under it. Bars as at rest: the
+ * edge's own step under 0.5 mm; under 0.5 mm from his painted line in every column read. The reading must be of this very head file.
+ * The cause read so far (B1961 (1), B1971 (2)): the painted disc stands 1.6 mm proud of the white's ball and comes through the lid's skin
+ * once the ball turns; lid_looks.py prints that as discThroughTheSkin (mm2 seen from the front), which no row holds to a bar.
+ * The rows do not say how the eye looks.
+ */
+describe("Donnie's lower lids' edge on the file with each ball at the ends of the looks the page draws (B1971 (3))", () => {
+  const doc = JSON.parse(readFileSync(`${DIR}/lid_looks_on_the_file.json`, "utf8"));
+  for (const tier of ["film", "rough"]) {
+    for (const ball of ["eyeball_R", "eyeball_L"]) {
+      for (const look of ["towardTheNose", "away", "up", "downAtTheCards", "held"]) {
+        it(`${tier}, ${ball}, ${look}: the lower edge's own step is under 0.5 mm and it stands under 0.5 mm from his painted line in every column read, read on this head file`, () => {
+          const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+          const r = doc.tiers[tier].looks[look].pagesLids[ball];
+          const s = r.ownStep;
+          const b = r.fromHisPaintedLine;
+          console.log(`donnie tripo head, ${tier}, ${ball}, ${look}: the lower edge's own greatest step ${s.greatestStepMm} mm; it stands ${b.atMostMm} mm from his painted line at most (at ${b.atMmFromTheBallsMiddle} mm), ${b.columnsHalfAMmOrMore.length} of ${b.columnsRead} columns at 0.5 mm or more; the disc through the skin ${r.discThroughTheSkin.mm2} mm2 (bars: under 0.5 mm, under 0.5 mm in every column)`);
+          expect(doc.tiers[tier].headSha256).toBe(own);
+          expect(b.columnsRead).toBeGreaterThanOrEqual(45);
+          expect(s.greatestStepMm).toBeLessThan(0.5);
+          expect(b.columnsHalfAMmOrMore.length).toBe(0);
+          expect(b.atMostMm).toBeLessThan(0.5);
+        });
+      }
+    }
+  }
+});
+
+/**
+ * B1961 (3), B1971 (3), on the page: at the look at his cards on rough, 0 px along either lower lid where the still at 4 samples a px
+ * differs from the still at 1 sample by a ball's px. The count is the page's builder's probe (tools/donnie-lid-probe.mjs on
+ * agent/ui-b1659-trial-e; its commit and sha256 are in the reading); lid_specks_page.py writes its json down as
+ * lid_specks_on_the_page.json beside the head file's sha256 and the checkout it was drawn on. The reading must be of this very head
+ * file, on a checkout with 0 changed files. No tier's samples are changed for it. The row does not say how the eye looks.
+ */
+describe("Donnie's lower lids on the page at the look at his cards, rough: no px where 4 samples differ from 1 sample by a ball's px (B1961 (3), B1971 (3))", () => {
+  it("rough: 0 px along either lower lid, read by the page's probe on this head file", () => {
+    const r = JSON.parse(readFileSync(`${DIR}/lid_specks_on_the_page.json`, "utf8"));
+    const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.rough.glb`)).digest("hex");
+    console.log(`donnie tripo head, rough, the look at his cards, the page's probe at ${r.camera.fovDeg}: eyeball_L ${r.balls.eyeball_L.px} px, eyeball_R ${r.balls.eyeball_R.px} px, ${r.total} in all (bar 0)`);
+    expect(r.headSha256).toBe(own);
+    expect(r.tier).toBe("rough");
+    expect(r.checkout.changedFiles).toBe(0);
+    expect(r.balls.eyeball_L.px).toBe(0);
+    expect(r.balls.eyeball_R.px).toBe(0);
+  });
+});
+
+/**
  * B1844 (3): the iris ring's factor is 6 on both tiers (ruled on the two blind readers' reading of sheet e3). The bars are the readers'
  * own counts on e3's camera (from the seat, the number 26.3 handed to the page's camera, the look held on the player, the page's own eye
  * shapes): the ring's lum 25 or more over the pupil's in both eyes on both tiers; on film the ring of the picture's left eye 10 lum or

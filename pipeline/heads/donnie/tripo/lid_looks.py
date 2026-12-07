@@ -13,7 +13,9 @@ in 30, out 32, up 22, down 26; the most a look uses is 0.9 of that, config/showc
   towardTheNose   27 degrees toward the nose, eyeLookIn 0.9
   away            28.8 degrees away from the nose, eyeLookOut 0.9
   up              19.8 degrees up, eyeLookUp 0.9
-  downAtTheCards  9.11 degrees down, eyeLookDown 0.3504, eyeBlink 0.0347 (the page's builder's count on 596cc0eb, the cards look at 0.45)
+  downAtTheCards  the page's look at his cards (hand.whole, seed 2, tick 4555, as the page's probe prints it on the heads' tip 165cafa0): 9.11 degrees
+                  down, his left ball 14.57 degrees toward the nose, his right 4.08 degrees away; eyeLookDown 0.3504, eyeBlink 0.0347,
+                  eyeLookInLeft 0.4855, eyeLookOutRight 0.1275
   held            the look held on the player from the seat: his left ball 13.75 degrees out, his right 17.97 degrees in, both 2.96 degrees
                   down; eyeLookOutLeft 0.4296, eyeLookInRight 0.5989, eyeLookDown 0.114, eyeBlink 0.0101 (the shapes the page had set in the
                   held stills' records)
@@ -45,7 +47,7 @@ LOOKS = {  # per ball: yaw (+ to his left), pitch (+ down), degrees; the head's 
     'towardTheNose': dict(L=(-27.0, 0), R=(27.0, 0), shapes={'eyeLookInLeft': 0.9, 'eyeLookInRight': 0.9}),
     'away': dict(L=(28.8, 0), R=(-28.8, 0), shapes={'eyeLookOutLeft': 0.9, 'eyeLookOutRight': 0.9}),
     'up': dict(L=(0, -19.8), R=(0, -19.8), shapes={'eyeLookUpLeft': 0.9, 'eyeLookUpRight': 0.9}),
-    'downAtTheCards': dict(L=(0, 9.11), R=(0, 9.11), shapes={'eyeLookDownLeft': 0.3504, 'eyeLookDownRight': 0.3504, 'eyeBlinkLeft': 0.0347, 'eyeBlinkRight': 0.0347}),
+    'downAtTheCards': dict(L=(-14.565, 9.11), R=(-4.08, 9.11), shapes={'eyeLookDownLeft': 0.3504, 'eyeLookDownRight': 0.3504, 'eyeBlinkLeft': 0.0347, 'eyeBlinkRight': 0.0347, 'eyeLookInLeft': 0.4855, 'eyeLookOutRight': 0.1275}),
     'held': dict(L=(13.75, 2.96), R=(17.97, 2.96), shapes={'eyeLookOutLeft': 0.4296, 'eyeLookInRight': 0.5989, 'eyeLookDownLeft': 0.114, 'eyeLookDownRight': 0.114, 'eyeBlinkLeft': 0.0101, 'eyeBlinkRight': 0.0101}),
 }
 def turn(yaw, pitch):
