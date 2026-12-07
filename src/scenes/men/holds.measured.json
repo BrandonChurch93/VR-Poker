@@ -165,11 +165,32 @@
         },
         "nearestPadLeastMm": 1.3,
         "nearestPadMostMm": 1.3,
-        "handDeepestMm": 1.3,
+        "handDeepestMm": -0.5,
+        "handDeepestPointMm": 1.3,
+        "handDeepestWhere": {
+          "step": 19,
+          "vertices": [
+            4270,
+            4272,
+            4273
+          ],
+          "bones": [
+            "thumb_3_R",
+            "thumb_3_R",
+            "hand_R"
+          ],
+          "aboveMiddleMm": 45.1
+        },
+        "handPointsRead": 722,
+        "handTrianglesRead": 994,
         "heldStepsInBar": 26,
+        "heldStepsInBarByPoints": 26,
         "heldSteps": 26,
         "rimToLipsLeastMm": 0.1,
         "rimToLipsStep": 23,
+        "rimThroughLipsMostMm": -4.3,
+        "rimThroughLipsStep": 28,
+        "rimToLipsSignedMm": 0.1,
         "tiltAtLipsDeg": 53.3,
         "tiltMostDeg": 53.3,
         "tiltMostStep": 23,
@@ -194,11 +215,32 @@
         },
         "nearestPadLeastMm": 1.3,
         "nearestPadMostMm": 1.3,
-        "handDeepestMm": 1.3,
+        "handDeepestMm": -0.5,
+        "handDeepestPointMm": 1.3,
+        "handDeepestWhere": {
+          "step": 19,
+          "vertices": [
+            4270,
+            4272,
+            4273
+          ],
+          "bones": [
+            "thumb_3_R",
+            "thumb_3_R",
+            "hand_R"
+          ],
+          "aboveMiddleMm": 45.1
+        },
+        "handPointsRead": 722,
+        "handTrianglesRead": 994,
         "heldStepsInBar": 26,
+        "heldStepsInBarByPoints": 26,
         "heldSteps": 26,
         "rimToLipsLeastMm": 0.1,
         "rimToLipsStep": 23,
+        "rimThroughLipsMostMm": -4.3,
+        "rimThroughLipsStep": 28,
+        "rimToLipsSignedMm": 0.1,
         "tiltAtLipsDeg": 53.3,
         "tiltMostDeg": 53.3,
         "tiltMostStep": 23,
@@ -226,10 +268,27 @@
         "nearestPadLeastMm": 1.3,
         "nearestPadMostMm": 1.3,
         "handDeepestMm": 1.3,
+        "handDeepestPointMm": 1.3,
+        "handDeepestWhere": {
+          "step": 21,
+          "vertices": [
+            1758
+          ],
+          "bones": [
+            "ring_3_R"
+          ],
+          "aboveMiddleMm": 4.8
+        },
+        "handPointsRead": 1264,
+        "handTrianglesRead": 1780,
         "heldStepsInBar": 26,
+        "heldStepsInBarByPoints": 26,
         "heldSteps": 26,
         "rimToLipsLeastMm": 0.2,
         "rimToLipsStep": 23,
+        "rimThroughLipsMostMm": -6.1,
+        "rimThroughLipsStep": 23,
+        "rimToLipsSignedMm": 0.2,
         "tiltAtLipsDeg": 53.3,
         "tiltMostDeg": 53.3,
         "tiltMostStep": 23,
@@ -255,10 +314,27 @@
         "nearestPadLeastMm": 1.3,
         "nearestPadMostMm": 1.3,
         "handDeepestMm": 1.3,
+        "handDeepestPointMm": 1.3,
+        "handDeepestWhere": {
+          "step": 21,
+          "vertices": [
+            1758
+          ],
+          "bones": [
+            "ring_3_R"
+          ],
+          "aboveMiddleMm": 4.8
+        },
+        "handPointsRead": 1264,
+        "handTrianglesRead": 1780,
         "heldStepsInBar": 26,
+        "heldStepsInBarByPoints": 26,
         "heldSteps": 26,
         "rimToLipsLeastMm": 0.2,
         "rimToLipsStep": 23,
+        "rimThroughLipsMostMm": -6.1,
+        "rimThroughLipsStep": 23,
+        "rimToLipsSignedMm": 0.2,
         "tiltAtLipsDeg": 53.3,
         "tiltMostDeg": 53.3,
         "tiltMostStep": 23,
@@ -287,11 +363,32 @@
         },
         "nearestPadLeastMm": 1.7,
         "nearestPadMostMm": 1.7,
-        "handDeepestMm": 1.7,
+        "handDeepestMm": 1.1,
+        "handDeepestPointMm": 1.7,
+        "handDeepestWhere": {
+          "step": 33,
+          "vertices": [
+            4930,
+            4931,
+            4922
+          ],
+          "bones": [
+            "index_3_R",
+            "index_3_R",
+            "index_1_R"
+          ],
+          "aboveMiddleMm": 43
+        },
+        "handPointsRead": 591,
+        "handTrianglesRead": 704,
         "heldStepsInBar": 22,
+        "heldStepsInBarByPoints": 22,
         "heldSteps": 22,
         "rimToLipsLeastMm": 0,
         "rimToLipsStep": 21,
+        "rimThroughLipsMostMm": -5.7,
+        "rimThroughLipsStep": 20,
+        "rimToLipsSignedMm": 0,
         "tiltAtLipsDeg": 53.3,
         "tiltMostDeg": 53.3,
         "tiltMostStep": 20,
@@ -316,11 +413,32 @@
         },
         "nearestPadLeastMm": 1.7,
         "nearestPadMostMm": 1.7,
-        "handDeepestMm": 1.7,
+        "handDeepestMm": 1.1,
+        "handDeepestPointMm": 1.7,
+        "handDeepestWhere": {
+          "step": 33,
+          "vertices": [
+            4930,
+            4931,
+            4922
+          ],
+          "bones": [
+            "index_3_R",
+            "index_3_R",
+            "index_1_R"
+          ],
+          "aboveMiddleMm": 43
+        },
+        "handPointsRead": 591,
+        "handTrianglesRead": 704,
         "heldStepsInBar": 22,
+        "heldStepsInBarByPoints": 22,
         "heldSteps": 22,
         "rimToLipsLeastMm": 0,
         "rimToLipsStep": 21,
+        "rimThroughLipsMostMm": -5.7,
+        "rimThroughLipsStep": 20,
+        "rimToLipsSignedMm": 0,
         "tiltAtLipsDeg": 53.3,
         "tiltMostDeg": 53.3,
         "tiltMostStep": 20,
@@ -345,11 +463,32 @@
         },
         "nearestPadLeastMm": 1.7,
         "nearestPadMostMm": 1.7,
-        "handDeepestMm": 1.7,
+        "handDeepestMm": 1.1,
+        "handDeepestPointMm": 1.7,
+        "handDeepestWhere": {
+          "step": 35,
+          "vertices": [
+            4930,
+            4931,
+            4922
+          ],
+          "bones": [
+            "index_3_R",
+            "index_3_R",
+            "index_1_R"
+          ],
+          "aboveMiddleMm": 43
+        },
+        "handPointsRead": 591,
+        "handTrianglesRead": 704,
         "heldStepsInBar": 24,
+        "heldStepsInBarByPoints": 24,
         "heldSteps": 24,
         "rimToLipsLeastMm": 0,
         "rimToLipsStep": 22,
+        "rimThroughLipsMostMm": -5.7,
+        "rimThroughLipsStep": 20,
+        "rimToLipsSignedMm": 0,
         "tiltAtLipsDeg": 53.3,
         "tiltMostDeg": 53.3,
         "tiltMostStep": 23,
@@ -376,11 +515,32 @@
         },
         "nearestPadLeastMm": 1.7,
         "nearestPadMostMm": 1.7,
-        "handDeepestMm": 1.7,
+        "handDeepestMm": 1,
+        "handDeepestPointMm": 1.7,
+        "handDeepestWhere": {
+          "step": 33,
+          "vertices": [
+            718,
+            706,
+            705
+          ],
+          "bones": [
+            "index_3_R",
+            "index_2_R",
+            "index_2_R"
+          ],
+          "aboveMiddleMm": 46.1
+        },
+        "handPointsRead": 650,
+        "handTrianglesRead": 654,
         "heldStepsInBar": 22,
+        "heldStepsInBarByPoints": 22,
         "heldSteps": 22,
         "rimToLipsLeastMm": 0.1,
         "rimToLipsStep": 20,
+        "rimThroughLipsMostMm": -7.2,
+        "rimThroughLipsStep": 25,
+        "rimToLipsSignedMm": 0.1,
         "tiltAtLipsDeg": 53.3,
         "tiltMostDeg": 53.3,
         "tiltMostStep": 20,
@@ -405,11 +565,32 @@
         },
         "nearestPadLeastMm": 1.7,
         "nearestPadMostMm": 1.7,
-        "handDeepestMm": 1.7,
+        "handDeepestMm": 1,
+        "handDeepestPointMm": 1.7,
+        "handDeepestWhere": {
+          "step": 33,
+          "vertices": [
+            718,
+            706,
+            705
+          ],
+          "bones": [
+            "index_3_R",
+            "index_2_R",
+            "index_2_R"
+          ],
+          "aboveMiddleMm": 46.1
+        },
+        "handPointsRead": 650,
+        "handTrianglesRead": 654,
         "heldStepsInBar": 22,
+        "heldStepsInBarByPoints": 22,
         "heldSteps": 22,
         "rimToLipsLeastMm": 0.1,
         "rimToLipsStep": 20,
+        "rimThroughLipsMostMm": -7.2,
+        "rimThroughLipsStep": 25,
+        "rimToLipsSignedMm": 0.1,
         "tiltAtLipsDeg": 53.3,
         "tiltMostDeg": 53.3,
         "tiltMostStep": 20,
@@ -434,11 +615,32 @@
         },
         "nearestPadLeastMm": 1.7,
         "nearestPadMostMm": 1.7,
-        "handDeepestMm": 1.7,
+        "handDeepestMm": 1,
+        "handDeepestPointMm": 1.7,
+        "handDeepestWhere": {
+          "step": 35,
+          "vertices": [
+            718,
+            706,
+            705
+          ],
+          "bones": [
+            "index_3_R",
+            "index_2_R",
+            "index_2_R"
+          ],
+          "aboveMiddleMm": 46.1
+        },
+        "handPointsRead": 650,
+        "handTrianglesRead": 654,
         "heldStepsInBar": 24,
+        "heldStepsInBarByPoints": 24,
         "heldSteps": 24,
         "rimToLipsLeastMm": 0.1,
         "rimToLipsStep": 22,
+        "rimThroughLipsMostMm": -7.2,
+        "rimThroughLipsStep": 27,
+        "rimToLipsSignedMm": 0.1,
         "tiltAtLipsDeg": 53.3,
         "tiltMostDeg": 53.3,
         "tiltMostStep": 22,
