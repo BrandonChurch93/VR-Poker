@@ -1151,7 +1151,7 @@
   "rough": {
    "tool": "pipeline/heads/donnie/tripo/lip_profile.py",
    "head": "donnie-head.rough.glb",
-   "headSha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+   "headSha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
    "skinTriangles": 7241,
    "mixes": {
     "laughPeak": {
@@ -1226,88 +1226,88 @@
        ],
        "mixes": {
         "laughPeak": {
-         "lengthMm": 20.05,
-         "overRest": 1.359,
+         "lengthMm": 15.88,
+         "overRest": 1.077,
          "yMm": [
           -114.4,
-          -131.2
+          -128.6
          ],
-         "heightMm": 16.82,
-         "heightOverRest": 1.255,
-         "leansUpDegMeanByLength": 21.3,
-         "heightAsPartOfTheMustachesWidth": 0.1512
+         "heightMm": 14.2,
+         "heightOverRest": 1.059,
+         "leansUpDegMeanByLength": 19.3,
+         "heightAsPartOfTheMustachesWidth": 0.1276
         },
         "laughJaw0.60Upper0.25": {
-         "lengthMm": 21.35,
-         "overRest": 1.447,
+         "lengthMm": 16.46,
+         "overRest": 1.116,
          "yMm": [
           -118.1,
-          -135.5
+          -132.7
          ],
-         "heightMm": 17.44,
-         "heightOverRest": 1.301,
-         "leansUpDegMeanByLength": 22.3,
-         "heightAsPartOfTheMustachesWidth": 0.1568
+         "heightMm": 14.63,
+         "heightOverRest": 1.092,
+         "leansUpDegMeanByLength": 19.1,
+         "heightAsPartOfTheMustachesWidth": 0.1315
         },
         "jawOpen0.50Alone": {
-         "lengthMm": 17.38,
-         "overRest": 1.178,
+         "lengthMm": 16.23,
+         "overRest": 1.1,
          "yMm": [
           -109.0,
-          -125.0
+          -124.0
          ],
-         "heightMm": 16.09,
-         "heightOverRest": 1.2,
-         "leansUpDegMeanByLength": 12.7,
-         "heightAsPartOfTheMustachesWidth": 0.1446
+         "heightMm": 15.09,
+         "heightOverRest": 1.126,
+         "leansUpDegMeanByLength": 3.4,
+         "heightAsPartOfTheMustachesWidth": 0.1356
         },
         "mouthLowerDown1.0Alone": {
-         "lengthMm": 14.75,
-         "overRest": 1.0,
+         "lengthMm": 12.91,
+         "overRest": 0.875,
          "yMm": [
           -100.9,
-          -113.9
+          -112.1
          ],
-         "heightMm": 12.91,
-         "heightOverRest": 0.964,
-         "leansUpDegMeanByLength": 3.7,
-         "heightAsPartOfTheMustachesWidth": 0.116
+         "heightMm": 11.17,
+         "heightOverRest": 0.833,
+         "leansUpDegMeanByLength": 6.8,
+         "heightAsPartOfTheMustachesWidth": 0.1004
         },
         "mouthSmile1.0Alone": {
          "lengthMm": 15.77,
          "overRest": 1.069,
          "yMm": [
           -83.6,
-          -98.3
+          -98.5
          ],
-         "heightMm": 14.73,
-         "heightOverRest": 1.099,
-         "leansUpDegMeanByLength": 14.2,
-         "heightAsPartOfTheMustachesWidth": 0.1324
+         "heightMm": 14.89,
+         "heightOverRest": 1.111,
+         "leansUpDegMeanByLength": 16.3,
+         "heightAsPartOfTheMustachesWidth": 0.1338
         },
         "cheekSquint0.75Alone": {
-         "lengthMm": 14.43,
-         "overRest": 0.978,
+         "lengthMm": 14.46,
+         "overRest": 0.98,
          "yMm": [
           -90.1,
-          -103.4
+          -103.3
          ],
-         "heightMm": 13.3,
-         "heightOverRest": 0.992,
-         "leansUpDegMeanByLength": 3.9,
-         "heightAsPartOfTheMustachesWidth": 0.1196
+         "heightMm": 13.26,
+         "heightOverRest": 0.99,
+         "leansUpDegMeanByLength": 4.0,
+         "heightAsPartOfTheMustachesWidth": 0.1192
         },
         "widestSpeech": {
-         "lengthMm": 28.28,
-         "overRest": 1.917,
+         "lengthMm": 23.25,
+         "overRest": 1.576,
          "yMm": [
           -143.7,
-          -164.4
+          -163.5
          ],
-         "heightMm": 20.7,
-         "heightOverRest": 1.544,
-         "leansUpDegMeanByLength": 19.1,
-         "heightAsPartOfTheMustachesWidth": 0.1861
+         "heightMm": 19.77,
+         "heightOverRest": 1.475,
+         "leansUpDegMeanByLength": 14.9,
+         "heightAsPartOfTheMustachesWidth": 0.1777
         }
        },
        "restHeightMm": 13.4,
@@ -1440,88 +1440,88 @@
        ],
        "mixes": {
         "laughPeak": {
-         "lengthMm": 19.54,
-         "overRest": 1.466,
+         "lengthMm": 16.33,
+         "overRest": 1.225,
          "yMm": [
           -112.8,
-          -129.0
+          -125.8
          ],
-         "heightMm": 16.26,
-         "heightOverRest": 1.368,
-         "leansUpDegMeanByLength": 9.3,
-         "heightAsPartOfTheMustachesWidth": 0.1462
+         "heightMm": 13.01,
+         "heightOverRest": 1.094,
+         "leansUpDegMeanByLength": 6.6,
+         "heightAsPartOfTheMustachesWidth": 0.1169
         },
         "laughJaw0.60Upper0.25": {
-         "lengthMm": 20.72,
-         "overRest": 1.554,
+         "lengthMm": 17.06,
+         "overRest": 1.28,
          "yMm": [
           -116.2,
-          -133.2
+          -129.8
          ],
-         "heightMm": 17.01,
-         "heightOverRest": 1.431,
-         "leansUpDegMeanByLength": 10.1,
-         "heightAsPartOfTheMustachesWidth": 0.1529
+         "heightMm": 13.55,
+         "heightOverRest": 1.14,
+         "leansUpDegMeanByLength": 6.7,
+         "heightAsPartOfTheMustachesWidth": 0.1218
         },
         "jawOpen0.50Alone": {
-         "lengthMm": 16.74,
-         "overRest": 1.255,
+         "lengthMm": 15.91,
+         "overRest": 1.193,
          "yMm": [
           -107.9,
-          -122.9
+          -121.8
          ],
-         "heightMm": 15.03,
-         "heightOverRest": 1.264,
-         "leansUpDegMeanByLength": 10.7,
-         "heightAsPartOfTheMustachesWidth": 0.1351
+         "heightMm": 13.9,
+         "heightOverRest": 1.17,
+         "leansUpDegMeanByLength": 7.8,
+         "heightAsPartOfTheMustachesWidth": 0.1249
         },
         "mouthLowerDown1.0Alone": {
-         "lengthMm": 13.63,
-         "overRest": 1.022,
+         "lengthMm": 11.97,
+         "overRest": 0.898,
          "yMm": [
           -100.8,
-          -112.6
+          -110.7
          ],
-         "heightMm": 11.8,
-         "heightOverRest": 0.993,
-         "leansUpDegMeanByLength": 9.2,
-         "heightAsPartOfTheMustachesWidth": 0.1061
+         "heightMm": 9.9,
+         "heightOverRest": 0.833,
+         "leansUpDegMeanByLength": 11.1,
+         "heightAsPartOfTheMustachesWidth": 0.089
         },
         "mouthSmile1.0Alone": {
-         "lengthMm": 15.64,
-         "overRest": 1.173,
+         "lengthMm": 15.37,
+         "overRest": 1.153,
          "yMm": [
           -82.5,
-          -95.9
+          -95.7
          ],
-         "heightMm": 13.39,
-         "heightOverRest": 1.127,
-         "leansUpDegMeanByLength": 7.9,
-         "heightAsPartOfTheMustachesWidth": 0.1204
+         "heightMm": 13.2,
+         "heightOverRest": 1.11,
+         "leansUpDegMeanByLength": 6.7,
+         "heightAsPartOfTheMustachesWidth": 0.1187
         },
         "cheekSquint0.75Alone": {
-         "lengthMm": 13.23,
-         "overRest": 0.992,
+         "lengthMm": 13.25,
+         "overRest": 0.994,
          "yMm": [
           -89.7,
           -101.5
          ],
-         "heightMm": 11.81,
-         "heightOverRest": 0.993,
-         "leansUpDegMeanByLength": 8.0,
-         "heightAsPartOfTheMustachesWidth": 0.1062
+         "heightMm": 11.78,
+         "heightOverRest": 0.991,
+         "leansUpDegMeanByLength": 8.4,
+         "heightAsPartOfTheMustachesWidth": 0.1059
         },
         "widestSpeech": {
-         "lengthMm": 28.69,
-         "overRest": 2.152,
+         "lengthMm": 25.79,
+         "overRest": 1.934,
          "yMm": [
           -141.6,
-          -161.9
+          -160.6
          ],
-         "heightMm": 20.3,
-         "heightOverRest": 1.708,
-         "leansUpDegMeanByLength": 13.4,
-         "heightAsPartOfTheMustachesWidth": 0.1825
+         "heightMm": 19.02,
+         "heightOverRest": 1.6,
+         "leansUpDegMeanByLength": 9.1,
+         "heightAsPartOfTheMustachesWidth": 0.171
         }
        },
        "restHeightMm": 11.9,
@@ -1654,88 +1654,88 @@
        ],
        "mixes": {
         "laughPeak": {
-         "lengthMm": 17.77,
-         "overRest": 1.182,
+         "lengthMm": 15.28,
+         "overRest": 1.016,
          "yMm": [
           -112.9,
-          -129.5
+          -126.8
          ],
-         "heightMm": 16.58,
-         "heightOverRest": 1.233,
-         "leansUpDegMeanByLength": 9.3,
-         "heightAsPartOfTheMustachesWidth": 0.149
+         "heightMm": 13.9,
+         "heightOverRest": 1.034,
+         "leansUpDegMeanByLength": 6.3,
+         "heightAsPartOfTheMustachesWidth": 0.1249
         },
         "laughJaw0.60Upper0.25": {
-         "lengthMm": 18.67,
-         "overRest": 1.241,
+         "lengthMm": 15.87,
+         "overRest": 1.056,
          "yMm": [
           -116.4,
-          -133.6
+          -130.8
          ],
-         "heightMm": 17.23,
-         "heightOverRest": 1.281,
-         "leansUpDegMeanByLength": 10.2,
-         "heightAsPartOfTheMustachesWidth": 0.1549
+         "heightMm": 14.4,
+         "heightOverRest": 1.071,
+         "leansUpDegMeanByLength": 6.3,
+         "heightAsPartOfTheMustachesWidth": 0.1294
         },
         "jawOpen0.50Alone": {
-         "lengthMm": 17.24,
-         "overRest": 1.147,
+         "lengthMm": 16.97,
+         "overRest": 1.129,
          "yMm": [
           -108.0,
-          -124.3
+          -123.4
          ],
-         "heightMm": 16.22,
-         "heightOverRest": 1.206,
-         "leansUpDegMeanByLength": 8.8,
-         "heightAsPartOfTheMustachesWidth": 0.1458
+         "heightMm": 15.34,
+         "heightOverRest": 1.141,
+         "leansUpDegMeanByLength": 2.0,
+         "heightAsPartOfTheMustachesWidth": 0.1379
         },
         "mouthLowerDown1.0Alone": {
-         "lengthMm": 14.14,
-         "overRest": 0.941,
+         "lengthMm": 12.21,
+         "overRest": 0.812,
          "yMm": [
           -101.2,
-          -113.6
+          -111.6
          ],
-         "heightMm": 12.41,
-         "heightOverRest": 0.923,
-         "leansUpDegMeanByLength": 1.8,
-         "heightAsPartOfTheMustachesWidth": 0.1116
+         "heightMm": 10.44,
+         "heightOverRest": 0.777,
+         "leansUpDegMeanByLength": 3.0,
+         "heightAsPartOfTheMustachesWidth": 0.0938
         },
         "mouthSmile1.0Alone": {
-         "lengthMm": 16.18,
-         "overRest": 1.076,
+         "lengthMm": 16.09,
+         "overRest": 1.07,
          "yMm": [
           -82.7,
-          -97.6
+          -97.8
          ],
-         "heightMm": 14.96,
-         "heightOverRest": 1.113,
-         "leansUpDegMeanByLength": 4.3,
-         "heightAsPartOfTheMustachesWidth": 0.1345
+         "heightMm": 15.17,
+         "heightOverRest": 1.128,
+         "leansUpDegMeanByLength": 5.8,
+         "heightAsPartOfTheMustachesWidth": 0.1364
         },
         "cheekSquint0.75Alone": {
-         "lengthMm": 14.79,
-         "overRest": 0.984,
+         "lengthMm": 14.81,
+         "overRest": 0.985,
          "yMm": [
           -90.0,
           -103.3
          ],
-         "heightMm": 13.33,
-         "heightOverRest": 0.991,
-         "leansUpDegMeanByLength": 3.0,
-         "heightAsPartOfTheMustachesWidth": 0.1198
+         "heightMm": 13.29,
+         "heightOverRest": 0.989,
+         "leansUpDegMeanByLength": 3.2,
+         "heightAsPartOfTheMustachesWidth": 0.1195
         },
         "widestSpeech": {
-         "lengthMm": 24.29,
-         "overRest": 1.616,
+         "lengthMm": 21.18,
+         "overRest": 1.408,
          "yMm": [
           -142.0,
-          -162.3
+          -161.0
          ],
-         "heightMm": 20.32,
-         "heightOverRest": 1.511,
-         "leansUpDegMeanByLength": 15.9,
-         "heightAsPartOfTheMustachesWidth": 0.1827
+         "heightMm": 19.02,
+         "heightOverRest": 1.415,
+         "leansUpDegMeanByLength": 11.5,
+         "heightAsPartOfTheMustachesWidth": 0.171
         }
        },
        "restHeightMm": 13.5,
@@ -1868,88 +1868,88 @@
        ],
        "mixes": {
         "laughPeak": {
-         "lengthMm": 18.38,
-         "overRest": 1.351,
+         "lengthMm": 15.27,
+         "overRest": 1.122,
          "yMm": [
           -107.0,
-          -124.7
+          -121.5
          ],
-         "heightMm": 17.72,
-         "heightOverRest": 1.429,
-         "leansUpDegMeanByLength": -3.1,
-         "heightAsPartOfTheMustachesWidth": 0.1593
+         "heightMm": 14.58,
+         "heightOverRest": 1.176,
+         "leansUpDegMeanByLength": -3.7,
+         "heightAsPartOfTheMustachesWidth": 0.1311
         },
         "laughJaw0.60Upper0.25": {
-         "lengthMm": 19.07,
-         "overRest": 1.401,
+         "lengthMm": 15.71,
+         "overRest": 1.154,
          "yMm": [
           -110.2,
-          -128.6
+          -125.3
          ],
-         "heightMm": 18.34,
-         "heightOverRest": 1.48,
-         "leansUpDegMeanByLength": -3.3,
-         "heightAsPartOfTheMustachesWidth": 0.1649
+         "heightMm": 15.03,
+         "heightOverRest": 1.212,
+         "leansUpDegMeanByLength": -4.1,
+         "heightAsPartOfTheMustachesWidth": 0.1351
         },
         "jawOpen0.50Alone": {
-         "lengthMm": 15.63,
-         "overRest": 1.148,
+         "lengthMm": 14.72,
+         "overRest": 1.081,
          "yMm": [
           -106.2,
-          -121.2
+          -120.2
          ],
-         "heightMm": 14.94,
-         "heightOverRest": 1.205,
-         "leansUpDegMeanByLength": 8.8,
-         "heightAsPartOfTheMustachesWidth": 0.1343
+         "heightMm": 13.96,
+         "heightOverRest": 1.126,
+         "leansUpDegMeanByLength": 8.3,
+         "heightAsPartOfTheMustachesWidth": 0.1255
         },
         "mouthLowerDown1.0Alone": {
-         "lengthMm": 13.62,
-         "overRest": 1.0,
+         "lengthMm": 11.69,
+         "overRest": 0.859,
          "yMm": [
           -98.6,
-          -111.3
+          -109.5
          ],
-         "heightMm": 12.64,
-         "heightOverRest": 1.019,
-         "leansUpDegMeanByLength": 8.4,
-         "heightAsPartOfTheMustachesWidth": 0.1136
+         "heightMm": 10.85,
+         "heightOverRest": 0.875,
+         "leansUpDegMeanByLength": 6.0,
+         "heightAsPartOfTheMustachesWidth": 0.0975
         },
         "mouthSmile1.0Alone": {
-         "lengthMm": 16.15,
-         "overRest": 1.187,
+         "lengthMm": 15.74,
+         "overRest": 1.157,
          "yMm": [
           -78.9,
-          -93.9
+          -93.6
          ],
-         "heightMm": 14.96,
-         "heightOverRest": 1.207,
-         "leansUpDegMeanByLength": 1.3,
-         "heightAsPartOfTheMustachesWidth": 0.1345
+         "heightMm": 14.63,
+         "heightOverRest": 1.18,
+         "leansUpDegMeanByLength": 5.3,
+         "heightAsPartOfTheMustachesWidth": 0.1315
         },
         "cheekSquint0.75Alone": {
-         "lengthMm": 13.56,
-         "overRest": 0.996,
+         "lengthMm": 13.54,
+         "overRest": 0.995,
          "yMm": [
           -88.7,
-          -101.1
+          -101.0
          ],
-         "heightMm": 12.38,
-         "heightOverRest": 0.999,
-         "leansUpDegMeanByLength": 11.8,
-         "heightAsPartOfTheMustachesWidth": 0.1113
+         "heightMm": 12.35,
+         "heightOverRest": 0.996,
+         "leansUpDegMeanByLength": 12.0,
+         "heightAsPartOfTheMustachesWidth": 0.111
         },
         "widestSpeech": {
-         "lengthMm": 22.46,
-         "overRest": 1.65,
+         "lengthMm": 19.82,
+         "overRest": 1.456,
          "yMm": [
           -138.8,
-          -157.7
+          -156.2
          ],
-         "heightMm": 18.82,
-         "heightOverRest": 1.518,
-         "leansUpDegMeanByLength": 0.6,
-         "heightAsPartOfTheMustachesWidth": 0.1692
+         "heightMm": 17.32,
+         "heightOverRest": 1.397,
+         "leansUpDegMeanByLength": -8.5,
+         "heightAsPartOfTheMustachesWidth": 0.1557
         }
        },
        "restHeightMm": 12.4,
@@ -2082,88 +2082,88 @@
        ],
        "mixes": {
         "laughPeak": {
-         "lengthMm": 16.52,
-         "overRest": 1.367,
+         "lengthMm": 13.48,
+         "overRest": 1.116,
          "yMm": [
           -107.0,
-          -122.4
+          -119.6
          ],
-         "heightMm": 15.39,
-         "heightOverRest": 1.445,
-         "leansUpDegMeanByLength": -7.0,
-         "heightAsPartOfTheMustachesWidth": 0.1383
+         "heightMm": 12.62,
+         "heightOverRest": 1.185,
+         "leansUpDegMeanByLength": -0.7,
+         "heightAsPartOfTheMustachesWidth": 0.1134
         },
         "laughJaw0.60Upper0.25": {
-         "lengthMm": 17.18,
-         "overRest": 1.422,
+         "lengthMm": 13.9,
+         "overRest": 1.151,
          "yMm": [
           -110.3,
-          -126.1
+          -123.3
          ],
-         "heightMm": 15.87,
-         "heightOverRest": 1.49,
-         "leansUpDegMeanByLength": -8.7,
-         "heightAsPartOfTheMustachesWidth": 0.1427
+         "heightMm": 13.01,
+         "heightOverRest": 1.222,
+         "leansUpDegMeanByLength": -1.7,
+         "heightAsPartOfTheMustachesWidth": 0.1169
         },
         "jawOpen0.50Alone": {
-         "lengthMm": 13.51,
-         "overRest": 1.118,
+         "lengthMm": 12.89,
+         "overRest": 1.067,
          "yMm": [
           -106.6,
-          -119.1
+          -118.5
          ],
-         "heightMm": 12.5,
-         "heightOverRest": 1.174,
-         "leansUpDegMeanByLength": 3.8,
-         "heightAsPartOfTheMustachesWidth": 0.1124
+         "heightMm": 11.93,
+         "heightOverRest": 1.12,
+         "leansUpDegMeanByLength": 10.4,
+         "heightAsPartOfTheMustachesWidth": 0.1072
         },
         "mouthLowerDown1.0Alone": {
-         "lengthMm": 11.93,
-         "overRest": 0.988,
+         "lengthMm": 9.72,
+         "overRest": 0.804,
          "yMm": [
           -98.9,
-          -110.2
+          -107.9
          ],
-         "heightMm": 11.31,
-         "heightOverRest": 1.062,
-         "leansUpDegMeanByLength": 10.3,
-         "heightAsPartOfTheMustachesWidth": 0.1017
+         "heightMm": 9.06,
+         "heightOverRest": 0.851,
+         "leansUpDegMeanByLength": 9.7,
+         "heightAsPartOfTheMustachesWidth": 0.0814
         },
         "mouthSmile1.0Alone": {
-         "lengthMm": 14.38,
-         "overRest": 1.19,
+         "lengthMm": 14.45,
+         "overRest": 1.196,
          "yMm": [
           -79.6,
-          -92.5
+          -92.6
          ],
-         "heightMm": 12.91,
-         "heightOverRest": 1.212,
-         "leansUpDegMeanByLength": 8.7,
-         "heightAsPartOfTheMustachesWidth": 0.116
+         "heightMm": 13.0,
+         "heightOverRest": 1.221,
+         "leansUpDegMeanByLength": 12.0,
+         "heightAsPartOfTheMustachesWidth": 0.1169
         },
         "cheekSquint0.75Alone": {
-         "lengthMm": 12.03,
-         "overRest": 0.995,
+         "lengthMm": 12.0,
+         "overRest": 0.993,
          "yMm": [
           -89.3,
           -99.9
          ],
-         "heightMm": 10.62,
-         "heightOverRest": 0.998,
-         "leansUpDegMeanByLength": 16.4,
-         "heightAsPartOfTheMustachesWidth": 0.0955
+         "heightMm": 10.58,
+         "heightOverRest": 0.994,
+         "leansUpDegMeanByLength": 16.7,
+         "heightAsPartOfTheMustachesWidth": 0.0951
         },
         "widestSpeech": {
-         "lengthMm": 18.5,
-         "overRest": 1.531,
+         "lengthMm": 15.64,
+         "overRest": 1.294,
          "yMm": [
           -139.0,
-          -154.0
+          -151.9
          ],
-         "heightMm": 14.98,
-         "heightOverRest": 1.407,
-         "leansUpDegMeanByLength": -16.3,
-         "heightAsPartOfTheMustachesWidth": 0.1347
+         "heightMm": 12.89,
+         "heightOverRest": 1.211,
+         "leansUpDegMeanByLength": -16.9,
+         "heightAsPartOfTheMustachesWidth": 0.1159
         }
        },
        "restHeightMm": 10.6,
@@ -2276,6 +2276,23 @@
    },
    "mustacheRestWidthMm": 111.25,
    "mustacheRestWidthSays": "mustache_seen_at_the_laugh.json, tiers.rough.rest.widthMm (paint_front.py)"
+  }
+ },
+ "roughBefore_sha256_70f50376": {
+  "says": "the rough head before the lower lip's moves from film landed (B2419 (1)); kept so the two stand side by side",
+  "lowerLipAtTheLaughsPeakAsPartOfTheMustachesWidth": {
+   "+0": 0.1568,
+   "+6": 0.1529,
+   "-6": 0.1549,
+   "+15": 0.1649,
+   "-15": 0.1427
+  },
+  "upperLipAtTheLaughsPeakAsPartOfTheMustachesWidth": {
+   "+0": 0.0764,
+   "+6": 0.0686,
+   "-6": 0.0603,
+   "+15": 0.0506,
+   "-15": 0.0485
   }
  }
 }
