@@ -7,9 +7,13 @@
 // its hook) no man has swapped or stood between the draw's start and the tick A5.01 begins. It fails the day a
 // swap comes first. A man who stands is told as a swap of 0 cards (src/talk/adapter.ts, cards_swapped).
 // The row's reading is its own: what the talk was told, in the order it was told, and the lines it began.
+// THE STAND (the lead's B2027, point 3): the paper nights seldom see a man stand, so the last row here makes a hand
+// in which each man stands once (the first hand's deck is laid so each seat holds a flush; src/game/men.ts: a man
+// with a straight or better keeps all five) and binds that each stand is told as a swap of 0 cards and that this
+// row's reading counts it as an answer for A5.01.
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
-import type { GameEvent, NightHookObject, TableView as GameView } from "../src/game/events";
+import type { Card, GameEvent, NightHookObject, TableView as GameView } from "../src/game/events";
 import { runNight } from "../src/game/night";
 import { talkForANight, toHappenings } from "../src/talk/adapter";
 import type { Happening, Said } from "../src/talk/facts";
@@ -25,7 +29,7 @@ interface Opening {
   firstAnswer: Happening | null;
 }
 
-const readNight = (seed: number) => {
+const readNight = (seed: number, stackedDeck?: (hand: number, deal: number) => Card[] | null) => {
   const talk = talkForANight({ seed });
   const told: Happening[] = [];
   const lines: Said[] = [];
@@ -47,7 +51,7 @@ const readNight = (seed: number) => {
     },
     mayMove: (seat, tick, v) => talk.mayMove(seat, tick, v),
   };
-  const night = runNight({ seed, hook });
+  const night = runNight({ seed, hook, stackedDeck });
   take();
   const openings: Opening[] = lines.map((line) => {
     const cause = told.findIndex((h) => h.kind === "draw.start" && (h.happenedTick ?? h.tick) === line.setOffTick);
@@ -96,4 +100,57 @@ describe("no man has swapped or stood before A5.01 begins (kit/11-TALK.md, secti
     console.log(`MEASURED seeds 1 to 10: A5.01 begun ${lines} times, 0 with a man's answer first; stands told ${stands}`);
     expect(lines).toBeGreaterThan(100);
   });
+});
+
+// The first hand's deck, top card first. The game deals one card at a time round the table, five times
+// (src/game/game.ts, finishDeal), so with four seats in the hand the seat dealt first gets cards 1, 5, 9, 13 and
+// 17. Each seat is given five cards of one suit that are no straight: a flush, whichever seat is dealt first.
+const SUITS = ["c", "d", "h", "s"] as const;
+const FLUSH_RANKS = [2, 5, 8, 11, 13];
+const flushesAllRound = (): Card[] => {
+  const top: Card[] = FLUSH_RANKS.flatMap((rank) => SUITS.map((suit) => ({ rank, suit })));
+  const rest: Card[] = [];
+  for (let rank = 2; rank <= 14; rank++) for (const suit of SUITS) if (!FLUSH_RANKS.includes(rank)) rest.push({ rank, suit });
+  return [...top, ...rest];
+};
+
+describe("a stand is read as an answer for A5.01 (the lead's B2019, point 4, and B2027, point 3)", () => {
+  it("a made hand in which each man stands once: each stand is told as a swap of 0 cards, and the reading counts it", () => {
+    const seed = 1;
+    const deck = flushesAllRound();
+    expect(deck.length).toBe(52);
+    const { night, told, openings, answersBy } = readNight(seed, (hand, deal) => (hand === 1 && deal === 1 ? deck : null));
+    // The game's own word first: in hand 1 each man kept all five, and said why.
+    const kept = night.events.filter((e) => e.kind === "cards_swapped" && e.hand === 1 && e.seat !== "You");
+    expect(kept.map((e) => (e.kind === "cards_swapped" ? `${e.seat} ${e.count} ${e.why?.code ?? ""}` : "")).sort()).toEqual(["Donnie 0 made_hand", "Sal 0 made_hand", "Vince 0 made_hand"]);
+    // The draw of hand 1 is the first draw of the night, and A5.01 opened it.
+    const first = openings[0];
+    expect(first, "A5.01 is said on the first draw of the night").toBeDefined();
+    const start = told.findIndex((h) => h.kind === "draw.start");
+    expect(first.cause, "the first A5.01 was set off by the first draw's start").toBe(start);
+    const next = told.findIndex((h, i) => i > start && h.kind === "draw.start");
+    const ofThisDraw = told.slice(start + 1, next < 0 ? undefined : next).filter((h) => h.kind === "draw.swap");
+    const men = ofThisDraw.filter((h) => h.who !== "You");
+    // Told to the talk: each man once, each a swap of 0 cards.
+    expect(men.map((h) => `${h.who} ${h.count}`).sort()).toEqual(["Donnie 0", "Sal 0", "Vince 0"]);
+    // Read as answers: none by the tick A5.01 begins, and each stand is counted from its own tick on.
+    expect(answersBy(first, first.line.tick)).toEqual([]);
+    expect(first.firstAnswer?.kind).toBe("draw.swap");
+    const firstStand = men[0];
+    const firstAnswerIsAStand = first.firstAnswer === firstStand || (first.firstAnswer?.who === "You" && first.firstAnswer.tick <= firstStand.tick);
+    expect(firstAnswerIsAStand, "the first answer of this draw is the player's or the first man's stand").toBe(true);
+    for (const stand of men) {
+      const counted = answersBy(first, stand.tick);
+      expect(counted, `${stand.who}'s stand at tick ${stand.tick} is counted as an answer`).toContain(stand);
+      expect(answersBy(first, stand.tick - 1), `${stand.who}'s stand is not counted before its tick`).not.toContain(stand);
+    }
+    // So an A5.01 that began on or after a stand would be found by the rows above: the same reading, asked on the stand's tick.
+    expect(answersBy(first, firstStand.tick).filter((h) => h.count === 0).length).toBeGreaterThan(0);
+    const last = men[men.length - 1];
+    expect(answersBy(first, last.tick).filter((h) => h.count === 0 && h.who !== "You").length).toBe(3);
+    console.log(
+      `MEASURED made hand (seed ${seed}, hand 1, each seat dealt a flush): draw started tick ${told[start].tick}, A5.01 begun tick ${first.line.tick}; ` +
+        `answers of this draw: ${ofThisDraw.map((h) => `${h.who} ${h.count === 0 ? "stood" : `swapped ${h.count}`} at tick ${h.tick}`).join(", ")}`,
+    );
+  }, 120_000);
 });
