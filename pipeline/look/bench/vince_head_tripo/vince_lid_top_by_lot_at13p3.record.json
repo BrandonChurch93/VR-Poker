@@ -1,0 +1,364 @@
+{
+ "picture": "pipeline/look/bench/vince_head_tripo/vince_lid_top_by_lot_at13p3.jpg",
+ "commit": "8cf44366dad4bc8071b9ce6aba9c841978c028a9",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "cells": "each row: the lettered cell is his file as it came, standing where the built head stands; the two numbered cells are the two pairs named in thePairs, each with no look and no shape as the page draws it, in an order drawn by lot for that row; the cells are cut as lid_top_sheet.json's (boxPx about that eye's ball's middle, raisedPx up, cellPx). The key is with the lead alone and in no record.",
+ "rows": [
+  {
+   "row": 1,
+   "hisFilesCell": "A",
+   "theTwoByLot": [
+    "1",
+    "2"
+   ],
+   "tier": "film",
+   "held": "on the player",
+   "eye": "his left",
+   "uprightDeg": 13.3,
+   "tick": 4868,
+   "presetStartsAtTick": 4308,
+   "hisLook": {
+    "lookAt": "You",
+    "lookPoint": [
+     0,
+     1.2,
+     0.9
+    ],
+    "lookSince": 4824,
+    "action": "idle",
+    "cards": "held",
+    "tells": []
+   },
+   "noLookAndNoShapeInBothNumberedCells": true,
+   "stillPx": 1920,
+   "boxOfTheStillPx": [
+    986,
+    692,
+    1546,
+    1072
+   ],
+   "cellPxAStillPx": 1.25
+  },
+  {
+   "row": 2,
+   "hisFilesCell": "B",
+   "theTwoByLot": [
+    "3",
+    "4"
+   ],
+   "tier": "film",
+   "held": "on the player",
+   "eye": "his right",
+   "uprightDeg": 13.3,
+   "tick": 4868,
+   "presetStartsAtTick": 4308,
+   "hisLook": {
+    "lookAt": "You",
+    "lookPoint": [
+     0,
+     1.2,
+     0.9
+    ],
+    "lookSince": 4824,
+    "action": "idle",
+    "cards": "held",
+    "tells": []
+   },
+   "noLookAndNoShapeInBothNumberedCells": true,
+   "stillPx": 1920,
+   "boxOfTheStillPx": [
+    256,
+    698,
+    816,
+    1078
+   ],
+   "cellPxAStillPx": 1.25
+  },
+  {
+   "row": 3,
+   "hisFilesCell": "C",
+   "theTwoByLot": [
+    "5",
+    "6"
+   ],
+   "tier": "film",
+   "held": "at his cards",
+   "eye": "his left",
+   "uprightDeg": 13.3,
+   "tick": 4980,
+   "presetStartsAtTick": 4308,
+   "hisLook": {
+    "lookAt": "cards",
+    "lookPoint": [
+     -0.499,
+     0.865,
+     0
+    ],
+    "lookSince": 4908,
+    "action": "idle",
+    "cards": "held",
+    "tells": []
+   },
+   "noLookAndNoShapeInBothNumberedCells": true,
+   "stillPx": 1920,
+   "boxOfTheStillPx": [
+    743,
+    614,
+    1303,
+    994
+   ],
+   "cellPxAStillPx": 1.25
+  },
+  {
+   "row": 4,
+   "hisFilesCell": "D",
+   "theTwoByLot": [
+    "7",
+    "8"
+   ],
+   "tier": "film",
+   "held": "at his cards",
+   "eye": "his right",
+   "uprightDeg": 13.3,
+   "tick": 4980,
+   "presetStartsAtTick": 4308,
+   "hisLook": {
+    "lookAt": "cards",
+    "lookPoint": [
+     -0.499,
+     0.865,
+     0
+    ],
+    "lookSince": 4908,
+    "action": "idle",
+    "cards": "held",
+    "tells": []
+   },
+   "noLookAndNoShapeInBothNumberedCells": true,
+   "stillPx": 1920,
+   "boxOfTheStillPx": [
+    286,
+    622,
+    846,
+    1002
+   ],
+   "cellPxAStillPx": 1.25
+  },
+  {
+   "row": 5,
+   "hisFilesCell": "E",
+   "theTwoByLot": [
+    "9",
+    "10"
+   ],
+   "tier": "rough",
+   "held": "on the player",
+   "eye": "his left",
+   "uprightDeg": 13.3,
+   "tick": 4868,
+   "presetStartsAtTick": 4308,
+   "hisLook": {
+    "lookAt": "You",
+    "lookPoint": [
+     0,
+     1.2,
+     0.9
+    ],
+    "lookSince": 4824,
+    "action": "idle",
+    "cards": "held",
+    "tells": []
+   },
+   "noLookAndNoShapeInBothNumberedCells": true,
+   "stillPx": 1920,
+   "boxOfTheStillPx": [
+    986,
+    692,
+    1546,
+    1072
+   ],
+   "cellPxAStillPx": 1.25
+  },
+  {
+   "row": 6,
+   "hisFilesCell": "F",
+   "theTwoByLot": [
+    "11",
+    "12"
+   ],
+   "tier": "rough",
+   "held": "on the player",
+   "eye": "his right",
+   "uprightDeg": 13.3,
+   "tick": 4868,
+   "presetStartsAtTick": 4308,
+   "hisLook": {
+    "lookAt": "You",
+    "lookPoint": [
+     0,
+     1.2,
+     0.9
+    ],
+    "lookSince": 4824,
+    "action": "idle",
+    "cards": "held",
+    "tells": []
+   },
+   "noLookAndNoShapeInBothNumberedCells": true,
+   "stillPx": 1920,
+   "boxOfTheStillPx": [
+    256,
+    698,
+    816,
+    1078
+   ],
+   "cellPxAStillPx": 1.25
+  },
+  {
+   "row": 7,
+   "hisFilesCell": "G",
+   "theTwoByLot": [
+    "13",
+    "14"
+   ],
+   "tier": "rough",
+   "held": "at his cards",
+   "eye": "his left",
+   "uprightDeg": 13.3,
+   "tick": 4980,
+   "presetStartsAtTick": 4308,
+   "hisLook": {
+    "lookAt": "cards",
+    "lookPoint": [
+     -0.499,
+     0.865,
+     0
+    ],
+    "lookSince": 4908,
+    "action": "idle",
+    "cards": "held",
+    "tells": []
+   },
+   "noLookAndNoShapeInBothNumberedCells": true,
+   "stillPx": 1920,
+   "boxOfTheStillPx": [
+    743,
+    614,
+    1303,
+    994
+   ],
+   "cellPxAStillPx": 1.25
+  },
+  {
+   "row": 8,
+   "hisFilesCell": "H",
+   "theTwoByLot": [
+    "15",
+    "16"
+   ],
+   "tier": "rough",
+   "held": "at his cards",
+   "eye": "his right",
+   "uprightDeg": 13.3,
+   "tick": 4980,
+   "presetStartsAtTick": 4308,
+   "hisLook": {
+    "lookAt": "cards",
+    "lookPoint": [
+     -0.499,
+     0.865,
+     0
+    ],
+    "lookSince": 4908,
+    "action": "idle",
+    "cards": "held",
+    "tells": []
+   },
+   "noLookAndNoShapeInBothNumberedCells": true,
+   "stillPx": 1920,
+   "boxOfTheStillPx": [
+    286,
+    622,
+    846,
+    1002
+   ],
+   "cellPxAStillPx": 1.25
+  }
+ ],
+ "hisFile": {
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+  "inTheTree": false,
+  "standsIn": {
+   "points": 2531473,
+   "triangles": 4999726,
+   "parent": "vince_head"
+  }
+ },
+ "thePairs": [
+  {
+   "heldAt": "pipeline/heads/vince/tripo/built/",
+   "atCommit": "f1f2fde51334e4c2e63da8f1807f502bef0e98c1",
+   "pipeline/heads/vince/tripo/built/vince-head.film.glb": {
+    "blob": "72dc667ba9760e3dc0e1d44ab9902957f8870a54",
+    "bytes": 9990032
+   },
+   "pipeline/heads/vince/tripo/built/vince-head.rough.glb": {
+    "blob": "698bcd8c3a407065a70fa3d908d2f5cb967aa785",
+    "bytes": 3540216
+   }
+  },
+  {
+   "heldAt": "pipeline/heads/vince/tripo/built/",
+   "atCommit": "bae146c9356c0f5ea384f06b50d754c64bb74612",
+   "pipeline/heads/vince/tripo/built/vince-head.film.glb": {
+    "blob": "2aab1793a13eee70be1631bbe1f94f128f146b73",
+    "bytes": 9990128
+   },
+   "pipeline/heads/vince/tripo/built/vince-head.rough.glb": {
+    "blob": "98cd3998a190ae04a31b8c51e77dd494336d7a06",
+    "bytes": 3540236
+   }
+  }
+ ],
+ "thePairsOrderHere": "by commit name's place in this list, not by the lot",
+ "theOldHead": {
+  "heldAt": "public/assets/men/",
+  "public/assets/men/vince-head.film.glb": "4810ec7ffe74ba2adf509117648e8bce085217aa",
+  "public/assets/men/vince-head.rough.glb": "b0ede468a8eff56dc4aca65e168e21c111056300"
+ },
+ "theStills": {
+  "drawnAt": "his file's and the pair of f1f2fde5's at commit f1f2fde51334e4c2e63da8f1807f502bef0e98c1 (no_look.sh, tree clean); the pair of bae146c9's at commit a9aa9f54d3337e81d0490f479e9c648f62cf0f67 with zero +changes, by no_look.sh's own lines for the stills with no look; the pair's two blobs are the same at a9aa9f54 and at the commit named here",
+  "sha256": {
+   "his file, cards": "c663e3336cad8f6b566d8fd0d63ff6f66ad5a7b8c0fdeabbef351bf287989a5f",
+   "his file, player": "1dcd16bff0153651a49ae95bfd47a331b7ce3c671073b5ce44b9bb13aec83d2b",
+   "the pair at bae146c9, film, cards": "14afaebf28385768724860f75b377ebcd1b164ea7e6e5e0204372bf209f7bf9e",
+   "the pair at bae146c9, film, player": "7f2389d78c2f0b4374fb813e194881d43f764188e98c08d17794dba12728e9ef",
+   "the pair at bae146c9, rough, cards": "b2e9d19b1f980c0f8deacb0b214c72c8e9dd4d8b95e264ce4c397ff48a68c0d2",
+   "the pair at bae146c9, rough, player": "fdd0e8221d1bcb7ebcd11fdda353600f4595b1c1c813d4b5e51a8a7199ce5908",
+   "the pair at f1f2fde5, film, cards": "4d099dd482ca8e3dea97e790698e238847567d6707437d39df79a22542ee997d",
+   "the pair at f1f2fde5, film, player": "60a8f807ce20e53c1464e8f93bdd94c4faebb1ddd10b6b72576d6627ec547745",
+   "the pair at f1f2fde5, rough, cards": "08acbb8dc53a1a44eaf34e7331b6799681e67c04e467a2b874439d8ca95a6c40",
+   "the pair at f1f2fde5, rough, player": "5369534d7dd2919ef416a596cb5b595a860255ad9d0d061be6d1f3574e2b647a"
+  }
+ },
+ "theTicksRun": "the page's own clock, hand.deal, seed 2, from the preset's start to each row's tick",
+ "blinkStandsInIt": false,
+ "blinkNote": "no look and no shape stand in the numbered cells, so no blink can; his file carries none",
+ "camera": {
+  "placeM": [
+   0,
+   1.32,
+   0.9
+  ],
+  "aimInHeadM": [
+   0,
+   -0.002,
+   0.03
+  ],
+  "uprightDeg": 13.3,
+  "pxOfAStill": 1920,
+  "box": "560 by 380 px of a still about the eye's ball's middle, 70 px raised, 700 by 475 px a cell (Lanczos)"
+ },
+ "theHeadsCommitDrawnOn": "06199b4e5f4381e22c0ea5642d7374509c2456ea"
+}
