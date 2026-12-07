@@ -17,6 +17,10 @@ import { HAND_SIDES } from "../core/world";
 // Only what src/scenes/table/index.ts exports is read here.
 import { FAN as TABLE_FAN, FAN_ID, FAN_PLATE_BELOW_MIDDLES_M, HAND as TABLE_HAND, LINE, ROOM, ROWS, TABLE, eyesOf, faceOf, gripPointOf, gripPoseOf, halfOf, isFlat, isFree, isMoney, isPastLineOf, kindOf, moneySpotOf, radiusOf, spotOf, stacksWorth } from "../scenes/table";
 import * as table from "../scenes/table";
+import { DONNIE } from "../scenes/donnie/character";
+import salPlaces from "../scenes/sal/built/places.json";
+import { sizesOf } from "../scenes/sal/puppet/pose";
+import { VINCE } from "../scenes/vince/character";
 import { add, dist, qAxis, qMul, rot, scale, sub } from "./math";
 import type { PastTheLine, PlayerCard, Solid, TableLayout, TablePort, ThingShape } from "./port";
 import { moreOf } from "./system";
@@ -32,6 +36,18 @@ const REST_MOST_TICKS = 600;
 /** From the table's frame of a held fan (z the faces' way, y up the cards) to the hands' fan thing (y the face, -z up the cards), and back. */
 const TO_THING: Quat = qAxis([1, 0, 0], Math.PI / 2);
 const TO_HOLD: Quat = qAxis([1, 0, 0], -Math.PI / 2);
+
+const MEN_NAMES = ["Sal", "Vince", "Donnie"] as const;
+/**
+ * THE RADIUS OF A MAN'S HEAD'S BALL, metres (the lead's B2867: "a radius read from the built head").
+ *   Sal: half the width of his built head (src/scenes/sal/built/places.json, head.halfSize[0], 0.1724): a ball of
+ *     that radius round world.men.Sal.head reaches the top of the built head's box within 2 mm as he sits at rest
+ *     (the box's top 1.4619, the head's middle 1.2866 plus 0.1724 = 1.4590; MEASURED Dec 7, 2026).
+ *   Vince, Donnie: no file of this tree gives their built heads' size. A STAND-IN: the men's own head radius
+ *     (src/scenes/sal/puppet/pose.ts, sizesOf(...).head, the ball of manSolids: 0.2142 and 0.2001), until the
+ *     built heads' numbers are given.
+ */
+const HEAD_R: Record<(typeof MEN_NAMES)[number], number> = { Sal: salPlaces.head.halfSize[0]!, Vince: sizesOf(VINCE).head, Donnie: sizesOf(DONNIE).head };
 
 /** The opening of the bowl of peanuts, metres: the table's own numbers (peanut.ts, PEANUT.inBowlM and overBowlM; the bowl's radius is 0.064). */
 const OPENING = { inM: 0.06, overM: 0.04 } as const;
@@ -393,17 +409,31 @@ export const realTablePort = (): TablePort => {
       }
       return null;
     },
-    solids: (): Solid[] => {
-      solid ??= deepFrozen<Solid[]>([
-        ...(["Sal", "Vince", "Donnie"] as const).flatMap((name): Solid[] => {
+    solids: (world): Solid[] => {
+      // THE HEAD'S BALL STANDS AT THE MAN'S OWN HEAD (the lead's B2867): world.men.<man>.head, the middle of his
+      // head as his own system writes it, with HEAD_R; a man with no body (no row) keeps the ball at the layout's
+      // eyes. The body's ball stands as before, 0.35 m under the layout's eyes. The same seven solids are handed
+      // out on every call and a head's ball is moved in place when its man's row has moved: nothing is made anew.
+      solid ??= [
+        ...MEN_NAMES.flatMap((name): Solid[] => {
           const e = eyesOf(name);
           return [
-            { kind: "ball", name: `${name}.head`, c: e, r: 0.13 },
+            { kind: "ball", name: `${name}.head`, c: [e[0], e[1], e[2]], r: HEAD_R[name] },
             { kind: "ball", name: `${name}.body`, c: [e[0], e[1] - 0.35, e[2]], r: 0.22 },
           ];
         }),
         { kind: "room", name: "walls", min: [ROOM.x0, 0, ROOM.z0], max: [ROOM.x1, ROOM.ceiling, ROOM.z1] },
-      ]);
+      ];
+      for (let i = 0; i < MEN_NAMES.length; i++) {
+        const ball = solid[2 * i]!;
+        const at = world?.men?.[MEN_NAMES[i]!]?.head ?? eyesOf(MEN_NAMES[i]!);
+        if (ball.kind !== "ball" || !Number.isFinite(at[0]) || !Number.isFinite(at[1]) || !Number.isFinite(at[2])) continue;
+        if (ball.c[0] !== at[0] || ball.c[1] !== at[1] || ball.c[2] !== at[2]) {
+          ball.c[0] = at[0];
+          ball.c[1] = at[1];
+          ball.c[2] = at[2];
+        }
+      }
       return solid;
     },
   };
