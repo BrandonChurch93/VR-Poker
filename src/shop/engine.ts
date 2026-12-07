@@ -426,6 +426,13 @@ export class ShopEngine {
     for (const s of settled.sounds) this.sounds.push(s);
     // An order that leaves here leaves with its event whatever was raised just before (B1094, 2).
     for (const eventName of settled.events) this.recordShopEvent(eventName, true);
+    // An order that leaves here left for want of dollars (the game refused the spend, or took nothing: the dollars
+    // went to the pot on the tick they were asked for): its thing's plate says NO MONEY from the tick now stepped,
+    // as for one the serve's own step drops (B1537, 3).
+    for (const f of settled.short ?? []) {
+      this.shortAt.set(f.itemId, tick + 1);
+      this.shortOrders.push({ ...f, tick: tick + 1 });
+    }
   }
 
   /** The stacks given back tonight (B1345, 2), by the shop's own record. */
