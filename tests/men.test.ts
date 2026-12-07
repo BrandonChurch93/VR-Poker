@@ -76,6 +76,8 @@ interface Read {
   answered: Set<GameEventKind>;
   stillMost: Record<ManName, number>;
   changesOffStep: number;
+  /** Changes of his face's row (faceLineId, faceLineSince, faceLineUntil) between two puppet steps. */
+  faceRowOffStep: number;
   posesOffStep: number;
   ticksComparedEach: number;
   digest: string;
@@ -97,7 +99,11 @@ interface Read {
 }
 
 const signature = (p: ManPose): string => JSON.stringify({ ...p, step: 0, faceStep: 0 });
-const stateOf = (s: ManState): string => JSON.stringify({ ...s, inbox: 0 });
+// (His face's row is not his pose either: the lead's B2279 (2), Dec 7, 2026, "the face's take-up of a row leaves the
+// every-fourth-tick gate for all three men; the body's step keeps its gate". The three fields of it are left out
+// here and counted on their own; tests/men.linewait holds the take-up.)
+const stateOf = (s: ManState): string => JSON.stringify({ ...s, inbox: 0, faceLineId: 0, faceLineSince: 0, faceLineUntil: 0 });
+const faceRowOf = (s: ManState): string => `${s.faceLineId} ${s.faceLineSince} ${s.faceLineUntil}`;
 
 const readNight = (seed: number): Read => {
   const hash = createHash("sha256");
@@ -111,6 +117,7 @@ const readNight = (seed: number): Read => {
     answered: new Set(),
     stillMost: { Sal: 0, Vince: 0, Donnie: 0 },
     changesOffStep: 0,
+    faceRowOffStep: 0,
     posesOffStep: 0,
     ticksComparedEach: 0,
     digest: "",
@@ -124,6 +131,7 @@ const readNight = (seed: number): Read => {
     jsonSafe: true,
   };
   const lastState: Partial<Record<ManName, string>> = {};
+  const lastFaceRow: Partial<Record<ManName, string>> = {};
   const lastSig: Partial<Record<ManName, string>> = {};
   const stepSig: Partial<Record<ManName, string>> = {};
   const still: Record<ManName, number> = { Sal: 0, Vince: 0, Donnie: 0 };
@@ -161,6 +169,9 @@ const readNight = (seed: number): Read => {
         const state = stateOf(s);
         if (!onStep && lastState[man] !== undefined && state !== lastState[man]) r.changesOffStep++;
         lastState[man] = state;
+        const faceRow = faceRowOf(s);
+        if (!onStep && lastFaceRow[man] !== undefined && faceRow !== lastFaceRow[man]) r.faceRowOffStep++;
+        lastFaceRow[man] = faceRow;
         const key = `${s.action}|${s.actionSince}`;
         if (key !== lastStart[man]) {
           lastStart[man] = key;
@@ -545,6 +556,7 @@ describe("the men: stepped like a puppet, and never still", () => {
     for (const night of all()) {
       expect(night.ticks).toBeGreaterThan(10_000);
       expect(night.changesOffStep, `night ${night.seed}`).toBe(0);
+      console.log(`MEASURED night ${night.seed}, ${night.ticks} ticks, the three men: changes of state between two puppet steps, his inbox and his face's row left out, ${night.changesOffStep}; changes of his face's row between two puppet steps ${night.faceRowOffStep}`);
     }
   });
 

@@ -254,7 +254,7 @@ A man's step takes a line up for his body on his own puppet step alone. His face
 
 | Field of `world.men[man]` | What it holds |
 | --- | --- |
-| `faceLineId` | Optional, `string \| null`. The line his FACE plays. Written on every tick his step finds a play of his in `world.talk.speaking` (not cut, not ended); null from the puppet step on which his step finds none. |
+| `faceLineId` | Optional in the type (a state made by hand may leave it out and is read by `lineId`), `string \| null`; null from his first tick (`stillMan`), with `faceLineSince` and `faceLineUntil` 0, so the keys of his slice stand in one order. The line his FACE plays. Written on every tick his step finds a play of his in `world.talk.speaking` (not cut, not ended); null from the puppet step on which his step finds none. |
 | `faceLineSince` | Optional, a tick. That play's `startTick`. |
 | `faceLineUntil` | Optional, a tick. That play's `endTick`. |
 

@@ -944,6 +944,11 @@ const stillMan = (): ManState => ({
   awaits: [],
   startledAt: null,
   lastLineId: null,
+  // His face's row (B2279 (2)): here from his first tick, so the keys of his slice stand in one order whenever a
+  // row is first taken up (tests/men.test, the two texts with and without his places; tests/scene.sal.slice-keys).
+  faceLineId: null,
+  faceLineSince: 0,
+  faceLineUntil: 0,
 });
 
 /** The head and hands at rest at the seat: what a source gives when nobody moves. */
