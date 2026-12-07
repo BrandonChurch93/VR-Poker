@@ -1,0 +1,104 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/two_heads_differ.py",
+ "a": {
+  "file": "/tmp/vh/c/pair85.glb",
+  "sha256": "b4e389f56a133da746b2e695fea84afd92276fbe51cccfb99c22376252a2c1d2",
+  "bytes": 3534928
+ },
+ "b": {
+  "file": "/tmp/vh/c/pair86.glb",
+  "sha256": "af74af9c279354a2d782fa6cc5da48dd150ad0b43421a183be0ecd04747abcce",
+  "bytes": 3538452
+ },
+ "points": [
+  7439,
+  7439
+ ],
+ "hairPointsInA": 1496,
+ "attributes": {
+  "COLOR_0": {
+   "same": true
+  },
+  "NORMAL": {
+   "same": true
+  },
+  "POSITION": {
+   "same": true
+  },
+  "TANGENT": {
+   "same": true
+  },
+  "TEXCOORD_0": {
+   "same": true
+  },
+  "TEXCOORD_1": {
+   "same": true
+  },
+  "_PART": {
+   "same": true
+  },
+  "rows(indices)": {
+   "same": true
+  }
+ },
+ "shapes": {
+  "countA": 68,
+  "countB": 68,
+  "namesTheSame": true,
+  "differ": {}
+ },
+ "pictures": {
+  "his_colour": {
+   "same": false,
+   "sha256A": "ad1798a9ab960bb2",
+   "sha256B": "12915c376f33ba66",
+   "pxThatDiffer": 9401,
+   "largest": 93,
+   "pxBox_x0_y0_x1_y1": [
+    223,
+    56,
+    897,
+    529
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  "his_normal": {
+   "same": false,
+   "sha256A": "9a500406e05eadde",
+   "sha256B": "44ab1de638ef8a7c",
+   "pxThatDiffer": 6644,
+   "largest": 218,
+   "pxBox_x0_y0_x1_y1": [
+    225,
+    57,
+    895,
+    534
+   ],
+   "size": [
+    1024,
+    1024
+   ]
+  },
+  "his_roughness_one_number": {
+   "same": true,
+   "sha256A": "e363608a3ba80895",
+   "sha256B": "e363608a3ba80895"
+  },
+  "his_eyes": {
+   "same": true,
+   "sha256A": "ccfe12162cf2a1d5",
+   "sha256B": "ccfe12162cf2a1d5"
+  }
+ },
+ "materialsTheSame": true,
+ "samplersAndTexturesTheSame": true,
+ "otherMeshes": {
+  "eyeball_L": "the same",
+  "eyeball_R": "the same",
+  "toothpick": "the same"
+ },
+ "nodesTheSame": true
+}
