@@ -121,7 +121,9 @@ for tier in ("film", "rough"):
             f["printedNotCounted"] = {"lowestRowPx": f["lowestRowPx"], "hisFilesLowestRowPx": hf["lowestRowPx"], "theFollowReckonedFromTheBallsTurnRows": fw["far"],
                                       "lowestRowUnderHisFilesPlusTheFollowPx": None if fw["far"] is None else round(f["lowestRowPx"] - hf["lowestRowPx"] - fw["far"], 1), "pxOutsideHisFilesLobe": f["pxOutsideHisFilesLobe"]}
             n["printedNotCounted"] = {"lowestSuchRowPx": n["lowestSuchRowPx"], "hisFilesLowestSuchRowPx": hn["lowestSuchRowPx"], "theFollowReckonedFromTheBallsTurnRows": fw["near"],
-                                      "lowestRowUnderHisFilesPlusTheFollowPx": None if fw["near"] is None else round(n["lowestSuchRowPx"] - hn["lowestSuchRowPx"] - fw["near"], 1)}
+                                      "lowestRowUnderHisFilesPlusTheFollowPx": None if fw["near"] is None else round(n["lowestSuchRowPx"] - hn["lowestSuchRowPx"] - fw["near"], 1),
+                                      "tallestUnbrokenRunPx": n["tallestUnbrokenRunOfThemPx"], "hisFilesTallestUnbrokenRunPx": hn["tallestUnbrokenRunOfThemPx"],
+                                      "theNearWallNoTallerThanHisFiles": bool(n["tallestUnbrokenRunOfThemPx"] <= hn["tallestUnbrokenRunOfThemPx"] + fl)}
             met = {"theNearWallNoTallerThanItsOwnRestsAndTheGive": bool(n["tallestUnbrokenRunOfThemPx"] <= rest[0]["tallestUnbrokenRunOfThemPx"] + C["nearWallOverItsOwnRestPx"] + fl),
                    "theNearWallsLargestStepNoLargerThanItsOwnRestsAndTheGive": bool(n["stepMmLargest"] <= rest[0]["stepMmLargest"] + C["nearStepOverItsOwnRestMm"]),
                    "theFarLobesCornersFillWithinTheGiveOfItsOwnRests": bool(abs(f["fillOfTheBoxAtItsLowestOuterCorner"] - rest[1]["fillOfTheBoxAtItsLowestOuterCorner"]) <= C["farCornerFillWithinOfItsOwnRest"] + 1e-9)}
@@ -129,7 +131,7 @@ for tier in ("film", "rough"):
         rows["stills"]["%s.%s" % (tier, face)] = {"theNearLidsNoseEnd": n, "theFarLidsLobe": f, "met": met}
         print("%s %s: near wall %d px tall (%d rows), step median %.2f mm, largest %.2f mm, lowest row %s | far lobe: lowest row %d (%+d under his file's), %d px, %d outside his file's, corner fill %.3f; far ball white %d px, disc %d px%s%s" % (
             tier, face, n["tallestUnbrokenRunOfThemPx"], n["rowsWithSkinOverTheSkinBesideIt"], n["stepMmMedian"], n["stepMmLargest"], n["lowestSuchRowPx"], f["lowestRowPx"], f["lowestRowPx"] - hf["lowestRowPx"], f["px"], f["pxOutsideHisFilesLobe"], f["fillOfTheBoxAtItsLowestOuterCorner"], f["whitePx"], f["discPx"],
-            "" if face == "rest" else " | the follow reckoned: far %s rows, near %s rows" % (fw["far"], fw["near"]), ("  NOT MET: " + ", ".join(bad)) if bad else ""))
+            "" if face == "rest" else " | the follow reckoned: far %s rows, near %s rows; lowest rows under his file's plus the follow: far %s, near %s px; near wall against his file's %d px: %s" % (fw["far"], fw["near"], f["printedNotCounted"]["lowestRowUnderHisFilesPlusTheFollowPx"], n["printedNotCounted"]["lowestRowUnderHisFilesPlusTheFollowPx"], hn["tallestUnbrokenRunOfThemPx"], "no taller" if n["printedNotCounted"]["theNearWallNoTallerThanHisFiles"] else "TALLER"), ("  NOT MET: " + ", ".join(bad)) if bad else ""))
 rows["notMetByNameAtRest"] = by_name; print("\n".join(by_name))
 rows["readingsNotMetAtTheLookDown"] = int(over)
 with open(out, "w") as fo:
