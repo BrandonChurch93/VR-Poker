@@ -90,6 +90,8 @@ export interface TalkNote {
   tick: number;
   moment: string;
   note: string;
+  /** The line the note is about, where it is about one line of the moment: a line passed over unsaid (B1954, 2). */
+  lineId?: string;
 }
 
 interface Planned {
@@ -116,6 +118,8 @@ interface Play {
   paused: boolean;
   pausedHand: number;
   resumes: number;
+  /** The place in `items` of the entry last noted as waiting for a need of the story (B1966, 3): one note an entry. */
+  needsWaitAt?: number;
   reason: string;
   /** Not dropped as stale before this hand is over (for "the same hand or the next"). */
   keepUntilHand: number;
@@ -640,6 +644,12 @@ export const createTalk = (options: TalkOptions): Talk => {
       setOffTick: play.raised,
       lands: item.entry.lands,
       act: [item.entry.act, item.entry.detail].filter((s, i, both) => s && both.indexOf(s) === i).join(": "),
+      // B2047 (5): what has the floor of a story's entry is marked when a condition of the story is not true on
+      // the tick it begins, for the checker. What starts under another entry's line is inside that entry and is
+      // not asked (B1966, point 4). Nothing is written when all are true.
+      ...(play.kind === "story" && what !== "stop" && item.entry.lands !== "under the line" && !needsTrue(play.moment.needs)
+        ? { needsUntrue: play.moment.needs.filter((name) => !needsTrue([name])) }
+        : {}),
     });
 
   const afterSaid = (play: Play, item: Planned) => {
@@ -910,10 +920,37 @@ export const createTalk = (options: TalkOptions): Talk => {
       // B1454 (5): a line that no longer makes sense on the tick it would begin is passed over unsaid and the moment
       // goes on from its next line; a line being said is not cut. With no line left and none said it is dropped whole.
       if (head.lineIf && !head.lineIf(item.lineId, { keysIn })) {
+        // B1954 (2): the line passed over leaves a note, so a reader of the night can tell why it is missing:
+        // its id, this tick (the one it would have begun on) and the reason.
+        notes.push({ tick: now, moment: head.moment.id, lineId: item.lineId, note: `${item.lineId} passed over unsaid: it no longer makes sense on the tick it would begin${keysIn ? " (the player's keys are already past the line)" : ""}` });
         reserved.delete(item.lineId);
         head.idx++;
         if (head.idx >= head.items.length && !head.started) drop(head, "not said: no line of it still makes sense on the tick it would begin");
         continue;
+      }
+      // B1966 (3), the lead's ruling: a story's needs are asked when it is set off (raise, above) and again each time
+      // an entry of it is about to begin, the one place rule 9 lets a story pause; inside an entry they are not
+      // asked. While a need is untrue the story waits between its entries: it pauses as it does for the player's
+      // first bet or the showdown (below), and goes on, is held over the hand's end or is dropped by those same rules.
+      // B1990 (3), the lead's ruling: a story set off whose need has turned untrue before its first entry is not
+      // played (kit/02-SUBJECT.md, line 58; kit/11-TALK.md, section 3). It does not wait and is not told. Nothing of
+      // it was said, so it goes back among the stories that may be chosen tonight (its count of the night is put
+      // back; it was never started, so the draw may take it again), and it leaves one note.
+      if (head.kind === "story" && !needsTrue(head.moment.needs)) {
+        if (!head.started) {
+          const untrue = head.moment.needs.filter((name) => !needsTrue([name]));
+          counts.set(head.moment.id, Math.max(0, (counts.get(head.moment.id) ?? 1) - 1));
+          drop(head, `not played: a condition of the story is not true on the tick its first entry would begin (${untrue.join(", ")}); nothing of it was said, and it goes back among the stories that may be chosen tonight`);
+          continue;
+        }
+        pause(head);
+        // One note for each entry that waits: its id, the first tick it was due with a need untrue, and the need.
+        if (head.needsWaitAt !== head.idx) {
+          head.needsWaitAt = head.idx;
+          const untrue = head.moment.needs.filter((name) => !needsTrue([name]));
+          notes.push({ tick: now, moment: head.moment.id, lineId: item.lineId, note: `${item.lineId} waits: the story does not go on with it while a condition of the story is not true (${untrue.join(", ")})` });
+        }
+        return;
       }
       const main = mainVoice();
       if (item.actOnly) {

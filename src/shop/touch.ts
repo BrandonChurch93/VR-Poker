@@ -123,6 +123,19 @@ export interface FingerOnCard {
 }
 
 /**
+ * The four points the index's chain is written into (the lead's B2045, 4): the hands' `fingerChain` fills the
+ * points handed to it and makes none. The chain is read at once, its tip turned into the room as a new point, and
+ * nothing of these four is kept or given out. Before, a new chain was made on every tick for each hand: 4.98 MB
+ * over 7,200 ticks, MEASURED by the hands' builder. Held in tests/shop.touchtip-alloc.test.ts.
+ */
+const INDEX_CHAIN: Vec3[] = [
+  [0, 0, 0],
+  [0, 0, 0],
+  [0, 0, 0],
+  [0, 0, 0],
+];
+
+/**
  * The middle of the index fingertip, room space: the one point of the hand a touch is read from. It is
  * `handPoints(side, wrist, pinch, curl).tips[1]` of src/hands/skeleton.ts by the same steps in the same order (the
  * shown curls, the index's chain, the chain's tip turned into the room), so the same number to the last bit; the
@@ -130,7 +143,7 @@ export interface FingerOnCard {
  * read stood at 2.72 s of the shop's 3.53 s in a night's take, MEASURED by the sound's owner). Held against
  * handPoints in tests/shop.touchtip.test.ts.
  */
-export const indexTipOf = (side: HandSide, wrist: Pose, pinch: number, curl: FiveFingers): Vec3 => toRoom(wrist, fingerChain(side, 1, shownCurls(pinch, curl)[1])[3]);
+export const indexTipOf = (side: HandSide, wrist: Pose, pinch: number, curl: FiveFingers): Vec3 => toRoom(wrist, fingerChain(side, 1, shownCurls(pinch, curl)[1], INDEX_CHAIN)[3]);
 
 /** Where the index fingertip of one hand is against the card. */
 export const fingerOnCard = (world: Readonly<World>, side: HandSide, pose: CardPose, state: Readonly<HouseCardState>, c: ShowcaseConfig = defaultConfig): FingerOnCard => {

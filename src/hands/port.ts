@@ -17,6 +17,8 @@ export interface ThingShape {
   halfHeight: number;
   /** A flat thing longer than wide: half its length along its own z (a port that does not say: the radius). */
   halfLength?: number;
+  /** A flat thing's own rectangle as the table's kind says it: half across (its own x) and half deep (its own z), metres. A port that does not say: the radius and the half length. */
+  flatHalf?: [number, number];
   /** Flat on the table (a card, the row of five, the ranking card): picked up in two stages. */
   flat: boolean;
   /** The fan: how many cards are in it (a port that does not say: five). */
@@ -131,4 +133,19 @@ export interface TablePort {
    * Null when no hand holds his fan.
    */
   rowOfFan?(world: Readonly<World>): { own: [number, number]; mid: Vec3; past: (x: number, z: number) => boolean } | null;
+  /**
+   * THE NEAREST FREE PLACE FOR A THING LAID DOWN (the lead's B1545, 3; the table's call freePlaceNear): where the
+   * thing `id`, laid with its middle over `at` (x, z), may lie clear of what stands: `at` itself where it is free.
+   * Null where the table has no such place. A table that has no such call leaves this out, and the hand lays the
+   * thing where the pointer stands, as before.
+   */
+  freePlace?(world: Readonly<World>, id: string, at: [number, number]): [number, number] | null;
+  /**
+   * THE TABLE'S LET-GO TAKES A NAMED PLACE (the lead's B1908, 2; the table's LET_GO_TAKES_PLACE): true where the
+   * table reads world.hands.more[side].sentTo (state.ts) on the tick a hand lets a thing go and brings the thing to
+   * that place on a way of its own. The last stroke is then made at one set speed and asks the table's play
+   * (restOf, letGoAhead) nothing. Absent on a table that does not: the stroke reads its speed from the table's play,
+   * as before.
+   */
+  letGoTakesPlace?: boolean;
 }

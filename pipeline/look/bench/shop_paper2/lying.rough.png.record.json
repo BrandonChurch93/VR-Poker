@@ -1,0 +1,103 @@
+{
+  "made": "Dec 6, 2026, 6:27 PM MT",
+  "agent": "lead",
+  "commit": "7ad5b56a5190ec66cddbd0893394bdbb8216523e",
+  "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+  "lookSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "what": "the same thing where it lands, from the player's eyes looking down at the felt",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.8999999999999999
+    ],
+    "aim": [
+      0,
+      0.74,
+      0.12
+    ],
+    "fov": 70
+  },
+  "item": "lighter",
+  "price": 10,
+  "frame": 162,
+  "servedAtTick": 234,
+  "take": {
+    "ticks": 1200,
+    "sha256": "3f27a7a7d6645545230679eb0b67964497ef4c8405d2c56ddabd72f31f91f0af",
+    "script": [
+      {
+        "tick": 0,
+        "right": {
+          "wrist": {
+            "p": [
+              0.47,
+              0.8,
+              0.6
+            ],
+            "q": [
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "tick": 4,
+        "presses": [
+          "shop.buy:lighter"
+        ]
+      }
+    ]
+  },
+  "lands": {
+    "id": "bought.1",
+    "kind": "lighter",
+    "centre": [
+      0.23,
+      0.7746999999999999,
+      0.12
+    ],
+    "q": [
+      0,
+      0.2588190451025208,
+      0,
+      0.9659258262890684
+    ],
+    "where": "table",
+    "size": null,
+    "radius": 0.05,
+    "shopsModel": null
+  },
+  "loadSeconds": 10.01,
+  "drawSeconds": 7.02,
+  "cutFrom": {
+    "still": "thing.lighter.felt.rough.png",
+    "stillSha256": "f739862cd6fb60ff4ddcbac6876d5f79657591f400d073c5ab2b76e5cf791295",
+    "box": [
+      560,
+      340,
+      720,
+      430
+    ],
+    "lossless": true
+  }
+}

@@ -19,14 +19,31 @@ const SEEDS = [2, 3, 1987] as const;
 /** Milliseconds a test of whole nights may take. */
 const LONG = 600_000;
 /** The standing readings: the chained sha256 of world.game and world.talk of a night with no siren (tests/men.cuts.test.ts prints them). */
+// SEED 3 WRITTEN ANEW (Dec 6, 2026, 6:49 PM MT; the lead's B1966, points 3 and 5): chain 27a62477907df844, last
+// tick 96,388 became e29b0a4233f47c91, 96,413. The cause is the talk's c051e3fde: a story's needs are asked again
+// each time an entry is about to begin, and the story waits between entries while one is untrue. On seed 3 Donnie's
+// story D2.m02 no longer goes on with D2.34 at tick 73,441 while Donnie is bluffing (need donnie_not_bluffing); it
+// goes on at 74,635, and the night runs 25 ticks longer. No line is added or lost. Seeds 2 and 1987 do not move.
+// MEASURED on the merge of agent/talk with the join's tip ac1509673.
 const STANDING: Record<number, { chain: string; lastTick: number }> = {
   2: { chain: "e2a102439332e890", lastTick: 67059 },
   1987: { chain: "17f7f3c7b2c59215", lastTick: 113921 },
-  3: { chain: "27a62477907df844", lastTick: 96388 },
+  3: { chain: "e29b0a4233f47c91", lastTick: 96413 },
 };
+// THE LAST TICKS OF THE THREE SIREN NIGHTS, PINNED (Dec 6, 2026, 7:24 PM MT; the lead's B2002, point 4). The nights
+// of two sirens a night (minutes 7 and 14) for seeds 2, 3 and 1987. They are read here so that a move is seen and
+// said. THEY MOVE WITH ANY ENGINE MEND: any change in src/talk/ or in the game that moves a line, a wait or a draw
+// of the seeded generator moves them, and then they are written anew here with the cause, by the lead's word.
+// MEASURED on agent/talk 26f44378d.
+const SIREN_LAST_TICK: Record<number, number> = { 2: 66283, 3: 96601, 1987: 113784 };
+// THE SAME FOR THE HARD SCHEDULE (Dec 6, 2026, 7:35 PM MT; the lead's B2019, point 2): the nights of a siren due
+// every 24 s from second 30, seeds 2, 3 and 1987. THEY MOVE WITH ANY ENGINE MEND, as the three above do, and are
+// written anew here with the cause, by the lead's word. MEASURED on agent/talk 26f44378d and again on 7f67aa384.
+const HARD_LAST_TICK: Record<number, number> = { 2: 65434, 3: 95469, 1987: 114550 };
+const TWO_A_NIGHT = "two a night (minutes 7 and 14)";
 const HARD = "one every 24 s from second 30";
 const SCHEDULES: Record<string, number[]> = {
-  "two a night (minutes 7 and 14)": [7, 14].map((m) => m * 60 * hz),
+  [TWO_A_NIGHT]: [7, 14].map((m) => m * 60 * hz),
   [HARD]: Array.from({ length: 90 }, (_, i) => (30 + 24 * i) * hz),
 };
 const span = sirenSpanOfTheList();
@@ -65,6 +82,8 @@ describe("the siren and the table: kit/addenda/014", () => {
       test("the nights are read", { timeout: LONG }, () => {
         for (const seed of SEEDS) for (const line of wordsOfSirens(nightOf(schedule, seed))) console.log(`MEASURED ${line}`);
         for (const seed of SEEDS) expect(nightOf(schedule, seed).sirens.length, `seed ${seed} has a siren`).toBeGreaterThan(0);
+        if (schedule === TWO_A_NIGHT) for (const seed of SEEDS) expect(nightOf(schedule, seed).lastTick, `seed ${seed}, the last tick of the night of two sirens (it moves with any engine mend)`).toBe(SIREN_LAST_TICK[seed]);
+        if (schedule === HARD) for (const seed of SEEDS) expect(nightOf(schedule, seed).lastTick, `seed ${seed}, the last tick of the night of the hard schedule (it moves with any engine mend)`).toBe(HARD_LAST_TICK[seed]);
       });
 
       test("1. no line of level 3 or 4 but D1.m15's starts inside a quiet", () => {

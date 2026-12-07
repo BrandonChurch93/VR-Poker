@@ -1,10 +1,18 @@
+// B1953 (the lead, Dec 6, 2026): the lifted buy card gives a share of its own picture as light (CARD_OWN_LIGHT in
+// src/shop/draw3d.ts), on the material, where this file reads it. The row named below is reworded to what it is
+// for: no light of the card's own with the lamp out, and none where the card lies on the felt. It read the letter
+// of the material before (emissive colour 0, no emissiveMap). Seen failing first on a tree that gave the light at
+// lamp 0 and lying. Row: "enforces ?lamp=0 emissive discipline across all 18 props, all House Card poses, and active pyrotechnic/boombox shop states".
+// B1978 (3) (the lead, Dec 6, 2026): the card's plate has round corners of 6 mm. The row "verifies film/rough tier
+// budget ..." read the box's count (12 triangles, 24 corners); it reads the round plate's count, 108 and 324, made
+// from the outline's own number of points, the same on both tiers.
 import * as THREE from "three";
 import { describe, expect, it, vi } from "vitest";
 import { config } from "../src/core/config";
 import { emptyWorld, type Ctx, type FrameInfo, type Stage, type World } from "../src/core/world";
 import { TABLE } from "../src/scenes/table/layout";
 import { SHOP_ITEMS, type ShopItemId } from "../src/shop/catalog";
-import { buildShopScene as buildShopSceneAlone } from "../src/shop/draw3d";
+import { buildShopScene as buildShopSceneAlone, HOUSE_CARD_CORNER_STEPS, houseCardOutline } from "../src/shop/draw3d";
 import { createShopEngine } from "../src/shop/engine";
 import type { HouseCardState } from "../src/shop/menu";
 import { buildShopPropMesh, disposeObject3D } from "../src/shop/props3d";
@@ -277,7 +285,13 @@ const assertLampZeroEmissiveDiscipline = (mat: THREE.Material, label: string): v
     zeroEmissive,
     `${label} has unintended emissive at ?lamp=0 (hex=0x${std.emissive.getHexString()}, intensity=${std.emissiveIntensity})`,
   ).toBe(true);
-  expect(std.emissiveMap, `${label} must not carry an emissiveMap at ?lamp=0`).toBeNull();
+  if (label.includes(":shop.house-card.lit:")) {
+    // B1953: the house card's own light is its own picture's, and is nothing at ?lamp=0 in every pose.
+    expect(std.emissiveIntensity, `${label} gives light of its own at ?lamp=0 (intensity=${std.emissiveIntensity})`).toBe(0);
+    expect(std.emissiveMap, `${label}: the map of its own light must be its own picture`).toBe(std.map);
+  } else {
+    expect(std.emissiveMap, `${label} must not carry an emissiveMap at ?lamp=0`).toBeNull();
+  }
   expect(std.lightMap, `${label} must not carry a baked lightMap that stays lit at ?lamp=0`).toBeNull();
   expect(std.toneMapped, `${label} must be toneMapped at ?lamp=0`).toBe(true);
 };
@@ -557,8 +571,15 @@ describe("Shop Pass 25: PBR material bounds, texture colorSpace, ?lamp=0 emissiv
         expect(drawer.cardMesh.frustumCulled, `${tier}:house_card frustumCulled`).toBe(true);
         const cardBudget = measureObjectBudget(drawer.cardMesh);
         expect(cardBudget.meshCount).toBe(1);
-        expect(cardBudget.triangles).toBe(12);
-        expect(cardBudget.vertices).toBe(24);
+        // The plate has round corners of HOUSE_CARD_CORNER_M (the lead's B1978, 3): it was a box of 12 triangles
+        // and 24 corners. Its count now follows from the one outline it is made from: n points round it, a face
+        // of n - 2 triangles on each side and 2 triangles a step round its edge, no corner shared.
+        const outlinePoints = 4 * (HOUSE_CARD_CORNER_STEPS + 1);
+        expect(houseCardOutline()).toHaveLength(outlinePoints);
+        expect(outlinePoints).toBe(28);
+        expect(cardBudget.triangles).toBe(2 * (outlinePoints - 2) + 2 * outlinePoints);
+        expect(cardBudget.triangles).toBe(108);
+        expect(cardBudget.vertices).toBe(3 * cardBudget.triangles);
         expect(cardBudget.drawCalls).toBe(1);
 
         const cardFaceMat = drawer.cardMesh.material as THREE.MeshStandardMaterial;

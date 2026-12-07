@@ -1,0 +1,549 @@
+{
+  "made": "Dec 6, 2026, 6:52 AM MT",
+  "agent": "hands_unit_twentyfive",
+  "commit": "9122b1ab85090f525ee3047734f42ef2891846c7",
+  "configSha256": "a1cae07c143da5978627f3e432f77611961781637d32a01e8b95d0e78ee94418",
+  "lookSha256": "4620080c7905fcd614aea6bcc9a0447cd4cb5890600685c2f30eda9143dc9de9",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "live play, ?handsBound=1: a thing of his own taken, held over a place of the far felt, the button let up; one still from the eyes at the first tick from which the thing lies still to the end of the reading",
+  "tier": "film",
+  "preset": "hand.before-draw",
+  "format": "1280x720",
+  "jpegQuality": 90,
+  "ticksAfterTheButtonUp": 27,
+  "sameWristAsTheReading": true,
+  "reading": {
+    "seed": 1987,
+    "thing": "stack.You.0",
+    "layAt": [
+      -0.3225622037071735,
+      0.743,
+      0.30038693319447335
+    ],
+    "hand": "left",
+    "place": [
+      0,
+      0.74,
+      -0.44
+    ],
+    "pointer": [
+      0,
+      -0.2222273603240356
+    ],
+    "settledAfter": [
+      61,
+      61,
+      81,
+      70
+    ],
+    "buttonUpAtTick": 4648,
+    "fastest": {
+      "after": 5,
+      "stepMm": 52.39671238923295,
+      "wrist": [
+        -0.1094756,
+        0.7997522,
+        0.1760027
+      ]
+    },
+    "firstTickNotHolding": 5,
+    "atRest": {
+      "after": 27,
+      "thing": [
+        0.0000013250618779727724,
+        0.743,
+        -0.44000585138157117
+      ],
+      "kind": "stack"
+    },
+    "stillLyingStillAtTheEndOf": 300,
+    "fromThePlaceAcrossTheFeltMm": 0.005999537921525523,
+    "wristStepsMm": [
+      52.397,
+      52.397,
+      52.397,
+      52.397,
+      52.397,
+      24.262,
+      3.472,
+      3.228,
+      3.001,
+      2.788,
+      2.59,
+      2.406,
+      2.234,
+      2.074,
+      1.925,
+      1.786,
+      1.657,
+      1.538,
+      1.426,
+      1.323,
+      36.667,
+      36.667,
+      35.878,
+      27.985,
+      21.828,
+      17.026,
+      13.28
+    ],
+    "rows": [
+      {
+        "after": 0,
+        "holds": "stack.You.0",
+        "where": "hand",
+        "stepMm": 0,
+        "wrist": [
+          -0.142,
+          0.7998,
+          0.436
+        ],
+        "thing": [
+          -0.0966,
+          0.773,
+          0.3328
+        ]
+      },
+      {
+        "after": 1,
+        "holds": "stack.You.0",
+        "where": "hand",
+        "stepMm": 52.397,
+        "wrist": [
+          -0.1355,
+          0.7998,
+          0.384
+        ],
+        "thing": [
+          -0.0901,
+          0.773,
+          0.2808
+        ]
+      },
+      {
+        "after": 2,
+        "holds": "stack.You.0",
+        "where": "hand",
+        "stepMm": 52.397,
+        "wrist": [
+          -0.129,
+          0.7998,
+          0.332
+        ],
+        "thing": [
+          -0.0836,
+          0.773,
+          0.2288
+        ]
+      },
+      {
+        "after": 3,
+        "holds": "stack.You.0",
+        "where": "hand",
+        "stepMm": 52.397,
+        "wrist": [
+          -0.1225,
+          0.7998,
+          0.28
+        ],
+        "thing": [
+          -0.0771,
+          0.773,
+          0.1768
+        ]
+      },
+      {
+        "after": 4,
+        "holds": "stack.You.0",
+        "where": "hand",
+        "stepMm": 52.397,
+        "wrist": [
+          -0.116,
+          0.7998,
+          0.228
+        ],
+        "thing": [
+          -0.0706,
+          0.773,
+          0.1248
+        ]
+      },
+      {
+        "after": 5,
+        "holds": null,
+        "where": "air",
+        "stepMm": 52.397,
+        "wrist": [
+          -0.1095,
+          0.7998,
+          0.176
+        ],
+        "thing": [
+          -0.0642,
+          0.771,
+          0.0733
+        ]
+      },
+      {
+        "after": 6,
+        "holds": null,
+        "where": "air",
+        "stepMm": 24.262,
+        "wrist": [
+          -0.1065,
+          0.8031,
+          0.1522
+        ],
+        "thing": [
+          -0.0578,
+          0.7664,
+          0.0225
+        ]
+      },
+      {
+        "after": 7,
+        "holds": null,
+        "where": "air",
+        "stepMm": 3.472,
+        "wrist": [
+          -0.1063,
+          0.8065,
+          0.1511
+        ],
+        "thing": [
+          -0.0516,
+          0.7592,
+          -0.0276
+        ]
+      },
+      {
+        "after": 8,
+        "holds": null,
+        "where": "air",
+        "stepMm": 3.228,
+        "wrist": [
+          -0.1062,
+          0.8095,
+          0.1502
+        ],
+        "thing": [
+          -0.0454,
+          0.7495,
+          -0.077
+        ]
+      },
+      {
+        "after": 9,
+        "holds": null,
+        "where": "table",
+        "stepMm": 3.001,
+        "wrist": [
+          -0.106,
+          0.8124,
+          0.1493
+        ],
+        "thing": [
+          -0.0396,
+          0.743,
+          -0.1234
+        ]
+      },
+      {
+        "after": 10,
+        "holds": null,
+        "where": "table",
+        "stepMm": 2.788,
+        "wrist": [
+          -0.1059,
+          0.8151,
+          0.1486
+        ],
+        "thing": [
+          -0.035,
+          0.743,
+          -0.1605
+        ]
+      },
+      {
+        "after": 11,
+        "holds": null,
+        "where": "table",
+        "stepMm": 2.59,
+        "wrist": [
+          -0.1058,
+          0.8176,
+          0.1478
+        ],
+        "thing": [
+          -0.0306,
+          0.743,
+          -0.1951
+        ]
+      },
+      {
+        "after": 12,
+        "holds": null,
+        "where": "table",
+        "stepMm": 2.406,
+        "wrist": [
+          -0.1057,
+          0.8199,
+          0.1472
+        ],
+        "thing": [
+          -0.0266,
+          0.743,
+          -0.2273
+        ]
+      },
+      {
+        "after": 20,
+        "holds": null,
+        "where": "table",
+        "stepMm": 1.323,
+        "wrist": [
+          -0.1052,
+          0.8333,
+          0.1434
+        ],
+        "thing": [
+          -0.0053,
+          0.7526,
+          -0.3974
+        ]
+      },
+      {
+        "after": 40,
+        "holds": null,
+        "where": "table",
+        "stepMm": 0.525,
+        "wrist": [
+          -0.1342,
+          0.8494,
+          0.3756
+        ],
+        "thing": [
+          0,
+          0.743,
+          -0.44
+        ]
+      },
+      {
+        "after": 60,
+        "holds": null,
+        "where": "table",
+        "stepMm": 0.004,
+        "wrist": [
+          -0.1345,
+          0.8496,
+          0.3775
+        ],
+        "thing": [
+          0,
+          0.743,
+          -0.44
+        ]
+      },
+      {
+        "after": 80,
+        "holds": null,
+        "where": "table",
+        "stepMm": 0,
+        "wrist": [
+          -0.1345,
+          0.8496,
+          0.3775
+        ],
+        "thing": [
+          0,
+          0.743,
+          -0.44
+        ]
+      },
+      {
+        "after": 100,
+        "holds": null,
+        "where": "table",
+        "stepMm": 0,
+        "wrist": [
+          -0.1345,
+          0.8496,
+          0.3775
+        ],
+        "thing": [
+          0,
+          0.743,
+          -0.44
+        ]
+      },
+      {
+        "after": 120,
+        "holds": null,
+        "where": "table",
+        "stepMm": 0,
+        "wrist": [
+          -0.1345,
+          0.8496,
+          0.3775
+        ],
+        "thing": [
+          0,
+          0.743,
+          -0.44
+        ]
+      },
+      {
+        "after": 140,
+        "holds": null,
+        "where": "table",
+        "stepMm": 0,
+        "wrist": [
+          -0.1345,
+          0.8496,
+          0.3775
+        ],
+        "thing": [
+          0,
+          0.743,
+          -0.44
+        ]
+      },
+      {
+        "after": 160,
+        "holds": null,
+        "where": "table",
+        "stepMm": 0,
+        "wrist": [
+          -0.1345,
+          0.8496,
+          0.3775
+        ],
+        "thing": [
+          0,
+          0.743,
+          -0.44
+        ]
+      },
+      {
+        "after": 180,
+        "holds": null,
+        "where": "table",
+        "stepMm": 0,
+        "wrist": [
+          -0.1345,
+          0.8496,
+          0.3775
+        ],
+        "thing": [
+          0,
+          0.743,
+          -0.44
+        ]
+      },
+      {
+        "after": 200,
+        "holds": null,
+        "where": "table",
+        "stepMm": 0,
+        "wrist": [
+          -0.1345,
+          0.8496,
+          0.3775
+        ],
+        "thing": [
+          0,
+          0.743,
+          -0.44
+        ]
+      },
+      {
+        "after": 220,
+        "holds": null,
+        "where": "table",
+        "stepMm": 0,
+        "wrist": [
+          -0.1345,
+          0.8496,
+          0.3775
+        ],
+        "thing": [
+          0,
+          0.743,
+          -0.44
+        ]
+      },
+      {
+        "after": 240,
+        "holds": null,
+        "where": "table",
+        "stepMm": 0,
+        "wrist": [
+          -0.1345,
+          0.8496,
+          0.3775
+        ],
+        "thing": [
+          0,
+          0.743,
+          -0.44
+        ]
+      },
+      {
+        "after": 260,
+        "holds": null,
+        "where": "table",
+        "stepMm": 0,
+        "wrist": [
+          -0.1345,
+          0.8496,
+          0.3775
+        ],
+        "thing": [
+          0,
+          0.743,
+          -0.44
+        ]
+      },
+      {
+        "after": 280,
+        "holds": null,
+        "where": "table",
+        "stepMm": 0,
+        "wrist": [
+          -0.1345,
+          0.8496,
+          0.3775
+        ],
+        "thing": [
+          0,
+          0.743,
+          -0.44
+        ]
+      },
+      {
+        "after": 300,
+        "holds": null,
+        "where": "table",
+        "stepMm": 0,
+        "wrist": [
+          -0.1345,
+          0.8496,
+          0.3775
+        ],
+        "thing": [
+          0,
+          0.743,
+          -0.44
+        ]
+      }
+    ]
+  }
+}

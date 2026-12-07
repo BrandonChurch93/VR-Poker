@@ -21,6 +21,8 @@ import { lensForEyes } from "./focus";
 import type { Card } from "../game/events";
 import { buildGameScene, type GameScene } from "./gamescene";
 import { assetsOf, builtUnits, manInfoOf, standInUnitsOf, type ManInfo } from "./meninfo";
+import { mouthsIn, type Mouth } from "./mouths";
+import { plateBoxesIn, platesIn, type PlateBox } from "./plates";
 import { tierScenes } from "./tierscenes";
 import { builtState } from "../scenes/sal/built";
 import { menDrawn } from "../scenes/sal/puppet/limit";
@@ -29,6 +31,21 @@ import { eyesFovDegrees, gameViews, type ViewNumbers } from "./views";
 import { allPresetNames, defaultGamePreset, defaultPreset, gamePresets, isGamePreset, presets } from "./presets";
 import { parseTake, sha256Hex, takeText, type HandMove, type Take, type TakeInputs, type Vec3 } from "./take";
 import { isWorldTake, makeWorldTake, parseWorldTake, startNight, worldAt, worldTakeText, wristsBeforeAt, type StartedNight, type TakeOptions, type WorldTake } from "./worldtake";
+import { captionsForView } from "../ui/system";
+import type { SeatView } from "../ui/placer";
+
+const cameraSeatView = (camera: THREE.PerspectiveCamera): SeatView => {
+  camera.updateMatrixWorld(true);
+  const q = camera.quaternion;
+  const fovYDegrees = camera.fov;
+  const fovXDegrees = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(fovYDegrees) / 2) * camera.aspect));
+  return {
+    eye: [camera.position.x, camera.position.y, camera.position.z],
+    q: [q.x, q.y, q.z, q.w],
+    fovYDegrees,
+    fovXDegrees,
+  };
+};
 
 export type { Mode };
 /** The modes of kit/05. `probe` and `face` are stubs in Phase 2: they say so and show the game. */
@@ -167,6 +184,12 @@ export const createStage = (o: StageOptions) => {
   let worldTake: WorldTake | null = null;
   let remembered = false;
   let gameScene: GameScene | null = null;
+  /** `info().plates`: set by every capture frame's draw; null before the first. */
+  let platesDrawn: number | null = null;
+  /** `info().plateBoxes`: where each plate lay in the last capture frame, px, and the share of it inside the frame; null before the first. */
+  let plateBoxesDrawn: PlateBox[] | null = null;
+  /** `info().mouths`: each seen head's jawOpen as the mesh of the last capture frame held it; null before the first. */
+  let mouthsDrawn: Mouth[] | null = null;
   /** What info() says of the men of the scene in use (B208, 4c). */
   let gameMen: Record<string, ManInfo> | null = null;
   /** Live play waits for "Sit down" (kit/02): the first view is drawn, and no tick is stepped until sit(). Autopilot plays by itself. */
@@ -290,10 +313,18 @@ export const createStage = (o: StageOptions) => {
     const world = game.world;
     const named: ViewNumbers | null = free ? { from: free.place, aim: free.aim, up: [0, 1, 0], fovDegrees: free.fieldOfView } : viewName && g.views[viewName] ? g.views[viewName] : null;
     g.aim(named, world, width / height);
+    // B2099 (2): When drawing from a camera other than the player's eyes, place captions against the drawn camera
+    // without mutating `world.ui.captions`; live play and the eyes view (`named === null`) stay untouched to the bit.
+    const drawWorld: World =
+      named && captions && world.ui.captionsOn && world.ui.captions.length > 0
+        ? { ...world, ui: { ...world.ui, captions: captionsForView(world, cameraSeatView(g.camera), config) } }
+        : world;
     const samples = tier === "rough" ? 1 : config.tiers[tier].samples;
     const msaaSamples = tier === "rough" ? config.tiers.rough.samples : 0;
     const info = { tick: world.tick, shutter: 0, next: game.next, frame: game.frame, seed: world.seed, tier, diagnostic, captions };
-    g.draw(world, { ...info, wristsBefore: game.wristsBefore });
+    g.draw(drawWorld, { ...info, wristsBefore: game.wristsBefore });
+    // The plates of the page's words this frame is drawn with, read from the scene (info().plates; B1730 (1)).
+    platesDrawn = platesIn(g.scene);
     let unpaint = g.paint(diagnostic);
     const turn = Math.max(0, Math.floor(world.tick / ticksPerFrame(clock)));
     sampler.setSize(width, height);
@@ -310,12 +341,16 @@ export const createStage = (o: StageOptions) => {
         samples > 1
           ? ({ shutter }) => {
               unpaint();
-              g.draw(world, { ...info, shutter, wristsBefore: game.wristsBefore });
+              g.draw(drawWorld, { ...info, shutter, wristsBefore: game.wristsBefore });
               unpaint = g.paint(diagnostic);
             }
           : undefined,
     });
     unpaint();
+    // Where each plate lies in this frame and how much of it is inside the frame (info().plateBoxes; B1856 (2)); read after the draw, when the world matrices are current.
+    plateBoxesDrawn = plateBoxesIn(g.scene, g.camera, width, height);
+    // Each seen head's jaw as the mesh this frame was drawn with holds it (info().mouths; B1856 (4)).
+    mouthsDrawn = mouthsIn(g.scene);
     count(samples);
   };
 
@@ -514,6 +549,12 @@ export const createStage = (o: StageOptions) => {
       puppetStepHz: clock.puppetStepHz,
       faceStepHz: clock.faceStepHz,
       captions,
+      /** How many plates of the page's words the last capture frame was drawn with (src/capture/plates.ts); null before any. */
+      plates: platesDrawn,
+      /** Each such plate's box in the frame, px from the top left, and the share of its area inside the frame (src/capture/plates.ts); null before any. */
+      plateBoxes: plateBoxesDrawn,
+      /** Each seen head's `jawOpen` (0 to 1) as the mesh of the last capture frame held it (src/capture/mouths.ts); null before any. */
+      mouths: mouthsDrawn,
       diagnostic,
       diagnostics,
       versions: { three: THREE.REVISION, sdk: facts.sdk },

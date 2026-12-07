@@ -29,7 +29,7 @@ describe("B1418 (3) caption plate first-drawn hold and ten-night bars", () => {
     await readTheList();
   });
 
-  it("when the top slot frees on the next tick, the second speaker waits that tick and appears there", () => {
+  it("second speaker's plate appears at its own speaker anchor and holds that exact place when the first finishes (B1710 (2), (4))", () => {
     const world = freshWorld();
     const donnieLine = LINES.find((l) => l.kind === "line" && l.speaker === "Donnie" && l.spoken.length >= 20)!;
     const vinceLine = LINES.find((l) => l.kind === "line" && l.speaker === "Vince" && l.spoken.length >= 12)!;
@@ -38,27 +38,28 @@ describe("B1418 (3) caption plate first-drawn hold and ten-night bars", () => {
     ];
     uiSystem.step(world, stillInputs(59, config), 59, ctx);
     expect(world.ui.captions.length).toBe(1);
-    const topPlace = world.ui.captions[0].place!;
-    expect(topPlace).not.toBeNull();
+    const donniePlace = world.ui.captions[0].place!;
+    expect(donniePlace).not.toBeNull();
 
-    // Tick 60: Donnie's line ends on tick 61 (1 tick remaining); Vince's part is active at tick 60.
-    // Vince's plate must wait 1 tick rather than flashing in a fallback slot over Sal's chest.
+    // Tick 60: Donnie's line has 1 tick left; Vince's line begins at Vince's own speaker anchor.
     world.talk.speaking = [
       { what: "line", lineId: donnieLine.id, speaker: "Donnie", startTick: 0, endTick: 61, cutTick: null, momentId: null },
       { what: "line", lineId: vinceLine.id, speaker: "Vince", startTick: 51, endTick: 160, cutTick: null, momentId: null },
     ];
     uiSystem.step(world, stillInputs(60, config), 60, ctx);
-    expect(world.ui.captions.map((c) => c.lineId)).toEqual([donnieLine.id]);
+    expect(world.ui.captions.map((c) => c.lineId)).toEqual([donnieLine.id, vinceLine.id]);
+    const vinceAt60 = world.ui.captions[1].place!;
+    expect(vinceAt60).not.toBeNull();
 
-    // Tick 61: Donnie's line is done; Vince's plate is first drawn directly in the top slot.
+    // Tick 61: Donnie's line is done; Vince's plate holds its exact first-drawn place (0 move).
     world.talk.speaking = [
       { what: "line", lineId: vinceLine.id, speaker: "Vince", startTick: 51, endTick: 160, cutTick: null, momentId: null },
     ];
     uiSystem.step(world, stillInputs(61, config), 61, ctx);
     expect(world.ui.captions.map((c) => c.lineId)).toEqual([vinceLine.id]);
-    const vinceFirst = world.ui.captions[0].place!;
-    expect(vinceFirst).not.toBeNull();
-    expect(Math.abs(vinceFirst.p[1] - topPlace.p[1])).toBeLessThan(0.15);
+    const vinceAt61 = world.ui.captions[0].place!;
+    expect(vinceAt61).not.toBeNull();
+    expect(vinceAt61.p).toEqual(vinceAt60.p);
   });
 
   it("over the ten played nights (seeds 1..10): 0 short-held plate moves (< 30 ticks) and 0 face-overlap ticks", () => {

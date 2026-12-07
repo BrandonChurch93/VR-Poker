@@ -17,6 +17,15 @@ const facts = (): Plugin => {
 // Software WebGL (SwiftShader) saturates every CPU core when multiple browsers run side by side
 // or beside unit tests; running them in a dedicated sequential group after unit tests removes
 // that contention without changing any test, assertion, or timeout inside tests/.
+//
+// Four files of the light's (tests/world.donnie.sockets, tests/world.eye.knee, tests/world.sal.sockets,
+// tests/world.vince.eyewhite) stood in `unit` although each opens a page and draws both tiers, the film tier
+// among them. Side by side on 4 cores three of them fell on their TIME and passed alone (the back reader on
+// 748043e0 and the joiner on e225c54c: tests/world.vince.eyewhite's film row, the film hooks of
+// tests/world.sal.sockets and tests/world.eye.knee). Moved here by the joiner on the lead's B2107 (4), so that
+// each runs alone; no test, assertion or limit inside tests/ is changed. What a named command runs now:
+//   npx vitest run --project unit tests/world.       runs the world's unit files WITHOUT the four
+//   npx vitest run --project browser tests/world.    runs the four and tests/world.sal.bodymask, one at a time
 const BROWSER_TESTS = [
   "tests/engine.headset.test.ts",
   "tests/engine.headsetgrade.test.ts",
@@ -33,6 +42,7 @@ const BROWSER_TESTS = [
   "tests/page.settier.test.ts",
   "tests/page.soundlist.test.ts",
   "tests/page.test.ts",
+  "tests/shop.canvas.browser.test.ts",
   "tests/room.shaders.test.ts",
   "tests/scene.sal.collar.browser.test.ts",
   "tests/table.far.browser.test.ts",
@@ -43,7 +53,11 @@ const BROWSER_TESTS = [
   "tests/tools.page.test.ts",
   "tests/ui.words.pass5.browser.test.ts",
   "tests/ui.words3d.test.ts",
+  "tests/world.donnie.sockets.test.ts",
+  "tests/world.eye.knee.test.ts",
   "tests/world.sal.bodymask.test.ts",
+  "tests/world.sal.sockets.test.ts",
+  "tests/world.vince.eyewhite.test.ts",
 ];
 
 // Whole-night files and the rows that have fallen on their TIME, not on their value, when they ran beside
@@ -54,11 +68,22 @@ const BROWSER_TESTS = [
 // A line that names one of them still runs it where it always ran (B1393 (5)):
 //   npx vitest run --project unit tests/men.cuts.test.ts      runs the file, in `unit`, as before
 //   npx vitest run tests/scene.sal.                           runs Sal's files, each once, in `unit`
-//   npx vitest run --project nights                           runs the 20, one at a time
-//   npx vitest run --project unit                             runs the unit files WITHOUT the 20
+//   npx vitest run --project nights                           runs the 27, one at a time
+//   npx vitest run --project unit                             runs the unit files WITHOUT the 27
 //   npm test                                                  runs every file: unit, then nights, then browser
+//
+// Six of them are not whole-night files: tests/hands.stroke-calls, tests/scene.sal.draw-cost,
+// tests/table.bought.spread, tests/table.firstcall, tests/table.refusedkeys and tests/ui.placer-budget each
+// judge milliseconds measured on the machine (a tick's, a call's or a draw's) against a bar. They run one at a
+// time because of that: beside 61 other files tests/hands.stroke-calls read 2.12 ms against its bar of 2.0 with
+// a collection of 1.85 ms inside the tick, and alone 0.70 ms (the back reader on 7585d666). Put here by the
+// joiner on the lead's B2131 (3); the bars are as they were and no limit is lengthened.
+// A seventh goes with them on the lead's B2136 (1): tests/faces.eased-step judges a mean of measured
+// milliseconds (the cost of 1,200 frames of three men's faces, under 2.0 ms a frame); its bar is as it was.
 const NIGHT_TESTS = [
+  "tests/faces.eased-step.test.ts",
   "tests/hands.mouse-press.test.ts",
+  "tests/hands.stroke-calls.test.ts",
   "tests/join.oneglass.film.2.test.ts",
   "tests/join.oneglass.film.5.test.ts",
   "tests/join.oneglass.film.9.test.ts",
@@ -73,11 +98,16 @@ const NIGHT_TESTS = [
   "tests/scene.sal.b720-hand-rule.test.ts",
   "tests/scene.sal.b798-holdsteps.test.ts",
   "tests/scene.sal.b931-gather.test.ts",
+  "tests/scene.sal.draw-cost.test.ts",
   "tests/scene.sal.handsteps.test.ts",
   "tests/scene.sal.sip-glass.test.ts",
   "tests/scene.sal.sync-fan.test.ts",
   "tests/shop.takeoff-night.test.ts",
   "tests/shop.takeoff-table.test.ts",
+  "tests/table.bought.spread.test.ts",
+  "tests/table.firstcall.test.ts",
+  "tests/table.refusedkeys.test.ts",
+  "tests/ui.placer-budget.test.ts",
 ];
 
 // The group stands apart unless the command line names a night file (vitest's file filter is a part of a

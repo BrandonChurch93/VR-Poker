@@ -5,7 +5,7 @@
 import { clockNumbers, shapeNames } from "../core/config";
 import { faceStep } from "../core/tick";
 import { lineAt, lineMood } from "./line";
-import { HEAD_NUMBERS_STATED, LAUGH_BEAT_SQUINT_BY_MAN, LAUGH_SHAKE_PITCH_LID_BY_MAN, MAX_DOWN_HEAD_PITCH_DEG, accentAt, addsAt, blinkAt, breathAt, downHeadPitchCapDeg, eyeShapes, lookAtTick, seatHeadYawBounds } from "./live";
+import { HEAD_NUMBERS_STATED, LAUGH_BEAT_SQUINT_BY_MAN, LAUGH_PITCH_CAP_EASE_TICKS, LAUGH_SHAKE_PITCH_LID_BY_MAN, MAX_DOWN_HEAD_PITCH_DEG, accentAt, addsAt, blinkAt, breathAt, downHeadPitchCapDeg, eyeShapes, laughEnvelope, lookAtTick, seatHeadYawBounds } from "./live";
 import { isBlink, isEyeLook, isMouthShape } from "./names";
 import { applyLidRule } from "./lids";
 import { lookMarkedAt, valuesAt } from "./performance";
@@ -138,14 +138,41 @@ export const faceAt = (input: FaceInput): Face => {
       else if (a.kind === "lift") pitch -= a.amount * RAD * accentAt(a, at, c);
     }
   }
-  // B1771 (3) / B1811 (4) / B1815 (3): Cap whole downward head pitch (body pose + our head pitch) to <= 30.0 deg
-  // normally, and ease down to LAUGH_DOWN_HEAD_PITCH_CAP_BY_MAN[man] (-2.0 deg for Sal) while a laugh's jaw is open.
-  // Look lifts naturally with the head (look.eyes is not forced further down into the lower lids).
+  // B1771 (3) / B1811 (4) / B1815 (3) / B1959 (3): Cap whole downward head pitch (body pose + our head pitch) to <= 30.0 deg
+  // normally, and ease smoothly to LAUGH_DOWN_HEAD_PITCH_CAP_BY_MAN[man] (-2.0 deg for Sal) over the laugh window so no
+  // drawn step snaps > 0.30 rad while the laugh's peak pose remains untouched.
   const laughActive = laughSoundActive || Boolean(input.body?.laugh) || world.men[man]?.action === "laugh";
   if (input.seat) {
     const sf = input.seat.forward;
     const bodyDownPitch = Math.atan2(-sf[1], Math.hypot(sf[0], sf[2]));
-    const capDeg = downHeadPitchCapDeg(man, shapes.jawOpen ?? 0, laughActive);
+    let laughEase: number | undefined;
+    if (laughActive) {
+      let winSince = Infinity;
+      let winUntil = -Infinity;
+      const bl = input.body?.laugh;
+      if (bl && typeof bl.since === "number" && typeof bl.until === "number" && bl.until > bl.since) {
+        if (bl.since < winSince) winSince = bl.since;
+        if (bl.until > winUntil) winUntil = bl.until;
+      }
+      const wm = world.men[man];
+      if (wm?.action === "laugh" && typeof wm.actionSince === "number" && typeof wm.actionUntil === "number" && wm.actionUntil > wm.actionSince) {
+        if (wm.actionSince < winSince) winSince = wm.actionSince;
+        if (wm.actionUntil > winUntil) winUntil = wm.actionUntil;
+      }
+      if (laughSoundActive && world.talk?.speaking) {
+        for (const sp of world.talk.speaking) {
+          if (sp.speaker === man && sp.startTick <= tick && (sp.cutTick ?? sp.endTick) >= tick) {
+            const spEnd = sp.cutTick ?? sp.endTick;
+            if (sp.startTick < winSince) winSince = sp.startTick;
+            if (spEnd > winUntil) winUntil = spEnd;
+          }
+        }
+      }
+      if (winUntil > winSince) {
+        laughEase = laughEnvelope(tick, winSince, winUntil, LAUGH_PITCH_CAP_EASE_TICKS);
+      }
+    }
+    const capDeg = downHeadPitchCapDeg(man, shapes.jawOpen ?? 0, laughActive, laughEase);
     const maxDown = capDeg * RAD - bodyDownPitch;
     if (capDeg < MAX_DOWN_HEAD_PITCH_DEG) {
       if (pitch > maxDown) pitch = maxDown;

@@ -14,12 +14,13 @@
 // The bar: 3 degrees a drawn step (the lead's number, said here and not tuned toward).
 //
 // WHAT THIS TEST HOLDS AND WHAT IT DOES NOT. It holds: the yaw never crosses to the other side (the flip:
-// 40 degrees in one drawn step on the code before), and no step is over 3 degrees on the steps where the sip
-// leaves the look's turn alone. It does NOT hold the 3 degrees inside the sip's own taking-off of the look's
-// turn (src/scenes/men/sip.ts, `sipShareAt`: 6 drawn steps before the grab and after the glass is back, the
-// count agreed with Sal's scene, B706 (4); fewer where the clip grabs sooner): from the shoulders' bound of 20
-// degrees that is up to 4.50 (Vince) and 5.92 (Donnie) degrees a step, MEASURED here, before and after the
-// mend alike. Those steps are counted and printed, not failed, until the lead rules on them (asked Dec 6).
+// 40 degrees in one drawn step on the code before), and no step is over 3 degrees, the steps inside the sip's
+// own taking-off of the look's turn with the others (the lead's B2120 (3), Dec 6, 2026: "With the mend the
+// allowance in the header of tests/men.lookbound (4.50 and 5.92) comes out"). Up to that word the steps inside
+// the taking-off (src/scenes/men/sip.ts, `sipShareAt`: 6 drawn steps before the grab and after the glass is
+// back; fewer where the clip grabs sooner) were counted and printed, not failed: from the shoulders' bound of 20
+// degrees they were up to 4.50 (Vince) and 5.92 (Donnie) degrees a step, MEASURED here on the code of that day.
+// The largest step inside the taking-off is still printed apart from the largest outside it.
 // THE TAKING-OFF IS READ BY BOTH SHARES (the lead's B1786 (2), Dec 6, 2026; this change is the holds' builder's,
 // on the lead's word). A man may have his own ease on the plus side of the shoulders' yaw (src/scenes/men/sip.ts,
 // `SIP_EASE_PLUS`, read by `sipSharePlusAt`): Vince's is 8 drawn steps ending 2 before his grab, so with his grab
@@ -38,7 +39,7 @@ import type { ManName } from "../src/game/events";
 import { headOf } from "../src/faces/head";
 import { joinDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
 import { heldLookPoint, LOOK_BOUND_DEGREES, roundOf } from "../src/scenes/men/lookbound";
-import { SIP_EASE_PLUS, sipShareAt, sipSharePlusAt, type SipRow } from "../src/scenes/men/sip";
+import { SIP_EASE_MINUS, SIP_EASE_PLUS, sipShareAt, sipSharePlusAt, type SipRow } from "../src/scenes/men/sip";
 import { ACTIONS } from "../src/scenes/sal/puppet/actions";
 import { CHARACTERS } from "../src/scenes/sal/puppet/api";
 import { frameOf } from "../src/scenes/sal/puppet/pose";
@@ -156,7 +157,7 @@ const variantOf = (name: string, inFile: number): number => {
   throw new Error(`no variant plays ${name}`);
 };
 
-interface Read { rows: string[]; over: string[]; flips: string[]; eased: number; easedWorst: number; easedWhere: string; worst: number; where: string }
+interface Read { rows: string[]; over: string[]; flips: string[]; easedWorst: number; easedWhere: string; worst: number; where: string }
 /** Every sip of his drawn whole from rest under a look at each point, the point handed over by the puppet. */
 const readMan = async (who: Man, tier: Tier): Promise<Read> => {
   await readTheList();
@@ -180,7 +181,7 @@ const readMan = async (who: Man, tier: Tier): Promise<Read> => {
   const rp = man.root.getWorldPosition(new THREE.Vector3());
   // The reader's own points: by the room's axes about his root, 2 m off, 1.2 m up. Its row of -20.0 is -96.
   const points: [string, V][] = [-96, -105, -135, -165, 180, 165, 135, 105].map((deg) => [`the reader's ${deg}`, [rp.x + 2 * Math.sin(deg * RAD), rp.y + 1.2, rp.z + 2 * Math.cos(deg * RAD)] as V]);
-  const out: Read = { rows: [], over: [], flips: [], eased: 0, easedWorst: 0, easedWhere: "", worst: 0, where: "" };
+  const out: Read = { rows: [], over: [], flips: [], easedWorst: 0, easedWhere: "", worst: 0, where: "" };
   for (const [name, raw] of points) {
     (world.hands.head as { p: number[] }).p = raw;
     Object.assign(s, { lookPoint: null });
@@ -201,17 +202,16 @@ const readMan = async (who: Man, tier: Tier): Promise<Read> => {
         // plus side (the constant his drawer calls), differs from the step before (the lead's B1786 (2)).
         const share = (x: number): number => (x < 0 || x >= row.steps ? 0 : sipShareAt(row, x));
         const plus = (x: number): number => (x < 0 || x >= row.steps ? 0 : sipSharePlusAt(row, x, SIP_EASE_PLUS[who]));
-        const inEase = share(st) !== share(st - 1) || plus(st) !== plus(st - 1);
+        const minus = (x: number): number => (x < 0 || x >= row.steps ? 0 : sipSharePlusAt(row, x, SIP_EASE_MINUS[who]));
+        const inEase = share(st) !== share(st - 1) || plus(st) !== plus(st - 1) || minus(st) !== minus(st - 1);
         lo = Math.min(lo, now); hi = Math.max(hi, now);
         const where = `${who} ${tier}, ${name}, ${short} step ${st}: ${was.toFixed(2)} to ${now.toFixed(2)} degrees`;
         if (Math.abs(was) > 1 && Math.abs(now) > 1 && Math.sign(was) !== Math.sign(now)) out.flips.push(where);
+        // Every step is held to the bar (B2120 (3)); inside the taking-off or outside it is told in the print only.
         if (inEase) {
-          if (step > BAR_DEGREES) out.eased++;
           if (step > out.easedWorst) { out.easedWorst = step; out.easedWhere = `${name}, ${short} step ${st}`; }
-        } else {
-          if (step > most) { most = step; at = `${short} step ${st}`; }
-          if (!(step <= BAR_DEGREES)) out.over.push(where);
-        }
+        } else if (step > most) { most = step; at = `${short} step ${st}`; }
+        if (!(step <= BAR_DEGREES)) out.over.push(`${where}${inEase ? " (inside the sip's taking-off)" : ""}`);
         was = now;
       }
     }
@@ -224,9 +224,9 @@ const readMan = async (who: Man, tier: Tier): Promise<Read> => {
 
 describe("the row of the holds' builder's reader: a look at a point behind him, his sips drawn whole", () => {
   for (const who of ["Vince", "Donnie"] as const) for (const tier of ["rough", "film"] as const) {
-    it(`${who} ${tier}: the yaw never crosses to the other side, and no drawn step outside the sip's own taking-off of the look's turn is over 3 degrees`, async () => {
+    it(`${who} ${tier}: the yaw never crosses to the other side, and no drawn step is over 3 degrees, the sip's own taking-off of the look's turn with the others`, async () => {
       const got = await readMan(who, tier);
-      console.log(`MEASURED ${who} ${tier}, the look's shoulders' yaw, degrees: ${got.rows.join("; ")}. Crossings to the other side ${got.flips.length}; steps over the bar of ${BAR_DEGREES} outside the sip's taking-off ${got.over.length}, the largest ${got.worst.toFixed(2)}${got.where ? ` (${got.where})` : ""}. NOT HELD, counted only: steps over ${BAR_DEGREES} inside the sip's taking-off ${got.eased}, the largest ${got.easedWorst.toFixed(2)} (${got.easedWhere})`);
+      console.log(`MEASURED ${who} ${tier}, the look's shoulders' yaw, degrees: ${got.rows.join("; ")}. Crossings to the other side ${got.flips.length}; steps over the bar of ${BAR_DEGREES} on any step ${got.over.length}; the largest outside the sip's taking-off ${got.worst.toFixed(2)}${got.where ? ` (${got.where})` : ""}, the largest inside it ${got.easedWorst.toFixed(2)} (${got.easedWhere})`);
       expect(got.flips).toEqual([]);
       expect(got.over).toEqual([]);
     });
@@ -242,5 +242,13 @@ describe("each man's own ease on the plus side, pinned (the lead's B1786 (2))", 
     const moving = (f: (x: number) => number): number[] => Array.from({ length: 13 }, (_, x) => x).filter((x) => f(x) !== (x === 0 ? 0 : f(x - 1)));
     expect(moving((x) => sipShareAt(row, x))).toEqual([7, 8, 9, 10, 11, 12]);
     expect(moving((x) => sipSharePlusAt(row, x, SIP_EASE_PLUS.Vince))).toEqual([3, 4, 5, 6, 7, 8, 9, 10]);
+    // His own ease on the minus side (the lead's B2120 (3)): 9 drawn steps ending on the grab; Donnie has none.
+    expect(SIP_EASE_MINUS.Vince).toEqual({ steps: 9, before: 0, rise: [0.03, 0.04, 0.04, 0.89 / 6, 0.89 / 6, 0.89 / 6, 0.89 / 6, 0.89 / 6, 0.89 / 6] });
+    expect(SIP_EASE_MINUS.Donnie).toBeUndefined();
+    expect(moving((x) => sipSharePlusAt(row, x, SIP_EASE_MINUS.Vince))).toEqual([4, 5, 6, 7, 8, 9, 10, 11, 12]);
+    // The share's largest step on that side: 0.89 / 6 (0.1483), so that 20 degrees of the shoulders come off at under 3 a step.
+    const steps = Array.from({ length: 13 }, (_, x) => sipSharePlusAt(row, x, SIP_EASE_MINUS.Vince) - (x === 0 ? 0 : sipSharePlusAt(row, x - 1, SIP_EASE_MINUS.Vince)));
+    expect(Math.max(...steps)).toBeCloseTo(0.89 / 6, 12);
+    expect(Math.max(...steps) * 20).toBeLessThanOrEqual(3.0);
   });
 });

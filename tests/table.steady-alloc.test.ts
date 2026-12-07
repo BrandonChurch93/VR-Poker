@@ -1,0 +1,157 @@
+/**
+ * WHAT THE STEP'S LOOK AT "WHAT HAS CHANGED" MAKES (the lead's B2023 (4), Dec 6, 2026: "The table's builder,
+ * after the tick's mend of B2005: changedSince the same way, row first, one commit, the MB before and after";
+ * (3) of the same: "write into kept arrays instead of new ones"; (2): of a night's 1,598.33 MB the page's
+ * builder read 73.26 MB made by src/scenes/table/things.ts, changedSince; STATED by him, on his tree, with
+ * the sound's list read and the captions on).
+ *
+ * HOW IT IS COUNTED (the way of the page's builder's tests/ui.steady-alloc, his harness handed over at 7:36 PM
+ * MT; this file's own form of it): the night's engine (src/capture/worldtake.ts) is bundled by esbuild into
+ * one file in the machine's temp folder, and on the way src/scenes/table/things.ts is given counters inside
+ * the one function `changedSince`: one at its start (a call), one about every array written with brackets,
+ * every object written with braces and every `new`, and one about every `.push(`. Nothing else of the file is
+ * touched, and nothing of the repo is written. Then night.first of seed 2 is played 7,200 ticks, the hands
+ * played for him (silent lengths: the sound's list is not read here, so this is not the page's night tick for
+ * tick; captions off).
+ *
+ * WHAT IS HELD: over those 7,200 ticks changedSince is called (the count counts), makes 0 arrays, 0 objects
+ * and 0 pushes, and makes under 7.3 MB by V8's own sampling of the heap (one sample every 4,096 bytes, the
+ * collected counted too), the page's builder's way of reading his 73.26 MB. The night's MB in all are printed
+ * and not bound.
+ *
+ * SEEN FAILING twice (MEASURED here, Dec 6, 2026). On a761f2d6's things.ts: 7,199 arrays, 566 pushes, 73.16 MB.
+ * With the arrays kept and the pushes gone and nothing else changed: 0, 0, 0 and still 72.83 MB, so the arrays
+ * were not what made the MB. What made them: each of the seven numbers of a thing's place and turn was read
+ * as "the number, or else NaN", and a number that may be one of two things is boxed on the heap each time it
+ * is read (137 things, 7 numbers, each tick). Read plainly it is 2.42 to 2.63 MB (five reads). The bar of 7.3
+ * MB is a tenth of what was made before; it is this file's own, chosen by the table's builder, not a ruling.
+ *
+ * THE SECOND FUNCTION, the same night and the same sampling: stepLetGoRest (letgo.ts), which the table's step
+ * calls on every tick, makes under 8.3 MB. SEEN FAILING (MEASURED, Dec 6, 2026) on 86a0afa6's letgo.ts: 82.78
+ * MB, on a night where 0 of its 986,400 looks at a thing found one let go. What made them: every thing of the
+ * list was walked by `for ... of` and asked for `data.letGo`, which most things' data do not have; walked by
+ * its number and asked for its kind first (five kinds can be let go), 0.77 MB. The bar of 8.3 MB is a tenth of
+ * what was made before; this file's own, not a ruling.
+ * Headset: UNKNOWN; the MB are Node's on this machine.
+ */
+import fs from "node:fs";
+import inspector from "node:inspector";
+import os from "node:os";
+import path from "node:path";
+import { createRequire } from "node:module";
+import { describe, expect, it } from "vitest";
+
+const req = createRequire(import.meta.url);
+const TICKS = 7200;
+const SEED = 2;
+const FN = "changedSince";
+/** A tenth of the 73.16 MB changedSince made on these 7,200 ticks before it read its numbers plainly. */
+const MB_BAR = 7.3;
+/** The rest of the let-go things, letgo.ts: looked at on every tick of the table's step. */
+const REST = "stepLetGoRest";
+/** A tenth of the 82.78 MB stepLetGoRest made on these 7,200 ticks before it read a thing's kind first. */
+const REST_BAR = 8.3;
+
+interface Tally { calls: number; arrays: number; objects: number; pushes: number }
+interface Night { engine: { step: (ticks: number) => void; world: { tick: number } } }
+interface HeapNode { callFrame: { functionName: string; url: string }; selfSize: number; children?: HeapNode[] }
+
+/** The night's engine in one file, things.ts counted inside `changedSince`. Gives the module and the way to remove it. */
+const bundled = async (): Promise<{ startNight: (o: Record<string, unknown>) => Night; counted: number; file: string; remove: () => void }> => {
+  const esbuild = req("esbuild");
+  const { parseSync } = await import("rolldown/experimental");
+  const { walk } = await import("estree-walker");
+  const MagicString = (await import("magic-string")).default;
+  const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "vrpoker-table-alloc-"));
+  const file = path.join(dir, "night.mjs");
+  let counted = 0;
+  const count = {
+    name: "count-in-changedSince",
+    setup(build: { onLoad: (o: { filter: RegExp }, f: (a: { path: string }) => { contents: string; loader: string }) => void }) {
+      build.onLoad({ filter: /src[\\/]scenes[\\/]table[\\/]things\.ts$/ }, (a) => {
+        const { code } = esbuild.transformSync(fs.readFileSync(a.path, "utf8"), { loader: "ts", target: "es2022", format: "esm" });
+        const ms = new MagicString(code);
+        let inside = 0;
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        walk(parseSync("things.mjs", code).program as any, {
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          enter(node: any) {
+            if (node.type === "VariableDeclarator" && node.id?.name === FN && node.init?.body?.type === "BlockStatement") {
+              inside++;
+              counted++;
+              ms.appendRight(node.init.body.start + 1, "globalThis.__tableAlloc.calls++;");
+              return;
+            }
+            if (inside === 0) return;
+            const wrap = (what: keyof Tally) => {
+              ms.prependLeft(node.start, `(globalThis.__tableAlloc.${what}++,(`);
+              ms.appendRight(node.end, "))");
+            };
+            if (node.type === "ArrayExpression") wrap("arrays");
+            else if (node.type === "ObjectExpression" || node.type === "NewExpression") wrap("objects");
+            else if (node.type === "CallExpression" && node.callee?.type === "MemberExpression" && !node.callee.computed && node.callee.property?.name === "push") wrap("pushes");
+          },
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          leave(node: any) {
+            if (node.type === "VariableDeclarator" && node.id?.name === FN && node.init?.body?.type === "BlockStatement") inside--;
+          },
+        });
+        return { contents: ms.toString(), loader: "js" };
+      });
+    },
+  };
+  // A file the page takes by Vite's `?url` (the shop's two faces of type, src/shop/type.ts, on the join) is no
+  // code: here it is its own path as a string, as Vite gives its address, and nothing of it is read. Without
+  // this the bundle is not made on a tree that holds such a file and the row measures nothing (the joiner,
+  // 10:23 PM MT, Dec 6, 2026, on f2f4d8d8: "No loader is configured for \".ttf\" files").
+  const urls = {
+    name: "files taken by ?url are their paths",
+    setup(build: { onResolve: (o: { filter: RegExp }, f: (a: { path: string; resolveDir: string }) => { path: string; namespace: string }) => void; onLoad: (o: { filter: RegExp; namespace: string }, f: (a: { path: string }) => { contents: string; loader: "js" }) => void }) {
+      build.onResolve({ filter: /\?url$/ }, (a) => ({ path: path.resolve(a.resolveDir, a.path.replace(/\?url$/, "")), namespace: "url-path" }));
+      build.onLoad({ filter: /.*/, namespace: "url-path" }, (a) => ({ contents: `export default ${JSON.stringify(a.path)};`, loader: "js" }));
+    },
+  };
+  await esbuild.build({ entryPoints: [path.join(root, "src/capture/worldtake.ts")], bundle: true, format: "esm", platform: "node", target: "es2022", outfile: file, logLevel: "silent", plugins: [urls, count] });
+  const made = (await import(file)) as { startNight: (o: Record<string, unknown>) => Night };
+  return { startNight: made.startNight, counted, file, remove: () => fs.rmSync(dir, { recursive: true, force: true }) };
+};
+
+describe("what changedSince makes on a tick (things.ts; the lead's B2023, 4)", () => {
+  it(`night.first of seed ${SEED}, ${TICKS} ticks: changedSince is called, makes 0 arrays, 0 objects and 0 pushes, and under ${MB_BAR} MB; ${REST} makes under ${REST_BAR} MB`, async () => {
+    const tally: Tally = { calls: 0, arrays: 0, objects: 0, pushes: 0 };
+    (globalThis as unknown as { __tableAlloc: Tally }).__tableAlloc = tally;
+    const b = await bundled();
+    const session = new inspector.Session();
+    session.connect();
+    const post = <T>(method: string, params?: object): Promise<T> => new Promise((done, fail) => session.post(method, params, (err, got) => (err ? fail(err) : done(got as T))));
+    try {
+      expect(b.counted, `functions named ${FN} found in things.ts`).toBe(1);
+      const night = b.startNight({ preset: "night.first", seed: SEED, autoplay: true, mode: "capture" });
+      tally.calls = tally.arrays = tally.objects = tally.pushes = 0;
+      await post("HeapProfiler.enable");
+      await post("HeapProfiler.startSampling", { samplingInterval: 4096, includeObjectsCollectedByMajorGC: true, includeObjectsCollectedByMinorGC: true });
+      night.engine.step(TICKS);
+      const { profile } = await post<{ profile: { head: HeapNode } }>("HeapProfiler.stopSampling");
+      let all = 0;
+      let own = 0;
+      let rest = 0;
+      const sum = (n: HeapNode) => {
+        all += n.selfSize;
+        if (n.callFrame.functionName === FN && n.callFrame.url.endsWith(path.basename(b.file))) own += n.selfSize;
+        if (n.callFrame.functionName === REST && n.callFrame.url.endsWith(path.basename(b.file))) rest += n.selfSize;
+        for (const c of n.children ?? []) sum(c);
+      };
+      sum(profile.head);
+      const mb = (bytes: number) => (bytes / (1024 * 1024)).toFixed(2);
+      console.log(`MEASURED night.first, seed ${SEED}, ${TICKS} ticks (silent lengths, captions off; the counters in ${FN} are in the code while the MB are read): ${FN} called ${tally.calls} times; it made ${tally.arrays} arrays, ${tally.objects} objects, ${tally.pushes} pushes; by V8's sampling the night made ${mb(all)} MB, ${mb(own)} MB of them in ${FN} and ${mb(rest)} MB in ${REST}. Headset: UNKNOWN.`);
+      expect(tally.calls, `calls of ${FN} in ${TICKS} ticks (the count counts)`).toBeGreaterThanOrEqual(TICKS);
+      expect({ arrays: tally.arrays, objects: tally.objects, pushes: tally.pushes }, `what ${FN} made in ${TICKS} ticks`).toEqual({ arrays: 0, objects: 0, pushes: 0 });
+      expect(own / (1024 * 1024), `MB made in ${FN} in ${TICKS} ticks, by V8's sampling`).toBeLessThan(MB_BAR);
+      expect(rest / (1024 * 1024), `MB made in ${REST} in ${TICKS} ticks, by V8's sampling`).toBeLessThan(REST_BAR);
+    } finally {
+      session.disconnect();
+      b.remove();
+    }
+  });
+});

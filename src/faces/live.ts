@@ -388,12 +388,20 @@ export const LAUGH_DOWN_HEAD_PITCH_CAP_BY_MAN: Partial<
 > = {
   Sal: { capDeg: -2.0, jawRef: 0.45 },
 };
+/** B1959 (3): Ease Sal's laugh head-pitch cap over 16 ticks (4 drawn steps, 0.267 s) so no drawn step exceeds 0.30 rad. */
+export const LAUGH_PITCH_CAP_EASE_TICKS = 16;
 
-export const downHeadPitchCapDeg = (man: ManName, jawOpen: number, laughActive: boolean): number => {
-  if (!laughActive || jawOpen <= 0) return MAX_DOWN_HEAD_PITCH_DEG;
+export const downHeadPitchCapDeg = (
+  man: ManName,
+  jawOpen: number,
+  laughActive: boolean,
+  laughEase?: number,
+): number => {
+  if (!laughActive) return MAX_DOWN_HEAD_PITCH_DEG;
   const rule = LAUGH_DOWN_HEAD_PITCH_CAP_BY_MAN[man];
   if (!rule) return MAX_DOWN_HEAD_PITCH_DEG;
-  const t = clamp(jawOpen / rule.jawRef, 0, 1);
+  const t = laughEase !== undefined ? clamp(laughEase, 0, 1) : jawOpen > 0 ? clamp(jawOpen / rule.jawRef, 0, 1) : 0;
+  if (t <= 0) return MAX_DOWN_HEAD_PITCH_DEG;
   return MAX_DOWN_HEAD_PITCH_DEG + (rule.capDeg - MAX_DOWN_HEAD_PITCH_DEG) * t;
 };
 
