@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // tracew.mjs: one still drawn as proof.mjs draws it with --serve (preset night.open, seed 1987, step 60, tick 1260, the man idle and
 // looking at the seat), and beside it the world place of every point of every draw that has a point within --near metres (0.3) of the
-// man's mouth, with its index list, its material's name and side, and the names above it. The scene's root is read by a hook laid on
+// man's mouth, with its index list, its material's name and side, and the names above it; and the man's state in the world at that still. The scene's root is read by a hook laid on
 // src/world/lights.ts as the page loads (for the measure only; nothing of the game is changed on disk).
 //   node pipeline/mouth/tracew.mjs --man Sal --tier rough --view seatB --serve baked.glb --out DIR --as name
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -69,7 +69,7 @@ try {
         const mat = Array.isArray(o.material) ? o.material[0] : o.material;
         draws.push({ name: o.name, above, points: n, world: pts, index: o.geometry.index ? Array.from(o.geometry.index.array) : null, material: mat.name, side: mat.side, transparent: Boolean(mat.transparent), skinned: Boolean(o.isSkinnedMesh), order: o.renderOrder });
       });
-      return { url, draws };
+      return { url, draws, tick: w.tick, man: JSON.parse(JSON.stringify(w.men[man])) };
     }, { man: MAN, cam, look: SEAT_EYE, mouth: MEN.mouth, NEAR });
     const base = `${OUT}/${MAN.toLowerCase()}_${tier}_${view}_${AS}`;
     writeFileSync(base + ".png", pngOf(got.url)); delete got.url;
