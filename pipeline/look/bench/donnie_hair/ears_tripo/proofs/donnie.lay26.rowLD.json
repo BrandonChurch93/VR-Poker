@@ -1,0 +1,73 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hair_line_way.py",
+ "box_x0_y0_x1_y1": [
+  1230,
+  520,
+  1270,
+  640
+ ],
+ "row": "LD: the way within 4 degrees of his",
+ "his": {
+  "still": "his.rough.x3.rest.rest.png",
+  "stillSha256": "f5bdec70c808cbce1b6fbf0685adce3eb24052b65d70df8af67b2ffae72e0dce",
+  "hairPxRead": 4176,
+  "wayDegFromLevel_fallingToTheRightPositive": -10.87,
+  "oneWayness": 0.9279
+ },
+ "kinds": {
+  "landed": {
+   "still": "landed.rough.x3.rest.rest.png",
+   "stillSha256": "8ebc0c7aa5ec54792a9a5903eb2a56919176077a360334067eafdf380d2b7544",
+   "hairPxRead": 4176,
+   "wayDegFromLevel_fallingToTheRightPositive": -12.79,
+   "oneWayness": 0.9473,
+   "LD_offHisDeg": -1.92,
+   "LD_met": true
+  },
+  "sa4fhr97": {
+   "still": "sa4fhr97.rough.x3.rest.rest.png",
+   "stillSha256": "4b59b4aefc96ec91c79e491720e13deb29e44a0794f91be4d3b89216f2655278",
+   "hairPxRead": 4176,
+   "wayDegFromLevel_fallingToTheRightPositive": -13.19,
+   "oneWayness": 0.9633,
+   "LD_offHisDeg": -2.32,
+   "LD_met": true
+  },
+  "fg3": {
+   "still": "fg3.rough.x3.rest.rest.png",
+   "stillSha256": "b7d6a68246a61c4808a810057cae394d2df53b71425c7bdf4a298755c45b174e",
+   "hairPxRead": 4176,
+   "wayDegFromLevel_fallingToTheRightPositive": -12.18,
+   "oneWayness": 0.9622,
+   "LD_offHisDeg": -1.31,
+   "LD_met": true
+  },
+  "L3": {
+   "still": "L3.rough.x3.rest.rest.png",
+   "stillSha256": "3a297eeec284fa4d419dea49b566e809b2e652628cca6850c589eed0c0a307f8",
+   "hairPxRead": 4176,
+   "wayDegFromLevel_fallingToTheRightPositive": -11.8,
+   "oneWayness": 0.9465,
+   "LD_offHisDeg": -0.93,
+   "LD_met": true
+  },
+  "L3t": {
+   "still": "L3t.rough.x3.rest.rest.png",
+   "stillSha256": "5d4dcfbfc0a1d882bfbae74b720f8a4187fc93899fa06b015b9bff5b479eb758",
+   "hairPxRead": 4176,
+   "wayDegFromLevel_fallingToTheRightPositive": -11.81,
+   "oneWayness": 0.9465,
+   "LD_offHisDeg": -0.94,
+   "LD_met": true
+  },
+  "ft5": {
+   "still": "ft5.rough.x3.rest.rest.png",
+   "stillSha256": "a3a87279b991c6edf4449416bae2477f372bf773695e2ac365f8a673f44786d2",
+   "hairPxRead": 4176,
+   "wayDegFromLevel_fallingToTheRightPositive": -12.19,
+   "oneWayness": 0.9622,
+   "LD_offHisDeg": -1.32,
+   "LD_met": true
+  }
+ }
+}

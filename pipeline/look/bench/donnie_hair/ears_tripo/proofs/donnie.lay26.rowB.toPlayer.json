@@ -1,0 +1,361 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/roll_strand_lines.py",
+ "box_x0_y0_x1_y1": [
+  1550,
+  412,
+  1725,
+  455
+ ],
+ "hairPx": "not (r over 110 and r - b over 30 and g over 90)",
+ "shrinkPx": 2,
+ "deepLevels": 4.0,
+ "lineLongPx": 5,
+ "standWhenAtLeastThisShareOfHis": 0.5,
+ "his": {
+  "still": "his.rough.x1.rest.toPlayer.png",
+  "stillSha256": "1260a55e619fdb3043dbb8cb5f6ca834534badd66e48acfc957ec0f990fe4b93",
+  "record": {
+   "head": {
+    "file": "/tmp/earp/g3/his.inframe.glb",
+    "sha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+    "bytes": 94761108
+   },
+   "checkout": {
+    "commit": "63b0103dd48b9e148c35fcb206824f68a80da677",
+    "filesThatDifferFromTheCommit": 0
+   },
+   "view": {
+    "name": "toPlayer",
+    "yaw": 30.09,
+    "pitch": 0.55
+   }
+  }
+ },
+ "kinds": {
+  "landed": {
+   "still": "landed.rough.x1.rest.toPlayer.png",
+   "stillSha256": "5c6775320b81c99d099d95e1280dd4faa3265512641d9bbcab07a1df7bad6a71",
+   "record": {
+    "head": {
+     "file": "/tmp/earp/iv/donnie-head.rough.landed.glb",
+     "sha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+     "bytes": 3530536
+    },
+    "checkout": {
+     "commit": "63b0103dd48b9e148c35fcb206824f68a80da677",
+     "filesThatDifferFromTheCommit": 0
+    },
+    "view": {
+     "name": "toPlayer",
+     "yaw": 30.09,
+     "pitch": 0.55
+    },
+    "cameraOfThisStill": {
+     "name": "x1",
+     "fov": 70,
+     "aim": [
+      0,
+      1.25,
+      -0.88
+     ]
+    }
+   },
+   "his": {
+    "pxMeasured": 6478,
+    "valleyPx": 1547,
+    "valleyPxPer1000": 238.81,
+    "pieces": 142,
+    "lines": 43,
+    "pxInLines": 1392,
+    "pxInLinesPer1000": 214.88,
+    "pxInPiecesThatAreNoLinePer1000": 23.93,
+    "longestLinePx": 36
+   },
+   "this": {
+    "pxMeasured": 6478,
+    "valleyPx": 971,
+    "valleyPxPer1000": 149.89,
+    "pieces": 130,
+    "lines": 37,
+    "pxInLines": 776,
+    "pxInLinesPer1000": 119.79,
+    "pxInPiecesThatAreNoLinePer1000": 30.1,
+    "longestLinePx": 36
+   },
+   "shareOfHis": 0.557,
+   "strandsStand": true
+  },
+  "sa4fhr97": {
+   "still": "sa4fhr97.rough.x1.rest.toPlayer.png",
+   "stillSha256": "bd5dee5fc01dff334c2dbccefba168f7893a7c5a6fd4699f375a47f7c1f4be50",
+   "record": {
+    "head": {
+     "file": "/tmp/earp/d2/sa4fhr97.glb",
+     "sha256": "1ff4675c08b86753c65441acf904f4f933d3fe9eb73025ed8823e0e39ec9bbe6",
+     "bytes": 3542328
+    },
+    "checkout": {
+     "commit": "6de2ef3303c51553d56e670cb9c3acc4440c6077",
+     "filesThatDifferFromTheCommit": 0
+    },
+    "view": {
+     "name": "toPlayer",
+     "yaw": 30.09,
+     "pitch": 0.55
+    },
+    "cameraOfThisStill": {
+     "name": "x1",
+     "fov": 70,
+     "aim": [
+      0,
+      1.25,
+      -0.88
+     ]
+    }
+   },
+   "his": {
+    "pxMeasured": 6478,
+    "valleyPx": 1547,
+    "valleyPxPer1000": 238.81,
+    "pieces": 142,
+    "lines": 43,
+    "pxInLines": 1392,
+    "pxInLinesPer1000": 214.88,
+    "pxInPiecesThatAreNoLinePer1000": 23.93,
+    "longestLinePx": 36
+   },
+   "this": {
+    "pxMeasured": 6478,
+    "valleyPx": 919,
+    "valleyPxPer1000": 141.86,
+    "pieces": 137,
+    "lines": 38,
+    "pxInLines": 700,
+    "pxInLinesPer1000": 108.06,
+    "pxInPiecesThatAreNoLinePer1000": 33.81,
+    "longestLinePx": 36
+   },
+   "shareOfHis": 0.503,
+   "strandsStand": true
+  },
+  "fg3": {
+   "still": "fg3.rough.x1.rest.toPlayer.png",
+   "stillSha256": "3423d36767752359c29e1e6aa62938b8f25d8a488c32f4246d4c519523127fe2",
+   "record": {
+    "head": {
+     "file": "/tmp/earp/d2/fg3.glb",
+     "sha256": "555511362bcaf56551d7ffc4a7d777f4d09abbdb9284b2f0b024968e52b9df86",
+     "bytes": 3542328
+    },
+    "checkout": {
+     "commit": "fa74ecc1cafe3b05ab1353002bbb1397449b92dd",
+     "filesThatDifferFromTheCommit": 0
+    },
+    "view": {
+     "name": "toPlayer",
+     "yaw": 30.09,
+     "pitch": 0.55
+    },
+    "cameraOfThisStill": {
+     "name": "x1",
+     "fov": 70,
+     "aim": [
+      0,
+      1.25,
+      -0.88
+     ],
+     "rise": 0
+    }
+   },
+   "his": {
+    "pxMeasured": 6478,
+    "valleyPx": 1547,
+    "valleyPxPer1000": 238.81,
+    "pieces": 142,
+    "lines": 43,
+    "pxInLines": 1392,
+    "pxInLinesPer1000": 214.88,
+    "pxInPiecesThatAreNoLinePer1000": 23.93,
+    "longestLinePx": 36
+   },
+   "this": {
+    "pxMeasured": 6478,
+    "valleyPx": 868,
+    "valleyPxPer1000": 133.99,
+    "pieces": 126,
+    "lines": 39,
+    "pxInLines": 676,
+    "pxInLinesPer1000": 104.35,
+    "pxInPiecesThatAreNoLinePer1000": 29.64,
+    "longestLinePx": 32
+   },
+   "shareOfHis": 0.486,
+   "strandsStand": false
+  },
+  "L3": {
+   "still": "L3.rough.x1.rest.toPlayer.png",
+   "stillSha256": "cba6411c99775e94ee0b2cd8b029fa5cbc56d2e158c7590407648223d221cec5",
+   "record": {
+    "head": {
+     "file": "/tmp/earp/d3/L3.glb",
+     "sha256": "daee74e573adb785ec73baa0ec8fde50ddd2e6a4f23fefe1a1f2c8cfd3f34f34",
+     "bytes": 3530428
+    },
+    "checkout": {
+     "commit": "fa74ecc1cafe3b05ab1353002bbb1397449b92dd",
+     "filesThatDifferFromTheCommit": 0
+    },
+    "view": {
+     "name": "toPlayer",
+     "yaw": 30.09,
+     "pitch": 0.55
+    },
+    "cameraOfThisStill": {
+     "name": "x1",
+     "fov": 70,
+     "aim": [
+      0,
+      1.25,
+      -0.88
+     ],
+     "rise": 0,
+     "side": 0
+    }
+   },
+   "his": {
+    "pxMeasured": 6478,
+    "valleyPx": 1547,
+    "valleyPxPer1000": 238.81,
+    "pieces": 142,
+    "lines": 43,
+    "pxInLines": 1392,
+    "pxInLinesPer1000": 214.88,
+    "pxInPiecesThatAreNoLinePer1000": 23.93,
+    "longestLinePx": 36
+   },
+   "this": {
+    "pxMeasured": 6478,
+    "valleyPx": 911,
+    "valleyPxPer1000": 140.63,
+    "pieces": 119,
+    "lines": 38,
+    "pxInLines": 726,
+    "pxInLinesPer1000": 112.07,
+    "pxInPiecesThatAreNoLinePer1000": 28.56,
+    "longestLinePx": 33
+   },
+   "shareOfHis": 0.522,
+   "strandsStand": true
+  },
+  "L3t": {
+   "still": "L3t.rough.x1.rest.toPlayer.png",
+   "stillSha256": "456168ccb0afcfc0a6b47116c0fa62db5857708dbe17424636a28b7f7a9657e3",
+   "record": {
+    "head": {
+     "file": "/tmp/earp/d3/L3t.glb",
+     "sha256": "039be8c1208e08efd3ba70a4e1970e83643058e3850040079bfedca9a540abfb",
+     "bytes": 3530428
+    },
+    "checkout": {
+     "commit": "fa74ecc1cafe3b05ab1353002bbb1397449b92dd",
+     "filesThatDifferFromTheCommit": 0
+    },
+    "view": {
+     "name": "toPlayer",
+     "yaw": 30.09,
+     "pitch": 0.55
+    },
+    "cameraOfThisStill": {
+     "name": "x1",
+     "fov": 70,
+     "aim": [
+      0,
+      1.25,
+      -0.88
+     ],
+     "rise": 0,
+     "side": 0
+    }
+   },
+   "his": {
+    "pxMeasured": 6478,
+    "valleyPx": 1547,
+    "valleyPxPer1000": 238.81,
+    "pieces": 142,
+    "lines": 43,
+    "pxInLines": 1392,
+    "pxInLinesPer1000": 214.88,
+    "pxInPiecesThatAreNoLinePer1000": 23.93,
+    "longestLinePx": 36
+   },
+   "this": {
+    "pxMeasured": 6478,
+    "valleyPx": 914,
+    "valleyPxPer1000": 141.09,
+    "pieces": 120,
+    "lines": 38,
+    "pxInLines": 727,
+    "pxInLinesPer1000": 112.23,
+    "pxInPiecesThatAreNoLinePer1000": 28.87,
+    "longestLinePx": 33
+   },
+   "shareOfHis": 0.522,
+   "strandsStand": true
+  },
+  "ft5": {
+   "still": "ft5.rough.x1.rest.toPlayer.png",
+   "stillSha256": "bb43d5fb944e3550b814732b25d43e020b8892bd60aa5580582ed98387121bc6",
+   "record": {
+    "head": {
+     "file": "/tmp/earp/d3/ft5.glb",
+     "sha256": "784c7ceeb43d77357ebe879e6f7fef64480d9a8c1b8ea12695b88d6da7b64953",
+     "bytes": 3542220
+    },
+    "checkout": {
+     "commit": "fa74ecc1cafe3b05ab1353002bbb1397449b92dd",
+     "filesThatDifferFromTheCommit": 0
+    },
+    "view": {
+     "name": "toPlayer",
+     "yaw": 30.09,
+     "pitch": 0.55
+    },
+    "cameraOfThisStill": {
+     "name": "x1",
+     "fov": 70,
+     "aim": [
+      0,
+      1.25,
+      -0.88
+     ],
+     "rise": 0,
+     "side": 0
+    }
+   },
+   "his": {
+    "pxMeasured": 6478,
+    "valleyPx": 1547,
+    "valleyPxPer1000": 238.81,
+    "pieces": 142,
+    "lines": 43,
+    "pxInLines": 1392,
+    "pxInLinesPer1000": 214.88,
+    "pxInPiecesThatAreNoLinePer1000": 23.93,
+    "longestLinePx": 36
+   },
+   "this": {
+    "pxMeasured": 6478,
+    "valleyPx": 868,
+    "valleyPxPer1000": 133.99,
+    "pieces": 123,
+    "lines": 39,
+    "pxInLines": 684,
+    "pxInLinesPer1000": 105.59,
+    "pxInPiecesThatAreNoLinePer1000": 28.4,
+    "longestLinePx": 32
+   },
+   "shareOfHis": 0.491,
+   "strandsStand": false
+  }
+ }
+}
