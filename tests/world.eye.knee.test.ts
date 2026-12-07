@@ -20,8 +20,8 @@ type ManSpec = {
 
 const MEN: readonly ManSpec[] = [
   { key: "Sal", target: [0.0, 1.24, -0.62], boxL: [235, 250, 290, 295], boxR: [350, 250, 405, 295] },
-  { key: "Vince", target: [-0.86, 1.24, 0.0], boxL: [300, 195, 360, 245], boxR: [420, 195, 480, 245] },
-  { key: "Donnie", target: [0.86, 1.24, 0.0], boxL: [190, 240, 250, 290], boxR: [290, 240, 350, 290] },
+  { key: "Vince", target: [-0.86, 1.24, 0.0], boxL: [265, 185, 335, 240], boxR: [390, 185, 460, 240] },
+  { key: "Donnie", target: [0.86, 1.24, 0.0], boxL: [215, 225, 285, 285], boxR: [315, 225, 385, 285] },
 ];
 
 type EyeRead = { maxLum: number; at: [number, number]; ringMed: number };
