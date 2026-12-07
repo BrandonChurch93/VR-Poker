@@ -2245,6 +2245,7 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     rpic = np.full((Sr, Sr), T["roughness"], dtype=np.float32); mpic = np.zeros((Sr, Sr), dtype=np.float32)
     npic = np.zeros((Sr, Sr, 3), dtype=np.float32); npic[:, :] = (0, 0, 1)
     n_hidden = n_flat = n_neck = 0; far = 0.0; turns = []; skin_r = []; skin_m = []; keep = []
+    groove = {"texelsOverTheGroove": 0, "ofThoseTakenStraightIn": 0, "deepestMm": 0.0, "texelsClassedInAnOpeningThatStandOnHisSkinAndTakeHisFacing": 0}
     for a_ in range(0, len(xs), 1 << 20):
         x_, y_, t_ = xs[a_:a_ + (1 << 20)], ys[a_:a_ + (1 << 20)], ts[a_:a_ + (1 << 20)]
         wc = np.clip(ws[a_:a_ + (1 << 20)].astype(np.float64), 0, 1); wc /= wc.sum(1, keepdims=True)
@@ -2253,6 +2254,35 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
         stv = st[src_of[tv]]; hidden = np.isin(stv, (1, 2)).any(1)      # texels in the eye openings or behind the lips
         _, near = tree_A2.query(place, workers=-1)
         cls = np.zeros(n_, dtype=np.int8); cls[(near < nH) & (A_K[np.minimum(near, nH - 1)] == 5) | hidden] = 1
+        # Over his groove above the upper lid a texel takes what his file shows STRAIGHT IN along this net's facing, not at
+        # his nearest place (tripo.json's grooveStraightIn says why and what was measured).
+        GR = K.get("grooveStraightIn"); shown_ = np.zeros(n_, dtype=bool)
+        if GR:
+            c_ok = np.zeros(n_, dtype=bool)
+            for c in balls_new:
+                c_ok |= (np.linalg.norm(place - c, axis=1) < GR["withinM"]) & (place[:, 1] - c[1] > GR["aboveM"])
+            j_ = np.where(c_ok & ((cls == 0) | (stv == 1).any(1)) & (near < nH) & (part[src_of[tv]] == 0).all(1) & np.isin(stv, (0, 1)).all(1))[0]
+            if len(j_):
+                v_ = place[j_] - A_P2[near[j_]]; sd_ = (v_ * A_N2[near[j_]]).sum(1); sk_ = A_K[near[j_]] == 1
+                j_ = j_[(sd_ > GR["overM"]) & sk_]
+            # a texel classed as inside an eye opening by one corner of its triangle, that stands on his skin or before it, shows
+            h_ = np.where(c_ok & hidden & (near < nH) & (part[src_of[tv]] == 0).all(1))[0]
+            if len(h_):
+                v_ = place[h_] - A_P2[near[h_]]; g_ = (A_K[near[h_]] == 1) & ((v_ * A_N2[near[h_]]).sum(1) > -GR["behindM"]) & (np.linalg.norm(v_, axis=1) < GR["reachM"])
+                ok_ = g_ & np.isin(stv[h_], (0, 1, 3)).all(1); shown_[h_[ok_]] = True
+                groove["texelsClassedInAnOpeningThatStandOnHisSkinAndTakeHisFacing"] += int(ok_.sum())
+                for row_ in np.sort(stv[h_[g_ & ~ok_]], axis=1):
+                    groove.setdefault("standingOnHisSkinAndLeftFlatByTheirCornersClasses", {}).setdefault(str(row_.tolist()), 0); groove["standingOnHisSkinAndLeftFlatByTheirCornersClasses"][str(row_.tolist())] += 1
+            if len(j_):
+                Ng_ = unit((NRM[tv[j_]] * wc[j_][:, :, None]).sum(1)); open_ = np.ones(len(j_), dtype=bool); groove["texelsOverTheGroove"] += len(j_)
+                for t__ in np.arange(1, int(round(GR["deepM"] / GR["marchM"])) + 1) * GR["marchM"]:
+                    o_ = np.where(open_)[0]
+                    if not len(o_):
+                        break
+                    q_ = place[j_[o_]] - Ng_[o_] * t__; _, nq_ = tree_A2.query(q_, workers=-1); in_ = nq_ < nH; nq_c = np.minimum(nq_, nH - 1)
+                    at_ = in_ & (((q_ - A_P2[nq_c]) * A_N2[nq_c]).sum(1) <= GR["restM"]); skin_ = at_ & (A_K[nq_c] == 1)
+                    place[j_[o_[skin_]]] = q_[skin_]; near[j_[o_[skin_]]] = nq_[skin_]; open_[o_[at_ | ~in_]] = False
+                    groove["ofThoseTakenStraightIn"] += int(skin_.sum()); groove["deepestMm"] = max(groove["deepestMm"], round(float(t__ * 1e3), 2)) if skin_.any() else groove["deepestMm"]
         # skin in an eye opening that keeps room takes his skin's places that are not his painted lashes' dark (MEASURED:
         # from all his skin's places it took that dark, a near black patch of 3 by 4 mm at each inner corner)
         cls[(stv == 1).any(1)] = 2
@@ -2289,12 +2319,14 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
         if TAN is not None:                                             # the points' own frame, as the page blends it over the triangle
             Tt = unit((TAN[tv] * wc[:, :, None]).sum(1)); Bt = unit((BIT[tv] * wc[:, :, None]).sum(1))
         M = np.stack([Tt, Bt, No], axis=2)
-        good = (np.abs(np.linalg.det(M)) > 1e-6) & ~hidden
+        good = (np.abs(np.linalg.det(M)) > 1e-6) & ~(hidden & ~shown_)
+        groove["texelsShownWithNoFrame"] = groove.get("texelsShownWithNoFrame", 0) + int((shown_ & ~good).sum())
         abc = np.zeros((n_, 3)); abc[:, 2] = 1.0
         abc[good] = np.linalg.solve(M[good], want[good][:, :, None])[:, :, 0]
         if TAN is None:
             abc[:, 1] *= -1.0
         over = abc[:, 2] < 0.1
+        groove["texelsShownTurnedOverAndLeftFlat"] = groove.get("texelsShownTurnedOverAndLeftFlat", 0) + int((shown_ & over).sum())
         abc[over] = (0.0, 0.0, 1.0); abc = unit(abc)
         npic[y_, x_] = abc
         n_hidden += int(hidden.sum()); n_flat += int((~good).sum() + over.sum()); far = max(far, float(dist.max()))
@@ -2479,7 +2511,7 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     wound = {"hairTrianglesWoundAgainstTheirFacingsRewound": int(rewound.sum()), "ofThoseWhollyOfTheHair": int((rewound & (partn[tris] == 6).all(1)).sum()), "otherTrianglesOfTheHeadWoundAgainstTheirFacings": int((against & ~hair_t).sum())}
     lap(f"{name} winding: " + json.dumps(wound))
     rec = {**({"hairlineRows": hr_rec} if hr_rec else {}), "unwrapping": {**away_rec, **noroom_rec, "islandsOfLaidSkinThatTakeNoRoom": isl_rec}, "charts": int(atlas.chart_count), "chartsMadeHere": int(comp.max()) + 1, "trianglesWhoseCornersShareAnAtlasPointWithAnotherOldPoint": int(clash.sum()), "seamCopies": int(len(extra_of)), "headPoints": int(len(pos)), "headTriangles": int(len(tris)), "colourPicture": S, "colourBytes": len(cb.getvalue()), "normalPicture": S2, "normalBytes": len(nb_.getvalue()), "roughnessPicture": S3, "roughnessBytes": len(rb_.getvalue()),
-           "drawnTimesAsWide": ss, "hairNormal": hair_normal, "texelsDrawn": texels_drawn, "texelsInTheEyeOpeningsOrBehindTheLips": n_hidden, "texelsLeftFlat": n_flat, "texelsOfTheNeckUnderTheCut": n_neck,
+           "drawnTimesAsWide": ss, "hairNormal": hair_normal, "texelsDrawn": texels_drawn, "texelsInTheEyeOpeningsOrBehindTheLips": n_hidden, "texelsLeftFlat": n_flat, "grooveStraightIn": groove, "texelsOfTheNeckUnderTheCut": n_neck,
            "showingSkinOnHisSkin": {"how": "texels of the drawing in a triangle of this net's showing skin whose place of his surface lies on his skin; the facings read at every 7th of them through the stored normal picture as the page reads it (no tangents in the file, the frame built at each pixel from the triangle's UVs and the facing between its corners)",
                                     "turnFromThisNetsOwnFacingToHisShadedFacingDegrees": {"middle": round(float(np.median(turn)), 2), "p95": round(float(np.percentile(turn, 95)), 2)},
                                     "turnFromThisNetsShadedFacingToHisShadedFacingDegrees": {"middle": round(float(np.median(turn_shaded)), 2), "p95": round(float(np.percentile(turn_shaded, 95)), 2), "most": round(float(turn_shaded.max()), 2), "read": int(len(turn_shaded))},

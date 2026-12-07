@@ -11,7 +11,8 @@
  "placeEveryM": 0.00025,
  "hisSurfaceBeyondM": 0.012,
  "behindM": 0.0005,
- "flat": {"withinOfTheMiddle": 2.5, "blueAtLeast": 252, "shareOfATriangle": 0.8, "placesInATriangle": 28},
+ "flat": {"withinOfTheMiddle": 2.5, "blueAtLeast": 252, "shareOfATriangle": 0.8, "placesInATriangle": 28, "hisFacingOffDeg": 2.0},
+ "flatNote": "added after the first trial was read, a reading with NO bar: of the showing triangles with a flat normal picture, those at whose middle his own facing (his triangles' facing at his nearest place) stands more than flat.hisFacingOffDeg off this net's facing. MEASURED on the trial: the texels' test (red and green within 2.5 of 127.5, about 1.1 degrees) cannot tell a texel the build gave no facing from a texel where his facing IS the net's; on film the triangles still counted flat stand a middle 0.9 degrees off his facing where the other showing triangles stand a middle 4.4 to 4.7 degrees off. The bound count and its bar of 0 stand as they were",
  "bar": {"film": {"lumOffHisStraightIn": 4.0, "showingTrianglesWithAFlatNormalPicture": 0}, "rough": {"lumOffHisStraightIn": 4.0, "showingTrianglesWithAFlatNormalPicture": 0}},
  "barNote": "each eye on each tier: the file's lum over the groove, the build's tone taken out, lies within 4.0 of his lum straight in; and no showing triangle has a flat normal picture. Both bars were set before any trial of their mend was read"
 }

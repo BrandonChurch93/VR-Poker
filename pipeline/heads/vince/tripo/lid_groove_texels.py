@@ -130,15 +130,18 @@ for tier in ("film", "rough"):
         assert nn == FL["placesInATriangle"]
         mid = P[Tn].mean(1); dm, nm_ = tree.query(mid); sdm = ((mid - H[nm_]) * N[nm_]).sum(1); showing = (kind[nm_] == 1) & (dm < C["reachM"]) & (sdm > -C["behindM"])
         flat_t = showing & (fl / nn >= FL["shareOfATriangle"]); area = np.linalg.norm(np.cross(B - A, D - A), axis=1) / 2 * 1e6
+        nmid = unit(VN[Tn].sum(1)); off = np.degrees(np.arccos(np.clip((nmid * N[nm_]).sum(1), -1, 1))); flat_off = flat_t & (off > FL["hisFacingOffDeg"])
         r.update({"trianglesRead": int(len(Tn)), "ofThemShowing": int(showing.sum()), "showingTrianglesWithAFlatNormalPicture": int(flat_t.sum()), "theirAreaMm2": round(float(area[flat_t].sum()), 1), "showingAreaMm2": round(float(area[showing].sum()), 1),
+                  "noBar": {"ofThoseWhereHisFacingStandsOverHisFacingOffDegOffTheNets": int(flat_off.sum()), "theirAreaMm2": round(float(area[flat_off].sum()), 1),
+                            "middleDegOffHisFacing": {"theFlatOnes": round(float(np.median(off[flat_t])), 2) if flat_t.any() else None, "theOtherShowingOnes": round(float(np.median(off[showing & ~flat_t])), 2)}},
                   "flatBar": bar_f, "flatMet": None if bar_f is None else bool(flat_t.sum() <= bar_f)})
         if r["flatMet"] is False:
             not_met.append("%s %s: %d showing triangles with a flat normal picture (%.1f mm2 of %.1f), bar %d" % (tier, side, flat_t.sum(), area[flat_t].sum(), area[showing].sum(), bar_f))
         rows[tier]["eyes"][side] = r
-        print("%-5s %-5s %d places, %d over the groove (%d with his skin straight in, deepest %s mm); lum: the file %s, the build's tone %s, his nearest %s, his straight in %s; off his nearest %s, off his straight in %s (bar %s); showing triangles %d, of them with a flat normal picture %d, %s mm2 (bar %s)" % (
-            tier, side, r["placesRead"], r["ofThemOverTheGroove"], r["ofThoseWithHisSkinStraightIn"], r.get("deepestStraightInMm"), r.get("theFilesLumThere"), r.get("theBuildsToneLum"), r.get("hisLumAtHisNearestPlace"), r.get("hisLumStraightIn"), r.get("lumOffHisNearestPlace"), r.get("lumOffHisStraightIn"), bar, r["ofThemShowing"], r["showingTrianglesWithAFlatNormalPicture"], r["theirAreaMm2"], bar_f))
+        print("%-5s %-5s %d places, %d over the groove (%d with his skin straight in, deepest %s mm); lum: the file %s, the build's tone %s, his nearest %s, his straight in %s; off his nearest %s, off his straight in %s (bar %s); showing triangles %d, of them with a flat normal picture %d, %s mm2 (bar %s), of those %d with his facing over %s degrees off the net's (no bar)" % (
+            tier, side, r["placesRead"], r["ofThemOverTheGroove"], r["ofThoseWithHisSkinStraightIn"], r.get("deepestStraightInMm"), r.get("theFilesLumThere"), r.get("theBuildsToneLum"), r.get("hisLumAtHisNearestPlace"), r.get("hisLumStraightIn"), r.get("lumOffHisNearestPlace"), r.get("lumOffHisStraightIn"), bar, r["ofThemShowing"], r["showingTrianglesWithAFlatNormalPicture"], r["theirAreaMm2"], bar_f, r["noBar"]["ofThoseWhereHisFacingStandsOverHisFacingOffDegOffTheNets"], FL["hisFacingOffDeg"]))
 print("\n".join(not_met) if not_met else "all bound readings met")
 json.dump({"what": C["what"], "commit": commit, "changes": "zero +changes" if str(changes) == "0" else "+%s changes" % changes, "headMirrored": False,
            "ran": "python3 -B pipeline/heads/vince/tripo/lid_groove_texels.py <folder with the pair> <Brandon's file> <out json> <commit> <changes>",
-           "brandonsFile": {"sha256": K["sha256"], "inGit": False}, "pair": blobs, "bar": C["bar"], "barNote": C["barNote"], "rows": rows, "notMet": not_met}, open(out, "w"), indent=1)
+           "brandonsFile": {"sha256": K["sha256"], "inGit": False}, "pair": blobs, "bar": C["bar"], "barNote": C["barNote"], "flatNote": C["flatNote"], "rows": rows, "notMet": not_met}, open(out, "w"), indent=1)
 sys.exit(1 if not_met else 0)

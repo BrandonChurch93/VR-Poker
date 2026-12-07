@@ -480,6 +480,17 @@
   ],
   "eyeFrontWithinM": 0.006,
   "lidClearM": 0.0004,
+  "grooveStraightIn": {
+   "withinM": 0.045,
+   "aboveM": 0.008,
+   "overM": 0.0005,
+   "restM": 0.0002,
+   "deepM": 0.0065,
+   "marchM": 0.0001,
+   "behindM": 0.0005,
+   "reachM": 0.004,
+   "note": "lead's B2172 (3), B2255 (2): the slab with a box on the top of the upper lid. MEASURED on 85191cf9's pair: his file has a groove above each upper lid (about 3 mm wide, up to 4.55 mm deep along this net's facing) that this net of about 2 mm a triangle on film bridges. A texel on the bridge took his NEAREST place (lead's B1185 (3)), which is a place on one of the groove's walls and never its floor, so the colour picture held his lum 128.1 and 127.7 (film, left and right) where straight in he shows 121.8 and 111.2. Moving the points onto his surface was tried and dropped: it met lid_on_his_surface.py and turned 7 and 2 triangles over at eyeLookInLeft and eyeLookInRight on film, against look_side_turned.py's bar of 0. So a texel of the skin within withinM of a ball's middle and over it by aboveM, that stands over overM before his surface, takes what his file shows STRAIGHT IN along this net's own facing: the first place, going in by marchM up to deepM, that stands restM or less before his skin. THIS DEPARTS from B1185 (3) for those texels alone and is a trial until the lead rules. Second: a texel whose triangle has a corner classed as inside an eye opening (the old head's socket) was given no facing of his, the normal picture left flat there, though it may stand on his skin; where it stands within reachM of his skin and no more than behindM behind it, it now takes his facing like the skin beside it. Its colour stays by the opening's rule (his skin's places that are not his painted lashes' dark). No point and no shape moves. lid_groove_texels.py is the row"
+  },
   "unturn": {
    "rings": 1,
    "ringsMost": 12,
