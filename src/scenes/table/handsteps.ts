@@ -88,6 +88,11 @@ export const STEPS = {
   aloneLeastSeconds: 0.2,
   /** A thing that goes alone with a way from a hand still on it (`HandMove.ride`) starts no slower than this, in metres a tick. */
   goLeastFirstStepM: 0.01,
+  /**
+   * After a LATE let go the slide takes no less than this share of its own length, in ticks (the lead's
+   * B2813 (2)(c), B2901 (3)). Read by nothing yet: the rows of tests/table.touchlate.test.ts come first.
+   */
+  lateLeastShare: 0.75,
 } as const;
 
 const givers = new Map<ManName, StepsGiver>();
