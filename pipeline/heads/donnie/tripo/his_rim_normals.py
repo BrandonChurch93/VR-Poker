@@ -19,6 +19,8 @@ the far skin's normal toward the way out; negative = toward the hair); its lean 
 Per band and way it says as well the band's mean drawn normal AGAINST THE FAR SKIN OF THAT WAY: its three parts along that far skin's
 normal, along the band's mean way out laid square to it, and along the cross of the two (for the front edge that cross lies downward);
 this is the lean a trial carries from his edge to ours.
+OURS AGAINST HIS AT THE SAME PLACE (B1442): each skin texel of ours within the far band's end of our hair's edge, the angle between the
+normal it draws and the mean of the normals his file draws on his skin samples within half a texel of its place; by band of mm out.
 What it cannot say: what a px shows (the page reads the picture between its smaller copies), how the rim looks, or which lamp lights it.
 """
 import argparse, hashlib, io, json, os, sys
@@ -67,7 +69,8 @@ e1 = P[T[:, 1]] - P[T[:, 0]]; e2 = P[T[:, 2]] - P[T[:, 0]]; d1 = UV[T[:, 1]] - U
 T, e1, e2, d1, d2, No, uv = T[ok], e1[ok], e2[ok], d1[ok], d2[ok], No[ok], uv[ok]; Tr, Br = bn.frame(e1, e2, d1, d2, No)
 tx = lambda uv, w, h: (np.clip((uv[:, 1] % 1.0 * h).astype(int), 0, h - 1), np.clip((uv[:, 0] % 1.0 * w).astype(int), 0, w - 1))
 yy, xx = tx(uv, w, h); drawn = bn.shaded(Tr, Br, No, nor[yy, xx] / 255.0, scale, False); yc, xc = tx(uv, wc, hc)
-rep['his'] = dict(file=os.path.basename(a.his), sha256=sha(a.his), trianglesInTheBox=int(len(T)), pictures=dict(colour=[wc, hc], normal=[w, h], normalScale=scale), **read(dict(place=P[T].mean(1), paint=col[yc, xc], drawn=drawn, stored=No)))
+hisS = dict(place=P[T].mean(1), paint=col[yc, xc], drawn=drawn, stored=No)
+rep['his'] = dict(file=os.path.basename(a.his), sha256=sha(a.his), trianglesInTheBox=int(len(T)), pictures=dict(colour=[wc, hc], normal=[w, h], normalScale=scale), **read(hisS))
 del P, T, N, UV, col, nor
 # ---- ours: every texel's middle under a skin row
 R = bn.skin_of(a.glb, a.material); J, B = R['J'], R['B']; P, N, UV, T = R['P'], R['N'], R['UV'], R['T']; part = R.get('part', np.zeros(len(P), int)); mat = next(m for m in J['materials'] if m['name'] == a.material); col, nor, scale = pics(J, B, mat); h, w = nor.shape[:2]
@@ -86,6 +89,17 @@ tt, wt, yy, xx, place = tt[m], wt[m], yy[m], xx[m], place[m]; e1 = P[T[:, 1]] - 
 No = bn.unit((N[T[tt]] * wt[:, :, None]).sum(1)); Tr, Br = bn.frame(e1[tt], e2[tt], d1[tt], d2[tt], No); drawn = bn.shaded(Tr, Br, No, nor[yy, xx] / 255.0, scale, False)
 mmPerTexel = float(np.median(np.linalg.norm(e1[rows], axis=1) / np.maximum(np.linalg.norm(d1[rows] * np.array([w, h]), axis=1), 1e-9)) * 1000)
 rep['ours'] = dict(file=os.path.basename(a.glb), sha256=sha(a.glb), skinRowsInTheBox=int(len(rows)), pictures=dict(normal=[w, h], normalScale=scale), mmATexelOnTheseRowsMiddle=round(mmPerTexel, 3), **read(dict(place=place, paint=col[yy, xx], drawn=drawn, stored=No), hairLeftOut=True))
+# ---- ours against his at the same place (B1442): each skin texel of ours within the far band's end of our hair's edge, against the mean drawn normal of his SKIN samples within half a texel of its place
+pa = col[yy, xx].astype(float); oh = pa @ LUM < 60; osk = (pa[:, 0] > 110) & (pa[:, 0] - pa[:, 2] > 30) & (pa[:, 1] > 90); hp = hisS['paint'].astype(float); hsk = (hp[:, 0] > 110) & (hp[:, 0] - hp[:, 2] > 30) & (hp[:, 1] > 90)
+if oh.any() and osk.any() and hsk.any():
+    dO, _ = cKDTree(place[oh]).query(place[osk]); dO = dO * 1000; near = dO <= f1; Pq = place[osk][near]; Dq = drawn[osk][near]; dq = dO[near]; ht = cKDTree(hisS['place'][hsk]); nb = ht.query_ball_point(Pq, mmPerTexel / 2000.0)
+    has = np.array([len(v) > 0 for v in nb]); hm = np.array([bn.unit(hisS['drawn'][hsk][v].sum(0)) if len(v) else [0, 0, 1.0] for v in nb]); ang = deg(Dq, hm); rows_ = []
+    for b0, b1 in zip(bands[:-1], bands[1:]):
+        mb = (dq >= b0) & (dq < b1) & has
+        if mb.any(): rows_.append(dict(mmOutOfOurHairsEdge=[b0, b1], texels=int(mb.sum()), degFromHis=dict(mean=round(float(ang[mb].mean()), 1), middle=round(float(np.median(ang[mb])), 1), most=round(float(ang[mb].max()), 1))))
+    rep['oursAgainstHisAtTheSamePlace'] = dict(says="each skin texel of ours within %.1f mm of our hair-painted texels: the angle between the normal it draws and the mean of the normals his file draws on his SKIN samples within half a texel of ours (%.3f mm) of its place in the head's frame. Texels with none of his skin samples that near (his hair stands there) are left out and counted" % (f1, mmPerTexel / 2),
+                                               texels=int(len(dq)), withHisSkinThatNear=int(has.sum()), degFromHis=dict(mean=round(float(ang[has].mean()), 1), middle=round(float(np.median(ang[has])), 1), most=round(float(ang[has].max()), 1)), byBand=rows_)
+    print('ours against his at the same place:', json.dumps(rep['oursAgainstHisAtTheSamePlace']['degFromHis']), 'texels', int(has.sum()), 'of', len(dq)); [print('  ', r_) for r_ in rows_]
 for k in ('his', 'ours'):
     r = rep[k]; print(k, 'sha256', r['sha256'][:8], 'samples', r['samples'], 'hair', r['hair'], 'skin', r['skin'])
     for wn in ('front', 'foot'):

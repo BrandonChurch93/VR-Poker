@@ -1973,5 +1973,101 @@
     }
    ]
   }
+ },
+ "oursAgainstHisAtTheSamePlace": {
+  "says": "each skin texel of ours within 4.0 mm of our hair-painted texels: the angle between the normal it draws and the mean of the normals his file draws on his SKIN samples within half a texel of ours (0.342 mm) of its place in the head's frame. Texels with none of his skin samples that near (his hair stands there) are left out and counted",
+  "texels": 456,
+  "withHisSkinThatNear": 94,
+  "degFromHis": {
+   "mean": 16.0,
+   "middle": 5.3,
+   "most": 78.2
+  },
+  "byBand": [
+   {
+    "mmOutOfOurHairsEdge": [
+     0.5,
+     0.75
+    ],
+    "texels": 6,
+    "degFromHis": {
+     "mean": 44.1,
+     "middle": 46.7,
+     "most": 68.4
+    }
+   },
+   {
+    "mmOutOfOurHairsEdge": [
+     0.75,
+     1.0
+    ],
+    "texels": 3,
+    "degFromHis": {
+     "mean": 26.0,
+     "middle": 15.0,
+     "most": 56.9
+    }
+   },
+   {
+    "mmOutOfOurHairsEdge": [
+     1.0,
+     1.25
+    ],
+    "texels": 1,
+    "degFromHis": {
+     "mean": 78.2,
+     "middle": 78.2,
+     "most": 78.2
+    }
+   },
+   {
+    "mmOutOfOurHairsEdge": [
+     1.25,
+     1.5
+    ],
+    "texels": 12,
+    "degFromHis": {
+     "mean": 27.7,
+     "middle": 16.6,
+     "most": 67.6
+    }
+   },
+   {
+    "mmOutOfOurHairsEdge": [
+     1.5,
+     2.0
+    ],
+    "texels": 12,
+    "degFromHis": {
+     "mean": 27.1,
+     "middle": 19.5,
+     "most": 55.5
+    }
+   },
+   {
+    "mmOutOfOurHairsEdge": [
+     2.0,
+     3.0
+    ],
+    "texels": 30,
+    "degFromHis": {
+     "mean": 12.4,
+     "middle": 5.0,
+     "most": 46.2
+    }
+   },
+   {
+    "mmOutOfOurHairsEdge": [
+     3.0,
+     4.0
+    ],
+    "texels": 30,
+    "degFromHis": {
+     "mean": 1.8,
+     "middle": 0.9,
+     "most": 21.6
+    }
+   }
+  ]
  }
 }
