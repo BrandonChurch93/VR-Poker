@@ -2585,3 +2585,13 @@ All MEASURED on `a06ad906f3f76394233b1aea113d2205bf2e9fb1`, alone on the joiner'
 - MEASURED on 5502fde7: `npx tsc --noEmit` 0; `npx vitest run --project unit tests/men.headturn tests/men.lookstand tests/scene.sal.b707-sip-look`, 3 files, 19 passed of 19, 0 failed, 158.16 s. Pushed as agent/whole-game-scratch-next20.
 - Row 4 stays failed on 5502fde7 (the shop's builder's own commit, B2087 (5)). Not read on 5502fde7: every other file.
 - MEASURED on 60d1d2a8 (the packer's 8fe7f9e7): `npx vitest run --project browser tests/table.far`, 1 file, 4 passed of 4, 143.96 s.
+
+### 9:51 PM MT Dec 6: rows 5 and 6 on next20; the browser-list commit; the batch after next20 begun
+
+- Row 5 (STATED by the third reader on 4a9d9ac8, then MEASURED by me): tests/men.test "a line whose act is an action of the table … as he begins the line", line 625, 7 done of 10 where the row allows 2 misses. Mover MEASURED (`npx vitest run --project unit tests/men.test`, 1 file, 27 rows): 23e7abd1 27 passed; a7c24d7b (the talk's 26f44378) 26 passed, 1 failed. A rule, not a pin: nothing changed; sent to the lead (931), the men's builder, the talk's builder.
+- Row 6 (STATED by the third reader on 4a9d9ac8): tests/hands.twohand "grants at most one owner …", line 172, the loose card 34.75 mm from where it was laid (bar 0.5 mm). Mover UNKNOWN; halving queued (d1a42153, 0680037f, 23e7abd1, 7585d666).
+- MEASURED on e2151a14: `npx vitest run --project unit tests/sound. tests/tools. tests/capture.`, 71 files, 976 rows, 968 passed, 8 failed, 275.07 s: tests/capture.focus 7 rows (the page's a06bd7f6, mended by 8805fbe8) and tests/tools.media's clip row on my machine's disk ("Only 4.9 GB of disk is free; work.freeDiskGb asks for 5"; df 5,241 MB free; .git 71 packs, 8.03 GiB).
+- The join's commit 389dbef638a548816311a7b238e250673d6b216f on 5502fde7 (B2107 (4)), vite.config.ts alone: tests/world.donnie.sockets, tests/world.eye.knee, tests/world.sal.sockets, tests/world.vince.eyewhite into the browser list (26 -> 30 files). Not pushed; counts before and after and the world files queued.
+- Batch after next20 on 5502fde7, each its own merge: 56ca499d (Sal's 08a9b498, 7 files), 7585d666 (the hands' 1712449a, 82 files, all under the hands' names; pushed as agent/whole-game-scratch-next21), 1aac1414 (the packer's c1cc4cf6, 2 files; named without the three night files, told to the lead), b2786599 (merge of 389dbef6). The back reader reads 56ca499d (Sal's names) and 7585d666 (the hands' names).
+- Not taken: the page's e56c7ea0 (no three night files named; touches src/capture/api.ts).
+- B486 slip, mine: (929) was headed 9:42 PM while the clock read 9:38:53 before it and 9:40:30 after.
