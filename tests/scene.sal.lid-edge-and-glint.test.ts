@@ -130,7 +130,7 @@ for m in g["meshes"]:
                 "shelfMinG": int(cmr[shelf, 1].min()),
                 "nrmSpikes": int((ndev[lid_all] > 75.0).sum()),
                 "nrmMaxDev": float(ndev[lid_all].max()),
-                "ocPale": int((lum_a[oc_wide] > 150).sum()),
+                "ocPale": int((lum_a[oc_wide] > 120).sum()),
                 "ocMaxLum": float(lum_a[oc_wide].max()),
                 "ocMinMrG": int(cmr[oc_wide, 1].min()),
                 "ocNrmSpikes": int((ndev[oc_wide] > 50.0).sum()),
@@ -166,7 +166,7 @@ describe("B1830 (3): Sal rough/film lower-lid specks, shelf roughness, and film 
     expect(s.nrmMaxDev).toBeLessThanOrEqual(75);
   });
 
-  it("rough: outer-corner wide box has 0 pale specks (>150 lum), matte roughness (>=210), and 0 normal spikes (>50 dev) (B1850 (4)(b) / B2474 (3)(a))", () => {
+  it("rough: outer-corner wide box has 0 pale specks (>120 lum), matte roughness (>=210), and 0 normal spikes (>50 dev) (B1850 (4)(b))", () => {
     const s = measureGlb("public/assets/men/sal-head.rough.glb");
     console.log(`MEASURED B1850 (4)(b) rough outer corners: ocPale=${s.ocPale} (maxLum=${s.ocMaxLum.toFixed(1)}), ocMinMrG=${s.ocMinMrG}, ocNrmSpikes=${s.ocNrmSpikes}`);
     expect(s.ocPale).toBe(0);
