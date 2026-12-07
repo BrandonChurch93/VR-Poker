@@ -999,12 +999,16 @@ def main():
         ol = ol.get(a.tier, ol) if isinstance(ol.get(a.tier), dict) else ol
         to = np.array(ol.get("toward", [0.0, 0.5, 1.0]), float); to /= np.linalg.norm(to)
         turned = 0
+        # `towardByPart` {"3": [x, y, z]} (B2413 (1)): a part's own direction in place of `toward` (Vince's tongue turned toward the back
+        # of the mouth, so that the lamp over the table no longer lights its top; the hollow keeps its own direction).
+        tby = {str(k): np.array(v, float) / np.linalg.norm(v) for k, v in ol.get("towardByPart", {}).items()}
         for prt, shr in ol.get("parts", {"5": 1.0}).items():
             sel = np.nonzero(pp == int(prt))[0]
-            v = (1 - float(shr)) * pn[sel] + float(shr) * to
+            v = (1 - float(shr)) * pn[sel] + float(shr) * tby.get(str(prt), to)
             pn[sel] = v / np.maximum(np.linalg.norm(v, axis=1), 1e-12)[:, None]
             turned += len(sel)
         report["oneLight"] = {"toward": [round(float(x), 3) for x in to], "parts": ol.get("parts", {"5": 1.0}), "pointsTurned": turned}
+        if tby: report["oneLight"]["towardByPart"] = {k: [round(float(x), 3) for x in v] for k, v in tby.items()}
     # tongueSpread's `normalsToTop` (share; off unless named): the spread sides and shoulders take the mean normal of their
     # rings' top points by this share, so that the flank is lit as the tongue's top is and not as a wall (WS2, C5.05: the
     # flank stood dark red to near black in the corner box).
