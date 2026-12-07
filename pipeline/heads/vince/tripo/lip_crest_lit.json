@@ -1,9 +1,71 @@
 {
- "what": "the head's own skin showing lit inside the open mouth at the laugh's peak (lead's B2833 (1)): by the mouth's builder's still (his proofb29.mjs: the game's room, the seat's eye at 13.3 degrees upright, line C6.21 at the voice's peak, 1280 by 720) and his paint (his maskloop.py's flat colours by part) with one colour more, blue on the skin the head's file names in extras.skinBehindTheLips, so that the lower lip's crest shows in the paint as the line where the blue runs out. lip_crest_lit.sh draws the lit still and the painted still of each tier and counts.",
+ "what": "the head's own skin showing lit inside the open mouth at the laugh's peak (lead's B2833 (1), B2862 (2)): by the mouth's builder's still (his proofb29.mjs: the game's room, the seat's eye at 13.3 degrees upright, line C6.21 at the voice's peak, 1280 by 720) and his paint (his maskloop.py's flat colours by part) with one colour more, blue on the skin the head's file names in extras.skinBehindTheLips, so that the lower lip's crest shows in the paint as the line where the blue runs out. lip_crest_lit.sh draws the lit still and the painted still of each tier and counts.",
  "lumOver": 60,
  "lum": "Rec. 709 luma of the lit still's 8 bit values",
- "underTheLowerRow": {"boxPx": [520, 520, 720, 640], "what": "in each column of the box that holds px of the lower row (green in the paint): the px of the head's skin from under the row's lowest px down to the lowest px with blue in it, lit over lumOver. The box is the mouth's builder's crop, STATED by him as read by eye.", "barPx": 0},
- "theLeftCornersFold": {"boxPx": [430, 410, 560, 530], "what": "the px of the box with blue in them, lit over lumOver; the thin line under the upper lip is in this box and in this count. The box is the mouth's builder's crop, STATED by him as read by eye.", "barPx": 0},
- "still": {"man": "Vince", "line": "C6.21", "face": "laugh", "preset": "hand.before-draw", "w": 1280, "h": 720, "cam": "0,1.25,0.898,-0.827,1.26,0,13.3", "uprightDeg": 13.3},
- "onThePairOf85191cf9": {"read": "before this file was committed, on stills drawn in scratch over the game's merge b09bcdfe5", "film": {"underTheLowerRow": 326, "theLeftCornersFold": 404}, "rough": {"underTheLowerRow": 134, "theLeftCornersFold": 216}}
+ "underTheLowerRow": {
+  "boxPx": [
+   520,
+   520,
+   720,
+   640
+  ],
+  "what": "in each column of the box that holds px of the lower row (green in the paint): the px of the head's skin from under the row's lowest px down to the lowest px with blue in it, lit over lumOver. The box is the mouth's builder's crop, STATED by him as read by eye.",
+  "barPx": 0
+ },
+ "theLeftCornersFold": {
+  "boxPx": [
+   430,
+   410,
+   560,
+   530
+  ],
+  "what": "the px of the box with blue in them, lit over lumOver; the thin line under the upper lip is in this box and in this count. The box is the mouth's builder's crop, STATED by him as read by eye.",
+  "barPx": 0
+ },
+ "still": {
+  "man": "Vince",
+  "line": "C6.21",
+  "face": "laugh",
+  "preset": "hand.before-draw",
+  "w": 1280,
+  "h": 720,
+  "cam": "0,1.25,0.898,-0.827,1.26,0,13.3",
+  "uprightDeg": 13.3
+ },
+ "onThePairOf85191cf9": {
+  "read": "on stills drawn over the game's merge b09bcdfe5; the first two boxes from 5576ea27 (record in pipeline/look/bench/vince_head_tripo), the two new ones in scratch before this file's commit",
+  "film": {
+   "underTheLowerRow": 326,
+   "theLeftCornersFold": 404,
+   "theRightCornersFold": 344,
+   "overTheUpperRow": 52
+  },
+  "rough": {
+   "underTheLowerRow": 134,
+   "theLeftCornersFold": 216,
+   "theRightCornersFold": 383,
+   "overTheUpperRow": 11
+  }
+ },
+ "theRightCornersFold": {
+  "boxPx": [
+   690,
+   410,
+   790,
+   530
+  ],
+  "what": "as the left corner's, in the box round the mouth's other corner on the still (the lead's B2862 (2)); the box is mine, laid on 85191cf9's still: the left corner's box's rows, the columns from 690 to 790 (the stick leaves the mouth there).",
+  "barPx": 0
+ },
+ "overTheUpperRow": {
+  "boxPx": [
+   560,
+   410,
+   690,
+   530
+  ],
+  "what": "the strip under the upper lip and the skin over the upper row (the lead's B2862 (2)): between the two corners' boxes, in each column that holds px of the upper row (red in the paint), the px with blue in them that stand no lower than the row's lowest px, lit over lumOver.",
+  "barPx": 0
+ },
+ "wideReading": "a px has blue in it from 12 in 100 of blue upward, so the counts reach into the triangles that join the skin behind the lips to the skin before it; the lead's B2862 keeps this reading until the bars are met."
 }
