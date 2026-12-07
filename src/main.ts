@@ -142,6 +142,7 @@ const makeStage = (): Api => {
     view: address.camera,
     captions: address.captions,
     diagnostic: address.view,
+    continuousIdle: address.stats || mode === "probe",
     onHeadsetEnd: () => {
       sound.standUp();
       // The page is told (Page.onSessionEnd): it shows "Sit down" again.

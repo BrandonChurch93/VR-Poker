@@ -69,7 +69,10 @@ export const waitForButtonLines = async (
   const deadline = Date.now() + boundMs;
   while (Date.now() < deadline) {
     await new Promise<void>((resolve) => setTimeout(resolve, pollMs));
-    if (pending.every((id) => sound.isLineLoaded(id))) return { wanted: pending, timedOut: false };
+    const stillPending = pending.filter((id) => !sound.isLineLoaded(id));
+    if (!stillPending.length) return { wanted: pending, timedOut: false };
+    // B2359 (6): re-want still-pending ids on every poll so a line fetched after the 96 MB decoded budget is full decodes inside the bound.
+    sound.want(stillPending);
   }
   return { wanted: pending, timedOut: !pending.every((id) => sound.isLineLoaded(id)) };
 };
