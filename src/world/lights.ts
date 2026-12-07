@@ -35,6 +35,8 @@ export interface MenSkinGradeSpec {
   readonly grade: readonly [number, number, number];
   readonly roughMin: number;
   readonly feltStrength: number;
+  /** Optional film-tier feltStrength override (B2802: Vince film 0.205 clears +12 over-disc floor). */
+  readonly feltStrengthFilm?: number;
   readonly feltLo: number;
   readonly feltHi: number;
   readonly shadowHi: number;
@@ -50,9 +52,33 @@ export interface MenSkinGradeSpec {
 /** B1576 (6) / B1615 (2) / B1801 (4): lamp-scaled warm indirect fill on Sal's brow-to-lid skin band (0.24 + 0.12 = 0.36). */
 export const SAL_BROW_BAND_STRENGTH = 0.36;
 
-/** B1724 (1)-(2): lamp-scaled indirect fill on Vince's brow-to-lid socket band (both tiers), cool-neutral tinted so socket G/R stays near V1/F2 rather than orange-red. */
-export const VINCE_BROW_BAND_STRENGTH = 0.25;
+/** B1724 (1)-(2) / B2765 (2) / B2802: lamp-scaled indirect fill on Vince's brow-to-lid socket band (0.42x of 0.25 = 0.105, both tiers), cool-neutral tinted so socket G/R stays near V1/F2 rather than orange-red. */
+export const VINCE_BROW_BAND_STRENGTH = 0.105;
 export const VINCE_BROW_BAND_TINT: readonly [number, number, number] = [0.455, 1.138, 1.23];
+
+/** B2765 (2) / B2802 floors for Vince's upper-lid fold and brow band across rough and film tiers. */
+export const VINCE_LID_FOLD_FLOORS = {
+  maxPctSkinUnderLum15: 2.0,
+  minBrowLowerOutlineStep: 50,
+  minLumOverDisc: 12,
+} as const;
+
+export const checkVinceLidFoldFloors = (m: {
+  pctSkinUnderLum15: number;
+  browLowerOutlineStep?: number;
+  minLumOverDisc: number;
+}): string[] => {
+  const failed: string[] = [];
+  if (m.pctSkinUnderLum15 > VINCE_LID_FOLD_FLOORS.maxPctSkinUnderLum15) failed.push("fold_lt15");
+  if (
+    m.browLowerOutlineStep !== undefined &&
+    m.browLowerOutlineStep < VINCE_LID_FOLD_FLOORS.minBrowLowerOutlineStep
+  ) {
+    failed.push("brow_step");
+  }
+  if (m.minLumOverDisc < VINCE_LID_FOLD_FLOORS.minLumOverDisc) failed.push("over_disc");
+  return failed;
+};
 
 /** B1761 (2): lamp-scaled shade-modulated indirect fill on Donnie's brow-to-lid socket band (both tiers), skin-matched tint so hue stays within 2 deg of cheek. */
 export const DONNIE_BROW_BAND_STRENGTH = 0.12;
@@ -81,7 +107,8 @@ export const MEN_SKIN_GRADE: Readonly<Record<"sal" | "vince" | "donnie", MenSkin
   vince: {
     grade: [0.54, 0.76, 0.86],
     roughMin: 0.95,
-    feltStrength: 0.31,
+    feltStrength: 0.161,
+    feltStrengthFilm: 0.205,
     feltLo: -0.24,
     feltHi: 0.52,
     shadowHi: 0.36,
@@ -1035,10 +1062,14 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
           const wrapBase = !DONNIE_WRAP_OFF && manKey === "donnie" ? (HEAD_WRAP_BY_MAT.donnie_clay_face ?? 0) : 0;
           const donnieHairMaskOn = !DONNIE_HAIR_OFF && manKey === "donnie";
           const skinGradeOn = !MEN_GRADE_OFF;
+          const headFeltStrength =
+            frame.tier === "film" && skinSpec.feltStrengthFilm !== undefined
+              ? skinSpec.feltStrengthFilm
+              : skinSpec.feltStrength;
           const prevCompile = mat.onBeforeCompile;
           const prevKey = mat.customProgramCacheKey?.bind(mat);
           mat.customProgramCacheKey = () =>
-            `${prevKey ? prevKey() : ""}|headSkinV3:${manKey}:${mat.name}${skinGradeOn ? "|sg3" : ""}${salRimOn ? "|sr2" : ""}${manKey === "sal" ? "|sb1" : ""}${manKey === "vince" ? "|vb1" : ""}${manKey === "donnie" ? "|db1" : ""}${wrapBase > 0 ? `|hw:${wrapBase}` : ""}${donnieHairMaskOn ? "|dh2" : ""}`;
+            `${prevKey ? prevKey() : ""}|headSkinV3:${manKey}:${mat.name}${skinSpec.feltStrengthFilm !== undefined ? `:${frame.tier}` : ""}${skinGradeOn ? "|sg3" : ""}${salRimOn ? "|sr2" : ""}${manKey === "sal" ? "|sb1" : ""}${manKey === "vince" ? "|vb1" : ""}${manKey === "donnie" ? "|db1" : ""}${wrapBase > 0 ? `|hw:${wrapBase}` : ""}${donnieHairMaskOn ? "|dh2" : ""}`;
           mat.onBeforeCompile = (shader, renderer) => {
             prevCompile?.(shader, renderer);
             shader.uniforms.uHeadFeltLamp = uHeadFeltLamp;
@@ -1127,7 +1158,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
               fs,
               "#include <lights_fragment_end>",
               "world.lights:headSkinLight",
-              `{\n  vec3 hfN = normalize(vHeadFeltWorldNormal);\n  vec3 hfToFelt = normalize(vec3(0.0, 0.72, 0.0) - vHeadFeltWorldPos);\n  float hfFelt = smoothstep(${skinSpec.feltLo.toFixed(3)}, ${skinSpec.feltHi.toFixed(3)}, dot(hfN, hfToFelt));\n  float hfDownCap = 1.0 - ${skinSpec.downCap.toFixed(3)} * ${manKey === "donnie" ? "smoothstep(-0.02, -0.85, hfN.y)" : "smoothstep(-0.10, -0.70, hfN.y)"};\n  float hfPitchCap = 1.0 - ${skinSpec.pitchFade.toFixed(3)} * vHeadFeltBackPitch * smoothstep(-0.02, -0.42, vHeadFeltObjNormalY);\n  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n  float hfShadow = smoothstep(${skinSpec.shadowHi.toFixed(3)}, ${skinSpec.shadowLo.toFixed(3)}, hfDirectY);\n  vec3 hfMouthD = (vHeadRestPos - vec3(${mcx.toFixed(4)}, ${mcy.toFixed(4)}, ${mcz.toFixed(4)})) / vec3(${mrx.toFixed(4)}, ${mry.toFixed(4)}, ${mrz.toFixed(4)});\n  float hfMouthOut = smoothstep(0.75, 1.15, length(hfMouthD));\n  reflectedLight.indirectDiffuse += diffuseColor.rgb * (uHeadFeltLamp * ${skinSpec.feltStrength.toFixed(3)}) * (hfShadow * hfFelt * hfDownCap * hfPitchCap * hfMouthOut);${crownSnippet}${rimSnippet}${salBrowSnippet}${vinceBrowSnippet}${donnieBrowSnippet}${donnieHairSnippet}\n}`,
+              `{\n  vec3 hfN = normalize(vHeadFeltWorldNormal);\n  vec3 hfToFelt = normalize(vec3(0.0, 0.72, 0.0) - vHeadFeltWorldPos);\n  float hfFelt = smoothstep(${skinSpec.feltLo.toFixed(3)}, ${skinSpec.feltHi.toFixed(3)}, dot(hfN, hfToFelt));\n  float hfDownCap = 1.0 - ${skinSpec.downCap.toFixed(3)} * ${manKey === "donnie" ? "smoothstep(-0.02, -0.85, hfN.y)" : "smoothstep(-0.10, -0.70, hfN.y)"};\n  float hfPitchCap = 1.0 - ${skinSpec.pitchFade.toFixed(3)} * vHeadFeltBackPitch * smoothstep(-0.02, -0.42, vHeadFeltObjNormalY);\n  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n  float hfShadow = smoothstep(${skinSpec.shadowHi.toFixed(3)}, ${skinSpec.shadowLo.toFixed(3)}, hfDirectY);\n  vec3 hfMouthD = (vHeadRestPos - vec3(${mcx.toFixed(4)}, ${mcy.toFixed(4)}, ${mcz.toFixed(4)})) / vec3(${mrx.toFixed(4)}, ${mry.toFixed(4)}, ${mrz.toFixed(4)});\n  float hfMouthOut = smoothstep(0.75, 1.15, length(hfMouthD));\n  reflectedLight.indirectDiffuse += diffuseColor.rgb * (uHeadFeltLamp * ${headFeltStrength.toFixed(3)}) * (hfShadow * hfFelt * hfDownCap * hfPitchCap * hfMouthOut);${crownSnippet}${rimSnippet}${salBrowSnippet}${vinceBrowSnippet}${donnieBrowSnippet}${donnieHairSnippet}\n}`,
             );
             if (wrapBase > 0 && !fs.includes("/* world.lights:headSkinWrap */")) {
               fs = fs.replace(
