@@ -4,11 +4,12 @@
 # hairline_step.sh as hairline_step.json now names it; at rest from the seat at 26.3 and at 13.3 degrees upright (the 13.3
 # one aimed at the front hairline). Six numbered cells, three in a row, each row's order drawn by lot; the key goes to
 # the file named last, outside the tree, and into no record. Run from a tree with nothing uncommitted:
-#   bash pipeline/heads/vince/tripo/hairline_lot_proof.sh <a tree of his branch at hisCommit> <Brandon's file> <scratch worktree of the game> <the commit whose built rough file is fit_head.py's> <the pair with the step before> <key file, outside the tree>
+#   bash pipeline/heads/vince/tripo/hairline_lot_proof.sh <a tree of his branch at hisCommit> <Brandon's file> <scratch worktree of the game> <the commit whose built rough file is fit_head.py's> <the pair with the step before> <key file, outside the tree> [the sheet's name, without .jpg]
+# A sheet already in the tree is not drawn again: a later kind's sheet takes a name of its own (lead's B1812 (7)).
 # Two render processes at a time.
 set -uo pipefail
 cd "$(dirname "$0")/../../../.."
-HIS="${1:?his tree}"; SRC="${2:?his file}"; GAME="${3:?the scratch worktree}"; BEFORE="${4:?the commit before}"; MID="${5:?the pair with the step before}"; KEY="${6:?key file}"
+HIS="${1:?his tree}"; SRC="${2:?his file}"; GAME="${3:?the scratch worktree}"; BEFORE="${4:?the commit before}"; MID="${5:?the pair with the step before}"; KEY="${6:?key file}"; SHEET="${7:-vince_tripo_hairline_kinds_by_lot_at26p3_at13p3}"
 export PYTHONDONTWRITEBYTECODE=1
 ROOT="$(pwd)"; NOW="$(git rev-parse HEAD)"; CH="$(git status --porcelain | wc -l)"; WORK="out/work/vince_tripo/${NOW:0:8}/hairlot"
 BUILT=pipeline/heads/vince/tripo/built; OUT=pipeline/look/bench/vince_head_tripo; HERE=pipeline/heads/vince/tripo
@@ -31,10 +32,11 @@ cp $HERE/holes.mjs "$GAME/src/world/bench/holes.mjs"; GAMEC="$(git -C "$GAME" re
     rm -rf "$ROOT/$WORK/$b/stills"; mkdir -p "$ROOT/$WORK/$b/stills"
     node src/world/bench/holes.mjs --tier rough --litonly 1 --place 0,1.2,0.9 --aim -0.83,1.285,0.0 --fov 26.3 --name at26p3 --place2 0,1.2,0.9 --aim2head "$AIM" --aim2follows 1 --fov2 13.3 --name2 at13p3 --ride file --out "$ROOT/$WORK/$b/stills" --faces "$(cat "$ROOT/$WORK/faces.json")" > "$ROOT/$WORK/$b/stills.log" 2>&1
   done )
-python3 - "$WORK" "$OUT" "$NOW" "$CH" "$BEFORE" "$GAMEC" "$GAME" "$MID" "$KEY" <<'P'
+[ -e "$OUT/$SHEET.jpg" ] && { echo "$OUT/$SHEET.jpg stands in the tree; name another" >&2; exit 4; }
+python3 - "$WORK" "$OUT" "$NOW" "$CH" "$BEFORE" "$GAMEC" "$GAME" "$MID" "$KEY" "$SHEET" <<'P'
 import json, random, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
-work, out, now, ch, before, gamec, game, mid, keyfile = sys.argv[1:10]
+work, out, now, ch, before, gamec, game, mid, keyfile, sheetname = sys.argv[1:11]
 C = json.load(open("pipeline/heads/vince/tripo/hairline_step.json")); S = C["proof"]["pxOfACell"]; G = 12
 rng = random.SystemRandom(); what = {"before": f"the rough file of {before}, before the step", "mid": f"the rough file of the pair {mid}", "after": "the same file as the first after the hairline step as hairline_step.json names it"}
 sheet = Image.new("RGB", (3 * S + 2 * G, 2 * S + G), (255, 255, 255)); d = ImageDraw.Draw(sheet); key = {}
@@ -47,7 +49,7 @@ for r, a in enumerate(("at26p3", "at13p3")):
         i += 1; im = Image.open(f"{work}/{b}/stills/rough.rest.{a}.lit.png").convert("RGB").resize((S, S), Image.LANCZOS); x = c * (S + G); y = r * (S + G)
         sheet.paste(im, (x, y)); d.rectangle((x + 8, y + 8, x + 62, y + 62), fill=(255, 255, 255)); d.text((x + 20, y + 10), str(i), fill=(0, 0, 0), font=font)
         key[str(i)] = {"uprightDeg": 26.3 if a == "at26p3" else 13.3, "file": what[b]}
-name = f"{out}/vince_tripo_hairline_kinds_by_lot_at26p3_at13p3.jpg"; sheet.save(name, quality=90)
+name = f"{out}/{sheetname}.jpg"; sheet.save(name, quality=90)
 json.dump({"picture": name, "commit": now, "cells": key}, open(keyfile, "w"), indent=1)
 def git(*a): return subprocess.run(["git", *a], cwd=game, capture_output=True, text=True).stdout.strip()
 T = json.load(open("pipeline/heads/vince/tripo/tripo.json")); M = T["openingProof"]
