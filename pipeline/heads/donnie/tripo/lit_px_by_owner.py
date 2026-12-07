@@ -17,8 +17,11 @@ ap = argparse.ArgumentParser(); ap.add_argument('--lit', required=True); ap.add_
 D = os.path.dirname(os.path.abspath(__file__)); sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest(); L = json.load(open(a.lit))
 assert L['head']['sha256'] == sha(a.glb), 'the reading is of another head file'; assert sha(a.still) in [d['sha256'] for d in L['draws']], 'the still is none of the reading\'s draws'
 held = [tuple(p['at']) for g in L['groups'] for p in g['pxAt'] if p['inDraws'] >= 2]; want = sorted(set((x + dx, y + dy) for x, y in held for dx in (-1, 0, 1) for dy in (-1, 0, 1)))
-part = a.out + '.part.json'; r = subprocess.run([sys.executable, '-B', os.path.join(D, 'held_px_trace.py'), '--still', a.still, '--glb', a.glb, '--px', ';'.join('%d,%d' % p for p in want), '--out', part], capture_output=True, text=True)
-if r.returncode: sys.exit(r.stderr[-800:])
+part = a.out + '.part.json'
+if want:
+    r = subprocess.run([sys.executable, '-B', os.path.join(D, 'held_px_trace.py'), '--still', a.still, '--glb', a.glb, '--px', ';'.join('%d,%d' % p for p in want), '--out', part], capture_output=True, text=True)
+    if r.returncode: sys.exit(r.stderr[-800:])
+else: json.dump(dict(px=[], check='no px is held: nothing was traced'), open(part, 'w'))
 T = json.load(open(part)); os.remove(part); first = {tuple(p['at']): p.get('drawnByThatRule') for p in T['px']}; out = []
 for x, y in held:
     f = first.get((x, y)); nb = sorted(set(first[(x + dx, y + dy)]['triangleRow'] for dx in (-1, 0, 1) for dy in (-1, 0, 1) if (dx or dy) and first.get((x + dx, y + dy)) and first[(x + dx, y + dy)]['draw'] == 'mouth'))
