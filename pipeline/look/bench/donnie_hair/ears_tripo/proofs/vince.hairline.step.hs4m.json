@@ -1,0 +1,274 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hairline_step.py",
+ "head": "vince-head.rough.a291090d.glb",
+ "headSha256": "96aeaba8bfe53223f985c367719dc00fff3588dba55a670e76a8146f6ce7989c",
+ "headBytes": 3517756,
+ "rowsFile": "vince.hairline.rows39.json",
+ "rows": 39,
+ "rowsLargestGapMm": 0.0001,
+ "texelsAMm": 1.36,
+ "margin": 2,
+ "hairNotSkin": true,
+ "patchSha256": "7cb3753a2acbea2685bafe477bced833615a89735a1e9c0b6d89c43709eb6ba2",
+ "out": "hs4m.glb",
+ "outSha256": "5c90bdf914a6b240d1e750118d6a28400c337219fa24f6e1a132b0e4b1b72885",
+ "outBytes": 3530416,
+ "pointsBefore": 7405,
+ "pointsMore": 26,
+ "pointsAfter": 7431,
+ "triangles": 12646,
+ "bytesMore": 12660,
+ "fadeMm": 4.0,
+ "fade": {
+  "tool": "pipeline/look/bench/donnie_hair/tools/hairline_border_fade.py",
+  "head": "vince-head.rough.a291090d.glb",
+  "headSha256": "96aeaba8bfe53223f985c367719dc00fff3588dba55a670e76a8146f6ce7989c",
+  "patch": "patch.npz",
+  "patchSha256": "dee088535681f332929351e66b15f674d3b135c901c129d32ade63e12cde98e9",
+  "fadeMm": 4.0,
+  "rows": 39,
+  "borderSidesTowardAllHairRows": 20,
+  "borderLengthMm": 275.78,
+  "normalTo": "outside",
+  "colour": {
+   "pictureSide": 1024,
+   "patchTexels": 15051,
+   "underTheRows": 8944,
+   "faded": 1997,
+   "meanWeightOfThose": 0.502,
+   "targetsRefusedAsSkin_orNormalsLiftedTo01": 78,
+   "mixesRefusedAsSkin": 1,
+   "marginTexelsFilledAnew": 2289,
+   "texelsChanged": 2579
+  },
+  "normal": {
+   "pictureSide": 1024,
+   "patchTexels": 16941,
+   "underTheRows": 8944,
+   "faded": 2075,
+   "meanWeightOfThose": 0.505,
+   "targetsRefusedAsSkin_orNormalsLiftedTo01": 0,
+   "mixesRefusedAsSkin": 0,
+   "marginTexelsFilledAnew": 2289,
+   "texelsChanged": 3227
+  },
+  "out": "patch.faded.npz",
+  "outSha256": "7cb3753a2acbea2685bafe477bced833615a89735a1e9c0b6d89c43709eb6ba2"
+ },
+ "island": {
+  "tool": "pipeline/look/bench/donnie_hair/tools/hairline_island.py",
+  "head": "vince-head.rough.a291090d.glb",
+  "headSha256": "96aeaba8bfe53223f985c367719dc00fff3588dba55a670e76a8146f6ce7989c",
+  "headBytes": 3517756,
+  "picture": 1024,
+  "box": null,
+  "times": 4.0,
+  "leastTexelsAMm_middleOfAllRows": 0.419,
+  "rows": 39,
+  "rowsAreaMm2": 4833.0,
+  "groups": 2,
+  "pieces": 4,
+  "piecesAt": [
+   [
+    2,
+    2,
+    61,
+    31,
+    false
+   ],
+   [
+    233,
+    2,
+    64,
+    56,
+    false
+   ],
+   [
+    304,
+    2,
+    72,
+    55,
+    false
+   ],
+   [
+    353,
+    232,
+    72,
+    78,
+    false
+   ]
+  ],
+  "texelsAMmAsked": 1.36,
+  "ratioAsked": 0.0,
+  "softTexels": 0.0,
+  "timesAsked": 4.0,
+  "texelsAMmLaid": 1.36,
+  "marginTexels": 2,
+  "rowsLeastTexelsAMm_before_middle_least": [
+   0.163,
+   0.008
+  ],
+  "rowsLeastTexelsAMm_after_middle_least": [
+   1.349,
+   1.201
+  ],
+  "rowsMostTexelsAMm_after_middle_most": [
+   1.369,
+   1.591
+  ],
+  "texelsUnderTheRowsBefore": 1889,
+  "texelsUnderTheRowsAfter": 8944,
+  "texelsOfTheEdgesFilled": 6107,
+  "mmToHisNearestPoint_middle_p95": [
+   1.46,
+   4.81
+  ],
+  "points": 7405,
+  "pointsMore": 26,
+  "trianglesMore": 0,
+  "hisHairPointsLeftOutAsSkinColour_of": [
+   183,
+   89933
+  ],
+  "normalTexelsLaidFlat": 0,
+  "bake": {
+   "texels": 8944,
+   "sigmaTexels": 0.5,
+   "near": 16,
+   "frame": "the split points' tangents made anew, y not turned",
+   "texelsWhereNoneOfHisPointsFacesTheRow_laidFlat": 255,
+   "liftedTo0.1": 0,
+   "bakedAgainstHis_deg_mean_mid_p95": [
+    0.17,
+    0.18,
+    0.3
+   ],
+   "rowsReadingHis": {
+    "hair": 39,
+    "skin": 0,
+    "any": 0
+   },
+   "fairOver": 0.0,
+   "mixedRows": "any",
+   "mixedRowsTexelsReadingHis": {
+    "hair": 0,
+    "skin": 0
+   }
+  },
+  "bakeRuleCheck": {
+   "rows": 400,
+   "texels": 31221,
+   "asThePageDecodes": [
+    23.11,
+    17.68,
+    61.29
+   ],
+   "yTheOtherWay": [
+    24.07,
+    18.75,
+    62.13
+   ],
+   "aFlatPicture": [
+    1.26,
+    0.0,
+    0.0
+   ]
+  },
+  "normalTexelsVacatedFilled": 1890,
+  "normalTexelsVacatedChanged": 1887,
+  "patch": "patch.npz"
+ },
+ "bind": {
+  "tool": "pipeline/look/bench/donnie_hair/tools/hairline_bind.py",
+  "head": "vince-head.rough.a291090d.glb",
+  "headSha256": "96aeaba8bfe53223f985c367719dc00fff3588dba55a670e76a8146f6ce7989c",
+  "headBytes": 3517756,
+  "patch": "patch.npz",
+  "patchSha256": "7cb3753a2acbea2685bafe477bced833615a89735a1e9c0b6d89c43709eb6ba2",
+  "rows": 39,
+  "pieces": 4,
+  "pointsBefore": 7405,
+  "triangles": 12646,
+  "shapesBefore": {
+   "jawOpen": {
+    "largestMoveMm": 63.114,
+    "pointsMoved": 3469,
+    "listed": 3469
+   },
+   "eyeBlinkLeft": {
+    "largestMoveMm": 20.865,
+    "pointsMoved": 803,
+    "listed": 803
+   },
+   "mouthSmileLeft": {
+    "largestMoveMm": 37.679,
+    "pointsMoved": 1947,
+    "listed": 1947
+   }
+  },
+  "pointsMore": 26,
+  "pointsAfter": 7431,
+  "pointsOfTheRowsNowUsedByNoRow": 0,
+  "shapes": 68,
+  "shapeEntriesAdded": 0,
+  "colourWasAsThePatchSays": true,
+  "colourPicture": {
+   "name": "his_colour",
+   "format": "JPEG, the picture's own tables",
+   "bytesWas": 114280,
+   "bytesNow": 113430,
+   "texelsWritten": 15051,
+   "jpegStoredAnew_otherTexelsMoved_mean_p99_most": [
+    0.165,
+    3,
+    35
+   ],
+   "writtenTexelsOffTheirValue_mean_most": [
+    1.976,
+    52
+   ]
+  },
+  "normalWasAsThePatchSays": true,
+  "normalPicture": {
+   "name": "his_normal",
+   "format": "PNG",
+   "bytesWas": 1140401,
+   "bytesNow": 1152247,
+   "texelsWritten": 16941,
+   "writtenTexelsOffTheirValue_mean_most": [
+    0.0,
+    0
+   ]
+  },
+  "out": "hs4m.glb",
+  "outSha256": "5c90bdf914a6b240d1e750118d6a28400c337219fa24f6e1a132b0e4b1b72885",
+  "outBytes": 3530416,
+  "bytesMore": 12660,
+  "shapesAfter": {
+   "jawOpen": {
+    "largestMoveMm": 63.114,
+    "pointsMoved": 3469,
+    "listed": 3469
+   },
+   "eyeBlinkLeft": {
+    "largestMoveMm": 20.865,
+    "pointsMoved": 803,
+    "listed": 803
+   },
+   "mouthSmileLeft": {
+    "largestMoveMm": 37.679,
+    "pointsMoved": 1947,
+    "listed": 1947
+   }
+  },
+  "everyRowStandsWhereItStood": true,
+  "everyShapeMovesEveryRowCornerAsBefore_mostOffM": 0.0,
+  "tangents": {
+   "lengthOffOne_most": 4.5752559740819265e-08,
+   "dotWithNormal_most": 7.204856150577754e-08,
+   "fourthNumbers": [
+    1.0
+   ]
+  }
+ }
+}
