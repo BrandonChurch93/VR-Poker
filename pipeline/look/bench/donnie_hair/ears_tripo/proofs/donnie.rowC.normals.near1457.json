@@ -1,0 +1,84 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/point_normal_to_rows.py",
+ "head": "donnie-head.rough.cb12.glb",
+ "headSha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+ "points": [],
+ "near": {
+  "point": 1457,
+  "withinMm": 30.0,
+  "overDeg": 40.0,
+  "skinPointsOver": [
+   {
+    "point": 5670,
+    "mmFromThePoint": 15.0,
+    "degFromItsSkinRowsMean": 134.8,
+    "skinRows": 5,
+    "atThePlaceOfAHairPoint": false
+   },
+   {
+    "point": 5686,
+    "mmFromThePoint": 10.7,
+    "degFromItsSkinRowsMean": 120.5,
+    "skinRows": 5,
+    "atThePlaceOfAHairPoint": false
+   },
+   {
+    "point": 5590,
+    "mmFromThePoint": 15.3,
+    "degFromItsSkinRowsMean": 78.0,
+    "skinRows": 3,
+    "atThePlaceOfAHairPoint": false
+   },
+   {
+    "point": 5606,
+    "mmFromThePoint": 15.1,
+    "degFromItsSkinRowsMean": 68.6,
+    "skinRows": 6,
+    "atThePlaceOfAHairPoint": false
+   },
+   {
+    "point": 1457,
+    "mmFromThePoint": 0.0,
+    "degFromItsSkinRowsMean": 58.0,
+    "skinRows": 6,
+    "atThePlaceOfAHairPoint": false
+   },
+   {
+    "point": 5677,
+    "mmFromThePoint": 5.7,
+    "degFromItsSkinRowsMean": 48.3,
+    "skinRows": 5,
+    "atThePlaceOfAHairPoint": false
+   },
+   {
+    "point": 1393,
+    "mmFromThePoint": 15.0,
+    "degFromItsSkinRowsMean": 47.3,
+    "skinRows": 10,
+    "atThePlaceOfAHairPoint": false
+   },
+   {
+    "point": 5657,
+    "mmFromThePoint": 15.0,
+    "degFromItsSkinRowsMean": 47.3,
+    "skinRows": 10,
+    "atThePlaceOfAHairPoint": false
+   },
+   {
+    "point": 5653,
+    "mmFromThePoint": 25.5,
+    "degFromItsSkinRowsMean": 45.2,
+    "skinRows": 6,
+    "atThePlaceOfAHairPoint": false
+   },
+   {
+    "point": 5611,
+    "mmFromThePoint": 22.8,
+    "degFromItsSkinRowsMean": 42.5,
+    "skinRows": 6,
+    "atThePlaceOfAHairPoint": false
+   }
+  ]
+ },
+ "pointsChanged": 0
+}
