@@ -3,7 +3,7 @@
 // knock on the felt, a push over the felt, and putting a thing back. Nothing here keeps anything of its own:
 // every answer is read from the list it is given.
 import type { ClockNumbers } from "../../core/tick";
-import type { HandSide, Pose, Quat, Thing, ThingHappening, ThingsSlice, Vec3 } from "../../core/world";
+import type { HandSide, HandState, Pose, Quat, Thing, ThingHappening, ThingsSlice, Vec3 } from "../../core/world";
 import type { ManName, SeatName } from "../../game/events";
 import { config } from "../../core/config";
 import { valueAt } from "../../core/random";
@@ -159,6 +159,48 @@ export const grabbable = (things: ThingsSlice, point: Vec3, radius: number = HAN
   return out.map(({ id, distance, grip }) => ({ id, distance, grip }));
 };
 export const grabNear = (things: ThingsSlice, point: Vec3, radius: number = HAND.grabRadiusM): string | null => grabbable(things, point, radius)[0]?.id ?? null;
+
+// ---- a man's own thing ----
+const MEN_NAMES: ReadonlySet<string> = new Set(["Sal", "Vince", "Donnie"]);
+/** Is the thing a man's own: his glass, his cards, his chips (its `owner` is his name)? */
+export const isMans = (t: Readonly<Thing> | undefined | null): boolean => !!t && typeof t.owner === "string" && MEN_NAMES.has(t.owner);
+/**
+ * THE PLAYER'S HAND CLOSES ON A MAN'S OWN THING (the lead's B2817 (4), Dec 7, 2026: "A row in
+ * world.things.happened when the player's hand closes on a man's own thing (his glass, his cards, his chips),
+ * naming the man and the thing."; B2860 (5): the hands refuse the hold, "and the closing is still told").
+ * Called on the tick a hand closes from open (peanut.ts keeps that tick). One row of what "grabbed" at the
+ * most: `id` the thing, `on` the man, `at` the thing's place, `speed` 0. The thing is not moved, taken or
+ * woken here: it stays his.
+ * Which thing: what the hand holds on that tick, if the hands gave it a man's thing; else, for a hand that
+ * holds nothing, the man's thing nearest the grip point within `HAND.grabRadiusM` (of two as near, the
+ * higher), unless something the hand could take that is no man's is nearer still.
+ */
+export const sayGrabbed = (things: ThingsSlice, hand: Readonly<HandState>): void => {
+  let his: Thing | null = null;
+  if (hand.holds !== null) {
+    const held = thingById(things, hand.holds);
+    if (held && isMans(held)) his = held;
+  } else {
+    const at = gripPointOf(hand.wrist);
+    if (!Number.isFinite(at[0]) || !Number.isFinite(at[1]) || !Number.isFinite(at[2])) return;
+    let best = Infinity;
+    for (const t of things.list) {
+      if (!t || t.where === "away" || t.heldBy !== null || !isMans(t)) continue;
+      const d = reachTo(t, at);
+      if (d > HAND.grabRadiusM || d > best || (d === best && his !== null && t.p[1] <= his.p[1])) continue;
+      best = d;
+      his = t;
+    }
+    if (!his) return;
+    for (const g of grabbable(things, at)) {
+      if (g.id !== FAN_ID && isMans(thingById(things, g.id))) continue;
+      if (g.distance < best) return;
+      break;
+    }
+  }
+  if (!his) return;
+  things.happened.push({ what: "grabbed", id: his.id, at: [his.p[0], his.p[1], his.p[2]], speed: 0, on: his.owner as string });
+};
 
 // ---- hold, carry, let go ----
 const playersFan = (things: ThingsSlice) => cardsOf(things).filter((t) => t.data.seat === "You" && spotOf(t) === "fan");

@@ -33,6 +33,9 @@ const REST_MOST_TICKS = 600;
 const TO_THING: Quat = qAxis([1, 0, 0], Math.PI / 2);
 const TO_HOLD: Quat = qAxis([1, 0, 0], -Math.PI / 2);
 
+/** The opening of the bowl of peanuts, metres: the table's own numbers (peanut.ts, PEANUT.inBowlM and overBowlM; the bowl's radius is 0.064). */
+const OPENING = { inM: 0.06, overM: 0.04 } as const;
+
 const side = (t: Thing): HandSide | null => (t.heldBy === "left" || t.heldBy === "right" ? t.heldBy : null);
 const mine = (t: Thing) => t.kind === "card" && t.data.seat === "You" && spotOf(t) !== "deck" && spotOf(t) !== "discards";
 /**
@@ -374,6 +377,21 @@ export const realTablePort = (): TablePort => {
         still = t.asleep || (t.p[0] === was[0] && t.p[1] === was[1] && t.p[2] === was[2]) ? still + 1 : 0;
       }
       return [t.p[0], t.p[1], t.p[2]];
+    },
+    // The bowl's opening as the table reads it where it makes a peanut (src/scenes/table/peanut.ts on
+    // agent/blender-table, peanutBowlAt and PEANUT; STATED by the table's builder, Dec 7, 2026, 2:50 PM MT): the
+    // table's grip point, in the bowl's own frame no farther than OPENING.inM from its axis, from its underside up
+    // to OPENING.overM over its rim; the bowl on a ground, in no hand, on no way, not taken off, not on its side.
+    openingAt: (world, wrist) => {
+      const at = gripPointOf(wrist);
+      for (const b of world.things.list) {
+        if (!b || b.kind !== "peanut_bowl" || b.where !== "table" || b.heldBy !== null) continue;
+        if (b.data.path || typeof b.data.takeSince === "number" || b.data.tip === true || rot(b.q, [0, 1, 0])[1] < 0.99) continue;
+        const off = rot([-b.q[0], -b.q[1], -b.q[2], b.q[3]], sub(at, b.p));
+        const half = halfOf(b);
+        if (Math.hypot(off[0], off[2]) <= OPENING.inM && off[1] >= -half && off[1] <= half + OPENING.overM) return b.id;
+      }
+      return null;
     },
     solids: (): Solid[] => {
       solid ??= deepFrozen<Solid[]>([

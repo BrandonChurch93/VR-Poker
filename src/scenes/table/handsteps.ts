@@ -20,7 +20,7 @@
 // A giver must answer the same for the same move whenever it is asked (it is asked again after the action
 // is over, for a still). It reads the move, not the world of the moment.
 import type { ManName } from "../../game/events";
-import type { ManState, Thing, Vec3 } from "../../core/world";
+import type { ManState, Thing, Vec3, World } from "../../core/world";
 import { hyp3 } from "./hyp";
 
 /** The kinds of move a man's hand makes with the table's things. */
@@ -100,6 +100,70 @@ export const registerHandSteps = (seat: ManName, giver: StepsGiver): (() => void
     if (givers.get(seat) === giver) givers.delete(seat);
     asked.clear();
   };
+};
+
+/**
+ * THE TICK OF THE TOUCH, NAMED BY THE MAN'S SCENE FOR A MOVE OF CHIPS (the lead's B2817 (1), Dec 7, 2026: "a
+ * man's drawn hand may be up to 18 drawn steps late while the engine's clock is not. A stack must never
+ * leave the felt before the drawn hand touches it. Give the men's scene one input by which it names the tick
+ * of the touch for a move of chips, and make the drawn stack wait for it. The engine's ticks, the pot and
+ * every amount stay as they are.").
+ *
+ * A giver's `touch` is a closed form of the move alone and is asked once a move. This is asked at every
+ * drawing of a stack on a move, with the tick drawn and the world of that tick, so it may say what the move
+ * alone does not: where his drawn hand is now. It answers the tick on which his drawn hand is at the stack
+ * (the world's ticks), `Infinity` while it cannot say yet (the stack waits), or null: it names none, and the
+ * stack is drawn as it is with no namer. Asked for stacks alone (`thingKind` "stack"). Nothing is kept of an
+ * answer: a still drawn at a tick shows what the page shows at that tick if the namer answers by the world
+ * and the tick. Once it has named a tick that is past, it must go on naming that tick for the move.
+ * What the reader does with the answer is onmove.ts's (`withNamedTouch`); nothing in the world reads it.
+ *
+ * It may answer more than the tick (`NamedTouch`; the men's builder's mail of Dec 7, 2026, 2:39 PM MT: on his
+ * carried road the let go and the hold are late by the same steps as the touch, and the push's own clock
+ * ends, and his rest begins, while its drawn clip still plays). A giver is a closed form of the move and is
+ * asked once; what is late is said here, at every drawing.
+ */
+export type TouchNamer = (move: Readonly<HandMove>, tick: number, world: Readonly<World>) => number | NamedTouch | null;
+
+/** A namer's fuller answer: the drawn hand's own touch, let go and hold, and where the drawn clip is cut. */
+export interface NamedTouch {
+  /** The tick his drawn hand is at the stack; `Infinity` while it cannot say yet. */
+  touch: number;
+  /** The tick his drawn hand lets the stack go. Before `touch` it is `touch`. Absent: the giver's. */
+  letGo?: number;
+  /** His drawn hold's place in the room, in metres, on any tick from `touch` to `letGo`. Absent: the giver's. */
+  holdAt?(tick: number): Vec3;
+  /**
+   * The tick the DRAWN clip of the move's action is cut, or null: it is drawn to its end. Absent: the table's
+   * own reading, the first tick he was doing another action (`HandMove.cutAt`), which on a late road is true
+   * of every push whose clock ends before its drawn clip does.
+   */
+  cutAt?: number | null;
+}
+
+const namers = new Map<ManName, TouchNamer>();
+
+/** A scene registers its man's namer of the touch. One a seat; a second takes the first's place. Returns what takes it away again. */
+export const registerTouchTick = (seat: ManName, namer: TouchNamer): (() => void) => {
+  namers.set(seat, namer);
+  return () => {
+    if (namers.get(seat) === namer) namers.delete(seat);
+  };
+};
+
+/** What the seat's scene names for the touch of a move of chips at this drawing, as it answered it, or null: no namer, no stack, or no tick answered. */
+export const namedTouchOf = (move: Readonly<HandMove>, tick: number, world: Readonly<World>): number | NamedTouch | null => {
+  if (move.thingKind !== "stack") return null;
+  const namer = namers.get(move.seat);
+  if (!namer) return null;
+  const named = namer(move, tick, world);
+  if (typeof named === "number") return Number.isNaN(named) ? null : named;
+  return named && typeof named === "object" && typeof named.touch === "number" && !Number.isNaN(named.touch) ? named : null;
+};
+/** The tick the seat's scene names for the touch of a move of chips at this drawing, or null: no namer, no stack, or no number answered. */
+export const touchTickOf = (move: Readonly<HandMove>, tick: number, world: Readonly<World>): number | null => {
+  const named = namedTouchOf(move, tick, world);
+  return named === null || typeof named === "number" ? named : named.touch;
 };
 
 /** How many moves had no giver or no answer, by seat and kind of move ("Vince ante"), since `forgetNoSteps`. Each move is counted once. */

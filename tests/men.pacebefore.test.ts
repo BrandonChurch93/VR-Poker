@@ -227,7 +227,7 @@ const readLaid = async (tier: "rough" | "film", mendOut: boolean): Promise<{ yaw
       if (tick === cutTick) {
         yawStep = Math.abs(yaw - yawWas);
         wristMm = at.distanceTo(was) * 1000;
-        said = `${nowWas} -> ${shown.now.name} step ${shown.now.step}: the look's turn of his shoulders as drawn ${yawWas.toFixed(2)} -> ${yaw.toFixed(2)} degrees, a step of ${yawStep.toFixed(2)} (the band of a first step ${(SHOULDERS_PACE_RAD * DEG).toFixed(2)}); hand_R ${wristMm.toFixed(1)} mm (${tier === "rough" ? `the bar ${LAID.wristMm}` : "no bar on the film files"})`;
+        said = `${nowWas} -> ${shown.now.name} step ${shown.now.step}: the look's turn of his shoulders as drawn ${yawWas.toFixed(4)} -> ${yaw.toFixed(4)} degrees, a step of ${yawStep.toFixed(4)} (the band of a first step ${(SHOULDERS_PACE_RAD * DEG).toFixed(4)}; ${Math.abs(yawStep - SHOULDERS_PACE_RAD * DEG) <= 0.01 ? "THE STEP STANDS WITHIN 0.01 DEGREES OF THE BAR" : "the step is more than 0.01 degrees off the bar"}); hand_R ${wristMm.toFixed(1)} mm (${tier === "rough" ? `the bar ${LAID.wristMm}` : "no bar on the film files"})`;
       }
       was.copy(at);
       yawWas = yaw;
@@ -286,14 +286,14 @@ const readNightCut = async (tier: "rough" | "film"): Promise<void> => {
 };
 
 describe("a cut out of an action whose own pace was still on: a lean back laid by hand over Vince's sip on step 10 (B2830 (2))", () => {
-  it("rough files: his shoulders step no further than the band of a first step from where they were drawn, and hand_R goes 60 mm at the most", async () => {
+  it("rough files: his shoulders step no further than the band of a first step from where they were drawn (MEASURED on 5b720bc2: the laid step stands within 0.01 degrees of the bar, the pace walks its whole band; printed to four places, B2848 (2)), and hand_R goes 60 mm at the most", async () => {
     const r = await readLaid("rough", false);
-    expect.soft(r.yawStep, "the step of the look's turn of his shoulders on the cut's first step, degrees").toBeLessThanOrEqual(SHOULDERS_PACE_RAD * DEG + 1e-6);
+    expect.soft(r.yawStep, `the step of the look's turn of his shoulders on the cut's first step, degrees (${r.yawStep.toFixed(4)} against ${(SHOULDERS_PACE_RAD * DEG).toFixed(4)})`).toBeLessThanOrEqual(SHOULDERS_PACE_RAD * DEG + 1e-6);
     expect.soft(r.wristMm, "hand_R onto the cut's first tick, mm").toBeLessThanOrEqual(LAID.wristMm);
   }, 120_000);
-  it("film files: his shoulders step no further than the band of a first step from where they were drawn", async () => {
+  it("film files: his shoulders step no further than the band of a first step from where they were drawn (MEASURED on 5b720bc2: the laid step stands within 0.01 degrees of the bar, the pace walks its whole band; printed to four places, B2848 (2))", async () => {
     const r = await readLaid("film", false);
-    expect.soft(r.yawStep, "the step of the look's turn of his shoulders on the cut's first step, degrees").toBeLessThanOrEqual(SHOULDERS_PACE_RAD * DEG + 1e-6);
+    expect.soft(r.yawStep, `the step of the look's turn of his shoulders on the cut's first step, degrees (${r.yawStep.toFixed(4)} against ${(SHOULDERS_PACE_RAD * DEG).toFixed(4)})`).toBeLessThanOrEqual(SHOULDERS_PACE_RAD * DEG + 1e-6);
   }, 120_000);
   it("rough files: the row is seen failing on both bars with the mend of B2527 (2) taken out in memory", async () => {
     const r = await readLaid("rough", true);

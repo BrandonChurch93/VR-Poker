@@ -132,7 +132,11 @@ export interface Thing {
 }
 /** Something that happened to a loose thing THIS tick: a knock on the felt, a landing, a spill, a thing leaving the table. */
 export interface ThingHappening {
-  what: "knock" | "landed" | "hit" | "spill" | "left_table" | "tipped" | "came_back" | "dealt";
+  what:
+    | "knock" | "landed" | "hit" | "spill" | "left_table" | "tipped" | "came_back" | "dealt"
+    | "eaten" // the player ate it: `id` the thing (a peanut), `at` his mouth, `speed` 0, `on` "You" (the lead's B2860 (3), Dec 7, 2026)
+    | "struck" // a thing in the player's hand met a solid: `id` the thing, `at` where they met, `speed` the hand's there, `on` the solid ("rail")
+    | "grabbed"; // the player's hand closed on a man's own thing, which stays his: `id` the thing, `at` its place, `speed` 0, `on` the man's name
   /** The thing it happened to, or for a knock the hand: "hand:left", "hand:right". */
   id: string;
   at: Vec3;
