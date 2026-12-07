@@ -21,7 +21,11 @@ const KNOT_FLOOR_PX: Record<"rough" | "film", number> = {
 const V1_COLLAR_LAB: readonly [number, number, number] = [82.78, 16.11, 26.12];
 const V1_TIE_LAB: readonly [number, number, number] = [25.21, 24.09, 5.78];
 const V1_VEST_LAB: readonly [number, number, number] = [16.70, 14.73, 0.47];
+// V1 jacket cloth median CIELAB at rest (D65, excluding pinstripes): MEASURED in B1867 (6) on V1
+const V1_JACKET_LAB: readonly [number, number, number] = [19.50, 15.82, 2.54];
 const MAX_COLLAR_LAB_DIST = 6;
+const MAX_JACKET_B_DELTA = 2.5;
+const MAX_JACKET_INTER_TIER = 4.0;
 // V1 tie specular bar (B1691 (3) & B1712 (1)): p95 luminance <= 135.2, washed (lum>=115 & sat<0.50) <= 6.0%
 const MAX_TIE_P95_LUM = 135.2;
 const MAX_TIE_WASH_PCT = 6.0;
@@ -65,6 +69,8 @@ interface CollarMetrics {
   tieLab: [number, number, number];
   vestPx: number;
   vestLab: [number, number, number];
+  jacketPx: number;
+  jacketLab: [number, number, number];
   tieBladePx: number;
   tieP95Lum: number;
   tieWashPct: number;
@@ -169,6 +175,26 @@ async function measureFrame(
           vrs.push(r);
           vgs.push(g);
           vbs.push(b);
+        }
+      }
+    }
+
+    // B1867 (6): Jacket cloth boxes at rest on 3x (26.3 deg) view: left & right lit shoulders/chest, excluding bright pinstripes
+    const jrs: number[] = [];
+    const jgs: number[] = [];
+    const jbs: number[] = [];
+    for (let y = Math.floor(height * 0.55); y < Math.floor(height * 0.80); y++) {
+      for (const [xStart, xEnd] of [[0.20, 0.33], [0.65, 0.78]] as const) {
+        for (let x = Math.floor(width * xStart); x < Math.floor(width * xEnd); x++) {
+          const i = (y * width + x) * 4;
+          const r = data[i], g = data[i + 1], b = data[i + 2];
+          // Dark jacket cloth (L in [8..38], excluding bright pinstripes)
+          const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+          if (lum >= 12 && lum <= 92) {
+            jrs.push(r);
+            jgs.push(g);
+            jbs.push(b);
+          }
         }
       }
     }
@@ -421,6 +447,8 @@ async function measureFrame(
       tieLab: toLab(trs, tgs, tbs),
       vestPx: vrs.length,
       vestLab: toLab(vrs, vgs, vbs),
+      jacketPx: jrs.length,
+      jacketLab: toLab(jrs, jgs, jbs),
       tieBladePx: lums.length,
       tieP95Lum,
       tieWashPct,
@@ -443,7 +471,7 @@ async function measureFrame(
 }
 
 describe("B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and vest pixels, CIELAB, and film tie specular", () => {
-  const restLab: Partial<Record<"rough" | "film", { collar: [number, number, number]; tie: [number, number, number]; vest: [number, number, number] }>> = {};
+  const restLab: Partial<Record<"rough" | "film", { collar: [number, number, number]; tie: [number, number, number]; vest: [number, number, number]; jacket: [number, number, number] }>> = {};
   const restStripes: Partial<Record<"rough" | "film", TieStripeMetrics>> = {};
   let filmTieSpec: { rest: { p95Lum: number; washPct: number }; t58: { p95Lum: number; washPct: number } } | undefined;
   let roughJawRim: { restLeft: number; restRight: number; t124Left: number; t124Right: number } | undefined;
@@ -464,7 +492,15 @@ describe("B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and v
           return w.vrPoker.still("eyes");
         }, [EYE, AIM, FOV]);
         const rest = await measureFrame(page, restUrl, [0.58, 0.83]);
-        restLab[tier] = { collar: rest.collarLab, tie: rest.tieLab, vest: rest.vestLab };
+        const rest3xUrl = await page.evaluate(([eye, aim, fov]: [number[], number[], number]) => {
+          const w = window as unknown as { vrPoker: { setCamera: (e: number[], a: number[], f: number) => void; still: (s: string) => string } };
+          w.vrPoker.setCamera(eye, aim, fov);
+          const u = w.vrPoker.still("eyes");
+          w.vrPoker.setCamera([0, 1.25, 0.90], [0.04, 1.01, -0.58], 18);
+          return u;
+        }, [EYE, [0.0, 1.06, -0.64], 26.3]);
+        const rest3x = await measureFrame(page, rest3xUrl, [0.58, 0.83]);
+        restLab[tier] = { collar: rest.collarLab, tie: rest.tieLab, vest: rest.vestLab, jacket: rest3x.jacketLab };
         restStripes[tier] = rest.tieStripes;
 
         const t58Url = await page.evaluate(() => {
@@ -638,5 +674,23 @@ describe("B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and v
         `${tier} knotSlant ${s!.knotSlantDeg}deg within ${TIE_KNOT_SLANT_TOL_DEG}deg of V1 (${V1_TIE_KNOT_SLANT_DEG}deg)`,
       ).toBeLessThanOrEqual(TIE_KNOT_SLANT_TOL_DEG);
     }
+  });
+
+  it("B1867 (6): drawn jacket at rest matches V1 (no brown b* cast > 2.5 above V1) on both tiers and tiers within 4 CIELAB", () => {
+    const rough = restLab.rough?.jacket;
+    const film = restLab.film?.jacket;
+    expect(rough).toBeDefined();
+    expect(film).toBeDefined();
+    const dRoughV1 = labDist(rough!, V1_JACKET_LAB);
+    const dFilmV1 = labDist(film!, V1_JACKET_LAB);
+    const dTiers = labDist(rough!, film!);
+    console.log(
+      `MEASURED B1867(6) jacket Lab: V1=[${V1_JACKET_LAB.join(", ")}] rough=[${rough!.map((v) => v.toFixed(2)).join(", ")}] (dV1=${dRoughV1.toFixed(2)}, db=${(rough![2] - V1_JACKET_LAB[2]).toFixed(2)}) film=[${film!.map((v) => v.toFixed(2)).join(", ")}] (dV1=${dFilmV1.toFixed(2)}, db=${(film![2] - V1_JACKET_LAB[2]).toFixed(2)}) interTier=${dTiers.toFixed(2)}`,
+    );
+    expect(dRoughV1, "rough jacket dE to V1 <= 6").toBeLessThanOrEqual(MAX_COLLAR_LAB_DIST);
+    expect(dFilmV1, "film jacket dE to V1 <= 6").toBeLessThanOrEqual(MAX_COLLAR_LAB_DIST);
+    expect(rough![2] - V1_JACKET_LAB[2], "rough jacket b* brownness <= V1 + 2.5").toBeLessThanOrEqual(MAX_JACKET_B_DELTA);
+    expect(film![2] - V1_JACKET_LAB[2], "film jacket b* brownness <= V1 + 2.5").toBeLessThanOrEqual(MAX_JACKET_B_DELTA);
+    expect(dTiers, "jacket inter-tier dE <= 4").toBeLessThanOrEqual(MAX_JACKET_INTER_TIER);
   });
 });
