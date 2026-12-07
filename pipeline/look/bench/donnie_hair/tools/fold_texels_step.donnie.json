@@ -1,0 +1,31 @@
+{
+ "what": "the fold's texels step of the hair's pass on Donnie's rough head (the kind nc1; B2487 (2), B2501 (1))",
+ "foundOn": {
+  "file": "public/assets/men/donnie-head.rough.glb",
+  "gitBlob": "c46aa85f",
+  "sha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2"
+ },
+ "edges": [
+  {
+   "points": [
+    4855,
+    4860
+   ],
+   "placesMm": [
+    [
+     113.2658,
+     73.5332,
+     -107.195
+    ],
+    [
+     115.5183,
+     74.2299,
+     -142.7649
+    ]
+   ]
+  }
+ ],
+ "foldOverDeg": 40,
+ "reachTexels": 1.0,
+ "texelsExpected": 17
+}
