@@ -157,8 +157,13 @@ const HEAP_TRIES = 96;
  * clear of the ranking card and the house card: MEASURED without that on night.first, seed 5, a piece that
  * went on came to rest on the ranking card (tests/table.rideover, 68,544 thing-ticks). Free: the piece's outline at the place, turned as it will
  * lie, REST_CLEAR_M or more from each of those.
- * With nothing of the kind in the ring the answer is potPlace(n): no night without it changes. When none of
- * the HEAP_TRIES places after the n-th is free, the n-th is taken as before.
+ * THE N-TH PLACE TOO IS THAT CLEAR OF THE TWO CARDS (Dec 6, 2026). Before, the n-th place was taken whether or
+ * not a piece there lay over a card's edge. MEASURED with the ranking card's middle at z 0.161 (the lead's
+ * B1897, 2) on night.first, seed 5: stack.You.16 went to the 11th place (-0.0130, 0.0583), its outline reaching
+ * z 0.1318, and lay at rest on the card, 11,250 thing-ticks of tests/table.rideover's bar. Of the first 60
+ * places 12 put a stack's outline over the ranking card at z 0.170 and 13 at z 0.161.
+ * With nothing of the kind in the ring and the n-th place clear of the cards the answer is potPlace(n), unless
+ * a piece that went on holds it. When none of the HEAP_TRIES places after the n-th is free, the n-th is taken.
  */
 export const freePotPlace = (things: ThingsSlice, t: Thing, n: number): { at: Flat; yaw: number } => {
   const first = potPlace(n);
@@ -172,8 +177,8 @@ export const freePotPlace = (things: ThingsSlice, t: Thing, n: number): { at: Fl
   };
   for (const g of things.list) {
     if (!g || g === t || g.kind === "card" || g.heldBy !== null) continue;
-    // The ranking card and the house card lie flat and low: the n-th place is taken as before whether or not a
-    // piece there lies over one's edge, but a place a piece goes ON to is clear of them (see `free`).
+    // The ranking card and the house card lie flat and low: no place is taken where the piece would lie nearer
+    // than REST_CLEAR_M to one of them (see `free`).
     if (isLow(g.kind)) {
       if (g.where === "table" && g.data.path !== true) lows.push(footprintOf(g));
       continue;
@@ -192,11 +197,11 @@ export const freePotPlace = (things: ThingsSlice, t: Thing, n: number): { at: Fl
     const outline = footprintOf(g);
     if (isPastTheLine([g.p[0], g.p[2]]) || outline.some((c) => isPastTheLine(c))) notTheHeaps.push(outline);
   }
-  if (notTheHeaps.length === 0) return first;
-  const free = (place: { at: Flat; yaw: number }, offTheCards = false): boolean => {
+  if (notTheHeaps.length === 0 && lows.length === 0) return first;
+  const free = (place: { at: Flat; yaw: number }): boolean => {
     const outline = footprintOf({ ...t, p: [place.at[0], t.p[1], place.at[1]], q: qLying(place.yaw) });
     for (const other of notTheHeaps) if (gapBetween(outline, other) < REST_CLEAR_M) return false;
-    if (offTheCards) for (const other of lows) if (gapBetween(outline, other) < REST_CLEAR_M) return false;
+    for (const other of lows) if (gapBetween(outline, other) < REST_CLEAR_M) return false;
     return true;
   };
   // A place a piece went on to is held: the next piece's n-th place may be that one.
@@ -204,7 +209,7 @@ export const freePotPlace = (things: ThingsSlice, t: Thing, n: number): { at: Fl
   if (!held(first) && free(first)) return first;
   for (let k = n + 1; k <= n + HEAP_TRIES; k++) {
     const place = potPlace(k);
-    if (!held(place) && free(place, true)) return place;
+    if (!held(place) && free(place)) return place;
   }
   return first;
 };

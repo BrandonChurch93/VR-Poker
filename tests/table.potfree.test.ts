@@ -11,13 +11,24 @@
  * lies, is then read against the player's stack's. The same with the stack taken by the game where it lies
  * (owner null, spot "pot": the pot's, and not at a place of the heap).
  * Row 1 says what does not change: with nothing of the kind in the ring, each piece goes to potPlace(n).
+ *
+ * THE HEAP LAYS NO PIECE OVER THE RANKING CARD OR THE HOUSE CARD (Dec 6, 2026). The bar is tests/table.rideover's
+ * "on no tick of the night does a thing lie at rest on the ranking card or the house card". MEASURED with the
+ * ranking card's middle at z 0.161 (the lead's B1897, 2) on night.first, seed 5: stack.You.16 was sent to the
+ * heap's 11th place (-0.0130, 0.0583), its outline reaching z 0.1318, and lay at rest on the card, its underside
+ * 0.80 mm over the felt, 11,250 thing-ticks. With the card at z 0.170 the same stack went to the same place,
+ * 14.3 mm over the card's edge, and lay 21 mm up on other pieces: that night passed by what lay under it. Of
+ * the heap's first 60 places 12 put a stack's outline over the ranking card at z 0.170 and 13 at z 0.161.
+ * So the n-th place is free only REST_CLEAR_M or more from the two cards too, as a place gone on to already
+ * was. Row 1 is restated with it: each piece goes to the first place of the heap, from its own on, that is
+ * that clear of the two cards and that no piece before it took. The last two rows are new and fail before.
  */
 import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Thing, type World } from "../src/core/world";
 import type { SeatName } from "../src/game/events";
-import { REST_CLEAR_M, SEAT_NAMES, footprintOf, gapBetween, groundAt, halfOf, isPastTheLine, potOf, potPlace, pushToPot, qLying, stacksWorth, system, takeWhereItLies } from "../src/scenes/table";
+import { REST_CLEAR_M, SEAT_NAMES, footprintOf, freePotPlace, gapBetween, groundAt, halfOf, isPastTheLine, potOf, potPlace, pushToPot, qLying, stacksWorth, system, takeWhereItLies } from "../src/scenes/table";
 
 const clock = clockNumbers();
 const MEN = (SEAT_NAMES as readonly SeatName[]).filter((s) => s !== "You");
@@ -53,18 +64,65 @@ const layHis = (n: ReturnType<typeof setUp>, x: number, z: number, yaw: number):
   return his;
 };
 const mm = (m: number) => (m * 1000).toFixed(1);
+/** The two cards that lie flat and low on this table, as they lie. */
+const lowCards = (things: World["things"]): Thing[] => things.list.filter((t) => (t.kind === "ranking_card" || t.kind === "house_card") && t.where === "table");
+/** The least gap from the outline of `t` laid at the place, turned as the heap turns it, to the two cards' outlines, metres. */
+const fromTheCards = (things: World["things"], t: Thing, place: { at: readonly [number, number]; yaw: number }): number => {
+  const outline = footprintOf({ ...t, p: [place.at[0], t.p[1], place.at[1]], q: qLying(place.yaw) });
+  return Math.min(...lowCards(things).map((card) => gapBetween(outline, footprintOf(card))));
+};
 
 describe("the heap's places are free of what lies in the player's ring (the lead's B1829, 1)", () => {
-  it("with nothing of the player's in the ring each piece goes to potPlace(n), as before", () => {
+  it("with nothing of the player's in the ring each piece goes to potPlace(n), or from there on to the first place clear of the two low cards that no piece before it took", () => {
     const n = setUp(7);
     n.step(5);
     const n0 = potOf(n.things).length;
     const { sent, to } = push(n);
     expect(sent.length).toBe(15);
+    // The places in the heap's own order, read here without the table's call.
+    let next = n0;
+    let own = 0;
     to.forEach((at, k) => {
-      const place = potPlace(n0 + k).at;
-      expect(Math.hypot(at[0] - place[0], at[1] - place[1]), `piece ${k} (${sent[k]!.id}) from potPlace(${n0 + k})`).toBeLessThan(1e-9);
+      let at0 = Math.max(next, n0 + k);
+      while (fromTheCards(n.things, sent[k]!, potPlace(at0)) < REST_CLEAR_M) at0++;
+      next = at0 + 1;
+      if (at0 === n0 + k) own++;
+      const place = potPlace(at0).at;
+      expect(Math.hypot(at[0] - place[0], at[1] - place[1]), `piece ${k} (${sent[k]!.id}) from potPlace(${at0})`).toBeLessThan(1e-9);
     });
+    console.log(`[potfree] 15 pieces from the heap's place ${n0} on: ${own} went to their own place potPlace(n), ${15 - own} to a later one`);
+    expect(own, "pieces that went to their own place").toBeGreaterThan(0);
+  });
+
+  it("no piece is sent to a place where it would lie nearer than 3 mm to the ranking card or the house card: the heap's first 60 places asked for a stack", () => {
+    const n = setUp(7);
+    n.step(5);
+    expect(lowCards(n.things).map((t) => t.kind).sort()).toEqual(["house_card", "ranking_card"]);
+    const piece = n.things.list.find((t) => t.kind === "stack" && t.owner === "Vince" && t.where === "table")!;
+    let over = 0;
+    let least = Infinity;
+    const near: string[] = [];
+    for (let k = 0; k < 60; k++) {
+      if (fromTheCards(n.things, piece, potPlace(k)) < REST_CLEAR_M) over++;
+      const place = freePotPlace(n.things, piece, k);
+      const gap = fromTheCards(n.things, piece, place);
+      least = Math.min(least, gap);
+      if (gap < REST_CLEAR_M - 1e-9) near.push(`place ${k} (${place.at[0].toFixed(4)}, ${place.at[1].toFixed(4)}) ${mm(gap)} mm`);
+    }
+    console.log(`[potfree] of the heap's first 60 places ${over} put a stack's outline nearer than 3 mm to one of the two cards; asked, ${near.length} of the 60 answers are that near; the least gap of an answer ${mm(least)} mm`);
+    expect(over, "places of the first 60 that lie over a card (else this row reads nothing)").toBeGreaterThan(0);
+    expect(near, "answers nearer than 3 mm to a card").toEqual([]);
+  });
+
+  it("the men's fifteen stacks pushed on the table as it is set up: none is sent to a place nearer than 3 mm to either card, and no two to one place", () => {
+    const n = setUp(7);
+    n.step(5);
+    const { sent, to } = push(n);
+    const gaps = sent.map((t, k) => fromTheCards(n.things, t, { at: to[k]!, yaw: 2 * Math.atan2(t.q[1], t.q[3]) }));
+    const said = sent.map((t, k) => `${t.id} ${mm(gaps[k]!)}`).join(", ");
+    console.log(`[potfree] each piece's outline where it was sent, from the nearer of the two cards, mm: ${said}`);
+    expect(Math.min(...gaps), `the least gap from a piece's outline to a card's, metres (${said})`).toBeGreaterThanOrEqual(REST_CLEAR_M - 1e-9);
+    to.forEach((at, k) => to.slice(k + 1).forEach((other, j) => expect(Math.hypot(other[0] - at[0], other[1] - at[1]), `${sent[k]!.id} and ${sent[k + 1 + j]!.id} sent to one place`).toBeGreaterThan(1e-4)));
   });
 
   for (const [x, z] of [[0, 0.09], [0.11, 0.045]] as const)
