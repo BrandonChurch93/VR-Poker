@@ -412,6 +412,8 @@ const headShareOf = (g: number, comfort: number, max: number, share: number): nu
 
 export interface LookOut {
   eyes: { left: Turn; right: Turn };
+  /** Each eyeball's own angle the aim takes off (radians); only when a look is laid and the head carries them. */
+  eyesOwn?: { left: Turn; right: Turn };
   head: { yaw: number; pitch: number };
   shoulders: { yaw: number };
   point: Vec3;
@@ -660,8 +662,15 @@ export const lookAtTick = (
   } else if (Math.abs(dL) > 1e-6 && Math.abs(dR) <= 1e-6) {
     right = eyeOf(yawR + dL, ep, false);
   }
+  // B2174 (1): a look is laid, so each ball is aimed by its own forward: its own angle at rest goes with the
+  // look for applyFace to take off. `left` and `right` stay the turn from the head's forward (the lids follow those).
+  const ownDeg = numbers.eyeOwnDegrees;
+  const eyesOwn = ownDeg
+    ? { left: { yaw: ownDeg.left.yaw * RAD, pitch: ownDeg.left.pitch * RAD }, right: { yaw: ownDeg.right.yaw * RAD, pitch: ownDeg.right.pitch * RAD } }
+    : undefined;
   return {
     eyes: { left, right },
+    ...(eyesOwn ? { eyesOwn } : {}),
     head,
     shoulders,
     point: [m.lookPoint[0], m.lookPoint[1], m.lookPoint[2]],

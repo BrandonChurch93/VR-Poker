@@ -245,6 +245,7 @@ export const faceAt = (input: FaceInput): Face => {
     step,
     shapes,
     eyes: look.eyes,
+    ...(look.eyesOwn ? { eyesOwn: look.eyesOwn } : {}),
     head: { yaw: finalHeadYaw, pitch: finalPitch, roll: 0 },
     shoulders: look.shoulders,
     breath,
@@ -283,7 +284,8 @@ export const reaimFaceEyes = (
       shapes[name] = v > top ? top : v > 0 ? v : 0;
     }
   }
-  return { ...face, eyes: look.eyes, shapes };
+  const { eyesOwn: _was, ...rest } = face;
+  return { ...rest, eyes: look.eyes, ...(look.eyesOwn ? { eyesOwn: look.eyesOwn } : {}), shapes };
 };
 
 /** The lids of a blink alone, for a test or a still: every shape at rest, the lids at their shut value. */
