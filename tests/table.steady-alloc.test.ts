@@ -160,6 +160,16 @@
  * 0.63 MB, groundAt's 0.26 to 0.43 MB, footprintOf's 0.76 to 1.05 MB and roundPoly's 0.45 to 0.71 MB (both
  * asked by others too), of a pass of 10.96 to 13.20 MB. These rows read no MB. Headset: UNKNOWN.
  *
+ * THE LAST ROW, what this file's own worker holds. Every row above makes the night's engine in one file and
+ * loads it, and a file once loaded is never let go. The last row reads the heap in use when the rows above
+ * are done: under half of the heap Node gives a process here (v8's heap_size_limit; 2,096 MB on this
+ * machine). It reads the whole file and fails when run by itself. SEEN FAILING (MEASURED, Dec 7, 2026) on
+ * e1cef6b8, the files loaded through Vitest's own runner: the heap in use after each of the twelve rows 173,
+ * 387, 490, 646, 814, 961, 1,118, 1,290, 1,436, 1,603, 1,762 and 1,898 MB, about 155 MB a row; and on a merge
+ * of e1cef6b8 with the join's b8784816 (never pushed), where the one file is larger, the worker died in the
+ * twelfth row both times it was run: "FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap
+ * out of memory", at 2,111 MB. With ten rows the same merge passed (cbce6d52). The bar is this file's own.
+ *
  * WHICH READING THE BARS OF THE THIRD AND FOURTH ROWS STAND ON (the lead's B2320, 3: "say in that row which
  * reading the bar stands on and why"): this file's own, which is the bundle made by esbuild, run here with the
  * counters in, over one pass of the calls made again after the set-up. They do not stand on the probe under
@@ -177,9 +187,14 @@ import inspector from "node:inspector";
 import os from "node:os";
 import path from "node:path";
 import { createRequire } from "node:module";
+import v8 from "node:v8";
 import { describe, expect, it } from "vitest";
 
 const req = createRequire(import.meta.url);
+/** The one files this worker has loaded: each row above the last loads one. */
+let loaded = 0;
+/** The rows above the last. */
+const ROWS_ABOVE = 12;
 const TICKS = 7200;
 const SEED = 2;
 const FN = "changedSince";
@@ -313,6 +328,7 @@ const bundled = async (within: Counted = IN_CHANGED): Promise<Made & { counted: 
   fs.writeFileSync(entry, `export { startNight } from ${JSON.stringify(path.join(root, "src/capture/worldtake.ts"))};\nexport { warmCallsAgain } from ${JSON.stringify(path.join(root, "src/scenes/table/warm.ts"))};\n`);
   await esbuild.build({ entryPoints: [entry], bundle: true, format: "esm", platform: "node", target: "es2022", outfile: file, logLevel: "silent", plugins: [urls, count] });
   const made = (await import(file)) as Made;
+  loaded++;
   return { startNight: made.startNight, warmCallsAgain: made.warmCallsAgain, counted, file, remove: () => fs.rmSync(dir, { recursive: true, force: true }) };
 };
 
@@ -673,5 +689,14 @@ describe("what changedSince makes on a tick (things.ts; the lead's B2023, 4)", (
       session.disconnect();
       b.remove();
     }
+  });
+
+  it("when the rows above are done, this file's worker holds under half of the heap Node gives it", () => {
+    const limit = v8.getHeapStatistics().heap_size_limit;
+    const used = process.memoryUsage().heapUsed;
+    const mb = (bytes: number) => (bytes / (1024 * 1024)).toFixed(0);
+    console.log(`MEASURED this file's worker when the rows above are done: ${loaded} of the one files loaded, ${mb(used)} MB of heap in use, of ${mb(limit)} MB that Node gives it (the bar: under half, ${mb(limit / 2)} MB). Headset: UNKNOWN.`);
+    expect(loaded, "the one files loaded before this row (it reads the whole file; run by itself it reads nothing)").toBe(ROWS_ABOVE);
+    expect(used / (1024 * 1024), "MB of heap in use when the rows above are done").toBeLessThan(limit / 2 / (1024 * 1024));
   });
 });
