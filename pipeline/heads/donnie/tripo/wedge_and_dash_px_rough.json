@@ -1,7 +1,7 @@
 {
  "tool": "pipeline/heads/donnie/tripo/wedge_and_dash_px.py",
  "checkout": {
-  "commit": "0ab032d7712107738c9e0084cea2a336ff4b4ca1",
+  "commit": "218a04c9b5c769fb81a86b63f348f16b11f61a3f",
   "filesThatDifferFromTheCommit": 0
  },
  "still": "NAME.rough.x3.rest.rest.png: rest, 26.3 handed to the camera, 1920x1080",
@@ -18,6 +18,13 @@
   775
  ],
  "darkUnderLum": 60.0,
+ "barBox_x0_y0_x1_y1": [
+  1219,
+  772,
+  1228,
+  774
+ ],
+ "brightOverLum": 165.0,
  "drawers": {
   "ss": {
    "drawer": "swiftshader",
@@ -36,10 +43,38 @@
      "darkPx": 0,
      "leastLum": 69.38,
      "at_x_y": []
+    },
+    "bar": {
+     "px": 30,
+     "brightPx": 5,
+     "mostLum": 205.24,
+     "lum_mean": 127.26,
+     "at_x_y": [
+      [
+       1220,
+       772
+      ],
+      [
+       1220,
+       773
+      ],
+      [
+       1221,
+       773
+      ],
+      [
+       1222,
+       773
+      ],
+      [
+       1223,
+       773
+      ]
+     ]
     }
    },
    "head": {
-    "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+    "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
     "drawer": "swiftshader",
     "pagesCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
     "pagesFilesThatDifferFromTheCommit": 0,
@@ -194,10 +229,18 @@
        774
       ]
      ]
+    },
+    "bar": {
+     "px": 30,
+     "brightPx": 0,
+     "mostLum": 103.14,
+     "lum_mean": 75.68,
+     "at_x_y": []
     }
    },
    "wedgeLum_headOverHis": 0.7634,
-   "dashDarkPx_headLessHis": 35
+   "dashDarkPx_headLessHis": 35,
+   "barBrightPx_headLessHis": -5
   },
   "gl": {
    "drawer": "gl",
@@ -216,10 +259,38 @@
      "darkPx": 0,
      "leastLum": 69.59,
      "at_x_y": []
+    },
+    "bar": {
+     "px": 30,
+     "brightPx": 5,
+     "mostLum": 206.24,
+     "lum_mean": 127.48,
+     "at_x_y": [
+      [
+       1220,
+       772
+      ],
+      [
+       1220,
+       773
+      ],
+      [
+       1221,
+       773
+      ],
+      [
+       1222,
+       773
+      ],
+      [
+       1223,
+       773
+      ]
+     ]
     }
    },
    "head": {
-    "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+    "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
     "drawer": "gl",
     "pagesCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
     "pagesFilesThatDifferFromTheCommit": 0,
@@ -374,10 +445,18 @@
        774
       ]
      ]
+    },
+    "bar": {
+     "px": 30,
+     "brightPx": 0,
+     "mostLum": 103.14,
+     "lum_mean": 75.44,
+     "at_x_y": []
     }
    },
    "wedgeLum_headOverHis": 0.7637,
-   "dashDarkPx_headLessHis": 35
+   "dashDarkPx_headLessHis": 35,
+   "barBrightPx_headLessHis": -5
   }
  }
 }
