@@ -1,3 +1,8 @@
+// B1953 (the lead, Dec 6, 2026): the lifted buy card gives a share of its own picture as light (CARD_OWN_LIGHT in
+// src/shop/draw3d.ts), on the material, where this file reads it. The row named below is reworded to what it is
+// for: no light of the card's own with the lamp out, and none where the card lies on the felt. It read the letter
+// of the material before (emissive colour 0, no emissiveMap). Seen failing first on a tree that gave the light at
+// lamp 0 and lying. Row: "enforces ?lamp=0 emissive discipline across all 18 props, all House Card poses, and active pyrotechnic/boombox shop states".
 import * as THREE from "three";
 import { describe, expect, it, vi } from "vitest";
 import { config } from "../src/core/config";
@@ -277,7 +282,13 @@ const assertLampZeroEmissiveDiscipline = (mat: THREE.Material, label: string): v
     zeroEmissive,
     `${label} has unintended emissive at ?lamp=0 (hex=0x${std.emissive.getHexString()}, intensity=${std.emissiveIntensity})`,
   ).toBe(true);
-  expect(std.emissiveMap, `${label} must not carry an emissiveMap at ?lamp=0`).toBeNull();
+  if (label.includes(":shop.house-card.lit:")) {
+    // B1953: the house card's own light is its own picture's, and is nothing at ?lamp=0 in every pose.
+    expect(std.emissiveIntensity, `${label} gives light of its own at ?lamp=0 (intensity=${std.emissiveIntensity})`).toBe(0);
+    expect(std.emissiveMap, `${label}: the map of its own light must be its own picture`).toBe(std.map);
+  } else {
+    expect(std.emissiveMap, `${label} must not carry an emissiveMap at ?lamp=0`).toBeNull();
+  }
   expect(std.lightMap, `${label} must not carry a baked lightMap that stays lit at ?lamp=0`).toBeNull();
   expect(std.toneMapped, `${label} must be toneMapped at ?lamp=0`).toBe(true);
 };

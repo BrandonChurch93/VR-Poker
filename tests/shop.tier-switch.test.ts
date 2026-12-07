@@ -1,3 +1,8 @@
+// B1953 (the lead, Dec 6, 2026): the lifted buy card gives a share of its own picture as light (CARD_OWN_LIGHT in
+// src/shop/draw3d.ts), on the material, where this file reads it. The row named below is reworded to what it is
+// for: no light of the card's own with the lamp out, and none where the card lies on the felt. It read the letter
+// of the material before (emissive colour 0, no emissiveMap). Seen failing first on a tree that gave the light at
+// lamp 0 and lying. Row: "produces identical ?lamp=0 and lampLevel = 0, 0.5, 1 material & lighting responses before and after every film <-> rough tier switch".
 import * as THREE from "three";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { config } from "../src/core/config";
@@ -11,6 +16,8 @@ import {
 } from "../src/shop";
 import {
   buildShopScene as buildShopSceneAlone,
+  CARD_OWN_LIGHT,
+  cardOwnLight,
   getHouseCardLayout,
   houseCardUvToWorldPoint,
 } from "../src/shop/draw3d";
@@ -860,15 +867,34 @@ describe("Shop Pass 28: 4-cycle film <-> rough tier-switch rebuild, GPU disposal
           });
           expect(rogueLights, `cycle ${cycle} (${tier}) lamp=${lampLevel} rogue lights`).toEqual([]);
 
-          const materials = snapshotMaterials(drawer.group);
+          const seen = snapshotMaterials(drawer.group);
+          // B1953: the house card's own light. None with the lamp out and none where the card lies on the felt;
+          // in the hand with the lamp on it is the rule's own number for the card's height and the lamp's level,
+          // and no more than the whole. Read here, by itself; the lists compared below carry the card with that
+          // one number left out, since the card lies in two of the four cycles and is held in the other two.
+          const held = cycle % 2 !== 0;
+          const cards = seen.filter((e) => e.meshPath.endsWith("/shop.house-card.lit"));
+          expect(cards, `cycle ${cycle} (${tier}) lamp=${lampLevel}: the house card's one material`).toHaveLength(1);
+          const overFelt = drawer.cardMesh.position.y - TABLE.feltY;
+          if (lampLevel === 0 || !held) expect(cards[0].emissiveIntensity, `cycle ${cycle} (${tier}) lamp=${lampLevel} held=${held}: the card gives light of its own`).toBe(0);
+          else {
+            expect(cards[0].emissiveIntensity).toBeCloseTo(cardOwnLight(overFelt, lampLevel), 12);
+            expect(cards[0].emissiveIntensity).toBeLessThanOrEqual(CARD_OWN_LIGHT * lampLevel);
+          }
+          expect(cards[0].hasEmissiveMap, "the map of the card's own light is its own picture").toBe(cards[0].hasMap);
+          const materials = seen.map((e) => (e === cards[0] ? { ...e, emissiveIntensity: 0 } : e));
           expect(materials.length).toBeGreaterThan(20);
           shadowShapeWritesNothing(stage.scene, tier, `cycle ${cycle} (${tier}) lamp=${lampLevel}`);
 
           // Strict PBR + ?lamp=0 emissive discipline on every mesh material
           for (const entry of materials) {
             expect(entry.type, `${entry.meshPath} must be MeshStandardMaterial`).toBe("MeshStandardMaterial");
-            expect(entry.emissiveHex, `${entry.meshPath} emissive must be 0x000000`).toBe(0x000000);
-            expect(entry.hasEmissiveMap, `${entry.meshPath} emissiveMap must be null`).toBe(false);
+            if (entry.meshPath.endsWith("/shop.house-card.lit")) {
+              expect(entry.emissiveIntensity, `${entry.meshPath}: read above (B1953)`).toBe(0);
+            } else {
+              expect(entry.emissiveHex, `${entry.meshPath} emissive must be 0x000000`).toBe(0x000000);
+              expect(entry.hasEmissiveMap, `${entry.meshPath} emissiveMap must be null`).toBe(false);
+            }
             expect(entry.toneMapped, `${entry.meshPath} must remain toneMapped`).toBe(true);
             if (entry.hasMap) {
               expect(entry.mapColorSpace, `${entry.meshPath} map colorSpace`).toBe(THREE.SRGBColorSpace);
