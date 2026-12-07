@@ -29,14 +29,27 @@
 // (after "fold" variant 1 and an idle of 3 steps his left wrist moves 27.4, 3.1, 7.7, 22.0, 59.6, 51.9, 78.7,
 // 49.4, 46.4 and 23.6 mm from the sip's start). 1 is on the tick of the start: 82.7 mm, "shuffle" variant 1,
 // the idle 6 steps; its cause is not read yet.
+// B2798, Dec 7, 2026: the cause of the 82.7 mm is read (Report 67): the mix alone moves that wrist 2.6 mm; the
+// standing glass's guard turns its side toward the grip in full on the very tick the newest pose is a sip's and
+// carries the wrist 98 mm round the glass. The lead's ruling: the guard's side is turned toward the grip by the
+// sip's share of the mix, only where a sip is mixed with nothing cut. Read with that mend: 2 of the 18 are left,
+// "fold" variants 1 and 2 after an idle of 1 step, 85.5 mm in the sip's step 7 against the sip's own 25.2 mm
+// (0.3 mm over the bar; the bar is not moved for it). The mark stays, bound to the 2 by name, NOT MET.
+//   Row 3. What the mend may not move, the nights of seeds 2, 1987 and 3 with the list read: the drawn steps in
+//          which a wrist moves over 60 mm are no more than the 4,721 read on c18015a91 (1,090 + 1,965 + 1,666).
+//   Row 4. The same nights: he sips 51 times; the sips with a wrist step over 60 mm from the sip's start to its
+//          step 9 are among the 8 named as read on c18015a91, none is larger than it was read there, and there
+//          is no 9th: none of the nights' sips becomes a start over the bar.
 import * as THREE from "three";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, type Before, type Ctx } from "../src/core/world";
 import { seatSal, type BuiltSal } from "../src/scenes/sal/built/man";
 import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
 import { system as tableSystem } from "../src/scenes/table";
+import { readTheList } from "../src/sound/testing/listread";
 
 const there = builtOnDisk("rough");
 const built = it.skipIf(!there);
@@ -53,29 +66,29 @@ const STARTS: readonly { action: string; variant: number }[] = [
   { action: "square the deck", variant: 0 }, // seed 1987 tick 35272, the idle 5 steps after "call"
   { action: "sip", variant: 0 }, // seed 1987 tick 45344, the idle 3 steps after "look at his cards"
 ];
-/** NOT MET (B2782): the sips begun out of a young idle after which his left wrist is over the bar, as read on Dec 7, 2026 (ended action, variant, the idle's steps). */
+/** NOT MET (B2798, after B2782): the sips begun out of a young idle after which his left wrist is over the bar, as read on Dec 7, 2026 with the guard's side turned by the sip's share (ended action, variant, the idle's steps). */
 const NOT_MET_SIP_LEFT: readonly string[] = [
-  '"shuffle" variant 1, the idle 6 steps', // 82.7 mm on the tick of the start
-  '"fold" variant 1, the idle 1 steps', // 78.3 mm in the sip's step 6
-  '"fold" variant 1, the idle 2 steps', // 78.3 mm
-  '"fold" variant 1, the idle 3 steps', // 78.7 mm
-  '"fold" variant 2, the idle 1 steps', // 78.3 mm
-  '"fold" variant 2, the idle 2 steps', // 78.3 mm
-  '"fold" variant 2, the idle 3 steps', // 78.7 mm
-  '"deal" variant 0, the idle 1 steps', // 77.5 mm
-  '"deal" variant 1, the idle 1 steps', // 77.5 mm
-  '"deal" variant 2, the idle 1 steps', // 77.5 mm
-  '"shuffle" variant 0, the idle 1 steps', // 77.3 mm
-  '"shuffle" variant 2, the idle 1 steps', // 77.3 mm
-  '"gather the cards" variant 0, the idle 1 steps', // 77.2 mm
-  '"gather the cards" variant 0, the idle 2 steps', // 76.4 mm
-  '"pull in the pot" variant 0, the idle 1 steps', // 77.2 mm
-  '"pull in the pot" variant 0, the idle 2 steps', // 76.4 mm
-  '"push the pot" variant 0, the idle 1 steps', // 76.9 mm
-  '"push the pot" variant 0, the idle 2 steps', // 76.2 mm
+  '"fold" variant 1, the idle 1 steps', // 85.5 mm in the sip's step 7, the sip's own 25.2 mm
+  '"fold" variant 2, the idle 1 steps', // 85.5 mm in the sip's step 7, the sip's own 25.2 mm
 ];
-/** NOT MET (B2782): the largest step among them, read to a tenth of a millimetre. */
-const NOT_MET_SIP_LEFT_MOST_MM = 82.7;
+/** NOT MET (B2798): the largest step among them, read to a tenth of a millimetre. */
+const NOT_MET_SIP_LEFT_MOST_MM = 85.5;
+/** B2798 (1): the nights read, and the drawn steps over the bar in the three together on c18015a91 (seed 2: 1,090; seed 1987: 1,965; seed 3: 1,666). */
+const NIGHT_SEEDS: readonly number[] = [2, 1987, 3];
+const NIGHTS_OVER_MOST = 4721;
+/** B2798 (1): his sips in the three nights. */
+const NIGHTS_SIPS = 51;
+/** B2798 (1): the sips of the nights with a wrist step over the bar from the start to step 9, by the sip's start, and the largest such step as read on c18015a91 (mm). */
+const NIGHTS_SIPS_OVER: Readonly<Record<string, number>> = {
+  "seed 2 tick 56708": 60.4, // hand_R in its step 1
+  "seed 2 tick 60948": 65.2, // hand_R in its step 1
+  "seed 1987 tick 19228": 63.4, // hand_R in its step 1
+  "seed 1987 tick 110260": 61.1, // hand_R in its step 1
+  "seed 1987 tick 116904": 68.0, // hand_R in its step 1 (61.8 mm in its step 2)
+  "seed 3 tick 35036": 78.9, // hand_L in its step 6
+  "seed 3 tick 53364": 69.1, // hand_R in its step 1
+  "seed 3 tick 84856": 68.7, // hand_L in its step 4 (64.6 mm in its step 5)
+};
 /** Every action that ends into the idle in the nights of seeds 2, 1987 and 3 (the list of tests/scene.sal.plainchange row 7). */
 const ENDED: readonly { action: string; variant: number; steps: number; times: number }[] = [
   { action: "ante", variant: 0, steps: 13, times: 15 }, // seed 2 tick 15188
@@ -276,7 +289,7 @@ describe("Report 64: a start out of an idle under 9 steps old, the glass standin
   );
   // NOT MET, marked by hand (B2782, in B2231's way): the count read stands in the row's name and is bound by the row after it.
   (there ? it.fails : it.skip)(
-    `row 2, his left wrist: NOT MET (B2782), over the bar after ${NOT_MET_SIP_LEFT.length} of ${ENDED.length * IDLE_STEPS.length} sips: where a sip starts out of an idle under ${START_STEPS} steps old, ${clause}`,
+    `row 2, his left wrist: NOT MET (B2798, after B2782), over the bar after ${NOT_MET_SIP_LEFT.length} of ${ENDED.length * IDLE_STEPS.length} sips: where a sip starts out of an idle under ${START_STEPS} steps old, ${clause}`,
     () => {
       allRead();
       expect(startsOf("L", true), `sips with a step of hand_L over the bar: ${worstOf("L", true)}`).toBe(0);
@@ -284,7 +297,7 @@ describe("Report 64: a start out of an idle under 9 steps old, the glass standin
     120_000,
   );
   built(
-    `row 2, his left wrist: the sips NOT MET (B2782) are among the ${NOT_MET_SIP_LEFT.length} named, and none is over ${NOT_MET_SIP_LEFT_MOST_MM} mm`,
+    `row 2, his left wrist: the sips NOT MET (B2798) are among the ${NOT_MET_SIP_LEFT.length} named, and none is over ${NOT_MET_SIP_LEFT_MOST_MM} mm`,
     () => {
       allRead();
       const sips = of("L", true);
@@ -294,5 +307,91 @@ describe("Report 64: a start out of an idle under 9 steps old, the glass standin
       for (const o of sips) expect(Math.round(o.mm * 10) / 10, say(o)).toBeLessThanOrEqual(NOT_MET_SIP_LEFT_MOST_MM);
     },
     120_000,
+  );
+});
+
+describe("B2798 (1): the nights of seeds 2, 1987 and 3, what a mend of the sip's start may not move", () => {
+  interface NightsRead {
+    over: number;
+    bySeed: string[];
+    sips: number;
+    /** The largest wrist step over the bar from a sip's start to its step START_STEPS, by the sip's start. */
+    sipsOver: Map<string, { mm: number; say: string }>;
+  }
+  let keptNights: Promise<NightsRead> | null = null;
+  const nights = (): Promise<NightsRead> =>
+    (keptNights ??= (async (): Promise<NightsRead> => {
+      const k = clockNumbers(config).tickHz / config.clock.puppetStepHz;
+      const out: NightsRead = { over: 0, bySeed: [], sips: 0, sipsOver: new Map() };
+      for (const seed of NIGHT_SEEDS) {
+        const man = await joinFromDisk("rough");
+        seatSal(man, config);
+        const hands = { R: man.root.getObjectByName("hand_R")!, L: man.root.getObjectByName("hand_L")! };
+        await readTheList();
+        const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+        const world = night.engine.world;
+        const cur = { R: new THREE.Vector3(), L: new THREE.Vector3() };
+        const prev = { R: new THREE.Vector3(), L: new THREE.Vector3() };
+        let has = false;
+        let lastAction = "";
+        let lastSince = -1;
+        let over = 0;
+        let steps = 0;
+        while (!world.game.over) {
+          night.engine.step(k);
+          const s = world.men.Sal;
+          if (s.action !== lastAction || s.actionSince !== lastSince) {
+            if (s.action === "sip") out.sips++;
+            lastAction = s.action;
+            lastSince = s.actionSince;
+          }
+          man.drawAt(world, world.tick);
+          steps++;
+          for (const h of ["R", "L"] as const) {
+            hands[h].getWorldPosition(cur[h]);
+            if (has) {
+              const mm = cur[h].distanceTo(prev[h]) * 1000;
+              if (mm > WRIST_MOST_MM) {
+                over++;
+                const step = (world.tick - s.actionSince) / k;
+                if (s.action === "sip" && step <= START_STEPS) {
+                  const name = `seed ${seed} tick ${s.actionSince}`;
+                  const had = out.sipsOver.get(name);
+                  if (!had || mm > had.mm) out.sipsOver.set(name, { mm, say: `${name}, hand_${h} ${mm.toFixed(1)} mm in its step ${step}` });
+                }
+              }
+            }
+            prev[h].copy(cur[h]);
+          }
+          has = true;
+        }
+        out.over += over;
+        out.bySeed.push(`seed ${seed}: ${over} of ${steps} drawn steps`);
+        man.dispose();
+      }
+      console.log(
+        `MEASURED the nights of seeds ${NIGHT_SEEDS.join(", ")}: ${out.over} drawn steps with a wrist over ${WRIST_MOST_MM} mm (${out.bySeed.join("; ")}); ${out.sips} sips, ${out.sipsOver.size} with a wrist step over ${WRIST_MOST_MM} mm from the start to step ${START_STEPS}: ${[...out.sipsOver.values()].map((o) => o.say).join("; ")}`,
+      );
+      return out;
+    })());
+
+  built(
+    `row 3: in the nights of seeds ${NIGHT_SEEDS.join(", ")} a wrist moves over ${WRIST_MOST_MM} mm in no more than ${NIGHTS_OVER_MOST} drawn steps`,
+    async () => {
+      const n = await nights();
+      expect(n.over, n.bySeed.join("; ")).toBeLessThanOrEqual(NIGHTS_OVER_MOST);
+    },
+    480_000,
+  );
+  built(
+    `row 4: of his ${NIGHTS_SIPS} sips in those nights, those with a wrist step over ${WRIST_MOST_MM} mm from the start to step ${START_STEPS} are among the ${Object.keys(NIGHTS_SIPS_OVER).length} named, none larger than it was read`,
+    async () => {
+      const n = await nights();
+      expect(n.sips, "his sips in the three nights").toBe(NIGHTS_SIPS);
+      const notNamed = [...n.sipsOver.entries()].filter(([name]) => !(name in NIGHTS_SIPS_OVER)).map(([, o]) => o.say);
+      expect(notNamed, "sips of the nights over the bar at their start that NIGHTS_SIPS_OVER does not name").toEqual([]);
+      for (const [name, o] of n.sipsOver) expect(Math.round(o.mm * 10) / 10, o.say).toBeLessThanOrEqual(NIGHTS_SIPS_OVER[name]!);
+    },
+    480_000,
   );
 });
