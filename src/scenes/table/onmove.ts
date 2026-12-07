@@ -83,6 +83,13 @@ const withNamedTouch = (world: Readonly<World>, t: Thing, on: { move: HandMove; 
     const letGo = ownLetGo ? Math.max(answer.letGo!, touch) : on.steps.letGo;
     const holdAt = typeof answer.holdAt === "function" ? answer.holdAt : on.steps.holdAt;
     if ((cutAt !== null && cutAt < touch) || letGo < touch || !isPlace(holdAt(touch)) || !isPlace(holdAt(Math.min(letGo, cutAt === null ? letGo : cutAt)))) return aloneFrom(move, touch);
+    // A let go later than the giver's: the slide after it is shortened toward the tick the stack comes to rest
+    // on the push's own clock (handsteps.ts, `arriveBy`; the lead's B2813 (2)(c), B2901 (3), B2921 (1)). Said
+    // from the let go on only: before it the stack stands or rides, and nothing reads it.
+    if (ownLetGo && letGo > on.steps.letGo && tick > letGo) {
+      const arriveBy = landingTickOf(move.cutAt === null ? move : { ...move, cutAt: null }, on.steps, config.clock.tickHz);
+      return { move: cutAt === move.cutAt ? move : { ...move, cutAt }, steps: { touch, letGo, holdAt, arriveBy } };
+    }
     return { move: cutAt === move.cutAt ? move : { ...move, cutAt }, steps: { touch, letGo, holdAt } };
   }
   if (!on) return named <= move.first ? on : aloneFrom(move, named);

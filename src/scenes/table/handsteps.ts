@@ -71,6 +71,13 @@ export interface HandSteps {
   letGo: number;
   /** The hold's place in the room, in metres, on any tick from `touch` to `letGo`. */
   holdAt(tick: number): Vec3;
+  /**
+   * The tick the thing comes to rest on the push's own clock (the giver's let go and the slide after it), said
+   * when the let go here is LATER than the giver's: a drawn hand on a carried road (onmove.ts,
+   * `withNamedTouch`). The slide after such a let go is shortened toward that tick, to no less than
+   * `STEPS.lateLeastShare` of its own length (the lead's B2813 (2)(c), B2901 (3)). Absent: its own length.
+   */
+  arriveBy?: number;
 }
 
 /** A scene's giver: the steps of its man's hand for a move, or null when it has none for it. */
@@ -89,8 +96,12 @@ export const STEPS = {
   /** A thing that goes alone with a way from a hand still on it (`HandMove.ride`) starts no slower than this, in metres a tick. */
   goLeastFirstStepM: 0.01,
   /**
-   * After a LATE let go the slide takes no less than this share of its own length, in ticks (the lead's
-   * B2813 (2)(c), B2901 (3)). Read by nothing yet: the rows of tests/table.touchlate.test.ts come first.
+   * After a LATE let go (`HandSteps.arriveBy`) the slide takes no less than this share of its own length, in
+   * ticks. Its first step stays `goFirstStepM` and it still slows to its stop, less steeply the shorter it
+   * is: at a half it would go at an even pace and stop in one tick (ruled out, B2901 (3)); at the whole it
+   * is the slide as it always was. MEASURED in three nights at this share
+   * (tests/table.touchlate.test.ts): the last step before it rests 12.6 mm at most (by form 42 to 50 mm at a
+   * half, 1.3 to 3.1 mm at the whole).
    */
   lateLeastShare: 0.75,
 } as const;
@@ -230,11 +241,32 @@ const goTicks = (a: Vec3, b: Vec3, least = 1, firstStepM: number = STEPS.goFirst
  */
 const firstStepOf = (move: Readonly<HandMove>, steps: HandSteps, leaves: number): number =>
   leaves < steps.touch && typeof move.ride === "number" && move.ride > 0 ? Math.max(STEPS.goLeastFirstStepM, STEPS.goFirstStepM - move.ride) : STEPS.goFirstStepM;
-/** Where it is `n` ticks into such a way of `ticks` ticks. */
-const goAt = (a: Vec3, b: Vec3, n: number, ticks: number): Vec3 => {
+/** Where it is `n` ticks into such a way of `ticks` ticks. `power` is the slowing's: 2 for a slide of its own length (`goPower`). */
+const goAt = (a: Vec3, b: Vec3, n: number, ticks: number, power = 2): Vec3 => {
   const u = Math.min(1, Math.max(0, n / ticks));
-  const e = 1 - (1 - u) * (1 - u);
+  const e = power === 2 ? 1 - (1 - u) * (1 - u) : 1 - Math.pow(1 - u, power);
   return [a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e, a[2] + (b[2] - a[2]) * e];
+};
+/**
+ * The ticks of the slide after a let go on tick `leaves`. Its own length (`goTicks`) unless the let go was
+ * late (`arriveBy` said) and less than that is left to the clock's tick: then what is left, and no less than
+ * `STEPS.lateLeastShare` of its own length.
+ */
+const goTicksBy = (a: Vec3, b: Vec3, least: number, firstStepM: number, leaves: number, arriveBy: number | undefined): number => {
+  const own = goTicks(a, b, least, firstStepM);
+  if (arriveBy === undefined || !(arriveBy - leaves < own)) return own;
+  return Math.max(1, Math.max(arriveBy - leaves, Math.ceil(own * STEPS.lateLeastShare)));
+};
+/**
+ * The power of the slowing of a slide of `ticks` ticks whose own length is longer: the one that makes its
+ * first step `firstStepM`, (1 - 1/ticks)^power = 1 - firstStepM / way, between 1 (an even pace) and 2 (the
+ * slide of its own length). The first step is the longest for every power of 1 or more.
+ */
+const goPower = (a: Vec3, b: Vec3, ticks: number, firstStepM: number): number => {
+  if (ticks >= goTicks(a, b, 1, firstStepM) || ticks <= 1) return 2;
+  const way = far(a, b);
+  if (!(way > firstStepM)) return 2;
+  return Math.min(2, Math.max(1, Math.log(1 - firstStepM / way) / Math.log(1 - 1 / ticks)));
 };
 
 /** What a thing on a move is doing on a tick. */
@@ -260,9 +292,11 @@ export const placeOnMove = (move: Readonly<HandMove>, steps: HandSteps, tick: nu
   // It goes on: from the hand at the let go, or alone from where it was when his action was cut.
   const leaves = cut === null ? steps.letGo : cut;
   const at: Vec3 = leaves >= steps.touch ? add(steps.holdAt(leaves), inHold(move, steps)) : [move.from[0], move.from[1], move.from[2]];
-  const ticks = goTicks(at, move.to, cut === null ? 1 : Math.ceil(STEPS.aloneLeastSeconds * tickHz), firstStepOf(move, steps, leaves));
+  const firstStepM = firstStepOf(move, steps, leaves);
+  const ticks = goTicksBy(at, move.to, cut === null ? 1 : Math.ceil(STEPS.aloneLeastSeconds * tickHz), firstStepM, leaves, cut === null ? steps.arriveBy : undefined);
   const n = tick - leaves;
-  return n >= ticks ? { p: [move.to[0], move.to[1], move.to[2]], part: "landed" } : { p: goAt(at, move.to, n, ticks), part: "goes" };
+  if (n >= ticks) return { p: [move.to[0], move.to[1], move.to[2]], part: "landed" };
+  return { p: goAt(at, move.to, n, ticks, cut === null && steps.arriveBy !== undefined ? goPower(at, move.to, ticks, firstStepM) : 2), part: "goes" };
 };
 
 /** The tick on which the thing lands (for the sound; the lead's B528, 4). */
@@ -270,7 +304,7 @@ export const landingTickOf = (move: Readonly<HandMove>, steps: HandSteps, tickHz
   const cut = move.cutAt !== null && move.cutAt <= steps.letGo ? move.cutAt : null;
   const leaves = cut === null ? steps.letGo : cut;
   const at: Vec3 = leaves >= steps.touch ? add(steps.holdAt(leaves), inHold(move, steps)) : [move.from[0], move.from[1], move.from[2]];
-  return leaves + goTicks(at, move.to, cut === null ? 1 : Math.ceil(STEPS.aloneLeastSeconds * tickHz), firstStepOf(move, steps, leaves));
+  return leaves + goTicksBy(at, move.to, cut === null ? 1 : Math.ceil(STEPS.aloneLeastSeconds * tickHz), firstStepOf(move, steps, leaves), leaves, cut === null ? steps.arriveBy : undefined);
 };
 
 // ---- the stamp: what the world keeps of a move, on the thing itself (world.things is the table's) ----
