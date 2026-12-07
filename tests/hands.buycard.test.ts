@@ -18,6 +18,15 @@
 // The bar (the lead's B1865, 3, Dec 6, 2026: "the reading that binds is from the player's eyes. Bar: at rest, both
 // hands, the four seeds, 0 of the card's 1014 face points hidden"): on no tick on which a hand rests is any point
 // of the card's face hidden from his eyes by it, or under it. Both hands.
+//
+// THE FACE AS IT IS DRAWN (the lead's B1978, 3, Dec 6, 2026: "The row reads the face as it is drawn. If the card is
+// drawn with corners of 6 mm, a point outside that outline is no point of the card's face ... the hands' builder
+// cuts his row's points to the outline made from that same number, read from the shop's code, and prints how many
+// points the cut takes away. The table's flatHalf stays a rectangle"). The grid is laid over the table's rectangle
+// as before; where this tree's shop names the radius its plate is made from (src/shop/draw3d.ts,
+// HOUSE_CARD_CORNER_M, the shop's d7d4719c) a point is a point of the face only where the shop's own reading says
+// so (onHouseCardPlate, with that number), and the row prints the radius and the points cut. On a tree whose shop
+// names no radius nothing is cut and the row says so. The bar is unchanged: 0 hidden, 0 under.
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import type { HandSide, Vec3 } from "../src/core/world";
@@ -100,6 +109,21 @@ describe("the buy card is not hidden by his resting hands (the lead's B1722, 3; 
     async () => {
       const read = await readTheList();
       console.log(`list read: ${read.said}`);
+      const shop = (await import("../src/shop/draw3d")) as unknown as {
+        HOUSE_CARD_CORNER_M?: number;
+        onHouseCardPlate?: (x: number, z: number, r?: number) => boolean;
+      };
+      const cornerM =
+        typeof shop.HOUSE_CARD_CORNER_M === "number" &&
+        typeof shop.onHouseCardPlate === "function"
+          ? shop.HOUSE_CARD_CORNER_M
+          : null;
+      /** Whether a point of the table's rectangle, in the card's own plane, is a point of the face as drawn. */
+      const onFace = (u: number, v: number): boolean =>
+        cornerM === null ||
+        // (a hair inside, so a point on the rectangle's own edge is not lost to the last bit of a sum)
+        shop.onHouseCardPlate!(u * (1 - 1e-9), v * (1 - 1e-9), cornerM);
+      let cutSaid = false;
       for (const seed of SEEDS) {
         const night = startNight({ preset: "hand.whole", seed });
         const w = night.engine.world;
@@ -123,7 +147,7 @@ describe("the buy card is not hidden by his resting hands (the lead's B1722, 3; 
         // (a hand at rest stands as it stood: one reading for each standing of the hand, the card and the eye)
         const readings = new Map<
           string,
-          { hid: number; under: number; points: number }
+          { hid: number; under: number; points: number; cut: number }
         >();
         let lies = 0;
         for (let t = 1; t <= TICKS; t++) {
@@ -168,6 +192,7 @@ describe("the buy card is not hidden by his resting hands (the lead's B1722, 3; 
               let hid = 0;
               let under = 0;
               let points = 0;
+              let cut = 0;
               const nu = Math.round((2 * card.flatHalf[0]) / GRID_M);
               const nv = Math.round((2 * card.flatHalf[1]) / GRID_M);
               for (let iu = 0; iu <= nu; iu++)
@@ -176,6 +201,10 @@ describe("the buy card is not hidden by his resting hands (the lead's B1722, 3; 
                     -card.flatHalf[0] + (2 * card.flatHalf[0] * iu) / nu;
                   const v =
                     -card.flatHalf[1] + (2 * card.flatHalf[1] * iv) / nv;
+                  if (!onFace(u, v)) {
+                    cut++;
+                    continue;
+                  }
                   const at: Vec3 = [
                     card.p[0] + ax[0] * u + az[0] * v,
                     top,
@@ -186,8 +215,16 @@ describe("the buy card is not hidden by his resting hands (the lead's B1722, 3; 
                   if (rods.some((r) => segSeg(eye, at, r.a, r.b) < r.r)) hid++;
                   if (rods.some((r) => segSeg(up, at, r.a, r.b) < r.r)) under++;
                 }
-              got = { hid, under, points };
+              got = { hid, under, points, cut };
               readings.set(key, got);
+              if (!cutSaid) {
+                cutSaid = true;
+                console.log(
+                  cornerM === null
+                    ? `[buycard] this tree's shop names no corner radius (src/shop/draw3d.ts, HOUSE_CARD_CORNER_M): no point is cut, ${points} points over the table's rectangle ${(2000 * card.flatHalf[0]).toFixed(1)} by ${(2000 * card.flatHalf[1]).toFixed(1)} mm`
+                    : `[buycard] the shop's corner radius ${(cornerM * 1000).toFixed(1)} mm (src/shop/draw3d.ts, HOUSE_CARD_CORNER_M): the cut to the face as drawn takes away ${cut} of ${points + cut} points of the table's rectangle ${(2000 * card.flatHalf[0]).toFixed(1)} by ${(2000 * card.flatHalf[1]).toFixed(1)} mm; ${points} remain`,
+                );
+              }
             }
             const r = rows[side];
             r.rests++;
