@@ -442,7 +442,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const long = [];
       for (const b of [s.before, ...s.beforesLong]) {
         long.push(b);
-        if (T - b.since >= BEFORES_LONG_STEPS * k) break;
+        // Never shorter than `befores` (the lead's B2650 (2), B2651 (1)): it goes on for as long as `befores` goes.
+        if (long.length >= s.befores.length && T - b.since >= BEFORES_LONG_STEPS * k) break;
       }
       s.beforesLong = long;
     }
