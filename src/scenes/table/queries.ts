@@ -9,7 +9,7 @@ import { config } from "../../core/config";
 import { valueAt } from "../../core/random";
 import { REST_CLEAR_M, ROWS, SEATS, TABLE, placeOf, rowPlace, type Flat } from "./layout";
 import { footprintOf, gapBetween, shapeAt } from "./landing";
-import { kindOf, qAxis, qLying, qMul, qTurn, qUnit, yawOf } from "./kinds";
+import { kindOf, qAxis, qLying, qMul, qTurn, qUnit, yawOf, type Kind } from "./kinds";
 import { SIM, clampInRoom, clampVelocity, groundAt, halfOf, isFlat, isFree, keepOut, letFly, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
 import { FAN, cardsOf, dropHomeWay, fanCardPose, holdPointOf, homeWayTicks, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
 import { dollarsWorth, isMoney, isPastLineOf, moneyOf, moneySpotOf, potPlace, stacksWorth } from "./money";
@@ -656,6 +656,70 @@ export const knockAt = (things: ThingsSlice, side: HandSide, at: Vec3, speed: nu
     t.v[1] = Math.min(KNOCK.hopMost, safeSpeed * KNOCK.hopPerSpeed) * (1 - far / KNOCK.hopRadiusM);
   }
   return knock;
+};
+
+// ---- a held thing struck on the rail ----
+/**
+ * A HELD THING STRUCK ON THE RAIL (the lead's B2817 (6), Dec 7, 2026: "A struck row when a held thing meets
+ * the rail (thing, speed, place)"; the word is core's, B2860 (3)).
+ *
+ * The thing's lowest point (`lowPointOf`: the lowest corner of its box as the hand turns it) meets the rail
+ * when it comes to be over the leather (farther from the table's middle than the felt's edge, no farther than
+ * the table's) and no higher over the rail's top than STRUCK.nearM, nor deeper under it than a held thing
+ * may dip (SIM.dipM: deeper, it is put outside the table's side). One row on the tick it comes to be so:
+ *   { what: "struck", id: the thing, at: its lowest point's place on the rail's top, speed, on: "rail" }.
+ * The speed is the speed it closes with, metres a second: downward when it came from higher than nearM over
+ * the top; outward when it was low over the felt and meets the rail's inner face; inward when it was low
+ * outside the table and meets the outer one. Slower than STRUCK.minSpeed it is laid there, not struck: no row.
+ * Faster than a tracked hand can move (HAND.jumpSpeed) it is a jump of the tracking: no row.
+ * None on the tick the thing is taken, none while it stays at the rail, none again from the same thing
+ * sooner than a knock may come again from the same hand (`againTicks`), none for a card or the fan.
+ * Where it was a tick ago is read off the thing itself (it is where the hand had it, kept out of the solids).
+ */
+export const STRUCK = {
+  /** The lowest point of a held thing this near over the rail's top has met it, metres (the knock's own: KNOCK.nearM). */
+  nearM: KNOCK.nearM,
+  /** Slower than this it is laid on the rail, not struck on it, metres a second (the knock's own: KNOCK.minSpeed). */
+  minSpeed: KNOCK.minSpeed,
+} as const;
+/** The lowest point of a thing of this kind at this place and turn: the lowest corner of its box (for a round thing, of the box around it). */
+export const lowPointOf = (kind: Kind, p: Vec3, q: Quat): Vec3 => {
+  const out: Vec3 = [p[0], p[1], p[2]];
+  for (let a = 0; a < 3; a++) {
+    const unit: Vec3 = [a === 0 ? 1 : 0, a === 1 ? 1 : 0, a === 2 ? 1 : 0];
+    const axis = qTurn(q, unit);
+    const way = axis[1] > 1e-9 ? -1 : axis[1] < -1e-9 ? 1 : 0;
+    const half = kind.size[a] / 2;
+    out[0] += way * half * axis[0];
+    out[1] += way * half * axis[1];
+    out[2] += way * half * axis[2];
+  }
+  return out;
+};
+/** Reads it for the thing `id` in a hand whose grip is now at `grip`, BEFORE the thing is carried there; `taken`: the hand took it on this tick. */
+export const readStruck = (things: ThingsSlice, id: string, grip: Pose, tick: number, tickHz: number, againTicks: number, taken: boolean): ThingHappening | null => {
+  if (id === FAN_ID) return null;
+  const t = thingById(things, id);
+  if (!t || t.heldBy === null || isCard(t)) return null;
+  const now = lowPointOf(kindOf(t.kind), grip.p, qUnit(grip.q));
+  const was = lowPointOf(kindOf(t.kind), t.p, qUnit(t.q));
+  if (!now.every(Number.isFinite) || !was.every(Number.isFinite)) return null;
+  const top = TABLE.feltY + TABLE.railRise;
+  const d1 = hyp2(now[0], now[2]);
+  const at = d1 > TABLE.feltRadius && d1 <= TABLE.radius && now[1] <= top + STRUCK.nearM && now[1] >= top - SIM.dipM;
+  const wasAt = t.data.atRail === true;
+  t.data.atRail = at;
+  if (taken || !at || wasAt) return null;
+  const d0 = hyp2(was[0], was[2]);
+  // Down onto its top; or, lower than its top, out of the felt into its inner face or in from outside into its outer one.
+  const speed = was[1] > top + STRUCK.nearM ? (was[1] - now[1]) * tickHz : now[1] < top ? (d0 <= TABLE.feltRadius ? (d1 - d0) * tickHz : d0 > TABLE.radius ? (d0 - d1) * tickHz : 0) : 0;
+  if (!(speed >= STRUCK.minSpeed) || speed > HAND.jumpSpeed) return null;
+  const last = Number(t.data.struckAt);
+  if (Number.isFinite(last) && tick >= last && tick - last < againTicks) return null;
+  t.data.struckAt = tick;
+  const row: ThingHappening = { what: "struck", id: t.id, at: clampInRoom([now[0], top, now[2]]), speed: sanitizeEventSpeed(speed), on: "rail" };
+  things.happened.push(row);
+  return row;
 };
 
 // ---- a push ----

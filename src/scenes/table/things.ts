@@ -435,6 +435,9 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
   let x = px + dx;
   let z = pz + dz;
   let touched: string | null = null;
+  // The man it met in this piece, if any: the hit row names him though the table's side or a side spot was met
+  // after him in the same piece (he sits a hand's breadth from the table's edge; the lead's B2817 (6)).
+  let touchedMan: string | null = null;
   const speed = hyp2(t.v[0], t.v[2]);
 
   // The walls.
@@ -455,6 +458,7 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
       z = m.z + nz * (m.r + r);
       bounceOff(t, nx, nz, SIM.wallBounce);
       touched = m.name;
+      touchedMan = m.name;
     }
   }
 
@@ -544,7 +548,7 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
     touched = "wall";
   }
   t.p[1] = y;
-  if (touched && speed > SIM.bounceMin) sayImpact(things, t, "hit", q3(t.p), speed, touched, tick);
+  if (touched && speed > SIM.bounceMin) sayImpact(things, t, "hit", q3(t.p), speed, touchedMan ?? touched, tick);
   return touched;
 };
 

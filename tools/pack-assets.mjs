@@ -177,6 +177,19 @@ export const packDistAssets = ({ distDir, commitSha }) => {
   };
   writeFileSync(join(packsDir, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
 
+  // Mark built dist/index.html as having packs so src/core/packs.ts only fetches packs/manifest.json
+  // when packs were actually built (zero 404 requests in dev mode or unit tests without packs).
+  const indexHtmlPath = join(distDir, "index.html");
+  if (existsSync(indexHtmlPath)) {
+    const html = readFileSync(indexHtmlPath, "utf8");
+    if (!html.includes('name="vr-poker-packs"')) {
+      writeFileSync(
+        indexHtmlPath,
+        html.replace("</head>", '    <meta name="vr-poker-packs" content="1" />\n  </head>'),
+      );
+    }
+  }
+
   // 3. Write dist/sw.js with commit-scoped cache name.
   const cacheName = `vr-poker-${(commitSha || "dev").slice(0, 12)}`;
   writeFileSync(join(distDir, "sw.js"), swSource(cacheName));

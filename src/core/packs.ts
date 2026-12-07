@@ -60,7 +60,11 @@ const fetchJsonSafe = async <T>(url: string): Promise<T | null> => {
   }
 };
 
+const packsAvailable = (): boolean =>
+  typeof document !== "undefined" && Boolean(document.querySelector('meta[name="vr-poker-packs"]'));
+
 export const getPackManifest = (base = "./"): Promise<PackManifest | null> => {
+  if (!packsAvailable()) return Promise.resolve(null);
   const b = normBase(base);
   const hit = manifestCache.get(b);
   if (hit) return hit;
