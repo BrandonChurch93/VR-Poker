@@ -1024,10 +1024,18 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
   const lay = LAY_CLEAR_M + room;
   const { standing, from, every, reach, low } = opts.ready ?? standingFor(list, except, keptFree, room);
   /** For the asked place when it is the thing's own home: which of `every` stand at their own homes; the standing things away from their homes, and those at home. */
-  const atHome: boolean[] = atItsHome ? every.map((g) => atItsHome(g)) : [];
+  // The marks are numbers in a store of one kind and one length at every call (1: at its home; all 0 where
+  // no home is asked of). They were a list of true and false made by `every.map` where a home is asked of
+  // and an empty list where none is, read past its end: two kinds of list at the one reading in `lack`, and
+  // the engine threw its fast code for `lack` away the first time the other kind came (MEASURED, Dec 7,
+  // 2026, V8's own trace, tests/table.steady-alloc, the twentieth row: "wrong map" in lack in 3 of 8 reads),
+  // after which lack ran slow for as long as the engine took to make it fast again and made a number at
+  // every sum meanwhile.
+  const atHome = new Uint8Array(every.length);
+  if (atItsHome) for (let i = 0; i < every.length; i++) atHome[i] = atItsHome(every[i]!) ? 1 : 0;
   const away: Blocker[] = [];
   const homed: Blocker[] = [];
-  if (atItsHome) for (let i = 0; i < standing.length; i++) (from[i]! >= 0 && atHome[from[i]!] ? homed : away).push(standing[i]!);
+  if (atItsHome) for (let i = 0; i < standing.length; i++) (from[i]! >= 0 && atHome[from[i]!] === 1 ? homed : away).push(standing[i]!);
   /** How clear of a thing the laid thing lies: 5 mm, or the rest gap of a thing at its home when the asked place is the laid thing's own home. */
   const clearOf = (asked: boolean, home: boolean): number => (asked && home ? REST_CLEAR_M : LAY_CLEAR_M) + room - LAY_TIE_M;
   // The laid thing's outline at a place is read and dropped before the next place is read, so it is written
@@ -1077,7 +1085,7 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
         for (let i = 0; i < every.length; i++) {
           const g = every[i]!;
           if (hyp2(g.p[0] - c[0], g.p[2] - c[1]) > r + reach[i]! + 2 * lay) continue;
-          const deep = deepInCard(t, c[0], c[1], g, kindOf(g.kind), g.p[0], g.p[2], clearOf(asked, atHome[i] === true));
+          const deep = deepInCard(t, c[0], c[1], g, kindOf(g.kind), g.p[0], g.p[2], clearOf(asked, atHome[i] === 1));
           if (deep > 0) return one ? deep : SHORT_UNREAD;
         }
       } else {
@@ -1085,7 +1093,7 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
           const i = low[k]!;
           const card = every[i]!;
           if (hyp2(card.p[0] - c[0], card.p[2] - c[1]) > r + reach[i]! + 2 * lay) continue;
-          const clear = clearOf(asked, atHome[i] === true);
+          const clear = clearOf(asked, atHome[i] === 1);
           const deep = deepInCard(card, card.p[0], card.p[2], t, kind, c[0], c[1], clear);
           if (deep === 0) continue;
           const gap = gapToCard(card, t, kind, c[0], c[1]);

@@ -488,6 +488,20 @@ export const keptOutlineOf = (t: Thing): KeptOutline => {
   return made;
 };
 /**
+ * blockersOf's working lists, kept between its calls (it calls nothing that calls it): for the pile at an
+ * index its first thing's blocker, that thing's kept outline or null, the others' blockers and how many of
+ * them. They are written by their index and counted, not emptied, and read only up to the count of the call
+ * that wrote them: what lies beyond is of an earlier call and is not read. They were a list of objects made
+ * anew in every call, one object and one function for each thing asked (the function to find its pile), an
+ * empty list for each pile's others, and two walks with `for ... of` (MEASURED, Dec 7, 2026,
+ * tests/table.steady-alloc, the nineteenth row: 39 calls in the pass, 133.5 lists and objects a call, 78
+ * walks, 0.15 to 0.25 MB in its own frame).
+ */
+const pileFirst: Blocker[] = [];
+const pileKept: (KeptOutline | null)[] = [];
+const pileRest: Blocker[][] = [];
+const pileRestN: number[] = [];
+/**
  * Everything a sliding thing must stay clear of on the felt: each thing that lies or stands on the table
  * (a thing on a computed way counts where it will stop), the pot's disc, and each seat's five card places.
  * `withHands` adds the player's two resting hands: they bar a resting place, not the way.
@@ -496,9 +510,11 @@ export const blockersOf = (list: readonly Thing[], withHands: boolean, except: R
   const out: Blocker[] = [];
   // Things piled on one another (a pile of stacks, the deck) count once: the outline around the pile, under
   // the name of the first of them in the list.
-  // A pile is its first thing's blocker, that thing's kept outline when it has one, and the others' blockers.
-  const piles: { first: Blocker; kept: KeptOutline | null; rest: Blocker[] | null }[] = [];
-  for (const t of list) {
+  // A pile is its first thing's blocker, that thing's kept outline when it has one, and the others' blockers:
+  // pileFirst, pileKept and pileRest at one index, `piles` of them in this call.
+  let piles = 0;
+  for (let i = 0; i < list.length; i++) {
+    const t = list[i];
     if (!t || !hasKind(t.kind) || except.has(t.id)) continue;
     if (t.where === "away" || t.where === "man" || t.where === "hand" || t.where === "floor" || t.heldBy !== null) continue;
     const counted = asCounted(list, t);
@@ -515,31 +531,51 @@ export const blockersOf = (list: readonly Thing[], withHands: boolean, except: R
       if (fixedPlaceOf(counted, outline) >= 0) continue; // the place it lies in is kept clear below
       b = blocker(t.id, outline);
     }
-    const pile = piles.find((p) => Math.abs(p.first.r - b.r) <= LANDING.pileM / 4 && hyp2(p.first.c[0] - b.c[0], p.first.c[1] - b.c[1]) <= LANDING.pileM);
-    if (pile) (pile.rest ??= []).push(b);
-    else piles.push({ first: b, kept: k, rest: null });
+    // The first pile in the list's order that it lies on, as before.
+    let on = -1;
+    for (let n = 0; n < piles; n++) {
+      const first = pileFirst[n]!;
+      if (Math.abs(first.r - b.r) <= LANDING.pileM / 4 && hyp2(first.c[0] - b.c[0], first.c[1] - b.c[1]) <= LANDING.pileM) {
+        on = n;
+        break;
+      }
+    }
+    if (on >= 0) {
+      pileRest[on]![pileRestN[on]!] = b;
+      pileRestN[on] = pileRestN[on]! + 1;
+    } else {
+      pileFirst[piles] = b;
+      pileKept[piles] = k;
+      if (piles === pileRest.length) pileRest[piles] = [];
+      pileRestN[piles] = 0;
+      piles++;
+    }
   }
-  for (const p of piles) {
-    const rest = p.rest;
-    if (!rest) {
-      out.push(p.first);
+  for (let i = 0; i < piles; i++) {
+    const first = pileFirst[i]!;
+    const kept = pileKept[i]!;
+    const rest = pileRest[i]!;
+    const restN = pileRestN[i]!;
+    if (restN === 0) {
+      out.push(first);
       continue;
     }
     // The outline around a pile is kept while the pile is the same things lying the same (KeptPile). It was
     // made anew in every call: the corners of all of them in one list, the outline around those, its middle
     // and its circle (MEASURED, tests/table.steady-alloc, the fifteenth row: 9.0 of the 30.0 askings of
     // blocker a call). Made anew it is made of the same corners in the same order, so the kept is the same.
-    const was = p.kept ? p.kept.pile : null;
-    let same = was !== null && was.rest.length === rest.length;
-    for (let n = 0; same && n < rest.length; n++) same = was!.rest[n] === rest[n];
+    const was = kept ? kept.pile : null;
+    let same = was !== null && was.rest.length === restN;
+    for (let n = 0; same && n < restN; n++) same = was!.rest[n] === rest[n];
     if (same) {
       out.push(was!.b);
       continue;
     }
-    const points: Flat[] = [...p.first.poly];
-    for (let n = 0; n < rest.length; n++) points.push(...rest[n]!.poly);
-    const around = blocker(p.first.what, hullOf(points));
-    if (p.kept) p.kept.pile = { rest, b: around };
+    const points: Flat[] = [...first.poly];
+    for (let n = 0; n < restN; n++) points.push(...rest[n]!.poly);
+    const around = blocker(first.what, hullOf(points));
+    // The kept pile holds a list of its own: `rest` is this function's working list and is written over by the next call.
+    if (kept) kept.pile = { rest: rest.slice(0, restN), b: around };
     out.push(around);
   }
   // The fixed places' blockers are kept (fixedBlockersOf): the places do not move.
@@ -547,7 +583,8 @@ export const blockersOf = (list: readonly Thing[], withHands: boolean, except: R
   for (let n = 0; n < fixed.length; n++) out.push(fixed[n]!);
   if (withHands) {
     const h = LANDING.handBox;
-    for (const side of [1, -1]) {
+    for (let s = 0; s < 2; s++) {
+      const side = s === 0 ? 1 : -1;
       const xa = side * h.x0;
       const xb = side * h.x1;
       out.push(blocker(side === 1 ? "the right hand at rest" : "the left hand at rest", hullOf([[xa, h.z0], [xb, h.z0], [xb, h.z1], [xa, h.z1]])));
