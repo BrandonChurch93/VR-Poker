@@ -1,0 +1,224 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/nose_corner_dark_px.py",
+ "stillsBy": "pipeline/heads/donnie/tripo/ring_still.mjs",
+ "nearBlackUnderSum": 60,
+ "boxes": {
+  "13.3": [
+   706,
+   262,
+   736,
+   292
+  ],
+  "26.3": [
+   673,
+   304,
+   690,
+   330
+  ]
+ },
+ "bar": 0,
+ "whoseBar": "the lead's, B2150 (4) (b)",
+ "heads": {
+  "nonormalpicture.film": {
+   "sha256": "e10d62cc4ddd3ffc04321d57fc025f15f9efd98ae4ab36d9816362bc37c03983",
+   "tier": "film",
+   "stills": {
+    "13.3": {
+     "still": "nf.film.held.13.3.gl.png",
+     "stillSha256": "4ec3bdca85a7b8b292705990efc806f99fa7305c0719774a0c61d031a0851192",
+     "box": [
+      706,
+      262,
+      736,
+      292
+     ],
+     "nearBlackPx": 15,
+     "nearBlackPxAre": [
+      [
+       728,
+       264,
+       [
+        43,
+        10,
+        6
+       ]
+      ],
+      [
+       729,
+       264,
+       [
+        43,
+        10,
+        6
+       ]
+      ],
+      [
+       727,
+       265,
+       [
+        42,
+        10,
+        5
+       ]
+      ],
+      [
+       726,
+       266,
+       [
+        42,
+        9,
+        5
+       ]
+      ],
+      [
+       725,
+       267,
+       [
+        42,
+        10,
+        5
+       ]
+      ],
+      [
+       724,
+       268,
+       [
+        42,
+        10,
+        6
+       ]
+      ],
+      [
+       723,
+       269,
+       [
+        42,
+        10,
+        6
+       ]
+      ],
+      [
+       722,
+       270,
+       [
+        43,
+        10,
+        6
+       ]
+      ],
+      [
+       720,
+       272,
+       [
+        42,
+        11,
+        6
+       ]
+      ],
+      [
+       719,
+       273,
+       [
+        41,
+        11,
+        6
+       ]
+      ],
+      [
+       718,
+       274,
+       [
+        42,
+        11,
+        6
+       ]
+      ],
+      [
+       715,
+       275,
+       [
+        43,
+        10,
+        6
+       ]
+      ],
+      [
+       716,
+       275,
+       [
+        41,
+        10,
+        6
+       ]
+      ],
+      [
+       717,
+       275,
+       [
+        39,
+        9,
+        5
+       ]
+      ],
+      [
+       717,
+       276,
+       [
+        43,
+        10,
+        5
+       ]
+      ]
+     ],
+     "ofThemJoinedToANearBlackPatchOver60Px": 0,
+     "drawerAsked": "gl",
+     "checkout": {
+      "commit": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8",
+      "parents": [
+       "165cafa098757cda647e010bc67fd7e0b19f48c9",
+       "f379a9d3adefb7ac8de3a4f6cd142f2caad7d09b"
+      ],
+      "filesThatDifferFromTheCommit": 0
+     },
+     "camera": {
+      "placeM": [
+       0,
+       1.25,
+       0.898
+      ],
+      "aimM": [
+       0.827,
+       1.26,
+       0
+      ],
+      "fovDeg": 13.3
+     },
+     "lookHeldOnM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+     "eyeShapesThePageHadSetAtTheStill": {
+      "eyeBlinkLeft": 0.0101,
+      "eyeLookDownLeft": 0.057,
+      "eyeLookOutLeft": 0.4296,
+      "eyeBlinkRight": 0.0101,
+      "eyeLookDownRight": 0.057,
+      "eyeLookInRight": 0.5989
+     },
+     "ballsTurnAtTheStillDeg": {
+      "eyeball_L": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 13.75
+      },
+      "eyeball_R": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 17.97
+      }
+     }
+    }
+   }
+  }
+ }
+}

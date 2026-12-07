@@ -1,0 +1,549 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/rows_c_and_sp.py",
+ "readers": {
+  "branch": "agent/head-donnie-hair",
+  "commit": "656f81298a64ed00b49d668d29337d0979f9ef45",
+  "rowC": "pipeline/look/bench/donnie_hair/tools/still_line_px.py",
+  "rowSP": "pipeline/look/bench/donnie_hair/tools/still_lighter_px.py",
+  "drawnBy": "pipeline/look/bench/donnie_hair/tools/game_three_views.mjs"
+ },
+ "rowC": {
+  "still": "NAME.rough.x1.rest.toPlayer.png",
+  "cameraDeg": 70,
+  "y": 570,
+  "x0": 1680,
+  "x1": 1739,
+  "hairLumUnder": 60,
+  "barPx": 2,
+  "whoseBar": "the hair's builder's"
+ },
+ "rowSP": {
+  "still": "NAME.rough.x3.rest.rest.png",
+  "cameraDeg": 26.3,
+  "box_x0_y0_x1_y1": [
+   1215,
+   755,
+   1265,
+   780
+  ],
+  "stepLum": 40,
+  "barPx": 10,
+  "whoseBar": "the hair's builder's"
+ },
+ "hisFile": {
+  "rowC": {
+   "stillSha256": "ee156c97a2d8d36bbb7e9513c3212307952468bc551f4bca87bac6463e018dd1",
+   "hairPxOnTheLine": 1,
+   "firstLastX": [
+    1730,
+    1730
+   ]
+  },
+  "rowSP": {
+   "stillSha256": "f2bd9945b85a4f3d0a625abe2c7e26c605ad7a3448f1ed74ea4599dbfcaad24e"
+  }
+ },
+ "heads": {
+  "cb12": {
+   "sha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+   "rowC": {
+    "hairPxOnTheLine": 3,
+    "firstLastX": [
+     1726,
+     1728
+    ],
+    "met": false,
+    "lines": {
+     "568": {
+      "hairPx": 13,
+      "firstLastX": [
+       1727,
+       1739
+      ],
+      "leastLum": 1.0
+     },
+     "569": {
+      "hairPx": 10,
+      "firstLastX": [
+       1726,
+       1735
+      ],
+      "leastLum": 0.7
+     },
+     "570": {
+      "hairPx": 3,
+      "firstLastX": [
+       1726,
+       1728
+      ],
+      "leastLum": 17.9
+     },
+     "571": {
+      "hairPx": 0,
+      "firstLastX": null,
+      "leastLum": 100.2
+     },
+     "572": {
+      "hairPx": 0,
+      "firstLastX": null,
+      "leastLum": 119.1
+     }
+    },
+    "lumOnTheLine": [
+     174,
+     171,
+     169,
+     169,
+     170,
+     172,
+     173,
+     175,
+     176,
+     174,
+     173,
+     171,
+     169,
+     168,
+     167,
+     165,
+     162,
+     157,
+     154,
+     152,
+     151,
+     149,
+     146,
+     143,
+     143,
+     141,
+     138,
+     137,
+     138,
+     134,
+     131,
+     126,
+     121,
+     119,
+     119,
+     120,
+     123,
+     124,
+     123,
+     124,
+     121,
+     118,
+     123,
+     105,
+     72,
+     61,
+     57,
+     53,
+     18,
+     95,
+     142,
+     94,
+     94,
+     141,
+     168,
+     185,
+     184,
+     184,
+     183,
+     183
+    ],
+    "stillSha256": "2307bc2cc603e82485bfd8dde486552676749ade0e9bfd3e4885d265be9e8d23",
+    "record": {
+     "checkout": {
+      "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+      "filesThatDifferFromTheCommit": 0
+     },
+     "head": {
+      "file": "/tmp/n1457/cb12.rough.glb",
+      "sha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+      "bytes": 3417676,
+      "timesAsked": 1
+     },
+     "cameraOfThisStill": {
+      "name": "x1",
+      "fov": 70,
+      "aim": [
+       0,
+       1.25,
+       -0.88
+      ]
+     }
+    }
+   },
+   "rowSP": {
+    "lighterPx": 53,
+    "met": false,
+    "darkerPx": 125,
+    "lighterSpan_x0_y0_x1_y1": [
+     1233,
+     759,
+     1254,
+     771
+    ],
+    "lighterMeanRgb": [
+     122.1,
+     48.8,
+     34.2
+    ],
+    "stillSha256": "a563037bae73f5bba4e12c1cfc425b07e74f9e6cd8dfc13112f1c5c7655afa6a",
+    "record": {
+     "checkout": {
+      "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+      "filesThatDifferFromTheCommit": 0
+     },
+     "head": {
+      "file": "/tmp/n1457/cb12.rough.glb",
+      "sha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+      "bytes": 3417676,
+      "timesAsked": 1
+     },
+     "cameraOfThisStill": {
+      "name": "x3",
+      "fov": 26.3,
+      "aim": [
+       0.698,
+       1.32,
+       0.041
+      ]
+     }
+    }
+   },
+   "bothMetOnThisOneCopy": false
+  },
+  "named": {
+   "sha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+   "rowC": {
+    "hairPxOnTheLine": 3,
+    "firstLastX": [
+     1726,
+     1728
+    ],
+    "met": false,
+    "lines": {
+     "568": {
+      "hairPx": 13,
+      "firstLastX": [
+       1727,
+       1739
+      ],
+      "leastLum": 1.0
+     },
+     "569": {
+      "hairPx": 10,
+      "firstLastX": [
+       1726,
+       1735
+      ],
+      "leastLum": 0.7
+     },
+     "570": {
+      "hairPx": 3,
+      "firstLastX": [
+       1726,
+       1728
+      ],
+      "leastLum": 17.9
+     },
+     "571": {
+      "hairPx": 0,
+      "firstLastX": null,
+      "leastLum": 100.2
+     },
+     "572": {
+      "hairPx": 0,
+      "firstLastX": null,
+      "leastLum": 119.1
+     }
+    },
+    "lumOnTheLine": [
+     174,
+     171,
+     169,
+     169,
+     170,
+     172,
+     173,
+     175,
+     176,
+     174,
+     173,
+     171,
+     169,
+     168,
+     167,
+     165,
+     162,
+     157,
+     154,
+     152,
+     151,
+     149,
+     146,
+     143,
+     143,
+     141,
+     138,
+     137,
+     138,
+     134,
+     131,
+     126,
+     121,
+     119,
+     119,
+     120,
+     123,
+     124,
+     123,
+     124,
+     121,
+     118,
+     123,
+     105,
+     72,
+     61,
+     57,
+     53,
+     18,
+     95,
+     142,
+     94,
+     94,
+     141,
+     168,
+     185,
+     184,
+     184,
+     183,
+     183
+    ],
+    "stillSha256": "1262c706baf93f3f92ee70a4cb786caa9a5523d0cda4f2cb868a51041e2b8376",
+    "record": {
+     "checkout": {
+      "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+      "filesThatDifferFromTheCommit": 0
+     },
+     "head": {
+      "file": "/tmp/n1457/h/named.glb",
+      "sha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+      "bytes": 3417676,
+      "timesAsked": 1
+     },
+     "cameraOfThisStill": {
+      "name": "x1",
+      "fov": 70,
+      "aim": [
+       0,
+       1.25,
+       -0.88
+      ]
+     }
+    }
+   },
+   "rowSP": {
+    "lighterPx": 53,
+    "met": false,
+    "darkerPx": 125,
+    "lighterSpan_x0_y0_x1_y1": [
+     1233,
+     759,
+     1254,
+     771
+    ],
+    "lighterMeanRgb": [
+     122.1,
+     48.8,
+     34.2
+    ],
+    "stillSha256": "8c3f2aa95e55308ad12306e54028f69590395073bc07701a53178ceeb1e773dc",
+    "record": {
+     "checkout": {
+      "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+      "filesThatDifferFromTheCommit": 0
+     },
+     "head": {
+      "file": "/tmp/n1457/h/named.glb",
+      "sha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+      "bytes": 3417676,
+      "timesAsked": 1
+     },
+     "cameraOfThisStill": {
+      "name": "x3",
+      "fov": 26.3,
+      "aim": [
+       0.698,
+       1.32,
+       0.041
+      ]
+     }
+    }
+   },
+   "bothMetOnThisOneCopy": false
+  },
+  "sbN": {
+   "sha256": "5e9db3a058cabf16739e52d8eb20136253c2c11abcbdb99eda310f387936709a",
+   "rowC": {
+    "hairPxOnTheLine": 3,
+    "firstLastX": [
+     1726,
+     1728
+    ],
+    "met": false,
+    "lines": {
+     "568": {
+      "hairPx": 13,
+      "firstLastX": [
+       1727,
+       1739
+      ],
+      "leastLum": 0.7
+     },
+     "569": {
+      "hairPx": 11,
+      "firstLastX": [
+       1726,
+       1736
+      ],
+      "leastLum": 0.7
+     },
+     "570": {
+      "hairPx": 3,
+      "firstLastX": [
+       1726,
+       1728
+      ],
+      "leastLum": 17.9
+     },
+     "571": {
+      "hairPx": 0,
+      "firstLastX": null,
+      "leastLum": 100.2
+     },
+     "572": {
+      "hairPx": 0,
+      "firstLastX": null,
+      "leastLum": 119.1
+     }
+    },
+    "lumOnTheLine": [
+     174,
+     171,
+     169,
+     169,
+     170,
+     172,
+     173,
+     175,
+     176,
+     174,
+     173,
+     171,
+     169,
+     168,
+     167,
+     165,
+     162,
+     157,
+     154,
+     152,
+     151,
+     149,
+     146,
+     143,
+     143,
+     141,
+     138,
+     137,
+     138,
+     134,
+     131,
+     126,
+     121,
+     119,
+     119,
+     120,
+     123,
+     124,
+     123,
+     124,
+     121,
+     118,
+     123,
+     105,
+     72,
+     61,
+     57,
+     53,
+     18,
+     95,
+     142,
+     94,
+     94,
+     94,
+     168,
+     167,
+     184,
+     184,
+     183,
+     183
+    ],
+    "stillSha256": "667d6820ea80e55f3b1251b0c4ddb61ec253fff475a860633adfe0c9f43eb7dd",
+    "record": {
+     "checkout": {
+      "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+      "filesThatDifferFromTheCommit": 0
+     },
+     "head": {
+      "file": "/tmp/n1457/h/sbN.glb",
+      "sha256": "5e9db3a058cabf16739e52d8eb20136253c2c11abcbdb99eda310f387936709a",
+      "bytes": 3417676,
+      "timesAsked": 1
+     },
+     "cameraOfThisStill": {
+      "name": "x1",
+      "fov": 70,
+      "aim": [
+       0,
+       1.25,
+       -0.88
+      ]
+     }
+    }
+   },
+   "rowSP": {
+    "lighterPx": 0,
+    "met": true,
+    "darkerPx": 148,
+    "lighterSpan_x0_y0_x1_y1": null,
+    "lighterMeanRgb": null,
+    "stillSha256": "a53d00e2bc176f596872b97f82ebd9365018af4a1f3931672f06b826e67649df",
+    "record": {
+     "checkout": {
+      "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+      "filesThatDifferFromTheCommit": 0
+     },
+     "head": {
+      "file": "/tmp/n1457/h/sbN.glb",
+      "sha256": "5e9db3a058cabf16739e52d8eb20136253c2c11abcbdb99eda310f387936709a",
+      "bytes": 3417676,
+      "timesAsked": 1
+     },
+     "cameraOfThisStill": {
+      "name": "x3",
+      "fov": 26.3,
+      "aim": [
+       0.698,
+       1.32,
+       0.041
+      ]
+     }
+    }
+   },
+   "bothMetOnThisOneCopy": false
+  }
+ }
+}
