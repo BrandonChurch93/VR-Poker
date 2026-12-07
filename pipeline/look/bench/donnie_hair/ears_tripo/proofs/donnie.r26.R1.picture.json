@@ -1,0 +1,20 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hair_by_place.py",
+ "head": "tl12.glb",
+ "headSha256": "5b4f416c26253a901f477a8cff99915adb128393f0d6f4179ee8518ac0893189",
+ "R1": {
+  "in": "rough.256.twoValues_0.72_1.0.png",
+  "inSha256": "aa355f465c45a6310c258d6e8b00cde304acfdd99e1466c37eb5e98c425a3a30",
+  "side": 256,
+  "low": 0.8,
+  "hairTexels": 7090,
+  "hairTexelsWithAPlace": 7090,
+  "at1.0": 740,
+  "atLow": 5827,
+  "between": 523,
+  "out": "rough.256.R1.png",
+  "outSha256": "db4462d9341f6e90eb26b78515f41857bdb77b8fc27718b9b5240f7d90cad514",
+  "outBytes": 1426,
+  "inBytes": 889
+ }
+}

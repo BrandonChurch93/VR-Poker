@@ -1,0 +1,316 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/row_normal_lean.py",
+ "rows": [
+  5763,
+  4982,
+  5764,
+  5768
+ ],
+ "overDeg": 30,
+ "heads": {
+  "hs8": {
+   "file": "hs8.glb",
+   "sha256": "73ed2713b406ddc6ef8c1b242b704f2bf3a41c2b820ee51b0bd7ff956a9c7af1",
+   "rowsOfTheDraw": 12646,
+   "points": 7439,
+   "normalPicture": {
+    "name": "his_normal",
+    "side": 1024
+   },
+   "rows": [
+    {
+     "row": 5763,
+     "points": [
+      4039,
+      4031,
+      4057
+     ],
+     "parts": [
+      6,
+      6,
+      6
+     ],
+     "texels": 95,
+     "areaMm2": 47.71,
+     "texelsAMm": 1.411,
+     "faceAgainstPointNormalsDeg": [
+      11.7,
+      17.2,
+      16.9
+     ],
+     "texelBox": [
+      876,
+      479,
+      886,
+      496
+     ],
+     "leanMeanDeg": 22.0,
+     "leanGreatestDeg": 24.2,
+     "texelsLeaningOver": 0,
+     "meanStoredNormal_xyz": [
+      -0.218,
+      -0.2,
+      0.925
+     ]
+    },
+    {
+     "row": 4982,
+     "points": [
+      4056,
+      7421,
+      4039
+     ],
+     "parts": [
+      6,
+      6,
+      6
+     ],
+     "texels": 169,
+     "areaMm2": 90.28,
+     "texelsAMm": 1.368,
+     "faceAgainstPointNormalsDeg": [
+      17.3,
+      24.8,
+      12.2
+     ],
+     "texelBox": [
+      862,
+      482,
+      876,
+      505
+     ],
+     "leanMeanDeg": 22.0,
+     "leanGreatestDeg": 24.2,
+     "texelsLeaningOver": 0,
+     "meanStoredNormal_xyz": [
+      0.078,
+      -0.228,
+      0.926
+     ]
+    },
+    {
+     "row": 5764,
+     "points": [
+      4039,
+      4057,
+      4056
+     ],
+     "parts": [
+      6,
+      6,
+      6
+     ],
+     "texels": 104,
+     "areaMm2": 56.11,
+     "texelsAMm": 1.361,
+     "faceAgainstPointNormalsDeg": [
+      10.2,
+      16.7,
+      16.2
+     ],
+     "texelBox": [
+      875,
+      482,
+      884,
+      506
+     ],
+     "leanMeanDeg": 23.4,
+     "leanGreatestDeg": 24.2,
+     "texelsLeaningOver": 0,
+     "meanStoredNormal_xyz": [
+      -0.165,
+      -0.114,
+      0.917
+     ]
+    },
+    {
+     "row": 5768,
+     "points": [
+      4031,
+      4058,
+      4057
+     ],
+     "parts": [
+      6,
+      6,
+      6
+     ],
+     "texels": 79,
+     "areaMm2": 41.92,
+     "texelsAMm": 1.373,
+     "faceAgainstPointNormalsDeg": [
+      14.5,
+      21.8,
+      26.2
+     ],
+     "texelBox": [
+      884,
+      479,
+      891,
+      511
+     ],
+     "leanMeanDeg": 18.3,
+     "leanGreatestDeg": 24.2,
+     "texelsLeaningOver": 0,
+     "meanStoredNormal_xyz": [
+      -0.081,
+      -0.187,
+      0.945
+     ]
+    }
+   ]
+  },
+  "hs9": {
+   "file": "hs9.glb",
+   "sha256": "bf3c5ede8534f6f8cc7109e1bd4c0da60627dae7d2ae2e2c1a5a026b4c6f0e2d",
+   "rowsOfTheDraw": 12646,
+   "points": 7439,
+   "normalPicture": {
+    "name": "his_normal",
+    "side": 1024
+   },
+   "rows": [
+    {
+     "row": 5763,
+     "points": [
+      4039,
+      4031,
+      4057
+     ],
+     "parts": [
+      6,
+      6,
+      6
+     ],
+     "texels": 95,
+     "areaMm2": 47.71,
+     "texelsAMm": 1.411,
+     "faceAgainstPointNormalsDeg": [
+      11.7,
+      17.2,
+      16.9
+     ],
+     "texelBox": [
+      876,
+      479,
+      886,
+      496
+     ],
+     "leanMeanDeg": 11.9,
+     "leanGreatestDeg": 12.3,
+     "texelsLeaningOver": 0,
+     "meanStoredNormal_xyz": [
+      -0.115,
+      -0.111,
+      0.978
+     ]
+    },
+    {
+     "row": 4982,
+     "points": [
+      4056,
+      7421,
+      4039
+     ],
+     "parts": [
+      6,
+      6,
+      6
+     ],
+     "texels": 169,
+     "areaMm2": 90.28,
+     "texelsAMm": 1.368,
+     "faceAgainstPointNormalsDeg": [
+      17.3,
+      24.8,
+      12.2
+     ],
+     "texelBox": [
+      862,
+      482,
+      876,
+      505
+     ],
+     "leanMeanDeg": 12.0,
+     "leanGreatestDeg": 12.3,
+     "texelsLeaningOver": 0,
+     "meanStoredNormal_xyz": [
+      0.032,
+      -0.13,
+      0.978
+     ]
+    },
+    {
+     "row": 5764,
+     "points": [
+      4039,
+      4057,
+      4056
+     ],
+     "parts": [
+      6,
+      6,
+      6
+     ],
+     "texels": 104,
+     "areaMm2": 56.11,
+     "texelsAMm": 1.361,
+     "faceAgainstPointNormalsDeg": [
+      10.2,
+      16.7,
+      16.2
+     ],
+     "texelBox": [
+      875,
+      482,
+      884,
+      506
+     ],
+     "leanMeanDeg": 12.0,
+     "leanGreatestDeg": 12.3,
+     "texelsLeaningOver": 0,
+     "meanStoredNormal_xyz": [
+      -0.084,
+      -0.062,
+      0.978
+     ]
+    },
+    {
+     "row": 5768,
+     "points": [
+      4031,
+      4058,
+      4057
+     ],
+     "parts": [
+      6,
+      6,
+      6
+     ],
+     "texels": 79,
+     "areaMm2": 41.92,
+     "texelsAMm": 1.373,
+     "faceAgainstPointNormalsDeg": [
+      14.5,
+      21.8,
+      26.2
+     ],
+     "texelBox": [
+      884,
+      479,
+      891,
+      511
+     ],
+     "leanMeanDeg": 11.4,
+     "leanGreatestDeg": 12.3,
+     "texelsLeaningOver": 0,
+     "meanStoredNormal_xyz": [
+      -0.039,
+      -0.126,
+      0.98
+     ]
+    }
+   ]
+  }
+ }
+}
