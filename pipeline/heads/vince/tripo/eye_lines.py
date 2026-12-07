@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """eye_lines.py <folder with a pair> <worktree of the game at the heads' merge> <out json> <commit> <changes> [<the face finder's face model, .obj>]
+(GAME_COMMIT=<full hash> in the environment where the game's tree is a copy with no .git: its files are then read against that commit.)
 
 The row of each eyeball's painted disc against its own line at the player and at his cards (lead's B2209 (4)); eye_lines.json says
 what is read and holds the bar. It reads the two head files and runs eye_lines.ts in the game's worktree; nothing is drawn and no
@@ -57,6 +58,14 @@ for tier in ("film", "rough"):
     turns[tier] = [n.get("name") for n in g["json"]["nodes"] if "rotation" in n and not np.allclose(n["rotation"], [0, 0, 0, 1], atol=1e-6)]
 work = out + ".work"; os.makedirs(work, exist_ok=True); dj = os.path.join(work, "discs.json"); tj = os.path.join(work, "ticks.json"); json.dump(discs, open(dj, "w"))
 gamec = subprocess.check_output(["git", "-C", game, "rev-parse", "HEAD"]).decode().strip() if os.path.exists(os.path.join(game, ".git")) else None
+game_says = "the worktree's own HEAD"
+if gamec is None and os.environ.get("GAME_COMMIT"):
+    # a copy of the game with no .git: the commit is told, and every file under src and the two body files are read against it
+    gamec = os.environ["GAME_COMMIT"]; ls = subprocess.check_output(["git", "-C", here, "ls-tree", "-r", gamec, "--", ":/src", ":/public/assets/men/vince-body.film.glb", ":/public/assets/men/vince-body.rough.glb"]).decode().splitlines()
+    want = {l.split("\t")[1]: l.split()[2] for l in ls}; names = sorted(want)
+    got = subprocess.run(["git", "hash-object", "--stdin-paths"], cwd=game, input="\n".join(n for n in names if os.path.exists(os.path.join(game, n))) + "\n", capture_output=True, text=True).stdout.split()
+    have = dict(zip([n for n in names if os.path.exists(os.path.join(game, n))], got)); differ = [n for n in names if have.get(n) != want[n]]
+    game_says = "told (the copy holds no .git); of %d files under src and his two body files, %d differ from that commit%s" % (len(names), len(differ), (": " + ", ".join(differ[:6])) if differ else "")
 r = subprocess.run(["npx", "tsx", os.path.join(here, "eye_lines.ts"), folder, dj, tj], cwd=game, capture_output=True, text=True)
 if r.returncode != 0:
     sys.exit("eye_lines.ts did not run: " + (r.stderr or r.stdout)[-1500:])
@@ -90,7 +99,7 @@ if model:
         R, rms = fit(M[ok], np.array([p for p, k in zip(pl, ok) if k], float)); f = R @ np.array([0, 0, 1.0]); l = R @ np.array([1.0, 0, 0])
         forward["his face" if nm == "his" else "the old head's face (yardstick)"] = {"places": int(ok.sum()), "forwardToHisLeftOfPlusZDeg": round(deg(np.arctan2(f[0], f[2])), 2), "forwardUnderPlusZDeg": round(deg(np.arcsin(-f[1])), 2),
                                                                                     "leftAxisOverPlusXDeg": round(deg(np.arcsin(l[1])), 2), "fitRestRmsMm": round(rms * 1e3, 2)}
-json.dump({"what": C["what"], "readAtCommit": commit, "changesInTheTree": int(changes), "headMirrored": False, "pair": blobs, "gameCommit": gameC if (gameC := gamec) else "not a git tree", "stillTell": D["stillTell"],
+json.dump({"what": C["what"], "readAtCommit": commit, "changesInTheTree": int(changes), "headMirrored": False, "pair": blobs, "gameCommit": gamec if gamec else "not a git tree and no commit told", "gameCommitIs": game_says, "stillTell": D["stillTell"],
            "nodesThatCarryATurn": turns, "atRest": rest, "rows": rows, "headsForward": forward, "barDeg": bar, "notMet": not_met, "met": not not_met}, open(out, "w"), indent=1)
 open(out, "a").write("\n")
 for tier in rows:
