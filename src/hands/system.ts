@@ -413,12 +413,19 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
         const pinchAt = toRoom(clay, gp);
         const palmAt = toRoom(clay, palmPointLocal(side));
         const otherHolds = world.hands[side === "left" ? "right" : "left"].holds;
+        // THE BOWL'S OPENING (the lead's B2858, 4): a hand that names nothing and closes with its grip point in the
+        // opening of the standing bowl of peanuts is not given the bowl, on the closing tick or after it while the
+        // point is still in the opening, and on the closing tick itself it is given no thing at all: the table
+        // makes a peanut at the grip point for a hand that holds nothing, and this hand's close window takes it a
+        // tick later. A closing over the wall or rim from outside takes the bowl as any closing does.
+        const opening = wants === "" ? (port.openingAt?.(world, clay, side) ?? null) : null;
         const cands = port.near(world, pinchAt, 0.2, side).filter((s) => {
           if (!finiteBounded3(s.p) || !Number.isFinite(s.radius) || !Number.isFinite(s.halfHeight)) return false;
           if (otherHolds !== null && s.id === otherHolds) return false;
           if (wants !== "" && s.id !== wants) return false;
           // a man's own thing is never held by the player's hand, named by the source or not (see mansOwn)
           if (mansOwn(s)) return false;
+          if (opening !== null && (s.id === opening || tick === m.closedAt)) return false;
           // a thing this hand asked back by the table's slide is taken where its way ends, not as it passes
           if (m.slide && s.id === m.slide.id && tick <= m.slide.until) return false;
           const whole = gripOf(side, s).name === "fist";
