@@ -292,15 +292,29 @@
   "tier": "rough",
   "fromMm": 3.0,
   "k": 0.8,
+  "across": {
+   "fromMm": 8,
+   "toMm": 18,
+   "upMm": 3.0
+  },
   "pointsOver": 116,
-  "ofTheRowAndItsGum": 206
+  "ofTheRowAndItsGum": 206,
+  "rowAcrossMm": [
+   -29.19,
+   29.19
+  ]
  },
  "upperRow": {
   "y": 1.4,
   "rootsByTier": {
    "rough": {
     "fromMm": 3.0,
-    "k": 0.8
+    "k": 0.8,
+    "across": {
+     "fromMm": 8,
+     "toMm": 18,
+     "upMm": 3.0
+    }
    },
    "film": {
     "fromMm": 3.0,
@@ -764,10 +778,10 @@
    "points": 0
   },
   "jawOpen1": {
-   "points": 81,
-   "pointsBySteepRays": 81,
+   "points": 82,
+   "pointsBySteepRays": 82,
    "byPart": {
-    "1": 0,
+    "1": 1,
     "2": 19,
     "3": 62
    },
@@ -779,8 +793,8 @@
      -62.6
     ],
     [
-     16.9,
-     7.2,
+     20.2,
+     11.7,
      -10.0
     ]
    ]
@@ -814,26 +828,45 @@
    "points": 0
   },
   "frown": {
-   "points": 0
+   "points": 1,
+   "pointsBySteepRays": 1,
+   "byPart": {
+    "1": 1,
+    "2": 0,
+    "3": 0
+   },
+   "farthestFromASoftPointMm": 5.69,
+   "boxInThePieceMm": [
+    [
+     20.2,
+     11.7,
+     -11.4
+    ],
+    [
+     20.2,
+     11.7,
+     -11.4
+    ]
+   ]
   },
   "aaWidest": {
-   "points": 220,
-   "pointsBySteepRays": 220,
+   "points": 216,
+   "pointsBySteepRays": 216,
    "byPart": {
-    "1": 5,
+    "1": 1,
     "2": 153,
     "3": 62
    },
    "farthestFromASoftPointMm": 19.84,
    "boxInThePieceMm": [
     [
-     -25.3,
+     -24.6,
      -12.2,
      -62.6
     ],
     [
      25.0,
-     7.2,
+     11.7,
      -2.4
     ]
    ]

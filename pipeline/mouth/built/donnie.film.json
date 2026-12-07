@@ -431,7 +431,12 @@
   "rootsByTier": {
    "rough": {
     "fromMm": 3.0,
-    "k": 0.8
+    "k": 0.8,
+    "across": {
+     "fromMm": 8,
+     "toMm": 18,
+     "upMm": 3.0
+    }
    },
    "film": {
     "fromMm": 3.0,

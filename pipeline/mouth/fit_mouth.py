@@ -600,9 +600,22 @@ def main():
         if rb:
             ky = float(ur.get("y", 1.0)); f0 = float(rb["fromMm"]); up0 = float(ur.get("upMm", 0.0))
             y_now = V[upper_rows, 1] - sh[1] - up0; over = y_now > f0 * ky
-            y_now[over] = f0 * ky + (y_now[over] / ky - f0) * float(rb["k"])
+            kx = np.full(int(upper_rows.sum()), float(rb["k"]))
+            # "across" {"fromMm": x0, "toMm": x1}: the roots' k holds from the row's middle out to x0 (the piece's millimetres from
+            # its middle line, after `x`), and rises evenly to `y` at x1 and beyond: toward the row's ends, where this head's lip
+            # lifts higher over the teeth than at the middle, the roots stand as tall as without the knob, so that the gum above
+            # them stays behind the lip (B2941 (3)(b), (4)(a)). A tier's knob without "across" is left byte for byte as it was.
+            ac = rb.get("across")
+            if ac:
+                x0 = float(ac["fromMm"]); x1 = float(ac["toMm"]); t_ = np.clip((np.abs(V[upper_rows, 0]) - x0) / max(1e-9, x1 - x0), 0.0, 1.0)
+                kx = kx + (ky - kx) * t_
+            y_now[over] = f0 * ky + (y_now[over] / ky - f0) * kx[over]
+            # "across".upMm: the whole row and its gum stand that many millimetres higher at x1 and beyond, rising evenly from
+            # x0: the biting edge bows up toward the ends, as the copy's end teeth show shorter than its middle ones.
+            if ac and ac.get("upMm"): y_now = y_now + float(ac["upMm"]) * t_
             V[upper_rows, 1] = y_now + sh[1] + up0
             report["upperRowRoots"] = {"tier": a.tier, **rb, "pointsOver": int(over.sum()), "ofTheRowAndItsGum": int(upper_rows.sum())}
+            if ac: report["upperRowRoots"]["rowAcrossMm"] = [round(float(V[upper_rows, 0].min()), 2), round(float(V[upper_rows, 0].max()), 2)]
         V[upper_rows, 2] = (V[upper_rows, 2] - sh[2]) * float(ur.get("z", 1.0)) + sh[2]
         report["upperRow"] = dict(ur)
     # A body whose neck runs up inside the head (neck_front.py reads where) is drawn there, lit, behind the teeth of
