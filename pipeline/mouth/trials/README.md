@@ -676,3 +676,45 @@ pair rough -40.21 mm, film -39.21 mm: the two tiers travel alike on Vince.
 
 `openeye.py` (B2483 (4), for the faces' owner): the opening's tallest column over the eye distance at the fit's laugh
 face from the front: rough 0.39 to 0.40, film 0.35 to 0.40 (the pupils' centres are the loose end), the copy 0.28.
+
+## B2434 (4), B2483 (3), B2566 (1): Sal's lower row on the pair of 231c197cb (Dec 7, 7:00 to 7:50 AM)
+
+The row (`lowrow.py`): the lower teeth's strip over the upper's at the laugh's peak, bench part masks, seat 26.3 degrees
+upright and front 13.3 degrees upright; the copy of F1 0.25; bar 0.15 to 0.35. Pair: commit 231c197cb,
+public/assets/men/sal-head.film.glb blob 28d6c4d5, sal-head.rough.glb blob d0fa18c3. All MEASURED.
+
+| kind | rough seat | rough front | film seat | film front |
+| --- | --- | --- | --- | --- |
+| P12T3H (the landed recipe) | 0.76 | 0.69 | 0.80 | 0.62 |
+| L1 (`lowerRowUpAtJawOpenMm` rough 3.0 to -7.0, film 0 to -10.0) | 0.42 | 0.26 | 0.45 | 0.38 |
+| L2 (rough -9.5, film -15.0) | 0.33 | 0.22 | 0.55 | 0.42 |
+| L3 (L1 with `lowerRootsCutToMm` -7.0) | 0.17 | 0.11 | 0.27 | 0.16 |
+| L4 (rough as L2, film as L3: `sal.L4.json`) | 0.33 | 0.22 | 0.27 | 0.16 |
+
+L4 meets the bar at all four views; its files are L2's rough (blob a6e7b384) and L3's film (blob c01636f2) byte for
+byte. Through the flesh 0 points over 13 faces on both tiers; piece 897 triangles rough, 4,471 film. Why film did not
+answer the drop alone: at jawOpen 1 the lower teeth's roots met the mouth's floor and the room-making stepped each whole
+tooth back up (L1 12 teeth 3.6 to 6.35 mm, L2 to 10.6 mm); `lowerRootsCutToMm` lays the roots under a height (the
+piece's own mm) flat on it, so nothing of a tooth stands in the floor. A fit without the setting is byte for byte as
+before. Widest speech, L4 against P12T3H: rough 0 px differ by more than 8 of 255; film 54 px (seat) and 200 px (front),
+a strip at the lower teeth's foot. Not landed: sheet `sl4` (A = L4, B = P12T3H) is with the readers.
+
+Bar 7 on this pair (`gate231.sh`, `gsum.py`; the tree of 231c197cb, 68 files, 332 rows, the browser-starting files left
+out): tsc 0 errors; 3 failed with no piece, the same 3 with P12T3H and with L4, 0 rows differing. NOT MET by the letter;
+it is read again at the landing on the join's scratch (B2586 (2)).
+
+## B2566 (3), (4), B2586 (3): Vince's four rows, seen failing before any mend (Dec 7, 8:04 AM)
+
+On the landed pair (783359e88: public/assets/men/vince-head.rough.glb blob c0635363, vince-head.film.glb blob 5012cb3e),
+the laugh's peak. ROOM = the game's room on b29's view from the seat's eye, 13.3 degrees upright (`vb29.sh`, plain and
+part mask); BENCH = the bench's front view, 13.3 degrees upright (`vbench.sh`). Stills by `chainvr.sh`. The copy = a
+copy in /tmp of F2's laughing mouth, read the same way (`tplace.py copy`, `vlow.py copy`). All MEASURED.
+
+| row | the copy | bar | rough ROOM | rough BENCH | film ROOM | film BENCH |
+| --- | --- | --- | --- | --- | --- | --- |
+| A, the tongue's top place in the gap between the rows, by lum (by mask) (`tplace.py`) | 0.65 (0.56 to 0.71) | 0.50 to 0.80 | 0.27 (0.11) NOT MET | 0.35 (0.30) NOT MET | 0.15 (0.14) NOT MET | 0.35 (0.34) NOT MET |
+| B, the top edge's step, SOFT (`tplace.py`) | 0.33 (0.24 to 0.40) | 0.20 or more | 0.46 passes before any mend | 0.34 passes before any mend | 0.04 NOT MET | 0.04 NOT MET |
+| C, the lower strip over the upper (`vlow.py`) | 0.50 | 0.40 to 0.60 | 0.96 NOT MET | 0.87 NOT MET | 1.17 NOT MET | 0.95 NOT MET |
+| D, the stack: the lower row's tallest column over its median; columns over 1.5 times it (`vlow.py`) | 1.29; 0 | 1.5 or less and 0 columns | 1.27; 0 passes before any mend | 1.24; 0 passes before any mend | 2.07; 35 of 154 columns at 0.69 to 0.91 of the row NOT MET | 1.23; 0 passes before any mend |
+
+Trials on these rows: `chainvl.sh <name>` (the fit `vince.<name>.json`, the stills, the rows).

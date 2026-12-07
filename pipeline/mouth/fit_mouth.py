@@ -532,6 +532,17 @@ def main():
                 edge = V[m_, 1].max() if top else V[m_, 1].min()
                 V[m_, 1] = edge + (V[m_, 1] - edge) * float(gd[nm_])
         report["gumDepth"] = gd
+    # `lowerRootsCutToMm` y (the piece's own mm; B2434 (4), B2483 (3)): the lower teeth's roots stand under the gum's
+    # edge and are never seen, but a whole tooth gives way together when its root meets the floor of the mouth at
+    # jawOpen 1 (make_room), and that step back up is what held the lower row high in the laugh however far
+    # lowerRowUpAtJawOpenMm was lowered (Sal, film: 12 teeth stepped back 3.6 to 6.35 mm). Every point of the lower row
+    # under y is laid on y. A fit without it is left byte for byte as it was.
+    rc = fit.get("lowerRootsCutToMm")
+    if rc is not None:
+        m_ = (pp == 2) & (V[:, 1] < float(rc))
+        report["lowerRootsCut"] = {"toMm": float(rc), "points": int(m_.sum()), "deepestWasMm": round(float(V[pp == 2, 1].min()), 2),
+                                   "lowerGumsEdgeMm": round(float(V[(pp == 4) & (pj > 0.5), 1].max()), 2)}
+        V[m_, 1] = float(rc)
     # A man whose cheeks close in behind his mouth's corners has no room for the arches' whole width at the back (Vince
     # at scale 1.84: the room-making moved an upper back tooth 5.6 mm in jawOpen). `archBackNarrow` {"from": z, "to": z,
     # "by": k} (the piece's own mm, the front teeth at 0, the back at -35) draws teeth and gums of both arches toward

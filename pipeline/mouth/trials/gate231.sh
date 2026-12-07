@@ -11,5 +11,5 @@ echo "files $(echo $F | wc -w)"; date +%T
 npx tsc --noEmit > /tmp/mi/gate231.$n.tsc.log 2>&1; echo "tsc exit $? errors $(grep -c 'error TS' /tmp/mi/gate231.$n.tsc.log)"; date +%T
 npx vitest run --project unit $F --reporter=default --reporter=json --outputFile=/tmp/mi/gate231.$n.json > /tmp/mi/gate231.$n.log 2>&1; echo "vitest exit $?"; date +%T
 tail -6 /tmp/mi/gate231.$n.log
-git checkout -q -- public/assets/men/sal-head.film.glb public/assets/men/sal-head.rough.glb; git status --short | grep -v '^??'
+git checkout -q -- public/assets/men/sal-head.film.glb public/assets/men/sal-head.rough.glb; git status --short public/assets/men
 echo done > /tmp/mi/gate231.$n.done
