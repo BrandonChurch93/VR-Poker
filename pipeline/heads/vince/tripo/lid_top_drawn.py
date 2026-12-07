@@ -92,12 +92,13 @@ for tier in ("film", "rough"):
                           "theDomesRisePx": {"his": round(hr, 1), "thisHeads": round(mr_, 1), "ofHis": round(mr_ / hr, 3) if hr > 0 else None},
                           "theTopLinesGreatestStepPx": {"his": hs, "thisHeads": ms, "bar": hs + B["greatestStepOverHisPx"], "thisHeadsAtColumnPx": at},
                           "columnsWhereTheLineStepsMoreThanHisGreatest": int((np.abs(np.diff(mrow[xs])) > hs).sum()), "columnsWhereTheLineStandsFarFromHis": {"overPx": D["farFromHisPx"], "columns": int((np.abs(dlt) > D["farFromHisPx"]).sum()), "columnsPx": [int(v) for v in xs[np.abs(dlt) > D["farFromHisPx"]]][:40]},
-                          "theTopLinesGreatestBendPx_readNotBound": {"his": round(hb, 1), "thisHeads": round(mb, 1), "thisHeadsAtColumnPx": int(xs[mbi])},
+                          "theTopLinesGreatestBendPx": {"his": round(hb, 1), "thisHeads": round(mb, 1), "bar": round(hb + B["greatestBendOverHisPx"], 1), "thisHeadsAtColumnPx": int(xs[mbi])},
                           "tabs_readNotBound": {"his": len(ht), "thisHeads": len(mt), "thisHeadsEach": [{"fromColumnPx": int(xs[i]), "toColumnPx": int(xs[j]), "leavesTheLineByPx": round(v, 1)} for i, j, v in mt]}})
                 fails = [] if not e["bound"] else ([] if low <= B["lowerAtTheMiddleAtMostPx"] else ["the top line as drawn %.1f px lower than his at the lid's middle against %.1f" % (low, B["lowerAtTheMiddleAtMostPx"])]) + \
                     ([] if -low <= B["higherAtTheMiddleAtMostPx"] else ["the top line as drawn %.1f px higher than his at the lid's middle against %.1f" % (-low, B["higherAtTheMiddleAtMostPx"])]) + \
                     ([] if hr <= 0 or mr_ / hr >= B["riseAtLeastOfHis"] else ["the dome's rise as drawn %.3f of his against %.1f" % (mr_ / hr, B["riseAtLeastOfHis"])]) + \
                     ([] if ms <= hs + B["greatestStepOverHisPx"] else ["the top line as drawn steps %d px between two neighbouring columns against %d (at column %d of the still)" % (ms, hs + B["greatestStepOverHisPx"], at)]) + \
+                    ([] if mb <= hb + B["greatestBendOverHisPx"] else ["the top line as drawn bends %.1f px over %d columns against %.1f (at column %d of the still)" % (mb, D["bendColumns"], hb + B["greatestBendOverHisPx"], int(xs[mbi]))]) + \
                     ([] if e["columnsOfHisLineWhereThisHeadHasNone"] <= B["columnsWithoutALineAtMost"] else ["%d columns of his line where this head draws none against %d" % (e["columnsOfHisLineWhereThisHeadHasNone"], B["columnsWithoutALineAtMost"])])
                 e["notMet"] = fails; not_met += ["%s, %s (tick %d), his %s eye: %s" % (tier, name, js["tick"], side, f_) for f_ in fails]
             else:
@@ -120,7 +121,7 @@ for tier in rows:
     for name in rows[tier]:
         for side, e in rows[tier][name]["eyes"].items():
             print("%-5s %-6s %-5s %s | columns %s (his opening %s, his line %s, this head's %s, his without this head's %s) | lower at the middle %s px (all: %s) | rise %s | greatest step %s | steps over his greatest %s | bend %s | tabs %s" % (
-                tier, name, side, "bound" if e["bound"] else "read ", e["columns"], e["columnsOfHisOpening"], e["columnsWithHisLine"], e["columnsWithThisHeadsLine"], e.get("columnsOfHisLineWhereThisHeadHasNone"), e.get("theHeadsLineLowerThanHisAtTheMiddlePx"), e.get("lowerOverAllColumnsPx"), e.get("theDomesRisePx"), e.get("theTopLinesGreatestStepPx"), e.get("columnsWhereTheLineStepsMoreThanHisGreatest"), e.get("theTopLinesGreatestBendPx_readNotBound"), {k: v for k, v in (e.get("tabs_readNotBound") or {}).items() if k != "thisHeadsEach"}))
+                tier, name, side, "bound" if e["bound"] else "read ", e["columns"], e["columnsOfHisOpening"], e["columnsWithHisLine"], e["columnsWithThisHeadsLine"], e.get("columnsOfHisLineWhereThisHeadHasNone"), e.get("theHeadsLineLowerThanHisAtTheMiddlePx"), e.get("lowerOverAllColumnsPx"), e.get("theDomesRisePx"), e.get("theTopLinesGreatestStepPx"), e.get("columnsWhereTheLineStepsMoreThanHisGreatest"), e.get("theTopLinesGreatestBendPx"), {k: v for k, v in (e.get("tabs_readNotBound") or {}).items() if k != "thisHeadsEach"}))
 for l in not_met:
     print("NOT MET:", l)
 print("lid_top_drawn: " + ("met" if not not_met else "NOT MET in %d" % len(not_met)))

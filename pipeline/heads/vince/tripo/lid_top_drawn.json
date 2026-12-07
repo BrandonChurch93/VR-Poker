@@ -6,9 +6,10 @@
   "higherAtTheMiddleAtMostPx": 2.0,
   "riseAtLeastOfHis": 0.9,
   "greatestStepOverHisPx": 2,
-  "columnsWithoutALineAtMost": 0
+  "columnsWithoutALineAtMost": 0,
+  "greatestBendOverHisPx": 2
  },
- "barNote": "RULED by the lead's B2752 (2) and B2758: this is the row that binds the naming, with four bars: the top line at most 2.0 px lower or higher than his at the lid's middle; the rise at least 0.9 of his; the greatest step at most his + 2 px; 0 columns of his line where this head draws none. The step bar covers the tabs, so the tabs (a stretch of 4 columns or fewer that leaves the line by more than 3 px, B2752 (2)) have no bar of their own: they are counted and read beside. Where the walk finds no dark over the lid and runs up to the brow, the fold is missing there, and the step it makes is bound as it reads (rough, his left eye's outer end). Read beside and bound nowhere: the line's greatest bend over bendColumns columns. A step bar, both tiers. An eye at a tick where the two stills share a line in under leastColumns columns is written NOT READ by name and counts as not met.",
+ "barNote": "RULED by the lead's B2752 (2) and B2758: this is the row that binds the naming, with four bars: the top line at most 2.0 px lower or higher than his at the lid's middle; the rise at least 0.9 of his; the greatest step at most his + 2 px; 0 columns of his line where this head draws none. A fifth by the lead's B2777 (1): the line's greatest bend over bendColumns columns (how far a column leaves the straight between the columns that many before and after it) at most his + 2 px; it sees a ledge that climbs by 2 px a column, which neither the step bar nor the tabs' rule sees. The step bar covers the tabs, so the tabs (a stretch of 4 columns or fewer that leaves the line by more than 3 px, B2752 (2)) have no bar of their own: they are counted and read beside. Where the walk finds no dark over the lid and runs up to the brow, the fold is missing there, and the step it makes is bound as it reads (rough, his left eye's outer end). A step bar, both tiers. An eye at a tick where the two stills share a line in under leastColumns columns is written NOT READ by name and counts as not met.",
  "lidFromPx": 13,
  "lidToPx": 60,
  "upToPx": 260,
