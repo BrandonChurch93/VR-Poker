@@ -1,0 +1,398 @@
+{
+ "id": "C5.06",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "C5.06",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "C5.06.take1.third",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[panicked, then relieved] The jacket! Did it get the jacket? [exhales] We're good, we're good.",
+ "scene": {
+  "file": "audio/voice/source/C5.06.take1.third.wav",
+  "start": 0.02,
+  "end": 4.4
+ },
+ "seconds": 4.38,
+ "words": {
+  "start": 0.06,
+  "end": 4.46
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.053,
+   "end": 0.06
+  },
+  {
+   "c": "T",
+   "start": 0.06,
+   "end": 0.113
+  },
+  {
+   "c": "h",
+   "start": 0.113,
+   "end": 0.167
+  },
+  {
+   "c": "e",
+   "start": 0.167,
+   "end": 0.22
+  },
+  {
+   "c": " ",
+   "start": 0.22,
+   "end": 0.26
+  },
+  {
+   "c": "j",
+   "start": 0.26,
+   "end": 0.3
+  },
+  {
+   "c": "a",
+   "start": 0.3,
+   "end": 0.364
+  },
+  {
+   "c": "c",
+   "start": 0.364,
+   "end": 0.428
+  },
+  {
+   "c": "k",
+   "start": 0.428,
+   "end": 0.492
+  },
+  {
+   "c": "e",
+   "start": 0.492,
+   "end": 0.556
+  },
+  {
+   "c": "t",
+   "start": 0.556,
+   "end": 0.62
+  },
+  {
+   "c": "!",
+   "start": 0.62,
+   "end": 0.78
+  },
+  {
+   "c": " ",
+   "start": 0.78,
+   "end": 0.94
+  },
+  {
+   "c": "D",
+   "start": 0.94,
+   "end": 0.993
+  },
+  {
+   "c": "i",
+   "start": 0.993,
+   "end": 1.047
+  },
+  {
+   "c": "d",
+   "start": 1.047,
+   "end": 1.1
+  },
+  {
+   "c": " ",
+   "start": 1.1,
+   "end": 1.127
+  },
+  {
+   "c": "i",
+   "start": 1.127,
+   "end": 1.14
+  },
+  {
+   "c": "t",
+   "start": 1.14,
+   "end": 1.153
+  },
+  {
+   "c": " ",
+   "start": 1.153,
+   "end": 1.18
+  },
+  {
+   "c": "g",
+   "start": 1.18,
+   "end": 1.207
+  },
+  {
+   "c": "e",
+   "start": 1.207,
+   "end": 1.233
+  },
+  {
+   "c": "t",
+   "start": 1.233,
+   "end": 1.26
+  },
+  {
+   "c": " ",
+   "start": 1.26,
+   "end": 1.34
+  },
+  {
+   "c": "t",
+   "start": 1.34,
+   "end": 1.367
+  },
+  {
+   "c": "h",
+   "start": 1.367,
+   "end": 1.393
+  },
+  {
+   "c": "e",
+   "start": 1.393,
+   "end": 1.42
+  },
+  {
+   "c": " ",
+   "start": 1.42,
+   "end": 1.46
+  },
+  {
+   "c": "j",
+   "start": 1.46,
+   "end": 1.5
+  },
+  {
+   "c": "a",
+   "start": 1.5,
+   "end": 1.564
+  },
+  {
+   "c": "c",
+   "start": 1.564,
+   "end": 1.628
+  },
+  {
+   "c": "k",
+   "start": 1.628,
+   "end": 1.692
+  },
+  {
+   "c": "e",
+   "start": 1.692,
+   "end": 1.756
+  },
+  {
+   "c": "t",
+   "start": 1.756,
+   "end": 1.82
+  },
+  {
+   "c": "?",
+   "start": 1.82,
+   "end": 2.1
+  },
+  {
+   "c": " ",
+   "start": 2.1,
+   "end": 2.38
+  },
+  {
+   "c": " ",
+   "start": 2.967,
+   "end": 2.993
+  },
+  {
+   "c": "W",
+   "start": 2.993,
+   "end": 3.007
+  },
+  {
+   "c": "e",
+   "start": 3.007,
+   "end": 3.02
+  },
+  {
+   "c": "'",
+   "start": 3.02,
+   "end": 3.047
+  },
+  {
+   "c": "r",
+   "start": 3.047,
+   "end": 3.073
+  },
+  {
+   "c": "e",
+   "start": 3.073,
+   "end": 3.1
+  },
+  {
+   "c": " ",
+   "start": 3.1,
+   "end": 3.22
+  },
+  {
+   "c": "g",
+   "start": 3.22,
+   "end": 3.25
+  },
+  {
+   "c": "o",
+   "start": 3.25,
+   "end": 3.28
+  },
+  {
+   "c": "o",
+   "start": 3.28,
+   "end": 3.31
+  },
+  {
+   "c": "d",
+   "start": 3.31,
+   "end": 3.34
+  },
+  {
+   "c": ",",
+   "start": 3.34,
+   "end": 3.66
+  },
+  {
+   "c": " ",
+   "start": 3.66,
+   "end": 3.74
+  },
+  {
+   "c": "w",
+   "start": 3.74,
+   "end": 3.76
+  },
+  {
+   "c": "e",
+   "start": 3.76,
+   "end": 3.78
+  },
+  {
+   "c": "'",
+   "start": 3.78,
+   "end": 3.793
+  },
+  {
+   "c": "r",
+   "start": 3.793,
+   "end": 3.807
+  },
+  {
+   "c": "e",
+   "start": 3.807,
+   "end": 3.82
+  },
+  {
+   "c": " ",
+   "start": 3.82,
+   "end": 3.9
+  },
+  {
+   "c": "g",
+   "start": 3.9,
+   "end": 3.96
+  },
+  {
+   "c": "o",
+   "start": 3.96,
+   "end": 4.02
+  },
+  {
+   "c": "o",
+   "start": 4.02,
+   "end": 4.08
+  },
+  {
+   "c": "d",
+   "start": 4.08,
+   "end": 4.14
+  },
+  {
+   "c": ".",
+   "start": 4.14,
+   "end": 4.46
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "The",
+   "start": 0.06,
+   "end": 0.22
+  },
+  {
+   "w": "jacket!",
+   "start": 0.26,
+   "end": 0.62
+  },
+  {
+   "w": "Did",
+   "start": 0.94,
+   "end": 1.1
+  },
+  {
+   "w": "it",
+   "start": 1.127,
+   "end": 1.153
+  },
+  {
+   "w": "get",
+   "start": 1.18,
+   "end": 1.26
+  },
+  {
+   "w": "the",
+   "start": 1.34,
+   "end": 1.42
+  },
+  {
+   "w": "jacket?",
+   "start": 1.46,
+   "end": 1.82
+  },
+  {
+   "w": "We're",
+   "start": 2.993,
+   "end": 3.1
+  },
+  {
+   "w": "good,",
+   "start": 3.22,
+   "end": 3.34
+  },
+  {
+   "w": "we're",
+   "start": 3.74,
+   "end": 3.82
+  },
+  {
+   "w": "good.",
+   "start": 3.9,
+   "end": 4.14
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "fd912f66e072bef7",
+  "sound": {
+   "from": 0.03,
+   "to": 4.26
+  },
+  "firstWordAfterSound": 0.03
+ }
+}

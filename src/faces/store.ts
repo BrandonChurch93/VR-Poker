@@ -3,6 +3,7 @@
 // read, is kept as null: it then plays with a resting mouth (CONTRACT, section 5).
 import { sound } from "../sound";
 import { loadRank } from "../sound/loader";
+import { getFacesPack } from "../core/packs";
 import { readManifest, setFolder, type Manifest, type SetName } from "../sound/manifest";
 import { readLaughSound } from "./laugh-sound";
 import { readPerformance } from "./performance";
@@ -31,11 +32,13 @@ export interface LoadPerformanceOptions {
 
 const join = (url: string, file: string) => `${url.replace(/\/$/, "")}/${file}`;
 
-const manifestUrlFor = (facesUrl: string): string => {
+const baseOf = (facesUrl: string): string => {
   const base = facesUrl.replace(/\/?faces\/?$/, "");
-  if (base) return `${base.replace(/\/$/, "")}/audio/manifest.json`;
-  return facesUrl.startsWith("/") ? "/audio/manifest.json" : "audio/manifest.json";
+  if (base) return `${base.replace(/\/$/, "")}/`;
+  return facesUrl.startsWith("/") ? "/" : "./";
 };
+
+const manifestUrlFor = (facesUrl: string): string => `${baseOf(facesUrl)}audio/manifest.json`;
 
 const manifestCache = new Map<string, Promise<Manifest | null>>();
 
@@ -158,12 +161,15 @@ export const beginDeferredFaces = (): Promise<void> => {
     );
   };
   deferredRun = (async () => {
-    let index: FaceIndex | null = null;
-    try {
-      const answer = await fetch(join(url, "index.json"));
-      if (answer.ok) index = (await answer.json()) as FaceIndex;
-    } catch {
-      index = null;
+    const pack = await getFacesPack(baseOf(url));
+    let index: FaceIndex | null = pack ? (pack.index as FaceIndex) : null;
+    if (!index) {
+      try {
+        const answer = await fetch(join(url, "index.json"));
+        if (answer.ok) index = (await answer.json()) as FaceIndex;
+      } catch {
+        index = null;
+      }
     }
     deferredIndex = index;
     deferredIndexDone = true;
@@ -191,6 +197,8 @@ export const loadFaceIndex = async (url: string): Promise<FaceIndex | null> => {
     deferredUrl = url;
     return { v: 1, hz: 60, stepHz: 15, rows: {} };
   }
+  const pack = await getFacesPack(baseOf(url));
+  if (pack?.index) return pack.index as FaceIndex;
   try {
     const answer = await fetch(join(url, "index.json"));
     if (!answer.ok) return null;
@@ -207,9 +215,16 @@ export const loadFaceIndex = async (url: string): Promise<FaceIndex | null> => {
  */
 export const loadPerformance = async (url: string, id: string, options?: LoadPerformanceOptions): Promise<Performance | null> => {
   try {
-    const answer = await fetch(join(url, `${id}.json`));
-    if (!answer.ok) return null;
-    const perf = readPerformance(await answer.json());
+    const pack = await getFacesPack(baseOf(url));
+    let raw: unknown = null;
+    if (pack) {
+      raw = pack.rows[id] ?? null;
+    } else {
+      const answer = await fetch(join(url, `${id}.json`));
+      if (!answer.ok) return null;
+      raw = await answer.json();
+    }
+    const perf = readPerformance(raw);
     if (!perf) return null;
     if (perf.words.length === 0 || id.startsWith("F1.") || id.includes(".r") || id === "C6.21") {
       const { manifest, setName, manifestUrl } = await resolveManifestAndSet(url, options);
@@ -218,9 +233,18 @@ export const loadPerformance = async (url: string, id: string, options?: LoadPer
       const file = item?.pieces[0]?.file;
       if (item && set && file) {
         try {
-          const sa = await fetch(`${setFolder(set, manifestUrl)}/${file}.json`);
-          if (sa.ok) {
-            const ls = readLaughSound(await sa.json());
+          const sidecarUrl = `${setFolder(set, manifestUrl)}/${file}.json`;
+          let rawSidecar: unknown = null;
+          if (pack) {
+            const idx = sidecarUrl.indexOf("audio/");
+            const key = idx >= 0 ? sidecarUrl.slice(idx) : sidecarUrl;
+            rawSidecar = pack.sidecars[key] ?? null;
+          } else {
+            const sa = await fetch(sidecarUrl);
+            if (sa.ok) rawSidecar = await sa.json();
+          }
+          if (rawSidecar) {
+            const ls = readLaughSound(rawSidecar);
             if (ls) perf.sound = ls;
           }
         } catch {

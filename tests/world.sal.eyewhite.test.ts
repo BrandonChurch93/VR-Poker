@@ -33,17 +33,23 @@ const lightsNow = (lamp: number): LightsNow => ({
 
 const DUMMY_FRAG = `#include <lights_pars_begin>\n#include <lights_fragment_end>\n`;
 
-describe("B1404 (3) Sal eye sclera fill (both tiers)", () => {
-  it("injects uEyeLamp shade-gated sclera target with specular catchlight hold (wSpecHold) and lamp gate", () => {
-    const cfg = { cornea: 0.45, roughness: 0.14, strength: 1.5, salBias: [0, 0] as const };
-    const roughShader = injectEyePointShader(DUMMY_FRAG, cfg, [0, 0], SAL_EYE_SCLERA_FILL_ROUGH, SAL_EYE_SCLERA_TARGET);
-    const filmShader = injectEyePointShader(DUMMY_FRAG, cfg, [0, 0], SAL_EYE_SCLERA_FILL_FILM, SAL_EYE_SCLERA_TARGET);
+describe("B1404 (3) / B2737 Sal eye sclera fill (both tiers)", () => {
+  it("injects uEyeLamp neutral sclera fill with specular catchlight hold (wSpecHold), lamp gate, and no flat orange target (w64 4/4)", () => {
+    expect(SAL_EYE_SCLERA_TARGET).toBeNull();
+    expect(SAL_EYE_SCLERA_FILL_ROUGH).toEqual([0.54, 0.54, 0.48]);
+    // B2857 / B2882: film fill lowered at the same w64 neutral ratio (1 : 1 : 0.89) so film sclera matches rough within +/-15 on scene.sal.lid-rim.browser.test.ts
+    expect(SAL_EYE_SCLERA_FILL_FILM).toEqual([0.28, 0.28, 0.25]);
+    const cfg = { cornea: 0.42, roughness: 0.052, strength: 22, salBias: [0.18, -0.17] as const };
+    const roughShader = injectEyePointShader(DUMMY_FRAG, cfg, [0.18, -0.17], SAL_EYE_SCLERA_FILL_ROUGH, SAL_EYE_SCLERA_TARGET);
+    const filmShader = injectEyePointShader(DUMMY_FRAG, cfg, [0.18, -0.17], SAL_EYE_SCLERA_FILL_FILM, SAL_EYE_SCLERA_TARGET);
+    expect(roughShader).toContain("vec3( 0.5400, 0.5400, 0.4800 )");
+    expect(filmShader).toContain("vec3( 0.2800, 0.2800, 0.2500 )");
     for (const src of [roughShader, filmShader]) {
       expect(src).toContain("uniform float uEyeLamp;");
       expect(src).toContain("if ( uEyeLamp > 0.0 )");
       expect(src).toContain("wSpecHold");
-      expect(src).toContain("vec3 wBase = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;");
-      expect(src).toContain("smoothstep( 0.18, 0.32, diffuseColor.g )");
+      expect(src).toContain("smoothstep( 0.24, 0.38, diffuseColor.g )");
+      expect(src).not.toContain("vec3 wFill = max(");
     }
   });
 

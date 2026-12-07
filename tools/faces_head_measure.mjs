@@ -18,29 +18,27 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { openPage, pngOf } from "./lib/page.mjs";
 
-const argv = process.argv.slice(2);
-const flag = (name, def = null) => {
-  const i = argv.indexOf(`--${name}`);
-  return i >= 0 && argv[i + 1] ? argv[i + 1] : def;
-};
-const hasFlag = (name) => argv.includes(`--${name}`);
+const MANIFEST_PATH = resolve("public/audio/manifest.json");
+let _manifestCache = null;
 
-const MAN = flag("man", "Sal");
-if (!["Sal", "Vince", "Donnie"].includes(MAN)) {
-  console.error(`Invalid --man "${MAN}". Expected Sal, Vince, or Donnie.`);
-  process.exit(2);
+/**
+ * B2714 (2): Read a spoken line's length in 60 Hz ticks from the sound list
+ * (public/audio/manifest.json) instead of hardcoding 240 ticks.
+ */
+export function lineLengthTicks(lineId) {
+  if (!_manifestCache) {
+    _manifestCache = JSON.parse(readFileSync(MANIFEST_PATH, "utf8"));
+  }
+  const entry = _manifestCache.items?.[lineId];
+  const sec = entry?.pieces?.[0]?.seconds;
+  if (typeof sec !== "number" || !(sec > 0)) {
+    throw new Error(`Missing or invalid duration for ${lineId} in public/audio/manifest.json`);
+  }
+  return Math.round(sec * 60);
 }
-const TIERS = flag("tiers", "film,rough").split(",").map((s) => s.trim()).filter(Boolean);
-const OUT = resolve(flag("out", `/tmp/faces_head_measure_${MAN.toLowerCase()}`));
-const GEOM_ONLY = hasFlag("geom-only");
-const GLB_PATHS = {
-  film: resolve(flag("film", `public/assets/men/${MAN.toLowerCase()}-head.film.glb`)),
-  rough: resolve(flag("rough", `public/assets/men/${MAN.toLowerCase()}-head.rough.glb`)),
-};
-
-mkdirSync(OUT, { recursive: true });
 
 // ---- Per-man presets (synced with src/faces/live.ts) ----
 const PRESETS = {
@@ -189,73 +187,99 @@ function measureGlbGeometry(filePath, man) {
 }
 
 // ---- Step 1: Geometry measures ----
-const summary = { man: MAN, geometry: {}, pixels: null };
-for (const tier of TIERS) {
-  summary.geometry[tier] = measureGlbGeometry(GLB_PATHS[tier], MAN);
-}
+async function main() {
+  const argv = process.argv.slice(2);
+  const flag = (name, def = null) => {
+    const i = argv.indexOf(`--${name}`);
+    return i >= 0 && argv[i + 1] ? argv[i + 1] : def;
+  };
+  const hasFlag = (name) => argv.includes(`--${name}`);
 
-// ---- Step 2: Rendered pixel measures (front & seat, film & rough) ----
-if (!GEOM_ONLY) {
-  const SEAT_EYE = [0, 1.25, 0.898];
-  const CAM_CFG = {
-    Sal:    { lineId: "F1.03",  front: { from: [0, 1.23, 0.25], aim: [0, 1.20, -0.859], fov: 26 }, seat: { from: SEAT_EYE, aim: [0, 1.20, -0.859], fov: 17 } },
-    Vince:  { lineId: "D2.r04", front: { from: [-0.15, 1.26, 0], aim: [-0.859, 1.23, 0], fov: 34 }, seat: { from: SEAT_EYE, aim: [-0.859, 1.23, 0], fov: 20 } },
-    Donnie: { lineId: "F1.31",  front: { from: [0.15, 1.26, 0], aim: [0.859, 1.23, 0], fov: 34 },  seat: { from: SEAT_EYE, aim: [0.859, 1.23, 0], fov: 20 } },
-  }[MAN];
-  const PEAK_SOUND = { seconds: 4.0, bursts: [[0.1, 3.5]], level30: Array(120).fill(-10) };
+  const MAN = flag("man", "Sal");
+  if (!["Sal", "Vince", "Donnie"].includes(MAN)) {
+    console.error(`Invalid --man "${MAN}". Expected Sal, Vince, or Donnie.`);
+    process.exit(2);
+  }
+  const TIERS = flag("tiers", "film,rough").split(",").map((s) => s.trim()).filter(Boolean);
+  const OUT = resolve(flag("out", `/tmp/faces_head_measure_${MAN.toLowerCase()}`));
+  const GEOM_ONLY = hasFlag("geom-only");
+  const GLB_PATHS = {
+    film: resolve(flag("film", `public/assets/men/${MAN.toLowerCase()}-head.film.glb`)),
+    rough: resolve(flag("rough", `public/assets/men/${MAN.toLowerCase()}-head.rough.glb`)),
+  };
 
+  mkdirSync(OUT, { recursive: true });
+
+  // ---- Step 1: Geometry measures ----
+  const summary = { man: MAN, geometry: {}, pixels: null };
   for (const tier of TIERS) {
-    const glbBuf = readFileSync(GLB_PATHS[tier]);
-    const { page, close } = await openPage({ width: 640, height: 640, tier, seed: 1987, query: { preset: "night.open" } });
-    try {
-      await page.route(`**/assets/men/${MAN.toLowerCase()}-head.${tier}.glb`, async (route) => {
-        await route.fulfill({ status: 200, contentType: "model/gltf-binary", body: glbBuf });
-      });
-      await page.route("**/audio/*/voice/*.json", async (route) => {
-        await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(PEAK_SOUND) });
-      });
-      await page.reload({ waitUntil: "domcontentloaded" });
-      await page.waitForFunction(() => Boolean(window.vrPoker && window.vrPoker.ready), null, { timeout: 60000 });
-      await page.evaluate(() => window.vrPoker.ready);
-      await page.evaluate(() => window.vrPoker.step(60));
-
-      for (const angle of ["front", "seat"]) {
-        const cam = CAM_CFG[angle];
-        for (const expr of ["rest", "laugh", "smile"]) {
-          const url = await page.evaluate(({ man, lineId, cam, expr }) => {
-            const w = window.vrPoker.state();
-            const baseTick = 1200;
-            w.tick = baseTick + 60;
-            w.talk.speaking.length = 0;
-            const m = w.men[man];
-            m.lineId = null; m.lastLineId = null; m.lineSince = 0; m.lineUntil = 0;
-            m.action = "idle"; m.actionSince = 0; m.actionUntil = 0;
-            m.temper = 0; m.tells = [];
-            if (expr === "laugh") {
-              const endTick = baseTick + 240;
-              w.talk.speaking.push({ lineId, speaker: man, what: "cue", startTick: baseTick, endTick, cutTick: null, momentId: null });
-              m.lineId = lineId; m.lastLineId = lineId; m.lineSince = baseTick; m.lineUntil = endTick;
-              m.action = "laugh"; m.variant = 0; m.actionSince = baseTick; m.actionUntil = endTick;
-            } else if (expr === "smile") {
-              const endTick = baseTick + 240;
-              m.action = "laugh"; m.variant = 0; m.actionSince = baseTick; m.actionUntil = endTick;
-            }
-            m.lookPoint = cam.from; m.lookFromPoint = cam.from; m.lookFromEyes = cam.from;
-            m.lookFromShoulders = cam.from; m.lookFromStand = cam.from; m.lookSince = baseTick - 120;
-            window.vrPoker.setCamera(cam.from, cam.aim, cam.fov);
-            return window.vrPoker.still("eyes");
-          }, { man: MAN, lineId: CAM_CFG.lineId, cam, expr });
-          writeFileSync(`${OUT}/${MAN.toLowerCase()}_${tier}_${angle}_${expr}.png`, pngOf(url));
-        }
-      }
-    } finally {
-      await close();
-    }
+    summary.geometry[tier] = measureGlbGeometry(GLB_PATHS[tier], MAN);
   }
 
-  const pyOut = execFileSync("python3", ["tools/faces_head_measure_px.py", MAN, OUT, TIERS.join(",")], { encoding: "utf8" });
-  summary.pixels = JSON.parse(pyOut);
+  // ---- Step 2: Rendered pixel measures (front & seat, film & rough) ----
+  if (!GEOM_ONLY) {
+    const SEAT_EYE = [0, 1.25, 0.898];
+    const CAM_CFG = {
+      Sal:    { lineId: "F1.03",  sampleOffset: 124, front: { from: [0, 1.23, 0.25], aim: [0, 1.20, -0.859], fov: 26 }, seat: { from: SEAT_EYE, aim: [0, 1.20, -0.859], fov: 17 } },
+      Vince:  { lineId: "D2.r04", sampleOffset: 22,  front: { from: [-0.15, 1.26, 0], aim: [-0.859, 1.23, 0], fov: 34 }, seat: { from: SEAT_EYE, aim: [-0.859, 1.23, 0], fov: 20 } },
+      Donnie: { lineId: "F1.31",  sampleOffset: 60,  front: { from: [0.15, 1.26, 0], aim: [0.859, 1.23, 0], fov: 34 },  seat: { from: SEAT_EYE, aim: [0.859, 1.23, 0], fov: 20 } },
+    }[MAN];
+    const lineTicks = lineLengthTicks(CAM_CFG.lineId);
+
+    for (const tier of TIERS) {
+      const glbBuf = readFileSync(GLB_PATHS[tier]);
+      const { page, close } = await openPage({ width: 640, height: 640, tier, seed: 1987, query: { preset: "night.open" } });
+      try {
+        await page.route(`**/assets/men/${MAN.toLowerCase()}-head.${tier}.glb`, async (route) => {
+          await route.fulfill({ status: 200, contentType: "model/gltf-binary", body: glbBuf });
+        });
+        await page.reload({ waitUntil: "domcontentloaded" });
+        await page.waitForFunction(() => Boolean(window.vrPoker && window.vrPoker.ready), null, { timeout: 60000 });
+        await page.evaluate(() => window.vrPoker.ready);
+        await page.evaluate(() => window.vrPoker.step(60));
+
+        for (const angle of ["front", "seat"]) {
+          const cam = CAM_CFG[angle];
+          for (const expr of ["rest", "laugh", "smile"]) {
+            const url = await page.evaluate(({ man, lineId, lineTicks: dur, sampleOffset, cam, expr }) => {
+              const w = window.vrPoker.state();
+              const baseTick = 1200;
+              w.tick = baseTick + Math.min(sampleOffset, Math.max(1, dur - 1));
+              w.talk.speaking.length = 0;
+              const m = w.men[man];
+              m.lineId = null; m.lastLineId = null; m.lineSince = 0; m.lineUntil = 0;
+              m.action = "idle"; m.actionSince = 0; m.actionUntil = 0;
+              m.temper = 0; m.tells = [];
+              if (expr === "laugh") {
+                const endTick = baseTick + dur;
+                w.talk.speaking.push({ lineId, speaker: man, what: "cue", startTick: baseTick, endTick, cutTick: null, momentId: null });
+                m.lineId = lineId; m.lastLineId = lineId; m.lineSince = baseTick; m.lineUntil = endTick;
+                m.action = "laugh"; m.variant = 0; m.actionSince = baseTick; m.actionUntil = endTick;
+              } else if (expr === "smile") {
+                const endTick = baseTick + dur;
+                m.action = "laugh"; m.variant = 0; m.actionSince = baseTick; m.actionUntil = endTick;
+              }
+              m.lookPoint = cam.from; m.lookFromPoint = cam.from; m.lookFromEyes = cam.from;
+              m.lookFromShoulders = cam.from; m.lookFromStand = cam.from; m.lookSince = baseTick - 120;
+              window.vrPoker.setCamera(cam.from, cam.aim, cam.fov);
+              return window.vrPoker.still("eyes");
+            }, { man: MAN, lineId: CAM_CFG.lineId, lineTicks, sampleOffset: CAM_CFG.sampleOffset, cam, expr });
+            writeFileSync(`${OUT}/${MAN.toLowerCase()}_${tier}_${angle}_${expr}.png`, pngOf(url));
+          }
+        }
+      } finally {
+        await close();
+      }
+    }
+
+    const pyOut = execFileSync("python3", ["tools/faces_head_measure_px.py", MAN, OUT, TIERS.join(",")], { encoding: "utf8" });
+    summary.pixels = JSON.parse(pyOut);
+  }
+
+  writeFileSync(`${OUT}/${MAN.toLowerCase()}_metrics.json`, JSON.stringify(summary, null, 2));
+  console.log(JSON.stringify(summary, null, 2));
 }
 
-writeFileSync(`${OUT}/${MAN.toLowerCase()}_metrics.json`, JSON.stringify(summary, null, 2));
-console.log(JSON.stringify(summary, null, 2));
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  await main();
+}

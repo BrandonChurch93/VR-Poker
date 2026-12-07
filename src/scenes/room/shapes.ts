@@ -7,6 +7,7 @@
 // script read), and what moves was made about the point it turns on. draw() places everything from the world alone.
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { loadGlb } from "../../core/prefetch";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { config, look } from "../../core/config";
 import { STAND_IN_COLOUR, standIn } from "../../core/parts";
@@ -160,7 +161,7 @@ export interface RoomShapes {
 /** Reads a room file: its bytes (a test, with no page) or its address (a page). Throws if an object is missing. */
 export const loadShapes = async (source: ArrayBuffer | string, set: ShapeSet): Promise<RoomShapes> => {
   const loader = new GLTFLoader();
-  const gltf = typeof source === "string" ? await loader.loadAsync(source) : await loader.parseAsync(source, "");
+  const gltf = typeof source === "string" ? await loadGlb(source, loader) : await loader.parseAsync(source, "");
   const meshes = new Map<string, THREE.Mesh>();
   const triangles: Record<string, number> = {};
   let total = 0;

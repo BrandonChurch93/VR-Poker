@@ -147,6 +147,20 @@ export const laughOverTicks = (lineId: string | null | undefined, lineSince: num
 };
 
 /**
+ * True where a laugh begun on `actionSince` is the laugh of the row `lineId` begun on `lineSince`, led by its
+ * beats: begun on a step from the one the row's laugh begins on to before the one it stops on. Each man's
+ * `actFor` (built/played.ts) names the row's own performance for such a laugh (the lead's B2298 (4), Dec 7,
+ * 2026: "a row that has a performance of its own plays it ... begun on the row's first beat"): a laugh led by
+ * beats begins on the row's first beat, 16 ticks after the line on D2.10, where the rule of an action begun
+ * within two puppet steps of the line named none and the puppet's general laugh played.
+ */
+export const laughOnBeats = (lineId: string | null | undefined, lineSince: number, actionSince: number, k: number): boolean => {
+  if (!Number.isFinite(lineSince) || !Number.isFinite(actionSince) || !Number.isFinite(k) || k <= 0) return false;
+  const t = laughOverTicks(lineId, lineSince, k);
+  return t !== null && actionSince >= t.from && actionSince < t.stop;
+};
+
+/**
  * The laugh laid over what he does on `tick`; null: none (no row of the table sounds, the tick is outside its
  * laugh, or his action is the laugh itself). The size is read on the puppet's step the tick lies in, as the
  * body is drawn in steps.

@@ -1,0 +1,180 @@
+{
+ "id": "H2.04",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "H2.04",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "H2.04.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[quiet, flat] Last time.",
+ "scene": {
+  "file": "audio/voice/source/H2.04.take1.wav",
+  "start": 0.12,
+  "end": 1.36
+ },
+ "seconds": 1.24,
+ "words": {
+  "start": 0.12,
+  "end": 1
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.142,
+   "end": 0.142
+  },
+  {
+   "c": "L",
+   "start": 0.142,
+   "end": 0.244
+  },
+  {
+   "c": "a",
+   "start": 0.244,
+   "end": 0.346
+  },
+  {
+   "c": "s",
+   "start": 0.346,
+   "end": 0.386
+  },
+  {
+   "c": "t",
+   "start": 0.386,
+   "end": 0.407
+  },
+  {
+   "c": " ",
+   "start": 0.407,
+   "end": 0.508
+  },
+  {
+   "c": "t",
+   "start": 0.508,
+   "end": 0.671
+  },
+  {
+   "c": "i",
+   "start": 0.671,
+   "end": 0.691
+  },
+  {
+   "c": "m",
+   "start": 0.691,
+   "end": 0.732
+  },
+  {
+   "c": "e",
+   "start": 0.732,
+   "end": 0.772
+  },
+  {
+   "c": ".",
+   "start": 0.772,
+   "end": 0.772
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Last",
+   "start": 0.142,
+   "end": 0.407
+  },
+  {
+   "w": "time.",
+   "start": 0.508,
+   "end": 0.772
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "91a36e81353b1759",
+  "sound": {
+   "from": 0.03,
+   "to": 1.05
+  },
+  "firstWordAfterSound": 0.112,
+  "movedBy": {
+   "start": {
+    "w": "time.",
+    "by": 0.132,
+    "timing": 0.64,
+    "tool": 0.508
+   },
+   "end": {
+    "w": "time.",
+    "by": 0.068,
+    "timing": 0.84,
+    "tool": 0.772
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.067,
+   "end": 0.12
+  },
+  {
+   "c": "L",
+   "start": 0.12,
+   "end": 0.2
+  },
+  {
+   "c": "a",
+   "start": 0.2,
+   "end": 0.28
+  },
+  {
+   "c": "s",
+   "start": 0.28,
+   "end": 0.36
+  },
+  {
+   "c": "t",
+   "start": 0.36,
+   "end": 0.44
+  },
+  {
+   "c": " ",
+   "start": 0.44,
+   "end": 0.64
+  },
+  {
+   "c": "t",
+   "start": 0.64,
+   "end": 0.69
+  },
+  {
+   "c": "i",
+   "start": 0.69,
+   "end": 0.74
+  },
+  {
+   "c": "m",
+   "start": 0.74,
+   "end": 0.79
+  },
+  {
+   "c": "e",
+   "start": 0.79,
+   "end": 0.84
+  },
+  {
+   "c": ".",
+   "start": 0.84,
+   "end": 1
+  }
+ ]
+}

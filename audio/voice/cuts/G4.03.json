@@ -1,0 +1,570 @@
+{
+ "id": "G4.03",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "G4.03",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "G4.03.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[pleased, giving directions] Ooh, get the back. A little higher... perfect.",
+ "scene": {
+  "file": "audio/voice/source/G4.03.take1.wav",
+  "start": 0,
+  "end": 3.92
+ },
+ "seconds": 3.92,
+ "words": {
+  "start": 0.082,
+  "end": 4.002
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.06,
+   "end": 0.06
+  },
+  {
+   "c": "O",
+   "start": 0.06,
+   "end": 0.201
+  },
+  {
+   "c": "o",
+   "start": 0.201,
+   "end": 0.281
+  },
+  {
+   "c": "h",
+   "start": 0.281,
+   "end": 0.302
+  },
+  {
+   "c": ",",
+   "start": 0.302,
+   "end": 0.302
+  },
+  {
+   "c": " ",
+   "start": 0.302,
+   "end": 0.563
+  },
+  {
+   "c": "g",
+   "start": 0.563,
+   "end": 0.643
+  },
+  {
+   "c": "e",
+   "start": 0.643,
+   "end": 0.663
+  },
+  {
+   "c": "t",
+   "start": 0.663,
+   "end": 0.704
+  },
+  {
+   "c": " ",
+   "start": 0.704,
+   "end": 0.764
+  },
+  {
+   "c": "t",
+   "start": 0.764,
+   "end": 0.784
+  },
+  {
+   "c": "h",
+   "start": 0.784,
+   "end": 0.824
+  },
+  {
+   "c": "e",
+   "start": 0.824,
+   "end": 0.844
+  },
+  {
+   "c": " ",
+   "start": 0.844,
+   "end": 0.925
+  },
+  {
+   "c": "b",
+   "start": 0.925,
+   "end": 1.065
+  },
+  {
+   "c": "a",
+   "start": 1.065,
+   "end": 1.086
+  },
+  {
+   "c": "c",
+   "start": 1.086,
+   "end": 1.146
+  },
+  {
+   "c": "k",
+   "start": 1.146,
+   "end": 1.166
+  },
+  {
+   "c": ".",
+   "start": 1.166,
+   "end": 1.166
+  },
+  {
+   "c": " ",
+   "start": 1.166,
+   "end": 1.648
+  },
+  {
+   "c": "A",
+   "start": 1.648,
+   "end": 1.669
+  },
+  {
+   "c": " ",
+   "start": 1.669,
+   "end": 1.849
+  },
+  {
+   "c": "l",
+   "start": 1.849,
+   "end": 1.93
+  },
+  {
+   "c": "i",
+   "start": 1.93,
+   "end": 1.95
+  },
+  {
+   "c": "t",
+   "start": 1.95,
+   "end": 2.01
+  },
+  {
+   "c": "t",
+   "start": 2.01,
+   "end": 2.03
+  },
+  {
+   "c": "l",
+   "start": 2.03,
+   "end": 2.071
+  },
+  {
+   "c": "e",
+   "start": 2.071,
+   "end": 2.091
+  },
+  {
+   "c": " ",
+   "start": 2.091,
+   "end": 2.171
+  },
+  {
+   "c": "h",
+   "start": 2.171,
+   "end": 2.332
+  },
+  {
+   "c": "i",
+   "start": 2.332,
+   "end": 2.372
+  },
+  {
+   "c": "g",
+   "start": 2.372,
+   "end": 2.412
+  },
+  {
+   "c": "h",
+   "start": 2.412,
+   "end": 2.513
+  },
+  {
+   "c": "e",
+   "start": 2.513,
+   "end": 2.533
+  },
+  {
+   "c": "r",
+   "start": 2.533,
+   "end": 2.573
+  },
+  {
+   "c": ".",
+   "start": 2.573,
+   "end": 2.573
+  },
+  {
+   "c": ".",
+   "start": 2.573,
+   "end": 2.573
+  },
+  {
+   "c": ".",
+   "start": 2.573,
+   "end": 2.573
+  },
+  {
+   "c": " ",
+   "start": 2.573,
+   "end": 3.237
+  },
+  {
+   "c": "p",
+   "start": 3.237,
+   "end": 3.357
+  },
+  {
+   "c": "e",
+   "start": 3.357,
+   "end": 3.397
+  },
+  {
+   "c": "r",
+   "start": 3.397,
+   "end": 3.498
+  },
+  {
+   "c": "f",
+   "start": 3.498,
+   "end": 3.598
+  },
+  {
+   "c": "e",
+   "start": 3.598,
+   "end": 3.618
+  },
+  {
+   "c": "c",
+   "start": 3.618,
+   "end": 3.679
+  },
+  {
+   "c": "t",
+   "start": 3.679,
+   "end": 3.699
+  },
+  {
+   "c": ".",
+   "start": 3.699,
+   "end": 3.699
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Ooh,",
+   "start": 0.06,
+   "end": 0.302
+  },
+  {
+   "w": "get",
+   "start": 0.563,
+   "end": 0.704
+  },
+  {
+   "w": "the",
+   "start": 0.764,
+   "end": 0.844
+  },
+  {
+   "w": "back.",
+   "start": 0.925,
+   "end": 1.166
+  },
+  {
+   "w": "A",
+   "start": 1.648,
+   "end": 1.669
+  },
+  {
+   "w": "little",
+   "start": 1.849,
+   "end": 2.091
+  },
+  {
+   "w": "higher...",
+   "start": 2.171,
+   "end": 2.573
+  },
+  {
+   "w": "perfect.",
+   "start": 3.237,
+   "end": 3.699
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "c1bb8113688015a0",
+  "sound": {
+   "from": 0.02,
+   "to": 3.83
+  },
+  "firstWordAfterSound": 0.04,
+  "movedBy": {
+   "start": {
+    "w": "back.",
+    "by": 0.157,
+    "timing": 1.082,
+    "tool": 0.925
+   },
+   "end": {
+    "w": "higher...",
+    "by": 0.149,
+    "timing": 2.722,
+    "tool": 2.573
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.076,
+   "end": 0.082
+  },
+  {
+   "c": "O",
+   "start": 0.082,
+   "end": 0.202
+  },
+  {
+   "c": "o",
+   "start": 0.202,
+   "end": 0.262
+  },
+  {
+   "c": "h",
+   "start": 0.262,
+   "end": 0.322
+  },
+  {
+   "c": ",",
+   "start": 0.322,
+   "end": 0.442
+  },
+  {
+   "c": " ",
+   "start": 0.442,
+   "end": 0.562
+  },
+  {
+   "c": "g",
+   "start": 0.562,
+   "end": 0.615
+  },
+  {
+   "c": "e",
+   "start": 0.615,
+   "end": 0.669
+  },
+  {
+   "c": "t",
+   "start": 0.669,
+   "end": 0.722
+  },
+  {
+   "c": " ",
+   "start": 0.722,
+   "end": 0.802
+  },
+  {
+   "c": "t",
+   "start": 0.802,
+   "end": 0.829
+  },
+  {
+   "c": "h",
+   "start": 0.829,
+   "end": 0.855
+  },
+  {
+   "c": "e",
+   "start": 0.855,
+   "end": 0.882
+  },
+  {
+   "c": " ",
+   "start": 0.882,
+   "end": 1.082
+  },
+  {
+   "c": "b",
+   "start": 1.082,
+   "end": 1.132
+  },
+  {
+   "c": "a",
+   "start": 1.132,
+   "end": 1.182
+  },
+  {
+   "c": "c",
+   "start": 1.182,
+   "end": 1.232
+  },
+  {
+   "c": "k",
+   "start": 1.232,
+   "end": 1.282
+  },
+  {
+   "c": ".",
+   "start": 1.282,
+   "end": 1.442
+  },
+  {
+   "c": " ",
+   "start": 1.442,
+   "end": 1.602
+  },
+  {
+   "c": "A",
+   "start": 1.602,
+   "end": 1.722
+  },
+  {
+   "c": " ",
+   "start": 1.722,
+   "end": 1.842
+  },
+  {
+   "c": "l",
+   "start": 1.842,
+   "end": 1.882
+  },
+  {
+   "c": "i",
+   "start": 1.882,
+   "end": 1.922
+  },
+  {
+   "c": "t",
+   "start": 1.922,
+   "end": 1.962
+  },
+  {
+   "c": "t",
+   "start": 1.962,
+   "end": 2.002
+  },
+  {
+   "c": "l",
+   "start": 2.002,
+   "end": 2.042
+  },
+  {
+   "c": "e",
+   "start": 2.042,
+   "end": 2.082
+  },
+  {
+   "c": " ",
+   "start": 2.082,
+   "end": 2.162
+  },
+  {
+   "c": "h",
+   "start": 2.162,
+   "end": 2.255
+  },
+  {
+   "c": "i",
+   "start": 2.255,
+   "end": 2.349
+  },
+  {
+   "c": "g",
+   "start": 2.349,
+   "end": 2.442
+  },
+  {
+   "c": "h",
+   "start": 2.442,
+   "end": 2.535
+  },
+  {
+   "c": "e",
+   "start": 2.535,
+   "end": 2.629
+  },
+  {
+   "c": "r",
+   "start": 2.629,
+   "end": 2.722
+  },
+  {
+   "c": ".",
+   "start": 2.722,
+   "end": 2.802
+  },
+  {
+   "c": ".",
+   "start": 2.802,
+   "end": 2.882
+  },
+  {
+   "c": ".",
+   "start": 2.882,
+   "end": 2.962
+  },
+  {
+   "c": " ",
+   "start": 2.962,
+   "end": 3.202
+  },
+  {
+   "c": "p",
+   "start": 3.202,
+   "end": 3.282
+  },
+  {
+   "c": "e",
+   "start": 3.282,
+   "end": 3.362
+  },
+  {
+   "c": "r",
+   "start": 3.362,
+   "end": 3.442
+  },
+  {
+   "c": "f",
+   "start": 3.442,
+   "end": 3.522
+  },
+  {
+   "c": "e",
+   "start": 3.522,
+   "end": 3.602
+  },
+  {
+   "c": "c",
+   "start": 3.602,
+   "end": 3.682
+  },
+  {
+   "c": "t",
+   "start": 3.682,
+   "end": 3.762
+  },
+  {
+   "c": ".",
+   "start": 3.762,
+   "end": 4.002
+  }
+ ]
+}

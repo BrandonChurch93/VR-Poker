@@ -49,6 +49,7 @@ export type ItemUseAction =
   | { readonly item: "beer"; readonly kind: "pour_on_man"; readonly man: ManName }
   | { readonly item: "dice"; readonly kind: "throw_at_man"; readonly man: ManName }
   | { readonly item: "peanuts"; readonly kind: "throw_at_man"; readonly man: ManName }
+  | { readonly item: "peanuts"; readonly kind: "in_glass"; readonly man: ManName }
   // Fun and games (5)
   | { readonly item: "darts"; readonly kind: "throw_board"; readonly bullseye: boolean; readonly byPlayer?: boolean }
   | { readonly item: "darts"; readonly kind: "throw_wall" }
@@ -289,6 +290,13 @@ export const applyItemUseAction = (
       };
 
     case "peanuts":
+      if (action.kind === "in_glass") {
+        // A peanut lands in a man's glass. The script has lines for Sal's glass alone (C6.19 to C6.24): there it
+        // raises the talk's own name `peanut.in_glass` (row C6.m05). It hits no man, so it is no `hands.peanut.<man>`
+        // and no temper is counted. In Vince's or Donnie's glass it raises nothing.
+        notes.push(`peanut_in_glass_${manKey(action.man)}`);
+        return { events: action.man === "Sal" ? [{ event: "peanut.in_glass" }] : [], sounds, notes };
+      }
       sounds.push({ id: "peanut.land", tick, source: action.man });
       return {
         events: [{ event: `hands.peanut.${manKey(action.man)}` }],

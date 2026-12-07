@@ -1,0 +1,415 @@
+{
+ "id": "H2.05",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "H2.05",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "H2.05.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, final] You get it back after the hand.",
+ "scene": {
+  "file": "audio/voice/source/H2.05.take1.wav",
+  "start": 0,
+  "end": 2.09
+ },
+ "seconds": 2.09,
+ "words": {
+  "start": 0.16,
+  "end": 2.08
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.141,
+   "end": 0.141
+  },
+  {
+   "c": "Y",
+   "start": 0.141,
+   "end": 0.181
+  },
+  {
+   "c": "o",
+   "start": 0.181,
+   "end": 0.201
+  },
+  {
+   "c": "u",
+   "start": 0.201,
+   "end": 0.221
+  },
+  {
+   "c": " ",
+   "start": 0.221,
+   "end": 0.301
+  },
+  {
+   "c": "g",
+   "start": 0.301,
+   "end": 0.342
+  },
+  {
+   "c": "e",
+   "start": 0.342,
+   "end": 0.402
+  },
+  {
+   "c": "t",
+   "start": 0.402,
+   "end": 0.422
+  },
+  {
+   "c": " ",
+   "start": 0.422,
+   "end": 0.482
+  },
+  {
+   "c": "i",
+   "start": 0.482,
+   "end": 0.502
+  },
+  {
+   "c": "t",
+   "start": 0.502,
+   "end": 0.522
+  },
+  {
+   "c": " ",
+   "start": 0.522,
+   "end": 0.603
+  },
+  {
+   "c": "b",
+   "start": 0.603,
+   "end": 0.703
+  },
+  {
+   "c": "a",
+   "start": 0.703,
+   "end": 0.744
+  },
+  {
+   "c": "c",
+   "start": 0.744,
+   "end": 0.804
+  },
+  {
+   "c": "k",
+   "start": 0.804,
+   "end": 0.824
+  },
+  {
+   "c": " ",
+   "start": 0.824,
+   "end": 1.085
+  },
+  {
+   "c": "a",
+   "start": 1.085,
+   "end": 1.105
+  },
+  {
+   "c": "f",
+   "start": 1.105,
+   "end": 1.166
+  },
+  {
+   "c": "t",
+   "start": 1.166,
+   "end": 1.226
+  },
+  {
+   "c": "e",
+   "start": 1.226,
+   "end": 1.246
+  },
+  {
+   "c": "r",
+   "start": 1.246,
+   "end": 1.266
+  },
+  {
+   "c": " ",
+   "start": 1.266,
+   "end": 1.346
+  },
+  {
+   "c": "t",
+   "start": 1.346,
+   "end": 1.367
+  },
+  {
+   "c": "h",
+   "start": 1.367,
+   "end": 1.387
+  },
+  {
+   "c": "e",
+   "start": 1.387,
+   "end": 1.427
+  },
+  {
+   "c": " ",
+   "start": 1.427,
+   "end": 1.487
+  },
+  {
+   "c": "h",
+   "start": 1.487,
+   "end": 1.628
+  },
+  {
+   "c": "a",
+   "start": 1.628,
+   "end": 1.668
+  },
+  {
+   "c": "n",
+   "start": 1.668,
+   "end": 1.789
+  },
+  {
+   "c": "d",
+   "start": 1.789,
+   "end": 1.869
+  },
+  {
+   "c": ".",
+   "start": 1.869,
+   "end": 1.869
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "You",
+   "start": 0.141,
+   "end": 0.221
+  },
+  {
+   "w": "get",
+   "start": 0.301,
+   "end": 0.422
+  },
+  {
+   "w": "it",
+   "start": 0.482,
+   "end": 0.522
+  },
+  {
+   "w": "back",
+   "start": 0.603,
+   "end": 0.824
+  },
+  {
+   "w": "after",
+   "start": 1.085,
+   "end": 1.266
+  },
+  {
+   "w": "the",
+   "start": 1.346,
+   "end": 1.427
+  },
+  {
+   "w": "hand.",
+   "start": 1.487,
+   "end": 1.869
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "f7a47bd284d97e5e",
+  "sound": {
+   "from": 0.02,
+   "to": 1.97
+  },
+  "firstWordAfterSound": 0.121,
+  "movedBy": {
+   "start": {
+    "w": "hand.",
+    "by": 0.153,
+    "timing": 1.64,
+    "tool": 1.487
+   },
+   "end": {
+    "w": "back",
+    "by": 0.056,
+    "timing": 0.88,
+    "tool": 0.824
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.14,
+   "end": 0.16
+  },
+  {
+   "c": "Y",
+   "start": 0.16,
+   "end": 0.187
+  },
+  {
+   "c": "o",
+   "start": 0.187,
+   "end": 0.213
+  },
+  {
+   "c": "u",
+   "start": 0.213,
+   "end": 0.24
+  },
+  {
+   "c": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "c": "g",
+   "start": 0.32,
+   "end": 0.347
+  },
+  {
+   "c": "e",
+   "start": 0.347,
+   "end": 0.373
+  },
+  {
+   "c": "t",
+   "start": 0.373,
+   "end": 0.4
+  },
+  {
+   "c": " ",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "c": "i",
+   "start": 0.48,
+   "end": 0.52
+  },
+  {
+   "c": "t",
+   "start": 0.52,
+   "end": 0.56
+  },
+  {
+   "c": " ",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "c": "b",
+   "start": 0.64,
+   "end": 0.7
+  },
+  {
+   "c": "a",
+   "start": 0.7,
+   "end": 0.76
+  },
+  {
+   "c": "c",
+   "start": 0.76,
+   "end": 0.82
+  },
+  {
+   "c": "k",
+   "start": 0.82,
+   "end": 0.88
+  },
+  {
+   "c": " ",
+   "start": 0.88,
+   "end": 1.04
+  },
+  {
+   "c": "a",
+   "start": 1.04,
+   "end": 1.088
+  },
+  {
+   "c": "f",
+   "start": 1.088,
+   "end": 1.136
+  },
+  {
+   "c": "t",
+   "start": 1.136,
+   "end": 1.184
+  },
+  {
+   "c": "e",
+   "start": 1.184,
+   "end": 1.232
+  },
+  {
+   "c": "r",
+   "start": 1.232,
+   "end": 1.28
+  },
+  {
+   "c": " ",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "c": "t",
+   "start": 1.36,
+   "end": 1.387
+  },
+  {
+   "c": "h",
+   "start": 1.387,
+   "end": 1.413
+  },
+  {
+   "c": "e",
+   "start": 1.413,
+   "end": 1.44
+  },
+  {
+   "c": " ",
+   "start": 1.44,
+   "end": 1.64
+  },
+  {
+   "c": "h",
+   "start": 1.64,
+   "end": 1.69
+  },
+  {
+   "c": "a",
+   "start": 1.69,
+   "end": 1.74
+  },
+  {
+   "c": "n",
+   "start": 1.74,
+   "end": 1.79
+  },
+  {
+   "c": "d",
+   "start": 1.79,
+   "end": 1.84
+  },
+  {
+   "c": ".",
+   "start": 1.84,
+   "end": 2.08
+  }
+ ]
+}

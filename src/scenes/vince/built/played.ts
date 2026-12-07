@@ -2,7 +2,8 @@
 // No three.js here so Node tools and tests can read it directly. Mirrors src/scenes/sal/built/played.ts.
 import type { ManState } from "../../../core/world";
 import { ACTIONS, LOOK_ACTIONS, LOOK_VARIANTS } from "../../sal/puppet/actions";
-import { clipStepsOf, drawnAt, enteredAt, type Book, type Drawn } from "../../men/drawn";
+import { clipStepsOf, drawnAt, enteredAt, enteredBeforeAt, type Book, type Drawn } from "../../men/drawn";
+import { laughOnBeats } from "../../men/laughs";
 import { PUSH_STEPS } from "../../men/pushsteps";
 import type { SipRow } from "../../men/sip";
 import table from "./seconds.json";
@@ -112,7 +113,9 @@ export const actFor = (
   const line = s.lineId ?? s.lastLineId ?? null;
   if (line === null || ACT_OF_LINE[line] !== s.action) return null;
   const late = s.actionSince - s.lineSince;
-  if (late < 0 || late >= 2 * k) return null;
+  // A laugh led by the row's beats begins on the row's first beat, not with the line: it is the row's own all the same (B2298 (4)).
+  const onBeats = s.action === "laugh" && laughOnBeats(line, s.lineSince, s.actionSince, k);
+  if (!onBeats && (late < 0 || late >= 2 * k)) return null;
   const name = `vince.act.${line}.1`;
   return names.has(name) ? name : null;
 };
@@ -165,7 +168,10 @@ export type Now = Drawn;
 export const performanceAt = (s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>): Now => drawnAt(BOOK, s, tick, k, names);
 
 /** How he came into the performance he is in: the pose before it and its first drawn step (src/scenes/men/drawn.ts, `enteredAt`). */
-export const enteredOf = (s: Readonly<ManState>, k: number, names: ReadonlySet<string>): { step: number; before: Drawn } | null => enteredAt(BOOK, s, k, names);
+export const enteredOf = (s: Readonly<ManState>, k: number, names: ReadonlySet<string>): { step: number; before: Drawn; from: Drawn } | null => enteredAt(BOOK, s, k, names);
+
+/** How he came into the action before the one he is doing, where that action's pace was still on at the cut (src/scenes/men/drawn.ts, `enteredBeforeAt`; the lead's B2527 (2)). */
+export const enteredBeforeOf = (s: Readonly<ManState>, k: number, names: ReadonlySet<string>): { since: number; band: number; before: Drawn; known: boolean } | null => enteredBeforeAt(BOOK, s, k, names);
 
 /** The puppet steps of the performance drawn for the action just written on his slice (the puppet's `clipSteps`); null where none is. */
 export const clipSteps = (s: Readonly<ManState>, k: number): number | null => clipStepsOf(BOOK, s, k, CLIP_NAMES);

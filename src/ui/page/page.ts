@@ -10,7 +10,7 @@ import { copy } from "../../copy";
 import type { Page } from "../../core/world";
 import { ui } from "../tuning";
 import { createWindow, probeText, statsLine, summarise, type FrameSummary } from "./meter";
-import { STILL_STAND_IN, stillSvg } from "./still";
+import { LOBBY_STILL_META, lobbyStillImg, type LobbyStillMeta } from "./still";
 
 export type PageState = "first" | "phone" | "noWebgl" | "failedStart" | "noSound" | "sitting" | "seated";
 export type Failure = "noWebgl" | "failedStart" | "noSound";
@@ -70,11 +70,16 @@ export const buildPage = (): PageHandle => {
   let engineFrames = false;
 
   // ---- the picture ----
-  const still = el("div", { id: "still", role: "img", "aria-label": copy.page.pictureName, "data-stand-in": STILL_STAND_IN });
-  still.innerHTML = stillSvg();
+  // B2821 (1): Real frame of the game from the same commit as the built folder (never the old stand-in drawing).
+  const still = el("div", { id: "still", role: "img", "aria-label": copy.page.pictureName });
+  still.append(lobbyStillImg(copy.page.pictureName));
   stage.prepend(still);
-  const standInNote = el("p", { id: "stand-in-note" }, copy.page.standInNote);
-  stage.append(standInNote);
+  fetch(LOBBY_STILL_META)
+    .then((r) => (r.ok ? (r.json() as Promise<Partial<LobbyStillMeta>>) : null))
+    .then((meta) => {
+      if (meta?.commit) still.dataset.lobbyCommit = meta.commit;
+    })
+    .catch(() => {});
   document.getElementById("view")?.setAttribute("aria-label", copy.page.pictureName);
 
   // ---- the controls ----
@@ -153,6 +158,7 @@ export const buildPage = (): PageHandle => {
     controls.hidden = !playable;
     sit.textContent = next === "sitting" ? copy.page.sitting : copy.page.sitDown;
     sit.setAttribute("aria-busy", String(next === "sitting"));
+    if (!playable) sit.disabled = false;
     panel.hidden = next === "seated";
     if (!playable) for (const box of [howTo, credits]) if (box.open) box.close();
   };
@@ -333,8 +339,6 @@ export const buildPage = (): PageHandle => {
     fail,
     showGameFrame() {
       document.body.dataset.picture = "game";
-      still.removeAttribute("data-stand-in");
-      standInNote.hidden = true;
     },
     noteFrame(stampMs) {
       engineFrames = true;

@@ -1,0 +1,2202 @@
+{
+ "what": "The plate against the sound (B2080 (3)): a reading for the page's builder; it sets no bar and mends nothing. Every tick of the plates and of the sounds' beginnings is read from the page's state; the sounds' ends, first sounding and first words from the rows' files. Nothing here is read from frames. How anything sounds: UNKNOWN.",
+ "source": {
+  "what": "the page, stepped one tick at a time with no frame drawn",
+  "preset": "night.first",
+  "seed": 3,
+  "autoplay": true,
+  "captions": true,
+  "startTick": 0,
+  "ticks": 6000,
+  "nightOver": false
+ },
+ "tickHz": 60,
+ "rule": {
+  "lateTicks": 2
+ },
+ "spokenRowsInTheStretch": 31,
+ "mostPlatesAtOnce": 1,
+ "counts": {
+  "rows": 20,
+  "plateMoreThan2TicksAfterSoundBegins": 20,
+  "plateStandsWhenNextSoundBegins": 1,
+  "plateStandsWhenNextSoundBeginsRows": [
+   "E1.23 (1 into E2.01)"
+  ],
+  "plateStandsWhenNextFirstWordSounds": 0,
+  "plateStandsWhenNextFirstWordSoundsRows": [],
+  "plateStandsIntoANextRowWithNoWord": 0,
+  "soundAndNoPlate": 0,
+  "soundAndNoPlateRows": [],
+  "plateAfterItsOwnFirstWord": 20,
+  "plateBeforeItsOwnFirstWord": 0,
+  "plateWithNoFirstWordToReadAgainst": 0,
+  "plateMoreThan2TicksAfterItFirstSounds": 13,
+  "plateMoreThan2TicksAfterFirstWord": 0,
+  "plateAfterItsOwnFirstWordRowsOverTwoTicks": [],
+  "rowsWithNoFile": 0
+ },
+ "worst": [
+  {
+   "id": "E1.08",
+   "man": "Donnie",
+   "soundBeginsTick": 1228,
+   "plateShowsTick": 1311,
+   "plateAfterSoundBeginsTicks": 83,
+   "plateAfterFirstWordTicks": 1.2
+  },
+  {
+   "id": "E1.10",
+   "man": "Donnie",
+   "soundBeginsTick": 1542,
+   "plateShowsTick": 1578,
+   "plateAfterSoundBeginsTicks": 36,
+   "plateAfterFirstWordTicks": 0.8
+  },
+  {
+   "id": "E1.12",
+   "man": "Donnie",
+   "soundBeginsTick": 1872,
+   "plateShowsTick": 1898,
+   "plateAfterSoundBeginsTicks": 26,
+   "plateAfterFirstWordTicks": 0.6
+  },
+  {
+   "id": "E1.03",
+   "man": "Donnie",
+   "soundBeginsTick": 360,
+   "plateShowsTick": 371,
+   "plateAfterSoundBeginsTicks": 11,
+   "plateAfterFirstWordTicks": 1.3
+  },
+  {
+   "id": "E1.11",
+   "man": "Vince",
+   "soundBeginsTick": 1693,
+   "plateShowsTick": 1701,
+   "plateAfterSoundBeginsTicks": 8,
+   "plateAfterFirstWordTicks": 0.7
+  },
+  {
+   "id": "E2.01",
+   "man": "Sal",
+   "soundBeginsTick": 3220,
+   "plateShowsTick": 3228,
+   "plateAfterSoundBeginsTicks": 8,
+   "plateAfterFirstWordTicks": 1.4
+  },
+  {
+   "id": "E1.01",
+   "man": "Donnie",
+   "soundBeginsTick": 0,
+   "plateShowsTick": 7,
+   "plateAfterSoundBeginsTicks": 7,
+   "plateAfterFirstWordTicks": 1
+  },
+  {
+   "id": "E1.04",
+   "man": "Sal",
+   "soundBeginsTick": 545,
+   "plateShowsTick": 552,
+   "plateAfterSoundBeginsTicks": 7,
+   "plateAfterFirstWordTicks": 1
+  },
+  {
+   "id": "E1.13",
+   "man": "Sal",
+   "soundBeginsTick": 2000,
+   "plateShowsTick": 2007,
+   "plateAfterSoundBeginsTicks": 7,
+   "plateAfterFirstWordTicks": 0.9
+  },
+  {
+   "id": "E1.19",
+   "man": "Vince",
+   "soundBeginsTick": 2397,
+   "plateShowsTick": 2404,
+   "plateAfterSoundBeginsTicks": 7,
+   "plateAfterFirstWordTicks": 0.9
+  }
+ ],
+ "secondsToRead": 53.2,
+ "rows": [
+  {
+   "n": 1,
+   "id": "E1.01",
+   "man": "Donnie",
+   "soundBeginsTick": 0,
+   "plateShowsTick": 7,
+   "soundEndsTick": 239.4,
+   "plateGoesTick": 240,
+   "plateCards": 2,
+   "plateAfterSoundBeginsTicks": 7,
+   "plateLate": true,
+   "soundingFromTick": 3.6,
+   "plateAfterSoundingTicks": 3.4,
+   "firstWordTick": 6,
+   "plateAfterFirstWordTicks": 1,
+   "plateGoesAfterSoundEndsTicks": 0.6,
+   "next": {
+    "id": "E1.02",
+    "soundBeginsTick": 251,
+    "firstWordTick": 253.4
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateStandsIntoNextFirstWordTicks": 0,
+   "cutByTheNextOnHisKey": false,
+   "stoppedOnHisKey": false,
+   "readFrom": {
+    "soundBeginsTick": "the page's state: the row's tick in the page's list of sounds",
+    "plateShowsTick": "the page's state: the first tick whose state holds a caption of the row with a place in the room",
+    "plateGoesTick": "the page's state: the first tick after that whose state holds none",
+    "soundEndsTick": "the row's file: its length laid on the begin tick, cut at the next row on the man's key or a stop on it",
+    "soundingFromTick": "the row's file: the first step of 0.01 s within 30 dB of its loudest (gapread.mjs)",
+    "firstWordTick": "the row's file: the first of wordTimes in its .json",
+    "plateStandsIntoNextFirstWordTicks": "the page's state (the tick the plate goes) against the next row's file (its first word laid on its begin tick)"
+   }
+  },
+  {
+   "n": 2,
+   "id": "E1.02",
+   "man": "Sal",
+   "soundBeginsTick": 251,
+   "plateShowsTick": 254,
+   "soundEndsTick": 315.2,
+   "plateGoesTick": 316,
+   "plateCards": 1,
+   "plateAfterSoundBeginsTicks": 3,
+   "plateLate": true,
+   "soundingFromTick": 252.8,
+   "plateAfterSoundingTicks": 1.2,
+   "firstWordTick": 253.4,
+   "plateAfterFirstWordTicks": 0.6,
+   "plateGoesAfterSoundEndsTicks": 0.8,
+   "next": {
+    "id": "E1.03",
+    "soundBeginsTick": 360,
+    "firstWordTick": 369.7
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateStandsIntoNextFirstWordTicks": 0,
+   "cutByTheNextOnHisKey": false,
+   "stoppedOnHisKey": false,
+   "readFrom": {
+    "soundBeginsTick": "the page's state: the row's tick in the page's list of sounds",
+    "plateShowsTick": "the page's state: the first tick whose state holds a caption of the row with a place in the room",
+    "plateGoesTick": "the page's state: the first tick after that whose state holds none",
+    "soundEndsTick": "the row's file: its length laid on the begin tick, cut at the next row on the man's key or a stop on it",
+    "soundingFromTick": "the row's file: the first step of 0.01 s within 30 dB of its loudest (gapread.mjs)",
+    "firstWordTick": "the row's file: the first of wordTimes in its .json",
+    "plateStandsIntoNextFirstWordTicks": "the page's state (the tick the plate goes) against the next row's file (its first word laid on its begin tick)"
+   }
+  },
+  {
+   "n": 3,
+   "id": "E1.03",
+   "man": "Donnie",
+   "soundBeginsTick": 360,
+   "plateShowsTick": 371,
+   "soundEndsTick": 533.4,
+   "plateGoesTick": 534,
+   "plateCards": 1,
+   "plateAfterSoundBeginsTicks": 11,
+   "plateLate": true,
+   "soundingFromTick": 363,
+   "plateAfterSoundingTicks": 8,
+   "firstWordTick": 369.7,
+   "plateAfterFirstWordTicks": 1.3,
+   "plateGoesAfterSoundEndsTicks": 0.6,
+   "next": {
+    "id": "E1.04",
+    "soundBeginsTick": 545,
+    "firstWordTick": 551
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateStandsIntoNextFirstWordTicks": 0,
+   "cutByTheNextOnHisKey": false,
+   "stoppedOnHisKey": false,
+   "readFrom": {
+    "soundBeginsTick": "the page's state: the row's tick in the page's list of sounds",
+    "plateShowsTick": "the page's state: the first tick whose state holds a caption of the row with a place in the room",
+    "plateGoesTick": "the page's state: the first tick after that whose state holds none",
+    "soundEndsTick": "the row's file: its length laid on the begin tick, cut at the next row on the man's key or a stop on it",
+    "soundingFromTick": "the row's file: the first step of 0.01 s within 30 dB of its loudest (gapread.mjs)",
+    "firstWordTick": "the row's file: the first of wordTimes in its .json",
+    "plateStandsIntoNextFirstWordTicks": "the page's state (the tick the plate goes) against the next row's file (its first word laid on its begin tick)"
+   }
+  },
+  {
+   "n": 4,
+   "id": "E1.04",
+   "man": "Sal",
+   "soundBeginsTick": 545,
+   "plateShowsTick": 552,
+   "soundEndsTick": 894.8,
+   "plateGoesTick": 896,
+   "plateCards": 2,
+   "plateAfterSoundBeginsTicks": 7,
+   "plateLate": true,
+   "soundingFromTick": 548,
+   "plateAfterSoundingTicks": 4,
+   "firstWordTick": 551,
+   "plateAfterFirstWordTicks": 1,
+   "plateGoesAfterSoundEndsTicks": 1.2,
+   "next": {
+    "id": "E1.05",
+    "soundBeginsTick": 907,
+    "firstWordTick": 908.8
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateStandsIntoNextFirstWordTicks": 0,
+   "cutByTheNextOnHisKey": false,
+   "stoppedOnHisKey": false,
+   "readFrom": {
+    "soundBeginsTick": "the page's state: the row's tick in the page's list of sounds",
+    "plateShowsTick": "the page's state: the first tick whose state holds a caption of the row with a place in the room",
+    "plateGoesTick": "the page's state: the first tick after that whose state holds none",
+    "soundEndsTick": "the row's file: its length laid on the begin tick, cut at the next row on the man's key or a stop on it",
+    "soundingFromTick": "the row's file: the first step of 0.01 s within 30 dB of its loudest (gapread.mjs)",
+    "firstWordTick": "the row's file: the first of wordTimes in its .json",
+    "plateStandsIntoNextFirstWordTicks": "the page's state (the tick the plate goes) against the next row's file (its first word laid on its begin tick)"
+   }
+  },
+  {
+   "n": 5,
+   "id": "E1.05",
+   "man": "Sal",
+   "soundBeginsTick": 907,
+   "plateShowsTick": 910,
+   "soundEndsTick": 962.8,
+   "plateGoesTick": 964,
+   "plateCards": 1,
+   "plateAfterSoundBeginsTicks": 3,
+   "plateLate": true,
+   "soundingFromTick": 908.8,
+   "plateAfterSoundingTicks": 1.2,
+   "firstWordTick": 908.8,
+   "plateAfterFirstWordTicks": 1.2,
+   "plateGoesAfterSoundEndsTicks": 1.2,
+   "next": {
+    "id": "E1.06",
+    "soundBeginsTick": 1008,
+    "firstWordTick": 1012.9
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateStandsIntoNextFirstWordTicks": 0,
+   "cutByTheNextOnHisKey": false,
+   "stoppedOnHisKey": false,
+   "readFrom": {
+    "soundBeginsTick": "the page's state: the row's tick in the page's list of sounds",
+    "plateShowsTick": "the page's state: the first tick whose state holds a caption of the row with a place in the room",
+    "plateGoesTick": "the page's state: the first tick after that whose state holds none",
+    "soundEndsTick": "the row's file: its length laid on the begin tick, cut at the next row on the man's key or a stop on it",
+    "soundingFromTick": "the row's file: the first step of 0.01 s within 30 dB of its loudest (gapread.mjs)",
+    "firstWordTick": "the row's file: the first of wordTimes in its .json",
+    "plateStandsIntoNextFirstWordTicks": "the page's state (the tick the plate goes) against the next row's file (its first word laid on its begin tick)"
+   }
+  },
+  {
+   "n": 6,
+   "id": "E1.06",
+   "man": "Vince",
+   "soundBeginsTick": 1008,
+   "plateShowsTick": 1014,
+   "soundEndsTick": 1055.4,
+   "plateGoesTick": 1056,
+   "plateCards": 1,
+   "plateAfterSoundBeginsTicks": 6,
+   "plateLate": true,
+   "soundingFromTick": 1009.8,
+   "plateAfterSoundingTicks": 4.2,
+   "firstWordTick": 1012.9,
+   "plateAfterFirstWordTicks": 1.1,
+   "plateGoesAfterSoundEndsTicks": 0.6,
+   "next": {
+    "id": "E1.07",
+    "soundBeginsTick": 1067,
+    "firstWordTick": 1069.4
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateStandsIntoNextFirstWordTicks": 0,
+   "cutByTheNextOnHisKey": false,
+   "stoppedOnHisKey": false,
+   "readFrom": {
+    "soundBeginsTick": "the page's state: the row's tick in the page's list of sounds",
+    "plateShowsTick": "the page's state: the first tick whose state holds a caption of the row with a place in the room",
+    "plateGoesTick": "the page's state: the first tick after that whose state holds none",
+    "soundEndsTick": "the row's file: its length laid on the begin tick, cut at the next row on the man's key or a stop on it",
+    "soundingFromTick": "the row's file: the first step of 0.01 s within 30 dB of its loudest (gapread.mjs)",
+    "firstWordTick": "the row's file: the first of wordTimes in its .json",
+    "plateStandsIntoNextFirstWordTicks": "the page's state (the tick the plate goes) against the next row's file (its first word laid on its begin tick)"
+   }
+  },
+  {
+   "n": 7,
+   "id": "E1.07",
+   "man": "Sal",
+   "soundBeginsTick": 1067,
+   "plateShowsTick": 1070,
+   "soundEndsTick": 1215.8,
+   "plateGoesTick": 1217,
+   "plateCards": 1,
+   "plateAfterSoundBeginsTicks": 3,
+   "plateLate": true,
+   "soundingFromTick": 1068.8,
+   "plateAfterSoundingTicks": 1.2,
+   "firstWordTick": 1069.4,
+   "plateAfterFirstWordTicks": 0.6,
+   "plateGoesAfterSoundEndsTicks": 1.2,
+   "next": {
+    "id": "E1.08",
+    "soundBeginsTick": 1228,
+    "firstWordTick": 1309.8
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateStandsIntoNextFirstWordTicks": 0,
+   "cutByTheNextOnHisKey": false,
+   "stoppedOnHisKey": false,
+   "readFrom": {
+    "soundBeginsTick": "the page's state: the row's tick in the page's list of sounds",
+    "plateShowsTick": "the page's state: the first tick whose state holds a caption of the row with a place in the room",
+    "plateGoesTick": "the page's state: the first tick after that whose state holds none",
+    "soundEndsTick": "the row's file: its length laid on the begin tick, cut at the next row on the man's key or a stop on it",
+    "soundingFromTick": "the row's file: the first step of 0.01 s within 30 dB of its loudest (gapread.mjs)",
+    "firstWordTick": "the row's file: the first of wordTimes in its .json",
+    "plateStandsIntoNextFirstWordTicks": "the page's state (the tick the plate goes) against the next row's file (its first word laid on its begin tick)"
+   }
+  },
+  {
+   "n": 8,
+   "id": "E1.08",
+   "man": "Donnie",
+   "soundBeginsTick": 1228,
+   "plateShowsTick": 1311,
+   "soundEndsTick": 1374.7,
+   "plateGoesTick": 1376,
+   "plateCards": 1,
+   "plateAfterSoundBeginsTicks": 83,
+   "plateLate": true,
+   "soundingFromTick": 1232.8,
+   "plateAfterSoundingTicks": 78.2,
+   "firstWordTick": 1309.8,
+   "plateAfterFirstWordTicks": 1.2,
+   "plateGoesAfterSoundEndsTicks": 1.3,
+   "next": {
+    "id": "E1.09",
+    "soundBeginsTick": 1420,
+    "firstWordTick": 1422.4
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateStandsIntoNextFirstWordTicks": 0,
+   "cutByTheNextOnHisKey": false,
+   "stoppedOnHisKey": false,
+   "readFrom": {
+    "soundBeginsTick": "the page's state: the row's tick in the page's list of sounds",
+    "plateShowsTick": "the page's state: the first tick whose state holds a caption of the row with a place in the room",
+    "plateGoesTick": "the page's state: the first tick after that whose state holds none",
+    "soundEndsTick": "the row's file: its length laid on the begin tick, cut at the next row on the man's key or a stop on it",
+    "soundingFromTick": "the row's file: the first step of 0.01 s within 30 dB of its loudest (gapread.mjs)",
+    "firstWordTick": "the row's file: the first of wordTimes in its .json",
+    "plateStandsIntoNextFirstWordTicks": "the page's state (the tick the plate goes) against the next row's file (its first word laid on its begin tick)"
+   }
+  },
+  {
+   "n": 9,
+   "id": "E1.09",
+   "man": "Sal",
+   "soundBeginsTick": 1420,
+   "plateShowsTick": 1423,
+   "soundEndsTick": 1530.4,
+   "plateGoesTick": 1531,
+   "plateCards": 1,
+   "plateAfterSoundBeginsTicks": 3,
+   "plateLate": true,
+   "soundingFromTick": 1421.8,
+   "plateAfterSoundingTicks": 1.2,
+   "firstWordTick": 1422.4,
+   "plateAfterFirstWordTicks": 0.6,
+   "plateGoesAfterSoundEndsTicks": 0.6,
+   "next": {
+    "id": "E1.10",
+    "soundBeginsTick": 1542,
+    "firstWordTick": 1577.2
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateStandsIntoNextFirstWordTicks": 0,
+   "cutByTheNextOnHisKey": false,
+   "stoppedOnHisKey": false,
+   "readFrom": {
+    "soundBeginsTick": "the page's state: the row's tick in the page's list of sounds",
+    "plateShowsTick": "the page's state: the first tick whose state holds a caption of the row with a place in the room",
+    "plateGoesTick": "the page's state: the first tick after that whose state holds none",
+    "soundEndsTick": "the row's file: its length laid on the begin tick, cut at the next row on the man's key or a stop on it",
+    "soundingFromTick": "the row's file: the first step of 0.01 s within 30 dB of its loudest (gapread.mjs)",
+    "firstWordTick": "the row's file: the first of wordTimes in its .json",
+    "plateStandsIntoNextFirstWordTicks": "the page's state (the tick the plate goes) against the next row's file (its first word laid on its begin tick)"
+   }
+  },
+  {
+   "n": 10,
+   "id": "E1.10",
+   "man": "Donnie",
+   "soundBeginsTick": 1542,
+   "plateShowsTick": 1578,
+   "soundEndsTick": 1647.6,
+   "plateGoesTick": 1649,
+   "plateCards": 1,
+   "plateAfterSoundBeginsTicks": 36,
+   "plateLate": true,
+   "soundingFromTick": 1545,
+   "plateAfterSoundingTicks": 33,
+   "firstWordTick": 1577.2,
+   "plateAfterFirstWordTicks": 0.8,
+   "plateGoesAfterSoundEndsTicks": 1.4,
+   "next": {
+    "id": "E1.11",
+    "soundBeginsTick": 1693,
+    "firstWordTick": 1700.3
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateStandsIntoNextFirstWordTicks": 0,
+   "cutByTheNextOnHisKey": false,
+   "stoppedOnHisKey": false,
+   "readFrom": {
+    "soundBeginsTick": "the page's state: the row's tick in the page's list of sounds",
+    "plateShowsTick": "the page's state: the first tick whose state holds a caption of the row with a place in the room",
+    "plateGoesTick": "the page's state: the first tick after that whose state holds none",
+    "soundEndsTick": "the row's file: its length laid on the begin tick, cut at the next row on the man's key or a stop on it",
+    "soundingFromTick": "the row's file: the first step of 0.01 s within 30 dB of its loudest (gapread.mjs)",
+    "firstWordTick": "the row's file: the first of wordTimes in its .json",
+    "plateStandsIntoNextFirstWordTicks": "the page's state (the tick the plate goes) against the next row's file (its first word laid on its begin tick)"
+   }
+  },
+  {
+   "n": 11,
+   "id": "E1.11",
+   "man": "Vince",
+   "soundBeginsTick": 1693,
+   "plateShowsTick": 1701,
+   "soundEndsTick": 1752.4,
+   "plateGoesTick": 1753,
+   "plateCards": 1,
+   "plateAfterSoundBeginsTicks": 8,
+   "plateLate": true,
+   "soundingFromTick": 1694.8,
+   "plateAfterSoundingTicks": 6.2,
+   "firstWordTick": 1700.3,
+   "plateAfterFirstWordTicks": 0.7,
+   "plateGoesAfterSoundEndsTicks": 0.6,
+   "next": {
+    "id": "E1.12",
+    "soundBeginsTick": 1872,
+    "firstWordTick": 1897.4
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateStandsIntoNextFirstWordTicks": 0,
+   "cutByTheNextOnHisKey": false,
+   "stoppedOnHisKey": false,
+   "readFrom": {
+    "soundBeginsTick": "the page's state: the row's tick in the page's list of sounds",
+    "plateShowsTick": "the page's state: the first tick whose state holds a caption of the row with a place in the room",
+    "plateGoesTick": "the page's state: the first tick after that whose state holds none",
+    "soundEndsTick": "the row's file: its length laid on the begin tick, cut at the next row on the man's key or a stop on it",
+    "soundingFromTick": "the row's file: the first step of 0.01 s within 30 dB of its loudest (gapread.mjs)",
+    "firstWordTick": "the row's file: the first of wordTimes in its .json",
+    "plateStandsIntoNextFirstWordTicks": "the page's state (the tick the plate goes) against the next row's file (its first word laid on its begin tick)"
+   }
+  },
+  {
+   "n": 12,
+   "id": "E1.12",
+   "man": "Donnie",
+   "soundBeginsTick": 1872,
+   "plateShowsTick": 1898,
+   "soundEndsTick": 1988.1,
+   "plateGoesTick": 1989,
+   "plateCards": 1,
+   "plateAfterSoundBeginsTicks": 26,
+   "plateLate": true,
+   "soundingFromTick": 1873.8,
+   "plateAfterSoundingTicks": 24.2,
+   "firstWordTick": 1897.4,
+   "plateAfterFirstWordTicks": 0.6,
+   "plateGoesAfterSoundEndsTicks": 0.9,
+   "next": {
+    "id": "E1.13",
+    "soundBeginsTick": 2000,
+    "firstWordTick": 2006.1
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateStandsIntoNextFirstWordTicks": 0,
+   "cutByTheNextOnHisKey": false,
+   "stoppedOnHisKey": false,
+   "readFrom": {
+    "soundBeginsTick": "the page's state: the row's tick in the page's list of sounds",
+    "plateShowsTick": "the page's state: the first tick whose state holds a caption of the row with a place in the room",
+    "plateGoesTick": "the page's state: the first tick after that whose state holds none",
+    "soundEndsTick": "the row's file: its length laid on the begin tick, cut at the next row on the man's key or a stop on it",
+    "soundingFromTick": "the row's file: the first step of 0.01 s within 30 dB of its loudest (gapread.mjs)",
+    "firstWordTick": "the row's file: the first of wordTimes in its .json",
+    "plateStandsIntoNextFirstWordTicks": "the page's state (the tick the plate goes) against the next row's file (its first word laid on its begin tick)"
+   }
+  },
+  {
+   "n": 13,
+   "id": "E1.13",
+   "man": "Sal",
+   "soundBeginsTick": 2000,
+   "plateShowsTick": 2007,
+   "soundEndsTick": 2076.8,
+   "plateGoesTick": 2078,
+   "plateCards": 1,
+   "plateAfterSoundBeginsTicks": 7,
+   "plateLate": true,
+   "soundingFromTick": 2001.8,
+   "plateAfterSoundingTicks": 5.2,
+   "firstWordTick": 2006.1,
+   "plateAfterFirstWordTicks": 0.9,
+   "plateGoesAfterSoundEndsTicks": 1.2,
+   "next": {
+    "id": "E1.14",
+    "soundBeginsTick": 2122,
+    "firstWordTick": 2124.4
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateStandsIntoNextFirstWordTicks": 0,
+   "cutByTheNextOnHisKey": false,
+   "stoppedOnHisKey": false,
+   "readFrom": {
+    "soundBeginsTick": "the page's state: the row's tick in the page's list of sounds",
+    "plateShowsTick": "the page's state: the first tick whose state holds a caption of the row with a place in the room",
+    "plateGoesTick": "the page's state: the first tick after that whose state holds none",
+    "soundEndsTick": "the row's file: its length laid on the begin tick, cut at the next row on the man's key or a stop on it",
+    "soundingFromTick": "the row's file: the first step of 0.01 s within 30 dB of its loudest (gapread.mjs)",
+    "firstWordTick": "the row's file: the first of wordTimes in its .json",
+    "plateStandsIntoNextFirstWordTicks": "the page's state (the tick the plate goes) against the next row's file (its first word laid on its begin tick)"
+   }
+  },
+  {
+   "n": 14,
+   "id": "E1.14",
+   "man": "Sal",
+   "soundBeginsTick": 2122,
+   "plateShowsTick": 2125,
+   "soundEndsTick": 2384.5,
+   "plateGoesTick": 2386,
+   "plateCards": 2,
+   "plateAfterSoundBeginsTicks": 3,
+   "plateLate": true,
+   "soundingFromTick": 2124.4,
+   "plateAfterSoundingTicks": 0.6,
+   "firstWordTick": 2124.4,
+   "plateAfterFirstWordTicks": 0.6,
+   "plateGoesAfterSoundEndsTicks": 1.5,
+   "next": {
+    "id": "E1.19",
+    "soundBeginsTick": 2397,
+    "firstWordTick": 2403.1
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateStandsIntoNextFirstWordTicks": 0,
+   "cutByTheNextOnHisKey": false,
+   "stoppedOnHisKey": false,
+   "readFrom": {
+    "soundBeginsTick": "the page's state: the row's tick in the page's list of sounds",
+    "plateShowsTick": "the page's state: the first tick whose state holds a caption of the row with a place in the room",
+    "plateGoesTick": "the page's state: the first tick after that whose state holds none",
+    "soundEndsTick": "the row's file: its length laid on the begin tick, cut at the next row on the man's key or a stop on it",
+    "soundingFromTick": "the row's file: the first step of 0.01 s within 30 dB of its loudest (gapread.mjs)",
+    "firstWordTick": "the row's file: the first of wordTimes in its .json",
+    "plateStandsIntoNextFirstWordTicks": "the page's state (the tick the plate goes) against the next row's file (its first word laid on its begin tick)"
+   }
+  },
+  {
+   "n": 15,
+   "id": "E1.19",
+   "man": "Vince",
+   "soundBeginsTick": 2397,
+   "plateShowsTick": 2404,
+   "soundEndsTick": 2509.8,
+   "plateGoesTick": 2511,
+   "plateCards": 1,
+   "plateAfterSoundBeginsTicks": 7,
+   "plateLate": true,
+   "soundingFromTick": 2399.4,
+   "plateAfterSoundingTicks": 4.6,
+   "firstWordTick": 2403.1,
+   "plateAfterFirstWordTicks": 0.9,
+   "plateGoesAfterSoundEndsTicks": 1.2,
+   "next": {
+    "id": "E1.20",
+    "soundBeginsTick": 2522,
+    "firstWordTick": 2528.1
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateStandsIntoNextFirstWordTicks": 0,
+   "cutByTheNextOnHisKey": false,
+   "stoppedOnHisKey": false,
+   "readFrom": {
+    "soundBeginsTick": "the page's state: the row's tick in the page's list of sounds",
+    "plateShowsTick": "the page's state: the first tick whose state holds a caption of the row with a place in the room",
+    "plateGoesTick": "the page's state: the first tick after that whose state holds none",
+    "soundEndsTick": "the row's file: its length laid on the begin tick, cut at the next row on the man's key or a stop on it",
+    "soundingFromTick": "the row's file: the first step of 0.01 s within 30 dB of its loudest (gapread.mjs)",
+    "firstWordTick": "the row's file: the first of wordTimes in its .json",
+    "plateStandsIntoNextFirstWordTicks": "the page's state (the tick the plate goes) against the next row's file (its first word laid on its begin tick)"
+   }
+  },
+  {
+   "n": 16,
+   "id": "E1.20",
+   "man": "Donnie",
+   "soundBeginsTick": 2522,
+   "plateShowsTick": 2529,
+   "soundEndsTick": 2660,
+   "plateGoesTick": 2661,
+   "plateCards": 1,
+   "plateAfterSoundBeginsTicks": 7,
+   "plateLate": true,
+   "soundingFromTick": 2525.6,
+   "plateAfterSoundingTicks": 3.4,
+   "firstWordTick": 2528.1,
+   "plateAfterFirstWordTicks": 0.9,
+   "plateGoesAfterSoundEndsTicks": 1,
+   "next": {
+    "id": "E1.21",
+    "soundBeginsTick": 2672,
+    "firstWordTick": 2674.4
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateStandsIntoNextFirstWordTicks": 0,
+   "cutByTheNextOnHisKey": false,
+   "stoppedOnHisKey": false,
+   "readFrom": {
+    "soundBeginsTick": "the page's state: the row's tick in the page's list of sounds",
+    "plateShowsTick": "the page's state: the first tick whose state holds a caption of the row with a place in the room",
+    "plateGoesTick": "the page's state: the first tick after that whose state holds none",
+    "soundEndsTick": "the row's file: its length laid on the begin tick, cut at the next row on the man's key or a stop on it",
+    "soundingFromTick": "the row's file: the first step of 0.01 s within 30 dB of its loudest (gapread.mjs)",
+    "firstWordTick": "the row's file: the first of wordTimes in its .json",
+    "plateStandsIntoNextFirstWordTicks": "the page's state (the tick the plate goes) against the next row's file (its first word laid on its begin tick)"
+   }
+  },
+  {
+   "n": 17,
+   "id": "E1.21",
+   "man": "Sal",
+   "soundBeginsTick": 2672,
+   "plateShowsTick": 2675,
+   "soundEndsTick": 2794.4,
+   "plateGoesTick": 2795,
+   "plateCards": 1,
+   "plateAfterSoundBeginsTicks": 3,
+   "plateLate": true,
+   "soundingFromTick": 2675,
+   "plateAfterSoundingTicks": 0,
+   "firstWordTick": 2674.4,
+   "plateAfterFirstWordTicks": 0.6,
+   "plateGoesAfterSoundEndsTicks": 0.6,
+   "next": {
+    "id": "E1.22",
+    "soundBeginsTick": 2839,
+    "firstWordTick": 2841.4
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateStandsIntoNextFirstWordTicks": 0,
+   "cutByTheNextOnHisKey": false,
+   "stoppedOnHisKey": false,
+   "readFrom": {
+    "soundBeginsTick": "the page's state: the row's tick in the page's list of sounds",
+    "plateShowsTick": "the page's state: the first tick whose state holds a caption of the row with a place in the room",
+    "plateGoesTick": "the page's state: the first tick after that whose state holds none",
+    "soundEndsTick": "the row's file: its length laid on the begin tick, cut at the next row on the man's key or a stop on it",
+    "soundingFromTick": "the row's file: the first step of 0.01 s within 30 dB of its loudest (gapread.mjs)",
+    "firstWordTick": "the row's file: the first of wordTimes in its .json",
+    "plateStandsIntoNextFirstWordTicks": "the page's state (the tick the plate goes) against the next row's file (its first word laid on its begin tick)"
+   }
+  },
+  {
+   "n": 18,
+   "id": "E1.22",
+   "man": "Sal",
+   "soundBeginsTick": 2839,
+   "plateShowsTick": 2842,
+   "soundEndsTick": 3094.6,
+   "plateGoesTick": 3096,
+   "plateCards": 2,
+   "plateAfterSoundBeginsTicks": 3,
+   "plateLate": true,
+   "soundingFromTick": 2840.8,
+   "plateAfterSoundingTicks": 1.2,
+   "firstWordTick": 2841.4,
+   "plateAfterFirstWordTicks": 0.6,
+   "plateGoesAfterSoundEndsTicks": 1.4,
+   "next": {
+    "id": "E1.23",
+    "soundBeginsTick": 3140,
+    "firstWordTick": 3144.9
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateStandsIntoNextFirstWordTicks": 0,
+   "cutByTheNextOnHisKey": false,
+   "stoppedOnHisKey": false,
+   "readFrom": {
+    "soundBeginsTick": "the page's state: the row's tick in the page's list of sounds",
+    "plateShowsTick": "the page's state: the first tick whose state holds a caption of the row with a place in the room",
+    "plateGoesTick": "the page's state: the first tick after that whose state holds none",
+    "soundEndsTick": "the row's file: its length laid on the begin tick, cut at the next row on the man's key or a stop on it",
+    "soundingFromTick": "the row's file: the first step of 0.01 s within 30 dB of its loudest (gapread.mjs)",
+    "firstWordTick": "the row's file: the first of wordTimes in its .json",
+    "plateStandsIntoNextFirstWordTicks": "the page's state (the tick the plate goes) against the next row's file (its first word laid on its begin tick)"
+   }
+  },
+  {
+   "n": 19,
+   "id": "E1.23",
+   "man": "Sal",
+   "soundBeginsTick": 3140,
+   "plateShowsTick": 3146,
+   "soundEndsTick": 3219.8,
+   "plateGoesTick": 3221,
+   "plateCards": 1,
+   "plateAfterSoundBeginsTicks": 6,
+   "plateLate": true,
+   "soundingFromTick": 3141.8,
+   "plateAfterSoundingTicks": 4.2,
+   "firstWordTick": 3144.9,
+   "plateAfterFirstWordTicks": 1.1,
+   "plateGoesAfterSoundEndsTicks": 1.2,
+   "next": {
+    "id": "E2.01",
+    "soundBeginsTick": 3220,
+    "firstWordTick": 3226.6
+   },
+   "plateStandsIntoNextSoundTicks": 1,
+   "plateStandsIntoNextFirstWordTicks": 0,
+   "cutByTheNextOnHisKey": false,
+   "stoppedOnHisKey": false,
+   "readFrom": {
+    "soundBeginsTick": "the page's state: the row's tick in the page's list of sounds",
+    "plateShowsTick": "the page's state: the first tick whose state holds a caption of the row with a place in the room",
+    "plateGoesTick": "the page's state: the first tick after that whose state holds none",
+    "soundEndsTick": "the row's file: its length laid on the begin tick, cut at the next row on the man's key or a stop on it",
+    "soundingFromTick": "the row's file: the first step of 0.01 s within 30 dB of its loudest (gapread.mjs)",
+    "firstWordTick": "the row's file: the first of wordTimes in its .json",
+    "plateStandsIntoNextFirstWordTicks": "the page's state (the tick the plate goes) against the next row's file (its first word laid on its begin tick)"
+   }
+  },
+  {
+   "n": 20,
+   "id": "E2.01",
+   "man": "Sal",
+   "soundBeginsTick": 3220,
+   "plateShowsTick": 3228,
+   "soundEndsTick": 3508,
+   "plateGoesTick": 3509,
+   "plateCards": 2,
+   "plateAfterSoundBeginsTicks": 8,
+   "plateLate": true,
+   "soundingFromTick": 3223,
+   "plateAfterSoundingTicks": 5,
+   "firstWordTick": 3226.6,
+   "plateAfterFirstWordTicks": 1.4,
+   "plateGoesAfterSoundEndsTicks": 1,
+   "next": {
+    "id": "D4.02",
+    "soundBeginsTick": 3553,
+    "firstWordTick": 3565.1
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateStandsIntoNextFirstWordTicks": 0,
+   "cutByTheNextOnHisKey": false,
+   "stoppedOnHisKey": false,
+   "readFrom": {
+    "soundBeginsTick": "the page's state: the row's tick in the page's list of sounds",
+    "plateShowsTick": "the page's state: the first tick whose state holds a caption of the row with a place in the room",
+    "plateGoesTick": "the page's state: the first tick after that whose state holds none",
+    "soundEndsTick": "the row's file: its length laid on the begin tick, cut at the next row on the man's key or a stop on it",
+    "soundingFromTick": "the row's file: the first step of 0.01 s within 30 dB of its loudest (gapread.mjs)",
+    "firstWordTick": "the row's file: the first of wordTimes in its .json",
+    "plateStandsIntoNextFirstWordTicks": "the page's state (the tick the plate goes) against the next row's file (its first word laid on its begin tick)"
+   }
+  }
+ ],
+ "mouths": {
+  "what": "The mouth against the sound, THE JAW'S CHANNEL only (B1981 (5)): the first drawn frame in which the speaker's jaw is over the rest band, against the tick the row's sound begins. With the vowels' shapes the lips can part while this channel is at rest. The rest band (5 of 255 over the man's lowest drawn jaw) is the sound's owner's number and no bar. Frames are on even ticks, so a tick here is the first even tick. How a mouth looks: UNKNOWN.",
+  "frameSize": "64x36",
+  "framesDrawn": 102,
+  "secondsToDraw": 43,
+  "aRowIsDrawn": "from the last even tick before its sound to its sound's end, or until its man's jaw has been over the rest band in 2 frames one after the other",
+  "restBand": 0.0196078431372549,
+  "rows": 20,
+  "read": 20,
+  "unknown": 0,
+  "unknownRows": [],
+  "offRestBeforeTheRow": 0,
+  "offRestBeforeTheRowRows": [],
+  "jawLeavesRestBeforeTheRowFirstSounds": 1,
+  "jawLeavesRestMoreThan2TicksAfterTheFirstWord": 6,
+  "ticksAfterSoundBeginsAndHowManyRows": {
+   "2": 1,
+   "3": 2,
+   "4": 8,
+   "5": 5,
+   "6": 2,
+   "8": 2
+  },
+  "worst": [
+   {
+    "id": "E1.06",
+    "man": "Vince",
+    "soundBeginsTick": 1008,
+    "jawLeavesRestTick": 1016,
+    "afterSoundBeginsTicks": 8,
+    "afterSoundingTicks": 6.2,
+    "afterFirstWordTicks": 3.1
+   },
+   {
+    "id": "E1.14",
+    "man": "Sal",
+    "soundBeginsTick": 2122,
+    "jawLeavesRestTick": 2130,
+    "afterSoundBeginsTicks": 8,
+    "afterSoundingTicks": 5.6,
+    "afterFirstWordTicks": 5.6
+   },
+   {
+    "id": "E1.01",
+    "man": "Donnie",
+    "soundBeginsTick": 0,
+    "jawLeavesRestTick": 6,
+    "afterSoundBeginsTicks": 6,
+    "afterSoundingTicks": 2.4,
+    "afterFirstWordTicks": 0
+   },
+   {
+    "id": "E1.08",
+    "man": "Donnie",
+    "soundBeginsTick": 1228,
+    "jawLeavesRestTick": 1234,
+    "afterSoundBeginsTicks": 6,
+    "afterSoundingTicks": 1.2,
+    "afterFirstWordTicks": -75.8
+   },
+   {
+    "id": "E1.02",
+    "man": "Sal",
+    "soundBeginsTick": 251,
+    "jawLeavesRestTick": 256,
+    "afterSoundBeginsTicks": 5,
+    "afterSoundingTicks": 3.2,
+    "afterFirstWordTicks": 2.6
+   },
+   {
+    "id": "E1.05",
+    "man": "Sal",
+    "soundBeginsTick": 907,
+    "jawLeavesRestTick": 912,
+    "afterSoundBeginsTicks": 5,
+    "afterSoundingTicks": 3.2,
+    "afterFirstWordTicks": 3.2
+   },
+   {
+    "id": "E1.07",
+    "man": "Sal",
+    "soundBeginsTick": 1067,
+    "jawLeavesRestTick": 1072,
+    "afterSoundBeginsTicks": 5,
+    "afterSoundingTicks": 3.2,
+    "afterFirstWordTicks": 2.6
+   },
+   {
+    "id": "E1.11",
+    "man": "Vince",
+    "soundBeginsTick": 1693,
+    "jawLeavesRestTick": 1698,
+    "afterSoundBeginsTicks": 5,
+    "afterSoundingTicks": 3.2,
+    "afterFirstWordTicks": -2.3
+   },
+   {
+    "id": "E1.22",
+    "man": "Sal",
+    "soundBeginsTick": 2839,
+    "jawLeavesRestTick": 2844,
+    "afterSoundBeginsTicks": 5,
+    "afterSoundingTicks": 3.2,
+    "afterFirstWordTicks": 2.6
+   },
+   {
+    "id": "E1.03",
+    "man": "Donnie",
+    "soundBeginsTick": 360,
+    "jawLeavesRestTick": 364,
+    "afterSoundBeginsTicks": 4,
+    "afterSoundingTicks": 1,
+    "afterFirstWordTicks": -5.7
+   }
+  ],
+  "worstAfterTheFirstWord": [
+   {
+    "id": "E1.14",
+    "man": "Sal",
+    "firstWordTick": 2124.4,
+    "jawLeavesRestTick": 2130,
+    "afterFirstWordTicks": 5.6,
+    "afterSoundBeginsTicks": 8
+   },
+   {
+    "id": "E1.05",
+    "man": "Sal",
+    "firstWordTick": 908.8,
+    "jawLeavesRestTick": 912,
+    "afterFirstWordTicks": 3.2,
+    "afterSoundBeginsTicks": 5
+   },
+   {
+    "id": "E1.06",
+    "man": "Vince",
+    "firstWordTick": 1012.9,
+    "jawLeavesRestTick": 1016,
+    "afterFirstWordTicks": 3.1,
+    "afterSoundBeginsTicks": 8
+   },
+   {
+    "id": "E1.02",
+    "man": "Sal",
+    "firstWordTick": 253.4,
+    "jawLeavesRestTick": 256,
+    "afterFirstWordTicks": 2.6,
+    "afterSoundBeginsTicks": 5
+   },
+   {
+    "id": "E1.07",
+    "man": "Sal",
+    "firstWordTick": 1069.4,
+    "jawLeavesRestTick": 1072,
+    "afterFirstWordTicks": 2.6,
+    "afterSoundBeginsTicks": 5
+   },
+   {
+    "id": "E1.22",
+    "man": "Sal",
+    "firstWordTick": 2841.4,
+    "jawLeavesRestTick": 2844,
+    "afterFirstWordTicks": 2.6,
+    "afterSoundBeginsTicks": 5
+   },
+   {
+    "id": "E1.09",
+    "man": "Sal",
+    "firstWordTick": 1422.4,
+    "jawLeavesRestTick": 1424,
+    "afterFirstWordTicks": 1.6,
+    "afterSoundBeginsTicks": 4
+   },
+   {
+    "id": "E1.21",
+    "man": "Sal",
+    "firstWordTick": 2674.4,
+    "jawLeavesRestTick": 2676,
+    "afterFirstWordTicks": 1.6,
+    "afterSoundBeginsTicks": 4
+   },
+   {
+    "id": "E1.01",
+    "man": "Donnie",
+    "firstWordTick": 6,
+    "jawLeavesRestTick": 6,
+    "afterFirstWordTicks": 0,
+    "afterSoundBeginsTicks": 6
+   },
+   {
+    "id": "E1.23",
+    "man": "Sal",
+    "firstWordTick": 3144.9,
+    "jawLeavesRestTick": 3144,
+    "afterFirstWordTicks": -0.9,
+    "afterSoundBeginsTicks": 4
+   }
+  ],
+  "starts": [
+   {
+    "n": 1,
+    "id": "E1.01",
+    "man": "Donnie",
+    "soundBeginsTick": 0,
+    "soundingFromTick": 3.6,
+    "firstWordTick": 6,
+    "jawRest": 0,
+    "jawLeavesRestTick": 6,
+    "jawThere": 0.0235,
+    "afterSoundBeginsTicks": 6,
+    "afterSoundingTicks": 2.4,
+    "afterFirstWordTicks": 0,
+    "offRestBeforeTheRow": null,
+    "framesRead": 5,
+    "readToTick": 8,
+    "readFrom": "the frames: a 64x36 frame drawn by the page on the row's even ticks, and the page's info().mouths after each (the jaw's channel of the speaker's head); the sound's ticks as in the plates' rows"
+   },
+   {
+    "n": 2,
+    "id": "E1.02",
+    "man": "Sal",
+    "soundBeginsTick": 251,
+    "soundingFromTick": 252.8,
+    "firstWordTick": 253.4,
+    "jawRest": 0,
+    "jawLeavesRestTick": 256,
+    "jawThere": 0.1255,
+    "afterSoundBeginsTicks": 5,
+    "afterSoundingTicks": 3.2,
+    "afterFirstWordTicks": 2.6,
+    "offRestBeforeTheRow": false,
+    "framesRead": 4,
+    "readToTick": 258,
+    "readFrom": "the frames: a 64x36 frame drawn by the page on the row's even ticks, and the page's info().mouths after each (the jaw's channel of the speaker's head); the sound's ticks as in the plates' rows"
+   },
+   {
+    "n": 3,
+    "id": "E1.03",
+    "man": "Donnie",
+    "soundBeginsTick": 360,
+    "soundingFromTick": 363,
+    "firstWordTick": 369.7,
+    "jawRest": 0,
+    "jawLeavesRestTick": 364,
+    "jawThere": 0.0235,
+    "afterSoundBeginsTicks": 4,
+    "afterSoundingTicks": 1,
+    "afterFirstWordTicks": -5.7,
+    "offRestBeforeTheRow": false,
+    "framesRead": 4,
+    "readToTick": 366,
+    "readFrom": "the frames: a 64x36 frame drawn by the page on the row's even ticks, and the page's info().mouths after each (the jaw's channel of the speaker's head); the sound's ticks as in the plates' rows"
+   },
+   {
+    "n": 4,
+    "id": "E1.04",
+    "man": "Sal",
+    "soundBeginsTick": 545,
+    "soundingFromTick": 548,
+    "firstWordTick": 551,
+    "jawRest": 0,
+    "jawLeavesRestTick": 548,
+    "jawThere": 0.0235,
+    "afterSoundBeginsTicks": 3,
+    "afterSoundingTicks": 0,
+    "afterFirstWordTicks": -3,
+    "offRestBeforeTheRow": false,
+    "framesRead": 3,
+    "readToTick": 550,
+    "readFrom": "the frames: a 64x36 frame drawn by the page on the row's even ticks, and the page's info().mouths after each (the jaw's channel of the speaker's head); the sound's ticks as in the plates' rows"
+   },
+   {
+    "n": 5,
+    "id": "E1.05",
+    "man": "Sal",
+    "soundBeginsTick": 907,
+    "soundingFromTick": 908.8,
+    "firstWordTick": 908.8,
+    "jawRest": 0,
+    "jawLeavesRestTick": 912,
+    "jawThere": 0.1569,
+    "afterSoundBeginsTicks": 5,
+    "afterSoundingTicks": 3.2,
+    "afterFirstWordTicks": 3.2,
+    "offRestBeforeTheRow": false,
+    "framesRead": 4,
+    "readToTick": 914,
+    "readFrom": "the frames: a 64x36 frame drawn by the page on the row's even ticks, and the page's info().mouths after each (the jaw's channel of the speaker's head); the sound's ticks as in the plates' rows"
+   },
+   {
+    "n": 6,
+    "id": "E1.06",
+    "man": "Vince",
+    "soundBeginsTick": 1008,
+    "soundingFromTick": 1009.8,
+    "firstWordTick": 1012.9,
+    "jawRest": 0,
+    "jawLeavesRestTick": 1016,
+    "jawThere": 0.0549,
+    "afterSoundBeginsTicks": 8,
+    "afterSoundingTicks": 6.2,
+    "afterFirstWordTicks": 3.1,
+    "offRestBeforeTheRow": false,
+    "framesRead": 6,
+    "readToTick": 1018,
+    "readFrom": "the frames: a 64x36 frame drawn by the page on the row's even ticks, and the page's info().mouths after each (the jaw's channel of the speaker's head); the sound's ticks as in the plates' rows"
+   },
+   {
+    "n": 7,
+    "id": "E1.07",
+    "man": "Sal",
+    "soundBeginsTick": 1067,
+    "soundingFromTick": 1068.8,
+    "firstWordTick": 1069.4,
+    "jawRest": 0,
+    "jawLeavesRestTick": 1072,
+    "jawThere": 0.1961,
+    "afterSoundBeginsTicks": 5,
+    "afterSoundingTicks": 3.2,
+    "afterFirstWordTicks": 2.6,
+    "offRestBeforeTheRow": false,
+    "framesRead": 4,
+    "readToTick": 1074,
+    "readFrom": "the frames: a 64x36 frame drawn by the page on the row's even ticks, and the page's info().mouths after each (the jaw's channel of the speaker's head); the sound's ticks as in the plates' rows"
+   },
+   {
+    "n": 8,
+    "id": "E1.08",
+    "man": "Donnie",
+    "soundBeginsTick": 1228,
+    "soundingFromTick": 1232.8,
+    "firstWordTick": 1309.8,
+    "jawRest": 0,
+    "jawLeavesRestTick": 1234,
+    "jawThere": 0.0314,
+    "afterSoundBeginsTicks": 6,
+    "afterSoundingTicks": 1.2,
+    "afterFirstWordTicks": -75.8,
+    "offRestBeforeTheRow": false,
+    "framesRead": 5,
+    "readToTick": 1236,
+    "readFrom": "the frames: a 64x36 frame drawn by the page on the row's even ticks, and the page's info().mouths after each (the jaw's channel of the speaker's head); the sound's ticks as in the plates' rows"
+   },
+   {
+    "n": 9,
+    "id": "E1.09",
+    "man": "Sal",
+    "soundBeginsTick": 1420,
+    "soundingFromTick": 1421.8,
+    "firstWordTick": 1422.4,
+    "jawRest": 0,
+    "jawLeavesRestTick": 1424,
+    "jawThere": 0.0549,
+    "afterSoundBeginsTicks": 4,
+    "afterSoundingTicks": 2.2,
+    "afterFirstWordTicks": 1.6,
+    "offRestBeforeTheRow": false,
+    "framesRead": 4,
+    "readToTick": 1426,
+    "readFrom": "the frames: a 64x36 frame drawn by the page on the row's even ticks, and the page's info().mouths after each (the jaw's channel of the speaker's head); the sound's ticks as in the plates' rows"
+   },
+   {
+    "n": 10,
+    "id": "E1.10",
+    "man": "Donnie",
+    "soundBeginsTick": 1542,
+    "soundingFromTick": 1545,
+    "firstWordTick": 1577.2,
+    "jawRest": 0,
+    "jawLeavesRestTick": 1544,
+    "jawThere": 0.0353,
+    "afterSoundBeginsTicks": 2,
+    "afterSoundingTicks": -1,
+    "afterFirstWordTicks": -33.2,
+    "offRestBeforeTheRow": false,
+    "framesRead": 3,
+    "readToTick": 1546,
+    "readFrom": "the frames: a 64x36 frame drawn by the page on the row's even ticks, and the page's info().mouths after each (the jaw's channel of the speaker's head); the sound's ticks as in the plates' rows"
+   },
+   {
+    "n": 11,
+    "id": "E1.11",
+    "man": "Vince",
+    "soundBeginsTick": 1693,
+    "soundingFromTick": 1694.8,
+    "firstWordTick": 1700.3,
+    "jawRest": 0,
+    "jawLeavesRestTick": 1698,
+    "jawThere": 0.0314,
+    "afterSoundBeginsTicks": 5,
+    "afterSoundingTicks": 3.2,
+    "afterFirstWordTicks": -2.3,
+    "offRestBeforeTheRow": false,
+    "framesRead": 4,
+    "readToTick": 1700,
+    "readFrom": "the frames: a 64x36 frame drawn by the page on the row's even ticks, and the page's info().mouths after each (the jaw's channel of the speaker's head); the sound's ticks as in the plates' rows"
+   },
+   {
+    "n": 12,
+    "id": "E1.12",
+    "man": "Donnie",
+    "soundBeginsTick": 1872,
+    "soundingFromTick": 1873.8,
+    "firstWordTick": 1897.4,
+    "jawRest": 0,
+    "jawLeavesRestTick": 1876,
+    "jawThere": 0.0392,
+    "afterSoundBeginsTicks": 4,
+    "afterSoundingTicks": 2.2,
+    "afterFirstWordTicks": -21.4,
+    "offRestBeforeTheRow": false,
+    "framesRead": 4,
+    "readToTick": 1878,
+    "readFrom": "the frames: a 64x36 frame drawn by the page on the row's even ticks, and the page's info().mouths after each (the jaw's channel of the speaker's head); the sound's ticks as in the plates' rows"
+   },
+   {
+    "n": 13,
+    "id": "E1.13",
+    "man": "Sal",
+    "soundBeginsTick": 2000,
+    "soundingFromTick": 2001.8,
+    "firstWordTick": 2006.1,
+    "jawRest": 0,
+    "jawLeavesRestTick": 2004,
+    "jawThere": 0.0784,
+    "afterSoundBeginsTicks": 4,
+    "afterSoundingTicks": 2.2,
+    "afterFirstWordTicks": -2.1,
+    "offRestBeforeTheRow": false,
+    "framesRead": 4,
+    "readToTick": 2006,
+    "readFrom": "the frames: a 64x36 frame drawn by the page on the row's even ticks, and the page's info().mouths after each (the jaw's channel of the speaker's head); the sound's ticks as in the plates' rows"
+   },
+   {
+    "n": 14,
+    "id": "E1.14",
+    "man": "Sal",
+    "soundBeginsTick": 2122,
+    "soundingFromTick": 2124.4,
+    "firstWordTick": 2124.4,
+    "jawRest": 0,
+    "jawLeavesRestTick": 2130,
+    "jawThere": 0.0745,
+    "afterSoundBeginsTicks": 8,
+    "afterSoundingTicks": 5.6,
+    "afterFirstWordTicks": 5.6,
+    "offRestBeforeTheRow": false,
+    "framesRead": 6,
+    "readToTick": 2132,
+    "readFrom": "the frames: a 64x36 frame drawn by the page on the row's even ticks, and the page's info().mouths after each (the jaw's channel of the speaker's head); the sound's ticks as in the plates' rows"
+   },
+   {
+    "n": 15,
+    "id": "E1.19",
+    "man": "Vince",
+    "soundBeginsTick": 2397,
+    "soundingFromTick": 2399.4,
+    "firstWordTick": 2403.1,
+    "jawRest": 0,
+    "jawLeavesRestTick": 2400,
+    "jawThere": 0.0549,
+    "afterSoundBeginsTicks": 3,
+    "afterSoundingTicks": 0.6,
+    "afterFirstWordTicks": -3.1,
+    "offRestBeforeTheRow": false,
+    "framesRead": 3,
+    "readToTick": 2402,
+    "readFrom": "the frames: a 64x36 frame drawn by the page on the row's even ticks, and the page's info().mouths after each (the jaw's channel of the speaker's head); the sound's ticks as in the plates' rows"
+   },
+   {
+    "n": 16,
+    "id": "E1.20",
+    "man": "Donnie",
+    "soundBeginsTick": 2522,
+    "soundingFromTick": 2525.6,
+    "firstWordTick": 2528.1,
+    "jawRest": 0,
+    "jawLeavesRestTick": 2526,
+    "jawThere": 0.0314,
+    "afterSoundBeginsTicks": 4,
+    "afterSoundingTicks": 0.4,
+    "afterFirstWordTicks": -2.1,
+    "offRestBeforeTheRow": false,
+    "framesRead": 4,
+    "readToTick": 2528,
+    "readFrom": "the frames: a 64x36 frame drawn by the page on the row's even ticks, and the page's info().mouths after each (the jaw's channel of the speaker's head); the sound's ticks as in the plates' rows"
+   },
+   {
+    "n": 17,
+    "id": "E1.21",
+    "man": "Sal",
+    "soundBeginsTick": 2672,
+    "soundingFromTick": 2675,
+    "firstWordTick": 2674.4,
+    "jawRest": 0,
+    "jawLeavesRestTick": 2676,
+    "jawThere": 0.0471,
+    "afterSoundBeginsTicks": 4,
+    "afterSoundingTicks": 1,
+    "afterFirstWordTicks": 1.6,
+    "offRestBeforeTheRow": false,
+    "framesRead": 4,
+    "readToTick": 2678,
+    "readFrom": "the frames: a 64x36 frame drawn by the page on the row's even ticks, and the page's info().mouths after each (the jaw's channel of the speaker's head); the sound's ticks as in the plates' rows"
+   },
+   {
+    "n": 18,
+    "id": "E1.22",
+    "man": "Sal",
+    "soundBeginsTick": 2839,
+    "soundingFromTick": 2840.8,
+    "firstWordTick": 2841.4,
+    "jawRest": 0,
+    "jawLeavesRestTick": 2844,
+    "jawThere": 0.0549,
+    "afterSoundBeginsTicks": 5,
+    "afterSoundingTicks": 3.2,
+    "afterFirstWordTicks": 2.6,
+    "offRestBeforeTheRow": false,
+    "framesRead": 4,
+    "readToTick": 2846,
+    "readFrom": "the frames: a 64x36 frame drawn by the page on the row's even ticks, and the page's info().mouths after each (the jaw's channel of the speaker's head); the sound's ticks as in the plates' rows"
+   },
+   {
+    "n": 19,
+    "id": "E1.23",
+    "man": "Sal",
+    "soundBeginsTick": 3140,
+    "soundingFromTick": 3141.8,
+    "firstWordTick": 3144.9,
+    "jawRest": 0,
+    "jawLeavesRestTick": 3144,
+    "jawThere": 0.0941,
+    "afterSoundBeginsTicks": 4,
+    "afterSoundingTicks": 2.2,
+    "afterFirstWordTicks": -0.9,
+    "offRestBeforeTheRow": false,
+    "framesRead": 5,
+    "readToTick": 3218,
+    "readFrom": "the frames: a 64x36 frame drawn by the page on the row's even ticks, and the page's info().mouths after each (the jaw's channel of the speaker's head); the sound's ticks as in the plates' rows"
+   },
+   {
+    "n": 20,
+    "id": "E2.01",
+    "man": "Sal",
+    "soundBeginsTick": 3220,
+    "soundingFromTick": 3223,
+    "firstWordTick": 3226.6,
+    "jawRest": 0,
+    "jawLeavesRestTick": 3224,
+    "jawThere": 0.0706,
+    "afterSoundBeginsTicks": 4,
+    "afterSoundingTicks": 1,
+    "afterFirstWordTicks": -2.6,
+    "offRestBeforeTheRow": false,
+    "framesRead": 4,
+    "readToTick": 3226,
+    "readFrom": "the frames: a 64x36 frame drawn by the page on the row's even ticks, and the page's info().mouths after each (the jaw's channel of the speaker's head); the sound's ticks as in the plates' rows"
+   }
+  ],
+  "frames": [
+   {
+    "tick": 0,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 2,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 4,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0.0157
+    }
+   },
+   {
+    "tick": 6,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0.0235
+    }
+   },
+   {
+    "tick": 8,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0.102
+    }
+   },
+   {
+    "tick": 250,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 252,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 254,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 256,
+    "jaw": {
+     "Sal": 0.1255,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 258,
+    "jaw": {
+     "Sal": 0.098,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 358,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 360,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 362,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 364,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0.0235
+    }
+   },
+   {
+    "tick": 366,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0.0353
+    }
+   },
+   {
+    "tick": 544,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 546,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 548,
+    "jaw": {
+     "Sal": 0.0235,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 550,
+    "jaw": {
+     "Sal": 0.102,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 906,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 908,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 910,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 912,
+    "jaw": {
+     "Sal": 0.1569,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 914,
+    "jaw": {
+     "Sal": 0.0235,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 1006,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 1008,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 1010,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 1012,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 1014,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 1016,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0.0549,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 1018,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0.0627,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 1066,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 1068,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 1070,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 1072,
+    "jaw": {
+     "Sal": 0.1961,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 1074,
+    "jaw": {
+     "Sal": 0.0431,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 1226,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 1228,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 1230,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 1232,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0.0196
+    }
+   },
+   {
+    "tick": 1234,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0.0314
+    }
+   },
+   {
+    "tick": 1236,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0.0314
+    }
+   },
+   {
+    "tick": 1418,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 1420,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 1422,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 1424,
+    "jaw": {
+     "Sal": 0.0549,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 1426,
+    "jaw": {
+     "Sal": 0.1451,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 1540,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 1542,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 1544,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0.0353
+    }
+   },
+   {
+    "tick": 1546,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0.302
+    }
+   },
+   {
+    "tick": 1692,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 1694,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 1696,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0.0078,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 1698,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0.0314,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 1700,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0.0353,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 1870,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 1872,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 1874,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 1876,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0.0392
+    }
+   },
+   {
+    "tick": 1878,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0.051
+    }
+   },
+   {
+    "tick": 1998,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 2000,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 2002,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 2004,
+    "jaw": {
+     "Sal": 0.0784,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 2006,
+    "jaw": {
+     "Sal": 0.1647,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 2120,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 2122,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 2124,
+    "jaw": {
+     "Sal": 0.0078,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 2126,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 2128,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 2130,
+    "jaw": {
+     "Sal": 0.0745,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 2132,
+    "jaw": {
+     "Sal": 0.0314,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 2396,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 2398,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 2400,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0.0549,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 2402,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0.0706,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 2520,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 2522,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 2524,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0.0078
+    }
+   },
+   {
+    "tick": 2526,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0.0314
+    }
+   },
+   {
+    "tick": 2528,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0.0588
+    }
+   },
+   {
+    "tick": 2670,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 2672,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 2674,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 2676,
+    "jaw": {
+     "Sal": 0.0471,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 2678,
+    "jaw": {
+     "Sal": 0.0431,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 2838,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 2840,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 2842,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 2844,
+    "jaw": {
+     "Sal": 0.0549,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 2846,
+    "jaw": {
+     "Sal": 0.0549,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 3138,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 3140,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 3142,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 3144,
+    "jaw": {
+     "Sal": 0.0941,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 3146,
+    "jaw": {
+     "Sal": 0.0314,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 3218,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 3220,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 3222,
+    "jaw": {
+     "Sal": 0,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 3224,
+    "jaw": {
+     "Sal": 0.0706,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   },
+   {
+    "tick": 3226,
+    "jaw": {
+     "Sal": 0.1412,
+     "Vince": 0,
+     "Donnie": 0
+    }
+   }
+  ]
+ }
+}

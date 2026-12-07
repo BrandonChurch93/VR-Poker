@@ -1,0 +1,318 @@
+{
+ "id": "G3.04",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "G3.04",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "G3.04.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[loud, vindicated] What did I say? I said I'm not the board!",
+ "scene": {
+  "file": "audio/voice/source/G3.04.take1.wav",
+  "start": 0,
+  "end": 3.24
+ },
+ "seconds": 3.24,
+ "words": {
+  "start": 0.222,
+  "end": 3.36
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.101,
+   "end": 0.101
+  },
+  {
+   "c": "W",
+   "start": 0.101,
+   "end": 0.121
+  },
+  {
+   "c": "h",
+   "start": 0.121,
+   "end": 0.201
+  },
+  {
+   "c": "a",
+   "start": 0.201,
+   "end": 0.221
+  },
+  {
+   "c": "t",
+   "start": 0.221,
+   "end": 0.241
+  },
+  {
+   "c": " ",
+   "start": 0.241,
+   "end": 0.302
+  },
+  {
+   "c": "d",
+   "start": 0.302,
+   "end": 0.342
+  },
+  {
+   "c": "i",
+   "start": 0.342,
+   "end": 0.362
+  },
+  {
+   "c": "d",
+   "start": 0.362,
+   "end": 0.402
+  },
+  {
+   "c": " ",
+   "start": 0.402,
+   "end": 0.503
+  },
+  {
+   "c": "I",
+   "start": 0.503,
+   "end": 0.523
+  },
+  {
+   "c": " ",
+   "start": 0.523,
+   "end": 0.684
+  },
+  {
+   "c": "s",
+   "start": 0.684,
+   "end": 0.865
+  },
+  {
+   "c": "a",
+   "start": 0.865,
+   "end": 0.906
+  },
+  {
+   "c": "y",
+   "start": 0.906,
+   "end": 0.946
+  },
+  {
+   "c": "?",
+   "start": 0.946,
+   "end": 0.946
+  },
+  {
+   "c": " ",
+   "start": 0.946,
+   "end": 1.449
+  },
+  {
+   "c": "I",
+   "start": 1.449,
+   "end": 1.469
+  },
+  {
+   "c": " ",
+   "start": 1.469,
+   "end": 1.65
+  },
+  {
+   "c": "s",
+   "start": 1.65,
+   "end": 1.811
+  },
+  {
+   "c": "a",
+   "start": 1.811,
+   "end": 1.831
+  },
+  {
+   "c": "i",
+   "start": 1.831,
+   "end": 1.892
+  },
+  {
+   "c": "d",
+   "start": 1.892,
+   "end": 1.912
+  },
+  {
+   "c": " ",
+   "start": 1.912,
+   "end": 2.012
+  },
+  {
+   "c": "I",
+   "start": 2.012,
+   "end": 2.073
+  },
+  {
+   "c": "'",
+   "start": 2.073,
+   "end": 2.093
+  },
+  {
+   "c": "m",
+   "start": 2.093,
+   "end": 2.113
+  },
+  {
+   "c": " ",
+   "start": 2.113,
+   "end": 2.194
+  },
+  {
+   "c": "n",
+   "start": 2.194,
+   "end": 2.274
+  },
+  {
+   "c": "o",
+   "start": 2.274,
+   "end": 2.355
+  },
+  {
+   "c": "t",
+   "start": 2.355,
+   "end": 2.375
+  },
+  {
+   "c": " ",
+   "start": 2.375,
+   "end": 2.455
+  },
+  {
+   "c": "t",
+   "start": 2.455,
+   "end": 2.475
+  },
+  {
+   "c": "h",
+   "start": 2.475,
+   "end": 2.516
+  },
+  {
+   "c": "e",
+   "start": 2.516,
+   "end": 2.536
+  },
+  {
+   "c": " ",
+   "start": 2.536,
+   "end": 2.616
+  },
+  {
+   "c": "b",
+   "start": 2.616,
+   "end": 2.817
+  },
+  {
+   "c": "o",
+   "start": 2.817,
+   "end": 2.838
+  },
+  {
+   "c": "a",
+   "start": 2.838,
+   "end": 2.898
+  },
+  {
+   "c": "r",
+   "start": 2.898,
+   "end": 3.039
+  },
+  {
+   "c": "d",
+   "start": 3.039,
+   "end": 3.119
+  },
+  {
+   "c": "!",
+   "start": 3.119,
+   "end": 3.119
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "What",
+   "start": 0.101,
+   "end": 0.241
+  },
+  {
+   "w": "did",
+   "start": 0.302,
+   "end": 0.402
+  },
+  {
+   "w": "I",
+   "start": 0.503,
+   "end": 0.523
+  },
+  {
+   "w": "say?",
+   "start": 0.684,
+   "end": 0.946
+  },
+  {
+   "w": "I",
+   "start": 1.449,
+   "end": 1.469
+  },
+  {
+   "w": "said",
+   "start": 1.65,
+   "end": 1.912
+  },
+  {
+   "w": "I'm",
+   "start": 2.012,
+   "end": 2.113
+  },
+  {
+   "w": "not",
+   "start": 2.194,
+   "end": 2.375
+  },
+  {
+   "w": "the",
+   "start": 2.455,
+   "end": 2.536
+  },
+  {
+   "w": "board!",
+   "start": 2.616,
+   "end": 3.119
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "5c25c70f1275ce98",
+  "sound": {
+   "from": 0.03,
+   "to": 3.12
+  },
+  "firstWordAfterSound": 0.071,
+  "movedBy": {
+   "start": {
+    "w": "board!",
+    "by": 0.184,
+    "timing": 2.8,
+    "tool": 2.616
+   },
+   "end": {
+    "w": "I",
+    "by": 0.131,
+    "timing": 1.6,
+    "tool": 1.469
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

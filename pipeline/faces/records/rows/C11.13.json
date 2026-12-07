@@ -2,19 +2,19 @@
  "id": "C11.13",
  "man": "Donnie",
  "route": "letters",
- "silent": true,
- "seconds": 3.067,
- "frames": 185,
+ "silent": false,
+ "seconds": 3.64,
+ "frames": 219,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.C11.13.timing.passed",
+  "file": "public/audio/opus/voice/C11.13.json",
+  "sha": "426054975f2a3eb8"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 4,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,64 +22,64 @@
    "word": "Okay",
    "sounds": "OW2 K EY1",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.318
+   "start": 0.03,
+   "end": 0.38
   },
   {
    "word": "okay",
    "sounds": "OW2 K EY1",
    "from": "dictionary",
-   "start": 0.437,
-   "end": 0.675
+   "start": 0.64,
+   "end": 0.8
   },
   {
    "word": "I",
    "sounds": "AY1",
    "from": "dictionary",
-   "start": 0.794,
-   "end": 0.853
+   "start": 1.26,
+   "end": 1.4
   },
   {
    "word": "got",
    "sounds": "G AA1 T",
    "from": "dictionary",
-   "start": 0.913,
-   "end": 1.091
+   "start": 1.4,
+   "end": 1.58
   },
   {
    "word": "nothing",
    "sounds": "N AH1 TH IH0 NG",
    "from": "dictionary",
-   "start": 1.151,
-   "end": 1.567
+   "start": 1.58,
+   "end": 2
   },
   {
    "word": "Stop",
    "sounds": "S T AA1 P",
    "from": "dictionary",
-   "start": 1.686,
-   "end": 1.924
+   "start": 2.42,
+   "end": 2.56
   },
   {
    "word": "looking",
    "sounds": "L UH1 K IH0 NG",
    "from": "dictionary",
-   "start": 1.984,
-   "end": 2.4
+   "start": 2.56,
+   "end": 2.9
   },
   {
    "word": "at",
    "sounds": "AE1 T",
    "from": "dictionary",
-   "start": 2.46,
-   "end": 2.579
+   "start": 2.9,
+   "end": 3.18
   },
   {
    "word": "me",
    "sounds": "M IY1",
    "from": "dictionary",
-   "start": 2.638,
-   "end": 2.757
+   "start": 3.18,
+   "end": 3.42
   }
  ],
  "sounds": [
@@ -88,224 +88,224 @@
    "sound": "OW2",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.18
+   "start": 0,
+   "end": 0.178
   },
   {
    "word": 0,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.18,
-   "end": 0.217
+   "start": 0.178,
+   "end": 0.232
   },
   {
    "word": 0,
    "sound": "EY1",
    "closed": false,
    "teeth": false,
-   "start": 0.217,
-   "end": 0.318
+   "start": 0.232,
+   "end": 0.38
   },
   {
    "word": 1,
    "sound": "OW2",
    "closed": false,
    "teeth": false,
-   "start": 0.437,
-   "end": 0.537
+   "start": 0.578,
+   "end": 0.708
   },
   {
    "word": 1,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.537,
-   "end": 0.574
+   "start": 0.708,
+   "end": 0.732
   },
   {
    "word": 1,
    "sound": "EY1",
    "closed": false,
    "teeth": false,
-   "start": 0.574,
-   "end": 0.675
+   "start": 0.732,
+   "end": 0.8
   },
   {
    "word": 2,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.794,
-   "end": 0.853
+   "start": 1.198,
+   "end": 1.4
   },
   {
    "word": 3,
    "sound": "G",
    "closed": false,
    "teeth": false,
-   "start": 0.913,
-   "end": 0.956
+   "start": 1.4,
+   "end": 1.443
   },
   {
    "word": 3,
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 0.956,
-   "end": 1.048
+   "start": 1.443,
+   "end": 1.537
   },
   {
    "word": 3,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 1.048,
-   "end": 1.091
+   "start": 1.537,
+   "end": 1.58
   },
   {
    "word": 4,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 1.151,
-   "end": 1.216
+   "start": 1.58,
+   "end": 1.645
   },
   {
    "word": 4,
    "sound": "AH1",
    "closed": false,
    "teeth": false,
-   "start": 1.216,
-   "end": 1.337
+   "start": 1.645,
+   "end": 1.768
   },
   {
    "word": 4,
    "sound": "TH",
    "closed": false,
    "teeth": false,
-   "start": 1.337,
-   "end": 1.418
+   "start": 1.768,
+   "end": 1.849
   },
   {
    "word": 4,
    "sound": "IH0",
    "closed": false,
    "teeth": false,
-   "start": 1.418,
-   "end": 1.503
+   "start": 1.849,
+   "end": 1.935
   },
   {
    "word": 4,
    "sound": "NG",
    "closed": false,
    "teeth": false,
-   "start": 1.503,
-   "end": 1.567
+   "start": 1.935,
+   "end": 2
   },
   {
    "word": 5,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 1.686,
-   "end": 1.747
+   "start": 2.358,
+   "end": 2.456
   },
   {
    "word": 5,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 1.747,
-   "end": 1.79
+   "start": 2.456,
+   "end": 2.481
   },
   {
    "word": 5,
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 1.79,
-   "end": 1.882
+   "start": 2.481,
+   "end": 2.535
   },
   {
    "word": 5,
    "sound": "P",
    "closed": true,
    "teeth": false,
-   "start": 1.882,
-   "end": 1.924
+   "start": 2.535,
+   "end": 2.56
   },
   {
    "word": 6,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 1.984,
-   "end": 2.045
+   "start": 2.56,
+   "end": 2.61
   },
   {
    "word": 6,
    "sound": "UH1",
    "closed": false,
    "teeth": false,
-   "start": 2.045,
-   "end": 2.177
+   "start": 2.61,
+   "end": 2.717
   },
   {
    "word": 6,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 2.177,
-   "end": 2.238
+   "start": 2.717,
+   "end": 2.768
   },
   {
    "word": 6,
    "sound": "IH0",
    "closed": false,
    "teeth": false,
-   "start": 2.238,
-   "end": 2.33
+   "start": 2.768,
+   "end": 2.843
   },
   {
    "word": 6,
    "sound": "NG",
    "closed": false,
    "teeth": false,
-   "start": 2.33,
-   "end": 2.4
+   "start": 2.843,
+   "end": 2.9
   },
   {
    "word": 7,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 2.46,
-   "end": 2.541
+   "start": 2.9,
+   "end": 3.091
   },
   {
    "word": 7,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 2.541,
-   "end": 2.579
+   "start": 3.091,
+   "end": 3.18
   },
   {
    "word": 8,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 2.638,
-   "end": 2.68
+   "start": 3.18,
+   "end": 3.263
   },
   {
    "word": 8,
    "sound": "IY1",
    "closed": false,
    "teeth": false,
-   "start": 2.68,
-   "end": 2.757
+   "start": 3.263,
+   "end": 3.42
   }
  ],
  "closures": 2,
@@ -328,5 +328,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/levelled/C11.13.wav"
 }
