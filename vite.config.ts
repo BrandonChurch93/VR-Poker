@@ -17,19 +17,48 @@ const facts = (): Plugin => {
 // Software WebGL (SwiftShader) saturates every CPU core when multiple browsers run side by side
 // or beside unit tests; running them in a dedicated sequential group after unit tests removes
 // that contention without changing any test, assertion, or timeout inside tests/.
+//
+// Four files of the light's (tests/world.donnie.sockets, tests/world.eye.knee, tests/world.sal.sockets,
+// tests/world.vince.eyewhite) stood in `unit` although each opens a page and draws both tiers, the film tier
+// among them. Side by side on 4 cores three of them fell on their TIME and passed alone (the back reader on
+// 748043e0 and the joiner on e225c54c: tests/world.vince.eyewhite's film row, the film hooks of
+// tests/world.sal.sockets and tests/world.eye.knee). Moved here by the joiner on the lead's B2107 (4), so that
+// each runs alone; no test, assertion or limit inside tests/ is changed. What a named command runs now:
+//   npx vitest run --project unit tests/world.       runs the world's unit files WITHOUT the four
+//   npx vitest run --project browser tests/world.    runs the four and tests/world.sal.bodymask, one at a time
 const BROWSER_TESTS = [
   "tests/engine.headset.test.ts",
   "tests/engine.headsetgrade.test.ts",
+  "tests/faces.downward-head-cap.test.ts",
+  // tests/faces.eye-disc-drawn opens a page (the faces' 689a0fa4 brought it unlisted); listed here by the joiner by rule 7.
+  "tests/faces.eye-disc-drawn.test.ts",
+  "tests/faces.vince-laugh-brow.test.ts",
   "tests/join.drawlines.test.ts",
   "tests/join.glass.test.ts",
   "tests/join.heads.test.ts",
+  "tests/join.shaderconsole.test.ts",
   "tests/livesound.browser.test.ts",
   "tests/page.contextlost.test.ts",
+  "tests/page.opaquesort.test.ts",
+  "tests/page.prebake.test.ts",
   "tests/page.seatpress.test.ts",
   "tests/page.settier.test.ts",
   "tests/page.soundlist.test.ts",
   "tests/page.test.ts",
+  "tests/shop.canvas.browser.test.ts",
   "tests/room.shaders.test.ts",
+  "tests/scene.sal.collar.browser.test.ts",
+  // The faces' three browser files of 689a0fa4, listed by the joiner on the lead's B2345 (5b) with the faces' owner's yes.
+  "tests/scene.sal.eye-glint.browser.test.ts",
+  "tests/scene.sal.lid-rim.browser.test.ts",
+  "tests/scene.sal.under-eye-color.browser.test.ts",
+  // Six files of Sal's head's abe087ed5, each opens a page; listed here by the joiner by rule 7.
+  "tests/scene.sal.blink-slit.browser.test.ts",
+  "tests/scene.sal.closed-lid-colour.browser.test.ts",
+  "tests/scene.sal.closed-lid-spread.browser.test.ts",
+  "tests/scene.sal.laugh-flap.browser.test.ts",
+  "tests/scene.sal.rough-lid-wedge-block.browser.test.ts",
+  "tests/scene.sal.whole-blink.browser.test.ts",
   "tests/table.far.browser.test.ts",
   "tests/table.wholehand.browser.test.ts",
   "tests/tools.bed.test.ts",
@@ -38,7 +67,94 @@ const BROWSER_TESTS = [
   "tests/tools.page.test.ts",
   "tests/ui.words.pass5.browser.test.ts",
   "tests/ui.words3d.test.ts",
+  // tests/world.donnie.eyewhite opens a page and draws both tiers; it stood in `unit`. Moved here by the joiner
+  // on the lead's B2389 (1), as the four of B2107 (4) were; no test, assertion or limit inside tests/ is changed.
+  "tests/world.donnie.eyewhite.test.ts",
+  // tests/world.donnie.mouthbox opens a page and draws both tiers (the light's 4afd7ee6); listed here by the
+  // joiner by rule 7 (a new browser test file goes into this list), as the lead's B2345 (5b) rules for such files.
+  "tests/world.donnie.mouthbox.test.ts",
+  "tests/world.donnie.sockets.test.ts",
+  "tests/world.eye.knee.test.ts",
+  "tests/world.sal.bodymask.test.ts",
+  "tests/world.sal.sockets.test.ts",
+  "tests/world.vince.eyewhite.test.ts",
+  // tests/world.vince.mouthbox opens a page and draws both tiers (the light's 2ed3193b); listed by the joiner by rule 7,
+  // as the lead's B2389 (1) rules for tests/world.donnie.mouthbox.
+  "tests/world.vince.mouthbox.test.ts",
 ];
+
+// Whole-night files and the rows that have fallen on their TIME, not on their value, when they ran beside
+// other long files (B1387 (3)). In a whole test (no file named on the command line) they run as a group of
+// their own, the project `nights`: one file at a time, after the unit files and before the browser files.
+// No test, assertion or limit inside tests/ is changed by this.
+//
+// A line that names one of them still runs it where it always ran (B1393 (5)):
+//   npx vitest run --project unit tests/men.cuts.test.ts      runs the file, in `unit`, as before
+//   npx vitest run tests/scene.sal.                           runs Sal's files, each once, in `unit`
+//   npx vitest run --project nights                           runs the 28, one at a time
+//   npx vitest run --project unit                             runs the unit files WITHOUT the 28
+//   npm test                                                  runs every file: unit, then nights, then browser
+//
+// Six of them are not whole-night files: tests/hands.stroke-calls, tests/scene.sal.draw-cost,
+// tests/table.bought.spread, tests/table.firstcall, tests/table.refusedkeys and tests/ui.placer-budget each
+// judge milliseconds measured on the machine (a tick's, a call's or a draw's) against a bar. They run one at a
+// time because of that: beside 61 other files tests/hands.stroke-calls read 2.12 ms against its bar of 2.0 with
+// a collection of 1.85 ms inside the tick, and alone 0.70 ms (the back reader on 7585d666). Put here by the
+// joiner on the lead's B2131 (3); the bars are as they were and no limit is lengthened.
+// A seventh goes with them on the lead's B2136 (1): tests/faces.eased-step judges a mean of measured
+// milliseconds (the cost of 1,200 frames of three men's faces, under 2.0 ms a frame); its bar is as it was.
+// tests/scene.sal.serve is here on the lead's B2161 (2): its first row loads Sal's film files and fell on its
+// own limit of 30,000 ms beside two heavy files (30,209 to 31,109 ms; alone 24,616 ms, Sal's scene's second
+// builder). The limit is as it was.
+// tests/world.hand.skin.seat is here on the lead's B2218 (4): its film row opens a browser page and fell on its
+// own limit of 120,000 ms beside the unit group's other files (120,030 ms, the back reader on b22ffad2; alone
+// 95,734 ms there, 94,239 ms on the joiner's machine). The limit is as it was; the light's builder makes the row
+// cheaper. tests/world.sal.bodymask (114,563 ms of 120,000 alone) is in the browser list, one at a time already.
+const NIGHT_TESTS = [
+  "tests/faces.eased-step.test.ts",
+  "tests/hands.mouse-press.test.ts",
+  "tests/hands.stroke-calls.test.ts",
+  "tests/join.oneglass.film.2.test.ts",
+  "tests/join.oneglass.film.5.test.ts",
+  "tests/join.oneglass.film.9.test.ts",
+  "tests/join.oneglass.rough.2.test.ts",
+  "tests/join.oneglass.rough.5.test.ts",
+  "tests/join.oneglass.rough.9.test.ts",
+  "tests/men.cuts.test.ts",
+  "tests/men.headturn.test.ts",
+  "tests/men.lookstand.test.ts",
+  "tests/men.rowswhole.test.ts",
+  "tests/scene.sal.b707-sip-look.test.ts",
+  "tests/scene.sal.b720-hand-rule.test.ts",
+  "tests/scene.sal.b798-holdsteps.test.ts",
+  "tests/scene.sal.b931-gather.test.ts",
+  "tests/scene.sal.draw-cost.test.ts",
+  "tests/scene.sal.handsteps.test.ts",
+  "tests/scene.sal.serve.test.ts",
+  "tests/scene.sal.sip-glass.test.ts",
+  "tests/scene.sal.sync-fan.test.ts",
+  "tests/shop.takeoff-night.test.ts",
+  "tests/shop.takeoff-table.test.ts",
+  "tests/table.bought.spread.test.ts",
+  "tests/table.firstcall.test.ts",
+  "tests/table.refusedkeys.test.ts",
+  "tests/ui.placer-budget.test.ts",
+  "tests/world.hand.skin.seat.test.ts",
+  // tests/world.sal.bodymask.whole opens a page and draws the whole game (the packer's f98a3e5d); listed here by the
+  // joiner, in the nights' list and not the browser list, on the lead's B2594 (2) and B2602 (3).
+  "tests/world.sal.bodymask.whole.test.ts",
+];
+
+// The group stands apart unless the command line names a night file (vitest's file filter is a part of a
+// path, so `tests/hands.` names tests/hands.mouse-press.test.ts) without asking for the project `nights`.
+const cliArgs = process.argv.slice(2);
+const asksNights = cliArgs.some(
+  (arg, i) => arg === "--project=nights" || (arg === "nights" && cliArgs[i - 1] === "--project"),
+);
+const namesNight = cliArgs.some(
+  (arg) => !arg.startsWith("-") && arg.length > 2 && NIGHT_TESTS.some((file) => file.includes(arg.replace(/^\.\//, ""))),
+);
+const NIGHTS_APART = asksNights || !namesNight;
 
 type VitestProject = {
   extends: true;
@@ -68,11 +184,26 @@ export default defineConfig({
         test: {
           name: "unit",
           include: ["tests/**/*.test.ts", "pipeline/**/*.test.mjs"],
-          exclude: ["**/node_modules/**", ...BROWSER_TESTS],
+          exclude: ["**/node_modules/**", ...BROWSER_TESTS, ...(NIGHTS_APART ? NIGHT_TESTS : [])],
           testTimeout: 30_000,
           sequence: { groupOrder: 0 },
         },
       },
+      ...(NIGHTS_APART
+        ? [
+            {
+              extends: true as const,
+              test: {
+                name: "nights",
+                include: NIGHT_TESTS,
+                fileParallelism: false,
+                maxWorkers: 1,
+                testTimeout: 30_000,
+                sequence: { groupOrder: 1 },
+              },
+            },
+          ]
+        : []),
       {
         extends: true,
         test: {
@@ -81,7 +212,7 @@ export default defineConfig({
           fileParallelism: false,
           maxWorkers: 1,
           testTimeout: 30_000,
-          sequence: { groupOrder: 1 },
+          sequence: { groupOrder: 2 },
         },
       },
     ],

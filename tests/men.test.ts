@@ -87,8 +87,12 @@ interface Read {
   marks: { man: ManName; action: string; mark: string; tick: number; since: number; until: number }[];
   /** Every time a man lets go of stacks he pushes: how far from the table's middle his hand is on that tick. */
   releases: { man: ManName; action: string; tick: number; fromCentreM: number }[];
-  /** Every line begun that has an act of the puppet's table, and whether the man began the act on that step. */
-  acts: { man: ManName; lineId: string; action: string; done: boolean }[];
+  /**
+   * Every line begun that has an act of the puppet's table, the puppet step it is first seen on, and whether the
+   * man began the act on that step. `gameHas` is what the game has him at on that very step: the action of the
+   * game (kind "game") his state holds there that began on that step or is not yet over; null when it holds none.
+   */
+  acts: { man: ManName; lineId: string; action: string; tick: number; done: boolean; gameHas: string | null }[];
   jsonSafe: boolean;
 }
 
@@ -183,7 +187,17 @@ const readNight = (seed: number): Read => {
               line[man] = { id: s.lineId, since: s.lineSince, opened: false };
               r.spoke[man].lines++;
               const act = CHARACTERS[man].flags.acts[s.lineId];
-              if (act) r.acts.push({ man, lineId: s.lineId, action: act.action, done: s.action === act.action && s.actionSince === tick });
+              if (act) {
+                const game = actionOf(s.action).kind === "game" && s.actionSince <= tick && tick < s.actionUntil;
+                r.acts.push({
+                  man,
+                  lineId: s.lineId,
+                  action: act.action,
+                  tick,
+                  done: s.action === act.action && s.actionSince === tick,
+                  gameHas: game ? `${s.action}, an action of the game, ticks ${s.actionSince} to ${s.actionUntil}${s.actionSince === tick ? " (begun on this step)" : ""}` : null,
+                });
+              }
             }
             const l = line[man];
             if (l && !l.opened && pose.mouthOpen > 0) {
@@ -619,15 +633,29 @@ describe("the men: what they do", () => {
         expect(ACTIONS[act.action].kind).not.toBe("game");
       }
     }
-    const begun = all().flatMap((n) => n.acts);
+    const begun = all().flatMap((n) => n.acts.map((x) => ({ ...x, seed: n.seed })));
     expect(begun.length).toBeGreaterThanOrEqual(6);
-    // He does it unless the game has him at something on that very step.
-    expect(begun.filter((x) => x.done).length).toBeGreaterThanOrEqual(begun.length - 2);
+    // He does it unless the game has him at something on that very step (the lead's B2113 (5), Dec 6, 2026): an
+    // act not done on the line's first step is allowed only when his state holds an action of the game there, and
+    // the row names it. No allowance by number: an act not done with no such thing is a fault, 0 of them.
+    // The nights are this file's own (playMenNight, silent lengths: no list of the sound is read here).
+    const missed = begun.filter((x) => !x.done);
+    for (const x of missed) console.log(`ACT NOT DONE seed ${x.seed}, tick ${x.tick}, ${x.man}, line ${x.lineId}, act "${x.action}": the game has him at ${x.gameHas ?? "NOTHING"}`);
+    console.log(`MEASURED (seeds ${SEEDS.join(", ")}, silent lengths): ${begun.length} lines with an act begun, the act done on the line's first step in ${begun.length - missed.length}, not done in ${missed.length}, of them with no action of the game on that step ${missed.filter((x) => x.gameHas === null).length}.`);
+    expect(missed.filter((x) => x.gameHas === null).map((x) => `seed ${x.seed}, tick ${x.tick}, ${x.man}, line ${x.lineId}, act "${x.action}"`)).toEqual([]);
+    // And the act is done at all: the row does not pass on nights where no act was ever done.
+    expect(begun.length - missed.length).toBeGreaterThan(0);
   });
 
   it("the men look at the player more when his hand moves than when he sits still", () => {
-    const watch = (moving: boolean): number => {
-      let looks = 0;
+    // Counted in two ways since the lead's B1512 (3), B1524 (3) (Dec 6, 2026): while a man's own row sounds his
+    // look is on the one the row is said to, and a moving hand does not take it (src/scenes/men/saidto.ts). The
+    // moving hand's pull is the wander's, so the 1.3 is asked of the steps outside his own rows; over all steps
+    // the moving hand must still give more looks than the still one. MEASURED on this seed, looks at the seat
+    // on puppet steps in 40 s, still / moving: before that rule 569 / 867 over all steps (302 / 530 outside
+    // his own rows); with it 572 / 739 over all steps (261 / 428 outside his own rows).
+    const watch = (moving: boolean): { all: number; free: number } => {
+      const looks = { all: 0, free: 0 };
       playMenNight({
         seed: config.seed,
         maxTicks: 40 * clock.tickHz,
@@ -637,16 +665,21 @@ describe("the men: what they do", () => {
             const a = (world.tick / clock.tickHz) * 2;
             (world as World).hands.right.wrist.p = [0.2 + 0.15 * Math.cos(a), config.seat.tableHeightM + 0.15, 0.4 + 0.1 * Math.sin(a)];
           }
-          if (world.tick % K === 0) for (const man of MEN) if (world.men[man].lookAt === "You") looks++;
+          if (world.tick % K === 0) for (const man of MEN) if (world.men[man].lookAt === "You") {
+            looks.all++;
+            if (world.men[man].lineId === null) looks.free++;
+          }
         },
       });
       return looks;
     };
     const still = watch(false);
     const moving = watch(true);
-    expect(moving).toBeGreaterThan(still * 1.3);
+    console.log(`MEASURED looks at the seat on puppet steps in 40 s, the hand still / moving: ${still.all} / ${moving.all} over all steps, ${still.free} / ${moving.free} outside his own rows`);
+    expect(moving.free).toBeGreaterThan(still.free * 1.3);
+    expect(moving.all).toBeGreaterThan(still.all);
     // And the same moving hand gives the same count again.
-    expect(watch(true)).toBe(moving);
+    expect(watch(true)).toEqual(moving);
   });
 
   it("a man's mouth opens while he says a line and is shut when he has none", () => {

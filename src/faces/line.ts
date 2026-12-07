@@ -4,7 +4,7 @@
 import type { ShowcaseConfig } from "../core/config";
 import { closedAt, moodAt, valuesAt } from "./performance";
 import { liveOf } from "./live";
-import { phaseOf, shownFrame } from "./step";
+import { shownFrame } from "./step";
 import type { FaceInput, LineState, Performance } from "./types";
 
 export interface LineOut {
@@ -33,28 +33,26 @@ export const lineAt = (input: Pick<FaceInput, "man" | "world" | "tick" | "perfor
   const stepHz = c.faces.stepHz;
   const per = tickHz / stepHz;
   const stepped = input.stepped !== false;
-  // Stepped, everything is read at the first tick of the step the tick lies in: the face holds for the step.
-  const tick = stepped ? Math.floor(input.tick / per) * per : input.tick;
   const since = m.lineSince ?? 0;
   const until = m.lineUntil ?? 0;
-  // A stepped face changes only on a line of the step grid. So a line that starts part way through a
-  // step is first on the face at the next grid line: the part-step before it is never shown.
-  const saying = m.lineId !== null && m.lineId !== undefined && tick >= since && (until <= since || tick < until);
+  // B2125 (4): While a man speaks, the 15 Hz step grid starts at his line's own first tick (since),
+  // so that the mouth leaves rest on the tick his sound begins even when since % per !== 0.
+  const saying = m.lineId !== null && m.lineId !== undefined && input.tick >= since && (until <= since || input.tick < until);
   if (saying) {
     const p = input.performance;
     if (!p || p.id !== m.lineId) return { ...NONE, id: m.lineId, state: "no-file" };
-    const at = ((tick - since) * p.hz) / tickHz;
-    let frame: number;
-    if (stepped) {
-      const s = Math.floor(input.tick / per) - Math.floor(since / per);
-      frame = shownFrame(p, phaseOf(since, tickHz, stepHz, p.hz), s, stepHz);
-    } else frame = Math.min(at, p.frames - 1);
+    const s = stepped ? Math.floor((input.tick - since) / per) : 0;
+    const lineTick = stepped ? since + s * per : input.tick;
+    const at = ((lineTick - since) * p.hz) / tickHz;
+    let frame = stepped ? shownFrame(p, 0, s, stepHz) : Math.min(at, p.frames - 1);
     const over = at > p.frames - 1;
     if (over) frame = p.frames - 1;
     return { id: m.lineId, state: over ? "over" : "playing", file: p, frame, values: valuesAt(p, frame), closed: closedAt(p, Math.round(frame)) !== null, ease: 0, at };
   }
-  // Not saying a line. With the file of the line he said last in hand, he leaves it by its last
-  // frame (a resting mouth): held until the tick the line would have ended on, then eased away.
+  // Not saying a line: stepped faces read on the global 15 Hz grid. With the file of the line he said
+  // last in hand, he leaves it by its last frame (a resting mouth): held until the tick the line would
+  // have ended on, then eased away.
+  const tick = stepped ? Math.floor(input.tick / per) * per : input.tick;
   const last = input.lastPerformance;
   if (!last || !(until > since) || tick < since) return NONE;
   const easeTicks = Math.max(1, liveOf(c).lineEaseSeconds * tickHz);

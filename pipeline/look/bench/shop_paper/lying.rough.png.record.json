@@ -1,0 +1,104 @@
+{
+  "made": "Dec 6, 2026, 5:49 PM MT",
+  "agent": "lead",
+  "commit": "a03b9acb72e607042720216c756c8619ad55e203",
+  "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+  "lookSha256": "11ace45b327208cc58807714791aa6689a37dc197a7281453e11a06727ce2789",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "what": "the same thing where it lands, from the player's eyes looking down at the felt",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.8999999999999999
+    ],
+    "aim": [
+      0,
+      0.74,
+      0.12
+    ],
+    "fov": 70
+  },
+  "item": "lighter",
+  "price": 10,
+  "frame": 162,
+  "servedAtTick": 234,
+  "take": {
+    "ticks": 1200,
+    "sha256": "ecb7198e416f97149099a5b63c22b66b79ed15e8afdced8a51c1ec5d03c895d9",
+    "script": [
+      {
+        "tick": 0,
+        "right": {
+          "wrist": {
+            "p": [
+              0.47,
+              0.8,
+              0.6
+            ],
+            "q": [
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "tick": 4,
+        "presses": [
+          "shop.buy:lighter"
+        ]
+      }
+    ]
+  },
+  "lands": {
+    "id": "bought.1",
+    "kind": "lighter",
+    "centre": [
+      0.23,
+      0.7746999999999999,
+      0.12
+    ],
+    "q": [
+      0,
+      0.2588190451025208,
+      0,
+      0.9659258262890684
+    ],
+    "where": "table",
+    "size": null,
+    "radius": 0.05,
+    "shopsModel": null
+  },
+  "loadSeconds": 11.75,
+  "drawSeconds": 5.22,
+  "cutFrom": {
+    "still": "thing.lighter.felt.rough.jpg",
+    "stillSha256": "0a6f065b3f82782c02db95ed5d62406e771730d1119505b0a214fa2cc8bfb556",
+    "box": [
+      560,
+      340,
+      720,
+      430
+    ],
+    "lossless": false,
+    "note": "the still was a JPEG (quality 2, 4:4:4) of the page's picture; the cut is its pixels as decoded"
+  }
+}

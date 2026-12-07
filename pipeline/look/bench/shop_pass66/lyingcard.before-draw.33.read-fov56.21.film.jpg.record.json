@@ -1,0 +1,330 @@
+{
+  "made": "Dec 6, 2026, 11:56 PM MT",
+  "agent": "lead",
+  "commit": "68bb6ae65daf72529963c1511c2e256e1e061fc8",
+  "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+  "lookSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "changes": 0,
+  "tier": "film",
+  "format": {
+    "width": 2720,
+    "height": 1530
+  },
+  "pixelsPerDegreeAtTheMiddle": 25,
+  "seed": 1987,
+  "what": "the house card where it lies, shut, with the capture's still hands, from the place of the player's eyes through a lens aimed at the card that holds the reading test's pixels to a degree at the picture's middle",
+  "preset": "hand.before-draw",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.8999999999999999
+    ],
+    "aim": [
+      0,
+      0.7405,
+      0.281
+    ],
+    "fov": 56.21
+  },
+  "frame": 33,
+  "tick": 66,
+  "hands": {
+    "left": {
+      "tracked": true,
+      "wrist": {
+        "p": [
+          -0.18,
+          0.7758043,
+          0.42
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "pinch": 0,
+      "curl": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "holds": null,
+      "grip": null,
+      "gripBlend": 0
+    },
+    "right": {
+      "tracked": true,
+      "wrist": {
+        "p": [
+          0.18,
+          0.7758043,
+          0.42
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "pinch": 0,
+      "curl": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "holds": null,
+      "grip": null,
+      "gripBlend": 0
+    },
+    "head": {
+      "p": [
+        0,
+        1.2,
+        0.9
+      ],
+      "q": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "reading": [],
+    "moves": [],
+    "presses": [],
+    "cardsTapped": null,
+    "autoplay": false,
+    "more": {
+      "left": {
+        "real": {
+          "p": [
+            -0.18,
+            0.77,
+            0.42
+          ],
+          "q": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "thing": null,
+        "thingInHand": null,
+        "thingFrom": null,
+        "twoStage": false,
+        "closedAt": -1,
+        "stage": 0,
+        "stageSince": 0,
+        "grabbedAt": -1,
+        "letGoAt": -1,
+        "lastHeld": null,
+        "blocked": true,
+        "lag": 0.0058043,
+        "wasClosed": false,
+        "heightBefore": 0.0205,
+        "knockAt": -1,
+        "tapAt": -1,
+        "cardsTap": null,
+        "strike": null,
+        "seen": {
+          "pinch": 0,
+          "curl": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "solids": 114.45481551791048,
+          "settled": true
+        }
+      },
+      "right": {
+        "real": {
+          "p": [
+            0.18,
+            0.77,
+            0.42
+          ],
+          "q": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "thing": null,
+        "thingInHand": null,
+        "thingFrom": null,
+        "twoStage": false,
+        "closedAt": -1,
+        "stage": 0,
+        "stageSince": 0,
+        "grabbedAt": -1,
+        "letGoAt": -1,
+        "lastHeld": null,
+        "blocked": true,
+        "lag": 0.0058043,
+        "wasClosed": false,
+        "heightBefore": 0.0205,
+        "knockAt": -1,
+        "tapAt": -1,
+        "cardsTap": null,
+        "strike": null,
+        "seen": {
+          "pinch": 0,
+          "curl": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "solids": 114.45481551791048,
+          "settled": true
+        }
+      },
+      "watch": {
+        "up": false,
+        "touching": null,
+        "touchingSince": 0,
+        "given": false,
+        "helpAt": -1,
+        "helpOpen": false
+      },
+      "reader": {
+        "toldStacks": 0,
+        "toldCards": [],
+        "toldKeys": false,
+        "refusedCards": "",
+        "seenStacks": "",
+        "seenCards": "",
+        "seenKeys": false,
+        "stacksSince": 0,
+        "cardsSince": 4309,
+        "keysSince": 0,
+        "showSince": -1,
+        "showGiven": false,
+        "cardsHeldTick": -1,
+        "upSince": -1,
+        "upByHand": false,
+        "seenBySince": {
+          "Donnie": -1,
+          "Vince": -1,
+          "Sal": -1
+        },
+        "seenByGiven": {
+          "Donnie": false,
+          "Vince": false,
+          "Sal": false
+        }
+      },
+      "knocks": [],
+      "knockMoves": []
+    }
+  },
+  "houseCard": {
+    "id": "house_card",
+    "kind": "house_card",
+    "p": [
+      0,
+      0.7404999999999999,
+      0.281
+    ],
+    "q": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "v": [
+      0,
+      0,
+      0
+    ],
+    "w": [
+      0,
+      0,
+      0
+    ],
+    "asleep": true,
+    "heldBy": null,
+    "where": "table",
+    "owner": "You",
+    "data": {
+      "rest": 0,
+      "on": "felt",
+      "place": "house_card",
+      "homeX": 0,
+      "homeZ": 0.281,
+      "homeYaw": 0,
+      "path": false
+    }
+  },
+  "card": {
+    "open": false,
+    "view": "grid",
+    "category": "Buy it again",
+    "selected": null,
+    "hovered": null,
+    "focus": null,
+    "dollars": 190
+  },
+  "cardDrawnAt": {
+    "shown": true,
+    "centre": [
+      0,
+      0.7414,
+      0.281
+    ],
+    "scale": 1
+  },
+  "take": {
+    "ticks": 720,
+    "sha256": "8f80a383e4b296e135487a2e42ce2fad0e7e80b09454febe0e07b5ec49b16b28"
+  },
+  "drawSeconds": 199.65,
+  "file": {
+    "format": "JPEG, quality 90, 4:4:4, turned from the tool's PNG",
+    "pngSha256": "6f28a3f07be761782ae45a88e1f48181a4fdd2f5b3baa5bc9b979a539b7fa7d3",
+    "pngBytes": 6394667
+  }
+}

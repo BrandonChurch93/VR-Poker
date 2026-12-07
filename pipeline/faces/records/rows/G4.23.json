@@ -2,19 +2,19 @@
  "id": "G4.23",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.85,
+ "frames": 52,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.G4.23.timing.passed",
+  "file": "public/audio/opus/voice/G4.23.json",
+  "sha": "da860d69f5696f17"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,8 +22,8 @@
    "word": "Brisk",
    "sounds": "B R IH1 S K",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.413
+   "start": 0.142,
+   "end": 0.506
   }
  ],
  "sounds": [
@@ -33,39 +33,39 @@
    "closed": true,
    "teeth": false,
    "start": 0.08,
-   "end": 0.131
+   "end": 0.159
   },
   {
    "word": 0,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.131,
-   "end": 0.181
+   "start": 0.159,
+   "end": 0.253
   },
   {
    "word": 0,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.181,
-   "end": 0.29
+   "start": 0.253,
+   "end": 0.371
   },
   {
    "word": 0,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.29,
-   "end": 0.363
+   "start": 0.371,
+   "end": 0.451
   },
   {
    "word": 0,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.363,
-   "end": 0.413
+   "start": 0.451,
+   "end": 0.506
   }
  ],
  "closures": 1,
@@ -84,5 +84,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/G4.23.wav"
 }

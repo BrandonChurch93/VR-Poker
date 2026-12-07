@@ -54,6 +54,11 @@ export interface HandInput {
    *   null       the source says the hand holds nothing: anything held is let go this tick
    */
   holds?: string | null;
+  /**
+   * The place the source names for the thing this hand lets go this tick, [x, z] in metres on the felt. A source
+   * sets it only on the tick on which the hand lets go; a source that names no place leaves it out.
+   */
+  sentTo?: [number, number];
 }
 
 export interface Inputs {
@@ -299,14 +304,31 @@ export interface ManState {
   before: Before | null;
   /**
    * The starts before the action he is doing now, newest first, each in `before`'s shape: `befores[0]` is
-   * `before`. It holds every start whose `since` is less than 9 puppet steps (the stand-in's longest eased
-   * move at a cut, `CUT_MOVE_MOST_SECONDS`) before `actionSince`, and the one before those, where the chain
-   * ends. For a drawer that eases out of a row: when an action starts inside the ease of the start before,
+   * `before`. It holds a start for as long as the start over it began before its own mix was whole: the list
+   * goes down from the newest until a start that had run 9 puppet steps or more (the stand-in's longest
+   * eased move at a cut, `CUT_MOVE_MOST_SECONDS`) when the next one began (the newest: by `actionSince`),
+   * which is kept, and there the chain ends; 16 starts at the most: the rule keeps the newest 16 starts,
+   * lets the oldest go, and no step throws (`beforesAfterStart` of src/scenes/sal/puppet/system.ts, the
+   * lead's B2622 (1); till Dec 7, 2026: every start under 9
+   * puppet steps before `actionSince` and the one before those, always the head of this list). For a drawer that eases out of a row: when an action starts inside the ease of the start before,
    * it finds from this list the rows he was still easing out of, and keeps no history of its own (asked by
    * the scene's third owner, Dec 2, 2026, 2:45 PM MT). Written with `before`, on the same starts; empty
    * until his first start. The stand-in does not read it.
    */
   befores: Before[];
+  /**
+   * A cut sip, named until its walk home is over (the lead's rulings B2105, B2108 and B2111, Dec 6, 2026):
+   * the sip that was cut, in `cutOf`'s shape, and `cutAt`, the tick of the start that cut it. `befores`
+   * drops a start once a later one is 9 puppet steps old; the built man walks a cut sip's glass and cigar
+   * home over more steps than that (39 at the longest), so the state names the sip for him and he keeps no
+   * memory. OPTIONAL: written only on the slice of a man whose character asks for it (Sal's;
+   * `HOMING_STEPS` of src/scenes/sal/puppet/character.ts, 40 puppet steps), and only from the first sip
+   * of his that is cut; absent until then, and on every other man's slice always. Written at a start that
+   * cuts a sip; kept at every start less than 40 puppet steps after that cut; null from the first start 40
+   * or more after it. A second sip cut while the first walk home still runs takes the field, with its own
+   * cut tick. `cut`, `cutOf`, `before` and `befores` are written as before. The stand-in does not read it.
+   */
+  homing?: (Before & { cutAt: number }) | null;
   /**
    * The idle's own draw (B237 (3)): a whole number from 0 to 720719, drawn on the puppet step each `idle`
    * begins, from the seeded stream `<unit>.idle` and no other. A drawer with idle performances of its own plays
@@ -478,6 +500,8 @@ export interface SpokenLine {
   /** Set when it was cut off, to the tick of the cut. */
   cutTick: number | null;
   momentId: string | null;
+  /** Set when the talk started this line silent because its voice or face file was not loaded at start; absent when loaded (B2264). */
+  notLoaded?: boolean;
 }
 /** world.talk, owned by src/talk. */
 export interface TalkSlice {
@@ -523,6 +547,8 @@ export interface SoundEvent {
   /** Ticks into the file to start from (the radio's place); ticks to fade in or out over. */
   offsetTicks: number;
   fadeTicks: number;
+  /** True when the talk started this line silent (notLoaded at start): player passes it over via skip(row) without re-asking (B2264). */
+  silent?: boolean;
 }
 /** world.sound, owned by src/sound. */
 export interface SoundSlice {
@@ -572,6 +598,16 @@ export interface ShopSpend {
   stacks: number;
   to: "house" | ManName;
   what: string;
+}
+/**
+ * A price the shop holds (the lead's ruling B1379, 1): taken by the house for a thing not yet handed over. `uid` is
+ * the order's name, `item` the menu's id, `stacks` the price. The game gives these stacks back to the player's seat
+ * itself when the night ends (src/game/game.ts, shopHolds).
+ */
+export interface ShopHeld {
+  uid: string;
+  item: string;
+  stacks: number;
 }
 
 /**
@@ -688,6 +724,11 @@ export interface ShopSlice {
   made: ShopMade[];
   /** Spends raised by the shop on this tick, consumed by src/game on the next tick. */
   spends: ShopSpend[];
+  /**
+   * B1379 (1). What the shop holds, written whole on every tick: the prices taken for things not yet handed over,
+   * oldest first. Read by src/game on the next tick, before its step. Empty from the tick the shop sees the night's end.
+   */
+  held: ShopHeld[];
   /** Current temper step for each man, read by each man's scene to update world.men.<man>.temper (CONTRACT.md:18). */
   temper: Record<ManName, number>;
   /** True while Vince is dodging/blocking every reach toward him for the rest of this hand (kit/13-SHOP.md:104). */
@@ -714,6 +755,7 @@ export interface ShopSlice {
   prints: ShopPrint[];
   /** B930 (2). The thing Sal takes off the table by hand, named by the shop (`thing`: its id in world.things; `since`: the tick it was named; Sal's hand touches at since + 48, the thing is away at since + 196), or null. */ takeOff: { thing: string; since: number } | null;
   /** B930 (3). The orders the guard dropped for want of room (`item`: the menu's id; `tick`: the tick it left the queue), kept while that thing's plate says TABLE'S FULL. */ full: { item: string; tick: number }[];
+  /** B1537 (3). The orders that left the queue for want of dollars when Sal came to them (`item`: the menu's id; `tick`: the tick it left the queue), kept while that thing's plate says NO MONEY. */ short: { item: string; tick: number }[];
 }
 
 export interface World {
@@ -947,6 +989,7 @@ export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "captur
       gone: [],
       made: [],
       spends: [],
+      held: [],
       temper: { Sal: 0, Vince: 0, Donnie: 0 },
       vinceDodging: false,
       boomboxPlaying: false,
@@ -965,6 +1008,7 @@ export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "captur
       prints: [],
       takeOff: null,
       full: [],
+      short: [],
     },
   };
 };
@@ -988,6 +1032,7 @@ export const addSound = (
     key: row.key ?? null,
     offsetTicks: row.offsetTicks ?? 0,
     fadeTicks: row.fadeTicks ?? 0,
+    ...(row.silent ? { silent: true } : {}),
   };
   world.sound.events.push(event);
   return event;
@@ -999,6 +1044,8 @@ export interface Page {
   readonly mode: Mode;
   /** Resolves when everything the first frame needs is loaded. */
   readonly ready: Promise<unknown>;
+  /** Resolves when the button's share of both sound and face files is in (B2250 (3)). */
+  readonly buttonReady?: Promise<unknown>;
   /** True when this browser can start a headset session. */
   canHeadset(): Promise<boolean>;
   /**

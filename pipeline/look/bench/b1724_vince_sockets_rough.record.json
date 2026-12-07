@@ -1,0 +1,18 @@
+{
+  "id": "b1724_vince_sockets_rough",
+  "task": "B1724 (1)-(2)",
+  "man": "Vince",
+  "head_commit": "69630091 (Merge 26 360658b30)",
+  "tier": "rough",
+  "poses": [
+    "rest (hand.before-draw tick 1260)",
+    "C6.21 laugh tick 80 (tick 1280, lineSince 1200)"
+  ],
+  "strength": 0.25,
+  "tint": [
+    0.455,
+    1.138,
+    1.23
+  ],
+  "sha256": "3fd762e83d262473a403e0b4bb8673eb2ba5196448d2ffca6b5aa5f26b979b6e"
+}

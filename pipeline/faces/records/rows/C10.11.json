@@ -2,19 +2,19 @@
  "id": "C10.11",
  "man": "Donnie",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 2.29,
+ "frames": 138,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.C10.11.timing.passed",
+  "file": "public/audio/opus/voice/C10.11.json",
+  "sha": "929bf613a01b67e9"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 2,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,15 +22,15 @@
    "word": "Why",
    "sounds": "W AY1",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.28
+   "start": 1.085,
+   "end": 1.366
   },
   {
    "word": "me",
    "sounds": "M IY1",
    "from": "dictionary",
-   "start": 0.347,
-   "end": 0.48
+   "start": 1.587,
+   "end": 1.768
   }
  ],
  "sounds": [
@@ -39,40 +39,49 @@
    "sound": "W",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.128
+   "start": 1.023,
+   "end": 1.152
   },
   {
    "word": 0,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.128,
-   "end": 0.28
+   "start": 1.152,
+   "end": 1.366
   },
   {
    "word": 1,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 0.347,
-   "end": 0.393
+   "start": 1.525,
+   "end": 1.604
   },
   {
    "word": 1,
    "sound": "IY1",
    "closed": false,
    "teeth": false,
-   "start": 0.393,
-   "end": 0.48
+   "start": 1.604,
+   "end": 1.768
   }
  ],
  "closures": 1,
  "lipToTeeth": 0,
- "pastTop": 1,
- "wordless": [],
+ "pastTop": 2,
+ "wordless": [
+  {
+   "sound": "groan",
+   "size": 0.724,
+   "from": 1,
+   "to": 62,
+   "pulses": 2
+  }
+ ],
  "leanedOn": [
-  "Why"
+  "Why",
+  "me"
  ],
  "mood": [
   [
@@ -82,8 +91,9 @@
   ]
  ],
  "warnings": [
-  "1 values were past the top of a shape's range before they were kept inside it"
+  "2 values were past the top of a shape's range before they were kept inside it"
  ],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/C10.11.wav"
 }

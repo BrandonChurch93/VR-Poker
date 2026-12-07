@@ -34,10 +34,16 @@ const LONG = 600_000;
 // are kept where they were skipped (the faces' owner's word, 12:32 PM MT: on seed 2 three rows more, 1,866 to
 // 1,869, at ticks 4,066 F1.31 Donnie, 9,244 D1.r03 Sal, 55,576 D2.r04 Vince; nothing else). These three read so
 // only on a tree that holds cb7d7f69: on agent/rough-bodies alone, which does not, this test reads the old three.
+// SEED 3 WRITTEN ANEW (Dec 6, 2026, 6:49 PM MT; the lead's B1966, points 3 and 5), by the talk's builder: chain
+// 27a62477907df844, last tick 96,388 became e29b0a4233f47c91, 96,413. The cause is the talk's c051e3fde: a story's
+// needs are asked again each time an entry is about to begin, and the story waits between entries while one is
+// untrue. On seed 3 Donnie's story D2.m02 no longer goes on with D2.34 at tick 73,441 while Donnie is bluffing; it
+// goes on at 74,635, and the night runs 25 ticks longer. No line is added or lost. Seeds 2 and 1987 do not move.
+// The same reading as tests/talk.siren.test.ts. MEASURED on the merge of agent/talk with the join's tip ac1509673.
 const STANDING: Record<number, { chain: string; lastTick: number }> = {
   2: { chain: "e2a102439332e890", lastTick: 67059 },
   1987: { chain: "17f7f3c7b2c59215", lastTick: 113921 },
-  3: { chain: "661d1469c24b88b1", lastTick: 96524 },
+  3: { chain: "e29b0a4233f47c91", lastTick: 96413 },
 };
 const ON = { ...config, game: { ...config.game, orderedRowsWhole: true } } as typeof config;
 // The key false is named too, so that the nights of "today" stay today's when the join turns the key in the config.

@@ -2,19 +2,19 @@
  "id": "C10.10",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 1.467,
- "frames": 89,
+ "silent": false,
+ "seconds": 1.715,
+ "frames": 104,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.C10.10.timing.passed",
+  "file": "public/audio/opus/voice/C10.10.json",
+  "sha": "ad9f69169706468c"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 2,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,36 +22,36 @@
    "word": "Kid",
    "sounds": "K IH1 D",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.235
+   "start": 0.03,
+   "end": 0.242
   },
   {
    "word": "go",
    "sounds": "G OW1",
    "from": "dictionary",
-   "start": 0.338,
-   "end": 0.442
+   "start": 0.686,
+   "end": 0.786
   },
   {
    "word": "get",
    "sounds": "G EH1 T",
    "from": "dictionary",
-   "start": 0.493,
-   "end": 0.648
+   "start": 0.868,
+   "end": 1.018
   },
   {
    "word": "the",
    "sounds": "DH AH0",
    "from": "dictionary",
-   "start": 0.7,
-   "end": 0.855
+   "start": 1.029,
+   "end": 1.129
   },
   {
    "word": "cards",
    "sounds": "K AA1 R D Z",
    "from": "dictionary",
-   "start": 0.907,
-   "end": 1.165
+   "start": 1.13,
+   "end": 1.493
   }
  ],
  "sounds": [
@@ -60,120 +60,120 @@
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.117
+   "start": 0,
+   "end": 0.081
   },
   {
    "word": 0,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.117,
-   "end": 0.198
+   "start": 0.081,
+   "end": 0.191
   },
   {
    "word": 0,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.198,
-   "end": 0.235
+   "start": 0.191,
+   "end": 0.242
   },
   {
    "word": 1,
    "sound": "G",
    "closed": false,
    "teeth": false,
-   "start": 0.338,
-   "end": 0.366
+   "start": 0.624,
+   "end": 0.713
   },
   {
    "word": 1,
    "sound": "OW1",
    "closed": false,
    "teeth": false,
-   "start": 0.366,
-   "end": 0.442
+   "start": 0.713,
+   "end": 0.786
   },
   {
    "word": 2,
    "sound": "G",
    "closed": false,
    "teeth": false,
-   "start": 0.493,
-   "end": 0.531
+   "start": 0.868,
+   "end": 0.904
   },
   {
    "word": 2,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 0.531,
-   "end": 0.611
+   "start": 0.904,
+   "end": 0.982
   },
   {
    "word": 2,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.611,
-   "end": 0.648
+   "start": 0.982,
+   "end": 1.018
   },
   {
    "word": 3,
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 0.7,
-   "end": 0.776
+   "start": 1.029,
+   "end": 1.078
   },
   {
    "word": 3,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.776,
-   "end": 0.855
+   "start": 1.078,
+   "end": 1.129
   },
   {
    "word": 4,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.907,
-   "end": 0.946
+   "start": 1.13,
+   "end": 1.185
   },
   {
    "word": 4,
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 0.946,
-   "end": 1.03
+   "start": 1.185,
+   "end": 1.304
   },
   {
    "word": 4,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 1.03,
-   "end": 1.07
+   "start": 1.304,
+   "end": 1.359
   },
   {
    "word": 4,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 1.07,
-   "end": 1.109
+   "start": 1.359,
+   "end": 1.414
   },
   {
    "word": 4,
    "sound": "Z",
    "closed": false,
    "teeth": false,
-   "start": 1.109,
-   "end": 1.165
+   "start": 1.414,
+   "end": 1.493
   }
  ],
  "closures": 0,
@@ -182,8 +182,8 @@
  "wordless": [],
  "leanedOn": [
   "Kid",
-  "get",
-  "cards"
+  "go",
+  "get"
  ],
  "mood": [
   [
@@ -194,5 +194,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/C10.10.wav"
 }

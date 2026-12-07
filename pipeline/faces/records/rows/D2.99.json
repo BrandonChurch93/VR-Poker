@@ -2,19 +2,19 @@
  "id": "D2.99",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.75,
+ "frames": 46,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.D2.99.timing.passed",
+  "file": "public/audio/opus/voice/D2.99.json",
+  "sha": "bc55afd438b536aa"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,8 +22,8 @@
    "word": "Big",
    "sounds": "B IH1 G",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.28
+   "start": 0.162,
+   "end": 0.405
   }
  ],
  "sounds": [
@@ -32,24 +32,24 @@
    "sound": "B",
    "closed": true,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.128
+   "start": 0.1,
+   "end": 0.179
   },
   {
    "word": 0,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.128,
-   "end": 0.232
+   "start": 0.179,
+   "end": 0.346
   },
   {
    "word": 0,
    "sound": "G",
    "closed": false,
    "teeth": false,
-   "start": 0.232,
-   "end": 0.28
+   "start": 0.346,
+   "end": 0.405
   }
  ],
  "closures": 1,
@@ -68,5 +68,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/D2.99.wav"
 }

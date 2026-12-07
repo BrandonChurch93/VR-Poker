@@ -314,7 +314,8 @@ ENTRY_AFTER = {
 # 6. Lines that may repeat in a night (kit/11-TALK.md, rule 5). Everything
 #    else is said at most once a night. Only the game's own words (Part A and
 #    block B1) hold lines that repeat; every line there is marked one way or
-#    the other, by hand.
+#    the other, by hand. One line more, by name: G1.02, since a refusal of the
+#    shop is the game's own word (the lead's B1549 (3) and (4)).
 # --------------------------------------------------------------------------
 PLAIN = set("""
 A1.01 A1.02 A1.10 A1.11 A2.01 A2.03 A3.01 A3.02 A3.07 A3.10 A3.13 A3.16 A3.19
@@ -328,7 +329,10 @@ A9.03 A9.07 A9.09 A9.11 A9.13 A9.17 A9.20 A9.22 A9.24 A9.26 A9.28 A9.29 A9.30 A9
 A10.01 A10.06 A10.08 A10.23 A10.27 A10.30 A10.34 A10.38 A10.39
 A13.01 A13.04 A13.06
 B1.01 B1.04 B1.07 B1.09 B1.10 B1.11 B1.13
+G1.02
 """.split())
+# The lines outside Part A and block B1 that count as the game's own words, by name.
+GAME_WORDS_BY_NAME = {"G1.02"}
 ONCE_IN_GAME_WORDS = set("""
 A1.06 A2.07 A4.09 A5.16 A6.04 A6.11 A6.15 A6.16 A6.27 A6.33 A6.43 A6.48 A6.53 A6.56
 A6.63 A6.66 A6.82 A7.07 A7.13 A8.12 A8.13 A9.01 A9.05 A9.16 A9.25 A9.27 A9.31 A9.33
@@ -554,7 +558,7 @@ def build():
     for r in rows:
         if r["kind"] != "line":
             continue
-        game_words = r["part"] == "A" or r["block"] == "B1"
+        game_words = r["part"] == "A" or r["block"] == "B1" or r["id"] in GAME_WORDS_BY_NAME
         in_plain, in_once = r["id"] in PLAIN, r["id"] in ONCE_IN_GAME_WORDS
         if game_words and in_plain == in_once:
             problems.append("line %s in Part A or B1 must be in exactly one of PLAIN / ONCE_IN_GAME_WORDS" % r["id"])

@@ -2,24 +2,24 @@
  "about": "Made by `npm run sal:places` from the built files. Do not edit by hand. Where the built Sal's points are in the room at rest, for code that must know them on a machine that does not hold the files (the engine; the lead, B205). eyes: midway between the two eyeballs' own points. mouth: midway between the middle of the upper lip and of the lower (a lip: the skin's points that mouthRollUpper or mouthRollLower moves more than half its greatest move), moved along his forward to the lips' foremost point. head: the middle of the box round the head file's skin (the mesh that carries the shapes) and the distance from it to the skin's farthest point. grip: the body file's hold points sal_hold_L and sal_hold_R. cigarTip: the cigar's far end, in his mouth. mount: where the head hangs on the body. reach: the two shoulders at a 25 deg forward lean about spine_1 (matching push-a-bet.3), the palm reach (upper_arm -> forearm -> hand -> middle_1) and the fingertip reach (through middle_3; B368). tests/scene.sal.places.test.ts holds this file equal to the tool to 1 mm where the files are.",
  "pose": "step 0 of sal.action.idle-at-the-table.1 (the home pose), seated by config seat, the face player's face at tick 0 of an empty table with no turn of the head or the shoulders and no breath",
  "from": {
-  "body": "5c61a70a4d303e9ba81944a52444067e14eb89f8078eeeabe15842bdfe504038",
-  "head": "fbb85205485e726001e67c4e296b16837848af83aa34d444b49332c8179535ba"
+  "body": "a53be856b830e67c438155ed1615a6425875c6d8cfd2b5dc8c3d596f4021dda3",
+  "head": "c9db775fbed042b5660d5965e1a913dbd4c7e7ea9de232deeea2ab518c0e18b5"
  },
  "eyes": [
-  -0.0013,
-  1.2779,
-  -0.6395
+  -0.0012,
+  1.2689,
+  -0.5884
  ],
  "mouth": [
   -0.0066,
-  1.1395,
-  -0.5839
+  1.1303,
+  -0.5329
  ],
  "head": {
   "centre": [
-   -0.0038,
-   1.2205,
-   -0.7518
+   -0.0036,
+   1.2115,
+   -0.7008
   ],
   "radiusM": 0.3012,
   "halfSize": [
@@ -41,14 +41,14 @@
   ]
  },
  "cigarTip": [
-  0.1557,
-  1.134,
-  -0.5971
+  0.1558,
+  1.125,
+  -0.546
  ],
  "mount": [
-  -0.0013,
-  1.2798,
-  -0.6501
+  -0.0012,
+  1.2708,
+  -0.599
  ],
  "forward": [
   0.002,

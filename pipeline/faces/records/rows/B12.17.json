@@ -2,19 +2,19 @@
  "id": "B12.17",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.6,
- "frames": 97,
+ "silent": false,
+ "seconds": 1.39,
+ "frames": 84,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.B12.17.timing.passed",
+  "file": "public/audio/opus/voice/B12.17.json",
+  "sha": "c9f7f2c047ff9ae3"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,22 +22,22 @@
    "word": "Pleasure",
    "sounds": "P L EH1 ZH ER0",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.503
+   "start": 0.04,
+   "end": 0.383
   },
   {
    "word": "doing",
    "sounds": "D UW1 IH0 NG",
    "from": "dictionary",
-   "start": 0.556,
-   "end": 0.821
+   "start": 0.423,
+   "end": 0.665
   },
   {
    "word": "business",
    "sounds": "B IH1 Z N AH0 S",
    "from": "dictionary",
-   "start": 0.874,
-   "end": 1.297
+   "start": 0.725,
+   "end": 1.128
   }
  ],
  "sounds": [
@@ -46,120 +46,120 @@
    "sound": "P",
    "closed": true,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.14
+   "start": 0,
+   "end": 0.067
   },
   {
    "word": 0,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.14,
-   "end": 0.2
+   "start": 0.067,
+   "end": 0.137
   },
   {
    "word": 0,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 0.2,
-   "end": 0.328
+   "start": 0.137,
+   "end": 0.241
   },
   {
    "word": 0,
    "sound": "ZH",
    "closed": false,
    "teeth": false,
-   "start": 0.328,
-   "end": 0.414
+   "start": 0.241,
+   "end": 0.31
   },
   {
    "word": 0,
    "sound": "ER0",
    "closed": false,
    "teeth": false,
-   "start": 0.414,
-   "end": 0.503
+   "start": 0.31,
+   "end": 0.383
   },
   {
    "word": 1,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.556,
-   "end": 0.602
+   "start": 0.423,
+   "end": 0.465
   },
   {
    "word": 1,
    "sound": "UW1",
    "closed": false,
    "teeth": false,
-   "start": 0.602,
-   "end": 0.7
+   "start": 0.465,
+   "end": 0.554
   },
   {
    "word": 1,
    "sound": "IH0",
    "closed": false,
    "teeth": false,
-   "start": 0.7,
-   "end": 0.769
+   "start": 0.554,
+   "end": 0.617
   },
   {
    "word": 1,
    "sound": "NG",
    "closed": false,
    "teeth": false,
-   "start": 0.769,
-   "end": 0.821
+   "start": 0.617,
+   "end": 0.665
   },
   {
    "word": 2,
    "sound": "B",
    "closed": true,
    "teeth": false,
-   "start": 0.874,
-   "end": 0.923
+   "start": 0.725,
+   "end": 0.772
   },
   {
    "word": 2,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.923,
-   "end": 1.028
+   "start": 0.772,
+   "end": 0.872
   },
   {
    "word": 2,
    "sound": "Z",
    "closed": false,
    "teeth": false,
-   "start": 1.028,
-   "end": 1.098
+   "start": 0.872,
+   "end": 0.938
   },
   {
    "word": 2,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 1.098,
-   "end": 1.154
+   "start": 0.938,
+   "end": 0.991
   },
   {
    "word": 2,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 1.154,
-   "end": 1.227
+   "start": 0.991,
+   "end": 1.061
   },
   {
    "word": 2,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 1.227,
-   "end": 1.297
+   "start": 1.061,
+   "end": 1.128
   }
  ],
  "closures": 2,
@@ -178,5 +178,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/B12.17.wav"
 }

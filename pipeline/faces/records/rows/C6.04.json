@@ -2,19 +2,19 @@
  "id": "C6.04",
  "man": "Donnie",
  "route": "letters",
- "silent": true,
- "seconds": 1.267,
- "frames": 77,
+ "silent": false,
+ "seconds": 3.58,
+ "frames": 216,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.C6.04.timing.passed",
+  "file": "public/audio/opus/voice/C6.04.json",
+  "sha": "3e0725c9b06a778f"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,29 +22,29 @@
    "word": "Right",
    "sounds": "R AY1 T",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.326
+   "start": 2.02,
+   "end": 2.46
   },
   {
    "word": "off",
    "sounds": "AO1 F",
    "from": "dictionary",
-   "start": 0.376,
-   "end": 0.524
+   "start": 2.46,
+   "end": 2.74
   },
   {
    "word": "the",
    "sounds": "DH AH0",
    "from": "dictionary",
-   "start": 0.573,
-   "end": 0.721
+   "start": 2.74,
+   "end": 2.98
   },
   {
    "word": "head",
    "sounds": "HH EH1 D",
    "from": "dictionary",
-   "start": 0.77,
-   "end": 0.967
+   "start": 2.98,
+   "end": 3.28
   }
  ],
  "sounds": [
@@ -53,89 +53,97 @@
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.132
+   "start": 1.958,
+   "end": 2.113
   },
   {
    "word": 0,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.132,
-   "end": 0.274
+   "start": 2.113,
+   "end": 2.367
   },
   {
    "word": 0,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.274,
-   "end": 0.326
+   "start": 2.367,
+   "end": 2.46
   },
   {
    "word": 1,
    "sound": "AO1",
    "closed": false,
    "teeth": false,
-   "start": 0.376,
-   "end": 0.465
+   "start": 2.46,
+   "end": 2.628
   },
   {
    "word": 1,
    "sound": "F",
    "closed": false,
    "teeth": true,
-   "start": 0.465,
-   "end": 0.524
+   "start": 2.628,
+   "end": 2.74
   },
   {
    "word": 2,
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 0.573,
-   "end": 0.645
+   "start": 2.74,
+   "end": 2.857
   },
   {
    "word": 2,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.645,
-   "end": 0.721
+   "start": 2.857,
+   "end": 2.98
   },
   {
    "word": 3,
    "sound": "HH",
    "closed": false,
    "teeth": false,
-   "start": 0.77,
-   "end": 0.801
+   "start": 2.98,
+   "end": 3.026
   },
   {
    "word": 3,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 0.801,
-   "end": 0.914
+   "start": 3.026,
+   "end": 3.199
   },
   {
    "word": 3,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.914,
-   "end": 0.967
+   "start": 3.199,
+   "end": 3.28
   }
  ],
  "closures": 0,
  "lipToTeeth": 1,
  "pastTop": 0,
- "wordless": [],
+ "wordless": [
+  {
+   "sound": "laugh",
+   "size": 0.649,
+   "from": 1,
+   "to": 118,
+   "pulses": 10
+  }
+ ],
  "leanedOn": [
   "Right",
-  "head"
+  "off"
  ],
  "mood": [
   [
@@ -146,5 +154,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/levelled/C6.04.wav"
 }

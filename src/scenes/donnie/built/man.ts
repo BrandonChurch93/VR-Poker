@@ -1,7 +1,7 @@
 // THE BUILT DONNIE, JOINED: his body GLB (with skeleton, seated/table actions, and Phase 4 clean clay
 // stand-in head mounted on `donnie_head_mount`), posed deterministically for any tick.
 // Three.js with no browser-only drawing so both the app and Node tests run it directly.
-import { makeReach, type Reach, type ThingsOf } from "../../men/reach";
+import { lookTickBefore, makeReach, type Reach, type Reached, type ThingsOf } from "../../men/reach";
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
 import { applyBody, bodyOf, mountHead, type Body } from "../../../faces/body";
@@ -9,10 +9,12 @@ import { faceAt } from "../../../faces/face";
 import { applyFace, type Head } from "../../../faces/head";
 import type { Face, FaceWorld, Performance } from "../../../faces/types";
 import { DONNIE } from "../character";
-import { frameOf, poseOf } from "../../sal/puppet/pose";
+import { faceBodyOf, frameOf, poseOf } from "../../sal/puppet/pose";
 import { enteredOf, HOME_PERFORMANCE, performanceAt, playedFor, type Now } from "./played";
 import { makePoser } from "../../men/mix";
-import { lookEased, lookOffAt, sipRowOf, type HoldPose, type SipRow } from "../../men/sip";
+import { laidOverOf, makeLaughOver, noteLaid, type LaughOverBody } from "../../men/laughover";
+import { ACT_OF_LINE, BOOK } from "./played";
+import { lookEased, lookOffAt, SIP_RELEASE, sipRowOf, type HoldPose, type SipRow } from "../../men/sip";
 import { attachDonnieProps, type DonnieProps, type DonniePropState } from "./props";
 
 /** Chest rise at full breath in (metres), matching Donnie's puppet idle config. */
@@ -52,9 +54,13 @@ export interface JoinDonnieOptions {
 export interface DrawDonnieOptions {
   play?: { name: string; step: number };
   face?: Face;
+  /** False: the laugh is not laid over the action (src/scenes/men/laughover.ts): the action alone, for the tests. */
+  laughOver?: false;
 }
 
 export interface ShownDonnie {
+  /** The size of the laugh laid over the action on this tick (the lead's B1581 (2), (3)); absent: none. */
+  laughOver?: number;
   now: Now;
   /** What he was posed as: `now`, or the same performance on another step of its clip where a push's first touch comes later (src/scenes/men/reach.ts, rule (a)). */
   drawn: Now;
@@ -65,6 +71,8 @@ export interface ShownDonnie {
   breathM: number;
   /** The share of the look's turn and of the breath's rise taken off on this step (0 outside a sip). */
   sipOff: number;
+  /** What the reach did on this step (src/scenes/men/reach.ts); null: nothing. */
+  reached: Reached | null;
 }
 
 export interface BuiltDonnie {
@@ -235,6 +243,11 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
   root.updateMatrixWorld(true);
 
   const poseDrawn = makePoser(bones, pose);
+  // The clips a laugh of his plays: the puppet's laughs and the acts of the lines whose act is the laugh (played.ts, ACT_OF_LINE).
+  const LAUGH_CLIPS = "donnie.action.laugh.";
+  const LAUGH_ACTS: ReadonlySet<string> = new Set(Object.entries(ACT_OF_LINE).filter(([, action]) => action === "laugh").map(([line]) => `donnie.act.${line}.1`));
+  const isLaughClip = (name: string): boolean => name.startsWith(LAUGH_CLIPS) || LAUGH_ACTS.has(name);
+  let laughOverBody: LaughOverBody | null | undefined;
 
   const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawDonnieOptions = {}): ShownDonnie => {
     const s = world.men.Donnie;
@@ -244,16 +257,19 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     // 1. Action pose resets every bone and writes the STEP performance frame.
     // (the going-over from the pose he was in, for the first steps after a change: src/scenes/men/drawn.ts)
     // A push whose first touch comes later than its clip's (src/scenes/men/reach.ts, rule (a)): the clip's step for this step of the performance.
-    const drawn: Now = man.reach && !o.play ? man.reach.drawnOf(world as ThingsOf, s, now) : now;
+    const drawn: Now = man.reach && !o.play ? man.reach.drawnOf(world as ThingsOf, s, now, () => enteredOf(s, k, names)) : now;
     poseDrawn(drawn);
     root.updateMatrixWorld(true);
     // While he drinks the head is the clip's: the share of the look's turn taken off on this step.
-    const off = lookOffAt(sips, now);
+    const off = lookOffAt(sips, now, SIP_RELEASE.Donnie);
     order.push("action");
 
     // 2. Face / live look / breath calculation.
-    let face = o.face;
-    if (!face) {
+    // The faces' reading of tick `at` from the bones as they stand now, with `offNow` of the look's turn taken off.
+    // The bones are left as they were. Read for this drawing, and by the reach for the step before the action's
+    // first (below).
+    const faceOf = (at: number, offNow: number): Face => {
+      let face: Face;
       if (head && head.eyes.left && head.eyes.right) {
         _v.copy(head.eyes.left.getWorldPosition(_a)).add(head.eyes.right.getWorldPosition(_b)).multiplyScalar(0.5);
       } else {
@@ -270,13 +286,13 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       }
       const forward = _a.set(0, 0, 1).applyQuaternion(_want).toArray();
       const up = _b.set(0, 1, 0).applyQuaternion(_want).toArray();
-      const told = poseOf(s, tick, world.seed, DONNIE, c);
+      const told = faceBodyOf(s, tick, world.seed, DONNIE, c, man.stepped);
       let eyeHalfM: number | undefined;
       const read = (): Face =>
         faceAt({
           man: "Donnie",
           world,
-          tick,
+          tick: at,
           config: c,
           performance: options.lines?.get(s.lineId) ?? null,
           lastPerformance: options.lines?.get(s.lastLineId) ?? null,
@@ -290,7 +306,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
           stepped: man.stepped,
           head: head?.numbers,
         });
-      face = lookEased(read(), off);
+      face = lookEased(read(), offNow);
       if (head && head.eyes.left && head.eyes.right) {
         // Read a second time from where his eyes stand once the neck, the head and the shoulders have taken
         // their turns: a turn of the head carries the eyes some centimetres to the side, and aimed from where
@@ -315,9 +331,11 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
         body.head.quaternion.copy(_keepHead);
         chest.quaternion.copy(_keepChest);
         root.updateMatrixWorld(true);
-        face = lookEased(read(), off);
+        face = lookEased(read(), offNow);
       }
-    }
+      return face;
+    };
+    const face = o.face ?? faceOf(tick, off);
     order.push("faceAt");
 
     // 3. Apply face (when Phase 5 finished head is mounted) and body look (`neck` + `head`).
@@ -339,8 +357,8 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
 
     // The right hand to the stacks it puts in the pot (src/scenes/men/reach.ts): the arm is solved on the clip's
     // pose so the hand is at his piles when the stacks begin to move. Not on a bench's own play of a clip.
-    // Its way in is paced from where the hand was on the step before the action's first: that pose with this
-    // drawing's turn of the shoulders and its breath.
+    // Its way in is paced from where the hand was on the step before the action's first: that pose with the look's
+    // turn of the shoulders as it stood then, and this drawing's breath.
     const reached =
       man.reach && !o.play
         ? man.reach.apply(
@@ -350,18 +368,44 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
             () => enteredOf(s, k, names),
             (d) => {
               poseDrawn(d);
-              yawOnTop(chest, face.shoulders.yaw);
+              // The look's turn of the shoulders as it stood before the action's first step (the lead's B1586 (1)),
+              // read on the pose of that step: with this drawing's turn a look that eases while the hand goes in
+              // moved the way's start with it.
+              let yaw = face.shoulders.yaw;
+              if (!o.face) {
+                root.updateMatrixWorld(true);
+                yaw = faceOf(lookTickBefore(s), lookOffAt(sips, d, SIP_RELEASE.Donnie)).shoulders.yaw;
+              }
+              yawOnTop(chest, yaw);
               riseOnTop(chest, breathM);
             },
           )
         : null;
     if (reached) order.push("reach");
 
+    // The laugh laid over the action he is in (the lead's B1581 (2), (3); src/scenes/men/laughover.ts): the trunk
+    // takes the laugh's turns and both arms are solved back to where this drawing has the hands.
+    let laughOver = 0;
+    if (!o.play && o.laughOver !== false) {
+      // The clip: the one the laugh he was in played (the line's act where it began with its line: played.ts, BOOK.nameOf), else the puppet's laugh.
+      const whole = laidOverOf(s, tick, k, (v, was) => (was && was.line !== undefined && was.lineSince !== undefined ? BOOK.nameOf({ action: was.action, variant: was.variant, since: was.since, line: was.line, lineSince: was.lineSince }, k, names) : null) ?? playedFor("laugh", v, names).name);
+      // Through a sip the trunk is the clip's, as the head is (src/scenes/men/sip.ts): the glass is at his mouth where the clip has both.
+      const laid = whole && off < 1 ? { ...whole, size: whole.size * (1 - Math.max(0, off)) } : null;
+      if (laid) {
+        // The laugh pose the drawn pose still holds a share of (a going-over out of the laugh: src/scenes/men/drawn.ts).
+        const was = (drawn as { from?: { name: string; step: number }; mix?: number });
+        const carried = was.from && was.mix !== undefined && was.mix < 1 && isLaughClip(was.from.name) ? [{ name: was.from.name, step: was.from.step, share: 1 - Math.max(0, was.mix) }] : [];
+        laughOverBody ??= makeLaughOver({ root, bones }, pose, new Map([...clips].filter(([n]) => isLaughClip(n)).map(([n, cl]) => [n, cl.steps])), { name: HOME_PERFORMANCE, step: 0 });
+        laughOver = laughOverBody ? laughOverBody.over(laid, carried) : 0;
+      }
+    }
+    noteLaid(root, laughOver);
+
     // 5. Seat-side table props (card fan in left hand / table, whiskey glass on table / right hand).
     const propState = props.apply(drawn, clips);
     order.push("props");
     root.updateMatrixWorld(true);
-    return { now, drawn, face, props: propState, order, breathM, sipOff: off };
+    return { ...(laughOver > 0 ? { laughOver } : {}), now, drawn, face, props: propState, order, breathM, sipOff: off, reached  };
   };
 
   const dispose = (): void => {

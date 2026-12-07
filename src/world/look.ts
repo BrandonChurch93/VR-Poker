@@ -104,9 +104,14 @@ export interface EyesPointConfig {
   roughness: number;
   /** Specular intensity multiplier scaled by `now.lamp` and `lightGroups.lamp.colour` (0 when lamp is off). */
   strength: number;
-  /** Optional `[viewerRight, up]` eyeball-space bias for Sal (B539 allows up to 0.15 iris widths toward F1's side). */
+  /** Default `[viewerRight, up]` eyeball-space bias (B539 / B1615 (3)). */
   salBias: readonly [number, number];
+  /** Per-man `[viewerRight, up]` eyeball-space bias (B1644 (4)). */
+  biasByMan?: Partial<Record<SeatName, readonly [number, number]>>;
 }
+
+const parseBiasPair = (v: unknown): readonly [number, number] | undefined =>
+  Array.isArray(v) && typeof v[0] === "number" && typeof v[1] === "number" ? [v[0], v[1]] : undefined;
 
 export const eyesPointConfig = (
   lamp: { eyesPoint?: Partial<EyesPointConfig> } = look.lightGroups.lamp as unknown as { eyesPoint?: Partial<EyesPointConfig> },
@@ -117,9 +122,16 @@ export const eyesPointConfig = (
   const strength = ep.strength ?? 0;
   const roughness = Math.min(1, Math.max(0.01, ep.roughness ?? 0.085));
   if (!(cornea > 0 && cornea < 1 && strength > 0)) return null;
-  const bx = Array.isArray(ep.salBias) && typeof ep.salBias[0] === "number" ? ep.salBias[0] : 0;
-  const by = Array.isArray(ep.salBias) && typeof ep.salBias[1] === "number" ? ep.salBias[1] : 0;
-  return { cornea, roughness, strength, salBias: [bx, by] };
+  const salBias = parseBiasPair(ep.salBias) ?? [0, 0];
+  const rawByMan = ep.biasByMan;
+  const biasByMan: Partial<Record<SeatName, readonly [number, number]>> | undefined = rawByMan
+    ? {
+        ...(parseBiasPair(rawByMan.sal) ? { sal: parseBiasPair(rawByMan.sal)! } : {}),
+        ...(parseBiasPair(rawByMan.vince) ? { vince: parseBiasPair(rawByMan.vince)! } : {}),
+        ...(parseBiasPair(rawByMan.donnie) ? { donnie: parseBiasPair(rawByMan.donnie)! } : {}),
+      }
+    : undefined;
+  return { cornea, roughness, strength, salBias, ...(biasByMan ? { biasByMan } : {}) };
 };
 
 /**

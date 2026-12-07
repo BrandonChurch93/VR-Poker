@@ -1,0 +1,689 @@
+{
+ "what": "B1395 (2): Donnie's body with the neck piece out (agent/rough-bodies c568e9de), read on a local scratch merge with the heads' merge 17",
+ "codeCommit": "c568e9de3eaf063c748db54ad34e4df486f0e363",
+ "readOn": {
+  "scratch": "6c5c874eff2ca156d759543e7d11f7fd3b92ca0d (local, never pushed) = heads merge 17 94c822649be89094d994a1ae54de69f40b89ea72 + agent/rough-bodies c568e9de",
+  "uncommittedChanges": 0
+ },
+ "tools": {
+  "neck_probe.mjs and neck_count.py": "agent/head-donnie 646309196789fa50d1d165f2eb0d04fcf41bf779, pipeline/heads/donnie/tripo/ (copies under /tmp, not in this tree)",
+  "lists": "trial_body_film.all.json, trial_body_rough.all.json at 3f9e52c8"
+ },
+ "how": [
+  "dumps (454 poses a tier: rest, laugh, you, sal and 450 laugh frames) made by neck_probe.mjs on the scratch with --body = e5fd4663's body file (the neck in), because neck_count.py counts what stands behind the TAKEN triangles; c568e9de's files are e5fd4663's less exactly those rows (film donnie_skin 1488-1607, rough donnie_body 960-1031), every other triangle the same in every attribute (MEASURED file against file)",
+  "stills 1280x720 from the seat's camera place [0,1.25,0.898] aim [0.827,1.205,0] fov 17, the page's own picture: 'before' with e5fd4663's body answering the page, 'after' the scratch's own files (c568e9de's)",
+  "dark px: in each pose's map box, outside the px where the neck piece was first met, px with luma (0.2126 R + 0.7152 G + 0.0722 B, 8 bit) under 32, 64, 128, before and after",
+  "near-black where the neck was: px where the neck piece was first met before, whose max channel is under 24 after, split by what neck_count.py says is met first there (head or the body's outside)"
+ ],
+ "tiers": {
+  "rough": {
+   "bodyBefore": {
+    "sha256": "09a64309ae9f005389a84912c84d325ccadcf1b66e61997aae3078eae495b772"
+   },
+   "bodyAfter": {
+    "sha256": "dc02a4185ed50d968c1161c7c66679ca38ead8ec81477b60b8f6033de4e8f40a"
+   },
+   "head": {
+    "file": "/home/user/workspace/VR-Poker/public/assets/men/donnie-head.rough.glb",
+    "sha256": "923e98bcea729421b031016936abcc481e681107950bcc99bb2c0a6a2898d973",
+    "bytes": 3315000,
+    "timesAsked": 1
+   },
+   "neckCount": {
+    "laughFrames": {
+     "poses": 450,
+     "barePx": 40,
+     "barePxThroughTheHead": 40,
+     "barePxElsewhere": 0,
+     "posesWithBarePxElsewhere": 0,
+     "posesWithBarePx": 18,
+     "mostBarePxInAPose": 4,
+     "posesWithTheLowerLoopSeen": 0,
+     "mostLoopEdgesSeenInAPose": 0,
+     "neckPx": 2941014,
+     "head": 2117209,
+     "bodyFront": 823765,
+     "bodyInside": 0,
+     "posesWithNeckPointsOutsideThePicture": 0
+    },
+    "stillsPoses": {
+     "poses": 4,
+     "barePx": 0,
+     "barePxThroughTheHead": 0,
+     "barePxElsewhere": 0,
+     "posesWithBarePxElsewhere": 0,
+     "posesWithBarePx": 0,
+     "mostBarePxInAPose": 0,
+     "posesWithTheLowerLoopSeen": 0,
+     "mostLoopEdgesSeenInAPose": 0,
+     "neckPx": 24762,
+     "head": 16101,
+     "bodyFront": 8661,
+     "bodyInside": 0,
+     "posesWithNeckPointsOutsideThePicture": 0
+    },
+    "lowerLoop": {
+     "points": 44,
+     "edges": 44,
+     "restYMmInTheDrawsFrame": [
+      -220.038,
+      -219.99
+     ]
+    }
+   },
+   "posesWithBarePx": [
+    {
+     "pose": "L1.04.nod-down",
+     "bare": 2,
+     "bareThroughTheHead": 2,
+     "bareElsewhere": 0,
+     "bareThroughHeadDrawRows": [
+      8617
+     ]
+    },
+    {
+     "pose": "L1.05.nod-down",
+     "bare": 4,
+     "bareThroughTheHead": 4,
+     "bareElsewhere": 0,
+     "bareThroughHeadDrawRows": [
+      8617
+     ]
+    },
+    {
+     "pose": "L1.06.nod-down",
+     "bare": 1,
+     "bareThroughTheHead": 1,
+     "bareElsewhere": 0,
+     "bareThroughHeadDrawRows": [
+      8617
+     ]
+    },
+    {
+     "pose": "L1.14.nod-down",
+     "bare": 1,
+     "bareThroughTheHead": 1,
+     "bareElsewhere": 0,
+     "bareThroughHeadDrawRows": [
+      8617
+     ]
+    },
+    {
+     "pose": "L1.15.nod-down",
+     "bare": 4,
+     "bareThroughTheHead": 4,
+     "bareElsewhere": 0,
+     "bareThroughHeadDrawRows": [
+      8617
+     ]
+    },
+    {
+     "pose": "L1.16.nod-down",
+     "bare": 1,
+     "bareThroughTheHead": 1,
+     "bareElsewhere": 0,
+     "bareThroughHeadDrawRows": [
+      8617
+     ]
+    },
+    {
+     "pose": "L2.04.nod-down",
+     "bare": 4,
+     "bareThroughTheHead": 4,
+     "bareElsewhere": 0,
+     "bareThroughHeadDrawRows": [
+      8617
+     ]
+    },
+    {
+     "pose": "L2.05.nod-down",
+     "bare": 1,
+     "bareThroughTheHead": 1,
+     "bareElsewhere": 0,
+     "bareThroughHeadDrawRows": [
+      8617
+     ]
+    },
+    {
+     "pose": "L2.14.nod-down",
+     "bare": 1,
+     "bareThroughTheHead": 1,
+     "bareElsewhere": 0,
+     "bareThroughHeadDrawRows": [
+      8617
+     ]
+    },
+    {
+     "pose": "L2.15.nod-down",
+     "bare": 4,
+     "bareThroughTheHead": 4,
+     "bareElsewhere": 0,
+     "bareThroughHeadDrawRows": [
+      8617
+     ]
+    },
+    {
+     "pose": "L2.16.nod-down",
+     "bare": 2,
+     "bareThroughTheHead": 2,
+     "bareElsewhere": 0,
+     "bareThroughHeadDrawRows": [
+      8617
+     ]
+    },
+    {
+     "pose": "L2.17.nod-down",
+     "bare": 1,
+     "bareThroughTheHead": 1,
+     "bareElsewhere": 0,
+     "bareThroughHeadDrawRows": [
+      8617
+     ]
+    },
+    {
+     "pose": "L3.05.nod-down",
+     "bare": 2,
+     "bareThroughTheHead": 2,
+     "bareElsewhere": 0,
+     "bareThroughHeadDrawRows": [
+      8617
+     ]
+    },
+    {
+     "pose": "L3.06.nod-down",
+     "bare": 4,
+     "bareThroughTheHead": 4,
+     "bareElsewhere": 0,
+     "bareThroughHeadDrawRows": [
+      8617
+     ]
+    },
+    {
+     "pose": "L3.07.nod-down",
+     "bare": 1,
+     "bareThroughTheHead": 1,
+     "bareElsewhere": 0,
+     "bareThroughHeadDrawRows": [
+      8617
+     ]
+    },
+    {
+     "pose": "L3.17.nod-down",
+     "bare": 1,
+     "bareThroughTheHead": 1,
+     "bareElsewhere": 0,
+     "bareThroughHeadDrawRows": [
+      8617
+     ]
+    },
+    {
+     "pose": "L3.18.nod-down",
+     "bare": 4,
+     "bareThroughTheHead": 4,
+     "bareElsewhere": 0,
+     "bareThroughHeadDrawRows": [
+      8617
+     ]
+    },
+    {
+     "pose": "L3.19.nod-down",
+     "bare": 2,
+     "bareThroughTheHead": 2,
+     "bareElsewhere": 0,
+     "bareThroughHeadDrawRows": [
+      8617
+     ]
+    }
+   ],
+   "stills": {
+    "rest": {
+     "beforeStillSha256": "04a87fe132ce4779c98bef87c565f298a5c1c8bf123ba354e02aab71102feded",
+     "afterStillSha256": "46c60cbb8a80e1dfc45b181a39e8298be9e27024225f2328462ec4219a5b31e1",
+     "mapBoxPx": [
+      533,
+      314,
+      859,
+      653
+     ],
+     "pxWhereTheNeckWasFirstMet": 3730,
+     "pxInTheBoxOutsideIt": 106784,
+     "outsideIt": {
+      "pxThatDifferAtAll": 166,
+      "byOver8": 140,
+      "darkPxBeforeAfter": {
+       "lumaUnder32": [
+        9394,
+        9433
+       ],
+       "lumaUnder64": [
+        45639,
+        45641
+       ],
+       "lumaUnder128": [
+        85242,
+        85215
+       ]
+      }
+     },
+     "nearBlackWhereTheNeckWasAfter": {
+      "head": 15,
+      "bodysOutside": 0
+     },
+     "neckCountRow": {
+      "neckPx": 3730,
+      "head": 1480,
+      "bodyFront": 2250,
+      "bodyInside": 0,
+      "bare": 0,
+      "lowerLoopPlacesSeen": 0
+     },
+     "picture": {
+      "file": "donnie_neck_out_rough_at_rest_from_the_seat_crop_at_3x_left_e5fd4663_body_right_c568e9de_body_heads_merge_17.jpg",
+      "cropOfTheStillPx": [
+       520,
+       440,
+       860,
+       640
+      ],
+      "enlarged": 3,
+      "sha256": "875f577be3aa49f278ce80c6e83e5adb0ffd65cadab7e5627f9edfec0b783d7f",
+      "left": "e5fd4663's body (neck in)",
+      "right": "c568e9de's body (neck out)"
+     }
+    },
+    "laugh": {
+     "beforeStillSha256": "67ad03bdbec89c5a50f2774d6905d06fa6a336ecfbae2b05144546a17764b761",
+     "afterStillSha256": "8678d760abb4005ee14e23d3178bdf5c6165b6968fd1a038579e3bffdebe3d68",
+     "mapBoxPx": [
+      533,
+      314,
+      859,
+      653
+     ],
+     "pxWhereTheNeckWasFirstMet": 1718,
+     "pxInTheBoxOutsideIt": 108796,
+     "outsideIt": {
+      "pxThatDifferAtAll": 142,
+      "byOver8": 121,
+      "darkPxBeforeAfter": {
+       "lumaUnder32": [
+        10965,
+        10996
+       ],
+       "lumaUnder64": [
+        47969,
+        47980
+       ],
+       "lumaUnder128": [
+        85796,
+        85782
+       ]
+      }
+     },
+     "nearBlackWhereTheNeckWasAfter": {
+      "head": 1,
+      "bodysOutside": 0
+     },
+     "neckCountRow": {
+      "neckPx": 1718,
+      "head": 520,
+      "bodyFront": 1198,
+      "bodyInside": 0,
+      "bare": 0,
+      "lowerLoopPlacesSeen": 0
+     }
+    },
+    "you": {
+     "beforeStillSha256": "44266df3908b6e075f424358f71a6265a7edbb7c1b775c2fc99f13d0f7975fbf",
+     "afterStillSha256": "52c52d79ce6748c000dd748e819482962da5fe2a3f4ef3de1de005c22d8e0ab1",
+     "mapBoxPx": [
+      533,
+      331,
+      832,
+      646
+     ],
+     "pxWhereTheNeckWasFirstMet": 9304,
+     "pxInTheBoxOutsideIt": 84881,
+     "outsideIt": {
+      "pxThatDifferAtAll": 178,
+      "byOver8": 92,
+      "darkPxBeforeAfter": {
+       "lumaUnder32": [
+        12121,
+        12142
+       ],
+       "lumaUnder64": [
+        33182,
+        33198
+       ],
+       "lumaUnder128": [
+        60794,
+        60810
+       ]
+      }
+     },
+     "nearBlackWhereTheNeckWasAfter": {
+      "head": 0,
+      "bodysOutside": 319
+     },
+     "neckCountRow": {
+      "neckPx": 9304,
+      "head": 6123,
+      "bodyFront": 3181,
+      "bodyInside": 0,
+      "bare": 0,
+      "lowerLoopPlacesSeen": 0
+     },
+     "picture": {
+      "file": "donnie_neck_out_rough_look_at_the_player_from_the_seat_crop_at_3x_left_e5fd4663_body_right_c568e9de_body_heads_merge_17.jpg",
+      "cropOfTheStillPx": [
+       520,
+       440,
+       860,
+       640
+      ],
+      "enlarged": 3,
+      "sha256": "3c17b815b05e0b3c3dde763198744829b7a3dc156d54ee9c177df6e3ceb940ce",
+      "left": "e5fd4663's body (neck in)",
+      "right": "c568e9de's body (neck out)"
+     }
+    },
+    "sal": {
+     "beforeStillSha256": "e9df4ea671aeeb76c40adb7e0ff99782e529efbc75af720cb56792d7b9354f3d",
+     "afterStillSha256": "1f8bf3460b93d65e479e18f2f0c495ce0bc6041916f92125d77987d3683a4ea8",
+     "mapBoxPx": [
+      533,
+      329,
+      838,
+      648
+     ],
+     "pxWhereTheNeckWasFirstMet": 10010,
+     "pxInTheBoxOutsideIt": 87285,
+     "outsideIt": {
+      "pxThatDifferAtAll": 200,
+      "byOver8": 120,
+      "darkPxBeforeAfter": {
+       "lumaUnder32": [
+        6658,
+        6663
+       ],
+       "lumaUnder64": [
+        22332,
+        22324
+       ],
+       "lumaUnder128": [
+        70064,
+        70064
+       ]
+      }
+     },
+     "nearBlackWhereTheNeckWasAfter": {
+      "head": 0,
+      "bodysOutside": 34
+     },
+     "neckCountRow": {
+      "neckPx": 10010,
+      "head": 7978,
+      "bodyFront": 2032,
+      "bodyInside": 0,
+      "bare": 0,
+      "lowerLoopPlacesSeen": 0
+     }
+    }
+   }
+  },
+  "film": {
+   "bodyBefore": {
+    "sha256": "3c6ac257772df6b200045e82e4426511580515a51e01a7943733b6bb232cdc41"
+   },
+   "bodyAfter": {
+    "sha256": "0ba2b2ef68d002a48fc5ef11ce3a643e3061ff97a51b0de3dc1c1dbc50adf556"
+   },
+   "head": {
+    "file": "/home/user/workspace/VR-Poker/public/assets/men/donnie-head.film.glb",
+    "sha256": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
+    "bytes": 9912836,
+    "timesAsked": 1
+   },
+   "neckCount": {
+    "laughFrames": {
+     "poses": 450,
+     "barePx": 0,
+     "barePxThroughTheHead": 0,
+     "barePxElsewhere": 0,
+     "posesWithBarePxElsewhere": 0,
+     "posesWithBarePx": 0,
+     "mostBarePxInAPose": 0,
+     "posesWithTheLowerLoopSeen": 0,
+     "mostLoopEdgesSeenInAPose": 0,
+     "neckPx": 3307304,
+     "head": 2301653,
+     "bodyFront": 1005651,
+     "bodyInside": 0,
+     "posesWithNeckPointsOutsideThePicture": 0
+    },
+    "stillsPoses": {
+     "poses": 4,
+     "barePx": 0,
+     "barePxThroughTheHead": 0,
+     "barePxElsewhere": 0,
+     "posesWithBarePxElsewhere": 0,
+     "posesWithBarePx": 0,
+     "mostBarePxInAPose": 0,
+     "posesWithTheLowerLoopSeen": 0,
+     "mostLoopEdgesSeenInAPose": 0,
+     "neckPx": 27852,
+     "head": 17687,
+     "bodyFront": 10165,
+     "bodyInside": 0,
+     "posesWithNeckPointsOutsideThePicture": 0
+    },
+    "lowerLoop": {
+     "points": 74,
+     "edges": 73,
+     "restYMmInTheDrawsFrame": [
+      -220.0,
+      -219.994
+     ]
+    }
+   },
+   "posesWithBarePx": [],
+   "stills": {
+    "rest": {
+     "beforeStillSha256": "1d5f6d8f6cea6598fdd185f82078ca79b5a69d1c30e0ac28185d4408c4547cda",
+     "afterStillSha256": "7e58ab69cae496222eee282c602504f9de09017a22de02f7e75ed624833a9add",
+     "mapBoxPx": [
+      530,
+      314,
+      859,
+      653
+     ],
+     "pxWhereTheNeckWasFirstMet": 4022,
+     "pxInTheBoxOutsideIt": 107509,
+     "outsideIt": {
+      "pxThatDifferAtAll": 181,
+      "byOver8": 131,
+      "darkPxBeforeAfter": {
+       "lumaUnder32": [
+        8076,
+        8091
+       ],
+       "lumaUnder64": [
+        65983,
+        65967
+       ],
+       "lumaUnder128": [
+        90609,
+        90575
+       ]
+      }
+     },
+     "nearBlackWhereTheNeckWasAfter": {
+      "head": 689,
+      "bodysOutside": 0
+     },
+     "neckCountRow": {
+      "neckPx": 4022,
+      "head": 1450,
+      "bodyFront": 2572,
+      "bodyInside": 0,
+      "bare": 0,
+      "lowerLoopPlacesSeen": 0
+     },
+     "picture": {
+      "file": "donnie_neck_out_film_at_rest_from_the_seat_crop_at_3x_left_e5fd4663_body_right_c568e9de_body_heads_merge_17.jpg",
+      "cropOfTheStillPx": [
+       520,
+       440,
+       860,
+       640
+      ],
+      "enlarged": 3,
+      "sha256": "9ca07c89f24d517e112f187ef3d626ab87bfde97be9b8e53328f392c058f24e2",
+      "left": "e5fd4663's body (neck in)",
+      "right": "c568e9de's body (neck out)"
+     }
+    },
+    "laugh": {
+     "beforeStillSha256": "e22c55ebafe2a4642cd432f7deb2fbcc75ba672aacf770cdee374d8f34d8ad63",
+     "afterStillSha256": "80d8cf7e8ff0de4d6610a7cc37126da3a9a66e5606a3bab19945a07ed26e3008",
+     "mapBoxPx": [
+      530,
+      314,
+      859,
+      653
+     ],
+     "pxWhereTheNeckWasFirstMet": 2052,
+     "pxInTheBoxOutsideIt": 109479,
+     "outsideIt": {
+      "pxThatDifferAtAll": 143,
+      "byOver8": 111,
+      "darkPxBeforeAfter": {
+       "lumaUnder32": [
+        9863,
+        9880
+       ],
+       "lumaUnder64": [
+        67131,
+        67108
+       ],
+       "lumaUnder128": [
+        90706,
+        90677
+       ]
+      }
+     },
+     "nearBlackWhereTheNeckWasAfter": {
+      "head": 279,
+      "bodysOutside": 0
+     },
+     "neckCountRow": {
+      "neckPx": 2052,
+      "head": 413,
+      "bodyFront": 1639,
+      "bodyInside": 0,
+      "bare": 0,
+      "lowerLoopPlacesSeen": 0
+     }
+    },
+    "you": {
+     "beforeStillSha256": "8cbf5af4f805c9a57aae632b77797d249cd77ccf864b3a515b0c41f8d1472299",
+     "afterStillSha256": "7717bcc091889ebf2da47a06c51a554bbfd638ace87f8a7005cc67969845d661",
+     "mapBoxPx": [
+      530,
+      331,
+      833,
+      646
+     ],
+     "pxWhereTheNeckWasFirstMet": 10887,
+     "pxInTheBoxOutsideIt": 84558,
+     "outsideIt": {
+      "pxThatDifferAtAll": 267,
+      "byOver8": 140,
+      "darkPxBeforeAfter": {
+       "lumaUnder32": [
+        12222,
+        12247
+       ],
+       "lumaUnder64": [
+        42644,
+        42651
+       ],
+       "lumaUnder128": [
+        64513,
+        64507
+       ]
+      }
+     },
+     "nearBlackWhereTheNeckWasAfter": {
+      "head": 92,
+      "bodysOutside": 306
+     },
+     "neckCountRow": {
+      "neckPx": 10887,
+      "head": 7252,
+      "bodyFront": 3635,
+      "bodyInside": 0,
+      "bare": 0,
+      "lowerLoopPlacesSeen": 0
+     },
+     "picture": {
+      "file": "donnie_neck_out_film_look_at_the_player_from_the_seat_crop_at_3x_left_e5fd4663_body_right_c568e9de_body_heads_merge_17.jpg",
+      "cropOfTheStillPx": [
+       520,
+       440,
+       860,
+       640
+      ],
+      "enlarged": 3,
+      "sha256": "2fc0cd8a06b62d77fcbff1cbcde9779cd486f893e03314de5e4969441a7bef7c",
+      "left": "e5fd4663's body (neck in)",
+      "right": "c568e9de's body (neck out)"
+     }
+    },
+    "sal": {
+     "beforeStillSha256": "d5f7f62ae065efd6aa028d106850b1284f902a8c3a1633b5dad840a05e1ff339",
+     "afterStillSha256": "8360fb2e59aa0581eb2aba6f3957993b5ac473daf852dd2c99fe51323a8897c1",
+     "mapBoxPx": [
+      530,
+      329,
+      839,
+      649
+     ],
+     "pxWhereTheNeckWasFirstMet": 10891,
+     "pxInTheBoxOutsideIt": 87989,
+     "outsideIt": {
+      "pxThatDifferAtAll": 248,
+      "byOver8": 130,
+      "darkPxBeforeAfter": {
+       "lumaUnder32": [
+        2955,
+        2957
+       ],
+       "lumaUnder64": [
+        41094,
+        41116
+       ],
+       "lumaUnder128": [
+        72451,
+        72435
+       ]
+      }
+     },
+     "nearBlackWhereTheNeckWasAfter": {
+      "head": 0,
+      "bodysOutside": 10
+     },
+     "neckCountRow": {
+      "neckPx": 10891,
+      "head": 8572,
+      "bodyFront": 2319,
+      "bodyInside": 0,
+      "bare": 0,
+      "lowerLoopPlacesSeen": 0
+     }
+    }
+   }
+  }
+ }
+}

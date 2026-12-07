@@ -5,6 +5,7 @@ import { config } from "../src/core/config";
 import { faceAt } from "../src/faces/face";
 import type { ManName } from "../src/game/events";
 import { SEAT, worldWith } from "./faces.helpers";
+import { deformMesh, loadHeadPictureReader, measureBrowRidgeMeans, SPLIT_GIVE_OR_TAKE } from "./faces.sheet-reader";
 
 // B718 (d): Per-man smile and scowl weights in src/faces/live.ts, measured directly
 // on the built film heads (public/assets/men/*-head.film.glb) for mouth width,
@@ -300,63 +301,100 @@ function sampleScowl(man: ManName) {
   return f.shapes;
 }
 
-describe("B718 (d) / B1217 (2): per-man smile and scowl weights on the built film heads", () => {
+// B1371 (2): Sal smile brow rise read on brow-ridge skin points (mean of inner, mid, outer thirds) in IOD.
+// F1 top-right panel vs rest (pupil-locked IOD 187.44 px rest / 185.43 px smile):
+//   bottom-edge: Sal R +0.0258 IOD (0.0014 in / 0.0503 mid / 0.0264 out), Sal L +0.0651 IOD (0.0445 in / 0.0840 mid / 0.0667 out);
+//   centroid:    Sal R +0.0447 IOD, Sal L +0.0692 IOD.
+// Two-sided bar (B1371 (2)): each brow (R and L) rises in [0.021, 0.069] IOD.
+// B1429 (5): measureBrowRidgeMeans imported from faces.sheet-reader.ts (ONE rule for all three heads).
+
+const measurePictureBothTiers = (man: ManName, expr: "smile" | "scowl", shapes: Record<string, number>, oldM: ReturnType<typeof measurePose>) =>
+  (["film", "rough"] as const).map((tier) => {
+    const reader = loadHeadPictureReader(resolve(`public/assets/men/${man.toLowerCase()}-head.${tier}.glb`));
+    const pos = deformMesh(reader.head, shapes);
+    const eyes = reader.measureBothEyes(pos);
+    const mouth = reader.measureMouth(pos);
+    const brows = man === "Sal" && expr === "smile" ? measureBrowRidgeMeans(reader, pos) : null;
+    console.log(
+      `MEASURED B1252 ${man} ${tier} ${expr} | ` +
+        `L: pic rat=${eyes.L.ratio.toFixed(3)} (${(eyes.L.ratio * 100).toFixed(1)}%) low=${eyes.L.lowerRiseFrac.toFixed(3)}±${SPLIT_GIVE_OR_TAKE} up=${eyes.L.upperDropFrac.toFixed(3)}±${SPLIT_GIVE_OR_TAKE} maxH/pupil=${eyes.L.expr.shapeRatio.toFixed(2)}@${eyes.L.expr.maxOffsetD.toFixed(2)}D | ` +
+        `R: pic rat=${eyes.R.ratio.toFixed(3)} (${(eyes.R.ratio * 100).toFixed(1)}%) low=${eyes.R.lowerRiseFrac.toFixed(3)}±${SPLIT_GIVE_OR_TAKE} up=${eyes.R.upperDropFrac.toFixed(3)}±${SPLIT_GIVE_OR_TAKE} maxH/pupil=${eyes.R.expr.shapeRatio.toFixed(2)}@${eyes.R.expr.maxOffsetD.toFixed(2)}D | ` +
+        `oldVertex(film): lidOpen=${oldM.lidOpenPct.toFixed(1)}% L rat=${oldM.eyeL.ratio.toFixed(3)} low=${oldM.eyeL.lowerRiseFrac.toFixed(3)} up=${oldM.eyeL.upperDropFrac.toFixed(3)}, R rat=${oldM.eyeR.ratio.toFixed(3)} low=${oldM.eyeR.lowerRiseFrac.toFixed(3)} up=${oldM.eyeR.upperDropFrac.toFixed(3)} | ` +
+        `mouth: dOpen=${mouth.dMouthOpenIod.toFixed(4)} IOD (${mouth.dMouthOpenMm.toFixed(2)}mm) gap=${mouth.mouthGapIod.toFixed(4)} IOD (${mouth.mouthGapMm.toFixed(2)}mm)` +
+        (brows ? ` | brows(IOD): R=${brows.R.mean.toFixed(4)} L=${brows.L.mean.toFixed(4)}` : ""),
+    );
+    return { tier, eyes, mouth, brows };
+  });
+
+describe("B718 (d) / B1217 (2) / B1252: per-man smile and scowl weights on the built film & rough heads (both eyes)", () => {
   for (const man of ["Sal", "Vince", "Donnie"] as const) {
     const bars = BARS_BY_MAN[man];
-    // B1232 (2): Sal smile is an open B1230 (1) sheet bar on Merge 4 (dMouthOpenIod 0.0000 < 0.176,
-    // mouthGapIod 0.0000 < 0.19, dBrowRYIod 0.0062 < 0.055; owed by Sal head builder / faces weights).
-    const smileIt = man === "Sal" ? it.fails : it;
-    smileIt(`${man} smile widens mouth, lifts corners & cheeks, narrows lids, and keeps jaw closed`, () => {
+    it(`${man} smile widens mouth, lifts corners & cheeks, narrows lids, and keeps jaw closed`, () => {
       const shapes = sampleSmile(man);
       const m = measurePose(man, shapes);
+      const picByTier = measurePictureBothTiers(man, "smile", shapes, m);
       if (man === "Sal") {
-        // B1230 (1): Sal's F1 smile is open-mouthed with teeth showing, lower-lid squeeze, raised brows,
-        // and widening bar fallen to 0.034 IOD.
+        // B1230 (1) / B1371 (2)-(3): Sal's F1 smile is open-mouthed with teeth showing, lower-lid squeeze,
+        // raised brows ([0.021, 0.069] IOD on both brows), and widening bar fallen to 0.034 IOD.
         expect(m.dMouthWIod, `Sal smile dMouthW ${m.dMouthWIod.toFixed(4)} IOD (${m.dMouthWMm.toFixed(2)}mm) < 0.034`).toBeGreaterThanOrEqual(0.034);
         expect(m.dCornerRYIod, `Sal smile right corner rise ${m.dCornerRYIod.toFixed(4)} IOD (${m.dCornerRYMm.toFixed(2)}mm) < 0.101`).toBeGreaterThanOrEqual(0.101);
-        expect(m.eyeL.ratio, `Sal smile eye L ratio ${m.eyeL.ratio.toFixed(3)} outside [0.536, 0.736]`).toBeGreaterThanOrEqual(0.536);
-        expect(m.eyeL.ratio, `Sal smile eye L ratio ${m.eyeL.ratio.toFixed(3)} outside [0.536, 0.736]`).toBeLessThanOrEqual(0.736);
-        expect(m.eyeR.ratio, `Sal smile eye R ratio ${m.eyeR.ratio.toFixed(3)} outside [0.536, 0.736]`).toBeGreaterThanOrEqual(0.536);
-        expect(m.eyeR.ratio, `Sal smile eye R ratio ${m.eyeR.ratio.toFixed(3)} outside [0.536, 0.736]`).toBeLessThanOrEqual(0.736);
-        expect(m.eyeL.lowerRiseFrac, `Sal smile eye L lower-lid rise ${m.eyeL.lowerRiseFrac.toFixed(3)} < 0.21`).toBeGreaterThanOrEqual(0.21);
-        expect(m.eyeR.lowerRiseFrac, `Sal smile eye R lower-lid rise ${m.eyeR.lowerRiseFrac.toFixed(3)} < 0.21`).toBeGreaterThanOrEqual(0.21);
-        expect(m.eyeL.upperDropFrac, `Sal smile eye L upper-lid drop ${m.eyeL.upperDropFrac.toFixed(3)} > 0.15`).toBeLessThanOrEqual(0.15);
-        expect(m.eyeR.upperDropFrac, `Sal smile eye R upper-lid drop ${m.eyeR.upperDropFrac.toFixed(3)} > 0.15`).toBeLessThanOrEqual(0.15);
-        expect(m.dMouthOpenIod, `Sal smile mouth opening delta ${m.dMouthOpenIod.toFixed(4)} IOD (${m.dMouthOpenMm.toFixed(2)}mm) < 0.176`).toBeGreaterThanOrEqual(0.176);
-        expect(m.mouthGapIod, `Sal smile lip gap ${m.mouthGapIod.toFixed(4)} IOD (${m.mouthGapMm.toFixed(2)}mm) < 0.19`).toBeGreaterThanOrEqual(0.19);
-        expect(m.dBrowRYIod, `Sal smile right brow rise ${m.dBrowRYIod.toFixed(4)} IOD (${m.dBrowRYMm.toFixed(2)}mm) < 0.055`).toBeGreaterThanOrEqual(0.055);
+        for (const { tier, eyes, mouth, brows } of picByTier) {
+          for (const [side, e] of [["L", eyes.L], ["R", eyes.R]] as const) {
+            expect(e.ratio, `Sal ${tier} smile eye ${side} ratio ${e.ratio.toFixed(3)} outside [0.536, 0.736]`).toBeGreaterThanOrEqual(0.536);
+            expect(e.ratio, `Sal ${tier} smile eye ${side} ratio ${e.ratio.toFixed(3)} outside [0.536, 0.736]`).toBeLessThanOrEqual(0.736);
+            expect(e.lowerRiseFrac, `Sal ${tier} smile eye ${side} lower-lid rise ${e.lowerRiseFrac.toFixed(3)}±0.09 < 0.21`).toBeGreaterThanOrEqual(0.21);
+            expect(e.upperDropFrac, `Sal ${tier} smile eye ${side} upper-lid drop ${e.upperDropFrac.toFixed(3)}±0.09 > 0.15`).toBeLessThanOrEqual(0.15);
+          }
+          expect(mouth.dMouthOpenIod, `Sal ${tier} smile mouth opening delta ${mouth.dMouthOpenIod.toFixed(4)} IOD (${mouth.dMouthOpenMm.toFixed(2)}mm) < 0.176`).toBeGreaterThanOrEqual(0.176);
+          expect(mouth.mouthGapIod, `Sal ${tier} smile lip gap ${mouth.mouthGapIod.toFixed(4)} IOD (${mouth.mouthGapMm.toFixed(2)}mm) < 0.19`).toBeGreaterThanOrEqual(0.19);
+          for (const side of ["R", "L"] as const) {
+            const rise = brows![side].mean;
+            expect(rise, `Sal ${tier} smile ${side} brow rise ${rise.toFixed(4)} IOD < 0.021`).toBeGreaterThanOrEqual(0.021);
+            expect(rise, `Sal ${tier} smile ${side} brow rise ${rise.toFixed(4)} IOD > 0.069`).toBeLessThanOrEqual(0.069);
+          }
+        }
       } else {
         expect(shapes.jawOpen ?? 0).toBeLessThanOrEqual(0.02);
         expect(m.dMouthWIod, `${man} dMouthW ${m.dMouthWIod.toFixed(4)} IOD (${m.dMouthWMm.toFixed(2)}mm) < ${bars.minMouthWIod}`).toBeGreaterThanOrEqual(bars.minMouthWIod);
         expect(m.dCornerYIod, `${man} dCornerY ${m.dCornerYIod.toFixed(4)} IOD (${m.dCornerYMm.toFixed(2)}mm) < ${bars.minCornerYIod}`).toBeGreaterThanOrEqual(bars.minCornerYIod);
         expect(m.dCheekYIod, `${man} dCheekY ${m.dCheekYIod.toFixed(4)} IOD (${m.dCheekYMm.toFixed(2)}mm) < ${bars.minCheekYIod}`).toBeGreaterThanOrEqual(bars.minCheekYIod);
-        expect(m.lidOpenPct).toBeLessThanOrEqual(83);
-        expect(m.lidOpenPct).toBeGreaterThanOrEqual(65);
+        for (const { tier, eyes } of picByTier) {
+          for (const [side, e] of [["L", eyes.L], ["R", eyes.R]] as const) {
+            const pct = e.ratio * 100;
+            expect(pct, `${man} ${tier} smile eye ${side} lidOpenPct ${pct.toFixed(1)}% > 83%`).toBeLessThanOrEqual(83);
+            expect(pct, `${man} ${tier} smile eye ${side} lidOpenPct ${pct.toFixed(1)}% < 65%`).toBeGreaterThanOrEqual(65);
+            if (man === "Donnie") {
+              expect(e.upperDropFrac, `Donnie ${tier} smile eye ${side} upperDrop ${e.upperDropFrac.toFixed(3)}±0.09 > ${bars.maxSmileUpperDropGap0}`).toBeLessThanOrEqual(bars.maxSmileUpperDropGap0!);
+            }
+          }
+        }
         if (man === "Donnie") {
-          // B771 / F3 / B1217 (2): Donnie's upper lid stays at rest (<= 0.037 gap0) and brows do not lift above rest
-          expect(m.upperDropGap0, `Donnie upperDrop ${m.upperDropGap0.toFixed(3)} gap0 (${m.upperDropMm.toFixed(2)}mm) > ${bars.maxSmileUpperDropGap0}`).toBeLessThanOrEqual(bars.maxSmileUpperDropGap0!);
           expect(m.dBrowYIod, `Donnie dBrowY ${m.dBrowYIod.toFixed(4)} IOD (${m.dBrowYMm.toFixed(2)}mm) > ${bars.maxSmileBrowYIod}`).toBeLessThanOrEqual(bars.maxSmileBrowYIod!);
         }
       }
     });
 
-    // B1232 (2): Vince scowl is an open B1231 (2) sheet bar on Merge 4 (dBrowYIod -0.1064 > -0.114,
-    // lidOpenPct 85.2% < 93%; owed by Vince head builder / faces weights).
-    const scowlIt = man === "Vince" ? it.fails : it;
-    scowlIt(`${man} scowl pulls mouth corners DOWN (not up), furrows brows, and narrows lids`, () => {
+    // B1429 (5): Vince scowl closed on both tiers (eyeSquint 0.05 -> 96.3% >= 93%, browDown 0.98 -> <= -0.114).
+    it(`${man} scowl pulls mouth corners DOWN (not up), furrows brows, and narrows lids`, () => {
       const shapes = sampleScowl(man);
       const m = measurePose(man, shapes);
+      const picByTier = measurePictureBothTiers(man, "scowl", shapes, m);
       expect(m.dCornerYIod, `${man} scowl dCornerY ${m.dCornerYIod.toFixed(4)} IOD (${m.dCornerYMm.toFixed(2)}mm) > ${bars.maxScowlCornerYIod}`).toBeLessThanOrEqual(bars.maxScowlCornerYIod);
       expect(m.dBrowYIod, `${man} scowl dBrowY ${m.dBrowYIod.toFixed(4)} IOD (${m.dBrowYMm.toFixed(2)}mm) > ${bars.maxScowlBrowYIod}`).toBeLessThanOrEqual(bars.maxScowlBrowYIod);
       if (man === "Sal") {
         expect(m.dBrowRYIod, `Sal scowl right brow drop ${(-m.dBrowRYIod).toFixed(4)} IOD (${(-m.dBrowRYMm).toFixed(2)}mm) < 0.050`).toBeLessThanOrEqual(-0.050);
       }
-      if (man === "Vince") {
-        // B1231 (2): Vince F2 scowl lids stay OPEN (>= 0.93 of rest; sheet 0.998), in place of 75-92%.
-        expect(m.lidOpenPct, `Vince scowl lidOpenPct ${m.lidOpenPct.toFixed(1)}% < 93%`).toBeGreaterThanOrEqual(93);
-      } else {
-        expect(m.lidOpenPct).toBeLessThanOrEqual(92);
-        expect(m.lidOpenPct).toBeGreaterThanOrEqual(75);
+      for (const { tier, eyes } of picByTier) {
+        for (const [side, e] of [["L", eyes.L], ["R", eyes.R]] as const) {
+          const pct = e.ratio * 100;
+          if (man === "Vince") {
+            // B1231 (2): Vince F2 scowl lids stay OPEN (>= 0.93 of rest; sheet 0.998), in place of 75-92%.
+            expect(pct, `Vince ${tier} scowl eye ${side} lidOpenPct ${pct.toFixed(1)}% < 93%`).toBeGreaterThanOrEqual(93);
+          } else {
+            expect(pct, `${man} ${tier} scowl eye ${side} lidOpenPct ${pct.toFixed(1)}% > 92%`).toBeLessThanOrEqual(92);
+            expect(pct, `${man} ${tier} scowl eye ${side} lidOpenPct ${pct.toFixed(1)}% < 75%`).toBeGreaterThanOrEqual(75);
+          }
+        }
       }
     });
   }

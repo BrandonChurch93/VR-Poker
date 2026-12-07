@@ -24,10 +24,14 @@ export const FILES = Object.freeze([
   { name: "Sal D2.10", file: "audio/voice/cuts/D2.10.wav", is: "a row in the game" },
 ]);
 
-export const readAll = () => FILES.map((f) => {
+export const readOne = (f) => {
   const d = decode(path.join(root, f.file));
   return { ...f, seconds: Math.round(d.seconds * 100) / 100, syllables: laughSyllables(d.mono, d.rate), shape: laughShape(d.mono, d.rate) };
-});
+};
+// The eight in the list's order. readSome(from, to) reads a part of the list by the same reading, so that a test
+// reads the eight in two halves, each under its time (the lead's mail B1311 (4), Dec 5, 2026: the test's limit stands).
+export const readSome = (from = 0, to = FILES.length) => FILES.slice(from, to).map(readOne);
+export const readAll = () => readSome();
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const rows = readAll();

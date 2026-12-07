@@ -1,0 +1,93 @@
+{
+  "task": "B1615 (2) Sal brow-to-lid band lift",
+  "sheet": "pipeline/look/bench/b1615_sal_browband_3x.jpg",
+  "baseCommit": "b7c5a2abd3b5f55a0e3da45139f2a61c61bd811f",
+  "salHeadCommit": "2ee45f78f (Merge 20, Sal 3494c34b89)",
+  "donnieHeadCommit": "8e004e3f1 (Merge 15, Donnie 86a2d7839)",
+  "vinceHeadCommit": "b7c5a2abd tree",
+  "view": "seat 3x crop on Sal (480x480)",
+  "tiers": [
+    "rough",
+    "film"
+  ],
+  "poses": [
+    "laugh",
+    "blink",
+    "toVince",
+    "toDonnie",
+    "lampOut"
+  ],
+  "SAL_BROW_BAND_STRENGTH": 0.24,
+  "stats": {
+    "laugh": {
+      "rough": {
+        "maxDiff": 91,
+        "changedPxGt1": 16719,
+        "maxMeanLumaGain": 62.7,
+        "meanLumaBefore": 117.9
+      },
+      "film": {
+        "maxDiff": 84,
+        "changedPxGt1": 17406,
+        "maxMeanLumaGain": 56.3,
+        "meanLumaBefore": 116.5
+      }
+    },
+    "blink": {
+      "rough": {
+        "maxDiff": 87,
+        "changedPxGt1": 14700,
+        "maxMeanLumaGain": 58.3,
+        "meanLumaBefore": 120.1
+      },
+      "film": {
+        "maxDiff": 90,
+        "changedPxGt1": 14747,
+        "maxMeanLumaGain": 65.7,
+        "meanLumaBefore": 119.5
+      }
+    },
+    "toVince": {
+      "rough": {
+        "maxDiff": 87,
+        "changedPxGt1": 12088,
+        "maxMeanLumaGain": 61.7,
+        "meanLumaBefore": 119.6
+      },
+      "film": {
+        "maxDiff": 87,
+        "changedPxGt1": 12375,
+        "maxMeanLumaGain": 64.3,
+        "meanLumaBefore": 119.6
+      }
+    },
+    "toDonnie": {
+      "rough": {
+        "maxDiff": 88,
+        "changedPxGt1": 12234,
+        "maxMeanLumaGain": 58.7,
+        "meanLumaBefore": 124.9
+      },
+      "film": {
+        "maxDiff": 86,
+        "changedPxGt1": 12490,
+        "maxMeanLumaGain": 58.3,
+        "meanLumaBefore": 125.1
+      }
+    },
+    "lampOut": {
+      "rough": {
+        "maxDiff": 0,
+        "changedPxGt1": 0,
+        "maxMeanLumaGain": 0.0,
+        "meanLumaBefore": 23.6
+      },
+      "film": {
+        "maxDiff": 0,
+        "changedPxGt1": 0,
+        "maxMeanLumaGain": 0.0,
+        "meanLumaBefore": 23.7
+      }
+    }
+  }
+}

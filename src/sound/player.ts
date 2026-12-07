@@ -615,6 +615,11 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
   };
 
   const play = (row: SoundEvent, worldTick: number) => {
+    // B2264 (2)-(3): A line the talk started silent is stamped on the row itself; pass it over and count it via skip(row) without re-asking or holding it in waiting.
+    if (row.kind === "line" && row.silent) {
+      skip(row);
+      return;
+    }
     // A row is written during its own tick and read after it: one tick old is on time.
     const lateTicks = Math.max(0, worldTick - row.tick - 1);
     const late = lateTicks / clock.tickHz > TUNING.lateSeconds;

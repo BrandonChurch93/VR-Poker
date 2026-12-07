@@ -2,15 +2,15 @@
  "id": "D1.r02",
  "man": "Donnie",
  "route": "pulses",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.88,
+ "frames": 54,
  "timing": {
-  "from": "silent",
+  "from": "pulses",
   "checked": false,
   "field": null,
-  "file": null,
-  "sha": null
+  "file": "public/audio/opus/voice/D1.r02.json",
+  "sha": "6f20df3f7142916c"
  },
  "lead": {
   "seconds": 0,
@@ -27,7 +27,7 @@
    "sound": "laugh",
    "size": 0.5,
    "from": 1,
-   "to": 71,
+   "to": 52,
    "pulses": 4
   }
  ],
@@ -41,5 +41,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/D1.r02.wav"
 }

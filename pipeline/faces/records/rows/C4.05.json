@@ -2,19 +2,19 @@
  "id": "C4.05",
  "man": "Donnie",
  "route": "letters",
- "silent": true,
- "seconds": 1.333,
- "frames": 81,
+ "silent": false,
+ "seconds": 3.74,
+ "frames": 225,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.C4.05.timing.passed",
+  "file": "public/audio/opus/voice/C4.05.json",
+  "sha": "c1d8a6562a4259a6"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,29 +22,29 @@
    "word": "Best",
    "sounds": "B EH1 S T",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.281
+   "start": 2.14,
+   "end": 2.26
   },
   {
    "word": "sound",
    "sounds": "S AW1 N D",
    "from": "dictionary",
-   "start": 0.331,
-   "end": 0.582
+   "start": 2.26,
+   "end": 2.74
   },
   {
    "word": "there",
    "sounds": "DH EH1 R",
    "from": "dictionary",
-   "start": 0.632,
-   "end": 0.883
+   "start": 2.74,
+   "end": 3.02
   },
   {
    "word": "is",
    "sounds": "IH1 Z",
    "from": "dictionary",
-   "start": 0.933,
-   "end": 1.033
+   "start": 3.02,
+   "end": 3.48
   }
  ],
  "sounds": [
@@ -53,113 +53,121 @@
    "sound": "B",
    "closed": true,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.116
+   "start": 2.078,
+   "end": 2.157
   },
   {
    "word": 0,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 0.116,
-   "end": 0.193
+   "start": 2.157,
+   "end": 2.208
   },
   {
    "word": 0,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.193,
-   "end": 0.245
+   "start": 2.208,
+   "end": 2.238
   },
   {
    "word": 0,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.245,
-   "end": 0.281
+   "start": 2.238,
+   "end": 2.26
   },
   {
    "word": 1,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.331,
-   "end": 0.388
+   "start": 2.26,
+   "end": 2.369
   },
   {
    "word": 1,
    "sound": "AW1",
    "closed": false,
    "teeth": false,
-   "start": 0.388,
-   "end": 0.496
+   "start": 2.369,
+   "end": 2.576
   },
   {
    "word": 1,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.496,
-   "end": 0.542
+   "start": 2.576,
+   "end": 2.664
   },
   {
    "word": 1,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.542,
-   "end": 0.582
+   "start": 2.664,
+   "end": 2.74
   },
   {
    "word": 2,
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 0.632,
-   "end": 0.71
+   "start": 2.74,
+   "end": 2.828
   },
   {
    "word": 2,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 0.71,
-   "end": 0.828
+   "start": 2.828,
+   "end": 2.959
   },
   {
    "word": 2,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.828,
-   "end": 0.883
+   "start": 2.959,
+   "end": 3.02
   },
   {
    "word": 3,
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.933,
-   "end": 0.993
+   "start": 3.02,
+   "end": 3.296
   },
   {
    "word": 3,
    "sound": "Z",
    "closed": false,
    "teeth": false,
-   "start": 0.993,
-   "end": 1.033
+   "start": 3.296,
+   "end": 3.48
   }
  ],
  "closures": 1,
  "lipToTeeth": 0,
  "pastTop": 0,
- "wordless": [],
+ "wordless": [
+  {
+   "sound": "sigh",
+   "size": 0.75,
+   "from": 1,
+   "to": 125,
+   "pulses": 3
+  }
+ ],
  "leanedOn": [
-  "sound",
-  "there"
+  "Best",
+  "sound"
  ],
  "mood": [
   [
@@ -170,5 +178,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/C4.05.wav"
 }

@@ -2,19 +2,19 @@
  "id": "E3.04",
  "man": "Donnie",
  "route": "letters",
- "silent": true,
- "seconds": 1.4,
- "frames": 85,
+ "silent": false,
+ "seconds": 1.96,
+ "frames": 119,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.E3.04.timing.passed",
+  "file": "public/audio/opus/voice/E3.04.json",
+  "sha": "4e8d88cf25f038ac"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 2,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,29 +22,29 @@
    "word": "Pal",
    "sounds": "P AE1 L",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.233
+   "start": 0.061,
+   "end": 0.384
   },
   {
    "word": "Saved",
    "sounds": "S EY1 V D",
    "from": "dictionary",
-   "start": 0.335,
-   "end": 0.59
+   "start": 0.849,
+   "end": 1.152
   },
   {
    "word": "your",
    "sounds": "Y AO1 R",
    "from": "dictionary",
-   "start": 0.64,
-   "end": 0.844
+   "start": 1.192,
+   "end": 1.342
   },
   {
    "word": "seat",
    "sounds": "S IY1 T",
    "from": "dictionary",
-   "start": 0.895,
-   "end": 1.099
+   "start": 1.414,
+   "end": 1.697
   }
  ],
  "sounds": [
@@ -53,104 +53,104 @@
    "sound": "P",
    "closed": true,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.117
+   "start": 0,
+   "end": 0.078
   },
   {
    "word": 0,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.117,
-   "end": 0.196
+   "start": 0.078,
+   "end": 0.306
   },
   {
    "word": 0,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.196,
-   "end": 0.233
+   "start": 0.306,
+   "end": 0.384
   },
   {
    "word": 1,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.335,
-   "end": 0.39
+   "start": 0.787,
+   "end": 0.915
   },
   {
    "word": 1,
    "sound": "EY1",
    "closed": false,
    "teeth": false,
-   "start": 0.39,
-   "end": 0.495
+   "start": 0.915,
+   "end": 1.04
   },
   {
    "word": 1,
    "sound": "V",
    "closed": false,
    "teeth": true,
-   "start": 0.495,
-   "end": 0.551
+   "start": 1.04,
+   "end": 1.106
   },
   {
    "word": 1,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.551,
-   "end": 0.59
+   "start": 1.106,
+   "end": 1.152
   },
   {
    "word": 2,
    "sound": "Y",
    "closed": false,
    "teeth": false,
-   "start": 0.64,
-   "end": 0.684
+   "start": 1.192,
+   "end": 1.224
   },
   {
    "word": 2,
    "sound": "AO1",
    "closed": false,
    "teeth": false,
-   "start": 0.684,
-   "end": 0.793
+   "start": 1.224,
+   "end": 1.305
   },
   {
    "word": 2,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.793,
-   "end": 0.844
+   "start": 1.305,
+   "end": 1.342
   },
   {
    "word": 3,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.895,
-   "end": 0.959
+   "start": 1.414,
+   "end": 1.502
   },
   {
    "word": 3,
    "sound": "IY1",
    "closed": false,
    "teeth": false,
-   "start": 0.959,
-   "end": 1.054
+   "start": 1.502,
+   "end": 1.635
   },
   {
    "word": 3,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 1.054,
-   "end": 1.099
+   "start": 1.635,
+   "end": 1.697
   }
  ],
  "closures": 1,
@@ -159,7 +159,7 @@
  "wordless": [],
  "leanedOn": [
   "Pal",
-  "Saved"
+  "seat"
  ],
  "mood": [
   [
@@ -170,5 +170,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/E3.04.wav"
 }

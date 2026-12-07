@@ -1,0 +1,85 @@
+{
+  "made": "Dec 6, 2026, 2:19 PM MT",
+  "agent": "lead",
+  "commit": "d01b71e6c264a875c750d48dae0e16d58189af14",
+  "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+  "lookSha256": "11ace45b327208cc58807714791aa6689a37dc197a7281453e11a06727ce2789",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "what": "the house card in the left hand with the words an order puts on it, from the place of the player's eyes through a narrow lens, to read the card",
+  "thing": "lighter",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.8999999999999999
+    ],
+    "aim": [
+      -0.075,
+      0.99,
+      0.47
+    ],
+    "fov": 28.2156
+  },
+  "pixelsToADegreeAtTheMiddle": 25,
+  "cardFromTheEyesM": 0.4844,
+  "frame": 235,
+  "take": {
+    "preset": "shop.card.held",
+    "ticks": 470,
+    "sha256": "60bdabb970db806c8e132523ca6093450212899652041b0d229492c14b903458",
+    "script": [
+      {
+        "tick": 4,
+        "presses": [
+          "shop.buy:lighter"
+        ]
+      },
+      {
+        "tick": 200,
+        "presses": [
+          "shop.category:Buy it again"
+        ]
+      }
+    ]
+  },
+  "worldShop": {
+    "cardOpen": true,
+    "card": {
+      "view": "grid",
+      "category": "Buy it again",
+      "selected": null,
+      "hovered": null,
+      "focus": null,
+      "dollars": 190
+    },
+    "ordersOfTheThingWaiting": 0,
+    "boughtOfTheThing": 1
+  },
+  "cardHeldBy": "left",
+  "cardDrawnAt": {
+    "shown": true,
+    "centre": [
+      -0.075,
+      0.99,
+      0.47
+    ],
+    "scale": 1
+  },
+  "loadSeconds": 8.25,
+  "drawSeconds": 3.46
+}

@@ -1,0 +1,8 @@
+{
+  "what": "heights of the opened tile's print read from this file's pixels: dark print is a pixel with luma (0.2126 R + 0.7152 G + 0.0722 B) under 70 on a ground of 84 to 91; the word BUY is a pixel with luma over 60 on its plate of 12",
+  "pixelsToADegreeAtTheMiddle": 25,
+  "namePx": { "B of Boombox": { "rows": [240, 253], "height": 14 }, "whole name, 26 characters": { "columns": [618, 888], "width": 271, "aCharacter": 10.4 }, "for scale, the name Lighter in card.tile.lighter (7 characters)": { "columns": [619, 704], "width": 86, "aCharacter": 12.3 } },
+  "buyPx": { "BUY": { "rows": [351, 364], "height": 14 } },
+  "backPx": { "B of BACK": { "rows": [408, 421], "height": 14 } },
+  "readBy": "the shop's builder, by rows and columns of the picture; not a row of a test"
+}

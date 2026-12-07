@@ -1,0 +1,152 @@
+Sat Dec  5 22:14:08 MST 2026
+e2b74020a83d3220fec7b86e61c95b229b3a5974
+ M pipeline/blender/donnie/actions.json
+ M pipeline/blender/donnie/actions.py
+ M pipeline/blender/donnie/make_body.sh
+ M public/assets/men/donnie-body.film.glb
+ M public/assets/men/donnie-body.rough.glb
+ M src/scenes/donnie/built/glass.json
+ M src/scenes/men/holds.measured.json
+?? pipeline/blender/donnie/sip_aim.record.json
+?? tests/men.sipaim.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ❯  unit  tests/ui.portraits.test.ts (3 tests | 1 failed) 582ms
+     × lists every source file drawn from (head and body) with matching sha256 in portraits.json 67ms
+     ✓ draws the portrait ring round within 3% with the plate square to the eye  430ms
+     ✓ frames every man's head at >= 55% of the 512 px portrait with clean headroom (B779 7) 79ms
+stdout | tests/table.carryfan.test.ts > the table carries each man's fan of the game's cards in his left hand > rough: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own
+MEASURED rough Vince: the table's fan drawn at his left hold at 253 steps read, laid in his row at 8 (vince.action.fold.1, vince.action.fold.2); the farthest card's middle from his left hold 87.4 mm; no mesh of a fan of his own
+MEASURED rough Donnie: the table's fan drawn at his left hold at 227 steps read, laid in his row at 39 (donnie.action.fold.1, donnie.action.fold.2, donnie.action.fold.3, donnie.action.show-his-cards.1, donnie.action.show-his-cards.2, donnie.action.show-his-cards.3, donnie.action.pull-in-the-pot.1, donnie.action.pull-in-the-pot.2, donnie.action.pull-in-the-pot.3); the farthest card's middle from his left hold 70.8 mm; no mesh of a fan of his own
+
+stdout | tests/table.carryfan.test.ts > the table carries each man's fan of the game's cards in his left hand > film: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own
+MEASURED film Vince: the table's fan drawn at his left hold at 253 steps read, laid in his row at 8 (vince.action.fold.1, vince.action.fold.2); the farthest card's middle from his left hold 87.4 mm; no mesh of a fan of his own
+MEASURED film Donnie: the table's fan drawn at his left hold at 227 steps read, laid in his row at 39 (donnie.action.fold.1, donnie.action.fold.2, donnie.action.fold.3, donnie.action.show-his-cards.1, donnie.action.show-his-cards.2, donnie.action.show-his-cards.3, donnie.action.pull-in-the-pot.1, donnie.action.pull-in-the-pot.2, donnie.action.pull-in-the-pot.3); the farthest card's middle from his left hold 70.8 mm; no mesh of a fan of his own
+
+ ✓  unit  tests/table.carryfan.test.ts (2 tests) 7509ms
+     ✓ rough: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own  2314ms
+     ✓ film: Vince's and Donnie's cards in the spot "fan" are drawn fanned at his left hold, laid in his row where his cards are out of his hand, and no man has a fan of his own  5193ms
+stdout | tests/men.sipcuthome.test.ts > a sip cut by his rest after each of its steps goes to rest by the clip's own steps (B1027 (4), B1123 (1)) > Vince, rough: no wrist step over 60 mm on any way, and every way ends at rest
+MEASURED Vince rough (the sound's list read; no night walked past 4 ticks): 103 cuts, one after each step of each sip but the last; wrist steps over 60 mm 0; the longest 48.9 mm (vince.action.sip.1 cut after step 23, drawn step 16 of the way); the longest way to rest 25 drawn steps (1.667 s)
+
+stdout | tests/men.sipcuthome.test.ts > a sip cut by his rest after each of its steps goes to rest by the clip's own steps (B1027 (4), B1123 (1)) > Vince, film: no wrist step over 60 mm on any way, and every way ends at rest
+MEASURED Vince film (the sound's list read; no night walked past 4 ticks): 103 cuts, one after each step of each sip but the last; wrist steps over 60 mm 0; the longest 48.9 mm (vince.action.sip.1 cut after step 23, drawn step 16 of the way); the longest way to rest 25 drawn steps (1.667 s)
+
+stdout | tests/men.sipcuthome.test.ts > a sip cut by his rest after each of its steps goes to rest by the clip's own steps (B1027 (4), B1123 (1)) > Donnie, rough: no wrist step over 60 mm on any way, and every way ends at rest
+MEASURED Donnie rough (the sound's list read; no night walked past 4 ticks): 105 cuts, one after each step of each sip but the last; wrist steps over 60 mm 0; the longest 49.7 mm (donnie.action.sip.1 cut after step 10, drawn step 1 of the way); the longest way to rest 15 drawn steps (1.000 s)
+
+stdout | tests/men.sipcuthome.test.ts > a sip cut by his rest after each of its steps goes to rest by the clip's own steps (B1027 (4), B1123 (1)) > Donnie, film: no wrist step over 60 mm on any way, and every way ends at rest
+MEASURED Donnie film (the sound's list read; no night walked past 4 ticks): 105 cuts, one after each step of each sip but the last; wrist steps over 60 mm 0; the longest 49.7 mm (donnie.action.sip.1 cut after step 11, drawn step 1 of the way); the longest way to rest 15 drawn steps (1.000 s)
+
+ ✓  unit  tests/men.sipcuthome.test.ts (4 tests) 6152ms
+     ✓ Vince, rough: no wrist step over 60 mm on any way, and every way ends at rest  1894ms
+     ✓ Vince, film: no wrist step over 60 mm on any way, and every way ends at rest  1712ms
+     ✓ Donnie, rough: no wrist step over 60 mm on any way, and every way ends at rest  1232ms
+     ✓ Donnie, film: no wrist step over 60 mm on any way, and every way ends at rest  1307ms
+stderr | tests/scene.donnie.body.test.ts > Donnie Phase 4 body, skeleton, actions, and stand-in head > falls back cleanly to stand-in drawer if loading fails
+a built file of Donnie's was not found or did not join: simulated 404 donnie-body.rough.glb
+
+ ✓  unit  tests/scene.donnie.body.test.ts (6 tests) 2520ms
+     ✓ satisfies GLB budgets, outward winding, watertightness, and finite geometry on both film and rough  1787ms
+     ✓ enforces skeleton contract, stand-in head socket, 15 Hz STEP animations, and 0 neck/head keys  545ms
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Vince: holds.measured.json is what is measured on his files now
+MEASURED Vince rough vince.action.sip.1: grab 12, back 39 of 51; hold to the glass's axis at grab 34.9 mm; pads at grab {"thumb":37.3,"index":17,"middle":1,"ring":0.9,"little":5.3}; nearest pad over 26 held steps 0.9 to 0.9 mm, hand's deepest 0.9 mm, in the bar at 26; rim to lips 4.4 mm at step 23, tilt there 58 deg, most 58; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Vince rough vince.action.sip.2: grab 12, back 39 of 54; hold to the glass's axis at grab 34.9 mm; pads at grab {"thumb":37.3,"index":17,"middle":1,"ring":0.9,"little":5.3}; nearest pad over 26 held steps 0.9 to 0.9 mm, hand's deepest 0.9 mm, in the bar at 26; rim to lips 4.4 mm at step 23, tilt there 58 deg, most 58; carried from rest at grab 0 mm, at back 0 mm
+
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Vince: holds.measured.json is what is measured on his files now
+MEASURED Vince film vince.action.sip.1: grab 12, back 39 of 51; hold to the glass's axis at grab 34.9 mm; pads at grab {"thumb":37.9,"index":16.9,"middle":-1.6,"ring":-0.1,"little":5.2}; nearest pad over 26 held steps -1.6 to -1.6 mm, hand's deepest -5.9 mm, in the bar at 0; rim to lips 3.7 mm at step 23, tilt there 58 deg, most 58; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Vince film vince.action.sip.2: grab 12, back 39 of 54; hold to the glass's axis at grab 34.9 mm; pads at grab {"thumb":37.9,"index":16.9,"middle":-1.6,"ring":-0.1,"little":5.2}; nearest pad over 26 held steps -1.6 to -1.6 mm, hand's deepest -5.9 mm, in the bar at 0; rim to lips 3.7 mm at step 23, tilt there 58 deg, most 58; carried from rest at grab 0 mm, at back 0 mm
+
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Donnie: holds.measured.json is what is measured on his files now
+MEASURED Donnie rough donnie.action.sip.1: grab 6, back 29 of 36; hold to the glass's axis at grab 77 mm; pads at grab {"thumb":1.7,"index":4.4,"middle":2.4,"ring":2,"little":5.6}; nearest pad over 22 held steps 1.7 to 1.7 mm, hand's deepest 1.7 mm, in the bar at 22; rim to lips 11 mm at step 15, tilt there 50 deg, most 50; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Donnie rough donnie.action.sip.2: grab 5, back 28 of 34; hold to the glass's axis at grab 77 mm; pads at grab {"thumb":1.7,"index":4.4,"middle":2.4,"ring":2,"little":5.6}; nearest pad over 22 held steps 1.7 to 1.7 mm, hand's deepest 1.7 mm, in the bar at 22; rim to lips 11 mm at step 14, tilt there 50 deg, most 50; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Donnie rough donnie.action.sip.3: grab 6, back 31 of 38; hold to the glass's axis at grab 77 mm; pads at grab {"thumb":1.7,"index":4.4,"middle":2.4,"ring":2,"little":5.6}; nearest pad over 24 held steps 1.7 to 1.7 mm, hand's deepest 1.7 mm, in the bar at 24; rim to lips 11 mm at step 15, tilt there 50 deg, most 50; carried from rest at grab 0 mm, at back 0 mm
+
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Donnie: holds.measured.json is what is measured on his files now
+MEASURED Donnie film donnie.action.sip.1: grab 6, back 29 of 36; hold to the glass's axis at grab 77 mm; pads at grab {"thumb":1.7,"index":2.8,"middle":1.8,"ring":1.7,"little":5.5}; nearest pad over 22 held steps 1.7 to 1.7 mm, hand's deepest 1.7 mm, in the bar at 22; rim to lips 11.2 mm at step 15, tilt there 50 deg, most 50; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Donnie film donnie.action.sip.2: grab 5, back 28 of 34; hold to the glass's axis at grab 77 mm; pads at grab {"thumb":1.7,"index":2.8,"middle":1.8,"ring":1.7,"little":5.5}; nearest pad over 22 held steps 1.7 to 1.7 mm, hand's deepest 1.7 mm, in the bar at 22; rim to lips 11.2 mm at step 14, tilt there 50 deg, most 50; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Donnie film donnie.action.sip.3: grab 6, back 31 of 38; hold to the glass's axis at grab 77 mm; pads at grab {"thumb":1.7,"index":2.8,"middle":1.8,"ring":1.7,"little":5.5}; nearest pad over 24 held steps 1.7 to 1.7 mm, hand's deepest 1.7 mm, in the bar at 24; rim to lips 11.2 mm at step 15, tilt there 50 deg, most 50; carried from rest at grab 0 mm, at back 0 mm
+
+ ✓  unit  tests/scene.men.holds.test.ts (6 tests) 1623ms
+     ✓ Vince: holds.measured.json is what is measured on his files now  698ms
+     ✓ Donnie: holds.measured.json is what is measured on his files now  701ms
+stdout | tests/men.restglass.test.ts > Donnie's right hand rests clear of his standing glass and no step of his file puts it inside (B1213 (3)) > Donnie, rough: every step of every clip but the steps the glass is in his hand
+MEASURED Donnie rough (the files' own steps; no night, no look, no breath; the glass a round bar of the kind's size): 1054 steps read, 591 points of the right hand; at rest (94 first and last steps) the nearest point 56.1 mm from the glass (under 0: inside; donnie.action.idle-at-the-table.1 step 0); steps with a point more than 2 mm inside: 0; the nearest of all 1.7 mm (donnie.action.sip.1 step 6).
+
+stdout | tests/men.restglass.test.ts > Donnie's right hand rests clear of his standing glass and no step of his file puts it inside (B1213 (3)) > Donnie, film: every step of every clip but the steps the glass is in his hand
+MEASURED Donnie film (the files' own steps; no night, no look, no breath; the glass a round bar of the kind's size): 1054 steps read, 650 points of the right hand; at rest (94 first and last steps) the nearest point 55.9 mm from the glass (under 0: inside; donnie.action.idle-at-the-table.1 step 0); steps with a point more than 2 mm inside: 0; the nearest of all 1.7 mm (donnie.action.sip.1 step 6).
+
+ ✓  unit  tests/men.restglass.test.ts (2 tests) 974ms
+     ✓ Donnie, rough: every step of every clip but the steps the glass is in his hand  477ms
+     ✓ Donnie, film: every step of every clip but the steps the glass is in his hand  494ms
+ ✓  unit  tests/scene.donnie.actions.test.ts (4 tests) 472ms
+stdout | tests/men.sipaim.test.ts > Donnie's sip is aimed at the lips' point at build (B1266, B1270 (2)) > the build's standing glass is the game's, 0.5 mm or nearer
+MEASURED: the game's glass.Donnie in his build frame [-0.1422, -0.4572, 0.7825], the build's [-0.1422, -0.4572, 0.7825]: 0.03 mm apart; the kind's radius 0.039, half height 0.0425
+
+stdout | tests/men.sipaim.test.ts > Donnie's sip is aimed at the lips' point at build (B1266, B1270 (2)) > Donnie, rough: the rim's lowest point comes within 6 mm of the lips' point of the holds' file, at a tilt of 60 degrees or under
+MEASURED Donnie rough donnie.action.sip.1 (the file's own steps): the rim's lowest point at its nearest 0.0 mm from the lips' point the build's record names (lips' file sha256 bc6955b6db86, of the head a6e1c4275670; step 16), tilt there 50.0 degrees, the most over the held steps 50.0; this tree has no lips.measured.json
+MEASURED Donnie rough donnie.action.sip.2 (the file's own steps): the rim's lowest point at its nearest 0.0 mm from the lips' point the build's record names (lips' file sha256 bc6955b6db86, of the head a6e1c4275670; step 15), tilt there 50.0 degrees, the most over the held steps 50.0; this tree has no lips.measured.json
+MEASURED Donnie rough donnie.action.sip.3 (the file's own steps): the rim's lowest point at its nearest 0.0 mm from the lips' point the build's record names (lips' file sha256 bc6955b6db86, of the head a6e1c4275670; step 19), tilt there 50.0 degrees, the most over the held steps 50.0; this tree has no lips.measured.json
+
+stdout | tests/men.sipaim.test.ts > Donnie's sip is aimed at the lips' point at build (B1266, B1270 (2)) > Donnie, film: the rim's lowest point comes within 6 mm of the lips' point of the holds' file, at a tilt of 60 degrees or under
+MEASURED Donnie film donnie.action.sip.1 (the file's own steps): the rim's lowest point at its nearest 0.0 mm from the lips' point the build's record names (lips' file sha256 bc6955b6db86, of the head c0e0dcb1f4c8; step 16), tilt there 50.0 degrees, the most over the held steps 50.0; this tree has no lips.measured.json
+MEASURED Donnie film donnie.action.sip.2 (the file's own steps): the rim's lowest point at its nearest 0.0 mm from the lips' point the build's record names (lips' file sha256 bc6955b6db86, of the head c0e0dcb1f4c8; step 15), tilt there 50.0 degrees, the most over the held steps 50.0; this tree has no lips.measured.json
+MEASURED Donnie film donnie.action.sip.3 (the file's own steps): the rim's lowest point at its nearest 0.0 mm from the lips' point the build's record names (lips' file sha256 bc6955b6db86, of the head c0e0dcb1f4c8; step 19), tilt there 50.0 degrees, the most over the held steps 50.0; this tree has no lips.measured.json
+
+ ✓  unit  tests/men.sipaim.test.ts (4 tests) 241ms
+ ✓  unit  tests/join.fans.test.ts (2 tests) 37ms
+stderr | tests/scene.donnie.loading.test.ts > Donnie scene loading & tier wiring > falls back cleanly to the stand-in drawer if the body GLB fails to load
+a built file of Donnie's was not found or did not join: 404 donnie-body.film.glb
+
+ ✓  unit  tests/scene.donnie.loading.test.ts (4 tests) 35ms
+stdout | tests/men.headturn.test.ts > the built heads: the largest turn between two drawn steps over whole nights of seeds 2, 1987 and 3 (B667 (b)) > Vince's and Donnie's built heads turn no further than 0.30 rad in one drawn step; Sal's largest is reported against 0.60 and does not fail
+MEASURED seed 2 Sal: largest head turn in one drawn step 0.2483 rad at tick 11564 (deal the draw); reported against 0.6
+MEASURED seed 2 Vince: largest head turn in one drawn step 0.2548 rad at tick 65728 (idle); bar 0.3
+MEASURED seed 2 Donnie: largest head turn in one drawn step 0.2461 rad at tick 44756 (lean back, a cut); bar 0.3
+MEASURED seed 1987 Sal: largest head turn in one drawn step 0.2966 rad at tick 5420 (sip); reported against 0.6
+MEASURED seed 1987 Vince: largest head turn in one drawn step 0.2369 rad at tick 27896 (sip); bar 0.3
+MEASURED seed 1987 Donnie: largest head turn in one drawn step 0.2581 rad at tick 37152 (idle); bar 0.3
+MEASURED seed 3 Sal: largest head turn in one drawn step 0.2966 rad at tick 39332 (deal, a cut); reported against 0.6
+MEASURED seed 3 Vince: largest head turn in one drawn step 0.2439 rad at tick 96412 (idle); bar 0.3
+MEASURED seed 3 Donnie: largest head turn in one drawn step 0.2619 rad at tick 5944 (fix his hair); bar 0.3
+
+ ✓  unit  tests/men.headturn.test.ts (2 tests) 165633ms
+     ✓ Vince's and Donnie's built heads turn no further than 0.30 rad in one drawn step; Sal's largest is reported against 0.60 and does not fail  165630ms
+stdout | tests/men.sip.test.ts > Vince's and Donnie's sips over whole nights of seeds 2, 1987 and 3 (B706, B722) > from the grab to the step the glass is back the head is the clip's; the hold is the clip's at every pick-up and set-down; a cut takes the glass home in the hand; the breath is eased off and comes back with no jump
+MEASURED seed 2 Vince: 182 drawn steps with the glass in the hand; the head's bone at most 0.000 mm and 0.001 degrees from the clip's (bars 2 mm, 1 degree); the lips' own points at most 4.1 mm from the clip's (tick 24340 vince.action.sip.1@29, the rim 93.5 mm from them; reported), the rim nearest the lips as drawn 72.4 mm; 8 pick-ups and 8 set-downs, the hold at most 0.00 mm and 0.00 degrees from the clip's (bars 5 mm, 1 degree); 2 cuts with the glass in the hand, the longest way home 22 drawn steps, the glass's largest step in one 52.6 mm (the fastest step of a whole sip 52.6 mm), let go at most 0.00 mm from its place (bar 5); drawn steps with his line on and the rim within 20 mm of his lips 0 (the most in one cut 0; bar 2); the breath's rise from the grab to the back at most 0.000 mm; the chest's largest step with no share 0.38 mm, through the eases 0.99 mm (tick 44432 vince.action.sip.1@9)
+MEASURED seed 2 Donnie: 185 drawn steps with the glass in the hand; the head's bone at most 0.000 mm and 0.002 degrees from the clip's (bars 2 mm, 1 degree); the lips' own points at most 2.2 mm from the clip's (tick 31008 donnie.action.sip.1@8, the rim 405.8 mm from them; reported), the rim nearest the lips as drawn 35.4 mm; 9 pick-ups and 9 set-downs, the hold at most 0.00 mm and 0.00 degrees from the clip's (bars 5 mm, 1 degree); 2 cuts with the glass in the hand, the longest way home 10 drawn steps, the glass's largest step in one 60.4 mm (the fastest step of a whole sip 60.4 mm), let go at most 0.00 mm from its place (bar 5); drawn steps with his line on and the rim within 20 mm of his lips 0 (the most in one cut 0; bar 2); the breath's rise from the grab to the back at most 0.000 mm; the chest's largest step with no share 2.69 mm, through the eases 1.50 mm (tick 10056 donnie.action.sip.2@3)
+MEASURED seed 1987 Vince: 312 drawn steps with the glass in the hand; the head's bone at most 0.000 mm and 0.001 degrees from the clip's (bars 2 mm, 1 degree); the lips' own points at most 0.8 mm from the clip's (tick 92416 vince.action.sip.2@16, the rim 333.6 mm from them; reported), the rim nearest the lips as drawn 72.2 mm; 12 pick-ups and 12 set-downs, the hold at most 0.00 mm and 0.00 degrees from the clip's (bars 5 mm, 1 degree); 0 cuts with the glass in the hand, the longest way home 0 drawn steps, the glass's largest step in one 0.0 mm (the fastest step of a whole sip 52.6 mm), let go at most 0.00 mm from its place (bar 5); drawn steps with his line on and the rim within 20 mm of his lips 0 (the most in one cut 0; bar 2); the breath's rise from the grab to the back at most 0.000 mm; the chest's largest step with no share 0.38 mm, through the eases 0.99 mm (tick 10372 vince.action.sip.2@9)
+MEASURED seed 1987 Donnie: 548 drawn steps with the glass in the hand; the head's bone at most 0.000 mm and 0.002 degrees from the clip's (bars 2 mm, 1 degree); the lips' own points at most 5.2 mm from the clip's (tick 17868 donnie.action.sip.2@16, the rim 38.7 mm from them; reported), the rim nearest the lips as drawn 35.4 mm; 24 pick-ups and 24 set-downs, the hold at most 0.00 mm and 0.00 degrees from the clip's (bars 5 mm, 1 degree); 0 cuts with the glass in the hand, the longest way home 0 drawn steps, the glass's largest step in one 0.0 mm (the fastest step of a whole sip 60.4 mm), let go at most 0.00 mm from its place (bar 5); drawn steps with his line on and the rim within 20 mm of his lips 0 (the most in one cut 0; bar 2); the breath's rise from the grab to the back at most 0.000 mm; the chest's largest step with no share 2.33 mm, through the eases 1.50 mm (tick 79184 donnie.action.sip.2@31)
+MEASURED seed 3 Vince: 26 drawn steps with the glass in the hand; the head's bone at most 0.000 mm and 0.001 degrees from the clip's (bars 2 mm, 1 degree); the lips' own points at most 0.2 mm from the clip's (tick 37840 vince.action.sip.1@17, the rim 289.3 mm from them; reported), the rim nearest the lips as drawn 72.4 mm; 1 pick-ups and 1 set-downs, the hold at most 0.00 mm and 0.00 degrees from the clip's (bars 5 mm, 1 degree); 0 cuts with the glass in the hand, the longest way home 0 drawn steps, the glass's largest step in one 0.0 mm (the fastest step of a whole sip 52.6 mm), let go at most 0.00 mm from its place (bar 5); drawn steps with his line on and the rim within 20 mm of his lips 0 (the most in one cut 0; bar 2); the breath's rise from the grab to the back at most 0.000 mm; the chest's largest step with no share 0.38 mm, through the eases 0.99 mm (tick 37944 vince.action.sip.1@43)
+MEASURED seed 3 Donnie: 416 drawn steps with the glass in the hand; the head's bone at most 0.000 mm and 0.002 degrees from the clip's (bars 2 mm, 1 degree); the lips' own points at most 5.3 mm from the clip's (tick 6796 donnie.action.sip.1@25, the rim 294.4 mm from them; reported), the rim nearest the lips as drawn 35.4 mm; 19 pick-ups and 19 set-downs, the hold at most 0.00 mm and 0.00 degrees from the clip's (bars 5 mm, 1 degree); 3 cuts with the glass in the hand, the longest way home 15 drawn steps, the glass's largest step in one 60.4 mm (the fastest step of a whole sip 60.4 mm), let go at most 0.00 mm from its place (bar 5); drawn steps with his line on and the rim within 20 mm of his lips 0 (the most in one cut 0; bar 2); the breath's rise from the grab to the back at most 0.000 mm; the chest's largest step with no share 0.52 mm, through the eases 1.45 mm (tick 5736 donnie.action.sip.2@31)
+
+ ✓  unit  tests/men.sip.test.ts (4 tests) 238713ms
+     ✓ from the grab to the step the glass is back the head is the clip's; the hold is the clip's at every pick-up and set-down; a cut takes the glass home in the hand; the breath is eased off and comes back with no jump  238702ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/ui.portraits.test.ts > face pictures (B555 (2), B560) > lists every source file drawn from (head and body) with matching sha256 in portraits.json
+AssertionError: public/assets/men/vince-body.film.glb: expected '7beabd7b99b7c175ca3f68139f62f48d4c3fb…' to be '241d47ece3054ee99fb84e88e94d837c8f466…' // Object.is equality
+
+Expected: "241d47ece3054ee99fb84e88e94d837c8f46678347ee66ce9d4f4103f2eae814"
+Received: "7beabd7b99b7c175ca3f68139f62f48d4c3fba694005b7cebc242a4235eb6c18"
+
+ ❯ tests/ui.portraits.test.ts:107:34
+    105|       for (const s of row.sources ?? []) {
+    106|         expect(existsSync(s.file), s.file).toBe(true);
+    107|         expect(s.sha256, s.file).toBe(sha256Of(s.file));
+       |                                  ^
+    108|       }
+    109|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 11 passed (12)
+      Tests  1 failed | 42 passed (43)
+   Start at  05:14:09
+   Duration  241.13s (transform 4.01s, setup 0ms, import 7.35s, tests 424.49s, environment 1ms)
+
+EXIT 1
+Sat Dec  5 22:18:11 MST 2026

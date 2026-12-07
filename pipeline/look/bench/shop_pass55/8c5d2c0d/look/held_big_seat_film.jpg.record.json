@@ -1,0 +1,80 @@
+{
+  "made": "Dec 5, 2026, 9:35 PM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "8c5d2c0d400742a281bcc1f1f18dac291fa54ab5",
+  "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+  "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "the shop from the seat: seat",
+  "tier": "film",
+  "samples": 16,
+  "format": {
+    "width": 2720,
+    "height": 1530,
+    "name": "2720x1530"
+  },
+  "seed": 1987,
+  "preset": "shop.card.in-hand",
+  "frame": 226,
+  "takeSha256": "1d9c90883a96bb2a670d76bad80c51f08ea1a628d7d47dd1c0a445f4404e9675",
+  "view": "room.v1",
+  "drawSeconds": 207.451092501,
+  "stats": {
+    "calls": 6545,
+    "triangles": 48585826,
+    "points": 0,
+    "lines": 0,
+    "samples": 16,
+    "geometries": 127,
+    "textures": 140,
+    "programs": 93,
+    "perSample": {
+      "calls": 408,
+      "triangles": 3036612
+    }
+  },
+  "shop": {
+    "meshes": [
+      {
+        "mesh": "shop.house-card.lit",
+        "thing": "",
+        "underThings": false,
+        "seen": true,
+        "castShadow": true,
+        "receiveShadow": true,
+        "materials": 1,
+        "material": {
+          "type": "MeshStandardMaterial",
+          "seeThrough": false,
+          "side": 0,
+          "map": true,
+          "roughnessMap": false,
+          "vertexColors": true
+        },
+        "groups": 0,
+        "triangles": 12
+      }
+    ],
+    "card": {
+      "at": [
+        -0.075,
+        0.99,
+        0.47
+      ],
+      "size": [
+        0.1899999976158142,
+        0.0015999999595806003,
+        0.125
+      ]
+    },
+    "things": null
+  }
+}

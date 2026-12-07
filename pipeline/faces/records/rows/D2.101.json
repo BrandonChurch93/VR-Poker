@@ -2,19 +2,19 @@
  "id": "D2.101",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.77,
+ "frames": 47,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.D2.101.timing.passed",
+  "file": "public/audio/opus/voice/D2.101.json",
+  "sha": "a023e8bb183f5275"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,8 +22,8 @@
    "word": "Dog",
    "sounds": "D AO1 G",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.28
+   "start": 0.142,
+   "end": 0.466
   }
  ],
  "sounds": [
@@ -33,23 +33,23 @@
    "closed": false,
    "teeth": false,
    "start": 0.08,
-   "end": 0.128
+   "end": 0.22
   },
   {
    "word": 0,
    "sound": "AO1",
    "closed": false,
    "teeth": false,
-   "start": 0.128,
-   "end": 0.232
+   "start": 0.22,
+   "end": 0.388
   },
   {
    "word": 0,
    "sound": "G",
    "closed": false,
    "teeth": false,
-   "start": 0.232,
-   "end": 0.28
+   "start": 0.388,
+   "end": 0.466
   }
  ],
  "closures": 0,
@@ -68,5 +68,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/D2.101.wav"
 }

@@ -2,19 +2,19 @@
  "id": "A9.26",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.93,
+ "frames": 57,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.A9.26.timing.passed",
+  "file": "public/audio/opus/voice/A9.26.json",
+  "sha": "1c1d612d6835290f"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,8 +22,8 @@
    "word": "Straight",
    "sounds": "S T R EY1 T",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.613
+   "start": 0.162,
+   "end": 0.546
   }
  ],
  "sounds": [
@@ -32,40 +32,40 @@
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.187
+   "start": 0.1,
+   "end": 0.239
   },
   {
    "word": 0,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.187,
-   "end": 0.261
+   "start": 0.239,
+   "end": 0.293
   },
   {
    "word": 0,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.261,
-   "end": 0.336
+   "start": 0.293,
+   "end": 0.346
   },
   {
    "word": 0,
    "sound": "EY1",
    "closed": false,
    "teeth": false,
-   "start": 0.336,
-   "end": 0.539
+   "start": 0.346,
+   "end": 0.492
   },
   {
    "word": 0,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.539,
-   "end": 0.613
+   "start": 0.492,
+   "end": 0.546
   }
  ],
  "closures": 0,
@@ -84,5 +84,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/A9.26.wav"
 }

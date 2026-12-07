@@ -282,6 +282,11 @@ describe("the plan on the real files", () => {
       back.push([`  "tag": ${JSON.stringify(r.after)},`, `  "tag": ${JSON.stringify(r.before)},`]);
       back.push([`  "v4": ${JSON.stringify(r.v4After)}`, `  "v4": ${JSON.stringify(r.v4Before)}`]);
     }
+    // The lead's mails B1520 (3) and B1524 (2), Dec 6, 2026: the field `to` on sound rows is the sound's owner's, and
+    // F1.27 got `to: "Donnie"`. No file under src/talk reads `to`; only the men's look does
+    // (src/scenes/sal/puppet/system.ts), so no night on paper is spoken differently and the joiner's table stands.
+    // The field is put back (taken out) the same way before the script is hashed.
+    back.push(['  "optional": false,\n  "to": "Donnie"\n }', '  "optional": false\n }']);
     let before = script;
     for (const [is, was] of back) {
       expect(before.split(is).length - 1, is).toBe(1);

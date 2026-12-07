@@ -6,15 +6,22 @@
 // own sound, so nothing is bought and no credential is read. Every path points at a folder of this test's own
 // (`--dry-dir`), so the repo's ledger, records and takes are never written. The hearings are read from
 // audio/records/words-heard.json (same sha256, same model), so the tool is not needed on the machine that tests.
-import { describe, expect, it, beforeAll } from "vitest";
+import { describe, expect, it, beforeAll, afterAll } from "vitest";
 import { spawnSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const dry = join(root, "out/work/sound/buypath");
+// The dry folder is this run's own (the lead's mail B1214 (4), Dec 5, 2026): made under the system's temp folder
+// with a unique name and removed at the end, so two runs of this file at the same time never write the same
+// folder. Before, every run wrote out/work/sound/buypath, and a second run's `prepare` removed the first run's.
+const dry = mkdtempSync(join(tmpdir(), "vr-poker-buypath-"));
+afterAll(() => {
+  rmSync(dry, { recursive: true, force: true });
+});
 const sha = (file: string) => createHash("sha256").update(readFileSync(file)).digest("hex");
 const CUT_BY = "the sound, and the words heard (kit/addenda/009, section 3)";
 
@@ -135,6 +142,8 @@ describe("a voice take through the buy path, with no call (kit/addenda/009, sect
         const rows = readFileSync(join(dry, "audio/LEDGER.csv"), "utf8").split("\n").filter((l) => l.includes(`,${key},voice,`));
         expect(rows.length).toBe(1);
         expect(existsSync(join(dry, "audio/records/words-heard.json"))).toBe(false);
+        // The dry folder is no folder of the repo (B1214 (4)).
+        expect(dry.startsWith(root)).toBe(false);
       });
     });
   }

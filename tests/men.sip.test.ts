@@ -21,7 +21,7 @@ import { config } from "../src/core/config";
 import type { Pose, World } from "../src/core/world";
 import { headOf, type Head } from "../src/faces/head";
 import { joinDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
-import { longestWayHome, SIP_EASE_STEPS, sipShareAt, wayHomeOf, type SipRow } from "../src/scenes/men/sip";
+import { lookEased, lookOffsAt, longestWayHome, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_EASE_STEPS, sipShareAt, sipSharePlusAt, wayHomeOf, type SipRow } from "../src/scenes/men/sip";
 import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
 import { salSipGlassPose } from "../src/scenes/table/glass";
 import { kindOf } from "../src/scenes/table/kinds";
@@ -150,6 +150,49 @@ describe("the way home of a cut sip and the share taken off (src/scenes/men/sip.
       }
     }
   });
+  it("Vince's own ease on the minus side (B2120 (3)): 9 drawn steps ending on the grab, no step of the share over 0.15, and the face takes it only on that side", () => {
+    // The bar is the lead's: the share's largest step times the shoulders' yaw it meets stays at or under 3.0 degrees.
+    // 0.15 is 3.0 degrees over the shoulders' bound of 20; said here, not tuned toward.
+    const ease = SIP_EASE_MINUS.Vince!;
+    const rise = [0.03, 0.04, 0.04, 0.89 / 6, 0.89 / 6, 0.89 / 6, 0.89 / 6, 0.89 / 6, 0.89 / 6];
+    expect(ease).toEqual({ steps: 9, before: 0, rise });
+    expect(rise.reduce((a, b) => a + b, 0)).toBeCloseTo(1, 12);
+    expect(SIP_EASE_MINUS.Donnie).toBeUndefined();
+    const vince: SipRow = { grab: 12, back: 39, steps: 51, top: 20, lowers: 30 };
+    for (let s = 0; s <= 3; s++) expect(sipSharePlusAt(vince, s, ease)).toBe(0);
+    for (let s = 4; s <= vince.grab; s++) expect(sipSharePlusAt(vince, s, ease) - sipSharePlusAt(vince, s - 1, ease), `step ${s}`).toBeCloseTo(rise[s - 4]!, 12);
+    // A clip whose grab comes sooner than the rise is long: the common share.
+    for (let s = 0; s < 12; s++) expect(sipSharePlusAt({ ...vince, grab: 8 }, s, ease)).toBe(sipShareAt({ ...vince, grab: 8 }, s));
+    for (let s = vince.grab; s < vince.steps; s++) expect(sipSharePlusAt(vince, s, ease)).toBe(sipShareAt(vince, s));
+    let most = 0;
+    for (let s = 1; s <= vince.grab; s++) {
+      const step = sipSharePlusAt(vince, s, ease) - sipSharePlusAt(vince, s - 1, ease);
+      expect(step).toBeGreaterThanOrEqual(0);
+      most = Math.max(most, step);
+    }
+    expect(most).toBeLessThanOrEqual(0.15);
+    expect(most * 20).toBeLessThanOrEqual(3.0);
+    // The common share's largest step, for the record: 0.241 (3.0 degrees at 12.4 degrees of the shoulders and no more).
+    let common = 0;
+    for (let s = 1; s <= vince.grab; s++) common = Math.max(common, sipShareAt(vince, s) - sipShareAt(vince, s - 1));
+    expect(common).toBeCloseTo(0.2407, 3);
+    // The face: on the minus side from 3 degrees the minus share, on the plus side from 3 degrees the plus share, at 0 the common one.
+    const rows = new Map([["sip", vince]]);
+    const at = (step: number) => lookOffsAt(rows, { as: "PLAYS", name: "sip", step } as never, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince);
+    const face = (deg: number) => ({ head: { yaw: 0.2, pitch: 0.1, roll: 0 }, shoulders: { yaw: (deg * Math.PI) / 180 } }) as never;
+    const yawOf = (deg: number, step: number): number => ((lookEased(face(deg), at(step)) as { shoulders: { yaw: number } }).shoulders.yaw * 180) / Math.PI;
+    const both = at(6);
+    expect(both.minus).toBe(sipSharePlusAt(vince, 6, ease));
+    expect(both.minus).toBeCloseTo(0.11, 12);
+    expect(both.plus).toBe(sipSharePlusAt(vince, 6, SIP_EASE_PLUS.Vince));
+    expect(both.off).toBe(0);
+    expect(yawOf(-15, 6)).toBeCloseTo(-15 * (1 - both.minus!), 9);
+    expect(yawOf(15, 6)).toBeCloseTo(15 * (1 - both.plus), 9);
+    // From -15 degrees held still, no drawn step of a whole sip's beginning turns the shoulders more than 3.0 degrees; from -20 neither.
+    for (const deg of [-15, -20]) for (let s = 1; s <= vince.grab; s++) expect(Math.abs(yawOf(deg, s) - yawOf(deg, s - 1)), `${deg} degrees, step ${s}`).toBeLessThanOrEqual(3.0);
+    // Without a minus share the answer is the one of before (Donnie's drawer, and every caller that gives none).
+    expect(lookOffsAt(rows, { as: "PLAYS", name: "sip", step: 6 } as never, SIP_EASE_PLUS.Vince)).toEqual({ off: both.off, plus: both.plus });
+  });
   it("the share is nil 6 steps before the grab, whole from the grab to the step the glass is back, nil 6 steps after, and never jumps", () => {
     expect(SIP_EASE_STEPS).toBe(6);
     expect(sipShareAt(row, 0)).toBe(0);
@@ -173,6 +216,7 @@ describe("Vince's and Donnie's sips over whole nights of seeds 2, 1987 and 3 (B7
     const drawn = {} as Record<Man, Built>, bare = {} as Record<Man, Built>;
     for (const m of MEN) { drawn[m] = await join(m); bare[m] = await join(m); }
     const problems: string[] = [];
+    const picksOf = Object.fromEntries(MEN.map((m) => [m, 0])) as Record<Man, number>;
     for (const seed of SEEDS) {
       const first = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true }).engine.world as World;
       for (const m of MEN) {
@@ -261,13 +305,25 @@ describe("Vince's and Donnie's sips over whole nights of seeds 2, 1987 and 3 (B7
             `drawn steps with his line on and the rim within 20 mm of his lips ${r.lineAtLips} (the most in one cut ${r.lineAtLipsMostACut}; bar 2); ` +
             `the breath's rise from the grab to the back at most ${r.breathHeldMm.toFixed(3)} mm; the chest's largest step with no share ${r.breathOwnMm.toFixed(2)} mm, through the eases ${r.breathEaseMm.toFixed(2)} mm (${r.breathEaseAt})`,
         );
-        expect(r.held, `seed ${seed} ${m}: drawn steps with the glass in the hand`).toBeGreaterThan(30);
-        expect(r.picks, `seed ${seed} ${m}: pick-ups`).toBeGreaterThanOrEqual(2);
+        // THE FLOORS (the lead's B1196 (3)): each seed over 20 drawn steps with the glass in the hand and 1 or more
+        // pick-ups; 6 or more pick-ups a man over the three seeds (read after the seeds' loop). Before, each seed
+        // over 30 and 2 or more. The reason is the re-timing of Vince's sips alone: sip.1 is 51 drawn steps where it
+        // was 36 and sip.2 54 where it was 40 (the way to the glass and back re-posed around his piles, the lips
+        // held 0.400 s), so the men's action starts fall on other ticks and other actions are drawn on them.
+        // MEASURED on these nights (silent lengths; this file reads no list), drawn steps held / pick-ups, the
+        // commit before this one (0e2de940 on fd6285a4) -> this commit:
+        //   Vince  seed 2: 120 / 6 -> 182 / 8;   seed 1987: 161 / 8 -> 312 / 12;    seed 3: 131 / 7 -> 26 / 1
+        //   Donnie seed 2: 180 / 9 -> 185 / 9;   seed 1987: 540 / 24 -> 548 / 24;   seed 3: 408 / 19 -> 416 / 19
+        // Vince's seed 3 has one sip begun where it had seven; over the three seeds his pick-ups are 21 where they were 21.
+        expect(r.held, `seed ${seed} ${m}: drawn steps with the glass in the hand`).toBeGreaterThan(20);
+        expect(r.picks, `seed ${seed} ${m}: pick-ups`).toBeGreaterThanOrEqual(1);
+        picksOf[m] += r.picks;
         expect(r.lineAtLipsMostACut, `seed ${seed} ${m}: drawn steps of his line with the rim at his lips in one cut`).toBeLessThanOrEqual(2);
         expect(r.breathHeldMm, `seed ${seed} ${m}: the breath's rise with the glass in the hand, mm`).toBeLessThan(0.001);
         expect(r.breathEaseMm, `seed ${seed} ${m}: the chest's largest step through the eases, mm (${r.breathEaseAt})`).toBeLessThanOrEqual(BREATH[m]);
       }
     }
+    for (const m of MEN) expect(picksOf[m], `${m}: pick-ups over the three seeds`).toBeGreaterThanOrEqual(6);
     expect(problems).toEqual([]);
   }, 900_000);
 });

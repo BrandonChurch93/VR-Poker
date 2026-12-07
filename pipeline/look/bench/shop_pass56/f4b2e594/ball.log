@@ -1,0 +1,5 @@
+/tmp/stepA/draw/after/ball_seat_rough.png  commit f4b2e594cac25a773747cefe3c8e0fafb24d7317
+asked 1 buys (ball); frame 560; things of the shop drawn by a shape of their own: 0 ()
+whole frame 90 draws, 188733 triangles; lamp {"on":true,"level":1,"pulls":0}; stood by the tool 0; one shadow shape {"things":1,"triangles":720,"made":1,"layersMask":1,"visible":true}; one still shape {"things":1,"corners":425,"triangles":720,"made":1,"casts":false,"visible":true}; shapes of bought things casting by themselves 0; the shop with no thing in view 0 draws
+the shop alone 2 draws (1 of them in the lamp's shadow pass; 1 without), 1450 triangles; its bought things alone 0 draws
+exit 0 in 33 s

@@ -2,19 +2,19 @@
  "id": "C6.07",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 2.59,
+ "frames": 156,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.C6.07.timing.passed",
+  "file": "public/audio/opus/voice/C6.07.json",
+  "sha": "0553aee9cd49cc5c"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,8 +22,8 @@
    "word": "Don't",
    "sounds": "D OW1 N T",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.413
+   "start": 2.01,
+   "end": 2.33
   }
  ],
  "sounds": [
@@ -32,38 +32,46 @@
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.137
+   "start": 1.948,
+   "end": 2.065
   },
   {
    "word": 0,
    "sound": "OW1",
    "closed": false,
    "teeth": false,
-   "start": 0.137,
-   "end": 0.291
+   "start": 2.065,
+   "end": 2.213
   },
   {
    "word": 0,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.291,
-   "end": 0.356
+   "start": 2.213,
+   "end": 2.275
   },
   {
    "word": 0,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.356,
-   "end": 0.413
+   "start": 2.275,
+   "end": 2.33
   }
  ],
  "closures": 0,
  "lipToTeeth": 0,
  "pastTop": 0,
- "wordless": [],
+ "wordless": [
+  {
+   "sound": "cough",
+   "size": 0.561,
+   "from": 1,
+   "to": 118,
+   "pulses": 4
+  }
+ ],
  "leanedOn": [
   "Don't"
  ],
@@ -76,5 +84,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/C6.07.wav"
 }

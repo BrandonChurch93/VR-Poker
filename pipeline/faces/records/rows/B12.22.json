@@ -2,19 +2,19 @@
  "id": "B12.22",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 1.733,
- "frames": 105,
+ "silent": false,
+ "seconds": 2.09,
+ "frames": 126,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.B12.22.timing.passed",
+  "file": "public/audio/opus/voice/B12.22.json",
+  "sha": "dfe516792ccf1263"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 2,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,36 +22,36 @@
    "word": "Look",
    "sounds": "L UH1 K",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.296
+   "start": 0.13,
+   "end": 0.37
   },
   {
    "word": "who",
    "sounds": "HH UW1",
    "from": "dictionary",
-   "start": 0.35,
-   "end": 0.512
+   "start": 0.45,
+   "end": 0.61
   },
   {
    "word": "found",
    "sounds": "F AW1 N D",
    "from": "dictionary",
-   "start": 0.566,
-   "end": 0.836
+   "start": 0.77,
+   "end": 1.01
   },
   {
    "word": "some",
    "sounds": "S AH1 M",
    "from": "dictionary",
-   "start": 0.89,
-   "end": 1.106
+   "start": 1.09,
+   "end": 1.33
   },
   {
    "word": "money",
    "sounds": "M AH1 N IY0",
    "from": "dictionary",
-   "start": 1.159,
-   "end": 1.429
+   "start": 1.41,
+   "end": 1.89
   }
  ],
  "sounds": [
@@ -60,137 +60,137 @@
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.132
+   "start": 0.068,
+   "end": 0.188
   },
   {
    "word": 0,
    "sound": "UH1",
    "closed": false,
    "teeth": false,
-   "start": 0.132,
-   "end": 0.244
+   "start": 0.188,
+   "end": 0.312
   },
   {
    "word": 0,
    "sound": "K",
    "closed": false,
    "teeth": false,
-   "start": 0.244,
-   "end": 0.296
+   "start": 0.312,
+   "end": 0.37
   },
   {
    "word": 1,
    "sound": "HH",
    "closed": false,
    "teeth": false,
-   "start": 0.35,
-   "end": 0.384
+   "start": 0.45,
+   "end": 0.484
   },
   {
    "word": 1,
    "sound": "UW1",
    "closed": false,
    "teeth": false,
-   "start": 0.384,
-   "end": 0.512
+   "start": 0.484,
+   "end": 0.61
   },
   {
    "word": 2,
    "sound": "F",
    "closed": false,
    "teeth": true,
-   "start": 0.566,
-   "end": 0.627
+   "start": 0.708,
+   "end": 0.825
   },
   {
    "word": 2,
    "sound": "AW1",
    "closed": false,
    "teeth": false,
-   "start": 0.627,
-   "end": 0.744
+   "start": 0.825,
+   "end": 0.928
   },
   {
    "word": 2,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.744,
-   "end": 0.793
+   "start": 0.928,
+   "end": 0.972
   },
   {
    "word": 2,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.793,
-   "end": 0.836
+   "start": 0.972,
+   "end": 1.01
   },
   {
    "word": 3,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.89,
-   "end": 0.955
+   "start": 1.09,
+   "end": 1.163
   },
   {
    "word": 3,
    "sound": "AH1",
    "closed": false,
    "teeth": false,
-   "start": 0.955,
-   "end": 1.053
+   "start": 1.163,
+   "end": 1.272
   },
   {
    "word": 3,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 1.053,
-   "end": 1.106
+   "start": 1.272,
+   "end": 1.33
   },
   {
    "word": 4,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 1.159,
-   "end": 1.212
+   "start": 1.41,
+   "end": 1.503
   },
   {
    "word": 4,
    "sound": "AH1",
    "closed": false,
    "teeth": false,
-   "start": 1.212,
-   "end": 1.309
+   "start": 1.503,
+   "end": 1.676
   },
   {
    "word": 4,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 1.309,
-   "end": 1.361
+   "start": 1.676,
+   "end": 1.769
   },
   {
    "word": 4,
    "sound": "IY0",
    "closed": false,
    "teeth": false,
-   "start": 1.361,
-   "end": 1.429
+   "start": 1.769,
+   "end": 1.89
   }
  ],
- "closures": 2,
+ "closures": 1,
  "lipToTeeth": 1,
  "pastTop": 0,
  "wordless": [],
  "leanedOn": [
-  "found",
-  "money"
+  "Look",
+  "who"
  ],
  "mood": [
   [
@@ -201,5 +201,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/B12.22.wav"
 }

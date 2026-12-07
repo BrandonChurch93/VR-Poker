@@ -1,0 +1,25 @@
+{
+ "still/each21_eyes_nt_twoeyes_rough.png": {
+  "a": "22d2c403/still/each21_eyes_nt_twoeyes_rough.png",
+  "b": "2e10136b/still/each21_eyes_nt_twoeyes_rough.png",
+  "size": [
+   1280,
+   720
+  ],
+  "pixels": 921600,
+  "over0": 0,
+  "over8": 0,
+  "over32": 0,
+  "largestStep": 0,
+  "leftHalf": {
+   "pixels": 460800,
+   "over0": 0,
+   "largestStep": 0
+  },
+  "rightHalf": {
+   "pixels": 460800,
+   "over0": 0,
+   "largestStep": 0
+  }
+ }
+}

@@ -2,19 +2,19 @@
  "id": "A7.12",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.75,
+ "frames": 46,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.A7.12.timing.passed",
+  "file": "public/audio/opus/voice/A7.12.json",
+  "sha": "a4fcd72234845747"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,8 +22,8 @@
    "word": "Mine",
    "sounds": "M AY1 N",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.347
+   "start": 0.122,
+   "end": 0.466
   }
  ],
  "sounds": [
@@ -32,24 +32,24 @@
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.141
+   "start": 0.06,
+   "end": 0.139
   },
   {
    "word": 0,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.141,
-   "end": 0.286
+   "start": 0.139,
+   "end": 0.387
   },
   {
    "word": 0,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.286,
-   "end": 0.347
+   "start": 0.387,
+   "end": 0.466
   }
  ],
  "closures": 1,
@@ -68,5 +68,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/A7.12.wav"
 }

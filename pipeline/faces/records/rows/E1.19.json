@@ -2,19 +2,19 @@
  "id": "E1.19",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.6,
- "frames": 97,
+ "silent": false,
+ "seconds": 1.88,
+ "frames": 114,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.E1.19.timing.passed",
+  "file": "public/audio/opus/voice/E1.19.json",
+  "sha": "29f54dcf93328847"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 2,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,36 +22,36 @@
    "word": "And",
    "sounds": "AH0 N D",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.239
+   "start": 0.101,
+   "end": 0.251
   },
   {
    "word": "don't",
    "sounds": "D OW1 N T",
    "from": "dictionary",
-   "start": 0.292,
-   "end": 0.556
+   "start": 0.384,
+   "end": 0.667
   },
   {
    "word": "touch",
    "sounds": "T AH1 CH",
    "from": "dictionary",
-   "start": 0.609,
-   "end": 0.874
+   "start": 0.849,
+   "end": 1.092
   },
   {
    "word": "the",
    "sounds": "DH AH0",
    "from": "dictionary",
-   "start": 0.927,
-   "end": 1.085
+   "start": 1.213,
+   "end": 1.313
   },
   {
    "word": "pot",
    "sounds": "P AA1 T",
    "from": "dictionary",
-   "start": 1.138,
-   "end": 1.297
+   "start": 1.395,
+   "end": 1.718
   }
  ],
  "sounds": [
@@ -60,120 +60,120 @@
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.145
+   "start": 0.039,
+   "end": 0.163
   },
   {
    "word": 0,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.145,
-   "end": 0.195
+   "start": 0.163,
+   "end": 0.21
   },
   {
    "word": 0,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.195,
-   "end": 0.239
+   "start": 0.21,
+   "end": 0.251
   },
   {
    "word": 1,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.292,
-   "end": 0.337
+   "start": 0.384,
+   "end": 0.432
   },
   {
    "word": 1,
    "sound": "OW1",
    "closed": false,
    "teeth": false,
-   "start": 0.337,
-   "end": 0.459
+   "start": 0.432,
+   "end": 0.563
   },
   {
    "word": 1,
    "sound": "N",
    "closed": false,
    "teeth": false,
-   "start": 0.459,
-   "end": 0.511
+   "start": 0.563,
+   "end": 0.619
   },
   {
    "word": 1,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.511,
-   "end": 0.556
+   "start": 0.619,
+   "end": 0.667
   },
   {
    "word": 2,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.609,
-   "end": 0.667
+   "start": 0.787,
+   "end": 0.902
   },
   {
    "word": 2,
    "sound": "AH1",
    "closed": false,
    "teeth": false,
-   "start": 0.667,
-   "end": 0.791
+   "start": 0.902,
+   "end": 1.016
   },
   {
    "word": 2,
    "sound": "CH",
    "closed": false,
    "teeth": false,
-   "start": 0.791,
-   "end": 0.874
+   "start": 1.016,
+   "end": 1.092
   },
   {
    "word": 3,
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 0.927,
-   "end": 1.004
+   "start": 1.213,
+   "end": 1.262
   },
   {
    "word": 3,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 1.004,
-   "end": 1.085
+   "start": 1.262,
+   "end": 1.313
   },
   {
    "word": 4,
    "sound": "P",
    "closed": true,
    "teeth": false,
-   "start": 1.138,
-   "end": 1.177
+   "start": 1.395,
+   "end": 1.473
   },
   {
    "word": 4,
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 1.177,
-   "end": 1.259
+   "start": 1.473,
+   "end": 1.64
   },
   {
    "word": 4,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 1.259,
-   "end": 1.297
+   "start": 1.64,
+   "end": 1.718
   }
  ],
  "closures": 1,
@@ -181,7 +181,7 @@
  "pastTop": 0,
  "wordless": [],
  "leanedOn": [
-  "touch"
+  "don't"
  ],
  "mood": [
   [
@@ -192,5 +192,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/levelled/E1.19.wav"
 }

@@ -23,6 +23,21 @@ export interface HandMore {
   around?: number;
   /** This hold is a whole-hand core grip (grips.ts, wrapGrip): the thing was taken with its own axis across the palm. */
   wrapped?: boolean;
+  /** This hold was given from the hand's waiting place to a thing past the reach (reach.ts, STROKE_BACK): the thing comes into the grip in the stroke's ticks. Absent on every other hold. */
+  byStroke?: boolean;
+  /**
+   * The thing this hand asked back by the table's slide (port.slideBack; the lead's B1366, 3): its id, the tick its
+   * way ends, and where it then lies [x, z]. The hold is not given before that tick. Absent before any.
+   */
+  slide?: { id: string; until: number; ends: [number, number]; arrives: boolean };
+  /**
+   * THE PLACE THE HAND NAMES FOR THE THING IT LETS GO (the lead's B1908, 2 and B1909): the thing's id, the place across
+   * the felt [x, z] the source named on its input (HandInput.sentTo) and the tick of the let-go. Here on that one
+   * tick only; the table reads it at the release. Absent on every other tick and for a let-go with no place named.
+   */
+  sentTo?: { id: string; at: [number, number]; tick: number };
+  /** The fingers' curls at the tick the stroke in reverse gave the hold: they close from these as the thing comes (the lead's B1366, 4). */
+  curlFrom?: FiveFingers;
   /** The tick the fingers last closed (a pinch or a fist began), -1 before any. */
   closedAt: number;
   /** 0 empty or settled into the grip; 1 the first stage of a flat thing (fingertips slide it up off the felt); 2 closing into the grip. */
@@ -121,6 +136,8 @@ export interface HandsMore {
   right: HandMore;
   watch: WatchMore;
   reader: ReaderMore;
+  /** Places a source named (HandInput.sentTo) on a tick on which that hand let nothing go: dropped, and counted here. Absent until the first. */
+  sentToDropped?: number;
   /** Strikes on the felt that landed THIS tick, for the table's event and the sound. Emptied each tick. */
   knocks: { side: HandSide; at: Vec3; speed: number }[];
   /**

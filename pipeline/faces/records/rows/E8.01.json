@@ -2,19 +2,19 @@
  "id": "E8.01",
  "man": "Donnie",
  "route": "letters",
- "silent": true,
- "seconds": 1.867,
- "frames": 113,
+ "silent": false,
+ "seconds": 2.36,
+ "frames": 143,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.E8.01.timing.passed",
+  "file": "public/audio/opus/voice/E8.01.json",
+  "sha": "5d7a95ce0495b587"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 3,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,36 +22,36 @@
    "word": "Psst",
    "sounds": "P S T",
    "from": "own list",
-   "start": 0.08,
-   "end": 0.3
+   "start": 0.03,
+   "end": 0.282
   },
   {
    "word": "pal",
    "sounds": "P AE1 L",
    "from": "dictionary",
-   "start": 0.409,
-   "end": 0.574
+   "start": 0.504,
+   "end": 0.706
   },
   {
    "word": "watch",
    "sounds": "W AA1 CH",
    "from": "dictionary",
-   "start": 0.739,
-   "end": 1.013
+   "start": 1.23,
+   "end": 1.432
   },
   {
    "word": "the",
    "sounds": "DH AH0",
    "from": "dictionary",
-   "start": 1.068,
-   "end": 1.233
+   "start": 1.533,
+   "end": 1.633
   },
   {
    "word": "cigar",
    "sounds": "S IH0 G AA1 R",
    "from": "dictionary",
-   "start": 1.287,
-   "end": 1.562
+   "start": 1.674,
+   "end": 2.098
   }
  ],
  "sounds": [
@@ -60,128 +60,128 @@
    "sound": "P",
    "closed": true,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.144
+   "start": 0,
+   "end": 0.067
   },
   {
    "word": 0,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.144,
-   "end": 0.235
+   "start": 0.067,
+   "end": 0.209
   },
   {
    "word": 0,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.235,
-   "end": 0.3
+   "start": 0.209,
+   "end": 0.282
   },
   {
    "word": 1,
    "sound": "P",
    "closed": true,
    "teeth": false,
-   "start": 0.409,
-   "end": 0.449
+   "start": 0.442,
+   "end": 0.521
   },
   {
    "word": 1,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.449,
-   "end": 0.534
+   "start": 0.521,
+   "end": 0.657
   },
   {
    "word": 1,
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.534,
-   "end": 0.574
+   "start": 0.657,
+   "end": 0.706
   },
   {
    "word": 2,
    "sound": "W",
    "closed": false,
    "teeth": false,
-   "start": 0.739,
-   "end": 0.792
+   "start": 1.168,
+   "end": 1.269
   },
   {
    "word": 2,
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 0.792,
-   "end": 0.924
+   "start": 1.269,
+   "end": 1.367
   },
   {
    "word": 2,
    "sound": "CH",
    "closed": false,
    "teeth": false,
-   "start": 0.924,
-   "end": 1.013
+   "start": 1.367,
+   "end": 1.432
   },
   {
    "word": 3,
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 1.068,
-   "end": 1.148
+   "start": 1.533,
+   "end": 1.582
   },
   {
    "word": 3,
    "sound": "AH0",
    "closed": false,
    "teeth": false,
-   "start": 1.148,
-   "end": 1.233
+   "start": 1.582,
+   "end": 1.633
   },
   {
    "word": 4,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 1.287,
-   "end": 1.343
+   "start": 1.674,
+   "end": 1.76
   },
   {
    "word": 4,
    "sound": "IH0",
    "closed": false,
    "teeth": false,
-   "start": 1.343,
-   "end": 1.401
+   "start": 1.76,
+   "end": 1.85
   },
   {
    "word": 4,
    "sound": "G",
    "closed": false,
    "teeth": false,
-   "start": 1.401,
-   "end": 1.44
+   "start": 1.85,
+   "end": 1.91
   },
   {
    "word": 4,
    "sound": "AA1",
    "closed": false,
    "teeth": false,
-   "start": 1.44,
-   "end": 1.523
+   "start": 1.91,
+   "end": 2.038
   },
   {
    "word": 4,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 1.523,
-   "end": 1.562
+   "start": 2.038,
+   "end": 2.098
   }
  ],
  "closures": 2,
@@ -191,7 +191,7 @@
  "leanedOn": [
   "Psst",
   "pal",
-  "watch"
+  "cigar"
  ],
  "mood": [
   [
@@ -202,5 +202,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/E8.01.wav"
 }

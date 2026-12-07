@@ -1,0 +1,138 @@
+{
+ "film": [
+  {
+   "index": "7h upper-left",
+   "box": [
+    101,
+    543,
+    221,
+    663
+   ],
+   "inkShare": 0.0976,
+   "handColourShare": 0.0
+  },
+  {
+   "index": "4h upper-left",
+   "box": [
+    225,
+    365,
+    345,
+    485
+   ],
+   "inkShare": 0.1101,
+   "handColourShare": 0.0004
+  },
+  {
+   "index": "2s upper-left",
+   "box": [
+    390,
+    233,
+    510,
+    353
+   ],
+   "inkShare": 0.0708,
+   "handColourShare": 0.0028
+  },
+  {
+   "index": "3h upper-left",
+   "box": [
+    584,
+    166,
+    704,
+    286
+   ],
+   "inkShare": 0.106,
+   "handColourShare": 0.0
+  },
+  {
+   "index": "5h upper-left",
+   "box": [
+    797,
+    155,
+    917,
+    275
+   ],
+   "inkShare": 0.1099,
+   "handColourShare": 0.0
+  },
+  {
+   "index": "5h lower-right",
+   "box": [
+    1002,
+    543,
+    1122,
+    663
+   ],
+   "inkShare": 0.0198,
+   "handColourShare": 0.1123
+  }
+ ],
+ "rough": [
+  {
+   "index": "7h upper-left",
+   "box": [
+    49,
+    261,
+    105,
+    317
+   ],
+   "inkShare": 0.1279,
+   "handColourShare": 0.0061
+  },
+  {
+   "index": "4h upper-left",
+   "box": [
+    108,
+    175,
+    164,
+    231
+   ],
+   "inkShare": 0.1569,
+   "handColourShare": 0.0217
+  },
+  {
+   "index": "2s upper-left",
+   "box": [
+    187,
+    112,
+    243,
+    168
+   ],
+   "inkShare": 0.1154,
+   "handColourShare": 0.0268
+  },
+  {
+   "index": "3h upper-left",
+   "box": [
+    280,
+    80,
+    336,
+    136
+   ],
+   "inkShare": 0.125,
+   "handColourShare": 0.0067
+  },
+  {
+   "index": "5h upper-left",
+   "box": [
+    383,
+    75,
+    439,
+    131
+   ],
+   "inkShare": 0.1537,
+   "handColourShare": 0.0099
+  },
+  {
+   "index": "5h lower-right",
+   "box": [
+    481,
+    261,
+    537,
+    317
+   ],
+   "inkShare": 0.0501,
+   "handColourShare": 0.1865
+  }
+ ]
+}

@@ -2,19 +2,19 @@
  "id": "G4.01",
  "man": "Donnie",
  "route": "letters",
- "silent": true,
- "seconds": 1.4,
- "frames": 85,
+ "silent": false,
+ "seconds": 2.5,
+ "frames": 151,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.G4.01.timing.passed",
+  "file": "public/audio/opus/voice/G4.01.json",
+  "sha": "cae92be84d849322"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 3,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,29 +22,29 @@
    "word": "Is",
    "sounds": "IH1 Z",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.182
+   "start": 0.141,
+   "end": 0.241
   },
   {
    "word": "that",
    "sounds": "DH AE1 T",
    "from": "dictionary",
-   "start": 0.233,
-   "end": 0.437
+   "start": 0.343,
+   "end": 0.585
   },
   {
    "word": "my",
    "sounds": "M AY1",
    "from": "dictionary",
-   "start": 0.488,
-   "end": 0.59
+   "start": 0.847,
+   "end": 1.069
   },
   {
    "word": "hairspray",
    "sounds": "HH EH1 R S P R EY2",
    "from": "dictionary",
-   "start": 0.64,
-   "end": 1.099
+   "start": 1.452,
+   "end": 2.339
   }
  ],
  "sounds": [
@@ -53,112 +53,112 @@
    "sound": "IH1",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.141
+   "start": 0.079,
+   "end": 0.201
   },
   {
    "word": 0,
    "sound": "Z",
    "closed": false,
    "teeth": false,
-   "start": 0.141,
-   "end": 0.182
+   "start": 0.201,
+   "end": 0.241
   },
   {
    "word": 1,
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 0.233,
-   "end": 0.297
+   "start": 0.343,
+   "end": 0.419
   },
   {
    "word": 1,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.297,
-   "end": 0.392
+   "start": 0.419,
+   "end": 0.532
   },
   {
    "word": 1,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.392,
-   "end": 0.437
+   "start": 0.532,
+   "end": 0.585
   },
   {
    "word": 2,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 0.488,
-   "end": 0.518
+   "start": 0.785,
+   "end": 0.864
   },
   {
    "word": 2,
    "sound": "AY1",
    "closed": false,
    "teeth": false,
-   "start": 0.518,
-   "end": 0.59
+   "start": 0.864,
+   "end": 1.069
   },
   {
    "word": 3,
    "sound": "HH",
    "closed": false,
    "teeth": false,
-   "start": 0.64,
-   "end": 0.667
+   "start": 1.39,
+   "end": 1.503
   },
   {
    "word": 3,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 0.667,
-   "end": 0.767
+   "start": 1.503,
+   "end": 1.696
   },
   {
    "word": 3,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.767,
-   "end": 0.813
+   "start": 1.696,
+   "end": 1.786
   },
   {
    "word": 3,
    "sound": "S",
    "closed": false,
    "teeth": false,
-   "start": 0.813,
-   "end": 0.88
+   "start": 1.786,
+   "end": 1.915
   },
   {
    "word": 3,
    "sound": "P",
    "closed": true,
    "teeth": false,
-   "start": 0.88,
-   "end": 0.926
+   "start": 1.915,
+   "end": 2.005
   },
   {
    "word": 3,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.926,
-   "end": 0.973
+   "start": 2.005,
+   "end": 2.095
   },
   {
    "word": 3,
    "sound": "EY2",
    "closed": false,
    "teeth": false,
-   "start": 0.973,
-   "end": 1.099
+   "start": 2.095,
+   "end": 2.339
   }
  ],
  "closures": 2,
@@ -167,6 +167,7 @@
  "wordless": [],
  "leanedOn": [
   "that",
+  "my",
   "hairspray"
  ],
  "mood": [
@@ -178,5 +179,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/G4.01.wav"
 }

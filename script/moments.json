@@ -10717,7 +10717,7 @@
      "kind": "line",
      "speaker": "Sal",
      "lands": "right away",
-     "repeat": "once",
+     "repeat": "plain",
      "nth": null,
      "needs": [],
      "after": [],

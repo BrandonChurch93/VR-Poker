@@ -2,19 +2,19 @@
  "id": "A9.13",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.87,
+ "frames": 53,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.A9.13.timing.passed",
+  "file": "public/audio/opus/voice/A9.13.json",
+  "sha": "a8bd1317556e2c2e"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,15 +22,15 @@
    "word": "Two",
    "sounds": "T UW1",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.28
+   "start": 0.06,
+   "end": 0.22
   },
   {
    "word": "pair",
    "sounds": "P EH1 R",
    "from": "dictionary",
-   "start": 0.347,
-   "end": 0.613
+   "start": 0.3,
+   "end": 0.62
   }
  ],
  "sounds": [
@@ -39,40 +39,40 @@
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.144
+   "start": 0,
+   "end": 0.111
   },
   {
    "word": 0,
    "sound": "UW1",
    "closed": false,
    "teeth": false,
-   "start": 0.144,
-   "end": 0.28
+   "start": 0.111,
+   "end": 0.22
   },
   {
    "word": 1,
    "sound": "P",
    "closed": true,
    "teeth": false,
-   "start": 0.347,
-   "end": 0.411
+   "start": 0.3,
+   "end": 0.377
   },
   {
    "word": 1,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 0.411,
-   "end": 0.549
+   "start": 0.377,
+   "end": 0.543
   },
   {
    "word": 1,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.549,
-   "end": 0.613
+   "start": 0.543,
+   "end": 0.62
   }
  ],
  "closures": 1,
@@ -80,7 +80,7 @@
  "pastTop": 0,
  "wordless": [],
  "leanedOn": [
-  "pair"
+  "Two"
  ],
  "mood": [
   [
@@ -91,5 +91,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/A9.13.wav"
 }

@@ -1,0 +1,192 @@
+{
+ "made": "Dec 5, 2026, 8:44 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "dfebd11895799acd05a348dde1972df35914d834",
+ "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+ "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "what": "live play: the pointer on a thing on the far felt, the button pressed and held; one still from the eyes at the tick the pressing hand's wrist is farthest from its shoulder",
+ "tier": "rough",
+ "preset": "hand.before-draw",
+ "format": "1360x765",
+ "query": {
+  "mode": "live",
+  "preset": "hand.before-draw"
+ },
+ "thing": "glass.Donnie",
+ "shoulderM": [
+  0.2,
+  1.04,
+  0.9
+ ],
+ "aimed": {
+  "tick": 5070,
+  "settledAfter": [
+   61,
+   61
+  ],
+  "pointer": [
+   0.290644717501424,
+   -0.2961115424727364
+  ],
+  "thingAt": [
+   0.398,
+   0.7825,
+   -0.143
+  ],
+  "rightWrist": [
+   0.3210728,
+   0.8495766,
+   0.3874774
+  ],
+  "leftWrist": [
+   -0.14,
+   0.825,
+   0.52
+  ],
+  "rightFromShoulderM": 0.5599992050692215,
+  "rightHolds": null
+ },
+ "now": {
+  "tick": 5107,
+  "ticksAfterTheDown": 37,
+  "rightWrist": [
+   0.3210728,
+   0.8495766,
+   0.3874774
+  ],
+  "rightFromShoulderM": 0.5599992050692215,
+  "rightHolds": null,
+  "leftWrist": [
+   -0.14,
+   0.825,
+   0.52
+  ],
+  "thingAt": [
+   0.398,
+   0.7825,
+   -0.143
+  ],
+  "thingHeldBy": null
+ },
+ "theWristIsTheFirstPagesAtThatTick": true,
+ "reading": {
+  "down": true,
+  "farthest": {
+   "after": 37,
+   "m": 0.5599992050692215,
+   "holds": null,
+   "wrist": [
+    0.3210728,
+    0.8495766,
+    0.3874774
+   ]
+  },
+  "firstTickHolding": null,
+  "atTheEndOf400": {
+   "after": 400,
+   "m": 0.5599992050692215,
+   "holds": null,
+   "wrist": [
+    0.3210728,
+    0.8495766,
+    0.3874774
+   ]
+  },
+  "everyTenth": [
+   [
+    10,
+    0.56,
+    null
+   ],
+   [
+    20,
+    0.56,
+    null
+   ],
+   [
+    30,
+    0.56,
+    null
+   ],
+   [
+    40,
+    0.56,
+    null
+   ],
+   [
+    50,
+    0.56,
+    null
+   ],
+   [
+    60,
+    0.56,
+    null
+   ],
+   [
+    70,
+    0.56,
+    null
+   ],
+   [
+    80,
+    0.56,
+    null
+   ],
+   [
+    90,
+    0.56,
+    null
+   ],
+   [
+    100,
+    0.56,
+    null
+   ],
+   [
+    110,
+    0.56,
+    null
+   ],
+   [
+    120,
+    0.56,
+    null
+   ]
+  ]
+ },
+ "drawn_from": {
+  "scratch_merge": "dfebd11895799acd05a348dde1972df35914d834 (never pushed)",
+  "light": "8c7ba5a32d334530d33b7111d102e8589c8ea897",
+  "heads": "048b3f94e44ed35f29e8019d5c703571b1911282",
+  "hands": "8de72526b2dea984b6ec017782a7ccc5e178ca5a"
+ },
+ "jpeg": "quality 90 of the still's PNG, same size",
+ "sleeve_read_from_this_jpeg": {
+  "size": [
+   1360,
+   765
+  ],
+  "columns680to1079": {
+   "pixels": 13264,
+   "lowestRow": 764,
+   "onTheBottom40Rows": 2528,
+   "onTheRight40Columns": 0
+  },
+  "columns680to1359": {
+   "pixels": 18388,
+   "lowestRow": 764,
+   "onTheBottom40Rows": 6091,
+   "onTheRight40Columns": 0
+  }
+ }
+}

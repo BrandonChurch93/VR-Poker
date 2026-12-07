@@ -1,3 +1,8 @@
+// B1953 (the lead, Dec 6, 2026): the lifted buy card gives a share of its own picture as light (CARD_OWN_LIGHT in
+// src/shop/draw3d.ts), on the material, where this file reads it. The row named below is reworded to what it is
+// for: no light of the card's own with the lamp out, and none where the card lies on the felt. It read the letter
+// of the material before (emissive colour 0, no emissiveMap). Seen failing first on a tree that gave the light at
+// lamp 0 and lying. Row: "audits all 18 mounted props and house card across both rough and film tiers with matching world placement bounds".
 import * as THREE from "three";
 import { describe, expect, it, vi } from "vitest";
 import { config } from "../src/core/config";
@@ -58,6 +63,7 @@ const makeMockCanvas = (width: number, height: number): RecordedCanvas => {
     restore: vi.fn(),
     translate: vi.fn(),
     rotate: vi.fn(),
+    scale: vi.fn(),
     beginPath: vi.fn(),
     closePath: vi.fn(),
     moveTo: vi.fn(),
@@ -139,6 +145,17 @@ interface PropAuditStats {
   readonly position: THREE.Vector3;
   readonly rotationY: number;
 }
+
+/** B1953: the house card where it lies on the felt gives no light of its own; the light it can give is its own picture's. */
+const assertCardGivesNoLight = (mat: THREE.Material, label: string): void => {
+  expect(mat, `${label} must be MeshStandardMaterial`).toBeInstanceOf(THREE.MeshStandardMaterial);
+  const std = mat as THREE.MeshStandardMaterial;
+  expect(std.emissiveIntensity, `${label} gives light of its own where it lies (intensity=${std.emissiveIntensity})`).toBe(0);
+  expect(std.emissiveMap, `${label}: the map of its own light must be its own picture`).toBe(std.map);
+  expect(Number.isFinite(std.roughness) && std.roughness >= 0 && std.roughness <= 1, `${label} roughness`).toBe(true);
+  expect(Number.isFinite(std.metalness) && std.metalness >= 0 && std.metalness <= 1, `${label} metalness`).toBe(true);
+  expect(Number.isFinite(std.opacity) && std.opacity > 0 && std.opacity <= 1, `${label} opacity`).toBe(true);
+};
 
 const assertZeroEmissive = (mat: THREE.Material, label: string): void => {
   expect(mat, `${label} must be MeshStandardMaterial`).toBeInstanceOf(THREE.MeshStandardMaterial);
@@ -418,7 +435,7 @@ describe("Shop Pass 17: 18-prop 3D material, geometry & draw-call audit", () => 
       const cardMats = [drawer.cardMesh.material as THREE.MeshStandardMaterial];
       expect(cardMats).toHaveLength(1);
       for (let i = 0; i < cardMats.length; i++) {
-        assertZeroEmissive(cardMats[i], `${tier}:house_card:face[${i}]`);
+        assertCardGivesNoLight(cardMats[i], `${tier}:house_card:face[${i}]`);
       }
       const faceTex = cardMats[0].map!;
       expect(faceTex).toBeInstanceOf(THREE.CanvasTexture);

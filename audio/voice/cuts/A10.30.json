@@ -22,6 +22,119 @@
  "characters": [
   {
    "c": " ",
+   "start": 0.03,
+   "end": 0.03
+  },
+  {
+   "c": "A",
+   "start": 0.03,
+   "end": 0.256
+  },
+  {
+   "c": "w",
+   "start": 0.256,
+   "end": 0.483
+  },
+  {
+   "c": ",",
+   "start": 0.483,
+   "end": 0.483
+  },
+  {
+   "c": " ",
+   "start": 0.483,
+   "end": 0.725
+  },
+  {
+   "c": "m",
+   "start": 0.725,
+   "end": 0.906
+  },
+  {
+   "c": "a",
+   "start": 0.906,
+   "end": 1.087
+  },
+  {
+   "c": "n",
+   "start": 1.087,
+   "end": 1.268
+  },
+  {
+   "c": ".",
+   "start": 1.268,
+   "end": 1.268
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "firstTakeShips": {
+  "rule": "kit/addenda/009, section 5; the lead's mail B777 (1), Dec 5, 2026",
+  "heard": "A10.30: the row \"Aw, man.\"; small.en heard \"Oh, man.\"; medium.en heard \"Oh, man...\" (both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake)"
+ },
+ "wordTimes": [
+  {
+   "w": "Aw,",
+   "start": 0.03,
+   "end": 0.483
+  },
+  {
+   "w": "man.",
+   "start": 0.725,
+   "end": 1.268
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "placed by the forced aligner on the words the hearings wrote, put on the row's words by their place",
+  "by": "the forced aligner, given the words the hearings wrote",
+  "why": "the tool is not sure of \"Aw,\" (score 0.011, at 0.382 to 0.745 s), \"man.\" (score 0.001, at 1.228 to 1.288 s): its own score for the word is under 0.1; its 2 words were placed by the forced aligner given the words the hearings wrote (\"Oh, man.\"), each on the row's word in its place, at no cost (the lead's ruling B1368 (2), Dec 6, 2026, 1:15 AM MT: the forced aligner is given the words both hearings wrote and its times go on the row's words by their place; the caption stays (B1165)); the first word starts at the file's first sounding slice, 0.03 s, not at the aligner's 0.382 s (the lead's ruling B1368 (2), Dec 6, 2026, 1:15 AM MT: the first word starts at the file's first sounding slice and ends where the aligner ends it; a ruling, not a tool's reading)",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz, given the words the hearings (small.en, medium.en) wrote and not the row's own, which it could not place",
+  "heardWords": {
+   "rule": "the lead's ruling B1368 (2), Dec 6, 2026, 1:15 AM MT: the forced aligner is given the words both hearings wrote and its times go on the row's words by their place; the caption stays (B1165)",
+   "text": "Oh, man.",
+   "models": [
+    "small.en",
+    "medium.en"
+   ],
+   "scores": [
+    0.844,
+    0.206
+   ],
+   "firstWordStart": {
+    "from": 0.382,
+    "to": 0.03,
+    "rule": "the lead's ruling B1368 (2), Dec 6, 2026, 1:15 AM MT: the first word starts at the file's first sounding slice and ends where the aligner ends it; a ruling, not a tool's reading"
+   },
+   "note": "the forced aligner could not place the row's own words; two hearings wrote the same other words (`text`; STATED by tools, heard by nobody), and the aligner placed those (`scores`: its own score for each). Each of its words' times stands on the row's word in the same place; the row's letters are spread evenly over each word. The caption is the script's and is not changed (B1165). `firstWordStart`, where it stands: the first word's start is a ruling of the lead and not a tool's reading; UNKNOWN to the build what sounds between `to` and `from`. `movedBy` is the largest distance from the service's times as they came."
+  },
+  "cut": "16007bfb9565fad3",
+  "sound": {
+   "from": 0.03,
+   "to": 1.51
+  },
+  "firstWordAfterSound": 0,
+  "movedBy": {
+   "start": {
+    "w": "Aw,",
+    "by": 0.1,
+    "timing": 0.13,
+    "tool": 0.03
+   },
+   "end": {
+    "w": "Aw,",
+    "by": 0.033,
+    "timing": 0.45,
+    "tool": 0.483
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
    "start": 0.115,
    "end": 0.13
   },
@@ -65,38 +178,5 @@
    "start": 1.25,
    "end": 1.57
   }
- ],
- "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
- "firstTakeShips": {
-  "rule": "kit/addenda/009, section 5; the lead's mail B777 (1), Dec 5, 2026",
-  "heard": "A10.30: the row \"Aw, man.\"; small.en heard \"Oh, man.\"; medium.en heard \"Oh, man...\" (both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake)"
- },
- "wordTimes": [
-  {
-   "w": "Aw,",
-   "start": 0.13,
-   "end": 0.45
-  },
-  {
-   "w": "man.",
-   "start": 0.77,
-   "end": 1.25
-  }
- ],
- "timing": {
-  "passed": false,
-  "state": "not timed: the tool could not place the words",
-  "by": "the service's letter times as they came",
-  "why": "the tool is not sure of \"Aw,\" (score 0.011, at 0.382 to 0.745 s), \"man.\" (score 0.001, at 1.228 to 1.288 s): its own score for the word is under 0.1",
-  "rule": "kit/addenda/009, section 4 (M23)",
-  "toleranceSeconds": 0.1,
-  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
-  "cut": "16007bfb9565fad3",
-  "sound": {
-   "from": 0.03,
-   "to": 1.51
-  },
-  "firstWordAfterSound": 0.1
- }
+ ]
 }

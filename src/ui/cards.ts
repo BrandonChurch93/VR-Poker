@@ -21,6 +21,24 @@ import {
 } from "./lettering/lettering";
 import { speakerPortrait } from "./portraits";
 import { ui, type BackingKind } from "./tuning";
+import { getBakedBacking } from "../world/baked";
+
+const fillBacking = (
+  target: Pixels,
+  kind: BackingKind,
+  capPx: number,
+  standIn = false,
+  groundOverride?: Colour,
+): void => {
+  if (!standIn) {
+    const baked = getBakedBacking(kind, target.width, target.height, capPx, groundOverride);
+    if (baked && baked.length === target.data.length) {
+      target.data.set(baked);
+      return;
+    }
+  }
+  drawBacking(target, kind, capPx, standIn, groundOverride);
+};
 
 export interface WordCard {
   pixels: Pixels;
@@ -127,7 +145,7 @@ export const captionCard = (
   const minW = args.minWidthCaps ? Math.round(args.minWidthCaps * capPx) : 0;
   const width = Math.max(stdW, minW, edgeX * 2 + faceSize + gap + wordsWidth);
   const pixels = makePixels(width, height);
-  drawBacking(pixels, "soft", capPx, args.standIn);
+  fillBacking(pixels, "soft", capPx, args.standIn);
   if (c.captions.facePicture) {
     let portrait = args.face ?? speakerPortrait(args.speaker, Math.max(88, faceSize));
     const dim = args.portraitDim ?? 1;
@@ -194,7 +212,7 @@ export const handNameCard = (name: string, capPx: number, standIn = false): Word
   const width = edgeX * 2 + wordsWidth;
   const height = edgeY * 2 + Math.max(1, rows.length) * linePitchPx(capPx);
   const pixels = makePixels(width, height);
-  drawBacking(pixels, "soft", capPx, standIn);
+  fillBacking(pixels, "soft", capPx, standIn);
   for (let i = 0; i < rows.length; i++) {
     drawTextShadowed(pixels, rows[i], edgeX, baselineOf(edgeY, i, capPx), capPx, ui.backing.soft.ink);
   }
@@ -368,7 +386,7 @@ export const helpCard = (args: {
   const pixels = makePixels(width, height);
   // B484 (3) + B690 (2)(b): crisp ivory cardstock #f2eada (zero self-light, lit only by room)
   // paired with deep black #060504 bold ink to clear >= 4.5:1 on both rough and film tiers.
-  drawBacking(pixels, "card", capPx, args.standIn, [242, 234, 218]);
+  fillBacking(pixels, "card", capPx, args.standIn, [242, 234, 218]);
   applyPaperWear(pixels, capPx, { creaseY: foldCreaseY });
 
   const ink: Colour = [2, 2, 2];
@@ -660,7 +678,7 @@ export const rankingCard = (capPx: number, standIn = false, targetAspect?: numbe
 
   const pixels = makePixels(finalWidth, height);
   // B725 (2)(a): crisp matte ivory cardstock #f2ead8 (0% clipped >= 250, zero self-light) for >= 4.5:1 at seat.
-  drawBacking(pixels, "card", capPx, standIn, [242, 234, 216]);
+  fillBacking(pixels, "card", capPx, standIn, [242, 234, 216]);
   // B725 (2)(d): ringStain off word-bearing faces so no ring mark crosses Pair, High card, or footnote.
   applyPaperWear(pixels, capPx, { diagCrease: true, dogEar: true, ringStain: false });
 
@@ -764,7 +782,7 @@ export const rankingCardInsideLeft = (capPx: number, panelAspect = 0.105 / 0.145
   const r = copy.world.ranking;
   const L = foldedPanelLayout(capPx, panelAspect);
   const pixels = makePixels(L.width, L.height);
-  drawBacking(pixels, "card", capPx, false, [242, 234, 216]);
+  fillBacking(pixels, "card", capPx, false, [242, 234, 216]);
   applyPaperWear(pixels, capPx, { dogEar: true, ringStain: false });
 
   const ink: Colour = [4, 3, 2];
@@ -793,7 +811,7 @@ export const rankingCardInsideRight = (capPx: number, panelAspect = 0.105 / 0.14
   const r = copy.world.ranking;
   const L = foldedPanelLayout(capPx, panelAspect);
   const pixels = makePixels(L.width, L.height);
-  drawBacking(pixels, "card", capPx, false, [242, 234, 216]);
+  fillBacking(pixels, "card", capPx, false, [242, 234, 216]);
   applyPaperWear(pixels, capPx, { diagCrease: true, ringStain: false });
 
   const ink: Colour = [4, 3, 2];
@@ -823,7 +841,7 @@ export const rankingCardInsideRight = (capPx: number, panelAspect = 0.105 / 0.14
 export const rankingCardOutside = (capPx: number, panelAspect = 0.105 / 0.1454): WordCard => {
   const L = foldedPanelLayout(capPx, panelAspect);
   const pixels = makePixels(L.width, L.height);
-  drawBacking(pixels, "card", capPx, false, [182, 170, 146]);
+  fillBacking(pixels, "card", capPx, false, [182, 170, 146]);
   applyPaperWear(pixels, capPx, { diagCrease: true, dogEar: true, ringStain: true });
 
   const m = Math.round(Math.min(L.width, L.height) * 0.08);
@@ -851,6 +869,28 @@ export const rankingCardOutside = (capPx: number, panelAspect = 0.105 / 0.1454):
  * with classic bold numerals (12, 3, 6, 9), crisp hour indices, subtle age patina, and
  * high-contrast hands readable from the player's seat.
  */
+/** Single source of truth for the wristwatch's time on both rough and film tiers (B1240 1). */
+export interface WatchDialTime {
+  readonly second: number;
+  readonly totalSec: number;
+  readonly hrAngle: number;
+  readonly minAngle: number;
+  readonly secAngle: number;
+}
+
+/** Game clock starting at 10:10:35 (classic 10-and-2 hands wide apart, second hand clear of 12/3/6/9; B912 4) + whole elapsed seconds. */
+export const watchDialTime = (tick: number, tickHz: number): WatchDialTime => {
+  const second = Math.floor(Math.max(0, tick) / Math.max(1, tickHz));
+  const totalSec = 10 * 3600 + 10 * 60 + 35 + second;
+  return {
+    second,
+    totalSec,
+    hrAngle: (((totalSec / 3600) % 12) / 12) * Math.PI * 2 - Math.PI / 2,
+    minAngle: (((totalSec / 60) % 60) / 60) * Math.PI * 2 - Math.PI / 2,
+    secAngle: ((totalSec % 60) / 60) * Math.PI * 2 - Math.PI / 2,
+  };
+};
+
 export const watchFaceCard = (sizePx: number, tick: number, tickHz: number): Pixels => {
   const s = Math.max(64, Math.round(sizePx));
   const pixels = makePixels(s, s);
@@ -859,12 +899,7 @@ export const watchFaceCard = (sizePx: number, tick: number, tickHz: number): Pix
   const cy = (s - 1) / 2;
   const r = s * 0.485;
 
-  // Game clock starting at 10:10:35 (classic 10-and-2 hands wide apart, second hand clear of 12/3/6/9; B912 4) + elapsed time.
-  const sec = Math.max(0, tick) / Math.max(1, tickHz);
-  const totalSec = 10 * 3600 + 10 * 60 + 35 + sec;
-  const secAngle = ((totalSec % 60) / 60) * Math.PI * 2 - Math.PI / 2;
-  const minAngle = (((totalSec / 60) % 60) / 60) * Math.PI * 2 - Math.PI / 2;
-  const hrAngle = (((totalSec / 3600) % 12) / 12) * Math.PI * 2 - Math.PI / 2;
+  const { secAngle, minAngle, hrAngle } = watchDialTime(tick, tickHz);
 
   const clampB = (v: number) => {
     const n = Math.round(v);
@@ -1036,16 +1071,7 @@ export const watchFaceLume = (size: number, tick: number, tickHz = 60): Pixels =
   const cy = (s - 1) / 2;
   const r = s * 0.485;
 
-  const baseSec = 10 * 3600 + 10 * 60 + 35;
-  const elapsed = Math.max(0, tick) / Math.max(1, tickHz);
-  const totalSec = baseSec + elapsed;
-  const sec = Math.floor(totalSec) % 60;
-  const min = (totalSec / 60) % 60;
-  const hr = (totalSec / 3600) % 12;
-
-  const hrAngle = (hr / 12) * Math.PI * 2 - Math.PI / 2;
-  const minAngle = (min / 60) * Math.PI * 2 - Math.PI / 2;
-  const secAngle = (sec / 60) * Math.PI * 2 - Math.PI / 2;
+  const { hrAngle, minAngle, secAngle } = watchDialTime(tick, tickHz);
 
   // 1980s greenish-yellow lume for numerals 12, 3, 6, 9 matching watchFaceCard (B912 4).
   const numCap = Math.max(14, Math.round(s * 0.25));

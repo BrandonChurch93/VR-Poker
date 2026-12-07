@@ -2,7 +2,7 @@
 // This file has no three.js in it, so a test, a tool or a system can use it without a browser.
 // The head itself (three.js) is `./head`, the head on a man's body (three.js) is `./body`, the viewer is `./viewer`.
 export * from "./types";
-export { faceAt, blinkFace } from "./face";
+export { faceAt, blinkFace, reaimFaceEyes } from "./face";
 export { lineAt } from "./line";
 export { readPerformance, valuesAt, curveAt, closedAt, moodAt, lookMarkedAt, FORMAT_VERSION } from "./performance";
 export { pickSteps, digitsOf, framesOfDigits, shownFrame, phaseOf, stepCount, stepSpan } from "./step";

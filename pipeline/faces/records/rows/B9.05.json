@@ -2,19 +2,19 @@
  "id": "B9.05",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.333,
- "frames": 81,
+ "silent": false,
+ "seconds": 1.49,
+ "frames": 90,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.B9.05.timing.passed",
+  "file": "public/audio/opus/voice/B9.05.json",
+  "sha": "2a98b62b672d8f30"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,36 +22,36 @@
    "word": "Lou",
    "sounds": "L UW1",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.23
+   "start": 0.09,
+   "end": 0.33
   },
   {
    "word": "used",
    "sounds": "Y UW1 Z D",
    "from": "dictionary",
-   "start": 0.281,
-   "end": 0.481
+   "start": 0.41,
+   "end": 0.61
   },
   {
    "word": "to",
    "sounds": "T UW1",
    "from": "dictionary",
-   "start": 0.531,
-   "end": 0.632
+   "start": 0.65,
+   "end": 0.75
   },
   {
    "word": "do",
    "sounds": "D UW1",
    "from": "dictionary",
-   "start": 0.682,
-   "end": 0.782
+   "start": 0.81,
+   "end": 0.91
   },
   {
    "word": "that",
    "sounds": "DH AE1 T",
    "from": "dictionary",
-   "start": 0.832,
-   "end": 1.033
+   "start": 0.97,
+   "end": 1.29
   }
  ],
  "sounds": [
@@ -60,104 +60,104 @@
    "sound": "L",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.128
+   "start": 0.028,
+   "end": 0.166
   },
   {
    "word": 0,
    "sound": "UW1",
    "closed": false,
    "teeth": false,
-   "start": 0.128,
-   "end": 0.23
+   "start": 0.166,
+   "end": 0.33
   },
   {
    "word": 1,
    "sound": "Y",
    "closed": false,
    "teeth": false,
-   "start": 0.281,
-   "end": 0.312
+   "start": 0.41,
+   "end": 0.442
   },
   {
    "word": 1,
    "sound": "UW1",
    "closed": false,
    "teeth": false,
-   "start": 0.312,
-   "end": 0.392
+   "start": 0.442,
+   "end": 0.521
   },
   {
    "word": 1,
    "sound": "Z",
    "closed": false,
    "teeth": false,
-   "start": 0.392,
-   "end": 0.444
+   "start": 0.521,
+   "end": 0.573
   },
   {
    "word": 1,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.444,
-   "end": 0.481
+   "start": 0.573,
+   "end": 0.61
   },
   {
    "word": 2,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.531,
-   "end": 0.563
+   "start": 0.65,
+   "end": 0.682
   },
   {
    "word": 2,
    "sound": "UW1",
    "closed": false,
    "teeth": false,
-   "start": 0.563,
-   "end": 0.632
+   "start": 0.682,
+   "end": 0.75
   },
   {
    "word": 3,
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.682,
-   "end": 0.714
+   "start": 0.81,
+   "end": 0.842
   },
   {
    "word": 3,
    "sound": "UW1",
    "closed": false,
    "teeth": false,
-   "start": 0.714,
-   "end": 0.782
+   "start": 0.842,
+   "end": 0.91
   },
   {
    "word": 4,
    "sound": "DH",
    "closed": false,
    "teeth": false,
-   "start": 0.832,
-   "end": 0.895
+   "start": 0.97,
+   "end": 1.07
   },
   {
    "word": 4,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.895,
-   "end": 0.989
+   "start": 1.07,
+   "end": 1.22
   },
   {
    "word": 4,
    "sound": "T",
    "closed": false,
    "teeth": false,
-   "start": 0.989,
-   "end": 1.033
+   "start": 1.22,
+   "end": 1.29
   }
  ],
  "closures": 0,
@@ -165,7 +165,7 @@
  "pastTop": 0,
  "wordless": [],
  "leanedOn": [
-  "used"
+  "Lou"
  ],
  "mood": [
   [
@@ -176,5 +176,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/B9.05.wav"
 }

@@ -43,7 +43,7 @@ let liveCigarTip: (() => [number, number, number]) | null = null;
 /** Live world-space position of the built Sal's cigar tip, or null when the stand-in is active. */
 export const builtCigarTip = (): [number, number, number] | null => (state.drawn === "built" && liveCigarTip ? liveCigarTip() : null);
 
-let stepped = true;
+let stepped = false;
 /** The switch a capture sets before it draws: true, the face in steps of faces.stepHz; false, smooth. The body's pose stays on the puppet step either way. */
 export const setStepped = (on: boolean): void => {
   stepped = on;

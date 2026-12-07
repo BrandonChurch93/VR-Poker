@@ -1,0 +1,250 @@
+{
+  "commit": "b2351088f4dab6d8764d62208ce05e13b6717218",
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "shots": [
+    {
+      "name": "card.tile.lighter.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "detail",
+        "category": "Buy it again",
+        "selected": "lighter",
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      }
+    },
+    {
+      "name": "card.tile.whiskey-bottle.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "detail",
+        "category": "Buy it again",
+        "selected": "whiskey_bottle",
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      }
+    },
+    {
+      "name": "card.tile.glass.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "detail",
+        "category": "Buy it again",
+        "selected": "glass",
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      }
+    },
+    {
+      "name": "card.tile.beer.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "detail",
+        "category": "Buy it again",
+        "selected": "beer",
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      }
+    },
+    {
+      "name": "card.tile.dice.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "detail",
+        "category": "Buy it again",
+        "selected": "dice",
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      }
+    },
+    {
+      "name": "card.tile.peanuts.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "detail",
+        "category": "Buy it again",
+        "selected": "peanuts",
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      }
+    },
+    {
+      "name": "card.tile.darts.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "detail",
+        "category": "Fun and games",
+        "selected": "darts",
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      }
+    },
+    {
+      "name": "card.tile.ball.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "detail",
+        "category": "Fun and games",
+        "selected": "ball",
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      }
+    },
+    {
+      "name": "card.tile.quarters.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "detail",
+        "category": "Fun and games",
+        "selected": "quarters",
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      }
+    },
+    {
+      "name": "card.tile.camera.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "detail",
+        "category": "Fun and games",
+        "selected": "camera",
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      }
+    },
+    {
+      "name": "card.tile.boombox.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "detail",
+        "category": "Fun and games",
+        "selected": "boombox",
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      }
+    },
+    {
+      "name": "card.tile.hairspray.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "detail",
+        "category": "Bad ideas",
+        "selected": "hairspray",
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      }
+    },
+    {
+      "name": "card.tile.flare.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "detail",
+        "category": "Bad ideas",
+        "selected": "flare",
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      }
+    },
+    {
+      "name": "card.tile.firecrackers.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "detail",
+        "category": "Bad ideas",
+        "selected": "firecrackers",
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      }
+    },
+    {
+      "name": "card.tile.bottle-rocket.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "detail",
+        "category": "Bad ideas",
+        "selected": "bottle_rocket",
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      }
+    },
+    {
+      "name": "card.tile.extinguisher.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "detail",
+        "category": "Bad ideas",
+        "selected": "extinguisher",
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      }
+    },
+    {
+      "name": "card.tile.clippers.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "detail",
+        "category": "Bad ideas",
+        "selected": "clippers",
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      }
+    },
+    {
+      "name": "card.tile.tonic.read.rough.png",
+      "cardOpen": true,
+      "card": {
+        "view": "detail",
+        "category": "Bad ideas",
+        "selected": "tonic",
+        "hovered": null,
+        "focus": null,
+        "dollars": 200
+      }
+    }
+  ],
+  "errors": [],
+  "files": [
+    "card.tile.lighter.read.rough.png",
+    "card.tile.whiskey-bottle.read.rough.png",
+    "card.tile.glass.read.rough.png",
+    "card.tile.beer.read.rough.png",
+    "card.tile.dice.read.rough.png",
+    "card.tile.peanuts.read.rough.png",
+    "card.tile.darts.read.rough.png",
+    "card.tile.ball.read.rough.png",
+    "card.tile.quarters.read.rough.png",
+    "card.tile.camera.read.rough.png",
+    "card.tile.boombox.read.rough.png",
+    "card.tile.hairspray.read.rough.png",
+    "card.tile.flare.read.rough.png",
+    "card.tile.firecrackers.read.rough.png",
+    "card.tile.bottle-rocket.read.rough.png",
+    "card.tile.extinguisher.read.rough.png",
+    "card.tile.clippers.read.rough.png",
+    "card.tile.tonic.read.rough.png"
+  ]
+}

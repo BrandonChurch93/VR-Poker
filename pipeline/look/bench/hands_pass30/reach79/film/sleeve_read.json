@@ -1,0 +1,158 @@
+{
+ "band": "B - R >= 18, B - G >= 8, G - R >= 5, rows 380 down; pieces of 300 px or more, 8 neighbours",
+ "stills": {
+  "glass_far": {
+   "size": [
+    1360,
+    765
+   ],
+   "pieces": [
+    {
+     "pixels": 11773,
+     "box": [
+      849,
+      528,
+      1026,
+      703
+     ],
+     "onTheBottom40Rows": 0,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": false
+    },
+    {
+     "pixels": 1568,
+     "box": [
+      447,
+      741,
+      539,
+      764
+     ],
+     "onTheBottom40Rows": 1568,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    },
+    {
+     "pixels": 900,
+     "box": [
+      1039,
+      690,
+      1085,
+      736
+     ],
+     "onTheBottom40Rows": 257,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    }
+   ],
+   "endInTheAir": 1
+  },
+  "house_far": {
+   "size": [
+    1360,
+    765
+   ],
+   "pieces": [
+    {
+     "pixels": 18825,
+     "box": [
+      828,
+      561,
+      1059,
+      764
+     ],
+     "onTheBottom40Rows": 3936,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    },
+    {
+     "pixels": 1612,
+     "box": [
+      447,
+      740,
+      539,
+      764
+     ],
+     "onTheBottom40Rows": 1612,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    }
+   ],
+   "endInTheAir": 0
+  },
+  "ranking_far": {
+   "size": [
+    1360,
+    765
+   ],
+   "pieces": [
+    {
+     "pixels": 19278,
+     "box": [
+      828,
+      563,
+      1055,
+      764
+     ],
+     "onTheBottom40Rows": 4440,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    },
+    {
+     "pixels": 1575,
+     "box": [
+      448,
+      741,
+      539,
+      764
+     ],
+     "onTheBottom40Rows": 1575,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    }
+   ],
+   "endInTheAir": 0
+  },
+  "roll_far": {
+   "size": [
+    1360,
+    765
+   ],
+   "pieces": [
+    {
+     "pixels": 13368,
+     "box": [
+      385,
+      532,
+      592,
+      739
+     ],
+     "onTheBottom40Rows": 280,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    },
+    {
+     "pixels": 2668,
+     "box": [
+      817,
+      712,
+      915,
+      761
+     ],
+     "onTheBottom40Rows": 2011,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    }
+   ],
+   "endInTheAir": 0
+  }
+ }
+}

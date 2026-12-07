@@ -2,19 +2,19 @@
  "id": "A9.07",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.79,
+ "frames": 48,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.A9.07.timing.passed",
+  "file": "public/audio/opus/voice/A9.07.json",
+  "sha": "d8765184a93c4451"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,8 +22,8 @@
    "word": "Pair",
    "sounds": "P EH1 R",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.347
+   "start": 0.162,
+   "end": 0.466
   }
  ],
  "sounds": [
@@ -32,24 +32,24 @@
    "sound": "P",
    "closed": true,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.144
+   "start": 0.1,
+   "end": 0.179
   },
   {
    "word": 0,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 0.144,
-   "end": 0.282
+   "start": 0.179,
+   "end": 0.393
   },
   {
    "word": 0,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.282,
-   "end": 0.347
+   "start": 0.393,
+   "end": 0.466
   }
  ],
  "closures": 1,
@@ -68,5 +68,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/A9.07.wav"
 }

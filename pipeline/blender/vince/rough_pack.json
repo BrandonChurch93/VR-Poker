@@ -27,7 +27,7 @@
       },
       "parts": {
         "vince_body": 1592,
-        "vince_turtleneck": 1504,
+        "vince_turtleneck": 1540,
         "vince_trousers": 752,
         "vince_belt": 160,
         "vince_buckle": 80,
@@ -51,8 +51,12 @@
           0.262,
           0.164
         ]
+      },
+      "ribs": {
+        "vince_turtleneck": 0.2
       }
     }
   ],
+  "ribsNote": "B1351 (5): the turtleneck's corners go from 0.8 to 1.2 of its paint by the tone the build wrote (pipeline/blender/vince/body.json, turtleneck.roughRibs): the world's knit goes from its colourA to 0.6 of the way to its colourB, a trough 0.67 of a crest in linear light, which is 0.8 against 1.2. The part is taken whole (1,540 triangles).",
   "paintNote": "The film tier and the rough tier before the pack wore the world's clay on the hands and neck and the world's knit on the turtleneck; the painted mesh wears neither. Its two colours are the file materials' own (0.64, 0.34, 0.23 and 0.36, 0.24, 0.13) scaled once so that the mean linear colour of the hand and of the turtleneck in the seat's picture at three times (take hand.whole, frame 1300) is the film tier's: MEASURED before the scaling, film over rough, hand 1.045, 1.034, 1.116; turtleneck 0.93, 1.09, 1.26."
 }

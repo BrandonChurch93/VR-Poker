@@ -2,19 +2,19 @@
  "id": "A10.38",
  "man": "Vince",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 1.55,
+ "frames": 94,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.A10.38.timing.passed",
+  "file": "public/audio/opus/voice/A10.38.json",
+  "sha": "e3c940f055241d4b"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,8 +22,8 @@
    "word": "Damn",
    "sounds": "D AE1 M",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.347
+   "start": 0.805,
+   "end": 1.208
   }
  ],
  "sounds": [
@@ -32,30 +32,38 @@
    "sound": "D",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.142
+   "start": 0.743,
+   "end": 0.899
   },
   {
    "word": 0,
    "sound": "AE1",
    "closed": false,
    "teeth": false,
-   "start": 0.142,
-   "end": 0.276
+   "start": 0.899,
+   "end": 1.101
   },
   {
    "word": 0,
    "sound": "M",
    "closed": true,
    "teeth": false,
-   "start": 0.276,
-   "end": 0.347
+   "start": 1.101,
+   "end": 1.208
   }
  ],
  "closures": 1,
  "lipToTeeth": 0,
  "pastTop": 0,
- "wordless": [],
+ "wordless": [
+  {
+   "sound": "sigh",
+   "size": 0.287,
+   "from": 1,
+   "to": 45,
+   "pulses": 1
+  }
+ ],
  "leanedOn": [
   "Damn"
  ],
@@ -68,5 +76,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/A10.38.wav"
 }
