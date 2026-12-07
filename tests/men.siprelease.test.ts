@@ -26,6 +26,7 @@
 // MEASURED with the faces' cap c43292ee laid on (a scratch, never pushed): 9 of Vince's steps were not under
 // 0.24 rad with the common share (0.2940 at the named tick; 0.2669 and 0.2619 on steps 42 and 43 of four other
 // sips); with his own release 0, the named tick 0.2381 and no other step over 0.1923.
+import { readFileSync } from "node:fs";
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
@@ -149,4 +150,39 @@ describe("the head's step while a sip gives the look back, over whole nights of 
     }
     expect(notUnder).toEqual([]);
   }, 900_000);
+});
+
+// THE WRISTS' STEPS AFTER `back` (the lead's B2182 (5), Dec 7, 2026: Donnie's far wrists; the seam with the men's
+// builder: before the grab his, after `back` the holds' builder's). The file is the tool's reading of every sip
+// whole and cut after each step at 13 turns of the look's shoulders on both tiers, held to the tree by
+// `npx tsx src/scenes/men/sipyaw.tool.ts --check`; this row reads the file and walks nothing. Each wrist's steps
+// stand in it by where in the sip they are drawn. The bar is the file's own, 60 mm in one drawn step.
+// MEASURED before Donnie's own release (SIP_RELEASE.Donnie in src/scenes/men/sip.ts), rough, the look's shoulders'
+// yaw at rest 20.0 degrees: his right wrist 66.2 mm on step 34 of sip.1, 72.9 on step 32 of sip.2, 66.2 on step
+// 36 of sip.3, with the common share. The steps before the grab are the men's builder's half: printed here by
+// name as NOT MET, a count and not a proof, and they do not fail this row.
+describe("the wrists' steps after `back` at every turn of the look (src/scenes/men/sipyaw.rows.json)", () => {
+  interface Over { stepsOver: number; longestMm: number }
+  type Wrist = Over & { beforeGrab?: Over; between?: Over; afterBack?: Over; rest?: Over };
+  interface YawRow { man: string; tier: string; yawAtRest: number; R: Wrist; L: Wrist }
+  const file = JSON.parse(readFileSync(new URL("../src/scenes/men/sipyaw.rows.json", import.meta.url), "utf8")) as { barMm: number; rows: YawRow[] };
+  it("no step of a wrist of Vince's or Donnie's is over 60 mm after `back` or at rest after a sip, on either tier, at any turn of the look", () => {
+    expect(file.barMm).toBe(60);
+    expect(file.rows.length).toBe(52);
+    const over: string[] = [];
+    for (const r of file.rows) for (const side of ["R", "L"] as const) {
+      const w = r[side];
+      expect(w.afterBack && w.rest && w.beforeGrab && w.between, `${r.man} ${r.tier} ${r.yawAtRest} ${side}: the file gives the steps by where in the sip they are drawn`).toBeTruthy();
+      for (const [place, o] of [["after back", w.afterBack!], ["at rest", w.rest!]] as const) {
+        if (o.stepsOver > 0 || o.longestMm > file.barMm) over.push(`${r.man} ${r.tier} ${r.yawAtRest} ${side} ${place}: ${o.stepsOver} steps over ${file.barMm} mm, the longest ${o.longestMm} mm`);
+      }
+      for (const [place, o] of [["before the grab", w.beforeGrab!], ["between the grab and back", w.between!]] as const) {
+        if (o.stepsOver > 0) console.log(`NOT MET, a count and not a proof (B2182 (5), B1582 (2)): ${r.man} ${r.tier} ${r.yawAtRest} ${side} ${place}: ${o.stepsOver} steps over ${file.barMm} mm, the longest ${o.longestMm} mm`);
+      }
+      expect(w.beforeGrab!.stepsOver + w.between!.stepsOver + w.afterBack!.stepsOver + w.rest!.stepsOver, `${r.man} ${r.tier} ${r.yawAtRest} ${side}: the four places hold every step over the bar`).toBe(w.stepsOver);
+    }
+    const far = file.rows.filter((r) => r.man === "Donnie" && r.yawAtRest >= 19.9).map((r) => `${r.tier}: ${r.R.afterBack?.longestMm} mm`);
+    console.log(`MEASURED Donnie's right wrist after \`back\` at the farthest turn of the look in the file, the longest step: ${far.join("; ")}`);
+    expect(over).toEqual([]);
+  });
 });
