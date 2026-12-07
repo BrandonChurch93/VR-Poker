@@ -1,0 +1,21 @@
+{
+ "what": "what his file's painted disc holds beside the built balls' pictures on both tiers (lead's B2290 (4) (b): both blind readers say the built disc is plain black with no ring of colour). A reading only: no bar, no mend. Each eye, about the built film ball's middle: his file's painted eye (the eye kind's triangles, his own colour picture) by the angle from his painted disc's middle, all round and again only under the middle within underSectorDeg of straight down (no lid stands over it there); each tier's ball by the angle from its own +z. A ring is stepDeg wide; its colour is the middle colour of its places; its spread is the greatest less the least channel of that colour. The rim is where the rings' light crosses the middle between the disc's (the rings inside discInsideDeg) and the white's (the rings beyond whiteBeyondDeg); its width is from a tenth to nine tenths of the way. A ring counts as a ring of colour where it lies between those two crossings and its spread is colouredSpreadOver or more.",
+ "placesASide": 3,
+ "stepDeg": 0.5,
+ "outToDeg": 40,
+ "leastPlacesARing": 6,
+ "discInsideDeg": 10,
+ "whiteBeyondDeg": 30,
+ "lightOver": 128,
+ "darkUnder": 64,
+ "rimWithinDeg": 0.3,
+ "rimRounds": 6,
+ "rimOffMostDeg": 0.8,
+ "underSectorDeg": 75,
+ "colouredSpreadOver": 40,
+ "picturePx": 384,
+ "picturePlacesASide": {"his": 5, "tier": 40},
+ "pictureEmptyBeyondPx": 3,
+ "pictureHalfAngleDeg": 40,
+ "pictureEmptyRgb": [128, 128, 128]
+}
