@@ -1,12 +1,3 @@
 {
-  "what": "Numbers of a head that its file does not carry. B2174 (1), (2): each eyeball's own angle against the head's forward (+z) with no look laid, degrees; yaw to his left is positive, pitch down is positive (the signs of applyFace). The aim takes them off when a look is laid, so that each ball's forward lies on its line; with no look laid the balls stand as the file has them. A man with no entry here is aimed as before.",
-  "readBy": "pipeline/heads/donnie/tripo/eye_forward_read.py on agent/head-donnie (the middle of each ball's painted disc from the ball's own middle)",
-  "Donnie": {
-    "rough": { "readOnSha256": ["729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07", "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91"], "eyeOwnDegrees": { "left": { "yaw": 6.09, "pitch": 0.23 }, "right": { "yaw": -4.25, "pitch": -1.32 } } },
-    "film": { "readOnSha256": ["657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96", "f434dd404c949a36e6c818f4aa84f37c1da3f5f3e432f0ffe9d00d7964b4aeb7"], "eyeOwnDegrees": { "left": { "yaw": 6.07, "pitch": 0.23 }, "right": { "yaw": -4.23, "pitch": -1.31 } } }
-  },
-  "Vince": {
-    "eyeOwnFrom": "rest",
-    "what": "B2232 (3): each eyeball's painted-disc axis is its node-local +z, so eyeOwnDegrees is derived directly from eyeRest (eyeball_L / eyeball_R node.rotation in the loaded GLB) with no hardcoded numbers; works for 559f87b5 and 85191cf9 alike."
-  }
+  "what": "Numbers of a head that its file does not carry. B2290 (3) and B2295 (2): both Vince's eyeOwnFrom and Donnie's 75eaf0d8 eyeOwnDegrees aim patches are taken off; a man with no entry here is aimed from his file's standing."
 }
