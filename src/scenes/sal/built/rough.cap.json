@@ -1,0 +1,391 @@
+{
+ "about": "Made by `npm run sal:capdepth` (src/scenes/sal/built/cap.tool.ts) from the rough head and the rough body of the tree. Do not edit by hand. After any change of public/assets/men/sal-head.rough.glb run `npm run sal:cap` and commit this file, the rough body and rough.cloth.json with the head.",
+ "head": {
+  "file": "public/assets/men/sal-head.rough.glb",
+  "sha256": "14c094cd681753c204613c2b13cf5b6a7ba0ab05a7ed8845390e8cd7b32aff94",
+  "blob": "99bf47287972d805d58d26f43b77b26ceab56eda"
+ },
+ "body": {
+  "file": "public/assets/men/sal-body.rough.glb",
+  "sha256CapAsItStood": "2be15b5ad476a46745eed17e042ea36f50451566769095f7982913f5cd4df6da",
+  "points": 182,
+  "pointsAtTheBack": 5,
+  "stoodM": 1.045
+ },
+ "bar": {
+  "raysMost": 2,
+  "ticks": [
+   0,
+   58,
+   124
+  ],
+  "deepestMm": 40,
+  "deepestSaid": "the deepest kind the readers were shown on sheet c9 (B2909 (1)(b))"
+ },
+ "depthMm": 34,
+ "taken": [
+  4
+ ],
+ "steps": [
+  {
+   "mm": 0,
+   "rays": [
+    0,
+    0,
+    139
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 1,
+   "rays": [
+    0,
+    0,
+    139
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 2,
+   "rays": [
+    0,
+    0,
+    144
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 3,
+   "rays": [
+    0,
+    0,
+    144
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 5,
+   "rays": [
+    0,
+    0,
+    146
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 6,
+   "rays": [
+    1,
+    0,
+    143
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 7,
+   "rays": [
+    2,
+    0,
+    141
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 8,
+   "rays": [
+    2,
+    0,
+    137
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 9,
+   "rays": [
+    1,
+    0,
+    136
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 10,
+   "rays": [
+    1,
+    0,
+    132
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 11,
+   "rays": [
+    0,
+    0,
+    130
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 12,
+   "rays": [
+    0,
+    0,
+    127
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 13,
+   "rays": [
+    0,
+    0,
+    122
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 14,
+   "rays": [
+    0,
+    0,
+    114
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 15,
+   "rays": [
+    0,
+    0,
+    106
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 16,
+   "rays": [
+    0,
+    0,
+    97
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 17,
+   "rays": [
+    0,
+    0,
+    91
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 18,
+   "rays": [
+    0,
+    0,
+    81
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 19,
+   "rays": [
+    0,
+    0,
+    74
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 20,
+   "rays": [
+    0,
+    0,
+    65
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 21,
+   "rays": [
+    0,
+    0,
+    58
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 22,
+   "rays": [
+    0,
+    0,
+    50
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 23,
+   "rays": [
+    0,
+    0,
+    46
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 24,
+   "rays": [
+    0,
+    0,
+    41
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 25,
+   "rays": [
+    0,
+    0,
+    35
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 26,
+   "rays": [
+    0,
+    0,
+    29
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 27,
+   "rays": [
+    0,
+    0,
+    26
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 28,
+   "rays": [
+    0,
+    0,
+    22
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 29,
+   "rays": [
+    0,
+    0,
+    17
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 30,
+   "rays": [
+    0,
+    0,
+    13
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 31,
+   "rays": [
+    0,
+    0,
+    10
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 32,
+   "rays": [
+    0,
+    0,
+    7
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 33,
+   "rays": [
+    0,
+    0,
+    5
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 34,
+   "rays": [
+    0,
+    0,
+    2
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 35,
+   "rays": [
+    0,
+    0,
+    1
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 36,
+   "rays": [
+    0,
+    0,
+    0
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 37,
+   "rays": [
+    0,
+    0,
+    0
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 38,
+   "rays": [
+    0,
+    0,
+    0
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 39,
+   "rays": [
+    0,
+    0,
+    0
+   ],
+   "throughJacket": 0
+  },
+  {
+   "mm": 40,
+   "rays": [
+    0,
+    0,
+    0
+   ],
+   "throughJacket": 0
+  }
+ ]
+}

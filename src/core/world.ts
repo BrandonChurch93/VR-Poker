@@ -406,6 +406,18 @@ export interface ManState {
   mouth?: Vec3;
   handL?: Vec3;
   handR?: Vec3;
+  /**
+   * Where his head is DRAWN (the lead's B2923 (3) and B2948, Dec 7, 2026), room space, metres. `p`: the middle of
+   * the box of the skin of the head the built man is drawn with on this tick (the neck's skirt left out). `q`: that
+   * head's turn (x, y, z, w), laying its own axes (+z his forward, +y up, +x his left). `halfM`: the three half
+   * sizes of the skin's box in those axes, read once from the head's file. `radiusM`: the least of the three, for
+   * a reader that wants a ball. Written on every tick by the system of a man who has such a sum (Sal:
+   * src/scenes/sal/built/headdrawn.ts; tests/scene.sal.head-slice.test.ts says how near the drawn head it stands).
+   * `head` above stays the stand-in puppet's head, which is not where the built man's head is (a mean 185.7 mm off
+   * over that row's ticks): what must touch, clear or hit his head reads this one. Left out by a man whose system
+   * has no such sum.
+   */
+  headDrawn?: { p: Vec3; q: [number, number, number, number]; halfM: Vec3; radiusM: number };
   /** What happened since the last puppet step and has not been answered yet. */
   inbox: { action?: string; args?: (string | number)[]; must?: boolean; look?: string; cards?: string; tellOn?: string; tellOff?: string; when?: "cards" }[];
   /** Actions of the game that came on the same puppet step as another of his (he tops up, then he calls): done one after the other. */

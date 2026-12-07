@@ -25,7 +25,7 @@ import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, poseOf, sizesOf, 
 import { lateWhy, limitOf, noteDrawn, within, type Timer } from "./limit";
 import { seatedHead } from "./rest";
 import { respond, type Response } from "./respond";
-import { tidy3 } from "./vec";
+import { tidy, tidy3 } from "./vec";
 
 /** Reactive laugh rows a man may speak (one line per row so removing a row is a one-line change; B595). A row without a file on the join is never chosen. */
 export const REACTIVE_LAUGH_ROWS: Readonly<Record<ManName, readonly string[]>> = {
@@ -280,6 +280,13 @@ export interface ManSystemOptions {
   ) =>
     | { draw(world: Readonly<World>, frame: FrameInfo): void; dispose?(): void }
     | Promise<{ draw(world: Readonly<World>, frame: FrameInfo): void; dispose?(): void }>;
+  /**
+   * WHERE HIS HEAD IS DRAWN (the lead's B2923 (3), Dec 7, 2026). Given by a man whose drawer is a built man
+   * and who can sum where that man's head stands without the files: the middle and the radius for tick `tick`,
+   * from the world as his step leaves it. Written on his slice as `headDrawn` on every tick (and at the start),
+   * beside `head`, which stays the stand-in's. Not written where `places` is false. Left out: nothing here runs.
+   */
+  headDrawn?: (world: Readonly<World>, tick: number, ctx: Ctx) => NonNullable<ManState["headDrawn"]>;
   /** For a test: the timer of the limit a given drawer has to come within (limit.ts, ruling B208), in place of the wall's clock. */
   filesTimer?: Timer;
   /** For a test: the stand-in's builder, in place of draw.ts. */
@@ -527,6 +534,12 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     s.handR = tidy3(pose.handR);
   };
 
+  /** `options.headDrawn` for a tick, tidied as the other places are. */
+  const drawnHead = (world: World, T: number, ctx: Ctx): NonNullable<ManState["headDrawn"]> => {
+    const at = options.headDrawn!(world, T, ctx);
+    return { p: tidy3(at.p), q: [tidy(at.q[0]), tidy(at.q[1]), tidy(at.q[2]), tidy(at.q[3])], halfM: at.halfM, radiusM: at.radiusM };
+  };
+
   const MAX_REACTIVE_LAUGHS_PER_NIGHT = 4;
   type LaughMemory = { lastLaughRow: string | null; pendingLaugh: boolean; laughsThisNight: number; lastLaughRowAt: Map<string, number>; seenScriptedStarts: Set<number> };
   const laughMem = new WeakMap<World, LaughMemory>();
@@ -553,6 +566,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const wait = ctx.random.stream(`${ch.unit}.business`);
     s.nextBusinessAt = ticksOf(wait.range(ch.businessSeconds[0] * 0.3, ch.businessSeconds[1] * 0.6), ctx);
     if (writesPlaces) places(s, 0, world, ctx);
+    if (writesPlaces && options.headDrawn) s.headDrawn = drawnHead(world, 0, ctx);
   };
 
   const step = (world: World, _inputs: Inputs, tick: number, ctx: Ctx): void => {
@@ -611,7 +625,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       s.faceLineSince = mine.startTick;
       s.faceLineUntil = mine.endTick;
     }
-    if (T % k !== 0) return;
+    if (T % k !== 0) {
+      // Between puppet steps his face still steps (the head's turn, the breath): the drawn head is summed on every tick.
+      if (writesPlaces && options.headDrawn) s.headDrawn = drawnHead(world, T, ctx);
+      return;
+    }
 
     // ---- a puppet step ----
     const wasSaying = s.lineId;
@@ -936,6 +954,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // His places are written while he acts and while he settles after; a man who only idles keeps the ones
     // of his settled pose (his idle life moves them no more than IDLE_PLACES_WITHIN_M), so a night nobody draws is cheap to step.
     if (writesPlaces && (s.action !== "idle" || T - s.actionSince <= ticksOf(PLACES_SETTLE_SECONDS, ctx) || s.head === undefined)) places(s, T, world, ctx);
+    if (writesPlaces && options.headDrawn) s.headDrawn = drawnHead(world, T, ctx);
   };
 
   // The shapes are made and posed in draw.ts, which alone imports three.js; it is loaded only in a browser.
