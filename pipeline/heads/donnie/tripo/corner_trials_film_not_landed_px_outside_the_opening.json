@@ -1440,6 +1440,272 @@
      "nearBlackPx": 1
     }
    ]
+  },
+  "f6.widest.gl": {
+   "headSha256": "2a18ffd6ee515f767c876fd608901047c885e328db4b39d57ab82673907990fc",
+   "box": [
+    700,
+    560,
+    885,
+    695
+   ],
+   "opening": {
+    "box": [
+     734,
+     560,
+     864,
+     637
+    ],
+    "px": 6894
+   },
+   "outsideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 31,
+    "the head's own lining": 5
+   },
+   "insideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 116,
+    "the head's own lining": 5699
+   },
+   "inTheWholeBox": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 150,
+    "the head's own lining": 5705
+   },
+   "nearBlackPxBeside": 15,
+   "litSkinPxJoinedToTheOpeningFromUnderTheSkin": {
+    "10 mm and deeper at rest": 0,
+    "under 10 mm at rest": 7
+   },
+   "piecesOutside": [
+    {
+     "box": [
+      829,
+      670,
+      839,
+      678
+     ],
+     "px": 32,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 31,
+      "the head's own lining": 1
+     },
+     "nearBlackPx": 15
+    },
+    {
+     "box": [
+      754,
+      600,
+      755,
+      604
+     ],
+     "px": 4,
+     "pxByKind": {
+      "the head's own lining": 4
+     },
+     "nearBlackPx": 0
+    }
+   ]
+  },
+  "f6.widest.ss": {
+   "headSha256": "2a18ffd6ee515f767c876fd608901047c885e328db4b39d57ab82673907990fc",
+   "box": [
+    700,
+    560,
+    885,
+    695
+   ],
+   "opening": {
+    "box": [
+     734,
+     560,
+     864,
+     637
+    ],
+    "px": 6894
+   },
+   "outsideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 31,
+    "the head's own lining": 5
+   },
+   "insideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 116,
+    "the head's own lining": 5699
+   },
+   "inTheWholeBox": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 150,
+    "the head's own lining": 5705
+   },
+   "nearBlackPxBeside": 16,
+   "litSkinPxJoinedToTheOpeningFromUnderTheSkin": {
+    "10 mm and deeper at rest": 0,
+    "under 10 mm at rest": 7
+   },
+   "piecesOutside": [
+    {
+     "box": [
+      829,
+      670,
+      839,
+      678
+     ],
+     "px": 32,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 31,
+      "the head's own lining": 1
+     },
+     "nearBlackPx": 16
+    },
+    {
+     "box": [
+      754,
+      600,
+      755,
+      604
+     ],
+     "px": 4,
+     "pxByKind": {
+      "the head's own lining": 4
+     },
+     "nearBlackPx": 0
+    }
+   ]
+  },
+  "f7.widest.gl": {
+   "headSha256": "840d5509f62425f69fb587bf260c34f7c6a4c9525e359dab0df6e0fcf691eb31",
+   "box": [
+    700,
+    560,
+    885,
+    695
+   ],
+   "opening": {
+    "box": [
+     734,
+     560,
+     864,
+     637
+    ],
+    "px": 6894
+   },
+   "outsideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 10,
+    "the head's own lining": 4
+   },
+   "insideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 116,
+    "the head's own lining": 5699
+   },
+   "inTheWholeBox": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 131,
+    "the head's own lining": 5704
+   },
+   "nearBlackPxBeside": 4,
+   "litSkinPxJoinedToTheOpeningFromUnderTheSkin": {
+    "10 mm and deeper at rest": 0,
+    "under 10 mm at rest": 7
+   },
+   "piecesOutside": [
+    {
+     "box": [
+      833,
+      671,
+      837,
+      675
+     ],
+     "px": 10,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 10
+     },
+     "nearBlackPx": 4
+    },
+    {
+     "box": [
+      754,
+      600,
+      755,
+      604
+     ],
+     "px": 4,
+     "pxByKind": {
+      "the head's own lining": 4
+     },
+     "nearBlackPx": 0
+    }
+   ]
+  },
+  "f7.widest.ss": {
+   "headSha256": "840d5509f62425f69fb587bf260c34f7c6a4c9525e359dab0df6e0fcf691eb31",
+   "box": [
+    700,
+    560,
+    885,
+    695
+   ],
+   "opening": {
+    "box": [
+     734,
+     560,
+     864,
+     637
+    ],
+    "px": 6894
+   },
+   "outsideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 10,
+    "the head's own lining": 4
+   },
+   "insideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 116,
+    "the head's own lining": 5699
+   },
+   "inTheWholeBox": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 131,
+    "the head's own lining": 5704
+   },
+   "nearBlackPxBeside": 5,
+   "litSkinPxJoinedToTheOpeningFromUnderTheSkin": {
+    "10 mm and deeper at rest": 0,
+    "under 10 mm at rest": 7
+   },
+   "piecesOutside": [
+    {
+     "box": [
+      833,
+      671,
+      837,
+      675
+     ],
+     "px": 10,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 10
+     },
+     "nearBlackPx": 5
+    },
+    {
+     "box": [
+      754,
+      600,
+      755,
+      604
+     ],
+     "px": 4,
+     "pxByKind": {
+      "the head's own lining": 4
+     },
+     "nearBlackPx": 0
+    }
+   ]
   }
  },
  "what": "B2571 (3) and (4), film's corners and the skin-coloured sheet in the opening: trial copies of donnie-head.film.glb (sha256 e5d84f06), in /tmp only, named to no one, not landed. Stills by ring_still.mjs from the seat, the look held on the player, 26.3 degrees upright, 1600 x 900, on the scratch page b08c7556 (the joiner's 2e3f4fe7 with the two head files of 6b59d664; it holds the faces' a62fce9cb, 689a0fa4, 60902dfd, 62d49426a and the light's 4afd7ee6, 2ed3193b, 789537d1). widest = viseme_aa 1 + jawOpen 0.749; jaw1 = jawOpen 1; gl = llvmpipe, ss = swiftshader. Bars: 0 px of pair rows, lining and under-rows outside the opening (B2529 (4)); row A (nearBlackPxBeside) 0; row B (lit skin px joined to the opening from 10 mm and deeper under the skin at rest) 0.",
@@ -1734,6 +2000,545 @@
    "trianglesSame": true,
    "normalsSame": true,
    "everyOtherDrawsBytesSame": "not read here: glb_rows_diff.py reads it"
+  },
+  "f6": {
+   "tool": "pipeline/heads/donnie/tripo/rows_back.py",
+   "by": "viseme_aa",
+   "read": {
+    "file": "f4.film.glb",
+    "sha256": "45acbaf2cd9dce83ea8cfd9338117ffa85de806bdec39941a4904f90be0d4549",
+    "bytes": 9884164
+   },
+   "rows": [
+    21729,
+    22438,
+    22453,
+    22454,
+    22477,
+    22478,
+    22479,
+    22480,
+    23087,
+    23094,
+    23281,
+    23600,
+    23601,
+    23604,
+    23605,
+    23707,
+    24155,
+    24156,
+    24158,
+    24441,
+    24442,
+    24469,
+    24470
+   ],
+   "mixes": {
+    "widestSpeech": {
+     "viseme_aa": 1,
+     "jawOpen": 0.749
+    }
+   },
+   "marginMm": 2.0,
+   "reachMm": 30.0,
+   "boxMm": null,
+   "thePoints": [
+    10278,
+    10515,
+    10516,
+    10571,
+    10572,
+    10880,
+    10883,
+    11042,
+    11053,
+    11054,
+    11063,
+    11064,
+    11065,
+    11070,
+    11072,
+    11073,
+    11074,
+    11075,
+    11076,
+    11453,
+    11454,
+    11461,
+    11462,
+    11463,
+    11464,
+    11465,
+    11466,
+    11548,
+    11644,
+    11645,
+    11875,
+    11876,
+    11877,
+    11880,
+    11881,
+    11882,
+    11883,
+    11884,
+    11885,
+    11930,
+    11931,
+    11976,
+    11986,
+    12220,
+    12222,
+    12239,
+    12384,
+    12386,
+    12394,
+    12395,
+    12410,
+    12411
+   ],
+   "thePointsPlacesAtRest": 30,
+   "outerSkinTriangles": 18675,
+   "jawOpensMoveOfEachPointLosesAlongZMm": [
+    3.591,
+    4.323,
+    4.019,
+    6.865,
+    2.842,
+    2.842,
+    6.865,
+    1.516,
+    3.591,
+    2.246,
+    2.246,
+    4.323,
+    1.628,
+    0.0,
+    0.338,
+    0.338,
+    4.019,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.712,
+    0.0,
+    4.626,
+    0.0,
+    5.174,
+    0.0,
+    3.566,
+    0.0,
+    3.566,
+    5.174,
+    0.0,
+    3.566,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3.098,
+    3.098,
+    0.805,
+    4.626,
+    0.0,
+    0.0
+   ],
+   "pointsWhoseMoveChanged": 39,
+   "mostAPointsMoveChangedMm": 6.865,
+   "jawOpensMostMoveMm": {
+    "before": 39.282,
+    "after": 39.282
+   },
+   "before": {
+    "widestSpeech": {
+     "mostNeedMm": 6.865,
+     "pointsWithANeed": 39,
+     "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 21,
+     "mmToTheSkinInFront": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      0.48,
+      null,
+      null,
+      null,
+      null,
+      0.37,
+      7.17,
+      1.66,
+      1.66,
+      null,
+      7.17,
+      7.17,
+      2.0,
+      2.0,
+      5.69,
+      2.0,
+      2.0,
+      5.69,
+      2.0,
+      2.0,
+      0.29,
+      2.0,
+      null,
+      2.0,
+      null,
+      2.0,
+      null,
+      2.25,
+      null,
+      null,
+      2.0,
+      null,
+      11.8,
+      7.72,
+      2.0,
+      2.0,
+      11.8,
+      11.8,
+      2.0,
+      null,
+      null,
+      1.19,
+      null,
+      8.99,
+      2.25
+     ],
+     "mmToTheSkinBehind": [
+      1.59,
+      2.32,
+      2.02,
+      4.87,
+      0.84,
+      0.84,
+      4.87,
+      null,
+      1.59,
+      0.25,
+      0.25,
+      2.32,
+      null,
+      null,
+      null,
+      null,
+      2.02,
+      null,
+      null,
+      null,
+      33.46,
+      null,
+      6.65,
+      33.3,
+      null,
+      33.3,
+      null,
+      null,
+      null,
+      2.63,
+      null,
+      3.17,
+      null,
+      1.57,
+      null,
+      1.57,
+      3.17,
+      null,
+      1.57,
+      null,
+      null,
+      37.58,
+      37.81,
+      null,
+      null,
+      33.46,
+      1.1,
+      1.1,
+      null,
+      2.63,
+      null,
+      null
+     ]
+    }
+   },
+   "after": {
+    "widestSpeech": {
+     "mostNeedMm": 0.0,
+     "pointsWithANeed": 0,
+     "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 0,
+     "mmToTheSkinInFront": [
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      7.17,
+      2.0,
+      2.0,
+      2.0,
+      7.17,
+      7.17,
+      2.0,
+      2.0,
+      5.69,
+      2.0,
+      2.0,
+      5.69,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.25,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      11.8,
+      7.72,
+      2.0,
+      2.0,
+      11.8,
+      11.8,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      8.99,
+      2.25
+     ],
+     "mmToTheSkinBehind": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      33.46,
+      null,
+      6.65,
+      33.3,
+      null,
+      33.3,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      37.58,
+      37.81,
+      null,
+      null,
+      33.46,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    }
+   },
+   "writtenBy": "glbedit.replace: the draw made anew from its arrays",
+   "wrote": {
+    "file": "f6.film.glb",
+    "sha256": "2a18ffd6ee515f767c876fd608901047c885e328db4b39d57ab82673907990fc",
+    "bytes": 9884164
+   },
+   "mostAnyOtherShapeChanged": 0.0,
+   "mostXOrYOfJawOpenChanged": 0.0,
+   "pointsAtRestMovedMost": 0.0,
+   "pointsOfJawOpenChangedOnTheFileRead": 27,
+   "trianglesSame": true,
+   "normalsSame": true,
+   "everyOtherDrawsBytesSame": "not read here: glb_rows_diff.py reads it"
+  },
+  "f7": {
+   "tool": "pipeline/heads/donnie/tripo/rows_back.py",
+   "by": "viseme_aa",
+   "read": {
+    "file": "f6.film.glb",
+    "sha256": "2a18ffd6ee515f767c876fd608901047c885e328db4b39d57ab82673907990fc",
+    "bytes": 9884164
+   },
+   "rows": [
+    23087,
+    23094,
+    24155,
+    24156
+   ],
+   "mixes": {
+    "widestSpeech": {
+     "viseme_aa": 1,
+     "jawOpen": 0.749
+    }
+   },
+   "marginMm": 6.0,
+   "reachMm": 30.0,
+   "boxMm": null,
+   "thePoints": [
+    11453,
+    11454,
+    11461,
+    11462,
+    11463,
+    11464,
+    11465,
+    11466,
+    11976,
+    11986,
+    12239
+   ],
+   "thePointsPlacesAtRest": 8,
+   "outerSkinTriangles": 18675,
+   "jawOpensMoveOfEachPointLosesAlongZMm": [
+    4.0,
+    4.0,
+    0.311,
+    4.0,
+    4.0,
+    0.311,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0
+   ],
+   "pointsWhoseMoveChanged": 11,
+   "mostAPointsMoveChangedMm": 4.0,
+   "jawOpensMostMoveMm": {
+    "before": 39.282,
+    "after": 41.349
+   },
+   "before": {
+    "widestSpeech": {
+     "mostNeedMm": 4.0,
+     "pointsWithANeed": 11,
+     "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 0,
+     "mmToTheSkinInFront": [
+      2.0,
+      2.0,
+      5.69,
+      2.0,
+      2.0,
+      5.69,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0
+     ],
+     "mmToTheSkinBehind": [
+      null,
+      33.46,
+      null,
+      6.65,
+      33.3,
+      null,
+      33.3,
+      null,
+      37.58,
+      37.81,
+      33.46
+     ]
+    }
+   },
+   "after": {
+    "widestSpeech": {
+     "mostNeedMm": 0.0,
+     "pointsWithANeed": 1,
+     "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 0,
+     "mmToTheSkinInFront": [
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0
+     ],
+     "mmToTheSkinBehind": [
+      null,
+      29.46,
+      null,
+      2.65,
+      29.3,
+      null,
+      29.3,
+      null,
+      33.58,
+      33.81,
+      29.46
+     ]
+    }
+   },
+   "writtenBy": "glbedit.replace: the draw made anew from its arrays",
+   "wrote": {
+    "file": "f7.film.glb",
+    "sha256": "840d5509f62425f69fb587bf260c34f7c6a4c9525e359dab0df6e0fcf691eb31",
+    "bytes": 9884164
+   },
+   "mostAnyOtherShapeChanged": 0.0,
+   "mostXOrYOfJawOpenChanged": 0.0,
+   "pointsAtRestMovedMost": 0.0,
+   "pointsOfJawOpenChangedOnTheFileRead": 11,
+   "trianglesSame": true,
+   "normalsSame": true,
+   "everyOtherDrawsBytesSame": "not read here: glb_rows_diff.py reads it"
   }
  },
  "trialsSay": {
@@ -1741,7 +2546,9 @@
   "f1": "rows_back.py over a box round the mouth, by jawOpen: lining outside the opening 957 to 221 and row A 427 to 63 at the widest speech, under-rows 30 to 140, row B 1,160 to 1,188; at the laugh's widest face 511 px of the still differ from the head file's (316 by over 40 levels) with a piece at the opening's left edge. A trade: named to no one",
   "f2": "deep_points_with_the_skin.py on 77 rows of the pocket's bottom (70 points, 32.48 to 42.9 mm under the chin's skin at rest): jawOpen's and viseme_aa's moves of those points made the move of the skin in front of them. Row B 1,160 to 0 at the widest speech on llvmpipe; row A, the under-rows and the lining outside the opening as the head file's (lining 957 to 954); rest and the laugh's widest face 0 px differ from the head file's stills; jawOpen 1's counts as the head file's. swiftshader not yet drawn",
   "f4": "f2 and rows_back.py over the box round the mouth by viseme_aa alone at the widest speech (671 points, most 22.653 mm): lining outside the opening 957 to 5 and row A 427 to 53 at the widest speech on llvmpipe, row B 0; under-rows outside the opening 30 to 109 (23 rows in three pieces: two dark cuts beside the chin and a speck); rest and the laugh's widest face 0 px differ from the head file's stills; at jawOpen 1 on llvmpipe pair rows 13, under-rows 14, lining 181 outside the opening, row A 53, row B 0: the head file's own counts, since the trial moves viseme_aa alone. Not at the bar",
-  "f5": "f4 and rows_back.py over the same box by jawOpen alone at jawOpen 1 (488 points, most 11.874 mm): at jawOpen 1 on llvmpipe pair rows 13 to 0, under-rows 14 to 6, lining 181 to 35 outside the opening (one piece, box 741,579 to 750,594, 41 px), row A 53 to 1, row B 0; at the widest speech 0, 90, 4, row A 40, row B 0 (f4: 0, 109, 5, A 53). Rest 0 px differ from the head file's still; the laugh's widest face differs in 288 px (93 by more than 40 of 255, box 719,527 to 879,572), since the laugh holds jawOpen 0.6: a trade as measured. Not at the bar; not read on swiftshader"
+  "f5": "f4 and rows_back.py over the same box by jawOpen alone at jawOpen 1 (488 points, most 11.874 mm): at jawOpen 1 on llvmpipe pair rows 13 to 0, under-rows 14 to 6, lining 181 to 35 outside the opening (one piece, box 741,579 to 750,594, 41 px), row A 53 to 1, row B 0; at the widest speech 0, 90, 4, row A 40, row B 0 (f4: 0, 109, 5, A 53). Rest 0 px differ from the head file's still; the laugh's widest face differs in 288 px (93 by more than 40 of 255, box 719,527 to 879,572), since the laugh holds jawOpen 0.6: a trade as measured. Not at the bar; not read on swiftshader",
+  "f6": "f4 and rows_back.py on the 23 under-rows that showed outside the opening at the widest speech on f4, by viseme_aa alone (39 points, most 6.865 mm): under-rows outside the opening 109 to 31, lining 5, pair rows 0, row A 53 to 15 on llvmpipe and 16 on swiftshader, row B 0 on both; what is left is one piece, box 829,670 to 839,678, 32 px, of rows 23087, 23094, 24155, 24156 under the jaw. Rest and the laugh's widest face 0 px differ from the head file's stills; jawOpen 1 as f2's (168 px differ from the head file's still). Not at the bar",
+  "f7": "f6 and rows_back.py on those 4 rows by viseme_aa with a margin of 6 mm (11 points, most 4.0 mm): under-rows outside the opening 31 to 10, lining 4, pair rows 0, row A 4 on llvmpipe and 5 on swiftshader, row B 0 on both. The 10 px (box 833,671 to 837,675; rows 23087, 23094, 23707, 24156, 24158) stand 0.25 to 4.2 mm in front of the jaw's underside along the camera's ray though every point of them stands 6 mm behind a skin along z: the skin there faces down (its flat normal in the head's frame near 0.52, -0.81, 0.28), so a move along z does not bring a row behind it. The 4 lining px stand at the opening's left edge (box 754,600 to 755,604). Not at the bar; rest, laugh and jawOpen 1 not drawn (the shapes they hold are f6's own bytes: only viseme_aa moved)"
  },
  "stillsPxThatDifferFromTheHeadFilesOnLlvmpipe": {
   "tool": "pipeline/heads/donnie/tripo/still_diff.py",
@@ -2019,8 +2826,132 @@
      666
     ],
     "most": 252
+   },
+   {
+    "a": "film.rest.png",
+    "b": "f6.rest.gl.png",
+    "px": [
+     1600,
+     900
+    ],
+    "pxOver": {
+     "0": 0,
+     "40": 0
+    },
+    "boxOfThePxOverTheFirst": null,
+    "most": 0
+   },
+   {
+    "a": "film.laugh.png",
+    "b": "f6.laugh.gl.png",
+    "px": [
+     1600,
+     900
+    ],
+    "pxOver": {
+     "0": 0,
+     "40": 0
+    },
+    "boxOfThePxOverTheFirst": null,
+    "most": 0
+   },
+   {
+    "a": "film.widest.gl.png",
+    "b": "f6.widest.gl.png",
+    "px": [
+     1600,
+     900
+    ],
+    "pxOver": {
+     "0": 4315,
+     "40": 3277
+    },
+    "boxOfThePxOverTheFirst": [
+     735,
+     578,
+     873,
+     693
+    ],
+    "most": 254
+   },
+   {
+    "a": "film.jaw1.gl.png",
+    "b": "f6.jaw1.gl.png",
+    "px": [
+     1600,
+     900
+    ],
+    "pxOver": {
+     "0": 168,
+     "40": 36
+    },
+    "boxOfThePxOverTheFirst": [
+     754,
+     587,
+     849,
+     606
+    ],
+    "most": 135
+   },
+   {
+    "a": "f6.widest.gl.png",
+    "b": "f7.widest.gl.png",
+    "px": [
+     1600,
+     900
+    ],
+    "pxOver": {
+     "0": 35,
+     "40": 27
+    },
+    "boxOfThePxOverTheFirst": [
+     829,
+     670,
+     839,
+     678
+    ],
+    "most": 245
+   },
+   {
+    "a": "film.widest.ss.png",
+    "b": "f6.widest.ss.png",
+    "px": [
+     1600,
+     900
+    ],
+    "pxOver": {
+     "0": 4320,
+     "40": 3273
+    },
+    "boxOfThePxOverTheFirst": [
+     735,
+     578,
+     872,
+     693
+    ],
+    "most": 254
+   },
+   {
+    "a": "film.widest.ss.png",
+    "b": "f7.widest.ss.png",
+    "px": [
+     1600,
+     900
+    ],
+    "pxOver": {
+     "0": 4306,
+     "40": 3257
+    },
+    "boxOfThePxOverTheFirst": [
+     735,
+     578,
+     872,
+     693
+    ],
+    "most": 254
    }
-  ]
+  ],
+  "says": "pairs added after f5 hold f6's and f7's stills too: one pair is f6's against f7's at the widest speech, two are on swiftshader (their names end .ss)"
  },
- "notYetRead": "f2, f4 and f5 on swiftshader; f6 (f4 and the 23 under-rows that showed, back by viseme_aa alone)"
+ "notYetRead": "f2, f4 and f5 on swiftshader; f5's and the head file's pair rows, under-rows and lining outside the opening at the laugh's widest face (traces running); f8 (f6 and the six rows back along the jaw's underside's own facing line)"
 }
