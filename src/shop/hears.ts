@@ -6,10 +6,12 @@
 // (src/core/world.ts, ThingHappening). The hands already say which thing a hand let go last and on which tick
 // (world.hands.more[side].lastHeld and letGoAt). This file reads the two together and names the use or the hand
 // on a man that a press would have named. The shop writes neither slice.
-import type { HandSide, Thing, World } from "../core/world";
+import type { HandSide, Inputs, Thing, Vec3, World } from "../core/world";
 import type { ManName } from "../game/events";
+import { handsTuning } from "../hands/tuning";
+import { eyesOf, SEATS, TABLE } from "../scenes/table/layout";
 import { isManName } from "./catalog";
-import type { HandOnManAction, ItemUseAction } from "./items";
+import type { ClippersZone, HandOnManAction, ItemUseAction } from "./items";
 
 /** What a thrown thing that hit a man is to the shop: a use of one of the eighteen, or a hand on a man. */
 export type HeardAct = { readonly use: ItemUseAction } | { readonly hand: HandOnManAction };
@@ -79,6 +81,283 @@ export const throwsHeard = (world: Readonly<World>, tick: number, tickHz: number
     if (!act) continue;
     heard.add(key);
     out.push({ thing: row.id, letGoAt, man: row.on, act });
+  }
+  return out;
+};
+
+// ---- a held thing worked by the hand that holds it (kit/13-SHOP.md, section 5: "What you do") ----
+//
+// The world's own hand does not say what the index finger does while a thing is held: world.hands[side].pinch is
+// then the grip's (src/hands/system.ts, the line `st.pinch = tidy(lerp(Math.min(inPinch, grip.pinch), ...))`). The
+// source's own input of the tick does (Inputs.hands[side].pinch: "thumb tip against index tip. A controller's
+// trigger; the mouse button"), and every system is handed it. So the shop reads the finger there, and what the
+// hand holds from world.hands[side].holds.
+//
+// THE DEFAULTS TAKEN HERE (the shop's builder, Dec 7, 2026; each is the lead's to move):
+//   1. A thing is WORKED on the tick the index finger closes (pinch at or over the hands' own grabPinch) after it
+//      has been open (at or under releasePinch) while the same hand held the same thing settled in its grip. The
+//      closing that took the thing is no work. A hand that holds by the pinch alone cannot work a thing; one that holds by the last
+//      three fingers, or a controller's squeeze, can.
+//   2. A thing is AT A MAN while it is within HEAD_REACH_M of his eyes (src/scenes/table/layout.ts, eyesOf).
+//   3. A fuse is lit, and a spray is through the flame, when the other hand holds the lit lighter within
+//      FLAME_REACH_M of the thing.
+
+/** How near a man's eyes a held thing is "at him", metres. */
+export const HEAD_REACH_M = 0.4;
+/** How near the lit lighter in the other hand a held thing is in its flame, metres. */
+export const FLAME_REACH_M = 0.15;
+
+const MEN: readonly ManName[] = ["Sal", "Vince", "Donnie"];
+const dist = (a: Vec3, b: readonly number[]) => Math.hypot(a[0] - b[0]!, a[1] - b[1]!, a[2] - b[2]!);
+const isPlace = (p: unknown): p is Vec3 => Array.isArray(p) && p.length === 3 && p.every((n) => typeof n === "number" && Number.isFinite(n));
+
+/** The man at whom a thing at this place is: the nearest whose eyes are within HEAD_REACH_M, or null. */
+export const manAt = (p: Vec3): ManName | null => {
+  let best: ManName | null = null;
+  let least = HEAD_REACH_M;
+  for (const man of MEN) {
+    const d = dist(p, eyesOf(man));
+    if (d <= least) {
+      least = d;
+      best = man;
+    }
+  }
+  return best;
+};
+
+/** What the shop keeps of the hands between ticks, to hear a finger close anew and a thing come to a man. */
+export interface WorkMemory {
+  /** The thing a hand held with its index finger open: the next closing works it. */
+  armed: Record<HandSide, string | null>;
+  /** The extinguisher a hand is squeezing: its opening is the release. */
+  squeezing: Record<HandSide, string | null>;
+  /** Things switched on, opened, or with the pin pulled or the fuse lit, by id. */
+  on: Set<string>;
+  /** The man a thing was at on the last tick, by thing id. */
+  at: Map<string, ManName | null>;
+  /** Pours already answered: "<thing>@<tick the hold began>@<man>". */
+  poured: Set<string>;
+  /** The man an empty hand is on, the tick it last came off one, and its speed on the tick before. */
+  touching: Record<HandSide, ManName | null>;
+  touchEndedAt: Record<HandSide, number>;
+  speedWas: Record<HandSide, number>;
+  /** The man a slow hand has landed on and not yet come to rest on: the act is named where it rests. */
+  slowOn: Record<HandSide, ManName | null>;
+}
+export const newWorkMemory = (): WorkMemory => ({
+  armed: { left: null, right: null },
+  squeezing: { left: null, right: null },
+  on: new Set(),
+  at: new Map(),
+  poured: new Set(),
+  touching: { left: null, right: null },
+  touchEndedAt: { left: -1e9, right: -1e9 },
+  speedWas: { left: 0, right: 0 },
+  slowOn: { left: null, right: null },
+});
+
+/** The part of a man's hair the clippers find first (src/shop/items.ts, resolveClippersCut): where a zone is not yet read from the hand. */
+const zoneOf = (man: ManName, world: Readonly<World>): ClippersZone => (man === "Donnie" ? "mullet" : man === "Vince" ? "hair" : world.shop?.hair?.salBald === false ? "newhair" : "sides");
+
+const other = (side: HandSide): HandSide => (side === "left" ? "right" : "left");
+
+/**
+ * The uses of this tick that the hands worked: one for each closing of the index finger on a held thing, and one
+ * for each coming of a switched-on, lit or opened thing to a man. Reads world.hands, world.things, world.shop and
+ * the tick's inputs; writes `mem` alone.
+ */
+export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | undefined, mem: WorkMemory): ItemUseAction[] => {
+  const out: ItemUseAction[] = [];
+  const placeOf = (side: HandSide, thing: Thing): Vec3 => {
+    const held = world.hands?.more?.[side]?.thing?.p;
+    return isPlace(held) ? held : thing.p;
+  };
+  const heldBy = (side: HandSide): Thing | null => {
+    const id = world.hands?.[side]?.holds;
+    return typeof id === "string" ? (world.things?.list?.find((t) => t.id === id) ?? null) : null;
+  };
+  for (const side of SIDES) {
+    const thing = heldBy(side);
+    const raw = Number(inputs?.hands?.[side]?.pinch);
+    const pinch = Number.isFinite(raw) ? raw : 0;
+    if (thing === null) {
+      mem.armed[side] = null;
+      if (mem.squeezing[side] !== null) out.push({ item: "extinguisher", kind: "release" });
+      mem.squeezing[side] = null;
+      continue;
+    }
+    const id = thing.id;
+    let worked = false;
+    // The hold has settled when the fingers are wholly in the grip (world.hands[side].gripBlend at 1). Before that
+    // the fingers are still closing on the thing: that closing took it and works nothing.
+    const settled = Number(world.hands?.[side]?.gripBlend) >= 1;
+    if (!settled) mem.armed[side] = null;
+    else if (pinch <= handsTuning.releasePinch) {
+      if (mem.squeezing[side] !== null) out.push({ item: "extinguisher", kind: "release" });
+      mem.squeezing[side] = null;
+      mem.armed[side] = id;
+    } else if (pinch >= handsTuning.grabPinch && mem.armed[side] === id) {
+      worked = true;
+      mem.armed[side] = null;
+    }
+    const here = placeOf(side, thing);
+    const man = manAt(here);
+    const came = man !== null && mem.at.get(id) !== man;
+    const far = heldBy(other(side));
+    const inFlame = far !== null && far.kind === "lighter" && world.shop?.lighterLit === true && dist(here, placeOf(other(side), far)) <= FLAME_REACH_M;
+    switch (thing.kind) {
+      case "lighter":
+        if (worked && world.shop?.lighterLit !== true) out.push({ item: "lighter", kind: "flick" });
+        else if (man !== null && world.shop?.lighterLit === true && (worked || came)) out.push({ item: "lighter", kind: "flame_at_man", man });
+        break;
+      case "camera":
+        if (worked) out.push({ item: "camera", kind: "snap", centerMan: man });
+        break;
+      case "boombox":
+        if (worked) out.push({ item: "boombox", kind: world.shop?.boomboxPlaying === true ? "stop" : "play" });
+        break;
+      case "hairspray":
+        if (worked) out.push(inFlame ? { item: "hairspray", kind: "spray_through_flame", men: man ? [man] : [] } : { item: "hairspray", kind: "spray", men: man ? [man] : [] });
+        break;
+      case "flare":
+        if (worked && !world.shop?.flare) out.push({ item: "flare", kind: "strike" });
+        break;
+      case "firecrackers":
+        if (inFlame && !mem.on.has(id)) {
+          mem.on.add(id);
+          out.push({ item: "firecrackers", kind: "light_string" });
+        }
+        break;
+      case "bottle_rocket":
+        if (inFlame && !mem.on.has(id)) {
+          mem.on.add(id);
+          out.push({ item: "bottle_rocket", kind: "launch" });
+        }
+        break;
+      case "extinguisher":
+        if (worked && !mem.on.has(id)) {
+          mem.on.add(id);
+          out.push({ item: "extinguisher", kind: "pull_pin" });
+        } else if (worked) {
+          mem.squeezing[side] = id;
+          out.push({ item: "extinguisher", kind: "squeeze", men: man ? [man] : [] });
+        }
+        break;
+      case "clippers":
+        if (worked) {
+          if (mem.on.has(id)) mem.on.delete(id);
+          else mem.on.add(id);
+          out.push({ item: "clippers", kind: mem.on.has(id) ? "switch_on" : "switch_off" });
+        }
+        if (man !== null && mem.on.has(id) && (worked || came)) out.push({ item: "clippers", kind: "cut", man, zone: zoneOf(man, world) });
+        break;
+      case "tonic":
+        if (worked && !mem.on.has(id)) {
+          mem.on.add(id);
+          out.push({ item: "tonic", kind: "open" });
+        } else if (man !== null && mem.on.has(id) && (worked || came)) out.push({ item: "tonic", kind: "shake_on_man", man });
+        break;
+      default:
+        break;
+    }
+    mem.at.set(id, man);
+  }
+  return out;
+};
+
+/**
+ * The pours of this tick: every row of world.things.happened that says a glass or a bottle lost drink ("spill",
+ * src/scenes/table/glass.ts) while a hand of the player held it at a man. One hold of one thing wets one man once.
+ */
+export const poursHeard = (world: Readonly<World>, mem: WorkMemory): { man: ManName; act: HeardAct }[] => {
+  const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
+  const out: { man: ManName; act: HeardAct }[] = [];
+  for (const row of rows) {
+    if (!row || row.what !== "spill") continue;
+    const side = SIDES.find((s) => world.hands?.[s]?.holds === row.id);
+    if (side === undefined) continue;
+    const thing = world.things.list.find((t) => t.id === row.id);
+    if (!thing) continue;
+    const held = world.hands?.more?.[side]?.thing?.p;
+    const man = manAt(isPlace(held) ? held : thing.p);
+    if (man === null) continue;
+    const key = `${row.id}@${world.hands?.more?.[side]?.grabbedAt ?? -1}@${man}`;
+    if (mem.poured.has(key)) continue;
+    mem.poured.add(key);
+    out.push({ man, act: thing.kind === "whiskey_bottle" ? { use: { item: "whiskey_bottle", kind: "pour_on_man", man } } : { hand: { kind: "drink_splash", man } } });
+  }
+  return out;
+};
+
+// ---- a bare hand on a man (kit/13-SHOP.md, section 6) ----
+//
+// The hands keep the clay hand out of a man: the upright solid round his seat (src/scenes/table/things.ts,
+// MEN_SOLIDS) stops it, and world.hands.more[side].blocked is true while it is held back. The hands do not say by
+// what. The shop reads where the player's real hand is (more.real) against the men's seats to name the man, the
+// hand's speed (more.v) and the tick's own fingers (Inputs.hands[side].curl) to name the act.
+//
+// THE DEFAULTS TAKEN HERE (the shop's builder, Dec 7, 2026; each is the lead's to move):
+
+/** A hand held back is on a man when its real wrist is no further than this outside his solid, level: the length of a hand. */
+export const HAND_LENGTH_M = 0.2;
+/** Lower than this over the rail a hand that is held back is on the table, not on a man. */
+export const OVER_RAIL_M = 0.1;
+/** At or over this speed a hand that lands is a slap (open) or a fist (closed); under it, a pat. Metres a second. */
+export const FAST_HAND_MPS = 2;
+/** A real wrist at least this far over a man's eyes is on the crown of his head; one no lower than CHEEK_BELOW_EYES_M under them is at his cheek. */
+export const CROWN_OVER_EYES_M = 0.05;
+export const CHEEK_BELOW_EYES_M = 0.15;
+/** A slow hand on a man has come to rest at or under this speed, metres a second: where it rests names the act. */
+export const REST_HAND_MPS = 0.1;
+/** A hand that let a thing go is not heard on a man for this long after, seconds: the follow-through of a throw is not a pat. */
+export const FOLLOW_THROUGH_SECONDS = 1;
+/** A hand that came off a man is not heard on a man again for this long, seconds: one landing is one act. */
+export const TOUCH_AGAIN_SECONDS = 0.5;
+
+/**
+ * The hands on a man of this tick: an empty hand of the player that the hands began to hold back at a man.
+ * A fast hand is named on the tick it lands: a closed fist is `fist` wherever it lands, an open hand at the cheek a
+ * slap. A slow hand is named where it comes to rest on him, or where it was when it left him: on the crown it is
+ * Sal's head or the man's hair, anywhere else a pat. Reads world.hands and the tick's inputs; writes `mem` alone.
+ */
+export const touchesHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | undefined, tick: number, tickHz: number, mem: WorkMemory): HandOnManAction[] => {
+  const out: HandOnManAction[] = [];
+  for (const side of SIDES) {
+    const st = world.hands?.[side];
+    const more = world.hands?.more?.[side];
+    const real = more?.real?.p;
+    const v = more?.v;
+    const speed = isPlace(v) ? Math.hypot(v[0], v[1], v[2]) : 0;
+    const fast = Math.max(speed, mem.speedWas[side]);
+    mem.speedWas[side] = speed;
+    let man: ManName | null = null;
+    const threw = more !== undefined && Number.isInteger(more.letGoAt) && more.letGoAt >= 0 && tick - more.letGoAt < FOLLOW_THROUGH_SECONDS * tickHz;
+    if (st && more && st.holds === null && !threw && more.blocked === true && isPlace(real) && isPlace(st.wrist?.p) && st.wrist.p[1] >= TABLE.feltY + TABLE.railRise + OVER_RAIL_M) {
+      let least = Infinity;
+      for (const name of MEN) {
+        const seat = SEATS[name];
+        const out = Math.hypot(real[0] - seat.at[0], real[2] - seat.at[1]) - seat.solidRadius;
+        if (out <= HAND_LENGTH_M && out < least) {
+          least = out;
+          man = name;
+        }
+      }
+    }
+    const slow = (on: ManName, y: number): HandOnManAction => (y - eyesOf(on)[1] >= CROWN_OVER_EYES_M ? (on === "Sal" ? { kind: "head_pat", man: on } : { kind: "hair_ruffle", man: on }) : { kind: "pat", man: on });
+    if (man !== null && mem.touching[side] === null && tick - mem.touchEndedAt[side] >= TOUCH_AGAIN_SECONDS * tickHz && isPlace(real)) {
+      const curl = inputs?.hands?.[side]?.curl;
+      const fist = Array.isArray(curl) && (Number(curl[2]) + Number(curl[3]) + Number(curl[4])) / 3 >= handsTuning.grabFist;
+      if (fast >= FAST_HAND_MPS && fist) out.push({ kind: "fist", man });
+      else if (fast >= FAST_HAND_MPS && real[1] - eyesOf(man)[1] >= -CHEEK_BELOW_EYES_M && real[1] - eyesOf(man)[1] < CROWN_OVER_EYES_M) out.push({ kind: "slap", man });
+      else mem.slowOn[side] = man;
+    }
+    const waits = mem.slowOn[side];
+    if (waits !== null && isPlace(real) && (man === null || speed <= REST_HAND_MPS)) {
+      out.push(slow(waits, real[1]));
+      mem.slowOn[side] = null;
+    }
+    if (man === null && mem.touching[side] !== null) mem.touchEndedAt[side] = tick;
+    mem.touching[side] = man;
   }
   return out;
 };
