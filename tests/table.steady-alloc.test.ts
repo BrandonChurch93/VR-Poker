@@ -211,6 +211,17 @@
  * 6,880 objects and 6,880 lists (2.0 of each a call); its own frame over eight reads 1.40 to 1.58 MB (1.40,
  * 1.41, 1.43, 1.43, 1.48, 1.50, 1.57, 1.58), of a pass of 8.63 to 9.50 MB. Headset: UNKNOWN.
  *
+ * THE SEVENTEENTH ROW, lack's own lists (letgo.ts, freeBesideStanding). After the sixteenth's mend the page's
+ * built bundle by the probe, four reads of the pass on a3764af3: 5.92 to 6.45 MB; hyp2 0.72 to 0.82 MB, spread
+ * over its askers; lack 0.54 to 0.81, the largest made in one place; blockersOf 0.46 to 0.56; footprintOf 0.39
+ * to 0.53. At every place read lack made a list of the place to ask for the laid thing with, a list of the
+ * thing's middle, and walked the laid things with `for ... of`. The row counts in Node, over the same pass,
+ * inside lack: no list and no object made where it is written, no walk started with `for ... of`; and its
+ * own frame's MB, under 0.28 (half of what it made before). SEEN FAILING on a3764af3: lack called 3,441
+ * times, 6,882 lists (2.0 a call), 3,544 walks (1.0 a call); its own frame over eight reads 0.44 to 1.26 MB
+ * (0.44, 0.50, 0.51, 0.55, 0.57, 0.58, 1.25, 1.26: two of the eight read twice the others; why, UNKNOWN), of
+ * a pass of 6.74 to 8.26 MB. Headset: UNKNOWN.
+ *
  * THE LAST ROW, what this file's own worker holds. Every row above makes the night's engine in one file and
  * loads it, and a file once loaded is never let go. The last row reads the heap in use when the rows above
  * are done: under half of the heap Node gives a process here (v8's heap_size_limit; 2,096 MB on this
@@ -250,7 +261,7 @@ const req = createRequire(import.meta.url);
 /** The one files this worker has loaded: each row above the last loads one. */
 let loaded = 0;
 /** The rows above the last. */
-const ROWS_ABOVE = 16;
+const ROWS_ABOVE = 17;
 const TICKS = 7200;
 const SEED = 2;
 const FN = "changedSince";
@@ -350,6 +361,10 @@ const LAID = "laid";
 const IN_LAID: Counted = { file: /src[\\/]scenes[\\/]table[\\/]queries\.ts$/, fn: LAID };
 /** Half of the 1.455 MB (between the two middle reads of eight) laid made in its own frame over one pass of the warm calls made again (see the head). */
 const LAID_BAR = 0.72;
+/** What is counted in the seventeenth: letgo.ts, inside lack: the lists made where it is written and the walks started with `for ... of`. */
+const IN_LACK_LISTS: Counted = { file: /src[\\/]scenes[\\/]table[\\/]letgo\.ts$/, fn: LACK, walks: true };
+/** Half of the 0.56 MB (between the two middle reads of eight) lack made in its own frame over one pass of the warm calls made again (see the head). */
+const LACK_BAR = 0.28;
 interface Night { engine: { step: (ticks: number) => void; world: { tick: number; things: unknown }; ctx: { clock: unknown } } }
 interface Made { startNight: (o: Record<string, unknown>) => Night; warmCallsAgain: (things: unknown, clock: unknown) => () => number }
 interface HeapNode { callFrame: { functionName: string; url: string }; selfSize: number; children?: HeapNode[] }
@@ -916,6 +931,44 @@ describe("what changedSince makes on a tick (things.ts; the lead's B2023, 4)", (
       expect(tally.objects, `objects made in ${LAID} over ${tally.calls} calls`).toBe(0);
       expect(tally.arrays + tally.empty, `lists made in ${LAID} over ${tally.calls} calls`).toBe(0);
       expect(own / (1024 * 1024), `MB made in ${LAID}'s own frame in the pass, by V8's sampling`).toBeLessThan(LAID_BAR);
+    } finally {
+      session.disconnect();
+      b.remove();
+    }
+  });
+
+  it(`night.first of seed ${SEED}, the warm pass's calls made again after the set-up: ${LACK} makes no list and starts no walk with for...of at a place, and makes under ${LACK_BAR} MB in its own frame`, async () => {
+    const tally: Tally = { calls: 0, arrays: 0, objects: 0, pushes: 0, empty: 0, asks: 0, walks: 0, inner: 0 };
+    (globalThis as unknown as { __tableAlloc: Tally }).__tableAlloc = tally;
+    const b = await bundled(IN_LACK_LISTS);
+    const session = new inspector.Session();
+    session.connect();
+    const post = <T>(method: string, params?: object): Promise<T> => new Promise((done, fail) => session.post(method, params, (err, got) => (err ? fail(err) : done(got as T))));
+    try {
+      expect(b.counted, `functions named ${LACK} found in letgo.ts`).toBe(1);
+      const night = b.startNight({ preset: "night.first", seed: SEED, autoplay: true, mode: "capture" });
+      const again = b.warmCallsAgain(night.engine.world.things, night.engine.ctx.clock);
+      tally.calls = tally.arrays = tally.objects = tally.pushes = tally.empty = tally.walks = tally.inner = 0;
+      await post("HeapProfiler.enable");
+      await post("HeapProfiler.startSampling", { samplingInterval: 4096, includeObjectsCollectedByMajorGC: true, includeObjectsCollectedByMinorGC: true });
+      const asked = again();
+      const { profile } = await post<{ profile: { head: HeapNode } }>("HeapProfiler.stopSampling");
+      let all = 0;
+      let own = 0;
+      const sum = (n: HeapNode) => {
+        all += n.selfSize;
+        if (n.callFrame.functionName === LACK && n.callFrame.url.endsWith(path.basename(b.file))) own += n.selfSize;
+        for (const c of n.children ?? []) sum(c);
+      };
+      sum(profile.head);
+      const mb = (bytes: number) => (bytes / (1024 * 1024)).toFixed(2);
+      const walks = tally.walks ?? 0;
+      console.log(`MEASURED night.first, seed ${SEED}, one pass of the warm calls made again after the set-up (the counters in ${LACK} are in the code while the MB are read): ${asked} free-place calls, ${LACK} called ${tally.calls} times; where it is written it made ${tally.arrays} lists with something in them (${(tally.arrays / Math.max(1, tally.calls)).toFixed(1)} a call), ${tally.empty} empty lists and ${tally.objects} objects, and started ${walks} walks with for...of (${(walks / Math.max(1, tally.calls)).toFixed(1)} a call); in its own frame ${mb(own)} MB of ${mb(all)} MB in all (V8's sampling, every 4096 bytes). Headset: UNKNOWN.`);
+      expect(asked, "free-place calls in the pass (6 things, 4 places, 2 rooms)").toBe(48);
+      expect(tally.calls, `calls of ${LACK} in the pass (the count counts)`).toBeGreaterThanOrEqual(asked);
+      expect(tally.arrays + tally.empty + tally.objects, `lists and objects made in ${LACK} over ${tally.calls} calls`).toBe(0);
+      expect(walks, `walks started with for...of in ${LACK} over ${tally.calls} calls`).toBe(0);
+      expect(own / (1024 * 1024), `MB made in ${LACK}'s own frame in the pass, by V8's sampling`).toBeLessThan(LACK_BAR);
     } finally {
       session.disconnect();
       b.remove();
