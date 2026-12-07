@@ -46,12 +46,15 @@ type EyeDiscMeasure = {
   yMid: number;
   openLeft: number;
   openRight: number;
+  openW: number;
   openMid: number;
   discLeft: number;
   discRight: number;
   discMid: number;
   discW: number;
   discH: number;
+  discShare: number;
+  discThresh: number;
   /** Positive = disc center is toward picture-left of opening middle on yMid. */
   stepTowardPicLeft: number;
 };
@@ -286,8 +289,11 @@ describe("B2295 (2), (3) & B2551 / B2575: Donnie & Vince drawn eye discs & gaze 
                 const mask = readRgba(maskIm);
 
                 const measureEye = (wantGreen: boolean): EyeDiscMeasure => {
-                  let dyMin = mask.h;
-                  let dyMax = -1;
+                  const colLumas = new Map<number, number[]>();
+                  let openLeft = mask.w;
+                  let openRight = -1;
+                  let openTop = mask.h;
+                  let openBot = -1;
                   for (let y = 0; y < mask.h; y++) {
                     for (let x = 0; x < mask.w; x++) {
                       const idx = (y * mask.w + x) * 4;
@@ -300,49 +306,75 @@ describe("B2295 (2), (3) & B2551 / B2575: Donnie & Vince drawn eye discs & gaze 
                         ? mg > 150 && mg - mb > 80 && mg - mr > 30
                         : mb > 150 && mb - Math.max(mr, mg) > 80;
                       if (!inEye) continue;
-                      const luma = 0.299 * alb.data[idx]! + 0.587 * alb.data[idx + 1]! + 0.114 * alb.data[idx + 2]!;
-                      if (luma < 90) {
-                        if (y < dyMin) dyMin = y;
-                        if (y > dyMax) dyMax = y;
-                      }
-                    }
-                  }
-                  const yMid = Math.round((dyMin + dyMax) / 2);
-                  let openLeft = mask.w;
-                  let openRight = -1;
-                  let discLeft = mask.w;
-                  let discRight = -1;
-                  for (let y = 0; y < mask.h; y++) {
-                    for (let x = 0; x < mask.w; x++) {
-                      const idx = (y * mask.w + x) * 4;
-                      const mr = mask.data[idx]!;
-                      const mg = mask.data[idx + 1]!;
-                      const mb = mask.data[idx + 2]!;
-                      const inEye = wantGreen
-                        ? mg > 150 && mg - mb > 80 && mg - mr > 30
-                        : mb > 150 && mb - Math.max(mr, mg) > 80;
-                      if (!inEye) continue;
                       if (x < openLeft) openLeft = x;
                       if (x > openRight) openRight = x;
+                      if (y < openTop) openTop = y;
+                      if (y > openBot) openBot = y;
                       const luma = 0.299 * alb.data[idx]! + 0.587 * alb.data[idx + 1]! + 0.114 * alb.data[idx + 2]!;
-                      if (luma < 85) {
-                        if (x < discLeft) discLeft = x;
-                        if (x > discRight) discRight = x;
+                      let arr = colLumas.get(x);
+                      if (!arr) {
+                        arr = [];
+                        colLumas.set(x, arr);
                       }
+                      arr.push(luma);
                     }
                   }
+                  const openW = openRight >= openLeft ? openRight - openLeft + 1 : 0;
+                  // Per-column lower-quartile (p25) luma ignores 1-2 px upper-lid shadow rims while
+                  // catching the dark iris even when bright catchlights or sclera fill the column.
+                  const cols: Array<{ x: number; p25: number }> = [];
+                  for (let x = openLeft; x <= openRight; x++) {
+                    const arr = colLumas.get(x);
+                    if (!arr || arr.length === 0) continue;
+                    arr.sort((a, b) => a - b);
+                    cols.push({ x, p25: arr[Math.floor(arr.length * 0.25)]! });
+                  }
+                  const sortedVals = cols.map((c) => c.p25).sort((a, b) => a - b);
+                  const colP10 = sortedVals.length > 0 ? sortedVals[Math.floor(0.1 * (sortedVals.length - 1))]! : 0;
+                  const colP85 = sortedVals.length > 0 ? sortedVals[Math.floor(0.85 * (sortedVals.length - 1))]! : 0;
+                  const discThresh = Math.min(95, colP10 + 0.45 * (colP85 - colP10));
+
+                  // Longest contiguous dark-column run (excludes 1-3 px corner shadow specks).
+                  let bestL = mask.w;
+                  let bestR = -1;
+                  let bestLen = 0;
+                  let runL = -1;
+                  let runR = -1;
+                  for (const c of cols) {
+                    if (c.p25 < discThresh) {
+                      if (runL < 0) runL = c.x;
+                      runR = c.x;
+                      const len = runR - runL + 1;
+                      if (len > bestLen) {
+                        bestLen = len;
+                        bestL = runL;
+                        bestR = runR;
+                      }
+                    } else {
+                      runL = -1;
+                    }
+                  }
+                  const discLeft = bestL;
+                  const discRight = bestR;
+                  const yMid = Math.round((openTop + openBot) / 2);
                   const openMid = (openLeft + openRight) / 2;
                   const discMid = (discLeft + discRight) / 2;
+                  const discW = discRight >= discLeft ? discRight - discLeft + 1 : 0;
+                  const discH = openBot >= openTop ? openBot - openTop + 1 : 0;
+                  const discShare = openW > 0 ? discW / openW : 1;
                   return {
                     yMid,
                     openLeft,
                     openRight,
+                    openW,
                     openMid,
                     discLeft,
                     discRight,
                     discMid,
-                    discW: discRight - discLeft + 1,
-                    discH: dyMax - dyMin + 1,
+                    discW,
+                    discH,
+                    discShare,
+                    discThresh,
                     stepTowardPicLeft: openMid - discMid,
                   };
                 };
@@ -507,14 +539,14 @@ describe("B2295 (2), (3) & B2551 / B2575: Donnie & Vince drawn eye discs & gaze 
           vinceLook64 = await measureMan("Vince", 64, true);
           console.log(
             `MEASURED B2295 (2) Donnie ${tier} (tick=${donnieTick}, head yaw=${donnie.headYawDeg.toFixed(1)}): ` +
-              `picL(R) open=[${donnie.picLeft.openLeft}..${donnie.picLeft.openRight}] disc=[${donnie.picLeft.discLeft}..${donnie.picLeft.discRight}](w=${donnie.picLeft.discW}) towardNose=${(-donnie.picLeft.stepTowardPicLeft).toFixed(1)}px | ` +
-              `picR(L) open=[${donnie.picRight.openLeft}..${donnie.picRight.openRight}] disc=[${donnie.picRight.discLeft}..${donnie.picRight.discRight}](w=${donnie.picRight.discW}) towardNose=${donnie.picRight.stepTowardPicLeft.toFixed(1)}px | ` +
+              `picL(R) open=[${donnie.picLeft.openLeft}..${donnie.picLeft.openRight}](w=${donnie.picLeft.openW}) disc=[${donnie.picLeft.discLeft}..${donnie.picLeft.discRight}](w=${donnie.picLeft.discW}, share=${donnie.picLeft.discShare.toFixed(2)}, thr=${donnie.picLeft.discThresh.toFixed(1)}) towardNose=${(-donnie.picLeft.stepTowardPicLeft).toFixed(1)}px | ` +
+              `picR(L) open=[${donnie.picRight.openLeft}..${donnie.picRight.openRight}](w=${donnie.picRight.openW}) disc=[${donnie.picRight.discLeft}..${donnie.picRight.discRight}](w=${donnie.picRight.discW}, share=${donnie.picRight.discShare.toFixed(2)}, thr=${donnie.picRight.discThresh.toFixed(1)}) towardNose=${donnie.picRight.stepTowardPicLeft.toFixed(1)}px | ` +
               `noseSum=${donnie.noseSumPx.toFixed(1)}px (bar <= 2.5)`,
           );
           console.log(
             `MEASURED B2551 Row A Vince ${tier} at rest (tick=${vinceTick}, look off): ` +
-              `picL(R) open=[${vince.picLeft.openLeft}..${vince.picLeft.openRight}] disc=[${vince.picLeft.discLeft}..${vince.picLeft.discRight}](w=${vince.picLeft.discW}) stepL=${vince.picLeft.stepTowardPicLeft.toFixed(1)}px | ` +
-              `picR(L) open=[${vince.picRight.openLeft}..${vince.picRight.openRight}] disc=[${vince.picRight.discLeft}..${vince.picRight.discRight}](w=${vince.picRight.discW}) stepL=${vince.picRight.stepTowardPicLeft.toFixed(1)}px | ` +
+              `picL(R) open=[${vince.picLeft.openLeft}..${vince.picLeft.openRight}](w=${vince.picLeft.openW}) disc=[${vince.picLeft.discLeft}..${vince.picLeft.discRight}](w=${vince.picLeft.discW}, share=${vince.picLeft.discShare.toFixed(2)}, thr=${vince.picLeft.discThresh.toFixed(1)}) stepL=${vince.picLeft.stepTowardPicLeft.toFixed(1)}px | ` +
+              `picR(L) open=[${vince.picRight.openLeft}..${vince.picRight.openRight}](w=${vince.picRight.openW}) disc=[${vince.picRight.discLeft}..${vince.picRight.discRight}](w=${vince.picRight.discW}, share=${vince.picRight.discShare.toFixed(2)}, thr=${vince.picRight.discThresh.toFixed(1)}) stepL=${vince.picRight.stepTowardPicLeft.toFixed(1)}px | ` +
               `maxAbsStep=${vince.maxAbsStepPx.toFixed(1)}px (bar <= 7)`,
           );
           const gRest = vince.gaze!;
@@ -523,8 +555,8 @@ describe("B2295 (2), (3) & B2551 / B2575: Donnie & Vince drawn eye discs & gaze 
           const err64L = Math.abs(vinceLook64.picRight.discMid - g64.projPicRightX);
           console.log(
             `MEASURED B2575 (2) Row B Vince ${tier} at tick=64 (look on You): ` +
-              `picL(R) drawn=${vinceLook64.picLeft.discMid.toFixed(1)}px vs turnedProj=${g64.projPicLeftX.toFixed(1)}px (diff=${err64R.toFixed(1)}px; old stepOffOpen=${vinceLook64.picLeft.stepTowardPicLeft.toFixed(1)}px) | ` +
-              `picR(L) drawn=${vinceLook64.picRight.discMid.toFixed(1)}px vs turnedProj=${g64.projPicRightX.toFixed(1)}px (diff=${err64L.toFixed(1)}px; old stepOffOpen=${vinceLook64.picRight.stepTowardPicLeft.toFixed(1)}px) | ` +
+              `picL(R) open=[${vinceLook64.picLeft.openLeft}..${vinceLook64.picLeft.openRight}](w=${vinceLook64.picLeft.openW}) disc=[${vinceLook64.picLeft.discLeft}..${vinceLook64.picLeft.discRight}](w=${vinceLook64.picLeft.discW}, share=${vinceLook64.picLeft.discShare.toFixed(2)}, thr=${vinceLook64.picLeft.discThresh.toFixed(1)}) drawn=${vinceLook64.picLeft.discMid.toFixed(1)}px vs turnedProj=${g64.projPicLeftX.toFixed(1)}px (diff=${err64R.toFixed(1)}px) | ` +
+              `picR(L) open=[${vinceLook64.picRight.openLeft}..${vinceLook64.picRight.openRight}](w=${vinceLook64.picRight.openW}) disc=[${vinceLook64.picRight.discLeft}..${vinceLook64.picRight.discRight}](w=${vinceLook64.picRight.discW}, share=${vinceLook64.picRight.discShare.toFixed(2)}, thr=${vinceLook64.picRight.discThresh.toFixed(1)}) drawn=${vinceLook64.picRight.discMid.toFixed(1)}px vs turnedProj=${g64.projPicRightX.toFixed(1)}px (diff=${err64L.toFixed(1)}px) | ` +
               `maxDiff=${Math.max(err64R, err64L).toFixed(1)}px (bar <= 7)`,
           );
           console.log(
@@ -544,6 +576,8 @@ describe("B2295 (2), (3) & B2551 / B2575: Donnie & Vince drawn eye discs & gaze 
       it(`Donnie (${tier}): two discs' steps toward the nose add up to <= 2.5 px (B2295 (2))`, () => {
         expect(donnie.picLeft.discW, `${tier} Donnie picL disc visible`).toBeGreaterThan(10);
         expect(donnie.picRight.discW, `${tier} Donnie picR disc visible`).toBeGreaterThan(10);
+        expect(donnie.picLeft.discShare, `${tier} Donnie picL disc/open <= 0.7`).toBeLessThanOrEqual(0.7);
+        expect(donnie.picRight.discShare, `${tier} Donnie picR disc/open <= 0.7`).toBeLessThanOrEqual(0.7);
         expect(donnie.noseSumPx, `${tier} Donnie nose-sum px (B2295 (2))`).toBeLessThanOrEqual(2.5);
       });
 
@@ -552,6 +586,8 @@ describe("B2295 (2), (3) & B2551 / B2575: Donnie & Vince drawn eye discs & gaze 
       it(`Vince (${tier}) Row A: at rest with look off, each disc's step off its opening's middle is <= 7 px (B2295 (3), B2551)`, () => {
         expect(vince.picLeft.discW, `${tier} Vince picL disc visible`).toBeGreaterThan(10);
         expect(vince.picRight.discW, `${tier} Vince picR disc visible`).toBeGreaterThan(10);
+        expect(vince.picLeft.discShare, `${tier} Vince picL disc/open <= 0.7`).toBeLessThanOrEqual(0.7);
+        expect(vince.picRight.discShare, `${tier} Vince picR disc/open <= 0.7`).toBeLessThanOrEqual(0.7);
         expect(vince.maxAbsStepPx, `${tier} Vince max |step| px (B2295 (3), B2551)`).toBeLessThanOrEqual(7);
       });
 
@@ -563,6 +599,8 @@ describe("B2295 (2), (3) & B2551 / B2575: Donnie & Vince drawn eye discs & gaze 
       it(`Vince (${tier}) Row B: at tick 64 with look on You, drawn disc matches turned ball disc place within <= 7 px (B2575 (2))`, () => {
         expect(vinceLook64.picLeft.discW, `${tier} Vince tick64 picL disc visible`).toBeGreaterThan(10);
         expect(vinceLook64.picRight.discW, `${tier} Vince tick64 picR disc visible`).toBeGreaterThan(10);
+        expect(vinceLook64.picLeft.discShare, `${tier} Vince tick64 picL disc/open <= 0.7`).toBeLessThanOrEqual(0.7);
+        expect(vinceLook64.picRight.discShare, `${tier} Vince tick64 picR disc/open <= 0.7`).toBeLessThanOrEqual(0.7);
         const g64 = vinceLook64.gaze!;
         expect(
           Math.abs(vinceLook64.picLeft.discMid - g64.projPicLeftX),
