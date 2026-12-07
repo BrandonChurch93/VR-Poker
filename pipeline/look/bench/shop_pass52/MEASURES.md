@@ -2973,3 +2973,27 @@ Heads: scratch bee1bc94 = t0 a0a18a47 (next21 44612915 + the table's 6a92fe0b) +
 - The pen's 1 and 0 (B2343, 4; B2354, 3: the shear's row, B1871 not lifted). MEASURED on the face's own glyphs, 1,000 px: the 0's long axis 22.1 degrees from the upright, the 1's 7.0; the shear that stands each upright is 0.164 (the 0) and 0.114 (the 1) of the height. The 0 is 0.287 of the type wide at 0.2 of its height from the top, 0.553 at the middle, 0.603 at 0.8: a loop with a narrow top; a shear leaves these widths as they are. The face's O and o are the same loop. Seen from the seat the card shows 0.65 px across to 0.46 up per px of its canvas, so the pen's 0 (0.631 by 0.784 of the type) stands 1.14 times as wide as high there. UNKNOWN: what a reader names them once sheared.
 - Named difference kept: tests/shop.buy.short's tick 22,328 on the event against 22,329 in the engine's list, seed 122 (B2328, 2: left as it is).
 - Free: 1039 MB.
+
+## 3:05 AM MT, Dec 7 — the nought's row by ink across (B2357, 5) made, not pushed; the two rows of tests/shop.nomoney on the street's night (B2368 (2), B2371 (4))
+
+Heads drawn from: the join's cea01a8e27f392a62b5022717a608da850ad9936. No picture in this entry.
+
+- MEASURED: the nought's row rewritten (tests/shop.canvas.browser.test.ts) with its tool (tests/shop.inkacross.ts),
+  the commit 64124bf5649f5b7b4ff6e8bac6f6398f8f07ddb9 on d1712bf1, kept and not pushed while its chain runs on
+  the scratch dec7ea20df5e8f66e3040109b94bd6ae8368107b (cea01a8e with 64124bf5). The browser file on cea01a8e
+  with the two files: 5 of 5, 44.64 s; shares 1.13, 1.03, 1.21, 0.92. On a scratch drawing never committed
+  (TYPED_NOUGHT wide 1.124, outline 0.001: the nought's side 0.71 of its width): 4 passed, 1 failed, this row,
+  46.09 s; shares 0.83, 0.62, 0.88, 0.63.
+- A scratch that did not serve, kept here so it is not tried again: outline 0. The canvas ignores a line width
+  of 0 and keeps the one set before it (0.065 of the type), so that nought was drawn with more ink, not less.
+- STATED by the street's builder (his scratch 418b84a6: cea01a8e with his 9f336b9b, never pushed; I could not
+  fetch it, 1,015 MB free): tests/shop.nomoney 23 passed, 2 failed. Seed 9 of the ten nights: the peanuts' last
+  G1.02 on 21458 for 21453, both leaving ticks as held, no line of G1.m02 begun in the 180 ticks after and none
+  coming. Seed 122: the quarters of 19831 as held; then the darts pressed on 40831 taken off by the guard and
+  the ball pressed on 41131 left for want of dollars, both on tick 45930; each thing's plate its own word for
+  180 ticks, then BUY; the engine's plate apart on 0 ticks; the tick's events hold one buy.short.
+- Read in the code (src/shop/buying.ts, the serve's loop): the guard's branch takes the order out, raises no
+  event, and asks the next in line on the same tick; that one, with too few dollars, leaves with buy.short.
+  The row's line "no event of the shop's on the tick the guard took it off" reads the tick's events, not the
+  order's, and cannot hold on a tick where the next in line leaves for want of dollars.
+- Disk: 1,438 MB free after clearing old logs' pictures in /tmp (heap, sheet, t7, t8, p65 to p67 and others).
