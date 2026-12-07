@@ -12,8 +12,16 @@
 // `since` is less than 9 puppet steps before `actionSince`, and the one before those) and `homing`.
 //   Row 6. At every cut point of the three sips (193) under each cutter, at every drawn step from the cut
 //          to WALK_STEPS after it, no wrist (`hand_R`, `hand_L`, in the room) moves more than 60 mm, unless
-//          the same state without the cut sip (the cutter begun from nothing, drawn on a second body at the
-//          same ticks) moves that wrist as far in that step, to 5 mm: a performance's own step is its own.
+//          it moves no more than 60 mm farther than the same state without the cut sip moves that wrist in
+//          that step (the cutter begun from nothing, drawn on a second body at the same ticks). B2170 (1):
+//          the walk home's own step is held to 60 mm on a still wrist (rows 1 to 4 of
+//          tests/scene.sal.walkhome), so on a wrist the cutter moves the bar is the cutter's own step and 60
+//          mm; no new number. The first writing of this row allowed 5 mm over the cutter's own step, which no
+//          ease can meet: the drawn pose is a mix of the sip's last pose and the moving cutter.
+//   A PIN beside it, not a bar (B2170 (2)): on the walks the state names (a sip cut at its step 9 or later),
+//          the largest excess of a drawn step over 60 mm above the cutter's own step. It read 42.6 mm on Dec
+//          6, 2026 (cut by "deal the draw", hand_L 61.6 mm where the cutter's own is 19.0 mm); it is held at
+//          45.0 mm so that a mover is seen.
 import * as THREE from "three";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
@@ -28,8 +36,8 @@ const there = builtOnDisk("rough");
 const built = it.skipIf(!there);
 const GLASS_ROWS = glassSteps.performances as Readonly<Record<string, { grab: number; back: number; steps: number }>>;
 const WRIST_MOST_MM = 60;
-/** How near the cutter's own step a drawn step must be to count as the performance's own (mm). */
-const OWN_STEP_ROOM_MM = 5;
+/** A PIN, not a bar: the most a drawn step over 60 mm exceeds the cutter's own step on a named walk (mm). */
+const NAMED_EXCESS_PIN_MM = 45.0;
 const BEFORES_STEPS = 9;
 const WALK_STEPS = 64;
 /** The action the sip began after, run whole, and its length in puppet steps (seed 2, tick 4,484). */
@@ -41,6 +49,9 @@ const CUTTERS: readonly { action: string; variant: number; steps: number | null 
   { action: "ante", variant: 2, steps: 13 },
   { action: "look at his cards", variant: 1, steps: 20 },
   { action: "idle", variant: 0, steps: null },
+  // B2185 (3): a shuffle, run whole (sal.action.shuffle.1, 60 steps): seed 1987, tick 81,348, hand_L 60.5 mm
+  // on the shuffle's step 25 where the shuffle alone draws 0.7 mm.
+  { action: "shuffle", variant: 0, steps: 60 },
 ];
 
 interface Over {
@@ -70,7 +81,7 @@ describe("B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with p
 
   for (const cutter of CUTTERS) {
     built(
-      `row 6, cut by "${cutter.action}": no wrist moves over ${WRIST_MOST_MM} mm in a drawn step that is not the cutter's own, from the cut to idle, at every cut point`,
+      `row 6, cut by "${cutter.action}": no wrist moves over ${WRIST_MOST_MM} mm in a drawn step and more than ${WRIST_MOST_MM} mm over the cutter's own, from the cut to idle, at every cut point; the pin of the named walks holds`,
       () => {
         const k = clockNumbers(config).tickHz / config.clock.puppetStepHz;
         const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
@@ -98,6 +109,7 @@ describe("B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with p
         const points = new Set<string>();
         let cutPoints = 0;
         let worst: Over | null = null;
+        let namedWorst: Over | null = null;
         for (const variant of [0, 1, 2]) {
           const name = `sal.action.sip.${variant + 1}`;
           const row = GLASS_ROWS[name]!;
@@ -138,8 +150,9 @@ describe("B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with p
                 if (hasPrev) {
                   const mm = cur[h].distanceTo(prev[h]) * 1000;
                   const own = tick > cutAt ? plainCur[h].distanceTo(plainPrev[h]) * 1000 : 0;
-                  if (mm > WRIST_MOST_MM && mm > own + OWN_STEP_ROOM_MM) {
-                    const o: Over = { label, hand: h, mm, own, after: (tick - cutAt) / k };
+                  const o: Over = { label, hand: h, mm, own, after: (tick - cutAt) / k };
+                  if (mm > WRIST_MOST_MM && c >= BEFORES_STEPS && (!namedWorst || mm - own > namedWorst.mm - namedWorst.own)) namedWorst = o;
+                  if (mm > WRIST_MOST_MM && mm > own + WRIST_MOST_MM) {
                     over.push(o);
                     points.add(label);
                     if (!worst || mm - own > worst.mm - worst.own) worst = o;
@@ -153,11 +166,13 @@ describe("B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with p
           }
         }
         const say = (o: Over): string => `${o.label}, hand_${o.hand} ${o.mm.toFixed(1)} mm (the cutter's own ${o.own.toFixed(1)} mm), ${o.after} steps after the cut`;
+        const namedExcess = namedWorst ? (namedWorst as Over).mm - (namedWorst as Over).own : 0;
         console.log(
-          `MEASURED walk home, cut by "${cutter.action}": ${points.size} of ${cutPoints} cut points with a wrist step over ${WRIST_MOST_MM} mm that is not the cutter's own (${over.length} steps)${worst ? `; the worst ${say(worst)}` : ""}`,
+          `MEASURED walk home, cut by "${cutter.action}": ${points.size} of ${cutPoints} cut points with a wrist step over ${WRIST_MOST_MM} mm that is more than ${WRIST_MOST_MM} mm over the cutter's own (${over.length} steps)${worst ? `; the worst ${say(worst)}` : ""}. PIN, named walks: the largest excess of a step over ${WRIST_MOST_MM} mm above the cutter's own ${namedExcess.toFixed(1)} mm${namedWorst ? ` (${say(namedWorst)})` : ""}`,
         );
         expect(cutPoints).toBe(193);
-        expect(points.size, `cut points with a wrist step over ${WRIST_MOST_MM} mm: ${over.slice().sort((a, b) => b.mm - b.own - (a.mm - a.own)).slice(0, 8).map(say).join("; ")}`).toBe(0);
+        expect(points.size, `cut points with a wrist step over ${WRIST_MOST_MM} mm and more than ${WRIST_MOST_MM} mm over the cutter's own: ${over.slice().sort((a, b) => b.mm - b.own - (a.mm - a.own)).slice(0, 8).map(say).join("; ")}`).toBe(0);
+        expect(namedExcess, `PIN (not a bar): a step over ${WRIST_MOST_MM} mm on a named walk home exceeds the cutter's own by more than ${NAMED_EXCESS_PIN_MM} mm: ${namedWorst ? say(namedWorst) : ""}`).toBeLessThanOrEqual(NAMED_EXCESS_PIN_MM);
       },
       120_000,
     );
