@@ -1,0 +1,109 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/black_px_by_what_draws_them.py",
+ "still": {
+  "file": "landed.rough.the_laugh.gl.png",
+  "sha256": "0001aec59785e6ec915c452eedca3d29e9abd837c42ac2d4ce9491352c2b173c"
+ },
+ "trace": {
+  "file": "tr.rough.laugh.json",
+  "sha256": "7f7246b0a11c5f510e226a84122a12365111b4bdc81b19b337a0cfa523f88002"
+ },
+ "head": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+  "tier": "rough"
+ },
+ "shapesLaid": {
+  "jawOpen": 0.6,
+  "mouthSmileLeft": 1,
+  "mouthSmileRight": 1,
+  "cheekSquintLeft": 0.75,
+  "cheekSquintRight": 0.75,
+  "mouthLowerDownLeft": 1,
+  "mouthLowerDownRight": 1,
+  "mouthUpperUpLeft": 0.25,
+  "mouthUpperUpRight": 0.25,
+  "browOuterUpLeft": 0.34,
+  "browOuterUpRight": 0.38,
+  "browInnerUp": 0.36,
+  "eyeBlinkLeft": 0.0101,
+  "eyeLookDownLeft": 0.057,
+  "eyeLookOutLeft": 0.4317,
+  "eyeBlinkRight": 0.0101,
+  "eyeLookDownRight": 0.057,
+  "eyeLookInRight": 0.5954
+ },
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 26.3
+ },
+ "box": [
+  700,
+  515,
+  884,
+  614
+ ],
+ "pxTraced": 18500,
+ "pxAt000": 3913,
+ "byWhatIsDrawnThere": {
+  "the head's draw, a row that owns no texels (the head's own lining), seen from its front": {
+   "px": 1948,
+   "magentaInThePaintCopy": 0,
+   "notMagenta": 1948,
+   "rowsWithTheMostPx": {
+    "8899": 214,
+    "8926": 187,
+    "8925": 165,
+    "8901": 148,
+    "8927": 143,
+    "8840": 141
+   }
+  },
+  "the draw mouth, part [3, 3, 3], seen from its front": {
+   "px": 1847,
+   "magentaInThePaintCopy": 1842,
+   "notMagenta": 5,
+   "rowsWithTheMostPx": {
+    "249": 118,
+    "313": 104,
+    "241": 104,
+    "257": 100,
+    "321": 96,
+    "330": 87
+   }
+  },
+  "the head's draw, a row that owns texels (skin), seen from its front": {
+   "px": 115,
+   "magentaInThePaintCopy": 0,
+   "notMagenta": 115,
+   "rowsWithTheMostPx": {
+    "2920": 86,
+    "2918": 28,
+    "801": 1
+   }
+  },
+  "the draw mouth, part [4, 4, 4], seen from its front": {
+   "px": 3,
+   "magentaInThePaintCopy": 1,
+   "notMagenta": 2,
+   "rowsWithTheMostPx": {
+    "128": 3
+   }
+  }
+ },
+ "paint": {
+  "file": "rough.paint.laugh.gl.png",
+  "sha256": "9904462d1b11ede235e82c8c1dcf7bf441b0607086f75591d382801936cb405c"
+ },
+ "pxAt000MagentaInThePaintCopy": 1843,
+ "pxAt000NotMagenta": 2070
+}
