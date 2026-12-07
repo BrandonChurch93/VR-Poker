@@ -26,7 +26,7 @@ import {
 } from "../src/shop/draw3d";
 import { createHouseCardState, type HouseCardState } from "../src/shop/menu";
 import { SHOWCASE_PROP_IDS } from "../src/shop/props3d";
-import { drawnCountOf, tableStandIn, withTable } from "./shop.things-helper";
+import { drawnCountOf, heldInStillShape, modelsNotDrawn, tableStandIn, withTable } from "./shop.things-helper";
 
 // The scene is given the things of world.shop.bought before each draw, as the table's system gives them in the
 // game (tests/shop.things-helper.ts; the lead's ruling B357: the shop places nothing itself). Of the eighteen
@@ -373,7 +373,18 @@ describe("Shop Pass 27: 360-degree VR Frustum-Culling Safety & 1,000-Tick Zero-G
           expect(DRAWN_OF_18).toBe(21);
           expect(drawer.activePropsGroup.children.length).toBe(DRAWN_OF_18);
           const meshes = collectMeshes(drawer.group).filter((m) => m.visible);
-          expect(meshes.length).toBeGreaterThanOrEqual(DRAWN_OF_18 + 1);
+          // The lead's B930, point 7 (Dec 5): on the rough tier the joined shapes of the resting plain things are drawn as
+          // ONE shape, `shop.things.still`, so "a seen shape or more for each model" is no longer true there, and the claim
+          // is changed and said here: every model is drawn, by a seen shape of its own or by the one still shape that holds
+          // its joined shape (by name, `modelsNotDrawn`), the one still shape is itself one of the shapes swept, and the
+          // count of shapes swept is the card, the one shape, and a shape or more for each model not in it. On the film tier
+          // nothing is in the one shape and the count asked is the old one. That the one shape holds every corner of each
+          // joined shape where its thing stands is held by tests/shop.onestill.test.ts.
+          const models = drawer.activePropsGroup.children;
+          expect(modelsNotDrawn(models, meshes), `${tier} ${pose.label} models not drawn`).toEqual([]);
+          const inOne = heldInStillShape(models);
+          if (tier === "film") expect(inOne).toBe(0);
+          expect(meshes.length).toBeGreaterThanOrEqual(DRAWN_OF_18 + 1 - inOne + (inOne > 0 ? 1 : 0));
 
           // 1. Validate local & world bounding boxes/spheres and frustumCulled flags on every mesh
           const worldVertsByMesh = new Map<THREE.Mesh, THREE.Vector3[]>();

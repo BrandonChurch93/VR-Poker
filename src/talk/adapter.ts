@@ -175,6 +175,7 @@ const factsFrom = (
   stillIn: (seat) => latest()?.stillIn.includes(seat) ?? true,
   salBald: () => (hair?.salBald ? hair.salBald() : true),
   donnieMustacheWhole: () => (hair?.donnieMustacheWhole ? hair.donnieMustacheWhole() : true),
+  playerDollars: () => latest()?.seats.You?.dollars ?? null,
 });
 
 /**

@@ -8,7 +8,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { Ctx, FrameInfo, Pose, Stage, Thing, World } from "../../core/world";
 import { CRATE, LINE, REACH_LINE, ROOM, SEATS, SEAT_HEIGHT_M, SEAT_NAMES, SIDE_TABLE, TABLE, VIEW_FROM_ABOVE, VIEW_FROM_SEAT } from "./layout";
 import { KINDS, hasKind, kindOf, qTurn } from "./kinds";
-import { fanCardPose, fanUpOf, fanWayPose, fanWayShare, rideWayPose, rowCardPose, salFanHoldAt, salFanUp, spotOf, wayFromOf, wayShareOf } from "./cards";
+import { fanCardPose, fanUpOf, fanWayPose, fanWayShare, rideWayPose, rowCardPose, salFanHoldAt, salFanUp, showTurnOf, spotOf, wayFromOf, wayShareOf } from "./cards";
 import { drawnOnMove } from "./onmove";
 import { holdsLiquid, liquidOf, salHoldsGlassAt, salSipGlassPose, salSipGlassRow, tiltOf } from "./glass";
 import { setDrawer } from "./index";
@@ -19,6 +19,103 @@ import { FAR, makeOneCaster } from "./farcast";
 import { rankingCardTexture } from "../../ui/words3d";
 import { forInstances, instancesOf, type Instances } from "../../core/instances";
 import { CARD_UV_OFFSET_ATTR, cardAtlasOffset, cardFaceAtlasTexture, forCardFaces } from "./card-atlas";
+import * as worldLights from "../../world/lights";
+
+/**
+ * The light's own number for the held-card fill (the lead's B1244, 3): `HELD_CARD_FILL_UNIFORM` of
+ * src/world/lights.ts, which the light's builder writes on every frame from the lamp. It is read by its name
+ * from whatever that file exports: on a tree whose lights.ts has not got it yet (this branch, before
+ * agent/light-join is joined) the fill is (0, 0, 0), and the shader's own gate then adds nothing to a pixel.
+ */
+const HELD_CARD_FILL_NAME: string = "HELD_CARD_FILL_UNIFORM";
+const HELD_CARD_FILL_UNIFORM: { value: THREE.Vector3 } =
+  (worldLights as unknown as Record<string, { value: THREE.Vector3 } | undefined>)[HELD_CARD_FILL_NAME] ?? { value: new THREE.Vector3(0, 0, 0) };
+
+/**
+ * The same for the cards the player holds (the lead's B1271, 4, Dec 5, 2026): their own fill and the point it
+ * comes from, by their names from src/world/lights.ts when the light's builder exports them. Until he does the
+ * fill is (0, 0, 0) and no pixel changes. Why they need their own: the face of a card in the player's hand is
+ * turned to his eyes and away from the lamp (MEASURED in Node, the wrist upright: the face's normal on the way
+ * to the bulb -0.58 to -0.59 on all five cards), so the lamp's own light on it is nothing and what is left,
+ * the room's two sky-and-ground lights, is one number for one normal: one colour across all five faces. A
+ * fill that comes from a point on the player's side has a shade across them (the way to the point differs
+ * from card to card).
+ */
+export const HELD_CARD_FILL_YOU_NAME: string = "HELD_CARD_FILL_YOU_UNIFORM";
+export const HELD_CARD_FILL_YOU_FROM_NAME: string = "HELD_CARD_FILL_YOU_FROM_UNIFORM";
+/** Where the player's cards' fill comes from when the light names no point: his eyes over his chair (layout.ts, eyesOf). */
+export const HELD_CARD_FILL_YOU_FROM_DEFAULT: readonly [number, number, number] = [0, 1.2, 0.898];
+const HELD_CARD_FILL_YOU_UNIFORM: { value: THREE.Vector3 } =
+  (worldLights as unknown as Record<string, { value: THREE.Vector3 } | undefined>)[HELD_CARD_FILL_YOU_NAME] ?? { value: new THREE.Vector3(0, 0, 0) };
+const HELD_CARD_FILL_YOU_FROM_UNIFORM: { value: THREE.Vector3 } =
+  (worldLights as unknown as Record<string, { value: THREE.Vector3 } | undefined>)[HELD_CARD_FILL_YOU_FROM_NAME] ?? { value: new THREE.Vector3(...HELD_CARD_FILL_YOU_FROM_DEFAULT) };
+
+/**
+ * Per-instance card-state attribute for held-card lighting (B1224 / B1236 (3)): 1=Sal, 2=Vince, 3=Donnie in
+ * his hand; 4 a card in the player's hand (his fan, or a single card he holds: B1271, 4); 0 every other card.
+ */
+export const CARD_HELD_SEAT_ATTR = "cardHeldSeat";
+export const CARD_HELD_SEAT_CODE: Readonly<Record<"Sal" | "Vince" | "Donnie" | "You", number>> = { Sal: 1, Vince: 2, Donnie: 3, You: 4 };
+
+/**
+ * THE EDGE OF A HELD CARD THAT LIES ON THE WHITE FACE OF THE CARD BEHIND IT (the lead's B1306 (4), Dec 5, 2026).
+ * The hands' reader found 3 of 5 long edges on the player's fan at 0.33 rad on both tiers: the edges of cards 2
+ * and 4 lie on the white face of the card behind, at one brightness on both sides. MEASURED on a /tmp copy of
+ * H5 at 3x and 8x: its edges read by a shade the card in front lays on the face behind it, a soft band about
+ * 10 px wide at 2720, darkest 119 of 255 against 176 to 181 on the open face (the king of hearts over the
+ * ace); no dark line is drawn round a card there.
+ * So each card held in a hand carries where the card in front of it lies, in its own frame (CARD_FRONT_ATTR:
+ * the front card's middle in this card's x and z, and its x axis there), and the cards' one program takes
+ * `depth` of the light off this card's face at the front card's edge, falling to none `widthM` away from it.
+ * No shape and no draw is added; a card with no card in front carries zeros and is lit as before.
+ * The numbers are this unit's reading of H5 (0.34 of the light gone at the edge); the card's outline is the
+ * model's (63.5 by 89 mm, corners of 5.6 mm).
+ */
+export const CARD_FRONT_ATTR = "cardFront";
+export const CARD_FRONT_SHADE = { depth: 0.34, widthM: 0.005, halfWideM: 0.03175, halfLongM: 0.0445, cornerM: 0.0056, mostApartM: 0.004, leastAlike: 0.9 } as const;
+
+/**
+ * Where `front` lies for `card`: [its middle's x, its middle's z, its x axis's x, its x axis's z] in `card`'s own
+ * frame (a card's face is its +y). Null where `front` is not in front of it: not on its face's side, farther
+ * than `mostApartM` off its face, or not lying nearly as it lies.
+ */
+export const cardInFront = (card: Pose, front: Pose, out: [number, number, number, number] = [0, 0, 0, 0]): [number, number, number, number] | null => {
+  // Into `card`'s own frame: a turn by its quaternion's reverse. Sums only, nothing made: this runs every frame.
+  const qx = -card.q[0], qy = -card.q[1], qz = -card.q[2], qw = card.q[3];
+  const own = (x: number, y: number, z: number, part: 0 | 1 | 2): number => {
+    const tx = 2 * (qy * z - qz * y), ty = 2 * (qz * x - qx * z), tz = 2 * (qx * y - qy * x);
+    return part === 0 ? x + qw * tx + (qy * tz - qz * ty) : part === 1 ? y + qw * ty + (qz * tx - qx * tz) : z + qw * tz + (qx * ty - qy * tx);
+  };
+  const dx = front.p[0] - card.p[0], dy = front.p[1] - card.p[1], dz = front.p[2] - card.p[2];
+  const off = own(dx, dy, dz, 1);
+  if (!(off > 0) || off > CARD_FRONT_SHADE.mostApartM) return null;
+  // The front card's own y and x axes in the room (the second and first columns of its turn).
+  const [fx, fy, fz, fw] = front.q;
+  const ux = 2 * (fx * fy - fz * fw), uy = 1 - 2 * (fx * fx + fz * fz), uz = 2 * (fy * fz + fx * fw);
+  if (own(ux, uy, uz, 1) < CARD_FRONT_SHADE.leastAlike) return null;
+  const rx = 1 - 2 * (fy * fy + fz * fz), ry = 2 * (fx * fy + fz * fw), rz = 2 * (fx * fz - fy * fw);
+  const ax = own(rx, ry, rz, 0), az = own(rx, ry, rz, 2);
+  const long = Math.hypot(ax, az);
+  if (!(long > 1e-6)) return null;
+  out[0] = own(dx, dy, dz, 0);
+  out[1] = own(dx, dy, dz, 2);
+  out[2] = ax / long;
+  out[3] = az / long;
+  return out;
+};
+
+/** The share of its light a point of a card's face keeps, at (x, z) of the card's own frame: the program's own sum. */
+export const cardFrontShade = (x: number, z: number, front: readonly number[]): number => {
+  const c = CARD_FRONT_SHADE;
+  const ax = front[2] ?? 0, az = front[3] ?? 0;
+  if (ax * ax + az * az < 0.25) return 1;
+  const dx = x - (front[0] ?? 0), dz = z - (front[1] ?? 0);
+  const ex = Math.abs(dx * ax + dz * az) - (c.halfWideM - c.cornerM);
+  const ez = Math.abs(-dx * az + dz * ax) - (c.halfLongM - c.cornerM);
+  const out = Math.hypot(Math.max(ex, 0), Math.max(ez, 0)) + Math.min(Math.max(ex, ez), 0) - c.cornerM;
+  const t = Math.min(1, Math.max(0, out / c.widthM));
+  return 1 - c.depth * (1 - t * t * (3 - 2 * t));
+};
 
 /** The two named views of the table, as numbers. The scene that owns the views registers them (see applyView). */
 export const VIEWS = { [VIEW_FROM_ABOVE.name]: VIEW_FROM_ABOVE, [VIEW_FROM_SEAT.name]: VIEW_FROM_SEAT } as const;
@@ -267,11 +364,27 @@ const arc = (radius: number, width: number, from: number, to: number, y: number)
 const forGlbCardAtlas = <M extends THREE.MeshStandardMaterial>(material: M): M => {
   const copy = material.clone() as M;
   copy.onBeforeCompile = (shader) => {
+    shader.uniforms.uHeldCardFill = HELD_CARD_FILL_UNIFORM;
+    shader.uniforms.uHeldCardFillYou = HELD_CARD_FILL_YOU_UNIFORM;
+    shader.uniforms.uHeldCardFillYouFrom = HELD_CARD_FILL_YOU_FROM_UNIFORM;
     shader.vertexShader = shader.vertexShader
-      .replace("void main() {", `attribute vec2 ${CARD_UV_OFFSET_ATTR};\nvarying vec2 vCardUvOff;\nvoid main() {`)
-      .replace("#include <uv_vertex>", `#include <uv_vertex>\nvCardUvOff = ${CARD_UV_OFFSET_ATTR};`);
+      .replace(
+        "void main() {",
+        `attribute vec2 ${CARD_UV_OFFSET_ATTR};\nattribute float ${CARD_HELD_SEAT_ATTR};\nattribute vec4 ${CARD_FRONT_ATTR};\nvarying vec2 vCardUvOff;\nvarying float vCardHeldSeat;\nvarying vec4 vCardFront;\nvarying vec3 vCardOwn;\nvarying vec3 vCardWorldPos;\nvarying vec3 vCardWorldNormal;\nvoid main() {`,
+      )
+      .replace(
+        "#include <uv_vertex>",
+        `#include <uv_vertex>\nvCardUvOff = ${CARD_UV_OFFSET_ATTR};\nvCardHeldSeat = ${CARD_HELD_SEAT_ATTR};\nvCardFront = ${CARD_FRONT_ATTR};\nvCardOwn = vec3( position.x, normal.y, position.z );`,
+      )
+      .replace(
+        "#include <begin_vertex>",
+        `#include <begin_vertex>\nvec4 hcWorldPos = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\n  hcWorldPos = instanceMatrix * hcWorldPos;\n#endif\nhcWorldPos = modelMatrix * hcWorldPos;\nvCardWorldPos = hcWorldPos.xyz;\nvec3 hcWorldNorm = objectNormal;\n#ifdef USE_INSTANCING\n  hcWorldNorm = mat3(instanceMatrix) * hcWorldNorm;\n#endif\nvCardWorldNormal = normalize(mat3(modelMatrix) * hcWorldNorm);`,
+      );
     shader.fragmentShader = shader.fragmentShader
-      .replace("void main() {", "varying vec2 vCardUvOff;\nvoid main() {")
+      .replace(
+        "void main() {",
+        "varying vec2 vCardUvOff;\nvarying float vCardHeldSeat;\nvarying vec4 vCardFront;\nvarying vec3 vCardOwn;\nvarying vec3 vCardWorldPos;\nvarying vec3 vCardWorldNormal;\nuniform vec3 uHeldCardFill;\nuniform vec3 uHeldCardFillYou;\nuniform vec3 uHeldCardFillYouFrom;\nvoid main() {",
+      )
       .replace(
         "#include <map_fragment>",
         `#ifdef USE_MAP
@@ -282,9 +395,43 @@ const forGlbCardAtlas = <M extends THREE.MeshStandardMaterial>(material: M): M =
           vec4 sampledDiffuseColor = texture2D( map, cardUv );
           diffuseColor *= sampledDiffuseColor;
         #endif`,
+      )
+      .replace(
+        "#include <lights_fragment_end>",
+        `#include <lights_fragment_end>
+        {
+          // A man's held card (1, 2, 3): the light's fill from a point by the lamp on his side, as it was.
+          if (vCardHeldSeat > 0.5 && vCardHeldSeat < 3.5 && dot(uHeldCardFill, vec3(1.0)) > 0.0001) {
+            vec3 hcN = normalize(vCardWorldNormal) * (gl_FrontFacing ? 1.0 : -1.0);
+            vec3 hcSrc = vec3(0.0, 1.27, 0.25);
+            if (vCardHeldSeat > 1.5 && vCardHeldSeat < 2.5) hcSrc = vec3(0.25, 1.27, 0.0);
+            else if (vCardHeldSeat > 2.5) hcSrc = vec3(-0.25, 1.27, 0.0);
+            vec3 hcL = normalize(hcSrc - vCardWorldPos);
+            float hcNdotL = max(dot(hcN, hcL), 0.0);
+            reflectedLight.directDiffuse += diffuseColor.rgb * (uHeldCardFill * hcNdotL * 0.318309886);
+          }
+          // A card in the player's hand (4): its own fill, from its own point.
+          if (vCardHeldSeat > 3.5 && dot(uHeldCardFillYou, vec3(1.0)) > 0.0001) {
+            vec3 hcN = normalize(vCardWorldNormal) * (gl_FrontFacing ? 1.0 : -1.0);
+            vec3 hcL = normalize(uHeldCardFillYouFrom - vCardWorldPos);
+            float hcNdotL = max(dot(hcN, hcL), 0.0);
+            reflectedLight.directDiffuse += diffuseColor.rgb * (uHeldCardFillYou * hcNdotL * 0.318309886);
+          }
+          // The card in front lays its shade on this card's face, by its edge (CARD_FRONT_ATTR; cardFrontShade is the same sum).
+          if (vCardOwn.y > 0.5 && dot(vCardFront.zw, vCardFront.zw) > 0.25) {
+            vec2 cfD = vCardOwn.xz - vCardFront.xy;
+            vec2 cfE = abs(vec2(dot(cfD, vCardFront.zw), dot(cfD, vec2(-vCardFront.w, vCardFront.z)))) - vec2(${glsl(CARD_FRONT_SHADE.halfWideM - CARD_FRONT_SHADE.cornerM)}, ${glsl(CARD_FRONT_SHADE.halfLongM - CARD_FRONT_SHADE.cornerM)});
+            float cfOut = length(max(cfE, 0.0)) + min(max(cfE.x, cfE.y), 0.0) - ${glsl(CARD_FRONT_SHADE.cornerM)};
+            float cfKeep = 1.0 - ${glsl(CARD_FRONT_SHADE.depth)} * (1.0 - smoothstep(0.0, ${glsl(CARD_FRONT_SHADE.widthM)}, cfOut));
+            reflectedLight.directDiffuse *= cfKeep;
+            reflectedLight.indirectDiffuse *= cfKeep;
+            reflectedLight.directSpecular *= cfKeep;
+            reflectedLight.indirectSpecular *= cfKeep;
+          }
+        }`,
       );
   };
-  copy.customProgramCacheKey = () => "table/glb-card-atlas-v1";
+  copy.customProgramCacheKey = () => "table/glb-card-atlas-v4-held-cards-front";
   return copy;
 };
 
@@ -384,6 +531,8 @@ interface LoadedGlbProp {
   geometry?: THREE.BufferGeometry;
   material?: THREE.Material | THREE.Material[];
   group?: THREE.Group;
+  /** Where `material` is made for one draw of a shape written twice (rough): the same material as three.js draws it, for a shape written once. */
+  twoDraws?: THREE.Material;
 }
 
 interface LoadedTableAssets {
@@ -693,6 +842,98 @@ const asWhiskey = <M extends THREE.MeshStandardMaterial>(mat: M): M => {
   return mat;
 };
 
+/**
+ * A SEE-THROUGH THING'S TWO SIDES IN ONE DRAW, ON THE ROUGH TIER (the lead's B1295 (2), Dec 5, 2026: the table's
+ * draws back toward its share of the rough frame). three.js draws a see-through two-sided thing twice, its
+ * back faces and then its front faces. MEASURED on the rough tier, 1280x720, hand.before-draw frame 33: the
+ * glasses, the whiskey, the bottle and the ashtray's glass were 2 draws each, 8 of the table's 34.
+ * Here the same faces go in the same order in one draw: the shape's corners and triangles are written
+ * twice, the first copy marked 0 and the second 1 (ONE_DRAW_ATTR); the material is drawn in a single pass
+ * (`forceSinglePass`) and its fragment program throws away the front faces of the first copy and the back
+ * faces of the second. So the back faces are still all drawn before the front faces, each with the same
+ * program and the same numbers as before; the triangles handed to the card are the same count as the two
+ * draws handed it. The film tier keeps three.js's two draws (its thin shadows are cast from both sides).
+ */
+export const ONE_DRAW_ATTR = "tableOneDrawSide";
+/** Is this material one three.js draws twice: see-through and two-sided, with no single pass asked. */
+export const drawnTwice = (m: THREE.Material): boolean => m.visible && m.transparent && m.side === THREE.DoubleSide && !m.forceSinglePass;
+/** The shape written twice for one draw: every corner and every triangle once marked 0, then once marked 1. */
+export const bothSidesInOneShape = (g: THREE.BufferGeometry): THREE.BufferGeometry => {
+  const n = g.getAttribute("position").count;
+  const out = new THREE.BufferGeometry();
+  out.name = g.name;
+  for (const [name, a] of Object.entries(g.attributes)) {
+    const Kind = a.array.constructor as new (length: number) => THREE.TypedArray;
+    const twice = new THREE.BufferAttribute(new Kind(n * a.itemSize * 2), a.itemSize, a.normalized);
+    for (let i = 0; i < n; i++)
+      for (let c = 0; c < a.itemSize; c++) {
+        const v = a.getComponent(i, c);
+        twice.setComponent(i, c, v);
+        twice.setComponent(n + i, c, v);
+      }
+    out.setAttribute(name, twice);
+  }
+  const side = new Float32Array(n * 2);
+  side.fill(1, n);
+  out.setAttribute(ONE_DRAW_ATTR, new THREE.BufferAttribute(side, 1));
+  const index = g.getIndex();
+  const corners = index ? index.count : n;
+  const order = n * 2 > 65535 ? new Uint32Array(corners * 2) : new Uint16Array(corners * 2);
+  for (let i = 0; i < corners; i++) {
+    const v = index ? index.getX(i) : i;
+    order[i] = v;
+    order[corners + i] = n + v;
+  }
+  out.setIndex(new THREE.BufferAttribute(order, 1));
+  if (g.boundingBox) out.boundingBox = g.boundingBox.clone();
+  if (g.boundingSphere) out.boundingSphere = g.boundingSphere.clone();
+  Object.assign(out.userData, g.userData);
+  return out;
+};
+/**
+ * The material's program reads the mark: the first copy keeps its back faces, the second its front faces.
+ *
+ * AND THE LAMP'S SHADOW ON THE BACK FACES IS LOOKED UP AS three.js LOOKS IT UP IN ITS OWN BACK DRAW. In the two
+ * draws the back faces have a program of their own (FLIP_SIDED): the corner's normal is turned over before it is
+ * handed on, so the place the lamp's shadow is read at is pushed off the wall's inner side (the shadow's
+ * `normalBias`). A two-sided program in one pass turns the normal over at each dot, for the light, and leaves the
+ * shadow's place pushed off the outer side. MEASURED on the first writing of this (e8a3b8e7, which did not do
+ * this), rough, 1280x720, lamp on: 634, 275 and 674 pixels of 921,600 differed in room.v1, v2 and v3, the
+ * largest by 88 of 255, on the ashtray's and the glasses' walls; with the lamp out 102, the largest 4.
+ * So the first copy's normal is turned over where the shadow's place is reckoned, and nowhere else.
+ * (The light itself needs nothing: for its back draw three.js turns the normal picture's two sideways parts
+ * over, WebGLMaterials `normalScale.negate()`, which is the same sum as the two-sided program's turning of the
+ * tangent and the bitangent at each dot. Turning those as FLIP_SIDED does, tried in 87f08dd8, made 6,452 pixels
+ * differ in room.v1 where 634 had.)
+ */
+export const bothSidesInOneDraw = <M extends THREE.Material>(mat: M): M => {
+  const before = mat.onBeforeCompile;
+  const key = mat.customProgramCacheKey;
+  mat.forceSinglePass = true;
+  mat.onBeforeCompile = (shader, renderer) => {
+    before.call(mat, shader, renderer);
+    const put = (text: string, at: string, to: string): string => {
+      const out = text.replace(at, to);
+      if (out === text) throw new Error(`The table's one draw of a see-through thing: the program of "${mat.name}" has no "${at}" to write the mark's lines by.`);
+      return out;
+    };
+    let vertex = put(shader.vertexShader, "void main() {", `attribute float ${ONE_DRAW_ATTR};\nvarying float vTableOneDrawSide;\nvoid main() {\n\tvTableOneDrawSide = ${ONE_DRAW_ATTR};`);
+    vertex = put(vertex, "#include <shadowmap_vertex>", `if ( ${ONE_DRAW_ATTR} < 0.5 ) transformedNormal = - transformedNormal;\n\t#include <shadowmap_vertex>`);
+    shader.vertexShader = vertex;
+    shader.fragmentShader = put(shader.fragmentShader, "void main() {", "varying float vTableOneDrawSide;\nvoid main() {\n\tif ( ( vTableOneDrawSide < 0.5 ) == gl_FrontFacing ) discard;");
+  };
+  mat.customProgramCacheKey = () => `${key.call(mat)}/both-sides-in-one-draw-3`;
+  return mat;
+};
+/** On the rough tier: the shape and the material of a see-through two-sided thing made for one draw; any other as given. */
+const oneDrawOnRough = (geometry: THREE.BufferGeometry, material: THREE.Material | THREE.Material[], tier: Stage["tier"]): THREE.BufferGeometry => {
+  if (tier !== "rough" || Array.isArray(material) || !drawnTwice(material) || geometry.groups.length > 0) return geometry;
+  bothSidesInOneDraw(material);
+  const twice = bothSidesInOneShape(geometry);
+  geometry.dispose();
+  return twice;
+};
+
 /** Configures a GLB prop material with the game's glass, whiskey, and card-atlas rules (M145 pt 3 & 4). */
 const configurePropMaterial = (kindName: string, raw: THREE.Material): THREE.Material => {
   const mat = raw.clone();
@@ -770,13 +1011,18 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
       const node = byName.get(norm(glbName));
       if (!node) continue;
       if (node instanceof THREE.Mesh) {
-        const geom = node.geometry.clone();
-        ensureBounds(geom);
+        const cloned = node.geometry.clone();
+        ensureBounds(cloned);
         const mat = Array.isArray(node.material)
           ? node.material.map((m) => configurePropMaterial(kindName, m))
           : configurePropMaterial(kindName, node.material);
         trackKeptMat(mat);
-        props.set(kindName, { geometry: geom, material: mat });
+        // The rough tier: a see-through two-sided thing is one draw (B1295 2). The whiskey of a carried glass is a
+        // shape of its own, written once each draw, and keeps the material as three.js draws it.
+        const geom = oneDrawOnRough(cloned, mat, tier);
+        const twoDraws = geom !== cloned && kindName === "liquid" ? configurePropMaterial(kindName, node.material as THREE.Material) : undefined;
+        if (twoDraws) trackKeptMat(twoDraws);
+        props.set(kindName, { geometry: geom, material: mat, twoDraws });
       } else {
         // Multi-material prop (e.g. beer_case: kraft carrier + 6 brown bottles; ashtray: glass + opaque ash/butts) kept as a Group.
         const grp = node.clone(true) as THREE.Group;
@@ -792,6 +1038,7 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
               : configurePropMaterial(kindName, c.material);
             c.material = configured;
             trackKeptMat(configured);
+            c.geometry = oneDrawOnRough(c.geometry, configured, tier);
             const isTransparent = Array.isArray(configured)
               ? configured.some((m) => m.transparent)
               : configured.transparent;
@@ -1020,6 +1267,9 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
           emissive: 0x000000,
           emissiveIntensity: 0,
         });
+        // The rough tier: the ranking card's box is drawn in its face's draw (`rankingFaceGeometry`, B1295 2), so
+        // the box's own material draws nothing there. The box stays in the scene: it is what the face hangs on.
+        if (kindName === "ranking_card" && stage.tier === "rough") m.visible = false;
       } else {
         // A card's face is its own +y side (cards.ts, faceOf). The list is in the order of CARD_MATERIALS: the edges, the face, the back.
         // All 52 distinct card faces share one 13x4 atlas and sample their cell via per-instance cardUvOffset (1 draw call).
@@ -1098,6 +1348,12 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
         const uvAttr = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(52, initialRoom) * 2), 2);
         uvAttr.setUsage(THREE.DynamicDrawUsage);
         geom.setAttribute(CARD_UV_OFFSET_ATTR, uvAttr);
+        const heldAttr = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(52, initialRoom)), 1);
+        heldAttr.setUsage(THREE.DynamicDrawUsage);
+        geom.setAttribute(CARD_HELD_SEAT_ATTR, heldAttr);
+        const frontAttr = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(52, initialRoom) * 4), 4);
+        frontAttr.setUsage(THREE.DynamicDrawUsage);
+        geom.setAttribute(CARD_FRONT_ATTR, frontAttr);
       }
       m = instancesOf({ name, geometry: geom, material: mat, room: initialRoom, scene: stage.scene });
       ownedInstancedMeshes.add(m.mesh);
@@ -1126,7 +1382,11 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       // Which thing each row is, this frame: the picture's own record of what it drew where.
       m.mesh.userData.rows = [] as string[];
       m.mesh.userData.place = m.place;
-      if (name === "every card") m.mesh.userData.cardIndices = [] as number[];
+      if (name === "every card") {
+        m.mesh.userData.cardIndices = [] as number[];
+        m.mesh.userData.cardHeldSeats = [] as number[];
+        m.mesh.userData.cardFronts = [] as (readonly number[])[];
+      }
       root.add(m.mesh);
       if (!isGlbProp) flagOrFail(m.mesh, part, name);
       many.set(name, m);
@@ -1174,6 +1434,65 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   const rankingTex = rankingCardTexture(stage.tier, ctx.config);
   ownedTextures.add(rankingTex.texture);
   const rankingBox = kindOf("ranking_card").size;
+  /** How far over the middle of the card's box its face lies. */
+  const rankingFaceLift = Math.max(rankingBox[1], 0.0008) / 2 + 0.0002;
+  /**
+   * THE RANKING CARD AS ONE DRAW ON THE ROUGH TIER (the lead's B1295 (2), Dec 5, 2026). The card was two
+   * draws, its box (12 triangles, lit paper) and its face over it (8). Here the box's 12 triangles are written
+   * into the face's shape, behind the face's own, where the box is (the same box `geometryOf` makes, in the
+   * face's own frame), and the box's own material draws nothing on this tier. The box's corners all read ONE
+   * dot of the face's picture: the dot of its middle row that is nearest the box's colour, so the box's sides,
+   * its underside and what shows under the lifted corner stay paper of about that colour (how near is said
+   * in `userData.boxDot`). 20 triangles as before, in one draw.
+   */
+  const boxUnderFace = (face: THREE.BufferGeometry, picture: THREE.DataTexture): void => {
+    const box = new THREE.BoxGeometry(rankingBox[0], Math.max(rankingBox[1], 0.001), rankingBox[2]);
+    const { data, width, height } = picture.image as { data: Uint8ClampedArray; width: number; height: number };
+    const hex = KINDS.ranking_card.colour;
+    const want = [(hex >> 16) & 255, (hex >> 8) & 255, hex & 255];
+    const row = Math.floor(height / 2);
+    let best = 0;
+    let bestOff = Infinity;
+    for (let x = 0; x < width; x++) {
+      const at = (row * width + x) * 4;
+      const off = Math.abs(data[at] - want[0]) + Math.abs(data[at + 1] - want[1]) + Math.abs(data[at + 2] - want[2]);
+      if (off < bestOff) {
+        bestOff = off;
+        best = x;
+      }
+    }
+    const dot: [number, number] = [(best + 0.5) / width, (row + 0.5) / height];
+    const fp = face.getAttribute("position");
+    const fn = face.getAttribute("normal");
+    const fu = face.getAttribute("uv");
+    const bp = box.getAttribute("position");
+    const bn = box.getAttribute("normal");
+    const n = fp.count;
+    const total = n + bp.count;
+    const position = new Float32Array(total * 3);
+    const normal = new Float32Array(total * 3);
+    const uv = new Float32Array(total * 2);
+    position.set(fp.array as Float32Array);
+    normal.set(fn.array as Float32Array);
+    uv.set(fu.array as Float32Array);
+    // The face is turned a quarter about x and lifted over the box's middle: box (x, y, z) is face (x, -z, y - lift).
+    for (let i = 0; i < bp.count; i++) {
+      position.set([bp.getX(i), -bp.getZ(i), bp.getY(i) - rankingFaceLift], (n + i) * 3);
+      normal.set([bn.getX(i), -bn.getZ(i), bn.getY(i)], (n + i) * 3);
+      uv.set(dot, (n + i) * 2);
+    }
+    const order: number[] = Array.from(face.getIndex()!.array);
+    const bi = box.getIndex()!;
+    for (let i = 0; i < bi.count; i++) order.push(n + bi.getX(i));
+    face.setAttribute("position", new THREE.BufferAttribute(position, 3));
+    face.setAttribute("normal", new THREE.BufferAttribute(normal, 3));
+    face.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+    face.setIndex(order);
+    face.userData.boxDot = { uv: dot, offOf255: bestOff / 3, faceTriangles: face.getIndex()!.count / 3 - bi.count / 3, boxTriangles: bi.count / 3 };
+    face.computeBoundingBox();
+    face.computeBoundingSphere();
+    box.dispose();
+  };
   const rankingShrink = Math.min(rankingBox[0] / rankingTex.widthM, rankingBox[2] / rankingTex.heightM);
   const rankingFaceMaterial = trackMaterial(
     new THREE.MeshStandardMaterial({
@@ -1211,6 +1530,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       }
       pos.needsUpdate = true;
       geo.computeVertexNormals();
+      if (stage.tier === "rough") boxUnderFace(geo, rankingTex.texture);
       return geo;
     })(),
   );
@@ -1218,7 +1538,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     const face = new THREE.Mesh(rankingFaceGeometry, rankingFaceMaterial);
     face.name = "ranking_card face";
     face.rotation.x = -Math.PI / 2;
-    face.position.y = Math.max(rankingBox[1], 0.0008) / 2 + 0.0002;
+    face.position.y = rankingFaceLift;
     // The join: the words unit set castShadow here; the table's test (tests/table.pbr-and-budget.test.ts) holds
     // that the face casts none, since the card's box under it casts the shadow. The table's rule is kept.
     face.castShadow = false;
@@ -1287,7 +1607,10 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   carriedGeometry.boundingBox = new THREE.Box3(new THREE.Vector3(-2.5, -1.5, -2.5), new THREE.Vector3(2.5, 3.5, 2.5));
   carriedGeometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 1, 0), 2.5);
   trackGeometry(carriedGeometry);
-  const carriedLiquid = new THREE.Mesh(carriedGeometry, liquidMaterial);
+  // On the rough tier the table's liquid is made for a shape written twice (one draw, B1295 2); this shape is
+  // written once each draw, so it takes the same material as three.js draws it, back faces and then front faces.
+  const carriedMaterial = loadedLiquid?.twoDraws ? trackMaterial(loadedLiquid.twoDraws) : liquidMaterial;
+  const carriedLiquid = new THREE.Mesh(carriedGeometry, carriedMaterial);
   carriedLiquid.name = "carried liquid";
   carriedLiquid.visible = false;
   carriedLiquid.frustumCulled = false;
@@ -1306,7 +1629,17 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   const farOn = stage.tier === "rough" && Boolean(glb);
   const oneCaster =
     farOn && FAR.oneCaster && glb
-      ? makeOneCaster(stage.root, [glb.tableScene, ...[...FAR.stillKinds].map((k) => glb.props.get(k)?.group).filter((g): g is THREE.Group => Boolean(g))], root)
+      ? makeOneCaster(
+          stage.root,
+          [glb.tableScene, ...[...FAR.stillKinds].map((k) => glb.props.get(k)?.group).filter((g): g is THREE.Group => Boolean(g))],
+          root,
+          // Room for the kinds drawn in instances that cast through it at rest (B1295 (2), step b): as many of each
+          // as its shape has room for from the start.
+          [...FAR.restInCaster].flatMap((k) => {
+            const geometry = glb.props.get(k)?.geometry;
+            return geometry ? [{ geometry, room: defaultRoomFor(k) }] : [];
+          }),
+        )
       : null;
   if (oneCaster) {
     trackGeometry(oneCaster.mesh.geometry);
@@ -1314,6 +1647,8 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   }
   const casterMembers: THREE.Object3D[] = [];
   const shapesUp = new Set<string>();
+  /** The shapes drawn in instances from which a thing not at rest is drawn this frame. */
+  const shapesAwake = new Set<string>();
 
   const MAX_DRAW_COORD = 1e4;
   const drawPos: [number, number, number] = [0, 0, 0];
@@ -1321,6 +1656,13 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   const liquidPos: [number, number, number] = [0, 0, 0];
   const liquidScale: [number, number, number] = [1, 1, 1];
 
+  /** The cards held in a hand this frame (kept and written over, frame after frame), and how many of them are this frame's. */
+  const heldCards: { row: number; code: number; p: [number, number, number]; q: [number, number, number, number]; front: [number, number, number, number] }[] = [];
+  let heldCardsN = 0;
+  const cardFrontTry: [number, number, number, number] = [0, 0, 0, 0];
+  const NO_CARD_IN_FRONT: readonly number[] = [0, 0, 0, 0];
+  /** A card whose middle is this far from another's or farther lays no shade on it (the cards are 109 mm corner to corner). */
+  const CARD_FRONT_REACH_M = 0.11;
   const sanitizeDrawPos = (p: unknown): [number, number, number] => {
     if (!Array.isArray(p) || p.length < 3) {
       drawPos[0] = 0; drawPos[1] = 0; drawPos[2] = 0;
@@ -1389,6 +1731,8 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       (m.mesh.userData.rows as string[]).length = 0;
       const indices = m.mesh.userData.cardIndices as number[] | undefined;
       if (indices) indices.length = 0;
+      const heldSeats = m.mesh.userData.cardHeldSeats as number[] | undefined;
+      if (heldSeats) heldSeats.length = 0;
     }
     const list = world?.things?.list;
     if (!Array.isArray(list)) {
@@ -1397,6 +1741,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     }
     // Whole-game join: the table's draw loop (blender-table) and the men's prop poses meet here; both kept.
     const salPropPoses = new Map<string, Pose>();
+    const manHeldSeat = new Map<string, number>();
     const builtSal = builtState().man;
     // The men's cards (B505: the table's instances are the game's cards, so they are what a man holds). One reading
     // for the three men: the cards of a built man's fan stand in his left hold, fanned in the frame `fanAt` makes of
@@ -1462,7 +1807,8 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
           const onMove = drawnOnMove(world, t, frame.tick);
           if (onMove?.hidden) continue;
           const then = from.at !== null && from.at < frame.tick ? holdLThen(name, man, from.at) : holdL;
-          salPropPoses.set(t.id, rideWayPose(onMove ?? { p: t.p, q: t.q }, fanCardPose(fanAt(then), from.i, from.n), from.hand, onMove ? (onMove.way ?? 0) : wayShareOf(t), then.p));
+          const open = t.data.toFaceUp === true;
+          salPropPoses.set(t.id, rideWayPose(onMove ?? { p: t.p, q: t.q }, fanCardPose(fanAt(then), from.i, from.n), from.hand, onMove ? (onMove.way ?? 0) : wayShareOf(t), rowCardPose(name, 0, open).q, open));
         }
       }
       if (fan.length === 0) return;
@@ -1479,11 +1825,23 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       now();
       const holdL = readHoldLPose(man.body.holds.L as THREE.Object3D);
       const hold = fanAt(holdL);
+      const seatCode = CARD_HELD_SEAT_CODE[name];
       fan.forEach((t, i) => {
+        // The light's held-card fill (B1244, 3) is for a card that is in his hand: one on its way between his
+        // row and his hand (a share under 1) reads 0, as a card that lies in his row does.
+        if (shares[i]! >= 1) manHeldSeat.set(t.id, seatCode);
         // A card on its way down is the card of the fan it was when it was laid (cards.ts, layFanOnItsWay).
         const was = !inFan(t) && typeof t.data.fanI === "number" && typeof t.data.fanN === "number" && t.data.fanN >= 1;
         const inHand = was ? fanCardPose(hold, Number(t.data.fanI), Number(t.data.fanN)) : fanCardPose(hold, i, fan.length);
-        salPropPoses.set(t.id, shares[i]! >= 1 ? inHand : fanWayPose(lying(t), inHand, shares[i]!, holdL.p));
+        // A CARD GOING DOWN TURNS FROM THE HAND AS IT STOOD ON THE TICK IT WAS LAID (the lead's B1084 (1), as
+        // B960 (2) has it for a card that leaves on a path): its place is still on the line to his hand of
+        // this tick, its turn is from the fan as his hand held it then. MEASURED before, list-read nights of
+        // seeds 2, 5 and 9: 28, 58 and 100 steps of Vince's cards over 30 degrees in a tick, the most 90.6, all
+        // in "show his cards" on the tick his body steps (his hand turns over in one step of his clip with
+        // the five cards on their way down from it).
+        const laid = was && typeof t.data.fanAt === "number" && Number.isFinite(t.data.fanAt) && t.data.fanAt < frame.tick ? t.data.fanAt : null;
+        const turnedAs = laid === null ? inHand.q : fanCardPose(fanAt(holdLThen(name, man, laid)), Number(t.data.fanI), Number(t.data.fanN)).q;
+        salPropPoses.set(t.id, shares[i]! >= 1 ? inHand : fanWayPose(lying(t), { p: inHand.p, q: turnedAs }, shares[i]!, holdL.p, t.data.faceUp === true));
       });
     };
     carryFan("Sal", builtSal as HeldBody | null, () => salFanUp(world.men.Sal, frame.tick), (holdL) => salFanHoldAt(holdL.p));
@@ -1537,6 +1895,8 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       const held = heldBy(name);
       if (held) carryGlass(name, held.man as unknown as HeldBody, held.glassHand, held.glassRow);
     }
+    // The held cards of this frame are counted again from none (the card in front of each: B1306 4).
+    heldCardsN = 0;
     const roomFor = (kindName: string) => () => Math.max(defaultRoomFor(kindName), list.reduce((n, t) => n + (t?.kind === kindName ? 1 : 0), 0));
     // One copy of a bought thing (rulings B408 and B421, point 3): while the shop's scene is up it draws its
     // own model of every thing that carries `data.bought`, and says so on the stage's root. Such a thing is
@@ -1545,6 +1905,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     const shopDrawsBought = stage.root.userData.shopDrawsBought === true;
     casterMembers.length = 0;
     shapesUp.clear();
+    shapesAwake.clear();
     if (oneCaster && glb) casterMembers.push(glb.tableScene);
     for (const t of list) {
       if (!t || typeof t !== "object" || t.where === "away" || !hasKind(t.kind)) continue;
@@ -1552,7 +1913,8 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       // A thing on a man's move stands, rides at his hold and goes on, by his scene's steps (B528, B572; onmove.ts).
       const onMove = salPropPoses.has(t.id) || !frame || !Number.isFinite(frame.tick) ? null : drawnOnMove(world, t, frame.tick);
       if (onMove?.hidden) continue;
-      const override = salPropPoses.get(t.id) ?? onMove;
+      // A card the game turns face up where it lies in a man's row is drawn on its turn (cards.ts, `showTurnOf`).
+      const override = salPropPoses.get(t.id) ?? onMove ?? (t.kind === "card" ? showTurnOf(t) : null);
       const pos = sanitizeDrawPos(override ? override.p : t.p);
       const quat = sanitizeDrawQuat(override ? override.q : t.q);
       // At rest: in no hand, on no man's move, not in the air, and not moved by the world itself either (on a path,
@@ -1561,6 +1923,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       // A shape casts if ANY thing drawn from it does: one of a kind that keeps its shadow, or one not at rest
       // (two kinds may draw from one shape; the builder's condition 3).
       if (farOn && !isAlone(t.kind) && (!atRest || !FAR.restNoShadow.has(t.kind))) shapesUp.add(kindShape(t.kind));
+      if (oneCaster && !atRest && !isAlone(t.kind)) shapesAwake.add(kindShape(t.kind));
       if (isAlone(t.kind)) {
         const obj = shapeOf(t);
         obj.visible = true;
@@ -1587,6 +1950,30 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
           const [uOff, vOff] = cardAtlasOffset(cardIdx);
           uvAttr.setXY(row, uOff, vOff);
           uvAttr.needsUpdate = true;
+          // In a man's hand his seat's number; in the player's hand (his fan or a single card: `heldBy` is his
+          // hand's side) the player's; every other card 0.
+          const heldCode = manHeldSeat.get(t.id) ?? (t.heldBy === "left" || t.heldBy === "right" ? CARD_HELD_SEAT_CODE.You : 0);
+          (m.mesh.userData.cardHeldSeats as number[])[row] = heldCode;
+          let heldAttr = m.mesh.geometry.getAttribute(CARD_HELD_SEAT_ATTR) as THREE.InstancedBufferAttribute | undefined;
+          if (!heldAttr || row >= heldAttr.count) {
+            const grownH = new Float32Array(Math.max(row + 1, heldAttr ? heldAttr.count * 2 : 52));
+            if (heldAttr) grownH.set(heldAttr.array as Float32Array);
+            heldAttr = new THREE.InstancedBufferAttribute(grownH, 1);
+            heldAttr.setUsage(THREE.DynamicDrawUsage);
+            m.mesh.geometry.setAttribute(CARD_HELD_SEAT_ATTR, heldAttr);
+          }
+          heldAttr.setX(row, heldCode);
+          heldAttr.needsUpdate = true;
+          // No card in front of it, until the held cards are set beside each other below.
+          (m.mesh.userData.cardFronts as (readonly number[])[])[row] = NO_CARD_IN_FRONT;
+          if (heldCode > 0) {
+            const held = heldCards[heldCardsN] ?? (heldCards[heldCardsN] = { row: 0, code: 0, p: [0, 0, 0], q: [0, 0, 0, 1], front: [0, 0, 0, 0] });
+            heldCardsN++;
+            held.row = row;
+            held.code = heldCode;
+            held.p[0] = pos[0]; held.p[1] = pos[1]; held.p[2] = pos[2];
+            held.q[0] = quat[0]; held.q[1] = quat[1]; held.q[2] = quat[2]; held.q[3] = quat[3];
+          }
         }
       }
       if (!holdsLiquid(t)) continue;
@@ -1645,8 +2032,49 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       (liquidInstances.mesh.userData.rows as string[])[row] = `${t.id ?? ""} liquid`;
       putWhiskeyFit(row, fitted);
     }
+    // Each card held in a hand: the card of the same hand that lies nearest in front of its face (cardInFront).
+    const cardsMesh = many.get(kindShape("card"))?.mesh;
+    if (cardsMesh) {
+      const fronts = cardsMesh.userData.cardFronts as (readonly number[])[];
+      fronts.length = many.get(kindShape("card"))!.count();
+      for (let i = 0; i < heldCardsN; i++) {
+        const card = heldCards[i]!;
+        let nearest = CARD_FRONT_REACH_M;
+        for (let j = 0; j < heldCardsN; j++) {
+          const other = heldCards[j]!;
+          if (j === i || other.code !== card.code) continue;
+          const apart = Math.hypot(other.p[0] - card.p[0], other.p[1] - card.p[1], other.p[2] - card.p[2]);
+          if (apart >= nearest || !cardInFront(card, other, cardFrontTry)) continue;
+          nearest = apart;
+          card.front[0] = cardFrontTry[0]; card.front[1] = cardFrontTry[1]; card.front[2] = cardFrontTry[2]; card.front[3] = cardFrontTry[3];
+          fronts[card.row] = card.front;
+        }
+      }
+      const rows = fronts.length;
+      let frontAttr = cardsMesh.geometry.getAttribute(CARD_FRONT_ATTR) as THREE.InstancedBufferAttribute | undefined;
+      if (!frontAttr || rows > frontAttr.count) {
+        frontAttr = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(rows, frontAttr ? frontAttr.count * 2 : 52) * 4), 4);
+        frontAttr.setUsage(THREE.DynamicDrawUsage);
+        cardsMesh.geometry.setAttribute(CARD_FRONT_ATTR, frontAttr);
+      }
+      for (let row = 0; row < rows; row++) {
+        const f = fronts[row] ?? NO_CARD_IN_FRONT;
+        frontAttr.setXYZW(row, f[0]!, f[1]!, f[2]!, f[3]!);
+      }
+      frontAttr.needsUpdate = true;
+    }
     for (const m of many.values()) m.mesh.visible = m.count() > 0;
-    if (oneCaster) oneCaster.set(casterMembers);
+    if (oneCaster) {
+      // B1295 (2), step (b): a kind drawn in instances casts through the caster while every thing drawn from its
+      // shape lies at rest; with one of them in a hand, in the air, with a man or moved, the shape casts by itself.
+      // They come after what never moves, so that the caster is written again from them on only.
+      for (const kind of FAR.restInCaster) {
+        const shape = kindShape(kind);
+        const m = many.get(shape);
+        if (m && m.count() > 0 && !shapesAwake.has(shape) && kind !== "liquid" && !CLEAR_GLASS_KINDS.has(kind) && castsOnTier(shape, stage.tier)) casterMembers.push(m.mesh);
+      }
+      oneCaster.set(casterMembers);
+    }
     if (farOn) {
       for (const kind of FAR.restNoShadow) {
         const shape = kindShape(kind);

@@ -1,0 +1,33 @@
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+stdout | tests/men.restglass.test.ts > Donnie's right hand rests clear of his standing glass and no step of his file puts it inside (B1213 (3)) > Donnie, rough: every step of every clip but the steps the glass is in his hand
+MEASURED Donnie rough (the files' own steps; no night, no look, no breath; the glass a round bar of the kind's size): 1054 steps read, 591 points of the right hand; at rest (94 first and last steps) the nearest point -25.0 mm from the glass (under 0: inside; donnie.action.idle-at-the-table.1 step 0); steps with a point more than 2 mm inside: 632; the nearest of all -37.3 mm (donnie.action.check.1 step 2).
+stdout | tests/men.restglass.test.ts > Donnie's right hand rests clear of his standing glass and no step of his file puts it inside (B1213 (3)) > Donnie, film: every step of every clip but the steps the glass is in his hand
+MEASURED Donnie film (the files' own steps; no night, no look, no breath; the glass a round bar of the kind's size): 1054 steps read, 650 points of the right hand; at rest (94 first and last steps) the nearest point -25.1 mm from the glass (under 0: inside; donnie.action.idle-at-the-table.1 step 0); steps with a point more than 2 mm inside: 629; the nearest of all -37.8 mm (donnie.action.pull-in-the-pot.3 s
+ ❯  unit  tests/men.restglass.test.ts (2 tests | 2 failed) 1027ms
+     × Donnie, rough: every step of every clip but the steps the glass is in his hand 542ms
+     × Donnie, film: every step of every clip but the steps the glass is in his hand 484ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL   unit  tests/men.restglass.test.ts > Donnie's right hand rests clear of his standing glass and no step of his file puts it inside (B1213 (3)) > Donnie, rough: every step of every clip but the steps the glass is in his hand
+AssertionError: expected -25.002436831204587 to be greater than or equal to 10
+ ❯ tests/men.restglass.test.ts:103:29
+    101|       expect(r.points).toBeGreaterThan(200);
+    102|       expect(r.steps).toBeGreaterThan(900);
+    103|       expect(r.restLeastMm).toBeGreaterThanOrEqual(REST_CLEAR_MM);
+       |                             ^
+    104|       expect(r.inside).toEqual([]);
+    105|     });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL   unit  tests/men.restglass.test.ts > Donnie's right hand rests clear of his standing glass and no step of his file puts it inside (B1213 (3)) > Donnie, film: every step of every clip but the steps the glass is in his hand
+AssertionError: expected -25.08364976386524 to be greater than or equal to 10
+ ❯ tests/men.restglass.test.ts:103:29
+    101|       expect(r.points).toBeGreaterThan(200);
+    102|       expect(r.steps).toBeGreaterThan(900);
+    103|       expect(r.restLeastMm).toBeGreaterThanOrEqual(REST_CLEAR_MM);
+       |                             ^
+    104|       expect(r.inside).toEqual([]);
+    105|     });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  02:48:52
+   Duration  1.96s (transform 577ms, setup 0ms, import 759ms, tests 1.03s, environment 0ms)

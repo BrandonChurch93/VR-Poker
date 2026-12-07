@@ -1,0 +1,6 @@
+/tmp/band/before/held_big_seat_film.jpg  393.2 s  commit 7306ee13104f39400d5f34b2139f26cde0ece703
+/tmp/band/before/held_big_card_3x_film.jpg  375.7 s  commit 7306ee13104f39400d5f34b2139f26cde0ece703
+the card's middle at -0.0750, 0.9900, 0.4700; size 0.1900 x 0.0016 x 0.1250 m
+  seen: shop.house-card.lit  materials 1  groups 0  triangles 12  castShadow true
+  meshes under shop.scene: 1, seen 1
+exit 0 in 786 s

@@ -1,0 +1,101 @@
+{
+ "still/each21_seat_rough.png": {
+  "a": "bb839106/still/each21_seat_rough.png",
+  "b": "858e0318/still/each21_seat_rough.png",
+  "size": [
+   1280,
+   720
+  ],
+  "pixels": 921600,
+  "over0": 10,
+  "over8": 0,
+  "over32": 0,
+  "largestStep": 7,
+  "box": [
+   672,
+   376,
+   858,
+   544
+  ],
+  "meanStepWhereDiffer": 1.6
+ },
+ "still/each21_off_seat_rough.png": {
+  "a": "bb839106/still/each21_seat_rough.png",
+  "b": "858e0318/still/each21_off_seat_rough.png",
+  "size": [
+   1280,
+   720
+  ],
+  "pixels": 921600,
+  "over0": 0,
+  "over8": 0,
+  "over32": 0,
+  "largestStep": 0
+ },
+ "still/nine_seat_rough.png": {
+  "a": "bb839106/still/nine_seat_rough.png",
+  "b": "858e0318/still/nine_seat_rough.png",
+  "size": [
+   1280,
+   720
+  ],
+  "pixels": 921600,
+  "over0": 1,
+  "over8": 0,
+  "over32": 0,
+  "largestStep": 1,
+  "box": [
+   771,
+   544,
+   771,
+   544
+  ],
+  "meanStepWhereDiffer": 1.0
+ },
+ "still/nine_off_seat_rough.png": {
+  "a": "bb839106/still/nine_seat_rough.png",
+  "b": "858e0318/still/nine_off_seat_rough.png",
+  "size": [
+   1280,
+   720
+  ],
+  "pixels": 921600,
+  "over0": 0,
+  "over8": 0,
+  "over32": 0,
+  "largestStep": 0
+ },
+ "still/nine_aimed_rough.png": {
+  "a": "bb839106/still/nine_aimed_rough.png",
+  "b": "858e0318/still/nine_aimed_rough.png",
+  "size": [
+   1280,
+   720
+  ],
+  "pixels": 921600,
+  "over0": 4,
+  "over8": 2,
+  "over32": 2,
+  "largestStep": 42,
+  "box": [
+   623,
+   81,
+   659,
+   81
+  ],
+  "meanStepWhereDiffer": 24.25
+ },
+ "still/nine_off_aimed_rough.png": {
+  "a": "bb839106/still/nine_aimed_rough.png",
+  "b": "858e0318/still/nine_off_aimed_rough.png",
+  "size": [
+   1280,
+   720
+  ],
+  "pixels": 921600,
+  "over0": 0,
+  "over8": 0,
+  "over32": 0,
+  "largestStep": 0
+ }
+}

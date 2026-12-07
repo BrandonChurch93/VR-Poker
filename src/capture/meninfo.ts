@@ -46,3 +46,29 @@ export const assetsOf = (men: Readonly<Record<string, ManInfo>> | null, ofTier: 
   for (const m of Object.values(men ?? {})) if (m.drawn === "built" && m.set) return m.set;
   return ofTier;
 };
+
+/**
+ * The units of `units` (config.units) drawn as stand-ins at this moment (B1333 (4)).
+ * On a phase-0 stage (`hasGameScene: false`), every unit in `stageStandIns ?? units` is a stand-in.
+ * On the game scene (`hasGameScene: true`), returns `[]` when all 7 units are built; names any man
+ * whose `drawn !== "built"` (lowercased) and any unit listed in `standInSystems`.
+ */
+export const standInUnitsOf = (args: {
+  units: readonly string[];
+  hasGameScene: boolean;
+  stageStandIns?: readonly string[] | null;
+  men: Readonly<Record<string, ManInfo>> | null;
+  standInSystems?: readonly string[] | null;
+}): string[] => {
+  if (!args.hasGameScene) return [...(args.stageStandIns ?? args.units)];
+  const out = new Set<string>();
+  const unitSet = new Set(args.units);
+  for (const [man, info] of Object.entries(args.men ?? {})) {
+    const u = man.toLowerCase();
+    if (unitSet.has(u) && info.drawn !== "built") out.add(u);
+  }
+  for (const s of args.standInSystems ?? []) {
+    if (unitSet.has(s)) out.add(s);
+  }
+  return args.units.filter((u) => out.has(u));
+};

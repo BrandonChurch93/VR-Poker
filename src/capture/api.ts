@@ -20,7 +20,7 @@ import { startHeadsetSession, type HeadsetSession } from "./headset";
 import { lensForEyes } from "./focus";
 import type { Card } from "../game/events";
 import { buildGameScene, type GameScene } from "./gamescene";
-import { assetsOf, builtUnits, manInfoOf, type ManInfo } from "./meninfo";
+import { assetsOf, builtUnits, manInfoOf, standInUnitsOf, type ManInfo } from "./meninfo";
 import { tierScenes } from "./tierscenes";
 import { builtState } from "../scenes/sal/built";
 import { menDrawn } from "../scenes/sal/puppet/limit";
@@ -71,6 +71,68 @@ export interface StageOptions {
 
 const note = (text: string) => console.warn(`VR Poker: ${text}`);
 
+/** Shape of a Three.js render list item passed to WebGLRenderer.setOpaqueSort (B1246 / B1259 1). */
+export interface SolidRenderItem {
+  groupOrder: number;
+  renderOrder: number;
+  material: { name?: string };
+  materialVariant?: number;
+  z: number;
+  object: THREE.Object3D;
+}
+
+const opaquePathCache = new WeakMap<THREE.Object3D, string>();
+const opaqueObjectPath = (obj: THREE.Object3D): string => {
+  const hit = opaquePathCache.get(obj);
+  if (hit !== undefined) return hit;
+  const parts: string[] = [];
+  let cur: THREE.Object3D | null = obj;
+  while (cur) {
+    let seg = cur.name ?? "";
+    if (cur.parent) {
+      let dup = !seg;
+      if (!dup) {
+        const ch: THREE.Object3D[] = cur.parent.children;
+        for (let i = 0; i < ch.length; i++) {
+          if (ch[i] !== cur && ch[i].name === seg) {
+            dup = true;
+            break;
+          }
+        }
+      }
+      if (dup) seg = `${seg}#${cur.parent.children.indexOf(cur)}`;
+    }
+    parts.push(seg);
+    cur = cur.parent;
+  }
+  const full = parts.reverse().join("/");
+  opaquePathCache.set(obj, full);
+  return full;
+};
+
+/**
+ * Deterministic solid-shape sort (B1246 / B1259 1): group order, render order, material name,
+ * three's materialVariant, depth, mesh name, and the mesh's path of names (never a numeric id).
+ */
+export const opaqueSortByName = (x: SolidRenderItem, y: SolidRenderItem): number => {
+  if (x.groupOrder !== y.groupOrder) return x.groupOrder - y.groupOrder;
+  if (x.renderOrder !== y.renderOrder) return x.renderOrder - y.renderOrder;
+  const mx = x.material?.name ?? "";
+  const my = y.material?.name ?? "";
+  if (mx !== my) return mx < my ? -1 : 1;
+  const vx = x.materialVariant ?? 0;
+  const vy = y.materialVariant ?? 0;
+  if (vx !== vy) return vx - vy;
+  if (x.z !== y.z) return x.z - y.z;
+  const nx = x.object?.name ?? "";
+  const ny = y.object?.name ?? "";
+  if (nx !== ny) return nx < ny ? -1 : 1;
+  const px = x.object ? opaqueObjectPath(x.object) : "";
+  const py = y.object ? opaqueObjectPath(y.object) : "";
+  if (px !== py) return px < py ? -1 : 1;
+  return 0;
+};
+
 export const createStage = (o: StageOptions) => {
   const clock = clockNumbers();
   // B767 (2): the flat-screen canvas only receives the final graded fullscreen quad (samples are paid for once
@@ -84,6 +146,9 @@ export const createStage = (o: StageOptions) => {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.info.autoReset = false;
+  // B1246 / B1259 (1)/(2): deterministic solid sort by name and path (never id) across capture,
+  // live flat-screen play, and both headset cameras (all share this one renderer).
+  renderer.setOpaqueSort(opaqueSortByName);
   const sampler = new Sampler(renderer);
 
   let { tier, seed, width, height, captions, diagnostic } = o;
@@ -454,6 +519,14 @@ export const createStage = (o: StageOptions) => {
       versions: { three: THREE.REVISION, sdk: facts.sdk },
       hashes: { commit: facts.commit, config: facts.configSha256, look: facts.lookSha256 },
       standIns: (night || worldTake) && gameScene ? gameScene.standIns() : (stage?.standIns ?? Object.keys(config.units)),
+      /** Units of config.units drawn as stand-ins at this moment; empty list when all 7 are built (B1333 (4)). */
+      standInUnits: standInUnitsOf({
+        units: Object.keys(config.units),
+        hasGameScene: Boolean((night || worldTake) && gameScene),
+        stageStandIns: stage?.standIns ?? null,
+        men: gameMen,
+        standInSystems: night ? night.set.standIns : (worldTake?.standIns ?? null),
+      }),
       views: (night || worldTake) && gameScene ? Object.keys(gameScene.views) : stage ? Object.keys(stage.views) : [],
       headFile: stage?.headFile,
       shapes: stage?.shapes,

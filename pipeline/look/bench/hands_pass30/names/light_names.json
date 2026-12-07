@@ -1,0 +1,399 @@
+{
+ "lights_ts_at": "d26852d850b410802baada6d2ff44aa4ff9cbf9a",
+ "names_the_light_takes": [
+  "left_hand",
+  "left_hand_clay",
+  "right_hand",
+  "right_hand_clay"
+ ],
+ "files": {
+  "left-hand.film.glb": {
+   "sha256": "8146db2dafdcbe8130ae86d8908c5315ecd538e1380b7037f2d8fca582b88b30",
+   "meshes": [
+    {
+     "mesh": "left_cuff_button",
+     "material": "hand_brass",
+     "_part": false,
+     "fill": false,
+     "cuff_lift": false
+    },
+    {
+     "mesh": "left_denim_cuff",
+     "material": "hand_denim",
+     "_part": false,
+     "fill": false,
+     "cuff_lift": false
+    },
+    {
+     "mesh": "left_hand_clay",
+     "material": "hand_clay",
+     "_part": false,
+     "fill": true,
+     "cuff_lift": false
+    },
+    {
+     "mesh": "left_hand_nails",
+     "material": "hand_nail",
+     "_part": false,
+     "fill": false,
+     "cuff_lift": false
+    },
+    {
+     "mesh": "left_watch_case",
+     "material": "watch_case_metal",
+     "_part": false,
+     "fill": false,
+     "cuff_lift": false
+    },
+    {
+     "mesh": "left_watch_dial",
+     "material": "watch_dial",
+     "_part": false,
+     "fill": false,
+     "cuff_lift": false
+    },
+    {
+     "mesh": "left_watch_strap",
+     "material": "watch_leather",
+     "_part": false,
+     "fill": false,
+     "cuff_lift": false
+    }
+   ]
+  },
+  "left-hand.rough.glb": {
+   "sha256": "2bd8d390a838c48636b318d316ca123febecab8b496716462770cf6a53363f55",
+   "meshes": [
+    {
+     "mesh": "left_hand",
+     "material": "hand_rough",
+     "_part": true,
+     "fill": true,
+     "cuff_lift": true
+    },
+    {
+     "mesh": "left_hand_shadow",
+     "material": "hand_rough",
+     "_part": true,
+     "fill": false,
+     "cuff_lift": false
+    },
+    {
+     "mesh": "left_watch_dial",
+     "material": "watch_dial",
+     "_part": false,
+     "fill": false,
+     "cuff_lift": false
+    }
+   ]
+  },
+  "right-hand.film.glb": {
+   "sha256": "537b716e556ce76205a9981dc73be3c4178aa02aa757a7c4ac1ce0cb1b169a35",
+   "meshes": [
+    {
+     "mesh": "right_cuff_button",
+     "material": "hand_brass",
+     "_part": false,
+     "fill": false,
+     "cuff_lift": false
+    },
+    {
+     "mesh": "right_denim_cuff",
+     "material": "hand_denim",
+     "_part": false,
+     "fill": false,
+     "cuff_lift": false
+    },
+    {
+     "mesh": "right_hand_clay",
+     "material": "hand_clay",
+     "_part": false,
+     "fill": true,
+     "cuff_lift": false
+    },
+    {
+     "mesh": "right_hand_nails",
+     "material": "hand_nail",
+     "_part": false,
+     "fill": false,
+     "cuff_lift": false
+    }
+   ]
+  },
+  "right-hand.rough.glb": {
+   "sha256": "047c6023d3611255485f25259d64168d68bf54d826923639d646abf921cd6d0f",
+   "meshes": [
+    {
+     "mesh": "right_hand",
+     "material": "hand_rough",
+     "_part": true,
+     "fill": true,
+     "cuff_lift": true
+    },
+    {
+     "mesh": "right_hand_shadow",
+     "material": "hand_rough",
+     "_part": true,
+     "fill": false,
+     "cuff_lift": false
+    }
+   ]
+  }
+ },
+ "patches_x0_y0_x1_y1": {
+  "nail, upper curled finger": [
+   808,
+   454,
+   815,
+   466
+  ],
+  "skin beside it": [
+   822,
+   452,
+   832,
+   466
+  ],
+  "nail, lower curled finger": [
+   822,
+   495,
+   829,
+   506
+  ],
+  "skin beside that": [
+   836,
+   494,
+   846,
+   506
+  ],
+  "right sleeve": [
+   1090,
+   450,
+   1190,
+   490
+  ],
+  "back of the right hand": [
+   880,
+   440,
+   960,
+   490
+  ]
+ },
+ "stills": {
+  "rough, the merge": {
+   "png_sha256": "f8213d4de78dbd922e1126710d9072794e3e05bd6c5c06e28368965af95740c7",
+   "commit": "d26852d850b410802baada6d2ff44aa4ff9cbf9a",
+   "parents": [
+    "dd100e424abac237fa9d3dfe1fb5c0a0fc06415e",
+    "2d7fa246d108fc94eb6a540a64e8c4c964b6e122"
+   ],
+   "changes": false,
+   "seed": 1987,
+   "frame": 2014,
+   "mean_rgb": {
+    "nail, upper curled finger": [
+     192.2,
+     132.1,
+     97.7
+    ],
+    "skin beside it": [
+     195.5,
+     124.1,
+     87.7
+    ],
+    "nail, lower curled finger": [
+     194.2,
+     133.4,
+     98.8
+    ],
+    "skin beside that": [
+     197.0,
+     124.8,
+     88.2
+    ],
+    "right sleeve": [
+     61.2,
+     97.0,
+     132.5
+    ],
+    "back of the right hand": [
+     195.3,
+     123.3,
+     87.0
+    ]
+   },
+   "nail over skin, r+g+b": [
+    1.036,
+    1.04
+   ]
+  },
+  "film, the merge": {
+   "png_sha256": "73d38758aa8bc2d3ff486471e98ddded91c92bbe73b230d5a17980219152a311",
+   "commit": "d26852d850b410802baada6d2ff44aa4ff9cbf9a",
+   "parents": [
+    "dd100e424abac237fa9d3dfe1fb5c0a0fc06415e",
+    "2d7fa246d108fc94eb6a540a64e8c4c964b6e122"
+   ],
+   "changes": false,
+   "seed": 1987,
+   "frame": 2014,
+   "mean_rgb": {
+    "nail, upper curled finger": [
+     143.9,
+     89.1,
+     61.1
+    ],
+    "skin beside it": [
+     195.1,
+     122.9,
+     86.9
+    ],
+    "nail, lower curled finger": [
+     147.0,
+     90.9,
+     62.4
+    ],
+    "skin beside that": [
+     197.1,
+     124.8,
+     88.0
+    ],
+    "right sleeve": [
+     21.3,
+     28.5,
+     38.2
+    ],
+    "back of the right hand": [
+     193.8,
+     121.6,
+     85.3
+    ]
+   },
+   "nail over skin, r+g+b": [
+    0.726,
+    0.733
+   ]
+  },
+  "rough, lights back": {
+   "png_sha256": "699cfd2ded573e62350dbc8b1b566121dab96c28f552612c32f667e35fc51f62",
+   "commit": "8133c48f53401e4585d1cd72cabb6997e210890a",
+   "parents": [
+    "d26852d850b410802baada6d2ff44aa4ff9cbf9a"
+   ],
+   "changes": false,
+   "seed": 1987,
+   "frame": 2014,
+   "mean_rgb": {
+    "nail, upper curled finger": [
+     144.5,
+     88.0,
+     61.0
+    ],
+    "skin beside it": [
+     140.6,
+     77.8,
+     50.7
+    ],
+    "nail, lower curled finger": [
+     144.4,
+     88.0,
+     60.7
+    ],
+    "skin beside that": [
+     142.5,
+     78.6,
+     51.2
+    ],
+    "right sleeve": [
+     22.9,
+     30.5,
+     40.7
+    ],
+    "back of the right hand": [
+     139.3,
+     76.4,
+     49.6
+    ]
+   },
+   "nail over skin, r+g+b": [
+    1.09,
+    1.076
+   ],
+   "still": "back_rough.jpg"
+  },
+  "film, lights back": {
+   "png_sha256": "78b964554db9213e6815c0ec26eab2dfcda76436f56815e5f535d3d905a70c84",
+   "commit": "8133c48f53401e4585d1cd72cabb6997e210890a",
+   "parents": [
+    "d26852d850b410802baada6d2ff44aa4ff9cbf9a"
+   ],
+   "changes": false,
+   "seed": 1987,
+   "frame": 2014,
+   "mean_rgb": {
+    "nail, upper curled finger": [
+     145.4,
+     88.4,
+     61.3
+    ],
+    "skin beside it": [
+     139.9,
+     76.8,
+     50.0
+    ],
+    "nail, lower curled finger": [
+     145.6,
+     88.7,
+     61.2
+    ],
+    "skin beside that": [
+     142.9,
+     78.9,
+     51.2
+    ],
+    "right sleeve": [
+     21.3,
+     28.5,
+     38.2
+    ],
+    "back of the right hand": [
+     137.5,
+     74.9,
+     48.4
+    ]
+   },
+   "nail over skin, r+g+b": [
+    1.107,
+    1.083
+   ],
+   "still": "back_film.jpg"
+  }
+ },
+ "approved H5 (read on a copy)": {
+  "left thumb": {
+   "nail": [
+    217.1,
+    159.3,
+    139.1
+   ],
+   "skin beside": [
+    216.0,
+    150.6,
+    128.1
+   ],
+   "nail over skin, r+g+b": 1.042
+  },
+  "right thumb (the skin beside it lies in shade: less sure)": {
+   "nail": [
+    159.1,
+    103.9,
+    87.1
+   ],
+   "skin beside": [
+    128.4,
+    78.6,
+    64.8
+   ],
+   "nail over skin, r+g+b": 1.288
+  }
+ }
+}

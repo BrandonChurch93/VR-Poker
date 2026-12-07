@@ -1,0 +1,59 @@
+{
+  "tool": "pipeline/look/bench/shop_tools/pairdiff.py <before> <after>, the files as the tool wrote them in /tmp",
+  "before": "b6515c84bddad5cc26eafd4ff27a57b61d23119c",
+  "after": "f4b2e594cac25a773747cefe3c8e0fafb24d7317",
+  "pairs": {
+    "after/each21_seat_rough.png": {
+      "a": "/tmp/stepA/draw/before/each21_seat_rough.png",
+      "b": "/tmp/stepA/draw/after/each21_seat_rough.png",
+      "size": [
+        1280,
+        720
+      ],
+      "pixels": 921600,
+      "over0": 0,
+      "over8": 0,
+      "over32": 0,
+      "largestStep": 0
+    },
+    "after/ball_seat_rough.png": {
+      "a": "/tmp/stepA/draw/before/ball_seat_rough.png",
+      "b": "/tmp/stepA/draw/after/ball_seat_rough.png",
+      "size": [
+        1280,
+        720
+      ],
+      "pixels": 921600,
+      "over0": 0,
+      "over8": 0,
+      "over32": 0,
+      "largestStep": 0
+    },
+    "after/ballaim_seat_rough.png": {
+      "a": "/tmp/stepA/draw/before/ballaim_seat_rough.png",
+      "b": "/tmp/stepA/draw/after/ballaim_seat_rough.png",
+      "size": [
+        1280,
+        720
+      ],
+      "pixels": 921600,
+      "over0": 0,
+      "over8": 0,
+      "over32": 0,
+      "largestStep": 0
+    },
+    "after/ballaim_aimed_rough.png": {
+      "a": "/tmp/stepA/draw/before/ballaim_aimed_rough.png",
+      "b": "/tmp/stepA/draw/after/ballaim_aimed_rough.png",
+      "size": [
+        1280,
+        720
+      ],
+      "pixels": 921600,
+      "over0": 0,
+      "over8": 0,
+      "over32": 0,
+      "largestStep": 0
+    }
+  }
+}

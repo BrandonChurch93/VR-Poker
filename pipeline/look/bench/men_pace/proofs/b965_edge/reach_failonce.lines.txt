@@ -1,0 +1,17 @@
+pierces while the hand has a stack 0 of 9473 drawings; at other times of a push clip 8 of 19692: seed 1987 Donnie wrist tick 38396 donnie.action.call.1 step 3, 8.7 mm under, no stack on the move | seed 1987 Donnie wrist tick 38397 donnie.action.call.1 step 3, 8.7 mm under, no stack on the move | seed 1987 Donnie wrist tick 38398 donnie.action.call.1 step 3, 8.7 mm under, no stack on the move | seed 1987 Donnie wrist 
+pierces while the hand has a stack 0 of 331 drawings; at other times of a push clip 0 of 721
+pierces while the hand has a stack 0 of 9473 drawings; at other times of a push clip 8 of 19692: seed 1987 Donnie wrist tick 38396 donnie.action.call.1 step 3, 8.7 mm under, no stack on the move | seed 1987 Donnie wrist tick 38397 donnie.action.call.1 step 3, 8.7 mm under, no stack on the move | seed 1987 Donnie wrist tick 38398 donnie.action.call.1 step 3, 8.7 mm under, no stack on the move | seed 1987 Donnie wrist 
+pierces while the hand has a stack 0 of 331 drawings; at other times of a push clip 0 of 721
+     ✓ every push clip of both files has its touch and its let go, in order and inside the clip 5ms
+     ✓ the shares: nought before the ease, whole from the first touch to the last let go, the way to the money whole at a touch and nought at a let go 7ms
+     × rough: three whole nights of the page (night.first, seeds 2, 1987, 3) 142966ms
+     ✓ rough: Sal's B720 set (hand.whole, seeds 2, 5, 9), and the giver asked twice answers the same  28591ms
+     × film: three whole nights of the page (night.first, seeds 2, 1987, 3) 162434ms
+     ✓ film: Sal's B720 set (hand.whole, seeds 2, 5, 9), and the giver asked twice answers the same  29080ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: a wrist or an elbow under the felt at other times of a push clip: expected [ …(8) ] to deeply equal []
+    127|   expect(inHand, "pierces while the hand has a stack").toEqual([]);
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Duration  365.24s (transform 1.51s, setup 0ms, import 1.97s, tests 363.08s, environment 0ms)
+EXIT 1

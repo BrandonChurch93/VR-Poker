@@ -132,10 +132,13 @@ export function countJacketPokeThroughs(glbBuf: Buffer): {
   const bodyMesh = gltf.meshes.find((m: { name: string }) => m.name === "sal_body");
   if (!jacketMesh || !bodyMesh) throw new Error("Missing sal_jacket or sal_body mesh");
 
+  const jacketNode = (gltf.nodes ?? []).find((n: { name?: string }) => n.name === "sal_jacket");
+  const shadowDraw = jacketNode?.extras?.shadowDraw as { start: number; count: number } | undefined;
   const jPos = readAccessor(jacketMesh.primitives[0].attributes.POSITION) as Float32Array;
   const jNorm = readAccessor(jacketMesh.primitives[0].attributes.NORMAL) as Float32Array;
-  const jIdx = readAccessor(jacketMesh.primitives[0].indices) as Uint16Array | Uint32Array;
-  const jTris = buildTris(jPos, jNorm, jIdx);
+  const jIdxAll = readAccessor(jacketMesh.primitives[0].indices) as Uint16Array | Uint32Array;
+  const jIdxMain = shadowDraw && shadowDraw.start + shadowDraw.count <= jIdxAll.length ? jIdxAll.subarray(0, shadowDraw.start) : jIdxAll;
+  const jTris = buildTris(jPos, jNorm, jIdxMain);
 
   const bPos = readAccessor(bodyMesh.primitives[0].attributes.POSITION) as Float32Array;
   const bNorm = readAccessor(bodyMesh.primitives[0].attributes.NORMAL) as Float32Array;
@@ -175,13 +178,14 @@ export function countJacketPokeThroughs(glbBuf: Buffer): {
     if (pokes) pokeCount++;
   }
 
-  const jacketTris = jIdx.length / 3;
+  const jacketTris = jIdxMain.length / 3;
+  const jacketShadowTris = shadowDraw && shadowDraw.start + shadowDraw.count <= jIdxAll.length ? shadowDraw.count / 3 : jacketTris;
   const bodyTris = bIdx.length / 3;
   return {
     jacketTris,
     bodyTris,
     totalTris: jacketTris + bodyTris,
-    mainPlusShadowTris: 2 * jacketTris + bodyTris,
+    mainPlusShadowTris: jacketTris + jacketShadowTris + bodyTris,
     pokeCount,
   };
 }

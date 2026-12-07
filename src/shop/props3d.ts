@@ -304,6 +304,8 @@ const dieAtlasTexture = (): THREE.CanvasTexture | null => {
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
+  // Every die's picture has the same texels: one place on the still shape's sheet for all (src/shop/roughthing.ts).
+  tex.userData.shopDie = true;
   return tex;
 };
 

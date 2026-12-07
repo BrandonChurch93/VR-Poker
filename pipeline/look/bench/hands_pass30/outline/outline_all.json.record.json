@@ -1,0 +1,9 @@
+{
+ "made": "Dec 5, 2026, 5:11 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "8a6e3b354b494d2cc24acb53706417f9f2fd1a68",
+ "changes": 0,
+ "command": "stretch_dump.mts --tier rough --raw out/work/stretch2 --dump <r>; stretch_dump.mts --tier film --raw out/work/stretch2 --dump <f>; outline_all.py --raw out/work/stretch2 --dumps <r> --film-dumps <f> --out outline_all.json --sheet outline_sheet.jpg",
+ "note": "the hand files are this commit's (public/models/hands). Only the pose and the camera are read from the frames' records in out/work/stretch2 (rough frames drawn at 5fa854fd); those numbers are the same as in the six committed film frames' records (stretch/frames_film), compared by script: 6 of 6 the same. No frame's pixels are read, and nothing in this shows a man.",
+ "what": "for each of the six grip frames from the player's eyes at 3x: how far the rough clay's outline lies from the film clay's, slits up to 7 px wide closed in both first; and the pixels the film clay fills and the rough leaves open"
+}

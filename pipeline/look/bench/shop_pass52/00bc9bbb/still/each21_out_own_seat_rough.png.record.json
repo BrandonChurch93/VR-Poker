@@ -1,0 +1,303 @@
+{
+  "made": "Dec 6, 2026, 8:19 AM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "00bc9bbb028ae9aff92330fd86aa6ef160536ae8",
+  "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+  "lookSha256": "11ace45b327208cc58807714791aa6689a37dc197a7281453e11a06727ce2789",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "several bought things in the room at once, from the seat",
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "preset": "shop.camera",
+  "script": [
+    {
+      "tick": 30,
+      "presses": [
+        "lamp.chain"
+      ]
+    }
+  ],
+  "frame": 560,
+  "tick": 1120,
+  "takeSha256": "a3de0fb7b49af451e4a2d28dcc19bfe52b5676e9058f2ea8e2de92168d6f2dc9",
+  "asked": [
+    "camera"
+  ],
+  "refused": null,
+  "oneShadowAsked": "(the flag of src/shop/roughthing.ts)",
+  "oneStillAsked": "own",
+  "lamp": {
+    "on": false,
+    "level": 0,
+    "pulls": 1
+  },
+  "stoodByTheTool": [
+    {
+      "item": "lighter",
+      "thing": "bought.901",
+      "kind": "lighter",
+      "p": [
+        -0.42,
+        0.7746999999999999,
+        -0.3
+      ]
+    },
+    {
+      "item": "whiskey_bottle",
+      "thing": "bought.902",
+      "kind": "whiskey_bottle",
+      "p": [
+        -0.28,
+        0.88,
+        -0.3
+      ]
+    },
+    {
+      "item": "glass",
+      "thing": "bought.903",
+      "kind": "glass",
+      "p": [
+        -0.14,
+        0.7825,
+        -0.3
+      ]
+    },
+    {
+      "item": "beer",
+      "thing": "bought.904",
+      "kind": "beer_bottle",
+      "p": [
+        0,
+        0.855,
+        -0.3
+      ]
+    },
+    {
+      "item": "dice",
+      "thing": "bought.905.1",
+      "kind": "die",
+      "p": [
+        0.14,
+        0.748,
+        -0.3
+      ]
+    },
+    {
+      "item": "dice",
+      "thing": "bought.905.2",
+      "kind": "die",
+      "p": [
+        0.28,
+        0.748,
+        -0.3
+      ]
+    },
+    {
+      "item": "peanuts",
+      "thing": "bought.906",
+      "kind": "peanut_bowl",
+      "p": [
+        0.42,
+        0.765,
+        -0.3
+      ]
+    },
+    {
+      "item": "darts",
+      "thing": "bought.907.1",
+      "kind": "dart",
+      "p": [
+        -0.42,
+        0.746,
+        -0.16
+      ]
+    },
+    {
+      "item": "darts",
+      "thing": "bought.907.2",
+      "kind": "dart",
+      "p": [
+        -0.28,
+        0.746,
+        -0.16
+      ]
+    },
+    {
+      "item": "darts",
+      "thing": "bought.907.3",
+      "kind": "dart",
+      "p": [
+        -0.14,
+        0.746,
+        -0.16
+      ]
+    },
+    {
+      "item": "ball",
+      "thing": "bought.908",
+      "kind": "ball",
+      "p": [
+        0,
+        0.77,
+        -0.16
+      ]
+    },
+    {
+      "item": "quarters",
+      "thing": "bought.909",
+      "kind": "quarters",
+      "p": [
+        0.14,
+        0.75215,
+        -0.16
+      ]
+    },
+    {
+      "item": "boombox",
+      "thing": "bought.910",
+      "kind": "boombox",
+      "p": [
+        0.28,
+        0.889,
+        -0.16
+      ]
+    },
+    {
+      "item": "hairspray",
+      "thing": "bought.911",
+      "kind": "hairspray",
+      "p": [
+        0.42,
+        0.8275,
+        -0.16
+      ]
+    },
+    {
+      "item": "flare",
+      "thing": "bought.912",
+      "kind": "flare",
+      "p": [
+        -0.42,
+        0.759,
+        -0.02
+      ]
+    },
+    {
+      "item": "firecrackers",
+      "thing": "bought.913",
+      "kind": "firecrackers",
+      "p": [
+        -0.28,
+        0.74715,
+        -0.02
+      ]
+    },
+    {
+      "item": "bottle_rocket",
+      "thing": "bought.914",
+      "kind": "bottle_rocket",
+      "p": [
+        -0.14,
+        0.76,
+        -0.02
+      ]
+    },
+    {
+      "item": "extinguisher",
+      "thing": "bought.915",
+      "kind": "extinguisher",
+      "p": [
+        0,
+        0.9299999999999999,
+        -0.02
+      ]
+    },
+    {
+      "item": "clippers",
+      "thing": "bought.916",
+      "kind": "clippers",
+      "p": [
+        0.42,
+        0.7565,
+        -0.02
+      ]
+    },
+    {
+      "item": "tonic",
+      "thing": "bought.917",
+      "kind": "tonic",
+      "p": [
+        -0.42,
+        0.82,
+        0.12
+      ]
+    }
+  ],
+  "wholeFrame": {
+    "draws": 75,
+    "triangles": 163560
+  },
+  "shopWithNoThingInView": {
+    "draws": -1,
+    "triangles": -2
+  },
+  "oneShadowShape": {
+    "things": 21,
+    "triangles": 7334,
+    "made": 1,
+    "layersMask": 1,
+    "visible": true
+  },
+  "oneStillShape": {
+    "things": 21,
+    "corners": 8513,
+    "triangles": 7254,
+    "made": 1,
+    "casts": false,
+    "visible": true
+  },
+  "shapesOfBoughtThingsCastingByThemselves": 0,
+  "shop": {
+    "draws": 3,
+    "triangles": 7344,
+    "inShadowPass": 0,
+    "withoutShadow": 3
+  },
+  "boughtThingsAlone": {
+    "draws": 2,
+    "triangles": 7332
+  },
+  "shapesOfTheShop": 4,
+  "shapesOfBoughtThings": 2,
+  "thingsSeen": 1,
+  "things": [
+    {
+      "thing": "bought.903",
+      "item": "glass",
+      "shapes": 1,
+      "casting": 0,
+      "seeThrough": 1,
+      "triangles": 40,
+      "draws": 1,
+      "mainPass": 1,
+      "inShadowPass": 0,
+      "at": [
+        -0.14,
+        0.74,
+        -0.3
+      ]
+    }
+  ]
+}

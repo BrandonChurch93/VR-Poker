@@ -44,8 +44,12 @@ export const WORDLESS_START = {
   rule: "the lead's mails B827 (5) and B854 (3), Dec 5, 2026",
   // The rows that may have one, each with the number of the lead's mail that named it (B1082 (2): "No row joins the
   // list without a number of mine"). C6.04's rule is its own mail's.
-  rows: [{ id: "C4.05", by: "B827" }, { id: "D2.41", by: "B854" }, { id: "C6.04", by: "B1082" }],
-  rules: { "C6.04": "the lead's mail B1082 (1), Dec 5, 2026" },
+  // B3.05 (B1200 (b), Dec 5, 2026): "the row goes on the wordless-start list with its measured span
+  // (0.03 to 1.24 s), so the caption starts at the first word and the mouth follows the wordless rule". Its start is
+  // not a hearing's syllables (both hearings put the row's own "Ohh," there, STATED): it is the MEASURED sound
+  // before the first word, and `span` is the span the lead named. What the sound is stays UNKNOWN until heard.
+  rows: [{ id: "C4.05", by: "B827" }, { id: "D2.41", by: "B854" }, { id: "C6.04", by: "B1082" }, { id: "B3.05", by: "B1200", span: { start: 0.03, end: 1.24 } }],
+  rules: { "C6.04": "the lead's mail B1082 (1), Dec 5, 2026", "B3.05": "the lead's mail B1200 (b), Dec 5, 2026" },
 };
 
 /**
@@ -59,6 +63,23 @@ export const mayHaveWordlessStart = (id, asked) => WORDLESS_START.rows.some((r) 
 
 /** The rule written beside a row's wordless start: the mail that named the row; null for a row not on the list. Pure. */
 export const wordlessRuleOf = (id) => (WORDLESS_START.rows.some((r) => r.id === id) ? WORDLESS_START.rules[id] ?? WORDLESS_START.rule : null);
+
+/**
+ * The wordless start of a listed row whose span the lead named as MEASURED (B1200 (b)): from the file's first
+ * sounding slice to the end of the last sounding run that ends before the row's first word. Null for a row with no
+ * such span on the list, for a row whose script asks for no sound at its start, and for a file whose measured span
+ * is not the one the lead named (a new take is another file: it needs his word again). Pure.
+ */
+export const measuredWordlessStart = (id, sound, wordTimes, asked) => {
+  const row = WORDLESS_START.rows.find((r) => r.id === id && r.span);
+  if (!row || !asked.has(id) || !(wordTimes ?? []).length) return null;
+  const before = (sound.runs ?? []).filter(([, b]) => b <= wordTimes[0].start + EPS);
+  if (!before.length) return null;
+  const span = { start: r3(sound.from), end: r3(before[before.length - 1][1]) };
+  if (Math.abs(span.start - row.span.start) > 0.005 || Math.abs(span.end - row.span.end) > 0.005) return null;
+  return { ...span, measured: true, rule: wordlessRuleOf(id) };
+};
+
 /**
  * `named`: the lead's ruling B1301 (2), Dec 5, 2026: rows he named, of one to three words (or not lines without a
  * voice), that the forced aligner cannot place are put to the same second way, at no cost. Only the lead adds to
