@@ -582,6 +582,40 @@ const leastGapTo = (poly: Flat[], c: Flat, r: number, blockers: readonly Blocker
  * not in the repo; headless Chrome for Testing 159.0.8154.6). That the numbers are hyp2's to the last bit is
  * held by tests/table.freeplace.test.ts, which reads both ways. Headset: UNKNOWN.
  */
+/**
+ * Whether a corner of `poly` lies farther from the table's middle than `most`: `hyp2(p[0], p[1]) > most` of
+ * any corner, with hyp2's steps written here and the corners read by their number. What letGoShortAt gives
+ * back asked it of every place with a walk by `for ... of` and a call of hyp2 at each corner; where the engine
+ * has not made the code fast, such a walk makes an object at every step and each call a number (the
+ * thirteenth row of tests/table.steady-alloc.test.ts). MEASURED on the page's built bundle by a probe (not in
+ * the repo; headless Chrome for Testing 159.0.8154.6), one pass of the warm calls made again, turn about:
+ * 9.17 to 10.11 MB before (8 reads), 8.11 to 9.10 MB with this and the place's own hyp2 read once (8 reads).
+ * That the answer is the walk's is held by tests/table.freeplace.test.ts. Headset: UNKNOWN.
+ */
+export const cornerBeyond = (poly: readonly Flat[], most: number): boolean => {
+  for (let i = 0; i < poly.length; i++) {
+    const p = poly[i]!;
+    const a = p[0];
+    const b = p[1];
+    const ax = a < 0 ? -a : a;
+    const bz = b < 0 ? -b : b;
+    let h = 0;
+    if (ax === Infinity) h = ax;
+    else if (bz === Infinity) h = bz;
+    else if (ax !== ax) h = ax;
+    else if (bz !== bz) h = bz;
+    else {
+      const max = ax > bz ? ax : bz;
+      if (max !== 0) {
+        const n0 = ax / max;
+        const n1 = bz / max;
+        h = Math.sqrt(n0 * n0 + n1 * n1) * max;
+      }
+    }
+    if (h > most) return true;
+  }
+  return false;
+};
 export const farthestCorner = (poly: readonly Flat[], x: number, z: number): number => {
   let far = 0;
   for (let i = 0; i < poly.length; i++) {
@@ -702,18 +736,29 @@ export const letGoShortAt = (list: readonly Thing[], t: Thing, roomM = 0, ready?
       : standingOf(list, t);
   /** The laid thing's reach: the same at every place of one call (it is laid turned the same). */
   let reach = -1;
+  /** How far from the middle a corner may lie: the same at every place of one call. */
+  const feltIn = TABLE.feltRadius - roomM + 1e-6;
+  /** How long the line's heading is: the same at every place of one call. */
+  const fLong = hisToMove ? hyp2(f[0], f[1]) : 1;
   // `outline`: the thing's outline there, when the caller has made it already (B1768, 2); else it is made here.
   return (there: Thing, outline?: Flat[]): number => {
     const x = there.p[0];
     const z = there.p[2];
     // How far it is to the nearest place past his line (under 0: past it by that much), where the roll and the keys stay whatever lies there.
-    const toLine = hisToMove ? Math.min(hyp2(x, z) - LINE.radius, (-f[0] * x - f[1] * z) / hyp2(f[0], f[1])) : Infinity;
+    const mid = hyp2(x, z);
+    const toLine = hisToMove ? Math.min(mid - LINE.radius, (-f[0] * x - f[1] * z) / fLong) : Infinity;
     if (!(hisToMove && (roomM > 0 ? toLine <= -roomM : isPastLineOf("You", [x, z])))) {
-      if (groundAt(x, z).name !== "felt") return SHORT_UNREAD;
+      // Off the felt: things.ts's groundAt names a place "felt" exactly when it is no farther from the middle
+      // than the felt's radius. That is read here with nothing made, where groundAt makes an object to say so
+      // (tests/table.steady-alloc.test.ts, the twelfth row; tests/table.freeplace.test.ts holds the two alike).
+      if (!(mid <= TABLE.feltRadius)) return SHORT_UNREAD;
       const poly = outline ?? footprintOf(there);
-      for (const p of poly) if (hyp2(p[0], p[1]) > TABLE.feltRadius - roomM + 1e-6) return SHORT_UNREAD;
-      const r = reachOf(there);
-      if (!isFlat(there) && !onFelt(x, z, r + roomM)) return Math.max(SHORT_UNREAD, Math.min(hyp2(x, z) + r + roomM - (TABLE.feltRadius - LET_GO.edgeM), toLine + roomM));
+      if (cornerBeyond(poly, feltIn)) return SHORT_UNREAD;
+      // Its reach: how far its farthest corner is from its middle, read off the outline in hand. reachOf made
+      // the outline anew for the same number at every place (the eleventh row); farthestCorner's steps are
+      // hyp2's own, so the number is reachOf's to the last bit (tests/table.freeplace.test.ts).
+      const r = farthestCorner(poly, x, z);
+      if (!isFlat(there) && !onFelt(x, z, r + roomM)) return Math.max(SHORT_UNREAD, Math.min(mid + r + roomM - (TABLE.feltRadius - LET_GO.edgeM), toLine + roomM));
       const far = shortOfGap(poly, [x, z], r, blockers, want);
       if (far !== 0) return Math.max(SHORT_UNREAD, Math.min(far, toLine + roomM));
     }
@@ -723,12 +768,13 @@ export const letGoShortAt = (list: readonly Thing[], t: Thing, roomM = 0, ready?
       if (reach < 0) reach = reachOf(there);
       const r = reach;
       // What it lacks is how far about this place no place is free either: a step moves its circle no more than the step.
-      const over = hyp2(x, z) + r + roomM - (TABLE.feltRadius - LET_GO.edgeM);
+      const over = mid + r + roomM - (TABLE.feltRadius - LET_GO.edgeM);
       if (over > 0) return Math.max(SHORT_UNREAD, over);
       // (clearanceAt's reading, asked only of the standing things whose circles are that near: the same answer.)
       const need = LET_GO.standClearM + roomM;
       let lacks = 0;
-      for (const g of st) {
+      for (let i = 0; i < st.length; i++) {
+        const g = st[i]!;
         if (hyp2(x - g.x, z - g.z) - g.r - r >= need) continue;
         const gap = gapBetween(g.poly, [[x, z], [x + 1e-7, z], [x, z + 1e-7]]) - r;
         if (need - gap > lacks) lacks = need - gap;
