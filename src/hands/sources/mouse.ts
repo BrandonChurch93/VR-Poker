@@ -1114,9 +1114,17 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // it is and the table is not asked. MEASURED before it, a scratch merge with the table's 5ab4917a, the keys
     // sent to (0.44, 0) read 21 times: the one freePlace call on the tick of the button's up took 2.54 to 3.50 ms
     // and that tick of the hands' own step 2.79 to 4.11 ms, 21 of 21 over the bar of 2.0 ms.
+    // (AND PAST IT BY A STEP OF THE STROKE OR MORE. A place nearer the bound than that has no line for a stroke: the
+    // thing held at the bound lies beside it. MEASURED before this on a scratch merge of the join 81685149, the
+    // table's 1e041168 and cd52fb07: a stack held by the left hand at (0.3, 0.2), 28 mm from the whiskey bottle's
+    // axis; the pose at the pointer's place is past the bound, the thing at the bound would lie 5.5 mm from the
+    // place, the line read from those 5.5 mm pointed back to the seat and the waiting place was asked 0.179 m past
+    // the bound: the hand went to the bound and let the stack go with its own speed one tick after the button, no
+    // place named, and it lay 130 mm from the table's answer (0.2164, 0.2242). Such a place is a laying, which asks
+    // the table once on its tick as before, the lead's B1979, 2; the table's answer there is inside the bound.)
     if (takesPlace() && strokes(world, h)) {
       const bare = carry(world, side, h, true);
-      if (bare && dist(bare.p, shoulderOf(side, c)) > BOUND_FULL_M - 5e-7) {
+      if (bare && dist(bare.p, shoulderOf(side, c)) > BOUND_FULL_M - 5e-7 && dist(bare.p, onArm(side, bare.p, BOUND_FULL_M)) >= STROKE.setSpeed / hz) {
         h.sendTo = aim();
         return;
       }
