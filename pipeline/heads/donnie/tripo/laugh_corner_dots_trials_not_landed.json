@@ -1,0 +1,772 @@
+{
+ "what": "Trials for the three pale dots and the dotted edge at the image-right corner of rough's mouth at the laugh (B2686 (2)). NOT LANDED and named to no one: no head file in git holds them. Read by lit_px_in_the_black.py (three draws a drawer, px held in two of three), still_diff.py against the stills of the rough of 86a104da, glb_rows_diff.py against that file.",
+ "bar": "the row in shapes.test.mjs: 0 lit px in the black on both drawers",
+ "writtenAt": {
+  "commit": "054c2cd20cc3e1ecd56eff72d9f165e195b7fb44"
+ },
+ "headFile": {
+  "sha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+  "gl": {
+   "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+   "drawer": "gl",
+   "box": [
+    700,
+    515,
+    885,
+    615
+   ],
+   "perDraw": [
+    9,
+    9,
+    9
+   ],
+   "pxInAtLeastTwoDrawsOfThree": 9,
+   "pxInOneDrawOnly": 0,
+   "groups": [
+    {
+     "box": [
+      761,
+      570,
+      762,
+      571
+     ],
+     "px": 1
+    },
+    {
+     "box": [
+      766,
+      568,
+      767,
+      569
+     ],
+     "px": 1
+    },
+    {
+     "box": [
+      818,
+      580,
+      819,
+      581
+     ],
+     "px": 1
+    },
+    {
+     "box": [
+      866,
+      551,
+      867,
+      552
+     ],
+     "px": 1
+    },
+    {
+     "box": [
+      867,
+      548,
+      868,
+      550
+     ],
+     "px": 2
+    },
+    {
+     "box": [
+      869,
+      543,
+      870,
+      545
+     ],
+     "px": 2
+    },
+    {
+     "box": [
+      871,
+      538,
+      872,
+      539
+     ],
+     "px": 1
+    }
+   ]
+  },
+  "ss": {
+   "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+   "drawer": "ss",
+   "box": [
+    700,
+    515,
+    885,
+    615
+   ],
+   "perDraw": [
+    19,
+    19,
+    19
+   ],
+   "pxInAtLeastTwoDrawsOfThree": 19,
+   "pxInOneDrawOnly": 0,
+   "groups": [
+    {
+     "box": [
+      749,
+      539,
+      750,
+      540
+     ],
+     "px": 1
+    },
+    {
+     "box": [
+      752,
+      543,
+      753,
+      544
+     ],
+     "px": 1
+    },
+    {
+     "box": [
+      760,
+      546,
+      761,
+      547
+     ],
+     "px": 1
+    },
+    {
+     "box": [
+      761,
+      570,
+      762,
+      571
+     ],
+     "px": 1
+    },
+    {
+     "box": [
+      766,
+      568,
+      767,
+      569
+     ],
+     "px": 1
+    },
+    {
+     "box": [
+      782,
+      550,
+      783,
+      551
+     ],
+     "px": 1
+    },
+    {
+     "box": [
+      793,
+      550,
+      794,
+      551
+     ],
+     "px": 1
+    },
+    {
+     "box": [
+      803,
+      550,
+      804,
+      551
+     ],
+     "px": 1
+    },
+    {
+     "box": [
+      811,
+      547,
+      812,
+      548
+     ],
+     "px": 1
+    },
+    {
+     "box": [
+      818,
+      580,
+      819,
+      581
+     ],
+     "px": 1
+    },
+    {
+     "box": [
+      825,
+      547,
+      826,
+      548
+     ],
+     "px": 1
+    },
+    {
+     "box": [
+      837,
+      544,
+      838,
+      545
+     ],
+     "px": 1
+    },
+    {
+     "box": [
+      839,
+      543,
+      840,
+      544
+     ],
+     "px": 1
+    },
+    {
+     "box": [
+      847,
+      540,
+      848,
+      541
+     ],
+     "px": 1
+    },
+    {
+     "box": [
+      866,
+      551,
+      867,
+      552
+     ],
+     "px": 1
+    },
+    {
+     "box": [
+      867,
+      548,
+      868,
+      550
+     ],
+     "px": 2
+    },
+    {
+     "box": [
+      869,
+      543,
+      870,
+      545
+     ],
+     "px": 2
+    }
+   ]
+  }
+ },
+ "trials": {
+  "d1": {
+   "says": "points_shade_in_place.py --points 6511,6529,2863 --only-rows 3900,3901,3902,3903: those points' COLOR_0 takes the mouth's inside colour in place; no point added, no byte added",
+   "sha256": "9fd101fdf8300b9a1d3986b32aaa99fc70e724207999987ecc5c76aa4639c6b8",
+   "gl": {
+    "headSha256": "9fd101fdf8300b9a1d3986b32aaa99fc70e724207999987ecc5c76aa4639c6b8",
+    "drawer": "gl",
+    "box": [
+     700,
+     515,
+     885,
+     615
+    ],
+    "perDraw": [
+     3,
+     3,
+     3
+    ],
+    "pxInAtLeastTwoDrawsOfThree": 3,
+    "pxInOneDrawOnly": 0,
+    "groups": [
+     {
+      "box": [
+       761,
+       570,
+       762,
+       571
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       766,
+       568,
+       767,
+       569
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       818,
+       580,
+       819,
+       581
+      ],
+      "px": 1
+     }
+    ]
+   },
+   "ss": {
+    "headSha256": "9fd101fdf8300b9a1d3986b32aaa99fc70e724207999987ecc5c76aa4639c6b8",
+    "drawer": "ss",
+    "box": [
+     700,
+     515,
+     885,
+     615
+    ],
+    "perDraw": [
+     14,
+     14,
+     14
+    ],
+    "pxInAtLeastTwoDrawsOfThree": 14,
+    "pxInOneDrawOnly": 0,
+    "groups": [
+     {
+      "box": [
+       749,
+       539,
+       750,
+       540
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       752,
+       543,
+       753,
+       544
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       760,
+       546,
+       761,
+       547
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       761,
+       570,
+       762,
+       571
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       766,
+       568,
+       767,
+       569
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       782,
+       550,
+       783,
+       551
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       793,
+       550,
+       794,
+       551
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       803,
+       550,
+       804,
+       551
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       811,
+       547,
+       812,
+       548
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       818,
+       580,
+       819,
+       581
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       825,
+       547,
+       826,
+       548
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       837,
+       544,
+       838,
+       545
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       839,
+       543,
+       840,
+       544
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       847,
+       540,
+       848,
+       541
+      ],
+      "px": 1
+     }
+    ]
+   },
+   "stillsAgainstTheHeadFiles": [
+    {
+     "a": "rough.rest.png",
+     "b": "d1.rest.gl.png",
+     "pxOver": {
+      "0": 8,
+      "40": 2
+     },
+     "boxOfThePxOverTheFirst": [
+      831,
+      547,
+      843,
+      548
+     ],
+     "most": 79
+    },
+    {
+     "a": "rough.widest.gl.png",
+     "b": "d1.widest.gl.png",
+     "pxOver": {
+      "0": 0,
+      "40": 0
+     },
+     "boxOfThePxOverTheFirst": null,
+     "most": 0
+    },
+    {
+     "a": "rough.jaw1.gl.png",
+     "b": "d1.jaw1.gl.png",
+     "pxOver": {
+      "0": 1,
+      "40": 1
+     },
+     "boxOfThePxOverTheFirst": [
+      843,
+      591,
+      843,
+      591
+     ],
+     "most": 160
+    },
+    {
+     "a": "rough.laugh.png",
+     "b": "d1.laugh.gl1.png",
+     "pxOver": {
+      "0": 25,
+      "40": 18
+     },
+     "boxOfThePxOverTheFirst": [
+      854,
+      534,
+      873,
+      562
+     ],
+     "most": 227
+    }
+   ],
+   "dropped": "it changes px at rest (B970)"
+  },
+  "d2": {
+   "says": "rows_back.py --rows 3902,3903 at the laugh's widest face --by mouthSmileLeft --margin 2: the move of points 6510 and 6511 (one place) in mouthSmileLeft alone loses 5.467 mm along z; nothing at rest, no other shape, no row, no normal, no colour, no byte added",
+   "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+   "pointsWhoseMoveChanged": 2,
+   "mostAPointsMoveChangedMm": 5.467,
+   "gl": {
+    "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+    "drawer": "gl",
+    "box": [
+     700,
+     515,
+     885,
+     615
+    ],
+    "perDraw": [
+     4,
+     4,
+     4
+    ],
+    "pxInAtLeastTwoDrawsOfThree": 4,
+    "pxInOneDrawOnly": 0,
+    "groups": [
+     {
+      "box": [
+       761,
+       570,
+       762,
+       571
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       766,
+       568,
+       767,
+       569
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       818,
+       580,
+       819,
+       581
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       858,
+       558,
+       859,
+       559
+      ],
+      "px": 1
+     }
+    ]
+   },
+   "ss": {
+    "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+    "drawer": "ss",
+    "box": [
+     700,
+     515,
+     885,
+     615
+    ],
+    "perDraw": [
+     17,
+     17,
+     17
+    ],
+    "pxInAtLeastTwoDrawsOfThree": 17,
+    "pxInOneDrawOnly": 0,
+    "groups": [
+     {
+      "box": [
+       749,
+       539,
+       750,
+       540
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       752,
+       543,
+       753,
+       544
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       760,
+       546,
+       761,
+       547
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       761,
+       570,
+       762,
+       571
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       766,
+       568,
+       767,
+       569
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       782,
+       550,
+       783,
+       551
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       793,
+       550,
+       794,
+       551
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       803,
+       550,
+       804,
+       551
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       811,
+       547,
+       812,
+       548
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       818,
+       580,
+       819,
+       581
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       825,
+       547,
+       826,
+       548
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       837,
+       544,
+       838,
+       545
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       839,
+       543,
+       840,
+       544
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       847,
+       540,
+       848,
+       541
+      ],
+      "px": 1
+     },
+     {
+      "box": [
+       869,
+       548,
+       871,
+       550
+      ],
+      "px": 2
+     },
+     {
+      "box": [
+       874,
+       543,
+       875,
+       544
+      ],
+      "px": 1
+     }
+    ]
+   },
+   "stillsAgainstTheHeadFiles": [
+    {
+     "a": "rough.rest.png",
+     "b": "d2.rest.gl.png",
+     "pxOver": {
+      "0": 0,
+      "40": 0
+     },
+     "boxOfThePxOverTheFirst": null,
+     "most": 0
+    },
+    {
+     "a": "rough.laugh.png",
+     "b": "d2.laugh.gl1.png",
+     "pxOver": {
+      "0": 25,
+      "40": 17
+     },
+     "boxOfThePxOverTheFirst": [
+      854,
+      534,
+      873,
+      562
+     ],
+     "most": 249
+    }
+   ]
+  }
+ },
+ "thePxLeftOnTheMachinesGl": "by trace_box.py on the head file's laugh: (761,570) and (818,580) are rows 1600 and 1283 of the mouth's draw (tips of the lower teeth), (766,568) is a px beside row 1601 of the mouth's draw; on d2's laugh (858,558) is a px on the lip's edge where the rule finds lining row 8927",
+ "notRead": "other cameras, 13.3, the smile alone, film"
+}

@@ -2087,6 +2087,215 @@
    },
    "skinsFrontPxDrawnInsideTheOpening": null,
    "piecesOutside": []
+  },
+  "f14.widest.gl": {
+   "headSha256": "71459f0ae022876c215493a71533f6fabca70bd7e521a18a7e6901fff137352a",
+   "box": [
+    700,
+    560,
+    885,
+    695
+   ],
+   "opening": {
+    "box": [
+     735,
+     560,
+     860,
+     637
+    ],
+    "px": 6811
+   },
+   "outsideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 0,
+    "the head's own lining": 0
+   },
+   "insideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 140,
+    "the head's own lining": 5592
+   },
+   "inTheWholeBox": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 142,
+    "the head's own lining": 5593
+   },
+   "nearBlackPxBeside": 0,
+   "litSkinPxJoinedToTheOpeningFromUnderTheSkin": {
+    "10 mm and deeper at rest": 0,
+    "under 10 mm at rest": 20
+   },
+   "skinsFrontPxDrawnInsideTheOpening": {
+    "px": 387,
+    "runsOfAtMostPx": 10,
+    "groupsOfAtLeastPx": 3,
+    "groups": [
+     {
+      "px": 213,
+      "box": [
+       748,
+       572,
+       759,
+       605
+      ]
+     },
+     {
+      "px": 69,
+      "box": [
+       851,
+       577,
+       859,
+       596
+      ]
+     },
+     {
+      "px": 31,
+      "box": [
+       736,
+       597,
+       745,
+       605
+      ]
+     },
+     {
+      "px": 30,
+      "box": [
+       747,
+       611,
+       756,
+       620
+      ]
+     },
+     {
+      "px": 25,
+      "box": [
+       758,
+       621,
+       770,
+       628
+      ]
+     },
+     {
+      "px": 7,
+      "box": [
+       853,
+       599,
+       856,
+       602
+      ]
+     },
+     {
+      "px": 5,
+      "box": [
+       746,
+       561,
+       751,
+       566
+      ]
+     },
+     {
+      "px": 4,
+      "box": [
+       850,
+       573,
+       854,
+       576
+      ]
+     },
+     {
+      "px": 3,
+      "box": [
+       850,
+       592,
+       851,
+       595
+      ]
+     }
+    ],
+    "pxInSmallerGroupsNotCounted": 3,
+    "pxByRunsOfAtMostPx": {
+     "6": 189,
+     "10": 387,
+     "14": 558
+    }
+   },
+   "piecesOutside": []
+  },
+  "f14.jaw1.gl": {
+   "headSha256": "71459f0ae022876c215493a71533f6fabca70bd7e521a18a7e6901fff137352a",
+   "box": [
+    700,
+    555,
+    885,
+    725
+   ],
+   "opening": {
+    "box": [
+     743,
+     555,
+     856,
+     613
+    ],
+    "px": 4887
+   },
+   "outsideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 25,
+    "the head's own lining": 18
+   },
+   "insideTheOpening": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 4,
+    "the head's own lining": 3970
+   },
+   "inTheWholeBox": {
+    "a pair's row": 0,
+    "a row that lies under the skin at rest": 31,
+    "the head's own lining": 3988
+   },
+   "nearBlackPxBeside": 0,
+   "litSkinPxJoinedToTheOpeningFromUnderTheSkin": {
+    "10 mm and deeper at rest": 0,
+    "under 10 mm at rest": 2
+   },
+   "skinsFrontPxDrawnInsideTheOpening": {
+    "px": 3,
+    "runsOfAtMostPx": 10,
+    "groupsOfAtLeastPx": 3,
+    "groups": [
+     {
+      "px": 3,
+      "box": [
+       850,
+       586,
+       853,
+       589
+      ]
+     }
+    ],
+    "pxInSmallerGroupsNotCounted": 5,
+    "pxByRunsOfAtMostPx": {
+     "6": 3,
+     "10": 3,
+     "14": 3
+    }
+   },
+   "piecesOutside": [
+    {
+     "box": [
+      741,
+      581,
+      750,
+      593
+     ],
+     "px": 43,
+     "pxByKind": {
+      "a row that lies under the skin at rest": 25,
+      "the head's own lining": 18
+     },
+     "nearBlackPx": 0
+    }
+   ]
   }
  },
  "what": "B2571 (3) and (4), film's corners and the skin-coloured sheet in the opening: trial copies of donnie-head.film.glb (sha256 e5d84f06), in /tmp only, named to no one, not landed. Stills by ring_still.mjs from the seat, the look held on the player, 26.3 degrees upright, 1600 x 900, on the scratch page b08c7556 (the joiner's 2e3f4fe7 with the two head files of 6b59d664; it holds the faces' a62fce9cb, 689a0fa4, 60902dfd, 62d49426a and the light's 4afd7ee6, 2ed3193b, 789537d1). widest = viseme_aa 1 + jawOpen 0.749; jaw1 = jawOpen 1; gl = llvmpipe, ss = swiftshader. Bars: 0 px of pair rows, lining and under-rows outside the opening (B2529 (4)); row A (nearBlackPxBeside) 0; row B (lit skin px joined to the opening from 10 mm and deeper under the skin at rest) 0.",

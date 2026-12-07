@@ -1,0 +1,311 @@
+{
+ "what": "The film trial f15, NOT LANDED and named to no one (B2686 (3)): the trial f14 (sha256 71459f0a), then the rows of the lips' inner face at the two corners (rows that own texels and hold only points made for triangles not seen at rest, their middles within 22 to 46 mm of the head's middle plane, y -100 to -84, z over 4 mm: 78 rows) sent back behind the outer skin by rows_back.py, by jawOpen at jawOpen 1 and the laugh's widest face, then by viseme_aa at the widest speech; then lining_rides_the_ring.py and the lining rows sent back as f14 did. Each pass's own report, the lists left out.",
+ "writtenAt": {
+  "commit": "054c2cd20cc3e1ecd56eff72d9f165e195b7fb44"
+ },
+ "sha256": "686e92b09ae9c3b32f284e7eae846025d3b430936d744911db54e5feafe9a5e5",
+ "bytes": 9884164,
+ "passes": {
+  "f15a": {
+   "tool": "pipeline/heads/donnie/tripo/rows_back.py",
+   "by": "jawOpen",
+   "mixes": {
+    "jawOpen1": {
+     "jawOpen": 1
+    },
+    "laughPeak": {
+     "jawOpen": 0.6,
+     "mouthSmileLeft": 1.0,
+     "mouthSmileRight": 1.0,
+     "cheekSquintLeft": 0.75,
+     "cheekSquintRight": 0.75,
+     "mouthLowerDownLeft": 1.0,
+     "mouthLowerDownRight": 1.0,
+     "mouthUpperUpLeft": 0.25,
+     "mouthUpperUpRight": 0.25,
+     "browOuterUpLeft": 0.34,
+     "browOuterUpRight": 0.38,
+     "browInnerUp": 0.36
+    }
+   },
+   "marginMm": 2.0,
+   "boxMm": null,
+   "shapes": null,
+   "rows": 67,
+   "thePoints": 166,
+   "pointsWhoseMoveChanged": 79,
+   "mostAPointsMoveChangedMm": 13.401,
+   "pointsAtRestMovedMost": 0.0,
+   "before": {
+    "jawOpen1": {
+     "mostNeedMm": 8.492,
+     "pointsWithANeed": 37,
+     "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 18
+    },
+    "laughPeak": {
+     "mostNeedMm": 8.041,
+     "pointsWithANeed": 54,
+     "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 40
+    }
+   },
+   "after": {
+    "jawOpen1": {
+     "mostNeedMm": 0.0,
+     "pointsWithANeed": 8,
+     "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 0
+    },
+    "laughPeak": {
+     "mostNeedMm": 0.0,
+     "pointsWithANeed": 17,
+     "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 0
+    }
+   },
+   "read": {
+    "file": "f14.film.glb",
+    "sha256": "71459f0ae022876c215493a71533f6fabca70bd7e521a18a7e6901fff137352a",
+    "bytes": 9884164
+   },
+   "wrote": {
+    "file": "f15.1.glb",
+    "sha256": "53840408721b852b2a9bf9d796ad29b7ce1f93dd8020eb8656875044a6b69f62",
+    "bytes": 9884164
+   }
+  },
+  "f15b": {
+   "tool": "pipeline/heads/donnie/tripo/rows_back.py",
+   "by": "viseme_aa",
+   "mixes": {
+    "widestSpeech": {
+     "viseme_aa": 1,
+     "jawOpen": 0.749
+    }
+   },
+   "marginMm": 2.0,
+   "boxMm": null,
+   "shapes": null,
+   "rows": 67,
+   "thePoints": 166,
+   "pointsWhoseMoveChanged": 29,
+   "mostAPointsMoveChangedMm": 13.382,
+   "pointsAtRestMovedMost": 0.0,
+   "before": {
+    "widestSpeech": {
+     "mostNeedMm": 13.382,
+     "pointsWithANeed": 29,
+     "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 29
+    }
+   },
+   "after": {
+    "widestSpeech": {
+     "mostNeedMm": 0.0,
+     "pointsWithANeed": 5,
+     "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 0
+    }
+   },
+   "read": {
+    "file": "f15.1.glb",
+    "sha256": "53840408721b852b2a9bf9d796ad29b7ce1f93dd8020eb8656875044a6b69f62",
+    "bytes": 9884164
+   },
+   "wrote": {
+    "file": "f15.2.glb",
+    "sha256": "bb678579eae350697a2a42659ab146ca0750281ec5aa10303ce1f4ba959982bb",
+    "bytes": 9884164
+   }
+  },
+  "f15c": {
+   "tool": "pipeline/heads/donnie/tripo/lining_rides_the_ring.py",
+   "by": null,
+   "mixes": null,
+   "marginMm": null,
+   "boxMm": "-42,-24,-96,-86,6,26;24,42,-96,-86,6,26",
+   "shapes": [
+    "jawOpen",
+    "viseme_aa"
+   ],
+   "rows": null,
+   "thePoints": 181,
+   "pointsWhoseMoveChanged": null,
+   "mostAPointsMoveChangedMm": null,
+   "pointsAtRestMovedMost": 0.0,
+   "before": {},
+   "after": {},
+   "read": {
+    "file": "f15.2.glb",
+    "sha256": "bb678579eae350697a2a42659ab146ca0750281ec5aa10303ce1f4ba959982bb",
+    "bytes": 9884164
+   },
+   "wrote": {
+    "file": "f15.3.glb",
+    "sha256": "d26b077f3ab3c8ade0b3c5c364a542aa6e41e6065d0c98a9d68922a8eb9205b8",
+    "bytes": 9884164
+   }
+  },
+  "f15d": {
+   "tool": "pipeline/heads/donnie/tripo/rows_back.py",
+   "by": "jawOpen",
+   "mixes": {
+    "jawOpen1": {
+     "jawOpen": 1
+    }
+   },
+   "marginMm": 2.0,
+   "boxMm": null,
+   "shapes": null,
+   "rows": 351,
+   "thePoints": 295,
+   "pointsWhoseMoveChanged": 64,
+   "mostAPointsMoveChangedMm": 6.461,
+   "pointsAtRestMovedMost": 0.0,
+   "before": {
+    "jawOpen1": {
+     "mostNeedMm": 6.461,
+     "pointsWithANeed": 64,
+     "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 3
+    }
+   },
+   "after": {
+    "jawOpen1": {
+     "mostNeedMm": 0.0,
+     "pointsWithANeed": 19,
+     "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 0
+    }
+   },
+   "read": {
+    "file": "f15.3.glb",
+    "sha256": "d26b077f3ab3c8ade0b3c5c364a542aa6e41e6065d0c98a9d68922a8eb9205b8",
+    "bytes": 9884164
+   },
+   "wrote": {
+    "file": "f15.4.glb",
+    "sha256": "d2ffd19b053b92ce0886093a40667ed2b284d9dcabb2ed91d998e14ce134072a",
+    "bytes": 9884164
+   }
+  },
+  "f15e": {
+   "tool": "pipeline/heads/donnie/tripo/rows_back.py",
+   "by": "jawOpen",
+   "mixes": {
+    "jawOpen1": {
+     "jawOpen": 1
+    }
+   },
+   "marginMm": 2.0,
+   "boxMm": null,
+   "shapes": null,
+   "rows": 346,
+   "thePoints": 271,
+   "pointsWhoseMoveChanged": 22,
+   "mostAPointsMoveChangedMm": 5.542,
+   "pointsAtRestMovedMost": 0.0,
+   "before": {
+    "jawOpen1": {
+     "mostNeedMm": 5.542,
+     "pointsWithANeed": 22,
+     "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 5
+    }
+   },
+   "after": {
+    "jawOpen1": {
+     "mostNeedMm": 0.258,
+     "pointsWithANeed": 3,
+     "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 0
+    }
+   },
+   "read": {
+    "file": "f15.4.glb",
+    "sha256": "d2ffd19b053b92ce0886093a40667ed2b284d9dcabb2ed91d998e14ce134072a",
+    "bytes": 9884164
+   },
+   "wrote": {
+    "file": "f15.5.glb",
+    "sha256": "5ebf16c694ec6ebdc917401cd01bc0e5d1e706fdee3c7c93728a722e07429ec6",
+    "bytes": 9884164
+   }
+  },
+  "f15f": {
+   "tool": "pipeline/heads/donnie/tripo/rows_back.py",
+   "by": "viseme_aa",
+   "mixes": {
+    "widestSpeech": {
+     "viseme_aa": 1,
+     "jawOpen": 0.749
+    }
+   },
+   "marginMm": 2.0,
+   "boxMm": null,
+   "shapes": null,
+   "rows": 351,
+   "thePoints": 295,
+   "pointsWhoseMoveChanged": 45,
+   "mostAPointsMoveChangedMm": 12.061,
+   "pointsAtRestMovedMost": 0.0,
+   "before": {
+    "widestSpeech": {
+     "mostNeedMm": 12.061,
+     "pointsWithANeed": 45,
+     "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 9
+    }
+   },
+   "after": {
+    "widestSpeech": {
+     "mostNeedMm": 0.0,
+     "pointsWithANeed": 12,
+     "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 0
+    }
+   },
+   "read": {
+    "file": "f15.5.glb",
+    "sha256": "5ebf16c694ec6ebdc917401cd01bc0e5d1e706fdee3c7c93728a722e07429ec6",
+    "bytes": 9884164
+   },
+   "wrote": {
+    "file": "f15.6.glb",
+    "sha256": "754485f81505c15ff7a731df02ab478c5553780212da918c8613d7c1d2d4c027",
+    "bytes": 9884164
+   }
+  },
+  "f15": {
+   "tool": "pipeline/heads/donnie/tripo/rows_back.py",
+   "by": "viseme_aa",
+   "mixes": {
+    "widestSpeech": {
+     "viseme_aa": 1,
+     "jawOpen": 0.749
+    }
+   },
+   "marginMm": 2.0,
+   "boxMm": null,
+   "shapes": null,
+   "rows": 346,
+   "thePoints": 271,
+   "pointsWhoseMoveChanged": 49,
+   "mostAPointsMoveChangedMm": 12.393,
+   "pointsAtRestMovedMost": 0.0,
+   "before": {
+    "widestSpeech": {
+     "mostNeedMm": 12.393,
+     "pointsWithANeed": 49,
+     "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 16
+    }
+   },
+   "after": {
+    "widestSpeech": {
+     "mostNeedMm": 1.039,
+     "pointsWithANeed": 9,
+     "pointsWithNoSkinInFrontAndSkinBehindWithinReach": 0
+    }
+   },
+   "read": {
+    "file": "f15.6.glb",
+    "sha256": "754485f81505c15ff7a731df02ab478c5553780212da918c8613d7c1d2d4c027",
+    "bytes": 9884164
+   },
+   "wrote": {
+    "file": "f15.film.glb",
+    "sha256": "686e92b09ae9c3b32f284e7eae846025d3b430936d744911db54e5feafe9a5e5",
+    "bytes": 9884164
+   }
+  }
+ }
+}
