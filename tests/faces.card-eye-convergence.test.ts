@@ -105,8 +105,9 @@ const measureCardEyeConvergence = async (
 };
 
 describe("B2031 (5): Vince, Donnie, and Sal eye convergence at their cards", () => {
-  it("Vince at his cards (hand.deal seed 2 tick 4880): two eyes' lines meet within 20 mm of cards' distance", async () => {
-    const r = await measureCardEyeConvergence("Vince", "hand.deal", 4880);
+  // B2177 (1) lengthened head ease for turns > 50 deg, so Vince's cards look (lookSince 4848) settles at tick 4904 (was 4880).
+  it("Vince at his cards (hand.deal seed 2 tick 4904): two eyes' lines meet within 20 mm of cards' distance", async () => {
+    const r = await measureCardEyeConvergence("Vince", "hand.deal", 4904);
     expect(Math.abs(r.meetFromEyesMm - r.eyeDistMm)).toBeLessThanOrEqual(20);
   });
 
