@@ -40,14 +40,34 @@ const YAW_STANDS_DEG = 0.005;
 const K = config.clock.tickHz / config.clock.puppetStepHz;
 const SEEDS = [2, 1987, 3] as const;
 /**
- * The bar on the fifteen named ticks, the lead's B2409 (4) (Dec 7, 2026): 0.5 mm. WHY not 0: the hold is solved on
+ * The bar on the named ticks (fifteen when it was said; ten now, see NAMED), the lead's B2409 (4) (Dec 7, 2026): 0.5 mm. WHY not 0: the hold is solved on
  * his face as it stood on his body's last step, then his live face is laid back, and his live breath lifts his
  * chest between two steps; his arm rides that. MEASURED on cb91bd57: 0.19 mm at the most (tick 42,171). The bar is
  * the lead's, said here and not tuned toward; before the mend each of these ticks read over 5 mm, 28.1 mm at the most.
  */
 const NAMED_MOST_MM = 0.5;
-/** The fifteen ticks of seed 2 the lead's B2270 (2) names (the probe's, on 5609903a). */
-const NAMED = new Set([5025, 8642, 28425, 28426, 32017, 32019, 42171, 44789, 50409, 50410, 53338, 53625, 53627, 53641, 58174]);
+/**
+ * The ticks of seed 2 the lead's B2270 (2) names (the probe's, on 5609903a), where they are in the night as it is.
+ * THE NIGHT MOVED (the lead's B2803 and B2813 (1), Dec 7, 2026): the sound's 99c489f2 (a bought row of talk lasts
+ * its file's length, not its silent length) made each night longer; the last tick of night.first on seeds 2 /
+ * 1987 / 3 was 71,388 / 122,025 / 102,010 and is 71,632 / 122,309 / 102,170 (+244 / +284 / +160; the joiner's
+ * count). In seed 2 every line begins in the old order, 80 ticks later from tick 7,000 (A6.08) and 244 ticks later
+ * from about tick 8,700 on. WHAT THE NAMED TICKS GUARD: the 0.5 mm bar on the cases the fault was found on (a sip
+ * cut by a line, the standing glass's clearing); a tick is only where such a case is.
+ * OLD: 5025, 8642, 28425, 28426, 32017, 32019, 42171, 44789, 50409, 50410, 53338, 53625, 53627, 53641, 58174 (15).
+ * On the joiner's agent/whole-game-inhand 115cd66b 12 of those old ticks were still such ticks and 3 were not
+ * (42171, 50409, 50410: his shoulders' yaw does not stand there now); but for 5025 none is the case it named.
+ * NEW, 10: each old tick carried to the tick with the same line begun as long before it, kept where Sal's own start
+ * there is the same action as far in as it was (read with a probe of the three men's starts on that tree, the list
+ * read): 5025 (as it was), 8722 (of 8642; gather the cards, begun 4 ticks earlier against the line than it was),
+ * 28669, 28670, 32261, 32263, 42415, 45033, 53582 (look at his cards, another variant), 58418.
+ * NOT CARRIED, 5, because the case is not in the night: 50409 and 50410 (he was at rest from 50,408 as A6.29 began;
+ * now he puffs his cigar from 50,572 and A6.29 begins on 50,652) and 53625, 53627, 53641 (the sip the line A3.07
+ * cut, at rest from 53,620; now he leans back from 53,824 and A3.07 begins on 53,864, no sip under it). The 5 mm
+ * bar above still reads those ticks with every other. UNKNOWN: whether each of the 10 stepped over 5 mm before the
+ * mend in this night (the probe that named the 15 ran on the old night; it was not run again). The bar is unchanged.
+ */
+const NAMED = new Set([5025, 8722, 28669, 28670, 32261, 32263, 42415, 45033, 53582, 58418]);
 
 describe("Sal's left hold between two steps of his body, his shoulders standing, his face drawn smooth", () => {
   for (const seed of SEEDS) {

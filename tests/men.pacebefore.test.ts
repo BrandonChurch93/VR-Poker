@@ -33,6 +33,17 @@
 // the action's first is posed, `before` is read, and the step being drawn is posed again.
 // With the mend, rough and film alike: 0 of the 64, the largest step 0.00 degrees.
 //
+// THE NIGHT MOVED, THE FIRST ROW'S PIN TURNED WITH IT (the lead's B2803 and B2813 (1), Dec 7, 2026). The sound's
+// 99c489f2 (a bought row of talk lasts its file's length, not its silent length) made each night longer: the last
+// tick of night.first on seeds 2 / 1987 / 3 was 71,388 / 122,025 / 102,010 and is 71,632 / 122,309 / 102,170 (+244 /
+// +284 / +160; the joiner's count). WHAT THIS ROW GUARDS: the pace's `before` read on the pose of the step before
+// the action's first, on a sip of Vince's entered from rest; the tick is only where that sip is. OLD: his sip.1 of
+// seed 1987 begins on tick 103,108 (rest since 103,040 before it; lean back cut it on tick 103,172). NEW: on tick
+// 103,108 he is at rest (idle.0 since 102,816); the sip.1 nearest after it begins on tick 103,956 (rest since
+// 103,552 before it, rest again from 104,172: nothing cuts it), read with a probe of his starts on the joiner's
+// agent/whole-game-inhand 115cd66b, the list read. The ticks read are 103,952 to 104,020; no bar is changed.
+// The numbers above this paragraph are the old night's and stand as the record of the fault.
+//
 // THE SECOND ROW: A CUT OUT OF AN ACTION WHOSE OWN PACE WAS STILL ON (the lead's B2527 (2), (3), Dec 7, 2026: "on a
 // cut out of an action whose own pace was still on, before is read with that action's pace laid on it ... the row
 // first, seen failing on 24f4926a and committed (seed 2, tick 71,388: the wrist's step under 60 mm and the
@@ -50,6 +61,18 @@
 // drawn turn by the chance of the pose.)
 // THE CAUSE: the pace's `before` is the faces' reader's answer for the tick before the action, with no pace laid
 // on it; the sip's step 10 was itself drawn with the sip's pace, 0.58 degrees from that answer.
+//
+// THE NIGHT MOVED, AND THAT CUT IS NO LONGER IN IT (the lead's B2803 and B2813 (1), Dec 7, 2026; the sound's
+// 99c489f2 and the three sums in the first row's head). WHAT THIS ROW GUARDS: the two bars above on a cut of
+// Vince's sip, by an action of his own clock, while the sip's own pace is still on. OLD: seed 2, tick 71,388, the
+// night's last: lean back.1 cuts the sip of tick 71,344 on its step 10. NEW: seed 2 now ends on tick 71,632 with
+// him at rest (idle.0 since 70,724, before it shoot his cuffs); no start of his cuts a sip in the nights of seeds 2
+// and 1987 (4 and 8 sips, each run to its end or to rest). The one such cut in the three nights is on seed 3, tick
+// 81,524: lean back.2 cuts the sip.1 of tick 81,512 after 3 of its steps (rest since 81,396 before the sip; as
+// drawn, vince.action.sip.2 step 2 -> vince.action.lean-back.1 step 0). The
+// row reads that cut with the same two bars, neither changed. STATED, not hidden: it is another cut than the one
+// the row was seen failing on (step 2 of a sip, not step 10; this case was never read on 24f4926a: UNKNOWN whether
+// it failed there); "the night's last tick" was no bar of this row and is no longer its premise.
 import { describe, expect, it } from "vitest";
 import * as THREE from "three";
 import { startNight } from "../src/capture/worldtake";
@@ -66,8 +89,10 @@ import { enteredBeforeOf as enteredBeforeV, performanceAt as performanceV, CLIP_
 import { enteredBeforeOf as enteredBeforeD, performanceAt as performanceD, CLIP_NAMES as NAMES_D, SIPS as SIPS_D } from "../src/scenes/donnie/built/played";
 
 const SEED = 1987;
-const SIP_SINCE = 103_108;
-const FROM = 103_104;
+/** His sip.1's first tick. Was 103_108 before the sound's 99c489f2 (see the head). */
+const SIP_SINCE = 103_956;
+/** Was 103_104: one puppet step before the sip, as it was. */
+const FROM = 103_952;
 const STEPS = 16;
 const STEP_DEG = 2;
 const ZERO_DEG = 0.005;
@@ -95,7 +120,7 @@ const read = async (tier: "rough" | "film"): Promise<void> => {
     const tick = world.tick;
     if (tick < FROM) continue;
     const s = world.men.Vince;
-    // THE PREMISE: his sip.1 begins on tick 103,108 of this night.
+    // THE PREMISE: his sip.1 begins on tick 103,956 of this night (103,108 before the sound's 99c489f2).
     if (tick === SIP_SINCE) expect(`${s.action}.${s.variant} since ${s.actionSince}`, "the night has moved: find Vince's sip again and say so").toBe(`sip.1 since ${SIP_SINCE}`);
     const shown = man.drawAt(world, tick);
     const drawn = (shown.face?.shoulders.yaw ?? NaN) * DEG;
@@ -116,12 +141,13 @@ const read = async (tier: "rough" | "film"): Promise<void> => {
   expect(list, `drawn steps of his shoulders over ${STEP_DEG} degrees where the reader's answer stands at 0.00`).toEqual([]);
 };
 
-describe("the pace's `before` is the look as it was drawn before the action's first step: Vince's sip.1 of seed 1987 from tick 103,108", () => {
+describe("the pace's `before` is the look as it was drawn before the action's first step: Vince's sip.1 of seed 1987 from tick 103,956 (103,108 before the sound's 99c489f2)", () => {
   it("rough files: where the reader's answer stands at 0.00 degrees his drawn shoulders step 2 degrees at the most", async () => { await read("rough"); }, 120_000);
   it("film files: where the reader's answer stands at 0.00 degrees his drawn shoulders step 2 degrees at the most", async () => { await read("film"); }, 120_000);
 });
 
-const CUT = { seed: 2, tick: 71_388, sipSince: 71_344, from: 71_380, wristMm: 60 } as const;
+/** Was { seed: 2, tick: 71_388, sipSince: 71_344, from: 71_380 } before the sound's 99c489f2 (see the head); wristMm as it was. */
+const CUT = { seed: 3, tick: 81_524, sipSince: 81_512, from: 81_516, wristMm: 60 } as const;
 
 const readCut = async (tier: "rough" | "film"): Promise<void> => {
   const said = (await readTheList()) ? "the list read" : "SILENT LENGTHS (no list on this disk)";
@@ -162,16 +188,17 @@ const readCut = async (tier: "rough" | "film"): Promise<void> => {
     yawWas = yaw;
     nowWas = `${shown.now.name} step ${shown.now.step}`;
   }
-  // THE PREMISE: the night ends on this tick, on which lean back cuts the sip of tick 71,344 on its step 10.
-  expect(world.tick, "the night has moved: its last tick").toBe(CUT.tick);
-  expect(doing, "the night has moved: find the cut again and say so").toBe(`lean back.1 since ${CUT.tick}, before it sip since ${CUT.sipSince}`);
-  expect(`${cutFrom} -> ${cutTo}`).toBe("vince.action.sip.1 step 10 -> vince.action.lean-back.1 step 0");
+  // THE PREMISE: on this tick lean back cuts the sip of tick 81,512 after 3 of its steps (till the sound's 99c489f2:
+  // seed 2's last tick 71,388, "lean back.1 since 71388, before it sip since 71344", sip.1 step 10 -> lean-back.1 step 0).
+  expect(world.tick, "the night ended before the cut").toBe(CUT.tick);
+  expect(doing, "the night has moved: find the cut again and say so").toBe(`lean back.2 since ${CUT.tick}, before it sip since ${CUT.sipSince}`);
+  expect(`${cutFrom} -> ${cutTo}`).toBe("vince.action.sip.2 step 2 -> vince.action.lean-back.1 step 0");
   console.log(`MEASURED seed ${CUT.seed} (night.first, ${said}), Vince alone, public/assets/men/vince-body.${tier}.glb and vince-head.${tier}.glb, tick ${CUT.tick - 1} to ${CUT.tick} (${cutFrom} -> ${cutTo}): the look's turn of his shoulders as drawn ${yawFrom.toFixed(2)} -> ${yawTo.toFixed(2)} degrees, a step of ${yawStep.toFixed(2)} (the band of a first step ${(SHOULDERS_PACE_RAD * DEG).toFixed(2)}); hand_R ${wristMm.toFixed(1)} mm${tier === "rough" ? ` (the bar ${CUT.wristMm})` : " (no bar on the film files)"}`);
   expect.soft(yawStep, "the step of the look's turn of his shoulders on the cut's first step, degrees").toBeLessThanOrEqual(SHOULDERS_PACE_RAD * DEG + 1e-6);
-  if (tier === "rough") expect.soft(wristMm, "hand_R from tick 71,387 to tick 71,388, mm").toBeLessThanOrEqual(CUT.wristMm);
+  if (tier === "rough") expect.soft(wristMm, `hand_R from tick ${CUT.tick - 1} to tick ${CUT.tick}, mm`).toBeLessThanOrEqual(CUT.wristMm);
 };
 
-describe("a cut out of an action whose own pace was still on: Vince, seed 2, lean back cuts his sip on tick 71,388", () => {
+describe("a cut out of an action whose own pace was still on: Vince, seed 3, lean back cuts his sip on tick 81,524 (seed 2, tick 71,388 before the sound's 99c489f2)", () => {
   it("rough files: his shoulders step no further than the band of a first step from where they were drawn, and hand_R goes 60 mm at the most", async () => { await readCut("rough"); }, 120_000);
   it("film files: his shoulders step no further than the band of a first step from where they were drawn", async () => { await readCut("film"); }, 120_000);
 });
