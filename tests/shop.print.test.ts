@@ -29,6 +29,14 @@
 // figures of the prices (two expected failures, each marked by hand with the two numbers that disagree in its
 // name: the lead's B2025, 3).
 //
+// Since the lead's B2147 (5), Dec 6, 2026, the two figures of a sale tile in the grid are 1.4 times a plain price's
+// size (GRID_SALE_FIGURES of src/shop/draw3d.ts; the row is tests/shop.card-layout's): the struck price in the grid
+// reads 17 px by the measure, and in a still of the card in the hand drawn with that change the 1 of the struck
+// "$15" of the second tile is 19 px high (rows 316 to 334 of card.tab1.buy-it-again.read.rough.png, by the same
+// count: under half the median of the crop of the two figures, which is the paper's light; its lowest row holds
+// 0.41 of the paper's light, and is not counted against a crop of the 1 alone, whose median is lower: 18 there).
+// The measure is 2 px under the still: the same expected failure, with these two numbers.
+//
 // The rows that the bar was not met in were expected failures (it.fails), one to a kind of print, so that a mend
 // turned its own row plain. NOT MET at be7046b9, the commit these rows came in with: the struck prices (9.9 px in
 // the grid; the strike through the digits' middles everywhere), the badges OWNED, OWNED xN and SHORT (5 px in the
@@ -279,10 +287,11 @@ describe("the print of the buy card in the hand at 25 px a degree, against the b
   // the figure's own height, the still shows the figure with its outline. A mend that brings the two within 1 px
   // turns the row red, and the mark is then taken off by hand.
   it.fails("price: NOT MET (B2025): the measure agrees with the pixels of a still within 1 px; the measure reads 12 px high, the still 15 px (a stroke 3 px in both)", () => agreesWithStill("price", 15, 3));
-  it.fails("struck price in the grid: NOT MET (B2025): the measure agrees with the pixels of a still within 1 px; the measure reads 12 px high, the still 15 px", () => agreesWithStill("struck price in the grid", 15, null));
-  it("the two numbers in the names of the rows marked NOT MET (B2025) are the ones read: 12 px by the measure for the price and for the struck price in the grid, 3 px for the price's stroke", () => {
+  // (17 and 19 since the sale tiles' figures are 1.4 times a price's, B2147, 5: the head of this file; 12 and 15 before.)
+  it.fails("struck price in the grid: NOT MET (B2025): the measure agrees with the pixels of a still within 1 px; the measure reads 17 px high, the still 19 px", () => agreesWithStill("struck price in the grid", 19, null));
+  it("the two numbers in the names of the rows marked NOT MET (B2025) are the ones read: 12 px by the measure for the price and 17 px for the struck price in the grid, 3 px for the price's stroke", () => {
     expect(whole("price")).toEqual([12, 3]);
-    expect(whole("struck price in the grid")[0]).toBe(12);
+    expect(whole("struck price in the grid")[0]).toBe(17);
   });
 
   for (const kind of KINDS) {

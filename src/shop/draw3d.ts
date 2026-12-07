@@ -284,6 +284,16 @@ export const raycastHouseCard = (
 export const GRID_PRICE_FONT_RATIO = 0.0315;
 
 /**
+ * The two figures of a sale tile (the struck old price and the pen's new one beside it), as a multiple of the
+ * size of a price that stands alone in the grid (the lead's B2147, 5, Dec 6, 2026). Two readers of the card as it
+ * lies on the table, seen from the seat at 25 px a degree, did not read the first figure of the beer's tile nor
+ * see a strike: the digits stood 4 to 5 px high there with strokes of 1 px. It is the most the narrowest sale
+ * tile (the tab of seven, four to a row) holds at its own width. A price that stands alone keeps
+ * GRID_PRICE_FONT_RATIO (B1871).
+ */
+export const GRID_SALE_FIGURES = 1.4;
+
+/**
  * The type of the card's small print, as a part of the canvas' width: the tabs' size. The first fresh reading of
  * the card in the hand (fr1, Dec 6 2026) read the tabs right at the stills' own size and guessed at every print
  * smaller than they are, and the lead's bar from it (B1820, 3) is a capital 12 px high and strokes of 3 px at
@@ -305,6 +315,9 @@ export const TILE_PRINT = {
   pictureTop: 0.009,
   /** The picture's box ends this far over the price's middle, of W (the dollar sign's upper half and a gap). */
   pictureOverPrice: 0.018,
+  /** On a sale tile, whose figures are GRID_SALE_FIGURES of a plain price's: the same two, for the larger type. */
+  salePriceUp: 0.039,
+  salePictureOverPrice: 0.0265,
   /** The badge's height, of W; its inset from the tile's side, of W; the gap between two badges, of W. */
   badgeH: 0.0275,
   badgeInsetX: 0.008,
@@ -322,9 +335,11 @@ export const tilePicture = (
   rect: { x: number; y: number; w: number; h: number },
   canvasW: number,
   canvasH: number,
+  sale = false,
 ): { cx: number; cy: number; size: number } => {
   const top = rect.y + canvasH * TILE_PRINT.pictureTop;
-  const bottom = rect.y + rect.h - canvasH * TILE_PRINT.priceUp - canvasW * TILE_PRINT.pictureOverPrice;
+  // On a sale tile the larger figures stand higher and the picture ends higher over them.
+  const bottom = rect.y + rect.h - canvasH * (sale ? TILE_PRINT.salePriceUp : TILE_PRINT.priceUp) - canvasW * (sale ? TILE_PRINT.salePictureOverPrice : TILE_PRINT.pictureOverPrice);
   const size = Math.min(Math.max(1, bottom - top) / (PICTURE_REACH.over + PICTURE_REACH.under), rect.w * 0.9);
   return { cx: rect.x + rect.w / 2, cy: top + size * PICTURE_REACH.over, size };
 };
@@ -494,6 +509,9 @@ export const computeHeldCardPose = (
 };
 
 // Repriced items get Sal's hand-corrected blue pen price next to the struck typewriter price (kit/13-SHOP.md §3).
+/** Whether Sal has put a thing's price up: its tile is a sale tile, with the struck old price and the pen's new one. */
+export const isRepriced = (itemId: string): boolean => Object.prototype.hasOwnProperty.call(OLD_PRICE, itemId);
+
 const OLD_PRICE: Partial<Record<ShopItemId, number>> = {
   whiskey_bottle: 15,
   beer: 8,
@@ -1652,7 +1670,8 @@ export const renderHouseCardCanvas = (
       ctx.stroke();
     }
 
-    const picture = tilePicture(rect, w, h);
+    const sale = isRepriced(tile.id);
+    const picture = tilePicture(rect, w, h, sale);
     ctx.save();
     if (!affordable) ctx.globalAlpha = 0.45;
     drawItemIcon(ctx, tile.id, picture.cx, picture.cy, picture.size);
@@ -1703,7 +1722,7 @@ export const renderHouseCardCanvas = (
       );
     }
 
-    const priceY = y + cellH - h * TILE_PRINT.priceUp;
+    const priceY = y + cellH - h * (sale ? TILE_PRINT.salePriceUp : TILE_PRINT.priceUp);
 
     const priceInsetX = w * 0.015;
     drawPrice(
@@ -1712,7 +1731,7 @@ export const renderHouseCardCanvas = (
       tile.price,
       x + cellW - priceInsetX,
       priceY,
-      Math.round(w * GRID_PRICE_FONT_RATIO),
+      Math.round(w * GRID_PRICE_FONT_RATIO * (sale ? GRID_SALE_FIGURES : 1)),
       "right",
       Math.max(1, cellW - priceInsetX * 2),
       1,

@@ -569,7 +569,8 @@ describe("Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll
             // tile's upper edge down, and no smaller than it was (0.6 of the tile's shorter side). The badges lie
             // in it, over the picture's upper part (the lead's B1820, 4b; B1845, 5), inside the tile and above
             // the price.
-            const pic = tilePicture(rect, res.w, res.h);
+            // (a sale tile's picture ends higher, over its larger figures: the row after this one)
+            const pic = tilePicture(rect, res.w, res.h, tileTexts.filter((t) => t.text.startsWith("$")).length === 2);
             const iconTop = pic.cy - pic.size * PICTURE_REACH.over;
             const iconBottom = pic.cy + pic.size * PICTURE_REACH.under;
             expect(iconTop, `${res.label} ${tile.id} picture over the tile's edge`).toBeGreaterThanOrEqual(rect.y + 1);
@@ -623,15 +624,55 @@ describe("Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll
               expect(penLines[0].y1, `${res.label} ${tile.id} the strike ends at the digits' head`).toBeCloseTo(struck.y - struck.fontPx * 0.385, 6);
               expect(STRIKE.width, "the strike's width, of the struck type's size").toBeLessThanOrEqual(0.135 / 2);
             }
+            // A sale tile's two figures are 1.4 times that (the lead's B2147, 5; the row after this one); until
+            // then the struck one was the price's own size.
             const priceFontPx = Math.round(res.w * GRID_PRICE_FONT_RATIO);
+            const saleFontPx = Math.round(res.w * GRID_PRICE_FONT_RATIO * 1.4);
             expect(
               priceTexts.map((pt) => pt.fontPx),
               `${res.label} ${tile.id} price type made smaller (${sc.label})`,
-            ).toEqual(priceTexts.length === 2 ? [priceFontPx, Math.round(priceFontPx * 1.04)] : [priceFontPx]);
+            ).toEqual(priceTexts.length === 2 ? [saleFontPx, Math.round(saleFontPx * 1.04)] : [priceFontPx]);
           }
         }
       }
     }
+  });
+
+  // THE SALE TILES' FIGURES (the lead's B2147, 5, Dec 6, 2026). Two readers of the card as it lies on the table,
+  // seen from the seat at 25 px a degree (the rough still of scratch 68bd3d5f), did not read the first figure of
+  // the beer's tile, and one of them not the second figure of the whiskey's; the digits stood 4 to 5 px high there
+  // with strokes of 1 px. The mend chosen: on a tile that carries a struck price both figures are 1.4 times the
+  // size of a price that stands alone (the pen's 1.04 of that, as it was), and the tile's picture ends that much
+  // higher over them. A price that stands alone keeps GRID_PRICE_FONT_RATIO (B1871). The 1.4 is written out here.
+  it("a sale tile's two figures are 1.4 times the size of a price that stands alone, the pen's 1.04 of that, and no tile's width presses them smaller; the tile's picture ends over them; a price alone keeps its size: the eight sale tiles and the ten others, on the three tabs, at both canvas sizes", () => {
+    const seen: string[] = [];
+    for (const res of RESOLUTIONS) {
+      const alone = Math.round(res.w * GRID_PRICE_FONT_RATIO);
+      const sale = Math.round(res.w * GRID_PRICE_FONT_RATIO * 1.4);
+      for (const category of SHOP_CATEGORIES) {
+        const state: HouseCardState = { ...createHouseCardState(config), open: true, category, view: "grid", selectedItemId: null, hoveredItemId: null };
+        const cap = makeAuditCanvas(res.w, res.h);
+        renderHouseCardCanvas(cap.canvas, state, 999, config, { ownedCounts: {} });
+        for (const tile of getHouseCardLayout(state, config).tiles) {
+          const rect = uvBoxToCanvasRect(tile.uv, res.w, res.h);
+          const prices = cap.texts.filter((t) => !t.isLocalTransformed && t.text.startsWith("$") && t.x >= rect.x && t.x <= rect.x + rect.w && t.y >= rect.y && t.y <= rect.y + rect.h);
+          const isSale = prices.length === 2;
+          seen.push(`${res.label} ${tile.id}${isSale ? " sale" : ""}`);
+          expect(prices.map((t) => t.fontPx), `${res.label} ${tile.id}: the type of its ${isSale ? "two figures" : "price"}`).toEqual(isSale ? [sale, Math.round(sale * 1.04)] : [alone]);
+          const pic = tilePicture(rect, res.w, res.h, isSale);
+          const pictureBottom = pic.cy + pic.size * PICTURE_REACH.under;
+          for (const t of prices) {
+            expect(t.top, `${res.label} ${tile.id}: "${t.text}" under the picture`).toBeGreaterThan(pictureBottom);
+            expect(t.left, `${res.label} ${tile.id}: "${t.text}" inside the tile's left side`).toBeGreaterThanOrEqual(rect.x);
+            // the line the digits stand on: 0.25 of the type's size under the middle it is set by (the typewriter's face)
+            expect(t.y + t.fontPx * 0.25, `${res.label} ${tile.id}: the line "${t.text}" stands on, over the tile's lower edge`).toBeLessThan(rect.y + rect.h - res.w * 0.005);
+          }
+          expect(pic.size, `${res.label} ${tile.id}: the picture's size`).toBeGreaterThanOrEqual(Math.min(rect.w, rect.h) * 0.6);
+        }
+      }
+    }
+    expect(seen.length).toBe(2 * 18);
+    expect(seen.filter((x) => x.endsWith(" sale")).length).toBe(2 * 8);
   });
 
   it("no tile's picture or price lies under a finger of the hand that holds the card (B1260, 2): the seventh tile of the tab as it was seen first, then every tile of the three tabs under either hand, at both canvas sizes; the grid ends where the band free of tiles begins", () => {
