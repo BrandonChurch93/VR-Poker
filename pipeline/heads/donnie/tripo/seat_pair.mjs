@@ -85,7 +85,9 @@ await new Promise((r) => staticSrv.listen(STATIC, "127.0.0.1", r));
 const srv = spawn("npx", ["vite", "--port", String(VITE), "--strictPort", "--bypass-lock"], { cwd: root, stdio: "ignore", detached: true });
 const stop = () => { try { process.kill(-srv.pid); } catch { /* gone */ } staticSrv.close(); };
 for (let i = 0; i < 60; i++) { try { await fetch(`http://127.0.0.1:${VITE}/`); break; } catch { await new Promise((r) => setTimeout(r, 500)); } }
-const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
+// --drawer gl: a second drawer (run under xvfb-run -a): ANGLE on the machine's own GL (Mesa's llvmpipe here) instead of SwiftShader
+const DRAWER = flag("drawer", "swiftshader");
+const browser = await chromium.launch(DRAWER === "gl" ? { headless: false, args: ["--use-gl=angle", "--use-angle=gl", "--enable-webgl", "--ignore-gpu-blocklist", "--disable-gpu-sandbox", "--no-sandbox"] } : { args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
 const pngOf = (url) => Buffer.from(url.split(",")[1], "base64");
 
 const open = async (file) => {
@@ -121,7 +123,7 @@ const lightsOf = (page) => page.evaluate(() => {
   root.traverse((o) => { if (o.isLight) { const p = o.getWorldPosition(new T.Vector3()); rows.push({ kind: o.type, name: o.name, strength: +o.intensity.toFixed(4), colour: "#" + o.color.getHexString(), placeM: p.toArray().map((v) => +v.toFixed(3)), castsShadow: !!o.castShadow, seen: o.visible }); } });
   return rows;
 });
-const record = (file, extra) => fs.writeFileSync(file + ".record.json", JSON.stringify({ tool: "pipeline/heads/donnie/tripo/seat_pair.mjs", checkout: { commit, parents, filesThatDifferFromTheCommit: changes }, commitLabel: `${commit}${changes ? `+${changes}changes` : ""}`,
+const record = (file, extra) => fs.writeFileSync(file + ".record.json", JSON.stringify({ tool: "pipeline/heads/donnie/tripo/seat_pair.mjs", drawerAsked: DRAWER, checkout: { commit, parents, filesThatDifferFromTheCommit: changes }, commitLabel: `${commit}${changes ? `+${changes}changes` : ""}`,
   page: `?mode=capture&tier=${tier}&preset=hand.before-draw, take of seed ${seed}, frame 33, view eyes`, tier, px: format ?? "the page's own format", backsMarked: markBacks ? `NOT A PROOF: every fragment of the material ${markBacks} that the page draws from its back is drawn pure green, in this tool's copy of the page only, to count them` : undefined, eyePoint: noEyePoint ? "drawn with a strength of nothing in this tool's copy of the page (the pair's 'without')" : "as the page draws it", camera: { placeM: place, aimM: aim, fovDeg: fov }, lookJsonSha256: sha(path.join(root, "config/look.json")), ...extra }, null, 1) + "\n");
 
 try {
