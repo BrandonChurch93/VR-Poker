@@ -868,6 +868,23 @@ def main():
         newP[n_old:n_old + n_new] = Xn.astype(newP.dtype)
         X = newP[n_old:n_old + n_new].astype(float)
         report["wallsIn"] = said
+    # edgeBack (Dec 7, 2026, B2179 (2); off unless a fit names it, and a fit without it is left byte for byte as it was).
+    # The band from the lip's edge to the first ring begins on the piece's copies of the lip loop's points. Where the
+    # lip's skin lies folded over itself in a face, the lip's own edge stands in front of other skin and the band's
+    # first part is drawn before that skin (Sal's film, laughC3b, his right corner: the edge 0.68 and 1.16 mm before
+    # skin triangle 10888, 6 px). `edgeBack` [{turnFrom, turnTo, mm}] moves the piece's copies of the loop's points
+    # between the two turns `mm` straight back (the head's -z) at rest; their steps in every shape are kept, and the
+    # head's own points are not touched. The band then begins that far behind the lip's edge.
+    eb = fit.get("edgeBack")
+    eb = (eb.get(a.tier, []) if isinstance(eb, dict) else eb) if eb else None
+    if eb:
+        said = []
+        for w_ in eb:
+            sel = np.nonzero((np.asarray(turn) >= float(w_["turnFrom"]) - 1e-6) & (np.asarray(turn) <= float(w_["turnTo"]) + 1e-6))[0]
+            newP[n_old + n_new + sel, 2] -= float(w_["mm"]) * 0.001
+            Qc[sel, 2] -= float(w_["mm"]) * 0.001
+            said.append({"turnFrom": w_["turnFrom"], "turnTo": w_["turnTo"], "mm": w_["mm"], "points": [int(n_old + n_new + r) for r in sel]})
+        report["edgeBack"] = said
     # roofDown (B1960 (2); off unless a fit names it, and a fit without it is left byte for byte as it was). Where a
     # part of the hollow's roof lies behind a triangle of the head's own skin that stands on edge to the seat (Sal's
     # rough: skin row 1337 at his right nostril's wing, hollow rows 11605 and 11574 behind it), `roofDown`
