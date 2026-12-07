@@ -340,7 +340,22 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         }
         return face;
       };
+      // Through a sip the look is read on the pose of the sip's first step (the lead's B2010 (2), by agreement
+      // with the men's builder): the faces' reader holds a look past the seat's bound by where the mount stands
+      // (src/faces/live.ts, seatHeadYawBounds), and the sip's own steps turn the mount, so read on each step's
+      // pose the reader let the look's turn out and drew it back in while the taking-off (src/scenes/men/sip.ts)
+      // was not on. The turn the taking-off scales is the one the look has before the sip turns him, and the
+      // same turn is laid back on. The clip's step is written again before anything is applied.
+      const heldForSip = !o.face && sips.has(now.name) && now.step > 0;
+      if (heldForSip) {
+        pose(now.name, 0);
+        root.updateMatrixWorld(true);
+      }
       face = o.face ?? faceOf(tick, offs);
+      if (heldForSip) {
+        poseDrawn(drawn);
+        root.updateMatrixWorld(true);
+      }
       if (!o.face) {
         yawBefore = (d) => {
           root.updateMatrixWorld(true);
