@@ -24,10 +24,15 @@ const phases = config.game.phases;
 const SEEDS = [2, 3, 1987] as const;
 const LONG = 900_000;
 /** The nights as they stood before the street: the readings tests/talk.siren.test.ts holds (the first 16 of the chained sha256 of world.game and world.talk). */
+// WRITTEN ANEW when the street was laid on the scratch (6407ca1f), Dec 7, 2026, by the street's builder: this is the
+// street's own copy of the talk's standing readings, and it was four days behind them. Seed 3 was a62cb5907cf039ee at
+// 96,524 and is e29b0a4233f47c91 at 96,413; seed 1987 was ce02366e72ee7eff and is 17f7f3c7b2c59215, at 113,921 as
+// before; seed 2 is as it was. Each is the number tests/talk.siren.test.ts holds today (its STANDING), and each was
+// MEASURED here with no span for the siren's sound (Dec 7, 1:14 AM MT). The hands are as they were.
 const STANDING: Record<number, { chain: string; lastTick: number; hands: number }> = {
   2: { chain: "e2a102439332e890", lastTick: 67059, hands: 13 },
-  3: { chain: "a62cb5907cf039ee", lastTick: 96524, hands: 18 },
-  1987: { chain: "ce02366e72ee7eff", lastTick: 113921, hands: 23 },
+  3: { chain: "e29b0a4233f47c91", lastTick: 96413, hands: 18 },
+  1987: { chain: "17f7f3c7b2c59215", lastTick: 113921, hands: 23 },
 };
 const span = sirenSpanOfTheList();
 const sec = (ticks: number) => (ticks / hz).toFixed(1);
