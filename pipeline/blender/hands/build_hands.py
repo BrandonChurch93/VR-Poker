@@ -285,6 +285,49 @@ def tileable_noise_2d(res, cells, seed):
     return (c00 * (1.0 - su) + c10 * su) * (1.0 - sv) + (c01 * (1.0 - su) + c11 * su) * sv
 
 
+FLOATS_PER_RIB_STEP = 3   # floats along a rib in the length of one rib's spacing (a whole number times twill_v wraps)
+
+
+def _hash32(a, b, salt):
+    """One 32-bit hash of two whole-number fields (lowbias32): the same bits on any machine."""
+    h = (a.astype(np.uint32) * np.uint32(73856093)) ^ (b.astype(np.uint32) * np.uint32(19349663)) ^ np.uint32(salt)
+    h ^= h >> np.uint32(16)
+    h *= np.uint32(0x7FEB352D)
+    h ^= h >> np.uint32(15)
+    h *= np.uint32(0x846CA68B)
+    h ^= h >> np.uint32(16)
+    return h
+
+
+def float_paleness(uu, vv, twill_u, twill_v, spread):
+    """The paleness of each of the weft's floats, drawn from `spread` so that neighbours do not share it.
+
+    A noise field gave each stretch of a rib its paleness; neighbouring stretches agreed, and from the seat the
+    floats stood in dark and pale clumps 5 to 15 px across that read as stains or a print (ruling B2366, 3 and 4;
+    MEASURED on stills by parts, Dec 7, 2026: with the floats' paleness level the forearm's mottle fell from 0.094
+    and 0.081 to 0.052 and 0.050 and its dark spots from 5 and 6 to 2 and 1). Here a rib is cut into floats a third
+    of a rib's spacing long, and every three floats in a row along it take the lower, the middle and the upper third
+    of `spread` once each, in an order drawn by lot; the cuts of one rib do not meet its neighbour's. So no stretch
+    of three floats is paler or darker than another, and the values are the ones the noise had: the sheet's mean
+    and its broad light and dark stand where they stood.
+
+    A rib is a helix round the arm: the rib that leaves the sheet at u = 1 comes back at u = 0, `twill_u` ribs on
+    and `twill_v` spacings back along itself, and the floats are numbered so that they meet there.
+    """
+    rib = np.floor(uu * twill_u + vv * twill_v).astype(np.int64)
+    turn = np.floor_divide(rib, int(twill_u))
+    helix = rib - turn * int(twill_u)
+    start = (_hash32(helix, helix * 0, 0x51ED) % np.uint32(3000)).astype(np.float64) / 1000.0
+    along = (vv * twill_u - uu * twill_v) * FLOATS_PER_RIB_STEP + int(twill_v) * FLOATS_PER_RIB_STEP * turn + start
+    float_at = np.floor(along).astype(np.int64)
+    three = np.floor_divide(float_at, 3)
+    orders = np.array([[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]])
+    third = orders[(_hash32(helix, three, 0xA511) % np.uint32(6)).astype(np.int64), float_at - 3 * three]
+    within = (_hash32(helix, float_at, 0xF10A) >> np.uint32(8)).astype(np.float64) / float(1 << 24)
+    ranked = np.sort(spread.ravel())
+    return ranked[np.minimum(((third + within) / 3.0 * ranked.size).astype(np.int64), ranked.size - 1)]
+
+
 def tileable_noise_uv(res, cells_u, cells_v, seed):
     """tileable_noise_2d with its own count of cells each way: `cells_u` across the sheet, `cells_v` up it."""
     rng = np.random.default_rng(seed)
@@ -459,7 +502,8 @@ def generate_textures(level):
     # The weft shows in floats: each stretch of a rib has its own paleness, none of it quite dark (the floor of 0.20).
     # The colour's rib starts later in the phase than the height's (0.56 against 0.50): a narrower, paler thread.
     # The height, the normal and the roughness keep the rib they had.
-    fleck_n = tileable_noise_2d(res, 200, SEED + 105)
+    # Each float's paleness is its own (float_paleness, above); the noise only says how the values are spread.
+    fleck_n = float_paleness(uu, vv, twill_u, twill_v, tileable_noise_2d(res, 200, SEED + 105))
     # (three steps of paleness, not a ramp: the sheet's PNG is 1.10 MB with them and 1.29 MB without, and the left
     # film file must stay under 10 MB)
     # The sleeve's broad light and dark (ruling B2256, 5): on H3, H4 and H5 the sleeve's coarse part (weave_measure.py:
@@ -541,7 +585,14 @@ def generate_textures(level):
     paths["denim_rough"] = os.path.join(TEX_DIR, "denim_rough.png")
     save_png((denim_rough * 255.0).astype(np.uint8), paths["denim_rough"])
 
-    h_denim = np.clip(0.52 * weave_h + 0.14 * dn2 - 0.36 * groove_all + 0.38 * stitch_mask - 0.12 * stitch_trough, 0.0, 1.0)
+    # The fine ripple that stood here (0.14 * dn2, a noise of 28 cells) is out: from the seat it moved no pixel of the
+    # sleeves by more than 4 of 255 (MEASURED Dec 7, 2026, film, both sleeves; two blind readers took the two stills
+    # for one picture), and it broke the weave's repeat, which is what the PNG packs: denim_normal was 1,839,477
+    # bytes with it and is 1,004,581 without, 834,896 bytes of the left film file's 10,000,000.
+    # On the rough tier the stills with and without it differ by up to 11 of 255 from the eyes (224 px over 4), and two
+    # blind readers could not part them at 1x or at 2x (sheet k36, ruling B2417): rough_sheet_normal was 923,025 bytes
+    # with it and is 602,835 without. tests/hands.denim-weave.test.ts holds both pictures' bytes.
+    h_denim = np.clip(0.52 * weave_h - 0.36 * groove_all + 0.38 * stitch_mask - 0.12 * stitch_trough, 0.0, 1.0)
     paths["denim_normal"] = os.path.join(TEX_DIR, "denim_normal.png")
     height_to_normal_png(h_denim, strength=3.4, out_path=paths["denim_normal"])
 
@@ -1909,7 +1960,10 @@ def build_denim_cuff(side, level):
 
     # Antique Brass Tack Button seated on the raised outer-wrist cuff placket (H3 & H4)
     bm_btn = bmesh.new()
-    btn_r = 0.0060  # 12 mm denim jacket tack button
+    # 15 mm across. The approved pictures hold the button at 0.16 of the cuff's width (H4) and 0.215 and 0.225 of the
+    # wrist's (H4, H5): 14.2, 15.0 and 15.7 mm on this cuff (88.8 mm) and wrist (69.8 mm). It stood at 12 mm
+    # (tests/hands.cuff-button.test.ts, row 5).
+    btn_r = 0.0075
     btn_h = 0.0028
     btn_segs = 22 if level == "film" else 12
     # Main flanged disc

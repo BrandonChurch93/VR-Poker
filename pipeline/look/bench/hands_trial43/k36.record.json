@@ -1,0 +1,8 @@
+{
+ "what": "a sheet for readers: three rows, in each the same crop of two stills side by side, which still stands at A drawn by lot row by row; the key is not in the repo",
+ "agent": "hands_unit_twentyfive",
+ "trees": "the two stills are clean proofs, one drawn from 898fc6510aed356608ba963b22c12dc76aeeec71 and one from 78a2642e9bac238f15e04a8176803c09f0179ab1, each with 0 changes; both trees hold the heads' 596cc0eb and the join 81685149",
+ "still": "pipeline/look/bench/hands_tools/still_long.mjs --view eyes --tier rough --preset hand.before-draw --seed 1987 --frame 30, 2720x1530, read from the PNGs",
+ "crops": "row 1: 0.24-0.46 by 0.80-1.0 of the still; row 2: 0.54-0.76 by 0.80-1.0; row 3: 0.22-0.78 by 0.72-1.0; every crop at its own full size, JPEG q90 with no chroma thinning",
+ "sha256": "d9cc65c1918de698c68146c099e4c7fa602e7de480913ec1e373d52c11ba6213"
+}
