@@ -1,0 +1,571 @@
+{
+ "boundsAsShares": {
+  "tool": "pipeline/look/bench/donnie_hair/tools/lum_bounds_share.py",
+  "ref": "/tmp/vh/t64/his.rough.x3.rest.rest.png",
+  "refSha256": "b21eed40c7d11efa00ae879888e173057e12447ee6beb5e9b2713bc91bf58c4a",
+  "refRead": {
+   "box": [
+    949,
+    520,
+    1067,
+    585
+   ],
+   "split": 100,
+   "hairPx": 4188,
+   "skinPx": 3482,
+   "H": 3.08,
+   "S": 196.55,
+   "hair_10th_90th": [
+    1.9,
+    4.7
+   ],
+   "skin_10th_90th": [
+    178.2,
+    209.7
+   ]
+  },
+  "sharesOfTheConstants": {
+   "40": 0.1908,
+   "105": 0.5268
+  },
+  "hairSkinBoxOnEachStill": [
+   850,
+   300,
+   1100,
+   380
+  ]
+ },
+ "tool": "pipeline/look/bench/donnie_hair/tools/dent_glint_row.py",
+ "box": [
+  960,
+  325,
+  1060,
+  375
+ ],
+ "darkLumUnder": 40,
+ "skinLumOver": 105,
+ "skinRedOver": 150,
+ "his": {
+  "lumBounds": {
+   "read": {
+    "box": [
+     850,
+     300,
+     1100,
+     380
+    ],
+    "split": 89,
+    "hairPx": 10373,
+    "skinPx": 9627,
+    "H": 3.79,
+    "S": 171.91,
+    "hair_10th_90th": [
+     0.9,
+     10.3
+    ],
+    "skin_10th_90th": [
+     154.6,
+     188.5
+    ]
+   },
+   "bounds": {
+    "40": 35.87,
+    "105": 92.36
+   }
+  },
+  "skinByLumAloneNotByRedPx": 2,
+  "still": "his.rough.x3.rest.boneTurn.png",
+  "stillSha256": "1372abb17158180223083d2213e7b60f766f8f89b3bd425778df10c638444f78",
+  "head": {
+   "file": "/tmp/vh/his.inframe.glb",
+   "sha256": "265cdf4902e60c48c7f23f724600c6b30797a43c7b62b051ea51ad6e9b94a54e",
+   "bytes": 105838012
+  },
+  "camera": {
+   "name": "x3",
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    -0.846,
+    1.36,
+    0.012
+   ],
+   "fovDeg": 26.3
+  },
+  "view": {
+   "name": "boneTurn",
+   "yaw": 0,
+   "pitch": 0
+  },
+  "forward": [
+   0.8559,
+   0.0215,
+   0.5167
+  ],
+  "checkout": {
+   "commit": "fa74ecc1cafe3b05ab1353002bbb1397449b92dd",
+   "filesThatDifferFromTheCommit": 0
+  },
+  "betweenPx": 74,
+  "bodies": 15,
+  "largestBodyPx": 29,
+  "skinPxClosedInByTheLargestBody": 0,
+  "bodiesOf4PxOrMore": [
+   {
+    "px": 29,
+    "box": [
+     1038,
+     347,
+     1060,
+     353
+    ],
+    "meanColour": [
+     92.6,
+     36.0,
+     25.2
+    ]
+   },
+   {
+    "px": 12,
+    "box": [
+     971,
+     343,
+     983,
+     346
+    ],
+    "meanColour": [
+     112.5,
+     56.7,
+     46.2
+    ]
+   },
+   {
+    "px": 9,
+    "box": [
+     1016,
+     352,
+     1025,
+     354
+    ],
+    "meanColour": [
+     104.4,
+     46.0,
+     32.6
+    ]
+   },
+   {
+    "px": 5,
+    "box": [
+     1005,
+     349,
+     1009,
+     351
+    ],
+    "meanColour": [
+     97.6,
+     44.2,
+     34.6
+    ]
+   },
+   {
+    "px": 4,
+    "box": [
+     998,
+     348,
+     1002,
+     349
+    ],
+    "meanColour": [
+     102.0,
+     41.8,
+     31.8
+    ]
+   }
+  ],
+  "everyBody_px_x0_y0_x1_y1": [
+   [
+    2,
+    960,
+    338,
+    962,
+    340
+   ],
+   [
+    2,
+    965,
+    340,
+    967,
+    342
+   ],
+   [
+    1,
+    968,
+    342,
+    969,
+    343
+   ],
+   [
+    12,
+    971,
+    343,
+    983,
+    346
+   ],
+   [
+    1,
+    985,
+    346,
+    986,
+    347
+   ],
+   [
+    2,
+    994,
+    348,
+    996,
+    349
+   ],
+   [
+    4,
+    998,
+    348,
+    1002,
+    349
+   ],
+   [
+    5,
+    1005,
+    349,
+    1009,
+    351
+   ],
+   [
+    1,
+    1010,
+    351,
+    1011,
+    352
+   ],
+   [
+    2,
+    1013,
+    352,
+    1015,
+    353
+   ],
+   [
+    9,
+    1016,
+    352,
+    1025,
+    354
+   ],
+   [
+    1,
+    1026,
+    352,
+    1027,
+    353
+   ],
+   [
+    2,
+    1028,
+    352,
+    1030,
+    353
+   ],
+   [
+    29,
+    1038,
+    347,
+    1060,
+    353
+   ],
+   [
+    1,
+    1055,
+    336,
+    1056,
+    337
+   ]
+  ],
+  "betweenPxSpan_x": [
+   960,
+   1060
+  ],
+  "darkPx": 2335,
+  "skinPx": 2591
+ },
+ "stills": {
+  "pair": {
+   "lumBounds": {
+    "read": {
+     "box": [
+      850,
+      300,
+      1100,
+      380
+     ],
+     "split": 89,
+     "hairPx": 10068,
+     "skinPx": 9932,
+     "H": 4.08,
+     "S": 171.44,
+     "hair_10th_90th": [
+      0.9,
+      16.2
+     ],
+     "skin_10th_90th": [
+      151.2,
+      188.0
+     ]
+    },
+    "bounds": {
+     "40": 36.02,
+     "105": 92.25
+    }
+   },
+   "skinByLumAloneNotByRedPx": 12,
+   "still": "pair85.rough.x3.rest.boneTurn.png",
+   "stillSha256": "0d701c82132064e09fe06d81115af9e6d2c437bcc805792345f0dc3fba5d1d3d",
+   "head": {
+    "file": "/tmp/vh/c/pair85.glb",
+    "sha256": "b4e389f56a133da746b2e695fea84afd92276fbe51cccfb99c22376252a2c1d2",
+    "bytes": 3534928
+   },
+   "camera": {
+    "name": "x3",
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     -0.846,
+     1.36,
+     0.012
+    ],
+    "fovDeg": 26.3
+   },
+   "view": {
+    "name": "boneTurn",
+    "yaw": 0,
+    "pitch": 0
+   },
+   "forward": [
+    0.8559,
+    0.0215,
+    0.5167
+   ],
+   "checkout": {
+    "commit": "fa74ecc1cafe3b05ab1353002bbb1397449b92dd",
+    "filesThatDifferFromTheCommit": 0
+   },
+   "betweenPx": 49,
+   "bodies": 17,
+   "largestBodyPx": 10,
+   "skinPxClosedInByTheLargestBody": 0,
+   "bodiesOf4PxOrMore": [
+    {
+     "px": 10,
+     "box": [
+      963,
+      342,
+      971,
+      344
+     ],
+     "meanColour": [
+      82.4,
+      37.2,
+      30.3
+     ]
+    },
+    {
+     "px": 9,
+     "box": [
+      1024,
+      351,
+      1028,
+      355
+     ],
+     "meanColour": [
+      127.2,
+      73.4,
+      58.2
+     ]
+    },
+    {
+     "px": 4,
+     "box": [
+      972,
+      344,
+      975,
+      346
+     ],
+     "meanColour": [
+      101.5,
+      57.0,
+      45.5
+     ]
+    },
+    {
+     "px": 4,
+     "box": [
+      1018,
+      352,
+      1022,
+      353
+     ],
+     "meanColour": [
+      111.0,
+      58.5,
+      47.0
+     ]
+    }
+   ],
+   "everyBody_px_x0_y0_x1_y1": [
+    [
+     1,
+     961,
+     342,
+     962,
+     343
+    ],
+    [
+     10,
+     963,
+     342,
+     971,
+     344
+    ],
+    [
+     4,
+     972,
+     344,
+     975,
+     346
+    ],
+    [
+     2,
+     978,
+     346,
+     980,
+     347
+    ],
+    [
+     3,
+     985,
+     347,
+     988,
+     348
+    ],
+    [
+     3,
+     993,
+     348,
+     996,
+     349
+    ],
+    [
+     1,
+     1000,
+     349,
+     1001,
+     350
+    ],
+    [
+     2,
+     1002,
+     349,
+     1004,
+     350
+    ],
+    [
+     2,
+     1005,
+     350,
+     1007,
+     351
+    ],
+    [
+     1,
+     1010,
+     351,
+     1011,
+     352
+    ],
+    [
+     2,
+     1014,
+     352,
+     1016,
+     353
+    ],
+    [
+     4,
+     1018,
+     352,
+     1022,
+     353
+    ],
+    [
+     9,
+     1024,
+     351,
+     1028,
+     355
+    ],
+    [
+     1,
+     1034,
+     352,
+     1035,
+     353
+    ],
+    [
+     1,
+     1048,
+     354,
+     1049,
+     355
+    ],
+    [
+     2,
+     1053,
+     355,
+     1055,
+     356
+    ],
+    [
+     1,
+     1057,
+     354,
+     1058,
+     355
+    ]
+   ],
+   "betweenPxSpan_x": [
+    961,
+    1058
+   ],
+   "darkPx": 2471,
+   "skinPx": 2480,
+   "GD1": {
+    "asks": "the largest body of between px: no more than his file's",
+    "this": 10,
+    "his": 29,
+    "met": true
+   },
+   "GD2": {
+    "asks": "the between px of the box: no more than his file's",
+    "this": 49,
+    "his": 74,
+    "met": true
+   },
+   "met": true
+  }
+ }
+}

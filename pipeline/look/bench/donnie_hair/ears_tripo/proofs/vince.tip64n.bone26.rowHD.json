@@ -1,0 +1,149 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/edge_half_dark_mo2.py",
+ "rule": "reader mo2's, tools/readers_rules/x5_rule.mo2.py, on the stills",
+ "boundsAsShares": {
+  "tool": "pipeline/look/bench/donnie_hair/tools/lum_bounds_share.py",
+  "ref": "/tmp/vh/t64/his.rough.x3.rest.rest.png",
+  "refSha256": "b21eed40c7d11efa00ae879888e173057e12447ee6beb5e9b2713bc91bf58c4a",
+  "refRead": {
+   "box": [
+    949,
+    520,
+    1067,
+    585
+   ],
+   "split": 100,
+   "hairPx": 4188,
+   "skinPx": 3482,
+   "H": 3.08,
+   "S": 196.55,
+   "hair_10th_90th": [
+    1.9,
+    4.7
+   ],
+   "skin_10th_90th": [
+    178.2,
+    209.7
+   ]
+  },
+  "sharesOfTheConstants": {
+   "60": 0.2942,
+   "140": 0.7077
+  },
+  "hairSkinBoxOnEachStill": [
+   850,
+   300,
+   1100,
+   380
+  ]
+ },
+ "view": "box",
+ "his": {
+  "lumBounds": {
+   "read": {
+    "box": [
+     850,
+     300,
+     1100,
+     380
+    ],
+    "split": 89,
+    "hairPx": 10373,
+    "skinPx": 9627,
+    "H": 3.79,
+    "S": 171.91,
+    "hair_10th_90th": [
+     0.9,
+     10.3
+    ],
+    "skin_10th_90th": [
+     154.6,
+     188.5
+    ]
+   },
+   "bounds": {
+    "60": 53.25,
+    "140": 122.77
+   }
+  },
+  "still": "/tmp/vh/t64c/his.rough.x3.rest.boneTurn.png",
+  "stillSha256": "1372abb17158180223083d2213e7b60f766f8f89b3bd425778df10c638444f78",
+  "boxInTheStill": [
+   850,
+   300,
+   1099,
+   379
+  ],
+  "hairPx": 10287,
+  "halfDarkPx": 151,
+  "columnsWithHalfDark": 140,
+  "columns": 250,
+  "greyCrumbPx": 0,
+  "steps2": 1,
+  "steps3": 0,
+  "largestStep": 2,
+  "columnsWithoutHair": 0
+ },
+ "kinds": {
+  "pair": {
+   "lumBounds": {
+    "read": {
+     "box": [
+      850,
+      300,
+      1100,
+      380
+     ],
+     "split": 89,
+     "hairPx": 10068,
+     "skinPx": 9932,
+     "H": 4.08,
+     "S": 171.44,
+     "hair_10th_90th": [
+      0.9,
+      16.2
+     ],
+     "skin_10th_90th": [
+      151.2,
+      188.0
+     ]
+    },
+    "bounds": {
+     "60": 53.32,
+     "140": 122.52
+    }
+   },
+   "still": "/tmp/vh/t64c/pair85.rough.x3.rest.boneTurn.png",
+   "stillSha256": "0d701c82132064e09fe06d81115af9e6d2c437bcc805792345f0dc3fba5d1d3d",
+   "boxInTheStill": [
+    850,
+    300,
+    1099,
+    379
+   ],
+   "hairPx": 9796,
+   "halfDarkPx": 214,
+   "columnsWithHalfDark": 106,
+   "columns": 250,
+   "greyCrumbPx": 0,
+   "steps2": 14,
+   "steps3": 9,
+   "largestStep": 29,
+   "columnsWithoutHair": 5,
+   "ofHis": 1.417,
+   "edgeMeanDistanceFromHisPx": 4.03,
+   "met": false
+  }
+ },
+ "bar": {
+  "hisHalfDarkPx": 151,
+  "give": [
+   0.85,
+   1.25
+  ],
+  "px": [
+   128.35,
+   188.75
+  ]
+ }
+}

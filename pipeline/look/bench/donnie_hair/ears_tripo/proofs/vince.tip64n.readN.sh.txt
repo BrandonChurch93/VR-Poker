@@ -1,0 +1,23 @@
+cd /home/user/workspace/VR-Poker; T=pipeline/look/bench/donnie_hair/ears_tripo; P=$T/proofs; TL=pipeline/look/bench/donnie_hair/tools
+REF=/tmp/vh/t64/his.rough.x3.rest.rest.png; RB=949,520,1067,585; R=/tmp/vh/t64; RS=/tmp/vh/t64s; C=/tmp/vh/t64c
+H3=$RS/his.rough.x3.rest.rest.png; H1=$RS/his.rough.x1.rest.rest.png; K3=$R/pair85.rough.x3.rest.rest.png; K1=$R/pair85.rough.x1.rest.rest.png
+B3=$C/his.rough.x3.rest.boneTurn.png; B1=$C/his.rough.x1.rest.boneTurn.png; Q3=$C/pair85.rough.x3.rest.boneTurn.png; Q1=$C/pair85.rough.x1.rest.boneTurn.png; QP=$C/pair85paint.rough.x3.rest.boneTurn.png
+echo "== where hair and skin lie"
+for v in rest26:$H3:$K3:949,520,1067,585 restSeat:$H1:$K1:276,342,342,385 bone26:$B3:$Q3:850,300,1100,380 boneSeat:$B1:$Q1:160,330,320,380; do n=${v%%:*}; r=${v#*:}; h=${r%%:*}; r=${r#*:}; k=${r%%:*}; b=${r#*:}
+echo "-- $n $b"; python3 -B $TL/lum_bounds_share.py --ref $REF --refBox $RB --stills hisPatched=$h,pair=$k --box $b --json $P/vince.tip64n.bounds.$n.json; done
+for m in o n; do if [ $m = n ]; then SH="--shares $REF:$RB"; else SH=""; fi
+hs() { if [ $m = n ]; then echo "--hairSkinBox $1"; fi; }
+echo "===== $m ($([ $m = n ] && echo shares || echo constants))"
+echo "HD bone26"; python3 -B $TL/edge_half_dark_mo2.py --view box --box 850,300,1100,380 --rowHD --his $B3 --stills pair=$Q3 $SH --json $P/vince.tip64$m.bone26.rowHD.json | cut -c1-170
+echo "HO bone26"; python3 -B $TL/edge_half_dark_columns.py --view box --box 850,300,1100,380 --his $B3 --plain $Q3 --painted $QP --stills pair=$Q3 $SH --json $P/vince.tip64$m.bone26.rowHO.json | tail -2 | cut -c1-330
+echo "halfdark boneSeat"; python3 -B $TL/edge_half_dark_mo2.py --view box --box 160,330,320,380 --his $B1 --stills pair=$Q1 $SH --json $P/vince.tip64$m.boneSeat.halfdark.json | cut -c1-150
+echo "halfdark rest26"; python3 -B $TL/edge_half_dark_mo2.py --view rest26 --his $H3 --stills pair=$K3 $SH --json $P/vince.tip64$m.rest26.halfdark.json | cut -c1-150
+echo "halfdark restSeat"; python3 -B $TL/edge_half_dark_mo2.py --view restSeat --his $H1 --stills pair=$K1 $SH --json $P/vince.tip64$m.restSeat.halfdark.json | cut -c1-150
+echo "GD bone26"; python3 -B $TL/dent_glint_row.py --his $B3 --stills pair=$Q3 --box 960,325,1060,375 $SH $(hs 850,300,1100,380) --json $P/vince.tip64$m.bone26.rowGD.json 2>&1 | grep "^[hp]" | cut -c1-110
+echo "GD boneSeat"; python3 -B $TL/dent_glint_row.py --his $B1 --stills pair=$Q1 --box 250,345,300,372 $SH $(hs 160,330,320,380) --json $P/vince.tip64$m.boneSeat.rowGD.json 2>&1 | grep "^[hp]" | cut -c1-110
+echo "GD rest26"; python3 -B $TL/dent_glint_row.py --his $H3 --stills pair=$K3 --box 1010,540,1070,585 $SH $(hs 949,520,1067,585) --json $P/vince.tip64$m.rest26.rowGD.json 2>&1 | grep "^[hp]" | cut -c1-110
+echo "GD restSeat"; python3 -B $TL/dent_glint_row.py --his $H1 --stills pair=$K1 --box 309,359,343,384 $SH $(hs 276,342,342,385) --json $P/vince.tip64$m.restSeat.rowGD.json 2>&1 | grep "^[hp]" | cut -c1-110
+echo "RS rest26"; python3 -B $TL/skin_streak_row.py --his $H3 --stills pair=$K3 --box 960,535,1075,600 $SH $(hs 949,520,1067,585) --json $P/vince.tip64$m.rest26.rowRS.json 2>&1 | tail -2 | sed "s/'lumBounds': {[^}]*}[^}]*}, //; s/'lumBounds': None, //; s/.headSha256.: .[0-9a-f]*., //" | cut -c1-170
+echo "RS restSeat"; python3 -B $TL/skin_streak_row.py --his $H1 --stills pair=$K1 --box 295,355,350,385 $SH $(hs 276,342,342,385) --json $P/vince.tip64$m.restSeat.rowRS.json 2>&1 | tail -2 | sed "s/'lumBounds': {[^}]*}[^}]*}, //; s/'lumBounds': None, //; s/.headSha256.: .[0-9a-f]*., //" | cut -c1-170
+done
+rm -rf $TL/__pycache__ $T/__pycache__; TZ=America/Boise date '+%-I:%M:%S %p'

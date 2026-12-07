@@ -1,0 +1,98 @@
+{
+ "boundsAsShares": null,
+ "lumBoundsOnEachStill": null,
+ "tool": "pipeline/look/bench/donnie_hair/tools/edge_half_dark_columns.py",
+ "view": "box",
+ "boxColumns": 250,
+ "plain": "/tmp/vh/t64c/pair85.rough.x3.rest.boneTurn.png",
+ "plainSha256": "0d701c82132064e09fe06d81115af9e6d2c437bcc805792345f0dc3fba5d1d3d",
+ "painted": "/tmp/vh/t64c/pair85paint.rough.x3.rest.boneTurn.png",
+ "paintedSha256": "380d150a17119aaccf6f0fbc3d60f53f256e53d430b5d9dd8248198a7583566e",
+ "upPx": 2,
+ "columns": {
+  "named": 192,
+  "listed": 16,
+  "other": 38,
+  "noHair": 4
+ },
+ "paintedPxInTheBox_green_magenta": [
+  9064,
+  2563
+ ],
+ "the8PxUnderTheEdge": {
+  "green": 23,
+  "magenta": 1418,
+  "unpainted": 527
+ },
+ "his": {
+  "still": "/tmp/vh/t64c/his.rough.x3.rest.boneTurn.png",
+  "stillSha256": "1372abb17158180223083d2213e7b60f766f8f89b3bd425778df10c638444f78",
+  "halfDarkPx": {
+   "all": 148,
+   "named": 86,
+   "listed": 22,
+   "other": 35,
+   "noHair": 5,
+   "columnsWithHalfDark_named_listed_other": [
+    81,
+    15,
+    33
+   ]
+  },
+  "whose": {
+   "onListedPx": 65,
+   "onNamedPx": 57,
+   "onUnpaintedPx": 26
+  }
+ },
+ "rowHOReworded": {
+  "what": "half-dark px on the px the listed rows draw in the counting copy",
+  "hisPx": 65,
+  "give": [
+   0.85,
+   1.25
+  ],
+  "barPx": [
+   55.25,
+   81.25
+  ]
+ },
+ "rowHO": {
+  "what": "half-dark px in the columns that are not named",
+  "hisPx": 62,
+  "give": [
+   0.85,
+   1.25
+  ],
+  "barPx": [
+   52.699999999999996,
+   77.5
+  ]
+ },
+ "kinds": {
+  "pair": {
+   "still": "/tmp/vh/t64c/pair85.rough.x3.rest.boneTurn.png",
+   "stillSha256": "0d701c82132064e09fe06d81115af9e6d2c437bcc805792345f0dc3fba5d1d3d",
+   "halfDarkPx": {
+    "all": 284,
+    "named": 167,
+    "listed": 94,
+    "other": 22,
+    "noHair": 1,
+    "columnsWithHalfDark_named_listed_other": [
+     101,
+     13,
+     15
+    ]
+   },
+   "firstWordingPx": 117,
+   "whose": {
+    "onListedPx": 192,
+    "onNamedPx": 23,
+    "onUnpaintedPx": 69
+   },
+   "rowHOPx": 192,
+   "met": false
+  }
+ }
+}

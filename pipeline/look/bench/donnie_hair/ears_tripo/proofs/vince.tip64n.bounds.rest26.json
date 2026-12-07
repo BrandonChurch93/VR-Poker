@@ -1,0 +1,100 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/lum_bounds_share.py",
+ "ref": "/tmp/vh/t64/his.rough.x3.rest.rest.png",
+ "refSha256": "b21eed40c7d11efa00ae879888e173057e12447ee6beb5e9b2713bc91bf58c4a",
+ "refRead": {
+  "box": [
+   949,
+   520,
+   1067,
+   585
+  ],
+  "split": 100,
+  "hairPx": 4188,
+  "skinPx": 3482,
+  "H": 3.08,
+  "S": 196.55,
+  "hair_10th_90th": [
+   1.9,
+   4.7
+  ],
+  "skin_10th_90th": [
+   178.2,
+   209.7
+  ]
+ },
+ "sharesOfTheConstants": {
+  "40.0": 0.1908,
+  "60.0": 0.2942,
+  "105.0": 0.5268,
+  "140.0": 0.7077
+ },
+ "hairSkinBoxOnEachStill": [
+  949,
+  520,
+  1067,
+  585
+ ],
+ "stills": {
+  "hisPatched": {
+   "read": {
+    "box": [
+     949,
+     520,
+     1067,
+     585
+    ],
+    "split": 92,
+    "hairPx": 4196,
+    "skinPx": 3474,
+    "H": 6.69,
+    "S": 175.03,
+    "hair_10th_90th": [
+     4.4,
+     9.2
+    ],
+    "skin_10th_90th": [
+     165.2,
+     189.5
+    ]
+   },
+   "bounds": {
+    "40.0": 38.81,
+    "60.0": 56.22,
+    "105.0": 95.37,
+    "140.0": 125.83
+   },
+   "stillSha256": "d9c71e789f39d2d0297e850fbcb89bbb720c165867cc8502172979bd4e4b402a"
+  },
+  "pair": {
+   "read": {
+    "box": [
+     949,
+     520,
+     1067,
+     585
+    ],
+    "split": 92,
+    "hairPx": 3994,
+    "skinPx": 3676,
+    "H": 7.28,
+    "S": 176.84,
+    "hair_10th_90th": [
+     5.4,
+     9.3
+    ],
+    "skin_10th_90th": [
+     164.3,
+     189.1
+    ]
+   },
+   "bounds": {
+    "40.0": 39.64,
+    "60.0": 57.17,
+    "105.0": 96.6,
+    "140.0": 127.28
+   },
+   "stillSha256": "89b44f945e3fce9ff8bd6fbe7df226a0ffad0366f82abd3cdd02b1876bc5e8f3"
+  }
+ }
+}

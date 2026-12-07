@@ -1,0 +1,283 @@
+{
+ "boundsAsShares": {
+  "tool": "pipeline/look/bench/donnie_hair/tools/lum_bounds_share.py",
+  "ref": "/tmp/vh/t64/his.rough.x3.rest.rest.png",
+  "refSha256": "b21eed40c7d11efa00ae879888e173057e12447ee6beb5e9b2713bc91bf58c4a",
+  "refRead": {
+   "box": [
+    949,
+    520,
+    1067,
+    585
+   ],
+   "split": 100,
+   "hairPx": 4188,
+   "skinPx": 3482,
+   "H": 3.08,
+   "S": 196.55,
+   "hair_10th_90th": [
+    1.9,
+    4.7
+   ],
+   "skin_10th_90th": [
+    178.2,
+    209.7
+   ]
+  },
+  "sharesOfTheConstants": {
+   "105": 0.5268
+  },
+  "hairSkinBoxOnEachStill": [
+   276,
+   342,
+   342,
+   385
+  ]
+ },
+ "tool": "pipeline/look/bench/donnie_hair/tools/skin_streak_row.py",
+ "box_x0_y0_x1_y1": [
+  295,
+  355,
+  350,
+  385
+ ],
+ "rule": {
+  "skin": "lum over 105 and red over 150",
+  "streakPx": "skin px with lum lower by 10 or more than the middle lum of the skin px in a square of 13 px",
+  "hangs": "a body with a px within 3 px of a px that is not skin"
+ },
+ "his": {
+  "lumBounds": {
+   "read": {
+    "box": [
+     276,
+     342,
+     342,
+     385
+    ],
+    "split": 86,
+    "hairPx": 1564,
+    "skinPx": 1274,
+    "H": 6.69,
+    "S": 168.04,
+    "hair_10th_90th": [
+     4.8,
+     10.5
+    ],
+    "skin_10th_90th": [
+     157.9,
+     187.9
+    ]
+   },
+   "bounds": {
+    "105": 91.69
+   }
+  },
+  "still": "his.rough.x1.rest.rest.png",
+  "stillSha256": "e7eee32af735c184bed8b1958d50adcc7e018bbcd13f280272e384c4fe14c7d5",
+  "head": "/tmp/vh/his.inframe.glb",
+  "headSha256": "265cdf4902e60c48c7f23f724600c6b30797a43c7b62b051ea51ad6e9b94a54e",
+  "skinPx": 838,
+  "streakPx": 39,
+  "RS1_streakPxHangingFromTheLine": 39,
+  "RS2_longestHangingBodyPx": 12,
+  "hangingBodiesOf4PxOrMore": [
+   {
+    "px": 15,
+    "box": [
+     338,
+     373,
+     350,
+     376
+    ],
+    "longerSidePx": 12,
+    "meanRgb": [
+     204.6,
+     128.7,
+     102.1
+    ],
+    "skinAroundMeanRgb": [
+     234.5,
+     166.6,
+     139.5
+    ],
+    "redderThanTheSkinAround_rMinusG": 8.1,
+    "darkerThanTheSkinAround_lum": 35.5
+   },
+   {
+    "px": 7,
+    "box": [
+     295,
+     360,
+     302,
+     364
+    ],
+    "longerSidePx": 7,
+    "meanRgb": [
+     188.3,
+     109.9,
+     88.3
+    ],
+    "skinAroundMeanRgb": [
+     237.5,
+     168.6,
+     141.5
+    ],
+    "redderThanTheSkinAround_rMinusG": 9.5,
+    "darkerThanTheSkinAround_lum": 55.2
+   },
+   {
+    "px": 5,
+    "box": [
+     305,
+     365,
+     310,
+     367
+    ],
+    "longerSidePx": 5,
+    "meanRgb": [
+     208.0,
+     123.0,
+     97.6
+    ],
+    "skinAroundMeanRgb": [
+     239.7,
+     171.9,
+     145.0
+    ],
+    "redderThanTheSkinAround_rMinusG": 17.2,
+    "darkerThanTheSkinAround_lum": 43.6
+   }
+  ]
+ },
+ "kinds": {
+  "pair": {
+   "lumBounds": {
+    "read": {
+     "box": [
+      276,
+      342,
+      342,
+      385
+     ],
+     "split": 89,
+     "hairPx": 1529,
+     "skinPx": 1309,
+     "H": 7.17,
+     "S": 168.32,
+     "hair_10th_90th": [
+      5.4,
+      14.1
+     ],
+     "skin_10th_90th": [
+      157.0,
+      186.7
+     ]
+    },
+    "bounds": {
+     "105": 92.06
+    }
+   },
+   "still": "pair85.rough.x1.rest.rest.png",
+   "stillSha256": "2ca50333df9c155c0e7e29f71290c0a42d6cc0bb67b33cf1a39b118f215be108",
+   "head": "/tmp/vh/c/pair85.glb",
+   "headSha256": "b4e389f56a133da746b2e695fea84afd92276fbe51cccfb99c22376252a2c1d2",
+   "skinPx": 809,
+   "streakPx": 72,
+   "RS1_streakPxHangingFromTheLine": 68,
+   "RS2_longestHangingBodyPx": 12,
+   "hangingBodiesOf4PxOrMore": [
+    {
+     "px": 24,
+     "box": [
+      307,
+      366,
+      319,
+      372
+     ],
+     "longerSidePx": 12,
+     "meanRgb": [
+      195.9,
+      127.3,
+      102.2
+     ],
+     "skinAroundMeanRgb": [
+      230.2,
+      166.4,
+      140.0
+     ],
+     "redderThanTheSkinAround_rMinusG": 4.7,
+     "darkerThanTheSkinAround_lum": 37.5
+    },
+    {
+     "px": 13,
+     "box": [
+      346,
+      377,
+      350,
+      382
+     ],
+     "longerSidePx": 5,
+     "meanRgb": [
+      183.2,
+      117.2,
+      91.8
+     ],
+     "skinAroundMeanRgb": [
+      209.1,
+      143.7,
+      116.9
+     ],
+     "redderThanTheSkinAround_rMinusG": 0.5,
+     "darkerThanTheSkinAround_lum": 26.1
+    },
+    {
+     "px": 10,
+     "box": [
+      331,
+      374,
+      337,
+      377
+     ],
+     "longerSidePx": 6,
+     "meanRgb": [
+      191.0,
+      124.1,
+      103.7
+     ],
+     "skinAroundMeanRgb": [
+      233.0,
+      168.9,
+      145.6
+     ],
+     "redderThanTheSkinAround_rMinusG": 2.8,
+     "darkerThanTheSkinAround_lum": 43.7
+    },
+    {
+     "px": 6,
+     "box": [
+      303,
+      364,
+      308,
+      366
+     ],
+     "longerSidePx": 5,
+     "meanRgb": [
+      201.8,
+      141.7,
+      119.2
+     ],
+     "skinAroundMeanRgb": [
+      229.2,
+      170.8,
+      148.3
+     ],
+     "redderThanTheSkinAround_rMinusG": 1.8,
+     "darkerThanTheSkinAround_lum": 28.6
+    }
+   ],
+   "RS1_met": false,
+   "RS2_met": true
+  }
+ }
+}
