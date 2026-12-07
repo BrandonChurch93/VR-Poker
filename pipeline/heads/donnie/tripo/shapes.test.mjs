@@ -587,6 +587,49 @@ describe("Donnie's lids' edge across the ball at the look held on the player fro
 });
 
 /**
+ * B2892 (2), B2902 (1), row first: rough's discs at his laugh's peak. Two readers tell rough from film by the eyes ("broken into blocks",
+ * "ragged dark blobs"); the lead's row: on rough the lower lid covers the ball as on film at the laugh. lid_edge.py --step 1.3 reads the
+ * stills of ring_still.mjs (the head file, and pupil_mark.py --whole-ball's counting copy) at the laugh's mix from the seat, the look held
+ * on the player, at 26.3 and at 13.3 degrees upright, drawer gl, into lid_edge_at_the_laugh_on_the_page.json. The bars: the lower lid's
+ * edge steps under 1.3 px in every column and 0 px cross the ball (as the rows at rest above), and each of rough's eyes shows a count of
+ * ball px within 10 in 100 of film's at the same angle (the head's builder's own bar until the lead rules another). The upper edge is
+ * printed and held to no bar here. Drawer ss is not read. The rows do not say how the eye looks.
+ */
+describe("Donnie's lids at his laugh's peak from the seat: the lower lid's edge and how much of the ball shows (B2892 (2), B2902 (1))", () => {
+  const page = JSON.parse(readFileSync(`${DIR}/lid_edge_at_the_laugh_on_the_page.json`, "utf8"));
+  const own = (tier) => createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+  for (const tier of ["film", "rough"]) for (const fov of ["26.3", "13.3"]) {
+    it(`${tier}, ${fov} degrees upright, drawer gl: the lower lid's edge steps under 1.3 px in every column and nothing crosses the ball, read on this head file`, () => {
+      const r = page.tiers[tier]?.[fov];
+      expect(r, `no reading of the ${tier} head at the laugh at ${fov} in lid_edge_at_the_laugh_on_the_page.json`).toBeTruthy();
+      const eyes = r.eyesFromThePicturesLeft;
+      console.log(`donnie tripo head, ${tier}, the lids' edge at his laugh's peak from the seat at ${fov} degrees upright, drawer gl, read in ${r.checkout.slice(0, 8)}: ${eyes.map((e) => `ball ${e.ballPx} px, lower edge's greatest step ${e.lowerEdge.greatestStepPx} px at column ${e.lowerEdge.atColumn} (${e.lowerEdge.steps} steps), upper ${e.upperEdge.greatestStepPx} px at column ${e.upperEdge.atColumn} (${e.upperEdge.steps} steps), crossed ${e.crossed.px} px, black beside the opening ${e.darkBeside.px} px`).join("; ")}; read on ${r.headSha256.slice(0, 8)}, the file is ${own(tier).slice(0, 8)}`);
+      expect(r.headSha256).toBe(own(tier));
+      expect(r.camera.fovDeg).toBe(Number(fov));
+      expect(eyes.length).toBe(2);
+      for (const e of eyes) {
+        expect(e.lowerEdge.greatestStepPx).toBeLessThan(1.3);
+        expect(e.crossed.px).toBe(0);
+      }
+    });
+  }
+  for (const fov of ["26.3", "13.3"]) {
+    it(`rough against film, ${fov} degrees upright, drawer gl: each eye shows a count of ball px within 10 in 100 of film's, read on these two head files`, () => {
+      const a = page.tiers.rough?.[fov], b = page.tiers.film?.[fov];
+      expect(a && b, `no reading of both tiers at the laugh at ${fov}`).toBeTruthy();
+      expect(a.headSha256).toBe(own("rough"));
+      expect(b.headSha256).toBe(own("film"));
+      const got = a.eyesFromThePicturesLeft.map((e, i) => [e.ballPx, b.eyesFromThePicturesLeft[i].ballPx]);
+      console.log(`donnie tripo head, the ball's px that show at his laugh's peak from the seat at ${fov} degrees upright, drawer gl, rough against film, from the picture's left: ${got.map(([x, y]) => `${x} against ${y} (${(x / y).toFixed(3)})`).join("; ")}`);
+      for (const [x, y] of got) {
+        expect(x / y).toBeGreaterThanOrEqual(0.9);
+        expect(x / y).toBeLessThanOrEqual(1.1);
+      }
+    });
+  }
+});
+
+/**
  * B1824 (2), the lead's bars with the lens named: from the seat at 26.3 degrees upright (the number 26.3 handed to the page's camera, 3.0
  * times) the lower and the upper lid's edge step under 1.3 px in every column and 0 px of an edge cross the ball, on both tiers at both
  * looks (held on the player; at his cards as the page shows it at frame 33), the page's own eye shapes. And B1824 (1): the shut eye stays
