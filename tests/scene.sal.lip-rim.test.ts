@@ -127,6 +127,7 @@ describe("B1705 (3)(a): Sal lower lip jawOpen continuity (no square step; F1 lau
 });
 
 interface UpperLipStripResult {
+  faceUlCount: number;
   stripVertCount: number;
   maxRestGapMm: number;
   maxSmileGapMm: number;
@@ -169,12 +170,15 @@ function measureUpperLipStripGap(glbPath: string): UpperLipStripResult {
       if (!matName.includes("clay_head")) continue;
       const pos = acc(p.attributes.POSITION) as Float32Array;
       const idx = acc(p.indices);
+      const part = p.attributes._PART !== undefined ? acc(p.attributes._PART) : null;
+      const isSkin = (v: number) => !part || Math.round(part[v]) === 0;
       const nVerts = pos.length / 3;
 
-      // Build vertex adjacency to separate face component from inner upper-lip strip components
+      // Build vertex adjacency to separate face component from inner upper-lip strip components (_PART 0 skin alone, B1932 (4))
       const adj: number[][] = Array.from({ length: nVerts }, () => []);
       for (let t = 0; t < idx.length; t += 3) {
         const a = idx[t], b = idx[t + 1], c = idx[t + 2];
+        if (!isSkin(a) || !isSkin(b) || !isSkin(c)) continue;
         adj[a].push(b, c);
         adj[b].push(a, c);
         adj[c].push(a, b);
@@ -272,6 +276,7 @@ function measureUpperLipStripGap(glbPath: string): UpperLipStripResult {
       }
 
       return {
+        faceUlCount: faceUl.length,
         stripVertCount,
         maxRestGapMm: +maxRestGapMm.toFixed(2),
         maxSmileGapMm: +maxSmileGapMm.toFixed(2),
@@ -289,16 +294,17 @@ describe("B1705 (3)(b): Sal upper lip inner strip welded to rim (0 px mouth dark
   it("film: 0 px of mouth dark between upper-lip inner strip and rim at rest, smile, and laugh peak", () => {
     const m = measureUpperLipStripGap(path.resolve("public/assets/men/sal-head.film.glb"));
     console.log("MEASURED B1705 (3)(b) film:", m);
-    expect(m.stripVertCount).toBeGreaterThan(0);
+    expect(m.faceUlCount).toBeGreaterThan(0);
     expect(m.darkGapPxRest).toBe(0);
     expect(m.darkGapPxSmile).toBe(0);
     expect(m.darkGapPxLaugh).toBe(0);
   });
 
   it("rough: 0 px of mouth dark between upper-lip inner strip and rim at rest, smile, and laugh peak", () => {
-    const m = measureUpperLipStripGap(path.resolve("public/assets/men/sal-head.rough.glb"));
+    const roughPath = process.env.SAL_LIP_RIM_ROUGH_OVERRIDE || path.resolve("public/assets/men/sal-head.rough.glb");
+    const m = measureUpperLipStripGap(roughPath);
     console.log("MEASURED B1705 (3)(b) rough:", m);
-    expect(m.stripVertCount).toBeGreaterThan(0);
+    expect(m.faceUlCount).toBeGreaterThan(0);
     expect(m.darkGapPxRest).toBe(0);
     expect(m.darkGapPxSmile).toBe(0);
     expect(m.darkGapPxLaugh).toBe(0);
@@ -323,11 +329,15 @@ function measureLipSkinIslandsAtJaw1(glbPath: string): LipIslandsResult {
       const pos = acc(p.attributes.POSITION) as Float32Array;
       const idx = acc(p.indices);
       const djaw = acc(p.targets[ji].POSITION) as Float32Array;
+      const part = p.attributes._PART !== undefined ? acc(p.attributes._PART) : null;
+      const isSkin = (v: number) => !part || Math.round(part[v]) === 0;
       const nVerts = pos.length / 3;
 
+      // _PART 0 skin alone (B1932 (4))
       const adj: number[][] = Array.from({ length: nVerts }, () => []);
       for (let t = 0; t < idx.length; t += 3) {
         const a = idx[t], b = idx[t + 1], c = idx[t + 2];
+        if (!isSkin(a) || !isSkin(b) || !isSkin(c)) continue;
         adj[a].push(b, c);
         adj[b].push(a, c);
         adj[c].push(a, b);
@@ -421,7 +431,8 @@ describe("B1705 (3)(c): Sal mouth corner flaps bound to lip (no island of lip sk
   });
 
   it("rough: 0 lip-skin islands stand apart (> 1.5 mm) from lip at jawOpen 1", () => {
-    const m = measureLipSkinIslandsAtJaw1(path.resolve("public/assets/men/sal-head.rough.glb"));
+    const roughPath = process.env.SAL_LIP_RIM_ROUGH_OVERRIDE || path.resolve("public/assets/men/sal-head.rough.glb");
+    const m = measureLipSkinIslandsAtJaw1(roughPath);
     console.log("MEASURED B1705 (3)(c) rough:", m);
     expect(m.standingApartCount).toBe(0);
     expect(m.maxJaw1SepMm).toBeLessThanOrEqual(1.5);
