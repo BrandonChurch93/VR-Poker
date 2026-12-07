@@ -16,11 +16,12 @@
 import fs from "node:fs";
 import { resolve } from "node:path";
 import * as THREE from "three";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import type { Vec3 } from "../src/core/world";
 import type { ManName } from "../src/game/events";
 import { makeWorldTake, worldAt } from "../src/capture/worldtake";
+import { readTheList } from "../src/sound/testing/listread";
 import { HEAD_NUMBERS_STATED, faceAt, liveOf, lookAtTick, turnTo } from "../src/faces";
 import type { Seat } from "../src/faces";
 import { readPerformance, valuesAt } from "../src/faces/performance";
@@ -41,6 +42,10 @@ const restSeatOf = (man: ManName): Seat => ({
   eyes: plainSeatedHead(man, config) as Vec3,
   forward: frameOf(man, config).f as Vec3,
   up: [0, 1, 0],
+});
+
+beforeAll(async () => {
+  await readTheList();
 });
 
 /** True when the trunk sits in its rest facing (within 1 deg of frameOf(man, config).f in XZ). */
