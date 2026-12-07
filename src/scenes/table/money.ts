@@ -14,6 +14,7 @@ import { kindOf, qLying } from "./kinds";
 import { isLow, layAt, makeThing } from "./things";
 import { holdPointOf, startPath } from "./cards";
 import { stampTop, type MoveBy } from "./handsteps";
+import { hyp2 } from "./hyp";
 
 const game = config.game;
 
@@ -30,7 +31,7 @@ export const potOf = (things: ThingsSlice): Thing[] => things.list.filter((t) =>
 export const worthOf = (list: readonly Thing[]): number => list.reduce((sum, t) => sum + stacksWorth(t), 0);
 
 /** True when a place is past the line: nearer the table's centre than the stitched ring. The same rule for every seat. */
-export const isPastTheLine = (at: Flat): boolean => Math.hypot(at[0], at[1]) < LINE.radius;
+export const isPastTheLine = (at: Flat): boolean => hyp2(at[0], at[1]) < LINE.radius;
 
 /**
  * True when a place is across ONE seat's line from that seat: inside the ring, or beyond the table's centre
@@ -40,7 +41,7 @@ export const isPastTheLine = (at: Flat): boolean => Math.hypot(at[0], at[1]) < L
  * of Vince, and on the own half of Sal (he deals; the pile is by his deck) and of Donnie.
  */
 export const isPastLineOf = (seat: SeatName, at: Flat): boolean => {
-  if (Math.hypot(at[0], at[1]) < LINE.radius) return true;
+  if (hyp2(at[0], at[1]) < LINE.radius) return true;
   const f = SEATS[seat].facing;
   return -f[0] * at[0] - f[1] * at[1] < 0;
 };
@@ -181,7 +182,7 @@ export const freePotPlace = (things: ThingsSlice, t: Thing, n: number): { at: Fl
   let places: Flat[] | null = null;
   const placeOfHeap = (x: number, z: number): boolean => {
     if (!places) places = Array.from({ length: n + HEAP_TRIES + 1 }, (_, k) => potPlace(k).at);
-    return places.some((at) => Math.hypot(x - at[0], z - at[1]) <= HEAP_AT_M);
+    return places.some((at) => hyp2(x - at[0], z - at[1]) <= HEAP_AT_M);
   };
   for (const g of things.list) {
     if (!g || g === t || g.kind === "card" || g.heldBy !== null) continue;
@@ -217,7 +218,7 @@ export const freePotPlace = (things: ThingsSlice, t: Thing, n: number): { at: Fl
     return offTheCards(outline);
   };
   // A place a piece went on to is held: the next piece's n-th place may be that one.
-  const held = (place: { at: Flat }): boolean => heapAt.some((at) => Math.hypot(place.at[0] - at[0], place.at[1] - at[1]) <= HEAP_AT_M);
+  const held = (place: { at: Flat }): boolean => heapAt.some((at) => hyp2(place.at[0] - at[0], place.at[1] - at[1]) <= HEAP_AT_M);
   if (!held(first) && free(first)) return first;
   for (let k = n + 1; k <= n + HEAP_TRIES; k++) {
     const place = potPlace(k);

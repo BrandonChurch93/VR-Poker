@@ -8,6 +8,7 @@
 // Pure: no three.js; the drawer puts the corners into one mesh.
 import type { Quat, Vec3 } from "../../core/world";
 import { qTurn } from "./kinds";
+import { hyp2, hyp3 } from "./hyp";
 
 export interface LevelLiquid {
   /** The corners of its triangles, three numbers a corner, in the space of the glass's pose; empty with nothing to draw. */
@@ -56,7 +57,7 @@ export const levelLiquidOf = (p: Readonly<Vec3>, q: Readonly<Quat>, o: LevelLiqu
   const af = Math.min(a1, -o.tall / 2 + o.tall * o.fill);
   const tilt = Math.acos(Math.max(-1, Math.min(1, u[1])));
   const nominalTopY = p[1] + u[1] * af;
-  const rimLowY = p[1] + u[1] * a1 - o.radius * Math.hypot(e1[1], e2[1]);
+  const rimLowY = p[1] + u[1] * a1 - o.radius * hyp2(e1[1], e2[1]);
   const none: LevelLiquid = { positions: [], normals: [], topY: null, nominalTopY, rimLowY, crossesRim: nominalTopY > rimLowY + 1e-9, tilt, middle: null };
   if (!(o.fill > 0) || af <= a0 || !Number.isFinite(nominalTopY)) return none;
   const top = Math.min(nominalTopY, rimLowY);
@@ -106,7 +107,7 @@ export const levelLiquidOf = (p: Readonly<Vec3>, q: Readonly<Quat>, o: LevelLiqu
     const d = sub(v, [p[0], p[1], p[2]]);
     const along = dot(d, u);
     const r: P3 = [d[0] - u[0] * along, d[1] - u[1] * along, d[2] - u[2] * along];
-    const len = Math.hypot(r[0], r[1], r[2]) || 1;
+    const len = hyp3(r[0], r[1], r[2]) || 1;
     return [r[0] / len, r[1] / len, r[2] / len];
   };
   const down: P3 = [-u[0], -u[1], -u[2]];

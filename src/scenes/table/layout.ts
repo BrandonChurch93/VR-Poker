@@ -13,6 +13,7 @@
 // What T does not draw is marked `inT: false` and says who placed it and why.
 import { config } from "../../core/config";
 import type { SeatName } from "../../game/events";
+import { hyp2 } from "./hyp";
 
 const seat = config.seat;
 
@@ -412,7 +413,7 @@ export const eyesOf = (name: SeatName): [number, number, number] => {
  */
 export const lineNumbers = (): { lineFromPlayersEdgeM: number; moneyToLineM: number; nearestStackToLineM: number; farthestMoneyToLineM: number } => {
   const money = placeOf("money.You");
-  const toLine = (at: Flat) => Math.max(0, Math.hypot(at[0], at[1]) - LINE.radius);
+  const toLine = (at: Flat) => Math.max(0, hyp2(at[0], at[1]) - LINE.radius);
   const each = money.parts.map((p) => toLine(p.at));
   return {
     lineFromPlayersEdgeM: lineFromPlayersEdgeM,
