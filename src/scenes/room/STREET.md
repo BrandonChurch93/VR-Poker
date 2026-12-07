@@ -72,6 +72,25 @@ MEASURED on 84dc281b with two files of my own in `tests/`, run and deleted, not 
 - The real page in the sandbox's headless browser (`?seed=2`, the vite server, `#sit` pressed, seated at 79 s): it asked for `street.car_pass.1.ogg` at 996 s after the page was opened, `street.car_pass.2.ogg` at 999 s, `street.horn_far.ogg` at 1,002 s and `street.siren_pass.ogg` at 1,009 s, each answered with status 200; `bed.street.ogg` came before the button, status 200. 546 audio requests by then, none with a status other than 200. The counts by the minute rose by 16 to 24 files a minute after the seat.
 - UNKNOWN: how soon the four files come on a player's machine. In this sandbox they came 16 minutes and more after the page was opened; a street sound due before its file has come is not played (the loader's rule 4, STATED from its head comment, not measured here).
 
+### The earliest tick each of the three rows is first due (the lead's B2485 (3); Dec 7, 2026, 5:31 AM MT)
+
+For the sound's owner, so that he can place the files in the loader's order. MEASURED on 653b3870 with a file of my own in `tests/`, run and deleted, not kept: `carTicks`, `hornTicks` and `sirenHands` of `street.ts`, and the night on paper with the room's sirens (`paperNight(seed)`, the made-up player). 60 ticks a second; tick 0 is the night's first tick. The car and the horn are due by the seed and the tick alone, so their ticks are the same in a player's night as on paper. The siren is due from the start of a hand and starts when the talk lets it, so its ticks are the paper's and move with how fast a player plays.
+
+| Seed | `street.car_pass`, first due | `street.horn_far`, first due | `street.siren_pass`: due from, and started on | Paper night |
+| --- | --- | --- | --- | --- |
+| 1 | tick 13,424 (223.7 s), take 1 | tick 78,656 (1,310.9 s) | hand 5, from tick 28,982 (483.0 s); started on 29,057 (484.3 s) | last tick 95,906, 17 hands |
+| 2 | tick 16,187 (269.8 s), take 0 | tick 69,655 (1,160.9 s), after the night's last tick: no horn in this night | hand 5, from tick 26,482 (441.4 s); started on 31,318 (522.0 s) | last tick 67,078, 13 hands |
+| 3 | tick 12,639 (210.7 s), take 0 | tick 84,762 (1,412.7 s) | hand 5, from tick 21,858 (364.3 s); started on 21,929 (365.5 s) | last tick 96,452, 18 hands |
+| 1987 | tick 11,520 (192.0 s), take 0 | tick 85,442 (1,424.0 s) | hand 6, from tick 28,327 (472.1 s); started on 38,108 (635.1 s) | last tick 113,920, 23 hands |
+
+- The least any seed can give, by the numbers of `STREET` alone: a first car on tick 7,200 (120 s), a first horn on tick 36,000 (600 s). Over seeds 1 to 500 the least first car read is tick 7,203 (seed 466) and the least first horn tick 36,014 (seed 462).
+- The siren has no least tick by the schedule alone: siren 1 is due from the start of hand 5, 6, 7 or 8, and a hand's tick is the game's. On these four paper nights the earliest due is tick 21,858 (seed 3) and the earliest start tick 21,929 (seed 3).
+- The take is the row's `take` (0 or 1 for the car, which has two pieces; the horn and the siren have one piece). STATED from `src/sound/player.ts` line 479, not measured: the player takes the piece `take` modulo the pieces it has, so take 0 would be `street.car_pass.1` and take 1 `street.car_pass.2`.
+- The second siren of these four nights is due from hand 13 (seeds 1, 2, 3) and hand 15 (seed 1987): from ticks 68,247, 65,639, 64,900 and 74,896; started on 68,318, 66,452, 64,971 and 74,967. No car of these four nights is left out under a siren.
+- The paper's last ticks read one less than the engine's for the same nights (67,078 on paper, 67,079 in `tests/men.rowswhole`; 96,452 and 96,453; 113,920 and 113,921). Why is UNKNOWN to me; it was not traced.
+- UNKNOWN to me, not read: whether the night's tick 0 on the page falls on the press of Sit down or before it. `src/core/world.ts` (lines 567 and 568) names the screen "page" before Sit down and "seated" in the night.
+- Beside these: the page in the sandbox asked for the first of the four files 996 s after it was opened and 917 s after the seat (the part above). The earliest first car of these four nights is due 192.0 s into the night.
+
 ### Read and not moved by the street
 
 - The room's 19 files: 112 passed, 2 failed, both in `tests/room.views.test.ts`; the same 2 fail on fa74ecc1.
