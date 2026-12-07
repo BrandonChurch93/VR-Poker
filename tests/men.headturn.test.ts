@@ -164,9 +164,21 @@ const PIN_WIDTH_RAD = 0.005;
 //           seed 3 0.2321 -> 0.2055 (tick 77,316, idle).
 //   Sal (reported against 0.60, not pinned): seed 2 0.2236 (tick 47,264), seed 1987 0.2434 (tick 107,540), seed 3 0.2604 (tick 78,464).
 // Mover: the faces' B2177 (1) look-ease lengthening (agent/faces-without-cap) combined with the holds' 152dc62f.
+// B2369 (2) (Dec 7, 2026): seat-yaw bound in src/faces/live.ts changed from quotient scaling to difference shares
+// summing to 1 (neither part moves by more than |bounded - total|). Bar 0.30 rad and width 0.005 rad untouched.
+// MEASURED on agent/faces-without-cap (with B2369 (2) src/faces/live.ts, silent lengths):
+//   Moved pins (4 of 6):
+//     seed 2 Vince:    0.1681 -> 0.2073 (tick 18,484, sip)
+//     seed 1987 Vince: 0.1811 -> 0.2144 (tick 68,188, idle)
+//     seed 1987 Donnie: 0.1903 -> 0.1833 (tick 93,656, idle)
+//     seed 3 Donnie:   0.2055 -> 0.1838 (tick 35,700, sip)
+//   Unmoved pins (within 0.005 rad):
+//     seed 3 Vince:    0.1727 (measured 0.1763, tick 15,304, show his cards)
+//     seed 2 Donnie:   0.1912 (measured 0.1912, tick 58,392, show his cards, line A9.11)
+//   Sal (reported against 0.60, not pinned): seed 2 0.2334 (tick 17,668), seed 1987 0.2236 (tick 54,972), seed 3 0.2236 (tick 94,468).
 const TODAY: Record<"Vince" | "Donnie", Record<number, number>> = {
-  Vince: { 2: 0.1681, 1987: 0.1811, 3: 0.1727 },
-  Donnie: { 2: 0.1912, 1987: 0.1903, 3: 0.2055 },
+  Vince: { 2: 0.2073, 1987: 0.2144, 3: 0.1727 },
+  Donnie: { 2: 0.1912, 1987: 0.1833, 3: 0.1838 },
 };
 
 const k = config.clock.tickHz / config.clock.puppetStepHz;
