@@ -2,8 +2,8 @@
  "man": "sal",
  "tier": "rough",
  "in": "sal-head.rough.glb",
- "inSha256": "031585bf08228e6abfb8453766e6387e892aa6f58bc0b40248e5f2675bea0655",
- "inFromCommit": "85489fb5eace940f37034dab0daa69998f2773b4",
+ "inSha256": "113388d73975d713ffae4ca0c6620d0942cc6132ecd8932d354cd7656adc531e",
+ "inFromCommit": "b2e0d531e0b46a7c28a04832494326705f153b69",
  "before": {
   "triangles": 12366,
   "points": 6975,
@@ -711,24 +711,24 @@
    0.4881
   ],
   "hintSrgb": [
-   251,
-   245,
+   252,
+   244,
    233
   ],
   "hintNormalBend": 0.0,
   "normalBend": 0.0,
   "uv": [
-   0.45,
+   0.4475,
    0.4881
   ],
   "srgb": [
-   251,
-   245,
+   252,
+   244,
    233
   ],
   "linear": [
-   0.9647,
-   0.9131,
+   0.9734,
+   0.9047,
    0.8148
   ]
  },
@@ -736,18 +736,18 @@
   "share": 1.0,
   "points": 66,
   "meanLinear": [
-   0.5238,
-   0.213,
-   0.1714
+   0.5214,
+   0.2132,
+   0.1708
   ],
   "darkestLinear": [
-   0.3613,
-   0.107,
-   0.0844
+   0.3467,
+   0.1046,
+   0.0802
   ],
   "palestLinear": [
-   0.5711,
-   0.2502,
+   0.5647,
+   0.2542,
    0.2016
   ]
  },
@@ -766,7 +766,7 @@
  },
  "teethBroughtDownBy": [
   1.0,
-  1.0075,
+  1.0169,
   1.2418
  ],
  "teethLight": 1.0,
@@ -790,7 +790,7 @@
  "after": {
   "triangles": 11709,
   "points": 6525,
-  "bytes": 2835060,
+  "bytes": 2795512,
   "pieceTriangles": 875,
   "piecePoints": 583,
   "bandTriangles": 78,
