@@ -1,0 +1,85 @@
+# The mouth's inside: how it is fitted, and the lower row's knobs
+
+This folder authors one piece (upper teeth, lower teeth, tongue, gums, hollow) and fits it into a man's
+head file on both tiers. This page says how to build, what a fit file is, and what the knobs added for
+Donnie's lower row do. Every number here is labelled MEASURED (with the command), STATED (with who said
+it) or UNKNOWN. It judges no look.
+
+## Build
+
+    pipeline/mouth/build.sh <man> <commit that holds the head pair to fit to> [folder of the pair]
+
+`build.sh` reads the head pair out of git at the named commit, authors the piece (`make_piece.py`), runs
+`fit_mouth.py` for film and rough with `pipeline/mouth/fit/<man>.json`, and, where the fit names
+`teethNodes`, lays the two rows of teeth out as draws of their own (`teeth_nodes.py`: `teeth_upper`,
+`teeth_lower`). The pair goes to `public/assets/men/`, the fit's own numbers to `pipeline/mouth/built/`.
+
+One tier by hand, to a place outside the tree (a trial lands nothing):
+
+    python3 pipeline/mouth/fit_mouth.py --man donnie --tier rough --in <head.rough.glb> \
+        --out /tmp/x.fit.glb --report /tmp/x.json --fit <fit.json> --from <commit of the head pair>
+    python3 pipeline/mouth/teeth_nodes.py /tmp/x.fit.glb /tmp/x.glb
+
+## The fit file
+
+`pipeline/mouth/fit/<man>.json` is one flat list of knobs. A knob named inside `"rough": {...}` or
+`"film": {...}` holds for that tier alone. A knob the fit does not name is off (or at the default the
+tool's own comment gives), and a fit without it builds the same bytes as before the knob was written.
+The comment over each `fit.get("...")` in `fit_mouth.py` is the knob's own account; this page repeats
+only the lower row's.
+
+Donnie's parts in the piece: 1 upper teeth, 2 lower teeth, 3 tongue, 4 gums, 5 hollow. In the head's
+own frame -x is his right, which is the picture's left from the seat and from in front.
+
+## The lower row's knobs
+
+| Knob | What it does |
+| --- | --- |
+| `lowerRowUpAtJawOpenMm` | At jawOpen 1 the lower row and its gum stand this many mm higher than the jaw carries them. |
+| `lowerFollowsLip`, `lowerFollowsLipIn {"shape": share}` | Row, tongue and floor go with the lower lip's middle, as one piece. |
+| `lowerRowBowsWithLipIn {"shape": share}` | In the named shape the row and its gum alone step with the lip point by point across the mouth: each point by `share` of what the lip's edge does beyond the jaw at that place across. The tongue and the floor stay. |
+| `lowerRowBowLessTheEnds` | The step is what the lip does at a point less what it does at the row's two ends (a straight line between them), and only downward: the two ends stay. |
+| `lowerRowBowEase p` | With `LessTheEnds`: the step is eased toward the two ends by sin(pi w) to the power p. |
+| `lowerRowBowFlatSide {"x": -1, 1 or 0, "share": s}` | On that side of the row's middle a point steps down no less than s times the middle's step. `"x": 0` is both sides: the whole row steps at least s times the middle's step, the same to his left and his right. |
+| `tongueStepIn {"shape": [x, y, z]}` | The tongue alone, whole, steps by these mm in the named shape. |
+| `makeRoom` (on unless a fit says false) | `flesh.py`: where a shape at its largest weight carries the lips or cheeks into a tooth, the tongue or a gum, the piece gives way: the point (a whole tooth together) steps toward the hollow's middle until it is clear, and the step is added to the piece's own move in that face's leading shape. The skin is never moved. |
+
+## What is measured on these knobs
+
+Rows (unit project; none of them is a browser file):
+
+- `tests/scene.donnie.mouth-inside.test.ts`: tongue no less than 0.20 of the opening; lower row no more
+  than 0.58 as tall as the upper; top shade no more than 0.68; no two tooth tops of the lower row a tooth
+  apart more than 4 px apart in height; the top of the lower row at his left end within 1.5 mm of the top
+  at his right end (read from `teeth_lower` in the file).
+- `tests/scene.donnie.mouth-rows.test.ts`: the lower row's centre within 3 px of the upper row's from
+  the seat; seen no less than 0.52 as wide.
+- `tests/scene.donnie.mouth-rim.test.ts`, `mouth-tone`, `mouth-neck`, `tests/faces.donnie-laugh-mouth.test.ts`.
+
+MEASURED on Dec 7, 2026 (`npx vitest run --project unit` on those six files, trial pairs laid into a
+scratch merge of this branch with the join's tip 2e3f4fe7c; the trial pairs stand in /tmp and land
+nothing):
+
+- A bow on one side only (`lowerRowBowFlatSide` with x -1, trial b5) leaves the row lopsided: his left
+  end 11.4 mm over his right end on film, 10.3 mm on rough, by the row above.
+- A bow the same on both sides (share 1.45, `LessTheEnds`, ease 1, `FlatSide` x 0 share 0.85, and
+  `makeRoom` false on rough; trial n85 on the head pair of 3304148b): left less right 0.5 mm film, 0.8
+  rough; tooth tops' step 4 px film, 3 px rough; lower over upper 0.55 film, 0.44 rough; tongue 0.299
+  and 0.333. NOT MET on it: the rows' centres stand -11.5 px (film) and -14.0 px (rough) apart against
+  3; the top shade row on both tiers. Its step across the row is near level (-9.4 to -10.3 mm film,
+  -10.2 to -11.4 rough): the row drops with the lip almost as one piece.
+- `makeRoom` bends rough's row at his right end: with it, jawOpen's step down of the row's top points in
+  his right two eighths runs from -19.1 to -15.0 mm; with it off, -19.1 to -18.3. With it on, rough's
+  tooth tops' step reads 6 px against 4. With it off, the fit's report holds no `roomMade` pass and counts
+  more points through the flesh at the laugh (27 against 21 on the head pair of 3a673d341). UNKNOWN what
+  of that is seen in the game; the gate's 270 unit tests showed no new failing row with it off.
+- No trial meets every bar together. No bar was moved.
+
+STATED by the lead (B2504 (iii), B2532 (1), B2557 (2)): the bow is a trial; nothing of it lands before
+the readers' answers; no bar moves before the readers.
+
+## What the committed fit holds
+
+`pipeline/mouth/fit/donnie.json` names none of the bow knobs. The pair it builds from the head pair of
+3a673d341 is the one landed at 4f416593e (MEASURED: film sha256 e70918780ea4..., 7,689,264 B; rough
+8ee54a9a74dc..., 3,341,872 B; `sha256sum` after a build by this tool at 592f622ba).
