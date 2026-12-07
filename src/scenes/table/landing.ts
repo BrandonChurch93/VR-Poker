@@ -86,24 +86,56 @@ export const LANDING = {
 type Poly = Flat[];
 
 const cross = (o: Flat, a: Flat, b: Flat) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
-/** The outline around a set of points seen from above, counter-clockwise. */
+/**
+ * The two lists hullOf works in, kept from call to call (plain lists, no map: B1768, 1): the points in order,
+ * and the outline as it is walked. Neither is given out; what hullOf gives is a list of its own each time. A
+ * place in them past the last call's count still names a point of an earlier call.
+ */
+const HULL_ORDER: Flat[] = [];
+const HULL_WALK: Flat[] = [];
+/**
+ * The outline around a set of points seen from above, counter-clockwise.
+ *
+ * The steps are those of the lines that stood here before (the points copied and sorted by x, then by z; the
+ * lower half walked, then the upper; the two joined without their last points), done without the lists those
+ * lines made on every call: a copy, the engine's sort with its own work, two halves grown push by push, the
+ * join. The order is the one the engine's sort gives: a point goes behind every point that does not come after
+ * it, so points that are equal stay in the order they were handed in. The two halves are walked in one list;
+ * the upper half begins on the lower half's last point and may not eat into the lower half (`least`). MEASURED
+ * (tests/table.landing.test.ts): 20,000 drawn sets of 0 to 128 points, the same points in the same order as
+ * the lines before. Sets with a NaN are not read.
+ */
 export const hullOf = (points: Flat[]): Poly => {
-  const p = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-  if (p.length < 3) return p;
-  const lower: Flat[] = [];
-  for (const q of p) {
-    while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], q) <= 0) lower.pop();
-    lower.push(q);
+  const n = points.length;
+  const p = HULL_ORDER;
+  for (let i = 0; i < n; i++) {
+    const q = points[i];
+    let lo = 0;
+    let hi = i;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      const m = p[mid];
+      if ((m[0] - q[0] || m[1] - q[1]) > 0) hi = mid;
+      else lo = mid + 1;
+    }
+    for (let j = i; j > lo; j--) p[j] = p[j - 1];
+    p[lo] = q;
   }
-  const upper: Flat[] = [];
-  for (let i = p.length - 1; i >= 0; i--) {
+  if (n < 3) return p.slice(0, n);
+  const h = HULL_WALK;
+  let k = 0;
+  for (let i = 0; i < n; i++) {
     const q = p[i];
-    while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], q) <= 0) upper.pop();
-    upper.push(q);
+    while (k >= 2 && cross(h[k - 2], h[k - 1], q) <= 0) k--;
+    h[k++] = q;
   }
-  lower.pop();
-  upper.pop();
-  return lower.concat(upper);
+  const least = k + 1;
+  for (let i = n - 2; i >= 0; i--) {
+    const q = p[i];
+    while (k >= least && cross(h[k - 2], h[k - 1], q) <= 0) k--;
+    h[k++] = q;
+  }
+  return h.slice(0, k - 1);
 };
 /** The headings of a round outline's corners, read once: the same numbers each outline had from Math.cos and Math.sin (B1768, 2). */
 const ROUND_COS: readonly number[] = Array.from({ length: LANDING.roundSides }, (_, i) => Math.cos((i / LANDING.roundSides) * Math.PI * 2));

@@ -20,6 +20,8 @@ import {
   FAN_ID, HAND, LANDING, LAY_CLEAR_M, ROWS, blockersOf, fanRowOutline, SEAT_NAMES, TABLE, cardOfThing, carry, dealHands, deckCards, footprintOf, freePlaceNear, gapBetween, hasKind, hold, homeOf, kindOf, moneyOf,
   LET_GO, halfOf, qLying, release, restOfLetGo, spotOf, system, thingById, yawOf,
 } from "../src/scenes/table";
+import { hyp2 } from "../src/scenes/table/hyp";
+import { farthestCorner } from "../src/scenes/table/letgo";
 
 const clock = clockNumbers();
 type Flat = [number, number];
@@ -824,5 +826,66 @@ describe("the stack asked by a man's money is answered the nearest place it may 
     expect(far, "no farther than the nearest free place read by rays, to 1 mm").toBeLessThanOrEqual(rays + 1);
     expect(far, "no farther than the nearest free place of the 10 mm grid").toBeLessThanOrEqual(grid * 1000);
     expect(grid * 1000 - far, "and the grid's nearest is within one step of the grid's diagonal of the answer").toBeLessThanOrEqual(10 * Math.SQRT2);
+  });
+});
+
+describe("how far a laid thing's outline reaches and how far it lies out over the felt's edge: the numbers the ring search read before, to the last bit", () => {
+  /** What lack had written out for every laid thing at every place (letgo.ts before farthestCorner): both numbers in one walk of the corners. */
+  const before = (poly: readonly Flat[], c: Flat, within: number): [number, number] => {
+    let r = 0;
+    let out = 0;
+    for (const p of poly) {
+      r = Math.max(r, hyp2(p[0] - c[0], p[1] - c[1]));
+      out = Math.max(out, hyp2(p[0], p[1]) - within);
+    }
+    return [r, out];
+  };
+  it("200,000 drawn outlines of 0 to 12 corners (some with a corner that is no number, some endless, some of 0 and -0), a drawn middle and a drawn edge, some edges under 0: both numbers the same, and the things of night.first at their places", () => {
+    const random = createRandom(20261207).stream("outlines");
+    const odd = [NaN, Infinity, -Infinity, 0, -0, 1e-320, 1e300, -1e300];
+    let read = 0;
+    let off = 0;
+    let oddRead = 0;
+    let outside = 0;
+    let first = "";
+    const one = (poly: Flat[], c: Flat, within: number, what: string) => {
+      const [r, out] = before(poly, c, within);
+      const r2 = farthestCorner(poly, c[0], c[1]);
+      // lack's own line for the length out over the edge, as it is written there; that lack answers as it did is held by the 56 calls above.
+      const out2 = poly.length === 0 ? 0 : Math.max(0, farthestCorner(poly, 0, 0) - within);
+      read++;
+      if (out > 0) outside++;
+      if (!Object.is(r, r2) || !Object.is(out, out2)) {
+        off++;
+        if (!first) first = `${what}: reach ${r} against ${r2}, out ${out} against ${out2}`;
+      }
+    };
+    for (let i = 0; i < 200_000; i++) {
+      const n = Math.floor(random.next() * 13);
+      const poly: Flat[] = [];
+      const cx = (random.next() - 0.5) * 1.2;
+      const cz = (random.next() - 0.5) * 1.2;
+      for (let k = 0; k < n; k++) poly.push([cx + (random.next() - 0.5) * 0.3, cz + (random.next() - 0.5) * 0.3]);
+      const isOdd = i % 10 === 0 && n > 0;
+      if (isOdd) {
+        poly[Math.floor(random.next() * n)]![Math.floor(random.next() * 2)] = odd[Math.floor(random.next() * odd.length)]!;
+        oddRead++;
+      }
+      const within = i % 7 === 0 ? -random.next() : TABLE.feltRadius - random.next() * 0.02;
+      one(poly, [cx, cz], within, `drawn ${i}`);
+    }
+    const n = makeWorld(2, true);
+    let things = 0;
+    for (const t of n.things.list) {
+      const poly = footprintOf(t) as Flat[];
+      one(poly, [t.p[0], t.p[2]], TABLE.feltRadius - LET_GO.edgeM, `the thing ${t.id}`);
+      one(poly, [t.p[0], t.p[2]], TABLE.feltRadius, `the thing ${t.id}, asked`);
+      things++;
+    }
+    console.log(`MEASURED ${read} outlines read both ways (200,000 drawn, ${oddRead} of them with an odd corner; ${things} things of seed 2 after the deal, twice each): ${off} with a number off by any bit; ${outside} lay out over the edge.${first ? ` The first: ${first}.` : ""}`);
+    expect(things, "things read").toBeGreaterThan(20);
+    expect(outside, "outlines out over the edge among those read").toBeGreaterThan(1000);
+    expect(read - outside, "outlines inside the edge among those read").toBeGreaterThan(1000);
+    expect(off, `outlines with a number off by any bit${first ? ` (the first: ${first})` : ""}`).toBe(0);
   });
 });

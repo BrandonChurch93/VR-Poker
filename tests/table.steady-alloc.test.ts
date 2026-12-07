@@ -81,6 +81,50 @@
  * names `Infinity` and `NaN` no longer read on hyp2's ways out, 0.07 MB again. That hyp2's numbers are the
  * same to the last bit is held by tests/table.hyp.test.ts.
  *
+ * THE SIXTH ROW, the next maker, chosen by what the page's built bundle shows and not by Node (the lead's
+ * B2385, 3): `lack`, the function inside freeBesideStanding (letgo.ts) that says how far a laid thing is short
+ * of lying at a place, and the hyp2 it asks twice for every corner of the laid thing's outline. WHAT THIS ROW
+ * READS AND WHAT IT DOES NOT: it counts, in Node, the askings of hyp2 that are written inside lack, over the
+ * same pass of the 48 calls made again: at most 4.9 a call. It does not read MB in the browser, and Node's MB
+ * do not show this maker (Node folds hyp2 into lack; lack's own frame is printed here and not bound). The MB
+ * are a probe's (not in the repo): the built bundle (Vite, this repo's config), headless Chrome for Testing
+ * 159.0.8154.6, the browser's own sampling of the heap over the same pass, on 22b60e6c: the pass 18.06, 18.28
+ * and 18.80 MB, lack's own frame 2.58 to 2.83 MB and hyp2 asked from lack 1.46 MB; there hyp2 is not folded
+ * into lack, and each asking hands two numbers over and takes one back (that these are boxed is STATED from
+ * the frames, not read). SEEN FAILING (MEASURED, Dec 7, 2026) on 22b60e6c's letgo.ts: 3,441 calls of lack,
+ * 67,403 askings of hyp2 written in it (19.6 a call), twice. The bar of 4.9 is a quarter of 19.6; this file's
+ * own, not a ruling. So the row holds the way lack is written, which a mend could meet without one MB less in
+ * the page; what the page's bundle makes after the mend is read by the same probe and said in the mend's
+ * commit, and is on no row. Headset: UNKNOWN.
+ *
+ * THE SEVENTH ROW, the same maker read again after its first mend (cb986b30), which was not enough: the
+ * function lack now asks, farthestCorner (letgo.ts), asks no function for a corner; hyp2 is asked 0 times
+ * where farthestCorner is written. Why: the same probe in the page's built bundle read cb986b30 two ways on
+ * the same code. Sixteen reads of the pass, turn about with other code: on seven of them lack's own frame
+ * made 0.45 to 0.78 MB and the pass 14.65 to 15.99 MB; on nine lack's own frame made 1.72 to 2.02 MB, hyp2
+ * asked from lack 0.97 to 1.43 MB, and the pass 17.24 to 19.07 MB (22b60e6c before it, eight reads: 18.11 to
+ * 20.52 MB, lack's own frame 2.49 to 2.76 MB). On the nine no frame of farthestCorner is seen and hyp2 is
+ * read under lack: the engine had folded farthestCorner into lack and not hyp2 into it, so each corner's
+ * number came back from an asking again (STATED from the frames; which of the engine's makers ran lack is
+ * not read). With hyp2's steps written out where the corners are walked there is no asking a corner whether
+ * the engine folds or not: eight reads, lack's own frame 0.51 to 0.85 MB on all eight. This row counts what
+ * is written, in Node, as the sixth does, and reads no MB. SEEN FAILING (MEASURED, Dec 7, 2026) on cb986b30's
+ * letgo.ts: 6,882 calls of farthestCorner, 64,368 askings of hyp2 written in it. Headset: UNKNOWN.
+ *
+ * THE EIGHTH ROW (the lead's B2402, 3: laid after lack "as its own commit with its two rows"): the outline
+ * around a set of points, hullOf (landing.ts), asked for every box's eight corners and for every pile. The
+ * same pass, landing.ts counted inside hullOf: no list and no push is written in it, and in Node it makes
+ * under 1.56 MB in its own frame and in all it starts (V8's sort and the function that tells the sort which
+ * of two points comes first, among them). SEEN FAILING (MEASURED, Dec 7, 2026) on 98d3cac4's landing.ts:
+ * 3,571 calls, 10,713 lists written (3,571 with something in them, 7,142 empty: the sorted copy and the two
+ * chains of each call) and 77,416 pushes; in Node 1.99 and 2.10 MB in its own frame and 4.25 and 4.48 MB in
+ * all it starts (3.08 and 3.19 MB of those in V8's sort). The bar of 1.56 MB is a quarter of 6.24; this
+ * file's own, not a ruling, and it stands on Node's reading as the third, fourth and fifth do. The page's
+ * built bundle, by the probe (not in the repo), six reads of the pass on 98d3cac4: hullOf's own frame 1.26
+ * to 1.38 MB and V8's sort 0.25 to 0.35 MB, of a pass of 15.01 to 15.69 MB five times and 17.57 MB once.
+ * That the outline is the same points in the same order is held by tests/table.landing.test.ts (20,000
+ * drawn sets). Headset: UNKNOWN.
+ *
  * WHICH READING THE BARS OF THE THIRD AND FOURTH ROWS STAND ON (the lead's B2320, 3: "say in that row which
  * reading the bar stands on and why"): this file's own, which is the bundle made by esbuild, run here with the
  * counters in, over one pass of the calls made again after the set-up. They do not stand on the probe under
@@ -120,8 +164,9 @@ const EMPTY_A_CALL = 4;
 /** A quarter of the 5.44 MB it made in its own frame over one pass of the warm calls made again (see the head). */
 const RINGS_BAR = 1.36;
 
-interface Tally { calls: number; arrays: number; objects: number; pushes: number; empty: number }
-interface Counted { file: RegExp; fn: string }
+interface Tally { calls: number; arrays: number; objects: number; pushes: number; empty: number; asks: number }
+/** `asks`: a function's name; where it is asked by that name inside `fn` is counted too (only when given). */
+interface Counted { file: RegExp; fn: string; asks?: string }
 /** What is counted in the first two rows: things.ts, inside changedSince. */
 const IN_CHANGED: Counted = { file: /src[\\/]scenes[\\/]table[\\/]things\.ts$/, fn: FN };
 /** What is counted in the third: letgo.ts, inside freeBesideStanding. */
@@ -134,6 +179,22 @@ const FOOT_A_CALL = 8;
 const IN_FOOT: Counted = { file: /src[\\/]scenes[\\/]table[\\/]landing\.ts$/, fn: FOOT };
 /** Half of the 16.2 MB it made in its own frame and in the walks it started over one pass of the warm calls made again (see the head). */
 const FOOT_BAR = 8.1;
+/** What the ring search asks of every place: how far the laid thing is short of lying there, letgo.ts, inside freeBesideStanding. */
+const LACK = "lack";
+/** What is counted in the sixth: letgo.ts, inside lack, and where lack asks hyp2 by name. */
+const IN_LACK: Counted = { file: /src[\\/]scenes[\\/]table[\\/]letgo\.ts$/, fn: LACK, asks: "hyp2" };
+/** Askings of hyp2 written in lack that it may make in a call: a quarter of the 19.6 it made (see the head). */
+const LACK_ASKS_A_CALL = 4.9;
+/** What lack asks for the corner of an outline farthest from a point, letgo.ts. */
+const FAR = "farthestCorner";
+/** What is counted in the seventh: letgo.ts, inside farthestCorner, and where it asks hyp2 by name. */
+const IN_FAR: Counted = { file: /src[\\/]scenes[\\/]table[\\/]letgo\.ts$/, fn: FAR, asks: "hyp2" };
+/** The outline around a set of points, landing.ts: asked for every box's eight corners and for every pile of things. */
+const HULL = "hullOf";
+/** What is counted in the eighth: landing.ts, inside hullOf. */
+const IN_HULL: Counted = { file: /src[\\/]scenes[\\/]table[\\/]landing\.ts$/, fn: HULL };
+/** A quarter of the 6.62 MB it made in Node in its own frame and in all it started over one pass of the warm calls made again (see the head). */
+const HULL_BAR = 1.56;
 /** The frames a number of hyp2 comes back in: hyp2 itself (hyp.ts), and the four that ask it over and over under the warm pass (landing.ts, letgo.ts). */
 const BOXED = ["hyp2", "segDist", "gapBetween", "depthBetween", "shortOfGap"] as const;
 /** A quarter of the 10.24 MB those frames made over one pass of the warm calls made again (see the head). */
@@ -179,6 +240,7 @@ const bundled = async (within: Counted = IN_CHANGED): Promise<Made & { counted: 
             else if (node.type === "ArrayExpression") wrap("arrays");
             else if (node.type === "ObjectExpression" || node.type === "NewExpression") wrap("objects");
             else if (node.type === "CallExpression" && node.callee?.type === "MemberExpression" && !node.callee.computed && node.callee.property?.name === "push") wrap("pushes");
+            else if (within.asks && node.type === "CallExpression" && node.callee?.type === "Identifier" && node.callee.name === within.asks) wrap("asks");
           },
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           leave(node: any) {
@@ -210,7 +272,7 @@ const bundled = async (within: Counted = IN_CHANGED): Promise<Made & { counted: 
 
 describe("what changedSince makes on a tick (things.ts; the lead's B2023, 4)", () => {
   it(`night.first of seed ${SEED}, while the night is made: ${WARM} runs, and Math.hypot makes 0 bytes under it`, async () => {
-    (globalThis as unknown as { __tableAlloc: Tally }).__tableAlloc = { calls: 0, arrays: 0, objects: 0, pushes: 0, empty: 0 };
+    (globalThis as unknown as { __tableAlloc: Tally }).__tableAlloc = { calls: 0, arrays: 0, objects: 0, pushes: 0, empty: 0, asks: 0 };
     const b = await bundled();
     const session = new inspector.Session();
     session.connect();
@@ -245,7 +307,7 @@ describe("what changedSince makes on a tick (things.ts; the lead's B2023, 4)", (
   });
 
   it(`night.first of seed ${SEED}, ${TICKS} ticks: changedSince is called, makes 0 arrays, 0 objects and 0 pushes, and under ${MB_BAR} MB; ${REST} makes under ${REST_BAR} MB`, async () => {
-    const tally: Tally = { calls: 0, arrays: 0, objects: 0, pushes: 0, empty: 0 };
+    const tally: Tally = { calls: 0, arrays: 0, objects: 0, pushes: 0, empty: 0, asks: 0 };
     (globalThis as unknown as { __tableAlloc: Tally }).__tableAlloc = tally;
     const b = await bundled();
     const session = new inspector.Session();
@@ -282,7 +344,7 @@ describe("what changedSince makes on a tick (things.ts; the lead's B2023, 4)", (
   });
 
   it(`night.first of seed ${SEED}, the warm pass's calls made again after the set-up: ${RINGS} makes at most ${EMPTY_A_CALL} empty lists a call, and under ${RINGS_BAR} MB in its own frame`, async () => {
-    const tally: Tally = { calls: 0, arrays: 0, objects: 0, pushes: 0, empty: 0 };
+    const tally: Tally = { calls: 0, arrays: 0, objects: 0, pushes: 0, empty: 0, asks: 0 };
     (globalThis as unknown as { __tableAlloc: Tally }).__tableAlloc = tally;
     const b = await bundled(IN_RINGS);
     const session = new inspector.Session();
@@ -321,7 +383,7 @@ describe("what changedSince makes on a tick (things.ts; the lead's B2023, 4)", (
   });
 
   it(`night.first of seed ${SEED}, the warm pass's calls made again after the set-up: ${FOOT} makes at most ${FOOT_A_CALL} lists with something in them a call, and under ${FOOT_BAR} MB in its own frame and in the walks it starts`, async () => {
-    const tally: Tally = { calls: 0, arrays: 0, objects: 0, pushes: 0, empty: 0 };
+    const tally: Tally = { calls: 0, arrays: 0, objects: 0, pushes: 0, empty: 0, asks: 0 };
     (globalThis as unknown as { __tableAlloc: Tally }).__tableAlloc = tally;
     const b = await bundled(IN_FOOT);
     const session = new inspector.Session();
@@ -361,7 +423,7 @@ describe("what changedSince makes on a tick (things.ts; the lead's B2023, 4)", (
   });
 
   it(`night.first of seed ${SEED}, the warm pass's calls made again after the set-up: the frames a number of hyp2 comes back in (${BOXED.join(", ")}) make under ${BOXED_BAR} MB`, async () => {
-    (globalThis as unknown as { __tableAlloc: Tally }).__tableAlloc = { calls: 0, arrays: 0, objects: 0, pushes: 0, empty: 0 };
+    (globalThis as unknown as { __tableAlloc: Tally }).__tableAlloc = { calls: 0, arrays: 0, objects: 0, pushes: 0, empty: 0, asks: 0 };
     const b = await bundled();
     const session = new inspector.Session();
     session.connect();
@@ -391,6 +453,104 @@ describe("what changedSince makes on a tick (things.ts; the lead's B2023, 4)", (
       console.log(`MEASURED night.first, seed ${SEED}, one pass of the warm calls made again after the set-up: ${asked} free-place calls; the frames a number of hyp2 comes back in made ${mb(boxed)} MB (${BOXED.map((name) => `${name} ${mb(own.get(name)!)}`).join(", ")}), by V8's sampling (the bar: under ${BOXED_BAR} MB); the pass made ${mb(all)} MB in all (Headset: UNKNOWN)`);
       expect(asked, "free-place calls in the pass (6 things, 4 places, 2 rooms)").toBe(48);
       expect(boxed / (1024 * 1024), `MB made in the frames ${BOXED.join(", ")} in the pass, by V8's sampling`).toBeLessThan(BOXED_BAR);
+    } finally {
+      session.disconnect();
+      b.remove();
+    }
+  });
+
+  it(`night.first of seed ${SEED}, the warm pass's calls made again after the set-up: ${LACK} asks hyp2 at most ${LACK_ASKS_A_CALL} times a call where it is written`, async () => {
+    const tally: Tally = { calls: 0, arrays: 0, objects: 0, pushes: 0, empty: 0, asks: 0 };
+    (globalThis as unknown as { __tableAlloc: Tally }).__tableAlloc = tally;
+    const b = await bundled(IN_LACK);
+    const session = new inspector.Session();
+    session.connect();
+    const post = <T>(method: string, params?: object): Promise<T> => new Promise((done, fail) => session.post(method, params, (err, got) => (err ? fail(err) : done(got as T))));
+    try {
+      expect(b.counted, `functions named ${LACK} found in letgo.ts`).toBe(1);
+      const night = b.startNight({ preset: "night.first", seed: SEED, autoplay: true, mode: "capture" });
+      const again = b.warmCallsAgain(night.engine.world.things, night.engine.ctx.clock);
+      tally.calls = tally.arrays = tally.objects = tally.pushes = tally.empty = tally.asks = 0;
+      await post("HeapProfiler.enable");
+      await post("HeapProfiler.startSampling", { samplingInterval: 4096, includeObjectsCollectedByMajorGC: true, includeObjectsCollectedByMinorGC: true });
+      const asked = again();
+      const { profile } = await post<{ profile: { head: HeapNode } }>("HeapProfiler.stopSampling");
+      let all = 0;
+      let own = 0;
+      const sum = (n: HeapNode) => {
+        all += n.selfSize;
+        if (n.callFrame.functionName === LACK && n.callFrame.url.endsWith(path.basename(b.file))) own += n.selfSize;
+        for (const c of n.children ?? []) sum(c);
+      };
+      sum(profile.head);
+      const mb = (bytes: number) => (bytes / (1024 * 1024)).toFixed(2);
+      console.log(`MEASURED night.first, seed ${SEED}, one pass of the warm calls made again after the set-up (the counters in ${LACK} are in the code while the MB are read): ${asked} free-place calls, ${LACK} called ${tally.calls} times; where it is written it asked hyp2 ${tally.asks} times (${(tally.asks / Math.max(1, tally.calls)).toFixed(1)} a call; the bar: at most ${LACK_ASKS_A_CALL}) and made ${tally.arrays} lists with something in them; by V8's sampling in Node the pass made ${mb(all)} MB, ${mb(own)} MB of them in ${LACK}'s own frame (printed, not bound: see the head). Headset: UNKNOWN.`);
+      expect(asked, "free-place calls in the pass (6 things, 4 places, 2 rooms)").toBe(48);
+      expect(tally.calls, `calls of ${LACK} in the pass (the count counts)`).toBeGreaterThanOrEqual(asked);
+      expect(tally.asks, `askings of hyp2 written in ${LACK} over ${tally.calls} calls (at most ${LACK_ASKS_A_CALL} a call)`).toBeLessThanOrEqual(LACK_ASKS_A_CALL * tally.calls);
+    } finally {
+      session.disconnect();
+      b.remove();
+    }
+  });
+
+  it(`night.first of seed ${SEED}, the warm pass's calls made again after the set-up: ${FAR} asks hyp2 0 times where it is written`, async () => {
+    const tally: Tally = { calls: 0, arrays: 0, objects: 0, pushes: 0, empty: 0, asks: 0 };
+    (globalThis as unknown as { __tableAlloc: Tally }).__tableAlloc = tally;
+    const b = await bundled(IN_FAR);
+    try {
+      expect(b.counted, `functions named ${FAR} found in letgo.ts`).toBe(1);
+      const night = b.startNight({ preset: "night.first", seed: SEED, autoplay: true, mode: "capture" });
+      const again = b.warmCallsAgain(night.engine.world.things, night.engine.ctx.clock);
+      tally.calls = tally.arrays = tally.objects = tally.pushes = tally.empty = tally.asks = 0;
+      const asked = again();
+      console.log(`MEASURED night.first, seed ${SEED}, one pass of the warm calls made again after the set-up: ${asked} free-place calls, ${FAR} called ${tally.calls} times; where it is written it asked hyp2 ${tally.asks} times (the bar: 0) and made ${tally.arrays + tally.empty} lists and ${tally.objects} objects. No MB are read by this row (see the head). Headset: UNKNOWN.`);
+      expect(asked, "free-place calls in the pass (6 things, 4 places, 2 rooms)").toBe(48);
+      expect(tally.calls, `calls of ${FAR} in the pass (the count counts)`).toBeGreaterThanOrEqual(asked);
+      expect(tally.asks, `askings of hyp2 written in ${FAR} over ${tally.calls} calls`).toBe(0);
+      expect(tally.arrays + tally.empty + tally.objects, `lists and objects written in ${FAR}`).toBe(0);
+    } finally {
+      b.remove();
+    }
+  });
+
+  it(`night.first of seed ${SEED}, the warm pass's calls made again after the set-up: ${HULL} writes no list and no push, and makes under ${HULL_BAR} MB in its own frame and in all it starts`, async () => {
+    const tally: Tally = { calls: 0, arrays: 0, objects: 0, pushes: 0, empty: 0, asks: 0 };
+    (globalThis as unknown as { __tableAlloc: Tally }).__tableAlloc = tally;
+    const b = await bundled(IN_HULL);
+    const session = new inspector.Session();
+    session.connect();
+    const post = <T>(method: string, params?: object): Promise<T> => new Promise((done, fail) => session.post(method, params, (err, got) => (err ? fail(err) : done(got as T))));
+    try {
+      expect(b.counted, `functions named ${HULL} found in landing.ts`).toBe(1);
+      const night = b.startNight({ preset: "night.first", seed: SEED, autoplay: true, mode: "capture" });
+      const again = b.warmCallsAgain(night.engine.world.things, night.engine.ctx.clock);
+      tally.calls = tally.arrays = tally.objects = tally.pushes = tally.empty = 0;
+      await post("HeapProfiler.enable");
+      await post("HeapProfiler.startSampling", { samplingInterval: 4096, includeObjectsCollectedByMajorGC: true, includeObjectsCollectedByMinorGC: true });
+      const asked = again();
+      const { profile } = await post<{ profile: { head: HeapNode } }>("HeapProfiler.stopSampling");
+      let all = 0;
+      let own = 0;
+      let started = 0;
+      let sorts = 0;
+      // All that hullOf starts is every frame under its own: V8's `sort` and the function that tells it which of two points comes first, among them.
+      const sum = (n: HeapNode, under: boolean) => {
+        const hull = n.callFrame.functionName === HULL && n.callFrame.url.endsWith(path.basename(b.file));
+        all += n.selfSize;
+        if (hull) own += n.selfSize;
+        else if (under) started += n.selfSize;
+        if (under && !hull && n.callFrame.functionName === "sort" && n.callFrame.url === "") sorts += n.selfSize;
+        for (const c of n.children ?? []) sum(c, under || hull);
+      };
+      sum(profile.head, false);
+      const mb = (bytes: number) => (bytes / (1024 * 1024)).toFixed(2);
+      console.log(`MEASURED night.first, seed ${SEED}, one pass of the warm calls made again after the set-up (the counters in ${HULL} are in the code while the MB are read): ${asked} free-place calls, ${HULL} called ${tally.calls} times; where it is written it made ${tally.arrays} lists with something in them, ${tally.empty} empty lists, ${tally.objects} objects and ${tally.pushes} pushes; by V8's sampling the pass made ${mb(all)} MB, ${mb(own)} MB of them in ${HULL}'s own frame and ${mb(started)} MB in all it starts (${mb(sorts)} MB of those in V8's sort). Headset: UNKNOWN.`);
+      expect(asked, "free-place calls in the pass (6 things, 4 places, 2 rooms)").toBe(48);
+      expect(tally.calls, `calls of ${HULL} in the pass (the count counts)`).toBeGreaterThanOrEqual(asked);
+      expect(tally.arrays + tally.empty, `lists written in ${HULL} over ${tally.calls} calls`).toBe(0);
+      expect(tally.pushes, `pushes written in ${HULL} over ${tally.calls} calls`).toBe(0);
+      expect((own + started) / (1024 * 1024), `MB made in ${HULL}'s own frame and in all it starts in the pass, by V8's sampling`).toBeLessThan(HULL_BAR);
     } finally {
       session.disconnect();
       b.remove();
