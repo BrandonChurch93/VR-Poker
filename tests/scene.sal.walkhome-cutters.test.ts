@@ -71,6 +71,11 @@ const CUTTERS: readonly { action: string; variant: number; steps: number | null;
   // wrote it; the other six look nowhere): seed 1987, tick 77,284, sip.3 cut at its step 11, hand_L 60.8 mm on
   // the cutter's step 6 where the cutter alone draws 0.6 mm. Without the look that step draws 49.1 mm.
   { action: "deal the draw", variant: 0, steps: 20, earlyNotMet: 0, look: [-0.8591, 1.341, -0.0018] },
+  // An eighth cutter, one that is over before the 9 steps of the mix are (the only such cutter of a sip in the
+  // nights of seeds 2, 1987 and 3): "call the ante", variant 0, 6 steps, then the idle. Seed 3, tick 11,396:
+  // a sip (variant 1) cut at its step 3, the idle begun 6 steps after the cut, hand_L 107.0 mm on the idle's
+  // first step where the same state without the cut sip draws 0.3 mm.
+  { action: "call the ante", variant: 0, steps: 6, earlyNotMet: 0 },
 ];
 
 interface Over {
