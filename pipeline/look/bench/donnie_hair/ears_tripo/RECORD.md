@@ -687,3 +687,15 @@ Kinds (`hair_normal_bake.py`, 111,732 texels of the crown and sides baked, 1,178
 - Shares near an edge, lined px / corner px: his 0.500 / 0.507 | pair 0.523 / 0.554 | tl6 0.494 / 0.628 | tl10 0.496 / 0.657 | tl11 0.495 / 0.647. Half of all lined px lie within 1.5 px of an edge, so PL3 can read 2.0 at the most here.
 - The standing agrees with the stills' hair px by 0.982 to 0.989.
 - The row's own noise is UNKNOWN from this read. Before a bar is set, `--shift 7` is added to the reader: PL3 read again with the edges moved 7 px off their places eight ways. THE BAR, said before that read: PL3 no more than the pair's own 1.059 (written 1.06).
+
+### ROW PL3, THE CHANCE CHECK READ 5:59:34 PM MT, Dec 6 (MEASURED; reader at c706f7995; `proofs/donnie.r26.rowPL3.shift7.json`, marks `proofs/donnie.r26.rowPL3.marks.jpg`; the pair `public/assets/men/donnie-head.rough.glb`, git blob f0d99bea at 20fb5d52, sha256 cb12ef97)
+- PL3 as read | with the edges moved 7 px eight ways, least to most (mean): his file's still 1.013 | 0.892 to 1.211 (1.079). The pair 1.059 | 1.027 to 1.123 (1.069). tl6 1.271 | 1.108 to 1.288 (1.194). tl10 1.324 | 1.002 to 1.268 (1.150). tl11 1.308 | 1.042 to 1.203 (1.152).
+- By the bar named before this read (1.06): the pair MET (its own reading), tl6, tl10 and tl11 NOT MET, his file's still MET. So by the letter the row reads failing on tl10 and passing on the pair.
+- WHAT THE CHANCE CHECK SAYS AGAINST IT: on his file's still, where no corner can be tied to the pair's rows, the eight moved readings run from 0.89 to 1.21: the row's own noise is as wide as the gap it found (0.21 to 0.27), and the bar 1.06 lies inside it. tl6's reading (1.271) lies under the most of its own moved readings (1.288): PL3 does not tell tl6's true edges from moved ones. The tiled kinds read 1.15 to 1.19 on the mean with the edges moved: part of what PL3 reads there is not tied to the edges' places.
+- STATED: I take this as PL3 NOT PARTING pleats from lumps soundly, and try the one other wording B1937 (2) allows.
+- SEEN by me on the marks: in tl10 thin bodies of corner px run along edges at the right and upper left; in the pair and his file the corner px are blobs that do not follow edges.
+
+### ROW PL4 WRITTEN 5:59:34 PM MT, Dec 6, before any read of it (the one other wording; a third is asked for first)
+- The reader: `tools/pleats_across_edges_row.py` (its words stand at its head). It reads the bend itself: at every px along a drawn edge of 12 px or more, the lines' directions 4 px to either hand of the edge, on the two rows that meet there; the chance read is the same pair of points moved 10 px eight ways and kept when both lie in one row.
+- PL4 = (share of places across an edge turning 20 degrees or more) over (share of places inside a row turning 20 degrees or more). Near 1 says chance.
+- THE BAR, said before the read: PL4 no more than the pair's own reading. It counts as a row only if it reads failing on tl10 and passing on the pair, if his file's still against the pair's rows reads near 1, and if the eight moves one by one do not span the gap.
