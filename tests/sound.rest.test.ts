@@ -327,9 +327,11 @@ describe("the job's guard", () => {
         // Takes bought after the cut, on the lead's later ruling B2638 (Brandon's word of Dec 7, 2026, 10:21 AM MST, to
         // finish the rest of the audio), are that ruling's and are held by its own rows below; each names B2638 and
         // none names the cut. Every other take of a unit of the cut was made on the cut.
-        const later = all.filter((l) => l.includes("B2638"));
+        // The same holds the takes of his ruling B2728 (2), 12:08 PM MT, on the same word: each names B2728.
+        const isLater = (l: string) => l.includes("B2638") || l.includes("B2728");
+        const later = all.filter(isLater);
         for (const t of later) expect(t, key).not.toContain("B2267");
-        const takes = all.filter((l) => !l.includes("B2638"));
+        const takes = all.filter((l) => !isLater(l));
         if (takes.length) {
           expect(takes.length, key).toBeLessThanOrEqual(2);
           for (const t of takes) expect(t, key).toContain("B2267");

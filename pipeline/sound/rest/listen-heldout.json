@@ -1,12 +1,4 @@
 {
  "what": "Units whose kept take passed the machine checks and whose row is held out of the game's list for its words (the lead's ruling B544 (5)), which the lead put on the listen-first list by name. Nothing of them is in the game's list; every take of each is kept under audio/voice/source and the cut under audio/voice/cuts. Read by pipeline/sound/listenfirst.mjs, which reads the words heard from each unit's own record (audio/records/talk.<unit>.md) and the word times' state from the cut's own data: STATED by a tool, never a judgement of how a take sounds.",
- "units": [
-  {
-   "unit": "H1.10",
-   "rows": [
-    "H1.10"
-   ],
-   "by": "the lead's mail B2359 (2), Dec 7, 2026, 2:51 AM MT"
-  }
- ]
+ "units": []
 }

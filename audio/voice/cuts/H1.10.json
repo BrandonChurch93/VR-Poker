@@ -5,270 +5,270 @@
  "piece": "H1.10",
  "of": "rest9",
  "made": "one line alone",
- "take": "H1.10.take1.remake",
+ "take": "H1.10.take1.third",
  "model": "eleven_v4",
  "voice_id": "KYrdQDcRTyzpYpK3dMOX",
  "text_sent": "[very quiet, very slow] [exhales] Kid, get me a towel... a clean one... forget it.",
  "scene": {
-  "file": "audio/voice/source/H1.10.take1.remake.wav",
-  "start": 0.19,
-  "end": 5.82
+  "file": "audio/voice/source/H1.10.take1.third.wav",
+  "start": 0.17,
+  "end": 5.76
  },
- "seconds": 5.63,
+ "seconds": 5.59,
  "words": {
-  "start": 0.93,
-  "end": 5.73
+  "start": 1.03,
+  "end": 5.67
  },
  "characters": [
   {
    "c": " ",
-   "start": -0.038,
-   "end": -0.03
+   "start": 1.022,
+   "end": 1.022
   },
   {
    "c": " ",
-   "start": 0.73,
-   "end": 0.93
+   "start": 1.022,
+   "end": 1.022
   },
   {
    "c": "K",
-   "start": 0.93,
-   "end": 1.037
+   "start": 1.022,
+   "end": 1.162
   },
   {
    "c": "i",
-   "start": 1.037,
-   "end": 1.143
+   "start": 1.162,
+   "end": 1.242
   },
   {
    "c": "d",
-   "start": 1.143,
-   "end": 1.25
+   "start": 1.242,
+   "end": 1.282
   },
   {
    "c": ",",
-   "start": 1.25,
-   "end": 1.57
+   "start": 1.282,
+   "end": 1.282
   },
   {
    "c": " ",
-   "start": 1.57,
-   "end": 1.89
+   "start": 1.282,
+   "end": 1.883
   },
   {
    "c": "g",
-   "start": 1.89,
-   "end": 1.917
+   "start": 1.883,
+   "end": 1.964
   },
   {
    "c": "e",
-   "start": 1.917,
-   "end": 1.943
+   "start": 1.964,
+   "end": 2.004
   },
   {
    "c": "t",
-   "start": 1.943,
-   "end": 1.97
+   "start": 2.004,
+   "end": 2.024
   },
   {
    "c": " ",
-   "start": 1.97,
-   "end": 2.05
+   "start": 2.024,
+   "end": 2.084
   },
   {
    "c": "m",
-   "start": 2.05,
-   "end": 2.09
+   "start": 2.084,
+   "end": 2.124
   },
   {
    "c": "e",
-   "start": 2.09,
-   "end": 2.13
+   "start": 2.124,
+   "end": 2.164
   },
   {
    "c": " ",
-   "start": 2.13,
-   "end": 2.21
+   "start": 2.164,
+   "end": 2.244
   },
   {
    "c": "a",
-   "start": 2.21,
-   "end": 2.29
+   "start": 2.244,
+   "end": 2.284
   },
   {
    "c": " ",
-   "start": 2.29,
-   "end": 2.37
+   "start": 2.284,
+   "end": 2.344
   },
   {
    "c": "t",
-   "start": 2.37,
-   "end": 2.45
+   "start": 2.344,
+   "end": 2.565
   },
   {
    "c": "o",
-   "start": 2.45,
-   "end": 2.53
+   "start": 2.565,
+   "end": 2.585
   },
   {
    "c": "w",
-   "start": 2.53,
-   "end": 2.61
+   "start": 2.585,
+   "end": 2.645
   },
   {
    "c": "e",
-   "start": 2.61,
-   "end": 2.69
+   "start": 2.645,
+   "end": 2.685
   },
   {
    "c": "l",
-   "start": 2.69,
-   "end": 2.77
+   "start": 2.685,
+   "end": 2.745
   },
   {
    "c": ".",
-   "start": 2.77,
-   "end": 2.957
+   "start": 2.745,
+   "end": 2.745
   },
   {
    "c": ".",
-   "start": 2.957,
-   "end": 3.143
+   "start": 2.745,
+   "end": 2.745
   },
   {
    "c": ".",
-   "start": 3.143,
-   "end": 3.33
+   "start": 2.745,
+   "end": 2.745
   },
   {
    "c": " ",
-   "start": 3.33,
-   "end": 3.41
+   "start": 2.745,
+   "end": 3.506
   },
   {
    "c": "a",
-   "start": 3.41,
-   "end": 3.49
+   "start": 3.506,
+   "end": 3.526
   },
   {
    "c": " ",
-   "start": 3.49,
-   "end": 3.57
+   "start": 3.526,
+   "end": 3.626
   },
   {
    "c": "c",
-   "start": 3.57,
-   "end": 3.634
+   "start": 3.626,
+   "end": 3.667
   },
   {
    "c": "l",
-   "start": 3.634,
-   "end": 3.698
+   "start": 3.667,
+   "end": 3.747
   },
   {
    "c": "e",
-   "start": 3.698,
-   "end": 3.762
+   "start": 3.747,
+   "end": 3.807
   },
   {
    "c": "a",
-   "start": 3.762,
-   "end": 3.826
+   "start": 3.807,
+   "end": 3.847
   },
   {
    "c": "n",
-   "start": 3.826,
-   "end": 3.89
+   "start": 3.847,
+   "end": 3.867
   },
   {
    "c": " ",
-   "start": 3.89,
-   "end": 3.97
+   "start": 3.867,
+   "end": 4.027
   },
   {
    "c": "o",
-   "start": 3.97,
-   "end": 4.023
+   "start": 4.027,
+   "end": 4.047
   },
   {
    "c": "n",
-   "start": 4.023,
-   "end": 4.077
+   "start": 4.047,
+   "end": 4.087
   },
   {
    "c": "e",
-   "start": 4.077,
-   "end": 4.13
+   "start": 4.087,
+   "end": 4.127
   },
   {
    "c": ".",
-   "start": 4.13,
-   "end": 4.37
+   "start": 4.127,
+   "end": 4.127
   },
   {
    "c": ".",
-   "start": 4.37,
-   "end": 4.61
+   "start": 4.127,
+   "end": 4.127
   },
   {
    "c": ".",
-   "start": 4.61,
-   "end": 4.85
+   "start": 4.127,
+   "end": 4.127
   },
   {
    "c": " ",
-   "start": 4.85,
-   "end": 4.93
+   "start": 4.127,
+   "end": 4.869
   },
   {
    "c": "f",
-   "start": 4.93,
-   "end": 4.983
+   "start": 4.869,
+   "end": 4.929
   },
   {
    "c": "o",
-   "start": 4.983,
-   "end": 5.037
+   "start": 4.929,
+   "end": 4.949
   },
   {
    "c": "r",
-   "start": 5.037,
-   "end": 5.09
+   "start": 4.949,
+   "end": 5.029
   },
   {
    "c": "g",
-   "start": 5.09,
-   "end": 5.143
+   "start": 5.029,
+   "end": 5.129
   },
   {
    "c": "e",
-   "start": 5.143,
-   "end": 5.197
+   "start": 5.129,
+   "end": 5.169
   },
   {
    "c": "t",
-   "start": 5.197,
-   "end": 5.25
+   "start": 5.169,
+   "end": 5.209
   },
   {
    "c": " ",
-   "start": 5.25,
-   "end": 5.33
+   "start": 5.209,
+   "end": 5.289
   },
   {
    "c": "i",
-   "start": 5.33,
-   "end": 5.37
+   "start": 5.289,
+   "end": 5.309
   },
   {
    "c": "t",
-   "start": 5.37,
-   "end": 5.41
+   "start": 5.309,
+   "end": 5.39
   },
   {
    "c": ".",
-   "start": 5.41,
-   "end": 5.73
+   "start": 5.39,
+   "end": 5.39
   }
  ],
  "matched": "letter for letter",
@@ -276,68 +276,335 @@
  "wordTimes": [
   {
    "w": "Kid,",
-   "start": 0.93,
-   "end": 1.25
+   "start": 1.022,
+   "end": 1.282
   },
   {
    "w": "get",
-   "start": 1.89,
-   "end": 1.97
+   "start": 1.883,
+   "end": 2.024
   },
   {
    "w": "me",
-   "start": 2.05,
-   "end": 2.13
+   "start": 2.084,
+   "end": 2.164
   },
   {
    "w": "a",
-   "start": 2.21,
-   "end": 2.29
+   "start": 2.244,
+   "end": 2.284
   },
   {
    "w": "towel...",
-   "start": 2.37,
-   "end": 2.77
+   "start": 2.344,
+   "end": 2.745
   },
   {
    "w": "a",
-   "start": 3.41,
-   "end": 3.49
+   "start": 3.506,
+   "end": 3.526
   },
   {
    "w": "clean",
-   "start": 3.57,
-   "end": 3.89
+   "start": 3.626,
+   "end": 3.867
   },
   {
    "w": "one...",
-   "start": 3.97,
-   "end": 4.13
+   "start": 4.027,
+   "end": 4.127
   },
   {
    "w": "forget",
-   "start": 4.93,
-   "end": 5.25
+   "start": 4.869,
+   "end": 5.209
   },
   {
    "w": "it.",
-   "start": 5.33,
-   "end": 5.41
+   "start": 5.289,
+   "end": 5.39
   }
  ],
  "timing": {
-  "passed": false,
-  "state": "not timed: the tool could not place the words",
-  "by": "the service's letter times as they came",
-  "why": "the tool is not sure of \"it.\" (score 0.001, at 5.45 to 5.49 s): its own score for the word is under 0.1",
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
   "rule": "kit/addenda/009, section 4 (M23)",
   "toleranceSeconds": 0.1,
   "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
-  "cut": "8f559e944451753e",
+  "cut": "e0cd97ca7fde32c9",
   "sound": {
    "from": 0.03,
-   "to": 5.51
+   "to": 5.4
   },
-  "firstWordAfterSound": 0.9
- }
+  "firstWordAfterSound": 0.992,
+  "movedBy": {
+   "start": {
+    "w": "forget",
+    "by": 0.121,
+    "timing": 4.99,
+    "tool": 4.869
+   },
+   "end": {
+    "w": "Kid,",
+    "by": 0.068,
+    "timing": 1.35,
+    "tool": 1.282
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": -0.018,
+   "end": -0.01
+  },
+  {
+   "c": " ",
+   "start": 0.91,
+   "end": 1.03
+  },
+  {
+   "c": "K",
+   "start": 1.03,
+   "end": 1.137
+  },
+  {
+   "c": "i",
+   "start": 1.137,
+   "end": 1.243
+  },
+  {
+   "c": "d",
+   "start": 1.243,
+   "end": 1.35
+  },
+  {
+   "c": ",",
+   "start": 1.35,
+   "end": 1.63
+  },
+  {
+   "c": " ",
+   "start": 1.63,
+   "end": 1.91
+  },
+  {
+   "c": "g",
+   "start": 1.91,
+   "end": 1.937
+  },
+  {
+   "c": "e",
+   "start": 1.937,
+   "end": 1.963
+  },
+  {
+   "c": "t",
+   "start": 1.963,
+   "end": 1.99
+  },
+  {
+   "c": " ",
+   "start": 1.99,
+   "end": 2.07
+  },
+  {
+   "c": "m",
+   "start": 2.07,
+   "end": 2.11
+  },
+  {
+   "c": "e",
+   "start": 2.11,
+   "end": 2.15
+  },
+  {
+   "c": " ",
+   "start": 2.15,
+   "end": 2.23
+  },
+  {
+   "c": "a",
+   "start": 2.23,
+   "end": 2.31
+  },
+  {
+   "c": " ",
+   "start": 2.31,
+   "end": 2.39
+  },
+  {
+   "c": "t",
+   "start": 2.39,
+   "end": 2.47
+  },
+  {
+   "c": "o",
+   "start": 2.47,
+   "end": 2.55
+  },
+  {
+   "c": "w",
+   "start": 2.55,
+   "end": 2.63
+  },
+  {
+   "c": "e",
+   "start": 2.63,
+   "end": 2.71
+  },
+  {
+   "c": "l",
+   "start": 2.71,
+   "end": 2.79
+  },
+  {
+   "c": ".",
+   "start": 2.79,
+   "end": 2.897
+  },
+  {
+   "c": ".",
+   "start": 2.897,
+   "end": 3.003
+  },
+  {
+   "c": ".",
+   "start": 3.003,
+   "end": 3.11
+  },
+  {
+   "c": " ",
+   "start": 3.11,
+   "end": 3.43
+  },
+  {
+   "c": "a",
+   "start": 3.43,
+   "end": 3.51
+  },
+  {
+   "c": " ",
+   "start": 3.51,
+   "end": 3.59
+  },
+  {
+   "c": "c",
+   "start": 3.59,
+   "end": 3.654
+  },
+  {
+   "c": "l",
+   "start": 3.654,
+   "end": 3.718
+  },
+  {
+   "c": "e",
+   "start": 3.718,
+   "end": 3.782
+  },
+  {
+   "c": "a",
+   "start": 3.782,
+   "end": 3.846
+  },
+  {
+   "c": "n",
+   "start": 3.846,
+   "end": 3.91
+  },
+  {
+   "c": " ",
+   "start": 3.91,
+   "end": 3.99
+  },
+  {
+   "c": "o",
+   "start": 3.99,
+   "end": 4.043
+  },
+  {
+   "c": "n",
+   "start": 4.043,
+   "end": 4.097
+  },
+  {
+   "c": "e",
+   "start": 4.097,
+   "end": 4.15
+  },
+  {
+   "c": ".",
+   "start": 4.15,
+   "end": 4.363
+  },
+  {
+   "c": ".",
+   "start": 4.363,
+   "end": 4.577
+  },
+  {
+   "c": ".",
+   "start": 4.577,
+   "end": 4.79
+  },
+  {
+   "c": " ",
+   "start": 4.79,
+   "end": 4.99
+  },
+  {
+   "c": "f",
+   "start": 4.99,
+   "end": 5.023
+  },
+  {
+   "c": "o",
+   "start": 5.023,
+   "end": 5.057
+  },
+  {
+   "c": "r",
+   "start": 5.057,
+   "end": 5.09
+  },
+  {
+   "c": "g",
+   "start": 5.09,
+   "end": 5.123
+  },
+  {
+   "c": "e",
+   "start": 5.123,
+   "end": 5.157
+  },
+  {
+   "c": "t",
+   "start": 5.157,
+   "end": 5.19
+  },
+  {
+   "c": " ",
+   "start": 5.19,
+   "end": 5.27
+  },
+  {
+   "c": "i",
+   "start": 5.27,
+   "end": 5.31
+  },
+  {
+   "c": "t",
+   "start": 5.31,
+   "end": 5.35
+  },
+  {
+   "c": ".",
+   "start": 5.35,
+   "end": 5.67
+  }
+ ]
 }

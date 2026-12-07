@@ -1,6 +1,6 @@
 {
-  "rows": 310,
-  "withFile": 550,
+  "rows": 311,
+  "withFile": 551,
   "first": [
     {
       "id": "B5.02",
@@ -3746,6 +3746,19 @@
       ]
     },
     {
+      "id": "H1.10",
+      "speaker": "Sal",
+      "spoken": "Kid, get me a towel... a clean one... forget it.",
+      "files": [
+        "public/audio/opus/voice/H1.10.ogg",
+        "public/audio/mp3/voice/H1.10.mp3"
+      ],
+      "reasons": [
+        "a voice row held by its peak (Decision B50): the file that ships measures -29.2 LUFS with its loudest sample at -9.6 dB. To reach mix.voiceLufs (-19) it would be turned up 10.2 dB; mix.truePeakMaxDb (-1) lets it be turned up 8.6 dB. It plays 1.6 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
+        "the first word starts late after the file's first sound (Decision B48): \"Kid,\" starts at 1.022 s, the file sounds from 0.03 s, 0.992 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+      ]
+    },
+    {
       "id": "H1.12",
       "speaker": "Donnie",
       "spoken": "Ahh! Cold! Okay, okay. I probably had that coming.",
@@ -3861,50 +3874,5 @@
     }
   ],
   "notMet": [],
-  "heldOut": [
-    {
-      "unit": "H1.10",
-      "rows": [
-        {
-          "id": "H1.10",
-          "speaker": "Sal",
-          "script": "Kid, get me a towel... a clean one... forget it.",
-          "cut": "audio/voice/cuts/H1.10.wav",
-          "cutOnDisk": true,
-          "take": "H1.10.take1.remake",
-          "inTheList": false,
-          "timing": {
-            "passed": false,
-            "state": "not timed: the tool could not place the words",
-            "why": "the tool is not sure of \"it.\" (score 0.001, at 5.45 to 5.49 s): its own score for the word is under 0.1"
-          }
-        }
-      ],
-      "by": "the lead's mail B2359 (2), Dec 7, 2026, 2:51 AM MT",
-      "record": "audio/records/talk.H1.10.md",
-      "takes": [
-        {
-          "file": "audio/voice/source/H1.10.take1.wav",
-          "onDisk": true,
-          "bought": "Dec 7, 2026, 2:23:23 AM MT",
-          "sceneHeard": "Kid, give me a towel. A clean one. Forget it.",
-          "heard": [
-            {
-              "id": "H1.10",
-              "script": "Kid, get me a towel... a clean one... forget it.",
-              "small": "Kid, give me a towel. A clean one. Forget it.",
-              "medium": "Kid, give me a towel. A clean one. Forget it."
-            }
-          ]
-        },
-        {
-          "file": "audio/voice/source/H1.10.take1.remake.wav",
-          "onDisk": true,
-          "bought": "Dec 7, 2026, 2:23:55 AM MT",
-          "sceneHeard": "Kid, get me a towel, a clean one. Forget it.",
-          "heard": []
-        }
-      ]
-    }
-  ]
+  "heldOut": []
 }
