@@ -1,0 +1,104 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/white_two_readers.py",
+ "named": {
+  "still": "held26.3.named.rough.png",
+  "sha256": "d1861b991a506bae44fae01efdd5e814bac8b72475b75bf09d44bbf3210360b3",
+  "headSha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+  "checkout": "131f55d0cabe5d1c092b0ce4602cc10918bb62f8"
+ },
+ "marked": {
+  "still": "held26.3.nwb.rough.png",
+  "sha256": "8390e4cc73681282bd963e33ec2912f8e9a53fbf7c415c0535a886698d82bcfc",
+  "headSha256": "6357f8b64f60f840fda3bc633a4d67a7809294081f281c211458ce6514934c5d"
+ },
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 26.3
+ },
+ "tier": "rough",
+ "eyesFromThePicturesLeft": [
+  {
+   "thisFoldersReader": {
+    "whitePx": 194,
+    "middleLum": 100.4,
+    "lowestTenthAndHighestTenth": [
+     81.3,
+     173.7
+    ]
+   },
+   "box": [
+    551,
+    290,
+    619,
+    346
+   ],
+   "whitePxInTheBox": 194,
+   "theLightsBuildersRule": {
+    "gate 95 to 215": {
+     "pxThatPass": 1558,
+     "middleLum": 157.7,
+     "ofThemOnTheWhite": 112,
+     "theirMiddleLum": 143.5,
+     "ofThemNotOnTheWhite": 1446,
+     "theirMiddleLum_": 158.5,
+     "whitePxOfTheBoxLeftOut": 82
+    },
+    "gate 80 to 215": {
+     "pxThatPass": 2249,
+     "middleLum": 131.7,
+     "ofThemOnTheWhite": 180,
+     "theirMiddleLum": 106.3,
+     "ofThemNotOnTheWhite": 2069,
+     "theirMiddleLum_": 133.8,
+     "whitePxOfTheBoxLeftOut": 14
+    }
+   }
+  },
+  {
+   "thisFoldersReader": {
+    "whitePx": 209,
+    "middleLum": 99.9,
+    "lowestTenthAndHighestTenth": [
+     83.2,
+     155.8
+    ]
+   },
+   "box": [
+    666,
+    289,
+    734,
+    345
+   ],
+   "whitePxInTheBox": 209,
+   "theLightsBuildersRule": {
+    "gate 95 to 215": {
+     "pxThatPass": 1272,
+     "middleLum": 156.1,
+     "ofThemOnTheWhite": 136,
+     "theirMiddleLum": 108.0,
+     "ofThemNotOnTheWhite": 1136,
+     "theirMiddleLum_": 160.0,
+     "whitePxOfTheBoxLeftOut": 73
+    },
+    "gate 80 to 215": {
+     "pxThatPass": 1649,
+     "middleLum": 139.5,
+     "ofThemOnTheWhite": 195,
+     "theirMiddleLum": 101.1,
+     "ofThemNotOnTheWhite": 1454,
+     "theirMiddleLum_": 144.1,
+     "whitePxOfTheBoxLeftOut": 14
+    }
+   }
+  }
+ ]
+}
