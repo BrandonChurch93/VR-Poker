@@ -1,0 +1,131 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/point_normal_against_his.py",
+ "his": {
+  "sha256": "dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03",
+  "neverInGit": true
+ },
+ "head": {
+  "file": "al0.25.glb",
+  "sha256": "c9bdb72efaba2e7ea3e1b704c4537c9a4673d35078ddfa042901da2f36fa5f02"
+ },
+ "unit": "mm, degrees",
+ "points": {
+  "1457": {
+   "place": [
+    104.76,
+    -31.01,
+    -83.49
+   ],
+   "part": 0,
+   "stored": [
+    0.7265,
+    -0.652,
+    0.217
+   ],
+   "hisNearestPoint": {
+    "off": 0.05,
+    "hisNormal": [
+     0.4949,
+     -0.8367,
+     0.2345
+    ],
+    "storedToHis": 17.1
+   },
+   "roughSkinRows": [
+    1339,
+    1340,
+    1376,
+    3048,
+    3050,
+    6097
+   ],
+   "roughRowsLongestSide": [
+    7.5,
+    12.3,
+    17.8,
+    15.5,
+    17.8,
+    17.3
+   ],
+   "roughRowsMean": [
+    0.9924,
+    0.0332,
+    0.1184
+   ],
+   "storedToTheRoughRowsMean": 43.5,
+   "hisToTheRoughRowsMean": 60.6,
+   "hisRowsMeanWithin": {
+    "0.5": {
+     "hisRows": 10,
+     "meanNormal": [
+      0.6612,
+      -0.724,
+      0.1966
+     ],
+     "toStored": 5.7,
+     "toTheRoughRowsMean": 49.0
+    },
+    "1": {
+     "hisRows": 37,
+     "meanNormal": [
+      0.6401,
+      -0.7346,
+      0.2251
+     ],
+     "toStored": 6.9,
+     "toTheRoughRowsMean": 50.4
+    },
+    "2": {
+     "hisRows": 138,
+     "meanNormal": [
+      0.7607,
+      -0.6062,
+      0.2322
+     ],
+     "toStored": 3.4,
+     "toTheRoughRowsMean": 40.3
+    },
+    "3": {
+     "hisRows": 279,
+     "meanNormal": [
+      0.8215,
+      -0.5171,
+      0.2402
+     ],
+     "toStored": 9.6,
+     "toTheRoughRowsMean": 34.3
+    },
+    "5": {
+     "hisRows": 599,
+     "meanNormal": [
+      0.8917,
+      -0.3945,
+      0.2219
+     ],
+     "toStored": 17.6,
+     "toTheRoughRowsMean": 26.1
+    },
+    "8": {
+     "hisRows": 1509,
+     "meanNormal": [
+      0.9511,
+      -0.2475,
+      0.1846
+     ],
+     "toStored": 26.8,
+     "toTheRoughRowsMean": 16.7
+    }
+   },
+   "hisOverThePointsOwnShareOfItsRoughRows": {
+    "hisRows": 2277,
+    "meanNormal": [
+     0.9283,
+     -0.1215,
+     0.3515
+    ],
+    "toStored": 33.9,
+    "toTheRoughRowsMean": 16.5
+   }
+  }
+ }
+}
