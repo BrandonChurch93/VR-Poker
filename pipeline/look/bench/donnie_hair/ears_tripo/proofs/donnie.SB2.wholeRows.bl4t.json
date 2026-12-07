@@ -1,0 +1,170 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/breaks_whole_rows.py",
+ "parts": "pipeline/look/bench/donnie_hair/ears_tripo/proofs/donnie.SB2.parts.bl4t.json",
+ "wideWay": "pipeline/look/bench/donnie_hair/ears_tripo/proofs/donnie.SB2wide.way.bl4t.reckoned.json",
+ "wideParts": "pipeline/look/bench/donnie_hair/ears_tripo/proofs/donnie.SB2wide.parts.bl4t.json",
+ "head": "/tmp/earp/d3/bl4t.glb",
+ "headSha256": "518ec66928a0994af0ead12ac9af54fb41affbb2b822f0395cdbb3dac4a65f10",
+ "still": "landed.rough.x3.rest.rest.png",
+ "grownBox": [
+  1150,
+  640,
+  1320,
+  820
+ ],
+ "barDeg": 15.7,
+ "edgesUnderRowBLsBox": 192,
+ "ofThemFoundOnTheGrownBox": 192,
+ "notFound": [],
+ "rowsOfThoseEdges": 154,
+ "ofThemCutByTheGrownBoxsOwnRim": 0,
+ "largestBreakDeg_rowsFittedWhole": 80.6,
+ "atEdge": [
+  4976,
+  6730
+ ],
+ "atOrOverTheBar": 5,
+ "at10OrOver": 7,
+ "underTheBar": false,
+ "largestBreakDeg_byTheBoxsOwnPx_theFirstReading": 86.7,
+ "theSixLargest": [
+  {
+   "edge": [
+    4976,
+    6730
+   ],
+   "rows": [
+    11943,
+    11944
+   ],
+   "rowsPxWhole": [
+    10,
+    6
+   ],
+   "breakDeg_rowsFittedWhole": 80.6,
+   "breakDeg_byTheBoxsOwnPx": 74.1,
+   "foldDeg": 18.2,
+   "laidFlat": {
+    "ofTheFilesSlope": 6.6,
+    "ofTheFlatSlopeOfTheCounts": -4.8,
+    "ofTheSlopeAsDrawnAtTheMiddles": 22.2
+   },
+   "lengthMm": 6.3
+  },
+  {
+   "edge": [
+    6730,
+    6770
+   ],
+   "rows": [
+    11942,
+    11944
+   ],
+   "rowsPxWhole": [
+    12,
+    6
+   ],
+   "breakDeg_rowsFittedWhole": 73.5,
+   "breakDeg_byTheBoxsOwnPx": 86.7,
+   "foldDeg": 10.3,
+   "laidFlat": {
+    "ofTheFilesSlope": 17.7,
+    "ofTheFlatSlopeOfTheCounts": 1.6,
+    "ofTheSlopeAsDrawnAtTheMiddles": 17.5
+   },
+   "lengthMm": 0.8
+  },
+  {
+   "edge": [
+    6669,
+    6670
+   ],
+   "rows": [
+    11487,
+    11496
+   ],
+   "rowsPxWhole": [
+    8,
+    14
+   ],
+   "breakDeg_rowsFittedWhole": 61.5,
+   "breakDeg_byTheBoxsOwnPx": 75.4,
+   "foldDeg": 48.8,
+   "laidFlat": {
+    "ofTheFilesSlope": 3.5,
+    "ofTheFlatSlopeOfTheCounts": 2.2,
+    "ofTheSlopeAsDrawnAtTheMiddles": 8.0
+   },
+   "lengthMm": 4.9
+  },
+  {
+   "edge": [
+    6788,
+    6828
+   ],
+   "rows": [
+    11529,
+    11536
+   ],
+   "rowsPxWhole": [
+    10,
+    6
+   ],
+   "breakDeg_rowsFittedWhole": 35.3,
+   "breakDeg_byTheBoxsOwnPx": 35.3,
+   "foldDeg": 15.7,
+   "laidFlat": {
+    "ofTheFilesSlope": -5.8,
+    "ofTheFlatSlopeOfTheCounts": -7.9,
+    "ofTheSlopeAsDrawnAtTheMiddles": -6.9
+   },
+   "lengthMm": 4.8
+  },
+  {
+   "edge": [
+    4817,
+    6683
+   ],
+   "rows": [
+    11361,
+    11512
+   ],
+   "rowsPxWhole": [
+    23,
+    14
+   ],
+   "breakDeg_rowsFittedWhole": 26.6,
+   "breakDeg_byTheBoxsOwnPx": 26.6,
+   "foldDeg": 37.8,
+   "laidFlat": {
+    "ofTheFilesSlope": 13.4,
+    "ofTheFlatSlopeOfTheCounts": 13.0,
+    "ofTheSlopeAsDrawnAtTheMiddles": 15.2
+   },
+   "lengthMm": 4.5
+  },
+  {
+   "edge": [
+    6688,
+    6729
+   ],
+   "rows": [
+    11364,
+    11365
+   ],
+   "rowsPxWhole": [
+    21,
+    24
+   ],
+   "breakDeg_rowsFittedWhole": 10.6,
+   "breakDeg_byTheBoxsOwnPx": 9.7,
+   "foldDeg": 5.4,
+   "laidFlat": {
+    "ofTheFilesSlope": 1.0,
+    "ofTheFlatSlopeOfTheCounts": -4.7,
+    "ofTheSlopeAsDrawnAtTheMiddles": -4.5
+   },
+   "lengthMm": 4.1
+  }
+ ]
+}

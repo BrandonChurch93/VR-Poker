@@ -2,7 +2,7 @@
 """bl4 (Donnie, B2501 (3)): a TRIAL copy of a head whose large all-hair rows in a zone are SPLIT into smaller rows that FOLLOW A CURVE. Bound nowhere.
 
   python3 -B hair_rows_curved_split_trial.py --head in.glb --his his.inframe.glb --out trial.glb --zone x0,x1,y0,y1,z0,z1 --minLen 8 --json out.json
-          [--passes 4] [--maxMoveMm 1.5] [--hisSmoothMm 0] [--barPoints 8000] [--keepTexels] [--mesh head] [--hair 6]
+          [--passes 4] [--maxMoveMm 1.5] [--hisSmoothMm 0] [--barPoints 8000] [--keepTexels] [--ownSide] [--mesh head] [--hair 6]
 
 WHY (edge_break_parts.py): the corners of the strands' lines at the zone are chiefly FOLDS of the hair's shape (two flat rows standing 24 to 72 degrees to each
 other, seen from the side), not breaks of the count; rows split FLAT (hair_rows_split_trial.py) do not change a fold.
@@ -23,6 +23,12 @@ WHAT, by the lead's terms:
    texel whose middle lies under such a row is decoded in the OLD frame at its place (the old row, the old normals) and written again in the NEW frame, so that
    the direction the page lights it by stays what it was (a direction lower than 0.1 over the new frame is lifted to 0.1 and counted). Texels under no row within
    1.5 texels of those take the nearest of them. No relief is baked anew and no other picture is touched.
+--ownSide (for a zone that holds the hair sheet's HEM: the wall rows at its rim, whose stored normals are the sheet's and stand some 90 degrees off their own
+faces, and the UNDER copy of the rim, whose points lie at the places of the upper ones with the normals turned over): (a) an edge any of whose rows is a HEM row
+(its face over 60 degrees off each of its three points' stored normals) is NOT split, so the hem and the sheet's border stay as they are; (b) a point's normal
+is reckoned from the rows of ITS OWN SIDE only (those whose face stands within 60 degrees of the normal the point had), points at one place counted as one only
+where their normals agree; a point with no row of its own side keeps its normal. Without it (as first written) the upper and the under points of one place were
+reckoned as one and hem rows were counted: SEEN on bl4s, 6 old points turned over 90 degrees.
 The tool STOPS without writing if the points would pass --barPoints. The old points keep their numbers and every value but the normal; the old bytes stay unread.
 TOLD: points and rows before and after; per pass the edges split; the new points by road (his surface, the curve), how far each stands off its edge's middle and
 off the old shape (least, median, most, how many drawn back); how far the zone's OLD points stand off his surface; how far the old points' normals turned; the
@@ -57,14 +63,24 @@ def add_view(J, B, raw, target=None):
     if target: v['target'] = target
     B.extend(raw); J['bufferViews'].append(v); return len(J['bufferViews']) - 1
 
-def reckon_normals(P, T, pid, which):
+def sides(P, N):
+    """a number per point: points at one place whose normals agree (within 90 degrees of the first of them) share it"""
+    place = {}; gid = np.zeros(len(P), np.int64); reps = []
+    for i in range(len(P)):
+        lst = place.setdefault(tuple(np.round(P[i], 6)), [])
+        for k in lst:
+            if reps[k] @ N[i] > 0: gid[i] = k; break
+        else: reps.append(N[i]); lst.append(len(reps) - 1); gid[i] = len(reps) - 1
+    return gid
+
+def reckon_normals(P, T, pid, which, ref=None):
     """for the places named by which (a bool per point): the unit sum of the face normals of every row at the place, each weighted by its angle there"""
     acc = {}; fn = unit(np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]))
     for r in np.nonzero(which[T].any(1))[0]:
         t = T[r]
         for q in range(3):
             i = t[q]
-            if not which[i]: continue
+            if not which[i] or (ref is not None and fn[r] @ ref[i] <= 0.5): continue
             e1 = unit(P[t[(q + 1) % 3]] - P[i]); e2 = unit(P[t[(q + 2) % 3]] - P[i]); ang = float(np.arccos(np.clip(e1 @ e2, -1, 1))); acc[pid[i]] = acc.get(pid[i], 0) + fn[r] * ang
     return acc
 
@@ -76,7 +92,7 @@ def places(P):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--his', required=True); ap.add_argument('--out', required=True); ap.add_argument('--zone', required=True); ap.add_argument('--minLen', type=float, required=True)
     ap.add_argument('--json', required=True); ap.add_argument('--passes', type=int, default=4); ap.add_argument('--maxMoveMm', type=float, default=1.5); ap.add_argument('--hisSmoothMm', type=float, default=0.0); ap.add_argument('--barPoints', type=int, default=8000)
-    ap.add_argument('--keepTexels', action='store_true'); ap.add_argument('--mesh', default='head'); ap.add_argument('--hair', type=int, default=6); a = ap.parse_args()
+    ap.add_argument('--keepTexels', action='store_true'); ap.add_argument('--ownSide', action='store_true'); ap.add_argument('--mesh', default='head'); ap.add_argument('--hair', type=int, default=6); a = ap.parse_args()
     sha = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest(); J, B = g.load(a.head); mi, pr = g.mesh(J, B, a.mesh); at = pr['attributes']; z = [float(v) / 1000 for v in a.zone.split(',')]; cap = a.maxMoveMm / 1000
     A = {k: g.acc(J, B, i) for k, i in at.items()}; T = g.acc(J, B, pr['indices']).reshape(-1, 3).astype(np.int64); n0, r0 = len(A['POSITION']), len(T); T0 = T.copy()
     S = [g.acc(J, B, t['POSITION']).astype(np.float64) for t in pr.get('targets', [])]; V = {k: v.astype(np.float64) for k, v in A.items()}; P0 = V['POSITION'].copy(); N0 = V['NORMAL'].copy(); UV0 = V['TEXCOORD_0'].copy()
@@ -104,10 +120,10 @@ def main():
     par = np.arange(r0); passes = []; roads = []; offMid = []; offOld = []; drawnBack = 0; Ncur = unit(N0)
     for ps in range(a.passes):
         P = V['POSITION']; part = V['_PART'].ravel(); pid = places(P); inz = inzone(P); allhair = (np.round(part[T]) == a.hair).all(1)
-        ok = {}; ve = {}
+        ok = {}; ve = {}; fnow = unit(np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]])); hem = (np.einsum('ij,ikj->ik', fnow, Ncur[T]) <= 0.5).all(1) if a.ownSide else np.zeros(len(T), bool)
         for r, t in enumerate(T):
             for u, v in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])):
-                k = (min(pid[u], pid[v]), max(pid[u], pid[v])); ok[k] = ok.get(k, True) and bool(allhair[r]); ve.setdefault(k, set()).add((min(u, v), max(u, v)))
+                k = (min(pid[u], pid[v]), max(pid[u], pid[v])); ok[k] = ok.get(k, True) and bool(allhair[r]) and not hem[r]; ve.setdefault(k, set()).add((min(u, v), max(u, v)))
         mid = {}; new = {k: [] for k in V}; newS = [[] for _ in S]; newN = []; nn = len(P)
         for k in sorted(ve):
             if not ok[k]: continue
@@ -148,13 +164,26 @@ def main():
         for q in V: V[q] = np.vstack([V[q], np.array(new[q]).reshape(len(new[q]), -1)])
         S = [np.vstack([s, np.array(ns)]) for s, ns in zip(S, newS)]; T = np.array(T2, np.int64); par = np.array(par2, np.int64); passes.append({'pass': ps + 1, 'edgesSplit_pointsAdded': len(mid), 'rowsAfter': int(len(T))})
         # the normals the next pass's curves leave by: the new points' reckoned from the rows as they now stand; the old points keep the file's until the end
-        P = V['POSITION']; pid = places(P); isnew = np.arange(len(P)) >= n0; accn = reckon_normals(P, T, pid, isnew); Ncur = np.vstack([Ncur, np.zeros((len(P) - len(Ncur), 3))])
-        for i in np.nonzero(isnew)[0]: Ncur[i] = unit(accn[pid[i]])
+        P = V['POSITION']; isnew = np.arange(len(P)) >= n0
+        if a.ownSide:
+            Ncur = np.vstack([Ncur, unit(V['NORMAL'][len(Ncur):])]); gid = sides(P, Ncur); accn = reckon_normals(P, T, gid, isnew, Ncur)
+            for i in np.nonzero(isnew)[0]:
+                if gid[i] in accn and np.linalg.norm(accn[gid[i]]) > 1e-9: Ncur[i] = unit(accn[gid[i]])
+        else:
+            pid = places(P); accn = reckon_normals(P, T, pid, isnew); Ncur = np.vstack([Ncur, np.zeros((len(P) - len(Ncur), 3))])
+            for i in np.nonzero(isnew)[0]: Ncur[i] = unit(accn[pid[i]])
     P = V['POSITION']; n1 = len(P); assert n1 < 65536; part = V['_PART'].ravel(); pid = places(P); allhair = (np.round(part[T]) == a.hair).all(1)
     # the zone's normals anew: every place in the zone that only all-hair rows meet
     onlyHair = np.ones(pid.max() + 1, bool); np.logical_and.at(onlyHair, pid[T].reshape(-1), np.repeat(allhair, 3)); used = np.zeros(pid.max() + 1, bool); used[pid[T].reshape(-1)] = True
-    which = inzone(P) & onlyHair[pid] & used[pid]; accn = reckon_normals(P, T, pid, which); N1 = V['NORMAL'].copy()
-    for i in np.nonzero(which)[0]: N1[i] = unit(accn[pid[i]])
+    which = inzone(P) & onlyHair[pid] & used[pid]; N1 = V['NORMAL'].copy(); keptOwn = 0
+    if a.ownSide:
+        Nref = np.vstack([unit(N0), Ncur[n0:]]) if n1 > n0 else unit(N0); gid = sides(P, Nref); accn = reckon_normals(P, T, gid, which, Nref)
+        for i in np.nonzero(which)[0]:
+            if gid[i] in accn and np.linalg.norm(accn[gid[i]]) > 1e-9: N1[i] = unit(accn[gid[i]])
+            else: keptOwn += 1
+    else:
+        accn = reckon_normals(P, T, pid, which)
+        for i in np.nonzero(which)[0]: N1[i] = unit(accn[pid[i]])
     V['NORMAL'] = N1; oldTurn = np.degrees(np.arccos(np.clip((unit(N0[which[:n0]]) * N1[:n0][which[:n0]]).sum(1), -1, 1)))
     # the normal picture re-expressed under every row with a point whose normal changed
     mat = J['materials'][pr['material']]; Vw = J['bufferViews']; tx = mat['normalTexture']; ni = J['images'][J['textures'][tx['index']]['source']]; tex = {'done': False}
@@ -217,7 +246,7 @@ def main():
            'newPlaces': len(roads), 'newPlacesOnHisSurface': roads.count('his'), 'newPlacesOnTheCurveBetweenTheEndsNormals': roads.count('curve'), 'newPlacesDrawnBackToTheCap': drawnBack,
            'newPlacesOffTheirEdgesMiddleMm_leastMedianMost': three(offMid), 'newPlacesOffTheOldShapeMm_leastMedianMost': three(offOld), 'noOldPointMoved': bool(np.array_equal(V['POSITION'][:n0].astype(np.float32), A['POSITION'])),
            'theZonesOldHairPoints': int(len(oldOff)), 'theirDistanceFromHisSurfaceMm_leastMedianMost': three(oldOff), 'placesWhoseNormalIsReckonedAnew_points': int(which.sum()), 'ofThemOldPoints': int(which[:n0].sum()),
-           'oldPointsNormalsTurnedDeg_leastMedianMost': three(oldTurn), 'theNormalPicture': tex, 'newPointsMovedByAShape_summedOverShapes': moved, 'allHairRowsWhollyInTheZone': int(len(zr)),
+           'oldPointsNormalsTurnedDeg_leastMedianMost': three(oldTurn), 'ownSide': bool(a.ownSide), 'pointsWithNoRowOfTheirOwnSide_normalKept': keptOwn, 'theNormalPicture': tex, 'newPointsMovedByAShape_summedOverShapes': moved, 'allHairRowsWhollyInTheZone': int(len(zr)),
            'theirAreaMm2_leastMeanMost': [round(float(v), 1) for v in (area(zr).min(), area(zr).mean(), area(zr).max())] if len(zr) else None,
            'longestAllHairEdgeLeftInTheZoneMm': round(float(np.linalg.norm(P[E[:, 0]] - P[E[:, 1]], axis=1).max() * 1000), 2) if len(E) else None, 'aTrialCopy_boundNowhere': True}
     json.dump(out, open(a.json, 'w'), indent=1); print(json.dumps({k: v for k, v in out.items() if k not in ('head', 'his', 'trial')}, indent=0))
