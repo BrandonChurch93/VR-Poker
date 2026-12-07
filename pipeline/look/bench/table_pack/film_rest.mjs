@@ -47,6 +47,7 @@ try {
     // Every draw, by what it is.
     const all = { draws: 0, hookedMain: 0, hookedShadow: 0, rest: 0 };
     const rest = {};
+    const uncounted = {}; // calls of renderBufferDirect after which the renderer's own count stood still
     const heads = {};
     let mark = null; // set by a shape's hook just before its draw
     const undo = [];
@@ -81,14 +82,21 @@ try {
         ].join(" | ");
         rest[k] = (rest[k] ?? 0) + 1;
       }
-      return direct.call(this, camera, sc, geometry, material, object, group);
+      const before = renderer.info.render.calls;
+      const given = direct.call(this, camera, sc, geometry, material, object, group);
+      if (renderer.info.render.calls === before) {
+        const idx = geometry.index, pos = geometry.attributes?.position;
+        const k = `${inScene.has(object) ? path(object) : "not in the scene: " + object.type} | ${m && m.o === object ? m.kind + (m.light ? " of " + m.light : "") : "no hook"} | geometry ${geometry.type}, index ${idx ? idx.count : "none"}, positions ${pos ? pos.count : "none"}, drawRange ${geometry.drawRange.start}+${geometry.drawRange.count}${group ? `, group ${group.start}+${group.count}` : ""}${object.isInstancedMesh ? `, instances ${object.count}` : ""} | material ${material.type}${material.name ? " " + material.name : ""}`;
+        uncounted[k] = (uncounted[k] ?? 0) + 1;
+      }
+      return given;
     };
     const hooked = v.still(view, frame);
     const stats = v.stats();
     if (ownDirect) renderer.renderBufferDirect = direct; else delete renderer.renderBufferDirect;
     for (const u of undo) u();
     const again = v.still(view, frame);
-    return { frames: v.info().take.frames, plainStats, stats, all, rest, heads, shadowType: renderer.shadowMap.type, lights: [...lights.values()], sameWithHooks: plain === hooked, sameAfter: plain === again, png: plain };
+    return { frames: v.info().take.frames, plainStats, stats, all, rest, uncounted, heads, shadowType: renderer.shadowMap.type, lights: [...lights.values()], sameWithHooks: plain === hooked, sameAfter: plain === again, png: plain };
   }, { seed: cfg.seed, PRESET: preset, view, frame });
   if (got.error) throw new Error(got.error);
   const png = Buffer.from(got.png.slice(got.png.indexOf(",") + 1), "base64");
