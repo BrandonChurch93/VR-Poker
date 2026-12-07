@@ -1362,7 +1362,7 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 16.5,
+    "longestMm": 16.6,
     "beforeGrab": {
      "stepsOver": 0,
      "longestMm": 15.1
@@ -1373,7 +1373,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 16.5
+     "longestMm": 16.6
     },
     "rest": {
      "stepsOver": 0,
@@ -1421,10 +1421,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 21.9,
+    "longestMm": 22.1,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 20.8
+     "longestMm": 20.9
     },
     "between": {
      "stepsOver": 0,
@@ -1432,7 +1432,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 21.9
+     "longestMm": 22.1
     },
     "rest": {
      "stepsOver": 0,
@@ -1480,10 +1480,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 28.5,
+    "longestMm": 28.7,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 27.8
+     "longestMm": 28
     },
     "between": {
      "stepsOver": 0,
@@ -1491,7 +1491,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 28.5
+     "longestMm": 28.7
     },
     "rest": {
      "stepsOver": 0,
@@ -2896,7 +2896,7 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 16.5,
+    "longestMm": 16.6,
     "beforeGrab": {
      "stepsOver": 0,
      "longestMm": 15.1
@@ -2907,7 +2907,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 16.5
+     "longestMm": 16.6
     },
     "rest": {
      "stepsOver": 0,
@@ -2955,10 +2955,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 21.9,
+    "longestMm": 22.1,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 20.8
+     "longestMm": 20.9
     },
     "between": {
      "stepsOver": 0,
@@ -2966,7 +2966,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 21.9
+     "longestMm": 22.1
     },
     "rest": {
      "stepsOver": 0,
@@ -3014,10 +3014,10 @@
    },
    "L": {
     "stepsOver": 0,
-    "longestMm": 28.5,
+    "longestMm": 28.7,
     "beforeGrab": {
      "stepsOver": 0,
-     "longestMm": 27.8
+     "longestMm": 28
     },
     "between": {
      "stepsOver": 0,
@@ -3025,7 +3025,7 @@
     },
     "afterBack": {
      "stepsOver": 0,
-     "longestMm": 28.5
+     "longestMm": 28.7
     },
     "rest": {
      "stepsOver": 0,
