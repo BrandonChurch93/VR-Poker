@@ -3075,3 +3075,26 @@ Heads drawn from: the join's cea01a8e27f392a62b5022717a608da850ad9936. Scratches
   economy-stress 12 of 12, 72.82 s; playthrough 6 of 6, 46.17 s. Pushed 4:17 AM.
 - UNKNOWN: which still the lead called p1 (not in these notes); what an eye loses of a struck figure; the headset.
 - Free: 1419 MB.
+
+## 4:19 AM MT, Dec 7 — the struck 8's openings on two rough stills, by pixels (for the lead's choice on the strike)
+
+Heads: the still of today's line is the one from u5 93f473b6 (cea01a8e + b0694b34; sent to the lead 3:49 AM, sha256
+37176bec…). The other is from scratch b916f8d7 = cea01a8e + a trial commit 13b2e515 (3291f400 with SALE_STRIKE from
+0.97 to 0.999; NOT on the branch; the ink row fails on it), clean, 0 changes; sha256 f06a0766…; sent to the lead
+4:18 AM. Neither is committed. Both: 1280 by 720, eyes, the lens aimed at the lying card, 25 px a degree.
+
+- 3291f400 pushed 4:16 AM (the entry above says 4:17), this file's commit over it.
+- MEASURED: the two stills differ in 206 px, all in two boxes: the whiskey's $15 (x 616 to 656, y 336 to 349) and
+  the beer's $8 (x 520 to 553, y 375 to 387).
+- MEASURED, the beer's struck 8 (x 537 to 542, y 380 to 385; about 7 px wide and high), lightest px inside each
+  opening as a part of the paper beside it (paper 0.648 linear on both):
+    today's line (0.66 to 0.74):  upper 0.03, lower 0.86. The band's row (y 381) is 0.01 to 0.10 across the figure.
+    the trial (0.97 to 0.999):    upper 0.89, lower 0.86. The band is one row (y 379) over the 8's head, 0.24 to 0.41.
+- So the measure's 0.31 of the upper opening's height kept is, on the still, an opening with no px lighter than
+  0.03 of the paper: about 2 px of opening height at this size, of which 0.6 px stays.
+- STATED, my own look at a 10x crop, not a fresh eye: on the trial the figures stand whole with a line over them.
+  UNKNOWN: whether a reader calls that struck; what a reader names the 8 on either; the headset.
+- Reported to the lead 4:17 and 4:18 AM: no line of 0.13 of the type within the digits' height meets the ink row
+  and the openings' row and stays off the waist; the choice among today's line, the heads' line and a thinner
+  line is the lead's. Nothing in the drawer is changed.
+- Free: 1416 MB.
