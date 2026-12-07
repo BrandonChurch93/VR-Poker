@@ -1092,3 +1092,28 @@ describe("Donnie's rough head at point 1457: the hair's builder's rows C and SP 
     expect(h.rowSP.lighterPx).toBeLessThanOrEqual(doc.rowSP.barPx);
   });
 });
+
+/*
+ * B2174 (1), (2), rows first. B1945's row, at the lead's 1 degree: with the look held on the player, each eyeball's forward against its
+ * own line to the seat, read on the page (eye_aim.py reads the ball's world turn out of the still's record and the ball's forward out
+ * of the file). The lead's ruling: the files stay (row (a) above, with no look laid, stays at 0.5 mm) and the aim takes off each ball's
+ * own angle when a look is laid; the patch of that is the faces' owner's to lay. eye_aim_at_the_held_look_row.json names, per tier, the
+ * reading that stands (its head's sha256 must be this folder's file's, and it says which checkout the page was drawn from). It says
+ * nothing of how an eye looks.
+ */
+describe("Donnie's eyes: held on the player, each eyeball's forward lies within 1 degree of its line to the seat (B1945, B2174 (2))", () => {
+  const index = existsSync(`${DIR}/eye_aim_at_the_held_look_row.json`) ? JSON.parse(readFileSync(`${DIR}/eye_aim_at_the_held_look_row.json`, "utf8")) : {};
+  for (const tier of ["rough", "film"]) {
+    it(`${tier}: each ball's forward no more than 1 degree from its line to the seat, on the page's own still`, () => {
+      const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+      const name = index[tier];
+      expect(name && existsSync(`${DIR}/${name}`), `eye_aim_at_the_held_look_row.json names no reading for ${tier}`).toBeTruthy();
+      const doc = JSON.parse(readFileSync(`${DIR}/${name}`, "utf8"));
+      expect(doc.head.sha256, `the reading ${name} is of another head file than this folder's ${tier} (sha256 ${own.slice(0, 8)})`).toBe(own);
+      const L = doc.onThePage.eyes.eyeball_L, R = doc.onThePage.eyes.eyeball_R;
+      console.log(`donnie tripo head, ${tier}, sha256 ${own.slice(0, 8)}, look held on the player, page of checkout ${doc.onThePage.checkout.commit} (${doc.onThePage.checkout.filesThatDifferFromTheCommit} files differ): eyeball_L's forward ${L.angleToTheLineToTheSeatDeg} deg from its line to the seat, eyeball_R's ${R.angleToTheLineToTheSeatDeg} deg (bar 1); the turn the page had set: L ${L.theTurnThePageHadSetDeg.toHisLeft} deg to his left, R ${R.theTurnThePageHadSetDeg.toHisLeft}; reader eye_aim.py`);
+      expect(L.angleToTheLineToTheSeatDeg).toBeLessThanOrEqual(1);
+      expect(R.angleToTheLineToTheSeatDeg).toBeLessThanOrEqual(1);
+    });
+  }
+});
