@@ -1,0 +1,821 @@
+{
+ "id": "G4.19",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.G4.m11",
+ "take": "rest.G4.m11.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[panic, then honest] Not the bottles! Not the... it's fine. There's nothing good up there.",
+ "scene": {
+  "file": "audio/voice/source/rest.G4.m11.take1.wav",
+  "start": 3.59,
+  "end": 8.04
+ },
+ "seconds": 4.45,
+ "words": {
+  "start": -0.15,
+  "end": 4.41
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.08,
+   "end": 0.08
+  },
+  {
+   "c": "N",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "c": "o",
+   "start": 0.16,
+   "end": 0.241
+  },
+  {
+   "c": "t",
+   "start": 0.241,
+   "end": 0.261
+  },
+  {
+   "c": " ",
+   "start": 0.261,
+   "end": 0.321
+  },
+  {
+   "c": "t",
+   "start": 0.321,
+   "end": 0.341
+  },
+  {
+   "c": "h",
+   "start": 0.341,
+   "end": 0.361
+  },
+  {
+   "c": "e",
+   "start": 0.361,
+   "end": 0.381
+  },
+  {
+   "c": " ",
+   "start": 0.381,
+   "end": 0.461
+  },
+  {
+   "c": "b",
+   "start": 0.461,
+   "end": 0.561
+  },
+  {
+   "c": "o",
+   "start": 0.561,
+   "end": 0.581
+  },
+  {
+   "c": "t",
+   "start": 0.581,
+   "end": 0.641
+  },
+  {
+   "c": "t",
+   "start": 0.641,
+   "end": 0.702
+  },
+  {
+   "c": "l",
+   "start": 0.702,
+   "end": 0.742
+  },
+  {
+   "c": "e",
+   "start": 0.742,
+   "end": 0.782
+  },
+  {
+   "c": "s",
+   "start": 0.782,
+   "end": 0.802
+  },
+  {
+   "c": "!",
+   "start": 0.802,
+   "end": 0.802
+  },
+  {
+   "c": " ",
+   "start": 0.802,
+   "end": 1.143
+  },
+  {
+   "c": "N",
+   "start": 1.143,
+   "end": 1.223
+  },
+  {
+   "c": "o",
+   "start": 1.223,
+   "end": 1.303
+  },
+  {
+   "c": "t",
+   "start": 1.303,
+   "end": 1.323
+  },
+  {
+   "c": " ",
+   "start": 1.323,
+   "end": 1.383
+  },
+  {
+   "c": "t",
+   "start": 1.383,
+   "end": 1.403
+  },
+  {
+   "c": "h",
+   "start": 1.403,
+   "end": 1.423
+  },
+  {
+   "c": "e",
+   "start": 1.423,
+   "end": 1.443
+  },
+  {
+   "c": ".",
+   "start": 1.443,
+   "end": 1.443
+  },
+  {
+   "c": ".",
+   "start": 1.443,
+   "end": 1.443
+  },
+  {
+   "c": ".",
+   "start": 1.443,
+   "end": 1.443
+  },
+  {
+   "c": " ",
+   "start": 1.443,
+   "end": 2.025
+  },
+  {
+   "c": "i",
+   "start": 2.025,
+   "end": 2.045
+  },
+  {
+   "c": "t",
+   "start": 2.045,
+   "end": 2.085
+  },
+  {
+   "c": "'",
+   "start": 2.085,
+   "end": 2.125
+  },
+  {
+   "c": "s",
+   "start": 2.125,
+   "end": 2.145
+  },
+  {
+   "c": " ",
+   "start": 2.145,
+   "end": 2.265
+  },
+  {
+   "c": "f",
+   "start": 2.265,
+   "end": 2.546
+  },
+  {
+   "c": "i",
+   "start": 2.546,
+   "end": 2.586
+  },
+  {
+   "c": "n",
+   "start": 2.586,
+   "end": 2.626
+  },
+  {
+   "c": "e",
+   "start": 2.626,
+   "end": 2.646
+  },
+  {
+   "c": ".",
+   "start": 2.646,
+   "end": 2.646
+  },
+  {
+   "c": " ",
+   "start": 2.646,
+   "end": 2.967
+  },
+  {
+   "c": "T",
+   "start": 2.967,
+   "end": 3.007
+  },
+  {
+   "c": "h",
+   "start": 3.007,
+   "end": 3.047
+  },
+  {
+   "c": "e",
+   "start": 3.047,
+   "end": 3.067
+  },
+  {
+   "c": "r",
+   "start": 3.067,
+   "end": 3.087
+  },
+  {
+   "c": "e",
+   "start": 3.087,
+   "end": 3.127
+  },
+  {
+   "c": "'",
+   "start": 3.127,
+   "end": 3.147
+  },
+  {
+   "c": "s",
+   "start": 3.147,
+   "end": 3.187
+  },
+  {
+   "c": " ",
+   "start": 3.187,
+   "end": 3.227
+  },
+  {
+   "c": "n",
+   "start": 3.227,
+   "end": 3.267
+  },
+  {
+   "c": "o",
+   "start": 3.267,
+   "end": 3.327
+  },
+  {
+   "c": "t",
+   "start": 3.327,
+   "end": 3.368
+  },
+  {
+   "c": "h",
+   "start": 3.368,
+   "end": 3.408
+  },
+  {
+   "c": "i",
+   "start": 3.408,
+   "end": 3.428
+  },
+  {
+   "c": "n",
+   "start": 3.428,
+   "end": 3.468
+  },
+  {
+   "c": "g",
+   "start": 3.468,
+   "end": 3.488
+  },
+  {
+   "c": " ",
+   "start": 3.488,
+   "end": 3.588
+  },
+  {
+   "c": "g",
+   "start": 3.588,
+   "end": 3.628
+  },
+  {
+   "c": "o",
+   "start": 3.628,
+   "end": 3.708
+  },
+  {
+   "c": "o",
+   "start": 3.708,
+   "end": 3.748
+  },
+  {
+   "c": "d",
+   "start": 3.748,
+   "end": 3.768
+  },
+  {
+   "c": " ",
+   "start": 3.768,
+   "end": 3.869
+  },
+  {
+   "c": "u",
+   "start": 3.869,
+   "end": 3.889
+  },
+  {
+   "c": "p",
+   "start": 3.889,
+   "end": 3.909
+  },
+  {
+   "c": " ",
+   "start": 3.909,
+   "end": 3.989
+  },
+  {
+   "c": "t",
+   "start": 3.989,
+   "end": 4.009
+  },
+  {
+   "c": "h",
+   "start": 4.009,
+   "end": 4.109
+  },
+  {
+   "c": "e",
+   "start": 4.109,
+   "end": 4.149
+  },
+  {
+   "c": "r",
+   "start": 4.149,
+   "end": 4.189
+  },
+  {
+   "c": "e",
+   "start": 4.189,
+   "end": 4.33
+  },
+  {
+   "c": ".",
+   "start": 4.33,
+   "end": 4.33
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Not",
+   "start": 0.08,
+   "end": 0.261
+  },
+  {
+   "w": "the",
+   "start": 0.321,
+   "end": 0.381
+  },
+  {
+   "w": "bottles!",
+   "start": 0.461,
+   "end": 0.802
+  },
+  {
+   "w": "Not",
+   "start": 1.143,
+   "end": 1.323
+  },
+  {
+   "w": "the...",
+   "start": 1.383,
+   "end": 1.443
+  },
+  {
+   "w": "it's",
+   "start": 2.025,
+   "end": 2.145
+  },
+  {
+   "w": "fine.",
+   "start": 2.265,
+   "end": 2.646
+  },
+  {
+   "w": "There's",
+   "start": 2.967,
+   "end": 3.187
+  },
+  {
+   "w": "nothing",
+   "start": 3.227,
+   "end": 3.488
+  },
+  {
+   "w": "good",
+   "start": 3.588,
+   "end": 3.768
+  },
+  {
+   "w": "up",
+   "start": 3.869,
+   "end": 3.909
+  },
+  {
+   "w": "there.",
+   "start": 3.989,
+   "end": 4.33
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "e0ac87150301b107",
+  "sound": {
+   "from": 0.03,
+   "to": 4.33
+  },
+  "firstWordAfterSound": 0.05,
+  "movedBy": {
+   "start": {
+    "w": "up",
+    "by": 0.339,
+    "timing": 3.53,
+    "tool": 3.869
+   },
+   "end": {
+    "w": "there.",
+    "by": 0.32,
+    "timing": 4.01,
+    "tool": 4.33
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Not"
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": -0.157,
+   "end": -0.15
+  },
+  {
+   "c": "N",
+   "start": -0.15,
+   "end": -0.097
+  },
+  {
+   "c": "o",
+   "start": -0.097,
+   "end": -0.043
+  },
+  {
+   "c": "t",
+   "start": -0.043,
+   "end": 0.01
+  },
+  {
+   "c": " ",
+   "start": 0.01,
+   "end": 0.09
+  },
+  {
+   "c": "t",
+   "start": 0.09,
+   "end": 0.117
+  },
+  {
+   "c": "h",
+   "start": 0.117,
+   "end": 0.143
+  },
+  {
+   "c": "e",
+   "start": 0.143,
+   "end": 0.17
+  },
+  {
+   "c": " ",
+   "start": 0.17,
+   "end": 0.21
+  },
+  {
+   "c": "b",
+   "start": 0.21,
+   "end": 0.25
+  },
+  {
+   "c": "o",
+   "start": 0.25,
+   "end": 0.303
+  },
+  {
+   "c": "t",
+   "start": 0.303,
+   "end": 0.357
+  },
+  {
+   "c": "t",
+   "start": 0.357,
+   "end": 0.41
+  },
+  {
+   "c": "l",
+   "start": 0.41,
+   "end": 0.463
+  },
+  {
+   "c": "e",
+   "start": 0.463,
+   "end": 0.517
+  },
+  {
+   "c": "s",
+   "start": 0.517,
+   "end": 0.57
+  },
+  {
+   "c": "!",
+   "start": 0.57,
+   "end": 0.73
+  },
+  {
+   "c": " ",
+   "start": 0.73,
+   "end": 0.89
+  },
+  {
+   "c": "N",
+   "start": 0.89,
+   "end": 0.943
+  },
+  {
+   "c": "o",
+   "start": 0.943,
+   "end": 0.997
+  },
+  {
+   "c": "t",
+   "start": 0.997,
+   "end": 1.05
+  },
+  {
+   "c": " ",
+   "start": 1.05,
+   "end": 1.13
+  },
+  {
+   "c": "t",
+   "start": 1.13,
+   "end": 1.157
+  },
+  {
+   "c": "h",
+   "start": 1.157,
+   "end": 1.183
+  },
+  {
+   "c": "e",
+   "start": 1.183,
+   "end": 1.21
+  },
+  {
+   "c": ".",
+   "start": 1.21,
+   "end": 1.37
+  },
+  {
+   "c": ".",
+   "start": 1.37,
+   "end": 1.53
+  },
+  {
+   "c": ".",
+   "start": 1.53,
+   "end": 1.69
+  },
+  {
+   "c": " ",
+   "start": 1.69,
+   "end": 1.77
+  },
+  {
+   "c": "i",
+   "start": 1.77,
+   "end": 1.81
+  },
+  {
+   "c": "t",
+   "start": 1.81,
+   "end": 1.85
+  },
+  {
+   "c": "'",
+   "start": 1.85,
+   "end": 1.89
+  },
+  {
+   "c": "s",
+   "start": 1.89,
+   "end": 1.93
+  },
+  {
+   "c": " ",
+   "start": 1.93,
+   "end": 2.01
+  },
+  {
+   "c": "f",
+   "start": 2.01,
+   "end": 2.11
+  },
+  {
+   "c": "i",
+   "start": 2.11,
+   "end": 2.21
+  },
+  {
+   "c": "n",
+   "start": 2.21,
+   "end": 2.31
+  },
+  {
+   "c": "e",
+   "start": 2.31,
+   "end": 2.41
+  },
+  {
+   "c": ".",
+   "start": 2.41,
+   "end": 2.73
+  },
+  {
+   "c": " ",
+   "start": 2.73,
+   "end": 2.77
+  },
+  {
+   "c": "T",
+   "start": 2.77,
+   "end": 2.778
+  },
+  {
+   "c": "h",
+   "start": 2.778,
+   "end": 2.786
+  },
+  {
+   "c": "e",
+   "start": 2.786,
+   "end": 2.794
+  },
+  {
+   "c": "r",
+   "start": 2.794,
+   "end": 2.802
+  },
+  {
+   "c": "e",
+   "start": 2.802,
+   "end": 2.81
+  },
+  {
+   "c": "'",
+   "start": 2.81,
+   "end": 2.85
+  },
+  {
+   "c": "s",
+   "start": 2.85,
+   "end": 2.89
+  },
+  {
+   "c": " ",
+   "start": 2.89,
+   "end": 2.97
+  },
+  {
+   "c": "n",
+   "start": 2.97,
+   "end": 3.004
+  },
+  {
+   "c": "o",
+   "start": 3.004,
+   "end": 3.039
+  },
+  {
+   "c": "t",
+   "start": 3.039,
+   "end": 3.073
+  },
+  {
+   "c": "h",
+   "start": 3.073,
+   "end": 3.107
+  },
+  {
+   "c": "i",
+   "start": 3.107,
+   "end": 3.141
+  },
+  {
+   "c": "n",
+   "start": 3.141,
+   "end": 3.176
+  },
+  {
+   "c": "g",
+   "start": 3.176,
+   "end": 3.21
+  },
+  {
+   "c": " ",
+   "start": 3.21,
+   "end": 3.37
+  },
+  {
+   "c": "g",
+   "start": 3.37,
+   "end": 3.39
+  },
+  {
+   "c": "o",
+   "start": 3.39,
+   "end": 3.41
+  },
+  {
+   "c": "o",
+   "start": 3.41,
+   "end": 3.43
+  },
+  {
+   "c": "d",
+   "start": 3.43,
+   "end": 3.45
+  },
+  {
+   "c": " ",
+   "start": 3.45,
+   "end": 3.53
+  },
+  {
+   "c": "u",
+   "start": 3.53,
+   "end": 3.61
+  },
+  {
+   "c": "p",
+   "start": 3.61,
+   "end": 3.69
+  },
+  {
+   "c": " ",
+   "start": 3.69,
+   "end": 3.77
+  },
+  {
+   "c": "t",
+   "start": 3.77,
+   "end": 3.818
+  },
+  {
+   "c": "h",
+   "start": 3.818,
+   "end": 3.866
+  },
+  {
+   "c": "e",
+   "start": 3.866,
+   "end": 3.914
+  },
+  {
+   "c": "r",
+   "start": 3.914,
+   "end": 3.962
+  },
+  {
+   "c": "e",
+   "start": 3.962,
+   "end": 4.01
+  },
+  {
+   "c": ".",
+   "start": 4.01,
+   "end": 4.41
+  }
+ ]
+}

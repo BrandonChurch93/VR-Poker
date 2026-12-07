@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { measuredReasons, ofJob3, ASK_FIRST, askFirstLines, spanReading } from "../pipeline/sound/listenfirst.mjs";
+import { measuredReasons, ofJob3, ASK_FIRST, askFirstLines, spanReading, notMetUnits, NOT_MET } from "../pipeline/sound/listenfirst.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const rate = 48000;
@@ -144,5 +144,52 @@ describe("the listen-first rows of Job 3, one list with reasons (B559 (6))", () 
       // What stands between quotation marks is the row's own words or a tool's hearing of them ("Now is good."), not this list's judgement.
       for (const w of r.reasons) expect(w.replace(/"[^"]*"/g, '""'), r.id).not.toMatch(/\b(sounds good|sounds right|sounds fine|is good|well voiced|natural)\b/i);
     }
+  });
+
+  it("the two units not met after the take again are on the list by name, both takes kept, the words heard beside the script's (B2346 (2))", () => {
+    // The lead's mail B2346 (2), Dec 7, 2026, 2:37 AM MT: "Keep both takes of each on your disk and put the two units
+    // on the listen-first list with the words heard beside the script's." The words are read by the tool from each
+    // unit's own record (audio/records/talk.<unit>.md), where the hearings wrote them: STATED by a tool, not an ear.
+    type Heard = { id: string; speaker: string; script: string; small: string; medium: string };
+    type Unit = { unit: string; rows: string[]; by: string; takes: { file: string; onDisk: boolean; bought: string; heard: Heard[] }[] };
+    expect(NOT_MET).toBe("pipeline/sound/rest/listen-notmet.json");
+    const units: Unit[] = notMetUnits();
+    expect(units.map((u: Unit) => u.unit)).toEqual(["rest.G5.m01", "C5.06"]);
+    const items = (JSON.parse(readFileSync(join(root, "public/audio/manifest.json"), "utf8")) as { items: Record<string, unknown> }).items;
+    for (const u of units) {
+      expect(u.by, u.unit).toMatch(/the lead's mail B2346 \(2\)/);
+      expect(u.takes.map((t) => t.file), u.unit).toEqual([`audio/voice/source/${u.unit}.take1.wav`, `audio/voice/source/${u.unit}.take1.remake.wav`]);
+      for (const t of u.takes) {
+        expect(t.onDisk, t.file).toBe(true);
+        expect(existsSync(join(root, t.file)), t.file).toBe(true);
+        expect(t.bought, t.file).toMatch(/^Dec 7, 2026, 2:2\d:\d\d AM MT$/);
+        expect(t.heard.length, t.file).toBe(1);
+      }
+      // Not met: no row of the unit is in the game's list.
+      for (const id of u.rows) expect(items[id], id).toBeUndefined();
+    }
+    const [g5, c5] = units;
+    expect(g5.rows).toEqual(["G5.01", "G5.02"]);
+    for (const t of g5.takes) {
+      expect(t.heard[0].id).toBe("G5.02");
+      expect(t.heard[0].script).toBe("Then why's he looking at me? Uncle Sal, why is he looking at me?");
+      expect(t.heard[0].small).toMatch(/^Then why is he looking at me\?/);
+      expect(t.heard[0].medium).toMatch(/^Then why is he looking at me\?/);
+    }
+    expect(c5.rows).toEqual(["C5.06"]);
+    for (const t of c5.takes) {
+      expect(t.heard[0].script).toBe("The jacket! Did it get the jacket? We're good, we're good.");
+      expect(t.heard[0].small).toMatch(/^The jacket! Did we get the jacket\?/);
+      expect(t.heard[0].medium).toMatch(/^The jacket! Did we get the jacket\?/);
+    }
+    // The written list carries them, in the report and in its data, and judges nothing.
+    const md = readFileSync(join(root, "pipeline/sound/reports/listen-first-job3.md"), "utf8");
+    expect(md).toContain("## Not met after the take again: not in the game's list, both takes kept");
+    for (const u of units) for (const t of u.takes) expect(md).toContain(`\`${t.file}\``);
+    expect(md).toContain('small.en heard "Then why is he looking at me? Uncle Sal, why is he looking at me?"');
+    expect(md).toContain("UNKNOWN");
+    const data = JSON.parse(readFileSync(join(root, "pipeline/sound/reports/listen-first-job3.json"), "utf8")) as { notMet: Unit[]; list: { id: string }[] };
+    expect(data.notMet.map((u) => u.unit)).toEqual(["rest.G5.m01", "C5.06"]);
+    for (const u of data.notMet) for (const id of u.rows) expect(data.list.some((r) => r.id === id), id).toBe(false);
   });
 });

@@ -1,0 +1,15 @@
+{
+ "what": "Units whose first take and its one take again both missed a machine check, which the lead put on the listen-first list by name. Nothing of them is in the game's list; both takes of each are kept under audio/voice/source. Read by pipeline/sound/listenfirst.mjs, which reads the words heard from each unit's own record (audio/records/talk.<unit>.md): STATED by a tool, never a judgement of how a take sounds.",
+ "units": [
+  {
+   "unit": "rest.G5.m01",
+   "rows": ["G5.01", "G5.02"],
+   "by": "the lead's mail B2346 (2), Dec 7, 2026, 2:37 AM MT"
+  },
+  {
+   "unit": "C5.06",
+   "rows": ["C5.06"],
+   "by": "the lead's mail B2346 (2), Dec 7, 2026, 2:37 AM MT"
+  }
+ ]
+}

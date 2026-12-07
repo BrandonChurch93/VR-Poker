@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 583 cut files heard; 550 pass (32 of them by the second hearing only); 1 a fault by both hearings; 7 a line voiced alone that both hear with the same other word; 34 not failed and named to listen to first.
+Counts: 603 cut files heard; 570 pass (34 of them by the second hearing only); 1 a fault by both hearings; 7 a line voiced alone that both hear with the same other word; 34 not failed and named to listen to first.
 
 ## A fault by both hearings (1)
 
@@ -75,7 +75,7 @@ Counts: 583 cut files heard; 550 pass (32 of them by the second hearing only); 1
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (550)
+## Passed (570)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -347,6 +347,8 @@ Counts: 583 cut files heard; 550 pass (32 of them by the second hearing only); 1
 | `G4.13` | rest.G4.m08 | Everybody looks so cool right now. | Everybody looks so cool right now. | not needed | passed |
 | `G4.14` | rest.G4.m08 | I can't see my cards. | I can't see my cards. | not needed | passed |
 | `G4.17` | rest.G4.m10 | Are we playing? | Are we playin'? | Are we playing? | passed |
+| `G4.18` | rest.G4.m11 | It's chasing me! Uncle Sal, it's chasing me! | It's chasing me! Uncle Sal, it's chasing me! | not needed | passed |
+| `G4.19` | rest.G4.m11 | Not the bottles! Not the... it's fine. There's nothing good up there. | Not the bottles, not the... It's fine, there's nothing good up there. | not needed | passed |
 | `G5.03` | rest.G5.m02 | Not the back! Pal, the back is the whole look! | Not the back! Pal, the back is the whole look! | not needed | passed |
 | `G5.04` | rest.G5.m02 | Kid, you're gonna want a hat. | Ha ha, kid, you're gonna want a hat. | not needed | passed |
 | `G5.r01` | rest.G5.m02 | (no words: a cue or a wordless sound) | HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA | not needed | passed |
@@ -502,6 +504,7 @@ Counts: 583 cut files heard; 550 pass (32 of them by the second hearing only); 1
 | `B9.01` | rest9 | Hey, hey! Hands out of the pot. | Hey, hey, hands out of the pot! | not needed | passed |
 | `B9.04` | rest9 | New guy, I like you. Don't make me stop. | New guy? I like you. Don't make me stop. | not needed | passed |
 | `B9.07` | rest9 | That's mine, I counted it. | That's mine. I counted it. | not needed | passed |
+| `B9.09` | rest9 | You're robbing me? In my bar? While I'm sitting here? | You're robbing me? In my bar? While I'm sitting here? | not needed | passed |
 | `B9.11` | rest9 | Buddy! I need that! That's all I got till Friday! | Buddy, I need that. That's all I got till Friday. | not needed | passed |
 | `B10.01` | rest9 | Not your turn, new guy. | Not your turn, new guy. | not needed | passed |
 | `B11.02` | rest9 | Flush beats a straight. Saved you some time. | Flush beats a straight, saved you some time. | not needed | passed |
@@ -528,6 +531,7 @@ Counts: 583 cut files heard; 550 pass (32 of them by the second hearing only); 1
 | `C7.09` | rest9 | I'll get it... I'm not getting it. | I'll get it, I'm not getting it. | not needed | passed |
 | `C8.07` | rest9 | It's a lamp, not a toy. | It's a lamp, not a toy. | not needed | passed |
 | `C9.01` | rest9 | Careful with that near my hair. There's a lot of hairspray in here. | Careful with that near my hair. There's a lot of hairspray in here | not needed | passed |
+| `C9.03` | rest9 | Now that's respect. Kid, take notes. | Now that's respect. Kid, take notes. | not needed | passed |
 | `C9.04` | rest9 | I quit. | I quit. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `C10.01` | rest9 | Finally, somebody paying me. | Finally, somebody paying me! | not needed | passed |
 | `C10.07` | rest9 | Was that a fold or an assault? | Was that a fold or an assault? | not needed | passed |
@@ -581,44 +585,60 @@ Counts: 583 cut files heard; 550 pass (32 of them by the second hearing only); 1
 | `F1.33` | rest9 | (no words: a cue or a wordless sound) | hahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahah Hahahahah Hahahahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah | not needed | passed |
 | `F1.34` | rest9 | (no words: a cue or a wordless sound) | Ha ha ha ha ha ha ha! | not needed | passed |
 | `F1.35` | rest9 | (no words: a cue or a wordless sound) | Hahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahah Hahahahah Hahahahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah | not needed | passed |
+| `G1.01` | rest9 | House card. Anything on it, I got it under the table. No refunds, no receipts, no questions. | House card. Anything on it? I got it under the table. No refunds, no receipts, no questions. | not needed | passed |
 | `G1.02` | rest9 | With what? I don't do credit. Ask the kid. | With what? I don't do credit. As the kid. | With what? I don't do credit. Ask the kid. | passed |
+| `G1.03` | rest9 | Another one? What happened to the... no. Don't tell me. | Another one? What happened to the... No, don't tell me. | not needed | passed |
+| `G2.01` | rest9 | Funny thing, I found one just like it on the floor. That's the finder's fee. | Funny thing. I found one just like it on the floor. That's the finder's fee. | not needed | passed |
+| `G2.03` | rest9 | Careful with it, that's crystal... it's glass. It's a glass. | Careful with it. That's crystal. It's glass. It's a glass. | not needed | passed |
 | `G2.06` | rest9 | Those are the honest ones. The other ones aren't on the card. | Those are the honest ones. The other ones aren't on the card. | not needed | passed |
 | `G3.01` | rest9 | Darts — the board's on the wall. I'm not the board. | Darts the board's on the wall. I'm not the board | not needed | passed |
 | `G3.05` | rest9 | Like that. | Like that. | not needed | passed |
 | `G3.06` | rest9 | Whoa! Watch the face, pal! I meet people with this face! | Whoa! Watch the face, pal! I meet people with this face! | not needed | passed |
 | `G3.07` | rest9 | A pinky ball! Pal — over here! I'm open! | A pinkie ball! Pal! Over here! I'm open! | A pinky ball! Pal! Over here! I'm open! | passed |
+| `G3.08` | rest9 | Got it! Go long, pal... go medium. You're in a chair. | Got it! Go long, pal. Go medium. You're in a chair. | not needed | passed |
 | `G3.09` | rest9 | The head is not a backboard. | The head is not a backboard. | not needed | passed |
 | `G3.10` | rest9 | Recess is over. | Recess is over. | not needed | passed |
 | `G3.11` | rest9 | Quarters, for the jukebox I don't have. | Quarters for the jukebox. I don't have | not needed | passed |
 | `G3.12` | rest9 | Keep it coming, pal! That's laundry money! | Keep it coming, pal! That's laundry money! | not needed | passed |
+| `G3.13` | rest9 | No pictures of the back room, or of Vince. He's got a thing about it. | No pictures of the back room, or events, he's got a thing about it. | No pictures of the back room, or of Vince. He's got a thing about it. | passed |
+| `G3.14` | rest9 | Hold on, I wasn't ready. Get the good side... they're both the good side. | Hold on, I wasn't ready. Get the good side. They're both the good side. | not needed | passed |
 | `G3.15` | rest9 | I'll hold on to that. | Oh, hold on to that. | I'll hold on to that. | passed |
 | `G3.16` | rest9 | Did I blink? I blinked. Do another one, I'll do the face. | Did I blink? I blinked. Do another one. I'll do the face. | not needed | passed |
+| `G4.03` | rest9 | Ooh, get the back. A little higher... perfect. | Ooh, get the back. A little higher. Perfect. | not needed | passed |
 | `G4.04` | rest9 | I'm bald! What's it gonna hold? | I'm bald! What's it gonna hold? | not needed | passed |
 | `G4.08` | rest9 | I already had a light. | I already had a light. | not needed | passed |
 | `G4.09` | rest9 | I said I quit. | I said I quit. | not needed | passed |
 | `G4.15` | rest9 | Fireworks — I never sold you those. We never met. | Fireworks. I never sold you those. We never met. | not needed | passed |
 | `G4.20` | rest9 | Buy another. | by another. | Buy another. | passed |
+| `G4.21` | rest9 | The extinguisher I sell at cost. I call it insurance. | The extinguisher I sell at cost, I call it insurance. | not needed | passed |
 | `G4.22` | rest9 | That was lit. | Phew. That was lit. | not needed | passed |
 | `G4.23` | rest9 | Brisk. | Brisk. | not needed | passed |
 | `G5.05` | rest9 | Eight months! That was eight months! | Eight months! That was eight months! | not needed | passed |
 | `G5.06` | rest9 | Even it up. | Even it up. | not needed | passed |
 | `G5.07` | rest9 | That's all I had! That was the whole collection! | That's all I had! That was the whole collection! | not needed | passed |
 | `G5.08` | rest9 | There's nothing there! What are you mowing? | There's nothing there! What are you mowing? | not needed | passed |
+| `G5.09` | rest9 | No, no, no! Not the hair! I had plans for that hair! | No, no, no! Not the hair! I had plans for that hair! | not needed | passed |
+| `G5.10` | rest9 | Hair tonic, works every time... what? Don't look at me like that. | Hairtonic. Works every time. What? Don't look at me like that! | Hair tonic. Works every time. What? Don't look at me like that! | passed |
+| `G5.11` | rest9 | It's back! It's back, and it's better than before! Is it better? It's better. | It's back! It's back! And it's better than before! Is it better? It's better! | not needed | passed |
 | `G5.12` | rest9 | We're even. | We're even. | not needed | passed |
 | `G5.17` | rest9 | I have hair. | I have hair. | not needed | passed |
 | `H1.01` | rest9 | You get one. That was the one. | You get one, that was the one. | not needed | passed |
 | `H1.02` | rest9 | Feel better? | Feel better? | not needed | passed |
 | `H1.03` | rest9 | Ow! What did I do... what did I do this time? | Ow! What did I do? What did I do this time? | not needed | passed |
+| `H1.04` | rest9 | Hey! We settle things with cards in here. That's why there's cards! | Hey! We settle things with cards in here. That's why there's cards! | not needed | passed |
 | `H1.05` | rest9 | Slow. | Slow | not needed | passed |
+| `H1.06` | rest9 | He swung at me! I ducked! Did everybody see me duck? | He swung at me! I ducked! Did everybody see me duck? | not needed | passed |
 | `H1.07` | rest9 | Yeah, yeah, I like you too. Play cards. | Yeah, yeah, I like you too. Play cards! | not needed | passed |
 | `H1.08` | rest9 | We're not there yet. | We're not there yet. | not needed | passed |
 | `H1.09` | rest9 | Thanks, pal, I needed that. | Thanks, pal. I needed that. | not needed | passed |
+| `H1.10` | rest9 | Kid, get me a towel... a clean one... forget it. | Kid, get me a towel. A clean one. Forget it. | not needed | passed |
 | `H1.11` | rest9 | You missed the glass. | You missed the glass. | not needed | passed |
 | `H1.12` | rest9 | Ahh! Cold! Okay, okay. I probably had that coming. | Ah! Cold! Okay, okay. I probably had that coming. | Pfft! Ahh! Cold! Okay, okay. I probably had that coming. | passed |
 | `H1.13` | rest9 | Hey, hey, hey! Do you know how long this takes? | Hey, hey, hey! Do you know how long this takes? | not needed | passed |
 | `H1.14` | rest9 | Wrong head. | WRONG HEAD | not needed | passed |
 | `H1.15` | rest9 | New rule. Nobody touches the hair. | New rule. Nobody touches the hair. | not needed | passed |
 | `H1.16` | rest9 | Get your own. The box is right there. | Get your own. The box is right there. | not needed | passed |
+| `H1.17` | rest9 | Easy, easy! That's real gold... it's gold colored. | Easy, easy. That's real gold. It's gold-colored. | not needed | passed |
 | `D2.01` | weather | Did I ever tell you guys I dated the weather girl? Channel nine. | Did I ever tell you guys I dated the Weather Girl? Channel 9! | not needed | passed |
 | `D2.03` | weather | True story, six weeks. And when she pointed at the map on TV? That was a signal — for me. | True story six weeks and when she pointed at the map on TV, that was a signal for me | not needed | passed |
 | `D2.05` | weather | Like if she pointed at the coast, that meant she was thinking about me. | Like if she pointed at the coast, that meant she was thinking about me. | not needed | passed |

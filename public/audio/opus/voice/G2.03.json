@@ -1,0 +1,413 @@
+{
+ "id": "G2.03",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "G2.03",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "G2.03.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[grand, then honest] Careful with it, that's crystal... it's glass. It's a glass.",
+ "scene": {
+  "file": "audio/voice/source/G2.03.take1.wav",
+  "start": 0.05,
+  "end": 4.48
+ },
+ "seconds": 4.43,
+ "words": {
+  "start": 0.03,
+  "end": 4.51
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.04,
+   "end": 0.04
+  },
+  {
+   "c": "C",
+   "start": 0.04,
+   "end": 0.16
+  },
+  {
+   "c": "a",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "c": "r",
+   "start": 0.2,
+   "end": 0.241
+  },
+  {
+   "c": "e",
+   "start": 0.241,
+   "end": 0.301
+  },
+  {
+   "c": "f",
+   "start": 0.301,
+   "end": 0.361
+  },
+  {
+   "c": "u",
+   "start": 0.361,
+   "end": 0.381
+  },
+  {
+   "c": "l",
+   "start": 0.381,
+   "end": 0.421
+  },
+  {
+   "c": " ",
+   "start": 0.421,
+   "end": 0.501
+  },
+  {
+   "c": "w",
+   "start": 0.501,
+   "end": 0.541
+  },
+  {
+   "c": "i",
+   "start": 0.541,
+   "end": 0.581
+  },
+  {
+   "c": "t",
+   "start": 0.581,
+   "end": 0.601
+  },
+  {
+   "c": "h",
+   "start": 0.601,
+   "end": 0.641
+  },
+  {
+   "c": " ",
+   "start": 0.641,
+   "end": 0.722
+  },
+  {
+   "c": "i",
+   "start": 0.722,
+   "end": 0.742
+  },
+  {
+   "c": "t",
+   "start": 0.742,
+   "end": 0.782
+  },
+  {
+   "c": ",",
+   "start": 0.782,
+   "end": 0.782
+  },
+  {
+   "c": " ",
+   "start": 0.782,
+   "end": 1.082
+  },
+  {
+   "c": "t",
+   "start": 1.082,
+   "end": 1.102
+  },
+  {
+   "c": "h",
+   "start": 1.102,
+   "end": 1.143
+  },
+  {
+   "c": "a",
+   "start": 1.143,
+   "end": 1.183
+  },
+  {
+   "c": "t",
+   "start": 1.183,
+   "end": 1.223
+  },
+  {
+   "c": "'",
+   "start": 1.223,
+   "end": 1.243
+  },
+  {
+   "c": "s",
+   "start": 1.243,
+   "end": 1.283
+  },
+  {
+   "c": " ",
+   "start": 1.283,
+   "end": 1.463
+  },
+  {
+   "c": "c",
+   "start": 1.463,
+   "end": 1.543
+  },
+  {
+   "c": "r",
+   "start": 1.543,
+   "end": 1.604
+  },
+  {
+   "c": "y",
+   "start": 1.604,
+   "end": 1.664
+  },
+  {
+   "c": "s",
+   "start": 1.664,
+   "end": 1.724
+  },
+  {
+   "c": "t",
+   "start": 1.724,
+   "end": 1.844
+  },
+  {
+   "c": "a",
+   "start": 1.844,
+   "end": 1.864
+  },
+  {
+   "c": "l",
+   "start": 1.864,
+   "end": 1.904
+  },
+  {
+   "c": ".",
+   "start": 1.904,
+   "end": 1.904
+  },
+  {
+   "c": ".",
+   "start": 1.904,
+   "end": 1.904
+  },
+  {
+   "c": ".",
+   "start": 1.904,
+   "end": 1.904
+  },
+  {
+   "c": " ",
+   "start": 1.904,
+   "end": 2.365
+  },
+  {
+   "c": "i",
+   "start": 2.365,
+   "end": 2.405
+  },
+  {
+   "c": "t",
+   "start": 2.405,
+   "end": 2.446
+  },
+  {
+   "c": "'",
+   "start": 2.446,
+   "end": 2.466
+  },
+  {
+   "c": "s",
+   "start": 2.466,
+   "end": 2.486
+  },
+  {
+   "c": " ",
+   "start": 2.486,
+   "end": 2.566
+  },
+  {
+   "c": "g",
+   "start": 2.566,
+   "end": 2.626
+  },
+  {
+   "c": "l",
+   "start": 2.626,
+   "end": 2.866
+  },
+  {
+   "c": "a",
+   "start": 2.866,
+   "end": 2.887
+  },
+  {
+   "c": "s",
+   "start": 2.887,
+   "end": 2.967
+  },
+  {
+   "c": "s",
+   "start": 2.967,
+   "end": 3.007
+  },
+  {
+   "c": ".",
+   "start": 3.007,
+   "end": 3.007
+  },
+  {
+   "c": " ",
+   "start": 3.007,
+   "end": 3.528
+  },
+  {
+   "c": "I",
+   "start": 3.528,
+   "end": 3.548
+  },
+  {
+   "c": "t",
+   "start": 3.548,
+   "end": 3.588
+  },
+  {
+   "c": "'",
+   "start": 3.588,
+   "end": 3.608
+  },
+  {
+   "c": "s",
+   "start": 3.608,
+   "end": 3.648
+  },
+  {
+   "c": " ",
+   "start": 3.648,
+   "end": 3.688
+  },
+  {
+   "c": "a",
+   "start": 3.688,
+   "end": 3.708
+  },
+  {
+   "c": " ",
+   "start": 3.708,
+   "end": 3.769
+  },
+  {
+   "c": "g",
+   "start": 3.769,
+   "end": 3.809
+  },
+  {
+   "c": "l",
+   "start": 3.809,
+   "end": 4.009
+  },
+  {
+   "c": "a",
+   "start": 4.009,
+   "end": 4.029
+  },
+  {
+   "c": "s",
+   "start": 4.029,
+   "end": 4.109
+  },
+  {
+   "c": "s",
+   "start": 4.109,
+   "end": 4.21
+  },
+  {
+   "c": ".",
+   "start": 4.21,
+   "end": 4.21
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Careful",
+   "start": 0.04,
+   "end": 0.421
+  },
+  {
+   "w": "with",
+   "start": 0.501,
+   "end": 0.641
+  },
+  {
+   "w": "it,",
+   "start": 0.722,
+   "end": 0.782
+  },
+  {
+   "w": "that's",
+   "start": 1.082,
+   "end": 1.283
+  },
+  {
+   "w": "crystal...",
+   "start": 1.463,
+   "end": 1.904
+  },
+  {
+   "w": "it's",
+   "start": 2.365,
+   "end": 2.486
+  },
+  {
+   "w": "glass.",
+   "start": 2.566,
+   "end": 3.007
+  },
+  {
+   "w": "It's",
+   "start": 3.528,
+   "end": 3.648
+  },
+  {
+   "w": "a",
+   "start": 3.688,
+   "end": 3.708
+  },
+  {
+   "w": "glass.",
+   "start": 3.769,
+   "end": 4.21
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "f5c77b3508f53aa7",
+  "sound": {
+   "from": 0.03,
+   "to": 4.33
+  },
+  "firstWordAfterSound": 0.01,
+  "movedBy": {
+   "start": {
+    "w": "glass.",
+    "by": 0.221,
+    "timing": 3.99,
+    "tool": 3.769
+   },
+   "end": {
+    "w": "glass.",
+    "by": 0.143,
+    "timing": 3.15,
+    "tool": 3.007
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

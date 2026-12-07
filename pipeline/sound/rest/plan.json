@@ -1,35 +1,26 @@
 {
  "what": "The order of buying for the lines without a voice (kit/notes/brief-sound-ninth-owner.md, Job 3). Written by node pipeline/sound/restplan.mjs --write; no call.",
- "written": "Dec 6, 2026, 11:31:40 PM MT",
- "price": 0.4397427116524225,
+ "written": "Dec 7, 2026, 2:32:56 AM MT",
+ "price": 0.4397335117355188,
  "ceiling": 13670,
  "sources": {
   "script/lines.json": "230a7aa2e00a2904247b059b8fdaa6000e90666a0aee94193ab1637c4dcd71c3",
   "script/moments.json": "57e8009b6d0696c6d1f1a55929f30cabf53a048ebfa7d1a70cd657167581dd96",
-  "public/audio/manifest.json": "fff29f010dec097231dddb0d45a4306bc6cd54bb028a7d85510894a74b8df37d",
+  "public/audio/manifest.json": "fecca3ade4242a2b92e6a7fb1f048fc6e7a1eed68ed221129cd1661641b2a129",
   "pipeline/sound/rest/voice-plays-by-line.json": "5dcc34533889c0127990ec74e4bce0d720e3ec42ba7946a2832bcfa8f259b62c",
   "pipeline/sound/rest/shop-ids.json": "ebc4cb68a20a7b50c4d5402269d6253b5cb798b39088d031456782b83dea880f"
  },
  "sums": {
   "none": {
-   "rows": 73,
-   "lines": 43,
+   "rows": 54,
+   "lines": 24,
    "sounds": 29,
    "cues": 1,
-   "spoken": 2214,
-   "characters": 4208,
-   "credits": 1851
+   "spoken": 1072,
+   "characters": 2581,
+   "credits": 1135
   },
   "byMan": {
-   "Sal": {
-    "rows": 38,
-    "lines": 23,
-    "sounds": 14,
-    "cues": 1,
-    "spoken": 1330,
-    "characters": 2401,
-    "credits": 1056
-   },
    "Vince": {
     "rows": 9,
     "lines": 5,
@@ -40,33 +31,33 @@
     "credits": 145
    },
    "Donnie": {
-    "rows": 26,
-    "lines": 15,
+    "rows": 20,
+    "lines": 9,
     "sounds": 11,
     "cues": 0,
-    "spoken": 788,
-    "characters": 1478,
-    "credits": 650
+    "spoken": 466,
+    "characters": 998,
+    "credits": 439
+   },
+   "Sal": {
+    "rows": 25,
+    "lines": 10,
+    "sounds": 14,
+    "cues": 1,
+    "spoken": 510,
+    "characters": 1254,
+    "credits": 552
    }
   },
   "byPart": {
-   "B": {
-    "rows": 1,
-    "lines": 1,
-    "sounds": 0,
-    "cues": 0,
-    "spoken": 53,
-    "characters": 84,
-    "credits": 37
-   },
    "C": {
-    "rows": 5,
-    "lines": 5,
+    "rows": 4,
+    "lines": 4,
     "sounds": 0,
     "cues": 0,
-    "spoken": 179,
-    "characters": 303,
-    "credits": 134
+    "spoken": 143,
+    "characters": 233,
+    "credits": 103
    },
    "D": {
     "rows": 6,
@@ -87,45 +78,45 @@
     "credits": 420
    },
    "G": {
-    "rows": 20,
-    "lines": 20,
+    "rows": 6,
+    "lines": 6,
     "sounds": 0,
     "cues": 0,
-    "spoken": 1230,
-    "characters": 1694,
-    "credits": 745
+    "spoken": 346,
+    "characters": 463,
+    "credits": 204
    },
    "H": {
-    "rows": 12,
-    "lines": 12,
+    "rows": 9,
+    "lines": 9,
     "sounds": 0,
     "cues": 0,
-    "spoken": 626,
-    "characters": 915,
-    "credits": 403
+    "spoken": 457,
+    "characters": 673,
+    "credits": 296
    }
   },
   "shop": {
-   "rows": 35,
-   "lines": 35,
+   "rows": 16,
+   "lines": 16,
    "sounds": 0,
    "cues": 0,
-   "spoken": 1970,
-   "characters": 2803,
-   "credits": 1233
+   "spoken": 828,
+   "characters": 1176,
+   "credits": 518
   },
   "shopLines": {
-   "rows": 35,
-   "lines": 35,
+   "rows": 16,
+   "lines": 16,
    "sounds": 0,
    "cues": 0,
-   "spoken": 1970,
-   "characters": 2803,
-   "credits": 1233
+   "spoken": 828,
+   "characters": 1176,
+   "credits": 518
   },
-  "asUnits": 1885,
-  "units": 69,
-  "scenes": 3
+  "asUnits": 1162,
+  "units": 51,
+  "scenes": 2
  },
  "share": {
   "today": {
@@ -141,8 +132,8 @@
    },
    "doing": {
     "plays": 719.1824999999997,
-    "withVoice": 711.5224999999997,
-    "share": 0.9893490178084144
+    "withVoice": 717.0049999999997,
+    "share": 0.9969722566942327
    }
   },
   "afterCeiling": {
@@ -158,8 +149,8 @@
    },
    "doing": {
     "plays": 719.1824999999997,
-    "withVoice": 719.1824999999997,
-    "share": 1
+    "withVoice": 717.9524999999996,
+    "share": 0.9982897247916905
    }
   },
   "boughtOnceIfPassed": {
@@ -175,8 +166,8 @@
    },
    "doing": {
     "plays": 719.1824999999997,
-    "withVoice": 711.5224999999997,
-    "share": 0.9893490178084144
+    "withVoice": 717.0049999999997,
+    "share": 0.9969722566942327
    }
   },
   "everything": {
@@ -198,11 +189,11 @@
   }
  },
  "insideTheCeiling": {
-  "charged": 12046,
-  "units": 28,
-  "rows": 30,
-  "creditsToCome": 1072,
-  "endsAt": 13118
+  "charged": 13054,
+  "units": 7,
+  "rows": 7,
+  "creditsToCome": 200,
+  "endsAt": 13254
  },
  "pastTheCeiling": {
   "units": 0,
@@ -212,10 +203,13 @@
  "boughtOnceNotKept": {
   "units": [
    "F1.05",
-   "D2.r02"
+   "D2.r02",
+   "H1.10",
+   "C5.06",
+   "rest.G5.m01"
   ],
-  "rows": 2,
-  "credits": 28,
+  "rows": 6,
+  "credits": 177,
   "oneMoreTake": {
    "units": [],
    "rows": 0,
@@ -224,46 +218,28 @@
   "noMoreTake": {
    "units": [
     "F1.05",
-    "D2.r02"
+    "D2.r02",
+    "H1.10",
+    "C5.06",
+    "rest.G5.m01"
    ],
-   "rows": 2,
-   "credits": 28
+   "rows": 6,
+   "credits": 177
   }
  },
  "afterSecondTakes": {
   "units": [
-   "C9.03",
-   "H1.06",
-   "H1.04",
-   "G3.08",
-   "G4.03",
    "G2.02",
-   "G2.03",
-   "H1.10",
-   "C5.06",
-   "G4.21",
-   "H1.17",
-   "G1.03",
-   "G5.09",
-   "rest.G5.m01",
-   "rest.G4.m11",
-   "G3.14",
-   "G3.13",
-   "B9.09",
-   "G5.10",
    "G5.16",
    "C11.13",
-   "G2.01",
-   "G5.11",
-   "G1.01",
    "D3.24",
    "C6.09",
    "D3.23",
    "G3.04"
   ],
-  "rows": 30,
-  "credits": 1072,
-  "endsAt": 13118,
+  "rows": 7,
+  "credits": 200,
+  "endsAt": 13254,
   "share": {
    "first": {
     "plays": 485.6474999999996,
@@ -277,8 +253,8 @@
    },
    "doing": {
     "plays": 719.1824999999997,
-    "withVoice": 719.1824999999997,
-    "share": 1
+    "withVoice": 717.9524999999996,
+    "share": 0.9982897247916905
    }
   }
  },
@@ -325,106 +301,6 @@
   },
   {
    "n": 3,
-   "key": "C9.03",
-   "how": "line",
-   "moment": "C9.m02",
-   "ids": [
-    "C9.03"
-   ],
-   "keep": [
-    "C9.03"
-   ],
-   "characters": 70,
-   "credits": 31,
-   "plays": 0.0908,
-   "mostPlayed": "C9.03",
-   "place": 0.00293,
-   "perCredit": 0.00293,
-   "held": [],
-   "first": null
-  },
-  {
-   "n": 4,
-   "key": "H1.06",
-   "how": "line",
-   "moment": "H1.m06",
-   "ids": [
-    "H1.06"
-   ],
-   "keep": [
-    "H1.06"
-   ],
-   "characters": 74,
-   "credits": 33,
-   "plays": 0.0967,
-   "mostPlayed": "H1.06",
-   "place": 0.002929,
-   "perCredit": 0.002929,
-   "held": [],
-   "first": null
-  },
-  {
-   "n": 5,
-   "key": "H1.04",
-   "how": "line",
-   "moment": "H1.m04",
-   "ids": [
-    "H1.04"
-   ],
-   "keep": [
-    "H1.04"
-   ],
-   "characters": 92,
-   "credits": 41,
-   "plays": 0.12,
-   "mostPlayed": "H1.04",
-   "place": 0.002927,
-   "perCredit": 0.002927,
-   "held": [],
-   "first": null
-  },
-  {
-   "n": 6,
-   "key": "G3.08",
-   "how": "line",
-   "moment": "G3.m07",
-   "ids": [
-    "G3.08"
-   ],
-   "keep": [
-    "G3.08"
-   ],
-   "characters": 81,
-   "credits": 36,
-   "plays": 0.1042,
-   "mostPlayed": "G3.08",
-   "place": 0.002894,
-   "perCredit": 0.002894,
-   "held": [],
-   "first": null
-  },
-  {
-   "n": 7,
-   "key": "G4.03",
-   "how": "line",
-   "moment": "G4.m02",
-   "ids": [
-    "G4.03"
-   ],
-   "keep": [
-    "G4.03"
-   ],
-   "characters": 75,
-   "credits": 33,
-   "plays": 0.095,
-   "mostPlayed": "G4.03",
-   "place": 0.002879,
-   "perCredit": 0.002879,
-   "held": [],
-   "first": null
-  },
-  {
-   "n": 8,
    "key": "G2.02",
    "how": "line",
    "moment": "G2.m02",
@@ -444,27 +320,7 @@
    "first": null
   },
   {
-   "n": 9,
-   "key": "G2.03",
-   "how": "line",
-   "moment": "G2.m03",
-   "ids": [
-    "G2.03"
-   ],
-   "keep": [
-    "G2.03"
-   ],
-   "characters": 81,
-   "credits": 36,
-   "plays": 0.1033,
-   "mostPlayed": "G2.03",
-   "place": 0.00287,
-   "perCredit": 0.00287,
-   "held": [],
-   "first": null
-  },
-  {
-   "n": 10,
+   "n": 4,
    "key": "H1.10",
    "how": "line",
    "moment": "H1.m10",
@@ -484,7 +340,7 @@
    "first": null
   },
   {
-   "n": 11,
+   "n": 5,
    "key": "C5.06",
    "how": "line",
    "moment": "C5.m04",
@@ -504,87 +360,7 @@
    "first": null
   },
   {
-   "n": 12,
-   "key": "G4.21",
-   "how": "line",
-   "moment": "G4.m13",
-   "ids": [
-    "G4.21"
-   ],
-   "keep": [
-    "G4.21"
-   ],
-   "characters": 77,
-   "credits": 34,
-   "plays": 0.0925,
-   "mostPlayed": "G4.21",
-   "place": 0.002721,
-   "perCredit": 0.002721,
-   "held": [],
-   "first": null
-  },
-  {
-   "n": 13,
-   "key": "H1.17",
-   "how": "line",
-   "moment": "H1.m17",
-   "ids": [
-    "H1.17"
-   ],
-   "keep": [
-    "H1.17"
-   ],
-   "characters": 76,
-   "credits": 34,
-   "plays": 0.0917,
-   "mostPlayed": "H1.17",
-   "place": 0.002696,
-   "perCredit": 0.002696,
-   "held": [],
-   "first": null
-  },
-  {
-   "n": 14,
-   "key": "G1.03",
-   "how": "line",
-   "moment": "G1.m03",
-   "ids": [
-    "G1.03"
-   ],
-   "keep": [
-    "G1.03"
-   ],
-   "characters": 80,
-   "credits": 36,
-   "plays": 0.0958,
-   "mostPlayed": "G1.03",
-   "place": 0.002662,
-   "perCredit": 0.002662,
-   "held": [],
-   "first": null
-  },
-  {
-   "n": 15,
-   "key": "G5.09",
-   "how": "line",
-   "moment": "G5.m07",
-   "ids": [
-    "G5.09"
-   ],
-   "keep": [
-    "G5.09"
-   ],
-   "characters": 77,
-   "credits": 34,
-   "plays": 0.09,
-   "mostPlayed": "G5.09",
-   "place": 0.002647,
-   "perCredit": 0.002647,
-   "held": [],
-   "first": null
-  },
-  {
-   "n": 16,
+   "n": 6,
    "key": "rest.G5.m01",
    "how": "scene",
    "moment": "G5.m01",
@@ -606,109 +382,7 @@
    "first": null
   },
   {
-   "n": 17,
-   "key": "rest.G4.m11",
-   "how": "scene",
-   "moment": "G4.m11",
-   "ids": [
-    "G4.18",
-    "G4.19"
-   ],
-   "keep": [
-    "G4.18",
-    "G4.19"
-   ],
-   "characters": 152,
-   "credits": 67,
-   "plays": 0.17,
-   "mostPlayed": "G4.18",
-   "place": 0.003036,
-   "perCredit": 0.002537,
-   "held": [],
-   "first": null
-  },
-  {
-   "n": 18,
-   "key": "G3.14",
-   "how": "line",
-   "moment": "G3.m13",
-   "ids": [
-    "G3.14"
-   ],
-   "keep": [
-    "G3.14"
-   ],
-   "characters": 95,
-   "credits": 42,
-   "plays": 0.1042,
-   "mostPlayed": "G3.14",
-   "place": 0.00248,
-   "perCredit": 0.00248,
-   "held": [],
-   "first": null
-  },
-  {
-   "n": 19,
-   "key": "G3.13",
-   "how": "line",
-   "moment": "G3.m12",
-   "ids": [
-    "G3.13"
-   ],
-   "keep": [
-    "G3.13"
-   ],
-   "characters": 89,
-   "credits": 40,
-   "plays": 0.0992,
-   "mostPlayed": "G3.13",
-   "place": 0.002479,
-   "perCredit": 0.002479,
-   "held": [],
-   "first": null
-  },
-  {
-   "n": 20,
-   "key": "B9.09",
-   "how": "line",
-   "moment": "B9.m03",
-   "ids": [
-    "B9.09"
-   ],
-   "keep": [
-    "B9.09"
-   ],
-   "characters": 84,
-   "credits": 37,
-   "plays": 0.0917,
-   "mostPlayed": "B9.09",
-   "place": 0.002477,
-   "perCredit": 0.002477,
-   "held": [],
-   "first": null
-  },
-  {
-   "n": 21,
-   "key": "G5.10",
-   "how": "line",
-   "moment": "G5.m08",
-   "ids": [
-    "G5.10"
-   ],
-   "keep": [
-    "G5.10"
-   ],
-   "characters": 90,
-   "credits": 40,
-   "plays": 0.0925,
-   "mostPlayed": "G5.10",
-   "place": 0.002313,
-   "perCredit": 0.002313,
-   "held": [],
-   "first": null
-  },
-  {
-   "n": 22,
+   "n": 7,
    "key": "G5.16",
    "how": "line",
    "moment": "G5.m13",
@@ -728,7 +402,7 @@
    "first": null
   },
   {
-   "n": 23,
+   "n": 8,
    "key": "C11.13",
    "how": "line",
    "moment": "C11.m04",
@@ -748,67 +422,7 @@
    "first": null
   },
   {
-   "n": 24,
-   "key": "G2.01",
-   "how": "line",
-   "moment": "G2.m01",
-   "ids": [
-    "G2.01"
-   ],
-   "keep": [
-    "G2.01"
-   ],
-   "characters": 103,
-   "credits": 46,
-   "plays": 0.0983,
-   "mostPlayed": "G2.01",
-   "place": 0.002138,
-   "perCredit": 0.002138,
-   "held": [],
-   "first": null
-  },
-  {
-   "n": 25,
-   "key": "G5.11",
-   "how": "line",
-   "moment": "G5.m09",
-   "ids": [
-    "G5.11"
-   ],
-   "keep": [
-    "G5.11"
-   ],
-   "characters": 112,
-   "credits": 50,
-   "plays": 0.0942,
-   "mostPlayed": "G5.11",
-   "place": 0.001883,
-   "perCredit": 0.001883,
-   "held": [],
-   "first": null
-  },
-  {
-   "n": 26,
-   "key": "G1.01",
-   "how": "line",
-   "moment": "G1.m01",
-   "ids": [
-    "G1.01"
-   ],
-   "keep": [
-    "G1.01"
-   ],
-   "characters": 119,
-   "credits": 53,
-   "plays": 0.0975,
-   "mostPlayed": "G1.01",
-   "place": 0.00184,
-   "perCredit": 0.00184,
-   "held": [],
-   "first": null
-  },
-  {
-   "n": 27,
+   "n": 9,
    "key": "D3.24",
    "how": "line",
    "moment": "D3.m05",
@@ -828,7 +442,7 @@
    "first": null
   },
   {
-   "n": 28,
+   "n": 10,
    "key": "C6.09",
    "how": "line",
    "moment": "C6.m03",
@@ -848,7 +462,7 @@
    "first": null
   },
   {
-   "n": 29,
+   "n": 11,
    "key": "D3.23",
    "how": "line",
    "moment": "D3.m05",
@@ -868,7 +482,7 @@
    "first": null
   },
   {
-   "n": 30,
+   "n": 12,
    "key": "G3.04",
    "how": "line",
    "moment": "G3.m03",
@@ -888,7 +502,7 @@
    "first": null
   },
   {
-   "n": 31,
+   "n": 13,
    "key": "F1.43",
    "how": "line",
    "moment": null,
@@ -908,7 +522,7 @@
    "first": null
   },
   {
-   "n": 32,
+   "n": 14,
    "key": "F1.42",
    "how": "line",
    "moment": null,
@@ -928,7 +542,7 @@
    "first": null
   },
   {
-   "n": 33,
+   "n": 15,
    "key": "F1.07",
    "how": "line",
    "moment": null,
@@ -948,7 +562,7 @@
    "first": null
   },
   {
-   "n": 34,
+   "n": 16,
    "key": "F1.45",
    "how": "line",
    "moment": null,
@@ -968,7 +582,7 @@
    "first": null
   },
   {
-   "n": 35,
+   "n": 17,
    "key": "F1.37",
    "how": "line",
    "moment": null,
@@ -988,7 +602,7 @@
    "first": null
   },
   {
-   "n": 36,
+   "n": 18,
    "key": "F1.08",
    "how": "line",
    "moment": null,
@@ -1008,7 +622,7 @@
    "first": null
   },
   {
-   "n": 37,
+   "n": 19,
    "key": "F1.13",
    "how": "line",
    "moment": null,
@@ -1028,7 +642,7 @@
    "first": null
   },
   {
-   "n": 38,
+   "n": 20,
    "key": "H2.04",
    "how": "line",
    "moment": "H2.m03",
@@ -1048,7 +662,7 @@
    "first": null
   },
   {
-   "n": 39,
+   "n": 21,
    "key": "C1.03",
    "how": "line",
    "moment": "C1.m02",
@@ -1068,7 +682,7 @@
    "first": null
   },
   {
-   "n": 40,
+   "n": 22,
    "key": "F1.06",
    "how": "line",
    "moment": null,
@@ -1088,7 +702,7 @@
    "first": null
   },
   {
-   "n": 41,
+   "n": 23,
    "key": "F1.11",
    "how": "line",
    "moment": null,
@@ -1108,7 +722,7 @@
    "first": null
   },
   {
-   "n": 42,
+   "n": 24,
    "key": "F1.46",
    "how": "line",
    "moment": null,
@@ -1128,7 +742,7 @@
    "first": null
   },
   {
-   "n": 43,
+   "n": 25,
    "key": "F1.30",
    "how": "line",
    "moment": null,
@@ -1148,7 +762,7 @@
    "first": null
   },
   {
-   "n": 44,
+   "n": 26,
    "key": "F1.38",
    "how": "line",
    "moment": null,
@@ -1168,7 +782,7 @@
    "first": null
   },
   {
-   "n": 45,
+   "n": 27,
    "key": "F1.39",
    "how": "line",
    "moment": null,
@@ -1188,7 +802,7 @@
    "first": null
   },
   {
-   "n": 46,
+   "n": 28,
    "key": "F1.14",
    "how": "line",
    "moment": null,
@@ -1208,7 +822,7 @@
    "first": null
   },
   {
-   "n": 47,
+   "n": 29,
    "key": "F1.40",
    "how": "line",
    "moment": null,
@@ -1228,7 +842,7 @@
    "first": null
   },
   {
-   "n": 48,
+   "n": 30,
    "key": "F1.01",
    "how": "line",
    "moment": null,
@@ -1248,7 +862,7 @@
    "first": null
   },
   {
-   "n": 49,
+   "n": 31,
    "key": "F1.17",
    "how": "line",
    "moment": null,
@@ -1268,7 +882,7 @@
    "first": null
   },
   {
-   "n": 50,
+   "n": 32,
    "key": "F1.02",
    "how": "line",
    "moment": null,
@@ -1288,7 +902,7 @@
    "first": null
   },
   {
-   "n": 51,
+   "n": 33,
    "key": "F1.09",
    "how": "line",
    "moment": null,
@@ -1308,7 +922,7 @@
    "first": null
   },
   {
-   "n": 52,
+   "n": 34,
    "key": "F1.21",
    "how": "line",
    "moment": null,
@@ -1328,7 +942,7 @@
    "first": null
   },
   {
-   "n": 53,
+   "n": 35,
    "key": "F1.41",
    "how": "line",
    "moment": null,
@@ -1348,7 +962,7 @@
    "first": null
   },
   {
-   "n": 54,
+   "n": 36,
    "key": "F1.12",
    "how": "line",
    "moment": null,
@@ -1368,7 +982,7 @@
    "first": null
   },
   {
-   "n": 55,
+   "n": 37,
    "key": "F1.16",
    "how": "line",
    "moment": null,
@@ -1388,7 +1002,7 @@
    "first": null
   },
   {
-   "n": 56,
+   "n": 38,
    "key": "F1.36",
    "how": "line",
    "moment": null,
@@ -1408,7 +1022,7 @@
    "first": null
   },
   {
-   "n": 57,
+   "n": 39,
    "key": "F1.44",
    "how": "line",
    "moment": null,
@@ -1428,7 +1042,7 @@
    "first": null
   },
   {
-   "n": 58,
+   "n": 40,
    "key": "H2.05",
    "how": "line",
    "moment": "H2.m04",
@@ -1448,7 +1062,7 @@
    "first": null
   },
   {
-   "n": 59,
+   "n": 41,
    "key": "F1.28",
    "how": "line",
    "moment": null,
@@ -1468,7 +1082,7 @@
    "first": null
   },
   {
-   "n": 60,
+   "n": 42,
    "key": "F1.10",
    "how": "line",
    "moment": null,
@@ -1488,7 +1102,7 @@
    "first": null
   },
   {
-   "n": 61,
+   "n": 43,
    "key": "F1.15",
    "how": "line",
    "moment": null,
@@ -1508,7 +1122,7 @@
    "first": null
   },
   {
-   "n": 62,
+   "n": 44,
    "key": "H2.07",
    "how": "line",
    "moment": "H2.m06",
@@ -1528,7 +1142,7 @@
    "first": null
   },
   {
-   "n": 63,
+   "n": 45,
    "key": "H2.08",
    "how": "line",
    "moment": "H2.m06",
@@ -1548,7 +1162,7 @@
    "first": null
   },
   {
-   "n": 64,
+   "n": 46,
    "key": "H2.01",
    "how": "line",
    "moment": "H2.m01",
@@ -1568,7 +1182,7 @@
    "first": null
   },
   {
-   "n": 65,
+   "n": 47,
    "key": "H2.06",
    "how": "line",
    "moment": "H2.m05",
@@ -1588,7 +1202,7 @@
    "first": null
   },
   {
-   "n": 66,
+   "n": 48,
    "key": "G5.15",
    "how": "line",
    "moment": "G5.m12",
@@ -1608,7 +1222,7 @@
    "first": null
   },
   {
-   "n": 67,
+   "n": 49,
    "key": "H2.02",
    "how": "line",
    "moment": "H2.m02",
@@ -1628,7 +1242,7 @@
    "first": null
   },
   {
-   "n": 68,
+   "n": 50,
    "key": "H2.03",
    "how": "line",
    "moment": "H2.m02",
@@ -1648,7 +1262,7 @@
    "first": null
   },
   {
-   "n": 69,
+   "n": 51,
    "key": "rest.D1.m15",
    "how": "scene",
    "moment": "D1.m15",

@@ -136,6 +136,53 @@ const samplesOf = (wav) => {
 
 export const ALSO = "pipeline/sound/rest/listen-also.json";
 
+/**
+ * Units not met after the take again, on this list by the lead's word (pipeline/sound/rest/listen-notmet.json; the
+ * lead's mail B2346 (2), Dec 7, 2026: "Keep both takes of each on your disk and put the two units on the listen-first
+ * list with the words heard beside the script's."). Nothing of such a unit is in the game's list. The words heard are
+ * read from the unit's own record, where the hearings wrote them for each take: STATED by a tool, not by an ear.
+ */
+export const NOT_MET = "pipeline/sound/rest/listen-notmet.json";
+export function notMetUnits(base = root) {
+  const file = path.join(base, NOT_MET);
+  if (!fs.existsSync(file)) return [];
+  const lines = new Map(JSON.parse(fs.readFileSync(path.join(base, "script/lines.json"), "utf8")).map((l) => [l.id, l]));
+  const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return JSON.parse(fs.readFileSync(file, "utf8")).units.map((u) => {
+    const recordFile = `audio/records/talk.${u.unit}.md`;
+    const record = fs.existsSync(path.join(base, recordFile)) ? fs.readFileSync(path.join(base, recordFile), "utf8") : "";
+    const takes = record.split(/^(?=## Take )/m).filter((part) => part.startsWith("## Take ")).map((part) => {
+      const wav = (part.match(/^- Scene kept: `([^`]+\.wav)`/m) ?? [])[1] ?? "";
+      const bought = (part.match(/^## Take [^\n]*?\(bought ([^;)]+)/) ?? [])[1] ?? "";
+      const heard = [];
+      for (const id of u.rows) {
+        const m = part.match(new RegExp(`${esc(id)}: the row "([^"]*)"; small\\.en heard "([^"]*)"; medium\\.en heard "([^"]*)"`));
+        if (m) heard.push({ id, speaker: lines.get(id)?.speaker ?? "", script: m[1], small: m[2], medium: m[3] });
+      }
+      return { file: wav, onDisk: wav !== "" && fs.existsSync(path.join(base, wav)), bought, heard };
+    });
+    return { unit: u.unit, rows: u.rows, by: u.by, record: recordFile, takes };
+  });
+}
+/** The lines of the report for the units not met. */
+export const notMetLines = (units) =>
+  !units.length
+    ? []
+    : [
+        "## Not met after the take again: not in the game's list, both takes kept",
+        "",
+        `Units whose first take and its one take again both missed a machine check (\`${NOT_MET}\`). Nothing of them ships and no third take is made; no bar is lowered and no script is changed to fit a take. The words heard are STATED by a tool (two hearings, \`small.en\` and \`medium.en\`), read from the unit's own record; a row of the unit that is not named under a take had no other word written there by both hearings. Whether the voice says the words heard or the hearing writes them so is UNKNOWN: nobody in the build can hear.`,
+        "",
+        ...units.flatMap((u) => [
+          `- \`${u.unit}\` (${u.rows.map((r) => `\`${r}\``).join(", ")}); ${u.by}; its record \`${u.record}\``,
+          ...u.takes.flatMap((t, i) => [
+            `    - ${i === 0 ? "the first take" : "the take again"}, bought ${t.bought}: \`${t.file}\`${t.onDisk ? "" : " (NOT ON DISK)"}`,
+            ...t.heard.map((h) => `        - \`${h.id}\` ${h.speaker}, the script "${h.script}"; small.en heard "${h.small}"; medium.en heard "${h.medium}"`),
+          ]),
+        ]),
+        "",
+      ];
+
 export function listenFirstJob3(base = root) {
   const m = JSON.parse(fs.readFileSync(path.join(base, "public/audio/manifest.json"), "utf8"));
   const lines = new Map(JSON.parse(fs.readFileSync(path.join(base, "script/lines.json"), "utf8")).map((l) => [l.id, l]));
@@ -168,6 +215,7 @@ export function listenFirstJob3(base = root) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const { rows, withFile, also } = listenFirstJob3();
+  const notMet = notMetUnits();
   // The reading of each wordless start that is asked about first: from the cut's own samples and its record.
   const readings = {};
   for (const a of ASK_FIRST.rows.filter((x) => x.wordlessStart)) {
@@ -198,11 +246,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     ...rows.flatMap((r) => [`- \`${r.id}\` ${r.speaker}, "${r.spoken}" (${r.files.map((f) => `\`${f}\``).join(", ")})`, ...r.reasons.map((w) => `    - ${w}`)]),
     "",
     ...(also.length ? ["## Named by the lead, not of Job 3", "", `Rows made before Job 3 that the lead put on this list by name (\`${ALSO}\`).`, "", ...also.flatMap((r) => [`- \`${r.id}\` ${r.speaker}, "${r.spoken}" (${r.files.map((f) => `\`${f}\``).join(", ")}); ${r.by}`, ...r.reasons.map((w) => `    - ${w}`)]), ""] : []),
+    ...notMetLines(notMet),
   ].join("\n");
   if (process.argv.includes("--write")) {
     const dir = path.join(root, "pipeline/sound/reports");
     fs.writeFileSync(path.join(dir, "listen-first-job3.md"), out);
-    fs.writeFileSync(path.join(dir, "listen-first-job3.json"), JSON.stringify({ rows: rows.length, withFile, first: ASK_FIRST.rows.filter((a) => rows.some((r) => r.id === a.id) && (!a.wordlessStart || readings[a.id])).map((a) => (readings[a.id] ? { ...a, reading: readings[a.id] } : a)), list: rows, also }, null, 2) + "\n");
-    console.log(`Wrote pipeline/sound/reports/listen-first-job3.md and .json: ${rows.length} of ${withFile} rows${also.length ? `, and ${also.length} named by the lead that are not of Job 3` : ""}.`);
+    fs.writeFileSync(path.join(dir, "listen-first-job3.json"), JSON.stringify({ rows: rows.length, withFile, first: ASK_FIRST.rows.filter((a) => rows.some((r) => r.id === a.id) && (!a.wordlessStart || readings[a.id])).map((a) => (readings[a.id] ? { ...a, reading: readings[a.id] } : a)), list: rows, also, notMet }, null, 2) + "\n");
+    console.log(`Wrote pipeline/sound/reports/listen-first-job3.md and .json: ${rows.length} of ${withFile} rows${also.length ? `, and ${also.length} named by the lead that are not of Job 3` : ""}${notMet.length ? `, and ${notMet.length} units not met after the take again` : ""}.`);
   } else console.log(out);
 }

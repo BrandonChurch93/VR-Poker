@@ -2,13 +2,13 @@
 
 MADE BY A TOOL: `node pipeline/sound/partslist.mjs --write`. It reads `parts/PARTS.json` (unit `sound`) and `public/audio/manifest.json` and looks for every file on the disk. No call is made. "Own file" means: the manifest names the row and every file of every piece is there in both sets. It says nothing of how a file sounds.
 
-Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 708. Without: 75.
+Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 727. Without: 56.
 
 | group | rows | own file | none |
 |---|---|---|---|
 | sound | 132 | 130 | 2 |
 | music | 5 | 5 | 0 |
-| voice | 645 | 573 | 72 |
+| voice | 645 | 592 | 53 |
 | mix | 1 | 0 | 1 |
 
 ## Rows with their own file
@@ -353,6 +353,7 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 7
 | sound.voice.B9.05 | 1 | public/audio/opus/voice/B9.05.ogg |
 | sound.voice.B9.06 | 1 | public/audio/opus/voice/B9.06.ogg |
 | sound.voice.B9.07 | 1 | public/audio/opus/voice/B9.07.ogg |
+| sound.voice.B9.09 | 1 | public/audio/opus/voice/B9.09.ogg |
 | sound.voice.B9.11 | 1 | public/audio/opus/voice/B9.11.ogg |
 | sound.voice.B10.01 | 1 | public/audio/opus/voice/B10.01.ogg |
 | sound.voice.B11.02 | 1 | public/audio/opus/voice/B11.02.ogg |
@@ -418,6 +419,7 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 7
 | sound.voice.C8.05 | 1 | public/audio/opus/voice/C8.05.ogg |
 | sound.voice.C8.07 | 1 | public/audio/opus/voice/C8.07.ogg |
 | sound.voice.C9.01 | 1 | public/audio/opus/voice/C9.01.ogg |
+| sound.voice.C9.03 | 1 | public/audio/opus/voice/C9.03.ogg |
 | sound.voice.C9.04 | 1 | public/audio/opus/voice/C9.04.ogg |
 | sound.voice.C10.01 | 1 | public/audio/opus/voice/C10.01.ogg |
 | sound.voice.C10.05 | 1 | public/audio/opus/voice/C10.05.ogg |
@@ -655,7 +657,11 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 7
 | sound.voice.F1.33 | 1 | public/audio/opus/voice/F1.33.ogg |
 | sound.voice.F1.34 | 1 | public/audio/opus/voice/F1.34.ogg |
 | sound.voice.F1.35 | 1 | public/audio/opus/voice/F1.35.ogg |
+| sound.voice.G1.01 | 1 | public/audio/opus/voice/G1.01.ogg |
 | sound.voice.G1.02 | 1 | public/audio/opus/voice/G1.02.ogg |
+| sound.voice.G1.03 | 1 | public/audio/opus/voice/G1.03.ogg |
+| sound.voice.G2.01 | 1 | public/audio/opus/voice/G2.01.ogg |
+| sound.voice.G2.03 | 1 | public/audio/opus/voice/G2.03.ogg |
 | sound.voice.G2.04 | 1 | public/audio/opus/voice/G2.04.ogg |
 | sound.voice.G2.05 | 1 | public/audio/opus/voice/G2.05.ogg |
 | sound.voice.G2.06 | 1 | public/audio/opus/voice/G2.06.ogg |
@@ -667,10 +673,13 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 7
 | sound.voice.G3.05 | 1 | public/audio/opus/voice/G3.05.ogg |
 | sound.voice.G3.06 | 1 | public/audio/opus/voice/G3.06.ogg |
 | sound.voice.G3.07 | 1 | public/audio/opus/voice/G3.07.ogg |
+| sound.voice.G3.08 | 1 | public/audio/opus/voice/G3.08.ogg |
 | sound.voice.G3.09 | 1 | public/audio/opus/voice/G3.09.ogg |
 | sound.voice.G3.10 | 1 | public/audio/opus/voice/G3.10.ogg |
 | sound.voice.G3.11 | 1 | public/audio/opus/voice/G3.11.ogg |
 | sound.voice.G3.12 | 1 | public/audio/opus/voice/G3.12.ogg |
+| sound.voice.G3.13 | 1 | public/audio/opus/voice/G3.13.ogg |
+| sound.voice.G3.14 | 1 | public/audio/opus/voice/G3.14.ogg |
 | sound.voice.G3.15 | 1 | public/audio/opus/voice/G3.15.ogg |
 | sound.voice.G3.16 | 1 | public/audio/opus/voice/G3.16.ogg |
 | sound.voice.G3.17 | 1 | public/audio/opus/voice/G3.17.ogg |
@@ -682,6 +691,7 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 7
 | sound.voice.G3.23 | 1 | public/audio/opus/voice/G3.23.ogg |
 | sound.voice.G4.01 | 1 | public/audio/opus/voice/G4.01.ogg |
 | sound.voice.G4.02 | 1 | public/audio/opus/voice/G4.02.ogg |
+| sound.voice.G4.03 | 1 | public/audio/opus/voice/G4.03.ogg |
 | sound.voice.G4.04 | 1 | public/audio/opus/voice/G4.04.ogg |
 | sound.voice.G4.05 | 1 | public/audio/opus/voice/G4.05.ogg |
 | sound.voice.G4.06 | 1 | public/audio/opus/voice/G4.06.ogg |
@@ -696,7 +706,10 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 7
 | sound.voice.G4.15 | 1 | public/audio/opus/voice/G4.15.ogg |
 | sound.voice.G4.16 | 1 | public/audio/opus/voice/G4.16.ogg |
 | sound.voice.G4.17 | 1 | public/audio/opus/voice/G4.17.ogg |
+| sound.voice.G4.18 | 1 | public/audio/opus/voice/G4.18.ogg |
+| sound.voice.G4.19 | 1 | public/audio/opus/voice/G4.19.ogg |
 | sound.voice.G4.20 | 1 | public/audio/opus/voice/G4.20.ogg |
+| sound.voice.G4.21 | 1 | public/audio/opus/voice/G4.21.ogg |
 | sound.voice.G4.22 | 1 | public/audio/opus/voice/G4.22.ogg |
 | sound.voice.G4.23 | 1 | public/audio/opus/voice/G4.23.ogg |
 | sound.voice.G4.24 | 1 | public/audio/opus/voice/G4.24.ogg |
@@ -706,6 +719,9 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 7
 | sound.voice.G5.06 | 1 | public/audio/opus/voice/G5.06.ogg |
 | sound.voice.G5.07 | 1 | public/audio/opus/voice/G5.07.ogg |
 | sound.voice.G5.08 | 1 | public/audio/opus/voice/G5.08.ogg |
+| sound.voice.G5.09 | 1 | public/audio/opus/voice/G5.09.ogg |
+| sound.voice.G5.10 | 1 | public/audio/opus/voice/G5.10.ogg |
+| sound.voice.G5.11 | 1 | public/audio/opus/voice/G5.11.ogg |
 | sound.voice.G5.12 | 1 | public/audio/opus/voice/G5.12.ogg |
 | sound.voice.G5.13 | 1 | public/audio/opus/voice/G5.13.ogg |
 | sound.voice.G5.14 | 1 | public/audio/opus/voice/G5.14.ogg |
@@ -713,7 +729,9 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 7
 | sound.voice.H1.01 | 1 | public/audio/opus/voice/H1.01.ogg |
 | sound.voice.H1.02 | 1 | public/audio/opus/voice/H1.02.ogg |
 | sound.voice.H1.03 | 1 | public/audio/opus/voice/H1.03.ogg |
+| sound.voice.H1.04 | 1 | public/audio/opus/voice/H1.04.ogg |
 | sound.voice.H1.05 | 1 | public/audio/opus/voice/H1.05.ogg |
+| sound.voice.H1.06 | 1 | public/audio/opus/voice/H1.06.ogg |
 | sound.voice.H1.07 | 1 | public/audio/opus/voice/H1.07.ogg |
 | sound.voice.H1.08 | 1 | public/audio/opus/voice/H1.08.ogg |
 | sound.voice.H1.09 | 1 | public/audio/opus/voice/H1.09.ogg |
@@ -723,10 +741,11 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 7
 | sound.voice.H1.14 | 1 | public/audio/opus/voice/H1.14.ogg |
 | sound.voice.H1.15 | 1 | public/audio/opus/voice/H1.15.ogg |
 | sound.voice.H1.16 | 1 | public/audio/opus/voice/H1.16.ogg |
+| sound.voice.H1.17 | 1 | public/audio/opus/voice/H1.17.ogg |
 
 ## Rows without (the game treats them as stand-ins)
 
 - sound: tape.load rocket.launch
 - music: none
-- voice: B9.09 C1.03 C5.06 C6.09 C9.03 C11.13 D1.164 D1.165 D1.166 D3.23 D3.24 F1.01 F1.02 F1.05 F1.06 F1.07 F1.08 F1.09 F1.10 F1.11 F1.12 F1.13 F1.14 F1.15 F1.16 F1.17 F1.21 F1.28 F1.30 F1.36 F1.37 F1.38 F1.39 F1.40 F1.41 F1.42 F1.43 F1.44 F1.45 F1.46 G1.01 G1.03 G2.01 G2.02 G2.03 G3.04 G3.08 G3.13 G3.14 G4.03 G4.18 G4.19 G4.21 G5.01 G5.02 G5.09 G5.10 G5.11 G5.15 G5.16 H1.04 H1.06 H1.10 H1.17 H2.01 H2.02 H2.03 H2.04 H2.05 H2.06 H2.07 H2.08
+- voice: C1.03 C5.06 C6.09 C11.13 D1.164 D1.165 D1.166 D3.23 D3.24 F1.01 F1.02 F1.05 F1.06 F1.07 F1.08 F1.09 F1.10 F1.11 F1.12 F1.13 F1.14 F1.15 F1.16 F1.17 F1.21 F1.28 F1.30 F1.36 F1.37 F1.38 F1.39 F1.40 F1.41 F1.42 F1.43 F1.44 F1.45 F1.46 G2.02 G3.04 G5.01 G5.02 G5.15 G5.16 H1.10 H2.01 H2.02 H2.03 H2.04 H2.05 H2.06 H2.07 H2.08
 - mix: mix

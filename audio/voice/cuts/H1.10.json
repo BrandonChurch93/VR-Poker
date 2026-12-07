@@ -1,0 +1,343 @@
+{
+ "id": "H1.10",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "H1.10",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "H1.10.take1.remake",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[very quiet, very slow] [exhales] Kid, get me a towel... a clean one... forget it.",
+ "scene": {
+  "file": "audio/voice/source/H1.10.take1.remake.wav",
+  "start": 0.19,
+  "end": 5.82
+ },
+ "seconds": 5.63,
+ "words": {
+  "start": 0.93,
+  "end": 5.73
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": -0.038,
+   "end": -0.03
+  },
+  {
+   "c": " ",
+   "start": 0.73,
+   "end": 0.93
+  },
+  {
+   "c": "K",
+   "start": 0.93,
+   "end": 1.037
+  },
+  {
+   "c": "i",
+   "start": 1.037,
+   "end": 1.143
+  },
+  {
+   "c": "d",
+   "start": 1.143,
+   "end": 1.25
+  },
+  {
+   "c": ",",
+   "start": 1.25,
+   "end": 1.57
+  },
+  {
+   "c": " ",
+   "start": 1.57,
+   "end": 1.89
+  },
+  {
+   "c": "g",
+   "start": 1.89,
+   "end": 1.917
+  },
+  {
+   "c": "e",
+   "start": 1.917,
+   "end": 1.943
+  },
+  {
+   "c": "t",
+   "start": 1.943,
+   "end": 1.97
+  },
+  {
+   "c": " ",
+   "start": 1.97,
+   "end": 2.05
+  },
+  {
+   "c": "m",
+   "start": 2.05,
+   "end": 2.09
+  },
+  {
+   "c": "e",
+   "start": 2.09,
+   "end": 2.13
+  },
+  {
+   "c": " ",
+   "start": 2.13,
+   "end": 2.21
+  },
+  {
+   "c": "a",
+   "start": 2.21,
+   "end": 2.29
+  },
+  {
+   "c": " ",
+   "start": 2.29,
+   "end": 2.37
+  },
+  {
+   "c": "t",
+   "start": 2.37,
+   "end": 2.45
+  },
+  {
+   "c": "o",
+   "start": 2.45,
+   "end": 2.53
+  },
+  {
+   "c": "w",
+   "start": 2.53,
+   "end": 2.61
+  },
+  {
+   "c": "e",
+   "start": 2.61,
+   "end": 2.69
+  },
+  {
+   "c": "l",
+   "start": 2.69,
+   "end": 2.77
+  },
+  {
+   "c": ".",
+   "start": 2.77,
+   "end": 2.957
+  },
+  {
+   "c": ".",
+   "start": 2.957,
+   "end": 3.143
+  },
+  {
+   "c": ".",
+   "start": 3.143,
+   "end": 3.33
+  },
+  {
+   "c": " ",
+   "start": 3.33,
+   "end": 3.41
+  },
+  {
+   "c": "a",
+   "start": 3.41,
+   "end": 3.49
+  },
+  {
+   "c": " ",
+   "start": 3.49,
+   "end": 3.57
+  },
+  {
+   "c": "c",
+   "start": 3.57,
+   "end": 3.634
+  },
+  {
+   "c": "l",
+   "start": 3.634,
+   "end": 3.698
+  },
+  {
+   "c": "e",
+   "start": 3.698,
+   "end": 3.762
+  },
+  {
+   "c": "a",
+   "start": 3.762,
+   "end": 3.826
+  },
+  {
+   "c": "n",
+   "start": 3.826,
+   "end": 3.89
+  },
+  {
+   "c": " ",
+   "start": 3.89,
+   "end": 3.97
+  },
+  {
+   "c": "o",
+   "start": 3.97,
+   "end": 4.023
+  },
+  {
+   "c": "n",
+   "start": 4.023,
+   "end": 4.077
+  },
+  {
+   "c": "e",
+   "start": 4.077,
+   "end": 4.13
+  },
+  {
+   "c": ".",
+   "start": 4.13,
+   "end": 4.37
+  },
+  {
+   "c": ".",
+   "start": 4.37,
+   "end": 4.61
+  },
+  {
+   "c": ".",
+   "start": 4.61,
+   "end": 4.85
+  },
+  {
+   "c": " ",
+   "start": 4.85,
+   "end": 4.93
+  },
+  {
+   "c": "f",
+   "start": 4.93,
+   "end": 4.983
+  },
+  {
+   "c": "o",
+   "start": 4.983,
+   "end": 5.037
+  },
+  {
+   "c": "r",
+   "start": 5.037,
+   "end": 5.09
+  },
+  {
+   "c": "g",
+   "start": 5.09,
+   "end": 5.143
+  },
+  {
+   "c": "e",
+   "start": 5.143,
+   "end": 5.197
+  },
+  {
+   "c": "t",
+   "start": 5.197,
+   "end": 5.25
+  },
+  {
+   "c": " ",
+   "start": 5.25,
+   "end": 5.33
+  },
+  {
+   "c": "i",
+   "start": 5.33,
+   "end": 5.37
+  },
+  {
+   "c": "t",
+   "start": 5.37,
+   "end": 5.41
+  },
+  {
+   "c": ".",
+   "start": 5.41,
+   "end": 5.73
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Kid,",
+   "start": 0.93,
+   "end": 1.25
+  },
+  {
+   "w": "get",
+   "start": 1.89,
+   "end": 1.97
+  },
+  {
+   "w": "me",
+   "start": 2.05,
+   "end": 2.13
+  },
+  {
+   "w": "a",
+   "start": 2.21,
+   "end": 2.29
+  },
+  {
+   "w": "towel...",
+   "start": 2.37,
+   "end": 2.77
+  },
+  {
+   "w": "a",
+   "start": 3.41,
+   "end": 3.49
+  },
+  {
+   "w": "clean",
+   "start": 3.57,
+   "end": 3.89
+  },
+  {
+   "w": "one...",
+   "start": 3.97,
+   "end": 4.13
+  },
+  {
+   "w": "forget",
+   "start": 4.93,
+   "end": 5.25
+  },
+  {
+   "w": "it.",
+   "start": 5.33,
+   "end": 5.41
+  }
+ ],
+ "timing": {
+  "passed": false,
+  "state": "not timed: the tool could not place the words",
+  "by": "the service's letter times as they came",
+  "why": "the tool is not sure of \"it.\" (score 0.001, at 5.45 to 5.49 s): its own score for the word is under 0.1",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "8f559e944451753e",
+  "sound": {
+   "from": 0.03,
+   "to": 5.51
+  },
+  "firstWordAfterSound": 0.9
+ }
+}
