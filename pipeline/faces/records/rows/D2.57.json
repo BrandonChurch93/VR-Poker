@@ -390,7 +390,7 @@
  "wordless": [
   {
    "sound": "cough",
-   "size": 0.75,
+   "size": 0.519,
    "from": 1,
    "to": 66,
    "pulses": 2

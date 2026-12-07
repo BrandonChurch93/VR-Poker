@@ -201,11 +201,11 @@
  ],
  "closures": 3,
  "lipToTeeth": 0,
- "pastTop": 34,
+ "pastTop": 15,
  "wordless": [
   {
    "sound": "gasp",
-   "size": 0.75,
+   "size": 0.202,
    "from": 1,
    "to": 31,
    "pulses": 1
@@ -232,7 +232,7 @@
   ]
  ],
  "warnings": [
-  "34 values were past the top of a shape's range before they were kept inside it"
+  "15 values were past the top of a shape's range before they were kept inside it"
  ],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
  "rules": 1,
