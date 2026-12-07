@@ -1,0 +1,647 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lid_looks.py --more-looks lid_looks_more_looks_held_with_the_aims_patch_half_and_none.json",
+ "says": "READING ONLY, no row. The lower lid's edge on the file at the look held on the player with the aim's patch of 75eaf0d8 (heldEachBallOnItsOwnLine), with half of it, with none (each ball turned by its shapes' share alone: in 30, out 32, down 26 degrees times the weight), and with no look and the patch alone. The half and none turns are WORKED OUT from the record's shapes, not read from a page. pagesLids. The trial is lid_over_disc.py --looks-file (that one look) --sides R --under-the-middle-only on the film: NOT LANDED, named to no one.",
+ "looksFile": {
+  "heldWithNoPatch": {
+   "L": [
+    2.04,
+    1.51
+   ],
+   "R": [
+    6.24,
+    1.51
+   ],
+   "shapes": {
+    "eyeLookOutLeft": 0.0637,
+    "eyeLookInRight": 0.2081,
+    "eyeLookDownLeft": 0.0579,
+    "eyeLookDownRight": 0.0579,
+    "eyeBlinkLeft": 0.0107,
+    "eyeBlinkRight": 0.0107
+   }
+  },
+  "heldWithHalfThePatch": {
+   "L": [
+    -1.0,
+    2.14
+   ],
+   "R": [
+    8.36,
+    2.91
+   ],
+   "shapes": {
+    "eyeLookOutLeft": 0.0637,
+    "eyeLookInRight": 0.2081,
+    "eyeLookDownLeft": 0.0579,
+    "eyeLookDownRight": 0.0579,
+    "eyeBlinkLeft": 0.0107,
+    "eyeBlinkRight": 0.0107
+   }
+  },
+  "noLookWithThePatch": {
+   "L": [
+    -6.08,
+    1.26
+   ],
+   "R": [
+    4.24,
+    2.8
+   ],
+   "shapes": {}
+  }
+ },
+ "heads": {
+  "named.film": {
+   "sha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "looks": {
+    "heldEachBallOnItsOwnLine": {
+     "eyeball_R": {
+      "ownStepMm": 0.7,
+      "fromHisPaintedLineAtMostMm": 2.8,
+      "atMmFromTheBallsMiddle": 4.5,
+      "columnsHalfAMmOrMore": 14,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 15.28
+     },
+     "eyeball_L": {
+      "ownStepMm": 0.3,
+      "fromHisPaintedLineAtMostMm": 0.4,
+      "atMmFromTheBallsMiddle": -4.5,
+      "columnsHalfAMmOrMore": 0,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 1.81
+     }
+    },
+    "heldWithHalfThePatch": {
+     "eyeball_R": {
+      "ownStepMm": 0.7,
+      "fromHisPaintedLineAtMostMm": 2.7,
+      "atMmFromTheBallsMiddle": 4.5,
+      "columnsHalfAMmOrMore": 10,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 11.57
+     },
+     "eyeball_L": {
+      "ownStepMm": 0.25,
+      "fromHisPaintedLineAtMostMm": 0.3,
+      "atMmFromTheBallsMiddle": 11.0,
+      "columnsHalfAMmOrMore": 0,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 0.0
+     }
+    },
+    "heldWithNoPatch": {
+     "eyeball_R": {
+      "ownStepMm": 0.6,
+      "fromHisPaintedLineAtMostMm": 2.1,
+      "atMmFromTheBallsMiddle": 4.5,
+      "columnsHalfAMmOrMore": 7,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 6.53
+     },
+     "eyeball_L": {
+      "ownStepMm": 0.3,
+      "fromHisPaintedLineAtMostMm": 0.3,
+      "atMmFromTheBallsMiddle": 9.0,
+      "columnsHalfAMmOrMore": 0,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 0.47
+     }
+    },
+    "noLookWithThePatch": {
+     "eyeball_R": {
+      "ownStepMm": 0.8,
+      "fromHisPaintedLineAtMostMm": 2.3,
+      "atMmFromTheBallsMiddle": 4.5,
+      "columnsHalfAMmOrMore": 5,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 5.48
+     },
+     "eyeball_L": {
+      "ownStepMm": 0.4,
+      "fromHisPaintedLineAtMostMm": 0.5,
+      "atMmFromTheBallsMiddle": -4.5,
+      "columnsHalfAMmOrMore": 2,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 4.27
+     }
+    },
+    "held": {
+     "eyeball_R": {
+      "ownStepMm": 0.6,
+      "fromHisPaintedLineAtMostMm": 3.0,
+      "atMmFromTheBallsMiddle": 4.5,
+      "columnsHalfAMmOrMore": 20,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 24.19
+     },
+     "eyeball_L": {
+      "ownStepMm": 0.6,
+      "fromHisPaintedLineAtMostMm": 2.0,
+      "atMmFromTheBallsMiddle": 9.0,
+      "columnsHalfAMmOrMore": 10,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 13.78
+     }
+    },
+    "towardTheNose": {
+     "eyeball_R": {
+      "ownStepMm": 0.7,
+      "fromHisPaintedLineAtMostMm": 2.8,
+      "atMmFromTheBallsMiddle": 4.5,
+      "columnsHalfAMmOrMore": 20,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 27.95
+     },
+     "eyeball_L": {
+      "ownStepMm": 0.5,
+      "fromHisPaintedLineAtMostMm": 1.3,
+      "atMmFromTheBallsMiddle": -5.5,
+      "columnsHalfAMmOrMore": 21,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 28.83
+     }
+    },
+    "away": {
+     "eyeball_R": {
+      "ownStepMm": 0.9,
+      "fromHisPaintedLineAtMostMm": 1.9,
+      "atMmFromTheBallsMiddle": -12.0,
+      "columnsHalfAMmOrMore": 11,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 24.01
+     },
+     "eyeball_L": {
+      "ownStepMm": 0.6,
+      "fromHisPaintedLineAtMostMm": 2.1,
+      "atMmFromTheBallsMiddle": 12.0,
+      "columnsHalfAMmOrMore": 7,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 28.33
+     }
+    },
+    "up": {
+     "eyeball_R": {
+      "ownStepMm": 0.6,
+      "fromHisPaintedLineAtMostMm": 1.0,
+      "atMmFromTheBallsMiddle": 5.0,
+      "columnsHalfAMmOrMore": 1,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 7.6
+     },
+     "eyeball_L": {
+      "ownStepMm": 0.7,
+      "fromHisPaintedLineAtMostMm": 0.5,
+      "atMmFromTheBallsMiddle": 10.5,
+      "columnsHalfAMmOrMore": 1,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 24.99
+     }
+    },
+    "downAtTheCards": {
+     "eyeball_R": {
+      "ownStepMm": 0.7,
+      "fromHisPaintedLineAtMostMm": 1.2,
+      "atMmFromTheBallsMiddle": -9.0,
+      "columnsHalfAMmOrMore": 15,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 9.22
+     },
+     "eyeball_L": {
+      "ownStepMm": 0.4,
+      "fromHisPaintedLineAtMostMm": 1.5,
+      "atMmFromTheBallsMiddle": -5.5,
+      "columnsHalfAMmOrMore": 16,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 15.78
+     }
+    }
+   }
+  },
+  "named.rough": {
+   "sha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+   "looks": {
+    "heldEachBallOnItsOwnLine": {
+     "eyeball_R": {
+      "ownStepMm": 0.5,
+      "fromHisPaintedLineAtMostMm": 2.1,
+      "atMmFromTheBallsMiddle": 4.5,
+      "columnsHalfAMmOrMore": 12,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 11.41
+     },
+     "eyeball_L": {
+      "ownStepMm": 0.3,
+      "fromHisPaintedLineAtMostMm": 1.0,
+      "atMmFromTheBallsMiddle": -3.0,
+      "columnsHalfAMmOrMore": 6,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 5.67
+     }
+    },
+    "heldWithHalfThePatch": {
+     "eyeball_R": {
+      "ownStepMm": 0.5,
+      "fromHisPaintedLineAtMostMm": 2.1,
+      "atMmFromTheBallsMiddle": 4.5,
+      "columnsHalfAMmOrMore": 10,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 8.98
+     },
+     "eyeball_L": {
+      "ownStepMm": 0.3,
+      "fromHisPaintedLineAtMostMm": 0.5,
+      "atMmFromTheBallsMiddle": -2.0,
+      "columnsHalfAMmOrMore": 1,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 2.56
+     }
+    },
+    "heldWithNoPatch": {
+     "eyeball_R": {
+      "ownStepMm": 0.5,
+      "fromHisPaintedLineAtMostMm": 1.6,
+      "atMmFromTheBallsMiddle": 4.5,
+      "columnsHalfAMmOrMore": 7,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 5.48
+     },
+     "eyeball_L": {
+      "ownStepMm": 0.3,
+      "fromHisPaintedLineAtMostMm": 0.4,
+      "atMmFromTheBallsMiddle": 0.5,
+      "columnsHalfAMmOrMore": 0,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 1.33
+     }
+    },
+    "noLookWithThePatch": {
+     "eyeball_R": {
+      "ownStepMm": 0.5,
+      "fromHisPaintedLineAtMostMm": 1.9,
+      "atMmFromTheBallsMiddle": 4.5,
+      "columnsHalfAMmOrMore": 7,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 6.46
+     },
+     "eyeball_L": {
+      "ownStepMm": 0.3,
+      "fromHisPaintedLineAtMostMm": 0.7,
+      "atMmFromTheBallsMiddle": -3.0,
+      "columnsHalfAMmOrMore": 6,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 7.22
+     }
+    },
+    "held": {
+     "eyeball_R": {
+      "ownStepMm": 0.7,
+      "fromHisPaintedLineAtMostMm": 2.1,
+      "atMmFromTheBallsMiddle": 4.5,
+      "columnsHalfAMmOrMore": 13,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 14.83
+     },
+     "eyeball_L": {
+      "ownStepMm": 0.2,
+      "fromHisPaintedLineAtMostMm": 1.9,
+      "atMmFromTheBallsMiddle": 9.5,
+      "columnsHalfAMmOrMore": 10,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 9.93
+     }
+    },
+    "towardTheNose": {
+     "eyeball_R": {
+      "ownStepMm": 0.5,
+      "fromHisPaintedLineAtMostMm": 1.7,
+      "atMmFromTheBallsMiddle": 4.5,
+      "columnsHalfAMmOrMore": 9,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 15.8
+     },
+     "eyeball_L": {
+      "ownStepMm": 0.6,
+      "fromHisPaintedLineAtMostMm": 0.9,
+      "atMmFromTheBallsMiddle": -5.5,
+      "columnsHalfAMmOrMore": 12,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 18.54
+     }
+    },
+    "away": {
+     "eyeball_R": {
+      "ownStepMm": 0.7,
+      "fromHisPaintedLineAtMostMm": 1.2,
+      "atMmFromTheBallsMiddle": -12.0,
+      "columnsHalfAMmOrMore": 11,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 20.74
+     },
+     "eyeball_L": {
+      "ownStepMm": 0.7,
+      "fromHisPaintedLineAtMostMm": 1.9,
+      "atMmFromTheBallsMiddle": 12.0,
+      "columnsHalfAMmOrMore": 9,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 26.92
+     }
+    },
+    "up": {
+     "eyeball_R": {
+      "ownStepMm": 0.3,
+      "fromHisPaintedLineAtMostMm": 0.5,
+      "atMmFromTheBallsMiddle": -11.5,
+      "columnsHalfAMmOrMore": 1,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 0.0
+     },
+     "eyeball_L": {
+      "ownStepMm": 0.2,
+      "fromHisPaintedLineAtMostMm": 0.4,
+      "atMmFromTheBallsMiddle": -0.5,
+      "columnsHalfAMmOrMore": 0,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 0.0
+     }
+    },
+    "downAtTheCards": {
+     "eyeball_R": {
+      "ownStepMm": 0.5,
+      "fromHisPaintedLineAtMostMm": 1.4,
+      "atMmFromTheBallsMiddle": -8.5,
+      "columnsHalfAMmOrMore": 20,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 12.1
+     },
+     "eyeball_L": {
+      "ownStepMm": 0.3,
+      "fromHisPaintedLineAtMostMm": 1.1,
+      "atMmFromTheBallsMiddle": -5.5,
+      "columnsHalfAMmOrMore": 19,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 11.33
+     }
+    }
+   }
+  },
+  "trialNotLanded.film": {
+   "sha256": "e7aa375f801eb9cf6798d8bc60deea74da6e386fe8a597b7145f748e611b758f",
+   "looks": {
+    "heldEachBallOnItsOwnLine": {
+     "eyeball_R": {
+      "ownStepMm": 0.3,
+      "fromHisPaintedLineAtMostMm": 0.3,
+      "atMmFromTheBallsMiddle": -12.0,
+      "columnsHalfAMmOrMore": 0,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 2.57
+     },
+     "eyeball_L": {
+      "ownStepMm": 0.3,
+      "fromHisPaintedLineAtMostMm": 0.4,
+      "atMmFromTheBallsMiddle": -4.5,
+      "columnsHalfAMmOrMore": 0,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 1.81
+     }
+    },
+    "heldWithHalfThePatch": {
+     "eyeball_R": {
+      "ownStepMm": 0.3,
+      "fromHisPaintedLineAtMostMm": 0.3,
+      "atMmFromTheBallsMiddle": -12.0,
+      "columnsHalfAMmOrMore": 0,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 1.79
+     },
+     "eyeball_L": {
+      "ownStepMm": 0.25,
+      "fromHisPaintedLineAtMostMm": 0.3,
+      "atMmFromTheBallsMiddle": 11.0,
+      "columnsHalfAMmOrMore": 0,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 0.0
+     }
+    },
+    "heldWithNoPatch": {
+     "eyeball_R": {
+      "ownStepMm": 0.3,
+      "fromHisPaintedLineAtMostMm": 0.3,
+      "atMmFromTheBallsMiddle": -12.0,
+      "columnsHalfAMmOrMore": 0,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 1.18
+     },
+     "eyeball_L": {
+      "ownStepMm": 0.3,
+      "fromHisPaintedLineAtMostMm": 0.3,
+      "atMmFromTheBallsMiddle": 9.0,
+      "columnsHalfAMmOrMore": 0,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 0.47
+     }
+    },
+    "noLookWithThePatch": {
+     "eyeball_R": {
+      "ownStepMm": 0.3,
+      "fromHisPaintedLineAtMostMm": 0.4,
+      "atMmFromTheBallsMiddle": 4.5,
+      "columnsHalfAMmOrMore": 0,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 0.27
+     },
+     "eyeball_L": {
+      "ownStepMm": 0.4,
+      "fromHisPaintedLineAtMostMm": 0.5,
+      "atMmFromTheBallsMiddle": -4.5,
+      "columnsHalfAMmOrMore": 2,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 4.27
+     }
+    },
+    "held": {
+     "eyeball_R": {
+      "ownStepMm": 0.5,
+      "fromHisPaintedLineAtMostMm": 1.4,
+      "atMmFromTheBallsMiddle": 4.5,
+      "columnsHalfAMmOrMore": 5,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 8.99
+     },
+     "eyeball_L": {
+      "ownStepMm": 0.6,
+      "fromHisPaintedLineAtMostMm": 2.0,
+      "atMmFromTheBallsMiddle": 9.0,
+      "columnsHalfAMmOrMore": 10,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 13.78
+     }
+    },
+    "towardTheNose": {
+     "eyeball_R": {
+      "ownStepMm": 0.5,
+      "fromHisPaintedLineAtMostMm": 1.3,
+      "atMmFromTheBallsMiddle": 4.5,
+      "columnsHalfAMmOrMore": 4,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 15.71
+     },
+     "eyeball_L": {
+      "ownStepMm": 0.5,
+      "fromHisPaintedLineAtMostMm": 1.3,
+      "atMmFromTheBallsMiddle": -5.5,
+      "columnsHalfAMmOrMore": 21,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 28.83
+     }
+    },
+    "away": {
+     "eyeball_R": {
+      "ownStepMm": 0.9,
+      "fromHisPaintedLineAtMostMm": 1.9,
+      "atMmFromTheBallsMiddle": -12.0,
+      "columnsHalfAMmOrMore": 10,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 24.01
+     },
+     "eyeball_L": {
+      "ownStepMm": 0.6,
+      "fromHisPaintedLineAtMostMm": 2.1,
+      "atMmFromTheBallsMiddle": 12.0,
+      "columnsHalfAMmOrMore": 7,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 28.33
+     }
+    },
+    "up": {
+     "eyeball_R": {
+      "ownStepMm": 0.5,
+      "fromHisPaintedLineAtMostMm": 0.4,
+      "atMmFromTheBallsMiddle": -1.5,
+      "columnsHalfAMmOrMore": 0,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 7.6
+     },
+     "eyeball_L": {
+      "ownStepMm": 0.7,
+      "fromHisPaintedLineAtMostMm": 0.5,
+      "atMmFromTheBallsMiddle": 10.5,
+      "columnsHalfAMmOrMore": 1,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 24.99
+     }
+    },
+    "downAtTheCards": {
+     "eyeball_R": {
+      "ownStepMm": 0.7,
+      "fromHisPaintedLineAtMostMm": 1.2,
+      "atMmFromTheBallsMiddle": -9.0,
+      "columnsHalfAMmOrMore": 7,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 4.67
+     },
+     "eyeball_L": {
+      "ownStepMm": 0.4,
+      "fromHisPaintedLineAtMostMm": 1.5,
+      "atMmFromTheBallsMiddle": -5.5,
+      "columnsHalfAMmOrMore": 16,
+      "columnsRead": 49,
+      "discThroughTheSkinMm2": 15.78
+     }
+    }
+   }
+  }
+ },
+ "readersCommit": "39ce31274bfd828be1621e028c57360c1da83b07",
+ "trialsPointsAgainstHisSurface": {
+  "says": "the 15 points the trial takes forward (+z, the rest shape) and the 2 socket points it takes back: mm moved along z; mm from his surface (nearest of his points, triangle middles and edge middles) before and after",
+  "points": {
+   "4075": [
+    0.21,
+    0.01,
+    0.2
+   ],
+   "4179": [
+    0.07,
+    0.02,
+    0.08
+   ],
+   "4291": [
+    0.28,
+    0.01,
+    0.23
+   ],
+   "4292": [
+    0.86,
+    0.01,
+    0.71
+   ],
+   "4385": [
+    0.11,
+    0.01,
+    0.11
+   ],
+   "4386": [
+    1.02,
+    0.03,
+    0.77
+   ],
+   "4387": [
+    0.67,
+    1.49,
+    1.96
+   ],
+   "4497": [
+    0.03,
+    0.01,
+    0.03
+   ],
+   "4498": [
+    1.31,
+    0.81,
+    1.86
+   ],
+   "4597": [
+    1.48,
+    0.01,
+    0.96
+   ],
+   "4695": [
+    1.79,
+    0.25,
+    1.45
+   ],
+   "4696": [
+    1.37,
+    1.49,
+    2.55
+   ],
+   "7819": [
+    1.06,
+    1.49,
+    2.3
+   ],
+   "7820": [
+    1.36,
+    0.81,
+    1.89
+   ],
+   "7821": [
+    1.05,
+    0.03,
+    0.79
+   ],
+   "9008": [
+    -5.49,
+    0.49,
+    5.53
+   ],
+   "9030": [
+    -4.61,
+    0.69,
+    5.15
+   ]
+  }
+ }
+}

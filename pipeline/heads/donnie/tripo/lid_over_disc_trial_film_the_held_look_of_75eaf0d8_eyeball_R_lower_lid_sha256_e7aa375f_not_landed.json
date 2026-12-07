@@ -1,0 +1,115 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lid_over_disc.py",
+ "read": "donnie-head.film.glb",
+ "readSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+ "sha256": "e7aa375f801eb9cf6798d8bc60deea74da6e386fe8a597b7145f748e611b758f",
+ "bytes": 9884164,
+ "marginMm": 0.03,
+ "stepMm": 0.1,
+ "looksABall": 1,
+ "forwardMostMm": null,
+ "looksFile": {
+  "R": [
+   [
+    10.48,
+    4.31,
+    {
+     "eyeLookInRight": 0.2081,
+     "eyeLookDownRight": 0.0579,
+     "eyeBlinkRight": 0.0107
+    }
+   ]
+  ],
+  "L": [
+   [
+    -4.04,
+    2.77,
+    {
+     "eyeLookOutLeft": 0.0637,
+     "eyeLookDownLeft": 0.0579,
+     "eyeBlinkLeft": 0.0107
+    }
+   ]
+  ]
+ },
+ "sides": "R",
+ "underTheMiddleOnly": true,
+ "sitsIn": "the rest shape only: points of the lids taken forward along +z, and the socket's points inside the ball beside the rim taken back along -z; no shape, no normal, no x or y, no other draw changed",
+ "pointsTakenForward": 15,
+ "forwardAtMostMm": 1.788,
+ "pointsTakenBack": 2,
+ "backAtMostMm": 5.491,
+ "outlineAtRestAndTheRowsLooks": {
+  "R": {
+   "placesOfTheWhiteNowHidden": 18,
+   "placesOfTheWhiteNewlySeen": 113,
+   "overLooks": 6
+  },
+  "L": {
+   "placesOfTheWhiteNowHidden": 0,
+   "placesOfTheWhiteNewlySeen": 0,
+   "overLooks": 6
+  }
+ },
+ "pointsMoved": 17,
+ "largestMoveMm": 5.491,
+ "movedOver1Mm": 10,
+ "movedOverHalfAMm": 12,
+ "sidewaysMoveAtMostMm": 0.0,
+ "everythingElseInTheDrawAsItWas": true,
+ "rounds": [
+  {
+   "R": {
+    "places": 1528,
+    "onTrianglesWhollyOutsideTheWhite": 1258,
+    "shortAtMostMm": 1.39,
+    "atYawPitch": [
+     10.48,
+     4.31
+    ]
+   },
+   "L": {
+    "places": 181,
+    "onTrianglesWhollyOutsideTheWhite": 0,
+    "shortAtMostMm": 0.0,
+    "atYawPitch": null
+   }
+  },
+  {
+   "R": {
+    "places": 284,
+    "onTrianglesWhollyOutsideTheWhite": 0,
+    "shortAtMostMm": 0.0,
+    "atYawPitch": null
+   },
+   "L": {
+    "places": 181,
+    "onTrianglesWhollyOutsideTheWhite": 0,
+    "shortAtMostMm": 0.0,
+    "atYawPitch": null
+   }
+  },
+  {
+   "R": {
+    "places": 257,
+    "onTrianglesWhollyOutsideTheWhite": 0,
+    "shortAtMostMm": 0.0,
+    "atYawPitch": null
+   },
+   "L": {
+    "places": 181,
+    "onTrianglesWhollyOutsideTheWhite": 0,
+    "shortAtMostMm": 0.0,
+    "atYawPitch": null
+   }
+  }
+ ],
+ "placesLeft": {
+  "R": 257,
+  "L": 181
+ },
+ "placesLeftOnTrianglesWhollyOutsideTheWhite": {
+  "R": 0,
+  "L": 0
+ }
+}
