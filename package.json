@@ -20,6 +20,7 @@
     "sal:built": "tsx src/scenes/sal/built/built.tool.ts",
     "sal:played": "tsx src/scenes/sal/built/played.tool.ts",
     "sal:places": "tsx src/scenes/sal/built/places.tool.ts",
+    "sal:headsteps": "tsx src/scenes/sal/built/headsteps.tool.ts",
     "sal:roughcloth": "node tools/sal_rough_cloth.mjs",
     "sal:capdepth": "tsx src/scenes/sal/built/cap.tool.ts",
     "sal:cap": "tsx src/scenes/sal/built/cap.tool.ts && tsx scripts/lower-sal-shirt-cap.mts && node tools/sal_rough_cloth.mjs",

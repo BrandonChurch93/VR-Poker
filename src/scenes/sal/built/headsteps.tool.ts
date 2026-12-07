@@ -1,0 +1,254 @@
+// `npm run sal:headsteps` (npx tsx src/scenes/sal/built/headsteps.tool.ts): where the bones that carry Sal's
+// head stand on every step of every performance of his body's file, for code that must know where his head
+// is DRAWN on a machine that does not hold the files (his own system: world.men.Sal.headDrawn, the lead's
+// B2923 (3); src/scenes/sal/built/headdrawn.ts reads it).
+//
+// Read on the built man joined from the film files (public/assets/men, or FACES_BODY_DIR / FACES_HEAD_DIR),
+// each step drawn by `drawAt` with `play` and the still face of sal:places (no turn of the head or the
+// shoulders, no breath): the pose as the action alone leaves it, the head's fit and the guards on it.
+// Everything is in the man's own axes (those of his root: he looks down +z, +y is up, +x is his left; metres),
+// so the seat of the config is laid on by the reader.
+//
+// Written to src/scenes/sal/built/headsteps.json; tests/scene.sal.headsteps.test.ts holds the file equal to
+// this tool on both tiers.
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import * as THREE from "three";
+import { config } from "../../../core/config";
+import { emptyWorld } from "../../../core/world";
+import { faceAt } from "../../../faces/face";
+import type { HeadNumbers } from "../../../faces/types";
+import type { BuiltSal } from "./man";
+import type { Now } from "./played";
+import { headSkirtBelowY, placesOf } from "./places.tool";
+import { builtPaths, joinFromDisk, repoPath, type FileSet } from "./testing";
+
+type P3 = [number, number, number];
+type Q4 = [number, number, number, number];
+export interface HeadSteps {
+  about: string;
+  /** The sha256 of the film body's file the steps were read from. */
+  from: { body: string };
+  /** The bone `head` at the file's rest, in the man's own axes (x, y, z, w). */
+  headRest: Q4;
+  /**
+   * In the axes of the bone `head` (he looks down +z, +y is up, +x is his left at the file's rest): the middle and
+   * the three half sizes of the box of the head file's skin, the neck's skirt left out, made from the FILM head
+   * (the rough head's box is its own; the row says how far it stands off); and the point between his eyes.
+   */
+  middleOwn: P3;
+  halfM: P3;
+  eyesOwn: P3;
+  eyeHalfM: number;
+  /** The head file's numbers the face player reads. */
+  numbers: HeadNumbers;
+  /** How far the head's middle, laid from the bone `head`, stood from the middle carried by the mount, at the most over every step (metres). */
+  mountRidesHeadM: number;
+  /**
+   * Which steps are the same pose as the first step of some performance (man.ts `posesMatch`, every bone): `first`
+   * is the kind of each performance's first step, `same` the steps after the first that are of a kind, as
+   * [step, kind] pairs. Two steps of one kind are one pose; a step named in neither is like no first step.
+   */
+  poses: {
+    kinds: number;
+    first: Record<string, number>;
+    same: Record<string, [number, number][]>;
+  };
+  /** For each performance, 13 numbers a step: the chest's place, the neck's, the head's (3 each) and the head's turn (x, y, z, w). */
+  clips: Record<string, number[]>;
+}
+export const HEAD_STEPS_FILE = join(
+  dirname(fileURLToPath(import.meta.url)),
+  "headsteps.json",
+);
+const r4 = (n: number): number => Math.round(n * 1e4) / 1e4;
+const r6 = (n: number): number => Math.round(n * 1e6) / 1e6;
+
+/** The head's skin's box, in the axes of the bone `head`: its middle and its three half sizes. */
+export interface HeadBox {
+  middleOwn: P3;
+  halfM: P3;
+}
+/**
+ * The box of the head file's skin (the mesh that carries the shapes; the neck's skirt left out, as places.json
+ * leaves it out) in the axes of the bone `head`, at the home pose with the still face: read once, not each tick.
+ */
+export const headBoxOf = (man: BuiltSal): HeadBox => {
+  placesOf(man, { body: "", head: "" });
+  man.root.updateMatrixWorld(true);
+  const skin = man.head.skins[0]!.mesh;
+  const skirtBelowY = headSkirtBelowY(skin);
+  const back = man.body.head.matrixWorld.clone().invert();
+  const points: THREE.Vector3[] = [];
+  const all: THREE.Vector3[] = [];
+  for (let i = 0; i < skin.geometry.attributes.position!.count; i++) {
+    const local = skin.getVertexPosition(i, new THREE.Vector3());
+    const own = local.clone().applyMatrix4(skin.matrixWorld).applyMatrix4(back);
+    all.push(own);
+    if (local.y >= skirtBelowY) points.push(own);
+  }
+  const box = new THREE.Box3().setFromPoints(points.length > 0 ? points : all);
+  const middle = box.getCenter(new THREE.Vector3());
+  const half = box.getSize(new THREE.Vector3()).multiplyScalar(0.5);
+  return {
+    middleOwn: [r4(middle.x), r4(middle.y), r4(middle.z)],
+    halfM: [r4(half.x), r4(half.y), r4(half.z)],
+  };
+};
+
+export const headStepsOf = (
+  man: BuiltSal,
+  from: { body: string },
+  box: HeadBox,
+): HeadSteps => {
+  const CHEST = "chest";
+  const chest = man.body.root.getObjectByName(CHEST);
+  if (!chest)
+    throw new Error(`sal:headsteps: the body holds no bone named ${CHEST}`);
+  const root = man.root;
+  // The bone `head` at the file's rest: the man has not been posed yet.
+  root.updateMatrixWorld(true);
+  const rootQ = root.getWorldQuaternion(new THREE.Quaternion());
+  const headRest = man.body.head
+    .getWorldQuaternion(new THREE.Quaternion())
+    .premultiply(rootQ.clone().invert());
+  // The eyes, in the head bone's axes, at the pose places.json is read at (placesOf leaves him there), and the
+  // skin's box's middle in the room at that pose.
+  placesOf(man, { body: "", head: "" });
+  root.updateMatrixWorld(true);
+  const centre = new THREE.Vector3(
+    box.middleOwn[0],
+    box.middleOwn[1],
+    box.middleOwn[2],
+  )
+    .applyQuaternion(man.body.head.getWorldQuaternion(new THREE.Quaternion()))
+    .add(man.body.head.getWorldPosition(new THREE.Vector3()));
+  const ownOfMount = man.body.mount.worldToLocal(centre.clone());
+  const turnOf = (o: THREE.Object3D): THREE.Quaternion =>
+    o.getWorldQuaternion(new THREE.Quaternion());
+  const placeOf = (o: THREE.Object3D): THREE.Vector3 =>
+    o.getWorldPosition(new THREE.Vector3());
+  const inHead = (p: THREE.Vector3): THREE.Vector3 =>
+    p
+      .clone()
+      .sub(placeOf(man.body.head))
+      .applyQuaternion(turnOf(man.body.head).invert());
+  const middleOwn = inHead(centre);
+  const eL = placeOf(man.head.eyes.left!);
+  const eR = placeOf(man.head.eyes.right!);
+  const eyesOwn = inHead(eL.clone().add(eR).multiplyScalar(0.5));
+  const world = emptyWorld(config, 1);
+  const still = structuredClone(faceAt({ man: "Sal", world, tick: 0, config }));
+  still.head = { yaw: 0, pitch: 0, roll: 0 };
+  still.shoulders = { yaw: 0 };
+  still.breath = { ...still.breath, chest: 0 };
+  const clips: Record<string, number[]> = {};
+  let rides = 0;
+  const back = new THREE.Quaternion();
+  for (const [name, clip] of man.clips) {
+    const row: number[] = [];
+    for (let step = 0; step < clip.steps; step++) {
+      man.drawAt(world, 0, { play: { name, step }, face: still });
+      root.updateMatrixWorld(true);
+      back.copy(root.getWorldQuaternion(new THREE.Quaternion())).invert();
+      for (const bone of [chest, man.body.neck, man.body.head]) {
+        const p = root.worldToLocal(placeOf(bone));
+        row.push(r4(p.x), r4(p.y), r4(p.z));
+      }
+      const q = turnOf(man.body.head).premultiply(back);
+      if (q.w < 0) q.set(-q.x, -q.y, -q.z, -q.w);
+      row.push(r6(q.x), r6(q.y), r6(q.z), r6(q.w));
+      const laid = middleOwn
+        .clone()
+        .applyQuaternion(turnOf(man.body.head))
+        .add(placeOf(man.body.head));
+      rides = Math.max(
+        rides,
+        laid.distanceTo(
+          ownOfMount.clone().applyMatrix4(man.body.mount.matrixWorld),
+        ),
+      );
+    }
+    clips[name] = row;
+  }
+  // The kinds of pose: the first steps sorted into kinds, then every later step asked against one of each kind.
+  const kinds: Now[] = [];
+  const first: Record<string, number> = {};
+  const same: Record<string, [number, number][]> = {};
+  const kindOf = (p: Now): number =>
+    kinds.findIndex((k) => man.posesMatch(p, k));
+  for (const name of man.clips.keys()) {
+    const p: Now = { name, step: 0, as: "PLAYS" };
+    let kind = kindOf(p);
+    if (kind < 0) kind = kinds.push(p) - 1;
+    first[name] = kind;
+  }
+  for (const [name, clip] of man.clips) {
+    const row: [number, number][] = [];
+    for (let step = 1; step < clip.steps; step++) {
+      const kind = kindOf({ name, step, as: "PLAYS" });
+      if (kind >= 0) row.push([step, kind]);
+    }
+    if (row.length > 0) same[name] = row;
+  }
+  return {
+    about:
+      "Made by `npm run sal:headsteps` from the film body's file. Do not edit by hand. Where the chest, the neck and the head's bone stand on every step of every performance (13 numbers a step, the man's own axes, metres), for code that must know where Sal's head is drawn on a machine that does not hold the files (src/scenes/sal/built/headdrawn.ts). tests/scene.sal.headsteps.test.ts holds it equal to the tool on both tiers.",
+    from,
+    headRest: [r6(headRest.x), r6(headRest.y), r6(headRest.z), r6(headRest.w)],
+    middleOwn: box.middleOwn,
+    halfM: box.halfM,
+    eyesOwn: [r4(eyesOwn.x), r4(eyesOwn.y), r4(eyesOwn.z)],
+    eyeHalfM: r4(eL.distanceTo(eR) / 2),
+    numbers: man.head.numbers,
+    mountRidesHeadM: r4(rides),
+    poses: { kinds: kinds.length, first, same },
+    clips,
+  };
+};
+const sha256 = (file: string): string =>
+  createHash("sha256").update(readFileSync(file)).digest("hex");
+/** The head's steps of a tier's files on this machine; the skin's box is the film head's on either tier. */
+export const headStepsOnDisk = async (
+  set: FileSet = "film",
+): Promise<HeadSteps> => {
+  const film = await joinFromDisk("film");
+  const box = headBoxOf(film);
+  film.dispose();
+  const man = await joinFromDisk(set);
+  try {
+    return headStepsOf(man, { body: sha256(builtPaths("film").body) }, box);
+  } finally {
+    man.dispose();
+  }
+};
+/** The file's text: one performance a line. */
+export const headStepsText = (h: HeadSteps): string => {
+  const { clips, ...rest } = h;
+  const head = JSON.stringify(rest, null, 1).replace(/\n\}$/, "");
+  const rows = Object.entries(clips).map(
+    ([name, row]) => `  ${JSON.stringify(name)}: ${JSON.stringify(row)}`,
+  );
+  return `${head},\n "clips": {\n${rows.join(",\n")}\n }\n}\n`;
+};
+
+const main = async (): Promise<void> => {
+  // The shipped files, as `npm run sal:cap` reads them.
+  process.env.FACES_BODY_DIR = repoPath("public", "assets", "men");
+  process.env.FACES_HEAD_DIR = repoPath("public", "assets", "men");
+  const made = await headStepsOnDisk("film");
+  const text = headStepsText(made);
+  JSON.parse(text);
+  writeFileSync(HEAD_STEPS_FILE, text);
+  const steps = Object.values(made.clips).reduce(
+    (n, row) => n + row.length / 13,
+    0,
+  );
+  console.log(
+    `sal:headsteps: wrote ${HEAD_STEPS_FILE}: ${Object.keys(made.clips).length} performances, ${steps} steps, ${text.length} bytes; the middle laid from the head's bone stands ${(made.mountRidesHeadM * 1000).toFixed(1)} mm at the most from the mount's`,
+  );
+};
+if (process.argv[1] && process.argv[1].endsWith("headsteps.tool.ts"))
+  await main();
