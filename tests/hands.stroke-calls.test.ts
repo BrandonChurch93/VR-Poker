@@ -149,6 +149,17 @@ describe("the last stroke and the table's play (the lead's B1732, 3)", () => {
       // cannot see a garbage collection. Here each collection of the run is written down with its start and its
       // length (Node's own record), and for each tick whose hands' step stood over the bar the line below says what
       // collection lay inside that step.
+      // CLOSED AS NOT THE HANDS' CODE (the lead's B2060 (4), Dec 6, 2026), on three probes:
+      //  1. this print, the row alone on the scratch merge 2a4e5d44 (the join 81685149 with 6e144ba9 reverted, the
+      //     table's 1e041168, the hands' 3c9413ca), MEASURED by the hands' builder: steps of 12.14 ms (tick 3820)
+      //     and 14.37 ms (tick 3812) held 0 collections; of 3480 timed steps 27 held one, the longest such step
+      //     1.41 ms, so the two clocks are one.
+      //  2. a CPU profile of this row on the same tree (the inspector's Profiler, 158 us between samples in the
+      //     middle), MEASURED by the hands' builder: a step of 4.24 ms held 0 samples and a step of 3.91 ms held
+      //     one gap of 3,297 us between two samples; no sample named the garbage collector.
+      //  3. the page's builder's probe on the same tree, STATED by the lead: 0 of 3,480 timed steps over 2.0 ms,
+      //     the longest step that held a collection 1.64 ms.
+      // What a lone read costs on a real headset is UNKNOWN. Nothing further is read here; the bar is as it was.
       const collections: { start: number; ms: number; kind: number }[] = [];
       const watcher = new PerformanceObserver((list) => {
         for (const e of list.getEntries())
