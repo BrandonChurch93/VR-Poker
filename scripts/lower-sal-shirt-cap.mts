@@ -8,12 +8,18 @@
 // beside the jaw land on it first). Both readers of the sheet c73 put this kind, "the cap alone 20 mm down",
 // before the cap as it stood on the rough tier; "cap and wing 30 mm down" was dropped.
 //
-// What is moved: the 187 of those points that lie at x > 0.085 m (his left, the side the lean opens), each
-// 20 mm down, to 1.025 m. Nothing else in the file is written: no other point, no normal, no index, no
-// word of the JSON chunk; the file's length is the same. The film body is not touched: its shirt's top is
-// not level there and no ray lands on it (the same row, film: 0).
+// What is moved: the 182 of those points that lie at x > 0.085 m (his left, the side the lean opens) and at
+// z >= -0.13 m, each 20 mm down, to 1.025 m. Nothing else in the file is written: no other point, no
+// normal, no index, no word of the JSON chunk; the file's length is the same. The film body is not touched:
+// its shirt's top is not level there and no ray lands on it (the same row, film: 0).
 //
-// A second run finds the 187 points already at 1.025 m and writes nothing (B2344).
+// THE 5 POINTS AT THE BACK STAY. The readers' kind had all 187 points at x > 0.085 m down. The 5 of them
+// behind z = -0.13 m are the strip's end at the back of the neck, where the jacket's collar stands before
+// it; lowered, one of them (point 1811) comes to lie 6.4 mm before a face of the jacket and
+// tests/scene.sal.rough-cull.test.ts counts it as through the jacket (1 against its bar of 0). They stay
+// at 1.045 m; a file that has them down (the commit 24eda20f) has them put back.
+//
+// A second run finds the 182 points at 1.025 m and the 5 at 1.045 m and writes nothing (B2344).
 //
 //   npx tsx scripts/lower-sal-shirt-cap.mts
 import fs from "node:fs";
@@ -23,9 +29,11 @@ const FILE = path.resolve("public/assets/men/sal-body.rough.glb");
 const MESH = "sal_body";
 const CREAM = [0.71, 0.6, 0.37] as const;
 const LEFT_OF_M = 0.085;
+const BACK_FROM_M = -0.13;
 const WAS_M = 1.045;
 const DOWN_M = 20 / 1000;
-const POINTS = 187;
+const POINTS = 182;
+const POINTS_AT_THE_BACK = 5;
 
 const glb = Buffer.from(fs.readFileSync(FILE));
 if (glb.readUInt32LE(0) !== 0x46546c67 || glb.readUInt32LE(4) !== 2) throw new Error(`${FILE}: not a glTF 2.0 binary`);
@@ -60,24 +68,37 @@ const colour = view("COLOR_0", json.accessors[attributes["COLOR_0"]!]!.type === 
 if (position.min && position.min[1]! > WAS_M - DOWN_M) throw new Error(`${FILE}: the lowered cap would lie under the mesh's stated lowest point`);
 
 const near = (a: number, b: number, by: number): boolean => Math.abs(a - b) < by;
-const standing: number[] = [];
-const lowered: number[] = [];
+const UP = Math.fround(WAS_M);
+const DOWN = Math.fround(UP - DOWN_M);
+let front = 0;
+let back = 0;
+let written = 0;
 for (let i = 0; i < position.count; i++) {
   const p = position.at + i * position.stride;
   const c = colour.at + i * colour.stride;
   if (glb.readFloatLE(p) <= LEFT_OF_M) continue;
   if (!near(glb.readFloatLE(c), CREAM[0], 0.02) || !near(glb.readFloatLE(c + 4), CREAM[1], 0.02) || !near(glb.readFloatLE(c + 8), CREAM[2], 0.02)) continue;
   const y = glb.readFloatLE(p + 4);
-  if (near(y, WAS_M, 0.001)) standing.push(p + 4);
-  else if (near(y, WAS_M - DOWN_M, 0.001)) lowered.push(p + 4);
+  if (y !== UP && y !== DOWN) {
+    if (near(y, WAS_M, 0.001) || near(y, WAS_M - DOWN_M, 0.001)) throw new Error(`${FILE}: point ${i} of the cap at ${y}, neither ${UP} nor ${DOWN}`);
+    continue;
+  }
+  const atTheBack = glb.readFloatLE(p + 8) < BACK_FROM_M;
+  if (atTheBack) back++;
+  else front++;
+  const want = atTheBack ? UP : DOWN;
+  if (y !== want) {
+    glb.writeFloatLE(want, p + 4);
+    written++;
+  }
 }
 const name = path.relative(process.cwd(), FILE);
-if (standing.length === 0 && lowered.length === POINTS) {
-  console.log(`${name}: ${MESH}: the cap's ${POINTS} points lie at ${(WAS_M - DOWN_M).toFixed(3)} m already; nothing to write`);
-} else if (standing.length === POINTS && lowered.length === 0) {
-  for (const at of standing) glb.writeFloatLE(glb.readFloatLE(at) - DOWN_M, at);
-  fs.writeFileSync(FILE, glb);
-  console.log(`${name}: ${MESH}: ${POINTS} points of the cap ${WAS_M.toFixed(3)} m -> ${(WAS_M - DOWN_M).toFixed(3)} m; ${glb.length} bytes, as before`);
+if (front !== POINTS || back !== POINTS_AT_THE_BACK) {
+  throw new Error(`${FILE}: ${front} points of the cap before z = ${BACK_FROM_M} m and ${back} behind it; ${POINTS} and ${POINTS_AT_THE_BACK} wanted`);
+}
+if (written === 0) {
+  console.log(`${name}: ${MESH}: the cap's ${POINTS} points lie at ${(WAS_M - DOWN_M).toFixed(3)} m and its ${POINTS_AT_THE_BACK} at the back at ${WAS_M.toFixed(3)} m already; nothing to write`);
 } else {
-  throw new Error(`${FILE}: ${standing.length} points of the cap at ${WAS_M} m and ${lowered.length} at ${WAS_M - DOWN_M} m; ${POINTS} and 0, or 0 and ${POINTS}, wanted`);
+  fs.writeFileSync(FILE, glb);
+  console.log(`${name}: ${MESH}: ${written} points of the cap written (${POINTS} at ${(WAS_M - DOWN_M).toFixed(3)} m, ${POINTS_AT_THE_BACK} at the back at ${WAS_M.toFixed(3)} m); ${glb.length} bytes, as before`);
 }
