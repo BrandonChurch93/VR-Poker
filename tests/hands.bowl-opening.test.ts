@@ -7,7 +7,8 @@
 //
 // HELD HERE, the same twelve closings in a night: with the grip point in the bowl's opening (within IN_BOWL_M of
 // its axis, from its underside to OVER_BOWL_M over its top: the table's own numbers, src/scenes/table/peanut.ts,
-// PEANUT.inBowlM and overBowlM) the hand holds nothing on the closing tick or on any of the HOLD ticks after; with
+// PEANUT.inBowlM and overBowlM) the hand holds nothing, or the peanut the table makes there, on the closing tick
+// and on each of the HOLD ticks after, never the bowl nor any other thing, and the bowl stays where it stood; with
 // the grip point OUT_M from the axis, over the wall and outside the opening, each closing that took the bowl
 // before this still takes it.
 import { describe, expect, it } from "vitest";
@@ -90,19 +91,26 @@ describe("the standing bowl of peanuts", () => {
     const read = await readTheList();
     console.log(`[bowl-opening] list read: ${read.said.split("\n")[0]}`);
     const inside: string[] = [];
+    let peanuts = 0;
     const outside: string[] = [];
     for (const mode of ["pinch", "fist"] as const) {
       for (const [name, q] of TURNS) {
         const a = closes(mode, q, [0, 0.03, 0]);
         console.log(`[bowl-opening] in the opening, ${mode}, ${name}: holds ${a.held || "nothing"}${a.heldAt >= 0 ? ` from tick ${a.heldAt} of the closing` : ""}; the clay grip point ${(a.gap * 1000).toFixed(1)} mm from its place at the closing; the bowl moved ${(a.moved * 1000).toFixed(1)} mm`);
-        if (a.held !== "") inside.push(`${mode}, ${name}: ${a.held}`);
+        // the bar (moved Dec 7, 2026, 3:21 PM MT, said to the lead beforehand): from "holds nothing" to "holds
+        // nothing or the table's peanut, never the bowl nor any other thing". MEASURED by the table's builder on a
+        // merge of this commit's parent with his peanut code (agent/blender-table 023d6dbf): 12 of 12 hold
+        // `peanut.N` from tick 1 of the closing, which is the wanted thing; on a tree without his code they hold nothing.
+        if (a.held !== "" && !a.held.startsWith("peanut.")) inside.push(`${mode}, ${name}: ${a.held}`);
+        if (a.held.startsWith("peanut.")) peanuts++;
+        if (a.moved > 0.001) inside.push(`${mode}, ${name}: the bowl moved ${(a.moved * 1000).toFixed(1)} mm`);
         const b = closes(mode, q, [0, 0.03, OUT_M]);
         console.log(`[bowl-opening] outside, ${mode}, ${name}: holds ${b.held || "nothing"}${b.heldAt >= 0 ? ` from tick ${b.heldAt} of the closing` : ""}; the clay grip point ${(b.gap * 1000).toFixed(1)} mm from its place at the closing`);
         if (b.held === "peanut_bowl") outside.push(`${mode}, ${name}`);
       }
     }
-    console.log(`[bowl-opening] in the opening: ${12 - inside.length} of 12 hold nothing; outside: ${outside.length} of 12 take the bowl (${outside.join("; ")})`);
-    expect(inside, "closings in the opening that took a thing").toEqual([]);
+    console.log(`[bowl-opening] in the opening: ${12 - inside.length} of 12 hold nothing or a peanut (${peanuts} a peanut) and leave the bowl where it stood; outside: ${outside.length} of 12 take the bowl (${outside.join("; ")})`);
+    expect(inside, "closings in the opening that took the bowl or any thing but a peanut, or moved the bowl").toEqual([]);
     expect(outside, "closings from outside that take the bowl").toEqual(OUTSIDE_TOOK);
   });
 });
