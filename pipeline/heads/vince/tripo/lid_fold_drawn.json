@@ -17,7 +17,7 @@
    "theFoldOverTheLid": 0.9
   }
  },
- "barNote": "Ruled by the lead's B2685 (3): the row is the head builder's, the bar 0.9, a step bar. It was proposed before any mend was tried, after the lead's own bar on the disc (B2578 (2), 0.9 of his): each eye at each tick on each tier with no look and no shape, the line and the fold are each drawn at least 0.9 as dark against the skin beside them as his file's are in the same px. A still in which fewer than leastPx of the line's or of the fold's px show, or in which his own is not darker than the skin beside it, is read and said, not bound",
+ "barNote": "Ruled by the lead's B2685 (3): the row is the head builder's, the bar 0.9, a step bar. It was proposed before any mend was tried, after the lead's own bar on the disc (B2578 (2), 0.9 of his): each eye at each tick on each tier with no look and no shape, the line and the fold are each drawn at least 0.9 as dark against the skin beside them as his file's are in the same px. A still in which fewer than leastPx of the line's or of the fold's px show, or in which his own is not darker than the skin beside it, is read and said, not bound. Lead's B2710 (1): bound in the two rows of rows.a and rows.b; the bar 0.9 is the same in both",
  "theStills": "no_look.sh's work folder: nolook/<tier>.<player|cards>.{png,json} (the pair with no look and no shape), look/<tier>.<player|cards>.{png,json} (the pair with the page's look, read beside), his/rough.<player|cards>.{png,json} (his file as it came, where the built head stands); and, where fold_plain.sh drew it, plain/<tier>.<player|cards>.{png,json}: the pair with no look and no shape and the mesh named head drawn with a plain standard material holding the head file's own pictures and numbers (cards_cells.mjs --plain 1), which is the kind of material his file's loader gives his file. The page lays its felt's light, the brow band's tint and the skin's grade on the mesh named head alone (src/world/lights.ts), so his file's still never carries them: this still says how the head file itself reads against his file's still with the page's own change of that one material left out. Read beside, bound nowhere",
  "openWithinPx": 300,
  "capUnderM": 5e-05,
@@ -27,5 +27,10 @@
  "foldToPx": 40,
  "besideFromPx": 56,
  "besideToPx": 80,
- "leastPx": 200
+ "leastPx": 200,
+ "rows": {
+  "a": "(a) the head builder's row (lead's B2710 (1)(a), bars of B2685 (3)): the pair with no look and no shape and the mesh named head in the plain standard material (cards_cells.mjs --plain 1) against his file's still, which the loader gives that same kind of material: what differs is the head file and not the page's change of that one material. Both blind readers put these cells nearer his file than the page-drawn ones in all four rows of the no-look sheet, by the depth of the fold.",
+  "b": "(b) an EXPECTED FAILURE (lead's B2710 (1)(b)): the pair with no look and no shape as the page draws it against the same still of his file. What the page lays on the mesh named head (the felt's light, the brow band's tint, the skin's grade) is the light's builder's (lead's B2707); when his mend lands this becomes a plain row. It ends nothing here and is said NOT MET by name."
+ },
+ "expectedFailureSays": "EXPECTED FAILURE, the page's own look on the head's material: the light's builder's, lead's B2707 and B2710 (1)(b)"
 }

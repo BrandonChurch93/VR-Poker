@@ -2,11 +2,13 @@
 """lid_fold_drawn.py <the work folder no_look.sh drew into> <folder with the pair> <his file> <out json> <commit> <changes> <the game's commit> [<overlay folder>]
 
 The row of the dark fold over the upper lids and the dark line along their edge as the page draws them with no look and
-no shape (lead's B2502 (6), B2578 (3));
+no shape (lead's B2502 (6), B2578 (3)), bound in two rows by the lead's B2710 (1): (a) the pair with the mesh named head in the plain
+standard material against his file's still (his file has that kind of material from the loader), the head builder's row; (b) the pair
+as the page draws it against the same still, an EXPECTED FAILURE that names the light's builder and B2707 and ends nothing;
 lid_fold_drawn.json says what is read and holds the bar. Reads the stills no_look.sh drew into its work folder
 (nolook/ and look/<tier>.<player|cards>.png and .json, his/rough.<player|cards>.png and .json; plain/ too where fold_plain.sh drew it) and his file itself where it lies;
 his file is not written and not copied into the tree. With an overlay folder (a trial, outside the tree) each still is
-written again there with the line's px red, the fold's px green and the px beside them blue. Ends 1 where a bound reading stands under its bar.
+written again there with the line's px red, the fold's px green and the px beside them blue. Ends 1 where a reading of row (a) stands under its bar or row (a) is not read.
 STILLS_DRAWN_AT in the environment says which commit no_look.sh drew the stills from when that is an earlier one holding the same pair.
 """
 import hashlib, json, os, struct, subprocess, sys
@@ -112,7 +114,7 @@ def luma(p):
     a = np.asarray(Image.open(p).convert("RGB"), float); return 0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]
 
 
-rows = {}; not_met = []; blobs = {}; said = []; laid = {}
+rows = {}; not_met = []; expected = []; blobs = {}; said = []; laid = {}
 
 
 def up(mask, a, b):
@@ -138,9 +140,9 @@ def read(tag, tier, name, side, e, key, f, b, lh, lp, least, bar, bound, what):
             if nf < least or r["thePairsDarkOverHis"] is None:
                 r["bound"] = False; said.append("%s %s %s, %s: %d px show, read and not bound" % (tier, name, side, what, nf))
             else:
-                r["bound"] = True; r["met"] = bool(r["thePairsDarkOverHis"] >= bar)
+                r["bound"] = True; r["met"] = bool(r["thePairsDarkOverHis"] >= bar); r["row"] = C["rows"][bound]
                 if not r["met"]:
-                    not_met.append("%s, %s (tick %d), his %s eye, %s: drawn %.3f as dark against the skin beside it as his file's (%.3f against %.3f), bar %.2f" % (tier, name, e["tick"], side, what, r["thePairsDarkOverHis"], 1 - pf / pb, 1 - hf / hb, bar))
+                    (not_met if bound == "a" else expected).append(("" if bound == "a" else C["expectedFailureSays"] + ": ") + "%s, %s (tick %d), his %s eye, %s: drawn %.3f as dark against the skin beside it as his file's (%.3f against %.3f), bar %.2f" % (tier, name, e["tick"], side, what, r["thePairsDarkOverHis"], 1 - pf / pb, 1 - hf / hb, bar))
     e[key] = r
 
 
@@ -171,7 +173,7 @@ for tier in ("film", "rough"):
             for i, (side, c) in enumerate(balls.items()):
                 q = VP @ (M @ np.append(c, 1.0)); mine = [(q[0] / q[3] + 1) / 2 * PX, (1 - q[1] / q[3]) / 2 * PX]; off = float(np.hypot(mine[0] - js["balls"][side]["middlePx"][0], mine[1] - js["balls"][side]["middlePx"][1]))
                 assert off < 0.5, "the ball's middle is laid %.2f px off the still's own reading" % off
-                e = {"tick": js["tick"], "theBallsMiddleLaidOffTheStillsOwnPx": round(off, 3)}; bound = kind == "nolook"
+                e = {"tick": js["tick"], "theBallsMiddleLaidOffTheStillsOwnPx": round(off, 3)}; bound = {"plain": "a", "nolook": "b"}.get(kind, False)
                 # the hollow between the lid and the brow
                 f = fold & (eye == i + 1); b = plain & (eye == i + 1) & binary_dilation(f, iterations=C["besidePx"])
                 read(kind, tier, name, side, e, "theHollowUnderTheBrow_readNotBound", f, b, lh, lp, C["leastPx"], None, False, "the hollow under the brow")
@@ -191,13 +193,17 @@ for tier in ("film", "rough"):
                         for msk, colr, keep in ((gb | mb, (0, 0, 90), 0.65), (g, (0, 110, 0), 0.55), (m, (160, 0, 0), 0.4)):
                             a[msk] = (a[msk] * keep + np.array(colr)).clip(0, 255).astype(np.uint8)
                         cx, cy = js["balls"][side]["middlePx"]; Image.fromarray(a).crop((int(cx - 330), int(cy - 380), int(cx + 330), int(cy + 160))).save(os.path.join(over, "%s.%s.%s.jpg" % (tag, name, side)), quality=90)
-            rows[tier].setdefault(name, {})[{"nolook": "noLookNoShape", "look": "withThePagesLook_readNotBound", "plain": "noLookNoShapeAndAPlainMaterial_readNotBound"}[kind]] = r
+            rows[tier].setdefault(name, {})[{"nolook": "noLookNoShape", "look": "withThePagesLook_readNotBound", "plain": "noLookNoShapeAndAPlainMaterial"}[kind]] = r
+drawn_a = all("noLookNoShapeAndAPlainMaterial" in rows[t].get(n, {}) for t in rows for n in ("player", "cards")); drawn_b = all("noLookNoShape" in rows[t].get(n, {}) for t in rows for n in ("player", "cards"))
+if not drawn_a:
+    not_met.append("row (a) is not read: the work folder holds no plain/ stills of both tiers at both ticks (fold_plain.sh draws them)")
 res = {"what": C["what"], "commit": commit, "changes": "zero +changes" if str(changes) == "0" else "%s +changes" % changes, "headMirrored": False,
        "ran": "python3 -B pipeline/heads/vince/tripo/lid_fold_drawn.py <the work folder no_look.sh drew into> <folder with the pair> <Brandon's file> <out json> <commit> <changes> <the heads' commit drawn on>",
        "theHeadsCommitDrawnOn": gamec, "theStills": C["theStills"], "theStillsDrawnAt": os.environ.get("STILLS_DRAWN_AT", "the commit named here"), "brandonsFile": {"sha256": K["sha256"], "inGit": False}, "pair": blobs,
        "theDisc": {s: {"halfDeg": round(disc[s]["halfDeg"], 2), "forwardInTheHeadsAxes": [round(float(v), 5) for v in disc[s]["forward"]]} for s in balls}, "hisHollow": {"placesRoundTheEyes": int(len(Pu)), "ofThemSkinOverTheLids": {s: int((side_of[s]).sum()) for s in balls}, "ofThoseInAHollow": {s: int((side_of[s] & fold_p).sum()) for s in balls}, "placesLaid": int(len(S))},
        "numbers": {k: C[k] for k in ("withinM", "aboveM", "hisSurfaceBeyondM", "ballM", "inM", "placeEveryM", "besidePx", "openWithinPx", "capUnderM", "discBesideDeg", "lineToPx", "foldFromPx", "foldToPx", "besideFromPx", "besideToPx", "leastPx")}, "bar": C["bar"], "barNote": C["barNote"],
-       "rows": rows, "readAndNotBound": said, "notMet": not_met, "met": not not_met}
+       "theTwoRows": C["rows"], "rows": rows, "readAndNotBound": said, "notMet": not_met, "met": not not_met, "expectedFailuresNotMetByName": expected,
+       "theExpectedFailureRowNowMeets": bool(drawn_b and not expected)}
 json.dump(res, open(out, "w"), indent=1); open(out, "a").write("\n")
 for tier in rows:
     for name in rows[tier]:
@@ -207,4 +213,8 @@ for tier in rows:
                     v = e[key]; print("%-5s %-6s %-30s %-5s %-21s px %6d beside %6d | his dark %s | the pair's %s | over his %s%s" % (tier, name, kind[:30], side, key[:21], v["px"], v["pxBesideIt"], (v.get("hisFile") or {}).get("dark"), (v.get("thePair") or {}).get("dark"), v.get("thePairsDarkOverHis"), "" if "met" not in v else (" MET" if v["met"] else " NOT MET") + " (bar %s)" % v["bar"]))
 for l in not_met:
     print("NOT MET:", l)
+for l in expected:
+    print("NOT MET,", l)
+if drawn_b and not expected:
+    print("the expected-failure row (b) meets its bar in every bound reading: it is to become a plain row (lead's B2710 (1)(b))")
 sys.exit(1 if not_met else 0)
