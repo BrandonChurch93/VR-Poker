@@ -14,15 +14,20 @@ skin: mean lum of the near px below less the far px below; mean and middle over 
 STN (the length): the lowest line of the box that has a span of 3 px or more (the foot's line y), and the same less his file's.
 --footWithin n (added after the first reading): STB reads only the columns whose lowest hair px lies within n px of the foot's line (STN's), so the slanted
 back edge by the ear is left out. No bar is set here.
+A still given as name=part.png@lit.png (added for STL by parts): the edges, spans, hair and skin px are lit.png's; every lum told is part.png's at the same px
+(a still of the same frame drawn with tools/game_three_views.mjs --part noShine or noPlain).
 """
 import sys, os, json, argparse, hashlib
 import numpy as np
 from PIL import Image
 
 def read(path, box, a):
+    part = None
+    if '@' in path: part, path = path.split('@', 1)      # name=part.png@lit.png: edges, spans and skin from lit.png; every lum told is part.png's at the same px
     im = np.asarray(Image.open(path).convert('RGB')).astype(float); L = im @ np.array([0.2126, 0.7152, 0.0722]); x0, y0, x1, y1 = box
     hair = L < a.hairLum; skin = (im[..., 0] > 110) & (im[..., 0] - im[..., 2] > 30) & (im[..., 1] > 90); n0, n1 = a.near; f0, f1 = a.far
-    span = []; front = []; footY = None
+    span = []; front = []; footY = None; Lw = L
+    if part: L = np.asarray(Image.open(part).convert('RGB')).astype(float) @ np.array([0.2126, 0.7152, 0.0722])      # hair and skin above were set from the lit still already
     for y in range(y0, y1):
         h = hair[y, x0:x1]; run = h[:-2] & h[1:-1] & h[2:]; ix = np.nonzero(run)[0]
         if not len(ix): continue
@@ -40,7 +45,7 @@ def read(path, box, a):
             foot.append((x, yb, float(L[yb + n0:yb + n1 + 1, x].mean()), float(L[yb + f0:yb + f1 + 1, x].mean()), float(L[yb + 1:yb + 4, x].mean())))
     if a.footWithin is not None and footY is not None: foot = [f for f in foot if abs(f[1] - footY) <= a.footWithin]      # only the columns that end at the foot itself, not at the slanted back edge by the ear
     s = np.array(span); fr = np.array(front) if front else np.zeros((0, 4)); ft = np.array(foot) if foot else np.zeros((0, 5)); r2 = lambda v: round(float(v), 2)
-    return {'still': os.path.basename(path), 'stillSha256': hashlib.sha256(open(path, 'rb').read()).hexdigest(),
+    return {'lumReadOn': (os.path.basename(os.path.dirname(part)) + '/' + os.path.basename(part)) if part else None, 'lumReadOnSha256': hashlib.sha256(open(part, 'rb').read()).hexdigest() if part else None, 'still': os.path.basename(path), 'stillSha256': hashlib.sha256(open(path, 'rb').read()).hexdigest(),
             'STL': {'spanPx': int(len(s)), 'lum_mean': r2(s.mean()) if len(s) else None, 'lum_middle': r2(np.median(s)) if len(s) else None, 'shareUnderLum20': round(float((s < 20).mean()), 4) if len(s) else None, 'shareOverLum40': round(float((s > 40).mean()), 4) if len(s) else None},
             'STF': {'linesRead': int(len(fr)), 'rimLessSkin_mean': r2((fr[:, 2] - fr[:, 3]).mean()) if len(fr) else None, 'rimLessSkin_middle': r2(np.median(fr[:, 2] - fr[:, 3])) if len(fr) else None, 'rimLum_mean': r2(fr[:, 2].mean()) if len(fr) else None, 'skinLum_mean': r2(fr[:, 3].mean()) if len(fr) else None,
                     'linesY_first_last': [int(fr[:, 0].min()), int(fr[:, 0].max())] if len(fr) else None,
