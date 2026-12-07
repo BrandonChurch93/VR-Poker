@@ -354,16 +354,12 @@ def tileable_noise_uv(res, cells_u, cells_v, seed):
 
 
 def height_to_normal_png(height, strength, out_path):
-    """Convert 2D height field [0..1] to tangent-space normal map PNG (Non-Color)."""
-    h = np.asarray(height, dtype=np.float64)
-    dx = (np.roll(h, -1, axis=1) - np.roll(h, 1, axis=1)) * 0.5 * strength
-    dy = (np.roll(h, -1, axis=0) - np.roll(h, 1, axis=0)) * 0.5 * strength
-    nx = -dx
-    ny = -dy
-    nz = np.ones_like(h)
-    inv = 1.0 / np.sqrt(nx * nx + ny * ny + nz * nz)
-    rgb = np.stack([(nx * inv) * 0.5 + 0.5, (ny * inv) * 0.5 + 0.5, (nz * inv) * 0.5 + 0.5], axis=-1)
-    save_png(np.clip(rgb * 255.0, 0, 255).astype(np.uint8), out_path)
+    """Convert 2D height field [0..1] to tangent-space normal map PNG (Non-Color). The maths and the sign of its green
+    are normal_picture.py's, beside this file (tests/hands.normal-sign.test.ts holds the sign)."""
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    from normal_picture import normal_rgb
+    save_png(normal_rgb(height, strength), out_path)
 
 
 # ---------------------------------------------------------------------------

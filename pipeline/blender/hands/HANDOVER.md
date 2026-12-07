@@ -21,6 +21,39 @@ file; the rulings are named by their numbers in the lead's mail.
   joined patch more than 2.5 lum under its surround), one of them a long crease, 0 patches where the ribs step, and
   the outline no further off a straight line than it stood. First find what makes the ribs step under a fold, and
   hold it with a row at 0.
+- What makes the ribs step under a fold (trial of Dec 7, 2026, `pipeline/look/bench/hands_tools/rib_turn.py`): the
+  weave is laid flat on each face, so where the cloth tilts across a dent the rib's line turns at the edge between
+  two faces. Pass 46's dents (4.8 mm deep, 7 round the arm) turn it by up to 72.9 degrees at one edge on the rough
+  tier's 28 strips by 14 rings (98 and 65 edges over 34 degrees) and by up to 52.9 on the same dents at 56 by 30
+  (181 and 88 edges over 34). Finer faces make the patches smaller and bend their borders along the crease; they do
+  not take the turn away. The files as they stood at pass 53 turn the rib by 33.1 degrees at most on the rough tier.
+- The thin lens is not in it: from the seat it is off (`lensForEyes` in `src/capture/focus.ts`, ruling B2442, 5). A
+  still of pass 46's film files with `lens.radiusM` at 0 is the same still, pixel for pixel.
+- The row that holds it: `tests/hands.sleeve-rib-turn.test.ts`, 0 edges of the sleeve turning the rib's line by more
+  than 34 degrees (rough tier v 0.21 to 1; film v 0.29 to 1, the ring that gathers in under the hem left out). It
+  passes on the standing files and fails on pass 46's four files (98, 65, 197 and 110 edges). The 34 is set just over
+  the standing rough files' most (33.1), not taken from an approved picture.
+- The folds go into the sleeve's normal picture as slopes, the mesh untouched (ruling B2694, 1; this departs from
+  B2366, 4 by the lead's word). What the trial of Dec 7, 2026 found on the way (files patched in /tmp, stills from the
+  seat on the merge's tree):
+  - The picture's bytes are the limit, not the look. The weave packs because a row comes back 4 rows on, 115 texels
+    aside; any slope laid over it breaks that, level walls as much as rounded ones. MEASURED on the film's picture
+    (346,416 bytes, bar 1,100,000): creases over 0.33 to 0.37 of the picture give 1,224,358 to 1,300,959 bytes, about
+    27,000 bytes for each hundredth of the picture that is creased; the rough tier's sheet (371,177, bar 700,000)
+    about 7,400. So the creased share stays under a quarter of the picture.
+  - Creases 3 to 8 mm wide at 1.5 mm deep (slopes up to 0.8) show from the seat as thin lines and do not change the
+    count of hollows (film 4 and 2 against 4 and 3 standing): the forearm in view is about 290 by 100 px and seen
+    along its length, so a crease across it is a few px wide.
+  - Occlusion alone (the roughness sheet's red channel at 0.4 in the creases, `occlusionTexture` set): the sleeves'
+    mean falls by 1.2 and 1.9 lum on film and the count stands. It lands only after a blind read (ruling B2694, 2).
+  - What the seat sees of the sleeve at rest (MEASURED on a still with the rough sheet's denim tile painted as a
+    code, hue for u and a line each 20 mm): only u 0.33 to 0.67 round the arm and the first 65 mm up from the hem,
+    0.075 of the picture. Along the arm 20 mm is about 15 px, round it about 42 px. `fold_measure.py` wears 10 px off
+    the outline, so it counts on a band about 190 by 30 px; a dent further up the arm than 52 mm is not counted.
+  - How much a dent darkens there (MEASURED, 3 px blur, against the standing still): soft dents 12 mm wide with slopes
+    up to 0.44 by 3 to 5 lum; 11 mm wide with slopes up to 0.94 by 6 to 8, up to 1.41 by 10 to 12; occlusion 0.5 on
+    the floor by 13 to 19 on a cloth of lum 67 to 86. The forearm's own shading spreads 11 lum (one deviation) round
+    its 40 px surround, so a dent on a lit part must fall by more than that part stands over its surround to count.
 
 ## Carrying a change into the standing hand files
 
@@ -72,3 +105,62 @@ with an odd count (121) the normal picture's PNG grows from 1.01 MB to 1.48 MB o
   shade), 33 x 22 to 23 px (H5 51 x 22). OPEN: a dark mark about 4 px across on the disc's top on all four hands,
   not there on the trial before; the file's button is closed, no triangle against its points' normals
   (/tmp probe); the cause is not found yet. The proud row reads 2.83, 3.15, 2.08, 2.51 mm (bar 2 mm).
+- Pass 53 (the button), Dec 7: code 8b1a6bfa, merged on the join's ff5c27d6 as db7c3142 (agent/hands-on-next21-w),
+  proofs in pipeline/look/bench/hands_pass53/. The dark mark on the first trial's top was the builder's own: the
+  button's rings were set by their place in bm.verts, and bmesh.ops.create_cone (cap_ends, no cap_tris) frees two
+  places that the next two new points fill. add_ellipsoid_bm now gives back its rings, top and foot.
+  A probe that finds such a fault off a file: a point of the top whose normal lies under 0.9 along the button's axis.
+  STILL DIFFERS from H5: the button's length from the seat (32 to 33 px against 51), the share of px darker than
+  0.75 of the median (0.09 to 0.11 against 0.02), no bright rim line (H5: 0.08 of px lighter than 1.25, ours 0.00).
+
+## The folds as slopes: dropped; the normal picture's green is turned (Dec 7, 2026, 12:30 PM MT)
+
+- The folds as slopes in the sleeve's normal picture (ruling B2694) were tried and DROPPED: the bytes fit (film
+  897,955 to 950,580 under 1,100,000; rough 517,881 to 534,997 under 700,000), the count of hollows by
+  fold_measure.py did not reach 6 per sleeve (film 4 / 3 with and without them; rough 4 / 5 or 5 / 5 at five
+  strengths). Occlusion in the roughness sheet's red gave 6 / 5 at most on rough and 5 / 2 on film. Nothing was built.
+  Why: the seat sees u 0.33 to 0.67 of the sleeve and its first 65 mm (0.075 of the picture); a slope darkens a dent
+  by 10 to 12 lum at most there, where the forearm's own shading spreads 11 lum (sd).
+- The sign of the normal picture's green: PROVEN OPPOSITE. A flat square with one round hollow through three's
+  GLTFLoader (no tangents, as the hand files), one light from above: with height_to_normal_png's picture (ny = -dy)
+  the hollow's upper wall reads 178.6 and its lower 0.0 against the flat's 137.0, which is how a bump lights; with
+  green turned over, 0.0 and 178.5. So the weave, the hem's groove and the stitches of the standing normal pictures
+  are turned over along v. NOT MENDED yet: it changes both normal sheets of all four files and wants its own sheet
+  by lot. A cell with green turned and nothing else, from the seat: the line under the hem's lowest lum rough left
+  29 -> 42, rough right 52 -> 51, film left 59 -> 63, film right 65 -> 69.
+- The thread against H5 (thread_colour.py, the same boxes): H5 thread luma 108 on cloth 75 (1.44); ours film 138 on
+  97 (1.43); ours rough 111 on 78 (1.43). The film thread is paler because the film cloth beside it is; the share
+  is the copy's. The lead has the choice (12:26 PM); no colour changed.
+- stroke-calls falling in company (rulings B2719, B2736): no code changed. The join's vite.config.ts already reads
+  it in the project `nights`, alone; `--project unit tests/hands.` puts it back in company (B1393, 5). A group is
+  read as `npx vitest run --project unit --project nights tests/hands.`.
+
+## The hem (begun Dec 7, 2026, 12:30 PM MT; ruling B2684, 3a)
+
+- The number from the seat: hem_groove.py (the groove's lowest lum by the reader's lum; its width as a line of the
+  picture cuts it, over the button's length). Pass 53's stills: film left 59, 0.23; film right 65, 0.26; rough left
+  29, 0.21; rough right 52, 0.16. The bars 32 and 0.2 (the lead's). H5's own sleeve at full size: 28, 0.13.
+- A cause found in the mesh, NOT YET TRIED from the seat: the cloth is shaded smooth over the hem's 2.2 mm step, so
+  the normals on the edge's ring (v 0.192) tilt 40 to 41 degrees toward the sleeve and those at the step's foot
+  (v 0.196) 34 to 35; their neighbours 1 to 2 and -2. In work, uncommitted: hem_flat.py (sets those two rings'
+  normals to their flat neighbours', in place, same length) and tests/hands.cuff-hem-flat.test.ts. They land only
+  if the stills from the seat move toward the bars.
+- The hem's bars are the copy's by the same tool at the same scale (ruling B2755, 4). The scale: the sleeve's
+  width at the hem, the chord between the hem's two ends, read by eye on 4x crops: H5 292 px, ours 183 px (right)
+  and 190 px (left, to the frame's foot); 0.64. H5 brought to 0.64 (Lanczos) reads: lowest 32 on the middle of
+  the run (18 at its darkest tenth), 5.5 px wide square across, the fall into the groove from the cuff 1.4 px, the
+  rise onto the sleeve 4.9 px, its button 34 px long. Ours at pass 53: lowest 59, 65 (film), 29, 52 (rough);
+  width 6.5, 6.5, 6.0, 4.0; fall 4.0, 5.2, 4.2, 2.5; rise 2.1, 2.1, 3.3, 2.0; button 32 to 33 px.
+  So at one scale the groove is no darker and no wider than the copy's in the tool's numbers; what differs is the
+  shape: ours falls slowly into it and rises fast (a roll), the copy's falls at once and rises slowly (a flat lip
+  with a soft shade on the sleeve). And at that scale our button is as long as the copy's.
+- Order from the lead (B2755): the green's sign is its own pass BEFORE the hem. In work, uncommitted at 12:46 PM:
+  pipeline/blender/hands/normal_picture.py (the writer's maths, build_hands.py calls it), tests/hands.normal-sign.test.ts
+  (in vite.config.ts's browser list). The hem's two files wait in /tmp (hem_flat.py, tests/hands.cuff-hem-flat.test.ts).
+- 1:08 PM Dec 7 (ruling B2780): the sign is turned for all four normal pictures (GREEN_SIGN +1 in
+  normal_picture.py); the four hand files carry the turned pictures by swap_sheets.py from a fresh build (meshes as
+  they lay). The clay's and the strap's turn go on the sheet by lot as rows of their own; if the readers choose
+  "before" for the clay, the clay's HEIGHT picture is turned, not the writer. Then the hem: the fall's bar binds
+  (at most 1.8 px at scale 0.64), the width's is a guard (at most 6.9 px), the lum is not bound.
+  With the sign turned, tried from the seat (not a proof): fall 2.8, 6.3 (film left, right), 4.8, 7.7 (rough);
+  width 8.0, 4.5, 7.0, 3.0; fold rows as they stood (hollows 4 / 3 film, long creases 2 / 2).
