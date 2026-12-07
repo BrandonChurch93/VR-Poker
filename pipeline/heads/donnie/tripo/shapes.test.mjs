@@ -1289,3 +1289,30 @@ describe("Donnie's upper lip keeps its height beside the middle in the laugh (B2
     });
   }
 });
+
+/**
+ * B2266 (5) / B2295 (7), row first: the upper lip's red at the mouth's middle, on the page. On the approved sheet F3 (sheet_lip_rows.py on a
+ * /tmp copy) the upper lip at the middle column is 17 rows at rest and 19 in the laugh between the mustache's lower edge and the seam or the
+ * teeth, 14 of them lit in each: 0.075 of the mustache's width (187 px), with no dark row between the lip and the teeth in the laugh. On the
+ * page (lips_on_the_page.py; the join's scratch 338e7b93 with the named pair handed in, from the seat at 26.3 degrees upright) the rows that
+ * show the upper lip's paint at the middle are 10 to 13 and 1 to 3 of them are lit: 0.007 to 0.020 of the mustache's width; the others are
+ * drawn at lum 26 to 47 and face 57 to 71 degrees down. A row is lit when its lum is 0.6 or more of the skin's under the lower lip on the
+ * same column. The bar is this builder's own and the lead has not ruled on it: 0.060 of the mustache's width or more is lit (0.8 of F3's).
+ * What the row cannot say: whether the cause is his shape at rest (B970), the page's lamps or the light's grade (not this builder's to
+ * change). The reading must be of this very head file. It says nothing of how the lip looks.
+ */
+describe("Donnie's upper lip is lit at the mouth's middle on the page (B2266 (5))", () => {
+  const doc = JSON.parse(readFileSync(`${DIR}/lips_on_the_page.json`, "utf8"));
+  for (const tier of ["film", "rough"]) {
+    for (const [state, says] of [["rest", "at rest"], ["laugh", "at the laugh's peak"]]) {
+      it(`${tier}, ${says}, from the seat at 26.3 degrees upright: the lit rows of the upper lip on the mouth's middle column are 0.060 of the mustache's rest width or more, read on this head file`, () => {
+        const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+        const t = doc.tiers[tier];
+        const c = t[state].columns.middle;
+        console.log(`donnie tripo head, ${tier}, ${says}, the page ${doc.page.checkout.commit.slice(0, 8)} (${doc.page.checkout.filesThatDifferFromTheCommit} files differ): the middle column x ${c.x}, the mustache ${c.mustacheRestWidthPx} px wide: upper lip ${c.upperLip.rows} rows, ${c.upperLip.lit} lit at lum ${c.upperLip.lumOfTheLit} (${c.upperLip.litAsPartOfTheMustachesWidth} of the width; F3 0.075; bar 0.060), ${c.upperLip.dark} dark at lum ${c.upperLip.lumOfTheDark}, facing ${c.upperLip.leansUpDeg[0]} to ${c.upperLip.leansUpDeg[1]} deg up; the skin under the lower lip lum ${c.skinUnderTheLowerLip.lum}; read on ${t.headSha256.slice(0, 8)}, the file is ${own.slice(0, 8)}`);
+        expect(t.headSha256).toBe(own);
+        expect(c.upperLip.litAsPartOfTheMustachesWidth).toBeGreaterThanOrEqual(0.06);
+      });
+    }
+  }
+});
