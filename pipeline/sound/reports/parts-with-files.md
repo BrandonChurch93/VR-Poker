@@ -2,13 +2,13 @@
 
 MADE BY A TOOL: `node pipeline/sound/partslist.mjs --write`. It reads `parts/PARTS.json` (unit `sound`) and `public/audio/manifest.json` and looks for every file on the disk. No call is made. "Own file" means: the manifest names the row and every file of every piece is there in both sets. It says nothing of how a file sounds.
 
-Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 730. Without: 53.
+Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 732. Without: 51.
 
 | group | rows | own file | none |
 |---|---|---|---|
 | sound | 132 | 130 | 2 |
 | music | 5 | 5 | 0 |
-| voice | 645 | 595 | 50 |
+| voice | 645 | 597 | 48 |
 | mix | 1 | 0 | 1 |
 
 ## Rows with their own file
@@ -662,6 +662,7 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 7
 | sound.voice.G1.02 | 1 | public/audio/opus/voice/G1.02.ogg |
 | sound.voice.G1.03 | 1 | public/audio/opus/voice/G1.03.ogg |
 | sound.voice.G2.01 | 1 | public/audio/opus/voice/G2.01.ogg |
+| sound.voice.G2.02 | 1 | public/audio/opus/voice/G2.02.ogg |
 | sound.voice.G2.03 | 1 | public/audio/opus/voice/G2.03.ogg |
 | sound.voice.G2.04 | 1 | public/audio/opus/voice/G2.04.ogg |
 | sound.voice.G2.05 | 1 | public/audio/opus/voice/G2.05.ogg |
@@ -728,6 +729,7 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 7
 | sound.voice.G5.12 | 1 | public/audio/opus/voice/G5.12.ogg |
 | sound.voice.G5.13 | 1 | public/audio/opus/voice/G5.13.ogg |
 | sound.voice.G5.14 | 1 | public/audio/opus/voice/G5.14.ogg |
+| sound.voice.G5.16 | 1 | public/audio/opus/voice/G5.16.ogg |
 | sound.voice.G5.17 | 1 | public/audio/opus/voice/G5.17.ogg |
 | sound.voice.H1.01 | 1 | public/audio/opus/voice/H1.01.ogg |
 | sound.voice.H1.02 | 1 | public/audio/opus/voice/H1.02.ogg |
@@ -750,5 +752,5 @@ Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 7
 
 - sound: tape.load rocket.launch
 - music: none
-- voice: C1.03 C6.09 C11.13 D1.164 D1.165 D1.166 D3.23 D3.24 F1.01 F1.02 F1.05 F1.06 F1.07 F1.08 F1.09 F1.10 F1.11 F1.12 F1.13 F1.14 F1.15 F1.16 F1.17 F1.21 F1.28 F1.30 F1.36 F1.37 F1.38 F1.39 F1.40 F1.41 F1.42 F1.43 F1.44 F1.45 F1.46 G2.02 G3.04 G5.15 G5.16 H1.10 H2.01 H2.02 H2.03 H2.04 H2.05 H2.06 H2.07 H2.08
+- voice: C1.03 C6.09 C11.13 D1.164 D1.165 D1.166 D3.23 D3.24 F1.01 F1.02 F1.05 F1.06 F1.07 F1.08 F1.09 F1.10 F1.11 F1.12 F1.13 F1.14 F1.15 F1.16 F1.17 F1.21 F1.28 F1.30 F1.36 F1.37 F1.38 F1.39 F1.40 F1.41 F1.42 F1.43 F1.44 F1.45 F1.46 G3.04 G5.15 H1.10 H2.01 H2.02 H2.03 H2.04 H2.05 H2.06 H2.07 H2.08
 - mix: mix

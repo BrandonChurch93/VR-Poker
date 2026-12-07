@@ -1,0 +1,298 @@
+{
+ "id": "D3.23",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "D3.23",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "D3.23.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[hurt, then upbeat] Pal, you listening? This is the good part.",
+ "scene": {
+  "file": "audio/voice/source/D3.23.take1.wav",
+  "start": 0.07,
+  "end": 2.73
+ },
+ "seconds": 2.66,
+ "words": {
+  "start": 0.01,
+  "end": 2.73
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.003,
+   "end": 0.01
+  },
+  {
+   "c": "P",
+   "start": 0.01,
+   "end": 0.117
+  },
+  {
+   "c": "a",
+   "start": 0.117,
+   "end": 0.223
+  },
+  {
+   "c": "l",
+   "start": 0.223,
+   "end": 0.33
+  },
+  {
+   "c": ",",
+   "start": 0.33,
+   "end": 0.45
+  },
+  {
+   "c": " ",
+   "start": 0.45,
+   "end": 0.57
+  },
+  {
+   "c": "y",
+   "start": 0.57,
+   "end": 0.597
+  },
+  {
+   "c": "o",
+   "start": 0.597,
+   "end": 0.623
+  },
+  {
+   "c": "u",
+   "start": 0.623,
+   "end": 0.65
+  },
+  {
+   "c": " ",
+   "start": 0.65,
+   "end": 0.85
+  },
+  {
+   "c": "l",
+   "start": 0.85,
+   "end": 0.872
+  },
+  {
+   "c": "i",
+   "start": 0.872,
+   "end": 0.894
+  },
+  {
+   "c": "s",
+   "start": 0.894,
+   "end": 0.917
+  },
+  {
+   "c": "t",
+   "start": 0.917,
+   "end": 0.939
+  },
+  {
+   "c": "e",
+   "start": 0.939,
+   "end": 0.961
+  },
+  {
+   "c": "n",
+   "start": 0.961,
+   "end": 0.983
+  },
+  {
+   "c": "i",
+   "start": 0.983,
+   "end": 1.006
+  },
+  {
+   "c": "n",
+   "start": 1.006,
+   "end": 1.028
+  },
+  {
+   "c": "g",
+   "start": 1.028,
+   "end": 1.05
+  },
+  {
+   "c": "?",
+   "start": 1.05,
+   "end": 1.25
+  },
+  {
+   "c": " ",
+   "start": 1.25,
+   "end": 1.45
+  },
+  {
+   "c": "T",
+   "start": 1.45,
+   "end": 1.47
+  },
+  {
+   "c": "h",
+   "start": 1.47,
+   "end": 1.49
+  },
+  {
+   "c": "i",
+   "start": 1.49,
+   "end": 1.51
+  },
+  {
+   "c": "s",
+   "start": 1.51,
+   "end": 1.53
+  },
+  {
+   "c": " ",
+   "start": 1.53,
+   "end": 1.61
+  },
+  {
+   "c": "i",
+   "start": 1.61,
+   "end": 1.65
+  },
+  {
+   "c": "s",
+   "start": 1.65,
+   "end": 1.69
+  },
+  {
+   "c": " ",
+   "start": 1.69,
+   "end": 1.73
+  },
+  {
+   "c": "t",
+   "start": 1.73,
+   "end": 1.743
+  },
+  {
+   "c": "h",
+   "start": 1.743,
+   "end": 1.757
+  },
+  {
+   "c": "e",
+   "start": 1.757,
+   "end": 1.77
+  },
+  {
+   "c": " ",
+   "start": 1.77,
+   "end": 1.85
+  },
+  {
+   "c": "g",
+   "start": 1.85,
+   "end": 1.91
+  },
+  {
+   "c": "o",
+   "start": 1.91,
+   "end": 1.97
+  },
+  {
+   "c": "o",
+   "start": 1.97,
+   "end": 2.03
+  },
+  {
+   "c": "d",
+   "start": 2.03,
+   "end": 2.09
+  },
+  {
+   "c": " ",
+   "start": 2.09,
+   "end": 2.29
+  },
+  {
+   "c": "p",
+   "start": 2.29,
+   "end": 2.34
+  },
+  {
+   "c": "a",
+   "start": 2.34,
+   "end": 2.39
+  },
+  {
+   "c": "r",
+   "start": 2.39,
+   "end": 2.44
+  },
+  {
+   "c": "t",
+   "start": 2.44,
+   "end": 2.49
+  },
+  {
+   "c": ".",
+   "start": 2.49,
+   "end": 2.73
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Pal,",
+   "start": 0.01,
+   "end": 0.33
+  },
+  {
+   "w": "you",
+   "start": 0.57,
+   "end": 0.65
+  },
+  {
+   "w": "listening?",
+   "start": 0.85,
+   "end": 1.05
+  },
+  {
+   "w": "This",
+   "start": 1.45,
+   "end": 1.53
+  },
+  {
+   "w": "is",
+   "start": 1.61,
+   "end": 1.69
+  },
+  {
+   "w": "the",
+   "start": 1.73,
+   "end": 1.77
+  },
+  {
+   "w": "good",
+   "start": 1.85,
+   "end": 2.09
+  },
+  {
+   "w": "part.",
+   "start": 2.29,
+   "end": 2.49
+  }
+ ],
+ "timing": {
+  "passed": false,
+  "state": "not timed: the tool could not place the words",
+  "by": "the service's letter times as they came",
+  "why": "the tool is not sure of \"Pal,\" (score 0.093, at 0.04 to 0.242 s): its own score for the word is under 0.1",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "4de8a7933fd7e687",
+  "sound": {
+   "from": 0.03,
+   "to": 2.54
+  },
+  "firstWordAfterSound": -0.02
+ }
+}

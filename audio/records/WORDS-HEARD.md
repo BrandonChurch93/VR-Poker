@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 606 cut files heard; 573 pass (34 of them by the second hearing only); 1 a fault by both hearings; 7 a line voiced alone that both hear with the same other word; 34 not failed and named to listen to first.
+Counts: 610 cut files heard; 576 pass (34 of them by the second hearing only); 1 a fault by both hearings; 7 a line voiced alone that both hear with the same other word; 35 not failed and named to listen to first.
 
 ## A fault by both hearings (1)
 
@@ -27,7 +27,7 @@ Counts: 606 cut files heard; 573 pass (34 of them by the second hearing only); 1
 | `B9.06` | rest9 | Lou's in Florida now. | Lose in Florida now. | Lose in Florida now. | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
 | `E2.05` | rest9 | After the draw it's two stacks a bet. That's when it hurts. | After the draw, it's two stacks of bet, that's when it hurts. | After the draw, it's two stacks of bet. Heh, that's when it hurts. | both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake |
 
-## Not failed, to listen to first, with what was heard (34)
+## Not failed, to listen to first, with what was heard (35)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -61,6 +61,7 @@ Counts: 606 cut files heard; 573 pass (34 of them by the second hearing only); 1
 | `B9.05` | rest9 | Lou used to do that. | Lowe used to do that. | Lo used to do that. | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
 | `C9.04` | rest9 | I quit. | I quit. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `D3.07` | rest9 | Anyway. | ...anyway. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
+| `D3.23` | rest9 | Pal, you listening? This is the good part. | Kyle, you listening? This is the good part! | Cal, you listening? This is the good part! | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
 | `E4.08` | rest9 | Here. | Here. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the first stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `D2.02` | weather | Oh, here we go. | Ah, here we go. | Ah, here we go. | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `D2.04` | weather | A signal for what? | The signal for what? | The signal for what? | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
@@ -75,7 +76,7 @@ Counts: 606 cut files heard; 573 pass (34 of them by the second hearing only); 1
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (573)
+## Passed (576)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -545,6 +546,7 @@ Counts: 606 cut files heard; 573 pass (34 of them by the second hearing only); 1
 | `C11.06` | rest9 | Help you? | Help you? | not needed | passed |
 | `C11.08` | rest9 | Still looking. | Still looking. | not needed | passed |
 | `C11.10` | rest9 | What? Something on my face? Is it the mustache? It's the mustache. | What? Something on my face? Is it the mustache? It's the mustache. | not needed | passed |
+| `C11.13` | rest9 | Okay, okay! I got nothing! Stop looking at me! | Okay! Okay! I got nothing! Stop looking at me! | not needed | passed |
 | `C11.14` | rest9 | Okay, fine! It's a good hand! Happy? | Okay, fine! It's a good hand! Happy? | not needed | passed |
 | `C11.15` | rest9 | Kid! Don't tell him! | KID! Don't tell him! | not needed | passed |
 | `C12.01` | rest9 | Going somewhere? | Going somewhere? | not needed | passed |
@@ -592,6 +594,7 @@ Counts: 606 cut files heard; 573 pass (34 of them by the second hearing only); 1
 | `G1.02` | rest9 | With what? I don't do credit. Ask the kid. | With what? I don't do credit. As the kid. | With what? I don't do credit. Ask the kid. | passed |
 | `G1.03` | rest9 | Another one? What happened to the... no. Don't tell me. | Another one? What happened to the... No, don't tell me. | not needed | passed |
 | `G2.01` | rest9 | Funny thing, I found one just like it on the floor. That's the finder's fee. | Funny thing. I found one just like it on the floor. That's the finder's fee. | not needed | passed |
+| `G2.02` | rest9 | The first bottle was on the house. This one's on you. | The first bottle was on the house. This one's on you. | not needed | passed |
 | `G2.03` | rest9 | Careful with it, that's crystal... it's glass. It's a glass. | Careful with it. That's crystal. It's glass. It's a glass. | not needed | passed |
 | `G2.06` | rest9 | Those are the honest ones. The other ones aren't on the card. | Those are the honest ones. The other ones aren't on the card. | not needed | passed |
 | `G3.01` | rest9 | Darts — the board's on the wall. I'm not the board. | Darts the board's on the wall. I'm not the board | not needed | passed |
@@ -624,6 +627,7 @@ Counts: 606 cut files heard; 573 pass (34 of them by the second hearing only); 1
 | `G5.10` | rest9 | Hair tonic, works every time... what? Don't look at me like that. | Hairtonic. Works every time. What? Don't look at me like that! | Hair tonic. Works every time. What? Don't look at me like that! | passed |
 | `G5.11` | rest9 | It's back! It's back, and it's better than before! Is it better? It's better. | It's back! It's back! And it's better than before! Is it better? It's better! | not needed | passed |
 | `G5.12` | rest9 | We're even. | We're even. | not needed | passed |
+| `G5.16` | rest9 | What, is it thinning? Is it thinning? Uncle Sal, is it thinning? | What? Is it thinning? Is it thinning? Uncle Sal, is it thinning? | not needed | passed |
 | `G5.17` | rest9 | I have hair. | I have hair. | not needed | passed |
 | `H1.01` | rest9 | You get one. That was the one. | You get one, that was the one. | not needed | passed |
 | `H1.02` | rest9 | Feel better? | Feel better? | not needed | passed |

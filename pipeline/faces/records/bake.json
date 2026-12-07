@@ -4,26 +4,26 @@
  "rules": 1,
  "rowsInScript": 657,
  "rows": 657,
- "voiced": 606,
- "silent": 51,
- "checked": 577,
- "bytes": 3187081,
+ "voiced": 608,
+ "silent": 49,
+ "checked": 579,
+ "bytes": 3186511,
  "largest": {
   "id": "D2.59",
   "bytes": 18224
  },
  "byTiming": {
-  "checked": 577,
+  "checked": 579,
   "pulses": 29,
-  "silent": 51
+  "silent": 49
  },
  "byRoute": {
   "letters": 598,
   "pulses": 59
  },
  "withWarnings": 156,
- "indexBytes": 53643,
- "meanBytes": 4851,
+ "indexBytes": 53641,
+ "meanBytes": 4850,
  "presets": {
   "Sal": {
    "from": "pipeline/blender/sal/sal.json",
@@ -598,7 +598,7 @@
   "G1.02": 5274,
   "G1.03": 11262,
   "G2.01": 9531,
-  "G2.02": 7589,
+  "G2.02": 7794,
   "G2.03": 9648,
   "G2.04": 6110,
   "G2.05": 7420,
@@ -669,7 +669,7 @@
   "G5.r02": 618,
   "G5.14": 4960,
   "G5.15": 14356,
-  "G5.16": 6322,
+  "G5.16": 5547,
   "G5.17": 2480,
   "H1.01": 5510,
   "H1.02": 1922,

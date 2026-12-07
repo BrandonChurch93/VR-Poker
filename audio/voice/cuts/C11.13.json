@@ -1,0 +1,323 @@
+{
+ "id": "C11.13",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "C11.13",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "C11.13.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[cracking, blurts it out] Okay, okay! I got nothing! Stop looking at me!",
+ "scene": {
+  "file": "audio/voice/source/C11.13.take1.wav",
+  "start": 0.04,
+  "end": 4.12
+ },
+ "seconds": 4.08,
+ "words": {
+  "start": 0.52,
+  "end": 4.2
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.511,
+   "end": 0.52
+  },
+  {
+   "c": "O",
+   "start": 0.52,
+   "end": 0.62
+  },
+  {
+   "c": "k",
+   "start": 0.62,
+   "end": 0.72
+  },
+  {
+   "c": "a",
+   "start": 0.72,
+   "end": 0.82
+  },
+  {
+   "c": "y",
+   "start": 0.82,
+   "end": 0.92
+  },
+  {
+   "c": ",",
+   "start": 0.92,
+   "end": 0.96
+  },
+  {
+   "c": " ",
+   "start": 0.96,
+   "end": 1
+  },
+  {
+   "c": "o",
+   "start": 1,
+   "end": 1.14
+  },
+  {
+   "c": "k",
+   "start": 1.14,
+   "end": 1.28
+  },
+  {
+   "c": "a",
+   "start": 1.28,
+   "end": 1.42
+  },
+  {
+   "c": "y",
+   "start": 1.42,
+   "end": 1.56
+  },
+  {
+   "c": "!",
+   "start": 1.56,
+   "end": 1.72
+  },
+  {
+   "c": " ",
+   "start": 1.72,
+   "end": 1.8
+  },
+  {
+   "c": "I",
+   "start": 1.8,
+   "end": 1.84
+  },
+  {
+   "c": " ",
+   "start": 1.84,
+   "end": 1.88
+  },
+  {
+   "c": "g",
+   "start": 1.88,
+   "end": 1.933
+  },
+  {
+   "c": "o",
+   "start": 1.933,
+   "end": 1.987
+  },
+  {
+   "c": "t",
+   "start": 1.987,
+   "end": 2.04
+  },
+  {
+   "c": " ",
+   "start": 2.04,
+   "end": 2.12
+  },
+  {
+   "c": "n",
+   "start": 2.12,
+   "end": 2.177
+  },
+  {
+   "c": "o",
+   "start": 2.177,
+   "end": 2.234
+  },
+  {
+   "c": "t",
+   "start": 2.234,
+   "end": 2.291
+  },
+  {
+   "c": "h",
+   "start": 2.291,
+   "end": 2.349
+  },
+  {
+   "c": "i",
+   "start": 2.349,
+   "end": 2.406
+  },
+  {
+   "c": "n",
+   "start": 2.406,
+   "end": 2.463
+  },
+  {
+   "c": "g",
+   "start": 2.463,
+   "end": 2.52
+  },
+  {
+   "c": "!",
+   "start": 2.52,
+   "end": 2.76
+  },
+  {
+   "c": " ",
+   "start": 2.76,
+   "end": 2.92
+  },
+  {
+   "c": "S",
+   "start": 2.92,
+   "end": 2.96
+  },
+  {
+   "c": "t",
+   "start": 2.96,
+   "end": 3
+  },
+  {
+   "c": "o",
+   "start": 3,
+   "end": 3.04
+  },
+  {
+   "c": "p",
+   "start": 3.04,
+   "end": 3.08
+  },
+  {
+   "c": " ",
+   "start": 3.08,
+   "end": 3.16
+  },
+  {
+   "c": "l",
+   "start": 3.16,
+   "end": 3.194
+  },
+  {
+   "c": "o",
+   "start": 3.194,
+   "end": 3.229
+  },
+  {
+   "c": "o",
+   "start": 3.229,
+   "end": 3.263
+  },
+  {
+   "c": "k",
+   "start": 3.263,
+   "end": 3.297
+  },
+  {
+   "c": "i",
+   "start": 3.297,
+   "end": 3.331
+  },
+  {
+   "c": "n",
+   "start": 3.331,
+   "end": 3.366
+  },
+  {
+   "c": "g",
+   "start": 3.366,
+   "end": 3.4
+  },
+  {
+   "c": " ",
+   "start": 3.4,
+   "end": 3.48
+  },
+  {
+   "c": "a",
+   "start": 3.48,
+   "end": 3.56
+  },
+  {
+   "c": "t",
+   "start": 3.56,
+   "end": 3.64
+  },
+  {
+   "c": " ",
+   "start": 3.64,
+   "end": 3.76
+  },
+  {
+   "c": "m",
+   "start": 3.76,
+   "end": 3.82
+  },
+  {
+   "c": "e",
+   "start": 3.82,
+   "end": 3.88
+  },
+  {
+   "c": "!",
+   "start": 3.88,
+   "end": 4.2
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Okay,",
+   "start": 0.52,
+   "end": 0.92
+  },
+  {
+   "w": "okay!",
+   "start": 1,
+   "end": 1.56
+  },
+  {
+   "w": "I",
+   "start": 1.8,
+   "end": 1.84
+  },
+  {
+   "w": "got",
+   "start": 1.88,
+   "end": 2.04
+  },
+  {
+   "w": "nothing!",
+   "start": 2.12,
+   "end": 2.52
+  },
+  {
+   "w": "Stop",
+   "start": 2.92,
+   "end": 3.08
+  },
+  {
+   "w": "looking",
+   "start": 3.16,
+   "end": 3.4
+  },
+  {
+   "w": "at",
+   "start": 3.48,
+   "end": 3.64
+  },
+  {
+   "w": "me!",
+   "start": 3.76,
+   "end": 3.88
+  }
+ ],
+ "timing": {
+  "passed": false,
+  "state": "not timed: the tool could not place the words",
+  "by": "the service's letter times as they came",
+  "why": "the tool is not sure of \"me!\" (score 0, at 3.899 to 3.939 s): its own score for the word is under 0.1",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "c8b29700755d46ad",
+  "sound": {
+   "from": 0.03,
+   "to": 3.96
+  },
+  "firstWordAfterSound": 0.49
+ }
+}

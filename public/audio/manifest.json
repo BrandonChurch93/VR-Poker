@@ -31958,6 +31958,89 @@
     ]
    }
   },
+  "G2.02": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/G2.02",
+     "seconds": 3.56,
+     "loop": null,
+     "lufs": -19.1,
+     "peakDb": -1.6,
+     "index": 0,
+     "id": "G2.02",
+     "take": 1,
+     "source": "audio/voice/cuts/G2.02.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.44
+    },
+    "firstWordAfterSound": 0.03,
+    "words": [
+     {
+      "w": "The",
+      "start": 0.06,
+      "end": 0.141
+     },
+     {
+      "w": "first",
+      "start": 0.221,
+      "end": 0.463
+     },
+     {
+      "w": "bottle",
+      "start": 0.543,
+      "end": 0.845
+     },
+     {
+      "w": "was",
+      "start": 0.905,
+      "end": 1.026
+     },
+     {
+      "w": "on",
+      "start": 1.146,
+      "end": 1.187
+     },
+     {
+      "w": "the",
+      "start": 1.267,
+      "end": 1.348
+     },
+     {
+      "w": "house.",
+      "start": 1.408,
+      "end": 1.669
+     },
+     {
+      "w": "This",
+      "start": 2.192,
+      "end": 2.353
+     },
+     {
+      "w": "one's",
+      "start": 2.514,
+      "end": 2.695
+     },
+     {
+      "w": "on",
+      "start": 3.057,
+      "end": 3.118
+     },
+     {
+      "w": "you.",
+      "start": 3.198,
+      "end": 3.44
+     }
+    ]
+   }
+  },
   "G2.03": {
    "kind": "line",
    "pieces": [
@@ -36312,6 +36395,94 @@
     ]
    }
   },
+  "G5.16": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/G5.16",
+     "seconds": 3.53,
+     "loop": null,
+     "lufs": -16.7,
+     "peakDb": -1.8,
+     "index": 0,
+     "id": "G5.16",
+     "take": 1,
+     "source": "audio/voice/cuts/G5.16.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.01,
+     "to": 3.41
+    },
+    "firstWordAfterSound": 0.07,
+    "words": [
+     {
+      "w": "What,",
+      "start": 0.08,
+      "end": 0.221
+     },
+     {
+      "w": "is",
+      "start": 0.441,
+      "end": 0.521
+     },
+     {
+      "w": "it",
+      "start": 0.602,
+      "end": 0.642
+     },
+     {
+      "w": "thinning?",
+      "start": 0.682,
+      "end": 0.943
+     },
+     {
+      "w": "Is",
+      "start": 1.304,
+      "end": 1.364
+     },
+     {
+      "w": "it",
+      "start": 1.444,
+      "end": 1.484
+     },
+     {
+      "w": "thinning?",
+      "start": 1.524,
+      "end": 1.765
+     },
+     {
+      "w": "Uncle",
+      "start": 2.106,
+      "end": 2.286
+     },
+     {
+      "w": "Sal,",
+      "start": 2.327,
+      "end": 2.507
+     },
+     {
+      "w": "is",
+      "start": 2.768,
+      "end": 2.828
+     },
+     {
+      "w": "it",
+      "start": 2.908,
+      "end": 2.948
+     },
+     {
+      "w": "thinning?",
+      "start": 3.009,
+      "end": 3.289
+     }
+    ]
+   }
+  },
   "G5.17": {
    "kind": "line",
    "pieces": [
@@ -37545,6 +37716,18 @@
    "take": 1,
    "heldForItsWords": true,
    "why": "the line `H1.10` has more than 3 words and neither the forced aligner nor a hearing's word times could place them: it is held out of the game's list until they are placed (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT); its cut stays under audio/voice/cuts/ and the game treats the row as a stand-in"
+  },
+  {
+   "row": "C11.13",
+   "take": 1,
+   "heldForItsWords": true,
+   "why": "the line `C11.13` has more than 3 words and neither the forced aligner nor a hearing's word times could place them: it is held out of the game's list until they are placed (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT); its cut stays under audio/voice/cuts/ and the game treats the row as a stand-in"
+  },
+  {
+   "row": "D3.23",
+   "take": 1,
+   "heldForItsWords": true,
+   "why": "the line `D3.23` has more than 3 words and neither the forced aligner nor a hearing's word times could place them: it is held out of the game's list until they are placed (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT); its cut stays under audio/voice/cuts/ and the game treats the row as a stand-in"
   }
  ],
  "listenFirst": [
@@ -115247,6 +115430,138 @@
     }
    },
    {
+    "id": "G2.02",
+    "piece": "G2.02",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/G2.02.wav",
+    "gainDb": 0,
+    "seconds": 3.56,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.44
+     },
+     "firstWordAfterSound": 0.03,
+     "movedBy": {
+      "start": {
+       "w": "one's",
+       "by": 0.094,
+       "timing": 2.42,
+       "tool": 2.514
+      },
+      "end": {
+       "w": "one's",
+       "by": 0.205,
+       "timing": 2.9,
+       "tool": 2.695
+      }
+     },
+     "words": [
+      {
+       "w": "The",
+       "start": 0.06,
+       "end": 0.141
+      },
+      {
+       "w": "first",
+       "start": 0.221,
+       "end": 0.463
+      },
+      {
+       "w": "bottle",
+       "start": 0.543,
+       "end": 0.845
+      },
+      {
+       "w": "was",
+       "start": 0.905,
+       "end": 1.026
+      },
+      {
+       "w": "on",
+       "start": 1.146,
+       "end": 1.187
+      },
+      {
+       "w": "the",
+       "start": 1.267,
+       "end": 1.348
+      },
+      {
+       "w": "house.",
+       "start": 1.408,
+       "end": 1.669
+      },
+      {
+       "w": "This",
+       "start": 2.192,
+       "end": 2.353
+      },
+      {
+       "w": "one's",
+       "start": 2.514,
+       "end": 2.695
+      },
+      {
+       "w": "on",
+       "start": 3.057,
+       "end": 3.118
+      },
+      {
+       "w": "you.",
+       "start": 3.198,
+       "end": 3.44
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/G2.02.ogg",
+      "bytes": 31860,
+      "sha256": "607d4f6d0aaad595",
+      "seconds": 3.56,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 170880 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.560 s on disk against 3.560 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.6 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -19.1,
+      "timing": "public/audio/opus/voice/G2.02.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/G2.02.mp3",
+      "bytes": 29012,
+      "sha256": "f7f64d1a569cecb6",
+      "seconds": 3.56,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 170880 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.560 s on disk against 3.560 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.2 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -19.4,
+      "timing": "public/audio/mp3/voice/G2.02.json"
+     }
+    }
+   },
+   {
     "id": "G2.03",
     "piece": "G2.03",
     "speaker": "Sal",
@@ -122838,6 +123153,143 @@
     }
    },
    {
+    "id": "G5.16",
+    "piece": "G5.16",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/G5.16.wav",
+    "gainDb": 0,
+    "seconds": 3.53,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.01,
+      "to": 3.41
+     },
+     "firstWordAfterSound": 0.07,
+     "movedBy": {
+      "start": {
+       "w": "What,",
+       "by": 0.145,
+       "timing": 0.225,
+       "tool": 0.08
+      },
+      "end": {
+       "w": "Sal,",
+       "by": 0.053,
+       "timing": 2.56,
+       "tool": 2.507
+      }
+     },
+     "words": [
+      {
+       "w": "What,",
+       "start": 0.08,
+       "end": 0.221
+      },
+      {
+       "w": "is",
+       "start": 0.441,
+       "end": 0.521
+      },
+      {
+       "w": "it",
+       "start": 0.602,
+       "end": 0.642
+      },
+      {
+       "w": "thinning?",
+       "start": 0.682,
+       "end": 0.943
+      },
+      {
+       "w": "Is",
+       "start": 1.304,
+       "end": 1.364
+      },
+      {
+       "w": "it",
+       "start": 1.444,
+       "end": 1.484
+      },
+      {
+       "w": "thinning?",
+       "start": 1.524,
+       "end": 1.765
+      },
+      {
+       "w": "Uncle",
+       "start": 2.106,
+       "end": 2.286
+      },
+      {
+       "w": "Sal,",
+       "start": 2.327,
+       "end": 2.507
+      },
+      {
+       "w": "is",
+       "start": 2.768,
+       "end": 2.828
+      },
+      {
+       "w": "it",
+       "start": 2.908,
+       "end": 2.948
+      },
+      {
+       "w": "thinning?",
+       "start": 3.009,
+       "end": 3.289
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/G5.16.ogg",
+      "bytes": 32199,
+      "sha256": "56e0a6427cb975bc",
+      "seconds": 3.53,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 169440 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.530 s on disk against 3.530 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.8 dB against -1.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -16.7,
+      "timing": "public/audio/opus/voice/G5.16.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/G5.16.mp3",
+      "bytes": 28820,
+      "sha256": "2d6e9b95ee7a94ba",
+      "seconds": 3.53,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 169440 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.530 s on disk against 3.530 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -1.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -17,
+      "timing": "public/audio/mp3/voice/G5.16.json"
+     }
+    }
+   },
+   {
     "id": "G5.17",
     "piece": "G5.17",
     "speaker": "Vince",
@@ -125283,6 +125735,18 @@
     "take": 1,
     "heldForItsWords": true,
     "why": "the line `H1.10` has more than 3 words and neither the forced aligner nor a hearing's word times could place them: it is held out of the game's list until they are placed (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT); its cut stays under audio/voice/cuts/ and the game treats the row as a stand-in"
+   },
+   {
+    "row": "C11.13",
+    "take": 1,
+    "heldForItsWords": true,
+    "why": "the line `C11.13` has more than 3 words and neither the forced aligner nor a hearing's word times could place them: it is held out of the game's list until they are placed (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT); its cut stays under audio/voice/cuts/ and the game treats the row as a stand-in"
+   },
+   {
+    "row": "D3.23",
+    "take": 1,
+    "heldForItsWords": true,
+    "why": "the line `D3.23` has more than 3 words and neither the forced aligner nor a hearing's word times could place them: it is held out of the game's list until they are placed (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT); its cut stays under audio/voice/cuts/ and the game treats the row as a stand-in"
    }
   ]
  }
