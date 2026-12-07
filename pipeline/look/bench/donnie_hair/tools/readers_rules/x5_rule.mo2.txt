@@ -1,0 +1,48 @@
+READER mo2, how I read sheet x5.jpg (B2039), written 9:24 PM MT, Dec 6
+I read x5. My answer is /tmp/blind193/answers/mo2_b2039_x5.txt. The script /tmp/blind193/tools/x5_rule.mo2.py gives its numbers again from /tmp/blind208/x5.jpg; I ran it at 9:24 PM and every count below came out the same as in my answer.
+
+WHICH OF THE QUOTED NUMBERS ARE MINE
+Mine: 77 crumb (grey) px, row 3, letter C. Mean distance of the edge from his file's edge: 5.1 px (row 1, D) and 6.3 px (row 3, C), against 1.6, 1.7, 1.7 (row 1: A, B, C) and 2.9, 3.0, 3.1 (row 3: D, A, B).
+Not mine: 212. I gave no count of 212 on this sheet. By my rule row 1 D has 3 grey px; I named its lump by eye only ("about x170-182,y115-122").
+My other grey counts: row 4 B 11 px (x95-101,y68-69 holds 8), row 2 A 1 px; the three letters that agree in a row 0-5 px; his file 14 px in row 3 (x97-105,y96-97 holds 12), 0-1 elsewhere.
+
+THE PICTURE
+Sheet 1630x806, jpg, opened with PIL as RGB, 8 bit. Lum = 0.299 R + 0.587 G + 0.114 B. No other colour space; "chroma" below is max(R,G,B) minus min(R,G,B) of one px.
+
+CELLS (sheet px; five across: his file, A, B, C, D, i = 0..4)
+Row 1 (26.3 deg at rest): 320x209, left edge x = 326*i, top y = 52.
+Row 2 (70 deg at rest): 200x138, left edge x = 206*i, top y = 281.
+Row 3 (26.3 deg, bone turn 30): 320x209, left edge x = 326*i, top y = 438.
+Row 4 (70 deg, bone turn 30): 200x138, left edge x = 206*i, top y = 667.
+
+BOXES (one box a view, the same box inside every cell of the row; ends included)
+Row 1: in the cell x89-206,y70-134. In the sheet: file x89-206, A x415-532, B x741-858, C x1067-1184, D x1393-1510; all y122-186.
+Row 2: in the cell x46-111,y52-94. In the sheet: file x46-111, A x252-317, B x458-523, C x664-729, D x870-935; all y333-375.
+Row 3: in the cell x0-227,y55-131. In the sheet: file x0-227, A x326-553, B x652-879, C x978-1205, D x1304-1531; all y493-569.
+Row 4: in the cell x49-122,y44-81. In the sheet: file x49-122, A x255-328, B x461-534, C x667-740, D x873-946; all y711-748.
+How the boxes were picked: by hand, round the places where the letters differ from each other by over 20 lum (pair difference of the cells), widened a few px. They are not the whole hairline: row 1's box stops at x206 and leaves out the forelock's tip; rows 2 and 4 take only the middle stretch.
+
+WHAT COUNTS AS A CRUMB'S PX ("grey" in my answer)
+A px inside the box with chroma under 30 and lum over 75 and under 230. Counted over the whole box, not only near the edge. No blob rule for the count; for the boxes I listed the 8-connected groups of 5 px or more. Hair falls outside by its lum (under 75). I did not measure the skin's chroma; the count was 0-1 px in the cells where I saw no lump.
+
+WHICH EDGE I TRACED
+The hair's dark edge, not the skin's top. Hair = px under 60 lum. Inside the box I kept only the largest 4-connected blob of hair px. In each px column of the box the edge is the LOWEST px of that blob (largest y). No column in any cell was without hair px.
+
+OVER WHICH COLUMNS THE MEAN WAS TAKEN
+All px columns of the box: row 1 118 columns (x89-206), row 2 66 (x46-111), row 3 228 (x0-227), row 4 74 (x49-122). For each column: edge y of the letter minus edge y of his file at the same x inside the cell, no shift and no fitting. "Mean distance" = mean of the absolute values over those columns; I also gave the signed mean and the largest.
+Weak point, stated in my answer too: his file's cell is not px-aligned with A-D, so this distance carries any offset of the framing along with the hairline's own shape. Between letters (A against B and so on) the cells are aligned and the same count is free of that.
+
+THE OTHER COUNTS IN MY ANSWER
+Steps: absolute change of the edge y between neighbouring columns, counted at 2 px or more, 3 or more, 4 or more.
+Half-dark px: in each column the 8 px straight under the edge with lum 60-139, summed over the box.
+Hair px: size of the blob.
+"Off own smooth line": edge minus its own 21-column median (computed, quoted only in passing).
+Pair differences between cells (px over 20 lum, with boxes): absolute lum difference of two whole cells, 8-connected groups of 25 px or more. These are not in the script; they came from the same cells and lum.
+By eye only (no rule): the spikes' places, the comb teeth, the stripes, the "about" positions.
+
+ONE THING I DID NOT REPORT
+Before the box method I ran a rougher trace over wider column ranges (top-down search for the hair's last dark px in each column). It broke in rows 1, 2 and 4 (jumps of 56 to 115 px between neighbouring columns), so I dropped it and used none of its numbers in the answer.
+
+HOW TO RUN
+python3 /tmp/blind193/tools/x5_rule.mo2.py [/tmp/blind208/x5.jpg]
+It opens the sheet only and prints, per row: the boxes in the cell and in the sheet, then per cell the hair px, steps, half-dark px, grey px with boxes, then each letter's edge against his file's and each pair of letters.

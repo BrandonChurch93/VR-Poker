@@ -1,0 +1,84 @@
+ROW 1  box in the cell x89-206,y70-134 (118 px columns)
+   file box in the sheet x89-206,y122-186
+   A    box in the sheet x415-532,y122-186
+   B    box in the sheet x741-858,y122-186
+   C    box in the sheet x1067-1184,y122-186
+   D    box in the sheet x1393-1510,y122-186
+   file hair px 4155 | steps>=2: 1, >=3: 0, >=4: 0, largest 2 | off own smooth line sd 0.31, px over 3: 0 | half-dark 67 | grey (crumb) px 1 [] | columns without hair 0
+   A    hair px 3994 | steps>=2: 0, >=3: 0, >=4: 0, largest 1 | off own smooth line sd 0.13, px over 3: 0 | half-dark 52 | grey (crumb) px 1 [] | columns without hair 0
+   B    hair px 3969 | steps>=2: 3, >=3: 0, >=4: 0, largest 2 | off own smooth line sd 0.32, px over 3: 0 | half-dark 62 | grey (crumb) px 0 [] | columns without hair 0
+   C    hair px 3981 | steps>=2: 3, >=3: 1, >=4: 0, largest 3 | off own smooth line sd 0.23, px over 3: 0 | half-dark 61 | grey (crumb) px 0 [] | columns without hair 0
+   D    hair px 3800 | steps>=2: 11, >=3: 4, >=4: 2, largest 8 | off own smooth line sd 1.12, px over 3: 2 | half-dark 95 | grey (crumb) px 3 [] | columns without hair 0
+   A edge minus file: mean -1.4, mean distance 1.6, largest 6
+   B edge minus file: mean -1.6, mean distance 1.7, largest 6
+   C edge minus file: mean -1.5, mean distance 1.7, largest 6
+   D edge minus file: mean -2.8, mean distance 5.1, largest 9
+   A-B edge: mean distance 0.21, largest 2, columns differing 22
+   A-C edge: mean distance 0.11, largest 2, columns differing 11
+   A-D edge: mean distance 4.31, largest 9, columns differing 109
+   B-C edge: mean distance 0.12, largest 2, columns differing 13
+   B-D edge: mean distance 4.14, largest 8, columns differing 110
+   C-D edge: mean distance 4.22, largest 9, columns differing 109
+ROW 2  box in the cell x46-111,y52-94 (66 px columns)
+   file box in the sheet x46-111,y333-375
+   A    box in the sheet x252-317,y333-375
+   B    box in the sheet x458-523,y333-375
+   C    box in the sheet x664-729,y333-375
+   D    box in the sheet x870-935,y333-375
+   file hair px 1496 | steps>=2: 0, >=3: 0, >=4: 0, largest 1 | off own smooth line sd 0.26, px over 3: 0 | half-dark 20 | grey (crumb) px 0 [] | columns without hair 0
+   A    hair px 1404 | steps>=2: 1, >=3: 1, >=4: 0, largest 3 | off own smooth line sd 0.41, px over 3: 0 | half-dark 36 | grey (crumb) px 1 [] | columns without hair 0
+   B    hair px 1454 | steps>=2: 0, >=3: 0, >=4: 0, largest 1 | off own smooth line sd 0.00, px over 3: 0 | half-dark 26 | grey (crumb) px 0 [] | columns without hair 0
+   C    hair px 1455 | steps>=2: 0, >=3: 0, >=4: 0, largest 1 | off own smooth line sd 0.00, px over 3: 0 | half-dark 27 | grey (crumb) px 0 [] | columns without hair 0
+   D    hair px 1451 | steps>=2: 0, >=3: 0, >=4: 0, largest 1 | off own smooth line sd 0.00, px over 3: 0 | half-dark 28 | grey (crumb) px 0 [] | columns without hair 0
+   A edge minus file: mean -1.4, mean distance 2.3, largest 4
+   B edge minus file: mean -0.6, mean distance 0.8, largest 3
+   C edge minus file: mean -0.6, mean distance 0.8, largest 3
+   D edge minus file: mean -0.7, mean distance 0.8, largest 3
+   A-B edge: mean distance 1.79, largest 4, columns differing 55
+   A-C edge: mean distance 1.80, largest 4, columns differing 55
+   A-D edge: mean distance 1.74, largest 4, columns differing 55
+   B-C edge: mean distance 0.02, largest 1, columns differing 1
+   B-D edge: mean distance 0.05, largest 1, columns differing 3
+   C-D edge: mean distance 0.06, largest 1, columns differing 4
+ROW 3  box in the cell x0-227,y55-131 (228 px columns)
+   file box in the sheet x0-227,y493-569
+   A    box in the sheet x326-553,y493-569
+   B    box in the sheet x652-879,y493-569
+   C    box in the sheet x978-1205,y493-569
+   D    box in the sheet x1304-1531,y493-569
+   file hair px 10167 | steps>=2: 6, >=3: 0, >=4: 0, largest 2 | off own smooth line sd 0.54, px over 3: 0 | half-dark 195 | grey (crumb) px 14 [(12, 'x97-105,y96-97')] | columns without hair 0
+   A    hair px 10132 | steps>=2: 4, >=3: 1, >=4: 1, largest 4 | off own smooth line sd 0.47, px over 3: 0 | half-dark 88 | grey (crumb) px 1 [] | columns without hair 0
+   B    hair px 10172 | steps>=2: 2, >=3: 0, >=4: 0, largest 2 | off own smooth line sd 0.37, px over 3: 0 | half-dark 46 | grey (crumb) px 1 [] | columns without hair 0
+   C    hair px 9298 | steps>=2: 19, >=3: 8, >=4: 0, largest 3 | off own smooth line sd 1.09, px over 3: 3 | half-dark 450 | grey (crumb) px 77 [(17, 'x146-150,y107-111'), (15, 'x155-163,y109-114'), (13, 'x167-176,y114-117')] | columns without hair 0
+   D    hair px 10056 | steps>=2: 10, >=3: 2, >=4: 1, largest 4 | off own smooth line sd 0.65, px over 3: 0 | half-dark 161 | grey (crumb) px 5 [] | columns without hair 0
+   A edge minus file: mean -0.2, mean distance 3.0, largest 10
+   B edge minus file: mean 0.0, mean distance 3.1, largest 10
+   C edge minus file: mean -3.8, mean distance 6.3, largest 16
+   D edge minus file: mean -0.5, mean distance 2.9, largest 10
+   A-B edge: mean distance 0.19, largest 4, columns differing 19
+   A-C edge: mean distance 6.98, largest 18, columns differing 220
+   A-D edge: mean distance 0.34, largest 4, columns differing 42
+   B-C edge: mean distance 7.18, largest 18, columns differing 221
+   B-D edge: mean distance 0.52, largest 5, columns differing 50
+   C-D edge: mean distance 6.69, largest 17, columns differing 221
+ROW 4  box in the cell x49-122,y44-81 (74 px columns)
+   file box in the sheet x49-122,y711-748
+   A    box in the sheet x255-328,y711-748
+   B    box in the sheet x461-534,y711-748
+   C    box in the sheet x667-740,y711-748
+   D    box in the sheet x873-946,y711-748
+   file hair px 1575 | steps>=2: 0, >=3: 0, >=4: 0, largest 1 | off own smooth line sd 0.28, px over 3: 0 | half-dark 20 | grey (crumb) px 0 [] | columns without hair 0
+   A    hair px 1567 | steps>=2: 0, >=3: 0, >=4: 0, largest 1 | off own smooth line sd 0.28, px over 3: 0 | half-dark 28 | grey (crumb) px 3 [] | columns without hair 0
+   B    hair px 1480 | steps>=2: 1, >=3: 0, >=4: 0, largest 2 | off own smooth line sd 0.77, px over 3: 0 | half-dark 76 | grey (crumb) px 11 [(8, 'x95-101,y68-69')] | columns without hair 0
+   C    hair px 1576 | steps>=2: 0, >=3: 0, >=4: 0, largest 1 | off own smooth line sd 0.23, px over 3: 0 | half-dark 21 | grey (crumb) px 1 [] | columns without hair 0
+   D    hair px 1577 | steps>=2: 0, >=3: 0, >=4: 0, largest 1 | off own smooth line sd 0.28, px over 3: 0 | half-dark 17 | grey (crumb) px 0 [] | columns without hair 0
+   A edge minus file: mean -0.1, mean distance 1.0, largest 3
+   B edge minus file: mean -1.3, mean distance 2.2, largest 5
+   C edge minus file: mean -0.0, mean distance 1.1, largest 3
+   D edge minus file: mean -0.0, mean distance 1.1, largest 3
+   A-B edge: mean distance 2.45, largest 6, columns differing 65
+   A-C edge: mean distance 0.12, largest 2, columns differing 8
+   A-D edge: mean distance 0.14, largest 2, columns differing 9
+   B-C edge: mean distance 2.57, largest 6, columns differing 65
+   B-D edge: mean distance 2.58, largest 6, columns differing 65
+   C-D edge: mean distance 0.01, largest 1, columns differing 1
