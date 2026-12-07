@@ -1,0 +1,182 @@
+[
+ {
+  "id": "E1.01",
+  "hz": 60,
+  "frames": 240,
+  "jaw0": 0,
+  "fileJawFirstOver": 6,
+  "drawnTick": 6,
+  "begins": 0
+ },
+ {
+  "id": "E1.02",
+  "hz": 60,
+  "frames": 65,
+  "jaw0": 0,
+  "fileJawFirstOver": 2,
+  "drawnTick": 256,
+  "begins": 251
+ },
+ {
+  "id": "E1.03",
+  "hz": 60,
+  "frames": 174,
+  "jaw0": 0,
+  "fileJawFirstOver": 4,
+  "drawnTick": 364,
+  "begins": 360
+ },
+ {
+  "id": "E1.04",
+  "hz": 60,
+  "frames": 351,
+  "jaw0": 0,
+  "fileJawFirstOver": 3,
+  "drawnTick": 548,
+  "begins": 545
+ },
+ {
+  "id": "E1.05",
+  "hz": 60,
+  "frames": 57,
+  "jaw0": 0,
+  "fileJawFirstOver": 2,
+  "drawnTick": 912,
+  "begins": 907
+ },
+ {
+  "id": "E1.06",
+  "hz": 60,
+  "frames": 48,
+  "jaw0": 0,
+  "fileJawFirstOver": 2,
+  "drawnTick": 1016,
+  "begins": 1008
+ },
+ {
+  "id": "E1.07",
+  "hz": 60,
+  "frames": 150,
+  "jaw0": 0,
+  "fileJawFirstOver": 2,
+  "drawnTick": null,
+  "begins": 1067
+ },
+ {
+  "id": "E1.08",
+  "hz": 60,
+  "frames": 148,
+  "jaw0": 0,
+  "fileJawFirstOver": 5,
+  "drawnTick": null,
+  "begins": 1228
+ },
+ {
+  "id": "E1.09",
+  "hz": 60,
+  "frames": 111,
+  "jaw0": 0,
+  "fileJawFirstOver": 3,
+  "drawnTick": null,
+  "begins": 1420
+ },
+ {
+  "id": "E1.10",
+  "hz": 60,
+  "frames": 107,
+  "jaw0": 0,
+  "fileJawFirstOver": 2,
+  "drawnTick": null,
+  "begins": 1542
+ },
+ {
+  "id": "E1.11",
+  "hz": 60,
+  "frames": 60,
+  "jaw0": 0,
+  "fileJawFirstOver": 5,
+  "drawnTick": null,
+  "begins": 1693
+ },
+ {
+  "id": "E1.12",
+  "hz": 60,
+  "frames": 117,
+  "jaw0": 0,
+  "fileJawFirstOver": 2,
+  "drawnTick": null,
+  "begins": 1872
+ },
+ {
+  "id": "E1.13",
+  "hz": 60,
+  "frames": 78,
+  "jaw0": 0,
+  "fileJawFirstOver": 2,
+  "drawnTick": null,
+  "begins": 2000
+ },
+ {
+  "id": "E1.14",
+  "hz": 60,
+  "frames": 264,
+  "jaw0": 0,
+  "fileJawFirstOver": 8,
+  "drawnTick": null,
+  "begins": 2122
+ },
+ {
+  "id": "E1.19",
+  "hz": 60,
+  "frames": 114,
+  "jaw0": 0,
+  "fileJawFirstOver": 2,
+  "drawnTick": null,
+  "begins": 2397
+ },
+ {
+  "id": "E1.20",
+  "hz": 60,
+  "frames": 139,
+  "jaw0": 0,
+  "fileJawFirstOver": 4,
+  "drawnTick": null,
+  "begins": 2522
+ },
+ {
+  "id": "E1.21",
+  "hz": 60,
+  "frames": 123,
+  "jaw0": 0,
+  "fileJawFirstOver": 4,
+  "drawnTick": null,
+  "begins": 2672
+ },
+ {
+  "id": "E1.22",
+  "hz": 60,
+  "frames": 257,
+  "jaw0": 0,
+  "fileJawFirstOver": 2,
+  "drawnTick": null,
+  "begins": 2839
+ },
+ {
+  "id": "E1.23",
+  "hz": 60,
+  "frames": 81,
+  "jaw0": 0,
+  "fileJawFirstOver": 3,
+  "drawnTick": null,
+  "begins": 3140
+ },
+ {
+  "id": "E2.01",
+  "hz": 60,
+  "frames": 289,
+  "jaw0": 0,
+  "fileJawFirstOver": 3,
+  "drawnTick": null,
+  "begins": 3220
+ }
+]

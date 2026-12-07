@@ -1,0 +1,1184 @@
+{
+ "take": {
+  "file": "out/work/takes/night.first.auto.s3.t6000.take.json",
+  "preset": "night.first",
+  "seed": 3,
+  "autoplay": true,
+  "captions": true,
+  "startTick": 0,
+  "ticks": 6000
+ },
+ "drawnToFrame": 1799,
+ "restBand": 0.0196078431372549,
+ "counts": {
+  "rows": 20,
+  "plateMoreThan2TicksAfterSoundBegins": 20,
+  "plateMoreThan2TicksAfterItSounds": 13,
+  "plateMoreThan2TicksAfterFirstWord": 0,
+  "plateStandsWhenNextSoundBegins": 1,
+  "soundAndNoPlate": 0,
+  "framesAgreeWithState": "20 of 20 read"
+ },
+ "rows": [
+  {
+   "n": 1,
+   "id": "E1.01",
+   "man": "Donnie",
+   "sound": {
+    "beginsTick": 0,
+    "soundingFromTick": 3.6,
+    "firstWordTick": 6,
+    "soundingToTick": 229.2,
+    "endsTick": 239.4,
+    "fileSeconds": 3.99,
+    "cutByTheNextOnHisKey": false
+   },
+   "talk": {
+    "startTick": 0,
+    "endTick": 239,
+    "cutTick": null
+   },
+   "plate": {
+    "firstShowsTick": 7,
+    "goesTick": 240,
+    "spans": [
+     [
+      7,
+      240
+     ]
+    ],
+    "cards": 2
+   },
+   "plateAfterSoundBeginsTicks": 7,
+   "plateAfterSoundingTicks": 3.4,
+   "plateAfterFirstWordTicks": 1,
+   "next": {
+    "id": "E1.02",
+    "beginsTick": 251
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateGoesAfterSoundEndsTicks": 0.6,
+   "frames": {
+    "drawnWhole": true,
+    "plateFirstFrame": 4,
+    "plateLastFrame": 119,
+    "plateFirstTick": 8,
+    "plateLastTick": 238,
+    "agreesWithState": true
+   },
+   "mouth": {
+    "jawRest": 0,
+    "offRestBeforeTheRow": null,
+    "firstOffRestFrame": 3,
+    "firstOffRestTick": 6,
+    "afterSoundBeginsTicks": 6,
+    "afterSoundingTicks": 2.4,
+    "framesRead": 126,
+    "framesUnread": 0,
+    "never": false
+   }
+  },
+  {
+   "n": 2,
+   "id": "E1.02",
+   "man": "Sal",
+   "sound": {
+    "beginsTick": 251,
+    "soundingFromTick": 252.8,
+    "firstWordTick": 253.4,
+    "soundingToTick": 307.4,
+    "endsTick": 315.2,
+    "fileSeconds": 1.07,
+    "cutByTheNextOnHisKey": false
+   },
+   "talk": {
+    "startTick": 251,
+    "endTick": 315,
+    "cutTick": null
+   },
+   "plate": {
+    "firstShowsTick": 254,
+    "goesTick": 316,
+    "spans": [
+     [
+      254,
+      316
+     ]
+    ],
+    "cards": 1
+   },
+   "plateAfterSoundBeginsTicks": 3,
+   "plateAfterSoundingTicks": 1.2,
+   "plateAfterFirstWordTicks": 0.6,
+   "next": {
+    "id": "E1.03",
+    "beginsTick": 360
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateGoesAfterSoundEndsTicks": 0.8,
+   "frames": {
+    "drawnWhole": true,
+    "plateFirstFrame": 127,
+    "plateLastFrame": 157,
+    "plateFirstTick": 254,
+    "plateLastTick": 314,
+    "agreesWithState": true
+   },
+   "mouth": {
+    "jawRest": 0,
+    "offRestBeforeTheRow": false,
+    "firstOffRestFrame": 128,
+    "firstOffRestTick": 256,
+    "afterSoundBeginsTicks": 5,
+    "afterSoundingTicks": 3.2,
+    "framesRead": 55,
+    "framesUnread": 0,
+    "never": false
+   }
+  },
+  {
+   "n": 3,
+   "id": "E1.03",
+   "man": "Donnie",
+   "sound": {
+    "beginsTick": 360,
+    "soundingFromTick": 363,
+    "firstWordTick": 369.7,
+    "soundingToTick": 525,
+    "endsTick": 533.4,
+    "fileSeconds": 2.89,
+    "cutByTheNextOnHisKey": false
+   },
+   "talk": {
+    "startTick": 360,
+    "endTick": 533,
+    "cutTick": null
+   },
+   "plate": {
+    "firstShowsTick": 371,
+    "goesTick": 534,
+    "spans": [
+     [
+      371,
+      534
+     ]
+    ],
+    "cards": 1
+   },
+   "plateAfterSoundBeginsTicks": 11,
+   "plateAfterSoundingTicks": 8,
+   "plateAfterFirstWordTicks": 1.3,
+   "next": {
+    "id": "E1.04",
+    "beginsTick": 545
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateGoesAfterSoundEndsTicks": 0.6,
+   "frames": {
+    "drawnWhole": true,
+    "plateFirstFrame": 186,
+    "plateLastFrame": 266,
+    "plateFirstTick": 372,
+    "plateLastTick": 532,
+    "agreesWithState": true
+   },
+   "mouth": {
+    "jawRest": 0,
+    "offRestBeforeTheRow": false,
+    "firstOffRestFrame": 182,
+    "firstOffRestTick": 364,
+    "afterSoundBeginsTicks": 4,
+    "afterSoundingTicks": 1,
+    "framesRead": 93,
+    "framesUnread": 0,
+    "never": false
+   }
+  },
+  {
+   "n": 4,
+   "id": "E1.04",
+   "man": "Sal",
+   "sound": {
+    "beginsTick": 545,
+    "soundingFromTick": 548,
+    "firstWordTick": 551,
+    "soundingToTick": 885.8,
+    "endsTick": 894.8,
+    "fileSeconds": 5.83,
+    "cutByTheNextOnHisKey": false
+   },
+   "talk": {
+    "startTick": 545,
+    "endTick": 895,
+    "cutTick": null
+   },
+   "plate": {
+    "firstShowsTick": 552,
+    "goesTick": 896,
+    "spans": [
+     [
+      552,
+      896
+     ]
+    ],
+    "cards": 2
+   },
+   "plateAfterSoundBeginsTicks": 7,
+   "plateAfterSoundingTicks": 4,
+   "plateAfterFirstWordTicks": 1,
+   "next": {
+    "id": "E1.05",
+    "beginsTick": 907
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateGoesAfterSoundEndsTicks": 1.2,
+   "frames": {
+    "drawnWhole": true,
+    "plateFirstFrame": 276,
+    "plateLastFrame": 447,
+    "plateFirstTick": 552,
+    "plateLastTick": 894,
+    "agreesWithState": true
+   },
+   "mouth": {
+    "jawRest": 0,
+    "offRestBeforeTheRow": false,
+    "firstOffRestFrame": 274,
+    "firstOffRestTick": 548,
+    "afterSoundBeginsTicks": 3,
+    "afterSoundingTicks": 0,
+    "framesRead": 181,
+    "framesUnread": 0,
+    "never": false
+   }
+  },
+  {
+   "n": 5,
+   "id": "E1.05",
+   "man": "Sal",
+   "sound": {
+    "beginsTick": 907,
+    "soundingFromTick": 908.8,
+    "firstWordTick": 908.8,
+    "soundingToTick": 955,
+    "endsTick": 962.8,
+    "fileSeconds": 0.93,
+    "cutByTheNextOnHisKey": false
+   },
+   "talk": {
+    "startTick": 907,
+    "endTick": 963,
+    "cutTick": null
+   },
+   "plate": {
+    "firstShowsTick": 910,
+    "goesTick": 964,
+    "spans": [
+     [
+      910,
+      964
+     ]
+    ],
+    "cards": 1
+   },
+   "plateAfterSoundBeginsTicks": 3,
+   "plateAfterSoundingTicks": 1.2,
+   "plateAfterFirstWordTicks": 1.2,
+   "next": {
+    "id": "E1.06",
+    "beginsTick": 1008
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateGoesAfterSoundEndsTicks": 1.2,
+   "frames": {
+    "drawnWhole": true,
+    "plateFirstFrame": 455,
+    "plateLastFrame": 481,
+    "plateFirstTick": 910,
+    "plateLastTick": 962,
+    "agreesWithState": true
+   },
+   "mouth": {
+    "jawRest": 0,
+    "offRestBeforeTheRow": false,
+    "firstOffRestFrame": 456,
+    "firstOffRestTick": 912,
+    "afterSoundBeginsTicks": 5,
+    "afterSoundingTicks": 3.2,
+    "framesRead": 51,
+    "framesUnread": 0,
+    "never": false
+   }
+  },
+  {
+   "n": 6,
+   "id": "E1.06",
+   "man": "Vince",
+   "sound": {
+    "beginsTick": 1008,
+    "soundingFromTick": 1009.8,
+    "firstWordTick": 1012.9,
+    "soundingToTick": 1047,
+    "endsTick": 1055.4,
+    "fileSeconds": 0.79,
+    "cutByTheNextOnHisKey": false
+   },
+   "talk": {
+    "startTick": 1008,
+    "endTick": 1055,
+    "cutTick": null
+   },
+   "plate": {
+    "firstShowsTick": 1014,
+    "goesTick": 1056,
+    "spans": [
+     [
+      1014,
+      1056
+     ]
+    ],
+    "cards": 1
+   },
+   "plateAfterSoundBeginsTicks": 6,
+   "plateAfterSoundingTicks": 4.2,
+   "plateAfterFirstWordTicks": 1.1,
+   "next": {
+    "id": "E1.07",
+    "beginsTick": 1067
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateGoesAfterSoundEndsTicks": 0.6,
+   "frames": {
+    "drawnWhole": true,
+    "plateFirstFrame": 507,
+    "plateLastFrame": 527,
+    "plateFirstTick": 1014,
+    "plateLastTick": 1054,
+    "agreesWithState": true
+   },
+   "mouth": {
+    "jawRest": 0,
+    "offRestBeforeTheRow": false,
+    "firstOffRestFrame": 508,
+    "firstOffRestTick": 1016,
+    "afterSoundBeginsTicks": 8,
+    "afterSoundingTicks": 6.2,
+    "framesRead": 30,
+    "framesUnread": 0,
+    "never": false
+   }
+  },
+  {
+   "n": 7,
+   "id": "E1.07",
+   "man": "Sal",
+   "sound": {
+    "beginsTick": 1067,
+    "soundingFromTick": 1068.8,
+    "firstWordTick": 1069.4,
+    "soundingToTick": 1209.2,
+    "endsTick": 1215.8,
+    "fileSeconds": 2.48,
+    "cutByTheNextOnHisKey": false
+   },
+   "talk": {
+    "startTick": 1067,
+    "endTick": 1216,
+    "cutTick": null
+   },
+   "plate": {
+    "firstShowsTick": 1070,
+    "goesTick": 1217,
+    "spans": [
+     [
+      1070,
+      1217
+     ]
+    ],
+    "cards": 1
+   },
+   "plateAfterSoundBeginsTicks": 3,
+   "plateAfterSoundingTicks": 1.2,
+   "plateAfterFirstWordTicks": 0.6,
+   "next": {
+    "id": "E1.08",
+    "beginsTick": 1228
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateGoesAfterSoundEndsTicks": 1.2,
+   "frames": {
+    "drawnWhole": true,
+    "plateFirstFrame": 535,
+    "plateLastFrame": 608,
+    "plateFirstTick": 1070,
+    "plateLastTick": 1216,
+    "agreesWithState": true
+   },
+   "mouth": {
+    "jawRest": 0,
+    "offRestBeforeTheRow": false,
+    "firstOffRestFrame": 536,
+    "firstOffRestTick": 1072,
+    "afterSoundBeginsTicks": 5,
+    "afterSoundingTicks": 3.2,
+    "framesRead": 81,
+    "framesUnread": 0,
+    "never": false
+   }
+  },
+  {
+   "n": 8,
+   "id": "E1.08",
+   "man": "Donnie",
+   "sound": {
+    "beginsTick": 1228,
+    "soundingFromTick": 1232.8,
+    "firstWordTick": 1309.8,
+    "soundingToTick": 1369.6,
+    "endsTick": 1374.7,
+    "fileSeconds": 2.445,
+    "cutByTheNextOnHisKey": false
+   },
+   "talk": {
+    "startTick": 1228,
+    "endTick": 1375,
+    "cutTick": null
+   },
+   "plate": {
+    "firstShowsTick": 1311,
+    "goesTick": 1376,
+    "spans": [
+     [
+      1311,
+      1376
+     ]
+    ],
+    "cards": 1
+   },
+   "plateAfterSoundBeginsTicks": 83,
+   "plateAfterSoundingTicks": 78.2,
+   "plateAfterFirstWordTicks": 1.2,
+   "next": {
+    "id": "E1.09",
+    "beginsTick": 1420
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateGoesAfterSoundEndsTicks": 1.3,
+   "frames": {
+    "drawnWhole": true,
+    "plateFirstFrame": 656,
+    "plateLastFrame": 687,
+    "plateFirstTick": 1312,
+    "plateLastTick": 1374,
+    "agreesWithState": true
+   },
+   "mouth": {
+    "jawRest": 0,
+    "offRestBeforeTheRow": false,
+    "firstOffRestFrame": 617,
+    "firstOffRestTick": 1234,
+    "afterSoundBeginsTicks": 6,
+    "afterSoundingTicks": 1.2,
+    "framesRead": 97,
+    "framesUnread": 0,
+    "never": false
+   }
+  },
+  {
+   "n": 9,
+   "id": "E1.09",
+   "man": "Sal",
+   "sound": {
+    "beginsTick": 1420,
+    "soundingFromTick": 1421.8,
+    "firstWordTick": 1422.4,
+    "soundingToTick": 1525,
+    "endsTick": 1530.4,
+    "fileSeconds": 1.84,
+    "cutByTheNextOnHisKey": false
+   },
+   "talk": {
+    "startTick": 1420,
+    "endTick": 1530,
+    "cutTick": null
+   },
+   "plate": {
+    "firstShowsTick": 1423,
+    "goesTick": 1531,
+    "spans": [
+     [
+      1423,
+      1531
+     ]
+    ],
+    "cards": 1
+   },
+   "plateAfterSoundBeginsTicks": 3,
+   "plateAfterSoundingTicks": 1.2,
+   "plateAfterFirstWordTicks": 0.6,
+   "next": {
+    "id": "E1.10",
+    "beginsTick": 1542
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateGoesAfterSoundEndsTicks": 0.6,
+   "frames": {
+    "drawnWhole": true,
+    "plateFirstFrame": 712,
+    "plateLastFrame": 765,
+    "plateFirstTick": 1424,
+    "plateLastTick": 1530,
+    "agreesWithState": true
+   },
+   "mouth": {
+    "jawRest": 0,
+    "offRestBeforeTheRow": false,
+    "firstOffRestFrame": 712,
+    "firstOffRestTick": 1424,
+    "afterSoundBeginsTicks": 4,
+    "afterSoundingTicks": 2.2,
+    "framesRead": 62,
+    "framesUnread": 0,
+    "never": false
+   }
+  },
+  {
+   "n": 10,
+   "id": "E1.10",
+   "man": "Donnie",
+   "sound": {
+    "beginsTick": 1542,
+    "soundingFromTick": 1545,
+    "firstWordTick": 1577.2,
+    "soundingToTick": 1641.6,
+    "endsTick": 1647.6,
+    "fileSeconds": 1.76,
+    "cutByTheNextOnHisKey": false
+   },
+   "talk": {
+    "startTick": 1542,
+    "endTick": 1648,
+    "cutTick": null
+   },
+   "plate": {
+    "firstShowsTick": 1578,
+    "goesTick": 1649,
+    "spans": [
+     [
+      1578,
+      1649
+     ]
+    ],
+    "cards": 1
+   },
+   "plateAfterSoundBeginsTicks": 36,
+   "plateAfterSoundingTicks": 33,
+   "plateAfterFirstWordTicks": 0.8,
+   "next": {
+    "id": "E1.11",
+    "beginsTick": 1693
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateGoesAfterSoundEndsTicks": 1.4,
+   "frames": {
+    "drawnWhole": true,
+    "plateFirstFrame": 789,
+    "plateLastFrame": 824,
+    "plateFirstTick": 1578,
+    "plateLastTick": 1648,
+    "agreesWithState": true
+   },
+   "mouth": {
+    "jawRest": 0,
+    "offRestBeforeTheRow": false,
+    "firstOffRestFrame": 772,
+    "firstOffRestTick": 1544,
+    "afterSoundBeginsTicks": 2,
+    "afterSoundingTicks": -1,
+    "framesRead": 76,
+    "framesUnread": 0,
+    "never": false
+   }
+  },
+  {
+   "n": 11,
+   "id": "E1.11",
+   "man": "Vince",
+   "sound": {
+    "beginsTick": 1693,
+    "soundingFromTick": 1694.8,
+    "firstWordTick": 1700.3,
+    "soundingToTick": 1743.4,
+    "endsTick": 1752.4,
+    "fileSeconds": 0.99,
+    "cutByTheNextOnHisKey": false
+   },
+   "talk": {
+    "startTick": 1693,
+    "endTick": 1752,
+    "cutTick": null
+   },
+   "plate": {
+    "firstShowsTick": 1701,
+    "goesTick": 1753,
+    "spans": [
+     [
+      1701,
+      1753
+     ]
+    ],
+    "cards": 1
+   },
+   "plateAfterSoundBeginsTicks": 8,
+   "plateAfterSoundingTicks": 6.2,
+   "plateAfterFirstWordTicks": 0.7,
+   "next": {
+    "id": "E1.12",
+    "beginsTick": 1872
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateGoesAfterSoundEndsTicks": 0.6,
+   "frames": {
+    "drawnWhole": true,
+    "plateFirstFrame": 851,
+    "plateLastFrame": 876,
+    "plateFirstTick": 1702,
+    "plateLastTick": 1752,
+    "agreesWithState": true
+   },
+   "mouth": {
+    "jawRest": 0,
+    "offRestBeforeTheRow": false,
+    "firstOffRestFrame": 849,
+    "firstOffRestTick": 1698,
+    "afterSoundBeginsTicks": 5,
+    "afterSoundingTicks": 3.2,
+    "framesRead": 60,
+    "framesUnread": 0,
+    "never": false
+   }
+  },
+  {
+   "n": 12,
+   "id": "E1.12",
+   "man": "Donnie",
+   "sound": {
+    "beginsTick": 1872,
+    "soundingFromTick": 1873.8,
+    "firstWordTick": 1897.4,
+    "soundingToTick": 1982.4,
+    "endsTick": 1988.1,
+    "fileSeconds": 1.935,
+    "cutByTheNextOnHisKey": false
+   },
+   "talk": {
+    "startTick": 1872,
+    "endTick": 1988,
+    "cutTick": null
+   },
+   "plate": {
+    "firstShowsTick": 1898,
+    "goesTick": 1989,
+    "spans": [
+     [
+      1898,
+      1989
+     ]
+    ],
+    "cards": 1
+   },
+   "plateAfterSoundBeginsTicks": 26,
+   "plateAfterSoundingTicks": 24.2,
+   "plateAfterFirstWordTicks": 0.6,
+   "next": {
+    "id": "E1.13",
+    "beginsTick": 2000
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateGoesAfterSoundEndsTicks": 0.9,
+   "frames": {
+    "drawnWhole": true,
+    "plateFirstFrame": 949,
+    "plateLastFrame": 994,
+    "plateFirstTick": 1898,
+    "plateLastTick": 1988,
+    "agreesWithState": true
+   },
+   "mouth": {
+    "jawRest": 0,
+    "offRestBeforeTheRow": false,
+    "firstOffRestFrame": 938,
+    "firstOffRestTick": 1876,
+    "afterSoundBeginsTicks": 4,
+    "afterSoundingTicks": 2.2,
+    "framesRead": 65,
+    "framesUnread": 0,
+    "never": false
+   }
+  },
+  {
+   "n": 13,
+   "id": "E1.13",
+   "man": "Sal",
+   "sound": {
+    "beginsTick": 2000,
+    "soundingFromTick": 2001.8,
+    "firstWordTick": 2006.1,
+    "soundingToTick": 2067.8,
+    "endsTick": 2076.8,
+    "fileSeconds": 1.28,
+    "cutByTheNextOnHisKey": false
+   },
+   "talk": {
+    "startTick": 2000,
+    "endTick": 2077,
+    "cutTick": null
+   },
+   "plate": {
+    "firstShowsTick": 2007,
+    "goesTick": 2078,
+    "spans": [
+     [
+      2007,
+      2078
+     ]
+    ],
+    "cards": 1
+   },
+   "plateAfterSoundBeginsTicks": 7,
+   "plateAfterSoundingTicks": 5.2,
+   "plateAfterFirstWordTicks": 0.9,
+   "next": {
+    "id": "E1.14",
+    "beginsTick": 2122
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateGoesAfterSoundEndsTicks": 1.2,
+   "frames": {
+    "drawnWhole": true,
+    "plateFirstFrame": 1004,
+    "plateLastFrame": 1038,
+    "plateFirstTick": 2008,
+    "plateLastTick": 2076,
+    "agreesWithState": true
+   },
+   "mouth": {
+    "jawRest": 0,
+    "offRestBeforeTheRow": false,
+    "firstOffRestFrame": 1002,
+    "firstOffRestTick": 2004,
+    "afterSoundBeginsTicks": 4,
+    "afterSoundingTicks": 2.2,
+    "framesRead": 62,
+    "framesUnread": 0,
+    "never": false
+   }
+  },
+  {
+   "n": 14,
+   "id": "E1.14",
+   "man": "Sal",
+   "sound": {
+    "beginsTick": 2122,
+    "soundingFromTick": 2124.4,
+    "firstWordTick": 2124.4,
+    "soundingToTick": 2376.4,
+    "endsTick": 2384.5,
+    "fileSeconds": 4.375,
+    "cutByTheNextOnHisKey": false
+   },
+   "talk": {
+    "startTick": 2122,
+    "endTick": 2385,
+    "cutTick": null
+   },
+   "plate": {
+    "firstShowsTick": 2125,
+    "goesTick": 2386,
+    "spans": [
+     [
+      2125,
+      2386
+     ]
+    ],
+    "cards": 2
+   },
+   "plateAfterSoundBeginsTicks": 3,
+   "plateAfterSoundingTicks": 0.6,
+   "plateAfterFirstWordTicks": 0.6,
+   "next": {
+    "id": "E1.19",
+    "beginsTick": 2397
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateGoesAfterSoundEndsTicks": 1.5,
+   "frames": {
+    "drawnWhole": true,
+    "plateFirstFrame": 1063,
+    "plateLastFrame": 1192,
+    "plateFirstTick": 2126,
+    "plateLastTick": 2384,
+    "agreesWithState": true
+   },
+   "mouth": {
+    "jawRest": 0,
+    "offRestBeforeTheRow": false,
+    "firstOffRestFrame": 1065,
+    "firstOffRestTick": 2130,
+    "afterSoundBeginsTicks": 8,
+    "afterSoundingTicks": 5.6,
+    "framesRead": 138,
+    "framesUnread": 0,
+    "never": false
+   }
+  },
+  {
+   "n": 15,
+   "id": "E1.19",
+   "man": "Vince",
+   "sound": {
+    "beginsTick": 2397,
+    "soundingFromTick": 2399.4,
+    "firstWordTick": 2403.1,
+    "soundingToTick": 2503.8,
+    "endsTick": 2509.8,
+    "fileSeconds": 1.88,
+    "cutByTheNextOnHisKey": false
+   },
+   "talk": {
+    "startTick": 2397,
+    "endTick": 2510,
+    "cutTick": null
+   },
+   "plate": {
+    "firstShowsTick": 2404,
+    "goesTick": 2511,
+    "spans": [
+     [
+      2404,
+      2511
+     ]
+    ],
+    "cards": 1
+   },
+   "plateAfterSoundBeginsTicks": 7,
+   "plateAfterSoundingTicks": 4.6,
+   "plateAfterFirstWordTicks": 0.9,
+   "next": {
+    "id": "E1.20",
+    "beginsTick": 2522
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateGoesAfterSoundEndsTicks": 1.2,
+   "frames": {
+    "drawnWhole": true,
+    "plateFirstFrame": 1202,
+    "plateLastFrame": 1255,
+    "plateFirstTick": 2404,
+    "plateLastTick": 2510,
+    "agreesWithState": true
+   },
+   "mouth": {
+    "jawRest": 0,
+    "offRestBeforeTheRow": false,
+    "firstOffRestFrame": 1200,
+    "firstOffRestTick": 2400,
+    "afterSoundBeginsTicks": 3,
+    "afterSoundingTicks": 0.6,
+    "framesRead": 63,
+    "framesUnread": 0,
+    "never": false
+   }
+  },
+  {
+   "n": 16,
+   "id": "E1.20",
+   "man": "Donnie",
+   "sound": {
+    "beginsTick": 2522,
+    "soundingFromTick": 2525.6,
+    "firstWordTick": 2528.1,
+    "soundingToTick": 2652.8,
+    "endsTick": 2660,
+    "fileSeconds": 2.3,
+    "cutByTheNextOnHisKey": false
+   },
+   "talk": {
+    "startTick": 2522,
+    "endTick": 2660,
+    "cutTick": null
+   },
+   "plate": {
+    "firstShowsTick": 2529,
+    "goesTick": 2661,
+    "spans": [
+     [
+      2529,
+      2661
+     ]
+    ],
+    "cards": 1
+   },
+   "plateAfterSoundBeginsTicks": 7,
+   "plateAfterSoundingTicks": 3.4,
+   "plateAfterFirstWordTicks": 0.9,
+   "next": {
+    "id": "E1.21",
+    "beginsTick": 2672
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateGoesAfterSoundEndsTicks": 1,
+   "frames": {
+    "drawnWhole": true,
+    "plateFirstFrame": 1265,
+    "plateLastFrame": 1330,
+    "plateFirstTick": 2530,
+    "plateLastTick": 2660,
+    "agreesWithState": true
+   },
+   "mouth": {
+    "jawRest": 0,
+    "offRestBeforeTheRow": false,
+    "firstOffRestFrame": 1263,
+    "firstOffRestTick": 2526,
+    "afterSoundBeginsTicks": 4,
+    "afterSoundingTicks": 0.4,
+    "framesRead": 76,
+    "framesUnread": 0,
+    "never": false
+   }
+  },
+  {
+   "n": 17,
+   "id": "E1.21",
+   "man": "Sal",
+   "sound": {
+    "beginsTick": 2672,
+    "soundingFromTick": 2675,
+    "firstWordTick": 2674.4,
+    "soundingToTick": 2781.8,
+    "endsTick": 2794.4,
+    "fileSeconds": 2.04,
+    "cutByTheNextOnHisKey": false
+   },
+   "talk": {
+    "startTick": 2672,
+    "endTick": 2794,
+    "cutTick": null
+   },
+   "plate": {
+    "firstShowsTick": 2675,
+    "goesTick": 2795,
+    "spans": [
+     [
+      2675,
+      2795
+     ]
+    ],
+    "cards": 1
+   },
+   "plateAfterSoundBeginsTicks": 3,
+   "plateAfterSoundingTicks": 0,
+   "plateAfterFirstWordTicks": 0.6,
+   "next": {
+    "id": "E1.22",
+    "beginsTick": 2839
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateGoesAfterSoundEndsTicks": 0.6,
+   "frames": {
+    "drawnWhole": true,
+    "plateFirstFrame": 1338,
+    "plateLastFrame": 1397,
+    "plateFirstTick": 2676,
+    "plateLastTick": 2794,
+    "agreesWithState": true
+   },
+   "mouth": {
+    "jawRest": 0,
+    "offRestBeforeTheRow": false,
+    "firstOffRestFrame": 1338,
+    "firstOffRestTick": 2676,
+    "afterSoundBeginsTicks": 4,
+    "afterSoundingTicks": 1,
+    "framesRead": 84,
+    "framesUnread": 0,
+    "never": false
+   }
+  },
+  {
+   "n": 18,
+   "id": "E1.22",
+   "man": "Sal",
+   "sound": {
+    "beginsTick": 2839,
+    "soundingFromTick": 2840.8,
+    "firstWordTick": 2841.4,
+    "soundingToTick": 3085.6,
+    "endsTick": 3094.6,
+    "fileSeconds": 4.26,
+    "cutByTheNextOnHisKey": false
+   },
+   "talk": {
+    "startTick": 2839,
+    "endTick": 3095,
+    "cutTick": null
+   },
+   "plate": {
+    "firstShowsTick": 2842,
+    "goesTick": 3096,
+    "spans": [
+     [
+      2842,
+      3096
+     ]
+    ],
+    "cards": 2
+   },
+   "plateAfterSoundBeginsTicks": 3,
+   "plateAfterSoundingTicks": 1.2,
+   "plateAfterFirstWordTicks": 0.6,
+   "next": {
+    "id": "E1.23",
+    "beginsTick": 3140
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateGoesAfterSoundEndsTicks": 1.4,
+   "frames": {
+    "drawnWhole": true,
+    "plateFirstFrame": 1421,
+    "plateLastFrame": 1547,
+    "plateFirstTick": 2842,
+    "plateLastTick": 3094,
+    "agreesWithState": true
+   },
+   "mouth": {
+    "jawRest": 0,
+    "offRestBeforeTheRow": false,
+    "firstOffRestFrame": 1422,
+    "firstOffRestTick": 2844,
+    "afterSoundBeginsTicks": 5,
+    "afterSoundingTicks": 3.2,
+    "framesRead": 151,
+    "framesUnread": 0,
+    "never": false
+   }
+  },
+  {
+   "n": 19,
+   "id": "E1.23",
+   "man": "Sal",
+   "sound": {
+    "beginsTick": 3140,
+    "soundingFromTick": 3141.8,
+    "firstWordTick": 3144.9,
+    "soundingToTick": 3212.6,
+    "endsTick": 3219.8,
+    "fileSeconds": 1.33,
+    "cutByTheNextOnHisKey": false
+   },
+   "talk": {
+    "startTick": 3140,
+    "endTick": 3220,
+    "cutTick": null
+   },
+   "plate": {
+    "firstShowsTick": 3146,
+    "goesTick": 3221,
+    "spans": [
+     [
+      3146,
+      3221
+     ]
+    ],
+    "cards": 1
+   },
+   "plateAfterSoundBeginsTicks": 6,
+   "plateAfterSoundingTicks": 4.2,
+   "plateAfterFirstWordTicks": 1.1,
+   "next": {
+    "id": "E2.01",
+    "beginsTick": 3220
+   },
+   "plateStandsIntoNextSoundTicks": 1,
+   "plateGoesAfterSoundEndsTicks": 1.2,
+   "frames": {
+    "drawnWhole": true,
+    "plateFirstFrame": 1573,
+    "plateLastFrame": 1610,
+    "plateFirstTick": 3146,
+    "plateLastTick": 3220,
+    "agreesWithState": true
+   },
+   "mouth": {
+    "jawRest": 0,
+    "offRestBeforeTheRow": false,
+    "firstOffRestFrame": 1572,
+    "firstOffRestTick": 3144,
+    "afterSoundBeginsTicks": 4,
+    "afterSoundingTicks": 2.2,
+    "framesRead": 41,
+    "framesUnread": 0,
+    "never": false
+   }
+  },
+  {
+   "n": 20,
+   "id": "E2.01",
+   "man": "Sal",
+   "sound": {
+    "beginsTick": 3220,
+    "soundingFromTick": 3223,
+    "firstWordTick": 3226.6,
+    "soundingToTick": 3499,
+    "endsTick": 3508,
+    "fileSeconds": 4.8,
+    "cutByTheNextOnHisKey": false
+   },
+   "talk": {
+    "startTick": 3220,
+    "endTick": 3508,
+    "cutTick": null
+   },
+   "plate": {
+    "firstShowsTick": 3228,
+    "goesTick": 3509,
+    "spans": [
+     [
+      3228,
+      3509
+     ]
+    ],
+    "cards": 2
+   },
+   "plateAfterSoundBeginsTicks": 8,
+   "plateAfterSoundingTicks": 5,
+   "plateAfterFirstWordTicks": 1.4,
+   "next": {
+    "id": "D4.02",
+    "beginsTick": 3553
+   },
+   "plateStandsIntoNextSoundTicks": 0,
+   "plateGoesAfterSoundEndsTicks": 1,
+   "frames": {
+    "drawnWhole": true,
+    "plateFirstFrame": 1614,
+    "plateLastFrame": 1754,
+    "plateFirstTick": 3228,
+    "plateLastTick": 3508,
+    "agreesWithState": true
+   },
+   "mouth": {
+    "jawRest": 0,
+    "offRestBeforeTheRow": false,
+    "firstOffRestFrame": 1612,
+    "firstOffRestTick": 3224,
+    "afterSoundBeginsTicks": 4,
+    "afterSoundingTicks": 1,
+    "framesRead": 167,
+    "framesUnread": 0,
+    "never": false
+   }
+  }
+ ]
+}
