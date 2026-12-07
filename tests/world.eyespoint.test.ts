@@ -40,7 +40,17 @@ describe("built-eye cornea catchlight (B532)", () => {
     expect(out).toContain("RE_Direct( wEyeLight, geometryPosition, wCornea, geometryViewDir, wCornea, wWet, reflectedLight );");
     expect(out).toContain("reflectedLight.directDiffuse = wGiven;");
     expect(out).toContain("clearcoatSpecularDirect = vec3( 0.0 );");
-    expect(out).toContain("float wKnee =");
+    expect(out).toContain("float wKnee = ( wSpecMax * 3.60 ) / ( 3.60 + wSpecMax );");
+    expect(out).toContain("wTanLen > 0.42");
+  });
+
+  it("carries the B2737 tight-spark eyesPoint settings for Sal, Vince, and Donnie (g62 4/4, g63 12/12)", () => {
+    const cfg = eyesPointConfig()!;
+    expect(cfg.roughness).toBeCloseTo(0.052, 4);
+    expect(cfg.strength).toBeCloseTo(22, 4);
+    expect(cfg.biasByMan?.sal).toEqual([0.18, -0.17]);
+    expect(cfg.biasByMan?.vince).toEqual([0.08, -0.06]);
+    expect(cfg.biasByMan?.donnie).toEqual([0.14, 0.11]);
   });
 
   it("tags single-mesh, multi-primitive, and .001-suffixed eyeball_L/eyeball_R nodes once, skips W_EYE_OWN_POINT and non-eyeball meshes", () => {

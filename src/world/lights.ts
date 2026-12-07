@@ -183,10 +183,10 @@ export const VINCE_EYE_SCLERA_FILL: readonly [number, number, number] = [0.91, 0
  * Lifts Sal's eye whites to V1's target with zero new draws and zero new lights;
  * scales with `now.lamp` and drops to 0 when the lamp is out.
  */
-export const SAL_EYE_SCLERA_FILL_ROUGH: readonly [number, number, number] = [2.52, 0.97, 0.54];
-export const SAL_EYE_SCLERA_FILL_FILM: readonly [number, number, number] = [1.26, 0.40, 0.19];
-/** Linear diffuse radiance target `[R, G, B]` for Sal's shade-gated sclera fill (B1424 (3)): backs off as direct+indirect light rises so rest, laugh, and turns all stay within 12 of V1 with 0 px at 255 on both tiers. */
-export const SAL_EYE_SCLERA_TARGET: readonly [number, number, number] = [1.06, 0.40, 0.225];
+export const SAL_EYE_SCLERA_FILL_ROUGH: readonly [number, number, number] = [0.54, 0.54, 0.48];
+export const SAL_EYE_SCLERA_FILL_FILM: readonly [number, number, number] = [0.54, 0.54, 0.48];
+/** B2737 (1) / w64 (4/4): Sal uses neutral lamp-scaled sclera fill (`SAL_EYE_SCLERA_FILL_*`) with no flat orange target so sclera keeps natural shading and stays under 235. */
+export const SAL_EYE_SCLERA_TARGET: readonly [number, number, number] | null = null;
 
 /**
  * Lamp-scaled sclera fill on Donnie's `donnie_clay_eye` material (both tiers; B1404 (4)).
@@ -284,7 +284,11 @@ export const injectEyePointShader = (
     "    vec3 wHalf = normalize( wLightDir + geometryViewDir );",
     "    float wLean = dot( wHalf, wForward );",
     "    if ( wLean > 0.0 ) {",
-    `      vec3 wAt = ( sqrt( ${keep2.toFixed(6)} * ( wLean * wLean - 1.0 ) + 1.0 ) - ${keep.toFixed(6)} * wLean ) * wHalf + ${keep.toFixed(6)} * wForward;`,
+    "      vec3 wTan = wHalf - wLean * wForward;",
+    "      float wTanLen = length( wTan );",
+    "      vec3 wHalfCap = ( wTanLen > 0.42 ) ? normalize( wForward * sqrt( 1.0 - 0.42 * 0.42 ) + ( wTan / wTanLen ) * 0.42 ) : wHalf;",
+    "      float wLeanCap = dot( wHalfCap, wForward );",
+    `      vec3 wAt = ( sqrt( ${keep2.toFixed(6)} * ( wLeanCap * wLeanCap - 1.0 ) + 1.0 ) - ${keep.toFixed(6)} * wLeanCap ) * wHalfCap + ${keep.toFixed(6)} * wForward;`,
     "      vec3 wBall = normalize( geometryPosition - modelViewMatrix[ 3 ].xyz );",
     "      vec3 wCornea = wBall - wAt + wHalf;",
     "      wCornea /= max( length( wCornea ), 0.0001 );",
@@ -309,7 +313,7 @@ export const injectEyePointShader = (
     "      wEyeSpec *= 2.0;",
     "      float wSpecMax = max( wEyeSpec.r, max( wEyeSpec.g, wEyeSpec.b ) );",
     "      if ( wSpecMax > 0.0001 ) {",
-    "        float wKnee = ( wSpecMax * 0.85 ) / ( 0.85 + wSpecMax );",
+    "        float wKnee = ( wSpecMax * 3.60 ) / ( 3.60 + wSpecMax );",
     "        wEyeSpec *= ( wKnee / wSpecMax );",
     "      }",
     "      reflectedLight.directSpecular = wEyeSpec;",
@@ -365,14 +369,16 @@ export const tagBuiltEyes = (
             : underDonnie && mat.name === "donnie_clay_eye"
               ? DONNIE_EYE_SCLERA_FILL
               : null;
-    const scleraTarget =
+    const scleraTarget: readonly [number, number, number] | null =
       underSal && (mat.name === "clay_eye_atlas" || mat.name === "clay_eye.001")
         ? SAL_EYE_SCLERA_TARGET
         : null;
     const prevCompile = mat.onBeforeCompile;
     const prevKey = mat.customProgramCacheKey;
+    const targetKey = (t: readonly [number, number, number] | null): string =>
+      t ? `.st.${t[0].toFixed(3)}.${t[1].toFixed(3)}.${t[2].toFixed(3)}` : "";
     const scleraKey = scleraFill
-      ? `.sf.${scleraFill[0].toFixed(3)}.${scleraFill[1].toFixed(3)}.${scleraFill[2].toFixed(3)}${scleraTarget ? `.st.${scleraTarget[0].toFixed(3)}.${scleraTarget[1].toFixed(3)}.${scleraTarget[2].toFixed(3)}` : ""}`
+      ? `.sf.${scleraFill[0].toFixed(3)}.${scleraFill[1].toFixed(3)}.${scleraFill[2].toFixed(3)}${targetKey(scleraTarget)}`
       : "";
     const keySuffix = `|world.eye-point.${cfg.cornea.toFixed(3)}.${cfg.roughness.toFixed(3)}.${bias[0].toFixed(3)}.${bias[1].toFixed(3)}${scleraKey}`;
     mat.onBeforeCompile = (shader, renderer) => {
@@ -403,9 +409,15 @@ export const tagBuiltEyes = (
   root.traverse((obj) => {
     if (!EYE_NODE_NAMES.has(obj.name) && !obj.name.startsWith("eyeball_L") && !obj.name.startsWith("eyeball_R")) return;
     const underSal = isUnder(obj, "sal.built");
-    const bias: readonly [number, number] = underSal ? cfg.salBias : [0, 0];
     const underVince = isUnder(obj, "vince.built");
     const underDonnie = isUnder(obj, "donnie.built");
+    const bias: readonly [number, number] = underSal
+      ? (cfg.biasByMan?.sal ?? cfg.salBias)
+      : underVince
+        ? (cfg.biasByMan?.vince ?? [0, 0])
+        : underDonnie
+          ? (cfg.biasByMan?.donnie ?? [0, 0])
+          : [0, 0];
     if ((obj as THREE.Mesh).isMesh) {
       tagMesh(obj as THREE.Mesh, bias, underVince, underSal, underDonnie);
     } else {

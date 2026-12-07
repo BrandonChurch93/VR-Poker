@@ -81,10 +81,15 @@
       },
       "eyesPoint": {
         "cornea": 0.42,
-        "roughness": 0.14,
-        "strength": 4.3,
-        "salBias": [0.10, -0.14],
-        "note": "Catchlight mirror term on built eyeballs (`eyeball_L`, `eyeball_R`; B532/B539, adapted from M70 for Join 37's men rig). Runs only on built eyeball materials via `onBeforeCompile` in `src/world/lights.ts`, driven by the real bulb position (`uEyeBulbPos`) and lamp-scaled bulb colour (`uEyeBulbColor`, zero when lamp is off). `salBias` ([viewer-right, up] radians in eyeball space, ~0.09 iris widths, within B539's 0.15 iw allowance for Sal) nudges Sal's catchlight toward F1's upper-right side. Zero extra lights, zero extra draws."
+        "roughness": 0.052,
+        "strength": 22,
+        "salBias": [0.18, -0.17],
+        "biasByMan": {
+          "sal": [0.18, -0.17],
+          "vince": [0.08, -0.06],
+          "donnie": [0.14, 0.11]
+        },
+        "note": "Catchlight mirror term on built eyeballs (`eyeball_L`, `eyeball_R`; B532/B539, per-man bias B1644, tight-spark B2737 g62 4/4 & g63 12/12). Runs only on built eyeball materials via `onBeforeCompile` in `src/world/lights.ts`, driven by the real bulb position (`uEyeBulbPos`) and lamp-scaled bulb colour (`uEyeBulbColor`, zero when lamp is off). Zero extra lights, zero extra draws."
       },
       "shadowNormalBias": 0.012,
       "shadowFocus": 0.7,
