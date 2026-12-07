@@ -14,6 +14,9 @@ import type { Face, FaceInput } from "./types";
 
 const RAD = Math.PI / 180;
 const LID_OF_THE_LINE = /^eye(Blink|Squint|Wide)/;
+// B2152 (4): Scale Donnie's spoken jawOpen so his widest speech chin drop stays <= his laugh peak
+// (28.32 mm -> ~17.5 mm <= 18.41 mm at laugh peak) while preserving Pearson jaw-loudness correlation.
+const DONNIE_SPEECH_JAW_SCALE = 0.62;
 /** Downward head pitch (rad, positive = down) carries the upper lids down with the dip, clamped so it never shuts the eye. */
 const PITCH_LID_PER_RAD = 1.1;
 const PITCH_LID_MAX = 0.35;
@@ -119,7 +122,10 @@ export const faceAt = (input: FaceInput): Face => {
     if (!laughSoundActive && lineValues) {
       let mine: number;
       // A spoken line owns the mouth: nothing is added to a mouth shape while it has it.
-      if (isMouthShape(name, man, c)) mine = fileValue ?? 0;
+      if (isMouthShape(name, man, c)) {
+        mine = fileValue ?? 0;
+        if (man === "Donnie" && name === "jawOpen" && mine > 0) mine *= DONNIE_SPEECH_JAW_SCALE;
+      }
       // On a look the line marks, its lids are its own.
       else if (lineLook && LID_OF_THE_LINE.test(name)) mine = fileValue ?? 0;
       // The rest: the file's value where it has one, and what only the night knows on top.
