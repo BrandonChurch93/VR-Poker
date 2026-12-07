@@ -18,6 +18,7 @@ import { system as tableSystem } from "../src/scenes/table";
 import { emptyWorld, type Ctx, type FrameInfo, type Stage } from "../src/core/world";
 import { createRandom } from "../src/core/random";
 import { faceAt } from "../src/faces/face";
+import { readTheList } from "../src/sound/testing/listread";
 
 const there = builtOnDisk("rough");
 const built = it.skipIf(!there);
@@ -138,6 +139,9 @@ describe("B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 ra
 
   beforeAll(async () => {
     if (!there) return;
+    // The lead's B2713 (2), Dec 7, 2026: the three nights are played with the list read (as Sal's head's
+    // builder did in a8a05bd70), so every spoken row has its sound's length and not its silent one.
+    await readTheList();
     sharedMan = await joinFromDisk("rough");
     seatSal(sharedMan, config);
     sharedClipMan = await joinFromDisk("rough");
