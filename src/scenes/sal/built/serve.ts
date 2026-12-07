@@ -1143,6 +1143,37 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     root.updateMatrixWorld(true);
   };
 
+  // Where a refresh of world matrices starts. It is his root, but for the solves of `applyArm` after the
+  // wrist guard's stage: there only the serving arm's upper arm, forearm, hand and fingers turn, so the
+  // refresh starts at that upper arm. The parents' world matrices are as the last whole refresh left them
+  // and the arithmetic below them is the same, so every bone comes out the same to the last bit.
+  let refreshFrom: THREE.Object3D = root;
+  const refresh = (): void => {
+    refreshFrom.updateMatrixWorld(true);
+  };
+
+  // A bone's world place and turn read from its world matrix as it stands. Only for reads that stand right
+  // after `refresh()` with no bone turned between: there three's getWorldPosition and getWorldQuaternion
+  // would first recompute the bone's whole chain of parents, to the same numbers.
+  const _freshP = new THREE.Vector3();
+  const _freshS = new THREE.Vector3();
+  const freshPlace = (o: THREE.Object3D, out: THREE.Vector3): THREE.Vector3 => out.setFromMatrixPosition(o.matrixWorld);
+  const freshTurn = (o: THREE.Object3D, out: THREE.Quaternion): THREE.Quaternion => {
+    o.matrixWorld.decompose(_freshP, out, _freshS);
+    return out;
+  };
+  /** `applyWorldDelta` for a bone whose world matrix and whose parent's are fresh. */
+  const freshWorldDelta = (bone: THREE.Object3D, worldDeltaQ: THREE.Quaternion): void => {
+    freshTurn(bone, _wq);
+    _wq.premultiply(worldDeltaQ);
+    if (bone.parent) {
+      freshTurn(bone.parent, _pq);
+      bone.quaternion.copy(_pq.invert()).multiply(_wq);
+    } else {
+      bone.quaternion.copy(_wq);
+    }
+  };
+
   const solveTwoBone = (
     upper: THREE.Object3D,
     fore: THREE.Object3D,
@@ -1152,10 +1183,10 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     underTable: boolean,
     sidePush = 0,
   ): void => {
-    root.updateMatrixWorld(true);
-    upper.getWorldPosition(_sh);
-    fore.getWorldPosition(_el);
-    hand.getWorldPosition(_wr);
+    // Every caller has refreshed and turned no bone since: no refresh here.
+    freshPlace(upper, _sh);
+    freshPlace(fore, _el);
+    freshPlace(hand, _wr);
     const L1 = _sh.distanceTo(_el);
     const L2 = _el.distanceTo(_wr);
     if (L1 < 1e-4 || L2 < 1e-4) return;
@@ -1202,19 +1233,19 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     _curVec.subVectors(_el, _sh).normalize();
     _wantVec.subVectors(_wantEl, _sh).normalize();
     _dq.setFromUnitVectors(_curVec, _wantVec);
-    applyWorldDelta(upper, _dq);
-    root.updateMatrixWorld(true);
+    freshWorldDelta(upper, _dq);
+    refresh();
 
     // 2. Aim forearm -> hand toward wristTarget.
-    fore.getWorldPosition(_el);
-    hand.getWorldPosition(_wr);
+    freshPlace(fore, _el);
+    freshPlace(hand, _wr);
     _curVec.subVectors(_wr, _el).normalize();
     _wantVec.subVectors(wristTarget, _el);
     if (_wantVec.lengthSq() > 1e-8) {
       _wantVec.normalize();
       _dq.setFromUnitVectors(_curVec, _wantVec);
-      applyWorldDelta(fore, _dq);
-      root.updateMatrixWorld(true);
+      freshWorldDelta(fore, _dq);
+      refresh();
     }
   };
 
@@ -1409,7 +1440,8 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     side: ServeSide,
     weight: number,
   ): void => {
-    root.updateMatrixWorld(true);
+    // Every caller comes from a refresh with no bone turned since (the wrist guard's stage, `solveTwoBone`,
+    // this function or `applyGripFingers`, each of which ends on one): no refresh here.
     const sgn = side === "L" ? 1 : -1;
     const gw = clamp(weight, 0, 1);
 
@@ -1445,12 +1477,12 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     }
 
     // 1. First roll forearm axially around fore->hand so forearm aligns naturally with `_basisZ`.
-    fore.getWorldPosition(_el);
-    hand.getWorldPosition(_wr);
+    freshPlace(fore, _el);
+    freshPlace(hand, _wr);
     _foreAxis.subVectors(_wr, _el);
     if (_foreAxis.lengthSq() > 1e-8) {
       _foreAxis.normalize();
-      hand.getWorldQuaternion(_wq);
+      freshTurn(hand, _wq);
       _palmCur.set(0, 0, 1).applyQuaternion(_wq);
       _palmWant.copy(_basisZ);
       _palmCur.addScaledVector(_foreAxis, -_palmCur.dot(_foreAxis));
@@ -1464,8 +1496,8 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
         const roll = Math.atan2(sinA, cosA) * gw;
         if (Math.abs(roll) > 1e-4) {
           _dq.setFromAxisAngle(_foreAxis, roll);
-          applyWorldDelta(fore, _dq);
-          root.updateMatrixWorld(true);
+          freshWorldDelta(fore, _dq);
+          refresh();
         }
       }
     }
@@ -1474,7 +1506,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     _rotMat.makeBasis(_basisX, _basisY, _basisZ);
     _dq.setFromRotationMatrix(_rotMat);
     if (hand.parent) {
-      hand.parent.getWorldQuaternion(_pq);
+      freshTurn(hand.parent, _pq);
       _wq.copy(_pq.invert()).multiply(_dq);
     } else {
       _wq.copy(_dq);
@@ -1484,7 +1516,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     } else {
       hand.quaternion.slerp(_wq, gw);
     }
-    root.updateMatrixWorld(true);
+    refresh();
   };
 
   /** Sets a phalanx's local rotation from its bind-pose restQ + curl (+X), optional abduction (+Z), and optional opposition (+Y). */
@@ -1593,7 +1625,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
           }
         }
       }
-      root.updateMatrixWorld(true);
+      refresh();
       return;
     }
 
@@ -1615,7 +1647,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
           const p = hit[chain.name];
           if (p) setChain(chain, p[0], p[1], p[2], p[3], p[4]);
         }
-        root.updateMatrixWorld(true);
+        refresh();
         for (let i = 0; i < allSkinnedMeshes.length; i++) allSkinnedMeshes[i]!.skeleton.update();
         const tc = chains.find((c) => c.name === "thumb");
         let hitOk = true;
@@ -1645,7 +1677,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     const memoEntry: Record<string, [number, number, number, number, number]> = {};
 
     // Refresh parent skeleton boneMatrices (hand_L/R) once so `syncChainBones` + `applyBoneTransform` is exact.
-    root.updateMatrixWorld(true);
+    refresh();
     for (let i = 0; i < allSkinnedMeshes.length; i++) {
       allSkinnedMeshes[i]!.skeleton.update();
     }
@@ -1934,13 +1966,14 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
       if (poseMemo.size > 4096) poseMemo.clear();
       poseMemo.set(memoKey, memoEntry);
     }
-    root.updateMatrixWorld(true);
+    refresh();
   };
 
   const applyArm = (plan: Readonly<ServePlan>, afterWristGuard?: () => void): void => {
     // Always clear per-tick warm cache and restore clavicles/finger chains to rest so `applyArm`
     // is 100% pure and stateless across frames (Test #4 take-cut determinism).
     warmCache.clear();
+    refreshFrom = root;
     for (const s of ["L", "R"] as const) {
       const a = arms[s];
       if (a.clavicle && a.clavicleRest) a.clavicle.quaternion.copy(a.clavicleRest);
@@ -2062,9 +2095,8 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
       if (plan.grip && plan.grip.weight > 1e-4) {
         for (let iter = 0; iter < 6; iter++) {
           alignForearmPalm(aFore, aHand, plan.grip, plan.side, plan.grip.weight);
-          root.updateMatrixWorld(true);
-          aHand.getWorldPosition(_wr);
-          arm.hold.getWorldPosition(_ho);
+          freshPlace(aHand, _wr);
+          freshPlace(arm.hold, _ho);
           if (iter > 0 && _ho.distanceToSquared(_tgt) < 1e-8) break;
           _wTgt.copy(_tgt).sub(_ho).add(_wr);
           solveTwoBone(aUpper, aFore, aHand, _wTgt, plan.side, plan.underTable, sidePush);
@@ -2076,7 +2108,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
         if (plan.carrying) {
           const checkSamps = [boneSamples.get(`hand_${plan.side}`), boneSamples.get(`thumb_1_${plan.side}`)];
           for (let pass = 0; pass < 2; pass++) {
-            root.updateMatrixWorld(true);
+            refresh();
             for (let i = 0; i < allSkinnedMeshes.length; i++) {
               allSkinnedMeshes[i]!.skeleton.update();
             }
@@ -2107,7 +2139,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
             for (const chain of arm.chains) {
               const b0 = chain.bones[0];
               if (!b0) continue;
-              b0.getWorldPosition(_wantEl);
+              freshPlace(b0, _wantEl);
               const d = thingSignedDepth(
                 [_wantEl.x, _wantEl.y, _wantEl.z],
                 plan.grip.thingCenter,
@@ -2133,9 +2165,8 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
             }
             for (let iter = 0; iter < 4; iter++) {
               alignForearmPalm(aFore, aHand, plan.grip, plan.side, plan.grip.weight);
-              root.updateMatrixWorld(true);
-              aHand.getWorldPosition(_wr);
-              arm.hold.getWorldPosition(_ho);
+              freshPlace(aHand, _wr);
+              freshPlace(arm.hold, _ho);
               if (_ho.distanceToSquared(_tgt) < 1e-8) break;
               _wTgt.copy(_tgt).sub(_ho).add(_wr);
               solveTwoBone(aUpper, aFore, aHand, _wTgt, plan.side, plan.underTable, sidePush);
@@ -2152,9 +2183,9 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
           applyGripFingers(arm.chains, plan.grip, plan.side, true);
         }
         let worstDip = 0;
-        root.updateMatrixWorld(true);
+        refresh();
         for (const f of arm.fingers) {
-          f.getWorldPosition(_el);
+          freshPlace(f, _el);
           const r = Math.hypot(_el.x, _el.z);
           const floorY = r <= TABLE.feltRadius ? TABLE.feltY + 0.006 : r <= TABLE.radius ? TABLE.feltY + TABLE.railRise + 0.002 : -Infinity;
           const dip = floorY - _el.y;
@@ -2171,9 +2202,8 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
             _tgt.y += lift;
             for (let iter = 0; iter < 4; iter++) {
               alignForearmPalm(aFore, aHand, plan.grip, plan.side, plan.grip.weight);
-              root.updateMatrixWorld(true);
-              aHand.getWorldPosition(_wr);
-              arm.hold.getWorldPosition(_ho);
+              freshPlace(aHand, _wr);
+              freshPlace(arm.hold, _ho);
               if (_ho.distanceToSquared(_tgt) < 1e-8) break;
               _wTgt.copy(_tgt).sub(_ho).add(_wr);
               solveTwoBone(aUpper, aFore, aHand, _wTgt, plan.side, plan.underTable, sidePush);
@@ -2288,6 +2318,16 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     const baseTx = _tgt.x;
     const baseTy = _tgt.y;
     const baseTz = _tgt.z;
+    // From here to the end of the solves only this arm turns (the wrist guard's stage above is over).
+    // Should the hold not hang under the upper arm, the whole refresh stays.
+    let holdUnderArm = false;
+    for (let o: THREE.Object3D | null = arm.hold; o; o = o.parent) {
+      if (o === aUpper) {
+        holdUnderArm = true;
+        break;
+      }
+    }
+    refreshFrom = holdUnderArm ? aUpper : root;
     solveAtTarget(baseTx, baseTy, baseTz);
 
     // Stateless, deterministic micro-shift fallback: ONLY triggers on full-weight carry frames where the initial
@@ -2381,6 +2421,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
       }
     }
 
+    refreshFrom = root;
     if (w < 0.15) {
       const qBlend = clamp(w / 0.15, 0, 1);
       arm.upper.quaternion.slerpQuaternions(_savedUpper, arm.upper.quaternion, qBlend);

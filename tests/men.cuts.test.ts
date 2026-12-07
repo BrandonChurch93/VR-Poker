@@ -90,8 +90,10 @@ const play = (seed: number, eased: boolean): Read => {
         const saidBefore = JSON.stringify(s.before ? { action: s.before.action, variant: s.before.variant, since: s.before.since } : null);
         const wantedBefore = JSON.stringify({ action: m.action, variant: m.variant, since: m.since });
         if (m.action !== "" && saidBefore !== wantedBefore) o.saidWrong.push(`${man} at tick ${w.tick}: before is ${saidBefore}, not ${wantedBefore}`);
-        // And `befores`, newest first: every start that began less than 9 puppet steps before this tick, and
-        // the one before those, where the chain ends. Held against this file's own list of his starts.
+        // And `befores`, newest first: a start stays in the list for as long as the start over it was cut
+        // before its own mix was whole. So the list goes down from the newest until a start that had run 9
+        // puppet steps or more when the next one began (the newest: by this tick); that one is kept, and
+        // there the chain ends. Held against this file's own list of his starts.
         // At his first start this file has seen no start of his: the list is then the one entry `before`, his
         // rest from the first tick (held two lines below), and this file's list begins with it.
         if (m.action !== "") m.hist.unshift({ action: m.action, variant: m.variant, since: m.since });
@@ -100,9 +102,11 @@ const play = (seed: number, eased: boolean): Read => {
           m.hist = s.befores.map((b) => ({ action: b.action, variant: b.variant, since: b.since }));
         }
         const wantedList: typeof m.hist = [];
+        let nextBegan = w.tick;
         for (const b of m.hist) {
           wantedList.push(b);
-          if (w.tick - b.since >= BEFORES_STEPS * k) break;
+          if (nextBegan - b.since >= BEFORES_STEPS * k) break;
+          nextBegan = b.since;
         }
         const saidList = JSON.stringify(s.befores.map((b) => ({ action: b.action, variant: b.variant, since: b.since })));
         if (saidList !== JSON.stringify(wantedList)) o.saidWrong.push(`${man} at tick ${w.tick}: befores is ${saidList}, not ${JSON.stringify(wantedList)}`);

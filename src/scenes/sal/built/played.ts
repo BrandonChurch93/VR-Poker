@@ -162,6 +162,12 @@ const SQUEEZE_LET_GO_STEP: Readonly<Record<string, number>> = {
   "sal.action.top-up-his-money.1": 24,
 };
 
+/** Ticks a step of `name` takes in an action of `span` ticks: `k`, or less for a squeezed performance. */
+export const stepTicksOf = (name: string, span: number, k: number): number => {
+  const squeezeStep = SQUEEZE_LET_GO_STEP[name];
+  return squeezeStep !== undefined && span > 2 && span < squeezeStep * k ? Math.min(k, (span - 2) / squeezeStep) : k;
+};
+
 /**
  * What the body shows at `tick`: a function of his state and the tick alone. `k` is ticks a puppet step
  * (clock.tickHz / clock.puppetStepHz). The step is counted from the action's first tick, so the pose changes
@@ -182,10 +188,7 @@ export const performanceAt = (s: Readonly<ManState>, tick: number, k: number, na
     return hold;
   const name = actFor(s, k, names) ?? playedFor(s.action, s.variant, names).name;
   if (name === null) return hold;
-  const squeezeStep = SQUEEZE_LET_GO_STEP[name];
-  const span = s.actionUntil - s.actionSince;
-  const kEff =
-    squeezeStep !== undefined && span > 2 && span < squeezeStep * k ? Math.min(k, (span - 2) / squeezeStep) : k;
+  const kEff = stepTicksOf(name, s.actionUntil - s.actionSince, k);
   const elapsed = Math.floor((tick - s.actionSince) / k) * k;
   const step = Math.floor(elapsed / kEff);
   return Number.isFinite(step) && step >= 0 ? { name, step, as: "PLAYS" } : hold;
