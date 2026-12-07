@@ -12,6 +12,18 @@ import { headOf } from "../src/faces/head";
 import type { Performance } from "../src/faces/types";
 import { joinSal, seatSal } from "../src/scenes/sal/built/man";
 import { builtOnDisk, builtPaths, parseGlb } from "../src/scenes/sal/built/testing";
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
+// What `npm run sal:roughcloth` (tools/sal_rough_cloth.mjs) wrote down of the rough body file: the one UV all
+// corners but the tie's share, and the count of the tie's triangles.
+const ROUGH_CLOTH_PATH = resolve(process.cwd(), "src/scenes/sal/built/rough.cloth.json");
+let roughClothRead: { tie: { sharedUv: [number, number]; triangles: number } } | null = null;
+const roughCloth = (): { tie: { sharedUv: [number, number]; triangles: number } } => {
+  if (!existsSync(ROUGH_CLOTH_PATH)) throw new Error("src/scenes/sal/built/rough.cloth.json is not on the disk: run `npm run sal:roughcloth` and commit the file");
+  roughClothRead ??= JSON.parse(readFileSync(ROUGH_CLOTH_PATH, "utf8")) as { tie: { sharedUv: [number, number]; triangles: number } };
+  return roughClothRead;
+};
 
 interface Tri {
   ax: number; ay: number; az: number;
@@ -367,13 +379,16 @@ describe.skipIf(!builtOnDisk("film") || !builtOnDisk("rough"))(
                   const g = (colAttr.getY(a) + colAttr.getY(b) + colAttr.getY(c)) / 3;
                   return r >= 0.30 && g >= 0.22;
                 });
-                tieTris = buildTris(bVerts, bMesh, (a, b, c, mx, my, mz) => {
-                  if (my < 0.78 || mz < -0.70 || Math.abs(mx) > 0.11) return false;
-                  const r = (colAttr.getX(a) + colAttr.getX(b) + colAttr.getX(c)) / 3;
-                  const g = (colAttr.getY(a) + colAttr.getY(b) + colAttr.getY(c)) / 3;
-                  const bl = (colAttr.getZ(a) + colAttr.getZ(b) + colAttr.getZ(c)) / 3;
-                  return (r > g + 0.04 && r < 0.65) || (r > 0.85 && g > 0.85 && bl > 0.85 && Math.abs(mx) < 0.08 && my < 1.04);
-                });
+                // The rough tie's triangles, told without a colour (B2053 (3)): a corner off the one UV every other
+                // corner of sal_body shares, since only the tie is laid on its picture; the UV is read from
+                // src/scenes/sal/built/rough.cloth.json, which `npm run sal:roughcloth` makes from the file. The
+                // colour band this row had ("r > g + 0.04 && r < 0.65") took 525 triangles on aa358037's colours,
+                // the collar's wings among them, and 213 on b13717c7's, pieces of the vest among them.
+                const uvAttr = bMesh.geometry.getAttribute("uv");
+                const [su, sv] = roughCloth().tie.sharedUv;
+                const offShared = (i: number): boolean => Math.abs(uvAttr.getX(i) - su) > 1e-6 || Math.abs(uvAttr.getY(i) - sv) > 1e-6;
+                tieTris = buildTris(bVerts, bMesh, (a, b, c) => offShared(a) || offShared(b) || offShared(c));
+                expect(tieTris.length, "the rough tie's triangles by UV against rough.cloth.json's count").toBe(roughCloth().tie.triangles);
                 chestTris = buildTris(bVerts, bMesh, (a, b, c, mx, my, mz) => {
                   if (my < 0.75 || my > 1.05 || mz < -0.75 || Math.abs(mx) > 0.30) return false;
                   const r = (colAttr.getX(a) + colAttr.getX(b) + colAttr.getX(c)) / 3;
