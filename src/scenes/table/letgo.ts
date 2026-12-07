@@ -991,13 +991,25 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
   // reading a place (`ringDepth` over 0; none is known) makes its own lists, as before.
   const ownFoot = ringDepth === 0 ? (laidFoot ??= keptFoot()) : undefined;
   /** 0 when the place is free; else over 0 (the length `short` gives, SHORT_UNREAD from every other bar). */
+  // The place the laid thing is asked for with, and the laid thing's middle: two lists made once for this call
+  // and written at each place. What is asked reads the place when it is asked, and the middle is read and
+  // dropped before the next thing is read; nothing keeps either. lack made both anew at every place and walked
+  // the laid things with `for ... of` (MEASURED, tests/table.steady-alloc, the seventeenth row: 2.0 lists and
+  // 1.0 walks a call over 3,441 calls).
+  const askAt: Flat = [0, 0];
+  const middle: Flat = [0, 0];
   const lack = (x: number, z: number, asked: boolean): number => {
-    const laid = laidAt([x, z], asked);
+    askAt[0] = x;
+    askAt[1] = z;
+    const laid = laidAt(askAt, asked);
     if (!laid) return SHORT_UNREAD;
-    for (const t of laid) {
+    for (let n = 0; n < laid.length; n++) {
+      const t = laid[n]!;
       const poly = ownFoot ? footprintInto(t, ownFoot) : footprintOf(t);
       const kind = kindOf(t.kind);
-      const c: Flat = [t.p[0], t.p[2]];
+      const c = middle;
+      c[0] = t.p[0];
+      c[1] = t.p[2];
       // One thing laid with its middle at the place (`one`) is moved whole from place to place, so each bar says
       // how far about this place no place is free of it. The fan is not: within his own row's reach its cards lie
       // at the row's places wherever the middle is asked, so of the fan a bar says only that this place is barred.
@@ -1025,7 +1037,8 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
           if (deep > 0) return one ? deep : SHORT_UNREAD;
         }
       } else {
-        for (const i of low) {
+        for (let k = 0; k < low.length; k++) {
+          const i = low[k]!;
           const card = every[i]!;
           if (hyp2(card.p[0] - c[0], card.p[2] - c[1]) > r + reach[i]! + 2 * lay) continue;
           const clear = clearOf(asked, atHome[i] === true);
