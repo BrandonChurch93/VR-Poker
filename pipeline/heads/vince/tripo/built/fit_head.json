@@ -481,8 +481,8 @@
   "film": {
    "written": {
     "file": "vince-head.film.glb",
-    "bytes": 9981512,
-    "sha256": "59a6e8b4e5ca66fc1cd99b9c21f0bdd4f5a0a59f9878c2cbc66737a5d80d7f39",
+    "bytes": 9983084,
+    "sha256": "4aeed55d339aa5f1ed4a0b715e08f5590484371a84c3c29a39ea2ffa3b7e565c",
     "points": 29167,
     "triangles": 52188,
     "draws": 4,
@@ -1714,62 +1714,40 @@
       ]
      }
     },
-    "lookSideNoLift": {
-     "eyeLookInLeft": {
-      "pointsOverHalfAMm": 146,
-      "mostTakenOutMm": 2.92,
-      "pointsNotOfTheSkinLeftAsTheyCame": 0
-     },
-     "eyeLookOutLeft": {
-      "pointsOverHalfAMm": 247,
-      "mostTakenOutMm": 4.12,
-      "pointsNotOfTheSkinLeftAsTheyCame": 26
-     },
-     "eyeLookInRight": {
-      "pointsOverHalfAMm": 134,
-      "mostTakenOutMm": 3.58,
-      "pointsNotOfTheSkinLeftAsTheyCame": 26
-     },
-     "eyeLookOutRight": {
-      "pointsOverHalfAMm": 245,
-      "mostTakenOutMm": 4.06,
-      "pointsNotOfTheSkinLeftAsTheyCame": 0
-     }
-    },
     "lookSideUnturn": {
      "eyeLookInLeft": {
       "trianglesRead": 3887,
-      "turnedOverBefore": 13,
+      "turnedOverBefore": 20,
       "turnedOverAfter": 0,
-      "rounds": 10,
-      "pointsMoved": 79,
-      "mostMm": 1.22,
+      "rounds": 24,
+      "pointsMoved": 73,
+      "mostMm": 1.33,
       "ofThoseNotSkin": 0
      },
      "eyeLookOutLeft": {
       "trianglesRead": 3887,
       "turnedOverBefore": 10,
       "turnedOverAfter": 0,
-      "rounds": 21,
-      "pointsMoved": 81,
-      "mostMm": 1.16,
+      "rounds": 30,
+      "pointsMoved": 61,
+      "mostMm": 2.08,
       "ofThoseNotSkin": 0
      },
      "eyeLookInRight": {
       "trianglesRead": 3762,
-      "turnedOverBefore": 9,
+      "turnedOverBefore": 15,
       "turnedOverAfter": 0,
-      "rounds": 6,
-      "pointsMoved": 41,
-      "mostMm": 0.85,
+      "rounds": 15,
+      "pointsMoved": 67,
+      "mostMm": 1.67,
       "ofThoseNotSkin": 0
      },
      "eyeLookOutRight": {
       "trianglesRead": 3762,
-      "turnedOverBefore": 8,
+      "turnedOverBefore": 9,
       "turnedOverAfter": 0,
-      "rounds": 5,
-      "pointsMoved": 28,
+      "rounds": 17,
+      "pointsMoved": 27,
       "mostMm": 1.56,
       "ofThoseNotSkin": 0
      }
@@ -1798,8 +1776,8 @@
      ],
      "movesOfTheHairsShellStilled": 0,
      "largestStilledMoveMm": 0.0,
-     "movesStored": 452816,
-     "movesUnder0.1MmLeftOut": 107481
+     "movesStored": 452908,
+     "movesUnder0.1MmLeftOut": 107389
     },
     "column": {
      "pointsCarriedToTheNewColumn": 539,
@@ -3066,8 +3044,8 @@
   "rough": {
    "written": {
     "file": "vince-head.rough.glb",
-    "bytes": 3517516,
-    "sha256": "57262673ca47d397e29c0cf845aba4465cd6d86fe823d14f0bbb055c81dba50a",
+    "bytes": 3517756,
+    "sha256": "f2375f95afdc516389f1ab317fd67d1a2a3c0fa4442648bca1a6dbb2de10f9af",
     "points": 7947,
     "triangles": 13578,
     "draws": 4,
@@ -4007,28 +3985,6 @@
       ]
      }
     },
-    "lookSideNoLift": {
-     "eyeLookInLeft": {
-      "pointsOverHalfAMm": 32,
-      "mostTakenOutMm": 3.31,
-      "pointsNotOfTheSkinLeftAsTheyCame": 0
-     },
-     "eyeLookOutLeft": {
-      "pointsOverHalfAMm": 53,
-      "mostTakenOutMm": 4.15,
-      "pointsNotOfTheSkinLeftAsTheyCame": 8
-     },
-     "eyeLookInRight": {
-      "pointsOverHalfAMm": 29,
-      "mostTakenOutMm": 3.87,
-      "pointsNotOfTheSkinLeftAsTheyCame": 8
-     },
-     "eyeLookOutRight": {
-      "pointsOverHalfAMm": 46,
-      "mostTakenOutMm": 3.94,
-      "pointsNotOfTheSkinLeftAsTheyCame": 0
-     }
-    },
     "lookSideUnturn": {
      "eyeLookInLeft": {
       "trianglesRead": 760,
@@ -4041,20 +3997,20 @@
      },
      "eyeLookOutLeft": {
       "trianglesRead": 760,
-      "turnedOverBefore": 0,
+      "turnedOverBefore": 2,
       "turnedOverAfter": 0,
-      "rounds": 0,
-      "pointsMoved": 0,
-      "mostMm": 0.0,
+      "rounds": 1,
+      "pointsMoved": 6,
+      "mostMm": 0.84,
       "ofThoseNotSkin": 0
      },
      "eyeLookInRight": {
       "trianglesRead": 705,
-      "turnedOverBefore": 0,
+      "turnedOverBefore": 2,
       "turnedOverAfter": 0,
-      "rounds": 0,
-      "pointsMoved": 0,
-      "mostMm": 0.0,
+      "rounds": 1,
+      "pointsMoved": 8,
+      "mostMm": 1.4,
       "ofThoseNotSkin": 0
      },
      "eyeLookOutRight": {
@@ -4091,8 +4047,8 @@
      ],
      "movesOfTheHairsShellStilled": 0,
      "largestStilledMoveMm": 0.0,
-     "movesStored": 112225,
-     "movesUnder0.1MmLeftOut": 24919
+     "movesStored": 112242,
+     "movesUnder0.1MmLeftOut": 24902
     },
     "column": {
      "pointsCarriedToTheNewColumn": 197,
