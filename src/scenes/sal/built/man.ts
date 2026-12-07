@@ -1913,7 +1913,13 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       now.step < sipRowNow.back &&
       (Boolean(play) || s.action === "sip" || carryingCutSip || (s.cut === true && s.cutOf?.action === "sip"));
     if (!servePlan && !glassCarriedNow && (!sipRowNow || (now.step !== sipRowNow.grab && now.step !== sipRowNow.back))) {
-      const towardGrip: boolean | number = sipRowNow ? true : cutReachShare();
+      // B2798: where a sip begun out of an idle is mixed with nothing cut, the side is turned toward the grip by the
+      // sip's share of the mix (the newest share), not in full on the sip's first tick: in full it carried his left
+      // wrist 98 mm round the glass in one step while the mix alone moved it 2.6 mm (Report 67). Out of an idle
+      // only: a sip begun straight out of another action keeps the full turn (Report 70: by share, the sip out of
+      // "shuffle" at seed 3 tick 35,036 put a second step of that wrist over 60 mm).
+      const sipMixed = !!sipRowNow && !!blendBase && blendChain.length > 0 && !cutSipEase && !carryingCutSip && s.cut !== true && s.before?.action === "idle";
+      const towardGrip: boolean | number = sipRowNow ? (sipMixed ? blendChain[0]!.weight : true) : cutReachShare();
       // What is kept of the guard's work on the steps before (see the mix above): never less than that.
       const leftHand = reachArms[0]!.hand;
       const carried = glassCarry.lengthSq() >= 1e-8 && !!leftHand;
