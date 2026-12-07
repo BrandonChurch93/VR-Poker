@@ -1,0 +1,17 @@
+{
+ "what": "the streaks under the front hairline, read from the files alone (lead's B2055, B2361 (5), B2439 (6)): places are laid on the triangles of the head's own draw every placeEveryM along a triangle's sides; a place is read where his nearest place lies within reachM, above the eye line by aboveEyeLineM or more and before the head's middle (z over frontOfZM). His kinds (1 skin, 2 hair, the kinds' file) say what his file shows there. UNDER THE HAIRLINE: his nearest place is skin, his nearest hair place lies no further than bandM from it and no nearer than clearM (so the border's own blur of one or two texels is not counted). The colour the head file's picture holds at the place through the file's UVs is set against his colour at his nearest place (lead's B1185 (3)); the tone the build gives his colour is taken out by the middle of the difference over all the places under the hairline. A STREAK PLACE is darker than his by darkBy of 255 or more. A STRETCHED TRIANGLE holds under stretchedUnderTexelsAMm texels a mm the least way across it (the smaller singular value of its unwrapping): one texel of it runs 2 mm or more over the head, so a colour of the picture is drawn out into a streak. The bound reading is the area of the streak places that lie in stretched triangles, in mm2 (each place stands for its triangle's area over its triangle's count of places). Told beside, no bar: all the streak places' area and the area in the other triangles (where the hair's edge of the net stands lower than his, or a row was laid as hair on purpose), the area of places that stand beyond reachM of his surface beside his hairline, the same the other way in his hair (a place whose nearest place of his is hair, clearM or more from his skin and no further than bandM, paler than his by darkBy or more), the triangles that hold the most streak area with their texels a mm the least way, and how many triangles hold 0.5 mm2 or more.",
+ "placeEveryM": 0.00025,
+ "reachM": 0.004,
+ "aboveEyeLineM": 0.03,
+ "frontOfZM": -0.02,
+ "bandM": 0.012,
+ "clearM": 0.0015,
+ "darkBy": 30,
+ "stretchedUnderTexelsAMm": 0.5,
+ "trianglesToldMost": 12,
+ "bar": {
+  "film": null,
+  "rough": null
+ },
+ "barNote": "set in the commit that follows the first reading, before any trial of a mend is read"
+}
