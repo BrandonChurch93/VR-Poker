@@ -65,3 +65,10 @@ with an odd count (121) the normal picture's PNG grows from 1.01 MB to 1.48 MB o
   build with the new shape but the old material numbers; the material then by `swap_factors.py` (film) and
   `swap_sheets.py --names rough_sheet_colour,rough_sheet_orm` (rough) from a build with the new numbers.
   Two builds must not run at once: both write the same texture folder.
+- Pass 53 in work, 9:54 AM Dec 7 (nothing of it committed yet; MEASURED on trial stills from the seat, not proofs):
+  the button as a flat disc 2.6 mm high with the sheet's colour #6e5c4e, roughness 0.50, metal 0.45 reads from the
+  seat 167 to 168, 115 to 116, 78 to 79, red over green 1.45 to 1.46, green over blue 1.47 (H5 149, 101, 70; 1.48;
+  1.44), no px lighter than 1.25 of its median (H5 0.08), 0.22 to 0.23 darker than 0.75 (H5 0.02: our wall is in
+  shade), 33 x 22 to 23 px (H5 51 x 22). OPEN: a dark mark about 4 px across on the disc's top on all four hands,
+  not there on the trial before; the file's button is closed, no triangle against its points' normals
+  (/tmp probe); the cause is not found yet. The proud row reads 2.83, 3.15, 2.08, 2.51 mm (bar 2 mm).
