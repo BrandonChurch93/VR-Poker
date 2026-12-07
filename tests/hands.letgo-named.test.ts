@@ -257,6 +257,8 @@ describe("the let-go with a named place, the hands' side (the lead's B1908, 2)",
           let stillHeld = 0;
           let pressSeen = 0;
           for (let i = 0; i < 9300; i++) {
+            // (the tick the engine steps is the world's tick as the step begins: src/core/engine.ts)
+            const tick = w.tick;
             night.engine.step(1);
             if (w.hands.presses.some((n) => n.startsWith("letgo.to:")))
               pressSeen++;
@@ -271,8 +273,7 @@ describe("the let-go with a named place, the hands' side (the lead's B1908, 2)",
               ).sentTo;
               if (!to) continue;
               named++;
-              if (w.hands[side].holds !== null || to.tick !== w.tick)
-                stillHeld++;
+              if (w.hands[side].holds !== null || to.tick !== tick) stillHeld++;
               const L = last[side];
               const steps = L.slice(1).map(
                 (q, k) =>

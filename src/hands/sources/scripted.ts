@@ -49,6 +49,8 @@ interface Phase {
   ease?: "both" | "in" | "out" | "even";
   /** Set when the phase begins. */
   holds?: string | null;
+  /** Set when the phase begins, for that one tick: the place [x, z] the hand names for the thing it lets go (HandInput.sentTo; the lead's B1909). */
+  names?: [number, number];
   /** Set when the phase begins: the fingers the phase's way starts from (letGo: as the grip had them). */
   fingers?: { pinch: number; curl: FiveFingers };
   gaze?: Vec3;
@@ -100,6 +102,8 @@ const easeOf = (kind: Phase["ease"], u: number) => (kind === "even" ? u : kind =
 /** The last stroke of a put past the reach's bound (ruling B1319, 2 c and d; ./mouse.ts, STROKE): ticks at one speed, and the fastest it is made. */
 const STROKE_TICKS = 4;
 const STROKE_MOST = 4.5;
+/** The last stroke's one speed on a table whose let-go takes a named place (the lead's B1908, 2), metres a second: the same as the mouse's (mouse.ts, STROKE.setSpeed). */
+const STROKE_SET = 2.0;
 
 export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random, script: readonly ScriptStep[] = [], options: ScriptedOptions = {}): ScriptedHands => {
   const stream = random.stream("hands.motion");
@@ -202,7 +206,7 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
             reach(step.hand, s[step.hand].p, sent.wait),
             pause(step.hand, stream.range(0.04, 0.1)),
             { hand: step.hand, ticks: STROKE_TICKS, to: sent.let, ease: "even" },
-            { hand: step.hand, ticks: 1, to: sent.gone, ease: "even", holds: null },
+            { hand: step.hand, ticks: 1, to: sent.gone, ease: "even", holds: null, ...(port.letGoTakesPlace === true ? { names: [at[0], at[2]] as [number, number] } : {}) },
             ...letGo(step.hand, sent.gone),
           ];
         // A STACK LAID ON A PILE IS LAID AT THE PILE'S TOP. MEASURED before this, hand.whole, seed 5, on a merge with
@@ -337,7 +341,12 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
    * from the stream.
    */
   const strokeTo = (world: Readonly<World>, hand: HandSide, shape: ThingShape, at: Vec3, palm: "down" | "up", pose: HandPose): { wait: HandPose; let: HandPose; gone: HandPose } | { near: HandPose } | null => {
-    if (!BOUND.on || REACH.on || !port.restOf) return null;
+    // ON A TABLE WHOSE LET-GO TAKES A NAMED PLACE (the lead's B1908, 2; port.letGoTakesPlace) the stroke is made at
+    // STROKE_SET and asks the table's play nothing: the place is named on the tick of the let-go (the phase's
+    // `names`), and the table brings the thing there. The fan, which is not one thing of the table's, is laid at
+    // the bound's edge as before.
+    const takes = port.letGoTakesPlace === true;
+    if (!BOUND.on || REACH.on || (!port.restOf && !takes)) return null;
     if (shape.kind !== "stack" && shape.kind !== "card" && shape.kind !== "fan" && shape.kind !== "keys") return null;
     const S = shoulderOf(hand, c);
     const R = BOUND.reachM + BOUND.leanMostM - 2e-6;
@@ -357,6 +366,7 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
       return r ? z - r[2] : null;
     };
     const speedFor = (z: number): number | null => {
+      if (takes) return shape.kind === "fan" ? null : STROKE_SET;
       const D = z - at[2];
       const most = restBy(z, STROKE_MOST);
       if (most === null) return null;
@@ -577,7 +587,10 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
     ];
   };
 
+  /** The place a hand names for the thing it lets go THIS tick (a phase's `names`); null on every other tick. Not in the saved state: it is one tick's. */
+  let named: { hand: HandSide; at: [number, number] } | null = null;
   const stepOnce = (world: Readonly<World>) => {
+    named = null;
     stream.load(s.stream);
     while (s.phases.length === 0 && s.step < steps.length) {
       s.phases = expand(steps[s.step++], world);
@@ -594,6 +607,7 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
         }
         s.from = { p: h.p, q: h.q, pinch: h.pinch, curl: h.curl };
         if (ph.holds !== undefined) h.holds = ph.holds;
+        if (ph.names) named = { hand: ph.hand, at: ph.names };
         if (ph.gaze) s.gazeTo = ph.gaze;
       }
       s.phaseTick++;
@@ -646,6 +660,7 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
     const wrist: Pose = { p: wristNow(side), q: h.q };
     const out: HandInput = { tracked: true, wrist, pinch: h.pinch, curl: h.curl, joints: jointsOf(side, wrist, h.pinch, h.curl) };
     if (!options.fingersOnly) out.holds = h.holds;
+    if (named && named.hand === side) out.sentTo = [named.at[0], named.at[1]];
     return out;
   };
   const headTurn = (): Quat => qFacing(norm(sub(s.gaze, headNow())), [0, -1, 0.0001]);
