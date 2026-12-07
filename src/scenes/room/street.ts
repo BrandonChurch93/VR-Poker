@@ -11,6 +11,14 @@
 // The room steps after the game and before the talk's own system (src/core/systems.ts), and the talk's clock
 // stands at the world's tick once the game has stepped, so a siren that starts on tick T gets its row on tick T.
 //
+// THE DOOR IS HANDED IN, NOT IMPORTED (Dec 7, 2026, when the street was laid on the scratch). The two calls are the
+// talk's own `sirenDue` and `sirensOf`, as above; `streetDoor` receives them from the one list that joins the systems
+// (src/core/systems.ts, `makeSystems`, beside `setPlaces`). Why: the sound reads the room's places from the room's
+// index, and the talk reads the sound (src/talk/system.ts, since Dec 5), so a room file that imports the talk closes
+// a ring of sound, room, talk, sound. MEASURED with the import in this file: one ring of 12 files, and 24 of the
+// sound's test files failed that pass without the street. In a world whose systems no `makeSystems` made (the room
+// stepped alone) there is no talk and no door: no siren is due there, and the car and the horn come as written.
+//
 // THE SIREN IS DUE BY THE HAND, THE CAR AND THE HORN COME BY THE TICK. Why: the talk's `phase` is counted in hands
 // (config game.phases), and D1.m15 needs the middle of the night. A siren due at a tick would fall in the middle for
 // one speed of play and outside it for another; a siren due from the start of a hand falls in the same phase for a
@@ -18,8 +26,21 @@
 import soundList from "../../../sound/sounds.json";
 import { valueAt } from "../../core/random";
 import { addSound, type Ctx, type Vec3, type World } from "../../core/world";
-import { sirenDue, sirensOf } from "../../talk";
 import { SOUND, streetAt, streetPath, takesOf, ticksOf } from "./room";
+
+// ---- the talk's door, handed in ----
+/** The two calls of the talk the street makes (src/talk/system.ts, "THE DOOR BETWEEN THE ROOM AND THE TALK"). */
+export interface StreetDoor {
+  /** A siren is due from this tick on; false while one is due or passing, or where the world has no talk. */
+  sirenDue(world: World): boolean;
+  /** The sirens of this world's night that have started, in order. The street reads the tick each started on. */
+  sirensOf(world: World): readonly { readonly startTick: number }[];
+}
+let door: StreetDoor | null = null;
+/** Hands the talk's door to the street. Called by src/core/systems.ts; the calls are keyed by the world, so one door serves every night. */
+export const streetDoor = (given: StreetDoor | null): void => void (door = given);
+const sirenDue = (world: World): boolean => door?.sirenDue(world) ?? false;
+const sirensOf = (world: World): readonly { readonly startTick: number }[] => door?.sirensOf(world) ?? [];
 
 // ---- the numbers, each with how it was read ----
 /**
