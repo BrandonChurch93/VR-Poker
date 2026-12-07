@@ -199,6 +199,18 @@
  * it over eight reads 0.13 to 0.20 MB (0.13, 0.15, 0.16, 0.16, 0.17, 0.17, 0.19, 0.20), blockersOf's own
  * 0.18 to 0.23 MB, of a pass of 8.58 to 10.00 MB. Headset: UNKNOWN.
  *
+ * THE SIXTEENTH ROW, laid (queries.ts, placeNear): what the search is given to lay the thing at each place
+ * it reads. After the fifteenth's mend the page's built bundle by the probe, four reads of the pass on
+ * ee946d00: 6.73 to 6.94 MB; hyp2 0.68 to 0.88 MB, spread over its askers (the largest 0.19 to 0.27); laid
+ * 0.71 to 0.74, the largest made in one place. For every place read it made a list of one thing, a copy of
+ * the thing, a place for it and a copy of its data, and the search reads the thing and drops it before the
+ * next place. The row counts in Node, over the same pass, inside laid (the one for any thing but the fan;
+ * the fan's own is not counted): no object and no list made where it is written; and its own frame's MB,
+ * under 0.72 (half of what it made before). The one file's counting is taught a function written without a
+ * body of its own for this row (`=> what it gives back`). SEEN FAILING on ee946d00: laid called 3,440 times,
+ * 6,880 objects and 6,880 lists (2.0 of each a call); its own frame over eight reads 1.40 to 1.58 MB (1.40,
+ * 1.41, 1.43, 1.43, 1.48, 1.50, 1.57, 1.58), of a pass of 8.63 to 9.50 MB. Headset: UNKNOWN.
+ *
  * THE LAST ROW, what this file's own worker holds. Every row above makes the night's engine in one file and
  * loads it, and a file once loaded is never let go. The last row reads the heap in use when the rows above
  * are done: under half of the heap Node gives a process here (v8's heap_size_limit; 2,096 MB on this
@@ -238,7 +250,7 @@ const req = createRequire(import.meta.url);
 /** The one files this worker has loaded: each row above the last loads one. */
 let loaded = 0;
 /** The rows above the last. */
-const ROWS_ABOVE = 15;
+const ROWS_ABOVE = 16;
 const TICKS = 7200;
 const SEED = 2;
 const FN = "changedSince";
@@ -332,6 +344,12 @@ const FIXED_PLACES = 21;
 const BLOCKER_ASKS_A_CALL = FIXED_PLACES - 1;
 /** Half of the 0.165 MB (between the two middle reads of eight) blocker made in its own frame under blockersOf over one pass of the warm calls made again (see the head). */
 const BLOCKER_BAR = 0.08;
+/** What the search is given to lay the thing at a place it reads, queries.ts (placeNear): the one for any thing but the fan (the fan's own is written laid2 in the one file and is not counted). */
+const LAID = "laid";
+/** What is counted in the sixteenth: queries.ts, inside laid. */
+const IN_LAID: Counted = { file: /src[\\/]scenes[\\/]table[\\/]queries\.ts$/, fn: LAID };
+/** Half of the 1.455 MB (between the two middle reads of eight) laid made in its own frame over one pass of the warm calls made again (see the head). */
+const LAID_BAR = 0.72;
 interface Night { engine: { step: (ticks: number) => void; world: { tick: number; things: unknown }; ctx: { clock: unknown } } }
 interface Made { startNight: (o: Record<string, unknown>) => Night; warmCallsAgain: (things: unknown, clock: unknown) => () => number }
 interface HeapNode { callFrame: { functionName: string; url: string }; selfSize: number; children?: HeapNode[] }
@@ -364,6 +382,14 @@ const bundled = async (within: Counted = IN_CHANGED): Promise<Made & { counted: 
               ms.appendRight(node.init.body.start + 1, "globalThis.__tableAlloc.calls++;");
               return;
             }
+            // A function written without a body of its own (`=> what it gives back`): its calls are counted around what it gives back.
+            if (node.type === "VariableDeclarator" && node.id?.name === fn && node.init?.type === "ArrowFunctionExpression" && node.init.body?.type !== "BlockStatement") {
+              inside++;
+              counted++;
+              ms.prependLeft(node.init.body.start, "(globalThis.__tableAlloc.calls++,(");
+              ms.appendRight(node.init.body.end, "))");
+              return;
+            }
             if (inside === 0) return;
             const wrap = (what: keyof Tally) => {
               ms.prependLeft(node.start, `(globalThis.__tableAlloc.${what}++,(`);
@@ -382,7 +408,7 @@ const bundled = async (within: Counted = IN_CHANGED): Promise<Made & { counted: 
           },
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           leave(node: any) {
-            if (node.type === "VariableDeclarator" && node.id?.name === fn && node.init?.body?.type === "BlockStatement") inside--;
+            if (node.type === "VariableDeclarator" && node.id?.name === fn && (node.init?.body?.type === "BlockStatement" || (node.init?.type === "ArrowFunctionExpression" && node.init.body))) inside--;
           },
         });
         return { contents: ms.toString(), loader: "js" };
@@ -853,6 +879,43 @@ describe("what changedSince makes on a tick (things.ts; the lead's B2023, 4)", (
       expect(tally.calls, `calls of ${BLOCKERS} in the pass (the count counts)`).toBeGreaterThan(0);
       expect(tally.asks, `askings of ${BLOCKER} written in ${BLOCKERS} over ${tally.calls} calls (under ${FIXED_PLACES} a call: none for a fixed place)`).toBeLessThanOrEqual(BLOCKER_ASKS_A_CALL * tally.calls);
       expect(made / (1024 * 1024), `MB made in ${BLOCKER}'s own frame under ${BLOCKERS} in the pass, by V8's sampling`).toBeLessThan(BLOCKER_BAR);
+    } finally {
+      session.disconnect();
+      b.remove();
+    }
+  });
+
+  it(`night.first of seed ${SEED}, the warm pass's calls made again after the set-up: ${LAID} makes no object and no list at a place where it is written, and under ${LAID_BAR} MB in its own frame`, async () => {
+    const tally: Tally = { calls: 0, arrays: 0, objects: 0, pushes: 0, empty: 0, asks: 0 };
+    (globalThis as unknown as { __tableAlloc: Tally }).__tableAlloc = tally;
+    const b = await bundled(IN_LAID);
+    const session = new inspector.Session();
+    session.connect();
+    const post = <T>(method: string, params?: object): Promise<T> => new Promise((done, fail) => session.post(method, params, (err, got) => (err ? fail(err) : done(got as T))));
+    try {
+      expect(b.counted, `functions named ${LAID} found in queries.ts (the one for any thing but the fan)`).toBe(1);
+      const night = b.startNight({ preset: "night.first", seed: SEED, autoplay: true, mode: "capture" });
+      const again = b.warmCallsAgain(night.engine.world.things, night.engine.ctx.clock);
+      tally.calls = tally.arrays = tally.objects = tally.pushes = tally.empty = 0;
+      await post("HeapProfiler.enable");
+      await post("HeapProfiler.startSampling", { samplingInterval: 4096, includeObjectsCollectedByMajorGC: true, includeObjectsCollectedByMinorGC: true });
+      const asked = again();
+      const { profile } = await post<{ profile: { head: HeapNode } }>("HeapProfiler.stopSampling");
+      let all = 0;
+      let own = 0;
+      const sum = (n: HeapNode) => {
+        all += n.selfSize;
+        if (n.callFrame.functionName === LAID && n.callFrame.url.endsWith(path.basename(b.file))) own += n.selfSize;
+        for (const c of n.children ?? []) sum(c);
+      };
+      sum(profile.head);
+      const mb = (bytes: number) => (bytes / (1024 * 1024)).toFixed(2);
+      console.log(`MEASURED night.first, seed ${SEED}, one pass of the warm calls made again after the set-up (the counters in ${LAID} are in the code while the MB are read): ${asked} free-place calls, ${LAID} called ${tally.calls} times; where it is written it made ${tally.objects} objects (${(tally.objects / Math.max(1, tally.calls)).toFixed(1)} a call), ${tally.empty} empty lists and ${tally.arrays} lists with something in them (${(tally.arrays / Math.max(1, tally.calls)).toFixed(1)} a call); in its own frame ${mb(own)} MB of ${mb(all)} MB in all (V8's sampling, every 4096 bytes). Headset: UNKNOWN.`);
+      expect(asked, "free-place calls in the pass (6 things, 4 places, 2 rooms)").toBe(48);
+      expect(tally.calls, `calls of ${LAID} in the pass (the count counts)`).toBeGreaterThanOrEqual(asked);
+      expect(tally.objects, `objects made in ${LAID} over ${tally.calls} calls`).toBe(0);
+      expect(tally.arrays + tally.empty, `lists made in ${LAID} over ${tally.calls} calls`).toBe(0);
+      expect(own / (1024 * 1024), `MB made in ${LAID}'s own frame in the pass, by V8's sampling`).toBeLessThan(LAID_BAR);
     } finally {
       session.disconnect();
       b.remove();
