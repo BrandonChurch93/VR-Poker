@@ -80,7 +80,7 @@ async function measureSlits(): Promise<SlitRow[]> {
       const ctx = await browser.newContext({ viewport: { width: W, height: H } });
       const page = await ctx.newPage();
       try {
-        await page.route("**/src/world/lights.ts*", async (route) => {
+        await page.route("**/src/world/lights.ts*", async (route: any) => {
           const resp = await route.fetch();
           const body = (await resp.text()).replaceAll(
             "while (rootObj.parent) rootObj = rootObj.parent;",
@@ -98,7 +98,7 @@ async function measureSlits(): Promise<SlitRow[]> {
         });
         await page.evaluate(() => (window as any).vrPoker.ready);
         await page.evaluate(
-          ([w, h]) => {
+          ([w, h]: [number, number]) => {
             (window as any).vrPoker.setFormat(64, 64);
             (window as any).vrPoker.still("room.v1", 0);
             (window as any).vrPoker.setFormat(w, h);
@@ -124,7 +124,7 @@ async function measureSlits(): Promise<SlitRow[]> {
 
         for (const bw of [0.5, 0.75, 1.0]) {
           const res = await page.evaluate(
-            ({ place, look, bw }) => {
+            ({ place, look, bw }: { place: number[]; look: number[]; bw: number }) => {
               const root = (window as any).__WORLD_ROOT;
               const mount = root.getObjectByName("sal_head_mount");
               mount.traverse((o: any) => {

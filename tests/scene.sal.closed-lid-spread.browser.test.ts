@@ -69,7 +69,7 @@ async function measureClosedLidBoxes(): Promise<Record<TierName, TierLidStats>> 
       const ctx = await browser.newContext({ viewport: { width: W, height: H } });
       const page = await ctx.newPage();
       try {
-        await page.route("**/src/world/lights.ts*", async (route) => {
+        await page.route("**/src/world/lights.ts*", async (route: any) => {
           const resp = await route.fetch();
           const body = (await resp.text()).replaceAll(
             "while (rootObj.parent) rootObj = rootObj.parent;",
@@ -87,7 +87,7 @@ async function measureClosedLidBoxes(): Promise<Record<TierName, TierLidStats>> 
         });
         await page.evaluate(() => (window as any).vrPoker.ready);
         await page.evaluate(
-          ([w, h]) => {
+          ([w, h]: [number, number]) => {
             (window as any).vrPoker.setFormat(64, 64);
             (window as any).vrPoker.still("room.v1", 0);
             (window as any).vrPoker.setFormat(w, h);
