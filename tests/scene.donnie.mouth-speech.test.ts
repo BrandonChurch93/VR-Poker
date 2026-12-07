@@ -63,7 +63,7 @@ const parseGlb = (file: string): Promise<{ scene: THREE.Group; animations: THREE
 };
 
 type View = { name: string; eye: readonly [number, number, number]; fov: number };
-type Count = { upper: number; lower: number; upperTallest: number; lowerTallest: number; upperBehindHollow: number; lowerBehindHollow: number; hollow: number; tongue: number };
+type Count = { upper: number; lower: number; upperTallest: number; lowerTallest: number; upperBehindHollow: number; lowerBehindHollow: number; hollow: number; tongue: number; rowAboveLipMm: number; rowAboveLipColumns: number; mmAPx: number };
 
 /** His body and head joined and seated once; then the count at a mouth from a view. */
 const standing = async (set: Set): Promise<{ count: (mouth: Record<string, number>, view: View) => Count; views: View[]; head: THREE.Mesh }> => {
@@ -126,7 +126,11 @@ const standing = async (set: Set): Promise<{ count: (mouth: Record<string, numbe
     pose(mouth);
     const camera = new THREE.PerspectiveCamera(view.fov, W / H, 0.05, 50);
     camera.position.set(view.eye[0], view.eye[1], view.eye[2]);
-    camera.lookAt(aimNow());
+    const aim = aimNow();
+    camera.lookAt(aim);
+    const mmAPx = (2 * camera.position.distanceTo(aim) * Math.tan((view.fov * Math.PI) / 360) * 1000) / H;
+    // the upper row's own lower edge in each column, seen or hidden (the lowest px any of its triangles covers)
+    const rowFoot = new Int32Array(W).fill(-1);
     camera.updateMatrixWorld(true);
     camera.updateProjectionMatrix();
     const part = new Uint8Array(W * H).fill(255);
@@ -181,6 +185,7 @@ const standing = async (set: Set): Promise<{ count: (mouth: Record<string, numbe
             if (w0 < 0 || w1 < 0 || w2 < 0) continue;
             const z = w0 * sz[a]! + w1 * sz[b]! + w2 * sz[c]!;
             const i = y * W + x;
+            if (what === 1 && y > rowFoot[x]!) rowFoot[x] = y;
             if (z < depth[i]!) {
               depth[i] = z;
               part[i] = what;
@@ -193,7 +198,7 @@ const standing = async (set: Set): Promise<{ count: (mouth: Record<string, numbe
         }
       }
     });
-    const out: Count = { upper: 0, lower: 0, upperTallest: 0, lowerTallest: 0, upperBehindHollow: 0, lowerBehindHollow: 0, hollow: 0, tongue: 0 };
+    const out: Count = { upper: 0, lower: 0, upperTallest: 0, lowerTallest: 0, upperBehindHollow: 0, lowerBehindHollow: 0, hollow: 0, tongue: 0, rowAboveLipMm: NaN, rowAboveLipColumns: 0, mmAPx };
     const up = new Int32Array(W);
     const low = new Int32Array(W);
     for (let i = 0; i < W * H; i++) {
@@ -211,6 +216,30 @@ const standing = async (set: Set): Promise<{ count: (mouth: Record<string, numbe
       out.upperTallest = Math.max(out.upperTallest, up[x]!);
       out.lowerTallest = Math.max(out.lowerTallest, low[x]!);
     }
+    // B2918 (5): how far the upper row's lower edge stands above the upper lip's lower edge, as the eye sees them: in each
+    // column of the middle half of the row's own columns, the opening's top (the first px from above whose nearest part is
+    // the mouth's piece) less the px under the row's own foot; mm by the picture's mm a px at his mouth. Under 0: the
+    // row's foot hangs below the lip's edge and is seen.
+    let first = -1, last = -1;
+    for (let x = 0; x < W; x++) {
+      if (rowFoot[x]! < 0) continue;
+      if (first < 0) first = x;
+      last = x;
+    }
+    const gaps: number[] = [];
+    for (let x = Math.ceil(first + (last - first) / 4); first >= 0 && x <= Math.floor(last - (last - first) / 4); x++) {
+      if (rowFoot[x]! < 0) continue;
+      let top = -1;
+      for (let y = 0; y < H; y++) {
+        const p = part[y * W + x]!;
+        if (p >= 1 && p <= 5) { top = y; break; }
+      }
+      if (top < 0) continue;
+      gaps.push((top - (rowFoot[x]! + 1)) * mmAPx);
+    }
+    gaps.sort((p, q) => p - q);
+    out.rowAboveLipColumns = gaps.length;
+    if (gaps.length) out.rowAboveLipMm = gaps.length % 2 ? gaps[(gaps.length - 1) / 2]! : (gaps[gaps.length / 2 - 1]! + gaps[gaps.length / 2]!) / 2;
     return out;
   };
   return { count, views, head: headMesh as THREE.Mesh };
@@ -296,8 +325,14 @@ describe("Donnie's teeth at his open speech mouths, by parts, from the seat", ()
     it(`${set}: at the widest speech shape his upper row's tallest column is 3 px or more from each of the seat's four eyes close, and the row is seen from the seat at 70 degrees (B2891 (i))`, async () => {
       const { count, views } = await standing(set);
       const tallest: Record<string, number> = {};
-      for (const view of views) tallest[view.name] = count(WIDEST_SPEECH, view).upperTallest;
-      console.log(`Donnie ${set}, the widest speech shape, his upper row's tallest column by view (px): ${JSON.stringify(tallest)}`);
+      const above: Record<string, string> = {};
+      for (const view of views) {
+        const c = count(WIDEST_SPEECH, view);
+        tallest[view.name] = c.upperTallest;
+        above[view.name] = `${c.rowAboveLipMm.toFixed(2)} mm (${c.rowAboveLipColumns} columns, ${c.mmAPx.toFixed(3)} mm a px)`;
+      }
+      const atLaugh = count(laughPeak(), views[0]!);
+      console.log(`Donnie ${set}, the widest speech shape, his upper row's tallest column by view (px): ${JSON.stringify(tallest)}; his upper row's lower edge above his upper lip's lower edge, the median of the row's middle half (B2918 (5); under 0 the row hangs below the lip): ${JSON.stringify(above)}; at the laugh's peak from the seat's eye close ${atLaugh.rowAboveLipMm.toFixed(2)} mm`);
       for (const view of views) expect(tallest[view.name], `his upper row's tallest column, ${view.name}`).toBeGreaterThanOrEqual(view.fov < 30 ? 3 : 1);
     }, 60_000);
     it(`${set}: at the 12 most open mouths of his spoken files, from the seat's eye close, 0 px of a tooth stand behind the hollow's wall`, async () => {
@@ -306,7 +341,7 @@ describe("Donnie's teeth at his open speech mouths, by parts, from the seat", ()
       const behind: Record<string, number> = {};
       for (const mouth of mouths) {
         const c = count(mouth.mouth, views[0]!);
-        console.log(`Donnie ${set}, ${mouth.name} (chin drop ${mouth.chinDropMm.toFixed(1)} mm, jawOpen ${mouth.mouth.jawOpen ?? 0}, viseme_aa ${mouth.mouth.viseme_aa ?? 0}), ${views[0]!.name}: ${told(c)}`);
+        console.log(`Donnie ${set}, ${mouth.name} (chin drop ${mouth.chinDropMm.toFixed(1)} mm, jawOpen ${mouth.mouth.jawOpen ?? 0}, viseme_aa ${mouth.mouth.viseme_aa ?? 0}), ${views[0]!.name}: ${told(c)}; the upper row's lower edge ${c.rowAboveLipMm.toFixed(2)} mm above the lip's`);
         behind[mouth.name] = c.upperBehindHollow + c.lowerBehindHollow;
       }
       expect(mouths.length).toBe(12);
