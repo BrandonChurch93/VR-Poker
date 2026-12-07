@@ -1,0 +1,36 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/still_to_other_frame.py",
+ "still": "his.rough.x3.rest.rest.png",
+ "stillSha256": "f5bdec70c808cbce1b6fbf0685adce3eb24052b65d70df8af67b2ffae72e0dce",
+ "placeM": [
+  0.0,
+  1.25,
+  0.898
+ ],
+ "from_fov_aim": [
+  26.3,
+  0.698,
+  1.32,
+  0.041
+ ],
+ "to_fov_aim": [
+  70.0,
+  0.0,
+  1.25,
+  -0.88
+ ],
+ "pxOfTheStillThatFellInTheOtherFrame": 1569170,
+ "coveredPx": 334356,
+ "coveredBox_x0_y0_x1_y1": [
+  1185,
+  177,
+  1920,
+  742
+ ],
+ "pxFallingOnACoveredPx_mean_least": [
+  4.69,
+  1
+ ],
+ "out": "his.laid.png",
+ "outSha256": "e87a9f1bcbac58b99190c4037bbf6162978b6d9dd187375cb772a2b6fd436c0f"
+}

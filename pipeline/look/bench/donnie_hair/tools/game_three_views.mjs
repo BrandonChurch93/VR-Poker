@@ -78,6 +78,7 @@ const putPart = (page) => page.evaluate(({ part }) => {
   return { how: part, on };
 }, { part });
 const colourNearest = process.argv.includes("--colourNearest");   // part e5: with --colourFirstLevel, the nearest texel alone is read (nothing between texels)
+const tileFirstLevel = process.argv.includes("--tileFirstLevel");   // B2340, a CAUSE TEST at draw time: the PAGE'S OWN strand tile (src/faces/strand-tile.ts, uniform uStrandTile) is read at its first level only (minFilter linear, no smaller levels), all else as it is; no file of src is touched
 const colourFirstLevel = process.argv.includes("--colourFirstLevel");   // B2035 (3), part e4: the BUILT head's colour picture is read at its first level only (no smaller levels: minFilter linear), all else as it is
 const settle = Number(flag("settle", "3"));   // see drawView: how many times more a still is drawn to bring the turn of the head to the one asked
 const onTop = process.argv.includes("--on-top");   // the turn put on top of what the page gives the head at that frame, in place of the head's whole turn in the room
@@ -328,6 +329,13 @@ try {
       }, { tile });
       tiled.from = strandTile[name]; tiled.sha256 = sha(strandTile[name]); if (!tiled.on.length) throw new Error("no draw of the head carries the point row _FLOW");
     }
+    const tileLevel = tileFirstLevel ? await page.evaluate(() => {
+      const T = window.__THREE_REF; const on = []; window.__TILE_SEEN = [];
+      window.__HV.head.traverse((o) => { if (!o.isMesh) return; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) { if (!m || m.__tileFirst) continue; m.__tileFirst = true; const old = m.onBeforeCompile; const oldKey = m.customProgramCacheKey;
+        m.onBeforeCompile = function (sh, r) { if (old) old.call(this, sh, r); const u = sh.uniforms.uStrandTile; if (u && u.value) { const t = u.value; window.__TILE_SEEN.push({ material: m.name, minFilterWas: t.minFilter, px: t.image ? [t.image.width, t.image.height] : null }); t.minFilter = T.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true; } };
+        m.customProgramCacheKey = function () { return (oldKey ? oldKey.call(this) : "") + "|tileFirstLevel"; }; m.needsUpdate = true; on.push({ draw: o.name, material: m.name, hadItsOwnPatch: Boolean(old) }); } });
+      return { how: "the page's own strand tile read at its first level only (minFilter linear)", on };
+    }) : null;
     const parted = part ? await putPart(page) : null;
     const firstLevel = colourFirstLevel ? await page.evaluate(({ nearest }) => { const T = window.__THREE_REF; const on = []; window.__HV.head.traverse((o) => { if (!o.isMesh) return; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) if (m && m.map) { const was = m.map.minFilter; const magWas = m.map.magFilter; m.map.minFilter = nearest ? T.NearestFilter : T.LinearFilter; if (nearest) m.map.magFilter = T.NearestFilter; m.map.generateMipmaps = false; m.map.needsUpdate = true; m.needsUpdate = true; on.push({ draw: o.name, material: m.name, minFilterWas: was, minFilterNow: m.map.minFilter, magFilterWas: magWas, magFilterNow: m.map.magFilter, picturePx: m.map.image ? m.map.image.width : null }); } }); return { how: "the colour picture at its first level only" + (nearest ? ", the nearest texel alone" : ""), on }; }, { nearest: colourNearest }) : null;
     for (const cam of (cams.length ? cams : [null])) for (const pose of (face ? ["rest", face.name] : ["rest"]).filter((q) => !posesOnly || posesOnly.includes(q))) {
@@ -335,7 +343,7 @@ try {
       const heldOn = await page.evaluate(({ shapes }) => { window.__FACE = shapes; return window.__HELD; }, { shapes: pose === "rest" ? null : face.shapes });
       for (const v of views) {
         const r = await drawView(page, v); const f = cam ? `${out}/${name}.${tier}.${cam.name}.${pose}.${v.name}.png` : `${out}/${name}.${tier}.${v.name}.png`; fs.writeFileSync(f, pngOf(r.url)); delete r.url;
-        record(f, { ...(cam ? { camera: { name: cam.name, placeM: place, aimM: cam.aim, fovDeg: cam.fov } } : {}), roughnessMipsPutOn: folded, normalLevelsPutOn: levelled, strandTilePutOn: tiled, lightPartPutOn: parted, colourFirstLevelPutOn: firstLevel, man, head: { file, sha256: sha(file), bytes: fs.statSync(file).size, timesAsked: served }, cameraOfThisStill: cam, pose, faceHeld: pose === "rest" ? null : { ...face, onDraws: heldOn }, view: v, turn: onTop ? "on top of the page's own" : "the head's whole turn in the room", stood, asDrawn: r, pageErrors: errors });
+        record(f, { ...(cam ? { camera: { name: cam.name, placeM: place, aimM: cam.aim, fovDeg: cam.fov } } : {}), roughnessMipsPutOn: folded, normalLevelsPutOn: levelled, strandTilePutOn: tiled, pagesTileFirstLevel: tileLevel ? { ...tileLevel, tileSeenAtCompile: await page.evaluate(() => window.__TILE_SEEN) } : null, lightPartPutOn: parted, colourFirstLevelPutOn: firstLevel, man, head: { file, sha256: sha(file), bytes: fs.statSync(file).size, timesAsked: served }, cameraOfThisStill: cam, pose, faceHeld: pose === "rest" ? null : { ...face, onDraws: heldOn }, view: v, turn: onTop ? "on top of the page's own" : "the head's whole turn in the room", stood, asDrawn: r, pageErrors: errors });
         console.log(JSON.stringify({ wrote: f, view: v, forward: r.headsForwardInTheRoom, stills: r.stillsOfThisView, under: r.headUnderThePivot, errors: errors.length }));
       }
     }
