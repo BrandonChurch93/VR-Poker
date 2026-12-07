@@ -1,0 +1,118 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/temple_row.py",
+ "box": [
+  1040,
+  490,
+  1120,
+  610
+ ],
+ "darkUnderLum": 40,
+ "skinPx": "lum over 105 and red over 150",
+ "nearLevels": 2.0,
+ "fill": false,
+ "runPx": 5,
+ "plate": {
+  "still": "nohead.rough.x3.rest.rest.png",
+  "stillSha256": "8aca6dec547a6fcae1ecef01ab4e46c186ed8cf99a65302cd138e4ae7ae0733c",
+  "head": null,
+  "headSha256": null,
+  "pxWhereItKnowsTheBackground": 9600
+ },
+ "stills": {
+  "hs5m": {
+   "still": "hs5m.rough.x3.rest.rest.png",
+   "stillSha256": "f29f36a9342c3aa406f7e9a61a60f8828024ec7908934f77eb27eb03dd586d9a",
+   "forward": [
+    0.9996,
+    0.0215,
+    0.0195
+   ],
+   "fovDeg": 26.3,
+   "pxOfTheBox": 9600,
+   "backgroundPx": 3226,
+   "darkHairPx": 3659,
+   "skinPx": 2618,
+   "stripPx": 97,
+   "stripPxInUprightRuns": 40,
+   "longestUprightRunPx": 8,
+   "stripPx_leftHalf_rightHalf": [
+    55,
+    42
+   ],
+   "stripPx_upperHalf_lowerHalf": [
+    39,
+    58
+   ],
+   "stripPx_meanColour": [
+    87.5,
+    47.9,
+    40.9
+   ],
+   "darkPxApartFromTheLargestDarkBody": 1113,
+   "head": "hs5m.glb",
+   "headSha256": "1fcf1ac8f41e3bde8294564ef024cf5dc2c0717684d2ca0fe230efe449de1605",
+   "theNamedRows": {
+    "rows": [
+     5800,
+     4991,
+     5771,
+     5770,
+     5799,
+     5801,
+     5834,
+     5798,
+     5832
+    ],
+    "pxDrawnFromThem": 794,
+    "ofThemStripPx": 30,
+    "ofThemDark": 764,
+    "ofThemSkin": 0,
+    "stripPxNotOnThem": 67
+   },
+   "TM1": {
+    "asks": "strip px no more than his file's",
+    "this": 97,
+    "his": 139,
+    "met": true
+   },
+   "TM2": {
+    "asks": "strip px in upright runs of 5 px or more no more than his file's",
+    "this": 40,
+    "his": 43,
+    "met": true
+   },
+   "met": true
+  }
+ },
+ "his": {
+  "still": "his.rough.x3.rest.rest.png",
+  "stillSha256": "b21eed40c7d11efa00ae879888e173057e12447ee6beb5e9b2713bc91bf58c4a",
+  "forward": [
+   0.9996,
+   0.0215,
+   0.0195
+  ],
+  "fovDeg": 26.3,
+  "pxOfTheBox": 9600,
+  "backgroundPx": 3423,
+  "darkHairPx": 3363,
+  "skinPx": 2675,
+  "stripPx": 139,
+  "stripPxInUprightRuns": 43,
+  "longestUprightRunPx": 7,
+  "stripPx_leftHalf_rightHalf": [
+   109,
+   30
+  ],
+  "stripPx_upperHalf_lowerHalf": [
+   48,
+   91
+  ],
+  "stripPx_meanColour": [
+   117.6,
+   55.8,
+   38.7
+  ],
+  "darkPxApartFromTheLargestDarkBody": 1108
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hairline_border_step.py",
+ "box": [
+  760,
+  460,
+  1120,
+  700
+ ],
+ "rowsFile": "vince.hairline.rows48.json",
+ "overLum": 30,
+ "his": "his.rough.x3.rest.rest.png",
+ "hisSha256": "b21eed40c7d11efa00ae879888e173057e12447ee6beb5e9b2713bc91bf58c4a",
+ "stills": {
+  "hs5m": {
+   "still": "hs5m.rough.x3.rest.rest.png",
+   "stillSha256": "f29f36a9342c3aa406f7e9a61a60f8828024ec7908934f77eb27eb03dd586d9a",
+   "head": "hs5m.glb",
+   "headSha256": "1fcf1ac8f41e3bde8294564ef024cf5dc2c0717684d2ca0fe230efe449de1605",
+   "forward": [
+    0.9996,
+    0.0215,
+    0.0195
+   ],
+   "fovDeg": 26.3,
+   "rowsLargestGapMm": 0.0,
+   "pxOnTheIsland": 14519,
+   "placesOnTheBorder": 473,
+   "GL1": {
+    "asks": "places stepping over 30 lum: no more than his file",
+    "this": 60,
+    "his": 104,
+    "met": true
+   },
+   "GL2": {
+    "asks": "the mean step no more than his file's",
+    "this": 17.46,
+    "his": 21.23,
+    "met": true
+   },
+   "greatestStep_this_his": [
+    187.6,
+    205.0
+   ],
+   "ninetiethHundredth_this_his": [
+    50.3,
+    69.3
+   ],
+   "onePxApart_mean_this_his": [
+    12.78,
+    11.18
+   ],
+   "onePxApart_over_this_his": [
+    53,
+    52
+   ],
+   "meanLumInside_outside_this": [
+    18.8,
+    29.6
+   ],
+   "meanLumInside_outside_his": [
+    20.8,
+    25.5
+   ],
+   "byThirdsAcross_places_overThis_overHis_meanThis_meanHis": [
+    [
+     192,
+     38,
+     59,
+     24.52,
+     27.73
+    ],
+    [
+     117,
+     22,
+     35,
+     21.98,
+     25.09
+    ],
+    [
+     164,
+     0,
+     10,
+     5.98,
+     10.88
+    ]
+   ],
+   "bordersSpanAcross_x": [
+    813,
+    1076
+   ],
+   "placesOver_x_first_last": [
+    813,
+    926
+   ],
+   "placesOver_y_first_last": [
+    479,
+    523
+   ],
+   "met": true
+  }
+ }
+}

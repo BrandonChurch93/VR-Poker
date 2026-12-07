@@ -1543,3 +1543,14 @@ Made by `hairline_island.py --rows <the 104> --colour own|his --texelsAMm 1.4 --
 - ROW HS: least 1.204 texels a mm: MET; 0 skin texels of 10,440: MET.
 - The largest row's share of the colour picture, my reckoning from the file's unwrapping: row 5044 (one of the 39), 0.994 thousandths on hs5m; 1.053 on hs5 and hs4 (at 1.4); 0.993 on hs4m. The last two are the numbers Vince's head's builder gave for his own row (1.053 at 1.4, 0.993 at 1.36), so my reckoning agrees with his where both exist; his row itself on hs5m is UNKNOWN to me.
 - UNKNOWN: rows GL, W, S, ST, TM and the look of hs5m; no still of it is drawn.
+
+### hs5m DRAWN AND READ 5:52:53 PM MT, Dec 6 (B1934 (1), (2): hs5 is the kind; made at 1.36 texels a mm for Vince's head's builder. MEASURED; a trial copy until he binds it)
+- THE PAIR: Vince's bound pair, `pipeline/heads/vince/tripo/built/vince-head.rough.glb`, git blob 9d975468 at a291090d (sha256 96aeaba8, 3,517,756 B).
+- hs5m: `hairline_step.py --hairNotSkin --fadeMm 4 --fadeNormalTo outside --texelsAMm 1.36 --rows proofs/vince.hairline.rows48.json`, tools at aee8aadc6 or later: sha256 1fcf1ac8, 3,534,640 B (+16,884 B), git blob 39341d87; 7,984 points of 8,000, 16 spare.
+- Still at 26.3 degrees upright at rest, sha256 f29f36a9, forward 0.9996, 0.0215, 0.0195, tree 4bd5686b.
+- ROW TM (`proofs/vince.r26.rowTM.hs5m.json`): 97 strip px against his 139: MET. 40 in upright runs against his 43: MET; longest run 8 (hs5 at 1.4: 93 / 29 / 7).
+- ROW GL, the 39 rows' border (`proofs/vince.r26.rowGL.hs5m.rows39.json`): GL1 60 against his 105: MET; GL2 15.23 against 19.13: MET; thirds 24.47 / 21.70 / 3.97 against 28.04 / 24.64 / 8.66. hs5m's own border of 48 rows (`...rows48.json`, 473 places): GL1 60 against 104: MET; GL2 17.46 against 21.23: MET.
+- ROW HS: least 1.204: MET; 0 skin texels of 10,440: MET. ROW W (`proofs/vince.hairline.hs5m.rowW2.json`): 0 px over skin texels: MET; the still's px 162. ROW S (`proofs/vince.hairline.hs5m.rowsSW.json`): 9 jumps against his 3: NOT MET. ROW ST 2.11: MET. THE BROW ROW (`proofs/vince.r26.hs5m.brow.json`): 2,676 of 11,041 px differ, 3 levels at most: MET.
+- Against hs5's still in the box 760,460,1120,700 (`proofs/vince.r26.hs5m.against_hs5.json`): 8,979 of 87,001 px differ, 516 by over 8 levels, 103 by over 30.
+- The largest row's share of the colour picture, my reckoning: 0.994 thousandths (row 5044).
+- SEEN by me (`proofs/vince.r26.hs5m.look.jpg`, sha256 54f5212c: his file | hs5 | hs5m, the hairline and the temple; the hairline stands in all six cells): I can tell hs5m from hs5 in no place at this size.
