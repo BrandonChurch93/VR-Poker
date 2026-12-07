@@ -1,9 +1,24 @@
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const FILM_PATH = resolve(process.cwd(), "public/assets/men/sal-body.film.glb");
 const ROUGH_PATH = resolve(process.cwd(), "public/assets/men/sal-body.rough.glb");
+// The colour the build painted on the rough tie, written down by `npm run sal:roughcloth` (tools/sal_rough_cloth.mjs)
+// from the rough file itself (B2026 (2)). The rough row counts the knot by place and by this colour; no band of
+// colour is set by hand in this file.
+const ROUGH_CLOTH_PATH = resolve(process.cwd(), "src/scenes/sal/built/rough.cloth.json");
+interface RoughCloth {
+  from: { file: string; sha256: string };
+  tie: { triangles: number; red: [number, number]; greenOverRed: [number, number]; blueOverRed: [number, number] };
+}
+function readRoughCloth(): RoughCloth {
+  if (!existsSync(ROUGH_CLOTH_PATH)) {
+    throw new Error("src/scenes/sal/built/rough.cloth.json is not on the disk: run `npm run sal:roughcloth` and commit the file");
+  }
+  return JSON.parse(readFileSync(ROUGH_CLOTH_PATH, "utf8")) as RoughCloth;
+}
 const MAX_WING_INNER_GAP_M = 0.010; // 10 mm bar (B1626 (3))
 const MAX_WING_POINT_Y_M = 0.9407; // wing points at y <= 0.9407 (B1656 (3))
 
@@ -147,8 +162,14 @@ describe("B1626 (3) & B1656 (3): Sal collar wings meet over knot (<=10 mm) and p
     const idx = rough.readAccessor(bp.indices) as Uint16Array | Uint32Array;
     const { gapM, coveredCenterTris, minLeftPointY, minRightPointY } = measureCollarWingInnerGap(pos, idx, col);
 
+    // The knot: the triangles at the knot's place (y >= 0.96, z >= 0.205) whose mean corner colour is the tie's
+    // as rough.cloth.json holds it: red inside the tie's least and greatest red, green over red and blue over red
+    // inside the tie's own least and greatest. The same sum, in the same order, as the tool makes.
+    const cloth = readRoughCloth();
+    const within = (range: [number, number], v: number): boolean => v >= range[0] && v <= range[1];
     let knotTris = 0;
     let knotMaxY = -Infinity;
+    let tieTris = 0;
     for (let t = 0; t < idx.length; t += 3) {
       const a = idx[t], b = idx[t + 1], c = idx[t + 2];
       const my = (pos[a * 3 + 1] + pos[b * 3 + 1] + pos[c * 3 + 1]) / 3;
@@ -156,14 +177,17 @@ describe("B1626 (3) & B1656 (3): Sal collar wings meet over knot (<=10 mm) and p
       const r = (col[a * 3] + col[b * 3] + col[c * 3]) / 3;
       const g = (col[a * 3 + 1] + col[b * 3 + 1] + col[c * 3 + 1]) / 3;
       const bl = (col[a * 3 + 2] + col[b * 3 + 2] + col[c * 3 + 2]) / 3;
-      if (r > 0.05 && g < 0.06 && bl > 0.02 && r > g * 2.0 && my >= 0.96 && mz >= 0.205) {
+      const tieColour = r > 0 && within(cloth.tie.red, r) && within(cloth.tie.greenOverRed, g / r) && within(cloth.tie.blueOverRed, bl / r);
+      if (!tieColour) continue;
+      tieTris++;
+      if (my >= 0.96 && mz >= 0.205) {
         knotTris++;
         if (my > knotMaxY) knotMaxY = my;
       }
     }
 
     console.log(
-      `MEASURED B1656 rough collar: innerGap=${(gapM * 1000).toFixed(2)} mm (<=10 mm), leftPointY=${minLeftPointY.toFixed(4)}, rightPointY=${minRightPointY.toFixed(4)} (<=${MAX_WING_POINT_Y_M}), coveredCenterTris=${coveredCenterTris}, knotTris=${knotTris}, knotMaxY=${knotMaxY.toFixed(4)}`,
+      `MEASURED B1656 rough collar: innerGap=${(gapM * 1000).toFixed(2)} mm (<=10 mm), leftPointY=${minLeftPointY.toFixed(4)}, rightPointY=${minRightPointY.toFixed(4)} (<=${MAX_WING_POINT_Y_M}), coveredCenterTris=${coveredCenterTris}, knotTris=${knotTris}, knotMaxY=${knotMaxY.toFixed(4)}, tieColourTris=${tieTris} (rough.cloth.json: ${cloth.tie.triangles}; red ${cloth.tie.red.map((v) => v.toFixed(4)).join("..")}, g/r ${cloth.tie.greenOverRed.map((v) => v.toFixed(4)).join("..")}, b/r ${cloth.tie.blueOverRed.map((v) => v.toFixed(4)).join("..")})`,
     );
     expect(gapM).toBeLessThanOrEqual(MAX_WING_INNER_GAP_M);
     expect(minLeftPointY).toBeLessThanOrEqual(MAX_WING_POINT_Y_M);
@@ -171,5 +195,18 @@ describe("B1626 (3) & B1656 (3): Sal collar wings meet over knot (<=10 mm) and p
     expect(coveredCenterTris).toBeGreaterThanOrEqual(40);
     expect(knotTris).toBeGreaterThanOrEqual(40);
     expect(knotMaxY).toBeGreaterThanOrEqual(1.005);
+  });
+
+  it("rough.cloth.json is made from the rough sal-body file on the disk (B2026 (2))", () => {
+    // The tie's colour is only the build's own word while the file it was read from is the file that ships.
+    // When the rough file changes (a tune of a colour, a new pack), this row says so in plain words before
+    // anyone reads the knot's count: the mend is the command, never an edit of this test.
+    const cloth = readRoughCloth();
+    const onDisk = createHash("sha256").update(readFileSync(ROUGH_PATH)).digest("hex");
+    console.log(`MEASURED B2026 rough.cloth.json: from ${cloth.from.file} sha256=${cloth.from.sha256.slice(0, 12)}; on the disk sha256=${onDisk.slice(0, 12)}`);
+    expect(
+      onDisk,
+      "public/assets/men/sal-body.rough.glb is not the file src/scenes/sal/built/rough.cloth.json was made from: run `npm run sal:roughcloth` and commit rough.cloth.json with the .glb",
+    ).toBe(cloth.from.sha256);
   });
 });
