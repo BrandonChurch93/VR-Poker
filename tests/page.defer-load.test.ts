@@ -562,20 +562,27 @@ describe("B2200 (2) live-page deferral: first drawn frame waits for no face or s
       await Promise.all([testSound.buttonReady(), facesButtonReady()]);
       expect(testSound.lineReady("E1.01")).toBe(true);
 
-      // 4. Sit down and step the first tick.
+      // 4. Sit down and step the first tick, then let the on-demand decode of the fetched button-share file land.
       expect(testSound.sitDown()).toBe(true);
       engine.step(1);
-      fakeAudio.currentTime = 1 / config.clock.tickHz;
-      testSound.system.draw?.(engine.world, {
-        tick: engine.world.tick,
-        shutter: 0,
-        next: null,
-        frame: -1,
-        seed: 1987,
-        tier: "rough",
-        diagnostic: "none",
-        captions: true,
-      });
+      const drawAt = (tickNum: number) => {
+        fakeAudio.currentTime = tickNum / config.clock.tickHz;
+        testSound.system.draw?.(engine.world, {
+          tick: engine.world.tick,
+          shutter: 0,
+          next: null,
+          frame: -1,
+          seed: 1987,
+          tier: "rough",
+          diagnostic: "none",
+          captions: true,
+        });
+      };
+      drawAt(1);
+      for (let i = 0; i < 16 && !testSound.isLineLoaded("E1.01"); i++) {
+        await Promise.resolve();
+      }
+      drawAt(2);
 
       // 5. E1.01 must NOT be stamped notLoaded, its play row must NOT be marked silent, and its voice file must play.
       const e101Started = engine.world.talk.started.find((s) => s.lineId === "E1.01");
