@@ -10,11 +10,13 @@ import { createEngine, inOrder, stillSource } from "../src/core/engine";
 import { STORAGE_KEY, loadMemory, saveMemory, type Store } from "../src/core/storage";
 import { makeSystems } from "../src/core/systems";
 import { SYSTEM_ORDER } from "../src/core/world";
+import { paperNight } from "../src/capture/testing/papernight";
 import { runNight } from "../src/game/night";
 import { playerHands, tablePort } from "../src/hands";
 import { autoplayHands } from "../src/hands/player-script";
 import { lineSecondsFrom, readManifest } from "../src/sound/manifest";
-import { firstNightMemory, writeMemory } from "../src/talk";
+import { streetOff } from "../src/scenes/room";
+import { firstNightMemory, sirensOf, writeMemory } from "../src/talk";
 import { LINE } from "../src/talk/data";
 import { nightHook } from "../src/talk/hook";
 
@@ -156,6 +158,13 @@ describe("the engine", () => {
     expect(ticks - ended).toBeGreaterThanOrEqual(120);
   });
 
+  // THE ROOM'S STREET IS ON IN THE ENGINE'S NIGHT (src/scenes/room/street.ts; the lead's B2382 (2), Dec 7, 2026, and
+  // his ruling of Dec 2, 6:35 PM MT, way 1). The night the player gets has the street's sirens, which change what
+  // the men say and when, so the paper must hold that night: the night on paper is given the same sirens
+  // (`paperNight`, src/capture/testing/papernight.ts), due from the start of the hands the room's schedule names by
+  // the seed and told to the talk as the room tells it. MEASURED Dec 7 on c4161835 with the plain paper (`runNight`
+  // with the talk's hook, no siren): seed 2, 998 happenings against the paper's 996, first differ at index 458 (the
+  // engine says D1.164 at tick 31,750, the paper E4.04 at 31,658); seed 3, 1,387 against 1,383, at index 319.
   it("plays the night on paper, happening for happening, with the real talk joined", () => {
     const manifestSeconds = lineSecondsFrom(readManifest(JSON.parse(readFileSync(resolve(__dirname, "../public/audio/manifest.json"), "utf8"))).manifest);
     for (const seed of [2, 3]) {
@@ -163,12 +172,17 @@ describe("the engine", () => {
       let ticks = 0;
       while (!engine.world.game.over && ticks++ < 400000) engine.step(1);
       expect(engine.world.game.over).toBe(true);
-      const paper = runNight({ seed, hook: nightHook(seed) })
-        .events.filter((e) => e.kind !== "reader_cards")
+      const onPaper = paperNight(seed);
+      const paper = onPaper.result.events
+        .filter((e) => e.kind !== "reader_cards")
         .map((e) => {
           const { readerWhy: _why, ...rest } = e as typeof e & { readerWhy?: unknown };
           return rest;
         });
+      // The sirens themselves: the night has the room's, each one due was taken, and the engine's start on the paper's ticks.
+      expect(onPaper.sirens.length, `seed ${seed}: sirens in the night on paper`).toBeGreaterThan(0);
+      expect(onPaper.due.every((d) => d.taken), `seed ${seed}: each siren due on paper was taken`).toBe(true);
+      expect(sirensOf(engine.world).map((s) => s.startTick), `seed ${seed}: the engine's sirens start on the paper's ticks`).toEqual(onPaper.sirens.map((s) => s.startTick));
       expect(text(set.game.night()!.events)).toBe(text(paper));
       const paperSaid = paper.filter((e) => e.kind === "line_said");
       // B679 (2) / B922 (1): wordless cue/sound rows with neither play id nor sound_id in the shipped list are not said.
@@ -180,6 +194,26 @@ describe("the engine", () => {
       }).length;
       expect(engine.world.talk.said).toBe(paperSaid.length - unshippedWordless);
     }
+  }, LONG);
+
+  // THE CONTROL, the second road (the lead's B2382 (2)): with the street switched off (`streetOff`, for tests only)
+  // no siren starts and the engine's night is the plain night on paper, the one that stood before the street.
+  it("with the street switched off the engine's night is the plain night on paper: seed 2 to the end, 996 happenings, no siren", () => {
+    const { engine, set } = night(2);
+    streetOff(engine.world);
+    let ticks = 0;
+    while (!engine.world.game.over && ticks++ < 400000) engine.step(1);
+    expect(engine.world.game.over).toBe(true);
+    const paper = runNight({ seed: 2, hook: nightHook(2) })
+      .events.filter((e) => e.kind !== "reader_cards")
+      .map((e) => {
+        const { readerWhy: _why, ...rest } = e as typeof e & { readerWhy?: unknown };
+        return rest;
+      });
+    expect(sirensOf(engine.world)).toEqual([]);
+    expect(paper.length).toBe(996);
+    expect(set.game.night()!.events.length).toBe(996);
+    expect(text(set.game.night()!.events)).toBe(text(paper));
   }, LONG);
 });
 
