@@ -1,0 +1,921 @@
+{
+ "what": "Donnie's named pair (no head file changed) under 20 laugh mixes: faces' owner's laughPeak (STATED by him from his commit 5989bf68fd01277ff4e632ded97c7f7a6f68d8ab) with jawOpen and mouthUpperUpLeft/Right set to each pair; opening and gap against B1231 (3c)'s bars; the mustache seen from the front as parts of rest. The weights are the faces' owner's; this is a reading of the head files.",
+ "reader": "pipeline/heads/donnie/tripo/laugh_mix_scan.py at cc4ef5dc4bd5b8500cbb75b8c176d7e704d43cbf (mouth_rows.py, paint_front.py)",
+ "myRowsBarsOwnProposalNotRuled": {
+  "mustacheSeenMm2AsPartOfRest": 0.8,
+  "meanHeightAsPartOfRest": 0.71
+ },
+ "sheetF3ByMyMaskLaughOverRest": {
+  "px": 1.001,
+  "width": 1.134,
+  "meanHeight": 0.889
+ },
+ "film": {
+  "tool": "pipeline/heads/donnie/tripo/laugh_mix_scan.py",
+  "head": "donnie-head.film.glb",
+  "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+  "base": {
+   "jawOpen": 0.26,
+   "mouthSmileLeft": 1.0,
+   "mouthSmileRight": 1.0,
+   "cheekSquintLeft": 0.75,
+   "cheekSquintRight": 0.75,
+   "mouthLowerDownLeft": 0.5,
+   "mouthLowerDownRight": 0.5,
+   "mouthUpperUpLeft": 1.0,
+   "mouthUpperUpRight": 1.0,
+   "browOuterUpLeft": 0.34,
+   "browOuterUpRight": 0.38,
+   "browInnerUp": 0.36
+  },
+  "bars": {
+   "openingD": 0.295,
+   "gapD": 0.326
+  },
+  "DMm": 86.89,
+  "mixes": [
+   {
+    "jawOpen": 0.26,
+    "mouthUpperUp": 1.0,
+    "openingFaceMinusRestD": 0.3175,
+    "openingHolds": true,
+    "gapFaceMinusRestD": 0.3337,
+    "gapHolds": true,
+    "mustachesLowerEdgeUpMm": 19.18,
+    "lowerLipsBottomDownMm": 8.41,
+    "mustacheSeenMm2AsPartOfRest": 0.381,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.21
+   },
+   {
+    "jawOpen": 0.26,
+    "mouthUpperUp": 0.5,
+    "openingFaceMinusRestD": 0.2411,
+    "openingHolds": false,
+    "gapFaceMinusRestD": 0.2612,
+    "gapHolds": false,
+    "mustachesLowerEdgeUpMm": 12.48,
+    "lowerLipsBottomDownMm": 8.48,
+    "mustacheSeenMm2AsPartOfRest": 0.692,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.559
+   },
+   {
+    "jawOpen": 0.26,
+    "mouthUpperUp": 0.25,
+    "openingFaceMinusRestD": 0.203,
+    "openingHolds": false,
+    "gapFaceMinusRestD": 0.2238,
+    "gapHolds": false,
+    "mustachesLowerEdgeUpMm": 9.13,
+    "lowerLipsBottomDownMm": 8.51,
+    "mustacheSeenMm2AsPartOfRest": 0.819,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.726
+   },
+   {
+    "jawOpen": 0.26,
+    "mouthUpperUp": 0.0,
+    "openingFaceMinusRestD": 0.1648,
+    "openingHolds": false,
+    "gapFaceMinusRestD": 0.1836,
+    "gapHolds": false,
+    "mustachesLowerEdgeUpMm": 5.78,
+    "lowerLipsBottomDownMm": 8.54,
+    "mustacheSeenMm2AsPartOfRest": 0.93,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.875
+   },
+   {
+    "jawOpen": 0.4,
+    "mouthUpperUp": 1.0,
+    "openingFaceMinusRestD": 0.3745,
+    "openingHolds": true,
+    "gapFaceMinusRestD": 0.3913,
+    "gapHolds": true,
+    "mustachesLowerEdgeUpMm": 18.4,
+    "lowerLipsBottomDownMm": 14.15,
+    "mustacheSeenMm2AsPartOfRest": 0.422,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.245
+   },
+   {
+    "jawOpen": 0.4,
+    "mouthUpperUp": 0.5,
+    "openingFaceMinusRestD": 0.2982,
+    "openingHolds": true,
+    "gapFaceMinusRestD": 0.3188,
+    "gapHolds": false,
+    "mustachesLowerEdgeUpMm": 11.69,
+    "lowerLipsBottomDownMm": 14.22,
+    "mustacheSeenMm2AsPartOfRest": 0.726,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.6
+   },
+   {
+    "jawOpen": 0.4,
+    "mouthUpperUp": 0.25,
+    "openingFaceMinusRestD": 0.26,
+    "openingHolds": false,
+    "gapFaceMinusRestD": 0.2808,
+    "gapHolds": false,
+    "mustachesLowerEdgeUpMm": 8.34,
+    "lowerLipsBottomDownMm": 14.25,
+    "mustacheSeenMm2AsPartOfRest": 0.847,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.761
+   },
+   {
+    "jawOpen": 0.4,
+    "mouthUpperUp": 0.0,
+    "openingFaceMinusRestD": 0.2219,
+    "openingHolds": false,
+    "gapFaceMinusRestD": 0.2411,
+    "gapHolds": false,
+    "mustachesLowerEdgeUpMm": 4.99,
+    "lowerLipsBottomDownMm": 14.29,
+    "mustacheSeenMm2AsPartOfRest": 0.957,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.909
+   },
+   {
+    "jawOpen": 0.5,
+    "mouthUpperUp": 1.0,
+    "openingFaceMinusRestD": 0.4153,
+    "openingHolds": true,
+    "gapFaceMinusRestD": 0.4321,
+    "gapHolds": true,
+    "mustachesLowerEdgeUpMm": 17.84,
+    "lowerLipsBottomDownMm": 18.25,
+    "mustacheSeenMm2AsPartOfRest": 0.451,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.274
+   },
+   {
+    "jawOpen": 0.5,
+    "mouthUpperUp": 0.5,
+    "openingFaceMinusRestD": 0.339,
+    "openingHolds": true,
+    "gapFaceMinusRestD": 0.3596,
+    "gapHolds": true,
+    "mustachesLowerEdgeUpMm": 11.13,
+    "lowerLipsBottomDownMm": 18.32,
+    "mustacheSeenMm2AsPartOfRest": 0.747,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.627
+   },
+   {
+    "jawOpen": 0.5,
+    "mouthUpperUp": 0.25,
+    "openingFaceMinusRestD": 0.3008,
+    "openingHolds": true,
+    "gapFaceMinusRestD": 0.3217,
+    "gapHolds": false,
+    "mustachesLowerEdgeUpMm": 7.78,
+    "lowerLipsBottomDownMm": 18.35,
+    "mustacheSeenMm2AsPartOfRest": 0.867,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.787
+   },
+   {
+    "jawOpen": 0.5,
+    "mouthUpperUp": 0.0,
+    "openingFaceMinusRestD": 0.2626,
+    "openingHolds": false,
+    "gapFaceMinusRestD": 0.282,
+    "gapHolds": false,
+    "mustachesLowerEdgeUpMm": 4.43,
+    "lowerLipsBottomDownMm": 18.39,
+    "mustacheSeenMm2AsPartOfRest": 0.974,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.931
+   },
+   {
+    "jawOpen": 0.6,
+    "mouthUpperUp": 1.0,
+    "openingFaceMinusRestD": 0.4561,
+    "openingHolds": true,
+    "gapFaceMinusRestD": 0.473,
+    "gapHolds": true,
+    "mustachesLowerEdgeUpMm": 17.28,
+    "lowerLipsBottomDownMm": 22.35,
+    "mustacheSeenMm2AsPartOfRest": 0.475,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.302
+   },
+   {
+    "jawOpen": 0.6,
+    "mouthUpperUp": 0.5,
+    "openingFaceMinusRestD": 0.3797,
+    "openingHolds": true,
+    "gapFaceMinusRestD": 0.4005,
+    "gapHolds": true,
+    "mustachesLowerEdgeUpMm": 10.57,
+    "lowerLipsBottomDownMm": 22.42,
+    "mustacheSeenMm2AsPartOfRest": 0.767,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.654
+   },
+   {
+    "jawOpen": 0.6,
+    "mouthUpperUp": 0.25,
+    "openingFaceMinusRestD": 0.3416,
+    "openingHolds": true,
+    "gapFaceMinusRestD": 0.3631,
+    "gapHolds": true,
+    "mustachesLowerEdgeUpMm": 7.22,
+    "lowerLipsBottomDownMm": 22.46,
+    "mustacheSeenMm2AsPartOfRest": 0.884,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.81
+   },
+   {
+    "jawOpen": 0.6,
+    "mouthUpperUp": 0.0,
+    "openingFaceMinusRestD": 0.3034,
+    "openingHolds": true,
+    "gapFaceMinusRestD": 0.3228,
+    "gapHolds": false,
+    "mustachesLowerEdgeUpMm": 3.87,
+    "lowerLipsBottomDownMm": 22.49,
+    "mustacheSeenMm2AsPartOfRest": 0.991,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.956
+   },
+   {
+    "jawOpen": 0.7,
+    "mouthUpperUp": 1.0,
+    "openingFaceMinusRestD": 0.4968,
+    "openingHolds": true,
+    "gapFaceMinusRestD": 0.5144,
+    "gapHolds": true,
+    "mustachesLowerEdgeUpMm": 16.72,
+    "lowerLipsBottomDownMm": 26.45,
+    "mustacheSeenMm2AsPartOfRest": 0.496,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.332
+   },
+   {
+    "jawOpen": 0.7,
+    "mouthUpperUp": 0.5,
+    "openingFaceMinusRestD": 0.4205,
+    "openingHolds": true,
+    "gapFaceMinusRestD": 0.4419,
+    "gapHolds": true,
+    "mustachesLowerEdgeUpMm": 10.01,
+    "lowerLipsBottomDownMm": 26.52,
+    "mustacheSeenMm2AsPartOfRest": 0.783,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.681
+   },
+   {
+    "jawOpen": 0.7,
+    "mouthUpperUp": 0.25,
+    "openingFaceMinusRestD": 0.3823,
+    "openingHolds": true,
+    "gapFaceMinusRestD": 0.4039,
+    "gapHolds": true,
+    "mustachesLowerEdgeUpMm": 6.66,
+    "lowerLipsBottomDownMm": 26.56,
+    "mustacheSeenMm2AsPartOfRest": 0.899,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.836
+   },
+   {
+    "jawOpen": 0.7,
+    "mouthUpperUp": 0.0,
+    "openingFaceMinusRestD": 0.3441,
+    "openingHolds": true,
+    "gapFaceMinusRestD": 0.3637,
+    "gapHolds": true,
+    "mustachesLowerEdgeUpMm": 3.31,
+    "lowerLipsBottomDownMm": 26.59,
+    "mustacheSeenMm2AsPartOfRest": 1.004,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.98
+   }
+  ]
+ },
+ "rough": {
+  "tool": "pipeline/heads/donnie/tripo/laugh_mix_scan.py",
+  "head": "donnie-head.rough.glb",
+  "headSha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+  "base": {
+   "jawOpen": 0.26,
+   "mouthSmileLeft": 1.0,
+   "mouthSmileRight": 1.0,
+   "cheekSquintLeft": 0.75,
+   "cheekSquintRight": 0.75,
+   "mouthLowerDownLeft": 0.5,
+   "mouthLowerDownRight": 0.5,
+   "mouthUpperUpLeft": 1.0,
+   "mouthUpperUpRight": 1.0,
+   "browOuterUpLeft": 0.34,
+   "browOuterUpRight": 0.38,
+   "browInnerUp": 0.36
+  },
+  "bars": {
+   "openingD": 0.295,
+   "gapD": 0.326
+  },
+  "DMm": 86.89,
+  "mixes": [
+   {
+    "jawOpen": 0.26,
+    "mouthUpperUp": 1.0,
+    "openingFaceMinusRestD": 0.3058,
+    "openingHolds": true,
+    "gapFaceMinusRestD": 0.3366,
+    "gapHolds": true,
+    "mustachesLowerEdgeUpMm": 17.97,
+    "lowerLipsBottomDownMm": 8.61,
+    "mustacheSeenMm2AsPartOfRest": 0.555,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.253
+   },
+   {
+    "jawOpen": 0.26,
+    "mouthUpperUp": 0.5,
+    "openingFaceMinusRestD": 0.2387,
+    "openingHolds": false,
+    "gapFaceMinusRestD": 0.2578,
+    "gapHolds": false,
+    "mustachesLowerEdgeUpMm": 12.03,
+    "lowerLipsBottomDownMm": 8.71,
+    "mustacheSeenMm2AsPartOfRest": 0.804,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.612
+   },
+   {
+    "jawOpen": 0.26,
+    "mouthUpperUp": 0.25,
+    "openingFaceMinusRestD": 0.2051,
+    "openingHolds": false,
+    "gapFaceMinusRestD": 0.2187,
+    "gapHolds": false,
+    "mustachesLowerEdgeUpMm": 9.06,
+    "lowerLipsBottomDownMm": 8.76,
+    "mustacheSeenMm2AsPartOfRest": 0.914,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.779
+   },
+   {
+    "jawOpen": 0.26,
+    "mouthUpperUp": 0.0,
+    "openingFaceMinusRestD": 0.1715,
+    "openingHolds": false,
+    "gapFaceMinusRestD": 0.1778,
+    "gapHolds": false,
+    "mustachesLowerEdgeUpMm": 6.09,
+    "lowerLipsBottomDownMm": 8.81,
+    "mustacheSeenMm2AsPartOfRest": 1.011,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.935
+   },
+   {
+    "jawOpen": 0.4,
+    "mouthUpperUp": 1.0,
+    "openingFaceMinusRestD": 0.3618,
+    "openingHolds": true,
+    "gapFaceMinusRestD": 0.3924,
+    "gapHolds": true,
+    "mustachesLowerEdgeUpMm": 17.33,
+    "lowerLipsBottomDownMm": 14.11,
+    "mustacheSeenMm2AsPartOfRest": 0.593,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.291
+   },
+   {
+    "jawOpen": 0.4,
+    "mouthUpperUp": 0.5,
+    "openingFaceMinusRestD": 0.2947,
+    "openingHolds": false,
+    "gapFaceMinusRestD": 0.3136,
+    "gapHolds": false,
+    "mustachesLowerEdgeUpMm": 11.39,
+    "lowerLipsBottomDownMm": 14.22,
+    "mustacheSeenMm2AsPartOfRest": 0.839,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.649
+   },
+   {
+    "jawOpen": 0.4,
+    "mouthUpperUp": 0.25,
+    "openingFaceMinusRestD": 0.2611,
+    "openingHolds": false,
+    "gapFaceMinusRestD": 0.2745,
+    "gapHolds": false,
+    "mustachesLowerEdgeUpMm": 8.42,
+    "lowerLipsBottomDownMm": 14.27,
+    "mustacheSeenMm2AsPartOfRest": 0.946,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.814
+   },
+   {
+    "jawOpen": 0.4,
+    "mouthUpperUp": 0.0,
+    "openingFaceMinusRestD": 0.2275,
+    "openingHolds": false,
+    "gapFaceMinusRestD": 0.2336,
+    "gapHolds": false,
+    "mustachesLowerEdgeUpMm": 5.45,
+    "lowerLipsBottomDownMm": 14.32,
+    "mustacheSeenMm2AsPartOfRest": 1.042,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.969
+   },
+   {
+    "jawOpen": 0.5,
+    "mouthUpperUp": 1.0,
+    "openingFaceMinusRestD": 0.4018,
+    "openingHolds": true,
+    "gapFaceMinusRestD": 0.4327,
+    "gapHolds": true,
+    "mustachesLowerEdgeUpMm": 16.87,
+    "lowerLipsBottomDownMm": 18.05,
+    "mustacheSeenMm2AsPartOfRest": 0.619,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.319
+   },
+   {
+    "jawOpen": 0.5,
+    "mouthUpperUp": 0.5,
+    "openingFaceMinusRestD": 0.3347,
+    "openingHolds": true,
+    "gapFaceMinusRestD": 0.3533,
+    "gapHolds": true,
+    "mustachesLowerEdgeUpMm": 10.93,
+    "lowerLipsBottomDownMm": 18.15,
+    "mustacheSeenMm2AsPartOfRest": 0.863,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.675
+   },
+   {
+    "jawOpen": 0.5,
+    "mouthUpperUp": 0.25,
+    "openingFaceMinusRestD": 0.3011,
+    "openingHolds": true,
+    "gapFaceMinusRestD": 0.3136,
+    "gapHolds": false,
+    "mustachesLowerEdgeUpMm": 7.96,
+    "lowerLipsBottomDownMm": 18.2,
+    "mustacheSeenMm2AsPartOfRest": 0.969,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.839
+   },
+   {
+    "jawOpen": 0.5,
+    "mouthUpperUp": 0.0,
+    "openingFaceMinusRestD": 0.2675,
+    "openingHolds": false,
+    "gapFaceMinusRestD": 0.2733,
+    "gapHolds": false,
+    "mustachesLowerEdgeUpMm": 4.99,
+    "lowerLipsBottomDownMm": 18.26,
+    "mustacheSeenMm2AsPartOfRest": 1.063,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.992
+   },
+   {
+    "jawOpen": 0.6,
+    "mouthUpperUp": 1.0,
+    "openingFaceMinusRestD": 0.4418,
+    "openingHolds": true,
+    "gapFaceMinusRestD": 0.4724,
+    "gapHolds": true,
+    "mustachesLowerEdgeUpMm": 16.41,
+    "lowerLipsBottomDownMm": 21.98,
+    "mustacheSeenMm2AsPartOfRest": 0.643,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.346
+   },
+   {
+    "jawOpen": 0.6,
+    "mouthUpperUp": 0.5,
+    "openingFaceMinusRestD": 0.3747,
+    "openingHolds": true,
+    "gapFaceMinusRestD": 0.3936,
+    "gapHolds": true,
+    "mustachesLowerEdgeUpMm": 10.47,
+    "lowerLipsBottomDownMm": 22.09,
+    "mustacheSeenMm2AsPartOfRest": 0.887,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.701
+   },
+   {
+    "jawOpen": 0.6,
+    "mouthUpperUp": 0.25,
+    "openingFaceMinusRestD": 0.3411,
+    "openingHolds": true,
+    "gapFaceMinusRestD": 0.3533,
+    "gapHolds": true,
+    "mustachesLowerEdgeUpMm": 7.5,
+    "lowerLipsBottomDownMm": 22.14,
+    "mustacheSeenMm2AsPartOfRest": 0.991,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.864
+   },
+   {
+    "jawOpen": 0.6,
+    "mouthUpperUp": 0.0,
+    "openingFaceMinusRestD": 0.3075,
+    "openingHolds": true,
+    "gapFaceMinusRestD": 0.313,
+    "gapHolds": false,
+    "mustachesLowerEdgeUpMm": 4.53,
+    "lowerLipsBottomDownMm": 22.19,
+    "mustacheSeenMm2AsPartOfRest": 1.082,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 1.015
+   },
+   {
+    "jawOpen": 0.7,
+    "mouthUpperUp": 1.0,
+    "openingFaceMinusRestD": 0.4818,
+    "openingHolds": true,
+    "gapFaceMinusRestD": 0.5115,
+    "gapHolds": true,
+    "mustachesLowerEdgeUpMm": 15.95,
+    "lowerLipsBottomDownMm": 25.92,
+    "mustacheSeenMm2AsPartOfRest": 0.666,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.375
+   },
+   {
+    "jawOpen": 0.7,
+    "mouthUpperUp": 0.5,
+    "openingFaceMinusRestD": 0.4147,
+    "openingHolds": true,
+    "gapFaceMinusRestD": 0.4333,
+    "gapHolds": true,
+    "mustachesLowerEdgeUpMm": 10.01,
+    "lowerLipsBottomDownMm": 26.02,
+    "mustacheSeenMm2AsPartOfRest": 0.909,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.727
+   },
+   {
+    "jawOpen": 0.7,
+    "mouthUpperUp": 0.25,
+    "openingFaceMinusRestD": 0.3811,
+    "openingHolds": true,
+    "gapFaceMinusRestD": 0.3936,
+    "gapHolds": true,
+    "mustachesLowerEdgeUpMm": 7.04,
+    "lowerLipsBottomDownMm": 26.07,
+    "mustacheSeenMm2AsPartOfRest": 1.01,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 0.888
+   },
+   {
+    "jawOpen": 0.7,
+    "mouthUpperUp": 0.0,
+    "openingFaceMinusRestD": 0.3476,
+    "openingHolds": true,
+    "gapFaceMinusRestD": 0.3527,
+    "gapHolds": true,
+    "mustachesLowerEdgeUpMm": 4.08,
+    "lowerLipsBottomDownMm": 26.13,
+    "mustacheSeenMm2AsPartOfRest": 1.102,
+    "mustachesMeanHeightOverTheMiddleHalfAsPartOfRest": 1.038
+   }
+  ]
+ },
+ "sheet": {
+  "tool": "pipeline/heads/donnie/tripo/lot_sheet.py",
+  "says": "Donnie, the named pair (no head file changed) under three laugh mixes, the columns by lot, the approved sheet's laugh at the left of each row; film above, rough below; 26.3 degrees",
+  "sheet": "donnie_laugh_one_head_file_three_mixes_by_lot_26.3_degrees.png",
+  "sha256": "91c1340a07b8b884d1750715be3e33da35ffbc6e32eb6bf284e379974668ddc3",
+  "px": [
+   2418,
+   1166
+  ],
+  "columns": 3,
+  "columnsOrder": "drawn by lot once, the same in every row; the key is not in the repo",
+  "rowsTopToBottom": [
+   {
+    "says": "film, 26.3 degrees from the seat, the look held on the player, second drawer (llvmpipe): the named film head under three laugh mixes",
+    "tier": "film",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "box": [
+     520,
+     230,
+     820,
+     520
+    ],
+    "enlargedTimes": 2,
+    "cellPx": [
+     600,
+     580
+    ],
+    "left": {
+     "says": "the approved sheet F3's laugh (a /tmp copy, sha256 0fdc9fa0...), not in the lot",
+     "still": "F3.png",
+     "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+     "box": [
+      1557,
+      250,
+      2064,
+      740
+     ],
+     "broughtToPx": [
+      600,
+      580
+     ]
+    }
+   },
+   {
+    "says": "rough, 26.3 degrees from the seat, the look held on the player, second drawer (llvmpipe): the named rough head under three laugh mixes",
+    "tier": "rough",
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "box": [
+     520,
+     230,
+     820,
+     520
+    ],
+    "enlargedTimes": 2,
+    "cellPx": [
+     600,
+     580
+    ],
+    "left": {
+     "says": "the approved sheet F3's laugh (a /tmp copy, sha256 0fdc9fa0...), not in the lot",
+     "still": "F3.png",
+     "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+     "box": [
+      1557,
+      250,
+      2064,
+      740
+     ],
+     "broughtToPx": [
+      600,
+      580
+     ]
+    }
+   }
+  ],
+  "checkout": {
+   "commit": "f09537558fc4a9799ea2203cf0bade71c09c86f4",
+   "filesThatDifferFromTheCommit": 0
+  },
+  "lightsByRow": {
+   "film, film, 26.3 degrees from the seat, the look held on the player, second drawer (llvmpipe): the named film head under three laugh mixes": [
+    {
+     "castsShadow": true,
+     "colour": "#ffe6c2",
+     "kind": "SpotLight",
+     "name": "world.light.man-top-sal",
+     "placeM": [
+      0,
+      2.51,
+      -0.76
+     ],
+     "seen": true,
+     "strength": 6.2
+    },
+    {
+     "castsShadow": false,
+     "colour": "#ffe6c2",
+     "kind": "SpotLight",
+     "name": "world.light.man-fill-sal",
+     "placeM": [
+      0,
+      1.27,
+      0.25
+     ],
+     "seen": true,
+     "strength": 1.88
+    },
+    {
+     "castsShadow": true,
+     "colour": "#ffe6c2",
+     "kind": "SpotLight",
+     "name": "world.light.man-top-vince",
+     "placeM": [
+      -0.76,
+      2.51,
+      0
+     ],
+     "seen": true,
+     "strength": 6.2
+    },
+    {
+     "castsShadow": false,
+     "colour": "#ffe6c2",
+     "kind": "SpotLight",
+     "name": "world.light.man-fill-vince",
+     "placeM": [
+      0.25,
+      1.27,
+      0
+     ],
+     "seen": true,
+     "strength": 1.88
+    },
+    {
+     "castsShadow": true,
+     "colour": "#ffe6c2",
+     "kind": "SpotLight",
+     "name": "world.light.man-top-donnie",
+     "placeM": [
+      0.76,
+      2.51,
+      0
+     ],
+     "seen": true,
+     "strength": 6.2
+    },
+    {
+     "castsShadow": false,
+     "colour": "#ffe6c2",
+     "kind": "SpotLight",
+     "name": "world.light.man-fill-donnie",
+     "placeM": [
+      -0.25,
+      1.27,
+      0
+     ],
+     "seen": true,
+     "strength": 1.88
+    },
+    {
+     "castsShadow": true,
+     "colour": "#ffe6c2",
+     "kind": "SpotLight",
+     "name": "world.light.lamp",
+     "placeM": [
+      -0.007,
+      1.61,
+      -0.027
+     ],
+     "seen": true,
+     "strength": 4.1074
+    },
+    {
+     "castsShadow": false,
+     "colour": "#ff3d8c",
+     "kind": "PointLight",
+     "name": "world.light.neon",
+     "placeM": [
+      1.27,
+      1.83,
+      -2.77
+     ],
+     "seen": true,
+     "strength": 11.94
+    },
+    {
+     "castsShadow": false,
+     "colour": "#6a5a4a",
+     "kind": "HemisphereLight",
+     "name": "world.light.fill",
+     "placeM": [
+      0,
+      1,
+      0
+     ],
+     "seen": true,
+     "strength": 1.5
+    },
+    {
+     "castsShadow": false,
+     "colour": "#ffe6c2",
+     "kind": "HemisphereLight",
+     "name": "world.light.lamp-bounce",
+     "placeM": [
+      0,
+      1,
+      0
+     ],
+     "seen": true,
+     "strength": 1.176
+    }
+   ],
+   "rough, rough, 26.3 degrees from the seat, the look held on the player, second drawer (llvmpipe): the named rough head under three laugh mixes": [
+    {
+     "castsShadow": false,
+     "colour": "#ffe6c2",
+     "kind": "SpotLight",
+     "name": "world.light.man-top-sal",
+     "placeM": [
+      0,
+      2.51,
+      -0.76
+     ],
+     "seen": true,
+     "strength": 6.2
+    },
+    {
+     "castsShadow": false,
+     "colour": "#ffe6c2",
+     "kind": "SpotLight",
+     "name": "world.light.man-fill-sal",
+     "placeM": [
+      0,
+      1.27,
+      0.25
+     ],
+     "seen": true,
+     "strength": 1.88
+    },
+    {
+     "castsShadow": false,
+     "colour": "#ffe6c2",
+     "kind": "SpotLight",
+     "name": "world.light.man-top-vince",
+     "placeM": [
+      -0.76,
+      2.51,
+      0
+     ],
+     "seen": true,
+     "strength": 6.2
+    },
+    {
+     "castsShadow": false,
+     "colour": "#ffe6c2",
+     "kind": "SpotLight",
+     "name": "world.light.man-fill-vince",
+     "placeM": [
+      0.25,
+      1.27,
+      0
+     ],
+     "seen": true,
+     "strength": 1.88
+    },
+    {
+     "castsShadow": false,
+     "colour": "#ffe6c2",
+     "kind": "SpotLight",
+     "name": "world.light.man-top-donnie",
+     "placeM": [
+      0.76,
+      2.51,
+      0
+     ],
+     "seen": true,
+     "strength": 6.2
+    },
+    {
+     "castsShadow": false,
+     "colour": "#ffe6c2",
+     "kind": "SpotLight",
+     "name": "world.light.man-fill-donnie",
+     "placeM": [
+      -0.25,
+      1.27,
+      0
+     ],
+     "seen": true,
+     "strength": 1.88
+    },
+    {
+     "castsShadow": true,
+     "colour": "#ffe6c2",
+     "kind": "SpotLight",
+     "name": "world.light.lamp",
+     "placeM": [
+      0,
+      1.61,
+      0
+     ],
+     "seen": true,
+     "strength": 4.1074
+    },
+    {
+     "castsShadow": false,
+     "colour": "#ff3d8c",
+     "kind": "PointLight",
+     "name": "world.light.neon",
+     "placeM": [
+      1.27,
+      1.83,
+      -2.77
+     ],
+     "seen": true,
+     "strength": 11.94
+    },
+    {
+     "castsShadow": false,
+     "colour": "#6a5a4a",
+     "kind": "HemisphereLight",
+     "name": "world.light.fill",
+     "placeM": [
+      0,
+      1,
+      0
+     ],
+     "seen": true,
+     "strength": 1.5
+    },
+    {
+     "castsShadow": false,
+     "colour": "#ffe6c2",
+     "kind": "HemisphereLight",
+     "name": "world.light.lamp-bounce",
+     "placeM": [
+      0,
+      1,
+      0
+     ],
+     "seen": true,
+     "strength": 1.176
+    }
+   ]
+  },
+  "lightsSay": "each row is one frame of the page and its cells stand in one light; the film tier's lamp sways, so its place differs from one row's frame to the next and is written row by row",
+  "headFilesDrawnSortedSha256": [
+   "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56"
+  ],
+  "keySha256": "05ed54c4c8f68d0e41d4f5cb13eb58ce315a9077d8c5a8935a9874172a5918a9"
+ }
+}
