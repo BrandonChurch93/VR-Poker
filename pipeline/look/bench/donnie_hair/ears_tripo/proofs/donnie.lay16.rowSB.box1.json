@@ -1,0 +1,64 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/crown_along_share.py",
+ "box": [
+  1170,
+  600,
+  1260,
+  760
+ ],
+ "finePx": 1.0,
+ "broadPx": 10.0,
+ "hairPx": "lum under 100 and red under 140, worn in 3 px",
+ "stills": {
+  "his": {
+   "still": "his.rough.x3.rest.rest.png",
+   "stillSha256": "f5bdec70c808cbce1b6fbf0685adce3eb24052b65d70df8af67b2ffae72e0dce",
+   "hairPx": 9704,
+   "alongShare": 0.0205,
+   "hairPxWhereTheWayIsPlain": 9704,
+   "alongShare_whereTheWayIsPlain": 0.0205,
+   "fineOneWayness_weighedMean": 0.9708,
+   "meanSlopeStrength": 5.841
+  },
+  "landed": {
+   "still": "landed.rough.x3.rest.rest.png",
+   "stillSha256": "8ebc0c7aa5ec54792a9a5903eb2a56919176077a360334067eafdf380d2b7544",
+   "hairPx": 9812,
+   "alongShare": 0.0422,
+   "hairPxWhereTheWayIsPlain": 9681,
+   "alongShare_whereTheWayIsPlain": 0.0417,
+   "fineOneWayness_weighedMean": 0.9261,
+   "meanSlopeStrength": 6.419
+  },
+  "sa4fhr97": {
+   "still": "sa4fhr97.rough.x3.rest.rest.png",
+   "stillSha256": "4b59b4aefc96ec91c79e491720e13deb29e44a0794f91be4d3b89216f2655278",
+   "hairPx": 9812,
+   "alongShare": 0.0203,
+   "hairPxWhereTheWayIsPlain": 9660,
+   "alongShare_whereTheWayIsPlain": 0.0191,
+   "fineOneWayness_weighedMean": 0.9678,
+   "meanSlopeStrength": 5.707
+  },
+  "sa4fhr97r11": {
+   "still": "sa4fhr97r11.rough.x3.rest.rest.png",
+   "stillSha256": "d767b3daca7366cdca4edae072f04bd3938fabe8f6fb6f360b72a7990bc53db8",
+   "hairPx": 9812,
+   "alongShare": 0.0215,
+   "hairPxWhereTheWayIsPlain": 9637,
+   "alongShare_whereTheWayIsPlain": 0.0201,
+   "fineOneWayness_weighedMean": 0.9663,
+   "meanSlopeStrength": 5.572
+  },
+  "sa4fhr97r12": {
+   "still": "sa4fhr97r12.rough.x3.rest.rest.png",
+   "stillSha256": "32960043d3b23281ac407372d33f12652d29454a3025a35950ab58da94a057ef",
+   "hairPx": 9811,
+   "alongShare": 0.0231,
+   "hairPxWhereTheWayIsPlain": 9623,
+   "alongShare_whereTheWayIsPlain": 0.0212,
+   "fineOneWayness_weighedMean": 0.965,
+   "meanSlopeStrength": 5.395
+  }
+ }
+}

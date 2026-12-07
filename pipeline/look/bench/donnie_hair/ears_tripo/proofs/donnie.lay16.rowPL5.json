@@ -1,0 +1,395 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/pleats_mean_turn_row.py",
+ "boxes": [
+  [
+   1170,
+   400,
+   1400,
+   670
+  ],
+  [
+   650,
+   300,
+   1050,
+   620
+  ]
+ ],
+ "sidePx": 4,
+ "endsPx": 3,
+ "leastEdgePx": 12,
+ "movePx": 10,
+ "hairLumUnder": 90,
+ "insetPx": 3,
+ "gradSigmaPx": 1.0,
+ "tensorSigmaPx": 2.0,
+ "coherenceAtLeast": 0.5,
+ "energyAtLeast": 4.0,
+ "kinds": {
+  "sa4fhr97r11": {
+   "stills": [
+    {
+     "still": "sa4fhr97r11.rough.x3.rest.rest.png",
+     "stillSha256": "d767b3daca7366cdca4edae072f04bd3938fabe8f6fb6f360b72a7990bc53db8",
+     "box": [
+      1170,
+      400,
+      1400,
+      670
+     ],
+     "stillsOwnHead": {
+      "file": "/tmp/earp/d2/sa4fhr97r11.glb",
+      "sha256": "a37bf0a6bc1deb96a166a68813f386fe8f5ff10075702b7190b4b859ad093563",
+      "bytes": 3542328
+     },
+     "edgesOf": "sa4fhr97r11.glb",
+     "edgesOfSha256": "a37bf0a6bc1deb96a166a68813f386fe8f5ff10075702b7190b4b859ad093563",
+     "camera": {
+      "name": "x3",
+      "placeM": [
+       0,
+       1.25,
+       0.898
+      ],
+      "aimM": [
+       0.698,
+       1.32,
+       0.041
+      ],
+      "fovDeg": 26.3
+     },
+     "view": {
+      "name": "rest",
+      "yaw": 0,
+      "pitch": 0
+     },
+     "forward": [
+      -1,
+      0,
+      -0.0001
+     ],
+     "checkout": {
+      "commit": "6de2ef3303c51553d56e670cb9c3acc4440c6077",
+      "filesThatDifferFromTheCommit": 0
+     },
+     "rowsWithAHairCornerDrawnInTheBox": 226,
+     "edgesRead": 321,
+     "standAgreement_hairPxOnHairRows": 0.992,
+     "placesAcrossAnEdge": 2357,
+     "placesInsideARow": 9095,
+     "meanTurnAcrossDeg": 6.251,
+     "meanTurnInsideDeg": 6.447,
+     "PL5": 0.969,
+     "theEightMovedReadings": [
+      0.964,
+      0.93,
+      0.953,
+      0.98,
+      0.925,
+      1.122,
+      0.967,
+      0.962
+     ],
+     "movedLeast": 0.925,
+     "movedMost": 1.122,
+     "placesInsideByMove": [
+      774,
+      1055,
+      1480,
+      1165,
+      1204,
+      963,
+      1356,
+      1098
+     ]
+    },
+    {
+     "still": "sa4fhr97r11.rough.x3.rest.toPlayer.png",
+     "stillSha256": "7a7fd56f3418d9bd3fd34243761886a2cdfd4e3ea052ef91a707eba25a5b8830",
+     "box": [
+      650,
+      300,
+      1050,
+      620
+     ],
+     "stillsOwnHead": {
+      "file": "/tmp/earp/d2/sa4fhr97r11.glb",
+      "sha256": "a37bf0a6bc1deb96a166a68813f386fe8f5ff10075702b7190b4b859ad093563",
+      "bytes": 3542328
+     },
+     "edgesOf": "sa4fhr97r11.glb",
+     "edgesOfSha256": "a37bf0a6bc1deb96a166a68813f386fe8f5ff10075702b7190b4b859ad093563",
+     "camera": {
+      "name": "x3",
+      "placeM": [
+       0,
+       1.25,
+       0.898
+      ],
+      "aimM": [
+       0.698,
+       1.32,
+       0.041
+      ],
+      "fovDeg": 26.3
+     },
+     "view": {
+      "name": "toPlayer",
+      "yaw": 30.09,
+      "pitch": 0.55
+     },
+     "forward": [
+      -0.8652,
+      -0.0096,
+      0.5014
+     ],
+     "checkout": {
+      "commit": "6de2ef3303c51553d56e670cb9c3acc4440c6077",
+      "filesThatDifferFromTheCommit": 0
+     },
+     "rowsWithAHairCornerDrawnInTheBox": 370,
+     "edgesRead": 481,
+     "standAgreement_hairPxOnHairRows": 0.8325,
+     "placesAcrossAnEdge": 426,
+     "placesInsideARow": 2163,
+     "meanTurnAcrossDeg": 16.45,
+     "meanTurnInsideDeg": 17.366,
+     "PL5": 0.947,
+     "theEightMovedReadings": [
+      1.185,
+      0.9,
+      1.071,
+      0.823,
+      0.876,
+      1.052,
+      0.857,
+      0.885
+     ],
+     "movedLeast": 0.823,
+     "movedMost": 1.185,
+     "placesInsideByMove": [
+      298,
+      232,
+      327,
+      239,
+      343,
+      223,
+      240,
+      261
+     ]
+    }
+   ],
+   "together": {
+    "placesAcrossAnEdge": 2783,
+    "placesInsideARow": 11258,
+    "meanTurnAcrossDeg": 7.812,
+    "meanTurnInsideDeg": 8.545,
+    "PL5": 0.914,
+    "theEightMovedReadings": [
+     0.915,
+     0.887,
+     0.959,
+     0.898,
+     0.829,
+     1.047,
+     0.933,
+     0.886
+    ],
+    "movedLeast": 0.829,
+    "movedMost": 1.047,
+    "placesInsideByMove": [
+     1072,
+     1287,
+     1807,
+     1404,
+     1547,
+     1186,
+     1596,
+     1359
+    ]
+   }
+  },
+  "sa4fhr97r12": {
+   "stills": [
+    {
+     "still": "sa4fhr97r12.rough.x3.rest.rest.png",
+     "stillSha256": "32960043d3b23281ac407372d33f12652d29454a3025a35950ab58da94a057ef",
+     "box": [
+      1170,
+      400,
+      1400,
+      670
+     ],
+     "stillsOwnHead": {
+      "file": "/tmp/earp/d2/sa4fhr97r12.glb",
+      "sha256": "988b141317a8a3c841e661b076dc57cc87e64c9de41df259e91377f89b1e18a8",
+      "bytes": 3542328
+     },
+     "edgesOf": "sa4fhr97r12.glb",
+     "edgesOfSha256": "988b141317a8a3c841e661b076dc57cc87e64c9de41df259e91377f89b1e18a8",
+     "camera": {
+      "name": "x3",
+      "placeM": [
+       0,
+       1.25,
+       0.898
+      ],
+      "aimM": [
+       0.698,
+       1.32,
+       0.041
+      ],
+      "fovDeg": 26.3
+     },
+     "view": {
+      "name": "rest",
+      "yaw": 0,
+      "pitch": 0
+     },
+     "forward": [
+      -1,
+      0,
+      -0.0001
+     ],
+     "checkout": {
+      "commit": "6de2ef3303c51553d56e670cb9c3acc4440c6077",
+      "filesThatDifferFromTheCommit": 0
+     },
+     "rowsWithAHairCornerDrawnInTheBox": 226,
+     "edgesRead": 321,
+     "standAgreement_hairPxOnHairRows": 0.992,
+     "placesAcrossAnEdge": 2394,
+     "placesInsideARow": 9145,
+     "meanTurnAcrossDeg": 6.307,
+     "meanTurnInsideDeg": 6.383,
+     "PL5": 0.988,
+     "theEightMovedReadings": [
+      0.989,
+      0.95,
+      0.968,
+      0.993,
+      0.951,
+      1.131,
+      0.985,
+      0.985
+     ],
+     "movedLeast": 0.95,
+     "movedMost": 1.131,
+     "placesInsideByMove": [
+      770,
+      1070,
+      1480,
+      1173,
+      1215,
+      971,
+      1356,
+      1110
+     ]
+    },
+    {
+     "still": "sa4fhr97r12.rough.x3.rest.toPlayer.png",
+     "stillSha256": "c92bfa5c6a18d9e18d00cb758981673dbf921ed17aa616e11d0242f48bc7bdbe",
+     "box": [
+      650,
+      300,
+      1050,
+      620
+     ],
+     "stillsOwnHead": {
+      "file": "/tmp/earp/d2/sa4fhr97r12.glb",
+      "sha256": "988b141317a8a3c841e661b076dc57cc87e64c9de41df259e91377f89b1e18a8",
+      "bytes": 3542328
+     },
+     "edgesOf": "sa4fhr97r12.glb",
+     "edgesOfSha256": "988b141317a8a3c841e661b076dc57cc87e64c9de41df259e91377f89b1e18a8",
+     "camera": {
+      "name": "x3",
+      "placeM": [
+       0,
+       1.25,
+       0.898
+      ],
+      "aimM": [
+       0.698,
+       1.32,
+       0.041
+      ],
+      "fovDeg": 26.3
+     },
+     "view": {
+      "name": "toPlayer",
+      "yaw": 30.09,
+      "pitch": 0.55
+     },
+     "forward": [
+      -0.8652,
+      -0.0096,
+      0.5014
+     ],
+     "checkout": {
+      "commit": "6de2ef3303c51553d56e670cb9c3acc4440c6077",
+      "filesThatDifferFromTheCommit": 0
+     },
+     "rowsWithAHairCornerDrawnInTheBox": 370,
+     "edgesRead": 481,
+     "standAgreement_hairPxOnHairRows": 0.8325,
+     "placesAcrossAnEdge": 426,
+     "placesInsideARow": 2163,
+     "meanTurnAcrossDeg": 16.45,
+     "meanTurnInsideDeg": 17.366,
+     "PL5": 0.947,
+     "theEightMovedReadings": [
+      1.185,
+      0.9,
+      1.071,
+      0.823,
+      0.876,
+      1.052,
+      0.857,
+      0.885
+     ],
+     "movedLeast": 0.823,
+     "movedMost": 1.185,
+     "placesInsideByMove": [
+      298,
+      232,
+      327,
+      239,
+      343,
+      223,
+      240,
+      261
+     ]
+    }
+   ],
+   "together": {
+    "placesAcrossAnEdge": 2820,
+    "placesInsideARow": 11308,
+    "meanTurnAcrossDeg": 7.839,
+    "meanTurnInsideDeg": 8.484,
+    "PL5": 0.924,
+    "theEightMovedReadings": [
+     0.925,
+     0.9,
+     0.966,
+     0.905,
+     0.842,
+     1.052,
+     0.941,
+     0.899
+    ],
+    "movedLeast": 0.842,
+    "movedMost": 1.052,
+    "placesInsideByMove": [
+     1068,
+     1302,
+     1807,
+     1412,
+     1558,
+     1194,
+     1596,
+     1371
+    ]
+   }
+  }
+ }
+}
