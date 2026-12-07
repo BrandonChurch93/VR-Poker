@@ -180,8 +180,11 @@ export const faceAt = (input: FaceInput): Face => {
     const bounds = seatHeadYawBounds(input.seat);
     if (bounds) {
       const total = finalHeadYaw + look.shoulders.yaw;
-      if (total < bounds.lo) finalHeadYaw = bounds.lo - look.shoulders.yaw;
-      else if (total > bounds.hi) finalHeadYaw = bounds.hi - look.shoulders.yaw;
+      if (total < bounds.lo || total > bounds.hi) {
+        const clamped = total < bounds.lo ? bounds.lo : bounds.hi;
+        const targetTotal = total + (clamped - total) * bounds.weight;
+        finalHeadYaw = targetTotal - look.shoulders.yaw;
+      }
     }
   }
 
