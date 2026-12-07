@@ -1,0 +1,83 @@
+{
+  "made": "Dec 6, 2026, 6:34 PM MT",
+  "agent": "lead",
+  "commit": "7ad5b56a5190ec66cddbd0893394bdbb8216523e",
+  "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+  "lookSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "changes": 0,
+  "tier": "film",
+  "format": {
+    "width": 2720,
+    "height": 1530
+  },
+  "seed": 1987,
+  "what": "the house card open on one tab, in the left hand, from the player's eyes",
+  "view": "eyes",
+  "frame": 394,
+  "take": {
+    "preset": "shop.card.held",
+    "ticks": 789,
+    "sha256": "4796c66803ab1e4271aeae0d517724e234299387f3b6ed4f62d9cbd0609e9dfa",
+    "script": [
+      {
+        "tick": 659,
+        "presses": [
+          "shop.category:Buy it again"
+        ]
+      }
+    ]
+  },
+  "worldShop": {
+    "cardOpen": true,
+    "card": {
+      "view": "grid",
+      "category": "Buy it again",
+      "selected": null,
+      "hovered": null,
+      "focus": null,
+      "dollars": 200
+    }
+  },
+  "lamp": {
+    "on": true,
+    "level": 1,
+    "pulls": 0
+  },
+  "cardHeldBy": "left",
+  "cardDrawnAt": {
+    "shown": true,
+    "centre": [
+      -0.075,
+      0.99,
+      0.47
+    ],
+    "scale": 1
+  },
+  "leftWrist": [
+    -0.0691086,
+    0.8598388,
+    0.5037774
+  ],
+  "loadSeconds": 22.13,
+  "drawSeconds": 384.22,
+  "cutFrom": {
+    "still": "card.tab1.buy-it-again.film.png",
+    "stillSha256": "18d2954c5b4ae6db6a331120330c505233bba6c052a5a420f8bdcf0034316193",
+    "box": [
+      1130,
+      612,
+      1590,
+      912
+    ],
+    "lossless": true
+  }
+}
