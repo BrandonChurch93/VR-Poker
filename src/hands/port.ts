@@ -27,6 +27,8 @@ export interface ThingShape {
   step?: number;
   /** Where it is now, as world.things says. */
   where: string;
+  /** Whose it is, as world.things says (a seat's name, "pot", null). A port that does not say: nobody's. */
+  owner?: string | null;
 }
 /** A solid the clay hand cannot enter: a ball (a man's head, his body) or the inside of a box (the room). */
 export type Solid = { kind: "ball"; name: string; c: Vec3; r: number } | { kind: "room"; name: string; min: Vec3; max: Vec3 };

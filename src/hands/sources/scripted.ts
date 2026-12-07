@@ -137,7 +137,7 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
         const shape = port.shape(world, step.thing);
         if (!shape) return skip(step);
         const pose = graspPose(step.hand, c, shape);
-        const phases = take(step.hand, shape, pose, undefined, takenOff(world, step.hand, shape, pose));
+        const phases = take(step.hand, shape, pose, fromOver(step.hand, shape), takenOff(world, step.hand, shape, pose));
         // (phases[1] is the reach to the grip: see overWhatStands)
         if (phases[1]) phases[1] = overWhatStands(world, step.hand, phases[1], shape.id);
         return phases;
@@ -303,6 +303,24 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
       }
     }
   };
+  /**
+   * A THING THAT STANDS IS COME TO FROM OVER IT (the lead's B2816, 1). MEASURED before this, on a merge with the
+   * join's 0d91cf4e, night.later, seed 1987, tests/hands.take-standing.test.ts: a take of the player's own glass
+   * (left hand, right hand), of a bought glass, of the bought camera and of the bought ball held the thing 0 ticks
+   * with the hold asked on 432 to 452 ticks, and a bought lighter was held but pushed 65 mm first. The way to the
+   * grasp was one reach with an arc of 20 mm and a tenth to a sixth of its length: the open hand's solid swept
+   * into the thing, which lay 72 to 209 mm from where it stood when the fingers closed (the palm's point 0.060 to
+   * 0.164 m off its body; a closing hand reaches 0.042 m, tuning.ts grabReachM). The grip table had every one of
+   * them as "fist" and the table gave each to the hand's reach: neither was the cause.
+   * The grasp of a thing the whole hand takes is now come to from straight over it, the open hand TAKE_OVER_CLEAR_M
+   * over the thing's top, then straight down (the `from` of take, below), and the thing is lifted the same way.
+   * NOT the roll and not the keys: the player's script takes both today, held, and a second reach draws three more
+   * numbers from the stream, which would move every line of the night after it (ruling B1105). Not a stack and not
+   * a flat thing: those are pinched.
+   */
+  const TAKE_OVER_CLEAR_M = 0.04;
+  const fromOver = (hand: HandSide, shape: ThingShape): Vec3 | undefined =>
+    !shape.flat && shape.kind !== "roll" && shape.kind !== "keys" && gripFor(hand, shape).name === "fist" ? [0, 2 * shape.halfHeight + TAKE_OVER_CLEAR_M, 0] : undefined;
   const skip = (step: ScriptStep): Phase[] => {
     skipped.push(`${s.tick}: ${JSON.stringify(step)}`);
     return [];
