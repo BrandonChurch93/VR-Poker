@@ -2,7 +2,7 @@
 """The strand count's forecasts, row by row over the whole hair (Donnie, after SB2's corner was read), and a TRIAL that re-fits them. Trial copies only; nothing bound.
 
   READ   python3 -B flow_forecast_refit.py --head head.glb --json out.json
-  TRIAL  python3 -B flow_forecast_refit.py --head head.glb --refit trial.glb --json out.json [--lamC 0.3] [--lamN 0.002] [--zone x0,x1,y0,y1,z0,z1] [--noNormal]
+  TRIAL  python3 -B flow_forecast_refit.py --head head.glb --refit trial.glb --json out.json [--lamC 0.3] [--lamN 0.002] [--zone x0,x1,y0,y1,z0,z1] [--noNormal] [--onlyOff deg]
 
 THE DRAW (src/faces/strand-tile.ts lines 10, 11): at a px of a three-point row the count is c = mix(c_i - G_i . P_i) + mix(G_i) . P = the mix, by the px's place,
 of each point's own straight forecast f_i(P) = c_i + G_i . (P - P_i) (c_i = `_FLOW`, G_i = `_FLOWG`). Where the three forecasts agree at P the count's slope in
@@ -16,7 +16,8 @@ TRIAL: every hair point (or those inside --zone, mm) takes a change dc of its co
 normal (N x G, the file's way AT the point, is not changed by it). Least squares: at each all-hair row's middle the three forecasts agree (2 lines a row), at
 each shared edge's middle the forecasts of its two points and of the two rows' third points agree (3 lines an edge), points at one place keep one count; against
 --lamC x dc and --lamN x a (the cost of a change: dc of 1 mm costs as a disagreement of lamC mm; a of 1 as lamN metres). No point, row, normal, texel or
-unwrapping changes; only `_FLOW` and `_FLOWG` of hair points. Told: the same READ before and after, and the changes' sizes.
+unwrapping changes; only `_FLOW` and `_FLOWG` of hair points. --onlyOff deg (fg3): only the points of all-hair rows whose drawn way stands over deg off the
+file's way at the row's middle (as read BEFORE) are let free; every other hair point is held as it is. Told: the same READ before and after, and the changes' sizes.
 """
 import sys, os, json, argparse, hashlib
 import numpy as np
@@ -60,7 +61,7 @@ def read(P, Th, c, G, zone_of):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--json', required=True); ap.add_argument('--refit'); ap.add_argument('--lamC', type=float, default=0.3); ap.add_argument('--lamN', type=float, default=0.002)
-    ap.add_argument('--zone'); ap.add_argument('--noNormal', action='store_true'); ap.add_argument('--mesh', default='head'); ap.add_argument('--hair', type=int, default=6); a = ap.parse_args()
+    ap.add_argument('--zone'); ap.add_argument('--noNormal', action='store_true'); ap.add_argument('--onlyOff', type=float); ap.add_argument('--mesh', default='head'); ap.add_argument('--hair', type=int, default=6); a = ap.parse_args()
     J, B = g.load(a.head); mi, pr = g.mesh(J, B, a.mesh); M = g.read_mesh(J, B, a.mesh); T = M['T']; P = M['P']; N = unit(M['N']); part = M['part'].ravel()
     if '_FLOWG' not in pr['attributes']: print('STOP: the head carries no point row _FLOWG'); sys.exit(2)
     c = g.acc(J, B, pr['attributes']['_FLOW']).astype(np.float64).ravel(); G = g.acc(J, B, pr['attributes']['_FLOWG']).astype(np.float64); Th = T[(part[T] == a.hair).all(1)]; hp = np.unique(Th)
@@ -70,6 +71,8 @@ def main():
     if a.refit:
         free = np.ones(len(hp), bool)
         if a.zone: z = [float(v) / 1000 for v in a.zone.split(',')]; Q = P[hp]; free = (Q[:, 0] >= z[0]) & (Q[:, 0] <= z[1]) & (Q[:, 1] >= z[2]) & (Q[:, 1] <= z[3]) & (Q[:, 2] >= z[4]) & (Q[:, 2] <= z[5])
+        if a.onlyOff is not None:
+            n_, _, gw_, mid_ = geometry(P, Th); gf_, gd_, _ = slope_at(P, Th, n_, gw_, c, G, mid_, np.full((len(Th), 3), 1 / 3)); off = lines_angle(gf_, gd_) > a.onlyOff; fp = np.zeros(len(P), bool); fp[np.unique(Th[off])] = True; free &= fp[hp]; out['rowsOverTheAngle'] = int(off.sum())
         nh = len(hp); ix = -np.ones(len(P), int); ix[hp] = np.arange(nh); nv = nh * (1 if a.noNormal else 2); R, Cc, V, rhs = [], [], [], []; r = 0
         def line(terms, Q):      # sum over (sign, point) of sign x f_point(Q) = 0
             nonlocal r; b = 0.0
@@ -92,7 +95,7 @@ def main():
         Am = sp.csr_matrix((V, (R, Cc)), shape=(r, nv)); x = lsqr(Am, np.array(rhs), atol=1e-12, btol=1e-12, iter_lim=20000)[0]; dc = x[:nh]; al = x[nh:] if not a.noNormal else np.zeros(nh)
         c2 = c.copy(); G2 = G.copy(); c2[hp] += dc; G2[hp] += al[:, None] * N[hp]; shift = min(0.0, float(c2[hp].min())); after, _ = read(P, Th, c2, G2, zone_of)
         g.put(J, B, pr['attributes']['_FLOW'], c2.astype(np.float32)); g.put(J, B, pr['attributes']['_FLOWG'], G2.astype(np.float32)); g.save(a.refit, J, B)
-        out.update({'trial': a.refit, 'trialSha256': hashlib.sha256(open(a.refit, 'rb').read()).hexdigest(), 'lamC': a.lamC, 'lamN': a.lamN, 'zoneMm': a.zone, 'noNormal': a.noNormal, 'linesOfTheFit': int(r), 'placesTied': ties, 'pointsFree': int(free.sum()),
+        out.update({'trial': a.refit, 'trialSha256': hashlib.sha256(open(a.refit, 'rb').read()).hexdigest(), 'lamC': a.lamC, 'lamN': a.lamN, 'zoneMm': a.zone, 'noNormal': a.noNormal, 'onlyOffDeg': a.onlyOff, 'linesOfTheFit': int(r), 'placesTied': ties, 'pointsFree': int(free.sum()),
                     'changeOfCount_mm': {'meanAbs': round(float(np.abs(dc).mean() * 1000), 3), 'most': round(float(np.abs(dc).max() * 1000), 3), 'pointsOver1mm': int((np.abs(dc) > 0.001).sum()), 'leastCountAfter': round(float(c2[hp].min()), 5)},
                     'normalPartAdded': {'meanAbs': round(float(np.abs(al).mean()), 3), 'most': round(float(np.abs(al).max()), 3), 'pointsOver0.5': int((np.abs(al) > 0.5).sum())}, 'after': after})
         for k, v in after.items(): print('AFTER ', k, v)
