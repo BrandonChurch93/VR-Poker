@@ -73,11 +73,15 @@ type TypeName = keyof typeof TYPE;
 /** `n`: the place of a word (its outline, when it has one) or a ruled line in the order the drawer asked for them: what is asked later lies over what was asked before. */
 interface Word { text: string; type: TypeName; px: number; x: number; y: number; align: string; pressed: number; outline: number; noughtOutline: number; fill: string; inPicture: boolean; n: number }
 interface Rule { x0: number; y0: number; x1: number; y1: number; width: number; style: string; n: number }
+/** A filled shape of four straight sides, drawn where the canvas is whole (not inside a picture's own drawing): its corners in the order asked. */
+interface Fill { points: [number, number][]; style: string; n: number }
 /**
  * A nought drawn on its own: the one character 0, its middle at `x`, drawn `wide` times as wide as the face has it
  * (the canvas is widened across and not up for it, and nothing else is done to the canvas) with an outline of
  * `outline` before the widening. `filled`: its ink was asked for, not its outline alone.
  */
+/** A figure drawn alone on a canvas sheared along the type's line: `lean` is how far the canvas is moved across for each 1 down. */
+interface Stood { text: string; lean: number; x: number; y: number; px: number; type: TypeName; fill: string }
 interface Nought { x: number; y: number; px: number; outline: number; wide: number; filled: boolean }
 
 /** The faces' own advances, of the type's size: every character of the typewriter's face half its size and the room the drawer sets between characters (TYPEWRITER_WEIGHT, 0.04), the pen's each its own. */
@@ -85,8 +89,19 @@ const PEN_WIDE: Record<string, number> = { "0": 0.687, "1": 0.322, "2": 0.65, "3
 const widthOf = (text: string, type: TypeName): number => (type === "pen" ? [...text].reduce((sum, ch) => sum + (PEN_WIDE[ch] ?? 0.55), 0) : text.length * (0.5 + TYPEWRITER_WEIGHT));
 
 /** A canvas that keeps the words and the ruled lines asked of it and draws nothing. */
-const keeper = (w: number, h: number): { canvas: HTMLCanvasElement; words: Word[]; rules: Rule[]; noughts: Nought[] } => {
+const keeper = (w: number, h: number): { canvas: HTMLCanvasElement; words: Word[]; rules: Rule[]; noughts: Nought[]; fills: Fill[]; stood: Stood[] } => {
   const words: Word[] = [];
+  // The figures drawn alone on a canvas sheared along the type's line and by nothing else, and the words each was
+  // joined back into: a word drawn in runs is kept as the one word it is.
+  const stood: Stood[] = [];
+  const joined = new Set<Word>();
+  // What the canvas has been turned and stretched by since it was last whole, as the canvas writes it (a, b, c,
+  // d): a point (x, y) stands at (a x + c y, b x + d y). A shear along the type's line is (1, 0, k, 1).
+  let lin: [number, number, number, number] = [1, 0, 0, 1];
+  const by = (m: [number, number, number, number]): void => { lin = [lin[0] * m[0] + lin[2] * m[1], lin[1] * m[0] + lin[3] * m[1], lin[0] * m[2] + lin[2] * m[3], lin[1] * m[2] + lin[3] * m[3]]; };
+  const near = (a: number, b: number): boolean => Math.abs(a - b) < 1e-9;
+  const shear = (): number | null => (near(lin[0], 1) && near(lin[1], 0) && near(lin[3], 1) && !near(lin[2], 0) ? lin[2] : null);
+  const fills: Fill[] = [];
   const noughts: Nought[] = [];
   // How many times as wide the canvas draws: the product of the widenings across (and not up) asked for while
   // nothing else has been done to the canvas.
@@ -103,15 +118,16 @@ const keeper = (w: number, h: number): { canvas: HTMLCanvasElement; words: Word[
   const wide = (text: string, font: string): number => widthOf(text, typeOf(font)) * pxOf(font);
   const now: Record<string, unknown> = { font: "10px monospace", fillStyle: "", strokeStyle: "", lineWidth: 1, textAlign: "left", textBaseline: "alphabetic", globalAlpha: 1 };
   const does: Record<string, (...a: never[]) => unknown> = {
-    save: () => { kept.push({ ...now, moved, at, stretch }); },
-    restore: () => { const last = kept.pop(); if (last) { moved = last.moved as number; at = last.at as [number, number]; stretch = last.stretch as number; delete last.moved; delete last.at; delete last.stretch; Object.assign(now, last); } },
+    save: () => { kept.push({ ...now, moved, at, stretch, lin }); },
+    restore: () => { const last = kept.pop(); if (last) { moved = last.moved as number; at = last.at as [number, number]; stretch = last.stretch as number; lin = last.lin as [number, number, number, number]; delete last.moved; delete last.at; delete last.stretch; delete last.lin; Object.assign(now, last); } },
     translate: (x: number, y: number) => { moved += 1; at = [at[0] + x, at[1] + y]; },
-    rotate: () => { moved += 1; },
-    scale: (sx: number, sy: number) => { if (sy === 1 && moved === 0 && sx > 0) stretch *= sx; else moved += 1; },
+    rotate: (a: number) => { moved += 1; by([Math.cos(a), Math.sin(a), -Math.sin(a), Math.cos(a)]); },
+    scale: (sx: number, sy: number) => { if (sy === 1 && moved === 0 && sx > 0) stretch *= sx; else { moved += 1; by([sx, 0, 0, sy]); } },
     measureText: (text: string) => ({ width: wide(text, now.font as string) }),
     beginPath: () => { path = []; },
     moveTo: (x: number, y: number) => { path.push([x, y]); },
     lineTo: (x: number, y: number) => { path.push([x, y]); },
+    fill: () => { if (path.length === 4 && moved === 0 && stretch === 1) fills.push({ points: path.map((q) => [q[0], q[1]] as [number, number]), style: now.fillStyle as string, n: asked++ }); },
     stroke: () => { if (path.length === 2 && moved === 0) rules.push({ x0: path[0][0], y0: path[0][1], x1: path[1][0], y1: path[1][1], width: now.lineWidth as number, style: now.strokeStyle as string, n: asked++ }); },
     strokeText: (text: string, x0: number, y0: number) => {
       if (stretch !== 1 && moved === 0) {
@@ -128,9 +144,24 @@ const keeper = (w: number, h: number): { canvas: HTMLCanvasElement; words: Word[
         else noughts.push({ x: x0 * stretch, y: y0, px: pxOf(now.font as string), outline: 0, wide: stretch, filled: true });
         return;
       }
-      const [x, y] = [x0 + at[0], y0 + at[1]];
       const font = now.font as string;
+      const lean = shear();
+      // A word of the same type, size and ink on the same line that ends where this one begins.
+      const before = (x: number, y: number, only: (o: Word) => boolean): Word | undefined => words.find((o) => only(o) && !o.inPicture && o.type === typeOf(font) && o.px === pxOf(font) && o.fill === now.fillStyle && o.align === "left" && now.textAlign === "left" && o.y === y && Math.abs(o.x + wide(o.text, font) - x) < 1e-6 * pxOf(font));
+      if (moved > 0 && lean !== null) {
+        // Drawn on a canvas that is sheared and nothing else: the figure stands where the shear leaves its line.
+        const [x, y] = [x0 + lean * y0 + at[0], y0 + at[1]];
+        stood.push({ text, lean, x, y, px: pxOf(font), type: typeOf(font), fill: now.fillStyle as string });
+        const run = before(x, y, () => true);
+        if (run) { run.text += text; joined.add(run); }
+        else { const alone: Word = { text, type: typeOf(font), px: pxOf(font), x, y, align: now.textAlign as string, pressed: 1, outline: 0, noughtOutline: 0, fill: now.fillStyle as string, inPicture: false, n: asked++ }; words.push(alone); joined.add(alone); }
+        return;
+      }
+      const [x, y] = [x0 + at[0], y0 + at[1]];
       const drawn = wide(text, font);
+      // The next run of a word a stood figure was joined into.
+      const run = moved === 0 && most === undefined ? before(x, y, (o) => joined.has(o)) : undefined;
+      if (run) { run.text += text; return; }
       // The outline drawn under a word: the same word, or a price with its noughts left out of the outline.
       const outlined = words.find((o) => o.fill === "" && o.x === x && o.y === y && (o.text === text || o.text === text.replace(/0/g, " ")));
       const word: Word = { text, type: typeOf(font), px: pxOf(font), x, y, align: now.textAlign as string, pressed: most !== undefined && most > 0 && drawn > most ? most / drawn : 1, outline: outlined ? outlined.outline : 0, noughtOutline: outlined && outlined.text === text ? outlined.outline : 0, fill: now.fillStyle as string, inPicture: moved > 0, n: outlined ? outlined.n : asked++ };
@@ -144,7 +175,7 @@ const keeper = (w: number, h: number): { canvas: HTMLCanvasElement; words: Word[
     get: (t, k: string) => (k in does ? does[k] : k in t ? t[k] : () => undefined),
     set: (t, k: string, v) => { t[k] = v; return true; },
   });
-  return { canvas: { width: w, height: h, getContext: () => ctx } as unknown as HTMLCanvasElement, words, rules, noughts };
+  return { canvas: { width: w, height: h, getContext: () => ctx } as unknown as HTMLCanvasElement, words, rules, noughts, fills, stood };
 };
 
 /** The rough tier's canvas of the card, the one the stills are drawn with (tests/shop.card-layout, RESOLUTIONS). */
@@ -563,5 +594,188 @@ describe("the strike on a sale tile of the grid, from the seat, on the card wher
       expect(o.share, `${o.of}: the ${o.digit}'s opening ${o.opening.join(" to ")} kept clear`).toBeGreaterThanOrEqual(o.digit === "8" ? 1 : 0.6);
     }
     console.log(`MEASURED the closed openings of the struck digits against the strike's band (the share of each opening's height left clear, by the measure): ${[...new Set(all.map((o) => `${o.digit} ${o.opening.join(" to ")}: ${o.share.toFixed(2)}`))].join("; ")}`);
+  });
+});
+
+// The pen's dollar sign. Permanent Marker's own (src/shop/type/) is an S with a stub over its head and nothing
+// under its foot: no stroke runs through it. A fresh reader of the card from the seat (Dec 7, 2026; the lead's
+// B2256, 2) called the hand-written dollar sign a squiggle. A hand writes the sign with a stroke through the S
+// that stands out over it and under it, and that is what tells it from an S or a 5 at a few px.
+//
+// What these rows can say, by the measure of this file: that each pen's price carries one four-sided filled
+// shape in the pen's colour, upright, through the neck of its dollar sign, no wider than the stem of the pen's
+// 1, standing over the sign's head and reaching its foot; on the sale tiles of the lying card, how wide it is
+// from the seat, how far it stands over the head there and how far its lower end stays from the tile's edge.
+// What they cannot say: what a reader calls it.
+//
+// The sign, of the type's size, read on the file's own glyph drawn 1,000 px high: its head 0.732 over the type's
+// line and its foot 0.023 under it; its neck (the narrowest run of the S between its two bows) 0.317 to 0.405
+// from the sign's left.
+const PEN_DOLLAR = { head: 0.732, foot: 0.023, neck: [0.317, 0.405] } as const;
+interface PenBar { where: string; id: string; text: string; bars: number; lean: number; middle: number; widthOfType: number; past: [number, number]; wideSeen: number; pastSeen: [number, number]; insideTile: boolean; clear: number; clearSeen: number }
+const penBars = (): { grid: PenBar[]; opened: PenBar[] } => {
+  const eye = lyingEye();
+  const t = TYPE.pen;
+  const grid: PenBar[] = [];
+  const opened: PenBar[] = [];
+  const barOf = (where: string, id: string, penned: Word, found: Fill[], w: number, h: number, inTile: ((x: number, y: number) => boolean) | null, tileFoot: number): PenBar => {
+    const none: PenBar = { where, id, text: penned.text, bars: found.length, lean: 0, middle: 0, widthOfType: 0, past: [0, 0], wideSeen: 0, pastSeen: [0, 0], insideTile: false, clear: 0, clearSeen: 0 };
+    if (found.length === 0) return none;
+    const em = penned.px;
+    const left = penned.align === "right" ? penned.x - widthOf(penned.text, "pen") * em : penned.x;
+    const byHeight = [...found[0].points].sort((a, b) => a[1] - b[1]);
+    const [over, under] = [byHeight.slice(0, 2), byHeight.slice(2)];
+    const mid = (two: [number, number][]): [number, number] => [(two[0][0] + two[1][0]) / 2, (two[0][1] + two[1][1]) / 2];
+    const [top, bottom] = [mid(over), mid(under)];
+    const wide = Math.min(Math.abs(over[0][0] - over[1][0]), Math.abs(under[0][0] - under[1][0]));
+    const line = penned.y + ((t.ascent - t.descent) / 2) * em;
+    const [head, foot] = [line - PEN_DOLLAR.head * em, line + PEN_DOLLAR.foot * em];
+    const seen = seenOn(eye, (top[0] + bottom[0]) / 2, penned.y, w, h);
+    return {
+      ...none, lean: (top[0] - bottom[0]) / (bottom[1] - top[1]), middle: ((top[0] + bottom[0]) / 2 - left) / em, widthOfType: wide / em,
+      past: [(head - top[1]) / em, (bottom[1] - foot) / em], wideSeen: (wide / w) * seen.across, pastSeen: [((head - top[1]) / w) * seen.up, ((bottom[1] - foot) / w) * seen.up],
+      insideTile: inTile !== null && found[0].points.every((q) => inTile(q[0], q[1])), clear: (tileFoot - Math.max(under[0][1], under[1][1])) / em, clearSeen: ((tileFoot - Math.max(under[0][1], under[1][1])) / w) * seen.up,
+    };
+  };
+  for (const [tier, w] of [["rough", 512], ["film", 1024]] as const) {
+    const h = Math.round(w * (CARD_HEIGHT_M / CARD_WIDTH_M));
+    for (const category of SHOP_CATEGORIES) {
+      const state: HouseCardState = { ...createHouseCardState(config), open: true, view: "grid", category, hoveredItemId: null, selectedItemId: null };
+      const k = keeper(w, h);
+      renderHouseCardCanvas(k.canvas, state, 999, config, { ownedCounts: {} });
+      for (const tile of getHouseCardLayout(state, config).tiles) {
+        const rect = uvBoxToCanvasRect(tile.uv, w, h);
+        const inTile = (x: number, y: number): boolean => x >= rect.x && x <= rect.x + rect.w && y >= rect.y && y <= rect.y + rect.h;
+        const penned = k.words.find((o) => !o.inPicture && o.type === "pen" && /^\$[\d,]+$/.test(o.text) && inTile(o.x, o.y));
+        if (!penned) continue;
+        grid.push(barOf(`${tier}, ${category}`, tile.id, penned, k.fills.filter((f) => f.style === CARD_PALETTE.penBlue && inTile(f.points[0][0], f.points[0][1])), w, h, inTile, rect.y + rect.h));
+      }
+      for (const it of itemsInCategory(category, config)) {
+        const k2 = keeper(w, h);
+        renderHouseCardCanvas(k2.canvas, { ...state, view: "detail", selectedItemId: it.id }, 999, config, { ownedCounts: {} });
+        const penned = k2.words.find((o) => !o.inPicture && o.type === "pen" && /^\$[\d,]+$/.test(o.text));
+        if (!penned) continue;
+        opened.push(barOf(`${tier}, the opened tile`, it.id, penned, k2.fills.filter((f) => f.style === CARD_PALETTE.penBlue), w, h, null, h));
+      }
+    }
+  }
+  return { grid, opened };
+};
+
+describe("the pen's dollar sign carries the pen's stroke through it (B2256, 2)", () => {
+  const bars = penBars();
+  const said = (x: PenBar): string => `${x.text} of ${x.id} (${x.where})`;
+
+  it("each pen's price, on the eight sale tiles of the grid and on the eight opened tiles, on both tiers' canvases, carries one four-sided shape in the pen's colour: upright, its middle in the neck of the dollar sign, a tenth of the type's size wide or more and no wider than the stem of the pen's 1, a tenth of the type's size or more over the sign's head and down to the sign's foot or past it", () => {
+    expect(bars.grid.map((x) => x.id).sort()).toEqual([...SALE_TILES, ...SALE_TILES].sort());
+    expect(bars.opened.map((x) => x.id).sort()).toEqual([...SALE_TILES, ...SALE_TILES].sort());
+    for (const x of [...bars.grid, ...bars.opened]) {
+      expect(x.bars, `${said(x)}: shapes in the pen's colour`).toBe(1);
+      expect(Math.abs(x.lean), `${said(x)}: how far the bar leans, across to up`).toBeLessThanOrEqual(0.1);
+      expect(x.middle, `${said(x)}: the bar's middle from the sign's left, of the type's size`).toBeGreaterThanOrEqual(PEN_DOLLAR.neck[0]);
+      expect(x.middle, `${said(x)}: the bar's middle from the sign's left, of the type's size`).toBeLessThanOrEqual(PEN_DOLLAR.neck[1]);
+      expect(x.widthOfType, `${said(x)}: the bar's width, of the type's size`).toBeGreaterThanOrEqual(0.1);
+      expect(x.widthOfType, `${said(x)}: the bar's width, of the type's size`).toBeLessThanOrEqual(TYPE.pen.digitStem);
+      expect(x.past[0], `${said(x)}: the bar over the sign's head, of the type's size`).toBeGreaterThanOrEqual(0.1);
+      expect(x.past[1], `${said(x)}: the bar under the sign's foot, of the type's size`).toBeGreaterThanOrEqual(0);
+    }
+  });
+
+  // Under the foot the tile leaves little: by this measure the pen's sign ends 0.157 of the type's size over the
+  // tile's lower edge, where the tile's own line is drawn. A bar that ended 0.056 over that edge ran into the
+  // line on the rough still from the seat (Dec 7, 2026). The bar ends a tenth of the type's size or more over the
+  // edge, so under the foot it has 0.057 at most: its px from the seat there are told, with no bar on them.
+  it("from the seat, on the sale tiles of the card where it lies, the bar is 1 px wide or more and stands 1 px or more over the sign's head; its lower end is a tenth of the type's size or more clear of the tile's lower edge; its four corners are inside the tile", () => {
+    expect(bars.grid.length).toBe(16);
+    for (const x of bars.grid) {
+      expect(x.wideSeen, `${said(x)}: the bar's width from the seat, px`).toBeGreaterThanOrEqual(1);
+      expect(x.pastSeen[0], `${said(x)}: the bar over the sign's head, px from the seat`).toBeGreaterThanOrEqual(1);
+      expect(x.insideTile, `${said(x)}: the bar's four corners inside the tile`).toBe(true);
+      expect(x.clear, `${said(x)}: from the bar's lower end to the tile's lower edge, of the type's size`).toBeGreaterThanOrEqual(0.1);
+    }
+    const least = (f: (x: PenBar) => number): number => Math.min(...bars.grid.map(f));
+    console.log(`MEASURED the bar of the pen's dollar sign on the sale tiles of the lying card from the seat (px at ${config.captions.readingPixelsPerDegree} to a degree, by the measure; the least of the sixteen): wide ${least((x) => x.wideSeen).toFixed(2)}; over the sign's head ${least((x) => x.pastSeen[0]).toFixed(2)}, under its foot ${least((x) => x.pastSeen[1]).toFixed(2)}; its lower end to the tile's lower edge ${least((x) => x.clear).toFixed(3)} of the type's size, ${Math.min(...bars.grid.map((x) => x.clearSeen)).toFixed(2)} px`);
+  });
+});
+
+// THE PEN'S 1 AND 0 STAND UPRIGHT (the lead's B2343, 4 and B2354, 3, Dec 7, 2026: the hand-written figures need a
+// close look, the 1 and the 0 among them; Permanent Marker stays, B1871). The face's own 0 is a loop whose long
+// axis leans to the right and its 1 a stem that leans less. The numbers below are the shear, across for each 1
+// up, that stands each figure's long axis upright: their footing is in tests/shop.canvas.browser.test.ts, which
+// draws the two figures in the page's own browser, as the face has them and sheared by these numbers, and reads
+// the axis of the ink. This row reads what the drawer asks of the canvas.
+const PEN_LEAN: Record<string, number> = { "0": 0.164, "1": 0.114 };
+const ONE_DEGREE = Math.tan(Math.PI / 180);
+
+interface PenStood { where: string; id: string; text: string; figures: { ch: string; at: number; lean: number | null; offLine: number; offPlace: number; others: number }[]; strangers: number; headSeen: number }
+
+const penStood = (): { prices: PenStood[]; stoodOnCards: number } => {
+  const prices: PenStood[] = [];
+  let stoodOnCards = 0;
+  const eye = lyingEye();
+  const t = TYPE.pen;
+  const read = (where: string, id: string, penned: Word, stood: Stood[], w: number, h: number): PenStood => {
+    const em = penned.px;
+    const left = penned.align === "right" ? penned.x - widthOf(penned.text, "pen") * em : penned.x;
+    const figures: PenStood["figures"] = [];
+    const used = new Set<Stood>();
+    for (const [at, ch] of [...penned.text].entries()) {
+      if (PEN_LEAN[ch] === undefined) continue;
+      const place = left + widthOf(penned.text.slice(0, at), "pen") * em;
+      const mine = stood.filter((o) => o.text === ch && o.type === "pen" && o.px === em && o.fill === penned.fill && Math.abs(o.x - place) < 0.01 * em);
+      for (const o of mine) used.add(o);
+      figures.push({ ch, at, lean: mine.length === 1 ? mine[0].lean : null, offLine: mine.length === 1 ? Math.abs(mine[0].y - penned.y) / em : Infinity, offPlace: mine.length === 1 ? Math.abs(mine[0].x - place) / em : Infinity, others: mine.length - 1 });
+    }
+    // How far the shear moves a figure's head against its foot, px from the seat: the figure is `digit` high.
+    const seen = seenOn(eye, left, penned.y, w, h);
+    return { where, id, text: penned.text, figures, strangers: stood.filter((o) => !used.has(o)).length, headSeen: Math.max(0, ...figures.map((f) => (((f.lean ?? 0) * t.digit * em) / w) * seen.across)) };
+  };
+  for (const [tier, w] of [["rough", 512], ["film", 1024]] as const) {
+    const h = Math.round(w * (CARD_HEIGHT_M / CARD_WIDTH_M));
+    for (const category of SHOP_CATEGORIES) {
+      const state: HouseCardState = { ...createHouseCardState(config), open: true, view: "grid", category, hoveredItemId: null, selectedItemId: null };
+      const k = keeper(w, h);
+      renderHouseCardCanvas(k.canvas, state, 999, config, { ownedCounts: {} });
+      stoodOnCards += k.stood.length;
+      for (const tile of getHouseCardLayout(state, config).tiles) {
+        const rect = uvBoxToCanvasRect(tile.uv, w, h);
+        const inTile = (x: number, y: number): boolean => x >= rect.x && x <= rect.x + rect.w && y >= rect.y && y <= rect.y + rect.h;
+        const penned = k.words.find((o) => !o.inPicture && o.type === "pen" && /^\$[\d,]+$/.test(o.text) && inTile(o.x, o.y));
+        if (!penned) continue;
+        prices.push(read(`${tier}, ${category}`, tile.id, penned, k.stood.filter((o) => inTile(o.x, o.y)), w, h));
+      }
+      for (const it of itemsInCategory(category, config)) {
+        const k2 = keeper(w, h);
+        renderHouseCardCanvas(k2.canvas, { ...state, view: "detail", selectedItemId: it.id }, 999, config, { ownedCounts: {} });
+        const penned = k2.words.find((o) => !o.inPicture && o.type === "pen" && /^\$[\d,]+$/.test(o.text));
+        stoodOnCards += k2.stood.length;
+        if (!penned) continue;
+        prices.push(read(`${tier}, the opened tile`, it.id, penned, k2.stood, w, h));
+      }
+    }
+  }
+  return { prices, stoodOnCards };
+};
+
+describe("the pen's 1 and 0 stand upright (B2343, 4; B2354, 3)", () => {
+  const got = penStood();
+  const said = (x: PenStood): string => `${x.text} of ${x.id} (${x.where})`;
+
+  it("each 1 and each 0 of a pen's price, on the eight sale tiles of the grid and on the eight opened tiles, on both tiers' canvases, is drawn alone on a canvas that is sheared along the type's line and nothing else, about the line the word is drawn by, at the place the face's advances give it, by the shear that stands its long axis upright within 1 degree (the 0's 0.164 across for each 1 up, the 1's 0.114); no other figure of a price and no other word on the card is sheared", () => {
+    expect(got.prices.map((x) => x.id).sort()).toEqual([...SALE_TILES, ...SALE_TILES, ...SALE_TILES, ...SALE_TILES].sort());
+    const figures = got.prices.flatMap((x) => x.figures.map((f) => ({ x, f })));
+    expect(figures.filter(({ f }) => f.ch === "0").length, "noughts in the pen's prices").toBeGreaterThan(0);
+    expect(figures.filter(({ f }) => f.ch === "1").length, "ones in the pen's prices").toBeGreaterThan(0);
+    for (const { x, f } of figures) {
+      const name = `${said(x)}, the ${f.ch} that is character ${f.at + 1}`;
+      expect(f.lean, `${name}: drawn alone on a sheared canvas`).not.toBe(null);
+      expect(f.others, `${name}: drawn more than once`).toBe(0);
+      expect(Math.abs((f.lean ?? 0) - PEN_LEAN[f.ch]), `${name}: the shear against the one that stands it upright`).toBeLessThanOrEqual(ONE_DEGREE);
+      expect(f.offLine, `${name}: the shear's own line against the line the word is drawn by, of the type's size`).toBeLessThanOrEqual(1e-6);
+      expect(f.offPlace, `${name}: its place against the face's advances, of the type's size`).toBeLessThanOrEqual(1e-6);
+    }
+    for (const x of got.prices) expect(x.strangers, `${said(x)}: sheared and not a 1 or a 0 of the pen's price`).toBe(0);
+    expect(got.stoodOnCards, "all that is sheared on the cards read").toBe(figures.length);
+    console.log(`MEASURED the pen's 1 and 0 on the cards read (tests/shop.print.test.ts): ${figures.length} figures in ${got.prices.length} prices (${[...new Set(got.prices.map((x) => x.text))].join(", ")}), each sheared ${[...new Set(figures.map(({ f }) => `${f.ch} by ${(f.lean ?? 0).toFixed(3)}`))].join(", ")}; the head of a figure moves against its foot by ${Math.max(...got.prices.filter((x) => !x.where.includes("opened")).map((x) => x.headSeen)).toFixed(2)} px at the most on a sale tile of the lying card from the seat (px at ${config.captions.readingPixelsPerDegree} to a degree, by the measure)`);
   });
 });

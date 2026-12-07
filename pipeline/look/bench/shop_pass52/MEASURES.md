@@ -2997,3 +2997,37 @@ Heads drawn from: the join's cea01a8e27f392a62b5022717a608da850ad9936. No pictur
   The row's line "no event of the shop's on the tick the guard took it off" reads the tick's events, not the
   order's, and cannot hold on a tick where the next in line leaves for want of dollars.
 - Disk: 1,438 MB free after clearing old logs' pictures in /tmp (heap, sheet, t7, t8, p65 to p67 and others).
+
+## 3:35 AM MT, Dec 7 — the rows of tests/shop.nomoney pushed; the shear's first making fails three of the shop's own rows
+
+Heads drawn from: the join's cea01a8e; the branch's d5a9a65f. No picture in this entry.
+
+- MEASURED: d5a9a65f (tests only, tests/shop.nomoney.test.ts: the restated line of the guard's tick, a made night,
+  a control, the plates) pushed 3:24 AM. On the scratch d7fa694e (cea01a8e + d5a9a65f), clean: tsc 0; the shop's
+  stream 66 files, 744 rows: 742 passed, 0 failed, 2 expected failures, 219.76 s. The talk's files and the three
+  nights were not run on d7fa694e at this hour.
+- MEASURED, the made night: the press on tick 2,003, seven things standing, 0 dollars; the darts taken off by the
+  guard and the ball short of money both on tick 3,803; one buy.short on that tick; the plates: darts ORDERED 1,799
+  ticks, TABLE'S FULL 180, BUY; ball ORDERED 1,799, NO MONEY 180, BUY; 0 ticks apart.
+- STATED by the street's builder (3:29 AM): on his scratch (cea01a8e + 9f336b9b) with line 290's g102 moved from
+  21453 to 21458, tests/shop.nomoney alone gives 24 passed, 1 failed, 48.0 s; the one failure is seed 122's row.
+- MEASURED: 64124bf5 (the nought's row) on the scratch dec7ea20, clean: tsc 0; shop 66 files, 740 rows: 738 passed,
+  0 failed, 2 expected, 217.36 s; talk 217 of 217, 199.00 s; dealjoin 5 of 5, 57.78 s; economy-stress 12 of 12,
+  71.43 s; playthrough 6 of 6, 45.90 s; the browser file 5 of 5, 44.92 s. The nought's shares 1.13, 1.03, 1.21, 0.92.
+- MEASURED, the shear held unpushed (9014c39c the dollar's bar, bcdeb709 its row, 898294fb the drawer): on the
+  scratch d57c8048 (cea01a8e + 898294fb), clean: tsc 0; the shop's stream 66 files, 747 rows: 742 passed, 3 FAILED,
+  2 expected, 221.47 s. The three rows, by name:
+  tests/shop.draw3d.test.ts "updates canvas on category switch, affordable vs short-funds detail view, and switches
+  card pose open vs closed/held" (to include '$20');
+  tests/shop.draw3d.test.ts "renders all 5 Fun and games tiles and all 7 Bad ideas tiles (including Hair tonic) in
+  4x2 grid" (to include '$20');
+  tests/shop.flow3d.test.ts "runs the full lifecycle: ..." (to include '$50').
+  Cause, read in the files: both files' stand-in canvases list each fillText call's text and the rows look for the
+  pen's whole price among them; the pen's price is now drawn in runs (a 1 or a 0 alone on a sheared canvas).
+  The talk's files on d57c8048: 217 of 217, 198.29 s; dealjoin 5 of 5, 58.56 s; economy-stress 12 of 12, 71.65 s.
+- MEASURED on the scratch c40f2b65 with the shear's files: 36 figures in 32 prices stood upright; head against foot
+  moves 1.98 px at most at the seat; the dollar's bar 1.77 wide, 1.37 over the head, 0.49 under the foot, 0.106 of
+  the type (1.03 px) clear of the tile's edge. The browser's footing: the pen's 0 leans 22.2 degrees as the face
+  gives it, 0.0 sheared by 0.164; the 1 leans 7.0, 0.0 sheared by 0.114.
+- UNKNOWN: what a fresh reader names the sign, the 1 and the 0; the headset.
+- Free: 1437 MB.

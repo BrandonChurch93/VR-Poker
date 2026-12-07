@@ -50,6 +50,7 @@ const makeMockCanvas = (width: number, height: number): RecordedCanvas => {
   let strokeCalls = 0;
   let currentFill = "";
   let currentStroke = "";
+  let lastRun: { font: string; end: number } | null = null;
 
   const ctx2d = {
     get fillStyle() {
@@ -90,8 +91,15 @@ const makeMockCanvas = (width: number, height: number): RecordedCanvas => {
     }),
     fillRect: vi.fn(),
     strokeRect: vi.fn(),
-    fillText: vi.fn((text: string) => {
-      texts.push(text);
+    // A word drawn in runs is read as the one word it is: a run that begins where the last one ended (by this
+    // canvas' own measure), in the same face and from the left, goes on the word before it. The pen's price is
+    // drawn so since its 1 and 0 stand upright, each alone on a sheared canvas (the lead's B2343, 4 and B2354, 3,
+    // Dec 7, 2026); before that the whole word was one call, and these rows looked for it among the calls.
+    fillText: vi.fn((text: string, x: number) => {
+      const goesOn = lastRun !== null && lastRun.font === ctx2d.font && ctx2d.textAlign === "left" && Math.abs(x - lastRun.end) < 1e-6;
+      if (goesOn) texts[texts.length - 1] += text;
+      else texts.push(text);
+      lastRun = { font: ctx2d.font, end: x + text.length * 14 };
     }),
     strokeText: vi.fn(),
     measureText: vi.fn((text: string) => ({ width: text.length * 14 })),

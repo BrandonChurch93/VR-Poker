@@ -45,7 +45,7 @@ import { openPage } from "../tools/lib/page.mjs";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import { stillInputs, type Vec3 } from "../src/core/world";
-import { SHOP_FACES } from "../src/shop/type";
+import { PEN, SHOP_FACES } from "../src/shop/type";
 import { CARD_HEIGHT_M, CARD_THICKNESS_M, CARD_WIDTH_M, cardLocal, cardPoseOfWorld } from "../src/shop/touch";
 import { inkAcross, type InkAcross } from "./shop.inkacross";
 
@@ -114,10 +114,12 @@ describe("the card's own canvas in the real browser: the rows of ink of a plain 
     const fills = got.words.filter((w) => w.how === "fill" && !w.moved);
     const isPrice = (w: KeptWord): boolean => /^\$[\d,]+$/.test(w.text);
     const typed = (w: KeptWord): boolean => w.font.includes(SHOP_FACES.typewriter.family);
+    // The pen's price may be drawn in runs (its 1 and 0 each alone): its first run is the $ and what figures follow it.
+    const pensStart = (w: KeptWord): boolean => /^\$[\d,]*$/.test(w.text) && !typed(w);
     for (const [i, w] of fills.entries()) {
       if (!isPrice(w) || !typed(w)) continue;
       const next = fills[i + 1];
-      if (next && isPrice(next) && !typed(next)) continue; // a struck price: the pen's price follows it
+      if (next && pensStart(next)) continue; // a struck price: the pen's price follows it
       const em = Number(/(\d+(?:\.\d+)?)px/.exec(w.font)?.[1] ?? 0);
       const whole = w.edges[w.edges.length - 1];
       const pressed = w.most !== null && w.most > 0 && whole > w.most ? w.most / whole : 1;
@@ -272,10 +274,12 @@ describe("the rough still of the lying card from the seat: the nought of a plain
     const fills = got.canvas.words.filter((w) => w.how === "fill" && !w.moved);
     const isPrice = (w: KeptWord): boolean => /^\$[\d,]+$/.test(w.text);
     const typed = (w: KeptWord): boolean => w.font.includes(SHOP_FACES.typewriter.family);
+    // The pen's price may be drawn in runs (its 1 and 0 each alone): its first run is the $ and what figures follow it.
+    const pensStart = (w: KeptWord): boolean => /^\$[\d,]*$/.test(w.text) && !typed(w);
     for (const [i, w] of fills.entries()) {
       if (!isPrice(w) || !typed(w)) continue;
       const next = fills[i + 1];
-      if (next && isPrice(next) && !typed(next)) continue; // a struck price: the pen's price follows it
+      if (next && pensStart(next)) continue; // a struck price: the pen's price follows it
       const em = Number(/(\d+(?:\.\d+)?)px/.exec(w.font)?.[1] ?? 0);
       const whole = w.edges[w.edges.length - 1];
       const pressed = w.most !== null && w.most > 0 && whole > w.most ? w.most / whole : 1;
@@ -336,3 +340,73 @@ describe("the rough still of the lying card from the seat: the nought of a plain
     expect(short).toEqual([]);
   });
 });
+
+// THE FOOTING OF THE PEN'S SHEAR (the lead's B2343, 4 and B2354, 3, Dec 7, 2026; Permanent Marker stays, B1871).
+// tests/shop.print asks that each 1 and each 0 of a pen's price is drawn alone on a canvas sheared by a number of
+// its own, 0.164 for the 0 and 0.114 for the 1, across for each 1 up. What those numbers do to the figures is
+// read here, in the page's own browser and with the page's own face: each figure drawn 400 px high as the face
+// has it and once more on a canvas sheared by its number, and the long axis of its ink read from the pixels (the
+// axis the ink is spread widest along, by its second moments; a px counts when half or more of it is ink).
+const PEN_LEAN: Record<string, number> = { "0": 0.164, "1": 0.114 };
+const UPRIGHT_DEGREES = 1.5;
+interface PenAxis { ch: string; asFace: number; stood: number; ink: number }
+
+describe("the pen's 1 and 0 in the page's own browser: the long axis of each figure's ink, as the face has it and sheared by the numbers of tests/shop.print (B2354, 3)", () => {
+  let axes: PenAxis[] = [];
+  let closePage: (() => Promise<void>) | null = null;
+
+  beforeAll(async () => {
+    const { page, close } = await openPage({ width: 320, height: 180, tier: "rough", seed: config.seed, query: { preset: "shop.card.held" } });
+    closePage = close;
+    axes = (await page.evaluate(async ({ font, leans }: { font: string; leans: Record<string, number> }) => {
+      // The page's own face: the card's drawer asks for it by this name; it is waited for, not made up.
+      for (let i = 0; i < 40 && !document.fonts.check(font); i++) {
+        await document.fonts.load(font).catch(() => undefined);
+        if (!document.fonts.check(font)) await new Promise((r) => setTimeout(r, 250));
+      }
+      if (!document.fonts.check(font)) return [];
+      const side = 900;
+      const axisOf = (ch: string, lean: number): { degrees: number; ink: number } => {
+        const c = document.createElement("canvas");
+        c.width = side;
+        c.height = side;
+        const x = c.getContext("2d")!;
+        x.fillStyle = "#fff";
+        x.fillRect(0, 0, side, side);
+        x.fillStyle = "#000";
+        x.font = font;
+        x.textBaseline = "middle";
+        x.textAlign = "left";
+        // Sheared along the type's line about the row the figure is drawn by: a point over it moves to the left.
+        x.setTransform(1, 0, lean, 1, 0, side / 2);
+        x.fillText(ch, 300, 0);
+        const px = x.getImageData(0, 0, side, side).data;
+        let [n, sx, sy] = [0, 0, 0];
+        const at: [number, number][] = [];
+        for (let row = 0; row < side; row++) for (let col = 0; col < side; col++) if (px[(row * side + col) * 4] < 128) { at.push([col, row]); n += 1; sx += col; sy += row; }
+        if (n === 0) return { degrees: NaN, ink: 0 };
+        const [mx, my] = [sx / n, sy / n];
+        let [cxx, cyy, cxy] = [0, 0, 0];
+        for (const [col, row] of at) { cxx += (col - mx) ** 2; cyy += (row - my) ** 2; cxy += (col - mx) * (row - my); }
+        // The long axis, as an angle from the row; told from upright, to the right as the figure's head goes right.
+        const along = 0.5 * Math.atan2(2 * cxy, cxx - cyy);
+        let [vx, vy] = [Math.cos(along), Math.sin(along)];
+        if (vy > 0) [vx, vy] = [-vx, -vy];
+        return { degrees: (Math.atan2(vx, -vy) * 180) / Math.PI, ink: n };
+      };
+      return Object.entries(leans).map(([ch, lean]) => ({ ch, asFace: axisOf(ch, 0).degrees, stood: axisOf(ch, lean).degrees, ink: axisOf(ch, 0).ink }));
+    }, { font: `bold italic 400px ${PEN}`, leans: PEN_LEAN })) as PenAxis[];
+  }, 240_000);
+  afterAll(async () => { await closePage?.(); });
+
+  it(`the face's own 0 and 1 lean to the right; sheared by the numbers of tests/shop.print (the 0 by 0.164, the 1 by 0.114) each stands within ${UPRIGHT_DEGREES} degrees of upright`, () => {
+    console.log(`MEASURED in the page's own browser (tests/shop.canvas.browser.test.ts), the pen's figures 400 px high, the long axis of the ink from upright, to the right: ${axes.map((a) => `the ${a.ch} ${a.asFace.toFixed(1)} degrees as the face has it (${a.ink} px of ink), ${a.stood.toFixed(1)} sheared by ${PEN_LEAN[a.ch]}`).join("; ") || "the page had no pen's face"}`);
+    expect(axes.map((a) => a.ch).sort()).toEqual(["0", "1"]);
+    for (const a of axes) {
+      expect(a.ink, `the ${a.ch}: px of ink`).toBeGreaterThan(1000);
+      expect(a.asFace, `the ${a.ch} as the face has it: degrees from upright`).toBeGreaterThan(UPRIGHT_DEGREES);
+      expect(Math.abs(a.stood), `the ${a.ch} sheared by ${PEN_LEAN[a.ch]}: degrees from upright`).toBeLessThanOrEqual(UPRIGHT_DEGREES);
+    }
+  });
+});
+
