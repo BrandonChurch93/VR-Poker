@@ -34,9 +34,16 @@ const RINGS = { film: 30, rough: 14 } as const;
 const SLEEVE_V0 = 0.206;
 const SLEEVE_V_SPAN = 0.794;
 /**
- * A place is in a dent when it lies this far or more under, metres. MEASURED on the built files with the dents
- * 3 mm deep: at 0.6 to 0.9 mm the count stands (4 and 4 on the film tier, 3 or 4 on the rough); at 0.5 mm two of the
- * rough left sleeve's dents join through one shallow place (2), at 1.1 mm a film dent parts in two short pieces (3).
+ * A place is in a dent when it lies this far or more under, metres.
+ *
+ * THE BAR WAS MOVED ONCE, before this row's first commit: drafted at 0.5 mm, committed at 0.8 mm (ruling B2505, 3).
+ * Which is the stricter: 0.8 mm asks more depth of every place, so for a shallow dent it is the stricter; but for
+ * the COUNT on these files 0.5 mm was the stricter, since at 0.5 mm two of the rough left sleeve's dents join
+ * through one shallow place and count as one. MEASURED on the built files with the dents 3 mm deep (film left, film
+ * right, rough left, rough right): at 0.5 mm 4, 4, 2, 3 (the rough left sleeve fails its bar of 3); at 0.6 to 0.8 mm
+ * 4, 4, 3, 3; at 0.9 mm 4, 4, 4, 4; at 1.1 mm 3, 3, 3, 3 (a film dent parts in two short pieces: the film tier fails
+ * its bar of 4). On the files before the dents: 0, 0, 0, 0 at 0.5 and at 0.8 mm alike.
+ * It is not moved again without a line to the lead beforehand.
  */
 const DEPTH_M = 0.0008;
 /** A dent is counted at this length or more, metres. */
