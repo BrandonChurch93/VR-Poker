@@ -1197,6 +1197,8 @@ describe("Donnie's rough head carries the hair's bind T15s8 and the lower lids' 
  * The row first failed on the mix the faces' owner had at 5989bf68 (jawOpen 0.26, mouthUpperUp 1.00: film 0.381 and 0.21, rough 0.555 and
  * 0.253; kept in the reading). He took that mix back at fcd7ef3a6 (jawOpen 0.50, mouthLowerDown 1.00, mouthUpperUp 0.00; STATED by him) and
  * the reading is now of that mix on the same two head files: no head file changed and no bar moved between the two readings.
+ * Read a third time at the peak his a62fce9cb lays (jawOpen 0.60, mouthUpperUp 0.25; MEASURED in its diff): film 0.889 and 0.811, rough
+ * 0.998 and 0.865; the reading at fcd7ef3a6's peak (film 0.979 and 0.932, rough 1.07 and 0.993) is kept in the json.
  */
 describe("Donnie's mustache stays seen in the laugh (B2266 (5))", () => {
   const doc = JSON.parse(readFileSync(`${DIR}/mustache_seen_at_the_laugh.json`, "utf8"));

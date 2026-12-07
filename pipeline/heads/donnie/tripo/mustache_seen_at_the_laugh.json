@@ -1,6 +1,6 @@
 {
  "tool": "pipeline/heads/donnie/tripo/paint_front.py",
- "says": "the mustache's paint as seen flat from the front with no light, at rest and at the laugh's peak, on each tier; the laugh's shapes are the faces' owner's laughPeak as he has it now (STATED by /root/faces_owner_nine 1:29 AM MT Dec 7: his commit fcd7ef3a6e753480792e5d6d3a81901d64cf926b took the mix back to jawOpen 0.50, mouthLowerDown 1.00, mouthUpperUp 0.00; read by this builder from that commit's src/faces/live.ts, hold plus pulse; each tier's reading under the mix he had before, STATED 12:45 AM MT from commit 5989bf68fd01277ff4e632ded97c7f7a6f68d8ab, is kept under underTheMixHeHadBefore; donniePeakLaughWeights() of tests/faces.donnie-chin.test.ts and LAUGH_MIX_BY_MAN.Donnie of src/faces/live.ts). The sheet's own numbers beside them (sheet_mustache.py on a /tmp copy of the approved F3).",
+ "says": "the mustache's paint as seen flat from the front with no light, at rest and at the laugh's peak, on each tier; the laugh's shapes are the faces' owner's laughPeak as he has it now (STATED by /root/faces_owner_nine 1:29 AM MT Dec 7: his commit fcd7ef3a6e753480792e5d6d3a81901d64cf926b took the mix back to jawOpen 0.50, mouthLowerDown 1.00, mouthUpperUp 0.00; read by this builder from that commit's src/faces/live.ts, hold plus pulse; each tier's reading under the mix he had before, STATED 12:45 AM MT from commit 5989bf68fd01277ff4e632ded97c7f7a6f68d8ab, is kept under underTheMixHeHadBefore; donniePeakLaughWeights() of tests/faces.donnie-chin.test.ts and LAUGH_MIX_BY_MAN.Donnie of src/faces/live.ts). The sheet's own numbers beside them (sheet_mustache.py on a /tmp copy of the approved F3). READ AGAIN at the peak the faces' a62fce9cb lays (MEASURED in its diff of src/faces/live.ts: jawOpen 0.60, mouthUpperUpLeft and Right 0.25, the rest as before); the reading at fcd7ef3a6's peak is kept under underThePeakOfFcd7ef3a6 on each tier. No head file changed and no bar moved between the readings.",
  "sheet": {
   "tool": "pipeline/heads/donnie/tripo/sheet_mustache.py",
   "sheetCopySha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
@@ -74,15 +74,15 @@
    "stepMm": 0.25,
    "darkUnderLuminance": 70.0,
    "laughShapes": {
-    "jawOpen": 0.5,
+    "jawOpen": 0.6,
     "mouthSmileLeft": 1.0,
     "mouthSmileRight": 1.0,
     "cheekSquintLeft": 0.75,
     "cheekSquintRight": 0.75,
     "mouthLowerDownLeft": 1.0,
     "mouthLowerDownRight": 1.0,
-    "mouthUpperUpLeft": 0.0,
-    "mouthUpperUpRight": 0.0,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
     "browOuterUpLeft": 0.34,
     "browOuterUpRight": 0.38,
     "browInnerUp": 0.36
@@ -109,6 +109,12 @@
      "head"
     ],
     "mouthLowerDownRight": [
+     "head"
+    ],
+    "mouthUpperUpLeft": [
+     "head"
+    ],
+    "mouthUpperUpRight": [
      "head"
     ],
     "browOuterUpLeft": [
@@ -150,8 +156,8 @@
     "meanHeightMmOverTheMiddleHalfOfTheWidth": 16.98
    },
    "laugh": {
-    "places": 29578,
-    "mm2": 1848.6,
+    "places": 26858,
+    "mm2": 1678.6,
     "meanColour": [
      87,
      48,
@@ -160,27 +166,27 @@
     "meanLuminance": 56.9,
     "boxMm": [
      -60.0,
-     -90.75,
+     -91.25,
      60.0,
-     -56.25
+     -55.0
     ],
     "widthMm": 120.0,
     "heightMmOnColumnsAtPartsOfTheWidthFromItsMiddle": {
-     "-0.35": 13.0,
-     "-0.25": 16.75,
-     "-0.15": 16.25,
-     "-0.07": 15.5,
-     "0.07": 15.75,
-     "0.15": 16.75,
-     "0.25": 16.0,
-     "0.35": 14.5
+     "-0.35": 11.75,
+     "-0.25": 15.5,
+     "-0.15": 13.75,
+     "-0.07": 13.25,
+     "0.07": 13.5,
+     "0.15": 14.5,
+     "0.25": 15.5,
+     "0.35": 13.0
     },
-    "meanHeightMmOverTheMiddleHalfOfTheWidth": 15.82
+    "meanHeightMmOverTheMiddleHalfOfTheWidth": 13.77
    },
    "laughAsPartsOfRest": {
-    "mm2": 0.979,
+    "mm2": 0.889,
     "width": 1.074,
-    "meanHeightOverTheMiddleHalf": 0.932
+    "meanHeightOverTheMiddleHalf": 0.811
    },
    "underTheMixHeHadBefore": {
     "laughShapes": {
@@ -230,6 +236,55 @@
      "width": 1.074,
      "meanHeightOverTheMiddleHalf": 0.21
     }
+   },
+   "underThePeakOfFcd7ef3a6": {
+    "laughShapes": {
+     "jawOpen": 0.5,
+     "mouthSmileLeft": 1.0,
+     "mouthSmileRight": 1.0,
+     "cheekSquintLeft": 0.75,
+     "cheekSquintRight": 0.75,
+     "mouthLowerDownLeft": 1.0,
+     "mouthLowerDownRight": 1.0,
+     "mouthUpperUpLeft": 0.0,
+     "mouthUpperUpRight": 0.0,
+     "browOuterUpLeft": 0.34,
+     "browOuterUpRight": 0.38,
+     "browInnerUp": 0.36
+    },
+    "laugh": {
+     "places": 29578,
+     "mm2": 1848.6,
+     "meanColour": [
+      87,
+      48,
+      54
+     ],
+     "meanLuminance": 56.9,
+     "boxMm": [
+      -60.0,
+      -90.75,
+      60.0,
+      -56.25
+     ],
+     "widthMm": 120.0,
+     "heightMmOnColumnsAtPartsOfTheWidthFromItsMiddle": {
+      "-0.35": 13.0,
+      "-0.25": 16.75,
+      "-0.15": 16.25,
+      "-0.07": 15.5,
+      "0.07": 15.75,
+      "0.15": 16.75,
+      "0.25": 16.0,
+      "0.35": 14.5
+     },
+     "meanHeightMmOverTheMiddleHalfOfTheWidth": 15.82
+    },
+    "laughAsPartsOfRest": {
+     "mm2": 0.979,
+     "width": 1.074,
+     "meanHeightOverTheMiddleHalf": 0.932
+    }
    }
   },
   "rough": {
@@ -243,15 +298,15 @@
    "stepMm": 0.25,
    "darkUnderLuminance": 70.0,
    "laughShapes": {
-    "jawOpen": 0.5,
+    "jawOpen": 0.6,
     "mouthSmileLeft": 1.0,
     "mouthSmileRight": 1.0,
     "cheekSquintLeft": 0.75,
     "cheekSquintRight": 0.75,
     "mouthLowerDownLeft": 1.0,
     "mouthLowerDownRight": 1.0,
-    "mouthUpperUpLeft": 0.0,
-    "mouthUpperUpRight": 0.0,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
     "browOuterUpLeft": 0.34,
     "browOuterUpRight": 0.38,
     "browInnerUp": 0.36
@@ -278,6 +333,12 @@
      "head"
     ],
     "mouthLowerDownRight": [
+     "head"
+    ],
+    "mouthUpperUpLeft": [
+     "head"
+    ],
+    "mouthUpperUpRight": [
      "head"
     ],
     "browOuterUpLeft": [
@@ -319,37 +380,37 @@
     "meanHeightMmOverTheMiddleHalfOfTheWidth": 16.68
    },
    "laugh": {
-    "places": 31441,
-    "mm2": 1965.1,
+    "places": 29317,
+    "mm2": 1832.3,
     "meanColour": [
-     86,
+     85,
      48,
      53
     ],
-    "meanLuminance": 56.3,
+    "meanLuminance": 56.0,
     "boxMm": [
      -60.0,
-     -96.5,
+     -98.25,
      60.0,
-     -53.5
+     -52.0
     ],
     "widthMm": 120.0,
     "heightMmOnColumnsAtPartsOfTheWidthFromItsMiddle": {
-     "-0.35": 12.5,
-     "-0.25": 19.5,
-     "-0.15": 17.75,
-     "-0.07": 15.75,
-     "0.07": 15.5,
-     "0.15": 17.75,
-     "0.25": 20.25,
-     "0.35": 15.0
+     "-0.35": 11.5,
+     "-0.25": 18.0,
+     "-0.15": 15.5,
+     "-0.07": 13.5,
+     "0.07": 13.0,
+     "0.15": 15.5,
+     "0.25": 18.75,
+     "0.35": 14.0
     },
-    "meanHeightMmOverTheMiddleHalfOfTheWidth": 16.56
+    "meanHeightMmOverTheMiddleHalfOfTheWidth": 14.43
    },
    "laughAsPartsOfRest": {
-    "mm2": 1.07,
+    "mm2": 0.998,
     "width": 1.079,
-    "meanHeightOverTheMiddleHalf": 0.993
+    "meanHeightOverTheMiddleHalf": 0.865
    },
    "underTheMixHeHadBefore": {
     "laughShapes": {
@@ -398,6 +459,55 @@
      "mm2": 0.555,
      "width": 1.079,
      "meanHeightOverTheMiddleHalf": 0.253
+    }
+   },
+   "underThePeakOfFcd7ef3a6": {
+    "laughShapes": {
+     "jawOpen": 0.5,
+     "mouthSmileLeft": 1.0,
+     "mouthSmileRight": 1.0,
+     "cheekSquintLeft": 0.75,
+     "cheekSquintRight": 0.75,
+     "mouthLowerDownLeft": 1.0,
+     "mouthLowerDownRight": 1.0,
+     "mouthUpperUpLeft": 0.0,
+     "mouthUpperUpRight": 0.0,
+     "browOuterUpLeft": 0.34,
+     "browOuterUpRight": 0.38,
+     "browInnerUp": 0.36
+    },
+    "laugh": {
+     "places": 31441,
+     "mm2": 1965.1,
+     "meanColour": [
+      86,
+      48,
+      53
+     ],
+     "meanLuminance": 56.3,
+     "boxMm": [
+      -60.0,
+      -96.5,
+      60.0,
+      -53.5
+     ],
+     "widthMm": 120.0,
+     "heightMmOnColumnsAtPartsOfTheWidthFromItsMiddle": {
+      "-0.35": 12.5,
+      "-0.25": 19.5,
+      "-0.15": 17.75,
+      "-0.07": 15.75,
+      "0.07": 15.5,
+      "0.15": 17.75,
+      "0.25": 20.25,
+      "0.35": 15.0
+     },
+     "meanHeightMmOverTheMiddleHalfOfTheWidth": 16.56
+    },
+    "laughAsPartsOfRest": {
+     "mm2": 1.07,
+     "width": 1.079,
+     "meanHeightOverTheMiddleHalf": 0.993
     }
    }
   }
