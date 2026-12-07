@@ -58,7 +58,7 @@ const WALK_STEPS = 64;
 const FIRST = { action: "deal", variant: 1, steps: 72 };
 /** The actions that cut the sip; `steps` null is the idle itself, which runs on. Lengths as in the nights. */
 /** `earlyNotMet`: NOT MET (B2220 (2)), the cut points before the sip's step 9 that are over the bar, as read on Dec 7, 2026. */
-const CUTTERS: readonly { action: string; variant: number; steps: number | null; earlyNotMet: number; look?: readonly [number, number, number] }[] = [
+const CUTTERS: readonly { action: string; variant: number; steps: number | null; earlyNotMet: number; look?: readonly [number, number, number]; first?: { action: string; variant: number; steps: number } }[] = [
   { action: "call for the cards", variant: 0, steps: 13, earlyNotMet: 0 },
   { action: "deal the draw", variant: 0, steps: 20, earlyNotMet: 0 },
   { action: "ante", variant: 2, steps: 13, earlyNotMet: 0 },
@@ -76,6 +76,12 @@ const CUTTERS: readonly { action: string; variant: number; steps: number | null;
   // a sip (variant 1) cut at its step 3, the idle begun 6 steps after the cut, hand_L 107.0 mm on the idle's
   // first step where the same state without the cut sip draws 0.3 mm.
   { action: "call the ante", variant: 0, steps: 6, earlyNotMet: 0 },
+  // A ninth cutter (B2470 (5)): "push the pot", variant 0, 34 steps, cutting a sip that began after "show his
+  // cards" (variant 0, 18 steps; `first`, the others begin after the deal), as the nights with the list read
+  // have it twice: seed 1987, tick 72,856, sip.3 cut at its step 4, hand_L 134.7 mm on the cutter's step 4
+  // where the same state without the cut sip draws 41.3 mm; seed 3, tick 97,632, sip.2 cut at its step 4,
+  // hand_L 124.4 mm (41.1 mm).
+  { action: "push the pot", variant: 0, steps: 34, earlyNotMet: 0, first: { action: "show his cards", variant: 0, steps: 18 } },
 ];
 
 interface Over {
@@ -162,10 +168,11 @@ describe("B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with p
           for (let c = 1; c < row.steps; c++) {
             cutPoints += 1;
             const sipSince = 2000;
-            const firstSince = sipSince - FIRST.steps * k;
+            const first = cutter.first ?? FIRST;
+            const firstSince = sipSince - first.steps * k;
             const cutAt = sipSince + c * k;
             const idleAt = cutter.steps === null ? Infinity : cutAt + cutter.steps * k;
-            const firstB: Before = { action: FIRST.action, variant: FIRST.variant, since: firstSince, line: null, lineSince: -1 };
+            const firstB: Before = { action: first.action, variant: first.variant, since: firstSince, line: null, lineSince: -1 };
             const sipB: Before = { action: "sip", variant, since: sipSince, line: null, lineSince: -1 };
             const cutterB: Before = { action: cutter.action, variant: cutter.variant, since: cutAt, line: null, lineSince: -1 };
             const homing = { ...sipB, cutAt };
