@@ -6,7 +6,7 @@
 import { describe, expect, it } from "vitest";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
@@ -149,5 +149,34 @@ describe("the head of a voice row's cut, trimmed by the lead's word (B2689 (3), 
         expect(item.pieces.map((p) => p.seconds)).toEqual([cut.seconds]);
       });
     }
+  });
+  // The lead's mail B2728 (1), Dec 7, 2026, 12:08 PM MT: "The untrimmed folder and the timing rule stay where they
+  // are. Add one row: nothing under audio/voice/source/untrimmed/ is in the built page's folder." The built page is
+  // vite's `publicDir` copied whole beside the bundle (vite.config.ts: publicDir "public", outDir "dist").
+  it("nothing under audio/voice/source/untrimmed/ is in the built page's folder (B2728 (1))", () => {
+    const walk = (dir: string): string[] => (existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)])) : []);
+    const config = readFileSync(join(root, "vite.config.ts"), "utf8");
+    expect(config).toMatch(/publicDir: "public"/);
+    expect(config).toMatch(/outDir: "dist"/);
+    const kept = walk(join(root, "audio/voice/source/untrimmed"));
+    expect(kept.length).toBe(Object.keys(HEAD_TRIM.rows).length * 2);
+    const keptBy = new Map(kept.map((f) => [sha(f), f]));
+    const sizes = new Set(kept.map((f) => statSync(f).size));
+    for (const folder of ["public", "dist"]) {
+      const files = walk(join(root, folder));
+      // no file of the page is named for the folder, and none has the bytes of a kept untrimmed file
+      expect(files.filter((f) => /untrimmed/i.test(f))).toEqual([]);
+      expect(files.filter((f) => sizes.has(statSync(f).size) && keptBy.has(sha(f)))).toEqual([]);
+    }
+    // the list the page reads names no file of the folder; a trimmed row's piece is its trimmed cut
+    const list = readFileSync(join(root, "public/audio/manifest.json"), "utf8");
+    expect(list).not.toMatch(/untrimmed/i);
+    for (const id of Object.keys(HEAD_TRIM.rows)) {
+      const item = (JSON.parse(list) as { items: Record<string, { pieces: { source: string }[] }> }).items[id];
+      expect(item.pieces.map((p) => p.source)).toEqual([`audio/voice/cuts/levelled/${id}.wav`]);
+    }
+    // and no code of the page names the folder
+    const named = spawnSync("git", ["--no-pager", "grep", "-l", "-i", "untrimmed", "--", "src", "index.html"], { cwd: root, encoding: "utf8" }).stdout.trim();
+    expect(named).toBe("");
   });
 });

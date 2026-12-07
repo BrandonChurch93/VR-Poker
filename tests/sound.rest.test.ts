@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
 import { unitState, keptTake, keptFileId } from "../pipeline/sound/lib/plan.mjs";
 // @ts-expect-error a plain module with no types
-import { REST9, REST_TAKES, heldWithOtherWord, isRest9Row, rest9Charged, restUnits, restWalk, shareVoiced, rest9Guard, playsOf, B626, shipOrStay, secondWhy, SECOND_WHY9, OWN_GATE, ownGateDue } from "../pipeline/sound/lib/rest.mjs";
+import { REST9, REST_TAKES, heldWithOtherWord, isRest9Row, rest9Charged, rest9ChargedB2638, restUnits, restWalk, shareVoiced, rest9Guard, playsOf, B626, shipOrStay, secondWhy, SECOND_WHY9, OWN_GATE, ownGateDue } from "../pipeline/sound/lib/rest.mjs";
 // @ts-expect-error a plain module with no types
 import { planRow, closeRow } from "../pipeline/sound/lib/ledger.mjs";
 // @ts-expect-error a plain module with no types
@@ -432,6 +432,66 @@ describe("the job's guard", () => {
       expect(heldWithOtherWord(["G2.02"], notShipped, heard)).toEqual([]);
       expect(heldWithOtherWord(["D3.23"], notShipped, {})).toEqual([]);
       expect(heldWithOtherWord(["D3.23"], [], heard)).toEqual([]);
+    });
+    // The lead's mail B2728 (2), Dec 7, 2026, 12:08 PM MT (it replaces B2717 (3)): "The rows without a voice.
+    // Brandon's words of Dec 7, 10:21 AM: 'I also think you're OK to finish generating the rest of the audio.' So buy
+    // them: H1.10, D2.r02 and the 29 F1 units, first takes, 481 planned. Before the first call say in HANDOVER, one
+    // line each, why the row had no voice; a row the night can never play is not bought. Stops: this job's ceiling
+    // 700 credits (the meter at 25,769 at the most); one more take at the most for a row whose words check fails; no
+    // call that would put the meter over 26,100; the hard stop of 26,400 stands. Each answer must name eleven_v4; a
+    // call that names another model is stopped and mailed."
+    it("the rows left without a voice: the six a night can play, one take each and one more at the most, 700 credits for the job, 26,100 on the meter (B2728 (2))", () => {
+      const B = REST9.b2728;
+      expect(B.rule).toContain("B2728 (2)");
+      expect([B.tag, B.ceiling, B.meter, B.budget, B.more]).toEqual(["B2728", 700, 26100, 26400, 1]);
+      expect(B.groups).toEqual([["H1.10", "D2.r02", "F1.01", "F1.02", "F1.05", "F1.17"]]);
+      // the 25 named by no code of the night, not bought; with the six they are the 31 units the plan held
+      expect(B.neverPlayed.keys.length).toBe(25);
+      expect(B.neverPlayed.keys.every((k: string) => /^F1\.\d\d$/.test(k) && !B.groups.flat().includes(k))).toBe(true);
+      const rule = { ...B, groups: [["A1.02", "A1.01"]] };
+      const add = { b2638: true, rule };
+      // a unit never bought: take 1 of 1
+      const g1 = rest9Guard([], three[0], three, 10, add);
+      expect(g1.ok, g1.why).toBe(true);
+      expect(g1.stem).toBe("A1.02.take1");
+      expect(g1.note).toContain(`${REST9.reason}: take 1 of 1`);
+      expect(g1.note).toContain("B2728 (2)");
+      expect(g1.note).not.toContain("B2638");
+      expect(g1.note).not.toMatch(/checks passed|check not passed/);
+      expect(rest9Guard([], three[1], three, 10, add).why).toContain("next unit is A1.02");
+      expect(rest9Guard([], unit("G1.01"), three, 10, add).why).toContain("is not a unit of the lead's list");
+      // two takes on older rulings, none kept: its take of this ruling is the row's third, under its own file
+      const old = bought(bought([], "A1.02", 10, 10, tail("A1.02.take1", false)), "A1.02", 10, 10, tail("A1.02.take1.remake", true), `remake of take 1 of 1: words; ${REST9.reason}`);
+      const g3 = rest9Guard(old, three[0], three, 10, add);
+      expect(g3.ok, g3.why).toBe(true);
+      expect(g3.stem).toBe("A1.02.take1.third");
+      expect(g3.note).toMatch(/^third take of the row: /);
+      expect(g3.note).toContain("B2728 (2)");
+      expect(g3.note).not.toContain("B2337");
+      expect(g3.note).not.toMatch(/checks passed|check not passed/);
+      // one take more after a miss, and no further; none after a pass
+      const missed = bought([], "A1.02", 10, 10, tail("A1.02.take1", false), g1.note);
+      expect(rest9Guard(missed, three[0], three, 10, add).why).toContain("has its take of B2728");
+      const again = rest9Guard(missed, three[0], three, 10, { ...add, more: "the words check missed" });
+      expect(again.ok, again.why).toBe(true);
+      expect(again.stem).toBe("A1.02.take1.remake");
+      expect(again.note).toContain("take 2 of at most 2");
+      const twice = bought(missed, "A1.02", 10, 10, tail("A1.02.take1.remake", false), again.note);
+      const no = rest9Guard(twice, three[0], three, 10, { ...add, more: "x" });
+      expect(no.ok).toBe(false);
+      expect(no.why).toContain("B2728 (2)");
+      const passed = bought([], "A1.02", 10, 10, tail("A1.02.take1", true), g1.note);
+      expect(rest9Guard(passed, three[0], three, 10, { ...add, more: "x" }).why).toContain("only after a miss");
+      // the job's ceiling: 700 credits charged to this ruling, a take again counted with the first takes still owed
+      const spent = (n: number) => bought(passed, "D1.01", n, n, tail("D1.01.take1", true), g1.note);
+      expect(rest9Guard(spent(680), three[1], three, 10, add).ok).toBe(true);
+      expect(rest9Guard(spent(681), three[1], three, 10, add).why).toContain("700");
+      // the meter: no call over 26,100, whatever charged it
+      const meter = (n: number) => bought(passed, "D1.01", n, n, tail("D1.01.take1", true));
+      expect(rest9Guard(meter(26100 - 10 - 10), three[1], three, 10, add).ok).toBe(true);
+      expect(rest9Guard(meter(26100 - 10 - 9), three[1], three, 10, add).why).toContain("26100");
+      // the list of B2638 is not opened by it, and its own notes are not counted as B2638's
+      expect(rest9ChargedB2638(passed)).toBe(0);
     });
     it("a unit that stood as not met (two takes on an older ruling) has its one take of B2638 as the row's third take, under its own file", () => {
       const old = bought(bought([], "A1.02", 10, 10, tail("A1.02.take1", false)), "A1.02", 10, 10, tail("A1.02.take1.remake", false), `remake of take 1 of 1: words; ${REST9.reason}`);

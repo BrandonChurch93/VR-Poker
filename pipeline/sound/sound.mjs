@@ -1511,7 +1511,7 @@ const cmdScene = () => {
     const ledger = readLedger(P.ledger);
     const price = voicePrice(ledger);
     const planned = Math.ceil(characters * price);
-    const g = rest9Guard(ledger, restUnit, restUnits_, planned, { second: typeof flag("second") === "string" ? flag("second") : null, third: typeof flag("third") === "string" ? flag("third") : null, retry: typeof flag("retry") === "string" ? flag("retry") : null, paidRetries: E.paidRetries, lead: flag("b2143") === true, b2638: flag("b2638") === true, more: typeof flag("more") === "string" ? flag("more") : null, heldOut: heldOutUnits(restUnits_) });
+    const g = rest9Guard(ledger, restUnit, restUnits_, planned, { second: typeof flag("second") === "string" ? flag("second") : null, third: typeof flag("third") === "string" ? flag("third") : null, retry: typeof flag("retry") === "string" ? flag("retry") : null, paidRetries: E.paidRetries, lead: flag("b2143") === true, b2638: flag("b2638") === true || flag("b2728") === true, rule: flag("b2728") === true ? REST9.b2728 : REST9.b2638, more: typeof flag("more") === "string" ? flag("more") : null, heldOut: heldOutUnits(restUnits_) });
     const may = mayBuy(ledger, planned, E.cap);
     console.log(`The lines without a voice, one unit on paper (${REST9.reason}). No call is made by this command.`);
     console.log(`  the unit ${key}: ${restUnit.how === "line" ? "one line alone" : `one scene of ${sceneRows.length} rows (the exchange ${restUnit.moment})`}; kept from it: ${restUnit.keep.join(" ")}${restUnit.keep.length < restUnit.ids.length ? `; sent so that the men answer each other, and not kept (each has its voice): ${restUnit.ids.filter((id) => !restUnit.keep.includes(id)).join(" ")}` : ""}`);
@@ -1596,7 +1596,7 @@ const cmdScene = () => {
     // (elevenlabs.order ends at "Review stop 2"; the brief opens the rest of the script by plays in a night).
     if (flag("second") === true || retry === true) fail('A second take and a retry need their reason: --second "<the check missed>", --retry "<what failed>". Nothing was bought.', 7);
     if (flag("more") === true) fail('A take again of B2638 needs its reason: --more "<the check missed>". Nothing was bought.', 7);
-    const g = rest9Guard(rows, restUnit, restUnits_, Math.ceil(characters * voicePrice(rows)), { second, third, retry: retry || null, paidRetries: E.paidRetries, lead: flag("b2143") === true, b2638: flag("b2638") === true, more: typeof flag("more") === "string" ? flag("more") : null, heldOut: heldOutUnits(restUnits_) });
+    const g = rest9Guard(rows, restUnit, restUnits_, Math.ceil(characters * voicePrice(rows)), { second, third, retry: retry || null, paidRetries: E.paidRetries, lead: flag("b2143") === true, b2638: flag("b2638") === true || flag("b2728") === true, rule: flag("b2728") === true ? REST9.b2728 : REST9.b2638, more: typeof flag("more") === "string" ? flag("more") : null, heldOut: heldOutUnits(restUnits_) });
     if (!g.ok) fail(`Not bought: ${g.why} Nothing was bought.`, 7);
     why = g.note;
     restStem = g.stem ?? null;
@@ -1662,9 +1662,9 @@ const cmdScene = () => {
     }
     if (noteSum && !noteSum.ok) fail(`Not bought: ${noteSum.why}.`, 4);
     if (restUnit) {
-      const g = rest9Guard(rows, restUnit, restUnits_, planned, { second, third, retry: retry || null, paidRetries: E.paidRetries, lead: flag("b2143") === true, b2638: flag("b2638") === true, more: typeof flag("more") === "string" ? flag("more") : null, heldOut: heldOutUnits(restUnits_) });
+      const g = rest9Guard(rows, restUnit, restUnits_, planned, { second, third, retry: retry || null, paidRetries: E.paidRetries, lead: flag("b2143") === true, b2638: flag("b2638") === true || flag("b2728") === true, rule: flag("b2728") === true ? REST9.b2728 : REST9.b2638, more: typeof flag("more") === "string" ? flag("more") : null, heldOut: heldOutUnits(restUnits_) });
       if (!g.ok) fail(`Not bought: ${g.why}`, 4);
-      console.log(flag("b2638") === true ? `  The lines without a voice, on ${REST9.b2638.tag}: the ledger's total ${runningTotal(rows)} + ${planned} planned = ${runningTotal(rows) + planned}; the hard stop is ${REST9.b2638.budget}.` : `  The lines without a voice: ${g.charged} credits charged so far + ${planned} planned = ${g.sum} of the ceiling of ${REST9.ceiling}.`);
+      console.log(flag("b2728") === true ? `  The rows left without a voice, on ${REST9.b2728.tag}: the ledger's total ${runningTotal(rows)} + ${planned} planned = ${runningTotal(rows) + planned}; no call over ${REST9.b2728.meter}, the job's ceiling is ${REST9.b2728.ceiling}, the hard stop is ${REST9.b2728.budget}.` : flag("b2638") === true ? `  The lines without a voice, on ${REST9.b2638.tag}: the ledger's total ${runningTotal(rows)} + ${planned} planned = ${runningTotal(rows) + planned}; the hard stop is ${REST9.b2638.budget}.` : `  The lines without a voice: ${g.charged} credits charged so far + ${planned} planned = ${g.sum} of the ceiling of ${REST9.ceiling}.`);
     }
     const before = readAccount();
     const last = rows.filter((r) => num(r.account_remaining) !== null).pop();
