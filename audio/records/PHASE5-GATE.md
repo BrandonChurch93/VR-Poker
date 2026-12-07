@@ -1,4 +1,4 @@
-# The Phase 5 gate, measured (Dec 6, 2026, 11:30 PM MT)
+# The Phase 5 gate, measured (Dec 7, 2026, 2:13 AM MT)
 
 Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `script/review_set.json`, `public/audio/manifest.json`, `audio/LEDGER.csv` and `audio/records/`. Every number is MEASURED by this run unless it says STATED. Nobody in the build has heard a file: listening is UNKNOWN for every one of them.
 
