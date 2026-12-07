@@ -23,9 +23,15 @@ export const faceAt = (input: FaceInput): Face => {
   const clock = clockNumbers(c);
   const per = clock.tickHz / clock.faceStepHz;
   const stepped = input.stepped !== false;
-  const step = faceStep(clock, input.tick);
+  const m = world.men[man];
+  const since = m?.lineSince ?? 0;
+  const until = m?.lineUntil ?? 0;
+  // B2125 (4): While a man speaks, the 15 Hz grid starts at his line's own first tick (since),
+  // so that the mouth leaves rest on the tick his sound begins and the whole face holds each 4-tick step.
+  const speaking = m?.lineId !== null && m?.lineId !== undefined && input.tick >= since && (until <= since || input.tick < until);
+  const step = speaking ? Math.floor((input.tick - since) / per) : faceStep(clock, input.tick);
   // Stepped, the face is read at the first tick of its step and holds for the step.
-  const tick = stepped ? step * per : input.tick;
+  const tick = stepped ? (speaking ? since + step * per : step * per) : input.tick;
   const numbers = input.head ?? HEAD_NUMBERS_STATED;
   const top = c.faces.checks.maxShapeValue;
   const names = shapeNames(man, c);
