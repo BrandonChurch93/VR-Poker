@@ -185,11 +185,10 @@
    "4": 0.5
   }
  },
- "hollowFloor": [
-  0.014,
-  0.0035,
-  0.003
- ],
+ "hollowFloor": {
+  "film": [0.062, 0.018, 0.025],
+  "rough": [0.0275, 0.0035, 0.0074]
+ },
  "hollowGain": 0.3,
  "lowerRowUpAtJawOpenMm": 12.0,
  "lowerRowUpNote": "B2392 (3), the trace: at the laugh's peak the jaw's fit drops the lower row 18.5 mm, and from the seat 1,384 px (rough) and 1,193 px (film) of the row stood behind the lower lip's skin, 26 columns at the picture's right end against 6 at the left; centres apart -9.5 and -8.5 px (bar 3). The row drops 12 mm less than the jaw at jawOpen 1 (7.2 mm at the peak's 0.60). Trials of 6 mm read -3.0 and -3.5.",
@@ -247,5 +246,30 @@
  "lowerRowBowFlatSide": {
   "x": 0,
   "share": 0.85
+ },
+ "kindNote": "B2823 (2), B2847 (1), lead, Dec 7, 2026: the kind carried as uw5, which no reader has seen (the readers saw its neighbours tx5, the row not widened, and uw1, 1.35, on s53 and s54): hollowFloor by tier, tongueWide, tongueShade, tongueTint, tongueEdge, upperRow, upperRowWideIn 1.19.",
+ "tongueWide": {
+  "x": 1.5
+ },
+ "tongueShade": {
+  "from": -20,
+  "to": -42,
+  "gain": 0.4
+ },
+ "tongueTint": {
+  "film": [1.0, 1.85, 2.1],
+  "rough": [0.56, 0.97, 1.17]
+ },
+ "tongueEdge": {
+  "from": 0.55,
+  "pow": 2.0,
+  "gain": 1.0
+ },
+ "upperRow": {
+  "y": 1.4
+ },
+ "upperRowWideIn": {
+  "mouthSmileLeft": 1.19,
+  "mouthSmileRight": 1.19
  }
 }

@@ -281,10 +281,20 @@ const oldColourOf = (part: Uint8Array, dark: Uint8Array): { px: number; atTheMou
   return { px, atTheMouth, first, last, top, bottom };
 };
 
+// B2847 (1), lead, Dec 7, 2026, 2:35 PM MT: "Commit uw5 as it stands on your branch: the rows that fail on rough as expected failures
+// titled NOT MET (B2847) with the px they read, the wedge's 104 px among them." A row named here is run with it.fails: it holds
+// while the bar is missed and goes red the day the bar is met, so that the mark cannot outlive its cause. No bar is moved.
+const NOT_MET: Record<string, string> = {
+  "reach rough seat": "NOT MET (B2847): reads reach 0.822 (upper row columns 262 to 395, 134 px, of the opening's 241 to 403, 163 px), dark at the picture's right 0.049 (8 px)",
+  "reach rough face": "NOT MET (B2847): reads reach 0.813 (upper row columns 250 to 388, 139 px, of the opening's 230 to 400, 171 px), dark at the picture's right 0.070 (12 px)",
+  "corner rough": "NOT MET (B2847): reads 139 px in the cell; on the page's still from the seat 104 px at 0,0,0 at the picture's right corner",
+};
+
 describe("Donnie's upper row across his open mouth at the laugh's peak (B2790 (1)): 0.74 to 0.80 of the opening, 0.09 to 0.17 of it dark at each side", () => {
   for (const set of ["rough", "film"] as const) {
     for (const from of ["seat", "face"] as const) {
-      it(`${set}, from the ${from}: the columns that hold upper teeth span 0.74 to 0.80 of the opening's, with 0.09 to 0.17 at each side`, async () => {
+      const note = NOT_MET[`reach ${set} ${from}`];
+      (note ? it.fails : it)(`${note ? `${note}. ` : ""}${set}, from the ${from}: the columns that hold upper teeth span 0.74 to 0.80 of the opening's, with 0.09 to 0.17 at each side`, async () => {
         const { part, leanDeg } = await cell(set, from);
         const r = reachOf(part);
         console.log(`Donnie ${set}, from the ${from}: upper row columns ${r.upperFirst} to ${r.upperLast}, opening ${r.openFirst} to ${r.openLast} in rows ${r.bandTop} to ${r.bandBottom}; reach ${r.reach.toFixed(3)}, dark at the picture's left ${r.darkLeft.toFixed(3)}, right ${r.darkRight.toFixed(3)}; his head leans ${leanDeg.toFixed(1)} degrees in the picture`);
@@ -329,7 +339,8 @@ describe("Donnie's upper row does not change its width by 3 px or more between n
 
 describe("No black corner in Donnie's open mouth at the laugh's peak from the seat (B2823 (3)): 0 px at 0,0,0 inside the opening on rough", () => {
   for (const set of ["rough", "film"] as const) {
-    it(`${set}: no px of the cell shows skin that still carries the old inside's near-black colour`, async () => {
+    const note = NOT_MET[`corner ${set}`];
+    (note ? it.fails : it)(`${note ? `${note}. ` : ""}${set}: no px of the cell shows skin that still carries the old inside's near-black colour`, async () => {
       const { part, dark } = await cell(set, "seat");
       const o = oldColourOf(part, dark);
       console.log(`Donnie ${set}, from the seat: ${o.px} px whose nearest face is skin holding a point coloured under ${DARK} (${o.atTheMouth} of them within 24 px of the mouth's own parts; columns ${o.first} to ${o.last}, rows ${o.top} to ${o.bottom})`);

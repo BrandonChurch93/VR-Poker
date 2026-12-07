@@ -155,3 +155,71 @@ not read against it by any row; what the row reads is the paint before any lamp.
 
 The pair landed before, at 4f416593e, was built on the head pair of 3a673d341 (film e70918780ea4...,
 7,689,264 B; rough 8ee54a9a74dc..., 3,341,872 B) and is no longer in the tree.
+
+## The upper row reaches across the opening (B2790 (1), B2823 (1) and (2), B2847 (1), lead, Dec 7, 2026)
+
+Rows first: `tests/scene.donnie.mouth-reach.test.ts` at b51c3ceb0, 8 rows, of which 5 fail on e4b339b1f
+(reach 0.726, 0.684, 0.671, 0.665 against the bar 0.74 to 0.80; 140 px of skin with the old inside's
+colour at rough's right corner).
+
+Three knobs in `fit_mouth.py`, each named by Donnie's fit alone, each leaving a fit that does not name
+it byte for byte as it was (`tests/pipeline.mouth.bytes.test.ts`):
+
+- `upperRow` {x, y, z, upMm}: the upper row and its gum scaled about the front teeth's biting edge.
+- `upperRowWideIn` {shape: k}, by tier if named so: in the named shape the row stands k times as far
+  from the middle line on the shape's own side.
+- `tongueEdge` {from, pow, gain}: the tongue's colours fall to the hollow's floor toward its sides.
+
+`fit/donnie.json` now names: `hollowFloor` by tier (film 0.062, 0.018, 0.025; rough 0.0275, 0.0035,
+0.0074), `tongueWide` 1.5, `tongueShade`, `tongueTint` by tier, `tongueEdge`, `upperRow` y 1.4,
+`upperRowWideIn` 1.19 at both sides. This is the kind carried as uw5 (B2810, B2823 (2), B2847 (1)).
+No reader has seen it: on s53 and s54 the readers saw its neighbours tx5 (the row not widened) and
+uw1 (1.35), and s55 with uw5 did not go to them.
+
+The fit stands on the head pair of 3304148b57c0cf70b13e25ef9ce30968404528e8 (film in 657a61c8cad6...,
+rough in 90406a6d2282...), the same bytes this branch holds at dbbcddf7d. It does not stand on the
+head builder's newer files.
+
+MEASURED (`pipeline/mouth/build.sh donnie 3304148b57c0cf70b13e25ef9ce30968404528e8`): film
+7b568c6ac155..., 7,731,296 B; rough c884412afb39..., 3,469,412 B.
+
+MEASURED on that pair by bytes in a tree at e4b339b1f with the rows' file of b51c3ceb0 laid in
+(`npx vitest run --project unit tests/scene.donnie.mouth-reach.test.ts`): 5 passed, 3 failed, the three
+on rough. By parts: film seat reach 0.796 (dark 0.108 at the picture's left, 0.096 right), film face
+0.792 (0.098, 0.110). Steps 14 to 220 of F1.33: the row 132 to 134 px on rough, 131 to 133 on film,
+largest change 2 px on both, 0 of 206 pairs at 3 px or more.
+
+NOT MET (B2847), run as expected failures with the px they read (`it.fails`, by the lead's word of
+2:35 PM MT; no bar moved):
+
+- rough from the seat: reach 0.822, dark at the picture's right 0.049 (8 px of 163).
+- rough from the face: reach 0.813, dark at the picture's right 0.070 (12 px of 171).
+- rough's right corner: 139 px in the cell whose skin holds a point of the old inside's near black;
+  on the page's still from the seat 104 px at 0,0,0 (x 250 to 264, y 54 to 76 of the box
+  617,475,937,693). Traced: 5 skin points (2867, 2868, 2869, 6362, 6396) that the cut of the old
+  inside leaves with colours 0.011 to 0.024.
+
+MEASURED the readers' way on the page's stills (scratch `reach_rd.py`: px over lum 105 in the tooth
+band, the opening read off the still by its dark columns): rough seat 0.78 (dark 0.12, 0.10), rough
+front 0.79 (0.11, 0.10), film seat 0.79 (0.11, 0.10), film front 0.79 (0.10, 0.11). On rough that
+count takes the black wedge for opening, which is why it stands inside the bar where the count by
+parts does not. MEASURED on the page's take of F1.33 with painted heads (scratch `take_stills.mjs`,
+`take_row.py`): rough steps 14 to 220, row 122 to 130 px, largest change 2 px, 0 of 206; film steps 64
+to 103, row 122 to 129 px, largest change 2 px, 0 of 39.
+
+NOT MET and red with no mark (found by the gate on this kind at 2:44 PM MT, after the lead's word;
+`bash gate_donnie.sh`: tsc, `tests/faces.*`, `tests/talk.mouth-drawn`, `tests/scene.donnie.*`,
+`tests/scene.men.*`, unit project). Three older rows of this piece that passed on the kind before
+(tt3, gate of 82f) fail on this one:
+
+- `scene.donnie.mouth-inside`, film: the top 4 px rows of his upper teeth are painted 0.866 of the
+  row's middle (bar 0.68 at most).
+- `scene.donnie.mouth-inside`, rough: the same, 0.779.
+- `scene.donnie.mouth-rows`, rough: his lower row is seen 0.515 as wide as his upper row (bar 0.52 at
+  least).
+
+They carry no expected-failure mark: the lead's word of 2:35 PM MT was given for the three rows above.
+
+NOT MET besides, by name: the dark band between the upper lip and the teeth (median 6 px rough, 4
+film; the copy 0); four dark slits between rough's end teeth; the end teeth as tall as the middle ones
+(the copy's end eighth 0.51 and 0.64 of its middle's height); the tongue (B2790 (2)(c)).

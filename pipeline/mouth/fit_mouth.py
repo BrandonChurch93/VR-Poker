@@ -580,6 +580,18 @@ def main():
         V[tgm, 0] *= (1.0 + (float(tw.get("x", 1.0)) - 1.0) * e[tgm])
         V[tgm, 1] += float(tw.get("upMm", 0.0)) * e[tgm]
         report["tongueWide"] = dict(tw)
+    # upperRow {"x": k, "y": k, "z": k, "upMm": u}: the upper row and its gum, in the piece's own frame, k times as wide
+    # about the middle line, k times as tall and k times as deep about the biting edge of the front teeth (y 0, z 0
+    # before upperShiftMm), u mm up. A value one man's fit names, for a head whose lip shows more of the row than the
+    # piece's teeth are tall (B2790 (1), B2823 (2)); the piece itself is not changed. A fit without the knob is left
+    # byte for byte as it was (tests/pipeline.mouth.bytes.test.ts).
+    ur = fit.get("upperRow")
+    if ur:
+        sh = np.array(fit.get("upperShiftMm", [0, 0, 0]), float)
+        V[upper_rows, 0] *= float(ur.get("x", 1.0))
+        V[upper_rows, 1] = (V[upper_rows, 1] - sh[1]) * float(ur.get("y", 1.0)) + sh[1] + float(ur.get("upMm", 0.0))
+        V[upper_rows, 2] = (V[upper_rows, 2] - sh[2]) * float(ur.get("z", 1.0)) + sh[2]
+        report["upperRow"] = dict(ur)
     # A body whose neck runs up inside the head (neck_front.py reads where) is drawn there, lit, behind the teeth of
     # the open mouth, unless the hollow closes in front of it. `neck.frontMm` is the neck's front in the head's frame
     # at steps to the side ([|x|, z] in mm). The arches are first drawn in a little from `archFrom` (the piece's own
@@ -687,6 +699,18 @@ def main():
         # back in the laugh's own shape, no speech shape named). A fit without the knob is left as it was.
         if nm in fit.get("tongueStepIn", {}):
             dX[i][pp == 3] += np.array(fit["tongueStepIn"][nm], float) * 0.001
+        # upperRowWideIn {"<shape>": k}: in the named shape the upper row and its gum stand k times as far from the head's
+        # middle line (x 0 of the head's frame), on the shape's own side if its name ends Left (+x) or Right (-x): the
+        # row goes out with the corner of the mouth that the shape draws out, so that it reaches the same share of the
+        # opening at the smile as at rest (B2783, B2810: 1.19 for Donnie). It may be named a tier at a time, as
+        # hollowFloor is (a tier whose skin closes a corner farther in than the other's). A fit without the knob is
+        # left as it was.
+        uwi = fit.get("upperRowWideIn", {})
+        uwi = uwi.get(a.tier, {}) if ("rough" in uwi or "film" in uwi) else uwi
+        if nm in uwi:
+            sd = (X[:, 0] > 0) if nm.endswith("Left") else (X[:, 0] < 0) if nm.endswith("Right") else np.ones(len(X), bool)
+            mw = upper_rows & sd
+            dX[i][mw, 0] += (float(uwi[nm]) - 1.0) * X[mw, 0]
 
     # 4b. no shape carries a point of the piece back past the line in front of the body's neck. The jaw's turn carries
     # the floor, the tongue's root and the lower row's back ends backward by more than the room there is (the neck is
@@ -1277,6 +1301,25 @@ def main():
             tg = pp_all == 3
             pc[tg, :3] = np.clip(pc[tg, :3] * np.array([float(x) for x in tt3]), 0.0, 1.0)
             report["tongueTint"] = {"times": [float(x) for x in tt3], "tonguePoints": int(tg.sum())}
+    # tongueEdge {"from": r, "pow": p, "gain": g}: the tongue's colours fall to the hollow's floor toward its sides. r is
+    # a point's |x| over the widest |x| of its own ring (the piece's stations); weight 0 at `from` and inside it, 1 at
+    # the ring's side and on the ring's underside; colour = colour + (floor - colour) * g * weight^p. After tongueShade
+    # and tongueTint. A fit without the knob is left as it was.
+    te = fit.get("tongueEdge")
+    if te:
+        hf_ = fit["hollowFloor"]; hf_ = hf_.get(a.tier, hf_) if isinstance(hf_, dict) else hf_
+        pv = piece["v"].astype(float); tgp = np.where(np.asarray(piece["part"]) == 3)[0] if "part" in piece else np.where(pp_all[:len(pv)] == 3)[0]
+        zr = np.round(pv[tgp, 2], 3); w_ = np.zeros(len(pc))
+        for zv in np.unique(zr):
+            ix = tgp[zr == zv]
+            if len(ix) < 3: continue
+            ax = np.abs(pv[ix, 0]); mx = ax.max(); side_y = pv[ix[np.argmax(ax)], 1]
+            r_ = np.clip((ax / mx - float(te.get("from", 0.55))) / (1.0 - float(te.get("from", 0.55))), 0.0, 1.0) ** float(te.get("pow", 2.0))
+            r_[pv[ix, 1] < side_y - 0.01] = 1.0
+            w_[ix] = r_ * float(te.get("gain", 1.0))
+        tg = pp_all == 3
+        pc[tg, :3] += (np.array([float(x) for x in hf_]) - pc[tg, :3]) * w_[tg, None]
+        report["tongueEdge"] = {**te, "tonguePointsFaded": int((w_ > 0).sum()), "ofTonguePoints": int(tg.sum())}
     if "tongueStepIn" in fit:
         report["tongueStepIn"] = fit["tongueStepIn"]
     pc = np.clip(pc, 0.0, 1.0)

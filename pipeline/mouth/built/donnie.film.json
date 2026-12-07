@@ -416,10 +416,16 @@
    ]
   }
  },
+ "tongueWide": {
+  "x": 1.5
+ },
+ "upperRow": {
+  "y": 1.4
+ },
  "neck": {
   "archFrom": -10.0,
   "archScale": 0.72,
-  "pressedPoints": 100,
+  "pressedPoints": 94,
   "hollowBackMm": -24.8,
   "nearestToothOrGumToNeckMm": 7.1,
   "backwardStepsBent": {
@@ -428,15 +434,15 @@
     20.76
    ],
    "viseme_TH": [
-    416,
+    410,
     7.64
    ],
    "viseme_DD": [
-    156,
+    155,
     3.07
    ],
    "viseme_kk": [
-    236,
+    230,
     4.99
    ],
    "viseme_CH": [
@@ -444,15 +450,15 @@
     2.87
    ],
    "viseme_SS": [
-    80,
+    76,
     0.66
    ],
    "viseme_nn": [
-    117,
+    113,
     1.98
    ],
    "viseme_RR": [
-    165,
+    159,
     3.0
    ],
    "viseme_aa": [
@@ -460,11 +466,11 @@
     12.85
    ],
    "viseme_E": [
-    305,
+    299,
     6.04
    ],
    "viseme_I": [
-    133,
+    131,
     2.23
    ],
    "viseme_O": [
@@ -472,7 +478,7 @@
     8.7
    ],
    "viseme_U": [
-    168,
+    166,
     3.03
    ]
   }
@@ -721,6 +727,83 @@
  },
  "roomRounds": 2,
  "roomMade": {
+  "rest": {
+   "into": "the piece's place at rest",
+   "points": 35,
+   "farthestMm": 3.85,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "a gum",
+   "gumFarthestMm": 3.85,
+   "gumPoints": 35
+  },
+  "jawOpen": {
+   "into": "jawOpen",
+   "points": 1,
+   "farthestMm": 0.85,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "a gum",
+   "gumFarthestMm": 0.85,
+   "gumPoints": 1
+  },
+  "mouthPucker": {
+   "into": "mouthPucker",
+   "points": 1,
+   "farthestMm": 0.85,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "a gum",
+   "gumFarthestMm": 0.85,
+   "gumPoints": 1
+  },
+  "mouthSmileLeft": {
+   "into": "mouthSmileLeft",
+   "points": 5,
+   "farthestMm": 1.6,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "a gum",
+   "gumFarthestMm": 1.6,
+   "gumPoints": 5
+  },
+  "mouthSmileRight": {
+   "into": "mouthSmileRight",
+   "points": 1,
+   "farthestMm": 0.85,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "a gum",
+   "gumFarthestMm": 0.85,
+   "gumPoints": 1
+  },
+  "mouthFrownLeft": {
+   "into": "mouthFrownLeft",
+   "points": 1,
+   "farthestMm": 0.85,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "a gum",
+   "gumFarthestMm": 0.85,
+   "gumPoints": 1
+  },
+  "mouthFrownRight": {
+   "into": "mouthFrownRight",
+   "points": 1,
+   "farthestMm": 0.85,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "a gum",
+   "gumFarthestMm": 0.85,
+   "gumPoints": 1
+  },
   "mouthShrugLower": {
    "into": "mouthShrugLower",
    "points": 9,
@@ -778,14 +861,14 @@
   },
   "viseme_U": {
    "into": "viseme_U",
-   "points": 3,
+   "points": 2,
    "farthestMm": 0.85,
    "notCleared": 0,
    "farthestToothMm": 0.0,
    "teeth": {},
    "farthestIs": "a gum",
    "gumFarthestMm": 0.85,
-   "gumPoints": 3
+   "gumPoints": 2
   },
   "mouthSmile both": {
    "into": "mouthSmileLeft",
@@ -796,6 +879,28 @@
    "teeth": {},
    "farthestIs": "a gum",
    "gumFarthestMm": 1.1,
+   "gumPoints": 1
+  },
+  "mouthFrown both": {
+   "into": "mouthFrownLeft",
+   "points": 1,
+   "farthestMm": 0.85,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "a gum",
+   "gumFarthestMm": 0.85,
+   "gumPoints": 1
+  },
+  "mouthPress both": {
+   "into": "mouthPressRight",
+   "points": 1,
+   "farthestMm": 0.85,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "a gum",
+   "gumFarthestMm": 0.85,
    "gumPoints": 1
   },
   "mouthLowerDown both": {
@@ -820,6 +925,28 @@
    "gumFarthestMm": 1.35,
    "gumPoints": 2
   },
+  "face laugh": {
+   "into": "mouthSmileLeft",
+   "points": 3,
+   "farthestMm": 1.35,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "a gum",
+   "gumFarthestMm": 1.35,
+   "gumPoints": 3
+  },
+  "face jawOpen1": {
+   "into": "jawOpen",
+   "points": 4,
+   "farthestMm": 0.85,
+   "notCleared": 0,
+   "farthestToothMm": 0.0,
+   "teeth": {},
+   "farthestIs": "a gum",
+   "gumFarthestMm": 0.85,
+   "gumPoints": 4
+  },
   "face aaWidest": {
    "into": "jawOpen",
    "points": 2,
@@ -827,9 +954,9 @@
    "notCleared": 0,
    "farthestToothMm": 0.0,
    "teeth": {},
-   "farthestIs": "the tongue",
-   "tongueFarthestMm": 0.85,
-   "tonguePoints": 2
+   "farthestIs": "a gum",
+   "gumFarthestMm": 0.85,
+   "gumPoints": 2
   }
  },
  "ringsInOrder": {
@@ -1004,11 +1131,11 @@
  "hollowGain": 0.3,
  "hollowFloor": {
   "linear": [
-   0.014,
-   0.0035,
-   0.003
+   0.062,
+   0.018,
+   0.025
   ],
-  "pointsRaised": 97
+  "pointsRaised": 241
  },
  "colourOverOneBefore": {
   "points": 237,
@@ -1030,6 +1157,27 @@
   "gain": 0.3,
   "upperTeethPointsShaded": 346,
   "ofUpperTeethPoints": 804
+ },
+ "tongueShade": {
+  "from": -20,
+  "to": -42,
+  "gain": 0.4,
+  "tonguePointsShaded": 85
+ },
+ "tongueTint": {
+  "times": [
+   1.0,
+   1.85,
+   2.1
+  ],
+  "tonguePoints": 122
+ },
+ "tongueEdge": {
+  "from": 0.55,
+  "pow": 2.0,
+  "gain": 1.0,
+  "tonguePointsFaded": 110,
+  "ofTonguePoints": 122
  },
  "tongueStepIn": {
   "mouthLowerDownLeft": [
@@ -1057,7 +1205,7 @@
  "after": {
   "triangles": 25237,
   "points": 14107,
-  "bytes": 7746048,
+  "bytes": 7759556,
   "pieceTriangles": 4241,
   "piecePoints": 2376,
   "bandTriangles": 129,

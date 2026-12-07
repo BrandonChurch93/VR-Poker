@@ -285,10 +285,16 @@
   },
   "slide": {}
  },
+ "tongueWide": {
+  "x": 1.5
+ },
+ "upperRow": {
+  "y": 1.4
+ },
  "neck": {
   "archFrom": -10.0,
   "archScale": 0.72,
-  "pressedPoints": 28,
+  "pressedPoints": 22,
   "hollowBackMm": -23.7,
   "nearestToothOrGumToNeckMm": 7.1,
   "backwardStepsBent": {
@@ -321,7 +327,7 @@
     1.89
    ],
    "viseme_RR": [
-    47,
+    44,
     2.72
    ],
    "viseme_aa": [
@@ -341,7 +347,7 @@
     7.98
    ],
    "viseme_U": [
-    50,
+    44,
     2.38
    ]
   }
@@ -548,11 +554,11 @@
  "hollowGain": 0.3,
  "hollowFloor": {
   "linear": [
-   0.014,
+   0.0275,
    0.0035,
-   0.003
+   0.0074
   ],
-  "pointsRaised": 15
+  "pointsRaised": 29
  },
  "colourOverOneBefore": {
   "points": 24,
@@ -574,6 +580,27 @@
   "gain": 0.05,
   "upperTeethPointsShaded": 64,
   "ofUpperTeethPoints": 154
+ },
+ "tongueShade": {
+  "from": -20,
+  "to": -42,
+  "gain": 0.4,
+  "tonguePointsShaded": 37
+ },
+ "tongueTint": {
+  "times": [
+   0.56,
+   0.97,
+   1.17
+  ],
+  "tonguePoints": 62
+ },
+ "tongueEdge": {
+  "from": 0.55,
+  "pow": 2.0,
+  "gain": 1.0,
+  "tonguePointsFaded": 55,
+  "ofTonguePoints": 62
  },
  "tongueStepIn": {
   "mouthLowerDownLeft": [
@@ -601,7 +628,7 @@
  "after": {
   "triangles": 12300,
   "points": 7080,
-  "bytes": 3464432,
+  "bytes": 3467148,
   "pieceTriangles": 851,
   "piecePoints": 552,
   "bandTriangles": 49,
@@ -736,14 +763,14 @@
    "points": 0
   },
   "aaWidest": {
-   "points": 221,
-   "pointsBySteepRays": 221,
+   "points": 220,
+   "pointsBySteepRays": 220,
    "byPart": {
-    "1": 6,
+    "1": 5,
     "2": 153,
     "3": 62
    },
-   "farthestFromASoftPointMm": 20.27,
+   "farthestFromASoftPointMm": 19.84,
    "boxInThePieceMm": [
     [
      -25.3,
