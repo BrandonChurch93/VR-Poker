@@ -3,7 +3,7 @@
 Carries a change of the sleeve's cloth from fresh builds into the hand files that stand, and touches nothing else.
 
   python3 pipeline/blender/hands/swap_cloth.py --old <a fresh build by build_hands.py as it stood>
-      --new <a fresh build by build_hands.py as it is> --into public/models/hands
+      --new <a fresh build by build_hands.py as it is> --into public/models/hands [--parts cloth,button]
 
 Why: the files in public/models/hands are build_hands.py's, mended after it by pipeline/hands_intake/web.py and cut
 again by recut.py (pipeline/hands_intake/INTAKE.md); a fresh build does not hold those two and gives other clay
@@ -14,6 +14,11 @@ triangles, and every other byte range of the file is copied as it lies.
 
 The cloth is the film tier's `<side>_denim_cuff_mesh`, whole, and in the rough tier's `<side>_hand_mesh` and
 `<side>_hand_shadow_mesh` the points whose `_PART` says 1 (build_hands.py, PART_NUMBER).
+
+`--parts cloth,button` carries the cuff's brass button with the cloth (the film tier's `<side>_cuff_button_mesh`,
+whole; the rough tier's points whose `_PART` says 3): the button sits on the cloth and goes where its placket goes.
+It is not touched by the intake's two steps either, and the same refusals hold for it. Where this text says "the
+cloth" below, read "the parts carried". The default is the cloth alone.
 
 The tool refuses to write when
   - the two fresh builds differ in anything but the cloth's points, normals and triangles (the change is not only
@@ -34,7 +39,9 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from swap_sheets import read, view_bytes, write  # noqa: E402
 
-CLOTH_PART = 1
+PART_NUMBER = {"cloth": 1, "button": 3}
+FILM_MESH = {"cloth": "{side}_denim_cuff_mesh", "button": "{side}_cuff_button_mesh"}
+CARRIED = ["cloth"]
 COMPONENT = {5120: ("i1", 1), 5121: ("u1", 1), 5122: ("<i2", 2), 5123: ("<u2", 2), 5125: ("<u4", 4), 5126: ("<f4", 4)}
 PER = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}
 
@@ -70,7 +77,7 @@ def cloth_points(mesh, whole):
         return np.arange(n)
     if "_PART" not in mesh["attrs"]:
         raise SystemExit("a rough hand's points do not say their part")
-    return np.where(np.round(mesh["attrs"]["_PART"][:, 0]) == CLOTH_PART)[0]
+    return np.where(np.isin(np.round(mesh["attrs"]["_PART"][:, 0]), [PART_NUMBER[p] for p in CARRIED]))[0]
 
 
 def cloth_tris(mesh, points, name):
@@ -87,6 +94,10 @@ def main():
     a = sys.argv[1:]
     for k in range(0, len(a), 2):
         opt[a[k].lstrip("-")] = a[k + 1]
+    if "parts" in opt:
+        CARRIED[:] = opt["parts"].split(",")
+        if "cloth" not in CARRIED or any(p not in PART_NUMBER for p in CARRIED):
+            raise SystemExit("--parts is cloth or cloth,button")
     for file in sorted(os.listdir(opt["into"])):
         if not file.endswith(".glb"):
             continue
@@ -98,7 +109,7 @@ def main():
         if len(sj["buffers"]) != 1:
             raise SystemExit(f"{file}: more than one buffer")
         S, O, N = meshes(sj, sb), meshes(oj, ob), meshes(nj, nb)
-        cloth_names = [f"{side}_denim_cuff_mesh"] if level == "film" else [f"{side}_hand_mesh", f"{side}_hand_shadow_mesh"]
+        cloth_names = [FILM_MESH[p].format(side=side) for p in CARRIED] if level == "film" else [f"{side}_hand_mesh", f"{side}_hand_shadow_mesh"]
         for name in cloth_names:
             if name not in S or name not in O or name not in N:
                 raise SystemExit(f"{file}: no mesh named {name}")
@@ -135,6 +146,11 @@ def main():
             cs, co, cn = cloth_points(s, whole), cloth_points(o, whole), cloth_points(n, whole)
             if len(cs) != len(co) or len(co) != len(cn):
                 raise SystemExit(f"{file}: {name}: the cloth has {len(cs)} points standing, {len(co)} old, {len(cn)} new")
+            # (the parts carried lie in the same order in all three: a point's rank among them says which point it is)
+            if not whole:
+                parts = [np.round(m["attrs"]["_PART"][c, 0]) for m, c in ((s, cs), (o, co), (n, cn))]
+                if (parts[0] != parts[1]).any() or (parts[1] != parts[2]).any():
+                    raise SystemExit(f"{file}: {name}: the parts carried do not lie in the same order in the three files")
             # 2. the standing cloth is the old build's, byte for byte and in the same order
             for k in s["attrs"]:
                 if k not in o["attrs"] or s["attrs"][k][cs].tobytes() != o["attrs"][k][co].tobytes():
@@ -172,7 +188,7 @@ def main():
             pa = sj["accessors"][acc["POSITION"]]
             pa["min"] = [float(x) for x in new_pos.min(axis=0)]
             pa["max"] = [float(x) for x in new_pos.max(axis=0)]
-            said.append(f"{name}: {len(cs)} cloth points of {len(new_pos)}, {moved} moved (the farthest {far * 1000:.2f} mm), "
+            said.append(f"{name}: {len(cs)} carried points ({'+'.join(CARRIED)}) of {len(new_pos)}, {moved} moved (the farthest {far * 1000:.2f} mm), "
                         f"{len(ts)} cloth triangles of {len(new_tris)}, {turned} laid the other way across their quad")
 
         was_bytes = os.path.getsize(path)

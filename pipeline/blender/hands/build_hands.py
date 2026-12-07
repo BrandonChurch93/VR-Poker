@@ -1609,6 +1609,14 @@ SLEEVE_FAR_FOLD = 1.0
 # its gathers and wrinkles come in (tests/hands.cuff-hem.test.ts reads the step off the built files).
 HEM_STEP_M = 0.0016
 SLEEVE_GATHER_IN_M = 0.020
+# Where the cuff's placket and its brass button lie round the wrist: turned this many of the rough tier's 28 strips
+# from the thumb's side onto the back of the wrist (9 strips: the placket's line 6.3 degrees short of the back's
+# middle by the cloth's own count round, the button's middle 9.2 degrees short of it as the eye measures round the
+# arm; 12 strips, 43.2 degrees past it, stood the right button edge on at the sleeve's outline from the seat), and
+# how far behind the cuff's edge at the hand the button's middle is, metres (tests/hands.cuff-button.test.ts reads
+# the button's place off the built files).
+PLACKET_TURN_STRIPS = 9
+BUTTON_BEHIND_HEM_M = 0.024
 
 
 def _smooth01(x):
@@ -1699,9 +1707,19 @@ def build_denim_cuff(side, level):
         far_fold_of[len(profile)] = (1.0 + along, SLEEVE_FAR_FOLD if level == "film" else 0.0)
         profile.append((dy, 0.0560, 0.0420, v_uv, "sleeve"))
 
-    # Place u=0.50 placket & brass tack button on thumb-side front (angled 32 deg toward palm)
-    # so the brass cuff button sits clearly in view on Open Palm (H3 Pose 1) AND Rest (H5)!
-    th_placket = -math.radians(32.0) if t > 0 else (math.pi + math.radians(32.0))
+    # The placket (the sheet's u = 0.50) and the brass button lie on the back of the cuff, at its middle: H5 shows
+    # the right cuff's button on the top of the cuff from the seat.
+    # Before, they lay on the thumb's side, 32 degrees toward the palm, and from the eyes at rest the button was a
+    # sliver at the frame's lower edge (MEASURED Dec 6, 2026: 115 px of brass on the rough tier, 61 px on film,
+    # against 700 px in H5). The thumb's side is +x on the left hand (t > 0) and -x on the right.
+    #
+    # The cloth is turned round the arm by a whole number of its strips (PLACKET_TURN_STRIPS of the rough tier's 28,
+    # twice as many of the film tier's 56), so its points stand at the same angles round the arm as they stood: the
+    # page reads the cuff's lip by the angle (src/hands/clay-pose.ts, cuffLip, 24 places round the arm), and a turn
+    # by a part of a strip left a place at the back of the right arm with no point of the lip in it (MEASURED on a
+    # trial at 35 degrees: a blade of cloth drawn forward over the back of the right hand).
+    placket_turn = 2.0 * math.pi * PLACKET_TURN_STRIPS / 28.0
+    th_placket = (-math.radians(32.0) + placket_turn) if t > 0 else (math.pi + math.radians(32.0) - placket_turn)
 
     ring_verts = []
     for idx_r, (dy, rx, rz, v_uv, region) in enumerate(profile):
@@ -1864,7 +1882,7 @@ def build_denim_cuff(side, level):
     add_ellipsoid_bm(bm_btn, (0.0, 0.0, btn_h * 0.56), (btn_r * 0.30, btn_r * 0.30, 0.0008), u_segs=btn_segs, v_segs=6)
     cx_b, cz_b = math.cos(th_placket), math.sin(th_placket)
     rx_b, rz_b = 0.0468, 0.0332
-    btn_pos = Vector((cx_b * rx_b, y_start_base - 0.024, cz_b * rz_b - 0.002))
+    btn_pos = Vector((cx_b * rx_b, y_start_base - BUTTON_BEHIND_HEM_M, cz_b * rz_b - 0.002))
     btn_nrm = Vector((cx_b / rx_b, 0.0, cz_b / rz_b)).normalized()
     M_btn = Matrix.Translation(btn_pos) @ btn_nrm.to_track_quat("Z", "Y").to_matrix().to_4x4()
     bmesh.ops.transform(bm_btn, matrix=M_btn, verts=bm_btn.verts)
