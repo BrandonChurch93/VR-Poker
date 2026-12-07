@@ -1152,6 +1152,28 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     refreshFrom.updateMatrixWorld(true);
   };
 
+  // A bone's world place and turn read from its world matrix as it stands. Only for reads that stand right
+  // after `refresh()` with no bone turned between: there three's getWorldPosition and getWorldQuaternion
+  // would first recompute the bone's whole chain of parents, to the same numbers.
+  const _freshP = new THREE.Vector3();
+  const _freshS = new THREE.Vector3();
+  const freshPlace = (o: THREE.Object3D, out: THREE.Vector3): THREE.Vector3 => out.setFromMatrixPosition(o.matrixWorld);
+  const freshTurn = (o: THREE.Object3D, out: THREE.Quaternion): THREE.Quaternion => {
+    o.matrixWorld.decompose(_freshP, out, _freshS);
+    return out;
+  };
+  /** `applyWorldDelta` for a bone whose world matrix and whose parent's are fresh. */
+  const freshWorldDelta = (bone: THREE.Object3D, worldDeltaQ: THREE.Quaternion): void => {
+    freshTurn(bone, _wq);
+    _wq.premultiply(worldDeltaQ);
+    if (bone.parent) {
+      freshTurn(bone.parent, _pq);
+      bone.quaternion.copy(_pq.invert()).multiply(_wq);
+    } else {
+      bone.quaternion.copy(_wq);
+    }
+  };
+
   const solveTwoBone = (
     upper: THREE.Object3D,
     fore: THREE.Object3D,
@@ -1162,9 +1184,9 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     sidePush = 0,
   ): void => {
     refresh();
-    upper.getWorldPosition(_sh);
-    fore.getWorldPosition(_el);
-    hand.getWorldPosition(_wr);
+    freshPlace(upper, _sh);
+    freshPlace(fore, _el);
+    freshPlace(hand, _wr);
     const L1 = _sh.distanceTo(_el);
     const L2 = _el.distanceTo(_wr);
     if (L1 < 1e-4 || L2 < 1e-4) return;
@@ -1211,18 +1233,18 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     _curVec.subVectors(_el, _sh).normalize();
     _wantVec.subVectors(_wantEl, _sh).normalize();
     _dq.setFromUnitVectors(_curVec, _wantVec);
-    applyWorldDelta(upper, _dq);
+    freshWorldDelta(upper, _dq);
     refresh();
 
     // 2. Aim forearm -> hand toward wristTarget.
-    fore.getWorldPosition(_el);
-    hand.getWorldPosition(_wr);
+    freshPlace(fore, _el);
+    freshPlace(hand, _wr);
     _curVec.subVectors(_wr, _el).normalize();
     _wantVec.subVectors(wristTarget, _el);
     if (_wantVec.lengthSq() > 1e-8) {
       _wantVec.normalize();
       _dq.setFromUnitVectors(_curVec, _wantVec);
-      applyWorldDelta(fore, _dq);
+      freshWorldDelta(fore, _dq);
       refresh();
     }
   };
@@ -1454,12 +1476,12 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     }
 
     // 1. First roll forearm axially around fore->hand so forearm aligns naturally with `_basisZ`.
-    fore.getWorldPosition(_el);
-    hand.getWorldPosition(_wr);
+    freshPlace(fore, _el);
+    freshPlace(hand, _wr);
     _foreAxis.subVectors(_wr, _el);
     if (_foreAxis.lengthSq() > 1e-8) {
       _foreAxis.normalize();
-      hand.getWorldQuaternion(_wq);
+      freshTurn(hand, _wq);
       _palmCur.set(0, 0, 1).applyQuaternion(_wq);
       _palmWant.copy(_basisZ);
       _palmCur.addScaledVector(_foreAxis, -_palmCur.dot(_foreAxis));
@@ -1473,7 +1495,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
         const roll = Math.atan2(sinA, cosA) * gw;
         if (Math.abs(roll) > 1e-4) {
           _dq.setFromAxisAngle(_foreAxis, roll);
-          applyWorldDelta(fore, _dq);
+          freshWorldDelta(fore, _dq);
           refresh();
         }
       }
@@ -1483,7 +1505,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     _rotMat.makeBasis(_basisX, _basisY, _basisZ);
     _dq.setFromRotationMatrix(_rotMat);
     if (hand.parent) {
-      hand.parent.getWorldQuaternion(_pq);
+      freshTurn(hand.parent, _pq);
       _wq.copy(_pq.invert()).multiply(_dq);
     } else {
       _wq.copy(_dq);
@@ -2073,8 +2095,8 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
         for (let iter = 0; iter < 6; iter++) {
           alignForearmPalm(aFore, aHand, plan.grip, plan.side, plan.grip.weight);
           refresh();
-          aHand.getWorldPosition(_wr);
-          arm.hold.getWorldPosition(_ho);
+          freshPlace(aHand, _wr);
+          freshPlace(arm.hold, _ho);
           if (iter > 0 && _ho.distanceToSquared(_tgt) < 1e-8) break;
           _wTgt.copy(_tgt).sub(_ho).add(_wr);
           solveTwoBone(aUpper, aFore, aHand, _wTgt, plan.side, plan.underTable, sidePush);
@@ -2117,7 +2139,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
             for (const chain of arm.chains) {
               const b0 = chain.bones[0];
               if (!b0) continue;
-              b0.getWorldPosition(_wantEl);
+              freshPlace(b0, _wantEl);
               const d = thingSignedDepth(
                 [_wantEl.x, _wantEl.y, _wantEl.z],
                 plan.grip.thingCenter,
@@ -2144,8 +2166,8 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
             for (let iter = 0; iter < 4; iter++) {
               alignForearmPalm(aFore, aHand, plan.grip, plan.side, plan.grip.weight);
               refresh();
-              aHand.getWorldPosition(_wr);
-              arm.hold.getWorldPosition(_ho);
+              freshPlace(aHand, _wr);
+              freshPlace(arm.hold, _ho);
               if (_ho.distanceToSquared(_tgt) < 1e-8) break;
               _wTgt.copy(_tgt).sub(_ho).add(_wr);
               solveTwoBone(aUpper, aFore, aHand, _wTgt, plan.side, plan.underTable, sidePush);
@@ -2164,7 +2186,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
         let worstDip = 0;
         refresh();
         for (const f of arm.fingers) {
-          f.getWorldPosition(_el);
+          freshPlace(f, _el);
           const r = Math.hypot(_el.x, _el.z);
           const floorY = r <= TABLE.feltRadius ? TABLE.feltY + 0.006 : r <= TABLE.radius ? TABLE.feltY + TABLE.railRise + 0.002 : -Infinity;
           const dip = floorY - _el.y;
@@ -2182,8 +2204,8 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
             for (let iter = 0; iter < 4; iter++) {
               alignForearmPalm(aFore, aHand, plan.grip, plan.side, plan.grip.weight);
               refresh();
-              aHand.getWorldPosition(_wr);
-              arm.hold.getWorldPosition(_ho);
+              freshPlace(aHand, _wr);
+              freshPlace(arm.hold, _ho);
               if (_ho.distanceToSquared(_tgt) < 1e-8) break;
               _wTgt.copy(_tgt).sub(_ho).add(_wr);
               solveTwoBone(aUpper, aFore, aHand, _wTgt, plan.side, plan.underTable, sidePush);
