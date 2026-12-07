@@ -154,11 +154,19 @@ const PIN_WIDTH_RAD = 0.005;
 // joiner by halving, the night ends on tick 96,413 where 96,388 stood). UNKNOWN: which of the men's commits makes
 // the turn at 81,228 larger than the join's tree draws it; it was not halved. The other five read inside their
 // pins' width there (Vince 0.2431 / 0.2331; Donnie 0.2342 / 0.2246 / 0.2288).
-const EXPECTED_FAILURE = { man: "Vince", seed: 3, rad: 0.2798, tick: 81228 } as const;
-let expectedFailureRead: { rad: number; tick: number } | null = null;
+// ALL SIX PINS SET ANEW AND STALE MARK TAKEN OUT (the lead's B2265 (6), Dec 7, 2026).
+// MEASURED on a scratch merge (never pushed) of agent/faces-without-cap fcd7ef3a6 with the holds' 152dc62f
+// (agent/men-glass-holds-lookheld), silent lengths, bar 0.30 rad untouched, width 0.005 rad untouched:
+//   Vince:  seed 2 0.2431 -> 0.1681 (tick 5,872, idle); seed 1987 0.2341 -> 0.1811 (tick 27,904, sip);
+//           seed 3 0.2400 (stale EXPECTED FAILURE 0.2798 at tick 81,228 taken out) -> 0.1727 (tick 86,192, show his cards).
+//   Donnie: seed 2 0.2342 -> 0.1912 (tick 58,392, show his cards, line A9.11);
+//           seed 1987 0.2246 -> 0.1903 (tick 79,936, show his cards, line A9.11);
+//           seed 3 0.2321 -> 0.2055 (tick 77,316, idle).
+//   Sal (reported against 0.60, not pinned): seed 2 0.2236 (tick 47,264), seed 1987 0.2434 (tick 107,540), seed 3 0.2604 (tick 78,464).
+// Mover: the faces' B2177 (1) look-ease lengthening (agent/faces-without-cap) combined with the holds' 152dc62f.
 const TODAY: Record<"Vince" | "Donnie", Record<number, number>> = {
-  Vince: { 2: 0.2431, 1987: 0.2341, 3: 0.24 },
-  Donnie: { 2: 0.2342, 1987: 0.2246, 3: 0.2321 },
+  Vince: { 2: 0.1681, 1987: 0.1811, 3: 0.1727 },
+  Donnie: { 2: 0.1912, 1987: 0.1903, 3: 0.2055 },
 };
 
 const k = config.clock.tickHz / config.clock.puppetStepHz;
@@ -222,22 +230,10 @@ describe("the built heads: the largest turn between two drawn steps over whole n
         const held = HELD.includes(m);
         console.log(`MEASURED seed ${seed} ${m}: largest head turn in one drawn step ${r.rad.toFixed(4)} rad at tick ${r.tick} (${r.action}${r.cut ? ", a cut" : ""}${r.line ? `, line ${r.line}` : ""}); ${held ? "bar" : "reported against"} ${MOST_RAD[m]}`);
         if (held && r.rad > MOST_RAD[m]) over.push(`seed ${seed} ${m}: ${r.rad.toFixed(4)} rad at tick ${r.tick}`);
-        if (m === EXPECTED_FAILURE.man && seed === EXPECTED_FAILURE.seed) {
-          expectedFailureRead = { rad: r.rad, tick: r.tick };
-          console.log(`EXPECTED FAILURE (B2145 (2), B2153 (1)), not a pin: seed ${seed} ${m} reads ${r.rad.toFixed(4)} rad at tick ${r.tick}; the pin is ${TODAY[m][seed]}; the reading named with the mark is ${EXPECTED_FAILURE.rad} at tick ${EXPECTED_FAILURE.tick}`);
-          continue;
-        }
         if (held && Math.abs(r.rad - TODAY[m as "Vince" | "Donnie"][seed]!) > PIN_WIDTH_RAD) moved.push(`seed ${seed} ${m}: ${r.rad.toFixed(4)} rad at tick ${r.tick}, pinned ${TODAY[m as "Vince" | "Donnie"][seed]}`);
       }
     }
     expect(over).toEqual([]);
     expect(moved).toEqual([]);
   }, 900_000);
-
-  // Runs after the row above and reads what it read (no second walk of the night). With nothing read it passes its
-  // body, which `it.fails` reports as a failure: the mark can not hide a night that was not walked.
-  it.fails("EXPECTED FAILURE, not a pin (B2145 (2), B2153 (1)): Vince, seed 3, 0.2798 rad at tick 81,228 against his pin of 0.2400; traced by the holds' builder before any pin", () => {
-    if (expectedFailureRead === null) return;
-    expect(Math.abs(expectedFailureRead.rad - TODAY.Vince[EXPECTED_FAILURE.seed]!)).toBeLessThanOrEqual(PIN_WIDTH_RAD);
-  });
 });
