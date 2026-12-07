@@ -71,6 +71,8 @@ export interface TalkJoinOptions {
   /**
    * May this line be called now (the sound's `lineReady`: false only while its voice file is on the way)?
    * Never asked in a capture, whatever is given here: a take never depends on loading.
+   * The night's first rows, started while the night is made, are asked once more on the night's first step
+   * (`readFirstRows`, below): on the page their files may not be in yet when they start.
    */
   lineReady?: (lineId: string) => boolean;
   /** For the take of a review piece only (src/talk/engine.ts, TalkPicks). Never given in live play: the hook below drops it outside a capture. */
