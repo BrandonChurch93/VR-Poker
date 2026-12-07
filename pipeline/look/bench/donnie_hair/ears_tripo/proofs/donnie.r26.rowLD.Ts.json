@@ -1,0 +1,64 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hair_line_way.py",
+ "box_x0_y0_x1_y1": [
+  1230,
+  520,
+  1270,
+  640
+ ],
+ "row": "LD: the way within 4 degrees of his",
+ "his": {
+  "still": "his.rough.x3.rest.rest.png",
+  "stillSha256": "f2bd9945b85a4f3d0a625abe2c7e26c605ad7a3448f1ed74ea4599dbfcaad24e",
+  "hairPxRead": 4176,
+  "wayDegFromLevel_fallingToTheRightPositive": -12.06,
+  "oneWayness": 0.928
+ },
+ "kinds": {
+  "cb12": {
+   "still": "cb12.rough.x3.rest.rest.png",
+   "stillSha256": "a563037bae73f5bba4e12c1cfc425b07e74f9e6cd8dfc13112f1c5c7655afa6a",
+   "hairPxRead": 4176,
+   "wayDegFromLevel_fallingToTheRightPositive": -11.63,
+   "oneWayness": 0.9109,
+   "LD_offHisDeg": 0.43,
+   "LD_met": true
+  },
+  "T15": {
+   "still": "T15.rough.x3.rest.rest.png",
+   "stillSha256": "8e280d1e3a483c9d666abbfad4cff8f26e88293a929b64d50400e0b1ca4e4bd7",
+   "hairPxRead": 4176,
+   "wayDegFromLevel_fallingToTheRightPositive": -12.78,
+   "oneWayness": 0.9416,
+   "LD_offHisDeg": -0.72,
+   "LD_met": true
+  },
+  "T15s": {
+   "still": "T15s.rough.x3.rest.rest.png",
+   "stillSha256": "500b59319693583c402c117edb3b54442252070496f79eeeb5680dc97ac625c6",
+   "hairPxRead": 4176,
+   "wayDegFromLevel_fallingToTheRightPositive": -12.78,
+   "oneWayness": 0.9416,
+   "LD_offHisDeg": -0.72,
+   "LD_met": true
+  },
+  "T12": {
+   "still": "T12.rough.x3.rest.rest.png",
+   "stillSha256": "27b0566768bd121e27ccd77a989be659151508ef7d767389af34e9a532c1587b",
+   "hairPxRead": 4176,
+   "wayDegFromLevel_fallingToTheRightPositive": -11.41,
+   "oneWayness": 0.9028,
+   "LD_offHisDeg": 0.65,
+   "LD_met": true
+  },
+  "T12s": {
+   "still": "T12s.rough.x3.rest.rest.png",
+   "stillSha256": "9c27e85df643be79b9b72ee2c528c3d5fe3db756f6dbd32772b237b503053095",
+   "hairPxRead": 4176,
+   "wayDegFromLevel_fallingToTheRightPositive": -11.41,
+   "oneWayness": 0.9028,
+   "LD_offHisDeg": 0.65,
+   "LD_met": true
+  }
+ }
+}

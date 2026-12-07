@@ -1,0 +1,381 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/still_line_px.py",
+ "y": 570,
+ "x0": 1680,
+ "x1": 1740,
+ "hairLumUnder": 60,
+ "stills": {
+  "his": {
+   "still": "his.rough.x1.rest.toPlayer.png",
+   "stillSha256": "ee156c97a2d8d36bbb7e9513c3212307952468bc551f4bca87bac6463e018dd1",
+   "forward": [
+    -0.8652,
+    -0.0096,
+    0.5014
+   ],
+   "checkout": {
+    "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+    "filesThatDifferFromTheCommit": 0
+   },
+   "lines": {
+    "567": {
+     "hairPx": 10,
+     "firstLastX": [
+      1730,
+      1739
+     ],
+     "leastLum": 1.0
+    },
+    "568": {
+     "hairPx": 9,
+     "firstLastX": [
+      1730,
+      1739
+     ],
+     "leastLum": 13.1
+    },
+    "569": {
+     "hairPx": 8,
+     "firstLastX": [
+      1730,
+      1737
+     ],
+     "leastLum": 1.0
+    },
+    "570": {
+     "hairPx": 1,
+     "firstLastX": [
+      1730,
+      1730
+     ],
+     "leastLum": 15.3
+    },
+    "571": {
+     "hairPx": 0,
+     "firstLastX": null,
+     "leastLum": 95.7
+    },
+    "572": {
+     "hairPx": 0,
+     "firstLastX": null,
+     "leastLum": 118.5
+    },
+    "573": {
+     "hairPx": 0,
+     "firstLastX": null,
+     "leastLum": 119.4
+    }
+   },
+   "lumOnTheLine": [
+    174,
+    167,
+    165,
+    165,
+    167,
+    169,
+    172,
+    174,
+    175,
+    175,
+    173,
+    170,
+    169,
+    167,
+    167,
+    164,
+    162,
+    153,
+    154,
+    151,
+    150,
+    148,
+    144,
+    144,
+    143,
+    145,
+    139,
+    137,
+    142,
+    134,
+    132,
+    122,
+    119,
+    121,
+    119,
+    120,
+    125,
+    125,
+    123,
+    129,
+    120,
+    118,
+    117,
+    111,
+    107,
+    107,
+    114,
+    124,
+    129,
+    78,
+    15,
+    96,
+    94,
+    94,
+    93,
+    167,
+    166,
+    184,
+    183,
+    183
+   ]
+  },
+  "cb12": {
+   "still": "cb12.rough.x1.rest.toPlayer.png",
+   "stillSha256": "f1b669336a39e1da94236e49c88f2536514f1d13575aefaaba808d1d7346c3fd",
+   "forward": [
+    -0.8652,
+    -0.0096,
+    0.5014
+   ],
+   "checkout": {
+    "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+    "filesThatDifferFromTheCommit": 0
+   },
+   "lines": {
+    "567": {
+     "hairPx": 13,
+     "firstLastX": [
+      1727,
+      1739
+     ],
+     "leastLum": 0.7
+    },
+    "568": {
+     "hairPx": 13,
+     "firstLastX": [
+      1727,
+      1739
+     ],
+     "leastLum": 1.0
+    },
+    "569": {
+     "hairPx": 10,
+     "firstLastX": [
+      1726,
+      1735
+     ],
+     "leastLum": 0.7
+    },
+    "570": {
+     "hairPx": 3,
+     "firstLastX": [
+      1726,
+      1728
+     ],
+     "leastLum": 17.9
+    },
+    "571": {
+     "hairPx": 0,
+     "firstLastX": null,
+     "leastLum": 100.2
+    },
+    "572": {
+     "hairPx": 0,
+     "firstLastX": null,
+     "leastLum": 119.1
+    },
+    "573": {
+     "hairPx": 0,
+     "firstLastX": null,
+     "leastLum": 118.4
+    }
+   },
+   "lumOnTheLine": [
+    174,
+    171,
+    169,
+    169,
+    170,
+    172,
+    173,
+    175,
+    176,
+    174,
+    173,
+    171,
+    169,
+    168,
+    167,
+    165,
+    162,
+    157,
+    154,
+    152,
+    151,
+    149,
+    146,
+    143,
+    143,
+    141,
+    138,
+    137,
+    138,
+    134,
+    131,
+    126,
+    121,
+    119,
+    119,
+    120,
+    123,
+    124,
+    123,
+    124,
+    121,
+    118,
+    123,
+    105,
+    72,
+    61,
+    57,
+    53,
+    18,
+    95,
+    142,
+    94,
+    94,
+    141,
+    168,
+    185,
+    184,
+    184,
+    183,
+    183
+   ]
+  },
+  "sb2": {
+   "still": "sb2.rough.x1.rest.toPlayer.png",
+   "stillSha256": "91111c32daa0934ff201d0d7e16dc8fc9ab6c666dcd0c0329d006b8393ec04e5",
+   "forward": [
+    -0.8652,
+    -0.0096,
+    0.5014
+   ],
+   "checkout": {
+    "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+    "filesThatDifferFromTheCommit": 0
+   },
+   "lines": {
+    "567": {
+     "hairPx": 13,
+     "firstLastX": [
+      1727,
+      1739
+     ],
+     "leastLum": 0.7
+    },
+    "568": {
+     "hairPx": 13,
+     "firstLastX": [
+      1727,
+      1739
+     ],
+     "leastLum": 0.7
+    },
+    "569": {
+     "hairPx": 11,
+     "firstLastX": [
+      1726,
+      1736
+     ],
+     "leastLum": 0.7
+    },
+    "570": {
+     "hairPx": 3,
+     "firstLastX": [
+      1726,
+      1728
+     ],
+     "leastLum": 17.9
+    },
+    "571": {
+     "hairPx": 0,
+     "firstLastX": null,
+     "leastLum": 100.2
+    },
+    "572": {
+     "hairPx": 0,
+     "firstLastX": null,
+     "leastLum": 119.1
+    },
+    "573": {
+     "hairPx": 0,
+     "firstLastX": null,
+     "leastLum": 118.4
+    }
+   },
+   "lumOnTheLine": [
+    174,
+    171,
+    169,
+    169,
+    170,
+    172,
+    173,
+    175,
+    176,
+    174,
+    173,
+    171,
+    169,
+    168,
+    167,
+    165,
+    162,
+    157,
+    154,
+    152,
+    151,
+    149,
+    146,
+    143,
+    143,
+    141,
+    138,
+    137,
+    138,
+    134,
+    131,
+    126,
+    121,
+    119,
+    119,
+    120,
+    123,
+    124,
+    123,
+    124,
+    121,
+    118,
+    123,
+    105,
+    72,
+    61,
+    57,
+    53,
+    18,
+    95,
+    142,
+    94,
+    94,
+    94,
+    168,
+    167,
+    184,
+    184,
+    183,
+    183
+   ]
+  }
+ }
+}
