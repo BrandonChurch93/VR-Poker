@@ -457,14 +457,16 @@ describe("a bare hand on a man is placed by the built man's own head, not by the
 describe("the hand closes on a thing a man wears or has in his mouth (kit/13-SHOP.md, section 6: \"Takes hold of a man's own things: cigar, toothpick, chain\"; script/shop_events.json: hands.jacket.vince; the lead's B2842, 4)", () => {
   // None of the four is a thing of world.things, and the world names no place for any of them: a man's row gives
   // the middle of his head, his mouth and his two hands (src/core/world.ts, head, mouth, handL, handR), the mouth
-  // within 0.35 m while he idles. The places below are this file's own stand-ins, read from that row and the
-  // table's eyes: the men's builder gives the true place by bone. The right wrist is led there in 50 ticks, the hand
+  // within 0.35 m while he idles. The places below are this file's own stand-ins, read from that row alone (the
+  // lead's B2911, 3: from the built head, not the table's eyes): the cigar and the toothpick at his mouth, the
+  // chain 0.30 m and the jacket 0.45 m under the middle of his built head. The men's builder gives the true place
+  // by bone. (Sal's row stands 0.19 m off his head as drawn, the lead's B2932: tests/shop.drawnhead.test.ts.) The right wrist is led there in 50 ticks, the hand
   // closes for 40 ticks, opens and goes back.
   const rows: readonly [string, Man, (w: World) => Vec3, string][] = [
     ["Sal's cigar", "Sal", (w) => { const m = w.men.Sal.mouth ?? eyesOf(w, "Sal"); return [m[0], m[1], m[2] + 0.05]; }, "hands.grab.cigar.sal"],
     ["Vince's toothpick", "Vince", (w) => { const m = w.men.Vince.mouth ?? eyesOf(w, "Vince"); return [m[0] + 0.04, m[1], m[2]]; }, "hands.grab.toothpick.vince"],
-    ["Donnie's chain", "Donnie", (w) => { const e = eyesOf(w, "Donnie"); return [e[0] - 0.08, e[1] - 0.25, e[2]]; }, "hands.grab.chain.donnie"],
-    ["Vince's jacket", "Vince", (w) => { const e = eyesOf(w, "Vince"); return [e[0] + 0.1, e[1] - 0.35, e[2]]; }, "hands.jacket.vince"],
+    ["Donnie's chain", "Donnie", (w) => { const h = w.men.Donnie.head ?? eyesOf(w, "Donnie"); return [h[0] - 0.08, h[1] - 0.3, h[2]]; }, "hands.grab.chain.donnie"],
+    ["Vince's jacket", "Vince", (w) => { const h = w.men.Vince.head ?? eyesOf(w, "Vince"); return [h[0] + 0.1, h[1] - 0.45, h[2]]; }, "hands.jacket.vince"],
   ];
   // MEASURED Dec 7, 2026, before the commit of 2:36 PM MT, the four rows run plain: the shop heard hands.head.sal for the cigar and
   // hands.pat.<man> for the other three (its touch of a bare hand, src/shop/hears.ts touchesHeard), never the grab.
