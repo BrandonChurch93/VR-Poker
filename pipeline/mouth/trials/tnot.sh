@@ -1,6 +1,7 @@
 #!/bin/bash
 # tnot.sh <name> <tier> <faces...>: the part mask of Sal's trial <name> with the tongue's triangles left out (notongue.py), front 13.3 and seat 26.3 degrees upright, beside ttrial.sh's stills
-n=$1; t=$2; shift 2; cd /tmp/wt26; W=/home/user/workspace/VR-Poker; D=/tmp/sal33/$n; O=/tmp/mouth-proof/sal33/tongue/$n; mkdir -p $D/b $O
+# SALD and SALO, when set, name another pair's fits and stills (j34r.sh)
+n=$1; t=$2; shift 2; cd /tmp/wt26; W=/home/user/workspace/VR-Poker; D=${SALD:-/tmp/sal33}/$n; O=${SALO:-/tmp/mouth-proof/sal33/tongue}/$n; mkdir -p $D/b $O
 for f in "$@"; do
 python3 /tmp/mi/notongue.py $D/sal-head.$t.glb $D/b/nt.$t.glb | sed "s/^/$n $t /"
 python3 $W/pipeline/mouth/bake.py --man sal --glb $D/b/nt.$t.glb --face $f --out $D/b/ntp.$t.$f.glb > $D/b/ntp.$t.$f.note 2>&1

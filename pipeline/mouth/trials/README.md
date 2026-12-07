@@ -321,12 +321,21 @@ the bottom third 6 or more over the top third, the mean 12 to 15):
 | H0 (control) | top 0, bottom 0 | not kept | 0.9 | 0.3, 0.9, 1.2 | 2.8 |
 | H1 | top 0.30, bottom 1.15, the centiles' run (-105.4 to -47.6 mm) | a249e556 | 6.5 | 13.3, 13.7, 16.9 | 16.9 |
 | H2 | top 0.05, bottom 1.2, the run -88 to -68 mm | 79c4acb0 | 8.7 | 10.7, 14.1, 18.4 | 17.3 |
+| H3 | top 0.08, bottom 1.42, the run -90 to -76 mm | 6532f0a0 | 14.5 | 7.0, 12.2, 19.0 | 15.9 |
+| F1's copy, the same tool | | | 15.7 | 7.1, 9.3, 14.9 | 11.3 |
 
 H0 says the hollow's lum in the picture is its point colours' (nothing else lights it: 0.3 to 1.2 with the colours at
 0). `hollowpts.py <fitted glb> [shape=weight ...]` lists the hollow's points: Sal's rough hollow has 43 points of its
 own, stands 58 mm tall and 100 mm deep, and the back wall that shows in the laugh from the front holds points at rest
 heights -76.2, -78.9 and -88.2 mm; so `hollowShade` takes `fromMm` and `toMm` to lay its run on those heights. The
 picture's lum goes about as the factor to the power 0.45 (H1: factors 0.5 to 0.72 gave 13.3 of 17.1).
+
+H3 on rough: the spread 14.5 MET, the bottom third 12.0 over the top third MET, the mean 15.9 NOT MET by 0.9; 11,709
+triangles, the piece 875, 0 points through the flesh over 13 faces; the widest speech from the front reads spread 15.5,
+thirds 10.8, 17.2, 23.1, mean 17.9. `hollowShade` changes point colours alone and adds no triangle (875 before and
+after). H3's log holds one line "FAILED mask rough laugh": ttrial.sh was edited while its stills were being drawn (a
+slip); both mask stills were written and the plain stills the numbers come from were drawn whole. Film: not run on
+the old pair.
 
 Vince's dotted px, the cause narrowed (B2364 (4)). `depthbits.mjs --forceSamples 0` draws the same still (rough's
 geometry, the probe's shell, faceLeft34, the widest speech) with every multisampled renderbuffer made with 0 samples;
@@ -344,5 +353,34 @@ headset's drawer does the same is UNKNOWN and cannot be read on this machine.
 over the piece 0 / 0 / 0 and the body's blue over the piece's picture 0 / 0 / 0 in every still, the three draws equal
 count for count. A software drawer draws the same picture each time, so bar 1 is read from one draw a tier from here
 on (B2364 (5)).
+
+## B2364 (3), (7): the refit on Sal's reconciled pair of 402ebbc50, sheet j34 (Dec 7, 3:20 AM)
+
+Sal's reconciled pair (branch agent/sal-k4-on-85489fb5e, commit 402ebbc50; not yet named by the lead, so this refit
+stands at the risk of one refit more): film 9,321,840 B, blob 28d6c4d5, 54,528 triangles in all of which the head
+51,778; rough 3,842,332 B, blob 6e07b157, 13,966 in all of which the head 12,366. Sizes and sha256 equal its builder's.
+
+`j34r.sh <lot> <tier> <fit json> <piece dir or -> [plain]` fits one lot on that pair and draws its stills;
+`chainj.sh` runs the six fits one after another; `tmask.sh`, `j34rows.sh <lot> <tier>` and `chainrows.sh` draw the
+masks and read the rows afterwards. `ttrial.sh` and `tnot.sh` take SALD and SALO (another pair's fits and stills) and
+NOMASK. MEASURED, each fit 0 points through the flesh over 13 faces:
+
+| lot | what it is | film blob, triangles, piece | rough blob, triangles, piece |
+| --- | --- | --- | --- |
+| P10 | the base (`sal.P10.json`, the built piece) | d0b674e6, 49,288, 4,231 | b6803bf5, 11,709, 875 |
+| P12 | P10's fit on the piece of `--tongueRound --tongueGroove` | d106e77c, 49,528, 4,471 | c8612c5a, 11,731, 897 |
+| P12H | P12 with H3's `hollowShade` (`sal.P12H.json`) | 174dd532, 49,528, 4,471 | 0211ced8, 11,731, 897 |
+
+The shade touches 43 points on rough and 241 on film. Bar 5: film 4,471 of 6,000, rough 897 of 900.
+
+`j34sheet.py <out.jpg> <key.json> <lot 1> <lot 2> <head's commit>` draws a sheet by lot at full size (1 px of the
+still for 1 px of the sheet), eight pairs, with a copy of F1's laughing face at the left (from a copy in /tmp); its
+boxes are cut at x 80 to 920 of the 1,080 px still. `tpair.py`'s box (x 300 to 1140) ran 60 px off the still's right
+edge and showed a black band on the earlier sheets: a slip, said to the lead. The first start of `chainj.sh` failed at
+once (a comment had swallowed the line of `ttrial.sh` that makes the folders); mended with nothing running.
+
+`vctl.sh` and `chainv.sh` (B2364 (5)): Vince's film control (the probe's shell on film with the piece given no area
+by `pieceout.py`) and then one film draw of the far sheet with the blue body. Written, not yet run at this commit; the
+rows of the three lots on 402ebbc50 are not yet read at this commit either.
 
 The paths inside these tools (/tmp/mi, /tmp/vin33, /tmp/wt26, /tmp/wtg30) are the trial machine's; they are kept as run.
