@@ -140,6 +140,15 @@ export const heldBackBy = (by: { name: string; at: Vec3 } | undefined, solids: S
   return { man, part: u[1] >= SHOULDER_UP ? "shoulder" : ahead >= CHEST_FRONT ? "chest" : "arm" };
 };
 
+/**
+ * A MAN'S OWN THING (the lead's B2843, 2; kit/13-SHOP.md, section 6: "He holds on, pulls back or covers them"): a
+ * thing whose owner, as the port says it from world.things, is one of the three men. The player's hand is never
+ * given the hold of it, whether the source names it (the scripted hand, the mouse) or only closes on it (a tracked
+ * hand, a controller): this is asked in the one place a hold is given. The fingers close as they are asked and
+ * `closedAt` is set as for any closing, which is what the shop hears as a hand on the man's thing.
+ */
+const mansOwn = (s: ThingShape): boolean => s.owner === "Donnie" || s.owner === "Vince" || s.owner === "Sal";
+
 const fistOf = (curl: FiveFingers) => (curl[2] + curl[3] + curl[4]) / 3;
 /** How far short of the last three fingers' curl the index may be and still be curled in with them. A controller's full squeeze leaves it 0.2 short; a pinch with the rest curled in, 0.6. */
 const FIST_INDEX_SHORT = 0.25;
@@ -408,6 +417,8 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
           if (!finiteBounded3(s.p) || !Number.isFinite(s.radius) || !Number.isFinite(s.halfHeight)) return false;
           if (otherHolds !== null && s.id === otherHolds) return false;
           if (wants !== "" && s.id !== wants) return false;
+          // a man's own thing is never held by the player's hand, named by the source or not (see mansOwn)
+          if (mansOwn(s)) return false;
           // a thing this hand asked back by the table's slide is taken where its way ends, not as it passes
           if (m.slide && s.id === m.slide.id && tick <= m.slide.until) return false;
           const whole = gripOf(side, s).name === "fist";
