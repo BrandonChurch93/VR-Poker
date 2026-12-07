@@ -52,8 +52,9 @@ Rows (unit project; none of them is a browser file):
   than 0.58 as tall as the upper; top shade no more than 0.68; no two tooth tops of the lower row a tooth
   apart more than 4 px apart in height; the top of the lower row at his left end within 1.5 mm of the top
   at his right end (read from `teeth_lower` in the file).
-- `tests/scene.donnie.mouth-rows.test.ts`: the lower row's centre within 3 px of the upper row's from
-  the seat; seen no less than 0.52 as wide.
+- `tests/scene.donnie.mouth-rows.test.ts`: the lower row's centre within 3 px of the upper row's with
+  the eye straight on his face, the copy of F3's own view (STATED by the lead, B2595 (2); until then it
+  was read from the seat); from the seat, seen no less than 0.52 as wide.
 - `tests/scene.donnie.mouth-rim.test.ts`, `mouth-tone`, `mouth-neck`, `tests/faces.donnie-laugh-mouth.test.ts`.
 
 MEASURED on Dec 7, 2026 (`npx vitest run --project unit` on those six files, trial pairs laid into a
@@ -96,8 +97,14 @@ MEASURED (`bash /tmp/don/gate_donnie.sh` in a tree at b74669470 with this commit
 tests/talk.mouth-drawn.test.ts tests/scene.donnie.*.test.ts tests/scene.men.*.test.ts`): tsc exit 0;
 270 tests, 8 failed. Of the 27 rows of the six files above, 23 pass and 4 fail. NOT MET, by name:
 
-- `scene.donnie.mouth-rows`, "his lower row's centre stands within 3 px of his upper row's": -11.5 px
-  on film, -14.0 px on rough.
+- `scene.donnie.mouth-rows`, "his lower row's centre stands within 3 px of his upper row's", read from
+  the seat as the row stood at 37c23a803: -11.5 px on film, -14.0 px on rough. Read at the copy's own
+  view after B2595 (2), MEASURED on the same pair (`npx vitest run --project unit` on the six files):
+  +0.5 px on film, -1.5 px on rough, and the row passes; 25 of the 27 rows pass, the two of the top
+  shade fail.
+- MEASURED on a trial pair with the lower row moved 5 mm to one side (`lowerShiftMm` x 5, rough, never
+  landed): the centres at the copy's view read -2.5 px and pass, since the two ends of the seen row are
+  the lower lip's and not the row's own; from the seat that pair reads -10.0 px and 0.509 as wide.
 - `scene.donnie.mouth-inside`, "the paint of the first 4 px rows of his upper teeth under his lip is no
   more than 0.68 of the paint at the row's middle": 0.935 on film, 0.935 on rough.
 - `scene.men.holds`, Donnie's `holds.measured.json` and `lips.measured.json`: both fail on

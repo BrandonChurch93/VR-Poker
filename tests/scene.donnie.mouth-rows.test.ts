@@ -18,6 +18,18 @@
 // read from the head file's own _PART (1 upper teeth, 2 lower teeth), or from draws named teeth_upper and
 // teeth_lower where a head file holds its teeth so. A row's width is the count of the cell's
 // columns that hold 2 px or more of it; its centre is the middle of its first and last such column.
+//
+// THE CENTRES' VIEW (B2595 (2), lead, Dec 7, 2026, 8:08 AM MT). The bar of 3 px was read off the copy of F3, and until
+// this ruling the row read our head from the seat. MEASURED on the copy's laughing face (python on a /tmp copy): the
+// distances from the middle between his two eyes to his head's outline at the left and at the right, as
+// (right - left) / (right + left), at the eyes' height and 40, 80 and 120 px under it: -0.005, -0.009, -0.010, -0.002.
+// MEASURED on our head the same way (this file's cell, the eye turned about his head's upright from his face's
+// forward line toward the seat): 0 degrees +0.002 to +0.005, 3 degrees +0.060 to +0.068, 15 degrees +0.204 to
+// +0.257, the seat with his head upright +0.202 to +0.260; this file reads his face 15.3 degrees from the seat's
+// line. So the copy's head faces the eye within about 1 degree and the seat's eye stands 15.3 degrees off his face:
+// the row was comparing two different views. Ruled: the centres are read at the copy's own view, the eye on his
+// face's forward line at the same distance, the bar of 3 px unchanged on both tiers; the seat's reading is printed
+// beside it and binds nothing by itself. The seen width's bar is read from the seat as before.
 import { readFileSync } from "node:fs";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -197,9 +209,9 @@ const cell = async (set: Set, from: "seat" | "face" | "seat, his head upright" =
   return { part, mouth, headDownDeg, turnedFromTheEyeDeg, leanDeg };
 };
 
-describe("Donnie's two rows of teeth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees)", () => {
+describe("Donnie's two rows of teeth at his laugh's peak in the close cell (640 x 480 at 13.3 degrees)", () => {
   for (const set of ["rough", "film"] as const) {
-    it(`${set}: his lower row's centre stands within 3 px of his upper row's, and it is seen no less than ${(F3_SHARE - 0.25).toFixed(2)} as wide (F3's ${F3_SHARE} less a quarter)`, async () => {
+    it(`${set}: with the eye straight on his face, as the copy of F3 holds him, his lower row's centre stands within 3 px of his upper row's; from the seat it is seen no less than ${(F3_SHARE - 0.25).toFixed(2)} as wide (F3's ${F3_SHARE} less a quarter)`, async () => {
       const { part, mouth, headDownDeg, turnedFromTheEyeDeg, leanDeg } = await cell(set);
       const upper = rowOf(part, 1);
       const lower = rowOf(part, 2);
@@ -227,7 +239,9 @@ describe("Donnie's two rows of teeth at his laugh's peak, from the seat in the c
       // the cell holds his mouth: an upper row is there and skin stands around it
       expect(upper.columns).toBeGreaterThan(40);
       expect(count(0)).toBeGreaterThan(20_000);
-      expect(Math.abs(apart), `his lower row's centre stands ${apart.toFixed(1)} px from his upper row's`).toBeLessThanOrEqual(3);
+      // B2595 (2): the centres at the copy's own view; the seat's reading stands beside it in the words and binds nothing
+      const onApart = onLower.centre - onUpper.centre;
+      expect(Math.abs(onApart), `with the eye straight on his face his lower row's centre stands ${onApart.toFixed(1)} px from his upper row's (from the seat, beside: ${apart.toFixed(1)} px)`).toBeLessThanOrEqual(3);
       expect(share, `his lower row is seen ${share.toFixed(3)} as wide as his upper row`).toBeGreaterThanOrEqual(F3_SHARE - 0.25);
     }, 60_000);
   }
