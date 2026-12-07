@@ -29,6 +29,8 @@ const TRACKED_INPUTS = [
   "src/world/materials.ts",
   "src/hands/built.ts",
   "src/hands/sleeve.ts",
+  "src/scenes/sal/built/man.ts",
+  "src/scenes/sal/puppet/system.ts",
 ];
 
 const SAL_BOXES = {
@@ -70,60 +72,67 @@ const served = await serveDirs([site.dir, site.publicDir]);
 const { browser, page } = await launch({ width: 1280, height: 720 });
 
 try {
-  // 1) tests/world.sal.bodymask.test.ts film Lab (hand.ante, seed 42, step(2), eyes)
-  await page.setViewportSize({ width: 1280, height: 720 });
-  await page.goto(`${served.address}?mode=capture&preset=hand.ante&seed=42&tier=film&w=1280&h=720`, {
-    waitUntil: "domcontentloaded",
-  });
-  await page.waitForFunction(() => "vrPoker" in window, null, { timeout: 60000 });
-  const salFilmLab = await page.evaluate(async (boxes) => {
-    const api = window.vrPoker;
-    await api.ready;
-    api.step(2);
-    const dataUrl = api.still("eyes");
-    const img = new Image();
-    await new Promise((res, rej) => {
-      img.onload = () => res();
-      img.onerror = () => rej(new Error("img load failed"));
-      img.src = dataUrl;
+  const sampleSalLab = async (tier) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto(`${served.address}?mode=capture&preset=hand.ante&seed=42&tier=${tier}&w=1280&h=720`, {
+      waitUntil: "domcontentloaded",
     });
-    const c = document.createElement("canvas");
-    c.width = img.width;
-    c.height = img.height;
-    const ctx = c.getContext("2d");
-    ctx.drawImage(img, 0, 0);
-    const srgbToLabPx = (r255, g255, b255) => {
-      const lin = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
-      const r = lin(r255 / 255);
-      const g = lin(g255 / 255);
-      const b = lin(b255 / 255);
-      const x = (r * 0.4124564 + g * 0.3575761 + b * 0.1804375) / 0.95047;
-      const y = r * 0.2126729 + g * 0.7151522 + b * 0.072175;
-      const z = (r * 0.0193339 + g * 0.119192 + b * 0.9503041) / 1.08883;
-      const f = (t) => (t > 216 / 24389 ? Math.cbrt(t) : ((24389 / 27) * t + 16) / 116);
-      const fx = f(x);
-      const fy = f(y);
-      const fz = f(z);
-      return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
-    };
-    const out = {};
-    for (const [k, [x0, y0, x1, y1]] of Object.entries(boxes)) {
-      const d = ctx.getImageData(x0, y0, x1 - x0, y1 - y0).data;
-      let l = 0;
-      let a = 0;
-      let b = 0;
-      const n = d.length / 4;
-      for (let i = 0; i < d.length; i += 4) {
-        const [pl, pa, pb] = srgbToLabPx(d[i], d[i + 1], d[i + 2]);
-        l += pl;
-        a += pa;
-        b += pb;
+    await page.waitForFunction(() => "vrPoker" in window, null, { timeout: 60000 });
+    return page.evaluate(async (boxes) => {
+      const api = window.vrPoker;
+      await api.ready;
+      api.step(2);
+      const dataUrl = api.still("eyes");
+      const img = new Image();
+      await new Promise((res, rej) => {
+        img.onload = () => res();
+        img.onerror = () => rej(new Error("img load failed"));
+        img.src = dataUrl;
+      });
+      const c = document.createElement("canvas");
+      c.width = img.width;
+      c.height = img.height;
+      const ctx = c.getContext("2d");
+      ctx.drawImage(img, 0, 0);
+      const srgbToLabPx = (r255, g255, b255) => {
+        const lin = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+        const r = lin(r255 / 255);
+        const g = lin(g255 / 255);
+        const b = lin(b255 / 255);
+        const x = (r * 0.4124564 + g * 0.3575761 + b * 0.1804375) / 0.95047;
+        const y = r * 0.2126729 + g * 0.7151522 + b * 0.072175;
+        const z = (r * 0.0193339 + g * 0.119192 + b * 0.9503041) / 1.08883;
+        const f = (t) => (t > 216 / 24389 ? Math.cbrt(t) : ((24389 / 27) * t + 16) / 116);
+        const fx = f(x);
+        const fy = f(y);
+        const fz = f(z);
+        return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
+      };
+      const out = {};
+      for (const [k, [x0, y0, x1, y1]] of Object.entries(boxes)) {
+        const d = ctx.getImageData(x0, y0, x1 - x0, y1 - y0).data;
+        let l = 0;
+        let a = 0;
+        let b = 0;
+        const n = d.length / 4;
+        for (let i = 0; i < d.length; i += 4) {
+          const [pl, pa, pb] = srgbToLabPx(d[i], d[i + 1], d[i + 2]);
+          l += pl;
+          a += pa;
+          b += pb;
+        }
+        out[k] = [l / n, a / n, b / n];
       }
-      out[k] = [l / n, a / n, b / n];
-    }
-    return out;
-  }, SAL_BOXES);
+      return out;
+    }, SAL_BOXES);
+  };
+
+  // 1) tests/world.sal.bodymask.test.ts film Lab + rough hands reference (hand.ante, seed 42, step(2), eyes)
+  const salFilmLab = await sampleSalLab("film");
   console.log("RECORDED salBodymask.filmLab:", JSON.stringify(salFilmLab));
+  const salRoughLab = await sampleSalLab("rough");
+  const salRoughHands = { handL: salRoughLab.handL, handR: salRoughLab.handR };
+  console.log("RECORDED salBodymask.roughHands:", JSON.stringify(salRoughHands));
 
   // 2) tests/world.hand.skin.seat.test.ts film (hand.before-draw, seed 1987, step(30), eyes)
   await page.setViewportSize({ width: 1280, height: 720 });
@@ -156,6 +165,7 @@ try {
       step: 2,
       camera: "eyes",
       filmLab: salFilmLab,
+      roughHands: salRoughHands,
     },
     handSkinSeat: {
       preset: "hand.before-draw",

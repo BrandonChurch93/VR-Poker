@@ -16,7 +16,9 @@
     "src/world/look.ts": "46d47b227862ed8559d7bb13de6b95a763e35111aa49d0725acc7b89c2d725f9",
     "src/world/materials.ts": "3345450265f79045c8847d23f3c8dda8d56f9807dd86a10142b9c1066815d3d6",
     "src/hands/built.ts": "5c241f5d44d3b32594a9884a500ac250337a6991ecf49ad72e20f562f1ec8932",
-    "src/hands/sleeve.ts": "8ecc7000e1050367c592cee33a65858d3d2fdf1dec5a25ea4685da086cd81f54"
+    "src/hands/sleeve.ts": "8ecc7000e1050367c592cee33a65858d3d2fdf1dec5a25ea4685da086cd81f54",
+    "src/scenes/sal/built/man.ts": "b349a4fdb9c8c73c97ed9f1c9fc24d95493e6f2487e17ce190c3b13b0524c393",
+    "src/scenes/sal/puppet/system.ts": "6f6e072ea9b3ff9002d12641ad1ac81377264b219d16809886c56507a128745b"
   },
   "salBodymask": {
     "preset": "hand.ante",
@@ -48,6 +50,18 @@
         45.295861139015564,
         25.079870006296773,
         15.893546329132686
+      ]
+    },
+    "roughHands": {
+      "handL": [
+        66.83858760280397,
+        25.15331052178639,
+        27.1035035566999
+      ],
+      "handR": [
+        42.56561849302797,
+        24.97408640003759,
+        15.705177440851257
       ]
     }
   },

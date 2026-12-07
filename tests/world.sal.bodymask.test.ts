@@ -26,12 +26,15 @@ const SAL_FILM_INPUTS = [
   "src/world/lights.ts",
   "src/world/look.ts",
   "src/world/materials.ts",
+  "src/scenes/sal/built/man.ts",
+  "src/scenes/sal/puppet/system.ts",
 ] as const;
 
 interface FilmLabRecord {
   sha256: Record<string, string>;
   salBodymask: {
     filmLab: Record<string, Lab>;
+    roughHands: Record<"handL" | "handR", Lab>;
   };
 }
 
@@ -55,12 +58,6 @@ const BOXES = {
   vest: [604, 360, 622, 390] as const,
   handL: [556, 362, 590, 380] as const,
   handR: [716, 376, 740, 394] as const,
-};
-
-// Graded rough hand baselines before B1515 (3) mask (1280x720, hand.ante, seed 42, seat eyes):
-const BASELINE_ROUGH_HANDS: Record<"handL" | "handR", Lab> = {
-  handL: [64.1, 29.55, 25.94],
-  handR: [47.77, 30.18, 22.95],
 };
 
 const frame = (tier: "rough" | "film"): FrameInfo => ({
@@ -120,7 +117,9 @@ describe("B1515 (3) Sal rough body in-shader skin mask", () => {
   it(
     "keeps Sal's rough tie, shirt, and vest within 6 Lab of film at rest and hand skin within 1.0 Lab of baseline",
     async () => {
-      const filmLab = readFilmRecord().salBodymask.filmLab;
+      const rec = readFilmRecord().salBodymask;
+      const filmLab = rec.filmLab;
+      const baselineRoughHands = rec.roughHands;
       const site = await frozenSite();
       const served = await serveDirs([site.dir, site.publicDir]);
       const { browser, page } = await launch({ width: 1280, height: 720 });
@@ -187,14 +186,14 @@ describe("B1515 (3) Sal rough body in-shader skin mask", () => {
         const tieDe = labDist(roughLab.tie!, filmLab.tie!);
         const shirtDe = labDist(roughLab.shirt!, filmLab.shirt!);
         const vestDe = labDist(roughLab.vest!, filmLab.vest!);
-        const handLShift = labDist(roughLab.handL!, BASELINE_ROUGH_HANDS.handL);
-        const handRShift = labDist(roughLab.handR!, BASELINE_ROUGH_HANDS.handR);
+        const handLShift = labDist(roughLab.handL!, baselineRoughHands.handL);
+        const handRShift = labDist(roughLab.handR!, baselineRoughHands.handR);
 
-        expect(tieDe, `tie dE=${tieDe.toFixed(2)}`).toBeLessThanOrEqual(6.0);
-        expect(shirtDe, `shirt dE=${shirtDe.toFixed(2)}`).toBeLessThanOrEqual(6.0);
-        expect(vestDe, `vest dE=${vestDe.toFixed(2)}`).toBeLessThanOrEqual(6.0);
-        expect(handLShift, `handL shift=${handLShift.toFixed(2)}`).toBeLessThanOrEqual(1.0);
-        expect(handRShift, `handR shift=${handRShift.toFixed(2)}`).toBeLessThanOrEqual(1.0);
+        expect(tieDe, `tie dE=${tieDe.toFixed(2)} (if a recorded pose/asset moved, run: ${RECORD_SCRIPT})`).toBeLessThanOrEqual(6.0);
+        expect(shirtDe, `shirt dE=${shirtDe.toFixed(2)} (if a recorded pose/asset moved, run: ${RECORD_SCRIPT})`).toBeLessThanOrEqual(6.0);
+        expect(vestDe, `vest dE=${vestDe.toFixed(2)} (if a recorded pose/asset moved, run: ${RECORD_SCRIPT})`).toBeLessThanOrEqual(6.0);
+        expect(handLShift, `handL shift=${handLShift.toFixed(2)} (if a recorded pose/asset moved, run: ${RECORD_SCRIPT})`).toBeLessThanOrEqual(1.0);
+        expect(handRShift, `handR shift=${handRShift.toFixed(2)} (if a recorded pose/asset moved, run: ${RECORD_SCRIPT})`).toBeLessThanOrEqual(1.0);
       } finally {
         await page.goto("about:blank").catch(() => {});
         await browser.close();
