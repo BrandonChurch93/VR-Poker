@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""hairline_px.py --cfg hairline_px.json --his DIR --heads name=DIR[,name=DIR..] --dent dent_glint_row.py --x5 x5.jpg --work DIR --json out.json
+"""hairline_px.py --cfg hairline_px.json --his DIR --heads name=DIR[,name=DIR..] --dent dent_glint_row.py --half edge_half_dark_mo2.py --x5 x5.jpg --work DIR --json out.json
 
 The rows of the front hairline on the rough head (lead's B2063 (5), B2091 (2), B2101 (4)). A reading: nothing is made but
 --json and scratch in --work. Each DIR holds the four stills of one head drawn by hairline_px.sh: x3.png and x1.png (at rest,
@@ -22,6 +22,10 @@ same place.
 Told beside, no bar (B2101 (4): mo2 names its weak point himself): the edge's mean distance from his file's edge (hair = lum
 under 60, the largest 4-joined blob in the box, its lowest px in each column; mean of the absolute difference over all columns
 of the box), his file's own crumb count on the sheet made here, and every count on the still before the JPEG.
+
+ROW HD (B2141, B2209 (5)): reader mo2's half-dark count on the stills, read by the hair's builder's own reader (--half): the px
+of lum 60 to 139 in the 8 px straight under the hair's edge, summed over mo2's box. Counted in the bone turn's view at 26.3
+degrees: between the cfg's give times his file's own count in the same box. The other three views are told beside, no bar.
 Exit 1 if a counted reading is not met.
 """
 import argparse, hashlib, json, os, subprocess, sys
@@ -30,11 +34,11 @@ from PIL import Image
 from scipy import ndimage
 
 ap = argparse.ArgumentParser()
-for k in ("cfg", "his", "heads", "dent", "x5", "work", "json"): ap.add_argument("--" + k, required=True)
+for k in ("cfg", "his", "heads", "dent", "half", "x5", "work", "json"): ap.add_argument("--" + k, required=True)
 a = ap.parse_args(); C = json.load(open(a.cfg)); os.makedirs(a.work, exist_ok=True)
 heads = [s.split("=", 1) for s in a.heads.split(",")]
 sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
-out = {"what": C["what"], "stills": {n: {v: sha(f"{d}/{v}.png") for v in C["views"]} for n, d in [["his", a.his]] + heads}, "GD": {}, "MO2": {}, "notMet": []}
+out = {"what": C["what"], "stills": {n: {v: sha(f"{d}/{v}.png") for v in C["views"]} for n, d in [["his", a.his]] + heads}, "GD": {}, "MO2": {}, "HD": {}, "notMet": []}
 
 # ---- row GD, his reader
 G = C["GD"]
@@ -84,6 +88,21 @@ for row, R in M["rows"].items():
         e["heads"][n] = {"crumbPx": r["crumbPx"], "met": bool(r["crumbPx"] <= bar), "crumbPxOnTheStillBeforeTheJpeg_noBar": read(PNG, row, 1)["crumbPx"], "edgesMeanDistanceFromHisFilesPx_noBar": round(float(np.abs(dd).mean()), 2), "edgesLargestDistancePx_noBar": int(np.abs(dd).max()), "columnsWithoutHair": r["columnsWithoutHair"]}
         if r["crumbPx"] > bar: out["notMet"].append(f"MO2 row {row} ({R['view']}) {n}: {r['crumbPx']} crumb px over {bar} (his file on x5 {R['hisOnX5']} plus {M['addPx']})")
     out["MO2"][row] = e
+# ---- row HD, his reader of mo2's half-dark count
+D = C["HD"]
+for v, hv in D["views"].items():
+    j = f"{a.work}/hd.{v}.json"; barred = v == D["barView"]
+    r = subprocess.run([sys.executable, "-B", a.half, "--view", hv, "--his", f"{a.his}/{v}.png", "--stills", ",".join(f"{n}={d}/{v}.png" for n, d in heads), "--json", j, "--bar", ",".join(str(x) for x in D["give"])], capture_output=True, text=True)
+    if not os.path.exists(j): sys.exit("his reader gave no json for HD %s: %s" % (v, r.stderr[-400:]))
+    R = json.load(open(j)); his = R["his"]; lo, hi = D["give"][0] * his["halfDarkPx"], D["give"][1] * his["halfDarkPx"]
+    row = {"hisView": hv, "boxInTheStill": his["boxInTheStill"], "hisFile": {k: his[k] for k in ("halfDarkPx", "columnsWithHalfDark", "columns", "hairPx", "steps2")}, "heads": {}}
+    if barred: row["bar"] = {"timesHisFiles": D["give"], "px": [round(lo, 1), round(hi, 1)]}
+    for n, _ in heads:
+        e = R["kinds"][n]; row["heads"][n] = {k: e[k] for k in ("halfDarkPx", "columnsWithHalfDark", "hairPx", "steps2", "ofHis", "edgeMeanDistanceFromHisPx", "columnsWithoutHair")}
+        if barred:
+            row["heads"][n]["met"] = bool(lo <= e["halfDarkPx"] <= hi)
+            if not row["heads"][n]["met"]: out["notMet"].append(f"HD {v} {n}: {e['halfDarkPx']} half-dark px, not within {lo:.1f} to {hi:.1f} (his file {his['halfDarkPx']} times {D['give'][0]} to {D['give'][1]})")
+    out["HD"][v] = row
 # ---- lead's B2091 (3): the bone-turn views against the hook's counts, where the hs5 pair's rough was handed in as hs5
 K = C.get("boneTurnCheck")
 if K and "hs5" in dirs:
@@ -95,5 +114,6 @@ out["met"] = not out["notMet"]
 json.dump(out, open(a.json, "w"), indent=1); open(a.json, "a").write("\n")
 for v, r in out["GD"].items(): print(f"GD {v} box {r['box']}: his file {r['hisFile']['betweenPx']}/{r['hisFile']['largestBodyPx']} (between px / largest body), bar {r['bar']['betweenPx']}/{r['bar']['largestBodyPx']}; " + "; ".join(f"{n} {h['betweenPx']}/{h['largestBodyPx']}" for n, h in r["heads"].items()))
 for v, r in out["MO2"].items(): print(f"MO2 row {v} ({r['view']}): his file on x5 {r['hisFileOnX5']}, here {r['hisFileOnTheSheetMadeHere']} ({r['hisFileOnTheStillBeforeTheJpeg']} on the still), bar {r['bar']}; " + "; ".join(f"{n} {h['crumbPx']} px ({h['crumbPxOnTheStillBeforeTheJpeg_noBar']} on the still), edge {h['edgesMeanDistanceFromHisFilesPx_noBar']} px from his" for n, h in r["heads"].items()))
+for v, r in out["HD"].items(): print(f"HD {v} ({r['hisView']}): his file {r['hisFile']['halfDarkPx']} half-dark px in {r['hisFile']['columnsWithHalfDark']} of {r['hisFile']['columns']} columns" + (f", bar {r['bar']['px'][0]} to {r['bar']['px'][1]}" if "bar" in r else ", no bar") + "; " + "; ".join(f"{n} {h['halfDarkPx']} px in {h['columnsWithHalfDark']} columns" for n, h in r["heads"].items()))
 print("NOT MET: " + " | ".join(out["notMet"]) if out["notMet"] else "all counted readings met")
 sys.exit(0 if out["met"] else 1)

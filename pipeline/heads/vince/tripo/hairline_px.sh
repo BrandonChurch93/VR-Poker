@@ -3,7 +3,7 @@
 # which views, boxes and bars, and which of the hair's builder's files at which of his commits (none is copied into this tree).
 #   bash pipeline/heads/vince/tripo/hairline_px.sh <scratch worktree of the game> <a tree of his branch at hisCommit, outside this tree> <Brandon's file> <out json> name=rough.glb [name=rough.glb ..]
 # Draws Brandon's file and each rough file named in four views (two through his game_three_views.mjs, two through holes.mjs
-# with the game's bone turn) and reads rows GD and MO2 with hairline_px.py. Commit the code first: the rows name the commit
+# with the game's bone turn) and reads rows GD, MO2 and HD with hairline_px.py. Commit the code first: the rows name the commit
 # and its count of changes. Two render processes at a time. Exit 1 if a counted reading is not met.
 set -uo pipefail
 cd "$(dirname "$0")/../../../.."
@@ -46,7 +46,7 @@ for n in his "${@%%=*}"; do
   cp "$WORK/bt.$n/rough.rest.at26p3.lit.png" "$WORK/$n/bt26.png" || exit 2; cp "$WORK/bt.$n/rough.rest.at70.lit.png" "$WORK/$n/bt70.png" || exit 2
 done
 HD=""; for k in "$@"; do n="${k%%=*}"; HD="$HD${HD:+,}$n=$WORK/$n"; done
-python3 $HERE/hairline_px.py --cfg $J --his "$WORK/his" --heads "$HD" --dent "$U/$(q GD.reader)" --x5 "$U/$(q MO2.x5)" --work "$WORK" --json "$WORK/rows.json"; RC=$?
+python3 $HERE/hairline_px.py --cfg $J --his "$WORK/his" --heads "$HD" --dent "$U/$(q GD.reader)" --half "$U/$(q HD.reader)" --x5 "$U/$(q MO2.x5)" --work "$WORK" --json "$WORK/rows.json"; RC=$?
 python3 - "$WORK/rows.json" "$OUT" "$NOW" "$CH" "$GAMEC" "$WANT" "$(sha256sum "$SRC" | cut -c1-64)" "$@" <<'P'
 import json, subprocess, sys, hashlib
 rows, out, now, ch, gamec, his, src = sys.argv[1:8]; R = json.load(open(rows))

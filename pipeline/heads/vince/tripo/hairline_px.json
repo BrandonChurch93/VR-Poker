@@ -234,6 +234,21 @@
   },
   "asTheHairsBuilderSaid": "x5: tools/grid_sheet.py, each cell the still's box cut one px a px (320 by 210 and 200 by 140), PIL save(quality=88) and nothing else set; mo2's script reads 320 by 209 and 200 by 138 of each cell"
  },
+ "HD": {
+  "what": "ROW HD (lead's B2141, B2209 (5)): the hair's builder's reader of reader mo2's half-dark count on the stills (his tools/edge_half_dark_mo2.py, nothing of it copied): hair = lum under 60, the largest 4-joined blob of hair px in mo2's box, its lowest px in each px column; half-dark = in each column the 8 px straight under that edge with lum 60 to 139, summed over the box. Counted in the bone turn's view at 26.3 degrees: between give[0] and give[1] times Brandon's file's own count in the same box of his still. The other three views are told beside and carry no bar.",
+  "reader": "tools/edge_half_dark_mo2.py",
+  "views": {
+   "bt26": "bone26",
+   "x3": "rest26",
+   "x1": "restSeat",
+   "bt70": "boneSeat"
+  },
+  "barView": "bt26",
+  "give": [
+   0.85,
+   1.25
+  ]
+ },
  "boneTurnCheck": {
   "what": "lead's B2091 (3): holes.mjs' two bone-turn views must give rule GD the counts the hair's builder's hook gave on the hs5 pair's rough (sha256 1fcf1ac8..., commit 03eeadc5), within 2 px; hand the file in as hs5=<file> and the rows say both",
   "hs5RoughSha256Starts": "1fcf1ac8",
