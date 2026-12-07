@@ -1822,7 +1822,8 @@ describe("Donnie's open mouth on the page: no black piece beside the opening and
  * B2878 (1), row first: the same count at his laugh's peak (box 700,515,885,615), where the lead's bar for film is 0 on both drawers too.
  * B2902 (2): the landed film (sha256 e4ee031d) itself reads 35 px there on gl in three groups (23 at 720,526 to 729,531; 7 at 733,543 to
  * 737,550; 5 at 869,549 to 872,553), and the landed rough (sha256 22389dbb) 54 px in four; the trial under /tmp that reads 0 at the widest
- * speech and at jawOpen 1 reads the same 35. Drawer ss is not read yet at the laugh, and the row says so.
+ * speech and at jawOpen 1 reads the same 35. Drawer ss reads the same at the laugh on the landed pair: film 35 px in the same three groups,
+ * rough 54 px in the same four (box_px_what_film_laugh_ss.json, box_px_what_rough_laugh_ss.json), so the px stand on both drawers.
  */
 describe("Donnie's open mouth on the page: no skin is drawn inside the mouth's opening (B2686 (3))", () => {
   const POSES = [["widest", "widestSpeech", "the page's widest speech"], ["jaw1", "jawOpen1", "jawOpen 1"], ["laugh", "laughPeak", "his laugh's peak"]];
