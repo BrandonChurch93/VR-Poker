@@ -1,0 +1,31 @@
+{
+ "what": "the dark fold over each upper lid and the dark line along its edge AS THE PAGE DRAWS THEM, with no look and no shape (lead's B2502 (6) and B2578 (3): both blind readers on sheet y48, worst shared by both pairs: no dark fold above the lid; then the dark line under the lid's edge). WHERE each is comes from his file alone. His places round the eyes are laid every placeEveryM over his triangles into his file's still through the still's own lens and the head's own place at that tick (cards_cells.mjs writes both); at each px the place nearest the lens is kept, so a place his own lid or brow hides is not read. HIS OPENING is the px within openWithinPx of a ball's middle (and nearer to it than to the other ball's) whose kept place is of his eye's kind. HIS OPENING'S WHITE is his opening less the px whose kept place lies within the painted disc's cone and discBesideDeg round it (the cone from the film file alone: the ball's middle, the ball's own forward at rest, and the widest angle of a cap point lying capUnderM or more under the ball's radius), so that no disc of the pair's is read as a dark line. (1) THE LINE: the px whose kept place is his skin and that stand 1 to lineToPx px straight over a px of his opening's white. (2) THE FOLD: the px whose kept place is his skin and that stand foldFromPx to foldToPx px straight over a px of his opening and no nearer to it. THE SKIN BESIDE each: his skin standing besideFromPx to besideToPx px straight over the same px of his opening and no nearer to it. At this lens a px is 0.15 mm on his eye, so the line is his lid's lowest 1.8 mm, the fold the 2 to 6 mm over it and the skin beside them 8.4 to 12 mm over his opening. Read at those same px in his file's still and in each tier's still (cards_cells.mjs --nolook 1; his file as it came, its own material as the loader gives it, standing where the built head stands in the page's room and light): the mean luma (0.2126, 0.7152, 0.0722 of the still's own values of 255) of the px over the mean luma of the skin beside them. How dark it is drawn is 1 less that share; the reading is the pair's over his file's. Read beside and bound nowhere: the same on the stills with the page's look, and the hollow under the brow (a place of his skin within withinM of a ball's middle and over it by aboveM or more where a ball of ballM laid on it along his surface's own facing holds another place of his surface inM or more inside it, against his skin not in the hollow within besidePx of it).",
+ "withinM": 0.045,
+ "aboveM": 0.008,
+ "hisSurfaceBeyondM": 0.012,
+ "ballM": 0.004,
+ "inM": 0.0005,
+ "placeEveryM": 0.0001,
+ "besidePx": 40,
+ "bar": {
+  "film": {
+   "theLineOverTheWhite": 0.9,
+   "theFoldOverTheLid": 0.9
+  },
+  "rough": {
+   "theLineOverTheWhite": 0.9,
+   "theFoldOverTheLid": 0.9
+  }
+ },
+ "barNote": "PROPOSED to the lead, set before any mend is tried, after the lead's own bar on the disc (B2578 (2), 0.9 of his): each eye at each tick on each tier with no look and no shape, the line and the fold are each drawn at least 0.9 as dark against the skin beside them as his file's are in the same px. A still in which fewer than leastPx of the line's or of the fold's px show, or in which his own is not darker than the skin beside it, is read and said, not bound",
+ "theStills": "no_look.sh's work folder: nolook/<tier>.<player|cards>.{png,json} (the pair with no look and no shape), look/<tier>.<player|cards>.{png,json} (the pair with the page's look, read beside), his/rough.<player|cards>.{png,json} (his file as it came, where the built head stands)",
+ "openWithinPx": 300,
+ "capUnderM": 5e-05,
+ "discBesideDeg": 1.0,
+ "lineToPx": 12,
+ "foldFromPx": 13,
+ "foldToPx": 40,
+ "besideFromPx": 56,
+ "besideToPx": 80,
+ "leastPx": 200
+}
