@@ -545,6 +545,6 @@
     "skinBehindThemMm": []
    }
   },
-  "says": "jawOpen 0.678 alone and jawOpen 1 are not mended by this trial: the same two pairs stand in front there on both files; the pocket's own rows (pocket_through.py, below) stay failing"
+  "says": "this trial does not mend jawOpen 0.678 alone or jawOpen 1: at 0.678 the same two pairs stand in front of the skin on both files (named 3.23 to 4.95 mm, trial 1.58 to 2.2 mm); at jawOpen 1 the reader counts only pairs with skin within its --near of 5 mm behind them, so the named file's 0 there is no reading that they are covered (the trial's stand 3.79 to 4.92 mm in front); the pocket's own rows (pocket_through.py, below) stay failing"
  }
 }
