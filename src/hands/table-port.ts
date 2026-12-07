@@ -17,10 +17,7 @@ import { HAND_SIDES } from "../core/world";
 // Only what src/scenes/table/index.ts exports is read here.
 import { FAN as TABLE_FAN, FAN_ID, FAN_PLATE_BELOW_MIDDLES_M, HAND as TABLE_HAND, LINE, ROOM, ROWS, TABLE, eyesOf, faceOf, gripPointOf, gripPoseOf, halfOf, isFlat, isFree, isMoney, isPastLineOf, kindOf, moneySpotOf, radiusOf, spotOf, stacksWorth } from "../scenes/table";
 import * as table from "../scenes/table";
-import { DONNIE } from "../scenes/donnie/character";
-import salPlaces from "../scenes/sal/built/places.json";
-import { sizesOf } from "../scenes/sal/puppet/pose";
-import { VINCE } from "../scenes/vince/character";
+import { HEAD_BALL_MEN, HEAD_BALL_R } from "./head-ball";
 import { add, dist, qAxis, qMul, rot, scale, sub } from "./math";
 import type { PastTheLine, PlayerCard, Solid, TableLayout, TablePort, ThingShape } from "./port";
 import { moreOf } from "./system";
@@ -37,17 +34,12 @@ const REST_MOST_TICKS = 600;
 const TO_THING: Quat = qAxis([1, 0, 0], Math.PI / 2);
 const TO_HOLD: Quat = qAxis([1, 0, 0], -Math.PI / 2);
 
-const MEN_NAMES = ["Sal", "Vince", "Donnie"] as const;
-/**
- * THE RADIUS OF A MAN'S HEAD'S BALL, metres (the lead's B2867: "a radius read from the built head").
- *   Sal: half the width of his built head (src/scenes/sal/built/places.json, head.halfSize[0], 0.1724): a ball of
- *     that radius round world.men.Sal.head reaches the top of the built head's box within 2 mm as he sits at rest
- *     (the box's top 1.4619, the head's middle 1.2866 plus 0.1724 = 1.4590; MEASURED Dec 7, 2026).
- *   Vince, Donnie: no file of this tree gives their built heads' size. A STAND-IN: the men's own head radius
- *     (src/scenes/sal/puppet/pose.ts, sizesOf(...).head, the ball of manSolids: 0.2142 and 0.2001), until the
- *     built heads' numbers are given.
- */
-const HEAD_R: Record<(typeof MEN_NAMES)[number], number> = { Sal: salPlaces.head.halfSize[0]!, Vince: sizesOf(VINCE).head, Donnie: sizesOf(DONNIE).head };
+/** The men's names and the radius of each man's head's ball: src/hands/head-ball.ts, one table for the hands and the table. */
+const MEN_NAMES = HEAD_BALL_MEN;
+const HEAD_R = HEAD_BALL_R;
+/** world.men.<man>.headDrawn as the men's builders write it: the middle and the radius of the head as drawn, metres. */
+interface HeadDrawn { readonly p: Readonly<Vec3>; readonly radiusM: number }
+const finite3 = (v: unknown): v is Vec3 => Array.isArray(v) && Number.isFinite(v[0]) && Number.isFinite(v[1]) && Number.isFinite(v[2]);
 
 /** The opening of the bowl of peanuts, metres: the table's own numbers (peanut.ts, PEANUT.inBowlM and overBowlM; the bowl's radius is 0.064). */
 const OPENING = { inM: 0.06, overM: 0.04 } as const;
@@ -410,8 +402,10 @@ export const realTablePort = (): TablePort => {
       return null;
     },
     solids: (world): Solid[] => {
-      // THE HEAD'S BALL STANDS AT THE MAN'S OWN HEAD (the lead's B2867): world.men.<man>.head, the middle of his
-      // head as his own system writes it, with HEAD_R; a man with no body (no row) keeps the ball at the layout's
+      // THE HEAD'S BALL STANDS AT THE MAN'S HEAD AS IT IS DRAWN (the lead's B2867, B2928, B2942): it reads
+      // world.men.<man>.headDrawn { p, radiusM } by that name, the middle and the radius of his head as the built
+      // man is drawn, written by the man's own system. While a man's row carries no headDrawn the ball stands at
+      // world.men.<man>.head with HEAD_R (src/hands/head-ball.ts), and a man with no row keeps it at the layout's
       // eyes. The body's ball stands as before, 0.35 m under the layout's eyes. The same seven solids are handed
       // out on every call and a head's ball is moved in place when its man's row has moved: nothing is made anew.
       solid ??= [
@@ -426,8 +420,13 @@ export const realTablePort = (): TablePort => {
       ];
       for (let i = 0; i < MEN_NAMES.length; i++) {
         const ball = solid[2 * i]!;
-        const at = world?.men?.[MEN_NAMES[i]!]?.head ?? eyesOf(MEN_NAMES[i]!);
+        const row = world?.men?.[MEN_NAMES[i]!] as (Readonly<World["men"][(typeof MEN_NAMES)[number]]> & { headDrawn?: HeadDrawn }) | undefined;
+        const made = row?.headDrawn;
+        const drawn = made && finite3(made.p) && Number.isFinite(made.radiusM) && made.radiusM > 0 ? made : undefined;
+        const at = drawn?.p ?? row?.head ?? eyesOf(MEN_NAMES[i]!);
         if (ball.kind !== "ball" || !Number.isFinite(at[0]) || !Number.isFinite(at[1]) || !Number.isFinite(at[2])) continue;
+        const r = drawn?.radiusM ?? HEAD_R[MEN_NAMES[i]!];
+        if (ball.r !== r) ball.r = r;
         if (ball.c[0] !== at[0] || ball.c[1] !== at[1] || ball.c[2] !== at[2]) {
           ball.c[0] = at[0];
           ball.c[1] = at[1];
