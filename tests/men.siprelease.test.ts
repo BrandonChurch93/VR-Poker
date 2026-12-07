@@ -133,7 +133,7 @@ describe("the head's step while a sip gives the look back, over whole nights of 
     }
   });
 
-  it("Donnie's own release: a tenth each on a sip's last two fast steps, a list of its own for the sip that ends a step sooner; no fall over the common share's largest; nothing up to `back` is changed", () => {
+  it("Donnie's own release: a tenth each on a sip's last two fast steps, a list of its own for the sip that ends a step sooner; no fall over the common share's largest; nothing from the grab to `back` is changed", () => {
     const own = SIP_RELEASE.Donnie!;
     // His three sips as the made file of his body's clips has them (src/scenes/donnie/built/seconds.json).
     const his = Object.entries((JSON.parse(readFileSync(new URL("../src/scenes/donnie/built/seconds.json", import.meta.url), "utf8")) as { sips: Record<string, SipRow> }).sips);
@@ -150,7 +150,9 @@ describe("the head's step while a sip gives the look back, over whole nights of 
       expect(fall.reduce((a, b) => a + b, 0), name).toBeCloseTo(1, 12);
       // The two fast steps that end the clip: a tenth each (the wrist's steps there are the long ones).
       expect(fall.slice(-2), name).toEqual([0.1, 0.1]);
-      for (let s = 0; s <= row.back; s++) expect(sipShareAt(row, s, own), `${name} step ${s}`).toBe(sipShareAt(row, s));
+      // Before the grab the share is his own rise by the clip's step since the lead's B2853 (SIP_RELEASE.Donnie's
+      // `riseByStep`; tests/men.farwrists.test.ts holds it): this loop began at step 0 before that.
+      for (let s = row.grab; s <= row.back; s++) expect(sipShareAt(row, s, own), `${name} step ${s}`).toBe(sipShareAt(row, s));
       for (let s = row.back + 1; s < row.steps; s++) {
         expect(sipShareAt(row, s - 1, own) - sipShareAt(row, s, own), `${name} step ${s}`).toBeCloseTo(fall[s - row.back - 1]!, 12);
         common = Math.max(common, sipShareAt(row, s - 1) - sipShareAt(row, s));
@@ -164,7 +166,7 @@ describe("the head's step while a sip gives the look back, over whole nights of 
     expect(largest).toBeLessThan(common);
     // A sip with fewer steps after `back` than a list has keeps the common share (as Vince's does).
     const tight: SipRow = { grab: 6, back: 29, steps: 34, top: 15, lowers: 20 };
-    for (let s = 0; s < tight.steps; s++) expect(sipShareAt(tight, s, own)).toBe(sipShareAt(tight, s));
+    for (let s = tight.grab; s < tight.steps; s++) expect(sipShareAt(tight, s, own)).toBe(sipShareAt(tight, s));
   });
 
   it("Vince's head and Donnie's turn under 0.24 rad in every drawn step on which a sip's share comes off (Donnie's bar: the lead's B2284 (3))", async () => {
