@@ -1,0 +1,149 @@
+{
+ "a": {
+  "still": "n3p10.rough.x1.rest.toPlayer.png",
+  "head": {
+   "file": "/tmp/earp/d2/n3p10.glb",
+   "sha256": "d01017d02815f2a6ff8ef62d96e437d7dbe28f52f88006d3e9ec63c7cf84f753",
+   "bytes": 4306044,
+   "timesAsked": 1
+  },
+  "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes",
+  "shadowsPinnedOff": false,
+  "lightsWhoseShadowWasPinnedOff": null,
+  "checkout": {
+   "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+   "filesThatDifferFromTheCommit": 0
+  },
+  "camera": {
+   "name": "x1",
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0,
+    1.25,
+    -0.88
+   ],
+   "fovDeg": 70
+  },
+  "view": {
+   "name": "toPlayer",
+   "yaw": 30.09,
+   "pitch": 0.55
+  }
+ },
+ "b": {
+  "still": "tl12.rough.x1.rest.toPlayer.png",
+  "head": {
+   "file": "/tmp/earp/d2/tl12.glb",
+   "sha256": "5b4f416c26253a901f477a8cff99915adb128393f0d6f4179ee8518ac0893189",
+   "bytes": 4413132,
+   "timesAsked": 1
+  },
+  "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes",
+  "shadowsPinnedOff": false,
+  "lightsWhoseShadowWasPinnedOff": null,
+  "checkout": {
+   "commit": "4bd5686b6cf892e50871d13e3e5680634adbc871",
+   "filesThatDifferFromTheCommit": 0
+  },
+  "camera": {
+   "name": "x1",
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0,
+    1.25,
+    -0.88
+   ],
+   "fovDeg": 70
+  },
+  "view": {
+   "name": "toPlayer",
+   "yaw": 30.09,
+   "pitch": 0.55
+  }
+ },
+ "frame": [
+  1920,
+  1080
+ ],
+ "whole": {
+  "px": 2073600,
+  "pxThatDifferAtAll": 18950,
+  "pxWithAStepOver8": 7395,
+  "pxWithAStepOver30": 1877,
+  "largestStep": 111,
+  "boxRoundThePxThatDiffer": [
+   1505,
+   403,
+   1775,
+   670
+  ],
+  "meanRgbOverThePxThatDiffer": {
+   "a": [
+    43.0,
+    19.1,
+    23.9
+   ],
+   "b": [
+    44.3,
+    20.0,
+    24.7
+   ]
+  }
+ },
+ "boxes": {
+  "cheek": {
+   "px": 3111,
+   "pxThatDifferAtAll": 4,
+   "pxWithAStepOver8": 0,
+   "pxWithAStepOver30": 0,
+   "largestStep": 5,
+   "boxRoundThePxThatDiffer": [
+    1731,
+    570,
+    1734,
+    570
+   ],
+   "meanRgbOverThePxThatDiffer": {
+    "a": [
+     185.0,
+     104.5,
+     66.2
+    ],
+    "b": [
+     186.0,
+     105.0,
+     68.2
+    ]
+   },
+   "box": [
+    1680,
+    570,
+    1740,
+    620
+   ],
+   "darkPxInA": 1,
+   "ofThemStillDarkInB": 1,
+   "darkPxInB": 1,
+   "meanRgbOverTheDarkPxOfA": {
+    "a": [
+     40.0,
+     9.0,
+     6.0
+    ],
+    "b": [
+     40.0,
+     9.0,
+     6.0
+    ]
+   }
+  }
+ }
+}
