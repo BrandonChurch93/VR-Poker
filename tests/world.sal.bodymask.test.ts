@@ -18,8 +18,12 @@
 //   4. cloth: rough against film, in the same boxes and at the same px size as before. The rough picture is
 //      row 2's own 1280x720 still; film is drawn on a 320x180 page by the middle camera of row 3, and each
 //      box is moved by (-480, -270). No picture is made small, so no box takes in its neighbour's cloth.
-//      (A film still of 1280x720 takes 79 s here and the middle 320x180 of it 17 s; the two agree to a mean
-//      of 0.014 of 255 a channel over all 57,600 px and to 0.00 Lab in the three boxes: MEASURED Dec 6, 2026.)
+//      The film's agreement is read ONCE, by a probe and not by this file, at hand.ante's tick 2 (seed 42),
+//      MEASURED Dec 6, 2026 on b28682d3's tree (4 cores, SwiftShader): the middle page against the middle
+//      320x180 of a whole 1280x720 film still: a mean of 0.014 of 255 a channel over all 57,600 px, the
+//      largest 10; the three boxes 0.00 Lab apart; the whole still drawn in 78.77 s, the middle one in
+//      17.42 s. At another tick or preset it is UNKNOWN (the free camera draws with look.lens, the eyes with
+//      lensForEyes: src/capture/api.ts, drawGame); row 3 holds the camera itself at each run, on rough only.
 //   5. B1913 (2) / B1915 (3): the rough grade on against off, as before.
 // No bar is changed: 6.0 for the cloth, 1.0 for the hands, 1.0 and > 1.0 for the grade. No limit is changed.
 // Two pages are never drawn at once: the software GPU takes every core for one page.
