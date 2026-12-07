@@ -63,7 +63,7 @@ def main():
         if a.flatShare >= 1.0: N2[own] = (128, 128, 255)
         else:                                                    # --flatShare s: each texel's stored normal drawn s of the way to no tilt (0, 0, 1) and made one long again
             v = Nn[own][:, :3].astype(float) / 255.0 * 2.0 - 1.0; v = v * (1.0 - a.flatShare) + np.array([0.0, 0.0, 1.0]) * a.flatShare; v /= np.linalg.norm(v, axis=1)[:, None]; N2[own, :3] = np.clip(np.round((v * 0.5 + 0.5) * 255.0), 0, 255).astype(np.uint8)
-         bio = io.BytesIO(); Image.fromarray(N2).save(bio, 'PNG'); raws[ni2['bufferView']] = bio.getvalue(); ni2['mimeType'] = 'image/png'; B2 = bytearray()
+        bio = io.BytesIO(); Image.fromarray(N2).save(bio, 'PNG'); raws[ni2['bufferView']] = bio.getvalue(); ni2['mimeType'] = 'image/png'; B2 = bytearray()
         for v, raw in zip(Vw, raws): B2.extend(b'\x00' * ((-len(B2)) % 4)); v['byteOffset'] = len(B2); v['byteLength'] = len(raw); B2.extend(raw)
         g.save(a.flatNormal, J, B2); out['flatNormal'] = {'out': os.path.basename(a.flatNormal), 'outSha256': hashlib.sha256(open(a.flatNormal, 'rb').read()).hexdigest(), 'outBytes': os.path.getsize(a.flatNormal), 'rows': len(rows), 'texelsSet': int(own.sum()), 'theirMeanWas': [round(float(v), 1) for v in Nn[own].mean(0)], 'flatShare': a.flatShare, 'theirMeanIs': [round(float(v), 1) for v in N2[own].mean(0)], 'theirSpreadWas_is': [[round(float(v), 1) for v in Nn[own].std(0)], [round(float(v), 1) for v in N2[own].std(0)]], 'aTrialCopy_boundNowhere': True}
     json.dump(out, open(a.json, 'w'), indent=1); print(out.get('flatNormal')); print({q: out[q] for q in ('draw', 'material', 'lumpPx', 'pxOnNoRowOfTheMesh', 'pxByKindOfRow', 'rowsHoldingThem')}, out.get('paint'))

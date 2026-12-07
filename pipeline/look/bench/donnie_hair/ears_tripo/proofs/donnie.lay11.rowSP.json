@@ -1,0 +1,107 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/still_lighter_px.py",
+ "box_x0_y0_x1_y1": [
+  1215,
+  755,
+  1265,
+  780
+ ],
+ "stepLum": 40,
+ "row": "SP: lighter px no more than 10",
+ "his": {
+  "still": "his.rough.x3.rest.rest.png",
+  "stillSha256": "f5bdec70c808cbce1b6fbf0685adce3eb24052b65d70df8af67b2ffae72e0dce"
+ },
+ "kinds": {
+  "landed": {
+   "still": "landed.rough.x3.rest.rest.png",
+   "stillSha256": "8ebc0c7aa5ec54792a9a5903eb2a56919176077a360334067eafdf380d2b7544",
+   "lighterPx": 26,
+   "lighterSpan_x0_y0_x1_y1": [
+    1223,
+    756,
+    1251,
+    770
+   ],
+   "lighterMeanRgb": [
+    67.5,
+    40.2,
+    40.3
+   ],
+   "darkerPx": 188,
+   "SP_met": false
+  },
+  "T15Lf": {
+   "still": "T15Lf.rough.x3.rest.rest.png",
+   "stillSha256": "77001fda77466b51c32b912278a97cc726f6a4e21f9c0b293eac8072b778b497",
+   "lighterPx": 1,
+   "lighterSpan_x0_y0_x1_y1": [
+    1237,
+    770,
+    1237,
+    770
+   ],
+   "lighterMeanRgb": [
+    113.0,
+    53.0,
+    35.0
+   ],
+   "darkerPx": 189,
+   "SP_met": true
+  },
+  "fh33": {
+   "still": "fh33.rough.x3.rest.rest.png",
+   "stillSha256": "23dea7850fc97f66a48ad57ddf67c49cb608cac071cc37a7b47513d896571341",
+   "lighterPx": 7,
+   "lighterSpan_x0_y0_x1_y1": [
+    1223,
+    756,
+    1245,
+    770
+   ],
+   "lighterMeanRgb": [
+    71.9,
+    41.7,
+    39.6
+   ],
+   "darkerPx": 188,
+   "SP_met": true
+  },
+  "fh50": {
+   "still": "fh50.rough.x3.rest.rest.png",
+   "stillSha256": "12178cd087ea538f9b3020b9594e83a8fd8b4fda7f5f59c60f73a82ebdaf2aca",
+   "lighterPx": 5,
+   "lighterSpan_x0_y0_x1_y1": [
+    1223,
+    756,
+    1237,
+    770
+   ],
+   "lighterMeanRgb": [
+    72.8,
+    41.6,
+    38.4
+   ],
+   "darkerPx": 189,
+   "SP_met": true
+  },
+  "fh67": {
+   "still": "fh67.rough.x3.rest.rest.png",
+   "stillSha256": "fae2838ebe29e439b4fdb2be84a9b14eaf25850ba89c581cfcadab6e38680d6f",
+   "lighterPx": 4,
+   "lighterSpan_x0_y0_x1_y1": [
+    1223,
+    756,
+    1237,
+    770
+   ],
+   "lighterMeanRgb": [
+    73.8,
+    41.5,
+    37.0
+   ],
+   "darkerPx": 189,
+   "SP_met": true
+  }
+ }
+}
