@@ -217,9 +217,9 @@ export const PLACES: Place[] = [
     parts: [{ kind: "keys", at: [-0.39, 0.2], yaw: 0 }],
   },
   {
-    key: 6, id: "ashtray", name: "Ashtray", colour: "amber", at: [-0.15, 0.188], on: "felt", seat: "You", madeBy: "table", inT: true,
+    key: 6, id: "ashtray", name: "Ashtray", colour: "amber", at: [-0.163, 0.184], on: "felt", seat: "You", madeBy: "table", inT: true,
     read: "disc, middle at pixel (706, 906), outer radius 38.5 pixels",
-    parts: [{ kind: "ashtray", at: [-0.15, 0.188], yaw: 0 }],
+    parts: [{ kind: "ashtray", at: [-0.163, 0.184], yaw: 0 }],
   },
   {
     key: 7, id: "lighter", name: "Lighter, open", colour: "amber", at: [0.428, 0.277], on: "felt", seat: "You", madeBy: "table", inT: true,
@@ -345,14 +345,14 @@ export const PLACES: Place[] = [
     ],
   },
   {
-    key: null, id: "house_card", name: "The house card", colour: null, at: [0.01, 0.29], on: "felt", seat: "You", madeBy: "table", inT: false,
+    key: null, id: "house_card", name: "The house card", colour: null, at: [0, 0.281], on: "felt", seat: "You", madeBy: "table", inT: false,
     read: "not in T. Placed by table_builder in the one clear patch of the player's side: between his row of cards and the dice, right of the ashtray, left of his glass. 0.19 by 0.125 m, lying lengthways across him",
-    parts: [{ kind: "house_card", at: [0.01, 0.29], yaw: 0 }],
+    parts: [{ kind: "house_card", at: [0, 0.281], yaw: 0 }],
   },
   {
-    key: null, id: "ranking_card", name: "The ranking card", colour: null, at: [0, 0.17], on: "felt", seat: "You", madeBy: "table", inT: false,
+    key: null, id: "ranking_card", name: "The ranking card", colour: null, at: [0, 0.161], on: "felt", seat: "You", madeBy: "table", inT: false,
     read: "not in T. Box and place found by search (the lead's B457, Dec 4, 2026): the largest box of the two shapes tried (0.12 by 0.1259 m and 0.065 by 0.09 m, each in steps of 5 mm of width down to 0.065 m) that has a place on the player's side 3 mm clear of every thing of T, off the pot's disc, with none of it hidden by the rail from the seat, and with every serve's landing as it was. 0.105 by 0.1454 m, turned a quarter so its long side lies across him: between the pot's disc and the house card, right of the ashtray, left of the dice. One size at rest and in the hand",
-    parts: [{ kind: "ranking_card", at: [0, 0.17], yaw: deg(90) }],
+    parts: [{ kind: "ranking_card", at: [0, 0.161], yaw: deg(90) }],
   },
 ];
 

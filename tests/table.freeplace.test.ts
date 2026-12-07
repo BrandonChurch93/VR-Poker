@@ -319,7 +319,9 @@ describe("where the hand lays a thing down (B1545, 3)", () => {
     console.log(`the house card at its place is ${atHome.toFixed(2)} mm from the row; moved ${first} mm toward the player (${gapThen.toFixed(2)} mm from the row) the fan asked for its row's middle is answered another place`);
     expect(first, "it bars the row once it is nearer than 5 mm").toBeGreaterThan(0);
     expect(gapThen).toBeLessThan(LAY_CLEAR_M * 1000);
-    expect(gapThen + 1).toBeGreaterThanOrEqual(LAY_CLEAR_M * 1000);
+    // With the house card at (0.000, 0.281) (the lead's B1899, 2) the millimetre before reads 4.9999999999999485
+    // + ... = 5 less the arithmetic's last bits: the file's own 1e-6 mm is allowed here as in the line below.
+    expect(gapThen + 1).toBeGreaterThanOrEqual(LAY_CLEAR_M * 1000 - 1e-6);
     // The house card itself, asked for the row's middle, is answered outside the row (it is not the fan).
     house.p = home;
     const a = freePlaceNear(things, house.id, mid)!;
@@ -379,8 +381,10 @@ describe("where the hand lays a thing down (B1545, 3)", () => {
   });
   // The lead's B1630 (5), Dec 6, 2026: "a thing's own home is free for itself. Asked over its own place a thing
   // is answered its own place, 0 mm off, while each neighbour within 5 mm stands at its own home too; the 5 mm
-  // count against a thing that is away from its home." The layout has the roll and the ashtray 4.29 mm apart and
-  // the two cards of words 5.00 mm apart.
+  // count against a thing that is away from its home." The layout had the roll and the ashtray 4.29 mm apart and
+  // has the two cards of words 5.00 mm apart. The lead's B1897 (3) and B1931 (2) took the ashtray to (-0.163, 0.184),
+  // 5.68 mm from the roll: for the first two rows the ashtray and its home are laid 4.29 mm from the roll, along the
+  // line of the two middles, as the layout had them.
   for (const [who, neighbour] of [["roll.You.0", "ashtray"], ["ashtray", "roll.You.0"], ["house_card", "ranking_card"], ["ranking_card", "house_card"]] as const) {
     it(`${who} asked over its own place is answered its own place, 0 mm off, while ${neighbour} stands at its own home; with ${neighbour} 1 mm off its home toward it, the 5 mm count`, () => {
       const find = (n: ReturnType<typeof makeWorld>, name: string): Thing => n.things.list.find((g) => g.id === name || g.kind === name)!;
@@ -389,6 +393,15 @@ describe("where the hand lays a thing down (B1545, 3)", () => {
       const g = find(n, neighbour);
       expect(t, who).toBeTruthy();
       expect(g, neighbour).toBeTruthy();
+      if (who === "ashtray" || neighbour === "ashtray") {
+        const ash = find(n, "ashtray");
+        const roll = find(n, "roll.You.0");
+        const far = gapBetween(footprintOf(ash), footprintOf(roll)) - 0.00429;
+        const line = Math.hypot(roll.p[0] - ash.p[0], roll.p[2] - ash.p[2]);
+        ash.p = [ash.p[0] + ((roll.p[0] - ash.p[0]) / line) * far, ash.p[1], ash.p[2] + ((roll.p[2] - ash.p[2]) / line) * far];
+        ash.data.homeX = ash.p[0];
+        ash.data.homeZ = ash.p[2];
+      }
       const at: Flat = [t.p[0], t.p[2]];
       const apart = gapBetween(footprintOf(t), footprintOf(g)) * 1000;
       const answer = freePlaceNear(n.things, t.id, at)!;
@@ -659,31 +672,34 @@ describe("the call's answers are the ones every point read gave (B1747, 5)", () 
   // lead's B1849, 2, Dec 6, 2026): the keys, the roll, the ashtray and the bottle asked (0.44, 0) and the bottle
   // asked (-0.09, 0.34), each with no margin, had been answered places over a man's stacks or the player's own.
   // Before and after are in that commit's message.
-  const BEFORE: [string, Flat, number, Flat][] = [
+  // 27 were read again on the commit that lays the ranking card at (0, 0.161), the house card at (0.000, 0.281) and
+  // the ashtray at (-0.163, 0.184) (the lead's B1897, B1899 and B1931, Dec 6, 2026): the answers about the three
+  // move with them. Before and after are in that commit's message.
+    const BEFORE: [string, Flat, number, Flat][] = [
     ["keys", [0.44, 0], 0, [0.3111032802226158, -0.11388430809655269]],
     ["keys", [0.44, 0], 0.01, [0.3005223227900363, -0.12305274300117505]],
     ["keys", [0.3, 0.2], 0, [0.22969946608974734, 0.22310486814360614]],
     ["keys", [0.3, 0.2], 0.01, [0.21968990938061567, 0.22462294346146064]],
-    ["keys", [-0.09, 0.34], 0, [-0.2749116220892351, 0.20491228029044245]],
-    ["keys", [-0.09, 0.34], 0.01, [-0.10499148795045171, 0.06540893079156501]],
-    ["keys", [0, 0.17], 0, [-0.010473405903434136, 0.06652871041307196]],
-    ["keys", [0, 0.17], 0.01, [-0.011717521103193858, 0.05660379327686388]],
+    ["keys", [-0.09, 0.34], 0, [-0.28578275978531203, 0.20467405654920828]],
+    ["keys", [-0.09, 0.34], 0.01, [0.16118305766980776, 0.2555484071219131]],
+    ["keys", [0, 0.17], 0, [-0.011480158169167967, 0.05758467200416617]],
+    ["keys", [0, 0.17], 0.01, [-0.011729591836217454, 0.04756055915124506]],
     ["roll.You.0", [0.44, 0], 0, [0.4672489074422174, 0.06447865571803955]],
     ["roll.You.0", [0.44, 0], 0.01, [0.3150179854718012, -0.11226529314295289]],
     ["roll.You.0", [0.3, 0.2], 0, [0.24151466757801987, 0.2205782868939688]],
     ["roll.You.0", [0.3, 0.2], 0.01, [0.23179099399810066, 0.2230549669319405]],
-    ["roll.You.0", [-0.09, 0.34], 0, [-0.12953761817438925, 0.3291475003295919]],
-    ["roll.You.0", [-0.09, 0.34], 0.01, [-0.13891778641654753, 0.3196026920377948]],
-    ["roll.You.0", [0, 0.17], 0, [-0.012193976578140645, 0.07881169518402172]],
-    ["roll.You.0", [0, 0.17], 0.01, [-0.012714551260706287, 0.06879555253725811]],
+    ["roll.You.0", [-0.09, 0.34], 0, [-0.13890738003669031, 0.32960441545911207]],
+    ["roll.You.0", [-0.09, 0.34], 0.01, [-0.14953505157902414, 0.31939471831100247]],
+    ["roll.You.0", [0, 0.17], 0, [-0.01221236098588686, 0.06974104409505152]],
+    ["roll.You.0", [0, 0.17], 0.01, [-0.013455868547401667, 0.059818605918988924]],
     ["glass.You", [0.44, 0], 0, [0.4395003272864306, 0.18099931029476152]],
     ["glass.You", [0.44, 0], 0.01, [0.245730624644187, 0.04313246803583457]],
     ["glass.You", [0.3, 0.2], 0, [0.23551575140225323, 0.22158197587766237]],
     ["glass.You", [0.3, 0.2], 0.01, [0.22611608727568394, 0.22500334858665252]],
-    ["glass.You", [-0.09, 0.34], 0, [-0.2667036496553462, 0.21062913698022753]],
-    ["glass.You", [-0.09, 0.34], 0.01, [0.16488481157836835, 0.3070950941855208]],
-    ["glass.You", [0, 0.17], 0, [0.14681157358953334, 0.20076299498041544]],
-    ["glass.You", [0, 0.17], 0.01, [0.16190131117453146, 0.20666013420553137]],
+    ["glass.You", [-0.09, 0.34], 0, [-0.27895350177188455, 0.21062622302745235]],
+    ["glass.You", [-0.09, 0.34], 0.01, [0.15479897446148702, 0.3070992081766362]],
+    ["glass.You", [0, 0.17], 0, [0.14229167306445914, 0.20269678541565067]],
+    ["glass.You", [0, 0.17], 0.01, [0.15400472261945244, 0.20954169205921194]],
     // Two of the 64 are read again on the commit by which freePlaceNear takes the let-go's keep-out (B2061): a stack
     // is read against the other men's piles. Asked (0.44, 0), by Donnie's money: was (0.44074938941720143,
     // 0.058995240617370076), 59.0 mm from the asked place and among his piles; the place the let-go took then is the
@@ -694,16 +710,16 @@ describe("the call's answers are the ones every point read gave (B1747, 5)", () 
     ["stack", [0.3, 0.2], 0, [0.27897434359127504, 0.11557890208850484]],
     ["stack", [0.3, 0.2], 0.01, [0.1990605614613767, 0.20349710558998563]],
     ["stack", [-0.09, 0.34], 0, [-0.25186595350757957, 0.3663706862838671]],
-    ["stack", [-0.09, 0.34], 0.01, [-0.1127158770201292, 0.07095727303789373]],
-    ["stack", [0, 0.17], 0, [-1.6349034768617175e-17, 0.08099999999999995]],
-    ["stack", [0, 0.17], 0.01, [-0.013691957581810361, 0.07094178329094593]],
+    ["stack", [-0.09, 0.34], 0.01, [-0.11345898839263038, 0.06198799331037064]],
+    ["stack", [0, 0.17], 0, [-1.8002307947466105e-17, 0.07199999999999994]],
+    ["stack", [0, 0.17], 0.01, [-0.014702191231954582, 0.06199608538122772]],
     ["house_card", [0.44, 0], 0, [0.3110728260925677, -0.2552915663084913]],
     ["house_card", [0.44, 0], 0.01, [0.2683623754322273, -0.25333086237711433]],
-    ["house_card", [0.3, 0.2], 0, [0.09293550957358987, 0.2954373973055175]],
+    ["house_card", [0.3, 0.2], 0, [0.09314556622899664, 0.28852255774251934]],
     ["house_card", [0.3, 0.2], 0.01, [0.2608007222618305, -0.2533083019588392]],
-    ["house_card", [-0.09, 0.34], 0, [0.00710270844671565, 0.3000492301411831]],
+    ["house_card", [-0.09, 0.34], 0, [-0.008073892395342813, 0.30038797035305886]],
     ["house_card", [-0.09, 0.34], 0.01, [0.16138480486479675, -0.2539955217702307]],
-    ["house_card", [0, 0.17], 0, [0.01, 0.29]],
+    ["house_card", [0, 0.17], 0, [0, 0.281]],
     ["house_card", [0, 0.17], 0.01, [0.16110330630871236, -0.2533848423082734]],
     ["ranking_card", [0.44, 0], 0, [0.24285513604014622, 0.06631668428269627]],
     ["ranking_card", [0.44, 0], 0.01, [0.23281562280794962, 0.07399076866435618]],
@@ -711,24 +727,24 @@ describe("the call's answers are the ones every point read gave (B1747, 5)", () 
     ["ranking_card", [0.3, 0.2], 0.01, [0.21442419592698742, 0.09818751669241446]],
     ["ranking_card", [-0.09, 0.34], 0, [0.20380784302198376, 0.20342419182457866]],
     ["ranking_card", [-0.09, 0.34], 0.01, [0.21410618476528506, 0.09903645838529321]],
-    ["ranking_card", [0, 0.17], 0, [0, 0.17]],
+    ["ranking_card", [0, 0.17], 0, [0, 0.161]],
     ["ranking_card", [0, 0.17], 0.01, [0.2138948395346734, 0.10018597833933075]],
     ["ashtray", [0.44, 0], 0, [0.28323472683457585, -0.13364373958165793]],
     ["ashtray", [0.44, 0], 0.01, [0.222330063857557, 0.01199161789521568]],
     ["ashtray", [0.3, 0.2], 0, [0.2088298482199462, 0.2183576530199798]],
     ["ashtray", [0.3, 0.2], 0.01, [0.2218659375309694, 0.12257217372232618]],
-    ["ashtray", [-0.09, 0.34], 0, [-0.14980515386904358, 0.18729327594797912]],
-    ["ashtray", [-0.09, 0.34], 0.01, [-0.15890421547841832, 0.17479343509017647]],
-    ["ashtray", [0, 0.17], 0, [-0.005742698284865937, 0.04212888748271165]],
-    ["ashtray", [0, 0.17], 0.01, [-0.005991753422961371, 0.03213013784398544]],
+    ["ashtray", [-0.09, 0.34], 0, [-0.16190267756148768, 0.1848516678804159]],
+    ["ashtray", [-0.09, 0.34], 0.01, [-0.166103619082274, 0.1735751245679295]],
+    ["ashtray", [0, 0.17], 0, [-0.005746953411148756, 0.033120591298434865]],
+    ["ashtray", [0, 0.17], 0.01, [-0.00599592215105305, 0.023122333496346237]],
     ["whiskey_bottle", [0.44, 0], 0, [0.31055866238088903, -0.11477778580969131]],
     ["whiskey_bottle", [0.44, 0], 0.01, [0.2983662206572363, -0.12362796022375107]],
     ["whiskey_bottle", [0.3, 0.2], 0, [0.3, 0.2]],
     ["whiskey_bottle", [0.3, 0.2], 0.01, [0.3, 0.2]],
-    ["whiskey_bottle", [-0.09, 0.34], 0, [-0.26901222370743394, 0.20870406037001873]],
-    ["whiskey_bottle", [-0.09, 0.34], 0.01, [0.16715872142980562, 0.2544991696380221]],
-    ["whiskey_bottle", [0, 0.17], 0, [-0.01097548864310361, 0.06557520098633123]],
-    ["whiskey_bottle", [0, 0.17], 0.01, [-0.011225348902311359, 0.05554917413132664]],
+    ["whiskey_bottle", [-0.09, 0.34], 0, [-0.2804580362145668, 0.20928375601597612]],
+    ["whiskey_bottle", [-0.09, 0.34], 0.01, [0.15698291918605278, 0.268947641627207]],
+    ["whiskey_bottle", [0, 0.17], 0, [-0.010723374875132882, 0.05650546607308621]],
+    ["whiskey_bottle", [0, 0.17], 0.01, [-0.01196772619339994, 0.04657887729501149]],
   ];
   it(`${BEFORE.length} calls (8 things, 4 asked places, with no margin and with 10 mm) answer the same places to 1e-12 m`, () => {
     let most = 0;

@@ -518,7 +518,10 @@ describe("the slide played backward: a thing of the player's comes back over the
   });
 
   it("on the table as it is laid: a stack, a card and the keys of the player's past his line, asked back to three places before his seat: 21 of 21 arrive, nothing else moved over 0.5 mm, 2 mm clear on every tick, no step over 50 mm (B1396 4)", () => {
-    const starts: Flat[] = [[0, 0], [-0.1, 0.02], [0.1, 0.02], [-0.06, -0.08], [0.08, -0.06], [-0.17, 0.07], [0.2, 0.08]];
+    // The sixth start was (-0.17, 0.07): with the ashtray at (-0.163, 0.184) (the lead's B1897, 3 and B1931, 2)
+    // a card and the keys laid there lie with their outlines over the ashtray's (gap 0.00 mm) and are no case.
+    // It is laid 10 mm farther from the ashtray: MEASURED there the card is 9.15 mm clear and the keys 8.98 mm.
+    const starts: Flat[] = [[0, 0], [-0.1, 0.02], [0.1, 0.02], [-0.06, -0.08], [0.08, -0.06], [-0.17, 0.06], [0.2, 0.08]];
     const waits: Flat[] = [[-0.06, 0.42], [0, 0.42], [0.1, 0.42]];
     const lines: string[] = [];
     for (const kind of ["stack", "card", "keys"] as const) {
