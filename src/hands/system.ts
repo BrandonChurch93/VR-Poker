@@ -4,8 +4,9 @@
 // hands.checks.blendInSeconds, keeps the clay hand out of the table, the walls and the men, reads a
 // knock and the watch, and says where the held thing is and how fast the real hand moves, so the
 // table can carry it and throw it.
-import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Inputs, Pose, System, Vec3, World } from "../core/world";
+import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Inputs, Pose, Quat, System, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
+import { eggDepth } from "./egg";
 import { closeLimits, closeLimitsHeld, genericGripFor, gripFor, heldAs, isWrapped, wrapAxis, type Grip } from "./grips";
 import { add, clamp01, copyPose, dist, dot, len, lerp, lerp3, norm, qConj, qMul, qSafe, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
 import type { Solid, TablePort, ThingShape } from "./port";
@@ -28,6 +29,11 @@ export interface TableRail {
 const SLIDE_AGAIN_TICKS = 30;
 /** The most the closing fingers put the solid hand up from the real one in one tick, metres (the lead's B1382, 7: the bar is 5 mm a tick). */
 const CLOSE_RISE_M = 0.004;
+
+/** The way out of an ellipsoid, written by eggDepth and read at once. */
+const EGG_OUT: Vec3 = [0, 0, 1];
+const finiteEgg = (q: Quat, half: Vec3): boolean =>
+  Number.isFinite(q[0]) && Number.isFinite(q[1]) && Number.isFinite(q[2]) && Number.isFinite(q[3]) && half[0] > 0 && half[1] > 0 && half[2] > 0 && Number.isFinite(half[0] + half[1] + half[2]);
 
 /** Pushes a wrist place out of every solid, given the hand's points relative to the wrist. Returns the new place and whether it moved. */
 export const keepOut = (
@@ -70,6 +76,17 @@ export const keepOut = (
       for (const s of solids) {
         if (s.kind === "ball") {
           if (!Number.isFinite(s.c[0]) || !Number.isFinite(s.c[1]) || !Number.isFinite(s.c[2]) || !Number.isFinite(s.r)) continue;
+          if (s.q && s.half) {
+            // a head as drawn: an ellipsoid (the lead's B2948), not a ball
+            if (!finiteEgg(s.q, s.half)) continue;
+            const depth = eggDepth(s.c, s.q, s.half, c, o.r, EGG_OUT);
+            if (depth > deepest) {
+              deepest = depth;
+              push = scale(EGG_OUT, depth);
+              pusher = { name: s.name, at: c };
+            }
+            continue;
+          }
           const away = sub(c, s.c);
           const depth = s.r + o.r - len(away);
           if (depth > deepest) {
@@ -167,6 +184,8 @@ const solidsSum = (solids: Solid[]): number => {
   for (const s of solids) {
     const v = s.kind === "ball" ? [s.c[0], s.c[1], s.c[2], s.r] : [s.min[0], s.min[1], s.min[2], s.max[0], s.max[1], s.max[2]];
     for (const x of v) sum += x * (k += 0.61803398875);
+    // a head as drawn turns and has three half sizes: they are in the sum, after the ball's own four
+    if (s.kind === "ball" && s.q && s.half) sum += (s.q[0] + 2 * s.q[1] + 3 * s.q[2] + 4 * s.q[3] + 5 * s.half[0] + 6 * s.half[1] + 7 * s.half[2]) * (k + 0.5);
   }
   return sum;
 };

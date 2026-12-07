@@ -11,8 +11,17 @@
  *     (src/scenes/sal/puppet/pose.ts, sizesOf(...).head, the ball of manSolids: 0.2142 and 0.2001), until the
  *     built heads' numbers are given.
  *
- * This file imports those three sources and nothing of the hands' port, so the table can read it.
+ * THE HEAD AS DRAWN (the lead's B2948): world.men.<man>.headDrawn = { p, q, halfM }, with radiusM beside them as
+ * the least half size: p the middle of the drawn skin on the tick, q the drawn head's turn, halfM the half sizes in
+ * the head's own axes. Not a ball: `headDrawnOf` reads a man's row and gives the ellipsoid when all of it is written
+ * and finite, a ball (p and radiusM alone) when only those are, and nothing otherwise; `eggDepth` (src/hands/egg.ts,
+ * handed on from here) says how deep a ball stands in the ellipsoid and the way out. The hands' port and the table
+ * read the same two.
+ *
+ * This file imports those three sources, the ellipsoid's reading and nothing of the hands' port, so the table can
+ * read it.
  */
+import type { Quat, Vec3 } from "../core/world";
 import { DONNIE } from "../scenes/donnie/character";
 import salPlaces from "../scenes/sal/built/places.json";
 import { sizesOf } from "../scenes/sal/puppet/pose";
@@ -31,3 +40,32 @@ export const HEAD_BALL_R: Readonly<Record<HeadBallMan, number>> = Object.freeze(
 export const HEAD_BALL_STAND_IN: Readonly<Record<HeadBallMan, boolean>> = Object.freeze({ Sal: false, Vince: true, Donnie: true });
 
 export const headBallRadiusOf = (name: HeadBallMan): number => HEAD_BALL_R[name];
+
+/** world.men.<man>.headDrawn as the men's builders write it, metres. */
+export interface HeadDrawn {
+  readonly p: Readonly<Vec3>;
+  readonly q?: Readonly<Quat>;
+  readonly halfM?: Readonly<Vec3>;
+  readonly radiusM: number;
+}
+
+const finite = (v: unknown, n: number): boolean => {
+  if (!Array.isArray(v) || v.length < n) return false;
+  for (let i = 0; i < n; i++) if (!Number.isFinite(v[i])) return false;
+  return true;
+};
+
+/** What a man's row says of his head as drawn: "egg" (p, q, halfM all written, finite, the half sizes over 0), "ball" (p and radiusM alone) or null. */
+export const headDrawnKind = (made: HeadDrawn | undefined | null): "egg" | "ball" | null => {
+  if (!made || !finite(made.p, 3)) return null;
+  if (finite(made.q, 4) && finite(made.halfM, 3) && made.halfM![0] > 0 && made.halfM![1] > 0 && made.halfM![2] > 0) return "egg";
+  return Number.isFinite(made.radiusM) && made.radiusM > 0 ? "ball" : null;
+};
+
+/** The row's headDrawn, when it is written in either form. */
+export const headDrawnOf = (row: unknown): HeadDrawn | undefined => {
+  const made = (row as { headDrawn?: HeadDrawn } | undefined | null)?.headDrawn;
+  return headDrawnKind(made) ? made! : undefined;
+};
+
+export { eggDepth } from "./egg";
