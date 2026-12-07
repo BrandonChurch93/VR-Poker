@@ -1,0 +1,174 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/breaks_by_row_px.py",
+ "way": "donnie.BL.way.bl4e.reckoned.json",
+ "parts": "donnie.BL.parts.bl4e.json",
+ "head": "bl4e.glb",
+ "headSha256": "ebf41bc1ec6fa771d89917a6bf3bdaf9394e26c62e29314db88a0d12932445e7",
+ "still": "landed.rough.x3.rest.rest.png",
+ "box": [
+  1280,
+  560,
+  1350,
+  598
+ ],
+ "barDeg": 15.7,
+ "rowsUnderTheBox": 156,
+ "pxARow_leastMedianMost": [
+  6,
+  16.0,
+  131
+ ],
+ "allEdges_theBarIsReadHere": {
+  "edges": 206,
+  "largestBreakDeg": 90.0,
+  "atEdge": [
+   6677,
+   6719
+  ],
+  "atOrOverTheBar": 6,
+  "at10OrOver": 15,
+  "underTheBar": false
+ },
+ "edgesWhoseTwoRowsBothSpanAtLeastThisManyPxEachWay": {
+  "minSpan": 3,
+  "edges": 192,
+  "edgesLeftOut": 14,
+  "largestBreakDeg": 82.2,
+  "atEdge": [
+   4907,
+   6723
+  ],
+  "atOrOverTheBar": 4,
+  "at10OrOver": 13,
+  "underTheBar": false
+ },
+ "edgesWhoseTwoRowsBothHoldAtLeast": {
+  "8": {
+   "edges": 160,
+   "largestBreakDeg": 82.2,
+   "atEdge": [
+    4907,
+    6723
+   ],
+   "atOrOverTheBar": 5,
+   "at10OrOver": 13,
+   "underTheBar": false
+  },
+  "12": {
+   "edges": 104,
+   "largestBreakDeg": 75.7,
+   "atEdge": [
+    4837,
+    4907
+   ],
+   "atOrOverTheBar": 3,
+   "at10OrOver": 7,
+   "underTheBar": false
+  },
+  "20": {
+   "edges": 24,
+   "largestBreakDeg": 75.7,
+   "atEdge": [
+    4837,
+    4907
+   ],
+   "atOrOverTheBar": 1,
+   "at10OrOver": 2,
+   "underTheBar": false
+  }
+ },
+ "theSixLargestBreaks": [
+  {
+   "edge": [
+    6677,
+    6719
+   ],
+   "breakDeg": 90.0,
+   "rowsPx": [
+    7,
+    15
+   ],
+   "foldDeg": 8.9,
+   "laidFlatAsDrawnDeg": -3.4,
+   "lengthMm": 5.3
+  },
+  {
+   "edge": [
+    4907,
+    6723
+   ],
+   "breakDeg": 82.2,
+   "rowsPx": [
+    22,
+    10
+   ],
+   "foldDeg": 3.1,
+   "laidFlatAsDrawnDeg": -19.1,
+   "lengthMm": 5.4
+  },
+  {
+   "edge": [
+    4837,
+    4907
+   ],
+   "breakDeg": 75.7,
+   "rowsPx": [
+    22,
+    46
+   ],
+   "foldDeg": 8.2,
+   "laidFlatAsDrawnDeg": -1.6,
+   "lengthMm": 39.8
+  },
+  {
+   "edge": [
+    4837,
+    6723
+   ],
+   "breakDeg": 68.0,
+   "rowsPx": [
+    13,
+    22
+   ],
+   "foldDeg": 62.0,
+   "laidFlatAsDrawnDeg": 6.9,
+   "lengthMm": 34.4
+  },
+  {
+   "edge": [
+    4907,
+    6683
+   ],
+   "breakDeg": 18.2,
+   "rowsPx": [
+    16,
+    26
+   ],
+   "foldDeg": 10.3,
+   "laidFlatAsDrawnDeg": 7.5,
+   "lengthMm": 4.8
+  },
+  {
+   "edge": [
+    6672,
+    6803
+   ],
+   "breakDeg": 17.2,
+   "rowsPx": [
+    8,
+    24
+   ],
+   "foldDeg": 59.0,
+   "laidFlatAsDrawnDeg": 3.4,
+   "lengthMm": 6.5
+  }
+ ],
+ "folds": {
+  "mean": 9.6,
+  "median": 6.7,
+  "most": 79.9,
+  "over20": 21,
+  "over45": 5,
+  "of": 206
+ }
+}
