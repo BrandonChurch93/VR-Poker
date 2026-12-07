@@ -7,13 +7,14 @@
 // relative to the sound's word end.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { makeWorldTake, worldAt, type WorldTake } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import { faceAt } from "../src/faces/face";
 import { readPerformance } from "../src/faces/performance";
 import type { Performance } from "../src/faces/types";
 import type { ManName } from "../src/game/events";
+import { readTheList } from "../src/sound/testing/listread";
 import { deformMesh, loadHeadPictureReader } from "./faces.sheet-reader";
 
 type HeadPictureReader = ReturnType<typeof loadHeadPictureReader>;
@@ -234,6 +235,13 @@ function measureTake(name: string, take: WorldTake): {
 }
 
 describe("bar (b): mouth opening on the drawn rough heads against the sound's words (B1298 (3))", () => {
+  // The takes are made as the page makes them: the sound's list is read first, so every line lasts its voice
+  // file's length and the words' times are the list's (the lead's B2770 (4), B2771). It is read before any take
+  // is made and cannot be undone in a process.
+  beforeAll(async () => {
+    await readTheList();
+  });
+
   it("review.hand (seed 27): every detected word start in [-187, +147] ms and end in [-147, +187] ms", () => {
     const take = makeWorldTake({ preset: "review.hand", seed: 27 });
     const res = measureTake("review.hand", take);
