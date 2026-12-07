@@ -9,7 +9,9 @@ THE OPENING is the one joined piece of box_px_what.py's reading that holds px of
 the tongue, the mouth's dark): what is seen through the parted lips. Every other piece of the reading stands outside it.
 Per reading it writes: the head file's sha256, the box, the opening's own box and px; the px of each of the three kinds outside the
 opening and inside it and in the whole box; the px of lum under the reading's near-black bar in the pieces outside the opening
-("black beside", the count of the row of B2512 (3)); and each outside piece's box, px by kind and near-black px.
+("black beside", the count of row A of B2512 (3)); the lit px of skin rows that lie 10 mm and deeper under the skin at rest and are
+joined to the opening (the count of row B of B2512 (3)), and those under 10 mm, as box_px_what.py wrote them; and each outside piece's
+box, px by kind and near-black px.
 It counts nothing itself in a picture and moves no bar; the row of B2488 (3) in shapes.test.mjs (pair rows and under-rows anywhere in
 the box, lining outside the opening) stands as it is.
 """
@@ -20,8 +22,10 @@ def read(f):
     op = next((p for p in P if p['pxByKind'].get(K[2]) or any(k.startswith('another draw') for k in p['pxByKind'])), None)
     out = {k: sum(p['pxByKind'].get(k, 0) for p in P if p is not op) for k in K}; ins = {k: (op['pxByKind'].get(k, 0) if op else 0) for k in K}
     bes = [p for p in P if p is not op and not all(k.startswith('another draw') for k in p['pxByKind'])]
+    j = r.get('skinRowsFromUnderTheSkinJoinedToTheOpeningByMmUnderItAtRest'); lit = lambda ks: sum(j[k]['lit'] for k in ks) if j else None
     return dict(headSha256=r['head']['sha256'], box=r['box'], opening=dict(box=op['box'], px=op['px']) if op else None, outsideTheOpening=out, insideTheOpening=ins,
                 inTheWholeBox={k: r['kinds'].get(k, {}).get('px', 0) for k in K}, nearBlackPxBeside=sum(p['lumUnderNearBlack'] for p in bes),
+                litSkinPxJoinedToTheOpeningFromUnderTheSkin={'10 mm and deeper at rest': lit(('10 to 20', '20 to 1000')), 'under 10 mm at rest': lit(('0 to 2', '2 to 5', '5 to 10'))},
                 piecesOutside=[dict(box=p['box'], px=p['px'], pxByKind=p['pxByKind'], nearBlackPx=p['lumUnderNearBlack']) for p in bes])
 if __name__ == '__main__':
     a = sys.argv[1:]; out = None
