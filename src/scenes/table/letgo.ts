@@ -200,6 +200,12 @@ const pointGap = (poly: readonly Flat[], x: number, z: number): number => {
   }
   return within ? 0 : Math.sqrt(least);
 };
+/**
+ * What the askings of a way have asked since a reader last set it to 0 (tests/table.slideback): the points held
+ * against what stands (a cell of the grid, a sample of a leg), and how many standing things those points were
+ * held against in all. Two numbers that nothing in the game reads.
+ */
+export const WAY_TALLY = { points: 0, held: 0 };
 /** How far pointGap may lie from clearanceAt's own reading of a point (a corner of 1e-7 m), metres, with room. */
 const POINT_GAP_SLACK_M = 1e-6;
 /**
@@ -210,7 +216,9 @@ const POINT_GAP_SLACK_M = 1e-6;
  * it; within that of `need`, clearanceAt's own reading (gapBetween) says.
  */
 const clearBy = (st: readonly Standing[], x: number, z: number, r: number, need: number, under = -Infinity): boolean => {
+  WAY_TALLY.points++;
   for (const g of st) {
+    WAY_TALLY.held++;
     if (under >= g.top - 1e-6) continue;
     const lim = g.r + r + need + 1e-9;
     const dx = x - g.x;
