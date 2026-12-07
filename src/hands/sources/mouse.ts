@@ -1551,8 +1551,16 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // a thing goes from its hold up to the carry's place by this lag, whose first step is its largest. MEASURED
     // before this, real table, seed 2: the keys' wrist stepped 5.18 mm in the first tick of the carry (19 ticks
     // after the hold; 4.25 mm from their home). So over the carry's first CARRY_EASE_TICKS the lag's share comes
-    // in evenly from nothing to its own.
-    const eased = h.mode === "carry" && h.carried < CARRY_EASE_TICKS ? (h.carried + 1) / CARRY_EASE_TICKS : 1;
+    // in from nothing to its own.
+    // (BY THE SQUARE OF THE TICKS, not in equal parts. MEASURED with equal parts on a scratch merge of the join
+    // 81685149, the table's 1e041168 and cd52fb07, tests/hands.mouse-reach, the stroke in reverse: the keys came
+    // back to the right hand by the table's slide, the pointer past the bound; on a table that takes a named place
+    // the stroke is made at the set speed, its run is 0.167 m and the place the hand waits at lay 170.2 mm from
+    // where it took the keys (about 107 mm on a table that takes none): the carry's first two steps were 3.12 and
+    // 6.13 mm, the second 20 ticks after the hold, where the bar is 5. In equal parts the first step is as large
+    // as the way is long; by the square the first steps are 0.26 and 1.04 mm of that way and the lag is its own
+    // after the same 12 ticks.)
+    const eased = h.mode === "carry" && h.carried < CARRY_EASE_TICKS ? ((h.carried + 1) / CARRY_EASE_TICKS) ** 2 : 1;
     if (h.mode === "carry" && h.carried < 999) h.carried++;
     const step = scale(sub(goal, h.p), 0.22 * eased);
     const top = 2.2 / hz;
