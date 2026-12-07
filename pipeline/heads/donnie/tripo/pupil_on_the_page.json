@@ -178,17 +178,17 @@
    }
   },
   "rough": {
-   "headSha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
-   "markedCopySha256": "dfaab02a40d9ee56e7bf6558bc65c022e066634117f793718b4ba3bb68df3ff3",
-   "checkout": "f09537558fc4a9799ea2203cf0bade71c09c86f4",
+   "headSha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+   "markedCopySha256": "86eb6d4a79a94fb028275ae1946f58d7777c2857d898b997a2f1c8240a2196a7",
+   "checkout": "23d83cb093fd31e830ac37b22ac8524db8f2a72b",
    "look": {
     "named": {
      "still": "rh17.rough.png",
-     "sha256": "a8f7369de3dd671886595c910e0b2632c1a9e93ca088fe30cac4bf4ac72baadc"
+     "sha256": "ca3520c04feddd3c4638f4a2d196f4dbb38633103079094e3e7ea661eb673f10"
     },
     "marked": {
      "still": "rhmk17.rough.png",
-     "sha256": "963aae694e4708a3aafdb61c3eab3edde3d9f7591de0a8caaa0bce603ba75390"
+     "sha256": "57b5ed4781b6c5ae3a28d39b5e881ebb4a96d19380db0868ca5ef1e019fbd0e2"
     },
     "camera": {
      "placeM": [
@@ -205,72 +205,72 @@
     },
     "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
     "eyeShapesThePageHadSet": {
-     "eyeBlinkLeft": 0.0107,
-     "eyeLookDownLeft": 0.0579,
-     "eyeLookOutLeft": 0.0637,
-     "eyeBlinkRight": 0.0107,
-     "eyeLookDownRight": 0.0579,
-     "eyeLookInRight": 0.2081
+     "eyeBlinkLeft": 0.0101,
+     "eyeLookDownLeft": 0.057,
+     "eyeLookOutLeft": 0.4296,
+     "eyeBlinkRight": 0.0101,
+     "eyeLookDownRight": 0.057,
+     "eyeLookInRight": 0.5989
     },
     "eyesFromThePicturesLeft": [
      {
-      "pupilPx": 233,
+      "pupilPx": 214,
       "pupilBox": [
-       580,
+       554,
        287,
-       598,
-       305
+       572,
+       304
       ],
-      "irisPx": 491,
+      "irisPx": 415,
       "irisBox": [
-       570,
-       281,
-       607,
+       545,
+       282,
+       581,
        308
       ],
-      "pupilWidthOverHeight": 1.0,
-      "pupilShareOfTheMarkedPx": 0.322,
+      "pupilWidthOverHeight": 1.056,
+      "pupilShareOfTheMarkedPx": 0.34,
       "lightsReader": {
        "boxY0Y1X0X1": [
-        271,
+        272,
         318,
-        560,
-        617
+        535,
+        591
        ],
        "pupilL": 0.5,
-       "bodyL": 16.4,
+       "bodyL": 16.5,
        "step": 16.0,
-       "radiusPx": 19.3
+       "radiusPx": 18.5
       }
      },
      {
-      "pupilPx": 267,
+      "pupilPx": 285,
       "pupilBox": [
-       756,
-       283,
-       775,
+       732,
+       282,
+       751,
        301
       ],
-      "irisPx": 556,
+      "irisPx": 528,
       "irisBox": [
-       746,
-       281,
-       785,
-       307
+       721,
+       280,
+       760,
+       306
       ],
-      "pupilWidthOverHeight": 1.053,
-      "pupilShareOfTheMarkedPx": 0.324,
+      "pupilWidthOverHeight": 1.0,
+      "pupilShareOfTheMarkedPx": 0.351,
       "lightsReader": {
        "boxY0Y1X0X1": [
-        271,
-        317,
-        736,
-        795
+        270,
+        316,
+        711,
+        770
        ],
-       "pupilL": 0.1,
-       "bodyL": 15.7,
-       "step": 15.5,
-       "radiusPx": 26.7
+       "pupilL": 0.0,
+       "bodyL": 12.9,
+       "step": 12.9,
+       "radiusPx": 18.8
       }
      }
     ]
@@ -278,9 +278,9 @@
    "cards": {
     "marked": {
      "still": "mk.rough.rest.png",
-     "sha256": "14975a6589f0049d3fa8e89e9e296e281eeade8ca018a4c0426518d6dc066c69"
+     "sha256": "37548b2c19cbb278c952877957b2b3684b09cae12e0a46e9f3ea1af8d685aa15"
     },
-    "checkout": "f09537558fc4a9799ea2203cf0bade71c09c86f4",
+    "checkout": "23d83cb093fd31e830ac37b22ac8524db8f2a72b",
     "camera": {
      "placeM": [
       0,
@@ -297,52 +297,52 @@
     "page": "?mode=capture&tier=rough&preset=hand.before-draw, take of seed 1987, frame 33, view eyes",
     "eyeShapesThePageHadSet": {
      "eyeLookDownLeft": 0.45,
-     "eyeLookInLeft": 0.1737,
+     "eyeLookInLeft": 0.3442,
      "eyeLookDownRight": 0.45,
-     "eyeLookInRight": 0.2189
+     "eyeLookInRight": 0.3899
     },
     "eyeShapesDrawn": {
      "eyeLookDownLeft": 0.45,
-     "eyeLookInLeft": 0.1737,
+     "eyeLookInLeft": 0.3442,
      "eyeLookDownRight": 0.45,
-     "eyeLookInRight": 0.2189
+     "eyeLookInRight": 0.3899
     },
     "eyesFromThePicturesLeft": [
      {
-      "pupilPx": 55,
+      "pupilPx": 63,
       "pupilBox": [
-       425,
-       406,
+       424,
+       405,
        435,
-       412
+       411
       ],
-      "irisPx": 144,
+      "irisPx": 155,
       "irisBox": [
        419,
-       395,
+       394,
        434,
-       407
+       406
       ],
-      "pupilWidthOverHeight": 1.571,
-      "pupilShareOfTheMarkedPx": 0.276
+      "pupilWidthOverHeight": 1.714,
+      "pupilShareOfTheMarkedPx": 0.289
      },
      {
-      "pupilPx": 70,
+      "pupilPx": 71,
       "pupilBox": [
-       532,
+       533,
        405,
-       546,
+       547,
        412
       ],
-      "irisPx": 200,
+      "irisPx": 212,
       "irisBox": [
        528,
        393,
-       550,
-       408
+       551,
+       407
       ],
       "pupilWidthOverHeight": 1.875,
-      "pupilShareOfTheMarkedPx": 0.259
+      "pupilShareOfTheMarkedPx": 0.251
      }
     ]
    }

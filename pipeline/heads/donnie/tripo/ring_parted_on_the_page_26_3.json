@@ -100,27 +100,29 @@
    ]
   },
   "rough": {
-   "headSha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+   "headSha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
    "named": {
     "still": "rh26.rough.png",
-    "sha256": "683f2bb40ff5b1ca3be4da290b4d3f0711542ac8963daa98744baf5da4dea33d"
+    "sha256": "77dd6ec26a30f7afa299d20a37dbce4070f98d1103ad8a704ea5a7bbbfd73ecc"
    },
    "marked": {
     "still": "rhwb26.rough.png",
-    "sha256": "4890c92d6e60986be7f9bf09a9969f29bcfe8ec751cc40fbaf32c8f6fbde4d2a",
-    "headSha256": "3cc5ed76dd528306324d6669855db8f62046b817412ca933b48a698930230b08"
+    "sha256": "b2c16e19556ba7a8754b74987e8146f093d9f5bdd6a8d517f75e3603bff6b6e0",
+    "headSha256": "c57ea9c97f01f89cf554b7834a5ce698169a79e6929130c50c4319987eee2e3e"
    },
    "checkout": {
-    "commit": "f09537558fc4a9799ea2203cf0bade71c09c86f4",
+    "commit": "23d83cb093fd31e830ac37b22ac8524db8f2a72b",
     "parents": [
-     "75eaf0d881e49173de93a9a003b10c55776f139f"
+     "b8784816a6e6476f559825fc664125c57e29562f",
+     "3304148b57c0cf70b13e25ef9ce30968404528e8"
     ],
     "filesThatDifferFromTheCommit": 0
    },
    "markedStillsCheckout": {
-    "commit": "f09537558fc4a9799ea2203cf0bade71c09c86f4",
+    "commit": "23d83cb093fd31e830ac37b22ac8524db8f2a72b",
     "parents": [
-     "75eaf0d881e49173de93a9a003b10c55776f139f"
+     "b8784816a6e6476f559825fc664125c57e29562f",
+     "3304148b57c0cf70b13e25ef9ce30968404528e8"
     ],
     "filesThatDifferFromTheCommit": 0
    },
@@ -140,54 +142,54 @@
    "page": "?mode=capture&preset=hand.before-draw&seed=1987&tier=rough&w=1280&h=720",
    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
    "eyeShapesThePageHadSetAtTheStill": {
-    "eyeBlinkLeft": 0.0107,
-    "eyeLookDownLeft": 0.0579,
-    "eyeLookOutLeft": 0.0637,
-    "eyeBlinkRight": 0.0107,
-    "eyeLookDownRight": 0.0579,
-    "eyeLookInRight": 0.2081
+    "eyeBlinkLeft": 0.0101,
+    "eyeLookDownLeft": 0.057,
+    "eyeLookOutLeft": 0.4296,
+    "eyeBlinkRight": 0.0101,
+    "eyeLookDownRight": 0.057,
+    "eyeLookInRight": 0.5989
    },
    "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
-   "namedStillsHeadSha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
-   "markedStillsHeadSha256": "3cc5ed76dd528306324d6669855db8f62046b817412ca933b48a698930230b08",
+   "namedStillsHeadSha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+   "markedStillsHeadSha256": "c57ea9c97f01f89cf554b7834a5ce698169a79e6929130c50c4319987eee2e3e",
    "eyesFromThePicturesLeft": [
     {
      "pupilsMiddlePx": [
-      607.5,
-      319.5
+      590.5,
+      319.4
      ],
-     "pupilPx": 94,
-     "pupilRadiusPx": 5.47,
+     "pupilPx": 85,
+     "pupilRadiusPx": 5.2,
      "pupilLum": 0.2,
-     "pupilPxRead": 10,
-     "ringLum": 33.8,
-     "ringPxRead": 22,
-     "ringLumLeftPart": 34.0,
-     "ringLumRightPart": 32.6,
-     "ringOverPupil": 33.6,
+     "pupilPxRead": 9,
+     "ringLum": 35.0,
+     "ringPxRead": 17,
+     "ringLumLeftPart": 35.2,
+     "ringLumRightPart": 34.2,
+     "ringOverPupil": 34.8,
      "noseSide": {
-      "ringLum": 38.6,
-      "ringPx": 6,
-      "cornerLum": 127.5,
-      "cornerPx": 8,
-      "cornerPxThatAreBallInTheMarkedStill": 1,
-      "ringFromCorner": 88.9
+      "ringLum": 33.6,
+      "ringPx": 8,
+      "cornerLum": 89.6,
+      "cornerPx": 6,
+      "cornerPxThatAreBallInTheMarkedStill": 2,
+      "ringFromCorner": 56.0
      }
     },
     {
      "pupilsMiddlePx": [
-      720.4,
-      316.4
+      704.8,
+      315.9
      ],
-     "pupilPx": 107,
-     "pupilRadiusPx": 5.84,
+     "pupilPx": 117,
+     "pupilRadiusPx": 6.1,
      "pupilLum": 0.0,
-     "pupilPxRead": 20,
-     "ringLum": 29.7,
-     "ringPxRead": 24,
-     "ringLumLeftPart": 32.5,
-     "ringLumRightPart": 28.2,
-     "ringOverPupil": 29.7
+     "pupilPxRead": 23,
+     "ringLum": 28.6,
+     "ringPxRead": 25,
+     "ringLumLeftPart": 30.0,
+     "ringLumRightPart": 26.7,
+     "ringOverPupil": 28.6
     }
    ]
   }
