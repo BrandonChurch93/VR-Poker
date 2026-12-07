@@ -1,0 +1,296 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/normal_crease_texels.py",
+ "head": "/tmp/earp/d3/sa4fhr97n.glb",
+ "headSha256": "e60cdfa0025d643f562f3308087941fbfa17514080423f4abfe4f32682e503b2",
+ "theNormalPicture": "donnie_clay_face-normal.rough",
+ "pictureSha256": "2174a5f2cc156576fc90f68b2521e8c7e67abd44db09b1b28342f7f66f33bde0",
+ "size": [
+  1024,
+  1024
+ ],
+ "foldOverDeg": 40.0,
+ "reachTexels": 1.0,
+ "allHairRows": 2728,
+ "ofThemWithATexel": 2436,
+ "hairTexels": 113458,
+ "edgesBetweenTwoHairRowsWithTexels": 3425,
+ "folds": 722,
+ "texelsWithinReachOfAFold": 16533,
+ "wrongSideTexels": 3499,
+ "foldsWithAWrongSideTexel": 603,
+ "the20FoldsWithTheMost": [
+  {
+   "points": [
+    4846,
+    4868
+   ],
+   "rows": [
+    11529,
+    11537
+   ],
+   "foldDeg": 63.8,
+   "wrongSideTexels": 49,
+   "texelsWithinReach": 116
+  },
+  {
+   "points": [
+    4753,
+    4907
+   ],
+   "rows": [
+    11224,
+    11278
+   ],
+   "foldDeg": 90.7,
+   "wrongSideTexels": 48,
+   "texelsWithinReach": 93
+  },
+  {
+   "points": [
+    4792,
+    4851
+   ],
+   "rows": [
+    11386,
+    11387
+   ],
+   "foldDeg": 40.8,
+   "wrongSideTexels": 40,
+   "texelsWithinReach": 101
+  },
+  {
+   "points": [
+    4828,
+    4832
+   ],
+   "rows": [
+    11410,
+    11412
+   ],
+   "foldDeg": 44.0,
+   "wrongSideTexels": 33,
+   "texelsWithinReach": 80
+  },
+  {
+   "points": [
+    4902,
+    4903
+   ],
+   "rows": [
+    11591,
+    11592
+   ],
+   "foldDeg": 58.9,
+   "wrongSideTexels": 29,
+   "texelsWithinReach": 80
+  },
+  {
+   "points": [
+    3659,
+    3673
+   ],
+   "rows": [
+    9282,
+    9296
+   ],
+   "foldDeg": 81.8,
+   "wrongSideTexels": 28,
+   "texelsWithinReach": 72
+  },
+  {
+   "points": [
+    4839,
+    4886
+   ],
+   "rows": [
+    11491,
+    11497
+   ],
+   "foldDeg": 47.3,
+   "wrongSideTexels": 27,
+   "texelsWithinReach": 63
+  },
+  {
+   "points": [
+    3622,
+    3662
+   ],
+   "rows": [
+    9276,
+    9280
+   ],
+   "foldDeg": 61.6,
+   "wrongSideTexels": 25,
+   "texelsWithinReach": 87
+  },
+  {
+   "points": [
+    4861,
+    4870
+   ],
+   "rows": [
+    11486,
+    11508
+   ],
+   "foldDeg": 45.6,
+   "wrongSideTexels": 22,
+   "texelsWithinReach": 51
+  },
+  {
+   "points": [
+    3680,
+    3791
+   ],
+   "rows": [
+    9233,
+    9525
+   ],
+   "foldDeg": 41.3,
+   "wrongSideTexels": 21,
+   "texelsWithinReach": 45
+  },
+  {
+   "points": [
+    3736,
+    3784
+   ],
+   "rows": [
+    9355,
+    9356
+   ],
+   "foldDeg": 40.9,
+   "wrongSideTexels": 21,
+   "texelsWithinReach": 44
+  },
+  {
+   "points": [
+    3789,
+    3808
+   ],
+   "rows": [
+    9505,
+    9670
+   ],
+   "foldDeg": 45.1,
+   "wrongSideTexels": 21,
+   "texelsWithinReach": 64
+  },
+  {
+   "points": [
+    4343,
+    4361
+   ],
+   "rows": [
+    10411,
+    10446
+   ],
+   "foldDeg": 79.4,
+   "wrongSideTexels": 21,
+   "texelsWithinReach": 48
+  },
+  {
+   "points": [
+    4879,
+    4894
+   ],
+   "rows": [
+    11550,
+    11617
+   ],
+   "foldDeg": 65.3,
+   "wrongSideTexels": 21,
+   "texelsWithinReach": 54
+  },
+  {
+   "points": [
+    3662,
+    3673
+   ],
+   "rows": [
+    9281,
+    9304
+   ],
+   "foldDeg": 41.4,
+   "wrongSideTexels": 20,
+   "texelsWithinReach": 79
+  },
+  {
+   "points": [
+    3673,
+    3681
+   ],
+   "rows": [
+    9282,
+    9304
+   ],
+   "foldDeg": 64.2,
+   "wrongSideTexels": 20,
+   "texelsWithinReach": 84
+  },
+  {
+   "points": [
+    4891,
+    4902
+   ],
+   "rows": [
+    11592,
+    11597
+   ],
+   "foldDeg": 71.0,
+   "wrongSideTexels": 20,
+   "texelsWithinReach": 68
+  },
+  {
+   "points": [
+    3960,
+    3999
+   ],
+   "rows": [
+    9818,
+    9896
+   ],
+   "foldDeg": 55.9,
+   "wrongSideTexels": 19,
+   "texelsWithinReach": 39
+  },
+  {
+   "points": [
+    3939,
+    4020
+   ],
+   "rows": [
+    9875,
+    9892
+   ],
+   "foldDeg": 61.3,
+   "wrongSideTexels": 19,
+   "texelsWithinReach": 45
+  },
+  {
+   "points": [
+    4446,
+    4456
+   ],
+   "rows": [
+    10786,
+    10798
+   ],
+   "foldDeg": 52.5,
+   "wrongSideTexels": 19,
+   "texelsWithinReach": 51
+  }
+ ],
+ "named": {},
+ "trial": {
+  "out": "/tmp/earp/d3/nc2s.glb",
+  "outSha256": "024ee9933e4f1fa453a08aea15f01b0bebbc61185c5d1b576feb8de07b63e565",
+  "outBytes": 3541780,
+  "texelsChanged": 3495,
+  "texelsSetFromTheirOwnRow": 3499,
+  "texelsSetToTheRowsLean": 0,
+  "farthestTakenFromTexels": 16.0,
+  "onlyTheEdgesNamed": false,
+  "theNormalPictureIsNowPng": true,
+  "aTrialCopy_boundNowhere": true
+ }
+}
