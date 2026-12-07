@@ -24,7 +24,8 @@
 // is taken through faceAt; of the distinct mouths (the shapes named jaw..., viseme_... and mouth...; every other
 // shape 0) the 24 of most chin drop (the chin's point as tests/faces.donnie-chin.test.ts picks it: |x| < 15 mm,
 // z > 30 mm, most drop in jawOpen) and the 12 of most jawOpen are kept, and the laugh's peak (LAUGH_MIX_BY_MAN's
-// hold and pulse, summed, each at most 1) is added. Each is counted with his head as the frame stands it (24.56
+// hold and pulse, summed, each at most 1) is added, and with it the peak as B2307 (4) will make it (jawOpen 0.60 with
+// mouthUpperUp 0.25). Each is counted with his head as the frame stands it (24.56
 // degrees down) and at the steepest pitch the game holds (30 degrees down: the face's pitch is turned until the
 // head's mount stands there).
 // THE FIRST CASE IS NOW A GUARD (the lead's B2312 (2), Dec 7, 2026). The case at viseme_aa 1 with jawOpen 0.749 no
@@ -262,7 +263,13 @@ const theGamesMouths = (head: THREE.Mesh): Mouth[] & { files: number; frames: nu
     for (const [k, v] of Object.entries(mix.pulse)) at[k] = (at[k] ?? 0) + b * (v ?? 0);
     farthestLaughMm = Math.max(farthestLaughMm, dropOf(at));
   }
-  return Object.assign([...kept, { name: "the laugh's peak", mouth: laugh, chinDropMm: dropOf(laugh) }], { files, frames, farthestFrameMm, farthestLaughMm });
+  // the laugh's peak as the lead's B2307 (4) / B2312 (5b) will make it (jawOpen 0.60 with mouthUpperUp 0.25, where
+  // the faces' tip ed73ee2a4 holds 0.50 and 0): counted before it lands, so that the mouth's piece is fitted to it
+  const laughToCome: Record<string, number> = { ...laugh, jawOpen: Math.max(laugh.jawOpen ?? 0, 0.6), mouthUpperUpLeft: Math.max(laugh.mouthUpperUpLeft ?? 0, 0.25), mouthUpperUpRight: Math.max(laugh.mouthUpperUpRight ?? 0, 0.25) };
+  return Object.assign(
+    [...kept, { name: "the laugh's peak", mouth: laugh, chinDropMm: dropOf(laugh) }, { name: "the laugh's peak at jawOpen 0.60 with mouthUpperUp 0.25 (B2307 (4))", mouth: laughToCome, chinDropMm: dropOf(laughToCome) }],
+    { files, frames, farthestFrameMm, farthestLaughMm },
+  );
 };
 
 describe("Donnie's neck is not seen in his open mouth from the seat, at the mouths the game draws", () => {
@@ -279,11 +286,11 @@ describe("Donnie's neck is not seen in his open mouth from the seat, at the mout
       expect(mouths.farthestLaughMm, `a tick of his laugh drops his chin ${mouths.farthestLaughMm.toFixed(2)} mm, the widest case ${widestCaseMm.toFixed(2)} mm`).toBeLessThanOrEqual(widestCaseMm + 0.05);
     }, 120_000);
     for (const down of [null, 30] as const) {
-      it(`${set}: at his 36 widest spoken mouths and his laugh's peak, his head ${down === null ? "down on his cards as the frame stands it" : "30 degrees down, the steepest the game holds"}, 0 px of his body stand inside the opening`, async () => {
+      it(`${set}: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head ${down === null ? "down on his cards as the frame stands it" : "30 degrees down, the steepest the game holds"}, 0 px of his body stand inside the opening`, async () => {
         const count = await standing(set);
         expect(count.head).not.toBeNull();
         const mouths = theGamesMouths(count.head!);
-        expect(mouths.length).toBe(37);
+        expect(mouths.length).toBe(38);
         // the widest of them opens him: the chin drops more than 20 mm at the most
         expect(Math.max(...mouths.map((m) => m.chinDropMm))).toBeGreaterThan(20);
         const over: string[] = [];
