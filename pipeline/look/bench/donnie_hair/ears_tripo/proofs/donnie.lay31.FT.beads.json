@@ -1,0 +1,91 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/stem_beads_row.py",
+ "box": [
+  1200,
+  740,
+  1270,
+  770
+ ],
+ "third": "lower",
+ "hairPx": "lum under 60, worn in 2 px",
+ "finePx": 1.0,
+ "broadPx": 10.0,
+ "stills": {
+  "his": {
+   "still": "his.rough.x3.rest.rest.png",
+   "stillSha256": "f5bdec70c808cbce1b6fbf0685adce3eb24052b65d70df8af67b2ffae72e0dce",
+   "hairPx": 266,
+   "linesY_ofTheThird": [
+    760,
+    770
+   ],
+   "hairLinesY_inTheBox": [
+    740,
+    770
+   ],
+   "stepAlongOverStepAcross": 0.1447,
+   "stepAlong_mean": 0.829,
+   "stepAcross_mean": 5.731,
+   "bandsWay_degFromLevel_fallingToTheRightPositive": 1.12,
+   "meanLum": 8.74
+  },
+  "landed": {
+   "still": "landed.rough.x3.rest.rest.png",
+   "stillSha256": "8ebc0c7aa5ec54792a9a5903eb2a56919176077a360334067eafdf380d2b7544",
+   "hairPx": 310,
+   "linesY_ofTheThird": [
+    760,
+    770
+   ],
+   "hairLinesY_inTheBox": [
+    740,
+    770
+   ],
+   "stepAlongOverStepAcross": 0.3924,
+   "stepAlong_mean": 1.41,
+   "stepAcross_mean": 3.593,
+   "bandsWay_degFromLevel_fallingToTheRightPositive": 12.84,
+   "meanLum": 5.59,
+   "atOrUnderTheBar": false
+  },
+  "sa4fhr97": {
+   "still": "sa4fhr97.rough.x3.rest.rest.png",
+   "stillSha256": "4b59b4aefc96ec91c79e491720e13deb29e44a0794f91be4d3b89216f2655278",
+   "hairPx": 310,
+   "linesY_ofTheThird": [
+    760,
+    770
+   ],
+   "hairLinesY_inTheBox": [
+    740,
+    770
+   ],
+   "stepAlongOverStepAcross": 0.3465,
+   "stepAlong_mean": 0.967,
+   "stepAcross_mean": 2.789,
+   "bandsWay_degFromLevel_fallingToTheRightPositive": 10.31,
+   "meanLum": 4.45,
+   "atOrUnderTheBar": false
+  },
+  "nc1": {
+   "still": "nc1.rough.x3.rest.rest.png",
+   "stillSha256": "305e64065980f8b65898fcee8325417cd489a86c416790bc5afd5667c4862a9c",
+   "hairPx": 310,
+   "linesY_ofTheThird": [
+    760,
+    770
+   ],
+   "hairLinesY_inTheBox": [
+    740,
+    770
+   ],
+   "stepAlongOverStepAcross": 0.3924,
+   "stepAlong_mean": 1.41,
+   "stepAcross_mean": 3.593,
+   "bandsWay_degFromLevel_fallingToTheRightPositive": 12.84,
+   "meanLum": 5.59,
+   "atOrUnderTheBar": false
+  }
+ },
+ "bar_hisPlus0.05": 0.1947
+}
