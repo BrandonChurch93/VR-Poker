@@ -31,7 +31,8 @@ def main():
         bx = [int(v) for v in a.body.split(',')]; keep = np.zeros_like(btw); keep[max(0, bx[1] - y0):bx[3] - y0, max(0, bx[0] - x0):bx[2] - x0] = True; btw &= keep
     mat = J['materials'][pr['material']]; pbr = mat['pbrMetallicRoughness']; Vw = J['bufferViews']; raws = [bytes(B[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']]) for v in Vw]
     def pic(tex): im_ = J['images'][J['textures'][tex['index']]['source']]; return im_, np.asarray(Image.open(io.BytesIO(raws[im_['bufferView']])).convert('RGB')).astype(float)
-    ci, C = pic(pbr['baseColorTexture']); ni, Nn = pic(mat['normalTexture']); ri, R = pic(pbr['metallicRoughnessTexture']); rset = pbr['metallicRoughnessTexture'].get('texCoord', 0); UV0 = M['UV'].astype(float); UVr = g.acc(J, B, pr['attributes']['TEXCOORD_%d' % rset]).astype(float); rf = pbr.get('roughnessFactor', 1.0)
+    ci, C = pic(pbr['baseColorTexture']); ni, Nn = pic(mat['normalTexture']); ri, R = pic(pbr['metallicRoughnessTexture']) if 'metallicRoughnessTexture' in pbr else ({'name': None}, np.full((1, 1, 3), 255.0)); rset = pbr.get('metallicRoughnessTexture', {}).get('texCoord', 0);   # a head with no roughness picture (Donnie's pair): the factor alone
+    UV0 = M['UV'].astype(float); UVr = g.acc(J, B, pr['attributes']['TEXCOORD_%d' % rset]).astype(float); rf = pbr.get('roughnessFactor', 1.0)
     hp = part[T] == a.hair; sk = part[T] == a.skin; kind = np.where(hp.all(1), 0, np.where(sk.all(1), 1, np.where(hp.any(1) & sk.any(1), 2, 3))); names = ['allHair', 'allSkin', 'hairAndSkin', 'other']
     def tex(P_, uv): h, w = P_.shape[:2]; return P_[np.clip(np.floor(uv[:, 1] * h).astype(int), 0, h - 1), np.clip(np.floor(uv[:, 0] * w).astype(int), 0, w - 1)]
     yy, xx = np.where(btw); t_px = ids[yy, xx]; rows = []; byKind = {}
