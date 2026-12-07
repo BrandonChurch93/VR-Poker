@@ -1,0 +1,587 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lids_under_a_mix.py",
+ "head": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5"
+ },
+ "view": "straight from the front, flat, the shapes laid on the head only, no look laid",
+ "mixes": {
+  "rest": {
+   "shapes": {},
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 31.7,
+     "highMm": 13.7,
+     "highAtThePupilsMiddleColumnMm": 13.6,
+     "highOverWide": 0.432,
+     "areaMm2": 302.0,
+     "lowerLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": -2.26,
+      "largestStepMm": 0.3,
+      "thatStepsColumnAsAPartOfTheWidth": 0.33
+     },
+     "upperLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": 3.67,
+      "largestStepMm": 0.5,
+      "thatStepsColumnAsAPartOfTheWidth": 0.14
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 32.1,
+     "highMm": 13.7,
+     "highAtThePupilsMiddleColumnMm": 13.6,
+     "highOverWide": 0.427,
+     "areaMm2": 310.86,
+     "lowerLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": -2.11,
+      "largestStepMm": 0.3,
+      "thatStepsColumnAsAPartOfTheWidth": 0.66
+     },
+     "upperLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": 3.58,
+      "largestStepMm": 0.8,
+      "thatStepsColumnAsAPartOfTheWidth": 0.75
+     }
+    }
+   }
+  },
+  "the laugh's peak as a62f lays it": {
+   "shapes": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1.0,
+    "mouthLowerDownRight": 1.0,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 32.0,
+     "highMm": 9.0,
+     "highAtThePupilsMiddleColumnMm": 8.7,
+     "highOverWide": 0.281,
+     "areaMm2": 179.72,
+     "lowerLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": -1.1,
+      "largestStepMm": 0.4,
+      "thatStepsColumnAsAPartOfTheWidth": 0.73
+     },
+     "upperLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": 3.88,
+      "largestStepMm": 0.4,
+      "thatStepsColumnAsAPartOfTheWidth": 0.29
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 31.7,
+     "highMm": 9.0,
+     "highAtThePupilsMiddleColumnMm": 8.5,
+     "highOverWide": 0.284,
+     "areaMm2": 172.07,
+     "lowerLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": -1.37,
+      "largestStepMm": 0.5,
+      "thatStepsColumnAsAPartOfTheWidth": 0.73
+     },
+     "upperLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": 3.69,
+      "largestStepMm": 0.6,
+      "thatStepsColumnAsAPartOfTheWidth": 0.73
+     }
+    }
+   }
+  },
+  "the laugh with eyeSquint 0.25": {
+   "shapes": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1.0,
+    "mouthLowerDownRight": 1.0,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36,
+    "eyeSquintLeft": 0.25,
+    "eyeSquintRight": 0.25
+   },
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 31.8,
+     "highMm": 8.4,
+     "highAtThePupilsMiddleColumnMm": 8.1,
+     "highOverWide": 0.264,
+     "areaMm2": 164.05,
+     "lowerLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": -1.0,
+      "largestStepMm": 0.4,
+      "thatStepsColumnAsAPartOfTheWidth": 0.73
+     },
+     "upperLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": 3.76,
+      "largestStepMm": 0.4,
+      "thatStepsColumnAsAPartOfTheWidth": 0.31
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 29.0,
+     "highMm": 8.4,
+     "highAtThePupilsMiddleColumnMm": 7.9,
+     "highOverWide": 0.29,
+     "areaMm2": 152.2,
+     "lowerLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": -1.31,
+      "largestStepMm": 0.6,
+      "thatStepsColumnAsAPartOfTheWidth": 0.71
+     },
+     "upperLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": 2.71,
+      "largestStepMm": 0.5,
+      "thatStepsColumnAsAPartOfTheWidth": 0.7
+     }
+    }
+   }
+  },
+  "the laugh with eyeSquint 0.50": {
+   "shapes": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1.0,
+    "mouthLowerDownRight": 1.0,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36,
+    "eyeSquintLeft": 0.5,
+    "eyeSquintRight": 0.5
+   },
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 31.5,
+     "highMm": 7.7,
+     "highAtThePupilsMiddleColumnMm": 7.5,
+     "highOverWide": 0.244,
+     "areaMm2": 147.8,
+     "lowerLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": -0.94,
+      "largestStepMm": 0.4,
+      "thatStepsColumnAsAPartOfTheWidth": 0.73
+     },
+     "upperLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": 3.6,
+      "largestStepMm": 0.4,
+      "thatStepsColumnAsAPartOfTheWidth": 0.3
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 27.9,
+     "highMm": 7.8,
+     "highAtThePupilsMiddleColumnMm": 7.4,
+     "highOverWide": 0.28,
+     "areaMm2": 134.34,
+     "lowerLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": -1.13,
+      "largestStepMm": 0.5,
+      "thatStepsColumnAsAPartOfTheWidth": 0.18
+     },
+     "upperLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": 2.42,
+      "largestStepMm": 0.3,
+      "thatStepsColumnAsAPartOfTheWidth": 0.11
+     }
+    }
+   }
+  },
+  "the laugh with eyeSquint 0.75": {
+   "shapes": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1.0,
+    "mouthLowerDownRight": 1.0,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36,
+    "eyeSquintLeft": 0.75,
+    "eyeSquintRight": 0.75
+   },
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 30.5,
+     "highMm": 7.1,
+     "highAtThePupilsMiddleColumnMm": 7.0,
+     "highOverWide": 0.233,
+     "areaMm2": 130.95,
+     "lowerLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": -0.98,
+      "largestStepMm": 0.3,
+      "thatStepsColumnAsAPartOfTheWidth": 0.24
+     },
+     "upperLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": 3.28,
+      "largestStepMm": 0.4,
+      "thatStepsColumnAsAPartOfTheWidth": 0.28
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 27.1,
+     "highMm": 7.1,
+     "highAtThePupilsMiddleColumnMm": 6.8,
+     "highOverWide": 0.262,
+     "areaMm2": 117.37,
+     "lowerLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": -0.86,
+      "largestStepMm": 0.4,
+      "thatStepsColumnAsAPartOfTheWidth": 0.15
+     },
+     "upperLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": 2.12,
+      "largestStepMm": 0.3,
+      "thatStepsColumnAsAPartOfTheWidth": 0.11
+     }
+    }
+   }
+  },
+  "the laugh with eyeSquint 1.00": {
+   "shapes": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1.0,
+    "mouthLowerDownRight": 1.0,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36,
+    "eyeSquintLeft": 1.0,
+    "eyeSquintRight": 1.0
+   },
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 29.4,
+     "highMm": 6.6,
+     "highAtThePupilsMiddleColumnMm": 6.4,
+     "highOverWide": 0.224,
+     "areaMm2": 114.51,
+     "lowerLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": -1.1,
+      "largestStepMm": 0.3,
+      "thatStepsColumnAsAPartOfTheWidth": 0.23
+     },
+     "upperLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": 2.88,
+      "largestStepMm": 0.4,
+      "thatStepsColumnAsAPartOfTheWidth": 0.16
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 26.3,
+     "highMm": 9.3,
+     "highAtThePupilsMiddleColumnMm": 6.2,
+     "highOverWide": 0.354,
+     "areaMm2": 101.47,
+     "lowerLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": -1.27,
+      "largestStepMm": 4.1,
+      "thatStepsColumnAsAPartOfTheWidth": 0.56
+     },
+     "upperLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": 1.8,
+      "largestStepMm": 0.3,
+      "thatStepsColumnAsAPartOfTheWidth": 0.14
+     }
+    }
+   }
+  },
+  "the laugh with cheekSquint 1.00": {
+   "shapes": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "cheekSquintLeft": 1.0,
+    "cheekSquintRight": 1.0,
+    "mouthLowerDownLeft": 1.0,
+    "mouthLowerDownRight": 1.0,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 31.5,
+     "highMm": 7.3,
+     "highAtThePupilsMiddleColumnMm": 7.1,
+     "highOverWide": 0.232,
+     "areaMm2": 139.24,
+     "lowerLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": -0.66,
+      "largestStepMm": 0.4,
+      "thatStepsColumnAsAPartOfTheWidth": 0.73
+     },
+     "upperLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": 3.84,
+      "largestStepMm": 0.4,
+      "thatStepsColumnAsAPartOfTheWidth": 0.31
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 28.4,
+     "highMm": 7.8,
+     "highAtThePupilsMiddleColumnMm": 7.1,
+     "highOverWide": 0.275,
+     "areaMm2": 128.05,
+     "lowerLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": -1.18,
+      "largestStepMm": 0.5,
+      "thatStepsColumnAsAPartOfTheWidth": 0.19
+     },
+     "upperLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": 2.75,
+      "largestStepMm": 0.4,
+      "thatStepsColumnAsAPartOfTheWidth": 0.7
+     }
+    }
+   }
+  },
+  "the laugh with cheekSquint 1.00 and eyeSquint 0.50": {
+   "shapes": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "cheekSquintLeft": 1.0,
+    "cheekSquintRight": 1.0,
+    "mouthLowerDownLeft": 1.0,
+    "mouthLowerDownRight": 1.0,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36,
+    "eyeSquintLeft": 0.5,
+    "eyeSquintRight": 0.5
+   },
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 29.5,
+     "highMm": 6.2,
+     "highAtThePupilsMiddleColumnMm": 6.1,
+     "highOverWide": 0.21,
+     "areaMm2": 106.95,
+     "lowerLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": -0.61,
+      "largestStepMm": 0.2,
+      "thatStepsColumnAsAPartOfTheWidth": 0.74
+     },
+     "upperLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": 3.23,
+      "largestStepMm": 0.4,
+      "thatStepsColumnAsAPartOfTheWidth": 0.26
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 26.2,
+     "highMm": 6.4,
+     "highAtThePupilsMiddleColumnMm": 6.0,
+     "highOverWide": 0.244,
+     "areaMm2": 94.25,
+     "lowerLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": -0.67,
+      "largestStepMm": 0.4,
+      "thatStepsColumnAsAPartOfTheWidth": 0.12
+     },
+     "upperLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": 2.06,
+      "largestStepMm": 0.4,
+      "thatStepsColumnAsAPartOfTheWidth": 0.74
+     }
+    }
+   }
+  },
+  "the laugh with cheekSquint 1.00 and eyeSquint 1.00": {
+   "shapes": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "cheekSquintLeft": 1.0,
+    "cheekSquintRight": 1.0,
+    "mouthLowerDownLeft": 1.0,
+    "mouthLowerDownRight": 1.0,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36,
+    "eyeSquintLeft": 1.0,
+    "eyeSquintRight": 1.0
+   },
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 25.4,
+     "highMm": 5.0,
+     "highAtThePupilsMiddleColumnMm": 5.0,
+     "highOverWide": 0.197,
+     "areaMm2": 74.48,
+     "lowerLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": -0.7,
+      "largestStepMm": 0.2,
+      "thatStepsColumnAsAPartOfTheWidth": 0.13
+     },
+     "upperLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": 1.98,
+      "largestStepMm": 0.4,
+      "thatStepsColumnAsAPartOfTheWidth": 0.2
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 24.2,
+     "highMm": 8.1,
+     "highAtThePupilsMiddleColumnMm": 4.6,
+     "highOverWide": 0.335,
+     "areaMm2": 64.44,
+     "lowerLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": -2.69,
+      "largestStepMm": 4.0,
+      "thatStepsColumnAsAPartOfTheWidth": 0.46
+     },
+     "upperLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": 1.29,
+      "largestStepMm": 0.3,
+      "thatStepsColumnAsAPartOfTheWidth": 0.13
+     }
+    }
+   }
+  },
+  "the laugh with eyeBlink 0.25": {
+   "shapes": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1.0,
+    "mouthLowerDownRight": 1.0,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36,
+    "eyeBlinkLeft": 0.25,
+    "eyeBlinkRight": 0.25
+   },
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 30.6,
+     "highMm": 5.7,
+     "highAtThePupilsMiddleColumnMm": 5.1,
+     "highOverWide": 0.186,
+     "areaMm2": 101.44,
+     "lowerLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": -0.06,
+      "largestStepMm": 0.3,
+      "thatStepsColumnAsAPartOfTheWidth": 0.74
+     },
+     "upperLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": 2.86,
+      "largestStepMm": 0.3,
+      "thatStepsColumnAsAPartOfTheWidth": 0.26
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 28.2,
+     "highMm": 5.6,
+     "highAtThePupilsMiddleColumnMm": 5.2,
+     "highOverWide": 0.199,
+     "areaMm2": 97.36,
+     "lowerLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": -0.52,
+      "largestStepMm": 0.1,
+      "thatStepsColumnAsAPartOfTheWidth": 0.25
+     },
+     "upperLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": 2.28,
+      "largestStepMm": 0.3,
+      "thatStepsColumnAsAPartOfTheWidth": 0.73
+     }
+    }
+   }
+  },
+  "the laugh with eyeSquint 0.50 and eyeBlink 0.25": {
+   "shapes": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1.0,
+    "mouthLowerDownRight": 1.0,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36,
+    "eyeSquintLeft": 0.5,
+    "eyeSquintRight": 0.5,
+    "eyeBlinkLeft": 0.25,
+    "eyeBlinkRight": 0.25
+   },
+   "eyes": {
+    "eyeball_R": {
+     "wideMm": 27.5,
+     "highMm": 4.6,
+     "highAtThePupilsMiddleColumnMm": 4.1,
+     "highOverWide": 0.167,
+     "areaMm2": 70.23,
+     "lowerLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": -0.22,
+      "largestStepMm": 0.3,
+      "thatStepsColumnAsAPartOfTheWidth": 0.75
+     },
+     "upperLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": 2.19,
+      "largestStepMm": 0.3,
+      "thatStepsColumnAsAPartOfTheWidth": 0.25
+     }
+    },
+    "eyeball_L": {
+     "wideMm": 25.4,
+     "highMm": 4.5,
+     "highAtThePupilsMiddleColumnMm": 4.0,
+     "highOverWide": 0.177,
+     "areaMm2": 64.93,
+     "lowerLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": -0.4,
+      "largestStepMm": 0.1,
+      "thatStepsColumnAsAPartOfTheWidth": 0.26
+     },
+     "upperLidsEdge": {
+      "riseOfItsMiddleOverItsEndsMm": 1.62,
+      "largestStepMm": 0.3,
+      "thatStepsColumnAsAPartOfTheWidth": 0.69
+     }
+    }
+   }
+  }
+ }
+}
