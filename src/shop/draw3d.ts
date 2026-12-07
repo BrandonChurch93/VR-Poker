@@ -402,6 +402,17 @@ const DIGIT_REACH = { head: 0.385, foot: 0.25 } as const;
 export const STRIKE = { width: 0.067 } as const;
 
 /**
+ * The pen's strike on a sale tile of the grid (the lead's B2190, 1, Dec 6, 2026, which lifts B1845, 4 for the sale
+ * tiles alone): in the pen's colour, `width` of the struck type's size thick, drawn beneath the figure's ink, its
+ * ends standing `past` of the type's size beyond the figure on both sides. It is one straight line that rises from
+ * left to right: `from` and `to` are its height at the figure's left and right edges, as parts of the digits'
+ * height over their foot. It runs nearly level under the digits' middle, where the 8's waist and the 3's bar are
+ * ink: run from the digits' foot to their head, a line this thick lies across the 8's upper opening (the rows are
+ * tests/shop.print's). The struck price of the opened tile keeps STRIKE.
+ */
+export const SALE_STRIKE = { width: 0.13, past: 0.18, from: 0.41, to: 0.55 } as const;
+
+/**
  * Ergonomic open-on-felt pose for the house card when the buy menu is open and not held in hand.
  * Centered at x = 0.0 between the player's resting hands (wrists at x = +/-0.14, z = 0.52,
  * thumbs reaching ~x = +/-0.075 at z = 0.34..0.45), placed in the clear felt patch at z = 0.24,
@@ -1190,6 +1201,7 @@ const drawPrice = (
   align: CanvasTextAlign = "right",
   maxWidth?: number,
   struckOfPrice = 0.88,
+  saleTile = false,
 ): void => {
   const oldP =
     typeof itemId === "string" && Object.prototype.hasOwnProperty.call(OLD_PRICE, itemId)
@@ -1226,6 +1238,24 @@ const drawPrice = (
     const newX = align === "right" ? x : x + oldW + gap;
 
     ctx.textAlign = align === "right" ? "right" : "left";
+    const oldLeft = align === "right" ? oldX - oldW : oldX;
+    const digits = ctx.measureText(oldText.slice(1));
+    const over = (digits as Partial<TextMetrics>).actualBoundingBoxAscent;
+    const under = (digits as Partial<TextMetrics>).actualBoundingBoxDescent;
+    const head = y - (typeof over === "number" && Number.isFinite(over) && over > 0 ? over : struckPx * DIGIT_REACH.head);
+    const foot = y + (typeof under === "number" && Number.isFinite(under) && under > 0 ? under : struckPx * DIGIT_REACH.foot);
+    if (saleTile) {
+      // The pen's strike on a sale tile (B2190, 1): beneath the figure's ink, its ends past the figure.
+      const yAt = (part: number): number => foot + (head - foot) * part;
+      const rise = (yAt(SALE_STRIKE.to) - yAt(SALE_STRIKE.from)) / oldW;
+      const past = struckPx * SALE_STRIKE.past;
+      ctx.strokeStyle = PALETTE.penBlue;
+      ctx.lineWidth = struckPx * SALE_STRIKE.width;
+      ctx.beginPath();
+      ctx.moveTo(oldLeft - past, yAt(SALE_STRIKE.from) - rise * past);
+      ctx.lineTo(oldLeft + oldW + past, yAt(SALE_STRIKE.to) + rise * past);
+      ctx.stroke();
+    }
     ctx.fillStyle = PALETTE.ink;
     ctx.strokeStyle = PALETTE.ink;
     ctx.lineWidth = Math.max(0.7, struckPx * (0.025 + TYPEWRITER_WEIGHT));
@@ -1233,19 +1263,15 @@ const drawPrice = (
     ctx.strokeText(oldText, oldX, y);
     ctx.fillText(oldText, oldX, y);
 
-    // The pen's strike: one thin line across the whole old figure, from its lower left to its upper right.
-    const oldLeft = align === "right" ? oldX - oldW : oldX;
-    const digits = ctx.measureText(oldText.slice(1));
-    const over = (digits as Partial<TextMetrics>).actualBoundingBoxAscent;
-    const under = (digits as Partial<TextMetrics>).actualBoundingBoxDescent;
-    const head = y - (typeof over === "number" && Number.isFinite(over) && over > 0 ? over : struckPx * DIGIT_REACH.head);
-    const foot = y + (typeof under === "number" && Number.isFinite(under) && under > 0 ? under : struckPx * DIGIT_REACH.foot);
-    ctx.strokeStyle = PALETTE.penBlue;
-    ctx.lineWidth = struckPx * STRIKE.width;
-    ctx.beginPath();
-    ctx.moveTo(oldLeft, foot);
-    ctx.lineTo(oldLeft + oldW, head);
-    ctx.stroke();
+    if (!saleTile) {
+      // The pen's strike: one thin line across the whole old figure, from its lower left to its upper right.
+      ctx.strokeStyle = PALETTE.penBlue;
+      ctx.lineWidth = struckPx * STRIKE.width;
+      ctx.beginPath();
+      ctx.moveTo(oldLeft, foot);
+      ctx.lineTo(oldLeft + oldW, head);
+      ctx.stroke();
+    }
 
     ctx.font = `bold italic ${Math.round(effFontPx * 1.04)}px ${PEN}`;
 
@@ -1735,6 +1761,7 @@ export const renderHouseCardCanvas = (
       "right",
       Math.max(1, cellW - priceInsetX * 2),
       1,
+      sale,
     );
   }
 };

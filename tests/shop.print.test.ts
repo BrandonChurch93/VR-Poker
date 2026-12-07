@@ -48,7 +48,7 @@ import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import { stillInputs, type Vec3 } from "../src/core/world";
-import { CARD_PALETTE } from "../src/shop/card";
+import { CARD_PALETTE, getHouseCardLayout, uvBoxToCanvasRect } from "../src/shop/card";
 import { itemsInCategory, SHOP_CATEGORIES, SHOP_ITEMS, type ShopItemId } from "../src/shop/catalog";
 import { renderHouseCardCanvas, TYPEWRITER_WEIGHT } from "../src/shop/draw3d";
 import { createHouseCardState, type HouseCardState } from "../src/shop/menu";
@@ -70,8 +70,9 @@ const TYPE = {
 } as const;
 type TypeName = keyof typeof TYPE;
 
-interface Word { text: string; type: TypeName; px: number; x: number; y: number; align: string; pressed: number; outline: number; noughtOutline: number; fill: string; inPicture: boolean }
-interface Rule { x0: number; y0: number; x1: number; y1: number; width: number; style: string }
+/** `n`: the place of a word (its outline, when it has one) or a ruled line in the order the drawer asked for them: what is asked later lies over what was asked before. */
+interface Word { text: string; type: TypeName; px: number; x: number; y: number; align: string; pressed: number; outline: number; noughtOutline: number; fill: string; inPicture: boolean; n: number }
+interface Rule { x0: number; y0: number; x1: number; y1: number; width: number; style: string; n: number }
 
 /** The faces' own advances, of the type's size: every character of the typewriter's face half its size and the room the drawer sets between characters (TYPEWRITER_WEIGHT, 0.04), the pen's each its own. */
 const PEN_WIDE: Record<string, number> = { "0": 0.687, "1": 0.322, "2": 0.65, "3": 0.562, "4": 0.582, "5": 0.58, "6": 0.501, "7": 0.576, "8": 0.537, "9": 0.529, $: 0.493, ",": 0.204, " ": 0.37 };
@@ -84,6 +85,7 @@ const keeper = (w: number, h: number): { canvas: HTMLCanvasElement; words: Word[
   const kept: Record<string, unknown>[] = [];
   let path: [number, number][] = [];
   let moved = 0;
+  let asked = 0;
   // Where a picture's own drawing stands on the canvas: the sum of the moves made since the canvas was last whole.
   let at: [number, number] = [0, 0];
   const pxOf = (font: string): number => Number(/(\d+(?:\.\d+)?)px/.exec(font)?.[1] ?? 10);
@@ -100,15 +102,15 @@ const keeper = (w: number, h: number): { canvas: HTMLCanvasElement; words: Word[
     beginPath: () => { path = []; },
     moveTo: (x: number, y: number) => { path.push([x, y]); },
     lineTo: (x: number, y: number) => { path.push([x, y]); },
-    stroke: () => { if (path.length === 2 && moved === 0) rules.push({ x0: path[0][0], y0: path[0][1], x1: path[1][0], y1: path[1][1], width: now.lineWidth as number, style: now.strokeStyle as string }); },
-    strokeText: (text: string, x0: number, y0: number) => { const [x, y] = [x0 + at[0], y0 + at[1]]; words.push({ text, type: typeOf(now.font as string), px: pxOf(now.font as string), x, y, align: now.textAlign as string, pressed: 1, outline: now.lineWidth as number, noughtOutline: 0, fill: "", inPicture: moved > 0 }); },
+    stroke: () => { if (path.length === 2 && moved === 0) rules.push({ x0: path[0][0], y0: path[0][1], x1: path[1][0], y1: path[1][1], width: now.lineWidth as number, style: now.strokeStyle as string, n: asked++ }); },
+    strokeText: (text: string, x0: number, y0: number) => { const [x, y] = [x0 + at[0], y0 + at[1]]; words.push({ text, type: typeOf(now.font as string), px: pxOf(now.font as string), x, y, align: now.textAlign as string, pressed: 1, outline: now.lineWidth as number, noughtOutline: 0, fill: "", inPicture: moved > 0, n: asked++ }); },
     fillText: (text: string, x0: number, y0: number, most?: number) => {
       const [x, y] = [x0 + at[0], y0 + at[1]];
       const font = now.font as string;
       const drawn = wide(text, font);
       // The outline drawn under a word: the same word, or a price with its noughts left out of the outline.
       const outlined = words.find((o) => o.fill === "" && o.x === x && o.y === y && (o.text === text || o.text === text.replace(/0/g, " ")));
-      const word: Word = { text, type: typeOf(font), px: pxOf(font), x, y, align: now.textAlign as string, pressed: most !== undefined && most > 0 && drawn > most ? most / drawn : 1, outline: outlined ? outlined.outline : 0, noughtOutline: outlined && outlined.text === text ? outlined.outline : 0, fill: now.fillStyle as string, inPicture: moved > 0 };
+      const word: Word = { text, type: typeOf(font), px: pxOf(font), x, y, align: now.textAlign as string, pressed: most !== undefined && most > 0 && drawn > most ? most / drawn : 1, outline: outlined ? outlined.outline : 0, noughtOutline: outlined && outlined.text === text ? outlined.outline : 0, fill: now.fillStyle as string, inPicture: moved > 0, n: outlined ? outlined.n : asked++ };
       if (outlined) words.splice(words.indexOf(outlined), 1);
       words.push(word);
     },
@@ -154,7 +156,7 @@ const KINDS = [
 type Kind = (typeof KINDS)[number];
 
 interface Seen { kind: Kind; text: string; where: string; capital: number; stroke: number; word: Word }
-interface Struck { where: string; text: string; lines: number; faults: string[]; widthOfStroke: number }
+interface Struck { where: string; view: "grid" | "detail"; text: string; lines: number; faults: string[]; widthOfStroke: number }
 interface Zero { where: string; text: string; face: TypeName; inside: number; mark: boolean }
 /** A word drawn inside a thing's picture (a label on a drawn bottle), as it is seen: it is print as much as a name is. */
 interface Pictured { where: string; text: string; capital: number; stroke: number }
@@ -228,7 +230,7 @@ const read = (): { seen: Seen[]; struck: Struck[]; zeros: Zero[]; pictured: Pict
         if (line.style !== CARD_PALETTE.penBlue) faults.push(`the line's ink is ${line.style}`);
         const widthOfStroke = line.width / (t.digitStem * em + word.outline);
         if (widthOfStroke > 0.5) faults.push(`the line is ${line.width.toFixed(2)} wide on the canvas, a digit's stroke ${(t.digitStem * em + word.outline).toFixed(2)}`);
-        struck.push({ where, text: word.text, lines: strikes.length, faults, widthOfStroke });
+        struck.push({ where, view, text: word.text, lines: strikes.length, faults, widthOfStroke });
       }
       if (isPrice && !through && /[0O]/.test(word.text)) {
         // The nought as it is typed: the type's own 0 (with its mark), or the capital O (with none).
@@ -305,9 +307,12 @@ describe("the print of the buy card in the hand at 25 px a degree, against the b
   // The lead's row of B1820 (4a) held that the strike leaves each digit's middle bare; the strike built to it (a
   // short slash between two figures) did not read as a strike, and he changed the row in B1845 (4) to this one.
   // Its bar is the readers': the old figure read right and called struck at the still's own size.
-  it("the strike of a struck price is one pen line across the whole old figure, from its lower left to its upper right, no thicker than half a digit's stroke", () => {
-    expect(all.struck.length).toBeGreaterThan(0);
-    expect(all.struck.flatMap((s) => s.faults.map((f) => `${s.text} (${s.where}): ${f}`))).toEqual([]);
+  // The lead's B2190 (1), Dec 6, 2026, lifts B1845 (4) for the sale tiles of the grid alone: their strike is held
+  // by the rows at the foot of this file, and this row holds the struck price of the opened tile, as it did.
+  it("the strike of a struck price on the opened tile is one pen line across the whole old figure, from its lower left to its upper right, no thicker than half a digit's stroke", () => {
+    const opened = all.struck.filter((s) => s.view === "detail");
+    expect(opened.length).toBe(8 * 8);
+    expect(opened.flatMap((s) => s.faults.map((f) => `${s.text} (${s.where}): ${f}`))).toEqual([]);
   });
 
   // Was NOT MET at be7046b9 (the device's type's 0: 2 px open, with a mark). The nought is typed as a digit in the
@@ -335,5 +340,137 @@ describe("the print of the buy card in the hand at 25 px a degree, against the b
     expect(all.zeros.filter((z) => z.mark)).toEqual([]);
     for (const z of grid) expect(Math.abs(Math.floor(z.inside) - 3), `${z.text} (${z.where}): ${z.inside.toFixed(1)} px`).toBeLessThanOrEqual(1);
     console.log(`MEASURED the plain 0 in the grid: ${[...new Set(grid.map((z) => `${z.inside.toFixed(1)} px open${z.mark ? ", with the type's mark" : ""}`))].join("; ")}; the strike: one line, ${[...new Set(all.struck.map((x) => `${x.where.includes("grid") ? "grid" : "opened tile"} ${x.widthOfStroke.toFixed(2)} of a digit's stroke wide`))].join("; ")}`);
+  });
+});
+
+// THE STRIKE ON A SALE TILE OF THE GRID, FROM THE SEAT (the lead's B2190, 1, Dec 6, 2026).
+//
+// Two readers of the card as it lies on the table, from the seat at 25 px a degree, saw no strike on the sale
+// tiles: the line of B1845 (4), 0.067 of the type thick, came to about 0.6 px there. B2190 (1) lifts B1845 (4) for
+// the sale tiles alone: the strike is drawn in the pen's colour at 0.13 of the type's size, beneath the figure's
+// ink, its ends standing past the figure on both sides; from the seat the strike is seen on each struck figure
+// and every digit keeps its openings (the 8 reads as 8).
+//
+// What these rows can say, by the measure of this file (the drawer on a canvas that keeps what is asked of it,
+// in the order it is asked; a length on the card seen from the eyes, here on the card where it lies): that the
+// line is the pen's, 0.13 of the type thick, asked before the figure's ink; how thick it is from the seat and how
+// far its ends stand past the figure there; and where its band lies against the closed openings of the digits it
+// runs under (the 8's two and the 4's one, read on the typewriter's face's own glyphs drawn 1,000 px high, along
+// the digit's middle column, as parts of the digit's height over its foot). What they cannot say: what the
+// room's renderer makes of it. That is read on the stills from the seat, by pixels and by a fresh eye.
+//
+// The line: run from the digits' foot at the figure's left to their head at its right, as B1845 (4) had it, a
+// band 0.13 of the type thick lies across the 8's upper opening (0.20 of its height left clear in "$8"). So it runs nearly
+// level under the digits' middle, rising from left to right, where the 8's waist and the 3's bar are ink.
+const OPENINGS: Record<string, { high: number; closed: [number, number][] }> = {
+  "8": { high: 0.653, closed: [[0.136, 0.443], [0.579, 0.867]] },
+  "4": { high: 0.644, closed: [[0.325, 0.856]] },
+};
+const SALE_TILES = ["whiskey_bottle", "beer", "darts", "camera", "boombox", "flare", "extinguisher", "tonic"] as const;
+/** The card where the table lays it on a night's first ticks, shut (tests/shop.card-rest, lyingCard): the eyes in the card's own frame. */
+const lyingEye = (): Vec3 => {
+  const night = startNight({ preset: "night.first" });
+  for (let i = 0; i < 120; i++) night.engine.step(1);
+  const pose = cardPoseOfWorld(night.engine.world)!;
+  expect(pose.how).toBe("lying");
+  return cardLocal(pose, EYES);
+};
+/** Px of the picture to the card's whole width at a place of a canvas w by h, across the card and up it (seenAt, for any canvas). */
+const seenOn = (eye: Vec3, x: number, y: number, w: number, h: number): { across: number; up: number } => {
+  const r = [(x / w - 0.5) * CARD_WIDTH_M - eye[0], CARD_THICKNESS_M * 0.5 - eye[1], (0.5 - (1 - y / h)) * CARD_HEIGHT_M - eye[2]];
+  const d2 = r[0] * r[0] + r[1] * r[1] + r[2] * r[2];
+  return { across: (CARD_WIDTH_M * Math.hypot(r[1], r[2]) / d2) * PX_PER_TAN, up: (CARD_WIDTH_M * Math.hypot(r[0], r[1]) / d2) * PX_PER_TAN };
+};
+interface SaleStrike { where: string; id: string; text: string; lines: number; style: string; beneath: boolean; widthOfType: number; thickSeen: number; pastSeen: [number, number]; rises: boolean; insideTile: boolean; clearOfPen: number; kept: { digit: string; opening: [number, number]; share: number }[] }
+const saleStrikes = (): SaleStrike[] => {
+  const eye = lyingEye();
+  const out: SaleStrike[] = [];
+  for (const [tier, w] of [["rough", 512], ["film", 1024]] as const) {
+    const h = Math.round(w * (CARD_HEIGHT_M / CARD_WIDTH_M));
+    for (const category of SHOP_CATEGORIES) {
+      const state: HouseCardState = { ...createHouseCardState(config), open: true, view: "grid", category, hoveredItemId: null, selectedItemId: null };
+      const k = keeper(w, h);
+      renderHouseCardCanvas(k.canvas, state, 999, config, { ownedCounts: {} });
+      for (const tile of getHouseCardLayout(state, config).tiles) {
+        const rect = uvBoxToCanvasRect(tile.uv, w, h);
+        const inTile = (x: number, y: number): boolean => x >= rect.x && x <= rect.x + rect.w && y >= rect.y && y <= rect.y + rect.h;
+        const prices = k.words.filter((o) => !o.inPicture && /^\$[\d,]+$/.test(o.text) && inTile(o.x, o.y));
+        const typed = prices.find((o) => o.type === "mono");
+        const penned = prices.find((o) => o.type === "pen");
+        if (!typed || !penned) continue;
+        const t = TYPE.mono;
+        const em = typed.px;
+        const across = widthOf(typed.text, "mono") * em;
+        const left = typed.align === "right" ? typed.x - across : typed.x;
+        const right = left + across;
+        const pennedLeft = penned.align === "right" ? penned.x - widthOf(penned.text, "pen") * penned.px : penned.x;
+        const lines = k.rules.filter((r) => r.style === CARD_PALETTE.penBlue && inTile((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2));
+        const line = lines[0];
+        if (!line) { out.push({ where: `${tier}, ${category}`, id: tile.id, text: typed.text, lines: 0, style: "", beneath: false, widthOfType: 0, thickSeen: 0, pastSeen: [0, 0], rises: false, insideTile: false, clearOfPen: 0, kept: [] }); continue; }
+        const [x0, y0, x1, y1] = line.x0 <= line.x1 ? [line.x0, line.y0, line.x1, line.y1] : [line.x1, line.y1, line.x0, line.y0];
+        const yAt = (x: number): number => y0 + ((y1 - y0) * (x - x0)) / (x1 - x0);
+        const foot = typed.y + ((t.ascent - t.descent) / 2) * em;
+        const seen = seenOn(eye, (left + right) / 2, typed.y, w, h);
+        // The band's thickness up the card: the line's width, over the cosine of its slope.
+        const thick = line.width * Math.hypot(1, (y1 - y0) / (x1 - x0));
+        const kept: SaleStrike["kept"] = [];
+        [...typed.text].forEach((digit, i) => {
+          const o = OPENINGS[digit];
+          if (!o) return;
+          const middle = left + (i + 0.5) * (across / typed.text.length);
+          const at = (foot - yAt(middle)) / (o.high * em);
+          const half = thick / 2 / (o.high * em);
+          for (const opening of o.closed) {
+            const lost = Math.max(0, Math.min(opening[1], at + half) - Math.max(opening[0], at - half));
+            kept.push({ digit, opening, share: 1 - lost / (opening[1] - opening[0]) });
+          }
+        });
+        out.push({
+          where: `${tier}, ${category}`, id: tile.id, text: typed.text, lines: lines.length, style: line.style, beneath: line.n < typed.n,
+          widthOfType: line.width / em, thickSeen: (thick / w) * seen.up, pastSeen: [((left - x0) / w) * seen.across, ((x1 - right) / w) * seen.across],
+          rises: y0 > y1 && yAt(left) < foot && yAt(right) > foot - t.digit * em,
+          insideTile: inTile(x0, y0 + line.width / 2) && inTile(x1, y1 - line.width / 2), clearOfPen: ((pennedLeft - x1) / w) * seen.across, kept,
+        });
+      }
+    }
+  }
+  return out;
+};
+
+describe("the strike on a sale tile of the grid, from the seat, on the card where it lies (B2190, 1)", () => {
+  const strikes = saleStrikes();
+  const said = (x: SaleStrike): string => `${x.text} of ${x.id} (${x.where})`;
+
+  it("each of the eight sale tiles carries one line in the pen's colour, on both tiers' canvases; it is 0.13 of the struck type's size thick and is asked before the figure's ink, so that the ink lies over it", () => {
+    expect(strikes.map((x) => x.id).sort()).toEqual([...SALE_TILES, ...SALE_TILES].sort());
+    for (const x of strikes) {
+      expect([x.lines, x.style], said(x)).toEqual([1, CARD_PALETTE.penBlue]);
+      expect(x.widthOfType, `${said(x)}: the line's width, of the type's size`).toBeCloseTo(0.13, 6);
+      expect(x.beneath, `${said(x)}: the line asked before the figure`).toBe(true);
+    }
+  });
+
+  it("from the seat the strike is 1 px thick or more and each of its ends stands 2 px or more past the figure, inside the tile and clear of the pen's figure; it rises from left to right within the digits' height", () => {
+    for (const x of strikes) {
+      expect(x.thickSeen, `${said(x)}: the line's thickness from the seat, px`).toBeGreaterThanOrEqual(1);
+      expect(x.pastSeen[0], `${said(x)}: the left end past the figure, px from the seat`).toBeGreaterThanOrEqual(2);
+      expect(x.pastSeen[1], `${said(x)}: the right end past the figure, px from the seat`).toBeGreaterThanOrEqual(2);
+      expect(x.insideTile, `${said(x)}: both ends inside the tile`).toBe(true);
+      expect(x.clearOfPen, `${said(x)}: the right end to the pen's figure, px from the seat`).toBeGreaterThan(0);
+      expect(x.rises, `${said(x)}: rises from left to right within the digits' height`).toBe(true);
+    }
+    const least = (f: (x: SaleStrike) => number): number => Math.min(...strikes.map(f));
+    console.log(`MEASURED the strike on the sale tiles of the lying card from the seat (px at ${config.captions.readingPixelsPerDegree} to a degree, by the measure; the least of the sixteen): thick ${least((x) => x.thickSeen).toFixed(2)}; its ends past the figure ${least((x) => x.pastSeen[0]).toFixed(2)} at the left and ${least((x) => x.pastSeen[1]).toFixed(2)} at the right; from the right end to the pen's figure ${least((x) => x.clearOfPen).toFixed(2)}`);
+  });
+
+  it("every closed opening of a struck digit keeps more than half of its height clear of the strike's band: the 8's two openings each 0.85 or more, the 4's one 0.6 or more", () => {
+    const all = strikes.flatMap((x) => x.kept.map((o) => ({ ...o, of: said(x) })));
+    expect(all.filter((o) => o.digit === "8").length).toBe(2 * 2);
+    expect(all.filter((o) => o.digit === "4").length).toBe(2 * 1);
+    for (const o of all) {
+      expect(o.share, `${o.of}: the ${o.digit}'s opening ${o.opening.join(" to ")} kept clear`).toBeGreaterThan(0.5);
+      expect(o.share, `${o.of}: the ${o.digit}'s opening ${o.opening.join(" to ")} kept clear`).toBeGreaterThanOrEqual(o.digit === "8" ? 0.85 : 0.6);
+    }
+    console.log(`MEASURED the closed openings of the struck digits against the strike's band (the share of each opening's height left clear, by the measure): ${[...new Set(all.map((o) => `${o.digit} ${o.opening.join(" to ")}: ${o.share.toFixed(2)}`))].join("; ")}`);
   });
 });

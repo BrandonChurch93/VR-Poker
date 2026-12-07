@@ -9,7 +9,9 @@
 //     it is now the whole of what is left over the price (`tilePicture`), no smaller than it was, and the badges
 //     lie over its upper part (B1820, 4b and 4c; B1845, 2 and 5);
 //   - the strike of a struck price is one thin pen line across the whole old figure from its lower left to its
-//     upper right (B1845, 4; B1202 held it level through the middle);
+//     upper right (B1845, 4; B1202 held it level through the middle); on a sale tile of the grid it is, since the
+//     lead's B2190 (1), 0.13 of the type thick, beneath the figure's ink, its ends past the figure on both sides
+//     (tests/shop.print holds it from the seat);
 //   - the struck price in the grid is the size of a price alone (it was 0.88 of it);
 //   - the badges OWNED and SHORT are in the bar's type (OWNED's was 0.020 of the width on the big view, and its box
 //     0.046 of the height in the grid);
@@ -51,6 +53,7 @@ import {
   tilePicture,
   PICTURE_REACH,
   STRIKE,
+  SALE_STRIKE,
 } from "../src/shop/draw3d";
 import { createHouseCardState, type HouseCardState } from "../src/shop/menu";
 import type { ShopPlate } from "../src/shop/plate";
@@ -612,17 +615,28 @@ describe("Shop Pass 21: House Card Layout, Typography Overflow, Extreme Bankroll
             // its line lies 0.25 of the type's size under the middle the drawer aims at and its lowest digit
             // stands 0.635 high. The width's bound is kept at half of 0.135, the 1's stem in the device's type
             // this row was first written against; the bundled face's 1 with its outline is 0.159.
+            //
+            // On a sale tile of the grid B1845 (4) is lifted (the lead's B2190, 1, Dec 6, 2026): the line is 0.13
+            // of the type thick, beneath the figure's ink, and its ends stand past the figure on both sides: here
+            // 0.18 of the type's size. It rises from 0.41 of the digits' height at the figure's left edge to 0.55
+            // at its right, under the digits' middle (tests/shop.print: why, and what it is from the seat). The
+            // numbers are written out here. STRIKE, the opened tile's, keeps its bound.
             const penLines = cap.strokeSegments.filter(
               (sg) => sg.strokeStyle === "#041038" && sg.x0 >= rect.x && sg.x1 <= rect.x + rect.w && sg.y0 >= rect.y && sg.y0 <= rect.y + rect.h,
             );
             expect(penLines.length, `${res.label} ${tile.id} pen lines (${sc.label})`).toBe(priceTexts.length === 2 ? 1 : 0);
             if (priceTexts.length === 2) {
               const struck = priceTexts[0];
-              expect(penLines[0].x0, `${res.label} ${tile.id} the strike begins at the figure's left`).toBeCloseTo(struck.left, 6);
-              expect(penLines[0].x1, `${res.label} ${tile.id} the strike ends at the figure's right`).toBeCloseTo(struck.right, 6);
-              expect(penLines[0].y0, `${res.label} ${tile.id} the strike begins at the digits' foot`).toBeCloseTo(struck.y + struck.fontPx * 0.25, 6);
-              expect(penLines[0].y1, `${res.label} ${tile.id} the strike ends at the digits' head`).toBeCloseTo(struck.y - struck.fontPx * 0.385, 6);
-              expect(STRIKE.width, "the strike's width, of the struck type's size").toBeLessThanOrEqual(0.135 / 2);
+              const foot = struck.y + struck.fontPx * 0.25;
+              const head = struck.y - struck.fontPx * 0.385;
+              const past = struck.fontPx * 0.18;
+              const rise = ((head - foot) * (0.55 - 0.41)) / (struck.right - struck.left);
+              expect(penLines[0].x0, `${res.label} ${tile.id} the strike begins 0.18 of the type before the figure's left`).toBeCloseTo(struck.left - past, 6);
+              expect(penLines[0].x1, `${res.label} ${tile.id} the strike ends 0.18 of the type after the figure's right`).toBeCloseTo(struck.right + past, 6);
+              expect(penLines[0].y0, `${res.label} ${tile.id} the strike's height where it begins`).toBeCloseTo(foot + (head - foot) * 0.41 - rise * past, 6);
+              expect(penLines[0].y1, `${res.label} ${tile.id} the strike's height where it ends`).toBeCloseTo(foot + (head - foot) * 0.55 + rise * past, 6);
+              expect(SALE_STRIKE.width, "the sale tile's strike's width, of the struck type's size").toBe(0.13);
+              expect(STRIKE.width, "the opened tile's strike's width, of the struck type's size").toBeLessThanOrEqual(0.135 / 2);
             }
             // A sale tile's two figures are 1.4 times that (the lead's B2147, 5; the row after this one); until
             // then the struck one was the price's own size.
