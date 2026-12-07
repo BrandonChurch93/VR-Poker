@@ -1,0 +1,62 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/dark_px_in_box.py",
+ "box": [
+  706,
+  262,
+  736,
+  292
+ ],
+ "darkUnder": 60,
+ "a": {
+  "still": "named.held.13.3.gl.png",
+  "sha256": "b2a3105f8c114080c3e7cecd00f0ca1db3212925ebf837f819d1056998fec3ab",
+  "headSha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+  "tier": "rough",
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 13.3
+  },
+  "face": {
+   "name": "rest, the look held on the place given",
+   "shapes": {}
+  },
+  "nearBlackPx": 4,
+  "nearBlackPxWithSkinAboveAndBelowWithin6Px": 0
+ },
+ "b": {
+  "still": "ud.held.13.3.gl.png",
+  "sha256": "50f53bf712d3871fa4f8a121018ad7ed3c09505959adfe0f010957bfab5898fc",
+  "headSha256": "6951dc97ae854a00650e14d5efe3ee2a10581717e7e7e46788b06bea9a8192a1",
+  "tier": "rough",
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 13.3
+  },
+  "face": {
+   "name": "rest, the look held on the place given",
+   "shapes": {}
+  },
+  "nearBlackPx": 19,
+  "nearBlackPxWithSkinAboveAndBelowWithin6Px": 1
+ },
+ "pxOfTheBoxThatDiffer": 86,
+ "pxOfTheBox": 900
+}

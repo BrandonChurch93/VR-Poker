@@ -85,7 +85,7 @@
     }
    ]
   },
-  "ud13.3": {
+  "trialUnderHisDisc13.3": {
    "marked": {
     "still": "ud.wb.held.13.3.gl.png",
     "sha256": "f083470c5af65155683f0d52b876ff8e83f4db9f8d57f6870599fd42f99f024a",
@@ -165,6 +165,90 @@
      "whiteWidePxOnTheDiscsMiddleRows": {
       "noseSide": 21,
       "outerSide": 13
+     }
+    }
+   ]
+  },
+  "trialUnderHisDiscBallsBack13.3": {
+   "marked": {
+    "still": "ub.wb.held.13.3.gl.png",
+    "sha256": "ca3dde0717bb33e91be37de8a8b05b02b06e3ff6b9246cf9f36158c8546264a9",
+    "headSha256": "bee1e476007a84154b17215cedf344a02da9c29391faacc9803668f3b7092f75"
+   },
+   "plain": {
+    "still": "ub.held.13.3.gl.png",
+    "sha256": "1967cff5b049e6d1ee441bffbceedfedeb3eac9babd127713bd55201f29ce491",
+    "headSha256": "dd3d51cd23265e87280c1b3b2cadec52618e8bf1a6c9dff43e4c9372bef42f21"
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 13.3
+   },
+   "drawer": null,
+   "eyes": [
+    {
+     "eye": "the picture's left",
+     "ballPx": 1876,
+     "ballBox": [
+      493,
+      259,
+      567,
+      295
+     ],
+     "openWidePx": 74,
+     "openHighPx": 36,
+     "openHighAtTheDiscsMiddleColumnPx": 31,
+     "discPx": 1131,
+     "discBox": [
+      518,
+      260,
+      566,
+      294
+     ],
+     "whitePx": 745,
+     "whitePxOnTheNoseSideOfTheDisc": 3,
+     "whitePxOnTheOuterSideOfTheDisc": 584,
+     "whitePxAboveOrBelowTheDisc": 158,
+     "whiteWidePxOnTheDiscsMiddleRows": {
+      "noseSide": 0,
+      "outerSide": 23
+     }
+    },
+    {
+     "eye": "the picture's right",
+     "ballPx": 2243,
+     "ballBox": [
+      726,
+      256,
+      808,
+      293
+     ],
+     "openWidePx": 82,
+     "openHighPx": 37,
+     "openHighAtTheDiscsMiddleColumnPx": 35,
+     "discPx": 1479,
+     "discBox": [
+      746,
+      256,
+      797,
+      292
+     ],
+     "whitePx": 764,
+     "whitePxOnTheNoseSideOfTheDisc": 495,
+     "whitePxOnTheOuterSideOfTheDisc": 113,
+     "whitePxAboveOrBelowTheDisc": 156,
+     "whiteWidePxOnTheDiscsMiddleRows": {
+      "noseSide": 20,
+      "outerSide": 7
      }
     }
    ]
@@ -253,7 +337,7 @@
     }
    ]
   },
-  "ud26.3": {
+  "trialUnderHisDisc26.3": {
    "marked": {
     "still": "ud.wb.held.26.3.gl.png",
     "sha256": "12bd79312f07508a8e9c1746d17f7c5616d2ba08cf774786f2cf090a5c3e4c70",
@@ -333,6 +417,90 @@
      "whiteWidePxOnTheDiscsMiddleRows": {
       "noseSide": 10,
       "outerSide": 6
+     }
+    }
+   ]
+  },
+  "trialUnderHisDiscBallsBack26.3": {
+   "marked": {
+    "still": "ub.wb.held.26.3.gl.png",
+    "sha256": "c29f29c14db51cfb06576ba4cbb9a9cee685fe05e6c3ee2ebb3e018920f70a98",
+    "headSha256": "bee1e476007a84154b17215cedf344a02da9c29391faacc9803668f3b7092f75"
+   },
+   "plain": {
+    "still": "ub.held.26.3.gl.png",
+    "sha256": "60bd767c55c74d7b26d3cf172a1c56274cccf1bfd7c04de5ca02c94a6d166932",
+    "headSha256": "dd3d51cd23265e87280c1b3b2cadec52618e8bf1a6c9dff43e4c9372bef42f21"
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "drawer": null,
+   "eyes": [
+    {
+     "eye": "the picture's left",
+     "ballPx": 479,
+     "ballBox": [
+      566,
+      310,
+      604,
+      328
+     ],
+     "openWidePx": 38,
+     "openHighPx": 18,
+     "openHighAtTheDiscsMiddleColumnPx": 16,
+     "discPx": 282,
+     "discBox": [
+      579,
+      310,
+      603,
+      327
+     ],
+     "whitePx": 197,
+     "whitePxOnTheNoseSideOfTheDisc": 2,
+     "whitePxOnTheOuterSideOfTheDisc": 147,
+     "whitePxAboveOrBelowTheDisc": 48,
+     "whiteWidePxOnTheDiscsMiddleRows": {
+      "noseSide": 0,
+      "outerSide": 11
+     }
+    },
+    {
+     "eye": "the picture's right",
+     "ballPx": 570,
+     "ballBox": [
+      683,
+      308,
+      724,
+      326
+     ],
+     "openWidePx": 41,
+     "openHighPx": 18,
+     "openHighAtTheDiscsMiddleColumnPx": 18,
+     "discPx": 368,
+     "discBox": [
+      693,
+      308,
+      718,
+      326
+     ],
+     "whitePx": 202,
+     "whitePxOnTheNoseSideOfTheDisc": 128,
+     "whitePxOnTheOuterSideOfTheDisc": 35,
+     "whitePxAboveOrBelowTheDisc": 39,
+     "whiteWidePxOnTheDiscsMiddleRows": {
+      "noseSide": 10,
+      "outerSide": 5
      }
     }
    ]
