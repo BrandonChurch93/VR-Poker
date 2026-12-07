@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.film.glb",
- "bytes": 9884164,
- "sha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
+ "bytes": 9884168,
+ "sha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
  "fit": {
   "tool": "fit.py",
   "tier": "film",
@@ -5246,5 +5246,182 @@
   "readBeforeTheLanding": "fleck_under_the_lower_lip_at_the_laugh_trial_film_sha256_e5d84f06_beside_file_sha256_657a61c8_not_landed.json (the trial of that name is this file)",
   "whatItDoesNotMend": "jawOpen 0.678 alone and jawOpen 1 (the same two pairs stand in front of the skin there), the pocket that comes out through the skin under the lower lip at the widest speech (pocket_through.py: 199 of 554 points), the black slit and the mouth's floor at the widest speech (B2512 (3))",
   "notReadYetOnThisFile": "the film readings of this folder that name a head file's sha256 were read on sha256 657a61c8; they are read again in the commits that follow"
+ },
+ "mouthCornerMovesLaid": {
+  "what": "film's mouth corners at the page's widest speech (the lead's B2773 (1) and B2796 (1): 'land what then reads lowest, with the row bound at its measured number and NOT MET written by group'): the moves of jawOpen and viseme_aa of the head's draw are laid from film_mouth_corner_moves.json. They are the trial under /tmp: the rows_back.py passes read as f15, then corner_moves_blend.py (every point within 12 mm of the far corner at rest takes 1 - d/12 of the move of the loop's corner point 2111; within 8 mm of the near corner, of point 2342). No point at rest, no row, no normal, no picture, no other shape and no other draw is touched (glb_rows_diff.py below).",
+  "tool": "pipeline/heads/donnie/tripo/film_mouth_corner_moves_laid.sh (moves_carried.py)",
+  "builtAtCommit": "906c0ed2b15a8b475931462a875f92189238871c",
+  "sha256Before": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
+  "sha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+  "bytes": 9884168,
+  "laid": {
+   "moves": {
+    "file": "film_mouth_corner_moves.json",
+    "sha256": "ca2c4b5ae768c03984938658c039bfaaa04e7b7c9c7d780cad3efd30fdebc1c6"
+   },
+   "theTrialTheMovesWereTakenFrom": {
+    "sha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+    "bytes": 9884168
+   },
+   "shapes": {
+    "jawOpen": {
+     "points": 1166,
+     "mostMm": 41.335
+    },
+    "viseme_aa": {
+     "points": 1303,
+     "mostMm": 34.555
+    }
+   },
+   "sameBytesAsTheTrial": true,
+   "theMovesReadBackAreTheMovesLaid": true,
+   "mostAnyOtherShapeChanged": 0.0,
+   "pointsAtRestMovedMost": 0.0,
+   "trianglesSame": true,
+   "normalsSame": true
+  },
+  "whatDiffersFromTheFileBefore": {
+   "eyeball_L": {
+    "rows": {
+     "COLOR_0": true,
+     "NORMAL": true,
+     "POSITION": true,
+     "indices": true
+    },
+    "shapesThatDiffer": {}
+   },
+   "eyeball_R": {
+    "rows": {
+     "COLOR_0": true,
+     "NORMAL": true,
+     "POSITION": true,
+     "indices": true
+    },
+    "shapesThatDiffer": {}
+   },
+   "gums": {
+    "rows": {
+     "COLOR_0": true,
+     "NORMAL": true,
+     "POSITION": true,
+     "indices": true
+    },
+    "shapesThatDiffer": {}
+   },
+   "hair": {
+    "rows": {
+     "NORMAL": true,
+     "POSITION": true,
+     "TANGENT": true,
+     "TEXCOORD_0": true,
+     "indices": true
+    },
+    "shapesThatDiffer": {}
+   },
+   "head": {
+    "rows": {
+     "COLOR_0": true,
+     "NORMAL": true,
+     "POSITION": true,
+     "TEXCOORD_0": true,
+     "indices": true
+    },
+    "shapesThatDiffer": {
+     "jawOpen:POSITION": {
+      "equal": false,
+      "pointsThatDiffer": 1166,
+      "mostMm": 41.335
+     },
+     "viseme_aa:POSITION": {
+      "equal": false,
+      "pointsThatDiffer": 1303,
+      "mostMm": 34.555
+     }
+    }
+   },
+   "teeth_lower": {
+    "rows": {
+     "COLOR_0": true,
+     "NORMAL": true,
+     "POSITION": true,
+     "indices": true
+    },
+    "shapesThatDiffer": {}
+   },
+   "teeth_upper": {
+    "rows": {
+     "COLOR_0": true,
+     "NORMAL": true,
+     "POSITION": true,
+     "indices": true
+    },
+    "shapesThatDiffer": {}
+   }
+  },
+  "lipLoopOfFilm": {
+   "points": 81,
+   "whoseMoveDiffersFromTheFileBefore": {
+    "jawOpen": {
+     "points": 33,
+     "mostMm": 6.312
+    },
+    "viseme_aa": {
+     "points": 34,
+     "mostMm": 12.118
+    }
+   },
+   "atRest": "no point moved",
+   "theSecondMouthsFit": "NOT re-run on this file: UNKNOWN whether it reads the loop points' moves"
+  },
+  "readInMemoryBeforeAnyStill": {
+   "reader": "pipeline/heads/donnie/tripo/skin_inside_the_opening_in_memory.py",
+   "widestSpeech": {
+    "px": 45,
+    "theFileBefore": 262,
+    "groups": [
+     {
+      "box": [
+       758,
+       621,
+       770,
+       628
+      ],
+      "px": 25
+     },
+     {
+      "box": [
+       848,
+       571,
+       856,
+       579
+      ],
+      "px": 12
+     },
+     {
+      "box": [
+       857,
+       583,
+       861,
+       587
+      ],
+      "px": 5
+     },
+     {
+      "box": [
+       755,
+       612,
+       756,
+       615
+      ],
+      "px": 3
+     }
+    ]
+   },
+   "jawOpen1": {
+    "px": 0,
+    "theFileBefore": 0
+   }
+  },
+  "notMet": "the row 'no skin is drawn inside the mouth's opening' (B2686 (3)), film, the widest speech: bar 0. The committed reading on stills of this file follows in its own commit."
  }
 }
