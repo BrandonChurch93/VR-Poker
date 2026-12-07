@@ -1,0 +1,6 @@
+tick 6684: hold step with 57.0 mm, alone 57.0 mm; laid 0.000; sip.0 since 6680 until 6932; line null 6330..6640; before idle since 6312; look glass since 6640 from undefined; shoulders yaw 0.00 deg; V idle since 6164; D idle since 6400; talk 
+tick 6688: hold step with 55.7 mm, alone 55.7 mm; laid 0.000; sip.0 since 6680 until 6932; line null 6330..6640; before idle since 6312; look glass since 6640 from undefined; shoulders yaw 0.00 deg; V idle since 6164; D idle since 6400; talk 
+tick 6692: hold step with 41.4 mm, alone 41.4 mm; laid 0.000; sip.0 since 6680 until 6932; line null 6330..6640; before idle since 6312; look glass since 6640 from undefined; shoulders yaw 0.00 deg; V idle since 6164; D idle since 6400; talk 
+tick 6696: hold step with 42.1 mm, alone 42.1 mm; laid 0.000; sip.0 since 6680 until 6932; line null 6330..6640; before idle since 6312; look glass since 6640 from undefined; shoulders yaw 0.00 deg; V idle since 6164; D idle since 6400; talk 
+tick 6700: hold step with 30.4 mm, alone 30.4 mm; laid 0.000; sip.0 since 6680 until 6932; line null 6330..6640; before idle since 6312; look glass since 6640 from undefined; shoulders yaw 0.00 deg; V idle since 6164; D idle since 6400; talk 
+seed 2 hand.whole (list read), tree /tmp/gen/j15: hold steps over 60 mm with the laugh laid over 0, with the action alone 0

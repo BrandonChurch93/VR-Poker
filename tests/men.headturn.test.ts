@@ -125,18 +125,40 @@ const PIN_WIDTH_RAD = 0.005;
 // halving, the file alone each time: f69fedc0 (before merge 31) reads 0.2425 at tick 44,756; 42f57091 (merge 31)
 // reads 0.2342 at tick 44,752; the faces' mend 097850ad (the cap eased from 48 to 68 degrees) leaves it at 0.2342
 // (f93c361c). The other five read their pins there (Vince 0.2437 / 0.2331 / 0.2400, Donnie 0.2396 / 0.2321).
-// One pin counted again by the joiner on next20's last tree 4a9d9ac8 (the lead's B2087 (3)), the bar's line above
-// untouched (0.30 rad; the width 0.005 rad):
-//   seed 3 Vince 0.2400 (tick 92,852, idle) -> 0.2220 (tick 48,624, idle, line A13.06).
-// Mover: the talk's 26f44378 (the join's merge a7c24d7b), which moves seed 3's played night (it ends on tick 96,413
-// where 96,388 stood; STATED by the talk's builder: the night differs from tick 73,441 on), so the idle turn at
-// 92,852 is no longer played and the largest left is the one at 48,624. MEASURED by the joiner by halving, this
-// file beside tests/men.lookstand, tests/scene.sal.b707-sip-look and tests/shop.nomoney each time: 23e7abd1 (before
-// that merge) reads 0.2400 at tick 92,852; a7c24d7b reads 0.2220 at tick 48,624; 47464872 (the talk's 7f67aa38)
-// the same. The other five read their pins there (Vince 0.2437 / 0.2331, Donnie 0.2342 / 0.2396 / 0.2321).
+// One pin counted again by the men's builder on the merge of next19 ac150967 into agent/rough-bodies (b777b5cc; the
+// lead's B2010 (1)), the bar's line above untouched (0.30 rad; the width 0.005 rad):
+//   seed 1987 Donnie 0.2396 (tick 109,720, idle) -> 0.2246 (tick 19,756, idle, line D1.99).
+// MEASURED on b777b5cc's files, silent lengths, heads public/assets/men/<man>-head.<rough|film>.glb Vince 9d975468 /
+// b695b9d3, Sal 9a9ba351 / c3ea75cb, Donnie f0d99bea / 38f35269. Mover: MEASURED by halving on
+// b8af1f4f (the lead's B2065 (6), B2092 (4)), silent lengths: hunk 8 of src/scenes/sal/puppet/system.ts against next19's
+// (blob 986522ef against 5e3a942f), the block "ONE LOOK WHILE A MAN'S OWN ROW SOUNDS", its branch
+// `if (saidTo !== null)`: the men's `saidToOf` says whom a man's own row is said to, where next19 held the heads'
+// listener rule. It stands in this form since the merge 2fbdb30f (the men's e099d8e3 and the heads' 07542430 written
+// as one). With that hunk alone as next19 wrote it the night reads 0.2396 at tick 109,720 again. Tried alone and not
+// the mover: the held look's bound, the body's laugh by the row's beats, "himself -> cards" with the coming row,
+// Donnie's drawer (src/scenes/donnie/built/man.ts and played.ts as next19 wrote them). UNKNOWN: whether e099d8e3
+// alone moves it or the writing as one. The other five read inside their pins' width there (Vince 0.2431 / 0.2341 /
+// 0.2400 pinned; Donnie seed 2 0.2342, seed 3 0.2288 against 0.2321).
+// ONE READING HELD OUT OF THE PINS AS AN EXPECTED FAILURE (the lead's B2145 (2), B2153 (1), Dec 6, 2026). On the
+// merge of the join's next21 013c84c5 into agent/rough-bodies the night of seed 3 reads Vince 0.2798 rad at tick
+// 81,228 (idle) where the pin is 0.2400 (tick 92,852, idle); the join's own tree pins 0.2220 (tick 48,624) for the
+// same night. The lead: "0.020 under the bar is a step a player sees"; it is NOT pinned. Its pin below stays 0.24
+// and the row of its own at the end of this file (`it.fails`) holds the reading against that pin: it is reported
+// as an expected failure while the reading is off the pin, and it FAILS the day the reading comes back inside the
+// pin's width, so that the mark is taken out then. The bar of 0.30 rad is held on that reading as on every other.
+// The step is being traced by the holds' builder (the look, the hold, the clip, the cap); the mark comes out with
+// his trace. MEASURED on the merge's files, silent lengths, heads public/assets/men/<man>-head.<rough|film>.glb
+// Vince 68d887f7 / 224ba001, Sal 9a9ba351 / c3ea75cb, Donnie f0d99bea / 38f35269: at tick 81,228 the game has Vince
+// idle (since 80,876), in a look at Sal begun on tick 81,204 from a look at the player, while Sal's line A3.10
+// (from 81,155) ends. Mover of the night's length: the talk's 26f44378 (the join's merge a7c24d7b; MEASURED by the
+// joiner by halving, the night ends on tick 96,413 where 96,388 stood). UNKNOWN: which of the men's commits makes
+// the turn at 81,228 larger than the join's tree draws it; it was not halved. The other five read inside their
+// pins' width there (Vince 0.2431 / 0.2331; Donnie 0.2342 / 0.2246 / 0.2288).
+const EXPECTED_FAILURE = { man: "Vince", seed: 3, rad: 0.2798, tick: 81228 } as const;
+let expectedFailureRead: { rad: number; tick: number } | null = null;
 const TODAY: Record<"Vince" | "Donnie", Record<number, number>> = {
-  Vince: { 2: 0.2431, 1987: 0.2341, 3: 0.222 },
-  Donnie: { 2: 0.2342, 1987: 0.2396, 3: 0.2321 },
+  Vince: { 2: 0.2431, 1987: 0.2341, 3: 0.24 },
+  Donnie: { 2: 0.2342, 1987: 0.2246, 3: 0.2321 },
 };
 
 const k = config.clock.tickHz / config.clock.puppetStepHz;
@@ -200,10 +222,22 @@ describe("the built heads: the largest turn between two drawn steps over whole n
         const held = HELD.includes(m);
         console.log(`MEASURED seed ${seed} ${m}: largest head turn in one drawn step ${r.rad.toFixed(4)} rad at tick ${r.tick} (${r.action}${r.cut ? ", a cut" : ""}${r.line ? `, line ${r.line}` : ""}); ${held ? "bar" : "reported against"} ${MOST_RAD[m]}`);
         if (held && r.rad > MOST_RAD[m]) over.push(`seed ${seed} ${m}: ${r.rad.toFixed(4)} rad at tick ${r.tick}`);
+        if (m === EXPECTED_FAILURE.man && seed === EXPECTED_FAILURE.seed) {
+          expectedFailureRead = { rad: r.rad, tick: r.tick };
+          console.log(`EXPECTED FAILURE (B2145 (2), B2153 (1)), not a pin: seed ${seed} ${m} reads ${r.rad.toFixed(4)} rad at tick ${r.tick}; the pin is ${TODAY[m][seed]}; the reading named with the mark is ${EXPECTED_FAILURE.rad} at tick ${EXPECTED_FAILURE.tick}`);
+          continue;
+        }
         if (held && Math.abs(r.rad - TODAY[m as "Vince" | "Donnie"][seed]!) > PIN_WIDTH_RAD) moved.push(`seed ${seed} ${m}: ${r.rad.toFixed(4)} rad at tick ${r.tick}, pinned ${TODAY[m as "Vince" | "Donnie"][seed]}`);
       }
     }
     expect(over).toEqual([]);
     expect(moved).toEqual([]);
   }, 900_000);
+
+  // Runs after the row above and reads what it read (no second walk of the night). With nothing read it passes its
+  // body, which `it.fails` reports as a failure: the mark can not hide a night that was not walked.
+  it.fails("EXPECTED FAILURE, not a pin (B2145 (2), B2153 (1)): Vince, seed 3, 0.2798 rad at tick 81,228 against his pin of 0.2400; traced by the holds' builder before any pin", () => {
+    if (expectedFailureRead === null) return;
+    expect(Math.abs(expectedFailureRead.rad - TODAY.Vince[EXPECTED_FAILURE.seed]!)).toBeLessThanOrEqual(PIN_WIDTH_RAD);
+  });
 });

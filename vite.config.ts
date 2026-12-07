@@ -83,6 +83,10 @@ const BROWSER_TESTS = [
 // tests/scene.sal.serve is here on the lead's B2161 (2): its first row loads Sal's film files and fell on its
 // own limit of 30,000 ms beside two heavy files (30,209 to 31,109 ms; alone 24,616 ms, Sal's scene's second
 // builder). The limit is as it was.
+// tests/world.hand.skin.seat is here on the lead's B2218 (4): its film row opens a browser page and fell on its
+// own limit of 120,000 ms beside the unit group's other files (120,030 ms, the back reader on b22ffad2; alone
+// 95,734 ms there, 94,239 ms on the joiner's machine). The limit is as it was; the light's builder makes the row
+// cheaper. tests/world.sal.bodymask (114,563 ms of 120,000 alone) is in the browser list, one at a time already.
 const NIGHT_TESTS = [
   "tests/faces.eased-step.test.ts",
   "tests/hands.mouse-press.test.ts",
@@ -112,6 +116,7 @@ const NIGHT_TESTS = [
   "tests/table.firstcall.test.ts",
   "tests/table.refusedkeys.test.ts",
   "tests/ui.placer-budget.test.ts",
+  "tests/world.hand.skin.seat.test.ts",
 ];
 
 // The group stands apart unless the command line names a night file (vitest's file filter is a part of a

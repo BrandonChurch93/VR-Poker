@@ -1,0 +1,18 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.reachlook.test.ts > the reach's way in begins where the hand was, with the look's yaw of the step before (B1586 (1)) > each man's first ante on seed 2, come into from a look 50 degrees to either side: the way's start stands, the first tick holds, every wrist step at most the larger of 60 mm and the even step + 2 mm
+Vince vince.action.push-a-bet.3 since tick 3628, look from his left 50 degrees: shoulders' yaw the tick before 8.40 degrees, on the first tick 8.39; wrist steps 5, the way 165.9 mm, even step 41.5 mm, longest 41.5 mm, first 0.0 mm; paced drawings 16, the way's start from the wrist of the tick before: at most 0.00 mm, on the last 0.00 mm; the wrist's step on the action's first tick 0.00 mm
+Vince vince.action.push-a-bet.3 since tick 3628, look from his right 50 degrees: shoulders' yaw the tick before -6.26 degrees, on the first tick -6.25; wrist steps 5, the way 225.8 mm, even step 56.5 mm, longest 56.4 mm, first 0.0 mm; paced drawings 16, the way's start from the wrist of the tick before: at most 0.00 mm, on the last 0.00 mm; the wrist's step on the action's first tick 0.00 mm
+Donnie donnie.action.push-a-bet.3 since tick 3600, look from his left 50 degrees: shoulders' yaw the tick before 7.16 degrees, on the first tick 7.16; wrist steps 8, the way 181.5 mm, even step 25.9 mm, longest 26.0 mm, first 0.4 mm; paced drawings 28, the way's start from the wrist of the tick before: at most 0.00 mm, on the last 0.00 mm; the wrist's step on the action's first tick 0.00 mm
+Donnie donnie.action.push-a-bet.3 since tick 3600, look from his right 50 degrees: shoulders' yaw the tick before -7.16 degrees, on the first tick -7.16; wrist steps 8, the way 243.1 mm, even step 34.7 mm, longest 34.8 mm, first 0.4 mm; paced drawings 28, the way's start from the wrist of the tick before: at most 0.00 mm, on the last 0.00 mm; the wrist's step on the action's first tick 0.00 mm
+
+ ✓  unit  tests/men.reachlook.test.ts (1 test) 1857ms
+     ✓ each man's first ante on seed 2, come into from a look 50 degrees to either side: the way's start stands, the first tick holds, every wrist step at most the larger of 60 mm and the even step + 2 mm  1854ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  16:34:32
+   Duration  4.27s (transform 1.74s, setup 0ms, import 2.23s, tests 1.86s, environment 0ms)
+
+RL_EXIT 0

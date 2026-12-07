@@ -5,9 +5,9 @@
     "vince-head.rough.glb": "58bf73b17f19b71a2cf17e8dcf56e59c0e620151b7df35d7baa85f4705718aff",
     "vince-body.film.glb": "291d4e8f5d6b80702d2974e418f91219a4fe7a32b07acb5e4b6d36c89bec6861",
     "vince-head.film.glb": "8d6282fbeae31525501d11060a14fd80d88303022d724604b92e6c8c177e49a1",
-    "donnie-body.rough.glb": "914fca2484bd95906d72820d89e88bf7402a6c302ebf85b89d50e32625153354",
+    "donnie-body.rough.glb": "7244158f065171462b837cba2625546cfe9c9bffc20efd6b90bdc63568b6f62c",
     "donnie-head.rough.glb": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
-    "donnie-body.film.glb": "79a000a4b454f1f6228edcb9391fb0d1b9d96f9a3bfbc35cba44224a7d5b5f27",
+    "donnie-body.film.glb": "5a7e305471ad24abd21dfc0ea6d3367968fc6dbe3b78808b04974d80732c8737",
     "donnie-head.film.glb": "f434dd404c949a36e6c818f4aa84f37c1da3f5f3e432f0ffe9d00d7964b4aeb7"
   },
   "fans": {
@@ -368,9 +368,9 @@
         "handDeepestWhere": {
           "step": 28,
           "vertices": [
-            4930,
-            4931,
-            4922
+            4630,
+            4631,
+            4622
           ],
           "bones": [
             "index_3_R",
@@ -418,9 +418,9 @@
         "handDeepestWhere": {
           "step": 27,
           "vertices": [
-            4930,
-            4931,
-            4922
+            4630,
+            4631,
+            4622
           ],
           "bones": [
             "index_3_R",
@@ -468,9 +468,9 @@
         "handDeepestWhere": {
           "step": 30,
           "vertices": [
-            4930,
-            4931,
-            4922
+            4630,
+            4631,
+            4622
           ],
           "bones": [
             "index_3_R",

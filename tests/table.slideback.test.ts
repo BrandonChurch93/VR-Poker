@@ -22,7 +22,7 @@ import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Thing, type ThingsSlice } from "../src/core/world";
 import {
-  HOME_WAY, LET_GO, OFF_THE_CARD, TABLE, footprintOf, gapBetween, halfOf, hasKind, hold, layAt, makeThing, maySlideBack, qLying, slideBack, system, thingById, yawOf,
+  HOME_WAY, LET_GO, OFF_THE_CARD, TABLE, WAY_TALLY, footprintOf, gapBetween, halfOf, hasKind, hold, kindOf, layAt, makeThing, maySlideBack, qLying, slideBack, system, thingById, yawOf,
   type SlideBack,
 } from "../src/scenes/table";
 
@@ -367,6 +367,31 @@ describe("the slide played backward: a thing of the player's comes back over the
     holds("walled", s, over, readOver);
     expect(Math.hypot(s.p[0] - to[0], s.p[2] - to[1])).toBeLessThan(1e-6);
     console.log(`MEASURED over a wall of dice: ${readOver.ticks} ticks, least gap ${mm(readOver.gap)} mm (${readOver.gapTo}), longest step ${readOver.stepMm.toFixed(1)} mm`);
+  });
+
+  it("asked to go round a wall of dice: a point of the way's search is held against fewer than a fifth of the things that stand (B2029, 4)", () => {
+    // The lead's B2029 (4), Dec 6, 2026: "The way's search, found or not (worst 27.38 ms): NOT MET by name ... the
+    // bar: 0 of the 242 askings over 2.0 ms on the 13 row files, with the same ways." MEASURED on b6586141 by a
+    // probe, by phase: this asking is the worst of the 242 (30.80 ms the first time in a file, 28.49 ms of it in
+    // the search); every cell of the grid and every sample of a leg was held against the circle of every thing
+    // that stands. Here the count of it, which no machine's speed moves: the wall's 35 dice stand, and no point
+    // more than 0.1 m from the wall can be reached by any of them.
+    const walled = makeWorld(true);
+    const s = hisStack(walled.things, "stack.You.far", [0.02, -0.05], 0);
+    let n = 0;
+    for (let x = -0.51; x <= 0.511; x += 0.03) lay(walled.things, "die", `die.wall.${n++}`, [x, 0.2]);
+    for (let i = 0; i < 20; i++) walled.step();
+    const standing = walled.things.list.filter((g) => g.where === "table" && g.heldBy === null && !kindOf(g.kind).flat).length;
+    WAY_TALLY.points = 0;
+    WAY_TALLY.held = 0;
+    const over = slideBack(walled.things, s, [0.02, 0.4], true)!;
+    const points = WAY_TALLY.points;
+    const held = WAY_TALLY.held;
+    expect(over.lifted, "no way round: the lifted way, as before").toBe(true);
+    console.log(`MEASURED a way asked round a wall of ${n} dice, none found: ${points} points held against what stands (cells of the grid and samples of legs), ${held} times a thing was held against a point, ${(held / points).toFixed(2)} a point; ${standing} things stand that are not flat`);
+    expect(points, "the search asked points").toBeGreaterThan(1000);
+    expect(standing, "the wall stands").toBeGreaterThanOrEqual(n);
+    expect(held / points, "things held against a point, on average, against a fifth of what stands").toBeLessThan(standing / 5);
   });
 
   it("a place asked for that it may not be set down on (a glass stands there, or it lies over the ranking card): no lifted way; it stops short as before", () => {

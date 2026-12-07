@@ -1344,11 +1344,7 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
               if (span > 4) {
                 appendLineLookaheadRange(world, tick + 1, tick + span, c, laFaces, laObs, laCardsHand, 4, laMenHands, cache, poseMemo);
               }
-              // B2135 (2): When `old` just left the view (head turn), do not pass an out-of-view `lastPlace`
-              // or `tryClampedExact` will clamp it to the razor edge of `fullView` and re-evict on the next tick.
-              // Only reuse `lastSpeakerPlace` for a fresh line when it is still inside `eyes`.
-              const prevSpkPlace = !old ? cache.lastSpeakerPlace.get(d.caption.speaker) ?? null : null;
-              const lastPlace = prevSpkPlace && stillInView(eyes, prevSpkPlace) ? prevSpkPlace : null;
+              const lastPlace = old ?? cache.lastSpeakerPlace.get(d.caption.speaker) ?? null;
               found = placeCaption(
                 {
                   ...d.input,

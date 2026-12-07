@@ -1,0 +1,472 @@
+{
+ "what": "Donnie's neck and collar before and after the collar was opened (2e4cedee: jacket.collar.openHalfDeg 42 -> 64, tee.lidSinkM 0.07), 8 poses, both tiers, from the seat and from the side beside P3 (B1753 (1)). Derived pictures, not approved.",
+ "commit": "2fbdb30f130360a4d0f5bbc3d6030b22dfc83b57",
+ "tree": "a clean detached tree of the commit (git status --porcelain: 0 lines), pages served by vite from it",
+ "head": {
+  "rough": {
+   "blob": "ef5ea05b27",
+   "sha256": "70756f447f561bc3e7d7d5b57b5aaf496e190ed661b195797b16b937c37e5e8a"
+  },
+  "film": {
+   "blob": "44f8e93c04",
+   "sha256": "091e628e9d0c2a7183f78a72559ab5ae2fa5b83bb1a9d9ab4dcd0b6c57c13f92"
+  }
+ },
+ "bodyAfter": {
+  "rough": {
+   "blob": "1873f700fb",
+   "sha256": "cd31fd21aa546b46fe8c634250768e0378d3e77a11da4f6f666f9d8c3314a939"
+  },
+  "film": {
+   "blob": "d8aee36bdf",
+   "sha256": "e25e4504aa2e47642e480cc71a1b4429e14d9a851be1587fe2169e68e0ba37f5"
+  }
+ },
+ "bodyBefore": {
+  "of": "c351c53b8, served over the page's request for the body",
+  "rough": {
+   "blob": "cf3b9eb3e3",
+   "sha256": "2d7c51a2eeffa583a494a8d48a45c16aff77d7c14dfe9b0a61cb686cd27fa894"
+  },
+  "film": {
+   "blob": "98e8328c74",
+   "sha256": "38760b9fda9c3b3ae678d07741a00f80de0f8105b45b0609ce8201f43f1acd93"
+  }
+ },
+ "views": {
+  "seat": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.205,
+    0.0
+   ],
+   "fovUprightDeg": 26.3,
+   "note": "26.3 degrees upright handed to setCamera, which sets three.js camera.fov (upright); the seat's 70 magnified 3x by tangent"
+  },
+  "side": {
+   "placeM": [
+    0.827,
+    1.205,
+    1.22
+   ],
+   "aimM": [
+    0.827,
+    1.205,
+    0.0
+   ],
+   "fovUprightDeg": 26.3,
+   "note": "his left side, 1.22 m away, the side P3 shows"
+  }
+ },
+ "tool": "pipeline/heads/donnie/tripo/neck_probe.mjs (the head's builder's, read from agent/head-donnie), --stills rest,laugh,lineE1_10_frame17,widestSpeech,you,sal,you+widestSpeech,sal+widestSpeech",
+ "howCounted": "px of the 1280 by 720 still inside the crop that differ by more than 12 of 255 in a channel between before and after, and of those the px skin-coloured after and not before (r > 90, r - g > 25, g - b > 5, 45 < r - b < 170) and the reverse; columns = how many px columns hold such px; tallest = the most in one column. PNG stills, read before any JPEG.",
+ "numbers": {
+  "film.seat": {
+   "tier": "film",
+   "view": "seat",
+   "cropPx": [
+    340,
+    80,
+    940,
+    680
+   ],
+   "stillPx": [
+    1280,
+    720
+   ],
+   "rows": [
+    {
+     "pose": "rest",
+     "pxDiffer": 2912,
+     "skinAfterNotBefore": 733,
+     "skinBeforeNotAfter": 57,
+     "columns": 102,
+     "tallestColumnPx": 23
+    },
+    {
+     "pose": "laugh",
+     "pxDiffer": 2042,
+     "skinAfterNotBefore": 162,
+     "skinBeforeNotAfter": 87,
+     "columns": 67,
+     "tallestColumnPx": 10
+    },
+    {
+     "pose": "lineE1_10_frame17",
+     "pxDiffer": 2111,
+     "skinAfterNotBefore": 311,
+     "skinBeforeNotAfter": 59,
+     "columns": 82,
+     "tallestColumnPx": 9
+    },
+    {
+     "pose": "widestSpeech",
+     "pxDiffer": 2410,
+     "skinAfterNotBefore": 1100,
+     "skinBeforeNotAfter": 58,
+     "columns": 115,
+     "tallestColumnPx": 29
+    },
+    {
+     "pose": "you",
+     "pxDiffer": 4515,
+     "skinAfterNotBefore": 2068,
+     "skinBeforeNotAfter": 237,
+     "columns": 155,
+     "tallestColumnPx": 63
+    },
+    {
+     "pose": "sal",
+     "pxDiffer": 4714,
+     "skinAfterNotBefore": 3191,
+     "skinBeforeNotAfter": 84,
+     "columns": 139,
+     "tallestColumnPx": 53
+    },
+    {
+     "pose": "you+widestSpeech",
+     "pxDiffer": 2410,
+     "skinAfterNotBefore": 1468,
+     "skinBeforeNotAfter": 87,
+     "columns": 137,
+     "tallestColumnPx": 25
+    },
+    {
+     "pose": "sal+widestSpeech",
+     "pxDiffer": 3300,
+     "skinAfterNotBefore": 2070,
+     "skinBeforeNotAfter": 34,
+     "columns": 137,
+     "tallestColumnPx": 40
+    }
+   ]
+  },
+  "film.side": {
+   "tier": "film",
+   "view": "side",
+   "cropPx": [
+    420,
+    60,
+    1020,
+    660
+   ],
+   "stillPx": [
+    1280,
+    720
+   ],
+   "rows": [
+    {
+     "pose": "rest",
+     "pxDiffer": 1683,
+     "skinAfterNotBefore": 176,
+     "skinBeforeNotAfter": 62,
+     "columns": 59,
+     "tallestColumnPx": 26
+    },
+    {
+     "pose": "laugh",
+     "pxDiffer": 1243,
+     "skinAfterNotBefore": 68,
+     "skinBeforeNotAfter": 36,
+     "columns": 32,
+     "tallestColumnPx": 14
+    },
+    {
+     "pose": "lineE1_10_frame17",
+     "pxDiffer": 1055,
+     "skinAfterNotBefore": 59,
+     "skinBeforeNotAfter": 36,
+     "columns": 36,
+     "tallestColumnPx": 4
+    },
+    {
+     "pose": "widestSpeech",
+     "pxDiffer": 1104,
+     "skinAfterNotBefore": 245,
+     "skinBeforeNotAfter": 36,
+     "columns": 54,
+     "tallestColumnPx": 29
+    },
+    {
+     "pose": "you",
+     "pxDiffer": 1701,
+     "skinAfterNotBefore": 498,
+     "skinBeforeNotAfter": 77,
+     "columns": 71,
+     "tallestColumnPx": 23
+    },
+    {
+     "pose": "sal",
+     "pxDiffer": 2433,
+     "skinAfterNotBefore": 1915,
+     "skinBeforeNotAfter": 37,
+     "columns": 75,
+     "tallestColumnPx": 54
+    },
+    {
+     "pose": "you+widestSpeech",
+     "pxDiffer": 998,
+     "skinAfterNotBefore": 371,
+     "skinBeforeNotAfter": 50,
+     "columns": 55,
+     "tallestColumnPx": 21
+    },
+    {
+     "pose": "sal+widestSpeech",
+     "pxDiffer": 1627,
+     "skinAfterNotBefore": 1154,
+     "skinBeforeNotAfter": 7,
+     "columns": 71,
+     "tallestColumnPx": 41
+    }
+   ]
+  },
+  "rough.seat": {
+   "tier": "rough",
+   "view": "seat",
+   "cropPx": [
+    340,
+    80,
+    940,
+    680
+   ],
+   "stillPx": [
+    1280,
+    720
+   ],
+   "rows": [
+    {
+     "pose": "rest",
+     "pxDiffer": 3527,
+     "skinAfterNotBefore": 752,
+     "skinBeforeNotAfter": 52,
+     "columns": 129,
+     "tallestColumnPx": 19
+    },
+    {
+     "pose": "laugh",
+     "pxDiffer": 2635,
+     "skinAfterNotBefore": 261,
+     "skinBeforeNotAfter": 41,
+     "columns": 119,
+     "tallestColumnPx": 8
+    },
+    {
+     "pose": "lineE1_10_frame17",
+     "pxDiffer": 2613,
+     "skinAfterNotBefore": 487,
+     "skinBeforeNotAfter": 44,
+     "columns": 108,
+     "tallestColumnPx": 11
+    },
+    {
+     "pose": "widestSpeech",
+     "pxDiffer": 3369,
+     "skinAfterNotBefore": 1883,
+     "skinBeforeNotAfter": 41,
+     "columns": 124,
+     "tallestColumnPx": 49
+    },
+    {
+     "pose": "you",
+     "pxDiffer": 4906,
+     "skinAfterNotBefore": 2093,
+     "skinBeforeNotAfter": 97,
+     "columns": 160,
+     "tallestColumnPx": 52
+    },
+    {
+     "pose": "sal",
+     "pxDiffer": 4965,
+     "skinAfterNotBefore": 3272,
+     "skinBeforeNotAfter": 53,
+     "columns": 157,
+     "tallestColumnPx": 52
+    },
+    {
+     "pose": "you+widestSpeech",
+     "pxDiffer": 2514,
+     "skinAfterNotBefore": 1331,
+     "skinBeforeNotAfter": 65,
+     "columns": 149,
+     "tallestColumnPx": 20
+    },
+    {
+     "pose": "sal+widestSpeech",
+     "pxDiffer": 3728,
+     "skinAfterNotBefore": 2426,
+     "skinBeforeNotAfter": 119,
+     "columns": 157,
+     "tallestColumnPx": 49
+    }
+   ]
+  },
+  "rough.side": {
+   "tier": "rough",
+   "view": "side",
+   "cropPx": [
+    420,
+    60,
+    1020,
+    660
+   ],
+   "stillPx": [
+    1280,
+    720
+   ],
+   "rows": [
+    {
+     "pose": "rest",
+     "pxDiffer": 2820,
+     "skinAfterNotBefore": 390,
+     "skinBeforeNotAfter": 460,
+     "columns": 94,
+     "tallestColumnPx": 19
+    },
+    {
+     "pose": "laugh",
+     "pxDiffer": 2243,
+     "skinAfterNotBefore": 249,
+     "skinBeforeNotAfter": 251,
+     "columns": 73,
+     "tallestColumnPx": 17
+    },
+    {
+     "pose": "lineE1_10_frame17",
+     "pxDiffer": 2026,
+     "skinAfterNotBefore": 204,
+     "skinBeforeNotAfter": 232,
+     "columns": 69,
+     "tallestColumnPx": 14
+    },
+    {
+     "pose": "widestSpeech",
+     "pxDiffer": 1824,
+     "skinAfterNotBefore": 381,
+     "skinBeforeNotAfter": 211,
+     "columns": 67,
+     "tallestColumnPx": 32
+    },
+    {
+     "pose": "you",
+     "pxDiffer": 2838,
+     "skinAfterNotBefore": 800,
+     "skinBeforeNotAfter": 241,
+     "columns": 102,
+     "tallestColumnPx": 25
+    },
+    {
+     "pose": "sal",
+     "pxDiffer": 3163,
+     "skinAfterNotBefore": 1912,
+     "skinBeforeNotAfter": 67,
+     "columns": 94,
+     "tallestColumnPx": 52
+    },
+    {
+     "pose": "you+widestSpeech",
+     "pxDiffer": 1536,
+     "skinAfterNotBefore": 572,
+     "skinBeforeNotAfter": 153,
+     "columns": 94,
+     "tallestColumnPx": 20
+    },
+    {
+     "pose": "sal+widestSpeech",
+     "pxDiffer": 2231,
+     "skinAfterNotBefore": 1251,
+     "skinBeforeNotAfter": 168,
+     "columns": 89,
+     "tallestColumnPx": 49
+    }
+   ]
+  }
+ },
+ "correction": "MEASURED: stills drawn by this builder before 1:53 PM MT, Dec 6, 2026 were handed 45.15 to setCamera, which takes the upright angle (src/capture/api.ts camera.fov): 1.68x, not 3x. None of them is in this folder. Every still here is drawn at 26.3 degrees upright.",
+ "besideV2": {
+  "what": "B1753 (1): how much more of the neck shows from the seat at rest, beside V2 (a copy outside the repo, 2720 by 1530)",
+  "rough": {
+   "headPx": 451,
+   "hairTopRow": 51,
+   "chinRow": 502,
+   "underTheChinsMiddleColumns560to600": {
+    "lowestSkinRowBefore": [
+     492,
+     499,
+     502
+    ],
+    "lowestSkinRowAfter": [
+     492,
+     499,
+     502
+    ],
+    "morePx": 0
+   },
+   "column640MorePx": 15,
+   "tallestNewColumnPx": 19,
+   "tallestAsShareOfHead": 0.042
+  },
+  "V2": {
+   "headPx": 328,
+   "neckUnderTheChinPx": [
+    55,
+    69
+   ],
+   "shareOfHead": [
+    0.17,
+    0.21
+   ],
+   "atOurScalePx": [
+    76,
+    95
+   ],
+   "note": "the chin's edge on V2 is judged by shading; no point of a file"
+  }
+ },
+ "collarGapB1797": {
+  "what": "which mark stands off P3 against a third mark (the jacket's back outline just under the collar's back; the collar's own back is under the hair on P3)",
+  "P3": {
+   "sha256": "c88eacf0a391995f82546d8a373b283b765ff91efa0211a217b599cb2c074772",
+   "headPx": 342,
+   "jacketFrontTopX": 1153,
+   "ribFrontX": 1159,
+   "backOutlineX": 1341,
+   "backOutlineRow": 425,
+   "edgeToBack": 0.55,
+   "ribToBack": 0.532
+  },
+  "bodyRoughOf2fbdb30f": {
+   "still": "side, camera 0.827,1.24,1.4 aimed 0.827,1.24,0, 22 degrees upright, pose rest",
+   "headPx": 450.8,
+   "jacketFrontTopX": 579.7,
+   "ribFrontX": [
+    645.0,
+    651
+   ],
+   "backOutlineX": 826,
+   "backOutlineRow": 570,
+   "edgeToBack": 0.546,
+   "ribToBack": [
+    0.402,
+    0.388
+   ]
+  },
+  "says": "the jacket's front edge differs 0.004 of the head's height from P3 against the back mark; the rib band's front end differs 0.130 to 0.144 (45 to 49 mm): the band is short"
+ },
+ "byLot": {
+  "what": "B1731 (4): out/donnie_neck.film.seat26.3.bylot.jpg, eight cells (widestSpeech, you, sal, you+widestSpeech; before and after) from the seat at 26.3 degrees upright, film tier, in an order drawn once by lot; the key is with the lead alone and not in this folder"
+ },
+ "sheets": {
+  "fovUprightDeg": 26.3,
+  "note": "every sheet of this folder, seat3x and side, is drawn at 26.3 degrees upright (B1809 (1)); 'seat3x' is the seat's 70 magnified 3x by the tangent of the half angle (B1821 (2))",
+  "poseOrderLeftToRight": "see numbers.*.json"
+ },
+ "after": {
+  "note": "MEASURED 2:49 PM MT Dec 6 2026: the lead read these and ruled a new collar (B1825); the body in the 'after' cells is 2fbdb30f's, the one with the ring at the neck"
+ }
+}
