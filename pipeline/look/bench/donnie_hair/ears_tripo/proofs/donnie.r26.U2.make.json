@@ -1,0 +1,19 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hair_by_place.py",
+ "head": "tl12r86.glb",
+ "headSha256": "63b7a5ed30fe2b55fa20f132eb1210e992ee8fb2edba9a960fe4b695e79b6def",
+ "R2": {
+  "lean": 0.5,
+  "points": 6664,
+  "hairPoints": 1586,
+  "atLean": 416,
+  "at1": 960,
+  "between": 210,
+  "rowBytes_asWritten_float32OnAllPoints": 26656,
+  "rowBytes_reckoned_oneByteOnTheHairPointsAlone": 1586,
+  "out": "U2.glb",
+  "outSha256": "4743074f264206cda2afae29e029b005b518f5194108b69edacf7b6fdbe99f1f",
+  "outBytes": 4441020,
+  "bytesMore": 26832
+ }
+}
