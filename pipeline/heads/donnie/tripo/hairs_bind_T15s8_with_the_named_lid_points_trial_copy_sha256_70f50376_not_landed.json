@@ -1,0 +1,541 @@
+{
+ "what": "TRIAL COPY, NOT LANDED, named to no one as a head file: the hair's builder's file for the bind T15s8 (sha256 dbb2735d, made from rough sha256 cb12ef97) with the 8 lower-lid points of the named rough (sha256 729b8e4f, 3a673d34) carried into it by carry_points_into.py.",
+ "made": {
+  "tool": "pipeline/heads/donnie/tripo/carry_points_into.py",
+  "into": {
+   "sha256": "dbb2735deaf4774c633fc3c3bcadd326b6d74ffe30c10240e883e6ac24ebc37e",
+   "bytes": 3530536
+  },
+  "from": {
+   "sha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07"
+  },
+  "points": [
+   1169,
+   1283,
+   1552,
+   1733,
+   3012,
+   3013,
+   3138,
+   3179
+  ],
+  "restMovedMm": {
+   "1169": 1.897,
+   "1283": 1.141,
+   "1552": 1.312,
+   "1733": 1.626,
+   "3012": 1.312,
+   "3013": 1.897,
+   "3138": 1.251,
+   "3179": 0.38
+  },
+  "shapes": {
+   "eyeBlinkLeft": {
+    "pointsOfTheNamedThatTheShapeCarries": 2,
+    "movedMm": {
+     "1733": 1.626,
+     "3179": 0.38
+    }
+   },
+   "eyeBlinkRight": {
+    "pointsOfTheNamedThatTheShapeCarries": 6,
+    "movedMm": {
+     "1169": 1.897,
+     "1283": 1.141,
+     "1552": 1.312,
+     "3012": 1.312,
+     "3013": 1.897,
+     "3138": 1.251
+    }
+   }
+  },
+  "out": {
+   "sha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+   "bytes": 3530536
+  }
+ },
+ "namedAgainstTheTrialCopy": {
+  "tool": "pipeline/heads/donnie/tripo/glb_rows_diff.py",
+  "a": {
+   "file": "donnie-head.rough.glb",
+   "sha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+   "bytes": 3417676
+  },
+  "b": {
+   "file": "trial.rough.glb",
+   "sha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+   "bytes": 3530536
+  },
+  "draws": {
+   "eyeball_L": {
+    "primitives": [
+     1,
+     1
+    ],
+    "rows": {
+     "COLOR_0": {
+      "equal": true
+     },
+     "NORMAL": {
+      "equal": true
+     },
+     "POSITION": {
+      "equal": true
+     },
+     "indices": {
+      "equal": true
+     }
+    },
+    "shapes": {
+     "count": [
+      0,
+      0
+     ],
+     "differ": {}
+    },
+    "shapeNamesEqual": true
+   },
+   "eyeball_R": {
+    "primitives": [
+     1,
+     1
+    ],
+    "rows": {
+     "COLOR_0": {
+      "equal": true
+     },
+     "NORMAL": {
+      "equal": true
+     },
+     "POSITION": {
+      "equal": true
+     },
+     "indices": {
+      "equal": true
+     }
+    },
+    "shapes": {
+     "count": [
+      0,
+      0
+     ],
+     "differ": {}
+    },
+    "shapeNamesEqual": true
+   },
+   "head": {
+    "primitives": [
+     1,
+     1
+    ],
+    "rows": {
+     "COLOR_0": {
+      "equal": true
+     },
+     "NORMAL": {
+      "equal": true
+     },
+     "POSITION": {
+      "equal": false,
+      "pointsThatDiffer": 9,
+      "rows": [
+       4813,
+       4817,
+       4820,
+       4844,
+       4975,
+       4976,
+       6463,
+       6464,
+       6472
+      ],
+      "mostMm": 5.45
+     },
+     "TEXCOORD_0": {
+      "equal": true
+     },
+     "_FLOW": {
+      "onlyIn": "b",
+      "pointsNotZero": 1585,
+      "of": 6664
+     },
+     "_FLOWG": {
+      "onlyIn": "b",
+      "pointsNotZero": 1586,
+      "of": 6664
+     },
+     "_PART": {
+      "equal": true
+     },
+     "indices": {
+      "equal": true
+     }
+    },
+    "shapes": {
+     "count": [
+      57,
+      57
+     ],
+     "differ": {}
+    },
+    "shapeNamesEqual": true
+   },
+   "mouth": {
+    "primitives": [
+     1,
+     1
+    ],
+    "rows": {
+     "COLOR_0": {
+      "equal": true
+     },
+     "NORMAL": {
+      "equal": true
+     },
+     "POSITION": {
+      "equal": true
+     },
+     "_PART": {
+      "equal": true
+     },
+     "indices": {
+      "equal": true
+     }
+    },
+    "shapes": {
+     "count": [
+      15,
+      15
+     ],
+     "differ": {}
+    },
+    "shapeNamesEqual": true
+   }
+  },
+  "materials": {
+   "donnie_clay_eye": "equal",
+   "donnie_clay_face": {
+    "a": {
+     "baseColorFactor": null,
+     "metallicFactor": 0,
+     "roughnessFactor": 0.72,
+     "doubleSided": false,
+     "baseColorTexture": {
+      "bytes": 445752,
+      "sha256": "383c5e5e388558e2"
+     },
+     "normalTexture": {
+      "bytes": 882473,
+      "sha256": "cc9c204570980fcd"
+     },
+     "normalScale": 1,
+     "extensions": null
+    },
+    "b": {
+     "baseColorFactor": null,
+     "metallicFactor": 0,
+     "roughnessFactor": 1.0,
+     "doubleSided": false,
+     "baseColorTexture": {
+      "bytes": 445752,
+      "sha256": "383c5e5e388558e2"
+     },
+     "metallicRoughnessTexture": {
+      "bytes": 893,
+      "sha256": "2f8a0e1fca6049c4"
+     },
+     "normalTexture": {
+      "bytes": 887222,
+      "sha256": "a8cbd12f5590cb86"
+     },
+     "normalScale": 1,
+     "extensions": null
+    }
+   },
+   "donnie_clay_mouth": "equal"
+  },
+  "pictures": {
+   "a": [
+    {
+     "bytes": 445752,
+     "sha256": "383c5e5e388558e2"
+    },
+    {
+     "bytes": 882473,
+     "sha256": "cc9c204570980fcd"
+    }
+   ],
+   "b": [
+    {
+     "bytes": 445752,
+     "sha256": "383c5e5e388558e2"
+    },
+    {
+     "bytes": 887222,
+     "sha256": "a8cbd12f5590cb86"
+    },
+    {
+     "bytes": 893,
+     "sha256": "2f8a0e1fca6049c4"
+    }
+   ]
+  },
+  "picturesNoMaterialUses": {
+   "a": [],
+   "b": []
+  },
+  "nodesEqual": true,
+  "skinsEqual": true
+ },
+ "hairsFileAgainstTheTrialCopy": {
+  "tool": "pipeline/heads/donnie/tripo/glb_rows_diff.py",
+  "a": {
+   "file": "donnie-head.rough.T15s8n.dbb2735d.glb",
+   "sha256": "dbb2735deaf4774c633fc3c3bcadd326b6d74ffe30c10240e883e6ac24ebc37e",
+   "bytes": 3530536
+  },
+  "b": {
+   "file": "trial.rough.glb",
+   "sha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+   "bytes": 3530536
+  },
+  "draws": {
+   "eyeball_L": {
+    "primitives": [
+     1,
+     1
+    ],
+    "rows": {
+     "COLOR_0": {
+      "equal": true
+     },
+     "NORMAL": {
+      "equal": true
+     },
+     "POSITION": {
+      "equal": true
+     },
+     "indices": {
+      "equal": true
+     }
+    },
+    "shapes": {
+     "count": [
+      0,
+      0
+     ],
+     "differ": {}
+    },
+    "shapeNamesEqual": true
+   },
+   "eyeball_R": {
+    "primitives": [
+     1,
+     1
+    ],
+    "rows": {
+     "COLOR_0": {
+      "equal": true
+     },
+     "NORMAL": {
+      "equal": true
+     },
+     "POSITION": {
+      "equal": true
+     },
+     "indices": {
+      "equal": true
+     }
+    },
+    "shapes": {
+     "count": [
+      0,
+      0
+     ],
+     "differ": {}
+    },
+    "shapeNamesEqual": true
+   },
+   "head": {
+    "primitives": [
+     1,
+     1
+    ],
+    "rows": {
+     "COLOR_0": {
+      "equal": true
+     },
+     "NORMAL": {
+      "equal": true
+     },
+     "POSITION": {
+      "equal": false,
+      "pointsThatDiffer": 8,
+      "rows": [
+       1169,
+       1283,
+       1552,
+       1733,
+       3012,
+       3013,
+       3138,
+       3179
+      ],
+      "mostMm": 1.897
+     },
+     "TEXCOORD_0": {
+      "equal": true
+     },
+     "_FLOW": {
+      "equal": true
+     },
+     "_FLOWG": {
+      "equal": true
+     },
+     "_PART": {
+      "equal": true
+     },
+     "indices": {
+      "equal": true
+     }
+    },
+    "shapes": {
+     "count": [
+      57,
+      57
+     ],
+     "differ": {
+      "eyeBlinkLeft:POSITION": {
+       "equal": false,
+       "pointsThatDiffer": 2,
+       "rows": [
+        1733,
+        3179
+       ],
+       "mostMm": 1.626
+      },
+      "eyeBlinkRight:POSITION": {
+       "equal": false,
+       "pointsThatDiffer": 6,
+       "rows": [
+        1169,
+        1283,
+        1552,
+        3012,
+        3013,
+        3138
+       ],
+       "mostMm": 1.897
+      }
+     }
+    },
+    "shapeNamesEqual": true
+   },
+   "mouth": {
+    "primitives": [
+     1,
+     1
+    ],
+    "rows": {
+     "COLOR_0": {
+      "equal": true
+     },
+     "NORMAL": {
+      "equal": true
+     },
+     "POSITION": {
+      "equal": true
+     },
+     "_PART": {
+      "equal": true
+     },
+     "indices": {
+      "equal": true
+     }
+    },
+    "shapes": {
+     "count": [
+      15,
+      15
+     ],
+     "differ": {}
+    },
+    "shapeNamesEqual": true
+   }
+  },
+  "materials": {
+   "donnie_clay_eye": "equal",
+   "donnie_clay_face": "equal",
+   "donnie_clay_mouth": "equal"
+  },
+  "pictures": {
+   "a": [
+    {
+     "bytes": 445752,
+     "sha256": "383c5e5e388558e2"
+    },
+    {
+     "bytes": 887222,
+     "sha256": "a8cbd12f5590cb86"
+    },
+    {
+     "bytes": 893,
+     "sha256": "2f8a0e1fca6049c4"
+    }
+   ],
+   "b": [
+    {
+     "bytes": 445752,
+     "sha256": "383c5e5e388558e2"
+    },
+    {
+     "bytes": 887222,
+     "sha256": "a8cbd12f5590cb86"
+    },
+    {
+     "bytes": 893,
+     "sha256": "2f8a0e1fca6049c4"
+    }
+   ]
+  },
+  "picturesNoMaterialUses": {
+   "a": [],
+   "b": []
+  },
+  "nodesEqual": true,
+  "skinsEqual": true
+ },
+ "headsOwnRows_shapes_test_mjs": {
+  "onTheNamedPair": {
+   "failed": 80,
+   "passed": 53,
+   "of": 133
+  },
+  "onTheTrialCopyWithTheNamedFilm": {
+   "failed": 97,
+   "passed": 36,
+   "of": 133
+  },
+  "failOnTheTrialCopyAndNotOnTheNamed": [
+   "is there, and it is the file its json names",
+   "rough, eyeBlink 1: 0 px of the ball show from the seat, read on this head file",
+   "rough, eyeball_L, up: the lower edge's own step is under 0.5 mm and it stands under 0.5 mm from his painted line in every column read, read on this head file",
+   "rough, eyeball_L: the lower edge's own step is under 0.5 mm and it stands under 0.5 mm from his painted line in every column read, read on this head file",
+   "rough, eyeball_R: the lower edge's own step is under 0.5 mm and it stands under 0.5 mm from his painted line in every column read, read on this head file",
+   "rough, the look held on the player: 0 px of the ball are seen away from the opening (a speck through or past the lid's skin), read on this head file",
+   "rough, the look held on the player: the lower and the upper lid's edge step under 1.3 px in every column and nothing crosses the ball, read on this head file",
+   "rough, the preset's first frames (the page's nearest to rest): 0 counted px off the opening's edge in two draws of three",
+   "rough: (a) each disc's middle is no more than 0.5 mm from his painted disc's middle, seen from the front, with no aim laid",
+   "rough: (b) held on the player from the seat, 26.3 handed to setCamera: near-black px in the nose corner's box 0",
+   "rough: at the look at the cards as the page shows it (frame 33) each eye shows both the pupil and the disc, read on this head file",
+   "rough: at the look held on the player each eye shows a round pupil apart from the disc, a step of at least 8.5 darker, read on this head file",
+   "rough: each eye's seen area is no more than his painted eye's, and eyeball_L's against eyeball_R's no more than his",
+   "rough: the lower lid's edge steps under 2 px in every column and nothing crosses the ball, read on this head file",
+   "rough: the probe's count along either lower lid is of this head file, on a clean checkout",
+   "rough: the ring's L is within 14.2 to 24.7 and the step from the pupil is at least 8.5, read on this head file",
+   "rough: the ring's lum is 25 or more over the pupil's in both eyes, read on this head file"
+  ],
+  "failOnTheNamedAndNotOnTheTrialCopy": [],
+  "note": "the 17 are rough rows whose reading names the file's own sha256 (read on this head file): each is to be read again on the file before it can pass; none was read on the trial copy"
+ }
+}
