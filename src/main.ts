@@ -24,7 +24,6 @@ import { canHeadset } from "./core/headset";
 import type { Page, World } from "./core/world";
 import type { PlayerInput } from "./game/game";
 import { NoSoundError, sound, SOUND_IS_SHIPPED } from "./sound";
-import { beginDeferredFaces, deferFaces } from "./faces/store";
 import { wordTimesList } from "./capture/wordtimes";
 import { useWordlessStarts } from "./faces/laugh-sound";
 import { useWordTimes } from "./talk/captions";
@@ -155,10 +154,6 @@ const makeStage = (): Api => {
       if (!shown) {
         shown = true;
         showGameFrame();
-        if (mode === "live") {
-          sound.beginLoading();
-          void beginDeferredFaces();
-        }
       }
       // The first line says what is drawn, from the page's own state (M53): nothing when no stand-in is drawn.
       const drawn = api.drawn();
@@ -275,8 +270,7 @@ const start = async (): Promise<Api> => {
     loadWordTimes();
   } else {
     // Which set of sound files this browser decodes (kit/addenda/005, road A). Nothing plays before "Sit down".
-    // In live mode (B2200 (2)), queued voice/sfx clips and face performance files wait until after the first drawn frame.
-    const began = await sound.prepare(mode === "live" ? { deferLoad: true } : undefined);
+    const began = await sound.prepare();
     if (sound.mustFail(began)) {
       if (began.state === "cannot-decode") showNoSound();
       else showFailedStart();
@@ -284,7 +278,6 @@ const start = async (): Promise<Api> => {
     }
     loadWordTimes();
   }
-  if (mode === "live") deferFaces(true);
   let api: Api;
   try {
     api = makeStage();
@@ -353,7 +346,6 @@ const page: Page = {
   async sitDown(options) {
     // In the press itself, before anything is awaited: a browser lets sound start only from a press.
     let sounds = sound.sitDown();
-    if (mode === "live") void beginDeferredFaces();
     const api = await started;
     // The press came before the sound's start had answered: asked again, still inside the browser's allowance for that press.
     if (!sounds) sounds = sound.sitDown();
