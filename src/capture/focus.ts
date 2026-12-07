@@ -138,7 +138,15 @@ export const readingFocusTarget = (world: Readonly<World>, prevHeldEngaged = fal
           worldPt(seat.p, seat.q, [r, dialY, r]),
         );
       }
-      consider(depthOf(worldPt(wrist.p, wrist.q, centerLocal)), 0.85, corners);
+      const centerWorld = worldPt(wrist.p, wrist.q, centerLocal);
+      const hdx = centerWorld[0] - eye[0];
+      const hdy = centerWorld[1] - eye[1];
+      const hdz = centerWorld[2] - eye[2];
+      const hDist = Math.hypot(hdx, hdy, hdz);
+      const hDepth = hdx * fx + hdy * fy + hdz * fz;
+      if (hDist > 1e-6 && hDepth / hDist >= COS_CLOSE_30) {
+        consider(hDepth, 0.85, corners);
+      }
     } else {
       const seat = watchSeat(wrist);
       const dialY = WATCH_SEAT.dialAboveSeatMm / 1000;
