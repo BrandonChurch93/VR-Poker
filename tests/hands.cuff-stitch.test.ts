@@ -202,3 +202,56 @@ describe("the twin rows stand off the hem and from each other as H5's copy has t
     }
   }
 });
+
+/**
+ * Ruling B2366: the thread's colour. MEASURED on a /tmp copy of H5 with pipeline/look/bench/hands_tools/
+ * thread_colour.py (the stitches' middle px along the twin rows of both cuffs and along the right cuff's wrist row):
+ * thread 133 to 134, 95 to 97, 94 (the wrist row, in shade, 93, 64, 67): red over green 1.38 to 1.45, green over blue
+ * 0.96 to 1.03, its luma 1.41 to 1.62 of the cloth's beside it. A pale salmon thread. Ours from the seat stood at red
+ * over green 1.99 and green over blue 1.66 on the rough tier (166, 83, 50; 1.32 of the cloth's luma) and 1.68 and 1.22
+ * on film (158, 94, 77; 1.12 of the cloth's): a deep orange, and on film hardly paler than the cloth.
+ *
+ * The sheet's thread is now 172, 122, 120 on film and 125, 100, 106 on rough; from the seat that reads red over
+ * green 1.37 to 1.39 and green over blue 1.05 to 1.06 on both tiers, 1.41 to 1.43 of the cloth's luma. The bars
+ * are on the sheet, round those two colours; the deep orange (1.94 and 2.79 to 3.38 on the sheet) fails both.
+ *
+ * What is read: the colour sheet along the far twin's middle line, the half of its texels with the higher red less
+ * blue (the stitches, not the gaps): their median colour.
+ */
+const threadOf = (p: Picture, x0: number, yTop: number, size: number, at: number): [number, number, number] => {
+  const xa = x0 + Math.round(READ_U.from * size), xb = x0 + Math.round(READ_U.to * size);
+  const yLip = yTop + (1 - CUFF_V.lip) * size, ySeam = yTop + (1 - CUFF_V.seam) * size;
+  const n = Math.round(yLip - ySeam);
+  const y = Math.round(yLip - 0.5 - (at * n - 0.5));
+  const px: [number, number, number][] = [];
+  for (let x = xa; x < xb; x++) {
+    const i = (y * p.width + x) * 3;
+    px.push([p.rgb[i]!, p.rgb[i + 1]!, p.rgb[i + 2]!]);
+  }
+  px.sort((a, b) => a[0] - a[2] - (b[0] - b[2]));
+  const top = px.slice(px.length >> 1);
+  const mid = (k: 0 | 1 | 2): number => [...top.map((c) => c[k])].sort((a, b) => a - b)[top.length >> 1]!;
+  return [mid(0), mid(1), mid(2)];
+};
+
+const THREAD_RED_OVER_GREEN = { least: 1.2, most: 1.5 };
+const THREAD_GREEN_OVER_BLUE = { least: 0.9, most: 1.15 };
+
+describe("the thread is the pale salmon of the copy's, not a deep orange (ruling B2366)", () => {
+  for (const side of ["left", "right"] as const) {
+    for (const tier of ["film", "rough"] as const) {
+      it(`${side}, ${tier}: the far twin's stitches, red over green and green over blue on the sheet`, () => {
+        const p = tier === "film" ? pictureOf(`${side}-hand.film.glb`, "denim_color") : pictureOf(`${side}-hand.rough.glb`, "rough_sheet_colour");
+        const [x0, yTop, size] = tier === "film" ? [0, 0, p.width] : [ROUGH_DENIM.x, p.height - ROUGH_DENIM.fromFoot, ROUGH_DENIM.size];
+        const rows = rowsOf(p, x0, yTop, size);
+        expect(rows.length, "rows on the cuff's band").toBe(3);
+        const [r, g, b] = threadOf(p, x0, yTop, size, rows[2]!.at);
+        console.log(`${side} ${tier}: thread ${r}, ${g}, ${b} on the sheet; red over green ${(r / g).toFixed(2)}, green over blue ${(g / b).toFixed(2)}`);
+        expect(r / g).toBeGreaterThanOrEqual(THREAD_RED_OVER_GREEN.least);
+        expect(r / g).toBeLessThanOrEqual(THREAD_RED_OVER_GREEN.most);
+        expect(g / b).toBeGreaterThanOrEqual(THREAD_GREEN_OVER_BLUE.least);
+        expect(g / b).toBeLessThanOrEqual(THREAD_GREEN_OVER_BLUE.most);
+      });
+    }
+  }
+});

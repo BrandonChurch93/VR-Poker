@@ -383,6 +383,17 @@ BROAD_THREAD = 0.035
 # (WEAVE_SUB, below): the mean of two places took its fine weave from 0.346 to 0.310 (bar 0.33 to 0.38), so its thread
 # is narrower, harder at its edge and paler as well: 0.347, the mean light within 0.2 of where it stood.
 PALE_THREAD = {"film": (0.64, 0.10, 0.80), "rough": (0.66, 0.10, 0.90)}
+# The stitch thread's colour on the sheet (ruling B2366: "the thread's colour"). MEASURED on a /tmp copy of H5 with
+# pipeline/look/bench/hands_tools/thread_colour.py: the twins' thread 134, 97, 94 (right cuff) and 133, 95, 94 (left):
+# red over green 1.38 to 1.40, green over blue 1.01 to 1.03, its luma 1.41 to 1.62 of the cloth's beside it. A pale
+# salmon. The sheet held #9e5218 on both tiers, which from the seat read 166, 83, 50 on rough (1.99, 1.66; 1.32 of the
+# cloth's luma) and 158, 94, 77 on film (1.68, 1.22; 1.12 of the cloth's): a deep orange, on film hardly paler than
+# the cloth. With the colours below the seat reads 140, 100 to 101, 94 to 96 on rough (1.39, 1.05 to 1.06; 1.42 to
+# 1.43 of the cloth's) and 176 to 180, 127 to 131, 121 to 124 on film (1.37 to 1.39, 1.05 to 1.06; 1.41 to 1.43).
+# The tiers differ because the same sheet colour does not come out the same from the seat on both: on film a row's px
+# hold more of the light's sheen and less of the thread (the first trial, #85655c on rough and #ad7b71 on film, read
+# 1.45 and 1.18 on rough, 1.38 and 1.08 on film). tests/hands.cuff-stitch.test.ts holds the thread's colour.
+THREAD_COLOUR = {"film": "#ad7b79", "rough": "#7f656b"}
 # Where in a texel the weave is read (shares of a texel from its place). The rough tier's tile is 512 texels across:
 # with 120 ribs round the arm and 134 along it a rib takes about 4 texels each way, the fourth overtone of the rib's
 # shape falls at (0.94, 1.05) of a turn a texel and, read at one place a texel, comes back as bands 13 texels apart
@@ -615,7 +626,7 @@ def generate_textures(level):
     # with short gaps. The cuff's band is v 0.008 (the lip) to 0.192 (the seam). Before this the sheet held twin rows
     # at both ends, 0.076 of the cuff apart and 0.010 wide, 136 stitches round with gaps of 0.38 of a stitch: half as
     # far apart, half as wide and half as long. tests/hands.cuff-stitch.test.ts holds the rows.
-    stitch_col = hex_to_linear_rgb("#9e5218")
+    stitch_col = hex_to_linear_rgb(THREAD_COLOUR["film" if level == "film" else "rough"])
     stitch_mask = np.zeros((res, res), dtype=np.float64)
     stitch_trough = np.zeros((res, res), dtype=np.float64)
     STITCH_HALF = 0.00232        # a row's width at half its height is 1.824 of this: 0.0042 of v, 0.023 of the cuff
