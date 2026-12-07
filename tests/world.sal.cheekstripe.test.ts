@@ -10,17 +10,20 @@ import { launch } from "../tools/lib/browser.mjs";
 
 const PEAK_SOUND = { seconds: 4.0, bursts: [[0.1, 3.5]], level30: Array(120).fill(-10) };
 
-// Max allowed fall below the under-eye stripe crest onto the cheek band below it (F1 copy span 12..30 lum).
-const MAX_STRIPE_FALL_LUM = 32;
+// Max allowed fall below the under-eye stripe crest onto the cheek band below it (B2510 (2): <= 24 rest, <= 32 laugh).
+const MAX_STRIPE_FALL_LUM_REST = 24;
+const MAX_STRIPE_FALL_LUM_LAUGH = 32;
+// B2543 + B2560: Laugh peak upper lip must stay lit relative to the cheeks beside it (no dark moustache slab).
+const MIN_UPPER_LIP_TO_CHEEK = 0.78;
 
-// Render at 800x450 (16:9) so both rough and film finish comfortably inside timeout while keeping crisp seat rows.
-const W_CAP = 800;
-const H_CAP = 450;
+// Render at 640x360 (16:9) so both rough and film finish comfortably inside timeout.
+const W_CAP = 640;
+const H_CAP = 360;
 
 describe("B2486 (4)(a) Sal under-eye stripe fall within F1 copy span (both tiers, rest & laugh, 13.3 & 70 deg)", () => {
   for (const tier of ["rough", "film"] as const) {
     it(
-      `keeps Sal's under-eye crest-to-cheek fall <= ${MAX_STRIPE_FALL_LUM} lum on ${tier} (rest & laugh, 13.3 & 70 deg)`,
+      `keeps Sal's under-eye crest-to-cheek fall within bars and laugh upper-lip ratio >= ${MIN_UPPER_LIP_TO_CHEEK} on ${tier}`,
       async () => {
         const site = await frozenSite();
         const served = await serveDirs([site.dir, site.publicDir]);
@@ -147,7 +150,33 @@ describe("B2486 (4)(a) Sal under-eye stripe fall within F1 copy span (both tiers
                 return { crest, trough, fall: crest - trough };
               };
 
-              return { expr, fov, L: readFall(refBoxL), R: readFall(refBoxR) };
+              const readMean = (refBox: [number, number, number, number]) => {
+                const x0 = Math.round(refBox[0] * sx);
+                const y0 = Math.round(refBox[1] * sy);
+                const x1 = Math.max(x0 + 2, Math.round(refBox[2] * sx));
+                const y1 = Math.max(y0 + 2, Math.round(refBox[3] * sy));
+                const W = x1 - x0;
+                const H = y1 - y0;
+                const d = ctx.getImageData(x0, y0, W, H).data;
+                let s = 0;
+                for (let i = 0; i < d.length; i += 4) {
+                  s += 0.2126 * d[i]! + 0.7152 * d[i + 1]! + 0.0722 * d[i + 2]!;
+                }
+                return s / (W * H);
+              };
+
+              const upperLip =
+                expr === "laugh" && fov < 20
+                  ? (() => {
+                      const lip = readMean([545, 455, 735, 505]);
+                      const cL = readMean([415, 445, 485, 495]);
+                      const cR = readMean([795, 445, 865, 495]);
+                      const cheek = 0.5 * (cL + cR);
+                      return { lip, cL, cR, cheek, ratio: lip / cheek };
+                    })()
+                  : null;
+
+              return { expr, fov, L: readFall(refBoxL), R: readFall(refBoxR), upperLip };
             };
 
             return [
@@ -164,10 +193,21 @@ describe("B2486 (4)(a) Sal under-eye stripe fall within F1 copy span (both tiers
             console.log(
               `MEASURED Sal stripe (${tier}, ${r.expr}, ${r.fov} deg): L ${r.L.crest.toFixed(1)}->${r.L.trough.toFixed(1)} (fall ${r.L.fall.toFixed(1)}) | R ${r.R.crest.toFixed(1)}->${r.R.trough.toFixed(1)} (fall ${r.R.fall.toFixed(1)})`,
             );
+            if (r.upperLip) {
+              console.log(
+                `MEASURED Sal laugh upper lip (${tier}): lip=${r.upperLip.lip.toFixed(1)} cheek=${r.upperLip.cheek.toFixed(1)} (L=${r.upperLip.cL.toFixed(1)} R=${r.upperLip.cR.toFixed(1)}) ratio=${r.upperLip.ratio.toFixed(3)}`,
+              );
+            }
           }
           for (const r of results) {
-            expect(r.L.fall, `${tier} ${r.expr} ${r.fov}deg L fall`).toBeLessThanOrEqual(MAX_STRIPE_FALL_LUM);
-            expect(r.R.fall, `${tier} ${r.expr} ${r.fov}deg R fall`).toBeLessThanOrEqual(MAX_STRIPE_FALL_LUM);
+            const maxFall = r.expr === "rest" ? MAX_STRIPE_FALL_LUM_REST : MAX_STRIPE_FALL_LUM_LAUGH;
+            expect(r.L.fall, `${tier} ${r.expr} ${r.fov}deg L fall`).toBeLessThanOrEqual(maxFall);
+            expect(r.R.fall, `${tier} ${r.expr} ${r.fov}deg R fall`).toBeLessThanOrEqual(maxFall);
+            if (r.upperLip) {
+              expect(r.upperLip.ratio, `${tier} laugh upperLip/cheek ratio`).toBeGreaterThanOrEqual(
+                MIN_UPPER_LIP_TO_CHEEK,
+              );
+            }
           }
         } finally {
           await page.goto("about:blank").catch(() => {});
