@@ -1732,6 +1732,34 @@ describe("Donnie's open mouth on the page: no black piece beside the opening and
   }
 });
 
+/**
+ * B2686 (3), row first: the ragged wedge at the image-left corner of film's mouth at the page's widest speech on the trial f13 (not landed)
+ * is rows of the corner's lining that stand out in front of the skin beside the corner and are joined to the opening by a thread of px, so
+ * the rows above count them as the opening itself and read 0. box_px_what.py is widened: it counts the skin's front px that stand in
+ * runs of at most 10 px between two px of the opening's piece (on a line, a column or a diagonal), in groups of at least 3 px. On f13
+ * the count is in corner_trials_film_not_landed_px_outside_the_opening.json. The bar is 0 on both tiers, both faces and both drawers.
+ */
+describe("Donnie's open mouth on the page: no skin is drawn inside the mouth's opening (B2686 (3))", () => {
+  const POSES = [["widest", "widestSpeech", "the page's widest speech"], ["jaw1", "jawOpen1", "jawOpen 1"]];
+  for (const tier of ["film", "rough"]) for (const [tag, mix, says] of POSES) {
+    it(`${tier}, ${says}, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file`, () => {
+      const got = {};
+      for (const drawer of ["gl", "ss"]) {
+        const r = JSON.parse(readFileSync(`${DIR}/box_px_what_${tier}_${tag}_${drawer}.json`, "utf8")), d = r.skinDrawnInsideTheOpening;
+        expect(r.head.sha256).toBe(createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex"));
+        expect(r.mix).toBe(mix);
+        expect(d, "the reading is not made with the widened reader").toBeDefined();
+        expect(d.runsOfAtMostPx).toBe(10);
+        expect(d.groupsOfAtLeastPx).toBe(3);
+        got[drawer] = d.px;
+        console.log(`donnie tripo head, ${tier}, ${says}, drawer ${drawer}, box ${r.box}: ${d.px} px of the skin's front inside the opening (bar 0) in ${d.groups.length} groups: ${d.groups.map((g) => `box ${g.box} ${g.px} px`).join("; ")}; mean colour ${d.meanColour}; rows ${JSON.stringify(d.rowsWithTheMostPx)}; in smaller groups, not counted, ${d.pxInSmallerGroupsNotCounted}; by runs of at most 6, 10, 14 px: ${JSON.stringify(d.pxByRunsOfAtMostPx)}`);
+      }
+      expect(got.gl).toBe(0);
+      expect(got.ss).toBe(0);
+    });
+  }
+});
+
 // B2529 (1): the hair's builder's step nc1 (his fold_texels_step.py at his commit e0fd29386f56, taken by both readers on his sheet n51, STATED by the
 // lead) is carried into the rough file as it is: 17 texels of the normal picture at the hair's fold, and nothing else. The two readings are
 // glb_rows_diff.py's and pictures_px_differ.py's, of this folder, of the file with the step against the rough before it (sha256 90406a6d).
