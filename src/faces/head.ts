@@ -6,6 +6,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { Tier } from "../core/config";
 import type { ManName } from "../game/events";
 import { roughHeadCastsNone } from "./headcast";
+import { applyStrandTile } from "./strand-tile";
 import { HEAD_NUMBERS_STATED } from "./live";
 import { OWN_THING, PARTS, headNumbersOf, rideMOf, rideOf } from "./names";
 import type { Face, HeadNumbers } from "./types";
@@ -56,6 +57,8 @@ export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D
     skins.push({ mesh, at: mesh.morphTargetDictionary });
     for (const name of Object.keys(mesh.morphTargetDictionary)) if (!names.includes(name)) names.push(name);
   });
+  // Donnie's rough hair strand tile (kind T15s8, B2200 (3)): wired only onto meshes carrying `_flow`.
+  applyStrandTile(root);
   const headNode = root.getObjectByName(PARTS.head);
   if (!headNode) throw new Error(`faces: the head file of ${man} holds no node named ${PARTS.head}`);
   if (skins.length === 0) throw new Error(`faces: the head file of ${man} carries no named shapes`);
