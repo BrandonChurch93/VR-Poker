@@ -15,7 +15,17 @@
 // sip, at the turn of the END of the sip's own steps home (`enteredAt`'s `before`) and not at the turn of the
 // sip's step the cut found him on (`from`): MEASURED Vince 13 wrist steps over 60 mm, the longest 64.8 mm
 // (vince.action.sip.1 cut after step 44, drawn step 1 of the way; his shoulders 4.8 degrees in that step).
+// A fourth way, Dec 7, 2026 (6f153d8b and 286262e2, not pushed), which this file's own walk does not reach (it
+// walks at the one turn of the look its world begins with) and the last row here holds, by the tool's reading of
+// every turn (src/scenes/men/sipyaw.rows.json, made again by `npx tsx src/scenes/men/sipyaw.tool.ts --write`):
+// with the pace's `before` read on `from` WITH the sip's taking-off of the cut's step, the rest after the sip's
+// steps home was paced from the sip's share of the turn, though the steps home had given the turn back.
+// MEASURED on 286262e2 with the holds' 55a1196b laid in (file made again, blob 7b3be4ee): Donnie at 20.0 degrees,
+// left wrist 114.4 mm and right 95.7 mm (donnie.action.sip.2 cut after step 28, drawn step 6 of the way: the
+// first step after the 5 steps home); Vince at -20.0 degrees, right 62.3 mm and left 66.4 mm (vince.action.sip.1
+// cut after step 39, drawn step 12 of the way). tests/men.wrists60 (three nights) read 59.0 mm at the most.
 // The one night it starts is stepped 4 ticks, for a world to draw in; the sound's list is read first (B810).
+import { readFileSync } from "node:fs";
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
@@ -134,4 +144,32 @@ describe("a sip cut by his rest after each of its steps goes to rest by the clip
       });
     }
   }
+});
+
+// EVERY TURN OF THE LOOK, BY THE TOOL'S ROWS (Dec 7, 2026). The walk above stands at one turn of the look. The file
+// is the tool's reading of every sip whole and cut after each step at 13 turns of the look's shoulders from -20 to
+// +20 degrees, held to the tree by `npx tsx src/scenes/men/sipyaw.tool.ts --check` (in the men's builder's gate
+// from this commit on; it was in none from 24f4926a to 286262e2, and the file stood stale there). This row reads
+// the file and walks nothing. The bar is the file's own, 60 mm (B843 (2)).
+// Donnie's right wrist is not in this row: its steps before the grab at 12.1, 15.9 and 20.0 degrees stood over the
+// bar before the pace was made (61.6, 66.6 and 73.0 mm on 554d35df; the lead's B2284 (4), not met), and
+// tests/men.siprelease prints them by name.
+describe("the wrists at every turn of the look, whole sips and sips cut after each step (src/scenes/men/sipyaw.rows.json)", () => {
+  interface Over { stepsOver: number; longestMm: number }
+  interface YawRow { man: string; tier: string; yawAtRest: number; R: Over; L: Over }
+  const file = JSON.parse(readFileSync(new URL("../src/scenes/men/sipyaw.rows.json", import.meta.url), "utf8")) as { barMm: number; rows: YawRow[] };
+  it("no step of Vince's two wrists or of Donnie's left wrist is over 60 mm, on either tier, at any turn of the look", () => {
+    expect(file.barMm).toBe(60);
+    expect(file.rows.length).toBe(52);
+    const over: string[] = [];
+    const longest: Record<string, number> = {};
+    for (const r of file.rows) for (const side of r.man === "Vince" ? (["R", "L"] as const) : (["L"] as const)) {
+      const w = r[side];
+      const key = `${r.man} ${side} ${r.tier}`;
+      longest[key] = Math.max(longest[key] ?? 0, w.longestMm);
+      if (w.stepsOver > 0 || w.longestMm > file.barMm) over.push(`${r.man} ${r.tier} ${r.yawAtRest} ${side}: ${w.stepsOver} steps over ${file.barMm} mm, the longest ${w.longestMm} mm`);
+    }
+    console.log(`MEASURED src/scenes/men/sipyaw.rows.json, the longest wrist step over its 13 turns of the look: ${Object.entries(longest).map(([k, v]) => `${k} ${v} mm`).join("; ")}`);
+    expect(over).toEqual([]);
+  });
 });
