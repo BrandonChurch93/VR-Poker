@@ -378,6 +378,16 @@ export const seatHeadYawBounds = (seat: Seat): { lo: number; hi: number; weight:
 };
 
 /**
+ * B2062 (3): Held seat-look eye-yaw cap (degrees per eye) once a look on "You" is held >= 1.0 s.
+ * MEASURED on rough and film tiers from the seat [0, 1.32, 0.90]: 6.0 deg/eye is the highest integer
+ * cap that leaves visible nose-side white (sclera) on Donnie's far right eye on both rough and film
+ * (Donnie film drops to 0 px at 8 deg; at 6 deg Donnie >= 2 px run / 4 px area at 3x and 1 px at 1x,
+ * Vince >= 8 px / 49 px at 3x, Sal >= 4 px / 12 px at 3x). Head and shoulders absorb the remainder.
+ */
+export const HELD_SEAT_EYE_YAW_CAP_DEG = 6.0;
+const HELD_SEAT_PROX_RADIUS_M = 0.45;
+
+/**
  * B1815 (3): Per-man downward head-pitch cap (whole pitch = body + head, deg) while a laugh's jaw is open.
  * Sal's scene's builder MEASURED -2.0 deg (2.0 deg above level) at jawOpen=0.55 for <= 12.0 mm collar/tie
  * yield on both rough and film. Eased smoothly by jawOpen / jawRef (0.45 = Sal's laugh peak) so rest and
@@ -487,39 +497,71 @@ export const lookAtTick = (world: Readonly<FaceWorld>, man: ManName, tick: numbe
   const g1 = turnTo(seat, m.lookPoint);
   const g0 = m.lookFromPoint ? turnTo(seat, m.lookFromPoint) : g1;
   const { eyes: ke, head: kh, shoulders: ks } = lookShares(since, c);
+  const half = seat.eyeHalfM ?? 0.04;
+  const headYawLim = L.headMaxDegrees.yaw * RAD;
+  const shYawLim = L.shoulderMaxDegrees * RAD;
+  const seatProx = (p: Vec3): number => {
+    const d = Math.hypot(p[0] - SEAT_EYE_POINT[0], p[1] - SEAT_EYE_POINT[1], p[2] - SEAT_EYE_POINT[2]);
+    const t = clamp(1 - d / HELD_SEAT_PROX_RADIUS_M, 0, 1);
+    return t * t * (3 - 2 * t);
+  };
   const shouldersOf = (yaw: number) => {
     const over = Math.abs(yaw) - L.shoulderFromDegrees * RAD;
-    return over > 0 ? Math.sign(yaw) * Math.min(L.shoulderMaxDegrees * RAD, over * L.shoulderShare) : 0;
+    return over > 0 ? Math.sign(yaw) * Math.min(shYawLim, over * L.shoulderShare) : 0;
   };
   const bodyDownPitch = Math.atan2(-seat.forward[1], Math.hypot(seat.forward[0], seat.forward[2]));
   const maxHeadDown = Math.min(L.headMaxDegrees.down * RAD, Math.max(0, MAX_DOWN_HEAD_PITCH_DEG * RAD - bodyDownPitch));
-  const headOf = (g: Turn) => {
+  const seatExtraFor = (p: Vec3, g: Turn): { dHead: number; dSh: number; prox: number } => {
+    const prox = seatProx(p);
+    if (prox <= 0) return { dHead: 0, dSh: 0, prox: 0 };
+    const baseSh = shouldersOf(g.yaw);
+    const baseHead = headShareOf(g.yaw - baseSh, L.eyeComfortDegrees.yaw * RAD, headYawLim, L.headShare);
+    const baseEye = g.yaw - baseHead - baseSh;
+    const d3 = Math.hypot(p[0] - seat.eyes[0], p[1] - seat.eyes[1], p[2] - seat.eyes[2]);
+    const verge = d3 > 1e-6 ? Math.atan2(half, d3) : 0;
+    const maxCenter = Math.max(0, HELD_SEAT_EYE_YAW_CAP_DEG * RAD - verge);
+    if (Math.abs(baseEye) <= maxCenter) return { dHead: 0, dSh: 0, prox };
+    const extra = Math.sign(baseEye) * (Math.abs(baseEye) - maxCenter);
+    const wantHead = clamp(baseHead + extra, -headYawLim, headYawLim) - baseHead;
+    const wantSh = clamp(baseSh + (extra - wantHead), -shYawLim, shYawLim) - baseSh;
+    const finalHead = clamp(baseHead + (extra - wantSh), -headYawLim, headYawLim) - baseHead;
+    return { dHead: finalHead * prox, dSh: wantSh * prox, prox };
+  };
+  const headOf = (g: Turn, p?: Vec3) => {
     const s = shouldersOf(g.yaw);
+    const ex = p ? seatExtraFor(p, g).dHead : 0;
     return {
-      yaw: headShareOf(g.yaw - s, L.eyeComfortDegrees.yaw * RAD, L.headMaxDegrees.yaw * RAD, L.headShare),
+      yaw: clamp(headShareOf(g.yaw - s, L.eyeComfortDegrees.yaw * RAD, headYawLim, L.headShare) + ex, -headYawLim, headYawLim),
       pitch: g.pitch >= 0 ? headShareOf(g.pitch, L.eyeComfortDegrees.down * RAD, maxHeadDown, L.headShare) : headShareOf(g.pitch, L.eyeComfortDegrees.up * RAD, L.headMaxDegrees.up * RAD, UPWARD_HEAD_SHARE),
     };
   };
+  const shouldersOfAt = (p: Vec3, g: Turn) => clamp(shouldersOf(g.yaw) + seatExtraFor(p, g).dSh, -shYawLim, shYawLim);
   let shoulders: { yaw: number };
   let head: { yaw: number; pitch: number };
   let gy: number;
   let gp: number;
+  let headProx = 0;
   const slice = m as LookSlice;
   if (slice.lookFromEyes && slice.lookFromShoulders) {
     // The slice holds a from-point for each part (the engine wrote them from lookFromNow): each part turns
     // to where its own point is now, so a look that begins inside the look before throws nothing.
     const aims = lookFromNow(world, man, tick, c);
     const gE = turnTo(seat, aims.eyes);
-    shoulders = { yaw: shouldersOf(turnTo(seat, aims.shoulders).yaw) };
-    head = headOf(turnTo(seat, aims.head));
+    const gS = turnTo(seat, aims.shoulders);
+    const gH = turnTo(seat, aims.head);
+    shoulders = { yaw: shouldersOfAt(aims.shoulders, gS) };
+    head = headOf(gH, aims.head);
+    headProx = seatProx(aims.head);
     gy = gE.yaw;
     gp = gE.pitch;
   } else {
     // A slice of the old kind, with one from-point: the three parts all start from it.
-    const h0 = headOf(g0);
-    const h1 = headOf(g1);
-    shoulders = { yaw: lerp(shouldersOf(g0.yaw), shouldersOf(g1.yaw), ks) };
+    const pFrom = m.lookFromPoint ?? m.lookPoint;
+    const h0 = headOf(g0, pFrom);
+    const h1 = headOf(g1, m.lookPoint);
+    shoulders = { yaw: lerp(shouldersOfAt(pFrom, g0), shouldersOfAt(m.lookPoint, g1), ks) };
     head = { yaw: lerp(h0.yaw, h1.yaw, kh), pitch: lerp(h0.pitch, h1.pitch, kh) };
+    headProx = lerp(seatProx(pFrom), seatProx(m.lookPoint), kh);
     gy = lerp(g0.yaw, g1.yaw, ke);
     gp = lerp(g0.pitch, g1.pitch, ke);
   }
@@ -549,18 +591,27 @@ export const lookAtTick = (world: Readonly<FaceWorld>, man: ManName, tick: numbe
       gp += L.glanceDegrees.pitch * RAD;
     }
   }
-  const ey = gy - head.yaw - shoulders.yaw + dart.yaw;
   const ep = gp - head.pitch + dart.pitch;
   // Each eye aims at the point itself, so the two turn in toward a near thing.
   // Use the 3D distance projected into the eye's pitched XZ plane and each eye's +/-half offset
   // so the two gaze lines converge at the target's true distance even on steep downward looks (B2031 (5)).
-  const half = seat.eyeHalfM ?? 0.04;
   const dist3d = Math.hypot(
     m.lookPoint[0] - seat.eyes[0],
     m.lookPoint[1] - seat.eyes[1],
     m.lookPoint[2] - seat.eyes[2],
   );
   const clampedEp = clamp(ep, -lim.up * RAD * L.eyeUse, lim.down * RAD * L.eyeUse);
+  // B2062 (3): Keep eye dart inside the held-seat cap while looking at "You" (not glancing away).
+  let dartYaw = dart.yaw;
+  if (m.lookAt === "You" && !away && headProx > 0) {
+    const rPlane = dist3d > 1e-6 ? dist3d * Math.cos(clampedEp) : 0;
+    const vergeMargin = rPlane > 1e-6 ? Math.atan2(half, rPlane) : 0;
+    const maxCenter = Math.max(0, HELD_SEAT_EYE_YAW_CAP_DEG * RAD - vergeMargin);
+    const eyAfter = gy - head.yaw - shoulders.yaw;
+    const clampedWithDart = clamp(eyAfter + dartYaw, -maxCenter, maxCenter);
+    dartYaw = lerp(dartYaw, clampedWithDart - eyAfter, headProx);
+  }
+  const ey = gy - head.yaw - shoulders.yaw + dartYaw;
   let yawL = ey;
   let yawR = ey;
   if (dist3d > 1e-6) {
