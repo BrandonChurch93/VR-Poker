@@ -11,28 +11,9 @@ import { OWN_THING, PARTS, headNumbersOf, rideMOf, rideOf } from "./names";
 import type { Face, HeadNumbers } from "./types";
 import headsOwn from "./heads.own.json";
 
-const RAD = Math.PI / 180;
-
-/** Head-space yaw (deg, +left) and pitch (deg, +down) of node-local +z under `rest`. */
-const restForwardDeg = (rest: THREE.Quaternion): { yaw: number; pitch: number } => {
-  const v = new THREE.Vector3(0, 0, 1).applyQuaternion(rest);
-  return {
-    yaw: Math.atan2(v.x, v.z) / RAD,
-    pitch: Math.atan2(-v.y, Math.hypot(v.x, v.z)) / RAD,
-  };
-};
-
 /** A head's numbers that its file does not carry (heads.own.json): each ball's own angle with no look laid. Undefined for a man with no entry. */
-export const eyeOwnDegreesOf = (
-  man: ManName,
-  set: "film" | "rough",
-  eyeRest?: { left: THREE.Quaternion; right: THREE.Quaternion },
-): HeadNumbers["eyeOwnDegrees"] => {
-  const rec = (headsOwn as unknown as Record<string, { eyeOwnFrom?: string; [k: string]: unknown } | undefined>)[man];
-  if (rec?.eyeOwnFrom === "rest" && eyeRest) {
-    return { left: restForwardDeg(eyeRest.left), right: restForwardDeg(eyeRest.right) };
-  }
-  const entry = (rec?.[set] as { eyeOwnDegrees?: HeadNumbers["eyeOwnDegrees"] } | undefined)?.eyeOwnDegrees;
+export const eyeOwnDegreesOf = (man: ManName, set: "film" | "rough"): HeadNumbers["eyeOwnDegrees"] => {
+  const entry = (headsOwn as unknown as Record<string, Record<string, { eyeOwnDegrees?: HeadNumbers["eyeOwnDegrees"] }> | undefined>)[man]?.[set]?.eyeOwnDegrees;
   if (!entry) return undefined;
   const ok = (t: { yaw: number; pitch: number } | undefined) => !!t && Number.isFinite(t.yaw) && Number.isFinite(t.pitch);
   return ok(entry.left) && ok(entry.right) ? { left: { yaw: entry.left.yaw, pitch: entry.left.pitch }, right: { yaw: entry.right.yaw, pitch: entry.right.pitch } } : undefined;
@@ -95,7 +76,7 @@ export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D
     right: right ? right.quaternion.clone() : new THREE.Quaternion(),
   };
   const own = headNumbersOf(headNode.userData);
-  const eyeOwn = eyeOwnDegreesOf(man, set, eyeRest);
+  const eyeOwn = eyeOwnDegreesOf(man, set);
   // The own thing, by the name of its node. Its ride comes from the file (`extras.rideM` of that node) or not at all.
   const thing = OWN_THING[man] ? root.getObjectByName(OWN_THING[man]!) ?? null : null;
   return {
