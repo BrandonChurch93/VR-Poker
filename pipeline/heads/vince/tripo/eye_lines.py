@@ -61,7 +61,7 @@ gamec = subprocess.check_output(["git", "-C", game, "rev-parse", "HEAD"]).decode
 game_says = "the worktree's own HEAD"
 if gamec is None and os.environ.get("GAME_COMMIT"):
     # a copy of the game with no .git: the commit is told, and every file under src and the two body files are read against it
-    gamec = os.environ["GAME_COMMIT"]; ls = subprocess.check_output(["git", "-C", here, "ls-tree", "-r", gamec, "--", ":/src", ":/public/assets/men/vince-body.film.glb", ":/public/assets/men/vince-body.rough.glb"]).decode().splitlines()
+    gamec = os.environ["GAME_COMMIT"]; ls = subprocess.check_output(["git", "-C", here, "ls-tree", "-r", "--full-name", gamec, "--", ":/src", ":/public/assets/men/vince-body.film.glb", ":/public/assets/men/vince-body.rough.glb"]).decode().splitlines()
     want = {l.split("\t")[1]: l.split()[2] for l in ls}; names = sorted(want)
     got = subprocess.run(["git", "hash-object", "--stdin-paths"], cwd=game, input="\n".join(n for n in names if os.path.exists(os.path.join(game, n))) + "\n", capture_output=True, text=True).stdout.split()
     have = dict(zip([n for n in names if os.path.exists(os.path.join(game, n))], got)); differ = [n for n in names if have.get(n) != want[n]]
