@@ -260,6 +260,7 @@ export const injectEyePointShader = (
   scleraFill: readonly [number, number, number] | null = null,
   scleraTarget: readonly [number, number, number] | null = null,
   scleraPull = false,
+  donnieShade: readonly [number, number] | null = null,
 ): string => {
   if (!fragmentShader.includes(EYE_PARS_ANCHOR) || !fragmentShader.includes(EYE_END_ANCHOR)) {
     throw new Error("three.js physical fragment shader anchors missing for B532 eyesPoint");
@@ -279,22 +280,45 @@ export const injectEyePointShader = (
   ];
   if (scleraFill || scleraTarget) parsDecls.push("uniform float uEyeLamp;");
   const scleraLines = scleraTarget
-    ? [
-        "  if ( uEyeLamp > 0.0 ) {",
-        "    float wSclera = smoothstep( 0.18, 0.32, diffuseColor.g );",
-        "    float wEyeSpecPeak = max( reflectedLight.directSpecular.r, max( reflectedLight.directSpecular.g, reflectedLight.directSpecular.b ) );",
-        scleraPull
-          ? "    float wSpecHold = 1.0 - smoothstep( 0.45, 0.75, wEyeSpecPeak );"
-          : "    float wSpecHold = 1.0 - smoothstep( 0.05, 0.25, wEyeSpecPeak );",
-        scleraPull
-          ? "    vec3 wBase = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + reflectedLight.indirectSpecular;"
-          : "    vec3 wBase = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;",
-        scleraPull
-          ? `    vec3 wFill = ( vec3( ${scleraTarget[0].toFixed(4)}, ${scleraTarget[1].toFixed(4)}, ${scleraTarget[2].toFixed(4)} ) - wBase ) * 0.985;`
-          : `    vec3 wFill = max( vec3( 0.0 ), vec3( ${scleraTarget[0].toFixed(4)}, ${scleraTarget[1].toFixed(4)}, ${scleraTarget[2].toFixed(4)} ) - wBase ) * 0.92;`,
-        "    reflectedLight.indirectDiffuse += wFill * uEyeLamp * wSclera * wSpecHold;",
-        "  }",
-      ]
+    ? donnieShade
+      ? [
+          "  if ( uEyeLamp > 0.0 ) {",
+          // B2262 (5): floor 0.22..0.34 zeroes the 12 pupil-rim vertices (G=0.195) while covering all sclera (G>=0.315).
+          "    float wSclera = smoothstep( 0.22, 0.34, diffuseColor.g );",
+          "    float wEyeSpecPeak = max( reflectedLight.directSpecular.r, max( reflectedLight.directSpecular.g, reflectedLight.directSpecular.b ) );",
+          "    float wSpecHold = 1.0 - smoothstep( 0.45, 0.75, wEyeSpecPeak );",
+          "    vec3 wRefV = ( viewMatrix * vec4( 0.857, 1.2909, 0.0, 1.0 ) ).xyz;",
+          "    vec3 wUpV = normalize( ( viewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 ) ).xyz );",
+          "    vec3 wSideV = normalize( ( viewMatrix * vec4( 0.0, 0.0, 1.0, 0.0 ) ).xyz );",
+          "    float wRelY = dot( ( -vViewPosition ) - wRefV, wUpV );",
+          "    vec3 wEyeCenterV = ( modelViewMatrix * vec4( 0.0, 0.0, 0.0, 1.0 ) ).xyz;",
+          "    float wSideZ = dot( wEyeCenterV - wRefV, wSideV );",
+          // B2301 (2)-(3): S2 (lidFloor, sideFloor) monotonic upper-lid overhang shade (darkest at lid edge, rising downward).
+          `    float wLidShade = mix( 1.25, ${donnieShade[0].toFixed(4)}, smoothstep( -0.0010, 0.0036, wRelY ) );`,
+          `    float wSideShade = mix( ${donnieShade[1].toFixed(4)}, 1.0, smoothstep( -0.025, 0.025, -wSideZ ) );`,
+          "    vec3 wTarget = vec3( " +
+            `${scleraTarget[0].toFixed(4)}, ${scleraTarget[1].toFixed(4)}, ${scleraTarget[2].toFixed(4)} ) * ( wLidShade * wSideShade );`,
+          "    vec3 wBase = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + reflectedLight.indirectSpecular;",
+          "    vec3 wFill = ( wTarget - wBase ) * 0.96;",
+          "    reflectedLight.indirectDiffuse += wFill * uEyeLamp * wSclera * wSpecHold;",
+          "  }",
+        ]
+      : [
+          "  if ( uEyeLamp > 0.0 ) {",
+          "    float wSclera = smoothstep( 0.18, 0.32, diffuseColor.g );",
+          "    float wEyeSpecPeak = max( reflectedLight.directSpecular.r, max( reflectedLight.directSpecular.g, reflectedLight.directSpecular.b ) );",
+          scleraPull
+            ? "    float wSpecHold = 1.0 - smoothstep( 0.45, 0.75, wEyeSpecPeak );"
+            : "    float wSpecHold = 1.0 - smoothstep( 0.05, 0.25, wEyeSpecPeak );",
+          scleraPull
+            ? "    vec3 wBase = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + reflectedLight.indirectSpecular;"
+            : "    vec3 wBase = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;",
+          scleraPull
+            ? `    vec3 wFill = ( vec3( ${scleraTarget[0].toFixed(4)}, ${scleraTarget[1].toFixed(4)}, ${scleraTarget[2].toFixed(4)} ) - wBase ) * 0.985;`
+            : `    vec3 wFill = max( vec3( 0.0 ), vec3( ${scleraTarget[0].toFixed(4)}, ${scleraTarget[1].toFixed(4)}, ${scleraTarget[2].toFixed(4)} ) - wBase ) * 0.92;`,
+          "    reflectedLight.indirectDiffuse += wFill * uEyeLamp * wSclera * wSpecHold;",
+          "  }",
+        ]
     : scleraFill
       ? [
           "  if ( uEyeLamp > 0.0 ) {",
@@ -411,10 +435,12 @@ export const tagBuiltEyes = (
             ? DONNIE_EYE_SCLERA_TARGET
             : null;
     const scleraPull = underVince && mat.name === "clay_eye";
+    const donnieShade: readonly [number, number] | null =
+      underDonnie && mat.name === "donnie_clay_eye" ? [0.50, 0.64] : null;
     const prevCompile = mat.onBeforeCompile;
     const prevKey = mat.customProgramCacheKey;
     const scleraKey = scleraFill
-      ? `.sf.${scleraFill[0].toFixed(3)}.${scleraFill[1].toFixed(3)}.${scleraFill[2].toFixed(3)}${scleraTarget ? `.st.${scleraTarget[0].toFixed(3)}.${scleraTarget[1].toFixed(3)}.${scleraTarget[2].toFixed(3)}${scleraPull ? ".p" : ""}` : ""}`
+      ? `.sf.${scleraFill[0].toFixed(3)}.${scleraFill[1].toFixed(3)}.${scleraFill[2].toFixed(3)}${scleraTarget ? `.st.${scleraTarget[0].toFixed(3)}.${scleraTarget[1].toFixed(3)}.${scleraTarget[2].toFixed(3)}${scleraPull ? ".p" : ""}${donnieShade ? `.ds.${donnieShade[0].toFixed(2)}.${donnieShade[1].toFixed(2)}` : ""}` : ""}`
       : "";
     const keySuffix = `|world.eye-point.${cfg.cornea.toFixed(3)}.${cfg.roughness.toFixed(3)}.${bias[0].toFixed(3)}.${bias[1].toFixed(3)}${scleraKey}`;
     mat.onBeforeCompile = (shader, renderer) => {
@@ -423,7 +449,15 @@ export const tagBuiltEyes = (
       shader.uniforms.uEyeBulbColor = uniforms.uEyeBulbColor;
       shader.uniforms.uEyeSpecKnee = uniforms.uEyeSpecKnee ?? { value: EYE_SPEC_KNEE };
       if (scleraFill || scleraTarget) shader.uniforms.uEyeLamp = uniforms.uEyeLamp;
-      shader.fragmentShader = injectEyePointShader(shader.fragmentShader, cfg, bias, scleraFill, scleraTarget, scleraPull);
+      shader.fragmentShader = injectEyePointShader(
+        shader.fragmentShader,
+        cfg,
+        bias,
+        scleraFill,
+        scleraTarget,
+        scleraPull,
+        donnieShade,
+      );
     };
     mat.customProgramCacheKey = () => `${prevKey ? prevKey.call(mat) : ""}${keySuffix}`;
     mat.needsUpdate = true;

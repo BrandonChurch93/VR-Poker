@@ -177,7 +177,7 @@ describe("B2252 (1) Donnie eye whites lum >= lower lid skin (13.3 & 26.3 deg, bo
                   if (prof[i]! < prof[minIdx]!) minIdx = i;
                 }
                 console.log(
-                  `[B2301(3) ${tier} 13.3deg ${side}] rows=${prof.map((v) => v.toFixed(1)).join(",")} minIdx=${minIdx}`,
+                  `[B2301(3) ${tier} 13.3deg ${side}] rows=${prof.map((v: number) => v.toFixed(1)).join(",")} minIdx=${minIdx}`,
                 );
                 expect(
                   minIdx,
