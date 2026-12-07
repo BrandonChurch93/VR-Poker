@@ -13,8 +13,8 @@
   710
  ],
  "head": {
-  "file": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/donnie-head.rough.glb",
-  "sha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+  "file": "/tmp/cn/d2.rough.glb",
+  "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
   "timesAsked": 1
  },
  "drawer": "ss",
@@ -73,26 +73,26 @@
  },
  "draws": [
   {
-   "file": "rough.laugh.ss1.png",
-   "sha256": "724f75f6f875fcced983ee801fe363b38442ae413fae43b2811c536df2d8eae3",
-   "islandsPx": 36,
+   "file": "d2.laugh.ss1.png",
+   "sha256": "5d2fce44ee39f9d28d77201cc200eb65f2658bb08d5154511f07aed744a8fa58",
+   "islandsPx": 29,
    "joinedByACornerAlonePx": 0
   },
   {
-   "file": "rough.laugh.ss2.png",
-   "sha256": "724f75f6f875fcced983ee801fe363b38442ae413fae43b2811c536df2d8eae3",
-   "islandsPx": 36,
+   "file": "d2.laugh.ss2.png",
+   "sha256": "5d2fce44ee39f9d28d77201cc200eb65f2658bb08d5154511f07aed744a8fa58",
+   "islandsPx": 29,
    "joinedByACornerAlonePx": 0
   },
   {
-   "file": "rough.laugh.ss3.png",
-   "sha256": "724f75f6f875fcced983ee801fe363b38442ae413fae43b2811c536df2d8eae3",
-   "islandsPx": 36,
+   "file": "d2.laugh.ss3.png",
+   "sha256": "5d2fce44ee39f9d28d77201cc200eb65f2658bb08d5154511f07aed744a8fa58",
+   "islandsPx": 29,
    "joinedByACornerAlonePx": 0
   }
  ],
- "blackPxOfTheBoxInTheFirstDraw": 5300,
- "pxInAtLeastTwoDrawsOfThree": 36,
+ "blackPxOfTheBoxInTheFirstDraw": 5309,
+ "pxInAtLeastTwoDrawsOfThree": 29,
  "pxInOneDrawOnly": 0,
  "groups": [
   {
@@ -852,218 +852,6 @@
        11,
        5,
        3
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "px": 2,
-   "box": [
-    867,
-    548,
-    868,
-    550
-   ],
-   "pxAt": [
-    {
-     "at": [
-      867,
-      548
-     ],
-     "inDraws": 3,
-     "colours": [
-      [
-       214,
-       125,
-       94
-      ],
-      [
-       214,
-       125,
-       94
-      ],
-      [
-       214,
-       125,
-       94
-      ]
-     ]
-    },
-    {
-     "at": [
-      867,
-      549
-     ],
-     "inDraws": 3,
-     "colours": [
-      [
-       220,
-       136,
-       104
-      ],
-      [
-       220,
-       136,
-       104
-      ],
-      [
-       220,
-       136,
-       104
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "px": 2,
-   "box": [
-    869,
-    543,
-    870,
-    545
-   ],
-   "pxAt": [
-    {
-     "at": [
-      869,
-      543
-     ],
-     "inDraws": 3,
-     "colours": [
-      [
-       225,
-       133,
-       103
-      ],
-      [
-       225,
-       133,
-       103
-      ],
-      [
-       225,
-       133,
-       103
-      ]
-     ]
-    },
-    {
-     "at": [
-      869,
-      544
-     ],
-     "inDraws": 3,
-     "colours": [
-      [
-       181,
-       91,
-       66
-      ],
-      [
-       181,
-       91,
-       66
-      ],
-      [
-       181,
-       91,
-       66
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "px": 1,
-   "box": [
-    871,
-    539,
-    872,
-    540
-   ],
-   "pxAt": [
-    {
-     "at": [
-      871,
-      539
-     ],
-     "inDraws": 3,
-     "colours": [
-      [
-       60,
-       21,
-       13
-      ],
-      [
-       60,
-       21,
-       13
-      ],
-      [
-       60,
-       21,
-       13
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "px": 2,
-   "box": [
-    873,
-    534,
-    874,
-    536
-   ],
-   "pxAt": [
-    {
-     "at": [
-      873,
-      534
-     ],
-     "inDraws": 3,
-     "colours": [
-      [
-       22,
-       5,
-       2
-      ],
-      [
-       22,
-       5,
-       2
-      ],
-      [
-       22,
-       5,
-       2
-      ]
-     ]
-    },
-    {
-     "at": [
-      873,
-      535
-     ],
-     "inDraws": 3,
-     "colours": [
-      [
-       23,
-       5,
-       2
-      ],
-      [
-       23,
-       5,
-       2
-      ],
-      [
-       23,
-       5,
-       2
       ]
      ]
     }

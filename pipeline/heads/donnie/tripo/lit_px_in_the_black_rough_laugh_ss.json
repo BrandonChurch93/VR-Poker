@@ -12,8 +12,8 @@
   615
  ],
  "head": {
-  "file": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/donnie-head.rough.glb",
-  "sha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+  "file": "/tmp/cn/d2.rough.glb",
+  "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
   "timesAsked": 1
  },
  "drawer": "ss",
@@ -72,22 +72,22 @@
  },
  "draws": [
   {
-   "file": "rough.laugh.ss1.png",
-   "sha256": "724f75f6f875fcced983ee801fe363b38442ae413fae43b2811c536df2d8eae3",
-   "counted": 19
+   "file": "d2.laugh.ss1.png",
+   "sha256": "5d2fce44ee39f9d28d77201cc200eb65f2658bb08d5154511f07aed744a8fa58",
+   "counted": 17
   },
   {
-   "file": "rough.laugh.ss2.png",
-   "sha256": "724f75f6f875fcced983ee801fe363b38442ae413fae43b2811c536df2d8eae3",
-   "counted": 19
+   "file": "d2.laugh.ss2.png",
+   "sha256": "5d2fce44ee39f9d28d77201cc200eb65f2658bb08d5154511f07aed744a8fa58",
+   "counted": 17
   },
   {
-   "file": "rough.laugh.ss3.png",
-   "sha256": "724f75f6f875fcced983ee801fe363b38442ae413fae43b2811c536df2d8eae3",
-   "counted": 19
+   "file": "d2.laugh.ss3.png",
+   "sha256": "5d2fce44ee39f9d28d77201cc200eb65f2658bb08d5154511f07aed744a8fa58",
+   "counted": 17
   }
  ],
- "pxInAtLeastTwoDrawsOfThree": 19,
+ "pxInAtLeastTwoDrawsOfThree": 17,
  "pxInOneDrawOnly": 0,
  "groups": [
   {
@@ -581,153 +581,94 @@
    ]
   },
   {
-   "px": 1,
-   "box": [
-    866,
-    551,
-    867,
-    552
-   ],
-   "pxAt": [
-    {
-     "at": [
-      866,
-      551
-     ],
-     "inDraws": 3,
-     "colours": [
-      [
-       224,
-       144,
-       111
-      ],
-      [
-       224,
-       144,
-       111
-      ],
-      [
-       224,
-       144,
-       111
-      ]
-     ]
-    }
-   ]
-  },
-  {
    "px": 2,
    "box": [
-    867,
+    869,
     548,
-    868,
+    871,
     550
    ],
    "pxAt": [
     {
      "at": [
-      867,
+      870,
       548
      ],
      "inDraws": 3,
      "colours": [
       [
-       214,
-       125,
-       94
+       223,
+       146,
+       112
       ],
       [
-       214,
-       125,
-       94
+       223,
+       146,
+       112
       ],
       [
-       214,
-       125,
-       94
+       223,
+       146,
+       112
       ]
      ]
     },
     {
      "at": [
-      867,
+      869,
       549
      ],
      "inDraws": 3,
      "colours": [
       [
        220,
-       136,
-       104
+       142,
+       108
       ],
       [
        220,
-       136,
-       104
+       142,
+       108
       ],
       [
        220,
-       136,
-       104
+       142,
+       108
       ]
      ]
     }
    ]
   },
   {
-   "px": 2,
+   "px": 1,
    "box": [
-    869,
+    874,
     543,
-    870,
-    545
+    875,
+    544
    ],
    "pxAt": [
     {
      "at": [
-      869,
+      874,
       543
      ],
      "inDraws": 3,
      "colours": [
       [
-       225,
-       133,
-       103
+       222,
+       143,
+       109
       ],
       [
-       225,
-       133,
-       103
+       222,
+       143,
+       109
       ],
       [
-       225,
-       133,
-       103
-      ]
-     ]
-    },
-    {
-     "at": [
-      869,
-      544
-     ],
-     "inDraws": 3,
-     "colours": [
-      [
-       181,
-       91,
-       66
-      ],
-      [
-       181,
-       91,
-       66
-      ],
-      [
-       181,
-       91,
-       66
+       222,
+       143,
+       109
       ]
      ]
     }

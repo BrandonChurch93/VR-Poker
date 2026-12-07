@@ -2,11 +2,11 @@
  "tool": "pipeline/heads/donnie/tripo/lit_px_by_owner.py",
  "reading": {
   "file": "lit_px_in_the_black_rough_laugh_ss.json",
-  "sha256": "4b578d3ade5cad7691468ef6d22847b0f57edaba1c2a1eaf239239159edab9ec"
+  "sha256": "283e725e548983c612ab74eea7ae0fe3279031257c2eff2a2b45858bab7a8e54"
  },
  "head": {
-  "file": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/donnie-head.rough.glb",
-  "sha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+  "file": "/tmp/cn/d2.rough.glb",
+  "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
   "timesAsked": 1
  },
  "drawer": "ss",
@@ -17,8 +17,8 @@
   615
  ],
  "still": {
-  "file": "rough.laugh.ss1.png",
-  "sha256": "724f75f6f875fcced983ee801fe363b38442ae413fae43b2811c536df2d8eae3"
+  "file": "d2.laugh.ss1.png",
+  "sha256": "5d2fce44ee39f9d28d77201cc200eb65f2658bb08d5154511f07aed744a8fa58"
  },
  "check": {
   "eyeball_L": {
@@ -44,8 +44,8 @@
    ]
   }
  },
- "pxHeldInTwoDrawsOfThree": 19,
- "theHeadFiles": 5,
+ "pxHeldInTwoDrawsOfThree": 17,
+ "theHeadFiles": 3,
  "theMouthsOwnDraw": 8,
  "besideTheMouthsDraw": 6,
  "metNoTriangle": 0,
@@ -332,27 +332,12 @@
   },
   {
    "at": [
-    866,
-    551
-   ],
-   "owner": "head",
-   "draw": "head",
-   "triangleRow": 8880,
-   "parts": [
-    0,
-    0,
-    0
-   ],
-   "neighboursRowsOfTheMouthsDraw": []
-  },
-  {
-   "at": [
-    867,
+    870,
     548
    ],
    "owner": "head",
    "draw": "head",
-   "triangleRow": 8880,
+   "triangleRow": 2920,
    "parts": [
     0,
     0,
@@ -362,12 +347,12 @@
   },
   {
    "at": [
-    867,
+    869,
     549
    ],
    "owner": "head",
    "draw": "head",
-   "triangleRow": 3903,
+   "triangleRow": 2918,
    "parts": [
     0,
     0,
@@ -377,27 +362,12 @@
   },
   {
    "at": [
-    869,
+    874,
     543
    ],
    "owner": "head",
    "draw": "head",
-   "triangleRow": 8880,
-   "parts": [
-    0,
-    0,
-    0
-   ],
-   "neighboursRowsOfTheMouthsDraw": []
-  },
-  {
-   "at": [
-    869,
-    544
-   ],
-   "owner": "head",
-   "draw": "head",
-   "triangleRow": 3903,
+   "triangleRow": 2920,
    "parts": [
     0,
     0,

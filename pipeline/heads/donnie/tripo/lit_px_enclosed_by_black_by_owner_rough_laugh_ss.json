@@ -2,11 +2,11 @@
  "tool": "pipeline/heads/donnie/tripo/lit_px_by_owner.py",
  "reading": {
   "file": "lit_px_enclosed_by_black_rough_laugh_ss.json",
-  "sha256": "b9ac0a02e2ad906b2862919bb170cdf11f748506fcd03201552a6e1c764da61c"
+  "sha256": "6cbba5cb820a88fb0aff55b086f5437962694a484018931ba00b138455bd32ac"
  },
  "head": {
-  "file": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/donnie-head.rough.glb",
-  "sha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+  "file": "/tmp/cn/d2.rough.glb",
+  "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
   "timesAsked": 1
  },
  "drawer": "ss",
@@ -17,8 +17,8 @@
   710
  ],
  "still": {
-  "file": "rough.laugh.ss1.png",
-  "sha256": "724f75f6f875fcced983ee801fe363b38442ae413fae43b2811c536df2d8eae3"
+  "file": "d2.laugh.ss1.png",
+  "sha256": "5d2fce44ee39f9d28d77201cc200eb65f2658bb08d5154511f07aed744a8fa58"
  },
  "check": {
   "eyeball_L": {
@@ -44,8 +44,8 @@
    ]
   }
  },
- "pxHeldInTwoDrawsOfThree": 36,
- "theHeadFiles": 7,
+ "pxHeldInTwoDrawsOfThree": 29,
+ "theHeadFiles": 0,
  "theMouthsOwnDraw": 10,
  "besideTheMouthsDraw": 19,
  "metNoTriangle": 0,
@@ -555,111 +555,6 @@
    "neighboursRowsOfTheMouthsDraw": [
     262
    ]
-  },
-  {
-   "at": [
-    867,
-    548
-   ],
-   "owner": "head",
-   "draw": "head",
-   "triangleRow": 8880,
-   "parts": [
-    0,
-    0,
-    0
-   ],
-   "neighboursRowsOfTheMouthsDraw": []
-  },
-  {
-   "at": [
-    867,
-    549
-   ],
-   "owner": "head",
-   "draw": "head",
-   "triangleRow": 3903,
-   "parts": [
-    0,
-    0,
-    0
-   ],
-   "neighboursRowsOfTheMouthsDraw": []
-  },
-  {
-   "at": [
-    869,
-    543
-   ],
-   "owner": "head",
-   "draw": "head",
-   "triangleRow": 8880,
-   "parts": [
-    0,
-    0,
-    0
-   ],
-   "neighboursRowsOfTheMouthsDraw": []
-  },
-  {
-   "at": [
-    869,
-    544
-   ],
-   "owner": "head",
-   "draw": "head",
-   "triangleRow": 3903,
-   "parts": [
-    0,
-    0,
-    0
-   ],
-   "neighboursRowsOfTheMouthsDraw": []
-  },
-  {
-   "at": [
-    871,
-    539
-   ],
-   "owner": "head",
-   "draw": "head",
-   "triangleRow": 3903,
-   "parts": [
-    0,
-    0,
-    0
-   ],
-   "neighboursRowsOfTheMouthsDraw": []
-  },
-  {
-   "at": [
-    873,
-    534
-   ],
-   "owner": "head",
-   "draw": "head",
-   "triangleRow": 3903,
-   "parts": [
-    0,
-    0,
-    0
-   ],
-   "neighboursRowsOfTheMouthsDraw": []
-  },
-  {
-   "at": [
-    873,
-    535
-   ],
-   "owner": "head",
-   "draw": "head",
-   "triangleRow": 2918,
-   "parts": [
-    0,
-    0,
-    0
-   ],
-   "neighboursRowsOfTheMouthsDraw": []
   }
  ]
 }
