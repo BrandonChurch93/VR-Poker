@@ -719,6 +719,47 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
     spot.distance = 0;
     spot.intensity = spec.strength * scale;
   };
+  // What each man's top light's shadow map holds (the lead's B2425 (2), Dec 7, 2026): his own head and body and
+  // the things on the table (`table`'s `every <kind>` shapes: his glass at his lips shades him), and nothing else.
+  // three walks every caster for every casting light and culls by the eye's layers, so the others are left out of
+  // a top map in the shape's own shadow hooks, as the far table's caster does it (src/scenes/table/farcast.ts):
+  // after the shape's own hook before, the range is set past its end when the shadow camera is another man's top
+  // light's (three then makes no draw), and put back before the shape's own hook after. The lamp's map and the
+  // eye's own culling are not touched. Only asked for while the top lights cast (film, the lamp on).
+  const topMapSeat = new Map<THREE.Camera, SeatName>(SEAT_NAMES.map((seat) => [men[seat].top.shadow.camera, seat]));
+  const topMapHook = new WeakMap<THREE.Object3D, THREE.Object3D["onBeforeShadow"]>();
+  const holdTopMaps = (): void => {
+    let rootObj: THREE.Object3D = parent;
+    while (rootObj.parent) rootObj = rootObj.parent;
+    rootObj.traverse((o) => {
+      if (!(o as THREE.Mesh).isMesh && !(o as THREE.Points).isPoints && !(o as THREE.Line).isLine) return;
+      if (!o.castShadow || topMapHook.get(o) === o.onBeforeShadow) return;
+      let own: SeatName | null = null;
+      for (let cur: THREE.Object3D | null = o; cur && own === null; cur = cur.parent) {
+        if (cur.name.startsWith("every ") && cur.parent?.name === "table") return;
+        own = SEAT_NAMES.find((seat) => cur!.name === `${seat}.built`) ?? null;
+      }
+      const before = o.onBeforeShadow;
+      const after = o.onAfterShadow;
+      let kept: [THREE.BufferGeometry, number, number] | null = null;
+      const hook: THREE.Object3D["onBeforeShadow"] = function (this: THREE.Object3D, renderer, object, camera, shadowCamera, geometry, depthMaterial, group) {
+        before.call(this, renderer, object, camera, shadowCamera, geometry, depthMaterial, group);
+        const seat = topMapSeat.get(shadowCamera);
+        if (seat === undefined || seat === own) return;
+        kept = [geometry, geometry.drawRange.start, geometry.drawRange.count];
+        geometry.setDrawRange((geometry.index ? geometry.index.count : geometry.attributes.position.count) + 3, 0);
+      };
+      o.onBeforeShadow = hook;
+      o.onAfterShadow = function (this: THREE.Object3D, renderer, object, camera, shadowCamera, geometry, depthMaterial, group) {
+        if (kept) {
+          kept[0].setDrawRange(kept[1], kept[2]);
+          kept = null;
+        }
+        after.call(this, renderer, object, camera, shadowCamera, geometry, depthMaterial, group);
+      };
+      topMapHook.set(o, hook);
+    });
+  };
   const set = (now: LightsNow, frame: FrameInfo): void => {
     const live = liveStrengths(now);
     const dx = now.bulb[0] - now.pivot[0];
@@ -760,6 +801,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
       men[seat].top.castShadow = menCast;
       placeMenSpot(men[seat].fill, menCfg.fill, restX, restY, restZ, ux, uz, seatScale);
     }
+    if (menCast) holdTopMaps();
     const neonReachLit = typeof (g.neon as { reachWhenLitM?: number }).reachWhenLitM === "number"
       ? (g.neon as { reachWhenLitM: number }).reachWhenLitM
       : g.neon.reachM;
