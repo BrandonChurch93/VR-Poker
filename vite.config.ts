@@ -68,8 +68,8 @@ const BROWSER_TESTS = [
 // A line that names one of them still runs it where it always ran (B1393 (5)):
 //   npx vitest run --project unit tests/men.cuts.test.ts      runs the file, in `unit`, as before
 //   npx vitest run tests/scene.sal.                           runs Sal's files, each once, in `unit`
-//   npx vitest run --project nights                           runs the 26, one at a time
-//   npx vitest run --project unit                             runs the unit files WITHOUT the 26
+//   npx vitest run --project nights                           runs the 27, one at a time
+//   npx vitest run --project unit                             runs the unit files WITHOUT the 27
 //   npm test                                                  runs every file: unit, then nights, then browser
 //
 // Six of them are not whole-night files: tests/hands.stroke-calls, tests/scene.sal.draw-cost,
@@ -78,7 +78,10 @@ const BROWSER_TESTS = [
 // time because of that: beside 61 other files tests/hands.stroke-calls read 2.12 ms against its bar of 2.0 with
 // a collection of 1.85 ms inside the tick, and alone 0.70 ms (the back reader on 7585d666). Put here by the
 // joiner on the lead's B2131 (3); the bars are as they were and no limit is lengthened.
+// A seventh goes with them on the lead's B2136 (1): tests/faces.eased-step judges a mean of measured
+// milliseconds (the cost of 1,200 frames of three men's faces, under 2.0 ms a frame); its bar is as it was.
 const NIGHT_TESTS = [
+  "tests/faces.eased-step.test.ts",
   "tests/hands.mouse-press.test.ts",
   "tests/hands.stroke-calls.test.ts",
   "tests/join.oneglass.film.2.test.ts",
