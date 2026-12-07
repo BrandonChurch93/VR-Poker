@@ -42,6 +42,10 @@ import {
   spotOf,
   stacksWorth,
 } from "../src/scenes/table";
+import { DONNIE } from "../src/scenes/donnie/character";
+import salPlaces from "../src/scenes/sal/built/places.json";
+import { sizesOf } from "../src/scenes/sal/puppet/pose";
+import { VINCE } from "../src/scenes/vince/character";
 import { readTheList } from "../src/sound/testing/listread";
 
 // ---- the answers as they were made at 19f46519 ----
@@ -148,11 +152,17 @@ const was = {
       }
       return false;
     }),
-  solids: (): Solid[] => [
+  // THE HEAD'S BALL (the lead's B2867, Dec 7, 2026): not as at 19f46519 (a ball r 0.13 at the layout's eyes) but
+  // as ruled, written out from the men's own names: at world.men.<man>.head, the layout's eyes for a man with no
+  // row, with the radius of his head (Sal's built head's half width; Vince's and Donnie's the men's own head
+  // radius, a stand-in). The body's ball and the walls are as at 19f46519.
+  solids: (world: Readonly<World>): Solid[] => [
     ...(["Sal", "Vince", "Donnie"] as const).flatMap((name): Solid[] => {
       const e = eyesOf(name);
+      const h = world.men[name]?.head ?? e;
+      const r = name === "Sal" ? salPlaces.head.halfSize[0]! : sizesOf(name === "Vince" ? VINCE : DONNIE).head;
       return [
-        { kind: "ball", name: `${name}.head`, c: e, r: 0.13 },
+        { kind: "ball", name: `${name}.head`, c: [h[0], h[1], h[2]], r },
         {
           kind: "ball",
           name: `${name}.body`,
@@ -232,7 +242,7 @@ describe("the hands' port to the table throws little away", () => {
         ["busy cards", busy("cards"), was.playerThingsBusy(world, "cards")],
         ["busy keys", busy("keys"), was.playerThingsBusy(world, "keys")],
         ["layout", port.layout(world), was.layout()],
-        ["solids", port.solids(world), was.solids()],
+        ["solids", port.solids(world), was.solids(world)],
       ];
       for (const [name, a, b] of pairs)
         if (!isDeepStrictEqual(a, b) && wrong.length < 5)
