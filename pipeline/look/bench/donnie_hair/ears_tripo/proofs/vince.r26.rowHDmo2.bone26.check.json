@@ -1,0 +1,81 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/edge_half_dark_mo2.py",
+ "rule": "reader mo2's, tools/readers_rules/x5_rule.mo2.py, on the stills",
+ "view": "bone26",
+ "his": {
+  "still": "/tmp/vh/bt3/his/rough.rest.at26p3.lit.png",
+  "stillSha256": "9dcba8e6f3f2b1211f96c9c9894b6f62319d60a9574a8221213fa4c8ece2eed2",
+  "boxInTheStill": [
+   820,
+   305,
+   1047,
+   381
+  ],
+  "hairPx": 10160,
+  "halfDarkPx": 200,
+  "columnsWithHalfDark": 146,
+  "columns": 228,
+  "greyCrumbPx": 14,
+  "steps2": 7,
+  "steps3": 0,
+  "largestStep": 2,
+  "columnsWithoutHair": 0
+ },
+ "kinds": {
+  "pair": {
+   "still": "/tmp/vh/bt3/pair/rough.rest.at26p3.lit.png",
+   "stillSha256": "11c2cea44a05337d446fa10c946d609710626de5c9873ebdcfd1b6647bd05ce4",
+   "boxInTheStill": [
+    820,
+    305,
+    1047,
+    381
+   ],
+   "hairPx": 9301,
+   "halfDarkPx": 453,
+   "columnsWithHalfDark": 141,
+   "columns": 228,
+   "greyCrumbPx": 74,
+   "steps2": 18,
+   "steps3": 6,
+   "largestStep": 4,
+   "columnsWithoutHair": 0,
+   "ofHis": 2.265,
+   "edgeMeanDistanceFromHisPx": 6.38,
+   "met": false
+  },
+  "hs6": {
+   "still": "/tmp/vh/bt/hs6/rough.rest.at26p3.lit.png",
+   "stillSha256": "cb7ed19a9709e3b20c04ac243bc87e6a4bcc9102141077f314bf973a5507eee8",
+   "boxInTheStill": [
+    820,
+    305,
+    1047,
+    381
+   ],
+   "hairPx": 10066,
+   "halfDarkPx": 155,
+   "columnsWithHalfDark": 60,
+   "columns": 228,
+   "greyCrumbPx": 4,
+   "steps2": 11,
+   "steps3": 3,
+   "largestStep": 4,
+   "columnsWithoutHair": 0,
+   "ofHis": 0.775,
+   "edgeMeanDistanceFromHisPx": 2.86,
+   "met": false
+  }
+ },
+ "bar": {
+  "hisHalfDarkPx": 200,
+  "give": [
+   0.85,
+   1.25
+  ],
+  "px": [
+   170.0,
+   250.0
+  ]
+ }
+}
