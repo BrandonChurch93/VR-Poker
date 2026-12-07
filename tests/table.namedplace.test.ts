@@ -11,17 +11,20 @@
  * a stack of his, one of his cards, and his keys, each in turn, and makes the stroke the hands' builder named
  * (5 ticks of 33.33 mm, 2.0 m/s, level, 30 mm over the felt, toward the place); on the fifth tick it lets go
  * and `world.hands.more.right.sentTo = { id, at, tick }` is there for that one tick.
- *   THE MOUSE'S WAY: the place named is the table's own answer (freePlaceNear, no margin) for an asked place,
- *   taken before the stroke. The bar: the thing rests within 10 mm of the named place.
+ *   THE MOUSE'S WAY: the place named is the let-go's own answer (letGoPlace) for an asked place, taken before
+ *   the stroke. The bar: the thing rests within 10 mm of the named place.
  *   THE MADE-UP PLAYER'S WAY: the place named is the asked place itself, with no call. Where that place is
  *   taken the thing cannot lie there: the bar is 10 mm from the table's answer for it, read on the tick before
  *   the let-go; how far that is from the named place is printed.
  *   ON THE WAY, every tick: the whole outline is over the felt, and where the outline is over a standing
  *   thing's the underside is not lower than that thing's top. The same is held for the lying things (money,
- *   cards) on the way. On the last leg, straight down over its own place, it is counted and printed and not
- *   held: a stack named a place among another man's money comes down among his piles, because the table's
- *   answer for a lying thing does not read the stacks and piles (queries.ts, freePlaceNear; B1849, 2). That
- *   is the answer's, known by name (one pile inside another), and not this way's.
+ *   cards) on the way, and on the last leg, straight down over its own place.
+ *   A MAN'S MONEY (the lead's B1951 (4), Dec 6, 2026: "row first: a stack named among a man's money does not
+ *   come down inside a pile; the let-go's answer counts the men's piles as taken (seen failing on the 1 let-go
+ *   a seed your row prints)"). The let-go's answer is letGoPlace (queries.ts): freePlaceNear's, but that a
+ *   lying thing is read against the piles of every man but its own too. Before it a stack named
+ *   (0.2500, -0.0200) came straight down among Donnie's piles, lower than their tops, 1 let-go a seed; and a
+ *   stack or a card named the middle of a man's stack was laid in it.
  *   THE COUNT: letgo.ts, AHEAD_TALLY (falls played ahead by the let-go's own rule inside a tick; rests asked of
  *   restOfLetGo) stands still from the tick before the let-go to the rest. That the count counts is seen on
  *   the keys let go with no place named.
@@ -33,7 +36,8 @@ import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Quat, type Thing, type Vec3, type World } from "../src/core/world";
 import type { Card, SeatName } from "../src/game/events";
 import * as table from "../src/scenes/table";
-import { HAND, SEAT_NAMES, TABLE, cardOfThing, dealHands, deckCards, footprintOf, freePlaceNear, gapBetween, halfOf, hasKind, kindOf, system, thingById } from "../src/scenes/table";
+import { HAND, LET_GO, SEAT_NAMES, TABLE, cardOfThing, dealHands, deckCards, footprintOf, freePlaceNear, gapBetween, groundAt, halfOf, hasKind, kindOf, system, thingById } from "../src/scenes/table";
+import type { ThingsSlice } from "../src/core/world";
 
 const clock = clockNumbers();
 const SEEDS = [1987, 2, 5, 9];
@@ -49,6 +53,15 @@ const tally = (): { falls: number; rests: number } => {
   const t = (table as unknown as { AHEAD_TALLY?: { falls: number; rests: number } }).AHEAD_TALLY;
   return t ? { falls: t.falls, rests: t.rests } : { falls: NaN, rests: NaN };
 };
+
+/** The let-go's own answer for a place (queries.ts, letGoPlace); on the code before it, freePlaceNear's. */
+const answerFor = (things: ThingsSlice, id: string, at: readonly [number, number]): [number, number] | null => {
+  const own = (table as unknown as { letGoPlace?: typeof freePlaceNear }).letGoPlace;
+  return own ? own(things, id, at) : freePlaceNear(things, id, at);
+};
+/** A man's pile: money that lies as a pile before a seat that is not `seat`, a pile's height or more over the felt. */
+const menPiles = (things: ThingsSlice, seat: string): Thing[] =>
+  things.list.filter((g) => hasKind(g.kind) && kindOf(g.kind).flat && g.where === "table" && g.heldBy === null && g.owner !== null && g.owner !== seat && g.data.spot === "pile" && g.p[1] + halfOf(g) - groundAt(g.p[0], g.p[2]).y >= LET_GO.pileM);
 
 const setUp = (seed: number) => {
   const world: World = emptyWorld(config, seed);
@@ -81,13 +94,14 @@ const idOf = (n: Made, what: (typeof WHAT)[number]): string => {
   return t!.id;
 };
 
-interface Read { what: string; asked: [number, number]; named: [number, number]; answer: [number, number] | null; rest: [number, number]; where: string; ticks: number; offFelt: number; throughStanding: string[]; throughLying: string[]; downOnLying: string[]; falls: number; rests: number; stepMs: number; farMm: number; fromAnswerMm: number }
+interface Read { pileGapMm: number; pileWhich: string; what: string; asked: [number, number]; named: [number, number]; answer: [number, number] | null; rest: [number, number]; where: string; ticks: number; offFelt: number; throughStanding: string[]; throughLying: string[]; downOnLying: string[]; falls: number; rests: number; stepMs: number; farMm: number; fromAnswerMm: number }
 /**
  * One let-go: the thing taken, the stroke made toward the place, the place named on the tick of the let-go
  * (`name` false: nothing named), then stepped to its rest.
  */
-const letGoAt = (seed: number, what: (typeof WHAT)[number], asked: [number, number], mouse: boolean, name = true): Read => {
+const letGoAt = (seed: number, what: (typeof WHAT)[number], askedAt: [number, number] | ((n: Made) => [number, number]), mouse: boolean, name = true): Read => {
   const n = setUp(seed);
+  const asked = typeof askedAt === "function" ? askedAt(n) : askedAt;
   const id = idOf(n, what);
   const t = thingById(n.things, id)!;
   const y = TABLE.feltY + STROKE.overM + halfOf(t);
@@ -101,9 +115,9 @@ const letGoAt = (seed: number, what: (typeof WHAT)[number], asked: [number, numb
   n.world.hands.right.holds = id;
   n.step(12);
   expect(t.heldBy, `${what} is in his right hand`).toBe("right");
-  const named: [number, number] = mouse ? (freePlaceNear(n.things, id, asked) ?? asked) : asked;
+  const named: [number, number] = mouse ? (answerFor(n.things, id, asked) ?? asked) : asked;
   for (let k = 1; k < STROKE.ticks; k++) { gripAt(n, at(k)); n.step(); }
-  const answer = freePlaceNear(n.things, id, named);
+  const answer = answerFor(n.things, id, named);
   const before = tally();
   // The scene's own soundness: the hand does not let it go inside a thing (it is let go where the hand had it a tick before).
   {
@@ -149,8 +163,19 @@ const letGoAt = (seed: number, what: (typeof WHAT)[number], asked: [number, numb
   const overPlace = (x: { at: [number, number] }) => Math.hypot(x.at[0] - rest[0], x.at[1] - rest[1]) <= 0.001;
   const throughLying = lying.filter((x) => !overPlace(x)).map((x) => x.said);
   const downOnLying = lying.filter(overPlace).map((x) => x.said);
+  // At rest: its outline's gap to the nearest pile of another man's money.
+  let pileGapMm = Infinity;
+  let pileWhich = "";
+  {
+    const poly = footprintOf(t);
+    for (const g of menPiles(n.things, t.owner ?? "You")) {
+      if (g === t) continue;
+      const gap = gapBetween(poly, footprintOf(g)) * 1000;
+      if (gap < pileGapMm) { pileGapMm = gap; pileWhich = g.id; }
+    }
+  }
   return {
-    what, asked, named, answer, rest, where: t.where, ticks, offFelt, throughStanding, throughLying, downOnLying,
+    pileGapMm, pileWhich, what, asked, named, answer, rest, where: t.where, ticks, offFelt, throughStanding, throughLying, downOnLying,
     falls: after.falls - before.falls, rests: after.rests - before.rests, stepMs,
     farMm: Math.hypot(rest[0] - named[0], rest[1] - named[1]) * 1000,
     fromAnswerMm: answer ? Math.hypot(rest[0] - answer[0], rest[1] - answer[1]) * 1000 : Infinity,
@@ -177,6 +202,7 @@ describe("a thing let go with a named place is brought there (the lead's B1908, 
       expect(reads.filter((r) => r.offFelt > 0).map((r) => `${r.what} asked ${said(r.asked)}: ${r.offFelt} ticks`), "ways with the outline off the felt").toEqual([]);
       expect(reads.flatMap((r) => r.throughStanding.map((x) => `${r.what} asked ${said(r.asked)}: ${x}`)), "through a standing thing").toEqual([]);
       expect(reads.flatMap((r) => r.throughLying.map((x) => `${r.what} asked ${said(r.asked)}: ${x}`)), "through a lying thing on the way").toEqual([]);
+      expect(reads.flatMap((r) => r.downOnLying.map((x) => `${r.what} asked ${said(r.asked)} named ${said(r.named)}: ${x}`)), "straight down over its place, lower than the top of a lying thing").toEqual([]);
       expect(reads.filter((r) => r.falls !== 0 || r.rests !== 0).map((r) => `${r.what} asked ${said(r.asked)}: ${r.falls} falls, ${r.rests} rests`), "falls played ahead from the let-go to the rest").toEqual([]);
     });
     it(`seed ${seed}: the place named with no call (the made-up player's way): each rests within 10 mm of the table's answer for it`, () => {
@@ -191,6 +217,35 @@ describe("a thing let go with a named place is brought there (the lead's B1908, 
       expect(reads.filter((r) => !(r.fromAnswerMm <= REST_M * 1000)).map((r) => `${r.what} named ${said(r.named)} answered ${said(r.answer)} rests ${said(r.rest)} on the ${r.where}, ${r.fromAnswerMm.toFixed(1)} mm from the answer`), "let-goes that rest farther than 10 mm from the table's answer").toEqual([]);
       expect(reads.filter((r) => r.offFelt > 0).length, "ways with the outline off the felt").toBe(0);
       expect(reads.flatMap((r) => r.throughStanding.map((x) => `${r.what} named ${said(r.named)}: ${x}`)), "through a standing thing").toEqual([]);
+      expect(reads.filter((r) => r.falls !== 0 || r.rests !== 0).length, "let-goes with a fall played ahead").toBe(0);
+      expect(reads.flatMap((r) => r.downOnLying.map((x) => `${r.what} named ${said(r.named)}: ${x}`)), "straight down over its place, lower than the top of a lying thing").toEqual([]);
+    });
+    it(`seed ${seed}: a stack and a card named the middle of a stack of each man's money (the place named bare) do not come down inside a pile (B1951, 4)`, () => {
+      const men = SEAT_NAMES.filter((seat) => seat !== "You");
+      // Of each man's stacks on the table: his first, and the one that lies farthest from it.
+      const picks = men.flatMap((seat) => [0, 1].map((k) => (n: Made): [number, number] => {
+        const own = n.things.list.filter((g) => g.kind === "stack" && g.owner === seat && g.where === "table" && g.data.spot === "pile");
+        expect(own.length, `${seat}'s stacks on the table`).toBeGreaterThan(1);
+        const first = own[0]!;
+        const g = k === 0 ? first : own.reduce((a, b) => (Math.hypot(b.p[0] - first.p[0], b.p[2] - first.p[2]) > Math.hypot(a.p[0] - first.p[0], a.p[2] - first.p[2]) ? b : a), first);
+        return [g.p[0], g.p[2]];
+      }));
+      const reads = (["a stack", "a card"] as const).flatMap((what) => picks.map((pick) => letGoAt(seed, what, pick, false)));
+      const least = reads.reduce((a, r) => (r.pileGapMm < a.pileGapMm ? r : a), reads[0]!);
+      const farthest = reads.reduce((a, r) => (r.farMm > a.farMm ? r : a), reads[0]!);
+      const ms = reads.map((r) => r.stepMs).sort((a, b) => a - b);
+      console.log(
+        `MEASURED seed ${seed}, a stack and a card named the middle of a man's stack: ${reads.length} let-goes (${men.length} men, 2 stacks each); at rest the least gap to a man's pile ${least.pileGapMm.toFixed(2)} mm (${least.what} named ${said(least.named)} rests ${said(least.rest)}, ${least.pileWhich}); ` +
+          `inside a pile (gap 0) ${reads.filter((r) => r.pileGapMm <= 0).length}; let-goes that come straight down lower than a lying thing's top ${reads.filter((r) => r.downOnLying.length > 0).length}; through a lying thing on the way ${reads.reduce((s, r) => s + r.throughLying.length, 0)}; through a standing thing ${reads.reduce((s, r) => s + r.throughStanding.length, 0)}; ` +
+          `from the let-go's answer at rest the worst ${Math.max(...reads.map((r) => r.fromAnswerMm)).toFixed(2)} mm; from the named place the farthest ${farthest.farMm.toFixed(1)} mm (${farthest.what} named ${said(farthest.named)} rests ${said(farthest.rest)}); falls played ahead ${reads.reduce((s, r) => s + r.falls, 0)}, rests asked ${reads.reduce((s, r) => s + r.rests, 0)}; ` +
+          `the table's step on the tick of the let-go (Node, this machine; Headset: UNKNOWN): the middle ${ms[Math.floor(ms.length / 2)]!.toFixed(3)} ms, the worst ${ms[ms.length - 1]!.toFixed(3)} ms`,
+      );
+      expect(reads.filter((r) => !(r.pileGapMm > 0)).map((r) => `${r.what} named ${said(r.named)} rests ${said(r.rest)}: in ${r.pileWhich}`), "let-goes that rest inside a man's pile").toEqual([]);
+      expect(reads.flatMap((r) => r.downOnLying.map((x) => `${r.what} named ${said(r.named)}: ${x}`)), "straight down over its place, lower than the top of a lying thing").toEqual([]);
+      expect(reads.flatMap((r) => r.throughLying.map((x) => `${r.what} named ${said(r.named)}: ${x}`)), "through a lying thing on the way").toEqual([]);
+      expect(reads.flatMap((r) => r.throughStanding.map((x) => `${r.what} named ${said(r.named)}: ${x}`)), "through a standing thing").toEqual([]);
+      expect(reads.filter((r) => !(r.fromAnswerMm <= REST_M * 1000)).map((r) => `${r.what} named ${said(r.named)} answered ${said(r.answer)} rests ${said(r.rest)}`), "let-goes that rest farther than 10 mm from the let-go's answer").toEqual([]);
+      expect(reads.filter((r) => r.where !== "table" || r.offFelt > 0).length, "not at rest on the table, or a way off the felt").toBe(0);
       expect(reads.filter((r) => r.falls !== 0 || r.rests !== 0).length, "let-goes with a fall played ahead").toBe(0);
     });
   }

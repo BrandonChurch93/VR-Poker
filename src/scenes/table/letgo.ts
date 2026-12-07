@@ -640,7 +640,7 @@ export interface ReadAgainst {
   /** Which of `every` are low (the two cards of words). */
   low: number[];
 }
-export const standingFor = (list: readonly Thing[], except: ReadonlySet<string>, keptFree: readonly Flat[][], room: number, pilesStand = false): ReadAgainst => {
+export const standingFor = (list: readonly Thing[], except: ReadonlySet<string>, keptFree: readonly Flat[][], room: number, pilesStand: boolean | ((g: Thing) => boolean) = false): ReadAgainst => {
   const standing: Blocker[] = [];
   const from: number[] = [];
   for (const poly of keptFree) {
@@ -659,8 +659,9 @@ export const standingFor = (list: readonly Thing[], except: ReadonlySet<string>,
     // And with no room asked for, a pile bars a thing that is not flat (`pilesStand`; the lead's B1849, 2: "the
     // no-margin call reads stacks and piles as standing for a thing that is not flat, so every place it answers
     // is a place the let-go takes"): the keys were answered a place inside the outline of a man's stacks, which
-    // no slide reaches.
-    if (isFlat(g) && ((room === 0 && !pilesStand) || isLow(g.kind) || g.p[1] + halfOf(g) - groundAt(g.p[0], g.p[2]).y < LET_GO.pileM)) continue;
+    // no slide reaches. `pilesStand` given as a rule: the piles it names bar, the others do not (queries.ts,
+    // letGoPlace: a lying thing let go with a named place is read against the men's piles; B1951, 4).
+    if (isFlat(g) && ((room === 0 && !(typeof pilesStand === "function" ? pilesStand(g) : pilesStand)) || isLow(g.kind) || g.p[1] + halfOf(g) - groundAt(g.p[0], g.p[2]).y < LET_GO.pileM)) continue;
     // Its outline as it lies, kept while it lies so (landing.ts, keptOutlineOf; B1881, 1).
     standing.push(keptOutlineOf(g).stand);
     from.push(every.length - 1);

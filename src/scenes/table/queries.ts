@@ -352,7 +352,18 @@ export const fanRowOutline = (): Flat[] => {
   }
   return [[u0, v0], [u1, v0], [u1, v1], [u0, v1]].map(([a, b]): Flat => [a! * u[0] + b! * v[0], a! * u[1] + b! * v[1]]);
 };
-export const freePlaceNear = (things: ThingsSlice, id: string, at: readonly [number, number], roomM = 0, tally?: { rings: number; read: number }): [number, number] | null => {
+export const freePlaceNear = (things: ThingsSlice, id: string, at: readonly [number, number], roomM = 0, tally?: { rings: number; read: number }): [number, number] | null =>
+  placeNear(things, id, at, roomM, tally, false);
+/**
+ * The place the let-go takes for a named place (releaseTo): freePlaceNear's answer with no margin, but that a
+ * lying thing (a stack, a playing card) is read against the piles of every man but its own too (the lead's
+ * B1951 (4), Dec 6, 2026: "a stack named among a man's money does not come down inside a pile; the let-go's
+ * answer counts the men's piles as taken"). Its own man's piles and the pot are not read: a stack is laid on
+ * his own money and into the pot as before. MEASURED before it (tests/table.namedplace on 05322c1f): a stack
+ * and a card named the middle of a stack of each man's, 12 of 12 let-goes a seed rested inside his pile.
+ */
+export const letGoPlace = (things: ThingsSlice, id: string, at: readonly [number, number]): [number, number] | null => placeNear(things, id, at, 0, undefined, true);
+const placeNear = (things: ThingsSlice, id: string, at: readonly [number, number], roomM: number, tally: { rings: number; read: number } | undefined, menStand: boolean): [number, number] | null => {
   const room = Number.isFinite(roomM) && roomM > 0 ? roomM : 0;
   if (id === FAN_ID) {
     const held = playersFan(things);
@@ -381,7 +392,10 @@ export const freePlaceNear = (things: ThingsSlice, id: string, at: readonly [num
   // What the thing is read against, made once for every reading of this call (B1768, 2).
   // A thing that is not flat is read against the stacks and piles too (B1849, 2). Its own home is not: at its
   // home a thing stays (stepLetGoRest), and the keys' home lies nearer his own stacks than the rest gap.
-  const ready = standingFor(things.list, only, keptFree, room, !isFlat(t));
+  // For the let-go's answer a lying thing is read against the other men's piles (letGoPlace).
+  const own = t.owner ?? (typeof t.data.seat === "string" ? t.data.seat : "You");
+  const menPile = (g: Thing): boolean => g.owner !== null && g.owner !== own && g.data.spot === "pile";
+  const ready = standingFor(things.list, only, keptFree, room, isFlat(t) ? (menStand ? menPile : false) : true);
   let homeReady: typeof ready | null = isFlat(t) ? ready : null;
   const readyAtHome = (): typeof ready => (homeReady ??= standingFor(things.list, only, keptFree, room));
   const rankingHome = room > 0 ? null : rankingHomeFrom(things, t, at[0], at[1]);
@@ -441,8 +455,8 @@ export const freePlaceNear = (things: ThingsSlice, id: string, at: readonly [num
 export const LET_GO_TAKES_PLACE = true;
 /**
  * A hand lets the thing `id` go and names the place `at` it sends it to (B1908, 2). The place taken is the
- * one this file's own call answers for `at` (freePlaceNear with no margin): `at` itself where the thing may
- * lie there, else the free place nearest it. The thing goes there on a computed way (letgo.ts, sendTo) and
+ * one this file's own call answers for `at` (letGoPlace: freePlaceNear with no margin, the men's piles taken
+ * for a lying thing): `at` itself where the thing may lie there, else the free place nearest it. The thing goes there on a computed way (letgo.ts, sendTo) and
  * is laid turned about the upright as the hand had it; a playing card face down, unless its face looked up
  * in the hand (the fan's rule of release). False, with nothing written, for the fan, for a thing in no hand,
  * for a place that is no number or has no free place near: the caller lets it go as ever (release).
@@ -451,7 +465,7 @@ export const releaseTo = (things: ThingsSlice, id: string, at: readonly [number,
   if (id === FAN_ID || !Array.isArray(at) || !Number.isFinite(at[0]) || !Number.isFinite(at[1])) return false;
   const t = thingById(things, id);
   if (!t || t.heldBy === null) return false;
-  const place = freePlaceNear(things, id, [at[0], at[1]]);
+  const place = letGoPlace(things, id, [at[0], at[1]]);
   if (!place) return false;
   const faceUp = t.kind !== "card" || qTurn(t.q, [0, 1, 0])[1] > 0.6;
   return sendTo(things, t, place, qLying(yawOf(t.q), faceUp));
