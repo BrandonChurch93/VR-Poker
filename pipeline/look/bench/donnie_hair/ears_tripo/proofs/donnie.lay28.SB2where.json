@@ -1,0 +1,717 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/crown_along_share.py",
+ "box": [
+  1200,
+  690,
+  1270,
+  770
+ ],
+ "finePx": 1.0,
+ "broadPx": 10.0,
+ "hairPx": "lum under 100 and red under 140, worn in 3 px",
+ "stills": {
+  "his": {
+   "where": {
+    "pxWithNoPlainWay": 0,
+    "theirBox_x0_y0_x1_y1": null,
+    "theirShareOfTheBoxsChangeAlong": 0.0,
+    "theirShareOfTheBoxsWholeChange": 0.0,
+    "theirAlongShare": null,
+    "theirMeanLum": null,
+    "theirCountByBandOf10Lines": {
+     "690": 0,
+     "700": 0,
+     "710": 0,
+     "720": 0,
+     "730": 0,
+     "740": 0,
+     "750": 0,
+     "760": 0
+    },
+    "theirCountByBandOf10Columns": {
+     "1200": 0,
+     "1210": 0,
+     "1220": 0,
+     "1230": 0,
+     "1240": 0,
+     "1250": 0,
+     "1260": 0
+    },
+    "alongShareByBandOf10Lines": {
+     "690": [
+      0.0277,
+      567
+     ],
+     "700": [
+      0.0284,
+      532
+     ],
+     "710": [
+      0.0217,
+      484
+     ],
+     "720": [
+      0.0244,
+      437
+     ],
+     "730": [
+      0.0232,
+      399
+     ],
+     "740": [
+      0.0327,
+      372
+     ],
+     "750": [
+      0.0264,
+      318
+     ],
+     "760": [
+      0.0304,
+      234
+     ]
+    },
+    "alongShareByBandOf10Columns": {
+     "1200": [
+      null,
+      0
+     ],
+     "1210": [
+      0.2329,
+      140
+     ],
+     "1220": [
+      0.0302,
+      752
+     ],
+     "1230": [
+      0.0097,
+      784
+     ],
+     "1240": [
+      0.0067,
+      778
+     ],
+     "1250": [
+      0.0519,
+      593
+     ],
+     "1260": [
+      0.1001,
+      296
+     ]
+    },
+    "shareOfTheBoxsChangeAlongByBandOf10Lines": {
+     "690": 0.0753,
+     "700": 0.1732,
+     "710": 0.1049,
+     "720": 0.1071,
+     "730": 0.1431,
+     "740": 0.1937,
+     "750": 0.1509,
+     "760": 0.052
+    },
+    "painted": "his.noPlainWay.x6.png",
+    "paintedHow": "the box made 6 times larger (nearest), the px with no plain way outlined green"
+   },
+   "still": "his.rough.x3.rest.rest.png",
+   "stillSha256": "f5bdec70c808cbce1b6fbf0685adce3eb24052b65d70df8af67b2ffae72e0dce",
+   "hairPx": 3343,
+   "alongShare": 0.0266,
+   "hairPxWhereTheWayIsPlain": 3343,
+   "alongShare_whereTheWayIsPlain": 0.0266,
+   "fineOneWayness_weighedMean": 0.9619,
+   "meanSlopeStrength": 6.423
+  },
+  "landed": {
+   "where": {
+    "pxWithNoPlainWay": 220,
+    "theirBox_x0_y0_x1_y1": [
+     1252,
+     722,
+     1266,
+     753
+    ],
+    "theirShareOfTheBoxsChangeAlong": 0.0848,
+    "theirShareOfTheBoxsWholeChange": 0.0857,
+    "theirAlongShare": 0.0847,
+    "theirMeanLum": 12.46,
+    "theirCountByBandOf10Lines": {
+     "690": 0,
+     "700": 0,
+     "710": 0,
+     "720": 37,
+     "730": 106,
+     "740": 73,
+     "750": 4,
+     "760": 0
+    },
+    "theirCountByBandOf10Columns": {
+     "1200": 0,
+     "1210": 0,
+     "1220": 0,
+     "1230": 0,
+     "1240": 0,
+     "1250": 131,
+     "1260": 89
+    },
+    "alongShareByBandOf10Lines": {
+     "690": [
+      0.0325,
+      590
+     ],
+     "700": [
+      0.0573,
+      548
+     ],
+     "710": [
+      0.0534,
+      494
+     ],
+     "720": [
+      0.0724,
+      469
+     ],
+     "730": [
+      0.1076,
+      475
+     ],
+     "740": [
+      0.0998,
+      444
+     ],
+     "750": [
+      0.1678,
+      356
+     ],
+     "760": [
+      0.1255,
+      301
+     ]
+    },
+    "alongShareByBandOf10Columns": {
+     "1200": [
+      0.9048,
+      1
+     ],
+     "1210": [
+      0.045,
+      206
+     ],
+     "1220": [
+      0.0852,
+      793
+     ],
+     "1230": [
+      0.0913,
+      800
+     ],
+     "1240": [
+      0.0767,
+      791
+     ],
+     "1250": [
+      0.0962,
+      655
+     ],
+     "1260": [
+      0.1044,
+      431
+     ]
+    },
+    "shareOfTheBoxsChangeAlongByBandOf10Lines": {
+     "690": 0.0521,
+     "700": 0.0931,
+     "710": 0.094,
+     "720": 0.1109,
+     "730": 0.2588,
+     "740": 0.0718,
+     "750": 0.2511,
+     "760": 0.0682
+    },
+    "painted": "landed.noPlainWay.x6.png",
+    "paintedHow": "the box made 6 times larger (nearest), the px with no plain way outlined green"
+   },
+   "still": "landed.rough.x3.rest.rest.png",
+   "stillSha256": "8ebc0c7aa5ec54792a9a5903eb2a56919176077a360334067eafdf380d2b7544",
+   "hairPx": 3677,
+   "alongShare": 0.0856,
+   "hairPxWhereTheWayIsPlain": 3457,
+   "alongShare_whereTheWayIsPlain": 0.0857,
+   "fineOneWayness_weighedMean": 0.8436,
+   "meanSlopeStrength": 5.571
+  },
+  "sa4fhr97": {
+   "where": {
+    "pxWithNoPlainWay": 213,
+    "theirBox_x0_y0_x1_y1": [
+     1252,
+     722,
+     1266,
+     754
+    ],
+    "theirShareOfTheBoxsChangeAlong": 0.186,
+    "theirShareOfTheBoxsWholeChange": 0.0256,
+    "theirAlongShare": 0.2991,
+    "theirMeanLum": 5.17,
+    "theirCountByBandOf10Lines": {
+     "690": 0,
+     "700": 0,
+     "710": 0,
+     "720": 39,
+     "730": 95,
+     "740": 69,
+     "750": 10,
+     "760": 0
+    },
+    "theirCountByBandOf10Columns": {
+     "1200": 0,
+     "1210": 0,
+     "1220": 0,
+     "1230": 0,
+     "1240": 0,
+     "1250": 152,
+     "1260": 61
+    },
+    "alongShareByBandOf10Lines": {
+     "690": [
+      0.0227,
+      590
+     ],
+     "700": [
+      0.0253,
+      548
+     ],
+     "710": [
+      0.0249,
+      494
+     ],
+     "720": [
+      0.038,
+      469
+     ],
+     "730": [
+      0.0497,
+      475
+     ],
+     "740": [
+      0.051,
+      444
+     ],
+     "750": [
+      0.0672,
+      356
+     ],
+     "760": [
+      0.1141,
+      301
+     ]
+    },
+    "alongShareByBandOf10Columns": {
+     "1200": [
+      0.9944,
+      1
+     ],
+     "1210": [
+      0.05,
+      206
+     ],
+     "1220": [
+      0.0472,
+      793
+     ],
+     "1230": [
+      0.0194,
+      800
+     ],
+     "1240": [
+      0.0212,
+      791
+     ],
+     "1250": [
+      0.076,
+      655
+     ],
+     "1260": [
+      0.0606,
+      431
+     ]
+    },
+    "shareOfTheBoxsChangeAlongByBandOf10Lines": {
+     "690": 0.0602,
+     "700": 0.0684,
+     "710": 0.1256,
+     "720": 0.1454,
+     "730": 0.2352,
+     "740": 0.1133,
+     "750": 0.1523,
+     "760": 0.0996
+    },
+    "painted": "sa4fhr97.noPlainWay.x6.png",
+    "paintedHow": "the box made 6 times larger (nearest), the px with no plain way outlined green"
+   },
+   "still": "sa4fhr97.rough.x3.rest.rest.png",
+   "stillSha256": "4b59b4aefc96ec91c79e491720e13deb29e44a0794f91be4d3b89216f2655278",
+   "hairPx": 3677,
+   "alongShare": 0.0411,
+   "hairPxWhereTheWayIsPlain": 3464,
+   "alongShare_whereTheWayIsPlain": 0.0344,
+   "fineOneWayness_weighedMean": 0.9395,
+   "meanSlopeStrength": 4.843
+  },
+  "ft5": {
+   "where": {
+    "pxWithNoPlainWay": 125,
+    "theirBox_x0_y0_x1_y1": [
+     1255,
+     725,
+     1265,
+     750
+    ],
+    "theirShareOfTheBoxsChangeAlong": 0.309,
+    "theirShareOfTheBoxsWholeChange": 0.0723,
+    "theirAlongShare": 0.1409,
+    "theirMeanLum": 8.1,
+    "theirCountByBandOf10Lines": {
+     "690": 0,
+     "700": 0,
+     "710": 0,
+     "720": 12,
+     "730": 70,
+     "740": 43,
+     "750": 0,
+     "760": 0
+    },
+    "theirCountByBandOf10Columns": {
+     "1200": 0,
+     "1210": 0,
+     "1220": 0,
+     "1230": 0,
+     "1240": 0,
+     "1250": 68,
+     "1260": 57
+    },
+    "alongShareByBandOf10Lines": {
+     "690": [
+      0.0222,
+      590
+     ],
+     "700": [
+      0.0197,
+      548
+     ],
+     "710": [
+      0.0145,
+      494
+     ],
+     "720": [
+      0.0243,
+      468
+     ],
+     "730": [
+      0.0427,
+      475
+     ],
+     "740": [
+      0.054,
+      444
+     ],
+     "750": [
+      0.0461,
+      356
+     ],
+     "760": [
+      0.0659,
+      301
+     ]
+    },
+    "alongShareByBandOf10Columns": {
+     "1200": [
+      0.1708,
+      1
+     ],
+     "1210": [
+      0.0462,
+      206
+     ],
+     "1220": [
+      0.0339,
+      793
+     ],
+     "1230": [
+      0.0121,
+      800
+     ],
+     "1240": [
+      0.0079,
+      791
+     ],
+     "1250": [
+      0.0428,
+      655
+     ],
+     "1260": [
+      0.0859,
+      430
+     ]
+    },
+    "shareOfTheBoxsChangeAlongByBandOf10Lines": {
+     "690": 0.0405,
+     "700": 0.106,
+     "710": 0.085,
+     "720": 0.065,
+     "730": 0.3022,
+     "740": 0.1816,
+     "750": 0.1278,
+     "760": 0.0918
+    },
+    "painted": "ft5.noPlainWay.x6.png",
+    "paintedHow": "the box made 6 times larger (nearest), the px with no plain way outlined green"
+   },
+   "still": "ft5.rough.x3.rest.rest.png",
+   "stillSha256": "a3a87279b991c6edf4449416bae2477f372bf773695e2ac365f8a673f44786d2",
+   "hairPx": 3676,
+   "alongShare": 0.033,
+   "hairPxWhereTheWayIsPlain": 3551,
+   "alongShare_whereTheWayIsPlain": 0.0246,
+   "fineOneWayness_weighedMean": 0.9527,
+   "meanSlopeStrength": 5.188
+  },
+  "lk9a8": {
+   "where": {
+    "pxWithNoPlainWay": 117,
+    "theirBox_x0_y0_x1_y1": [
+     1256,
+     726,
+     1266,
+     749
+    ],
+    "theirShareOfTheBoxsChangeAlong": 0.3613,
+    "theirShareOfTheBoxsWholeChange": 0.0843,
+    "theirAlongShare": 0.1539,
+    "theirMeanLum": 13.77,
+    "theirCountByBandOf10Lines": {
+     "690": 0,
+     "700": 0,
+     "710": 0,
+     "720": 10,
+     "730": 69,
+     "740": 38,
+     "750": 0,
+     "760": 0
+    },
+    "theirCountByBandOf10Columns": {
+     "1200": 0,
+     "1210": 0,
+     "1220": 0,
+     "1230": 0,
+     "1240": 0,
+     "1250": 53,
+     "1260": 64
+    },
+    "alongShareByBandOf10Lines": {
+     "690": [
+      0.0242,
+      590
+     ],
+     "700": [
+      0.0221,
+      548
+     ],
+     "710": [
+      0.0143,
+      494
+     ],
+     "720": [
+      0.03,
+      468
+     ],
+     "730": [
+      0.0483,
+      475
+     ],
+     "740": [
+      0.0714,
+      444
+     ],
+     "750": [
+      0.0406,
+      356
+     ],
+     "760": [
+      0.0622,
+      301
+     ]
+    },
+    "alongShareByBandOf10Columns": {
+     "1200": [
+      0.1625,
+      1
+     ],
+     "1210": [
+      0.0481,
+      206
+     ],
+     "1220": [
+      0.0341,
+      793
+     ],
+     "1230": [
+      0.0129,
+      800
+     ],
+     "1240": [
+      0.009,
+      791
+     ],
+     "1250": [
+      0.0426,
+      655
+     ],
+     "1260": [
+      0.1097,
+      430
+     ]
+    },
+    "shareOfTheBoxsChangeAlongByBandOf10Lines": {
+     "690": 0.0442,
+     "700": 0.0974,
+     "710": 0.0899,
+     "720": 0.0573,
+     "730": 0.3144,
+     "740": 0.2023,
+     "750": 0.1109,
+     "760": 0.0836
+    },
+    "painted": "lk9a8.noPlainWay.x6.png",
+    "paintedHow": "the box made 6 times larger (nearest), the px with no plain way outlined green"
+   },
+   "still": "lk9a8.rough.x3.rest.rest.png",
+   "stillSha256": "e34a046700e154938fd908c0dc5187d3a6a391017b4f21201b2430f6bad04e9e",
+   "hairPx": 3676,
+   "alongShare": 0.0359,
+   "hairPxWhereTheWayIsPlain": 3559,
+   "alongShare_whereTheWayIsPlain": 0.0251,
+   "fineOneWayness_weighedMean": 0.9495,
+   "meanSlopeStrength": 5.232
+  },
+  "lk9a16": {
+   "where": {
+    "pxWithNoPlainWay": 106,
+    "theirBox_x0_y0_x1_y1": [
+     1257,
+     728,
+     1267,
+     748
+    ],
+    "theirShareOfTheBoxsChangeAlong": 0.4145,
+    "theirShareOfTheBoxsWholeChange": 0.0775,
+    "theirAlongShare": 0.217,
+    "theirMeanLum": 23.54,
+    "theirCountByBandOf10Lines": {
+     "690": 0,
+     "700": 0,
+     "710": 0,
+     "720": 5,
+     "730": 66,
+     "740": 35,
+     "750": 0,
+     "760": 0
+    },
+    "theirCountByBandOf10Columns": {
+     "1200": 0,
+     "1210": 0,
+     "1220": 0,
+     "1230": 0,
+     "1240": 0,
+     "1250": 35,
+     "1260": 71
+    },
+    "alongShareByBandOf10Lines": {
+     "690": [
+      0.0228,
+      590
+     ],
+     "700": [
+      0.0215,
+      548
+     ],
+     "710": [
+      0.0167,
+      494
+     ],
+     "720": [
+      0.0357,
+      468
+     ],
+     "730": [
+      0.0614,
+      475
+     ],
+     "740": [
+      0.0904,
+      444
+     ],
+     "750": [
+      0.0394,
+      356
+     ],
+     "760": [
+      0.0596,
+      301
+     ]
+    },
+    "alongShareByBandOf10Columns": {
+     "1200": [
+      0.1502,
+      1
+     ],
+     "1210": [
+      0.0501,
+      206
+     ],
+     "1220": [
+      0.0348,
+      793
+     ],
+     "1230": [
+      0.0135,
+      800
+     ],
+     "1240": [
+      0.0108,
+      791
+     ],
+     "1250": [
+      0.0392,
+      655
+     ],
+     "1260": [
+      0.1527,
+      430
+     ]
+    },
+    "shareOfTheBoxsChangeAlongByBandOf10Lines": {
+     "690": 0.0425,
+     "700": 0.0779,
+     "710": 0.1017,
+     "720": 0.0501,
+     "730": 0.3434,
+     "740": 0.2146,
+     "750": 0.0983,
+     "760": 0.0716
+    },
+    "painted": "lk9a16.noPlainWay.x6.png",
+    "paintedHow": "the box made 6 times larger (nearest), the px with no plain way outlined green"
+   },
+   "still": "lk9a16.rough.x3.rest.rest.png",
+   "stillSha256": "791b2f2178142a0b13feabfa6e392f45cc9b8335977ddc44c3e922a1b9c3ebbb",
+   "hairPx": 3676,
+   "alongShare": 0.0406,
+   "hairPxWhereTheWayIsPlain": 3570,
+   "alongShare_whereTheWayIsPlain": 0.0257,
+   "fineOneWayness_weighedMean": 0.9464,
+   "meanSlopeStrength": 5.359
+  }
+ }
+}

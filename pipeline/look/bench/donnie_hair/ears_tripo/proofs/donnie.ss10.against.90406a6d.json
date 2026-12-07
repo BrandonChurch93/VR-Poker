@@ -1,0 +1,83 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/two_heads_differ.py",
+ "a": {
+  "file": "/tmp/earp/iv2/donnie-head.rough.landed2.glb",
+  "sha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+  "bytes": 3530428
+ },
+ "b": {
+  "file": "/tmp/earp/d3/ss10.glb",
+  "sha256": "342efb70dab450a97e704628770df343111282c159d18b4a2d0c036ca56e0a23",
+  "bytes": 3530428
+ },
+ "points": [
+  6664,
+  6664
+ ],
+ "hairPointsInA": 1586,
+ "attributes": {
+  "COLOR_0": {
+   "same": true
+  },
+  "NORMAL": {
+   "same": true
+  },
+  "POSITION": {
+   "same": true
+  },
+  "TEXCOORD_0": {
+   "same": true
+  },
+  "_FLOW": {
+   "same": false,
+   "differ": 10,
+   "largest": 0.0025988295674324036,
+   "ofThoseHairPoints": 10,
+   "largestOnHair": 0.0025988295674324036
+  },
+  "_FLOWG": {
+   "same": false,
+   "differ": 9,
+   "largest": 0.7455711513757706,
+   "ofThoseHairPoints": 9,
+   "largestOnHair": 0.7455711513757706
+  },
+  "_PART": {
+   "same": true
+  },
+  "rows(indices)": {
+   "same": true
+  }
+ },
+ "shapes": {
+  "countA": 57,
+  "countB": 57,
+  "namesTheSame": true,
+  "differ": {}
+ },
+ "pictures": {
+  "donnie_clay_face-colour.rough": {
+   "same": true,
+   "sha256A": "383c5e5e388558e2",
+   "sha256B": "383c5e5e388558e2"
+  },
+  "donnie_clay_face-normal.rough": {
+   "same": true,
+   "sha256A": "a8cbd12f5590cb86",
+   "sha256B": "a8cbd12f5590cb86"
+  },
+  "donnie_clay_face-roughness.trial": {
+   "same": true,
+   "sha256A": "2f8a0e1fca6049c4",
+   "sha256B": "2f8a0e1fca6049c4"
+  }
+ },
+ "materialsTheSame": true,
+ "samplersAndTexturesTheSame": true,
+ "otherMeshes": {
+  "eyeball_L": "the same",
+  "eyeball_R": "the same",
+  "mouth": "the same"
+ },
+ "nodesTheSame": true
+}
