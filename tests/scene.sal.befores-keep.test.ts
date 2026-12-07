@@ -26,6 +26,19 @@
 //          every 4 to 28 ticks, 1 to 7 steps; the start asked for here lasts 6, and at 7 an idle of its own
 //          would begin between two of them). No step throws, the list is never over 16, and the row reads
 //          how many puppet steps after the cut the cut sip leaves the list. It reads; it sets no bar on that.
+//
+// WHY THE MOST STAYS 16 (the lead's B2743 and B2754, Dec 7, 2026). Row 2 reads that 15 starts in a row, each 3
+// puppet steps or less after the one before, drop a cut sip before 57 steps (21 steps after the cut at a
+// start on every step, 36 at every 2, 51 at every 3, 66 at every 4). COUNTED, a scratch count and not a row
+// (the world alone, each man's starts read and the list his count would keep worked out with no most):
+//   - the 1,000 ticks of the player's knocks (seed 1902) start Sal 51 times, Vince 3 times and Donnie once;
+//   - the three nights (seeds 2, 1987, 3; the list read): Vince at 57, the longest list 11, 11 and 9; Donnie
+//     at 46: 13, 15 and 21. Over 16 only for Donnie on seed 3, at 7 of his 621 starts (ticks 51,936; 82,424;
+//     82,436; 82,520; 82,676; 82,760; 88,636), where the most lets 1 to 5 starts go, each of them ended 383
+//     puppet steps or more before. Without the list read: Vince 11, 15, 11; Donnie 13, 13, 16;
+//   - a cut sip under its count's steps old among the starts the most lets go: 0, for both men, in the
+//     knocking and in all three nights; the most starts in a row each 3 steps or less after the last: 1.
+// 21 is the least that would keep every start of those nights. No cut sip is dropped, so 16 stands.
 import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
