@@ -1653,3 +1653,37 @@ describe("Donnie's doubled triangles that lie under the skin at rest stay under 
     });
   }
 });
+
+/**
+ * B2488 (3), row first: the ragged corners of Donnie's mouth at the page's widest speech (viseme_aa 1 + jawOpen 0.749) and the sliver
+ * inside the left corner at jawOpen 1, the look held on the player, from the seat with 26.3 handed to the page's camera. box_px_what.py
+ * names every px of a box round the mouth on one still by what the page draws there (held_px_trace.py's trace joined to
+ * doubled_rows_cover.py's page reading): another draw of the head file, a pair's row just in front of the skin, a row that lies under
+ * the skin at rest, the head's own lining (rows of draw head that own no texels), the skin. The px that are not the skin's front are
+ * joined into pieces; the largest piece that holds the lining or another draw is the mouth's opening itself.
+ * The row, this builder's own bar, 0 on each drawer: px drawn by a pair's row or by a row that lies under the skin at rest anywhere in
+ * the box, and px of the head's own lining in a piece that is not the opening. Those are rows of this head file drawn where its skin
+ * should stand; the mouth's piece, the teeth and the body are not counted. Both drawers are read and printed (B2072 (6a)).
+ * What the row cannot say: how the corner looks, what another camera or mix shows, and which light makes a skin px dark.
+ */
+describe("Donnie's mouth corners on the page: no row of the head file is drawn over its own skin beside the mouth's opening (B2488 (3))", () => {
+  const POSES = [["widest", "widestSpeech", "the page's widest speech"], ["jaw1", "jawOpen1", "jawOpen 1"]];
+  for (const tier of ["film", "rough"]) for (const [tag, mix, says] of POSES) {
+    it(`${tier}, ${says}, 26.3 from the seat, both drawers: 0 px by a pair's row, a row under the skin at rest, or the head's lining outside the opening, read on this head file`, () => {
+      const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex"), got = {};
+      for (const drawer of ["gl", "ss"]) {
+        const r = JSON.parse(readFileSync(`${DIR}/box_px_what_${tier}_${tag}_${drawer}.json`, "utf8"));
+        expect(r.head.sha256).toBe(own);
+        expect(r.mix).toBe(mix);
+        const opening = r.pieces.find((p) => p.pxByKind["the head's own lining"] || Object.keys(p.pxByKind).some((k) => k.startsWith("another draw")));
+        const pair = r.kinds["a pair's row"]?.px ?? 0, under = r.kinds["a row that lies under the skin at rest"]?.px ?? 0;
+        const lining = r.pieces.filter((p) => p !== opening).reduce((s, p) => s + (p.pxByKind["the head's own lining"] ?? 0), 0);
+        const beside = r.pieces.filter((p) => p !== opening && !Object.keys(p.pxByKind).every((k) => k.startsWith("another draw")));
+        got[drawer] = pair + under + lining;
+        console.log(`donnie tripo head, ${tier}, ${says}, drawer ${drawer}, box ${r.box}: ${pair} px by a pair's row, ${under} by a row that lies under the skin at rest, ${lining} of the head's own lining outside the opening (bar 0 in all); pieces beside the opening: ${beside.map((p) => `box ${p.box} ${p.px} px ${JSON.stringify(p.pxByKind)} black ${p.black}`).join("; ")}; the opening: box ${opening?.box} ${JSON.stringify(opening?.pxByKind)}; px with no triangle of the head ${r.kinds["no triangle"]?.px ?? 0}`);
+      }
+      expect(got.gl).toBe(0);
+      expect(got.ss).toBe(0);
+    });
+  }
+});
