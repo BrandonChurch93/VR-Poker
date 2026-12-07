@@ -1052,11 +1052,11 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
         const cM = capAt(px, py);
         const hw = (input.widthCaps * cM) / 2 / distanceM;
         const hh = (input.heightCaps * cM) / 2 / distanceM;
-        const cx = Math.max(fullView.x0 + hw, Math.min(fullView.x1 - hw, px));
-        const cy = Math.max(fullView.y0 + hh, Math.min(fullView.y1 - hh, py));
+        const cx = Math.max(heldBounds.x0 + hw, Math.min(heldBounds.x1 - hw, px));
+        const cy = Math.max(heldBounds.y0 + hh, Math.min(heldBounds.y1 - hh, py));
         const deg = (Math.hypot(Math.atan(cx) - Math.atan(px), Math.atan(cy) - Math.atan(py)) * 180) / Math.PI;
         if (deg > 0.9) return false;
-        return tryExactAt(cx, cy, fullView, 0, 0, 0, false, 0, false, true, false);
+        return tryExactAt(cx, cy, heldBounds, 0, 0, 0, false, 0, false, true, false);
       };
       const tryExactUnpadded = (): boolean => {
         if (!input.exactObstacles) return false;
@@ -1077,8 +1077,8 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
         const cM0 = capAt(px, py);
         const hw0 = (input.widthCaps * cM0) / 2 / distanceM;
         const hh0 = (input.heightCaps * cM0) / 2 / distanceM;
-        const clampX = Math.max(fullView.x0 + hw0, Math.min(fullView.x1 - hw0, px));
-        const clampY = Math.max(fullView.y0 + hh0, Math.min(fullView.y1 - hh0, py));
+        const clampX = Math.max(heldBounds.x0 + hw0, Math.min(heldBounds.x1 - hw0, px));
+        const clampY = Math.max(heldBounds.y0 + hh0, Math.min(heldBounds.y1 - hh0, py));
         const offsets: readonly [number, number][] = [
           [0, 0],
           [clampX - px, clampY - py],
@@ -1104,7 +1104,7 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
           const wM = input.widthCaps * cM;
           const hM = input.heightCaps * cM;
           const rTest = hangRectInto(basis, tx, ty, distanceM, wM / 2, hM / 2, tmpRect);
-          if (clearOfProjectedFast(fullView, exactProj, rTest, 0, 0, 0, true, 0, false, true, false) && clearsSteepYaw(tx, ty, cM)) {
+          if (clearOfProjectedFast(heldBounds, exactProj, rTest, 0, 0, 0, true, 0, false, true, false) && clearsSteepYaw(tx, ty, cM)) {
             best = { cost: 0, x: tx, y: ty };
             return true;
           }
@@ -1113,10 +1113,9 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
       };
       if (
         !tryExact(heldBounds, BASE_MARGIN, off0, cardOff0, true, BASE_MARGIN, true, true, true) &&
-        !tryExact(bounds, BASE_MARGIN, BASE_MARGIN, BASE_MARGIN, true, BASE_MARGIN, true, true, true) &&
-        !tryExact(bounds, BASE_MARGIN, 0, BASE_MARGIN, false, BASE_MARGIN, true, true, true) &&
-        !tryExact(bounds, 0, 0, 0, false, 0, false, true, false) &&
-        !tryExact(fullView, 0, 0, 0, false, 0, false, true, false) &&
+        !tryExact(heldBounds, BASE_MARGIN, BASE_MARGIN, BASE_MARGIN, true, BASE_MARGIN, true, true, true) &&
+        !tryExact(heldBounds, BASE_MARGIN, 0, BASE_MARGIN, false, BASE_MARGIN, true, true, true) &&
+        !tryExact(heldBounds, 0, 0, 0, false, 0, false, true, false) &&
         !tryExactUnpadded() &&
         !tryClampedExact()
       ) {
@@ -1135,7 +1134,6 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
         };
         for (const [edge, off, cardOff] of [
           [heldBounds, off0, cardOff0] as const,
-          [bounds, BASE_MARGIN, BASE_MARGIN] as const,
         ]) {
           for (let r = 1; r <= 2 && !best; r++) {
             for (let dy = -r; dy <= r; dy++) {
