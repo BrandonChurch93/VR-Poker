@@ -1,12 +1,12 @@
 {
  "tool": "pipeline/heads/donnie/tripo/box_px_what.py",
  "still": {
-  "file": "named.widest.gl.png",
-  "sha256": "a31d187579bfb92ead834320a3f5e92b65635f3847b13c6fef4c59033d3015e9"
+  "file": "rough.widest.gl.png",
+  "sha256": "dfc49e19507eba7bae5a984515548736234d44031a907de48fa211fda9d57017"
  },
  "head": {
   "file": "donnie-head.rough.glb",
-  "sha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+  "sha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
   "tier": "rough"
  },
  "camera": {
@@ -40,16 +40,16 @@
  "kinds": {
   "the skin": {
    "px": 12257,
-   "black": 913,
-   "dark": 2568,
-   "pale": 1084,
-   "lumUnderNearBlack": 1354,
-   "lumOfLitOrMore": 10525,
-   "litOrMoreOnRowsThatOwnTexels": 10525,
+   "black": 649,
+   "dark": 1636,
+   "pale": 2134,
+   "lumUnderNearBlack": 1033,
+   "lumOfLitOrMore": 10861,
+   "litOrMoreOnRowsThatOwnTexels": 10861,
    "meanColour": [
-    195.9,
-    125.3,
-    99.4
+    208.5,
+    143.7,
+    115.4
    ],
    "rowsWithTheMostPx": {
     "2680": 170,
@@ -61,20 +61,20 @@
     "2822": 127,
     "482": 125
    },
-   "meanDrawnLumOverThePaints": 0.905
+   "meanDrawnLumOverThePaints": 1.025
   },
   "another draw: mouth": {
    "px": 4496,
-   "black": 3960,
-   "dark": 4219,
+   "black": 3959,
+   "dark": 4215,
    "pale": 184,
    "lumUnderNearBlack": 4034,
-   "lumOfLitOrMore": 380,
+   "lumOfLitOrMore": 382,
    "litOrMoreOnRowsThatOwnTexels": 0,
    "meanColour": [
-    21.4,
-    14.7,
-    12.2
+    21.6,
+    14.9,
+    12.4
    ],
    "rowsWithTheMostPx": {
     "329": 222,
@@ -90,16 +90,16 @@
   },
   "the head's own lining": {
    "px": 1971,
-   "black": 1869,
-   "dark": 1908,
-   "pale": 2,
-   "lumUnderNearBlack": 1874,
-   "lumOfLitOrMore": 85,
+   "black": 1855,
+   "dark": 1890,
+   "pale": 33,
+   "lumUnderNearBlack": 1861,
+   "lumOfLitOrMore": 93,
    "litOrMoreOnRowsThatOwnTexels": 0,
    "meanColour": [
-    9.7,
-    5.7,
-    4.5
+    11.2,
+    7.6,
+    6.2
    ],
    "rowsWithTheMostPx": {
     "8901": 217,
@@ -111,20 +111,20 @@
     "8899": 104,
     "8907": 99
    },
-   "meanDrawnLumOverThePaints": 0.045
+   "meanDrawnLumOverThePaints": 0.058
   },
   "a pair's row": {
    "px": 358,
    "black": 288,
-   "dark": 319,
-   "pale": 0,
-   "lumUnderNearBlack": 290,
-   "lumOfLitOrMore": 60,
+   "dark": 308,
+   "pale": 1,
+   "lumUnderNearBlack": 288,
+   "lumOfLitOrMore": 65,
    "litOrMoreOnRowsThatOwnTexels": 0,
    "meanColour": [
-    32.7,
-    16.4,
-    12.3
+    37.8,
+    23.0,
+    17.6
    ],
    "rowsWithTheMostPx": {
     "8974": 105,
@@ -136,20 +136,20 @@
     "8972": 14,
     "8977": 14
    },
-   "meanDrawnLumOverThePaints": 0.137
+   "meanDrawnLumOverThePaints": 0.18
   },
   "a skin row from under the skin at rest, no skin close behind": {
    "px": 240,
-   "black": 37,
+   "black": 18,
    "dark": 99,
-   "pale": 4,
-   "lumUnderNearBlack": 67,
-   "lumOfLitOrMore": 151,
-   "litOrMoreOnRowsThatOwnTexels": 151,
+   "pale": 63,
+   "lumUnderNearBlack": 27,
+   "lumOfLitOrMore": 174,
+   "litOrMoreOnRowsThatOwnTexels": 174,
    "meanColour": [
-    154.5,
-    97.1,
-    75.7
+    170.9,
+    118.8,
+    96.1
    ],
    "rowsWithTheMostPx": {
     "2249": 28,
@@ -161,7 +161,7 @@
     "2434": 11,
     "1095": 9
    },
-   "meanDrawnLumOverThePaints": 0.726
+   "meanDrawnLumOverThePaints": 0.87
   },
   "no triangle": {
    "px": 143,
@@ -183,16 +183,16 @@
   },
   "a row that lies under the skin at rest": {
    "px": 85,
-   "black": 19,
-   "dark": 51,
-   "pale": 2,
-   "lumUnderNearBlack": 24,
-   "lumOfLitOrMore": 41,
-   "litOrMoreOnRowsThatOwnTexels": 37,
+   "black": 11,
+   "dark": 44,
+   "pale": 16,
+   "lumUnderNearBlack": 14,
+   "lumOfLitOrMore": 61,
+   "litOrMoreOnRowsThatOwnTexels": 57,
    "meanColour": [
-    128.9,
-    68.4,
-    53.3
+    156.8,
+    100.7,
+    80.9
    ],
    "rowsWithTheMostPx": {
     "1095": 32,
@@ -204,26 +204,26 @@
     "3803": 3,
     "1250": 3
    },
-   "meanDrawnLumOverThePaints": 0.563
+   "meanDrawnLumOverThePaints": 0.782
   }
  },
  "blackPxByKind": {
-  "another draw: mouth": 3960,
-  "the head's own lining": 1869,
-  "the skin": 913,
+  "another draw: mouth": 3959,
+  "the head's own lining": 1855,
+  "the skin": 649,
   "a pair's row": 288,
   "no triangle": 80,
-  "a skin row from under the skin at rest, no skin close behind": 37,
-  "a row that lies under the skin at rest": 19
+  "a skin row from under the skin at rest, no skin close behind": 18,
+  "a row that lies under the skin at rest": 11
  },
  "darkPxByKind": {
-  "another draw: mouth": 4219,
-  "the skin": 2568,
-  "the head's own lining": 1908,
-  "a pair's row": 319,
+  "another draw: mouth": 4215,
+  "the head's own lining": 1890,
+  "the skin": 1636,
+  "a pair's row": 308,
   "no triangle": 143,
   "a skin row from under the skin at rest, no skin close behind": 99,
-  "a row that lies under the skin at rest": 51
+  "a row that lies under the skin at rest": 44
  },
  "trianglesThatOwnTexels": 7241,
  "pxNotTheSkinsFront": [
@@ -233,9 +233,9 @@
     573
    ],
    "colour": [
-    109,
-    35,
-    26
+    162,
+    74,
+    53
    ],
    "what": "a row that lies under the skin at rest",
    "row": 3843,
@@ -247,9 +247,9 @@
     574
    ],
    "colour": [
-    53,
-    16,
-    9
+    90,
+    40,
+    26
    ],
    "what": "a row that lies under the skin at rest",
    "row": 2669,
@@ -261,9 +261,9 @@
     575
    ],
    "colour": [
-    46,
-    13,
-    7
+    79,
+    34,
+    21
    ],
    "what": "a row that lies under the skin at rest",
    "row": 2669,
@@ -275,9 +275,9 @@
     575
    ],
    "colour": [
-    55,
-    17,
-    10
+    92,
+    41,
+    26
    ],
    "what": "a row that lies under the skin at rest",
    "row": 2669,
@@ -289,9 +289,9 @@
     576
    ],
    "colour": [
-    39,
-    10,
-    5
+    68,
+    28,
+    17
    ],
    "what": "a row that lies under the skin at rest",
    "row": 2669,
@@ -303,9 +303,9 @@
     576
    ],
    "colour": [
-    49,
-    14,
-    8
+    82,
+    36,
+    23
    ],
    "what": "a row that lies under the skin at rest",
    "row": 2669,
@@ -317,9 +317,9 @@
     576
    ],
    "colour": [
-    100,
-    32,
-    23
+    158,
+    72,
+    51
    ],
    "what": "a row that lies under the skin at rest",
    "row": 3843,
@@ -331,9 +331,9 @@
     577
    ],
    "colour": [
-    32,
-    7,
-    4
+    57,
+    23,
+    13
    ],
    "what": "a row that lies under the skin at rest",
    "row": 2669,
@@ -345,9 +345,9 @@
     577
    ],
    "colour": [
-    41,
-    11,
-    6
+    71,
+    30,
+    18
    ],
    "what": "a row that lies under the skin at rest",
    "row": 2669,
@@ -359,9 +359,9 @@
     578
    ],
    "colour": [
-    29,
-    5,
-    3
+    99,
+    37,
+    25
    ],
    "what": "a row that lies under the skin at rest",
    "row": 6364,
@@ -373,9 +373,9 @@
     578
    ],
    "colour": [
-    23,
-    3,
-    2
+    43,
+    11,
+    6
    ],
    "what": "a row that lies under the skin at rest",
    "row": 6363,
@@ -387,9 +387,9 @@
     578
    ],
    "colour": [
-    40,
-    8,
-    5
+    68,
+    25,
+    16
    ],
    "what": "a row that lies under the skin at rest",
    "row": 2669,
@@ -401,9 +401,9 @@
     579
    ],
    "colour": [
-    34,
-    6,
-    4
+    103,
+    38,
+    27
    ],
    "what": "a row that lies under the skin at rest",
    "row": 6363,
@@ -415,9 +415,9 @@
     579
    ],
    "colour": [
-    6,
-    0,
-    0
+    41,
+    10,
+    6
    ],
    "what": "a row that lies under the skin at rest",
    "row": 6363,
@@ -429,9 +429,9 @@
     579
    ],
    "colour": [
-    102,
-    29,
-    22
+    162,
+    66,
+    49
    ],
    "what": "a row that lies under the skin at rest",
    "row": 6363,
@@ -443,9 +443,9 @@
     579
    ],
    "colour": [
-    147,
-    49,
-    39
+    209,
+    104,
+    79
    ],
    "what": "a row that lies under the skin at rest",
    "row": 3841,
@@ -457,9 +457,9 @@
     580
    ],
    "colour": [
-    109,
-    32,
-    25
+    175,
+    76,
+    57
    ],
    "what": "a row that lies under the skin at rest",
    "row": 6363,
@@ -471,9 +471,9 @@
     582
    ],
    "colour": [
-    29,
-    6,
-    3
+    51,
+    20,
+    11
    ],
    "what": "a row that lies under the skin at rest",
    "row": 8967,
@@ -485,9 +485,9 @@
     583
    ],
    "colour": [
-    44,
-    13,
-    7
+    75,
+    32,
+    20
    ],
    "what": "a row that lies under the skin at rest",
    "row": 8967,
@@ -499,9 +499,9 @@
     584
    ],
    "colour": [
-    143,
-    59,
-    42
+    179,
+    91,
+    65
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -513,9 +513,9 @@
     584
    ],
    "colour": [
-    138,
-    53,
-    39
+    180,
+    89,
+    64
    ],
    "what": "a row that lies under the skin at rest",
    "row": 3843,
@@ -527,9 +527,9 @@
     584
    ],
    "colour": [
-    178,
-    89,
-    66
+    220,
+    144,
+    110
    ],
    "what": "a row that lies under the skin at rest",
    "row": 5769,
@@ -541,9 +541,9 @@
     585
    ],
    "colour": [
-    123,
-    50,
-    35
+    161,
+    81,
+    57
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -555,9 +555,9 @@
     585
    ],
    "colour": [
-    75,
-    26,
-    17
+    118,
+    56,
+    37
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -569,9 +569,9 @@
     585
    ],
    "colour": [
-    108,
-    41,
-    28
+    145,
+    68,
+    47
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -583,9 +583,9 @@
     585
    ],
    "colour": [
-    240,
-    156,
-    126
+    255,
+    200,
+    174
    ],
    "what": "a row that lies under the skin at rest",
    "row": 3938,
@@ -597,9 +597,9 @@
     586
    ],
    "colour": [
-    134,
-    57,
-    40
+    171,
+    90,
+    63
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -611,9 +611,9 @@
     586
    ],
    "colour": [
-    86,
-    31,
-    21
+    131,
+    65,
+    44
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -625,9 +625,9 @@
     586
    ],
    "colour": [
-    76,
-    27,
-    18
+    119,
+    57,
+    38
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -639,9 +639,9 @@
     586
    ],
    "colour": [
-    115,
-    45,
-    32
+    151,
+    74,
+    51
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -653,9 +653,9 @@
     587
    ],
    "colour": [
-    186,
-    102,
-    76
+    217,
+    140,
+    107
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -667,9 +667,9 @@
     587
    ],
    "colour": [
-    98,
-    37,
-    25
+    146,
+    75,
+    51
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -681,9 +681,9 @@
     587
    ],
    "colour": [
-    86,
-    31,
-    21
+    132,
+    65,
+    44
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -695,9 +695,9 @@
     587
    ],
    "colour": [
-    77,
-    27,
-    18
+    120,
+    58,
+    38
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -709,9 +709,9 @@
     587
    ],
    "colour": [
-    101,
-    37,
-    26
+    144,
+    68,
+    47
    ],
    "what": "a row that lies under the skin at rest",
    "row": 3844,
@@ -723,9 +723,9 @@
     588
    ],
    "colour": [
-    216,
-    130,
-    100
+    240,
+    172,
+    139
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -737,9 +737,9 @@
     588
    ],
    "colour": [
-    173,
-    94,
-    71
+    212,
+    139,
+    107
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -751,9 +751,9 @@
     588
    ],
    "colour": [
-    97,
-    37,
-    25
+    146,
+    75,
+    51
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -765,9 +765,9 @@
     588
    ],
    "colour": [
-    87,
-    32,
-    21
+    133,
+    66,
+    44
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -779,9 +779,9 @@
     588
    ],
    "colour": [
-    73,
-    25,
-    17
+    115,
+    54,
+    36
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -793,9 +793,9 @@
     589
    ],
    "colour": [
-    228,
-    144,
-    112
+    244,
+    179,
+    147
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -807,9 +807,9 @@
     589
    ],
    "colour": [
-    214,
-    128,
-    99
+    241,
+    176,
+    145
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -821,9 +821,9 @@
     589
    ],
    "colour": [
-    169,
-    92,
-    69
+    209,
+    136,
+    103
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -835,9 +835,9 @@
     589
    ],
    "colour": [
-    97,
-    37,
-    25
+    146,
+    75,
+    51
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -849,9 +849,9 @@
     589
    ],
    "colour": [
-    87,
-    32,
-    21
+    133,
+    66,
+    45
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -863,9 +863,9 @@
     589
    ],
    "colour": [
-    133,
-    58,
-    40
+    164,
+    85,
+    59
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -877,9 +877,9 @@
     590
    ],
    "colour": [
-    235,
-    154,
-    122
+    249,
+    188,
+    158
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -891,9 +891,9 @@
     590
    ],
    "colour": [
-    233,
-    150,
-    120
+    252,
+    195,
+    168
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -905,9 +905,9 @@
     590
    ],
    "colour": [
-    210,
-    124,
-    96
+    239,
+    173,
+    141
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -919,9 +919,9 @@
     590
    ],
    "colour": [
-    165,
-    89,
-    67
+    206,
+    133,
+    101
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -933,9 +933,9 @@
     590
    ],
    "colour": [
-    97,
-    37,
-    25
+    146,
+    75,
+    51
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -947,9 +947,9 @@
     590
    ],
    "colour": [
-    87,
-    32,
-    22
+    134,
+    67,
+    45
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -961,9 +961,9 @@
     591
    ],
    "colour": [
-    207,
-    121,
-    93
+    237,
+    170,
+    138
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -975,9 +975,9 @@
     591
    ],
    "colour": [
-    162,
-    87,
-    65
+    203,
+    130,
+    98
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -989,9 +989,9 @@
     591
    ],
    "colour": [
-    183,
-    96,
-    68
+    201,
+    118,
+    85
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1095,
@@ -1003,9 +1003,9 @@
     603
    ],
    "colour": [
-    253,
-    188,
-    160
+    255,
+    213,
+    192
    ],
    "what": "a row that lies under the skin at rest",
    "row": 3803,
@@ -1017,9 +1017,9 @@
     604
    ],
    "colour": [
-    254,
-    186,
-    159
+    255,
+    216,
+    197
    ],
    "what": "a row that lies under the skin at rest",
    "row": 3803,
@@ -1032,8 +1032,8 @@
    ],
    "colour": [
     255,
-    194,
-    167
+    214,
+    194
    ],
    "what": "a row that lies under the skin at rest",
    "row": 3803,
@@ -1045,9 +1045,9 @@
     613
    ],
    "colour": [
-    210,
-    117,
-    90
+    242,
+    175,
+    143
    ],
    "what": "a row that lies under the skin at rest",
    "row": 8976,
@@ -1059,9 +1059,9 @@
     614
    ],
    "colour": [
-    208,
-    115,
-    88
+    240,
+    173,
+    141
    ],
    "what": "a row that lies under the skin at rest",
    "row": 8976,
@@ -1087,9 +1087,9 @@
     615
    ],
    "colour": [
-    247,
-    158,
-    131
+    255,
+    205,
+    182
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1250,
@@ -1101,9 +1101,9 @@
     615
    ],
    "colour": [
-    153,
-    71,
-    52
+    204,
+    125,
+    93
    ],
    "what": "a row that lies under the skin at rest",
    "row": 8976,
@@ -1143,9 +1143,9 @@
     616
    ],
    "colour": [
-    234,
-    139,
-    111
+    254,
+    192,
+    165
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1250,
@@ -1213,9 +1213,9 @@
     617
    ],
    "colour": [
-    215,
-    110,
-    85
+    246,
+    169,
+    139
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1250,
@@ -1269,9 +1269,9 @@
     618
    ],
    "colour": [
-    242,
-    132,
-    107
+    255,
+    186,
+    160
    ],
    "what": "a row that lies under the skin at rest",
    "row": 8976,
@@ -1283,9 +1283,9 @@
     620
    ],
    "colour": [
-    224,
-    118,
-    93
+    251,
+    176,
+    147
    ],
    "what": "a row that lies under the skin at rest",
    "row": 6451,
@@ -1297,9 +1297,9 @@
     621
    ],
    "colour": [
-    253,
-    164,
-    137
+    255,
+    208,
+    187
    ],
    "what": "a row that lies under the skin at rest",
    "row": 6457,
@@ -1311,9 +1311,9 @@
     623
    ],
    "colour": [
-    222,
-    129,
-    101
+    248,
+    184,
+    154
    ],
    "what": "a row that lies under the skin at rest",
    "row": 3991,
@@ -1326,8 +1326,8 @@
    ],
    "colour": [
     255,
-    169,
-    142
+    211,
+    191
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1237,
@@ -1340,8 +1340,8 @@
    ],
    "colour": [
     255,
-    167,
-    141
+    210,
+    190
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1237,
@@ -1354,8 +1354,8 @@
    ],
    "colour": [
     255,
-    158,
-    133
+    204,
+    184
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1237,
@@ -1368,8 +1368,8 @@
    ],
    "colour": [
     255,
-    166,
-    139
+    209,
+    189
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1237,
@@ -1381,9 +1381,9 @@
     631
    ],
    "colour": [
-    254,
-    156,
-    129
+    255,
+    203,
+    181
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1237,
@@ -1396,8 +1396,8 @@
    ],
    "colour": [
     255,
-    150,
-    126
+    199,
+    178
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1237,
@@ -1410,8 +1410,8 @@
    ],
    "colour": [
     255,
-    151,
-    126
+    200,
+    178
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1237,
@@ -1423,9 +1423,9 @@
     583
    ],
    "colour": [
-    167,
-    78,
-    56
+    192,
+    102,
+    74
    ],
    "what": "a pair's row",
    "row": 9004,
@@ -1437,9 +1437,9 @@
     584
    ],
    "colour": [
-    89,
-    30,
-    21
+    128,
+    53,
+    38
    ],
    "what": "a pair's row",
    "row": 8970,
@@ -1465,9 +1465,9 @@
     586
    ],
    "colour": [
-    96,
-    40,
-    26
+    109,
+    48,
+    31
    ],
    "what": "a pair's row",
    "row": 9004,
@@ -1493,9 +1493,9 @@
     587
    ],
    "colour": [
-    156,
-    76,
-    52
+    168,
+    87,
+    60
    ],
    "what": "a pair's row",
    "row": 8784,
@@ -1521,9 +1521,9 @@
     588
    ],
    "colour": [
-    164,
-    84,
-    58
+    172,
+    91,
+    63
    ],
    "what": "a pair's row",
    "row": 8782,
@@ -1549,9 +1549,9 @@
     588
    ],
    "colour": [
-    105,
-    46,
-    30
+    113,
+    51,
+    34
    ],
    "what": "a pair's row",
    "row": 8782,
@@ -1591,9 +1591,9 @@
     588
    ],
    "colour": [
-    110,
-    41,
-    28
+    145,
+    63,
+    44
    ],
    "what": "a pair's row",
    "row": 8973,
@@ -1605,9 +1605,9 @@
     589
    ],
    "colour": [
-    107,
-    49,
-    32
+    112,
+    53,
+    35
    ],
    "what": "a pair's row",
    "row": 8778,
@@ -1633,9 +1633,9 @@
     589
    ],
    "colour": [
-    156,
-    74,
-    54
+    202,
+    124,
+    91
    ],
    "what": "a pair's row",
    "row": 8778,
@@ -1647,9 +1647,9 @@
     589
    ],
    "colour": [
-    104,
-    36,
-    26
+    142,
+    59,
+    42
    ],
    "what": "a pair's row",
    "row": 8971,
@@ -1731,9 +1731,9 @@
     590
    ],
    "colour": [
-    149,
-    70,
-    51
+    195,
+    117,
+    85
    ],
    "what": "a pair's row",
    "row": 8778,
@@ -1815,9 +1815,9 @@
     591
    ],
    "colour": [
-    61,
-    16,
-    11
+    86,
+    29,
+    21
    ],
    "what": "a pair's row",
    "row": 8971,
@@ -1885,9 +1885,9 @@
     592
    ],
    "colour": [
-    110,
-    52,
-    34
+    111,
+    53,
+    35
    ],
    "what": "a pair's row",
    "row": 8778,
@@ -1969,9 +1969,9 @@
     592
    ],
    "colour": [
-    133,
-    55,
-    39
+    158,
+    74,
+    52
    ],
    "what": "a pair's row",
    "row": 8971,
@@ -1983,9 +1983,9 @@
     593
    ],
    "colour": [
-    220,
-    135,
-    103
+    241,
+    175,
+    142
    ],
    "what": "a pair's row",
    "row": 8780,
@@ -1997,9 +1997,9 @@
     593
    ],
    "colour": [
-    61,
-    16,
-    11
+    85,
+    28,
+    20
    ],
    "what": "a pair's row",
    "row": 8971,
@@ -2081,9 +2081,9 @@
     593
    ],
    "colour": [
-    84,
-    31,
-    20
+    103,
+    42,
+    28
    ],
    "what": "a pair's row",
    "row": 8971,
@@ -2095,9 +2095,9 @@
     594
    ],
    "colour": [
-    167,
-    81,
-    59
+    211,
+    134,
+    100
    ],
    "what": "a pair's row",
    "row": 8780,
@@ -2291,9 +2291,9 @@
     595
    ],
    "colour": [
-    128,
-    47,
-    34
+    157,
+    67,
+    48
    ],
    "what": "a pair's row",
    "row": 8972,
@@ -2459,9 +2459,9 @@
     596
    ],
    "colour": [
-    183,
-    104,
-    73
+    185,
+    106,
+    74
    ],
    "what": "a pair's row",
    "row": 8780,
@@ -2655,9 +2655,9 @@
     597
    ],
    "colour": [
-    139,
-    47,
-    37
+    188,
+    87,
+    66
    ],
    "what": "a pair's row",
    "row": 8974,
@@ -2781,9 +2781,9 @@
     597
    ],
    "colour": [
-    148,
-    66,
-    46
+    164,
+    79,
+    56
    ],
    "what": "a pair's row",
    "row": 8971,
@@ -2963,9 +2963,9 @@
     598
    ],
    "colour": [
-    96,
-    37,
-    25
+    109,
+    45,
+    30
    ],
    "what": "a pair's row",
    "row": 8972,
@@ -2977,9 +2977,9 @@
     599
    ],
    "colour": [
-    188,
-    110,
-    77
+    189,
+    112,
+    78
    ],
    "what": "a pair's row",
    "row": 8780,
@@ -3131,9 +3131,9 @@
     599
    ],
    "colour": [
-    154,
-    72,
-    50
+    166,
+    82,
+    57
    ],
    "what": "a pair's row",
    "row": 8972,
@@ -3145,9 +3145,9 @@
     600
    ],
    "colour": [
-    168,
-    81,
-    60
+    215,
+    138,
+    104
    ],
    "what": "a pair's row",
    "row": 8974,
@@ -3299,9 +3299,9 @@
     600
    ],
    "colour": [
-    117,
-    50,
-    34
+    125,
+    56,
+    38
    ],
    "what": "a pair's row",
    "row": 8975,
@@ -3468,8 +3468,8 @@
    ],
    "colour": [
     209,
-    134,
-    98
+    135,
+    99
    ],
    "what": "a pair's row",
    "row": 8777,
@@ -3481,9 +3481,9 @@
     602
    ],
    "colour": [
-    166,
-    79,
-    58
+    212,
+    134,
+    101
    ],
    "what": "a pair's row",
    "row": 8974,
@@ -3635,9 +3635,9 @@
     602
    ],
    "colour": [
-    186,
-    96,
-    70
+    194,
+    105,
+    76
    ],
    "what": "a pair's row",
    "row": 8975,
@@ -3817,9 +3817,9 @@
     603
    ],
    "colour": [
-    137,
-    61,
-    42
+    147,
+    69,
+    48
    ],
    "what": "a pair's row",
    "row": 8975,
@@ -3859,9 +3859,9 @@
     604
    ],
    "colour": [
-    221,
-    149,
-    113
+    222,
+    151,
+    114
    ],
    "what": "a pair's row",
    "row": 8777,
@@ -4055,9 +4055,9 @@
     605
    ],
    "colour": [
-    169,
-    81,
-    60
+    217,
+    140,
+    106
    ],
    "what": "a pair's row",
    "row": 8974,
@@ -4237,9 +4237,9 @@
     606
    ],
    "colour": [
-    230,
-    161,
-    126
+    231,
+    163,
+    127
    ],
    "what": "a pair's row",
    "row": 8777,
@@ -4419,9 +4419,9 @@
     607
    ],
    "colour": [
-    167,
-    80,
-    59
+    215,
+    137,
+    104
    ],
    "what": "a pair's row",
    "row": 8974,
@@ -4545,9 +4545,9 @@
     607
    ],
    "colour": [
-    184,
-    95,
-    68
+    197,
+    109,
+    79
    ],
    "what": "a pair's row",
    "row": 8975,
@@ -4699,9 +4699,9 @@
     608
    ],
    "colour": [
-    118,
-    51,
-    35
+    132,
+    62,
+    42
    ],
    "what": "a pair's row",
    "row": 8974,
@@ -4713,9 +4713,9 @@
     609
    ],
    "colour": [
-    173,
-    81,
-    60
+    220,
+    140,
+    107
    ],
    "what": "a pair's row",
    "row": 8777,
@@ -4853,9 +4853,9 @@
     610
    ],
    "colour": [
-    224,
-    132,
-    103
+    249,
+    188,
+    158
    ],
    "what": "a pair's row",
    "row": 8777,
@@ -4895,9 +4895,9 @@
     610
    ],
    "colour": [
-    238,
-    174,
-    139
+    239,
+    176,
+    142
    ],
    "what": "a pair's row",
    "row": 8777,
@@ -4909,9 +4909,9 @@
     610
    ],
    "colour": [
-    172,
-    83,
-    61
+    218,
+    142,
+    108
    ],
    "what": "a pair's row",
    "row": 8974,
@@ -5021,9 +5021,9 @@
     610
    ],
    "colour": [
-    126,
-    56,
-    38
+    142,
+    68,
+    47
    ],
    "what": "a pair's row",
    "row": 8974,
@@ -5035,9 +5035,9 @@
     611
    ],
    "colour": [
-    168,
-    80,
-    59
+    216,
+    139,
+    105
    ],
    "what": "a pair's row",
    "row": 8777,
@@ -5203,9 +5203,9 @@
     612
    ],
    "colour": [
-    167,
-    80,
-    59
+    215,
+    138,
+    104
    ],
    "what": "a pair's row",
    "row": 8777,
@@ -5273,9 +5273,9 @@
     612
    ],
    "colour": [
-    237,
-    172,
-    138
+    238,
+    175,
+    140
    ],
    "what": "a pair's row",
    "row": 8777,
@@ -5399,9 +5399,9 @@
     612
    ],
    "colour": [
-    115,
-    49,
-    33
+    134,
+    63,
+    43
    ],
    "what": "a pair's row",
    "row": 8974,
@@ -5413,9 +5413,9 @@
     613
    ],
    "colour": [
-    215,
-    123,
-    95
+    245,
+    180,
+    149
    ],
    "what": "a pair's row",
    "row": 8773,
@@ -5623,9 +5623,9 @@
     614
    ],
    "colour": [
-    203,
-    111,
-    84
+    238,
+    169,
+    136
    ],
    "what": "a pair's row",
    "row": 8773,
@@ -5805,9 +5805,9 @@
     614
    ],
    "colour": [
-    110,
-    46,
-    31
+    131,
+    61,
+    42
    ],
    "what": "a pair's row",
    "row": 8974,
@@ -5875,9 +5875,9 @@
     615
    ],
    "colour": [
-    230,
-    162,
-    127
+    233,
+    168,
+    132
    ],
    "what": "a pair's row",
    "row": 8777,
@@ -5987,9 +5987,9 @@
     616
    ],
    "colour": [
-    151,
-    69,
-    51
+    203,
+    124,
+    92
    ],
    "what": "a pair's row",
    "row": 8773,
@@ -6043,9 +6043,9 @@
     616
    ],
    "colour": [
-    209,
-    91,
-    73
+    245,
+    152,
+    124
    ],
    "what": "a pair's row",
    "row": 8977,
@@ -6057,9 +6057,9 @@
     617
    ],
    "colour": [
-    151,
-    69,
-    50
+    202,
+    123,
+    91
    ],
    "what": "a pair's row",
    "row": 8773,
@@ -6155,9 +6155,9 @@
     619
    ],
    "colour": [
-    146,
-    66,
-    48
+    198,
+    120,
+    88
    ],
    "what": "a pair's row",
    "row": 8773,
@@ -6183,9 +6183,9 @@
     619
    ],
    "colour": [
-    206,
-    100,
-    76
+    240,
+    156,
+    124
    ],
    "what": "a pair's row",
    "row": 8773,
@@ -6197,9 +6197,9 @@
     620
    ],
    "colour": [
-    145,
-    65,
-    48
+    197,
+    119,
+    87
    ],
    "what": "a pair's row",
    "row": 8773,
@@ -6225,9 +6225,9 @@
     620
    ],
    "colour": [
-    207,
-    99,
-    76
+    242,
+    159,
+    126
    ],
    "what": "a pair's row",
    "row": 8773,
@@ -6253,9 +6253,9 @@
     621
    ],
    "colour": [
-    212,
-    101,
-    78
+    245,
+    162,
+    130
    ],
    "what": "a pair's row",
    "row": 8773,
@@ -6267,9 +6267,9 @@
     622
    ],
    "colour": [
-    139,
-    62,
-    45
+    192,
+    114,
+    83
    ],
    "what": "a pair's row",
    "row": 8773,
@@ -6281,9 +6281,9 @@
     622
    ],
    "colour": [
-    217,
-    103,
-    81
+    249,
+    164,
+    134
    ],
    "what": "a pair's row",
    "row": 8773,
@@ -6295,9 +6295,9 @@
     623
    ],
    "colour": [
-    129,
-    57,
-    41
+    182,
+    104,
+    75
    ],
    "what": "a pair's row",
    "row": 8773,
@@ -6309,9 +6309,9 @@
     623
    ],
    "colour": [
-    222,
-    106,
-    83
+    251,
+    167,
+    137
    ],
    "what": "a pair's row",
    "row": 8773,
@@ -6323,9 +6323,9 @@
     624
    ],
    "colour": [
-    223,
-    106,
-    83
+    252,
+    166,
+    136
    ],
    "what": "a pair's row",
    "row": 8773,
@@ -6337,9 +6337,9 @@
     625
    ],
    "colour": [
-    236,
-    128,
-    101
+    255,
+    183,
+    155
    ],
    "what": "a pair's row",
    "row": 8773,
@@ -6351,9 +6351,9 @@
     626
    ],
    "colour": [
-    236,
-    128,
-    101
+    255,
+    184,
+    155
    ],
    "what": "a pair's row",
    "row": 8774,
@@ -6365,9 +6365,9 @@
     630
    ],
    "colour": [
-    251,
-    154,
-    125
+    255,
+    203,
+    179
    ],
    "what": "a pair's row",
    "row": 8771,
@@ -6379,9 +6379,9 @@
     633
    ],
    "colour": [
-    208,
-    89,
-    69
+    245,
+    150,
+    119
    ],
    "what": "a pair's row",
    "row": 8769,
@@ -6393,9 +6393,9 @@
     634
    ],
    "colour": [
-    206,
-    86,
-    66
+    244,
+    147,
+    116
    ],
    "what": "a pair's row",
    "row": 8769,
@@ -6407,9 +6407,9 @@
     635
    ],
    "colour": [
-    231,
-    113,
-    88
+    255,
+    173,
+    142
    ],
    "what": "a pair's row",
    "row": 8769,
@@ -6421,9 +6421,9 @@
     636
    ],
    "colour": [
-    242,
-    128,
-    101
+    255,
+    185,
+    157
    ],
    "what": "a pair's row",
    "row": 8769,
@@ -6433,48 +6433,49 @@
  "skinRowsFromUnderTheSkinByMmUnderItAtRest": {
   "0 to 2": {
    "px": 17,
-   "lit": 6,
-   "nearBlack": 10,
+   "lit": 7,
+   "nearBlack": 8,
    "boxOfTheLit": [
-    834,
-    599,
+    745,
+    579,
     853,
     623
    ],
    "meanColourOfTheLit": [
-    230.2,
-    136.3,
-    108.5
+    237.4,
+    171.0,
+    144.6
    ],
    "litRowsWithTheMostPx": {
     "1208": 5,
+    "6364": 1,
     "3991": 1
    }
   },
   "2 to 5": {
    "px": 131,
-   "lit": 53,
-   "nearBlack": 57,
+   "lit": 75,
+   "nearBlack": 19,
    "boxOfTheLit": [
     734,
-    591,
+    558,
     849,
     625
    ],
    "meanColourOfTheLit": [
-    245.8,
-    170.5,
-    142.0
+    214.4,
+    164.7,
+    143.3
    ],
    "litRowsWithTheMostPx": {
     "3803": 22,
+    "2670": 9,
     "1095": 9,
     "3800": 9,
     "1169": 6,
-    "1167": 4,
-    "4026": 1,
-    "3804": 1,
-    "1237": 1
+    "3766": 5,
+    "3842": 5,
+    "1167": 4
    }
   },
   "5 to 10": {
@@ -6488,9 +6489,9 @@
     628
    ],
    "meanColourOfTheLit": [
-    231.9,
-    148.6,
-    119.9
+    249.9,
+    193.8,
+    166.7
    ],
    "litRowsWithTheMostPx": {
     "1143": 4,
@@ -6561,15 +6562,15 @@
     "a pair's row": 297,
     "a row that lies under the skin at rest": 45
    },
-   "black": 6036,
-   "dark": 6368,
-   "pale": 185,
-   "lumUnderNearBlack": 6122,
+   "black": 6013,
+   "dark": 6336,
+   "pale": 217,
+   "lumUnderNearBlack": 6097,
    "lumUnderNearBlackByKind": {
     "another draw: mouth": 4034,
-    "the head's own lining": 1812,
-    "a pair's row": 252,
-    "a row that lies under the skin at rest": 24
+    "the head's own lining": 1799,
+    "a pair's row": 250,
+    "a row that lies under the skin at rest": 14
    },
    "rowsWithTheMostPx": {
     "a pair's row": {
@@ -6621,7 +6622,7 @@
    },
    "black": 94,
    "dark": 95,
-   "pale": 0,
+   "pale": 1,
    "lumUnderNearBlack": 94,
    "lumUnderNearBlackByKind": {
     "the head's own lining": 61,
@@ -6654,8 +6655,8 @@
     "the head's own lining": 3
    },
    "black": 6,
-   "dark": 33,
-   "pale": 0,
+   "dark": 26,
+   "pale": 2,
    "lumUnderNearBlack": 6,
    "lumUnderNearBlackByKind": {
     "a pair's row": 5,
@@ -6691,7 +6692,7 @@
    },
    "black": 0,
    "dark": 0,
-   "pale": 1,
+   "pale": 7,
    "lumUnderNearBlack": 0,
    "lumUnderNearBlackByKind": {},
    "rowsWithTheMostPx": {
@@ -6714,7 +6715,7 @@
    },
    "black": 0,
    "dark": 0,
-   "pale": 2,
+   "pale": 3,
    "lumUnderNearBlack": 0,
    "lumUnderNearBlackByKind": {},
    "rowsWithTheMostPx": {
@@ -6760,48 +6761,49 @@
  "skinRowsFromUnderTheSkinJoinedToTheOpeningByMmUnderItAtRest": {
   "0 to 2": {
    "px": 17,
-   "lit": 6,
-   "nearBlack": 10,
+   "lit": 7,
+   "nearBlack": 8,
    "boxOfTheLit": [
-    834,
-    599,
+    745,
+    579,
     853,
     623
    ],
    "meanColourOfTheLit": [
-    230.2,
-    136.3,
-    108.5
+    237.4,
+    171.0,
+    144.6
    ],
    "litRowsWithTheMostPx": {
     "1208": 5,
+    "6364": 1,
     "3991": 1
    }
   },
   "2 to 5": {
    "px": 131,
-   "lit": 53,
-   "nearBlack": 57,
+   "lit": 75,
+   "nearBlack": 19,
    "boxOfTheLit": [
     734,
-    591,
+    558,
     849,
     625
    ],
    "meanColourOfTheLit": [
-    245.8,
-    170.5,
-    142.0
+    214.4,
+    164.7,
+    143.3
    ],
    "litRowsWithTheMostPx": {
     "3803": 22,
+    "2670": 9,
     "1095": 9,
     "3800": 9,
     "1169": 6,
-    "1167": 4,
-    "4026": 1,
-    "3804": 1,
-    "1237": 1
+    "3766": 5,
+    "3842": 5,
+    "1167": 4
    }
   },
   "5 to 10": {
@@ -6815,9 +6817,9 @@
     628
    ],
    "meanColourOfTheLit": [
-    231.9,
-    148.6,
-    119.9
+    249.9,
+    193.8,
+    166.7
    ],
    "litRowsWithTheMostPx": {
     "1143": 4,

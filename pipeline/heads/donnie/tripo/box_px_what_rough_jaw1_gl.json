@@ -1,12 +1,12 @@
 {
  "tool": "pipeline/heads/donnie/tripo/box_px_what.py",
  "still": {
-  "file": "named.jaw1.gl.png",
-  "sha256": "78cd9e7240361bc2dc7b94ea764d52ce18560dc7510cd0e8e2cc1905f38856a6"
+  "file": "rough.jaw1.gl.png",
+  "sha256": "c5110b88f8a4341e4f2b726c83c7156b5629b690b73c25f0d42ab03ce4ddc490"
  },
  "head": {
   "file": "donnie-head.rough.glb",
-  "sha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+  "sha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
   "tier": "rough"
  },
  "camera": {
@@ -40,16 +40,16 @@
  "kinds": {
   "the skin": {
    "px": 22875,
-   "black": 1108,
-   "dark": 3529,
-   "pale": 3576,
-   "lumUnderNearBlack": 1639,
-   "lumOfLitOrMore": 20687,
-   "litOrMoreOnRowsThatOwnTexels": 20687,
+   "black": 922,
+   "dark": 2343,
+   "pale": 4514,
+   "lumUnderNearBlack": 1431,
+   "lumOfLitOrMore": 21018,
+   "litOrMoreOnRowsThatOwnTexels": 21018,
    "meanColour": [
-    205.6,
-    142.5,
-    114.7
+    212.4,
+    152.3,
+    123.1
    ],
    "rowsWithTheMostPx": {
     "498": 281,
@@ -61,20 +61,20 @@
     "76": 159,
     "2277": 156
    },
-   "meanDrawnLumOverThePaints": 0.965
+   "meanDrawnLumOverThePaints": 1.029
   },
   "another draw: mouth": {
    "px": 3304,
    "black": 2979,
-   "dark": 3061,
-   "pale": 164,
+   "dark": 3060,
+   "pale": 165,
    "lumUnderNearBlack": 3019,
-   "lumOfLitOrMore": 253,
+   "lumOfLitOrMore": 254,
    "litOrMoreOnRowsThatOwnTexels": 0,
    "meanColour": [
-    20.8,
-    15.5,
-    13.1
+    21.0,
+    15.8,
+    13.4
    ],
    "rowsWithTheMostPx": {
     "329": 182,
@@ -108,16 +108,16 @@
   },
   "the head's own lining": {
    "px": 1106,
-   "black": 1048,
-   "dark": 1057,
-   "pale": 1,
-   "lumUnderNearBlack": 1048,
-   "lumOfLitOrMore": 55,
+   "black": 1032,
+   "dark": 1054,
+   "pale": 29,
+   "lumUnderNearBlack": 1040,
+   "lumOfLitOrMore": 56,
    "litOrMoreOnRowsThatOwnTexels": 0,
    "meanColour": [
-    11.5,
-    7.2,
-    5.8
+    13.0,
+    9.4,
+    7.9
    ],
    "rowsWithTheMostPx": {
     "8909": 130,
@@ -129,20 +129,20 @@
     "8903": 67,
     "8837": 61
    },
-   "meanDrawnLumOverThePaints": 0.056
+   "meanDrawnLumOverThePaints": 0.071
   },
   "a skin row from under the skin at rest, no skin close behind": {
    "px": 169,
-   "black": 20,
-   "dark": 43,
-   "pale": 4,
-   "lumUnderNearBlack": 32,
-   "lumOfLitOrMore": 133,
-   "litOrMoreOnRowsThatOwnTexels": 133,
+   "black": 1,
+   "dark": 40,
+   "pale": 7,
+   "lumUnderNearBlack": 8,
+   "lumOfLitOrMore": 138,
+   "litOrMoreOnRowsThatOwnTexels": 138,
    "meanColour": [
-    167.5,
-    110.0,
-    83.0
+    176.2,
+    115.8,
+    87.3
    ],
    "rowsWithTheMostPx": {
     "2266": 35,
@@ -154,20 +154,20 @@
     "2249": 10,
     "6363": 8
    },
-   "meanDrawnLumOverThePaints": 0.761
+   "meanDrawnLumOverThePaints": 0.807
   },
   "a pair's row": {
    "px": 86,
-   "black": 60,
-   "dark": 71,
+   "black": 57,
+   "dark": 64,
    "pale": 0,
-   "lumUnderNearBlack": 62,
-   "lumOfLitOrMore": 22,
+   "lumUnderNearBlack": 60,
+   "lumOfLitOrMore": 23,
    "litOrMoreOnRowsThatOwnTexels": 0,
    "meanColour": [
-    52.7,
-    24.7,
-    18.7
+    62.2,
+    35.6,
+    27.4
    ],
    "rowsWithTheMostPx": {
     "8974": 41,
@@ -179,20 +179,20 @@
     "8779": 2,
     "8780": 2
    },
-   "meanDrawnLumOverThePaints": 0.212
+   "meanDrawnLumOverThePaints": 0.285
   },
   "a row that lies under the skin at rest": {
    "px": 6,
    "black": 1,
    "dark": 2,
-   "pale": 0,
-   "lumUnderNearBlack": 2,
+   "pale": 2,
+   "lumUnderNearBlack": 1,
    "lumOfLitOrMore": 4,
    "litOrMoreOnRowsThatOwnTexels": 2,
    "meanColour": [
-    170.0,
-    95.8,
-    78.7
+    188.8,
+    133.7,
+    114.7
    ],
    "rowsWithTheMostPx": {
     "3756": 1,
@@ -202,25 +202,25 @@
     "8977": 1,
     "7946": 1
    },
-   "meanDrawnLumOverThePaints": 0.773
+   "meanDrawnLumOverThePaints": 1.009
   }
  },
  "blackPxByKind": {
   "another draw: mouth": 2979,
-  "the skin": 1108,
-  "the head's own lining": 1048,
+  "the head's own lining": 1032,
+  "the skin": 922,
   "no triangle": 300,
-  "a pair's row": 60,
-  "a skin row from under the skin at rest, no skin close behind": 20,
+  "a pair's row": 57,
+  "a skin row from under the skin at rest, no skin close behind": 1,
   "a row that lies under the skin at rest": 1
  },
  "darkPxByKind": {
-  "the skin": 3529,
-  "another draw: mouth": 3061,
-  "the head's own lining": 1057,
+  "another draw: mouth": 3060,
+  "the skin": 2343,
+  "the head's own lining": 1054,
   "no triangle": 478,
-  "a pair's row": 71,
-  "a skin row from under the skin at rest, no skin close behind": 43,
+  "a pair's row": 64,
+  "a skin row from under the skin at rest, no skin close behind": 40,
   "a row that lies under the skin at rest": 2
  },
  "trianglesThatOwnTexels": 7241,
@@ -231,9 +231,9 @@
     564
    ],
    "colour": [
-    12,
-    1,
-    0
+    35,
+    9,
+    5
    ],
    "what": "a row that lies under the skin at rest",
    "row": 3756,
@@ -245,9 +245,9 @@
     568
    ],
    "colour": [
-    50,
-    15,
-    9
+    85,
+    38,
+    24
    ],
    "what": "a row that lies under the skin at rest",
    "row": 2669,
@@ -260,8 +260,8 @@
    ],
    "colour": [
     255,
-    177,
-    150
+    215,
+    195
    ],
    "what": "a row that lies under the skin at rest",
    "row": 3803,
@@ -273,9 +273,9 @@
     590
    ],
    "colour": [
-    234,
-    121,
-    98
+    255,
+    178,
+    150
    ],
    "what": "a row that lies under the skin at rest",
    "row": 1208,
@@ -287,9 +287,9 @@
     595
    ],
    "colour": [
-    214,
-    93,
-    75
+    248,
+    153,
+    126
    ],
    "what": "a row that lies under the skin at rest",
    "row": 8977,
@@ -302,8 +302,8 @@
    ],
    "colour": [
     255,
-    168,
-    140
+    209,
+    188
    ],
    "what": "a row that lies under the skin at rest",
    "row": 7946,
@@ -315,9 +315,9 @@
     577
    ],
    "colour": [
-    157,
-    65,
-    48
+    192,
+    96,
+    71
    ],
    "what": "a pair's row",
    "row": 8781,
@@ -329,9 +329,9 @@
     578
    ],
    "colour": [
-    80,
-    29,
-    19
+    102,
+    42,
+    28
    ],
    "what": "a pair's row",
    "row": 8782,
@@ -343,9 +343,9 @@
     580
    ],
    "colour": [
-    19,
-    2,
-    1
+    50,
+    13,
+    8
    ],
    "what": "a pair's row",
    "row": 8971,
@@ -371,9 +371,9 @@
     581
    ],
    "colour": [
-    153,
-    72,
-    49
+    171,
+    87,
+    61
    ],
    "what": "a pair's row",
    "row": 8778,
@@ -413,9 +413,9 @@
     581
    ],
    "colour": [
-    64,
-    15,
-    11
+    93,
+    29,
+    21
    ],
    "what": "a pair's row",
    "row": 8971,
@@ -427,9 +427,9 @@
     582
    ],
    "colour": [
-    160,
-    78,
-    54
+    175,
+    92,
+    64
    ],
    "what": "a pair's row",
    "row": 8779,
@@ -483,9 +483,9 @@
     582
    ],
    "colour": [
-    40,
-    7,
-    5
+    59,
+    16,
+    10
    ],
    "what": "a pair's row",
    "row": 8971,
@@ -497,9 +497,9 @@
     583
    ],
    "colour": [
-    108,
-    47,
-    31
+    121,
+    56,
+    36
    ],
    "what": "a pair's row",
    "row": 8779,
@@ -511,9 +511,9 @@
     583
    ],
    "colour": [
-    29,
-    4,
-    2
+    61,
+    17,
+    11
    ],
    "what": "a pair's row",
    "row": 8974,
@@ -567,9 +567,9 @@
     583
    ],
    "colour": [
-    50,
-    11,
-    7
+    70,
+    21,
+    14
    ],
    "what": "a pair's row",
    "row": 8972,
@@ -581,9 +581,9 @@
     584
    ],
    "colour": [
-    171,
-    88,
-    61
+    181,
+    99,
+    69
    ],
    "what": "a pair's row",
    "row": 8780,
@@ -595,9 +595,9 @@
     584
    ],
    "colour": [
-    173,
-    90,
-    62
+    185,
+    102,
+    71
    ],
    "what": "a pair's row",
    "row": 8780,
@@ -609,9 +609,9 @@
     584
    ],
    "colour": [
-    189,
-    94,
-    71
+    231,
+    155,
+    122
    ],
    "what": "a pair's row",
    "row": 8974,
@@ -791,9 +791,9 @@
     586
    ],
    "colour": [
-    222,
-    132,
-    103
+    247,
+    184,
+    154
    ],
    "what": "a pair's row",
    "row": 8775,
@@ -903,9 +903,9 @@
     586
    ],
    "colour": [
-    203,
-    99,
-    75
+    225,
+    129,
+    99
    ],
    "what": "a pair's row",
    "row": 8975,
@@ -931,9 +931,9 @@
     587
    ],
    "colour": [
-    172,
-    64,
-    51
+    220,
+    117,
+    92
    ],
    "what": "a pair's row",
    "row": 8974,
@@ -1015,9 +1015,9 @@
     587
    ],
    "colour": [
-    201,
-    98,
-    74
+    224,
+    129,
+    99
    ],
    "what": "a pair's row",
    "row": 8975,
@@ -1029,9 +1029,9 @@
     588
    ],
    "colour": [
-    219,
-    127,
-    98
+    246,
+    182,
+    151
    ],
    "what": "a pair's row",
    "row": 8775,
@@ -1057,9 +1057,9 @@
     588
    ],
    "colour": [
-    216,
-    108,
-    85
+    247,
+    168,
+    138
    ],
    "what": "a pair's row",
    "row": 8974,
@@ -1127,9 +1127,9 @@
     588
    ],
    "colour": [
-    190,
-    86,
-    65
+    221,
+    124,
+    95
    ],
    "what": "a pair's row",
    "row": 8974,
@@ -1211,9 +1211,9 @@
     589
    ],
    "colour": [
-    203,
-    94,
-    73
+    234,
+    139,
+    110
    ],
    "what": "a pair's row",
    "row": 8974,
@@ -1225,9 +1225,9 @@
     590
    ],
    "colour": [
-    221,
-    144,
-    109
+    229,
+    156,
+    121
    ],
    "what": "a pair's row",
    "row": 8776,
@@ -1323,9 +1323,9 @@
     591
    ],
    "colour": [
-    133,
-    43,
-    34
+    189,
+    89,
+    67
    ],
    "what": "a pair's row",
    "row": 8974,
@@ -1365,9 +1365,9 @@
     591
    ],
    "colour": [
-    157,
-    55,
-    44
+    206,
+    102,
+    78
    ],
    "what": "a pair's row",
    "row": 8974,
@@ -1379,9 +1379,9 @@
     592
    ],
    "colour": [
-    225,
-    150,
-    116
+    233,
+    163,
+    128
    ],
    "what": "a pair's row",
    "row": 8776,
@@ -1393,9 +1393,9 @@
     592
    ],
    "colour": [
-    199,
-    83,
-    66
+    239,
+    144,
+    115
    ],
    "what": "a pair's row",
    "row": 8974,
@@ -1435,9 +1435,9 @@
     592
    ],
    "colour": [
-    211,
-    94,
-    75
+    245,
+    151,
+    122
    ],
    "what": "a pair's row",
    "row": 8974,
@@ -1491,9 +1491,9 @@
     594
    ],
    "colour": [
-    151,
-    51,
-    41
+    205,
+    102,
+    78
    ],
    "what": "a pair's row",
    "row": 8974,
@@ -1505,9 +1505,9 @@
     595
    ],
    "colour": [
-    214,
-    94,
-    76
+    248,
+    155,
+    127
    ],
    "what": "a pair's row",
    "row": 8974,
@@ -1526,9 +1526,9 @@
     591
    ],
    "meanColourOfTheLit": [
-    243.0,
-    157.0,
-    125.0
+    252.0,
+    179.0,
+    149.0
    ],
    "litRowsWithTheMostPx": {
     "4050": 1
@@ -1536,22 +1536,23 @@
   },
   "2 to 5": {
    "px": 40,
-   "lit": 4,
-   "nearBlack": 32,
+   "lit": 9,
+   "nearBlack": 8,
    "boxOfTheLit": [
     742,
-    576,
-    749,
+    560,
+    753,
     595
    ],
    "meanColourOfTheLit": [
-    224.8,
-    144.2,
-    121.0
+    193.7,
+    119.7,
+    100.3
    ],
    "litRowsWithTheMostPx": {
+    "3748": 5,
     "3803": 2,
-    "3748": 1,
+    "2670": 1,
     "3800": 1
    }
   },
@@ -1622,14 +1623,13 @@
     "the head's own lining": 1096,
     "a row that lies under the skin at rest": 1
    },
-   "black": 4022,
-   "dark": 4113,
-   "pale": 165,
-   "lumUnderNearBlack": 4063,
+   "black": 4006,
+   "dark": 4110,
+   "pale": 192,
+   "lumUnderNearBlack": 4054,
    "lumUnderNearBlackByKind": {
     "another draw: mouth": 3019,
-    "the head's own lining": 1043,
-    "a row that lies under the skin at rest": 1
+    "the head's own lining": 1035
    },
    "rowsWithTheMostPx": {
     "a row that lies under the skin at rest": {
@@ -1666,12 +1666,12 @@
     "a pair's row": 68,
     "a row that lies under the skin at rest": 2
    },
-   "black": 53,
-   "dark": 59,
+   "black": 50,
+   "dark": 55,
    "pale": 0,
-   "lumUnderNearBlack": 55,
+   "lumUnderNearBlack": 53,
    "lumUnderNearBlackByKind": {
-    "a pair's row": 55
+    "a pair's row": 53
    },
    "rowsWithTheMostPx": {
     "a pair's row": {
@@ -1700,7 +1700,7 @@
     "the head's own lining": 8
    },
    "black": 12,
-   "dark": 16,
+   "dark": 13,
    "pale": 0,
    "lumUnderNearBlack": 12,
    "lumUnderNearBlackByKind": {
@@ -1743,21 +1743,22 @@
   },
   "2 to 5": {
    "px": 37,
-   "lit": 1,
-   "nearBlack": 32,
+   "lit": 6,
+   "nearBlack": 8,
    "boxOfTheLit": [
-    747,
-    576,
-    748,
+    745,
+    560,
+    753,
     577
    ],
    "meanColourOfTheLit": [
-    141.0,
-    44.0,
-    36.0
+    163.0,
+    72.5,
+    53.5
    ],
    "litRowsWithTheMostPx": {
-    "3748": 1
+    "3748": 5,
+    "2670": 1
    }
   },
   "5 to 10": {
