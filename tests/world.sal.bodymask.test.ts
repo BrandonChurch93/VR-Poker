@@ -1,8 +1,10 @@
-// B1515 (3): Sal's rough body (sal_clay_skin) must mask its in-shader skin grade to skin pixels only
-// (0 extra draws), keeping his wine tie, cream shirt, and vest within 6 Lab of film at rest from the seat
-// while keeping his hand skin's Lab within 1.0 of its graded rough baseline.
+// B1515 (3), B1913 (2), B1915 (3), B1984 (4), B1998 (2):
+// Sal's rough body (sal_clay_skin) must mask its in-shader skin grade to skin pixels only (0 extra draws),
+// keeping his wine tie, cream shirt, and vest within 6 Lab of film at rest from the seat while keeping his
+// hand skin's Lab within 1.0 of the unmasked graded rough baseline drawn in the same run.
+import { execFileSync } from "node:child_process";
 import * as THREE from "three";
-import { describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { FrameInfo } from "../src/core/world";
 import { buildLights, type LightsNow } from "../src/world";
 // @ts-expect-error plain JavaScript helper command
@@ -11,12 +13,13 @@ import { frozenSite, serveDirs } from "../tools/lib/frozen.mjs";
 import { launch } from "../tools/lib/browser.mjs";
 
 type Lab = [number, number, number];
+type Box = readonly [number, number, number, number];
 
 const labDist = (a: Lab, b: Lab): number =>
   Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
 // 1280x720 seat `eyes` crops on hand.ante (seed 42):
-const BOXES = {
+const BOXES_1280 = {
   tie: [632, 362, 650, 384] as const,
   shirt: [620, 356, 629, 368] as const,
   vest: [604, 360, 622, 390] as const,
@@ -24,10 +27,31 @@ const BOXES = {
   handR: [716, 376, 740, 394] as const,
 };
 
-// Graded rough hand baselines before B1515 (3) mask (1280x720, hand.ante, seed 42, seat eyes):
-const BASELINE_ROUGH_HANDS: Record<"handL" | "handR", Lab> = {
-  handL: [64.1, 29.55, 25.94],
-  handR: [47.77, 30.18, 22.95],
+// Same 16:9 seat `eyes` crops scaled to 384x216 (0.3x) so film + rough finish well under half of 120 s:
+const CLOTH_W = 384;
+const CLOTH_H = 216;
+const scaleBox = ([x0, y0, x1, y1]: Box, sx: number, sy: number): Box => [
+  Math.round(x0 * sx),
+  Math.round(y0 * sy),
+  Math.max(Math.round(x0 * sx) + 1, Math.round(x1 * sx)),
+  Math.max(Math.round(y0 * sy) + 1, Math.round(y1 * sy)),
+];
+const CLOTH_BOXES_SCALED = {
+  tie: scaleBox(BOXES_1280.tie, CLOTH_W / 1280, CLOTH_H / 720),
+  shirt: scaleBox(BOXES_1280.shirt, CLOTH_W / 1280, CLOTH_H / 720),
+  vest: scaleBox(BOXES_1280.vest, CLOTH_W / 1280, CLOTH_H / 720),
+  handL: scaleBox(BOXES_1280.handL, CLOTH_W / 1280, CLOTH_H / 720),
+  handR: scaleBox(BOXES_1280.handR, CLOTH_W / 1280, CLOTH_H / 720),
+};
+
+const SAL_ROUGH_MASK_RE = /float bsMask = smoothstep\(0\.22, 0\.28, diffuseColor\.r\)[^";]+;/g;
+
+const headCommit = (): string => {
+  try {
+    return execFileSync("git", ["rev-parse", "--short", "HEAD"], { encoding: "utf8" }).trim();
+  } catch {
+    return "unknown";
+  }
 };
 
 const frame = (tier: "rough" | "film"): FrameInfo => ({
@@ -53,7 +77,114 @@ const compileFrag = (mat: THREE.MeshStandardMaterial): string => {
   return shader.fragmentShader;
 };
 
+const fmtLab = (l: Lab): string => `[${l[0].toFixed(2)}, ${l[1].toFixed(2)}, ${l[2].toFixed(2)}]`;
+
 describe("B1515 (3) Sal rough body in-shader skin mask", () => {
+  /* eslint-disable @typescript-eslint/no-explicit-any */
+  let site: { dir: string; publicDir: string };
+  let served: { address: string; close: () => Promise<void> };
+  let browser: any;
+  let page: any;
+  let siteBuiltAt = "";
+  let siteCommit = "";
+  let rendererInfo = { ua: "", unmaskedRenderer: "" };
+
+  beforeAll(async () => {
+    siteCommit = headCommit();
+    siteBuiltAt = new Date().toISOString();
+    site = await frozenSite();
+    served = await serveDirs([site.dir, site.publicDir]);
+    const launched = await launch({ width: 1280, height: 720 });
+    browser = launched.browser;
+    page = launched.page;
+    rendererInfo = await page.evaluate(() => {
+      const c = document.createElement("canvas");
+      const gl = c.getContext("webgl2") || c.getContext("webgl");
+      const dbg = gl?.getExtension("WEBGL_debug_renderer_info");
+      return {
+        ua: navigator.userAgent,
+        unmaskedRenderer: dbg && gl ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : String(gl?.getParameter(gl.RENDERER) ?? "unknown"),
+      };
+    });
+  }, 60_000);
+
+  afterAll(async () => {
+    await page?.goto("about:blank").catch(() => {});
+    await browser?.close().catch(() => {});
+    await served?.close().catch(() => {});
+  });
+
+  const sampleAnte = async (
+    tier: "rough" | "film",
+    width: number,
+    height: number,
+    boxes: Record<string, Box>,
+    opts: { unmasked?: boolean } = {},
+  ): Promise<{ labs: Record<string, Lab>; patched: number }> => {
+    await page.setViewportSize({ width, height });
+    await page.unrouteAll().catch(() => {});
+    let patched = 0;
+    if (opts.unmasked) {
+      await page.route("**/*.js", async (route: any) => {
+        const resp = await route.fetch();
+        let body: string = await resp.text();
+        if (SAL_ROUGH_MASK_RE.test(body)) {
+          body = body.replace(SAL_ROUGH_MASK_RE, "float bsMask = 1.0;");
+          patched++;
+        }
+        await route.fulfill({ response: resp, body });
+      });
+    }
+    const url = `${served.address}?mode=capture&preset=hand.ante&seed=42&tier=${tier}&w=${width}&h=${height}`;
+    await page.goto(url, { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => "vrPoker" in window, null, { timeout: 60000 });
+    const labs: Record<string, Lab> = await page.evaluate(async (argBoxes: Record<string, Box>) => {
+      const api = (window as any).vrPoker;
+      await api.ready;
+      api.step(2);
+      const dataUrl: string = api.still("eyes");
+      const img = new Image();
+      await new Promise<void>((res, rej) => {
+        img.onload = () => res();
+        img.onerror = () => rej(new Error("img load failed"));
+        img.src = dataUrl;
+      });
+      const c = document.createElement("canvas");
+      c.width = img.width;
+      c.height = img.height;
+      const ctx = c.getContext("2d")!;
+      ctx.drawImage(img, 0, 0);
+      const lin = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+      const f = (t: number) => (t > 216 / 24389 ? Math.cbrt(t) : ((24389 / 27) * t + 16) / 116);
+      const out: Record<string, Lab> = {};
+      for (const [k, [x0, y0, x1, y1]] of Object.entries(argBoxes)) {
+        const d = ctx.getImageData(x0, y0, x1 - x0, y1 - y0).data;
+        let l = 0;
+        let a = 0;
+        let b = 0;
+        const n = d.length / 4;
+        for (let i = 0; i < d.length; i += 4) {
+          const r = lin(d[i]! / 255);
+          const g = lin(d[i + 1]! / 255);
+          const bl = lin(d[i + 2]! / 255);
+          const x = (r * 0.4124564 + g * 0.3575761 + bl * 0.1804375) / 0.95047;
+          const y = r * 0.2126729 + g * 0.7151522 + bl * 0.072175;
+          const z = (r * 0.0193339 + g * 0.119192 + bl * 0.9503041) / 1.08883;
+          const fx = f(x);
+          const fy = f(y);
+          const fz = f(z);
+          l += 116 * fy - 16;
+          a += 500 * (fx - fy);
+          b += 200 * (fy - fz);
+        }
+        out[k] = [l / n, a / n, b / n];
+      }
+      return out;
+    }, boxes);
+    await page.unrouteAll().catch(() => {});
+    return { labs, patched };
+  };
+
   it("gates sal_clay_skin with a vertex-color skin mask on rough while keeping film unmasked", () => {
     const rootRough = new THREE.Group();
     const salRough = new THREE.MeshStandardMaterial({ name: "sal_clay_skin" });
@@ -73,88 +204,44 @@ describe("B1515 (3) Sal rough body in-shader skin mask", () => {
   });
 
   it(
-    "keeps Sal's rough tie, shirt, and vest within 6 Lab of film at rest and hand skin within 1.0 Lab of baseline",
+    "keeps Sal's rough hand skin within 1.0 Lab of unmasked graded rough in one run (1280x720)",
     async () => {
-      const site = await frozenSite();
-      const served = await serveDirs([site.dir, site.publicDir]);
-      const { browser, page } = await launch({ width: 1280, height: 720 });
-      try {
-        const sampleTier = async (tier: "rough" | "film") => {
-          const url = `${served.address}?mode=capture&preset=hand.ante&seed=42&tier=${tier}&w=1280&h=720`;
-          await page.goto(url, { waitUntil: "domcontentloaded" });
-          await page.waitForFunction(() => "vrPoker" in window, null, { timeout: 60000 });
-          return page.evaluate(async (boxes: Record<string, readonly [number, number, number, number]>) => {
-            const api = (
-              window as unknown as {
-                vrPoker: { ready: Promise<void>; step: (n: number) => void; still: (cam: string) => string };
-              }
-            ).vrPoker;
-            await api.ready;
-            api.step(2);
-            const dataUrl = api.still("eyes");
-            const img = new Image();
-            await new Promise<void>((res, rej) => {
-              img.onload = () => res();
-              img.onerror = () => rej(new Error("img load failed"));
-              img.src = dataUrl;
-            });
-            const c = document.createElement("canvas");
-            c.width = img.width;
-            c.height = img.height;
-            const ctx = c.getContext("2d")!;
-            ctx.drawImage(img, 0, 0);
-            const out: Record<string, [number, number, number]> = {};
-            const srgbToLabPx = (r255: number, g255: number, b255: number): [number, number, number] => {
-              const lin = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
-              const r = lin(r255 / 255);
-              const g = lin(g255 / 255);
-              const b = lin(b255 / 255);
-              const x = (r * 0.4124564 + g * 0.3575761 + b * 0.1804375) / 0.95047;
-              const y = r * 0.2126729 + g * 0.7151522 + b * 0.072175;
-              const z = (r * 0.0193339 + g * 0.119192 + b * 0.9503041) / 1.08883;
-              const f = (t: number) => (t > 216 / 24389 ? Math.cbrt(t) : ((24389 / 27) * t + 16) / 116);
-              const fx = f(x);
-              const fy = f(y);
-              const fz = f(z);
-              return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
-            };
-            for (const [k, [x0, y0, x1, y1]] of Object.entries(boxes)) {
-              const d = ctx.getImageData(x0, y0, x1 - x0, y1 - y0).data;
-              let l = 0;
-              let a = 0;
-              let b = 0;
-              const n = d.length / 4;
-              for (let i = 0; i < d.length; i += 4) {
-                const [pl, pa, pb] = srgbToLabPx(d[i]!, d[i + 1]!, d[i + 2]!);
-                l += pl;
-                a += pa;
-                b += pb;
-              }
-              out[k] = [l / n, a / n, b / n];
-            }
-            return out;
-          }, BOXES);
-        };
+      const { labs: roughLab } = await sampleAnte("rough", 1280, 720, BOXES_1280, { unmasked: false });
+      const { labs: unmaskedLab, patched } = await sampleAnte("rough", 1280, 720, BOXES_1280, { unmasked: true });
+      expect(patched, "unmasked baseline must patch bsMask in the served bundle").toBeGreaterThan(0);
 
-        const roughLab = await sampleTier("rough");
-        const filmLab = await sampleTier("film");
+      const handLShift = labDist(roughLab.handL!, unmaskedLab.handL!);
+      const handRShift = labDist(roughLab.handR!, unmaskedLab.handR!);
+      console.log(
+        `[B1515 rough 1280x720] commit=${siteCommit} site=${site.dir} built=${siteBuiltAt} renderer="${rendererInfo.unmaskedRenderer}" ` +
+          `tie=${fmtLab(roughLab.tie!)} shirt=${fmtLab(roughLab.shirt!)} vest=${fmtLab(roughLab.vest!)} ` +
+          `handL=${fmtLab(roughLab.handL!)} handR=${fmtLab(roughLab.handR!)} ` +
+          `handLShift=${handLShift.toFixed(3)} handRShift=${handRShift.toFixed(3)}`,
+      );
+      expect(handLShift, `handL shift=${handLShift.toFixed(2)}`).toBeLessThanOrEqual(1.0);
+      expect(handRShift, `handR shift=${handRShift.toFixed(2)}`).toBeLessThanOrEqual(1.0);
+    },
+    120_000,
+  );
 
-        const tieDe = labDist(roughLab.tie!, filmLab.tie!);
-        const shirtDe = labDist(roughLab.shirt!, filmLab.shirt!);
-        const vestDe = labDist(roughLab.vest!, filmLab.vest!);
-        const handLShift = labDist(roughLab.handL!, BASELINE_ROUGH_HANDS.handL);
-        const handRShift = labDist(roughLab.handR!, BASELINE_ROUGH_HANDS.handR);
+  it(
+    "keeps Sal's rough tie, shirt, and vest within 6 Lab of film at rest in one run",
+    async () => {
+      const { labs: roughLab } = await sampleAnte("rough", CLOTH_W, CLOTH_H, CLOTH_BOXES_SCALED);
+      const { labs: filmLab } = await sampleAnte("film", CLOTH_W, CLOTH_H, CLOTH_BOXES_SCALED);
 
-        expect(tieDe, `tie dE=${tieDe.toFixed(2)}`).toBeLessThanOrEqual(6.0);
-        expect(shirtDe, `shirt dE=${shirtDe.toFixed(2)}`).toBeLessThanOrEqual(6.0);
-        expect(vestDe, `vest dE=${vestDe.toFixed(2)}`).toBeLessThanOrEqual(6.0);
-        expect(handLShift, `handL shift=${handLShift.toFixed(2)}`).toBeLessThanOrEqual(1.0);
-        expect(handRShift, `handR shift=${handRShift.toFixed(2)}`).toBeLessThanOrEqual(1.0);
-      } finally {
-        await page.goto("about:blank").catch(() => {});
-        await browser.close();
-        await served.close();
-      }
+      const tieDe = labDist(roughLab.tie!, filmLab.tie!);
+      const shirtDe = labDist(roughLab.shirt!, filmLab.shirt!);
+      const vestDe = labDist(roughLab.vest!, filmLab.vest!);
+      console.log(
+        `[B1515 rough vs film ${CLOTH_W}x${CLOTH_H}] commit=${siteCommit} renderer="${rendererInfo.unmaskedRenderer}" ` +
+          `tieDe=${tieDe.toFixed(2)} shirtDe=${shirtDe.toFixed(2)} vestDe=${vestDe.toFixed(2)} ` +
+          `rough=(tie=${fmtLab(roughLab.tie!)} shirt=${fmtLab(roughLab.shirt!)} vest=${fmtLab(roughLab.vest!)}) ` +
+          `film=(tie=${fmtLab(filmLab.tie!)} shirt=${fmtLab(filmLab.shirt!)} vest=${fmtLab(filmLab.vest!)})`,
+      );
+      expect(tieDe, `tie dE=${tieDe.toFixed(2)}`).toBeLessThanOrEqual(6.0);
+      expect(shirtDe, `shirt dE=${shirtDe.toFixed(2)}`).toBeLessThanOrEqual(6.0);
+      expect(vestDe, `vest dE=${vestDe.toFixed(2)}`).toBeLessThanOrEqual(6.0);
     },
     120_000,
   );
@@ -162,10 +249,8 @@ describe("B1515 (3) Sal rough body in-shader skin mask", () => {
   it(
     "B1913 (2) / B1915 (3): rough skin grade leaves Sal's collar, tie, vest, and jacket within 1.0 CIELAB (grade on vs off) while grading his face",
     async () => {
-      const site = await frozenSite();
-      const served = await serveDirs([site.dir, site.publicDir]);
-      const { browser, page } = await launch({ width: 512, height: 384 });
       const PEAK_SOUND = { seconds: 4.0, bursts: [[0.1, 3.5]], level30: Array(120).fill(-10) };
+      await page.unrouteAll().catch(() => {});
       await page.route("**/audio/*/voice/*.json", async (route: { fulfill: (r: Record<string, unknown>) => Promise<void> }) => {
         await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(PEAK_SOUND) });
       });
@@ -185,7 +270,6 @@ describe("B1515 (3) Sal rough body in-shader skin mask", () => {
           });
           await page.waitForFunction(() => "vrPoker" in window, null, { timeout: 60000 });
           return page.evaluate(async (boxes: Record<string, readonly [number, number, number, number]>) => {
-            /* eslint-disable @typescript-eslint/no-explicit-any */
             const api = (window as any).vrPoker;
             await api.ready;
             const w = api.state();
@@ -258,7 +342,7 @@ describe("B1515 (3) Sal rough body in-shader skin mask", () => {
         const dJacket = labDist(gradeOn.jacket!, gradeOff.jacket!);
         const dFace = labDist(gradeOn.face!, gradeOff.face!);
         console.log(
-          `[B1915 rough grade ON vs OFF] collar=${dCollar.toFixed(2)} tie=${dTie.toFixed(2)} vest=${dVest.toFixed(2)} jacket=${dJacket.toFixed(2)} face=${dFace.toFixed(2)}`,
+          `[B1915 rough grade ON vs OFF] commit=${siteCommit} collar=${dCollar.toFixed(2)} tie=${dTie.toFixed(2)} vest=${dVest.toFixed(2)} jacket=${dJacket.toFixed(2)} face=${dFace.toFixed(2)}`,
         );
         expect(dCollar, `collar dE=${dCollar.toFixed(2)}`).toBeLessThanOrEqual(1.0);
         expect(dTie, `tie dE=${dTie.toFixed(2)}`).toBeLessThanOrEqual(1.0);
@@ -266,9 +350,7 @@ describe("B1515 (3) Sal rough body in-shader skin mask", () => {
         expect(dJacket, `jacket dE=${dJacket.toFixed(2)}`).toBeLessThanOrEqual(1.0);
         expect(dFace, `face dE=${dFace.toFixed(2)}`).toBeGreaterThan(1.0);
       } finally {
-        await page.goto("about:blank").catch(() => {});
-        await browser.close();
-        await served.close();
+        await page.unrouteAll().catch(() => {});
       }
     },
     120_000,
