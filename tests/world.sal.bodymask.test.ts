@@ -1,6 +1,9 @@
 // B1515 (3): Sal's rough body (sal_clay_skin) must mask its in-shader skin grade to skin pixels only
 // (0 extra draws), keeping his wine tie, cream shirt, and vest within 6 Lab of film at rest from the seat
 // while keeping his hand skin's Lab within 1.0 of its graded rough baseline.
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import type { FrameInfo } from "../src/core/world";
@@ -11,6 +14,36 @@ import { frozenSite, serveDirs } from "../tools/lib/frozen.mjs";
 import { launch } from "../tools/lib/browser.mjs";
 
 type Lab = [number, number, number];
+
+const FILM_RECORD_PATH = resolve(process.cwd(), "pipeline/look/film-lab-record.json");
+const RECORD_SCRIPT = "node tools/record-film-lab.mjs";
+const SAL_FILM_INPUTS = [
+  "public/assets/men/sal-body.film.glb",
+  "public/assets/men/sal-head.film.glb",
+  "public/models/room/room.film.glb",
+  "public/models/table/table.film.glb",
+  "config/look.json",
+  "src/world/lights.ts",
+  "src/world/look.ts",
+  "src/world/materials.ts",
+] as const;
+
+interface FilmLabRecord {
+  sha256: Record<string, string>;
+  salBodymask: {
+    filmLab: Record<string, Lab>;
+  };
+}
+
+const sha256File = (relPath: string): string =>
+  createHash("sha256").update(readFileSync(resolve(process.cwd(), relPath))).digest("hex");
+
+const readFilmRecord = (): FilmLabRecord => {
+  if (!existsSync(FILM_RECORD_PATH)) {
+    throw new Error(`Missing film Lab record pipeline/look/film-lab-record.json; run: ${RECORD_SCRIPT}`);
+  }
+  return JSON.parse(readFileSync(FILM_RECORD_PATH, "utf8")) as FilmLabRecord;
+};
 
 const labDist = (a: Lab, b: Lab): number =>
   Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
@@ -72,14 +105,27 @@ describe("B1515 (3) Sal rough body in-shader skin mask", () => {
     expect(filmFrag).toContain("float bsMask = 1.0;");
   });
 
+  it("film Lab record matches current film assets and light settings", () => {
+    const rec = readFilmRecord();
+    for (const relPath of SAL_FILM_INPUTS) {
+      const actual = sha256File(relPath);
+      const recorded = rec.sha256?.[relPath];
+      expect(
+        recorded,
+        `Film Lab record sha256 mismatch for ${relPath} (recorded=${recorded ?? "missing"}, tree=${actual}); run: ${RECORD_SCRIPT}`,
+      ).toBe(actual);
+    }
+  });
+
   it(
     "keeps Sal's rough tie, shirt, and vest within 6 Lab of film at rest and hand skin within 1.0 Lab of baseline",
     async () => {
+      const filmLab = readFilmRecord().salBodymask.filmLab;
       const site = await frozenSite();
       const served = await serveDirs([site.dir, site.publicDir]);
       const { browser, page } = await launch({ width: 1280, height: 720 });
       try {
-        const sampleTier = async (tier: "rough" | "film") => {
+        const sampleTier = async (tier: "rough") => {
           const url = `${served.address}?mode=capture&preset=hand.ante&seed=42&tier=${tier}&w=1280&h=720`;
           await page.goto(url, { waitUntil: "domcontentloaded" });
           await page.waitForFunction(() => "vrPoker" in window, null, { timeout: 60000 });
@@ -137,7 +183,6 @@ describe("B1515 (3) Sal rough body in-shader skin mask", () => {
         };
 
         const roughLab = await sampleTier("rough");
-        const filmLab = await sampleTier("film");
 
         const tieDe = labDist(roughLab.tie!, filmLab.tie!);
         const shirtDe = labDist(roughLab.shirt!, filmLab.shirt!);
