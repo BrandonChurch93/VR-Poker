@@ -2101,12 +2101,50 @@ export const buildShopScene = (
   // NO MONEY and TABLE'S FULL stand for seconds only, many seconds after a press, and no short take reaches them
   // (src/shop/plate.ts). It changes no world and play never calls it.
   let plateForStill: ShopPlate | null = null;
+  /** What the card's canvas was last drawn from: kept for the tool's `canvas`, read by nothing else. */
+  let lastCardDraw: { state: HouseCardState; dollars: number; ownedCounts: Partial<Record<ShopItemId, number>>; plate: ShopPlate | undefined } | null = null;
   const toolHandle = {
     plateForStill: (plate: ShopPlate | null) => {
       plateForStill = plate && typeof plate.word === "string" ? { word: plate.word, orders: Number.isFinite(plate.orders) ? plate.orders : 0 } : null;
       lastKey = "";
     },
     info: () => ({ models: thingModels.size, feltY: TABLE.feltY }),
+    /**
+     * The card's own canvas as this browser drew it last, for a row to count ink on (tests/shop.canvas.browser.test.ts):
+     * its size and its pixels (RGBA, row by row, base64), and the same drawing made once more on a canvas of the
+     * same size whose context keeps each word asked of it (the word, where, its type, and where each of its
+     * characters begins across the canvas by the browser's own measure). Null until the card has been drawn. Play
+     * never calls it.
+     */
+    canvas: () => {
+      if (!canvas || !lastCardDraw || typeof document === "undefined") return null;
+      const pixelsOf = (c: HTMLCanvasElement): string => {
+        const d = c.getContext("2d")!.getImageData(0, 0, c.width, c.height).data;
+        let s = "";
+        for (let i = 0; i < d.length; i += 0x8000) s += String.fromCharCode(...d.subarray(i, i + 0x8000));
+        return btoa(s);
+      };
+      const again = document.createElement("canvas");
+      again.width = canvas.width;
+      again.height = canvas.height;
+      const ctx = again.getContext("2d")!;
+      const words: Array<{ how: "fill" | "stroke"; text: string; x: number; y: number; font: string; align: string; baseline: string; lineWidth: number; most: number | null; moved: boolean; edges: number[] }> = [];
+      const keep = (how: "fill" | "stroke") => {
+        const real = (how === "fill" ? ctx.fillText : ctx.strokeText).bind(ctx);
+        return (text: string, x: number, y: number, most?: number): void => {
+          const t = ctx.getTransform();
+          const edges: number[] = [];
+          for (let i = 0; i <= text.length; i++) edges.push(ctx.measureText(text.slice(0, i)).width);
+          words.push({ how, text, x: t.a * x + t.c * y + t.e, y: t.b * x + t.d * y + t.f, font: ctx.font, align: ctx.textAlign, baseline: ctx.textBaseline, lineWidth: ctx.lineWidth, most: most ?? null, moved: !(t.a === 1 && t.b === 0 && t.c === 0 && t.d === 1), edges });
+          if (most === undefined) real(text, x, y);
+          else real(text, x, y, most);
+        };
+      };
+      ctx.fillText = keep("fill");
+      ctx.strokeText = keep("stroke");
+      renderHouseCardCanvas(again, lastCardDraw.state, lastCardDraw.dollars, cfg, { ownedCounts: lastCardDraw.ownedCounts, plate: lastCardDraw.plate });
+      return { width: canvas.width, height: canvas.height, rgba: pixelsOf(canvas), again: pixelsOf(again), words, drew: { view: lastCardDraw.state.view, category: lastCardDraw.state.category, selectedItemId: lastCardDraw.state.selectedItemId, dollars: lastCardDraw.dollars } };
+    },
     /** Where the card was drawn on the last frame: its middle in the room, and whether it was shown. */
     card: () => ({ shown: cardMesh.visible, centre: [cardMesh.position.x, cardMesh.position.y, cardMesh.position.z] as [number, number, number], scale: cardMesh.scale.x }),
     /** The flare as it was drawn in the frame last drawn: its light, its smoke, how many puffs and sparks, and the burning end. */
@@ -2431,6 +2469,7 @@ export const buildShopScene = (
       if (key !== lastKey && shopFacesIn()) {
         if (canvas && canvas.getContext?.("2d")) {
           renderHouseCardCanvas(canvas, state, dollars, cfg, { ownedCounts, plate });
+          lastCardDraw = { state: { ...state }, dollars, ownedCounts: { ...ownedCounts }, plate };
           if (tex) tex.needsUpdate = true;
           redrawCount += 1;
         }
