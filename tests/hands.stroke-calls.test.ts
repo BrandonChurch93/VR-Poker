@@ -41,6 +41,7 @@
 // port's freePlace is counted over every tick of the mouse's runs and bound at 0. Printed for each read: the
 // whole world's step less the hands' own (the table's and the game's work) on the tick the button comes up and on
 // the tick the hands' slice names the place (the let-go).
+import { PerformanceObserver, constants } from "node:perf_hooks";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
@@ -142,6 +143,33 @@ describe("the last stroke and the table's play (the lead's B1732, 3)", () => {
         letGo: { after: number; own: number; rest: number } | null;
       };
       const reads: { run: string; reads: Read[] }[] = [];
+      // A LONE READ OVER THE BAR AND THE MACHINE'S OWN CLEARING UP (printed, binds nothing). MEASURED in three gates
+      // of four on Dec 6: one read of a run stood over 2.0 ms (22.97, 5.88, 7.43) on a tick on which the other two
+      // reads stood under it, with the control clean; the control is plain arithmetic that makes nothing and so
+      // cannot see a garbage collection. Here each collection of the run is written down with its start and its
+      // length (Node's own record), and for each tick whose hands' step stood over the bar the line below says what
+      // collection lay inside that step.
+      const collections: { start: number; ms: number; kind: number }[] = [];
+      const watcher = new PerformanceObserver((list) => {
+        for (const e of list.getEntries())
+          collections.push({
+            start: e.startTime,
+            ms: e.duration,
+            kind:
+              (e as unknown as { detail?: { kind?: number } }).detail?.kind ??
+              0,
+          });
+      });
+      watcher.observe({ entryTypes: ["gc"] });
+      const overs: {
+        run: string;
+        read: number;
+        tick: number;
+        t0: number;
+        ms: number;
+      }[] = [];
+      // (every timed step of the hands, its start and its length: the check that the two clocks are one)
+      const steps: number[] = [];
       try {
         const feltY = config.seat.tableHeightM;
         for (const [what, px, pz] of ROWS) {
@@ -156,12 +184,14 @@ describe("the last stroke and the table's play (the lead's B1732, 3)", () => {
             };
             const ownAt = src.at.bind(src);
             let ownMs = 0;
+            let ownT0 = 0;
             src.at = (tick, world) => {
               const t0 = performance.now();
               try {
                 return ownAt(tick, world);
               } finally {
                 ownMs = performance.now() - t0;
+                ownT0 = t0;
               }
             };
             let plainMs = 0;
@@ -201,7 +231,17 @@ describe("the last stroke and the table's play (the lead's B1732, 3)", () => {
                 const t0 = performance.now();
                 b.step(1);
                 const ms = performance.now() - t0;
-                if (ownMs > TICK_MS) r.ownOver++;
+                steps.push(ownT0, ownMs);
+                if (ownMs > TICK_MS) {
+                  r.ownOver++;
+                  overs.push({
+                    run: name,
+                    read: k + 1,
+                    tick: b.world.tick,
+                    t0: ownT0,
+                    ms: ownMs,
+                  });
+                }
                 if (ownMs > r.own) {
                   r.own = ownMs;
                   r.ownTick = b.world.tick;
@@ -274,6 +314,44 @@ describe("the last stroke and the table's play (the lead's B1732, 3)", () => {
         `[stroke-calls] the port ${ownRest ? "offers" : "does not offer"} restOf and ${ownAhead ? "offers" : "does not offer"} letGoAhead; calls by run: ${lines.join("; ") || "none"}`,
       );
       const f2 = (x: number) => x.toFixed(2);
+      // (Node hands the collections over after the running piece of the test has ended: wait for them)
+      await new Promise((done) => setTimeout(done, 200));
+      watcher.disconnect();
+      const kindOf = (k: number) =>
+        k === constants.NODE_PERFORMANCE_GC_MAJOR
+          ? "major"
+          : k === constants.NODE_PERFORMANCE_GC_MINOR
+            ? "minor"
+            : k === constants.NODE_PERFORMANCE_GC_INCREMENTAL
+              ? "incremental"
+              : k === constants.NODE_PERFORMANCE_GC_WEAKCB
+                ? "weak callbacks"
+                : `kind ${k}`;
+      const inside = (o: { t0: number; ms: number }) =>
+        collections.filter(
+          (g) => g.start < o.t0 + o.ms && g.start + g.ms > o.t0,
+        );
+      let withOne = 0;
+      let longestWithOne = 0;
+      for (let i = 0; i < steps.length; i += 2) {
+        const o = { t0: steps[i]!, ms: steps[i + 1]! };
+        if (inside(o).length) {
+          withOne++;
+          longestWithOne = Math.max(longestWithOne, o.ms);
+        }
+      }
+      console.log(
+        `[stroke-calls] the hands' own steps over ${TICK_MS} ms in the mouse's runs and the garbage collections inside them (printed, binds nothing): ${
+          overs.length
+            ? overs
+                .map((o) => {
+                  const g = inside(o);
+                  return `${o.run}, read ${o.read}, tick ${o.tick}: ${f2(o.ms)} ms, ${g.length ? g.map((x) => `a ${kindOf(x.kind)} collection of ${f2(x.ms)} ms`).join(" and ") + ` inside it, ${f2(o.ms - g.reduce((a, x) => a + x.ms, 0))} ms without` : "no collection inside it"}`;
+                })
+                .join(" | ")
+            : "none"
+        }; collections seen in the whole row: ${collections.length}, ${collections.filter((g) => g.kind === constants.NODE_PERFORMANCE_GC_MAJOR).length} of them major, the longest ${f2(Math.max(0, ...collections.map((g) => g.ms)))} ms; of the ${steps.length / 2} timed steps of the hands, ${withOne} hold a collection (the two clocks are one if this is over 0), the longest such step ${f2(longestWithOne)} ms`,
+      );
       const least = (xs: number[]) => Math.min(...xs);
       console.log(
         `[stroke-calls] the hands' own step in a tick of each of the mouse's runs, its worst in each of ${READS} reads, ms (the bar ${TICK_MS} binds the least): ${reads.map((s) => `${s.run}: ${s.reads.map((r) => `${f2(r.own)} at tick ${r.ownTick} (${r.ownOver} ticks over ${TICK_MS})`).join(", ")}; the least ${f2(least(s.reads.map((r) => r.own)))}`).join(" | ")}`,
