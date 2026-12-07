@@ -11,6 +11,9 @@
 //    fetched a piece at a time, when the radio or the tape comes to it (`want`), and let go after.
 //    An item the list marks `firstLoad: false` (the music is) is never fetched while the button's
 //    share is still loading, whatever asks for it.
+//    The game's own sounds that a line of the code plays (PLAYED_AHEAD: the cards, the money, the street)
+//    go ahead of the first night's lines, after the beds: a sound that is due before its file is asked
+//    for is not heard, and a line that is not loaded is passed over for another (the lead's B2484 (2)).
 //    A sound that is asked for (the player comes to play it) while it still waits its place in the
 //    order goes to the front: the piece asked for first, then the sound's other pieces. On a slow
 //    line the cards and the chips are then here a few files after their first play, and not after
@@ -120,8 +123,42 @@ export const isFirstNightLine = (lineId: string): boolean => {
   return !!row && (TUNING.firstNightParts.includes(row.part) || TUNING.firstNightBlocks.includes(row.block));
 };
 
-/** The place of an item in the order of loading: its stage and its rank inside the whole order. */
-export const loadRank = (id: string, kind: string): { stage: Stage; rank: number } => {
+/**
+ * The game's own sounds of rank 2 and 3 that a line of the code plays (the lead's B2484 (2)). They go ahead
+ * of the first night's lines. A sound has no other to take its place: one that is due before its file is
+ * asked for is not heard, and a line that is not loaded is passed over by the talk for another. The
+ * other sounds of these ranks are played by nothing yet (src/sound/plan.json holds an entry for each) and
+ * keep their place after the first night's lines; one of them that is asked for goes to the front.
+ * tests/livesound.loader.test.ts holds this list to the plan: a sound that a line of the code comes to play
+ * leaves the plan, and that row then asks for it here. The street's three are the room's (B234) and are
+ * played on the street's builder's branch: they are here by name.
+ */
+export const PLAYED_AHEAD: readonly string[] = [
+  "cards.riffle",
+  "cards.deal",
+  "cards.toss",
+  "cards.flip",
+  "cards.slide",
+  "money.push",
+  "money.rake",
+  "table.knock",
+  "keys.drop",
+  "lamp.chain",
+  "neon.flicker",
+  "street.car_pass",
+  "street.horn_far",
+  "street.siren_pass",
+  "lamp.swing",
+  "beads.click",
+];
+const playedAhead: ReadonlySet<string> = new Set(PLAYED_AHEAD);
+
+/**
+ * The place of an item in the order of loading: its stage and its rank inside the whole order. `ahead`
+ * stands only on a sound of PLAYED_AHEAD: it keeps its rank's number and is asked for after the beds
+ * (rank 0) and before the first night's lines (rank 1).
+ */
+export const loadRank = (id: string, kind: string): { stage: Stage; rank: number; ahead?: true } => {
   const row = SOUND.get(id);
   if (kind === "line") {
     const line = LINE.get(id);
@@ -131,11 +168,14 @@ export const loadRank = (id: string, kind: string): { stage: Stage; rank: number
   if (kind === "music") return id.startsWith("tape.") ? { stage: "night", rank: 7 } : { stage: "night", rank: 4 };
   if (row?.group === "shop") return { stage: "night", rank: 6 };
   if (!row) return { stage: "night", rank: 6 };
-  return { stage: "button", rank: row.order <= 1 ? 0 : row.order === 2 ? 2 : 3 };
+  const rank = row.order <= 1 ? 0 : row.order === 2 ? 2 : 3;
+  return rank > 0 && playedAhead.has(id) ? { stage: "button", rank, ahead: true } : { stage: "button", rank };
 };
 
 /** The rank of an item the list keeps out of the first load: after every rank of the button's share. */
 const AFTER_BUTTON_RANK = 4;
+/** Where a sound of PLAYED_AHEAD stands in the order: after rank 0 (the beds), before rank 1 (the first night's lines). */
+const AHEAD_PLACE = 0.5;
 
 export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
   const c = options.config ?? theConfig;
@@ -317,18 +357,20 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
 
   /** Lays out the whole order once the set is known. */
   const plan = () => {
-    const jobs: (Job & { n: number })[] = [];
+    const jobs: (Job & { n: number; place: number })[] = [];
     let n = 0;
     for (const [id, item] of Object.entries(manifest.items)) {
       const own = loadRank(id, item.kind);
       // The list's own word wins: an item marked `firstLoad: false` is the night's, after the button's.
       const { stage, rank } = item.firstLoad === false && own.stage === "button" ? { stage: "night" as Stage, rank: AFTER_BUTTON_RANK } : own;
+      // A played sound of rank 2 or 3 goes between the beds and the first night's lines (PLAYED_AHEAD).
+      const place = stage === "button" && own.ahead ? AHEAD_PLACE : rank;
       item.pieces.forEach((piece: Piece, i: number) => {
         state.set(keyOf(id, i), "waiting");
-        jobs.push({ id, piece: i, file: piece.file, rank, stage, n: n++ });
+        jobs.push({ id, piece: i, file: piece.file, rank, stage, n: n++, place });
       });
     }
-    jobs.sort((a, b) => a.rank - b.rank || a.n - b.n);
+    jobs.sort((a, b) => a.place - b.place || a.rank - b.rank || a.n - b.n);
     queue = jobs.filter((j) => manifest.items[j.id].kind !== "music");
     shelf = jobs.filter((j) => manifest.items[j.id].kind === "music");
     buttonLeft = jobs.filter((j) => j.stage === "button").length;
