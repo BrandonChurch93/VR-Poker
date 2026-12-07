@@ -56,6 +56,12 @@ const LOW = ["ranking_card", "house_card"];
 const barring = (things: ThingsSlice): Thing[] => [...standing(things), ...things.list.filter((t) => LOW.includes(t.kind) && t.where === "table" && t.heldBy === null)];
 /** The stacks and the piles: flat things whose tops are LET_GO.pileM or more over the felt. They bar a laid thing that is not flat (B1849, 2). */
 const piles = (things: ThingsSlice): Thing[] => things.list.filter((t) => hasKind(t.kind) && kindOf(t.kind).flat && !LOW.includes(t.kind) && t.where === "table" && t.heldBy === null && t.p[1] + halfOf(t) - TABLE.feltY >= LET_GO.pileM);
+/**
+ * The other men's piles: money that lies as a pile before a seat that is not the thing's own. They bar a laid thing
+ * that lies flat (the lead's B1951, 4: "a stack named among a man's money does not come down inside a pile; the
+ * let-go's answer counts the men's piles as taken"; B2061, Dec 6, 2026: "freePlaceNear takes the same keep-out").
+ */
+const menPilesFor = (things: ThingsSlice, t: Thing): Thing[] => piles(things).filter((g) => g.owner !== null && g.owner !== (t.owner ?? "You") && g.data.spot === "pile");
 const placesOf = (list: readonly Thing[]): Map<string, Vec3> => new Map(list.map((t) => [t.id, [...t.p] as Vec3]));
 /** How far the one of `list` that moved the most has moved since `before`, in mm, and which. */
 const mostMoved = (list: readonly Thing[], before: Map<string, Vec3>): { mm: number; id: string } => {
@@ -74,11 +80,12 @@ const gapAt = (things: ThingsSlice, t: Thing, at: Flat, others: Flat[][] = barri
 };
 /**
  * The nearest free place by a reading of its own: 360 headings from `at`, each walked out in steps of 0.5 mm to its first free point (the fan's row is kept free: B1603, 4).
+ * For a thing that lies flat, free is off the other men's piles too (B1951, 4; B2061).
  * `also`, for one of the five let-go things: the let-go's own reading of the thing as it would lie (B1658, 1).
  */
 const nearestByRays = (things: ThingsSlice, t: Thing, at: Flat, also?: (there: Thing) => boolean): number => {
   const reach = Math.hypot(...kindOf(t.kind).size) / 2 + 0.25;
-  const others = barring(things).filter((g) => g !== t && Math.hypot(g.p[0] - at[0], g.p[2] - at[1]) < reach + 0.2).map((g) => footprintOf(g));
+  const others = [...barring(things), ...(kindOf(t.kind).flat ? menPilesFor(things, t) : [])].filter((g) => g !== t && Math.hypot(g.p[0] - at[0], g.p[2] - at[1]) < reach + 0.2).map((g) => footprintOf(g));
   others.push(fanRowOutline());
   let least = 0.25;
   for (let h = 0; h < 360; h++) {
@@ -677,9 +684,14 @@ describe("the call's answers are the ones every point read gave (B1747, 5)", () 
     ["glass.You", [-0.09, 0.34], 0.01, [0.16488481157836835, 0.3070950941855208]],
     ["glass.You", [0, 0.17], 0, [0.14681157358953334, 0.20076299498041544]],
     ["glass.You", [0, 0.17], 0.01, [0.16190131117453146, 0.20666013420553137]],
-    ["stack", [0.44, 0], 0, [0.44074938941720143, 0.058995240617370076]],
+    // Two of the 64 are read again on the commit by which freePlaceNear takes the let-go's keep-out (B2061): a stack
+    // is read against the other men's piles. Asked (0.44, 0), by Donnie's money: was (0.44074938941720143,
+    // 0.058995240617370076), 59.0 mm from the asked place and among his piles; the place the let-go took then is the
+    // one below, 183.0 mm from the asked place. Asked (0.3, 0.2): was (0.29078421805071725, 0.11550106886437389),
+    // 85.0 mm from the asked place; now 87.0 mm. The other 62 are as they were.
+    ["stack", [0.44, 0], 0, [0.2873912303900762, -0.10099288805725501]],
     ["stack", [0.44, 0], 0.01, [0.27580401052689296, -0.11065115020164672]],
-    ["stack", [0.3, 0.2], 0, [0.29078421805071725, 0.11550106886437389]],
+    ["stack", [0.3, 0.2], 0, [0.27897434359127504, 0.11557890208850484]],
     ["stack", [0.3, 0.2], 0.01, [0.1990605614613767, 0.20349710558998563]],
     ["stack", [-0.09, 0.34], 0, [-0.25186595350757957, 0.3663706862838671]],
     ["stack", [-0.09, 0.34], 0.01, [-0.1127158770201292, 0.07095727303789373]],
