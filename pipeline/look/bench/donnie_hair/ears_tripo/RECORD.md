@@ -917,3 +917,12 @@ Kinds (`hair_normal_bake.py`, 111,732 texels of the crown and sides baked, 1,178
   - U2 (`/tmp/earp/d2/U2.glb` sha256 4743074f, tile tl17): 0.885 (0.771 to 1.110); at rest 0.972, turned 0.847. MET.
   - U12 (`/tmp/earp/d2/U12.glb` sha256 803bf9d8, tile tl17): 0.896 (0.780 to 1.128); at rest 0.968, turned 0.873. MET.
 - The pair 0.958 (0.846 to 1.166). The four moved spreads overlap one another and the pair's. No kind is bound on PL5 alone (B1948).
+
+### B2042 (1): SCRATCH FILES NAMED BEFORE THEY GO, written 8:18:13 PM MT (the pair is `public/assets/men/donnie-head.rough.glb`, git blob f0d99bea at 20fb5d52; nothing of git is removed)
+- MEASURED: 16 MB free on the sandbox's root before. `proofs/removed.b2042.sha256.json` (`tools/removal_list.py`, committed with this entry; it removes nothing) names every file with its bytes and sha256, 653 files, 1,069.3 MB:
+  - the game stills of the tile trials tl1 to tl9 in `/tmp/earp/d2/g`: 72 files, 93.6 MB (the lead's order);
+  - the stills of other Donnie trials that stand on no unread sheet, same folder: 200 files, 267.3 MB (R1, R2, R1R2 of sheet j6, which is not sent; film20fb, h086, h10, n05, n05h, n05p093, n05p10, n05s, n3, n3p10, n6, n6p10, p086, p10, rd96, rd98, rd984, rk15, rk15d968, s086, sb1, tl3a, tl10, tl11, tl13, tl14, tl15, tr1). KEPT there: the pair (cb12), tl12, tl12r86, tl15r86, U1, U2, U12;
+  - the stills of the rim and light trials in `/tmp/earp/g10`: 257 files, 350.9 MB. KEPT there: his file's stills and `bound`;
+  - Donnie trial heads in `/tmp/earp/d2`: 20 files, 89.7 MB (tl1, tl3, tl5 to tl9, h086, n05, n05p093, n05p10, n6, n6p10, p086, p10, rd984, rk15, rk15.c, rk15d968, tr1). KEPT: n3, n3p10, tl10 to tl13, tl12r86, R1, R2, R1R2, U2, U12, sb1 and the tiles;
+  - Vince trial heads from before hl14 in `/tmp/vh/s`: 40 files, 189.4 MB; and their stills in `/tmp/vh/g11`: 64 files, 78.3 MB (KEPT there: a291 and `bound`). Every still of sheet x5 (the pair hs5m, hs6, hs8, hs9) is kept.
+- Their readings stand in committed json; none stands on a sheet that is still unread (j7: his file, tl15r86, U12; x5).
