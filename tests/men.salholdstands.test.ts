@@ -64,14 +64,28 @@ const NAMED_MOST_MM = 0.5;
  * NOT CARRIED, 5, because the case is not in the night: 50409 and 50410 (he was at rest from 50,408 as A6.29 began;
  * now he puffs his cigar from 50,572 and A6.29 begins on 50,652) and 53625, 53627, 53641 (the sip the line A3.07
  * cut, at rest from 53,620; now he leans back from 53,824 and A3.07 begins on 53,864, no sip under it). The 5 mm
- * bar above still reads those ticks with every other. UNKNOWN: whether each of the 10 stepped over 5 mm before the
- * mend in this night (the probe that named the 15 ran on the old night; it was not run again). The bar is unchanged.
+ * bar above still reads those ticks with every other. The bar is unchanged.
+ * THE TEN NAMED TICKS WERE NEVER SEEN FAILING IN THIS NIGHT (the lead's B2838 (4), Dec 7, 2026: "print it once ...
+ * the mend out in memory, the 10 ticks"). MEASURED once on a scratch of the joiner's agent/whole-game-inhand
+ * 115cd66b with a probe that is not in the tree (seed 2, the list read, sal-body.rough.glb and sal-head.rough.glb,
+ * two Sals drawn on every tick of one night, one as the code is and one with the mend taken out in memory: vi.mock
+ * answers 0 for `sinceBodyStep` of src/scenes/men/lookhold.ts, the one switch src/scenes/sal/built/man.ts reads
+ * the step's face by; the same answer also takes out the card's-way hold of his shoulders, and no card of his was
+ * on its way on any tick named below). The ten named ticks, as the code is / with the mend out, mm: 5025 0.00 /
+ * 0.00; 8722 0.08 / 0.00; 28669 0.20 / 0.20; 28670 0.20 / 0.20; 32261 0.18 / 0.18; 32263 0.18 / 0.18; 42415 0.18 /
+ * 0.18; 45033 0.06 / 0.06; 53582 0.06 / 0.06; 58418 0.00 / 0.00. None steps over 5 mm with the mend out: the 0.5
+ * mm bar on them guards nothing the mend does in this night.
+ * THE 5 mm ROW IS SEEN FAILING IN THIS NIGHT with the mend out: 10 ticks over 5 mm of 45,639 read (0 of 45,795 as
+ * the code is, 3.7 mm at the most): 17113 (16.8 mm, look at his cards), 21631 (14.1, idle), 29362 (16.2, shuffle,
+ * line E4.04), 29841 (5.8, look at his cards), 34445 (13.3, puff his cigar), 38937 (13.4) and 38939 (5.4; idle,
+ * line A7.09), 40162 (16.2, shuffle), 40223 (58.1, idle), 40794 (5.1, puff his cigar). They are not named here:
+ * the lead rules on pins.
  */
 const NAMED = new Set([5025, 8722, 28669, 28670, 32261, 32263, 42415, 45033, 53582, 58418]);
 
 describe("Sal's left hold between two steps of his body, his shoulders standing, his face drawn smooth", () => {
   for (const seed of SEEDS) {
-    it(`night.first, seed ${seed}, the list read, the rough files: on no such tick does his left hold go further than ${HOLD_MOST_MM} mm`, async () => {
+    it(`night.first, seed ${seed}, the list read, the rough files: on no such tick does his left hold go further than ${HOLD_MOST_MM} mm${seed === 2 ? `; the ${NAMED.size} named ticks ${NAMED_MOST_MM} mm at the most, NEVER SEEN FAILING IN THIS NIGHT (B2838 (4))` : ""}`, async () => {
       const said = (await readTheList()) ? "the list read" : "silent lengths";
       expect(said, "this row's ticks are the page's").toBe("the list read");
       const man = await joinFromDisk("rough", { stepped: false });
@@ -111,6 +125,7 @@ describe("Sal's left hold between two steps of his body, his shoulders standing,
       expect(stood, "ticks read").toBeGreaterThan(10_000);
       expect(over, `ticks his left hold goes over ${HOLD_MOST_MM} mm with his shoulders standing`).toEqual([]);
       if (seed === 2) {
+        // NEVER SEEN FAILING IN THIS NIGHT: with the mend out in memory each of the ten reads as it does here (see NAMED).
         expect(named, "the named ticks that are such ticks").toBe(NAMED.size);
         expect(namedMost, `his left hold's furthest step on the ${NAMED.size} named ticks, mm`).toBeLessThanOrEqual(NAMED_MOST_MM);
       }

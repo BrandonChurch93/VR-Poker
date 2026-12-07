@@ -73,7 +73,10 @@
 // row reads that cut with the same two bars, neither changed. STATED, not hidden: it is another cut than the one
 // the row was seen failing on (step 2 of a sip, not step 10; this case was never read on 24f4926a: UNKNOWN whether
 // it failed there); "the night's last tick" was no bar of this row and is no longer its premise.
-import { describe, expect, it } from "vitest";
+// THEN LAID BY HAND (the lead's B2830 (2), the same day): the bars are held on a lean back laid over his sip on
+// step 10 with no night played (`LAID`, `readLaid` below, seen failing with the mend out); the night's cut of seed
+// 3 stays beside it as a printed read that holds the bars where the cut is found and nothing where it is not.
+import { describe, expect, it, vi } from "vitest";
 import * as THREE from "three";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
@@ -85,8 +88,20 @@ import { joinVince, reachVince, seatVince } from "../src/scenes/vince/built/man"
 import { readTheList } from "../src/sound/testing/listread";
 import { SHOULDERS_BAND_MOST_RAD, SHOULDERS_PACE_RAD, shouldersBandAt } from "../src/scenes/men/drawn";
 import { BEFORES_LONG_STEPS, BEFORES_STEPS } from "../src/scenes/sal/puppet/system";
-import { enteredBeforeOf as enteredBeforeV, performanceAt as performanceV, CLIP_NAMES as NAMES_V, SIPS as SIPS_V } from "../src/scenes/vince/built/played";
+import { enteredBeforeOf as enteredBeforeV, performanceAt as performanceV, playedFor as playedV, CLIP_NAMES as NAMES_V, SIPS as SIPS_V } from "../src/scenes/vince/built/played";
 import { enteredBeforeOf as enteredBeforeD, performanceAt as performanceD, CLIP_NAMES as NAMES_D, SIPS as SIPS_D } from "../src/scenes/donnie/built/played";
+
+/**
+ * The switch of the laid row's seeded fault (B2830 (2)): while `out` is true, `enteredBeforeOf` of Vince's played.ts
+ * answers null, in memory, for src/scenes/vince/built/man.ts and for this file alike; false everywhere else, where
+ * the function is the file's own.
+ */
+const MEND = vi.hoisted(() => ({ out: false }));
+vi.mock("../src/scenes/vince/built/played", async (importOriginal) => {
+  const real = await importOriginal<typeof import("../src/scenes/vince/built/played")>();
+  const enteredBeforeOf = ((...a: Parameters<typeof real.enteredBeforeOf>) => (MEND.out ? null : real.enteredBeforeOf(...a))) as typeof real.enteredBeforeOf;
+  return { ...real, enteredBeforeOf };
+});
 
 const SEED = 1987;
 /** His sip.1's first tick. Was 103_108 before the sound's 99c489f2 (see the head). */
@@ -146,11 +161,31 @@ describe("the pace's `before` is the look as it was drawn before the action's fi
   it("film files: where the reader's answer stands at 0.00 degrees his drawn shoulders step 2 degrees at the most", async () => { await read("film"); }, 120_000);
 });
 
-/** Was { seed: 2, tick: 71_388, sipSince: 71_344, from: 71_380 } before the sound's 99c489f2 (see the head); wristMm as it was. */
+/**
+ * THE SECOND ROW'S SHAPE IS LAID BY HAND (the lead's B2830 (2), Dec 7, 2026: "a row that finds its case in a night
+ * falls at every lay that moves the nights ... Where a row guards a shape, lay the shape by hand in the row ... a
+ * lean back laid over Vince's sip on step 10, both bars as they are. Keep the night's one cut (seed 3, tick 81,524)
+ * beside it as a printed read under the same bars. See the laid row fail once with the pace's mend taken out in
+ * memory").
+ * THE SHAPE: no night is played. Vince's slice is written as src/scenes/sal/puppet/system.ts writes it: at rest
+ * since tick 3,600, a sip (variant 2, the clip vince.action.sip.1) from tick 4,000, and on tick 4,044, after the
+ * sip's step 10 (before its grab on step 12), lean back.1 cuts it (`before`, `befores`, `beforesLong`, `cut`,
+ * `cutOf`). His look is laid too: one point, 0, 1.15, 0.9 in the room (over the player's seat), held since tick
+ * 2,000 with nothing to turn from. He is drawn on every tick from 4,036 to 4,044, his face in its steps.
+ * THE BARS, as they were: from tick 4,043 to 4,044 the shoulders' turn steps SHOULDERS_PACE_RAD at the most, and on
+ * the rough files hand_R goes 60 mm at the most.
+ * THE MEND TAKEN OUT IN MEMORY: `enteredBeforeOf` of src/scenes/vince/built/played.ts is answered null through
+ * vi.mock while a switch of this file is on; src/scenes/vince/built/man.ts then reads `before` with no pace of
+ * the sip laid on it, which is what it did before the mend of B2527 (2). No file of code is touched.
+ * MEASURED on the joiner's agent/whole-game-inhand 115cd66b, rough and film alike but for the hand: with the mend
+ * the shoulders -3.46 -> -3.71 degrees, a step of 0.25, hand_R 58.0 mm (rough); with the mend out -3.46 -> -4.68,
+ * a step of 1.21, hand_R 64.4 mm (rough): both bars broken, as on 24f4926a in the night (0.83 degrees, 61.8 mm).
+ */
+const LAID = { sipVariant: 2, leanVariant: 1, sipSince: 4_000, cutAfterStep: 10, look: [0, 1.15, 0.9] as [number, number, number], lookSince: 2_000, restSince: 3_600, wristMm: 60 } as const;
+/** The night's one cut of a sip of his by an action of his own clock, on 115cd66b (seed 2, tick 71,388 before the sound's 99c489f2): read and printed, see `readNightCut`. */
 const CUT = { seed: 3, tick: 81_524, sipSince: 81_512, from: 81_516, wristMm: 60 } as const;
 
-const readCut = async (tier: "rough" | "film"): Promise<void> => {
-  const said = (await readTheList()) ? "the list read" : "SILENT LENGTHS (no list on this disk)";
+const joinHim = async (tier: "rough" | "film") => {
   const file = (part: string): string => repoPath("public", "assets", "men", `vince-${part}.${tier}.glb`);
   const held = new Map<string, unknown>();
   const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
@@ -162,6 +197,58 @@ const readCut = async (tier: "rough" | "film"): Promise<void> => {
   let hand: THREE.Object3D | null = null;
   man.root.traverse((o) => { if ((o as THREE.Bone).isBone && o.name === "hand_R") hand = o; });
   if (!hand) throw new Error("Vince: no bone hand_R");
+  return { man, hand: hand as THREE.Object3D };
+};
+
+/** The laid cut drawn: the step of the shoulders' turn and of hand_R onto the cut's first tick. */
+const readLaid = async (tier: "rough" | "film", mendOut: boolean): Promise<{ yawStep: number; wristMm: number; said: string }> => {
+  const { man, hand } = await joinHim(tier);
+  const world = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true }).engine.world as World;
+  const sipName = playedV("sip", LAID.sipVariant, NAMES_V).name ?? "";
+  const row = SIPS_V[sipName];
+  if (!row) throw new Error(`Vince: no sip's row for variant ${LAID.sipVariant}`);
+  const cutTick = LAID.sipSince + (LAID.cutAfterStep + 1) * K;
+  const rest = { action: "idle", variant: 0, since: LAID.restSince, line: null, lineSince: 0 };
+  const sip = { action: "sip", variant: LAID.sipVariant, since: LAID.sipSince, line: null, lineSince: 0 };
+  const look = [...LAID.look];
+  const base = { ...world.men.Vince, lineId: null, lineSince: 0, lineAtStart: null, lineSinceAtStart: 0, carried: [], busyUntil: null, lookAt: null, lookPoint: look, lookFromPoint: look, lookFromEyes: look, lookFromShoulders: look, lookSince: LAID.lookSince, lookUntil: cutTick + 100_000, lookVariant: 0 };
+  const inSip = { ...base, action: "sip", variant: LAID.sipVariant, actionSince: LAID.sipSince, actionUntil: LAID.sipSince + row.steps * K, before: rest, befores: [rest], beforesLong: [rest], cut: false, cutOf: null };
+  const inLean = { ...base, action: "lean back", variant: LAID.leanVariant, actionSince: cutTick, actionUntil: cutTick + 100 * K, before: sip, befores: [sip, rest], beforesLong: [sip, rest], cut: true, cutOf: sip };
+  const at = new THREE.Vector3(), was = new THREE.Vector3();
+  let yawWas = NaN, nowWas = "", yawStep = NaN, wristMm = NaN, said = "";
+  MEND.out = mendOut;
+  try {
+    for (let tick = cutTick - 2 * K; tick <= cutTick; tick++) {
+      const slice = tick < cutTick ? inSip : inLean;
+      const shown = man.drawAt({ ...world, tick, men: { ...world.men, Vince: slice } } as never, tick);
+      man.root.updateMatrixWorld(true);
+      hand.getWorldPosition(at);
+      const yaw = (shown.face?.shoulders.yaw ?? NaN) * DEG;
+      if (tick === cutTick) {
+        yawStep = Math.abs(yaw - yawWas);
+        wristMm = at.distanceTo(was) * 1000;
+        said = `${nowWas} -> ${shown.now.name} step ${shown.now.step}: the look's turn of his shoulders as drawn ${yawWas.toFixed(2)} -> ${yaw.toFixed(2)} degrees, a step of ${yawStep.toFixed(2)} (the band of a first step ${(SHOULDERS_PACE_RAD * DEG).toFixed(2)}); hand_R ${wristMm.toFixed(1)} mm (${tier === "rough" ? `the bar ${LAID.wristMm}` : "no bar on the film files"})`;
+      }
+      was.copy(at);
+      yawWas = yaw;
+      nowWas = `${shown.now.name} step ${shown.now.step}`;
+    }
+  } finally {
+    MEND.out = false;
+  }
+  // THE PREMISE: the shape drawn is the one laid.
+  expect(said.split(":")[0], "the laid cut as drawn").toBe(`vince.action.sip.1 step ${LAID.cutAfterStep} -> vince.action.lean-back.1 step 0`);
+  console.log(`MEASURED a lean back laid by hand over Vince's sip on step ${LAID.cutAfterStep}, no night played, public/assets/men/vince-body.${tier}.glb and vince-head.${tier}.glb, ${mendOut ? "THE MEND OF B2527 (2) TAKEN OUT IN MEMORY" : "the code as it is"}, tick ${cutTick - 1} to ${cutTick} (${said})`);
+  return { yawStep, wristMm, said };
+};
+
+/**
+ * The night's one such cut, read and printed under the same two bars. It finds its case in a night, so its premise
+ * is no bar: where the night has moved and the cut is not on that tick, the row says so in print and holds nothing.
+ */
+const readNightCut = async (tier: "rough" | "film"): Promise<void> => {
+  const said = (await readTheList()) ? "the list read" : "SILENT LENGTHS (no list on this disk)";
+  const { man, hand } = await joinHim(tier);
   const night = startNight({ preset: "night.first", seed: CUT.seed, mode: "capture", autoplay: true });
   const world = night.engine.world as World;
   const at = new THREE.Vector3(), was = new THREE.Vector3();
@@ -173,7 +260,7 @@ const readCut = async (tier: "rough" | "film"): Promise<void> => {
     const s = world.men.Vince;
     const shown = man.drawAt(world, tick);
     man.root.updateMatrixWorld(true);
-    (hand as THREE.Object3D).getWorldPosition(at);
+    hand.getWorldPosition(at);
     const yaw = (shown.face?.shoulders.yaw ?? NaN) * DEG;
     if (tick === CUT.tick) {
       wristMm = at.distanceTo(was) * 1000;
@@ -188,19 +275,40 @@ const readCut = async (tier: "rough" | "film"): Promise<void> => {
     yawWas = yaw;
     nowWas = `${shown.now.name} step ${shown.now.step}`;
   }
-  // THE PREMISE: on this tick lean back cuts the sip of tick 81,512 after 3 of its steps (till the sound's 99c489f2:
-  // seed 2's last tick 71,388, "lean back.1 since 71388, before it sip since 71344", sip.1 step 10 -> lean-back.1 step 0).
-  expect(world.tick, "the night ended before the cut").toBe(CUT.tick);
-  expect(doing, "the night has moved: find the cut again and say so").toBe(`lean back.2 since ${CUT.tick}, before it sip since ${CUT.sipSince}`);
-  expect(`${cutFrom} -> ${cutTo}`).toBe("vince.action.sip.2 step 2 -> vince.action.lean-back.1 step 0");
-  console.log(`MEASURED seed ${CUT.seed} (night.first, ${said}), Vince alone, public/assets/men/vince-body.${tier}.glb and vince-head.${tier}.glb, tick ${CUT.tick - 1} to ${CUT.tick} (${cutFrom} -> ${cutTo}): the look's turn of his shoulders as drawn ${yawFrom.toFixed(2)} -> ${yawTo.toFixed(2)} degrees, a step of ${yawStep.toFixed(2)} (the band of a first step ${(SHOULDERS_PACE_RAD * DEG).toFixed(2)}); hand_R ${wristMm.toFixed(1)} mm${tier === "rough" ? ` (the bar ${CUT.wristMm})` : " (no bar on the film files)"}`);
+  const wanted = `lean back.2 since ${CUT.tick}, before it sip since ${CUT.sipSince}`;
+  if (world.tick !== CUT.tick || doing !== wanted) {
+    console.log(`NOT READ seed ${CUT.seed} (night.first, ${said}), Vince alone, ${tier}: THE NIGHT HAS MOVED. On tick ${CUT.tick} he is "${doing || `not reached: the night ended on tick ${world.tick}`}", not "${wanted}". This row holds no bar until the cut is found again; the laid rows above hold them.`);
+    return;
+  }
+  console.log(`MEASURED seed ${CUT.seed} (night.first, ${said}), Vince alone, public/assets/men/vince-body.${tier}.glb and vince-head.${tier}.glb, tick ${CUT.tick - 1} to ${CUT.tick} (${cutFrom} -> ${cutTo}): the look's turn of his shoulders as drawn ${yawFrom.toFixed(2)} -> ${yawTo.toFixed(2)} degrees, a step of ${yawStep.toFixed(2)} (the band of a first step ${(SHOULDERS_PACE_RAD * DEG).toFixed(2)}); hand_R ${wristMm.toFixed(1)} mm (${tier === "rough" ? `the bar ${CUT.wristMm}` : "no bar on the film files"})`);
   expect.soft(yawStep, "the step of the look's turn of his shoulders on the cut's first step, degrees").toBeLessThanOrEqual(SHOULDERS_PACE_RAD * DEG + 1e-6);
   if (tier === "rough") expect.soft(wristMm, `hand_R from tick ${CUT.tick - 1} to tick ${CUT.tick}, mm`).toBeLessThanOrEqual(CUT.wristMm);
 };
 
-describe("a cut out of an action whose own pace was still on: Vince, seed 3, lean back cuts his sip on tick 81,524 (seed 2, tick 71,388 before the sound's 99c489f2)", () => {
-  it("rough files: his shoulders step no further than the band of a first step from where they were drawn, and hand_R goes 60 mm at the most", async () => { await readCut("rough"); }, 120_000);
-  it("film files: his shoulders step no further than the band of a first step from where they were drawn", async () => { await readCut("film"); }, 120_000);
+describe("a cut out of an action whose own pace was still on: a lean back laid by hand over Vince's sip on step 10 (B2830 (2))", () => {
+  it("rough files: his shoulders step no further than the band of a first step from where they were drawn, and hand_R goes 60 mm at the most", async () => {
+    const r = await readLaid("rough", false);
+    expect.soft(r.yawStep, "the step of the look's turn of his shoulders on the cut's first step, degrees").toBeLessThanOrEqual(SHOULDERS_PACE_RAD * DEG + 1e-6);
+    expect.soft(r.wristMm, "hand_R onto the cut's first tick, mm").toBeLessThanOrEqual(LAID.wristMm);
+  }, 120_000);
+  it("film files: his shoulders step no further than the band of a first step from where they were drawn", async () => {
+    const r = await readLaid("film", false);
+    expect.soft(r.yawStep, "the step of the look's turn of his shoulders on the cut's first step, degrees").toBeLessThanOrEqual(SHOULDERS_PACE_RAD * DEG + 1e-6);
+  }, 120_000);
+  it("rough files: the row is seen failing on both bars with the mend of B2527 (2) taken out in memory", async () => {
+    const r = await readLaid("rough", true);
+    expect(r.yawStep, "the shoulders' step with the mend out, degrees: over the band").toBeGreaterThan(SHOULDERS_PACE_RAD * DEG + 1e-6);
+    expect(r.wristMm, "hand_R with the mend out, mm: over the bar").toBeGreaterThan(LAID.wristMm);
+  }, 120_000);
+  it("film files: the row is seen failing on the shoulders' bar with the mend of B2527 (2) taken out in memory", async () => {
+    const r = await readLaid("film", true);
+    expect(r.yawStep, "the shoulders' step with the mend out, degrees: over the band").toBeGreaterThan(SHOULDERS_PACE_RAD * DEG + 1e-6);
+  }, 120_000);
+});
+
+describe("the night's one such cut, a printed read under the same bars: Vince, seed 3, lean back cuts his sip on tick 81,524 (seed 2, tick 71,388 before the sound's 99c489f2)", () => {
+  it("rough files: where the cut is on that tick, his shoulders step no further than the band of a first step and hand_R goes 60 mm at the most", async () => { await readNightCut("rough"); }, 120_000);
+  it("film files: where the cut is on that tick, his shoulders step no further than the band of a first step", async () => { await readNightCut("film"); }, 120_000);
 });
 
 // THE THIRD ROWS: THE SLICE HOLDS THE START A PACED ACTION WAS ENTERED FROM (the lead's B2549 (3), Dec 7, 2026: "of
