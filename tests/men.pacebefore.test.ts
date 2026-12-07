@@ -32,7 +32,26 @@
 // THE MEND (src/scenes/vince/built/man.ts and src/scenes/donnie/built/man.ts, the one reading): the step before
 // the action's first is posed, `before` is read, and the step being drawn is posed again.
 // With the mend, rough and film alike: 0 of the 64, the largest step 0.00 degrees.
+//
+// THE SECOND ROW: A CUT OUT OF AN ACTION WHOSE OWN PACE WAS STILL ON (the lead's B2527 (2), (3), Dec 7, 2026: "on a
+// cut out of an action whose own pace was still on, before is read with that action's pace laid on it ... the row
+// first, seen failing on 24f4926a and committed (seed 2, tick 71,388: the wrist's step under 60 mm and the
+// shoulders' step from the drawn -1.61 inside the band)").
+// What it reads: night.first, seed 2, the list read, Vince alone, drawn on every tick from 71,380 to the night's
+// last, 71,388, his face as tests/men.wrists60 draws it (in its steps, the scene's own default). On tick 71,388
+// lean back cuts his sip of tick 71,344 on the sip's step 10 (before its grab: no steps home), 11 steps into the
+// sip, its band 6.50 degrees.
+// THE BARS, said here and not tuned toward: from tick 71,387 to tick 71,388 (a) the bone hand_R goes 60 mm at the
+// most (the bar of tests/men.wrists60, B2092 (2), on the rough files; on the film files the step is printed and
+// holds no bar, as that row reads none there), and (b) the look's turn of his shoulders as drawn steps no further
+// than the band of an action's first step, SHOULDERS_PACE_RAD (0.25 degrees; src/scenes/men/drawn.ts).
+// MEASURED on 24f4926a (the first row's mend alone), rough: the shoulders -1.61 -> -2.44 degrees, a step of 0.83;
+// hand_R 61.8 mm. (On 554d35df: -1.93 -> -1.88, 56.0 mm: the reading on the new action's pose came out near the
+// drawn turn by the chance of the pose.)
+// THE CAUSE: the pace's `before` is the faces' reader's answer for the tick before the action, with no pace laid
+// on it; the sip's step 10 was itself drawn with the sip's pace, 0.58 degrees from that answer.
 import { describe, expect, it } from "vitest";
+import * as THREE from "three";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { World } from "../src/core/world";
@@ -41,6 +60,7 @@ import { registerReach } from "../src/scenes/men/reach";
 import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
 import { joinVince, reachVince, seatVince } from "../src/scenes/vince/built/man";
 import { readTheList } from "../src/sound/testing/listread";
+import { SHOULDERS_PACE_RAD } from "../src/scenes/men/drawn";
 
 const SEED = 1987;
 const SIP_SINCE = 103_108;
@@ -96,4 +116,59 @@ const read = async (tier: "rough" | "film"): Promise<void> => {
 describe("the pace's `before` is the look as it was drawn before the action's first step: Vince's sip.1 of seed 1987 from tick 103,108", () => {
   it("rough files: where the reader's answer stands at 0.00 degrees his drawn shoulders step 2 degrees at the most", async () => { await read("rough"); }, 120_000);
   it("film files: where the reader's answer stands at 0.00 degrees his drawn shoulders step 2 degrees at the most", async () => { await read("film"); }, 120_000);
+});
+
+const CUT = { seed: 2, tick: 71_388, sipSince: 71_344, from: 71_380, wristMm: 60 } as const;
+
+const readCut = async (tier: "rough" | "film"): Promise<void> => {
+  const said = (await readTheList()) ? "the list read" : "SILENT LENGTHS (no list on this disk)";
+  const file = (part: string): string => repoPath("public", "assets", "men", `vince-${part}.${tier}.glb`);
+  const held = new Map<string, unknown>();
+  const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
+  const body = await parseGlb(file("body")), head = await parseGlb(file("head"));
+  const man = joinVince({ config, body: body.scene, animations: body.animations, tier, head: headOf("Vince", tier, head.scene), lines } as never);
+  seatVince(man, config);
+  const reach = reachVince(man, config);
+  if (reach) registerReach(reach);
+  let hand: THREE.Object3D | null = null;
+  man.root.traverse((o) => { if ((o as THREE.Bone).isBone && o.name === "hand_R") hand = o; });
+  if (!hand) throw new Error("Vince: no bone hand_R");
+  const night = startNight({ preset: "night.first", seed: CUT.seed, mode: "capture", autoplay: true });
+  const world = night.engine.world as World;
+  const at = new THREE.Vector3(), was = new THREE.Vector3();
+  let yawWas = NaN, nowWas = "", wristMm = NaN, yawStep = NaN, yawFrom = NaN, yawTo = NaN, cutFrom = "", cutTo = "", doing = "";
+  while (!world.game.over && world.tick < CUT.tick) {
+    night.engine.step(1);
+    const tick = world.tick;
+    if (tick < CUT.from) continue;
+    const s = world.men.Vince;
+    const shown = man.drawAt(world, tick);
+    man.root.updateMatrixWorld(true);
+    (hand as THREE.Object3D).getWorldPosition(at);
+    const yaw = (shown.face?.shoulders.yaw ?? NaN) * DEG;
+    if (tick === CUT.tick) {
+      wristMm = at.distanceTo(was) * 1000;
+      yawStep = Math.abs(yaw - yawWas);
+      yawFrom = yawWas;
+      yawTo = yaw;
+      cutFrom = nowWas;
+      cutTo = `${shown.now.name} step ${shown.now.step}`;
+      doing = `${s.action}.${s.variant} since ${s.actionSince}, before it ${s.before?.action} since ${s.before?.since}`;
+    }
+    was.copy(at);
+    yawWas = yaw;
+    nowWas = `${shown.now.name} step ${shown.now.step}`;
+  }
+  // THE PREMISE: the night ends on this tick, on which lean back cuts the sip of tick 71,344 on its step 10.
+  expect(world.tick, "the night has moved: its last tick").toBe(CUT.tick);
+  expect(doing, "the night has moved: find the cut again and say so").toBe(`lean back.1 since ${CUT.tick}, before it sip since ${CUT.sipSince}`);
+  expect(`${cutFrom} -> ${cutTo}`).toBe("vince.action.sip.1 step 10 -> vince.action.lean-back.1 step 0");
+  console.log(`MEASURED seed ${CUT.seed} (night.first, ${said}), Vince alone, public/assets/men/vince-body.${tier}.glb and vince-head.${tier}.glb, tick ${CUT.tick - 1} to ${CUT.tick} (${cutFrom} -> ${cutTo}): the look's turn of his shoulders as drawn ${yawFrom.toFixed(2)} -> ${yawTo.toFixed(2)} degrees, a step of ${yawStep.toFixed(2)} (the band of a first step ${(SHOULDERS_PACE_RAD * DEG).toFixed(2)}); hand_R ${wristMm.toFixed(1)} mm${tier === "rough" ? ` (the bar ${CUT.wristMm})` : " (no bar on the film files)"}`);
+  expect.soft(yawStep, "the step of the look's turn of his shoulders on the cut's first step, degrees").toBeLessThanOrEqual(SHOULDERS_PACE_RAD * DEG + 1e-6);
+  if (tier === "rough") expect.soft(wristMm, "hand_R from tick 71,387 to tick 71,388, mm").toBeLessThanOrEqual(CUT.wristMm);
+};
+
+describe("a cut out of an action whose own pace was still on: Vince, seed 2, lean back cuts his sip on tick 71,388", () => {
+  it("rough files: his shoulders step no further than the band of a first step from where they were drawn, and hand_R goes 60 mm at the most", async () => { await readCut("rough"); }, 120_000);
+  it("film files: his shoulders step no further than the band of a first step from where they were drawn", async () => { await readCut("film"); }, 120_000);
 });
