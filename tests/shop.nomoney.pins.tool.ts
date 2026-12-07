@@ -55,7 +55,7 @@ const acceptAt = args.indexOf("--accept");
 const accept = new Set(acceptAt >= 0 ? (args[acceptAt + 1] ?? "").split(",").filter(Boolean) : []);
 
 const looksRound = (set: NightSet): boolean => set === "ten" || set === "further, round";
-const newTally = (): Tally => ({ served: [], byTheGuard: -1, lastTick: -1, over: false });
+const newTally = (): Tally => ({ served: [], byTheGuard: -1, lastTick: -1, over: false, noOrder: [] });
 const move = (name: string, was: number, now: number): string => (was === now ? `${name} ${was} as pinned` : `${name} ${was} -> ${now}`);
 const shown = (o: Left): string => `${o.item} pressed ${o.pressed}, left ${o.left} by ${o.by} with ${o.dollars} dollars against ${o.price}; the plate ${o.word} for ${o.ticksSaid} ticks, then ${o.after}; the last G1.02 before it ${o.lastG102 ?? "never"}`;
 /** What became of a pinned order that no longer leaves unserved. */
@@ -64,7 +64,9 @@ const became = (o: { item: ShopItemId; pressed: number }, got: Left[], tally: Ta
   if (left) return `the ${o.item} pressed on ${o.pressed} leaves on ${left.left} by ${left.by}`;
   const served = tally.served.find((g) => g.item === o.item && g.pressed === o.pressed);
   if (served) return `the ${o.item} pressed on ${o.pressed} is SERVED on ${served.served}`;
-  return `the ${o.item} pressed on ${o.pressed}: no order of that press is served or leaves unserved in the night (over on ${tally.lastTick}); the press made none, or it stood in the queue at the end`;
+  const none = tally.noOrder?.find((g) => g.item === o.item && g.pressed === o.pressed);
+  if (none) return `the ${o.item} pressed on ${o.pressed}: the press makes NO ORDER; the shop's events at the press [${none.events.join(",")}], with ${none.dollars} dollars and ${none.standing} orders standing`;
+  return `the ${o.item} pressed on ${o.pressed}: no order of that press is served or leaves unserved in the night (over on ${tally.lastTick}), and no press of it is read on that tick; it stood in the queue at the end, or the press fell on another tick`;
 };
 
 /** An order that left for want of dollars and holds the row's case: the word, its 180 ticks, the one plate, the buy.short. */

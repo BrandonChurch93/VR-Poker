@@ -85,6 +85,18 @@
 //   9,541, now 9,542. seed 122: the quarters pressed on 19,831 left on 22,329, now 22,349 (buy.short on the tick
 //   before, as before); the guard took the quarters pressed on 41,431 off on 48,693, and now takes the hairspray
 //   pressed on 42,331 off on 48,995. The made night of seed 18 (six presses): G1.02 began on 1,377, now 1,384.
+//   WHAT BECAME OF THE THREE ORDERS THAT NO LONGER LEAVE (the lead's B2863 (2); MEASURED Dec 7, 2026, 3:21 PM MT on
+//   the shop's be18a853, both nights played whole, each press that made no order read with the shop's events):
+//   seed 1 (over on 33,988, 25 served): the press of the hairspray on 13,831 and the press of the glass on 16,531
+//     make NO ORDER now: the shop raises buy.short at each press (carrying the tick before, as seed 93's press on
+//     26,131 does) with 100 dollars and six orders standing, and with 30 dollars and one order standing: what he
+//     has is spoken for by the orders that wait. So are the eight presses between them and the boombox's on 13,531. Before, both made orders
+//     and both orders left.
+//   seed 122 (over on 49,793, 39 served): the quarters pressed on 41,431 are SERVED on 45,656; the guard's one
+//     order of the night is the hairspray pressed on 42,331.
+//   The ticks of this file stand in tests/shop.nomoney.pins.json, a made file; they are found again by
+//   `npx tsx tests/shop.nomoney.pins.tool.ts` (the lead's B2863 (3)), which writes when only ticks moved and
+//   refuses when an order, a word or a plate's kind differs.
 //
 // BY EAR (the lead's rulings B1549, 3 and 4, and B1602, 2, Dec 6, 2026). G1.02, Sal's line for a Buy without the
 // money, is "plain" in script/moments.json: it is said again once its lockout (config.talk.lockoutSeconds, 9,000
