@@ -1718,7 +1718,7 @@ def lip_fold(pos, tris, st_, part_, tg2, names, C, laid=None, lower=False):
         D = dense(names.index(nm)); d0 = D[E[:, 0]] - D[E[:, 1]]; j0 = np.linalg.norm(d0, axis=1) if laid is None else laid[nm]
         R = np.maximum(K["shapeTornOverM"], 2 * j0 + K["shapeTornOverOldM"]) - 1e-5; r = np.sqrt(np.maximum(R * R - d0[:, 0] ** 2 - d0[:, 2] ** 2, 0))
         share = np.zeros(n)
-        if nm == "jawOpen":
+        if nm == "jawOpen" or nm in C.get("whole", ()):               # a shape of the whole mouth carries every fold point's need whole
             share[f] = 1.0
         else:                                                          # a left or right shape: by the lip's own move at that place, of its most
             mv = np.linalg.norm(D[rp], axis=1); share[f] = np.interp(Q[f, 0], Q[rp, 0], mv / max(mv.max(), 1e-12))
@@ -2369,6 +2369,37 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     if K.get("cornerFollow"):
         corner = corner_follow(pos, tris, st[src_of], part[src_of], tg2, nms, K["cornerFollow"])
         lap(f"{name} the skin round the mouth's corners: " + json.dumps(corner))
+    # Speech's shapes (lead's B1859 (2)): they came over from the old head with the fold going with its lip as one piece, so the
+    # fold that tucks behind the other lip at rest hangs in the opening once the shape parts the lips (MEASURED in viseme_aa at 1
+    # on the pair of a291090d: rough, 59 of the upper lip's fold points under its rim, the deepest 8.2 mm, and 36 of the lower's
+    # over its rim, 6.4 mm; film 312, 6.82 mm and 171, 10.5 mm). The lips' folds' own rule, read in the shape itself at 1 and
+    # carried by that shape alone: no showing point moves, nothing moves at rest, no other shape moves. Each lip's edges are held
+    # to the head's own tear rule against the shape AS IT CAME, read for both lips before either fold is made: a first trial
+    # that read the lower lip's after the upper's lift left 36 edges between the two folds over the rule on film and 2 on rough.
+    # The teeth's and the tongue's points that stand in the flesh in the shape at 1 are counted before and after and moved by
+    # nothing here (they and the lining are the mouth's builder's).
+    speech = None
+    if K.get("speechFolds"):
+        SF = K["speechFolds"]; speech = {}
+        soft_ = tris[np.isin(partn[tris[:, 0]], (0, 5))]; hard_ = np.where(np.isin(partn, (1, 2, 3)))[0]
+        def in_flesh(nm):
+            d_ = np.zeros((len(pos), 3)); d_[tg2[nms.index(nm)][0]] = tg2[nms.index(nm)][1]; P_ = pos + d_
+            t_ = _through(P_, soft_, hard_); dd_ = _depth(P_, soft_, hard_[t_])
+            return {"points": int(t_.sum()), "over0.2Mm": int((dd_ > 2e-4).sum()), "deepestMm": round(float(dd_.max() * 1e3), 2) if len(dd_) else 0.0}
+        for nm in SF["shapes"]:
+            one = {"pose": {nm: 1.0}, "flatAt": {nm: 1.0}, "whole": [nm]}; was = in_flesh(nm)
+            u0 = lip_fold(pos, tris, st[src_of], part[src_of], tg2, nms, dict(SF["upper"], rounds=0, **one)); lu = u0.pop("_laid")
+            l0 = lower_lip_fold(pos, tris, st[src_of], part[src_of], tg2, nms, dict(SF["lower"], rounds=0, **one)); ll = l0.pop("_laid")
+            u = lip_fold(pos, tris, st[src_of], part[src_of], tg2, nms, dict(SF["upper"], **one), lu); u.pop("_laid")
+            l = lower_lip_fold(pos, tris, st[src_of], part[src_of], tg2, nms, dict(SF["lower"], **one), ll); l.pop("_laid")
+            u2 = lip_fold(pos, tris, st[src_of], part[src_of], tg2, nms, dict(SF["upper"], rounds=0, **one), lu); u2.pop("_laid")
+            l2 = lower_lip_fold(pos, tris, st[src_of], part[src_of], tg2, nms, dict(SF["lower"], rounds=0, **one), ll); l2.pop("_laid")
+            speech[nm] = {"upper": u, "lower": l,
+                          "readLast": {"upperPointsUnderTheRim": u2["pointsUnderTheEdge"], "upperDeepestMm": u2["deepestUnderTheEdgeMm"], "upperPointsOver0.5MmUnder": u2["atTheMix"]["pointsLeftOver0.5MmUnder"],
+                                       "upperEdgesTorn": u2["shapes"][nm]["edgesTornByTheLift"], "lowerPointsOverTheRim": l2["pointsUnderTheEdge"], "lowerHighestMm": l2["deepestUnderTheEdgeMm"],
+                                       "lowerPointsOver0.5MmOver": l2["atTheMix"]["pointsLeftOver0.5MmUnder"], "lowerEdgesTorn": l2["shapes"][nm]["edgesTornByTheLift"]},
+                          "teethAndTonguePointsInTheFleshInTheShapeAt1": {"before": was, "after": in_flesh(nm)}}
+        lap(f"{name} speech's folds: " + json.dumps(speech))
     col = Hd["col"][src_of].copy()
     full = np.iinfo(col.dtype).max if col.dtype.kind == "u" else 1.0
     col[np.isin(part[src_of], (0, 6))] = full
@@ -2403,6 +2434,8 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
         rec["lowerRowLevel"] = lower_row
     if corner:
         rec["cornerFollow"] = corner
+    if speech:
+        rec["speechFolds"] = speech
     return {"behind": np.where((part[src_of] == 0) & (st[src_of] == 2))[0], "pos": pos, "nrm": NRM, "tan": TAN, "uv": UV, "tris": tris, "part": partn, "col": col, "tg": tg2, "colour": cb.getvalue(), "normal": nb_.getvalue(), "roughness": rb_.getvalue(), "skinRoughness": skin_rough, "skinMetal": skin_metal, "src_of": src_of}, rec
 
 
