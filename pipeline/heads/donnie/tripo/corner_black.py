@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """corner_black.py: black pixels at named triangles of the head in a seat still, read with the neck_probe.mjs dump of the same pose (reads only).
 
-  python3 corner_black.py DUMP_DIR POSE STILL.png --rows 2918,2919,2920 [--draw head] [--pad 3] [--dark 30] [--report r.json] [--cut c.png]
+  python3 corner_black.py DUMP_DIR POSE STILL.png --rows 2918,2919,2920 [--draw head] [--pad 3] [--dark 30] [--bag 8721:9163 --skin 0:7519]
+                          [--report r.json] [--cut c.png]
 
 WHY: B1838 (5): three near-black skin triangles at Donnie's left mouth corner (rows 2918 to 2920 of draw head on the rough tier) at the
 widest speech shape from the seat. The row is: black px in the corner box.
@@ -14,6 +15,11 @@ triangles left out, as the page draws):
   theRowsPx          pixels where a named triangle is the first thing drawn, black or not, each row's count, area in mm2 and whether
                      it faces the camera;
   mouthBagPxInTheBox pixels of the box where a draw whose name holds 'mouth' is first met (the open mouth's own dark is not the corner's).
+--bag A:B with --skin C:D (rows of the same draw: the head's own bag behind the lips, and its seen skin): bagBeforeTheSkin counts the
+pixels of the box where a row of the bag is the first thing drawn AND, with the bag, the named rows and every draw whose name holds
+'mouth' left out, a row of the skin is met behind it (as the page draws it): px, of them black, how far before the skin the bag stands
+there in mm along the camera's line (least, middle, most), each bag row's px, and the skin rows hidden behind. A bag seen through the
+lips' opening has no seen skin behind it in this box; where it has, the bag stands outside the skin.
 --cut writes the box enlarged 8 times without smoothing (for the builder's own eyes; not a proof).
 What it does not say: how the corner looks, or which light makes a pixel dark.
 """
@@ -27,7 +33,7 @@ def opt(k, d):
     if k in a:
         i = a.index(k); v = a[i + 1]; del a[i:i + 2]; return v
     return d
-rows = [int(v) for v in opt('--rows', '2918,2919,2920').split(',')]; draw = opt('--draw', 'head'); pad = int(opt('--pad', 3)); dark = float(opt('--dark', 30)); rep = opt('--report', None); cut = opt('--cut', None)
+rows = [int(v) for v in opt('--rows', '2918,2919,2920').split(',')]; draw = opt('--draw', 'head'); pad = int(opt('--pad', 3)); dark = float(opt('--dark', 30)); rep = opt('--report', None); cut = opt('--cut', None); bag = opt('--bag', None); skin = opt('--skin', None)
 dump, pose, still = a; meta = json.load(open(os.path.join(dump, 'dump.meta.json'))); project, W, H = camera(meta); off = 0; tri = []; td = []; tr = []
 for di, s in enumerate(meta['sel']):
     q = np.array(s['trianglesRowAndCorners'], dtype=np.int64).reshape(-1, 4); lo, hi = s.get('trianglesDrawnInThePicture', [0, s['trianglesInTheDraw']]); q = q[(q[:, 0] >= lo) & (q[:, 0] < hi)]
@@ -48,6 +54,12 @@ R = dict(tool='pipeline/heads/donnie/tripo/corner_black.py', pose=pose, still=di
          cornerBoxPx=[x0, y0, x1, y1], boxPx=int(shp[0] * shp[1]), blackPx=int(dk.sum()), ofThemOnTheRows=int((dk & on).sum()), ofThemElsewhere=els,
          theRowsPx={str(int(tr[k])): dict(px=int((idd == k).sum()), blackPx=int((dk & (idd == k)).sum()), mm2=round(area(k), 2), facesTheCamera=bool(front[k])) for k in mine},
          mouthBagPxInTheBox=int(sum((idd == k).sum() for k in np.unique(idd[idd >= 0]) if 'mouth' in names[td[k]].lower())), camera=meta.get('camera'), px=meta.get('px'), head=meta.get('head'), body=meta.get('body'), checkout=meta.get('checkout'))
+if bag:
+    ba, bb = [int(v) for v in bag.split(':')]; sa, sb = [int(v) for v in skin.split(':')]; isbag = (td == di[0]) & (tr >= ba) & (tr < bb); isskin = (td == di[0]) & (tr >= sa) & (tr < sb)
+    rest = drawn & ~isbag & ~np.isin(ids, mine) & ~np.array(['mouth' in names[d].lower() for d in td]); z2 = np.full(shp, np.inf); i2 = np.full(shp, -1); raster(px, z, tri[rest], ids[rest], (x0, y0, x1, y1), z2, i2)
+    m = (idd >= 0) & isbag[np.maximum(idd, 0)] & (i2 >= 0) & isskin[np.maximum(i2, 0)]; gap = (z2 - zd)[m]
+    R['bagBeforeTheSkin'] = dict(bagRows=[ba, bb], skinRows=[sa, sb], px=int(m.sum()), blackPx=int((m & dk).sum()), beforeTheSkinMm=[round(float(v), 2) for v in np.percentile(gap, [0, 50, 100])] if m.any() else None,
+                                 byBagRow={str(int(tr[k])): int((m & (idd == k)).sum()) for k in np.unique(idd[m])}, skinRowsBehind=sorted(set(int(tr[k]) for k in i2[m])))
 print(json.dumps(R))
 if rep: json.dump(R, open(rep, 'w'), indent=1)
 if cut: Image.fromarray(box).resize((shp[1] * 8, shp[0] * 8), Image.NEAREST).save(cut)

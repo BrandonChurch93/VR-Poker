@@ -1,6 +1,6 @@
 {
  "tool": "pipeline/heads/donnie/tripo/corner_black.py",
- "what": "B1838 (5): black px on the three corner triangles (rows 2918 to 2920 of draw head, rough) at the widest speech shape (viseme_aa 1 + jawOpen 0.749) with the look at the player, from the seat, 26.3 handed to the page's camera (3.0 times); still and dump of one run of neck_probe.mjs",
+ "what": "B1838 (5): black px on the three corner triangles (rows 2918 to 2920 of draw head, rough) at the widest speech shape (viseme_aa 1 + jawOpen 0.749) with the look at the player, from the seat, 26.3 handed to the page's camera (3.0 times); still and dump of one run of neck_probe.mjs; and (found on the way to the mend) the px of the corner's box where the head's own bag (rows 8721 to 9162 of draw head) is the first thing drawn with the head's seen skin (rows 0 to 7518) behind it",
  "tiers": {
   "rough": {
    "tool": "pipeline/heads/donnie/tripo/corner_black.py",
@@ -85,6 +85,59 @@
      "5d23fbb95aef9d4a614075cbdc03afa38b1cceba"
     ],
     "filesThatDifferFromTheCommit": 0
+   },
+   "bagBeforeTheSkin": {
+    "bagRows": [
+     8721,
+     9163
+    ],
+    "skinRows": [
+     0,
+     7519
+    ],
+    "px": 166,
+    "blackPx": 141,
+    "beforeTheSkinMm": [
+     0.02,
+     2.06,
+     6.66
+    ],
+    "byBagRow": {
+     "8967": 2,
+     "8969": 1,
+     "8970": 1,
+     "8971": 27,
+     "8972": 9,
+     "8973": 2,
+     "8974": 69,
+     "8975": 37,
+     "8976": 9,
+     "8977": 9
+    },
+    "skinRowsBehind": [
+     560,
+     1202,
+     1203,
+     1204,
+     1205,
+     1208,
+     2926,
+     3844,
+     3948,
+     3954,
+     3955,
+     3956,
+     3960,
+     3965,
+     4022,
+     4031,
+     4050,
+     4051,
+     6436,
+     6465,
+     6466,
+     6471
+    ]
    }
   }
  }

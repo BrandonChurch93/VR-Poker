@@ -744,4 +744,19 @@ describe("Donnie's left mouth corner at the widest speech shape, 26.3 degrees fr
     expect(r.checkout.filesThatDifferFromTheCommit).toBe(0);
     expect(r.ofThemOnTheRows).toBe(0);
   });
+  /**
+   * Found on the way to the mend (corner_black.py --bag 8721:9163 --skin 0:7519, same still and dump): most of the black beside the lips
+   * in that box is not on the three rows. The head's own bag (the dark bag hung behind the lips on this tier) is the first thing drawn
+   * there with the seen skin of the lower lip's corner behind it, so the bag stands outside the skin. The row: no pixel of the corner's
+   * box where a bag row is first met with seen skin behind it. It does not say how the corner looks.
+   */
+  it("rough: the head's own bag stands before no seen skin in the corner's box, read on this head file", () => {
+    const r = file.tiers.rough;
+    const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.rough.glb`)).digest("hex");
+    const b = r.bagBeforeTheSkin;
+    console.log(`donnie tripo head, rough, the left mouth corner at the widest speech shape: the head's own bag is first met before seen skin on ${b.px} px of the box (${b.blackPx} of them black; bar 0), ${JSON.stringify(b.beforeTheSkinMm)} mm before it (least, middle, most)`);
+    expect(r.head.sha256).toBe(own);
+    expect(r.checkout.filesThatDifferFromTheCommit).toBe(0);
+    expect(b.px).toBe(0);
+  });
 });
