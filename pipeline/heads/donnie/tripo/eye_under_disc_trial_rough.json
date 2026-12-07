@@ -1,0 +1,55 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/eye_under_disc.py",
+ "before": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07"
+ },
+ "turned": {
+  "file": "ax.rough.glb",
+  "sha256": "1015a8a80a520228b92e74f78645353366fe0664c6f68ac87daed064b1f63b82"
+ },
+ "eyes": {
+  "eyeball_L": {
+   "ballsMiddleMovedMm": [
+    2.617,
+    -0.099,
+    -0.14
+   ],
+   "byMm": 2.623,
+   "discsMiddleBeforeMm": [
+    45.405,
+    1.473,
+    5.431
+   ],
+   "discsMiddleNowMm": [
+    45.405,
+    1.473,
+    5.431
+   ]
+  },
+  "eyeball_R": {
+   "ballsMiddleMovedMm": [
+    -1.825,
+    0.567,
+    -0.074
+   ],
+   "byMm": 1.913,
+   "discsMiddleBeforeMm": [
+    -45.919,
+    0.659,
+    5.258
+   ],
+   "discsMiddleNowMm": [
+    -45.919,
+    0.659,
+    5.258
+   ]
+  }
+ },
+ "wrote": {
+  "file": "ud.rough.glb",
+  "sha256": "6951dc97ae854a00650e14d5efe3ee2a10581717e7e7e46788b06bea9a8192a1",
+  "bytes": 3417680
+ },
+ "everythingElse": "as in --turned: only the two balls' node translations differ"
+}

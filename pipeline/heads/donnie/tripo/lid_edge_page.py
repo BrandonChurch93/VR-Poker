@@ -38,9 +38,8 @@ for ball, no, half in (('eyeball_L', 'noL4', X > split), ('eyeball_R', 'noR4', X
     doc_b[ball] = dict(counted=int(counted.sum()), countedThatTouchAPxWhoseMiddleIsOnABall=int((counted & touch).sum()), countedSideBySideWithOne=int((counted & side).sum()), countedThatTouchNone=int((counted & ~touch).sum()),
                        farthestCountedPxFromABallsMiddle=max([r['pxToTheNearestBallsMiddle'] or 0 for r in rows] or [0]),
                        openingsWholeEdgePx=int(edge.sum()), ofThoseCounted=int((edge & counted).sum()), ofThoseNotCountedThough4SamplesDifferBy15=int((edge & ~counted & (d41 >= 15)).sum()), ofThose4SamplesWithin15=int((edge & (d41 < 15)).sum()), px=rows)
-head = os.path.join(a.root, 'public/assets/men/donnie-head.%s.glb' % S['tier'])
 doc = dict(tool='pipeline/heads/donnie/tripo/lid_edge_page.py', stills='pipeline/heads/donnie/tripo/lid_edge_stills.mjs', checkout=dict(commit=git('rev-parse', 'HEAD'), parents=git('log', '-1', '--format=%P').split(), changedFiles=len([l for l in git('status', '--short').splitlines() if l.strip()])),
-           tier=S['tier'], headSha256=sha(head), camera=dict(fovDeg=S['state']['fov']), seed=S['seed'], tick=S['state']['tick'], cut=S['crop'], pxWhoseMiddleIsOnABall=int(on_ball.sum()), balls=doc_b, total=sum(v['counted'] for v in doc_b.values()))
+           tier=S['tier'], headSha256=S.get('headSha256') or sha(os.path.join(a.root, 'public/assets/men/donnie-head.%s.glb' % S['tier'])), camera=dict(fovDeg=S['state']['fov']), seed=S['seed'], tick=S['state']['tick'], cut=S['crop'], pxWhoseMiddleIsOnABall=int(on_ball.sum()), balls=doc_b, total=sum(v['counted'] for v in doc_b.values()))
 if a.probe_json:
     R = json.load(open(a.probe_json)); doc['theProbesOwnCount'] = dict(total=R['total'], samePxAsHere=all(sorted([p['x'], p['y']] for p in R[b]['pixels']) == sorted(r['at'] for r in doc_b[b]['px']) for b in doc_b))
 json.dump(doc, open(a.out, 'w'), indent=1)

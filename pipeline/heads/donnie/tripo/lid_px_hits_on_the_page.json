@@ -1,0 +1,553 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lid_px_hits.mjs",
+ "tier": "rough",
+ "seed": 2,
+ "state": {
+  "tick": 4555,
+  "action": "look at his cards",
+  "eye": [
+   0,
+   1.2,
+   0.9
+  ],
+  "head": [
+   0.6354,
+   1.2559,
+   0.0268
+  ],
+  "fov": 13.3
+ },
+ "px": [
+  {
+   "at": [
+    784,
+    474
+   ],
+   "stacksNearestFirstAndHowManyOfThe64Places": {
+    "head#604 > eyeball_L#176 > eyeball_L#41(back) > head#6706(back) > room.walls#5939": 3,
+    "head#604 > eyeball_L#21 > eyeball_L#41(back) > head#6706(back) > room.walls#5939": 3,
+    "head#604 > eyeball_L#21 > eyeball_L#40(back) > eyeball_L#64 > eyeball_L#89(back) > head#6706(back) > room.walls#5939": 1,
+    "head#604 > eyeball_L#20 > eyeball_L#89(back) > head#6706(back) > room.walls#5939": 7,
+    "head#604 > eyeball_L#20 > eyeball_L#41(back) > head#6706(back) > room.walls#5939": 9,
+    "head#604 > eyeball_L#20 > eyeball_L#40(back) > head#6706(back) > room.walls#5939": 1,
+    "head#604 > eyeball_L#176 > eyeball_L#196(back) > head#6706(back) > room.walls#5939": 4,
+    "head#604 > eyeball_L#21 > eyeball_L#196(back) > head#6706(back) > room.walls#5939": 1,
+    "head#604 > eyeball_L#20 > eyeball_L#196(back) > head#6706(back) > room.walls#5939": 4,
+    "head#604 > eyeball_L#20 > eyeball_L#41(back) > head#4435(back) > room.walls#5939": 1,
+    "head#604 > eyeball_L#176 > eyeball_L#197(back) > head#6706(back) > room.walls#5939": 5,
+    "head#604 > eyeball_L#21 > eyeball_L#197(back) > head#6706(back) > room.walls#5939": 1,
+    "head#604 > eyeball_L#20 > eyeball_L#196(back) > head#4435(back) > room.walls#5939": 3,
+    "head#604 > eyeball_L#20 > eyeball_L#197(back) > head#4435(back) > room.walls#5939": 4,
+    "head#604 > eyeball_L#19 > eyeball_L#197(back) > head#4435(back) > room.walls#5939": 3,
+    "head#604 > eyeball_L#199 > eyeball_L#197(back) > head#4435(back) > room.walls#5939": 4,
+    "head#604 > eyeball_L#174 > eyeball_L#197(back) > head#6706(back) > room.walls#5939": 1,
+    "head#604 > eyeball_L#174 > eyeball_L#197(back) > head#4435(back) > room.walls#5939": 3,
+    "head#604 > eyeball_L#176 > eyeball_L#197(back) > head#4435(back) > room.walls#5939": 1,
+    "head#604 > eyeball_L#198 > eyeball_L#197(back) > head#4435(back) > room.walls#5939": 3,
+    "head#604 > eyeball_L#18 > eyeball_L#197(back) > head#4435(back) > room.walls#5939": 1,
+    "head#604 > head#4435(back) > room.walls#5939": 1
+   },
+   "placesWithNothing": 0,
+   "every": {
+    "head|donnie_clay_face|seen true|side 0|transparent false|depthTest true#604": {
+     "points": [
+      1523,
+      1455,
+      1324
+     ],
+     "z": 0.9097549
+    },
+    "eyeball_L|donnie_clay_eye|seen true|side 2|transparent false|depthTest true#18": {
+     "points": [
+      10,
+      22,
+      23
+     ],
+     "z": 0.9104035
+    },
+    "eyeball_L|donnie_clay_eye|seen true|side 2|transparent false|depthTest true#197": {
+     "points": [
+      21,
+      34,
+      22
+     ],
+     "z": 0.9106279
+    },
+    "head|donnie_clay_face|seen true|side 0|transparent false|depthTest true#4435": {
+     "points": [
+      941,
+      882,
+      820
+     ],
+     "z": 0.9232965
+    },
+    "room.walls|room.stand-in.baked|seen true|side 2|transparent false|depthTest true#5939": {
+     "points": [
+      3143,
+      3198,
+      3197
+     ],
+     "z": 0.9747544
+    },
+    "eyeball_L|donnie_clay_eye|seen true|side 2|transparent false|depthTest true#19": {
+     "points": [
+      10,
+      23,
+      11
+     ],
+     "z": 0.9103078
+    },
+    "eyeball_L|donnie_clay_eye|seen true|side 2|transparent false|depthTest true#20": {
+     "points": [
+      11,
+      23,
+      24
+     ],
+     "z": 0.9102269
+    },
+    "eyeball_L|donnie_clay_eye|seen true|side 2|transparent false|depthTest true#89": {
+     "points": [
+      57,
+      70,
+      58
+     ],
+     "z": 0.9107853
+    },
+    "head|donnie_clay_face|seen true|side 0|transparent false|depthTest true#6706": {
+     "points": [
+      6221,
+      6216,
+      6219
+     ],
+     "z": 0.9232884
+    },
+    "eyeball_L|donnie_clay_eye|seen true|side 2|transparent false|depthTest true#41": {
+     "points": [
+      33,
+      46,
+      34
+     ],
+     "z": 0.9106955
+    },
+    "eyeball_L|donnie_clay_eye|seen true|side 2|transparent false|depthTest true#40": {
+     "points": [
+      33,
+      45,
+      46
+     ],
+     "z": 0.9107114
+    },
+    "eyeball_L|donnie_clay_eye|seen true|side 2|transparent false|depthTest true#196": {
+     "points": [
+      21,
+      33,
+      34
+     ],
+     "z": 0.9106722
+    },
+    "eyeball_L|donnie_clay_eye|seen true|side 2|transparent false|depthTest true#21": {
+     "points": [
+      11,
+      24,
+      12
+     ],
+     "z": 0.9102118
+    },
+    "eyeball_L|donnie_clay_eye|seen true|side 2|transparent false|depthTest true#64": {
+     "points": [
+      45,
+      57,
+      58
+     ],
+     "z": 0.9107825
+    },
+    "eyeball_L|donnie_clay_eye|seen true|side 2|transparent false|depthTest true#176": {
+     "points": [
+      108,
+      11,
+      12
+     ],
+     "z": 0.9102263
+    },
+    "eyeball_L|donnie_clay_eye|seen true|side 2|transparent false|depthTest true#174": {
+     "points": [
+      107,
+      10,
+      11
+     ],
+     "z": 0.9102439
+    },
+    "eyeball_L|donnie_clay_eye|seen true|side 2|transparent false|depthTest true#199": {
+     "points": [
+      22,
+      35,
+      23
+     ],
+     "z": 0.9104725
+    },
+    "eyeball_L|donnie_clay_eye|seen true|side 2|transparent false|depthTest true#198": {
+     "points": [
+      22,
+      34,
+      35
+     ],
+     "z": 0.9106024
+    }
+   },
+   "colour": {
+    "at4Samples": [
+     141,
+     53,
+     39
+    ],
+    "eyeballLHidden": [
+     174,
+     76,
+     56
+    ],
+    "eyeballRHidden": [
+     141,
+     53,
+     39
+    ],
+    "at1Sample": [
+     174,
+     76,
+     56
+    ]
+   }
+  },
+  {
+   "at": [
+    632,
+    476
+   ],
+   "stacksNearestFirstAndHowManyOfThe64Places": {
+    "head#2198 > eyeball_R#127 > eyeball_R#15(back) > head#2363(back) > room.walls#5828": 13,
+    "head#2198 > eyeball_R#127 > eyeball_R#14(back) > head#2363(back) > room.walls#5828": 16,
+    "head#2198 > eyeball_R#146 > eyeball_R#15(back) > head#2363(back) > room.walls#5828": 3,
+    "head#2198 > eyeball_R#170 > eyeball_R#15(back) > head#2363(back) > room.walls#5828": 6,
+    "head#2198 > head#2363(back) > room.walls#5828": 20,
+    "head#2198 > eyeball_R#171 > eyeball_R#15(back) > head#2363(back) > room.walls#5828": 3,
+    "head#2198 > eyeball_R#147 > eyeball_R#15(back) > head#2363(back) > room.walls#5828": 3
+   },
+   "placesWithNothing": 0,
+   "every": {
+    "head|donnie_clay_face|seen true|side 0|transparent false|depthTest true#2198": {
+     "points": [
+      1167,
+      1113,
+      1110
+     ],
+     "z": 0.9160338
+    },
+    "eyeball_R|donnie_clay_eye|seen true|side 2|transparent false|depthTest true#127": {
+     "points": [
+      0,
+      93,
+      94
+     ],
+     "z": 0.9162767
+    },
+    "eyeball_R|donnie_clay_eye|seen true|side 2|transparent false|depthTest true#14": {
+     "points": [
+      8,
+      20,
+      21
+     ],
+     "z": 0.9165702
+    },
+    "head|donnie_clay_face|seen true|side 0|transparent false|depthTest true#2363": {
+     "points": [
+      711,
+      714,
+      618
+     ],
+     "z": 0.9189487
+    },
+    "room.walls|room.stand-in.baked|seen true|side 2|transparent false|depthTest true#5828": {
+     "points": [
+      3013,
+      3065,
+      3066
+     ],
+     "z": 0.9737479
+    },
+    "eyeball_R|donnie_clay_eye|seen true|side 2|transparent false|depthTest true#15": {
+     "points": [
+      8,
+      21,
+      9
+     ],
+     "z": 0.916554
+    },
+    "eyeball_R|donnie_clay_eye|seen true|side 2|transparent false|depthTest true#146": {
+     "points": [
+      93,
+      105,
+      106
+     ],
+     "z": 0.9163097
+    },
+    "eyeball_R|donnie_clay_eye|seen true|side 2|transparent false|depthTest true#170": {
+     "points": [
+      105,
+      8,
+      9
+     ],
+     "z": 0.916455
+    },
+    "eyeball_R|donnie_clay_eye|seen true|side 2|transparent false|depthTest true#171": {
+     "points": [
+      105,
+      9,
+      106
+     ],
+     "z": 0.9163937
+    },
+    "eyeball_R|donnie_clay_eye|seen true|side 2|transparent false|depthTest true#147": {
+     "points": [
+      93,
+      106,
+      94
+     ],
+     "z": 0.9162993
+    }
+   },
+   "colour": {
+    "at4Samples": [
+     229,
+     129,
+     99
+    ],
+    "eyeballLHidden": [
+     229,
+     129,
+     99
+    ],
+    "eyeballRHidden": [
+     243,
+     150,
+     118
+    ],
+    "at1Sample": [
+     243,
+     150,
+     118
+    ]
+   }
+  },
+  {
+   "at": [
+    783,
+    474
+   ],
+   "stacksNearestFirstAndHowManyOfThe64Places": {
+    "head#604 > eyeball_L#176 > eyeball_L#196(back) > head#6706(back) > room.walls#5939": 24,
+    "head#604 > eyeball_L#176 > eyeball_L#41(back) > head#6706(back) > room.walls#5939": 5,
+    "head#604 > eyeball_L#175 > eyeball_L#197(back) > head#6706(back) > room.walls#5939": 9,
+    "head#604 > eyeball_L#175 > eyeball_L#196(back) > head#6706(back) > room.walls#5939": 1,
+    "head#604 > eyeball_L#174 > eyeball_L#197(back) > head#6706(back) > room.walls#5939": 21,
+    "head#604 > eyeball_L#176 > eyeball_L#197(back) > head#6706(back) > room.walls#5939": 3,
+    "head#604 > eyeball_L#174 > eyeball_L#197(back) > head#4435(back) > room.walls#5939": 1
+   },
+   "placesWithNothing": 0,
+   "every": {
+    "head|donnie_clay_face|seen true|side 0|transparent false|depthTest true#604": {
+     "points": [
+      1523,
+      1455,
+      1324
+     ],
+     "z": 0.9097806
+    },
+    "eyeball_L|donnie_clay_eye|seen true|side 2|transparent false|depthTest true#176": {
+     "points": [
+      108,
+      11,
+      12
+     ],
+     "z": 0.9102214
+    },
+    "eyeball_L|donnie_clay_eye|seen true|side 2|transparent false|depthTest true#41": {
+     "points": [
+      33,
+      46,
+      34
+     ],
+     "z": 0.910695
+    },
+    "head|donnie_clay_face|seen true|side 0|transparent false|depthTest true#6706": {
+     "points": [
+      6221,
+      6216,
+      6219
+     ],
+     "z": 0.9232839
+    },
+    "room.walls|room.stand-in.baked|seen true|side 2|transparent false|depthTest true#5939": {
+     "points": [
+      3143,
+      3198,
+      3197
+     ],
+     "z": 0.9747478
+    },
+    "eyeball_L|donnie_clay_eye|seen true|side 2|transparent false|depthTest true#174": {
+     "points": [
+      107,
+      10,
+      11
+     ],
+     "z": 0.9102549
+    },
+    "eyeball_L|donnie_clay_eye|seen true|side 2|transparent false|depthTest true#197": {
+     "points": [
+      21,
+      34,
+      22
+     ],
+     "z": 0.9106679
+    },
+    "head|donnie_clay_face|seen true|side 0|transparent false|depthTest true#4435": {
+     "points": [
+      941,
+      882,
+      820
+     ],
+     "z": 0.9232841
+    },
+    "eyeball_L|donnie_clay_eye|seen true|side 2|transparent false|depthTest true#175": {
+     "points": [
+      107,
+      11,
+      108
+     ],
+     "z": 0.9102295
+    },
+    "eyeball_L|donnie_clay_eye|seen true|side 2|transparent false|depthTest true#196": {
+     "points": [
+      21,
+      33,
+      34
+     ],
+     "z": 0.9106763
+    }
+   },
+   "colour": {
+    "at4Samples": [
+     174,
+     76,
+     56
+    ],
+    "eyeballLHidden": [
+     174,
+     76,
+     56
+    ],
+    "eyeballRHidden": [
+     174,
+     76,
+     56
+    ],
+    "at1Sample": [
+     174,
+     76,
+     56
+    ]
+   }
+  },
+  {
+   "at": [
+    700,
+    470
+   ],
+   "stacksNearestFirstAndHowManyOfThe64Places": {
+    "head#592 > eyeball_R#116 > eyeball_R#113(back) > head#2366(back) > room.walls#5895": 62,
+    "head#592 > eyeball_R#115 > eyeball_R#113(back) > head#2366(back) > room.walls#5895": 1,
+    "head#592 > eyeball_R#114 > eyeball_R#113(back) > head#2366(back) > room.walls#5895": 1
+   },
+   "placesWithNothing": 0,
+   "every": {
+    "head|donnie_clay_face|seen true|side 0|transparent false|depthTest true#592": {
+     "points": [
+      1812,
+      1746,
+      1882
+     ],
+     "z": 0.9114997
+    },
+    "eyeball_R|donnie_clay_eye|seen true|side 2|transparent false|depthTest true#116": {
+     "points": [
+      71,
+      83,
+      84
+     ],
+     "z": 0.9161889
+    },
+    "eyeball_R|donnie_clay_eye|seen true|side 2|transparent false|depthTest true#113": {
+     "points": [
+      69,
+      82,
+      70
+     ],
+     "z": 0.917023
+    },
+    "head|donnie_clay_face|seen true|side 0|transparent false|depthTest true#2366": {
+     "points": [
+      748,
+      804,
+      703
+     ],
+     "z": 0.9217331
+    },
+    "room.walls|room.stand-in.baked|seen true|side 2|transparent false|depthTest true#5895": {
+     "points": [
+      3065,
+      3143,
+      3142
+     ],
+     "z": 0.9741996
+    },
+    "eyeball_R|donnie_clay_eye|seen true|side 2|transparent false|depthTest true#115": {
+     "points": [
+      70,
+      83,
+      71
+     ],
+     "z": 0.9162889
+    },
+    "eyeball_R|donnie_clay_eye|seen true|side 2|transparent false|depthTest true#114": {
+     "points": [
+      70,
+      82,
+      83
+     ],
+     "z": 0.9164759
+    }
+   },
+   "colour": {
+    "at4Samples": [
+     154,
+     66,
+     47
+    ],
+    "eyeballLHidden": [
+     154,
+     66,
+     47
+    ],
+    "eyeballRHidden": [
+     154,
+     66,
+     47
+    ],
+    "at1Sample": [
+     154,
+     66,
+     47
+    ]
+   }
+  }
+ ]
+}

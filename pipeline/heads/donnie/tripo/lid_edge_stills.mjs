@@ -4,14 +4,18 @@
 //   a4.png      the tier as it is, 4 samples a px
 //   noL4.png    eyeball_L hidden, 4 samples        noR4.png   eyeball_R hidden, 4 samples
 //   a1.png      1 sample a px (the px's middle)    none1.png  both balls hidden, 1 sample a px
+// --head: the page's own request for the tier's head file is answered with that file's bytes; no file of the checkout changes.
 // The first four are the probe's own four; none1 is added so that a px whose middle lies on a ball can be told (a1 differs from none1).
-//   node lid_edge_stills.mjs --root CHECKOUT --out DIR [--tier rough] [--fov 13.3] [--seed 2]
-import { writeFileSync, mkdirSync } from "node:fs";
+//   node lid_edge_stills.mjs --root CHECKOUT --out DIR [--head FILE.glb] [--tier rough] [--fov 13.3] [--seed 2]
+import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { resolve } from "node:path";
 import { chromium } from "playwright";
 import { createServer } from "vite";
 const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i > 0 ? process.argv[i + 1] : d; };
 const root = resolve(arg("root", ".")), out = resolve(arg("out", ".")), tier = arg("tier", "rough"), fov = +arg("fov", "13.3"), seed = +arg("seed", "2");
+const headFile = arg("head", "") ? resolve(arg("head", "")) : null; let served = 0;
+const headSha = createHash("sha256").update(readFileSync(headFile ?? resolve(root, `public/assets/men/donnie-head.${tier}.glb`))).digest("hex");
 const width = 1280, height = 720, crop = { x: 520, y: 380, w: 340, h: 140 };
 mkdirSync(out, { recursive: true });
 const server = await createServer({ root, server: { port: 0, host: "127.0.0.1" }, logLevel: "silent" });
@@ -25,6 +29,7 @@ try {
     if (body.includes(t)) { body = body.replace(t, "(window.__lidProbe = { scene: g.scene, camera: g.camera, sampler, renderer }), sampler.render({"); body = body.replace("msaaSamples,\n", "msaaSamples: window.__lidProbe_overrideMsaa ?? msaaSamples,\n"); }
     await route.fulfill({ response: resp, body });
   });
+  if (headFile) await page.route(`**/assets/men/donnie-head.${tier}.glb*`, (route) => { served++; return route.fulfill({ status: 200, contentType: "model/gltf-binary", body: readFileSync(headFile) }); });
   await page.goto(`${url}/?capture=1&tier=${encodeURIComponent(tier)}&preset=hand.whole&seed=${seed}`, { waitUntil: "load" });
   await page.waitForFunction(() => Boolean(window.vrPoker && window.vrPoker.ready), null, { timeout: 60000 });
   await page.evaluate(() => window.vrPoker.ready);
@@ -46,6 +51,6 @@ try {
     writeFileSync(resolve(out, name + ".png"), Buffer.from(data.split(",")[1], "base64"));
   };
   await grab("a4", false, false, false); await grab("noL4", true, false, false); await grab("noR4", false, true, false); await grab("a1", false, false, true); await grab("none1", true, true, true);
-  writeFileSync(resolve(out, "stills.json"), JSON.stringify({ tool: "pipeline/heads/donnie/tripo/lid_edge_stills.mjs", tier, seed, state, crop, size: [width, height] }, null, 1));
+  writeFileSync(resolve(out, "stills.json"), JSON.stringify({ tool: "pipeline/heads/donnie/tripo/lid_edge_stills.mjs", headSha256: headSha, headServedTimes: served, tier, seed, state, crop, size: [width, height] }, null, 1));
   console.log(JSON.stringify({ out, tick: state.tick, action: state.action }));
 } finally { await browser.close(); await server.close(); }
