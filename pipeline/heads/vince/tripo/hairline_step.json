@@ -1,12 +1,12 @@
 {
- "note": "the hair's builder's hairline step, bound on the rough file after fit_head.py (lead's B1889 (3), B1903 (3), B1916 (5), B1934 (3)). His files stay his: none is copied into this tree; hairline_step.sh runs them from a tree of his branch at hisCommit, outside this tree. The step lays the hair rows of rowsFile anew in the colour and normal pictures from Brandon's file and adds a copy of a point where a row takes texels of its own; it moves no point and changes no shape. Its kind is his hs5 (lead's B1934 (1), (3)): the 39 rows of the front hairline and the 9 rows at the temple, --hairNotSkin, with the fade of 4 mm at the island's border and the normal faded to the facing outside the border. texelsAMm is 1.36 and not his 1.4 (accepted as measured, lead's B1916 (5)): at 1.4 one of the rows covers 1.053 thousandths of the colour picture, over the thousandth of this head's own row (lead's B1726 (2)); at 1.36 it covers under a thousandth and his row HS is met as well; at 1.3 his row HS is not met.",
- "hisCommit": "fc69883c5b62e57d78ca98dcca2b6c63daa16324",
+ "note": "the hair's builder's hairline step, bound on the rough file after fit_head.py (lead's B1889 (3), B1903 (3), B1916 (5), B1934 (3), B2063 (5)). His files stay his: none is copied into this tree; hairline_step.sh runs them from a tree of his branch at hisCommit, outside this tree. The step lays the hair rows of rowsFile anew in the colour and normal pictures from Brandon's file and adds a copy of a point where a row takes texels of its own; it moves no point and changes no shape. Its kind is his hs5 (lead's B1934 (1), (3)): the 39 rows of the front hairline and the 9 rows at the temple, --hairNotSkin, with the fade of 4 mm at the island's border and the normal faded to the facing outside the border. texelsAMm is 1.36 and not his 1.4 (accepted as measured, lead's B1916 (5)): at 1.4 one of the rows covers 1.053 thousandths of the colour picture, over the thousandth of this head's own row (lead's B1726 (2)); at 1.36 it covers under a thousandth and his row HS is met as well; at 1.3 his row HS is not met. hs6 (lead's B2063 (5)): before his step runs, hairline_points.py sets the seven points of the hair's edge at the front hairline named in pointsMovedFirst to the places the hair's builder moved them to (onto Brandon's file's hairline as the seat sees it; his tools/hairline_edge_to_his_line.py, his hs6.moved.glb), and his step lays the rows of rowsFile, which holds the same rows with their places as moved. No point is added by the move; the step adds its copies as before.",
+ "hisCommit": "513508375cc545d15ebd7c2f25120e287cc5329e",
  "hisBranch": "agent/head-donnie-hair",
  "under": "pipeline/look/bench/donnie_hair",
  "load": "tripo/tripo_load.py",
  "step": "tools/hairline_step.py",
  "row": "tools/hairline_step_row.py",
- "rowsFile": "ears_tripo/proofs/vince.hairline.rows48.json",
+ "rowsFile": "ears_tripo/proofs/vince.hairline.rows48.hs6.json",
  "frames": "tripo/hair.on_head.frames.json",
  "kinds": "tripo/vince.kinds.tri.npz",
  "key": "vince.rough",
@@ -18,6 +18,137 @@
   "outside"
  ],
  "texelsAMm": "1.36",
+ "pointsMovedFirst": {
+  "what": "the hair's builder's hs6: the points of the hair's own lower edge at the front hairline, each named by its number in the head's draw; fromMm is where it must stand before (checked to 0.001 mm), toM the new place as the float his file holds, toMm the same as his record prints it",
+  "points": [
+   {
+    "point": 4054,
+    "fromMm": [
+     -39.586,
+     115.979,
+     3.669
+    ],
+    "toMm": [
+     -43.282,
+     116.583,
+     7.214
+    ],
+    "toM": [
+     -0.04328185319900513,
+     0.11658300459384918,
+     0.0072137718088924885
+    ]
+   },
+   {
+    "point": 4055,
+    "fromMm": [
+     -32.222,
+     112.887,
+     9.986
+    ],
+    "toMm": [
+     -35.237,
+     112.796,
+     12.908
+    ],
+    "toM": [
+     -0.035236939787864685,
+     0.11279592663049698,
+     0.012908481992781162
+    ]
+   },
+   {
+    "point": 4038,
+    "fromMm": [
+     -25.612,
+     109.221,
+     15.689
+    ],
+    "toMm": [
+     -26.893,
+     110.12,
+     17.425
+    ],
+    "toM": [
+     -0.026892561465501785,
+     0.11012031883001328,
+     0.017425023019313812
+    ]
+   },
+   {
+    "point": 4039,
+    "fromMm": [
+     -19.064,
+     104.786,
+     21.344
+    ],
+    "toMm": [
+     -17.301,
+     108.787,
+     20.249
+    ],
+    "toM": [
+     -0.01730070635676384,
+     0.10878650099039078,
+     0.020248768851161003
+    ]
+   },
+   {
+    "point": 4031,
+    "fromMm": [
+     -11.468,
+     102.208,
+     23.027
+    ],
+    "toMm": [
+     -9.96,
+     107.054,
+     22.351
+    ],
+    "toM": [
+     -0.009959610179066658,
+     0.10705424845218658,
+     0.022350560873746872
+    ]
+   },
+   {
+    "point": 4032,
+    "fromMm": [
+     -7.205,
+     101.745,
+     22.488
+    ],
+    "toMm": [
+     -7.214,
+     107.219,
+     22.985
+    ],
+    "toM": [
+     -0.00721366610378027,
+     0.10721922665834427,
+     0.022985372692346573
+    ]
+   },
+   {
+    "point": 4040,
+    "fromMm": [
+     0.178,
+     101.671,
+     22.025
+    ],
+    "toMm": [
+     -0.755,
+     107.497,
+     23.372
+    ],
+    "toM": [
+     -0.0007551592425443232,
+     0.1074967011809349,
+     0.023371566087007523
+    ]
+   }
+  ]
+ },
  "proof": {
   "aimHeadM": [
    0.0017,
