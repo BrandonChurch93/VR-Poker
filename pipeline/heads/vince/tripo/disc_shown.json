@@ -1,0 +1,74 @@
+{
+ "what": "how much of each ball's painted disc the head shows with no look and no shape, against how much his surface would show of the same disc; from the files alone (lead's B2578 (2)). Each tier, each eye, each of the two lenses: the ball of the head file stands at the turn its node has in the file, no shape is laid; places are laid every placeEveryM over the ball's triangles, over the triangles of the head's own mesh (all its parts) and over his file's triangles, and set into a picture of px by px through the lens; at each px the place nearest the lens is kept. A place of the ball is the DISC's where the ball's own picture, read through the ball's UVs, is under darkUnderLumaOf255. Three pictures: the ball alone; the ball with this head before it; the ball with his surface before it, his file's own eye triangles (kind 5 of the kinds' file: his painted eye lies on them, and the ball stands where they are) left out, so that his lids, nose, brow and hair hide what they hide. The reading: of the px at which his surface shows the disc, the share at which this head shows it too. Beside it: the two counts; of the px his surface shows and this head hides, which part of this head is kept there (the upper lid: the skin within lidWithinM of the ball's middle that the eye's blink carries down by upperLidBlinkDownM or more; the nose's bridge: skin over bridgeBeyondTheCornerM nearer the face's middle than the upper lid's end at the nose; the inner corner: other skin within innerCornerWithinM of that end; the lower lid: other skin under the ball's middle; hair or brow; another part); how far the disc stands behind his eye's own surface along the line to the lens (the ball alone against his eye triangles alone, at the disc's px); the count once more with the ball's places set that middle depth nearer the lens (which px they fall on is not changed, so it tells only what the head's parts hide by standing before the ball); and, with no bar, his own painted disc as his own whole surface shows it (the px whose nearest place is one of his eye triangles with his own picture under the same luma there), its box, this head's showing disc over it and how far the two middles stand apart.",
+ "px": 1920,
+ "placeEveryM": 0.0001,
+ "darkUnderLumaOf255": 128,
+ "upperLidBlinkDownM": 0.0005,
+ "lidWithinM": 0.045,
+ "innerCornerWithinM": 0.006,
+ "bridgeBeyondTheCornerM": 0.004,
+ "lensesFrom": "cards_cells.mjs (its json's lens) over the heads' 06199b4e5f4381e22c0ea5642d7374509c2456ea, hand.deal seed 2, place 0,1.32,0.9, aimHead 0,-0.002,0.03, 13.3 degrees upright, 1920 px: headToClip is the still's viewProjection times the head node's place in the room at that tick, written row by row; lensInTheHeadsAxes is the lens in the head node's own axes. The head's turn at a tick is the page's and does not hang on the head file. Read once from a trial draw with this cards_cells.mjs before its commit (the tool sets no shape and turns nothing for the lens). Checked against the page's own drawing: the disc px this head shows as counted here stand within 1 in 100 of the painted disc's px that show in the stills of no_look.f03f9668.rows.json (film 10,376 and 10,091 against 10,424 and 10,112 on the player, 1,131 and 4,187 against 1,136 and 4,147 at his cards)",
+ "bar": {
+  "film": {
+   "share": 0.9
+  },
+  "rough": {
+   "share": 0.9
+  }
+ },
+ "barNote": "lead's B2578 (2): on the still with no look and no shape, each eye, both ticks, both tiers, this head shows at least 0.9 of the disc px his surface shows",
+ "lenses": {
+  "4868": {
+   "look": "held on the player",
+   "headToClip": [
+    8.41825375,
+    0.0859512297,
+    1.6412467,
+    -0.0490654984,
+    -0.0430509943,
+    8.57403841,
+    -0.228201487,
+    0.0239941214,
+    0.191866383,
+    -0.0251941786,
+    -0.982797689,
+    1.02620238,
+    0.191546872,
+    -0.0251522233,
+    -0.981161056,
+    1.1244102
+   ],
+   "lensInTheHeadsAxes": [
+    -0.209748651,
+    0.0255423354,
+    1.10439672
+   ]
+  },
+  "4980": {
+   "look": "at his cards",
+   "headToClip": [
+    4.99889321,
+    2.82253404,
+    6.37278893,
+    -0.1855386,
+    0.165967565,
+    7.79197754,
+    -3.58128534,
+    0.123022515,
+    0.813731064,
+    -0.258152245,
+    -0.523963721,
+    1.03939533,
+    0.812375974,
+    -0.25772235,
+    -0.523091175,
+    1.13758119
+   ],
+   "lensInTheHeadsAxes": [
+    -0.911813965,
+    0.287268645,
+    0.617119718
+   ]
+  }
+ }
+}

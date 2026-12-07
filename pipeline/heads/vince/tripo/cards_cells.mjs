@@ -133,7 +133,10 @@ try {
       }
       balls[side] = e;
     }
-    return { tick: w.tick, vince: { lookAt: m.lookAt, lookPoint: m.lookPoint, lookSince: m.lookSince, action: m.action, cards: m.cards, tells: m.tells }, shapes, balls, skins: skins.map((o) => o.name), headNodeShown: hn.visible };
+    // the lens and the head's place at this still (lid_fold_drawn.py lays places of the files into the still with them): a place p of
+    // the node "head"'s own axes stands at viewProjection x headInTheRoom x p, both written column by column as three.js holds them
+    const lens = { viewProjection: new T.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).toArray(), headInTheRoom: hn.matrixWorld.toArray(), lensInTheRoom: cam.toArray() };
+    return { tick: w.tick, vince: { lookAt: m.lookAt, lookPoint: m.lookPoint, lookSince: m.lookSince, action: m.action, cards: m.cards, tells: m.tells }, shapes, balls, skins: skins.map((o) => o.name), headNodeShown: hn.visible, lens };
   }, { discs, restDiscs, PX });
   // THE PX OF EACH BALL (not on his file, which has no ball), in holes.mjs's way: the page's own scene at that tick drawn
   // again through the still's own lens into a picture of the still's size, without light: one ball with its own painted
