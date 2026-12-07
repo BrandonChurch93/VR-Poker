@@ -420,3 +420,121 @@ describe.skipIf(!builtOnDisk("film") || !builtOnDisk("rough"))(
     }
   },
 );
+
+// B2086 (3): the jaw against the vest. The row above holds the jaw off the collar and the tie and the cigar off the
+// lapel and the chest; nothing held the jaw and chin off the vest's own cloth, and at his cards they stand in it
+// (older than the collar's yield). Read the same way as the row above: the same jaw and chin triangles (the head's
+// points the jawOpen shape moves by more than 8 mm, in the same box), the same look at his cards (the look point
+// held for long), the same performances and the same steps (every floor(steps / 8)th), the same signed distance
+// (a crossing of triangles reads minus the deepest crossing corner's depth, at least -0.1 mm; none reads the
+// nearest distance). The vest's triangles: on film the mesh sal_waistcoat from y 0.75 up, as the row above takes
+// the chest; on rough the triangles of sal_body from y 0.75 up whose three corners all carry the vest's colour of
+// b13717c7 (red under 0.2, blue over red and over 0.1; the jacket's, the tie's and the shirt's colours are out).
+// Bar: 0 mm or more on both tiers through his cards and the laugh.
+describe.skipIf(!builtOnDisk("film") || !builtOnDisk("rough"))(
+  "B2086 (3): Sal's jaw and chin stay out of the vest's cloth (>= 0 mm) through look-at-cards and laugh",
+  () => {
+    for (const tier of ["rough", "film"] as const) {
+      it(`${tier}: jaw/chin to the vest stays >= 0 mm through look-at-cards and laugh`, async () => {
+        const laughPerf: Performance = {
+          v: 1, id: "TEST.LAUGH", man: "Sal", kind: "laugh", silent: true, seconds: 10, hz: 60, frames: 600,
+          timing: { from: "test", checked: true },
+          curves: { jawOpen: Math.round(PEAK_LAUGH_JAW_OPEN * 255) },
+          marks: [], accents: [], mood: [], words: [], looks: [],
+          steps: { hz: 15, per: 4, picks: [] },
+        };
+        const paths = builtPaths(tier);
+        const [bodyGlb, headGlb] = await Promise.all([parseGlb(paths.body), parseGlb(paths.head)]);
+        const man = joinSal({
+          config,
+          body: bodyGlb.scene,
+          animations: bodyGlb.animations,
+          head: headOf("Sal", tier, headGlb.scene),
+          lines: { get: (id) => (id === "TEST.LAUGH" ? laughPerf : null) },
+        });
+        seatSal(man, config);
+        const hm = man.root.getObjectByName("sal_head_mount")!;
+        let headMesh: THREE.Mesh | null = null;
+        hm.traverse((o) => {
+          const m = o as THREE.Mesh;
+          if (m.isMesh && m.geometry && m.name === "head") headMesh = m;
+        });
+        expect(headMesh).not.toBeNull();
+        const hPos = headMesh!.geometry.getAttribute("position");
+        const jawIdx = headMesh!.morphTargetDictionary!["jawOpen"]!;
+        const jawAttr = headMesh!.geometry.morphAttributes.position![jawIdx]!;
+        const isJawVert = new Uint8Array(hPos.count);
+        for (let i = 0; i < hPos.count; i++) {
+          const y = hPos.getY(i), z = hPos.getZ(i);
+          const d = Math.hypot(jawAttr.getX(i), jawAttr.getY(i), jawAttr.getZ(i));
+          if (d > 0.008 && y >= -0.145 && y <= -0.055 && z >= -0.035) isJawVert[i] = 1;
+        }
+        let vestMesh: THREE.Mesh | null = null;
+        man.root.traverse((o) => {
+          const m = o as THREE.Mesh;
+          if (m.isMesh && m.geometry && m.name === (tier === "film" ? "sal_waistcoat" : "sal_body")) vestMesh = m;
+        });
+        expect(vestMesh, `${tier}: the mesh that holds the vest`).not.toBeNull();
+        const vMesh = vestMesh!;
+        const col = tier === "rough" ? vMesh.geometry.getAttribute("color") : null;
+        const vestColoured = (i: number): boolean => col!.getX(i) < 0.2 && col!.getZ(i) > col!.getX(i) && col!.getZ(i) > 0.1;
+
+        const groups = [
+          { kind: "look-cards", action: "look at his cards" as const, names: ["sal.action.look-at-his-cards.1", "sal.action.look-at-his-cards.2", "sal.action.look-at-his-cards.3"], jaw: 0 },
+          { kind: "laugh", action: "laugh" as const, names: ["sal.action.laugh.1", "sal.action.laugh.2", "sal.action.laugh.3"], jaw: PEAK_LAUGH_JAW_OPEN },
+        ];
+        const said: string[] = [];
+        const worst: Record<string, { mm: number; at: string }> = {};
+        for (const group of groups) {
+          let min = Infinity, at = "", poses = 0, crossing = 0, vestCount = 0;
+          for (let vIdx = 0; vIdx < group.names.length; vIdx++) {
+            const clipName = group.names[vIdx]!;
+            const clip = man.clips.get(clipName)!;
+            const world = emptyWorld(config, 1988);
+            world.men.Sal.action = group.action;
+            world.men.Sal.variant = vIdx;
+            world.men.Sal.actionSince = 0;
+            world.men.Sal.actionUntil = clip.steps * 4 + 10;
+            world.men.Sal.lookPoint = CARDS_LOOK_POINT;
+            world.men.Sal.lookFromPoint = CARDS_LOOK_POINT;
+            world.men.Sal.lookFromEyes = CARDS_LOOK_POINT;
+            world.men.Sal.lookFromShoulders = CARDS_LOOK_POINT;
+            world.men.Sal.lookFromStand = CARDS_LOOK_POINT;
+            world.men.Sal.lookSince = -120;
+            if (group.jaw > 0) {
+              world.men.Sal.lineId = "TEST.LAUGH";
+              world.men.Sal.lineSince = 0;
+              world.men.Sal.lineUntil = clip.steps * 4 + 10;
+            }
+            const stepInc = Math.max(1, Math.floor(clip.steps / 8));
+            for (let s = 0; s < clip.steps; s += stepInc) {
+              man.drawAt(world, s * 4, { play: { name: clipName, step: s } });
+              if (group.jaw > 0 && headMesh!.morphTargetInfluences) {
+                headMesh!.morphTargetInfluences[jawIdx] = Math.max(headMesh!.morphTargetInfluences[jawIdx] ?? 0, group.jaw);
+              }
+              man.root.updateMatrixWorld(true);
+              const q = new THREE.Quaternion();
+              hm.getWorldQuaternion(q);
+              const fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(q);
+              const pitchDeg = (Math.atan2(-fwd.y, Math.hypot(fwd.x, fwd.z)) * 180) / Math.PI;
+              const jawTris = buildTris(bakeWorldVerts(headMesh!), headMesh!, (a, b, c) => !!(isJawVert[a] && isJawVert[b] && isJawVert[c]));
+              const vestTris = buildTris(bakeWorldVerts(vMesh), vMesh, (a, b, c, _mx, my) => my >= 0.75 && (tier === "film" || (vestColoured(a) && vestColoured(b) && vestColoured(c))));
+              vestCount = vestTris.length;
+              const r = exactSignedDistMm(jawTris, vestTris);
+              poses++;
+              if (r.hitTris > 0) crossing++;
+              if (r.signedMm < min) { min = r.signedMm; at = `${clipName}@s${s}(p=${pitchDeg.toFixed(1)}°) hits=${r.hitTris}`; }
+            }
+          }
+          expect(vestCount, `${tier}: the vest's triangles read`).toBeGreaterThan(100);
+          worst[group.kind] = { mm: min, at };
+          said.push(`[${group.kind}] jaw->vest=${min.toFixed(2)}mm (${at}); poses read ${poses}, with a crossing ${crossing}; vest triangles ${vestCount}`);
+        }
+        console.log(`MEASURED B2086(3) ${tier}: ${said.join("; ")}`);
+        for (const group of groups) {
+          expect(worst[group.kind]!.mm, `${tier} ${group.kind} jaw/chin -> vest (${worst[group.kind]!.at})`).toBeGreaterThanOrEqual(0);
+        }
+      }, 90_000);
+    }
+  },
+);

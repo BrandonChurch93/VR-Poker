@@ -296,6 +296,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   // B1815 (2): collect body meshes carrying the `collarYield` morph target so Sal's collar wings and tie top
   // yield smoothly under his jaw when his head pitches down or his jaw opens (strictly 0 mm at rest).
   const collarYieldMeshes: { mesh: THREE.Mesh; index: number }[] = [];
+  // B2086 (3) / B2116 (1): and the meshes carrying `vestYield`, the vest's upper rim beside the neck, which gives
+  // way under the jaw's lower corners (0 at rest; scripts/add-sal-collar-yield.mts bakes both shapes).
+  const vestYieldMeshes: { mesh: THREE.Mesh; index: number }[] = [];
   root.traverse((o) => {
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh) return;
@@ -303,6 +306,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     if (dict && typeof dict.collarYield === "number" && mesh.morphTargetInfluences) {
       collarYieldMeshes.push({ mesh, index: dict.collarYield });
       mesh.morphTargetInfluences[dict.collarYield] = 0;
+    }
+    if (dict && typeof dict.vestYield === "number" && mesh.morphTargetInfluences) {
+      vestYieldMeshes.push({ mesh, index: dict.vestYield });
+      mesh.morphTargetInfluences[dict.vestYield] = 0;
     }
     if ((mesh as THREE.SkinnedMesh).isSkinnedMesh || (mesh.morphTargetInfluences && mesh.morphTargetInfluences.length > 0)) {
       mesh.frustumCulled = false;
@@ -1501,7 +1508,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     }
     // B1815 (2): drive the `collarYield` morph target from Sal's downward head pitch (both world and relative to
     // chest) and his jaw opening (`jawOpen`), staying strictly 0 mm at rest and during level speech.
-    if (collarYieldMeshes.length > 0) {
+    if (collarYieldMeshes.length > 0 || vestYieldMeshes.length > 0) {
       body.head.getWorldQuaternion(_cyHeadQ);
       _cyFwd.set(0, 0, 1).applyQuaternion(_cyHeadQ);
       const worldPitchDeg = (Math.atan2(-_cyFwd.y, Math.hypot(_cyFwd.x, _cyFwd.z)) * 180) / Math.PI;
@@ -1521,6 +1528,15 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       for (let i = 0; i < collarYieldMeshes.length; i++) {
         const entry = collarYieldMeshes[i]!;
         entry.mesh.morphTargetInfluences![entry.index] = yieldW;
+      }
+      // B2086 (3) / B2116 (1): the vest's rim goes with the collar's pitch weight, and with the jaw's opening past
+      // 0.35 at any pitch (whole at 0.55): the open jaw of a laugh meets the rim with the head level (-2 deg), where
+      // the collar's own jaw gate (world pitch 8 to 16 deg) is shut.
+      const vestJawT = Math.max(0, Math.min(1, (jawOpen - 0.35) / 0.2));
+      const vestW = Math.max(pitchW, vestJawT * vestJawT * (3 - 2 * vestJawT));
+      for (let i = 0; i < vestYieldMeshes.length; i++) {
+        const entry = vestYieldMeshes[i]!;
+        entry.mesh.morphTargetInfluences![entry.index] = vestW;
       }
     }
     // B1000 (2): while the cigar is still gliding from a hand toward the lips, it is NOT back in his mouth yet.
