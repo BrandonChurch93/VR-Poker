@@ -24,6 +24,7 @@ import { readData, sameWords, MODELS, TOOL, readLanguages, languageOf, languageK
 import { wordsOf } from "./lib/words.mjs";
 import { TIMING, STATE, BY, SECOND_WAY, ENVELOPE, HEARD_WORDS, namedForSecondWay, namedRuleOf, namedForEnvelope, namedForHeardWords, firstWordFromSound, startsAfterSilence, afterSilenceRuleOf, unknownOf, wordsOfTiming, soundOfSamples, onSound, outsideSound, silenceInside, compareWords, timeRow, mayHaveWordlessStart, wordlessRuleOf, OUTSIDE_WORDS, soundOutsideWords, loudestIn, FIRST_WORD_START, ruledFirstWordStart, withFirstWordStart, RULED_PLACED, placedByRuling, measuredWordlessStart } from "./lib/retime.mjs";
 import { REST9 } from "./lib/rest.mjs";
+import { headTrimRow, moveCut, moveAligned } from "./lib/headtrim.mjs";
 
 export { TIMING, STATE, BY, SECOND_WAY, wordsOfTiming, soundOfSamples, compareWords, timeRow };
 
@@ -124,6 +125,17 @@ export const timeCuts = ({ cutsDir = path.join(root, "audio/voice/cuts"), ids = 
     if (!fs.existsSync(file) || !fs.existsSync(wav)) continue;
     const cut = JSON.parse(fs.readFileSync(file, "utf8"));
     if (!cut.id) continue;
+    // A row whose head the lead had trimmed (lib/headtrim.mjs): it is timed on its untrimmed cut, which is kept, and
+    // its times are moved by the trim's length at the end of the loop below.
+    const trimRow = headTrimRow(id);
+    if (trimRow && cut.timing?.headTrim) {
+      const uWav = path.join(root, `${trimRow.untrimmed}.wav`);
+      const uJson = path.join(root, `${trimRow.untrimmed}.json`);
+      if (!fs.existsSync(uWav) || !fs.existsSync(uJson) || shaOf(uWav).slice(0, 16) !== trimRow.sha16) throw new Error(`The untrimmed cut of ${id} (${trimRow.untrimmed}.wav and .json, sha256 ${trimRow.sha16}...) is not on this machine as the table names it: the row cannot be timed.`);
+      const uCut = JSON.parse(fs.readFileSync(uJson, "utf8"));
+      rows.push({ id, file: uJson, wav: uWav, cut: uCut, came: cameOf(uCut), trimmed: { file, wav, seconds: cut.timing.headTrim.seconds, before: cut.timing.headTrim.before, untrimmed: { wav: `${trimRow.untrimmed}.wav`, json: `${trimRow.untrimmed}.json`, sha16: trimRow.sha16 } } });
+      continue;
+    }
     rows.push({ id, file, wav, cut, came: cameOf(cut) });
   }
   const lines = rows.filter((r) => r.cut.kind === "line" && wordsOfTiming(r.came).length);
@@ -170,13 +182,28 @@ export const timeCuts = ({ cutsDir = path.join(root, "audio/voice/cuts"), ids = 
       for (const side of ["before", "after"]) if (outside[side]) outside[side].loudest = loudestIn(samples, 48000, outside[side].start, outside[side].end);
       r.verdict.soundOutsideWords = outside;
     }
-    if (write) {
+    if (write || r.trimmed) {
       const next = { ...r.cut, characters: r.verdict.characters, wordTimes: r.verdict.wordTimes, timing: timingOf(r.verdict, r.sound, shaOf(r.wav).slice(0, 16)) };
       delete next.charactersAsCame;
       if (r.verdict.state === STATE.again || r.verdict.state === STATE.second || r.verdict.state === STATE.envelope || r.verdict.state === STATE.heardWords || r.verdict.endMoved?.length) next.charactersAsCame = r.came;
       const text = JSON.stringify(next, null, 1) + "\n";
-      if (text !== fs.readFileSync(r.file, "utf8")) fs.writeFileSync(r.file, text);
+      if (write && text !== fs.readFileSync(r.file, "utf8")) fs.writeFileSync(r.file, text);
       r.cut = next;
+    }
+    if (r.trimmed) {
+      // The row from here on is the trimmed cut: its file, its sound MEASURED on it, and every time moved.
+      const t = r.trimmed;
+      const sound = soundOfFile(t.wav);
+      const moved = moveCut(r.cut, t.seconds, { sound, sha16: shaOf(t.wav).slice(0, 16), untrimmed: t.untrimmed, before: t.before });
+      const text = JSON.stringify(moved, null, 1) + "\n";
+      if (write && text !== fs.readFileSync(t.file, "utf8")) fs.writeFileSync(t.file, text);
+      r.verdict = { ...r.verdict, characters: moved.characters, wordTimes: moved.wordTimes, headTrim: moved.timing.headTrim };
+      r.aligned = moveAligned(r.aligned, t.seconds);
+      r.came = cameOf(moved);
+      r.sound = sound;
+      r.file = t.file;
+      r.wav = t.wav;
+      r.cut = moved;
     }
   }
   return rows;

@@ -550,7 +550,7 @@ Counts: 626 cut files heard; 593 pass (35 of them by the second hearing only); 1
 | `C11.06` | rest9 | Help you? | Help you? | not needed | passed |
 | `C11.08` | rest9 | Still looking. | Still looking. | not needed | passed |
 | `C11.10` | rest9 | What? Something on my face? Is it the mustache? It's the mustache. | What? Something on my face? Is it the mustache? It's the mustache. | not needed | passed |
-| `C11.13` | rest9 | Okay, okay! I got nothing! Stop looking at me! | Okay! Okay! I got nothing! Stop looking at me! | not needed | passed |
+| `C11.13` | rest9 | Okay, okay! I got nothing! Stop looking at me! | Okay, okay! I got nothing! Stop looking at me! | not needed | passed |
 | `C11.14` | rest9 | Okay, fine! It's a good hand! Happy? | Okay, fine! It's a good hand! Happy? | not needed | passed |
 | `C11.15` | rest9 | Kid! Don't tell him! | KID! Don't tell him! | not needed | passed |
 | `C12.01` | rest9 | Going somewhere? | Going somewhere? | not needed | passed |

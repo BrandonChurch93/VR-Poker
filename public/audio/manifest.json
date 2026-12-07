@@ -19262,9 +19262,9 @@
    "pieces": [
     {
      "file": "voice/C11.13",
-     "seconds": 4.08,
+     "seconds": 3.64,
      "loop": null,
-     "lufs": -17.2,
+     "lufs": -16.9,
      "peakDb": -1,
      "index": 0,
      "id": "C11.13",
@@ -19278,54 +19278,54 @@
     "by": "the word times of a speech-to-text hearing of the file (small.en)",
     "sound": {
      "from": 0.03,
-     "to": 3.96
+     "to": 3.52
     },
-    "firstWordAfterSound": 0.44,
+    "firstWordAfterSound": 0,
     "words": [
      {
       "w": "Okay,",
-      "start": 0.47,
-      "end": 0.82
+      "start": 0.03,
+      "end": 0.38
      },
      {
       "w": "okay!",
-      "start": 1.08,
-      "end": 1.24
+      "start": 0.64,
+      "end": 0.8
      },
      {
       "w": "I",
-      "start": 1.7,
-      "end": 1.84
+      "start": 1.26,
+      "end": 1.4
      },
      {
       "w": "got",
-      "start": 1.84,
-      "end": 2.02
+      "start": 1.4,
+      "end": 1.58
      },
      {
       "w": "nothing!",
-      "start": 2.02,
-      "end": 2.44
+      "start": 1.58,
+      "end": 2
      },
      {
       "w": "Stop",
-      "start": 2.86,
-      "end": 3
+      "start": 2.42,
+      "end": 2.56
      },
      {
       "w": "looking",
-      "start": 3,
-      "end": 3.34
+      "start": 2.56,
+      "end": 2.9
      },
      {
       "w": "at",
-      "start": 3.34,
-      "end": 3.62
+      "start": 2.9,
+      "end": 3.18
      },
      {
       "w": "me!",
-      "start": 3.62,
-      "end": 3.86
+      "start": 3.18,
+      "end": 3.42
      }
     ]
    }
@@ -42044,8 +42044,7 @@
    "piece": "C11.13",
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
-    "the words were placed by a second way, a hearing's word times (the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT): the tool is not sure of \"me!\" (score 0, at 3.899 to 3.939 s): its own score for the word is under 0.1; its 9 words were placed by the word times of small.en, at no cost (the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT); \"Okay,\" starts at the end of the silence of 0.16 s it held, 0.47 s and not 0 s (the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT (a named row, placed at no credits), by the step of his ruling B1368 (1): a hearing's word that holds a measured silence longer than the tolerance starts at that silence's end). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words",
-    "the first word starts late after the file's first sound (Decision B48): \"Okay,\" starts at 0.47 s, the file sounds from 0.03 s, 0.44 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    "the words were placed by a second way, a hearing's word times (the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT): the tool is not sure of \"me!\" (score 0, at 3.899 to 3.939 s): its own score for the word is under 0.1; its 9 words were placed by the word times of small.en, at no cost (the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT); \"Okay,\" starts at the end of the silence of 0.16 s it held, 0.47 s and not 0 s (the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT (a named row, placed at no credits), by the step of his ruling B1368 (1): a hearing's word that holds a measured silence longer than the tolerance starts at that silence's end). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
    ]
   },
   {
@@ -92992,17 +92991,17 @@
      "limitDb": -1,
      "before": {
       "opus": -0.6,
-      "mp3": -1.2
+      "mp3": -1.4
      },
      "turnedDownDb": 0.5,
      "after": {
       "opus": -1,
-      "mp3": -1.5
+      "mp3": -2.1
      },
      "steps": 1,
      "held": true
     },
-    "seconds": 4.08,
+    "seconds": 3.64,
     "timing": {
      "passed": true,
      "state": "placed by a second way: the word times of a hearing",
@@ -93011,9 +93010,9 @@
      "toleranceSeconds": 0.1,
      "sound": {
       "from": 0.03,
-      "to": 3.96
+      "to": 3.52
      },
-     "firstWordAfterSound": 0.44,
+     "firstWordAfterSound": 0,
      "secondWay": {
       "model": "small.en",
       "rule": "the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT",
@@ -93033,107 +93032,106 @@
       "start": {
        "w": "looking",
        "by": 0.16,
-       "timing": 3.16,
-       "tool": 3
+       "timing": 2.72,
+       "tool": 2.56
       },
       "end": {
        "w": "okay!",
        "by": 0.32,
-       "timing": 1.56,
-       "tool": 1.24
+       "timing": 1.12,
+       "tool": 0.8
       }
      },
      "words": [
       {
        "w": "Okay,",
-       "start": 0.47,
-       "end": 0.82
+       "start": 0.03,
+       "end": 0.38
       },
       {
        "w": "okay!",
-       "start": 1.08,
-       "end": 1.24
+       "start": 0.64,
+       "end": 0.8
       },
       {
        "w": "I",
-       "start": 1.7,
-       "end": 1.84
+       "start": 1.26,
+       "end": 1.4
       },
       {
        "w": "got",
-       "start": 1.84,
-       "end": 2.02
+       "start": 1.4,
+       "end": 1.58
       },
       {
        "w": "nothing!",
-       "start": 2.02,
-       "end": 2.44
+       "start": 1.58,
+       "end": 2
       },
       {
        "w": "Stop",
-       "start": 2.86,
-       "end": 3
+       "start": 2.42,
+       "end": 2.56
       },
       {
        "w": "looking",
-       "start": 3,
-       "end": 3.34
+       "start": 2.56,
+       "end": 2.9
       },
       {
        "w": "at",
-       "start": 3.34,
-       "end": 3.62
+       "start": 2.9,
+       "end": 3.18
       },
       {
        "w": "me!",
-       "start": 3.62,
-       "end": 3.86
+       "start": 3.18,
+       "end": 3.42
       }
      ]
     },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/C11.13.ogg",
-      "bytes": 38620,
-      "sha256": "d2f7814a1ec0cea6",
-      "seconds": 4.08,
+      "bytes": 34218,
+      "sha256": "99e3a1905d010837",
+      "seconds": 3.64,
       "channels": 1,
       "rate": 48000,
       "peakDb": -1,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 195840 samples at 48000 Hz",
-        "PASS: the shipped file's length: 4.080 s on disk against 4.080 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file decodes: 174720 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.640 s on disk against 3.640 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.0 dB against -1.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
        ]
       },
-      "lufs": -17.2,
+      "lufs": -16.9,
       "timing": "public/audio/opus/voice/C11.13.json"
      },
      "mp3": {
       "file": "public/audio/mp3/voice/C11.13.mp3",
-      "bytes": 33044,
-      "sha256": "729540d2a34cb650",
-      "seconds": 4.08,
+      "bytes": 29588,
+      "sha256": "a785894930587c14",
+      "seconds": 3.64,
       "channels": 1,
       "rate": 48000,
-      "peakDb": -1.5,
+      "peakDb": -2.1,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 195840 samples at 48000 Hz",
-        "PASS: the shipped file's length: 4.080 s on disk against 4.080 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.5 dB against -1.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+        "PASS: the shipped file decodes: 174720 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.640 s on disk against 3.640 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.1 dB against -1.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
        ]
       },
-      "lufs": -17.6,
+      "lufs": -17.2,
       "timing": "public/audio/mp3/voice/C11.13.json"
      }
     },
     "listenFirst": [
-     "the words were placed by a second way, a hearing's word times (the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT): the tool is not sure of \"me!\" (score 0, at 3.899 to 3.939 s): its own score for the word is under 0.1; its 9 words were placed by the word times of small.en, at no cost (the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT); \"Okay,\" starts at the end of the silence of 0.16 s it held, 0.47 s and not 0 s (the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT (a named row, placed at no credits), by the step of his ruling B1368 (1): a hearing's word that holds a measured silence longer than the tolerance starts at that silence's end). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words",
-     "the first word starts late after the file's first sound (Decision B48): \"Okay,\" starts at 0.47 s, the file sounds from 0.03 s, 0.44 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+     "the words were placed by a second way, a hearing's word times (the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT): the tool is not sure of \"me!\" (score 0, at 3.899 to 3.939 s): its own score for the word is under 0.1; its 9 words were placed by the word times of small.en, at no cost (the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT); \"Okay,\" starts at the end of the silence of 0.16 s it held, 0.47 s and not 0 s (the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT (a named row, placed at no credits), by the step of his ruling B1368 (1): a hearing's word that holds a measured silence longer than the tolerance starts at that silence's end). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
     ]
    },
    {
