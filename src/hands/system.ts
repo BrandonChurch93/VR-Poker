@@ -10,7 +10,7 @@ import { closeLimits, closeLimitsHeld, genericGripFor, gripFor, heldAs, isWrappe
 import { add, clamp01, copyPose, dist, dot, len, lerp, lerp3, norm, qConj, qMul, qSafe, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
 import type { Solid, TablePort, ThingShape } from "./port";
 import { HAND, handPoints, palmPointLocal, pinchPointLocal, shownCurls } from "./skeleton";
-import { emptyHandsMore, type HandMore, type HandsMore } from "./state";
+import { emptyHandsMore, type HandMore, type HandsMore, type HeldBackBy, type ManPart } from "./state";
 import { touchedSpot } from "./watch";
 import { landPad, lyingCards, overThing, struckThing } from "./bare";
 import { handsTuning as T } from "./tuning";
@@ -37,15 +37,20 @@ export const keepOut = (
   tableRadius: number,
   solids: Solid[],
   rail?: TableRail,
-): { p: Vec3; moved: boolean } => {
+): { p: Vec3; moved: boolean; by?: { name: string; at: Vec3 } } => {
   if (!Number.isFinite(wrist[0]) || !Number.isFinite(wrist[1]) || !Number.isFinite(wrist[2])) {
     return { p: [0, Number.isFinite(feltY) ? feltY + 0.15 : 0.9, 0.3], moved: true };
   }
   let p = wrist;
   let moved = false;
+  // `by`: the solid that pushed the hand the farthest in one pass, and the middle of the hand's point it pushed
+  // (the table and its rail have no name here)
+  let by: { name: string; at: Vec3 } | undefined;
+  let byDepth = 0;
   for (let pass = 0; pass < 8; pass++) {
     let push: Vec3 = [0, 0, 0];
     let deepest = 0;
+    let pusher: { name: string; at: Vec3 } | undefined;
     for (const o of offsets) {
       if (!Number.isFinite(o.d[0]) || !Number.isFinite(o.d[1]) || !Number.isFinite(o.d[2]) || !Number.isFinite(o.r)) continue;
       const c = add(p, o.d);
@@ -58,6 +63,7 @@ export const keepOut = (
           if (depth > deepest) {
             deepest = depth;
             push = [0, depth, 0];
+            pusher = undefined;
           }
         }
       }
@@ -69,6 +75,7 @@ export const keepOut = (
           if (depth > deepest) {
             deepest = depth;
             push = scale(len(away) > 1e-9 ? norm(away) : [0, 0, 1], depth);
+            pusher = { name: s.name, at: c };
           }
         } else {
           for (let a = 0; a < 3; a++) {
@@ -78,20 +85,59 @@ export const keepOut = (
             if (low > deepest) {
               deepest = low;
               push = [a === 0 ? low : 0, a === 1 ? low : 0, a === 2 ? low : 0];
+              pusher = { name: s.name, at: c };
             }
             if (high > deepest) {
               deepest = high;
               push = [a === 0 ? -high : 0, a === 1 ? -high : 0, a === 2 ? -high : 0];
+              pusher = { name: s.name, at: c };
             }
           }
         }
       }
     }
     if (deepest <= 1e-9) break;
+    if (pusher && deepest > byDepth) {
+      by = pusher;
+      byDepth = deepest;
+    }
     p = add(p, push);
     moved = true;
   }
-  return { p, moved };
+  return by ? { p, moved, by } : { p, moved };
+};
+
+/** A hand's point this far up from a man's head's level, as a share of the way to straight over it, is on his crown. */
+const CROWN_UP = 0.6;
+/** The same for his body's ball: above it the hand is on his shoulder (the ball's middle is 0.35 m under his eyes). */
+const SHOULDER_UP = 0.35;
+/** Within this of straight in front of his body (the cosine of 60 degrees) the hand is on his chest. */
+const CHEST_FRONT = 0.5;
+/**
+ * WHICH MAN AND WHICH PART OF HIM HOLDS A HAND BACK (the lead's B2816, 2). The table's port gives each man as two
+ * balls (table-port.ts, solids: "<man>.head", 0.13 m round his eyes, and "<man>.body", 0.22 m, 0.35 m under them).
+ * `by` is the ball that pushed the hand farthest this tick and the middle of the hand's point it pushed; the part
+ * is read from where that point stands on the ball, the man's front being the way from him to the table's middle:
+ *   head ball: over CROWN_UP "hair" (his crown, whether or not hair grows on it); else on his front half "face";
+ *              else "head" (the sides behind his ears and the back).
+ *   body ball: over SHOULDER_UP "shoulder"; else within 60 degrees of his front "chest"; else "arm" (his upper arm
+ *              at his side, and what is behind it).
+ * "hand" is in the list and is never given today: the port has no solid for a man's forearm or hand, so a hand
+ * that goes to them is not held back and has no row. Null: no such ball (the table, the rail, a wall).
+ */
+export const heldBackBy = (by: { name: string; at: Vec3 } | undefined, solids: Solid[]): { man: HeldBackBy["man"]; part: ManPart } | null => {
+  if (!by) return null;
+  const [man, which] = by.name.split(".");
+  if ((man !== "Sal" && man !== "Vince" && man !== "Donnie") || (which !== "head" && which !== "body")) return null;
+  const ball = solids.find((s) => s.name === by.name);
+  if (!ball || ball.kind !== "ball") return null;
+  const out = sub(by.at, ball.c);
+  const u = len(out) > 1e-9 ? norm(out) : ([0, 1, 0] as Vec3);
+  const flat = Math.hypot(ball.c[0], ball.c[2]);
+  const front: Vec3 = flat > 1e-9 ? [-ball.c[0] / flat, 0, -ball.c[2] / flat] : [0, 0, 1];
+  const ahead = dot(u, front);
+  if (which === "head") return { man, part: u[1] >= CROWN_UP ? "hair" : ahead >= 0 ? "face" : "head" };
+  return { man, part: u[1] >= SHOULDER_UP ? "shoulder" : ahead >= CHEST_FRONT ? "chest" : "arm" };
 };
 
 const fistOf = (curl: FiveFingers) => (curl[2] + curl[3] + curl[4]) / 3;
@@ -247,6 +293,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       if (m.tapAt >= 0 && m.strike) m.strike = { ...m.strike, move: "hand lost", cards: [] };
       m.tapAt = -1;
       m.cardsTap = null;
+      m.blockedBy = null;
       if (st.holds !== null) releaseHold(st, m, tick);
       const layout = port.layout(world);
       const rail = layout.feltRadius !== undefined && layout.railRise !== undefined ? { feltRadius: layout.feltRadius, railRise: layout.railRise } : undefined;
@@ -557,6 +604,9 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     st.wrist = { p: tidy3(kept.p), q: tidyQ(m.real.q) };
     m.lag = tidy(dist(kept.p, m.real.p));
     m.blocked = kept.moved;
+    // by whom, on a tick a man holds it back (B2816, 2): the source's wrist's speed over this tick, and its fingers
+    const man = kept.moved ? heldBackBy(kept.by, solids) : null;
+    m.blockedBy = man ? { man: man.man, part: man.part, speed: tidy(dist(m.real.p, was.real.p) * hz), hand: isFist({ curl: inCurl }) ? "fist" : "open" } : null;
     if (st.holds !== null && m.thingInHand) m.thing = { p: tidy3(toRoom(st.wrist, m.thingInHand.p)), q: tidyQ(qMul(st.wrist.q, m.thingInHand.q)) };
 
     m.wasClosed = closed;
