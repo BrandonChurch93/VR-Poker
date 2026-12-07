@@ -64,7 +64,7 @@
  },
  "tiers": {
   "film": {
-   "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "headSha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
    "boxMm": [
     -60.0,
     -170.0,
@@ -288,7 +288,7 @@
    }
   },
   "rough": {
-   "headSha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+   "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
    "boxMm": [
     -60.0,
     -170.0,
@@ -514,7 +514,7 @@
  },
  "paintAtRestAgainstBrandonsFile": {
   "film": {
-   "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "headSha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
    "boxMm": [
     -52.0,
     -150.0,
@@ -591,7 +591,7 @@
    }
   },
   "rough": {
-   "headSha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+   "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
    "boxMm": [
     -52.0,
     -150.0,
@@ -667,5 +667,6 @@
     }
    }
   }
- }
+ },
+ "readAgain": "B2529 (1): paint_front.py was run again (reread_paint_front.sh: rest, the laugh's peak, the two older laugh mixes, rest against Brandon's file) on rough sha256 205d9630 and on film sha256 e5d84f06, and on the film file as it stood before (sha256 657a61c8); rough's older outputs were kept. Every number of the five runs is the same on each tier's older and newer file; only the head file's sha256 changes here. No page is drawn for this reading."
 }
