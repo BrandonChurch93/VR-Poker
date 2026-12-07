@@ -1,6 +1,7 @@
-// The cuff's brass button lies on the top of the cuff, toward the little finger's side (ruling B2060, 7).
+// The cuff's brass button lies on the back of the cuff, at its middle, and stands on the cloth as the page draws it
+// (ruling B2060, 7).
 //
-// H5, the picture from the seat, shows the right cuff's button on the top of the cuff on the side away from the thumb.
+// H5, the picture from the seat, shows the right cuff's button on the top of the cuff.
 // MEASURED Dec 6, 2026 on a /tmp copy of H5: 700 px of brass, 46 x 21 px, at (0.772, 0.777) of the picture. On stills
 // from the eyes at rest before this row (seed 1987, frame 30, hand.before-draw, 2720 x 1530): 115 and 87 px on the
 // rough tier and 61 and 55 px on the film tier, at the thumb's side of each sleeve and cut by the frame's lower edge.
@@ -8,18 +9,30 @@
 // (pipeline/blender/hands/build_hands.py, build_denim_cuff): 116.7 degrees from the middle of the wrist's back, on
 // the palm's half, as this row reads it.
 //
-// What this row reads is the cause, off the four built files, in the hand's own frame (+y out of the back of the
-// wrist, +z up the arm, +x the thumb's side on the left hand and the little finger's on the right):
-//   1. the button's middle is on the back's half of the wrist, 30 to 55 degrees from the back's middle toward the
-//      little finger's side;
-//   2. it sits on the cloth (no farther than 1.5 mm from a point of it) and 20 to 30 mm behind the cuff's edge;
-//   3. on the left hand it is 3 mm or more from every point of the watch's case;
-//   4. as the page makes a hand ready (src/hands/clay-pose.ts, captureClayHandRest: the cloth at the back of the arm
-//      is drawn forward to one level, read by the angle round the arm in 24 places) no point of the cloth is drawn
-//      farther toward the fingers than the lip's rest and 2 mm. A trial that turned the cloth by a part of a strip
-//      (35 degrees) left a place at the back of the right arm with no point of the lip in it, and the page drew a
-//      blade of cloth forward over the back of the right hand (seen on a still, Dec 6, 2026). The cloth is turned by
-//      whole strips (build_hands.py, PLACKET_TURN_STRIPS), so its points stand at the angles they stood at.
+// Two trials, each drawn from the seat (MEASURED Dec 7, 2026, rough tier, the same still):
+//   - 43.2 degrees toward the little finger's side (12 of the cloth's 28 strips): no brass found on either sleeve.
+//     The right button stood on the sleeve's outline, edge on; the left was not seen.
+//   - 9.2 degrees toward the thumb's side (9 strips), the place this row holds: right 126 px, left none. The left
+//     button was under the cloth: the page draws the sleeve forward over the watch at the back of the left arm
+//     (src/hands/clay-pose.ts, the cuff), and the cloth stood 35.8 mm from the arm's line where the button's top
+//     stood at 33.9. With the button set on the cloth as drawn (clay-pose.ts, seatCuffButton): left 159 px, right
+//     121 px. (10 strips, 9.6 degrees toward the little finger's side: left 164 px, right 83 px.)
+//
+// What this row reads is the cause, in the hand's own frame (+y out of the back of the wrist, +z up the arm, +x the
+// thumb's side on the left hand and the little finger's on the right):
+//   1. off the four built files, the button's middle is within 15 degrees of the middle of the wrist's back;
+//   2. off the files, it sits on the cloth (no farther than 1.5 mm from a point of it), 20 to 30 mm behind the
+//      cuff's edge, and on the left hand 3 mm or more from every point of the watch's case;
+//   3. on the hand as the page makes it ready (captureClayHandRest), the button's top stands 2 mm or more over the
+//      highest point of the cloth under it and its underside is not over that point by more than 0.5 mm (it is
+//      seen, and it does not float), read along the line out of the arm through the button's middle, on the cloth
+//      within the button's own half width;
+//   4. as the page makes a hand ready (the cloth at the back of the arm is drawn forward to one level, read by the
+//      angle round the arm in 24 places) no point of the cloth is drawn farther toward the fingers than the lip's
+//      rest and 2 mm. A trial that turned the cloth by a part of a strip (35 degrees) left a place at the back of the
+//      right arm with no point of the lip in it, and the page drew a blade of cloth forward over the back of the
+//      right hand (seen on a still, Dec 6, 2026). The cloth is turned by whole strips (build_hands.py,
+//      PLACKET_TURN_STRIPS), so its points stand at the angles they stood at.
 import fs from "node:fs";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -32,21 +45,25 @@ const SIDES = ["left", "right"] as const;
 const TIERS = ["rough", "film"] as const;
 type Side = (typeof SIDES)[number];
 type Tier = (typeof TIERS)[number];
-/** The button's middle, degrees from the middle of the wrist's back toward the little finger's side. */
-const BUTTON_FROM_BACK_DEG: [number, number] = [30, 55];
+/** The button's middle is within this of the middle of the wrist's back, degrees round the arm. */
+const BUTTON_FROM_BACK_DEG = 15;
 /** The button's middle behind the cuff's edge at the hand, metres. */
 const BUTTON_BEHIND_EDGE_M: [number, number] = [0.02, 0.03];
 /** The button is no farther than this from a point of the cloth, metres. */
 const BUTTON_ON_CLOTH_M = 0.0015;
 /** The left hand's button is at least this far from every point of the watch's case, metres. */
 const BUTTON_OFF_CASE_M = 0.003;
+/** On the readied hand the button's top stands at least this far over the highest point of the cloth under it, metres. */
+const BUTTON_PROUD_M = 0.002;
+/** On the readied hand the button's underside is no farther than this over the highest point of the cloth under it, metres. */
+const BUTTON_FLOAT_M = 0.0005;
 /** No point of the cloth is drawn farther toward the fingers than the lip's rest and this, metres. */
 const LIP_SLACK_M = 0.002;
 /** The rough tier's one mesh says which part each vertex is in `_PART` (pipeline/blender/hands/build_hands.py, PART_NUMBER). */
 const PART = { cloth: 1, button: 3, case: 5 } as const;
 
 type Kind = "cloth" | "button" | "case" | null;
-type Read = { fromBackDeg: number; behindEdgeM: number; onClothM: number; offCaseM: number | null; lipLeastM: number };
+type Read = { fromBackDeg: number; behindEdgeM: number; onClothM: number; offCaseM: number | null; lipLeastM: number; proudM: number; floatM: number };
 const reads = new Map<string, Read>();
 
 const g = globalThis as Record<string, unknown>;
@@ -96,12 +113,22 @@ beforeAll(async () => {
       // the hand as the page makes it ready: the cloth at the back of the arm drawn forward to one level
       const rig = captureClayHandRest(root);
       const readied = pointsOf(rig.root);
+      // the readied button over the readied cloth, along the line out of the arm through the button's middle
+      const at = readied.button.reduce((sum, p) => sum.add(p), new THREE.Vector3()).divideScalar(readied.button.length);
+      const out = new THREE.Vector3(at.x, at.y, 0).normalize();
+      const across = new THREE.Vector3(-out.y, out.x, 0);
+      const half = Math.max(...readied.button.map((p) => Math.max(Math.abs(p.z - at.z), Math.abs(p.clone().sub(at).dot(across)))));
+      const under = readied.cloth.filter((p) => p.dot(out) > 0 && Math.abs(p.z - at.z) <= half && Math.abs(p.clone().sub(at).dot(across)) <= half);
+      if (under.length === 0) throw new Error(`${side}-hand.${tier}.glb: no point of the readied cloth under the button`);
+      const highest = Math.max(...under.map((p) => p.dot(out)));
       reads.set(`${tier} ${side}`, {
         fromBackDeg,
         behindEdgeM: mid.z - edge,
         onClothM: least(built.button, built.cloth),
         offCaseM: side === "left" ? least(built.button, built.case) : null,
         lipLeastM: Math.min(...readied.cloth.map((p) => p.z)),
+        proudM: Math.max(...readied.button.map((p) => p.dot(out))) - highest,
+        floatM: Math.min(...readied.button.map((p) => p.dot(out))) - highest,
       });
     }
   }
@@ -113,16 +140,15 @@ afterAll(() => {
   }
 });
 
-describe("the cuff's button on the top of the cuff", () => {
-  it("the button's middle is on the back's half of the wrist, 30 to 55 degrees from the back's middle toward the little finger's side, both hands, both tiers", () => {
+describe("the cuff's button on the back of the cuff", () => {
+  it("the button's middle is within 15 degrees of the middle of the wrist's back, both hands, both tiers", () => {
     for (const [name, r] of reads) {
       console.log(
         `MEASURED ${name}: the button's middle ${r.fromBackDeg.toFixed(1)} degrees from the back's middle toward the little finger's side, ${(r.behindEdgeM * 1000).toFixed(1)} mm behind the cuff's edge, ${(r.onClothM * 1000).toFixed(2)} mm from the cloth${r.offCaseM === null ? "" : `, ${(r.offCaseM * 1000).toFixed(1)} mm from the watch's case`}; the readied cloth's lip at the least ${(r.lipLeastM * 1000).toFixed(2)} mm up the arm`,
       );
     }
     for (const [name, r] of reads) {
-      expect(r.fromBackDeg, `${name}: degrees from the back's middle toward the little finger's side`).toBeGreaterThanOrEqual(BUTTON_FROM_BACK_DEG[0]);
-      expect(r.fromBackDeg, `${name}: degrees from the back's middle toward the little finger's side`).toBeLessThanOrEqual(BUTTON_FROM_BACK_DEG[1]);
+      expect(Math.abs(r.fromBackDeg), `${name}: degrees from the back's middle, either way`).toBeLessThanOrEqual(BUTTON_FROM_BACK_DEG);
     }
   });
 
@@ -132,6 +158,16 @@ describe("the cuff's button on the top of the cuff", () => {
       expect(r.behindEdgeM, `${name}: the button's middle behind the cuff's edge, metres`).toBeGreaterThanOrEqual(BUTTON_BEHIND_EDGE_M[0]);
       expect(r.behindEdgeM, `${name}: the button's middle behind the cuff's edge, metres`).toBeLessThanOrEqual(BUTTON_BEHIND_EDGE_M[1]);
       if (r.offCaseM !== null) expect(r.offCaseM, `${name}: the button's least distance from the watch's case, metres`).toBeGreaterThanOrEqual(BUTTON_OFF_CASE_M);
+    }
+  });
+
+  it("on the hand as the page makes it ready, the button's top stands 2 mm or more over the cloth under it and its underside does not float over it", () => {
+    for (const [name, r] of reads) {
+      console.log(`MEASURED ${name}, readied: the button's top ${(r.proudM * 1000).toFixed(2)} mm over the highest point of the cloth under it, its underside ${(r.floatM * 1000).toFixed(2)} mm over it`);
+    }
+    for (const [name, r] of reads) {
+      expect(r.proudM, `${name}: the button's top over the highest point of the cloth under it, metres`).toBeGreaterThanOrEqual(BUTTON_PROUD_M);
+      expect(r.floatM, `${name}: the button's underside over the highest point of the cloth under it, metres`).toBeLessThanOrEqual(BUTTON_FLOAT_M);
     }
   });
 

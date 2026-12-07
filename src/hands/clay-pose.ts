@@ -395,6 +395,77 @@ function cuffLip(meshes: THREE.Mesh[]): { at: (x: number, y: number) => number; 
   return { at, back: Math.max(least[N - 1]!, least[0]!, least[1]!) };
 }
 
+/**
+ * The cuff's button onto the cloth as it is drawn. The file sets the button by the cuff's round, and the cloth under
+ * it is not that round: it is creased, its hem is rolled, and at the back of a hand with a watch the page has just
+ * drawn the wider sleeve forward over the place (MEASURED Dec 7, 2026, left rough hand: the cloth 35.8 mm from the
+ * arm's line where the button's top stood at 33.9, so the button was under the cloth and not seen from the seat).
+ * The button is moved along the cloth's own way out, whole, until its underside lies CUFF.buttonSinkM under the
+ * cloth's face. Only the geometries made ready in this call are moved (`fresh`): a hand made ready twice is not
+ * moved twice. Done once as a hand is made ready, in no tick. tests/hands.cuff-button.test.ts reads it.
+ */
+function seatCuffButton(meshes: THREE.Mesh[], fresh: Set<THREE.BufferGeometry>): void {
+  type V = [number, number, number];
+  const dot = (a: V, b: V): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cloth: { p: V; n: V }[] = [];
+  for (const mesh of meshes) {
+    if (/shadow/i.test(mesh.name) || /shadow/i.test(mesh.geometry.name)) continue;
+    const place = mesh.geometry.getAttribute("position") as THREE.BufferAttribute | undefined;
+    const normal = mesh.geometry.getAttribute("normal") as THREE.BufferAttribute | undefined;
+    if (!place || !normal) continue;
+    const part = mesh.geometry.getAttribute("_part") as THREE.BufferAttribute | undefined;
+    for (let i = 0; i < place.count; i++) {
+      if (cuffVertex(mesh, part, i) !== "cloth") continue;
+      cloth.push({ p: [place.getX(i), place.getY(i), place.getZ(i)], n: [normal.getX(i), normal.getY(i), normal.getZ(i)] });
+    }
+  }
+  if (cloth.length === 0) return;
+  for (const mesh of meshes) {
+    const geo = mesh.geometry;
+    if (!fresh.has(geo)) continue;
+    const place = geo.getAttribute("position") as THREE.BufferAttribute | undefined;
+    if (!place) continue;
+    const part = geo.getAttribute("_part") as THREE.BufferAttribute | undefined;
+    const own: number[] = [];
+    for (let i = 0; i < place.count; i++) if (cuffVertex(mesh, part, i) === "button") own.push(i);
+    if (own.length === 0) continue;
+    const points = own.map((i): V => [place.getX(i), place.getY(i), place.getZ(i)]);
+    const middle: V = [0, 0, 0];
+    for (const q of points) for (let c = 0; c < 3; c++) middle[c]! += q[c]! / points.length;
+    /** How high a point stands over the button's middle along a way, and how far to the side of that line. */
+    const over = (q: V, way: V): number => dot([q[0] - middle[0], q[1] - middle[1], q[2] - middle[2]], way);
+    const aside = (q: V, way: V): number => {
+      const h = over(q, way);
+      return Math.hypot(q[0] - middle[0] - way[0] * h, q[1] - middle[1] - way[1] * h, q[2] - middle[2] - way[2] * h);
+    };
+    // the way out of the arm at the button: first by the arm's line, then by the cloth's own normals under it
+    const round = Math.hypot(middle[0], middle[1]) || 1;
+    const out: V = [middle[0] / round, middle[1] / round, 0];
+    const reach = Math.max(...points.map((q) => aside(q, out))) * CUFF.buttonReach;
+    const way: V = [0, 0, 0];
+    for (const c of cloth) {
+      if (dot(c.n, out) <= 0.5 || dot(c.p, out) <= 0 || aside(c.p, out) > reach) continue;
+      for (let k = 0; k < 3; k++) way[k]! += c.n[k]!;
+    }
+    const long = Math.hypot(way[0], way[1], way[2]);
+    if (long < 1e-9) continue;
+    for (let k = 0; k < 3; k++) way[k]! /= long;
+    // the cloth's face under the button: its outer layer (within CUFF.buttonFaceM of its highest point there)
+    const heights: number[] = [];
+    for (const c of cloth) if (dot(c.n, way) > 0.5 && dot(c.p, out) > 0 && aside(c.p, way) <= reach) heights.push(over(c.p, way));
+    if (heights.length === 0) continue;
+    const top = Math.max(...heights);
+    const face = heights.filter((h) => h >= top - CUFF.buttonFaceM);
+    const level = face.reduce((sum, h) => sum + h, 0) / face.length;
+    const under = Math.min(...points.map((q) => over(q, way)));
+    const lift = level - CUFF.buttonSinkM - under;
+    for (const i of own) place.setXYZ(i, place.getX(i) + way[0] * lift, place.getY(i) + way[1] * lift, place.getZ(i) + way[2] * lift);
+    place.needsUpdate = true;
+    geo.computeBoundingBox();
+    geo.computeBoundingSphere();
+  }
+}
+
 /** Where along the hand's z (wrist 0, fingers at minus, the arm at plus) the clay passes from the hand to the forearm, metres. */
 const FOREARM_BLEND = { from: -0.004, to: 0.03 } as const;
 /** The meshes that are the sleeve's and go with the forearm whole: they are stiff, or they are cloth round the arm. */
@@ -464,6 +535,7 @@ function splitForearm(rig: ClayHandRig): void {
   forearm.add(cuff);
   cuff.updateMatrixWorld(true);
   const lip = cuffLip(meshes);
+  const fresh = new Set<THREE.BufferGeometry>();
   const made = new Map<THREE.Skeleton, THREE.Skeleton>();
   for (const mesh of meshes) {
     const old = mesh.skeleton;
@@ -586,9 +658,11 @@ function splitForearm(rig: ClayHandRig): void {
       index.needsUpdate = true;
       weight.needsUpdate = true;
       geo.userData.clayForearm = to;
+      fresh.add(geo);
     }
     mesh.bind(next, mesh.bindMatrix);
   }
+  seatCuffButton(meshes, fresh);
   for (const old of made.keys()) old.dispose();
   rig.forearm = { bone: forearm, restQ: forearm.quaternion.clone(), restP: forearm.position.clone() };
   rig.elbow = { bone: elbow, restQ: elbow.quaternion.clone(), restP: elbow.position.clone() };

@@ -1610,11 +1610,12 @@ SLEEVE_FAR_FOLD = 1.0
 HEM_STEP_M = 0.0016
 SLEEVE_GATHER_IN_M = 0.020
 # Where the cuff's placket and its brass button lie round the wrist: turned this many of the rough tier's 28 strips
-# from the thumb's side, over the back of the wrist, toward the little finger's side (12 strips: the placket's line
-# 32.3 degrees past the back's middle by the cloth's own count round, the button's middle 43.8 degrees past it as the
-# eye measures round the arm), and how far behind the cuff's edge at the hand the button's middle is, metres
-# (tests/hands.cuff-button.test.ts reads the button's place off the built files).
-PLACKET_TURN_STRIPS = 12
+# from the thumb's side onto the back of the wrist (9 strips: the placket's line 6.3 degrees short of the back's
+# middle by the cloth's own count round, the button's middle 9.2 degrees short of it as the eye measures round the
+# arm; 12 strips, 43.2 degrees past it, stood the right button edge on at the sleeve's outline from the seat), and
+# how far behind the cuff's edge at the hand the button's middle is, metres (tests/hands.cuff-button.test.ts reads
+# the button's place off the built files).
+PLACKET_TURN_STRIPS = 9
 BUTTON_BEHIND_HEM_M = 0.024
 
 
@@ -1706,8 +1707,8 @@ def build_denim_cuff(side, level):
         far_fold_of[len(profile)] = (1.0 + along, SLEEVE_FAR_FOLD if level == "film" else 0.0)
         profile.append((dy, 0.0560, 0.0420, v_uv, "sleeve"))
 
-    # The placket (the sheet's u = 0.50) and the brass button lie on the cuff's top, toward the little finger's side:
-    # where H5 shows the right cuff's button from the seat (on the top of the cuff, on the side away from the thumb).
+    # The placket (the sheet's u = 0.50) and the brass button lie on the back of the cuff, at its middle: H5 shows
+    # the right cuff's button on the top of the cuff from the seat.
     # Before, they lay on the thumb's side, 32 degrees toward the palm, and from the eyes at rest the button was a
     # sliver at the frame's lower edge (MEASURED Dec 6, 2026: 115 px of brass on the rough tier, 61 px on film,
     # against 700 px in H5). The thumb's side is +x on the left hand (t > 0) and -x on the right.
