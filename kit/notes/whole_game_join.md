@@ -3198,3 +3198,16 @@ All MEASURED unless marked.
 - The headset hook: the one describe alone fails on 0d0d8acf ("Hook timed out in 10000ms"), passed on 0a0ff7ed and 198a61fb. The lay is not found yet. The third reader STATES the same hook error on 115cd66b in tests/engine.headset.test.ts:523 and tests/join.shaderconsole.test.ts:210.
 - Refused (B446): the table's 023d6dbf (then named again as b7ba2bbe with the line, laid); the second mouth's 3022cca13 (the three whole-night files not in its line).
 - The chain began again 3:48 PM on b27bceff: the record first.
+
+### Heartbeat, clock read 4:16:13 PM MT (Dec 7): Donnie's second mouth on the side branch; the shop's three marks struck by him; the light's blink-slit mend laid
+
+All MEASURED unless marked.
+
+- next21 unchanged: 0d91cf4e45264b84bd30bea970abf08e2dab3f07.
+- Side branch pushed: 86530d11b5a79eeae816f137445e036d0198a888 (tree d0214443299fd9dcab74b8050fdc9f50f8569223) = 4d0d1f05 (the record over b27bceff; src/world/lights.ts 7079ef9f -> 77ce8a1d, no number moved) -> 97fb87ba the second mouth's 3022cca13 -> 86530d11 made files by command (portrait-donnie.png 1,191 px of 262,144 differ, largest step 205 of 255; holds.measured.json 20 values, lips.measured.json 54 values, all Donnie's: film rimToLipsLeastMm 0.1 -> 0.8, rough 0.2 -> 0.4).
+- Laid, not pushed yet: 9f8836b5 the shop's 8e960454 (three marks struck by him); 51c0ef5a the light's 5cfc8e16 (Sal's film whites' fill 0.28, 0.28, 0.25 -> 0.32, 0.27, 0.16). Marks on 51c0ef5a, both forms: 28 lines in 13 files.
+- On 4d0d1f05, unit, the pins' files (5 files, 113 rows): 3 failed, all "Expect test to fail" in tests/shop.by-hands (beer poured, boombox, extinguisher: marks that pass since the table's lays); tests/shop.nomoney 32 of 32, nomoney-settle 7 of 7, men.pacebefore 13 of 13, men.salholdstands 3 of 3; pins tool --check rc 0.
+- On 4d0d1f05, unit: the light's world group 7 files 25 of 25; the three whole-night files 23 of 23; the new-rows group 14 files, 41 passed, 9 not run (tests/scene.sal.laugh-look's beforeAll fell on time at 10,000 ms beside my made-files run; read again on 86530d11: 9 of 9).
+- On 86530d11, unit (27 files): 144 of 144; tsc exit 0.
+- The headset hook: the lead gave the cause's finding to the page's builder (B2930); the ten lays between 0a0ff7ed and 115cd66b were sent to him; none touches the two test files, src/page or src/engine.
+- Refused then laid when their lines came: the second mouth's 3022cca13, the light's 5cfc8e16. Not laid by the lead's word: the hands' head ball bdb61808 (B2924).
