@@ -3161,3 +3161,15 @@ All MEASURED unless marked.
 - tests/scene.sal.under-eye-color.browser on 68f47cc3: 2 of 2 passed, 215.85 s.
 - Not laid: Sal's head's df98f177 (four new browser files in no list; rule 7); the first mouth's 6d78b11c9 (named as files by path; B1284; the same two .glb as Sal's head's); the hands' 0c207e79 (B2855 (3): a branch without the passes comes); the shop's 172f950b (waits on the lead's word, STATED).
 - STATED by the back reader on 5b720bc2: tests/shop.cap 1 of 10 failed, the 3000-orders row 321,448 ms against 240,000.
+
+### Heartbeat, clock read 3:03:06 PM MT (Dec 7): 68f47cc3 is never pushed; the line after holds the hands' lay; six of the shop's marks pass on it
+
+All MEASURED unless marked.
+
+- next21 unchanged: 0d91cf4e45264b84bd30bea970abf08e2dab3f07. The lead's B2865 (5): 68f47cc3 is not pushed to next21 at all; the tip for next21 is the line after once it holds the shop's pins and the light's mend of the lid-rim row and is read. The chain on 68f47cc3 was stopped by me at 2:48 PM (B2874 (1): right); its unread files are not read there.
+- Side branch agent/whole-game-inhand: 0d0d8acf66c5a62ef8b802fac19b3f46a39a9ce0 (tree 5502c9784c81574bc31f73c865fdb4451fb946de). Over c1d5a46d: 2990d4f8 made files by command (places.json body a53be856 -> e173dd0d; portraits.json Sal's body source the same; portrait-sal.png drawn anew, 118 px of 262,144 differ, largest step 2 of 255, box x 272..330 y 507..511); 0b2a5c65 the record by `node tools/record-film-lab.mjs` (seven sha256 rows moved, no number moved); 0d0d8acf the hands' 64e26756 (three commits without the passes, B2858 (1)).
+- The cause of tests/scene.sal.lid-rim.browser's red row is the light's b247e711: alone, PASSED on 76f646f9 (under the lay), FAILED on fe8ba81b (the lay): rest 186.6 / 205.9 and 187.8 / 208.7; blink_half 170.7 / 199.7 (diff -29.0) and 181.2 / 197.7 (diff -16.5). Named to the light's builder 2:47 PM.
+- tests/shop.nomoney (`npx vitest run --project unit tests/shop.nomoney`, 2 files, 39 rows): f3e1f61d (under the sound's 99c489f2) 39 of 39 passed; 80389ffe (its merge) 21 failed, 18 passed. The shop's builder found the pins again on f1ad3e99 (his f232f9fa, 32 of 32 there, STATED by him).
+- On 0d0d8acf (`npx vitest run --project unit tests/shop.by-hands tests/shop.nomoney`, 3 files): tests/shop.by-hands 48 passed, 6 failed "Expect test to fail": ball and camera thrown at Vince (mark line 169), Donnie's and Sal's own glass cannot be taken (line 207), the drink thrown in his face and the camera pressed (line 293). B2841 (4): nothing is laid over the hands' lay until the shop's builder strikes them. tests/shop.nomoney 21 of 32 failed there.
+- Named and waiting: the shop's f232f9fa, the men's 7951aa0c, Sal's head's bd15f0bb (the B2865 mark over c16ca651f). Not laid: the first mouth's 6d78b11c9 (it comes fitted on Sal's head's pair on agent/mouth-inside-inhand, B2874 (2)).
+- The chain was started again on 0d0d8acf at 3:03 PM: tsc, build, tests/engine.headset and tests/join.shaderconsole alone first (B2874 (3)), then the groups.
