@@ -7,7 +7,7 @@ import { startNight } from "../src/capture/worldtake";
 import { readTheList } from "../src/sound/testing/listread";
 import { config } from "../src/core/config";
 import type { Vec3, World } from "../src/core/world";
-import { HEAD_NUMBERS_STATED, faceAt, liveOf, lookAtTick, reaimFaceEyes, turnTo } from "../src/faces";
+import { EYE_LATERAL_TURN_BY_MAN, HEAD_NUMBERS_STATED, faceAt, liveOf, lookAtTick, reaimFaceEyes, turnTo } from "../src/faces";
 import type { Seat } from "../src/faces";
 import { frameOf, plainSeatedHead } from "../src/scenes/sal/puppet/pose";
 
@@ -20,11 +20,12 @@ const restSeatOf = (man: "Sal" | "Vince" | "Donnie"): Seat => ({
   up: [0, 1, 0],
 });
 
-const isAtYawClamp = (yawRad: number, left: boolean): boolean => {
+const isAtYawClamp = (man: "Sal" | "Vince" | "Donnie", yawRad: number, left: boolean): boolean => {
   const L = liveOf(config);
   const lim = HEAD_NUMBERS_STATED.eyeTurnDegrees;
+  const lat = EYE_LATERAL_TURN_BY_MAN[man];
   const outward = left ? yawRad > 0 : yawRad < 0;
-  const top = (outward ? lim.out : lim.in) * RAD * L.eyeUse;
+  const top = (outward ? Math.min(lim.out, lat.out) : Math.min(lim.in, lat.in)) * RAD * L.eyeUse;
   return Math.abs(Math.abs(yawRad) - top) <= 0.25 * RAD;
 };
 
@@ -76,8 +77,8 @@ describe("B2125 (3) / B2093 (4): eye aim counts with the applied yaw of head and
       const avgEyeYaw = 0.5 * (face.eyes.left.yaw + face.eyes.right.yaw);
       const totalYaw = face.shoulders.yaw + face.head.yaw + avgEyeYaw;
       const errDeg = Math.abs(totalYaw - targetYaw) / RAD;
-      const clampedL = isAtYawClamp(face.eyes.left.yaw, true);
-      const clampedR = isAtYawClamp(face.eyes.right.yaw, false);
+      const clampedL = isAtYawClamp("Vince", face.eyes.left.yaw, true);
+      const clampedR = isAtYawClamp("Vince", face.eyes.right.yaw, false);
       console.log(
         `MEASURED B2125 (3) Vince->Sal sipOff=${sipOff}: target=${(targetYaw / RAD).toFixed(2)}d sh=${(face.shoulders.yaw / RAD).toFixed(2)}d head=${(face.head.yaw / RAD).toFixed(2)}d eyeL=${(face.eyes.left.yaw / RAD).toFixed(2)}d eyeR=${(face.eyes.right.yaw / RAD).toFixed(2)}d err=${errDeg.toFixed(2)}d clamp=${clampedL}/${clampedR}`,
       );
@@ -142,8 +143,8 @@ describe("B2125 (3) / B2093 (4): eye aim counts with the applied yaw of head and
         const avgEyeYaw = 0.5 * (face.eyes.left.yaw + face.eyes.right.yaw);
         const totalYaw = face.shoulders.yaw + face.head.yaw + avgEyeYaw;
         const errDeg = Math.abs(totalYaw - targetYaw) / RAD;
-        const clampedL = isAtYawClamp(face.eyes.left.yaw, true);
-        const clampedR = isAtYawClamp(face.eyes.right.yaw, false);
+        const clampedL = isAtYawClamp("Donnie", face.eyes.left.yaw, true);
+        const clampedR = isAtYawClamp("Donnie", face.eyes.right.yaw, false);
         console.log(
           `MEASURED B2125 (3) Donnie->${targetMan} sipOff=${sipOff}: target=${(targetYaw / RAD).toFixed(2)}d sh=${(face.shoulders.yaw / RAD).toFixed(2)}d head=${(face.head.yaw / RAD).toFixed(2)}d eyeL=${(face.eyes.left.yaw / RAD).toFixed(2)}d eyeR=${(face.eyes.right.yaw / RAD).toFixed(2)}d err=${errDeg.toFixed(2)}d clamp=${clampedL}/${clampedR}`,
         );
@@ -162,9 +163,9 @@ describe("B2125 (3) / B2093 (4): eye aim counts with the applied yaw of head and
     const played = startNight({ preset: "night.first", seed: 1987, mode: "capture", autoplay: true });
     const w = played.engine.world as World;
     const baseSeat = restSeatOf("Vince");
-    // Rotate Vince's trunk forward 25 deg toward Sal (realistic seated torso angle) so Sal sits ~20 deg off-axis:
-    // unclamped for eyes (clamp is 27/28.8 deg), large enough that easing head to 0 breaks aim by > 10 deg.
-    const rot = 25 * RAD;
+    // Rotate Vince's trunk forward 32 deg toward Sal so Sal sits ~13 deg off-axis:
+    // unclamped for eyes (Vince B2869 (1) clamp is 16.2 in / 22.5 out), large enough that easing head to 0 breaks aim by > 2 deg.
+    const rot = 32 * RAD;
     const f0 = baseSeat.forward;
     const seat: Seat = {
       eyes: baseSeat.eyes,
@@ -207,8 +208,8 @@ describe("B2125 (3) / B2093 (4): eye aim counts with the applied yaw of head and
       const fixed = reaimFaceEyes(eased, w, tick, config, seat);
       const newTotal = fixed.shoulders.yaw + fixed.head.yaw + 0.5 * (fixed.eyes.left.yaw + fixed.eyes.right.yaw);
       const newErrDeg = Math.abs(newTotal - targetYaw) / RAD;
-      const clampedL = isAtYawClamp(fixed.eyes.left.yaw, true);
-      const clampedR = isAtYawClamp(fixed.eyes.right.yaw, false);
+      const clampedL = isAtYawClamp("Vince", fixed.eyes.left.yaw, true);
+      const clampedR = isAtYawClamp("Vince", fixed.eyes.right.yaw, false);
       console.log(
         `MEASURED B2125 (3) reaimFaceEyes Vince->Sal(25d trunk) sipOff=${sipOff}: target=${(targetYaw / RAD).toFixed(2)}d oldErr=${oldErrDeg.toFixed(2)}d newErr=${newErrDeg.toFixed(2)}d clamp=${clampedL}/${clampedR}`,
       );

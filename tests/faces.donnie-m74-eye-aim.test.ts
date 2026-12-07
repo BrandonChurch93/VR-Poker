@@ -212,12 +212,8 @@ const measureDonnieDiscInLidAtTicks = async (ticks: readonly number[]): Promise<
   return out;
 };
 
-describe("B2854 (3): Donnie eye-aim disc position inside the lid opening on m74's pose (night.first, seed 1988, body.smile = 1)", () => {
-  // Unmet on current shipped lateral eye clamp (B2854 (3), faces' owner owes the aim fix once ruled:
-  // at tick 20 / frame 10, mid-turn into "You" with headYaw = 15.62 deg and shYaw = 0 deg, lookAtTick
-  // pins Donnie's eyes at +28.8 deg L / +27.0 deg R, pushing disc centers to 87.6% L / 84.7% R on rough
-  // (D2) and 87.1% L / 87.9% R on film (D4), outside [20%, 80%] with 4.3..5.5 mm of iris buried).
-  it.fails("m74 frame 10 (tick 20, D2 rough & D4 film): both discs stay within [20%, 80%] of the lid opening", async () => {
+describe("B2854 (3) / B2869 (1): Donnie eye-aim disc position inside the lid opening on m74's pose (night.first, seed 1988, body.smile = 1)", () => {
+  it("m74 frame 10 (tick 20, D2 rough & D4 film): both discs stay within [20%, 80%] of the lid opening", async () => {
     const measured = await measureDonnieDiscInLidAtTicks([20]);
     const rows = measured.get(20)!;
     const outOfBand: string[] = [];
