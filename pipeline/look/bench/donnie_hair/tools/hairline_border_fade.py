@@ -9,6 +9,7 @@ THE FADE: every texel of the patch whose middle lies under an island row at its 
 nearest border side; weight f = s * s * (3 - 2 s), s = 1 - d / fadeMm (0 beyond). In the colour picture the texel becomes (1 - f) own + f target, where target is
 the head's own colour picture, read between texels, at the nearest place of that side by the OUTSIDE row's unwrapping (the look that lies outside the island).
 A target that is skin by the reader's rule (lum over 105 and red over 150, lum = 0.2126 r + 0.7152 g + 0.0722 b) is not taken: that texel keeps its own colour.
+A mix that itself comes out skin colour (within 3 levels of that rule) is not taken either: that texel keeps its own colour (row HS2 asks 0 skin texels under the rows).
 In the normal picture the texel becomes the unit of (1 - f) own + f flat, flat = (128, 128, 255) (--normalTo flat, as hs3 was made).
 --normalTo outside: the target is not flat but the facing that lies outside: the head's own normal picture read between texels at the nearest place of the side
 by the outside row's unwrapping, decoded by the outside points' NORMAL and TANGENT there (hairline_island.py's decode), and the texel becomes the unit of
@@ -61,13 +62,14 @@ def main():
     for kind, ti, off in (('colour', mat['pbrMetallicRoughness']['baseColorTexture'], a.noColour), ('normal', mat['normalTexture'], a.noNormal)):
         if off: out[kind] = 'left as it was'; continue
         pic = np.asarray(image(J, B, tex(ti))).astype(float); S = pic.shape[0]; rr = p[kind + '_row'].astype(np.int64); cc = p[kind + '_col'].astype(np.int64); val = p[kind + '_rgb'].astype(float)
-        where = -np.ones((S, S), np.int64); where[rr, cc] = np.arange(len(rr)); new = val.copy(); under = np.zeros(len(rr), bool); nf = 0; ns = 0; wsum = 0.0
+        where = -np.ones((S, S), np.int64); where[rr, cc] = np.arange(len(rr)); new = val.copy(); under = np.zeros(len(rr), bool); nf = 0; ns = 0; nb = 0; wsum = 0.0
         for k, r in enumerate(rows):
             xs, ys, w = raster(p['row_uv'][k].astype(float) * S); ok = (xs >= 0) & (xs < S) & (ys >= 0) & (ys < S); xs, ys, w = xs[ok], ys[ok], w[ok]; j = where[ys, xs]; ok = j >= 0; xs, ys, w, j = xs[ok], ys[ok], w[ok], j[ok]
             if not len(j): continue
             under[j] = True; d, e, t = nearest(w @ P[T[r]]); s = np.clip(1 - d / a.fadeMm, 0, 1); f = (s * s * (3 - 2 * s))[:, None]
             if kind == 'colour':
-                tg = between(pic, (UA[e] + t[:, None] * (UB[e] - UA[e])) * S); lum = tg @ [0.2126, 0.7152, 0.0722]; skin = (lum > a.skinLum) & (tg[:, 0] > a.skinRed); f = np.where(skin[:, None], 0, f); ns += int((skin & (s > 0)).sum()); new[j] = (1 - f) * val[j] + f * tg
+                tg = between(pic, (UA[e] + t[:, None] * (UB[e] - UA[e])) * S); lum = tg @ [0.2126, 0.7152, 0.0722]; skin = (lum > a.skinLum) & (tg[:, 0] > a.skinRed); f = np.where(skin[:, None], 0, f); ns += int((skin & (s > 0)).sum()); mix = (1 - f) * val[j] + f * tg
+                mr = np.rint(mix); bad = ((mr @ [0.2126, 0.7152, 0.0722]) > a.skinLum - 3) & (mr[:, 0] > a.skinRed - 3) & (f[:, 0] > 0); nb += int(bad.sum()); new[j] = np.where(bad[:, None], val[j], mix)   # a mix that comes out skin colour (within 3 levels of the rule, for the picture's own storing) is not taken
             elif a.normalTo == 'outside':
                 Tt, Bt, No, turned = row_frame(w, P[T[r]], Nv[T[r]], p['row_uv'][k].astype(float), np.array([tanpair[(int(p['row_piece'][k]), int(q))] for q in T[r]])); own = decode(val[j], Tt, Bt, No, turned); tt = t[:, None]
                 lerp = lambda X: unit(X[SU[e]] * (1 - tt) + X[SV[e]] * tt); tg = decode(between(pic, (UA[e] + tt * (UB[e] - UA[e])) * S), lerp(tan0), lerp(bit0), lerp(Nv), False)
@@ -77,7 +79,7 @@ def main():
             nf += int((f[:, 0] > 0).sum()); wsum += float(f.sum())
         full = np.zeros((S, S), bool); full[rr[under], cc[under]] = True; dist, (iy, ix) = nd.distance_transform_edt(~full, return_indices=True); m = ~under & (dist[rr, cc] <= 3); new[m] = new[where[iy[rr[m], cc[m]], ix[rr[m], cc[m]]]]
         newb = np.clip(np.rint(new), 0, 255).astype(np.uint8); ch = (newb != p[kind + '_rgb']).any(1); p[kind + '_rgb'] = newb
-        out[kind] = {'pictureSide': int(S), 'patchTexels': int(len(rr)), 'underTheRows': int(under.sum()), 'faded': nf, 'meanWeightOfThose': round(wsum / max(nf, 1), 3), 'targetsRefusedAsSkin_orNormalsLiftedTo01': ns, 'marginTexelsFilledAnew': int(m.sum()), 'texelsChanged': int(ch.sum())}
+        out[kind] = {'pictureSide': int(S), 'patchTexels': int(len(rr)), 'underTheRows': int(under.sum()), 'faded': nf, 'meanWeightOfThose': round(wsum / max(nf, 1), 3), 'targetsRefusedAsSkin_orNormalsLiftedTo01': ns, 'mixesRefusedAsSkin': nb, 'marginTexelsFilledAnew': int(m.sum()), 'texelsChanged': int(ch.sum())}
     np.savez(a.out, **p); out['out'] = os.path.basename(a.out); out['outSha256'] = hashlib.sha256(open(a.out, 'rb').read()).hexdigest()
     if a.json: json.dump(out, open(a.json, 'w'), indent=1)
     print(json.dumps(out, indent=1))
