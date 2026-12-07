@@ -8,15 +8,21 @@
 //     of u, 0.025 wide (from the card's left edge), the lowest and the highest v (up from its lower edge) of the
 //     skin. Every skin-coloured pixel joined to the hand was sent along its ray from the eyes to the card's face.
 //     Both pictures: the rough tier, 1280 by 720, from the eyes through a 30 degree lens aimed at the card,
-//     0.53 mm of the card to a pixel at its lower edge. Read twice: with the card at [0.055, 0.29] (scratch merge
-//     ec81406e) and, after the lead's B1749 moved the card and not the hand, at [0.010, 0.29] (scratch 326d96f2).
+//     0.53 mm of the card to a pixel at its lower edge. Read three times: with the card at [0.055, 0.29] (scratch
+//     merge ec81406e); after the lead's B1749 moved the card and not the hand, at [0.010, 0.29] (scratch 326d96f2);
+//     and at [0.000, 0.281], the table's three places (its 051005be; the lead's B1897, B1899, B1931 (2), B2025 (5)),
+//     on the scratch merge 0198ec0d (0.54 mm to a pixel there).
 //       still hand: take hand.before-draw, seed 1987, frame 33 (tick 66). At [0.055, 0.29] skin on 2,422 of the
 //         card's 44,281 pixels, none in a box, the nearest box 3.3 mm off (the first tab's sixth tile). At
-//         [0.010, 0.29] no skin on the card's 44,601 pixels; the nearest box 14.6 mm from the right hand.
+//         [0.010, 0.29] no skin on the card's 44,601 pixels; the nearest box 14.6 mm from the right hand. At
+//         [0.000, 0.281] no skin of either hand on the card's 43,290 pixels; the nearest box 27.5 mm from the right
+//         hand (the first tab's sixth tile), 28.5 mm from the left.
 //       hands' rest: take shop.card.in-hand, frame 347 (tick 694), the card laid down shut. At [0.055, 0.29] skin
 //         on 5,044 of 44,281; 1,287 of the 3,093 pixels of the first tab's sixth tile were skin, the skin reaching
 //         41.0 mm into it from its right side. At [0.010, 0.29] skin on 482 of 44,601, all right of u 0.90, none
-//         in a box; the nearest box 3.2 mm off (the same tile); the left hand 22.8 mm from its nearest box.
+//         in a box; the nearest box 3.2 mm off (the same tile); the left hand 22.8 mm from its nearest box. At
+//         [0.000, 0.281] no skin of either hand on the card's 43,290 pixels; the nearest box 15.8 mm from the right
+//         hand (the same tile) and 15.8 mm from the left (the card now lies midway between the hands).
 //   by the bones: the hands' own 25 joints (src/hands/skeleton.ts jointsOf) joined by their bones, each a ball of
 //     the hands' own radii, thrown along the rays from the eyes onto the card's face. This follows the hand where
 //     the strips cannot. The skin lies outside those balls: by 11.1 mm at most on the rest's picture, 13.3 mm on
@@ -41,8 +47,12 @@ const SKIN_M = 0.014;
 type Strip = readonly [u0: number, u1: number, vLow: number, vHigh: number];
 /** The still right hand's skin on the lying card (MEASURED, above): none of it over the card where the card now lies. */
 const STILL_RIGHT_SKIN: readonly Strip[] = [];
-/** The right hand's skin at the hands' rest on the lying card (MEASURED, above): over the right margin and the lower right corner. */
-const REST_RIGHT_SKIN: readonly Strip[] = [[0.9, 0.925, 0.003, 0.01], [0.925, 0.95, 0.003, 0.036], [0.95, 0.975, 0.002, 0.292], [0.975, 1, 0.109, 0.393]];
+/**
+ * The right hand's skin at the hands' rest on the lying card (MEASURED, above): none of it over the card where the
+ * card now lies, [0.000, 0.281]. At [0.010, 0.29] it lay over the right margin and the lower right corner, in the
+ * strips [0.9, 0.925, 0.003, 0.01], [0.925, 0.95, 0.003, 0.036], [0.95, 0.975, 0.002, 0.292], [0.975, 1, 0.109, 0.393].
+ */
+const REST_RIGHT_SKIN: readonly Strip[] = [];
 const underSkin = (box: UvBox, skin: readonly Strip[]): boolean => skin.some(([u0, u1, vLow, vHigh]) => box[2] > u0 && box[0] < u1 && box[3] > vLow && box[1] < vHigh);
 const EYES: Vec3 = stillInputs(0, config).head.p as Vec3;
 
@@ -170,7 +180,7 @@ const lyingCard = (): { pose: CardPose; world: World } => {
 describe("the house card under the resting hands, from the seat (B1722, 3)", () => {
   it("the places the skin was read at stand: the card lies shut where the table lays it and shows a grid of 27 boxes over the three tabs, the eyes, the still hand and the hands' rest are where they were", () => {
     const { pose, world } = lyingCard();
-    expect([pose.p[0], pose.p[2]]).toEqual([0.01, 0.29]);
+    expect([pose.p[0], pose.p[2]]).toEqual([0, 0.281]);
     expect(pose.q).toEqual([0, 0, 0, 1]);
     expect(SHOP_CATEGORIES.map((c) => boxesOf(c).length)).toEqual([9, 8, 10]);
     expect(EYES.map((v) => +v.toFixed(6))).toEqual([0, 1.2, 0.9]);
@@ -214,6 +224,11 @@ describe("the house card under the resting hands, from the seat (B1722, 3)", () 
   // there and holds the move to it. It reads the type's size as drawn (the font's em), which is more than a
   // capital's height. A struck price is taken on every tile, as the smallest print a tile can carry. For scale: a
   // caption's text is `captions.textHeightDegrees` (1.4) degrees high, 35 of these pixels.
+  //
+  // NOT MET where the card now lies, [0.000, 0.281] (the table's 051005be): against the place this row holds the
+  // card to, [0.055, 0.29], the move took 1.96 in 100 across and 2.40 in 100 up of the worst print. By the lead's
+  // B2147 (5), Dec 6, 2026, both limits stay and no reference is taken anew at the new place yet: the sale tiles
+  // of the lying card are not read from the seat, and the print is mended first. The row is left red until then.
   it("the lying card's print from the seat, in pixels of a reading-test frame (25 to a degree): the least print of the card is within 1 in 1,000 of what it was where the card lay before the move, and no print lost more than 1 in 100", () => {
     const { pose } = lyingCard();
     const before: CardPose = { ...pose, p: [0.055, pose.p[1], 0.29] };

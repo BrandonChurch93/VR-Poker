@@ -10,10 +10,11 @@ import { emptyWorld, type Thing, type World } from "../src/core/world";
 import { setPictureT } from "../src/scenes/table";
 import { stepBought } from "../src/scenes/table/bought";
 import { stepPaths } from "../src/scenes/table/cards";
-import { guardClockTicks, type ServeGate } from "../src/shop/buying";
-import { SHOP_CAP, SHOP_CAP_VIEW_DEGREES, SHOP_WAIT_LIMIT_SECONDS } from "../src/shop/cap";
-import { secondsToTicks, type ShopItemId } from "../src/shop/catalog";
+import { guardClockTicks, nonPotDollars, type ServeGate } from "../src/shop/buying";
+import { SHOP_CAP, SHOP_CAP_VIEW_DEGREES, SHOP_FULL_PLATE_SECONDS, SHOP_WAIT_LIMIT_SECONDS } from "../src/shop/cap";
+import { SHOP_ITEMS, secondsToTicks, type ShopItemId } from "../src/shop/catalog";
 import { createShopEngine } from "../src/shop/engine";
+import { plateFromWorld, plateText } from "../src/shop/plate";
 import { TAKE_OFF, createTakeOffState, stepTakeOff, takeOffChoice, takeOffChoices, takeOffSet, type TakeOffAsk, type TakeOffThing } from "../src/shop/takeoff";
 
 // The ruling's numbers, written out: a test fails by its count if the code's numbers move.
@@ -849,6 +850,47 @@ describe("the guard's clock (B993, 3): it counts the ticks in which an order is 
     expect(leftAt.get(first.orderId)! - pressed).toBe(LIMIT);
     expect(leftAt.get(behind.orderId)! - pressed).toBe(2 * LIMIT);
     expect(shop.fullOrders.map((f) => `${f.orderId}:${f.itemId}`)).toEqual([`${first.orderId}:lighter`, `${behind.orderId}:beer`]);
+    expect(shop.takeOffLog).toEqual([]);
+    expect(night.standingNow()).toHaveLength(8);
+  }, 60_000);
+
+  // THE GUARD'S ORDER WITH DOLLARS OVER ITS PRICE (the lead's B2166 (4), Dec 6, 2026). Until the table's 051005be
+  // a whole night held this case: seed 88 with the head still, where the guard took the hairspray off while the
+  // player held 120 dollars against its 20 (tests/shop.nomoney.test.ts). With 051005be no night of the 240 played
+  // holds it (every order the guard takes off there finds the player with 0 dollars), so the case is held here
+  // with no night: the shop's engine, a room of eight things of which the table lets none go, and a wallet far
+  // over the price. The guard takes the order off; the word is TABLE'S FULL and not NO MONEY; no dollars move.
+  it(`a full room, no thing the table lets go, and dollars over the price: the guard takes the order off ${LIMIT} ticks after its press; its plate says ORDERED until then, TABLE'S FULL from that tick for ${secondsToTicks(SHOP_FULL_PLATE_SECONDS, config)} ticks, then BUY, and never NO MONEY; no buy.short is raised and no order is listed as left for want of dollars; the wallet is on every tick what it was at the press`, () => {
+    const FULL = secondsToTicks(SHOP_FULL_PLATE_SECONDS, config);
+    expect(FULL).toBe(180);
+    const night = nightOfEight(() => false);
+    const { shop, w, step } = night;
+    const price = SHOP_ITEMS.find((i) => i.id === "lighter")!.price;
+    const wallet = { ...shop.wallet };
+    const dollars = nonPotDollars(shop.wallet, config);
+    expect(dollars, "the player's dollars at the press").toBeGreaterThan(price);
+    const raisedBefore = shop.raisedEvents.length;
+    const pressed = night.tick;
+    const order = shop.buyDirect("lighter").order!;
+    const words: [string, number][] = [];
+    let left = 0;
+    for (let i = 0; i < LIMIT + FULL + 20; i++) {
+      step();
+      if (left === 0 && !shop.buying.queue.some((o) => o.orderId === order.orderId)) left = night.tick;
+      expect(shop.plate("lighter"), `tick ${night.tick}: the engine's plate and the world's`).toEqual(plateFromWorld(w.shop, "lighter"));
+      const word = plateText(plateFromWorld(w.shop, "lighter"));
+      if (words.length > 0 && words[words.length - 1][0] === word) words[words.length - 1][1] += 1;
+      else words.push([word, 1]);
+      expect({ ...shop.wallet }, `tick ${night.tick}: the wallet`).toEqual(wallet);
+      expect(w.shop.short, `tick ${night.tick}: orders the world lists as left for want of dollars`).toEqual([]);
+    }
+    console.log(`MEASURED a full room, the table lets nothing go, ${dollars} dollars against ${price}: the lighter pressed on tick ${pressed} leaves on ${left} (${left - pressed} ticks); its plate: ${words.map(([word, n]) => `${word} ${n} ticks`).join(", ")}; by the guard ${shop.fullOrders.length}, for want of dollars ${shop.shortOrders.length}; events raised since the press: ${shop.raisedEvents.slice(raisedBefore).map((e) => e.event).join(", ") || "none"}; dollars at the end ${nonPotDollars(shop.wallet, config)}`);
+    expect(left - pressed).toBe(LIMIT);
+    expect(words).toEqual([["ORDERED", LIMIT - 1], ["TABLE'S FULL", FULL], ["BUY", 21]]);
+    expect(shop.fullOrders.map((f) => `${f.orderId}:${f.itemId}`)).toEqual([`${order.orderId}:lighter`]);
+    expect(shop.shortOrders).toEqual([]);
+    expect(shop.raisedEvents.slice(raisedBefore).filter((e) => e.event === "buy.short")).toEqual([]);
+    expect(nonPotDollars(shop.wallet, config), "the player's dollars at the end").toBe(dollars);
     expect(shop.takeOffLog).toEqual([]);
     expect(night.standingNow()).toHaveLength(8);
   }, 60_000);
