@@ -78,6 +78,8 @@ export interface StageOptions {
   gag?: string | null;
   /** Called after each frame drawn in live play, with the game's world (null on the Phase 0 test scene) and the frame's own time stamp. */
   onDrawn?: (world: World | null, stampMs: number) => void;
+  /** Called if the first frame cannot be drawn (uncaught throw on first draw, or WebGL context lost before frame 0 and unrecovered past the hold bound; B2633 (2)). */
+  onFirstDrawFailed?: (error: unknown) => void;
   /** Called when a headset session has ended, by the night's end, by the player leaving, or by the headset's own button. */
   onHeadsetEnd?: () => void;
   /** The timer the hold on a lost WebGL context counts with (M45). Absent: the window's own. */
@@ -477,6 +479,7 @@ export const createStage = (o: StageOptions) => {
       // One loop for the page and for a headset session: the renderer calls it from the window's frames, and
       // from the session's own frames (with the session's frame) while a session runs.
       const loop = (ms: number, xrFrame?: unknown) => {
+        if (firstDrawFailed) return;
         // M45: while the WebGL context is lost the night holds. No tick is stepped, nothing is drawn, and the
         // frame is not handed to the session; the time that passes is not caught up at the restore.
         if (contextHold.lost() || compiling) {
@@ -530,7 +533,20 @@ export const createStage = (o: StageOptions) => {
             gl.deleteSync(liveFence);
             liveFence = null;
           }
-          draw(currentTick(), view === "eyes" ? null : view, Boolean(o.syncLiveFrames));
+          if (!firstDrawn) {
+            try {
+              draw(currentTick(), view === "eyes" ? null : view, Boolean(o.syncLiveFrames));
+              firstDrawn = true;
+            } catch (err) {
+              firstDrawFailed = true;
+              renderer.setAnimationLoop(null);
+              console.error(err);
+              o.onFirstDrawFailed?.(err);
+              return;
+            }
+          } else {
+            draw(currentTick(), view === "eyes" ? null : view, Boolean(o.syncLiveFrames));
+          }
           if (frozenIdle) idleDrawn = true;
           else if (!o.continuousIdle && !o.syncLiveFrames) {
             liveFence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
@@ -540,10 +556,14 @@ export const createStage = (o: StageOptions) => {
         }
         o.onDrawn?.(gameAt(currentTick())?.world ?? null, ms);
       };
+      if (renderer.getContext().isContextLost() && !contextHold.lost()) contextHold.lose();
       renderer.setAnimationLoop(loop);
     }
     return true;
   });
+
+  let firstDrawn = false;
+  let firstDrawFailed = false;
 
   // ---- a lost WebGL context (the manager's call M45; src/core/contexthold.ts) ----
   // The canvas says when the context is lost and when it is back. Lost: the night holds (the loop above).
@@ -559,6 +579,13 @@ export const createStage = (o: StageOptions) => {
       };
       if (headset && !headset.ended()) void headset.end().catch(stoodUp);
       else if (o.mode === "live" && seated) stoodUp();
+      else if (o.mode === "live" && !firstDrawn && !firstDrawFailed) {
+        firstDrawFailed = true;
+        renderer.setAnimationLoop(null);
+        const err = new Error("WebGL context lost before the first frame");
+        console.error(err);
+        o.onFirstDrawFailed?.(err);
+      }
     },
   });
   o.canvas.addEventListener("webglcontextlost", (e) => {
