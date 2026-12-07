@@ -336,21 +336,37 @@ export const buildPage = (): PageHandle => {
         sit.setAttribute("aria-busy", "true");
         const warm = typeof navigator !== "undefined" && Boolean(navigator.serviceWorker?.controller);
         let shownPct = 0;
+        let latestPct = 0;
         const setLoadPct = (raw: number) => {
           shownPct = Math.max(shownPct, Math.min(100, Math.round(raw)));
           loadLabel.textContent = `Loading the room ${shownPct}%`;
           loadBar.style.width = `${shownPct}%`;
         };
-        let unsub: (() => void) | null = null;
-        if (!warm && state === "first") {
+        const showLoad = () => {
+          if (state !== "first" || !sit.disabled) return;
           loadLabel.hidden = false;
           loadBar.hidden = false;
-          setLoadPct(0);
-          unsub = onPackProgress(({ pct }) => {
-            if (!loadLabel.hidden) setLoadPct(pct);
-          });
+          setLoadPct(latestPct);
+        };
+        let unsub: (() => void) | null = onPackProgress(({ pct }) => {
+          latestPct = Math.max(latestPct, pct);
+          if (!loadLabel.hidden) setLoadPct(latestPct);
+        });
+        let warmTimer: ReturnType<typeof setTimeout> | null = null;
+        if (!warm) {
+          showLoad();
+        } else {
+          // B2907 (2b): on warm loads, reveal the label and bar whenever Sit down stays off > 0.5 s.
+          warmTimer = setTimeout(() => {
+            warmTimer = null;
+            showLoad();
+          }, 500);
         }
         const finishButtonReady = () => {
+          if (warmTimer !== null) {
+            clearTimeout(warmTimer);
+            warmTimer = null;
+          }
           if (unsub) {
             unsub();
             unsub = null;
@@ -360,7 +376,7 @@ export const buildPage = (): PageHandle => {
             sit.disabled = false;
             if (state !== "sitting") sit.setAttribute("aria-busy", "false");
           };
-          if (!warm && !loadLabel.hidden && state === "first") {
+          if (!loadLabel.hidden && state === "first") {
             setLoadPct(100);
             setTimeout(done, 20);
           } else {

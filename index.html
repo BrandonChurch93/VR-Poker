@@ -47,7 +47,8 @@
       button { font: inherit; color: inherit; cursor: pointer; }
       #sit { min-width: 220px; padding: 12px 32px; font-size: 22px; font-weight: 650; color: var(--brass-ink); background: var(--brass); border: 2px solid #f1c877; border-radius: 10px; }
       #sit:hover { background: #ecbd63; }
-      #sit[aria-busy="true"] { background: #b08a48; cursor: progress; }
+      #sit:disabled, #sit[aria-busy="true"] { opacity: 0.45; cursor: progress; }
+      #sit:disabled:hover, #sit[aria-busy="true"]:hover { background: var(--brass); }
       .small, .close, #probe-copy { padding: 4px 10px; font-size: 14px; color: var(--quiet); background: transparent; border: 1px solid transparent; border-radius: 6px; text-decoration: underline; text-underline-offset: 3px; }
       .small:hover, .close:hover, #probe-copy:hover { color: var(--ink); border-color: var(--edge); }
       .close, #probe-copy { color: var(--ink); border-color: var(--edge); text-decoration: none; padding: 6px 16px; }

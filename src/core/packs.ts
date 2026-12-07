@@ -41,18 +41,40 @@ const facesPackCache = new Map<string, Promise<FacesPack | null>>();
 const audioIndexCache = new Map<string, Promise<AudioPackIndex | null>>();
 const audioPackBufCache = new Map<string, Promise<ArrayBuffer | null>>();
 
-// B2881 (2): Monotonic pack byte progress (bytes received over bytes expected from manifest sizes).
+// B2881 (2) + B2907 (2a): Monotonic whole-wait progress (0..50 bytes/models, 50..100 clips decoded).
 let progressReceived = 0;
 let progressExpected = 0;
+let progressRoomFrac = 0;
+let progressDecodeFrac = 0;
 let progressMaxPct = 0;
 const progressListeners = new Set<(p: PackProgress) => void>();
 
 const emitProgress = (): void => {
   const expected = Math.max(progressExpected, progressReceived);
-  const rawPct = expected > 0 ? Math.min(100, Math.floor((progressReceived * 100) / expected)) : 0;
+  const packFrac = expected > 0 ? Math.min(1, progressReceived / expected) : 0;
+  // 0..50 from room models + pack bytes; 50..100 from audio clip decode.
+  const bytesPart = progressRoomFrac * 25 + packFrac * 25;
+  const decodePart = progressDecodeFrac * 50;
+  const rawPct = Math.min(100, Math.floor(bytesPart + decodePart));
   progressMaxPct = Math.max(progressMaxPct, rawPct);
   const snap: PackProgress = { received: progressReceived, expected, pct: progressMaxPct };
   for (const cb of progressListeners) cb(snap);
+};
+
+export const noteRoomProgress = (fraction: number): void => {
+  const clamped = Math.max(0, Math.min(1, fraction));
+  if (clamped > progressRoomFrac) {
+    progressRoomFrac = clamped;
+    emitProgress();
+  }
+};
+
+export const noteDecodeProgress = (fraction: number): void => {
+  const clamped = Math.max(0, Math.min(1, fraction));
+  if (clamped > progressDecodeFrac) {
+    progressDecodeFrac = clamped;
+    emitProgress();
+  }
 };
 
 const noteExpectedTotal = (m: PackManifest | null): void => {
@@ -224,5 +246,7 @@ export const resetPackCaches = (): void => {
   audioPackBufCache.clear();
   progressReceived = 0;
   progressExpected = 0;
+  progressRoomFrac = 0;
+  progressDecodeFrac = 0;
   progressMaxPct = 0;
 };

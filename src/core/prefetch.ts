@@ -3,9 +3,16 @@
 // scene-graph insertion order. Each prefetched ArrayBuffer is consumed once via GLTFLoader.parseAsync()
 // (zero duplicate fetches, even when served with Cache-Control: no-store) and freed immediately.
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { noteRoomProgress } from "./packs";
 import type { Stage } from "./world";
 
 const prefetched = new Map<string, Promise<ArrayBuffer | null>>();
+let glbTotal = 11;
+let glbScore = 0;
+const bumpRoom = (delta: number): void => {
+  glbScore += delta;
+  noteRoomProgress(glbScore / Math.max(1, glbTotal));
+};
 
 const normalizeUrl = (url: string): string => {
   if (typeof location === "undefined") return url;
@@ -37,11 +44,17 @@ export const tierGlbPaths = (tier: Stage["tier"], base = "./"): string[] => {
 /** Kicks off parallel fetch() requests for the tier's 11 .glb files; safe no-op outside a browser. */
 export const prefetchGlbs = (tier: Stage["tier"], base = "./"): void => {
   if (typeof window === "undefined" || typeof fetch !== "function") return;
-  for (const url of tierGlbPaths(tier, base)) {
+  const paths = tierGlbPaths(tier, base);
+  glbTotal = paths.length;
+  for (const url of paths) {
     const key = normalizeUrl(url);
     if (prefetched.has(key)) continue;
     const task = fetch(url)
       .then((res) => (res.ok ? res.arrayBuffer() : null))
+      .then((buf) => {
+        bumpRoom(0.3);
+        return buf;
+      })
       .catch(() => null);
     prefetched.set(key, task);
   }
@@ -57,7 +70,13 @@ export const loadGlb = async (url: string, loader: GLTFLoader = new GLTFLoader()
   if (pending) {
     prefetched.delete(key);
     const buf = await pending;
-    if (buf) return await loader.parseAsync(buf, "");
+    if (buf) {
+      const gltf = await loader.parseAsync(buf, "");
+      bumpRoom(0.7);
+      return gltf;
+    }
   }
-  return await loader.loadAsync(url);
+  const gltf = await loader.loadAsync(url);
+  bumpRoom(0.7);
+  return gltf;
 };

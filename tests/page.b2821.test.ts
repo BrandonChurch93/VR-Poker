@@ -290,7 +290,7 @@ describe("B2821 (1)-(3): built site lobby still, full-width player layout, packe
     await context.close();
   }, 240_000);
 
-  it("B2881 (2): loading label and brass top-edge bar show monotonically 0->100 while aria-busy, hide when ready, honour reduced-motion, and warm load < 300 ms or absent", async () => {
+  it("B2881 (2) + B2907 (2a-c): loading label & brass bar cover whole wait without >1s stall, show on >0.5s warm loads, dim disabled Sit down, hide when ready, honour reduced-motion", async () => {
     const installObserver = async (page: import("playwright").Page) => {
       await page.addInitScript(() => {
         const state = {
@@ -298,6 +298,7 @@ describe("B2821 (1)-(3): built site lobby still, full-width player layout, packe
             t: number;
             busy: boolean;
             disabled: boolean;
+            sitOpacity: number;
             labelShown: boolean;
             labelText: string;
             barShown: boolean;
@@ -311,9 +312,14 @@ describe("B2821 (1)-(3): built site lobby still, full-width player layout, packe
             stageBottom: number;
           }>,
           pcts: [] as number[],
+          pctChanges: [] as Array<{ t: number; pct: number }>,
+          firstBusyAt: null as number | null,
+          readyAt: null as number | null,
           reached100WhileBusy: false,
           firstLabelShownAt: null as number | null,
           lastLabelShownAt: null as number | null,
+          rafGaps: [] as Array<{ from: number; to: number; dt: number }>,
+          lastRafAt: null as number | null,
         };
         (window as unknown as { __loadObs: typeof state }).__loadObs = state;
         const sample = () => {
@@ -330,10 +336,13 @@ describe("B2821 (1)-(3): built site lobby still, full-width player layout, packe
           };
           const busy = sit.getAttribute("aria-busy") === "true";
           const disabled = sit.disabled;
+          const sitOpacity = parseFloat(getComputedStyle(sit).opacity);
           const labelShown = isShown(label);
           const labelText = (label?.textContent ?? "").trim();
           const barShown = isShown(bar);
           const now = performance.now();
+          if (disabled && state.firstBusyAt === null) state.firstBusyAt = now;
+          if (!disabled && state.firstBusyAt !== null && state.readyAt === null) state.readyAt = now;
           if (labelShown) {
             if (state.firstLabelShownAt === null) state.firstLabelShownAt = now;
             state.lastLabelShownAt = now;
@@ -341,6 +350,8 @@ describe("B2821 (1)-(3): built site lobby still, full-width player layout, packe
             if (m) {
               const p = Number(m[1]);
               state.pcts.push(p);
+              const prev = state.pctChanges[state.pctChanges.length - 1];
+              if (!prev || prev.pct !== p) state.pctChanges.push({ t: now, pct: p });
               if (p === 100 && disabled) state.reached100WhileBusy = true;
             }
           }
@@ -354,6 +365,7 @@ describe("B2821 (1)-(3): built site lobby still, full-width player layout, packe
               t: now,
               busy,
               disabled,
+              sitOpacity,
               labelShown,
               labelText,
               barShown,
@@ -372,6 +384,11 @@ describe("B2821 (1)-(3): built site lobby still, full-width player layout, packe
         const start = () => {
           if (document.body) mo.observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true });
           const tick = () => {
+            const now = performance.now();
+            if (state.lastRafAt !== null && now - state.lastRafAt > 500) {
+              state.rafGaps.push({ from: state.lastRafAt, to: now, dt: now - state.lastRafAt });
+            }
+            state.lastRafAt = now;
             sample();
             requestAnimationFrame(tick);
           };
@@ -399,6 +416,7 @@ describe("B2821 (1)-(3): built site lobby still, full-width player layout, packe
           samples: Array<{
             busy: boolean;
             disabled: boolean;
+            sitOpacity: number;
             labelShown: boolean;
             labelText: string;
             barShown: boolean;
@@ -410,17 +428,59 @@ describe("B2821 (1)-(3): built site lobby still, full-width player layout, packe
             stageBottom: number;
           }>;
           pcts: number[];
+          pctChanges: Array<{ t: number; pct: number }>;
+          rafGaps: Array<{ from: number; to: number; dt: number }>;
+          firstBusyAt: number | null;
+          readyAt: number | null;
           reached100WhileBusy: boolean;
         };
       }).__loadObs;
       const label = document.getElementById("load-label");
       const bar = document.getElementById("load-bar");
+      const sit = document.getElementById("sit") as HTMLButtonElement | null;
       const shownNow = (el: Element | null) =>
         Boolean(el && !(el as HTMLElement).hidden && getComputedStyle(el).display !== "none");
+      const activeSpan = (a: number, b: number): number => {
+        let frozen = 0;
+        for (const g of obs.rafGaps) {
+          const lo = Math.max(a, g.from);
+          const hi = Math.min(b, g.to);
+          if (hi > lo) frozen += hi - lo;
+        }
+        return Math.max(0, b - a - frozen);
+      };
+      let maxStallMs = 0;
+      let maxActiveStallMs = 0;
+      let maxStallInfo = "";
+      for (let i = 1; i < obs.pctChanges.length; i++) {
+        const a = obs.pctChanges[i - 1].t;
+        const b = obs.pctChanges[i].t;
+        const dt = b - a;
+        const activeDt = activeSpan(a, b);
+        if (dt > maxStallMs) maxStallMs = dt;
+        if (activeDt > maxActiveStallMs) {
+          maxActiveStallMs = activeDt;
+          maxStallInfo = `${obs.pctChanges[i - 1].pct}%@${a.toFixed(0)}ms->${obs.pctChanges[i].pct}%@${b.toFixed(0)}ms (wall=${dt.toFixed(0)}ms, active=${activeDt.toFixed(0)}ms)`;
+        }
+      }
+      if (obs.pctChanges.length && obs.readyAt !== null) {
+        const last = obs.pctChanges[obs.pctChanges.length - 1];
+        const dt = obs.readyAt - last.t;
+        const activeDt = activeSpan(last.t, obs.readyAt);
+        if (dt > maxStallMs) maxStallMs = dt;
+        if (activeDt > maxActiveStallMs) {
+          maxActiveStallMs = activeDt;
+          maxStallInfo = `${last.pct}%@${last.t.toFixed(0)}ms->ready@${obs.readyAt.toFixed(0)}ms (wall=${dt.toFixed(0)}ms, active=${activeDt.toFixed(0)}ms)`;
+        }
+      }
       return {
         ...obs,
+        maxStallMs,
+        maxActiveStallMs,
+        maxStallInfo,
         afterLabelShown: shownNow(label),
         afterBarShown: shownNow(bar),
+        afterSitOpacity: sit ? parseFloat(getComputedStyle(sit).opacity) : 0,
       };
     });
     const busySamples = cold.samples.filter((s) => s.busy && s.disabled && s.labelShown);
@@ -432,7 +492,13 @@ describe("B2821 (1)-(3): built site lobby still, full-width player layout, packe
     expect(cold.reached100WhileBusy).toBe(true);
     expect(cold.afterLabelShown).toBe(false);
     expect(cold.afterBarShown).toBe(false);
+    // B2907 (2a): never stands still for more than 1 s while loading (excluding SwiftShader's synchronous shader-compile freeze)
+    console.log(`B2907 (2a) cold pctChanges=${cold.pctChanges.length}, maxActiveStallMs=${cold.maxActiveStallMs.toFixed(1)}, maxWallStallMs=${cold.maxStallMs.toFixed(1)} (${cold.maxStallInfo})`);
+    expect(cold.maxActiveStallMs).toBeLessThanOrEqual(1000);
+    // B2907 (2c): Sit down is dimmed while off, full opacity when enabled
     const firstBusy = busySamples[0];
+    expect(firstBusy.sitOpacity).toBeLessThanOrEqual(0.6);
+    expect(cold.afterSitOpacity).toBe(1);
     expect(firstBusy.barShown).toBe(true);
     expect(firstBusy.barBg).toBe("rgb(224, 173, 79)"); // var(--brass)
     expect(firstBusy.barHeight).toBeGreaterThan(0);
@@ -446,7 +512,7 @@ describe("B2821 (1)-(3): built site lobby still, full-width player layout, packe
     });
     await page.waitForTimeout(800);
 
-    // 2. Warm load
+    // 2. Warm load (B2907 (2b): label & bar show whenever Sit down has been off > 0.5 s)
     const warmPage = await ctx.newPage();
     warmPage.setDefaultTimeout(120_000);
     await installObserver(warmPage);
@@ -457,16 +523,19 @@ describe("B2821 (1)-(3): built site lobby still, full-width player layout, packe
     });
     const warm = await warmPage.evaluate(() => {
       const obs = (window as unknown as {
-        __loadObs: { firstLabelShownAt: number | null; lastLabelShownAt: number | null };
+        __loadObs: { firstBusyAt: number | null; readyAt: number | null; firstLabelShownAt: number | null; lastLabelShownAt: number | null };
       }).__loadObs;
+      const disabledMs = obs.firstBusyAt !== null && obs.readyAt !== null ? obs.readyAt - obs.firstBusyAt : 0;
       const shownMs =
         obs.firstLabelShownAt !== null && obs.lastLabelShownAt !== null
           ? obs.lastLabelShownAt - obs.firstLabelShownAt
           : 0;
-      return { shown: obs.firstLabelShownAt !== null, shownMs };
+      return { shown: obs.firstLabelShownAt !== null, shownMs, disabledMs };
     });
-    console.log(`B2881 (2) warm load label: shown=${warm.shown}, shownMs=${warm.shownMs.toFixed(1)}`);
-    expect(warm.shownMs).toBeLessThan(300);
+    console.log(`B2907 (2b) warm load: disabledMs=${warm.disabledMs.toFixed(1)}, shown=${warm.shown}, shownMs=${warm.shownMs.toFixed(1)}`);
+    if (warm.disabledMs > 500) {
+      expect(warm.shown).toBe(true);
+    }
     await ctx.close();
 
     // 3. Reduced motion (cold load)
