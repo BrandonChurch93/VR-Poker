@@ -28,7 +28,7 @@ const USE_KINDS: Record<ShopItemId, Record<string, (a: Record<string, unknown>) 
   glass: { throw_drink_at_man: (a) => isMan(a.man), break: () => true },
   beer: { pour_on_man: (a) => isMan(a.man) },
   dice: { throw_at_man: (a) => isMan(a.man) },
-  peanuts: { throw_at_man: (a) => isMan(a.man) },
+  peanuts: { throw_at_man: (a) => isMan(a.man), in_glass: (a) => isMan(a.man) },
   darts: {
     throw_board: (a) => typeof a.bullseye === "boolean" && optionalBool(a.byPlayer),
     throw_wall: () => true,
