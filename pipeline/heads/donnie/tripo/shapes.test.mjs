@@ -1731,3 +1731,45 @@ describe("Donnie's open mouth on the page: no black piece beside the opening and
     });
   }
 });
+
+// B2529 (1): the hair's builder's step nc1 (his fold_texels_step.py at his commit e0fd29386f56, taken by both readers on his sheet n51, STATED by the
+// lead) is carried into the rough file as it is: 17 texels of the normal picture at the hair's fold, and nothing else. The two readings are
+// glb_rows_diff.py's and pictures_px_differ.py's, of this folder, of the file with the step against the rough before it (sha256 90406a6d).
+describe("Donnie's rough head carries the hair's fold's texels step nc1 and differs from the rough before it in 17 px of the normal picture alone (B2529 (1))", () => {
+  const BEFORE = "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2";
+  const own = () => createHash("sha256").update(readFileSync(`${DIR}/donnie-head.rough.glb`)).digest("hex");
+  it("rough: the draws, the materials' numbers, the nodes and the skins are those of the rough before it; of the pictures the normal one alone differs", () => {
+    const r = JSON.parse(readFileSync(`${DIR}/fold_texels_nc1_rows_sha256_205d9630_against_sha256_90406a6d.json`, "utf8"));
+    console.log(`donnie tripo head, rough, the step nc1 against sha256 ${r.a.sha256.slice(0, 8)}: read on sha256 ${r.b.sha256.slice(0, 8)} (${r.b.bytes} B); pictures' bytes ${r.pictures.a.map((p) => p.bytes).join(",")} then ${r.pictures.b.map((p) => p.bytes).join(",")}`);
+    expect(r.a.sha256).toBe(BEFORE);
+    expect(r.b.sha256, "the reading is of this folder's rough file").toBe(own());
+    for (const [name, d] of Object.entries(r.draws)) {
+      expect(d.primitives[0], name).toBe(d.primitives[1]);
+      for (const [row, v] of Object.entries(d.rows)) expect(v.equal, `${name} ${row}`).toBe(true);
+      expect(d.shapes.count[0], name).toBe(d.shapes.count[1]);
+      expect(Object.keys(d.shapes.differ), name).toEqual([]);
+      expect(d.shapeNamesEqual, name).toBe(true);
+    }
+    expect(r.nodesEqual).toBe(true);
+    expect(r.skinsEqual).toBe(true);
+    const differ = r.pictures.a.map((p, i) => (p.sha256 === r.pictures.b[i].sha256 ? -1 : i)).filter((i) => i >= 0);
+    expect(r.pictures.a.length).toBe(r.pictures.b.length);
+    expect(differ).toEqual([1]);
+    for (const [name, m] of Object.entries(r.materials)) {
+      if (m === "equal") continue;
+      for (const k of Object.keys(m.a)) if (k !== "normalTexture") expect(m.b[k], `${name} ${k}`).toEqual(m.a[k]);
+    }
+  });
+  it("rough: 17 px of the normal picture differ, in one row of it, and no px of another picture", () => {
+    const r = JSON.parse(readFileSync(`${DIR}/fold_texels_nc1_pictures_sha256_205d9630_against_sha256_90406a6d.json`, "utf8"));
+    const n = r.pictures[1];
+    console.log(`donnie tripo head, rough, the step nc1: ${r.pxThatDifferInAll} px differ in all; picture 1 (${n.b.name}, ${n.b.size.join("x")}) ${n.pxThatDiffer} px, box ${n.box.join(",")}, greatest change ${n.greatestChangeOf255} of 255`);
+    expect(r.a.sha256).toBe(BEFORE);
+    expect(r.b.sha256, "the reading is of this folder's rough file").toBe(own());
+    expect(r.picturesNotSetAgainstEachOther).toEqual([]);
+    expect(r.picturesWithPxThatDiffer).toEqual([1]);
+    expect(n.b.name).toBe("donnie_clay_face-normal.rough");
+    expect(r.pxThatDifferInAll).toBe(17);
+    expect(n.box[3] - n.box[1]).toBe(1);
+  });
+});
