@@ -186,7 +186,15 @@ export interface EyePointUniforms {
   uEyeBulbPos: { value: THREE.Vector3 };
   uEyeBulbColor: { value: THREE.Vector3 };
   uEyeLamp: { value: number };
+  uEyeSpecKnee?: { value: number };
 }
+
+/**
+ * Soft-clip knee for the B532 eye catchlight specular peak (B1958 (2)).
+ * Lifted from 0.85 to 3.0 so the catchlight clears >= 235 lum on the dark disc
+ * on both tiers while leaving every pixel outside the eyes unchanged.
+ */
+export const EYE_SPEC_KNEE = 3.0;
 
 /**
  * Lamp-scaled sclera fill on Vince's `clay_eye` material (B1355 (4) / B1377 (6) / B1570 (3)).
@@ -265,6 +273,7 @@ export const injectEyePointShader = (
   const parsDecls = [
     "uniform vec3 uEyeBulbPos;",
     "uniform vec3 uEyeBulbColor;",
+    "uniform float uEyeSpecKnee;",
     "uniform mat3 normalMatrix;",
     "uniform mat4 modelViewMatrix;",
   ];
@@ -337,7 +346,7 @@ export const injectEyePointShader = (
     "      wEyeSpec *= 2.0;",
     "      float wSpecMax = max( wEyeSpec.r, max( wEyeSpec.g, wEyeSpec.b ) );",
     "      if ( wSpecMax > 0.0001 ) {",
-    "        float wKnee = ( wSpecMax * 0.85 ) / ( 0.85 + wSpecMax );",
+    "        float wKnee = ( wSpecMax * uEyeSpecKnee ) / ( uEyeSpecKnee + wSpecMax );",
     "        wEyeSpec *= ( wKnee / wSpecMax );",
     "      }",
     "      reflectedLight.directSpecular = wEyeSpec;",
@@ -413,6 +422,7 @@ export const tagBuiltEyes = (
       if (prevCompile) prevCompile.call(mat, shader, renderer);
       shader.uniforms.uEyeBulbPos = uniforms.uEyeBulbPos;
       shader.uniforms.uEyeBulbColor = uniforms.uEyeBulbColor;
+      shader.uniforms.uEyeSpecKnee = uniforms.uEyeSpecKnee ?? { value: EYE_SPEC_KNEE };
       if (scleraFill || scleraTarget) shader.uniforms.uEyeLamp = uniforms.uEyeLamp;
       shader.fragmentShader = injectEyePointShader(shader.fragmentShader, cfg, bias, scleraFill, scleraTarget, scleraPull);
     };
@@ -544,7 +554,13 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
     uEyeBulbPos: { value: new THREE.Vector3() },
     uEyeBulbColor: { value: new THREE.Vector3() },
     uEyeLamp: { value: 0 },
+    uEyeSpecKnee: { value: EYE_SPEC_KNEE },
   };
+  if (typeof window !== "undefined") {
+    (window as unknown as { __setEyeSpecKnee?: (v: number) => void }).__setEyeSpecKnee = (v: number) => {
+      if (eyePoint.uEyeSpecKnee) eyePoint.uEyeSpecKnee.value = v;
+    };
+  }
   const eyeSeen = new WeakSet<THREE.Material>();
   let eyeTaggedCount = 0;
   let eyeScanCalls = 0;
