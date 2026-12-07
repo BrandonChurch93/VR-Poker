@@ -33,11 +33,13 @@ import glbedit, eye_rows as er
 from lid_clear import raster
 ap = argparse.ArgumentParser(); ap.add_argument('--glb', required=True); ap.add_argument('--out', required=True); ap.add_argument('--report', required=True)
 ap.add_argument('--margin-mm', type=float, default=0.03); ap.add_argument('--rounds', type=int, default=12); ap.add_argument('--step-mm', type=float, default=0.1); ap.add_argument('--yaw-steps', type=int, default=13); ap.add_argument('--reach-mm', type=float, default=5.0); ap.add_argument('--rim-mm', type=float, default=0.15); ap.add_argument('--back-most-mm', type=float, default=6.0); ap.add_argument('--lever', type=float, default=0.15)
+ap.add_argument('--looks-file'); ap.add_argument('--sides', default='R,L'); ap.add_argument('--under-the-middle-only', action='store_true')   # --looks-file: json {"R": [[yaw, pitch, {shape: weight}], ..], "L": [..]}: ONLY these looks are read, each with the shapes the page had set (the page of 75eaf0d8 turns a ball by its own forward, so its shapes are not the turn's share); --sides: the balls whose lids may move; --under-the-middle-only: only points under the ball's middle height (the lower lid)
 a = ap.parse_args(); step = a.step_mm / 1000.0; sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 IN, OUT, UP, DOWN, USE, DOWN_MOST = 30.0, 32.0, 22.0, 26.0, 0.9, 0.45   # src/faces/head.ts eyeTurnDegrees and eyeUse; the page looks down 0.45 at most (the lead, B1971 (3))
 def turn(yaw, pitch):
     y, p = np.radians(yaw), np.radians(pitch); Ry = np.array([[np.cos(y), 0, np.sin(y)], [0, 1, 0], [-np.sin(y), 0, np.cos(y)]]); Rx = np.array([[1, 0, 0], [0, np.cos(p), -np.sin(p)], [0, np.sin(p), np.cos(p)]]); return Ry @ Rx
 def shapes(side, yaw, pitch, blink=0.0):
+    if isinstance(blink, dict): return blink   # a look of --looks-file carries its own shapes
     S = 'Left' if side == 'L' else 'Right'; nose = -yaw if side == 'L' else yaw; w = {}
     if nose > 0: w['eyeLookIn' + S] = nose / IN
     if nose < 0: w['eyeLookOut' + S] = -nose / OUT
@@ -46,6 +48,7 @@ def shapes(side, yaw, pitch, blink=0.0):
     if blink: w['eyeBlink' + S] = blink
     return w
 def looks(side):
+    if a.looks_file: return [(float(l[0]), float(l[1]), dict(l[2])) for l in json.load(open(a.looks_file))[side]]
     sg = -1.0 if side == 'L' else 1.0; L = []   # sg * yaw is toward the nose
     for nose in np.linspace(-USE * OUT, USE * IN, a.yaw_steps):
         for pitch in (-USE * UP, -USE * UP / 2, 0.0, DOWN_MOST * DOWN / 2, DOWN_MOST * DOWN): L.append((sg * nose, pitch, 0.0))
@@ -63,6 +66,9 @@ for side in ('R', 'L'):
     ny, nx = eyes[side]['ze'][0].shape; X, Y = np.meshgrid(x0 + (np.arange(nx) + 0.5) * step, y0 + (np.arange(ny) + 0.5) * step); r2 = eyes[side]['rw'] ** 2 - (X - c[0]) ** 2 - (Y - c[1]) ** 2
     eyes[side]['zs'] = np.where(r2 > 0, c[2] + np.sqrt(np.maximum(r2, 0)), -1e9); eyes[side]['X'], eyes[side]['Y'] = X, Y
 gap = {s: (np.linalg.norm(rest0 - eyes[s]['c'], axis=1) - eyes[s]['rw']) for s in eyes}; can = {s: (gap[s] >= -a.rim_mm / 1000.0) & (gap[s] <= a.reach_mm / 1000.0) & (rest0[:, 2] > eyes[s]['c'][2]) for s in eyes}   # only a point of the lids is ever taken forward: outside the white's ball at rest or within --rim-mm inside it (the rim's own points, which sit on the white), within --reach-mm of it, in front of the ball's middle
+for s in eyes:
+    if s not in a.sides.split(','): can[s][:] = False
+    if a.under_the_middle_only: can[s] &= rest0[:, 1] < eyes[s]['c'][1]
 def round_(push):
     """one reading over every look: the places left (all, and those on triangles that do not cross the white's ball), and what each point is asked for"""
     head['P'] = rest0 + np.stack([np.zeros(len(P)), np.zeros(len(P)), push - back_], 1); ask = np.zeros(len(P)); left = {}
@@ -93,7 +99,7 @@ for r in range(a.rounds + 1):
 # less than --lever of its triangle is left (it would ask for a long way back)
 inside = {s: (gap[s] < -a.rim_mm / 1000.0) & (gap[s] >= -0.008) & (rest0[:, 2] > eyes[s]['c'][2]) for s in eyes}; back = np.zeros(len(P)); outline = {}
 def row_looks(side):   # rest and the looks the rows read, with their shapes: there the white must show where it showed
-    return [(0.0, 0.0, 0.0)] + [l for l in eyes[side]['looks'][-2:]] + [((-1.0 if side == 'L' else 1.0) * USE * IN, 0.0, 0.0), ((1.0 if side == 'L' else -1.0) * USE * OUT, 0.0, 0.0), (0.0, -USE * UP, 0.0), (0.0, DOWN_MOST * DOWN, 0.0)]
+    return [(0.0, 0.0, 0.0)] + [l for l in (eyes[side]['looks'] if a.looks_file else eyes[side]['looks'][-2:])] + [((-1.0 if side == 'L' else 1.0) * USE * IN, 0.0, 0.0), ((1.0 if side == 'L' else -1.0) * USE * OUT, 0.0, 0.0), (0.0, -USE * UP, 0.0), (0.0, DOWN_MOST * DOWN, 0.0)]
 seen0 = {}; head['P'] = rest0
 for s, E in eyes.items():
     x0, x1, y0, y1 = E['box']; seen0[s] = []
@@ -123,7 +129,7 @@ m2 = dict(m); m2['P'] = P.astype(np.asarray(m['P']).dtype); J2, B2 = glbedit.rep
 J3, B3 = glbedit.load(a.out); m3 = glbedit.read(J3, B3, 'head'); d = np.asarray(m3['P'], np.float64) - P0; far = np.linalg.norm(d, axis=1)
 others = all(np.array_equal(np.asarray(m3[k]), np.asarray(m[k])) for k in m if k != 'P' and isinstance(m[k], np.ndarray))
 rep = dict(tool='pipeline/heads/donnie/tripo/lid_over_disc.py', read=os.path.basename(a.glb), readSha256=sha(a.glb), sha256=sha(a.out), bytes=os.path.getsize(a.out), marginMm=a.margin_mm, stepMm=a.step_mm,
-           looksABall=len(eyes['R']['looks']), sitsIn='the rest shape only: points of the lids taken forward along +z, and the socket\'s points inside the ball beside the rim taken back along -z; no shape, no normal, no x or y, no other draw changed',
+           looksABall=len(eyes['R']['looks']), looksFile=(json.load(open(a.looks_file)) if a.looks_file else None), sides=a.sides, underTheMiddleOnly=a.under_the_middle_only, sitsIn='the rest shape only: points of the lids taken forward along +z, and the socket\'s points inside the ball beside the rim taken back along -z; no shape, no normal, no x or y, no other draw changed',
            pointsTakenForward=int((push > 0).sum()), forwardAtMostMm=round(float(push.max()) * 1000, 3), pointsTakenBack=int((back > 0).sum()), backAtMostMm=round(float(back.max()) * 1000, 3), outlineAtRestAndTheRowsLooks=outline,
            pointsMoved=int((far > 0).sum()), largestMoveMm=round(float(far.max()) * 1000, 3), movedOver1Mm=int((far > 0.001).sum()), movedOverHalfAMm=int((far > 0.0005).sum()), sidewaysMoveAtMostMm=round(float(np.abs(d[:, :2]).max()) * 1000, 6),
            everythingElseInTheDrawAsItWas=bool(others), rounds=rounds, placesLeft={s: rounds[-1][s]['places'] for s in rounds[-1]}, placesLeftOnTrianglesWhollyOutsideTheWhite={s: rounds[-1][s]['onTrianglesWhollyOutsideTheWhite'] for s in rounds[-1]})
