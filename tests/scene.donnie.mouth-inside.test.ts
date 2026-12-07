@@ -31,6 +31,19 @@
 // the PAINT of the upper row (its points' colour; the row's picture is one texel) at the first 4 px of the row under
 // the lip, over the paint at the row's middle px, column by column in the same middle third, the median. It reads no
 // lamp. The bar is mine until the lead rules it: no more than 0.68 as light (the copy's 0.54 and a quarter of it over).
+//
+// (B2504 (iii), lead, 6:10 AM MT: "a row first for the step between neighbouring tooth tops along the lower row, so that no
+// end tooth stands as a step (bar from the copy by your own tool, sent with its number)".) Once the lower row bows with
+// the lip (a trial, in /tmp only at this commit), the teeth near an end of the row may be left standing: in the trial
+// kinds b3 and b4 my own look found the teeth at the picture's left end about twice as tall as the middle's. What this
+// row reads, with no drawing, in the same cell: the top px of the lower teeth in each column that holds 2 px or more of
+// them; a tooth's top is the highest of those within half a tooth to either side (a gap between two teeth is no step; a
+// tooth: 1/12 of the upper row's columns, 9 px here); the step is the largest difference between two tooth tops one tooth
+// apart along the row. The copy of F3 by /tmp/hd/lowtops.py on a /tmp copy (its columns 115 to 176 hold lower teeth, the
+// map checked against the picture's own numbers column by column, a tooth taken as 9 px): 3 px; the row's tops go down
+// 11 px over 50 columns there and no column of it is taller than its middle's 9. The bar is mine until the lead rules
+// it: no more than 4 px (the copy's 3 and a quarter of it over, to the whole px). Beside it, with no bar: the height of
+// the lower row's columns at their 90th part over the median of the middle third's (the copy: 1.0).
 import { readFileSync } from "node:fs";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -219,6 +232,7 @@ const TONGUE_SHARE_BAR = 0.2;
 const LOWER_OVER_UPPER_BAR = 0.58;
 const TOP_SHADE_BAR = 0.68;
 const TOP_ROWS = 4;
+const TOOTH_TOPS_STEP_BAR = 4;
 
 type Inside = { columns: number; upper: number; lower: number; between: number; tongue: number; gum: number; hollow: number; skin: number; opening: number; topOverMiddle: number; rowsOverMiddle: number[] };
 const median = (a: number[]): number => {
@@ -257,10 +271,45 @@ const insideOf = (part: Uint8Array, paint: Float32Array): Inside => {
   return { columns: got.upper.length, upper: median(got.upper), lower: median(got.lower), between: median(got.between), tongue: median(got.tongue), gum: median(got.gum), hollow: median(got.hollow), skin: median(got.skin), opening: median(got.opening), topOverMiddle: median(got.topOverMiddle), rowsOverMiddle: rows.map((r) => Math.round(median(r) * 100) / 100) };
 };
 
+type Tops = { tooth: number; columns: number; first: number; last: number; step: number; at: number; tall90OverMiddle: number; every8: string };
+/** The lower row's tooth tops along the row (B2504 (iii)): the largest difference between two of them one tooth apart. */
+const topsOf = (part: Uint8Array): Tops => {
+  const upper = rowOf(part, 1);
+  const tooth = Math.max(2, Math.round(upper.columns / 12));
+  const half = Math.floor(tooth / 2);
+  const top = new Int32Array(W).fill(-1);
+  const tall = new Int32Array(W);
+  for (let x = 0; x < W; x++) {
+    let t = -1, n = 0;
+    for (let y = 0; y < H; y++) if (part[y * W + x] === 2) { if (t < 0) t = y; n++; }
+    if (n >= 2) { top[x] = t; tall[x] = n; }
+  }
+  const held: number[] = [];
+  for (let x = 0; x < W; x++) if (top[x]! >= 0) held.push(x);
+  const env = new Int32Array(W).fill(-1);
+  for (const x of held) {
+    let best = top[x]!;
+    for (let k = x - half; k <= x + half; k++) if (k >= 0 && k < W && top[k]! >= 0) best = Math.min(best, top[k]!);
+    env[x] = best;
+  }
+  let step = 0, at = -1;
+  for (const x of held) {
+    if (x + tooth >= W || env[x + tooth]! < 0) continue;
+    const d = Math.abs(env[x + tooth]! - env[x]!);
+    if (d > step) { step = d; at = x; }
+  }
+  const first = held[0] ?? -1, last = held[held.length - 1] ?? -1;
+  const third = (last - first + 1) / 3;
+  const heights = held.map((x) => tall[x]!).sort((p, q) => p - q);
+  const middle = median(held.filter((x) => x >= first + third && x <= last - third).map((x) => tall[x]!));
+  const p90 = heights.length ? heights[Math.min(heights.length - 1, Math.floor(heights.length * 0.9))]! : 0;
+  return { tooth, columns: held.length, first, last, step, at, tall90OverMiddle: middle ? p90 / middle : 0, every8: held.filter((_, k) => k % 8 === 0).map((x) => `${env[x]}/${tall[x]}`).join(" ") };
+};
+
 describe("what fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture)", () => {
   for (const set of ["rough", "film"] as const) {
-    let read: Promise<{ inside: Inside; jawOpen: number }> | undefined;
-    const reading = (): Promise<{ inside: Inside; jawOpen: number }> => (read ??= cell(set, "seat, his head upright").then(({ part, paint, mouth }) => ({ inside: insideOf(part, paint), jawOpen: mouth.jawOpen ?? 0 })));
+    let read: Promise<{ inside: Inside; tops: Tops; jawOpen: number }> | undefined;
+    const reading = (): Promise<{ inside: Inside; tops: Tops; jawOpen: number }> => (read ??= cell(set, "seat, his head upright").then(({ part, paint, mouth }) => ({ inside: insideOf(part, paint), tops: topsOf(part), jawOpen: mouth.jawOpen ?? 0 })));
     it(`${set}: his tongue holds no less than ${TONGUE_SHARE_BAR} of the opening between his lips in the middle third of his upper row (the copy of F3: 0.27)`, async () => {
       const { inside: n, jawOpen } = await reading();
       const share = n.tongue / Math.max(1, n.opening);
@@ -279,6 +328,12 @@ describe("what fills Donnie's open mouth at his laugh's peak, from the seat in t
       console.log(`Donnie ${set}: the paint of his upper row, px rows from under the lip down over the row's middle, as light (median of the columns): ${n.rowsOverMiddle.join(" ")}; the first ${TOP_ROWS} rows' mean ${n.topOverMiddle.toFixed(3)} (bar ${TOP_SHADE_BAR}); as a picture holds it ${Math.pow(n.topOverMiddle, 1 / 2.4).toFixed(2)} (the copy 0.76)`);
       expect(n.columns).toBeGreaterThan(12);
       expect(n.topOverMiddle, `the top ${TOP_ROWS} px rows of his upper teeth are painted ${n.topOverMiddle.toFixed(3)} of the row's middle`).toBeLessThanOrEqual(TOP_SHADE_BAR);
+    }, 60_000);
+    it(`${set}: no two tooth tops of his lower row one tooth apart stand more than ${TOOTH_TOPS_STEP_BAR} px apart in height (the copy of F3: 3 px)`, async () => {
+      const { tops: t } = await reading();
+      console.log(`Donnie ${set}: his lower row's tooth tops, ${t.columns} columns (x ${t.first} to ${t.last}), a tooth ${t.tooth} px: the largest step between two tops a tooth apart ${t.step} px at x ${t.at} (bar ${TOOTH_TOPS_STEP_BAR}); beside, no bar: the columns' height at the 90th part over the middle third's ${t.tall90OverMiddle.toFixed(2)} (the copy 1.0); every 8th column top/height: ${t.every8}`);
+      expect(t.columns).toBeGreaterThan(40);
+      expect(t.step, `two tooth tops of his lower row a tooth (${t.tooth} px) apart stand ${t.step} px apart in height at x ${t.at}`).toBeLessThanOrEqual(TOOTH_TOPS_STEP_BAR);
     }, 60_000);
   }
 });
