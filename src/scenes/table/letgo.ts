@@ -709,10 +709,16 @@ export const letGoShortAt = (list: readonly Thing[], t: Thing, roomM = 0, ready?
     // How far it is to the nearest place past his line (under 0: past it by that much), where the roll and the keys stay whatever lies there.
     const toLine = hisToMove ? Math.min(hyp2(x, z) - LINE.radius, (-f[0] * x - f[1] * z) / hyp2(f[0], f[1])) : Infinity;
     if (!(hisToMove && (roomM > 0 ? toLine <= -roomM : isPastLineOf("You", [x, z])))) {
-      if (groundAt(x, z).name !== "felt") return SHORT_UNREAD;
+      // Off the felt: things.ts's groundAt names a place "felt" exactly when it is no farther from the middle
+      // than the felt's radius. That is read here with nothing made, where groundAt makes an object to say so
+      // (tests/table.steady-alloc.test.ts, the twelfth row; tests/table.freeplace.test.ts holds the two alike).
+      if (!(hyp2(x, z) <= TABLE.feltRadius)) return SHORT_UNREAD;
       const poly = outline ?? footprintOf(there);
       for (const p of poly) if (hyp2(p[0], p[1]) > TABLE.feltRadius - roomM + 1e-6) return SHORT_UNREAD;
-      const r = reachOf(there);
+      // Its reach: how far its farthest corner is from its middle, read off the outline in hand. reachOf made
+      // the outline anew for the same number at every place (the eleventh row); farthestCorner's steps are
+      // hyp2's own, so the number is reachOf's to the last bit (tests/table.freeplace.test.ts).
+      const r = farthestCorner(poly, x, z);
       if (!isFlat(there) && !onFelt(x, z, r + roomM)) return Math.max(SHORT_UNREAD, Math.min(hyp2(x, z) + r + roomM - (TABLE.feltRadius - LET_GO.edgeM), toLine + roomM));
       const far = shortOfGap(poly, [x, z], r, blockers, want);
       if (far !== 0) return Math.max(SHORT_UNREAD, Math.min(far, toLine + roomM));

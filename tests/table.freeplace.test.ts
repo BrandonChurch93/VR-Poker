@@ -18,7 +18,7 @@ import { emptyWorld, stillInputs, type Ctx, type HandSide, type Quat, type Thing
 import type { Card, SeatName } from "../src/game/events";
 import {
   FAN_ID, HAND, LANDING, LAY_CLEAR_M, ROWS, blockersOf, fanRowOutline, SEAT_NAMES, TABLE, cardOfThing, carry, dealHands, deckCards, footprintOf, freePlaceNear, gapBetween, hasKind, hold, homeOf, kindOf, moneyOf,
-  LET_GO, halfOf, qLying, release, restOfLetGo, spotOf, system, thingById, yawOf,
+  LET_GO, groundAt, halfOf, qLying, release, restOfLetGo, spotOf, system, thingById, yawOf,
 } from "../src/scenes/table";
 import { hyp2 } from "../src/scenes/table/hyp";
 import { farthestCorner } from "../src/scenes/table/letgo";
@@ -826,6 +826,54 @@ describe("the stack asked by a man's money is answered the nearest place it may 
     expect(far, "no farther than the nearest free place read by rays, to 1 mm").toBeLessThanOrEqual(rays + 1);
     expect(far, "no farther than the nearest free place of the 10 mm grid").toBeLessThanOrEqual(grid * 1000);
     expect(grid * 1000 - far, "and the grid's nearest is within one step of the grid's diagonal of the answer").toBeLessThanOrEqual(10 * Math.SQRT2);
+  });
+});
+
+// What letGoShortAt gives back reads whether a place is on the felt as hyp2 of the place against the felt's
+// radius, with nothing made, where it asked groundAt before (tests/table.steady-alloc.test.ts, the twelfth
+// row). What is held here is that the two say the same of every place: places drawn over the table and the
+// floor about it, places on the felt's edge to the last bit and one step of a number either side of it, and
+// places with a number without end or not a number at all.
+describe("a place is on the felt by groundAt exactly when it is no farther from the middle than the felt's radius", () => {
+  it("for 200,000 drawn places, the edge itself and the numbers next to it", () => {
+    const random = { seed: 51207, next(): number { this.seed = (Math.imul(this.seed, 1664525) + 1013904223) >>> 0; return this.seed / 4294967296; } };
+    const R = TABLE.feltRadius;
+    const step = (v: number, up: boolean): number => {
+      const f = new Float64Array([v]);
+      const u = new BigUint64Array(f.buffer);
+      u[0] = u[0]! + (up === v > 0 ? 1n : -1n);
+      return f[0]!;
+    };
+    let read = 0;
+    let onFelt = 0;
+    let onEdge = 0;
+    const off: string[] = [];
+    const one = (x: number, z: number): void => {
+      const byGround = groundAt(x, z).name === "felt";
+      const byRadius = hyp2(x, z) <= R;
+      read++;
+      if (byGround) onFelt++;
+      if (hyp2(x, z) === R) onEdge++;
+      if (byGround !== byRadius && off.length < 20) off.push(`(${x}, ${z}): groundAt ${byGround}, the radius ${byRadius}`);
+    };
+    for (let i = 0; i < 200_000; i++) {
+      // A third of them in a band 0.1 mm wide about the edge, where the two could part.
+      const far = i % 3 === 0 ? R + (random.next() - 0.5) * 1e-4 : random.next() * R * 1.6;
+      const turn = random.next() * Math.PI * 2;
+      one(far * Math.cos(turn), far * Math.sin(turn));
+    }
+    for (const x of [R, -R, step(R, true), step(R, false), -step(R, true), -step(R, false), 0, -0, Infinity, -Infinity, NaN]) {
+      for (const z of [0, -0, R, -R, step(R, true), step(R, false), 1e-300, -1e-300, Infinity, -Infinity, NaN]) {
+        one(x, z);
+        one(z, x);
+      }
+    }
+    console.log(`MEASURED ${read} places read by groundAt and by hyp2 against the felt's radius: ${off.length} on which the two part; ${onFelt} on the felt, ${onEdge} at the radius to the last bit.`);
+    expect(off, "places on which the two part").toEqual([]);
+    expect(read, "places read").toBe(200_000 + 11 * 11 * 2);
+    expect(onFelt, "places on the felt").toBeGreaterThan(50_000);
+    expect(read - onFelt, "places off it").toBeGreaterThan(50_000);
+    expect(onEdge, "places at the radius to the last bit").toBeGreaterThan(0);
   });
 });
 
