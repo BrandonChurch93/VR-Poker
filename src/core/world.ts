@@ -54,6 +54,11 @@ export interface HandInput {
    *   null       the source says the hand holds nothing: anything held is let go this tick
    */
   holds?: string | null;
+  /**
+   * The place the source names for the thing this hand lets go this tick, [x, z] in metres on the felt. A source
+   * sets it only on the tick on which the hand lets go; a source that names no place leaves it out.
+   */
+  sentTo?: [number, number];
 }
 
 export interface Inputs {
