@@ -21,6 +21,8 @@ Nothing else is written: no point at rest, no triangle, no normal, no colour, no
 --by SHAPE (default jawOpen): the shape whose move along z takes the loss instead of jawOpen; every mix must then hold that shape, and a
 face that does not hold it is not changed at all (--by viseme_aa: the laugh and jawOpen alone stay as the file has them). The report's
 keys that say jawOpen then speak of that shape.
+--lining-only-points: of THE POINTS only those at whose place no triangle that owns texels holds a point are moved (the lips' ring and
+every skin point stay as the file has them; the lining behind them alone is sent back).
 --way x,y,z (default 0,0,1): the line of the head's frame along which 'in front', 'behind' and the move are taken instead of z (for rows
 that lie under a skin that faces down, like the jaw's underside, where a move along z never brings them behind it). The x and y of the
 shape's move then change too; the record says the line.
@@ -32,7 +34,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import glbedit, glbio
 
 ap = argparse.ArgumentParser(); ap.add_argument('--glb', required=True); ap.add_argument('--json', default=''); ap.add_argument('--rows', default=''); ap.add_argument('--box', default=''); ap.add_argument('--mixes', required=True)
-ap.add_argument('--way', default='0,0,1'); ap.add_argument('--under', type=float, default=15.0); ap.add_argument('--least-under', type=float, default=0.2); ap.add_argument('--margin', type=float, default=2.0); ap.add_argument('--reach', type=float, default=30.0); ap.add_argument('--out', default=''); ap.add_argument('--report', default=''); ap.add_argument('--by', default='jawOpen'); a = ap.parse_args()
+ap.add_argument('--way', default='0,0,1'); ap.add_argument('--lining-only-points', action='store_true'); ap.add_argument('--under', type=float, default=15.0); ap.add_argument('--least-under', type=float, default=0.2); ap.add_argument('--margin', type=float, default=2.0); ap.add_argument('--reach', type=float, default=30.0); ap.add_argument('--out', default=''); ap.add_argument('--report', default=''); ap.add_argument('--by', default='jawOpen'); a = ap.parse_args()
 for p in (a.glb, a.out): assert '/references/' not in os.path.abspath(p)
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 mixes = json.loads(a.mixes) if a.mixes.lstrip().startswith('{') else json.load(open(a.mixes)); rows = [int(r) for r in a.rows.split(',') if r]
@@ -56,6 +58,8 @@ else:
         t = w0 * p_[:, 2] + w1 * q[:, 2] + w2 * d[:, 2] - z; hit = ok & (w0 >= 0) & (w1 >= 0) & (w2 >= 0) & (t > a.least_under) & (t <= a.under)
         if hit.any(): keep.append(i)
     K = np.nonzero(np.isin(grp, np.unique(grp[np.array(keep, int)])))[0]
+if a.lining_only_points:   # of THE POINTS only those at whose place no triangle that owns texels holds a point: the lips' ring and every skin point stay as they are
+    sg = np.zeros(int(grp.max()) + 1, bool); sg[grp[np.unique(T[:own])]] = True; nK = len(K); K = K[~sg[grp[K]]]; leftOut = nK - len(K)
 isK = np.zeros(len(P), bool); isK[K] = True; To = T[:own][~isK[T[:own]].any(1)]
 
 
@@ -100,7 +104,7 @@ for n, mix in mixes.items():
 ch = np.abs(S[ji] - S0[ji]).max(1) * 1000
 if turned: S = S0u.copy(); S[ji][K] -= (back / 1000)[:, None] * way; S0 = S0u   # only the named shape's move of THE POINTS is written, along the line; nothing else is turned there and back
 out = dict(tool='pipeline/heads/donnie/tripo/rows_back.py', by=a.by, read=dict(file=os.path.basename(a.glb), sha256=sha(a.glb), bytes=os.path.getsize(a.glb)), rows=rows, mixes=mixes, marginMm=a.margin, reachMm=a.reach,
-           boxMm=a.box or None, **(dict(wayInTheHeadsFrame=[round(float(v), 4) for v in way], says="'along z' and 'x or y' in this record's keys speak of this line and of the two square to it; mostXOrYOfJawOpenChanged is in the head's own x and y") if turned else {}), thePoints=[int(k) for k in K] if len(K) <= 60 else len(K), thePointsPlacesAtRest=int(len(np.unique(grp[K]))), outerSkinTriangles=int(len(To)), jawOpensMoveOfEachPointLosesAlongZMm=[round(float(v), 3) for v in back] if len(K) <= 60 else dict(most=round(float(back.max()), 3), pointsOverNone=int((back > 0).sum())),
+           boxMm=a.box or None, **(dict(liningOnlyPoints=True, pointsLeftOutAtAPlaceASkinRowHolds=int(leftOut)) if a.lining_only_points else {}), **(dict(wayInTheHeadsFrame=[round(float(v), 4) for v in way], says="'along z' and 'x or y' in this record's keys speak of this line and of the two square to it; mostXOrYOfJawOpenChanged is in the head's own x and y") if turned else {}), thePoints=[int(k) for k in K] if len(K) <= 60 else len(K), thePointsPlacesAtRest=int(len(np.unique(grp[K]))), outerSkinTriangles=int(len(To)), jawOpensMoveOfEachPointLosesAlongZMm=[round(float(v), 3) for v in back] if len(K) <= 60 else dict(most=round(float(back.max()), 3), pointsOverNone=int((back > 0).sum())),
            pointsWhoseMoveChanged=int((ch > 0).sum()), mostAPointsMoveChangedMm=round(float(ch.max()), 3), jawOpensMostMoveMm=dict(before=round(float(np.linalg.norm(S0[ji], axis=1).max()) * 1000, 3), after=round(float(np.linalg.norm(S[ji], axis=1).max()) * 1000, 3)),
            before=before, after=after)
 if a.out:
