@@ -1,0 +1,46 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/drop_unused_views.py",
+ "head": "T15s.glb",
+ "headSha256": "cb0767dae5eb006a124d7578a89926f756ea001760143243285244371d1870b5",
+ "headBytes": 4414188,
+ "leftOut": {
+  "textures": [
+   2
+  ],
+  "pictures": [
+   {
+    "index": 2,
+    "name": "donnie_clay_face-roughness.trial",
+    "bytes": 889
+   }
+  ],
+  "bufferViews": [
+   {
+    "index": 1,
+    "bytes": 882473
+   },
+   {
+    "index": 166,
+    "bytes": 889
+   }
+  ],
+  "bufferViewBytes": 883362
+ },
+ "kept": {
+  "textures": 3,
+  "pictures": 3,
+  "bufferViews": 168,
+  "accessors": 93
+ },
+ "out": "T15s8n.glb",
+ "outSha256": "dbb2735deaf4774c633fc3c3bcadd326b6d74ffe30c10240e883e6ac24ebc37e",
+ "outBytes": 3530536,
+ "bytesLess": 883652,
+ "readBack": {
+  "everyAccessorEqual": true,
+  "everyUsedPictureEqualByteForByte": true,
+  "scenesNodesMeshesSkinsAnimationsSamplersEqual": true,
+  "materialsEqualBesideThePicturesNumbers": true,
+  "everyMaterialNamesTheSamePicturesSamplersAndCoordinateSets": true
+ }
+}
