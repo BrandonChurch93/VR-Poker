@@ -120,11 +120,13 @@ for tier in ("film", "rough"):
                 his_cache[(side, tick)] = nearest([laid(P0, HIS_SKIN, lens, box, far) + (SKIN,), laid(P0, HIS_EYE, lens, box, far) + (EYE,)], box)
             hl, hd = his_cache[(side, tick)]; ml, md = nearest([laid(P, T, lens, box, far) + (SKIN,), laid(BP, BT, lens, box, far) + (EYE,)], box)
             (eh, sh), (em, sm) = read(hl, hd), read(ml, md); bound = eh["columnsWithAStep"] <= C["hisOwnColumnsAtMostToBind"]; bar = eh["columnsWithAStep"] + C["bar"]["columnsOverHis"]
-            e = {"tick": int(tick), "look": lens["look"], "his": eh, "thisHeads": em, "bound": bool(bound), "barColumnsWithAStepAtMost": bar if bound else None, "met": bool(em["columnsWithAStep"] <= bar) if bound else None,
+            barStep = round(eh["largestStepMm"] + C["bar"]["largestStepOverHisMm"], 2); barRms = None if not eh["crease"] else round(eh["crease"]["rmsAboutItsOwnMeanPx"] + C["bar"]["creaseRmsOverHisPx"], 2)
+            fails = [] if not bound else ([] if em["columnsWithAStep"] <= bar else ["%d columns with a step against %d" % (em["columnsWithAStep"], bar)]) + ([] if em["largestStepMm"] <= barStep else ["largest step %.2f mm against %.2f" % (em["largestStepMm"], barStep)]) + (
+                [] if barRms is None else ["no crease read"] if not em["crease"] else [] if em["crease"]["rmsAboutItsOwnMeanPx"] <= barRms else ["the crease's rms about its own mean %.2f px against %.2f" % (em["crease"]["rmsAboutItsOwnMeanPx"], barRms)])
+            e = {"tick": int(tick), "look": lens["look"], "his": eh, "thisHeads": em, "bound": bool(bound), "barColumnsWithAStepAtMost": bar if bound else None, "barLargestStepMmAtMost": barStep if bound else None, "barCreaseRmsPxAtMost": barRms if bound else None, "met": (not fails) if bound else None, "notMetIn": fails,
                  "creaseOverHis": None if not (eh["crease"] and em["crease"]) else {"deep": round(em["crease"]["deepMm"] / eh["crease"]["deepMm"], 3), "lowerByPx": eh["crease"]["overTheOpeningsTopPx"] - em["crease"]["overTheOpeningsTopPx"]}}
             rows[tier][side][tick] = e
-            if bound and not e["met"]:
-                not_met.append("%s %s %s: %d columns with a step against %d" % (tier, side, lens["look"], em["columnsWithAStep"], bar))
+            not_met += ["%s %s %s: %s" % (tier, side, lens["look"], f_) for f_ in fails]
             if over:
                 from PIL import Image
                 os.makedirs(over, exist_ok=True)
@@ -140,7 +142,7 @@ json.dump(res, open(out, "w"), indent=1); open(out, "a").write("\n")
 for tier in rows:
     for side in rows[tier]:
         for tick, e in rows[tier][side].items():
-            print(tier, e["look"], side, "| columns with a step: his", e["his"]["columnsWithAStep"], "this head's", e["thisHeads"]["columnsWithAStep"], "bar", e["barColumnsWithAStepAtMost"], "MET" if e["met"] else ("NOT MET" if e["bound"] else "not bound"),
-                  "| largest step mm: his", e["his"]["largestStepMm"], "this head's", e["thisHeads"]["largestStepMm"], "| crease: his", e["his"]["crease"], "this head's", e["thisHeads"]["crease"], "over his", e["creaseOverHis"])
+            print(tier, e["look"], side, "| columns with a step: his", e["his"]["columnsWithAStep"], "this head's", e["thisHeads"]["columnsWithAStep"], "bar", e["barColumnsWithAStepAtMost"], "MET" if e["met"] else ("NOT MET (%s)" % "; ".join(e["notMetIn"]) if e["bound"] else "not bound"),
+                  "| largest step mm: his", e["his"]["largestStepMm"], "this head's", e["thisHeads"]["largestStepMm"], "bar", e["barLargestStepMmAtMost"], "| crease rms bar", e["barCreaseRmsPxAtMost"], "| crease: his", e["his"]["crease"], "this head's", e["thisHeads"]["crease"], "over his", e["creaseOverHis"])
 print("lid_steps:", "MET" if not not_met else "NOT MET in %d" % len(not_met))
 sys.exit(1 if not_met else 0)
