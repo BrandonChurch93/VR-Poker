@@ -19,6 +19,9 @@
 // (and the same on the base 4a9d9ac8): 15 of 55 endings, 207 of 901 changes; the right wrist in 2 endings
 // ("call" variant 1, 111.7 mm, and "pull in the pot" variant 1, 75.9 mm, both in the idle's step 0), the left
 // wrist in 13 (the worst "push the pot", 80.0 mm in the idle's step 5).
+// The mends since, each in its own commit, with the count it leaves:
+//   - the right wrist 2 -> 1: "call" variant 1 (sal.action.call.2, a squeezed performance: it was drawn in its
+//     step 24 on its last step and mixed into the idle from its step 12), 111.7 -> 4.0 mm.
 import * as THREE from "three";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
@@ -34,7 +37,7 @@ const WRIST_MOST_MM = 60;
 /** Drawn steps of the idle after the change: the mix's 9 and 3 more. */
 const CHANGE_STEPS = 12;
 /** NOT MET (B2231 (1)): the ended actions of ENDED after which each wrist is over the bar, as read on Dec 7, 2026. */
-const NOT_MET: Readonly<Record<"R" | "L", number>> = { R: 2, L: 13 };
+const NOT_MET: Readonly<Record<"R" | "L", number>> = { R: 1, L: 13 };
 /** Every action that ends into the idle in the nights of seeds 2, 1987 and 3: how long it ran (puppet steps, the longest read), how many times, and where first. */
 const ENDED: readonly { action: string; variant: number; steps: number; times: number }[] = [
   { action: "ante", variant: 0, steps: 13, times: 15 }, // seed 2 tick 15188

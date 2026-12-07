@@ -21,7 +21,7 @@ import { aheadOf, faceBodyOf, frameOf, poseOf } from "../puppet/pose";
 import cigarSteps from "./cigar.json";
 import glassSteps from "./glass.json";
 import puffSteps from "./puff.json";
-import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, type CigarStepsRow, type Now } from "./played";
+import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, type CigarStepsRow, type Now } from "./played";
 import { makeServeRig, servePlanAt, type ServePlan } from "./serve";
 import { makeTakeOffTracker, type ShopTakeOff } from "./takeoff";
 import { makeSipRig, SIP_LIPS_WINDOWS } from "./sip";
@@ -857,7 +857,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     if (prevName === null) return { name: HOME_PERFORMANCE, step: 0, as: "HOLD" };
     const clip = clips.get(prevName);
     const maxStep = clip ? Math.max(0, clip.steps - 1) : 0;
-    const rawStep = Math.floor((atTick - b.since) / k);
+    // A squeezed performance (played.ts) ran its steps faster than k: the step it was left in is read as it
+    // was drawn, from the ticks it ran (it ended a step after `atTick`, where the next one began). One that
+    // was cut before its end had the game's whole window to run in (handsteps.ts: 0.9 s less 2 ticks), and
+    // the state keeps no end for it: that window is taken.
+    const kEff = stepTicksOf(prevName, Math.max(atTick + k - b.since, Math.round(0.9 * clock.tickHz) - 2), k);
+    const rawStep = Math.floor((Math.floor((atTick - b.since) / k) * k) / kEff);
     const step = Number.isFinite(rawStep) ? Math.max(0, Math.min(maxStep, rawStep)) : 0;
     return { name: prevName, step, as: "PLAYS" };
   };
