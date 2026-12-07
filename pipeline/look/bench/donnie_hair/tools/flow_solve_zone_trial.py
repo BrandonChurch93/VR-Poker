@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Row BL (Donnie, the lines at the back of the head): a TRIAL copy of a head whose strand count AND slope are SOLVED ANEW TOGETHER in a zone. Bound nowhere.
 
-  python3 -B flow_solve_zone_trial.py --head in.glb --out trial.glb --zone x0,x1,y0,y1,z0,z1 --json out.json [--keep 0.001] [--mesh head] [--hair 6]
+  python3 -B flow_solve_zone_trial.py --head in.glb --out trial.glb --zone x0,x1,y0,y1,z0,z1 --json out.json [--keep 0.001] [--freeFrom N] [--mesh head] [--hair 6]
+
+--freeFrom N (added for bl4bn): only the points numbered N and over are free, so on a split kind the OLD points keep their count and slope and only the new ones are solved.
 
 WHY: flow_forecast_refit.py holds each point's slope (but for its part along the normal) and moves the count; on the corner's rows that leaves the break of the
 drawn way as large as it was, also on smaller rows (bl1, bl2). Here the slope is not held.
@@ -24,12 +26,12 @@ import ear_glbio as g
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--head', required=True); ap.add_argument('--out', required=True); ap.add_argument('--zone', required=True); ap.add_argument('--json', required=True)
-    ap.add_argument('--keep', type=float, default=0.001); ap.add_argument('--mesh', default='head'); ap.add_argument('--hair', type=int, default=6); a = ap.parse_args()
+    ap.add_argument('--keep', type=float, default=0.001); ap.add_argument('--freeFrom', type=int, default=0, help='only points numbered this or over are free (the new points of a split kind; the old points keep count and slope)'); ap.add_argument('--mesh', default='head'); ap.add_argument('--hair', type=int, default=6); a = ap.parse_args()
     J, B = g.load(a.head); mi, pr = g.mesh(J, B, a.mesh); at = pr['attributes']; z = [float(v) / 1000 for v in a.zone.split(',')]
     P = g.acc(J, B, at['POSITION']).astype(np.float64); N = g.acc(J, B, at['NORMAL']).astype(np.float64); part = np.round(g.acc(J, B, at['_PART']).ravel()); T = g.acc(J, B, pr['indices']).reshape(-1, 3).astype(np.int64)
     c = g.acc(J, B, at['_FLOW']).astype(np.float64).ravel(); G = g.acc(J, B, at['_FLOWG']).astype(np.float64); Th = T[(part[T] == a.hair).all(1)]
     place = {}; pid = np.array([place.setdefault(tuple(np.round(p, 6)), len(place)) for p in P])
-    inz = (P[:, 0] >= z[0]) & (P[:, 0] <= z[1]) & (P[:, 1] >= z[2]) & (P[:, 1] <= z[3]) & (P[:, 2] >= z[4]) & (P[:, 2] <= z[5]); hp = np.zeros(len(P), bool); hp[np.unique(Th)] = True; free = inz & hp
+    inz = (P[:, 0] >= z[0]) & (P[:, 0] <= z[1]) & (P[:, 1] >= z[2]) & (P[:, 1] <= z[3]) & (P[:, 2] >= z[4]) & (P[:, 2] <= z[5]); hp = np.zeros(len(P), bool); hp[np.unique(Th)] = True; free = inz & hp & (np.arange(len(P)) >= a.freeFrom)
     fp = np.unique(pid[free]); col = {int(p): i for i, p in enumerate(fp)}; freeplace = np.isin(pid, fp) & hp; rows = Th[freeplace[Th].any(1)]
     e1 = P[rows[:, 1]] - P[rows[:, 0]]; e2 = P[rows[:, 2]] - P[rows[:, 0]]; fn = np.cross(e1, e2); A2 = np.linalg.norm(fn, axis=1); fn = fn / A2[:, None]; area = A2 / 2
     gw = np.stack([np.cross(fn, P[rows[:, (k + 2) % 3]] - P[rows[:, (k + 1) % 3]]) / A2[:, None] for k in range(3)], 1)          # the slope of each point's weight over the row, [rows, 3 points, xyz]
