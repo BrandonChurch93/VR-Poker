@@ -1,0 +1,12 @@
+/tmp/b907/b1191/after/nine_off_r2_aimed_rough.png
+/tmp/b907/b1191/after/nine_off_r2_seat_rough.png  commit c1dbdceccd8dfe7eed2f6719d2fe3ecd731316c8
+asked 9 buys (camera, lighter, glass, whiskey_bottle, peanuts, hairspray, beer, ball, quarters); frame 4320; things of the shop drawn by a shape of their own: 6 (camera, lighter, hairspray, beer, ball, quarters)
+whole frame 93 draws, 209843 triangles; lamp {"on":true,"level":1,"pulls":0}; stood by the tool 0; one shadow shape {"things":6,"triangles":2340,"made":1,"layersMask":1,"visible":true}; one still shape null; shapes of bought things casting by themselves 0; the shop with no thing in view 0 draws
+the shop alone 4 draws (1 of them in the lamp's shadow pass; 3 without), 3370 triangles; its bought things alone 2 draws
+  camera (bought.1): shapes 1, casting 0, see-through 0, triangles 248; alone 0 draws (main pass 0, shadow pass 0); at 0.21, 0.74, 0.108
+  lighter (bought.2): shapes 1, casting 0, see-through 0, triangles 140; alone 0 draws (main pass 0, shadow pass 0); at -0.17, 0.74, 0.024
+  hairspray (bought.6): shapes 1, casting 0, see-through 0, triangles 632; alone 0 draws (main pass 0, shadow pass 0); at 0.17, 0.74, 0
+  beer (bought.7): shapes 1, casting 0, see-through 0, triangles 376; alone -1 draws (main pass -1, shadow pass 0); at 0.49, 0, 0.509
+  ball (bought.8): shapes 1, casting 0, see-through 0, triangles 720; alone -1 draws (main pass -1, shadow pass 0); at 0.31, 0, 0.93
+  quarters (bought.9): shapes 1, casting 0, see-through 0, triangles 224; alone -1 draws (main pass -1, shadow pass 0); at 0.34, 0, 0.84
+exit 0 in 58 s

@@ -1,0 +1,105 @@
+
+ RUN  v4.1.12 /home/user/workspace/wt-shop
+
+stdout | tests/shop.roughthing.test.ts > a bought thing on the rough tier: one shape, one material, the film tier's numbers > each of the 21 things of the eighteen buys is one shape on the rough tier (the glass two), and as many shapes as it has materials on the film tier
+MEASURED shapes of the eighteen buys (21 things): film 67, rough 22
+
+stdout | tests/shop.roughthing.test.ts > a bought thing on the rough tier: one shape, one material, the film tier's numbers > triangle for triangle the rough shape carries the film shapes' colour, roughness and metalness, and its box is the film's box
+MEASURED the eighteen buys, rough against film: 7294 triangles on the rough tier, 7922 on the film tier; every kind but ball, boombox, firecrackers carries the same colour, roughness and metalness triangle for triangle; the boxes differ by 5.55e-14 mm at most
+
+stdout | tests/shop.onestill.test.ts > one shape in the frame for the resting plain bought things (B394, 4; B930, 7) > the 21 resting things: the frame's draws of the bought things with it and without, counted; the one shape holds every corner of every plain joined shape where it stands, with its normal, colour and both uv, and its material has the plain one's numbers
+MEASURED one still shape, 21 resting things (one buy of each of the eighteen): shapes drawn in the frame for the bought things 22 without it, 5 with it (18 joined shapes as 1); 8040 corners, 6510 triangles; farthest corner 5.98e-8 m, normal 3.93e-8; in it: shop.prop.lighter, shop.prop.whiskey_bottle, shop.prop.glass, shop.prop.beer, shop.prop.peanuts, shop.thing.dart, shop.thing.dart, shop.thing.dart, shop.prop.quarters, shop.prop.camera, shop.prop.boombox, shop.prop.hairspray, shop.prop.flare, shop.prop.firecrackers, shop.prop.bottle_rocket, shop.prop.extinguisher, shop.prop.clippers, shop.prop.tonic; not in it: shop.thing.die, shop.thing.die, shop.prop.ball
+
+ ❯  unit  tests/shop.roughthing.test.ts (10 tests | 2 failed) 1499ms
+     ✓ each of the 21 things of the eighteen buys is one shape on the rough tier (the glass two), and as many shapes as it has materials on the film tier  871ms
+     ✓ triangle for triangle the rough shape carries the film shapes' colour, roughness and metalness, and its box is the film's box  403ms
+     × the one material: white, the colour in the corners, roughness and metalness 1 times the shop's one small picture, read by the second uv, nearest texel, numbers not colours 63ms
+     ✓ the lamp's shadow pass on the rough tier is read from the one flag, for every shape of every bought thing (by the one shape for the things at rest, by its own shapes with the one shape off); on the film tier every shape casts 77ms
+     ✓ a thing put away leaves the shop's small picture; the shop's scene taken down disposes of it 55ms
+     ✓ finds a flat texel: opaque, its eight neighbours the same colour, the brightest by its darkest channel 1ms
+     ✓ the label's part keeps its picture and its uv; the other parts read the flat texel and carry their colour divided by it 11ms
+     ✓ a picture that cannot be read here: the label stays a shape of its own with its own material, the other parts are joined 1ms
+     × one solid part without a picture is a join of one: the one material, its colour in its corners, its roughness in the table, fit for the one still shape; a see-through part is never joined (B1262, 2) 1ms
+     ✓ one solid part with a picture of its own (a die) is left as it is made, the same shape and the same material; so is a thing with no solid part 1ms
+ ❯  unit  tests/shop.onestill.test.ts (18 tests | 1 failed) 2280ms
+     ✓ is "own" as it stands: with nothing asked the shape is built and the resting plain things are not drawn by their own joined shape  585ms
+     ✓ asked off, nothing of the shape is built, and every shape of every thing is drawn by itself 294ms
+     ✓ on the film tier it is not built, asked for or not: the film tier's things are drawn shape for shape 247ms
+     ✓ the 21 resting things: the frame's draws of the bought things with it and without, counted; the one shape holds every corner of every plain joined shape where it stands, with its normal, colour and both uv, and its material has the plain one's numbers 183ms
+     ✓ the lamp's shadow is kept: with the one shadow shape the still shape does not cast and every thing in it is in the shadow shape; with the shadow shape off the still shape casts as the flag says and its things' own shapes are not drawn at all 65ms
+     × with the labels' pictures there, as on the page: a thing with a label is one joined shape with its picture, drawn by itself with the one shape as without; the 15 plain joined shapes are the one shape; 22 shapes to 8, by name 192ms
+     ✓ is made once for things that stay: ten more draws of the same room make it no more 73ms
+     ✓ a thing in a hand, awake, on a path or in the air is drawn by its own shapes and is not in the shape; back at rest it is in it again 68ms
+     ✓ a thing that is somewhere else than at the last draw is drawn by itself for that draw, where it is, and is in the shape again, at its new place, once it stays 64ms
+     ✓ a thing woken while it stands in the one shape: on the first draw of the world in which it is picked up, knocked, moved, sent on a path or put away its own shape is back and its corners are out of the one shape; no draw shows a thing twice or not at all, read from the corners themselves, and every corner the frame draws from its own numbers stands where the kept corner stands 161ms
+     ✓ things put away leave the shape; with none left it is not drawn and holds no triangle 68ms
+     ✓ a shape is held only if it is the plain joined one: a label's picture, a see-through or two-sided material, another table's pictures, a missing set of corners' numbers or a shape that takes no shadow keeps a thing out 31ms
+     ✓ a mirrored part is wound the other way in the one shape, so the same side faces out 3ms
+     ✓ the shape holds each thing's own corners and normals as they are in the thing's joined shape, to the bit, a row's number at every corner, and a table of a row a thing 87ms
+     ✓ at each draw the table holds for every thing the numbers three.js hands a shape of its own for that draw's camera (its matrix seen from the camera, that matrix's for normals, its matrix in the room), as 32-bit numbers, and is marked to be sent; told of another camera (the other eye) it holds that camera's 44ms
+     ✓ the shape's material moves a corner by the table's matrices and by no matrix of the one shape: the vertex shader as it is compiled, read 21ms
+     ✓ the page's words are "off" and "own"; any other word, "on" among them, is the setting as it stands 13ms
+     ✓ THE LIMIT of "own": the table of matrices is written for the ONE camera three.js hands a draw, so each eye must be a draw of its own. three.js can draw both eyes in one draw (the renderer's multiviewStereo); the table would then hold one eye's matrices for both and the resting bought things would be drawn in the second eye from the first eye's place. While the setting is "own", no file the page is built from asks for it; if you turn it on, set ROUGH_THINGS_ONE_STILL_SHAPE to "off" or make the one shape's table hold both eyes first 24ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/shop.onestill.test.ts > one shape in the frame for the resting plain bought things (B394, 4; B930, 7) > with the labels' pictures there, as on the page: a thing with a label is one joined shape with its picture, drawn by itself with the one shape as without; the 15 plain joined shapes are the one shape; 22 shapes to 8, by name
+AssertionError: expected 9 to be 8 // Object.is equality
+
+- Expected
++ Received
+
+- 8
++ 9
+
+ ❯ tests/shop.onestill.test.ts:320:23
+
+ ❯ withPaintedLabels tests/shop.onestill.test.ts:90:12
+ ❯ tests/shop.onestill.test.ts:291:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL   unit  tests/shop.roughthing.test.ts > a bought thing on the rough tier: one shape, one material, the film tier's numbers > the one material: white, the colour in the corners, roughness and metalness 1 times the shop's one small picture, read by the second uv, nearest texel, numbers not colours
+AssertionError: expected 18 to be 21 // Object.is equality
+
+- Expected
++ Received
+
+- 21
++ 18
+
+ ❯ tests/shop.roughthing.test.ts:246:20
+    244|     // 21 things, 21 joined: 18 of two parts or more, and the ball and…
+    245|     // thing of one solid shape without a picture took the one materia…
+    246|     expect(joined).toBe(21);
+       |                    ^
+    247|     expect(ofOne.sort()).toEqual(["shop.prop.ball", "shop.thing.die", …
+    248|     expect(pictures.size).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL   unit  tests/shop.roughthing.test.ts > a label's picture on the one material > one solid part without a picture is a join of one: the one material, its colour in its corners, its roughness in the table, fit for the one still shape; a see-through part is never joined (B1262, 2)
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/shop.roughthing.test.ts:502:25
+    500|     const table = makeRoughTable();
+    501|     const done = mergeThingForRough(g, table, false);
+    502|     expect(done.joined).toBe(1);
+       |                         ^
+    503|     expect(done.kept).toBe(1);
+    504|     const merged = done.merged!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 25 passed (28)
+   Start at  04:22:40
+   Duration  3.59s (transform 1.19s, setup 0ms, import 1.77s, tests 3.78s, environment 0ms)
+

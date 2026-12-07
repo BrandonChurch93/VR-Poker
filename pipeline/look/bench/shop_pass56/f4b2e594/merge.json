@@ -1,0 +1,44 @@
+{
+  "merge": "f4b2e594cac25a773747cefe3c8e0fafb24d7317",
+  "parents": {
+    "heads agent/tripo-heads-in-game": "e8f72fa8e2e0b4fb718b1442d0a9bfaa0e0a167e",
+    "shop agent/shop-unit": "8b355b3359f4fe053ad526978121fa39af1f65be"
+  },
+  "neverPushed": true,
+  "changesInTheTreeAfterTheDraws": [
+    0,
+    0
+  ],
+  "tools": [
+    "pipeline/look/bench/shop_tools/manybought.mjs --tier rough --things camera --one-of-each --name each21",
+    "pipeline/look/bench/shop_tools/manybought.mjs --tier rough --things ball --name ball",
+    "pipeline/look/bench/shop_tools/manybought.mjs --tier rough --things ball --aim-at 0.24,0.76,0.12 --fov 20 --name ballaim",
+    "tools/draw.sh"
+  ],
+  "pictures": [
+    {
+      "png": "each21_seat_rough.png",
+      "pngSha256": "0683b0c49f80c5cb383b969e0ed5faf9b3aba8f6333f7396e528e8d79b5583db",
+      "pngBytes": 1552195,
+      "committed": "here, as PNG: the count of pixels that differ is read from it (B831)"
+    },
+    {
+      "png": "ball_seat_rough.png",
+      "pngSha256": "d0477019389a177729513a2207519e90811a6d417c81ff2e342ec56cfc040e6c",
+      "pngBytes": 1597283,
+      "committed": "here as ball_seat_rough.jpg (PIL 13.0.0, quality 90), to be looked at; the PNG is not committed"
+    },
+    {
+      "png": "ballaim_seat_rough.png",
+      "pngSha256": "d0477019389a177729513a2207519e90811a6d417c81ff2e342ec56cfc040e6c",
+      "pngBytes": 1597283,
+      "committed": "no"
+    },
+    {
+      "png": "ballaim_aimed_rough.png",
+      "pngSha256": "149df844325141726615e975cfc2ecb9e2a7a9967571a69d5bc541d699cdd36b",
+      "pngBytes": 1579801,
+      "committed": "here, as PNG: the count of pixels that differ is read from it (B831)"
+    }
+  ]
+}

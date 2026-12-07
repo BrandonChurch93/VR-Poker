@@ -73,6 +73,8 @@ try {
         return [Man, `${Man}: other held thing (${path[path.length - 2] ?? m.name})`, props, "other"];
       }
       if (topName === "table") return ["table", `table: ${second}${second === "Scene" ? `/${third}` : ""}`, "src/scenes/table/draw.ts"];
+      // The table's own shadow caster (the lead's B1382, 1: "the caster draws the shadows of the table's own things, so it is the table's draw").
+      if (topName === "table.caster") return ["table", "table: table.caster (the shadows of the table's things at rest, one shape)", "src/scenes/table/farcast.ts"];
       if (topName === "room.smoke-in-the-room") return ["smoke", `smoke: ${third ?? second}`, "src/world/smoke.ts"];
       if (topName.startsWith("room.")) return ["room", `room: ${topName}${second && second !== topName ? `/${third ?? second}` : ""}`, "src/scenes/room/build.ts"];
       if (topName.startsWith("hands.built.")) return ["hands", `hands: ${third ?? second}`, "src/hands/built.ts"];

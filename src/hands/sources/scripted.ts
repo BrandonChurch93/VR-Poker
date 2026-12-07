@@ -11,7 +11,7 @@ import { gripFor } from "../grips";
 import { add, clamp01, cross, dist, lerp, lerp3, norm, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, pressPose, pullPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
 import type { TablePort, ThingShape } from "../port";
-import { REACH, leanFor, rideShare } from "../reach";
+import { BOUND, REACH, leanFor, rideShare } from "../reach";
 import { jointsOf, qFacing } from "../skeleton";
 import { shoulderOf } from "../sleeve";
 
@@ -45,7 +45,8 @@ interface Phase {
   /** The top of the arc above the straight way, and a bow to the side, metres. */
   lift?: number;
   bow?: Vec3;
-  ease?: "both" | "in" | "out";
+  /** "even": at one speed from end to end (the last stroke: the table lets a thing go with the mean of the hand's last four ticks). */
+  ease?: "both" | "in" | "out" | "even";
   /** Set when the phase begins. */
   holds?: string | null;
   gaze?: Vec3;
@@ -87,7 +88,10 @@ export interface ScriptedOptions {
 }
 
 const easeBoth = (u: number) => u * u * u * (u * (u * 6 - 15) + 10);
-const easeOf = (kind: Phase["ease"], u: number) => (kind === "in" ? u * u : kind === "out" ? 1 - (1 - u) * (1 - u) : easeBoth(u));
+const easeOf = (kind: Phase["ease"], u: number) => (kind === "even" ? u : kind === "in" ? u * u : kind === "out" ? 1 - (1 - u) * (1 - u) : easeBoth(u));
+/** The last stroke of a put past the reach's bound (ruling B1319, 2 c and d; ./mouse.ts, STROKE): ticks at one speed, and the fastest it is made. */
+const STROKE_TICKS = 4;
+const STROKE_MOST = 4.5;
 
 export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random, script: readonly ScriptStep[] = [], options: ScriptedOptions = {}): ScriptedHands => {
   const stream = random.stream("hands.motion");
@@ -172,6 +176,17 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
         const up = step.face === "up";
         const at: Vec3 = [step.at[0], feltY + shape.halfHeight + (up ? 0.03 : 0.002), step.at[1]];
         const pose = carryPose(step.hand, c, shape, at, up ? "up" : "down");
+        const sent = strokeTo(world, step.hand, shape, at, up ? "up" : "down", pose);
+        if (sent && "near" in sent) return [eyesFirst(step.hand, at), reach(step.hand, s[step.hand].p, sent.near), pause(step.hand, stream.range(0.04, 0.1)), ...letGo(step.hand, sent.near)];
+        if (sent)
+          return [
+            eyesFirst(step.hand, at),
+            reach(step.hand, s[step.hand].p, sent.wait),
+            pause(step.hand, stream.range(0.04, 0.1)),
+            { hand: step.hand, ticks: STROKE_TICKS, to: sent.let, ease: "even" },
+            { hand: step.hand, ticks: 1, to: sent.gone, ease: "even", holds: null },
+            ...letGo(step.hand, sent.gone),
+          ];
         return [eyesFirst(step.hand, at), reach(step.hand, s[step.hand].p, pose), pause(step.hand, stream.range(0.04, 0.1)), ...letGo(step.hand, pose)];
       }
       case "toss": {
@@ -276,6 +291,78 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
       { hand, ticks: ticks(stream.range(0.1, 0.14)), to: { ...pose, ...closed, p: add(pose.p, scale(up, 0.012)) }, ease: "both" },
       ...(over ? [reach(hand, pose.p, { ...over, ...closed }, { lift: 0.002, bow: [0, 0, 0] })] : []),
     ];
+  };
+  /**
+   * A PUT PAST THE REACH'S BOUND (ruling B1319, 2 c, d and 4; on the bound's flag, ../reach.ts BOUND). The hand never
+   * goes past its leaned reach: a stack, a card, the fan or the keys whose place asks the wrist farther than the
+   * bound is carried to a place short of it, straight toward the player from its place, and sent the rest of the way
+   * by the hand's last stroke: STROKE_TICKS ticks at the one speed that carries the thing to its place by the table's
+   * own way for a thing let go (TablePort.restOf plays it ahead on a copy), the thing let go on the tick after. The
+   * stroke begins as far inside the bound as it is long. Where the table cannot say how the thing would go (the fan
+   * is five cards, not one thing of the table's), it is laid down at the bound's edge on that same straight way
+   * (`near`). Null: the place is within the reach or the flag is off; the put is then made as it always was. No draw
+   * from the stream.
+   */
+  const strokeTo = (world: Readonly<World>, hand: HandSide, shape: ThingShape, at: Vec3, palm: "down" | "up", pose: HandPose): { wait: HandPose; let: HandPose; gone: HandPose } | { near: HandPose } | null => {
+    if (!BOUND.on || REACH.on || !port.restOf) return null;
+    if (shape.kind !== "stack" && shape.kind !== "card" && shape.kind !== "fan" && shape.kind !== "keys") return null;
+    const S = shoulderOf(hand, c);
+    const R = BOUND.reachM + BOUND.leanMostM - 2e-6;
+    if (dist(pose.p, S) <= R) return null;
+    const u: Vec3 = [0, 0, -1];
+    const poseAt = (z: number) => carryPose(hand, c, shape, [at[0], at[1], z], palm);
+    /** How far along `u` from the wrist's place the bound lies, metres. */
+    const room = (p: Vec3) => {
+      const d = sub(p, S);
+      const b = d[2] * u[2];
+      const k = b * b - (d[0] * d[0] + d[1] * d[1] + d[2] * d[2] - R * R);
+      return k <= 0 ? 0 : Math.max(0, -b + Math.sqrt(k));
+    };
+    const restBy = (z: number, v: number): number | null => {
+      const run = (STROKE_TICKS * v) / hz;
+      const r = port.restOf!(world, shape.id, [at[0], at[1], z - run], [0, 0, -v]);
+      return r ? z - r[2] : null;
+    };
+    const speedFor = (z: number): number | null => {
+      const D = z - at[2];
+      const most = restBy(z, STROKE_MOST);
+      if (most === null) return null;
+      if (most <= D) return STROKE_MOST;
+      let lo = 0;
+      let hi = STROKE_MOST;
+      for (let i = 0; i < 16; i++) {
+        const mid = (lo + hi) / 2;
+        if ((restBy(z, mid) ?? 0) < D) lo = mid;
+        else hi = mid;
+      }
+      return (lo + hi) / 2;
+    };
+    // the bound's edge on the way straight toward the player, then back from it until the stroke has its room
+    let lo = at[2];
+    let hi = at[2] + 0.5;
+    if (dist(poseAt(hi).p, S) > R) return null;
+    for (let i = 0; i < 20; i++) {
+      const mid = (lo + hi) / 2;
+      if (dist(poseAt(mid).p, S) > R) lo = mid;
+      else hi = mid;
+    }
+    const near = { near: poseAt(hi + 0.002) };
+    let z = hi + 0.01;
+    for (let i = 0; i < 8; i++) {
+      const v = speedFor(z);
+      if (v === null) return near;
+      const needs = ((STROKE_TICKS + 1) * v) / hz;
+      const wait = poseAt(z);
+      const has = room(wait.p);
+      if (needs <= has - 1e-6) {
+        const step = v / hz;
+        const let_: HandPose = { ...wait, p: tidy3(add(wait.p, scale(u, STROKE_TICKS * step))) };
+        const gone: HandPose = { ...wait, p: tidy3(add(wait.p, scale(u, (STROKE_TICKS + 1) * step))) };
+        return { wait, let: let_, gone };
+      }
+      z += needs - has + 0.004;
+    }
+    return near;
   };
   const letGo = (hand: HandSide, pose: HandPose): Phase[] => [
     { hand, ticks: ticks(0.1), to: { ...pose, pinch: 0, curl: CURLS.open }, holds: null, ease: "both" },

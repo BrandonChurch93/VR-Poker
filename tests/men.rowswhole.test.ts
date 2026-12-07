@@ -37,7 +37,7 @@ const LONG = 600_000;
 const STANDING: Record<number, { chain: string; lastTick: number }> = {
   2: { chain: "e2a102439332e890", lastTick: 67059 },
   1987: { chain: "17f7f3c7b2c59215", lastTick: 113921 },
-  3: { chain: "661d1469c24b88b1", lastTick: 96524 },
+  3: { chain: "27a62477907df844", lastTick: 96388 },
 };
 const ON = { ...config, game: { ...config.game, orderedRowsWhole: true } } as typeof config;
 // The key false is named too, so that the nights of "today" stay today's when the join turns the key in the config.

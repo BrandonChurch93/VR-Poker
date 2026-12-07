@@ -4,7 +4,7 @@
 // Both meshes have castShadow = false so the words contribute 0 draws to the lamp's shadow pass.
 // Pure deterministic Uint8ClampedArray blitting (no DOM, no clock, no Math.random).
 import * as THREE from "three";
-import { watchFaceCard, watchFaceLume } from "./cards";
+import { watchDialTime, watchFaceCard, watchFaceLume } from "./cards";
 import { WATCH_GEOM } from "./watch3d";
 
 export interface RgbaPixels {
@@ -559,11 +559,12 @@ export class RoughLitWordsBatch {
 
   constructor() {
     const whiteUv = this.atlas.fillSolid(WHITE_SLOT.x, WHITE_SLOT.y, WHITE_SLOT.w, WHITE_SLOT.h, 255, 255, 255, 255);
-    const dialUv = this.atlas.blit(watchFaceCard(192, 0, 60), DIAL_SLOT.x, DIAL_SLOT.y, DIAL_SLOT.maxW, DIAL_SLOT.maxH);
+    const initialSecond = watchDialTime(0, 1).second;
+    const dialUv = this.atlas.blit(watchFaceCard(192, initialSecond, 1), DIAL_SLOT.x, DIAL_SLOT.y, DIAL_SLOT.maxW, DIAL_SLOT.maxH);
     this.lumeAtlas.fillSolid(0, 0, 256, 256, 0, 0, 0, 255);
-    this.lumeAtlas.blit(watchFaceLume(192, 0, 60), DIAL_SLOT.x, DIAL_SLOT.y, DIAL_SLOT.maxW, DIAL_SLOT.maxH);
+    this.lumeAtlas.blit(watchFaceLume(192, initialSecond, 1), DIAL_SLOT.x, DIAL_SLOT.y, DIAL_SLOT.maxW, DIAL_SLOT.maxH);
     this.lumeAtlas.flush();
-    this.lastDialSecond = 0;
+    this.lastDialSecond = initialSecond;
 
     // Watch hardware + dial in watch-local coordinates, matching src/ui/watch3d.ts (B569/B594: no strap, flush on WATCH_SEAT).
     const { caseRadiusM, dialRadiusM, dialZM, topZM, strapWidthM, acrossLugsM } = WATCH_GEOM;

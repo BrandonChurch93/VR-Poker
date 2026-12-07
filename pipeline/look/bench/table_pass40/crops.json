@@ -1,0 +1,59 @@
+{
+ "note": "Boxes are [x, y, width, height] in pixels of the 1280x720 seat still (room.v1, rough, hand.before-draw frame 33); each is shown at 3x.",
+ "seat": [
+  {
+   "what": "the player's money and his roll",
+   "box": [
+    320,
+    565,
+    225,
+    125
+   ]
+  },
+  {
+   "what": "Vince's money, his roll and the keys",
+   "box": [
+    335,
+    475,
+    215,
+    110
+   ]
+  },
+  {
+   "what": "Sal's money",
+   "box": [
+    490,
+    420,
+    110,
+    60
+   ]
+  },
+  {
+   "what": "the pot and the dice",
+   "box": [
+    585,
+    475,
+    150,
+    95
+   ]
+  },
+  {
+   "what": "Donnie's money",
+   "box": [
+    785,
+    470,
+    70,
+    75
+   ]
+  },
+  {
+   "what": "the lighter",
+   "box": [
+    905,
+    545,
+    80,
+    80
+   ]
+  }
+ ]
+}

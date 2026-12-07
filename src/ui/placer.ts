@@ -33,8 +33,12 @@ export interface PlacerInput {
   speaker: Box;
   /** Every face that must stay clear: the three men's (the speaker's among them). */
   faces: Box[];
-  /** Additional room boxes captions must not cover (men's hands, held fans, serve landings). */
+  /** Additional room boxes captions must not cover (men's hands, held fans). */
   obstacles?: Box[];
+  /** Lying table props (ranking_card, house_card, pot money, serve landings): cleared first, yielding to player hands/sleeves when crowded (B1309 4). */
+  tableObstacles?: Box[];
+  /** Secondary obstacles (player hands/sleeves): cleared whenever a free slot exists, yielding to faces/cards/obstacles only when crowded (B1255 2, B1318 3). */
+  softObstacles?: Box[];
   /** The player's cards, or null when he has none. */
   cards: Box | null;
   /** Captions already hanging (boxOfPlacement), when two men speak at once: this one keeps off them too. */
@@ -66,6 +70,10 @@ export interface Placement {
   atEdge: boolean;
   /** True when the view had no free place of this size and the place that covers least was taken. */
   forced: boolean;
+  /** True when the chosen place could not clear softObstacles (player hands/sleeves). */
+  softHit?: boolean;
+  /** True when the chosen place cleared faces and player hands/sleeves by relaxing lying table props. */
+  obstacleHit?: boolean;
   /** The card as it lies on the view. */
   rect: Rect;
 }
@@ -181,10 +189,15 @@ export const viewRect = (view: SeatView): Rect => {
 export const overlaps = (a: Rect, b: Rect, margin = 0): boolean => a.x0 < b.x1 + margin && a.x1 > b.x0 - margin && a.y0 < b.y1 + margin && a.y1 > b.y0 - margin;
 export const inside = (a: Rect, outer: Rect, margin = 0): boolean => a.x0 >= outer.x0 + margin && a.x1 <= outer.x1 - margin && a.y0 >= outer.y0 + margin && a.y1 <= outer.y1 - margin;
 
-/** Precomputed image-plane right/up axes in view space for zero-allocation grid projection (B690 2e). */
+/** Precomputed image-plane right/up axes in view and world space for zero-allocation grid projection (B690 2e). */
 interface ViewBasis {
   vrx: number; vry: number; vrz: number;
   vux: number; vuy: number; vuz: number;
+  r00: number; r01: number; r02: number;
+  r10: number; r11: number; r12: number;
+  r20: number; r21: number; r22: number;
+  arx: number; ary: number; arz: number;
+  aux: number; auy: number; auz: number;
 }
 const makeViewBasis = (view: SeatView): ViewBasis => {
   const qx = -view.q[0], qy = -view.q[1], qz = -view.q[2], qw = view.q[3];
@@ -215,6 +228,11 @@ const makeViewBasis = (view: SeatView): ViewBasis => {
     vux: r00 * ux + r01 * uy + r02 * uz,
     vuy: r10 * ux + r11 * uy + r12 * uz,
     vuz: r20 * ux + r21 * uy + r22 * uz,
+    r00, r01, r02,
+    r10, r11, r12,
+    r20, r21, r22,
+    arx: Math.abs(rx), ary: Math.abs(ry), arz: Math.abs(rz),
+    aux: Math.abs(ux), auy: Math.abs(uy), auz: Math.abs(uz),
   };
 };
 
@@ -264,11 +282,30 @@ const hang = (view: SeatView, x: number, y: number, distanceM: number, widthM: n
 
 interface ProjectedInput {
   faces: Rect[];
+  facesBB: Rect | null;
   obstacles: Rect[];
+  obstaclesBB: Rect | null;
+  tableObstacles: Rect[];
+  tableBB: Rect | null;
+  softObstacles: Rect[];
+  softBB: Rect | null;
   taken: Rect[];
   speaker: Rect | null;
   cards: Rect | null;
 }
+
+const unionRects = (list: Rect[]): Rect | null => {
+  if (list.length === 0) return null;
+  let x0 = list[0].x0, y0 = list[0].y0, x1 = list[0].x1, y1 = list[0].y1;
+  for (let i = 1; i < list.length; i++) {
+    const r = list[i];
+    if (r.x0 < x0) x0 = r.x0;
+    if (r.y0 < y0) y0 = r.y0;
+    if (r.x1 > x1) x1 = r.x1;
+    if (r.y1 > y1) y1 = r.y1;
+  }
+  return { x0, y0, x1, y1 };
+};
 
 const projectInput = (input: PlacerInput): ProjectedInput => {
   const { view } = input;
@@ -284,6 +321,20 @@ const projectInput = (input: PlacerInput): ProjectedInput => {
       if (r) obstacles.push(r);
     }
   }
+  const tableObstacles: Rect[] = [];
+  if (input.tableObstacles) {
+    for (const o of input.tableObstacles) {
+      const r = rectOfBox(view, o);
+      if (r) tableObstacles.push(r);
+    }
+  }
+  const softObstacles: Rect[] = [];
+  if (input.softObstacles) {
+    for (const o of input.softObstacles) {
+      const r = rectOfBox(view, o);
+      if (r) softObstacles.push(r);
+    }
+  }
   const taken: Rect[] = [];
   if (input.taken) {
     for (const t of input.taken) {
@@ -293,7 +344,13 @@ const projectInput = (input: PlacerInput): ProjectedInput => {
   }
   return {
     faces,
+    facesBB: unionRects(faces),
     obstacles,
+    obstaclesBB: unionRects(obstacles),
+    tableObstacles,
+    tableBB: unionRects(tableObstacles),
+    softObstacles,
+    softBB: unionRects(softObstacles),
     taken,
     speaker: rectOfBox(view, input.speaker),
     cards: input.cards ? rectOfBox(view, input.cards) : null,
@@ -327,7 +384,16 @@ export const stillGood = (input: PlacerInput, placed: Pick<Placement, "p" | "q" 
   const rect = rectOfPlacement(input.view, placed);
   if (rect === null) return false;
   const edge = viewRect(input.view);
-  return clearOfProjected(edge, projectInput(input), rect, 0);
+  const margin = Math.tan(rad(ui.caption.marginDegrees));
+  if (!inside(rect, edge, margin)) return false;
+  const proj = projectInput(input);
+  if (!clearOfProjected(edge, proj, rect, 0, true, 0)) return false;
+  const br = rectOfBox(input.view, boxOfPlacement(placed));
+  if (br) {
+    for (let i = 0; i < proj.faces.length; i++) if (overlaps(br, proj.faces[i])) return false;
+    if (proj.speaker && overlaps(br, proj.speaker)) return false;
+  }
+  return true;
 };
 
 /** Is a caption hanging at `placed` wholly inside this view, whatever it lies over? */
@@ -342,26 +408,64 @@ export const stillInView = (view: SeatView, placed: Pick<Placement, "p" | "q" | 
  * `room` is more free space kept around the faces, in degrees: asked for when a caption is first hung, so a head that sways does not at once push it away.
  * `edge` is the view rectangle (already inset by `held` degrees when placing a new caption).
  */
-const clearOfProjected = (edge: Rect, proj: ProjectedInput, rect: Rect, room = 0): boolean => {
-  const margin = Math.tan(rad(ui.caption.marginDegrees));
+const BASE_MARGIN = Math.tan(rad(ui.caption.marginDegrees));
+
+const clearOfProjectedFast = (
+  edge: Rect,
+  proj: ProjectedInput,
+  rect: Rect,
+  margin: number,
+  off: number,
+  cardOff: number,
+  checkSoft: boolean,
+  sp: number,
+  checkTable: boolean,
+): boolean => {
   if (!inside(rect, edge, margin)) return false;
-  const off = Math.tan(rad(ui.caption.marginDegrees + room));
-  for (let i = 0; i < proj.faces.length; i++) {
-    if (overlaps(rect, proj.faces[i], off)) return false;
+  if (proj.speaker && overlaps(rect, proj.speaker, off)) return false;
+  if (proj.cards && overlaps(rect, proj.cards, cardOff)) return false;
+  if (proj.facesBB && overlaps(rect, proj.facesBB, off)) {
+    for (let i = 0; i < proj.faces.length; i++) {
+      if (overlaps(rect, proj.faces[i], off)) return false;
+    }
   }
-  for (let i = 0; i < proj.obstacles.length; i++) {
-    if (overlaps(rect, proj.obstacles[i], off)) return false;
+  if (proj.obstaclesBB && overlaps(rect, proj.obstaclesBB, off)) {
+    for (let i = 0; i < proj.obstacles.length; i++) {
+      if (overlaps(rect, proj.obstacles[i], off)) return false;
+    }
+  }
+  if (checkTable && proj.tableBB && overlaps(rect, proj.tableBB, off)) {
+    for (let i = 0; i < proj.tableObstacles.length; i++) {
+      if (overlaps(rect, proj.tableObstacles[i], off)) return false;
+    }
+  }
+  if (checkSoft && proj.softBB && overlaps(rect, proj.softBB, sp)) {
+    for (let i = 0; i < proj.softObstacles.length; i++) {
+      if (overlaps(rect, proj.softObstacles[i], sp)) return false;
+    }
   }
   for (let i = 0; i < proj.taken.length; i++) {
     if (overlaps(rect, proj.taken[i], margin)) return false;
   }
-  if (proj.speaker && overlaps(rect, proj.speaker, off)) return false;
-  if (proj.cards) {
-    // The join (f75ff834): one degree more room off the player's cards when the heads' room is asked for.
-    const cardOff = Math.tan(rad(ui.caption.marginDegrees + (room >= ui.caption.headRoomDegrees ? 1 : 0)));
-    if (overlaps(rect, proj.cards, cardOff)) return false;
-  }
   return true;
+};
+
+const clearOfProjected = (edge: Rect, proj: ProjectedInput, rect: Rect, room = 0, checkSoft = true, softPad?: number, checkTable = true): boolean => {
+  const off = room === 0 ? BASE_MARGIN : Math.tan(rad(ui.caption.marginDegrees + room));
+  const cardOff = room >= ui.caption.headRoomDegrees ? Math.tan(rad(ui.caption.marginDegrees + 1)) : BASE_MARGIN;
+  return clearOfProjectedFast(edge, proj, rect, BASE_MARGIN, off, cardOff, checkSoft, softPad ?? BASE_MARGIN, checkTable);
+};
+
+// Reusable scratch buffers for placeCaption's grid memoization (zero per-call allocation).
+// gridState: 0 = unvisited, 1 = hard-blocked at room=0 / outside bounds, 2 = hard-clear at room=0.
+let gridStateBuf = new Uint8Array(8192);
+let gridDataBuf = new Float64Array(8192 * 5);
+const ensureGridBuf = (n: number): void => {
+  if (n > gridStateBuf.length) {
+    const next = Math.max(n, gridStateBuf.length * 2);
+    gridStateBuf = new Uint8Array(next);
+    gridDataBuf = new Float64Array(next * 5);
+  }
 };
 
 /**
@@ -480,14 +584,177 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
   if (heldBounds.y0 < bounds.y0) heldBounds.y0 = bounds.y0;
   const basis = makeViewBasis(view);
   const tmpRect: Rect = { x0: 0, y0: 0, x1: 0, y1: 0 };
+  const tmpBoxRect: Rect = { x0: 0, y0: 0, x1: 0, y1: 0 };
+  const boxClearsFaces = (x: number, y: number, cM: number): boolean => {
+    const hw = halfWCaps * cM;
+    const hh = halfHCaps * cM;
+    const inv = distanceM / Math.sqrt(x * x + y * y + 1);
+    const vx = x * inv, vy = y * inv, vz = -inv;
+    const hx = basis.arx * hw + basis.aux * hh;
+    const hy = basis.ary * hw + basis.auy * hh;
+    const hz = basis.arz * hw + basis.auz * hh;
+    const dx0 = basis.r00 * hx, dx1 = basis.r01 * hy, dx2 = basis.r02 * hz;
+    const dy0 = basis.r10 * hx, dy1 = basis.r11 * hy, dy2 = basis.r12 * hz;
+    const dz0 = basis.r20 * hx, dz1 = basis.r21 * hy, dz2 = basis.r22 * hz;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    let any = false;
+    for (let i = 0; i < 8; i++) {
+      const sx = (i & 1) === 0 ? -1 : 1;
+      const sy = (i & 2) === 0 ? -1 : 1;
+      const sz = (i & 4) === 0 ? -1 : 1;
+      const cz = -(vz + sx * dz0 + sy * dz1 + sz * dz2);
+      if (cz <= NEAR) continue;
+      any = true;
+      const qx = (vx + sx * dx0 + sy * dx1 + sz * dx2) / cz;
+      const qy = (vy + sx * dy0 + sy * dy1 + sz * dy2) / cz;
+      if (qx < x0) x0 = qx;
+      if (qx > x1) x1 = qx;
+      if (qy < y0) y0 = qy;
+      if (qy > y1) y1 = qy;
+    }
+    if (!any) return true;
+    tmpBoxRect.x0 = x0; tmpBoxRect.y0 = y0; tmpBoxRect.x1 = x1; tmpBoxRect.y1 = y1;
+    for (let i = 0; i < proj.faces.length; i++) if (overlaps(tmpBoxRect, proj.faces[i])) return false;
+    if (proj.speaker && overlaps(tmpBoxRect, proj.speaker)) return false;
+    for (let i = 0; i < proj.taken.length; i++) if (overlaps(tmpBoxRect, proj.taken[i])) return false;
+    return true;
+  };
   const headRoom = input.headRoomDegrees ?? t.headRoomDegrees;
-  for (const [room, edge] of [
-    [headRoom, heldBounds] as const,
-    [headRoom / 2, heldBounds] as const,
-    [0, heldBounds] as const,
-    [headRoom, bounds] as const,
-    [0, bounds] as const,
+  const minHalfW = ((widthM0 / 2) / distanceM) * 0.85;
+  const minHalfH = halfH * 0.85;
+  const gridRange = (lo: number, hi: number, base: number, st: number): [number, number] => {
+    const k0 = Math.max(0, Math.ceil((lo - base) / st));
+    return [base + k0 * st, hi + 1e-9];
+  };
+  const gridIndexRange = (lo: number, hi: number, base: number, st: number): [number, number] => {
+    const k0 = Math.max(0, Math.ceil((lo - base) / st));
+    const k1 = Math.floor((hi + 1e-9 - base) / st);
+    return [k0, k1];
+  };
+  // Lazily memoize each (kx, ky) grid cell's capM + projected rect + hard-clear-at-room=0 flag across all passes.
+  const maxKx = Math.max(0, Math.floor((bounds.x1 - minHalfW + 1e-9 - bounds.x0) / step)) + 1;
+  const maxKy = Math.max(0, Math.floor((bounds.y1 - minHalfH + 1e-9 - bounds.y0) / step)) + 1;
+  const gridStride = maxKx + 1;
+  const gridTotal = gridStride * (maxKy + 1);
+  ensureGridBuf(gridTotal);
+  gridStateBuf.fill(0, 0, gridTotal);
+  const gridState = gridStateBuf;
+  const gridData = gridDataBuf;
+  // gridState bits: 1 = visited, 2 = hard-blocked at room=0 / outside bounds,
+  // 4 = softObstacles-blocked at sp=0, 8 = tableObstacles-blocked at room=0.
+  const loadGridCell = (kx: number, ky: number, x: number, y: number, rejectMask: number): number => {
+    const idx = ky * gridStride + kx;
+    let st = gridState[idx];
+    if (st !== 0) {
+      if ((st & rejectMask) !== 0) return -1;
+      const o = idx * 5;
+      tmpRect.x0 = gridData[o];
+      tmpRect.y0 = gridData[o + 1];
+      tmpRect.x1 = gridData[o + 2];
+      tmpRect.y1 = gridData[o + 3];
+      return gridData[o + 4];
+    }
+    const cM = capAt(x, y);
+    hangRectInto(basis, x, y, distanceM, (input.widthCaps * cM) / 2, (input.heightCaps * cM) / 2, tmpRect);
+    if (!clearOfProjectedFast(bounds, proj, tmpRect, BASE_MARGIN, BASE_MARGIN, BASE_MARGIN, false, BASE_MARGIN, false)) {
+      gridState[idx] = 3;
+      return -1;
+    }
+    st = 1;
+    if (proj.softBB && overlaps(tmpRect, proj.softBB, 0)) {
+      for (let i = 0; i < proj.softObstacles.length; i++) {
+        if (overlaps(tmpRect, proj.softObstacles[i], 0)) {
+          st |= 4;
+          break;
+        }
+      }
+    }
+    if (proj.tableBB && overlaps(tmpRect, proj.tableBB, BASE_MARGIN)) {
+      for (let i = 0; i < proj.tableObstacles.length; i++) {
+        if (overlaps(tmpRect, proj.tableObstacles[i], BASE_MARGIN)) {
+          st |= 8;
+          break;
+        }
+      }
+    }
+    gridState[idx] = st;
+    const o = idx * 5;
+    gridData[o] = tmpRect.x0;
+    gridData[o + 1] = tmpRect.y0;
+    gridData[o + 2] = tmpRect.x1;
+    gridData[o + 3] = tmpRect.y1;
+    gridData[o + 4] = cM;
+    return (st & rejectMask) !== 0 ? -1 : cM;
+  };
+  // Outward-from-(wantX, wantY) 2D grid sweep: finds a low-cost candidate immediately and prunes rows/cols by best.cost.
+  const sweepGrid = (
+    edge: Rect,
+    visitCell: (kx: number, ky: number, x: number, y: number, distCost: number) => void,
+  ): void => {
+    const [ky0, ky1] = gridIndexRange(edge.y0 + minHalfH, edge.y1 - minHalfH, bounds.y0, step);
+    const [kx0, kx1] = gridIndexRange(edge.x0 + minHalfW, edge.x1 - minHalfW, bounds.x0, step);
+    if (ky0 > ky1 || kx0 > kx1) return;
+    const cy = Math.max(ky0, Math.min(ky1, Math.round((wantY - bounds.y0) / step)));
+    const cx = Math.max(kx0, Math.min(kx1, Math.round((wantX - bounds.x0) / step)));
+    const visitRow = (ky: number): boolean => {
+      const y = bounds.y0 + ky * step;
+      const dy = y - wantY;
+      const dyCost = dy > 0 ? dy * 2.5 : -dy;
+      if (best && dyCost >= best.cost) return false;
+      const xCenter = bounds.x0 + cx * step;
+      const dxCenter = Math.abs(xCenter - wantX) * 1.25;
+      if (!best || dyCost + dxCenter < best.cost) {
+        visitCell(cx, ky, xCenter, y, dyCost + dxCenter);
+      }
+      for (let d = 1; ; d++) {
+        let anyX = false;
+        const kl = cx - d;
+        if (kl >= kx0) {
+          const xl = bounds.x0 + kl * step;
+          const dc = dyCost + Math.abs(xl - wantX) * 1.25;
+          if (!best || dc < best.cost) {
+            anyX = true;
+            visitCell(kl, ky, xl, y, dc);
+          }
+        }
+        const kr = cx + d;
+        if (kr <= kx1) {
+          const xr = bounds.x0 + kr * step;
+          const dc = dyCost + Math.abs(xr - wantX) * 1.25;
+          if (!best || dc < best.cost) {
+            anyX = true;
+            visitCell(kr, ky, xr, y, dc);
+          }
+        }
+        if (!anyX) break;
+      }
+      return true;
+    };
+    visitRow(cy);
+    for (let d = 1; ; d++) {
+      let anyY = false;
+      // Downward first (cheaper per unit than upward).
+      const kd = cy - d;
+      if (kd >= ky0 && visitRow(kd)) anyY = true;
+      const ku = cy + d;
+      if (ku <= ky1 && visitRow(ku)) anyY = true;
+      if (!anyY) break;
+    }
+  };
+  const halfSoftPad = Math.tan(rad(ui.caption.marginDegrees / 2));
+  const cardOffWithHeadRoom = Math.tan(rad(ui.caption.marginDegrees + 1));
+  for (const [room, edge, softPad] of [
+    [headRoom, heldBounds, undefined] as const,
+    [headRoom / 2, heldBounds, undefined] as const,
+    [0, heldBounds, undefined] as const,
+    [headRoom, bounds, undefined] as const,
+    [0, bounds, undefined] as const,
+    [0, bounds, halfSoftPad] as const,
   ]) {
+    if (softPad !== undefined && proj.softObstacles.length === 0) continue;
+    const off = room === 0 ? BASE_MARGIN : Math.tan(rad(ui.caption.marginDegrees + room));
+    const cardOff = room >= ui.caption.headRoomDegrees ? cardOffWithHeadRoom : BASE_MARGIN;
+    const sp = softPad ?? BASE_MARGIN;
     const tryAt = (x: number, y: number) => {
       const dx = Math.abs(x - wantX);
       const dy = y - wantY;
@@ -495,16 +762,135 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
       const cost = dx * 1.25 + (dy > 0 ? dy * 2.5 : -dy);
       if (best && cost >= best.cost) return;
       const cM = capAt(x, y);
-      if (clearOfProjected(edge, proj, hangRectInto(basis, x, y, distanceM, (input.widthCaps * cM) / 2, (input.heightCaps * cM) / 2, tmpRect), room)) best = { cost, x, y };
+      if (
+        clearOfProjectedFast(edge, proj, hangRectInto(basis, x, y, distanceM, (input.widthCaps * cM) / 2, (input.heightCaps * cM) / 2, tmpRect), BASE_MARGIN, off, cardOff, true, sp, true) &&
+        boxClearsFaces(x, y, cM)
+      ) {
+        best = { cost, x, y };
+      }
     };
     tryAt(wantX, wantY - Math.tan(rad(room)));
     if (!best) {
-      for (let y = bounds.y0; y <= bounds.y1 + 1e-9; y += step) for (let x = bounds.x0; x <= bounds.x1 + 1e-9; x += step) tryAt(x, y);
+      sweepGrid(edge, (kx, ky, x, y, cost) => {
+        if (best && cost >= best.cost) return;
+        const cM = loadGridCell(kx, ky, x, y, 14);
+        if (cM < 0) return;
+        if (clearOfProjectedFast(edge, proj, tmpRect, BASE_MARGIN, off, cardOff, true, sp, true) && boxClearsFaces(x, y, cM)) {
+          best = { cost, x, y };
+        }
+      });
       // And the rows and columns through the first choice, so a place straight under or beside it is found exactly.
-      for (let y = bounds.y0; y <= bounds.y1 + 1e-9; y += step / 2) tryAt(wantX, y);
-      for (let x = bounds.x0; x <= bounds.x1 + 1e-9; x += step / 2) tryAt(x, wantY);
+      const [yStart2, yEnd2] = gridRange(edge.y0 + minHalfH, edge.y1 - minHalfH, bounds.y0, step / 2);
+      const [xStart2, xEnd2] = gridRange(edge.x0 + minHalfW, edge.x1 - minHalfW, bounds.x0, step / 2);
+      if (wantX >= edge.x0 + minHalfW && wantX <= edge.x1 - minHalfW) {
+        for (let y = yStart2; y <= yEnd2; y += step / 2) tryAt(wantX, y);
+      }
+      if (wantY >= edge.y0 + minHalfH && wantY <= edge.y1 - minHalfH) {
+        for (let x = xStart2; x <= xEnd2; x += step / 2) tryAt(x, wantY);
+      }
     }
     if (best) break;
+  }
+  const shared = (a: Rect, b: Rect, pad = 0) =>
+    Math.max(0, Math.min(a.x1, b.x1 + pad) - Math.max(a.x0, b.x0 - pad)) *
+    Math.max(0, Math.min(a.y1, b.y1 + pad) - Math.max(a.y0, b.y0 - pad));
+  // B1309 (4): If no slot clears both lying table props and player hands/sleeves, keep faces,
+  // men's hands/fans, player cards, taken captions, AND player hands/sleeves strictly clear (0 px overlap)
+  // by relaxing only tableObstacles.
+  let obstacleHit = false;
+  if (!best && proj.softObstacles.length > 0 && proj.tableObstacles.length > 0) {
+    const obsMargin = BASE_MARGIN;
+    for (const [room, edge, sp] of [
+      [headRoom, heldBounds, undefined] as const,
+      [headRoom / 2, heldBounds, undefined] as const,
+      [headRoom, bounds, undefined] as const,
+      [headRoom / 2, bounds, undefined] as const,
+      [headRoom / 2, bounds, halfSoftPad] as const,
+      [headRoom / 2, bounds, 0] as const,
+    ]) {
+      const off = room === 0 ? BASE_MARGIN : Math.tan(rad(ui.caption.marginDegrees + room));
+      const cardOff = room >= ui.caption.headRoomDegrees ? cardOffWithHeadRoom : BASE_MARGIN;
+      const spVal = sp ?? BASE_MARGIN;
+      sweepGrid(edge, (kx, ky, x, y, distCost) => {
+        if (best && distCost >= best.cost) return;
+        const cM = loadGridCell(kx, ky, x, y, 6);
+        if (cM < 0) return;
+        if (!clearOfProjectedFast(edge, proj, tmpRect, BASE_MARGIN, off, cardOff, true, spVal, false)) return;
+        const edgePenalty = inside(tmpRect, heldBounds, obsMargin) ? 0 : 20;
+        if (best && edgePenalty + distCost >= best.cost) return;
+        const area = Math.max(1e-12, (tmpRect.x1 - tmpRect.x0) * (tmpRect.y1 - tmpRect.y0));
+        let o = 0;
+        for (let i = 0; i < proj.tableObstacles.length; i++) o += shared(tmpRect, proj.tableObstacles[i]);
+        const cost = edgePenalty + (o / area) * 15 + distCost;
+        if (best && cost >= best.cost) return;
+        if (boxClearsFaces(x, y, cM)) best = { cost, x, y };
+      });
+      if (best) {
+        obstacleHit = true;
+        break;
+      }
+    }
+  }
+  const softHit = !best && proj.softObstacles.length > 0;
+  // If no slot clears both hard obstacles (with headRoom/heldBounds) and softObstacles (player hands/sleeves),
+  // keep faces, men's hands/fans, cards, taken, and heldBounds strictly clear with headRoom before falling back
+  // to the 0-room / 0-edge pass (B1255 2, B1318 3, B1339 4).
+  if (!best && proj.softObstacles.length > 0) {
+    const softMargin = BASE_MARGIN;
+    for (const [room, edge] of [
+      [headRoom, heldBounds] as const,
+      [headRoom / 2, heldBounds] as const,
+      [0, bounds] as const,
+    ]) {
+      const off = room === 0 ? BASE_MARGIN : Math.tan(rad(ui.caption.marginDegrees + room));
+      const cardOff = room >= ui.caption.headRoomDegrees ? cardOffWithHeadRoom : BASE_MARGIN;
+      const evalSoft = (x: number, y: number, cM: number, distCost: number) => {
+        if (!clearOfProjectedFast(edge, proj, tmpRect, BASE_MARGIN, off, cardOff, false, BASE_MARGIN, true)) return;
+        const edgePenalty = inside(tmpRect, heldBounds, softMargin) ? 0 : 20;
+        if (best && edgePenalty + distCost >= best.cost) return;
+        const area = Math.max(1e-12, (tmpRect.x1 - tmpRect.x0) * (tmpRect.y1 - tmpRect.y0));
+        let s = 0;
+        for (let i = 0; i < proj.softObstacles.length; i++) s += shared(tmpRect, proj.softObstacles[i]);
+        const cost = edgePenalty + (s / area) * 15 + distCost;
+        if (best && cost >= best.cost) return;
+        if (boxClearsFaces(x, y, cM)) best = { cost, x, y };
+      };
+      sweepGrid(edge, (kx, ky, x, y, distCost) => {
+        if (best && distCost >= best.cost) return;
+        const cM = loadGridCell(kx, ky, x, y, 10);
+        if (cM < 0) return;
+        evalSoft(x, y, cM, distCost);
+      });
+      const trySoftDirect = (x: number, y: number) => {
+        const dx = Math.abs(x - wantX);
+        const dy = y - wantY;
+        const distCost = dx * 1.25 + (dy > 0 ? dy * 2.5 : -dy);
+        if (best && distCost >= best.cost) return;
+        const cM = capAt(x, y);
+        hangRectInto(basis, x, y, distanceM, (input.widthCaps * cM) / 2, (input.heightCaps * cM) / 2, tmpRect);
+        evalSoft(x, y, cM, distCost);
+      };
+      const [yStart2, yEnd2] = gridRange(edge.y0 + minHalfH, edge.y1 - minHalfH, bounds.y0, step / 2);
+      const [xStart2, xEnd2] = gridRange(edge.x0 + minHalfW, edge.x1 - minHalfW, bounds.x0, step / 2);
+      if (wantX >= edge.x0 + minHalfW && wantX <= edge.x1 - minHalfW) {
+        for (let y = yStart2; y <= yEnd2; y += step / 2) trySoftDirect(wantX, y);
+      }
+      if (wantY >= edge.y0 + minHalfH && wantY <= edge.y1 - minHalfH) {
+        for (let x = xStart2; x <= xEnd2; x += step / 2) trySoftDirect(x, wantY);
+      }
+      if (best) break;
+    }
+  }
+  if (!best) {
+    // Plain [0, bounds] pass when no softObstacles were supplied (or trySoft found nothing).
+    sweepGrid(bounds, (kx, ky, x, y, cost) => {
+      if (best && cost >= best.cost) return;
+      const cM = loadGridCell(kx, ky, x, y, 10);
+      if (cM < 0) return;
+      if (clearOfProjectedFast(bounds, proj, tmpRect, BASE_MARGIN, BASE_MARGIN, BASE_MARGIN, false, BASE_MARGIN, true) && boxClearsFaces(x, y, cM)) {
+        best = { cost, x, y };
+      }
+    });
   }
   const forced = !best;
   if (!best) {
@@ -512,34 +898,62 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
     // would lie over, as a share of the card's own area on the view.
     const allFaces = proj.speaker ? [...proj.faces, proj.speaker] : proj.faces;
     const cardsList = proj.cards ? [proj.cards] : [];
-    const shared = (a: Rect, b: Rect) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
+    const margin = BASE_MARGIN;
+    const faceBoxPad = Math.max(margin, 0.08);
+    const over = (r: Rect, area: number, list: Rect[], pad = 0) => {
+      let m = 0;
+      for (let i = 0; i < list.length; i++) {
+        const sArea = shared(r, list[i], pad);
+        if (sArea > m) m = sArea;
+      }
+      return m / area;
+    };
+    const sumOver = (r: Rect, area: number, list: Rect[]) => {
+      let s = 0;
+      for (let i = 0; i < list.length; i++) s += shared(r, list[i]);
+      return s / area;
+    };
     const weigh = (x: number, y: number) => {
+      const dx = Math.abs(x - wantX);
+      const dy = y - wantY;
+      const farCost = (dx * 1.25 + (dy > 0 ? dy * 2.5 : -dy)) * t.forced.far;
+      if (best && farCost >= best.cost) return;
       const cM = capAt(x, y);
       const r = hangRectInto(basis, x, y, distanceM, (input.widthCaps * cM) / 2, (input.heightCaps * cM) / 2, tmpRect);
       const area = Math.max(1e-12, (r.x1 - r.x0) * (r.y1 - r.y0));
-      const over = (list: Rect[]) => {
-        let m = 0;
-        for (let i = 0; i < list.length; i++) {
-          const sArea = shared(r, list[i]);
-          if (sArea > m) m = sArea;
-        }
-        return m / area;
-      };
       const outside = 1 - shared(r, bounds) / area;
-      const dx = Math.abs(x - wantX);
-      const dy = y - wantY;
-      const cost =
-        outside * t.forced.outside +
-        over(allFaces) * t.forced.face +
-        over(proj.obstacles) * 25 +
-        over(cardsList) * t.forced.cards +
-        over(proj.taken) * t.forced.taken +
-        (dx * 1.25 + (dy > 0 ? dy * 2.5 : -dy)) * t.forced.far;
-      if (!best || cost < best.cost) best = { cost, x, y };
+      // View bounds strictly win first, then faces (with margin and 3D AABB clearance), then cards, then taken captions, then hard obstacles, then soft obstacles.
+      const faceOver = over(r, area, allFaces);
+      const faceNear = over(r, area, allFaces, margin);
+      const faceBoxNear = over(r, area, allFaces, faceBoxPad);
+      const cardsOver = over(r, area, cardsList);
+      const cardsNear = over(r, area, cardsList, margin);
+      const takenOver = over(r, area, proj.taken);
+      let cost =
+        (outside > 1e-6 ? 5000 : 0) +
+        outside * t.forced.outside * 100 +
+        (faceOver > 0 ? 1000 : 0) +
+        faceOver * t.forced.face * 10 +
+        (faceNear > 0 ? 500 : 0) +
+        faceNear * t.forced.face * 5 +
+        (faceBoxNear > 0 ? 250 : 0) +
+        faceBoxNear * t.forced.face * 2 +
+        (cardsOver > 0 ? 300 : 0) +
+        cardsOver * t.forced.cards +
+        (cardsNear > 0 ? 150 : 0) +
+        cardsNear * t.forced.cards +
+        (takenOver > 0 ? 800 : 0) +
+        takenOver * 400 +
+        sumOver(r, area, proj.obstacles) * 30 +
+        sumOver(r, area, proj.softObstacles) * 10 +
+        farCost;
+      if (!best || cost < best.cost) {
+        if ((faceOver === 0 || takenOver === 0) && !boxClearsFaces(x, y, cM)) cost += 2000;
+        if (!best || cost < best.cost) best = { cost, x, y };
+      }
     };
     // The card's middle is kept far enough inside the view for the whole card to be in it, where the view is big enough.
     const halfW = widthM0 / 2 / distanceM;
-    const margin = Math.tan(rad(t.marginDegrees));
     const x0 = Math.min(0, bounds.x0 + halfW + margin);
     const x1 = Math.max(0, bounds.x1 - halfW - margin);
     const y0 = Math.min(0, bounds.y0 + halfH + margin);
@@ -576,6 +990,8 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
     distanceM,
     atEdge: !inView,
     forced,
+    softHit,
+    obstacleHit,
     rect: hung.rect,
   };
 };

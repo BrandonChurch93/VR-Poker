@@ -39,9 +39,11 @@ describe("built-eye cornea catchlight (B532)", () => {
     expect(out).toContain("uniform mat4 modelViewMatrix;");
     expect(out).toContain("RE_Direct( wEyeLight, geometryPosition, wCornea, geometryViewDir, wCornea, wWet, reflectedLight );");
     expect(out).toContain("reflectedLight.directDiffuse = wGiven;");
+    expect(out).toContain("clearcoatSpecularDirect = vec3( 0.0 );");
+    expect(out).toContain("float wKnee =");
   });
 
-  it("tags single-mesh and multi-primitive eyeball_L/eyeball_R nodes once, skips W_EYE_OWN_POINT and non-eyeball meshes", () => {
+  it("tags single-mesh, multi-primitive, and .001-suffixed eyeball_L/eyeball_R nodes once, skips W_EYE_OWN_POINT and non-eyeball meshes", () => {
     const scene = new THREE.Group();
     const head = new THREE.Group();
     // Multi-primitive eyeball_L (like Sal & Vince GLBs)
@@ -51,6 +53,10 @@ describe("built-eye cornea catchlight (B532)", () => {
     const matIris = new THREE.MeshPhysicalMaterial({ name: "clay_iris", roughness: 0.05, clearcoat: 1 });
     eyeL.add(new THREE.Mesh(new THREE.SphereGeometry(0.02, 8, 8), matSclera));
     eyeL.add(new THREE.Mesh(new THREE.SphereGeometry(0.02, 8, 8), matIris));
+    // Blender-suffixed eyeball_L.001 (like sal-head.rough.glb)
+    const matRoughSal = new THREE.MeshStandardMaterial({ name: "clay_eye_atlas", roughness: 0.1 });
+    const eyeLRough = new THREE.Mesh(new THREE.SphereGeometry(0.02, 8, 8), matRoughSal);
+    eyeLRough.name = "eyeball_L.001";
     // Single-mesh eyeball_R (like Donnie GLB)
     const matDonnie = new THREE.MeshPhysicalMaterial({ name: "donnie_clay_eye", roughness: 0.05, clearcoat: 1 });
     const eyeR = new THREE.Mesh(new THREE.SphereGeometry(0.02, 8, 8), matDonnie);
@@ -64,7 +70,7 @@ describe("built-eye cornea catchlight (B532)", () => {
     const matSkin = new THREE.MeshStandardMaterial({ name: "clay_head" });
     const skin = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 0.1), matSkin);
     skin.name = "head";
-    head.add(eyeL, eyeR, ownEye, skin);
+    head.add(eyeL, eyeLRough, eyeR, ownEye, skin);
     scene.add(head);
 
     const lights = buildLights(scene, [1.2, 2.0, -1.9]);
@@ -72,12 +78,13 @@ describe("built-eye cornea catchlight (B532)", () => {
 
     expect(matSclera.customProgramCacheKey()).toContain("world.eye-point.");
     expect(matIris.customProgramCacheKey()).toContain("world.eye-point.");
+    expect(matRoughSal.customProgramCacheKey()).toContain("world.eye-point.");
     expect(matDonnie.customProgramCacheKey()).toContain("world.eye-point.");
     expect(matOwn.customProgramCacheKey()).not.toContain("world.eye-point.");
     expect(matSkin.customProgramCacheKey()).not.toContain("world.eye-point.");
 
     // Idempotent on second scan
-    const seen = new WeakSet<THREE.Material>([matSclera, matIris, matDonnie, matOwn]);
+    const seen = new WeakSet<THREE.Material>([matSclera, matIris, matRoughSal, matDonnie, matOwn]);
     expect(tagBuiltEyes(scene, lights.eyePoint, eyesPointConfig(), seen)).toBe(0);
   });
 

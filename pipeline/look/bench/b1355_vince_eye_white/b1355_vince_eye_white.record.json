@@ -1,0 +1,110 @@
+{
+  "ruling": "B1355 (4) / B1377 (6)",
+  "constant": "VINCE_EYE_SCLERA_FILL",
+  "value": [
+    0.91,
+    0.39,
+    0.28
+  ],
+  "v1_target_box_2720x1530": [
+    473,
+    552,
+    481,
+    555
+  ],
+  "v1_target_pixels": 24,
+  "v1_target_rgb": [
+    224.2,
+    153.8,
+    124.5
+  ],
+  "rest_box_1280x720": [
+    162,
+    182,
+    174,
+    185
+  ],
+  "eye_point_box_1280x720": [
+    176,
+    177,
+    191,
+    189
+  ],
+  "measurements": {
+    "rest_rough": {
+      "before_rgb": [
+        97.6,
+        68.0,
+        46.2
+      ],
+      "after_rgb": [
+        222.0,
+        152.4,
+        121.8
+      ],
+      "vs_v1": [
+        -2.2,
+        -1.3,
+        -2.8
+      ],
+      "max_abs_vs_v1": 2.8
+    },
+    "rest_film": {
+      "before_rgb": [
+        99.2,
+        69.4,
+        47.1
+      ],
+      "after_rgb": [
+        224.6,
+        155.2,
+        124.4
+      ],
+      "vs_v1": [
+        0.3,
+        1.4,
+        -0.1
+      ],
+      "max_abs_vs_v1": 1.4
+    },
+    "laugh_rough": {
+      "before_rgb": [
+        83.1,
+        56.1,
+        37.6
+      ],
+      "after_rgb": [
+        212.1,
+        140.7,
+        111.2
+      ],
+      "vs_v1": [
+        -12.2,
+        -13.1,
+        -13.4
+      ],
+      "max_abs_vs_v1": 13.4
+    },
+    "laugh_film": {
+      "before_rgb": [
+        87.7,
+        58.4,
+        39.3
+      ],
+      "after_rgb": [
+        211.4,
+        140.4,
+        110.8
+      ],
+      "vs_v1": [
+        -12.9,
+        -13.4,
+        -13.8
+      ],
+      "max_abs_vs_v1": 13.8
+    }
+  },
+  "proof_jpg": "pipeline/look/bench/b1355_vince_eye_white/b1355_vince_eye_white.jpg",
+  "proof_bytes": 422326,
+  "proof_sha256": "33baafa65be94418595800d7d753cc60e7981420060d04d3397e294c11bc96f4"
+}

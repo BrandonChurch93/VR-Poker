@@ -1,0 +1,33 @@
+{
+ "size": [
+  1360,
+  765
+ ],
+ "band": "B - R >= 18, B - G >= 8, G - R >= 5, columns 680 to 1079, rows 380 down",
+ "stills": {
+  "a": {
+   "pixels": 18438,
+   "box": [
+    858,
+    601,
+    1079,
+    764
+   ],
+   "lowestRow": 764,
+   "onTheBottom40Rows": 5759,
+   "rowsWithAny": 164
+  },
+  "b": {
+   "pixels": 5824,
+   "box": [
+    786,
+    449,
+    889,
+    602
+   ],
+   "lowestRow": 602,
+   "onTheBottom40Rows": 0,
+   "rowsWithAny": 153
+  }
+ }
+}

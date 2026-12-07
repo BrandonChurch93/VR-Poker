@@ -1,0 +1,166 @@
+{
+  "made": "Dec 6, 2026, 2:15 AM MT",
+  "agent": "hands_unit_twentyfive",
+  "commit": "4d6c2ae2867306e26b2c135c1d45ba1afe0a6518",
+  "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+  "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "the hands' fixed test view house_look_right",
+  "marks": null,
+  "tier": "rough",
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "frame": 0,
+  "handsDir": "/tmp/wp/wt2/public/models/hands",
+  "smallShadows": false,
+  "sleeve": "as the shot says",
+  "view": "house_look_right",
+  "page": "seat",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.8999999999999999
+    ],
+    "aim": [
+      0.10212429644331045,
+      0.982,
+      0.430228236360772
+    ],
+    "fov": 23.333333333333332
+  },
+  "mmPerPx": null,
+  "note": "the right hand alone: the house card held up to look, from the player's eyes at 3x",
+  "hands": [
+    {
+      "side": "right",
+      "wrist": {
+        "p": [
+          0.1,
+          0.91,
+          0.44
+        ],
+        "q": [
+          -0.07553746765215108,
+          -0.7030605172961288,
+          0.7030605172961288,
+          -0.07553746765215108
+        ]
+      },
+      "pinch": 0,
+      "curl": [
+        0.463,
+        0.124,
+        0.112,
+        0.125,
+        0.187
+      ],
+      "around": 0,
+      "grip": "house_card",
+      "gripName": "pinch",
+      "tipErrs": {
+        "thumb-tip": 0,
+        "index-finger-tip": 0,
+        "middle-finger-tip": 0,
+        "ring-finger-tip": 0,
+        "pinky-finger-tip": 0
+      },
+      "inside": [
+        {
+          "thing": "house_card",
+          "deepestMm": 0,
+          "pointsOver1mm": 0,
+          "pointsWithin20mm": 2494
+        }
+      ],
+      "joints": {
+        "wrist": [
+          0.1,
+          0.91,
+          0.44
+        ],
+        "thumb-tip": [
+          0.12557,
+          0.99723,
+          0.47622
+        ],
+        "index-finger-tip": [
+          0.1299,
+          1.04166,
+          0.46251
+        ],
+        "middle-finger-tip": [
+          0.10529,
+          1.0528,
+          0.45802
+        ],
+        "ring-finger-tip": [
+          0.08106,
+          1.04116,
+          0.45182
+        ],
+        "pinky-finger-tip": [
+          0.05923,
+          1.01918,
+          0.44632
+        ],
+        "middle-finger-phalanx-proximal": [
+          0.10879,
+          0.982,
+          0.44191
+        ]
+      }
+    }
+  ],
+  "things": [
+    {
+      "kind": "house_card",
+      "shape": "box",
+      "size": [
+        0.19,
+        0.001,
+        0.125
+      ],
+      "pose": {
+        "p": [
+          0.09457602774055904,
+          1.042157618460517,
+          0.46495027239342845
+        ],
+        "q": [
+          -0.7388923417610948,
+          0.0714806205762605,
+          -0.07938727177975202,
+          -0.6653016528223915
+        ]
+      }
+    }
+  ],
+  "stats": {
+    "calls": 63,
+    "triangles": 136484,
+    "points": 0,
+    "lines": 0,
+    "samples": 1,
+    "geometries": 77,
+    "textures": 127,
+    "programs": 66,
+    "perSample": {
+      "calls": 61,
+      "triangles": 136480
+    }
+  },
+  "seconds": 11.9,
+  "tablesOwnCards": null,
+  "kept_as": "JPEG at quality 90 (ruling B908, 3b): no number in this record is read from the picture's pixels",
+  "png_sha256": "61dd5a29fbf4ced7ee463ea4b613e0cdf1e40205947054356ea3daeb9e610166",
+  "drawn_from": "scratch merge 4d6c2ae2867306e26b2c135c1d45ba1afe0a6518, never pushed: the heads' branch origin/agent/tripo-heads-in-game at 27e6db8a918a37704a202d28ba514a9cf03e0b47 with the hands' ac0c6ec8e4eaf80f4d1d3bd502252d279e2356b3 merged onto it (ruling B1181); nothing changed in the tree"
+}

@@ -1,0 +1,38 @@
+// The loop added below the head of tests/hands.fuzz.test.ts (everything above its first describe) to read the 24 seeds.
+describe("the 24 seeds, both measures, both ways", () => {
+  it("reads the least clearance", () => {
+    const rows: string[] = [];
+    for (const hover of [false, true]) {
+      for (let seed = 1490; seed <= 1513; seed++) {
+        const was = HOVER.onArm;
+        HOVER.onArm = hover;
+        try {
+          const source = createFuzzSource(seed);
+          const engine = createEngine({ seed: 15, config, systems: [handsSystem(tablePort), tableSystem], source });
+          setPictureTOnce(engine.world);
+          const least = { old: { mm: Infinity, at: "" }, drawn: { mm: Infinity, at: "" } };
+          let firstOld = "", firstDrawn = "";
+          for (let t = 0; t < 500; t++) {
+            if (t % 60 === 40) engine.world.ui.helpOpen = (t / 60) % 2 === 0;
+            engine.step(1);
+            const w = engine.world;
+            for (const side of HAND_SIDES) {
+              const h = w.hands[side];
+              const o = leastTableClearance("", side, h.wrist, h.pinch, h.curl, 0);
+              const d = leastTableClearance("", side, h.wrist, h.pinch, h.curl, aroundOf(w, side));
+              if (o && o.mm < least.old.mm) least.old = { mm: o.mm, at: `${o.name} ${side} tick ${t}` };
+              if (d && d.mm < least.drawn.mm) least.drawn = { mm: d.mm, at: `${d.name} ${side} tick ${t}` };
+              if (o && o.mm < -0.05 && !firstOld) firstOld = `${o.name} ${side} tick ${t} ${o.mm.toFixed(2)}`;
+              if (d && d.mm < -0.05 && !firstDrawn) firstDrawn = `${d.name} ${side} tick ${t} ${d.mm.toFixed(2)}`;
+            }
+          }
+          rows.push(`ROW ${hover ? "on" : "off"} ${seed} old ${least.old.mm.toFixed(3)} (${least.old.at})${firstOld ? " FAILS first " + firstOld : ""} | drawn ${least.drawn.mm.toFixed(3)} (${least.drawn.at})${firstDrawn ? " FAILS first " + firstDrawn : ""}`);
+        } finally {
+          HOVER.onArm = was;
+        }
+      }
+    }
+    console.log(rows.join("\n"));
+    expect(rows.length).toBe(48);
+  }, 600000);
+});

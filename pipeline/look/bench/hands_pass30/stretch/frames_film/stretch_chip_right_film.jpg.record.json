@@ -1,0 +1,173 @@
+{
+ "made": "Dec 5, 2026, 5:01 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "304eca9ba7c014d35fa2dfe692e8438589861573",
+ "what": "the film tier: the right hand alone: a chip pinched, carried over the felt; the player's own eyes, 3x, aimed at the knuckles. The frame whole, 2720x1530, as run_views.ts drew it; JPEG at quality 90 of the PNG whose sha256 is below; no number is read from this file's pixels. No man's head is in the frame (looked at whole). The draws and triangles under stats count the whole room with the old heads in it, out of the frame: old head.",
+ "command": "run_views.ts --out out/work/... --tier film --only stretch_chip_right",
+ "renderMade": "Dec 5, 2026, 5:01 PM MT",
+ "pngSha256": "0741d239d1033dcfd6e91e7a7ca579d22a9e499c1ad43618f27e3228eaaeaca4",
+ "tier": "film",
+ "preset": "hand.before-draw",
+ "seed": 1987,
+ "view": "stretch_chip_right",
+ "page": "seat",
+ "camera": {
+  "place": [
+   0,
+   1.2,
+   0.8999999999999999
+  ],
+  "aim": [
+   0.1564627342426462,
+   0.8729540444973531,
+   0.3767352640298474
+  ],
+  "fov": 23.333333333333332
+ },
+ "configSha256": "a1cae07c143da5978627f3e432f77611961781637d32a01e8b95d0e78ee94418",
+ "lookSha256": "4620080c7905fcd614aea6bcc9a0447cd4cb5890600685c2f30eda9143dc9de9",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "hands": [
+  {
+   "side": "right",
+   "wrist": {
+    "p": [
+     0.16667675624722586,
+     0.8523067881798936,
+     0.44567991256076017
+    ],
+    "q": [
+     0.074727188238496,
+     0.07326636645226342,
+     -0.005505303801539251,
+     0.994493629197746
+    ]
+   },
+   "pinch": 0,
+   "curl": [
+    0.46,
+    0.52,
+    0.9,
+    0.9,
+    0.9
+   ],
+   "around": 0,
+   "grip": "chip",
+   "gripName": "pinch",
+   "tipErrs": {
+    "thumb-tip": 0,
+    "index-finger-tip": 0,
+    "middle-finger-tip": 0,
+    "ring-finger-tip": 0,
+    "pinky-finger-tip": 0
+   },
+   "inside": [
+    {
+     "thing": "chip",
+     "deepestMm": 1.69,
+     "pointsOver1mm": 106,
+     "pointsWithin20mm": 11270,
+     "deepestInHandMm": [
+      -32.4,
+      -41.4,
+      -91.5
+     ],
+     "deepestAtRestMm": [
+      -33.7,
+      -10.2,
+      -126.8
+     ],
+     "deepestBone": "index-finger-phalanx-distal",
+     "pointsOver1mmByBone": {
+      "index-finger-phalanx-distal": 75,
+      "middle-finger-phalanx-intermediate": 31
+     }
+    }
+   ],
+   "joints": {
+    "wrist": [
+     0.16668,
+     0.85231,
+     0.44568
+    ],
+    "thumb-tip": [
+     0.12073,
+     0.83604,
+     0.36073
+    ],
+    "index-finger-tip": [
+     0.11874,
+     0.81902,
+     0.34401
+    ],
+    "middle-finger-tip": [
+     0.15054,
+     0.80906,
+     0.38222
+    ],
+    "ring-finger-tip": [
+     0.16856,
+     0.81775,
+     0.37942
+    ],
+    "pinky-finger-tip": [
+     0.18898,
+     0.83323,
+     0.37344
+    ],
+    "middle-finger-phalanx-proximal": [
+     0.14734,
+     0.86307,
+     0.37658
+    ]
+   }
+  }
+ ],
+ "things": [
+  {
+   "kind": "chip",
+   "shape": "disc",
+   "size": [
+    0.039,
+    0.0034,
+    0.039
+   ],
+   "pose": {
+    "p": [
+     0.12,
+     0.82,
+     0.36
+    ],
+    "q": [
+     0.05121042166443291,
+     -0.37952062326611014,
+     0.9234571955325189,
+     0.023841083194128882
+    ]
+   }
+  }
+ ],
+ "stats": {
+  "calls": 2662,
+  "triangles": 14669080,
+  "points": 0,
+  "lines": 0,
+  "samples": 16,
+  "geometries": 143,
+  "textures": 162,
+  "programs": 93,
+  "perSample": {
+   "calls": 165.3125,
+   "triangles": 916815.375
+  }
+ },
+ "seconds": 176.7
+}

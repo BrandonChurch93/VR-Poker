@@ -5,7 +5,7 @@
 import * as THREE from "three";
 import type { Ctx, FrameInfo, Stage, World } from "../core/world";
 import { WATCH_SEAT, watchSeat } from "../hands/watch-seat";
-import { watchFaceCard, watchFaceLume } from "./cards";
+import { watchDialTime, watchFaceCard, watchFaceLume } from "./cards";
 import { helpOnWrist } from "./help";
 
 /** Exact watch geometry in watch-local metres derived from WATCH_SEAT (shared by film and rough tiers). */
@@ -170,10 +170,10 @@ export const buildWatch3D = (stage: Stage, ctx: Ctx): Watch3D => {
   const WATCH_LUME_FLOOR = 0.16;
 
   const updateDial = (tick: number) => {
-    const sec = Math.floor(Math.max(0, tick) / Math.max(1, ctx.clock.tickHz));
-    if (sec === lastSec && dialTex && lumeTex) return;
-    lastSec = sec;
-    const pixels = watchFaceCard(dialSize, sec * ctx.clock.tickHz, ctx.clock.tickHz);
+    const { second } = watchDialTime(tick, ctx.clock.tickHz);
+    if (second === lastSec && dialTex && lumeTex) return;
+    lastSec = second;
+    const pixels = watchFaceCard(dialSize, second, 1);
     const next = new THREE.DataTexture(pixels.data, pixels.width, pixels.height, THREE.RGBAFormat, THREE.UnsignedByteType);
     next.colorSpace = THREE.SRGBColorSpace;
     next.magFilter = THREE.LinearFilter;
@@ -185,7 +185,7 @@ export const buildWatch3D = (stage: Stage, ctx: Ctx): Watch3D => {
     dialTex = next;
     dialMat.map = dialTex;
 
-    const lumePixels = watchFaceLume(dialSize, sec * ctx.clock.tickHz, ctx.clock.tickHz);
+    const lumePixels = watchFaceLume(dialSize, second, 1);
     const nextLume = new THREE.DataTexture(lumePixels.data, lumePixels.width, lumePixels.height, THREE.RGBAFormat, THREE.UnsignedByteType);
     nextLume.colorSpace = THREE.SRGBColorSpace;
     nextLume.magFilter = THREE.LinearFilter;

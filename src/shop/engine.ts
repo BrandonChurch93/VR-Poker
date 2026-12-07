@@ -15,12 +15,14 @@ import { plateOf, type ShopPlate } from "./plate";
 import {
   createBuyingState,
   netAvailableDollars,
+  nonPotDollars,
   orderUid,
   placePurchaseOrder,
   readLooseFromWorld,
   settleTakingPayment,
   stepServeQueue,
   type BuyingState,
+  type GivenBack,
   type ServeCap,
   type PaymentResult,
   type PendingServe,
@@ -134,6 +136,10 @@ export class ShopEngine {
   private readonly fullAt = new Map<ShopItemId, number>();
   /** Every order the guard dropped tonight, in order, with the tick (B907, 2a). Read by tests and counts. */
   readonly fullOrders: { readonly orderId: string; readonly uid: string; readonly itemId: ShopItemId; readonly tick: number }[] = [];
+  /** The tick an order of a thing last left the queue for want of dollars, with no order of it made since (B1537, 3: NO MONEY). */
+  private readonly shortAt = new Map<ShopItemId, number>();
+  /** Every order that left the queue tonight for want of dollars, in order, with the tick (B1537, 3). Read by tests and counts. */
+  readonly shortOrders: { readonly orderId: string; readonly uid: string; readonly itemId: ShopItemId; readonly tick: number }[] = [];
   /** The flare as the world is told of it: kept past its burning until its smoke has cleared (src/shop/flare.ts). */
   /** The take-off (src/shop/takeoff.ts; B930, 2): the thing named for Sal's hand, written to world.shop.takeOff. */
   readonly takeOff: TakeOffState = createTakeOffState();
@@ -146,6 +152,14 @@ export class ShopEngine {
   mayTakeOff: MayTakeOff<Thing> | null = null;
   /** The ids of the things sent away since the world was last written (syncWorld empties it). */
   private readonly gone: string[] = [];
+  /**
+   * THE PRICES GIVEN BACK AT THE NIGHT'S END (the lead's ruling B1345, 2), in order: a price taken for a thing that
+   * was not yet in `buying.purchaseHistory` (world.shop.bought) when the night ended. Each on the tick the night
+   * ended, once: its order has left the queue. Emptied by a new night. The stacks are the wallet's again from that
+   * tick (`availableDollars`, world.shop.card.dollars); where the wallet is read from the game's view on every tick
+   * (src/shop/system.ts) they are added to what the view says, since the game's own count is not the shop's to write.
+   */
+  readonly givenBack: { readonly uid: string; readonly item: ShopItemId; readonly stacks: number; readonly dollars: number; readonly tick: number; readonly phase: string }[] = [];
   /** What uses made since the world was last written (syncWorld empties it), and the number the next one is named by. */
   private readonly made: ShopMade[] = [];
   private nextMadeSeq = 1;
@@ -167,7 +181,7 @@ export class ShopEngine {
    * go first, or that it waits. With no room read yet nothing stands, so nothing goes and nothing waits.
    */
   private readonly capOf: ServeCap = (itemId, headHoldsNothing = false) => this.capOn(this.roomThings, itemId, headHoldsNothing);
-  /** The cap's answer on a list: the room's, or the room's less a thing (the take-off asks what its thing gone would leave). */
+  /** The cap's answer on a list: the room's, or the room's less some things (the take-off asks what its things gone would leave). */
   private capOn(list: readonly Thing[] | null, itemId: ShopItemId, headHoldsNothing = false): ReturnType<ServeCap> {
     if (!list) return { go: [], waits: false };
     return capCallWhy(standingOrders(list, this.roomHead, !headHoldsNothing), BOUGHT[itemId]?.count ?? 1, (gone) => {
@@ -180,14 +194,18 @@ export class ShopEngine {
         sum += t.p[0] * 3 + t.p[1] * 5 + t.p[2] * 7;
       }
       const key = `${itemId}|${gone.join(",")}|${count}|${sum}`;
-      if (this.capAsked?.key === key) return this.capAsked.byFloor;
+      const known = this.capAsked.get(key);
+      if (known !== undefined) return known;
       const left = gone.length === 0 ? list : list.filter((t) => !t || !t.data || !gone.includes(t.data.bought as string));
       const byFloor = orderChoice(left, itemId)?.landing.on === "floor";
-      this.capAsked = { key, byFloor };
+      // The take-off asks on the room's list and on the list less one, two, three... things in the same tick
+      // (B1029, 3): each answer is kept, so a tick with nothing moved searches the floor for none of them.
+      if (this.capAsked.size >= 32) this.capAsked.clear();
+      this.capAsked.set(key, byFloor);
       return byFloor;
     });
   }
-  private capAsked: { key: string; byFloor: boolean } | null = null;
+  private readonly capAsked = new Map<string, boolean>();
 
   constructor(options: ShopEngineOptions = {}) {
     this.config = options.config ?? config;
@@ -294,14 +312,17 @@ export class ShopEngine {
       tick,
       this.config,
     );
-    if (order) this.fullAt.delete(order.itemId);
+    if (order) {
+      this.fullAt.delete(order.itemId);
+      this.shortAt.delete(order.itemId);
+    }
     return { menu: menuRes, payment, order };
   }
 
   /** What the BUY plate of a thing's page says on this tick (src/shop/plate.ts; B907, 3). */
   plate(itemId: ShopItemId): ShopPlate {
     const orders = this.buying.queue.reduce((n, o) => n + (o.itemId === itemId && o.phase !== "delivered" ? 1 : 0), 0);
-    return plateOf(orders, this.fullAt.get(itemId) ?? null, this.tick, secondsToTicks(SHOP_FULL_PLATE_SECONDS, this.config));
+    return plateOf(orders, this.fullAt.get(itemId) ?? null, this.tick, secondsToTicks(SHOP_FULL_PLATE_SECONDS, this.config), this.shortAt.get(itemId) ?? null);
   }
 
   /** Convenience for scripted `shop.buy:<itemId>` presses: opens detail view and taps Buy. */
@@ -327,8 +348,28 @@ export class ShopEngine {
     }
     const settled = settleTakingPayment(this.buying, tick + 1, gate, this.capOf);
     if (settled.evictedUids) this.gone.push(...settled.evictedUids);
+    this.giveBack(settled.givenBack, tick + 1, gate.deferSpendToGame === true);
     for (const s of settled.sounds) this.sounds.push(s);
-    for (const eventName of settled.events) this.recordShopEvent(eventName);
+    // An order that leaves here leaves with its event whatever was raised just before (B1094, 2).
+    for (const eventName of settled.events) this.recordShopEvent(eventName, true);
+  }
+
+  /** The stacks given back tonight (B1345, 2), by the shop's own record. */
+  givenBackStacks(): number {
+    return this.givenBack.reduce((n, g) => n + g.stacks, 0);
+  }
+
+  /**
+   * The night's end: each price given back is written down once. Where the game holds the money (`byGame`: the
+   * price was a spend the game took, gate.deferSpendToGame) the game itself puts the stacks back in the player's
+   * seat (B1379, 1: world.shop.held, Game.shopHolds) and the wallet, read from the game's view on every tick, has
+   * them already: nothing is added here. Where the engine's own wallet paid, the stacks are the wallet's again.
+   */
+  private giveBack(rows: readonly GivenBack[] | undefined, tick: number, byGame: boolean): void {
+    for (const g of rows ?? []) {
+      this.givenBack.push({ uid: g.uid, item: g.itemId, stacks: g.stacks, dollars: g.dollars, tick, phase: g.phase });
+      if (!byGame) this.wallet.looseStacks = sanitizeWalletCount(this.wallet.looseStacks + g.stacks, 0);
+    }
   }
 
   // ---- Simulation stepping ----
@@ -342,20 +383,28 @@ export class ShopEngine {
     this.tick = baseTick + 1;
     this.lastValidTick = this.tick;
     this.stepTheTakeOff(gate);
-    const serve = stepServeQueue(this.buying, this.tick, this.takeOff.field ? { ...gate, takeOffRuns: true } : gate, this.config, this.wallet, this.capOf);
+    const serve = stepServeQueue(this.buying, this.tick, this.takeOff.field ? { ...gate, takeOffRuns: true, takeOffFor: this.takeOff.forOrder } : gate, this.config, this.wallet, this.capOf);
     for (const s of serve.sounds) this.sounds.push(s);
     for (const sp of serve.spends) this.pendingSpends.push(sp);
     // What the rule of shop.maxLooseOfAKind sent away on this tick: told to the table in world.shop.gone.
     for (const d of serve.delivered) this.gone.push(...d.evictedUids);
     this.gone.push(...serve.evictedUids);
+    this.giveBack(serve.givenBack, this.tick, gate.deferSpendToGame === true);
     // The guard's drops of this tick: each thing's plate says TABLE'S FULL from now.
     for (const f of serve.full ?? []) {
       this.fullAt.set(f.itemId, this.tick);
       this.fullOrders.push({ ...f, tick: this.tick });
     }
+    // The orders that left for want of dollars on this tick: each thing's plate says NO MONEY from now (B1537, 3).
+    for (const f of serve.short ?? []) {
+      this.shortAt.set(f.itemId, this.tick);
+      this.shortOrders.push({ ...f, tick: this.tick });
+    }
     for (const eventName of serve.events) {
       // buy.clippers triggers G5.m01 which requires sal=bald (addendum 001 §6).
-      this.recordShopEvent(eventName);
+      // A `buy.short` of the serve is an order leaving the line unserved: it is raised whatever was raised just
+      // before (B1094, 2).
+      this.recordShopEvent(eventName, true);
     }
     if (gate.nightOver) {
       this.menu.open = false;
@@ -565,6 +614,7 @@ export class ShopEngine {
     this.buying.looseItems = [];
     this.buying.boughtThisNight.clear();
     this.buying.purchaseHistory = [];
+    this.givenBack.length = 0;
     this.pendingSpends.length = 0;
     this.gone.length = 0;
     this.made.length = 0;
@@ -574,6 +624,8 @@ export class ShopEngine {
     this.lastBuyShortTick = null;
     this.fullAt.clear();
     this.fullOrders.length = 0;
+    this.shortAt.clear();
+    this.shortOrders.length = 0;
     Object.assign(this.takeOff, createTakeOffState());
     this.takeOffLog.length = 0;
     resetRecoveryForNewNight(this.recovery);
@@ -672,9 +724,12 @@ export class ShopEngine {
     }
 
     this.pendingSpends.length = 0;
+    this.givenBack.length = 0;
     this.lastBuyShortTick = null;
     this.fullAt.clear();
     this.fullOrders.length = 0;
+    this.shortAt.clear();
+    this.shortOrders.length = 0;
     Object.assign(this.takeOff, createTakeOffState());
     this.takeOffLog.length = 0;
 
@@ -732,9 +787,14 @@ export class ShopEngine {
     }));
     world.shop.orders = this.buying.queue.filter((o) => o.phase === "queued" || o.phase === "waiting").map((o) => ({ uid: o.uid, item: o.itemId, tick: o.orderedAtTick }));
     world.shop.gone = this.gone.splice(0, this.gone.length);
+    // B1379 (1): what the shop holds, whole on every tick: the prices taken for things not yet handed over. A
+    // delivered order has left the queue (stepServeQueue) and the night's end empties it (settleTakingPayment).
+    world.shop.held = this.buying.queue.filter((o) => o.paid && o.phase !== "delivered").map((o) => ({ uid: o.uid, item: o.itemId, stacks: o.paidStacks }));
     // The orders the guard dropped, each kept while its thing's plate says TABLE'S FULL (B930, 3; src/shop/plate.ts).
     const fullTicks = secondsToTicks(SHOP_FULL_PLATE_SECONDS, this.config);
     world.shop.full = [...this.fullAt].filter(([, tick]) => this.tick >= tick && this.tick - tick < fullTicks).map(([item, tick]) => ({ item, tick }));
+    // The orders that left for want of dollars, each kept while its thing's plate says NO MONEY (B1537, 3).
+    world.shop.short = [...this.shortAt].filter(([, tick]) => this.tick >= tick && this.tick - tick < fullTicks).map(([item, tick]) => ({ item, tick }));
     world.shop.takeOff = this.takeOff.field ? { thing: this.takeOff.field.thing, since: this.takeOff.field.since } : null;
     world.shop.made = this.made.splice(0, this.made.length);
     world.shop.temper = {
@@ -815,14 +875,17 @@ export class ShopEngine {
     const asks = !running && this.mayTakeOff !== null && next !== null && next.phase === "waiting" && this.tick - next.phaseSinceTick >= TAKE_OFF.waitTicks;
     const did = stepTakeOff<Thing>(this.takeOff, {
       tick: this.tick,
-      first: next ? { orderId: next.orderId, orderedAtTick: next.orderedAtTick, waiting: next.phase === "waiting", waitingSinceTick: next.phaseSinceTick } : null,
+      first: next ? { orderId: next.orderId, orderedAtTick: next.orderedAtTick, behindTicks: next.behindTicks, waiting: next.phase === "waiting", waitingSinceTick: next.phaseSinceTick } : null,
       cap: asks && next ? this.capOf(next.itemId) : { waits: false },
-      capWithout: (thing) => (next && this.roomThings ? this.capOn(this.roomThings.filter((t) => t !== thing), next.itemId) : { waits: false }),
+      capWithout: (gone) => (next && this.roomThings ? this.capOn(this.roomThings.filter((t) => !gone.includes(t)), next.itemId) : { waits: false }),
       serveRuns: q.some((o) => o.phase === "taking_payment" || o.phase === "reaching_under" || o.phase === "sliding"),
+      covered: next === null || next.paid || nonPotDollars(this.wallet, this.config) >= next.paidDollars,
       gateOpen: !gate.level1TalkActive && !gate.salDealing && !gate.nightOver,
       limitTicks: secondsToTicks(SHOP_WAIT_LIMIT_SECONDS, this.config),
       list: this.roomThings,
       mayTakeOff: this.mayTakeOff,
+      // B1470 (2a): asked only while a thing is named for this order and Sal has not touched it.
+      roomWithoutIt: running !== null && next !== null && next.orderId === this.takeOff.forOrder && this.tick - running.since < TAKE_OFF.touchTicks && !this.capOf(next.itemId).waits,
     });
     if (did !== "none" && did !== "runs") this.takeOffLog.push({ tick: this.tick, did, thing: (running ?? this.takeOff.field)?.thing ?? null, orderId: next?.orderId ?? null });
   }
@@ -837,11 +900,18 @@ export class ShopEngine {
     }
   }
 
-  private recordShopEvent(eventName: string): RaisedShopEvent | null {
+  /**
+   * `anOrderLeaves`: the event is the serve's, for an order that leaves the line unserved. A `buy.short` of a press
+   * on a struck Buy is raised at most once in `talk.betweenCausesSeconds`; an order's is raised always, one for each
+   * order (the lead's B1094, 2). MEASURED before this on seed 2's night, the head looking round: a lighter left the
+   * line on tick 17,502 with the player's dollars at 0 and no event, because a press on a struck Buy had raised
+   * `buy.short` 72 ticks before (tick 17,430; the gap is 90 ticks).
+   */
+  private recordShopEvent(eventName: string, anOrderLeaves = false): RaisedShopEvent | null {
     const tick = this.ensureValidTick();
     if (eventName === "buy.short") {
       const debounceTicks = secondsToTicks(this.config.talk.betweenCausesSeconds, this.config);
-      if (this.lastBuyShortTick !== null && tick - this.lastBuyShortTick < debounceTicks) {
+      if (!anOrderLeaves && this.lastBuyShortTick !== null && tick - this.lastBuyShortTick < debounceTicks) {
         return null;
       }
       this.lastBuyShortTick = tick;

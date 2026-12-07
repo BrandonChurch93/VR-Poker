@@ -1,0 +1,333 @@
+// THE CARRIED THINGS WITH NO WAY OF THEIR OWN, LET GO BY THE PLAYER IN THE AIR (the lead's B1295, 3, Dec 5, 2026):
+// the roll, the keys, the house card, the ranking card and the player's own glass.
+//
+// The lead's bar, in his words: "for each of the five things 120 let-goes at places and hand speeds over and
+// beyond the felt; every one ends at rest on the felt inside the rail and outside every kept place; no step
+// over 60 mm a tick; the glass never over 15 degrees from upright at any tick; no standing thing touched."
+//
+// What this file reads, for each thing, on a night with every seat's five cards lying in its row:
+//   10 places (over free felt, over a glass, beside the bottle, over the ashtray, over the pot, over the
+//   player's money, by the rail, over the rail, beyond the table, over the far half) x 3 heights x 4 hand
+//   speeds (still; gentle; 2.6 m/s; 6 m/s outward, which is over the cap) = 120 let-goes, each with the
+//   wrist turned (level, 20 degrees, on its side, 50 degrees).
+//   - every tick from the let-go to its rest: the step of its middle, mm; for the glass, its lean;
+//     whether its outline is over a standing thing's while it is lower than that thing's top.
+//   - at rest: asleep, free, on the table, the whole outline on the felt, and either at its own home, or
+//     LANDING.clearM clear of every thing, of the pot's disc and of the twenty card places (landing.ts,
+//     blockersOf, read here with gapBetween, not with the code under test), or, for the roll and the keys,
+//     past the player's line (his bet, his stake: counted apart and printed).
+//   - no other thing of the list has moved or turned.
+// Nothing is drawn. The numbers printed are read from the run (MEASURED), in Node, not in a headset.
+import { describe, expect, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type HandSide, type Quat, type Thing, type Vec3, type World } from "../src/core/world";
+import type { Card, SeatName } from "../src/game/events";
+import {
+  HAND, LANDING, SEAT_NAMES, TABLE, blockersOf, cardOfThing, dealHands, deckCards, footprintOf, gapBetween, groundAt, halfOf, hasKind, homeOf, insideASolid, isFlat, isFree,
+  isPastLineOf, kindOf, qAxis, radiusOf, system, wake, LET_GO,
+} from "../src/scenes/table";
+
+const clock = clockNumbers();
+const BAR_MM = 60;
+const LEAN_BAR_DEGREES = 15;
+const handsOf = (deck: readonly Card[]): Record<SeatName, Card[]> =>
+  Object.fromEntries(SEAT_NAMES.map((seat, s) => [seat, [0, 1, 2, 3, 4].map((n) => deck[n * SEAT_NAMES.length + s])])) as Record<SeatName, Card[]>;
+/** A night with the five cards dealt and lying in every row. */
+const night = () => {
+  const world: World = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const step = (ticks = 1) => {
+    for (let i = 0; i < ticks; i++, tick++) {
+      world.tick = tick;
+      system.step(world, stillInputs(tick, config), tick, ctx);
+    }
+  };
+  const end = dealHands(world.things, handsOf(deckCards(world.things).reverse().map(cardOfThing)), SEAT_NAMES, 0, clock, 1 / clock.tickHz);
+  step(end + 2);
+  return { world, step };
+};
+const turn = (q: Quat, v: Vec3): Vec3 => {
+  const [x, y, z, w] = q;
+  const tx = 2 * (y * v[2] - z * v[1]);
+  const ty = 2 * (z * v[0] - x * v[2]);
+  const tz = 2 * (x * v[1] - y * v[0]);
+  return [v[0] + w * tx + (y * tz - z * ty), v[1] + w * ty + (z * tx - x * tz), v[2] + w * tz + (x * ty - y * tx)];
+};
+const setHand = (world: World, side: HandSide, grip: Vec3, holds: string | null, q: Quat) => {
+  const turned = turn(q, HAND.gripOffset);
+  world.hands[side].wrist = { p: [grip[0] - turned[0], grip[1] - turned[1], grip[2] - turned[2]], q };
+  world.hands[side].holds = holds;
+};
+const leanOf = (q: Quat): number => (Math.acos(Math.max(-1, Math.min(1, turn(q, [0, 1, 0])[1]))) * 180) / Math.PI;
+/** Half of how tall a thing is as it is turned, from its eight corners. */
+const halfTall = (t: Thing): number => {
+  const [w, h, d] = kindOf(t.kind).size;
+  let most = 0;
+  for (const sx of [-0.5, 0.5]) for (const sy of [-0.5, 0.5]) for (const sz of [-0.5, 0.5]) most = Math.max(most, Math.abs(turn(t.q, [sx * w, sy * h, sz * d])[1]));
+  return most;
+};
+
+/** Where the grip is when he lets go: [x, z] and what lies under it. */
+const PLACES: { at: [number, number]; what: string }[] = [
+  { at: [0.1, 0.36], what: "over the felt by his row and the house card" },
+  { at: [0.238, 0.328], what: "over his glass's place" },
+  { at: [0.27, 0.215], what: "beside the bottle" },
+  { at: [-0.15, 0.188], what: "over the ashtray" },
+  { at: [0, 0.02], what: "over the pot" },
+  { at: [-0.29, 0.335], what: "over his money" },
+  { at: [0, 0.5], what: "by the rail, over his row" },
+  { at: [0.02, 0.57], what: "over the rail" },
+  { at: [0.45, 0.5], what: "beyond the table" },
+  { at: [-0.12, -0.22], what: "over the far half of the felt" },
+];
+/** The grip's height over the felt, m: every one over the top of every thing but the bottle. */
+const OVER_M = [0.16, 0.28, 0.42];
+/** The hand's speed as it lets go, m/s (the last by the place: 6 m/s straight outward, over the cap), and the wrist's turn. */
+const SPEEDS: { name: string; v: (at: [number, number]) => Vec3; q: Quat }[] = [
+  { name: "still, level", v: () => [0, 0, 0], q: [0, 0, 0, 1] },
+  { name: "1.1 m/s forward and down, tipped 20 degrees", v: () => [0.3, -0.2, -1.0], q: qAxis([1, 0, 0], (20 * Math.PI) / 180) },
+  { name: "2.6 m/s left, up and forward, on its side", v: () => [-1.5, 0.8, -2.0], q: qAxis([0, 0, 1], Math.PI / 2) },
+  {
+    name: "6 m/s straight outward, tipped 50 degrees",
+    v: (at) => {
+      const far = Math.hypot(at[0], at[1]);
+      return far > 0.05 ? [(6 * at[0]) / far, 0, (6 * at[1]) / far] : [0, 0, 6];
+    },
+    q: qAxis([0, 0, 1], (50 * Math.PI) / 180),
+  },
+];
+
+/** Farther than his arm, where the older tests of the unit let things go: beside and behind the men (things.ts, MEN_SOLIDS: a man is solid at every height). */
+const AT_THE_MEN: { at: [number, number]; what: string }[] = [
+  { at: [0, -1.25], what: "behind Sal" },
+  { at: [0.4, -0.95], what: "beside Sal" },
+  { at: [-1.25, 0.05], what: "behind Vince" },
+  { at: [1.25, 0.1], what: "behind Donnie" },
+  { at: [0.8, -0.8], what: "between Sal and Donnie, beyond the table" },
+  { at: [-1.0, 0.9], what: "beside the player's seat, beyond the table" },
+];
+const OVER_MEN_M = [0.28, 0.62];
+const SPEEDS_MEN = [SPEEDS[0], SPEEDS[2]];
+
+const THINGS: { id: string; name: string }[] = [
+  { id: "roll.You.0", name: "the roll" },
+  { id: "keys", name: "the keys" },
+  { id: "house_card", name: "the house card" },
+  { id: "ranking_card", name: "the ranking card" },
+  { id: "glass.You", name: "the player's glass" },
+];
+
+type Place = (typeof PLACES)[number];
+type Speed = (typeof SPEEDS)[number];
+/** The let-goes of one thing at these places, heights and speeds, every one read tick by tick to its rest against the bar. */
+const readLetGoes = (id: string, name: string, places: readonly Place[], overs: readonly number[], speeds: readonly Speed[]): void => {
+  const n = night();
+  const things = n.world.things;
+  const t = things.list.find((g) => g.id === id)!;
+  const others = things.list.filter((g) => g !== t && hasKind(g.kind));
+  const standing = others.filter((g) => !isFlat(g) && g.where === "table");
+  expect(standing.length, "standing things on the table").toBeGreaterThanOrEqual(8);
+  /** The standing things whose outline `t`'s is over while it is lower than their top and higher than their foot. */
+  const touching = (t: Thing): Thing[] => {
+    const half = halfTall(t);
+    const mine = footprintOf(t);
+    return standing.filter(
+      (g) =>
+        Math.hypot(g.p[0] - t.p[0], g.p[2] - t.p[2]) <= 0.3 &&
+        t.p[1] - half < g.p[1] + halfOf(g) - 1e-9 &&
+        g.p[1] - halfOf(g) < t.p[1] + half - 1e-9 &&
+        gapBetween(mine, footprintOf(g)) <= 0,
+    );
+  };
+  let heldInside = 0;
+  let fell = 0;
+  let letGoes = 0;
+  let longestMm = 0;
+  let greatestLean = 0;
+  let greatestTurnAtLetGo = 0;
+  let mostTicks = 0;
+  const ends = { home: 0, free: 0, hisMove: 0 };
+  let wentOn = 0;
+  let lifted = 0;
+  for (const place of places) {
+    for (const over of overs) {
+      for (const speed of speeds) {
+        const what = `${name} let go ${place.what} [${place.at[0]}, ${place.at[1]}], ${over} m over the felt, ${speed.name}`;
+        const v = speed.v(place.at);
+        const per: Vec3 = [v[0] / clock.tickHz, v[1] / clock.tickHz, v[2] / clock.tickHz];
+        const at = (k: number): Vec3 => [place.at[0] - per[0] * (4 - k), TABLE.feltY + over - per[1] * (4 - k), place.at[1] - per[2] * (4 - k)];
+        // Taken up, held still (so that the hand's way to this place is no throw), then moved at the hand's speed for four ticks.
+        setHand(n.world, "right", at(0), id, speed.q);
+        n.step(8);
+        expect(t.heldBy, `${what}: it is in his hand`).toBe("right");
+        for (let k = 1; k <= 4; k++) {
+          setHand(n.world, "right", at(k), id, speed.q);
+          n.step();
+        }
+        const before = others.map((g) => JSON.stringify([g.p, g.q, g.where]));
+        const inside = new Set(touching(t).map((g) => g.id));
+        if (inside.size > 0) heldInside++;
+        const leanHeld = leanOf(t.q);
+        let was: Vec3 = [t.p[0], t.p[1], t.p[2]];
+        // Let go, the hand still moving on that tick; then the hand stays where it is.
+        setHand(n.world, "right", at(5), null, speed.q);
+        const liftedBefore = Number(t.data.letGoLifted ?? 0);
+        let ticks = 0;
+        let onAWay = false;
+        for (; ticks < 900; ) {
+          n.step();
+          ticks++;
+          if (ticks === 1) setHand(n.world, "right", at(5), null, speed.q);
+          expect(t.heldBy, `${what}: in no hand, tick ${ticks}`).toBe(null);
+          const stepMm = Math.hypot(t.p[0] - was[0], t.p[1] - was[1], t.p[2] - was[2]) * 1000;
+          expect(stepMm, `${what}: its step in tick ${ticks} after the let-go, mm`).toBeLessThanOrEqual(BAR_MM);
+          longestMm = Math.max(longestMm, stepMm);
+          was = [t.p[0], t.p[1], t.p[2]];
+          if (id === "glass.You") {
+            const lean = leanOf(t.q);
+            expect(lean, `${what}: the glass's lean in tick ${ticks} after the let-go, degrees`).toBeLessThanOrEqual(LEAN_BAR_DEGREES);
+            greatestLean = Math.max(greatestLean, lean);
+            if (ticks === 1) greatestTurnAtLetGo = Math.max(greatestTurnAtLetGo, Math.abs(leanHeld - lean));
+          }
+          // No standing thing touched: its outline is not over a standing thing's while it is lower than that thing's top.
+          // (A thing the hand held INSIDE a standing thing when it let go is not counted against that thing until it has come clear of it.)
+          for (const g of touching(t)) {
+            if (inside.has(g.id)) continue;
+            expect(g.id, `${what}: its outline is over this standing thing's, beside it, in tick ${ticks}`).toBe("");
+          }
+          expect(insideASolid(t.p, halfOf(t), radiusOf(t)), `${what}: it is inside this solid in tick ${ticks}`).toBeNull();
+          for (const id of [...inside]) if (!touching(t).some((g) => g.id === id)) inside.delete(id);
+          if (ticks === 1 && t.data.path !== true) fell++;
+          if (t.data.path === true) onAWay = true;
+          if (t.asleep && t.data.path !== true && t.data.letGo !== true) break;
+        }
+        // At rest.
+        expect(t.asleep && t.data.path !== true, `${what}: it lies at rest within ${ticks} ticks`).toBe(true);
+        expect(t.data.letGo === true, `${what}: it is no longer a thing let go`).toBe(false);
+        expect(isFree(t), `${what}: it lies free`).toBe(true);
+        expect("goN" in t.data || "homeN" in t.data, `${what}: it keeps no number of a way`).toBe(false);
+        expect(t.where, `${what}: it lies on the table`).toBe("table");
+        expect(groundAt(t.p[0], t.p[2]).name, `${what}: it lies on the felt`).toBe("felt");
+        const outline = footprintOf(t);
+        for (const p of outline) expect(Math.hypot(p[0], p[1]), `${what}: every point of its outline lies on the felt, m from the middle`).toBeLessThanOrEqual(TABLE.feltRadius + 1e-6);
+        const home = homeOf(things, t);
+        const atHome = home !== null && Math.hypot(t.p[0] - home.at[0], t.p[2] - home.at[1]) < 1e-4;
+        const hisMove = (t.kind === "roll" || t.kind === "keys") && isPastLineOf("You", [t.p[0], t.p[2]]);
+        let gap = Infinity;
+        let nearest = "";
+        for (const b of blockersOf(things.list, false, new Set([t.id]))) {
+          const g = gapBetween(outline, b.poly);
+          if (g < gap) { gap = g; nearest = b.what; }
+        }
+        if (atHome) ends.home++;
+        else if (hisMove) ends.hisMove++;
+        else {
+          expect(gap, `${what}: at rest at [${t.p[0].toFixed(3)}, ${t.p[2].toFixed(3)}], not its home: its gap to ${nearest}, m`).toBeGreaterThanOrEqual(LANDING.clearM - 1e-6);
+          ends.free++;
+        }
+        if (id === "glass.You") expect(leanOf(t.q), `${what}: the glass stands upright at rest, degrees`).toBeLessThan(0.01);
+        // Nothing else has moved.
+        others.forEach((g, i) => expect(JSON.stringify([g.p, g.q, g.where]), `${what}: ${g.id} lies as it lay`).toBe(before[i]));
+        if (onAWay) wentOn++;
+        lifted += Number(t.data.letGoLifted ?? 0) - liftedBefore;
+        mostTicks = Math.max(mostTicks, ticks);
+        letGoes++;
+        n.step(2);
+      }
+    }
+  }
+  console.log(
+    `${name}: ${letGoes} let-goes; at rest ${ends.home} at its home, ${ends.free} elsewhere on the felt ${LANDING.clearM * 1000} mm clear of every kept place, ${ends.hisMove} past the player's line (his bet or stake, left there); ` +
+      `${heldInside} were held inside a standing thing when let go; ${fell} fell by the table's physics from the hand; ${wentOn} went a computed way at some tick (${lifted} of them over a standing thing, not on the felt); longest step ${longestMm.toFixed(1)} mm (bar ${BAR_MM}); longest to rest ${mostTicks} ticks` +
+      (id === "glass.You" ? `; greatest lean after the let-go ${greatestLean.toFixed(2)} degrees (bar ${LEAN_BAR_DEGREES}); greatest turn on the let-go tick ${greatestTurnAtLetGo.toFixed(1)} degrees` : ""),
+  );
+  expect(letGoes, "let-goes read").toBe(places.length * overs.length * speeds.length);
+  expect(longestMm).toBeLessThanOrEqual(BAR_MM);
+};
+
+describe("the roll, the keys, the house card, the ranking card and the player's glass let go in the air end on the felt, clear of every kept place (B1295, 3)", () => {
+  it("the five things are on the table at the start of a night, each with a home", () => {
+    const n = night();
+    for (const { id, name } of THINGS) {
+      const t = n.world.things.list.find((g) => g.id === id);
+      expect(t, `${name} (${id}) is a thing of the night`).toBeDefined();
+      expect(homeOf(n.world.things, t!), `${name} has a home`).not.toBeNull();
+    }
+  });
+
+  for (const { id, name } of THINGS) {
+    it(`THE BAR, ${name}: ${PLACES.length * OVER_M.length * SPEEDS.length} let-goes; each ends at rest on the felt, at its home or clear of every kept place; no step over ${BAR_MM} mm a tick; no standing thing touched${id === "glass.You" ? `; never over ${LEAN_BAR_DEGREES} degrees from upright` : ""}`, () => {
+      readLetGoes(id, name, PLACES, OVER_M, SPEEDS);
+    });
+    it(`${name} let go beside and behind the three men: ${AT_THE_MEN.length * OVER_MEN_M.length * SPEEDS_MEN.length} let-goes; the same bar, and it is inside no man and no wall at any tick`, () => {
+      readLetGoes(id, name, AT_THE_MEN, OVER_MEN_M, SPEEDS_MEN);
+    });
+  }
+});
+
+/**
+ * ITS HOME TAKEN. Found Dec 6, 2026 on tests/hands.playthrough.test.ts as the heads' branch (5a4a6001) has it:
+ * the player's glass, shoved by his hand, stood on the house card's home at (0.115, 0.25); the house card, let
+ * go 29 mm over its home with no speed, went 0.55 m to (0.16, -0.25), the nearest free place of all, at Sal's
+ * side; and on the hands' bench (their mail of 12:30 AM): the ashtray, shoved to (-0.143, 0.154), stood on the
+ * ranking card's home. A thing whose home is taken rests no farther than LET_GO.nearHomeM from its home, or
+ * no farther from its home than where the hand let it go.
+ */
+describe("a let-go thing whose home is taken rests near its home, or no farther from it than the hand let it go (letgo.ts, LET_GO.nearHomeM)", () => {
+  const NEAR_HOME_BAR_M = 0.25;
+  it(`LET_GO.nearHomeM is no more than ${NEAR_HOME_BAR_M} m`, () => {
+    expect(LET_GO.nearHomeM).toBeLessThanOrEqual(NEAR_HOME_BAR_M);
+  });
+  const CASES: { id: string; name: string; shoved: string; to: [number, number]; from: [number, number]; over: number }[] = [
+    { id: "house_card", name: "the house card", shoved: "glass.You", to: [0.115, 0.25], from: [0.055, 0.29], over: 0.029 },
+    { id: "house_card", name: "the house card", shoved: "glass.You", to: [0.115, 0.25], from: [0.1, -0.05], over: 0.12 },
+    { id: "ranking_card", name: "the ranking card", shoved: "ashtray", to: [-0.13, 0.154], from: [0.077, 0.058], over: 0.03 },
+    { id: "house_card", name: "the house card", shoved: "glass.You", to: [0.115, 0.25], from: [0, 0], over: 0.05 },
+    { id: "roll.You.0", name: "the roll", shoved: "ashtray", to: [-0.172, 0.292], from: [0.1, 0.0], over: 0.12 },
+    { id: "keys", name: "the keys", shoved: "glass.Vince", to: [-0.39, 0.2], from: [0.1, 0.0], over: 0.12 },
+  ];
+  for (const c of CASES) {
+    it(`${c.name}, with ${c.shoved} standing at [${c.to}] on its home, let go with no speed over [${c.from}], ${c.over} m over the felt: at rest no farther from its home than ${NEAR_HOME_BAR_M} m, or than where the hand let it go; no step over ${BAR_MM} mm a tick; ${c.shoved} not moved`, () => {
+      const n = night();
+      const things = n.world.things;
+      const t = things.list.find((g) => g.id === c.id)!;
+      const s = things.list.find((g) => g.id === c.shoved)!;
+      const home = homeOf(things, t)!;
+      const q = t.q;
+      setHand(n.world, "right", [c.from[0], TABLE.feltY + c.over, c.from[1]], c.id, q);
+      n.step(12);
+      expect(t.heldBy, "it is in his hand").toBe("right");
+      // With the thing in his hand, the other is shoved on to its home and comes to stand there.
+      s.p = [c.to[0], s.p[1], c.to[1]];
+      wake(s);
+      n.step(40);
+      expect(s.asleep, `${c.shoved} stands at rest`).toBe(true);
+      expect(Math.hypot(s.p[0] - c.to[0], s.p[2] - c.to[1]), `${c.shoved} stands at [${s.p[0].toFixed(4)}, ${s.p[2].toFixed(4)}]: from where it was shoved to, m`).toBeLessThanOrEqual(0.01);
+      expect(t.heldBy, "it is still in his hand").toBe("right");
+      const stood = JSON.stringify([s.p[0], s.p[2]]);
+      setHand(n.world, "right", [c.from[0], TABLE.feltY + c.over, c.from[1]], null, q);
+      let was: Vec3 = [t.p[0], t.p[1], t.p[2]];
+      let longest = 0;
+      let ticks = 0;
+      for (; ticks < 900; ) {
+        n.step();
+        ticks++;
+        const stepMm = Math.hypot(t.p[0] - was[0], t.p[1] - was[1], t.p[2] - was[2]) * 1000;
+        expect(stepMm, `its step in tick ${ticks} after the let-go, mm`).toBeLessThanOrEqual(BAR_MM);
+        longest = Math.max(longest, stepMm);
+        was = [t.p[0], t.p[1], t.p[2]];
+        if (t.asleep && t.data.path !== true && t.data.letGo !== true) break;
+      }
+      expect(t.asleep && t.data.path !== true, `it lies at rest within ${ticks} ticks`).toBe(true);
+      expect(t.where, "it lies on the table").toBe("table");
+      const far = Math.hypot(t.p[0] - home.at[0], t.p[2] - home.at[1]);
+      console.log(`MEASURED ${c.name}, ${c.shoved} on its home at [${s.p[0].toFixed(3)}, ${s.p[2].toFixed(3)}], let go over [${c.from}]: at rest at [${t.p[0].toFixed(3)}, ${t.p[2].toFixed(3)}], ${far.toFixed(3)} m from its home, ${Math.hypot(t.p[0] - c.from[0], t.p[2] - c.from[1]).toFixed(3)} m from where the hand let it go, after ${ticks} ticks; longest step ${longest.toFixed(1)} mm`);
+      const handFar = Math.hypot(c.from[0] - home.at[0], c.from[1] - home.at[1]);
+      expect(far, `at rest at [${t.p[0].toFixed(3)}, ${t.p[2].toFixed(3)}]: from its home, m (the hand let it go ${handFar.toFixed(3)} m from its home)`).toBeLessThanOrEqual(Math.max(NEAR_HOME_BAR_M, handFar) + 1e-6);
+      expect(JSON.stringify([s.p[0], s.p[2]]), `${c.shoved} is where it stood`).toBe(stood);
+    });
+  }
+});

@@ -1,0 +1,14 @@
+TEN NIGHTS ON MERGE 20 (2ee45f78f47a92442d377d0ad5ef7b72c3d29219), the lead's B1476 (2). Written 6:23 AM MT, Dec 6; the count ran 6:17:59 to 6:23:15 AM MT.
+Does the game itself begin D2.10, C6.21, F1.33? Seeds 1 to 10, night.first, capture, autoplay, in node, the sound's list read first (readTheList).
+MEASURED: D2.10 begun in 5 of 10 nights (5 times); C6.21 in 0 of 10 (no C6 row begun in any night: the autoplayer throws no peanut); F1.33 in 7 of 10 (9 times).
+One JSON line a night (begun = the ticks at which the row began):
+{"seed":1,"ticks":100806,"minutes":28,"over":true,"timed":"the list read","lines":533,"begun":{"D2.10":[],"C6.21":[],"F1.33":[42779,57559]},"F1":5,"F1Donnie":"F1.32 F1.33 F1.34","D2":28,"C6":0,"runSeconds":30.5}
+{"seed":2,"ticks":71508,"minutes":19.9,"over":true,"timed":"the list read","lines":398,"begun":{"D2.10":[],"C6.21":[],"F1.33":[]},"F1":5,"F1Donnie":"F1.31 F1.32 F1.34","D2":21,"C6":0,"runSeconds":21.7}
+{"seed":3,"ticks":102386,"minutes":28.4,"over":true,"timed":"the list read","lines":544,"begun":{"D2.10":[57094],"C6.21":[],"F1.33":[27247]},"F1":6,"F1Donnie":"F1.31 F1.33 F1.34 F1.35","D2":42,"C6":0,"runSeconds":31.2}
+{"seed":4,"ticks":134080,"minutes":37.2,"over":true,"timed":"the list read","lines":736,"begun":{"D2.10":[120736],"C6.21":[],"F1.33":[]},"F1":5,"F1Donnie":"F1.31 F1.32 F1.34","D2":54,"C6":0,"runSeconds":43.1}
+{"seed":5,"ticks":97656,"minutes":27.1,"over":true,"timed":"the list read","lines":557,"begun":{"D2.10":[],"C6.21":[],"F1.33":[58283]},"F1":5,"F1Donnie":"F1.31 F1.32 F1.33 F1.34","D2":35,"C6":0,"runSeconds":28.7}
+{"seed":6,"ticks":101149,"minutes":28.1,"over":true,"timed":"the list read","lines":573,"begun":{"D2.10":[],"C6.21":[],"F1.33":[]},"F1":4,"F1Donnie":"F1.31 F1.34 F1.35","D2":51,"C6":0,"runSeconds":30.3}
+{"seed":7,"ticks":72998,"minutes":20.3,"over":true,"timed":"the list read","lines":414,"begun":{"D2.10":[54912],"C6.21":[],"F1.33":[8431,31947]},"F1":4,"F1Donnie":"F1.33 F1.34","D2":22,"C6":0,"runSeconds":21}
+{"seed":8,"ticks":110050,"minutes":30.6,"over":true,"timed":"the list read","lines":597,"begun":{"D2.10":[],"C6.21":[],"F1.33":[49995]},"F1":5,"F1Donnie":"F1.31 F1.32 F1.33 F1.35","D2":35,"C6":0,"runSeconds":32.5}
+{"seed":9,"ticks":143677,"minutes":39.9,"over":true,"timed":"the list read","lines":761,"begun":{"D2.10":[44146],"C6.21":[],"F1.33":[87295]},"F1":5,"F1Donnie":"F1.31 F1.33 F1.34","D2":49,"C6":0,"runSeconds":44.4}
+{"seed":10,"ticks":100008,"minutes":27.8,"over":true,"timed":"the list read","lines":551,"begun":{"D2.10":[54980],"C6.21":[],"F1.33":[49963]},"F1":4,"F1Donnie":"F1.32 F1.33 F1.34","D2":42,"C6":0,"runSeconds":30.5}

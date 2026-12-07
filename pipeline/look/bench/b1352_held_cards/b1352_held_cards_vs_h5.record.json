@@ -1,0 +1,125 @@
+{
+  "made": "Dec 6, 2026, 12:40 AM MT",
+  "agent": "world_light_m193",
+  "what": "B1352 (1) player held-card face lift: rough and film eyes-view stills (hand.whole seed 1987 t2065) beside H5.",
+  "tiers": [
+    "rough",
+    "film"
+  ],
+  "view": "eyes",
+  "viewport": "1280x720",
+  "preset": "hand.whole",
+  "seed": 1987,
+  "tick": 2065,
+  "lookSha256": "11ace45b327208cc58807714791aa6689a37dc197a7281453e11a06727ce2789",
+  "imageSha256": "b8ff214863d2959a36ae2fd3a69c109d2def9a74b4e3862d8e44288158d9769c",
+  "heldCardWhite": {
+    "h5Ref": {
+      "rgb": [
+        200.0,
+        179.0,
+        171.0
+      ],
+      "lum": 0.717
+    },
+    "gameBox": [
+      908,
+      315,
+      938,
+      348
+    ],
+    "beforeRough": {
+      "rgb": [
+        180.1,
+        145.5,
+        116.0
+      ],
+      "lum": 0.591
+    },
+    "beforeFilm": {
+      "rgb": [
+        180.3,
+        146.0,
+        116.4
+      ],
+      "lum": 0.593
+    },
+    "afterRough": {
+      "rgb": [
+        202.2,
+        181.1,
+        177.3
+      ],
+      "lum": 0.727,
+      "deltaVsH5": [
+        2.2,
+        2.1,
+        6.3
+      ],
+      "maxAbs": 6.3
+    },
+    "afterFilm": {
+      "rgb": [
+        202.3,
+        181.7,
+        177.8
+      ],
+      "lum": 0.729,
+      "deltaVsH5": [
+        2.3,
+        2.7,
+        6.8
+      ],
+      "maxAbs": 6.8
+    }
+  },
+  "feltCardWhite": {
+    "v1BorderTop15Pct": [
+      254.0,
+      233.0,
+      216.5
+    ],
+    "tSchematicCardFill": [
+      236.5,
+      232.6,
+      240.3
+    ],
+    "gameRoughBorderTop8Pct": [
+      250.6,
+      222.6,
+      209.3
+    ],
+    "gameFilmBorderTop8Pct": [
+      250.5,
+      222.9,
+      209.3
+    ],
+    "deltaFromHeldCardLift": {
+      "rough": 0.0,
+      "film": 0.0
+    }
+  },
+  "otherBoxesMaxDelta": {
+    "feltDiscardCard": {
+      "rough": 0.0,
+      "film": 0.0
+    },
+    "rankingCardFelt": {
+      "rough": 0.0,
+      "film": 0.0
+    },
+    "playerLeftHand": {
+      "rough": 0.0,
+      "film": 0.0
+    },
+    "playerRightPalm": {
+      "rough": 0.0,
+      "film": 0.0
+    }
+  },
+  "referenceCopiesUsed": [
+    "/tmp/b1280_H5.png",
+    "/tmp/b784_V1.png",
+    "/tmp/b677_T.png"
+  ]
+}

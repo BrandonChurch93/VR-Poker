@@ -7,6 +7,7 @@ import {
   LINE, PLACES, REACH_LINE, REST_CLEAR_M, SEATS, SEAT_NAMES, TABLE, cardsAt, edgeOf, footprintOf, gapBetween, insideReach, isPastTheLine, kindOf,
   lineFromPlayersEdgeM, potOf, reachPastPlayersEdgeM, setPictureT, setTable, shapeAt, moneyOf, undersideOf, supportOf, type Flat, type Place,
 } from "../src/scenes/table";
+import { yawOf } from "../src/scenes/table/kinds";
 
 const seat = config.seat;
 const tol = seat.layoutToleranceM;
@@ -154,6 +155,23 @@ describe("picture T: the framing checks", () => {
       for (const corner of outline) expect(far(corner, flat(card)), `${id}'s outline`).toBeCloseTo(Math.hypot(size[0], size[2]) / 2, 9);
       expect(wrongWith(outline, things, card), id).toEqual([]);
     }
+  });
+  it("keeps the ranking card at (0, 0.170) turned 90 degrees, 5.0 mm or more from every thing at rest (B1235 1)", () => {
+    // The lead's B1235 (1), Dec 5, 2026: the place stays and does not go across the gold line; the bar for
+    // it is no overlap with any thing of picture T at rest and 5.0 mm or more to each. MEASURED here: the
+    // house card 5.0 mm, a die 6.0, the ashtray 6.9.
+    const things = pictureT();
+    const card = things.list.find((t) => t.id === "ranking_card")!;
+    expect([card.p[0], card.p[2]]).toEqual([0, 0.17]);
+    expect((yawOf(card.q) * 180) / Math.PI).toBeCloseTo(90, 9);
+    expect(card.p[2], "its middle on the player's side of the gold line").toBeGreaterThan(LINE.radius);
+    const outline = footprintOf(card);
+    const gaps = things.list
+      .filter((o) => o !== card && o.where === "table")
+      .map((o) => ({ id: o.id, mm: gapBetween(outline, footprintOf(o)) * 1000 }))
+      .sort((a, b) => a.mm - b.mm);
+    for (const g of gaps) expect(g.mm, `the ranking card and ${g.id}`).toBeGreaterThanOrEqual(5 - 1e-6);
+    expect(gaps.slice(0, 3).map((g) => `${g.id} ${g.mm.toFixed(1)}`)).toEqual(["house_card 5.0", "dice.0 6.0", "ashtray 6.9"]);
   });
   it("measures a laid card as it lies: cases that must fail, and the one the old arithmetic passed wrongly", () => {
     const things = pictureT();

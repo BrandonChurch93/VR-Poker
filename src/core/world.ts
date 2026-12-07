@@ -573,6 +573,16 @@ export interface ShopSpend {
   to: "house" | ManName;
   what: string;
 }
+/**
+ * A price the shop holds (the lead's ruling B1379, 1): taken by the house for a thing not yet handed over. `uid` is
+ * the order's name, `item` the menu's id, `stacks` the price. The game gives these stacks back to the player's seat
+ * itself when the night ends (src/game/game.ts, shopHolds).
+ */
+export interface ShopHeld {
+  uid: string;
+  item: string;
+  stacks: number;
+}
 
 /**
  * The face of the house card as it is drawn. A drawing reads the world alone (a take holds nothing else), so
@@ -688,6 +698,11 @@ export interface ShopSlice {
   made: ShopMade[];
   /** Spends raised by the shop on this tick, consumed by src/game on the next tick. */
   spends: ShopSpend[];
+  /**
+   * B1379 (1). What the shop holds, written whole on every tick: the prices taken for things not yet handed over,
+   * oldest first. Read by src/game on the next tick, before its step. Empty from the tick the shop sees the night's end.
+   */
+  held: ShopHeld[];
   /** Current temper step for each man, read by each man's scene to update world.men.<man>.temper (CONTRACT.md:18). */
   temper: Record<ManName, number>;
   /** True while Vince is dodging/blocking every reach toward him for the rest of this hand (kit/13-SHOP.md:104). */
@@ -714,6 +729,7 @@ export interface ShopSlice {
   prints: ShopPrint[];
   /** B930 (2). The thing Sal takes off the table by hand, named by the shop (`thing`: its id in world.things; `since`: the tick it was named; Sal's hand touches at since + 48, the thing is away at since + 196), or null. */ takeOff: { thing: string; since: number } | null;
   /** B930 (3). The orders the guard dropped for want of room (`item`: the menu's id; `tick`: the tick it left the queue), kept while that thing's plate says TABLE'S FULL. */ full: { item: string; tick: number }[];
+  /** B1537 (3). The orders that left the queue for want of dollars when Sal came to them (`item`: the menu's id; `tick`: the tick it left the queue), kept while that thing's plate says NO MONEY. */ short: { item: string; tick: number }[];
 }
 
 export interface World {
@@ -947,6 +963,7 @@ export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "captur
       gone: [],
       made: [],
       spends: [],
+      held: [],
       temper: { Sal: 0, Vince: 0, Donnie: 0 },
       vinceDodging: false,
       boomboxPlaying: false,
@@ -965,6 +982,7 @@ export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "captur
       prints: [],
       takeOff: null,
       full: [],
+      short: [],
     },
   };
 };

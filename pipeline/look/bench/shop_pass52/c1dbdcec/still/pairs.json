@@ -1,0 +1,285 @@
+{
+ "still/each21_eyes_seat_rough.png": {
+  "a": "9023d432/still/each21_eyes_nt_seat_rough.png",
+  "b": "c1dbdcec/still/each21_eyes_seat_rough.png",
+  "size": [
+   1280,
+   720
+  ],
+  "pixels": 921600,
+  "over0": 0,
+  "over8": 0,
+  "over32": 0,
+  "largestStep": 0
+ },
+ "still/each21_off_eyes_seat_rough.png": {
+  "a": "9023d432/still/each21_eyes_nt_seat_rough.png",
+  "b": "c1dbdcec/still/each21_off_eyes_seat_rough.png",
+  "size": [
+   1280,
+   720
+  ],
+  "pixels": 921600,
+  "over0": 0,
+  "over8": 0,
+  "over32": 0,
+  "largestStep": 0
+ },
+ "still/nine_seat_rough.png": {
+  "a": "9023d432/still/nine_seat_rough.png",
+  "b": "c1dbdcec/still/nine_seat_rough.png",
+  "size": [
+   1280,
+   720
+  ],
+  "pixels": 921600,
+  "over0": 2,
+  "over8": 1,
+  "over32": 0,
+  "largestStep": 16,
+  "box": [
+   254,
+   450,
+   782,
+   677
+  ],
+  "meanStepWhereDiffer": 12.0
+ },
+ "still/nine_aimed_rough.png": {
+  "a": "9023d432/still/nine_aimed_rough.png",
+  "b": "c1dbdcec/still/nine_aimed_rough.png",
+  "size": [
+   1280,
+   720
+  ],
+  "pixels": 921600,
+  "over0": 2,
+  "over8": 2,
+  "over32": 2,
+  "largestStep": 35,
+  "box": [
+   520,
+   35,
+   536,
+   71
+  ],
+  "meanStepWhereDiffer": 35.0
+ },
+ "still/nine_r2_seat_rough.png": {
+  "a": "9023d432/still/nine_seat_rough.png",
+  "b": "c1dbdcec/still/nine_r2_seat_rough.png",
+  "size": [
+   1280,
+   720
+  ],
+  "pixels": 921600,
+  "over0": 1,
+  "over8": 1,
+  "over32": 0,
+  "largestStep": 16,
+  "box": [
+   254,
+   677,
+   254,
+   677
+  ],
+  "meanStepWhereDiffer": 16.0
+ },
+ "still/nine_r2_aimed_rough.png": {
+  "a": "9023d432/still/nine_aimed_rough.png",
+  "b": "c1dbdcec/still/nine_r2_aimed_rough.png",
+  "size": [
+   1280,
+   720
+  ],
+  "pixels": 921600,
+  "over0": 2,
+  "over8": 2,
+  "over32": 2,
+  "largestStep": 35,
+  "box": [
+   520,
+   35,
+   536,
+   71
+  ],
+  "meanStepWhereDiffer": 35.0
+ },
+ "still/nine_r3_seat_rough.png": {
+  "a": "9023d432/still/nine_seat_rough.png",
+  "b": "c1dbdcec/still/nine_r3_seat_rough.png",
+  "size": [
+   1280,
+   720
+  ],
+  "pixels": 921600,
+  "over0": 0,
+  "over8": 0,
+  "over32": 0,
+  "largestStep": 0
+ },
+ "still/nine_r3_aimed_rough.png": {
+  "a": "9023d432/still/nine_aimed_rough.png",
+  "b": "c1dbdcec/still/nine_r3_aimed_rough.png",
+  "size": [
+   1280,
+   720
+  ],
+  "pixels": 921600,
+  "over0": 0,
+  "over8": 0,
+  "over32": 0,
+  "largestStep": 0
+ },
+ "still/nine_r4_seat_rough.png": {
+  "a": "9023d432/still/nine_seat_rough.png",
+  "b": "c1dbdcec/still/nine_r4_seat_rough.png",
+  "size": [
+   1280,
+   720
+  ],
+  "pixels": 921600,
+  "over0": 0,
+  "over8": 0,
+  "over32": 0,
+  "largestStep": 0
+ },
+ "still/nine_r4_aimed_rough.png": {
+  "a": "9023d432/still/nine_aimed_rough.png",
+  "b": "c1dbdcec/still/nine_r4_aimed_rough.png",
+  "size": [
+   1280,
+   720
+  ],
+  "pixels": 921600,
+  "over0": 0,
+  "over8": 0,
+  "over32": 0,
+  "largestStep": 0
+ },
+ "still/nine_off_seat_rough.png": {
+  "a": "9023d432/still/nine_seat_rough.png",
+  "b": "c1dbdcec/still/nine_off_seat_rough.png",
+  "size": [
+   1280,
+   720
+  ],
+  "pixels": 921600,
+  "over0": 0,
+  "over8": 0,
+  "over32": 0,
+  "largestStep": 0
+ },
+ "still/nine_off_aimed_rough.png": {
+  "a": "9023d432/still/nine_aimed_rough.png",
+  "b": "c1dbdcec/still/nine_off_aimed_rough.png",
+  "size": [
+   1280,
+   720
+  ],
+  "pixels": 921600,
+  "over0": 2,
+  "over8": 2,
+  "over32": 2,
+  "largestStep": 35,
+  "box": [
+   520,
+   35,
+   536,
+   71
+  ],
+  "meanStepWhereDiffer": 35.0
+ },
+ "still/nine_off_r2_seat_rough.png": {
+  "a": "9023d432/still/nine_seat_rough.png",
+  "b": "c1dbdcec/still/nine_off_r2_seat_rough.png",
+  "size": [
+   1280,
+   720
+  ],
+  "pixels": 921600,
+  "over0": 0,
+  "over8": 0,
+  "over32": 0,
+  "largestStep": 0
+ },
+ "still/nine_off_r2_aimed_rough.png": {
+  "a": "9023d432/still/nine_aimed_rough.png",
+  "b": "c1dbdcec/still/nine_off_r2_aimed_rough.png",
+  "size": [
+   1280,
+   720
+  ],
+  "pixels": 921600,
+  "over0": 0,
+  "over8": 0,
+  "over32": 0,
+  "largestStep": 0
+ },
+ "still/nine_off_r3_seat_rough.png": {
+  "a": "9023d432/still/nine_seat_rough.png",
+  "b": "c1dbdcec/still/nine_off_r3_seat_rough.png",
+  "size": [
+   1280,
+   720
+  ],
+  "pixels": 921600,
+  "over0": 1,
+  "over8": 1,
+  "over32": 0,
+  "largestStep": 16,
+  "box": [
+   254,
+   677,
+   254,
+   677
+  ],
+  "meanStepWhereDiffer": 16.0
+ },
+ "still/nine_off_r3_aimed_rough.png": {
+  "a": "9023d432/still/nine_aimed_rough.png",
+  "b": "c1dbdcec/still/nine_off_r3_aimed_rough.png",
+  "size": [
+   1280,
+   720
+  ],
+  "pixels": 921600,
+  "over0": 0,
+  "over8": 0,
+  "over32": 0,
+  "largestStep": 0
+ },
+ "still/nine_off_r4_seat_rough.png": {
+  "a": "9023d432/still/nine_seat_rough.png",
+  "b": "c1dbdcec/still/nine_off_r4_seat_rough.png",
+  "size": [
+   1280,
+   720
+  ],
+  "pixels": 921600,
+  "over0": 1,
+  "over8": 1,
+  "over32": 0,
+  "largestStep": 16,
+  "box": [
+   254,
+   677,
+   254,
+   677
+  ],
+  "meanStepWhereDiffer": 16.0
+ },
+ "still/nine_off_r4_aimed_rough.png": {
+  "a": "9023d432/still/nine_aimed_rough.png",
+  "b": "c1dbdcec/still/nine_off_r4_aimed_rough.png",
+  "size": [
+   1280,
+   720
+  ],
+  "pixels": 921600,
+  "over0": 0,
+  "over8": 0,
+  "over32": 0,
+  "largestStep": 0
+ }
+}

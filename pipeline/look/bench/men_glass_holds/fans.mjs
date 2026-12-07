@@ -5,7 +5,10 @@
 //   node pipeline/look/bench/men_glass_holds/fans.mjs --tag after --seed 9 --tick 100256 --man Vince --tier film
 // With --tick the night (of --seed, default 2) is stepped to exactly that tick, the picture of --man (default
 // both) is drawn there on --tier (default rough) and named fan_<man>_<tag>_<tier>_s<seed>_t<tick>.png; nothing
-// is timed. For the tick the night's tool names (npm run men:glassnight: "the fan:").
+// is timed. For the tick the night's tool names (npm run men:glassnight: "the fan:") IN A RUN WITH --lines list:
+// the page reads the sound's list before a night, the tool only with that flag, and without it the tool's night
+// is another night with other ticks (MEASURED Dec 5, 2026, seed 9: they part at tick 524), so a tick of such a
+// run drawn here shows another moment.
 //   ... --eye 0.30,1.05,0.55
 // With --eye the picture is drawn from that place (a place of the seat's box, SEAT_HEAD_BOX of
 // src/scenes/men/holds.ts) and not from the seat's eye place, and `_e<x>_<y>_<z>` is added to its name.
