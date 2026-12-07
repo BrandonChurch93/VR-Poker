@@ -1,0 +1,51 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/normal_along_smooth_trial.py",
+ "head": "sa4fhr97.glb",
+ "headSha256": "1ff4675c08b86753c65441acf904f4f933d3fe9eb73025ed8823e0e39ec9bbe6",
+ "headBytes": 3542328,
+ "rowsJson": "donnie.fh33.made.json",
+ "rows": 41,
+ "colourPicture": {
+  "name": "donnie_clay_face-colour.rough",
+  "size": [
+   1024,
+   1024
+  ],
+  "wasStoredAs": "image/png"
+ },
+ "way": "flow",
+ "alongBell_texels": 8.0,
+ "broadBell_texels": null,
+ "rowsWithNoWay": 1,
+ "texelsUnderTheRows": 1651,
+ "texelsSet": 1651,
+ "texelBox_x0_y0_x1_y1": [
+  295,
+  702,
+  361,
+  746
+ ],
+ "moved_8bitLevels_mean_middle_most": [
+  1.95,
+  1.25,
+  14.47
+ ],
+ "shareOfStepsOffTheHair": 0.2192,
+ "stepAlongOverStepAcross_meanAlong_meanAcross": {
+  "before": [
+   1.0067,
+   0.00494,
+   0.00491
+  ],
+  "after": [
+   0.6418,
+   0.00207,
+   0.00322
+  ]
+ },
+ "aTrialCopy_boundNowhere": true,
+ "out": "sc8.glb",
+ "outSha256": "ea648b34f7067de2abcf0288e11046e17623b6fdb17009ab81224fe8f280aa86",
+ "outBytes": 3564228,
+ "theColourPictureIsNowPng": true
+}

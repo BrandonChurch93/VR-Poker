@@ -8,6 +8,11 @@ Hair px: lum under --hairLum and red under --hairRed, the mask worn in by 3 px (
 The strands' way at each px is the weaker axis of the slopes' tensor gathered with a bell of --broad px over the hair. Printed for each still:
 alongShare = sum (slope . strandsWay)^2 / sum |slope|^2 over the hair px; the same over the px whose broad tensor is plainly one-way (its two axes 2 to 1 or more);
 the fine tensor's (bell 2.5 px) one-wayness (l1 - l2) / (l1 + l2), mean weighed by the slope's strength; the hair px read.
+
+A still given as name=part.png@lit.png (added for SB2 by parts: stills drawn with --part normals or normalsShape, whose colour is a normal and not a light):
+the hair px, the strands' way and the one-wayness are taken from lit.png (the same frame's lit still) as above; the SLOPE is part.png's own, of each of its three
+8-bit numbers, their squares summed. alongShare is then the share of the NORMAL's change that runs along the strands the lit still shows. The page's grade lies on
+a normals still (tools/normals_still_angle.py); it is NOT undone here, so the share is of the graded numbers. Without @ the tool does what it did.
 """
 import sys, os, json, argparse, hashlib
 import numpy as np
@@ -15,6 +20,8 @@ import scipy.ndimage as nd
 from PIL import Image
 
 def read(path, box, a):
+    part = None
+    if '@' in path: part, path = path.split('@', 1)
     im = np.asarray(Image.open(path).convert('RGB')).astype(float); x0, y0, x1, y1 = box; pad = int(4 * a.broad); X0, Y0, X1, Y1 = max(0, x0 - pad), max(0, y0 - pad), min(im.shape[1], x1 + pad), min(im.shape[0], y1 + pad)
     c = im[Y0:Y1, X0:X1]; L = c @ np.array([0.2126, 0.7152, 0.0722]); hair = (L < a.hairLum) & (c[..., 0] < a.hairRed); hair = nd.binary_erosion(hair, iterations=3)
     gx = nd.gaussian_filter(L, a.fine, order=(0, 1)); gy = nd.gaussian_filter(L, a.fine, order=(1, 0)); w = hair.astype(float)
@@ -23,7 +30,10 @@ def read(path, box, a):
     d = np.sqrt((jxx - jyy) ** 2 + 4 * jxy ** 2); l1 = (jxx + jyy + d) / 2; l2 = (jxx + jyy - d) / 2; oneway = l1 >= 2 * np.maximum(l2, 1e-12)
     fxx, fxy, fyy = T(2.5); fd = np.sqrt((fxx - fyy) ** 2 + 4 * fxy ** 2); fc = fd / np.maximum(fxx + fyy, 1e-12)
     inb = np.zeros_like(hair); inb[y0 - Y0:y1 - Y0, x0 - X0:x1 - X0] = True; m = hair & inb; e = gx * gx + gy * gy; al = (gx * tx + gy * ty) ** 2; mo = m & oneway
-    return {'still': os.path.basename(path), 'stillSha256': hashlib.sha256(open(path, 'rb').read()).hexdigest(), 'hairPx': int(m.sum()), 'alongShare': round(float(al[m].sum() / max(e[m].sum(), 1e-12)), 4),
+    if part:
+        pc = np.asarray(Image.open(part).convert('RGB')).astype(float)[Y0:Y1, X0:X1]; e = 0; al = 0
+        for k in range(3): px_ = nd.gaussian_filter(pc[..., k], a.fine, order=(0, 1)); py_ = nd.gaussian_filter(pc[..., k], a.fine, order=(1, 0)); e = e + px_ * px_ + py_ * py_; al = al + (px_ * tx + py_ * ty) ** 2
+    return {'still': os.path.basename(path), 'stillSha256': hashlib.sha256(open(path, 'rb').read()).hexdigest(), **({'slopeOf': os.path.basename(part), 'slopeOfSha256': hashlib.sha256(open(part, 'rb').read()).hexdigest(), 'slopeOfFolder': os.path.basename(os.path.dirname(part))} if part else {}), 'hairPx': int(m.sum()), 'alongShare': round(float(al[m].sum() / max(e[m].sum(), 1e-12)), 4),
             'hairPxWhereTheWayIsPlain': int(mo.sum()), 'alongShare_whereTheWayIsPlain': round(float(al[mo].sum() / max(e[mo].sum(), 1e-12)), 4), 'fineOneWayness_weighedMean': round(float((fc[m] * e[m]).sum() / max(e[m].sum(), 1e-12)), 4),
             'meanSlopeStrength': round(float(np.sqrt(e[m]).mean()), 3)}
 
