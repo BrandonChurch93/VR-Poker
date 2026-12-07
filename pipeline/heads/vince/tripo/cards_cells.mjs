@@ -8,6 +8,7 @@
 // are the page's: this tool sets no shape and turns nothing, but with --nolook 1 (see NO LOOK AND NO SHAPE below).
 //   --raw <his file> --rawframe <metres a unit,origin x,y,z>: his file as it came stands where the built head stands at
 //   that tick (holes.mjs's own way: under the head node's parent, the built head hidden), drawn by the same draw.
+//   --rawpage 1 (with --raw): his file's material carries the page's own change for the mesh named "head" (B2685 (4)).
 //   --discs <json>: {tier: {left, right}}: each ball's painted disc's middle in the ball's own axes (eye_lines.py's
 //   reading), and atRestInTheHeadFilesAxes: {tier: {left, right}}: the same disc's direction in the head file's axes
 //   with no look laid.
@@ -98,14 +99,34 @@ try {
     const path = a.flag("raw"); const fr = three(a.flag("rawframe"));
     const srv = createServer((q, r) => { r.writeHead(200, { "Access-Control-Allow-Origin": "*", "Content-Type": "model/gltf-binary", "Content-Length": statSync(path).size }); createReadStream(path).pipe(r); });
     await new Promise((ok) => srv.listen(0, "127.0.0.1", ok));
-    raw = await page.evaluate(async ({ url, fr }) => {
+    raw = await page.evaluate(async ({ url, fr, pageDrawer }) => {
       const d = window.__dbg, T = d.THREE; const root = d.g.scene.getObjectByName("vince_head"); const hn = root.getObjectByName("head");
       const gltf = await new d.GLTFLoader().loadAsync(url); const raw = gltf.scene; let tris = 0, pts = 0;
       raw.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; pts += o.geometry.attributes.position.count; } });
       const wrap = new T.Group(); wrap.name = "his_file_as_it_came"; wrap.position.copy(hn.position); wrap.quaternion.copy(hn.quaternion); wrap.scale.copy(hn.scale);
       raw.scale.setScalar(fr[0]); raw.position.set(-fr[1] * fr[0], -fr[2] * fr[0], -fr[3] * fr[0]); wrap.add(raw); hn.parent.add(wrap); hn.visible = false;
-      return { points: pts, triangles: tris, parent: hn.parent.name };
-    }, { url: `http://127.0.0.1:${srv.address().port}/raw.glb`, fr });
+      // --rawpage 1 (lead's B2685 (4), (a)): his file is drawn by the page's own drawer for the mesh named "head": each of his
+      // meshes is set into the built head mesh's own axes (its points written there, so that the places the page's change
+      // reads are the head's own) and its material, with his file's own pictures and numbers, carries the shader change the
+      // page laid on the built head's material (src/world/lights.ts: the felt's light, the brow band's tint, the skin's grade).
+      let drawer = { hisFilesMaterial: "as his file's loader gives it; the page's change for the mesh named head is not on it" };
+      if (pageDrawer) {
+        const pm = Array.isArray(hn.material) ? hn.material[0] : hn.material; const own = (m, k) => Object.prototype.hasOwnProperty.call(m, k);
+        if (!own(pm, "onBeforeCompile")) throw new Error("the page's material on the mesh head carries no shader change yet");
+        d.g.scene.updateMatrixWorld(true); const inv = new T.Matrix4().copy(wrap.matrixWorld).invert(); const meshes = []; raw.traverse((o) => { if (o.isMesh) meshes.push(o); }); const told = [];
+        for (const o of meshes) {
+          const M = new T.Matrix4().multiplyMatrices(inv, o.matrixWorld); o.geometry = o.geometry.clone(); o.geometry.applyMatrix4(M);
+          wrap.add(o); o.position.set(0, 0, 0); o.quaternion.identity(); o.scale.set(1, 1, 1); o.updateMatrix();
+          const mats = Array.isArray(o.material) ? o.material : [o.material];
+          const now = mats.map((m) => { const p = m.clone(); p.onBeforeCompile = pm.onBeforeCompile; p.customProgramCacheKey = pm.customProgramCacheKey; p.name = (m.name || "") + "_with_the_pages_change"; p.needsUpdate = true;
+            told.push({ name: m.name, kind: m.type, roughness: m.roughness, metalness: m.metalness, envMapIntensity: m.envMapIntensity, pictures: ["map", "normalMap", "roughnessMap", "metalnessMap", "aoMap", "emissiveMap"].filter((k) => !!m[k]) }); return p; });
+          o.material = Array.isArray(o.material) ? now : now[0];
+        }
+        d.g.scene.updateMatrixWorld(true);
+        drawer = { hisFilesMaterial: "his file's own pictures and numbers, carrying the page's change for the mesh named head", thePagesChangeTakenFrom: { name: pm.name, kind: pm.type, lettersOfItsShaderChange: String(pm.onBeforeCompile).length, itsOwnProgramKey: own(pm, "customProgramCacheKey") }, hisMaterials: told, hisMeshesSetIntoTheBuiltHeadsAxes: meshes.length };
+      }
+      return { points: pts, triangles: tris, parent: hn.parent.name, drawer };
+    }, { url: `http://127.0.0.1:${srv.address().port}/raw.glb`, fr, pageDrawer: a.has("rawpage") });
     srv.close(); if (srv.closeAllConnections) srv.closeAllConnections();
   }
   // --plain 1: the mesh named "head" is drawn with a material of the kind his file's loader gives his (a plain standard
