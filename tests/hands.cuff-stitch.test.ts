@@ -176,3 +176,29 @@ describe("the cuff's stitch rows lie as the approved pictures have them (ruling 
     }
   }
 });
+
+/**
+ * Ruling B2565 (5): the twin rows as H5's copy has them. MEASURED on a /tmp copy of H5 at two heights of the cuff
+ * (y 1320 and 1340, the cuff 161.5 and 164.5 px long there): the twins 0.134 to 0.139 of the cuff apart, the far one
+ * 0.121 to 0.131 short of the hem's edge. Ours stood 0.146 apart with the far one 0.102 short of the seam.
+ * The bars above stay as they are (the far twin no nearer the wrist than 0.88, the twins no closer than 0.138): these
+ * two only close the room above them towards H5's reading.
+ */
+const TWIN_FAR_MOST_H5 = 0.887;
+const TWIN_APART_MOST_H5 = 0.142;
+
+describe("the twin rows stand off the hem and from each other as H5's copy has them (ruling B2565, 5)", () => {
+  for (const side of ["left", "right"] as const) {
+    for (const tier of ["film", "rough"] as const) {
+      it(`${side}, ${tier}: the far twin no nearer the seam than H5's, the twins no wider apart`, () => {
+        const p = tier === "film" ? pictureOf(`${side}-hand.film.glb`, "denim_color") : pictureOf(`${side}-hand.rough.glb`, "rough_sheet_colour");
+        const rows = tier === "film" ? rowsOf(p, 0, 0, p.width) : rowsOf(p, ROUGH_DENIM.x, p.height - ROUGH_DENIM.fromFoot, ROUGH_DENIM.size);
+        expect(rows.length, "rows on the cuff's band").toBe(3);
+        const near = rows[1]!, far = rows[2]!;
+        console.log(`${side} ${tier}: twins at ${near.at.toFixed(3)} and ${far.at.toFixed(3)}, ${(far.at - near.at).toFixed(3)} apart, the far one ${(1 - far.at).toFixed(3)} short of the seam`);
+        expect(far.at).toBeLessThanOrEqual(TWIN_FAR_MOST_H5);
+        expect(far.at - near.at).toBeLessThanOrEqual(TWIN_APART_MOST_H5);
+      });
+    }
+  }
+});

@@ -604,7 +604,7 @@ def generate_textures(level):
     STITCH_ON = 0.80             # the share of a stitch's length that is thread
     CUFF_LIP_V, CUFF_SEAM_V = 0.008, 0.192
     cuff_at = lambda share: CUFF_LIP_V + share * (CUFF_SEAM_V - CUFF_LIP_V)
-    STITCH_ROWS_V = (cuff_at(0.065), cuff_at(0.752), cuff_at(0.898))
+    STITCH_ROWS_V = (cuff_at(0.065), cuff_at(0.745), cuff_at(0.885))
     dash_u = np.clip(0.5 + 9.0 * (STITCH_ON - ((uu * STITCH_ROUND) % 1.0)), 0.0, 1.0)
     for sv in STITCH_ROWS_V:
         band = np.exp(-((vv - sv) / STITCH_HALF) ** 4)
