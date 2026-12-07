@@ -3,7 +3,7 @@
 // every picture is the world of a scripted take at one frame, with no bench override, so what is
 // drawn is what the shop's code does with the presses a script (or, later, a hand) gives it.
 //
-//   node pipeline/look/bench/shop_tools/capture.mjs --out /tmp/shop_passNN --tier film|rough [--only card,close,seat,lamp] [--things a,b] [--read-ppd 25] [--allow-changes]
+//   node pipeline/look/bench/shop_tools/capture.mjs --out /tmp/shop_passNN --tier film|rough [--only card,close,seat,lamp] [--things a,b] [--read-ppd 25] [--tabs 1,3] [--lamp-out] [--allow-changes]
 //
 // The pictures are written OUTSIDE the tree (kit/addenda/015): --out must not be inside the repo. Each
 // picture gets a .record.json that names the full commit; with anything changed or untracked in the
@@ -67,6 +67,11 @@ const PLATE_TICKS = Number(flag("plate-ticks", 470));
 const READ_FOV = READ_PPD > 0 ? +((2 * Math.atan(HEIGHT / 2 / ((READ_PPD * 180) / Math.PI)) * 180) / Math.PI).toFixed(4) : 26;
 const HZ = cfg.clock.tickHz;
 const TICKS_PER_FRAME = HZ / cfg.clock.captureFps;
+
+// The card set alone: --tabs 1,3 draws those tabs only (all five without it); --lamp-out pulls the lamp's chain
+// once before the card is taken up, and the picture's name says so.
+const TABS = flag("tabs", "").split(",").filter((t) => t.length > 0).map(Number);
+const LAMP_OUT = has("lamp-out");
 
 // ---- small vector help ----
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -245,15 +250,23 @@ const run = async () => {
       // ---- the card, in the left hand, on each tab ----
       if (only.includes("card")) {
         for (const [i, category] of CATEGORIES.entries()) {
+          if (TABS.length > 0 && !TABS.includes(i + 1)) continue;
           // The preset shop.card.held: the left hand goes to the card where it lies, takes it into the grip and
           // holds it to the eyes, and the head looks at it (src/shop/cardhands.ts; taking it up opens it). The
           // script gives one press alone, the tab.
           const wait = await waitOut(page, summary);
-          const script = later([{ tick: 200, presses: [`shop.category:${category}`] }], wait);
+          // --lamp-out: one pull of the lamp's chain before the hand goes to the card (as the lamp set pulls it).
+          const script = [...(LAMP_OUT ? [{ tick: 30, presses: ["lamp.chain"] }] : []), ...later([{ tick: 200, presses: [`shop.category:${category}`] }], wait)];
           const made = await takeOf(page, script, 330 + wait, "shop.card.held");
           if (captionsAt(made.take, made.ticks) > 0) summary.captionsUp.push(`card tab ${category}`);
           const frame = Math.floor(made.ticks / TICKS_PER_FRAME);
           const shop = shopAt(made.take, made.ticks);
+          // What the take says of the lamp at its end: on or out, its level, how often its chain was pulled.
+          let room = made.take.slices.room[0][1];
+          for (const [at, slice] of made.take.slices.room) if (at <= made.ticks) room = slice;
+          const lampSaid = { on: room.lamp.on, level: room.lamp.level, pulls: room.lamp.pulls };
+          if (LAMP_OUT && (lampSaid.on || lampSaid.level > 0)) summary.errors.push(`card tab ${category}: --lamp-out, but the lamp is not out at the take's end (on ${lampSaid.on}, level ${lampSaid.level})`);
+          if (!LAMP_OUT && !lampSaid.on) summary.errors.push(`card tab ${category}: the lamp is not on at the take's end`);
           const held = made.take.slices.things.at(-1)[1].list.find((t) => t.kind === "house_card");
           if (!held) throw new Error("No thing of kind house_card is on the table.");
           const heldBy = held.heldBy ?? null;
@@ -261,9 +274,9 @@ const run = async () => {
           if (heldBy !== "left") summary.errors.push(`card tab ${category}: the left hand does not hold the card at the take's end (heldBy ${heldBy})`);
           if (!shop.cardOpen || shop.card?.category !== category) summary.errors.push(`card tab ${category}: the card is not open on that tab at the take's end`);
           const d = await draw(page, "eyes", frame, null);
-          const name = `card.tab${i + 1}.${category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.${tier}.png`;
+          const name = `card.tab${i + 1}.${category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}${LAMP_OUT ? ".lamp-out" : ""}.${tier}.png`;
           const drawn = await page.evaluate(() => window.vrPokerShop.card());
-          const common = { frame, take: { preset: "shop.card.held", ticks: made.ticks, sha256: made.sha256, script }, worldShop: { cardOpen: shop.cardOpen, card: shop.card ?? null }, cardHeldBy: heldBy, cardDrawnAt: drawn, leftWrist: wrist, loadSeconds: o.loadSeconds };
+          const common = { frame, take: { preset: "shop.card.held", ticks: made.ticks, sha256: made.sha256, script }, worldShop: { cardOpen: shop.cardOpen, card: shop.card ?? null }, lamp: lampSaid, cardHeldBy: heldBy, cardDrawnAt: drawn, leftWrist: wrist, loadSeconds: o.loadSeconds };
           save(name, d.dataUrl, { what: "the house card open on one tab, in the left hand, from the player's eyes", view: "eyes", ...common, drawSeconds: d.drawSeconds });
           // The same frame from the same eyes through a narrow lens, to read the card's words and prices.
           const camera = { place: EYES, aim: drawn.centre.map((v) => +v.toFixed(4)), fov: READ_FOV };
