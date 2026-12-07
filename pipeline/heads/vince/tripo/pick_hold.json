@@ -1,5 +1,53 @@
 {
- "what": "Where the toothpick stands against the two rows of teeth at the laugh's peak (lead's B2685 (c), B1859 (5): both readers of the mouth's sheet note that in F2's laugh the toothpick is held between the teeth, and on the built head it lies at the mouth's corner outside the teeth or in front of the lip). Files only, both tiers: the head is laid in tripo.json's toothpick.faces.laughAtJaw050 and the stick is moved by the page's own rule (the node's rest place and the sum of weight times the file's extras.rideM; a move only, one direction kept). Read: the least distance from a point of the stick to a point of the upper row, to a point of the lower row and to a point of the skin; the stick's inner end (the end of its own long axis that stands farther in) against the upper row's lower edge and the lower row's upper edge within besideMm of it in x; and how far the two rows stand apart there. BOUND (proposed, the lead rules): the stick's surface stands at most bar.toTheUpperRowAtMostMm from the upper row, as F2's stick, whose inner end lies against the lower edge of his upper left teeth. Read beside it and bound nowhere: the same at rest. That a stick is IN a tooth is another row's (B1796 (7)).",
- "bar": {"toTheUpperRowAtMostMm": 1.0, "proposedBy": "Vince's head builder; the lead rules"},
- "besideMm": 2.5
+ "what": "Where the toothpick stands against the two rows of teeth at every pose (lead's B2710 (4) and B2752 (4)). F2, read on a copy by the head's builder's eye (2400 x 1792 px, 0.6064 mm a px): of its four faces only the laugh has the mouth open, and there the stick's inner end lies at px about (1820, 562), give or take 3 px, against the lower edge of the upper left teeth (that edge runs x 1820 to 1838 at y 556 to 562); the stick crosses the lower row's end at about (1832, 580) and the lip's corner at about (1843, 585). So the stick is bound to the head: its one place is against the upper row. Files only, both tiers. THE POSES: rest; each face of pipeline/heads/vince/presets.json (faces and more); tripo.json's toothpick.faces.laughAtJaw050 at each share of facesAt; and each shape the file holds, alone at 1 (mouthClose, which is made to stand with jawOpen, with jawOpen at 1). In each the head is laid in the pose and the stick is moved by the page's own rule (the node's rest place and the sum of weight times the file's extras.rideM; a move only; no rideM, no move). Read: the least distance from a point of the stick to a point of the upper row, to a point of the lower row and to a point of the skin; how far the stick has moved from its rest place; the stick's inner end (the end of its own long axis that stands farther in) against the upper row's lower edge and the lower row's upper edge within besideMm of it in x. THE MOUTH IS CLOSED in a pose where the lips stand no more than closedWithinMm farther apart than at rest: in each upright slice lipsSliceMm wide at lipsReadAtXMm (the mouth's middle and 10 mm to each side, away from the stick), the lowest showing skin point of the upper lip less the highest of the lower lip, the greatest of the slices (the upper lip is the skin that jawOpen moves by less than half its greatest step; showing skin is the skin that the head node's extras.skinBehindTheLips does not list; a slice reads the points in front of lipsInFrontOfM and between lipsOverM and lipsUnderM at rest). The rows of teeth are not used to say it: they are tucked by many shapes. BOUND: at every pose the stick's surface stands at most bar.fromTheRowAtMostMm from the upper row; and with the mouth closed, from the lower row as well. That a stick is IN a tooth is another row's (B1796 (7)); that no lip lies on it is the px row's (B1886).",
+ "bar": {
+  "fromTheRowAtMostMm": 1.0
+ },
+ "barNote": "RULED by the lead's B2710 (4) and B2752 (4): bound to the head, 1.0 mm against the upper row at every pose, against both rows only with the mouth closed. No rows nearer and no turning stick are asked of anyone.",
+ "besideMm": 2.5,
+ "closedWithinMm": 0.5,
+ "f2": {
+  "copyPx": [
+   2400,
+   1792
+  ],
+  "mmAPx": 0.6064,
+  "theLaughsInnerEndPx": [
+   1820,
+   562
+  ],
+  "giveOrTakePx": 3,
+  "theUpperLeftTeethsLowerEdgePx": {
+   "x": [
+    1820,
+    1838
+   ],
+   "y": [
+    556,
+    562
+   ]
+  },
+  "crossesTheLowerRowsEndPx": [
+   1832,
+   580
+  ],
+  "crossesTheLipsCornerPx": [
+   1843,
+   585
+  ],
+  "outerTipPx": [
+   1891,
+   604
+  ],
+  "readBy": "the head's builder's eye on an 8x crop of a copy outside the tree"
+ },
+ "lipsReadAtXMm": [
+  -10,
+  0,
+  10
+ ],
+ "lipsSliceMm": 3.0,
+ "lipsInFrontOfM": 0.015,
+ "lipsUnderM": -0.088,
+ "lipsOverM": -0.14
 }
