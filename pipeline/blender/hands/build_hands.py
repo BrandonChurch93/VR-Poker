@@ -379,8 +379,18 @@ BROAD_THREAD = 0.035
 # (left sleeve) and 0.252 (right) where the approved pictures read 0.330 to 0.378 and the rough sheet, one sample,
 # 0.39 to 0.41. So the film's thread is narrower, harder at its edge and paler: the sheet's own fine weave goes from
 # 0.346 to 0.377 (the bar is 0.33 to 0.38), its mean light stays within 0.6 of where it stood, and the harder edge
-# makes the PNG 57 kB smaller. The rough sheet keeps the numbers it had.
-PALE_THREAD = {"film": (0.64, 0.10, 0.80), "rough": (0.56, 0.14, 0.66)}
+# makes the PNG 57 kB smaller. The rough sheet kept (0.56, 0.14, 0.66) until its weave was read at two places a texel
+# (WEAVE_SUB, below): the mean of two places took its fine weave from 0.346 to 0.310 (bar 0.33 to 0.38), so its thread
+# is narrower, harder at its edge and paler as well: 0.347, the mean light within 0.2 of where it stood.
+PALE_THREAD = {"film": (0.64, 0.10, 0.80), "rough": (0.66, 0.10, 0.90)}
+# Where in a texel the weave is read (shares of a texel from its place). The rough tier's tile is 512 texels across:
+# with 120 ribs round the arm and 134 along it a rib takes about 4 texels each way, the fourth overtone of the rib's
+# shape falls at (0.94, 1.05) of a turn a texel and, read at one place a texel, comes back as bands 13 texels apart
+# (MEASURED, Dec 7, 2026: the rough sheet's mottle in tests/hands.denim-weave.test.ts went from 0.024 to 0.042, bar
+# 0.027). Two places a texel, half a texel apart round the arm, take that overtone to a tenth: the mottle reads
+# 0.026 with the thread as it now is, 0.022 with the thread as it was. (Four places took the fine weave to 0.277,
+# under its bar of 0.33, and no thread in reach brought it back.) The film's sheet, twice as fine, keeps one place.
+WEAVE_SUB = {"film": ((0.0, 0.0),), "rough": ((-0.25, 0.0), (0.25, 0.0))}
 
 
 def generate_textures(level):
@@ -492,15 +502,20 @@ def generate_textures(level):
     uu, vv = np.meshgrid(u_grid, v_grid)
 
     # Crisp 45-degree diagonal 3x1 twill weave sized to stay sharp in BOTH 1024px film & 512px rough
-    twill_u = 94.0
+    twill_u = 120.0
     twill_v = 134.0
-    phase = (uu * twill_u + vv * twill_v) % 1.0
-    # Crisp anti-aliased twill rib profile (fine authentic vintage blue denim, crisp on film & rough)
-    twill_rib = np.clip((phase - 0.50) / 0.14, 0.0, 1.0) * np.clip((0.96 - phase) / 0.10, 0.0, 1.0)
+    # The weave is read at WEAVE_SUB places in each texel and the mean kept (one place on film, four on rough).
+    subs = WEAVE_SUB["film" if level == "film" else "rough"]
     warp_slub = tileable_noise_2d(res, 64, SEED + 104)
-    thread_u = 0.5 + 0.5 * np.sin(uu * twill_u * 2.0 * math.pi)
-    thread_v = 0.5 + 0.5 * np.sin(vv * twill_v * 2.0 * math.pi)
-    weave_h = 0.65 * twill_rib + 0.20 * thread_u + 0.15 * thread_v
+    weave_h = np.zeros((res, res), dtype=np.float64)
+    for du, dv in subs:
+        us, vs = uu + du / res, vv + dv / res
+        phase = (us * twill_u + vs * twill_v) % 1.0
+        # Crisp anti-aliased twill rib profile (fine authentic vintage blue denim, crisp on film & rough)
+        twill_rib = np.clip((phase - 0.50) / 0.14, 0.0, 1.0) * np.clip((0.96 - phase) / 0.10, 0.0, 1.0)
+        thread_u = 0.5 + 0.5 * np.sin(us * twill_u * 2.0 * math.pi)
+        thread_v = 0.5 + 0.5 * np.sin(vs * twill_v * 2.0 * math.pi)
+        weave_h += (0.65 * twill_rib + 0.20 * thread_u + 0.15 * thread_v) / len(subs)
 
     dn1 = tileable_noise_2d(res, 8, SEED + 101)
     dn2 = tileable_noise_2d(res, 28, SEED + 102)
@@ -512,7 +527,7 @@ def generate_textures(level):
     # The colour's rib starts later in the phase than the height's (0.56 against 0.50): a narrower, paler thread.
     # The height, the normal and the roughness keep the rib they had.
     # Each float's paleness is its own (float_paleness, above); the noise only says how the values are spread.
-    fleck_n = float_paleness(uu, vv, twill_u, twill_v, tileable_noise_2d(res, 200, SEED + 105))
+    float_spread = tileable_noise_2d(res, 200, SEED + 105)
     # (three steps of paleness, not a ramp: the sheet's PNG is 1.10 MB with them and 1.29 MB without, and the left
     # film file must stay under 10 MB)
     # The sleeve's broad light and dark (ruling B2256, 5): on H3, H4 and H5 the sleeve's coarse part (weave_measure.py:
@@ -528,11 +543,17 @@ def generate_textures(level):
     above_band = np.clip((vv - 0.20) / 0.06, 0.0, 1.0)
     broad = broad * (above_band * above_band * (3.0 - 2.0 * above_band))
     # (BROAD_FLOATS_LESS keeps the sheet's mean where it stood: the three steps do not take the patches evenly)
-    fleck = 0.20 + 0.80 * np.round(np.clip((fleck_n + BROAD_FLOATS * broad - BROAD_FLOATS_LESS - 0.20) / 0.50, 0.0, 1.0) * 2.0) / 2.0
     rib_wider = np.round(BROAD_THREAD * broad * 256.0) / 256.0
     thread_from, thread_edge, thread_pale = PALE_THREAD["film" if level == "film" else "rough"]
-    rib_colour = np.clip((phase - thread_from + rib_wider) / thread_edge, 0.0, 1.0) * np.clip((0.98 - phase) / 0.10, 0.0, 1.0)
-    weft_mix = np.clip(0.02 + thread_pale * rib_colour * fleck + 0.07 * wear, 0.0, 0.90)[..., None]
+    pale_thread = np.zeros((res, res), dtype=np.float64)
+    for du, dv in subs:
+        us, vs = uu + du / res, vv + dv / res
+        phase = (us * twill_u + vs * twill_v) % 1.0
+        fleck_n = float_paleness(us, vs, twill_u, twill_v, float_spread)
+        fleck = 0.20 + 0.80 * np.round(np.clip((fleck_n + BROAD_FLOATS * broad - BROAD_FLOATS_LESS - 0.20) / 0.50, 0.0, 1.0) * 2.0) / 2.0
+        rib_colour = np.clip((phase - thread_from + rib_wider) / thread_edge, 0.0, 1.0) * np.clip((0.98 - phase) / 0.10, 0.0, 1.0)
+        pale_thread += rib_colour * fleck / len(subs)
+    weft_mix = np.clip(0.02 + thread_pale * pale_thread + 0.07 * wear, 0.0, 0.90)[..., None]
     denim_lin = denim_warp[None, None, :] * (1.0 - weft_mix) + denim_weft[None, None, :] * weft_mix
 
     # Natural indigo fading along sleeve creases & cuff fold ridges

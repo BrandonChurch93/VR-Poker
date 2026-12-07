@@ -386,3 +386,79 @@ describe("the sleeve's cloth holds no spots", () => {
     });
   }
 });
+
+/**
+ * Ruling B2522 (5): the ribs counted across the cuff, in H5's copy and in ours.
+ *
+ * MEASURED on a /tmp copy of H5 (pipeline/look/bench/hands_tools/rib_count.py, a box of plain cloth on the right
+ * cuff, x 2025 to 2100, y 1290 to 1420): a line from the wrist's edge to the hem's edge (163 px) crosses 23.6 ribs,
+ * and a line as long laid round the arm crosses 23.9: the copy's twill runs at 45 degrees on the cuff.
+ * MEASURED on our mesh (right film file, the cuff's band): the sheet's whole u is 241.3 mm round the arm and its whole
+ * v would be 265.1 mm along it; the cuff from the lip (v 0.008) to the hem's edge (v 0.188) is 47.7 mm, 0.180 of v
+ * and 0.1977 of u. Before this row the sheet held 94 ribs round and 134 along: 18.6 ribs round the arm in one cuff's
+ * length against the copy's 23.9, and 24.1 along against 23.6.
+ *
+ * What is read: the cloth's colour picture. On each line of the cuff's plain band (v 0.09 to 0.13) the luma's Fourier
+ * terms round the whole of u: the strongest one from 60 to 200 turns is the ribs round the arm (a whole number, the
+ * sheet wraps). The same term's phase steps from line to line by the ribs along the arm.
+ */
+const CUFF_OF_U = 0.1977;
+const CUFF_OF_V = 0.18;
+const RIBS_ROUND_H5 = 23.9;
+const RIBS_ALONG_H5 = 23.6;
+const RIBS_WITHIN = 1.2; // one rib either way: what a count on a box 75 px by 130 px can tell
+
+const ribsOf = (p: Picture, x0: number, yTop: number, size: number): { round: number; along: number } => {
+  const yA = Math.round(yTop + (1 - 0.13) * size), yB = Math.round(yTop + (1 - 0.09) * size);
+  const lines: Float64Array[] = [];
+  for (let y = yA; y < yB; y++) {
+    const l = new Float64Array(size);
+    for (let x = 0; x < size; x++) {
+      const i = (y * p.width + x0 + x) * 3;
+      l[x] = 0.2126 * p.rgb[i]! + 0.7152 * p.rgb[i + 1]! + 0.0722 * p.rgb[i + 2]!;
+    }
+    lines.push(l);
+  }
+  const term = (l: Float64Array, k: number): [number, number] => {
+    let re = 0, im = 0;
+    for (let x = 0; x < size; x++) {
+      const a = (2 * Math.PI * k * x) / size;
+      re += l[x]! * Math.cos(a);
+      im -= l[x]! * Math.sin(a);
+    }
+    return [re, im];
+  };
+  let best = 0, bestPower = -1;
+  for (let k = 60; k <= 200; k++) {
+    let power = 0;
+    for (let n = 0; n < lines.length; n += 4) {
+      const [re, im] = term(lines[n]!, k);
+      power += re * re + im * im;
+    }
+    if (power > bestPower) [best, bestPower] = [k, power];
+  }
+  // the phase's step from one line to the next: 2 pi * (ribs along the whole of v) / size
+  let sre = 0, sim = 0, before = term(lines[0]!, best);
+  for (let n = 1; n < lines.length; n++) {
+    const now = term(lines[n]!, best);
+    sre += now[0] * before[0] + now[1] * before[1];
+    sim += now[1] * before[0] - now[0] * before[1];
+    before = now;
+  }
+  const alongWhole = (Math.abs(Math.atan2(sim, sre)) * size) / (2 * Math.PI);
+  return { round: best * CUFF_OF_U, along: alongWhole * CUFF_OF_V };
+};
+
+describe("the cuff's ribs are as many across it as the copy's (ruling B2522, 5)", () => {
+  for (const side of ["left", "right"] as const) {
+    for (const tier of ["film", "rough"] as const) {
+      it(`${side}, ${tier}: the ribs crossed along the cuff and round the arm in one cuff's length`, () => {
+        const p = tier === "film" ? pictureOf(`${side}-hand.film.glb`, "denim_color") : pictureOf(`${side}-hand.rough.glb`, "rough_sheet_colour");
+        const got = tier === "film" ? ribsOf(p, 0, 0, p.width) : ribsOf(p, ROUGH_DENIM.x, p.height - ROUGH_DENIM.fromFoot, ROUGH_DENIM.size);
+        console.log(`${side} ${tier}: ${got.round.toFixed(1)} ribs round the arm in one cuff's length (H5 ${RIBS_ROUND_H5}), ${got.along.toFixed(1)} along the cuff (H5 ${RIBS_ALONG_H5})`);
+        expect(Math.abs(got.round - RIBS_ROUND_H5)).toBeLessThanOrEqual(RIBS_WITHIN);
+        expect(Math.abs(got.along - RIBS_ALONG_H5)).toBeLessThanOrEqual(RIBS_WITHIN);
+      });
+    }
+  }
+});
