@@ -27,6 +27,7 @@ import { launch } from "../tools/lib/browser.mjs";
 import { freePort, openPage } from "../tools/lib/page.mjs";
 import { config } from "../src/core/config";
 import type { Pose, Quat } from "../src/core/world";
+import { waitForEmulatedFirstFrame } from "./engine.headset.helpers";
 
 const FAULT = /Shader Error|program not valid|VALIDATE_STATUS/;
 const FRAMES = 20;
@@ -221,18 +222,7 @@ describe("the emulated headset's console over the seat's first frames holds no s
     const consoleLines = opened.consoleLines as string[];
     await page.goto(`http://127.0.0.1:${port}/?xr=emulator&preset=${TAKES[0]}&seed=${config.seed}&tier=rough&w=640&h=360`, { waitUntil: "load" });
     await page.waitForFunction(() => "vrPoker" in window && "vrPokerEmulator" in window, null, { timeout: 120000 });
-    // Frames happen only when the test steps them: the page's start is stepped until it is ready.
-    // The start loads the room's files, so it is given the clock as well as the steps: up to 240 s, a step every 50 ms.
-    let ready = false;
-    const startBy = Date.now() + 240000;
-    while (!ready && Date.now() < startBy) {
-      ready = await page.evaluate(async () => {
-        (window as unknown as EmulatedPage).vrPokerEmulator.pump(1);
-        return await Promise.race([(window as unknown as EmulatedPage).vrPoker.ready.then(() => true), new Promise<boolean>((r) => queueMicrotask(() => queueMicrotask(() => r(false))))]);
-      });
-      if (!ready) await new Promise<void>((r) => setTimeout(r, 50));
-    }
-    expect(ready, "the page is ready in the emulator").toBe(true);
+    await waitForEmulatedFirstFrame(page, "shaderconsole emulated headset setup", { readyTimeoutMs: 240000 });
     const head: Pose = { p: [0.2, 1.55, -0.3], q: yaw(30) };
     await page.evaluate((h: Pose) => {
       const e = (window as unknown as EmulatedPage).vrPokerEmulator;
