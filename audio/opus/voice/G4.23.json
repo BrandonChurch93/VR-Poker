@@ -1,0 +1,98 @@
+{
+ "id": "G4.23",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "G4.23",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "G4.23.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, mild] Brisk.",
+ "scene": {
+  "file": "audio/voice/source/G4.23.take1.wav",
+  "start": 0.09,
+  "end": 0.94
+ },
+ "seconds": 0.85,
+ "words": {
+  "start": 0.15,
+  "end": 1.03
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.142,
+   "end": 0.142
+  },
+  {
+   "c": "B",
+   "start": 0.142,
+   "end": 0.202
+  },
+  {
+   "c": "r",
+   "start": 0.202,
+   "end": 0.344
+  },
+  {
+   "c": "i",
+   "start": 0.344,
+   "end": 0.385
+  },
+  {
+   "c": "s",
+   "start": 0.385,
+   "end": 0.486
+  },
+  {
+   "c": "k",
+   "start": 0.486,
+   "end": 0.506
+  },
+  {
+   "c": ".",
+   "start": 0.506,
+   "end": 0.506
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Brisk.",
+   "start": 0.142,
+   "end": 0.506
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "c9035f08a6c58d75",
+  "sound": {
+   "from": 0.03,
+   "to": 0.73
+  },
+  "firstWordAfterSound": 0.112,
+  "movedBy": {
+   "start": {
+    "w": "Brisk.",
+    "by": 0.008,
+    "timing": 0.15,
+    "tool": 0.142
+   },
+   "end": {
+    "w": "Brisk.",
+    "by": 0.124,
+    "timing": 0.63,
+    "tool": 0.506
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

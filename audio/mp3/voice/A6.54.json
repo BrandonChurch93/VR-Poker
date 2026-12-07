@@ -1,0 +1,83 @@
+{
+ "id": "A6.54",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "A6.54",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A6.54.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[loud, thrilled with himself] Raise!",
+ "scene": {
+  "file": "audio/voice/source/A6.54.take1.wav",
+  "start": 0.03,
+  "end": 1.36
+ },
+ "seconds": 1.33,
+ "words": {
+  "start": 0.29,
+  "end": 1.33
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.277,
+   "end": 0.29
+  },
+  {
+   "c": "R",
+   "start": 0.29,
+   "end": 0.45
+  },
+  {
+   "c": "a",
+   "start": 0.45,
+   "end": 0.61
+  },
+  {
+   "c": "i",
+   "start": 0.61,
+   "end": 0.77
+  },
+  {
+   "c": "s",
+   "start": 0.77,
+   "end": 0.93
+  },
+  {
+   "c": "e",
+   "start": 0.93,
+   "end": 1.09
+  },
+  {
+   "c": "!",
+   "start": 1.09,
+   "end": 1.33
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Raise!",
+   "start": 0.29,
+   "end": 1.09
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "f74d1269624b5aa0",
+  "sound": {
+   "from": 0.03,
+   "to": 1.21
+  },
+  "firstWordAfterSound": 0.26
+ }
+}

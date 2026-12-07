@@ -1,0 +1,126 @@
+{
+ "id": "D2.62",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.D2.m03",
+ "take": "rest.D2.m03.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, straight to you] He bought it.",
+ "scene": {
+  "file": "audio/voice/source/rest.D2.m03.take1.wav",
+  "start": 21.39,
+  "end": 22.22
+ },
+ "seconds": 0.83,
+ "words": {
+  "start": 0.051,
+  "end": 0.891
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.044,
+   "end": 0.051
+  },
+  {
+   "c": "H",
+   "start": 0.051,
+   "end": 0.131
+  },
+  {
+   "c": "e",
+   "start": 0.131,
+   "end": 0.211
+  },
+  {
+   "c": " ",
+   "start": 0.211,
+   "end": 0.251
+  },
+  {
+   "c": "b",
+   "start": 0.251,
+   "end": 0.291
+  },
+  {
+   "c": "o",
+   "start": 0.291,
+   "end": 0.323
+  },
+  {
+   "c": "u",
+   "start": 0.323,
+   "end": 0.355
+  },
+  {
+   "c": "g",
+   "start": 0.355,
+   "end": 0.387
+  },
+  {
+   "c": "h",
+   "start": 0.387,
+   "end": 0.419
+  },
+  {
+   "c": "t",
+   "start": 0.419,
+   "end": 0.451
+  },
+  {
+   "c": " ",
+   "start": 0.451,
+   "end": 0.531
+  },
+  {
+   "c": "i",
+   "start": 0.531,
+   "end": 0.611
+  },
+  {
+   "c": "t",
+   "start": 0.611,
+   "end": 0.691
+  },
+  {
+   "c": ".",
+   "start": 0.691,
+   "end": 0.891
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "He",
+   "start": 0.051,
+   "end": 0.211
+  },
+  {
+   "w": "bought",
+   "start": 0.251,
+   "end": 0.451
+  },
+  {
+   "w": "it.",
+   "start": 0.531,
+   "end": 0.691
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "565f07bbfe429407",
+  "sound": {
+   "from": 0.03,
+   "to": 0.71
+  },
+  "firstWordAfterSound": 0.021
+ }
+}

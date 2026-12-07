@@ -1,0 +1,189 @@
+{
+ "id": "D1.20",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.D1.m06",
+ "take": "rest.D1.m06.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[too casual, thrown away] Lou moved to Florida.",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m06.take1.wav",
+  "start": 3.24,
+  "end": 4.74
+ },
+ "seconds": 1.5,
+ "words": {
+  "start": 0.26,
+  "end": 1.76
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.101,
+   "end": 0.101
+  },
+  {
+   "c": "L",
+   "start": 0.101,
+   "end": 0.223
+  },
+  {
+   "c": "o",
+   "start": 0.223,
+   "end": 0.243
+  },
+  {
+   "c": "u",
+   "start": 0.243,
+   "end": 0.264
+  },
+  {
+   "c": " ",
+   "start": 0.264,
+   "end": 0.365
+  },
+  {
+   "c": "m",
+   "start": 0.365,
+   "end": 0.446
+  },
+  {
+   "c": "o",
+   "start": 0.446,
+   "end": 0.486
+  },
+  {
+   "c": "v",
+   "start": 0.486,
+   "end": 0.527
+  },
+  {
+   "c": "e",
+   "start": 0.527,
+   "end": 0.568
+  },
+  {
+   "c": "d",
+   "start": 0.568,
+   "end": 0.588
+  },
+  {
+   "c": " ",
+   "start": 0.588,
+   "end": 0.628
+  },
+  {
+   "c": "t",
+   "start": 0.628,
+   "end": 0.669
+  },
+  {
+   "c": "o",
+   "start": 0.669,
+   "end": 0.689
+  },
+  {
+   "c": " ",
+   "start": 0.689,
+   "end": 0.77
+  },
+  {
+   "c": "F",
+   "start": 0.77,
+   "end": 0.851
+  },
+  {
+   "c": "l",
+   "start": 0.851,
+   "end": 1.014
+  },
+  {
+   "c": "o",
+   "start": 1.014,
+   "end": 1.074
+  },
+  {
+   "c": "r",
+   "start": 1.074,
+   "end": 1.135
+  },
+  {
+   "c": "i",
+   "start": 1.135,
+   "end": 1.196
+  },
+  {
+   "c": "d",
+   "start": 1.196,
+   "end": 1.297
+  },
+  {
+   "c": "a",
+   "start": 1.297,
+   "end": 1.338
+  },
+  {
+   "c": ".",
+   "start": 1.338,
+   "end": 1.338
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Lou",
+   "start": 0.101,
+   "end": 0.264
+  },
+  {
+   "w": "moved",
+   "start": 0.365,
+   "end": 0.588
+  },
+  {
+   "w": "to",
+   "start": 0.628,
+   "end": 0.689
+  },
+  {
+   "w": "Florida.",
+   "start": 0.77,
+   "end": 1.338
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "467e10ddedbbc3aa",
+  "sound": {
+   "from": 0.03,
+   "to": 1.38
+  },
+  "firstWordAfterSound": 0.071,
+  "movedBy": {
+   "start": {
+    "w": "Lou",
+    "by": 0.159,
+    "timing": 0.26,
+    "tool": 0.101
+   },
+   "end": {
+    "w": "Florida.",
+    "by": 0.382,
+    "timing": 1.72,
+    "tool": 1.338
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Florida."
+  ]
+ }
+}

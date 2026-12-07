@@ -1,0 +1,306 @@
+{
+ "id": "D4.02",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "D4.02",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "D4.02.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[cheerful, then it drops] He sends a postcard. Well, he sent one.",
+ "scene": {
+  "file": "audio/voice/source/D4.02.take1.wav",
+  "start": 0.09,
+  "end": 3.65
+ },
+ "seconds": 3.56,
+ "words": {
+  "start": 0.356,
+  "end": 3.67
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.201,
+   "end": 0.201
+  },
+  {
+   "c": "H",
+   "start": 0.201,
+   "end": 0.241
+  },
+  {
+   "c": "e",
+   "start": 0.241,
+   "end": 0.261
+  },
+  {
+   "c": " ",
+   "start": 0.261,
+   "end": 0.402
+  },
+  {
+   "c": "s",
+   "start": 0.402,
+   "end": 0.523
+  },
+  {
+   "c": "e",
+   "start": 0.523,
+   "end": 0.543
+  },
+  {
+   "c": "n",
+   "start": 0.543,
+   "end": 0.603
+  },
+  {
+   "c": "d",
+   "start": 0.603,
+   "end": 0.644
+  },
+  {
+   "c": "s",
+   "start": 0.644,
+   "end": 0.684
+  },
+  {
+   "c": " ",
+   "start": 0.684,
+   "end": 0.764
+  },
+  {
+   "c": "a",
+   "start": 0.764,
+   "end": 0.784
+  },
+  {
+   "c": " ",
+   "start": 0.784,
+   "end": 0.905
+  },
+  {
+   "c": "p",
+   "start": 0.905,
+   "end": 1.066
+  },
+  {
+   "c": "o",
+   "start": 1.066,
+   "end": 1.126
+  },
+  {
+   "c": "s",
+   "start": 1.126,
+   "end": 1.187
+  },
+  {
+   "c": "t",
+   "start": 1.187,
+   "end": 1.287
+  },
+  {
+   "c": "c",
+   "start": 1.287,
+   "end": 1.468
+  },
+  {
+   "c": "a",
+   "start": 1.468,
+   "end": 1.488
+  },
+  {
+   "c": "r",
+   "start": 1.488,
+   "end": 1.529
+  },
+  {
+   "c": "d",
+   "start": 1.529,
+   "end": 1.569
+  },
+  {
+   "c": ".",
+   "start": 1.569,
+   "end": 1.569
+  },
+  {
+   "c": " ",
+   "start": 1.569,
+   "end": 2.132
+  },
+  {
+   "c": "W",
+   "start": 2.132,
+   "end": 2.212
+  },
+  {
+   "c": "e",
+   "start": 2.212,
+   "end": 2.233
+  },
+  {
+   "c": "l",
+   "start": 2.233,
+   "end": 2.293
+  },
+  {
+   "c": "l",
+   "start": 2.293,
+   "end": 2.313
+  },
+  {
+   "c": ",",
+   "start": 2.313,
+   "end": 2.313
+  },
+  {
+   "c": " ",
+   "start": 2.313,
+   "end": 2.735
+  },
+  {
+   "c": "h",
+   "start": 2.735,
+   "end": 2.776
+  },
+  {
+   "c": "e",
+   "start": 2.776,
+   "end": 2.796
+  },
+  {
+   "c": " ",
+   "start": 2.796,
+   "end": 2.896
+  },
+  {
+   "c": "s",
+   "start": 2.896,
+   "end": 2.997
+  },
+  {
+   "c": "e",
+   "start": 2.997,
+   "end": 3.017
+  },
+  {
+   "c": "n",
+   "start": 3.017,
+   "end": 3.097
+  },
+  {
+   "c": "t",
+   "start": 3.097,
+   "end": 3.118
+  },
+  {
+   "c": " ",
+   "start": 3.118,
+   "end": 3.278
+  },
+  {
+   "c": "o",
+   "start": 3.278,
+   "end": 3.319
+  },
+  {
+   "c": "n",
+   "start": 3.319,
+   "end": 3.339
+  },
+  {
+   "c": "e",
+   "start": 3.339,
+   "end": 3.44
+  },
+  {
+   "c": ".",
+   "start": 3.44,
+   "end": 3.44
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "He",
+   "start": 0.201,
+   "end": 0.261
+  },
+  {
+   "w": "sends",
+   "start": 0.402,
+   "end": 0.684
+  },
+  {
+   "w": "a",
+   "start": 0.764,
+   "end": 0.784
+  },
+  {
+   "w": "postcard.",
+   "start": 0.905,
+   "end": 1.569
+  },
+  {
+   "w": "Well,",
+   "start": 2.132,
+   "end": 2.313
+  },
+  {
+   "w": "he",
+   "start": 2.735,
+   "end": 2.796
+  },
+  {
+   "w": "sent",
+   "start": 2.896,
+   "end": 3.118
+  },
+  {
+   "w": "one.",
+   "start": 3.278,
+   "end": 3.44
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "31c9567ea0782c67",
+  "sound": {
+   "from": 0.03,
+   "to": 3.44
+  },
+  "firstWordAfterSound": 0.171,
+  "movedBy": {
+   "start": {
+    "w": "He",
+    "by": 0.155,
+    "timing": 0.356,
+    "tool": 0.201
+   },
+   "end": {
+    "w": "Well,",
+    "by": 0.317,
+    "timing": 2.63,
+    "tool": 2.313
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "trimmedToTheSound": [
+   {
+    "w": "one.",
+    "edge": "end",
+    "from": 3.459,
+    "to": 3.44
+   }
+  ]
+ }
+}

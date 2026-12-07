@@ -1,0 +1,128 @@
+{
+ "id": "A4.03",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A4.03",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A4.03.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[sharper, out of patience] Kid, today!",
+ "scene": {
+  "file": "audio/voice/source/A4.03.take1.wav",
+  "start": 0.02,
+  "end": 1.51
+ },
+ "seconds": 1.49,
+ "words": {
+  "start": 0.357,
+  "end": 1.5
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.06,
+   "end": 0.06
+  },
+  {
+   "c": "K",
+   "start": 0.06,
+   "end": 0.201
+  },
+  {
+   "c": "i",
+   "start": 0.201,
+   "end": 0.282
+  },
+  {
+   "c": "d",
+   "start": 0.282,
+   "end": 0.322
+  },
+  {
+   "c": ",",
+   "start": 0.322,
+   "end": 0.322
+  },
+  {
+   "c": " ",
+   "start": 0.322,
+   "end": 0.705
+  },
+  {
+   "c": "t",
+   "start": 0.705,
+   "end": 0.785
+  },
+  {
+   "c": "o",
+   "start": 0.785,
+   "end": 0.926
+  },
+  {
+   "c": "d",
+   "start": 0.926,
+   "end": 1.128
+  },
+  {
+   "c": "a",
+   "start": 1.128,
+   "end": 1.248
+  },
+  {
+   "c": "y",
+   "start": 1.248,
+   "end": 1.329
+  },
+  {
+   "c": "!",
+   "start": 1.329,
+   "end": 1.329
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Kid,",
+   "start": 0.06,
+   "end": 0.322
+  },
+  {
+   "w": "today!",
+   "start": 0.705,
+   "end": 1.329
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "efbf8bf1ce9e5e89",
+  "sound": {
+   "from": 0.03,
+   "to": 1.37
+  },
+  "firstWordAfterSound": 0.03,
+  "movedBy": {
+   "start": {
+    "w": "Kid,",
+    "by": 0.297,
+    "timing": 0.357,
+    "tool": 0.06
+   },
+   "end": {
+    "w": "today!",
+    "by": 0.069,
+    "timing": 1.26,
+    "tool": 1.329
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

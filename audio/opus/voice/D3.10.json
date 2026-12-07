@@ -1,0 +1,196 @@
+{
+ "id": "D3.10",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "D3.10",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "D3.10.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[gruff, won't admit he's hooked] Kid, finish the story.",
+ "scene": {
+  "file": "audio/voice/source/D3.10.take1.wav",
+  "start": 0.18,
+  "end": 2.04
+ },
+ "seconds": 1.86,
+ "words": {
+  "start": -0.02,
+  "end": 1.9
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.04,
+   "end": 0.04
+  },
+  {
+   "c": "K",
+   "start": 0.04,
+   "end": 0.162
+  },
+  {
+   "c": "i",
+   "start": 0.162,
+   "end": 0.243
+  },
+  {
+   "c": "d",
+   "start": 0.243,
+   "end": 0.263
+  },
+  {
+   "c": ",",
+   "start": 0.263,
+   "end": 0.263
+  },
+  {
+   "c": " ",
+   "start": 0.263,
+   "end": 0.768
+  },
+  {
+   "c": "f",
+   "start": 0.768,
+   "end": 0.849
+  },
+  {
+   "c": "i",
+   "start": 0.849,
+   "end": 0.89
+  },
+  {
+   "c": "n",
+   "start": 0.89,
+   "end": 0.93
+  },
+  {
+   "c": "i",
+   "start": 0.93,
+   "end": 0.97
+  },
+  {
+   "c": "s",
+   "start": 0.97,
+   "end": 0.991
+  },
+  {
+   "c": "h",
+   "start": 0.991,
+   "end": 1.031
+  },
+  {
+   "c": " ",
+   "start": 1.031,
+   "end": 1.112
+  },
+  {
+   "c": "t",
+   "start": 1.112,
+   "end": 1.152
+  },
+  {
+   "c": "h",
+   "start": 1.152,
+   "end": 1.173
+  },
+  {
+   "c": "e",
+   "start": 1.173,
+   "end": 1.193
+  },
+  {
+   "c": " ",
+   "start": 1.193,
+   "end": 1.274
+  },
+  {
+   "c": "s",
+   "start": 1.274,
+   "end": 1.314
+  },
+  {
+   "c": "t",
+   "start": 1.314,
+   "end": 1.456
+  },
+  {
+   "c": "o",
+   "start": 1.456,
+   "end": 1.496
+  },
+  {
+   "c": "r",
+   "start": 1.496,
+   "end": 1.617
+  },
+  {
+   "c": "y",
+   "start": 1.617,
+   "end": 1.638
+  },
+  {
+   "c": ".",
+   "start": 1.638,
+   "end": 1.638
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Kid,",
+   "start": 0.04,
+   "end": 0.263
+  },
+  {
+   "w": "finish",
+   "start": 0.768,
+   "end": 1.031
+  },
+  {
+   "w": "the",
+   "start": 1.112,
+   "end": 1.193
+  },
+  {
+   "w": "story.",
+   "start": 1.274,
+   "end": 1.638
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "79c26f3e7b14a880",
+  "sound": {
+   "from": 0.03,
+   "to": 1.74
+  },
+  "firstWordAfterSound": 0.01,
+  "movedBy": {
+   "start": {
+    "w": "story.",
+    "by": 0.146,
+    "timing": 1.42,
+    "tool": 1.274
+   },
+   "end": {
+    "w": "Kid,",
+    "by": 0.037,
+    "timing": 0.3,
+    "tool": 0.263
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Kid,"
+  ]
+ }
+}

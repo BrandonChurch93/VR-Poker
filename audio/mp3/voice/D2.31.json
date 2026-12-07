@@ -1,0 +1,495 @@
+{
+ "id": "D2.31",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.D2.m02",
+ "take": "rest.D2.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[insisting, proud] I'm not! She could lift me over her head. She did it at dinner once.",
+ "scene": {
+  "file": "audio/voice/source/rest.D2.m02.take1.wav",
+  "start": 7.39,
+  "end": 11.625
+ },
+ "seconds": 4.235,
+ "words": {
+  "start": 0.05,
+  "end": 4.41
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.03,
+   "end": 0.03
+  },
+  {
+   "c": "I",
+   "start": 0.03,
+   "end": 0.14
+  },
+  {
+   "c": "'",
+   "start": 0.14,
+   "end": 0.14
+  },
+  {
+   "c": "m",
+   "start": 0.14,
+   "end": 0.28
+  },
+  {
+   "c": " ",
+   "start": 0.28,
+   "end": 0.28
+  },
+  {
+   "c": "n",
+   "start": 0.28,
+   "end": 0.4
+  },
+  {
+   "c": "o",
+   "start": 0.4,
+   "end": 0.52
+  },
+  {
+   "c": "t",
+   "start": 0.52,
+   "end": 0.64
+  },
+  {
+   "c": "!",
+   "start": 0.64,
+   "end": 0.64
+  },
+  {
+   "c": " ",
+   "start": 0.64,
+   "end": 0.98
+  },
+  {
+   "c": "S",
+   "start": 0.98,
+   "end": 1.053
+  },
+  {
+   "c": "h",
+   "start": 1.053,
+   "end": 1.127
+  },
+  {
+   "c": "e",
+   "start": 1.127,
+   "end": 1.2
+  },
+  {
+   "c": " ",
+   "start": 1.2,
+   "end": 1.2
+  },
+  {
+   "c": "c",
+   "start": 1.2,
+   "end": 1.232
+  },
+  {
+   "c": "o",
+   "start": 1.232,
+   "end": 1.264
+  },
+  {
+   "c": "u",
+   "start": 1.264,
+   "end": 1.296
+  },
+  {
+   "c": "l",
+   "start": 1.296,
+   "end": 1.328
+  },
+  {
+   "c": "d",
+   "start": 1.328,
+   "end": 1.36
+  },
+  {
+   "c": " ",
+   "start": 1.36,
+   "end": 1.36
+  },
+  {
+   "c": "l",
+   "start": 1.36,
+   "end": 1.405
+  },
+  {
+   "c": "i",
+   "start": 1.405,
+   "end": 1.45
+  },
+  {
+   "c": "f",
+   "start": 1.45,
+   "end": 1.495
+  },
+  {
+   "c": "t",
+   "start": 1.495,
+   "end": 1.54
+  },
+  {
+   "c": " ",
+   "start": 1.54,
+   "end": 1.54
+  },
+  {
+   "c": "m",
+   "start": 1.54,
+   "end": 1.64
+  },
+  {
+   "c": "e",
+   "start": 1.64,
+   "end": 1.74
+  },
+  {
+   "c": " ",
+   "start": 1.74,
+   "end": 1.74
+  },
+  {
+   "c": "o",
+   "start": 1.74,
+   "end": 1.79
+  },
+  {
+   "c": "v",
+   "start": 1.79,
+   "end": 1.84
+  },
+  {
+   "c": "e",
+   "start": 1.84,
+   "end": 1.89
+  },
+  {
+   "c": "r",
+   "start": 1.89,
+   "end": 1.94
+  },
+  {
+   "c": " ",
+   "start": 1.94,
+   "end": 1.94
+  },
+  {
+   "c": "h",
+   "start": 1.94,
+   "end": 2.007
+  },
+  {
+   "c": "e",
+   "start": 2.007,
+   "end": 2.073
+  },
+  {
+   "c": "r",
+   "start": 2.073,
+   "end": 2.14
+  },
+  {
+   "c": " ",
+   "start": 2.14,
+   "end": 2.14
+  },
+  {
+   "c": "h",
+   "start": 2.14,
+   "end": 2.22
+  },
+  {
+   "c": "e",
+   "start": 2.22,
+   "end": 2.3
+  },
+  {
+   "c": "a",
+   "start": 2.3,
+   "end": 2.38
+  },
+  {
+   "c": "d",
+   "start": 2.38,
+   "end": 2.46
+  },
+  {
+   "c": ".",
+   "start": 2.46,
+   "end": 2.46
+  },
+  {
+   "c": " ",
+   "start": 2.46,
+   "end": 2.88
+  },
+  {
+   "c": "S",
+   "start": 2.88,
+   "end": 2.927
+  },
+  {
+   "c": "h",
+   "start": 2.927,
+   "end": 2.973
+  },
+  {
+   "c": "e",
+   "start": 2.973,
+   "end": 3.02
+  },
+  {
+   "c": " ",
+   "start": 3.02,
+   "end": 3.02
+  },
+  {
+   "c": "d",
+   "start": 3.02,
+   "end": 3.073
+  },
+  {
+   "c": "i",
+   "start": 3.073,
+   "end": 3.127
+  },
+  {
+   "c": "d",
+   "start": 3.127,
+   "end": 3.18
+  },
+  {
+   "c": " ",
+   "start": 3.18,
+   "end": 3.18
+  },
+  {
+   "c": "i",
+   "start": 3.18,
+   "end": 3.23
+  },
+  {
+   "c": "t",
+   "start": 3.23,
+   "end": 3.28
+  },
+  {
+   "c": " ",
+   "start": 3.28,
+   "end": 3.28
+  },
+  {
+   "c": "a",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "c": "t",
+   "start": 3.36,
+   "end": 3.44
+  },
+  {
+   "c": " ",
+   "start": 3.44,
+   "end": 3.44
+  },
+  {
+   "c": "d",
+   "start": 3.44,
+   "end": 3.467
+  },
+  {
+   "c": "i",
+   "start": 3.467,
+   "end": 3.493
+  },
+  {
+   "c": "n",
+   "start": 3.493,
+   "end": 3.52
+  },
+  {
+   "c": "n",
+   "start": 3.52,
+   "end": 3.547
+  },
+  {
+   "c": "e",
+   "start": 3.547,
+   "end": 3.573
+  },
+  {
+   "c": "r",
+   "start": 3.573,
+   "end": 3.6
+  },
+  {
+   "c": " ",
+   "start": 3.6,
+   "end": 3.6
+  },
+  {
+   "c": "o",
+   "start": 3.6,
+   "end": 3.685
+  },
+  {
+   "c": "n",
+   "start": 3.685,
+   "end": 3.77
+  },
+  {
+   "c": "c",
+   "start": 3.77,
+   "end": 3.855
+  },
+  {
+   "c": "e",
+   "start": 3.855,
+   "end": 3.94
+  },
+  {
+   "c": ".",
+   "start": 3.94,
+   "end": 3.94
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I'm",
+   "start": 0.03,
+   "end": 0.28
+  },
+  {
+   "w": "not!",
+   "start": 0.28,
+   "end": 0.64
+  },
+  {
+   "w": "She",
+   "start": 0.98,
+   "end": 1.2
+  },
+  {
+   "w": "could",
+   "start": 1.2,
+   "end": 1.36
+  },
+  {
+   "w": "lift",
+   "start": 1.36,
+   "end": 1.54
+  },
+  {
+   "w": "me",
+   "start": 1.54,
+   "end": 1.74
+  },
+  {
+   "w": "over",
+   "start": 1.74,
+   "end": 1.94
+  },
+  {
+   "w": "her",
+   "start": 1.94,
+   "end": 2.14
+  },
+  {
+   "w": "head.",
+   "start": 2.14,
+   "end": 2.46
+  },
+  {
+   "w": "She",
+   "start": 2.88,
+   "end": 3.02
+  },
+  {
+   "w": "did",
+   "start": 3.02,
+   "end": 3.18
+  },
+  {
+   "w": "it",
+   "start": 3.18,
+   "end": 3.28
+  },
+  {
+   "w": "at",
+   "start": 3.28,
+   "end": 3.44
+  },
+  {
+   "w": "dinner",
+   "start": 3.44,
+   "end": 3.6
+  },
+  {
+   "w": "once.",
+   "start": 3.6,
+   "end": 3.94
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "placed by a second way: the word times of a hearing",
+  "by": "the word times of a speech-to-text hearing of the file (small.en)",
+  "why": "the tool is not sure of \"I'm\" (score 0.011, at 0.161 to 0.241 s): its own score for the word is under 0.1; its 15 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT)",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz, model small.en; the forced aligner (torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz) could not place the words",
+  "secondWay": {
+   "model": "small.en",
+   "rule": "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT",
+   "tried": [
+    "small.en"
+   ],
+   "note": "the words are the hearing's, one for one the row's; each word's letters are spread evenly over the word, for a hearing times words and not letters. `movedBy` is the largest distance from the service's times as they came. Not the check of kit/addenda/009, section 4: a second way, so that a caption and a mouth are not left on times nothing has placed."
+  },
+  "cut": "0aea82660c68be5c",
+  "sound": {
+   "from": 0.03,
+   "to": 4.12
+  },
+  "firstWordAfterSound": 0,
+  "movedBy": {
+   "start": {
+    "w": "head.",
+    "by": 0.23,
+    "timing": 2.37,
+    "tool": 2.14
+   },
+   "end": {
+    "w": "once.",
+    "by": 0.43,
+    "timing": 4.37,
+    "tool": 3.94
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "once."
+  ],
+  "trimmedToTheSound": [
+   {
+    "w": "I'm",
+    "edge": "start",
+    "from": 0,
+    "to": 0.03
+   }
+  ]
+ }
+}

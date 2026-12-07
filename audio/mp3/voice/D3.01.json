@@ -1,0 +1,88 @@
+{
+ "id": "D3.01",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "D3.01",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "D3.01.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[bright, picks it right back up] Anyway.",
+ "scene": {
+  "file": "audio/voice/source/D3.01.take1.wav",
+  "start": 0.17,
+  "end": 1.09
+ },
+ "seconds": 0.92,
+ "words": {
+  "start": 0.07,
+  "end": 0.95
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.057,
+   "end": 0.07
+  },
+  {
+   "c": "A",
+   "start": 0.07,
+   "end": 0.163
+  },
+  {
+   "c": "n",
+   "start": 0.163,
+   "end": 0.257
+  },
+  {
+   "c": "y",
+   "start": 0.257,
+   "end": 0.35
+  },
+  {
+   "c": "w",
+   "start": 0.35,
+   "end": 0.443
+  },
+  {
+   "c": "a",
+   "start": 0.443,
+   "end": 0.537
+  },
+  {
+   "c": "y",
+   "start": 0.537,
+   "end": 0.63
+  },
+  {
+   "c": ".",
+   "start": 0.63,
+   "end": 0.95
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Anyway.",
+   "start": 0.07,
+   "end": 0.63
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "3c789aab48b9672f",
+  "sound": {
+   "from": 0.03,
+   "to": 0.8
+  },
+  "firstWordAfterSound": 0.04
+ }
+}

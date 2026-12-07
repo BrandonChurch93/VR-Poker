@@ -1,0 +1,169 @@
+{
+ "id": "B6.04",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "B6.04",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "B6.04.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[dry, patience thinning] Today, new guy.",
+ "scene": {
+  "file": "audio/voice/source/B6.04.take1.wav",
+  "start": 0.06,
+  "end": 1.92
+ },
+ "seconds": 1.86,
+ "words": {
+  "start": 0.02,
+  "end": 1.86
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.03,
+   "end": 0.03
+  },
+  {
+   "c": "T",
+   "start": 0.03,
+   "end": 0.088
+  },
+  {
+   "c": "o",
+   "start": 0.088,
+   "end": 0.176
+  },
+  {
+   "c": "d",
+   "start": 0.176,
+   "end": 0.264
+  },
+  {
+   "c": "a",
+   "start": 0.264,
+   "end": 0.352
+  },
+  {
+   "c": "y",
+   "start": 0.352,
+   "end": 0.44
+  },
+  {
+   "c": ",",
+   "start": 0.44,
+   "end": 0.44
+  },
+  {
+   "c": " ",
+   "start": 0.44,
+   "end": 1
+  },
+  {
+   "c": "n",
+   "start": 1,
+   "end": 1.033
+  },
+  {
+   "c": "e",
+   "start": 1.033,
+   "end": 1.067
+  },
+  {
+   "c": "w",
+   "start": 1.067,
+   "end": 1.1
+  },
+  {
+   "c": " ",
+   "start": 1.1,
+   "end": 1.1
+  },
+  {
+   "c": "g",
+   "start": 1.1,
+   "end": 1.207
+  },
+  {
+   "c": "u",
+   "start": 1.207,
+   "end": 1.313
+  },
+  {
+   "c": "y",
+   "start": 1.313,
+   "end": 1.42
+  },
+  {
+   "c": ".",
+   "start": 1.42,
+   "end": 1.42
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Today,",
+   "start": 0.03,
+   "end": 0.44
+  },
+  {
+   "w": "new",
+   "start": 1,
+   "end": 1.1
+  },
+  {
+   "w": "guy.",
+   "start": 1.1,
+   "end": 1.42
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "placed by a second way: the word times of a hearing",
+  "by": "the word times of a speech-to-text hearing of the file (small.en)",
+  "why": "the tool is not sure of \"guy.\" (score 0, at 1.476 to 1.537 s): its own score for the word is under 0.1; its 3 words were placed by the word times of small.en, at no cost (the lead's ruling B1301 (2), Dec 5, 2026, 9:49 PM MT)",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz, model small.en; the forced aligner (torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz) could not place the words",
+  "secondWay": {
+   "model": "small.en",
+   "rule": "the lead's ruling B1301 (2), Dec 5, 2026, 9:49 PM MT",
+   "tried": [
+    "small.en"
+   ],
+   "note": "the words are the hearing's, one for one the row's; each word's letters are spread evenly over the word, for a hearing times words and not letters. `movedBy` is the largest distance from the service's times as they came. Not the check of kit/addenda/009, section 4: a second way, so that a caption and a mouth are not left on times nothing has placed."
+  },
+  "cut": "a8865dc2c20b9a84",
+  "sound": {
+   "from": 0.03,
+   "to": 1.63
+  },
+  "firstWordAfterSound": 0,
+  "movedBy": {
+   "start": {
+    "w": "guy.",
+    "by": 0.12,
+    "timing": 1.22,
+    "tool": 1.1
+   },
+   "end": {
+    "w": "guy.",
+    "by": 0.12,
+    "timing": 1.54,
+    "tool": 1.42
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "trimmedToTheSound": [
+   {
+    "w": "Today,",
+    "edge": "start",
+    "from": 0,
+    "to": 0.03
+   }
+  ]
+ }
+}

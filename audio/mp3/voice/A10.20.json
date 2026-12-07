@@ -1,0 +1,193 @@
+{
+ "id": "A10.20",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "A10.20",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A10.20.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[awed, then honest] I'm rich — temporarily.",
+ "scene": {
+  "file": "audio/voice/source/A10.20.take1.wav",
+  "start": 0,
+  "end": 2.74
+ },
+ "seconds": 2.74,
+ "words": {
+  "start": 0.08,
+  "end": 2.88
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.201,
+   "end": 0.201
+  },
+  {
+   "c": "I",
+   "start": 0.201,
+   "end": 0.262
+  },
+  {
+   "c": "'",
+   "start": 0.262,
+   "end": 0.282
+  },
+  {
+   "c": "m",
+   "start": 0.282,
+   "end": 0.322
+  },
+  {
+   "c": " ",
+   "start": 0.322,
+   "end": 0.604
+  },
+  {
+   "c": "r",
+   "start": 0.604,
+   "end": 0.786
+  },
+  {
+   "c": "i",
+   "start": 0.786,
+   "end": 0.886
+  },
+  {
+   "c": "c",
+   "start": 0.886,
+   "end": 0.927
+  },
+  {
+   "c": "h",
+   "start": 0.927,
+   "end": 0.967
+  },
+  {
+   "c": " ",
+   "start": 0.967,
+   "end": 1.733
+  },
+  {
+   "c": "—",
+   "start": 0.967,
+   "end": 1.733
+  },
+  {
+   "c": " ",
+   "start": 0.967,
+   "end": 1.733
+  },
+  {
+   "c": "t",
+   "start": 1.733,
+   "end": 1.813
+  },
+  {
+   "c": "e",
+   "start": 1.813,
+   "end": 1.854
+  },
+  {
+   "c": "m",
+   "start": 1.854,
+   "end": 1.894
+  },
+  {
+   "c": "p",
+   "start": 1.894,
+   "end": 1.995
+  },
+  {
+   "c": "o",
+   "start": 1.995,
+   "end": 2.015
+  },
+  {
+   "c": "r",
+   "start": 2.015,
+   "end": 2.136
+  },
+  {
+   "c": "a",
+   "start": 2.136,
+   "end": 2.176
+  },
+  {
+   "c": "r",
+   "start": 2.176,
+   "end": 2.256
+  },
+  {
+   "c": "i",
+   "start": 2.256,
+   "end": 2.337
+  },
+  {
+   "c": "l",
+   "start": 2.337,
+   "end": 2.398
+  },
+  {
+   "c": "y",
+   "start": 2.398,
+   "end": 2.498
+  },
+  {
+   "c": ".",
+   "start": 2.498,
+   "end": 2.498
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I'm",
+   "start": 0.201,
+   "end": 0.322
+  },
+  {
+   "w": "rich",
+   "start": 0.604,
+   "end": 0.967
+  },
+  {
+   "w": "temporarily.",
+   "start": 1.733,
+   "end": 2.498
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "0db1646613cfb6ae",
+  "sound": {
+   "from": 0.02,
+   "to": 2.62
+  },
+  "firstWordAfterSound": 0.181,
+  "movedBy": {
+   "start": {
+    "w": "I'm",
+    "by": 0.121,
+    "timing": 0.08,
+    "tool": 0.201
+   },
+   "end": {
+    "w": "temporarily.",
+    "by": 0.098,
+    "timing": 2.4,
+    "tool": 2.498
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

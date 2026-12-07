@@ -1,0 +1,429 @@
+{
+ "id": "E1.01",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.E1.m01",
+ "take": "rest.E1.m01.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[loud, proud, showing you off] There he is! Guys, this is my buddy I was telling you about.",
+ "scene": {
+  "file": "audio/voice/source/rest.E1.m01.take1.wav",
+  "start": 0.03,
+  "end": 4.02
+ },
+ "seconds": 3.99,
+ "words": {
+  "start": 0.05,
+  "end": 4.058
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.1,
+   "end": 0.1
+  },
+  {
+   "c": "T",
+   "start": 0.1,
+   "end": 0.12
+  },
+  {
+   "c": "h",
+   "start": 0.12,
+   "end": 0.261
+  },
+  {
+   "c": "e",
+   "start": 0.261,
+   "end": 0.281
+  },
+  {
+   "c": "r",
+   "start": 0.281,
+   "end": 0.321
+  },
+  {
+   "c": "e",
+   "start": 0.321,
+   "end": 0.361
+  },
+  {
+   "c": " ",
+   "start": 0.361,
+   "end": 0.401
+  },
+  {
+   "c": "h",
+   "start": 0.401,
+   "end": 0.441
+  },
+  {
+   "c": "e",
+   "start": 0.441,
+   "end": 0.461
+  },
+  {
+   "c": " ",
+   "start": 0.461,
+   "end": 0.662
+  },
+  {
+   "c": "i",
+   "start": 0.662,
+   "end": 0.702
+  },
+  {
+   "c": "s",
+   "start": 0.702,
+   "end": 0.722
+  },
+  {
+   "c": "!",
+   "start": 0.722,
+   "end": 0.722
+  },
+  {
+   "c": " ",
+   "start": 0.722,
+   "end": 1.223
+  },
+  {
+   "c": "G",
+   "start": 1.223,
+   "end": 1.404
+  },
+  {
+   "c": "u",
+   "start": 1.404,
+   "end": 1.444
+  },
+  {
+   "c": "y",
+   "start": 1.444,
+   "end": 1.504
+  },
+  {
+   "c": "s",
+   "start": 1.504,
+   "end": 1.524
+  },
+  {
+   "c": ",",
+   "start": 1.524,
+   "end": 1.524
+  },
+  {
+   "c": " ",
+   "start": 1.524,
+   "end": 1.905
+  },
+  {
+   "c": "t",
+   "start": 1.905,
+   "end": 1.925
+  },
+  {
+   "c": "h",
+   "start": 1.925,
+   "end": 1.985
+  },
+  {
+   "c": "i",
+   "start": 1.985,
+   "end": 2.025
+  },
+  {
+   "c": "s",
+   "start": 2.025,
+   "end": 2.045
+  },
+  {
+   "c": " ",
+   "start": 2.045,
+   "end": 2.125
+  },
+  {
+   "c": "i",
+   "start": 2.125,
+   "end": 2.145
+  },
+  {
+   "c": "s",
+   "start": 2.145,
+   "end": 2.185
+  },
+  {
+   "c": " ",
+   "start": 2.185,
+   "end": 2.266
+  },
+  {
+   "c": "m",
+   "start": 2.266,
+   "end": 2.326
+  },
+  {
+   "c": "y",
+   "start": 2.326,
+   "end": 2.346
+  },
+  {
+   "c": " ",
+   "start": 2.346,
+   "end": 2.506
+  },
+  {
+   "c": "b",
+   "start": 2.506,
+   "end": 2.607
+  },
+  {
+   "c": "u",
+   "start": 2.607,
+   "end": 2.627
+  },
+  {
+   "c": "d",
+   "start": 2.627,
+   "end": 2.687
+  },
+  {
+   "c": "d",
+   "start": 2.687,
+   "end": 2.747
+  },
+  {
+   "c": "y",
+   "start": 2.747,
+   "end": 2.767
+  },
+  {
+   "c": " ",
+   "start": 2.767,
+   "end": 2.847
+  },
+  {
+   "c": "I",
+   "start": 2.847,
+   "end": 2.867
+  },
+  {
+   "c": " ",
+   "start": 2.867,
+   "end": 2.927
+  },
+  {
+   "c": "w",
+   "start": 2.927,
+   "end": 2.967
+  },
+  {
+   "c": "a",
+   "start": 2.967,
+   "end": 2.987
+  },
+  {
+   "c": "s",
+   "start": 2.987,
+   "end": 3.028
+  },
+  {
+   "c": " ",
+   "start": 3.028,
+   "end": 3.088
+  },
+  {
+   "c": "t",
+   "start": 3.088,
+   "end": 3.128
+  },
+  {
+   "c": "e",
+   "start": 3.128,
+   "end": 3.148
+  },
+  {
+   "c": "l",
+   "start": 3.148,
+   "end": 3.228
+  },
+  {
+   "c": "l",
+   "start": 3.228,
+   "end": 3.268
+  },
+  {
+   "c": "i",
+   "start": 3.268,
+   "end": 3.288
+  },
+  {
+   "c": "n",
+   "start": 3.288,
+   "end": 3.308
+  },
+  {
+   "c": "g",
+   "start": 3.308,
+   "end": 3.348
+  },
+  {
+   "c": " ",
+   "start": 3.348,
+   "end": 3.368
+  },
+  {
+   "c": "y",
+   "start": 3.368,
+   "end": 3.409
+  },
+  {
+   "c": "o",
+   "start": 3.409,
+   "end": 3.429
+  },
+  {
+   "c": "u",
+   "start": 3.429,
+   "end": 3.469
+  },
+  {
+   "c": " ",
+   "start": 3.469,
+   "end": 3.549
+  },
+  {
+   "c": "a",
+   "start": 3.549,
+   "end": 3.589
+  },
+  {
+   "c": "b",
+   "start": 3.589,
+   "end": 3.689
+  },
+  {
+   "c": "o",
+   "start": 3.689,
+   "end": 3.729
+  },
+  {
+   "c": "u",
+   "start": 3.729,
+   "end": 3.769
+  },
+  {
+   "c": "t",
+   "start": 3.769,
+   "end": 3.87
+  },
+  {
+   "c": ".",
+   "start": 3.87,
+   "end": 3.87
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "There",
+   "start": 0.1,
+   "end": 0.361
+  },
+  {
+   "w": "he",
+   "start": 0.401,
+   "end": 0.461
+  },
+  {
+   "w": "is!",
+   "start": 0.662,
+   "end": 0.722
+  },
+  {
+   "w": "Guys,",
+   "start": 1.223,
+   "end": 1.524
+  },
+  {
+   "w": "this",
+   "start": 1.905,
+   "end": 2.045
+  },
+  {
+   "w": "is",
+   "start": 2.125,
+   "end": 2.185
+  },
+  {
+   "w": "my",
+   "start": 2.266,
+   "end": 2.346
+  },
+  {
+   "w": "buddy",
+   "start": 2.506,
+   "end": 2.767
+  },
+  {
+   "w": "I",
+   "start": 2.847,
+   "end": 2.867
+  },
+  {
+   "w": "was",
+   "start": 2.927,
+   "end": 3.028
+  },
+  {
+   "w": "telling",
+   "start": 3.088,
+   "end": 3.348
+  },
+  {
+   "w": "you",
+   "start": 3.368,
+   "end": 3.469
+  },
+  {
+   "w": "about.",
+   "start": 3.549,
+   "end": 3.87
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "01d88a789944b677",
+  "sound": {
+   "from": 0.03,
+   "to": 3.88
+  },
+  "firstWordAfterSound": 0.07,
+  "movedBy": {
+   "start": {
+    "w": "is!",
+    "by": 0.132,
+    "timing": 0.53,
+    "tool": 0.662
+   },
+   "end": {
+    "w": "about.",
+    "by": 0.18,
+    "timing": 4.05,
+    "tool": 3.87
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "about."
+  ]
+ }
+}

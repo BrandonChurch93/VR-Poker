@@ -1,0 +1,163 @@
+{
+ "id": "A5.21",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A5.21",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A5.21.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a dealer's call, plain] Dealer takes two.",
+ "scene": {
+  "file": "audio/voice/source/A5.21.take1.wav",
+  "start": 0.02,
+  "end": 1.46
+ },
+ "seconds": 1.44,
+ "words": {
+  "start": 0.22,
+  "end": 1.66
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.243,
+   "end": 0.243
+  },
+  {
+   "c": "D",
+   "start": 0.243,
+   "end": 0.325
+  },
+  {
+   "c": "e",
+   "start": 0.325,
+   "end": 0.365
+  },
+  {
+   "c": "a",
+   "start": 0.365,
+   "end": 0.426
+  },
+  {
+   "c": "l",
+   "start": 0.426,
+   "end": 0.527
+  },
+  {
+   "c": "e",
+   "start": 0.527,
+   "end": 0.548
+  },
+  {
+   "c": "r",
+   "start": 0.548,
+   "end": 0.568
+  },
+  {
+   "c": " ",
+   "start": 0.568,
+   "end": 0.629
+  },
+  {
+   "c": "t",
+   "start": 0.629,
+   "end": 0.71
+  },
+  {
+   "c": "a",
+   "start": 0.71,
+   "end": 0.771
+  },
+  {
+   "c": "k",
+   "start": 0.771,
+   "end": 0.811
+  },
+  {
+   "c": "e",
+   "start": 0.811,
+   "end": 0.832
+  },
+  {
+   "c": "s",
+   "start": 0.832,
+   "end": 0.872
+  },
+  {
+   "c": " ",
+   "start": 0.872,
+   "end": 0.974
+  },
+  {
+   "c": "t",
+   "start": 0.974,
+   "end": 1.014
+  },
+  {
+   "c": "w",
+   "start": 1.014,
+   "end": 1.136
+  },
+  {
+   "c": "o",
+   "start": 1.136,
+   "end": 1.176
+  },
+  {
+   "c": ".",
+   "start": 1.176,
+   "end": 1.176
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Dealer",
+   "start": 0.243,
+   "end": 0.568
+  },
+  {
+   "w": "takes",
+   "start": 0.629,
+   "end": 0.872
+  },
+  {
+   "w": "two.",
+   "start": 0.974,
+   "end": 1.176
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "d7f018c43259b32c",
+  "sound": {
+   "from": 0.03,
+   "to": 1.32
+  },
+  "firstWordAfterSound": 0.213,
+  "movedBy": {
+   "start": {
+    "w": "two.",
+    "by": 0.126,
+    "timing": 1.1,
+    "tool": 0.974
+   },
+   "end": {
+    "w": "two.",
+    "by": 0.084,
+    "timing": 1.26,
+    "tool": 1.176
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

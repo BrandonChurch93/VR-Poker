@@ -1,0 +1,282 @@
+{
+ "id": "A7.11",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A7.11",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A7.11.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[fair, a little grudging] Pot's yours, new guy. Rake it in.",
+ "scene": {
+  "file": "audio/voice/source/A7.11.take1.wav",
+  "start": 0.17,
+  "end": 2.7
+ },
+ "seconds": 2.53,
+ "words": {
+  "start": -0.01,
+  "end": 2.63
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.03,
+   "end": 0.03
+  },
+  {
+   "c": "P",
+   "start": 0.03,
+   "end": 0.1
+  },
+  {
+   "c": "o",
+   "start": 0.1,
+   "end": 0.2
+  },
+  {
+   "c": "t",
+   "start": 0.2,
+   "end": 0.3
+  },
+  {
+   "c": "'",
+   "start": 0.3,
+   "end": 0.3
+  },
+  {
+   "c": "s",
+   "start": 0.3,
+   "end": 0.4
+  },
+  {
+   "c": " ",
+   "start": 0.4,
+   "end": 0.4
+  },
+  {
+   "c": "y",
+   "start": 0.4,
+   "end": 0.432
+  },
+  {
+   "c": "o",
+   "start": 0.432,
+   "end": 0.464
+  },
+  {
+   "c": "u",
+   "start": 0.464,
+   "end": 0.496
+  },
+  {
+   "c": "r",
+   "start": 0.496,
+   "end": 0.528
+  },
+  {
+   "c": "s",
+   "start": 0.528,
+   "end": 0.56
+  },
+  {
+   "c": ",",
+   "start": 0.56,
+   "end": 0.56
+  },
+  {
+   "c": " ",
+   "start": 0.56,
+   "end": 0.8
+  },
+  {
+   "c": "n",
+   "start": 0.8,
+   "end": 0.82
+  },
+  {
+   "c": "e",
+   "start": 0.82,
+   "end": 0.84
+  },
+  {
+   "c": "w",
+   "start": 0.84,
+   "end": 0.86
+  },
+  {
+   "c": " ",
+   "start": 0.86,
+   "end": 0.86
+  },
+  {
+   "c": "g",
+   "start": 0.86,
+   "end": 0.967
+  },
+  {
+   "c": "u",
+   "start": 0.967,
+   "end": 1.073
+  },
+  {
+   "c": "y",
+   "start": 1.073,
+   "end": 1.18
+  },
+  {
+   "c": ".",
+   "start": 1.18,
+   "end": 1.18
+  },
+  {
+   "c": " ",
+   "start": 1.18,
+   "end": 1.72
+  },
+  {
+   "c": "R",
+   "start": 1.72,
+   "end": 1.765
+  },
+  {
+   "c": "a",
+   "start": 1.765,
+   "end": 1.81
+  },
+  {
+   "c": "k",
+   "start": 1.81,
+   "end": 1.855
+  },
+  {
+   "c": "e",
+   "start": 1.855,
+   "end": 1.9
+  },
+  {
+   "c": " ",
+   "start": 1.9,
+   "end": 1.9
+  },
+  {
+   "c": "i",
+   "start": 1.9,
+   "end": 1.97
+  },
+  {
+   "c": "t",
+   "start": 1.97,
+   "end": 2.04
+  },
+  {
+   "c": " ",
+   "start": 2.04,
+   "end": 2.04
+  },
+  {
+   "c": "i",
+   "start": 2.04,
+   "end": 2.16
+  },
+  {
+   "c": "n",
+   "start": 2.16,
+   "end": 2.28
+  },
+  {
+   "c": ".",
+   "start": 2.28,
+   "end": 2.28
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Pot's",
+   "start": 0.03,
+   "end": 0.4
+  },
+  {
+   "w": "yours,",
+   "start": 0.4,
+   "end": 0.56
+  },
+  {
+   "w": "new",
+   "start": 0.8,
+   "end": 0.86
+  },
+  {
+   "w": "guy.",
+   "start": 0.86,
+   "end": 1.18
+  },
+  {
+   "w": "Rake",
+   "start": 1.72,
+   "end": 1.9
+  },
+  {
+   "w": "it",
+   "start": 1.9,
+   "end": 2.04
+  },
+  {
+   "w": "in.",
+   "start": 2.04,
+   "end": 2.28
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "placed by a second way: the word times of a hearing",
+  "by": "the word times of a speech-to-text hearing of the file (small.en)",
+  "why": "the tool is not sure of \"in.\" (score 0, at 2.289 to 2.329 s): its own score for the word is under 0.1; its 7 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT)",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz, model small.en; the forced aligner (torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz) could not place the words",
+  "secondWay": {
+   "model": "small.en",
+   "rule": "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT",
+   "tried": [
+    "small.en"
+   ],
+   "note": "the words are the hearing's, one for one the row's; each word's letters are spread evenly over the word, for a hearing times words and not letters. `movedBy` is the largest distance from the service's times as they came. Not the check of kit/addenda/009, section 4: a second way, so that a caption and a mouth are not left on times nothing has placed."
+  },
+  "cut": "67fe439d37f14d25",
+  "sound": {
+   "from": 0.03,
+   "to": 2.41
+  },
+  "firstWordAfterSound": 0,
+  "movedBy": {
+   "start": {
+    "w": "in.",
+    "by": 0.11,
+    "timing": 2.15,
+    "tool": 2.04
+   },
+   "end": {
+    "w": "Pot's",
+    "by": 0.09,
+    "timing": 0.31,
+    "tool": 0.4
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Pot's"
+  ],
+  "trimmedToTheSound": [
+   {
+    "w": "Pot's",
+    "edge": "start",
+    "from": 0,
+    "to": 0.03
+   }
+  ]
+ }
+}

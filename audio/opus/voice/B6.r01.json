@@ -1,0 +1,139 @@
+{
+ "id": "B6.r01",
+ "speaker": "Donnie",
+ "kind": "cue",
+ "piece": "rest.B6.m03",
+ "take": "rest.B6.m03.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[a quick giggle] ...",
+ "scene": {
+  "file": "audio/voice/source/rest.B6.m03.take1.wav",
+  "start": 2.06,
+  "end": 3.68
+ },
+ "seconds": 1.62,
+ "words": null,
+ "characters": [
+  {
+   "c": " ",
+   "start": 1.22,
+   "end": 1.38
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "noWord": {
+  "rule": "the lead's mails B597 and B612 (2), Dec 5, 2026",
+  "stopStart": "the lead's mail B612 (2), Dec 5, 2026: the lead's own decision, a first sort and not a judgement of how a take sounds",
+  "inScene": true,
+  "bursts": {
+   "count": 3,
+   "lengths": [
+    0.51,
+    0.03,
+    0.03
+   ],
+   "gaps": [
+    0.18,
+    0.17
+   ],
+   "widest": 0.18,
+   "stopStart": {
+    "named": false,
+    "by": [],
+    "why": []
+   },
+   "apart": false
+  },
+  "seconds": 1.62,
+  "listenFirst": "a row with no word, made inside its scene and sent as its bracket and the filler (the lead's mails B597 and B612 (2), Dec 5, 2026): 1.62 s long; 3 bursts of 0.51, 0.03, 0.03 s, gaps of 0.18, 0.17 s (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
+ },
+ "wordTimes": [],
+ "timing": {
+  "passed": true,
+  "state": "no words",
+  "by": "nothing to time",
+  "why": "the row has no spoken word",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": null,
+  "cut": "a20ecacdee882f83",
+  "sound": {
+   "from": 0.03,
+   "to": 1.6
+  },
+  "firstWordAfterSound": null
+ },
+ "bursts": [
+  [
+   0.18,
+   0.69
+  ],
+  [
+   0.87,
+   0.9
+  ],
+  [
+   1.07,
+   1.1
+  ]
+ ],
+ "level30": [
+  -73.7,
+  -44.9,
+  -41.1,
+  -40.7,
+  -44,
+  -12.7,
+  -14.3,
+  -42.5,
+  -47.4,
+  -23.3,
+  -12.6,
+  -34.3,
+  -44.6,
+  -52.2,
+  -24.6,
+  -20,
+  -49.6,
+  -57.2,
+  -38.1,
+  -24.6,
+  -20.5,
+  -51.4,
+  -59.4,
+  -64,
+  -43.3,
+  -37.8,
+  -23.4,
+  -48.9,
+  -59.9,
+  -67,
+  -70.3,
+  -42.1,
+  -26.3,
+  -41.2,
+  -61,
+  -81.2,
+  -84.4,
+  -84.8,
+  -86.1,
+  -85.9,
+  -87.8,
+  -88.1,
+  -54,
+  -42.6,
+  -44.4,
+  -46.6,
+  -47.6,
+  -50.4,
+  -55.8
+ ],
+ "faceFieldsBy": {
+  "rule": "the lead's mails B612 (5) and B622 (5), Dec 5, 2026",
+  "bursts": "[start, end] in seconds from the file's start; slices of 10 ms within 25 dB of the loudest slice, each slice by its mean level, dips under 0.15 s joined: the stop-start check's own count",
+  "level30": "number i is the mean level (RMS, dB against full scale) of the cut from i/30 s to (i+1)/30 s; pure silence reads -100",
+  "of": "the cut under audio/voice/cuts/, before the game's own gain for the row. MEASURED; UNKNOWN how it sounds"
+ }
+}

@@ -1,0 +1,283 @@
+{
+ "id": "E1.07",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.E1.m01",
+ "take": "rest.E1.m01.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[dry, mock sympathy] The kid you know. Sorry about that.",
+ "scene": {
+  "file": "audio/voice/source/rest.E1.m01.take1.wav",
+  "start": 16.46,
+  "end": 18.94
+ },
+ "seconds": 2.48,
+ "words": {
+  "start": -0.152,
+  "end": 2.34
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.04,
+   "end": 0.04
+  },
+  {
+   "c": "T",
+   "start": 0.04,
+   "end": 0.06
+  },
+  {
+   "c": "h",
+   "start": 0.06,
+   "end": 0.101
+  },
+  {
+   "c": "e",
+   "start": 0.101,
+   "end": 0.121
+  },
+  {
+   "c": " ",
+   "start": 0.121,
+   "end": 0.222
+  },
+  {
+   "c": "k",
+   "start": 0.222,
+   "end": 0.363
+  },
+  {
+   "c": "i",
+   "start": 0.363,
+   "end": 0.423
+  },
+  {
+   "c": "d",
+   "start": 0.423,
+   "end": 0.464
+  },
+  {
+   "c": " ",
+   "start": 0.464,
+   "end": 0.565
+  },
+  {
+   "c": "y",
+   "start": 0.565,
+   "end": 0.605
+  },
+  {
+   "c": "o",
+   "start": 0.605,
+   "end": 0.625
+  },
+  {
+   "c": "u",
+   "start": 0.625,
+   "end": 0.645
+  },
+  {
+   "c": " ",
+   "start": 0.645,
+   "end": 0.726
+  },
+  {
+   "c": "k",
+   "start": 0.726,
+   "end": 0.766
+  },
+  {
+   "c": "n",
+   "start": 0.766,
+   "end": 0.847
+  },
+  {
+   "c": "o",
+   "start": 0.847,
+   "end": 0.867
+  },
+  {
+   "c": "w",
+   "start": 0.867,
+   "end": 0.887
+  },
+  {
+   "c": ".",
+   "start": 0.887,
+   "end": 0.887
+  },
+  {
+   "c": " ",
+   "start": 0.887,
+   "end": 1.532
+  },
+  {
+   "c": "S",
+   "start": 1.532,
+   "end": 1.653
+  },
+  {
+   "c": "o",
+   "start": 1.653,
+   "end": 1.673
+  },
+  {
+   "c": "r",
+   "start": 1.673,
+   "end": 1.734
+  },
+  {
+   "c": "r",
+   "start": 1.734,
+   "end": 1.794
+  },
+  {
+   "c": "y",
+   "start": 1.794,
+   "end": 1.815
+  },
+  {
+   "c": " ",
+   "start": 1.815,
+   "end": 1.875
+  },
+  {
+   "c": "a",
+   "start": 1.875,
+   "end": 1.915
+  },
+  {
+   "c": "b",
+   "start": 1.915,
+   "end": 1.976
+  },
+  {
+   "c": "o",
+   "start": 1.976,
+   "end": 1.996
+  },
+  {
+   "c": "u",
+   "start": 1.996,
+   "end": 2.057
+  },
+  {
+   "c": "t",
+   "start": 2.057,
+   "end": 2.077
+  },
+  {
+   "c": " ",
+   "start": 2.077,
+   "end": 2.157
+  },
+  {
+   "c": "t",
+   "start": 2.157,
+   "end": 2.178
+  },
+  {
+   "c": "h",
+   "start": 2.178,
+   "end": 2.258
+  },
+  {
+   "c": "a",
+   "start": 2.258,
+   "end": 2.299
+  },
+  {
+   "c": "t",
+   "start": 2.299,
+   "end": 2.38
+  },
+  {
+   "c": ".",
+   "start": 2.38,
+   "end": 2.38
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "The",
+   "start": 0.04,
+   "end": 0.121
+  },
+  {
+   "w": "kid",
+   "start": 0.222,
+   "end": 0.464
+  },
+  {
+   "w": "you",
+   "start": 0.565,
+   "end": 0.645
+  },
+  {
+   "w": "know.",
+   "start": 0.726,
+   "end": 0.887
+  },
+  {
+   "w": "Sorry",
+   "start": 1.532,
+   "end": 1.815
+  },
+  {
+   "w": "about",
+   "start": 1.875,
+   "end": 2.077
+  },
+  {
+   "w": "that.",
+   "start": 2.157,
+   "end": 2.38
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 2 words lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "00e9255fc5116579",
+  "sound": {
+   "from": 0.03,
+   "to": 2.38
+  },
+  "firstWordAfterSound": 0.01,
+  "movedBy": {
+   "start": {
+    "w": "about",
+    "by": 0.335,
+    "timing": 1.54,
+    "tool": 1.875
+   },
+   "end": {
+    "w": "Sorry",
+    "by": 0.355,
+    "timing": 1.46,
+    "tool": 1.815
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "The",
+   "kid"
+  ],
+  "trimmedToTheSound": [
+   {
+    "w": "that.",
+    "edge": "end",
+    "from": 2.399,
+    "to": 2.38
+   }
+  ]
+ }
+}
