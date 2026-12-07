@@ -11,11 +11,14 @@ def acc(i):
     dt = {5126: '<f4', 5121: 'u1', 5123: '<u2', 5125: '<u4'}[ac['componentType']]; w = {'SCALAR': 1, 'VEC3': 3, 'VEC4': 4, 'VEC2': 2}[ac['type']]
     return np.frombuffer(raw, dt, ac['count'] * w, off).reshape(-1, w)
 P = acc(pr['attributes']['POSITION']).astype(float); part = acc(pr['attributes']['_PART']).ravel().round().astype(int); pc = (part >= 1) & (part <= 5)
+# --mouth x,y,z: for a head with no piece in it (no _PART 1), the upper teeth's middle in the file's own frame, taken from another file of the same man
+MOUTH = None
+if '--mouth' in sys.argv: i = sys.argv.index('--mouth'); MOUTH = np.array(sys.argv[i + 1].split(','), float); del sys.argv[i:i + 2]
 for tj in sys.argv[2:]:
     T = json.load(open(tj)); xy = np.array(T['xy']).reshape(-1, 6); W = xy[:, 3:]; cam = np.array(T['camPos'])
     if len(W) != len(P): print(tj, 'points differ', len(W), len(P)); continue
     s = part == 0; A = P[s] - P[s].mean(0); B = W[s] - W[s].mean(0); U, S, Vt = np.linalg.svd(A.T @ B); d = np.sign(np.linalg.det(U @ Vt)); R = (U @ np.diag([1, 1, d]) @ Vt).T; sc = (S * [1, 1, d]).sum() / (A * A).sum()
-    res = np.linalg.norm(sc * A @ R.T - B, axis=1); fwd, up, left = R @ [0, 0, 1.0], R @ [0, 1.0, 0], R @ [1.0, 0, 0]; m = W[part == 1].mean(0) if (part == 1).any() else np.array(T.get('aim', [np.nan] * 3), float); tc = cam - m; dist = np.linalg.norm(tc); tc /= dist
+    res = np.linalg.norm(sc * A @ R.T - B, axis=1); fwd, up, left = R @ [0, 0, 1.0], R @ [0, 1.0, 0], R @ [1.0, 0, 0]; m = W[part == 1].mean(0) if (part == 1).any() else (sc * (MOUTH - P[s].mean(0)) @ R.T + W[s].mean(0) if MOUTH is not None else np.full(3, np.nan)); tc = cam - m; dist = np.linalg.norm(tc); tc /= dist
     p = xy[pc, :2] if pc.any() else np.full((1, 2), np.nan); out = (p[:, 0] < 0) | (p[:, 0] > 1080) | (p[:, 1] < 0) | (p[:, 1] > 1080)
     print(f"{tj.split('/')[-1]}: eye {np.degrees(np.arctan2(tc @ left, tc @ fwd)):+.1f} deg round his up axis from his face's forward (plus = his left), {np.degrees(np.arcsin(tc @ up)):+.1f} deg above, {dist:.3f} m from the upper teeth; "
           f"size {sc:.4f}, fit's rest {np.median(res) * 1000:.1f} mm median; piece points outside the picture {int(out.sum())} of {len(p)}; piece x {p[:, 0].min():.0f}..{p[:, 0].max():.0f}, y {p[:, 1].min():.0f}..{p[:, 1].max():.0f}")

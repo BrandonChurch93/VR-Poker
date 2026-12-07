@@ -59,4 +59,20 @@ mouth. `proof.mjs` and `trace30.mjs` now carry faceFront, faceLeft34, faceRight3
 from `--faceAim`, turned by `--faceTurn`); `vface.sh` draws bar 1's rows with them; `q2.sh`, `q3.sh` are the queues as
 run; `probepx.py` lists a probe still's green px and in how many draws each stands; `fbsheet.py` makes the sheet.
 
+The face views as drawn for Vince (`--faceTurn -35.8 --faceAim -0.7352,1.2257,0.0768`), MEASURED by `viewang.py` on WN's
+rough traces at rest (0.0 mm left over): faceFront 3.9 degrees to his right, faceLeft34 36.1 to his left, faceRight34
+43.9 to his right, 0 of 549 piece points outside the picture in each. The turn was set from the old front's angle, and
+the eye of a face view does not stand where the old front's did, so the three stand 3.9 degrees to his right of their
+names. Donnie (merge 31's rough head, no piece in it; the mouth's middle from agent/mouth-inside's file): seat 16.8 to
+his left, front 33.1 to his right, left34 10.0 to his left, right34 74.9 to his right. Sal (rough T3): front -0.1,
+left34 +45.0, right34 -45.2.
+
+Sal's T4 (Dec 6 2026, B2139 (2)): NOT MET. The tongue's px at the widest speech stayed (rough front lum 50.9 -> 50.0,
+film front 29.8 -> 29.2) though the tongue's stored colours fell to a third: the light on the lump is not carried by
+its colour. T6 and T7 turn the tongue's normals with the hollow's (`oneLight`, part 3 at 1.0 and 0.5). The hollow went
+from lum 17.3 to 9.4 on film (the bar is 12 to 15): T6 and T7 bring its tint back up. T5 is T4 with the lower row's
+back shade on rough. `tlum.py` now reads only px near the tongue's middle (it had taken 2 px of the cigar's band) and
+gives the px 2 px inside the tongue's edge beside the whole. `q5.sh` to `q8.sh` are the queues as run; `frows.py`
+prints vface.sh's rows short; `c505.sh` and `c505row.py` draw and read C5.05's row.
+
 The paths inside these tools (/tmp/mi, /tmp/vin33, /tmp/wt26, /tmp/wtg30) are the trial machine's; they are kept as run.
