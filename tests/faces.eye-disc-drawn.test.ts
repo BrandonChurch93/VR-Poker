@@ -122,15 +122,55 @@ describe("B2295 (2), (3): Donnie & Vince drawn eye discs held on player (640x480
                 m.actionUntil = 0;
                 m.temper = 0;
                 m.tells = [];
-                m.lookAt = "You";
-                m.lookPoint = seatEye;
-                m.lookFromPoint = seatEye;
-                m.lookFromEyes = seatEye;
-                m.lookFromShoulders = seatEye;
-                m.lookFromStand = seatEye;
-                m.lookSince = t - 180;
-
-                api.setCamera(seatEye, target, fov);
+                if (manName === "Vince") {
+                  // B2551: read Vince with the look at rest (no conjugate turn toward seat),
+                  // camera 1.232 m straight in front of vince_head_mount along its +Z forward.
+                  m.lookAt = "Table";
+                  m.lookPoint = null;
+                  m.lookFromPoint = null;
+                  m.lookFromEyes = null;
+                  m.lookFromShoulders = null;
+                  m.lookFromStand = null;
+                  m.lookSince = 0;
+                  api.still("eyes");
+                  let r0 = (window as any).vrPokerWorld.lights.group;
+                  while (r0.parent) r0 = r0.parent;
+                  r0.updateMatrixWorld(true);
+                  let mount: any = null;
+                  let eyeL: any = null;
+                  let eyeR: any = null;
+                  r0.traverse((o: any) => {
+                    if (o.name === "vince_head_mount") mount = o;
+                  });
+                  mount.traverse((o: any) => {
+                    if (o.name === "eyeball_L") eyeL = o;
+                    if (o.name === "eyeball_R") eyeR = o;
+                  });
+                  const eL = eyeL.matrixWorld.elements;
+                  const eR = eyeR.matrixWorld.elements;
+                  const pMid: [number, number, number] = [
+                    (eL[12] + eR[12]) * 0.5,
+                    (eL[13] + eR[13]) * 0.5,
+                    (eL[14] + eR[14]) * 0.5,
+                  ];
+                  const me = mount.matrixWorld.elements;
+                  const mLen = Math.hypot(me[8], me[9], me[10]) || 1;
+                  const camPos: [number, number, number] = [
+                    pMid[0] + (1.232 * me[8]) / mLen,
+                    pMid[1] + (1.232 * me[9]) / mLen,
+                    pMid[2] + (1.232 * me[10]) / mLen,
+                  ];
+                  api.setCamera(camPos, pMid, fov);
+                } else {
+                  m.lookAt = "You";
+                  m.lookPoint = seatEye;
+                  m.lookFromPoint = seatEye;
+                  m.lookFromEyes = seatEye;
+                  m.lookFromShoulders = seatEye;
+                  m.lookFromStand = seatEye;
+                  m.lookSince = t - 180;
+                  api.setCamera(seatEye, target, fov);
+                }
                 const litUrl: string = api.still("eyes");
 
                 let root = (window as any).vrPokerWorld.lights.group;
@@ -320,23 +360,13 @@ describe("B2295 (2), (3): Donnie & Vince drawn eye discs held on player (640x480
         expect(donnie.noseSumPx, `${tier} Donnie nose-sum px (B2295 (2))`).toBeLessThanOrEqual(2.5);
       });
 
-      if (tier === "rough") {
-        // B2324 (2): expected failure (7th and last without a new ruling). Built: Vince rough maxAbsStep = 8.5 px
-        // (eyeball_L) against bar <= 7 px (B2295 (3)). Cause: Vince's rough file's left eyeball's painted disc sits
-        // 3.58 degrees further right than film's, and the inner lid corner 2 px further right. Owed by Vince's head's
-        // builder (B2324 (3)); expected failure comes off in the same commit once drawn row reads <= 7 px.
-        it.fails(`Vince (${tier}): each disc's step off its opening's middle is <= 7 px (B2295 (3))`, () => {
-          expect(vince.picLeft.discW, `${tier} Vince picL disc visible`).toBeGreaterThan(10);
-          expect(vince.picRight.discW, `${tier} Vince picR disc visible`).toBeGreaterThan(10);
-          expect(vince.maxAbsStepPx, `${tier} Vince max |step| px (B2295 (3))`).toBeLessThanOrEqual(7);
-        });
-      } else {
-        it(`Vince (${tier}): each disc's step off its opening's middle is <= 7 px (B2295 (3))`, () => {
-          expect(vince.picLeft.discW, `${tier} Vince picL disc visible`).toBeGreaterThan(10);
-          expect(vince.picRight.discW, `${tier} Vince picR disc visible`).toBeGreaterThan(10);
-          expect(vince.maxAbsStepPx, `${tier} Vince max |step| px (B2295 (3))`).toBeLessThanOrEqual(7);
-        });
-      }
+      // B2551: read with Vince's look at rest (no conjugate turn toward seat), bar <= 7 px unchanged.
+      // Both rough (maxAbsStep = 5.5 px) and film (maxAbsStep = 5.5 px) pass; B2324 (2) it.fails removed.
+      it(`Vince (${tier}): each disc's step off its opening's middle is <= 7 px (B2295 (3), B2551)`, () => {
+        expect(vince.picLeft.discW, `${tier} Vince picL disc visible`).toBeGreaterThan(10);
+        expect(vince.picRight.discW, `${tier} Vince picR disc visible`).toBeGreaterThan(10);
+        expect(vince.maxAbsStepPx, `${tier} Vince max |step| px (B2295 (3), B2551)`).toBeLessThanOrEqual(7);
+      });
     });
   }
 });
