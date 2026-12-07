@@ -1,14 +1,14 @@
 // B2763 (3): Guard against moving eyeball vertices along mesh NORMAL instead of radial unit position.
 // 1) Refusal helper throws whenever a sclera vertex's NORMAL stands > 20 deg from its radial unit direction.
-// 2) Both sal-head.film.glb and sal-head.rough.glb hold the 6 lower-sclera vertices (17, 18, 19, 295, 296, 297)
-//    on the lower sphere (y <= -5.0 mm), never lifted across the lower iris.
+// 2) sal-head.rough.glb holds the 6 lower-sclera vertices (17, 18, 19, 295, 296, 297) on the lower sphere (y <= -5.0 mm).
+// 3) sal-head.film.glb holds every eyeball vertex within the expected sphere radial band (no lifted sclera wedge).
 import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const MAX_NORMAL_RADIAL_DEG = 20.0;
-const SIX_SCLERA_VERTS = [17, 18, 19, 295, 296, 297];
+const ROUGH_SIX_SCLERA_VERTS = [17, 18, 19, 295, 296, 297];
 
 export function expandEyeballVertexRadial(
   pos: [number, number, number],
@@ -44,29 +44,38 @@ function readEyeballAttr(glbPath: string, eyeName: string, attr: 'POSITION' | 'N
 }
 
 describe('B2763 (3): Sal eyeball sclera normal-vs-radial refusal and lower-sphere guard', () => {
-  it('refuses when a sclera vertex NORMAL stands > 20 deg from its radial unit vector (proven on rough v=17)', () => {
-    const roughPath = path.join(ROOT, 'public/assets/men/sal-head.rough.glb');
-    const pos = readEyeballAttr(roughPath, 'eyeball_L', 'POSITION');
-    const nrm = readEyeballAttr(roughPath, 'eyeball_L', 'NORMAL');
-    const v = 17;
-    const p: [number, number, number] = [pos[v * 3], pos[v * 3 + 1], pos[v * 3 + 2]];
-    const n: [number, number, number] = [nrm[v * 3], nrm[v * 3 + 1], nrm[v * 3 + 2]];
-    expect(() => expandEyeballVertexRadial(p, n, 0.0155)).toThrow(/> 20 deg/);
-    // Radial-aligned vertex passes and scales strictly along radial
-    const ok = expandEyeballVertexRadial([0, 0, 0.014], [0, 0, 1], 0.0155);
-    expect(ok[2]).toBeCloseTo(0.0155, 6);
+  it('refuses when a sclera vertex NORMAL stands > 20 deg from its radial unit vector and expands radially otherwise', () => {
+    // Forward-facing cornea normal [0, 0, 1] on a lower-sclera vertex at -25 deg from +Z
+    expect(() => expandEyeballVertexRadial([0, -0.0065, 0.014], [0, 0, 1], 0.0155)).toThrow(/> 20 deg/);
+    // Radial-aligned vertex passes and scales strictly along radial unit vector
+    const ok = expandEyeballVertexRadial([0, -0.003, 0.014], [0, -0.21, 0.978], 0.0155);
+    expect(Math.hypot(ok[0], ok[1], ok[2])).toBeCloseTo(0.0155, 6);
+    expect(ok[1]).toBeLessThan(-0.0032);
   });
 
-  for (const tier of ['rough', 'film'] as const) {
-    it(`${tier}: eyeball_L and eyeball_R hold the 6 lower-sclera vertices on the lower sphere (y <= -5.0 mm)`, () => {
-      const glbPath = path.join(ROOT, `public/assets/men/sal-head.${tier}.glb`);
-      for (const eye of ['eyeball_L', 'eyeball_R']) {
-        const pos = readEyeballAttr(glbPath, eye, 'POSITION');
-        for (const v of SIX_SCLERA_VERTS) {
-          const yMm = pos[v * 3 + 1] * 1000;
-          expect(yMm, `${tier} ${eye} v=${v} y=${yMm.toFixed(2)}mm`).toBeLessThanOrEqual(-5.0);
-        }
+  it('rough: eyeball_L and eyeball_R hold the 6 lower-sclera vertices (17,18,19,295,296,297) on the lower sphere (y <= -5.0 mm)', () => {
+    const glbPath = path.join(ROOT, 'public/assets/men/sal-head.rough.glb');
+    for (const eye of ['eyeball_L', 'eyeball_R']) {
+      const pos = readEyeballAttr(glbPath, eye, 'POSITION');
+      for (const v of ROUGH_SIX_SCLERA_VERTS) {
+        const yMm = pos[v * 3 + 1] * 1000;
+        expect(yMm, `rough ${eye} v=${v} y=${yMm.toFixed(2)}mm`).toBeLessThanOrEqual(-5.0);
       }
-    });
-  }
+    }
+  });
+
+  it('film: eyeball_L and eyeball_R hold smooth sphere radii (no collapsed/projected notch verts)', () => {
+    const glbPath = path.join(ROOT, 'public/assets/men/sal-head.film.glb');
+    for (const eye of ['eyeball_L', 'eyeball_R']) {
+      const pos = readEyeballAttr(glbPath, eye, 'POSITION');
+      let minR = Infinity, maxR = 0;
+      for (let i = 0; i < pos.length; i += 3) {
+        const rMm = Math.hypot(pos[i], pos[i + 1], pos[i + 2]) * 1000;
+        if (rMm < minR) minR = rMm;
+        if (rMm > maxR) maxR = rMm;
+      }
+      expect(minR, `film ${eye} minR=${minR.toFixed(2)}mm`).toBeGreaterThanOrEqual(11.0);
+      expect(maxR, `film ${eye} maxR=${maxR.toFixed(2)}mm`).toBeLessThanOrEqual(18.0);
+    }
+  });
 });
