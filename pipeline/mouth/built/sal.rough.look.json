@@ -1,0 +1,970 @@
+{
+ "rest.seat": {
+  "pieceSeenOutsideTheLipsOutline": 0,
+  "ofThoseMoreThanAPixelOffTheOutline": 0,
+  "openingPixels": 0,
+  "nothing": 0,
+  "backOfATriangle": 0,
+  "skinBehind": 0,
+  "seeThrough": 0,
+  "pixelsAMillimetre": 1.317,
+  "shows": {
+   "upperTeeth": 0,
+   "lowerTeeth": 0,
+   "tongue": 0,
+   "gums": 0,
+   "hollow": 0
+  },
+  "across": {
+   "openingWidthPx": 0,
+   "upperTeethWidthPx": 0,
+   "upperTeethOverOpeningWidth": null
+  },
+  "middle": {
+   "openingHeightPx": 0.0,
+   "upperTeethHeightPx": 0.0,
+   "upperTeethOverOpening": null
+  }
+ },
+ "rest.front": {
+  "pieceSeenOutsideTheLipsOutline": 0,
+  "ofThoseMoreThanAPixelOffTheOutline": 0,
+  "openingPixels": 1,
+  "nothing": 0,
+  "backOfATriangle": 0,
+  "skinBehind": 0,
+  "seeThrough": 0,
+  "pixelsAMillimetre": 2.634,
+  "shows": {
+   "upperTeeth": 0,
+   "lowerTeeth": 0,
+   "tongue": 1,
+   "gums": 0,
+   "hollow": 0
+  },
+  "across": {
+   "openingWidthPx": 1,
+   "upperTeethWidthPx": 0,
+   "upperTeethOverOpeningWidth": 0.0
+  },
+  "middle": {
+   "openingHeightPx": 0.0,
+   "upperTeethHeightPx": 0.0,
+   "upperTeethOverOpening": null
+  }
+ },
+ "rest.left34": {
+  "pieceSeenOutsideTheLipsOutline": 0,
+  "ofThoseMoreThanAPixelOffTheOutline": 0,
+  "openingPixels": 5,
+  "nothing": 0,
+  "backOfATriangle": 0,
+  "skinBehind": 0,
+  "seeThrough": 0,
+  "pixelsAMillimetre": 2.634,
+  "shows": {
+   "upperTeeth": 0,
+   "lowerTeeth": 0,
+   "tongue": 1,
+   "gums": 0,
+   "hollow": 4
+  },
+  "across": {
+   "openingWidthPx": 5,
+   "upperTeethWidthPx": 0,
+   "upperTeethOverOpeningWidth": 0.0
+  },
+  "middle": {
+   "openingHeightPx": 0.2,
+   "upperTeethHeightPx": 0.0,
+   "upperTeethOverOpening": 0.0
+  }
+ },
+ "rest.right34": {
+  "pieceSeenOutsideTheLipsOutline": 0,
+  "ofThoseMoreThanAPixelOffTheOutline": 0,
+  "openingPixels": 0,
+  "nothing": 0,
+  "backOfATriangle": 0,
+  "skinBehind": 0,
+  "seeThrough": 0,
+  "pixelsAMillimetre": 2.634,
+  "shows": {
+   "upperTeeth": 0,
+   "lowerTeeth": 0,
+   "tongue": 0,
+   "gums": 0,
+   "hollow": 0
+  },
+  "across": {
+   "openingWidthPx": 0,
+   "upperTeethWidthPx": 0,
+   "upperTeethOverOpeningWidth": null
+  },
+  "middle": {
+   "openingHeightPx": 0.0,
+   "upperTeethHeightPx": 0.0,
+   "upperTeethOverOpening": null
+  }
+ },
+ "smile.seat": {
+  "pieceSeenOutsideTheLipsOutline": 0,
+  "ofThoseMoreThanAPixelOffTheOutline": 0,
+  "openingPixels": 2691,
+  "nothing": 0,
+  "backOfATriangle": 0,
+  "skinBehind": 0,
+  "seeThrough": 0,
+  "pixelsAMillimetre": 1.317,
+  "shows": {
+   "upperTeeth": 864,
+   "lowerTeeth": 7,
+   "tongue": 283,
+   "gums": 0,
+   "hollow": 1537
+  },
+  "across": {
+   "openingWidthPx": 116,
+   "upperTeethWidthPx": 90,
+   "upperTeethOverOpeningWidth": 0.776
+  },
+  "middle": {
+   "openingHeightPx": 35.6,
+   "upperTeethHeightPx": 11.0,
+   "upperTeethOverOpening": 0.309
+  },
+  "upperRow": {
+   "widthPx": 90,
+   "piecesCutApart": 1,
+   "lowerEdgeSpanPx": 3.0,
+   "lowerEdgeSpanMm": 2.28,
+   "notchesInTheLowerEdge": 1
+  },
+  "betweenLipAndUpperRow": {
+   "columnsBetweenTheCanines": 65,
+   "hollow": 0,
+   "gums": 0,
+   "tongue": 0,
+   "lowerTeeth": 0,
+   "skinFacingDown": 18,
+   "deepestMm": 2.28
+  }
+ },
+ "smile.front": {
+  "pieceSeenOutsideTheLipsOutline": 0,
+  "ofThoseMoreThanAPixelOffTheOutline": 0,
+  "openingPixels": 10909,
+  "nothing": 0,
+  "backOfATriangle": 0,
+  "skinBehind": 0,
+  "seeThrough": 0,
+  "pixelsAMillimetre": 2.634,
+  "shows": {
+   "upperTeeth": 3818,
+   "lowerTeeth": 2,
+   "tongue": 743,
+   "gums": 0,
+   "hollow": 6346
+  },
+  "across": {
+   "openingWidthPx": 234,
+   "upperTeethWidthPx": 182,
+   "upperTeethOverOpeningWidth": 0.778
+  },
+  "middle": {
+   "openingHeightPx": 71.9,
+   "upperTeethHeightPx": 23.9,
+   "upperTeethOverOpening": 0.332
+  },
+  "upperRow": {
+   "widthPx": 182,
+   "piecesCutApart": 1,
+   "lowerEdgeSpanPx": 3.0,
+   "lowerEdgeSpanMm": 1.14,
+   "notchesInTheLowerEdge": 3
+  },
+  "betweenLipAndUpperRow": {
+   "columnsBetweenTheCanines": 129,
+   "hollow": 0,
+   "gums": 0,
+   "tongue": 0,
+   "lowerTeeth": 0,
+   "skinFacingDown": 54,
+   "deepestMm": 1.9
+  }
+ },
+ "smile.left34": {
+  "pieceSeenOutsideTheLipsOutline": 0,
+  "ofThoseMoreThanAPixelOffTheOutline": 0,
+  "openingPixels": 8121,
+  "nothing": 0,
+  "backOfATriangle": 0,
+  "skinBehind": 0,
+  "seeThrough": 0,
+  "pixelsAMillimetre": 2.634,
+  "shows": {
+   "upperTeeth": 1923,
+   "lowerTeeth": 3,
+   "tongue": 0,
+   "gums": 0,
+   "hollow": 6195
+  },
+  "across": {
+   "openingWidthPx": 171,
+   "upperTeethWidthPx": 110,
+   "upperTeethOverOpeningWidth": 0.643
+  },
+  "middle": {
+   "openingHeightPx": 71.6,
+   "upperTeethHeightPx": 24.2,
+   "upperTeethOverOpening": 0.338
+  },
+  "upperRow": {
+   "widthPx": 132,
+   "piecesCutApart": 2,
+   "lowerEdgeSpanPx": 19.0,
+   "lowerEdgeSpanMm": 7.21,
+   "notchesInTheLowerEdge": 3
+  },
+  "betweenLipAndUpperRow": {
+   "columnsBetweenTheCanines": 110,
+   "hollow": 4,
+   "gums": 0,
+   "tongue": 0,
+   "lowerTeeth": 0,
+   "skinFacingDown": 145,
+   "deepestMm": 2.28
+  }
+ },
+ "smile.right34": {
+  "pieceSeenOutsideTheLipsOutline": 0,
+  "ofThoseMoreThanAPixelOffTheOutline": 0,
+  "openingPixels": 8447,
+  "nothing": 0,
+  "backOfATriangle": 0,
+  "skinBehind": 0,
+  "seeThrough": 0,
+  "pixelsAMillimetre": 2.634,
+  "shows": {
+   "upperTeeth": 2533,
+   "lowerTeeth": 0,
+   "tongue": 0,
+   "gums": 0,
+   "hollow": 5914
+  },
+  "across": {
+   "openingWidthPx": 181,
+   "upperTeethWidthPx": 137,
+   "upperTeethOverOpeningWidth": 0.757
+  },
+  "middle": {
+   "openingHeightPx": 68.9,
+   "upperTeethHeightPx": 23.9,
+   "upperTeethOverOpening": 0.347
+  },
+  "upperRow": {
+   "widthPx": 139,
+   "piecesCutApart": 2,
+   "lowerEdgeSpanPx": 19.0,
+   "lowerEdgeSpanMm": 7.21,
+   "notchesInTheLowerEdge": 5
+  },
+  "betweenLipAndUpperRow": {
+   "columnsBetweenTheCanines": 137,
+   "hollow": 3,
+   "gums": 0,
+   "tongue": 0,
+   "lowerTeeth": 0,
+   "skinFacingDown": 201,
+   "deepestMm": 4.18
+  }
+ },
+ "laugh.seat": {
+  "pieceSeenOutsideTheLipsOutline": 0,
+  "ofThoseMoreThanAPixelOffTheOutline": 0,
+  "openingPixels": 3146,
+  "nothing": 0,
+  "backOfATriangle": 0,
+  "skinBehind": 0,
+  "seeThrough": 0,
+  "pixelsAMillimetre": 1.317,
+  "shows": {
+   "upperTeeth": 1000,
+   "lowerTeeth": 59,
+   "tongue": 315,
+   "gums": 0,
+   "hollow": 1772
+  },
+  "across": {
+   "openingWidthPx": 120,
+   "upperTeethWidthPx": 91,
+   "upperTeethOverOpeningWidth": 0.758
+  },
+  "middle": {
+   "openingHeightPx": 40.0,
+   "upperTeethHeightPx": 13.0,
+   "upperTeethOverOpening": 0.325
+  },
+  "upperRow": {
+   "widthPx": 91,
+   "piecesCutApart": 1,
+   "lowerEdgeSpanPx": 3.0,
+   "lowerEdgeSpanMm": 2.28,
+   "notchesInTheLowerEdge": 1
+  },
+  "betweenLipAndUpperRow": {
+   "columnsBetweenTheCanines": 65,
+   "hollow": 0,
+   "gums": 0,
+   "tongue": 0,
+   "lowerTeeth": 0,
+   "skinFacingDown": 38,
+   "deepestMm": 2.28
+  }
+ },
+ "laugh.front": {
+  "pieceSeenOutsideTheLipsOutline": 0,
+  "ofThoseMoreThanAPixelOffTheOutline": 0,
+  "openingPixels": 12647,
+  "nothing": 0,
+  "backOfATriangle": 0,
+  "skinBehind": 0,
+  "seeThrough": 0,
+  "pixelsAMillimetre": 2.634,
+  "shows": {
+   "upperTeeth": 4263,
+   "lowerTeeth": 156,
+   "tongue": 920,
+   "gums": 0,
+   "hollow": 7308
+  },
+  "across": {
+   "openingWidthPx": 239,
+   "upperTeethWidthPx": 185,
+   "upperTeethOverOpeningWidth": 0.774
+  },
+  "middle": {
+   "openingHeightPx": 80.1,
+   "upperTeethHeightPx": 26.4,
+   "upperTeethOverOpening": 0.33
+  },
+  "upperRow": {
+   "widthPx": 185,
+   "piecesCutApart": 1,
+   "lowerEdgeSpanPx": 4.0,
+   "lowerEdgeSpanMm": 1.52,
+   "notchesInTheLowerEdge": 3
+  },
+  "betweenLipAndUpperRow": {
+   "columnsBetweenTheCanines": 129,
+   "hollow": 0,
+   "gums": 0,
+   "tongue": 0,
+   "lowerTeeth": 0,
+   "skinFacingDown": 126,
+   "deepestMm": 2.28
+  }
+ },
+ "laugh.left34": {
+  "pieceSeenOutsideTheLipsOutline": 0,
+  "ofThoseMoreThanAPixelOffTheOutline": 0,
+  "openingPixels": 9401,
+  "nothing": 0,
+  "backOfATriangle": 0,
+  "skinBehind": 0,
+  "seeThrough": 0,
+  "pixelsAMillimetre": 2.634,
+  "shows": {
+   "upperTeeth": 2130,
+   "lowerTeeth": 103,
+   "tongue": 0,
+   "gums": 0,
+   "hollow": 7168
+  },
+  "across": {
+   "openingWidthPx": 176,
+   "upperTeethWidthPx": 113,
+   "upperTeethOverOpeningWidth": 0.642
+  },
+  "middle": {
+   "openingHeightPx": 79.9,
+   "upperTeethHeightPx": 26.6,
+   "upperTeethOverOpening": 0.333
+  },
+  "upperRow": {
+   "widthPx": 135,
+   "piecesCutApart": 2,
+   "lowerEdgeSpanPx": 17.0,
+   "lowerEdgeSpanMm": 6.46,
+   "notchesInTheLowerEdge": 3
+  },
+  "betweenLipAndUpperRow": {
+   "columnsBetweenTheCanines": 113,
+   "hollow": 1,
+   "gums": 0,
+   "tongue": 0,
+   "lowerTeeth": 0,
+   "skinFacingDown": 93,
+   "deepestMm": 1.9
+  }
+ },
+ "laugh.right34": {
+  "pieceSeenOutsideTheLipsOutline": 0,
+  "ofThoseMoreThanAPixelOffTheOutline": 0,
+  "openingPixels": 9778,
+  "nothing": 0,
+  "backOfATriangle": 0,
+  "skinBehind": 0,
+  "seeThrough": 0,
+  "pixelsAMillimetre": 2.634,
+  "shows": {
+   "upperTeeth": 2881,
+   "lowerTeeth": 46,
+   "tongue": 0,
+   "gums": 0,
+   "hollow": 6851
+  },
+  "across": {
+   "openingWidthPx": 187,
+   "upperTeethWidthPx": 142,
+   "upperTeethOverOpeningWidth": 0.759
+  },
+  "middle": {
+   "openingHeightPx": 77.4,
+   "upperTeethHeightPx": 26.4,
+   "upperTeethOverOpening": 0.341
+  },
+  "upperRow": {
+   "widthPx": 142,
+   "piecesCutApart": 1,
+   "lowerEdgeSpanPx": 18.0,
+   "lowerEdgeSpanMm": 6.83,
+   "notchesInTheLowerEdge": 5
+  },
+  "betweenLipAndUpperRow": {
+   "columnsBetweenTheCanines": 142,
+   "hollow": 3,
+   "gums": 0,
+   "tongue": 0,
+   "lowerTeeth": 0,
+   "skinFacingDown": 228,
+   "deepestMm": 3.04
+  }
+ },
+ "laughC3b.seat": {
+  "pieceSeenOutsideTheLipsOutline": 0,
+  "ofThoseMoreThanAPixelOffTheOutline": 0,
+  "openingPixels": 1616,
+  "nothing": 0,
+  "backOfATriangle": 0,
+  "skinBehind": 0,
+  "seeThrough": 0,
+  "pixelsAMillimetre": 1.317,
+  "shows": {
+   "upperTeeth": 412,
+   "lowerTeeth": 0,
+   "tongue": 250,
+   "gums": 0,
+   "hollow": 954
+  },
+  "across": {
+   "openingWidthPx": 112,
+   "upperTeethWidthPx": 87,
+   "upperTeethOverOpeningWidth": 0.777
+  },
+  "middle": {
+   "openingHeightPx": 21.5,
+   "upperTeethHeightPx": 5.1,
+   "upperTeethOverOpening": 0.237
+  },
+  "upperRow": {
+   "widthPx": 87,
+   "piecesCutApart": 1,
+   "lowerEdgeSpanPx": 3.0,
+   "lowerEdgeSpanMm": 2.28,
+   "notchesInTheLowerEdge": 1
+  },
+  "betweenLipAndUpperRow": {
+   "columnsBetweenTheCanines": 65,
+   "hollow": 0,
+   "gums": 0,
+   "tongue": 0,
+   "lowerTeeth": 0,
+   "skinFacingDown": 242,
+   "deepestMm": 4.56
+  }
+ },
+ "laughC3b.front": {
+  "pieceSeenOutsideTheLipsOutline": 0,
+  "ofThoseMoreThanAPixelOffTheOutline": 0,
+  "openingPixels": 6524,
+  "nothing": 0,
+  "backOfATriangle": 0,
+  "skinBehind": 0,
+  "seeThrough": 0,
+  "pixelsAMillimetre": 2.634,
+  "shows": {
+   "upperTeeth": 1933,
+   "lowerTeeth": 0,
+   "tongue": 598,
+   "gums": 0,
+   "hollow": 3993
+  },
+  "across": {
+   "openingWidthPx": 226,
+   "upperTeethWidthPx": 177,
+   "upperTeethOverOpeningWidth": 0.783
+  },
+  "middle": {
+   "openingHeightPx": 43.6,
+   "upperTeethHeightPx": 11.6,
+   "upperTeethOverOpening": 0.267
+  },
+  "upperRow": {
+   "widthPx": 177,
+   "piecesCutApart": 1,
+   "lowerEdgeSpanPx": 3.0,
+   "lowerEdgeSpanMm": 1.14,
+   "notchesInTheLowerEdge": 3
+  },
+  "betweenLipAndUpperRow": {
+   "columnsBetweenTheCanines": 129,
+   "hollow": 0,
+   "gums": 0,
+   "tongue": 0,
+   "lowerTeeth": 0,
+   "skinFacingDown": 976,
+   "deepestMm": 4.94
+  }
+ },
+ "laughC3b.left34": {
+  "pieceSeenOutsideTheLipsOutline": 0,
+  "ofThoseMoreThanAPixelOffTheOutline": 0,
+  "openingPixels": 4758,
+  "nothing": 0,
+  "backOfATriangle": 0,
+  "skinBehind": 0,
+  "seeThrough": 0,
+  "pixelsAMillimetre": 2.634,
+  "shows": {
+   "upperTeeth": 1005,
+   "lowerTeeth": 0,
+   "tongue": 0,
+   "gums": 0,
+   "hollow": 3753
+  },
+  "across": {
+   "openingWidthPx": 164,
+   "upperTeethWidthPx": 98,
+   "upperTeethOverOpeningWidth": 0.598
+  },
+  "middle": {
+   "openingHeightPx": 44.1,
+   "upperTeethHeightPx": 13.5,
+   "upperTeethOverOpening": 0.307
+  },
+  "upperRow": {
+   "widthPx": 123,
+   "piecesCutApart": 3,
+   "lowerEdgeSpanPx": 8.0,
+   "lowerEdgeSpanMm": 3.04,
+   "notchesInTheLowerEdge": 4
+  },
+  "betweenLipAndUpperRow": {
+   "columnsBetweenTheCanines": 98,
+   "hollow": 1,
+   "gums": 0,
+   "tongue": 0,
+   "lowerTeeth": 0,
+   "skinFacingDown": 677,
+   "deepestMm": 4.56
+  }
+ },
+ "laughC3b.right34": {
+  "pieceSeenOutsideTheLipsOutline": 0,
+  "ofThoseMoreThanAPixelOffTheOutline": 0,
+  "openingPixels": 5181,
+  "nothing": 0,
+  "backOfATriangle": 0,
+  "skinBehind": 0,
+  "seeThrough": 0,
+  "pixelsAMillimetre": 2.634,
+  "shows": {
+   "upperTeeth": 1295,
+   "lowerTeeth": 0,
+   "tongue": 0,
+   "gums": 0,
+   "hollow": 3886
+  },
+  "across": {
+   "openingWidthPx": 178,
+   "upperTeethWidthPx": 129,
+   "upperTeethOverOpeningWidth": 0.725
+  },
+  "middle": {
+   "openingHeightPx": 42.5,
+   "upperTeethHeightPx": 11.9,
+   "upperTeethOverOpening": 0.28
+  },
+  "upperRow": {
+   "widthPx": 129,
+   "piecesCutApart": 1,
+   "lowerEdgeSpanPx": 7.0,
+   "lowerEdgeSpanMm": 2.66,
+   "notchesInTheLowerEdge": 4
+  },
+  "betweenLipAndUpperRow": {
+   "columnsBetweenTheCanines": 129,
+   "hollow": 0,
+   "gums": 0,
+   "tongue": 0,
+   "lowerTeeth": 0,
+   "skinFacingDown": 685,
+   "deepestMm": 4.18
+  }
+ },
+ "speechWidest.seat": {
+  "pieceSeenOutsideTheLipsOutline": 0,
+  "ofThoseMoreThanAPixelOffTheOutline": 0,
+  "openingPixels": 3461,
+  "nothing": 0,
+  "backOfATriangle": 0,
+  "skinBehind": 0,
+  "seeThrough": 0,
+  "pixelsAMillimetre": 1.317,
+  "shows": {
+   "upperTeeth": 144,
+   "lowerTeeth": 0,
+   "tongue": 229,
+   "gums": 0,
+   "hollow": 3088
+  },
+  "across": {
+   "openingWidthPx": 112,
+   "upperTeethWidthPx": 63,
+   "upperTeethOverOpeningWidth": 0.562
+  },
+  "middle": {
+   "openingHeightPx": 41.5,
+   "upperTeethHeightPx": 2.5,
+   "upperTeethOverOpening": 0.061
+  },
+  "upperRow": {
+   "widthPx": 63,
+   "piecesCutApart": 1,
+   "lowerEdgeSpanPx": 2.0,
+   "lowerEdgeSpanMm": 1.52,
+   "notchesInTheLowerEdge": 2
+  },
+  "betweenLipAndUpperRow": {
+   "columnsBetweenTheCanines": 63,
+   "hollow": 0,
+   "gums": 0,
+   "tongue": 0,
+   "lowerTeeth": 0,
+   "skinFacingDown": 245,
+   "deepestMm": 6.83
+  }
+ },
+ "speechWidest.front": {
+  "pieceSeenOutsideTheLipsOutline": 0,
+  "ofThoseMoreThanAPixelOffTheOutline": 0,
+  "openingPixels": 14095,
+  "nothing": 0,
+  "backOfATriangle": 0,
+  "skinBehind": 0,
+  "seeThrough": 0,
+  "pixelsAMillimetre": 2.634,
+  "shows": {
+   "upperTeeth": 734,
+   "lowerTeeth": 0,
+   "tongue": 539,
+   "gums": 0,
+   "hollow": 12822
+  },
+  "across": {
+   "openingWidthPx": 224,
+   "upperTeethWidthPx": 130,
+   "upperTeethOverOpeningWidth": 0.58
+  },
+  "middle": {
+   "openingHeightPx": 84.4,
+   "upperTeethHeightPx": 5.3,
+   "upperTeethOverOpening": 0.063
+  },
+  "upperRow": {
+   "widthPx": 130,
+   "piecesCutApart": 1,
+   "lowerEdgeSpanPx": 4.0,
+   "lowerEdgeSpanMm": 1.52,
+   "notchesInTheLowerEdge": 2
+  },
+  "betweenLipAndUpperRow": {
+   "columnsBetweenTheCanines": 129,
+   "hollow": 0,
+   "gums": 0,
+   "tongue": 0,
+   "lowerTeeth": 0,
+   "skinFacingDown": 960,
+   "deepestMm": 6.46
+  }
+ },
+ "speechWidest.left34": {
+  "pieceSeenOutsideTheLipsOutline": 0,
+  "ofThoseMoreThanAPixelOffTheOutline": 0,
+  "openingPixels": 10345,
+  "nothing": 0,
+  "backOfATriangle": 0,
+  "skinBehind": 0,
+  "seeThrough": 0,
+  "pixelsAMillimetre": 2.634,
+  "shows": {
+   "upperTeeth": 490,
+   "lowerTeeth": 0,
+   "tongue": 4,
+   "gums": 0,
+   "hollow": 9851
+  },
+  "across": {
+   "openingWidthPx": 178,
+   "upperTeethWidthPx": 65,
+   "upperTeethOverOpeningWidth": 0.365
+  },
+  "middle": {
+   "openingHeightPx": 88.4,
+   "upperTeethHeightPx": 9.5,
+   "upperTeethOverOpening": 0.108
+  },
+  "upperRow": {
+   "widthPx": 65,
+   "piecesCutApart": 1,
+   "lowerEdgeSpanPx": 3.0,
+   "lowerEdgeSpanMm": 1.14,
+   "notchesInTheLowerEdge": 2
+  },
+  "betweenLipAndUpperRow": {
+   "columnsBetweenTheCanines": 65,
+   "hollow": 0,
+   "gums": 0,
+   "tongue": 0,
+   "lowerTeeth": 0,
+   "skinFacingDown": 405,
+   "deepestMm": 6.83
+  }
+ },
+ "speechWidest.right34": {
+  "pieceSeenOutsideTheLipsOutline": 0,
+  "ofThoseMoreThanAPixelOffTheOutline": 0,
+  "openingPixels": 11114,
+  "nothing": 0,
+  "backOfATriangle": 0,
+  "skinBehind": 0,
+  "seeThrough": 0,
+  "pixelsAMillimetre": 2.634,
+  "shows": {
+   "upperTeeth": 307,
+   "lowerTeeth": 0,
+   "tongue": 0,
+   "gums": 0,
+   "hollow": 10807
+  },
+  "across": {
+   "openingWidthPx": 188,
+   "upperTeethWidthPx": 63,
+   "upperTeethOverOpeningWidth": 0.335
+  },
+  "middle": {
+   "openingHeightPx": 85.4,
+   "upperTeethHeightPx": 6.7,
+   "upperTeethOverOpening": 0.078
+  },
+  "upperRow": {
+   "widthPx": 63,
+   "piecesCutApart": 1,
+   "lowerEdgeSpanPx": 5.0,
+   "lowerEdgeSpanMm": 1.9,
+   "notchesInTheLowerEdge": 1
+  },
+  "betweenLipAndUpperRow": {
+   "columnsBetweenTheCanines": 63,
+   "hollow": 0,
+   "gums": 0,
+   "tongue": 0,
+   "lowerTeeth": 0,
+   "skinFacingDown": 440,
+   "deepestMm": 6.08
+  }
+ },
+ "aaWidest.seat": {
+  "pieceSeenOutsideTheLipsOutline": 0,
+  "ofThoseMoreThanAPixelOffTheOutline": 0,
+  "openingPixels": 3943,
+  "nothing": 0,
+  "backOfATriangle": 0,
+  "skinBehind": 0,
+  "seeThrough": 0,
+  "pixelsAMillimetre": 1.317,
+  "shows": {
+   "upperTeeth": 47,
+   "lowerTeeth": 12,
+   "tongue": 164,
+   "gums": 0,
+   "hollow": 3720
+  },
+  "across": {
+   "openingWidthPx": 96,
+   "upperTeethWidthPx": 30,
+   "upperTeethOverOpeningWidth": 0.312
+  },
+  "middle": {
+   "openingHeightPx": 65.8,
+   "upperTeethHeightPx": 2.4,
+   "upperTeethOverOpening": 0.036
+  },
+  "upperRow": {
+   "widthPx": 30,
+   "piecesCutApart": 1,
+   "lowerEdgeSpanPx": 0.0,
+   "lowerEdgeSpanMm": 0.0,
+   "notchesInTheLowerEdge": 0
+  },
+  "betweenLipAndUpperRow": {
+   "columnsBetweenTheCanines": 30,
+   "hollow": 0,
+   "gums": 0,
+   "tongue": 0,
+   "lowerTeeth": 0,
+   "skinFacingDown": 0,
+   "deepestMm": 0.0
+  }
+ },
+ "aaWidest.front": {
+  "pieceSeenOutsideTheLipsOutline": 0,
+  "ofThoseMoreThanAPixelOffTheOutline": 0,
+  "openingPixels": 16053,
+  "nothing": 0,
+  "backOfATriangle": 0,
+  "skinBehind": 0,
+  "seeThrough": 0,
+  "pixelsAMillimetre": 2.634,
+  "shows": {
+   "upperTeeth": 218,
+   "lowerTeeth": 34,
+   "tongue": 366,
+   "gums": 0,
+   "hollow": 15435
+  },
+  "across": {
+   "openingWidthPx": 193,
+   "upperTeethWidthPx": 62,
+   "upperTeethOverOpeningWidth": 0.321
+  },
+  "middle": {
+   "openingHeightPx": 133.3,
+   "upperTeethHeightPx": 5.1,
+   "upperTeethOverOpening": 0.038
+  },
+  "upperRow": {
+   "widthPx": 65,
+   "piecesCutApart": 2,
+   "lowerEdgeSpanPx": 5.0,
+   "lowerEdgeSpanMm": 1.9,
+   "notchesInTheLowerEdge": 2
+  },
+  "betweenLipAndUpperRow": {
+   "columnsBetweenTheCanines": 62,
+   "hollow": 0,
+   "gums": 0,
+   "tongue": 0,
+   "lowerTeeth": 0,
+   "skinFacingDown": 0,
+   "deepestMm": 0.0
+  }
+ },
+ "aaWidest.left34": {
+  "pieceSeenOutsideTheLipsOutline": 4,
+  "ofThoseMoreThanAPixelOffTheOutline": 3,
+  "openingPixels": 11839,
+  "nothing": 0,
+  "backOfATriangle": 0,
+  "skinBehind": 0,
+  "seeThrough": 0,
+  "pixelsAMillimetre": 2.634,
+  "shows": {
+   "upperTeeth": 122,
+   "lowerTeeth": 141,
+   "tongue": 0,
+   "gums": 0,
+   "hollow": 11576
+  },
+  "across": {
+   "openingWidthPx": 158,
+   "upperTeethWidthPx": 35,
+   "upperTeethOverOpeningWidth": 0.222
+  },
+  "middle": {
+   "openingHeightPx": 126.0,
+   "upperTeethHeightPx": 0.3,
+   "upperTeethOverOpening": 0.003
+  },
+  "upperRow": {
+   "widthPx": 35,
+   "piecesCutApart": 1,
+   "lowerEdgeSpanPx": 2.0,
+   "lowerEdgeSpanMm": 0.76,
+   "notchesInTheLowerEdge": 1
+  },
+  "betweenLipAndUpperRow": {
+   "columnsBetweenTheCanines": 35,
+   "hollow": 0,
+   "gums": 0,
+   "tongue": 0,
+   "lowerTeeth": 0,
+   "skinFacingDown": 0,
+   "deepestMm": 0.0
+  }
+ },
+ "aaWidest.right34": {
+  "pieceSeenOutsideTheLipsOutline": 1,
+  "ofThoseMoreThanAPixelOffTheOutline": 0,
+  "openingPixels": 11832,
+  "nothing": 0,
+  "backOfATriangle": 0,
+  "skinBehind": 0,
+  "seeThrough": 0,
+  "pixelsAMillimetre": 2.634,
+  "shows": {
+   "upperTeeth": 140,
+   "lowerTeeth": 104,
+   "tongue": 0,
+   "gums": 0,
+   "hollow": 11588
+  },
+  "across": {
+   "openingWidthPx": 163,
+   "upperTeethWidthPx": 42,
+   "upperTeethOverOpeningWidth": 0.258
+  },
+  "middle": {
+   "openingHeightPx": 127.6,
+   "upperTeethHeightPx": 0.9,
+   "upperTeethOverOpening": 0.007
+  },
+  "upperRow": {
+   "widthPx": 52,
+   "piecesCutApart": 2,
+   "lowerEdgeSpanPx": 4.0,
+   "lowerEdgeSpanMm": 1.52,
+   "notchesInTheLowerEdge": 0
+  },
+  "betweenLipAndUpperRow": {
+   "columnsBetweenTheCanines": 42,
+   "hollow": 0,
+   "gums": 0,
+   "tongue": 0,
+   "lowerTeeth": 0,
+   "skinFacingDown": 0,
+   "deepestMm": 0.0
+  }
+ }
+}
