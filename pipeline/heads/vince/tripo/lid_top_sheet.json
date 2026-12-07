@@ -1,0 +1,6 @@
+{
+ "what": "lid_top_sheet.py's by-lot sheet of the top of the upper lid (lead's B2661): a row a tier, a tick and an eye; each cell is a box of a still, boxPx wide and high, about that eye's ball's middle as the still's json gives it, raised by raisedPx so that the lid's top and the fold under the brow stand in it; cellPx px a cell",
+ "boxPx": [560, 380],
+ "raisedPx": 70,
+ "cellPx": [700, 475]
+}
