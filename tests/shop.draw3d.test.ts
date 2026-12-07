@@ -1,3 +1,8 @@
+// B1953 (the lead, Dec 6, 2026): the lifted buy card gives a share of its own picture as light (CARD_OWN_LIGHT in
+// src/shop/draw3d.ts), on the material, where this file reads it. The row named below is reworded to what it is
+// for: no light of the card's own with the lamp out, and none where the card lies on the felt. It read the letter
+// of the material before (emissive colour 0, no emissiveMap). Seen failing first on a tree that gave the light at
+// lamp 0 and lying. Row: "creates house card mesh with physical dimensions, PBR materials, bumped grid price ratio, and resting-hand clearance".
 // Where a bought thing lands is no longer promised here (the lead's rulings B367 and B381, point 2): a landed thing clear of every other thing at rest, no landing place under a resting hand and the slide's path through no thing are held by the table's tests/table.serve.promises.test.ts and tests/table.landing.test.ts, and by the shop's landing test against the table's orderLandings, owed as soon as the two branches are one.
 import * as THREE from "three";
 import { describe, expect, it, vi } from "vitest";
@@ -270,7 +275,10 @@ describe("Phase 6 3D shop props & house card (draw3d + props3d)", () => {
     expect(mats).toHaveLength(1);
     for (const m of mats) {
       expect(m).toBeInstanceOf(THREE.MeshStandardMaterial);
-      expect(m.emissive.getHex()).toBe(0x000000);
+      // B1953: as built, before any hand has lifted it, the card gives no light of its own; the light it can give
+      // is its own picture's (the map of the light is the face's map, or none where there is no picture).
+      expect(m.emissiveIntensity).toBe(0);
+      expect(m.emissiveMap).toBe(m.map);
     }
 
     // Price text bump (~21% larger than Pass 4's 0.026)

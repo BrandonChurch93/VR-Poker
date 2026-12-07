@@ -1,0 +1,321 @@
+// The print of the buy card in the hand, against the bar the lead set from the first fresh reading (B1820, 3;
+// the reading: fr1, Dec 6 2026, 2:10 to 2:16 PM MT, on three stills of the card in the hand at 25 px a degree):
+//
+//   On the card in the hand at 25 px a degree every word and digit a player is meant to read stands with a capital
+//   or digit 12 px high or more and strokes 3 px or more, and no line runs through the middle of a digit. It holds
+//   until a fresh reader reads a smaller print right at the stills' own size.
+//
+// What these rows read. The card's drawer (src/shop/draw3d.ts) is run on a canvas that keeps what is asked of it:
+// each word with its type's size, each ruled line. A type's size is then seen from the eyes on the card as the
+// preset shop.card.held leaves it in the left hand (the measure of tests/shop.card-rest: px of a picture at
+// `captions.readingPixelsPerDegree` to a degree, at the place of the card each word lies at), and a capital's height and a
+// stroke's width follow from the type's own shapes.
+//
+// The type's shapes are the two faces that travel with the game (src/shop/type/; the lead's B1845, 6): Lekton Bold
+// for the typewriter's print and Permanent Marker Regular for the pen's prices. The numbers below are read from
+// those two files (a glyph drawn 1,000 px high and its runs counted). Before them the drawer asked the device for
+// 'Courier New' and Georgia, and the proof machine drew Liberation Mono Bold and Noto Serif Bold Italic. What the
+// headset's browser draws is the same two files; how they show in the headset is UNKNOWN.
+//
+// Whole pixels. A reader counts whole pixels: a stroke 2.7 px wide darkens 3, and an opening 2.8 px wide shows 2
+// clear. So a height and a stroke are rounded to the nearest pixel, an opening is rounded down. CHECKED against the
+// pixels of two stills of the card in the bundled faces (pipeline/look/bench/shop_pass63/, a pixel counted as ink
+// under half the paper's light, or for the pale words of a badge over half the word's): in the grid of Buy it
+// again the F of a tab 14 px high and its stem 4; the 1 of a plain price 15 high with a stem of 3, its nought 13
+// high with sides of 2 and 3 and an inside 3 px wide in its middle rows with nothing in it; the 1 of a struck
+// price 15 high (its strokes are not counted: the pen's stroke runs into them); and in the grid with a lighter
+// owned the OWNED badge's capital 14 and its stems 3. The measure reads the glyph's own size and its outline, so
+// it reads the same or less than a still: within 1 px for the tab and the badge, 3 px under for the outlined
+// figures of the prices (two expected failures, PIXELS below).
+//
+// The rows that the bar is not met in are expected failures (it.fails), one to a kind of print, so that a mend
+// turns its own row plain. NOT MET at be7046b9, the commit these rows came in with: the struck prices (9.9 px in
+// the grid; the strike through the digits' middles everywhere), the badges OWNED, OWNED xN and SHORT (5 px in the
+// grid, 7.2 on the opened tile), the plain 0 (2 px open, with a mark), and the names by the longest one alone
+// ("Boombox with Donnie's tape" pressed to 0.82 of its width: its stems 2.5 px). The mends that followed turned
+// every one of those rows plain; NOT_MET below is empty and stays as the place for the next kind that falls short.
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import { stillInputs, type Vec3 } from "../src/core/world";
+import { CARD_PALETTE } from "../src/shop/card";
+import { itemsInCategory, SHOP_CATEGORIES, SHOP_ITEMS, type ShopItemId } from "../src/shop/catalog";
+import { renderHouseCardCanvas, TYPEWRITER_WEIGHT } from "../src/shop/draw3d";
+import { createHouseCardState, type HouseCardState } from "../src/shop/menu";
+import type { ShopPlate } from "../src/shop/plate";
+import { CARD_HEIGHT_M, CARD_THICKNESS_M, CARD_WIDTH_M, cardLocal, cardPoseOfWorld } from "../src/shop/touch";
+
+/** The bar (B1820, 3), in whole pixels of a picture at 25 to a degree. */
+const BAR = { capitalPx: 12, strokePx: 3, zeroInsidePx: 3 } as const;
+
+/**
+ * The shapes of the card's two faces (src/shop/type/), as parts of the type's size (its em): the least of each
+ * measure over the characters the card prints, counted on the files' own glyphs drawn 1,000 px high.
+ */
+const TYPE = {
+  /** Lekton Bold, the typewriter's face. Its nought is open, with no mark. */
+  mono: { capital: 0.655, digit: 0.635, stem: 0.104, digitStem: 0.094, zeroInside: 0.196, zeroMark: false, oInside: 0.229, ascent: 0.75, descent: 0.25 },
+  /** Permanent Marker Regular, the pen's face: it writes figures only, so its capital is its lowest digit; its nought's inside is the least over the middle half of the inside's height. */
+  pen: { capital: 0.709, digit: 0.709, stem: 0.167, digitStem: 0.137, zeroInside: 0.17, zeroMark: false, oInside: 0.17, ascent: 1.109, descent: 0.317 },
+} as const;
+type TypeName = keyof typeof TYPE;
+
+interface Word { text: string; type: TypeName; px: number; x: number; y: number; align: string; pressed: number; outline: number; noughtOutline: number; fill: string; inPicture: boolean }
+interface Rule { x0: number; y0: number; x1: number; y1: number; width: number; style: string }
+
+/** The faces' own advances, of the type's size: every character of the typewriter's face half its size and the room the drawer sets between characters (TYPEWRITER_WEIGHT, 0.04), the pen's each its own. */
+const PEN_WIDE: Record<string, number> = { "0": 0.687, "1": 0.322, "2": 0.65, "3": 0.562, "4": 0.582, "5": 0.58, "6": 0.501, "7": 0.576, "8": 0.537, "9": 0.529, $: 0.493, ",": 0.204, " ": 0.37 };
+const widthOf = (text: string, type: TypeName): number => (type === "pen" ? [...text].reduce((sum, ch) => sum + (PEN_WIDE[ch] ?? 0.55), 0) : text.length * (0.5 + TYPEWRITER_WEIGHT));
+
+/** A canvas that keeps the words and the ruled lines asked of it and draws nothing. */
+const keeper = (w: number, h: number): { canvas: HTMLCanvasElement; words: Word[]; rules: Rule[] } => {
+  const words: Word[] = [];
+  const rules: Rule[] = [];
+  const kept: Record<string, unknown>[] = [];
+  let path: [number, number][] = [];
+  let moved = 0;
+  // Where a picture's own drawing stands on the canvas: the sum of the moves made since the canvas was last whole.
+  let at: [number, number] = [0, 0];
+  const pxOf = (font: string): number => Number(/(\d+(?:\.\d+)?)px/.exec(font)?.[1] ?? 10);
+  const typeOf = (font: string): TypeName => (font.includes("Shop Pen") ? "pen" : "mono");
+  const wide = (text: string, font: string): number => widthOf(text, typeOf(font)) * pxOf(font);
+  const now: Record<string, unknown> = { font: "10px monospace", fillStyle: "", strokeStyle: "", lineWidth: 1, textAlign: "left", textBaseline: "alphabetic", globalAlpha: 1 };
+  const does: Record<string, (...a: never[]) => unknown> = {
+    save: () => { kept.push({ ...now, moved, at }); },
+    restore: () => { const last = kept.pop(); if (last) { moved = last.moved as number; at = last.at as [number, number]; delete last.moved; delete last.at; Object.assign(now, last); } },
+    translate: (x: number, y: number) => { moved += 1; at = [at[0] + x, at[1] + y]; },
+    rotate: () => { moved += 1; },
+    scale: () => { moved += 1; },
+    measureText: (text: string) => ({ width: wide(text, now.font as string) }),
+    beginPath: () => { path = []; },
+    moveTo: (x: number, y: number) => { path.push([x, y]); },
+    lineTo: (x: number, y: number) => { path.push([x, y]); },
+    stroke: () => { if (path.length === 2 && moved === 0) rules.push({ x0: path[0][0], y0: path[0][1], x1: path[1][0], y1: path[1][1], width: now.lineWidth as number, style: now.strokeStyle as string }); },
+    strokeText: (text: string, x0: number, y0: number) => { const [x, y] = [x0 + at[0], y0 + at[1]]; words.push({ text, type: typeOf(now.font as string), px: pxOf(now.font as string), x, y, align: now.textAlign as string, pressed: 1, outline: now.lineWidth as number, noughtOutline: 0, fill: "", inPicture: moved > 0 }); },
+    fillText: (text: string, x0: number, y0: number, most?: number) => {
+      const [x, y] = [x0 + at[0], y0 + at[1]];
+      const font = now.font as string;
+      const drawn = wide(text, font);
+      // The outline drawn under a word: the same word, or a price with its noughts left out of the outline.
+      const outlined = words.find((o) => o.fill === "" && o.x === x && o.y === y && (o.text === text || o.text === text.replace(/0/g, " ")));
+      const word: Word = { text, type: typeOf(font), px: pxOf(font), x, y, align: now.textAlign as string, pressed: most !== undefined && most > 0 && drawn > most ? most / drawn : 1, outline: outlined ? outlined.outline : 0, noughtOutline: outlined && outlined.text === text ? outlined.outline : 0, fill: now.fillStyle as string, inPicture: moved > 0 };
+      if (outlined) words.splice(words.indexOf(outlined), 1);
+      words.push(word);
+    },
+    createLinearGradient: () => ({ addColorStop: () => undefined }),
+    createRadialGradient: () => ({ addColorStop: () => undefined }),
+  };
+  const ctx = new Proxy(now, {
+    get: (t, k: string) => (k in does ? does[k] : k in t ? t[k] : () => undefined),
+    set: (t, k: string, v) => { t[k] = v; return true; },
+  });
+  return { canvas: { width: w, height: h, getContext: () => ctx } as unknown as HTMLCanvasElement, words, rules };
+};
+
+/** The rough tier's canvas of the card, the one the stills are drawn with (tests/shop.card-layout, RESOLUTIONS). */
+const W = 512;
+const H = Math.round(W * (CARD_HEIGHT_M / CARD_WIDTH_M));
+
+const EYES: Vec3 = stillInputs(0, config).head.p as Vec3;
+const PX_PER_TAN = config.captions.readingPixelsPerDegree * (180 / Math.PI);
+/** The card in the hand: where the eyes are in the card's own frame, and how far. */
+const heldEye = (): { eye: Vec3; from: number } => {
+  const night = startNight({ preset: "shop.card.held" });
+  for (let i = 0; i < 330; i++) night.engine.step(1);
+  const pose = cardPoseOfWorld(night.engine.world)!;
+  expect([pose.how, pose.heldBy, pose.scale]).toEqual(["held", "left", 1]);
+  const eye = cardLocal(pose, EYES);
+  return { eye, from: Math.hypot(eye[0], eye[1], eye[2]) };
+};
+/** Pixels of the picture to the card's whole width at a place of the canvas, across the card and up it (the measure of tests/shop.card-rest). */
+const seenAt = (eye: Vec3, x: number, y: number): { across: number; up: number } => {
+  const u = x / W;
+  const v = 1 - y / H;
+  const r = [(u - 0.5) * CARD_WIDTH_M - eye[0], CARD_THICKNESS_M * 0.5 - eye[1], (0.5 - v) * CARD_HEIGHT_M - eye[2]];
+  const d2 = r[0] * r[0] + r[1] * r[1] + r[2] * r[2];
+  return { across: (CARD_WIDTH_M * Math.hypot(r[1], r[2]) / d2) * PX_PER_TAN, up: (CARD_WIDTH_M * Math.hypot(r[0], r[1]) / d2) * PX_PER_TAN };
+};
+
+const KINDS = [
+  "tab", "name", "price", "pen's price", "struck price in the grid", "struck price on the opened tile",
+  "OWNED in the grid", "OWNED xN in the grid", "SHORT", "OWNED on the opened tile", "OWNED xN on the opened tile",
+  "ORDERED", "ORDERED xN", "NO MONEY", "TABLE'S FULL", "BUY", "the struck BUY", "BACK",
+] as const;
+type Kind = (typeof KINDS)[number];
+/** The kinds the bar is not met in (Dec 6, 2026): each is an expected failure until its mend. */
+const NOT_MET: ReadonlySet<Kind> = new Set<Kind>([]);
+
+interface Seen { kind: Kind; text: string; where: string; capital: number; stroke: number; word: Word }
+interface Struck { where: string; text: string; lines: number; faults: string[]; widthOfStroke: number }
+interface Zero { where: string; text: string; face: TypeName; inside: number; mark: boolean }
+/** A word drawn inside a thing's picture (a label on a drawn bottle), as it is seen: it is print as much as a name is. */
+interface Pictured { where: string; text: string; capital: number; stroke: number }
+
+const read = (): { seen: Seen[]; struck: Struck[]; zeros: Zero[]; pictured: Pictured[]; from: number; widths: [number, number] } => {
+  const { eye, from } = heldEye();
+  const widths: [number, number] = [Infinity, -Infinity];
+  const seen: Seen[] = [];
+  const struck: Struck[] = [];
+  const zeros: Zero[] = [];
+  const pictured: Pictured[] = [];
+  const names = new Set<string>(SHOP_ITEMS.map((it) => it.name));
+  // The lines of a long name on the opened tile, and the lines of the names on the grid's tiles.
+  const nameLines = new Set<string>(SHOP_ITEMS.flatMap((it) => it.name.split(" ").flatMap((_, i, parts) => (i > 0 ? [parts.slice(0, i).join(" "), parts.slice(i).join(" ")] : []))));
+  const draw = (where: string, view: "grid" | "detail", state: Partial<HouseCardState>, dollars: number, owned: number, plate?: ShopPlate): void => {
+    const full: HouseCardState = { ...createHouseCardState(config), open: true, view, hoveredItemId: null, selectedItemId: null, ...state };
+    const ownedCounts: Partial<Record<ShopItemId, number>> = {};
+    if (owned > 0) for (const it of SHOP_ITEMS) ownedCounts[it.id] = owned;
+    const k = keeper(W, H);
+    renderHouseCardCanvas(k.canvas, full, dollars, config, { ownedCounts, ...(plate ? { plate } : {}) });
+    for (const word of k.words) {
+      if (word.inPicture) {
+        // A word inside a picture is seen where the picture stands on the card (the keeper adds the picture's place).
+        const p = TYPE[word.type];
+        const here = seenAt(eye, word.x, word.y);
+        pictured.push({ where, text: word.text, capital: p.capital * (word.px / W) * here.up + (word.outline / W) * here.up, stroke: p.stem * (word.px / W) * here.across * word.pressed + (word.outline / W) * here.across });
+        continue;
+      }
+      const t = TYPE[word.type];
+      const isPrice = /^\$[\d,]+$/.test(word.text);
+      // The rule drawn through a word: a ruled line that crosses the word's own height and width.
+      const em = word.px;
+      const across = widthOf(word.text, word.type) * em;
+      const left = word.align === "right" ? word.x - across : word.align === "center" ? word.x - across / 2 : word.x;
+      const right = left + across;
+      const strikes = k.rules.filter((r) => Math.abs(r.y0 - r.y1) < em * 1.5 && Math.min(r.x0, r.x1) < right && Math.max(r.x0, r.x1) > left && Math.abs((r.y0 + r.y1) / 2 - word.y) < em * 0.5 && word.type === "mono" && isPrice);
+      const through = strikes.length > 0;
+      let kind: Kind | null = null;
+      if ((SHOP_CATEGORIES as readonly string[]).includes(word.text)) kind = "tab";
+      else if (names.has(word.text) || (view === "detail" && nameLines.has(word.text))) kind = "name";
+      else if (isPrice) kind = word.type === "pen" ? "pen's price" : through ? (view === "grid" ? "struck price in the grid" : "struck price on the opened tile") : "price";
+      else if (word.text === "OWNED") kind = view === "grid" ? "OWNED in the grid" : "OWNED on the opened tile";
+      else if (/^OWNED x\d+$/.test(word.text)) kind = view === "grid" ? "OWNED xN in the grid" : "OWNED xN on the opened tile";
+      else if (word.text === "SHORT") kind = "SHORT";
+      else if (word.text === "ORDERED") kind = "ORDERED";
+      else if (/^ORDERED x\d+$/.test(word.text)) kind = "ORDERED xN";
+      else if (word.text === "NO MONEY" || word.text === "TABLE'S FULL" || word.text === "BACK") kind = word.text;
+      else if (word.text === "BUY") kind = word.fill === CARD_PALETTE.struckText ? "the struck BUY" : "BUY";
+      expect(kind, `${where}: a word no kind of print is named for: "${word.text}"`).not.toBeNull();
+      // The word is seen where its middle lies on the card.
+      const width = seenAt(eye, (left + right) / 2, word.y);
+      widths[0] = Math.min(widths[0], width.across, width.up);
+      widths[1] = Math.max(widths[1], width.across, width.up);
+      const toPx = (key: "across" | "up"): number => (em / W) * width[key];
+      const capital = (isPrice ? t.digit : t.capital) * toPx("up") + (word.outline / W) * width.up;
+      const stroke = (isPrice ? t.digitStem : t.stem) * toPx("across") * word.pressed + (word.outline / W) * width.across;
+      seen.push({ kind: kind as Kind, text: word.text, where, capital, stroke, word });
+      if (isPrice && through) {
+        // The strike (the lead's B1845, 4): ONE pen line across the whole old figure, from its lower left to its
+        // upper right, in the pen's ink, no thicker than half a digit's stroke. The digits stand on the type's
+        // line, which lies (ascent - descent) / 2 of the em under the middle the drawer aims at.
+        const foot = word.y + ((t.ascent - t.descent) / 2) * em;
+        const head = foot - t.digit * em;
+        const faults: string[] = [];
+        const line = strikes[0];
+        const [lx0, ly0, lx1, ly1] = line.x0 <= line.x1 ? [line.x0, line.y0, line.x1, line.y1] : [line.x1, line.y1, line.x0, line.y0];
+        const slack = 0.1 * em;
+        if (strikes.length !== 1) faults.push(`${strikes.length} lines`);
+        if (lx0 > left + slack || lx1 < right - slack) faults.push(`the line runs ${lx0.toFixed(1)} to ${lx1.toFixed(1)} across the canvas, the figure ${left.toFixed(1)} to ${right.toFixed(1)}`);
+        if (ly0 < foot - slack || ly1 > head + slack) faults.push(`the line runs from ${ly0.toFixed(1)} to ${ly1.toFixed(1)} down the canvas, the digits' foot ${foot.toFixed(1)} and head ${head.toFixed(1)}`);
+        if (line.style !== CARD_PALETTE.penBlue) faults.push(`the line's ink is ${line.style}`);
+        const widthOfStroke = line.width / (t.digitStem * em + word.outline);
+        if (widthOfStroke > 0.5) faults.push(`the line is ${line.width.toFixed(2)} wide on the canvas, a digit's stroke ${(t.digitStem * em + word.outline).toFixed(2)}`);
+        struck.push({ where, text: word.text, lines: strikes.length, faults, widthOfStroke });
+      }
+      if (isPrice && !through && /[0O]/.test(word.text)) {
+        // The nought as it is typed: the type's own 0 (with its mark), or the capital O (with none).
+        const typedWithO = !word.text.includes("0");
+        zeros.push({ where, text: word.text, face: word.type, inside: ((typedWithO ? t.oInside : t.zeroInside) * em - word.noughtOutline) * (width.across / W) * word.pressed, mark: typedWithO ? false : t.zeroMark });
+      }
+    }
+  };
+  for (const category of SHOP_CATEGORIES) {
+    draw(`${category}, the grid`, "grid", { category }, 999, 0);
+    draw(`${category}, the grid, one of each owned and no money`, "grid", { category }, 0, 1);
+    draw(`${category}, the grid, twelve of each owned and no money`, "grid", { category }, 0, 12);
+    for (const it of itemsInCategory(category, config)) {
+      const tile = { category, selectedItemId: it.id };
+      draw(`${it.id}, the opened tile`, "detail", tile, 999, 0);
+      draw(`${it.id}, the opened tile, one owned`, "detail", tile, 999, 1);
+      draw(`${it.id}, the opened tile, twelve owned`, "detail", tile, 999, 12);
+      draw(`${it.id}, the opened tile, no money`, "detail", tile, 0, 0);
+      draw(`${it.id}, the opened tile, ordered`, "detail", tile, 999, 0, { word: "ORDERED", orders: 1 });
+      draw(`${it.id}, the opened tile, ordered twice`, "detail", tile, 999, 0, { word: "ORDERED", orders: 2 });
+      draw(`${it.id}, the opened tile, no money for the order`, "detail", tile, 999, 0, { word: "NO MONEY", orders: 0 });
+      draw(`${it.id}, the opened tile, the table full`, "detail", tile, 999, 0, { word: "TABLE'S FULL", orders: 0 });
+    }
+  }
+  return { seen, struck, zeros, pictured, from, widths };
+};
+
+describe("the print of the buy card in the hand at 25 px a degree, against the bar of the first fresh reading (B1820)", () => {
+  const all = read();
+  const least = (kind: Kind, key: "capital" | "stroke"): Seen => all.seen.filter((s) => s.kind === kind).reduce((a, b) => (b[key] < a[key] ? b : a));
+  const table = KINDS.map((kind) => {
+    const c = least(kind, "capital");
+    const s = least(kind, "stroke");
+    return { kind, capital: c.capital, stroke: s.stroke, at: s.where, text: s.text };
+  });
+
+  it("every kind of print is on the card, the card stands within 0.5 m of the eyes", () => {
+    expect(all.from).toBeLessThanOrEqual(0.5);
+    for (const kind of KINDS) expect(all.seen.some((s) => s.kind === kind), kind).toBe(true);
+    console.log(`MEASURED the print of the card in the hand (px at ${config.captions.readingPixelsPerDegree} to a degree; the card's whole width ${all.widths[0].toFixed(1)} to ${all.widths[1].toFixed(1)} px where its words lie, ${all.from.toFixed(4)} m from the eyes; the rough tier's ${W} px canvas; the least of each kind, capital then stroke): ${table.map((r) => `${r.kind} ${r.capital.toFixed(1)} / ${r.stroke.toFixed(1)} ("${r.text}", ${r.at})`).join("; ")}`);
+  });
+
+  // The measure against the pixels of the stills (the head of this file): [kind, capital, stroke, agrees]. The
+  // measure is the glyph's own size and its outline; the browser sets a glyph on whole pixels and softens its
+  // edge, so a still shows as much or more. Where the two part by more than 1 px the row is an expected failure.
+  const whole = (kind: Kind): [number, number] => { const r = table.find((x) => x.kind === kind)!; return [Math.round(r.capital), Math.round(r.stroke)]; };
+  const PIXELS: [Kind, number, number | null, boolean][] = [["tab", 14, 4, true], ["price", 15, 3, false], ["struck price in the grid", 15, null, false], ["OWNED in the grid", 14, 3, true]];
+  for (const [kind, capital, stroke, agrees] of PIXELS) {
+    (agrees ? it : it.fails)(`${kind}: the measure agrees with the pixels of a still within 1 px (${capital} px high${stroke === null ? "" : `, a stroke ${stroke} px`} there)`, () => {
+      const [c, s] = whole(kind);
+      expect(Math.abs(c - capital), `${kind}: capital ${c} px by the measure, ${capital} px in the still`).toBeLessThanOrEqual(1);
+      if (stroke !== null) expect(Math.abs(s - stroke), `${kind}: stroke ${s} px by the measure, ${stroke} px in the still`).toBeLessThanOrEqual(1);
+    });
+  }
+
+  for (const kind of KINDS) {
+    (NOT_MET.has(kind) ? it.fails : it)(`${kind}: the capital or digit is ${BAR.capitalPx} px high or more and the stroke ${BAR.strokePx} px or more`, () => {
+      const r = table.find((x) => x.kind === kind)!;
+      expect(Math.round(r.capital), `${kind}: capital ${r.capital.toFixed(1)} px ("${r.text}", ${r.at})`).toBeGreaterThanOrEqual(BAR.capitalPx);
+      expect(Math.round(r.stroke), `${kind}: stroke ${r.stroke.toFixed(1)} px ("${r.text}", ${r.at})`).toBeGreaterThanOrEqual(BAR.strokePx);
+    });
+  }
+
+  // The lead's row of B1820 (4a) held that the strike leaves each digit's middle bare; the strike built to it (a
+  // short slash between two figures) did not read as a strike, and he changed the row in B1845 (4) to this one.
+  // Its bar is the readers': the old figure read right and called struck at the still's own size.
+  it("the strike of a struck price is one pen line across the whole old figure, from its lower left to its upper right, no thicker than half a digit's stroke", () => {
+    expect(all.struck.length).toBeGreaterThan(0);
+    expect(all.struck.flatMap((s) => s.faults.map((f) => `${s.text} (${s.where}): ${f}`))).toEqual([]);
+  });
+
+  // Was NOT MET at be7046b9 (the device's type's 0: 2 px open, with a mark). The nought is typed as a digit in the
+  // bundled faces (B1845, 6), whose noughts carry no mark; the typewriter's is left out of the price's outline and
+  // the pen's figures carry no outline.
+  it(`the nought of a price, typed or penned, has an open inside ${BAR.zeroInsidePx} px wide or more with no mark in it`, () => {
+    expect(all.zeros.length).toBeGreaterThan(0);
+    const shut = all.zeros.filter((z) => Math.floor(z.inside) < BAR.zeroInsidePx || z.mark).map((z) => `${z.text} (${z.where}): ${z.inside.toFixed(1)} px open${z.mark ? ", with a mark" : ""}`);
+    expect(shut).toEqual([]);
+  });
+
+  // The third fresh reading (the lead's B1835): the words of the tonic's label touch its frame. MEASURED in the
+  // proof of the opened tile (pipeline/look/bench/shop_pass63/card.tile.tonic.read-fov28.2.rough.jpg): CROWN 2 px
+  // from the frame at its left and 1 px at its right, its capitals 8 px high, its strokes 1 to 2 px; in the grid
+  // the same words about 4 px high. The bar is for every word a player is meant to read, and a word on a drawn
+  // label is read as any other. So: at the bar, or not drawn.
+  it(`no print under the bar inside a thing's picture: a word drawn there has a capital ${BAR.capitalPx} px high or more and a stroke ${BAR.strokePx} px or more, or is not drawn`, () => {
+    const under = all.pictured.filter((w) => Math.round(w.capital) < BAR.capitalPx || Math.round(w.stroke) < BAR.strokePx);
+    expect([...new Set(under.map((w) => `"${w.text}" ${w.capital.toFixed(1)} px high, a stroke ${w.stroke.toFixed(1)} px (${w.where})`))]).toEqual([]);
+  });
+
+  it("the typewriter's nought's inside agrees with the pixels of the still within 1 px (3 px there), and no nought on the card carries a mark", () => {
+    const grid = all.zeros.filter((z) => z.where.endsWith("the grid") && /^\$\d[0O]$/.test(z.text) && z.face === "mono");
+    expect(grid.length).toBeGreaterThan(0);
+    expect(all.zeros.filter((z) => z.mark)).toEqual([]);
+    for (const z of grid) expect(Math.abs(Math.floor(z.inside) - 3), `${z.text} (${z.where}): ${z.inside.toFixed(1)} px`).toBeLessThanOrEqual(1);
+    console.log(`MEASURED the plain 0 in the grid: ${[...new Set(grid.map((z) => `${z.inside.toFixed(1)} px open${z.mark ? ", with the type's mark" : ""}`))].join("; ")}; the strike: one line, ${[...new Set(all.struck.map((x) => `${x.where.includes("grid") ? "grid" : "opened tile"} ${x.widthOfStroke.toFixed(2)} of a digit's stroke wide`))].join("; ")}`);
+  });
+});

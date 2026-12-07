@@ -1,0 +1,24 @@
+{
+ "what": "the OWNED badge's letters read from this file's pixels: light letters (luma to 97) on the badge's ground (luma 0 to 2)",
+ "pixelsToADegreeAtTheMiddle": 25,
+ "ownedBadgePx": {
+  "letters": {
+   "rows": [
+    262,
+    266
+   ],
+   "height": 5
+  },
+  "badge": {
+   "rows": [
+    256,
+    272
+   ],
+   "columns": [
+    509,
+    541
+   ]
+  }
+ },
+ "readBy": "the shop's builder, by rows of the picture printed as text; not a row of a test"
+}

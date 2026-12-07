@@ -1,0 +1,91 @@
+{
+  "made": "Dec 6, 2026, 4:33 PM MT",
+  "agent": "lead",
+  "commit": "29e8d16317d829a1d24b71ac85dee2a1d31528fc",
+  "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+  "lookSha256": "11ace45b327208cc58807714791aa6689a37dc197a7281453e11a06727ce2789",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "what": "the house card with one thing's tile opened, in the left hand, from the place of the player's eyes through a narrow lens, to read the card",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.8999999999999999
+    ],
+    "aim": [
+      -0.075,
+      0.99,
+      0.47
+    ],
+    "fov": 28.2156
+  },
+  "pixelsToADegreeAtTheMiddle": 25,
+  "cardFromTheEyesM": 0.4844,
+  "frame": 394,
+  "take": {
+    "preset": "shop.card.held",
+    "ticks": 789,
+    "sha256": "651e4bd5e8cc16026941d59d8377d0c3124394050e53fa700119eccfa584a4c5",
+    "script": [
+      {
+        "tick": 659,
+        "presses": [
+          "shop.category:Buy it again"
+        ]
+      },
+      {
+        "tick": 689,
+        "presses": [
+          "shop.tile:lighter"
+        ]
+      }
+    ]
+  },
+  "worldShop": {
+    "cardOpen": true,
+    "card": {
+      "view": "detail",
+      "category": "Buy it again",
+      "selected": "lighter",
+      "hovered": null,
+      "focus": null,
+      "dollars": 200
+    }
+  },
+  "cardHeldBy": "left",
+  "cardDrawnAt": {
+    "shown": true,
+    "centre": [
+      -0.075,
+      0.99,
+      0.47
+    ],
+    "scale": 1
+  },
+  "loadSeconds": 10.91,
+  "drawSeconds": 6.02,
+  "file": {
+    "format": "JPEG, quality 90, 4:4:4, turned from the tool's PNG",
+    "pngSha256": "ec831fcb089a8dd07b65c99d6333c536a8b9a5ca4a73868c09a9837572ef31ba",
+    "pngBytes": 1302484
+  },
+  "lens": {
+    "fovDegreesUpright": 28.2156,
+    "pixelsToADegreeAtTheMiddle": 25
+  }
+}

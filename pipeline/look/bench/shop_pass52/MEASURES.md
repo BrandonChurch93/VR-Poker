@@ -2059,3 +2059,471 @@ Scratch 2c742505 = the line 87d352c6 (next15 a06ad906 + the table's f9670000 + t
 - STATED by the lead (B1668, 2): a press on a thing for which the cap answers waits is refused at the press; test first, in a commit of its own after way (a).
 - UNKNOWN: the same rows on a tree with the sound's commit; what the cap named on the 10 presses with eight standing.
 - Free disk 2774 MB.
+
+## 11:21 AM MT, Dec 6 — the guard's commit read whole; the press and the table's answer; seed 93 with the sound's commit
+
+MEASURED on the scratch merge 5bdcf268af6cc011071948663dc0b9ded2017b2c (the line 87d352c6 = next15 a06ad906 + table
+f9670000 + hands f033d29f + heads 4f4646b9, with the guard's commit 54116eb6), a clean temp tree, the list read:
+tsc 0; the shop's 54 files 636 of 636 (260.92 s); the three whole-night files 23 of 23 (129.76 s); tests/talk* 167
+of 168 (294.60 s) and six files of other builders 82 of 83 (234.23 s), the one row in each being seed 3's last tick
+96,388 against the pin 96,524 (tests/talk.siren, tests/men.rowswhole; the joiner's pin, B1657 (2)). Expected
+failures 0. 54116eb6 pushed at 11:14 AM MT.
+
+MEASURED by a probe never committed, on 5bdcf268 (B1682 (2)): the set of things the table would let Sal take off
+(takeOffSet over the table's own mayTakeOff), read on the tick of the press and again on each tick the engine itself
+asks (the order first in line, waiting 600 ticks, the gate open).
+- The eleven nights on the table's own answer (the still-head night of seed 1 and seeds 1 to 10 with the head
+  looking round): 58 presses where the cap answered waits. A set at the press for 57 (52 served, 5 left for want of
+  dollars, 0 by the guard). No set for 1: seed 9, the boombox pressed on tick 11,130 with 7 things standing and the
+  table saying yes for 4; served on tick 11,394 with no thing taken off by hand (the head turned).
+- The engine came to ask for 9 of the 58: a set at the press and a set at the asking for 9 of 9. Its size or the
+  count the table said yes for differed in 3 (darts 3 to 2, glass 1 to 2, bottle_rocket yes for 3 to 2). For 49 the
+  order was served before the engine asked.
+- The made-up night (seed 1, the head still, no thing may be taken off): 18 presses with waits, no set at the press
+  for 18; the engine asked for 16, no set on any of 22,542 asking ticks; 16 off by the guard, 2 left for dollars.
+STATED by the lead (B1682): way (B), the press refused only when the cap answers waits and the table gives nothing.
+NOT BUILT: said to the lead at 11:18 that it would refuse seed 9's boombox, served today; his word awaited.
+
+MEASURED on a scratch of the line + 54116eb6 + the ear's draft + the sound's six files (a9e4ac0e, a probe): seed
+93's lighter, pressed on 26,131, is taken off by the guard on tick 31,706 (31,622 without the sound's files; 30,347
+before the guard's commit). The ear's draft (local, not pushed, B1650 (3)) pins 31,706, 18,409 and 17,536 and has
+tests/shop.economy-stress read the list: on f4cb8cdf those two files 33 of 33 (125.37 s). The whole read of the
+draft on a scratch is running. UNKNOWN until it ends: every other row there.
+
+Free disk 2,770 MB.
+
+## 11:33 AM MT, Dec 6 — what the player has when the guard takes an order off; the ear's draft on the sound's join tip
+
+STATED by the lead (B1693 (2)): way (B) is not built, neither form; the guard of way (a) stands alone; the made-up
+night's 28,558 ticks stays written beside it as that night's number.
+
+What the player has when the guard takes an order off (B1693 (3)), each MEASURED by a row passing on 5bdcf268:
+the order was never paid for (0 spends asked, 0 dollars taken), its price is back in the card's dollars on that
+tick, its plate says TABLE'S FULL for 180 ticks and then BUY, nothing is named to go, no thing comes, the shop
+raises no event; an order already paid for is not taken off, its reach begins. Rows: tests/shop.cap.test.ts lines
+607 and 677, tests/shop.guard.test.ts line 30, tests/shop.nomoney.test.ts seed 93. UNKNOWN by ear and in the
+headset: no sound marks it, the plate alone says it (B1706 (1)).
+
+The ear's draft 92ca80313c4e8f8bf101f63dccf3006f2408fc99 (local, over 54116eb6; tests/shop.nomoney.test.ts and
+tests/shop.economy-stress.test.ts alone). STATED by the sound's owner at 11:24: his join tip is
+agent/pipeline-sound-join 4545fdd4 = next15 a06ad906 + 77f493cb. MEASURED so far on the merge
+fa4e8da2f2870a7b5b6d1b4f16d6f6716b9ba5af = the line 87d352c6 + 4545fdd4 + 92ca8031 (both merges without a
+conflict), a clean temp tree, the list read: tsc 0; the shop's 54 files 646 of 646 (249.48 s), expected failures 0.
+Running: the three whole-night files, tests/talk*, six files of other builders, tests/sound.looks and
+tests/sound.rest. UNKNOWN until they end.
+
+Disk (B1706 (3)): a leftover temp pack of an interrupted fetch (1,159 MB, .git/objects/pack/tmp_pack_LHwpfb, from
+17:18 UTC) and the scratch tree wt-old (1,245 MB) taken away; free 5,066 MB after, 2,671 MB before.
+
+## 11:55 AM MT, Dec 6 — the ear's commit read whole and pushed; the siren's chain for seed 3 and seed 1987's row
+
+The ear's commit 92ca80313c4e8f8bf101f63dccf3006f2408fc99 (over the guard's 54116eb6; tests/shop.nomoney.test.ts and
+tests/shop.economy-stress.test.ts alone) is in agent/shop-unit under the merge 0b5d38fc, pushed 11:43 AM MT. It is
+met only on a tree that holds the sound's commit. MEASURED on fa4e8da2f2870a7b5b6d1b4f16d6f6716b9ba5af = the line
+87d352c6 + the sound's join tip 4545fdd4 + 92ca8031 (no conflict), a clean temp tree, the list read: tsc 0; the
+shop's 54 files 646 of 646 (249.48 s); the three whole-night files 23 of 23 (131.00 s); tests/talk* 167 of 168
+(293.12 s); eight files of other builders (men.rowswhole, men.cuts, table.takeoff, table.tier-and-engine,
+scene.sal.serve, scene.sal.joined, sound.looks, sound.rest) 120 of 121 (229.90 s). Expected failures 0. The two
+rows that fail are the joiner's pin of seed 3's last tick (96,388 read, 96,524 pinned).
+Ticks pinned again in tests/shop.nomoney: seed 166 ball 18,386 to 18,409; seed 2 hairspray 17,501 to 17,536; seed
+93 lighter 31,622 to 31,706 (30,347 before the guard).
+
+The siren (the joiner's pins; the shop sets none). MEASURED on f256e0ed = the line + the shop's 23135c60 (holds
+5e2c4150, not the guard) + the two pin lines changed: tests/talk.siren and tests/men.rowswhole 16 of 16 (345.16 s).
+Seed 3 last tick 96,388, chain 27a62477907df844; seed 1987 113,921, chain 17f7f3c7b2c59215; seed 2 67,059, chain
+e2a102439332e890. On the line alone with the same two lines both rows read 96,524 for seed 3: the line does not hold
+5e2c4150. UNKNOWN until read: the same on a tree with the guard (running) and with the sound's join tip.
+
+Free disk 5,068 MB.
+
+## 12:07 PM MT, Dec 6 — seed 3's chain on the scratch of fa4e8da2 (B1723, 4)
+
+MEASURED, clean trees, tests/talk.siren.test.ts (13 rows) + tests/men.rowswhole.test.ts (3 rows), 0 expected failures:
+
+| scratch (never pushed) | what it is | rows | time | seed 3 last tick, chain |
+|---|---|---|---|---|
+| ec81406e66160f47eb3da4a9880e03f135d22a5f | fa4e8da2 (line + sound's join 4545fdd4 + ear 92ca8031) + the two pin lines | 16 of 16 | 346.12 s | 96,388, 27a62477907df844 |
+| 479a92c35a4a065c257a99e7cb6a6a124019dc2e | 5bdcf268 (line + guard 54116eb6) + the two pin lines | 16 of 16 | 342.93 s | 96,388, 27a62477907df844 |
+| f256e0ed5bce74c1e79bcb1d9c5006b9b5fbb604 | 2dede522 (line + shop 23135c60) + the two pin lines | 16 of 16 | 345.16 s | 96,388, 27a62477907df844 |
+
+Seed 2: 67,059, e2a102439332e890 and seed 1987: 113,921, 17f7f3c7b2c59215 on all three. Key true: seed 2 73,521, seed 3 107,978, seed 1987 127,493 (read on ec81406e).
+The line alone (no 5e2c4150) reads 96,524 for seed 3. The pin is the joiner's; none set here.
+
+Sent to the joiner 12:06 PM MT. Disk 5,066 MB free before and after.
+
+Next: B1722 (3), a row that no box of the buy card lies under the resting right hand as seen from the seat.
+
+## 12:19 PM MT, Dec 6 — the resting right hand over the lying house card (B1722, 3): first readings
+
+Two hands rest by the card. The picture the lead read (sheet g1, pair 1: STATED by the table's builder, take
+hand.before-draw, seed 1987, frame 33, view room.v1, his tree 6b0ae63e) has the capture's still hand
+(`src/core/world.ts` stillHand: wrist [0.18, 0.7758, 0.42], no turn, curl 0). A script's and the desktop's hands rest
+at `src/hands/poses.ts` restPose (wrist [0.14, 0.825, 0.52], CURLS.rest). In the headset the hand is the player's own.
+
+MEASURED from pixels, both on the clean scratch merge ec81406e (heads 4f4646b9), rough tier, 1280 by 720, from the
+eyes [0, 1.2, 0.9] through a 30 degree lens aimed at the card (0.53 mm of the card to a pixel at its lower edge);
+each skin-coloured pixel joined to the right hand sent along its ray to the card's face; the card lies shut at
+[0.055, 0.29]:
+
+| | still hand (hand.before-draw, frame 33, tick 66; tab "Buy it again" shown) | hands' rest (shop.card.in-hand, frame 347, tick 694; tab "Bad ideas" shown) |
+|---|---|---|
+| skin on the card's face | 2,422 of 44,281 px (5.5%) | 5,044 of 44,281 px (11.4%) |
+| where | right margin u 0.95 to 1 up to v 0.992; lower band u 0.75 to 0.95 up to v 0.254 | u 0.684 rightward, up to v 0.490 |
+| skin px in a box, tab "Buy it again" | 0; nearest box tile 6 peanuts, 3.3 mm | tile 6 peanuts: 1,287 of 3,093 px, 41.0 mm in from its right edge, 21.3 mm up from its lower edge |
+| tab "Fun and games" | 0; nearest quarters 4.1 mm | 0; nearest quarters 10.1 mm |
+| tab "Bad ideas" | 0; nearest bottle_rocket 4.1 mm | 0; nearest tonic 1.4 mm |
+| skin outside the joints' balls, on the card's face | 13.3 mm at most (99 in 100 within 11.9) | 11.1 mm at most (99 in 100 within 9.5) |
+
+The pictures are calibration readings in /tmp, not committed (the still hand's was drawn by a script outside the
+repo; sha256 of the two PNGs 70d1f166… and 73858238…).
+
+MEASURED by the bones (the 25 joints of jointsOf() joined, balls of the hands' radii, thrown from the eyes onto the
+face; no skin added): still hand 0 boxes; hands' rest: tile 6 peanuts 11.0 mm under the middle finger's end bone;
+left hand at either rest: nearest box 66 mm off; the card open on the felt: nearest 69 mm off either hand.
+
+The row: `tests/shop.card-rest.test.ts`, 4 rows, 3 pass and 1 expected failure (the right hand at the hands' rest).
+Least moves, computed from the numbers above and not drawn: the hands' rest about 20 mm toward the seat or about
+36 mm to the right; the card instead 23 mm away from the seat (the ranking card lies 5 mm off there) or 41 mm left.
+STATED by the hands' builder: a moved restPose changes the length of every reach from or to rest on seeds 1987, 2,
+5, 9, and the pins of tests/copy.seated; which lines, UNKNOWN until he reads it.
+
+## 12:35 PM MT, Dec 6 — the row of B1722 (3) read and pushed; Step B's two pictures by the page's measure
+
+- The row: 5a177f4f (tests/shop.card-rest.test.ts). MEASURED on scratch d09a6384 (fa4e8da2 + 5a177f4f, clean): tsc 0;
+  the shop's 55 files 649 passed + 1 expected failure of 650, 249.67 s; the three whole-night files 23 of 23, 126.07 s.
+  The expected failure by name: "no box of the lying card is under the right hand at the hands' rest".
+- Step B's pictures by the page's measure. MEASURED on the clean scratch d09a6384 with
+  `node pipeline/look/bench/whole_game_join1/pictures.mjs --tier rough --preset shop.card.in-hand --frame 470 --top 60`:
+  127 pictures, 180.61 MB of 256 (within); the shop 5 pictures, 1.41 MB: the house card's face 512 x 337 with its
+  smaller copies 920,235 bytes; `shop.things.still.faces` 384 x 256 with copies 524,288 bytes (0.50 MB, as the
+  arithmetic said); the flare's two 16,384 bytes each; `shop.rough-table` 4,096 bytes.
+  `shop.things.still.labels` is NOT in the tool's list: the tool reads a material's own entries and its `uniforms`,
+  and the labels are handed to the shader in onBeforeCompile. By arithmetic they are 4 layers of 256 x 160 x 4
+  bytes with copies, 873,813 bytes (0.83 MB); the page's count gives the shop that much too little. The shop's own
+  lists (tests/shop.things-helper.ts picturesOf) do not see them either, as their comment says.
+- In work, not pushed: the still shape's material names the labels as an entry of its own, so both counts see them;
+  the lists of three rows gain the one name `shop.things.still.labels` (tests/shop.disposal 1 row, tests/shop.tier-switch
+  2 rows), tests/shop.onestill reads the entry. Read whole before any push.
+- Disk 5,055 MB free.
+
+## 12:59 PM MT, Dec 6 — the labels counted (bc4f141f); B1749: the lying card's two moves read, a table's row stops each
+
+- The labels: bc4f141f pushed (src/shop/roughthing.ts 4 lines, four of the shop's test files). MEASURED on scratch
+  659be97c (fa4e8da2 + bc4f141f, clean): tsc 0; the shop's 55 files 649 passed + 1 expected failure of 650, 245.64 s;
+  the three whole-night files 23 of 23, 125.68 s; tests/talk* 167 of 168, 294.42 s, the one being seed 3's standing
+  pin in tests/talk.siren (reads 96,388 against the pinned 96,524, as on fa4e8da2 without this commit; the joiner's).
+  The count that moved, by name: the shop's pictures on the rough tier with all bought 11 to 12, the new name
+  shop.things.still.labels. The page's count of that picture from a clean tree is not yet re-run: UNKNOWN.
+- B1749 (2), the card's place is the two "at" of house_card in src/scenes/table/layout.ts (a table's file; B742 bars
+  a commit of mine there). Every reading below is on scratch 659be97c with those two numbers changed and NOT
+  committed; the file is back as it was (clean tree after).
+  - 23 mm away from the seat, [0.055, 0.267]: tests/table.layout 3 of 11 fail: "ranking_card: covers house_card",
+    "the ranking card and house_card: expected 0 to be >= 4.999999" (they lie 5.0 mm apart today), and the row of
+    cases that must fail. The house card would lie 18 mm over the ranking card. Stopped there; nothing else run.
+  - 41 mm to the left, [0.014, 0.29]: tests/table.layout 11 of 11. Fourteen of the table's files that name the card
+    (layout, freeplace, restahead, restcast, letgo, rankingput, takeoff, rideover, far, hand-arrives, cards, sim,
+    physics, tier-and-engine): 195 of 196, 164.89 s; the one: tests/table.rankingput "seven kinds of thing put on
+    the free felt 50 mm from the card's far side and shoved at it, straight and 35 degrees aslant": "a keys ...
+    0 m along it, shoved 35 degrees aslant at 1.5 m/s: keys.shoved turned from its heading: a way along it is free
+    and keeps its side: expected true to be false". The shop's 55 files there: 648 passed + 1 expected failure of
+    650, 246.84 s; the one failed is the shop's own pin of the place ([0.014, 0.29] against [0.055, 0.29]), which
+    moves with the card.
+  - The same two files (rankingput, layout; 26 rows) at other steps to the left: x 0.045 and 0.035 (10 and 20 mm)
+    26 of 26; x 0.032, 0.030, 0.028, 0.025, 0.020 (23 to 35 mm) the same row fails with a glass in the keys' place;
+    0.014, 0.010, 0.007, 0.006 with the keys; 0.012 and 0.008 a second row as well ("the house card shoved toward
+    the ranking card at 0.4 m/s: the most a thing went back against the shove", 6.35 and 10.35 mm); 0.005 (50 mm)
+    tests/table.layout too: "house_card: too near ashtray".
+  - By the skin as read at the old place, 41 mm leaves nothing to spare: the skin reached 41.0 mm into tile 6
+    from its right side, and one pixel of that reading is 0.53 mm. 45 mm ([0.010, 0.29]) would leave 4 mm.
+  - 20 mm to the left, the farthest step read that the two files pass, clears nothing: the skin over tile 6 still
+    stands 21 mm up into it (v 0.451 against the tiles' lower side 0.28).
+- Not read: the hands' files and the whole-night counts at any moved place; no picture drawn at a moved place.
+- Disk 5,053 MB free.
+
+## 1:18 PM MT, Dec 6 — the page's count with the labels; the card 45 mm left read from pixels (B1768)
+
+- The page's count, MEASURED from clean scratch 659be97c (its record names the commit, no changes), pictures.mjs
+  rough, shop.card.in-hand frame 470: 128 pictures, 181.45 MB of 256 (127 and 180.61 before bc4f141f); the shop 6
+  pictures 2.25 MB (5 and 1.41); shop.things.still.labels 256 x 160, 4 layers, 873,813 bytes, as stillLabels of
+  shop.scene/shop.things.still; the renderer says 119 textures both times. bc4f141f named to the joiner 1:07 PM MT.
+- B1768 (4), (5): RULED left by 45 mm, to [0.010, 0.29]; the table's builder commits the two numbers in his
+  layout.ts and judges his rankingput row; my row follows on his commit, with a row that reads the lying card's
+  print from the seat.
+- The card at [0.010, 0.29], MEASURED from pixels on scratch 326d96f2 (659be97c + the two numbers, committed in the
+  temp tree only, never pushed; clean; heads 4f4646b9), rough 1280 x 720, eyes, 30 degree lens aimed at the card,
+  0.53 mm a pixel. Calibration pictures in /tmp, not proofs, not committed.
+  - hands' rest (shop.card.in-hand frame 347): the right hand's skin on 482 of the card's 44,601 px (5,044 of
+    44,281 before), all right of u 0.90; strips [0.9, 0.925: v 0.003..0.01], [0.925, 0.95: 0.003..0.036],
+    [0.95, 0.975: 0.002..0.292], [0.975, 1: 0.109..0.393]; 0 px in any box of the three tabs; nearest box the first
+    tab's peanuts 3.2 mm (4 by arithmetic); the left hand 0 px on the card, its nearest box 22.8 mm.
+  - the capture's still hand (hand.before-draw frame 33): 0 px of either hand on the card; nearest box 14.6 mm
+    from the right hand, 33.8 mm from the left.
+  - The shop's row with these strips and the place pinned at [0.01, 0.29], the expected failure made a plain row:
+    4 of 4 on that scratch (dev read, the row's file changed in the tree).
+- The three whole-night files on scratch 6de7af1c (326d96f2 + the row): 23 of 23. The hands' files that name the
+  card, tests/copy* and tests/talk* there: running as this is written.
+- Disk 5,043 MB free.
+
+## 1:32 PM MT, Dec 6 — the move to [0.010, 0.29] read wider; the print's row written (not pushed, waits on the table's commit)
+
+- With the move, on scratch 6de7af1c (659be97c + the two numbers + the shop's row read again; clean):
+  the three whole-night files 23 of 23, 129.39 s; tests/talk* 167 of 168, 291.14 s (the one: seed 3's standing pin
+  in tests/talk.siren, 96,388 against 96,524, the same as without the move); sixteen files that name the card
+  outside the shop's and the table's (hands.house-card, mouse-reach-two, xr-switch, mouse-reach, knock-or-take,
+  vr-and-perf, tier-switch, twohand, mouse-press, clearance-and-parity, capture.focus, engine.mousecards,
+  ui.ranking.held, copy.credits, copy.note, copy.seated): 136 of 139, 444.57 s.
+- The three that fail there fail on 659be97c WITHOUT the move as well (the two files alone: 19 of 22, 440.68 s):
+  tests/hands.mouse-reach "each of his own things is taken by the hand nearer it, and no wrist goes past the bound
+  (the bound's flag on: false)" and "the last stroke (B1319, 2 c and d)"; tests/hands.mouse-reach-two "a carry
+  across the other hand (the lead's B1382, 7)". Their numbers: keys 190.07 mm from the table's answer and the stack
+  11.00 mm from the pointer's place, the same with and without the move; the house card's row reads grasp left
+  0.603 m, right 0.574 m, farthest wrist 0.7641 m without the move and 0.589, 0.584, 0.7664 with it (bound 0.71).
+- The print's row (tests/shop.card-rest, fifth row; by arithmetic on the place and the type as drawn, the measure of
+  tests/ui.ranking-card: px of a 1280 x 720 picture through a 70 degree lens): the least type on the lying card is
+  a struck price's, 3.37 px across and 1.97 px up at [0.010, 0.29]; 3.31 and 1.97 at [0.055, 0.29]; a tag's type
+  2.34 px up, a price's 2.24 px up; the most one print lost by the move 0.79 in 100 across (first tab, tile 4),
+  0.51 in 100 up (third tab, tile 4). The row holds: least within 1 in 1,000 of before; no print lost over 1 in 100.
+- On scratch 3a62cdf2 (6de7af1c + that row; clean): tsc 0; the shop's 55 files 651 of 651, no expected failure,
+  249.68 s.
+- Disk 5,041 MB free.
+
+## 1:48 PM MT, Dec 6 — B1792 (3): the two hands' mouse files on the line alone
+
+MEASURED on fa4e8da2f2870a7b5b6d1b4f16d6f6716b9ba5af (the line alone, without bc4f141f, clean tree): tests/hands.mouse-reach.test.ts and
+tests/hands.mouse-reach-two.test.ts, 19 of 22, 3 failed, 433.59 s. The three by name are the same three that fail on 659be97c (the line with
+bc4f141f): "each of his own things is taken by the hand nearer it, and no wrist goes past the bound (the bound's flag on: false)" (house_card,
+grasp left 0.603 m, right 0.574 m, a wrist at 0.7641 m against 0.710001); "the last stroke (B1319, 2 c and d)" (stack.You.0 in the left hand
+to (-0.05, 0.08), 11.0 mm against 10); "a carry across the other hand (the lead's B1382, 7)" (keys across to (0.44, 0), 190.07 mm against 10).
+So the labels' commit bc4f141f does not move them; they stand on the line.
+
+Next: the card in the hand at 25 px a degree, each of the three tabs (B1792 (5)); the reading lens of capture.mjs gets a flag for it.
+
+## 1:54 PM MT, Dec 6 — B1792 (5): the card in the hand at 25 px a degree, each tab (pipeline/look/bench/shop_pass62)
+
+Tool: a2dbbcb5 (capture.mjs --read-ppd). MEASURED on the scratch 58ab07da7c6750b579efbb4c23450640e6d5c5a7 (the line fa4e8da2 with a2dbbcb5,
+clean tree): tsc 0; tests/shop.* 55 files, 649 and 1 expected failure of 650, 245.38 s. The three whole-night files and tests/talk* were not
+run again on it: against 659be97c it differs by capture.mjs and these notes alone, and no file under src, tests or tools names capture.mjs.
+
+Drawn from that scratch, zero changes: `node pipeline/look/bench/shop_tools/capture.mjs --out /tmp/b1792/read --tier rough --only card
+--read-ppd 25`. Preset shop.card.held, seed 1987, frame 165, one press (the tab) at tick 200; from the eyes [0, 1.2, 0.9], aimed at the card's
+middle, 1280 x 720, lens 28.2156 degrees high (25 px a degree at the picture's middle; a pinhole holds more toward its edges); the card
+0.4844 m from the eyes. Nothing is printed on the pictures. Kept here: the three reading pictures (tab 1 as the tool's PNG, since the numbers
+below are read from its pixels; tabs 2 and 3 as JPEG q90 with the PNG's sha256 in the record). The three wide pictures of the same frames
+are not kept (the tool's summary names them).
+
+Read from the pixels of card.tab1.buy-it-again.read.rough.png (luma under 70 as print): a tab's capital 12 px high; a plain price's digit
+14 px high and 12 wide; a pen price's digit 13 px, its dollar sign 16; a struck price's digit 11 px, its dollar sign 13, the strike on two
+rows through the digits' middle. Against the type's em by arithmetic (19.1, 17.7, 15.6 px) and a caption's 35 px.
+What still differs from the plan: the reading test itself (kit/09-QA-GAUNTLET.md row 22, a fresh reviewer) is not done; it is the lead's
+reader's. The tiles carry a picture and a price and no name (B1239), so a thing's name is not there to read.
+
+## 1:58 PM MT, Dec 6 — the held card's print as a row (candidate, not committed); the room a tile has for larger type
+
+Candidate row, kept at /tmp with the others for the commit that follows the table's two numbers: "the card in the hand's print from the
+eyes, in pixels of a reading-test frame (25 to a degree)". MEASURED by it on 58ab07da (probe file, removed after): preset shop.card.held
+after 330 ticks, the card held by the left hand, 0.4844 m from the eyes, the eyes at [0.000, 0.482, -0.051] in the card's frame; the least
+over each box's corners: a tag's type 18.7 px across and 18.9 up, a price's 17.1 and 17.1, a struck price's 15.0 and 15.1. The 19.1, 17.7
+and 15.6 said before were at the card's middle, facing; the least at the corners is 0.4 to 0.6 px under them.
+
+The room for larger type, read from the three stills' pixels (rough, by rows and columns of the pictures; no file changed):
+- A tile is 160 px wide with 3 across and 116 px with 4 across, 91 px high. The price may be as wide as the tile less 17 px before the
+  drawing's own shrink starts: 143 and 99 px. The widest price, a struck one with the pen's beside it, is 62 px. So 1.6 times the type fits
+  across in the tab of 4 and 2.3 times in the tabs of 3.
+- Up and down: the price's rows are 316 to 331, the tile's lower line at 341, the picture's lowest dark row near 312 with about 22 px bare
+  above the picture. At 1.5 times the type the price reaches about 4 px up into the picture's place unless the picture is drawn about 5 px
+  higher.
+- A tab is 160 px wide; "Fun and games" is 145 px and is drawn with a most of 0.92 of the tab (147 px). The tags have no room across at
+  one line.
+Nothing of this is built: the reading test is the lead's reader's, and a larger type is a change to the card's look that is his to rule.
+
+## 2:09 PM MT, Dec 6 — the card in the hand with each thing's tile opened, at 25 px a degree (pipeline/look/bench/shop_pass62)
+
+The three tabs' stills hold no thing's name: the card shows a name only with a tile opened (the name, the price, BUY, BACK). So the reading
+test's stills of 1:55 PM did not hold all the card's words. Tool: 9b6bf442 (capture.mjs --only tile). MEASURED on the scratch
+b2351088f4dab6d8764d62208ce05e13b6717218 (the line fa4e8da2 with 9b6bf442, clean tree): tsc 0; tests/shop.* 55 files, 649 and 1 expected
+failure of 650, 245.94 s. The three whole-night files and tests/talk* not run again (capture.mjs and notes alone differ from 659be97c).
+
+Drawn from that scratch, zero changes: `node pipeline/look/bench/shop_tools/capture.mjs --out /tmp/b1792/tiles --tier rough --only tile
+--read-ppd 25`: 18 pictures, 0 errors. Preset shop.card.held, two presses (the tab at tick 200, the tile at 230), frame 165, the same eyes
+and lens as the tabs' stills. Kept: the boombox's as the tool's PNG (numbers below are read from its pixels), the other 17 as JPEG q90.
+
+Read from the pixels of card.tile.boombox.read.rough.png: the name's capital 14 px high; the name "Boombox with Donnie's tape" (26
+characters, the longest) 271 px wide, 10.4 px a character, where "Lighter" is 12.3 px a character: the long name is drawn pressed to 0.85
+of its width; BUY's letters 14 px high, light on the dark plate; BACK's capital 14 px.
+What still differs from the plan: the reading test is not done (the lead's reader's). Not drawn: the plates a tile shows in place of BUY
+(ordered, short of money and the like), the OWNED and short badges of the grid.
+
+## 2:32 PM MT, Dec 6 — the lying card at (0.010, 0.29): the laid-down frame drawn again, the expected failure made a plain row, the print's row (pipeline/look/bench/shop_pass62)
+
+Code: 93c7098c (tests/shop.card-rest.test.ts, six rows, no expected failure) on 060fc568 (capture.mjs --only plate). The table's builder
+named 0e33b7f544f074d5e6b5d380e2e06267ea4d8728 (STATED by him: the house card's two numbers [0.01, 0.29] in src/scenes/table/layout.ts,
+serve-places.json made again, on 990eb8ce and f18eb4f9). No commit of the shop's touches a file under src/scenes/table/.
+
+Scratch, never pushed: 7a3d739b (the line fa4e8da2f2870a7b5b6d1b4f16d6f6716b9ba5af with the table's 0e33b7f5), then
+d01b71e6c264a875c750d48dae0e16d58189af14 (7a3d739b with 93c7098c), clean tree. MEASURED on d01b71e6: tsc 0; tests/shop.* 55 files, 652 of
+652, 0 expected failures, 253.78 s; tests/table.dealjoin, tests/shop.economy-stress, tests/hands.playthrough 3 files, 23 of 23, 128.94 s;
+tests/talk* 11 files, 167 of 168, 288.50 s. The one failing row is the same name with the same numbers as on 659be97c: tests/talk.siren,
+"a night in which no siren is due is the night as it stands", seed 3, last tick: expected 96388 to be 96524. No pin set or moved by the
+shop. The row 93c7098c passes only on a tree that holds the table's two numbers: on the shop's branch alone the card still lies at 0.055.
+
+Drawn from d01b71e6, zero changes, and read from the pictures' pixels (numbers beside each picture in a .pixels.json):
+- cardhands.in-hand.07.laid-down.read.rough.png (`cardhands.mjs --tier rough --plays in-hand --whats laid-down --lens read`): the hands
+  at the hands' rest, the card lying. Right hand: 482 of the card's 44,601 px are skin, all in the strips u 0.9 to 1.0 that the row pins
+  (the same four strips as the row's REST_RIGHT_SKIN); 0 px in any box of any tab; the nearest box is the peanuts' at 3.2 mm (Buy it
+  again), 20.9 mm in the two other tabs. Left hand: 0 px on the card, nearest box 22.8 mm.
+- stillhand.before-draw.33.read.rough.png (preset hand.before-draw, frame 33, the capture's still hands): 0 px of either hand on the card;
+  nearest box 14.6 mm right, 33.8 mm left.
+What still differs from the plan: 3.2 mm between the resting right hand's skin and the peanuts' box is about 6 px at this lens; the
+row holds it as strips of the card's face, and a hand's rest that moves by more than that turns the row red. The headset is UNKNOWN.
+
+The print's row (in 93c7098c, the kit's measure of 25 px a degree, the type's em, least over the boxes' corners): the card in the hand,
+tags 18.7 px across and 18.9 up, prices 17.1 and 17.1, struck prices 15.0 and 15.1; the card lying at (0.010, 0.29), least 9.39 across and
+5.50 up. The row pins what is; no bar is set where the card lies (B1792, 5).
+
+The words an order puts on the card, drawn from d01b71e6 with `capture.mjs --only plate --read-ppd 25`, 6 pictures, 0 errors, thing: the
+lighter, the same eyes and lens as the reading test's stills: ORDERED and ORDERED x2 on the opened tile's plate; OWNED in the grid and
+beside the opened tile's price; OWNED x2 the same two. Read from the pixels of card.plate.owned.grid.read.rough.png (kept as the tool's
+PNG): the OWNED badge's letters are 5 px high (rows 262 to 266) in a badge 17 px high and 33 px wide. It is the smallest print on the
+card: a tab's capital is 12 px, a price's digit 14. Whether a reader reads it is UNKNOWN (the lead's reader's).
+Not drawn: SHORT, the struck BUY, NO MONEY, TABLE'S FULL. They need a night short of money or the guard's drop, which no press reaches
+inside the 470 ticks the held take lasts.
+
+The machine: a fetch without gc.auto=0 started git's own gc, which wrote a 5.18 GB temp pack and left 6 MB free; one plate render died of
+it (ENOSPC). With no git process alive the temp pack was removed (nothing else lost, pictures and records checked), gc.auto is now 0 in
+the repo's config, and the six plates were drawn again whole. Free now 4,946 MB.
+
+## 2:36 PM MT, Dec 6 — what room a box of the grid has for a larger OWNED or SHORT badge (numbers only, nothing built)
+
+The badge is the smallest print on the card: read from pixels, its letters are 5 px high at 25 px a degree in the hand. Computed from the
+card's own layout numbers on d01b71e6 (a probe file run once and removed; Courier New bold taken as 0.6 of its em a character) and checked
+against the pictures: the badge OWNED is 33 px wide in the picture (33.7 computed), OWNED x2 49 px (49.5).
+- The type: 16 px of the 1024 px canvas in the tabs of 3 (8.8 px em, capital 5.0 px in the still); 14 px in Bad ideas, the tab of 4
+  (7.7 px em, capital 4.4 px). No picture of a badge in Bad ideas is drawn.
+- Up: the badge's box is 31 px of the canvas high (17 px in the still) and ends 2.1 px above the place the layout test keeps for the
+  picture; with that rule kept the box can grow 1.07 times and no more. The lighter's own drawing begins 5 px under the badge in the still.
+- Inside the box as it is: the 16 px type stands in a 31 px box. A type of 24 px (1.5 times; capital 7.5 px in the still, 6.6 px in Bad
+  ideas at 21 px) still lies inside the box with about 3 px above and below its em.
+- Across at 1.5 times: OWNED alone has room to 4.4 times (3.7 in Bad ideas); with SHORT beside it OWNED has room to 2.5 (2.1), OWNED x2
+  to 1.7 (1.4), OWNED x12 to 1.55 (1.29: in Bad ideas a two-figure count with SHORT beside it would be pressed narrower by the drawer).
+- To stand as high as a tab's capital (12 px in the still) the type must be 2.4 times what it is and the box about 50 px of the canvas:
+  19 px (10 px in the still, of a box 90 px high) into the picture's place, so the picture must be made smaller or the badge laid
+  beside it. Beside the picture there are 85.7 px of the canvas (49.1 in Bad ideas): OWNED at 1.4 times fits there, OWNED x2 does not at
+  the size it is now (0.95; 0.62 in Bad ideas).
+What still differs from the plan: whether a reader reads the badge at 5 px is UNKNOWN (the lead's reader's); a larger type is his to rule.
+
+## 2:49 PM MT, Dec 6 — SHORT and the BUY that cannot be pressed are reached by presses after all (pipeline/look/bench/shop_pass62)
+
+A correction of 2:32 PM: SHORT in the grid and the struck BUY of an opened tile need no preset night. Tool f792fdfb (capture.mjs, the
+plate set): on the night's first ticks five other things are bought by presses, dearest first (boombox, camera, extinguisher, bottle
+rocket, clippers: $190 of $200), and the whiskey at $20 is then short. MEASURED on the scratch 18cfd2136cb7c19d26471c6bac90b9e3bbd38b72
+(7a3d739b with f792fdfb, clean tree): tsc 0; tests/shop.* 55 files, 652 of 652, 0 expected failures, 247.63 s. Drawn from it, zero
+changes: 8 pictures, 0 errors; the two new ones kept as the tool's PNGs (card.plate.short.grid, card.plate.short.tile). NO MONEY and
+TABLE'S FULL stay undrawn: each shows for 3 s after an order leaves the line, which no press brings about in the held take.
+
+## 3:17 PM MT, Dec 6 — heartbeat: the print's mends are being built, not yet committed
+
+- Correction: the note above headed "2:49 PM MT" was written at 2:45 PM MT.
+- STATED by the lead (B1828, B1835, B1842): two more readers' readings; the list of mends grew (the zero open in both faces, the ball pink, six pictures drawn again, a name on every tile, a reason for the raised price, what parts OWNED from ORDERED, the black block in the stills' corner).
+- MEASURED on an uncommitted tree (scratch d79e80b6 plus edits to src/shop/draw3d.ts and three shop test files), by the rows of tests/shop.print.test.ts, px at 25 px a degree on the rough card: struck price in the grid 12.0 capital / 3.1 stroke (was 9.9 / 2.0); OWNED and SHORT in the grid 12.1 capital (was 5.0); name on a tile 12.0; price 12.0 / 3.0 typed with a capital O for the nought.
+- MEASURED from the pixels of a probe still (not a proof, drawn with --allow-changes): the O of $1O shows 3 px open in its middle rows, no mark in it; OWNED on the grid's tile shows capitals 12 px high with strokes 3 px.
+- MEASURED: the black block in the corner of the read stills is the caption's plate of Sal's line G1.01 with his portrait (captionCard in src/ui/cards.ts, placed by placeCaption in src/ui/placer.ts); in the wide still of the same take it stands at about x 14 to 488, y 455 to 573 of 1280 x 720. Not the shop's draw.
+- UNKNOWN: what a fresh reader reads from the mended card; what type the headset's browser draws the card with (the drawer asks for Courier New and Georgia; the proof machine draws Liberation Mono Bold and Noto Serif Bold Italic).
+- Free disk 4,844 MB.
+
+## 3:24 PM MT, Dec 6 — heartbeat: the report of 3:18 PM MT is sent; the mends go to a clean scratch for their runs
+
+- Sent to the lead at 3:18 PM MT: the rows' table before and after, nine probe stills (uncommitted tree, not proofs), the answers to B1835 (3a), (3b) and B1842.
+- Since then, in the tree: the pen's nought written as a capital O (MEASURED in a probe still before it: the italic 0 was 1 to 2 px open in level runs; fontTools-free count on the proof machine's type drawn 1,000 px high: 0's inside 0.204 to 0.225 em, O's 0.320 to 0.354 em); the strike through each place between two characters (two strokes on a three-character price, one on $8); the typewriter's nought left out of the price's outline (3 px open in a still, 2 with it); the badges' words outlined in their own ink (strokes 3 px in a still, 2 without).
+- MEASURED on the uncommitted tree: tsc 0; tests/shop.print, shop.card-layout and shop.draw3d 42 of 42, no expected failure left in shop.print. The shop's whole run, the night files and the talk files are next, on a clean scratch.
+- The new stills go to pipeline/look/bench/shop_pass63/ (nothing in shop_pass62 is rewritten).
+- Free disk 4,824 MB.
+
+## 3:40 PM MT, Dec 6 — B1845 taken; a local commit read on a scratch, one row red, not pushed
+
+- STATED by the lead (B1845): the name on every grid tile is taken back (kit/13-SHOP.md line 31 stands), the strike is one pen line from the old figure's lower left to its upper right, no thicker than half a digit's stroke; two faces are bundled; the nought goes back to a digit.
+- Built in a local commit 9d8902e130a0392298e712be5d58474bc88330d2 (NOT pushed): no name row in the grid, the picture over the tile's whole place above the price (nominal 80.1 canvas px, drawn height 60.0; was 49.4 and 37.1 with the names; MEASURED by arithmetic from the drawer's numbers), the one-line strike (MEASURED by the row 0.37 of a digit's stroke in the grid, 0.39 on the opened tile), the still tool waits out the caption's plate.
+- MEASURED on the scratch 9552f203a0b14454af77e73c6836e2b5b2f1e9f8 (7a3d739b + that commit), clean tree: tsc 0; the shop's files 673 of 674, 253.37 s, ONE RED: tests/shop.flow3d "runs the full lifecycle" expected the drawn texts to include '$50' and the commit types the nought as a capital O ('$5O'). The row is right and the commit is wrong against B1845 (6) (the nought goes back to a digit), so the commit is not pushed as it is. The night files and the talk files were stopped by me once the red was read; no count from them.
+- Mend under way in a third tree: the two bundled faces (Lekton Bold, SIL OFL 1.1, 113,684 bytes; Permanent Marker Regular, Apache 2.0, 74,632 bytes; each licence's text beside it in src/shop/type/), the card's first draw waiting for both, the nought typed as a digit again. Rows first.
+- Free disk 3,526 MB.
+
+## 3:59 PM MT, Dec 6 — the two bundled faces built in a third tree, rows green there, not yet committed
+
+- Built (uncommitted, tree wt-dev on the scratch 9552f203): src/shop/type/ with Lekton-Bold.ttf (113,684 bytes, SIL OFL 1.1, Lekton-OFL.txt) and PermanentMarker-Regular.ttf (74,632 bytes, Apache 2.0, PermanentMarker-LICENSE.txt), 188,316 bytes of type the page loads; src/shop/type.ts (the page's FontFace for both, from the build's own files); the card's one draw site waits for both; tests/shop.type.test.ts, 5 rows.
+- MEASURED: the waiting row is red without the wait (the card drawn once, 11 words, while the faces are on their way) and green with it. tests/shop.type 5 of 5; tests/shop.print 29 of 31 with 2 expected failures (the measure reads 3 px under a still's pixels for the outlined figures of a price and a struck price: 12 by the measure, 15 in a probe still; it reads the glyph's own size and its outline, the still shows the browser's whole-pixel setting and soft edge).
+- MEASURED in a probe still of that tree (not a proof): the page says both faces loaded ("Shop Typewriter" bold normal, "Shop Pen" bold italic); the F of a tab 14 px high, stem 4; a plain price's 1 15 high, stem 3; its nought 13 high, sides 2 and 3, inside 3 px; OWNED's capital 14, stems 3.
+- The nought is typed as a digit again ("$10"); tests/shop.draw3d is back to its text at be7046b9.
+- STILL DIFFERS: the typed nought's sides are 2 to 3 px beside the other digits' 3 to 4 (the outline is left off it so its inside stays 3 px). Typing the price larger (0.042 of the card's width) gives it the outline and 3 px inside, and moves pins in tests/shop.card-layout and tests/shop.card-rest; not done.
+- Free disk 3450 MB.
+
+## 4:20 PM MT, Dec 6 — e9f78d7b read whole on its scratch and pushed; the price's size stays; the plate set's stills wait out a line (not yet committed)
+
+- MEASURED on the scratch 65d9ed133a58d82b21c895708169c96f1f8133f2 (7a3d739b + e9f78d7b6d221efd323276ede612092e64fa23cc), clean tree before and after: tsc 0; the shop's files 681 pass + 2 expected failures of 683, 0 failed, 256.22 s; the three night files 23 of 23, 133.88 s; tests/talk* 167 of 168, 299.95 s, the one red tests/talk.siren "a night in which no siren is due" seed 3 (96388 for 96524), the row that was red on the scratch of be7046b9 too.
+- The count's names checked (vitest list on d79e80b6 and on 65d9ed13): 674 to 683 is 4 names gone and 13 new. Gone, all tests/shop.print: "every kind of print ... agrees with the pixels of a still within 1 px"; "the plain 0 of a price has an open inside ..."; "the plain 0's inside agrees ... carries a mark"; "the strike of a struck price leaves the middle third of each digit bare" (B1845, 4, changes that row). New: 8 in tests/shop.print (the first of the gone split into "every kind of print is on the card ..." and four "agrees with the pixels" rows for tab, price, struck price in the grid, OWNED in the grid, two of them expected failures; the nought's two rows reworded; the strike's row as B1845, 4, has it) and the 5 of tests/shop.type.
+- B1871 (1), the price at 0.042 of the card's width: MEASURED again, four rows red. Two are rows of fit: tests/shop.card-layout "verifies Grid View text, badges, icons, and repriced prices stay inside safe margins" (film, lighter's "$10" bottom 304.24 past the tile's 301.96) and tests/shop.card-layout "the card's lower band carries the coffee ring and one rule and nothing else" (film, Buy it again: the lower row's prices '$8', '$10', '$10', '$10' reach into the band). Two are pins of size in tests/shop.card-rest (the lying card's least print 9.39 / 5.50 px, the held card's print). So by the lead's call the price stays at 0.0315 and the nought stands as it is.
+- Built, not yet committed: the plate set's stills are drawn at a tick with no caption (the take is made ten seconds longer, up to nine times, until one is found); NO MONEY and TABLE'S FULL as fixtures, set by the still tool through window.vrPokerShop.plateForStill for one draw and named so in the record (not through the ?shopbench=1 override, whose page also lays the showcase of props on the felt). tests/shop.still 3 of 3. A probe of that tree (not a proof): 10 plate stills, no caption up in any.
+- Free disk 3,396 MB.
+
+## 4:38 PM MT, Dec 6 — 162f002e read whole on its scratch and pushed; the proofs of shop_pass63 drawn from that scratch
+
+- MEASURED on the scratch 29e8d16317d829a1d24b71ac85dee2a1d31528fc (7a3d739b + 162f002ebbe73857b021f604c05f22cd8b417ce2), clean tree before and after: tsc 0; the shop's files 684 pass + 2 expected failures of 686, 0 failed, 254.28 s (683 to 686: the three rows of the new tests/shop.still); the three night files 23 of 23, 133.71 s; tests/talk* 167 of 168, 297.60 s, the one red the siren's seed 3 row as before.
+- Proofs, pipeline/look/bench/shop_pass63/: 31 stills from that scratch with the tree clean (each record: commit 29e8d163, changes 0), the tool's three summaries (no caption up in any still, no error, both faces loaded on the page). All through the reading lens (28.2156 degrees upright, 25 px to a degree at the middle, 1280 x 720, rough tier): the three tabs, the 18 opened tiles, the 10 of the plate set (ORDERED, ORDERED x2, OWNED and OWNED x2 in the grid and on the opened tile, SHORT in the grid and on the opened tile, and the two fixtures NO MONEY and TABLE'S FULL, whose words the still tool gives the drawer). 29 are JPEG q90 4:4:4; two stay PNG with the px counted in them beside the measure (.pixels.json): the Buy it again tab (a tab's F 14 px high, stem 4; a price's 1 15 high, stem 3; its nought 13 high, sides 2 and 3, inside 3; a struck price's 1 15 high) and the OWNED grid (O 15 high, W N E D 14, strokes 3).
+- The seat's stills (70 degrees) of the card set are not committed: they show the men's heads, and the scratch's heads are 4f4646b9, not the heads' tip (b3390463 by ls-remote). No committed still shows a head.
+- 8.99 MB added (PNG 2.53 MB). Free disk 3,341 MB before the commit.
+
+## 5:05 PM MT, Dec 6 — 0ba5ff2c read whole on its scratch and pushed (no face of the device under src/shop); the paper trial's first numbers (no proof)
+
+- MEASURED on the scratch 6b568fcf6097a1c5a3d69a23761758eca8269ea7 (7a3d739b + 0ba5ff2c7c3d3d79839e2ceb2a4f245b643769af), clean tree before and after, the shop's files and the night files side by side (so the times are longer than alone): tsc 0; the shop's files 687 pass + 2 expected failures of 689, 0 failed, 389.68 s; the three night files 23 of 23, 187.98 s; tests/talk* 167 of 168, 355.69 s, the one red the same as on the three scratches before it (tests/talk.siren "a night in which no siren is due...", seed 3, last tick 96388 for 96524; not the shop's).
+- The count's names checked (vitest list on 65d9ed13 and on 6b568fcf): 683 to 689 is no name gone and 6 new, 3 of tests/shop.still (in 162f002e, named at 4:38 PM) and 3 of this commit: tests/shop.type "no face of the device anywhere in the shop (B1871, 3): every type asked for under src/shop is one of the two bundled families and no other family is named"; tests/shop.labels "every line of a label asks for the bundled typewriter face and names no other" and "a label made while the faces are on their way is drawn again when they are in, with the width its letters were asked at; one made after is drawn once". Each was seen red first (the stacks named 'Courier New', monospace, Georgia, serif; src/shop/props3d.ts named 'Courier New'; the redraw switched off).
+- What changed beside the rows: the card's two stacks name the bundled family alone ('Shop Typewriter', 'Shop Pen'); the label of a model is drawn in 'Shop Typewriter'; src/shop/typeface.ts holds the names and the loader, src/shop/type.ts the two files' addresses. In two tests' own helpers the word that tells the pen's font string from the typewriter's is now "Shop Pen" where it was "Georgia" (tests/shop.print line 78, tests/shop.card-layout line 115): no expected number in either file moved. STATED by the code: if a face cannot be had the browser's own default face draws (shopFacesFailed says why); there is no named fallback any more.
+- MEASURED in a probe (4 close stills, tree with changes, not proofs): the page says both faces loaded; the labels of tonic, whiskey, beer and extinguisher are drawn.
+- The shop's bench tool drawtime.ts could not start under tsx since e9f78d7b (the card's drawer reads its faces as Vite does, `.ttf?url`): MEASURED, it starts again with the hook beside it (pipeline/look/bench/shop_tools/ttf-hook.mjs; the command is in the tool's head). MEASURED under tsx on the scratch: src/shop/index.ts, src/shop/system.ts, src/talk/index.ts, src/hands/moves.ts, src/scenes/sal/puppet/night.ts and src/sound/index.ts load without it.
+- The still tool: `--tabs 1,3` (the card set draws those tabs only) and `--lamp-out` (one pull of the lamp's chain before the card is taken up; the picture's name says lamp-out); each card still's record now says the lamp at the take's end (on, level, pulls).
+- THE PAPER TRIAL (B1845, 7), numbers only, from stills of a tree with changes (not proofs), through the reading lens at 25 px a degree from the place of the player's eyes, the lamp on (the record says on, level 1). "Core" is the darkest quarter of a print's ink pixels; "all" is every ink pixel with its soft edge.
+  - The paper as pushed (#c4b28d, tile #c2b08b, tab #b9a580), rough tier: a tile's paper seen 123,84,45, black print 3.14 to 1 core, 2.46 all; an unlit tab's paper 114,76,39, 2.78 core, 2.24 all. The same card lying on the felt under the lamp: paper seen 241,205,163, 0.3% of its pixels with red at 250 or more.
+  - A lighter paper (#f0e6cf, tile #eee3cc, tab #e3d5bc; uncommitted), rough tier: a tile's paper seen 160,123,86, 5.44 to 1 core, 3.42 all; an unlit tab's paper 151,112,76, 4.73 core, 3.10 all. The same card lying on the felt under the lamp: paper seen 251,224,205, 47.9% of its pixels with red at 250 or more (src/shop/card.ts says the palette was set to keep red under 245 there).
+  - The lighter paper, film tier at 25 px a degree: the paper seen the same, 160,123,86 and 151,112,76; the print's core seen 67,46,28, 3.35 to 1 on a tile and 2.97 on a tab. The whole film picture is softer at 25 px a degree than the rough one (its own seat lens holds 38.9 px a degree); a film still at 38.9 is being drawn.
+  - The lighter paper with the lamp out (record: on false, level 0, pulls 1), rough tier: paper seen 42,26,13, print 1.25 to 1.
+  - STILL DIFFERS / not decided: the bar (4.5 to 1 on both tiers) is met by the core on the rough tier and not on the film tier at 25 px a degree; the lighter paper puts red at its ceiling on about half the card when it lies under the lamp. The card's face takes nothing of the room's own light (envMapIntensity 0 since B980, 2b): a trial of the pushed paper with that light back is next.
+- Free disk 3,308 MB.
+
+## 5:17 PM MT, Dec 6 — the paper trial's second way (the card's own light), the film still's doubled print, the corner the approved pictures draw (B1908, 5), the measure's 3 px
+
+- All numbers here are from stills of trees with changes (not proofs) unless a scratch is named; reading lens 28.2156 degrees upright, 25 px to a degree at the middle, 1280 x 720, the lamp on at level 1 unless said.
+- THE PAPER TRIAL, second way (uncommitted; saved outside the repo): the pushed paper (#c4b28d) kept, and the held card's face given its own picture again as light, 0.16 of it, only while the card is lifted (0 at 0.03 m above the felt, whole at 0.20 m), times the lamp's level. MEASURED, rough tier: a tile's paper seen 157,119,79, black print 5.16 to 1 core, 3.30 all; an unlit tab's paper 149,109,69, 4.53 core, 3.02 all. The same card lying on the felt under the lamp: 241,205,163 and 0.3% of its pixels with red at 250 or more, as pushed. With the lamp out: paper seen 27,13,4, print 1.11 to 1. (At 0.40 of its picture: 7.96 and 7.04 core.)
+- Side by side, MEASURED (core, tile / tab; red at the ceiling when lying under the lamp; lamp out): pushed 3.14 / 2.78; 0.3%; not drawn. Lighter paper 5.44 / 4.73; 47.9%; 1.25 to 1 (42,26,13). Own light 5.16 / 4.53; 0.3%; 1.11 to 1 (27,13,4).
+- The film tier, lighter paper, at 25 and at 38.9 px a degree: the paper seen the same as on the rough tier; the print's core seen 64 to 67, 44 to 46, 26 to 28, so 3.35 to 3.48 to 1 on a tile and 2.97 to 3.03 on a tab. NOT MET on the film tier by either way. MEASURED in the film still: the held card's print is drawn twice, a little apart, while the things on the felt are sharp in the same still. Cause UNKNOWN (not looked into yet); it thins the core of every stroke, so the film tier's number is not the paper's alone.
+- Correction to the 5:05 PM section: there is no light of the room for the card to take back. MEASURED by reading: the game sets no scene.environment (src/world/lights.ts has HemisphereLights only), so the card's envMapIntensity changes nothing. The trial named as next there was not run; the second way above took its place.
+- Pins the lighter paper would move, MEASURED by reading, none moved: tests/shop.props3d.audit holds every channel of the card's palette under 245; tests/shop.flow3d and tests/shop.draw3d hold the struck figure's fill by its hex. The second way moves no pin MEASURED so far (the shop's files not yet run whole on it).
+- Not decided, the lead's to say: (a) the lighter paper, (b) the pushed paper with its own light when lifted, (c) neither. Nothing of the trial is on the branch.
+- B1908 (5), THE HOUSE CARD'S CORNER. MEASURED on /tmp copies of all 15 approved files: none shows the house card. T's numbered key has 26 things and it is not one; kit/13-SHOP.md line 29 STATES the card "covers nothing in T's numbered key". So the approved pictures draw no radius for it, and no row on a radius was written. The nearest drawn card, MEASURED at 6x on a copy of V1 (the middle card of the player's five, crop 1250,1360 to 1480,1505): the card is 188 px wide and its outline leaves the straight edge 5 to 7 px from each side of a corner, about 2.0 mm (1.7 to 2.4) on a 63.5 mm playing card; in H5 the front card about 9 px on 297, about 1.9 mm (rough). Those are playing cards, not the house card (0.19 by 0.125 m, 1.6 mm thick). The card is not rounded.
+- THE MEASURE'S 3 px (the 2 expected failures of tests/shop.print: "price" and "struck price in the grid"; the measure says 11.9 and 12.0 where a still holds 15). MEASURED on the pushed proof card.tab1.buy-it-again.read-fov28.2.rough.png by its ink map: the "$" 17 px high, the "1" 15 (rows 321 to 335, stem 3 to 4), the "0" 13. MEASURED from the face's own file (fontTools, Lekton Bold): 1 is 0.635 of the em high, 0 0.654, $ 0.817, F 0.655, O 0.675. The price is drawn at 16 canvas px with an outline of max(0.7, 0.065 of the size) and round joins; the card in the still is about 1.10 px to a canvas px across and 1.074 up. So the glyph alone is 10.9 px and with its outline 13.1; the still holds 15. The rest is the canvas setting each stroke on whole pixels before the card is drawn smaller, and the count taking a pixel as ink at about a quarter covered: about 1 px on a plain glyph, 2.7 on the outlined 1. NOT MENDED. The rows stay as expected failures, not weakened.
+- Free disk 3192 MB.
+
+## 5:53 PM MT, Dec 6 — the tonic's label a crown (pushed de9ceda6); the paper by the lifted card's own light (B1917): the branch as pushed read by the row's method, and the trial's steps
+
+- Free disk 3170 MB. Heads on the scratch 4f4646b9; no proof here shows a man's head.
+- de9ceda6 pushed 5:42 PM MT. MEASURED on the clean scratch a03b9acb (7a3d739b + de9ceda6): tsc 0; the shop's files 689 passed and 2 expected failures of 691, 381.48 s; names 690 to 691, none gone, 1 new (tests/shop.print "no print under the bar inside a thing's picture: ..."); the three whole-night files 23 of 23, 202.49 s; tests/talk* 167 of 168, 369.50 s, the one red tests/talk.siren "a night in which no siren is due" seed 3, 96388 for 96524 (STATED by the talk's builder 5:54 PM MT: the night moved with the shop's 5e2c4150, the row's number with the joiner's 5285fa7f1, which the scratch base 7a3d739b does not hold; the lead's B1917, 7 gives the row to the talk's builder).
+- A pin of the shop's own moved in de9ceda6, its reason in the file's head: tests/shop.type's floor of font strings asked, "more than 15" to "more than 14" (the tonic's label no longer asks one).
+- shop_pass64 (from a03b9acb, clean, rough, read lens 25 px a degree, JPEG q90 4:4:4): the tonic's opened tile and the Bad ideas grid. The label carries a dark crown and no word.
+- shop_paper (lossless cuts from a03b9acb, clean): the branch as pushed, read by tests/shop.paper's method (the same numbers by the row's own count and by the script). Core / all ink: rough (read lens) tile 3.14 / 2.46, tab 2.78 / 2.24; film (the eyes' own still, 2720 x 1530) tile 3.08 / 2.38, tab 2.72 / 2.22. Red at 250 or more: the card in the hand 0.00% rough (10 of 207,746 px by the script's corners), 0.00% film (0 of 120,120); lying under the lamp 0.23% (the still a JPEG; the cut is its pixels as decoded). NOT MET: four cores under 4.5.
+- The trial's steps, MEASURED on trees with changes (not proofs), film, the eyes' own still, core / all ink / red at 250 or more in the hand: own light 0.16 tile 4.96 / 3.16, tab 4.35 / 2.97, 0.00%; 0.18 tile 5.21 / 3.24, tab 4.57 / 3.05, 0.00%; 0.20 tile 5.41 / 3.31, tab 4.77 / 3.14, 0.00%. Rough at 0.16 (5:17 PM MT section): tile 5.16 / 3.30, tab 4.53 / 3.02. Taken: 0.18, the first step at which the film's tab reads 4.5; the ink is not touched. Rough at 0.18 and the proofs from a clean tree: next.
+- Rule 5, MEASURED: for about 10 s at 5:48 PM MT four still processes were alive on this machine. Two film runs had written their eyes' stills and were drawing the narrow still after them; two more were started before the first two were seen ended. The first two were ended by their pids at once. The tool gets --eyes-only so that a film run ends with its eyes' still.
+
+## 6:07 PM MT, Dec 6 — the own light at 0.18 from a clean scratch; five of the shop's rows against it as first built; the scratch base moved to next19 (B1940)
+
+- Free disk 3062 MB. No picture of this section shows a man's head.
+- Own light 0.18, built first with the material's emissive colour and emissiveMap (83a153ee, never pushed), MEASURED from the clean scratch 4ed97129 (7a3d739b + 83a153ee), core / all ink: rough (read lens) tile 5.44 / 3.40, tab 4.77 / 3.09; film (the eyes' own still) tile 5.21 / 3.24, tab 4.57 / 3.05; red at 250 or more in the hand 0.00% rough (10 of 207,746 px) and film (0 of 120,120); lying under the lamp 0.21% (12 of 5,832, the still a PNG). Lamp out, rough: paper seen 27,13,4.
+- The shop's files on 4ed97129: 683 passed, 7 failed, 4 expected failures of 694, 509.34 s. Two timeouts in a run beside three still processes (tests/shop.guard "the still-head night of seed 1 ...", tests/shop.engine-integration "completes a 2-night full-engine playthrough ..."); read again alone on the dev tree both pass. Five rows of the shop's own that read the card's material: tests/shop.draw3d "creates house card mesh ..." and tests/shop.tier-switch "produces identical ?lamp=0 and lampLevel ... responses" (emissive colour 0), tests/shop.pbr-and-budget "enforces ?lamp=0 emissive discipline ...", tests/shop.props-integration "... zero unintended emissive materials at ?lamp=0" and tests/shop.props3d.audit "audits all 18 mounted props and house card ..." (no emissiveMap). 83a153ee is not pushed.
+- Built again (7212925e, not pushed until its scratch reads clean): the same light as one number in the card's own shader, the face's drawn colour times it added to the light the face gives; the material's emissive colour stays black and it has no emissiveMap. The five rows are untouched. STATED to the lead 6:03 PM MT: this keeps those rows' letter, and their aim with the lamp out; in the hand with the lamp on the card does give light the five rows cannot see. A new row (tests/shop.paper) reads the number in the built scene: 0 lying, 0 with the lamp out, the whole in the hand with the lamp on. Dev read of the five files, the paper's, the guard's and the engine-integration's: 31 passed and 2 expected failures of 33, 66.45 s. Its stills are not yet drawn.
+- B1940: 7a3d739b was the shop's own local scratch base, never pushed (a line of local scratch merges over the join's a06ad906 with the heads' 4f4646b9, the sound's 4545fdd4, the shop's 92ca8031 and the table's 0e33b7f5); 4b145e7d was 7a3d739b with the shop's 9c27150d. From 6:05 PM MT the scratch stands on agent/whole-game-scratch-next19 81685149: dc3271d4 = 81685149 + 7212925e, merge clean; it holds the heads' b09bcdfe.
+- The corners at 6 mm (B1917, 6): drawn as a trial on a tree with changes, not committed: the card's shape a rounded plate of the same size and thickness, the picture unchanged. By arithmetic the outer frame line (3.8 mm in, radius 3.4 mm) clears the rounded edge by 3.8 mm on the corner's diagonal. Stills sent to the lead (6 mm beside square, in the hand, rough, read lens); the hands' row was not read on it.
+
+## 6:17 PM MT, Dec 6 — B1953: the shader's number is dropped; the own light stays on the material; the five rows reworded and seen failing first
+
+- Free disk 3041 MB. No picture of this section shows a man's head.
+- B1953 (1): 7212925e (the light as a number in the card's own shader) is dropped and is on no branch. The plain way stands: the material's own light, its map the card's own picture, its strength set at each draw by cardOwnLight(height over the felt, the lamp's level): 0 at lamp 0, 0 where the card lies, 0.18 times the lamp's level in the hand.
+- B1953 (2), the five rows reworded, each with B1953 and its reason in its file's head: tests/shop.draw3d "creates house card mesh with physical dimensions, PBR materials, bumped grid price ratio, and resting-hand clearance"; tests/shop.tier-switch "produces identical ?lamp=0 and lampLevel = 0, 0.5, 1 material & lighting responses before and after every film <-> rough tier switch"; tests/shop.pbr-and-budget "enforces ?lamp=0 emissive discipline across all 18 props, all House Card poses, and active pyrotechnic/boombox shop states"; tests/shop.props-integration "verifies film vs rough parity ... and zero unintended emissive materials at ?lamp=0"; tests/shop.props3d.audit "audits all 18 mounted props and house card across both rough and film tiers with matching world placement bounds". What each now holds of the house card's one lit material: its own light is nothing (strength 0) as built, where it lies, and at lamp 0 in every pose; the map of that light is the face's own picture and nothing else; in the hand with the lamp on (tier-switch) it is the rule's number and no more than 0.18 times the lamp's level. Every other material in those rows is read as before (black emissive, no emissiveMap).
+- MEASURED 6:16 PM MT on a dev tree made faulty on purpose (the light given at 0.18 whatever the lamp and the height): those five files, 5 failed and 18 passed of 23, the five failed being the five rows named, each on the card's light (for one: "cycle 0 (film) lamp=0 held=false: the card gives light of its own: expected 0.18 to be +0"). MEASURED 6:17 PM MT on the right tree: the five files and tests/shop.paper, 26 passed and 2 expected failures of 28 (the two rows of tests/shop.paper that read the cuts, which are still cuts of the branch as pushed); tsc printed no error.
+- The sixth row (tests/shop.paper): CARD_OWN_LIGHT more than 0 and no more than 0.18; cardOwnLight no more than 0.18 at every height to 2 m and every lamp level to 2; red at 250 or more under 2% of the card in the hand in the rough and the film cut.
+- Not pushed: nothing of the own light goes to the branch before the lead has looked at the sheet by lot (B1953, 4).
+- B1953 (3) and (6): the chain on 45389d12 (next19 81685149 + 83a153ee) was running while the faulty-tree reading above ran beside it; one timeout is seen in it so far (tests/shop.engine-integration "completes a 2-night full-engine playthrough ...", 70 s). The two timeout rows are read alone, with nothing beside them, after the chain ends; no timeout is lengthened.
