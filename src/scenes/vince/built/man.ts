@@ -14,7 +14,7 @@ import type { Face, Performance } from "../../../faces/types";
 import { VINCE } from "../character";
 import { attachVinceProps, type VinceSeatProps } from "../puppet/props";
 import { faceBodyOf, frameOf, poseOf } from "../../sal/puppet/pose";
-import { enteredOf, HOME_PERFORMANCE, performanceAt, playedFor, type Now } from "./played";
+import { enteredBeforeOf, enteredOf, HOME_PERFORMANCE, performanceAt, playedFor, type Now } from "./played";
 import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../../men/drawn";
 import { faceRowWorld, withBodyBreath } from "../../men/facerow";
 import { yawKeptIn } from "../../men/lookhold";
@@ -368,9 +368,9 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
       // (src/faces/live.ts, seatHeadYawBounds), and the sip's own steps turn the mount, so on the later steps the
       // reader let the look's turn out and drew it back in while the taking-off (src/scenes/men/sip.ts) was not on.
       // The look is still read on each step's pose; the clip's step is written again before anything is read.
-      let held: { lo: number; hi: number; weight: number } | null = null;
-      if (!o.face && sips.has(now.name) && now.step > 0) {
-        pose(now.name, 0);
+      // (`boundOn`: the bound on the first step of the sip `name`; it leaves his bones in that step's pose.)
+      const boundOn = (name: string): { lo: number; hi: number; weight: number } | null => {
+        pose(name, 0);
         root.updateMatrixWorld(true);
         if (head.eyes.left && head.eyes.right) {
           _v.copy(head.eyes.left.getWorldPosition(_a)).add(head.eyes.right.getWorldPosition(_b)).multiplyScalar(0.5);
@@ -378,11 +378,15 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
           body.mount.getWorldPosition(_v);
         }
         body.mount.getWorldQuaternion(_want);
-        held = seatHeadYawBounds({
+        return seatHeadYawBounds({
           eyes: [_v.x, _v.y, _v.z],
           forward: _a.set(0, 0, 1).applyQuaternion(_want).toArray(),
           up: _b.set(0, 1, 0).applyQuaternion(_want).toArray(),
         });
+      };
+      let held: { lo: number; hi: number; weight: number } | null = null;
+      if (!o.face && sips.has(now.name) && now.step > 0) {
+        held = boundOn(now.name);
         poseDrawn(drawn);
         root.updateMatrixWorld(true);
       }
@@ -398,9 +402,25 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
           // Read on the pose of that step, not on the pose of the step being drawn (the lead's B2500 (2);
           // tests/men.pacebefore): a sip turns the mount, and on the sip's later poses the faces' reader answered
           // for the tick before it with a turn that tick never had. The step being drawn is written again after.
-          poseDrawn(entered.before);
+          // A cut out of an action whose own pace was still on (the lead's B2527 (2); tests/men.pacebefore, the
+          // second row): that step was itself drawn with a pace, so it is read with that action's pace laid on
+          // it (its own `before` on its own entered pose, its band at the step of the cut, the bound and the
+          // taking-off of a sip as the sip laid them), one level deep and no deeper (`enteredBeforeAt`).
+          const was = entered.before;
+          const cameIn = enteredBeforeOf(s, k, names);
+          let paceWas: Pace | null = null;
+          let heldWas: { lo: number; hi: number; weight: number } | null = null;
+          if (cameIn) {
+            const wasSip = was.as === "PLAYS" && sips.has(was.name);
+            if (wasSip && was.step > 0) heldWas = boundOn(was.name);
+            poseDrawn(cameIn.before);
+            root.updateMatrixWorld(true);
+            const at = Math.min(lookTickBefore(s), lookTickBefore({ actionSince: cameIn.since, lookSince: s.lookSince }));
+            paceWas = { before: faceOf(at, wasSip ? 0 : lookOffsAt(sips, cameIn.before, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince), heldWas).shoulders.yaw, band: cameIn.band, sip: wasSip };
+          }
+          poseDrawn(was);
           root.updateMatrixWorld(true);
-          const before = faceOf(lookTickBefore(s), sip ? 0 : lookOffsAt(sips, entered.before, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince), held).shoulders.yaw;
+          const before = faceOf(lookTickBefore(s), sip ? 0 : lookOffsAt(sips, was, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince), held ?? heldWas, paceWas).shoulders.yaw;
           poseDrawn(drawn);
           root.updateMatrixWorld(true);
           pace = { before, band, sip };

@@ -2,7 +2,7 @@
 // No three.js here so Node tools and tests can read it directly. Mirrors src/scenes/sal/built/played.ts.
 import type { ManState } from "../../../core/world";
 import { ACTIONS, LOOK_ACTIONS, LOOK_VARIANTS } from "../../sal/puppet/actions";
-import { clipStepsOf, drawnAt, enteredAt, type Book, type Drawn } from "../../men/drawn";
+import { clipStepsOf, drawnAt, enteredAt, enteredBeforeAt, type Book, type Drawn } from "../../men/drawn";
 import { laughOnBeats } from "../../men/laughs";
 import { PUSH_STEPS } from "../../men/pushsteps";
 import type { SipRow } from "../../men/sip";
@@ -169,6 +169,9 @@ export const performanceAt = (s: Readonly<ManState>, tick: number, k: number, na
 
 /** How he came into the performance he is in: the pose before it and its first drawn step (src/scenes/men/drawn.ts, `enteredAt`). */
 export const enteredOf = (s: Readonly<ManState>, k: number, names: ReadonlySet<string>): { step: number; before: Drawn } | null => enteredAt(BOOK, s, k, names);
+
+/** How he came into the action before the one he is doing, where that action's pace was still on at the cut (src/scenes/men/drawn.ts, `enteredBeforeAt`; the lead's B2527 (2)). */
+export const enteredBeforeOf = (s: Readonly<ManState>, k: number, names: ReadonlySet<string>): { since: number; band: number; before: Drawn; known: boolean } | null => enteredBeforeAt(BOOK, s, k, names);
 
 /** The puppet steps of the performance drawn for the action just written on his slice (the puppet's `clipSteps`); null where none is. */
 export const clipSteps = (s: Readonly<ManState>, k: number): number | null => clipStepsOf(BOOK, s, k, CLIP_NAMES);

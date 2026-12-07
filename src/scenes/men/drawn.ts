@@ -642,6 +642,41 @@ export const enteredAt = (book: Book, s: Readonly<ManState>, k: number, names: R
   return { step: 0, before: from };
 };
 
+/**
+ * How he came into the action BEFORE the one he is doing, for the pace of the look's turn of his shoulders (the
+ * lead's B2527 (2), Dec 7, 2026: "on a cut out of an action whose own pace was still on, before is read with that
+ * action's pace laid on it (its own before on its own entered pose, its band at the step of the cut), one level
+ * deep, the drawer keeping nothing"): that action's first tick, the band of its pace on its last drawn step
+ * (`shouldersBandAt`), and the pose he was in on the puppet step before it was first drawn, found as `enteredAt`
+ * finds it for the action he is doing. Null with no start before this one, and where that action's pace was over
+ * by the cut (from its step 34 nothing is paced and nothing of it is read). One level and no deeper: the pace the
+ * action before that one may have had is not read.
+ *
+ * WHERE THE SLICE'S CHAIN ENDS, AN ASSUMPTION AND A TRIAL (the lead's B2549 (2), (3)): the puppet keeps in `befores`
+ * the starts under 9 puppet steps before the action's and the one before those (src/core/world.ts), and the pace
+ * lasts 34 steps, so on a cut at steps 9 to 33 of the action before the slice does not hold the start it was
+ * entered from. There the pose is TAKEN AS HIS HOME POSE and `known` is false. True where he sat at rest before
+ * the action before; not true where that action was itself entered from another over 9 steps earlier. The count
+ * of the three nights is in tests/men.pacebefore.test.ts.
+ */
+export const enteredBeforeAt = (book: Book, s: Readonly<ManState>, k: number, names: ReadonlySet<string>): { since: number; band: number; before: Drawn; known: boolean } | null => {
+  const { history, at } = goingOver(book, s, k, names);
+  const prev = history[0];
+  if (!prev) return null;
+  const band = shouldersBandAt(Math.floor((s.actionSince - 1 - prev.since) / k) + 1);
+  if (!(band < SHOULDERS_BAND_MOST_RAD)) return null;
+  const came = history[1];
+  if (!came) return { since: prev.since, band, before: { name: book.home, step: 0, as: "HOLD" }, known: false };
+  const from = at(came, 2, prev.since - k);
+  const row = from.as === "PLAYS" ? (book.sipOf?.(from.name) ?? null) : null;
+  const home = row ? homeOf(row, from.step, prev) : null;
+  if (home && home.length > 0) {
+    const way = homeward(book, from, home, (e) => plainAt(book, prev, prev.since + e * k, k, names));
+    return { since: prev.since, band, before: way.at(home.length - 1), known: true };
+  }
+  return { since: prev.since, band, before: from, known: true };
+};
+
 const mostHome = new WeakMap<Book, number>();
 /** The most drawn steps any sip of the book takes home (0 for a book with no sips): how long after a start the pose before it can still be drawn. */
 const MOST_HOME = (book: Book, names: ReadonlySet<string>): number => {

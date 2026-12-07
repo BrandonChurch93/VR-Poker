@@ -10,7 +10,7 @@ import { applyFace, type Head } from "../../../faces/head";
 import type { Face, FaceWorld, Performance } from "../../../faces/types";
 import { DONNIE } from "../character";
 import { faceBodyOf, frameOf, poseOf } from "../../sal/puppet/pose";
-import { enteredOf, HOME_PERFORMANCE, performanceAt, playedFor, type Now } from "./played";
+import { enteredBeforeOf, enteredOf, HOME_PERFORMANCE, performanceAt, playedFor, type Now } from "./played";
 import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../../men/drawn";
 import { cardOnWay, sinceBodyStep, withShouldersHeld } from "../../men/lookhold";
 import { makePoser } from "../../men/mix";
@@ -357,9 +357,23 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
         // Read on the pose of that step, not on the pose of the step being drawn (the lead's B2500 (2);
         // tests/men.pacebefore, Vince's sip): on the action's later poses the faces' reader answered for the tick
         // before it with a turn that tick never had. The step being drawn is written again after.
-        poseDrawn(entered.before);
+        // A cut out of an action whose own pace was still on (the lead's B2527 (2); tests/men.pacebefore, the
+        // second row, Vince's): that step was itself drawn with a pace, so it is read with that action's pace
+        // laid on it (its own `before` on its own entered pose, its band at the step of the cut, a sip's
+        // taking-off as the sip laid it), one level deep and no deeper (`enteredBeforeAt`).
+        const was = entered.before;
+        const cameIn = enteredBeforeOf(s, k, names);
+        let paceWas: Pace | null = null;
+        if (cameIn) {
+          const wasSip = was.as === "PLAYS" && sips.has(was.name);
+          poseDrawn(cameIn.before);
+          root.updateMatrixWorld(true);
+          const at = Math.min(lookTickBefore(s), lookTickBefore({ actionSince: cameIn.since, lookSince: s.lookSince }));
+          paceWas = { before: faceOf(at, wasSip ? 0 : lookOffAt(sips, cameIn.before)).shoulders.yaw, band: cameIn.band, sip: wasSip };
+        }
+        poseDrawn(was);
         root.updateMatrixWorld(true);
-        const before = faceOf(lookTickBefore(s), sip ? 0 : lookOffAt(sips, entered.before)).shoulders.yaw;
+        const before = faceOf(lookTickBefore(s), sip ? 0 : lookOffAt(sips, was), paceWas).shoulders.yaw;
         poseDrawn(drawn);
         root.updateMatrixWorld(true);
         pace = { before, band, sip };
