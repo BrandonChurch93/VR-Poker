@@ -1369,7 +1369,7 @@
    }
   },
   "rough": {
-   "headSha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+   "headSha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
    "rest": {
     "still": "rough.rest.png",
     "stillSha256": "694e429c2fb3ab147fb98f726ecdafc68531a1711f9da62527f3639f06b28e3b",
@@ -1394,35 +1394,6 @@
      "name": "rest, the look held on the place given",
      "shapes": {}
     },
-    "lightsOnDonnie": [
-     {
-      "kind": "SpotLight",
-      "name": "world.light.man-top-donnie",
-      "strength": 6.2,
-      "colour": "#ffe6c2",
-      "placeM": [
-       0.76,
-       2.51,
-       0
-      ],
-      "castsShadow": false,
-      "seen": true
-     },
-     {
-      "kind": "SpotLight",
-      "name": "world.light.man-fill-donnie",
-      "strength": 1.88,
-      "colour": "#ffe6c2",
-      "placeM": [
-       -0.25,
-       1.27,
-       0
-      ],
-      "castsShadow": false,
-      "seen": true
-     }
-    ],
-    "lightsInAll": 10,
     "check": {
      "eyeball_L": {
       "pupilsMiddlePutThroughTheCameraPx": [
@@ -1457,6 +1428,35 @@
      "besideIsThisPartOfTheMustachesRestWidth": 0.15,
      "mustacheRestWidthMm": 111.25
     },
+    "lightsOnDonnie": [
+     {
+      "kind": "SpotLight",
+      "name": "world.light.man-top-donnie",
+      "strength": 6.2,
+      "colour": "#ffe6c2",
+      "placeM": [
+       0.76,
+       2.51,
+       0
+      ],
+      "castsShadow": false,
+      "seen": true
+     },
+     {
+      "kind": "SpotLight",
+      "name": "world.light.man-fill-donnie",
+      "strength": 1.88,
+      "colour": "#ffe6c2",
+      "placeM": [
+       -0.25,
+       1.27,
+       0
+      ],
+      "castsShadow": false,
+      "seen": true
+     }
+    ],
+    "lightsInAll": 10,
     "columns": {
      "middle": {
       "x": 777,
@@ -1895,7 +1895,7 @@
    },
    "laugh": {
     "still": "rough.laugh.png",
-    "stillSha256": "85f7b22e4160e7843156f5e32f96da91014dfa572457e807e0779064c8224a2d",
+    "stillSha256": "8ec9b23625285c0f59e2c551e8d5215def9b4ac55107273d686fbd05497ce4c8",
     "stillPx": [
      1600,
      900
@@ -1945,35 +1945,6 @@
      },
      "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
     },
-    "lightsOnDonnie": [
-     {
-      "kind": "SpotLight",
-      "name": "world.light.man-top-donnie",
-      "strength": 6.2,
-      "colour": "#ffe6c2",
-      "placeM": [
-       0.76,
-       2.51,
-       0
-      ],
-      "castsShadow": false,
-      "seen": true
-     },
-     {
-      "kind": "SpotLight",
-      "name": "world.light.man-fill-donnie",
-      "strength": 1.88,
-      "colour": "#ffe6c2",
-      "placeM": [
-       -0.25,
-       1.27,
-       0
-      ],
-      "castsShadow": false,
-      "seen": true
-     }
-    ],
-    "lightsInAll": 10,
     "check": {
      "eyeball_L": {
       "pupilsMiddlePutThroughTheCameraPx": [
@@ -2008,6 +1979,35 @@
      "besideIsThisPartOfTheMustachesRestWidth": 0.15,
      "mustacheRestWidthMm": 111.25
     },
+    "lightsOnDonnie": [
+     {
+      "kind": "SpotLight",
+      "name": "world.light.man-top-donnie",
+      "strength": 6.2,
+      "colour": "#ffe6c2",
+      "placeM": [
+       0.76,
+       2.51,
+       0
+      ],
+      "castsShadow": false,
+      "seen": true
+     },
+     {
+      "kind": "SpotLight",
+      "name": "world.light.man-fill-donnie",
+      "strength": 1.88,
+      "colour": "#ffe6c2",
+      "placeM": [
+       -0.25,
+       1.27,
+       0
+      ],
+      "castsShadow": false,
+      "seen": true
+     }
+    ],
+    "lightsInAll": 10,
     "columns": {
      "middle": {
       "x": 772,
@@ -2053,25 +2053,25 @@
        "asPartOfTheMustachesWidth": 0.3286
       },
       "lowerLip": {
-       "rows": 27,
+       "rows": 22,
        "y": [
         591,
-        617
+        612
        ],
-       "lum": 178.8,
+       "lum": 176.2,
        "meanColour": [
-        245,
-        164,
-        134
+        242,
+        161,
+        132
        ],
-       "rowsAsPartOfTheMustachesWidth": 0.1431,
-       "lit": 27
+       "rowsAsPartOfTheMustachesWidth": 0.1166,
+       "lit": 22
       },
       "skinUnderTheLowerLip": {
        "rows": 40,
        "lum": 211.4
       },
-      "lowerLipsLumOverTheSkins": 0.846,
+      "lowerLipsLumOverTheSkins": 0.834,
       "runs": [
        {
         "name": "skin",
@@ -2158,19 +2158,19 @@
         "name": "lowerLip",
         "y": [
          591,
-         617
+         612
         ],
-        "rows": 27,
-        "lum": 178.8
+        "rows": 22,
+        "lum": 176.2
        },
        {
         "name": "skin",
         "y": [
-         618,
+         613,
          698
         ],
-        "rows": 81,
-        "lum": 183.2
+        "rows": 86,
+        "lum": 181.0
        }
       ]
      },
@@ -2218,25 +2218,25 @@
        "asPartOfTheMustachesWidth": 0.3161
       },
       "lowerLip": {
-       "rows": 32,
+       "rows": 26,
        "y": [
         585,
-        616
+        610
        ],
-       "lum": 178.3,
+       "lum": 175.0,
        "meanColour": [
-        243,
-        163,
-        135
+        240,
+        160,
+        133
        ],
-       "rowsAsPartOfTheMustachesWidth": 0.1686,
-       "lit": 32
+       "rowsAsPartOfTheMustachesWidth": 0.137,
+       "lit": 26
       },
       "skinUnderTheLowerLip": {
        "rows": 40,
-       "lum": 198.9
+       "lum": 197.1
       },
-      "lowerLipsLumOverTheSkins": 0.896,
+      "lowerLipsLumOverTheSkins": 0.888,
       "runs": [
        {
         "name": "skin",
@@ -2314,19 +2314,19 @@
         "name": "lowerLip",
         "y": [
          585,
-         616
+         610
         ],
-        "rows": 32,
-        "lum": 178.3
+        "rows": 26,
+        "lum": 175.0
        },
        {
         "name": "skin",
         "y": [
-         617,
+         611,
          698
         ],
-        "rows": 82,
-        "lum": 174.2
+        "rows": 88,
+        "lum": 171.5
        }
       ]
      },
@@ -2341,13 +2341,13 @@
         514,
         524
        ],
-       "lit": 2,
-       "dark": 9,
-       "litOfItsRows": 0.182,
+       "lit": 3,
+       "dark": 8,
+       "litOfItsRows": 0.273,
        "rowsAsPartOfTheMustachesWidth": 0.0591,
-       "litAsPartOfTheMustachesWidth": 0.0107,
-       "lumOfTheLit": 133.6,
-       "lumOfTheDark": 72.6,
+       "litAsPartOfTheMustachesWidth": 0.0161,
+       "lumOfTheLit": 124.6,
+       "lumOfTheDark": 68.3,
        "meanColour": [
         148,
         68,
@@ -2370,25 +2370,25 @@
        "asPartOfTheMustachesWidth": 0.2148
       },
       "lowerLip": {
-       "rows": 22,
+       "rows": 20,
        "y": [
         565,
-        586
+        584
        ],
-       "lum": 195.8,
+       "lum": 197.5,
        "meanColour": [
         250,
-        184,
-        156
+        186,
+        159
        ],
-       "rowsAsPartOfTheMustachesWidth": 0.1182,
-       "lit": 22
+       "rowsAsPartOfTheMustachesWidth": 0.1074,
+       "lit": 20
       },
       "skinUnderTheLowerLip": {
        "rows": 40,
-       "lum": 180.7
+       "lum": 176.4
       },
-      "lowerLipsLumOverTheSkins": 1.084,
+      "lowerLipsLumOverTheSkins": 1.119,
       "runs": [
        {
         "name": "skin",
@@ -2439,19 +2439,19 @@
         "name": "lowerLip",
         "y": [
          565,
-         586
+         584
         ],
-        "rows": 22,
-        "lum": 195.8
+        "rows": 20,
+        "lum": 197.5
        },
        {
         "name": "skin",
         "y": [
-         587,
+         585,
          698
         ],
-        "rows": 112,
-        "lum": 187.7
+        "rows": 114,
+        "lum": 187.4
        }
       ]
      }

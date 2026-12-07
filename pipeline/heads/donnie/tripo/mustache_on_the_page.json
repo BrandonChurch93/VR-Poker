@@ -397,13 +397,13 @@
    }
   },
   "rough": {
-   "headSha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+   "headSha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
    "rest": {
     "tool": "pipeline/heads/donnie/tripo/mustache_on_the_page.py",
     "still": "rough.rest.png",
     "stillSha256": "694e429c2fb3ab147fb98f726ecdafc68531a1711f9da62527f3639f06b28e3b",
     "head": "donnie-head.rough.glb",
-    "headSha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+    "headSha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
     "lipsFrom": "lips_on_the_page.py on that still and this head file",
     "tracedBoxPx": [
      625,
@@ -514,9 +514,9 @@
    "laugh": {
     "tool": "pipeline/heads/donnie/tripo/mustache_on_the_page.py",
     "still": "rough.laugh.png",
-    "stillSha256": "85f7b22e4160e7843156f5e32f96da91014dfa572457e807e0779064c8224a2d",
+    "stillSha256": "8ec9b23625285c0f59e2c551e8d5215def9b4ac55107273d686fbd05497ce4c8",
     "head": "donnie-head.rough.glb",
-    "headSha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+    "headSha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
     "lipsFrom": "lips_on_the_page.py on that still and this head file",
     "tracedBoxPx": [
      621,
