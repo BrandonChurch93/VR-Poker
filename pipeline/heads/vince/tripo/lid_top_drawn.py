@@ -34,6 +34,28 @@ def line(l, top, cols):
     return row
 
 
+def tabs(row):
+    """the stretches of tabColumnsAtMost columns or fewer that leave the line by more than tabLeavesByPx px; the line there is the
+    median of the row over the columns round it, which a stretch that short cannot move"""
+    k = D["tabColumnsAtMost"]; n = len(row); med = np.array([np.median(row[max(0, i - k):min(n, i + k + 1)]) for i in range(n)]); off = np.abs(row - med) > D["tabLeavesByPx"]; found = []; i = 0
+    while i < n:
+        if off[i]:
+            j = i
+            while j + 1 < n and off[j + 1]:
+                j += 1
+            if j - i + 1 <= k:
+                found.append((i, j, float(np.abs(row - med)[i:j + 1].max())))
+            i = j + 1
+        else:
+            i += 1
+    return found
+
+
+def bend(row):
+    """the greatest bend of the line over bendColumns columns: |row[x - k] - 2 row[x] + row[x + k]|, and where"""
+    k = D["bendColumns"]; b = np.abs(row[:-2 * k] - 2 * row[k:-k] + row[2 * k:]); i = int(b.argmax()); return float(b[i]), i + k
+
+
 def shape(row):
     n = len(row); f = max(1, n // 5); mid = row[(n - f) // 2:(n - f) // 2 + f]; ends = np.concatenate([row[:f], row[-f:]])
     return float(np.median(mid)), float(np.mean(ends)) - float(np.median(mid)), int(np.abs(np.diff(row)).max())
@@ -64,17 +86,24 @@ for tier in ("film", "rough"):
                 cut = int(len(cols) * D["endsLeftOut"]); xs = xs[(xs >= cols[cut]) & (xs <= cols[-1 - cut])]; whole = bool(len(xs) == xs[-1] - xs[0] + 1)
                 hm, hr, hs = shape(hrow[xs]); mm, mr_, ms = shape(mrow[xs]); e["bound"] = bool(e["columnsWithHisLine"] >= D["leastShareOfColumnsToBind"] * len(cols) and hs <= D["hisOwnStepAtMostToBindPx"]); n = len(xs); f = max(1, n // 5); dlt = mrow[xs] - hrow[xs]; low = float(np.median(dlt[(n - f) // 2:(n - f) // 2 + f]))
                 at = int(xs[int(np.abs(np.diff(mrow[xs])).argmax())])
+                ht = tabs(hrow[xs]); mt = tabs(mrow[xs]); hb, _ = bend(hrow[xs]); mb, mbi = bend(mrow[xs])
                 e.update({"columns": int(n), "noColumnBetweenThemWithoutALine": whole, "columnsOfHisLineWhereThisHeadHasNone": int((np.isfinite(hrow) & ~np.isfinite(mrow))[cols[cut]:cols[-1 - cut] + 1].sum()),
                           "theHeadsLineLowerThanHisAtTheMiddlePx": round(low, 1), "lowerOverAllColumnsPx": {"mean": round(float(dlt.mean()), 1), "most": int(dlt.max()), "least": int(dlt.min())},
                           "theDomesRisePx": {"his": round(hr, 1), "thisHeads": round(mr_, 1), "ofHis": round(mr_ / hr, 3) if hr > 0 else None},
                           "theTopLinesGreatestStepPx": {"his": hs, "thisHeads": ms, "bar": hs + B["greatestStepOverHisPx"], "thisHeadsAtColumnPx": at},
-                          "columnsWhereTheLineStepsMoreThanHisGreatest": int((np.abs(np.diff(mrow[xs])) > hs).sum())})
+                          "columnsWhereTheLineStepsMoreThanHisGreatest": int((np.abs(np.diff(mrow[xs])) > hs).sum()),
+                          "theTopLinesGreatestBendPx": {"his": round(hb, 1), "thisHeads": round(mb, 1), "bar": round(hb + B["greatestBendOverHisPx"], 1), "thisHeadsAtColumnPx": int(xs[mbi])},
+                          "tabs": {"his": len(ht), "thisHeads": len(mt), "bar": len(ht) + B["tabsOverHis"], "thisHeadsEach": [{"fromColumnPx": int(xs[i]), "toColumnPx": int(xs[j]), "leavesTheLineByPx": round(v, 1)} for i, j, v in mt]}})
                 fails = [] if not e["bound"] else ([] if low <= B["lowerAtTheMiddleAtMostPx"] else ["the top line as drawn %.1f px lower than his at the lid's middle against %.1f" % (low, B["lowerAtTheMiddleAtMostPx"])]) + \
                     ([] if -low <= B["higherAtTheMiddleAtMostPx"] else ["the top line as drawn %.1f px higher than his at the lid's middle against %.1f" % (-low, B["higherAtTheMiddleAtMostPx"])]) + \
                     ([] if hr <= 0 or mr_ / hr >= B["riseAtLeastOfHis"] else ["the dome's rise as drawn %.3f of his against %.1f" % (mr_ / hr, B["riseAtLeastOfHis"])]) + \
                     ([] if ms <= hs + B["greatestStepOverHisPx"] else ["the top line as drawn steps %d px between two neighbouring columns against %d (at column %d of the still)" % (ms, hs + B["greatestStepOverHisPx"], at)]) + \
+                    ([] if mb <= hb + B["greatestBendOverHisPx"] else ["the top line as drawn bends %.1f px over %d columns against %.1f (at column %d of the still)" % (mb, D["bendColumns"], hb + B["greatestBendOverHisPx"], xs[mbi])]) + \
+                    ([] if len(mt) <= len(ht) + B["tabsOverHis"] else ["%d tabs on the top line as drawn against %d (%s)" % (len(mt), len(ht) + B["tabsOverHis"], "; ".join("columns %d to %d of the still, %.1f px off the line" % (xs[i], xs[j], v) for i, j, v in mt))]) + \
                     ([] if e["columnsOfHisLineWhereThisHeadHasNone"] <= B["columnsWithoutALineAtMost"] else ["%d columns of his line where this head draws none against %d" % (e["columnsOfHisLineWhereThisHeadHasNone"], B["columnsWithoutALineAtMost"])])
                 e["notMet"] = fails; not_met += ["%s, %s (tick %d), his %s eye: %s" % (tier, name, js["tick"], side, f_) for f_ in fails]
+            else:
+                e["notRead"] = True; e["notMet"] = ["NOT READ: both stills have a line in %d columns, under %d" % (len(xs), D["leastColumns"])]; not_met.append("%s, %s (tick %d), his %s eye: %s" % (tier, name, js["tick"], side, e["notMet"][0]))
             r["eyes"][side] = e
             if over:
                 os.makedirs(over, exist_ok=True); cx, cy = js["balls"][side]["middlePx"]
@@ -87,13 +116,13 @@ for tier in ("film", "rough"):
 res = {"what": D["what"], "commit": commit, "changes": "zero +changes" if str(changes) == "0" else "%s +changes" % changes, "headMirrored": False,
        "ran": "python3 -B pipeline/heads/vince/tripo/lid_top_drawn.py <the work folder no_look.sh and fold_plain.sh drew into> <folder with the pair> <Brandon's file> <out json> <commit> <changes> <the heads' commit drawn on>",
        "theHeadsCommitDrawnOn": gamec, "theStillsDrawnAt": os.environ.get("STILLS_DRAWN_AT", "the commit named here"), "theDrawer": D["theDrawer"], "brandonsFile": {"sha256": K["sha256"], "inGit": False}, "pair": blobs,
-       "numbers": {k: D[k] for k in ("lidFromPx", "lidToPx", "upToPx", "leastContrast", "smoothPx", "leastOpeningPx", "endsLeftOut", "leastColumns", "leastShareOfColumnsToBind", "hisOwnStepAtMostToBindPx")}, "bar": D["bar"], "barNote": D["barNote"], "rows": rows, "met": not not_met, "notMet": not_met}
+       "numbers": {k: D[k] for k in ("lidFromPx", "lidToPx", "upToPx", "leastContrast", "smoothPx", "leastOpeningPx", "endsLeftOut", "leastColumns", "leastShareOfColumnsToBind", "hisOwnStepAtMostToBindPx", "tabColumnsAtMost", "tabLeavesByPx", "bendColumns")}, "bar": D["bar"], "barNote": D["barNote"], "rows": rows, "met": not not_met, "notMet": not_met}
 json.dump(res, open(out, "w"), indent=1); open(out, "a").write("\n")
 for tier in rows:
     for name in rows[tier]:
         for side, e in rows[tier][name]["eyes"].items():
-            print("%-5s %-6s %-5s %s | columns %s (his opening %s, his line %s, this head's %s, his without this head's %s) | lower at the middle %s px (all: %s) | rise %s | greatest step %s | steps over his greatest %s" % (
-                tier, name, side, "bound" if e["bound"] else "read ", e["columns"], e["columnsOfHisOpening"], e["columnsWithHisLine"], e["columnsWithThisHeadsLine"], e.get("columnsOfHisLineWhereThisHeadHasNone"), e.get("theHeadsLineLowerThanHisAtTheMiddlePx"), e.get("lowerOverAllColumnsPx"), e.get("theDomesRisePx"), e.get("theTopLinesGreatestStepPx"), e.get("columnsWhereTheLineStepsMoreThanHisGreatest")))
+            print("%-5s %-6s %-5s %s | columns %s (his opening %s, his line %s, this head's %s, his without this head's %s) | lower at the middle %s px (all: %s) | rise %s | greatest step %s | steps over his greatest %s | bend %s | tabs %s" % (
+                tier, name, side, "bound" if e["bound"] else "read ", e["columns"], e["columnsOfHisOpening"], e["columnsWithHisLine"], e["columnsWithThisHeadsLine"], e.get("columnsOfHisLineWhereThisHeadHasNone"), e.get("theHeadsLineLowerThanHisAtTheMiddlePx"), e.get("lowerOverAllColumnsPx"), e.get("theDomesRisePx"), e.get("theTopLinesGreatestStepPx"), e.get("columnsWhereTheLineStepsMoreThanHisGreatest"), e.get("theTopLinesGreatestBendPx"), {k: v for k, v in (e.get("tabs") or {}).items() if k != "thisHeadsEach"}))
 for l in not_met:
     print("NOT MET:", l)
 print("lid_top_drawn: " + ("met" if not not_met else "NOT MET in %d" % len(not_met)))

@@ -59,6 +59,8 @@ for tier in ("film", "rough"):
                     ([] if hr <= 0 or mr_ / hr >= B["riseAtLeastOfHis"] else ["the dome's rise %.3f of his against %.1f" % (mr_ / hr, B["riseAtLeastOfHis"])]) + \
                     ([] if ms <= hs + B["greatestStepOverHisPx"] else ["the top line's greatest step %d px against %d" % (ms, hs + B["greatestStepOverHisPx"])])
                 e["notMet"] = fails; not_met += ["%s %s %s: %s" % (tier, side, lens["look"], f_) for f_ in fails]
+            else:
+                e["notRead"] = True; e["notMet"] = ["NOT READ: no top line is found in %d columns or more (%d)" % (C["leastColumns"], len(xs))]; not_met.append("%s %s %s: %s" % (tier, side, lens["look"], e["notMet"][0]))
             rows[tier][side][tick] = e
 res = {"what": D["what"], "commit": commit, "changes": "zero +changes" if str(changes) == "0" else "%s +changes" % changes, "headMirrored": False,
        "ran": "python3 -B pipeline/heads/vince/tripo/lid_dome.py <folder with the pair> <Brandon's file> <out json> <commit> <changes>", "brandonsFile": {"sha256": K["sha256"], "inGit": False}, "pair": blobs, "lensesFrom": DS["lensesFrom"],
