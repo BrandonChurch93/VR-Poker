@@ -57,6 +57,25 @@ const normalMips = Object.fromEntries((flag("normalMips", "") || "").split(",").
 const roughMips = Object.fromEntries((flag("roughMips", "") || "").split(",").filter(Boolean).map((x) => x.split("=")));   // --roughMips name=dir,name=dir: hand-made roughness mips for the head of that name (see below)
 const strandTile = Object.fromEntries((flag("strandTile", "") || "").split(",").filter(Boolean).map((x) => x.split("=")));   // --strandTile name=tile.json: kind tl1 (tools/strand_flow_trial.py): AT DRAW TIME ONLY the normal of the head of that name is leaned, after its normal picture, by the tile's slope along the direction of its point row _FLOW (c, metres across the strands) on the surface; the page's own patch of the material runs first and is left as it is; no file of src is touched
 const hisShader = process.argv.includes("--hisShader");   // his file is drawn by the built head's own material as the page patched it, his pictures put in; without it his file keeps its own material, which the page does not patch
+const part = flag("part", "");   // --part normals | noShine | noPlain (B1977 (2), the roll by parts): every draw under the head (the built head's or his file's) is drawn with ONE change in its material's last lines, the page's own patch left as it is. normals: the px's colour is the shading normal itself in the camera's frame (after the normal picture and any strand tile), n * 0.5 + 0.5, written after tone mapping (no light in it). noShine: the sum of light leaves the mirror-like part out (three's totalSpecular). noPlain: it leaves the plain part out (three's totalDiffuse: lamps' and sky's diffuse, with the page's own terms on them)
+if (part && !["normals", "noShine", "noPlain"].includes(part)) throw new Error("--part is normals, noShine or noPlain");
+const putPart = (page) => page.evaluate(({ part }) => {
+  const on = []; const line = "vec3 outgoingLight = totalDiffuse + totalSpecular + totalEmissiveRadiance;";
+  window.__HV.head.traverse((o) => {
+    if (!o.isMesh) return;
+    for (const m of (Array.isArray(o.material) ? o.material : [o.material])) {
+      if (!m || m.__part || !m.isMeshStandardMaterial) continue; m.__part = true; const old = m.onBeforeCompile; const oldKey = m.customProgramCacheKey;
+      m.onBeforeCompile = function (sh, r) {
+        if (old) old.call(this, sh, r);
+        if (part === "normals") { if (!sh.fragmentShader.includes("#include <dithering_fragment>")) throw new Error("the material has no place for the normals' colours"); sh.fragmentShader = sh.fragmentShader.replace("#include <dithering_fragment>", "#include <dithering_fragment>\n  gl_FragColor = vec4(normalize(normal) * 0.5 + 0.5, 1.0);"); }
+        else { if (!sh.fragmentShader.includes(line)) throw new Error("the material's sum of light is not written as three writes it"); sh.fragmentShader = sh.fragmentShader.replace(line, part === "noShine" ? "vec3 outgoingLight = totalDiffuse + totalEmissiveRadiance;" : "vec3 outgoingLight = totalSpecular + totalEmissiveRadiance;"); }
+      };
+      m.customProgramCacheKey = function () { return (oldKey ? oldKey.call(this) : "") + "|part:" + part; };
+      m.needsUpdate = true; on.push({ draw: o.name, material: m.name, hadItsOwnPatch: Boolean(old), visible: o.visible });
+    }
+  });
+  return { how: part, on };
+}, { part });
 const settle = Number(flag("settle", "3"));   // see drawView: how many times more a still is drawn to bring the turn of the head to the one asked
 const onTop = process.argv.includes("--on-top");   // the turn put on top of what the page gives the head at that frame, in place of the head's whole turn in the room
 if (his && /references\/approved|VR-Poker\//.test(path.resolve(his))) throw new Error("--his must be a copy outside the repo");
@@ -271,12 +290,13 @@ try {
       }, { tile });
       tiled.from = strandTile[name]; tiled.sha256 = sha(strandTile[name]); if (!tiled.on.length) throw new Error("no draw of the head carries the point row _FLOW");
     }
+    const parted = part ? await putPart(page) : null;
     for (const cam of (cams.length ? cams : [null])) for (const pose of (face ? ["rest", face.name] : ["rest"]).filter((q) => !posesOnly || posesOnly.includes(q))) {
       if (cam) await page.evaluate(({ place, aim, fov }) => window.vrPoker.setCamera(place, aim, fov), { place, aim: cam.aim, fov: cam.fov });
       const heldOn = await page.evaluate(({ shapes }) => { window.__FACE = shapes; return window.__HELD; }, { shapes: pose === "rest" ? null : face.shapes });
       for (const v of views) {
         const r = await drawView(page, v); const f = cam ? `${out}/${name}.${tier}.${cam.name}.${pose}.${v.name}.png` : `${out}/${name}.${tier}.${v.name}.png`; fs.writeFileSync(f, pngOf(r.url)); delete r.url;
-        record(f, { ...(cam ? { camera: { name: cam.name, placeM: place, aimM: cam.aim, fovDeg: cam.fov } } : {}), roughnessMipsPutOn: folded, normalLevelsPutOn: levelled, strandTilePutOn: tiled, man, head: { file, sha256: sha(file), bytes: fs.statSync(file).size, timesAsked: served }, cameraOfThisStill: cam, pose, faceHeld: pose === "rest" ? null : { ...face, onDraws: heldOn }, view: v, turn: onTop ? "on top of the page's own" : "the head's whole turn in the room", stood, asDrawn: r, pageErrors: errors });
+        record(f, { ...(cam ? { camera: { name: cam.name, placeM: place, aimM: cam.aim, fovDeg: cam.fov } } : {}), roughnessMipsPutOn: folded, normalLevelsPutOn: levelled, strandTilePutOn: tiled, lightPartPutOn: parted, man, head: { file, sha256: sha(file), bytes: fs.statSync(file).size, timesAsked: served }, cameraOfThisStill: cam, pose, faceHeld: pose === "rest" ? null : { ...face, onDraws: heldOn }, view: v, turn: onTop ? "on top of the page's own" : "the head's whole turn in the room", stood, asDrawn: r, pageErrors: errors });
         console.log(JSON.stringify({ wrote: f, view: v, forward: r.headsForwardInTheRoom, stills: r.stillsOfThisView, under: r.headUnderThePivot, errors: errors.length }));
       }
     }
@@ -300,10 +320,11 @@ try {
       head.add(raw); head.visible = true;
       return { trianglesLoaded: tris, builtDrawsHidden: hidden, drawnByTheHeadsMaterial: shader };
     }, { port: STATIC, hisShader });
+    const partedHis = part ? await putPart(page) : null;
     for (const cam of (cams.length ? cams : [null])) for (const v of views) {
       if (cam) await page.evaluate(({ place, aim, fov }) => window.vrPoker.setCamera(place, aim, fov), { place, aim: cam.aim, fov: cam.fov });
       const r = await drawView(page, v); const f = cam ? `${out}/his.${tier}.${cam.name}.rest.${v.name}.png` : `${out}/his.${tier}.${v.name}.png`; fs.writeFileSync(f, pngOf(r.url)); delete r.url;
-      record(f, { ...(cam ? { camera: { name: cam.name, placeM: place, aimM: cam.aim, fovDeg: cam.fov } } : {}), head: { file: his, sha256: sha(his), bytes: fs.statSync(his).size, howItStands: "Brandon's file from its arrays, already in the head file's frame, under <man>_head with the built head's draws hidden; " + (hisShader ? "drawn by the built head's material as the page patched it, his colour and normal pictures put in" : "its own material"), ...info }, view: v, turn: onTop ? "on top of the page's own" : "the head's whole turn in the room", stood, asDrawn: r, pageErrors: errors });
+      record(f, { ...(cam ? { camera: { name: cam.name, placeM: place, aimM: cam.aim, fovDeg: cam.fov } } : {}), lightPartPutOn: partedHis, head: { file: his, sha256: sha(his), bytes: fs.statSync(his).size, howItStands: "Brandon's file from its arrays, already in the head file's frame, under <man>_head with the built head's draws hidden; " + (hisShader ? "drawn by the built head's material as the page patched it, his colour and normal pictures put in" : "its own material"), ...info }, view: v, turn: onTop ? "on top of the page's own" : "the head's whole turn in the room", stood, asDrawn: r, pageErrors: errors });
       console.log(JSON.stringify({ wrote: f, view: v, forward: r.headsForwardInTheRoom, stills: r.stillsOfThisView, info, errors: errors.length }));
     }
     await ctx.close();

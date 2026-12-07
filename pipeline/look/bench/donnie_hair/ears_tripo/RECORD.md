@@ -785,3 +785,13 @@ Kinds (`hair_normal_bake.py`, 111,732 texels of the crown and sides baked, 1,178
 - RECKONED, NOT MADE, from rd98's rates on n05p10 (roll -0.385 grey and whole -0.19 / -0.18 L for each hundredth): on tl12 the roll at rest needs its texels times 0.970 or under; the whole turned (now -0.91 against 1.5) holds down to times 0.967. A window 0.003 wide, narrower than I can promise from another base's rates. UNKNOWN until drawn.
 - B1956 (4): the note to the page's builder is `NOTE_page_bend_row.md` beside this record (the lines, the point rows, the bytes; the ask: ms a frame with the bend and without).
 - 6:32:24 PM MT: the note went by mail to `/root/page_perf_join50` (chosen by me from the list of live agents as the page's builder for cost in ms; `/root/page_builder` and `/root/page_dist_builder` also stand in the list, idle; told to the lead in Report 108). One word in the entry above put right: the time I wrote beside rd98 was not read from a clock and is struck.
+
+### B1977 (2): THE ROLL BY PARTS ON n05p10, named 6:48:12 PM MT, Dec 6, BEFORE THE DRAWS
+- THE PAIR: `public/assets/men/donnie-head.rough.glb`, git blob f0d99bea at 20fb5d52 (sha256 cb12ef97). The trial: n05p10 (sha256 feaf704f), the least base read (roll +4.54 at rest, -2.27 turned). Beside it his file from its arrays (sha256 0e612e02), drawn by the built head's material as the page patched it.
+- B1977 (1): tl16 is not drawn. (3): the tile and the bend row are taken as not the roll's cause; the slope stays 1.4.
+- THE TOOL: `tools/game_three_views.mjs --part normals | noShine | noPlain`, committed with this entry before any still: one change in the last lines of the head's material, the page's own patch left as it is. normals: the px's colour is the shading normal in the camera's frame, n * 0.5 + 0.5, no light. noShine: three's totalSpecular left out of the sum. noPlain: three's totalDiffuse left out.
+- THE READ, at 70 degrees (the seat), rest and toPlayer, the roll's boxes of row A (rest 1565,402,1680,452; toPlayer 1550,412,1725,455), n05p10 and his file each:
+  - the normals' stills: the mean angle between the two normals px by px over the box's px that are hair in both lit stills; the mean of each normal's three numbers beside (which way the trial's normals lean from his); the mean length of the read normals as a check that no tone curve lies on them.
+  - the roll's mean grey with the shine out and with the plain light out, trial minus his file, by `tools/seat_hair_light.py` as row A reads it.
+  - SAID BEFORE: the two parts need not sum to the whole (the tone curve is not straight); the sum is told beside.
+- The reader for the angle: `tools/normals_still_angle.py`, committed before its numbers.
