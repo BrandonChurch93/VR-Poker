@@ -183,9 +183,20 @@
         "turnTo": 0.66,
         "mm": -6.0
       }
+    ],
+    "film": [
+      {
+        "rings": [
+          1
+        ],
+        "turnFrom": 0.455,
+        "turnTo": 0.485,
+        "mm": 2.0
+      }
     ]
   },
   "wallsInNote": "B1773 (3): on rough the hollow's low point of ring 2 on his right (turn 0.643) stands 6 mm farther from the hollow's middle, which turns the one triangle (rings 1 and 2, turns 0.571 and 0.643; about 84 degrees from the seat's line) away from the seat. That triangle, wholly inside the head (nearest skin 15.6 mm), was drawn as single px over the cheek where it faced the eye at a grazing angle: 9 px from the seat on pair 61a83015; with inMm 3.0 alone 0 from the seat, 1 from 2 cm to one side, 8 from 2 cm higher (each px traced to that triangle by stills with the triangles of one bit of their number taken out). With this knob, pair 3984bf4f, the whole piece painted against unpainted: 0 px from the seat, from 2 cm to each side and from 2 cm higher, in the laugh and in the smile. Five points 5 mm toward the middle also read 0 but left 6 points of the lower teeth outside the hollow at rest: not taken. Holding the hollow 2 mm under the skin moved a tooth 10.35 mm and read 111 green px: not taken. MEASURED on scratch stills of the game over merge 25. UNKNOWN whether the headset draws such a triangle the same way.",
+  "wallsInFilmNote": "B2179 (2), B2195 (2), B2208 (1): on film the hollow's two points of ring 1 just above his right lip corner (file points 25931 and 25932, turns 0.458 and 0.479) stand 2 mm nearer the hollow's middle. The band from the lip's edge (point 26211) to those two points (file triangles 49228 and 49227) stood 0.1 to 0.7 mm in front of the skin's fold at that corner in laughC3b and was drawn as 6 px apart from the opening from before him at 13.3 degrees (x 329..331, y 634..636; traced with tracew.mjs and tracew_px.py on the pair of ddf252b93, and the same 6 px on T3's pair). The row tests/scene.sal.mouth-corner.test.ts failed on film with 5 px on both pairs (commit 2b394a4a0). MEASURED with that row on trial fits: 1 mm fails with the same 5 px; 2 mm passes; 4 mm passes; -2 mm fails with 3 px. No tooth, gum or tongue moves; rough is not touched. UNKNOWN whether the headset draws that band the same way.",
   "ringsNote": "rings.inMm 3.0 (was 0.5; B1723, B1773 (3)): with 0.5 the hollow's two points at his left corner stood 0.86 and 1.0 mm outside the skin by the cigar and the green probe read 6 px there on rough (pair 61a83015, 20 stills: the laugh from the seat 3, the smile from the seat 1, the laugh from the front 2); with 3.0 that corner reads 0. MEASURED on scratch stills of the game over merge 25.",
   "lowerFollowsLipNote": "lowerFollowsLipIn viseme_aa 1.0, back 0.35, both tiers (trial Q, on pair 61a83015): in viseme_aa the lower lip leaves the jaw, and the lower row goes with the lip.",
   "lipEdgeOwn": true,
@@ -255,22 +266,5 @@
     ]
   },
   "leaveOutNote": "B1960 (3). Rough triangles of the piece that stand on edge (88.5 to 90.0 degrees) to the four eyes of the seat in the smile, the laugh or the widest speech and were drawn as lone px in front of what closes them: two of the tongue's lower right flank (rows 11482, 11483 of the file before, _PART 3) and three of the lower gum (_PART 4: row 11380, and rows 11434, 11429 of its inner side wall on his left). Seven points 0.5 mm deeper moved the px and took none away (trial A). Left out: painted count outside the cigar's box 0 in 16 stills (three px of one painted draw of the smile read the plain value in a second draw of the same file: the still's own flip), green probe 0 px in 8 of 8, and against the file with the rows in, 0 px over 12 levels in 20 plain stills but the nostril's px and one flipping px.",
-  "tongueStepIn": {
-    "mouthSmileLeft": [
-      0,
-      -6.41,
-      -5.128
-    ],
-    "mouthSmileRight": [
-      0,
-      -6.41,
-      -5.128
-    ]
-  },
-  "tongueShade": {
-    "from": 0,
-    "to": -20,
-    "gain": 0.06
-  },
-  "tongueNote": "B2139 (1), trial T3 carried after both blind readers named it nearest the copy of F1 in all seven rows. tongueStepIn: in each of the two smile shapes at weight 1 the tongue alone goes 6.41 mm down and 5.128 mm back (head's frame); both at 1 in the laugh, so 12.82 mm down and 10.256 mm back there, and nothing in a face with no smile. tongueShade: the tongue's stored colours are darkened with depth, times 1 at z 0 to times 0.06 at z -20 and behind, z in the piece's own millimetres (the tip stands at -10, the root at -62.6), so the tip keeps 0.53 of its colour and all behind -20 keeps 0.06. MEASURED on trial copies of the pair 9b9243fd7 (film blob c3ea75cb), fit P9 with the two keys, stills of the game over merge 31, laugh, tongue's px over the opening's px (teeth, tongue, gums, hollow; part masks): film front 13.3 degrees 6.4 percent, seat 26.3 degrees 11.0 percent, tongue's mean lum 28.6 and 27.3; as it stood 28.0 and 33.5 percent at lum 104. Widest speech, film: 13.3 and 17.6 percent. Not measured on a later pair."
+  "tongueT3Note": "B2215 (1), Dec 6, 2026: trial T3 (tongueStepIn in mouthSmileLeft and mouthSmileRight 0, -6.41, -5.128 mm; tongueShade 1 at z 0 to 0.06 at z -20) stood in this fit from 09bb71cb4 and in the built pair of ed5b61aca, and is taken out again here: both blind readers, in all eight pairs of sheet m6 (T3's pair against the pair of ddf252b93, by lot), named the cell with the light tongue as reading more as the inside of an open mouth (STATED by the lead). The two knobs stay in fit_mouth.py, off unless a fit names them."
 }
