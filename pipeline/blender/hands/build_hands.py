@@ -1726,43 +1726,11 @@ SLEEVE_GATHER_IN_M = 0.020
 # the button's place off the built files).
 PLACKET_TURN_STRIPS = 9
 BUTTON_BEHIND_HEM_M = 0.024
-# The sleeve's folds across the forearm (ruling B2366, 4, third: in the mesh, across the whole forearm). On the copy of
-# H5 the forearm holds four to six soft dents that slant across it (MEASURED on /tmp copies by fold_measure.py: 5 on
-# the right sleeve and 4 on the left of 60 px or longer, 16 to 37 px wide on a sleeve about 300 px wide, their runs 21
-# to 73 degrees off the arm's line on the right sleeve). Before this the sleeve past its gathers held only wide waves
-# (two, three and one and a half round the arm) and no dent that slants (mesh_dents.py on the four built files: 0).
-# SLEEVE_DENT_M is the ONE number for how deep they are: the deepest place lies 0.625 of it under the sleeve's own
-# run (3.0 mm) and the cloth between two dents 0.375 of it over (1.8 mm). The lead's B2479 (5): a denim sleeve's folds
-# are 3 to 6 mm deep, and the number is cut back when the lamp's cone reaches the forearm (the light's builder's row).
-# MEASURED Dec 7, 2026 on trial files from the seat, film tier, the standing light: at 2.0, 2.5 and 4.5 mm deep the
-# picture's count of dents (fold_measure.py: 1 left, 2 right) and its fold span (0.45 left, 0.51 right) stand as they
-# stood without any, because past the cone the cloth's luma hardly follows its tilt; what the depth does change from
-# the seat is the sleeve's outline.
-# SLEEVE_DENT_ROUND dents lie round the arm; from ring to ring of the rough tier's 14 a dent moves
-# SLEEVE_DENT_STRIPS_PER_RING of that tier's 28 strips round (1.5: about 39 degrees off the arm's line, the steepest
-# run that tier's rings, 16 mm apart, still hold as one dent).
-SLEEVE_DENT_M = 0.0048
-SLEEVE_DENT_ROUND = 7
-SLEEVE_DENT_STRIPS_PER_RING = 1.5
 
 
 def _smooth01(x):
     x = max(0.0, min(1.0, x))
     return x * x * (3.0 - 2.0 * x)
-
-
-def _sleeve_dent(th, sl_t, right):
-    """How far the sleeve's cloth lies in (negative) or out of its own run at an angle round the arm and a place along
-    it, metres: SLEEVE_DENT_ROUND soft dents that slant across the forearm. The right sleeve's are the left's in a
-    mirror, as the two sleeves' are on H5. Every term comes round to itself after a whole turn (whole numbers of th), so
-    the long seam stays closed."""
-    a = (math.pi - th) if right else th
-    run = SLEEVE_DENT_ROUND * math.pi * SLEEVE_DENT_STRIPS_PER_RING
-    # the dents' lines bend a little, so that no two run alike
-    phase = SLEEVE_DENT_ROUND * a + run * sl_t + 0.9 * math.sin(3.0 * a - 5.0 * sl_t + 1.0)
-    groove = (0.5 + 0.5 * math.cos(phase)) ** 2          # a dent a third of the way from one to the next; its mean is 0.375
-    size = _smooth01(0.5 + 0.5 * math.sin(2.0 * a + 9.0 * sl_t + 2.2))
-    return -SLEEVE_DENT_M * (groove - 0.375) * (0.6 + 0.4 * size)
 
 
 def build_denim_cuff(side, level):
@@ -1940,7 +1908,7 @@ def build_denim_cuff(side, level):
                     diag2 = math.sin(th * 3.0 - sl_t * 19.0 + 1.6) * 0.0032
                     cross_f = math.cos(sl_t * 26.0 + th * 1.5) * 0.0026 * 0.35
                     cross_f *= _smooth01(u_frac / SEAM_CLOSE_U) * _smooth01((1.0 - u_frac) / SEAM_CLOSE_U)
-                    fold += (diag1 + diag2 + cross_f + _sleeve_dent(th, sl_t, t < 0)) * far[1]
+                    fold += (diag1 + diag2 + cross_f) * far[1]
                 else:
                     # Under the hem the sleeve keeps the cuff's own soft shape (and the placket's lift), and its gathers
                     # and wrinkles come in over SLEEVE_GATHER_IN_M up the arm. At their full size on the first ring
@@ -1958,7 +1926,7 @@ def build_denim_cuff(side, level):
                         else:
                             step = 1.0 - (u_frac - 0.532) / 0.016
                             hem_fold += (step * step * (3.0 - 2.0 * step)) * 0.0028
-                    fold += (gather + diag1 + diag2 + cross_f + _sleeve_dent(th, sl_t, t < 0)) * g + hem_fold * (1.0 - g)
+                    fold += (gather + diag1 + diag2 + cross_f) * g + hem_fold * (1.0 - g)
 
             x = cx * (rad_x + fold)
             z = cz * (rad_z + fold) - 0.002
