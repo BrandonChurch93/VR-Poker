@@ -1356,6 +1356,30 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         }
       }
     }
+    /**
+     * The side of the standing glass his left hand is cleared to, as a share: 1 toward the grip (a sip's own
+     * pose), 0 away from it (every other pose). Where an action cut a sip that was reaching for its glass and
+     * no walk home is drawn (the sip cut before its step 9), the mix is still nearly all the sip's on the step
+     * of the cut. Cleared to the other side at once, his wrist went 83.1 mm on that step
+     * (tests/scene.sal.walkhome-cutters, the seventh cutter). So the guard keeps the sip's side by the share
+     * of the mix that the sip's reaching pose and what lies under it still hold, and turns with the mix's
+     * steps. 0 in a sip's own pose (the guard there is the sip's), in a walk home, and with no such pose in
+     * the mix: the code as it stood.
+     */
+    const cutReachShare = (): number => {
+      if (cutSipEase || carryingCutSip || !blendBase || blendChain.length === 0) return 0;
+      if (now.as === "PLAYS" && SIP_GLASS_WINDOWS[now.name]) return 0;
+      const reaching = (p: Now): boolean => {
+        const row = p.as === "PLAYS" ? SIP_GLASS_WINDOWS[p.name] : undefined;
+        return !!row && p.step < row.grab;
+      };
+      let share = 1;
+      for (let bi = 0; bi < blendChain.length; bi++) {
+        if (reaching(blendChain[bi]!.pose)) return share;
+        share *= 1 - blendChain[bi]!.weight;
+      }
+      return reaching(blendBase) ? share : 0;
+    };
     // 1. The action writes every bone (with smooth transition blending across clip boundaries / mid-clip cuts).
     const restRightNow = now.name.includes(".idle-at-the-table.") ? 1 : restRightWeightAt(now.name, now.step);
     let salStacksTopY = 0;
@@ -1472,10 +1496,14 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       mixPoses(false);
       const w0 = blendChain[0]!.weight;
       const bell = 4 * w0 * (1 - w0);
+      // The half was read with the glass's guard on the far side. Where a cut sip's reaching pose still holds
+      // the mix the guard is on the sip's side by that share, so his left wrist takes the half's reading only
+      // by the rest (it lifted the wrist 19.6 mm on the step after the cut, against a push that was not made).
+      const bellLeft = bell * (1 - cutReachShare());
       root.updateMatrixWorld(true);
       for (const arm of reachArms) {
         if (!arm.hand || arm.shed.lengthSq() < 1e-8) continue;
-        reachWrist(arm, arm.hand.getWorldPosition(arm.at).addScaledVector(arm.shed, bell));
+        reachWrist(arm, arm.hand.getWorldPosition(arm.at).addScaledVector(arm.shed, arm === reachArms[0] ? bellLeft : bell));
       }
       const blendRestW = idleNow ? (blendChain[0]?.weight ?? 1) : restRightNow;
       liftBlendClearance(undefined, salStacksTopY, blendRestW, stackShareAt(false));
@@ -1720,7 +1748,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       now.step < sipRowNow.back &&
       (Boolean(play) || s.action === "sip" || carryingCutSip || (s.cut === true && s.cutOf?.action === "sip"));
     if (!servePlan && !glassCarriedNow && (!sipRowNow || (now.step !== sipRowNow.grab && now.step !== sipRowNow.back))) {
-      const towardGrip = !!sipRowNow;
+      const towardGrip: boolean | number = sipRowNow ? true : cutReachShare();
       if (sipRig.clearStandingGlass(safeWorld, towardGrip)) {
         wristGuard.apply();
         sipRig.clearStandingGlass(safeWorld, towardGrip);
