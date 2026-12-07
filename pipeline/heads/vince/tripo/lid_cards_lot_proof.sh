@@ -31,7 +31,8 @@ FRAME="$(python3 -c "
 import json; F = json.load(open('$HERE/tripo.json'))['frame']; s = F['metresAUnit']
 print(','.join(repr(x) for x in (s, F['middleX'], F['eyeLineY'], F['irisFrontZ'] - F['eyeballRadiusM'] / s)))")"
 cp $HERE/holes.mjs "$GAME/src/world/bench/holes.mjs"; GAMEC="$(git -C "$GAME" rev-parse HEAD)"
-shot() { echo "--litonly 1 --px $(g px) --place $(g place) --aim $(g aim) --fov $(g uprightDeg) --name x --only nothing --place2 $(g place) --aim2head $(g aimHead) --aim2follows 1 --fov2 $1 --name2 $2 --ride file"; }
+SHOT="--litonly 1 --px $(g px) --place $(g place) --aim $(g aim) --fov $(g uprightDeg) --name x --only nothing --place2 $(g place) --aim2head $(g aimHead) --aim2follows 1 --ride file"
+shot() { echo "$SHOT --fov2 $1 --name2 $2"; }
 cd "$GAME"
 for b in before after; do
   cp "$WORK/$b/vince-head.film.glb" public/assets/men/vince-head.film.glb; cp "$WORK/$b/vince-head.rough.glb" public/assets/men/vince-head.rough.glb
