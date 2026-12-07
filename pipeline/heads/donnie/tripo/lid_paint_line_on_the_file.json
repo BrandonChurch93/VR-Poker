@@ -11,7 +11,7 @@
  "says": "heights in mm under the ball's middle, straight from the front, at rest; + mm from the ball's middle is toward the nose on eyeball_R and toward the outer corner on eyeball_L",
  "tiers": {
   "film": {
-   "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "headSha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
    "balls": {
     "eyeball_R": {
      "columnsRead": 49,
@@ -528,7 +528,7 @@
    }
   },
   "rough": {
-   "headSha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+   "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
    "balls": {
     "eyeball_R": {
      "columnsRead": 49,

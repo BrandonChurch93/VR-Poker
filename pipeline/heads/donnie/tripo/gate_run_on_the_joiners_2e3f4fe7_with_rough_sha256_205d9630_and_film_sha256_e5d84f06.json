@@ -41,5 +41,24 @@
    "Tests  6 passed (6)"
   ]
  },
- "not_read": "whether the failing rows fail on 2e3f4fe7 without the two head files: not run when this was written; on the joiner's 23d83cb0 alone the 4 files gave 7 failed, 21 passed of 28 (13:49 UTC)"
+ "the_same_four_names_on_2e3f4fe7_without_the_two_head_files": {
+  "by": "gate_run_base.sh (as it stood at /tmp/land/base8.sh)",
+  "run": "npx vitest run tests/ui.portraits tests/join.portraits tests/scene.men.holds tests/world.sal.bodymask",
+  "steps_utc": [
+   "at 2e3f4fe7c4ede78ab40fc1f389256ea027124119 changes 0",
+   "tests exit 1 40 s 14:08:27",
+   "base8 done 14:08:27",
+   "back at b08c7556269a71fe35269a1b6f5a9b17aedc7ee8 changes 0",
+   "base8 all done"
+  ],
+  "summary": [
+   "Test Files  1 failed | 4 passed (5)",
+   "Tests  2 failed | 26 passed (28)"
+  ],
+  "failing": [
+   "FAIL   browser  tests/world.sal.bodymask.test.ts > B1515 (3) Sal rough body in-shader skin mask > film Lab record matches current film assets and light settings",
+   "FAIL   browser  tests/world.sal.bodymask.test.ts > B1515 (3) Sal rough body in-shader skin mask > keeps Sal's rough tie, shirt, and vest within 6 Lab of film at rest and hand skin within 1.0 Lab of baseline"
+  ]
+ },
+ "so": "2 of the 6 (both in tests/world.sal.bodymask.test.ts) fail on the joiner's tip without the two head files; the other 4 (tests/join.portraits 2, tests/ui.portraits 1, tests/scene.men.holds 1) pass there and fail with the two head files laid over: each compares a record in another's file with the head files' sha256 or with a reading of them"
 }
