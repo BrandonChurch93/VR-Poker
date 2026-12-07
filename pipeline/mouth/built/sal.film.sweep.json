@@ -1,0 +1,73 @@
+{
+ "man": "sal",
+ "tier": "film",
+ "facesTried": 78,
+ "facesWithAPointInTheFlesh": 0,
+ "worst": {
+  "points": 0,
+  "deeper": 0,
+  "deepestMm": 0.0
+ },
+ "byFace": {},
+ "hollowsWall": {
+  "note": "the hollow's triangles off the lip loop, 12 places a triangle: places outside the head's skin",
+  "facesWithAPlaceOutside": 0,
+  "places": 0,
+  "byFace": {}
+ },
+ "shapesTheGameDoesNotDrive": {
+  "note": "each at 1.0; outside bar 4, listed so that nobody is surprised",
+  "byShape": {
+   "mouthClose": {
+    "points": 28,
+    "deepestMm": 1.76,
+    "byPart": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 28
+    }
+   },
+   "mouthRight": {
+    "points": 14,
+    "deepestMm": 2.32,
+    "byPart": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 14
+    }
+   },
+   "mouthRollLower": {
+    "points": 135,
+    "deepestMm": 3.62,
+    "byPart": {
+     "1": 25,
+     "2": 96,
+     "3": 0,
+     "4": 14
+    }
+   },
+   "mouthRollUpper": {
+    "points": 3,
+    "deepestMm": 0.25,
+    "byPart": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 3
+    }
+   },
+   "tongueOut": {
+    "points": 13,
+    "deepestMm": 3.45,
+    "byPart": {
+     "1": 0,
+     "2": 0,
+     "3": 13,
+     "4": 0
+    }
+   }
+  }
+ }
+}
