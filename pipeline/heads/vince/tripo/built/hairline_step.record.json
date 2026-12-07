@@ -1,13 +1,14 @@
 {
- "what": "the hair's builder's hairline step, bound on the rough file after fit_head.py (lead's B1889 (3), B1903 (3), B1916 (5), B1934 (3)). His files stay his: none is copied into this tree; hairline_step.sh runs them from a tree of his branch at hisCommit, outside this tree. The step lays the hair rows of rowsFile anew in the colour and normal pictures from Brandon's file and adds a copy of a point where a row takes texels of its own; it moves no point and changes no shape. Its kind is his hs5 (lead's B1934 (1), (3)): the 39 rows of the front hairline and the 9 rows at the temple, --hairNotSkin, with the fade of 4 mm at the island's border and the normal faded to the facing outside the border. texelsAMm is 1.36 and not his 1.4 (accepted as measured, lead's B1916 (5)): at 1.4 one of the rows covers 1.053 thousandths of the colour picture, over the thousandth of this head's own row (lead's B1726 (2)); at 1.36 it covers under a thousandth and his row HS is met as well; at 1.3 his row HS is not met.",
- "commit": "d74288a1f8244f369688300012e75482cf8958cc",
+ "what": "the hair's builder's hairline step, bound on the rough file after fit_head.py (lead's B1889 (3), B1903 (3), B1916 (5), B1934 (3), B2063 (5)). His files stay his: none is copied into this tree; hairline_step.sh runs them from a tree of his branch at hisCommit, outside this tree. The step lays the hair rows of rowsFile anew in the colour and normal pictures from Brandon's file and adds a copy of a point where a row takes texels of its own; it moves no point and changes no shape. Its kind is his hs5 (lead's B1934 (1), (3)): the 39 rows of the front hairline and the 9 rows at the temple, --hairNotSkin, with the fade of 4 mm at the island's border and the normal faded to the facing outside the border. texelsAMm is 1.36 and not his 1.4 (accepted as measured, lead's B1916 (5)): at 1.4 one of the rows covers 1.053 thousandths of the colour picture, over the thousandth of this head's own row (lead's B1726 (2)); at 1.36 it covers under a thousandth and his row HS is met as well; at 1.3 his row HS is not met. hs6 (lead's B2063 (5)): before his step runs, hairline_points.py sets the seven points of the hair's edge at the front hairline named in pointsMovedFirst to the places the hair's builder moved them to (onto Brandon's file's hairline as the seat sees it; his tools/hairline_edge_to_his_line.py, his hs6.moved.glb), and his step lays the rows of rowsFile, which holds the same rows with their places as moved. No point is added by the move; the step adds its copies as before.",
+ "commit": "8dc51d4a9ddd03dfd6ba25aac414444c1b63bc01",
  "changes": "zero +changes",
- "hisCommit": "fc69883c5b62e57d78ca98dcca2b6c63daa16324",
+ "hisCommit": "513508375cc545d15ebd7c2f25120e287cc5329e",
  "hisBranch": "agent/head-donnie-hair",
  "ran": [
   "python3 -B pipeline/look/bench/donnie_hair/tripo/tripo_load.py <Brandon's file> <arrays>",
-  "python3 -B pipeline/look/bench/donnie_hair/tools/hairline_step.py --hairNotSkin --fadeMm 4 --fadeNormalTo outside --texelsAMm 1.36 --head <in> --out <out> --rows pipeline/look/bench/donnie_hair/ears_tripo/proofs/vince.hairline.rows48.json --his <arrays> --frames pipeline/look/bench/donnie_hair/tripo/hair.on_head.frames.json --key vince.rough --kinds pipeline/look/bench/donnie_hair/tripo/vince.kinds.tri.npz --hisNormal <arrays>/image2.png",
-  "python3 -B pipeline/look/bench/donnie_hair/tools/hairline_step_row.py --head <out> --rows pipeline/look/bench/donnie_hair/ears_tripo/proofs/vince.hairline.rows48.json"
+  "python3 -B pipeline/heads/vince/tripo/hairline_points.py <in> <moved> pipeline/heads/vince/tripo/hairline_step.json",
+  "python3 -B pipeline/look/bench/donnie_hair/tools/hairline_step.py --hairNotSkin --fadeMm 4 --fadeNormalTo outside --texelsAMm 1.36 --head <moved> --out <out> --rows pipeline/look/bench/donnie_hair/ears_tripo/proofs/vince.hairline.rows48.hs6.json --his <arrays> --frames pipeline/look/bench/donnie_hair/tripo/hair.on_head.frames.json --key vince.rough --kinds pipeline/look/bench/donnie_hair/tripo/vince.kinds.tri.npz --hisNormal <arrays>/image2.png",
+  "python3 -B pipeline/look/bench/donnie_hair/tools/hairline_step_row.py --head <out> --rows pipeline/look/bench/donnie_hair/ears_tripo/proofs/vince.hairline.rows48.hs6.json"
  ],
  "brandonsFile": {
   "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
@@ -20,37 +21,77 @@
   "blob": "ee8c4d98f2d8733a78614f5591c46d0424e95419"
  },
  "out": {
-  "sha256": "251861cd52e99beaff861592793d1fd90b37b8684347ef3dd5b9f0ef41339ed5",
-  "bytes": 3534400,
-  "blob": "e818c2395daf9cafb2748da2df6cc8b88f17f903"
+  "sha256": "effe9ed1357c3b51ab937a131ce1dff85c52c8859af3ab8013fb10c85a1adc44",
+  "bytes": 3534688,
+  "blob": "b6eff9da7c433a524c3689bfe965b9bcdbf64a4a"
+ },
+ "pointsMovedFirst": {
+  "pointsMoved": 7,
+  "moved": [
+   {
+    "point": 4054,
+    "movedMm": 5.16
+   },
+   {
+    "point": 4055,
+    "movedMm": 4.2
+   },
+   {
+    "point": 4038,
+    "movedMm": 2.34
+   },
+   {
+    "point": 4039,
+    "movedMm": 4.51
+   },
+   {
+    "point": 4031,
+    "movedMm": 5.12
+   },
+   {
+    "point": 4032,
+    "movedMm": 5.5
+   },
+   {
+    "point": 4040,
+    "movedMm": 6.05
+   }
+  ],
+  "bytesIn": 3517516,
+  "bytesOut": 3517516
+ },
+ "moved": {
+  "sha256": "04195598d6df7b5c07490c0ca33161b46a4634379ca09cb16100112638d95abe",
+  "bytes": 3517516
  },
  "hisStepsPrint": {
   "tool": "pipeline/look/bench/donnie_hair/tools/hairline_step.py",
-  "head": "vince-head.rough.glb",
-  "headSha256": "57262673ca47d397e29c0cf845aba4465cd6d86fe823d14f0bbb055c81dba50a",
+  "head": "moved.glb",
+  "headSha256": "04195598d6df7b5c07490c0ca33161b46a4634379ca09cb16100112638d95abe",
   "headBytes": 3517516,
-  "rowsFile": "vince.hairline.rows48.json",
+  "rowsFile": "vince.hairline.rows48.hs6.json",
   "rows": 48,
   "rowsLargestGapMm": 0.0,
   "texelsAMm": 1.36,
   "margin": 2,
   "hairNotSkin": true,
-  "patchSha256": "5d756d8154be63f4cf152916b30d579f60517ccea07f074a5a4ef96f26619847",
+  "bakeLeanCapDeg": 0.0,
+  "patchSha256": "4547ce2c802ff2873f3f8f26d332341a153c2f726aadd479286637e4a66bbdf2",
   "out": "out.glb",
-  "outSha256": "251861cd52e99beaff861592793d1fd90b37b8684347ef3dd5b9f0ef41339ed5",
-  "outBytes": 3534400,
+  "outSha256": "effe9ed1357c3b51ab937a131ce1dff85c52c8859af3ab8013fb10c85a1adc44",
+  "outBytes": 3534688,
   "pointsBefore": 7405,
-  "pointsMore": 37,
-  "pointsAfter": 7442,
+  "pointsMore": 34,
+  "pointsAfter": 7439,
   "triangles": 12646,
-  "bytesMore": 16884,
+  "bytesMore": 17172,
   "fadeMm": 4.0,
   "fade": {
    "tool": "pipeline/look/bench/donnie_hair/tools/hairline_border_fade.py",
-   "head": "vince-head.rough.glb",
-   "headSha256": "57262673ca47d397e29c0cf845aba4465cd6d86fe823d14f0bbb055c81dba50a",
+   "head": "moved.glb",
+   "headSha256": "04195598d6df7b5c07490c0ca33161b46a4634379ca09cb16100112638d95abe",
    "patch": "patch.npz",
-   "patchSha256": "5d21619983190c7d12f7acdf08a9f60b077f0289fede918d5ff24b09e00be63f",
+   "patchSha256": "416f3627174a77ccf0ed3aaa94b5ca4bd4976a39b8292a1b72213ffaeedc6c7d",
    "fadeMm": 4.0,
    "rows": 48,
    "borderSidesTowardAllHairRows": 27,
@@ -58,42 +99,42 @@
    "normalTo": "outside",
    "colour": {
     "pictureSide": 1024,
-    "patchTexels": 18391,
-    "underTheRows": 10440,
-    "faded": 2630,
-    "meanWeightOfThose": 0.522,
+    "patchTexels": 18929,
+    "underTheRows": 10138,
+    "faded": 2619,
+    "meanWeightOfThose": 0.519,
     "targetsRefusedAsSkin_orNormalsLiftedTo01": 132,
     "mixesRefusedAsSkin": 1,
-    "marginTexelsFilledAnew": 3296,
-    "texelsChanged": 3465
+    "marginTexelsFilledAnew": 2867,
+    "texelsChanged": 3423
    },
    "normal": {
     "pictureSide": 1024,
-    "patchTexels": 20651,
-    "underTheRows": 10440,
-    "faded": 2762,
-    "meanWeightOfThose": 0.524,
+    "patchTexels": 21189,
+    "underTheRows": 10138,
+    "faded": 2751,
+    "meanWeightOfThose": 0.521,
     "targetsRefusedAsSkin_orNormalsLiftedTo01": 0,
     "mixesRefusedAsSkin": 0,
-    "marginTexelsFilledAnew": 3296,
-    "texelsChanged": 4489
+    "marginTexelsFilledAnew": 2867,
+    "texelsChanged": 4428
    },
    "out": "patch.faded.npz",
-   "outSha256": "5d756d8154be63f4cf152916b30d579f60517ccea07f074a5a4ef96f26619847"
+   "outSha256": "4547ce2c802ff2873f3f8f26d332341a153c2f726aadd479286637e4a66bbdf2"
   },
   "island": {
    "tool": "pipeline/look/bench/donnie_hair/tools/hairline_island.py",
-   "head": "vince-head.rough.glb",
-   "headSha256": "57262673ca47d397e29c0cf845aba4465cd6d86fe823d14f0bbb055c81dba50a",
+   "head": "moved.glb",
+   "headSha256": "04195598d6df7b5c07490c0ca33161b46a4634379ca09cb16100112638d95abe",
    "headBytes": 3517516,
    "picture": 1024,
    "box": null,
    "times": 4.0,
    "leastTexelsAMm_middleOfAllRows": 0.419,
    "rows": 48,
-   "rowsAreaMm2": 5651.0,
+   "rowsAreaMm2": 5495.6,
    "groups": 3,
-   "pieces": 6,
+   "pieces": 5,
    "piecesAt": [
     [
      2,
@@ -105,33 +146,26 @@
     [
      304,
      2,
-     66,
+     80,
      55,
      false
     ],
     [
-     93,
-     2,
-     53,
-     53,
+     498,
+     97,
+     81,
+     57,
      false
     ],
     [
-     233,
-     2,
-     55,
-     70,
+     859,
+     469,
+     80,
+     89,
      false
     ],
     [
-     364,
-     224,
-     59,
      90,
-     false
-    ],
-    [
-     370,
      2,
      53,
      17,
@@ -145,43 +179,45 @@
    "texelsAMmLaid": 1.36,
    "marginTexels": 2,
    "rowsLeastTexelsAMm_before_middle_least": [
-    0.175,
-    0.008
+    0.182,
+    0.009
    ],
    "rowsLeastTexelsAMm_after_middle_least": [
-    1.35,
-    1.204
+    1.349,
+    1.207
    ],
    "rowsMostTexelsAMm_after_middle_most": [
-    1.367,
-    1.597
+    1.368,
+    1.564
    ],
    "texelsUnderTheRowsBefore": 2259,
-   "texelsUnderTheRowsAfter": 10440,
-   "texelsOfTheEdgesFilled": 7951,
+   "texelsUnderTheRowsAfter": 10138,
+   "texelsOfTheEdgesFilled": 8791,
    "mmToHisNearestPoint_middle_p95": [
-    1.47,
-    5.0
+    1.51,
+    5.87
    ],
    "points": 7405,
-   "pointsMore": 37,
+   "pointsMore": 34,
    "trianglesMore": 0,
    "hisHairPointsLeftOutAsSkinColour_of": [
-    208,
-    133485
+    206,
+    133414
    ],
    "normalTexelsLaidFlat": 0,
    "bake": {
-    "texels": 10440,
+    "leanCapDeg": 0,
+    "texelsSetAtTheCap": 0,
+    "texels": 10138,
     "sigmaTexels": 0.5,
     "near": 16,
     "frame": "the split points' tangents made anew, y not turned",
-    "texelsWhereNoneOfHisPointsFacesTheRow_laidFlat": 331,
+    "texelsWhereNoneOfHisPointsFacesTheRow_laidFlat": 202,
     "liftedTo0.1": 0,
     "bakedAgainstHis_deg_mean_mid_p95": [
+     0.17,
      0.18,
-     0.18,
-     0.3
+     0.29
     ],
     "rowsReadingHis": {
      "hair": 48,
@@ -199,19 +235,19 @@
     "rows": 400,
     "texels": 31287,
     "asThePageDecodes": [
-     22.25,
-     16.53,
+     22.26,
+     16.55,
      60.94
     ],
     "yTheOtherWay": [
-     24.8,
+     24.79,
      18.86,
      64.54
     ],
     "aFlatPicture": [
      2.58,
      0.0,
-     24.34
+     24.32
     ]
    },
    "normalTexelsVacatedFilled": 2260,
@@ -220,13 +256,13 @@
   },
   "bind": {
    "tool": "pipeline/look/bench/donnie_hair/tools/hairline_bind.py",
-   "head": "vince-head.rough.glb",
-   "headSha256": "57262673ca47d397e29c0cf845aba4465cd6d86fe823d14f0bbb055c81dba50a",
+   "head": "moved.glb",
+   "headSha256": "04195598d6df7b5c07490c0ca33161b46a4634379ca09cb16100112638d95abe",
    "headBytes": 3517516,
    "patch": "patch.npz",
-   "patchSha256": "5d756d8154be63f4cf152916b30d579f60517ccea07f074a5a4ef96f26619847",
+   "patchSha256": "4547ce2c802ff2873f3f8f26d332341a153c2f726aadd479286637e4a66bbdf2",
    "rows": 48,
-   "pieces": 6,
+   "pieces": 5,
    "pointsBefore": 7405,
    "triangles": 12646,
    "shapesBefore": {
@@ -246,8 +282,8 @@
      "listed": 1947
     }
    },
-   "pointsMore": 37,
-   "pointsAfter": 7442,
+   "pointsMore": 34,
+   "pointsAfter": 7439,
    "pointsOfTheRowsNowUsedByNoRow": 0,
    "shapes": 68,
    "shapeEntriesAdded": 0,
@@ -256,16 +292,16 @@
     "name": "his_colour",
     "format": "JPEG, the picture's own tables",
     "bytesWas": 114280,
-    "bytesNow": 113842,
-    "texelsWritten": 18391,
+    "bytesNow": 112990,
+    "texelsWritten": 18929,
     "jpegStoredAnew_otherTexelsMoved_mean_p99_most": [
-     0.171,
+     0.165,
      3,
      35
     ],
     "writtenTexelsOffTheirValue_mean_most": [
-     2.086,
-     46
+     1.953,
+     45
     ]
    },
    "normalWasAsThePatchSays": true,
@@ -273,17 +309,17 @@
     "name": "his_normal",
     "format": "PNG",
     "bytesWas": 1140401,
-    "bytesNow": 1155355,
-    "texelsWritten": 20651,
+    "bytesNow": 1156686,
+    "texelsWritten": 21189,
     "writtenTexelsOffTheirValue_mean_most": [
      0.0,
      0
     ]
    },
    "out": "out.glb",
-   "outSha256": "251861cd52e99beaff861592793d1fd90b37b8684347ef3dd5b9f0ef41339ed5",
-   "outBytes": 3534400,
-   "bytesMore": 16884,
+   "outSha256": "effe9ed1357c3b51ab937a131ce1dff85c52c8859af3ab8013fb10c85a1adc44",
+   "outBytes": 3534688,
+   "bytesMore": 17172,
    "shapesAfter": {
     "jawOpen": {
      "largestMoveMm": 63.114,
@@ -317,11 +353,11 @@
   "onTheFileOut": {
    "tool": "pipeline/look/bench/donnie_hair/tools/hairline_step_row.py",
    "head": "out.glb",
-   "headSha256": "251861cd52e99beaff861592793d1fd90b37b8684347ef3dd5b9f0ef41339ed5",
-   "headBytes": 3534400,
-   "points": 7442,
+   "headSha256": "effe9ed1357c3b51ab937a131ce1dff85c52c8859af3ab8013fb10c85a1adc44",
+   "headBytes": 3534688,
+   "points": 7439,
    "triangles": 12646,
-   "rowsFile": "vince.hairline.rows48.json",
+   "rowsFile": "vince.hairline.rows48.hs6.json",
    "rows": 48,
    "rowsAllHair": 48,
    "rowsLargestGapMm": 0.0,
@@ -329,58 +365,25 @@
    "HS1": {
     "asks": "every row at 1.20 texels a mm or more the worse way",
     "rowsUnder": 0,
-    "least": 1.204,
-    "middle": 1.35,
-    "most": 1.37,
+    "least": 1.207,
+    "middle": 1.349,
+    "most": 1.372,
     "met": true
    },
    "HS2": {
     "asks": "0 skin texels under the rows (lum over 105 and red over 150)",
-    "texelsUnderTheRows": 10440,
+    "texelsUnderTheRows": 10138,
     "skinTexels": 0,
-    "darkTexels_lumUnder40": 9674,
+    "darkTexels_lumUnder40": 9549,
     "meanColour": [
-     42.2,
-     28.2,
-     39.4
+     41.3,
+     27.7,
+     39.0
     ],
     "met": true
    },
    "met": true
   },
-  "onTheFileIn": {
-   "tool": "pipeline/look/bench/donnie_hair/tools/hairline_step_row.py",
-   "head": "vince-head.rough.glb",
-   "headSha256": "57262673ca47d397e29c0cf845aba4465cd6d86fe823d14f0bbb055c81dba50a",
-   "headBytes": 3517516,
-   "points": 7405,
-   "triangles": 12646,
-   "rowsFile": "vince.hairline.rows48.json",
-   "rows": 48,
-   "rowsAllHair": 48,
-   "rowsLargestGapMm": 0.0,
-   "colourPictureSide": 1024,
-   "HS1": {
-    "asks": "every row at 1.20 texels a mm or more the worse way",
-    "rowsUnder": 48,
-    "least": 0.008,
-    "middle": 0.175,
-    "most": 0.844,
-    "met": false
-   },
-   "HS2": {
-    "asks": "0 skin texels under the rows (lum over 105 and red over 150)",
-    "texelsUnderTheRows": 2259,
-    "skinTexels": 149,
-    "darkTexels_lumUnder40": 1925,
-    "meanColour": [
-     57.0,
-     36.0,
-     44.5
-    ],
-    "met": false
-   },
-   "met": false
-  }
+  "onTheFileIn": null
  }
 }
