@@ -28,6 +28,7 @@ const BROWSER_TESTS = [
   "tests/page.settier.test.ts",
   "tests/page.soundlist.test.ts",
   "tests/page.test.ts",
+  "tests/shop.canvas.browser.test.ts",
   "tests/room.shaders.test.ts",
   "tests/tools.bed.test.ts",
   "tests/tools.browser.test.ts",
