@@ -1341,6 +1341,39 @@ def lay(Hd, name):
             # of the lining. The lining, the teeth, the gums and the tongue are the mouth's builder's (lead's B1647).
             not_skin_ = part[ix] != 0; left_ = int((not_skin_ & (off_ > 0)).sum()); off_[not_skin_] = 0.0; nd = nd - off_[:, None] * u_
             rec.setdefault("lookSideNoLift", {})[nm_] = {"pointsOverHalfAMm": int((off_ > 5e-4).sum()), "mostTakenOutMm": round(float(off_.max() * 1e3), 2), "pointsNotOfTheSkinLeftAsTheyCame": left_}
+        # eyeLookIn and eyeLookOut turn no triangle of the skin over (lead's B2063 (4); look_side_turned.py's row).
+        # MEASURED on film with the step above alone: 3 to 13 of the skin's triangles within 42 mm of the ball stood
+        # over 90 degrees from their rest facing at the shape's weight 0.5 or 1, slivers at the lids' two corners with
+        # a side of 0.08 to 0.4 mm whose three points the old head's shape carries 0.3 to 1 mm apart. Here, round by
+        # round, each such triangle that stands over lookSideUnturn.overDeg at one of lookSideUnturn.weights has its
+        # three points take the mean of their three moves, so it goes as one piece; the copies of a place go as one;
+        # only skin moves, nothing moves at rest, no other shape changes.
+        LU = K["lidRise"].get("lookSideUnturn")
+        if LU and nm_.startswith(("eyeLookIn", "eyeLookOut")):
+            sd_ = "Left" if nm_.endswith("Left") else "Right"; tk_ = Hd["tri"][(part[Hd["tri"]] == 0).all(1)]
+            n0_ = np.cross(Y[tk_[:, 1]] - Y[tk_[:, 0]], Y[tk_[:, 2]] - Y[tk_[:, 0]]); a0_ = np.linalg.norm(n0_, axis=1); tm_ = lid_v[sd_][tk_].mean(1)
+            nr_ = (np.linalg.norm(tm_, axis=1) < LU["withinM"]) & (tm_[:, 2] > 0) & (a0_ > 0); tk_, n0_, a0_ = tk_[nr_], n0_[nr_], a0_[nr_]
+            full = np.zeros((len(P), 3)); full[ix] = nd; was_ = full.copy(); sk_ = part == 0; tw_ = winv[tk_]
+
+            def over_(F_, deg_):
+                b_ = np.zeros(len(tk_), dtype=bool)
+                for w_ in LU["weights"]:
+                    Q_ = Y + w_ * F_; n1_ = np.cross(Q_[tk_[:, 1]] - Q_[tk_[:, 0]], Q_[tk_[:, 2]] - Q_[tk_[:, 0]])
+                    b_ |= np.degrees(np.arccos(np.clip((n0_ * n1_).sum(1) / np.maximum(a0_ * np.linalg.norm(n1_, axis=1), 1e-30), -1, 1))) > deg_
+                return b_
+            before_ = int(over_(full, 90.0).sum()); rounds_ = 0
+            for rounds_ in range(LU["rounds"] + 1):
+                b_ = over_(full, LU["overDeg"])
+                if not b_.any() or rounds_ == LU["rounds"]:
+                    break
+                Fw_ = np.zeros((nW, 3)); Fw_[winv[sk_]] = full[sk_]
+                for t3_ in tw_[b_]:
+                    Fw_[t3_] = Fw_[t3_].mean(0)
+                full[sk_] = Fw_[winv[sk_]]
+            ch_ = np.linalg.norm(full - was_, axis=1)
+            rec.setdefault("lookSideUnturn", {})[nm_] = {"trianglesRead": int(len(tk_)), "turnedOverBefore": before_, "turnedOverAfter": int(over_(full, 90.0).sum()), "rounds": int(rounds_),
+                                                         "pointsMoved": int((ch_ > 0).sum()), "mostMm": round(float(ch_.max() * 1e3), 2), "ofThoseNotSkin": int(((ch_ > 0) & ~sk_).sum())}
+            old = np.zeros((len(P), 3)); old[ix] = d_; ix = np.union1d(ix, np.where(ch_ > 0)[0]); nd = full[ix]; d_ = old[ix]
         # The smile lifts the lips' middle less (lead's B1568 (4): the upper lip's edge stood straight at the laugh
         # where F2's is an arc, its corners over its middle by some 0.07 of the mouth's width, and the edge stood
         # over the upper row's gum line). The old head's mouthSmile carried the lips' middle up nearly as far as
