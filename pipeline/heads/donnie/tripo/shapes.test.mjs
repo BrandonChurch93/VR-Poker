@@ -1117,3 +1117,65 @@ describe("Donnie's eyes: held on the player, each eyeball's forward lies within 
     });
   }
 });
+
+/*
+ * B2207, B2216 (2), row first. The hair's bind T15s8: the rough file carries the hair's builder's strand rows on the draw `head` (_FLOW, one
+ * number a point, and _FLOWG, three), both 0 on every point that is not hair (_PART 6 is hair), and a roughness picture on the face's
+ * material with the factor 1; every picture in the file is named by a material (his first copy carried 883,362 B that none named). And the
+ * file still holds the 8 points of the lower lids' rim mend of 3a673d34 where the named rough 729b8e4f had them (lid_points_of_3a673d34.json):
+ * the hair's file was made from an older rough (cb12ef97) and would have taken them back (B2216 (1)). The rows read the file alone. They
+ * say nothing of how the hair looks; rows C and SP are the hair's builder's and are NOT MET on the bind by name (B2216 (2)).
+ */
+describe("Donnie's rough head carries the hair's bind T15s8 and the lower lids' rim of 3a673d34 (B2207, B2216)", () => {
+  const read = () => {
+    const bytes = new Uint8Array(readFileSync(`${DIR}/donnie-head.rough.glb`));
+    const j = gltfOf(bytes);
+    const jsonLen = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(12, true);
+    const bin = bytes.subarray(20 + jsonLen + 8);
+    const view = new DataView(bin.buffer, bin.byteOffset, bin.byteLength);
+    const prim = j.meshes[j.nodes.find((n) => n.name === "head").mesh].primitives[0];
+    const row = (name, n) => {
+      const i = prim.attributes[name];
+      if (i === undefined) return null;
+      const a = j.accessors[i];
+      if (a.componentType !== 5126) throw new Error(`${name}: not float32`);
+      const v = j.bufferViews[a.bufferView];
+      const stride = v.byteStride ?? n * 4;
+      const off = (v.byteOffset ?? 0) + (a.byteOffset ?? 0);
+      const out = new Float32Array(a.count * n);
+      for (let k = 0; k < a.count; k++) for (let c = 0; c < n; c++) out[k * n + c] = view.getFloat32(off + k * stride + c * 4, true);
+      return { type: a.type, count: a.count, at: out };
+    };
+    return { j, prim, row };
+  };
+  it("the draw head carries _FLOW and _FLOWG, both 0 on every point that is not hair, and the face's material a roughness picture with the factor 1", () => {
+    const { j, prim, row } = read();
+    const part = row("_PART", 1), flow = row("_FLOW", 1), flowg = row("_FLOWG", 3);
+    expect(flow, "no _FLOW row on the draw head").not.toBeNull();
+    expect(flowg, "no _FLOWG row on the draw head").not.toBeNull();
+    expect([flow.type, flow.count, flowg.type, flowg.count]).toEqual(["SCALAR", part.count, "VEC3", part.count]);
+    let hair = 0, hairWithG = 0, skinWithFlow = 0;
+    for (let i = 0; i < part.count; i++) {
+      const g = Math.hypot(flowg.at[3 * i], flowg.at[3 * i + 1], flowg.at[3 * i + 2]);
+      if (part.at[i] === 6) { hair++; if (g > 0) hairWithG++; } else if (flow.at[i] !== 0 || g !== 0) skinWithFlow++;
+    }
+    const face = j.materials.find((m) => m.name === "donnie_clay_face");
+    const used = new Set();
+    for (const m of j.materials) for (const t of [m.pbrMetallicRoughness?.baseColorTexture, m.pbrMetallicRoughness?.metallicRoughnessTexture, m.normalTexture, m.occlusionTexture, m.emissiveTexture]) if (t) used.add(j.textures[t.index].source);
+    console.log(`donnie tripo head, rough: _FLOW and _FLOWG on ${part.count} points; ${hair} hair points, ${hairWithG} of them with a direction; ${skinWithFlow} points that are not hair carry a number; roughness factor ${face.pbrMetallicRoughness.roughnessFactor}, roughness picture ${face.pbrMetallicRoughness.metallicRoughnessTexture ? "there" : "none"}; ${j.images.length} pictures, ${used.size} named by a material; ${prim.targets.length} shapes; draws ${j.meshes.length}`);
+    expect(skinWithFlow).toBe(0);
+    expect(hairWithG).toBe(hair);
+    expect(face.pbrMetallicRoughness.metallicRoughnessTexture, "the face's material names no roughness picture").toBeTruthy();
+    expect(face.pbrMetallicRoughness.roughnessFactor).toBe(1);
+    expect(used.size).toBe(j.images.length);
+  });
+  it("the 8 points of the lower lids' rim stand where the named rough of 3a673d34 had them", () => {
+    const { row } = read();
+    const doc = JSON.parse(readFileSync(`${DIR}/lid_points_of_3a673d34.json`, "utf8"));
+    const pos = row("POSITION", 3);
+    let most = 0;
+    for (const [i, p] of Object.entries(doc.pointsAtRestM)) most = Math.max(most, Math.hypot(pos.at[3 * i] - p[0], pos.at[3 * i + 1] - p[1], pos.at[3 * i + 2] - p[2]) * 1000);
+    console.log(`donnie tripo head, rough: the 8 lower lid points of 3a673d34 stand ${most.toFixed(4)} mm at the most from where the named rough had them`);
+    expect(most).toBeLessThanOrEqual(0.001);
+  });
+});
