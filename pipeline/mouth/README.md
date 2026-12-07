@@ -107,6 +107,13 @@ tests/talk.mouth-drawn.test.ts tests/scene.donnie.*.test.ts tests/scene.men.*.te
   the lower lip's and not the row's own; from the seat that pair reads -10.0 px and 0.509 as wide.
 - `scene.donnie.mouth-inside`, "the paint of the first 4 px rows of his upper teeth under his lip is no
   more than 0.68 of the paint at the row's middle": 0.935 on film, 0.935 on rough.
+  The tool holds a knob for it that the committed fit does not use: `teethTopShade` {"from", "to",
+  "gain"} (per tier or one for both), the upper row's colours times `gain` toward the gum, in the piece's
+  own millimetres (0 at the tips, 12.6 at the roots). MEASURED with the knob in the tool and none in the
+  fit (`build.sh`'s tool on the head pair of 3304148b): the pair's bytes are the landed ones. MEASURED on
+  a trial pair never landed (film 5.5 to 9.0 gain 0.3, rough 4.0 to 11.0 gain 0.12; the 27 rows at
+  3cb4d7f61): the shade reads 0.548 on film and 0.664 on rough and passes; 26 pass and 1 fails, the
+  rough upper row's tone at 0.958 of his chin's skin against 0.96 (0.960 without the shade).
 - `scene.men.holds`, Donnie's `holds.measured.json` and `lips.measured.json`: both fail on
   "Donnie rough"; the records are the joiner's to write; whether they pass on the join's own tip is
   UNKNOWN (not run here).

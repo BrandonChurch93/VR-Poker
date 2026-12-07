@@ -1230,6 +1230,19 @@ def main():
             assert 0.0 < gn.min() and gn.max() <= 1.0
             pc[tooth] *= (1.0 - (1.0 - gn) * t_)[tooth, None]
             report["teethBackShade"] = {**{k: tb[k] for k in tb if k in ("from", "to", "gain", "lower")}, "teethPointsShaded": int((tooth & (t_ > 0)).sum())}
+    # teethTopShade {"from": y, "to": y, "gain": g}: the upper row's colours darken toward the gum, where the upper lip
+    # stands over the row and shades its top in a picture (B2464 (2) (d): "no shade from the lip on their top"; no lamp
+    # of the page casts a shadow there). y is the piece's own millimetres (0 at the upper teeth's tips, 12.6 at their
+    # roots): times 1 at `from` and below it, times `gain` at `to` and above it. A fit without the knob is left as it was.
+    tt = fit.get("teethTopShade")
+    if tt and tooth.any():
+        tt = tt.get(a.tier, tt) if isinstance(tt.get(a.tier), dict) else tt
+        yp = np.concatenate([piece["v"].astype(float)[:, 1], np.zeros(L)])
+        up_ = tooth & (pp_all == 1)
+        t_ = np.clip((yp - float(tt["from"])) / (float(tt["to"]) - float(tt["from"])), 0, 1)
+        assert 0.0 < float(tt["gain"]) <= 1.0
+        pc[up_] *= (1.0 - (1.0 - float(tt["gain"])) * t_)[up_, None]
+        report["teethTopShade"] = {**{k: tt[k] for k in ("from", "to", "gain")}, "upperTeethPointsShaded": int((up_ & (t_ > 0)).sum()), "ofUpperTeethPoints": int(up_.sum())}
     # tongueShade {"from": z, "to": z, "gain": g}: the tongue's own colours darken with depth as the teeth's do under
     # teethBackShade (z in the piece's own millimetres, the tip at -10 and the root at -62.6): times 1 at `from`, times
     # `gain` at `to` and behind it. No lamp is added (B2008 (3) T2). A fit without the knob is left as it was.
