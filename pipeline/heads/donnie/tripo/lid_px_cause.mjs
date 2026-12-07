@@ -4,7 +4,9 @@
 // tools/donnie-lid-probe.mjs on agent/ui-b1659-trial-e: preset hand.whole, the seat, 1280x720, the number handed to setCamera).
 // For each px named it says the px's colour in the page's still drawn several ways, one property of the two balls changed at a time in this
 // tool's copy of the page only and put back after: as it is; the balls hidden; 1 sample a px; the balls casting no shadow; taking none;
-// drawn from their fronts only; without clearcoat; their colour not written (depth only); drawn before everything else. It judges nothing.
+// drawn from their fronts only; without clearcoat; their colour not written (depth only); drawn before everything else; their depth not written;
+// flatKinds: every draw given one flat colour by its kind with the page's own samples (the balls green, Donnie's other draws red, all else
+// blue; no light on them, so a px's green share says how many of its samples the ball holds); the same with the balls hidden. It judges nothing.
 //   node lid_px_cause.mjs --root CHECKOUT --px 784,474;632,476 --out X.json [--head FILE.glb] [--tier rough] [--fov 13.3] [--seed 2]
 import { writeFileSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -49,15 +51,23 @@ try {
       if (what === "ballsNoClearcoat" && "clearcoat" in o.material) o.material.clearcoat = 0;
       if (what === "ballsColourNotWritten") o.material.colorWrite = false;
       if (what === "ballsDrawnFirst") o.renderOrder = -1000;
+      if (what === "ballsDepthNotWritten") o.material.depthWrite = false;
+    }
+    const swapped = [];
+    if (what === "flatKinds" || what === "flatKindsBallsHidden") {
+      const flat = (col, side) => { const m = balls[0].material.clone(); m.onBeforeCompile = () => {}; m.customProgramCacheKey = () => "flat"; m.color.setRGB(0, 0, 0); m.emissive.setRGB(col[0], col[1], col[2]); m.emissiveIntensity = 1; m.emissiveMap = null; m.map = null; m.normalMap = null; m.vertexColors = false; m.roughness = 1; m.metalness = 0; m.clearcoat = 0; m.envMapIntensity = 0; m.side = side; m.needsUpdate = true; return m; };
+      scene.traverse((o) => { if (!o.isMesh || Array.isArray(o.material) || !o.material) return; const isBall = balls.includes(o), don = Boolean(o.material.name?.includes("donnie")); swapped.push({ o, m: o.material, take: o.receiveShadow }); o.material = flat(isBall ? [0, 1, 0] : don ? [1, 0, 0] : [0, 0, 1], o.material.side); o.receiveShadow = false; });
+      if (what === "flatKindsBallsHidden") for (const o of balls) o.visible = false;
     }
     window.__lidProbe_overrideMsaa = what === "oneSample" ? 0 : null; window.vrPoker.setCamera(eye, head, fovDeg);
     const img = new Image(); img.src = await window.vrPoker.still("eyes"); await img.decode();
     const c = document.createElement("canvas"); c.width = img.width; c.height = img.height; const g = c.getContext("2d"); g.drawImage(img, 0, 0);
     const res = px.map(([x, y]) => Array.from(g.getImageData(x, y, 1, 1).data).slice(0, 3));
-    for (const k of keep) { k.o.visible = k.visible; k.o.castShadow = k.cast; k.o.receiveShadow = k.take; if (k.o.material.side !== k.side) { k.o.material.side = k.side; k.o.material.needsUpdate = true; } if ("clearcoat" in k.o.material) k.o.material.clearcoat = k.cc; k.o.material.colorWrite = k.colorWrite; k.o.renderOrder = k.order; }
+    for (const w of swapped) { w.o.material.dispose(); w.o.material = w.m; w.o.receiveShadow = w.take; }
+    for (const k of keep) { k.o.visible = k.visible; k.o.castShadow = k.cast; k.o.receiveShadow = k.take; if (k.o.material.side !== k.side) { k.o.material.side = k.side; k.o.material.needsUpdate = true; } if ("clearcoat" in k.o.material) k.o.material.clearcoat = k.cc; k.o.material.colorWrite = k.colorWrite; k.o.material.depthWrite = k.depthWrite; k.o.renderOrder = k.order; }
     return { colours: res, balls: keep.map((k) => ({ name: k.o.name, material: k.o.material.name, type: k.o.material.type, castShadow: k.cast, receiveShadow: k.take, side: k.side, clearcoat: k.cc ?? null, transmission: k.o.material.transmission ?? null, transparent: k.o.material.transparent, renderOrder: k.order })) };
   }, { what, eye: state.eye, head: state.head, fovDeg: fov, px });
-  const kinds = ["asItIs", "ballsHidden", "oneSample", "ballsCastNoShadow", "ballsTakeNoShadow", "ballsFrontFacesOnly", "ballsNoClearcoat", "ballsColourNotWritten", "ballsDrawnFirst", "asItIs"]; const rows = {}; let balls = null;
+  const kinds = ["asItIs", "ballsHidden", "oneSample", "ballsCastNoShadow", "ballsTakeNoShadow", "ballsFrontFacesOnly", "ballsNoClearcoat", "ballsColourNotWritten", "ballsDrawnFirst", "ballsDepthNotWritten", "flatKinds", "flatKindsBallsHidden", "asItIs"]; const rows = {}; let balls = null;
   for (let i = 0; i < kinds.length; i++) { const r = await draw(kinds[i]); rows[i + " " + kinds[i]] = r.colours; balls = r.balls; }
   writeFileSync(out, JSON.stringify({ tool: "pipeline/heads/donnie/tripo/lid_px_cause.mjs", headSha256: headSha, headServedTimes: served, tier, seed, state, px, balls, coloursOfEachPxInEachDrawing: rows }, null, 1));
   console.log(JSON.stringify({ px, balls })); for (const [k, v] of Object.entries(rows)) console.log(k, JSON.stringify(v));
