@@ -46,6 +46,26 @@
       "area": 0.983,
       "high": 0.991,
       "wide": 0.987
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.11,
+       "middle": 0.75,
+       "most": 3.58,
+       "places": 288
+      },
+      "middle": {
+       "least": 0.1,
+       "middle": 0.61,
+       "most": 1.3,
+       "places": 756
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 1.22,
+       "most": 5.93,
+       "places": 276
+      }
      }
     },
     "eyeball_L": {
@@ -66,6 +86,26 @@
       "area": 0.971,
       "high": 0.973,
       "wide": 0.97
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.41,
+       "middle": 1.15,
+       "most": 4.78,
+       "places": 282
+      },
+      "middle": {
+       "least": 0.1,
+       "middle": 0.55,
+       "most": 2.2,
+       "places": 782
+      },
+      "outerFifth": {
+       "least": 0.16,
+       "middle": 1.38,
+       "most": 6.55,
+       "places": 316
+      }
      }
     }
    },
@@ -99,6 +139,26 @@
       "area": 0.991,
       "high": 0.991,
       "wide": 0.974
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.1,
+       "middle": 0.66,
+       "most": 1.4,
+       "places": 293
+      },
+      "middle": {
+       "least": 0.12,
+       "middle": 0.85,
+       "most": 2.03,
+       "places": 748
+      },
+      "outerFifth": {
+       "least": 0.12,
+       "middle": 0.54,
+       "most": 1.44,
+       "places": 294
+      }
      }
     },
     "eyeball_L": {
@@ -119,6 +179,26 @@
       "area": 0.974,
       "high": 0.98,
       "wide": 0.964
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.15,
+       "middle": 0.72,
+       "most": 2.41,
+       "places": 288
+      },
+      "middle": {
+       "least": 0.15,
+       "middle": 0.61,
+       "most": 1.98,
+       "places": 764
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 0.52,
+       "most": 1.45,
+       "places": 318
+      }
      }
     }
    },
@@ -152,6 +232,26 @@
       "area": 1.004,
       "high": 0.983,
       "wide": 0.99
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.26,
+       "middle": 1.72,
+       "most": 6.17,
+       "places": 286
+      },
+      "middle": {
+       "least": 0.1,
+       "middle": 0.58,
+       "most": 1.93,
+       "places": 760
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 0.3,
+       "most": 2.95,
+       "places": 308
+      }
      }
     },
     "eyeball_L": {
@@ -172,6 +272,26 @@
       "area": 1.036,
       "high": 1.023,
       "wide": 0.958
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.1,
+       "middle": 2.12,
+       "most": 6.65,
+       "places": 306
+      },
+      "middle": {
+       "least": 0.1,
+       "middle": 0.62,
+       "most": 1.96,
+       "places": 763
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 0.3,
+       "most": 2.2,
+       "places": 395
+      }
      }
     }
    },
@@ -205,6 +325,26 @@
       "area": 1.035,
       "high": 0.998,
       "wide": 1.002
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.1,
+       "middle": 1.69,
+       "most": 3.01,
+       "places": 306
+      },
+      "middle": {
+       "least": 0.1,
+       "middle": 0.76,
+       "most": 2.34,
+       "places": 787
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 0.25,
+       "most": 0.54,
+       "places": 314
+      }
      }
     },
     "eyeball_L": {
@@ -225,6 +365,26 @@
       "area": 1.096,
       "high": 1.009,
       "wide": 1.057
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.97,
+       "middle": 2.11,
+       "most": 3.94,
+       "places": 308
+      },
+      "middle": {
+       "least": 0.1,
+       "middle": 0.64,
+       "most": 2.55,
+       "places": 878
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 0.23,
+       "most": 0.57,
+       "places": 332
+      }
      }
     }
    },
@@ -258,6 +418,26 @@
       "area": 0.98,
       "high": 0.969,
       "wide": 0.981
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.15,
+       "middle": 2.34,
+       "most": 6.48,
+       "places": 294
+      },
+      "middle": {
+       "least": 0.12,
+       "middle": 1.21,
+       "most": 2.63,
+       "places": 756
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 0.47,
+       "most": 3.65,
+       "places": 286
+      }
      }
     },
     "eyeball_L": {
@@ -278,6 +458,26 @@
       "area": 0.957,
       "high": 0.959,
       "wide": 0.934
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.1,
+       "middle": 3.4,
+       "most": 6.44,
+       "places": 309
+      },
+      "middle": {
+       "least": 0.11,
+       "middle": 1.95,
+       "most": 3.35,
+       "places": 741
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 0.57,
+       "most": 3.6,
+       "places": 312
+      }
      }
     }
    },
@@ -311,6 +511,26 @@
       "area": 0.998,
       "high": 0.998,
       "wide": 0.984
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.51,
+       "middle": 2.36,
+       "most": 3.66,
+       "places": 292
+      },
+      "middle": {
+       "least": 0.12,
+       "middle": 1.46,
+       "most": 3.04,
+       "places": 782
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 0.22,
+       "most": 0.45,
+       "places": 303
+      }
      }
     },
     "eyeball_L": {
@@ -331,6 +551,26 @@
       "area": 0.993,
       "high": 0.98,
       "wide": 1.003
+     },
+     "skinInFrontOfTheBallBesideTheOpeningMm": {
+      "noseFifth": {
+       "least": 0.1,
+       "middle": 3.51,
+       "most": 5.28,
+       "places": 296
+      },
+      "middle": {
+       "least": 0.12,
+       "middle": 2.23,
+       "most": 3.95,
+       "places": 792
+      },
+      "outerFifth": {
+       "least": 0.1,
+       "middle": 0.21,
+       "most": 0.54,
+       "places": 315
+      }
      }
     }
    },

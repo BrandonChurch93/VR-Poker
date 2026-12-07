@@ -5,7 +5,8 @@ His file (only read, never in git) carries no ball: his eye is paint on his skin
 his painted eye's reach: how wide, how high, and its area seen from the front (the sum of its triangles' areas, flat).
 A head file: the opening is where the ball shows from the front at rest (eye_ground.py's own rule: the ball is seen where the skin does not
 stand 0.1 mm or more in front of it), on a grid of 0.1 mm: how wide (columns with 3 or more seen places), how high (rows with 3 or more),
-how high at the pupil's middle column, the area, the disc's seen area (the ball's places more than 0.3 mm proud of a plain ball of the
+how high at the pupil's middle column, the area, how far the skin beside the opening stands in front of the ball (within 0.2 mm of the
+opening, by its nose fifth, middle and outer fifth), the disc's seen area (the ball's places more than 0.3 mm proud of a plain ball of the
 white's radius), the white's seen area, and the white's area in the columns past the disc on the nose side and on the outer side.
 For each file it then says eyeball_L against eyeball_R: the area's and the height's ratio, and for a head file each eye against his.
 What it does not say: how the eye looks, or what the page's look, light or camera do.
@@ -17,6 +18,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import his_surface, glbedit, eye_rows as er
 from lid_clear import raster
+from scipy import ndimage
 ap = argparse.ArgumentParser()
 for k in ('his', 'place', 'kinds', 'heads', 'out'): ap.add_argument('--' + k, required=True)
 a = ap.parse_args(); sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest(); LUM = np.array([0.2126, 0.7152, 0.0722]); r2_ = lambda v: round(float(v), 2)
@@ -41,10 +43,15 @@ for item in a.heads.split(','):
         row['eyes'][ball] = dict(wideMm=r2_((cols.max() - cols.min() + 1) * step * 1000), highMm=r2_((rows.max() - rows.min() + 1) * step * 1000), highAtThePupilsMiddleColumnMm=r2_(vis[:, jc].sum() * step * 1000), areaMm2=r2_(vis.sum() * mm2), discSeenMm2=r2_(disc.sum() * mm2), whiteSeenMm2=r2_(white.sum() * mm2),
                                  whitePastTheDiscOnTheNoseSideMm2=r2_(white[:, ax < dlo].sum() * mm2), whitePastTheDiscOnTheOuterSideMm2=r2_(white[:, ax > dhi].sum() * mm2), ballsMiddleMm=[r2_(v * 1000) for v in c],
                                  againstHis=dict(area=round(vis.sum() * mm2 / his[ball]['areaMm2'], 3), high=round((rows.max() - rows.min() + 1) * step * 1000 / his[ball]['highMm'], 3), wide=round((cols.max() - cols.min() + 1) * step * 1000 / his[ball]['wideMm'], 3)))
+        # beside the opening: the places within 0.2 mm of where the ball shows, where skin stands in front of the ball: how far in front (mm), by the opening's nose fifth, middle and outer fifth
+        ring = ndimage.binary_dilation(vis, iterations=2) & ~vis & (ze > -1e8) & (zh > -1e8); gy, gx = np.nonzero(ring); u = (ax[gx] - ax[cols].min()) / max(ax[cols].max() - ax[cols].min(), 1e-9); gap = (zh - ze)[gy, gx] * 1000
+        q3 = lambda v: dict(least=r2_(v.min()), middle=r2_(np.median(v)), most=r2_(v.max()), places=int(len(v))) if len(v) else None
+        row['eyes'][ball]['skinInFrontOfTheBallBesideTheOpeningMm'] = dict(noseFifth=q3(gap[u < 0.2]), middle=q3(gap[(u >= 0.2) & (u <= 0.8)]), outerFifth=q3(gap[u > 0.8]))
     L = row['eyes']['eyeball_L']; R = row['eyes']['eyeball_R']; row['eyeball_L_against_eyeball_R'] = dict(area=round(L['areaMm2'] / R['areaMm2'], 3), high=round(L['highMm'] / R['highMm'], 3), highAtThePupilsMiddleColumn=round(L['highAtThePupilsMiddleColumnMm'] / R['highAtThePupilsMiddleColumnMm'], 3), wide=round(L['wideMm'] / R['wideMm'], 3), white=round(L['whiteSeenMm2'] / R['whiteSeenMm2'], 3))
     out['heads'][name] = row
 json.dump(out, open(a.out, 'w'), indent=1)
 print('his', json.dumps(his))
 for n, r in out['heads'].items():
-    for b in ('eyeball_R', 'eyeball_L'): print(n, b, json.dumps({k: v for k, v in r['eyes'][b].items() if k != 'ballsMiddleMm'}))
+    for b in ('eyeball_R', 'eyeball_L'): print(n, b, json.dumps({k: v for k, v in r['eyes'][b].items() if k not in ('ballsMiddleMm', 'skinInFrontOfTheBallBesideTheOpeningMm')}))
+    for b in ('eyeball_R', 'eyeball_L'): print(n, b, 'skin in front of the ball beside the opening, middle value mm: nose fifth, middle, outer fifth', [r['eyes'][b]['skinInFrontOfTheBallBesideTheOpeningMm'][k]['middle'] for k in ('noseFifth', 'middle', 'outerFifth')])
     print(n, 'L against R', json.dumps(r['eyeball_L_against_eyeball_R']))
