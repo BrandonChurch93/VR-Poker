@@ -1082,3 +1082,59 @@ for (const tier of ["film", "rough"] as const) {
       });
   });
 }
+
+// The eyeballs' stored normals (lead's B1986 (2)): every stored normal of a ball faces outward from the ball's node's own
+// origin (the ball's middle: its points stand 28 mm from it), and the only places where two points of a ball share one
+// place are the ring at the iris's rim, 24 a ball on rough and 32 on film (built so on purpose, a hard rim between the
+// white and the wall that leads down to the iris's disc: each of its places holds two points whose normals differ).
+// Asked of a head built by fit_head.py only (B987: the old head in public/assets/men stays as it is).
+for (const tier of ["film", "rough"] as const) {
+  const file = `${DIR}/vince-head.${tier}.glb`;
+  describe(`Vince's ${tier} head, the eyeballs' stored normals (${file})`, () => {
+    const there = existsSync(file);
+    it.skipIf(!there)("every stored normal of a ball faces outward from its node's origin, and the only doubled places are the ring at the iris's rim", () => {
+      if (!generatorOf(file).endsWith("fit_head.py")) return;
+      const bytes = readFileSync(file);
+      const glb = readGlb(new Uint8Array(bytes));
+      const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+      const jsonLength = view.getUint32(12, true);
+      type Gltf = { nodes: { name?: string; mesh?: number }[]; meshes: { primitives: { attributes: Record<string, number> }[] }[]; accessors: { bufferView: number; byteOffset?: number; count: number }[]; bufferViews: { byteOffset?: number; byteStride?: number }[] };
+      const json = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + jsonLength))) as Gltf;
+      const ring = tier === "film" ? 32 : 24;
+      for (const name of ["eyeball_L", "eyeball_R"]) {
+        const part = glb.parts.get(name)!;
+        expect(part.primitives.length, `${name}: one draw`).toBe(1);
+        const P = part.primitives[0]!.positions;
+        const n = P.length / 3;
+        const acc = json.accessors[json.meshes[json.nodes.find((x) => x.name === name)!.mesh!]!.primitives[0]!.attributes.NORMAL!]!;
+        const bv = json.bufferViews[acc.bufferView]!;
+        const at = 20 + jsonLength + 8 + (bv.byteOffset ?? 0) + (acc.byteOffset ?? 0);
+        const stride = bv.byteStride ?? 12;
+        expect(acc.count, `${name}: a normal a point`).toBe(n);
+        let least = Infinity;
+        let inward = 0;
+        const places = new Map<string, number[]>();
+        for (let i = 0; i < n; i++) {
+          const x = P[3 * i]!, y = P[3 * i + 1]!, z = P[3 * i + 2]!;
+          const r = Math.hypot(x, y, z);
+          const d = (view.getFloat32(at + stride * i, true) * x + view.getFloat32(at + stride * i + 4, true) * y + view.getFloat32(at + stride * i + 8, true) * z) / r;
+          if (d < least) least = d;
+          if (!(d > 0)) inward++;
+          const k = `${x.toFixed(6)},${y.toFixed(6)},${z.toFixed(6)}`;
+          const list = places.get(k);
+          if (list) list.push(i);
+          else places.set(k, [i]);
+        }
+        const doubled = [...places.values()].filter((l) => l.length > 1);
+        // the doubled places all stand on one ring about the ball's own +z: one angle from +z, to a hundredth of a degree
+        const angles = doubled.map((l) => { const i = l[0]!; return (Math.acos(P[3 * i + 2]! / Math.hypot(P[3 * i]!, P[3 * i + 1]!, P[3 * i + 2]!)) * 180) / Math.PI; });
+        const spread = angles.length ? Math.max(...angles) - Math.min(...angles) : 0;
+        console.log(`faces: Vince's ${tier} head, ${name}: ${n} points, least (stored normal . outward from the node's origin) ${least.toFixed(3)}, ${inward} not outward; ${doubled.length} doubled places, all ${angles.length ? Math.min(...angles).toFixed(2) : "-"} to ${angles.length ? Math.max(...angles).toFixed(2) : "-"} degrees from the ball's +z`);
+        expect(inward, `${name}: stored normals that do not face outward from the node's origin`).toBe(0);
+        expect(doubled.length, `${name}: doubled places`).toBe(ring);
+        expect(doubled.every((l) => l.length === 2), `${name}: two points a doubled place`).toBe(true);
+        expect(spread, `${name}: the doubled places stand on one ring`).toBeLessThan(0.01);
+      }
+    });
+  });
+}
