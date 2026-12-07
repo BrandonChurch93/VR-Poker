@@ -36,6 +36,11 @@ import { makeWristGuard } from "./wrist";
  */
 export const TRANSITION_BLEND_STEPS = 9;
 /**
+ * The shares a mix keeps of what the standing glass's guard moved his left wrist one, two and three steps
+ * before, so that the guard lets go over steps and not in one (B2220 (4), B2517 (3)).
+ */
+const GLASS_CARRY: readonly number[] = [0.64, 0.4, 0.16];
+/**
  * B2105 (3): the puppet steps of the ease that ends a cut sip's walk home, where the state names the cut sip
  * (`homing`). Longer than TRANSITION_BLEND_STEPS: his right wrist comes down from his mouth to the rail in it,
  * and no wrist may move over 60 mm in a drawn step (tests/scene.sal.walkhome).
@@ -389,6 +394,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     ],
     tips: bones.filter((b) => new RegExp(`^(?:index|middle|ring|little|thumb)_3_${side}$`).test(b.name)),
   }));
+  /**
+   * What the standing glass's guard moved his left wrist on the steps before, of which a share is kept by a
+   * mix (`GLASS_CARRY`). Set to nothing at the start of each draw and read in the same draw: kept by no draw.
+   */
+  const glassCarry = new THREE.Vector3();
+  const glassFrom = new THREE.Vector3();
   /**
    * His two wrists in a mix of poses. A mix of joint turns carries a wrist along a bow: fastest in its
    * middle, and down through the felt between two poses that both stand over it (47 mm of his left wrist on
@@ -1270,6 +1281,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // Build stateless transition chain from `s.befores` / `s.before` when transitioning between clips or mid-clip cuts.
     // Pure function of `(world.men.Sal, tick)`: changes only on puppet steps, zero cross-frame state.
     const blendChain: { pose: Now; weight: number }[] = [];
+    /** The newest pose's steps into its mix and the mix's length (the chain's first link), -1 with no plain chain. */
+    let mixTopElapsed = -1;
+    glassCarry.set(0, 0, 0);
+    let mixTopSteps = TRANSITION_BLEND_STEPS;
     let blendBase: Now | null = null;
     let blendBaseAction: string | null = null;
     let cigarGlide: { hand: "L" | "R"; mat: THREE.Matrix4; weight: number } | null = null;
@@ -1316,6 +1331,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
               if (posesMatch(beforeNowAt(below, history[hi]!.since - k), { name: prev.name, step: 0, as: prev.as })) break;
             }
             const weight = smoothstep01((elapsed + 1) / (blendSteps + 1));
+            if (hi === 0) {
+              mixTopElapsed = elapsed;
+              mixTopSteps = blendSteps;
+            }
             carryWeight *= 1 - weight;
             blendChain.push({ pose: curNow, weight });
             blendBase = prev;
@@ -1366,7 +1385,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
      * steps. 0 in a sip's own pose (the guard there is the sip's), in a walk home, and with no such pose in
      * the mix: the code as it stood.
      */
-    const cutReachShare = (): number => {
+    const cutReachShare = (newest: number | null = null): number => {
       if (cutSipEase || carryingCutSip || !blendBase || blendChain.length === 0) return 0;
       if (now.as === "PLAYS" && SIP_GLASS_WINDOWS[now.name]) return 0;
       const reaching = (p: Now): boolean => {
@@ -1376,7 +1395,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       let share = 1;
       for (let bi = 0; bi < blendChain.length; bi++) {
         if (reaching(blendChain[bi]!.pose)) return share;
-        share *= 1 - blendChain[bi]!.weight;
+        share *= 1 - (bi === 0 && newest !== null ? newest : blendChain[bi]!.weight);
       }
       return reaching(blendBase) ? share : 0;
     };
@@ -1412,8 +1431,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           liftBlendClearance("L");
         }
       };
-      /** Writes the mix of the chain's poses. `half`: the newest pose is laid on at a half, whatever its share. */
-      const mixPoses = (half: boolean): void => {
+      /** Writes the mix of the chain's poses. `newest`: the newest pose is laid on at that share, whatever its own. */
+      const mixPoses = (newest: number | null): void => {
         poseRaw(base.name, base.step);
         headFit.apply(base.name, base.step);
         restRightHandOnRail(base.name, base.step);
@@ -1444,7 +1463,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           root.updateMatrixWorld(true);
           sipRig.apply(safeWorld, seg.pose);
           outOfGlass(seg.pose);
-          const w = half && bi === 0 ? 0.5 : seg.weight;
+          const w = newest !== null && bi === 0 ? newest : seg.weight;
           if (straight) {
             root.updateMatrixWorld(true);
             for (const arm of reachArms) if (arm.hand) arm.at.lerp(arm.hand.getWorldPosition(_v), w);
@@ -1486,14 +1505,56 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       // left. Read from the state and the tick alone; kept by no draw. Inside a sip's walk home the newest pose
       // of the chain is read the same way, so that an action ending into the idle there is drawn as it is
       // without the cut sip (row 6's pin); the glass's part stays out of it, his hand being at its glass.
-      mixPoses(true);
+      mixPoses(0.5);
       root.updateMatrixWorld(true);
       for (const arm of reachArms) arm.hand?.getWorldPosition(arm.shed);
       liftBlendClearance(undefined, salStacksTopY, idleNow ? 0.5 : restRightNow, stackShareAt(true));
       outOfGlass(now);
       root.updateMatrixWorld(true);
       for (const arm of reachArms) if (arm.hand) arm.shed.subVectors(arm.hand.getWorldPosition(_v), arm.shed);
-      mixPoses(false);
+      // The glass's guard lets go over steps too (B2220 (4), B2517 (3)). Where a cut sip's reaching pose still
+      // holds the mix, his left hand's straight way to the new pose can run through the standing glass: the
+      // guard then lifts his wrist over the rim for a step or two and does nothing on the step his hand is
+      // past it (84 mm on one step and none on the next under "push the pot": his wrist went 124.4 mm in that
+      // drawn step and 73.1 mm with the glass off the table; tests/scene.sal.walkhome-cutters, the ninth
+      // cutter). So the mix is read as it stood one, two and three steps before (the newest pose that many of
+      // its steps back and at the share it had then, the half's reading laid on by that share's bell; the
+      // world and the chain as they are, nothing kept by a draw), and what the guard moves his wrist in each
+      // is taken by GLASS_CARRY's share: along each of the three directions the largest of them. Where the
+      // guard below moves his wrist less than that on this step, his wrist is brought to that much from where
+      // the guard found it, and the guard runs once more. The steps on which the guard rises stay as they
+      // were.
+      const leftArm = reachArms[0]!;
+      if (mixTopElapsed >= 1 && leftArm.hand && cutReachShare() > 0) {
+        for (let back = 1; back <= GLASS_CARRY.length && back <= mixTopElapsed; back++) {
+          const wBack = smoothstep01((mixTopElapsed - back + 1) / (mixTopSteps + 1));
+          const top = blendChain[0]!;
+          const topPose = top.pose;
+          if (topPose.as === "PLAYS") top.pose = { name: topPose.name, step: Math.max(0, topPose.step - back), as: topPose.as };
+          mixPoses(wBack);
+          top.pose = topPose;
+          const shareBack = cutReachShare(wBack);
+          root.updateMatrixWorld(true);
+          if (leftArm.shed.lengthSq() >= 1e-8) {
+            reachWrist(leftArm, leftArm.hand.getWorldPosition(leftArm.at).addScaledVector(leftArm.shed, 4 * wBack * (1 - wBack) * (1 - shareBack)));
+          }
+          liftBlendClearance("L");
+          root.updateMatrixWorld(true);
+          leftArm.hand.getWorldPosition(glassFrom);
+          if (sipRig.clearStandingGlass(safeWorld, shareBack)) {
+            wristGuard.apply();
+            sipRig.clearStandingGlass(safeWorld, shareBack);
+            liftBlendClearance("L");
+            root.updateMatrixWorld(true);
+            leftArm.hand.getWorldPosition(_v).sub(glassFrom);
+            _v.multiplyScalar(GLASS_CARRY[back - 1]!);
+            if (Math.abs(_v.x) > Math.abs(glassCarry.x)) glassCarry.x = _v.x;
+            if (Math.abs(_v.y) > Math.abs(glassCarry.y)) glassCarry.y = _v.y;
+            if (Math.abs(_v.z) > Math.abs(glassCarry.z)) glassCarry.z = _v.z;
+          }
+        }
+      }
+      mixPoses(null);
       const w0 = blendChain[0]!.weight;
       const bell = 4 * w0 * (1 - w0);
       // The half was read with the glass's guard on the far side. Where a cut sip's reaching pose still holds
@@ -1749,10 +1810,29 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       (Boolean(play) || s.action === "sip" || carryingCutSip || (s.cut === true && s.cutOf?.action === "sip"));
     if (!servePlan && !glassCarriedNow && (!sipRowNow || (now.step !== sipRowNow.grab && now.step !== sipRowNow.back))) {
       const towardGrip: boolean | number = sipRowNow ? true : cutReachShare();
+      // What is kept of the guard's work on the steps before (see the mix above): never less than that.
+      const leftHand = reachArms[0]!.hand;
+      const carried = glassCarry.lengthSq() >= 1e-8 && !!leftHand;
+      if (carried) {
+        root.updateMatrixWorld(true);
+        leftHand!.getWorldPosition(glassFrom);
+      }
       if (sipRig.clearStandingGlass(safeWorld, towardGrip)) {
         wristGuard.apply();
         sipRig.clearStandingGlass(safeWorld, towardGrip);
         liftBlendClearance("L");
+      }
+      if (carried) {
+        root.updateMatrixWorld(true);
+        if (leftHand!.getWorldPosition(_v).sub(glassFrom).lengthSq() < glassCarry.lengthSq()) {
+          reachWrist(reachArms[0]!, _v.copy(glassFrom).add(glassCarry));
+          liftBlendClearance("L");
+          if (sipRig.clearStandingGlass(safeWorld, towardGrip)) {
+            wristGuard.apply();
+            sipRig.clearStandingGlass(safeWorld, towardGrip);
+            liftBlendClearance("L");
+          }
+        }
       }
     }
     // B1344 (3): keep Sal's right forearm, cuff, and hand clear of standing roll.Sal.0 and stack.Sal.* on the felt.
