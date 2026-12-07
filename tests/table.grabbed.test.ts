@@ -4,8 +4,9 @@
 // man ..., and the closing is still told. Write your row against that"; the word is "grabbed", B2860 (3)).
 //
 // The table's own step in Node. The hands are set as a test sets them (a wrist, a pinch, what is held): no
-// hands unit is stepped but in the last row, which steps the hands' unit as it is on this branch (src/hands,
-// read, not changed; its refusal of a man's thing, 6a9bb27f on agent/blender-hands, is not on this branch).
+// hands unit is stepped but in one row, which steps the hands' unit as it is on this branch (src/hands,
+// read, not changed; its refusal of a man's thing, 64e26756, came with the merge of the join's b9939e9f:
+// the closing is told and the hand holds the glass 0 ticks).
 // MEASURED in Node; Headset: UNKNOWN.
 import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
@@ -206,7 +207,7 @@ describe("a row when the player's hand closes on a man's own thing (B2817, 4)", 
     console.log(`MEASURED of two things in reach:\n  ${lines.join("\n  ")}`);
   });
 
-  it("with the hands' unit stepped as it is on this branch: the right hand closes on each man's glass; one row on the closing tick names the glass and the man, whatever the hands then hold", () => {
+  it("with the hands' unit stepped as it is on this branch: the right hand closes on each man's glass; one row on the closing tick names the glass and the man, the hand holds it on no tick and the glass has not moved (B2860 (5))", () => {
     const lines: string[] = [];
     for (const man of MEN) {
       const world: World = emptyWorld(config, config.seed);
@@ -234,8 +235,10 @@ describe("a row when the player's hand closes on a man's own thing (B2817, 4)", 
       lines.push(`${man}: closing tick ${closingTick}; rows ${rows.map((r) => `${r.id} on ${r.on} at tick ${r.tick}`).join(", ") || "none"}; the hands held the glass ${heldTicks} ticks; it ended ${(far(glass.p, was) * 1000).toFixed(1)} mm from where it stood`);
       expect(rows.length, `rows of what grabbed for one closing on glass.${man}`).toBe(1);
       expect(rows[0]).toEqual({ tick: closingTick, id: `glass.${man}`, on: man });
+      expect(heldTicks, `${man}: ticks the hands held his glass`).toBe(0);
+      expect(far(glass.p, was), `${man}: how far his glass went`).toBeLessThan(0.001);
     }
-    console.log(`MEASURED with the hands' unit of this branch stepped before the table (its refusal of a man's thing is not on this branch; the ticks held are printed with no bar):\n  ${lines.join("\n  ")}`);
+    console.log(`MEASURED with the hands' unit of this branch stepped before the table (it refuses the hold of a man's thing):\n  ${lines.join("\n  ")}`);
   });
   it("in a night (night.first, seed 2): a closing at the place the world has a card of a man's fan writes one row naming the card and the man, each of the three men; and at a man's glass on a tick he sips the row is written at the glass's place in the world, on the table", () => {
     const n = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
