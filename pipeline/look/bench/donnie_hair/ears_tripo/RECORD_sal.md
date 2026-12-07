@@ -1467,3 +1467,7 @@ Made by `hairline_island.py --rows <the 104> --colour own|his --texelsAMm 1.4 --
 - hs5 (48 rows, `--hairNotSkin --fadeMm 4 --fadeNormalTo outside`, `proofs/vince.hairline.step.hs5.json`): sha256 de257aa1, 3,534,144 B: +16,388 B on the pair (hs4 +13,540). Points 7,405 to 7,442 on the head's mesh: +37 (hs4 +26); the file 7,984 of the bar's 8,000: spare 16. Triangles and draws as the pair. Laid at 1.4 texels a mm in 6 pieces; 11,048 texels under the rows; 1 mix refused.
 - ROW HS on hs5 (`proofs/vince.hairline.rowHS.hs5.json`, rows48): HS1 least 1.239: MET; HS2 0 skin texels: MET.
 - SO, the cost of the temple's 9 rows over hs4: 11 points, 2,848 B, 1,591 texels under the rows. UNKNOWN: what rows GL, W, S read on it and how it looks; it is not drawn (the lead's B1866 (5): the other seen rows, not now).
+
+### hs4m, NAMED 5:34:10 PM MT, Dec 6, BEFORE IT IS MADE (a trial; bound nowhere)
+- WHY: Vince's head's builder binds my step at `--texelsAMm 1.36`, not 1.4 (his mail of 5:27 PM: at 1.4 row 5044 covers 1.053 thousandths of the colour picture against his bar of 1.000). hs4 was made and read at 1.4 only.
+- hs4m = hs4 at his number: `hairline_step.py --hairNotSkin --fadeMm 4 --fadeNormalTo outside --texelsAMm 1.36` on Vince's bound pair (git blob 9d975468 at a291090d), rows `proofs/vince.hairline.rows39.json`. To be read: points and bytes, row HS on the file, then one still at 26.3 degrees upright at rest (tree 4bd5686b) and rows GL and W on it, beside hs4's numbers. Bars unmoved.
