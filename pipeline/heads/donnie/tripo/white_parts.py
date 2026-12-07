@@ -4,6 +4,7 @@
     python3 white_parts.py file --glb HEAD.glb [--report r.json]
     python3 white_parts.py make --glb HEAD.glb --out /tmp/TRIAL.glb --white 1,1,1 | --white-of r.json     (a counting copy, never a head file)
     python3 white_parts.py read --marked WB.png --named NAMED.png [--trial NAME=STILL.png ..] [--file r.json] [--report r.json]
+                                [--skin-from 6 --skin-to 14]
 
 WHY: B1919 (2) (b): both blind readers read the white grey-beige and darker than the skin under the eye (lum 111 to 124 against 169 to
 189). The lead: say part by part what makes it dark, MEASURED, before any change.
@@ -16,7 +17,8 @@ WHY: B1919 (2) (b): both blind readers read the white grey-beige and darker than
          (--white-of): same ball, same place, same light, another base colour.
   read   on stills of one camera (ring_still.mjs, the seat's flags): MARKED is the whole-ball marked copy's still (pupil_mark.py mark
          --whole-ball: the white pure red); a white px is a red px of it (red over 150, green and blue under 60) joined through marked px to a pupil's or an iris's mark; the eyes are parted at
-         the widest empty gap of columns. The skin under an eye: in each of its columns, the px 6 to 14 below the lowest marked px.
+         the widest empty gap of columns. The skin under an eye: in each of its columns, the px --skin-from to --skin-to (6 to 14; at the seat's
+         own lens, 70, the same band in mm is 2 to 5) below the lowest marked px.
          Said per eye from the picture's left, for NAMED and every trial still: the middle value of lum (8 bit) over the white's px and
          over the skin's px, and their middle colours.
 The parts, read off those numbers (all in the still's 8 bit lum): the white as it stands; the white with the skin's own base colour
@@ -88,9 +90,9 @@ def read(a):
         w = np.zeros_like(red); w[:, s:e] = red[:, s:e]; sk = np.zeros_like(red)
         for x in range(s, e):
             ys = np.where(ball[:, x])[0]
-            if len(ys): sk[min(ys.max() + 6, H - 1):min(ys.max() + 15, H), x] = True
+            if len(ys): sk[min(ys.max() + a.skin_from, H - 1):min(ys.max() + a.skin_to + 1, H), x] = True
         masks.append((w, sk))
-    rep = dict(tool='pipeline/heads/donnie/tripo/white_parts.py read', marked=dict(still=os.path.basename(a.marked), sha256=sha(a.marked), headSha256=rm['head']['sha256']), camera=rm['camera'], state=rm['state'], lookJsonSha256=rm['lookJsonSha256'], tier=rm['tier'], stills={})
+    rep = dict(tool='pipeline/heads/donnie/tripo/white_parts.py read', marked=dict(still=os.path.basename(a.marked), sha256=sha(a.marked), headSha256=rm['head']['sha256']), camera=rm['camera'], state=rm['state'], lookJsonSha256=rm['lookJsonSha256'], tier=rm['tier'], skinUnderTheEyePxBelowTheLowestMarkedPx=[a.skin_from, a.skin_to], stills={})
     for nm, p in [('named', a.named)] + [t.split('=', 1) for t in (a.trial or [])]:
         r = rec(p); assert r['camera'] == rm['camera'] and r['checkout']['filesThatDifferFromTheCommit'] == 0 and r['tier'] == rm['tier']; im = np.asarray(Image.open(p).convert('RGB'), float); lum = im @ LUM; eyes = []
         for (w, sk) in masks: eyes.append(dict(whitePx=int(w.sum()), whiteLum=round(float(np.median(lum[w])), 1), whiteLumLowToHigh=[round(float(v), 1) for v in np.percentile(lum[w], [10, 90])], whiteColour=[int(v) for v in np.median(im[w], 0)],
@@ -104,7 +106,7 @@ def main():
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest='cmd', required=True)
     f = sub.add_parser('file'); f.add_argument('--glb', required=True); f.add_argument('--report')
     m = sub.add_parser('make'); m.add_argument('--glb', required=True); m.add_argument('--out', required=True); m.add_argument('--white'); m.add_argument('--white-of'); m.add_argument('--report')
-    r = sub.add_parser('read'); r.add_argument('--marked', required=True); r.add_argument('--named', required=True); r.add_argument('--trial', action='append'); r.add_argument('--file'); r.add_argument('--report')
+    r = sub.add_parser('read'); r.add_argument('--marked', required=True); r.add_argument('--named', required=True); r.add_argument('--trial', action='append'); r.add_argument('--file'); r.add_argument('--report'); r.add_argument('--skin-from', type=int, default=6); r.add_argument('--skin-to', type=int, default=14)
     a = ap.parse_args(); dict(file=file_, make=make, read=read)[a.cmd](a)
 
 if __name__ == '__main__':
