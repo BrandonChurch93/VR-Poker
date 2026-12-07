@@ -125,9 +125,17 @@ const PIN_WIDTH_RAD = 0.005;
 // halving, the file alone each time: f69fedc0 (before merge 31) reads 0.2425 at tick 44,756; 42f57091 (merge 31)
 // reads 0.2342 at tick 44,752; the faces' mend 097850ad (the cap eased from 48 to 68 degrees) leaves it at 0.2342
 // (f93c361c). The other five read their pins there (Vince 0.2437 / 0.2331 / 0.2400, Donnie 0.2396 / 0.2321).
+// One pin counted again by the men's builder on the merge of next19 ac150967 into agent/rough-bodies (b777b5cc; the
+// lead's B2010 (1)), the bar's line above untouched (0.30 rad; the width 0.005 rad):
+//   seed 1987 Donnie 0.2396 (tick 109,720, idle) -> 0.2246 (tick 19,756, idle, line D1.99).
+// MEASURED on b777b5cc's files, silent lengths, heads public/assets/men/<man>-head.<rough|film>.glb Vince 9d975468 /
+// b695b9d3, Sal 9a9ba351 / c3ea75cb, Donnie f0d99bea / 38f35269. Mover: STATED, not halved: it comes with this
+// branch's side of the merge (the 34 commits of agent/rough-bodies that next19 did not hold; next19 alone reads
+// 0.2396 by the joiner's reading above); which of them moves it is UNKNOWN. The other five read inside their pins'
+// width there (Vince 0.2431 / 0.2341 / 0.2400 pinned; Donnie seed 2 0.2342, seed 3 0.2288 against 0.2321).
 const TODAY: Record<"Vince" | "Donnie", Record<number, number>> = {
   Vince: { 2: 0.2431, 1987: 0.2341, 3: 0.24 },
-  Donnie: { 2: 0.2342, 1987: 0.2396, 3: 0.2321 },
+  Donnie: { 2: 0.2342, 1987: 0.2246, 3: 0.2321 },
 };
 
 const k = config.clock.tickHz / config.clock.puppetStepHz;

@@ -90,7 +90,10 @@ describe("whom a row is said to", () => {
 
   it("no row with no field to is left without one of the three answers, and none is said to a thing", () => {
     const rows = SCRIPT.filter((r) => r.to === undefined);
-    expect(rows.length).toBe(59);
+    // 58 where 59 stood (the lead's B2010 (1)). No row left script/lines.json (657 rows before and after): row
+    // F1.27 (Vince, the sound "a long slow breath out") was given a field `to` (Donnie) by the sound's 77f493cb,
+    // which came in with next19 ac150967, and so left this count.
+    expect(rows.length).toBe(58);
     for (const r of rows) expect(["You", "Sal", "Vince", "Donnie"], r.id).toContain(saidToOf({}, r.speaker as ManName, r.id, 1000));
   });
 });

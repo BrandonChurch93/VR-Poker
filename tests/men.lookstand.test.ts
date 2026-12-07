@@ -147,8 +147,15 @@ const nightOf = (seed: number): Read => {
  * and 3,643 -> 3,576, and those begun under 0.6 s after the look before 374 -> 308, 545 -> 462 and 615 -> 514.
  * STATED why: a look that is held longer is followed by fewer young looks. The two bars above are as they were.
  * PINNED A FOURTH TIME (the lead's B1957 (1), Dec 6, 2026): 28 / 37 / 37; the cause is said in the file's head.
+ * PINNED A FIFTH TIME (the lead's B2010 (1), Dec 6, 2026) on the merge of next19 ac150967 into this branch
+ * (b777b5cc): 28 / 36 / 37 on seeds 2 / 3 / 1987 where 28 / 37 / 37 stood. MEASURED there, silent lengths, heads
+ * public/assets/men/<man>-head.<rough|film>.glb Vince 9d975468 / b695b9d3, Sal 9a9ba351 / c3ea75cb, Donnie
+ * f0d99bea / 38f35269: seed 3 last tick 96,388 (96,524 before the merge), 2,975 new looks (2,977), 467 young
+ * (464), 36 over 0.5 rad (the old rule 36); seeds 2 and 1987 as pinned. The night of seed 3 is another night in
+ * next19 (it ends 136 ticks sooner). STATED in tests/men.headturn.test.ts, not halved here: the shop's 5e2c4150
+ * ("seed 3's night ends on 96,388 where 96,524 stood").
  */
-const PINNED: Record<number, number> = { 2: 28, 3: 37, 1987: 37 };
+const PINNED: Record<number, number> = { 2: 28, 3: 36, 1987: 37 };
 
 describe("the men: a new look and the stand-in's own from-point (lookFromStand)", () => {
   for (const seed of [2, 3, 1987]) {
