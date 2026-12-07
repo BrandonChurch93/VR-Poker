@@ -14,7 +14,7 @@ import { SIM, clampInRoom, clampVelocity, groundAt, halfOf, isFlat, isFree, keep
 import { FAN, cardsOf, dropHomeWay, fanCardPose, holdPointOf, homeWayTicks, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
 import { dollarsWorth, isMoney, isPastLineOf, moneyOf, moneySpotOf, potPlace, stacksWorth } from "./money";
 import { moneySpots } from "./layout";
-import { SHORT_UNREAD, forgetLetGo, freeBesideStanding, isLetGoThing, letGo, letGoShortAt, standingFor } from "./letgo";
+import { SHORT_UNREAD, forgetLetGo, freeBesideStanding, isLetGoThing, letGo, letGoShortAt, sendTo, standingFor } from "./letgo";
 
 /**
  * The hand as the table sees it. STAND-IN NUMBERS, not the config's: the hands unit (src/hands) owns the
@@ -433,6 +433,30 @@ export const freePlaceNear = (things: ThingsSlice, id: string, at: readonly [num
  * the fan laid gently over the felt (a row), the ranking card let go gently near its place (layRankingHome),
  * and the five things of letgo.ts (the roll, the keys, the two cards of words, the player's own glass).
  */
+/**
+ * The table's let-go takes a place the hand names (the lead's B1908 (2), way (a), and B1909 (5), Dec 6, 2026).
+ * Read by src/hands/table-port.ts: while this is true a hand may name the place of the thing it lets go, as
+ * `world.hands.more[side].sentTo = { id, at: [x, z], tick }` on the tick it lets go (index.ts reads it there).
+ */
+export const LET_GO_TAKES_PLACE = true;
+/**
+ * A hand lets the thing `id` go and names the place `at` it sends it to (B1908, 2). The place taken is the
+ * one this file's own call answers for `at` (freePlaceNear with no margin): `at` itself where the thing may
+ * lie there, else the free place nearest it. The thing goes there on a computed way (letgo.ts, sendTo) and
+ * is laid turned about the upright as the hand had it; a playing card face down, unless its face looked up
+ * in the hand (the fan's rule of release). False, with nothing written, for the fan, for a thing in no hand,
+ * for a place that is no number or has no free place near: the caller lets it go as ever (release).
+ */
+export const releaseTo = (things: ThingsSlice, id: string, at: readonly [number, number]): boolean => {
+  if (id === FAN_ID || !Array.isArray(at) || !Number.isFinite(at[0]) || !Number.isFinite(at[1])) return false;
+  const t = thingById(things, id);
+  if (!t || t.heldBy === null) return false;
+  const place = freePlaceNear(things, id, [at[0], at[1]]);
+  if (!place) return false;
+  const faceUp = t.kind !== "card" || qTurn(t.q, [0, 1, 0])[1] > 0.6;
+  return sendTo(things, t, place, qLying(yawOf(t.q), faceUp));
+};
+
 export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 0, 0]): void => {
   const sv = clampVelocity(v, SIM.maxSpeed);
   const sw = sanitizeSpin(w);

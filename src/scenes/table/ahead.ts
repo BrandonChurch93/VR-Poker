@@ -19,7 +19,7 @@ import type { ThingsSlice, Vec3 } from "../../core/world";
 import { clockNumbers } from "../../core/config";
 import type { ClockNumbers } from "../../core/tick";
 import { GO_WAY_KEYS, stepPaths } from "./cards";
-import { stepGoWays, stepLetGoRest } from "./letgo";
+import { AHEAD_TALLY, stepGoWays, stepLetGoRest } from "./letgo";
 import { homeOf, release } from "./queries";
 import { stepFreeThings } from "./things";
 
@@ -54,6 +54,7 @@ const onAWay = (data: Record<string, unknown>): boolean => data.path === true ||
  * copy. Null when there is no such thing or it is in no hand.
  */
 export const restOfLetGo = (things: ThingsSlice, id: string, from: Vec3, v: Vec3, tick = 0, w: Vec3 = [0, 0, 0], clock: ClockNumbers = clockNumbers()): RestAhead | null => {
+  AHEAD_TALLY.rests++;
   if (!things.list.some((t) => t && t.id === id && t.heldBy !== null)) return null;
   const copy = structuredClone(things);
   const t = copy.list.find((x) => x && x.id === id)!;

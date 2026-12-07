@@ -46,7 +46,7 @@ import { clockNumbers } from "../../core/config";
 import { LINE, REST_CLEAR_M, SEATS, TABLE, type Flat } from "./layout";
 import { hasKind, kindOf, qLying, qTurn, qUnit, yawOf } from "./kinds";
 import { LANDING, blockersOf, depthBetween, footprintOf, gapBetween, keptOutlineOf, type Blocker } from "./landing";
-import { MEN_SOLIDS, OFF_THE_CARD, SIM, clampVelocity, clearOfCard, deepInCard, depthInCard, footprintHolds, gapToCard, groundAt, halfOf, isFlat, isLow, layAt, letFly, pileAt, standsYet, stepAlone, wake } from "./things";
+import { MEN_SOLIDS, OFF_THE_CARD, SIM, clampVelocity, clearOfCard, deepInCard, depthInCard, footprintHolds, gapToCard, groundAt, halfOf, isFlat, isLow, layAt, letFly, pileAt, radiusOf, standsYet, stepAlone, wake } from "./things";
 import { GO_WAY_KEYS, HOME_WAY, startHomeWay } from "./cards";
 import { isPastLineOf } from "./money";
 import { unstampMove } from "./handsteps";
@@ -103,6 +103,14 @@ export const LET_GO = {
   /** Within this far of where a slide starts and of where it ends it may pass as near a thing as that end lies to it. */
   nearM: 0.03,
 } as const;
+
+/**
+ * How often a fall was played ahead (the lead's B1908 (2), Dec 6, 2026: "0 calls of restOf fall inside any
+ * tick"): `falls` by the let-go's own rule inside a tick (whyNoFall, one for each share of the hand's speed
+ * tried), `rests` by restOfLetGo (ahead.ts), which is asked from outside. A count for whoever measures; the
+ * table reads neither.
+ */
+export const AHEAD_TALLY = { falls: 0, rests: 0 };
 
 const KINDS_LET_GO: ReadonlySet<string> = new Set(["roll", "keys", "house_card", "ranking_card", "glass"]);
 /** The things of B1295 (3): the roll, the keys, the two cards of words, and the player's own glass. */
@@ -174,6 +182,7 @@ const dropAs = (t: Thing, v: Vec3, w: Vec3) => {
  * thing home"): null when it flies clear, else the rule that does not let it fall with this speed.
  */
 const whyNoFall = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, st: readonly Standing[], clock: ClockNumbers): string | null => {
+  AHEAD_TALLY.falls++;
   const copy: Thing = { ...t, p: [t.p[0], t.p[1], t.p[2]], q: [t.q[0], t.q[1], t.q[2], t.q[3]], v: [0, 0, 0], w: [0, 0, 0], data: { ...t.data }, heldBy: null };
   dropAs(copy, v, w);
   const list = things.list.map((g) => (g === t ? copy : g));
@@ -1223,6 +1232,59 @@ export const letGo = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, home: Hom
   const way = liftedWay(things.list, t, st, goal.at, goal.q);
   if (kindOf(t.kind).tips) t.data.tip = false;
   startGoWay(things, t, way.pts, goal.q, way.turnOn);
+  return true;
+};
+
+/**
+ * A hand lets a thing go and names the place it sends it to (the lead's B1908 (2), way (a), Dec 6, 2026: "the
+ * table's let-go takes the place the hand names ... and brings the thing there on a computed way, as it
+ * already does for a thing's home; the hand makes its stroke at a set speed and asks nothing of the table
+ * inside a tick"). `to` is a place on the felt where the thing may lie turned `q` (queries.ts, releaseTo,
+ * finds it). The way: level at the hand's height, or first up to where its underside is LET_GO.liftClearM
+ * over the top of every thing that stands or lies within its own reach of the way (and over all that lies
+ * lower than a pile), round the men (roundMen), and straight down onto the place. It turns on the last level
+ * leg. No fall is played ahead and no outline is read: each thing by its middle, its radius and its top. One
+ * of the five let-go things keeps the rule of the rest (stepLetGoRest) as after any let-go. False, with
+ * nothing written, when `to` is not on the felt.
+ */
+export const sendTo = (things: ThingsSlice, t: Thing, to: Flat, q: Quat): boolean => {
+  if (!t || !hasKind(t.kind) || !Number.isFinite(to[0]) || !Number.isFinite(to[1]) || groundAt(to[0], to[1]).name !== "felt") return false;
+  const list = things.list;
+  const endQ = qUnit(q);
+  const ghost = ghostAt(t, to, endQ);
+  const turns = turnBetween(qUnit(t.q), endQ) > 1;
+  const size = kindOf(t.kind).size;
+  const ball = Math.hypot(size[0], size[1], size[2]) / 2;
+  const r = turns ? ball : Math.max(reachOf(t), reachOf(ghost));
+  const half = turns ? ball : Math.max(halfTallOf(t), halfOf(ghost));
+  const endY = supportY(list, t, to[0], to[1]) + halfOf(ghost);
+  const from: Flat = [t.p[0], t.p[2]];
+  const legs: Flat[] = [from, ...roundMen(from, to, r)];
+  let most = TABLE.feltY + LET_GO.pileM;
+  for (const g of list) {
+    if (!g || g === t || !hasKind(g.kind) || g.where !== "table" || g.heldBy !== null) continue;
+    const top = g.p[1] + halfOf(g);
+    if (top <= most) continue;
+    const reach = radiusOf(g) + r + LET_GO.standClearM;
+    for (let i = 1; i < legs.length; i++) {
+      if (farFromLeg([g.p[0], g.p[2]], legs[i - 1]!, legs[i]!) >= reach) continue;
+      most = top;
+      break;
+    }
+  }
+  const high = Math.max(t.p[1], most + half + LET_GO.liftClearM, endY);
+  const pts: Pt[] = [];
+  if (high > t.p[1] + 1e-6) pts.push([from[0], high, from[1], 0]);
+  for (let i = 1; i < legs.length; i++) pts.push([legs[i]![0], high, legs[i]![1], 0]);
+  const turnOn = pts.length - 1;
+  if (high > endY + 1e-6) pts.push([to[0], endY, to[1], 0]);
+  if (isLetGoThing(t)) {
+    t.data.letGo = true;
+    t.data.letGoTries = 0;
+  }
+  if ("letGoRule" in t.data) delete t.data.letGoRule;
+  if (kindOf(t.kind).tips) t.data.tip = false;
+  startGoWay(things, t, pts, endQ, turnOn);
   return true;
 };
 
