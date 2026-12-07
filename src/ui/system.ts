@@ -730,7 +730,7 @@ interface ReadySlotJob {
 interface WorldUiCache {
   slideTargets: Map<string, { target: Placement; startedTick: number }>;
   softBlocked: Map<string, string>;
-  lastSpeakerPlace: Map<ManName, Pick<Placement, "p" | "q" | "atEdge">>;
+  lastSpeakerPlace: Map<ManName, Pick<Placement, "p" | "q" | "atEdge" | "widthM" | "heightM">>;
   headBoxOffsets: Map<ManName, HeadBoxOffset>;
   preplaced: Map<string, { lineId: string; firstPartTick: number; place: Placement; eyeP: Vec3; eyeQ: Quat; prevP: Vec3 | null; actionsKey: string }>;
   preplaceJob: PreplaceJob | null;
@@ -1344,7 +1344,11 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
               if (span > 4) {
                 appendLineLookaheadRange(world, tick + 1, tick + span, c, laFaces, laObs, laCardsHand, 4, laMenHands, cache, poseMemo);
               }
-              const lastPlace = old ?? cache.lastSpeakerPlace.get(d.caption.speaker) ?? null;
+              // B2135 (2): When `old` just left the view (head turn), do not pass an out-of-view `lastPlace`
+              // or `tryClampedExact` will clamp it to the razor edge of `fullView` and re-evict on the next tick.
+              // Only reuse `lastSpeakerPlace` for a fresh line when it is still inside `eyes`.
+              const prevSpkPlace = !old ? cache.lastSpeakerPlace.get(d.caption.speaker) ?? null : null;
+              const lastPlace = prevSpkPlace && stillInView(eyes, prevSpkPlace) ? prevSpkPlace : null;
               found = placeCaption(
                 {
                   ...d.input,
@@ -1430,7 +1434,13 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
                 }
               }
             }
-            cache.lastSpeakerPlace.set(d.caption.speaker, { p: found.p, q: found.q, atEdge: found.atEdge });
+            cache.lastSpeakerPlace.set(d.caption.speaker, {
+              p: found.p,
+              q: found.q,
+              atEdge: found.atEdge,
+              widthM: found.widthM,
+              heightM: found.heightM,
+            });
             if (found.softHit) softBlocked.set(d.caption.lineId, "soft");
             else if (found.obstacleHit) softBlocked.set(d.caption.lineId, "obs");
             else softBlocked.delete(d.caption.lineId);
