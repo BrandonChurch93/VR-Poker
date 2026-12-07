@@ -1,7 +1,7 @@
 // B2127 (1): keeps the page's console lines and the page's and browser's close and crash events of a test,
 // from outside the test. Loaded with NODE_OPTIONS=--require; it wraps chromium.launch of the tree's own
 // playwright-core and only listens. No test file, no tool of the tree and no browser argument is changed
-// (but for the net log asked for by PW_WATCH_NETLOG, below).
+// (but for the net log asked for by PW_WATCH_NETLOG and the arguments asked for by PW_WATCH_ARGS, below).
 const out = process.env.PW_WATCH_LOG;
 if (out) {
   try {
@@ -21,6 +21,13 @@ if (out) {
       if (process.env.PW_WATCH_NETLOG) {
         const o = { ...(args[0] || {}) };
         o.args = [...(o.args || []), `--log-net-log=${process.env.PW_WATCH_NETLOG}.${id}.json`];
+        args[0] = o;
+      }
+      // B2299 (4): only when PW_WATCH_ARGS is set (a reading of what a browser flag changes): its arguments,
+      // split at spaces, are handed to the browser after the test's own.
+      if (process.env.PW_WATCH_ARGS) {
+        const o = { ...(args[0] || {}) };
+        o.args = [...(o.args || []), ...process.env.PW_WATCH_ARGS.split(/\s+/).filter(Boolean)];
         args[0] = o;
       }
       const browser = await launch.apply(this, args);

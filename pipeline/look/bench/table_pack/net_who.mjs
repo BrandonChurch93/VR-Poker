@@ -29,7 +29,9 @@ const t0 = Date.now();
 const asked = [];
 const failed = [];
 if (!read) {
-const { browser, page } = await launch({ width: 320, height: 180, extraArgs: [`--log-net-log=${netlog}`, "--net-log-capture-mode=Default"] });
+// B2299 (4): --extra "--one-argument --another" hands the browser arguments more, to read what a flag changes.
+const extra = (flag("extra", "") || "").split(/\s+/).filter(Boolean);
+const { browser, page } = await launch({ width: 320, height: 180, extraArgs: [`--log-net-log=${netlog}`, "--net-log-capture-mode=Default", ...extra] });
 page.on("request", (r) => { if (/^https:/.test(r.url())) asked.push(r.url().slice(0, 200)); });
 page.on("requestfailed", (r) => failed.push(`${r.url().slice(0, 200)} ${r.failure()?.errorText}`));
 await page.goto(url);
@@ -54,7 +56,7 @@ for (const [id, s] of bySource) {
   const host = s.events.find((e) => e.params?.host || e.params?.address || e.params?.group_id);
   if (errs.some((x) => /SSL|CONNECTION_CLOSED/.test(x)) && s.type !== "URL_REQUEST") sslFails.push({ id, type: s.type, what: (host?.params.host ?? host?.params.group_id ?? host?.params.address ?? "").toString().slice(0, 120), errors: [...new Set(errs)] });
 }
-const got = { url, seconds, ms: Date.now() - t0, thePageAskedHttps: asked, thePagesFailedRequests: failed, events: log.events.length, requests, sslFails };
+const got = { url, seconds, extra: (flag("extra", "") || ""), ms: Date.now() - t0, thePageAskedHttps: asked, thePagesFailedRequests: failed, events: log.events.length, requests, sslFails };
 writeFileSync(out, JSON.stringify(got, null, 1));
 if (!read && flag("keep", null) === null) rmSync(netlog);
 const tally = {};
