@@ -3173,3 +3173,15 @@ All MEASURED unless marked.
 - On 0d0d8acf (`npx vitest run --project unit tests/shop.by-hands tests/shop.nomoney`, 3 files): tests/shop.by-hands 48 passed, 6 failed "Expect test to fail": ball and camera thrown at Vince (mark line 169), Donnie's and Sal's own glass cannot be taken (line 207), the drink thrown in his face and the camera pressed (line 293). B2841 (4): nothing is laid over the hands' lay until the shop's builder strikes them. tests/shop.nomoney 21 of 32 failed there.
 - Named and waiting: the shop's f232f9fa, the men's 7951aa0c, Sal's head's bd15f0bb (the B2865 mark over c16ca651f). Not laid: the first mouth's 6d78b11c9 (it comes fitted on Sal's head's pair on agent/mouth-inside-inhand, B2874 (2)).
 - The chain was started again on 0d0d8acf at 3:03 PM: tsc, build, tests/engine.headset and tests/join.shaderconsole alone first (B2874 (3)), then the groups.
+
+### Heartbeat, clock read 3:26:22 PM MT (Dec 7): Sal's new head, the shop's pins, the table's 56e9a407 and the light's lid-rim mend are on the line in hand
+
+All MEASURED unless marked.
+
+- next21 unchanged: 0d91cf4e45264b84bd30bea970abf08e2dab3f07.
+- Side branch agent/whole-game-inhand: b9939e9f8932e40a0b189be4f89512ab22c40652 (tree d2b168d992ac65214f50a96fa7da8248cc8c425d), 31 first-parent commits over 68f47cc3. Over 0d0d8acf: a378b954 the men's 7951aa0c; 474cb154 Sal's head's bd15f0bb (marks B2844 and B2865); 6ed4eb54 made files (places.json head c9db775f -> e9374e76, radiusM 0.3012 -> 0.2986; portrait-sal.png 71,333 px of 262,144 differ, largest step 141 of 255); 2e568a4e the record (one sha256 row, no number); 06c10de8 the page's 19478302; 418002cc the table's 56e9a407; 42441fec the shop's be18a853 (six marks struck by him, pins found again); ad8bb371 the hands' 9e9a24b9; b9939e9f the light's 9d923f0c (B2882).
+- Marks on b9939e9f, both forms (`git grep -n -E '\b(it|test)\.fails' b9939e9f -- tests`, comment lines out): 28 lines in 13 files.
+- tests/engine.headset.test.ts alone on 0d0d8acf after the build (rc 0, dist 237 MB): 1 file failed, 8 of 8 rows passed, 565.11 s; "Error: Hook timed out in 10000ms" at tests/engine.headset.test.ts:523:3 (afterAll: browser.close, server.close) in "headset at full 1280x720 and 4 samples (B754)". With that describe alone the file passed on 0a0ff7ed and on 198a61fb. The lay is not found yet. No limit is lengthened (B2887 (1)).
+- On b9939e9f nothing is read by me yet: tsc, the made files, the record, then the chain (the pins' files first).
+- STATED by the faces' owner on 474cb154: tests/faces.store row 1 red (404 on /packs/manifest.json, the page's c92f1893), tests/faces.laugh-squeeze and tests/faces.smile-scowl red with Sal's new head; two of his marks now pass (faces.sal-laugh-iris, faces.sal-laugh-eye-arch).
+- STATED by the back reader on 5b720bc2, unit whole: 569 files, 563 passed, 3 failed, 3 skipped; 4,991 rows, 23 failed (shop.nomoney 21, shop.cap 1 on time, ui.portraits 1).
