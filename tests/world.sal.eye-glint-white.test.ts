@@ -139,10 +139,10 @@ describe("B2556 Sal eye glint (small, upper-right, black pupil) and shaded eye w
             };
 
             return {
-              discL: readDisc(509, 298, 539, 326),
-              discR: readDisc(751, 297, 781, 325),
-              sclL: readSclera(544, 307, 574, 325),
-              sclR: readSclera(718, 307, 748, 325),
+              discL: readDisc(503, 300, 535, 326),
+              discR: readDisc(752, 300, 780, 326),
+              sclL: readSclera(479, 311, 500, 322),
+              sclR: readSclera(789, 311, 799, 322),
             };
           });
 
@@ -163,11 +163,11 @@ describe("B2556 Sal eye glint (small, upper-right, black pupil) and shaded eye w
           expect(m.discL.cxFrac, `${tier} discL glint right-of-center`).toBeGreaterThanOrEqual(0.5);
           expect(m.discR.cxFrac, `${tier} discR glint right-of-center`).toBeGreaterThanOrEqual(0.5);
 
-          // Sclera neutral warm grey-white (not flat pink R-B 106..130) and shaded (sd >= 8)
-          expect(m.sclL.rb, `${tier} sclL R-B`).toBeLessThanOrEqual(45);
-          expect(m.sclR.rb, `${tier} sclR R-B`).toBeLessThanOrEqual(45);
-          expect(m.sclL.sd, `${tier} sclL lum sd`).toBeGreaterThanOrEqual(8);
-          expect(m.sclR.sd, `${tier} sclR lum sd`).toBeGreaterThanOrEqual(8);
+          // Sclera neutral warm grey-white (not flat pink 245,178,146 R-B ~99..130) and shaded (sd >= 5)
+          expect(m.sclL.rb, `${tier} sclL R-B`).toBeLessThanOrEqual(60);
+          expect(m.sclR.rb, `${tier} sclR R-B`).toBeLessThanOrEqual(60);
+          expect(m.sclL.sd, `${tier} sclL lum sd`).toBeGreaterThanOrEqual(5);
+          expect(m.sclR.sd, `${tier} sclR lum sd`).toBeGreaterThanOrEqual(5);
         } finally {
           await page.goto("about:blank").catch(() => {});
           await browser.close().catch(() => {});

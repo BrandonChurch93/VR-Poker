@@ -202,8 +202,8 @@ export const EYE_SPEC_KNEE = 3.0;
  * scales with `now.lamp` and drops to 0 when the lamp is out.
  */
 export const VINCE_EYE_SCLERA_FILL: readonly [number, number, number] = [0.91, 0.39, 0.28];
-/** Linear diffuse radiance target `[R, G, B]` for Vince's shade-gated sclera fill (B1570 (3)): backs off as direct+indirect light rises so rest, laugh, and room.v1 t33 all stay within 12/ch of V1 and <= 17/ch apart with 0 px at 255 on both tiers. */
-export const VINCE_EYE_SCLERA_TARGET: readonly [number, number, number] = [0.80, 0.28, 0.145];
+/** Linear diffuse radiance target `[R, G, B]` for Vince's shaded sclera fill (B2550 / B2574 (1)): neutral cream-white shaded under the upper lid and corners, keeping the pale band beside the dark and dropping to 0 when the lamp is out. */
+export const VINCE_EYE_SCLERA_TARGET: readonly [number, number, number] = [0.26, 0.23, 0.21];
 
 /**
  * Lamp-scaled sclera fill on Sal's eye materials (`clay_eye_atlas` on rough, `clay_eye.001` on film; B1404 (3)).
@@ -212,15 +212,15 @@ export const VINCE_EYE_SCLERA_TARGET: readonly [number, number, number] = [0.80,
  */
 export const SAL_EYE_SCLERA_FILL_ROUGH: readonly [number, number, number] = [2.52, 0.97, 0.54];
 export const SAL_EYE_SCLERA_FILL_FILM: readonly [number, number, number] = [1.26, 0.40, 0.19];
-/** Linear diffuse radiance target `[R, G, B]` for Sal's shade-gated sclera fill (B1424 (3)): backs off as direct+indirect light rises so rest, laugh, and turns all stay within 12 of V1 with 0 px at 255 on both tiers. */
-export const SAL_EYE_SCLERA_TARGET: readonly [number, number, number] = [1.06, 0.40, 0.225];
+/** Linear diffuse radiance target `[R, G, B]` for Sal's shaded sclera fill (B2556): neutral warm grey-white shaded under the upper lid and corners, 0 when lamp is out. */
+export const SAL_EYE_SCLERA_TARGET: readonly [number, number, number] = [0.39, 0.36, 0.35];
 
 /**
- * Lamp-scaled sclera fill on Donnie's `donnie_clay_eye` material (both tiers; B1404 (4)).
- * Lifts Donnie's eye whites to V1's target with zero new draws and zero new lights;
- * scales with `now.lamp` and drops to 0 when the lamp is out.
+ * Lamp-scaled shaded sclera target on Donnie's `donnie_clay_eye` material (both tiers; B2534 (2)).
+ * Shaded under the upper lid and corners; scales with `now.lamp` and drops to 0 when the lamp is out.
  */
-export const DONNIE_EYE_SCLERA_FILL: readonly [number, number, number] = [0.33, 0.08, 0.035];
+export const DONNIE_EYE_SCLERA_FILL: readonly [number, number, number] = [0.50, 0.42, 0.36];
+export const DONNIE_EYE_SCLERA_TARGET: readonly [number, number, number] = [0.50, 0.42, 0.36];
 
 const EYE_PARS_ANCHOR = "#include <lights_pars_begin>";
 const EYE_END_ANCHOR = "#include <lights_fragment_end>";
@@ -258,6 +258,7 @@ export const injectEyePointShader = (
   scleraFill: readonly [number, number, number] | null = null,
   scleraTarget: readonly [number, number, number] | null = null,
   scleraPull = false,
+  scleraShaded = false,
 ): string => {
   if (!fragmentShader.includes(EYE_PARS_ANCHOR) || !fragmentShader.includes(EYE_END_ANCHOR)) {
     throw new Error("three.js physical fragment shader anchors missing for B532 eyesPoint");
@@ -277,22 +278,37 @@ export const injectEyePointShader = (
   ];
   if (scleraFill || scleraTarget) parsDecls.push("uniform float uEyeLamp;");
   const scleraLines = scleraTarget
-    ? [
-        "  if ( uEyeLamp > 0.0 ) {",
-        "    float wSclera = smoothstep( 0.18, 0.32, diffuseColor.g );",
-        "    float wEyeSpecPeak = max( reflectedLight.directSpecular.r, max( reflectedLight.directSpecular.g, reflectedLight.directSpecular.b ) );",
-        scleraPull
-          ? "    float wSpecHold = 1.0 - smoothstep( 0.45, 0.75, wEyeSpecPeak );"
-          : "    float wSpecHold = 1.0 - smoothstep( 0.05, 0.25, wEyeSpecPeak );",
-        scleraPull
-          ? "    vec3 wBase = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + reflectedLight.indirectSpecular;"
-          : "    vec3 wBase = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;",
-        scleraPull
-          ? `    vec3 wFill = ( vec3( ${scleraTarget[0].toFixed(4)}, ${scleraTarget[1].toFixed(4)}, ${scleraTarget[2].toFixed(4)} ) - wBase ) * 0.985;`
-          : `    vec3 wFill = max( vec3( 0.0 ), vec3( ${scleraTarget[0].toFixed(4)}, ${scleraTarget[1].toFixed(4)}, ${scleraTarget[2].toFixed(4)} ) - wBase ) * 0.92;`,
-        "    reflectedLight.indirectDiffuse += wFill * uEyeLamp * wSclera * wSpecHold;",
-        "  }",
-      ]
+    ? scleraShaded
+      ? [
+          "  if ( uEyeLamp > 0.0 ) {",
+          "    float wSclera = smoothstep( 0.18, 0.34, diffuseColor.g );",
+          "    float wEyeSpecPeak = max( reflectedLight.directSpecular.r, max( reflectedLight.directSpecular.g, reflectedLight.directSpecular.b ) );",
+          "    float wSpecHold = 1.0 - smoothstep( 0.15, 0.45, wEyeSpecPeak );",
+          "    vec3 wEyeBallN = normalize( geometryPosition - modelViewMatrix[ 3 ].xyz );",
+          "    float wUpperShade = mix( 1.0, 0.36, smoothstep( -0.05, 0.44, wEyeBallN.y ) );",
+          "    float wCornerShade = mix( 1.0, 0.70, smoothstep( 0.28, 0.80, abs( wEyeBallN.x ) ) );",
+          `    vec3 wShadedTgt = vec3( ${scleraTarget[0].toFixed(4)}, ${scleraTarget[1].toFixed(4)}, ${scleraTarget[2].toFixed(4)} ) * ( wUpperShade * wCornerShade );`,
+          "    vec3 wBase = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + reflectedLight.indirectSpecular;",
+          "    vec3 wFill = ( wShadedTgt - wBase ) * 0.84;",
+          "    reflectedLight.indirectDiffuse += wFill * uEyeLamp * wSclera * wSpecHold;",
+          "  }",
+        ]
+      : [
+          "  if ( uEyeLamp > 0.0 ) {",
+          "    float wSclera = smoothstep( 0.18, 0.32, diffuseColor.g );",
+          "    float wEyeSpecPeak = max( reflectedLight.directSpecular.r, max( reflectedLight.directSpecular.g, reflectedLight.directSpecular.b ) );",
+          scleraPull
+            ? "    float wSpecHold = 1.0 - smoothstep( 0.45, 0.75, wEyeSpecPeak );"
+            : "    float wSpecHold = 1.0 - smoothstep( 0.05, 0.25, wEyeSpecPeak );",
+          scleraPull
+            ? "    vec3 wBase = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + reflectedLight.indirectSpecular;"
+            : "    vec3 wBase = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;",
+          scleraPull
+            ? `    vec3 wFill = ( vec3( ${scleraTarget[0].toFixed(4)}, ${scleraTarget[1].toFixed(4)}, ${scleraTarget[2].toFixed(4)} ) - wBase ) * 0.985;`
+            : `    vec3 wFill = max( vec3( 0.0 ), vec3( ${scleraTarget[0].toFixed(4)}, ${scleraTarget[1].toFixed(4)}, ${scleraTarget[2].toFixed(4)} ) - wBase ) * 0.92;`,
+          "    reflectedLight.indirectDiffuse += wFill * uEyeLamp * wSclera * wSpecHold;",
+          "  }",
+        ]
     : scleraFill
       ? [
           "  if ( uEyeLamp > 0.0 ) {",
@@ -392,25 +408,29 @@ export const tagBuiltEyes = (
     if (mat.defines && EYE_OWN_POINT in mat.defines) return;
     const scleraFill =
       underVince && mat.name === "clay_eye"
-        ? VINCE_EYE_SCLERA_FILL
-        : underSal && mat.name === "clay_eye_atlas"
-          ? SAL_EYE_SCLERA_FILL_ROUGH
-          : underSal && mat.name === "clay_eye.001"
-            ? SAL_EYE_SCLERA_FILL_FILM
-            : underDonnie && mat.name === "donnie_clay_eye"
-              ? DONNIE_EYE_SCLERA_FILL
-              : null;
+        ? VINCE_EYE_SCLERA_TARGET
+        : underSal
+          ? SAL_EYE_SCLERA_TARGET
+          : underDonnie && mat.name === "donnie_clay_eye"
+            ? DONNIE_EYE_SCLERA_FILL
+            : null;
     const scleraTarget =
       underVince && mat.name === "clay_eye"
         ? VINCE_EYE_SCLERA_TARGET
-        : underSal && (mat.name === "clay_eye_atlas" || mat.name === "clay_eye.001")
+        : underSal
           ? SAL_EYE_SCLERA_TARGET
-          : null;
-    const scleraPull = underVince && mat.name === "clay_eye";
+          : underDonnie && mat.name === "donnie_clay_eye"
+            ? DONNIE_EYE_SCLERA_TARGET
+            : null;
+    const scleraPull = false;
+    const scleraShaded =
+      (underVince && mat.name === "clay_eye") ||
+      underSal ||
+      (underDonnie && mat.name === "donnie_clay_eye");
     const prevCompile = mat.onBeforeCompile;
     const prevKey = mat.customProgramCacheKey;
     const scleraKey = scleraFill
-      ? `.sf.${scleraFill[0].toFixed(3)}.${scleraFill[1].toFixed(3)}.${scleraFill[2].toFixed(3)}${scleraTarget ? `.st.${scleraTarget[0].toFixed(3)}.${scleraTarget[1].toFixed(3)}.${scleraTarget[2].toFixed(3)}${scleraPull ? ".p" : ""}` : ""}`
+      ? `.sf.${scleraFill[0].toFixed(3)}.${scleraFill[1].toFixed(3)}.${scleraFill[2].toFixed(3)}${scleraTarget ? `.st.${scleraTarget[0].toFixed(3)}.${scleraTarget[1].toFixed(3)}.${scleraTarget[2].toFixed(3)}${scleraPull ? ".p" : ""}${scleraShaded ? ".sh" : ""}` : ""}`
       : "";
     const keySuffix = `|world.eye-point.${cfg.cornea.toFixed(3)}.${cfg.roughness.toFixed(3)}.${bias[0].toFixed(3)}.${bias[1].toFixed(3)}${scleraKey}`;
     mat.onBeforeCompile = (shader, renderer) => {
@@ -419,7 +439,15 @@ export const tagBuiltEyes = (
       shader.uniforms.uEyeBulbColor = uniforms.uEyeBulbColor;
       shader.uniforms.uEyeSpecKnee = uniforms.uEyeSpecKnee ?? { value: EYE_SPEC_KNEE };
       if (scleraFill || scleraTarget) shader.uniforms.uEyeLamp = uniforms.uEyeLamp;
-      shader.fragmentShader = injectEyePointShader(shader.fragmentShader, cfg, bias, scleraFill, scleraTarget, scleraPull);
+      shader.fragmentShader = injectEyePointShader(
+        shader.fragmentShader,
+        cfg,
+        bias,
+        scleraFill,
+        scleraTarget,
+        scleraPull,
+        scleraShaded,
+      );
     };
     mat.customProgramCacheKey = () => `${prevKey ? prevKey.call(mat) : ""}${keySuffix}`;
     mat.needsUpdate = true;
