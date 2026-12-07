@@ -11,7 +11,7 @@ length (the rate) at each point before and after. The points must be hair points
 """
 import sys, os, json, argparse, hashlib
 import numpy as np
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'ears_tripo'))
 import ear_glbio as g
 
 def unit(v): return v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-20)
