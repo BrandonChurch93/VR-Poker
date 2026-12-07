@@ -1,0 +1,391 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hairline_edge_to_his_line.py",
+ "head": "vince-head.rough.a291090d.glb",
+ "headSha256": "96aeaba8bfe53223f985c367719dc00fff3588dba55a670e76a8146f6ce7989c",
+ "out": "hs6.moved.glb",
+ "outSha256": "dbc684eeacd72a2e871194f2203837d91149730121d4c389643fed3c3e6324ed",
+ "outBytes": 3517756,
+ "bytesMore": 0,
+ "points": 7405,
+ "pointsMore": 0,
+ "rows": 12646,
+ "still": "a291.rough.x3.rest.rest.png",
+ "box": [
+  970,
+  540,
+  1065,
+  590
+ ],
+ "liftMm": 0.6,
+ "hisHairlinesSides": 2965,
+ "openSidesOfTheNamedRows": 15,
+ "placesMoved": 7,
+ "pointsMoved": 7,
+ "moved": [
+  {
+   "points": [
+    4054
+   ],
+   "oldMm": [
+    -39.586,
+    115.979,
+    3.669
+   ],
+   "newMm": [
+    -43.282,
+    116.583,
+    7.214
+   ],
+   "movedMm": 5.16,
+   "hisHairlinesYInThisColumn": 545.7,
+   "skinRow": 4262,
+   "pxBefore": [
+    978.9,
+    548.0
+   ],
+   "pxAfter": [
+    979.2,
+    544.9
+   ]
+  },
+  {
+   "points": [
+    4055
+   ],
+   "oldMm": [
+    -32.222,
+    112.887,
+    9.986
+   ],
+   "newMm": [
+    -35.237,
+    112.796,
+    12.908
+   ],
+   "movedMm": 4.2,
+   "hisHairlinesYInThisColumn": 553.7,
+   "skinRow": 4269,
+   "pxBefore": [
+    998.3,
+    554.3
+   ],
+   "pxAfter": [
+    998.7,
+    552.9
+   ]
+  },
+  {
+   "points": [
+    4038
+   ],
+   "oldMm": [
+    -25.612,
+    109.221,
+    15.689
+   ],
+   "newMm": [
+    -26.893,
+    110.12,
+    17.425
+   ],
+   "movedMm": 2.34,
+   "hisHairlinesYInThisColumn": 559.4,
+   "skinRow": 4274,
+   "pxBefore": [
+    1015.8,
+    561.6
+   ],
+   "pxAfter": [
+    1016.7,
+    559.0
+   ]
+  },
+  {
+   "points": [
+    4039
+   ],
+   "oldMm": [
+    -19.064,
+    104.786,
+    21.344
+   ],
+   "newMm": [
+    -17.301,
+    108.787,
+    20.249
+   ],
+   "movedMm": 4.51,
+   "hisHairlinesYInThisColumn": 564.2,
+   "skinRow": 4254,
+   "pxBefore": [
+    1033.2,
+    570.4
+   ],
+   "pxAfter": [
+    1033.6,
+    563.3
+   ]
+  },
+  {
+   "points": [
+    4031
+   ],
+   "oldMm": [
+    -11.468,
+    102.208,
+    23.027
+   ],
+   "newMm": [
+    -9.96,
+    107.054,
+    22.351
+   ],
+   "movedMm": 5.12,
+   "hisHairlinesYInThisColumn": 568.6,
+   "skinRow": 1680,
+   "pxBefore": [
+    1045.7,
+    576.9
+   ],
+   "pxAfter": [
+    1046.4,
+    567.9
+   ]
+  },
+  {
+   "points": [
+    4032
+   ],
+   "oldMm": [
+    -7.205,
+    101.745,
+    22.488
+   ],
+   "newMm": [
+    -7.214,
+    107.219,
+    22.985
+   ],
+   "movedMm": 5.5,
+   "hisHairlinesYInThisColumn": 568.6,
+   "skinRow": 4280,
+   "pxBefore": [
+    1050.4,
+    579.0
+   ],
+   "pxAfter": [
+    1050.9,
+    568.1
+   ]
+  },
+  {
+   "points": [
+    4040
+   ],
+   "oldMm": [
+    0.178,
+    101.671,
+    22.025
+   ],
+   "newMm": [
+    -0.755,
+    107.497,
+    23.372
+   ],
+   "movedMm": 6.05,
+   "hisHairlinesYInThisColumn": 569.4,
+   "skinRow": 4326,
+   "pxBefore": [
+    1059.2,
+    580.9
+   ],
+   "pxAfter": [
+    1059.8,
+    569.0
+   ]
+  }
+ ],
+ "leftWhereTheyAre": [],
+ "spacingAlongTheEdge": [
+  {
+   "points": [
+    4038,
+    4039
+   ],
+   "beforeMm": 9.72,
+   "afterMm": 10.09
+  },
+  {
+   "points": [
+    4031,
+    4032
+   ],
+   "beforeMm": 4.32,
+   "afterMm": 2.82
+  },
+  {
+   "points": [
+    4032,
+    4040
+   ],
+   "beforeMm": 7.4,
+   "afterMm": 6.48
+  },
+  {
+   "points": [
+    4039,
+    4031
+   ],
+   "beforeMm": 8.2,
+   "afterMm": 7.83
+  },
+  {
+   "points": [
+    4055,
+    4038
+   ],
+   "beforeMm": 9.47,
+   "afterMm": 9.86
+  },
+  {
+   "points": [
+    4054,
+    4055
+   ],
+   "beforeMm": 10.18,
+   "afterMm": 10.56
+  }
+ ],
+ "rowsHoldingAMovedPoint": [
+  {
+   "row": 4982,
+   "named": true,
+   "kind": "allHair",
+   "areaBeforeMm2": 98.2,
+   "areaAfterMm2": 90.28,
+   "facingTurnedDeg": 28.1
+  },
+  {
+   "row": 4983,
+   "named": true,
+   "kind": "allHair",
+   "areaBeforeMm2": 65.25,
+   "areaAfterMm2": 36.25,
+   "facingTurnedDeg": 17.6
+  },
+  {
+   "row": 4984,
+   "named": true,
+   "kind": "allHair",
+   "areaBeforeMm2": 65.25,
+   "areaAfterMm2": 38.55,
+   "facingTurnedDeg": 6.8
+  },
+  {
+   "row": 4989,
+   "named": true,
+   "kind": "allHair",
+   "areaBeforeMm2": 167.36,
+   "areaAfterMm2": 159.44,
+   "facingTurnedDeg": 6.5
+  },
+  {
+   "row": 5763,
+   "named": true,
+   "kind": "allHair",
+   "areaBeforeMm2": 65.7,
+   "areaAfterMm2": 47.71,
+   "facingTurnedDeg": 11.0
+  },
+  {
+   "row": 5764,
+   "named": true,
+   "kind": "allHair",
+   "areaBeforeMm2": 71.6,
+   "areaAfterMm2": 56.11,
+   "facingTurnedDeg": 11.8
+  },
+  {
+   "row": 5766,
+   "named": true,
+   "kind": "allHair",
+   "areaBeforeMm2": 88.9,
+   "areaAfterMm2": 59.65,
+   "facingTurnedDeg": 6.8
+  },
+  {
+   "row": 5768,
+   "named": true,
+   "kind": "allHair",
+   "areaBeforeMm2": 38.89,
+   "areaAfterMm2": 41.92,
+   "facingTurnedDeg": 18.1
+  },
+  {
+   "row": 5769,
+   "named": true,
+   "kind": "allHair",
+   "areaBeforeMm2": 103.31,
+   "areaAfterMm2": 83.01,
+   "facingTurnedDeg": 4.9
+  },
+  {
+   "row": 5785,
+   "named": true,
+   "kind": "allHair",
+   "areaBeforeMm2": 125.0,
+   "areaAfterMm2": 127.93,
+   "facingTurnedDeg": 16.2
+  },
+  {
+   "row": 5786,
+   "named": true,
+   "kind": "allHair",
+   "areaBeforeMm2": 66.27,
+   "areaAfterMm2": 62.39,
+   "facingTurnedDeg": 5.5
+  },
+  {
+   "row": 5787,
+   "named": true,
+   "kind": "allHair",
+   "areaBeforeMm2": 116.32,
+   "areaAfterMm2": 116.96,
+   "facingTurnedDeg": 13.0
+  },
+  {
+   "row": 5788,
+   "named": true,
+   "kind": "allHair",
+   "areaBeforeMm2": 86.98,
+   "areaAfterMm2": 86.47,
+   "facingTurnedDeg": 10.1
+  },
+  {
+   "row": 5817,
+   "named": true,
+   "kind": "allHair",
+   "areaBeforeMm2": 181.39,
+   "areaAfterMm2": 190.22,
+   "facingTurnedDeg": 20.1
+  },
+  {
+   "row": 5818,
+   "named": true,
+   "kind": "allHair",
+   "areaBeforeMm2": 324.55,
+   "areaAfterMm2": 314.02,
+   "facingTurnedDeg": 9.4
+  },
+  {
+   "row": 5820,
+   "named": true,
+   "kind": "allHair",
+   "areaBeforeMm2": 141.69,
+   "areaAfterMm2": 140.3,
+   "facingTurnedDeg": 14.1
+  }
+ ],
+ "rowsTurnedOver90Deg": [],
+ "largestMoveMm": 6.05
+}

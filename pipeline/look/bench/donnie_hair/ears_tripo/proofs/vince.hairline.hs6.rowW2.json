@@ -1,0 +1,68 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hair_rows_skin_px.py",
+ "box": [
+  820,
+  515,
+  1070,
+  660
+ ],
+ "skinPx": "lum over 105 and red over 150",
+ "stills": {
+  "hs6": {
+   "still": "hs6.rough.x3.rest.rest.png",
+   "stillSha256": "289d88439aaabf30b17bb5fbc6f2e6d5af9b9982a0a11e7aa3e45ffe09ded91b",
+   "head": "hs6.glb",
+   "headSha256": "38c78a03cc45ec5a16b0b1d9a9789f869c06745eafabea5ec4f0fba9706692cd",
+   "forward": [
+    0.9996,
+    0.0215,
+    0.0195
+   ],
+   "fovDeg": 26.3,
+   "pxOfAllHairRows": 6740,
+   "ofThemDark_lumUnder12": 6120,
+   "THE_ROW_skinPxOnAllHairRows": 181,
+   "rowMet": false,
+   "skinPxOnAllHairRows_onePxInsideTheEdge": 120,
+   "columnsWithSuchPx": 81,
+   "mostInOneColumn": 9,
+   "theirColumns_first_last": [
+    820,
+    1068
+   ],
+   "theirRows_first_last": [
+    520,
+    571
+   ],
+   "theCountedPx_meanColourInTheStill": [
+    215.6,
+    169.9,
+    154.1
+   ],
+   "theTexelsUnderThem_meanColour": [
+    52.5,
+    34.5,
+    45.1
+   ],
+   "theTexelsUnderThem_thatAreSkinByTheSameRule": 0,
+   "theTexelsUnderThem_darkUnderLum40": 148,
+   "byThirdsOfTheBoxAcross_countedPx_texelsSkin_texelsDark": [
+    [
+     120,
+     0,
+     120
+    ],
+    [
+     35,
+     0,
+     18
+    ],
+    [
+     26,
+     0,
+     10
+    ]
+   ]
+  }
+ }
+}
