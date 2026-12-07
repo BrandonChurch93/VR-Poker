@@ -1,0 +1,60 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/back_lines_bar.py",
+ "bend": "donnie.BL9.rest.json",
+ "box_x0_y0_x1_y1": [
+  1280,
+  560,
+  1350,
+  598
+ ],
+ "bars": {
+  "BLn_atMost": 5.64,
+  "BLc_atMostDeg": 18.25,
+  "largestBreak_underDeg": 15.7,
+  "whose": "the lead, B2501 (4): 1.25 times his file's 4.51 and 14.6; the break under 15.7"
+ },
+ "his": {
+  "still": "his.rough.x3.rest.rest.png",
+  "stillSha256": "d10db36ba80a5fa9b5a9e9ec5e970745beaedcf79e4801628c85e411eaeed37b",
+  "BLn": 4.511,
+  "BLc": 14.6
+ },
+ "kinds": {
+  "nc1": {
+   "head": "nc1step.glb",
+   "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+   "still": "nc1.rough.x3.rest.rest.png",
+   "stillSha256": "704c6371e8b8d18d37fb4f42f784e16906e5712f6408bfb9e6c5bd52c693bd0d",
+   "BLn": 9.248,
+   "BLn_met": false,
+   "BLc": 18.86,
+   "BLc_met": false,
+   "largestBreakDeg": 31.3,
+   "largestBreak_edge": [
+    4904,
+    4907
+   ],
+   "largestBreak_met": false,
+   "edgesUnderTheBox": 18,
+   "BL_met": false
+  },
+  "bl5h": {
+   "head": "bl5h.glb",
+   "headSha256": "d0cacc7de6d8ea63e5ab40e97e1cff093dfadb93e091a34ae87cd40df3ba5397",
+   "still": "bl5h.rough.x3.rest.rest.png",
+   "stillSha256": "b2c960a538d1c0c62884a6dc1ce95d7d4bac682a1ba390d8dff13d1168df3f97",
+   "BLn": 9.248,
+   "BLn_met": false,
+   "BLc": 18.86,
+   "BLc_met": false,
+   "largestBreakDeg": 31.3,
+   "largestBreak_edge": [
+    4904,
+    4907
+   ],
+   "largestBreak_met": false,
+   "edgesUnderTheBox": 18,
+   "BL_met": false
+  }
+ }
+}

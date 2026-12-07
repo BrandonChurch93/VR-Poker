@@ -1,0 +1,48 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/flow_solve_zone_trial.py",
+ "head": "/tmp/earp/d3/nc1step.glb",
+ "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+ "zoneMm": "55,125,95,160,-200,-20",
+ "keep": 0.001,
+ "freeFrom": 0,
+ "keepRate": true,
+ "acrossWeight": 0.25,
+ "slope": "keep",
+ "trial": "/tmp/earp/d3/bl5h.glb",
+ "trialSha256": "d0cacc7de6d8ea63e5ab40e97e1cff093dfadb93e091a34ae87cd40df3ba5397",
+ "hold": null,
+ "wayBar": "pipeline/look/bench/donnie_hair/ears_tripo/proofs/donnie.bl5g.hold.json",
+ "wayBarWeight": 10.0,
+ "rowsWithTheWayBarred": 182,
+ "turnOfTheBarredRowsWayDeg": {
+  "mean": 0.05,
+  "most": 1.03,
+  "over3": 0
+ },
+ "heldPointsOnTheList": 0,
+ "placesTheZoneWouldFreeWithoutTheList": 104,
+ "freePoints": 104,
+ "freePlaces": 104,
+ "rowsInTheFit": 250,
+ "changeOfCount_mm": {
+  "mean": 0.118,
+  "most": 1.423,
+  "pointsOver1mm": 2
+ },
+ "leastCountAfter": 0.0,
+ "turnOfTheFreePointsWayDeg": {
+  "mean": 0.0,
+  "most": 0.0,
+  "over10": 0
+ },
+ "rateAfterOverBefore": {
+  "mean": 1.0,
+  "least": 1.0,
+  "most": 1.0
+ },
+ "leftOfTheFit_fileSlopeAgainstFlatSlopeOfTheNewCountDeg": {
+  "meanByArea": 1.11,
+  "most": 57.14
+ },
+ "aTrialCopy_boundNowhere": true
+}
