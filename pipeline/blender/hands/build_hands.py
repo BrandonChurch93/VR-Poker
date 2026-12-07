@@ -1605,6 +1605,10 @@ SEAM_CLOSE_U = 0.08
 # tests/hands.sleeve-end.test.ts reads it off the built files), and the size its folds keep past its first part.
 SLEEVE_FAR_END_M = 0.52
 SLEEVE_FAR_FOLD = 1.0
+# How far the cuff's hem stands proud of the sleeve under it, metres, and over how much of the sleeve from the hem
+# its gathers and wrinkles come in (tests/hands.cuff-hem.test.ts reads the step off the built files).
+HEM_STEP_M = 0.0016
+SLEEVE_GATHER_IN_M = 0.020
 
 
 def _smooth01(x):
@@ -1655,11 +1659,16 @@ def build_denim_cuff(side, level):
         v_uv = 0.016 + u * 0.170
         profile.append((dy, rx, rz, v_uv, "cuff"))
 
-    # 4. Soft turned lower cuff edge overhanging the sleeve seam (real rolled denim lip + tuck!)
-    profile.append((-cuff_len - 0.0018, 0.0456, 0.0320, 0.188, "seam"))
-    profile.append((-cuff_len - 0.0038, 0.0442, 0.0306, 0.192, "seam"))
-    profile.append((-cuff_len - 0.0045, 0.0394, 0.0264, 0.196, "seam"))
-    profile.append((-cuff_len - 0.0075, 0.0408, 0.0280, 0.204, "sleeve"))
+    # 4. The cuff's turned hem over the sleeve. The hem stands HEM_STEP_M proud of the sleeve under it: two layers of
+    # denim, as on H3 and H5, where the dark line under the hem is 0.008 to 0.027 of the sleeve's width (seam_measure.py
+    # on /tmp copies). It was a step of 6.2 mm (45.6 mm down to a tuck at 39.4 mm) whose face is turned to the player's
+    # eyes: from his seat it read as a dark band 0.044 to 0.074 of the sleeve's width (tests/hands.cuff-hem.test.ts).
+    hem_rx, hem_rz = 0.0456, 0.0320
+    under_rx, under_rz = hem_rx - HEM_STEP_M, hem_rz - HEM_STEP_M
+    profile.append((-cuff_len - 0.0018, hem_rx, hem_rz, 0.188, "seam"))
+    profile.append((-cuff_len - 0.0038, hem_rx - 0.0006, hem_rz - 0.0006, 0.192, "seam"))
+    profile.append((-cuff_len - 0.0045, under_rx, under_rz, 0.196, "seam"))
+    profile.append((-cuff_len - 0.0075, under_rx, under_rz, 0.204, "sleeve"))
 
     # 5. Main forearm sleeve with rich sculpted gathers & diagonal denim wrinkles (matching H3!)
     y_seam_abs = abs(y_start_base - cuff_len - 0.0075)
@@ -1667,8 +1676,9 @@ def build_denim_cuff(side, level):
     for k in range(1, rings_sleeve + 1):
         u = k / float(rings_sleeve)
         dy = -cuff_len - 0.0075 - u * sleeve_span
-        rx = 0.0410 + 0.0150 * (u ** 0.85)
-        rz = 0.0282 + 0.0138 * (u ** 0.85)
+        # from the ring under the hem out to the same far end as before (56.0 by 42.0 mm)
+        rx = under_rx + (0.0560 - under_rx) * (u ** 0.85)
+        rz = under_rz + (0.0420 - under_rz) * (u ** 0.85)
         v_uv = 0.206 + u * 0.794
         profile.append((dy, rx, rz, v_uv, "sleeve"))
 
@@ -1722,6 +1732,12 @@ def build_denim_cuff(side, level):
                     rad_x += 0.0018 * dorsal_w
                 elif region == "inner":
                     rad_z += 0.0038 * dorsal_w
+                elif region == "sleeve":
+                    # the sleeve under the hem is lifted with it and comes down over SLEEVE_GATHER_IN_M, so the hem's
+                    # step is the same round the whole wrist (it stood 4.4 mm higher here, 10.5 mm in all)
+                    keep = 1.0 - _smooth01((-dy - cuff_len - 0.0075) / SLEEVE_GATHER_IN_M)
+                    rad_z += 0.0044 * dorsal_w * keep
+                    rad_x += 0.0018 * dorsal_w * keep
 
             # Real sculpted 3D geometry for the turned cuff band, soft edges, placket overlap & sleeve wrinkles
             fold = 0.0
@@ -1767,7 +1783,23 @@ def build_denim_cuff(side, level):
                     cross_f *= _smooth01(u_frac / SEAM_CLOSE_U) * _smooth01((1.0 - u_frac) / SEAM_CLOSE_U)
                     fold += (diag1 + diag2 + cross_f) * far[1]
                 else:
-                    fold += gather + diag1 + diag2 + cross_f
+                    # Under the hem the sleeve keeps the cuff's own soft shape (and the placket's lift), and its gathers
+                    # and wrinkles come in over SLEEVE_GATHER_IN_M up the arm. At their full size on the first ring
+                    # (up to 6 mm in and out) they opened the step under the hem to 10 mm in places and stood the
+                    # sleeve proud of the hem in others.
+                    g = _smooth01((-dy - cuff_len - 0.0075) / SLEEVE_GATHER_IN_M)
+                    dy_h = -cuff_len - 0.0045
+                    hem_fold = math.sin(th * 3.0 + dy_h * 28.0 + 0.6) * 0.0009 + math.cos(th * 5.0 - dy_h * 18.0) * 0.0005
+                    if 0.462 <= u_frac <= 0.548:
+                        if u_frac < 0.474:
+                            step = (u_frac - 0.462) / 0.012
+                            hem_fold += (step * step * (3.0 - 2.0 * step)) * 0.0028
+                        elif u_frac <= 0.532:
+                            hem_fold += 0.0028
+                        else:
+                            step = 1.0 - (u_frac - 0.532) / 0.016
+                            hem_fold += (step * step * (3.0 - 2.0 * step)) * 0.0028
+                    fold += (gather + diag1 + diag2 + cross_f) * g + hem_fold * (1.0 - g)
 
             x = cx * (rad_x + fold)
             z = cz * (rad_z + fold) - 0.002

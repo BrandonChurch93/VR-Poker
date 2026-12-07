@@ -1,0 +1,90 @@
+{
+ "made": "Dec 6, 2026, 10:26 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "a8741a9e6228f21e029a56b95646412601fb674c",
+ "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+ "lookSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "what": "live play, ?handsBound=1: a thing of his own taken, held over a place of the far felt, the button let up; one clip from the eyes, a frame every 2 tick(s), 30 ticks before the button up to 140 after",
+ "tier": "rough",
+ "preset": "hand.before-draw",
+ "format": "1280x720, 30 frames a second, h264",
+ "reading": {
+  "seed": 1987,
+  "thing": "keys",
+  "kind": "keys",
+  "layAt": [
+   -0.39,
+   0.744,
+   0.2
+  ],
+  "hand": "left",
+  "place": [
+   0.3,
+   0.74,
+   -0.33
+  ],
+  "pointer": [
+   0.1865880170869162,
+   -0.2621933252319331
+  ],
+  "settledAfter": [
+   61,
+   61,
+   79,
+   61
+  ],
+  "ticksBeforeTheButtonUp": 30,
+  "ticksAfter": 140,
+  "ticksAFrame": 2,
+  "frames": 86,
+  "framesASecond": 30,
+  "letGoTicksAfterTheButtonUp": 5,
+  "wristStepsMmFromTheButtonUpToTheLetGo": [
+   33.33,
+   33.33,
+   33.33,
+   33.33,
+   33.33,
+   17.43
+  ],
+  "placesNamedInTheHandsSlice": [
+   {
+    "after": 5,
+    "id": "keys",
+    "at": [
+     0.3,
+     -0.33000000000000007
+    ],
+    "tick": 4684
+   }
+  ],
+  "firstRestAfterTheLetGo": {
+   "ticksAfterTheButtonUp": 22,
+   "thing": [
+    0.3,
+    0.744,
+    -0.33000000000000007
+   ],
+   "fromThePlaceAcrossTheFeltMm": 5.551115123125783e-14
+  },
+  "movesAgainTicksAfterTheButtonUp": 102,
+  "firstTickLyingStillToTheEnd": 137,
+  "stillMovingAtTheLastFrame": false,
+  "thingAtTheLastFrame": [
+   -0.39,
+   0.744,
+   0.2
+  ],
+  "whereAtTheLastFrame": "table",
+  "fromThePlaceAcrossTheFeltMm": 870.0574693662481
+ }
+}
