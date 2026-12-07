@@ -7,8 +7,9 @@
 // Row 2: At all four start phases (lineSince % 4 = 0, 1, 2, 3) on real baked lines (A1.01, A10.23,
 //   C10.11, D2.10), the line begins playing at tick === lineSince (not delayed 1..3 ticks to the
 //   next global multiple of 4), and leaves rest on tick === lineSince whenever frame 2 has jawOpen > 0.
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
+import { readTheList } from "../src/sound/testing/listread";
 import { config } from "../src/core/config";
 import type { World } from "../src/core/world";
 import { faceAt } from "../src/faces";
@@ -18,6 +19,9 @@ import { lineOnDisk } from "../src/scenes/sal/built/testing";
 const STEP_TICKS = config.clock.tickHz / config.faces.stepHz;
 
 describe("B2125 (4): 15 Hz speech grid starts at lineSince so mouth leaves rest on tick 0 of sound", () => {
+  beforeAll(async () => {
+    await readTheList();
+  });
   it("first 20 spoken lines of night.first seed 2: playing at tick === lineSince with 4-tick line-aligned steps", () => {
     const played = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
     const seen = new Set<string>();
