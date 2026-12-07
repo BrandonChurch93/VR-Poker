@@ -604,7 +604,7 @@ def main():
     lip_follow = fit.get("lowerFollowsLip", 0.0)
     lip_mid_rest = P[lower_mid].mean(0)
     jaw_at_lip = (lip_mid_rest @ R.T + t) - lip_mid_rest
-    beyond = {}
+    beyond = {}; bows = {}
     for i, nm in enumerate(names):
         lf = float(fit.get("lowerFollowsLipIn", {}).get(nm, lip_follow))   # a shape may be named alone (the lip leaves the jaw in it)
         if lf > 0 and not nm.startswith("jaw"):
@@ -613,6 +613,50 @@ def main():
                 step = np.array([0.0, ex[1], float(fit.get("lowerFollowsLipBack", 0.35)) * ex[2]]) * lf
                 dX[i] += pj[:, None] * step
                 beyond[nm] = [round(float(x) * 1000, 2) for x in step]
+        # lowerRowBowsWithLipIn {"<shape>": share}: in the named shape the lower row and its gum alone go down (or up) with
+        # the lower lip POINT BY POINT across the mouth: each point of the row steps by `share` of what the lip's own edge
+        # does beyond the jaw at that point's place across (read on the loop's lower half, smoothed over 5 points), so a
+        # lip that drops most in the middle leaves the row bowed as the lip is (B2464 (2) (c): "a bowed strip"). The
+        # tongue and the floor stay. `lowerFollowsLipIn` moves row, tongue and floor by the lip's middle alone and is
+        # another knob. A fit without this knob is left as it was.
+        lb = float(fit.get("lowerRowBowsWithLipIn", {}).get(nm, 0.0))
+        if lb > 0 and not nm.startswith("jaw"):
+            low = np.array(loop_rows)[turn >= 0.5]
+            o_ = np.argsort(P[low][:, 0]); xs_ = P[low][o_, 0]
+            ex_ = (shapes[i][low] - share.get(nm, 0.0) * ((P[low] @ R.T + t) - P[low]))[o_]
+            k_ = np.ones(5) / 5.0
+            ey_ = np.convolve(np.pad(ex_[:, 1], 2, mode="edge"), k_, mode="valid"); ez_ = np.convolve(np.pad(ex_[:, 2], 2, mode="edge"), k_, mode="valid")
+            rowsel = (pp == 2) | ((pp == 4) & (pj > 0.5))
+            xa_, xb_ = float(X[pp == 2, 0].min()), float(X[pp == 2, 0].max())
+            sy_ = np.interp(X[rowsel, 0], xs_, ey_); sz_ = np.interp(X[rowsel, 0], xs_, ez_)
+            if fit.get("lowerRowBowLessTheEnds", False):
+                # the row's two ends stay where they are (from the seat the lip hides an end that drops): the step is what
+                # the lip does at a point LESS what it does at the row's ends (a straight line between the two ends), and
+                # only downward
+                w_ = np.clip((X[rowsel, 0] - xa_) / max(xb_ - xa_, 1e-9), 0.0, 1.0)
+                sy_ = np.minimum(sy_ - ((1 - w_) * np.interp(xa_, xs_, ey_) + w_ * np.interp(xb_, xs_, ey_)), 0.0)
+                sz_ = sz_ - ((1 - w_) * np.interp(xa_, xs_, ez_) + w_ * np.interp(xb_, xs_, ez_))
+                # lowerRowBowEase p: the step is eased toward the row's two ends by sin(pi w) ** p (w: 0 at one end, 1 at
+                # the other), so that no tooth near an end drops behind the lip from the seat and none stands as a step
+                # beside its neighbour (the trial b3 without it: the seen row lost 13 columns at the near end on film, centres 5.5 px apart)
+                ease_ = float(fit.get("lowerRowBowEase", 0.0))
+                if ease_ > 0:
+                    win_ = np.sin(np.pi * w_) ** ease_
+                    sy_ = sy_ * win_; sz_ = sz_ * win_
+            # lowerRowBowFlatSide {"x": -1 or 1, "share": s}: on that side of the row's middle (the head's own x; -1 his
+            # right) a point's step down is no smaller than s times the step at the row's middle, so that the teeth far
+            # back on that side go down with the middle's and none of them is left standing as a step (B2504 (iii): from
+            # the seat his head is turned 15 degrees and the eye sees over the dropped middle of the lip to the back teeth
+            # of the far side, behind the lip's corner, where the lip itself drops little).
+            fs_ = fit.get("lowerRowBowFlatSide")
+            if fs_:
+                xm_ = 0.5 * (X[rowsel, 0].min() + X[rowsel, 0].max())
+                side_ = (X[rowsel, 0] - xm_) * float(fs_["x"]) > 0
+                sy_ = np.where(side_, np.minimum(sy_, float(fs_["share"]) * sy_.min()), sy_)
+            dX[i][rowsel, 1] += lb * sy_
+            dX[i][rowsel, 2] += lb * float(fit.get("lowerFollowsLipBack", 0.35)) * sz_
+            tooth_ = (pp == 2)[rowsel]
+            bows[nm] = {"share": lb, "lessTheEnds": bool(fit.get("lowerRowBowLessTheEnds", False)), "lowerTeethStepMm": {"most": round(float((lb * sy_[tooth_]).min()) * 1000, 2), "least": round(float((lb * sy_[tooth_]).max()) * 1000, 2)}}
         if nm in share:
             dX[i] += pj[:, None] * share[nm] * jaw_step
         if nm == "jawOpen" and "lowerRowUpAtJawOpenMm" in fit:
@@ -1272,6 +1316,7 @@ def main():
                        "byPart": {str(p): int((tp2 == p).sum()) for p in MOUTH_PARTS}}
     report["fit"] = {k: fit[k] for k in ("scale", "origin", "pitchDegrees", "lowerShiftMm", "upperShiftMm", "lowerFollowsLip", "lowerFollowsLipIn", "lowerFollowsLipBack", "lowerRowUpAtJawOpenMm", "ringFollowsLips") if k in fit}
     report["lowerRowGoesWithTheLipMm"] = beyond
+    if bows: report["lowerRowBowsWithTheLipMm"] = bows
 
     # ---- the count of points through the flesh, as tests/faces.head.vince.test.ts counts it, on this file ----
     faces = fit.get("faces", {})
