@@ -90,6 +90,8 @@ export interface TalkNote {
   tick: number;
   moment: string;
   note: string;
+  /** The line the note is about, where it is about one line of the moment: a line passed over unsaid (B1954, 2). */
+  lineId?: string;
 }
 
 interface Planned {
@@ -910,6 +912,9 @@ export const createTalk = (options: TalkOptions): Talk => {
       // B1454 (5): a line that no longer makes sense on the tick it would begin is passed over unsaid and the moment
       // goes on from its next line; a line being said is not cut. With no line left and none said it is dropped whole.
       if (head.lineIf && !head.lineIf(item.lineId, { keysIn })) {
+        // B1954 (2): the line passed over leaves a note, so a reader of the night can tell why it is missing:
+        // its id, this tick (the one it would have begun on) and the reason.
+        notes.push({ tick: now, moment: head.moment.id, lineId: item.lineId, note: `${item.lineId} passed over unsaid: it no longer makes sense on the tick it would begin${keysIn ? " (the player's keys are already past the line)" : ""}` });
         reserved.delete(item.lineId);
         head.idx++;
         if (head.idx >= head.items.length && !head.started) drop(head, "not said: no line of it still makes sense on the tick it would begin");
