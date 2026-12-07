@@ -1,0 +1,57 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/strand_flow_rate_trial.py",
+ "head": "donnie-head.rough.landed.glb",
+ "headSha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+ "still": "b70f.rough.x3.rest.rest.png",
+ "stillSha256": "1a09b013bdea82de0ed1d8335e4729cb05e123fa6628771390dcbf5eee4624e0",
+ "forward": [
+  -1,
+  0,
+  -0.0001
+ ],
+ "cameraOfThisStill": {
+  "name": "x3",
+  "fov": 26.3,
+  "aim": [
+   0.698,
+   1.32,
+   0.041
+  ]
+ },
+ "box_x0_y0_x1_y1": [
+  1170,
+  600,
+  1260,
+  760
+ ],
+ "featherPx": 30.0,
+ "broaderAsked": 1.5,
+ "allHairRows": 2728,
+ "rowsThatWeigh": 63,
+ "rowsOfWeightOverHalf": 49,
+ "placesSoughtAnew": 57,
+ "cMoved_mm_mean_most": [
+  2.589,
+  13.756
+ ],
+ "slopeTurnedOnRowsOfWeightOverHalf_deg_mean": -5.01,
+ "rateOfC_onRowsOfWeightOverHalf_middle": {
+  "before": 0.965,
+  "after": 0.802
+ },
+ "linesWayInBox_reckoned_deg_oneWayness_px": {
+  "before": [
+   -5.77,
+   0.939,
+   10043
+  ],
+  "after": [
+   -7.83,
+   0.951,
+   10043
+  ]
+ },
+ "out": "sr15.glb",
+ "outSha256": "f9619dc0799ad93ed019c37a2f5b2e82841c0aa4153fa7080ba9a0d615de0c06",
+ "outBytes": 3530540
+}
