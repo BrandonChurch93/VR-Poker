@@ -2,6 +2,7 @@
 // every helper command and every test. In capture nothing is drawn until it is asked for, and a drawn
 // frame is a pure function of its take, its frame index, the format, the tier and the committed inputs.
 import { createContextHold, type HoldTimers } from "../core/contexthold";
+import { createFenceGate } from "./fencegate";
 import * as THREE from "three";
 import facts from "virtual:vr-poker-facts";
 import { clockNumbers, config, look, type Tier } from "../core/config";
@@ -472,10 +473,13 @@ export const createStage = (o: StageOptions) => {
   let ready: Promise<boolean> = (o.beforeBuild ? o.beforeBuild() : Promise.resolve()).then(useNeeded).then(() => {
     if (o.mode !== "capture") {
       let before: number | null = null;
-      // Non-blocking WebGL2 fence bounding live non-XR frames to at most 1 in flight (B2523 (3)):
-      // keeps 0 gl.readPixels stalls on real GPUs while preventing unthrottled software rAF loops from
-      // queueing an unbounded backlog in Chromium's GPU process.
+      // Non-blocking WebGL2 fence bounding live non-XR frames to at most 1 in flight (B2523 (3), B2806):
+      // gated by drawn frame time (on above 50 ms mean over last 8 drawn frames, off below 33 ms) so
+      // a player whose frames come on time makes 0 fenceSync calls, while slow/unthrottled software
+      // loops stay bounded to 1 frame in flight.
       let liveFence: WebGLSync | null = null;
+      const fenceGate = createFenceGate();
+      let lastLiveDrawEnd: number | null = null;
       // One loop for the page and for a headset session: the renderer calls it from the window's frames, and
       // from the session's own frames (with the session's frame) while a session runs.
       const loop = (ms: number, xrFrame?: unknown) => {
@@ -483,7 +487,11 @@ export const createStage = (o: StageOptions) => {
         // M45: while the WebGL context is lost the night holds. No tick is stepped, nothing is drawn, and the
         // frame is not handed to the session; the time that passes is not caught up at the restore.
         if (contextHold.lost() || compiling) {
-          if (contextHold.lost()) liveFence = null;
+          if (contextHold.lost()) {
+            liveFence = null;
+            fenceGate.reset();
+            lastLiveDrawEnd = null;
+          }
           before = null;
           return;
         }
@@ -520,6 +528,7 @@ export const createStage = (o: StageOptions) => {
         const firstTick = before === null;
         before = ms;
         if (session && night) {
+          lastLiveDrawEnd = null;
           drawHeadset(night.engine.world);
           if (wantStill) {
             wantStill(o.canvas.toDataURL("image/png"));
@@ -533,6 +542,7 @@ export const createStage = (o: StageOptions) => {
             gl.deleteSync(liveFence);
             liveFence = null;
           }
+          const drawStart = performance.now();
           if (!firstDrawn) {
             try {
               draw(currentTick(), view === "eyes" ? null : view, Boolean(o.syncLiveFrames));
@@ -547,10 +557,18 @@ export const createStage = (o: StageOptions) => {
           } else {
             draw(currentTick(), view === "eyes" ? null : view, Boolean(o.syncLiveFrames));
           }
-          if (frozenIdle) idleDrawn = true;
-          else if (!o.continuousIdle && !o.syncLiveFrames) {
-            liveFence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
-            if (liveFence) gl.flush();
+          if (frozenIdle) {
+            idleDrawn = true;
+            lastLiveDrawEnd = null;
+          } else if (!o.continuousIdle && !o.syncLiveFrames) {
+            const drawEnd = performance.now();
+            const drawMs = drawEnd - drawStart;
+            const frameMs = lastLiveDrawEnd === null ? drawMs : Math.max(drawMs, drawEnd - lastLiveDrawEnd);
+            lastLiveDrawEnd = drawEnd;
+            if (fenceGate.record(frameMs)) {
+              liveFence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+              if (liveFence) gl.flush();
+            }
           }
           if (firstTick) before = Math.max(ms, performance.now());
         }
