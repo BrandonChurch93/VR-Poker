@@ -1,0 +1,418 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/two_heads_differ.py",
+ "a": {
+  "file": "/tmp/earp/d2/sa4fhr97.glb",
+  "sha256": "1ff4675c08b86753c65441acf904f4f933d3fe9eb73025ed8823e0e39ec9bbe6",
+  "bytes": 3542328
+ },
+ "b": {
+  "file": "/tmp/earp/d3/sa4fhr97n.glb",
+  "sha256": "e60cdfa0025d643f562f3308087941fbfa17514080423f4abfe4f32682e503b2",
+  "bytes": 3542220
+ },
+ "points": [
+  6664,
+  6664
+ ],
+ "hairPointsInA": 1586,
+ "attributes": {
+  "COLOR_0": {
+   "same": true
+  },
+  "NORMAL": {
+   "same": true
+  },
+  "POSITION": {
+   "same": true
+  },
+  "TEXCOORD_0": {
+   "same": true
+  },
+  "_FLOW": {
+   "same": true
+  },
+  "_FLOWG": {
+   "same": true
+  },
+  "_PART": {
+   "same": true
+  },
+  "rows(indices)": {
+   "same": true
+  }
+ },
+ "shapes": {
+  "countA": 57,
+  "countB": 57,
+  "namesTheSame": true,
+  "differ": {
+   "jawOpen": {
+    "POSITION": {
+     "same": false,
+     "differ": 55,
+     "largest": 0.005576020106673241,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "mouthFunnel": {
+    "POSITION": {
+     "same": false,
+     "differ": 55,
+     "largest": 0.0018342179246246815,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "mouthPucker": {
+    "POSITION": {
+     "same": false,
+     "differ": 55,
+     "largest": 0.0011600246652960777,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "mouthLeft": {
+    "POSITION": {
+     "same": false,
+     "differ": 55,
+     "largest": 0.001497009303420782,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "mouthSmileLeft": {
+    "POSITION": {
+     "same": false,
+     "differ": 53,
+     "largest": 0.001438632607460022,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "mouthSmileRight": {
+    "POSITION": {
+     "same": false,
+     "differ": 52,
+     "largest": 0.0009975198190659285,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "mouthFrownLeft": {
+    "POSITION": {
+     "same": false,
+     "differ": 53,
+     "largest": 0.00028057111194357276,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "mouthFrownRight": {
+    "POSITION": {
+     "same": false,
+     "differ": 52,
+     "largest": 0.0002683426719158888,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "mouthStretchLeft": {
+    "POSITION": {
+     "same": false,
+     "differ": 55,
+     "largest": 0.0004470732528716326,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "mouthStretchRight": {
+    "POSITION": {
+     "same": false,
+     "differ": 55,
+     "largest": 0.00031361239962279797,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "mouthRollLower": {
+    "POSITION": {
+     "same": false,
+     "differ": 55,
+     "largest": 0.0005281968042254448,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "mouthRollUpper": {
+    "POSITION": {
+     "same": false,
+     "differ": 16,
+     "largest": 2.222767216153443e-05,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "mouthShrugLower": {
+    "POSITION": {
+     "same": false,
+     "differ": 55,
+     "largest": 0.00189609220251441,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "mouthShrugUpper": {
+    "POSITION": {
+     "same": false,
+     "differ": 2,
+     "largest": 2.801980372169055e-07,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "mouthPressLeft": {
+    "POSITION": {
+     "same": false,
+     "differ": 52,
+     "largest": 0.0006606820970773697,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "mouthPressRight": {
+    "POSITION": {
+     "same": false,
+     "differ": 52,
+     "largest": 0.0006716487696394324,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "mouthLowerDownLeft": {
+    "POSITION": {
+     "same": false,
+     "differ": 53,
+     "largest": 0.0015736324712634087,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "mouthLowerDownRight": {
+    "POSITION": {
+     "same": false,
+     "differ": 52,
+     "largest": 0.001686318777501583,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "mouthUpperUpLeft": {
+    "POSITION": {
+     "same": false,
+     "differ": 52,
+     "largest": 9.233452146872878e-05,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "mouthUpperUpRight": {
+    "POSITION": {
+     "same": false,
+     "differ": 52,
+     "largest": 0.00012026567128486931,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "cheekSquintLeft": {
+    "POSITION": {
+     "same": false,
+     "differ": 49,
+     "largest": 8.16704414319247e-05,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "cheekSquintRight": {
+    "POSITION": {
+     "same": false,
+     "differ": 50,
+     "largest": 9.207970288116485e-05,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "noseSneerLeft": {
+    "POSITION": {
+     "same": false,
+     "differ": 53,
+     "largest": 0.00030409684404730797,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "noseSneerRight": {
+    "POSITION": {
+     "same": false,
+     "differ": 52,
+     "largest": 0.0003580115153454244,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "viseme_PP": {
+    "POSITION": {
+     "same": false,
+     "differ": 55,
+     "largest": 0.0009997498709708452,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "viseme_FF": {
+    "POSITION": {
+     "same": false,
+     "differ": 55,
+     "largest": 0.0005076033994555473,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "viseme_TH": {
+    "POSITION": {
+     "same": false,
+     "differ": 55,
+     "largest": 0.0019836975261569023,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "viseme_DD": {
+    "POSITION": {
+     "same": false,
+     "differ": 55,
+     "largest": 0.0009130241815000772,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "viseme_kk": {
+    "POSITION": {
+     "same": false,
+     "differ": 55,
+     "largest": 0.0013126065023243427,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "viseme_CH": {
+    "POSITION": {
+     "same": false,
+     "differ": 55,
+     "largest": 0.001631021237699315,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "viseme_SS": {
+    "POSITION": {
+     "same": false,
+     "differ": 55,
+     "largest": 0.0005537406177609228,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "viseme_nn": {
+    "POSITION": {
+     "same": false,
+     "differ": 55,
+     "largest": 0.0006182470824569464,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "viseme_RR": {
+    "POSITION": {
+     "same": false,
+     "differ": 55,
+     "largest": 0.0014324242365546525,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "viseme_aa": {
+    "POSITION": {
+     "same": false,
+     "differ": 55,
+     "largest": 0.0032369298860430717,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "viseme_E": {
+    "POSITION": {
+     "same": false,
+     "differ": 55,
+     "largest": 0.0015496136620640755,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "viseme_I": {
+    "POSITION": {
+     "same": false,
+     "differ": 55,
+     "largest": 0.0008676500874571502,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "viseme_O": {
+    "POSITION": {
+     "same": false,
+     "differ": 55,
+     "largest": 0.0026881408412009478,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   },
+   "viseme_U": {
+    "POSITION": {
+     "same": false,
+     "differ": 55,
+     "largest": 0.0019026172813028097,
+     "ofThoseHairPoints": 0,
+     "largestOnHair": 0.0
+    }
+   }
+  }
+ },
+ "pictures": {
+  "donnie_clay_face-colour.rough": {
+   "same": true,
+   "sha256A": "383c5e5e388558e2",
+   "sha256B": "383c5e5e388558e2"
+  },
+  "donnie_clay_face-normal.rough": {
+   "same": true,
+   "sha256A": "2174a5f2cc156576",
+   "sha256B": "2174a5f2cc156576"
+  },
+  "donnie_clay_face-roughness.trial": {
+   "same": true,
+   "sha256A": "fe41e001844e43a9",
+   "sha256B": "fe41e001844e43a9"
+  }
+ },
+ "materialsTheSame": true,
+ "samplersAndTexturesTheSame": true,
+ "otherMeshes": {
+  "eyeball_L": "the same",
+  "eyeball_R": "the same",
+  "mouth": "the same"
+ },
+ "nodesTheSame": true
+}

@@ -1,0 +1,22 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/trial_onto_pair.py",
+ "pair": "/tmp/earp/iv2/donnie-head.rough.landed2.glb",
+ "pairSha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+ "trial": "/tmp/earp/d2/sa4fhr97.glb",
+ "trialSha256": "1ff4675c08b86753c65441acf904f4f933d3fe9eb73025ed8823e0e39ec9bbe6",
+ "taken": [
+  {
+   "picture": "donnie_clay_face-normal.rough",
+   "sha256": "2174a5f2cc156576",
+   "bytes": 898917
+  },
+  {
+   "picture": "donnie_clay_face-roughness.trial",
+   "sha256": "fe41e001844e43a9",
+   "bytes": 991
+  }
+ ],
+ "out": "/tmp/earp/d3/sa4fhr97n.raw.glb",
+ "outSha256": "53de3e02464c17e2a1ea937b002081fdb7a58cc364e72b0f86c5a2ea5bd6c39a",
+ "outBytes": 4430444
+}
