@@ -464,6 +464,41 @@ const OPENINGS: Record<string, { high: number; closed: [number, number][] }> = {
   "8": { high: 0.653, closed: [[0.136, 0.443], [0.579, 0.867]] },
   "4": { high: 0.644, closed: [[0.325, 0.856]] },
 };
+// How much of a struck figure's ink lies in the strike's band (the lead's B2343, 3). The struck figure is the
+// typewriter's face with the drawer's line about it (0.065 of the type's size in all). Its ink by height, read
+// on the face's own glyphs drawn 1,000 px high (tests/shop.inkrows.py prints this table from the file in
+// src/shop/type/): slices of 0.025 of the type's size from 0.30 under the line the type stands on to 0.90 over
+// it; each glyph's ink in squares of the type's size, and its share in each slice in thousandths. The measure
+// takes the band where it crosses each glyph's middle and lets it run level across that glyph; against the
+// glyphs' own pixels under the band as drawn (1,000 px high, Dec 7, 2026) it agreed within 0.005 for a line
+// that rises 0.08 of the digits' height across the figure. What it cannot say: what an eye loses of a figure.
+const INK = { slice: 0.025, low: -0.3 } as const;
+const INK_BY_HEIGHT: Record<string, { ink: number; by: number[] }> = {
+  "$": { ink: 0.2493, by: [0, 0, 0, 0, 0, 0, 0, 14, 16, 16, 18, 33, 41, 43, 44, 45, 38, 21, 17, 17, 18, 23, 30, 35, 37, 37, 35, 29, 22, 18, 17, 19, 31, 44, 44, 43, 41, 36, 23, 17, 17, 16, 4, 0, 0, 0, 0, 0] },
+  "1": { ink: 0.1860, by: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 62, 63, 63, 63, 63, 59, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 28, 38, 44, 46, 47, 46, 40, 32, 25, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+  "2": { ink: 0.2179, by: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 54, 55, 55, 55, 55, 54, 28, 24, 26, 27, 28, 28, 27, 26, 24, 22, 21, 20, 20, 25, 32, 42, 51, 51, 47, 40, 31, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+  "3": { ink: 0.2253, by: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 35, 46, 49, 50, 51, 47, 29, 20, 19, 20, 24, 41, 40, 39, 36, 37, 36, 25, 20, 19, 26, 39, 47, 47, 47, 44, 34, 19, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+  "4": { ink: 0.2004, by: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 20, 20, 20, 22, 61, 62, 62, 62, 62, 61, 46, 42, 42, 42, 42, 42, 42, 36, 21, 21, 21, 21, 21, 21, 21, 21, 21, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+  "5": { ink: 0.2412, by: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 31, 41, 45, 46, 47, 45, 29, 19, 18, 18, 18, 24, 38, 46, 45, 43, 41, 39, 34, 19, 16, 33, 45, 45, 45, 45, 45, 27, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+  "8": { ink: 0.2625, by: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 26, 33, 38, 41, 44, 41, 34, 32, 32, 33, 37, 43, 40, 36, 35, 39, 42, 35, 32, 32, 32, 35, 42, 40, 38, 34, 28, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+};
+/** The share of a typed figure's ink inside a band: the band's middle at each glyph's middle and its whole thickness up the card, both of the type's size over the line the type stands on. */
+const inkInBand = (text: string, middleAt: (i: number) => number, thick: number): number => {
+  let [inside, all] = [0, 0];
+  [...text].forEach((glyph, i) => {
+    const g = INK_BY_HEIGHT[glyph];
+    if (!g) throw new Error(`no ink by height for "${glyph}" of ${text}: add it with tests/shop.inkrows.py`);
+    const [low, high] = [middleAt(i) - thick / 2, middleAt(i) + thick / 2];
+    const share = g.by.reduce((sum, part, k) => sum + (part / 1000) * (Math.max(0, Math.min(INK.low + (k + 1) * INK.slice, high) - Math.max(INK.low + k * INK.slice, low)) / INK.slice), 0);
+    inside += g.ink * share;
+    all += g.ink;
+  });
+  return inside / all;
+};
+// The line the row holds the strike to (B2343, 3: "the strike hides no more of the struck figure's ink than
+// p1's does"). Taken as p1: the line as it is drawn on Dec 7, 2026 (from 0.66 to 0.74 of the digits' height,
+// 0.13 of the type thick), by this file's own measure on both tiers' canvases, to the thousandth above.
+const P1_INK_IN_BAND: Record<string, number> = { "$15": 0.143, "$8": 0.146, "$35": 0.134, "$45": 0.136, "$25": 0.133 };
 const SALE_TILES = ["whiskey_bottle", "beer", "darts", "camera", "boombox", "flare", "extinguisher", "tonic"] as const;
 /** The card where the table lays it on a night's first ticks, shut (tests/shop.card-rest, lyingCard): the eyes in the card's own frame. */
 const lyingEye = (): Vec3 => {
@@ -479,7 +514,7 @@ const seenOn = (eye: Vec3, x: number, y: number, w: number, h: number): { across
   const d2 = r[0] * r[0] + r[1] * r[1] + r[2] * r[2];
   return { across: (CARD_WIDTH_M * Math.hypot(r[1], r[2]) / d2) * PX_PER_TAN, up: (CARD_WIDTH_M * Math.hypot(r[0], r[1]) / d2) * PX_PER_TAN };
 };
-interface SaleStrike { where: string; id: string; text: string; lines: number; style: string; beneath: boolean; widthOfType: number; thickSeen: number; pastSeen: [number, number]; rises: boolean; insideTile: boolean; clearOfPen: number; kept: { digit: string; opening: [number, number]; share: number }[]; waists: { digit: string; clear: number; seen: number }[] }
+interface SaleStrike { where: string; id: string; text: string; lines: number; style: string; beneath: boolean; widthOfType: number; thickSeen: number; pastSeen: [number, number]; rises: boolean; insideTile: boolean; clearOfPen: number; inkInBand: number; kept: { digit: string; opening: [number, number]; share: number }[]; waists: { digit: string; clear: number; seen: number }[] }
 const saleStrikes = (): SaleStrike[] => {
   const eye = lyingEye();
   const out: SaleStrike[] = [];
@@ -504,7 +539,7 @@ const saleStrikes = (): SaleStrike[] => {
         const pennedLeft = penned.align === "right" ? penned.x - widthOf(penned.text, "pen") * penned.px : penned.x;
         const lines = k.rules.filter((r) => r.style === CARD_PALETTE.penBlue && inTile((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2));
         const line = lines[0];
-        if (!line) { out.push({ where: `${tier}, ${category}`, id: tile.id, text: typed.text, lines: 0, style: "", beneath: false, widthOfType: 0, thickSeen: 0, pastSeen: [0, 0], rises: false, insideTile: false, clearOfPen: 0, kept: [], waists: [] }); continue; }
+        if (!line) { out.push({ where: `${tier}, ${category}`, id: tile.id, text: typed.text, lines: 0, style: "", beneath: false, widthOfType: 0, thickSeen: 0, pastSeen: [0, 0], rises: false, insideTile: false, clearOfPen: 0, inkInBand: 0, kept: [], waists: [] }); continue; }
         const [x0, y0, x1, y1] = line.x0 <= line.x1 ? [line.x0, line.y0, line.x1, line.y1] : [line.x1, line.y1, line.x0, line.y0];
         const yAt = (x: number): number => y0 + ((y1 - y0) * (x - x0)) / (x1 - x0);
         const foot = typed.y + ((t.ascent - t.descent) / 2) * em;
@@ -535,6 +570,7 @@ const saleStrikes = (): SaleStrike[] => {
           widthOfType: line.width / em, thickSeen: (thick / w) * seen.up, pastSeen: [((left - x0) / w) * seen.across, ((x1 - right) / w) * seen.across],
           rises: y0 > y1 && yAt(left) < foot && yAt(right) > foot - t.digit * em,
           insideTile: inTile(x0, y0 + line.width / 2) && inTile(x1, y1 - line.width / 2), clearOfPen: ((pennedLeft - x1) / w) * seen.across, kept, waists,
+          inkInBand: inkInBand(typed.text, (i) => (foot - yAt(left + (i + 0.5) * (across / typed.text.length))) / em, thick / em),
         });
       }
     }
@@ -594,6 +630,22 @@ describe("the strike on a sale tile of the grid, from the seat, on the card wher
       expect(o.share, `${o.of}: the ${o.digit}'s opening ${o.opening.join(" to ")} kept clear`).toBeGreaterThanOrEqual(o.digit === "8" ? 1 : 0.6);
     }
     console.log(`MEASURED the closed openings of the struck digits against the strike's band (the share of each opening's height left clear, by the measure): ${[...new Set(all.map((o) => `${o.digit} ${o.opening.join(" to ")}: ${o.share.toFixed(2)}`))].join("; ")}`);
+  });
+
+  it("the strike's band holds no more of a struck figure's ink than the line of p1 does: for each of the sixteen figures the share of its ink that lies in the band, against p1's for the same figure (B2343, 3)", () => {
+    expect(strikes.length).toBe(16);
+    console.log(`MEASURED the share of a struck figure's ink in the strike's band (by the measure; rough, film; p1's in brackets): ${[...new Set(strikes.map((x) => x.text))].map((text) => `${text} ${strikes.filter((x) => x.text === text).map((x) => x.inkInBand.toFixed(4)).filter((v, i, a) => a.indexOf(v) === i).join(", ")} (${P1_INK_IN_BAND[text]})`).join("; ")}`);
+    for (const x of strikes) {
+      expect(P1_INK_IN_BAND[x.text], `${said(x)}: p1's share for this figure`).toBeGreaterThan(0);
+      expect(x.inkInBand, `${said(x)}: the share of the figure's ink in the band`).toBeGreaterThan(0);
+      expect(x.inkInBand, `${said(x)}: the share of the figure's ink in the band, against p1's ${P1_INK_IN_BAND[x.text]}`).toBeLessThanOrEqual(P1_INK_IN_BAND[x.text]);
+    }
+  });
+
+  it.fails("both closed openings of the struck 8: NOT MET (B2343, 3): each keeps 0.85 or more of its height clear of the strike's band at the 8's middle, on both tiers; the upper one keeps 0.31", () => {
+    const eights = strikes.flatMap((x) => x.kept.filter((o) => o.digit === "8").map((o) => ({ ...o, of: said(x) })));
+    expect(eights.length).toBe(2 * 2);
+    for (const o of eights) expect(o.share, `${o.of}: the 8's opening ${o.opening.join(" to ")} kept clear`).toBeGreaterThanOrEqual(0.85);
   });
 });
 
