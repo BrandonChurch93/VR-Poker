@@ -12,6 +12,7 @@ import { DONNIE } from "../character";
 import { faceBodyOf, frameOf, poseOf } from "../../sal/puppet/pose";
 import { enteredOf, HOME_PERFORMANCE, performanceAt, playedFor, type Now } from "./played";
 import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../../men/drawn";
+import { cardOnWay, sinceBodyStep, withShouldersHeld } from "../../men/lookhold";
 import { makePoser } from "../../men/mix";
 import { laidOverOf, makeLaughOver, noteLaid, type LaughOverBody } from "../../men/laughover";
 import { ACT_OF_LINE, BOOK } from "./played";
@@ -351,7 +352,18 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
         pace = { before: faceOf(lookTickBefore(s), sip ? 0 : lookOffAt(sips, entered.before)).shoulders.yaw, band, sip };
       }
     }
-    const face = o.face ?? faceOf(tick, off, pace);
+    let face = o.face ?? faceOf(tick, off, pace);
+    // A card of his on its way between row and hand (the table's `stepFanWays`: the way stands on the tick his
+    // body steps and goes on the others): between two steps of his body the look does not turn his shoulders,
+    // they stand where they were drawn on his body's last step, so his hold goes on his body's steps alone
+    // (src/scenes/men/lookhold.ts; tests/table.fansteps: no way goes on while his hold steps).
+    if (!o.face && !o.play) {
+      const gone = sinceBodyStep(tick, s.actionSince, k);
+      if (gone > 0 && cardOnWay(world, "Donnie")) {
+        const yaw = faceOf(tick - gone, off, pace).shoulders.yaw;
+        face = head ? withShouldersHeld(face, yaw, head.numbers, c) : yaw === face.shoulders.yaw ? face : { ...face, shoulders: { yaw } };
+      }
+    }
     order.push("faceAt");
 
     // 3. Apply face (when Phase 5 finished head is mounted) and body look (`neck` + `head`).

@@ -70,6 +70,11 @@ describe("the look's turn of the shoulders paced after a change of action (B2092
     const face = { head: { yaw: 0.2, pitch: 0.05, roll: 0.01 }, shoulders: { yaw: 0.1 } } as unknown as Face;
     // Inside the band: the same object.
     expect(lookPaced(face, 0.08, 0.05)).toBe(face);
+    // The same object too where `before + (yaw - before)` misses the yaw by a unit in the last place (0.0342 +
+    // (0.013 - 0.0342) is 0.012999999999999998): asked by the holds' builder, Dec 7, 2026, who tells an untouched
+    // face by it. MEASURED on 43bf70ba: this line failed (a new object was handed back).
+    const odd = { head: { yaw: 0.2, pitch: 0.05, roll: 0.01 }, shoulders: { yaw: 0.013 } } as unknown as Face;
+    expect(lookPaced(odd, 0.0342, 9)).toBe(odd);
     // Outside it: the shoulders stand on the band's edge, the head has the rest, nothing else moves.
     const held = lookPaced(face, 0, 0.03);
     expect(held.shoulders.yaw).toBeCloseTo(0.03, 12);
