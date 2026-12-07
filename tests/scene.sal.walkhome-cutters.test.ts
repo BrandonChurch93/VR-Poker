@@ -1,0 +1,165 @@
+// B2105 (3) + B2108, the rows of tests/scene.sal.walkhome made as wide as a played night (found by the
+// count of the nights of seeds 2, 1987 and 3, Dec 6, 2026: a wrist step of 266.5 mm on the first step of the
+// idle after "deal the draw" had cut a sip, 183.8 mm on the step "look at his cards" cut a sip that was 3
+// steps old, 107.7 mm where an idle cut a sip and the glass was set down). Three things that row 1 of
+// tests/scene.sal.walkhome does not have:
+//   - the glass stands on the felt (the table's things are in the world), so the clearing of his empty left
+//     hand over the standing glass runs, as it does in a night;
+//   - the sip began where another action ended ("deal", variant 1, run whole), so a sip cut in its first
+//     steps is cut inside its own ease out of that action;
+//   - the action that cuts the sip has a performance of its own, or is the idle itself.
+// The state is written as the puppet writes it: `cut`, `cutOf`, `before`, `befores` (every start whose
+// `since` is less than 9 puppet steps before `actionSince`, and the one before those) and `homing`.
+//   Row 6. At every cut point of the three sips (193) under each cutter, at every drawn step from the cut
+//          to WALK_STEPS after it, no wrist (`hand_R`, `hand_L`, in the room) moves more than 60 mm, unless
+//          the same state without the cut sip (the cutter begun from nothing, drawn on a second body at the
+//          same ticks) moves that wrist as far in that step, to 5 mm: a performance's own step is its own.
+import * as THREE from "three";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, type Before, type Ctx } from "../src/core/world";
+import glassSteps from "../src/scenes/sal/built/glass.json";
+import { seatSal, type BuiltSal } from "../src/scenes/sal/built/man";
+import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
+import { system as tableSystem } from "../src/scenes/table";
+
+const there = builtOnDisk("rough");
+const built = it.skipIf(!there);
+const GLASS_ROWS = glassSteps.performances as Readonly<Record<string, { grab: number; back: number; steps: number }>>;
+const WRIST_MOST_MM = 60;
+/** How near the cutter's own step a drawn step must be to count as the performance's own (mm). */
+const OWN_STEP_ROOM_MM = 5;
+const BEFORES_STEPS = 9;
+const WALK_STEPS = 64;
+/** The action the sip began after, run whole, and its length in puppet steps (seed 2, tick 4,484). */
+const FIRST = { action: "deal", variant: 1, steps: 72 };
+/** The actions that cut the sip; `steps` null is the idle itself, which runs on. Lengths as in the nights. */
+const CUTTERS: readonly { action: string; variant: number; steps: number | null }[] = [
+  { action: "call for the cards", variant: 0, steps: 13 },
+  { action: "deal the draw", variant: 0, steps: 20 },
+  { action: "ante", variant: 2, steps: 13 },
+  { action: "look at his cards", variant: 1, steps: 20 },
+  { action: "idle", variant: 0, steps: null },
+];
+
+interface Over {
+  label: string;
+  hand: "R" | "L";
+  mm: number;
+  own: number;
+  after: number;
+}
+
+describe("B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with performances, the glass standing on the felt", () => {
+  let man: BuiltSal | null = null;
+  let plainMan: BuiltSal | null = null;
+
+  beforeAll(async () => {
+    if (!there) return;
+    man = await joinFromDisk("rough");
+    plainMan = await joinFromDisk("rough");
+    seatSal(man, config);
+    seatSal(plainMan, config);
+  });
+
+  afterAll(() => {
+    man?.dispose();
+    plainMan?.dispose();
+  });
+
+  for (const cutter of CUTTERS) {
+    built(
+      `row 6, cut by "${cutter.action}": no wrist moves over ${WRIST_MOST_MM} mm in a drawn step that is not the cutter's own, from the cut to idle, at every cut point`,
+      () => {
+        const k = clockNumbers(config).tickHz / config.clock.puppetStepHz;
+        const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+        const world = emptyWorld(config, 2);
+        const plainWorld = emptyWorld(config, 2);
+        tableSystem.init(world, ctx);
+        tableSystem.init(plainWorld, ctx);
+        expect(world.things.list.some((t) => t.id === "glass.Sal" && t.where === "table"), "the glass stands on the felt").toBe(true);
+        const hands = { R: man!.root.getObjectByName("hand_R")!, L: man!.root.getObjectByName("hand_L")! };
+        const plainHands = { R: plainMan!.root.getObjectByName("hand_R")!, L: plainMan!.root.getObjectByName("hand_L")! };
+        const cur = { R: new THREE.Vector3(), L: new THREE.Vector3() };
+        const prev = { R: new THREE.Vector3(), L: new THREE.Vector3() };
+        const plainCur = { R: new THREE.Vector3(), L: new THREE.Vector3() };
+        const plainPrev = { R: new THREE.Vector3(), L: new THREE.Vector3() };
+        /** `befores` as the puppet keeps it: the starts before `actionSince`, newest first. */
+        const beforesOf = (starts: readonly Before[], actionSince: number): Before[] => {
+          const out: Before[] = [];
+          for (const st of starts) {
+            out.push(st);
+            if ((actionSince - st.since) / k >= BEFORES_STEPS) break;
+          }
+          return out;
+        };
+        const over: Over[] = [];
+        const points = new Set<string>();
+        let cutPoints = 0;
+        let worst: Over | null = null;
+        for (const variant of [0, 1, 2]) {
+          const name = `sal.action.sip.${variant + 1}`;
+          const row = GLASS_ROWS[name]!;
+          for (let c = 1; c < row.steps; c++) {
+            cutPoints += 1;
+            const sipSince = 2000;
+            const firstSince = sipSince - FIRST.steps * k;
+            const cutAt = sipSince + c * k;
+            const idleAt = cutter.steps === null ? Infinity : cutAt + cutter.steps * k;
+            const firstB: Before = { action: FIRST.action, variant: FIRST.variant, since: firstSince, line: null, lineSince: -1 };
+            const sipB: Before = { action: "sip", variant, since: sipSince, line: null, lineSince: -1 };
+            const cutterB: Before = { action: cutter.action, variant: cutter.variant, since: cutAt, line: null, lineSince: -1 };
+            const homing = { ...sipB, cutAt };
+            const label = `${name} cut at step ${c}`;
+            let hasPrev = false;
+            for (let tick = cutAt - k; tick <= cutAt + WALK_STEPS * k; tick += k) {
+              world.tick = tick;
+              plainWorld.tick = tick;
+              const s = world.men.Sal as unknown as Record<string, unknown>;
+              const ps = plainWorld.men.Sal as unknown as Record<string, unknown>;
+              if (tick < cutAt) {
+                const st = { action: "sip", variant, actionSince: sipSince, actionUntil: sipSince + row.steps * k, cut: false, cutOf: null, before: firstB, befores: beforesOf([firstB], sipSince), homing: null };
+                Object.assign(s, st);
+                Object.assign(ps, st);
+              } else if (tick < idleAt) {
+                const until = cutter.steps === null ? cutAt + 4000 : idleAt;
+                Object.assign(s, { action: cutter.action, variant: cutter.variant, actionSince: cutAt, actionUntil: until, cut: true, cutOf: sipB, before: sipB, befores: beforesOf([sipB, firstB], cutAt), homing });
+                Object.assign(ps, { action: cutter.action, variant: cutter.variant, actionSince: cutAt, actionUntil: until, cut: false, cutOf: null, before: null, befores: [], homing: null });
+              } else {
+                Object.assign(s, { action: "idle", variant: 0, actionSince: idleAt, actionUntil: idleAt + 4000, cut: false, cutOf: null, before: cutterB, befores: beforesOf([cutterB, sipB, firstB], idleAt), homing });
+                Object.assign(ps, { action: "idle", variant: 0, actionSince: idleAt, actionUntil: idleAt + 4000, cut: false, cutOf: null, before: cutterB, befores: [cutterB], homing: null });
+              }
+              man!.drawAt(world, tick);
+              plainMan!.drawAt(plainWorld, tick);
+              for (const h of ["R", "L"] as const) {
+                hands[h].getWorldPosition(cur[h]);
+                plainHands[h].getWorldPosition(plainCur[h]);
+                if (hasPrev) {
+                  const mm = cur[h].distanceTo(prev[h]) * 1000;
+                  const own = tick > cutAt ? plainCur[h].distanceTo(plainPrev[h]) * 1000 : 0;
+                  if (mm > WRIST_MOST_MM && mm > own + OWN_STEP_ROOM_MM) {
+                    const o: Over = { label, hand: h, mm, own, after: (tick - cutAt) / k };
+                    over.push(o);
+                    points.add(label);
+                    if (!worst || mm - own > worst.mm - worst.own) worst = o;
+                  }
+                }
+                prev[h].copy(cur[h]);
+                plainPrev[h].copy(plainCur[h]);
+              }
+              hasPrev = true;
+            }
+          }
+        }
+        const say = (o: Over): string => `${o.label}, hand_${o.hand} ${o.mm.toFixed(1)} mm (the cutter's own ${o.own.toFixed(1)} mm), ${o.after} steps after the cut`;
+        console.log(
+          `MEASURED walk home, cut by "${cutter.action}": ${points.size} of ${cutPoints} cut points with a wrist step over ${WRIST_MOST_MM} mm that is not the cutter's own (${over.length} steps)${worst ? `; the worst ${say(worst)}` : ""}`,
+        );
+        expect(cutPoints).toBe(193);
+        expect(points.size, `cut points with a wrist step over ${WRIST_MOST_MM} mm: ${over.slice().sort((a, b) => b.mm - b.own - (a.mm - a.own)).slice(0, 8).map(say).join("; ")}`).toBe(0);
+      },
+      120_000,
+    );
+  }
+});
