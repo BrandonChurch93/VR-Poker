@@ -163,6 +163,15 @@ HAND = {
 # band between the hand and the cuff (ruling B417, 2b). On the back of the wrist the cuff's lip arches back over the
 # watch (WATCH_LIP_BACK_M) as far as it did, so the same share of the case shows there.
 WATCH_CENTER_B = np.array([0.0, -0.0125, 0.0185], dtype=np.float64)
+# The hem's edge over the sleeve in the cloth's colour sheet (ruling B2522, 4: "along the seam a rope of even beads
+# with a dark gap line under it that the copy does not have"). tests/hands.cuff-hem-edge.test.ts holds what they give.
+HEM_RIM_EVEN = 0.20      # the pale rim on the hem's edge: the same along the whole seam
+HEM_SHADE_V = 0.1968     # the darkest line of the shade under the hem, the sheet's v: at the foot of the hem's step, on
+                         # the sleeve's first strip under it (v 0.196 to 0.204), not on the step's face (v 0.192 to 0.196)
+HEM_SHADE_W_UP = 0.0012  # how fast it dies toward the face (a half width, v)
+HEM_SHADE_W = 0.0045     # and down the sleeve: a cast shade, darkest in the corner, gone 3 mm down
+HEM_SHADE_MIX = 0.90     # how far the cloth goes over to the shade's one colour at the middle
+HEM_SHADE_OF = 0.60      # that colour, as a share of the warp's
 # How far the left cuff's lip arches back at the middle of the back of the wrist, metres (11 mm with the watch at
 # y_b = -0.002; 10.5 mm more with the watch 10.5 mm further up the arm).
 WATCH_LIP_BACK_M = 0.0215
@@ -285,6 +294,49 @@ def tileable_noise_2d(res, cells, seed):
     return (c00 * (1.0 - su) + c10 * su) * (1.0 - sv) + (c01 * (1.0 - su) + c11 * su) * sv
 
 
+FLOATS_PER_RIB_STEP = 3   # floats along a rib in the length of one rib's spacing (a whole number times twill_v wraps)
+
+
+def _hash32(a, b, salt):
+    """One 32-bit hash of two whole-number fields (lowbias32): the same bits on any machine."""
+    h = (a.astype(np.uint32) * np.uint32(73856093)) ^ (b.astype(np.uint32) * np.uint32(19349663)) ^ np.uint32(salt)
+    h ^= h >> np.uint32(16)
+    h *= np.uint32(0x7FEB352D)
+    h ^= h >> np.uint32(15)
+    h *= np.uint32(0x846CA68B)
+    h ^= h >> np.uint32(16)
+    return h
+
+
+def float_paleness(uu, vv, twill_u, twill_v, spread):
+    """The paleness of each of the weft's floats, drawn from `spread` so that neighbours do not share it.
+
+    A noise field gave each stretch of a rib its paleness; neighbouring stretches agreed, and from the seat the
+    floats stood in dark and pale clumps 5 to 15 px across that read as stains or a print (ruling B2366, 3 and 4;
+    MEASURED on stills by parts, Dec 7, 2026: with the floats' paleness level the forearm's mottle fell from 0.094
+    and 0.081 to 0.052 and 0.050 and its dark spots from 5 and 6 to 2 and 1). Here a rib is cut into floats a third
+    of a rib's spacing long, and every three floats in a row along it take the lower, the middle and the upper third
+    of `spread` once each, in an order drawn by lot; the cuts of one rib do not meet its neighbour's. So no stretch
+    of three floats is paler or darker than another, and the values are the ones the noise had: the sheet's mean
+    and its broad light and dark stand where they stood.
+
+    A rib is a helix round the arm: the rib that leaves the sheet at u = 1 comes back at u = 0, `twill_u` ribs on
+    and `twill_v` spacings back along itself, and the floats are numbered so that they meet there.
+    """
+    rib = np.floor(uu * twill_u + vv * twill_v).astype(np.int64)
+    turn = np.floor_divide(rib, int(twill_u))
+    helix = rib - turn * int(twill_u)
+    start = (_hash32(helix, helix * 0, 0x51ED) % np.uint32(3000)).astype(np.float64) / 1000.0
+    along = (vv * twill_u - uu * twill_v) * FLOATS_PER_RIB_STEP + int(twill_v) * FLOATS_PER_RIB_STEP * turn + start
+    float_at = np.floor(along).astype(np.int64)
+    three = np.floor_divide(float_at, 3)
+    orders = np.array([[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]])
+    third = orders[(_hash32(helix, three, 0xA511) % np.uint32(6)).astype(np.int64), float_at - 3 * three]
+    within = (_hash32(helix, float_at, 0xF10A) >> np.uint32(8)).astype(np.float64) / float(1 << 24)
+    ranked = np.sort(spread.ravel())
+    return ranked[np.minimum(((third + within) / 3.0 * ranked.size).astype(np.int64), ranked.size - 1)]
+
+
 def tileable_noise_uv(res, cells_u, cells_v, seed):
     """tileable_noise_2d with its own count of cells each way: `cells_u` across the sheet, `cells_v` up it."""
     rng = np.random.default_rng(seed)
@@ -327,8 +379,18 @@ BROAD_THREAD = 0.035
 # (left sleeve) and 0.252 (right) where the approved pictures read 0.330 to 0.378 and the rough sheet, one sample,
 # 0.39 to 0.41. So the film's thread is narrower, harder at its edge and paler: the sheet's own fine weave goes from
 # 0.346 to 0.377 (the bar is 0.33 to 0.38), its mean light stays within 0.6 of where it stood, and the harder edge
-# makes the PNG 57 kB smaller. The rough sheet keeps the numbers it had.
-PALE_THREAD = {"film": (0.64, 0.10, 0.80), "rough": (0.56, 0.14, 0.66)}
+# makes the PNG 57 kB smaller. The rough sheet kept (0.56, 0.14, 0.66) until its weave was read at two places a texel
+# (WEAVE_SUB, below): the mean of two places took its fine weave from 0.346 to 0.310 (bar 0.33 to 0.38), so its thread
+# is narrower, harder at its edge and paler as well: 0.347, the mean light within 0.2 of where it stood.
+PALE_THREAD = {"film": (0.64, 0.10, 0.80), "rough": (0.66, 0.10, 0.90)}
+# Where in a texel the weave is read (shares of a texel from its place). The rough tier's tile is 512 texels across:
+# with 120 ribs round the arm and 134 along it a rib takes about 4 texels each way, the fourth overtone of the rib's
+# shape falls at (0.94, 1.05) of a turn a texel and, read at one place a texel, comes back as bands 13 texels apart
+# (MEASURED, Dec 7, 2026: the rough sheet's mottle in tests/hands.denim-weave.test.ts went from 0.024 to 0.042, bar
+# 0.027). Two places a texel, half a texel apart round the arm, take that overtone to a tenth: the mottle reads
+# 0.026 with the thread as it now is, 0.022 with the thread as it was. (Four places took the fine weave to 0.277,
+# under its bar of 0.33, and no thread in reach brought it back.) The film's sheet, twice as fine, keeps one place.
+WEAVE_SUB = {"film": ((0.0, 0.0),), "rough": ((-0.25, 0.0), (0.25, 0.0))}
 
 
 def generate_textures(level):
@@ -440,15 +502,20 @@ def generate_textures(level):
     uu, vv = np.meshgrid(u_grid, v_grid)
 
     # Crisp 45-degree diagonal 3x1 twill weave sized to stay sharp in BOTH 1024px film & 512px rough
-    twill_u = 94.0
+    twill_u = 120.0
     twill_v = 134.0
-    phase = (uu * twill_u + vv * twill_v) % 1.0
-    # Crisp anti-aliased twill rib profile (fine authentic vintage blue denim, crisp on film & rough)
-    twill_rib = np.clip((phase - 0.50) / 0.14, 0.0, 1.0) * np.clip((0.96 - phase) / 0.10, 0.0, 1.0)
+    # The weave is read at WEAVE_SUB places in each texel and the mean kept (one place on film, four on rough).
+    subs = WEAVE_SUB["film" if level == "film" else "rough"]
     warp_slub = tileable_noise_2d(res, 64, SEED + 104)
-    thread_u = 0.5 + 0.5 * np.sin(uu * twill_u * 2.0 * math.pi)
-    thread_v = 0.5 + 0.5 * np.sin(vv * twill_v * 2.0 * math.pi)
-    weave_h = 0.65 * twill_rib + 0.20 * thread_u + 0.15 * thread_v
+    weave_h = np.zeros((res, res), dtype=np.float64)
+    for du, dv in subs:
+        us, vs = uu + du / res, vv + dv / res
+        phase = (us * twill_u + vs * twill_v) % 1.0
+        # Crisp anti-aliased twill rib profile (fine authentic vintage blue denim, crisp on film & rough)
+        twill_rib = np.clip((phase - 0.50) / 0.14, 0.0, 1.0) * np.clip((0.96 - phase) / 0.10, 0.0, 1.0)
+        thread_u = 0.5 + 0.5 * np.sin(us * twill_u * 2.0 * math.pi)
+        thread_v = 0.5 + 0.5 * np.sin(vs * twill_v * 2.0 * math.pi)
+        weave_h += (0.65 * twill_rib + 0.20 * thread_u + 0.15 * thread_v) / len(subs)
 
     dn1 = tileable_noise_2d(res, 8, SEED + 101)
     dn2 = tileable_noise_2d(res, 28, SEED + 102)
@@ -459,7 +526,8 @@ def generate_textures(level):
     # The weft shows in floats: each stretch of a rib has its own paleness, none of it quite dark (the floor of 0.20).
     # The colour's rib starts later in the phase than the height's (0.56 against 0.50): a narrower, paler thread.
     # The height, the normal and the roughness keep the rib they had.
-    fleck_n = tileable_noise_2d(res, 200, SEED + 105)
+    # Each float's paleness is its own (float_paleness, above); the noise only says how the values are spread.
+    float_spread = tileable_noise_2d(res, 200, SEED + 105)
     # (three steps of paleness, not a ramp: the sheet's PNG is 1.10 MB with them and 1.29 MB without, and the left
     # film file must stay under 10 MB)
     # The sleeve's broad light and dark (ruling B2256, 5): on H3, H4 and H5 the sleeve's coarse part (weave_measure.py:
@@ -475,11 +543,17 @@ def generate_textures(level):
     above_band = np.clip((vv - 0.20) / 0.06, 0.0, 1.0)
     broad = broad * (above_band * above_band * (3.0 - 2.0 * above_band))
     # (BROAD_FLOATS_LESS keeps the sheet's mean where it stood: the three steps do not take the patches evenly)
-    fleck = 0.20 + 0.80 * np.round(np.clip((fleck_n + BROAD_FLOATS * broad - BROAD_FLOATS_LESS - 0.20) / 0.50, 0.0, 1.0) * 2.0) / 2.0
     rib_wider = np.round(BROAD_THREAD * broad * 256.0) / 256.0
     thread_from, thread_edge, thread_pale = PALE_THREAD["film" if level == "film" else "rough"]
-    rib_colour = np.clip((phase - thread_from + rib_wider) / thread_edge, 0.0, 1.0) * np.clip((0.98 - phase) / 0.10, 0.0, 1.0)
-    weft_mix = np.clip(0.02 + thread_pale * rib_colour * fleck + 0.07 * wear, 0.0, 0.90)[..., None]
+    pale_thread = np.zeros((res, res), dtype=np.float64)
+    for du, dv in subs:
+        us, vs = uu + du / res, vv + dv / res
+        phase = (us * twill_u + vs * twill_v) % 1.0
+        fleck_n = float_paleness(us, vs, twill_u, twill_v, float_spread)
+        fleck = 0.20 + 0.80 * np.round(np.clip((fleck_n + BROAD_FLOATS * broad - BROAD_FLOATS_LESS - 0.20) / 0.50, 0.0, 1.0) * 2.0) / 2.0
+        rib_colour = np.clip((phase - thread_from + rib_wider) / thread_edge, 0.0, 1.0) * np.clip((0.98 - phase) / 0.10, 0.0, 1.0)
+        pale_thread += rib_colour * fleck / len(subs)
+    weft_mix = np.clip(0.02 + thread_pale * pale_thread + 0.07 * wear, 0.0, 0.90)[..., None]
     denim_lin = denim_warp[None, None, :] * (1.0 - weft_mix) + denim_weft[None, None, :] * weft_mix
 
     # Natural indigo fading along sleeve creases & cuff fold ridges
@@ -493,41 +567,79 @@ def generate_textures(level):
     fade_mix = np.clip(0.15 * wear + 0.30 * worn + cuff_edge_fade, 0.0, 0.60)[..., None]
     denim_lin = denim_lin * (1.0 - fade_mix) + denim_fade[None, None, :] * fade_mix
 
-    # Subtle patchy frayed cotton edge right at wrist lip (v ~ 0.008) & cuff seam ridge (v ~ 0.189)
+    # Patchy frayed cotton at the wrist's lip (v ~ 0.008); at the hem over the sleeve (v ~ 0.189) an EVEN pale rim.
+    # The hem's rim was patchy too (0.22 + 0.78 * fray_patch): from the seat the pale patches, one to two ribs long,
+    # read as a rope of beads along the seam (ruling B2522, 4; MEASURED by one-change trials on the rough tier, Dec 7,
+    # 2026: with the patches out the rope is gone, with the height's ribs flattened there instead it stays).
     fray_patch = np.clip((fray_n - 0.35) / 0.65, 0.0, 1.0)
     fray_mask = (
         np.exp(-((vv - 0.008) / 0.0036) ** 2) * (0.20 + 0.80 * fray_patch)
-        + np.exp(-((vv - 0.189) / 0.0036) ** 2) * (0.22 + 0.78 * fray_patch)
+        + np.exp(-((vv - 0.189) / 0.0036) ** 2) * HEM_RIM_EVEN
     )
     fray_mask = np.clip(fray_mask * 0.44, 0.0, 0.48)[..., None]
     denim_lin = denim_lin * (1.0 - fray_mask) + fray_col[None, None, :] * fray_mask
 
-    # Crisp dark seam tuck shadow at cuff-to-sleeve join (v = 0.194) and placket overlap edge (u = 0.465)
+    # The shade under the hem (v = HEM_SHADE_V) and the placket's overlapping edge (u = 0.465). The hem's was the
+    # colour times 0.42 over 0.0040 of v: the pale ribs ran on through it at 0.8 of their size on the cuff, and from
+    # the seat the line read as a saw's teeth under the rope (the same trials: with the patches out and this left,
+    # the teeth stay; with this out too, no line at all, the mesh's step of 1.6 mm alone draws none on the rough
+    # tier). Now the cloth goes over to ONE dark colour there (HEM_SHADE_MIX of the way to HEM_SHADE_OF of the warp's
+    # colour), so the ribs sink into the shade as they do under the hems of H3 and H5, and the line is narrower
+    # (MEASURED on a /tmp copy of H5 by hem_edge.py: the line 0.034 of the cuff's length wide; ours 0.065 to 0.07).
+    # The height keeps the groove it had (the normal's sheet is as it was).
+    # The numbers, MEASURED on rough stills from the seat (hem_edge.py, the right cuff; the line's luma over the
+    # sleeve's, and its width on an 83-px cuff): half width 0.0030, 0.85 of the way to 0.30 of the warp: 0.30, 5.5 px
+    # (too dark; before this 0.53, 6 px, with the teeth); 0.0020, 0.75 to 0.30: 0.46 but the ribs on the rough tier at
+    # 0.69 of the cuff's; 0.0020, 0.90 to 0.50: 0.35; 0.0020, 0.90 to 0.85 (these): 0.41, 4.5 px, ribs 0.29 (film)
+    # and 0.50 (rough) of the cuff's. The copy of H5: 0.47, 5.5 px on a 163-px cuff, ribs 0.42 to 0.54.
+    # Pass 49 (ruling B2522, 4: "the copy has a turned-back band with thick edges ... ours has a flat band ... a dark
+    # gap line under it"): that shade lay ON the face of the hem's step (v 0.192 to 0.196), which is turned to the
+    # player's eyes, so the band's own edge was the dark line. On the copy the band's edge is the lightest place and
+    # the dark line lies past it, on the sleeve. Now the step is 2.2 mm (HEM_STEP_M, was 1.6), its face is cloth as
+    # light as the cuff's, and the shade is a cast one: darkest at the step's foot (HEM_SHADE_V), dying fast toward
+    # the face (HEM_SHADE_W_UP) and over 3 mm down the sleeve (HEM_SHADE_W). MEASURED from the seat on rough: as a
+    # narrow line under the step (half width 0.0020 at v 0.1985, to 0.85 or to 0.45 of the warp's) it read 0.61 to
+    # 0.77 of the sleeve's luma, barely there; as it is here, to 0.60 of the warp's, 0.62 (right cuff) and 0.48 (left).
     seam_groove = np.exp(-((vv - 0.194) / 0.0040) ** 2)
     in_cuff_v = (vv >= 0.008) & (vv <= 0.192)
     placket_groove = np.exp(-((uu - 0.465) / 0.0036) ** 2) * np.where(in_cuff_v, 1.0, 0.0)
     groove_all = np.maximum(seam_groove, placket_groove * 0.85)
-    denim_lin *= (1.0 - 0.58 * groove_all[..., None])
+    denim_lin *= (1.0 - 0.58 * (placket_groove * 0.85)[..., None])
+    hem_shade = (HEM_SHADE_MIX * np.exp(-((vv - HEM_SHADE_V) / np.where(vv < HEM_SHADE_V, HEM_SHADE_W_UP, HEM_SHADE_W)) ** 2))[..., None]
+    denim_lin = denim_lin * (1.0 - hem_shade) + (denim_warp * HEM_SHADE_OF)[None, None, :] * hem_shade
 
-    # TWO THIN parallel rows of crisp orange-brown thread matching H3/H5 (rich ochre-brown #9e5218,
-    # thin ~0.8 mm thread with crisp edges + tiny dark needle trough so it NEVER reads as pink bands!)
+    # The cuff's stitch rows as the approved pictures have them (ruling B2479, 3). MEASURED on /tmp copies of H3 and
+    # H4, cuffs seen square-on: ONE row near the wrist's edge, 0.06 to 0.07 of the cuff's length in; TWIN rows near
+    # the seam at 0.745 to 0.76 and 0.89 to 0.905 of it (0.143 to 0.150 apart; H5's right cuff 0.155); each row 3 to
+    # 4 px wide on a cuff 147 to 153 px long (0.020 to 0.027); a stitch every 10 to 13 px along a row (0.068 to 0.088)
+    # with short gaps. The cuff's band is v 0.008 (the lip) to 0.192 (the seam). Before this the sheet held twin rows
+    # at both ends, 0.076 of the cuff apart and 0.010 wide, 136 stitches round with gaps of 0.38 of a stitch: half as
+    # far apart, half as wide and half as long. tests/hands.cuff-stitch.test.ts holds the rows.
     stitch_col = hex_to_linear_rgb("#9e5218")
     stitch_mask = np.zeros((res, res), dtype=np.float64)
     stitch_trough = np.zeros((res, res), dtype=np.float64)
-    dash_u = np.clip(0.5 + 4.5 * (0.62 - ((uu * 136.0) % 1.0)), 0.0, 1.0)
-    # Two thin parallel rows near wrist edge (v=0.022, 0.036) & near cuff seam (v=0.162, 0.176)
-    for sv in (0.022, 0.036, 0.162, 0.176):
-        band = np.exp(-((vv - sv) / 0.00105) ** 4)
-        trough = np.exp(-((vv - sv) / 0.0020) ** 2) * (1.0 - band)
+    STITCH_HALF = 0.00232        # a row's width at half its height is 1.824 of this: 0.0042 of v, 0.023 of the cuff
+    STITCH_TROUGH = 0.0044       # the needle's trough beside a row
+    STITCH_ROUND = 78.0          # stitches round the cuff (a whole number: the row meets itself at the sheet's edge);
+                                 # the sheet's u is 1.08 times as long on the cuff as its v, so one is 0.075 of the cuff
+    STITCH_ON = 0.80             # the share of a stitch's length that is thread
+    CUFF_LIP_V, CUFF_SEAM_V = 0.008, 0.192
+    cuff_at = lambda share: CUFF_LIP_V + share * (CUFF_SEAM_V - CUFF_LIP_V)
+    STITCH_ROWS_V = (cuff_at(0.065), cuff_at(0.745), cuff_at(0.885))
+    dash_u = np.clip(0.5 + 9.0 * (STITCH_ON - ((uu * STITCH_ROUND) % 1.0)), 0.0, 1.0)
+    for sv in STITCH_ROWS_V:
+        band = np.exp(-((vv - sv) / STITCH_HALF) ** 4)
+        trough = np.exp(-((vv - sv) / STITCH_TROUGH) ** 2) * (1.0 - band)
         stitch_mask = np.maximum(stitch_mask, band * dash_u)
         stitch_trough = np.maximum(stitch_trough, trough * 0.55)
 
-    # Fine vertical placket topstitching along the overlapping placket edge (u = 0.474 and 0.530)
-    dash_v = np.clip(0.5 + 4.5 * (0.62 - ((vv * 136.0) % 1.0)), 0.0, 1.0)
-    in_cuff_st = (vv >= 0.020) & (vv <= 0.179)
+    # The placket's topstitching along its overlapping edge (u = 0.474 and 0.530), the same thread, from the wrist's
+    # row to the far row of the seam's twins
+    dash_v = np.clip(0.5 + 9.0 * (STITCH_ON - ((vv * STITCH_ROUND / 1.08) % 1.0)), 0.0, 1.0)
+    in_cuff_st = (vv >= STITCH_ROWS_V[0]) & (vv <= STITCH_ROWS_V[2] + STITCH_HALF)
     for su in (0.474, 0.530):
-        band = np.exp(-((uu - su) / 0.00105) ** 4)
-        trough = np.exp(-((uu - su) / 0.0020) ** 2) * (1.0 - band)
+        band = np.exp(-((uu - su) / (STITCH_HALF / 1.08)) ** 4)
+        trough = np.exp(-((uu - su) / (STITCH_TROUGH / 1.08)) ** 2) * (1.0 - band)
         stitch_mask = np.maximum(stitch_mask, band * dash_v * in_cuff_st)
         stitch_trough = np.maximum(stitch_trough, trough * 0.55 * in_cuff_st)
 
@@ -1659,7 +1771,7 @@ SLEEVE_FAR_END_M = 0.52
 SLEEVE_FAR_FOLD = 1.0
 # How far the cuff's hem stands proud of the sleeve under it, metres, and over how much of the sleeve from the hem
 # its gathers and wrinkles come in (tests/hands.cuff-hem.test.ts reads the step off the built files).
-HEM_STEP_M = 0.0016
+HEM_STEP_M = 0.0022
 SLEEVE_GATHER_IN_M = 0.020
 # Where the cuff's placket and its brass button lie round the wrist: turned this many of the rough tier's 28 strips
 # from the thumb's side onto the back of the wrist (9 strips: the placket's line 6.3 degrees short of the back's

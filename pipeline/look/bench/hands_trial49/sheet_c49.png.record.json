@@ -1,0 +1,24 @@
+{
+  "made": "Dec 7, 2026, 8:14 AM MT",
+  "agent": "hands_unit_twentyfive",
+  "what": "a sheet for blind readers (ruling B2593, 2): the cuff from the seat, two kinds, both tiers; each row left or right sleeve, the copy of H5 at the left, the kinds in an order drawn by lot for each row (the key is not in the repo)",
+  "tool": "pipeline/look/bench/hands_tools/kinds_sheet.py",
+  "stills": "still_long.mjs --view eyes --preset hand.before-draw --seed 1987 --frame 30, tiers film and rough, PNG 2720x1530, crops at their own full size",
+  "kinds": [
+    {
+      "tree": "2cc0f56eb44ececdf792f001a175b1765584a3d6",
+      "changes": 0,
+      "is": "next21 2e3f4fe7c4ede78ab40fc1f389256ea027124119 merged with agent/blender-hands 3019beffb53ada99190592343d99bf34dd57e3ef",
+      "film_png_sha256": "783534c769eecd0127bfdbb4de56628ab6c2e102dc7b9f9c285b3ae42ea6c74c",
+      "rough_png_sha256": "479a7df89cc5a084c17bda7fff82523e8e6f16e286690493390577ba656ddaa2"
+    },
+    {
+      "tree": "2a1e8f8196768558fb992f6b54e48fc52158b27e",
+      "changes": 0,
+      "is": "next21 2e3f4fe7c4ede78ab40fc1f389256ea027124119 merged with agent/blender-hands 820020f7b3c6f9fdfc258397ebd2232c7239a8d6",
+      "film_png_sha256": "56dc00d91353084cfc76cc505165507845dc6287bbe6505c5c8a218dc5fd9d3b",
+      "rough_png_sha256": "bacccbc4aff779248ec3d50f8fe06c5cee42b8e711c21b76d0c73b9740ddf18b"
+    }
+  ],
+  "sheet_sha256": "dd1b13d4bacd091c68dd8e531d90c0764323c517d9ca94d9390af76f31cb3030"
+}
