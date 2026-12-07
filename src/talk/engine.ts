@@ -644,6 +644,12 @@ export const createTalk = (options: TalkOptions): Talk => {
       setOffTick: play.raised,
       lands: item.entry.lands,
       act: [item.entry.act, item.entry.detail].filter((s, i, both) => s && both.indexOf(s) === i).join(": "),
+      // B2047 (5): what has the floor of a story's entry is marked when a condition of the story is not true on
+      // the tick it begins, for the checker. What starts under another entry's line is inside that entry and is
+      // not asked (B1966, point 4). Nothing is written when all are true.
+      ...(play.kind === "story" && what !== "stop" && item.entry.lands !== "under the line" && !needsTrue(play.moment.needs)
+        ? { needsUntrue: play.moment.needs.filter((name) => !needsTrue([name])) }
+        : {}),
     });
 
   const afterSaid = (play: Play, item: Planned) => {

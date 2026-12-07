@@ -117,6 +117,11 @@ export const brokenRules = (said: readonly Said[], happenings: readonly Happenin
     if (BLOCK(s.moment) === "D2") broken.push(`${at(s.tick)}: the story ${s.moment} was broken in the middle of ${s.lineId}`);
     cutMoments.add(`${nightOf(s.tick)}|${s.moment}`);
   }
+  // A story's conditions are asked each time an entry of it is about to begin (section 3; the lead's B1966, point 3).
+  // The talk marks an entry that began with one of them not true (Said.needsUntrue): each is named here.
+  for (const s of said) {
+    if (s.what !== "stop" && s.needsUntrue && s.needsUntrue.length) broken.push(`${at(s.tick)}: ${s.lineId} of the story ${s.moment} begins while a condition of the story is not true (${s.needsUntrue.join(", ")})`);
+  }
   // A cut exchange is never heard again: checked above for lines after the stop; a line of the same
   // moment before the stop is the exchange itself.
   // Sal never says both his A7 line and his A10 line for one win.
