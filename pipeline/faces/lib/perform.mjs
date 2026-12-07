@@ -137,7 +137,15 @@ export function perform(inp) {
       const s = spans[i], before = spans[i - 1], next = spans[i + 1];
       if (lead > 0 && (!before || (before.word !== s.word && times[s.word].start - times[before.word].end >= quiet))) {
         const from = Math.max(before ? before.end + 0.03 : 0, s.start - lead);
-        if (from < s.start) { s.start = from; led++; }
+        if (from < s.start) {
+          const oldStart = s.start;
+          s.start = from;
+          if (s.closed && next && next.word === s.word) {
+            const shiftedEnd = Math.max(from + per / hz, Math.min(s.end, oldStart + 1 / hz));
+            if (shiftedEnd < s.end) { s.end = shiftedEnd; next.start = shiftedEnd; }
+          }
+          led++;
+        }
       }
       if (next && next.word === s.word) continue; // not the last sound of its word
       if (s.closed || s.teeth || data.style.mouthLead.holdToTheSound === false) continue;
@@ -150,7 +158,7 @@ export function perform(inp) {
       if (until > s.end + 1 / hz) { s.end = until; held++; }
     }
   }
-  const mouth = mouthFromSounds(spans, { hz, frames, per, shapes: shapes.visemes });
+  const mouth = mouthFromSounds(spans, { hz, frames, per, shapes: shapes.visemes, loud: heard });
   const { closed, teeth, talk } = mouth;
   if (mouth.dropped) warnings.push(`${mouth.dropped} lip-to-teeth hold(s) had no room beside a closure and were left out`);
   // the first and last frames of a file are a resting mouth: everything the line adds fades in and out
