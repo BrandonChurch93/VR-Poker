@@ -1,0 +1,2389 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/rows_outline_sides.py",
+ "head": "hs6.glb",
+ "headSha256": "38c78a03cc45ec5a16b0b1d9a9789f869c06745eafabea5ec4f0fba9706692cd",
+ "headBytes": 3534928,
+ "draw_points_rows": [
+  7439,
+  12646
+ ],
+ "namedRows": 48,
+ "listedRows": 62,
+ "outlineSides_count_mm": [
+  42,
+  563.8
+ ],
+ "listed_count_mm": [
+  6,
+  113.3
+ ],
+ "neither_count_mm": [
+  21,
+  297.2
+ ],
+ "free_count_mm": [
+  15,
+  153.3
+ ],
+ "places": [
+  {
+   "placeMm": [
+    -9.96,
+    107.054,
+    22.351
+   ],
+   "pointsAtThisPlace": [
+    4031
+   ],
+   "sides": [
+    0,
+    1
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 3
+  },
+  {
+   "placeMm": [
+    -7.214,
+    107.219,
+    22.985
+   ],
+   "pointsAtThisPlace": [
+    4032
+   ],
+   "sides": [
+    0,
+    2
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 3
+  },
+  {
+   "placeMm": [
+    -26.893,
+    110.12,
+    17.425
+   ],
+   "pointsAtThisPlace": [
+    4038,
+    7421
+   ],
+   "sides": [
+    3,
+    4
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 4
+  },
+  {
+   "placeMm": [
+    -17.301,
+    108.787,
+    20.249
+   ],
+   "pointsAtThisPlace": [
+    4039
+   ],
+   "sides": [
+    1,
+    3
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 3
+  },
+  {
+   "placeMm": [
+    -0.755,
+    107.497,
+    23.372
+   ],
+   "pointsAtThisPlace": [
+    4040
+   ],
+   "sides": [
+    2,
+    5
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 2
+  },
+  {
+   "placeMm": [
+    9.876,
+    103.716,
+    22.653
+   ],
+   "pointsAtThisPlace": [
+    4041
+   ],
+   "sides": [
+    5,
+    6
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 3
+  },
+  {
+   "placeMm": [
+    21.099,
+    107.589,
+    19.165
+   ],
+   "pointsAtThisPlace": [
+    4042,
+    7422,
+    7435
+   ],
+   "sides": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 5
+  },
+  {
+   "placeMm": [
+    27.201,
+    110.582,
+    15.072
+   ],
+   "pointsAtThisPlace": [
+    4043,
+    7436
+   ],
+   "sides": [
+    7,
+    10
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 3
+  },
+  {
+   "placeMm": [
+    -43.282,
+    116.583,
+    7.214
+   ],
+   "pointsAtThisPlace": [
+    4054
+   ],
+   "sides": [
+    11,
+    12
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 4
+  },
+  {
+   "placeMm": [
+    -35.237,
+    112.796,
+    12.908
+   ],
+   "pointsAtThisPlace": [
+    4055
+   ],
+   "sides": [
+    4,
+    11
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 3
+  },
+  {
+   "placeMm": [
+    16.936,
+    126.643,
+    26.588
+   ],
+   "pointsAtThisPlace": [
+    4061,
+    7423
+   ],
+   "sides": [
+    8,
+    13
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 4
+  },
+  {
+   "placeMm": [
+    -50.547,
+    118.697,
+    -5.949
+   ],
+   "pointsAtThisPlace": [
+    4077
+   ],
+   "sides": [
+    12,
+    14
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 2
+  },
+  {
+   "placeMm": [
+    -35.028,
+    136.298,
+    13.628
+   ],
+   "pointsAtThisPlace": [
+    4078,
+    7415
+   ],
+   "sides": [
+    15,
+    16
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 5
+  },
+  {
+   "placeMm": [
+    -31.39,
+    137.446,
+    20.066
+   ],
+   "pointsAtThisPlace": [
+    4079,
+    7416
+   ],
+   "sides": [
+    15,
+    17
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 6
+  },
+  {
+   "placeMm": [
+    -28.134,
+    142.632,
+    22.429
+   ],
+   "pointsAtThisPlace": [
+    4080,
+    7417,
+    7424
+   ],
+   "sides": [
+    17,
+    18
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 7
+  },
+  {
+   "placeMm": [
+    -20.33,
+    145.715,
+    24.889
+   ],
+   "pointsAtThisPlace": [
+    4081,
+    7425
+   ],
+   "sides": [
+    18,
+    19
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 5
+  },
+  {
+   "placeMm": [
+    -15.599,
+    149.337,
+    25.057
+   ],
+   "pointsAtThisPlace": [
+    4082,
+    7426
+   ],
+   "sides": [
+    19,
+    20
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 7
+  },
+  {
+   "placeMm": [
+    -13.239,
+    152.975,
+    24.785
+   ],
+   "pointsAtThisPlace": [
+    4083,
+    7427
+   ],
+   "sides": [
+    20,
+    21
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 6
+  },
+  {
+   "placeMm": [
+    -9.136,
+    147.812,
+    27.268
+   ],
+   "pointsAtThisPlace": [
+    4084,
+    7428
+   ],
+   "sides": [
+    21,
+    22
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 7
+  },
+  {
+   "placeMm": [
+    0.438,
+    147.46,
+    27.898
+   ],
+   "pointsAtThisPlace": [
+    4085,
+    7429
+   ],
+   "sides": [
+    22,
+    23
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 5
+  },
+  {
+   "placeMm": [
+    7.149,
+    146.905,
+    26.681
+   ],
+   "pointsAtThisPlace": [
+    4086,
+    7430
+   ],
+   "sides": [
+    24,
+    25
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 6
+  },
+  {
+   "placeMm": [
+    14.973,
+    145.013,
+    25.864
+   ],
+   "pointsAtThisPlace": [
+    4087,
+    7431
+   ],
+   "sides": [
+    26,
+    27
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 7
+  },
+  {
+   "placeMm": [
+    21.168,
+    142.067,
+    22.781
+   ],
+   "pointsAtThisPlace": [
+    4088,
+    7432,
+    7437
+   ],
+   "sides": [
+    9,
+    13,
+    26,
+    28
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 7
+  },
+  {
+   "placeMm": [
+    28.576,
+    136.271,
+    19.918
+   ],
+   "pointsAtThisPlace": [
+    4089,
+    7438
+   ],
+   "sides": [
+    10,
+    28
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 6
+  },
+  {
+   "placeMm": [
+    -42.232,
+    147.404,
+    9.383
+   ],
+   "pointsAtThisPlace": [
+    4105,
+    7418
+   ],
+   "sides": [
+    16,
+    29
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 5
+  },
+  {
+   "placeMm": [
+    6.703,
+    158.979,
+    19.866
+   ],
+   "pointsAtThisPlace": [
+    4113,
+    7433
+   ],
+   "sides": [
+    23,
+    24
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 5
+  },
+  {
+   "placeMm": [
+    11.842,
+    163.001,
+    15.663
+   ],
+   "pointsAtThisPlace": [
+    4114,
+    7434
+   ],
+   "sides": [
+    25,
+    27
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 8
+  },
+  {
+   "placeMm": [
+    -62.127,
+    119.362,
+    -19.235
+   ],
+   "pointsAtThisPlace": [
+    4136,
+    7419
+   ],
+   "sides": [
+    14,
+    30
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 3
+  },
+  {
+   "placeMm": [
+    -54.76,
+    144.211,
+    -6.994
+   ],
+   "pointsAtThisPlace": [
+    4137,
+    7409,
+    7420
+   ],
+   "sides": [
+    29,
+    31
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 7
+  },
+  {
+   "placeMm": [
+    -71.805,
+    119.795,
+    -33.926
+   ],
+   "pointsAtThisPlace": [
+    4164
+   ],
+   "sides": [
+    30,
+    32
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 3
+  },
+  {
+   "placeMm": [
+    -76.933,
+    119.068,
+    -42.759
+   ],
+   "pointsAtThisPlace": [
+    4199
+   ],
+   "sides": [
+    32,
+    33
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 3
+  },
+  {
+   "placeMm": [
+    -61.521,
+    150.449,
+    -13.648
+   ],
+   "pointsAtThisPlace": [
+    4200,
+    7410
+   ],
+   "sides": [
+    31,
+    34
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 7
+  },
+  {
+   "placeMm": [
+    -81.302,
+    116.318,
+    -49.06
+   ],
+   "pointsAtThisPlace": [
+    4215,
+    7411
+   ],
+   "sides": [
+    33,
+    35
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 3
+  },
+  {
+   "placeMm": [
+    -86.776,
+    108.734,
+    -59.656
+   ],
+   "pointsAtThisPlace": [
+    4257,
+    7405
+   ],
+   "sides": [
+    36,
+    37
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 4
+  },
+  {
+   "placeMm": [
+    -85.404,
+    112.222,
+    -56.027
+   ],
+   "pointsAtThisPlace": [
+    4258,
+    7245
+   ],
+   "sides": [
+    36,
+    38
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 4
+  },
+  {
+   "placeMm": [
+    -84.388,
+    120.464,
+    -51.75
+   ],
+   "pointsAtThisPlace": [
+    4259,
+    7244,
+    7414
+   ],
+   "sides": [
+    35,
+    38
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 4
+  },
+  {
+   "placeMm": [
+    -83.133,
+    137.475,
+    -48.634
+   ],
+   "pointsAtThisPlace": [
+    4260,
+    7239,
+    7406,
+    7413
+   ],
+   "sides": [
+    39,
+    40
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 6
+  },
+  {
+   "placeMm": [
+    -78.612,
+    152.525,
+    -43.866
+   ],
+   "pointsAtThisPlace": [
+    4261,
+    7412
+   ],
+   "sides": [
+    34,
+    39
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 8
+  },
+  {
+   "placeMm": [
+    -92.376,
+    142.172,
+    -59.935
+   ],
+   "pointsAtThisPlace": [
+    4283,
+    7407
+   ],
+   "sides": [
+    37,
+    41
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 6
+  },
+  {
+   "placeMm": [
+    -89.106,
+    148.826,
+    -64.147
+   ],
+   "pointsAtThisPlace": [
+    4284,
+    7408
+   ],
+   "sides": [
+    40,
+    41
+   ],
+   "rowsOfTheDrawHoldingAPointHere": 8
+  }
+ ],
+ "placesOnTheOutline": 40,
+ "pointsOfTheDrawAtThosePlaces": 77,
+ "sides": [
+  {
+   "side": 0,
+   "class": "free",
+   "lengthMm": 2.82,
+   "namedRow": 4983,
+   "otherRows": [],
+   "ends": [
+    {
+     "placeMm": [
+      -9.96,
+      107.054,
+      22.351
+     ],
+     "pointsAtThisPlace": [
+      4031
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      -7.214,
+      107.219,
+      22.985
+     ],
+     "pointsAtThisPlace": [
+      4032
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 1,
+   "class": "free",
+   "lengthMm": 7.83,
+   "namedRow": 5763,
+   "otherRows": [],
+   "ends": [
+    {
+     "placeMm": [
+      -9.96,
+      107.054,
+      22.351
+     ],
+     "pointsAtThisPlace": [
+      4031
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      -17.301,
+      108.787,
+      20.249
+     ],
+     "pointsAtThisPlace": [
+      4039
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 2,
+   "class": "free",
+   "lengthMm": 6.48,
+   "namedRow": 4984,
+   "otherRows": [],
+   "ends": [
+    {
+     "placeMm": [
+      -7.214,
+      107.219,
+      22.985
+     ],
+     "pointsAtThisPlace": [
+      4032
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      -0.755,
+      107.497,
+      23.372
+     ],
+     "pointsAtThisPlace": [
+      4040
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 3,
+   "class": "free",
+   "lengthMm": 10.09,
+   "namedRow": 4982,
+   "otherRows": [],
+   "ends": [
+    {
+     "placeMm": [
+      -26.893,
+      110.12,
+      17.425
+     ],
+     "pointsAtThisPlace": [
+      4038,
+      7421
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      -17.301,
+      108.787,
+      20.249
+     ],
+     "pointsAtThisPlace": [
+      4039
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 4,
+   "class": "free",
+   "lengthMm": 9.86,
+   "namedRow": 5785,
+   "otherRows": [],
+   "ends": [
+    {
+     "placeMm": [
+      -26.893,
+      110.12,
+      17.425
+     ],
+     "pointsAtThisPlace": [
+      4038,
+      7421
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      -35.237,
+      112.796,
+      12.908
+     ],
+     "pointsAtThisPlace": [
+      4055
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 5,
+   "class": "free",
+   "lengthMm": 11.31,
+   "namedRow": 5766,
+   "otherRows": [],
+   "ends": [
+    {
+     "placeMm": [
+      -0.755,
+      107.497,
+      23.372
+     ],
+     "pointsAtThisPlace": [
+      4040
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      9.876,
+      103.716,
+      22.653
+     ],
+     "pointsAtThisPlace": [
+      4041
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 6,
+   "class": "free",
+   "lengthMm": 12.37,
+   "namedRow": 5770,
+   "otherRows": [],
+   "ends": [
+    {
+     "placeMm": [
+      9.876,
+      103.716,
+      22.653
+     ],
+     "pointsAtThisPlace": [
+      4041
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      21.099,
+      107.589,
+      19.165
+     ],
+     "pointsAtThisPlace": [
+      4042,
+      7422,
+      7435
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 7,
+   "class": "free",
+   "lengthMm": 7.93,
+   "namedRow": 5798,
+   "otherRows": [],
+   "ends": [
+    {
+     "placeMm": [
+      21.099,
+      107.589,
+      19.165
+     ],
+     "pointsAtThisPlace": [
+      4042,
+      7422,
+      7435
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      27.201,
+      110.582,
+      15.072
+     ],
+     "pointsAtThisPlace": [
+      4043,
+      7436
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 8,
+   "class": "listed",
+   "lengthMm": 20.87,
+   "namedRow": 5771,
+   "otherRows": [
+    {
+     "row": 4992,
+     "kind": "allHair",
+     "listed": true
+    }
+   ],
+   "ends": [
+    {
+     "placeMm": [
+      21.099,
+      107.589,
+      19.165
+     ],
+     "pointsAtThisPlace": [
+      4042,
+      7422,
+      7435
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      16.936,
+      126.643,
+      26.588
+     ],
+     "pointsAtThisPlace": [
+      4061,
+      7423
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 9,
+   "class": "listed",
+   "lengthMm": 34.67,
+   "namedRow": 5799,
+   "otherRows": [
+    {
+     "row": 4992,
+     "kind": "allHair",
+     "listed": true
+    }
+   ],
+   "ends": [
+    {
+     "placeMm": [
+      21.099,
+      107.589,
+      19.165
+     ],
+     "pointsAtThisPlace": [
+      4042,
+      7422,
+      7435
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      21.168,
+      142.067,
+      22.781
+     ],
+     "pointsAtThisPlace": [
+      4088,
+      7432,
+      7437
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 10,
+   "class": "listed",
+   "lengthMm": 26.18,
+   "namedRow": 5798,
+   "otherRows": [
+    {
+     "row": 5803,
+     "kind": "allHair",
+     "listed": true
+    }
+   ],
+   "ends": [
+    {
+     "placeMm": [
+      27.201,
+      110.582,
+      15.072
+     ],
+     "pointsAtThisPlace": [
+      4043,
+      7436
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      28.576,
+      136.271,
+      19.918
+     ],
+     "pointsAtThisPlace": [
+      4089,
+      7438
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 11,
+   "class": "free",
+   "lengthMm": 10.56,
+   "namedRow": 5787,
+   "otherRows": [],
+   "ends": [
+    {
+     "placeMm": [
+      -43.282,
+      116.583,
+      7.214
+     ],
+     "pointsAtThisPlace": [
+      4054
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      -35.237,
+      112.796,
+      12.908
+     ],
+     "pointsAtThisPlace": [
+      4055
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 12,
+   "class": "free",
+   "lengthMm": 15.18,
+   "namedRow": 5817,
+   "otherRows": [],
+   "ends": [
+    {
+     "placeMm": [
+      -43.282,
+      116.583,
+      7.214
+     ],
+     "pointsAtThisPlace": [
+      4054
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      -50.547,
+      118.697,
+      -5.949
+     ],
+     "pointsAtThisPlace": [
+      4077
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 13,
+   "class": "listed",
+   "lengthMm": 16.44,
+   "namedRow": 5801,
+   "otherRows": [
+    {
+     "row": 4992,
+     "kind": "allHair",
+     "listed": true
+    }
+   ],
+   "ends": [
+    {
+     "placeMm": [
+      16.936,
+      126.643,
+      26.588
+     ],
+     "pointsAtThisPlace": [
+      4061,
+      7423
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      21.168,
+      142.067,
+      22.781
+     ],
+     "pointsAtThisPlace": [
+      4088,
+      7432,
+      7437
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 14,
+   "class": "free",
+   "lengthMm": 17.64,
+   "namedRow": 5860,
+   "otherRows": [],
+   "ends": [
+    {
+     "placeMm": [
+      -50.547,
+      118.697,
+      -5.949
+     ],
+     "pointsAtThisPlace": [
+      4077
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      -62.127,
+      119.362,
+      -19.235
+     ],
+     "pointsAtThisPlace": [
+      4136,
+      7419
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 15,
+   "class": "neither",
+   "lengthMm": 7.48,
+   "namedRow": 5788,
+   "otherRows": [
+    {
+     "row": 5822,
+     "kind": "allHair",
+     "listed": false
+    }
+   ],
+   "ends": [
+    {
+     "placeMm": [
+      -35.028,
+      136.298,
+      13.628
+     ],
+     "pointsAtThisPlace": [
+      4078,
+      7415
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      -31.39,
+      137.446,
+      20.066
+     ],
+     "pointsAtThisPlace": [
+      4079,
+      7416
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 16,
+   "class": "neither",
+   "lengthMm": 13.9,
+   "namedRow": 5820,
+   "otherRows": [
+    {
+     "row": 5821,
+     "kind": "allHair",
+     "listed": false
+    }
+   ],
+   "ends": [
+    {
+     "placeMm": [
+      -35.028,
+      136.298,
+      13.628
+     ],
+     "pointsAtThisPlace": [
+      4078,
+      7415
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      -42.232,
+      147.404,
+      9.383
+     ],
+     "pointsAtThisPlace": [
+      4105,
+      7418
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 17,
+   "class": "neither",
+   "lengthMm": 6.56,
+   "namedRow": 5786,
+   "otherRows": [
+    {
+     "row": 5824,
+     "kind": "allHair",
+     "listed": false
+    }
+   ],
+   "ends": [
+    {
+     "placeMm": [
+      -31.39,
+      137.446,
+      20.066
+     ],
+     "pointsAtThisPlace": [
+      4079,
+      7416
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      -28.134,
+      142.632,
+      22.429
+     ],
+     "pointsAtThisPlace": [
+      4080,
+      7417,
+      7424
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 18,
+   "class": "neither",
+   "lengthMm": 8.74,
+   "namedRow": 5791,
+   "otherRows": [
+    {
+     "row": 5826,
+     "kind": "allHair",
+     "listed": false
+    }
+   ],
+   "ends": [
+    {
+     "placeMm": [
+      -28.134,
+      142.632,
+      22.429
+     ],
+     "pointsAtThisPlace": [
+      4080,
+      7417,
+      7424
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      -20.33,
+      145.715,
+      24.889
+     ],
+     "pointsAtThisPlace": [
+      4081,
+      7425
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 19,
+   "class": "neither",
+   "lengthMm": 5.96,
+   "namedRow": 5790,
+   "otherRows": [
+    {
+     "row": 5831,
+     "kind": "allHair",
+     "listed": false
+    }
+   ],
+   "ends": [
+    {
+     "placeMm": [
+      -20.33,
+      145.715,
+      24.889
+     ],
+     "pointsAtThisPlace": [
+      4081,
+      7425
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      -15.599,
+      149.337,
+      25.057
+     ],
+     "pointsAtThisPlace": [
+      4082,
+      7426
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 20,
+   "class": "neither",
+   "lengthMm": 4.34,
+   "namedRow": 5793,
+   "otherRows": [
+    {
+     "row": 5861,
+     "kind": "allHair",
+     "listed": false
+    }
+   ],
+   "ends": [
+    {
+     "placeMm": [
+      -15.599,
+      149.337,
+      25.057
+     ],
+     "pointsAtThisPlace": [
+      4082,
+      7426
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      -13.239,
+      152.975,
+      24.785
+     ],
+     "pointsAtThisPlace": [
+      4083,
+      7427
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 21,
+   "class": "neither",
+   "lengthMm": 7.05,
+   "namedRow": 5796,
+   "otherRows": [
+    {
+     "row": 5863,
+     "kind": "allHair",
+     "listed": false
+    }
+   ],
+   "ends": [
+    {
+     "placeMm": [
+      -13.239,
+      152.975,
+      24.785
+     ],
+     "pointsAtThisPlace": [
+      4083,
+      7427
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      -9.136,
+      147.812,
+      27.268
+     ],
+     "pointsAtThisPlace": [
+      4084,
+      7428
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 22,
+   "class": "neither",
+   "lengthMm": 9.6,
+   "namedRow": 5797,
+   "otherRows": [
+    {
+     "row": 5829,
+     "kind": "allHair",
+     "listed": false
+    }
+   ],
+   "ends": [
+    {
+     "placeMm": [
+      -9.136,
+      147.812,
+      27.268
+     ],
+     "pointsAtThisPlace": [
+      4084,
+      7428
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      0.438,
+      147.46,
+      27.898
+     ],
+     "pointsAtThisPlace": [
+      4085,
+      7429
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 23,
+   "class": "neither",
+   "lengthMm": 15.38,
+   "namedRow": 5832,
+   "otherRows": [
+    {
+     "row": 5833,
+     "kind": "allHair",
+     "listed": false
+    }
+   ],
+   "ends": [
+    {
+     "placeMm": [
+      0.438,
+      147.46,
+      27.898
+     ],
+     "pointsAtThisPlace": [
+      4085,
+      7429
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      6.703,
+      158.979,
+      19.866
+     ],
+     "pointsAtThisPlace": [
+      4113,
+      7433
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 24,
+   "class": "neither",
+   "lengthMm": 13.87,
+   "namedRow": 5832,
+   "otherRows": [
+    {
+     "row": 5835,
+     "kind": "allHair",
+     "listed": false
+    }
+   ],
+   "ends": [
+    {
+     "placeMm": [
+      7.149,
+      146.905,
+      26.681
+     ],
+     "pointsAtThisPlace": [
+      4086,
+      7430
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      6.703,
+      158.979,
+      19.866
+     ],
+     "pointsAtThisPlace": [
+      4113,
+      7433
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 25,
+   "class": "neither",
+   "lengthMm": 20.06,
+   "namedRow": 5834,
+   "otherRows": [
+    {
+     "row": 5835,
+     "kind": "allHair",
+     "listed": false
+    }
+   ],
+   "ends": [
+    {
+     "placeMm": [
+      7.149,
+      146.905,
+      26.681
+     ],
+     "pointsAtThisPlace": [
+      4086,
+      7430
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      11.842,
+      163.001,
+      15.663
+     ],
+     "pointsAtThisPlace": [
+      4114,
+      7434
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 26,
+   "class": "neither",
+   "lengthMm": 7.52,
+   "namedRow": 5801,
+   "otherRows": [
+    {
+     "row": 5836,
+     "kind": "allHair",
+     "listed": false
+    }
+   ],
+   "ends": [
+    {
+     "placeMm": [
+      14.973,
+      145.013,
+      25.864
+     ],
+     "pointsAtThisPlace": [
+      4087,
+      7431
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      21.168,
+      142.067,
+      22.781
+     ],
+     "pointsAtThisPlace": [
+      4088,
+      7432,
+      7437
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 27,
+   "class": "neither",
+   "lengthMm": 20.91,
+   "namedRow": 5834,
+   "otherRows": [
+    {
+     "row": 5838,
+     "kind": "allHair",
+     "listed": false
+    }
+   ],
+   "ends": [
+    {
+     "placeMm": [
+      14.973,
+      145.013,
+      25.864
+     ],
+     "pointsAtThisPlace": [
+      4087,
+      7431
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      11.842,
+      163.001,
+      15.663
+     ],
+     "pointsAtThisPlace": [
+      4114,
+      7434
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 28,
+   "class": "neither",
+   "lengthMm": 9.83,
+   "namedRow": 5799,
+   "otherRows": [
+    {
+     "row": 5839,
+     "kind": "allHair",
+     "listed": false
+    }
+   ],
+   "ends": [
+    {
+     "placeMm": [
+      21.168,
+      142.067,
+      22.781
+     ],
+     "pointsAtThisPlace": [
+      4088,
+      7432,
+      7437
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      28.576,
+      136.271,
+      19.918
+     ],
+     "pointsAtThisPlace": [
+      4089,
+      7438
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 29,
+   "class": "neither",
+   "lengthMm": 20.87,
+   "namedRow": 5818,
+   "otherRows": [
+    {
+     "row": 5005,
+     "kind": "allHair",
+     "listed": false
+    }
+   ],
+   "ends": [
+    {
+     "placeMm": [
+      -42.232,
+      147.404,
+      9.383
+     ],
+     "pointsAtThisPlace": [
+      4105,
+      7418
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      -54.76,
+      144.211,
+      -6.994
+     ],
+     "pointsAtThisPlace": [
+      4137,
+      7409,
+      7420
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 30,
+   "class": "free",
+   "lengthMm": 17.6,
+   "namedRow": 5890,
+   "otherRows": [],
+   "ends": [
+    {
+     "placeMm": [
+      -62.127,
+      119.362,
+      -19.235
+     ],
+     "pointsAtThisPlace": [
+      4136,
+      7419
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      -71.805,
+      119.795,
+      -33.926
+     ],
+     "pointsAtThisPlace": [
+      4164
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 31,
+   "class": "neither",
+   "lengthMm": 11.35,
+   "namedRow": 5022,
+   "otherRows": [
+    {
+     "row": 5891,
+     "kind": "allHair",
+     "listed": false
+    }
+   ],
+   "ends": [
+    {
+     "placeMm": [
+      -54.76,
+      144.211,
+      -6.994
+     ],
+     "pointsAtThisPlace": [
+      4137,
+      7409,
+      7420
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      -61.521,
+      150.449,
+      -13.648
+     ],
+     "pointsAtThisPlace": [
+      4200,
+      7410
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 32,
+   "class": "free",
+   "lengthMm": 10.24,
+   "namedRow": 5960,
+   "otherRows": [],
+   "ends": [
+    {
+     "placeMm": [
+      -71.805,
+      119.795,
+      -33.926
+     ],
+     "pointsAtThisPlace": [
+      4164
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      -76.933,
+      119.068,
+      -42.759
+     ],
+     "pointsAtThisPlace": [
+      4199
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 33,
+   "class": "free",
+   "lengthMm": 8.15,
+   "namedRow": 6013,
+   "otherRows": [],
+   "ends": [
+    {
+     "placeMm": [
+      -76.933,
+      119.068,
+      -42.759
+     ],
+     "pointsAtThisPlace": [
+      4199
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      -81.302,
+      116.318,
+      -49.06
+     ],
+     "pointsAtThisPlace": [
+      4215,
+      7411
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 34,
+   "class": "neither",
+   "lengthMm": 34.78,
+   "namedRow": 5044,
+   "otherRows": [
+    {
+     "row": 5961,
+     "kind": "allHair",
+     "listed": false
+    }
+   ],
+   "ends": [
+    {
+     "placeMm": [
+      -61.521,
+      150.449,
+      -13.648
+     ],
+     "pointsAtThisPlace": [
+      4200,
+      7410
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      -78.612,
+      152.525,
+      -43.866
+     ],
+     "pointsAtThisPlace": [
+      4261,
+      7412
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 35,
+   "class": "listed",
+   "lengthMm": 5.83,
+   "namedRow": 6017,
+   "otherRows": [
+    {
+     "row": 6016,
+     "kind": "allHair",
+     "listed": true
+    }
+   ],
+   "ends": [
+    {
+     "placeMm": [
+      -81.302,
+      116.318,
+      -49.06
+     ],
+     "pointsAtThisPlace": [
+      4215,
+      7411
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      -84.388,
+      120.464,
+      -51.75
+     ],
+     "pointsAtThisPlace": [
+      4259,
+      7244,
+      7414
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 36,
+   "class": "free",
+   "lengthMm": 5.22,
+   "namedRow": 5067,
+   "otherRows": [],
+   "ends": [
+    {
+     "placeMm": [
+      -86.776,
+      108.734,
+      -59.656
+     ],
+     "pointsAtThisPlace": [
+      4257,
+      7405
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      -85.404,
+      112.222,
+      -56.027
+     ],
+     "pointsAtThisPlace": [
+      4258,
+      7245
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 37,
+   "class": "neither",
+   "lengthMm": 33.9,
+   "namedRow": 5067,
+   "otherRows": [
+    {
+     "row": 6041,
+     "kind": "allHair",
+     "listed": false
+    }
+   ],
+   "ends": [
+    {
+     "placeMm": [
+      -86.776,
+      108.734,
+      -59.656
+     ],
+     "pointsAtThisPlace": [
+      4257,
+      7405
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      -92.376,
+      142.172,
+      -59.935
+     ],
+     "pointsAtThisPlace": [
+      4283,
+      7407
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 38,
+   "class": "listed",
+   "lengthMm": 9.34,
+   "namedRow": 6040,
+   "otherRows": [
+    {
+     "row": 6016,
+     "kind": "allHair",
+     "listed": true
+    }
+   ],
+   "ends": [
+    {
+     "placeMm": [
+      -85.404,
+      112.222,
+      -56.027
+     ],
+     "pointsAtThisPlace": [
+      4258,
+      7245
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      -84.388,
+      120.464,
+      -51.75
+     ],
+     "pointsAtThisPlace": [
+      4259,
+      7244,
+      7414
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 39,
+   "class": "neither",
+   "lengthMm": 16.42,
+   "namedRow": 6014,
+   "otherRows": [
+    {
+     "row": 6042,
+     "kind": "allHair",
+     "listed": false
+    }
+   ],
+   "ends": [
+    {
+     "placeMm": [
+      -83.133,
+      137.475,
+      -48.634
+     ],
+     "pointsAtThisPlace": [
+      4260,
+      7239,
+      7406,
+      7413
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      -78.612,
+      152.525,
+      -43.866
+     ],
+     "pointsAtThisPlace": [
+      4261,
+      7412
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 40,
+   "class": "neither",
+   "lengthMm": 20.13,
+   "namedRow": 5068,
+   "otherRows": [
+    {
+     "row": 6043,
+     "kind": "allHair",
+     "listed": false
+    }
+   ],
+   "ends": [
+    {
+     "placeMm": [
+      -83.133,
+      137.475,
+      -48.634
+     ],
+     "pointsAtThisPlace": [
+      4260,
+      7239,
+      7406,
+      7413
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      -89.106,
+      148.826,
+      -64.147
+     ],
+     "pointsAtThisPlace": [
+      4284,
+      7408
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "side": 41,
+   "class": "neither",
+   "lengthMm": 8.53,
+   "namedRow": 6039,
+   "otherRows": [
+    {
+     "row": 5086,
+     "kind": "allHair",
+     "listed": false
+    }
+   ],
+   "ends": [
+    {
+     "placeMm": [
+      -92.376,
+      142.172,
+      -59.935
+     ],
+     "pointsAtThisPlace": [
+      4283,
+      7407
+     ],
+     "parts": [
+      6
+     ]
+    },
+    {
+     "placeMm": [
+      -89.106,
+      148.826,
+      -64.147
+     ],
+     "pointsAtThisPlace": [
+      4284,
+      7408
+     ],
+     "parts": [
+      6
+     ]
+    }
+   ]
+  }
+ ]
+}
