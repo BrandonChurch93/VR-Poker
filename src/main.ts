@@ -155,9 +155,9 @@ const makeStage = (): Api => {
         shown = true;
         showGameFrame();
       }
-      // The first line says what is drawn, from the page's own state (M53): nothing when no stand-in is drawn.
+      // The first line says what is drawn, from the page's own state (B2246 (2)): nothing when no stand-in is drawn.
       const drawn = api.drawn();
-      const label = stubModes.includes(mode) ? copy.seated.stub(mode) : drawn ? buildNote(drawn.built, drawn.standIns) : copy.seated.gameNote;
+      const label = stubModes.includes(mode) ? copy.seated.stub(mode) : drawn ? buildNote(drawn.built, drawn.standIns) : null;
       const lines = [...(label === null ? [] : [label]), tableLine(w, config.game.stackValue, marked)];
       lines.push(w.game.over ? copy.seated.over : w.hands.autoplay ? copy.seated.autopilot : copy.seated.keys);
       if (address.stats) {
@@ -177,7 +177,7 @@ const makeStage = (): Api => {
     noteBox.style.pointerEvents = "none";
     // Its rows: the three lines of the note take five rows at 1280 wide; ?stats=1 adds two lines, three rows.
     noteBox.style.setProperty("--note-rows", address.stats ? "8" : "5");
-    noteBox.textContent = isGamePreset(preset) ? copy.seated.gameNote : copy.phase0Note;
+    noteBox.textContent = isGamePreset(preset) ? copy.seated.stillBeingBuilt : copy.phase0Note;
     if (isGamePreset(preset)) {
       // A control of the page (a button, a link, a field) has the keyboard's focus: the key is the page's then.
       const focused = () => {
