@@ -1,6 +1,6 @@
 {
  "tool": "pipeline/heads/donnie/tripo/white_parts.py",
- "what": "B1919 (2) (b): what makes the white of the eye stand darker than the skin under it, part by part, before any change. The named pair; the look held on the player, from the seat; stills of ring_still.mjs on the scratch merge 45daec19 (heads' tip b09bcdfe with dfc68299), 0 changed files. at26_3: 26.3 handed to the camera, with two counting copies whose whites carry base colour 1,1,1 and the under-eye skin's own base colour. at70: the seat's own lens, the named file alone (skin band 2 to 5 px); on film the marked still holds no px that passes the reader's mark rule at that size, so film has no reading at 70.",
+ "what": "B1919 (2) (b): what makes the white of the eye stand darker than the skin under it, part by part, before any change. The named pair; the look held on the player, from the seat; stills of ring_still.mjs on the scratch merge 45daec19 (heads' tip b09bcdfe with dfc68299), 0 changed files. at26_3: 26.3 handed to the camera, with two counting copies whose whites carry base colour 1,1,1 and the under-eye skin's own base colour. at70: the seat's own lens, the named file alone (skin band 2 to 5 px). SECOND READING: the first (commit 18102c61) took as white only the marked still's px with red over 150, which are the white's most lit px (59 and 31 of 191 and 209 px on rough); its numbers are withdrawn. Here a ball's px is a px where the marked copy's still differs from the named file's still.",
  "tiers": {
   "rough": {
    "file": {
@@ -188,6 +188,11 @@
     "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
     "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
     "tier": "rough",
+    "skinUnderTheEyePxBelowTheLowestMarkedPx": [
+     6,
+     14
+    ],
+    "ballPxDifferFromTheNamedStillByOver": 8.0,
     "stills": {
      "named": {
       "still": "held26.rough.png",
@@ -196,163 +201,169 @@
       "checkout": "45daec19e43c1248c89d875ece80d181dc0604e3",
       "eyesFromThePicturesLeft": [
        {
-        "whitePx": 59,
-        "whiteLum": 146.7,
+        "whitePx": 191,
+        "whiteLum": 98.3,
+        "whiteLumMean": 113.9,
         "whiteLumLowToHigh": [
-         113.1,
-         176.4
+         81.1,
+         169.0
         ],
         "whiteColour": [
-         183,
-         139,
-         115
+         131,
+         92,
+         71
         ],
         "skinPx": 333,
-        "skinLum": 99.3,
+        "skinLum": 96.6,
         "skinLumLowToHigh": [
-         84.5,
-         180.3
+         82.7,
+         181.2
         ],
         "skinColour": [
-         176,
-         81,
-         58
+         173,
+         78,
+         56
         ]
        },
        {
-        "whitePx": 31,
-        "whiteLum": 142.6,
+        "whitePx": 209,
+        "whiteLum": 100.1,
+        "whiteLumMean": 109.7,
         "whiteLumLowToHigh": [
-         124.4,
-         170.3
+         84.2,
+         155.5
         ],
         "whiteColour": [
-         175,
-         136,
-         112
+         130,
+         94,
+         73
         ],
-        "skinPx": 387,
-        "skinLum": 93.5,
+        "skinPx": 396,
+        "skinLum": 91.3,
         "skinLumLowToHigh": [
-         73.3,
-         139.6
+         70.4,
+         135.2
         ],
         "skinColour": [
-         169,
-         75,
-         54
+         165,
+         73,
+         52
         ]
        }
       ]
      },
-     "whiteAtBaseColour1": {
+     "white111": {
       "still": "w1.rough.png",
       "sha256": "fb795ece64dccb752902f3377640fc0887df966169d4ddba2a77561ce8a408ac",
       "headSha256": "bc5bafd40b76631e69fb837106f9506e168ffbb95423e626d3f1e74cca8b6cd9",
       "checkout": "45daec19e43c1248c89d875ece80d181dc0604e3",
       "eyesFromThePicturesLeft": [
        {
-        "whitePx": 59,
-        "whiteLum": 168.9,
+        "whitePx": 191,
+        "whiteLum": 121.5,
+        "whiteLumMean": 135.1,
         "whiteLumLowToHigh": [
-         138.4,
-         194.9
+         105.2,
+         185.1
         ],
         "whiteColour": [
-         197,
-         164,
-         141
+         149,
+         117,
+         94
         ],
         "skinPx": 333,
-        "skinLum": 99.3,
+        "skinLum": 96.6,
         "skinLumLowToHigh": [
-         84.5,
-         180.3
+         82.7,
+         181.2
         ],
         "skinColour": [
-         176,
-         81,
-         58
+         173,
+         78,
+         56
         ]
        },
        {
-        "whitePx": 31,
-        "whiteLum": 157.9,
+        "whitePx": 209,
+        "whiteLum": 114.1,
+        "whiteLumMean": 123.0,
         "whiteLumLowToHigh": [
-         138.6,
-         179.6
+         100.9,
+         167.0
         ],
         "whiteColour": [
-         184,
-         153,
-         130
+         140,
+         110,
+         87
         ],
-        "skinPx": 387,
-        "skinLum": 93.5,
+        "skinPx": 396,
+        "skinLum": 91.3,
         "skinLumLowToHigh": [
-         73.3,
-         139.6
+         70.4,
+         135.2
         ],
         "skinColour": [
-         169,
-         75,
-         54
+         165,
+         73,
+         52
         ]
        }
       ]
      },
-     "whiteAtTheSkinsBaseColour": {
+     "whiteAsSkin": {
       "still": "ws.rough.png",
       "sha256": "6d1de4904071d7aa4e37d5fbe634ab328136cd335b160135037efa5c63a653ec",
       "headSha256": "0d60c69744dc64097b91af18982c9b99210069be700e5c1ca708967a934ee745",
       "checkout": "45daec19e43c1248c89d875ece80d181dc0604e3",
       "eyesFromThePicturesLeft": [
        {
-        "whitePx": 59,
-        "whiteLum": 97.8,
+        "whitePx": 191,
+        "whiteLum": 58.6,
+        "whiteLumMean": 78.8,
         "whiteLumLowToHigh": [
-         68.9,
-         123.3
+         47.8,
+         127.5
         ],
         "whiteColour": [
-         175,
-         79,
-         57
+         117,
+         44,
+         31
         ],
         "skinPx": 333,
-        "skinLum": 99.3,
+        "skinLum": 96.6,
         "skinLumLowToHigh": [
-         84.5,
-         180.3
+         82.7,
+         181.2
         ],
         "skinColour": [
-         176,
-         81,
-         58
+         173,
+         78,
+         56
         ]
        },
        {
-        "whitePx": 31,
-        "whiteLum": 87.1,
+        "whitePx": 209,
+        "whiteLum": 54.9,
+        "whiteLumMean": 69.9,
         "whiteLumLowToHigh": [
-         71.2,
-         106.3
+         46.8,
+         125.3
         ],
         "whiteColour": [
-         161,
-         69,
-         49
+         111,
+         41,
+         28
         ],
-        "skinPx": 387,
-        "skinLum": 93.5,
+        "skinPx": 396,
+        "skinLum": 91.3,
         "skinLumLowToHigh": [
-         73.3,
-         139.6
+         70.4,
+         135.2
         ],
         "skinColour": [
-         169,
-         75,
-         54
+         165,
+         73,
+         52
         ]
        }
       ]
@@ -386,6 +397,7 @@
      2,
      5
     ],
+    "ballPxDifferFromTheNamedStillByOver": 8.0,
     "stills": {
      "named": {
       "still": "named70.rough.png",
@@ -394,51 +406,53 @@
       "checkout": "45daec19e43c1248c89d875ece80d181dc0604e3",
       "eyesFromThePicturesLeft": [
        {
-        "whitePx": 8,
-        "whiteLum": 143.5,
+        "whitePx": 30,
+        "whiteLum": 108.9,
+        "whiteLumMean": 114.5,
         "whiteLumLowToHigh": [
-         127.0,
-         165.3
+         70.3,
+         164.2
         ],
         "whiteColour": [
-         178,
-         136,
-         111
+         150,
+         99,
+         77
         ],
         "skinPx": 48,
-        "skinLum": 121.2,
+        "skinLum": 115.8,
         "skinLumLowToHigh": [
-         86.7,
-         173.5
+         86.6,
+         171.9
         ],
         "skinColour": [
-         201,
-         102,
-         74
+         196,
+         96,
+         70
         ]
        },
        {
-        "whitePx": 4,
-        "whiteLum": 140.0,
+        "whitePx": 34,
+        "whiteLum": 107.4,
+        "whiteLumMean": 117.5,
         "whiteLumLowToHigh": [
-         133.4,
-         168.8
+         82.8,
+         171.7
         ],
         "whiteColour": [
-         172,
-         133,
-         109
+         154,
+         96,
+         75
         ],
         "skinPx": 60,
-        "skinLum": 121.7,
+        "skinLum": 92.1,
         "skinLumLowToHigh": [
-         79.7,
-         187.0
+         66.4,
+         158.5
         ],
         "skinColour": [
-         202,
-         102,
-         77
+         166,
+         74,
+         52
         ]
        }
       ]
@@ -667,6 +681,11 @@
     "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
     "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
     "tier": "film",
+    "skinUnderTheEyePxBelowTheLowestMarkedPx": [
+     6,
+     14
+    ],
+    "ballPxDifferFromTheNamedStillByOver": 8.0,
     "stills": {
      "named": {
       "still": "held26.film.png",
@@ -675,158 +694,253 @@
       "checkout": "45daec19e43c1248c89d875ece80d181dc0604e3",
       "eyesFromThePicturesLeft": [
        {
-        "whitePx": 65,
-        "whiteLum": 147.1,
+        "whitePx": 214,
+        "whiteLum": 96.3,
+        "whiteLumMean": 107.7,
         "whiteLumLowToHigh": [
-         112.1,
-         177.1
+         76.4,
+         165.2
         ],
         "whiteColour": [
-         182,
-         140,
-         115
+         129,
+         88,
+         68
         ],
-        "skinPx": 333,
-        "skinLum": 53.9,
+        "skinPx": 342,
+        "skinLum": 52.4,
         "skinLumLowToHigh": [
-         35.0,
-         170.4
+         32.6,
+         172.8
         ],
         "skinColour": [
-         110,
-         40,
-         28
+         106,
+         39,
+         27
         ]
        },
        {
-        "whitePx": 34,
-        "whiteLum": 144.5,
+        "whitePx": 251,
+        "whiteLum": 98.5,
+        "whiteLumMean": 104.4,
         "whiteLumLowToHigh": [
-         122.1,
-         171.3
+         77.8,
+         155.9
         ],
         "whiteColour": [
-         177,
-         138,
-         113
+         129,
+         93,
+         72
         ],
         "skinPx": 405,
-        "skinLum": 57.8,
+        "skinLum": 54.8,
         "skinLumLowToHigh": [
-         44.0,
-         137.9
+         40.4,
+         125.3
         ],
         "skinColour": [
-         116,
-         43,
-         30
+         111,
+         41,
+         28
         ]
        }
       ]
      },
-     "whiteAtBaseColour1": {
+     "white111": {
       "still": "w1.film.png",
       "sha256": "3d3418f6153a55e9a92e0c5a051d7ce374b9ea91791fd66ce14c1474690c3aae",
       "headSha256": "748b5a646fc80692f23b800be6002f50820f89230435f4706d48b147f9e3e626",
       "checkout": "45daec19e43c1248c89d875ece80d181dc0604e3",
       "eyesFromThePicturesLeft": [
        {
-        "whitePx": 65,
-        "whiteLum": 170.9,
+        "whitePx": 214,
+        "whiteLum": 121.5,
+        "whiteLumMean": 129.7,
         "whiteLumLowToHigh": [
-         140.0,
-         194.9
+         99.5,
+         181.6
         ],
         "whiteColour": [
-         197,
-         166,
-         143
+         147,
+         116,
+         93
         ],
-        "skinPx": 333,
-        "skinLum": 53.9,
+        "skinPx": 342,
+        "skinLum": 52.4,
         "skinLumLowToHigh": [
-         35.0,
-         170.4
+         32.6,
+         172.8
         ],
         "skinColour": [
-         110,
-         40,
-         28
+         106,
+         39,
+         27
         ]
        },
        {
-        "whitePx": 34,
-        "whiteLum": 158.4,
+        "whitePx": 251,
+        "whiteLum": 114.3,
+        "whiteLumMean": 117.5,
         "whiteLumLowToHigh": [
-         137.1,
-         179.4
+         89.3,
+         162.9
         ],
         "whiteColour": [
-         184,
-         153,
-         129
+         138,
+         110,
+         87
         ],
         "skinPx": 405,
-        "skinLum": 57.8,
+        "skinLum": 54.8,
         "skinLumLowToHigh": [
-         44.0,
-         137.9
+         40.4,
+         125.3
         ],
         "skinColour": [
-         116,
-         43,
-         30
+         111,
+         41,
+         28
         ]
        }
       ]
      },
-     "whiteAtTheSkinsBaseColour": {
+     "whiteAsSkin": {
       "still": "ws.film.png",
       "sha256": "6ecb143a79360ab4d31d315c7f05ec269e05ef547297b43cad67a35edaa37b5c",
       "headSha256": "b39d99eeec51c8dcf7cfe09939a1d06b20be87c8c6b6aa921ad10950cc9187a8",
       "checkout": "45daec19e43c1248c89d875ece80d181dc0604e3",
       "eyesFromThePicturesLeft": [
        {
-        "whitePx": 65,
-        "whiteLum": 96.6,
+        "whitePx": 214,
+        "whiteLum": 58.7,
+        "whiteLumMean": 74.5,
         "whiteLumLowToHigh": [
-         70.4,
-         124.5
+         47.8,
+         124.2
         ],
         "whiteColour": [
-         173,
-         78,
-         56
+         116,
+         45,
+         31
         ],
-        "skinPx": 333,
-        "skinLum": 53.9,
+        "skinPx": 342,
+        "skinLum": 52.4,
         "skinLumLowToHigh": [
-         35.0,
-         170.4
+         32.6,
+         172.8
         ],
         "skinColour": [
-         110,
-         40,
-         28
+         106,
+         39,
+         27
         ]
        },
        {
-        "whitePx": 34,
-        "whiteLum": 85.9,
+        "whitePx": 251,
+        "whiteLum": 55.2,
+        "whiteLumMean": 67.3,
         "whiteLumLowToHigh": [
-         69.1,
-         110.0
+         46.6,
+         112.2
         ],
         "whiteColour": [
-         159,
-         68,
-         48
+         111,
+         41,
+         28
         ],
         "skinPx": 405,
-        "skinLum": 57.8,
+        "skinLum": 54.8,
         "skinLumLowToHigh": [
-         44.0,
-         137.9
+         40.4,
+         125.3
+        ],
+        "skinColour": [
+         111,
+         41,
+         28
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "at70": {
+    "tool": "pipeline/heads/donnie/tripo/white_parts.py read",
+    "marked": {
+     "still": "nwb70.film.png",
+     "sha256": "9ea97f11aeb28a5ce5280d3f273b348a4c10a4358117454d9df4d70f2067ec1e",
+     "headSha256": "9b844b8f678186773a9531a0db2c8843911942316799c53f8e5df0b88c4f233b"
+    },
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 70
+    },
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "tier": "film",
+    "skinUnderTheEyePxBelowTheLowestMarkedPx": [
+     2,
+     5
+    ],
+    "ballPxDifferFromTheNamedStillByOver": 8.0,
+    "stills": {
+     "named": {
+      "still": "named70.film.png",
+      "sha256": "96ffa12483ea7b69c3c5258b27f807fd51c32f878d519a7268a27bf5afcfdb46",
+      "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+      "checkout": "45daec19e43c1248c89d875ece80d181dc0604e3",
+      "eyesFromThePicturesLeft": [
+       {
+        "whitePx": 33,
+        "whiteLum": 99.6,
+        "whiteLumMean": 102.4,
+        "whiteLumLowToHigh": [
+         56.3,
+         144.9
+        ],
+        "whiteColour": [
+         131,
+         90,
+         69
+        ],
+        "skinPx": 52,
+        "skinLum": 71.7,
+        "skinLumLowToHigh": [
+         35.4,
+         167.0
+        ],
+        "skinColour": [
+         137,
+         55,
+         39
+        ]
+       },
+       {
+        "whitePx": 39,
+        "whiteLum": 94.8,
+        "whiteLumMean": 95.8,
+        "whiteLumLowToHigh": [
+         38.3,
+         138.9
+        ],
+        "whiteColour": [
+         130,
+         85,
+         66
+        ],
+        "skinPx": 64,
+        "skinLum": 58.1,
+        "skinLumLowToHigh": [
+         42.0,
+         147.2
         ],
         "skinColour": [
          116,
@@ -837,8 +951,7 @@
       ]
      }
     }
-   },
-   "at70": null
+   }
   }
  }
 }

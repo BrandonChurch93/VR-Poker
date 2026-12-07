@@ -1,0 +1,761 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/ring_lab.py",
+ "what": "B1919 (2) (c): the coloured ring's Lab on the file, on the page (the named pair, the look held on the player, from the seat, 26.3 handed to the camera; scratch merge 45daec19, 0 changed files) and on a /tmp copy of F3 (its top left picture; the file under references/approved is only copied). Beside each: the lid's skin and the white, with chroma and hue, so that 'the ring reads in the lid skin's hue' is a number. sharedReader = the light's builder's read_eye_ring.py measure_disc on the eye's box.",
+ "F3": {
+  "tool": "pipeline/heads/donnie/tripo/ring_lab.py picture",
+  "image": {
+   "file": "F3.png",
+   "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+   "px": [
+    2400,
+    1792
+   ]
+  },
+  "eyes": {
+   "picturesLeft": {
+    "eyeBoxY0Y1X0X1": [
+     340,
+     390,
+     495,
+     545
+    ],
+    "lidBoxY0Y1X0X1": [
+     345,
+     349,
+     510,
+     525
+    ],
+    "whiteBoxY0Y1X0X1": [
+     363,
+     368,
+     494,
+     499
+    ],
+    "lid": {
+     "rgb": [
+      220.1,
+      164.5,
+      143.9
+     ],
+     "lab": [
+      72.2,
+      17.8,
+      18.7
+     ],
+     "chroma": 25.8,
+     "hueDeg": 46.4,
+     "px": 60
+    },
+    "white": {
+     "rgb": [
+      196.6,
+      171.9,
+      159.2
+     ],
+     "lab": [
+      72.1,
+      6.9,
+      9.8
+     ],
+     "chroma": 12.0,
+     "hueDeg": 54.9,
+     "px": 25
+    },
+    "sharedReader": {
+     "ring_rgb": [
+      74.7,
+      46.9,
+      44.1
+     ],
+     "ring_lab": [
+      22.6,
+      12.3,
+      7.0
+     ],
+     "pupil_rgb": [
+      40.6,
+      23.7,
+      24.3
+     ],
+     "pupil_L": 10.3,
+     "dL_ring_minus_pupil": 12.3,
+     "radius_px": 14.6,
+     "ring_px": 284,
+     "pupil_px": 59,
+     "chroma": 14.2,
+     "hueDeg": 29.6
+    },
+    "ringHueLessLidHueDeg": -16.8
+   },
+   "picturesRight": {
+    "eyeBoxY0Y1X0X1": [
+     338,
+     388,
+     650,
+     700
+    ],
+    "lidBoxY0Y1X0X1": [
+     345,
+     348,
+     665,
+     680
+    ],
+    "whiteBoxY0Y1X0X1": [
+     362,
+     367,
+     697,
+     702
+    ],
+    "lid": {
+     "rgb": [
+      175.8,
+      120.2,
+      103.7
+     ],
+     "lab": [
+      55.8,
+      19.7,
+      17.8
+     ],
+     "chroma": 26.6,
+     "hueDeg": 42.1,
+     "px": 45
+    },
+    "white": {
+     "rgb": [
+      166.8,
+      143.5,
+      132.5
+     ],
+     "lab": [
+      61.4,
+      6.9,
+      9.1
+     ],
+     "chroma": 11.4,
+     "hueDeg": 52.5,
+     "px": 25
+    },
+    "sharedReader": {
+     "ring_rgb": [
+      69.5,
+      46.4,
+      45.8
+     ],
+     "ring_lab": [
+      21.8,
+      10.5,
+      4.6
+     ],
+     "pupil_rgb": [
+      36.1,
+      23.2,
+      26.8
+     ],
+     "pupil_L": 9.6,
+     "dL_ring_minus_pupil": 12.2,
+     "radius_px": 15.5,
+     "ring_px": 330,
+     "pupil_px": 68,
+     "chroma": 11.5,
+     "hueDeg": 23.7
+    },
+    "ringHueLessLidHueDeg": -18.4
+   }
+  }
+ },
+ "tiers": {
+  "rough": {
+   "file": {
+    "tool": "pipeline/heads/donnie/tripo/ring_lab.py file",
+    "head": {
+     "file": "donnie-head.rough.glb",
+     "sha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07"
+    },
+    "eyes": {
+     "eyeball_L": {
+      "irisPoints": 60,
+      "irisFromToDeg": [
+       11.3,
+       23.6
+      ],
+      "ringLinear": [
+       0.4409,
+       0.2116,
+       0.2096
+      ],
+      "ring": {
+       "rgb": [
+        177.2,
+        126.8,
+        126.3
+       ],
+       "lab": [
+        58.1,
+        19.4,
+        8.1
+       ],
+       "chroma": 21.0,
+       "hueDeg": 22.6
+      },
+      "whiteLinear": [
+       0.9025,
+       0.7972,
+       0.7932
+      ],
+      "white": {
+       "rgb": [
+        243.7,
+        230.8,
+        230.2
+       ],
+       "lab": [
+        92.5,
+        4.3,
+        1.8
+       ],
+       "chroma": 4.7,
+       "hueDeg": 23.0
+      }
+     },
+     "eyeball_R": {
+      "irisPoints": 48,
+      "irisFromToDeg": [
+       11.3,
+       22.6
+      ],
+      "ringLinear": [
+       0.4562,
+       0.2002,
+       0.1945
+      ],
+      "ring": {
+       "rgb": [
+        180.0,
+        123.6,
+        122.0
+       ],
+       "lab": [
+        57.5,
+        21.7,
+        9.8
+       ],
+       "chroma": 23.8,
+       "hueDeg": 24.2
+      },
+      "whiteLinear": [
+       0.8269,
+       0.6888,
+       0.6843
+      ],
+      "white": {
+       "rgb": [
+        234.5,
+        216.3,
+        215.7
+       ],
+       "lab": [
+        87.9,
+        6.2,
+        2.6
+       ],
+       "chroma": 6.7,
+       "hueDeg": 22.7
+      }
+     }
+    }
+   },
+   "skinUnderTheEyeBaseColourOfTheFile": null,
+   "page": {
+    "tool": "pipeline/heads/donnie/tripo/ring_lab.py page",
+    "marked": {
+     "still": "nwb.rough.png",
+     "sha256": "43506d495ba3a7bef60427fcc3dc1dec2da5c7373b5e1416746b5a94c71b71a6",
+     "headSha256": "6357f8b64f60f840fda3bc633a4d67a7809294081f281c211458ce6514934c5d"
+    },
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "tier": "rough",
+    "lidPxAboveTheHighestMarkedPx": [
+     3,
+     8
+    ],
+    "stills": {
+     "named": {
+      "still": "held26.rough.png",
+      "sha256": "3366f46e409efd2233f8ab0bb95217f1590757a808463eaf6c91dcb384618c5b",
+      "headSha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+      "checkout": "45daec19e43c1248c89d875ece80d181dc0604e3",
+      "eyesFromThePicturesLeft": [
+       {
+        "ring": {
+         "rgb": [
+          97.4,
+          40.4,
+          29.5
+         ],
+         "lab": [
+          24.3,
+          25.0,
+          19.7
+         ],
+         "chroma": 31.8,
+         "hueDeg": 38.2,
+         "px": 185
+        },
+        "lid": {
+         "rgb": [
+          146.3,
+          68.2,
+          50.9
+         ],
+         "lab": [
+          38.8,
+          31.5,
+          25.9
+         ],
+         "chroma": 40.8,
+         "hueDeg": 39.4,
+         "px": 222
+        },
+        "white": {
+         "rgb": [
+          151.4,
+          105.7,
+          84.9
+         ],
+         "lab": [
+          48.9,
+          15.6,
+          19.0
+         ],
+         "chroma": 24.5,
+         "hueDeg": 50.6,
+         "px": 191
+        },
+        "boxY0Y1X0X1": [
+         304,
+         334,
+         561,
+         610
+        ],
+        "ringHueLessLidHueDeg": -1.2,
+        "sharedReader": {
+         "ring_rgb": [
+          93.5,
+          37.5,
+          26.8
+         ],
+         "ring_lab": [
+          23.0,
+          24.7,
+          19.6
+         ],
+         "pupil_rgb": [
+          11.5,
+          5.2,
+          3.2
+         ],
+         "pupil_L": 1.8,
+         "dL_ring_minus_pupil": 21.2,
+         "radius_px": 21.8,
+         "ring_px": 165,
+         "pupil_px": 97,
+         "chroma": 31.5,
+         "hueDeg": 38.4
+        }
+       },
+       {
+        "ring": {
+         "rgb": [
+          84.5,
+          37.0,
+          27.0
+         ],
+         "lab": [
+          21.2,
+          21.1,
+          17.0
+         ],
+         "chroma": 27.1,
+         "hueDeg": 38.8,
+         "px": 240
+        },
+        "lid": {
+         "rgb": [
+          161.4,
+          77.1,
+          57.6
+         ],
+         "lab": [
+          43.1,
+          33.3,
+          27.8
+         ],
+         "chroma": 43.4,
+         "hueDeg": 39.8,
+         "px": 264
+        },
+        "white": {
+         "rgb": [
+          143.8,
+          102.4,
+          81.3
+         ],
+         "lab": [
+          47.1,
+          13.9,
+          18.5
+         ],
+         "chroma": 23.1,
+         "hueDeg": 53.2,
+         "px": 209
+        },
+        "boxY0Y1X0X1": [
+         303,
+         333,
+         598,
+         729
+        ],
+        "ringHueLessLidHueDeg": -1.0,
+        "sharedReader": {
+         "ring_rgb": [
+          73.1,
+          26.1,
+          18.1
+         ],
+         "ring_lab": [
+          16.5,
+          21.8,
+          16.6
+         ],
+         "pupil_rgb": [
+          82.1,
+          28.8,
+          19.3
+         ],
+         "pupil_L": 18.9,
+         "dL_ring_minus_pupil": -2.3,
+         "radius_px": 73.7,
+         "ring_px": 132,
+         "pupil_px": 392,
+         "chroma": 27.4,
+         "hueDeg": 37.3
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  "film": {
+   "file": {
+    "tool": "pipeline/heads/donnie/tripo/ring_lab.py file",
+    "head": {
+     "file": "donnie-head.film.glb",
+     "sha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96"
+    },
+    "eyes": {
+     "eyeball_L": {
+      "irisPoints": 240,
+      "irisFromToDeg": [
+       11.2,
+       23.8
+      ],
+      "ringLinear": [
+       0.442,
+       0.2085,
+       0.2093
+      ],
+      "ring": {
+       "rgb": [
+        177.4,
+        126.0,
+        126.2
+       ],
+       "lab": [
+        57.9,
+        20.0,
+        7.9
+       ],
+       "chroma": 21.5,
+       "hueDeg": 21.5
+      },
+      "whiteLinear": [
+       0.8523,
+       0.7245,
+       0.7131
+      ],
+      "white": {
+       "rgb": [
+        237.7,
+        221.2,
+        219.6
+       ],
+       "lab": [
+        89.4,
+        5.4,
+        2.8
+       ],
+       "chroma": 6.1,
+       "hueDeg": 27.4
+      }
+     },
+     "eyeball_R": {
+      "irisPoints": 192,
+      "irisFromToDeg": [
+       11.4,
+       23.0
+      ],
+      "ringLinear": [
+       0.4538,
+       0.1961,
+       0.1931
+      ],
+      "ring": {
+       "rgb": [
+        179.5,
+        122.4,
+        121.5
+       ],
+       "lab": [
+        57.1,
+        22.2,
+        9.5
+       ],
+       "chroma": 24.1,
+       "hueDeg": 23.3
+      },
+      "whiteLinear": [
+       0.7951,
+       0.6277,
+       0.6238
+      ],
+      "white": {
+       "rgb": [
+        230.5,
+        207.6,
+        207.0
+       ],
+       "lab": [
+        85.2,
+        7.9,
+        3.2
+       ],
+       "chroma": 8.5,
+       "hueDeg": 22.1
+      }
+     }
+    }
+   },
+   "skinUnderTheEyeBaseColourOfTheFile": null,
+   "page": {
+    "tool": "pipeline/heads/donnie/tripo/ring_lab.py page",
+    "marked": {
+     "still": "nwb.film.png",
+     "sha256": "98daed9d6c05143902c5884ea5e8739c11c4fab13ee285f33ccb644c99cfefc1",
+     "headSha256": "9b844b8f678186773a9531a0db2c8843911942316799c53f8e5df0b88c4f233b"
+    },
+    "camera": {
+     "placeM": [
+      0,
+      1.25,
+      0.898
+     ],
+     "aimM": [
+      0.827,
+      1.26,
+      0
+     ],
+     "fovDeg": 26.3
+    },
+    "state": "tick 1260, nobody speaking, Donnie idle, no line, temper 0, no tells, look held on [0,1.25,0.898] since 1080; still of view eyes",
+    "lookJsonSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+    "tier": "film",
+    "lidPxAboveTheHighestMarkedPx": [
+     3,
+     8
+    ],
+    "stills": {
+     "named": {
+      "still": "held26.film.png",
+      "sha256": "68c59e9309aac46de421c7e38b00a4d81bf91ebac73a7dcc95a5195504d0c490",
+      "headSha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+      "checkout": "45daec19e43c1248c89d875ece80d181dc0604e3",
+      "eyesFromThePicturesLeft": [
+       {
+        "ring": {
+         "rgb": [
+          89.8,
+          36.4,
+          26.8
+         ],
+         "lab": [
+          22.1,
+          23.8,
+          18.3
+         ],
+         "chroma": 30.0,
+         "hueDeg": 37.6,
+         "px": 197
+        },
+        "lid": {
+         "rgb": [
+          128.0,
+          61.5,
+          46.0
+         ],
+         "lab": [
+          34.3,
+          27.3,
+          22.7
+         ],
+         "chroma": 35.5,
+         "hueDeg": 39.8,
+         "px": 228
+        },
+        "white": {
+         "rgb": [
+          144.8,
+          99.5,
+          79.5
+         ],
+         "lab": [
+          46.4,
+          15.8,
+          18.7
+         ],
+         "chroma": 24.5,
+         "hueDeg": 49.9,
+         "px": 214
+        },
+        "boxY0Y1X0X1": [
+         304,
+         335,
+         560,
+         610
+        ],
+        "ringHueLessLidHueDeg": -2.2,
+        "sharedReader": {
+         "ring_rgb": [
+          75.8,
+          28.4,
+          19.4
+         ],
+         "ring_lab": [
+          17.6,
+          21.8,
+          17.2
+         ],
+         "pupil_rgb": [
+          23.3,
+          8.6,
+          5.5
+         ],
+         "pupil_L": 3.5,
+         "dL_ring_minus_pupil": 14.1,
+         "radius_px": 27.0,
+         "ring_px": 288,
+         "pupil_px": 145,
+         "chroma": 27.8,
+         "hueDeg": 38.3
+        }
+       },
+       {
+        "ring": {
+         "rgb": [
+          78.2,
+          32.2,
+          23.3
+         ],
+         "lab": [
+          19.0,
+          20.9,
+          16.4
+         ],
+         "chroma": 26.5,
+         "hueDeg": 38.1,
+         "px": 242
+        },
+        "lid": {
+         "rgb": [
+          146.7,
+          73.7,
+          55.7
+         ],
+         "lab": [
+          40.1,
+          29.0,
+          24.7
+         ],
+         "chroma": 38.1,
+         "hueDeg": 40.4,
+         "px": 270
+        },
+        "white": {
+         "rgb": [
+          138.3,
+          97.2,
+          76.8
+         ],
+         "lab": [
+          45.0,
+          14.0,
+          18.3
+         ],
+         "chroma": 23.0,
+         "hueDeg": 52.5,
+         "px": 251
+        },
+        "boxY0Y1X0X1": [
+         302,
+         333,
+         598,
+         729
+        ],
+        "ringHueLessLidHueDeg": -2.3,
+        "sharedReader": {
+         "ring_rgb": [
+          56.2,
+          19.6,
+          13.2
+         ],
+         "ring_lab": [
+          11.7,
+          17.7,
+          12.3
+         ],
+         "pupil_rgb": [
+          57.3,
+          17.1,
+          10.5
+         ],
+         "pupil_L": 11.3,
+         "dL_ring_minus_pupil": 0.4,
+         "radius_px": 67.1,
+         "ring_px": 452,
+         "pupil_px": 441,
+         "chroma": 21.6,
+         "hueDeg": 34.8
+        }
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

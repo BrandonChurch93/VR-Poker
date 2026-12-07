@@ -16,7 +16,10 @@ WHY: B1919 (2) (b): both blind readers read the white grey-beige and darker than
   make   a copy whose whites carry one linear colour (--white), or the skin-under-the-eye's own linear colour of a `file` report
          (--white-of): same ball, same place, same light, another base colour.
   read   on stills of one camera (ring_still.mjs, the seat's flags): MARKED is the whole-ball marked copy's still (pupil_mark.py mark
-         --whole-ball: the white pure red); a white px is a red px of it (red over 150, green and blue under 60) joined through marked px to a pupil's or an iris's mark; the eyes are parted at
+         --whole-ball: the white red, the pupil green, the iris blue, lit like the ball). A ball's px = a px where MARKED differs from
+         NAMED by over --differ-over (8) in a channel; it is white where red is MARKED's strongest channel, and is kept only when joined
+         to a pupil's or an iris's px. (The first reading took red over 150 alone, which kept only the white's most lit px: 59 and 31 px
+         of 173 and 181 on rough. Its numbers are withdrawn.) the eyes are parted at
          the widest empty gap of columns. The skin under an eye: in each of its columns, the px --skin-from to --skin-to (6 to 14; at the seat's
          own lens, 70, the same band in mm is 2 to 5) below the lowest marked px.
          Said per eye from the picture's left, for NAMED and every trial still: the middle value of lum (8 bit) over the white's px and
@@ -76,15 +79,20 @@ def make(a):
     glbio.save(a.out, J, B); rep.update(wrote=a.out, sha256=sha(a.out), is_='a counting copy, never a head file'); print(json.dumps(rep))
     if a.report: json.dump(rep, open(a.report, 'w'), indent=1)
 
+def marks(mk, named, differ_over=8.0):
+    """the ball's px = where the marked copy's still differs from the named file's still by more than differ_over in any channel (the
+    two files differ in the ball's colours alone, so skin, room and the point of light do not count); a ball's px is white, pupil or
+    iris by the marked still's strongest channel (red, green, blue). Only what is joined to a pupil's or an iris's px is kept."""
+    from scipy.ndimage import label
+    ball = np.abs(mk - named).max(2) > differ_over; top = mk.argmax(2); lab = label(ball)[0]; keep = np.zeros_like(ball)
+    for i in np.unique(lab[ball & (top > 0)]):
+        if i: keep |= lab == i
+    ball &= keep; return ball & (top == 0), ball & (top == 1), ball & (top == 2), ball
+
 def read(a):
     from PIL import Image
     rec = lambda p: json.load(open(p + '.record.json')); mk = np.asarray(Image.open(a.marked).convert('RGB'), float); rm = rec(a.marked)
-    red = (mk[..., 0] > 150) & (mk[..., 1] < 60) & (mk[..., 2] < 60); ball = (mk.max(2) > 60) & (np.sort(mk, 2)[..., 0] < 0.08 * mk.max(2))
-    lab = __import__('scipy.ndimage', fromlist=['label']).label(ball)[0]; keep = np.zeros_like(ball)
-    mark = ((mk[..., 1] > 150) & (mk[..., 0] < 60) & (mk[..., 2] < 60)) | ((mk[..., 2] > 150) & (mk[..., 0] < 60) & (mk[..., 1] < 60))   # the pupil's green, the iris's blue
-    for i in np.unique(lab[mark]):
-        if i: keep |= lab == i                                                                       # only what is joined to a pupil or an iris is a ball (the room holds red things too)
-    red &= keep; ball &= keep; cols = np.where(ball.any(0))[0]; cut = int(cols[int(np.argmax(np.diff(cols)))]) + 1; H = mk.shape[0]
+    nm0 = np.asarray(Image.open(a.named).convert('RGB'), float); red, green, blue, ball = marks(mk, nm0, a.differ_over); cols = np.where(ball.any(0))[0]; cut = int(cols[int(np.argmax(np.diff(cols)))]) + 1; H = mk.shape[0]
     masks = []
     for (s, e) in ((int(cols[0]), cut), (cut, int(cols[-1]) + 1)):
         w = np.zeros_like(red); w[:, s:e] = red[:, s:e]; sk = np.zeros_like(red)
@@ -92,10 +100,10 @@ def read(a):
             ys = np.where(ball[:, x])[0]
             if len(ys): sk[min(ys.max() + a.skin_from, H - 1):min(ys.max() + a.skin_to + 1, H), x] = True
         masks.append((w, sk))
-    rep = dict(tool='pipeline/heads/donnie/tripo/white_parts.py read', marked=dict(still=os.path.basename(a.marked), sha256=sha(a.marked), headSha256=rm['head']['sha256']), camera=rm['camera'], state=rm['state'], lookJsonSha256=rm['lookJsonSha256'], tier=rm['tier'], skinUnderTheEyePxBelowTheLowestMarkedPx=[a.skin_from, a.skin_to], stills={})
+    rep = dict(tool='pipeline/heads/donnie/tripo/white_parts.py read', marked=dict(still=os.path.basename(a.marked), sha256=sha(a.marked), headSha256=rm['head']['sha256']), camera=rm['camera'], state=rm['state'], lookJsonSha256=rm['lookJsonSha256'], tier=rm['tier'], skinUnderTheEyePxBelowTheLowestMarkedPx=[a.skin_from, a.skin_to], ballPxDifferFromTheNamedStillByOver=a.differ_over, stills={})
     for nm, p in [('named', a.named)] + [t.split('=', 1) for t in (a.trial or [])]:
         r = rec(p); assert r['camera'] == rm['camera'] and r['checkout']['filesThatDifferFromTheCommit'] == 0 and r['tier'] == rm['tier']; im = np.asarray(Image.open(p).convert('RGB'), float); lum = im @ LUM; eyes = []
-        for (w, sk) in masks: eyes.append(dict(whitePx=int(w.sum()), whiteLum=round(float(np.median(lum[w])), 1), whiteLumLowToHigh=[round(float(v), 1) for v in np.percentile(lum[w], [10, 90])], whiteColour=[int(v) for v in np.median(im[w], 0)],
+        for (w, sk) in masks: eyes.append(dict(whitePx=int(w.sum()), whiteLum=round(float(np.median(lum[w])), 1), whiteLumMean=round(float(lum[w].mean()), 1), whiteLumLowToHigh=[round(float(v), 1) for v in np.percentile(lum[w], [10, 90])], whiteColour=[int(v) for v in np.median(im[w], 0)],
                                                skinPx=int(sk.sum()), skinLum=round(float(np.median(lum[sk])), 1), skinLumLowToHigh=[round(float(v), 1) for v in np.percentile(lum[sk], [10, 90])], skinColour=[int(v) for v in np.median(im[sk], 0)]))
         rep['stills'][nm] = dict(still=os.path.basename(p), sha256=sha(p), headSha256=r['head']['sha256'], checkout=r['checkout']['commit'], eyesFromThePicturesLeft=eyes)
     if a.file: rep['file'] = json.load(open(a.file))
@@ -106,7 +114,7 @@ def main():
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest='cmd', required=True)
     f = sub.add_parser('file'); f.add_argument('--glb', required=True); f.add_argument('--report')
     m = sub.add_parser('make'); m.add_argument('--glb', required=True); m.add_argument('--out', required=True); m.add_argument('--white'); m.add_argument('--white-of'); m.add_argument('--report')
-    r = sub.add_parser('read'); r.add_argument('--marked', required=True); r.add_argument('--named', required=True); r.add_argument('--trial', action='append'); r.add_argument('--file'); r.add_argument('--report'); r.add_argument('--skin-from', type=int, default=6); r.add_argument('--skin-to', type=int, default=14)
+    r = sub.add_parser('read'); r.add_argument('--marked', required=True); r.add_argument('--named', required=True); r.add_argument('--trial', action='append'); r.add_argument('--file'); r.add_argument('--report'); r.add_argument('--skin-from', type=int, default=6); r.add_argument('--skin-to', type=int, default=14); r.add_argument('--differ-over', type=float, default=8.0)
     a = ap.parse_args(); dict(file=file_, make=make, read=read)[a.cmd](a)
 
 if __name__ == '__main__':
