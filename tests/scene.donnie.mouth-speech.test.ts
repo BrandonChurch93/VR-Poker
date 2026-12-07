@@ -28,6 +28,14 @@
 // than 29.7 mm. So the same two readings are made at the mouths the game does draw: every frame of every spoken file of
 // his in public/faces taken through faceAt, and of the distinct mouths the 6 of most chin drop and the 6 of most
 // jawOpen (as the neck's row picks its 36), from the seat's eye, close.
+//
+// B2941 (1), lead, 4:12 PM MT: "The bar binds at the game's own mouths: the laugh's peak and the 12 most open mouths of
+// his spoken files. The s56 shape (viseme_aa 1 with jawOpen 0.749, a chin drop the game does not reach) is no bar from
+// now: its rows stay as printed numbers with the reason in the header, not red." So the first two rows below, written
+// red at that shape on efb15ff21 (rough: 1,539 to 1,578 px of teeth behind the wall close, the upper row 0 px; film: the
+// upper row 0 px, 1 to 3 px behind the wall), now print that shape's numbers and hold their bar at the laugh's peak
+// alone; "the wall's mend at that shape is dropped". B2941 (2): at the game's mouths no bar stands on the upper row
+// until the readers answer a sheet of them.
 import { readdirSync, readFileSync } from "node:fs";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -311,18 +319,21 @@ const told = (c: Count): string => `upper row ${c.upper} px (tallest column ${c.
 
 describe("Donnie's teeth at his open speech mouths, by parts, from the seat", () => {
   for (const set of ["rough", "film"] as const) {
-    it(`${set}: at the widest speech shape (viseme_aa 1, jawOpen 0.749), from the seat's four eyes close and from the seat at 70 degrees, 0 px of a tooth stand behind the hollow's wall (B2918 (5))`, async () => {
+    it(`${set}: at his laugh's peak, from the seat's four eyes close and from the seat at 70 degrees, 0 px of a tooth stand behind the hollow's wall; the s56 shape (viseme_aa 1, jawOpen 0.749) is printed beside and holds no bar (B2941 (1))`, async () => {
       const { count, views } = await standing(set);
       const behind: Record<string, number> = {};
+      const behindAtTheS56Shape: Record<string, number> = {};
       for (const view of views) {
         const laugh = count(laughPeak(), view);
         const c = count(WIDEST_SPEECH, view);
         console.log(`Donnie ${set}, the widest speech shape, ${view.name}: ${told(c)}. Beside it, the laugh's peak in the same view: ${told(laugh)}`);
-        behind[view.name] = c.upperBehindHollow + c.lowerBehindHollow;
+        behind[view.name] = laugh.upperBehindHollow + laugh.lowerBehindHollow;
+        behindAtTheS56Shape[view.name] = c.upperBehindHollow + c.lowerBehindHollow;
       }
-      expect(behind, "px of his teeth behind the hollow's wall, by view").toEqual(Object.fromEntries(views.map((view) => [view.name, 0])));
+      console.log(`Donnie ${set}, px of his teeth behind the hollow's wall by view: at the laugh's peak (the bar, 0) ${JSON.stringify(behind)}; at the s56 shape (no bar, B2941 (1)) ${JSON.stringify(behindAtTheS56Shape)}`);
+      expect(behind, "px of his teeth behind the hollow's wall at his laugh's peak, by view").toEqual(Object.fromEntries(views.map((view) => [view.name, 0])));
     }, 60_000);
-    it(`${set}: at the widest speech shape his upper row's tallest column is 3 px or more from each of the seat's four eyes close, and the row is seen from the seat at 70 degrees (B2891 (i))`, async () => {
+    it(`${set}: the s56 shape's upper row is printed by view (its tallest column, its lower edge above the lip's in mm) and holds no bar (B2941 (1)); the views are all read`, async () => {
       const { count, views } = await standing(set);
       const tallest: Record<string, number> = {};
       const above: Record<string, string> = {};
@@ -333,7 +344,7 @@ describe("Donnie's teeth at his open speech mouths, by parts, from the seat", ()
       }
       const atLaugh = count(laughPeak(), views[0]!);
       console.log(`Donnie ${set}, the widest speech shape, his upper row's tallest column by view (px): ${JSON.stringify(tallest)}; his upper row's lower edge above his upper lip's lower edge, the median of the row's middle half (B2918 (5); under 0 the row hangs below the lip): ${JSON.stringify(above)}; at the laugh's peak from the seat's eye close ${atLaugh.rowAboveLipMm.toFixed(2)} mm`);
-      for (const view of views) expect(tallest[view.name], `his upper row's tallest column, ${view.name}`).toBeGreaterThanOrEqual(view.fov < 30 ? 3 : 1);
+      expect(Object.keys(tallest).length, "every view is read").toBe(views.length);
     }, 60_000);
     it(`${set}: at the 12 most open mouths of his spoken files, from the seat's eye close, 0 px of a tooth stand behind the hollow's wall`, async () => {
       const { count, views, head } = await standing(set);
