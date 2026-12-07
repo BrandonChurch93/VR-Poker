@@ -545,7 +545,10 @@ def generate_textures(level):
     # sleeves by more than 4 of 255 (MEASURED Dec 7, 2026, film, both sleeves; two blind readers took the two stills
     # for one picture), and it broke the weave's repeat, which is what the PNG packs: denim_normal was 1,839,477
     # bytes with it and is 1,004,581 without, 834,896 bytes of the left film file's 10,000,000.
-    h_denim = np.clip(0.52 * weave_h - 0.36 * groove_all + 0.38 * stitch_mask - 0.12 * stitch_trough, 0.0, 1.0)
+    # The rough tier keeps the ripple until two blind readers have had rough's pair: there the stills with and
+    # without it differ by up to 11 of 255 from the eyes (224 px over 4), over the bar of 4 that let the film's go.
+    ripple = 0.14 * dn2 if level == "rough" else 0.0
+    h_denim = np.clip(0.52 * weave_h + ripple - 0.36 * groove_all + 0.38 * stitch_mask - 0.12 * stitch_trough, 0.0, 1.0)
     paths["denim_normal"] = os.path.join(TEX_DIR, "denim_normal.png")
     height_to_normal_png(h_denim, strength=3.4, out_path=paths["denim_normal"])
 
