@@ -12,13 +12,13 @@
     "public/models/room/room.film.glb": "109a419a8fa2e3a243cd3ba45c5369548715c2597934d609095a9b9e3c7edfd6",
     "public/models/table/table.film.glb": "c0df122f56c6d8476bfd0a913fd83db4bc7431df40f66a8a41afa8cad8e6ebec",
     "config/look.json": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
-    "src/world/lights.ts": "b6e6ebfa61dd20662944181217b33d3664e4c94064e0caa4b481d87f7cfd8893",
+    "src/world/lights.ts": "4de7e0a29eaeba5a37cd8ef7008b59fda36a2164a1f5c0c3358e148b80237298",
     "src/world/look.ts": "46d47b227862ed8559d7bb13de6b95a763e35111aa49d0725acc7b89c2d725f9",
     "src/world/materials.ts": "3345450265f79045c8847d23f3c8dda8d56f9807dd86a10142b9c1066815d3d6",
     "src/hands/built.ts": "5c241f5d44d3b32594a9884a500ac250337a6991ecf49ad72e20f562f1ec8932",
     "src/hands/sleeve.ts": "fe493903a43f9caae89dd7abc1346c33adc8537ebb63c098f114c10007e9b4bb",
-    "src/scenes/sal/built/man.ts": "b349a4fdb9c8c73c97ed9f1c9fc24d95493e6f2487e17ce190c3b13b0524c393",
-    "src/scenes/sal/puppet/system.ts": "6f6e072ea9b3ff9002d12641ad1ac81377264b219d16809886c56507a128745b"
+    "src/scenes/sal/built/man.ts": "157ac28be38cf6b5c69d757071d95e872afd14906e5a919f5897673df97aad8d",
+    "src/scenes/sal/puppet/system.ts": "03c0b6a19f3c505bd4d2a4a1600eceeae36e6f38b09683313063ab03592e66d3"
   },
   "salBodymask": {
     "preset": "hand.ante",
@@ -32,19 +32,19 @@
         11.2284834444935
       ],
       "shirt": [
-        64.50640713368989,
-        15.488142080848009,
-        19.055698217018396
+        64.05981902877664,
+        15.26181855173317,
+        18.65940755094162
       ],
       "vest": [
-        50.62704191987116,
-        24.018038448541553,
-        17.03649973990218
+        50.514551869657026,
+        24.115199601761187,
+        17.006420422015733
       ],
       "handL": [
-        68.92846480505668,
-        26.20702728347635,
-        27.878224694194525
+        68.38312870284746,
+        26.138132104531355,
+        27.57323425703285
       ],
       "handR": [
         45.295861139015564,
@@ -54,9 +54,9 @@
     },
     "roughHands": {
       "handL": [
-        66.83858760280397,
-        25.15331052178639,
-        27.1035035566999
+        66.07813159180331,
+        25.103579914564605,
+        26.79730777011074
       ],
       "handR": [
         42.56561849302797,
