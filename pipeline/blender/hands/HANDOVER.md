@@ -112,3 +112,36 @@ with an odd count (121) the normal picture's PNG grows from 1.01 MB to 1.48 MB o
   A probe that finds such a fault off a file: a point of the top whose normal lies under 0.9 along the button's axis.
   STILL DIFFERS from H5: the button's length from the seat (32 to 33 px against 51), the share of px darker than
   0.75 of the median (0.09 to 0.11 against 0.02), no bright rim line (H5: 0.08 of px lighter than 1.25, ours 0.00).
+
+## The folds as slopes: dropped; the normal picture's green is turned (Dec 7, 2026, 12:30 PM MT)
+
+- The folds as slopes in the sleeve's normal picture (ruling B2694) were tried and DROPPED: the bytes fit (film
+  897,955 to 950,580 under 1,100,000; rough 517,881 to 534,997 under 700,000), the count of hollows by
+  fold_measure.py did not reach 6 per sleeve (film 4 / 3 with and without them; rough 4 / 5 or 5 / 5 at five
+  strengths). Occlusion in the roughness sheet's red gave 6 / 5 at most on rough and 5 / 2 on film. Nothing was built.
+  Why: the seat sees u 0.33 to 0.67 of the sleeve and its first 65 mm (0.075 of the picture); a slope darkens a dent
+  by 10 to 12 lum at most there, where the forearm's own shading spreads 11 lum (sd).
+- The sign of the normal picture's green: PROVEN OPPOSITE. A flat square with one round hollow through three's
+  GLTFLoader (no tangents, as the hand files), one light from above: with height_to_normal_png's picture (ny = -dy)
+  the hollow's upper wall reads 178.6 and its lower 0.0 against the flat's 137.0, which is how a bump lights; with
+  green turned over, 0.0 and 178.5. So the weave, the hem's groove and the stitches of the standing normal pictures
+  are turned over along v. NOT MENDED yet: it changes both normal sheets of all four files and wants its own sheet
+  by lot. A cell with green turned and nothing else, from the seat: the line under the hem's lowest lum rough left
+  29 -> 42, rough right 52 -> 51, film left 59 -> 63, film right 65 -> 69.
+- The thread against H5 (thread_colour.py, the same boxes): H5 thread luma 108 on cloth 75 (1.44); ours film 138 on
+  97 (1.43); ours rough 111 on 78 (1.43). The film thread is paler because the film cloth beside it is; the share
+  is the copy's. The lead has the choice (12:26 PM); no colour changed.
+- stroke-calls falling in company (rulings B2719, B2736): no code changed. The join's vite.config.ts already reads
+  it in the project `nights`, alone; `--project unit tests/hands.` puts it back in company (B1393, 5). A group is
+  read as `npx vitest run --project unit --project nights tests/hands.`.
+
+## The hem (begun Dec 7, 2026, 12:30 PM MT; ruling B2684, 3a)
+
+- The number from the seat: hem_groove.py (the groove's lowest lum by the reader's lum; its width as a line of the
+  picture cuts it, over the button's length). Pass 53's stills: film left 59, 0.23; film right 65, 0.26; rough left
+  29, 0.21; rough right 52, 0.16. The bars 32 and 0.2 (the lead's). H5's own sleeve at full size: 28, 0.13.
+- A cause found in the mesh, NOT YET TRIED from the seat: the cloth is shaded smooth over the hem's 2.2 mm step, so
+  the normals on the edge's ring (v 0.192) tilt 40 to 41 degrees toward the sleeve and those at the step's foot
+  (v 0.196) 34 to 35; their neighbours 1 to 2 and -2. In work, uncommitted: hem_flat.py (sets those two rings'
+  normals to their flat neighbours', in place, same length) and tests/hands.cuff-hem-flat.test.ts. They land only
+  if the stills from the seat move toward the bars.
