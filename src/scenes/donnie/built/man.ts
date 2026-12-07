@@ -354,7 +354,15 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       const entered = band < SHOULDERS_BAND_MOST_RAD ? enteredOf(s, k, names) : null;
       if (entered) {
         const sip = now.as === "PLAYS" && sips.has(now.name);
-        pace = { before: faceOf(lookTickBefore(s), sip ? 0 : lookOffAt(sips, entered.before)).shoulders.yaw, band, sip };
+        // Read on the pose of that step, not on the pose of the step being drawn (the lead's B2500 (2);
+        // tests/men.pacebefore, Vince's sip): on the action's later poses the faces' reader answered for the tick
+        // before it with a turn that tick never had. The step being drawn is written again after.
+        poseDrawn(entered.before);
+        root.updateMatrixWorld(true);
+        const before = faceOf(lookTickBefore(s), sip ? 0 : lookOffAt(sips, entered.before)).shoulders.yaw;
+        poseDrawn(drawn);
+        root.updateMatrixWorld(true);
+        pace = { before, band, sip };
       }
     }
     let face = o.face ?? faceOf(tick, off, pace);
