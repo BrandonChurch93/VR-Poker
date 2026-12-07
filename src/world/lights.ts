@@ -220,6 +220,8 @@ export const SAL_EYE_SCLERA_TARGET: readonly [number, number, number] = [1.06, 0
  * Lifts Donnie's eye whites to V1's target with zero new draws and zero new lights;
  * scales with `now.lamp` and drops to 0 when the lamp is out.
  */
+/** Linear diffuse radiance target `[R, G, B]` for Donnie's shade-gated sclera fill (B2262 (4)). */
+export const DONNIE_EYE_SCLERA_TARGET: readonly [number, number, number] = [0.76, 0.56, 0.40];
 export const DONNIE_EYE_SCLERA_FILL: readonly [number, number, number] = [0.33, 0.08, 0.035];
 
 const EYE_PARS_ANCHOR = "#include <lights_pars_begin>";
@@ -405,7 +407,9 @@ export const tagBuiltEyes = (
         ? VINCE_EYE_SCLERA_TARGET
         : underSal && (mat.name === "clay_eye_atlas" || mat.name === "clay_eye.001")
           ? SAL_EYE_SCLERA_TARGET
-          : null;
+          : underDonnie && mat.name === "donnie_clay_eye"
+            ? DONNIE_EYE_SCLERA_TARGET
+            : null;
     const scleraPull = underVince && mat.name === "clay_eye";
     const prevCompile = mat.onBeforeCompile;
     const prevKey = mat.customProgramCacheKey;

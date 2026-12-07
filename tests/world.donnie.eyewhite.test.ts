@@ -9,19 +9,19 @@ import { launch } from "../tools/lib/browser.mjs";
 
 type Box = readonly [number, number, number, number];
 
-// 1280x720 seat camera aimed at Donnie [0.827, 1.26, 0], tick 1260, idle, look held on player:
+// 640x360 (16:9) seat camera aimed at Donnie [0.827, 1.26, 0], tick 1260, idle, look held on player:
 const BOXES_BY_DEG: Record<string, { L_white: Box; L_lid: Box; R_white: Box; R_lid: Box }> = {
   "13.3": {
-    L_white: [497, 272, 514, 286],
-    L_lid: [500, 298, 555, 310],
-    R_white: [725, 270, 743, 284],
-    R_lid: [725, 298, 795, 310],
+    L_white: [248, 136, 257, 143],
+    L_lid: [250, 149, 277, 155],
+    R_white: [362, 135, 371, 142],
+    R_lid: [362, 149, 397, 155],
   },
   "26.3": {
-    L_white: [568, 316, 577, 323],
-    L_lid: [570, 329, 598, 336],
-    R_white: [682, 315, 691, 322],
-    R_lid: [682, 329, 718, 336],
+    L_white: [284, 158, 289, 162],
+    L_lid: [285, 164, 299, 168],
+    R_white: [341, 157, 346, 161],
+    R_lid: [341, 164, 359, 168],
   },
 };
 
@@ -41,13 +41,13 @@ describe("B2252 (1) Donnie eye whites lum >= lower lid skin (13.3 & 26.3 deg, bo
       async () => {
         const site = await frozenSite();
         const served = await serveDirs([site.dir, site.publicDir]);
-        const { browser, page } = await launch({ width: 1280, height: 720 });
+        const { browser, page } = await launch({ width: 640, height: 360 });
         try {
           await page.route("**/audio/*/voice/*.json", async (route: { fulfill: (r: Record<string, unknown>) => Promise<void> }) => {
             await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(PEAK_SOUND) });
           });
           await page.goto(
-            `${served.address}?mode=capture&preset=hand.before-draw&seed=1987&tier=${tier}&w=1280&h=720`,
+            `${served.address}?mode=capture&preset=hand.before-draw&seed=1987&tier=${tier}&w=640&h=360`,
             { waitUntil: "domcontentloaded" },
           );
           await page.waitForFunction(() => "vrPoker" in window, null, { timeout: 60_000 });
