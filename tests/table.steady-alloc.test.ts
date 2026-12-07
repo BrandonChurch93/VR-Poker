@@ -125,6 +125,29 @@
  * That the outline is the same points in the same order is held by tests/table.landing.test.ts (20,000
  * drawn sets). Headset: UNKNOWN.
  *
+ * THE NINTH ROW, the next maker by the page's built bundle (the lead's B2402, 1: "the MB that count are the
+ * browser's by your probe, and the rows in Node count what is written"): the outline of the laid thing at
+ * every place the ring search reads. lack asked footprintOf for it, which makes a list for every corner and
+ * one more for the outline, and the outline is read and dropped before the next place is read. The row counts
+ * in Node, over the same pass, the askings of footprintOf written in lack that are made: 0. SEEN FAILING
+ * (MEASURED, Dec 7, 2026) on f28aa783's letgo.ts: 3,441 calls of lack, 3,441 askings of footprintOf. The page's
+ * built bundle by the probe (not in the repo), six reads of the pass on f28aa783: footprintOf's own frame
+ * 3.15 to 3.37 MB of a pass of 13.04 to 14.14 MB. This row reads no MB. Headset: UNKNOWN.
+ *
+ * THE TENTH ROW, the second maker that read two ways on the same code (the lead's B2449, 2: "name it by its
+ * frames before any mend, row first"). Its frame: segDist's own (landing.ts), the way from a corner of one
+ * outline to an edge of another, asked twice by gapBetween for every pair of edges and by nothing else. The
+ * page's built bundle by the probe (not in the repo; headless Chrome for Testing 159.0.8154.6), the pass of
+ * the warm calls made again, MEASURED, Dec 7, 2026: on f28aa783 two of fourteen reads with the five frames a
+ * number of hyp2 comes back in at 3.60 and 5.09 MB against 1.40 to 1.70 MB on the twelve; on 71b1dae5 one of
+ * twenty-four reads with segDist's own frame at 2.25 MB (the five at 3.72 MB, the pass 13.53 MB) and the
+ * twenty-three with it at 0.00 MB (the five 1.48 to 1.81 MB), then none of thirty and one of sixty more
+ * (2.15 MB): two of 114 reads in all. Why the engine now
+ * and then keeps segDist's number in a form of its own on the heap is not proven. The row counts in Node, over
+ * the same pass, the askings of segDist written in gapBetween that are made: 0. SEEN FAILING on 71b1dae5's
+ * landing.ts: 6,326 calls of gapBetween, 350,650 askings of segDist. This row reads no MB, and a
+ * reading that falls on one read in twenty or fewer is not one a row here can hold. Headset: UNKNOWN.
+ *
  * WHICH READING THE BARS OF THE THIRD AND FOURTH ROWS STAND ON (the lead's B2320, 3: "say in that row which
  * reading the bar stands on and why"): this file's own, which is the bundle made by esbuild, run here with the
  * counters in, over one pass of the calls made again after the set-up. They do not stand on the probe under
@@ -195,6 +218,12 @@ const HULL = "hullOf";
 const IN_HULL: Counted = { file: /src[\\/]scenes[\\/]table[\\/]landing\.ts$/, fn: HULL };
 /** A quarter of the 6.62 MB it made in Node in its own frame and in all it started over one pass of the warm calls made again (see the head). */
 const HULL_BAR = 1.56;
+/** What is counted in the ninth: letgo.ts, inside lack, and where lack asks footprintOf by name. */
+const IN_LACK_FOOT: Counted = { file: /src[\\/]scenes[\\/]table[\\/]letgo\.ts$/, fn: LACK, asks: "footprintOf" };
+/** The gap between two outlines, landing.ts. */
+const GAP = "gapBetween";
+/** What is counted in the tenth: landing.ts, inside gapBetween, and where it asks segDist by name. */
+const IN_GAP_SEG: Counted = { file: /src[\\/]scenes[\\/]table[\\/]landing\.ts$/, fn: GAP, asks: "segDist" };
 /** The frames a number of hyp2 comes back in: hyp2 itself (hyp.ts), and the four that ask it over and over under the warm pass (landing.ts, letgo.ts). */
 const BOXED = ["hyp2", "segDist", "gapBetween", "depthBetween", "shortOfGap"] as const;
 /** A quarter of the 10.24 MB those frames made over one pass of the warm calls made again (see the head). */
@@ -509,6 +538,45 @@ describe("what changedSince makes on a tick (things.ts; the lead's B2023, 4)", (
       expect(tally.calls, `calls of ${FAR} in the pass (the count counts)`).toBeGreaterThanOrEqual(asked);
       expect(tally.asks, `askings of hyp2 written in ${FAR} over ${tally.calls} calls`).toBe(0);
       expect(tally.arrays + tally.empty + tally.objects, `lists and objects written in ${FAR}`).toBe(0);
+    } finally {
+      b.remove();
+    }
+  });
+
+  it(`night.first of seed ${SEED}, the warm pass's calls made again after the set-up: ${LACK} asks footprintOf 0 times for the laid thing's outline`, async () => {
+    const tally: Tally = { calls: 0, arrays: 0, objects: 0, pushes: 0, empty: 0, asks: 0 };
+    (globalThis as unknown as { __tableAlloc: Tally }).__tableAlloc = tally;
+    const b = await bundled(IN_LACK_FOOT);
+    try {
+      expect(b.counted, `functions named ${LACK} found in letgo.ts`).toBe(1);
+      const night = b.startNight({ preset: "night.first", seed: SEED, autoplay: true, mode: "capture" });
+      const again = b.warmCallsAgain(night.engine.world.things, night.engine.ctx.clock);
+      tally.calls = tally.arrays = tally.objects = tally.pushes = tally.empty = tally.asks = 0;
+      const asked = again();
+      console.log(`MEASURED night.first, seed ${SEED}, one pass of the warm calls made again after the set-up: ${asked} free-place calls, ${LACK} called ${tally.calls} times; it asked footprintOf ${tally.asks} times (the bar: 0). No MB are read by this row (see the head). Headset: UNKNOWN.`);
+      expect(asked, "free-place calls in the pass (6 things, 4 places, 2 rooms)").toBe(48);
+      expect(tally.calls, `calls of ${LACK} in the pass (the count counts)`).toBeGreaterThanOrEqual(asked);
+      expect(tally.asks, `askings of footprintOf made in ${LACK} over ${tally.calls} calls`).toBe(0);
+    } finally {
+      b.remove();
+    }
+  });
+
+  it(`night.first of seed ${SEED}, the warm pass's calls made again after the set-up: ${GAP} asks segDist 0 times where it is written`, async () => {
+    const tally: Tally = { calls: 0, arrays: 0, objects: 0, pushes: 0, empty: 0, asks: 0 };
+    (globalThis as unknown as { __tableAlloc: Tally }).__tableAlloc = tally;
+    const b = await bundled(IN_GAP_SEG);
+    try {
+      expect(b.counted, `functions named ${GAP} found in landing.ts`).toBe(1);
+      const night = b.startNight({ preset: "night.first", seed: SEED, autoplay: true, mode: "capture" });
+      const again = b.warmCallsAgain(night.engine.world.things, night.engine.ctx.clock);
+      tally.calls = tally.arrays = tally.objects = tally.pushes = tally.empty = tally.asks = 0;
+      const asked = again();
+      console.log(`MEASURED night.first, seed ${SEED}, one pass of the warm calls made again after the set-up: ${asked} free-place calls, ${GAP} called ${tally.calls} times; where it is written it asked segDist ${tally.asks} times (the bar: 0) and made ${tally.arrays + tally.empty} lists and ${tally.objects} objects. No MB are read by this row (see the head). Headset: UNKNOWN.`);
+      expect(asked, "free-place calls in the pass (6 things, 4 places, 2 rooms)").toBe(48);
+      expect(tally.calls, `calls of ${GAP} in the pass (the count counts)`).toBeGreaterThanOrEqual(asked);
+      expect(tally.asks, `askings of segDist written in ${GAP} over ${tally.calls} calls`).toBe(0);
+      expect(tally.arrays + tally.empty + tally.objects, `lists and objects written in ${GAP}`).toBe(0);
     } finally {
       b.remove();
     }
