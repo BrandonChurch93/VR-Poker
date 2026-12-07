@@ -91,10 +91,11 @@
     7549
    ],
    [
-    7632,
+    8721,
     9163
    ]
   ],
+  "liningRowsNote": "rough: the rows 7632 to 8721 (his 'lining') stay. Inside the mouth's box they are 46 triangles along the lip line (y -90.6 to -88.2 mm, z 21.5 to 31.4), none of them reaching from the upper lip to the lower (jawOpen's step differs by under 8 mm across each), in the skin's own colour; they close two slits in the lips' skin (a ring of 20 points in the upper lip, a chain of 16 in the lower). With them out (865d2b251) the lower lip had a slit about 1 mm wide between the points 486-6478-487 and 2800-2788-2781, and the line of sight went through it at 30 degrees down (tests/scene.donnie.mouth-neck.test.ts, 1 to 4 px on cb55ff3e2). Only the bag's rows go.",
   "dropNodes": [
    "mouth"
   ],
