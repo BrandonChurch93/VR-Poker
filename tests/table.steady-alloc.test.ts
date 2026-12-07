@@ -160,11 +160,24 @@
  * 0.63 MB, groundAt's 0.26 to 0.43 MB, footprintOf's 0.76 to 1.05 MB and roundPoly's 0.45 to 0.71 MB (both
  * asked by others too), of a pass of 10.96 to 13.20 MB. These rows read no MB. Headset: UNKNOWN.
  *
+ * THE THIRTEENTH ROW, the largest maker left in the pass by the page's built bundle: the function letGoShortAt
+ * gives back, in its own frame and in hyp2 asked from it. The page's built bundle by the probe (not in the
+ * repo), 100 reads of the pass on 0e5b7d2e: 9.28 to 10.41 MB, of them 1.02 to 1.36 MB in that function's own
+ * frame and 0.34 to 0.61 MB in hyp2 asked from it. By the sizes of V8's samples in that frame (one read): 163
+ * of 12 bytes, a number each, and 100 of 20 bytes, the object a walk with `for ... of` makes at every step
+ * where the engine has not made the code fast. It walked the outline's corners so at every place, asking
+ * hyp2 at each corner and taking the same sum twice at each. The row counts in Node, over the same pass,
+ * inside letGoShortAt and the function it gives back: the walks started with `for ... of`, 0; and hyp2's
+ * askings, at most 6.4 a place read (half of what it asked before; what is left is one for the place and
+ * one for each thing that stands near where the thing may fall). SEEN FAILING on 0e5b7d2e's letgo.ts: 39
+ * calls of letGoShortAt, 2,014 places read, 1,995 walks, hyp2 asked 25,947 times (12.9 a place). This row
+ * reads no MB. Headset: UNKNOWN.
+ *
  * THE LAST ROW, what this file's own worker holds. Every row above makes the night's engine in one file and
  * loads it, and a file once loaded is never let go. The last row reads the heap in use when the rows above
  * are done: under half of the heap Node gives a process here (v8's heap_size_limit; 2,096 MB on this
  * machine). It reads the whole file and fails when run by itself. SEEN FAILING (MEASURED, Dec 7, 2026) on
- * e1cef6b8, the files loaded through Vitest's own runner: the heap in use after each of the twelve rows 173,
+ * e1cef6b8, the files loaded through Vitest's own runner: the heap in use after each of the twelve rows it had then, 173,
  * 387, 490, 646, 814, 961, 1,118, 1,290, 1,436, 1,603, 1,762 and 1,898 MB, about 155 MB a row; and on a merge
  * of e1cef6b8 with the join's b8784816 (never pushed), where the one file is larger, the worker died in the
  * twelfth row both times it was run: "FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap
@@ -199,7 +212,7 @@ const req = createRequire(import.meta.url);
 /** The one files this worker has loaded: each row above the last loads one. */
 let loaded = 0;
 /** The rows above the last. */
-const ROWS_ABOVE = 12;
+const ROWS_ABOVE = 13;
 const TICKS = 7200;
 const SEED = 2;
 const FN = "changedSince";
@@ -219,9 +232,13 @@ const EMPTY_A_CALL = 4;
 /** A quarter of the 5.44 MB it made in its own frame over one pass of the warm calls made again (see the head). */
 const RINGS_BAR = 1.36;
 
-interface Tally { calls: number; arrays: number; objects: number; pushes: number; empty: number; asks: number }
-/** `asks`: a function's name; where it is asked by that name inside `fn` is counted too (only when given). */
-interface Counted { file: RegExp; fn: string; asks?: string }
+interface Tally { calls: number; arrays: number; objects: number; pushes: number; empty: number; asks: number; walks?: number; inner?: number }
+/**
+ * `asks`: a function's name; where it is asked by that name inside `fn` is counted too (only when given).
+ * `walks`: the walks started with `for ... of` inside `fn` are counted, and the calls of the functions with a
+ * body of their own written inside `fn` (`inner`; only when given).
+ */
+interface Counted { file: RegExp; fn: string; asks?: string; walks?: true }
 /** What is counted in the first two rows: things.ts, inside changedSince. */
 const IN_CHANGED: Counted = { file: /src[\\/]scenes[\\/]table[\\/]things\.ts$/, fn: FN };
 /** What is counted in the third: letgo.ts, inside freeBesideStanding. */
@@ -259,8 +276,12 @@ const IN_GAP_SEG: Counted = { file: /src[\\/]scenes[\\/]table[\\/]landing\.ts$/,
 /** What says how far a thing is short of lying at a place, letgo.ts: letGoShortAt and the function it gives back. */
 const SHORT = "letGoShortAt";
 /** What is counted in the eleventh: letgo.ts, inside letGoShortAt, and where reachOf, then groundAt, is asked by name there. */
+/** hyp2's askings at one place the function letGoShortAt gives back reads, at the most: half of the 12.9 it asked before (see the head, the thirteenth row). */
+const SHORT_HYP_A_PLACE = 6.4;
 const IN_SHORT_REACH: Counted = { file: /src[\\/]scenes[\\/]table[\\/]letgo\.ts$/, fn: SHORT, asks: "reachOf" };
 const IN_SHORT_GROUND: Counted = { file: /src[\\/]scenes[\\/]table[\\/]letgo\.ts$/, fn: SHORT, asks: "groundAt" };
+/** What is counted in the thirteenth: letgo.ts, inside letGoShortAt: the walks started with `for ... of`, the calls of the function it gives back, and where hyp2 is asked by name. */
+const IN_SHORT_WALKS: Counted = { file: /src[\\/]scenes[\\/]table[\\/]letgo\.ts$/, fn: SHORT, asks: "hyp2", walks: true };
 /** The frames a number of hyp2 comes back in: hyp2 itself (hyp.ts), and the four that ask it over and over under the warm pass (landing.ts, letgo.ts). */
 const BOXED = ["hyp2", "segDist", "gapBetween", "depthBetween", "shortOfGap"] as const;
 /** A quarter of the 10.24 MB those frames made over one pass of the warm calls made again (see the head). */
@@ -307,6 +328,11 @@ const bundled = async (within: Counted = IN_CHANGED): Promise<Made & { counted: 
             else if (node.type === "ObjectExpression" || node.type === "NewExpression") wrap("objects");
             else if (node.type === "CallExpression" && node.callee?.type === "MemberExpression" && !node.callee.computed && node.callee.property?.name === "push") wrap("pushes");
             else if (within.asks && node.type === "CallExpression" && node.callee?.type === "Identifier" && node.callee.name === within.asks) wrap("asks");
+            if (within.walks && node.type === "ForOfStatement") {
+              ms.prependLeft(node.right.start, "(globalThis.__tableAlloc.walks++,(");
+              ms.appendRight(node.right.end, "))");
+            }
+            if (within.walks && (node.type === "ArrowFunctionExpression" || node.type === "FunctionExpression") && node.body?.type === "BlockStatement") ms.appendRight(node.body.start + 1, "globalThis.__tableAlloc.inner++;");
           },
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           leave(node: any) {
@@ -626,17 +652,17 @@ describe("what changedSince makes on a tick (things.ts; the lead's B2023, 4)", (
   });
 
   // The eleventh row's two counts, each in a bundle of its own (the counters name one function asked).
-  const shortAsks = async (within: Counted): Promise<{ asked: number; calls: number; asks: number }> => {
-    const tally: Tally = { calls: 0, arrays: 0, objects: 0, pushes: 0, empty: 0, asks: 0 };
+  const shortAsks = async (within: Counted): Promise<{ asked: number; calls: number; asks: number; walks: number; inner: number }> => {
+    const tally: Tally = { calls: 0, arrays: 0, objects: 0, pushes: 0, empty: 0, asks: 0, walks: 0, inner: 0 };
     (globalThis as unknown as { __tableAlloc: Tally }).__tableAlloc = tally;
     const b = await bundled(within);
     try {
       expect(b.counted, `functions named ${SHORT} found in letgo.ts`).toBe(1);
       const night = b.startNight({ preset: "night.first", seed: SEED, autoplay: true, mode: "capture" });
       const again = b.warmCallsAgain(night.engine.world.things, night.engine.ctx.clock);
-      tally.calls = tally.arrays = tally.objects = tally.pushes = tally.empty = tally.asks = 0;
+      tally.calls = tally.arrays = tally.objects = tally.pushes = tally.empty = tally.asks = tally.walks = tally.inner = 0;
       const asked = again();
-      return { asked, calls: tally.calls, asks: tally.asks };
+      return { asked, calls: tally.calls, asks: tally.asks, walks: tally.walks ?? 0, inner: tally.inner ?? 0 };
     } finally {
       b.remove();
     }
@@ -656,6 +682,16 @@ describe("what changedSince makes on a tick (things.ts; the lead's B2023, 4)", (
     expect(ground.asked, "free-place calls in the pass (6 things, 4 places, 2 rooms)").toBe(48);
     expect(ground.calls, `calls of ${SHORT} in the pass (the count counts)`).toBeGreaterThan(0);
     expect(ground.asks, `askings of groundAt inside ${SHORT} over ${ground.calls} calls`).toBe(0);
+  });
+
+  it(`night.first of seed ${SEED}, the warm pass's calls made again after the set-up: what ${SHORT} gives back starts no walk with for...of and asks hyp2 at most ${SHORT_HYP_A_PLACE} times a place`, async () => {
+    const got = await shortAsks(IN_SHORT_WALKS);
+    console.log(`MEASURED night.first, seed ${SEED}, one pass of the warm calls made again after the set-up: ${got.asked} free-place calls, ${SHORT} called ${got.calls} times and the function it gives back ${got.inner} times; inside them ${got.walks} walks were started with for...of (the bar: 0) and hyp2 was asked ${got.asks} times (${(got.asks / Math.max(1, got.inner)).toFixed(1)} a place; the bar: at most ${SHORT_HYP_A_PLACE}). No MB are read by this row (see the head). Headset: UNKNOWN.`);
+    expect(got.asked, "free-place calls in the pass (6 things, 4 places, 2 rooms)").toBe(48);
+    expect(got.calls, `calls of ${SHORT} in the pass (the count counts)`).toBeGreaterThan(0);
+    expect(got.inner, `calls of the function ${SHORT} gives back (the count counts)`).toBeGreaterThan(got.calls);
+    expect(got.walks, `walks started with for...of inside ${SHORT} and the function it gives back`).toBe(0);
+    expect(got.asks, `askings of hyp2 inside ${SHORT} and the function it gives back over ${got.inner} places`).toBeLessThanOrEqual(SHORT_HYP_A_PLACE * got.inner);
   });
 
   it(`night.first of seed ${SEED}, the warm pass's calls made again after the set-up: ${HULL} writes no list and no push, and makes under ${HULL_BAR} MB in its own frame and in all it starts`, async () => {
