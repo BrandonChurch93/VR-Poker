@@ -7,7 +7,9 @@
 //
 // The rows: the ten orders that left so in the ten nights (the head looking round) and in three of the thirteen
 // (the head still), each by its seed, the plate read on the tick the order leaves, on each tick of the 180, and
-// 180 ticks on; and the lighter of seed 93, which the guard takes off: its word stays TABLE'S FULL.
+// 180 ticks on; and the orders the guard takes off, whose word stays TABLE'S FULL: seed 88's hairspray and seed
+// 168's darts (the lead's B2106 (2), Dec 6, 2026). Until the join's next20 the guard's order was seed 93's lighter;
+// that night now serves it (its row below pins what the night gives now).
 //
 // BY EAR (the lead's rulings B1549, 3 and 4, and B1602, 2, Dec 6, 2026). G1.02, Sal's line for a Buy without the
 // money, is "plain" in script/moments.json: it is said again once its lockout (config.talk.lockoutSeconds, 9,000
@@ -88,7 +90,9 @@ const EAR_MOMENT = "G1.m02";
  * every order that left unserved. With `only`, those presses of Buy and no other. `earTicks`: for how many ticks
  * from the tick an order left the lines of G1.m02 that begin are kept.
  */
-const playNight = (seed: number, sweep: boolean, upTo: number, only?: readonly { tick: number; item: ShopItemId }[], earTicks = PLATE_TICKS): Left[] => {
+/** What else a night gave, for a row that asks: the orders served, the guard's orders, the last tick, whether it was over. */
+interface Tally { served: { item: ShopItemId; pressed: number; served: number }[]; byTheGuard: number; lastTick: number; over: boolean }
+const playNight = (seed: number, sweep: boolean, upTo: number, only?: readonly { tick: number; item: ShopItemId }[], earTicks = PLATE_TICKS, tally?: Tally): Left[] => {
   const items = SHOP_ITEMS.map((i) => i.id);
   const night = startNight({ preset: "night.later", seed, autoplay: true });
   const w = night.engine.world;
@@ -128,6 +132,7 @@ const playNight = (seed: number, sweep: boolean, upTo: number, only?: readonly {
     for (const [orderId, row] of seen) {
       if (inQueue.has(orderId)) continue;
       seen.delete(orderId);
+      if (row.phase === "sliding") tally?.served.push({ item: row.item, pressed: row.pressed, served: tick });
       if (row.phase === "sliding" || w.game.over || w.game.view?.nightOver === true) continue;
       const left: Left = {
         item: row.item,
@@ -166,6 +171,11 @@ const playNight = (seed: number, sweep: boolean, upTo: number, only?: readonly {
       if (now === row.word) row.ticksSaid += 1;
       else row.after = now;
     }
+  }
+  if (tally) {
+    tally.byTheGuard = shop.fullOrders.length;
+    tally.lastTick = w.tick - night.startTick;
+    tally.over = Boolean(w.game.over);
   }
   console.log(stands.say(`seed ${seed}'s night to tick ${w.tick - night.startTick}, ${sweep ? "the head looking round" : "the head still"}${only ? ", the presses made up" : ""} (tests/shop.nomoney.test.ts)`));
   return out;
@@ -252,18 +262,58 @@ describe("the ten orders that left for want of dollars, by their seeds: the plat
     }, 60_000);
   }
 
-  // Until the lead's ruling B1650 (4) the guard took it off on tick 30,347, 1,275 ticks sooner: an order's clock no
-  // longer runs on the ticks of a level-1 line or a deal, for it or for the orders before it. That made it 31,622;
-  // with G1.02 plain (B1549, 3) the night's second G1.02 shifts it 84 ticks more, to 31,706.
-  it(`seed 93 of the thirteen nights: the lighter pressed on 26,131 is taken off by the guard on 31,706: the plate says TABLE'S FULL on that tick and for ${PLATE_TICKS} ticks, then BUY, and never NO MONEY`, () => {
+  // SEED 93 (the lead's B2106 (2), Dec 6, 2026). Until the join's next20 the guard took this night's lighter off
+  // on tick 31,706 (30,347 before the lead's B1650 (4), 31,622 before G1.02 was plain, B1549 (3)). From the join's
+  // merge 0680037f of the table's 1e041168 on (the joiner's halving, 9:42 PM MT) the lighter is served and the
+  // night is over before that tick. The row pins what the night gives now; the guard's case is read on seeds 88
+  // and 168 below.
+  it("seed 93 of the thirteen nights: the lighter pressed on 26,131 is served on 26,534; the night is over on 27,746 with 28 orders served, none left unserved and none taken off by the guard", () => {
     expect(said, "list read").toMatch(/THE LIST READ/);
-    const got = playNight(93, false, 31706 + PLATE_TICKS + 2);
-    console.log(`MEASURED seed 93 of the thirteen nights, the orders that left unserved: ${got.map((o) => `${o.item} pressed ${o.pressed}, left ${o.left} by ${o.by} with ${o.dollars} dollars against ${o.price}, events ${o.events.join(",") || "none"}; the plate ${o.word} for ${o.ticksSaid} ticks, then ${o.after}; the engine's plate apart on ${o.apart} ticks`).join(" | ")}`);
-    expect(got.map(({ item, pressed, left, dollars, price, by }) => ({ item, pressed, left, dollars, price, by }))).toEqual([{ item: "lighter", pressed: 26131, left: 31706, dollars: 0, price: 10, by: "guard" }]);
-    expect(got[0].events, "no event of the shop's on that tick").toEqual([]);
-    expect([got[0].word, got[0].ticksSaid, got[0].after]).toEqual(["TABLE'S FULL", PLATE_TICKS, "BUY"]);
-    expect(got[0].apart).toBe(0);
+    const tally: Tally = { served: [], byTheGuard: -1, lastTick: -1, over: false };
+    const got = playNight(93, false, 31706 + PLATE_TICKS + 2, undefined, PLATE_TICKS, tally);
+    console.log(`MEASURED seed 93 of the thirteen nights to tick ${tally.lastTick} (over ${tally.over}): served ${tally.served.length}, the lighter ${tally.served.filter((o) => o.item === "lighter").map((o) => `pressed ${o.pressed} served ${o.served}`).join(", ")}; left unserved ${got.length}; by the guard ${tally.byTheGuard}`);
+    expect(got.map(({ item, pressed, left, by }) => ({ item, pressed, left, by })), "orders that left unserved").toEqual([]);
+    expect(tally.served.filter((o) => o.pressed === 26131), "the order pressed on 26,131").toEqual([{ item: "lighter", pressed: 26131, served: 26534 }]);
+    expect({ served: tally.served.length, byTheGuard: tally.byTheGuard, lastTick: tally.lastTick, over: tally.over }).toEqual({ served: 28, byTheGuard: 0, lastTick: 27746, over: true });
   }, 60_000);
+
+  // THE GUARD'S CASE (B2106 (2)): an order taken off a full table. Found by playing seeds 11 to 200 with the head
+  // still (190 nights, the guard takes an order off in six: 24, 88, 122, 146, 163, 168). Seed 88's hairspray is
+  // the plain one: he holds 120 dollars against a price of 20 when it goes, so dollars are not in it. Two orders
+  // leave for want of dollars before it in that night and are read here too. Seed 168 is the short night: one order.
+  const GUARD: { seed: number; why: string; left: { item: ShopItemId; pressed: number; left: number; dollars: number; price: number; by: "short" | "guard" }[] }[] = [
+    {
+      seed: 88,
+      why: "with 120 dollars against 20",
+      left: [
+        { item: "hairspray", pressed: 14731, left: 17699, dollars: 0, price: 20, by: "short" },
+        { item: "boombox", pressed: 19831, left: 21685, dollars: 30, price: 50, by: "short" },
+        { item: "hairspray", pressed: 25531, left: 32828, dollars: 120, price: 20, by: "guard" },
+      ],
+    },
+    { seed: 168, why: "the night's one unserved order", left: [{ item: "darts", pressed: 5431, left: 9541, dollars: 0, price: 20, by: "guard" }] },
+  ];
+  for (const night of GUARD) {
+    const last = night.left[night.left.length - 1];
+    it(`seed ${night.seed}, the head still: the ${last.item} pressed on ${last.pressed} is taken off by the guard on ${last.left} (${night.why}): the plate says TABLE'S FULL on that tick and for ${PLATE_TICKS} ticks, then BUY, and never NO MONEY${night.left.length > 1 ? `; the ${night.left.length - 1} orders that left for want of dollars before it say NO MONEY` : ""}`, () => {
+      expect(said, "list read").toMatch(/THE LIST READ/);
+      const got = playNight(night.seed, false, last.left + PLATE_TICKS + 2);
+      console.log(`MEASURED seed ${night.seed}, the head still, the orders that left unserved: ${got.map((o) => `${o.item} pressed ${o.pressed}, left ${o.left} by ${o.by} with ${o.dollars} dollars against ${o.price}, events ${o.events.join(",") || "none"}; the plate ${o.word} for ${o.ticksSaid} ticks, then ${o.after}; the engine's plate apart on ${o.apart} ticks`).join(" | ")}`);
+      expect(got.map(({ item, pressed, left, dollars, price, by }) => ({ item, pressed, left, dollars, price, by }))).toEqual(night.left);
+      for (const o of got) {
+        if (o.by === "guard") {
+          expect(o.events, `${o.item}: no event of the shop's on the tick the guard took it off`).toEqual([]);
+          expect([o.word, o.ticksSaid, o.after], `${o.item}: the plate from the tick the guard took it off`).toEqual(["TABLE'S FULL", PLATE_TICKS, "BUY"]);
+        } else {
+          expect(o.events, `${o.item}: the shop's events on the tick it left`).toContain("buy.short");
+          expect(o.dollars, `${o.item}: his dollars under the price`).toBeLessThan(o.price);
+          expect([o.word, o.ticksSaid, o.after], `${o.item}: the plate from the tick it left`).toEqual(["NO MONEY", PLATE_TICKS, "BUY"]);
+        }
+        expect(o.apart, `${o.item}: ticks the engine's plate and the world's differ`).toBe(0);
+      }
+      expect(got.filter((o) => o.by === "guard").length, "orders the guard took off").toBe(1);
+    }, 60_000);
+  }
 });
 
 describe("by ear: an order lost for dollars inside G1.02's lockout begins no line (B1549, 4; B1602, 2b), the list read", () => {
