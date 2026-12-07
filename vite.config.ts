@@ -40,6 +40,7 @@ const BROWSER_TESTS = [
   "tests/livesound.browser.test.ts",
   "tests/page.contextlost.test.ts",
   "tests/page.opaquesort.test.ts",
+  "tests/page.prebake.test.ts",
   "tests/page.seatpress.test.ts",
   "tests/page.settier.test.ts",
   "tests/page.soundlist.test.ts",

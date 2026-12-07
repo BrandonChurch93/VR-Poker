@@ -8,6 +8,7 @@ import { buildSystems, drawSystems } from "../core/engine";
 import { STAND_IN_COLOUR, STAND_IN_MARK, markStandIn, standInsSeen } from "../core/parts";
 import type { Ctx, FrameInfo, Stage, System, World } from "../core/world";
 import { useFilesTimer } from "../scenes/sal/puppet/limit";
+import { preloadBakedPictures } from "../world/baked";
 import { eyesFovDegrees, gameViews, type ViewNumbers } from "./views";
 
 export interface GameScene {
@@ -57,6 +58,7 @@ export const buildGameScene = async (systems: readonly System[], ctx: Ctx, tier:
   const stage: Stage = { root, scene, camera, tier, standIn: (partId, object) => markStandIn(partId, object) };
   // The page's own timer for the limit on the men's built files (B208, 3a): the men's code reads no wall clock itself.
   useFilesTimer((ms, fire) => void setTimeout(fire, ms));
+  await preloadBakedPictures(tier);
   await buildSystems(systems, stage, ctx);
 
   // The player's hands are drawn by the hands' own system (src/hands, in every night's list of
