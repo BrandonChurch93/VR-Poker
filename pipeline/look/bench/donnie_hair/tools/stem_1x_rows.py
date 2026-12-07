@@ -12,7 +12,8 @@ last out less the mean lum of the far px; mean and middle over the lines, the li
 STB (the rim under the foot): on each column x of the box the foot is the lowest hair px with 2 hair px above it whose px --far's first to last below are all
 skin: mean lum of the near px below less the far px below; mean and middle over the columns, the columns read, the mean lum 1 to 3 px below the foot.
 STN (the length): the lowest line of the box that has a span of 3 px or more (the foot's line y), and the same less his file's.
-No bar is set here.
+--footWithin n (added after the first reading): STB reads only the columns whose lowest hair px lies within n px of the foot's line (STN's), so the slanted
+back edge by the ear is left out. No bar is set here.
 """
 import sys, os, json, argparse, hashlib
 import numpy as np
@@ -37,6 +38,7 @@ def read(path, box, a):
         yb = y0 + int(iy[-1]) + 2
         if yb + f1 < L.shape[0] and skin[yb + f0:yb + f1 + 1, x].all():
             foot.append((x, yb, float(L[yb + n0:yb + n1 + 1, x].mean()), float(L[yb + f0:yb + f1 + 1, x].mean()), float(L[yb + 1:yb + 4, x].mean())))
+    if a.footWithin is not None and footY is not None: foot = [f for f in foot if abs(f[1] - footY) <= a.footWithin]      # only the columns that end at the foot itself, not at the slanted back edge by the ear
     s = np.array(span); fr = np.array(front) if front else np.zeros((0, 4)); ft = np.array(foot) if foot else np.zeros((0, 5)); r2 = lambda v: round(float(v), 2)
     return {'still': os.path.basename(path), 'stillSha256': hashlib.sha256(open(path, 'rb').read()).hexdigest(),
             'STL': {'spanPx': int(len(s)), 'lum_mean': r2(s.mean()) if len(s) else None, 'lum_middle': r2(np.median(s)) if len(s) else None, 'shareUnderLum20': round(float((s < 20).mean()), 4) if len(s) else None, 'shareOverLum40': round(float((s > 40).mean()), 4) if len(s) else None},
@@ -49,8 +51,8 @@ def read(path, box, a):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--stills', required=True); ap.add_argument('--box', required=True); ap.add_argument('--hairLum', type=float, default=60)
-    ap.add_argument('--near', default='1,2'); ap.add_argument('--far', default='5,9'); ap.add_argument('--json'); a = ap.parse_args(); box = [int(v) for v in a.box.split(',')]; a.near = [int(v) for v in a.near.split(',')]; a.far = [int(v) for v in a.far.split(',')]
-    out = {'tool': 'pipeline/look/bench/donnie_hair/tools/stem_1x_rows.py', 'box': box, 'hairPx': 'lum under %g' % a.hairLum, 'skinPx': 'red over 110, red less blue over 30, green over 90', 'nearPxOut': a.near, 'farPxOut': a.far, 'stills': {}}
+    ap.add_argument('--near', default='1,2'); ap.add_argument('--far', default='5,9'); ap.add_argument('--footWithin', type=int); ap.add_argument('--json'); a = ap.parse_args(); box = [int(v) for v in a.box.split(',')]; a.near = [int(v) for v in a.near.split(',')]; a.far = [int(v) for v in a.far.split(',')]
+    out = {'tool': 'pipeline/look/bench/donnie_hair/tools/stem_1x_rows.py', 'box': box, 'hairPx': 'lum under %g' % a.hairLum, 'skinPx': 'red over 110, red less blue over 30, green over 90', 'nearPxOut': a.near, 'farPxOut': a.far, 'footWithin': a.footWithin, 'stills': {}}
     for kv in a.stills.split(','):
         n, p = kv.split('=', 1); s = read(p, box, a); out['stills'][n] = s
     hy = out['stills'].get('his', {}).get('STN', {}).get('footsLineY')
