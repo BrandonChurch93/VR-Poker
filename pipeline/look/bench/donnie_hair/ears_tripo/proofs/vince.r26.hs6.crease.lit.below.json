@@ -1,0 +1,54 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/still_box_steps.py",
+ "box_x0_y0_x1_y1": [
+  1004,
+  562,
+  1018,
+  574
+ ],
+ "over": 4.0,
+ "stills": {
+  "his": {
+   "still": "his.rough.x3.rest.rest.png",
+   "stillSha256": "b21eed40c7d11efa00ae879888e173057e12447ee6beb5e9b2713bc91bf58c4a",
+   "px": 168,
+   "largestStep": 38.0,
+   "meanStep": 8.26,
+   "pxOver": 81,
+   "pxOverBox_x0_y0_x1_y1": [
+    1004,
+    562,
+    1017,
+    573
+   ]
+  },
+  "hs6": {
+   "still": "hs6.rough.x3.rest.rest.png",
+   "stillSha256": "289d88439aaabf30b17bb5fbc6f2e6d5af9b9982a0a11e7aa3e45ffe09ded91b",
+   "px": 168,
+   "largestStep": 96.0,
+   "meanStep": 13.2,
+   "pxOver": 109,
+   "pxOverBox_x0_y0_x1_y1": [
+    1004,
+    562,
+    1017,
+    573
+   ]
+  },
+  "hs6f": {
+   "still": "hs6f.rough.x3.rest.rest.png",
+   "stillSha256": "b93f1634efb8e36fd0cbe263da619f672aa1163c740e833a07337718070b3e02",
+   "px": 168,
+   "largestStep": 96.0,
+   "meanStep": 15.17,
+   "pxOver": 107,
+   "pxOverBox_x0_y0_x1_y1": [
+    1004,
+    562,
+    1017,
+    573
+   ]
+  }
+ }
+}

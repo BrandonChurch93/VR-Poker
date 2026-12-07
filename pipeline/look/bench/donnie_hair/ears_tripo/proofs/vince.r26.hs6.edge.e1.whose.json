@@ -1,0 +1,143 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/dent_px_whose.py",
+ "head": "hs6.glb",
+ "headSha256": "38c78a03cc45ec5a16b0b1d9a9789f869c06745eafabea5ec4f0fba9706692cd",
+ "headBytes": 3534928,
+ "still": "hs6.rough.x1.rest.rest.png",
+ "stillSha256": "1d6cdf55ff084b8322f59e711eed043225335ffe98ab7da7d8fc75a9380b6208",
+ "box": [
+  309,
+  359,
+  343,
+  384
+ ],
+ "body": null,
+ "draw": "head",
+ "primitive": 0,
+ "material": "clay_head",
+ "pictures": {
+  "colour": {
+   "name": "his_colour",
+   "size": [
+    1024,
+    1024
+   ],
+   "coordinateSet": 0
+  },
+  "normal": {
+   "name": "his_normal",
+   "size": [
+    1024,
+    1024
+   ],
+   "coordinateSet": 0
+  },
+  "roughness": {
+   "name": "his_roughness_one_number",
+   "size": [
+    4,
+    4
+   ],
+   "coordinateSet": 1,
+   "factor": 1
+  }
+ },
+ "lumpPx": 10,
+ "pxOnNoRowOfTheMesh": 0,
+ "pxByKindOfRow": {
+  "hairAndSkin": 1,
+  "allSkin": 2,
+  "allHair": 7
+ },
+ "rowsHoldingThem": 7,
+ "rows": [
+  {
+   "row": 4982,
+   "px": 3,
+   "points": [
+    4056,
+    7421,
+    4039
+   ],
+   "pointsPart": [
+    6,
+    6,
+    6
+   ],
+   "kind": "allHair",
+   "colourTexelBox": [
+    861,
+    481,
+    877,
+    507
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    101.7,
+    44.3,
+    36.3
+   ],
+   "colourTexelMeanRgb": [
+    36.3,
+    27.7,
+    38.3
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    93.0,
+    114.7,
+    242.3
+   ]
+  },
+  {
+   "row": 5763,
+   "px": 2,
+   "points": [
+    4039,
+    4031,
+    4057
+   ],
+   "pointsPart": [
+    6,
+    6,
+    6
+   ],
+   "kind": "allHair",
+   "colourTexelBox": [
+    875,
+    479,
+    887,
+    497
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    131.0,
+    66.0,
+    56.5
+   ],
+   "colourTexelMeanRgb": [
+    35.0,
+    23.0,
+    34.0
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    91.0,
+    176.0,
+    238.0
+   ]
+  }
+ ]
+}

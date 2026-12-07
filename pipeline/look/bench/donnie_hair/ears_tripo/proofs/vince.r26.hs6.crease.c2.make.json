@@ -1,0 +1,287 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/dent_px_whose.py",
+ "head": "hs6.glb",
+ "headSha256": "38c78a03cc45ec5a16b0b1d9a9789f869c06745eafabea5ec4f0fba9706692cd",
+ "headBytes": 3534928,
+ "still": "hs6.rough.x3.rest.rest.png",
+ "stillSha256": "289d88439aaabf30b17bb5fbc6f2e6d5af9b9982a0a11e7aa3e45ffe09ded91b",
+ "box": [
+  960,
+  535,
+  1075,
+  600
+ ],
+ "body": "1005,555,1018,572",
+ "draw": "head",
+ "primitive": 0,
+ "material": "clay_head",
+ "pictures": {
+  "colour": {
+   "name": "his_colour",
+   "size": [
+    1024,
+    1024
+   ],
+   "coordinateSet": 0
+  },
+  "normal": {
+   "name": "his_normal",
+   "size": [
+    1024,
+    1024
+   ],
+   "coordinateSet": 0
+  },
+  "roughness": {
+   "name": "his_roughness_one_number",
+   "size": [
+    4,
+    4
+   ],
+   "coordinateSet": 1,
+   "factor": 1
+  }
+ },
+ "lumpPx": 54,
+ "pxOnNoRowOfTheMesh": 0,
+ "pxByKindOfRow": {
+  "allSkin": 50,
+  "allHair": 4
+ },
+ "rowsHoldingThem": 6,
+ "rows": [
+  {
+   "row": 1688,
+   "px": 40,
+   "points": [
+    2067,
+    717,
+    2057
+   ],
+   "pointsPart": [
+    0,
+    0,
+    0
+   ],
+   "kind": "allSkin",
+   "colourTexelBox": [
+    784,
+    578,
+    805,
+    586
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    233.4,
+    156.0,
+    131.7
+   ],
+   "colourTexelMeanRgb": [
+    226.2,
+    147.5,
+    136.2
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    116.5,
+    84.1,
+    246.2
+   ]
+  },
+  {
+   "row": 4275,
+   "px": 4,
+   "points": [
+    2057,
+    2068,
+    2067
+   ],
+   "pointsPart": [
+    0,
+    0,
+    0
+   ],
+   "kind": "allSkin",
+   "colourTexelBox": [
+    777,
+    580,
+    805,
+    586
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    231.0,
+    148.2,
+    124.2
+   ],
+   "colourTexelMeanRgb": [
+    213.8,
+    138.5,
+    128.8
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    132.5,
+    83.2,
+    244.0
+   ]
+  },
+  {
+   "row": 5785,
+   "px": 4,
+   "points": [
+    7416,
+    4055,
+    4038
+   ],
+   "pointsPart": [
+    6,
+    6,
+    6
+   ],
+   "kind": "allHair",
+   "colourTexelBox": [
+    558,
+    99,
+    572,
+    138
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    203.8,
+    149.2,
+    130.8
+   ],
+   "colourTexelMeanRgb": [
+    73.0,
+    41.0,
+    45.8
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    141.2,
+    226.5,
+    205.0
+   ]
+  },
+  {
+   "row": 4274,
+   "px": 3,
+   "points": [
+    2057,
+    2036,
+    2068
+   ],
+   "pointsPart": [
+    0,
+    0,
+    0
+   ],
+   "kind": "allSkin",
+   "colourTexelBox": [
+    767,
+    580,
+    785,
+    585
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    243.7,
+    168.3,
+    148.0
+   ],
+   "colourTexelMeanRgb": [
+    210.0,
+    137.3,
+    132.0
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    142.0,
+    86.0,
+    244.0
+   ]
+  },
+  {
+   "row": 2954,
+   "px": 2,
+   "points": [
+    717,
+    140,
+    2057
+   ],
+   "pointsPart": [
+    0,
+    0,
+    0
+   ],
+   "kind": "allSkin",
+   "colourTexelBox": [
+    784,
+    568,
+    801,
+    581
+   ],
+   "roughnessTexelBox": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "stillMeanRgb": [
+    243.0,
+    166.0,
+    140.5
+   ],
+   "colourTexelMeanRgb": [
+    229.0,
+    149.0,
+    136.0
+   ],
+   "roughnessMean": 0.373,
+   "roughnessLeast": 0.373,
+   "normalTexelMeanRgb": [
+    124.0,
+    79.0,
+    245.0
+   ]
+  }
+ ],
+ "flatNormal": {
+  "out": "hs6f.glb",
+  "outSha256": "d6fe8834dd9de21b52a3211ae5d0f2936eec749f447cf37927a110097a16edd5",
+  "outBytes": 3548896,
+  "rows": 5,
+  "texelsSet": 517,
+  "theirMeanWas": [
+   132.6,
+   121.0,
+   230.7
+  ],
+  "aTrialCopy_boundNowhere": true
+ }
+}

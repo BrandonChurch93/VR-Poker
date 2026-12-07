@@ -1,0 +1,118 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hairline_his_bake.py",
+ "head": "donnie-head.rough.cb12.glb",
+ "headSha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+ "headBytes": 3417676,
+ "rows": [
+  8490,
+  7999,
+  4280,
+  6549,
+  7690,
+  8494,
+  4279,
+  7678,
+  8492,
+  4174,
+  4186,
+  6605,
+  7692,
+  8001,
+  8019
+ ],
+ "rowsOfHairAndSkinPointsAmongThem": 0,
+ "rowsOfHairAndSkinPointsInTheHead": 0,
+ "picture": 1024,
+ "texelsUnderTheRows": 150,
+ "rowsThatTouchThem": {
+  "rows": 76,
+  "allHair": 0,
+  "allSkin": 76,
+  "hairAndSkin": 0,
+  "texels": 932
+ },
+ "his": {
+  "onlyPointsOfHisKeptHairRows": false,
+  "points": 2547792,
+  "pointsNearTheRows": 20907,
+  "colourPicture": 4096,
+  "glb": "his.inframe.glb",
+  "glbSha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+  "frame": "donnie.rough"
+ },
+ "nearestPointOfHisMm_middle_90th_most": [
+  1.98,
+  4.49,
+  5.1
+ ],
+ "fitOnTheRowsThatTouch": {
+  "used": false,
+  "texels": 932,
+  "r": {
+   "gain": 0.6349,
+   "offset": 66.69,
+   "leftOver_rootMeanSquare": 41.94,
+   "withoutFit_rootMeanSquare": 51.95
+  },
+  "g": {
+   "gain": 0.6539,
+   "offset": 39.28,
+   "leftOver_rootMeanSquare": 28.72,
+   "withoutFit_rootMeanSquare": 35.0
+  },
+  "b": {
+   "gain": 0.6483,
+   "offset": 38.38,
+   "leftOver_rootMeanSquare": 24.85,
+   "withoutFit_rootMeanSquare": 30.53
+  },
+  "hisMeanThere_rgb": [
+   140.3,
+   85.2,
+   84.3
+  ],
+  "headsMeanThere_rgb": [
+   155.8,
+   95.0,
+   93.0
+  ]
+ },
+ "texelsKept_hisFartherThanMm": {
+  "mm": 6.0,
+  "texels": 0
+ },
+ "theRowsTexels_meanRgb_was_now": [
+  [
+   197.4,
+   123.1,
+   117.1
+  ],
+  [
+   172.7,
+   106.9,
+   102.8
+  ]
+ ],
+ "theRowsTexels_dark_meanUnder70_was_now": [
+  0,
+  40
+ ],
+ "paddingTexelsWritten": 27,
+ "texelsChanged": 141,
+ "texelsChangedUnderOtherRows": 0,
+ "colourPicture": {
+  "format": "PNG",
+  "theRowsTexels_readBack_offWhatWasWritten_rootMeanSquare": 0.0,
+  "name": "donnie_clay_face-colour.rough",
+  "bytesWas": 445752,
+  "bytesNow": 445801
+ },
+ "out": "sb1.glb",
+ "outSha256": "f35ae68555ae6eb08ad44e4d43fb6ff654f176f684c217d9e531651d540c1c29",
+ "outBytes": 3417728,
+ "everyPointRowAndUnwrappingAsBefore": true,
+ "pointsAndRows": [
+  6664,
+  11891
+ ]
+}
