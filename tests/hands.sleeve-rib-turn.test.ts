@@ -19,9 +19,9 @@
 //   - the files as they stood at pass 53: rough tier 0 and 0 (most 30.7 and 33.1); film 56 and 56, every one of them
 //     in the one ring where the sleeve gathers in under the hem (the sheet's v 0.229 to 0.285, most 57.2).
 //
-// The bar of 34 degrees is set just over what the standing rough files read at most (33.1). It is not taken from an
-// approved picture. On film the ring that gathers in under the hem is left out (v from 0.29): no reader has named a
-// step there, and it stood so before this row.
+// The bar of 34 degrees is a step bar: it is set just over what the standing rough files read at most (33.1). It is
+// not taken from an approved picture. On film the row holds v 0.29 to 1; the ring that gathers in under the hem
+// (v 0.21 to 0.29) prints its count and has no bar, since no reader has named a step there (ruling B2684, 2).
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -83,7 +83,7 @@ type Vec = [number, number, number];
 const sub = (a: Vec, b: Vec): Vec => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 
 /** The angle, in degrees, by which the rib's line turns across each edge two faces of the sleeve share. */
-const ribTurns = (side: Side, tier: Tier): { faces: number; turns: number[] } => {
+const ribTurns = (side: Side, tier: Tier, span: [number, number] = SLEEVE_V[tier]): { faces: number; turns: number[] } => {
   const { json, bin } = readGlb(side, tier);
   const mesh = json.meshes.find((m) => (tier === "film" ? /denim/.test(m.name) : m.name.endsWith("_hand_mesh")));
   if (!mesh || mesh.primitives.length !== 1) throw new Error(`${side} ${tier}: the cloth's mesh is not found`);
@@ -104,7 +104,7 @@ const ribTurns = (side: Side, tier: Tier): { faces: number; turns: number[] } =>
       ? [tex.at(i, 0), 1 - tex.at(i, 1)]
       : [(tex.at(i, 0) * sheet[0] - ROUGH_DENIM.x) / ROUGH_DENIM.size, 1 - (tex.at(i, 1) * sheet[1] - (sheet[1] - ROUGH_DENIM.fromFoot)) / ROUGH_DENIM.size];
   const key = (i: number): string => `${Math.round(pos.at(i, 0) * 1e5)},${Math.round(pos.at(i, 1) * 1e5)},${Math.round(pos.at(i, 2) * 1e5)}`;
-  const [vLeast, vMost] = SLEEVE_V[tier];
+  const [vLeast, vMost] = span;
   const ribs: (Vec | null)[] = [];
   const edges = new Map<string, number[]>();
   for (let t = 0; t < idx.n / 3; t++) {
@@ -155,6 +155,11 @@ describe("the weave's ribs do not step from one face of his sleeve to the next",
         const over = turns.filter((t) => t > RIB_TURN_MOST_DEG);
         const most = turns.reduce((m, t) => Math.max(m, t), 0);
         expect(over.length, `edges over ${RIB_TURN_MOST_DEG} degrees (the most is ${most.toFixed(1)})`).toBe(0);
+        if (tier === "film") {
+          // Printed, not held: the ring where the sleeve gathers in under the hem.
+          const ring = ribTurns(side, tier, [SLEEVE_V.rough[0], 1]).turns.filter((t) => t > RIB_TURN_MOST_DEG).length;
+          console.log(`${side} film: ${ring} edges over ${RIB_TURN_MOST_DEG} degrees in the ring that gathers in under the hem (no bar)`);
+        }
       });
     }
   }
