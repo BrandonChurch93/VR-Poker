@@ -1316,3 +1316,29 @@ describe("Donnie's upper lip is lit at the mouth's middle on the page (B2266 (5)
     }
   }
 });
+
+/**
+ * B2312 (6), row first: the upper lip's lit band beside the middle, on the page. On F3 (sheet_lip_rows.py on a /tmp copy), 0.15 of the
+ * mustache's width (28 px) each side of the mouth's middle, the upper lip is 13 to 19 rows with 10 to 12 lit: 0.053 to 0.064 of the
+ * mustache's width at rest and in the laugh, and in the laugh the teeth lie next under it with no dark row between. On the page
+ * (lips_on_the_page.py; the join's scratch 338e7b93 with the named pair handed in, from the seat at 26.3 degrees upright) the columns the
+ * same part of the mustache's rest width each side of the middle show 6 to 12 rows of the upper lip's paint with 0 to 3 lit: 0 to 0.020.
+ * The bar is this builder's own and the lead has not ruled on it: on each side 0.043 of the mustache's rest width or more is lit (0.8 of
+ * F3's least). What the row cannot say: whether the cause is his shape at rest (B970), the shapes of the laugh (the row of the band's
+ * height, read on the file alone, is the one above), the page's lamps or the light's grade. The reading must be of this very head file.
+ */
+describe("Donnie's upper lip is lit beside the mouth's middle on the page (B2312 (6))", () => {
+  const doc = JSON.parse(readFileSync(`${DIR}/lips_on_the_page.json`, "utf8"));
+  for (const tier of ["film", "rough"]) {
+    for (const [state, says] of [["rest", "at rest"], ["laugh", "at the laugh's peak"]]) {
+      it(`${tier}, ${says}, from the seat at 26.3 degrees upright: 0.15 of the mustache's rest width each side of the middle, the lit rows of the upper lip are 0.043 of that width or more, read on this head file`, () => {
+        const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+        const t = doc.tiers[tier];
+        const cols = ["besideAtPlusX", "besideAtMinusX"].map((n) => t[state].columns[n]);
+        console.log(`donnie tripo head, ${tier}, ${says}, the page ${doc.page.checkout.commit.slice(0, 8)} (${doc.page.checkout.filesThatDifferFromTheCommit} files differ), beside the middle (F3 0.053 to 0.064; bar 0.043): ${cols.map((c) => `x ${c.x} (rest x ${c.restXMm} mm): upper lip ${c.upperLip.rows} rows, ${c.upperLip.lit} lit (${c.upperLip.litAsPartOfTheMustachesWidth} of the width), ${c.upperLip.dark} dark at lum ${c.upperLip.lumOfTheDark}, facing ${c.upperLip.leansUpDeg[0]} to ${c.upperLip.leansUpDeg[1]} deg up, next under it ${Object.entries(c.betweenTheLips.byName).map(([k, v]) => `${v.rows} of ${k} at lum ${v.lum}`).join(", ") || "the lower lip"}`).join("; ")}; read on ${t.headSha256.slice(0, 8)}, the file is ${own.slice(0, 8)}`);
+        expect(t.headSha256).toBe(own);
+        for (const c of cols) expect(c.upperLip.litAsPartOfTheMustachesWidth).toBeGreaterThanOrEqual(0.043);
+      });
+    }
+  }
+});
