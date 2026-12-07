@@ -1,6 +1,6 @@
 """Row HD (B2067 (4)): the half-dark px under the hair's edge in a box of a still, against Brandon's file's own count in the same box of his still.
 
-  python3 -B edge_half_dark_row.py --his his.png --stills name=still.png,... --box x0,y0,x1,y1 [--dark 40 --skinLum 105 --skinRed 150 --longest 12 --least 0.85 --most 1.25] [--json out.json] [--marks out.jpg]
+  python3 -B edge_half_dark_row.py --his his.png --stills name=still.png,... --box x0,y0,x1,y1 [--dark 40 --skinLum 105 --skinRed 150 --longest 12 --least 0.85 --most 1.25] [--json out.json] [--marks out.jpg] [--maskOut name=file.npy]
 
 The definition is the hair's builder's own (the readers' rule behind their 195 is UNKNOWN to him). In every px column of the box, top to bottom: a run of px that are
 neither hair (lum under --dark) nor skin (lum over --skinLum and red over --skinRed), with a hair px right above it and a skin px right below it, and no longer than
@@ -27,11 +27,12 @@ def read(p, box, a):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--his', required=True); ap.add_argument('--stills', required=True); ap.add_argument('--box', required=True); ap.add_argument('--dark', type=float, default=40); ap.add_argument('--skinLum', type=float, default=105); ap.add_argument('--skinRed', type=float, default=150)
-    ap.add_argument('--longest', type=int, default=12); ap.add_argument('--least', type=float, default=0.85); ap.add_argument('--most', type=float, default=1.25); ap.add_argument('--json'); ap.add_argument('--marks'); a = ap.parse_args()
+    ap.add_argument('--longest', type=int, default=12); ap.add_argument('--least', type=float, default=0.85); ap.add_argument('--most', type=float, default=1.25); ap.add_argument('--json'); ap.add_argument('--marks'); ap.add_argument('--maskOut', help='name=file.npy: the counted px of that still, as a picture of the box (for tools/dent_px_whose.py --pxNpy)'); a = ap.parse_args()
     box = [int(v) for v in a.box.split(',')]; h, hm, him = read(a.his, box, a); cells = [(him, hm)]
     out = {'tool': 'pipeline/look/bench/donnie_hair/tools/edge_half_dark_row.py', 'box': box, 'darkLumUnder': a.dark, 'skinLumOver': a.skinLum, 'skinRedOver': a.skinRed, 'longestRunCounted': a.longest, 'metBetweenTimesHis': [a.least, a.most], 'his': h, 'stills': {}}
     for kv in a.stills.split(','):
         n, p = kv.split('='); r, m, im = read(p, box, a); r['ofHis'] = round(r['halfDarkPx'] / max(1, h['halfDarkPx']), 3); r['met'] = bool(a.least <= r['ofHis'] <= a.most); out['stills'][n] = r; cells.append((im, m))
+        if a.maskOut and a.maskOut.split('=')[0] == n: np.save(a.maskOut.split('=')[1], m)
         print(n, 'half-dark px', r['halfDarkPx'], 'runs', r['runs'], 'longest', r['longestRun'], 'of his', r['ofHis'], 'MET' if r['met'] else 'NOT MET')
     print('his', 'half-dark px', h['halfDarkPx'], 'runs', h['runs'], 'longest', h['longestRun'])
     if a.json: json.dump(out, open(a.json, 'w'), indent=1)
