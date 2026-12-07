@@ -1,0 +1,193 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/stem_1x_rows.py",
+ "box": [
+  1170,
+  600,
+  1260,
+  760
+ ],
+ "hairPx": "lum under 60",
+ "skinPx": "red over 110, red less blue over 30, green over 90",
+ "nearPxOut": [
+  1,
+  2
+ ],
+ "farPxOut": [
+  5,
+  9
+ ],
+ "footWithin": null,
+ "stills": {
+  "his": {
+   "lumReadOn": "g63p_noShine/his.rough.x3.rest.rest.png",
+   "lumReadOnSha256": "7ec19df07d6a6354cf1a74f0f81a83688320b4156510dcfff0e07c25bab183f0",
+   "still": "his.rough.x3.rest.rest.png",
+   "stillSha256": "f5bdec70c808cbce1b6fbf0685adce3eb24052b65d70df8af67b2ffae72e0dce",
+   "STL": {
+    "spanPx": 10016,
+    "lum_mean": 11.1,
+    "lum_middle": 4.77,
+    "shareUnderLum20": 0.7899,
+    "shareOverLum40": 0.0562
+   },
+   "STF": {
+    "linesRead": 117,
+    "rimLessSkin_mean": -35.33,
+    "rimLessSkin_middle": -25.01,
+    "rimLum_mean": 116.89,
+    "skinLum_mean": 152.21,
+    "linesY_first_last": [
+     622,
+     759
+    ],
+    "meanLumByPxOut_2InsideToFarsLast": [
+     7.32,
+     10.61,
+     25.48,
+     85.11,
+     148.67,
+     159.05,
+     157.17,
+     156.23,
+     153.12,
+     150.36,
+     150.23,
+     151.12
+    ]
+   },
+   "STB": {
+    "columnsRead": 46,
+    "rimLessSkin_mean": -40.52,
+    "rimLessSkin_middle": -45.63,
+    "lum1To3PxBelowTheFoot_mean": 129.1,
+    "skinLum_mean": 153.01,
+    "columnsX_first_last": [
+     1170,
+     1259
+    ],
+    "footY_least_most": [
+     636,
+     759
+    ]
+   },
+   "STN": {
+    "footsLineY": 759,
+    "lessHis_px": 0
+   }
+  },
+  "landed": {
+   "lumReadOn": "g63p_noShine/landed.rough.x3.rest.rest.png",
+   "lumReadOnSha256": "8a73bdeadb6a6145d6e41f9fc04f5d280bf5e8ef558918a85cb90a27284b4551",
+   "still": "landed.rough.x3.rest.rest.png",
+   "stillSha256": "8ebc0c7aa5ec54792a9a5903eb2a56919176077a360334067eafdf380d2b7544",
+   "STL": {
+    "spanPx": 10192,
+    "lum_mean": 10.71,
+    "lum_middle": 4.35,
+    "shareUnderLum20": 0.7944,
+    "shareOverLum40": 0.0423
+   },
+   "STF": {
+    "linesRead": 122,
+    "rimLessSkin_mean": -19.51,
+    "rimLessSkin_middle": -7.25,
+    "rimLum_mean": 126.84,
+    "skinLum_mean": 146.35,
+    "linesY_first_last": [
+     618,
+     752
+    ],
+    "meanLumByPxOut_2InsideToFarsLast": [
+     8.6,
+     9.81,
+     23.14,
+     110.1,
+     143.57,
+     150.82,
+     150.26,
+     148.05,
+     146.05,
+     145.26,
+     145.68,
+     146.7
+    ]
+   },
+   "STB": {
+    "columnsRead": 38,
+    "rimLessSkin_mean": -18.99,
+    "rimLessSkin_middle": -20.81,
+    "lum1To3PxBelowTheFoot_mean": 135.8,
+    "skinLum_mean": 140.68,
+    "columnsX_first_last": [
+     1170,
+     1259
+    ],
+    "footY_least_most": [
+     632,
+     759
+    ]
+   },
+   "STN": {
+    "footsLineY": 759,
+    "lessHis_px": 0
+   }
+  },
+  "sa4fhr97": {
+   "lumReadOn": "g63p_noShine/sa4fhr97.rough.x3.rest.rest.png",
+   "lumReadOnSha256": "8407d9625ddbbe18166d2d3524f25b520e7343d30c06f00a58f0fb97220a8b43",
+   "still": "sa4fhr97.rough.x3.rest.rest.png",
+   "stillSha256": "4b59b4aefc96ec91c79e491720e13deb29e44a0794f91be4d3b89216f2655278",
+   "STL": {
+    "spanPx": 10219,
+    "lum_mean": 10.18,
+    "lum_middle": 4.35,
+    "shareUnderLum20": 0.8088,
+    "shareOverLum40": 0.0365
+   },
+   "STF": {
+    "linesRead": 122,
+    "rimLessSkin_mean": -19.52,
+    "rimLessSkin_middle": -7.25,
+    "rimLum_mean": 126.83,
+    "skinLum_mean": 146.35,
+    "linesY_first_last": [
+     618,
+     752
+    ],
+    "meanLumByPxOut_2InsideToFarsLast": [
+     8.16,
+     9.53,
+     23.04,
+     110.1,
+     143.57,
+     150.82,
+     150.26,
+     148.05,
+     146.05,
+     145.26,
+     145.68,
+     146.7
+    ]
+   },
+   "STB": {
+    "columnsRead": 38,
+    "rimLessSkin_mean": -18.95,
+    "rimLessSkin_middle": -20.66,
+    "lum1To3PxBelowTheFoot_mean": 135.83,
+    "skinLum_mean": 140.68,
+    "columnsX_first_last": [
+     1170,
+     1259
+    ],
+    "footY_least_most": [
+     632,
+     759
+    ]
+   },
+   "STN": {
+    "footsLineY": 759,
+    "lessHis_px": 0
+   }
+  }
+ }
+}
