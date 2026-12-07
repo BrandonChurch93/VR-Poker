@@ -49,5 +49,8 @@
  "lipsSliceMm": 3.0,
  "lipsInFrontOfM": 0.015,
  "lipsUnderM": -0.088,
- "lipsOverM": -0.14
+ "lipsOverM": -0.14,
+ "netOnTheStickMm": 0.25,
+ "howTheDistanceIsRead": "Surface to surface: from places all over the stick's own triangles (its points and a net no wider than netOnTheStickMm on each triangle) to the triangles of the row or of the skin, 0 where they cross. A wider net (wideNetOnTheStickMm) first finds where the least can lie and the narrow one reads it there. A net of 0.25 mm reads at most 0.15 mm too far. The row first read (de76df07) measured from the stick's 60 points to the rows' points and read too far by up to 0.9 mm, since the stick has no point between 1.5 and 20 mm of its length and the rows' points stand apart: that reading is withdrawn.",
+ "wideNetOnTheStickMm": 1.0
 }
