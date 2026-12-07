@@ -18,7 +18,7 @@ import { HAND_SIDES, type HandState, type Thing, type ThingsSlice, type Vec3, ty
 import { handsTuning } from "../../hands/tuning";
 import { hyp2, hyp3 } from "./hyp";
 import { qTurn } from "./kinds";
-import { gripPointOf } from "./queries";
+import { gripPointOf, sayGrabbed } from "./queries";
 import { clampInRoom, halfOf, makeThing, radiusOf, tipped, wake } from "./things";
 
 /** The numbers. Lengths in metres. */
@@ -93,7 +93,14 @@ export const stepPeanuts = (world: World, tick: number): void => {
     const now = closed(hand);
     const was = things.made[closedKey(side)] === 1;
     things.made[closedKey(side)] = now ? 1 : 0;
-    if (!now || was || hand.holds !== null) continue;
+    // The tick the hand closes from open. The hands' unit says it (world.hands.more.<side>.closedAt) and, when it gives
+    // the hand a thing on that tick, shows the hand's pinch as the grip's, not the source's: its tick is read where
+    // it has named one; a hand set by hand (no hands' unit: closedAt -1) is read by its pinch and curl.
+    const told = world.hands.more?.[side]?.closedAt;
+    if (typeof told === "number" && told >= 0 ? told !== tick : !now || was) continue;
+    // The tick a hand closes from open: a closing on a man's own thing is told (queries.ts, sayGrabbed).
+    sayGrabbed(things, hand);
+    if (hand.holds !== null) continue;
     const at = gripPointOf(hand.wrist);
     if (!at.every(Number.isFinite)) continue;
     const bowl = peanutBowlAt(things, at, side);
@@ -117,6 +124,7 @@ export const stepPeanuts = (world: World, tick: number): void => {
       if (mouth.every(Number.isFinite) && hyp3(t.p[0] - mouth[0], t.p[1] - mouth[1], t.p[2] - mouth[2]) <= PEANUT.mouthM) {
         sendAway(t);
         t.data.eaten = tick;
+        things.happened.push({ what: "eaten", id: t.id, at: [mouth[0], mouth[1], mouth[2]], speed: 0, on: "You" });
         things.made["peanut.eaten"] = (things.made["peanut.eaten"] ?? 0) + 1;
       }
       continue;

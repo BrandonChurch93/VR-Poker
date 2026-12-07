@@ -14,6 +14,7 @@ import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3, type World } 
 import { handsSystem } from "../src/hands";
 import { tablePort } from "../src/hands/table-port";
 import { HAND, TABLE, system } from "../src/scenes/table";
+import { halfOf, makeThing } from "../src/scenes/table/things";
 
 const clock = clockNumbers();
 const MEN = ["Sal", "Vince", "Donnie"] as const;
@@ -57,10 +58,16 @@ const open = (n: Night, side: Side = "right"): void => {
   n.world.hands[side].curl = [0, 0, 0, 0, 0];
 };
 const grabbed = (n: Night) => n.rows.filter((r) => (r.h.what as string) === "grabbed");
-/** The open hand goes to `at`, waits two ticks, closes; the rows of what "grabbed" written from the closing tick on, 10 ticks. */
+/**
+ * The open hand comes down on `at` from 0.1 m over it in 30 ticks (0.2 m/s: no knock, and the flat of the hand
+ * sweeps nothing aside), waits two ticks, closes; the rows of what "grabbed" written from the closing tick on, 10 ticks.
+ */
 const closeOn = (n: Night, at: Vec3, side: Side = "right", fist = false) => {
   open(n, side);
-  handAt(n, at, side);
+  for (let i = 0; i <= 30; i++) {
+    handAt(n, [at[0], at[1] + 0.1 * (1 - i / 30), at[2]], side);
+    n.step(1);
+  }
   n.step(2);
   const before = grabbed(n).length;
   const closingTick = n.tick();
@@ -107,8 +114,8 @@ describe("a row when the player's hand closes on a man's own thing (B2817, 4)", 
         for (const side of ["right", "left"] as const) {
           for (const fist of [false, true]) {
             const was: Vec3 = [t.p[0], t.p[1], t.p[2]];
-            // a stack and a roll are taken from above: the grip point at the thing's top
-            const at: Vec3 = t.kind === "stack" || t.kind === "roll" ? [t.p[0], t.p[1] + 0.01, t.p[2]] : [t.p[0], t.p[1], t.p[2]];
+            // from above: the grip point 30 mm over the thing's top, the flat of the hand (25 mm under it) clear of the thing
+            const at: Vec3 = [t.p[0], t.p[1] + halfOf(t) + 0.03, t.p[2]];
             const got = closeOn(n, at, side, fist);
             closings++;
             expect(got.rows.length, `rows of what grabbed for one closing on ${t.id} (${side}, ${fist ? "fist" : "pinch"})`).toBe(1);
@@ -173,24 +180,27 @@ describe("a row when the player's hand closes on a man's own thing (B2817, 4)", 
     for (const [k, v] of Object.entries(counts)) expect(v, k).toBe(0);
   });
 
-  it("of two things in reach the nearer is the one: a closing between the player's glass and a man's glass 0.05 m apart names the man's when it is the nearer and writes no row when the player's is", () => {
-    const n = night();
-    n.step(3);
-    const his = thing(n, "glass.Donnie");
-    const mine = thing(n, "glass.You");
-    // the player's glass is stood beside the man's, 0.05 m clear of it toward the table's middle
-    const d = Math.hypot(his.p[0], his.p[2]);
-    const gap = 0.05 + 2 * 0.0395;
-    mine.p = [his.p[0] - (his.p[0] / d) * gap, mine.p[1], his.p[2] - (his.p[2] / d) * gap];
-    n.step(3);
-    const between = (u: number): Vec3 => [his.p[0] + (mine.p[0] - his.p[0]) * u, his.p[1], his.p[2] + (mine.p[2] - his.p[2]) * u];
-    const nearHis = closeOn(n, between(0.4));
-    open(n);
-    n.step(2);
-    const nearMine = closeOn(n, between(0.6));
-    console.log(`MEASURED the two glasses' middles ${(far(his.p, mine.p) * 1000).toFixed(1)} mm apart: closing 0.4 of the way from his: ${nearHis.rows.map((r) => `${r.h.id} on ${r.h.on}`).join(", ") || "no row"}; 0.6 of the way: ${nearMine.rows.map((r) => `${r.h.id} on ${r.h.on}`).join(", ") || "no row"}.`);
-    expect(nearHis.rows.map((r) => `${r.h.id} on ${r.h.on}`)).toEqual(["glass.Donnie on Donnie"]);
-    expect(nearMine.rows.length).toBe(0);
+  it("of two things in reach the nearer is the one: a thing of the player's (a peanut) lies on the felt 60 mm from the wall of a man's glass; a closing nearer the glass names the glass and the man, a closing nearer the peanut writes no row", () => {
+    const lines: string[] = [];
+    for (const man of MEN) {
+      const n = night();
+      n.step(3);
+      const his = thing(n, `glass.${man}`);
+      const d = Math.hypot(his.p[0], his.p[2]);
+      const out: Vec3 = [-his.p[0] / d, 0, -his.p[2] / d]; // toward the table's middle
+      const wall = 0.0395;
+      const nut = makeThing(n.world.things, "peanut", [his.p[0] + out[0] * (wall + 0.06), TABLE.feltY + 0.006, his.p[2] + out[2] * (wall + 0.06)], { owner: "You", where: "table", data: {} });
+      n.step(20);
+      // 15 mm outside the glass's wall, at the glass's middle height; and 30 mm over the peanut
+      const nearHis = closeOn(n, [his.p[0] + out[0] * (wall + 0.015), his.p[1], his.p[2] + out[2] * (wall + 0.015)]);
+      open(n);
+      n.step(2);
+      const nearNut = closeOn(n, [nut.p[0], nut.p[1] + 0.03, nut.p[2]]);
+      lines.push(`${man}: the peanut ${(Math.hypot(nut.p[0] - his.p[0], nut.p[2] - his.p[2]) * 1000).toFixed(1)} mm from the glass's axis; closing 15 mm from the glass's wall: ${nearHis.rows.map((r) => `${r.h.id} on ${r.h.on}`).join(", ") || "no row"}; closing 30 mm over the peanut: ${nearNut.rows.map((r) => `${r.h.id} on ${r.h.on}`).join(", ") || "no row"}`);
+      expect(nearHis.rows.map((r) => `${r.h.id} on ${r.h.on}`)).toEqual([`glass.${man} on ${man}`]);
+      expect(nearNut.rows.length, "rows for a closing nearer the player's own thing").toBe(0);
+    }
+    console.log(`MEASURED of two things in reach:\n  ${lines.join("\n  ")}`);
   });
 
   it("with the hands' unit stepped as it is on this branch: the right hand closes on each man's glass; one row on the closing tick names the glass and the man, whatever the hands then hold", () => {
