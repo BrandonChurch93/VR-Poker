@@ -7,7 +7,8 @@
 // nearest triangle of a ball behind it, over the places where both lie (least, middle, most), and the depth buffer the scene is drawn into:
 // the camera's near and far, the bits of the sample target's depth attachment as the drawer says them, and from those the step of one
 // depth value at the skin's depth (fixed-point depth: step = z*z*(far-near)/(far*near)/2^bits). It judges nothing.
-//   node lid_px_hits.mjs --root CHECKOUT --px 784,474;632,476 --out X.json [--head FILE.glb] [--tier rough] [--fov 13.3] [--seed 2] [--drawer gl]
+//   node lid_px_hits.mjs --root CHECKOUT --px 784,474;632,476 --out X.json [--head FILE.glb] [--tier rough] [--fov 13.3] [--seed 2] [--drawer gl] [--by-triangle]
+// --by-triangle (B2072 (3)): each ball triangle that covers a place of a px is taken out alone and the px read again; it says which triangles' absence changes the px.
 // --drawer gl (run under xvfb-run -a): ANGLE on the machine's own GL (Mesa's llvmpipe here) instead of SwiftShader.
 import { writeFileSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -89,6 +90,31 @@ try {
     res.depth = depth; return { res, depth };
   }, { px, W: width, H: height });
   hits.forEach((r, i) => { r.colour = { at4Samples: c4[i], eyeballLHidden: cL[i], eyeballRHidden: cR[i], at1Sample: c1[i] }; });
+  if (process.argv.includes("--by-triangle")) {
+    // B2072 (3): which ball triangle takes the sample. Every ball triangle that covers one of a px's 64 places is taken out alone (its three
+    // corners set to one point, so it draws nothing), the frame is drawn again at 4 samples and the px read; then all of a px's listed ball
+    // triangles are taken out together. A triangle "takes the sample" where the px without it differs from the px as it is.
+    const listed = hits.map((r) => Object.keys(r.every).map((k) => { const [m, t] = [k.split("|")[0], +k.split("#")[1]]; return /^eyeball_[LR]$/.test(m) ? { mesh: m, tri: t, z: r.every[k].z } : null; }).filter(Boolean));
+    const uniq = [...new Map(listed.flat().map((e) => [e.mesh + "#" + e.tri, { mesh: e.mesh, tri: e.tri }])).values()];
+    const without = async (sets) => page.evaluate(async ({ sets, eye, head, fovDeg, px }) => {
+      const { scene } = window.__lidProbe; const balls = {}; scene.traverse((o) => { if (o.isMesh && o.material?.name?.includes("donnie") && /^eyeball_[LR]$/.test(o.name)) { o.visible = true; balls[o.name] = o; } });
+      window.__lidProbe_overrideMsaa = null; const out = [];
+      for (const set of sets) {
+        const kept = {}; for (const { mesh, tri } of set) { const ix = balls[mesh].geometry.index; kept[mesh] ??= ix.array.slice(); ix.array[3 * tri + 1] = ix.array[3 * tri]; ix.array[3 * tri + 2] = ix.array[3 * tri]; ix.needsUpdate = true; }
+        window.vrPoker.still("eyes"); window.vrPoker.setCamera(eye, head, fovDeg); const img = new Image(); img.src = await window.vrPoker.still("eyes"); await img.decode();
+        const c = document.createElement("canvas"); c.width = img.width; c.height = img.height; const g = c.getContext("2d"); g.drawImage(img, 0, 0); out.push(px.map(([x, y]) => Array.from(g.getImageData(x, y, 1, 1).data).slice(0, 3)));
+        for (const m in kept) { const ix = balls[m].geometry.index; ix.array.set(kept[m]); ix.needsUpdate = true; }
+      }
+      return out;
+    }, { sets, eye: state.eye, head: state.head, fovDeg: fov, px });
+    const again = (await without([[]]))[0], one = await without(uniq.map((e) => [e])), all = await without(listed);
+    const same = (a, b) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
+    hits.forEach((r, i) => {
+      r.byTriangle = { asItIsDrawnAgain: again[i], ballTrianglesThatCoverAPlaceOfThePx: listed[i].length,
+        takenOutAloneThePxDiffers: uniq.map((e, j) => ({ ...e, px: one[j][i] })).filter((e) => !same(e.px, again[i])).map((e) => ({ ball: e.mesh, triangle: e.tri, coversAPlaceOfThisPx: listed[i].some((l) => l.mesh === e.mesh && l.tri === e.tri), pxWithoutIt: e.px })),
+        withAllItsListedBallTrianglesOut: all[i][i], thatIsThePxWithTheBallHidden: same(all[i][i], /^eyeball_L$/.test(listed[i][0]?.mesh ?? "") ? cL[i] : cR[i]) };
+    });
+  }
   writeFileSync(out, JSON.stringify({ tool: "pipeline/heads/donnie/tripo/lid_px_hits.mjs", headSha256: headSha, headServedTimes: served, drawerAsked: drawer, depthBuffer: depth, tier, seed, state, px: hits }, null, 1));
-  console.log(JSON.stringify(depth)); for (const r of hits) console.log(JSON.stringify({ at: r.at, colour: r.colour, gap: r.skinToTheBallBehindItAlongTheRay, nothing: r.placesWithNothing }));
+  console.log(JSON.stringify(depth)); for (const r of hits) console.log(JSON.stringify({ at: r.at, colour: r.colour, gap: r.skinToTheBallBehindItAlongTheRay, nothing: r.placesWithNothing, byTriangle: r.byTriangle }));
 } finally { await browser.close(); await server.close(); }
