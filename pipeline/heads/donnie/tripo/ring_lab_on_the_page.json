@@ -265,7 +265,36 @@
      }
     }
    },
-   "skinUnderTheEyeBaseColourOfTheFile": null,
+   "skinUnderTheEyeBaseColourOfTheFile": {
+    "eyeball_L": {
+     "rgb": [
+      223.0,
+      141.0,
+      133.0
+     ],
+     "lab": [
+      66.9,
+      30.2,
+      17.4
+     ],
+     "chroma": 34.9,
+     "hueDeg": 29.9
+    },
+    "eyeball_R": {
+     "rgb": [
+      221.0,
+      140.0,
+      132.0
+     ],
+     "lab": [
+      66.4,
+      29.9,
+      17.2
+     ],
+     "chroma": 34.5,
+     "hueDeg": 29.9
+    }
+   },
    "page": {
     "tool": "pipeline/heads/donnie/tripo/ring_lab.py page",
     "marked": {
@@ -561,7 +590,36 @@
      }
     }
    },
-   "skinUnderTheEyeBaseColourOfTheFile": null,
+   "skinUnderTheEyeBaseColourOfTheFile": {
+    "eyeball_L": {
+     "rgb": [
+      224.0,
+      141.0,
+      133.0
+     ],
+     "lab": [
+      67.0,
+      30.6,
+      17.6
+     ],
+     "chroma": 35.3,
+     "hueDeg": 29.8
+    },
+    "eyeball_R": {
+     "rgb": [
+      222.0,
+      141.0,
+      132.0
+     ],
+     "lab": [
+      66.7,
+      29.7,
+      17.7
+     ],
+     "chroma": 34.6,
+     "hueDeg": 30.8
+    }
+   },
    "page": {
     "tool": "pipeline/heads/donnie/tripo/ring_lab.py page",
     "marked": {
