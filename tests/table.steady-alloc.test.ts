@@ -250,6 +250,27 @@
  * its own frame over eight reads 0.15 to 0.25 MB (0.15, 0.17, 0.17, 0.20, 0.21, 0.21, 0.22, 0.25), of a pass
  * of 6.32 to 7.41 MB. Headset: UNKNOWN.
  *
+ * THE TWENTIETH ROW, whether `lack` is fast when the set-up ends, and stays so. The seventeenth row's MB line
+ * read red at times on code that had not changed: 0.70 and 0.95 MB against its bar of 0.28 in 2 of 18 reads
+ * alone and once in the file whole, the other reads 0.05 to 0.09 MB (MEASURED, Dec 7, 2026, on 505474c3). In
+ * a red read lack's own frame held 244 samples of 4,112 bytes against 15 to 24 in a green one: numbers made
+ * one by one, as code the engine has not made fast makes them. The engine's own trace says why (V8,
+ * --trace-opt --trace-deopt): it makes lack fast for the forms it has met, and throws that fast code away the
+ * first time another form comes; from then lack runs slow until the engine has made it fast again, which took
+ * it about one whole pass of the calls. Where the throw came late in the set-up, lack was slow when the set-up
+ * ended, which is when the table's first asking in a tick comes.
+ *
+ * This row runs the night's start and one pass of the calls in a process of its own, out of the one file as
+ * esbuild makes it with nothing counted in it, with the engine's trace on, and reads the trace: lack is made
+ * fast at least once (the count counts) and is thrown away 0 times. It reads the engine's own words, which
+ * are V8's of this Node; where they change the first count fails and says so. The bar is 0 and is this row's
+ * own. On the code before any mend (505474c3) it failed 3 of 8 reads, each time one throw, "wrong map" at
+ * bytecode offset 908 of lack (where it reads the at-home mark of a thing), and passed 5 of 8: when the engine
+ * makes lack fast is not the same from run to run, so a form that comes late is caught only in some. With the
+ * engine made to make its fast code at the call that asks for it (--no-concurrent-recompilation) the same
+ * code read 0 throws 2 of 2, so that way of running is not this row's. Headset: UNKNOWN; the trace is Node's
+ * on this machine.
+ *
  * THE LAST ROW, what this file's own worker holds. Every row above makes the night's engine in one file and
  * loads it, and a file once loaded is never let go. The last row reads the heap in use when the rows above
  * are done: under half of the heap Node gives a process here (v8's heap_size_limit; 2,096 MB on this
@@ -1128,6 +1149,43 @@ describe("what changedSince makes on a tick (things.ts; the lead's B2023, 4)", (
     } finally {
       session.disconnect();
       b.remove();
+    }
+  });
+
+  it(`night.first of seed ${SEED}, from the night's start to the end of one pass of the warm calls, in a process of its own: the engine makes ${LACK} fast and throws that fast code away 0 times`, async () => {
+    const esbuild = req("esbuild");
+    const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "vrpoker-table-trace-"));
+    try {
+      const urls = {
+        name: "files taken by ?url are their paths",
+        setup(build: { onResolve: (o: { filter: RegExp }, f: (a: { path: string; resolveDir: string }) => { path: string; namespace: string }) => void; onLoad: (o: { filter: RegExp; namespace: string }, f: (a: { path: string }) => { contents: string; loader: string }) => void }) {
+          build.onResolve({ filter: /\?url$/ }, (a) => ({ path: path.resolve(a.resolveDir, a.path.replace(/\?url$/, "")), namespace: "url-path" }));
+          build.onLoad({ filter: /.*/, namespace: "url-path" }, (a) => ({ contents: `export default ${JSON.stringify(a.path)};`, loader: "js" }));
+        },
+      };
+      const entry = path.join(dir, "entry.ts");
+      fs.writeFileSync(entry, `export { startNight } from ${JSON.stringify(path.join(root, "src/capture/worldtake.ts"))};\nexport { warmCallsAgain } from ${JSON.stringify(path.join(root, "src/scenes/table/warm.ts"))};\n`);
+      await esbuild.build({ entryPoints: [entry], bundle: true, format: "esm", platform: "node", target: "es2022", outfile: path.join(dir, "night.mjs"), logLevel: "silent", plugins: [urls] });
+      const run = path.join(dir, "run.mjs");
+      fs.writeFileSync(
+        run,
+        `import { startNight, warmCallsAgain } from "./night.mjs";\nconst night = startNight({ preset: "night.first", seed: ${SEED}, autoplay: true, mode: "capture" });\nconst again = warmCallsAgain(night.engine.world.things, night.engine.ctx.clock);\nconsole.log("ASKED " + again());\n`,
+      );
+      const { spawnSync } = await import("node:child_process");
+      const got = spawnSync(process.execPath, ["--trace-opt", "--trace-deopt", run], { encoding: "utf8", maxBuffer: 1 << 27 });
+      const lines = got.stdout.split("\n");
+      const named = (line: string) => line.includes(`<JSFunction ${LACK} `);
+      const made = lines.filter((line) => named(line) && line.startsWith("[completed optimizing")).length;
+      const thrown = lines.filter((line) => named(line) && line.includes("deoptimizing")).map((line) => `${/reason: ([^)]*)\)/.exec(line)?.[1] ?? "?"} at bytecode offset ${/bytecode offset (\d+)/.exec(line)?.[1] ?? "?"}`);
+      const asked = Number(/^ASKED (\d+)$/m.exec(got.stdout)?.[1] ?? Number.NaN);
+      console.log(`MEASURED night.first, seed ${SEED}, the night's start and one pass of the warm calls in a process of its own, nothing counted in the code, by V8's own trace: ${asked} free-place calls in the pass; ${LACK} made fast ${made} times and its fast code thrown away ${thrown.length} times${thrown.length > 0 ? ` (${thrown.join("; ")})` : ""}. Headset: UNKNOWN.`);
+      expect(got.status, `the process ended well: ${got.stderr.slice(0, 400)}`).toBe(0);
+      expect(asked, "free-place calls in the pass (6 things, 4 places, 2 rooms)").toBe(48);
+      expect(made, `times the trace says ${LACK} was made fast (the count counts)`).toBeGreaterThanOrEqual(1);
+      expect(thrown, `times the engine threw ${LACK}'s fast code away, with its reason`).toEqual([]);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
     }
   });
 
