@@ -3094,3 +3094,17 @@ All MEASURED on `a06ad906f3f76394233b1aea113d2205bf2e9fb1`, alone on the joiner'
 - The line after (local side branch wg-n3 over 68f47cc3, nothing read): ccb46eb2 (the holds' ea74b48a; B446 line at 1:14 PM, STATED: tsc 0 on 0d91cf4e + it; 63, 75, 48 s) -> 5ebfa484c21eb2bb7178572b29700e69b507c095 (the wrist's c18015a9; B446 line STATED: tsc 0; 57.50, 69.70, 47.03 s). The wrist's new file carries one expected-failure mark written `(there ? it.fails : it.skip)(`: asked of the lead in (989) (B2036 (2)); without his word c18015a9 comes off. man.ts joined by git without a stop (blob c8460d36): named to the men's and the wrist's builders in one mail (B2641).
 - My count of marks by `git grep -c -E '(it|test).fails('` does not see a mark written `(x ? it.fails : it.skip)(`. From now both forms are counted and both numbers said.
 - STATED by the back reader on 0d91cf4e (1:15 PM): unit whole 548 files (544 passed, 1 failed, 3 skipped), 4,772 rows (4,731 passed, 1 failed = tests/table.fansteps rough seed 2, 8 expected failures, 32 skipped), 2,277 s; no row fell on time; nights group began 1:13:09 PM. Second reader: tests/hands.stroke-calls with `--project unit --project nights tests/hands.` 4 passes of 4 (the night file runs last and alone).
+
+### Heartbeat, clock read 1:28:17 PM MT (Dec 7): the line in hand 68f47cc3 reads; five of the men's rows fail on their pins
+
+- Code tip pushed: 0d91cf4e45264b84bd30bea970abf08e2dab3f07 (agent/whole-game-scratch-next21, unchanged). Line in hand, local, not pushed: 68f47cc3e2a6dd9dd27e4a8cf0fba131bbe00821. Line after, local: beb4588c35622be1aa3d53589692d5f46e17eca6.
+- MEASURED on 68f47cc3, `npx tsc --noEmit` exit 0 (1:16:30 PM).
+- MEASURED on 68f47cc3, `npx vitest run --project unit` with 14 file filters (the new rows of this line), 14 files, 46 rows: 41 passed, 5 failed in 2 files:
+  - tests/men.pacebefore.test.ts, 4 rows (rough and film): the pins, "the night has moved: find Vince's sip again and say so: expected 'idle.0 since 102816' to be 'sip.1 since 103108'" and "find the cut again and say so: expected 'idle.0 since 70724, before it shoot h…' to be 'lean back.1 since 71388, before it si…'".
+  - tests/men.salholdstands.test.ts, "night.first, seed 2, the list read, the rough files: on no such tick does his left hold go further than 5 mm": "the named ticks that are such ticks: expected 12 to be 15".
+  - Both files came new with the men's 47399a3c (merge 70ea57cd); MEASURED by `git cat-file -e 0d91cf4e:<file>`: on no tree before it. Not read by the join before 1:16 PM.
+- MEASURED on 68f47cc3, the light's step (`--project unit`, 8 filters, 6 files): 22 of 22 rows passed.
+- Named to the lead in (991) and to the men's builder at 1:27 PM. The join moves no pin. UNKNOWN yet: which lay moved the night; being read on the merges one by one in a thin worktree (/tmp/wt/bis), beginning with 70ea57cd.
+- STATED by the men's builder and by the wrist: src/scenes/sal/built/man.ts blob c8460d36 (line after) drops and doubles no line of either.
+- STATED by the sound's owner (1:24 PM): YES to src/sound/PLAYED.md of the shop's 466abdfb; where it meets his 9e470d0d the file is made again by `npm run sound:played`, not merged by hand.
+- The push of 68f47cc3 is held until the lead answers (991).
