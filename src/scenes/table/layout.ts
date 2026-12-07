@@ -218,9 +218,9 @@ export const PLACES: Place[] = [
     parts: [{ kind: "keys", at: [-0.39, 0.2], yaw: 0 }],
   },
   {
-    key: 6, id: "ashtray", name: "Ashtray", colour: "amber", at: [-0.163, 0.184], on: "felt", seat: "You", madeBy: "table", inT: true,
+    key: 6, id: "ashtray", name: "Ashtray", colour: "amber", at: [-0.152, 0.182], on: "felt", seat: "You", madeBy: "table", inT: true,
     read: "disc, middle at pixel (706, 906), outer radius 38.5 pixels",
-    parts: [{ kind: "ashtray", at: [-0.163, 0.184], yaw: 0 }],
+    parts: [{ kind: "ashtray", at: [-0.152, 0.182], yaw: 0 }],
   },
   {
     key: 7, id: "lighter", name: "Lighter, open", colour: "amber", at: [0.428, 0.277], on: "felt", seat: "You", madeBy: "table", inT: true,
@@ -346,9 +346,9 @@ export const PLACES: Place[] = [
     ],
   },
   {
-    key: null, id: "house_card", name: "The house card", colour: null, at: [0, 0.281], on: "felt", seat: "You", madeBy: "table", inT: false,
+    key: null, id: "house_card", name: "The house card", colour: null, at: [0.005, 0.286], on: "felt", seat: "You", madeBy: "table", inT: false,
     read: "not in T. Placed by table_builder in the one clear patch of the player's side: between his row of cards and the dice, right of the ashtray, left of his glass. 0.19 by 0.125 m, lying lengthways across him",
-    parts: [{ kind: "house_card", at: [0, 0.281], yaw: 0 }],
+    parts: [{ kind: "house_card", at: [0.005, 0.286], yaw: 0 }],
   },
   {
     key: null, id: "ranking_card", name: "The ranking card", colour: null, at: [0, 0.161], on: "felt", seat: "You", madeBy: "table", inT: false,

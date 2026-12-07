@@ -546,6 +546,7 @@ describe("the slide played backward: a thing of the player's comes back over the
     // The sixth start was (-0.17, 0.07): with the ashtray at (-0.163, 0.184) (the lead's B1897, 3 and B1931, 2)
     // a card and the keys laid there lie with their outlines over the ashtray's (gap 0.00 mm) and are no case.
     // It is laid 10 mm farther from the ashtray: MEASURED there the card is 9.15 mm clear and the keys 8.98 mm.
+    // The ashtray lies at (-0.152, 0.182) since the lead's B2219 and B2240, farther from this start; the start is kept.
     const starts: Flat[] = [[0, 0], [-0.1, 0.02], [0.1, 0.02], [-0.06, -0.08], [0.08, -0.06], [-0.17, 0.06], [0.2, 0.08]];
     const waits: Flat[] = [[-0.06, 0.42], [0, 0.42], [0.1, 0.42]];
     const lines: string[] = [];
