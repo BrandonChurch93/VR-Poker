@@ -1183,7 +1183,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     underTable: boolean,
     sidePush = 0,
   ): void => {
-    refresh();
+    // Every caller has refreshed and turned no bone since: no refresh here.
     freshPlace(upper, _sh);
     freshPlace(fore, _el);
     freshPlace(hand, _wr);
@@ -1440,7 +1440,8 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     side: ServeSide,
     weight: number,
   ): void => {
-    refresh();
+    // Every caller comes from a refresh with no bone turned since (the wrist guard's stage, `solveTwoBone`,
+    // this function or `applyGripFingers`, each of which ends on one): no refresh here.
     const sgn = side === "L" ? 1 : -1;
     const gw = clamp(weight, 0, 1);
 
@@ -2094,7 +2095,6 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
       if (plan.grip && plan.grip.weight > 1e-4) {
         for (let iter = 0; iter < 6; iter++) {
           alignForearmPalm(aFore, aHand, plan.grip, plan.side, plan.grip.weight);
-          refresh();
           freshPlace(aHand, _wr);
           freshPlace(arm.hold, _ho);
           if (iter > 0 && _ho.distanceToSquared(_tgt) < 1e-8) break;
@@ -2165,7 +2165,6 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
             }
             for (let iter = 0; iter < 4; iter++) {
               alignForearmPalm(aFore, aHand, plan.grip, plan.side, plan.grip.weight);
-              refresh();
               freshPlace(aHand, _wr);
               freshPlace(arm.hold, _ho);
               if (_ho.distanceToSquared(_tgt) < 1e-8) break;
@@ -2203,7 +2202,6 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
             _tgt.y += lift;
             for (let iter = 0; iter < 4; iter++) {
               alignForearmPalm(aFore, aHand, plan.grip, plan.side, plan.grip.weight);
-              refresh();
               freshPlace(aHand, _wr);
               freshPlace(arm.hold, _ho);
               if (_ho.distanceToSquared(_tgt) < 1e-8) break;
