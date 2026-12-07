@@ -55,6 +55,13 @@ Rows (unit project; none of them is a browser file):
 - `tests/scene.donnie.mouth-rows.test.ts`: the lower row's centre within 3 px of the upper row's with
   the eye straight on his face, the copy of F3's own view (STATED by the lead, B2595 (2); until then it
   was read from the seat); from the seat, seen no less than 0.52 as wide.
+  A second row (STATED by the lead, B2601 (4): a place bar across the mouth): with the eye straight on
+  his face, the middle of the lower row's own points, seen or hidden by his lips, within 3 px of the
+  upper row's. MEASURED (`npx vitest run --project unit tests/scene.donnie.mouth-rows.test.ts` in a tree
+  at 8551f1a85 with the file laid in): on the committed pair -0.3 px rough, -0.2 px film, 4 passed of 4;
+  on a copy built from the committed fit with `lowerShiftMm` x 5 (rough 5bd45d2100c3, film 8be485a86c51,
+  never landed) +10.3 px rough, +10.4 px film, the row fails on both tiers. The bar of 3 px is carried
+  over from the centres' row; it is the lead's to rule.
 - `tests/scene.donnie.mouth-rim.test.ts`, `mouth-tone`, `mouth-neck`, `tests/faces.donnie-laugh-mouth.test.ts`.
 
 MEASURED on Dec 7, 2026 (`npx vitest run --project unit` on those six files, trial pairs laid into a

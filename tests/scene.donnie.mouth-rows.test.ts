@@ -30,6 +30,15 @@
 // the row was comparing two different views. Ruled: the centres are read at the copy's own view, the eye on his
 // face's forward line at the same distance, the bar of 3 px unchanged on both tiers; the seat's reading is printed
 // beside it and binds nothing by itself. The seen width's bar is read from the seat as before.
+//
+// THE PLACE ACROSS HIS MOUTH (B2601 (4), lead, Dec 7, 2026, 8:38 AM MT: "write a second row for it in your own files
+// (a place bar across the mouth), seen failing on a copy with the row moved 5 mm"). The centres' row reads the rows as
+// they are SEEN, and with the eye straight on his face the two ends of the seen lower row are his lower lip's, not the
+// row's own: MEASURED on a rough trial with the lower row moved 5 mm to one side (lowerShiftMm x 5), the seen centres
+// read -2.5 px and passed. The second row reads where the rows STAND: every point of each row at the laugh's peak,
+// seen or hidden by his lips, laid into the same cell at the copy's own view; the middle of the lower row's first and
+// last px across against the upper row's. Its bar is the centres' own 3 px (about 1.3 mm at this cell's 0.44 mm a px);
+// the number is carried over from the centres' row and is the lead's to rule.
 import { readFileSync } from "node:fs";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -88,7 +97,8 @@ const rowOf = (part: Uint8Array, which: number): Row => {
 };
 
 /** At each px of the cell, the part of his head's file nearest the eye (0 skin and hair, 1 to 5 the mouth's parts), 9 his body, 255 nothing. */
-const cell = async (set: Set, from: "seat" | "face" | "seat, his head upright" = "seat"): Promise<{ part: Uint8Array; mouth: Record<string, number>; headDownDeg: number; turnedFromTheEyeDeg: number; leanDeg: number }> => {
+type Stand = { points: number; first: number; last: number; middle: number };
+const cell = async (set: Set, from: "seat" | "face" | "seat, his head upright" = "seat"): Promise<{ part: Uint8Array; mouth: Record<string, number>; headDownDeg: number; turnedFromTheEyeDeg: number; leanDeg: number; stand: Record<1 | 2, Stand> }> => {
   const [body, headFile] = await Promise.all([parseGlb(`public/assets/men/donnie-body.${set}.glb`), parseGlb(`public/assets/men/donnie-head.${set}.glb`)]);
   const head = headOf("Donnie", set, headFile.scene);
   const m = joinDonnie({ config, body: body.scene, animations: body.animations, head });
@@ -148,6 +158,27 @@ const cell = async (set: Set, from: "seat" | "face" | "seat, his head upright" =
   }
   camera.updateProjectionMatrix();
 
+  // where each row STANDS in this view: every point of the row, seen or hidden, across the cell (px)
+  const stand: Record<1 | 2, Stand> = { 1: { points: 0, first: Infinity, last: -Infinity, middle: NaN }, 2: { points: 0, first: Infinity, last: -Infinity, middle: NaN } };
+  m.root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh || !mesh.geometry.attributes.position) return;
+    const own = mesh.name === "teeth_upper" ? 1 : mesh.name === "teeth_lower" ? 2 : 0;
+    const marks = mesh.name === "head" ? mesh.geometry.attributes._part : undefined;
+    if (!own && !marks) return;
+    for (let i = 0; i < mesh.geometry.attributes.position.count; i++) {
+      const k = own || Math.round(marks!.getX(i));
+      if (k !== 1 && k !== 2) continue;
+      mesh.getVertexPosition(i, v);
+      const x = ((v.applyMatrix4(mesh.matrixWorld).project(camera).x + 1) / 2) * W;
+      const r = stand[k];
+      r.points++;
+      r.first = Math.min(r.first, x);
+      r.last = Math.max(r.last, x);
+    }
+  });
+  for (const k of [1, 2] as const) stand[k].middle = (stand[k].first + stand[k].last) / 2;
+
   const part = new Uint8Array(W * H).fill(255);
   const depth = new Float32Array(W * H).fill(Infinity);
   m.root.traverse((o) => {
@@ -206,7 +237,7 @@ const cell = async (set: Set, from: "seat" | "face" | "seat, his head upright" =
       }
     }
   });
-  return { part, mouth, headDownDeg, turnedFromTheEyeDeg, leanDeg };
+  return { part, mouth, headDownDeg, turnedFromTheEyeDeg, leanDeg, stand };
 };
 
 describe("Donnie's two rows of teeth at his laugh's peak in the close cell (640 x 480 at 13.3 degrees)", () => {
@@ -243,6 +274,14 @@ describe("Donnie's two rows of teeth at his laugh's peak in the close cell (640 
       const onApart = onLower.centre - onUpper.centre;
       expect(Math.abs(onApart), `with the eye straight on his face his lower row's centre stands ${onApart.toFixed(1)} px from his upper row's (from the seat, beside: ${apart.toFixed(1)} px)`).toBeLessThanOrEqual(3);
       expect(share, `his lower row is seen ${share.toFixed(3)} as wide as his upper row`).toBeGreaterThanOrEqual(F3_SHARE - 0.25);
+    }, 60_000);
+    it(`${set}: with the eye straight on his face, his lower row's own points, seen or hidden by his lips, stand with their middle within 3 px of his upper row's across his mouth (B2601 (4))`, async () => {
+      const { stand } = await cell(set, "face");
+      const off = stand[2].middle - stand[1].middle;
+      console.log(`Donnie ${set}, the rows' own points with the eye straight on his face: upper row ${stand[1].points} points, x ${stand[1].first.toFixed(1)} to ${stand[1].last.toFixed(1)} px, middle ${stand[1].middle.toFixed(1)}; lower row ${stand[2].points} points, x ${stand[2].first.toFixed(1)} to ${stand[2].last.toFixed(1)} px, middle ${stand[2].middle.toFixed(1)}; the lower row's middle stands ${off.toFixed(1)} px from the upper row's (bar 3)`);
+      expect(stand[1].points, "his upper row holds points").toBeGreaterThan(100);
+      expect(stand[2].points, "his lower row holds points").toBeGreaterThan(100);
+      expect(Math.abs(off), `his lower row's own middle stands ${off.toFixed(1)} px from his upper row's across his mouth`).toBeLessThanOrEqual(3);
     }, 60_000);
   }
 });
