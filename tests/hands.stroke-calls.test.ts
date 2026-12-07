@@ -15,6 +15,13 @@
 // worst single call of each name is printed and held to the same 2.0 ms. Printed beside them, for the reader: the
 // worst of 30 whole ticks of the same night before anything is taken (the tick timed here is the whole world's
 // step, the table's and the game's with the hands'), so it can be seen how much of a tick is not the stroke's.
+//
+// TWO TIMES, APART (the lead's B1908, 3: "the row times two things apart and prints both: the hands' own step in a
+// tick (bar 2.0 ms, binds) and the whole world's step (printed, not bound in this row)"). The hands' own step is
+// the mouse's source asked for the tick's inputs (`at`, src/hands/sources/mouse.ts: the engine calls it once a
+// tick, src/core/engine.ts), every call it makes of the port inside it. The whole world's step is the engine's
+// tick about it. The whole tick over 2.0 ms stays NOT MET in the whole game's list; it is not judged here. The
+// made-up player's own step is not timed here (its source is made inside the night); its calls are counted.
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
@@ -37,7 +44,7 @@ const ROWS: [string, number, number][] = [
 
 describe("the last stroke and the table's play (the lead's B1732, 3)", () => {
   it(
-    "with the bound's flag on, no tick calls the table's play of a thing let go (restOf, letGoAhead), and no tick of a carry past the bound takes over 2.0 ms: the mouse's hand sending a stack and the keys, and the made-up player on seeds 1987, 2, 5 and 9",
+    "with the bound's flag on, no tick calls the table's play of a thing let go (restOf, letGoAhead), and the hands' own step takes over 2.0 ms on no tick of a carry past the bound: the mouse's hand sending a stack and the keys, and the made-up player on seeds 1987, 2, 5 and 9",
     { timeout: 600_000 },
     async () => {
       const read = await readTheList();
@@ -99,18 +106,42 @@ describe("the last stroke and the table's play (the lead's B1732, 3)", () => {
       const wasBound = BOUND.on;
       HOVER.onArm = true;
       BOUND.on = true;
-      const slow: { run: string; ms: number; tick: number; over: number }[] =
-        [];
+      const slow: {
+        run: string;
+        ms: number;
+        tick: number;
+        over: number;
+        own: number;
+        ownTick: number;
+        ownOver: number;
+        ownPlain: number;
+      }[] = [];
       try {
         const feltY = config.seat.tableHeightM;
         for (const [what, px, pz] of ROWS) {
           run = "";
           const b = bench("left");
+          // the hands' own step: the source's `at`, timed about each call (one a tick)
+          const src = b.mouse as unknown as {
+            at: (tick: number, world: unknown) => unknown;
+          };
+          const ownAt = src.at.bind(src);
+          let ownMs = 0;
+          src.at = (tick, world) => {
+            const t0 = performance.now();
+            try {
+              return ownAt(tick, world);
+            } finally {
+              ownMs = performance.now() - t0;
+            }
+          };
           let plainMs = 0;
+          let ownPlain = 0;
           for (let i = 0; i < 30; i++) {
             const t0 = performance.now();
             b.step(1);
             plainMs = Math.max(plainMs, performance.now() - t0);
+            ownPlain = Math.max(ownPlain, ownMs);
           }
           run = `the mouse, ${what} to (${px}, ${pz})`;
           plain.push(`${run}: ${plainMs.toFixed(2)}`);
@@ -124,11 +155,19 @@ describe("the last stroke and the table's play (the lead's B1732, 3)", () => {
           let worst = 0;
           let worstTick = 0;
           let over = 0;
+          let own = 0;
+          let ownTick = 0;
+          let ownOver = 0;
           const timed = (n: number) => {
             for (let i = 0; i < n; i++) {
               const t0 = performance.now();
               b.step(1);
               const ms = performance.now() - t0;
+              if (ownMs > TICK_MS) ownOver++;
+              if (ownMs > own) {
+                own = ownMs;
+                ownTick = b.world.tick;
+              }
               if (ms > TICK_MS) over++;
               if (ms > worst) {
                 worst = ms;
@@ -139,7 +178,16 @@ describe("the last stroke and the table's play (the lead's B1732, 3)", () => {
           timed(90);
           b.mouse.push(b.world.tick, { type: "up" });
           timed(200);
-          slow.push({ run, ms: worst, tick: worstTick, over });
+          slow.push({
+            run,
+            ms: worst,
+            tick: worstTick,
+            over,
+            own,
+            ownTick,
+            ownOver,
+            ownPlain,
+          });
         }
         for (const seed of SEEDS) {
           run = `the made-up player, seed ${seed}`;
@@ -176,7 +224,10 @@ describe("the last stroke and the table's play (the lead's B1732, 3)", () => {
         `[stroke-calls] the port ${ownRest ? "offers" : "does not offer"} restOf and ${ownAhead ? "offers" : "does not offer"} letGoAhead; calls by run: ${lines.join("; ") || "none"}`,
       );
       console.log(
-        `[stroke-calls] the worst tick of each of the mouse's runs, ms: ${slow.map((s) => `${s.run}: ${s.ms.toFixed(2)} at tick ${s.tick}, ${s.over} ticks over ${TICK_MS}`).join("; ")}`,
+        `[stroke-calls] the hands' own step in a tick of each of the mouse's runs, its worst, ms (the bar ${TICK_MS}): ${slow.map((s) => `${s.run}: ${s.own.toFixed(2)} at tick ${s.ownTick}, ${s.ownOver} ticks over ${TICK_MS} (before anything is taken, the worst of 30: ${s.ownPlain.toFixed(2)})`).join("; ")}`,
+      );
+      console.log(
+        `[stroke-calls] the whole world's step in the same ticks, its worst, ms (printed, not judged in this row): ${slow.map((s) => `${s.run}: ${s.ms.toFixed(2)} at tick ${s.tick}, ${s.over} ticks over ${TICK_MS}`).join("; ")}`,
       );
       console.log(
         `[stroke-calls] the worst of 30 whole ticks before anything is taken, ms: ${plain.join("; ")}`,
@@ -205,7 +256,10 @@ describe("the last stroke and the table's play (the lead's B1732, 3)", () => {
           .toBeLessThanOrEqual(TICK_MS);
       for (const s of slow)
         expect
-          .soft(s.ms, `${s.run}: the worst tick, ms (tick ${s.tick})`)
+          .soft(
+            s.own,
+            `${s.run}: the hands' own step, its worst tick, ms (tick ${s.ownTick})`,
+          )
           .toBeLessThanOrEqual(TICK_MS);
     },
   );
