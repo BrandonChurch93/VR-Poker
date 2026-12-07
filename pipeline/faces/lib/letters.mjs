@@ -58,7 +58,25 @@ export function mouthFromSounds(spans, { hz, frames, per, shapes, loud = null })
     if (!prev) rest(Math.max(0, s.start - 0.1));
     else if (s.start - prev.end >= 0.22) { rest(prev.end + 0.09); rest(s.start - 0.09); pauses.push([prev.end + 0.09, s.start - 0.09]); }
     const length = s.end - s.start;
-    if (s.kind === "aspirate") return; // an H takes the shape of the vowel after it
+    if (s.kind === "aspirate") {
+      // B2365 (2): When a word-initial breath (HH) is over the word-start loudness floor,
+      // part the mouth with the following vowel's shape (or fallback) from the first frame over the floor.
+      if (loud && (!prev || s.start - prev.end >= 0.22)) {
+        const shape = next && next.word === s.word && next.kind === "vowel" ? next.shape : s.shape;
+        const fStart = Math.max(1, frameOf(s.start));
+        const fEnd = Math.min(last - 1, frameOf(s.end));
+        let firstOver = -1;
+        for (let f = fStart; f <= fEnd; f++) {
+          if (loud[f] > 0) { firstOver = f; break; }
+        }
+        if (firstOver !== -1) {
+          const t0 = firstOver / hz;
+          targets.push({ t: t0, shape, reach: 0.25 });
+          if (s.end - t0 > 0.2) targets.push({ t: s.end - 0.05, shape, reach: 0.25 });
+        }
+      }
+      return;
+    }
     if (s.kind === "vowel") {
       const reach = s.stress === 0 ? (s.name === "AH" ? 0.55 : 0.7) : s.stress === 2 ? 0.9 : 1;
       if (s.glideTo) {
