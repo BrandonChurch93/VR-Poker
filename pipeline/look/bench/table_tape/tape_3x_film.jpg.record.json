@@ -1,0 +1,22 @@
+{
+ "what": "the grey tape on the front-left rail from the seat, the film tier",
+ "commit": "e4f078d01041dd0f24c4d88bd92ae06db1dd217e",
+ "made": "Dec 6, 2026, 8:56 AM MT",
+ "tier": "film",
+ "view": "room.v1",
+ "lamp": 1,
+ "preset": "hand.before-draw",
+ "frame": 33,
+ "format": "3840x2160",
+ "box": [
+  560,
+  1800,
+  1160,
+  2160
+ ],
+ "drawn": "each pixel of the box 2 by 2, nearest",
+ "jpeg": "quality 90, no chroma subsampling",
+ "heads": "no head is in the box",
+ "madeBy": "src/world/bench/still.mjs in each tree, then pipeline/look/bench/table_tape/sheet.py",
+ "numbers": "none is read from this JPEG's pixels; counts.json is read from the PNG stills"
+}

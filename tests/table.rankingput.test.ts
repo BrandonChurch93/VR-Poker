@@ -13,7 +13,7 @@ import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Quat, type Thing, type ThingsSlice } from "../src/core/world";
 import {
-  HOME_WAY, LANDING, LET_GO, OFF_THE_CARD, RANKING_PLACE_NEAR_M, REST_CLEAR_M, ROUND_OUT, TABLE, footprintOf, gapBetween, grabbable, halfOf, hasKind, hold, layAt, makeThing, qAxis, qLying, qMul,
+  HOME_WAY, LANDING, LET_GO, OFF_THE_CARD, RANKING_PLACE_NEAR_M, REST_CLEAR_M, ROUND_OUT, TABLE, clearOfCard, deepInCard, footprintOf, gapBetween, grabbable, halfOf, hasKind, hold, layAt, makeThing, qAxis, qLying, qMul,
   release, shapeAt, isPastLineOf, kindOf, system, thingById, wake, yawOf,
 } from "../src/scenes/table";
 import type { SeatName } from "../src/game/events";
@@ -739,6 +739,37 @@ describe("a thing shoved at the ranking card rides over it and lies where it wou
     console.log(`MEASURED ${cases} shoves at the ranking card from the free felt, each against the same shove with no card: in ${rodeOver} a thing rode over the card; ${wentOn} thing(s) would have ended on a card's place: ${wentOn - goneBack - turned} went on along their heading to ${OFF_THE_CARD.headClearM * 1000} mm clear of both cards, ${goneBack} back along it (on would not keep their side of the line, or a thing stands there), ${turned} turned from it (the nearest free way on their side, ${CLEAR_MM} mm or more clear); every other thing lies within ${worst.apartMm.toFixed(3)} mm of its place with no card (${worst.what}); the most under the card's top ${worst.sinkMm.toFixed(3)} mm, the most raised ${worst.jumpMm.toFixed(2)} mm`);
   });
 
+  // The lead's B1768 (4), Dec 6, 2026: the house card goes 45 mm left, to (0.010, 0.29), and with it there this
+  // shove stopped the row above: "keys.shoved turned from its heading: a way along it is free and keeps its
+  // side". MEASURED on f107110d with the card there: the keys knock dice.0 on along their own heading; on the
+  // tick the keys choose their way off the card (their speed 0.2846 m/s, 8.7 mm short of where they would come to
+  // lie) the die is 52.7 mm ahead of them at (0.1400, 0.2560), going on at 0.825 m/s, and the way on was read as
+  // barred by the die where it was on that tick. The die comes to lie at (0.1848, 0.3407), 36.05 mm clear of the
+  // keys' outline at the place on along their heading. The rule: a standing thing still on its way is read
+  // where it comes to lie by itself (things.ts, inAStandingThing), as the rule reads the mover itself.
+  it("a standing thing still on its way bars a way off the card where it comes to lie, not where it is: the keys knock a die on along their heading and go on after it (B1768, 4)", () => {
+    const kind = "keys";
+    const dir: [number, number] = [Math.sin(deg(35)), Math.cos(deg(35))];
+    const label = "the house card at (0.010, 0.29); a keys 50 mm from the ranking card's far side, shoved 35 degrees aslant at 1.5 m/s";
+    const read = two((made) => {
+      const { things } = made;
+      const house = thingById(things, "house_card");
+      if (house) {
+        house.p[0] = 0.01;
+        expect(house.asleep, "the house card lies at rest at its new place").toBe(true);
+      }
+      const t = makeThing(things, kind, [0, 0, 0], { id: `${kind}.shoved` });
+      layAt(things, t, HOME[0], 0, [0, 0, 0, 1]);
+      const reach = Math.max(...footprintOf(t).map((p) => p[1] - t.p[2]));
+      layAt(things, t, HOME[0], HOME[1] - kindOf("ranking_card").size[0] / 2 - reach - 0.05, [0, 0, 0, 1]);
+      return t;
+    }, dir, 1.5, label);
+    expect(read.wentOn, `${label}: things that with no card end on a card's place`).toBeGreaterThanOrEqual(1);
+    expect(read.turned, `${label}: things turned from their heading`).toBe(0);
+    expect(read.goneBack, `${label}: things gone back along their heading`).toBe(0);
+    console.log(`MEASURED ${label}: ${read.wentOn} thing(s) would have ended on a card's place, ${read.wentOn - read.goneBack - read.turned} went on along the heading, ${read.goneBack} back, ${read.turned} turned; the keys lie ${read.wentMm.toFixed(1)} mm from their place with no card; at rest in ${read.ticks} ticks`);
+  });
+
   it("the ranking card itself shoved at what lies beside it: toward the dice, the ashtray, the house card and the free felt; the house card shoved at the ranking card", () => {
     const rows: string[] = [];
     for (const [toward, dir] of [["the dice", [1, 0]], ["the ashtray", [-1, 0]], ["the house card", [0, 1]], ["the free felt", [0, -1]]] as [string, [number, number]][]) {
@@ -761,5 +792,92 @@ describe("a thing shoved at the ranking card rides over it and lies where it wou
       rows.push(`the house card toward the ranking card at ${speed} m/s: went ${read.wentMm.toFixed(1)} mm, back ${read.backMm.toFixed(2)} mm, at rest ${read.gapMm.toFixed(2)} mm from the ranking card, ${read.ticks} ticks`);
     }
     console.log(`MEASURED the ranking card shoved, and the house card shoved at it:\n${rows.join("\n")}`);
+  });
+});
+
+// THE CARD'S CORNER AGAINST A ROUND THING (the lead's B1768, 4, Dec 6, 2026: the house card goes to (0.010, 0.29)).
+// MEASURED on f18eb4f9 with the card there: the ashtray at (-0.150, 0.188), its outline 6.99 mm from the card's
+// outline off the card's corner, was read 0.0 mm clear of the card (clearOfCard read the round thing's reach
+// along each of the card's two sides, a square about its circle), and the call that says where a thing is laid
+// answered the card's own place 12.0 mm off. The rule (things.ts, clearOfCard and deepInCard): a thing read as
+// a circle is read by its circle off the card's corner too. The circle is the one about the 16-sided outline
+// (ROUND_OUT), so the reading is never over the outline's gap and at most 1.96 % of the radius under it.
+describe("a round thing off the card's corner is read by its circle (things.ts, clearOfCard, deepInCard; B1768, 4)", () => {
+  const world = () => {
+    const made = makeWorld();
+    const house = thingById(made.things, "house_card")!;
+    const ashtray = thingById(made.things, "ashtray")!;
+    house.p[0] = 0.01;
+    house.p[2] = 0.29;
+    return { made, house, ashtray };
+  };
+  it("the ashtray, its outline 6.99 mm from the house card's at (0.010, 0.29), is 5 mm clear of the card and not 7.5 mm clear of it", () => {
+    const { house, ashtray } = world();
+    const kind = kindOf("ashtray");
+    const gapMm = gapBetween(footprintOf(house), footprintOf(ashtray)) * 1000;
+    expect(gapMm, "outline to outline, mm").toBeGreaterThan(6.9);
+    expect(gapMm, "outline to outline, mm").toBeLessThan(7.1);
+    expect(clearOfCard(house, house.p[0], house.p[2], ashtray, kind, ashtray.p[0], ashtray.p[2], 0.005), "5 mm clear").toBe(true);
+    expect(deepInCard(house, house.p[0], house.p[2], ashtray, kind, ashtray.p[0], ashtray.p[2], 0.005), "what it lacks of 5 mm").toBe(0);
+    expect(clearOfCard(house, house.p[0], house.p[2], ashtray, kind, ashtray.p[0], ashtray.p[2], 0.0075), "7.5 mm clear").toBe(false);
+    console.log(`MEASURED the ashtray at (${ashtray.p[0].toFixed(3)}, ${ashtray.p[2].toFixed(3)}) and the house card at (0.010, 0.290): outline to outline ${gapMm.toFixed(2)} mm`);
+  });
+  // The lead's B1795 (2): "the card laid there and woken lies within 1 mm of (0.010, 0.29) when it has come to rest
+  // (the slide the shop's builder read at x 0.012 and 0.008)".
+  it.each([0.008, 0.01, 0.012])("the house card laid at (%f, 0.29) and woken lies within 1 mm of where it was laid when it has come to rest", (x) => {
+    const { made, house } = world();
+    house.p[0] = x;
+    wake(house);
+    let ticks = 0;
+    for (; ticks < 300; ticks++) {
+      made.step();
+      if (house.asleep && ticks > 2) break;
+    }
+    expect(house.asleep, "at rest within 300 ticks").toBe(true);
+    const offMm = Math.hypot(house.p[0] - x, house.p[2] - 0.29) * 1000;
+    console.log(`MEASURED the house card laid at (${x}, 0.29) and woken: at rest after ${ticks} ticks, ${offMm.toFixed(3)} mm from where it was laid`);
+    expect(offMm, "from where it was laid, mm").toBeLessThanOrEqual(1);
+  });
+  it("the ashtray set at every place of a 2 mm grid about the card: where it is read clear by a gap the outlines are that far apart or more, and where it is not they are less than the gap and 1.96 % of its radius apart; what it lacks is never more than it must move", () => {
+    const { house, ashtray } = world();
+    const kind = kindOf("ashtray");
+    const r = Math.max(kind.size[0], kind.size[2]) / 2;
+    const rough = r * (ROUND_OUT - 1);
+    const card = footprintOf(house);
+    const own = footprintOf(ashtray).map((p): [number, number] => [p[0] - ashtray.p[0], p[1] - ashtray.p[2]]);
+    const gapAt = (x: number, z: number): number => gapBetween(card, own.map((p): [number, number] => [p[0] + x, p[1] + z]));
+    let read = 0;
+    let clearPlaces = 0;
+    let most = 0;
+    let mostAt = "";
+    const leastOver: Record<string, number> = {};
+    for (const clear of [0.003, 0.005, 0.01]) {
+      for (let x = house.p[0] - 0.2; x <= house.p[0] + 0.2 + 1e-9; x += 0.002) {
+        for (let z = house.p[2] - 0.17; z <= house.p[2] + 0.17 + 1e-9; z += 0.002) {
+          const gap = gapAt(x, z);
+          const isClear = clearOfCard(house, house.p[0], house.p[2], ashtray, kind, x, z, clear);
+          const lacks = deepInCard(house, house.p[0], house.p[2], ashtray, kind, x, z, clear);
+          read++;
+          expect(lacks === 0, `at (${x.toFixed(3)}, ${z.toFixed(3)}) with ${clear * 1000} mm: it lacks nothing where it is clear, and only there`).toBe(isClear);
+          if (isClear) {
+            clearPlaces++;
+            leastOver[`${clear * 1000}`] = Math.min(leastOver[`${clear * 1000}`] ?? Infinity, gap);
+            if (gap < clear - 1e-9) expect.fail(`at (${x.toFixed(3)}, ${z.toFixed(3)}) with ${clear * 1000} mm: read clear, the outlines ${(gap * 1000).toFixed(3)} mm apart`);
+          } else {
+            const under = gap - clear;
+            if (under > most) { most = under; mostAt = `(${x.toFixed(3)}, ${z.toFixed(3)}) with ${clear * 1000} mm`; }
+            // What it lacks is no more than the least it must move to be clear: no place nearer than that is read clear (8 ways).
+            for (let k = 0; k < 8; k++) {
+              const far = lacks * 0.98;
+              if (clearOfCard(house, house.p[0], house.p[2], ashtray, kind, x + far * Math.cos((k * Math.PI) / 4), z + far * Math.sin((k * Math.PI) / 4), clear)) expect.fail(`at (${x.toFixed(3)}, ${z.toFixed(3)}) with ${clear * 1000} mm: it lacks ${(lacks * 1000).toFixed(3)} mm, and ${(far * 1000).toFixed(3)} mm off it is clear`);
+            }
+          }
+        }
+      }
+    }
+    expect(clearPlaces).toBeGreaterThan(read / 10);
+    expect(most * 1000, `the most the outlines were apart over the gap where it was read not clear, at ${mostAt}, mm`).toBeLessThanOrEqual(rough * 1000 + 1e-6);
+    for (const [mm, gap] of Object.entries(leastOver)) expect(gap * 1000, `the least the outlines were apart where it was read ${mm} mm clear, mm`).toBeGreaterThanOrEqual(Number(mm) - 1e-6);
+    console.log(`MEASURED the ashtray at ${read} places about the house card (gaps 3, 5 and 10 mm), ${clearPlaces} read clear: the least the outlines were apart where it was read clear: ${Object.entries(leastOver).map(([mm, gap]) => `${(gap * 1000).toFixed(3)} mm with ${mm} mm`).join(", ")}; read clear with the outlines nearer than the gap 0 times; read not clear with the outlines at most ${(most * 1000).toFixed(3)} mm over the gap, at ${mostAt} (1.96 % of its radius is ${(rough * 1000).toFixed(3)} mm)`);
   });
 });

@@ -345,9 +345,9 @@ export const PLACES: Place[] = [
     ],
   },
   {
-    key: null, id: "house_card", name: "The house card", colour: null, at: [0.055, 0.29], on: "felt", seat: "You", madeBy: "table", inT: false,
+    key: null, id: "house_card", name: "The house card", colour: null, at: [0.01, 0.29], on: "felt", seat: "You", madeBy: "table", inT: false,
     read: "not in T. Placed by table_builder in the one clear patch of the player's side: between his row of cards and the dice, right of the ashtray, left of his glass. 0.19 by 0.125 m, lying lengthways across him",
-    parts: [{ kind: "house_card", at: [0.055, 0.29], yaw: 0 }],
+    parts: [{ kind: "house_card", at: [0.01, 0.29], yaw: 0 }],
   },
   {
     key: null, id: "ranking_card", name: "The ranking card", colour: null, at: [0, 0.17], on: "felt", seat: "You", madeBy: "table", inT: false,

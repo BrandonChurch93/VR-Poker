@@ -19,11 +19,12 @@ import { DEAL_GAP_SECONDS, beginShowTurn, cardId, cardsAt, cardsOf, dealCard, de
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
 import { poseOf } from "../sal/puppet/pose";
 import { breakRoll, bringStacks, potOf, potTo, pushToPot, stacksWorth, takeWhereItLies, toPot } from "./money";
-import { FAN_ID, bringBackStrays, carry, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, release, knockAt, throwOf } from "./queries";
+import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, release, releaseTo, knockAt, throwOf } from "./queries";
 import { sendRefusedHome, stepGoWays, stepLetGoRest } from "./letgo";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
 import { handsTuning } from "../../hands/tuning";
 import { setTable } from "./setup";
+import { warmFreePlace } from "./warm";
 import { stepLiquids } from "./glass";
 import { stepBought } from "./bought";
 import { stepTakenOff } from "./takeoff";
@@ -256,12 +257,24 @@ const syncSalFan = (world: World, tick: number) => {
 };
 
 const handPoint = (world: World, side: HandSide): Vec3 => gripPointOf(world.hands[side].wrist);
+/**
+ * The place a hand names for the thing `id` it lets go on the tick `tick` (the hands' system writes
+ * `world.hands.more[side].sentTo = { id, at: [x, z], tick }` on that tick only; B1909, 5), read as plain
+ * data; null when it names none for this thing on this tick.
+ */
+const sentPlaceOf = (more: unknown, id: string, tick: number): [number, number] | null => {
+  const sent = (more as { sentTo?: unknown } | null | undefined)?.sentTo as { id?: unknown; at?: unknown; tick?: unknown } | null | undefined;
+  if (!sent || typeof sent !== "object" || sent.id !== id || sent.tick !== tick) return null;
+  const at: unknown = sent.at;
+  if (!Array.isArray(at) || at.length < 2 || typeof at[0] !== "number" || typeof at[1] !== "number" || !Number.isFinite(at[0]) || !Number.isFinite(at[1])) return null;
+  return [at[0], at[1]];
+};
 
 export const system: System = {
   name: "things",
   slot: "things",
 
-  init(world: World) {
+  init(world: World, ctx: Ctx) {
     world.things.list = [];
     world.things.made = {};
     world.things.happened = [];
@@ -270,6 +283,8 @@ export const system: System = {
     // A new night: no hand's steps of the night before are kept (handsteps.ts; the lead's B844, 1).
     forgetSteps();
     for (const side of HAND_SIDES) world.things.handWas[side] = { p: safeVec3(handPoint(world, side)), holds: null };
+    // The free-place call's first cost is paid here, outside any tick, once in a process (warm.ts, warmFreePlace; B1768, 2).
+    warmFreePlace(world.things, ctx.clock);
   },
 
   step(world: World, _inputs: Inputs, tick: number, ctx: Ctx) {
@@ -311,7 +326,13 @@ export const system: System = {
       const v = clampVelocity(thrown.v, SIM.maxSpeed);
       const w = thrown.record.length > 0 ? sanitizeSpin(rawW) : ([0, 0, 0] as Vec3);
       if (was.holds !== hand.holds) {
-        if (was.holds !== null) release(things, was.holds, v, w);
+        if (was.holds !== null) {
+          // A hand that names the place of what it lets go on this tick (src/hands: more[side].sentTo; the lead's
+          // B1908 (2) and B1909 (5), (7)): the thing is brought there. With no place named, or none that can be
+          // taken, it is let go with the hand's motion as ever.
+          const sent = sentPlaceOf(more, was.holds, safeTick);
+          if (!sent || !releaseTo(things, was.holds, sent)) release(things, was.holds, v, w);
+        }
         if (hand.holds !== null) hold(things, hand.holds, side, grip);
       }
       if (hand.holds !== null) carry(things, hand.holds, side, grip);
@@ -363,4 +384,5 @@ let drawer: ((world: Readonly<World>, frame: FrameInfo) => void) | null = null;
 export const setDrawer = (fn: typeof drawer) => {
   drawer = fn;
 };
-export { FAN_ID, potOf, stacksWorth };
+export { FAN_ID, fanRowOutline, freePlaceNear, potOf, stacksWorth };
+export { LAY_CLEAR_M } from "./letgo";
