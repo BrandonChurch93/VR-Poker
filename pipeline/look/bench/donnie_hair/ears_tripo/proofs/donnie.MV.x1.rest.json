@@ -48,7 +48,23 @@
     13.239,
     13.19
    ],
-   "theBoxMeanLum_meanChangeAFrame": 0.0477
+   "theBoxMeanLum_meanChangeAFrame": 0.0477,
+   "shiftBox": [
+    1450,
+    350,
+    1920,
+    850
+   ],
+   "shiftOfFrame1_px_xy": [
+    0.0031,
+    -0.065
+   ],
+   "shiftOfTheLastFrame_px_xy": [
+    0.0138,
+    -0.4663
+   ],
+   "theBoxMeanLum_rangeOverTheFrames": 0.251,
+   "theBoxMeanLum_rangeAsShareOfItsMean": 0.0191
   },
   "mvL0": {
    "frames": 8,
@@ -89,7 +105,23 @@
     8.03,
     8.036
    ],
-   "theBoxMeanLum_meanChangeAFrame": 0.0631
+   "theBoxMeanLum_meanChangeAFrame": 0.0631,
+   "shiftBox": [
+    1450,
+    350,
+    1920,
+    850
+   ],
+   "shiftOfFrame1_px_xy": [
+    0.005,
+    -0.0694
+   ],
+   "shiftOfTheLastFrame_px_xy": [
+    0.0164,
+    -0.4667
+   ],
+   "theBoxMeanLum_rangeOverTheFrames": 0.424,
+   "theBoxMeanLum_rangeAsShareOfItsMean": 0.0536
   },
   "mvS0": {
    "frames": 8,
@@ -130,7 +162,23 @@
     6.649,
     6.617
    ],
-   "theBoxMeanLum_meanChangeAFrame": 0.0688
+   "theBoxMeanLum_meanChangeAFrame": 0.0688,
+   "shiftBox": [
+    1450,
+    350,
+    1920,
+    850
+   ],
+   "shiftOfFrame1_px_xy": [
+    0.0051,
+    -0.0694
+   ],
+   "shiftOfTheLastFrame_px_xy": [
+    0.0164,
+    -0.4666
+   ],
+   "theBoxMeanLum_rangeOverTheFrames": 0.45,
+   "theBoxMeanLum_rangeAsShareOfItsMean": 0.0694
   },
   "mvS1": {
    "frames": 8,
@@ -171,7 +219,23 @@
     9.074,
     8.885
    ],
-   "theBoxMeanLum_meanChangeAFrame": 0.1474
+   "theBoxMeanLum_meanChangeAFrame": 0.1474,
+   "shiftBox": [
+    1450,
+    350,
+    1920,
+    850
+   ],
+   "shiftOfFrame1_px_xy": [
+    0.0049,
+    -0.0699
+   ],
+   "shiftOfTheLastFrame_px_xy": [
+    0.0165,
+    -0.4678
+   ],
+   "theBoxMeanLum_rangeOverTheFrames": 0.831,
+   "theBoxMeanLum_rangeAsShareOfItsMean": 0.0883
   },
   "mvS2": {
    "frames": 8,
@@ -212,7 +276,23 @@
     10.081,
     10.113
    ],
-   "theBoxMeanLum_meanChangeAFrame": 0.2136
+   "theBoxMeanLum_meanChangeAFrame": 0.2136,
+   "shiftBox": [
+    1450,
+    350,
+    1920,
+    850
+   ],
+   "shiftOfFrame1_px_xy": [
+    0.0054,
+    -0.0698
+   ],
+   "shiftOfTheLastFrame_px_xy": [
+    0.0174,
+    -0.4673
+   ],
+   "theBoxMeanLum_rangeOverTheFrames": 1.464,
+   "theBoxMeanLum_rangeAsShareOfItsMean": 0.135
   }
  }
 }
