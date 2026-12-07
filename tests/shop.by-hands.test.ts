@@ -176,12 +176,16 @@ describe("each of the eighteen things, bought, taken in the hand and thrown at V
     ["camera", "hands.throw.vince"],
   ];
   it.each(metWithTheHands)("%s: the shop raises %s", isHeard);
-  // Not met: the hand never holds the glass; the boombox and the extinguisher do not reach him.
-  const notMet: readonly [string, string][] = [
-    ["glass", "hands.drink.vince"],
+  // Met with the table's throw that meets a man's post and the table's side in one piece of its way (its "hit" is
+  // written on the man), on the join b27bceff: the two rows passed under their marks there (MEASURED Dec 7, 2026,
+  // 3:50 PM MT) and the marks are struck, the rows as they were.
+  const metWithTheTable: readonly [string, string][] = [
     ["boombox", "hands.throw.vince"],
     ["extinguisher", "hands.throw.vince"],
   ];
+  it.each(metWithTheTable)("%s: the shop raises %s", isHeard);
+  // Not met: the bought glass thrown at Vince raises no hands.drink.vince.
+  const notMet: readonly [string, string][] = [["glass", "hands.drink.vince"]];
   it.fails.each(notMet)("%s: the shop raises %s: NOT MET (B2793)", isHeard);
 
   it("every one of the eighteen has its row above", () => {
@@ -269,9 +273,11 @@ describe("a held thing worked at Vince: the hand takes it, is led to within a fo
   ];
   // NOT MET today, each for a cause outside the shop's files (named in the row's own words below).
   const notMet: Record<string, string> = {
-    beer: "the table gives a bought beer no drink (src/scenes/table/bought.ts, `fill`: glass and whiskey_bottle alone), so it says no \"spill\"",
     quarters: "nothing says a held thing struck the rail",
   };
+  // The beer stood here ("the table gives a bought beer no drink … so it says no spill") until the table's 56e9a407
+  // (the bought beer made full): the row passed under its mark on the join b9939e9f (MEASURED Dec 7, 2026, 3:49 PM
+  // MT) and is a plain row now, as it was.
   // The glass and the camera stood here ("the hand does not hold a bought glass", "the hand does not hold the camera")
   // until the hands' 64e26756: both rows passed under their marks on the join 0d0d8acf (MEASURED Dec 7, 2026, 3:06 PM
   // MT) and are plain rows now, as they were.
@@ -391,7 +397,9 @@ describe("a thing held to the lit lighter in the other hand (kit/13-SHOP.md, sec
 });
 
 describe("a bare hand on a man: the right wrist led to him (kit/13-SHOP.md, section 6)", () => {
-  // Where the wrist is led: from the man's eyes (the table's layout), down to the cheek or the shoulder, up to the crown.
+  // Where the wrist is led: from the middle of the built man's head (world.men.<man>.head), down to the cheek or the
+  // shoulder, up to the crown. Until Dec 7, 2026 these rows led it from the table's stand-in eyes, which lie 0.12 to
+  // 0.17 m lower: the same five acts and the same five events, aimed at the man the player sees.
   const rows: readonly [string, Man, Vec3, number, number, boolean, string][] = [
     ["a slap on Vince's cheek: the open hand comes fast and goes", "Vince", [0.06, -0.04, 0], 8, 2, false, "hands.slap.vince"],
     ["a fast closed fist at Vince's face (dodged or blocked; twice on his temper)", "Vince", [0.06, -0.04, 0], 8, 2, true, "hands.fist.vince"],
@@ -402,13 +410,47 @@ describe("a bare hand on a man: the right wrist led to him (kit/13-SHOP.md, sect
   it.each(rows)("%s", (_name, man, off, ticks, hold, fist, event) => {
     const n = nightByHands(null);
     n.night.engine.step(30);
-    const eyes = eyesOf(n.world, man);
+    const eyes = n.world.men[man].head ?? eyesOf(n.world, man);
     n.leadRight([eyes[0] + off[0], eyes[1] + off[1], eyes[2] + off[2]], ticks, hold, fist);
     const got = play(n, 2 * ticks + hold + 120, null, "right");
     expect(
       got.heard.filter((e) => e.startsWith("hands.")),
-      `the hand on ${man} is to raise ${event} once. The hands held the clay hand back (world.hands.more.right.blocked) on ${got.heldBack} ticks; the shop heard: ${got.heard.join(", ") || "nothing"}`,
+      `the hand on ${man} is to raise ${event} once. The hands held the clay hand back (world.hands.more.right.blocked) on ${got.heldBack} ticks; on the crown of a built head the shop hears by HEAD_TOUCH_M, a STAND-IN until the hands' head ball stands at the built head (the lead's B2911, 2); the shop heard: ${got.heard.join(", ") || "nothing"}`,
     ).toEqual([event]);
+  });
+});
+
+describe("a bare hand on a man is placed by the built man's own head, not by the table's stand-in eyes (found Dec 7, 2026: the layout's eyes lie 0.12 to 0.17 m under the middle of the built heads; Sal's lie under his mouth)", () => {
+  /** The middle of the built man's head as his own row gives it (src/core/world.ts, men.<man>.head). */
+  const headOf = (w: World, man: Man): Vec3 => {
+    const h = w.men[man].head;
+    expect(h, `world.men.${man}.head`).toBeDefined();
+    return h!;
+  };
+  it("a hand that comes slowly and rests at the height of Sal's mouth is a pat, not a pat on his bald head", () => {
+    const n = nightByHands(null);
+    n.night.engine.step(30);
+    const head = headOf(n.world, "Sal");
+    const mouth = n.world.men.Sal.mouth!;
+    n.leadRight([head[0], mouth[1], head[2] + 0.02], 50, 40);
+    const got = play(n, 2 * 50 + 40 + 120, null, "right");
+    expect(got.heard.filter(onAMan), `the hand at the height ${mouth[1].toFixed(3)} of Sal's mouth (his head's middle ${head[1].toFixed(3)}, the layout's eyes ${eyesOf(n.world, "Sal")[1].toFixed(3)}); the shop heard: ${got.heard.join(", ") || "nothing"}`).toEqual(["hands.pat.sal"]);
+  });
+  it("a hand that comes slowly to rest a hand's breadth clear over Sal's crown (0.25 m over his head's middle) is not on him: nothing is heard", () => {
+    const n = nightByHands(null);
+    n.night.engine.step(30);
+    const head = headOf(n.world, "Sal");
+    n.leadRight([head[0], head[1] + 0.25, head[2] + 0.02], 50, 40);
+    const got = play(n, 2 * 50 + 40 + 120, null, "right");
+    expect(got.heard.filter(onAMan), `the hand 0.25 m over the middle of Sal's head; held back ${got.heldBack} ticks; the shop heard: ${got.heard.join(", ") || "nothing"}`).toEqual([]);
+  });
+  it("an open hand that comes fast to the cheek of the built Vince and goes is a slap", () => {
+    const n = nightByHands(null);
+    n.night.engine.step(30);
+    const head = headOf(n.world, "Vince");
+    n.leadRight([head[0] + 0.06, head[1] - 0.04, head[2]], 8, 2);
+    const got = play(n, 2 * 8 + 2 + 120, null, "right");
+    expect(got.heard.filter(onAMan), `the hand at the height ${(head[1] - 0.04).toFixed(3)} (his head's middle ${head[1].toFixed(3)}, the layout's eyes ${eyesOf(n.world, "Vince")[1].toFixed(3)}); held back ${got.heldBack} ticks; the shop heard: ${got.heard.join(", ") || "nothing"}`).toEqual(["hands.slap.vince"]);
   });
 });
 
@@ -424,7 +466,7 @@ describe("the hand closes on a thing a man wears or has in his mouth (kit/13-SHO
     ["Donnie's chain", "Donnie", (w) => { const e = eyesOf(w, "Donnie"); return [e[0] - 0.08, e[1] - 0.25, e[2]]; }, "hands.grab.chain.donnie"],
     ["Vince's jacket", "Vince", (w) => { const e = eyesOf(w, "Vince"); return [e[0] + 0.1, e[1] - 0.35, e[2]]; }, "hands.jacket.vince"],
   ];
-  // MEASURED Dec 7, 2026, 2:38 PM MT, the four rows run plain: the shop heard hands.head.sal for the cigar and
+  // MEASURED Dec 7, 2026, before the commit of 2:36 PM MT, the four rows run plain: the shop heard hands.head.sal for the cigar and
   // hands.pat.<man> for the other three (its touch of a bare hand, src/shop/hears.ts touchesHeard), never the grab.
   it.fails.each(rows)("the hand closes on %s (he holds on, pulls back or covers it): the shop raises its event once: NOT MET (B2842): the shop would need to hear a hand closed within HAND_LENGTH_M of a named place of it on the man, which the world does not give (the men's builder's, by bone)", (_name, man, at, event) => {
     const n = nightByHands(null);

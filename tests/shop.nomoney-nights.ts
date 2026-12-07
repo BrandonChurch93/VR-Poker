@@ -75,7 +75,14 @@ export const EAR_MOMENT = "G1.m02";
  * from the tick an order left the lines of G1.m02 that begin are kept.
  */
 /** What else a night gave, for a row that asks: the orders served, the guard's orders, the last tick, whether it was over. */
-export interface Tally { served: { item: ShopItemId; pressed: number; served: number }[]; byTheGuard: number; lastTick: number; over: boolean }
+export interface Tally {
+  served: { item: ShopItemId; pressed: number; served: number }[];
+  byTheGuard: number;
+  lastTick: number;
+  over: boolean;
+  /** Asked for by giving an empty list: each press of Buy that made no order, with the shop's events on its tick and the tick before, the player's dollars, the orders standing, and what the shop counts free to spend (his dollars off the pot less the prices of the unpaid orders that wait) against the thing's price. */
+  noOrder?: { item: string; pressed: number; events: string[]; dollars: number; standing: number; free: number; price: number; nightOver: boolean }[];
+}
 export const playNight = (seed: number, sweep: boolean, upTo: number, only?: readonly { tick: number; item: ShopItemId }[], earTicks = PLATE_TICKS, tally?: Tally, from = "tests/shop.nomoney.test.ts"): Left[] => {
   const items = SHOP_ITEMS.map((i) => i.id);
   const night = startNight({ preset: "night.later", seed, autoplay: true });
@@ -107,10 +114,19 @@ export const playNight = (seed: number, sweep: boolean, upTo: number, only?: rea
     const tick = w.tick - night.startTick;
     stands.after(tick);
     const begun = w.talk.started.filter((s) => s.lineId === EAR_LINE || s.momentId === EAR_MOMENT);
+    const standing = seen.size;
     for (const o of shop.buying.queue) {
       const row = seen.get(o.orderId) ?? { item: o.itemId, pressed: tick, phase: o.phase };
       row.phase = o.phase;
       seen.set(o.orderId, row);
+    }
+    if (tally?.noOrder) {
+      for (const press of w.hands.presses) {
+        if (!press.startsWith("shop.buy:")) continue;
+        const item = press.slice("shop.buy:".length);
+        if ([...seen.values()].some((row) => row.item === item && row.pressed === tick)) continue;
+        tally.noOrder.push({ item, pressed: tick, events: shop.raisedEvents.filter((e) => e.tick === w.tick || e.tick === w.tick - 1).map((e) => e.event), dollars: w.game.view?.seats.You.dollars ?? -1, standing, free: shop.availableDollars, price: SHOP_ITEMS.find((i) => i.id === item)?.price ?? -1, nightOver: w.game.over || w.game.view?.nightOver === true });
+      }
     }
     const inQueue = new Set(shop.buying.queue.map((o) => o.orderId));
     for (const [orderId, row] of seen) {
