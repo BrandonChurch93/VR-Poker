@@ -184,13 +184,6 @@ const boxPoly = (x: number, z: number, w: number, d: number, yaw: number): Poly 
   return ([[-w / 2, -d / 2], [w / 2, -d / 2], [w / 2, d / 2], [-w / 2, d / 2]] as Flat[]).map(([a, b]): Flat => [x + a * c + b * s, z - a * s + b * c]);
 };
 
-const segDist = (p: Flat, a: Flat, b: Flat): number => {
-  const dx = b[0] - a[0];
-  const dz = b[1] - a[1];
-  const len2 = dx * dx + dz * dz;
-  const t = len2 > 0 ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / len2)) : 0;
-  return hyp2(p[0] - a[0] - dx * t, p[1] - a[1] - dz * t);
-};
 const inside = (p: Flat, poly: Poly): boolean => {
   let sign = 0;
   for (let i = 0; i < poly.length; i++) {
@@ -201,7 +194,24 @@ const inside = (p: Flat, poly: Poly): boolean => {
   }
   return true;
 };
-/** The gap between two outlines seen from above; 0 when they touch or overlap. */
+/**
+ * The gap between two outlines seen from above; 0 when they touch or overlap.
+ *
+ * The least way from a corner of one to an edge of the other is worked out where the edges are walked: the
+ * steps of the function that stood here for it (segDist: the corner's nearest point on the edge, then
+ * hyp.ts's hyp2 of the way to it), written out twice, so that no function is asked for a pair of edges
+ * (tests/table.steady-alloc.test.ts, the tenth row). With the function asked, a pass of the warm calls made
+ * again read two ways on the same code. MEASURED, Dec 7, 2026: in Node (that file's third row run alone, 13
+ * reads each, turn about) the pass made 11.57 to 13.12 MB on ten and 18.23 to 20.95 MB on three; with the
+ * steps here 11.34 to 12.10 MB on all thirteen. On the page's built bundle (a probe; not in the repo;
+ * headless Chrome for Testing 159.0.8154.6) the function's own frame read 2.15 and 2.25 MB on 2 of 114
+ * reads and 0.00 MB on the 112; with the steps here, 0 of 90 reads. Neither count proves the second way
+ * gone; what is held is that the function is asked no more. The page's own set-up is not lowered by it (five
+ * reads each, turn about: 49.70 to 55.35 MB under the warm pass before, 51.85 to 56.67 MB after): on code
+ * the engine has not yet made fast, what the function made is made by gapBetween instead. That the gaps
+ * are the same to the last bit is held by tests/table.landing.test.ts against the steps as they stood.
+ * Headset: UNKNOWN.
+ */
 export const gapBetween = (a: Poly, b: Poly): number => {
   if (a.length === 0 || b.length === 0) return Infinity;
   if (inside(a[0], b) || inside(b[0], a)) return 0;
@@ -215,9 +225,55 @@ export const gapBetween = (a: Poly, b: Poly): number => {
       const b0 = b[j];
       const b1 = b[(j + 1) % b.length];
       if (cross(a0, a1, b0) * cross(a0, a1, b1) < 0 && cross(b0, b1, a0) * cross(b0, b1, a1) < 0) return 0;
-      const d = segDist(a0, b0, b1);
+      // The way from a0 to the edge b0-b1.
+      let d = 0;
+      {
+        const dx = b1[0] - b0[0];
+        const dz = b1[1] - b0[1];
+        const len2 = dx * dx + dz * dz;
+        const t = len2 > 0 ? Math.max(0, Math.min(1, ((a0[0] - b0[0]) * dx + (a0[1] - b0[1]) * dz) / len2)) : 0;
+        const u = a0[0] - b0[0] - dx * t;
+        const v = a0[1] - b0[1] - dz * t;
+        const x = u < 0 ? -u : u;
+        const y = v < 0 ? -v : v;
+        if (x === Infinity) d = x;
+        else if (y === Infinity) d = y;
+        else if (x !== x) d = x;
+        else if (y !== y) d = y;
+        else {
+          const max = x > y ? x : y;
+          if (max !== 0) {
+            const n0 = x / max;
+            const n1 = y / max;
+            d = Math.sqrt(n0 * n0 + n1 * n1) * max;
+          }
+        }
+      }
       if (d < least) least = d;
-      const e = segDist(b0, a0, a1);
+      // The way from b0 to the edge a0-a1.
+      let e = 0;
+      {
+        const dx = a1[0] - a0[0];
+        const dz = a1[1] - a0[1];
+        const len2 = dx * dx + dz * dz;
+        const t = len2 > 0 ? Math.max(0, Math.min(1, ((b0[0] - a0[0]) * dx + (b0[1] - a0[1]) * dz) / len2)) : 0;
+        const u = b0[0] - a0[0] - dx * t;
+        const v = b0[1] - a0[1] - dz * t;
+        const x = u < 0 ? -u : u;
+        const y = v < 0 ? -v : v;
+        if (x === Infinity) e = x;
+        else if (y === Infinity) e = y;
+        else if (x !== x) e = x;
+        else if (y !== y) e = y;
+        else {
+          const max = x > y ? x : y;
+          if (max !== 0) {
+            const n0 = x / max;
+            const n1 = y / max;
+            e = Math.sqrt(n0 * n0 + n1 * n1) * max;
+          }
+        }
+      }
       if (e < least) least = e;
     }
   }
