@@ -103,12 +103,26 @@ try {
   const letGo = rows.find((r) => r.after >= 1 && r.holds === null);
   const named = rows.filter((r) => r.named);
   const offMm = last.thing ? Math.hypot(last.thing[0] - set.place[0], last.thing[2] - set.place[2]) * 1000 : null;
+  // where it FIRST lies still after the let-go (three ticks in no hand without moving), and the tick it moves again
+  // if it does (the game sends his keys home when game.commitSeconds are over; the last frame alone would not say
+  // where the stroke sent them)
+  let firstRest = null;
+  let movesAgain = null;
+  for (let k = 3, still = 0; k < rows.length; k++) {
+    const r = rows[k];
+    const lies = letGo && r.after > letGo.after && r.holds === null && r.thing && rows[k - 1].thing;
+    if (!firstRest) {
+      still = lies && moved(rows[k - 1].thing, r.thing) < 1e-9 ? still + 1 : 0;
+      if (still === 3) firstRest = { ticksAfterTheButtonUp: rows[k - 3].after, thing: r.thing, fromThePlaceAcrossTheFeltMm: Math.hypot(r.thing[0] - set.place[0], r.thing[2] - set.place[2]) * 1000 };
+    } else if (movesAgain === null && r.thing && moved(firstRest.thing, r.thing) > 1e-6) movesAgain = r.after;
+  }
   const steps = rows.filter((r) => r.after >= 1 && (!letGo || r.after <= letGo.after + 1)).map((r) => Number(r.stepMm.toFixed(2)));
   const reading = {
     seed, thing, kind: set.kind, layAt: set.lay, hand: set.side, place: set.place, pointer: set.pointer, settledAfter: set.settledAfter,
     ticksBeforeTheButtonUp: BEFORE, ticksAfter: AFTER, ticksAFrame: EVERY, frames: frame, framesASecond: 60 / EVERY,
     letGoTicksAfterTheButtonUp: letGo ? letGo.after : null, wristStepsMmFromTheButtonUpToTheLetGo: steps,
     placesNamedInTheHandsSlice: named.map((r) => ({ after: r.after, ...r.named })),
+    firstRestAfterTheLetGo: firstRest, movesAgainTicksAfterTheButtonUp: movesAgain,
     firstTickLyingStillToTheEnd: rows[rest].after, stillMovingAtTheLastFrame: rest === rows.length - 1,
     thingAtTheLastFrame: last.thing, whereAtTheLastFrame: last.where, fromThePlaceAcrossTheFeltMm: offMm,
   };
