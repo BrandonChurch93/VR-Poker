@@ -12,7 +12,8 @@
 // his head stands upright, the laugh's peak): in each column of the middle third of his upper row, the px right
 // above the row's top px that are gum (4), hollow (5) or the upper lip's inner face (an all-skin triangle of the
 // mouth's box that stands more than 3 mm behind the lip's foremost point in the head file's own frame at rest). The rim is the median of the columns.
-// The bar is F3's 0.
+// The bar (B2469 (1), lead, 5:13 AM MT): 0 rows of gum and hollow, F3's 0. The lip's inner face is told beside in the
+// same print as a reading and has no bar here, "since no fit of yours can move it": it is the head's own skin.
 import { readFileSync } from "node:fs";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -207,7 +208,7 @@ const cell = async (set: Set, from: "seat" | "face" | "seat, his head upright" =
   return { part, mouth, headDownDeg, turnedFromTheEyeDeg, leanDeg };
 };
 
-type Rim = { rows: number; gum: number; hollow: number; lipInner: number; columns: number };
+type Rim = { rows: number; gum: number; hollow: number; lipInner: number; gumAndHollow: number; columns: number };
 const rimOf = (part: Uint8Array): Rim => {
   const upper = rowOf(part, 1);
   const third = Math.floor(upper.columns / 3);
@@ -227,12 +228,12 @@ const rimOf = (part: Uint8Array): Rim => {
     all.push(g + h + d); gum.push(g); hollow.push(h); down.push(d);
   }
   const median = (a: number[]): number => { const s = [...a].sort((p, q) => p - q); return s.length ? (s[(s.length - 1) >> 1]! + s[s.length >> 1]!) / 2 : NaN; };
-  return { rows: median(all), gum: median(gum), hollow: median(hollow), lipInner: median(down), columns: all.length };
+  return { rows: median(all), gum: median(gum), hollow: median(hollow), lipInner: median(down), gumAndHollow: median(gum.map((g, k) => g + hollow[k]!)), columns: all.length };
 };
 
 describe("the rim over Donnie's upper teeth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture)", () => {
   for (const set of ["rough", "film"] as const) {
-    it(`${set}: no row of gum, hollow or the lip's inner face stands between his upper lip and his upper teeth in the middle third of the row (F3's ${F3_RIM_ROWS})`, async () => {
+    it(`${set}: no row of gum or hollow stands right above his upper teeth in the middle third of the row (F3's ${F3_RIM_ROWS}); the lip's inner face is told beside`, async () => {
       const { part, mouth } = await cell(set, "seat, his head upright");
       const rim = rimOf(part);
       if (process.env.MOUTH_RIM_COLUMN) {
@@ -243,9 +244,9 @@ describe("the rim over Donnie's upper teeth at his laugh's peak, from the seat i
         while (top < H && part[top * W + x] !== 1) top++;
         console.log(`Donnie ${set}, column ${x}, rows ${top - 14} to ${top}: ` + Array.from({ length: 15 }, (_, k) => part[(top - 14 + k) * W + x]).join(" "));
       }
-      console.log(`Donnie ${set}, cell ${W}x${H} at ${FOV} degrees from the seat, his head upright in the picture, laugh's peak (jawOpen ${mouth.jawOpen}): the rim over his upper teeth ${rim.rows} px rows (median of ${rim.columns} columns): gum ${rim.gum}, hollow ${rim.hollow}, the lip's inner face ${rim.lipInner}`);
+      console.log(`Donnie ${set}, cell ${W}x${H} at ${FOV} degrees from the seat, his head upright in the picture, laugh's peak (jawOpen ${mouth.jawOpen}): the rim over his upper teeth ${rim.rows} px rows (median of ${rim.columns} columns): gum and hollow ${rim.gumAndHollow} (gum ${rim.gum}, hollow ${rim.hollow}); beside, no bar: the lip's inner face ${rim.lipInner}`);
       expect(rim.columns).toBeGreaterThan(12);
-      expect(rim.rows, `the rim over his upper teeth is ${rim.rows} px rows: gum ${rim.gum}, hollow ${rim.hollow}, the lip's inner face ${rim.lipInner}`).toBeLessThanOrEqual(F3_RIM_ROWS);
+      expect(rim.gumAndHollow, `gum and hollow stand ${rim.gumAndHollow} px rows above his upper teeth (gum ${rim.gum}, hollow ${rim.hollow}); beside, no bar: the lip's inner face ${rim.lipInner}, all three ${rim.rows}`).toBeLessThanOrEqual(F3_RIM_ROWS);
     }, 60_000);
   }
 });
