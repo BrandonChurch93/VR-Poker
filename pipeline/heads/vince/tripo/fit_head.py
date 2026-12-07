@@ -2665,6 +2665,10 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
         rec["cornerFollow"] = corner
     if speech:
         rec["speechFolds"] = speech
+    if K.get("lipBand"):                                               # last of the lips' steps, after every fold: lip_band.py (lead's B2884 (3)(a), B2908 (4))
+        import lip_band
+        tg2, rec["lipBand"] = lip_band.tuck(pos, tris, part[src_of], np.where((part[src_of] == 0) & (st[src_of] == 2))[0], tg2, nms, K["lipBand"])
+        lap(f"{name} lip's band: " + json.dumps(rec["lipBand"]))
     return {"behind": np.where((part[src_of] == 0) & (st[src_of] == 2))[0], "pos": pos, "nrm": NRM, "tan": TAN, "uv": UV, "tris": tris, "part": partn, "col": col, "tg": tg2, "colour": cb.getvalue(), "normal": nb_.getvalue(), "roughness": rb_.getvalue(), "skinRoughness": skin_rough, "skinMetal": skin_metal, "src_of": src_of}, rec
 
 
