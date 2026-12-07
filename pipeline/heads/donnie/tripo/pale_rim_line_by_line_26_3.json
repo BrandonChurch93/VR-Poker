@@ -7,7 +7,7 @@
   790
  ],
  "checkout": {
-  "commit": "1590faa83f314cb804ee9b34c6783a64d3be2d13",
+  "commit": "95ff679166ab561d4904e352adaa19b759337a78",
   "filesThatDifferFromTheCommit": 0
  },
  "tier": "rough",
@@ -491,7 +491,7 @@
     ]
    },
    "file": {
-    "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+    "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
     "headBytes": 3542804,
     "pagesCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
     "pagesFilesThatDifferFromTheCommit": 0,
@@ -1339,7 +1339,7 @@
     ]
    },
    "file": {
-    "headSha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+    "headSha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
     "headBytes": 3542804,
     "pagesCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
     "pagesFilesThatDifferFromTheCommit": 0,
@@ -1696,5 +1696,8 @@
     ]
    }
   }
+ },
+ "readAgain": {
+  "says": "B2711 (1): read again on the rough file of commit 86a104da (sha256 fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20), handed by --heads on the scratch checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8, at rest, 26.3, both drawers, lit and grey. The values that differ from the reading on sha256 205d9630: none (the head file's own sha256 alone)."
  }
 }
