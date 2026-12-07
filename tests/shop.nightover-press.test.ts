@@ -15,11 +15,18 @@
 // half of each row: it is read (an order, or buy.short), so the silence after the end is the rule's and not the
 // press's.
 //
-// SEEN FAILING Dec 7, 2026, 4:03 PM MT (clock read), with `!gate.nightOver &&` taken out of the shop's read of
-// the presses (src/shop/system.ts) and the rows otherwise as they stand: both rows of the end fell on their
-// event half (seed 166: buy.card for the peanuts; seed 1: buy.card for the peanuts and buy.short for the
-// boombox). The dollar half did NOT fall with that gate out: no order was made and no dollar moved, so
-// something beyond that one gate holds the dollar after the end, and which line it is is UNKNOWN here (not read).
+// SEEN FAILING Dec 7, 2026 (clock reads), the rows otherwise as they stand:
+//   4:03 PM MT, with `!gate.nightOver &&` out of the shop's read of the presses (src/shop/system.ts): both rows
+//     of the end fell on their EVENT half (seed 166: buy.card for the peanuts; seed 1: buy.card for the peanuts
+//     and buy.short for the boombox). The order half did not fall with that one gate out.
+//   4:16 PM MT, with that gate out AND the serve's two gates of the night's end out of src/shop/buying.ts (the
+//     `!gate.nightOver` that lets no order begin its payment, and the block that drops every unpaid order at the
+//     night's end): both rows fell on BOTH halves, an order standing in world.shop.orders for each of the three
+//     things (at most 2 at once on seed 166).
+// The DOLLAR ITSELF moved in neither (160 and 30 before and after): what holds it last is the game's own line,
+// not the shop's (src/game/system.ts, step: the shop's spends are read only `if (!night.over)`). That line is
+// the game's and was not taken out here, so "takes no dollar" is seen failing in these rows only as far as its
+// cause in the shop: an order or a spend made after the end.
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
@@ -81,8 +88,8 @@ describe("after the night's end a press of Buy raises no event and takes no doll
     const got = (["peanuts", "boombox", "quarters"] as const).map((item) => ({ item, ...n.pressAndPlay(item, PLATE_TICKS + 30) }));
     console.log(`MEASURED seed ${seed}: the night over on tick ${overOn} with ${had} dollars before the player; Buy pressed after it for ${got.map((g) => `${g.item} (${price(g.item)} dollars): events [${g.events.join(",")}], dollars ${g.before.dollars} -> ${g.after.dollars}, orders at most ${g.most.orders}`).join("; ")}`);
     for (const g of got) {
-      expect({ item: g.item, events: g.events, dispatched: g.dispatched }, `the press of Buy for the ${g.item} after the night's end (tick ${overOn}) raised an event`).toEqual({ item: g.item, events: [], dispatched: 0 });
-      expect({ item: g.item, most: g.most, after: g.after }, `the press of Buy for the ${g.item} after the night's end made an order, a spend or took a dollar`).toEqual({ item: g.item, most: { queue: g.before.queue, orders: g.before.orders, spends: g.before.spends }, after: g.before });
+      expect.soft({ item: g.item, events: g.events, dispatched: g.dispatched }, `the press of Buy for the ${g.item} after the night's end (tick ${overOn}) raised an event`).toEqual({ item: g.item, events: [], dispatched: 0 });
+      expect.soft({ item: g.item, most: g.most, after: g.after }, `the press of Buy for the ${g.item} after the night's end made an order, a spend or took a dollar`).toEqual({ item: g.item, most: { queue: g.before.queue, orders: g.before.orders, spends: g.before.spends }, after: g.before });
     }
   });
 
