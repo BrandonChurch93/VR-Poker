@@ -1,0 +1,22 @@
+{
+ "man": "donnie",
+ "tier": "rough",
+ "facesTried": 72,
+ "facesWithAPointInTheFlesh": 0,
+ "worst": {
+  "points": 0,
+  "deeper": 0,
+  "deepestMm": 0.0
+ },
+ "byFace": {},
+ "hollowsWall": {
+  "note": "the hollow's triangles off the lip loop, 12 places a triangle: places outside the head's skin",
+  "facesWithAPlaceOutside": 0,
+  "places": 0,
+  "byFace": {}
+ },
+ "shapesTheGameDoesNotDrive": {
+  "note": "each at 1.0; outside bar 4, listed so that nobody is surprised",
+  "byShape": {}
+ }
+}
