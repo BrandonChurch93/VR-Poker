@@ -1,11 +1,11 @@
 # The lines without a voice: the plan, with no call made
 
-Written Dec 7, 2026, 11:38:54 AM MT by `node pipeline/sound/restplan.mjs --write` (kit/notes/brief-sound-ninth-owner.md, Job 3). Every number here is MEASURED on the files named unless it is labelled otherwise. Nobody has heard a voice.
+Written Dec 7, 2026, 11:57:49 AM MT by `node pipeline/sound/restplan.mjs --write` (kit/notes/brief-sound-ninth-owner.md, Job 3). Every number here is MEASURED on the files named unless it is labelled otherwise. Nobody has heard a voice.
 
 ## What it is counted from
 
 - `script/lines.json` (sha256 230a7aa2e00a2904): 657 rows; 645 voice rows (kinds `line` and `sound`) and 12 cues.
-- `public/audio/manifest.json` (sha256 2bcfa95f3fc3d117): 615 voice rows and 11 cues have their shipped file in both sets.
+- `public/audio/manifest.json` (sha256 4b4a6476de170902): 615 voice rows and 11 cues have their shipped file in both sets.
 - The joiner's table of plays, `pipeline/sound/rest/voice-plays-by-line.json` (sha256 5dcc34533889c012; a copy of `kit/notes/voice-plays-by-line.json` of `agent/whole-game`, made Dec 4, 2026, 10:25 PM MT by whole_game_joiner at commit 147f60d21f14da2d3401f2f51183497407524e48): 400 nights on paper for each of three kinds of night, `first` (485.6 spoken rows a night), `later` (481.2) and `doing` (719.2). STATED by the joiner; not run again here. The table's own `script/lines.json` is NOT this tree's file (sha256 differs).
 - The lead's list of the shop's ids, `pipeline/sound/rest/shop-ids.json`: 122 ids, 0 of them not in `script/lines.json`, 121 of them with a voice already.
 - The price: 0.4397 credits a character, the ledger's own (`audio/LEDGER.csv`: every kept voice call's charge over its characters). A call is planned at its characters times that, rounded up.

@@ -81805,6 +81805,68 @@
    "model": "small.en",
    "when": "Dec 7, 2026, 11:26 AM MT",
    "file": "out/work/sound/rest-cuts/H2.07.take1.third/H2.07.wav"
+  },
+  "2778f95b184abb225bf92da7475d24919fa8fad672be04ee7a647a5e03485800:small.en": {
+   "text": "Okay, okay! I got nothing! Stop looking at me!",
+   "words": [
+    {
+     "w": "Okay,",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.487
+    },
+    {
+     "w": "okay!",
+     "start": 0.84,
+     "end": 0.84,
+     "p": 0.878
+    },
+    {
+     "w": "I",
+     "start": 1.26,
+     "end": 1.42,
+     "p": 0.997
+    },
+    {
+     "w": "got",
+     "start": 1.42,
+     "end": 1.58,
+     "p": 0.921
+    },
+    {
+     "w": "nothing!",
+     "start": 1.58,
+     "end": 2,
+     "p": 0.954
+    },
+    {
+     "w": "Stop",
+     "start": 2.42,
+     "end": 2.56,
+     "p": 0.957
+    },
+    {
+     "w": "looking",
+     "start": 2.56,
+     "end": 2.88,
+     "p": 0.997
+    },
+    {
+     "w": "at",
+     "start": 2.88,
+     "end": 3.18,
+     "p": 0.999
+    },
+    {
+     "w": "me!",
+     "start": 3.18,
+     "end": 3.42,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 7, 2026, 11:55 AM MT",
+   "file": "audio/voice/cuts/C11.13.wav"
   }
  },
  "rows": {
@@ -112904,13 +112966,13 @@
    "spoken": "Okay, okay! I got nothing! Stop looking at me!",
    "cut": {
     "file": "audio/voice/source/C11.13.take1.wav",
-    "start": 0.04,
+    "start": 0.48,
     "end": 4.12
    },
-   "sha256": "c8b29700755d46ad",
+   "sha256": "2778f95b184abb22",
    "first": {
     "model": "small.en",
-    "heard": "Okay! Okay! I got nothing! Stop looking at me!",
+    "heard": "Okay, okay! I got nothing! Stop looking at me!",
     "pass": true,
     "want": [
      "okay",
@@ -112947,7 +113009,7 @@
    "remake": false,
    "listenFirst": false,
    "by": "the first hearing",
-   "when": "Dec 7, 2026, 10:55 AM MT"
+   "when": "Dec 7, 2026, 11:55 AM MT"
   },
   "D3.23": {
    "id": "D3.23",

@@ -11,10 +11,10 @@
  "text_sent": "[cracking, blurts it out] Okay, okay! I got nothing! Stop looking at me!",
  "scene": {
   "file": "audio/voice/source/C11.13.take1.wav",
-  "start": 0.04,
+  "start": 0.48,
   "end": 4.12
  },
- "seconds": 4.08,
+ "seconds": 3.64,
  "words": {
   "start": 0.52,
   "end": 4.2
@@ -22,238 +22,238 @@
  "characters": [
   {
    "c": " ",
-   "start": 0.47,
-   "end": 0.47
+   "start": 0.03,
+   "end": 0.03
   },
   {
    "c": "O",
-   "start": 0.47,
-   "end": 0.558
+   "start": 0.03,
+   "end": 0.118
   },
   {
    "c": "k",
-   "start": 0.558,
-   "end": 0.645
+   "start": 0.118,
+   "end": 0.205
   },
   {
    "c": "a",
-   "start": 0.645,
-   "end": 0.732
+   "start": 0.205,
+   "end": 0.292
   },
   {
    "c": "y",
-   "start": 0.732,
-   "end": 0.82
+   "start": 0.292,
+   "end": 0.38
   },
   {
    "c": ",",
-   "start": 0.82,
-   "end": 0.82
+   "start": 0.38,
+   "end": 0.38
   },
   {
    "c": " ",
-   "start": 0.82,
-   "end": 1.08
+   "start": 0.38,
+   "end": 0.64
   },
   {
    "c": "o",
-   "start": 1.08,
-   "end": 1.12
+   "start": 0.64,
+   "end": 0.68
   },
   {
    "c": "k",
-   "start": 1.12,
-   "end": 1.16
+   "start": 0.68,
+   "end": 0.72
   },
   {
    "c": "a",
-   "start": 1.16,
-   "end": 1.2
+   "start": 0.72,
+   "end": 0.76
   },
   {
    "c": "y",
-   "start": 1.2,
-   "end": 1.24
+   "start": 0.76,
+   "end": 0.8
   },
   {
    "c": "!",
-   "start": 1.24,
-   "end": 1.24
+   "start": 0.8,
+   "end": 0.8
   },
   {
    "c": " ",
-   "start": 1.24,
-   "end": 1.7
+   "start": 0.8,
+   "end": 1.26
   },
   {
    "c": "I",
-   "start": 1.7,
-   "end": 1.84
+   "start": 1.26,
+   "end": 1.4
   },
   {
    "c": " ",
-   "start": 1.84,
-   "end": 1.84
+   "start": 1.4,
+   "end": 1.4
   },
   {
    "c": "g",
-   "start": 1.84,
-   "end": 1.9
+   "start": 1.4,
+   "end": 1.46
   },
   {
    "c": "o",
-   "start": 1.9,
-   "end": 1.96
+   "start": 1.46,
+   "end": 1.52
   },
   {
    "c": "t",
-   "start": 1.96,
-   "end": 2.02
+   "start": 1.52,
+   "end": 1.58
   },
   {
    "c": " ",
-   "start": 2.02,
-   "end": 2.02
+   "start": 1.58,
+   "end": 1.58
   },
   {
    "c": "n",
-   "start": 2.02,
-   "end": 2.08
+   "start": 1.58,
+   "end": 1.64
   },
   {
    "c": "o",
-   "start": 2.08,
-   "end": 2.14
+   "start": 1.64,
+   "end": 1.7
   },
   {
    "c": "t",
-   "start": 2.14,
-   "end": 2.2
+   "start": 1.7,
+   "end": 1.76
   },
   {
    "c": "h",
-   "start": 2.2,
-   "end": 2.26
+   "start": 1.76,
+   "end": 1.82
   },
   {
    "c": "i",
-   "start": 2.26,
-   "end": 2.32
+   "start": 1.82,
+   "end": 1.88
   },
   {
    "c": "n",
-   "start": 2.32,
-   "end": 2.38
+   "start": 1.88,
+   "end": 1.94
   },
   {
    "c": "g",
-   "start": 2.38,
-   "end": 2.44
+   "start": 1.94,
+   "end": 2
   },
   {
    "c": "!",
-   "start": 2.44,
-   "end": 2.44
+   "start": 2,
+   "end": 2
   },
   {
    "c": " ",
-   "start": 2.44,
-   "end": 2.86
+   "start": 2,
+   "end": 2.42
   },
   {
    "c": "S",
-   "start": 2.86,
-   "end": 2.895
+   "start": 2.42,
+   "end": 2.455
   },
   {
    "c": "t",
-   "start": 2.895,
-   "end": 2.93
+   "start": 2.455,
+   "end": 2.49
   },
   {
    "c": "o",
-   "start": 2.93,
-   "end": 2.965
+   "start": 2.49,
+   "end": 2.525
   },
   {
    "c": "p",
-   "start": 2.965,
-   "end": 3
+   "start": 2.525,
+   "end": 2.56
   },
   {
    "c": " ",
-   "start": 3,
-   "end": 3
+   "start": 2.56,
+   "end": 2.56
   },
   {
    "c": "l",
-   "start": 3,
-   "end": 3.049
+   "start": 2.56,
+   "end": 2.609
   },
   {
    "c": "o",
-   "start": 3.049,
-   "end": 3.097
+   "start": 2.609,
+   "end": 2.657
   },
   {
    "c": "o",
-   "start": 3.097,
-   "end": 3.146
+   "start": 2.657,
+   "end": 2.706
   },
   {
    "c": "k",
-   "start": 3.146,
-   "end": 3.194
+   "start": 2.706,
+   "end": 2.754
   },
   {
    "c": "i",
-   "start": 3.194,
-   "end": 3.243
+   "start": 2.754,
+   "end": 2.803
   },
   {
    "c": "n",
-   "start": 3.243,
-   "end": 3.291
+   "start": 2.803,
+   "end": 2.851
   },
   {
    "c": "g",
-   "start": 3.291,
-   "end": 3.34
+   "start": 2.851,
+   "end": 2.9
   },
   {
    "c": " ",
-   "start": 3.34,
-   "end": 3.34
+   "start": 2.9,
+   "end": 2.9
   },
   {
    "c": "a",
-   "start": 3.34,
-   "end": 3.48
+   "start": 2.9,
+   "end": 3.04
   },
   {
    "c": "t",
-   "start": 3.48,
-   "end": 3.62
+   "start": 3.04,
+   "end": 3.18
   },
   {
    "c": " ",
-   "start": 3.62,
-   "end": 3.62
+   "start": 3.18,
+   "end": 3.18
   },
   {
    "c": "m",
-   "start": 3.62,
-   "end": 3.74
+   "start": 3.18,
+   "end": 3.3
   },
   {
    "c": "e",
-   "start": 3.74,
-   "end": 3.86
+   "start": 3.3,
+   "end": 3.42
   },
   {
    "c": "!",
-   "start": 3.86,
-   "end": 3.86
+   "start": 3.42,
+   "end": 3.42
   }
  ],
  "matched": "letter for letter",
@@ -261,48 +261,48 @@
  "wordTimes": [
   {
    "w": "Okay,",
-   "start": 0.47,
-   "end": 0.82
+   "start": 0.03,
+   "end": 0.38
   },
   {
    "w": "okay!",
-   "start": 1.08,
-   "end": 1.24
+   "start": 0.64,
+   "end": 0.8
   },
   {
    "w": "I",
-   "start": 1.7,
-   "end": 1.84
+   "start": 1.26,
+   "end": 1.4
   },
   {
    "w": "got",
-   "start": 1.84,
-   "end": 2.02
+   "start": 1.4,
+   "end": 1.58
   },
   {
    "w": "nothing!",
-   "start": 2.02,
-   "end": 2.44
+   "start": 1.58,
+   "end": 2
   },
   {
    "w": "Stop",
-   "start": 2.86,
-   "end": 3
+   "start": 2.42,
+   "end": 2.56
   },
   {
    "w": "looking",
-   "start": 3,
-   "end": 3.34
+   "start": 2.56,
+   "end": 2.9
   },
   {
    "w": "at",
-   "start": 3.34,
-   "end": 3.62
+   "start": 2.9,
+   "end": 3.18
   },
   {
    "w": "me!",
-   "start": 3.62,
-   "end": 3.86
+   "start": 3.18,
+   "end": 3.42
   }
  ],
  "timing": {
@@ -332,263 +332,279 @@
    },
    "note": "the words are the hearing's, one for one the row's; each word's letters are spread evenly over the word, for a hearing times words and not letters. `movedBy` is the largest distance from the service's times as they came. Not the check of kit/addenda/009, section 4: a second way, so that a caption and a mouth are not left on times nothing has placed."
   },
-  "cut": "c8b29700755d46ad",
+  "cut": "2778f95b184abb22",
   "sound": {
    "from": 0.03,
-   "to": 3.96
+   "to": 3.52
   },
-  "firstWordAfterSound": 0.44,
+  "firstWordAfterSound": 0,
   "movedBy": {
    "start": {
     "w": "looking",
     "by": 0.16,
-    "timing": 3.16,
-    "tool": 3
+    "timing": 2.72,
+    "tool": 2.56
    },
    "end": {
     "w": "okay!",
     "by": 0.32,
-    "timing": 1.56,
-    "tool": 1.24
+    "timing": 1.12,
+    "tool": 0.8
    },
    "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "headTrim": {
+   "seconds": 0.44,
+   "rule": "the lead's mails B2689 (3), Dec 7, 2026, 11:23 AM MT, and B2699 (1), 11:32 AM MT: the script writes no sound before the row's first word, so the sound before it is trimmed; the untrimmed cut is kept and every time is moved by the trim's length",
+   "untrimmed": {
+    "wav": "audio/voice/source/untrimmed/C11.13.wav",
+    "json": "audio/voice/source/untrimmed/C11.13.json",
+    "sha16": "c8b29700755d46ad"
+   },
+   "before": {
+    "from": 0.03,
+    "to": 0.31,
+    "peakDbUnderFilePeak": 1.1
+   },
+   "unknown": "what the trimmed sound is, by ear: UNKNOWN",
+   "note": "the head of the cut was trimmed by `seconds`. The row was heard and timed on its untrimmed cut (`untrimmed`, kept); every time of this record is that cut's time less `seconds`. The times written inside `why` and `secondWay` are the untrimmed cut's. `before`: where the untrimmed cut sounded before the silence that ends at the first word, and how far under the file's peak its loudest sample lay (MEASURED)."
   }
  },
  "charactersAsCame": [
   {
    "c": " ",
-   "start": 0.511,
-   "end": 0.52
+   "start": 0.071,
+   "end": 0.08
   },
   {
    "c": "O",
-   "start": 0.52,
-   "end": 0.62
+   "start": 0.08,
+   "end": 0.18
   },
   {
    "c": "k",
-   "start": 0.62,
-   "end": 0.72
+   "start": 0.18,
+   "end": 0.28
   },
   {
    "c": "a",
-   "start": 0.72,
-   "end": 0.82
+   "start": 0.28,
+   "end": 0.38
   },
   {
    "c": "y",
-   "start": 0.82,
-   "end": 0.92
+   "start": 0.38,
+   "end": 0.48
   },
   {
    "c": ",",
-   "start": 0.92,
-   "end": 0.96
+   "start": 0.48,
+   "end": 0.52
   },
   {
    "c": " ",
-   "start": 0.96,
-   "end": 1
+   "start": 0.52,
+   "end": 0.56
   },
   {
    "c": "o",
-   "start": 1,
-   "end": 1.14
+   "start": 0.56,
+   "end": 0.7
   },
   {
    "c": "k",
-   "start": 1.14,
-   "end": 1.28
+   "start": 0.7,
+   "end": 0.84
   },
   {
    "c": "a",
-   "start": 1.28,
-   "end": 1.42
+   "start": 0.84,
+   "end": 0.98
   },
   {
    "c": "y",
-   "start": 1.42,
-   "end": 1.56
+   "start": 0.98,
+   "end": 1.12
   },
   {
    "c": "!",
-   "start": 1.56,
-   "end": 1.72
+   "start": 1.12,
+   "end": 1.28
   },
   {
    "c": " ",
-   "start": 1.72,
-   "end": 1.8
+   "start": 1.28,
+   "end": 1.36
   },
   {
    "c": "I",
-   "start": 1.8,
-   "end": 1.84
+   "start": 1.36,
+   "end": 1.4
   },
   {
    "c": " ",
-   "start": 1.84,
-   "end": 1.88
+   "start": 1.4,
+   "end": 1.44
   },
   {
    "c": "g",
-   "start": 1.88,
-   "end": 1.933
+   "start": 1.44,
+   "end": 1.493
   },
   {
    "c": "o",
-   "start": 1.933,
-   "end": 1.987
+   "start": 1.493,
+   "end": 1.547
   },
   {
    "c": "t",
-   "start": 1.987,
-   "end": 2.04
+   "start": 1.547,
+   "end": 1.6
   },
   {
    "c": " ",
-   "start": 2.04,
-   "end": 2.12
+   "start": 1.6,
+   "end": 1.68
   },
   {
    "c": "n",
-   "start": 2.12,
-   "end": 2.177
+   "start": 1.68,
+   "end": 1.737
   },
   {
    "c": "o",
-   "start": 2.177,
-   "end": 2.234
+   "start": 1.737,
+   "end": 1.794
   },
   {
    "c": "t",
-   "start": 2.234,
-   "end": 2.291
+   "start": 1.794,
+   "end": 1.851
   },
   {
    "c": "h",
-   "start": 2.291,
-   "end": 2.349
+   "start": 1.851,
+   "end": 1.909
   },
   {
    "c": "i",
-   "start": 2.349,
-   "end": 2.406
+   "start": 1.909,
+   "end": 1.966
   },
   {
    "c": "n",
-   "start": 2.406,
-   "end": 2.463
+   "start": 1.966,
+   "end": 2.023
   },
   {
    "c": "g",
-   "start": 2.463,
-   "end": 2.52
+   "start": 2.023,
+   "end": 2.08
   },
   {
    "c": "!",
-   "start": 2.52,
-   "end": 2.76
+   "start": 2.08,
+   "end": 2.32
   },
   {
    "c": " ",
-   "start": 2.76,
-   "end": 2.92
+   "start": 2.32,
+   "end": 2.48
   },
   {
    "c": "S",
-   "start": 2.92,
-   "end": 2.96
+   "start": 2.48,
+   "end": 2.52
   },
   {
    "c": "t",
-   "start": 2.96,
-   "end": 3
+   "start": 2.52,
+   "end": 2.56
   },
   {
    "c": "o",
-   "start": 3,
-   "end": 3.04
+   "start": 2.56,
+   "end": 2.6
   },
   {
    "c": "p",
-   "start": 3.04,
-   "end": 3.08
+   "start": 2.6,
+   "end": 2.64
   },
   {
    "c": " ",
-   "start": 3.08,
-   "end": 3.16
+   "start": 2.64,
+   "end": 2.72
   },
   {
    "c": "l",
-   "start": 3.16,
-   "end": 3.194
+   "start": 2.72,
+   "end": 2.754
   },
   {
    "c": "o",
-   "start": 3.194,
-   "end": 3.229
+   "start": 2.754,
+   "end": 2.789
   },
   {
    "c": "o",
-   "start": 3.229,
-   "end": 3.263
+   "start": 2.789,
+   "end": 2.823
   },
   {
    "c": "k",
-   "start": 3.263,
-   "end": 3.297
+   "start": 2.823,
+   "end": 2.857
   },
   {
    "c": "i",
-   "start": 3.297,
-   "end": 3.331
+   "start": 2.857,
+   "end": 2.891
   },
   {
    "c": "n",
-   "start": 3.331,
-   "end": 3.366
+   "start": 2.891,
+   "end": 2.926
   },
   {
    "c": "g",
-   "start": 3.366,
-   "end": 3.4
+   "start": 2.926,
+   "end": 2.96
   },
   {
    "c": " ",
-   "start": 3.4,
-   "end": 3.48
+   "start": 2.96,
+   "end": 3.04
   },
   {
    "c": "a",
-   "start": 3.48,
-   "end": 3.56
+   "start": 3.04,
+   "end": 3.12
   },
   {
    "c": "t",
-   "start": 3.56,
-   "end": 3.64
+   "start": 3.12,
+   "end": 3.2
   },
   {
    "c": " ",
-   "start": 3.64,
-   "end": 3.76
+   "start": 3.2,
+   "end": 3.32
   },
   {
    "c": "m",
-   "start": 3.76,
-   "end": 3.82
+   "start": 3.32,
+   "end": 3.38
   },
   {
    "c": "e",
-   "start": 3.82,
-   "end": 3.88
+   "start": 3.38,
+   "end": 3.44
   },
   {
    "c": "!",
-   "start": 3.88,
-   "end": 4.2
+   "start": 3.44,
+   "end": 3.76
   }
  ]
 }
