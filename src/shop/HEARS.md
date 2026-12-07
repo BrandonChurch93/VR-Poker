@@ -1,0 +1,46 @@
+# What the shop hears of a bare hand: the constants and the row that guards each
+
+For the lead (B2842, 6; B2863, 4; B2896; B2911, 2). The constants stand in `src/shop/hears.ts` (`touchesHeard`,
+`grabsHeard`); each is a default the shop's builder took on Dec 7, 2026, and each is the lead's to move. Labels:
+MEASURED (run here and read), STATED (my own reading), UNKNOWN.
+
+MEASURED Dec 7, 2026, 3:40 to 3:47 PM MT on the shop's af8eeb25: one constant changed at a time to the value in
+the column "changed to", `npx vitest run --project unit tests/shop.by-hands.test.ts` whole after each change (61
+rows: 48 pass and 13 expected failures with nothing changed), the file put back after each. A constant is GUARDED
+on a side when a row fails with it changed to that side.
+
+| Constant | Value | What it says | Changed to | Rows of tests/shop.by-hands.test.ts that fail |
+| --- | --- | --- | --- | --- |
+| `HAND_LENGTH_M` | 0.2 m | Fingers that close with the wrist no further than this from a man's own glass have closed on it | 0.02 | "the hand closes on Vince's / Donnie's / Sal's own glass …: hands.grab.glass.<man> once" (3) |
+| `HEAD_TOUCH_M` (A STAND-IN, see below) | 0.13 m | A real wrist no further than this from the middle of a man's built head is on his head, held back or not | 0.02 | "a pat on Sal's bald head", "Donnie's hair messed up" (2) |
+| | | | 0.6 | "a hand … a hand's breadth clear over Sal's crown … nothing is heard", "a slap on Vince's cheek", "an open hand that comes fast to the cheek of the built Vince", "the hand closes on Sal's own glass" (4) |
+| `FAST_HAND_MPS` | 2 m/s | At or over this speed a hand that lands is a slap (open) or a fist (closed); under it a pat | 20 | "a slap on Vince's cheek", "a fast closed fist at Vince's face", "an open hand that comes fast to the cheek of the built Vince" (3) |
+| | | | 0.01 | "Donnie's hair messed up", "a hand that … rests at the height of Sal's mouth is a pat" (2) |
+| `CROWN_OVER_EYES_M` | 0.05 m | A real wrist at least this far over the middle of the built head is on the crown | 0.5 | "a pat on Sal's bald head", "Donnie's hair messed up" (2) |
+| | | | -0.5 | "a slap on Vince's cheek", "a pat on Donnie's shoulder", "a hand that … rests at the height of Sal's mouth is a pat", "an open hand that comes fast to the cheek of the built Vince" (4) |
+| `CHEEK_BELOW_EYES_M` | 0.15 m | A fast open hand no lower than this under the middle of the built head is at the cheek | 0.01 | "a slap on Vince's cheek", "an open hand that comes fast to the cheek of the built Vince" (2) |
+| `REST_HAND_MPS` | 0.1 m/s | A slow hand has come to rest at or under this speed: where it rests names the act | 50 | "Donnie's hair messed up" (1) |
+| | | | 0.0001 | NONE: 48 pass. NOT GUARDED on this side |
+| `FOLLOW_THROUGH_SECONDS` | 1 s | A hand that let a thing go is not heard on a man for this long after | 0.01 | the thirteen "<thing>: the shop raises … once" of a bought thing thrown at Vince, "a die of the room thrown at Donnie", "the room's lighter thrown at Sal" (15) |
+| `TOUCH_AGAIN_SECONDS` | 0.5 s | A hand that came off a man is not heard on a man again for this long; one closing on one glass is heard once in it | 0.001 | NONE: 48 pass. NOT GUARDED |
+| | | | 60 | NONE: 48 pass. NOT GUARDED |
+
+NOT MEASURED: `CHEEK_BELOW_EYES_M` and `FOLLOW_THROUGH_SECONDS` changed upward, `HAND_LENGTH_M` changed upward.
+
+What is not guarded has no row yet: `TOUCH_AGAIN_SECONDS` on either side (a hand that comes off a man and on again
+inside half a second is one act; a second pat two seconds later is a second act) and `REST_HAND_MPS` downward. Rows
+for them are the shop's builder's to write; none is written as of this note.
+
+`OVER_RAIL_M` (0.1 m; one of the eight the lead accepted in B2842, 6) is gone with b9c66550: the man of a hand
+that is held back is the hands' own word (`world.hands.more.<side>.blockedBy.man`), not the shop's guess by his
+seat, and the hands give no man for a hand on the felt or the rail.
+
+## `HEAD_TOUCH_M` is a stand-in (the lead's B2911, 2)
+
+The hands' ball of a man's head stood at the table's stand-in eyes (`eyesOf`, the layout), 0.12 to 0.17 m under
+the middle of the built head (MEASURED, night.later seed 1987, tick 60: Sal 1.1218 against 1.2912, Vince 1.2000
+against 1.3493, Donnie 1.1770 against 1.2941), so a hand on the built crown is held back by nothing and
+`blockedBy` names no man there. Until the hands' ball stands at the built head (the hands' bdb61808, not on the
+join as of this note), `HEAD_TOUCH_M` hears that hand by the shop's own measure. Its 0.13 m is the hands' old
+radius. It is struck in the commit that takes the hands' head ball under the shop's branch: `blockedBy.man` alone
+is the witness again, and the guard is that the two crown rows pass with it out.
