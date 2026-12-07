@@ -297,6 +297,30 @@ export const GRID_SALE_FIGURES = 1.4;
 export const PEN_OF_TYPE = 1.04;
 
 /**
+ * The pen's 1 and 0 stood upright (the lead's B2343, 4 and B2354, 3, Dec 7, 2026: the hand-written figures need a
+ * close look, the 1 and the 0 among them; Permanent Marker stays, B1871). The face's own 0 is a loop whose long
+ * axis leans 22.1 degrees to the right and its 1 a stem that leans 7.0 (MEASURED on the file's glyphs drawn
+ * 1,000 px high). Each of the two is drawn alone on a canvas sheared along the type's line, about the line the
+ * word is drawn by, so that its long axis stands upright: the number is how far the canvas is moved across for
+ * each 1 up. The figure keeps its place in the word (the face's own advance) and its size; no other figure and no
+ * other word is sheared.
+ */
+export const PEN_UPRIGHT: Readonly<Record<string, number>> = { "0": 0.164, "1": 0.114 };
+
+/**
+ * Shear the canvas along x about the row `y`: a point `d` over that row moves `k * d` to the left, one under it
+ * to the right. Made of a move, two turns and a stretch (the shear's own parts), which every canvas has.
+ */
+const shearAbout = (ctx: CanvasRenderingContext2D, k: number, y: number): void => {
+  const s = (k + Math.hypot(k, 2)) / 2;
+  const a = Math.atan2(2, k) / 2;
+  ctx.translate(0, y);
+  ctx.rotate(a);
+  ctx.scale(s, 1 / s);
+  ctx.rotate(a - Math.PI / 2);
+};
+
+/**
  * The pen's stroke through its dollar sign, as parts of the pen's type's size (the lead's B2256, 2, Dec 7, 2026: a
  * fresh reader of the card from the seat called the hand-written dollar sign a squiggle). Permanent Marker's own
  * sign is an S with a stub over its head and nothing under its foot, and the neck between its two bows is 0.09
@@ -1349,11 +1373,25 @@ const drawPrice = (
     // The pen's figures are drawn as the pen's face has them, with no outline: its 1's stem is 0.155 of its size
     // and its other strokes are wider, and an outline would close its nought (B1845, 6: 3 px open or more).
     ctx.textAlign = align === "right" ? "right" : "left";
-    ctx.fillText(newText, newX, y - effFontPx * 0.03);
-    // The pen's stroke through its dollar sign (PEN_DOLLAR_STROKE).
     const penPx = Math.round(effFontPx * PEN_OF_TYPE);
     const penY = y - effFontPx * 0.03;
-    const barX = (align === "right" ? newX - newW : newX) + penPx * PEN_DOLLAR_STROKE.at;
+    const penLeft = align === "right" ? newX - newW : newX;
+    // The word is drawn from its left in runs: a 1 or a 0 alone on a sheared canvas (PEN_UPRIGHT), what stands
+    // between them as the face has it. Each run stands where the face's advances put it.
+    ctx.textAlign = "left";
+    for (let k = 0, from = 0; k <= newText.length; k++) {
+      const lean = k < newText.length ? PEN_UPRIGHT[newText[k]] : 0;
+      if (lean === undefined) continue;
+      if (k > from) ctx.fillText(newText.slice(from, k), penLeft + ctx.measureText(newText.slice(0, from)).width, penY);
+      from = k + 1;
+      if (k === newText.length) break;
+      ctx.save();
+      shearAbout(ctx, lean, penY);
+      ctx.fillText(newText[k], penLeft + ctx.measureText(newText.slice(0, k)).width, 0);
+      ctx.restore();
+    }
+    // The pen's stroke through its dollar sign (PEN_DOLLAR_STROKE).
+    const barX = penLeft + penPx * PEN_DOLLAR_STROKE.at;
     const barHalf = (penPx * PEN_DOLLAR_STROKE.width) / 2;
     ctx.beginPath();
     ctx.moveTo(barX - barHalf, penY - penPx * PEN_DOLLAR_STROKE.over);
