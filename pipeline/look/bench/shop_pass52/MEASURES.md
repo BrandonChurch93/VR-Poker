@@ -3031,3 +3031,47 @@ Heads drawn from: the join's cea01a8e; the branch's d5a9a65f. No picture in this
   gives it, 0.0 sheared by 0.164; the 1 leans 7.0, 0.0 sheared by 0.114.
 - UNKNOWN: what a fresh reader names the sign, the 1 and the 0; the headset.
 - Free: 1437 MB.
+
+## 4:08 AM MT, Dec 7 — the shear pushed; the order settled before the tick's presses (B2401, 2); the strike's rows (B2343, 3)
+
+Heads drawn from: the join's cea01a8e27f392a62b5022717a608da850ad9936. Scratches (not pushed, refs/keep): u5 93f473b6
+(+ b0694b34), u2 d7fa694e (+ d5a9a65f), u6 c2a1d385 (+ 97598bf8), u7 be57f689 (+ 3291f400). Each clean, 0 changes.
+
+- Pushed 3:48 AM: 91349138 (the dollar's bar), 3fac2d43 (rows; the stand-in canvases of tests/shop.draw3d and
+  tests/shop.flow3d join runs of one word), b0694b34 (the drawer's shear). MEASURED on u5: tsc 0; shop's stream 66
+  files, 747 rows: 745 passed, 0 failed, 2 expected, 216.53 s; talk 217 of 217, 195.96 s; dealjoin 5 of 5, 58.34 s;
+  economy-stress 12 of 12, 70.77 s; playthrough 6 of 6, 44.55 s; the browser's file 6 of 6, 48.88 s.
+- MEASURED on u2 (for the joiner, d5a9a65f): tsc 0; shop 744 rows: 742 passed, 2 expected, 219.76 s; talk 217 of
+  217, 193.71 s; dealjoin 57.19 s; economy-stress 71.07 s; playthrough 46.57 s.
+- A rough still of the lying card from clean u5 went to the lead as an attachment at 3:49 AM (not committed).
+  UNKNOWN: what a reader names the pen's sign, 1 and 0 on it.
+- Pushed 4:05 AM: 97598bf8 (tests only, tests/shop.nomoney: three rows on a made night). MEASURED on u6: tsc 0;
+  shop 66 files, 750 rows: 748 passed, 0 failed, 2 expected, 226.30 s; talk 217 of 217, 209.06 s; dealjoin 5 of 5,
+  57.64 s; economy-stress 12 of 12, 72.11 s; playthrough 6 of 6, 47.54 s.
+  The night: pressed on tick 2,003 with 7 standing and 39,910 dollars; the ball's price asked on 2,004; on 2,005 the
+  ball is out of the queue and in the short list, and the buy.short raised in that step carries 2,004. The guard
+  takes nothing off on 2,005; the darts are first in line from 2,005 and are taken off on 3,804.
+  A NAMED DIFFERENCE, left as it is (B2328, 2): settlePendingPayment lists, plates, sounds and gives back at tick+1
+  and stamps its event with tick (2,004 against 2,005 here; 22,328 against 22,329 on seed 122).
+- The strike's rows, 3291f400 (tests only; tests/shop.print.test.ts and tests/shop.inkrows.py). The measure: the
+  share of a struck figure's ink inside the strike's band, from the glyphs' ink by height. p1 is TAKEN to be the
+  line as drawn today (0.66 to 0.74 of the digits' height, 0.13 of the type). Read by the row, both tiers alike:
+  $15 0.1420, $8 0.1456, $35 0.1334, $45 0.1354, $25 0.1321. The 8's openings today: lower 1.00, upper 0.31; the
+  row that asks 0.85 of both is an expected failure by name.
+- MEASURED with the drawer's line moved in a copy outside the repo and put back (ink in the band for $15, $8, $35,
+  $45, $25; the 8's lower and upper opening kept):
+    0.41 to 0.55 (the waist):   0.166 0.183 0.190 0.197 0.171;  0.86 (lower; the upper not read here)
+    0.2 to 0.97:                0.144 0.177 0.162 0.170 0.144;  1.00, 0.24
+    0.90 to 0.999:              0.195 0.181 0.204 0.173 0.204;  1.00, 0.93
+    0.94 to 0.999:              0.182 0.169 0.192 0.164 0.190;  1.00, 0.97
+    0.97 to 0.999:              0.169 0.158 0.179 0.154 0.177;  1.00, 0.99
+    0.98 to 1.06 (over heads):  0.132 0.126 0.141 0.123 0.138;  1.00, 1.00; fails "rises within the digits' height"
+    -0.06 to 0.0 (under feet):  0.155 0.128 0.139 0.120 0.149;  1.00, 1.00; fails "rises within the digits' height"
+  No line of these meets both new rows and the rows that stood. At the present place the upper opening keeps 0.85
+  only under a band 0.028 of the type or thinner (0.15 of the opening's 0.288 of the 8's height of 0.653).
+- MEASURED on u7 be57f689 (cea01a8e + 3291f400), clean, 0 changes: tsc 0; shop 66 files, 752 rows: 749 passed, 0
+  failed, 3 expected failures, 220.39 s (750 to 752 by the two new rows of tests/shop.print; the third expected
+  failure is the row of the struck 8's two openings); talk 217 of 217, 196.30 s; dealjoin 5 of 5, 61.50 s;
+  economy-stress 12 of 12, 72.82 s; playthrough 6 of 6, 46.17 s. Pushed 4:17 AM.
+- UNKNOWN: which still the lead called p1 (not in these notes); what an eye loses of a struck figure; the headset.
+- Free: 1419 MB.
