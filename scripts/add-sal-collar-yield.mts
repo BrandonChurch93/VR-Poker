@@ -62,6 +62,22 @@ function bySide(pos: { count: number; getX(i: number): number }, delta: Float32A
   }
   return [left, right];
 }
+// B2344 (4), B2373 (2): the facing beside the neck (scripts/mend-sal-shirt-facing.mts marks its points in the mesh's
+// extras) stands still under both yields: it is the cloth the eye meets where collar and vest have given way. Its
+// points that stand on a point of the rest of the mesh (its first row, on the band) go as that point goes, so the
+// join does not open. 1 = stands still.
+function facingStill(glbPath: string, meshName: string, pos: { count: number; getX(i: number): number; getY(i: number): number; getZ(i: number): number }): Uint8Array {
+  const still = new Uint8Array(pos.count);
+  const { json } = readGlb(fs.readFileSync(glbPath));
+  const mark = (json.meshes ?? []).find((m: any) => m.name === meshName)?.extras?.shirtFacing;
+  if (!mark) return still;
+  const [first, count] = mark.points as [number, number];
+  const key = (i: number): string => `${Math.round(pos.getX(i) * 1e5)},${Math.round(pos.getY(i) * 1e5)},${Math.round(pos.getZ(i) * 1e5)}`;
+  const others = new Set<string>();
+  for (let i = 0; i < pos.count; i++) if (i < first || i >= first + count) others.add(key(i));
+  for (let i = first; i < first + count; i++) if (!others.has(key(i))) still[i] = 1;
+  return still;
+}
 // Shape names this script wrote once and writes no more; taken off a file that still carries them.
 const RETIRED_SHAPES = ["vestYield"];
 // The rough vest's corners, by the colour of b13717c7 as tests/scene.sal.pitch30-clearance.test.ts reads them.
@@ -396,6 +412,7 @@ function patchGlbWithSparseMorph(
   const shirtPos = shirtMesh.geometry.getAttribute("position");
   const shirtDelta = new Float32Array(shirtPos.count * 3);
   const shirtComps = findComponents(shirtMesh.geometry, true);
+  const shirtStill = facingStill(path.resolve(builtPaths("film").body), "sal_shirt", shirtPos);
 
   const leftWingPts: number[] = [];
   const rightWingPts: number[] = [];
@@ -439,6 +456,7 @@ function patchGlbWithSparseMorph(
       filmChest += c.verts.length;
     } else {
       for (const i of c.verts) {
+        if (shirtStill[i]) continue; // the facing is not one of the clouds the rough pieces are told by
         staticShirtPts.push(shirtPos.getX(i), shirtPos.getY(i), shirtPos.getZ(i));
       }
     }
@@ -493,6 +511,7 @@ function patchGlbWithSparseMorph(
   for (const c of shirtComps) {
     if (c.verts.length > 1500 && (c.min[0] > 0 || c.max[0] < 0)) continue;
     for (const i of c.verts) {
+      if (shirtStill[i]) continue;
       const [dx, dy, dz] = vestYieldDelta(shirtPos.getX(i), shirtPos.getY(i), shirtPos.getZ(i));
       shirtVestDelta[i * 3] = dx; shirtVestDelta[i * 3 + 1] = dy; shirtVestDelta[i * 3 + 2] = dz;
       if (Math.abs(dy) >= 1e-6 || Math.abs(dz) >= 1e-6) filmShirtUnder++;
@@ -546,7 +565,15 @@ function patchGlbWithSparseMorph(
 
   let rLW = 0, rRW = 0, rChest = 0, rKnot = 0;
   const rShirtUnder = new Uint8Array(rPos.count);
+  const rStill = facingStill(path.resolve(builtPaths("rough").body), "sal_body", rPos);
+  const rMark = (readGlb(fs.readFileSync(path.resolve(builtPaths("rough").body))).json.meshes ?? []).find((m: any) => m.name === "sal_body")?.extras?.shirtFacing;
+  const rFacing = (i: number): boolean => !!rMark && i >= rMark.points[0] && i < rMark.points[0] + rMark.points[1];
   for (const c of rComps) {
+    // The facing's own pieces are told by the mark, not by colour and nearness: still, but for the corners on the band.
+    if (c.verts.every(rFacing)) {
+      for (const i of c.verts) if (!rStill[i]) rShirtUnder[i] = 1;
+      continue;
+    }
     // Only inspect components in the upper chest / collar / tie zone
     if (c.max[1] < 0.80 || c.max[2] < 0.06 || c.min[0] > 0.34 || c.max[0] < -0.34) continue;
 
