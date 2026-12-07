@@ -1,0 +1,74 @@
+{
+ "commit": "26ddb72a478155fd0e5f37808b023e1f530f9a95",
+ "changes": 0,
+ "drawnOnTheGamesCommit": "b09bcdfe52a3adfe6f39c46996284419596c6aed",
+ "headMirrored": false,
+ "placeM": [
+  0,
+  1.2,
+  0.9
+ ],
+ "aimInTheHeadsFrameM": [
+  0.0,
+  -0.105,
+  0.05
+ ],
+ "uprightDeg": 26.3,
+ "px": 1920,
+ "startTick": null,
+ "blink": false,
+ "pairBefore": "a291090d6d1d0217106253d2d574cb394bd8d70d",
+ "stills": {
+  "film.laughPeak": {
+   "px": 2583,
+   "thePairBefore": 3036,
+   "more": false
+  },
+  "film.speechAa": {
+   "px": 2889,
+   "thePairBefore": 7632,
+   "more": false
+  },
+  "rough.laughPeak": {
+   "px": 2737,
+   "thePairBefore": 2855,
+   "more": false
+  },
+  "rough.speechAa": {
+   "px": 3991,
+   "thePairBefore": 8439,
+   "more": false
+  }
+ },
+ "stillsWithMore": 0,
+ "speechAaRow": {
+  "draw": {
+   "node": "head",
+   "mesh": "head",
+   "primitive": 0,
+   "pointsNamedBy": "extras.skinBehindTheLips"
+  },
+  "theBarIs": "no more px than a291090d's pair shows at the laugh's peak",
+  "tiers": {
+   "film": {
+    "px": 2889,
+    "bar": 3036,
+    "met": true
+   },
+   "rough": {
+    "px": 3991,
+    "bar": 2855,
+    "met": false
+   }
+  }
+ },
+ "pair": {
+  "of": "built by fit_head.py at 26ddb72a478155fd0e5f37808b023e1f530f9a95 with nothing changed (the tree of this row's commit is the same tree), with its own inside and nothing fitted beside it; in no commit, not named",
+  "filmBlob": "d2b483fcfa03f4ae942e0a92921aaa39092f079a",
+  "filmBytes": 9990576,
+  "filmHeadPoints": 28273,
+  "roughBlob": "315766366a6cc72f86f4a330eb1d4dd33b8433de",
+  "roughBytes": 3540812,
+  "roughPoints": 7981
+ }
+}
