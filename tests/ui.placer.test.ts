@@ -341,4 +341,53 @@ describe("the caption placer", () => {
       expect(Math.abs(screenW / screenH - 1), `seed ${seed}: ${screenW.toFixed(2)}×${screenH.toFixed(2)} px`).toBeLessThan(0.005);
     }
   });
+
+  it("B2071 (2): when the low strip is closed, the plate stands above the speaker's own head and not another man's", () => {
+    const eye: Vec3 = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3];
+    const view = seatView(eye, [0, 0, 0, 1]);
+    const box = (mid: Vec3): Box => ({ min: [mid[0] - 0.11, mid[1] - 0.11, mid[2] - 0.11], max: [mid[0] + 0.11, mid[1] + 0.11, mid[2] + 0.11] });
+    const men: Array<{ name: string; head: Box }> = [
+      { name: "Sal", head: box([0, 1.25, -0.9]) },
+      { name: "Vince", head: box([-0.75, 1.22, -0.6]) },
+      { name: "Donnie", head: box([0.75, 1.22, -0.6]) },
+    ];
+    const faces = men.map((m) => m.head);
+    // Hands / cards closing the entire low strip over the felt below the three faces.
+    const lowStrip: Box = { min: [-1.4, 0.55, -0.25], max: [1.4, 1.12, 0.35] };
+    const cam = cameraOf({ view } as PlacerInput);
+    const ndcOf = (p: Vec3) => new THREE.Vector3(...p).project(cam);
+    for (const speaker of men) {
+      const input: PlacerInput = {
+        view,
+        speaker: speaker.head,
+        faces,
+        cards: lowStrip,
+        ...captionSize(["Ante up, boys."]),
+      };
+      const placed = placeCaption(input);
+      expect(placed.forced, speaker.name).toBe(false);
+      expect(placed.atEdge, speaker.name).toBe(false);
+      expect(fault(input, placed), speaker.name).toBe("");
+      const plateNdc = ndcOf(placed.p);
+      const ownMid: Vec3 = [
+        (speaker.head.min[0] + speaker.head.max[0]) / 2,
+        speaker.head.max[1],
+        (speaker.head.min[2] + speaker.head.max[2]) / 2,
+      ];
+      const ownNdc = ndcOf(ownMid);
+      // Above the speaker's own head.
+      expect(plateNdc.y, `${speaker.name}: plate above own head`).toBeGreaterThan(ownNdc.y);
+      const ownDx = Math.abs(plateNdc.x - ownNdc.x);
+      for (const other of men) {
+        if (other.name === speaker.name) continue;
+        const otherMid: Vec3 = [
+          (other.head.min[0] + other.head.max[0]) / 2,
+          other.head.max[1],
+          (other.head.min[2] + other.head.max[2]) / 2,
+        ];
+        const otherDx = Math.abs(plateNdc.x - ndcOf(otherMid).x);
+        expect(ownDx, `${speaker.name}: closer to own head than ${other.name}'s`).toBeLessThan(otherDx);
+      }
+    }
+  });
 });
