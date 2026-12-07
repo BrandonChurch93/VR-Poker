@@ -445,13 +445,46 @@ type LookSlice = { lookPoint?: Vec3; lookFromPoint?: Vec3; lookSince?: number; l
 
 const lerp3 = (a: Vec3, b: Vec3, k: number): Vec3 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
 
+/**
+ * B2177 (1): Turns up to this many degrees keep `faces.live.headSeconds` (0.5 s); wider turns lengthen the
+ * head's ease proportionally so no 4-tick drawn step stands over the 0.24 rad pin.
+ */
+const HEAD_TURN_EASE_REF_DEG = 50;
+
+/** Nominal seated eye position for a man from config.seat (same geometry as plainSeatedHead). */
+const nominalSeatEyes = (man: ManName, c: ShowcaseConfig): Vec3 => {
+  const r = c.seat.tableDiameterM / 2 + 0.259;
+  const h = c.seat.vinceStandingM * (c.seat.heightsRelativeToVince[man] ?? 1);
+  const y = c.seat.seatHeightM + 0.495 * h;
+  if (man === "Sal") return [0, y, -r];
+  if (man === "Vince") return [-r, y, 0];
+  return [r, y, 0];
+};
+
+/**
+ * B2177 (1): Head ease duration for a look from `from` to `to`. Never shorter than `L.headSeconds`;
+ * lengthens linearly with the look's angular turn above HEAD_TURN_EASE_REF_DEG.
+ */
+const headSecondsForLook = (man: ManName, from: Vec3, to: Vec3, c: ShowcaseConfig): number => {
+  const L = liveOf(c);
+  const eyes = nominalSeatEyes(man, c);
+  const ax = from[0] - eyes[0], ay = from[1] - eyes[1], az = from[2] - eyes[2];
+  const bx = to[0] - eyes[0], by = to[1] - eyes[1], bz = to[2] - eyes[2];
+  const la = Math.hypot(ax, ay, az);
+  const lb = Math.hypot(bx, by, bz);
+  if (la < 1e-6 || lb < 1e-6) return L.headSeconds;
+  const turnRad = Math.acos(clamp((ax * bx + ay * by + az * bz) / (la * lb), -1, 1));
+  return L.headSeconds * Math.max(1, turnRad / (HEAD_TURN_EASE_REF_DEG * RAD));
+};
+
 /** How far each part is on its way at a tick: the eyes lead, the head follows, the shoulders last. Each 0 to 1. */
-const lookShares = (since: number, c: ShowcaseConfig): { eyes: number; head: number; shoulders: number } => {
+const lookShares = (since: number, c: ShowcaseConfig, headSeconds?: number): { eyes: number; head: number; shoulders: number } => {
   const hz = c.clock.tickHz;
   const L = liveOf(c);
+  const hSec = headSeconds ?? L.headSeconds;
   return {
     eyes: ease(since / Math.max(1, L.eyeSeconds * hz)),
-    head: ease((since - L.headDelaySeconds * hz) / Math.max(1, L.headSeconds * hz)),
+    head: ease((since - L.headDelaySeconds * hz) / Math.max(1, hSec * hz)),
     shoulders: ease((since - L.shoulderDelaySeconds * hz) / Math.max(1, L.shoulderSeconds * hz)),
   };
 };
@@ -471,7 +504,7 @@ export const lookFromNow = (world: Readonly<FaceWorld>, man: ManName, tick: numb
   const m = world.men[man] as LookSlice | undefined;
   const to: Vec3 = m?.lookPoint ?? [0, 0, 0];
   const head: Vec3 = m?.lookFromPoint ?? to;
-  const k = lookShares(tick - (m?.lookSince ?? 0), c);
+  const k = lookShares(tick - (m?.lookSince ?? 0), c, headSecondsForLook(man, head, to, c));
   return { eyes: lerp3(m?.lookFromEyes ?? head, to, k.eyes), head: lerp3(head, to, k.head), shoulders: lerp3(m?.lookFromShoulders ?? head, to, k.shoulders) };
 };
 
@@ -504,7 +537,7 @@ export const lookAtTick = (
   const since = tick - (m.lookSince ?? 0);
   const g1 = turnTo(seat, m.lookPoint);
   const g0 = m.lookFromPoint ? turnTo(seat, m.lookFromPoint) : g1;
-  const { eyes: ke, head: kh, shoulders: ks } = lookShares(since, c);
+  const { eyes: ke, head: kh, shoulders: ks } = lookShares(since, c, headSecondsForLook(man, m.lookFromPoint ?? m.lookPoint, m.lookPoint, c));
   const half = seat.eyeHalfM ?? 0.04;
   const headYawLim = L.headMaxDegrees.yaw * RAD;
   const shYawLim = L.shoulderMaxDegrees * RAD;
