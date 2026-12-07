@@ -1,0 +1,2228 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/stills_differ.py",
+ "what": "B1838 (5), before a head file changes: 40 stills of the rough tier from the seat, 26.3 handed to the page's camera (neck_probe.mjs; the looks you, cards and sal; 29 mouth faces at the look you, four at the others), drawn with the named rough file, with bag_doubles.py's copy of it (ten outward-wound bag rows at the left mouth corner not drawn) and with that copy after corner_shade.py --lit (rows 2918 to 2920 given the picture's own paint): where the stills differ, by more than 8 of 255 in a channel",
+ "faces": {
+  "smile": {
+   "mouthSmileLeft": 1,
+   "mouthSmileRight": 1
+  },
+  "laugh": {
+   "jawOpen": 0.5,
+   "mouthSmileLeft": 1,
+   "mouthSmileRight": 1,
+   "mouthLowerDownLeft": 1,
+   "mouthLowerDownRight": 1,
+   "cheekSquintLeft": 0.75,
+   "cheekSquintRight": 0.75
+  },
+  "jaw749": {
+   "jawOpen": 0.749
+  },
+  "widestSpeech": {
+   "viseme_aa": 1,
+   "jawOpen": 0.749
+  },
+  "lineE1f17": {
+   "eyeSquintLeft": 0.2,
+   "eyeSquintRight": 0.212,
+   "mouthLeft": 0.082,
+   "mouthSmileLeft": 0.624,
+   "mouthSmileRight": 0.624,
+   "mouthFrownLeft": 0.11,
+   "mouthFrownRight": 0.11,
+   "browDownRight": 0.271,
+   "browInnerUp": 0.388,
+   "browOuterUpLeft": 0.537,
+   "browOuterUpRight": 0.467,
+   "cheekSquintLeft": 0.773,
+   "cheekSquintRight": 0.773,
+   "jawOpen": 0.6784
+  },
+  "viseme_PP": {
+   "viseme_PP": 1
+  },
+  "viseme_FF": {
+   "viseme_FF": 1
+  },
+  "viseme_TH": {
+   "viseme_TH": 1
+  },
+  "viseme_DD": {
+   "viseme_DD": 1
+  },
+  "viseme_kk": {
+   "viseme_kk": 1
+  },
+  "viseme_CH": {
+   "viseme_CH": 1
+  },
+  "viseme_SS": {
+   "viseme_SS": 1
+  },
+  "viseme_nn": {
+   "viseme_nn": 1
+  },
+  "viseme_RR": {
+   "viseme_RR": 1
+  },
+  "viseme_aa": {
+   "viseme_aa": 1
+  },
+  "viseme_E": {
+   "viseme_E": 1
+  },
+  "viseme_I": {
+   "viseme_I": 1
+  },
+  "viseme_O": {
+   "viseme_O": 1
+  },
+  "viseme_U": {
+   "viseme_U": 1
+  },
+  "funnel": {
+   "mouthFunnel": 1
+  },
+  "pucker": {
+   "mouthPucker": 1
+  },
+  "lowerDown": {
+   "mouthLowerDownLeft": 1,
+   "mouthLowerDownRight": 1
+  },
+  "upperUp": {
+   "mouthUpperUpLeft": 1,
+   "mouthUpperUpRight": 1
+  },
+  "stretch": {
+   "mouthStretchLeft": 1,
+   "mouthStretchRight": 1
+  },
+  "frown": {
+   "mouthFrownLeft": 1,
+   "mouthFrownRight": 1
+  },
+  "mouthLeft": {
+   "mouthLeft": 1
+  },
+  "jawSmile": {
+   "jawOpen": 0.749,
+   "mouthSmileLeft": 1,
+   "mouthSmileRight": 1
+  },
+  "jawStretch": {
+   "jawOpen": 0.749,
+   "mouthStretchLeft": 1,
+   "mouthStretchRight": 1
+  },
+  "jawFunnel": {
+   "jawOpen": 0.749,
+   "mouthFunnel": 1
+  }
+ },
+ "sets": {
+  "named": {
+   "head": {
+    "bytes": 3417676,
+    "file": "/tmp/w/j2/public/assets/men/donnie-head.rough.glb",
+    "sha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+    "timesAsked": 1
+   },
+   "checkout": {
+    "commit": "53a147aefc1f5f9b47ca7ae1c2c7dde5691b0340",
+    "filesThatDifferFromTheCommit": 0,
+    "parents": [
+     "b3390463016da82fed78ab928ade6c3a2da2fecf",
+     "3a673d3413984d5027d6873017c9549dc2d66947"
+    ]
+   },
+   "lookJsonSha256": [
+    "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de"
+   ],
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "stills": 40
+  },
+  "bagDoublesNotDrawn": {
+   "head": {
+    "bytes": 3417676,
+    "file": "/tmp/turn/cb2.rough.glb",
+    "sha256": "5a6917a9fbd756648aa3e82997cba98aad1df7b4882cc8ed861c940ebd9af90f",
+    "timesAsked": 1
+   },
+   "checkout": {
+    "commit": "53a147aefc1f5f9b47ca7ae1c2c7dde5691b0340",
+    "filesThatDifferFromTheCommit": 0,
+    "parents": [
+     "b3390463016da82fed78ab928ade6c3a2da2fecf",
+     "3a673d3413984d5027d6873017c9549dc2d66947"
+    ]
+   },
+   "lookJsonSha256": [
+    "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de"
+   ],
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "stills": 40
+  },
+  "andTheRowsLit": {
+   "head": {
+    "bytes": 3417676,
+    "file": "/tmp/turn/cc.rough.glb",
+    "sha256": "2e0b902d5ce243aec55d3a486d22f958717576e631c57b5ad2c0f4348895090d",
+    "timesAsked": 1
+   },
+   "checkout": {
+    "commit": "53a147aefc1f5f9b47ca7ae1c2c7dde5691b0340",
+    "filesThatDifferFromTheCommit": 0,
+    "parents": [
+     "b3390463016da82fed78ab928ade6c3a2da2fecf",
+     "3a673d3413984d5027d6873017c9549dc2d66947"
+    ]
+   },
+   "lookJsonSha256": [
+    "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de"
+   ],
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "stills": 40
+  }
+ },
+ "namedToBagDoublesNotDrawn": {
+  "tool": "pipeline/heads/donnie/tripo/stills_differ.py",
+  "a": "Mb",
+  "b": "Md",
+  "overOf255": 8.0,
+  "stills": 40,
+  "stillsThatDiffer": 21,
+  "rows": [
+   {
+    "still": "cards",
+    "pxThatDiffer": 0
+   },
+   {
+    "still": "cards+jaw749",
+    "pxThatDiffer": 26,
+    "box": [
+     605,
+     511,
+     613,
+     521
+    ],
+    "middleColourA": [
+     62,
+     13,
+     10
+    ],
+    "middleColourB": [
+     225,
+     106,
+     85
+    ]
+   },
+   {
+    "still": "cards+laugh",
+    "pxThatDiffer": 1,
+    "box": [
+     620,
+     482,
+     621,
+     483
+    ],
+    "middleColourA": [
+     97,
+     25,
+     20
+    ],
+    "middleColourB": [
+     171,
+     66,
+     51
+    ]
+   },
+   {
+    "still": "cards+smile",
+    "pxThatDiffer": 0
+   },
+   {
+    "still": "cards+widestSpeech",
+    "pxThatDiffer": 222,
+    "box": [
+     616,
+     515,
+     633,
+     541
+    ],
+    "middleColourA": [
+     0,
+     0,
+     0
+    ],
+    "middleColourB": [
+     236,
+     124,
+     100
+    ]
+   },
+   {
+    "still": "sal",
+    "pxThatDiffer": 0
+   },
+   {
+    "still": "sal+jaw749",
+    "pxThatDiffer": 35,
+    "box": [
+     574,
+     450,
+     584,
+     459
+    ],
+    "middleColourA": [
+     74,
+     18,
+     14
+    ],
+    "middleColourB": [
+     235,
+     120,
+     98
+    ]
+   },
+   {
+    "still": "sal+laugh",
+    "pxThatDiffer": 0
+   },
+   {
+    "still": "sal+smile",
+    "pxThatDiffer": 0
+   },
+   {
+    "still": "sal+widestSpeech",
+    "pxThatDiffer": 265,
+    "box": [
+     580,
+     461,
+     599,
+     487
+    ],
+    "middleColourA": [
+     0,
+     0,
+     0
+    ],
+    "middleColourB": [
+     250,
+     156,
+     131
+    ]
+   },
+   {
+    "still": "you",
+    "pxThatDiffer": 0
+   },
+   {
+    "still": "you+frown",
+    "pxThatDiffer": 4,
+    "box": [
+     690,
+     449,
+     693,
+     451
+    ],
+    "middleColourA": [
+     58,
+     13,
+     9
+    ],
+    "middleColourB": [
+     109,
+     32,
+     25
+    ]
+   },
+   {
+    "still": "you+funnel",
+    "pxThatDiffer": 5,
+    "box": [
+     651,
+     441,
+     659,
+     446
+    ],
+    "middleColourA": [
+     152,
+     68,
+     50
+    ],
+    "middleColourB": [
+     202,
+     109,
+     83
+    ]
+   },
+   {
+    "still": "you+jaw749",
+    "pxThatDiffer": 25,
+    "box": [
+     675,
+     457,
+     684,
+     466
+    ],
+    "middleColourA": [
+     97,
+     25,
+     20
+    ],
+    "middleColourB": [
+     231,
+     114,
+     92
+    ]
+   },
+   {
+    "still": "you+jawFunnel",
+    "pxThatDiffer": 13,
+    "box": [
+     653,
+     462,
+     667,
+     478
+    ],
+    "middleColourA": [
+     173,
+     98,
+     68
+    ],
+    "middleColourB": [
+     212,
+     129,
+     97
+    ]
+   },
+   {
+    "still": "you+jawSmile",
+    "pxThatDiffer": 0
+   },
+   {
+    "still": "you+jawStretch",
+    "pxThatDiffer": 118,
+    "box": [
+     684,
+     455,
+     704,
+     472
+    ],
+    "middleColourA": [
+     0,
+     0,
+     0
+    ],
+    "middleColourB": [
+     221,
+     116,
+     90
+    ]
+   },
+   {
+    "still": "you+laugh",
+    "pxThatDiffer": 1,
+    "box": [
+     704,
+     423,
+     705,
+     424
+    ],
+    "middleColourA": [
+     85,
+     22,
+     17
+    ],
+    "middleColourB": [
+     107,
+     31,
+     24
+    ]
+   },
+   {
+    "still": "you+lineE1f17",
+    "pxThatDiffer": 2,
+    "box": [
+     699,
+     437,
+     700,
+     439
+    ],
+    "middleColourA": [
+     88,
+     22,
+     17
+    ],
+    "middleColourB": [
+     109,
+     31,
+     24
+    ]
+   },
+   {
+    "still": "you+lowerDown",
+    "pxThatDiffer": 0
+   },
+   {
+    "still": "you+mouthLeft",
+    "pxThatDiffer": 1,
+    "box": [
+     690,
+     428,
+     691,
+     429
+    ],
+    "middleColourA": [
+     250,
+     164,
+     136
+    ],
+    "middleColourB": [
+     255,
+     180,
+     153
+    ]
+   },
+   {
+    "still": "you+pucker",
+    "pxThatDiffer": 0
+   },
+   {
+    "still": "you+smile",
+    "pxThatDiffer": 2,
+    "box": [
+     701,
+     411,
+     703,
+     414
+    ],
+    "middleColourA": [
+     89,
+     25,
+     19
+    ],
+    "middleColourB": [
+     109,
+     34,
+     26
+    ]
+   },
+   {
+    "still": "you+stretch",
+    "pxThatDiffer": 2,
+    "box": [
+     700,
+     440,
+     701,
+     442
+    ],
+    "middleColourA": [
+     104,
+     30,
+     23
+    ],
+    "middleColourB": [
+     129,
+     41,
+     32
+    ]
+   },
+   {
+    "still": "you+upperUp",
+    "pxThatDiffer": 0
+   },
+   {
+    "still": "you+viseme_CH",
+    "pxThatDiffer": 0
+   },
+   {
+    "still": "you+viseme_DD",
+    "pxThatDiffer": 0
+   },
+   {
+    "still": "you+viseme_E",
+    "pxThatDiffer": 21,
+    "box": [
+     687,
+     438,
+     695,
+     445
+    ],
+    "middleColourA": [
+     199,
+     89,
+     72
+    ],
+    "middleColourB": [
+     227,
+     110,
+     89
+    ]
+   },
+   {
+    "still": "you+viseme_FF",
+    "pxThatDiffer": 0
+   },
+   {
+    "still": "you+viseme_I",
+    "pxThatDiffer": 0
+   },
+   {
+    "still": "you+viseme_O",
+    "pxThatDiffer": 8,
+    "box": [
+     652,
+     447,
+     672,
+     460
+    ],
+    "middleColourA": [
+     170,
+     89,
+     65
+    ],
+    "middleColourB": [
+     204,
+     111,
+     84
+    ]
+   },
+   {
+    "still": "you+viseme_PP",
+    "pxThatDiffer": 0
+   },
+   {
+    "still": "you+viseme_RR",
+    "pxThatDiffer": 0
+   },
+   {
+    "still": "you+viseme_SS",
+    "pxThatDiffer": 0
+   },
+   {
+    "still": "you+viseme_TH",
+    "pxThatDiffer": 17,
+    "box": [
+     676,
+     443,
+     683,
+     452
+    ],
+    "middleColourA": [
+     79,
+     19,
+     15
+    ],
+    "middleColourB": [
+     232,
+     117,
+     95
+    ]
+   },
+   {
+    "still": "you+viseme_U",
+    "pxThatDiffer": 0
+   },
+   {
+    "still": "you+viseme_aa",
+    "pxThatDiffer": 61,
+    "box": [
+     671,
+     449,
+     685,
+     465
+    ],
+    "middleColourA": [
+     44,
+     8,
+     5
+    ],
+    "middleColourB": [
+     239,
+     128,
+     103
+    ]
+   },
+   {
+    "still": "you+viseme_kk",
+    "pxThatDiffer": 12,
+    "box": [
+     678,
+     443,
+     686,
+     448
+    ],
+    "middleColourA": [
+     152,
+     53,
+     43
+    ],
+    "middleColourB": [
+     231,
+     115,
+     94
+    ]
+   },
+   {
+    "still": "you+viseme_nn",
+    "pxThatDiffer": 0
+   },
+   {
+    "still": "you+widestSpeech",
+    "pxThatDiffer": 195,
+    "box": [
+     671,
+     464,
+     691,
+     495
+    ],
+    "middleColourA": [
+     0,
+     0,
+     0
+    ],
+    "middleColourB": [
+     218,
+     111,
+     85
+    ]
+   }
+  ],
+  "onlyInA": [],
+  "onlyInB": []
+ },
+ "bagDoublesNotDrawnToTheRowsLit": {
+  "tool": "pipeline/heads/donnie/tripo/stills_differ.py",
+  "a": "Md",
+  "b": "Mc",
+  "overOf255": 8.0,
+  "stills": 40,
+  "stillsThatDiffer": 35,
+  "rows": [
+   {
+    "still": "cards",
+    "pxThatDiffer": 0
+   },
+   {
+    "still": "cards+jaw749",
+    "pxThatDiffer": 44,
+    "box": [
+     601,
+     510,
+     610,
+     521
+    ],
+    "middleColourA": [
+     2,
+     0,
+     0
+    ],
+    "middleColourB": [
+     100,
+     28,
+     22
+    ]
+   },
+   {
+    "still": "cards+laugh",
+    "pxThatDiffer": 74,
+    "box": [
+     609,
+     481,
+     620,
+     498
+    ],
+    "middleColourA": [
+     0,
+     0,
+     0
+    ],
+    "middleColourB": [
+     100,
+     27,
+     21
+    ]
+   },
+   {
+    "still": "cards+smile",
+    "pxThatDiffer": 14,
+    "box": [
+     596,
+     475,
+     606,
+     481
+    ],
+    "middleColourA": [
+     45,
+     9,
+     6
+    ],
+    "middleColourB": [
+     105,
+     31,
+     25
+    ]
+   },
+   {
+    "still": "cards+widestSpeech",
+    "pxThatDiffer": 87,
+    "box": [
+     611,
+     513,
+     622,
+     528
+    ],
+    "middleColourA": [
+     1,
+     0,
+     0
+    ],
+    "middleColourB": [
+     106,
+     30,
+     24
+    ]
+   },
+   {
+    "still": "sal",
+    "pxThatDiffer": 0
+   },
+   {
+    "still": "sal+jaw749",
+    "pxThatDiffer": 59,
+    "box": [
+     571,
+     445,
+     581,
+     458
+    ],
+    "middleColourA": [
+     2,
+     0,
+     0
+    ],
+    "middleColourB": [
+     125,
+     39,
+     30
+    ]
+   },
+   {
+    "still": "sal+laugh",
+    "pxThatDiffer": 77,
+    "box": [
+     579,
+     418,
+     596,
+     438
+    ],
+    "middleColourA": [
+     0,
+     0,
+     0
+    ],
+    "middleColourB": [
+     104,
+     29,
+     22
+    ]
+   },
+   {
+    "still": "sal+smile",
+    "pxThatDiffer": 9,
+    "box": [
+     575,
+     408,
+     584,
+     411
+    ],
+    "middleColourA": [
+     61,
+     13,
+     9
+    ],
+    "middleColourB": [
+     82,
+     21,
+     16
+    ]
+   },
+   {
+    "still": "sal+widestSpeech",
+    "pxThatDiffer": 126,
+    "box": [
+     579,
+     456,
+     593,
+     485
+    ],
+    "middleColourA": [
+     3,
+     1,
+     0
+    ],
+    "middleColourB": [
+     137,
+     45,
+     35
+    ]
+   },
+   {
+    "still": "you",
+    "pxThatDiffer": 0
+   },
+   {
+    "still": "you+frown",
+    "pxThatDiffer": 0
+   },
+   {
+    "still": "you+funnel",
+    "pxThatDiffer": 15,
+    "box": [
+     663,
+     441,
+     670,
+     445
+    ],
+    "middleColourA": [
+     35,
+     6,
+     4
+    ],
+    "middleColourB": [
+     89,
+     24,
+     18
+    ]
+   },
+   {
+    "still": "you+jaw749",
+    "pxThatDiffer": 53,
+    "box": [
+     667,
+     452,
+     683,
+     467
+    ],
+    "middleColourA": [
+     0,
+     0,
+     0
+    ],
+    "middleColourB": [
+     97,
+     26,
+     20
+    ]
+   },
+   {
+    "still": "you+jawFunnel",
+    "pxThatDiffer": 51,
+    "box": [
+     662,
+     455,
+     672,
+     473
+    ],
+    "middleColourA": [
+     2,
+     0,
+     0
+    ],
+    "middleColourB": [
+     100,
+     28,
+     22
+    ]
+   },
+   {
+    "still": "you+jawSmile",
+    "pxThatDiffer": 67,
+    "box": [
+     682,
+     428,
+     703,
+     448
+    ],
+    "middleColourA": [
+     0,
+     0,
+     0
+    ],
+    "middleColourB": [
+     98,
+     26,
+     21
+    ]
+   },
+   {
+    "still": "you+jawStretch",
+    "pxThatDiffer": 46,
+    "box": [
+     681,
+     456,
+     701,
+     468
+    ],
+    "middleColourA": [
+     15,
+     2,
+     1
+    ],
+    "middleColourB": [
+     114,
+     33,
+     26
+    ]
+   },
+   {
+    "still": "you+laugh",
+    "pxThatDiffer": 70,
+    "box": [
+     691,
+     423,
+     705,
+     440
+    ],
+    "middleColourA": [
+     0,
+     0,
+     0
+    ],
+    "middleColourB": [
+     100,
+     28,
+     22
+    ]
+   },
+   {
+    "still": "you+lineE1f17",
+    "pxThatDiffer": 59,
+    "box": [
+     680,
+     435,
+     699,
+     452
+    ],
+    "middleColourA": [
+     0,
+     0,
+     0
+    ],
+    "middleColourB": [
+     102,
+     28,
+     22
+    ]
+   },
+   {
+    "still": "you+lowerDown",
+    "pxThatDiffer": 14,
+    "box": [
+     668,
+     440,
+     680,
+     444
+    ],
+    "middleColourA": [
+     18,
+     2,
+     1
+    ],
+    "middleColourB": [
+     92,
+     24,
+     18
+    ]
+   },
+   {
+    "still": "you+mouthLeft",
+    "pxThatDiffer": 16,
+    "box": [
+     686,
+     429,
+     695,
+     432
+    ],
+    "middleColourA": [
+     29,
+     4,
+     2
+    ],
+    "middleColourB": [
+     100,
+     27,
+     21
+    ]
+   },
+   {
+    "still": "you+pucker",
+    "pxThatDiffer": 4,
+    "box": [
+     661,
+     436,
+     663,
+     439
+    ],
+    "middleColourA": [
+     53,
+     11,
+     8
+    ],
+    "middleColourB": [
+     96,
+     26,
+     20
+    ]
+   },
+   {
+    "still": "you+smile",
+    "pxThatDiffer": 13,
+    "box": [
+     689,
+     413,
+     701,
+     417
+    ],
+    "middleColourA": [
+     52,
+     10,
+     7
+    ],
+    "middleColourB": [
+     92,
+     24,
+     18
+    ]
+   },
+   {
+    "still": "you+stretch",
+    "pxThatDiffer": 0
+   },
+   {
+    "still": "you+upperUp",
+    "pxThatDiffer": 66,
+    "box": [
+     663,
+     425,
+     681,
+     435
+    ],
+    "middleColourA": [
+     0,
+     0,
+     0
+    ],
+    "middleColourB": [
+     91,
+     24,
+     19
+    ]
+   },
+   {
+    "still": "you+viseme_CH",
+    "pxThatDiffer": 24,
+    "box": [
+     664,
+     439,
+     672,
+     445
+    ],
+    "middleColourA": [
+     10,
+     1,
+     0
+    ],
+    "middleColourB": [
+     96,
+     26,
+     20
+    ]
+   },
+   {
+    "still": "you+viseme_DD",
+    "pxThatDiffer": 18,
+    "box": [
+     671,
+     438,
+     682,
+     443
+    ],
+    "middleColourA": [
+     48,
+     9,
+     6
+    ],
+    "middleColourB": [
+     101,
+     27,
+     22
+    ]
+   },
+   {
+    "still": "you+viseme_E",
+    "pxThatDiffer": 25,
+    "box": [
+     682,
+     438,
+     693,
+     446
+    ],
+    "middleColourA": [
+     63,
+     14,
+     10
+    ],
+    "middleColourB": [
+     121,
+     36,
+     29
+    ]
+   },
+   {
+    "still": "you+viseme_FF",
+    "pxThatDiffer": 18,
+    "box": [
+     672,
+     434,
+     682,
+     438
+    ],
+    "middleColourA": [
+     33,
+     6,
+     3
+    ],
+    "middleColourB": [
+     101,
+     27,
+     21
+    ]
+   },
+   {
+    "still": "you+viseme_I",
+    "pxThatDiffer": 30,
+    "box": [
+     684,
+     432,
+     698,
+     438
+    ],
+    "middleColourA": [
+     24,
+     3,
+     2
+    ],
+    "middleColourB": [
+     98,
+     26,
+     20
+    ]
+   },
+   {
+    "still": "you+viseme_O",
+    "pxThatDiffer": 12,
+    "box": [
+     664,
+     447,
+     670,
+     454
+    ],
+    "middleColourA": [
+     20,
+     3,
+     2
+    ],
+    "middleColourB": [
+     85,
+     21,
+     16
+    ]
+   },
+   {
+    "still": "you+viseme_PP",
+    "pxThatDiffer": 4,
+    "box": [
+     673,
+     434,
+     680,
+     437
+    ],
+    "middleColourA": [
+     70,
+     17,
+     12
+    ],
+    "middleColourB": [
+     89,
+     23,
+     18
+    ]
+   },
+   {
+    "still": "you+viseme_RR",
+    "pxThatDiffer": 12,
+    "box": [
+     665,
+     442,
+     672,
+     445
+    ],
+    "middleColourA": [
+     40,
+     7,
+     5
+    ],
+    "middleColourB": [
+     100,
+     27,
+     21
+    ]
+   },
+   {
+    "still": "you+viseme_SS",
+    "pxThatDiffer": 35,
+    "box": [
+     678,
+     432,
+     695,
+     437
+    ],
+    "middleColourA": [
+     35,
+     5,
+     4
+    ],
+    "middleColourB": [
+     99,
+     27,
+     21
+    ]
+   },
+   {
+    "still": "you+viseme_TH",
+    "pxThatDiffer": 16,
+    "box": [
+     673,
+     443,
+     680,
+     450
+    ],
+    "middleColourA": [
+     17,
+     2,
+     1
+    ],
+    "middleColourB": [
+     100,
+     27,
+     21
+    ]
+   },
+   {
+    "still": "you+viseme_U",
+    "pxThatDiffer": 14,
+    "box": [
+     658,
+     442,
+     664,
+     446
+    ],
+    "middleColourA": [
+     34,
+     5,
+     3
+    ],
+    "middleColourB": [
+     97,
+     26,
+     20
+    ]
+   },
+   {
+    "still": "you+viseme_aa",
+    "pxThatDiffer": 17,
+    "box": [
+     673,
+     449,
+     680,
+     460
+    ],
+    "middleColourA": [
+     0,
+     0,
+     0
+    ],
+    "middleColourB": [
+     89,
+     23,
+     18
+    ]
+   },
+   {
+    "still": "you+viseme_kk",
+    "pxThatDiffer": 6,
+    "box": [
+     674,
+     443,
+     681,
+     447
+    ],
+    "middleColourA": [
+     132,
+     66,
+     49
+    ],
+    "middleColourB": [
+     146,
+     76,
+     55
+    ]
+   },
+   {
+    "still": "you+viseme_nn",
+    "pxThatDiffer": 12,
+    "box": [
+     671,
+     439,
+     682,
+     442
+    ],
+    "middleColourA": [
+     56,
+     11,
+     8
+    ],
+    "middleColourB": [
+     94,
+     25,
+     19
+    ]
+   },
+   {
+    "still": "you+widestSpeech",
+    "pxThatDiffer": 63,
+    "box": [
+     677,
+     463,
+     685,
+     485
+    ],
+    "middleColourA": [
+     0,
+     0,
+     0
+    ],
+    "middleColourB": [
+     105,
+     30,
+     23
+    ]
+   }
+  ],
+  "onlyInA": [],
+  "onlyInB": []
+ },
+ "namedToBoth": {
+  "tool": "pipeline/heads/donnie/tripo/stills_differ.py",
+  "a": "Mb",
+  "b": "Mc",
+  "overOf255": 8.0,
+  "stills": 40,
+  "stillsThatDiffer": 37,
+  "rows": [
+   {
+    "still": "cards",
+    "pxThatDiffer": 0
+   },
+   {
+    "still": "cards+jaw749",
+    "pxThatDiffer": 69,
+    "box": [
+     601,
+     510,
+     613,
+     521
+    ],
+    "middleColourA": [
+     3,
+     1,
+     0
+    ],
+    "middleColourB": [
+     130,
+     41,
+     33
+    ]
+   },
+   {
+    "still": "cards+laugh",
+    "pxThatDiffer": 75,
+    "box": [
+     609,
+     481,
+     621,
+     498
+    ],
+    "middleColourA": [
+     1,
+     0,
+     0
+    ],
+    "middleColourB": [
+     101,
+     28,
+     22
+    ]
+   },
+   {
+    "still": "cards+smile",
+    "pxThatDiffer": 14,
+    "box": [
+     596,
+     475,
+     606,
+     481
+    ],
+    "middleColourA": [
+     45,
+     9,
+     6
+    ],
+    "middleColourB": [
+     105,
+     31,
+     25
+    ]
+   },
+   {
+    "still": "cards+widestSpeech",
+    "pxThatDiffer": 308,
+    "box": [
+     611,
+     513,
+     633,
+     541
+    ],
+    "middleColourA": [
+     0,
+     0,
+     0
+    ],
+    "middleColourB": [
+     206,
+     100,
+     77
+    ]
+   },
+   {
+    "still": "sal",
+    "pxThatDiffer": 0
+   },
+   {
+    "still": "sal+jaw749",
+    "pxThatDiffer": 94,
+    "box": [
+     571,
+     445,
+     584,
+     459
+    ],
+    "middleColourA": [
+     2,
+     0,
+     0
+    ],
+    "middleColourB": [
+     150,
+     51,
+     40
+    ]
+   },
+   {
+    "still": "sal+laugh",
+    "pxThatDiffer": 77,
+    "box": [
+     579,
+     418,
+     596,
+     438
+    ],
+    "middleColourA": [
+     0,
+     0,
+     0
+    ],
+    "middleColourB": [
+     104,
+     29,
+     22
+    ]
+   },
+   {
+    "still": "sal+smile",
+    "pxThatDiffer": 9,
+    "box": [
+     575,
+     408,
+     584,
+     411
+    ],
+    "middleColourA": [
+     61,
+     13,
+     9
+    ],
+    "middleColourB": [
+     82,
+     21,
+     16
+    ]
+   },
+   {
+    "still": "sal+widestSpeech",
+    "pxThatDiffer": 375,
+    "box": [
+     579,
+     456,
+     599,
+     487
+    ],
+    "middleColourA": [
+     0,
+     0,
+     0
+    ],
+    "middleColourB": [
+     239,
+     139,
+     111
+    ]
+   },
+   {
+    "still": "you",
+    "pxThatDiffer": 0
+   },
+   {
+    "still": "you+frown",
+    "pxThatDiffer": 4,
+    "box": [
+     690,
+     449,
+     693,
+     451
+    ],
+    "middleColourA": [
+     58,
+     13,
+     9
+    ],
+    "middleColourB": [
+     109,
+     32,
+     25
+    ]
+   },
+   {
+    "still": "you+funnel",
+    "pxThatDiffer": 20,
+    "box": [
+     651,
+     441,
+     670,
+     446
+    ],
+    "middleColourA": [
+     43,
+     8,
+     5
+    ],
+    "middleColourB": [
+     102,
+     28,
+     22
+    ]
+   },
+   {
+    "still": "you+jaw749",
+    "pxThatDiffer": 76,
+    "box": [
+     667,
+     452,
+     684,
+     467
+    ],
+    "middleColourA": [
+     0,
+     0,
+     0
+    ],
+    "middleColourB": [
+     107,
+     30,
+     24
+    ]
+   },
+   {
+    "still": "you+jawFunnel",
+    "pxThatDiffer": 64,
+    "box": [
+     653,
+     455,
+     672,
+     478
+    ],
+    "middleColourA": [
+     26,
+     4,
+     2
+    ],
+    "middleColourB": [
+     110,
+     31,
+     25
+    ]
+   },
+   {
+    "still": "you+jawSmile",
+    "pxThatDiffer": 67,
+    "box": [
+     682,
+     428,
+     703,
+     448
+    ],
+    "middleColourA": [
+     0,
+     0,
+     0
+    ],
+    "middleColourB": [
+     98,
+     26,
+     21
+    ]
+   },
+   {
+    "still": "you+jawStretch",
+    "pxThatDiffer": 164,
+    "box": [
+     681,
+     455,
+     704,
+     472
+    ],
+    "middleColourA": [
+     0,
+     0,
+     0
+    ],
+    "middleColourB": [
+     200,
+     96,
+     71
+    ]
+   },
+   {
+    "still": "you+laugh",
+    "pxThatDiffer": 71,
+    "box": [
+     691,
+     423,
+     705,
+     440
+    ],
+    "middleColourA": [
+     0,
+     0,
+     0
+    ],
+    "middleColourB": [
+     101,
+     28,
+     22
+    ]
+   },
+   {
+    "still": "you+lineE1f17",
+    "pxThatDiffer": 61,
+    "box": [
+     680,
+     435,
+     700,
+     452
+    ],
+    "middleColourA": [
+     0,
+     0,
+     0
+    ],
+    "middleColourB": [
+     102,
+     28,
+     22
+    ]
+   },
+   {
+    "still": "you+lowerDown",
+    "pxThatDiffer": 14,
+    "box": [
+     668,
+     440,
+     680,
+     444
+    ],
+    "middleColourA": [
+     18,
+     2,
+     1
+    ],
+    "middleColourB": [
+     92,
+     24,
+     18
+    ]
+   },
+   {
+    "still": "you+mouthLeft",
+    "pxThatDiffer": 17,
+    "box": [
+     686,
+     428,
+     695,
+     432
+    ],
+    "middleColourA": [
+     30,
+     4,
+     3
+    ],
+    "middleColourB": [
+     101,
+     28,
+     22
+    ]
+   },
+   {
+    "still": "you+pucker",
+    "pxThatDiffer": 4,
+    "box": [
+     661,
+     436,
+     663,
+     439
+    ],
+    "middleColourA": [
+     53,
+     11,
+     8
+    ],
+    "middleColourB": [
+     96,
+     26,
+     20
+    ]
+   },
+   {
+    "still": "you+smile",
+    "pxThatDiffer": 15,
+    "box": [
+     689,
+     411,
+     703,
+     417
+    ],
+    "middleColourA": [
+     53,
+     10,
+     7
+    ],
+    "middleColourB": [
+     94,
+     25,
+     19
+    ]
+   },
+   {
+    "still": "you+stretch",
+    "pxThatDiffer": 2,
+    "box": [
+     700,
+     440,
+     701,
+     442
+    ],
+    "middleColourA": [
+     104,
+     30,
+     23
+    ],
+    "middleColourB": [
+     129,
+     41,
+     32
+    ]
+   },
+   {
+    "still": "you+upperUp",
+    "pxThatDiffer": 66,
+    "box": [
+     663,
+     425,
+     681,
+     435
+    ],
+    "middleColourA": [
+     0,
+     0,
+     0
+    ],
+    "middleColourB": [
+     91,
+     24,
+     19
+    ]
+   },
+   {
+    "still": "you+viseme_CH",
+    "pxThatDiffer": 24,
+    "box": [
+     664,
+     439,
+     672,
+     445
+    ],
+    "middleColourA": [
+     10,
+     1,
+     0
+    ],
+    "middleColourB": [
+     96,
+     26,
+     20
+    ]
+   },
+   {
+    "still": "you+viseme_DD",
+    "pxThatDiffer": 18,
+    "box": [
+     671,
+     438,
+     682,
+     443
+    ],
+    "middleColourA": [
+     48,
+     9,
+     6
+    ],
+    "middleColourB": [
+     101,
+     27,
+     22
+    ]
+   },
+   {
+    "still": "you+viseme_E",
+    "pxThatDiffer": 46,
+    "box": [
+     682,
+     438,
+     695,
+     446
+    ],
+    "middleColourA": [
+     128,
+     51,
+     37
+    ],
+    "middleColourB": [
+     158,
+     67,
+     49
+    ]
+   },
+   {
+    "still": "you+viseme_FF",
+    "pxThatDiffer": 18,
+    "box": [
+     672,
+     434,
+     682,
+     438
+    ],
+    "middleColourA": [
+     33,
+     6,
+     3
+    ],
+    "middleColourB": [
+     101,
+     27,
+     21
+    ]
+   },
+   {
+    "still": "you+viseme_I",
+    "pxThatDiffer": 30,
+    "box": [
+     684,
+     432,
+     698,
+     438
+    ],
+    "middleColourA": [
+     24,
+     3,
+     2
+    ],
+    "middleColourB": [
+     98,
+     26,
+     20
+    ]
+   },
+   {
+    "still": "you+viseme_O",
+    "pxThatDiffer": 20,
+    "box": [
+     652,
+     447,
+     672,
+     460
+    ],
+    "middleColourA": [
+     56,
+     11,
+     8
+    ],
+    "middleColourB": [
+     102,
+     28,
+     22
+    ]
+   },
+   {
+    "still": "you+viseme_PP",
+    "pxThatDiffer": 4,
+    "box": [
+     673,
+     434,
+     680,
+     437
+    ],
+    "middleColourA": [
+     70,
+     17,
+     12
+    ],
+    "middleColourB": [
+     89,
+     23,
+     18
+    ]
+   },
+   {
+    "still": "you+viseme_RR",
+    "pxThatDiffer": 12,
+    "box": [
+     665,
+     442,
+     672,
+     445
+    ],
+    "middleColourA": [
+     40,
+     7,
+     5
+    ],
+    "middleColourB": [
+     100,
+     27,
+     21
+    ]
+   },
+   {
+    "still": "you+viseme_SS",
+    "pxThatDiffer": 35,
+    "box": [
+     678,
+     432,
+     695,
+     437
+    ],
+    "middleColourA": [
+     35,
+     5,
+     4
+    ],
+    "middleColourB": [
+     99,
+     27,
+     21
+    ]
+   },
+   {
+    "still": "you+viseme_TH",
+    "pxThatDiffer": 33,
+    "box": [
+     673,
+     443,
+     683,
+     452
+    ],
+    "middleColourA": [
+     54,
+     9,
+     7
+    ],
+    "middleColourB": [
+     133,
+     42,
+     33
+    ]
+   },
+   {
+    "still": "you+viseme_U",
+    "pxThatDiffer": 14,
+    "box": [
+     658,
+     442,
+     664,
+     446
+    ],
+    "middleColourA": [
+     34,
+     5,
+     3
+    ],
+    "middleColourB": [
+     97,
+     26,
+     20
+    ]
+   },
+   {
+    "still": "you+viseme_aa",
+    "pxThatDiffer": 78,
+    "box": [
+     671,
+     449,
+     685,
+     465
+    ],
+    "middleColourA": [
+     18,
+     2,
+     1
+    ],
+    "middleColourB": [
+     225,
+     119,
+     93
+    ]
+   },
+   {
+    "still": "you+viseme_kk",
+    "pxThatDiffer": 18,
+    "box": [
+     674,
+     443,
+     686,
+     448
+    ],
+    "middleColourA": [
+     132,
+     65,
+     49
+    ],
+    "middleColourB": [
+     190,
+     90,
+     64
+    ]
+   },
+   {
+    "still": "you+viseme_nn",
+    "pxThatDiffer": 12,
+    "box": [
+     671,
+     439,
+     682,
+     442
+    ],
+    "middleColourA": [
+     56,
+     11,
+     8
+    ],
+    "middleColourB": [
+     94,
+     25,
+     19
+    ]
+   },
+   {
+    "still": "you+widestSpeech",
+    "pxThatDiffer": 258,
+    "box": [
+     671,
+     463,
+     691,
+     495
+    ],
+    "middleColourA": [
+     0,
+     0,
+     0
+    ],
+    "middleColourB": [
+     205,
+     98,
+     75
+    ]
+   }
+  ],
+  "onlyInA": [],
+  "onlyInB": []
+ }
+}
