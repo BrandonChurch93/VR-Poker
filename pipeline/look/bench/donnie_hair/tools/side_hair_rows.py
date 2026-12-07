@@ -2,10 +2,12 @@
 file's own numbers on its still of the same frame. A reading; nothing is made.
 
   python3 -B side_hair_rows.py --his his.png --stills 'name=still.png[,...]' --box x0,y0,x1,y1 --json out.json
-        [--deep 4] [--shine 80] [--within 0.25] [--skinR 110] [--skinRB 30] [--skinG 90] [--shrink 2] [--marks out.jpg]
+        [--deep 4] [--shine 80] [--within 0.25] [--skinR 110] [--skinRB 30] [--skinG 90] [--shrink 2] [--hairRB 60] [--marks out.jpg]
 
 Hair px: seat_hair_light.py's rule (NOT (r over --skinR and r - b over --skinRB and g over --skinG)) on the still's own 8-bit values, shrunk by --shrink px. Each
 still is read on ITS OWN hair px of the box (the two heads' hair does not end at the same px), and every count is given per 100 or per 1,000 of them.
+ADDED AFTER THE FIRST READ (every 1.0-roughness kind read the same 1,306 shine px: they were shaded skin and ear, g under 90, which that rule calls hair): a hair px
+must also have r - b under --hairRB (60): the shaded skin and ear read r - b of 80 and more, the hair and its shine under 60. The first read's numbers are void.
 Luma = 0.299 r + 0.587 g + 0.114 b, no smoothing.
 A LINE CROSSED going down: a hair px whose luma is under the px two above and the px two below by --deep or more and is not over either of the px one above and
 one below (the dark middle of a groove), all five being hair px; one is counted for each run of such px in a column. LINES PER 100 PX DOWN: the lines crossed in
@@ -24,7 +26,7 @@ from scipy import ndimage as nd
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--his', required=True); ap.add_argument('--stills', required=True); ap.add_argument('--box', required=True); ap.add_argument('--json', required=True); ap.add_argument('--marks')
     ap.add_argument('--deep', type=float, default=4); ap.add_argument('--shine', type=float, default=80); ap.add_argument('--within', type=float, default=0.25)
-    ap.add_argument('--skinR', type=float, default=110); ap.add_argument('--skinRB', type=float, default=30); ap.add_argument('--skinG', type=float, default=90); ap.add_argument('--shrink', type=int, default=2)
+    ap.add_argument('--skinR', type=float, default=110); ap.add_argument('--skinRB', type=float, default=30); ap.add_argument('--skinG', type=float, default=90); ap.add_argument('--shrink', type=int, default=2); ap.add_argument('--hairRB', type=float, default=60)
     a = ap.parse_args(); x0, y0, x1, y1 = [int(v) for v in a.box.split(',')]
     def lines(Y, m):
         """valleys going down the columns of Y on mask m: (count, gaps list, valley picture)"""
@@ -36,7 +38,7 @@ def main():
             if len(ys) > 1: gaps.extend(np.diff(ys).tolist())
         return int(start.sum()), np.array(gaps, float), v
     def read(p):
-        im = np.asarray(Image.open(p).convert('RGB')).astype(float)[y0:y1, x0:x1]; hair = ~((im[..., 0] > a.skinR) & (im[..., 0] - im[..., 2] > a.skinRB) & (im[..., 1] > a.skinG))
+        im = np.asarray(Image.open(p).convert('RGB')).astype(float)[y0:y1, x0:x1]; hair = ~((im[..., 0] > a.skinR) & (im[..., 0] - im[..., 2] > a.skinRB) & (im[..., 1] > a.skinG)) & (im[..., 0] - im[..., 2] < a.hairRB)
         m = nd.binary_erosion(hair, iterations=a.shrink) if a.shrink else hair; Y = im @ [0.299, 0.587, 0.114]; n = int(m.sum())
         down, gaps, v = lines(Y, m); across, gapsA, vA = lines(Y.T, m.T); sh = m & (Y > a.shine)
         r = p + '.record.json'; j = json.load(open(r)) if os.path.exists(r) else {}
