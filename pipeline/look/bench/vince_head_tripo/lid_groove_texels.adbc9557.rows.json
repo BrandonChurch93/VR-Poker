@@ -1,0 +1,241 @@
+{
+ "what": "what the colour picture holds over his groove above the upper lids, at rest (lead's B2172 (3), B2255 (2), (5): both blind readers name a flat slab with a box on top of the near upper lid on film and a flat dark patch on rough). Read on each tier and each eye from the files alone: places laid on the skin's triangles (the head's skin, every corner _PART 0) whose middle lies within withinM of an eyeball's middle and over it by aboveM or more, every placeEveryM along a triangle's sides; each place's facing is the net's own (its triangles' facings, summed at each place of the net and blended over the triangle). A place lies OVER THE GROOVE where his nearest place is skin, within reachM, and the place stands over overM before his surface along his surface's own facing: there the net bridges his groove. For each such place: his colour at his NEAREST place; his colour STRAIGHT IN (the first place along the net's facing, going in by marchM up to deepM, that stands restM or less before his surface, his place there skin); and the colour the head file's own picture holds there through the file's UVs. The tone the build gives his colour is taken out by the same eye's places that lie ON his surface (within onM of it, his place skin): the mean of the file's lum less his lum there. The reading is the file's mean lum over the groove, less that tone, less his mean lum straight in. MEASURED on 85191cf9's pair: the pictures take his nearest place (lead's B1185 (3)), which over a groove is a place on one of its walls and never its floor; his groove is up to 4.55 mm deep along the net's facing and about 3 mm wide, against a net of about 2 mm a triangle on film, and the row lid_on_his_surface.py cannot be met by moving points without a triangle that eyeLookIn then turns over. Nothing is drawn; his file is not written and not copied into the tree. THE SECOND READING, the facings: a triangle of that skin SHOWS where its middle has his skin as his nearest place, within reachM, and stands no more than behindM behind his surface; its normal picture is FLAT where flat.shareOfATriangle or more of flat.placesInATriangle places inside it hold a texel that says the net's own facing (red and green within flat.withinOfTheMiddle of 127.5, blue flat.blueAtLeast or more: the picture adds nothing of his facing there). MEASURED on 85191cf9's pair: the build gives a texel no facing of his where one corner of its triangle is classed as inside an eye opening (the old head's socket), and some such triangles stand on his skin on the top of the upper lid and beside it.",
+ "commit": "adbc9557ef5024f40945e76d61fc602f5935d606",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "ran": "python3 -B pipeline/heads/vince/tripo/lid_groove_texels.py <folder with the pair> <Brandon's file> <out json> <commit> <changes>",
+ "brandonsFile": {
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+  "inGit": false
+ },
+ "pair": {
+  "pipeline/heads/vince/tripo/built/vince-head.film.glb": "02dce9943b354864f1bc4c030d4d304075f59957",
+  "pipeline/heads/vince/tripo/built/vince-head.rough.glb": "72bde5e93e9774e32b5ad219ef5def5f6a61df3e"
+ },
+ "bar": {
+  "film": {
+   "lumOffHisStraightIn": 4.0,
+   "showingTrianglesWithAFlatNormalPicture": 0
+  },
+  "rough": {
+   "lumOffHisStraightIn": 4.0,
+   "showingTrianglesWithAFlatNormalPicture": 0
+  }
+ },
+ "barNote": "each eye on each tier: the file's lum over the groove, the build's tone taken out, lies within 4.0 of his lum straight in; and no showing triangle has a flat normal picture. Both bars were set before any trial of their mend was read",
+ "flatNote": "added after the first trial was read, a reading with NO bar: of the showing triangles with a flat normal picture, those at whose middle his own facing (his triangles' facing at his nearest place) stands more than flat.hisFacingOffDeg off this net's facing. MEASURED on the trial: the texels' test (red and green within 2.5 of 127.5, about 1.1 degrees) cannot tell a texel the build gave no facing from a texel where his facing IS the net's; on film the triangles still counted flat stand a middle 0.9 degrees off his facing where the other showing triangles stand a middle 4.4 to 4.7 degrees off. The bound count and its bar of 0 stand as they were",
+ "rows": {
+  "film": {
+   "eyes": {
+    "left": {
+     "placesRead": 316751,
+     "ofThemOnHisSurface": 95648,
+     "ofThemOverTheGroove": 13415,
+     "ofThoseWithHisSkinStraightIn": 13415,
+     "deepestStraightInMm": 3.0,
+     "middleDepthStraightInMm": 1.0,
+     "theFilesTextureThereRgb": [
+      191.1,
+      104.3,
+      95.5
+     ],
+     "hisAtHisNearestPlaceRgb": [
+      198.4,
+      110.0,
+      100.4
+     ],
+     "hisStraightInRgb": [
+      190.8,
+      104.0,
+      95.2
+     ],
+     "theBuildsToneLum": 0.59,
+     "theFilesLumThere": 122.12,
+     "hisLumAtHisNearestPlace": 128.12,
+     "hisLumStraightIn": 121.81,
+     "hisFacingUpShareAtNearestAndStraightIn": [
+      0.279,
+      0.129
+     ],
+     "lumOffHisNearestPlace": -6.58,
+     "lumOffHisStraightIn": -0.28,
+     "bar": 4.0,
+     "met": true,
+     "trianglesRead": 1820,
+     "ofThemShowing": 888,
+     "showingTrianglesWithAFlatNormalPicture": 57,
+     "theirAreaMm2": 87.3,
+     "showingAreaMm2": 2264.3,
+     "noBar": {
+      "ofThoseWhereHisFacingStandsOverHisFacingOffDegOffTheNets": 6,
+      "theirAreaMm2": 5.5,
+      "middleDegOffHisFacing": {
+       "theFlatOnes": 0.95,
+       "theOtherShowingOnes": 4.72
+      }
+     },
+     "flatBar": 0,
+     "flatMet": false
+    },
+    "right": {
+     "placesRead": 308769,
+     "ofThemOnHisSurface": 87201,
+     "ofThemOverTheGroove": 16165,
+     "ofThoseWithHisSkinStraightIn": 16165,
+     "deepestStraightInMm": 4.6,
+     "middleDepthStraightInMm": 1.4,
+     "theFilesTextureThereRgb": [
+      175.2,
+      94.4,
+      87.5
+     ],
+     "hisAtHisNearestPlaceRgb": [
+      196.3,
+      110.2,
+      101.2
+     ],
+     "hisStraightInRgb": [
+      175.2,
+      94.5,
+      87.8
+     ],
+     "theBuildsToneLum": 0.36,
+     "theFilesLumThere": 111.11,
+     "hisLumAtHisNearestPlace": 127.82,
+     "hisLumStraightIn": 111.17,
+     "hisFacingUpShareAtNearestAndStraightIn": [
+      0.456,
+      0.142
+     ],
+     "lumOffHisNearestPlace": -17.08,
+     "lumOffHisStraightIn": -0.43,
+     "bar": 4.0,
+     "met": true,
+     "trianglesRead": 1789,
+     "ofThemShowing": 884,
+     "showingTrianglesWithAFlatNormalPicture": 95,
+     "theirAreaMm2": 158.4,
+     "showingAreaMm2": 2230.2,
+     "noBar": {
+      "ofThoseWhereHisFacingStandsOverHisFacingOffDegOffTheNets": 4,
+      "theirAreaMm2": 2.8,
+      "middleDegOffHisFacing": {
+       "theFlatOnes": 0.86,
+       "theOtherShowingOnes": 4.3
+      }
+     },
+     "flatBar": 0,
+     "flatMet": false
+    }
+   }
+  },
+  "rough": {
+   "eyes": {
+    "left": {
+     "placesRead": 247346,
+     "ofThemOnHisSurface": 34411,
+     "ofThemOverTheGroove": 28489,
+     "ofThoseWithHisSkinStraightIn": 28450,
+     "deepestStraightInMm": 3.6,
+     "middleDepthStraightInMm": 0.9,
+     "theFilesTextureThereRgb": [
+      202.5,
+      115.1,
+      104.9
+     ],
+     "hisAtHisNearestPlaceRgb": [
+      205.3,
+      116.9,
+      106.2
+     ],
+     "hisStraightInRgb": [
+      202.2,
+      114.5,
+      104.1
+     ],
+     "theBuildsToneLum": 1.3,
+     "theFilesLumThere": 132.94,
+     "hisLumAtHisNearestPlace": 134.92,
+     "hisLumStraightIn": 132.38,
+     "hisFacingUpShareAtNearestAndStraightIn": [
+      0.173,
+      0.088
+     ],
+     "lumOffHisNearestPlace": -3.28,
+     "lumOffHisStraightIn": -0.74,
+     "bar": 4.0,
+     "met": true,
+     "trianglesRead": 400,
+     "ofThemShowing": 163,
+     "showingTrianglesWithAFlatNormalPicture": 0,
+     "theirAreaMm2": 0.0,
+     "showingAreaMm2": 1813.2,
+     "noBar": {
+      "ofThoseWhereHisFacingStandsOverHisFacingOffDegOffTheNets": 0,
+      "theirAreaMm2": 0.0,
+      "middleDegOffHisFacing": {
+       "theFlatOnes": null,
+       "theOtherShowingOnes": 15.49
+      }
+     },
+     "flatBar": 0,
+     "flatMet": true
+    },
+    "right": {
+     "placesRead": 249328,
+     "ofThemOnHisSurface": 31155,
+     "ofThemOverTheGroove": 32254,
+     "ofThoseWithHisSkinStraightIn": 32254,
+     "deepestStraightInMm": 3.5,
+     "middleDepthStraightInMm": 1.3,
+     "theFilesTextureThereRgb": [
+      188.5,
+      104.5,
+      96.1
+     ],
+     "hisAtHisNearestPlaceRgb": [
+      201.0,
+      113.9,
+      104.1
+     ],
+     "hisStraightInRgb": [
+      188.2,
+      104.4,
+      95.9
+     ],
+     "theBuildsToneLum": 1.53,
+     "theFilesLumThere": 121.74,
+     "hisLumAtHisNearestPlace": 131.75,
+     "hisLumStraightIn": 121.59,
+     "hisFacingUpShareAtNearestAndStraightIn": [
+      0.364,
+      0.168
+     ],
+     "lumOffHisNearestPlace": -11.54,
+     "lumOffHisStraightIn": -1.37,
+     "bar": 4.0,
+     "met": true,
+     "trianglesRead": 380,
+     "ofThemShowing": 161,
+     "showingTrianglesWithAFlatNormalPicture": 0,
+     "theirAreaMm2": 0.0,
+     "showingAreaMm2": 1766.5,
+     "noBar": {
+      "ofThoseWhereHisFacingStandsOverHisFacingOffDegOffTheNets": 0,
+      "theirAreaMm2": 0.0,
+      "middleDegOffHisFacing": {
+       "theFlatOnes": null,
+       "theOtherShowingOnes": 14.72
+      }
+     },
+     "flatBar": 0,
+     "flatMet": true
+    }
+   }
+  }
+ },
+ "notMet": [
+  "film left: 57 showing triangles with a flat normal picture (87.3 mm2 of 2264.3), bar 0",
+  "film right: 95 showing triangles with a flat normal picture (158.4 mm2 of 2230.2), bar 0"
+ ]
+}

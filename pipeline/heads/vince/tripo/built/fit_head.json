@@ -481,8 +481,8 @@
   "film": {
    "written": {
     "file": "vince-head.film.glb",
-    "bytes": 9989996,
-    "sha256": "17020a7f475cdf5f7754c3b85787b8fc6049cf1500766d9789550589eec61ee7",
+    "bytes": 9990032,
+    "sha256": "4f01d0ae3520ed65108b04d999da488a116a5d1550c3e95a618c2456ae8e231b",
     "points": 29167,
     "triangles": 52188,
     "draws": 4,
@@ -595,6 +595,50 @@
         "flecksTexelsNotLaidTwice": 287,
         "hisLidsLineOverTheTilesMiddleDeg": 3.37
        }
+      }
+     },
+     "forwardOnTheDarkMiddle": {
+      "eyeball_L": {
+       "darkMiddleOffTheWallsAxisDeg": 1.16,
+       "ofThatToHisLeftAndUpDeg": [
+        -1.16,
+        0.01
+       ],
+       "darkMiddleOffTheBallsOwnForwardDegAfter": 0.0,
+       "restTurnXYZW": [
+        -0.123831,
+        0.05108,
+        0.001261,
+        0.990987
+       ],
+       "restTurnXYZWOnTheWallsAxis": [
+        -0.12371,
+        0.061118,
+        0.0,
+        0.990434
+       ],
+       "noPointMovedInTheHeadAtRestByOverM": 3.0357660829594124e-17
+      },
+      "eyeball_R": {
+       "darkMiddleOffTheWallsAxisDeg": 1.72,
+       "ofThatToHisLeftAndUpDeg": [
+        -1.72,
+        0.03
+       ],
+       "darkMiddleOffTheBallsOwnForwardDegAfter": 0.0,
+       "restTurnXYZW": [
+        -0.117284,
+        -0.046669,
+        0.001748,
+        0.992
+       ],
+       "restTurnXYZWOnTheWallsAxis": [
+        -0.117012,
+        -0.031763,
+        0.0,
+        0.992622
+       ],
+       "noPointMovedInTheHeadAtRestByOverM": 3.903127820947816e-17
       }
      }
     },
@@ -3062,8 +3106,8 @@
   "rough": {
    "written": {
     "file": "vince-head.rough.glb",
-    "bytes": 3523320,
-    "sha256": "a2be42225df0884c9ce1215efed073b8a0f2df3e451a785a2cec8ace4456937c",
+    "bytes": 3523352,
+    "sha256": "0653fcb1e10476b76d683d428f742c784c69c899621809ecc646e207000087ef",
     "points": 7947,
     "triangles": 13578,
     "draws": 4,
@@ -3164,6 +3208,50 @@
         "flecksTexelsNotLaidTwice": 125,
         "hisLidsLineOverTheTilesMiddleDeg": 3.37
        }
+      }
+     },
+     "forwardOnTheDarkMiddle": {
+      "eyeball_L": {
+       "darkMiddleOffTheWallsAxisDeg": 1.03,
+       "ofThatToHisLeftAndUpDeg": [
+        -1.03,
+        0.0
+       ],
+       "darkMiddleOffTheBallsOwnForwardDegAfter": 0.0,
+       "restTurnXYZW": [
+        -0.123746,
+        0.052226,
+        0.001113,
+        0.990938
+       ],
+       "restTurnXYZWOnTheWallsAxis": [
+        -0.12371,
+        0.061118,
+        0.0,
+        0.990434
+       ],
+       "noPointMovedInTheHeadAtRestByOverM": 8.803721640582296e-17
+      },
+      "eyeball_R": {
+       "darkMiddleOffTheWallsAxisDeg": 1.78,
+       "ofThatToHisLeftAndUpDeg": [
+        -1.78,
+        0.02
+       ],
+       "darkMiddleOffTheBallsOwnForwardDegAfter": 0.0,
+       "restTurnXYZW": [
+        -0.117181,
+        -0.047177,
+        0.001812,
+        0.991988
+       ],
+       "restTurnXYZWOnTheWallsAxis": [
+        -0.117012,
+        -0.031763,
+        0.0,
+        0.992622
+       ],
+       "noPointMovedInTheHeadAtRestByOverM": 4.597017211338539e-17
       }
      }
     },
