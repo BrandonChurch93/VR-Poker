@@ -232,10 +232,16 @@ describe("Phase 6 3D shop props & house card (draw3d + props3d)", () => {
     expect(stage.root.getObjectByName("shop.scene")).toBe(drawer.group);
     expect(drawer.cardMesh.name).toBe("shop.house-card.lit");
 
-    const geo = drawer.cardMesh.geometry as THREE.BoxGeometry;
-    expect(geo.parameters.width).toBeCloseTo(CARD_WIDTH_M, 5);
-    expect(geo.parameters.height).toBeCloseTo(CARD_THICKNESS_M, 5);
-    expect(geo.parameters.depth).toBeCloseTo(CARD_HEIGHT_M, 5);
+    // The plate is the card's rectangle with round corners (B1978, 3; tests/shop.corners reads the round): its
+    // box is the card's own width, thickness and height, as the box it was.
+    const geo = drawer.cardMesh.geometry as THREE.BufferGeometry;
+    geo.computeBoundingBox();
+    const size = geo.boundingBox!.getSize(new THREE.Vector3());
+    expect(size.x).toBeCloseTo(CARD_WIDTH_M, 5);
+    expect(size.y).toBeCloseTo(CARD_THICKNESS_M, 5);
+    expect(size.z).toBeCloseTo(CARD_HEIGHT_M, 5);
+    const middle = geo.boundingBox!.getCenter(new THREE.Vector3());
+    expect(middle.length()).toBeLessThan(1e-6);
 
     // One material: one draw in the main pass. On the rough tier it casts no shadow, so it is not drawn in the
     // lamp's pass (the lead's ruling B373).
@@ -245,13 +251,32 @@ describe("Phase 6 3D shop props & house card (draw3d + props3d)", () => {
     expect(Array.isArray(rough.cardMesh.material)).toBe(false);
     expect(rough.cardMesh.castShadow).toBe(false);
     // The printed face keeps the whole picture; the four edges and the back take one texel of its card stock.
+    // The printed face is the side that looks up from the card (its points' normal is +y).
     const uv = rough.cardMesh.geometry.getAttribute("uv");
+    const place = rough.cardMesh.geometry.getAttribute("position");
+    const normal = rough.cardMesh.geometry.getAttribute("normal");
+    const printedAt = (i: number): boolean => normal.getY(i) > 0.5;
+    let printedPoints = 0;
+    const span = { u: [Infinity, -Infinity], v: [Infinity, -Infinity] };
     for (let i = 0; i < uv.count; i++) {
-      if (Math.floor(i / 4) === 2) continue;
+      if (printedAt(i)) {
+        printedPoints += 1;
+        // the whole picture lies across the card's rectangle as it did on the box: nothing printed moves
+        expect(uv.getX(i)).toBeCloseTo(place.getX(i) / CARD_WIDTH_M + 0.5, 6);
+        expect(uv.getY(i)).toBeCloseTo(0.5 - place.getZ(i) / CARD_HEIGHT_M, 6);
+        expect(place.getY(i)).toBeCloseTo(CARD_THICKNESS_M / 2, 7);
+        span.u = [Math.min(span.u[0], uv.getX(i)), Math.max(span.u[1], uv.getX(i))];
+        span.v = [Math.min(span.v[0], uv.getY(i)), Math.max(span.v[1], uv.getY(i))];
+        continue;
+      }
       expect(uv.getX(i)).toBe(Math.fround((HOUSE_CARD_STOCK_PIXEL + 0.5) / 512));
       expect(uv.getY(i)).toBe(Math.fround(1 - (HOUSE_CARD_STOCK_PIXEL + 0.5) / Math.round(512 * (CARD_HEIGHT_M / CARD_WIDTH_M))));
     }
-    expect([8, 9, 10, 11].map((i) => [uv.getX(i), uv.getY(i)]).flat().sort()).toEqual([0, 0, 0, 0, 1, 1, 1, 1]);
+    expect(printedPoints).toBeGreaterThanOrEqual(12);
+    expect(span.u[0]).toBeCloseTo(0, 6);
+    expect(span.u[1]).toBeCloseTo(1, 6);
+    expect(span.v[0]).toBeCloseTo(0, 6);
+    expect(span.v[1]).toBeCloseTo(1, 6);
     // The colour on each corner: 1 on the printed face, so the picture is seen as it is drawn; on the edges and
     // the back, the stock texel times it is the colour those sides had as their own material (0xd8c8a8).
     expect(HOUSE_CARD_EDGE_COLOR).toBe(0xd8c8a8);
@@ -261,7 +286,7 @@ describe("Phase 6 3D shop props & house card (draw3d + props3d)", () => {
     const edge = new THREE.Color(HOUSE_CARD_EDGE_COLOR);
     const stock = new THREE.Color(CARD_PALETTE.cardBg);
     for (let i = 0; i < tint.count; i++) {
-      if (Math.floor(i / 4) === 2) {
+      if (printedAt(i)) {
         expect([tint.getX(i), tint.getY(i), tint.getZ(i)]).toEqual([1, 1, 1]);
         continue;
       }

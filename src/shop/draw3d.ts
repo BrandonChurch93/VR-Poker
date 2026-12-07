@@ -80,6 +80,54 @@ export const CARD_THICKNESS_M = 0.0016;
  * tier no shadow in the lamp's pass). Its printed face is the box's +y side; the four edges and the back take one texel of the
  * picture's card stock (`HOUSE_CARD_STOCK_PIXEL`). The printed face is told from the others by its normal.
  */
+/**
+ * The radius of the house card's four corners, in metres (the lead's B1978, 3; 6 mm, taken from the hand: no
+ * approved picture shows the card). ONE NUMBER: the card's plate is made from it (`houseCardOutline`), and whoever
+ * reads the card's face as it is drawn reads the same outline from here (`onHouseCardPlate`). The table's bound
+ * for the card at rest stays its rectangle; this is the card's picture.
+ */
+export const HOUSE_CARD_CORNER_M = 0.006;
+/** The straight steps each corner's quarter round is drawn in. Even, so the middle of the round is a point of it. */
+export const HOUSE_CARD_CORNER_STEPS = 6;
+/**
+ * The plate's outline in the card's own plane, metres from its middle: x across the card, z along its height
+ * (the card's local x and z). Counter-clockwise seen from the printed face's side with z turned up the page.
+ */
+export const houseCardOutline = (
+  r: number = HOUSE_CARD_CORNER_M,
+  steps: number = HOUSE_CARD_CORNER_STEPS,
+): [number, number][] => {
+  const hw = CARD_WIDTH_M / 2;
+  const hh = CARD_HEIGHT_M / 2;
+  const centres: [number, number, number][] = [
+    [hw - r, -hh + r, -Math.PI / 2],
+    [hw - r, hh - r, 0],
+    [-hw + r, hh - r, Math.PI / 2],
+    [-hw + r, -hh + r, Math.PI],
+  ];
+  const out: [number, number][] = [];
+  for (const [cx, cz, from] of centres) {
+    for (let i = 0; i <= steps; i++) {
+      const a = from + ((i / steps) * Math.PI) / 2;
+      out.push([cx + r * Math.cos(a), cz + r * Math.sin(a)]);
+    }
+  }
+  return out;
+};
+/**
+ * Whether a point of the card's own plane (x across, z along its height, metres from its middle) is a point of
+ * the card's face: inside the rectangle and, at a corner, inside the round of `HOUSE_CARD_CORNER_M`.
+ */
+export const onHouseCardPlate = (x: number, z: number, r: number = HOUSE_CARD_CORNER_M): boolean => {
+  const ax = Math.abs(x);
+  const az = Math.abs(z);
+  const hw = CARD_WIDTH_M / 2;
+  const hh = CARD_HEIGHT_M / 2;
+  if (!(ax <= hw) || !(az <= hh)) return false;
+  const dx = ax - (hw - r);
+  const dz = az - (hh - r);
+  return dx <= 0 || dz <= 0 || dx * dx + dz * dz <= r * r;
+};
 export const isHouseCardPrintedFace = (face: { normal: { y: number } } | null | undefined): boolean =>
   !!face && face.normal.y > 0.5;
 /** The pixel of the card's picture, from its top left, that the edges and the back are coloured by: bare card stock outside the border. */
@@ -1812,9 +1860,20 @@ export const buildShopScene = (
   // the four edges and the back are given one texel of the picture's bare card stock, outside its border,
   // times a colour on their corners that brings it to HOUSE_CARD_EDGE_COLOR, the colour they had before.
   // On the rough tier it casts no shadow in the lamp's pass (it is 1.6 mm thick); on the film tier it does.
-  const cardGeo = new THREE.BoxGeometry(CARD_WIDTH_M, CARD_THICKNESS_M, CARD_HEIGHT_M);
+  // The plate: the card's rectangle with its four corners rounded by HOUSE_CARD_CORNER_M (the lead's B1978, 3),
+  // as thick as the card. It was a box. The printed face is the side that looks up from the card (normal +y); it
+  // keeps the whole picture, laid across the rectangle as it was, so nothing printed moves.
+  const cardGeo: THREE.BufferGeometry = (() => {
+    const shape = new THREE.Shape(houseCardOutline().map(([x, z]) => new THREE.Vector2(x, z)));
+    const g = new THREE.ExtrudeGeometry(shape, { depth: CARD_THICKNESS_M, bevelEnabled: false, steps: 1 });
+    g.rotateX(-Math.PI / 2);
+    g.translate(0, -CARD_THICKNESS_M / 2, 0);
+    g.computeVertexNormals();
+    return g;
+  })();
   {
-    // BoxGeometry: six sides of four corners each, in the order +x, -x, +y, -y, +z, -z. The +y side keeps its 0..1.
+    const pos = cardGeo.getAttribute("position") as THREE.BufferAttribute;
+    const nor = cardGeo.getAttribute("normal") as THREE.BufferAttribute;
     const uv = cardGeo.getAttribute("uv") as THREE.BufferAttribute;
     const su = (HOUSE_CARD_STOCK_PIXEL + 0.5) / pxW;
     const sv = 1 - (HOUSE_CARD_STOCK_PIXEL + 0.5) / pxH;
@@ -1823,8 +1882,9 @@ export const buildShopScene = (
     const stock = new THREE.Color(PALETTE.cardBg);
     const tint = new Float32Array(uv.count * 3);
     for (let i = 0; i < uv.count; i++) {
-      const printed = Math.floor(i / 4) === 2;
-      if (!printed) uv.setXY(i, su, sv);
+      const printed = nor.getY(i) > 0.5;
+      if (printed) uv.setXY(i, pos.getX(i) / CARD_WIDTH_M + 0.5, 0.5 - pos.getZ(i) / CARD_HEIGHT_M);
+      else uv.setXY(i, su, sv);
       tint[i * 3] = printed ? 1 : edge.r / stock.r;
       tint[i * 3 + 1] = printed ? 1 : edge.g / stock.g;
       tint[i * 3 + 2] = printed ? 1 : edge.b / stock.b;
