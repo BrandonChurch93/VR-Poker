@@ -165,18 +165,24 @@ describe("each of the eighteen things, bought, taken in the hand and thrown at V
     expect({ lit: got.shop.lighterLit, flare: got.shop.flare, plays: got.shop.boomboxPlaying, blast: got.shop.blast, flash: got.shop.flashTick }).toEqual({ lit: false, flare: null, plays: false, blast: null, flash: null });
   });
 
-  // Not met: the hand never holds the glass, the camera or the ball; the boombox and the extinguisher do not reach him.
-  const notMet: readonly [string, string][] = [
-    ["glass", "hands.drink.vince"],
+  const isHeard = (item: string, event: string) => {
+    const got = boughtThrownAtVince(item);
+    expect(got.heard, `the shop did not hear the ${item} thrown at Vince. The hand held it ${got.held} ticks; the table's rows for it: ${got.tableRows.join(", ") || "none"}; the shop heard: ${got.heard.join(", ") || "nothing"}`).toContain(event);
+  };
+  // Met with the hands' 64e26756 (a scripted take of a thing that stands), on the join 0d0d8acf: the two rows passed
+  // under their marks there (MEASURED Dec 7, 2026, 3:06 PM MT) and the marks are struck, the rows as they were.
+  const metWithTheHands: readonly [string, string][] = [
     ["ball", "use.ball.hit.vince"],
     ["camera", "hands.throw.vince"],
+  ];
+  it.each(metWithTheHands)("%s: the shop raises %s", isHeard);
+  // Not met: the hand never holds the glass; the boombox and the extinguisher do not reach him.
+  const notMet: readonly [string, string][] = [
+    ["glass", "hands.drink.vince"],
     ["boombox", "hands.throw.vince"],
     ["extinguisher", "hands.throw.vince"],
   ];
-  it.fails.each(notMet)("%s: the shop raises %s: NOT MET (B2793)", (item, event) => {
-    const got = boughtThrownAtVince(item);
-    expect(got.heard, `the shop did not hear the ${item} thrown at Vince. The hand held it ${got.held} ticks; the table's rows for it: ${got.tableRows.join(", ") || "none"}; the shop heard: ${got.heard.join(", ") || "nothing"}`).toContain(event);
-  });
+  it.fails.each(notMet)("%s: the shop raises %s: NOT MET (B2793)", isHeard);
 
   it("every one of the eighteen has its row above", () => {
     expect([...heard.map((h) => h[0]), "glass", "ball", "camera", "boombox", "extinguisher"].sort()).toEqual(SHOP_ITEMS.map((item) => item.id).sort());
@@ -211,7 +217,9 @@ describe("the room's own things and a man's own thing, by the hands' own take an
 
   // "They cannot be taken" (section 6). MEASURED Dec 7, 2026, 2:23 PM MT: the scripted left hand takes Donnie's glass and
   // Sal's and carries each to its own resting place on the player's side; Vince's it knocks and does not hold.
-  it.fails.each(["Donnie", "Sal"] as const)("%s's own glass cannot be taken: the hand that closed on it does not carry it off: NOT MET (B2793): the hands give the hold of a man's glass", (man) => {
+  // Met with the hands' 64e26756 (a man's own thing is never held by the player's hand), on the join 0d0d8acf: both
+  // rows passed under their mark there (MEASURED Dec 7, 2026, 3:06 PM MT) and the mark is struck, the rows as they were.
+  it.each(["Donnie", "Sal"] as const)("%s's own glass cannot be taken: the hand that closed on it does not carry it off", (man) => {
     const n = nightByHands(null);
     n.night.engine.step(30);
     const glass = `glass.${man}`;
@@ -262,10 +270,11 @@ describe("a held thing worked at Vince: the hand takes it, is led to within a fo
   // NOT MET today, each for a cause outside the shop's files (named in the row's own words below).
   const notMet: Record<string, string> = {
     beer: "the table gives a bought beer no drink (src/scenes/table/bought.ts, `fill`: glass and whiskey_bottle alone), so it says no \"spill\"",
-    glass: "the hand does not hold a bought glass",
     quarters: "nothing says a held thing struck the rail",
-    camera: "the hand does not hold the camera",
   };
+  // The glass and the camera stood here ("the hand does not hold a bought glass", "the hand does not hold the camera")
+  // until the hands' 64e26756: both rows passed under their marks on the join 0d0d8acf (MEASURED Dec 7, 2026, 3:06 PM
+  // MT) and are plain rows now, as they were.
   const act = (item: string, worked: (g: Got) => boolean) => {
     const n = nightByHands(`shop.buy:${item}`);
     const { night, world, hands } = n;
