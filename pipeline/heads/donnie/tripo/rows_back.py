@@ -23,7 +23,7 @@ What it does not read: how the place looks. That takes the stills from the seat 
 import argparse, hashlib, json, os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import glbedit
+import glbedit, glbio
 
 ap = argparse.ArgumentParser(); ap.add_argument('--glb', required=True); ap.add_argument('--json', default=''); ap.add_argument('--rows', default=''); ap.add_argument('--box', default=''); ap.add_argument('--mixes', required=True)
 ap.add_argument('--under', type=float, default=15.0); ap.add_argument('--least-under', type=float, default=0.2); ap.add_argument('--margin', type=float, default=2.0); ap.add_argument('--reach', type=float, default=30.0); ap.add_argument('--out', default=''); ap.add_argument('--report', default=''); a = ap.parse_args()
@@ -94,7 +94,27 @@ out = dict(tool='pipeline/heads/donnie/tripo/rows_back.py', read=dict(file=os.pa
            pointsWhoseMoveChanged=int((ch > 0).sum()), mostAPointsMoveChangedMm=round(float(ch.max()), 3), jawOpensMostMoveMm=dict(before=round(float(np.linalg.norm(S0[ji], axis=1).max()) * 1000, 3), after=round(float(np.linalg.norm(S[ji], axis=1).max()) * 1000, 3)),
            before=before, after=after)
 if a.out:
-    m2 = dict(m); m2['S'] = S.astype(np.asarray(m['S']).dtype); J2, B2 = glbedit.replace(J, B, 'head', m2); glbedit.save(a.out, J2, B2)
+    mi_, pr_ = glbio.mesh(J, B, 'head')
+    if set(pr_['attributes']) <= {'POSITION', 'NORMAL', 'TEXCOORD_0', 'COLOR_0', '_PART'}:
+        m2 = dict(m); m2['S'] = S.astype(np.asarray(m['S']).dtype); J2, B2 = glbedit.replace(J, B, 'head', m2); glbedit.save(a.out, J2, B2); out['writtenBy'] = 'glbedit.replace: the draw made anew from its arrays'
+    else:                                                      # a draw with rows glbedit does not write (the hair's _FLOW on rough): jawOpen's sparse list alone is written again, every other byte range carried (lip_moves_from_film.py's way)
+        Jw = json.loads(json.dumps(J)); Bw = bytes(B); mi_, pr_ = glbio.mesh(Jw, Bw, 'head'); vw = lambda i: (lambda v: Bw[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']])(Jw['bufferViews'][i])
+        blobs = [vw(i) for i in range(len(Jw['bufferViews']))]; used = {}
+        for i, ac in enumerate(Jw['accessors']):
+            for bv in ([ac['bufferView']] if 'bufferView' in ac else []) + ([ac['sparse']['indices']['bufferView'], ac['sparse']['values']['bufferView']] if 'sparse' in ac else []): used.setdefault(bv, []).append(i)
+        ti = pr_['targets'][ji]['POSITION']; ac = Jw['accessors'][ti]
+        if 'sparse' not in ac or 'bufferView' in ac: raise SystemExit('jawOpen is not a sparse list')
+        for which in ('indices', 'values'):
+            sp = ac['sparse'][which]
+            if sp.get('byteOffset', 0) or used[sp['bufferView']] != [ti]: raise SystemExit('jawOpen shares its bytes')
+        d = S[ji].astype(np.float32); idx = np.nonzero(np.abs(d).max(1) > 1e-9)[0]; ct = 5123 if len(P) < 65536 else 5125
+        blobs[ac['sparse']['indices']['bufferView']] = idx.astype('<u2' if ct == 5123 else '<u4').tobytes(); ac['sparse']['indices']['componentType'] = ct
+        blobs[ac['sparse']['values']['bufferView']] = d[idx].astype('<f4').tobytes(); ac['sparse']['count'] = int(len(idx)); ac['min'] = d.min(0).tolist(); ac['max'] = d.max(0).tolist()
+        ob = bytearray()
+        for i, v in enumerate(Jw['bufferViews']):
+            while len(ob) % 4: ob.append(0)
+            v['byteOffset'] = len(ob); v['byteLength'] = len(blobs[i]); ob += blobs[i]
+        glbio.save(a.out, Jw, bytes(ob)); out['writtenBy'] = "jawOpen's sparse list alone written again, every other byte range carried"
     J3, B3 = glbedit.load(a.out); m3 = glbedit.read(J3, B3, 'head'); S3 = np.asarray(m3['S'], np.float64); other = [i for i in range(len(names)) if i != ji]
     out['wrote'] = dict(file=os.path.basename(a.out), sha256=sha(a.out), bytes=os.path.getsize(a.out)); out['mostAnyOtherShapeChanged'] = float(np.abs(S3[other] - S0[other]).max())
     out['mostXOrYOfJawOpenChanged'] = float(np.abs(S3[ji][:, :2] - S0[ji][:, :2]).max()); out['pointsAtRestMovedMost'] = float(np.abs(np.asarray(m3['P'], np.float64) - np.asarray(m['P'], np.float64)).max())
