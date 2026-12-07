@@ -39,6 +39,18 @@
  * Math.hypot made 68.50 MB of the 264.07 MB of the table's set-up, a row of numbers on every call. The
  * table's own hypot (hyp.ts) gives the same numbers and makes none (tests/table.hyp.test.ts). What the warm
  * pass makes in all is printed, not barred.
+ *
+ * THE THIRD ROW, the warm pass's largest maker (the lead's B2229, 4: "its largest maker left, named before the
+ * mend"; B2278, 5: "the warm pass, freeBesideStanding first ... row first"): the ring search of the free place,
+ * freeBesideStanding (letgo.ts). What it makes when the engine reads it for the first time is not read by this
+ * row; what is read is one pass of the same 48 calls made again after the set-up has paid (warm.ts,
+ * warmCallsAgain), with letgo.ts counted inside freeBesideStanding as things.ts is inside changedSince: it
+ * makes at most 4 empty lists a call (`away`, `homed`, `atHome`, and `keptFree` when none is handed in) and
+ * none for a ring, and under 1.36 MB in its own frame. SEEN FAILING (MEASURED, Dec 7, 2026) on 6a92fe0b's
+ * letgo.ts: 86 calls, 10,220 empty lists (118.8 a call: five lists of discs, one of the discs near a ring and
+ * two of headings in each call, and one more for each of 9,606 rings), 5.23 and 5.28 MB (two reads; 5.35 to
+ * 5.44 MB by a probe of the same calls under tsx). The bar of 1.36 MB is a quarter of 5.44; this file's own,
+ * not a ruling. The pass's MB in all are printed and not bound.
  * Headset: UNKNOWN; the MB are Node's on this machine.
  */
 import fs from "node:fs";
@@ -61,12 +73,25 @@ const REST_BAR = 8.3;
 /** The table's warm pass, warm.ts: run once when the table is set up, outside any tick. */
 const WARM = "warmFreePlace";
 
-interface Tally { calls: number; arrays: number; objects: number; pushes: number }
-interface Night { engine: { step: (ticks: number) => void; world: { tick: number } } }
+/** The ring search of the free place, letgo.ts: the warm pass's calls end in it. */
+const RINGS = "freeBesideStanding";
+/** Empty lists it may make in a call: `away`, `homed`, `atHome`, and `keptFree` when none is handed in. */
+const EMPTY_A_CALL = 4;
+/** A quarter of the 5.44 MB it made in its own frame over one pass of the warm calls made again (see the head). */
+const RINGS_BAR = 1.36;
+
+interface Tally { calls: number; arrays: number; objects: number; pushes: number; empty: number }
+interface Counted { file: RegExp; fn: string }
+/** What is counted in the first two rows: things.ts, inside changedSince. */
+const IN_CHANGED: Counted = { file: /src[\\/]scenes[\\/]table[\\/]things\.ts$/, fn: FN };
+/** What is counted in the third: letgo.ts, inside freeBesideStanding. */
+const IN_RINGS: Counted = { file: /src[\\/]scenes[\\/]table[\\/]letgo\.ts$/, fn: RINGS };
+interface Night { engine: { step: (ticks: number) => void; world: { tick: number; things: unknown }; ctx: { clock: unknown } } }
+interface Made { startNight: (o: Record<string, unknown>) => Night; warmCallsAgain: (things: unknown, clock: unknown) => () => number }
 interface HeapNode { callFrame: { functionName: string; url: string }; selfSize: number; children?: HeapNode[] }
 
-/** The night's engine in one file, things.ts counted inside `changedSince`. Gives the module and the way to remove it. */
-const bundled = async (): Promise<{ startNight: (o: Record<string, unknown>) => Night; counted: number; file: string; remove: () => void }> => {
+/** The night's engine in one file, one file of the table counted inside one function (`within`). Gives the module and the way to remove it. */
+const bundled = async (within: Counted = IN_CHANGED): Promise<Made & { counted: number; file: string; remove: () => void }> => {
   const esbuild = req("esbuild");
   const { parseSync } = await import("rolldown/experimental");
   const { walk } = await import("estree-walker");
@@ -76,17 +101,18 @@ const bundled = async (): Promise<{ startNight: (o: Record<string, unknown>) => 
   const file = path.join(dir, "night.mjs");
   let counted = 0;
   const count = {
-    name: "count-in-changedSince",
+    name: `count-in-${within.fn}`,
     setup(build: { onLoad: (o: { filter: RegExp }, f: (a: { path: string }) => { contents: string; loader: string }) => void }) {
-      build.onLoad({ filter: /src[\\/]scenes[\\/]table[\\/]things\.ts$/ }, (a) => {
+      build.onLoad({ filter: within.file }, (a) => {
         const { code } = esbuild.transformSync(fs.readFileSync(a.path, "utf8"), { loader: "ts", target: "es2022", format: "esm" });
         const ms = new MagicString(code);
         let inside = 0;
+        const fn = within.fn;
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         walk(parseSync("things.mjs", code).program as any, {
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           enter(node: any) {
-            if (node.type === "VariableDeclarator" && node.id?.name === FN && node.init?.body?.type === "BlockStatement") {
+            if (node.type === "VariableDeclarator" && node.id?.name === fn && node.init?.body?.type === "BlockStatement") {
               inside++;
               counted++;
               ms.appendRight(node.init.body.start + 1, "globalThis.__tableAlloc.calls++;");
@@ -97,13 +123,14 @@ const bundled = async (): Promise<{ startNight: (o: Record<string, unknown>) => 
               ms.prependLeft(node.start, `(globalThis.__tableAlloc.${what}++,(`);
               ms.appendRight(node.end, "))");
             };
-            if (node.type === "ArrayExpression") wrap("arrays");
+            if (node.type === "ArrayExpression" && node.elements.length === 0) wrap("empty");
+            else if (node.type === "ArrayExpression") wrap("arrays");
             else if (node.type === "ObjectExpression" || node.type === "NewExpression") wrap("objects");
             else if (node.type === "CallExpression" && node.callee?.type === "MemberExpression" && !node.callee.computed && node.callee.property?.name === "push") wrap("pushes");
           },
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           leave(node: any) {
-            if (node.type === "VariableDeclarator" && node.id?.name === FN && node.init?.body?.type === "BlockStatement") inside--;
+            if (node.type === "VariableDeclarator" && node.id?.name === fn && node.init?.body?.type === "BlockStatement") inside--;
           },
         });
         return { contents: ms.toString(), loader: "js" };
@@ -121,14 +148,17 @@ const bundled = async (): Promise<{ startNight: (o: Record<string, unknown>) => 
       build.onLoad({ filter: /.*/, namespace: "url-path" }, (a) => ({ contents: `export default ${JSON.stringify(a.path)};`, loader: "js" }));
     },
   };
-  await esbuild.build({ entryPoints: [path.join(root, "src/capture/worldtake.ts")], bundle: true, format: "esm", platform: "node", target: "es2022", outfile: file, logLevel: "silent", plugins: [urls, count] });
-  const made = (await import(file)) as { startNight: (o: Record<string, unknown>) => Night };
-  return { startNight: made.startNight, counted, file, remove: () => fs.rmSync(dir, { recursive: true, force: true }) };
+  // The bundle's way in: the night, and the warm pass's calls to make again (warm.ts), out of the same one file.
+  const entry = path.join(dir, "entry.ts");
+  fs.writeFileSync(entry, `export { startNight } from ${JSON.stringify(path.join(root, "src/capture/worldtake.ts"))};\nexport { warmCallsAgain } from ${JSON.stringify(path.join(root, "src/scenes/table/warm.ts"))};\n`);
+  await esbuild.build({ entryPoints: [entry], bundle: true, format: "esm", platform: "node", target: "es2022", outfile: file, logLevel: "silent", plugins: [urls, count] });
+  const made = (await import(file)) as Made;
+  return { startNight: made.startNight, warmCallsAgain: made.warmCallsAgain, counted, file, remove: () => fs.rmSync(dir, { recursive: true, force: true }) };
 };
 
 describe("what changedSince makes on a tick (things.ts; the lead's B2023, 4)", () => {
   it(`night.first of seed ${SEED}, while the night is made: ${WARM} runs, and Math.hypot makes 0 bytes under it`, async () => {
-    (globalThis as unknown as { __tableAlloc: Tally }).__tableAlloc = { calls: 0, arrays: 0, objects: 0, pushes: 0 };
+    (globalThis as unknown as { __tableAlloc: Tally }).__tableAlloc = { calls: 0, arrays: 0, objects: 0, pushes: 0, empty: 0 };
     const b = await bundled();
     const session = new inspector.Session();
     session.connect();
@@ -163,7 +193,7 @@ describe("what changedSince makes on a tick (things.ts; the lead's B2023, 4)", (
   });
 
   it(`night.first of seed ${SEED}, ${TICKS} ticks: changedSince is called, makes 0 arrays, 0 objects and 0 pushes, and under ${MB_BAR} MB; ${REST} makes under ${REST_BAR} MB`, async () => {
-    const tally: Tally = { calls: 0, arrays: 0, objects: 0, pushes: 0 };
+    const tally: Tally = { calls: 0, arrays: 0, objects: 0, pushes: 0, empty: 0 };
     (globalThis as unknown as { __tableAlloc: Tally }).__tableAlloc = tally;
     const b = await bundled();
     const session = new inspector.Session();
@@ -188,11 +218,50 @@ describe("what changedSince makes on a tick (things.ts; the lead's B2023, 4)", (
       };
       sum(profile.head);
       const mb = (bytes: number) => (bytes / (1024 * 1024)).toFixed(2);
-      console.log(`MEASURED night.first, seed ${SEED}, ${TICKS} ticks (silent lengths, captions off; the counters in ${FN} are in the code while the MB are read): ${FN} called ${tally.calls} times; it made ${tally.arrays} arrays, ${tally.objects} objects, ${tally.pushes} pushes; by V8's sampling the night made ${mb(all)} MB, ${mb(own)} MB of them in ${FN} and ${mb(rest)} MB in ${REST}. Headset: UNKNOWN.`);
+      console.log(`MEASURED night.first, seed ${SEED}, ${TICKS} ticks (silent lengths, captions off; the counters in ${FN} are in the code while the MB are read): ${FN} called ${tally.calls} times; it made ${tally.arrays + tally.empty} arrays, ${tally.objects} objects, ${tally.pushes} pushes; by V8's sampling the night made ${mb(all)} MB, ${mb(own)} MB of them in ${FN} and ${mb(rest)} MB in ${REST}. Headset: UNKNOWN.`);
       expect(tally.calls, `calls of ${FN} in ${TICKS} ticks (the count counts)`).toBeGreaterThanOrEqual(TICKS);
-      expect({ arrays: tally.arrays, objects: tally.objects, pushes: tally.pushes }, `what ${FN} made in ${TICKS} ticks`).toEqual({ arrays: 0, objects: 0, pushes: 0 });
+      expect({ arrays: tally.arrays + tally.empty, objects: tally.objects, pushes: tally.pushes }, `what ${FN} made in ${TICKS} ticks`).toEqual({ arrays: 0, objects: 0, pushes: 0 });
       expect(own / (1024 * 1024), `MB made in ${FN} in ${TICKS} ticks, by V8's sampling`).toBeLessThan(MB_BAR);
       expect(rest / (1024 * 1024), `MB made in ${REST} in ${TICKS} ticks, by V8's sampling`).toBeLessThan(REST_BAR);
+    } finally {
+      session.disconnect();
+      b.remove();
+    }
+  });
+
+  it(`night.first of seed ${SEED}, the warm pass's calls made again after the set-up: ${RINGS} makes at most ${EMPTY_A_CALL} empty lists a call, and under ${RINGS_BAR} MB in its own frame`, async () => {
+    const tally: Tally = { calls: 0, arrays: 0, objects: 0, pushes: 0, empty: 0 };
+    (globalThis as unknown as { __tableAlloc: Tally }).__tableAlloc = tally;
+    const b = await bundled(IN_RINGS);
+    const session = new inspector.Session();
+    session.connect();
+    const post = <T>(method: string, params?: object): Promise<T> => new Promise((done, fail) => session.post(method, params, (err, got) => (err ? fail(err) : done(got as T))));
+    try {
+      expect(b.counted, `functions named ${RINGS} found in letgo.ts`).toBe(1);
+      // The night's making runs the set-up's own passes (warmFreePlace); what is read is one pass after them.
+      const night = b.startNight({ preset: "night.first", seed: SEED, autoplay: true, mode: "capture" });
+      const again = b.warmCallsAgain(night.engine.world.things, night.engine.ctx.clock);
+      tally.calls = tally.arrays = tally.objects = tally.pushes = tally.empty = 0;
+      await post("HeapProfiler.enable");
+      await post("HeapProfiler.startSampling", { samplingInterval: 4096, includeObjectsCollectedByMajorGC: true, includeObjectsCollectedByMinorGC: true });
+      const from = performance.now();
+      const asked = again();
+      const ms = performance.now() - from;
+      const { profile } = await post<{ profile: { head: HeapNode } }>("HeapProfiler.stopSampling");
+      let all = 0;
+      let own = 0;
+      const sum = (n: HeapNode) => {
+        all += n.selfSize;
+        if (n.callFrame.functionName === RINGS && n.callFrame.url.endsWith(path.basename(b.file))) own += n.selfSize;
+        for (const c of n.children ?? []) sum(c);
+      };
+      sum(profile.head);
+      const mb = (bytes: number) => (bytes / (1024 * 1024)).toFixed(2);
+      console.log(`MEASURED night.first, seed ${SEED}, one pass of the warm calls made again after the set-up (the counters in ${RINGS} are in the code while the MB are read): ${asked} free-place calls in ${ms.toFixed(0)} ms, ${RINGS} called ${tally.calls} times; it made ${tally.empty} empty lists (${(tally.empty / Math.max(1, tally.calls)).toFixed(1)} a call); by V8's sampling the pass made ${mb(all)} MB, ${mb(own)} MB of them in ${RINGS}'s own frame. Headset: UNKNOWN.`);
+      expect(asked, "free-place calls in the pass (6 things, 4 places, 2 rooms)").toBe(48);
+      expect(tally.calls, `calls of ${RINGS} in the pass (the count counts)`).toBeGreaterThanOrEqual(asked);
+      expect(tally.empty, `empty lists made in ${RINGS} over ${tally.calls} calls (at most ${EMPTY_A_CALL} a call, none for a ring)`).toBeLessThanOrEqual(EMPTY_A_CALL * tally.calls);
+      expect(own / (1024 * 1024), `MB made in ${RINGS}'s own frame in the pass, by V8's sampling`).toBeLessThan(RINGS_BAR);
     } finally {
       session.disconnect();
       b.remove();
