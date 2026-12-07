@@ -562,36 +562,33 @@ describe("B2200 (2) live-page deferral: first drawn frame waits for no face or s
       await Promise.all([testSound.buttonReady(), facesButtonReady()]);
       expect(testSound.lineReady("E1.01")).toBe(true);
 
-      // 4. Sit down and step the first tick, then let the on-demand decode of the fetched button-share file land.
+      // 4. Sit down and step the first tick: E1.01 must already be decoded before Sit down, so its source starts
+      // at offset 0 on the first tick's draw with no wait on a decode after Sit down (B2309 (3)-(4)).
       expect(testSound.sitDown()).toBe(true);
       engine.step(1);
-      const drawAt = (tickNum: number) => {
-        fakeAudio.currentTime = tickNum / config.clock.tickHz;
-        testSound.system.draw?.(engine.world, {
-          tick: engine.world.tick,
-          shutter: 0,
-          next: null,
-          frame: -1,
-          seed: 1987,
-          tier: "rough",
-          diagnostic: "none",
-          captions: true,
-        });
-      };
-      drawAt(1);
-      for (let i = 0; i < 16 && !testSound.isLineLoaded("E1.01"); i++) {
-        await Promise.resolve();
-      }
-      drawAt(2);
+      fakeAudio.currentTime = 1 / config.clock.tickHz;
+      testSound.system.draw?.(engine.world, {
+        tick: engine.world.tick,
+        shutter: 0,
+        next: null,
+        frame: -1,
+        seed: 1987,
+        tier: "rough",
+        diagnostic: "none",
+        captions: true,
+      });
 
-      // 5. E1.01 must NOT be stamped notLoaded, its play row must NOT be marked silent, and its voice file must play.
+      // 5. E1.01 must NOT be stamped notLoaded, its play row must NOT be marked silent, and its voice file must
+      // start at offset 0 on the first tick's draw.
       const e101Started = engine.world.talk.started.find((s) => s.lineId === "E1.01");
       expect(e101Started).toBeDefined();
       expect(e101Started?.notLoaded).toBeUndefined();
       const e101Play = engine.world.sound.events.find((e) => e.id === "E1.01" && e.action === "play");
       expect(e101Play).toBeDefined();
       expect(e101Play?.silent).toBeUndefined();
-      expect(fakeAudio.starts.filter((src) => src.buffer?.duration === 7.77).length).toBeGreaterThanOrEqual(1);
+      const e101Starts = fakeAudio.starts.filter((src) => src.buffer?.duration === 7.77);
+      expect(e101Starts.length).toBeGreaterThanOrEqual(1);
+      expect(e101Starts[0]!.started?.offset).toBe(0);
     } finally {
       await facesLoadP;
       fetchSpy.mockRestore();
