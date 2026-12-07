@@ -201,9 +201,9 @@ export const EYE_SPEC_KNEE = 3.0;
  * Lifts Vince's eye whites to V1's target with zero new draws and zero new lights;
  * scales with `now.lamp` and drops to 0 when the lamp is out.
  */
-export const VINCE_EYE_SCLERA_FILL: readonly [number, number, number] = [0.91, 0.39, 0.28];
-/** Linear diffuse radiance target `[R, G, B]` for Vince's shade-gated sclera fill (B1570 (3)): backs off as direct+indirect light rises so rest, laugh, and room.v1 t33 all stay within 12/ch of V1 and <= 17/ch apart with 0 px at 255 on both tiers. */
-export const VINCE_EYE_SCLERA_TARGET: readonly [number, number, number] = [0.80, 0.28, 0.145];
+export const VINCE_EYE_SCLERA_FILL: readonly [number, number, number] = [0.98, 0.95, 0.98];
+/** Linear diffuse radiance target `[R, G, B]` for Vince's shade-gated sclera fill (B2300 (5)): neutral off-white toward F2 (246, 227, 227) with 0 px at 255 on both tiers. */
+export const VINCE_EYE_SCLERA_TARGET: readonly [number, number, number] = [0.88, 0.84, 0.86];
 
 /**
  * Lamp-scaled sclera fill on Sal's eye materials (`clay_eye_atlas` on rough, `clay_eye.001` on film; B1404 (3)).

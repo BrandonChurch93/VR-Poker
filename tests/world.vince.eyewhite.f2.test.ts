@@ -17,8 +17,8 @@ const BOXES_BY_DEG: Record<string, { L_white: Box; R_white: Box }> = {
     R_white: [834, 318, 856, 335],
   },
   "26.3": {
-    L_white: [553, 336, 564, 344],
-    R_white: [736, 336, 747, 344],
+    L_white: [553, 341, 561, 347],
+    R_white: [734, 340, 742, 346],
   },
 };
 
