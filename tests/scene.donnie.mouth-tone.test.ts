@@ -16,11 +16,18 @@
 // If the light's builder moves the mask or the box, paint_tone.py's copy of them moves with it or this row lies.
 import { execFileSync } from "node:child_process";
 import { describe, expect, it } from "vitest";
-import { MEN_SKIN_GRADE } from "../src/world/lights";
+import * as lights from "../src/world/lights";
+
+// The grade is the light's (MEN_SKIN_GRADE in src/world/lights.ts, on the faces' tip ed73ee2a4 and after it). A tree
+// that does not hold it yet (this branch's own tree at 6c4492135: tsc stopped there on the import by name, TS2305)
+// has nothing to read the paint with, and every case of this row fails there with these words. Nothing passes by it.
+type SkinGradeSpec = { grade: readonly number[]; mouthBox: readonly number[] };
+const MEN_SKIN_GRADE = (lights as unknown as { MEN_SKIN_GRADE?: Record<string, SkinGradeSpec> }).MEN_SKIN_GRADE;
 
 type Tone = { points: number; paintLum: number; drawnLum: number; drawnPictureLum: number; gradeShare: number; insideTheBox: number; drawnBy?: string };
 const read = (tier: "rough" | "film"): Record<string, Tone> => {
-  const spec = MEN_SKIN_GRADE.donnie;
+  const spec = MEN_SKIN_GRADE?.donnie;
+  if (!spec) throw new Error("this tree's src/world/lights.ts holds no MEN_SKIN_GRADE.donnie: the paint cannot be read as the page draws it, and the row fails");
   const out = execFileSync("python3", ["pipeline/mouth/paint_tone.py", `public/assets/men/donnie-head.${tier}.glb`, ...spec.grade.map(String), ...spec.mouthBox.map(String)], { encoding: "utf8" });
   return JSON.parse(out) as Record<string, Tone>;
 };
