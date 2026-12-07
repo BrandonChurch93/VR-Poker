@@ -4,7 +4,7 @@
 The row of the dark fold over the upper lids and the dark line along their edge as the page draws them with no look and
 no shape (lead's B2502 (6), B2578 (3));
 lid_fold_drawn.json says what is read and holds the bar. Reads the stills no_look.sh drew into its work folder
-(nolook/ and look/<tier>.<player|cards>.png and .json, his/rough.<player|cards>.png and .json) and his file itself where it lies;
+(nolook/ and look/<tier>.<player|cards>.png and .json, his/rough.<player|cards>.png and .json; plain/ too where fold_plain.sh drew it) and his file itself where it lies;
 his file is not written and not copied into the tree. With an overlay folder (a trial, outside the tree) each still is
 written again there with the line's px red, the fold's px green and the px beside them blue. Ends 1 where a bound reading stands under its bar.
 STILLS_DRAWN_AT in the environment says which commit no_look.sh drew the stills from when that is an earlier one holding the same pair.
@@ -156,13 +156,16 @@ for tier in ("film", "rough"):
             laid[name] = lay(jh)
         has, fold, plain, eye, M, VP, PX, eyek, skink, disck = laid[name]; assert lh.shape == (PX, PX)
         yy, xx = np.mgrid[0:PX, 0:PX]; dist = {side: np.hypot(xx - jh["balls"][side]["middlePx"][0], yy - jh["balls"][side]["middlePx"][1]) for side in balls}
-        for kind in ("nolook", "look"):
+        for kind in ("nolook", "look", "plain"):
             pj = os.path.join(work, kind, "%s.%s.json" % (tier, name))
             if not os.path.exists(pj):
                 continue
             js = json.load(open(pj)); lp = luma(pj[:-5] + ".png"); assert lp.shape == (PX, PX)
-            if kind == "nolook":
+            if kind in ("nolook", "plain"):
                 assert js["noLook"]["asDrawn"]["largestShapeValueLeftOnTheHeadsMeshes"] == 0, "a shape stands in the still"
+            assert bool(js.get("plain")) == (kind == "plain"), "the still's material is not its folder's"
+            if kind == "plain":
+                assert js["plain"]["afterTheLastDraw"]["stillTheMaterialsMadeHere"] and not js["plain"]["afterTheLastDraw"]["anyCarriesAShaderChange"], "the plain material did not stay plain"
             assert np.allclose(js["lens"]["viewProjection"], jh["lens"]["viewProjection"], atol=1e-6) and np.allclose(js["lens"]["headInTheRoom"], jh["lens"]["headInTheRoom"], atol=1e-6), "his file's still has another lens or another place of the head"
             r = {"tick": js["tick"], "look": js["vince"]["lookAt"], "uprightDeg": js["uprightDeg"], "pxOfAStill": PX, "eyes": {}}
             for i, (side, c) in enumerate(balls.items()):
@@ -188,7 +191,7 @@ for tier in ("film", "rough"):
                         for msk, colr, keep in ((gb | mb, (0, 0, 90), 0.65), (g, (0, 110, 0), 0.55), (m, (160, 0, 0), 0.4)):
                             a[msk] = (a[msk] * keep + np.array(colr)).clip(0, 255).astype(np.uint8)
                         cx, cy = js["balls"][side]["middlePx"]; Image.fromarray(a).crop((int(cx - 330), int(cy - 380), int(cx + 330), int(cy + 160))).save(os.path.join(over, "%s.%s.%s.jpg" % (tag, name, side)), quality=90)
-            rows[tier].setdefault(name, {})["noLookNoShape" if kind == "nolook" else "withThePagesLook_readNotBound"] = r
+            rows[tier].setdefault(name, {})[{"nolook": "noLookNoShape", "look": "withThePagesLook_readNotBound", "plain": "noLookNoShapeAndAPlainMaterial_readNotBound"}[kind]] = r
 res = {"what": C["what"], "commit": commit, "changes": "zero +changes" if str(changes) == "0" else "%s +changes" % changes, "headMirrored": False,
        "ran": "python3 -B pipeline/heads/vince/tripo/lid_fold_drawn.py <the work folder no_look.sh drew into> <folder with the pair> <Brandon's file> <out json> <commit> <changes> <the heads' commit drawn on>",
        "theHeadsCommitDrawnOn": gamec, "theStills": C["theStills"], "theStillsDrawnAt": os.environ.get("STILLS_DRAWN_AT", "the commit named here"), "brandonsFile": {"sha256": K["sha256"], "inGit": False}, "pair": blobs,
@@ -201,7 +204,7 @@ for tier in rows:
         for kind, r in rows[tier][name].items():
             for side, e in r["eyes"].items():
                 for key in ("theLineOverTheWhite", "theFoldOverTheLid", "theHollowUnderTheBrow_readNotBound"):
-                    v = e[key]; print("%-5s %-6s %-13s %-5s %-21s px %6d beside %6d | his dark %s | the pair's %s | over his %s%s" % (tier, name, kind[:13], side, key[:21], v["px"], v["pxBesideIt"], (v.get("hisFile") or {}).get("dark"), (v.get("thePair") or {}).get("dark"), v.get("thePairsDarkOverHis"), "" if "met" not in v else (" MET" if v["met"] else " NOT MET") + " (bar %s)" % v["bar"]))
+                    v = e[key]; print("%-5s %-6s %-30s %-5s %-21s px %6d beside %6d | his dark %s | the pair's %s | over his %s%s" % (tier, name, kind[:30], side, key[:21], v["px"], v["pxBesideIt"], (v.get("hisFile") or {}).get("dark"), (v.get("thePair") or {}).get("dark"), v.get("thePairsDarkOverHis"), "" if "met" not in v else (" MET" if v["met"] else " NOT MET") + " (bar %s)" % v["bar"]))
 for l in not_met:
     print("NOT MET:", l)
 sys.exit(1 if not_met else 0)

@@ -108,6 +108,21 @@ try {
     }, { url: `http://127.0.0.1:${srv.address().port}/raw.glb`, fr });
     srv.close(); if (srv.closeAllConnections) srv.closeAllConnections();
   }
+  // --plain 1: the mesh named "head" is drawn with a material of the kind his file's loader gives his (a plain standard
+  // material made here, holding the head file's own pictures and numbers), so that what the page lays on the mesh named
+  // "head" alone (src/world/lights.ts: the felt's light, the brow band's tint, the skin's grade) is not in the still. A
+  // reading beside, to split the head file's share of a difference from his file's still from the page's own light's.
+  let plain = null;
+  if (a.has("plain")) plain = await page.evaluate(() => {
+    const d = window.__dbg, T = d.THREE; const hn = d.g.scene.getObjectByName("vince_head").getObjectByName("head"); if (!hn.isMesh) throw new Error("the node head is no mesh");
+    const own = (m) => Object.prototype.hasOwnProperty.call(m, "onBeforeCompile");
+    const mk = (m) => { const p = new T.MeshStandardMaterial();
+      for (const k of ["color", "map", "normalMap", "normalScale", "roughness", "metalness", "roughnessMap", "metalnessMap", "aoMap", "aoMapIntensity", "emissive", "emissiveMap", "emissiveIntensity", "side", "transparent", "opacity", "alphaTest", "vertexColors", "flatShading", "envMapIntensity", "depthWrite", "depthTest"]) {
+        const v = m[k]; if (v === undefined) continue; if (v && (v.isColor || v.isVector2)) p[k].copy(v); else p[k] = v; }
+      p.name = (m.name || "") + "_plain"; return p; };
+    const was = Array.isArray(hn.material) ? hn.material : [hn.material]; const now = was.map(mk); hn.material = Array.isArray(hn.material) ? now : now[0]; window.__plain = now;
+    return { thePagesMaterials: was.map((m) => ({ name: m.name, kind: m.type, carriedThePagesOwnShaderChange: own(m), roughness: m.roughness, metalness: m.metalness, envMapIntensity: m.envMapIntensity, pictures: ["map", "normalMap", "roughnessMap", "metalnessMap", "aoMap", "emissiveMap"].filter((k) => !!m[k]) })) };
+  });
   const aim = await page.evaluate((p) => { const d = window.__dbg; const h = d.g.scene.getObjectByName("vince_head").getObjectByName("head"); d.g.scene.updateMatrixWorld(true); return h.localToWorld(new d.THREE.Vector3(...p)).toArray(); }, aimHead);
   const url = await page.evaluate(({ place, aim, fov }) => { window.vrPoker.setCamera(place, aim, fov); return window.vrPoker.still("eyes"); }, { place, aim, fov });
   writeFileSync(`${out}/${tier}.${name}.png`, pngOf(url));
@@ -186,6 +201,8 @@ try {
   }
   if (noLook) noLook.asDrawn = await page.evaluate(() => { const nl = window.__noLook; const root = window.__dbg.g.scene.getObjectByName("vince_head"); let most = 0; root.traverse((m) => { if (m.isMesh && m.morphTargetInfluences) for (const v of m.morphTargetInfluences) most = Math.max(most, Math.abs(v)); });
     return { drawsHeld: nl.draws, shapeValuesSetTo0OverAllDraws: nl.shapesSetTo0, largestShapeValueLeftOnTheHeadsMeshes: most, ballsTurnsAfterTheLastDraw: { eyeball_L: root.getObjectByName("eyeball_L").quaternion.toArray(), eyeball_R: root.getObjectByName("eyeball_R").quaternion.toArray() } }; });
-  writeFileSync(`${out}/${tier}.${name}.json`, JSON.stringify({ tier, name, preset, seed, at, hook, place, aimHead, noLook, aimInTheRoom: aim.map((x) => +x.toFixed(5)), uprightDeg: fov, px: PX, raw, ...read }, null, 1) + "\n");
+  if (plain) plain.afterTheLastDraw = await page.evaluate(() => { const hn = window.__dbg.g.scene.getObjectByName("vince_head").getObjectByName("head"); const now = Array.isArray(hn.material) ? hn.material : [hn.material];
+    return { stillTheMaterialsMadeHere: now.every((m, i) => m === window.__plain[i]), anyCarriesAShaderChange: now.some((m) => Object.prototype.hasOwnProperty.call(m, "onBeforeCompile")) }; });
+  writeFileSync(`${out}/${tier}.${name}.json`, JSON.stringify({ tier, name, preset, seed, at, hook, place, aimHead, noLook, plain, aimInTheRoom: aim.map((x) => +x.toFixed(5)), uprightDeg: fov, px: PX, raw, ...read }, null, 1) + "\n");
   console.log(JSON.stringify({ at, tick: read.tick, vince: read.vince, shapes: read.shapes, balls: read.balls, pxRead: read.pxRead }));
 } finally { await closeAll(); }
