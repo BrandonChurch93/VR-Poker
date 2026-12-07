@@ -16,6 +16,7 @@
 //   NO MORE THAN `most` lie about: one more made, and the oldest lying free is away.
 import { HAND_SIDES, type HandState, type Thing, type ThingsSlice, type Vec3, type World } from "../../core/world";
 import { handsTuning } from "../../hands/tuning";
+import { hyp2, hyp3 } from "./hyp";
 import { qTurn } from "./kinds";
 import { gripPointOf } from "./queries";
 import { clampInRoom, halfOf, makeThing, radiusOf, tipped, wake } from "./things";
@@ -67,7 +68,7 @@ export const peanutBowlAt = (things: ThingsSlice, at: Vec3, side: string | null 
     const [x, y, z, w] = b.q;
     // the point in the bowl's own frame (q's inverse turn)
     const off = qTurn([-x, -y, -z, w], [at[0] - b.p[0], at[1] - b.p[1], at[2] - b.p[2]]);
-    if (Math.hypot(off[0], off[2]) <= PEANUT.inBowlM && off[1] >= -half && off[1] <= half + PEANUT.overBowlM) return b;
+    if (hyp2(off[0], off[2]) <= PEANUT.inBowlM && off[1] >= -half && off[1] <= half + PEANUT.overBowlM) return b;
   }
   return null;
 };
@@ -113,7 +114,7 @@ export const stepPeanuts = (world: World, tick: number): void => {
     // EATEN: in the player's hand, at his mouth.
     if (t.heldBy !== null) {
       mouth ??= mouthOf(world);
-      if (mouth.every(Number.isFinite) && Math.hypot(t.p[0] - mouth[0], t.p[1] - mouth[1], t.p[2] - mouth[2]) <= PEANUT.mouthM) {
+      if (mouth.every(Number.isFinite) && hyp3(t.p[0] - mouth[0], t.p[1] - mouth[1], t.p[2] - mouth[2]) <= PEANUT.mouthM) {
         sendAway(t);
         t.data.eaten = tick;
         things.made["peanut.eaten"] = (things.made["peanut.eaten"] ?? 0) + 1;
@@ -125,8 +126,8 @@ export const stepPeanuts = (world: World, tick: number): void => {
     for (const g of things.list) {
       if (!g || g.kind !== "glass" || !standsOpen(g)) continue;
       const rim = g.p[1] + halfOf(g);
-      if (Math.hypot(t.p[0] - g.p[0], t.p[2] - g.p[2]) > Math.min(PEANUT.inGlassM, radiusOf(g)) || t.p[1] < rim - 0.01 || t.p[1] - halfOf(t) > rim + PEANUT.overGlassM) continue;
-      things.happened.push({ what: "landed", id: t.id, at: clampInRoom([t.p[0], rim, t.p[2]]), speed: Math.hypot(t.v[0], t.v[1], t.v[2]), on: g.id });
+      if (hyp2(t.p[0] - g.p[0], t.p[2] - g.p[2]) > Math.min(PEANUT.inGlassM, radiusOf(g)) || t.p[1] < rim - 0.01 || t.p[1] - halfOf(t) > rim + PEANUT.overGlassM) continue;
+      things.happened.push({ what: "landed", id: t.id, at: clampInRoom([t.p[0], rim, t.p[2]]), speed: hyp3(t.v[0], t.v[1], t.v[2]), on: g.id });
       g.data.peanuts = (typeof g.data.peanuts === "number" ? g.data.peanuts : 0) + 1;
       sendAway(t);
       t.data.inGlass = g.id;
