@@ -1,21 +1,31 @@
 import sys, json, numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
-# python3 blotch_measure.py "FILE|name|x0,y0,x1,y1[|lo,hi]" ... : in the box, luma between two blurs (lo and hi px, 2.5 and 15 unless said) over the
-# box's median luma: its sd (the mottle number), and the dark spots in it: joined px under -0.05 of the median, 20 to 700 px in
-# area, counted, with how many are round (longer side under 2.5 times the shorter) and the deepest one's depth in lum
-for a in sys.argv[1:]:
-    p = a.split('|'); f, name, bx = p[0], p[1], [float(v) for v in p[2].split(',')]
-    lo, hi = ([float(v) for v in p[3].split(',')] if len(p) > 3 else (2.5, 15.0))
-    im = np.asarray(Image.open(f).convert('RGB'), dtype=float); H, W = im.shape[:2]
-    L = im @ [0.2126, 0.7152, 0.0722]
-    x0, y0, x1, y1 = int(bx[0] * W), int(bx[1] * H), int(bx[2] * W), int(bx[3] * H)
-    pad = int(3 * hi); X0, Y0, X1, Y1 = max(0, x0 - pad), max(0, y0 - pad), min(W, x1 + pad), min(H, y1 + pad)
-    S = L[Y0:Y1, X0:X1]; band = (ndi.gaussian_filter(S, lo) - ndi.gaussian_filter(S, hi))[y0 - Y0:y1 - Y0, x0 - X0:x1 - X0]
-    box = L[y0:y1, x0:x1]; med = float(np.median(box)); lab, n = ndi.label(band < -0.05 * med); spots = round_ = 0; deep = 0.0; area = 0
-    for i, sl in enumerate(ndi.find_objects(lab)):
-        m = lab[sl] == i + 1; ar = int(m.sum())
-        if ar < 20 or ar > 700: continue
-        h, w = m.shape; spots += 1; area += ar; round_ += int(max(h, w) < 2.5 * min(h, w)); deep = min(deep, float(band[sl][m].min()))
-    print(name, json.dumps({'px': box.size, 'lumMedian': round(med, 1), 'lumP5': round(float(np.percentile(box, 5)), 1), 'under30': int((box < 30).sum()),
-        'mottle': round(float(band.std() / med), 4), 'spots': spots, 'round': round_, 'spotsPer10kPx': round(1e4 * spots / box.size, 2), 'spotArea%': round(100 * area / box.size, 2), 'deepest': round(deep, 1)}))
+# python3 blotch_measure.py REF.png "FILE|name" ... [--band OUT.png] : from the seat. The sleeves' cloth is masked on REF (blue over
+# red, in the two sleeve crops 0.24-0.46 and 0.54-0.76 by 0.80-1.0 of the picture) and worn in by 10 px so no edge is read; the
+# mask is held for every file. In it: luma between two blurs kept inside the mask (2.5 px, which takes the ribs out, and 15 px,
+# which takes the light's slope out) over the local luma: its sd (the mottle number) and its dark spots: joined px under -0.05,
+# 20 to 700 px in area, counted, with the share of the cloth they cover and how many are round (long side under 2.5 short sides)
+ref = np.asarray(Image.open(sys.argv[1]).convert('RGB'), dtype=float); H, W = ref.shape[:2]
+r, g, b = ref[..., 0], ref[..., 1], ref[..., 2]
+cloth = (b > r * 1.12) & (b > g * 1.0) & (b > 25)
+boxes = {'L': (0.24, 0.46), 'R': (0.54, 0.76)}; y0 = int(0.80 * H)
+bandOut = sys.argv[sys.argv.index('--band') + 1] if '--band' in sys.argv else None
+for a in [a for a in sys.argv[2:] if '|' in a]:
+    f, name = a.split('|'); L = np.asarray(Image.open(f).convert('RGB'), dtype=float) @ [0.2126, 0.7152, 0.0722]; out = {}; pics = []
+    for s, (fx0, fx1) in boxes.items():
+        x0, x1 = int(fx0 * W), int(fx1 * W); m0 = ndi.binary_opening(cloth[y0:H, x0:x1], iterations=2); lab, n = ndi.label(m0)
+        if n > 1: m0 = lab == (1 + int(np.argmax(ndi.sum(m0, lab, range(1, n + 1)))))
+        m0 = ndi.binary_fill_holes(m0); m = ndi.binary_erosion(m0, iterations=10); c = L[y0:H, x0:x1]; w = m0.astype(float)
+        def blur(sig): return ndi.gaussian_filter(c * w, sig) / np.maximum(ndi.gaussian_filter(w, sig), 1e-6)
+        lo, hi = blur(2.5), blur(15.0); band = (lo - hi) / np.maximum(hi, 1.0)
+        lab, n = ndi.label((band < -0.05) & m); spots = rnd = area = 0
+        for i, sl in enumerate(ndi.find_objects(lab)):
+            k = lab[sl] == i + 1; ar = int(k.sum())
+            if ar < 20 or ar > 700: continue
+            h, wd = k.shape; spots += 1; area += ar; rnd += int(max(h, wd) < 2.5 * min(h, wd))
+        out[s] = {'px': int(m.sum()), 'lum': round(float(np.median(c[m])), 1), 'under30': int((c[m0] < 30).sum()), 'mottle': round(float(band[m].std()), 4),
+                  'spots': spots, 'round': rnd, 'cover%': round(100.0 * area / max(1, m.sum()), 2)}
+        pics.append(np.where(m, np.clip(128 + band * 600, 0, 255), 255))
+    print(name, json.dumps(out))
+    if bandOut: Image.fromarray(np.hstack(pics).astype(np.uint8)).save(bandOut.replace('.png', '.' + name.replace(' ', '_') + '.png'))
