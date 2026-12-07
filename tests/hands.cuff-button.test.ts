@@ -33,6 +33,12 @@
 //      right arm with no point of the lip in it, and the page drew a blade of cloth forward over the back of the
 //      right hand (seen on a still, Dec 6, 2026). The cloth is turned by whole strips (build_hands.py,
 //      PLACKET_TURN_STRIPS), so its points stand at the angles they stood at.
+//   5. off the four built files, the button is 14.2 to 15.7 mm across (the farthest two of its points apart).
+//      MEASURED Dec 7, 2026 on /tmp copies of the approved pictures, the button's width against a part of the same
+//      arm in the same picture: H4 0.16 of the cuff's width (53 of 330 px) and 0.215 of the wrist's (53 of 246 px),
+//      H5 0.225 of the wrist's (46 of 204 px). On our files the cuff is 88.8 mm across and the wrist at the hem
+//      69.8 mm, so the approved button is 14.2 mm by the cuff and 15.0 and 15.7 mm by the wrist. Before this row the
+//      button was 12.0 mm across on all four files: 0.135 of the cuff and 0.172 of the wrist.
 import fs from "node:fs";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -59,11 +65,13 @@ const BUTTON_PROUD_M = 0.002;
 const BUTTON_FLOAT_M = 0.0005;
 /** No point of the cloth is drawn farther toward the fingers than the lip's rest and this, metres. */
 const LIP_SLACK_M = 0.002;
+/** The button's width, the farthest two of its points apart, metres. */
+const BUTTON_ACROSS_M: [number, number] = [0.0142, 0.0157];
 /** The rough tier's one mesh says which part each vertex is in `_PART` (pipeline/blender/hands/build_hands.py, PART_NUMBER). */
 const PART = { cloth: 1, button: 3, case: 5 } as const;
 
 type Kind = "cloth" | "button" | "case" | null;
-type Read = { fromBackDeg: number; behindEdgeM: number; onClothM: number; offCaseM: number | null; lipLeastM: number; proudM: number; floatM: number };
+type Read = { acrossM: number; fromBackDeg: number; behindEdgeM: number; onClothM: number; offCaseM: number | null; lipLeastM: number; proudM: number; floatM: number };
 const reads = new Map<string, Read>();
 
 const g = globalThis as Record<string, unknown>;
@@ -89,6 +97,11 @@ const pointsOf = (root: THREE.Object3D): Record<"cloth" | "button" | "case", THR
     }
   });
   return out;
+};
+const farthest = (a: THREE.Vector3[]): number => {
+  let d = 0;
+  for (const p of a) for (const q of a) d = Math.max(d, p.distanceToSquared(q));
+  return Math.sqrt(d);
 };
 const least = (a: THREE.Vector3[], b: THREE.Vector3[]): number => {
   let d = Infinity;
@@ -122,6 +135,7 @@ beforeAll(async () => {
       if (under.length === 0) throw new Error(`${side}-hand.${tier}.glb: no point of the readied cloth under the button`);
       const highest = Math.max(...under.map((p) => p.dot(out)));
       reads.set(`${tier} ${side}`, {
+        acrossM: farthest(built.button),
         fromBackDeg,
         behindEdgeM: mid.z - edge,
         onClothM: least(built.button, built.cloth),
@@ -168,6 +182,14 @@ describe("the cuff's button on the back of the cuff", () => {
     for (const [name, r] of reads) {
       expect(r.proudM, `${name}: the button's top over the highest point of the cloth under it, metres`).toBeGreaterThanOrEqual(BUTTON_PROUD_M);
       expect(r.floatM, `${name}: the button's underside over the highest point of the cloth under it, metres`).toBeLessThanOrEqual(BUTTON_FLOAT_M);
+    }
+  });
+
+  it("the button is 14.2 to 15.7 mm across, as the approved pictures hold it against the cuff and the wrist, both hands, both tiers", () => {
+    for (const [name, r] of reads) console.log(`MEASURED ${name}: the button ${(r.acrossM * 1000).toFixed(2)} mm across`);
+    for (const [name, r] of reads) {
+      expect(r.acrossM, `${name}: the button's width, metres`).toBeGreaterThanOrEqual(BUTTON_ACROSS_M[0]);
+      expect(r.acrossM, `${name}: the button's width, metres`).toBeLessThanOrEqual(BUTTON_ACROSS_M[1]);
     }
   });
 
