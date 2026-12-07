@@ -972,9 +972,10 @@ describe("Donnie's mouth pocket does not come out through the skin under the low
  * B2103 (4), the lead's row: at the page's widest speech and the laugh's widest face, face-on at 26.3 and from the seat at 70 (the
  * numbers handed to setCamera; the seat, aimed at his head), 0 px in the chin's box where the body is drawn before the head's skin, and
  * the head's outer skin there at least 2 mm in front of the body along the eye's line. Read at the frame's own pitch (the take of seed
- * 1987, frame 33: the page's own look there reads 28 degrees down, which is the page's largest downward pitch, faces.live
- * headMaxDegrees.down), at the look at his cards laid on by number (0, 28, 0) and at the look held on the player (24.39, 2.66, 5.7),
- * where the patch was first counted. chin_before_neck.py reads neck_probe.mjs's dump of the page and writes
+ * 1987, frame 33: the page's own look there is 28 degrees down in the look's own measure, faces.live headMaxDegrees.down, and the head
+ * stands 24.56 degrees below level), at the look at his cards laid on by number (0, 28, 0), at the page's largest downward pitch (the
+ * head 30.0 degrees below level, MAX_DOWN_HEAD_PITCH_DEG of src/faces/live.ts: the look 0, 33.44, 0 laid on by number; each row says
+ * the degrees below level it read) and at the look held on the player (24.39, 2.66, 5.7), where the patch was first counted. chin_before_neck.py reads neck_probe.mjs's dump of the page and writes
  * chin_before_the_body_on_the_page.json; the chin's box, the count's rule and the camera are said in that tool. The reading must be of
  * this very head file on a checkout with 0 changed files. On film the bar is on the body's skin (its own draw, donnie_skin) and the
  * count against every draw of the body is printed beside it; on rough the body is one draw and the bar is on it. The row does not say
@@ -984,7 +985,8 @@ describe("Donnie's chin on the page: the body is drawn before no px of the chin'
   const file = `${DIR}/chin_before_the_body_on_the_page.json`;
   const page = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { readings: {} };
   const POSES = [["widestSpeech", "the frame's own pitch, widest speech"], ["laughPeak", "the frame's own pitch, the laugh's widest face"], ["cards+widestSpeech", "the look at his cards, widest speech"],
-    ["cards+laughPeak", "the look at his cards, the laugh's widest face"], ["you+widestSpeech", "held on the player, widest speech"], ["you+laughPeak", "held on the player, the laugh's widest face"]];
+    ["cards+laughPeak", "the look at his cards, the laugh's widest face"], ["you+widestSpeech", "held on the player, widest speech"], ["you+laughPeak", "held on the player, the laugh's widest face"],
+    ["down+widestSpeech", "the page's largest downward pitch, widest speech"], ["down+laughPeak", "the page's largest downward pitch, the laugh's widest face"]];
   for (const tier of ["film", "rough"]) {
     const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
     for (const [pose, says] of POSES) {

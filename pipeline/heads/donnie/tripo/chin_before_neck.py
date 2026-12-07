@@ -2,7 +2,7 @@
 """chin_before_neck.py: does the body stand before the chin's skin, or nearer than 2 mm behind it, on the page? (reads only; numpy)
 
     python3 chin_before_neck.py --dump DIR/dump.film --glb HEAD.glb --poses widestSpeech,laughPeak,you+widestSpeech,you+laughPeak
-        [--fovs 26.3,70] [--box -60,60,-145,-96] [--least 2.0] [--report r.json] [--into ROWFILE.json] [--map DIR]
+        [--fovs 26.3,70] [--box -60,60,-145,-96] [--least 2.0] [--report r.json] [--into ROWFILE.json [--add]] [--map DIR]
 
 WHY (the lead, B2103 (4)): at the page's widest speech and the laugh's widest face a sharp-edged patch of the neck's colour lies over the chin
 under the lower lip. The row: 0 px in the chin's box where the body is drawn before the head's skin, and the head's outer skin there at
@@ -66,7 +66,7 @@ def read(dump, glb, poses, fovs, box, least, mapdir=''):
             project, along, W, H, _ = camera(meta, fov); px, z = project(P); A = px[tri]
             front = ((A[:, 1, 0] - A[:, 0, 0]) * (A[:, 2, 1] - A[:, 0, 1]) - (A[:, 1, 1] - A[:, 0, 1]) * (A[:, 2, 0] - A[:, 0, 0])) < 0; drawn = (side == 2) | ((side == 0) & front) | ((side == 1) & ~front)
             c = px[np.unique(tri[chin])]; x0 = max(0, int(np.floor(c[:, 0].min())) - 2); x1 = min(W, int(np.ceil(c[:, 0].max())) + 2); y0 = max(0, int(np.floor(c[:, 1].min())) - 2); y1 = min(H, int(np.ceil(c[:, 1].max())) + 2)
-            row = dict(pose=pose, fovDeg=fov, headsForwardInTheRoom=[round(float(v), 4) for v in hz], fitOfTheHeadsFrameMm=round(fit, 3), pxOfTheChinsBoxSeen=0, bodyDrawnFirst=0, headsSkinFirstWithTheBodyLessThanLeastBehind=0, counted=0)
+            row = dict(pose=pose, fovDeg=fov, headsForwardInTheRoom=[round(float(v), 4) for v in hz], headDegBelowLevel=round(float(np.degrees(np.arcsin(-hz[1]))), 2), fitOfTheHeadsFrameMm=round(fit, 3), pxOfTheChinsBoxSeen=0, bodyDrawnFirst=0, headsSkinFirstWithTheBodyLessThanLeastBehind=0, counted=0)
             if x1 > x0 and y1 > y0:
                 roi = (x0, y0, x1, y1); shp = (y1 - y0, x1 - x0); k = along(shp, x0, y0)
                 zh = np.full(shp, np.inf); ih = np.full(shp, -1); raster(px, z, tri[drawn & skin], ids[drawn & skin], roi, zh, ih)
@@ -93,7 +93,7 @@ def read(dump, glb, poses, fovs, box, least, mapdir=''):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('--dump', required=True); ap.add_argument('--glb', required=True); ap.add_argument('--poses', required=True); ap.add_argument('--fovs', default='26.3,70')
-    ap.add_argument('--box', default='-60,60,-145,-96'); ap.add_argument('--least', type=float, default=2.0); ap.add_argument('--report', default=''); ap.add_argument('--map', default=''); ap.add_argument('--into', default=''); a = ap.parse_args()
+    ap.add_argument('--box', default='-60,60,-145,-96'); ap.add_argument('--least', type=float, default=2.0); ap.add_argument('--report', default=''); ap.add_argument('--map', default=''); ap.add_argument('--into', default=''); ap.add_argument('--add', action='store_true'); a = ap.parse_args()
     for p in (a.dump, a.glb): assert '/references/' not in os.path.abspath(p)
     box = [float(v) for v in a.box.split(',')]; meta, rows, n = read(a.dump, a.glb, a.poses.split(','), [float(v) for v in a.fovs.split(',')], box, a.least, a.map)
     sha = hashlib.sha256(open(a.glb, 'rb').read()).hexdigest(); assert meta['head']['sha256'] == sha, 'the dump is not of this head file'
@@ -103,5 +103,9 @@ if __name__ == '__main__':
     if a.report: json.dump(rep, open(a.report, 'w'), indent=1)
     if a.into:                                                   # the row's file: one reading a tier
         doc = json.load(open(a.into)) if os.path.exists(a.into) else {'is': "chin_before_neck.py's reading of each tier's head file on the page; shapes.test.mjs reads it (B2103 (4))", 'readings': {}}
+        old = doc['readings'].get(meta['tier'])
+        if a.add and old:                                        # rows of another dump of the same head file on the same checkout join the tier's reading
+            assert old['headSha256'] == sha and old['checkout'] == meta['checkout'] and old['chinsBoxAtRestMm'] == rep['chinsBoxAtRestMm'] and old['leastMm'] == a.least, 'not the same head file, checkout, box or least'
+            keep = [r for r in old['rows'] if (r['pose'], r['fovDeg']) not in {(x['pose'], x['fovDeg']) for x in rows}]; rep['rows'] = keep + rows; rep['looksDeg'] = {**old['looksDeg'], **meta['looksDeg']}; rep['faces'] = {**old.get('faces', {}), **rep['faces']}; rep['countedInAll'] = int(sum(r['counted'] for r in rep['rows']))
         doc['readings'][meta['tier']] = rep; json.dump(doc, open(a.into, 'w'), indent=1)
     for r in rows: print(json.dumps({k: v for k, v in r.items() if k != 'restMiddlesOfTheHeadsTrianglesBehindMm'}))
