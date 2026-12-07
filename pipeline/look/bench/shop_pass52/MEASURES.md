@@ -2618,3 +2618,19 @@ Heads: my tip 8ccca6e16be6585e4c101c168f389e1da7293f27; scratch c832752d0ee8a5b6
 - The round card's stills against the square card's, inside the face (the cause I gave as UNKNOWN), MEASURED 8:17 PM: not a shift and not a stretch (the best fit moves under 0.003 px and takes away 13% of the squared difference rough, 6% film). The differences lie on thin lines of the print (the border's double line, tiles' borders, rows of type): rough up to 6 levels inside the face (8 near the edges), film about 1 level. The cause stays UNKNOWN.
 - The thumb's shade: not committed; it waits for both readers (B2045, 2).
 - Edits outside the shop's folders: none.
+
+## 8:42 PM MT, Dec 6 — the thin-line difference comes with the plate's triangles; the shop's part of a night's garbage, by maker
+
+Heads: my tip 3862ea74debdb4312f765d8e6fdf21877526c543; scratch c832752d0ee8a5b68fa61e7db637d06ed4525c95 (next19 81685149 + 9db06e59), never pushed. Stills named here: the box's from 7ad5b56a (clean), the round plate's from bc66cbba (clean), one dev still drawn now on c832752d with one line changed (not kept, not a proof). Free: 2882 MB.
+
+- Sent to the lead at 8:33 PM: the answer to B2045 (the section above). Dev chain on the dev tree with the index's change, MEASURED after that section was written: talk 169 of 169, 321.90 s; the three whole-night files 23 of 23, 121.24 s; 0 expected failures in both. The tree is clean at c832752d again.
+- The thin-line difference inside the face, round card against square card. The trial, MEASURED: the plate made by the round card's own path (the extruded outline) from the rectangle's four points alone, no round, the same picture laid by the same rule; rough tier, the lighter's two stills, against the box of 7ad5b56a.
+  - From over the felt: 14 px differ, the most 1 level (the round plate against the box: 1,463 px, the most 118, the corners among them).
+  - From the seat: 464 px differ, the most 6 levels, all inside the face, on upright lines of the print (the round plate against the box: 1,568 px, the most 144 with the corners).
+  - Outside the card the stills are the same to the pixel in all of these (0 px).
+  - So a plate of the same four corners, cut into other triangles, already moves the print's thin lines by up to 6 levels from the seat: the difference comes with the triangles the plate is cut into, not with the round. What in the drawer turns other triangles into another part of a pixel is UNKNOWN (not measured; this machine draws in software). Whether the headset's drawer does the same is UNKNOWN. Which of the two is nearer the print is UNKNOWN: neither was measured against the picture.
+- The shop's part of a night's garbage, a probe (not kept, not a test): HeapProfiler sampling every 4096 bytes, collected objects counted, night.first seed 2, captions, autoplay, capture, 7,200 ticks (the recipe as the hands' commit 3c9413ca words it), on c832752d, which holds none of the hands' kept arrays. One reading, MEASURED: 2,273.80 MB in all; src/shop 70.12 MB; src/hands 425.33 MB.
+  - By maker in src/shop, MB: getHouseCardLayout (card.ts) 15.05; syncWorld (engine.ts) 10.50; fingerOnCard (touch.ts) 10.47; settleTakingPayment (buying.ts) 6.65; the touch reader's read (touch.ts) 5.24; stepServeQueue (buying.ts) 4.30; hitTestHouseCardUv (card.ts) 3.95; cardPoseOfWorld (touch.ts) 2.83; stepTheTakeOff (engine.ts) 2.54; two unnamed makers in card.ts 2.51 and 1.04; computeServeGate (system.ts) 1.13; stepRecovery (comeback.ts) 0.79; the rest under 0.5 each.
+  - The index's chain is not in these: it is made inside the hands' files and counted there (4.98 MB, STATED by the hands' builder).
+  - A second way of loading the same night (the files turned one by one, not as one bundle) read 2,537.08 MB in all, src/shop 72.57, src/hands 438.37: one reading too; the sampling is by chance, so two readings differ.
+- Edits outside the shop's folders: none.
