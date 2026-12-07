@@ -240,7 +240,7 @@
       "most": 6.09
      },
      "lookOwnYawInsideASip": {
-      "least": -0.86,
+      "least": -0.87,
       "most": 7.86
      },
      "sipsWhereTheLookOwnYawPasses12": 0,
@@ -257,7 +257,7 @@
      },
      "lookOwnYawInsideASip": {
       "least": -0.63,
-      "most": 7.86
+      "most": 7.85
      },
      "sipsWhereTheLookOwnYawPasses12": 0,
      "sipsWithAHandPointInTheStandingGlass": 0,
