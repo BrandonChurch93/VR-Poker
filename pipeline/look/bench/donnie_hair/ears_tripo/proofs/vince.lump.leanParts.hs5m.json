@@ -1,0 +1,3223 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/lump_lean_parts.py",
+ "head": {
+  "file": "hs5m.glb",
+  "sha256": "1fcf1ac8f41e3bde8294564ef024cf5dc2c0717684d2ca0fe230efe449de1605"
+ },
+ "his": {
+  "file": "his.inframe.glb",
+  "sha256": "265cdf4902e60c48c7f23f724600c6b30797a43c7b62b051ea51ad6e9b94a54e",
+  "pointsNear": 149303
+ },
+ "rowsFile": "vince.hairline.rows48.json",
+ "lumpRows": [
+  5763,
+  4982,
+  5764,
+  5768
+ ],
+ "edgeWeight": 0.12,
+ "normalPictureSide": 1024,
+ "summary": {
+  "lumpRows": {
+   "offMm": {
+    "n": 511,
+    "mean": 2.52,
+    "median": 2.55,
+    "greatest": 5.04
+   },
+   "shapeDeg": {
+    "n": 511,
+    "mean": 38.01,
+    "median": 33.58,
+    "greatest": 65.34
+   },
+   "hisDeg": {
+    "n": 511,
+    "mean": 38.08,
+    "median": 33.39,
+    "greatest": 66.67
+   },
+   "storedDeg": {
+    "n": 511,
+    "mean": 34.97,
+    "median": 33.94,
+    "greatest": 73.91
+   },
+   "heldDeg": {
+    "n": 511,
+    "mean": 25.77,
+    "median": 15.78,
+    "greatest": 105.03
+   },
+   "edge": {
+    "storedDeg": {
+     "n": 300,
+     "mean": 33.67,
+     "median": 33.86,
+     "greatest": 73.42
+    },
+    "heldDeg": {
+     "n": 300,
+     "mean": 25.15,
+     "median": 16.76,
+     "greatest": 97.82
+    }
+   },
+   "inside": {
+    "storedDeg": {
+     "n": 211,
+     "mean": 36.81,
+     "median": 34.3,
+     "greatest": 73.91
+    },
+    "heldDeg": {
+     "n": 211,
+     "mean": 26.65,
+     "median": 13.04,
+     "greatest": 105.03
+    }
+   }
+  },
+  "otherRows": {
+   "offMm": {
+    "n": 9929,
+    "mean": 1.47,
+    "median": 1.25,
+    "greatest": 5.33
+   },
+   "shapeDeg": {
+    "n": 9929,
+    "mean": 30.48,
+    "median": 26.4,
+    "greatest": 80.87
+   },
+   "hisDeg": {
+    "n": 9929,
+    "mean": 30.67,
+    "median": 26.38,
+    "greatest": 90.08
+   },
+   "storedDeg": {
+    "n": 9929,
+    "mean": 23.58,
+    "median": 21.35,
+    "greatest": 83.48
+   },
+   "heldDeg": {
+    "n": 9929,
+    "mean": 15.97,
+    "median": 7.79,
+    "greatest": 121.38
+   },
+   "edge": {
+    "storedDeg": {
+     "n": 5856,
+     "mean": 23.39,
+     "median": 21.04,
+     "greatest": 83.48
+    },
+    "heldDeg": {
+     "n": 5856,
+     "mean": 17.19,
+     "median": 8.46,
+     "greatest": 109.55
+    }
+   },
+   "inside": {
+    "storedDeg": {
+     "n": 4073,
+     "mean": 23.86,
+     "median": 21.64,
+     "greatest": 72.38
+    },
+    "heldDeg": {
+     "n": 4073,
+     "mean": 14.22,
+     "median": 6.8,
+     "greatest": 121.38
+    }
+   }
+  },
+  "overAllTexels": {
+   "n": 10440,
+   "storedAgainstHis_r": 0.403,
+   "storedAgainstShape_r": 0.413,
+   "storedAgainstOff_r": 0.14
+  }
+ },
+ "rows": [
+  {
+   "row": 4982,
+   "lump": true,
+   "points": [
+    4056,
+    4038,
+    4039
+   ],
+   "texels": 182,
+   "offMm": {
+    "n": 182,
+    "mean": 2.54,
+    "median": 2.61,
+    "greatest": 4.57
+   },
+   "shapeDeg": {
+    "n": 182,
+    "mean": 36.52,
+    "median": 27.45,
+    "greatest": 65.34
+   },
+   "hisDeg": {
+    "n": 182,
+    "mean": 36.6,
+    "median": 26.82,
+    "greatest": 66.67
+   },
+   "storedDeg": {
+    "n": 182,
+    "mean": 31.84,
+    "median": 29.98,
+    "greatest": 73.42
+   },
+   "heldDeg": {
+    "n": 182,
+    "mean": 26.75,
+    "median": 14.87,
+    "greatest": 100.26
+   },
+   "edgeStoredDeg": {
+    "n": 107,
+    "mean": 35.52,
+    "median": 36.38,
+    "greatest": 73.42
+   },
+   "insideStoredDeg": {
+    "n": 75,
+    "mean": 26.58,
+    "median": 27.22,
+    "greatest": 40.19
+   },
+   "edgeHeldDeg": {
+    "n": 107,
+    "mean": 26.2,
+    "median": 19.12,
+    "greatest": 96.34
+   },
+   "insideHeldDeg": {
+    "n": 75,
+    "mean": 27.55,
+    "median": 9.58,
+    "greatest": 100.26
+   }
+  },
+  {
+   "row": 4983,
+   "lump": false,
+   "points": [
+    4058,
+    7425,
+    4032
+   ],
+   "texels": 120,
+   "offMm": {
+    "n": 120,
+    "mean": 1.71,
+    "median": 1.62,
+    "greatest": 4.08
+   },
+   "shapeDeg": {
+    "n": 120,
+    "mean": 38.85,
+    "median": 38.06,
+    "greatest": 62.82
+   },
+   "hisDeg": {
+    "n": 120,
+    "mean": 39.02,
+    "median": 37.44,
+    "greatest": 64.39
+   },
+   "storedDeg": {
+    "n": 120,
+    "mean": 25.35,
+    "median": 25.0,
+    "greatest": 71.04
+   },
+   "heldDeg": {
+    "n": 120,
+    "mean": 24.71,
+    "median": 9.79,
+    "greatest": 97.85
+   },
+   "edgeStoredDeg": {
+    "n": 73,
+    "mean": 23.8,
+    "median": 23.91,
+    "greatest": 71.04
+   },
+   "insideStoredDeg": {
+    "n": 47,
+    "mean": 27.77,
+    "median": 27.88,
+    "greatest": 53.67
+   },
+   "edgeHeldDeg": {
+    "n": 73,
+    "mean": 23.39,
+    "median": 10.07,
+    "greatest": 88.22
+   },
+   "insideHeldDeg": {
+    "n": 47,
+    "mean": 26.74,
+    "median": 9.52,
+    "greatest": 97.85
+   }
+  },
+  {
+   "row": 4984,
+   "lump": false,
+   "points": [
+    4059,
+    4032,
+    4040
+   ],
+   "texels": 122,
+   "offMm": {
+    "n": 122,
+    "mean": 1.55,
+    "median": 1.5,
+    "greatest": 3.15
+   },
+   "shapeDeg": {
+    "n": 122,
+    "mean": 46.29,
+    "median": 60.91,
+    "greatest": 68.17
+   },
+   "hisDeg": {
+    "n": 122,
+    "mean": 46.87,
+    "median": 62.56,
+    "greatest": 70.22
+   },
+   "storedDeg": {
+    "n": 122,
+    "mean": 16.98,
+    "median": 17.33,
+    "greatest": 61.77
+   },
+   "heldDeg": {
+    "n": 122,
+    "mean": 35.27,
+    "median": 48.46,
+    "greatest": 87.85
+   },
+   "edgeStoredDeg": {
+    "n": 76,
+    "mean": 17.32,
+    "median": 19.42,
+    "greatest": 61.77
+   },
+   "insideStoredDeg": {
+    "n": 46,
+    "mean": 16.41,
+    "median": 13.79,
+    "greatest": 35.92
+   },
+   "edgeHeldDeg": {
+    "n": 76,
+    "mean": 33.13,
+    "median": 17.83,
+    "greatest": 87.85
+   },
+   "insideHeldDeg": {
+    "n": 46,
+    "mean": 38.81,
+    "median": 52.85,
+    "greatest": 74.5
+   }
+  },
+  {
+   "row": 4989,
+   "lump": false,
+   "points": [
+    4056,
+    7421,
+    4038
+   ],
+   "texels": 297,
+   "offMm": {
+    "n": 297,
+    "mean": 1.09,
+    "median": 0.86,
+    "greatest": 3.47
+   },
+   "shapeDeg": {
+    "n": 297,
+    "mean": 21.93,
+    "median": 22.86,
+    "greatest": 65.8
+   },
+   "hisDeg": {
+    "n": 297,
+    "mean": 21.47,
+    "median": 22.61,
+    "greatest": 66.79
+   },
+   "storedDeg": {
+    "n": 297,
+    "mean": 21.7,
+    "median": 21.77,
+    "greatest": 64.22
+   },
+   "heldDeg": {
+    "n": 297,
+    "mean": 4.57,
+    "median": 2.05,
+    "greatest": 89.67
+   },
+   "edgeStoredDeg": {
+    "n": 174,
+    "mean": 21.12,
+    "median": 19.46,
+    "greatest": 64.22
+   },
+   "insideStoredDeg": {
+    "n": 123,
+    "mean": 22.53,
+    "median": 23.76,
+    "greatest": 25.37
+   },
+   "edgeHeldDeg": {
+    "n": 174,
+    "mean": 6.82,
+    "median": 3.3,
+    "greatest": 89.67
+   },
+   "insideHeldDeg": {
+    "n": 123,
+    "mean": 1.38,
+    "median": 0.71,
+    "greatest": 8.92
+   }
+  },
+  {
+   "row": 4990,
+   "lump": false,
+   "points": [
+    7431,
+    4058,
+    4059
+   ],
+   "texels": 125,
+   "offMm": {
+    "n": 125,
+    "mean": 0.86,
+    "median": 0.65,
+    "greatest": 2.17
+   },
+   "shapeDeg": {
+    "n": 125,
+    "mean": 37.35,
+    "median": 38.24,
+    "greatest": 69.15
+   },
+   "hisDeg": {
+    "n": 125,
+    "mean": 37.24,
+    "median": 38.41,
+    "greatest": 69.62
+   },
+   "storedDeg": {
+    "n": 125,
+    "mean": 32.76,
+    "median": 27.31,
+    "greatest": 65.77
+   },
+   "heldDeg": {
+    "n": 125,
+    "mean": 12.25,
+    "median": 6.95,
+    "greatest": 51.53
+   },
+   "edgeStoredDeg": {
+    "n": 73,
+    "mean": 28.52,
+    "median": 23.01,
+    "greatest": 55.88
+   },
+   "insideStoredDeg": {
+    "n": 52,
+    "mean": 38.71,
+    "median": 43.12,
+    "greatest": 65.77
+   },
+   "edgeHeldDeg": {
+    "n": 73,
+    "mean": 11.74,
+    "median": 7.05,
+    "greatest": 44.61
+   },
+   "insideHeldDeg": {
+    "n": 52,
+    "mean": 12.96,
+    "median": 6.19,
+    "greatest": 51.53
+   }
+  },
+  {
+   "row": 4991,
+   "lump": false,
+   "points": [
+    7428,
+    7434,
+    4060
+   ],
+   "texels": 155,
+   "offMm": {
+    "n": 155,
+    "mean": 0.86,
+    "median": 0.66,
+    "greatest": 3.59
+   },
+   "shapeDeg": {
+    "n": 155,
+    "mean": 32.49,
+    "median": 36.43,
+    "greatest": 51.62
+   },
+   "hisDeg": {
+    "n": 155,
+    "mean": 32.07,
+    "median": 36.14,
+    "greatest": 51.3
+   },
+   "storedDeg": {
+    "n": 155,
+    "mean": 26.12,
+    "median": 23.49,
+    "greatest": 51.97
+   },
+   "heldDeg": {
+    "n": 155,
+    "mean": 11.01,
+    "median": 5.98,
+    "greatest": 76.25
+   },
+   "edgeStoredDeg": {
+    "n": 96,
+    "mean": 24.81,
+    "median": 20.29,
+    "greatest": 51.97
+   },
+   "insideStoredDeg": {
+    "n": 59,
+    "mean": 28.25,
+    "median": 31.03,
+    "greatest": 51.53
+   },
+   "edgeHeldDeg": {
+    "n": 96,
+    "mean": 13.21,
+    "median": 6.32,
+    "greatest": 76.25
+   },
+   "insideHeldDeg": {
+    "n": 59,
+    "mean": 7.42,
+    "median": 5.29,
+    "greatest": 36.9
+   }
+  },
+  {
+   "row": 5022,
+   "lump": false,
+   "points": [
+    7416,
+    7417,
+    7415
+   ],
+   "texels": 304,
+   "offMm": {
+    "n": 304,
+    "mean": 1.45,
+    "median": 1.33,
+    "greatest": 3.21
+   },
+   "shapeDeg": {
+    "n": 304,
+    "mean": 27.72,
+    "median": 27.82,
+    "greatest": 70.95
+   },
+   "hisDeg": {
+    "n": 304,
+    "mean": 27.59,
+    "median": 27.62,
+    "greatest": 72.51
+   },
+   "storedDeg": {
+    "n": 304,
+    "mean": 25.53,
+    "median": 27.21,
+    "greatest": 64.14
+   },
+   "heldDeg": {
+    "n": 304,
+    "mean": 9.96,
+    "median": 4.09,
+    "greatest": 104.45
+   },
+   "edgeStoredDeg": {
+    "n": 180,
+    "mean": 27.2,
+    "median": 28.8,
+    "greatest": 64.14
+   },
+   "insideStoredDeg": {
+    "n": 124,
+    "mean": 23.1,
+    "median": 23.18,
+    "greatest": 56.95
+   },
+   "edgeHeldDeg": {
+    "n": 180,
+    "mean": 12.97,
+    "median": 5.51,
+    "greatest": 104.45
+   },
+   "insideHeldDeg": {
+    "n": 124,
+    "mean": 5.61,
+    "median": 3.66,
+    "greatest": 29.58
+   }
+  },
+  {
+   "row": 5044,
+   "lump": false,
+   "points": [
+    7409,
+    7411,
+    4164
+   ],
+   "texels": 1041,
+   "offMm": {
+    "n": 1041,
+    "mean": 0.83,
+    "median": 0.65,
+    "greatest": 3.02
+   },
+   "shapeDeg": {
+    "n": 1041,
+    "mean": 26.94,
+    "median": 25.65,
+    "greatest": 64.08
+   },
+   "hisDeg": {
+    "n": 1041,
+    "mean": 26.9,
+    "median": 25.43,
+    "greatest": 67.6
+   },
+   "storedDeg": {
+    "n": 1041,
+    "mean": 20.99,
+    "median": 19.4,
+    "greatest": 66.2
+   },
+   "heldDeg": {
+    "n": 1041,
+    "mean": 9.86,
+    "median": 5.88,
+    "greatest": 82.53
+   },
+   "edgeStoredDeg": {
+    "n": 615,
+    "mean": 20.31,
+    "median": 19.35,
+    "greatest": 66.2
+   },
+   "insideStoredDeg": {
+    "n": 426,
+    "mean": 21.98,
+    "median": 19.56,
+    "greatest": 62.18
+   },
+   "edgeHeldDeg": {
+    "n": 615,
+    "mean": 10.85,
+    "median": 6.19,
+    "greatest": 82.53
+   },
+   "insideHeldDeg": {
+    "n": 426,
+    "mean": 8.44,
+    "median": 5.31,
+    "greatest": 70.31
+   }
+  },
+  {
+   "row": 5067,
+   "lump": false,
+   "points": [
+    4258,
+    7407,
+    7405
+   ],
+   "texels": 128,
+   "offMm": {
+    "n": 128,
+    "mean": 2.82,
+    "median": 2.95,
+    "greatest": 5.02
+   },
+   "shapeDeg": {
+    "n": 128,
+    "mean": 24.89,
+    "median": 24.81,
+    "greatest": 48.46
+   },
+   "hisDeg": {
+    "n": 128,
+    "mean": 29.96,
+    "median": 29.11,
+    "greatest": 59.46
+   },
+   "storedDeg": {
+    "n": 128,
+    "mean": 15.58,
+    "median": 14.45,
+    "greatest": 41.95
+   },
+   "heldDeg": {
+    "n": 128,
+    "mean": 19.61,
+    "median": 17.78,
+    "greatest": 51.49
+   },
+   "edgeStoredDeg": {
+    "n": 73,
+    "mean": 16.41,
+    "median": 15.41,
+    "greatest": 41.95
+   },
+   "insideStoredDeg": {
+    "n": 55,
+    "mean": 14.48,
+    "median": 13.42,
+    "greatest": 29.89
+   },
+   "edgeHeldDeg": {
+    "n": 73,
+    "mean": 21.41,
+    "median": 21.18,
+    "greatest": 51.49
+   },
+   "insideHeldDeg": {
+    "n": 55,
+    "mean": 17.22,
+    "median": 16.38,
+    "greatest": 43.18
+   }
+  },
+  {
+   "row": 5068,
+   "lump": false,
+   "points": [
+    7406,
+    7408,
+    4259
+   ],
+   "texels": 294,
+   "offMm": {
+    "n": 294,
+    "mean": 1.16,
+    "median": 0.99,
+    "greatest": 3.49
+   },
+   "shapeDeg": {
+    "n": 294,
+    "mean": 29.11,
+    "median": 28.11,
+    "greatest": 62.67
+   },
+   "hisDeg": {
+    "n": 294,
+    "mean": 29.19,
+    "median": 28.27,
+    "greatest": 62.62
+   },
+   "storedDeg": {
+    "n": 294,
+    "mean": 23.88,
+    "median": 23.3,
+    "greatest": 50.41
+   },
+   "heldDeg": {
+    "n": 294,
+    "mean": 10.04,
+    "median": 7.64,
+    "greatest": 54.35
+   },
+   "edgeStoredDeg": {
+    "n": 169,
+    "mean": 22.18,
+    "median": 22.33,
+    "greatest": 50.41
+   },
+   "insideStoredDeg": {
+    "n": 125,
+    "mean": 26.17,
+    "median": 24.97,
+    "greatest": 49.09
+   },
+   "edgeHeldDeg": {
+    "n": 169,
+    "mean": 10.2,
+    "median": 7.9,
+    "greatest": 53.49
+   },
+   "insideHeldDeg": {
+    "n": 125,
+    "mean": 9.84,
+    "median": 7.32,
+    "greatest": 54.35
+   }
+  },
+  {
+   "row": 5763,
+   "lump": true,
+   "points": [
+    4039,
+    4031,
+    4057
+   ],
+   "texels": 124,
+   "offMm": {
+    "n": 124,
+    "mean": 2.3,
+    "median": 2.3,
+    "greatest": 4.72
+   },
+   "shapeDeg": {
+    "n": 124,
+    "mean": 46.05,
+    "median": 56.5,
+    "greatest": 60.62
+   },
+   "hisDeg": {
+    "n": 124,
+    "mean": 46.75,
+    "median": 58.39,
+    "greatest": 61.93
+   },
+   "storedDeg": {
+    "n": 124,
+    "mean": 35.52,
+    "median": 39.16,
+    "greatest": 73.91
+   },
+   "heldDeg": {
+    "n": 124,
+    "mean": 33.27,
+    "median": 22.0,
+    "greatest": 98.36
+   },
+   "edgeStoredDeg": {
+    "n": 73,
+    "mean": 25.05,
+    "median": 20.82,
+    "greatest": 70.0
+   },
+   "insideStoredDeg": {
+    "n": 51,
+    "mean": 50.52,
+    "median": 51.26,
+    "greatest": 73.91
+   },
+   "edgeHeldDeg": {
+    "n": 73,
+    "mean": 33.2,
+    "median": 19.42,
+    "greatest": 97.82
+   },
+   "insideHeldDeg": {
+    "n": 51,
+    "mean": 33.36,
+    "median": 22.04,
+    "greatest": 98.36
+   }
+  },
+  {
+   "row": 5764,
+   "lump": true,
+   "points": [
+    4039,
+    4057,
+    4056
+   ],
+   "texels": 130,
+   "offMm": {
+    "n": 130,
+    "mean": 3.1,
+    "median": 3.14,
+    "greatest": 5.04
+   },
+   "shapeDeg": {
+    "n": 130,
+    "mean": 38.55,
+    "median": 38.22,
+    "greatest": 61.04
+   },
+   "hisDeg": {
+    "n": 130,
+    "mean": 38.4,
+    "median": 38.04,
+    "greatest": 62.48
+   },
+   "storedDeg": {
+    "n": 130,
+    "mean": 45.29,
+    "median": 46.07,
+    "greatest": 68.07
+   },
+   "heldDeg": {
+    "n": 130,
+    "mean": 25.7,
+    "median": 20.55,
+    "greatest": 105.03
+   },
+   "edgeStoredDeg": {
+    "n": 75,
+    "mean": 43.92,
+    "median": 46.5,
+    "greatest": 66.74
+   },
+   "insideStoredDeg": {
+    "n": 55,
+    "mean": 47.17,
+    "median": 44.78,
+    "greatest": 68.07
+   },
+   "edgeHeldDeg": {
+    "n": 75,
+    "mean": 23.99,
+    "median": 20.46,
+    "greatest": 92.12
+   },
+   "insideHeldDeg": {
+    "n": 55,
+    "mean": 28.03,
+    "median": 20.63,
+    "greatest": 105.03
+   }
+  },
+  {
+   "row": 5766,
+   "lump": false,
+   "points": [
+    4059,
+    4040,
+    4041
+   ],
+   "texels": 169,
+   "offMm": {
+    "n": 169,
+    "mean": 1.58,
+    "median": 1.59,
+    "greatest": 3.0
+   },
+   "shapeDeg": {
+    "n": 169,
+    "mean": 48.46,
+    "median": 61.29,
+    "greatest": 67.36
+   },
+   "hisDeg": {
+    "n": 169,
+    "mean": 49.06,
+    "median": 62.84,
+    "greatest": 69.31
+   },
+   "storedDeg": {
+    "n": 169,
+    "mean": 19.07,
+    "median": 21.52,
+    "greatest": 64.57
+   },
+   "heldDeg": {
+    "n": 169,
+    "mean": 37.17,
+    "median": 44.09,
+    "greatest": 91.19
+   },
+   "edgeStoredDeg": {
+    "n": 100,
+    "mean": 17.69,
+    "median": 19.25,
+    "greatest": 64.57
+   },
+   "insideStoredDeg": {
+    "n": 69,
+    "mean": 21.08,
+    "median": 22.85,
+    "greatest": 33.12
+   },
+   "edgeHeldDeg": {
+    "n": 100,
+    "mean": 38.24,
+    "median": 58.88,
+    "greatest": 91.19
+   },
+   "insideHeldDeg": {
+    "n": 69,
+    "mean": 35.63,
+    "median": 40.0,
+    "greatest": 90.61
+   }
+  },
+  {
+   "row": 5767,
+   "lump": false,
+   "points": [
+    4059,
+    4041,
+    4060
+   ],
+   "texels": 197,
+   "offMm": {
+    "n": 197,
+    "mean": 1.36,
+    "median": 1.07,
+    "greatest": 3.41
+   },
+   "shapeDeg": {
+    "n": 197,
+    "mean": 24.79,
+    "median": 21.17,
+    "greatest": 64.89
+   },
+   "hisDeg": {
+    "n": 197,
+    "mean": 24.14,
+    "median": 20.25,
+    "greatest": 66.48
+   },
+   "storedDeg": {
+    "n": 197,
+    "mean": 21.49,
+    "median": 19.34,
+    "greatest": 52.18
+   },
+   "heldDeg": {
+    "n": 197,
+    "mean": 12.71,
+    "median": 5.41,
+    "greatest": 99.05
+   },
+   "edgeStoredDeg": {
+    "n": 115,
+    "mean": 22.83,
+    "median": 23.01,
+    "greatest": 52.18
+   },
+   "insideStoredDeg": {
+    "n": 82,
+    "mean": 19.6,
+    "median": 18.13,
+    "greatest": 48.62
+   },
+   "edgeHeldDeg": {
+    "n": 115,
+    "mean": 16.85,
+    "median": 7.0,
+    "greatest": 93.92
+   },
+   "insideHeldDeg": {
+    "n": 82,
+    "mean": 6.9,
+    "median": 3.77,
+    "greatest": 99.05
+   }
+  },
+  {
+   "row": 5768,
+   "lump": true,
+   "points": [
+    7425,
+    4058,
+    7427
+   ],
+   "texels": 75,
+   "offMm": {
+    "n": 75,
+    "mean": 1.81,
+    "median": 1.75,
+    "greatest": 4.2
+   },
+   "shapeDeg": {
+    "n": 75,
+    "mean": 27.38,
+    "median": 20.76,
+    "greatest": 58.32
+   },
+   "hisDeg": {
+    "n": 75,
+    "mean": 26.75,
+    "median": 20.32,
+    "greatest": 58.09
+   },
+   "storedDeg": {
+    "n": 75,
+    "mean": 23.74,
+    "median": 19.4,
+    "greatest": 55.28
+   },
+   "heldDeg": {
+    "n": 75,
+    "mean": 11.08,
+    "median": 4.94,
+    "greatest": 85.71
+   },
+   "edgeStoredDeg": {
+    "n": 45,
+    "mean": 26.18,
+    "median": 22.39,
+    "greatest": 55.28
+   },
+   "insideStoredDeg": {
+    "n": 30,
+    "mean": 20.07,
+    "median": 17.41,
+    "greatest": 54.63
+   },
+   "edgeHeldDeg": {
+    "n": 45,
+    "mean": 11.5,
+    "median": 5.1,
+    "greatest": 85.71
+   },
+   "insideHeldDeg": {
+    "n": 30,
+    "mean": 10.44,
+    "median": 3.95,
+    "greatest": 51.93
+   }
+  },
+  {
+   "row": 5769,
+   "lump": false,
+   "points": [
+    4059,
+    4058,
+    4032
+   ],
+   "texels": 188,
+   "offMm": {
+    "n": 188,
+    "mean": 0.85,
+    "median": 0.46,
+    "greatest": 3.21
+   },
+   "shapeDeg": {
+    "n": 188,
+    "mean": 28.32,
+    "median": 25.63,
+    "greatest": 63.21
+   },
+   "hisDeg": {
+    "n": 188,
+    "mean": 27.87,
+    "median": 24.95,
+    "greatest": 64.81
+   },
+   "storedDeg": {
+    "n": 188,
+    "mean": 23.28,
+    "median": 22.55,
+    "greatest": 53.65
+   },
+   "heldDeg": {
+    "n": 188,
+    "mean": 9.58,
+    "median": 4.59,
+    "greatest": 94.03
+   },
+   "edgeStoredDeg": {
+    "n": 112,
+    "mean": 23.73,
+    "median": 22.36,
+    "greatest": 53.65
+   },
+   "insideStoredDeg": {
+    "n": 76,
+    "mean": 22.61,
+    "median": 22.63,
+    "greatest": 37.08
+   },
+   "edgeHeldDeg": {
+    "n": 112,
+    "mean": 12.52,
+    "median": 4.5,
+    "greatest": 94.03
+   },
+   "insideHeldDeg": {
+    "n": 76,
+    "mean": 5.25,
+    "median": 4.59,
+    "greatest": 17.76
+   }
+  },
+  {
+   "row": 5770,
+   "lump": false,
+   "points": [
+    4060,
+    4041,
+    7426
+   ],
+   "texels": 215,
+   "offMm": {
+    "n": 215,
+    "mean": 2.29,
+    "median": 2.12,
+    "greatest": 5.2
+   },
+   "shapeDeg": {
+    "n": 215,
+    "mean": 51.97,
+    "median": 59.86,
+    "greatest": 66.6
+   },
+   "hisDeg": {
+    "n": 215,
+    "mean": 52.44,
+    "median": 61.42,
+    "greatest": 68.2
+   },
+   "storedDeg": {
+    "n": 215,
+    "mean": 35.56,
+    "median": 44.04,
+    "greatest": 69.12
+   },
+   "heldDeg": {
+    "n": 215,
+    "mean": 38.68,
+    "median": 30.21,
+    "greatest": 108.15
+   },
+   "edgeStoredDeg": {
+    "n": 125,
+    "mean": 26.3,
+    "median": 24.02,
+    "greatest": 64.83
+   },
+   "insideStoredDeg": {
+    "n": 90,
+    "mean": 48.41,
+    "median": 52.56,
+    "greatest": 69.12
+   },
+   "edgeHeldDeg": {
+    "n": 125,
+    "mean": 37.15,
+    "median": 37.74,
+    "greatest": 96.02
+   },
+   "insideHeldDeg": {
+    "n": 90,
+    "mean": 40.8,
+    "median": 24.88,
+    "greatest": 108.15
+   }
+  },
+  {
+   "row": 5771,
+   "lump": false,
+   "points": [
+    4060,
+    7426,
+    7428
+   ],
+   "texels": 184,
+   "offMm": {
+    "n": 184,
+    "mean": 2.83,
+    "median": 3.09,
+    "greatest": 4.48
+   },
+   "shapeDeg": {
+    "n": 184,
+    "mean": 40.55,
+    "median": 42.06,
+    "greatest": 63.4
+   },
+   "hisDeg": {
+    "n": 184,
+    "mean": 40.15,
+    "median": 41.87,
+    "greatest": 65.01
+   },
+   "storedDeg": {
+    "n": 184,
+    "mean": 37.16,
+    "median": 38.02,
+    "greatest": 69.15
+   },
+   "heldDeg": {
+    "n": 184,
+    "mean": 19.66,
+    "median": 15.5,
+    "greatest": 104.19
+   },
+   "edgeStoredDeg": {
+    "n": 110,
+    "mean": 33.5,
+    "median": 31.76,
+    "greatest": 68.12
+   },
+   "insideStoredDeg": {
+    "n": 74,
+    "mean": 42.59,
+    "median": 47.91,
+    "greatest": 69.15
+   },
+   "edgeHeldDeg": {
+    "n": 110,
+    "mean": 20.68,
+    "median": 14.4,
+    "greatest": 104.19
+   },
+   "insideHeldDeg": {
+    "n": 74,
+    "mean": 18.14,
+    "median": 16.69,
+    "greatest": 96.58
+   }
+  },
+  {
+   "row": 5785,
+   "lump": false,
+   "points": [
+    7420,
+    4055,
+    4038
+   ],
+   "texels": 225,
+   "offMm": {
+    "n": 225,
+    "mean": 2.56,
+    "median": 2.65,
+    "greatest": 4.33
+   },
+   "shapeDeg": {
+    "n": 225,
+    "mean": 38.19,
+    "median": 33.91,
+    "greatest": 69.05
+   },
+   "hisDeg": {
+    "n": 225,
+    "mean": 38.14,
+    "median": 33.62,
+    "greatest": 69.52
+   },
+   "storedDeg": {
+    "n": 225,
+    "mean": 36.92,
+    "median": 38.09,
+    "greatest": 74.72
+   },
+   "heldDeg": {
+    "n": 225,
+    "mean": 26.25,
+    "median": 21.19,
+    "greatest": 92.63
+   },
+   "edgeStoredDeg": {
+    "n": 123,
+    "mean": 36.23,
+    "median": 35.74,
+    "greatest": 74.72
+   },
+   "insideStoredDeg": {
+    "n": 102,
+    "mean": 37.74,
+    "median": 40.29,
+    "greatest": 68.67
+   },
+   "edgeHeldDeg": {
+    "n": 123,
+    "mean": 28.72,
+    "median": 22.82,
+    "greatest": 92.63
+   },
+   "insideHeldDeg": {
+    "n": 102,
+    "mean": 23.27,
+    "median": 20.12,
+    "greatest": 80.89
+   }
+  },
+  {
+   "row": 5786,
+   "lump": false,
+   "points": [
+    7420,
+    4038,
+    7421
+   ],
+   "texels": 127,
+   "offMm": {
+    "n": 127,
+    "mean": 1.14,
+    "median": 0.86,
+    "greatest": 3.46
+   },
+   "shapeDeg": {
+    "n": 127,
+    "mean": 20.75,
+    "median": 18.54,
+    "greatest": 64.91
+   },
+   "hisDeg": {
+    "n": 127,
+    "mean": 20.45,
+    "median": 18.09,
+    "greatest": 67.16
+   },
+   "storedDeg": {
+    "n": 127,
+    "mean": 17.97,
+    "median": 17.52,
+    "greatest": 37.44
+   },
+   "heldDeg": {
+    "n": 127,
+    "mean": 9.0,
+    "median": 5.98,
+    "greatest": 93.36
+   },
+   "edgeStoredDeg": {
+    "n": 82,
+    "mean": 18.22,
+    "median": 17.78,
+    "greatest": 37.44
+   },
+   "insideStoredDeg": {
+    "n": 45,
+    "mean": 17.51,
+    "median": 17.32,
+    "greatest": 27.89
+   },
+   "edgeHeldDeg": {
+    "n": 82,
+    "mean": 9.99,
+    "median": 6.13,
+    "greatest": 93.36
+   },
+   "insideHeldDeg": {
+    "n": 45,
+    "mean": 7.2,
+    "median": 5.25,
+    "greatest": 27.16
+   }
+  },
+  {
+   "row": 5787,
+   "lump": false,
+   "points": [
+    4055,
+    7419,
+    7418
+   ],
+   "texels": 217,
+   "offMm": {
+    "n": 217,
+    "mean": 2.09,
+    "median": 2.08,
+    "greatest": 4.45
+   },
+   "shapeDeg": {
+    "n": 217,
+    "mean": 32.62,
+    "median": 19.76,
+    "greatest": 71.77
+   },
+   "hisDeg": {
+    "n": 217,
+    "mean": 32.79,
+    "median": 19.43,
+    "greatest": 73.35
+   },
+   "storedDeg": {
+    "n": 217,
+    "mean": 22.58,
+    "median": 19.0,
+    "greatest": 83.48
+   },
+   "heldDeg": {
+    "n": 217,
+    "mean": 23.38,
+    "median": 3.03,
+    "greatest": 95.34
+   },
+   "edgeStoredDeg": {
+    "n": 129,
+    "mean": 24.03,
+    "median": 18.05,
+    "greatest": 83.48
+   },
+   "insideStoredDeg": {
+    "n": 88,
+    "mean": 20.46,
+    "median": 20.16,
+    "greatest": 36.86
+   },
+   "edgeHeldDeg": {
+    "n": 129,
+    "mean": 30.75,
+    "median": 10.16,
+    "greatest": 93.62
+   },
+   "insideHeldDeg": {
+    "n": 88,
+    "mean": 12.57,
+    "median": 1.7,
+    "greatest": 95.34
+   }
+  },
+  {
+   "row": 5788,
+   "lump": false,
+   "points": [
+    4055,
+    7420,
+    7419
+   ],
+   "texels": 159,
+   "offMm": {
+    "n": 159,
+    "mean": 1.68,
+    "median": 1.67,
+    "greatest": 3.21
+   },
+   "shapeDeg": {
+    "n": 159,
+    "mean": 28.23,
+    "median": 26.49,
+    "greatest": 66.55
+   },
+   "hisDeg": {
+    "n": 159,
+    "mean": 28.12,
+    "median": 26.26,
+    "greatest": 66.97
+   },
+   "storedDeg": {
+    "n": 159,
+    "mean": 29.92,
+    "median": 23.79,
+    "greatest": 72.38
+   },
+   "heldDeg": {
+    "n": 159,
+    "mean": 15.2,
+    "median": 9.93,
+    "greatest": 80.96
+   },
+   "edgeStoredDeg": {
+    "n": 95,
+    "mean": 26.98,
+    "median": 23.07,
+    "greatest": 71.42
+   },
+   "insideStoredDeg": {
+    "n": 64,
+    "mean": 34.28,
+    "median": 31.91,
+    "greatest": 72.38
+   },
+   "edgeHeldDeg": {
+    "n": 95,
+    "mean": 11.46,
+    "median": 6.99,
+    "greatest": 80.96
+   },
+   "insideHeldDeg": {
+    "n": 64,
+    "mean": 20.75,
+    "median": 15.92,
+    "greatest": 64.58
+   }
+  },
+  {
+   "row": 5789,
+   "lump": false,
+   "points": [
+    4056,
+    4057,
+    7423
+   ],
+   "texels": 166,
+   "offMm": {
+    "n": 166,
+    "mean": 1.08,
+    "median": 1.05,
+    "greatest": 2.88
+   },
+   "shapeDeg": {
+    "n": 166,
+    "mean": 27.76,
+    "median": 24.57,
+    "greatest": 53.86
+   },
+   "hisDeg": {
+    "n": 166,
+    "mean": 27.47,
+    "median": 24.15,
+    "greatest": 53.53
+   },
+   "storedDeg": {
+    "n": 166,
+    "mean": 26.71,
+    "median": 23.35,
+    "greatest": 68.61
+   },
+   "heldDeg": {
+    "n": 166,
+    "mean": 6.0,
+    "median": 4.26,
+    "greatest": 36.09
+   },
+   "edgeStoredDeg": {
+    "n": 100,
+    "mean": 28.05,
+    "median": 26.97,
+    "greatest": 68.61
+   },
+   "insideStoredDeg": {
+    "n": 66,
+    "mean": 24.67,
+    "median": 20.25,
+    "greatest": 53.09
+   },
+   "edgeHeldDeg": {
+    "n": 100,
+    "mean": 5.7,
+    "median": 4.19,
+    "greatest": 27.23
+   },
+   "insideHeldDeg": {
+    "n": 66,
+    "mean": 6.44,
+    "median": 5.08,
+    "greatest": 36.09
+   }
+  },
+  {
+   "row": 5790,
+   "lump": false,
+   "points": [
+    4056,
+    7423,
+    7422
+   ],
+   "texels": 92,
+   "offMm": {
+    "n": 92,
+    "mean": 0.73,
+    "median": 0.53,
+    "greatest": 2.53
+   },
+   "shapeDeg": {
+    "n": 92,
+    "mean": 35.11,
+    "median": 38.75,
+    "greatest": 57.74
+   },
+   "hisDeg": {
+    "n": 92,
+    "mean": 35.0,
+    "median": 39.1,
+    "greatest": 57.47
+   },
+   "storedDeg": {
+    "n": 92,
+    "mean": 34.45,
+    "median": 32.82,
+    "greatest": 71.57
+   },
+   "heldDeg": {
+    "n": 92,
+    "mean": 8.92,
+    "median": 6.6,
+    "greatest": 34.82
+   },
+   "edgeStoredDeg": {
+    "n": 54,
+    "mean": 37.78,
+    "median": 43.08,
+    "greatest": 71.57
+   },
+   "insideStoredDeg": {
+    "n": 38,
+    "mean": 29.72,
+    "median": 28.34,
+    "greatest": 55.16
+   },
+   "edgeHeldDeg": {
+    "n": 54,
+    "mean": 10.32,
+    "median": 6.84,
+    "greatest": 34.82
+   },
+   "insideHeldDeg": {
+    "n": 38,
+    "mean": 6.92,
+    "median": 6.09,
+    "greatest": 23.37
+   }
+  },
+  {
+   "row": 5791,
+   "lump": false,
+   "points": [
+    7422,
+    7421,
+    4056
+   ],
+   "texels": 154,
+   "offMm": {
+    "n": 154,
+    "mean": 0.72,
+    "median": 0.54,
+    "greatest": 2.2
+   },
+   "shapeDeg": {
+    "n": 154,
+    "mean": 37.42,
+    "median": 42.59,
+    "greatest": 65.79
+   },
+   "hisDeg": {
+    "n": 154,
+    "mean": 37.26,
+    "median": 42.42,
+    "greatest": 65.35
+   },
+   "storedDeg": {
+    "n": 154,
+    "mean": 38.22,
+    "median": 42.07,
+    "greatest": 73.32
+   },
+   "heldDeg": {
+    "n": 154,
+    "mean": 10.14,
+    "median": 6.82,
+    "greatest": 109.55
+   },
+   "edgeStoredDeg": {
+    "n": 91,
+    "mean": 35.73,
+    "median": 40.99,
+    "greatest": 73.32
+   },
+   "insideStoredDeg": {
+    "n": 63,
+    "mean": 41.81,
+    "median": 45.33,
+    "greatest": 70.08
+   },
+   "edgeHeldDeg": {
+    "n": 91,
+    "mean": 11.8,
+    "median": 7.29,
+    "greatest": 109.55
+   },
+   "insideHeldDeg": {
+    "n": 63,
+    "mean": 7.74,
+    "median": 6.57,
+    "greatest": 77.33
+   }
+  },
+  {
+   "row": 5792,
+   "lump": false,
+   "points": [
+    7429,
+    7427,
+    4058
+   ],
+   "texels": 133,
+   "offMm": {
+    "n": 133,
+    "mean": 0.8,
+    "median": 0.84,
+    "greatest": 1.52
+   },
+   "shapeDeg": {
+    "n": 133,
+    "mean": 20.47,
+    "median": 18.93,
+    "greatest": 67.24
+   },
+   "hisDeg": {
+    "n": 133,
+    "mean": 20.27,
+    "median": 18.95,
+    "greatest": 66.81
+   },
+   "storedDeg": {
+    "n": 133,
+    "mean": 18.02,
+    "median": 16.27,
+    "greatest": 55.88
+   },
+   "heldDeg": {
+    "n": 133,
+    "mean": 4.9,
+    "median": 2.78,
+    "greatest": 50.86
+   },
+   "edgeStoredDeg": {
+    "n": 82,
+    "mean": 19.55,
+    "median": 18.48,
+    "greatest": 55.88
+   },
+   "insideStoredDeg": {
+    "n": 51,
+    "mean": 15.57,
+    "median": 14.57,
+    "greatest": 33.62
+   },
+   "edgeHeldDeg": {
+    "n": 82,
+    "mean": 5.37,
+    "median": 2.71,
+    "greatest": 50.86
+   },
+   "insideHeldDeg": {
+    "n": 51,
+    "mean": 4.14,
+    "median": 2.98,
+    "greatest": 13.68
+   }
+  },
+  {
+   "row": 5793,
+   "lump": false,
+   "points": [
+    7429,
+    4058,
+    7430
+   ],
+   "texels": 65,
+   "offMm": {
+    "n": 65,
+    "mean": 0.72,
+    "median": 0.78,
+    "greatest": 1.02
+   },
+   "shapeDeg": {
+    "n": 65,
+    "mean": 11.54,
+    "median": 8.16,
+    "greatest": 49.41
+   },
+   "hisDeg": {
+    "n": 65,
+    "mean": 11.42,
+    "median": 8.26,
+    "greatest": 49.14
+   },
+   "storedDeg": {
+    "n": 65,
+    "mean": 9.66,
+    "median": 8.79,
+    "greatest": 29.34
+   },
+   "heldDeg": {
+    "n": 65,
+    "mean": 7.69,
+    "median": 5.58,
+    "greatest": 27.93
+   },
+   "edgeStoredDeg": {
+    "n": 36,
+    "mean": 12.38,
+    "median": 11.59,
+    "greatest": 29.34
+   },
+   "insideStoredDeg": {
+    "n": 29,
+    "mean": 6.29,
+    "median": 5.43,
+    "greatest": 17.69
+   },
+   "edgeHeldDeg": {
+    "n": 36,
+    "mean": 9.43,
+    "median": 6.91,
+    "greatest": 27.93
+   },
+   "insideHeldDeg": {
+    "n": 29,
+    "mean": 5.53,
+    "median": 3.76,
+    "greatest": 16.34
+   }
+  },
+  {
+   "row": 5794,
+   "lump": false,
+   "points": [
+    4059,
+    4060,
+    7433
+   ],
+   "texels": 253,
+   "offMm": {
+    "n": 253,
+    "mean": 1.07,
+    "median": 1.04,
+    "greatest": 2.66
+   },
+   "shapeDeg": {
+    "n": 253,
+    "mean": 19.18,
+    "median": 16.87,
+    "greatest": 75.55
+   },
+   "hisDeg": {
+    "n": 253,
+    "mean": 18.84,
+    "median": 16.66,
+    "greatest": 75.77
+   },
+   "storedDeg": {
+    "n": 253,
+    "mean": 18.46,
+    "median": 14.79,
+    "greatest": 63.22
+   },
+   "heldDeg": {
+    "n": 253,
+    "mean": 8.93,
+    "median": 6.17,
+    "greatest": 40.03
+   },
+   "edgeStoredDeg": {
+    "n": 150,
+    "mean": 20.85,
+    "median": 15.82,
+    "greatest": 63.22
+   },
+   "insideStoredDeg": {
+    "n": 103,
+    "mean": 14.97,
+    "median": 13.15,
+    "greatest": 37.36
+   },
+   "edgeHeldDeg": {
+    "n": 150,
+    "mean": 9.82,
+    "median": 6.2,
+    "greatest": 40.03
+   },
+   "insideHeldDeg": {
+    "n": 103,
+    "mean": 7.64,
+    "median": 5.71,
+    "greatest": 28.16
+   }
+  },
+  {
+   "row": 5795,
+   "lump": false,
+   "points": [
+    4059,
+    7433,
+    7432
+   ],
+   "texels": 184,
+   "offMm": {
+    "n": 184,
+    "mean": 1.32,
+    "median": 1.35,
+    "greatest": 2.73
+   },
+   "shapeDeg": {
+    "n": 184,
+    "mean": 26.11,
+    "median": 25.0,
+    "greatest": 74.77
+   },
+   "hisDeg": {
+    "n": 184,
+    "mean": 26.02,
+    "median": 25.01,
+    "greatest": 75.13
+   },
+   "storedDeg": {
+    "n": 184,
+    "mean": 20.55,
+    "median": 18.42,
+    "greatest": 60.18
+   },
+   "heldDeg": {
+    "n": 184,
+    "mean": 13.43,
+    "median": 9.19,
+    "greatest": 61.93
+   },
+   "edgeStoredDeg": {
+    "n": 111,
+    "mean": 23.15,
+    "median": 21.84,
+    "greatest": 60.18
+   },
+   "insideStoredDeg": {
+    "n": 73,
+    "mean": 16.6,
+    "median": 15.99,
+    "greatest": 60.12
+   },
+   "edgeHeldDeg": {
+    "n": 111,
+    "mean": 14.99,
+    "median": 10.51,
+    "greatest": 61.93
+   },
+   "insideHeldDeg": {
+    "n": 73,
+    "mean": 11.06,
+    "median": 7.43,
+    "greatest": 51.31
+   }
+  },
+  {
+   "row": 5796,
+   "lump": false,
+   "points": [
+    7431,
+    7430,
+    4058
+   ],
+   "texels": 84,
+   "offMm": {
+    "n": 84,
+    "mean": 0.46,
+    "median": 0.43,
+    "greatest": 1.3
+   },
+   "shapeDeg": {
+    "n": 84,
+    "mean": 40.71,
+    "median": 43.44,
+    "greatest": 57.22
+   },
+   "hisDeg": {
+    "n": 84,
+    "mean": 40.76,
+    "median": 43.51,
+    "greatest": 57.06
+   },
+   "storedDeg": {
+    "n": 84,
+    "mean": 27.56,
+    "median": 27.73,
+    "greatest": 53.9
+   },
+   "heldDeg": {
+    "n": 84,
+    "mean": 18.62,
+    "median": 13.53,
+    "greatest": 86.33
+   },
+   "edgeStoredDeg": {
+    "n": 51,
+    "mean": 29.01,
+    "median": 29.59,
+    "greatest": 53.9
+   },
+   "insideStoredDeg": {
+    "n": 33,
+    "mean": 25.3,
+    "median": 26.12,
+    "greatest": 44.15
+   },
+   "edgeHeldDeg": {
+    "n": 51,
+    "mean": 16.62,
+    "median": 12.76,
+    "greatest": 86.33
+   },
+   "insideHeldDeg": {
+    "n": 33,
+    "mean": 21.71,
+    "median": 14.21,
+    "greatest": 76.43
+   }
+  },
+  {
+   "row": 5797,
+   "lump": false,
+   "points": [
+    7432,
+    7431,
+    4059
+   ],
+   "texels": 258,
+   "offMm": {
+    "n": 258,
+    "mean": 1.55,
+    "median": 1.49,
+    "greatest": 3.02
+   },
+   "shapeDeg": {
+    "n": 258,
+    "mean": 33.41,
+    "median": 31.85,
+    "greatest": 65.58
+   },
+   "hisDeg": {
+    "n": 258,
+    "mean": 33.37,
+    "median": 31.93,
+    "greatest": 65.38
+   },
+   "storedDeg": {
+    "n": 258,
+    "mean": 27.19,
+    "median": 25.79,
+    "greatest": 71.02
+   },
+   "heldDeg": {
+    "n": 258,
+    "mean": 14.37,
+    "median": 9.84,
+    "greatest": 58.18
+   },
+   "edgeStoredDeg": {
+    "n": 153,
+    "mean": 26.02,
+    "median": 22.44,
+    "greatest": 71.02
+   },
+   "insideStoredDeg": {
+    "n": 105,
+    "mean": 28.89,
+    "median": 29.79,
+    "greatest": 61.17
+   },
+   "edgeHeldDeg": {
+    "n": 153,
+    "mean": 13.6,
+    "median": 8.49,
+    "greatest": 53.09
+   },
+   "insideHeldDeg": {
+    "n": 105,
+    "mean": 15.5,
+    "median": 12.37,
+    "greatest": 58.18
+   }
+  },
+  {
+   "row": 5798,
+   "lump": false,
+   "points": [
+    7438,
+    7439,
+    7441
+   ],
+   "texels": 176,
+   "offMm": {
+    "n": 176,
+    "mean": 3.14,
+    "median": 3.33,
+    "greatest": 5.22
+   },
+   "shapeDeg": {
+    "n": 176,
+    "mean": 39.35,
+    "median": 32.79,
+    "greatest": 67.51
+   },
+   "hisDeg": {
+    "n": 176,
+    "mean": 39.55,
+    "median": 32.37,
+    "greatest": 68.69
+   },
+   "storedDeg": {
+    "n": 176,
+    "mean": 32.55,
+    "median": 30.82,
+    "greatest": 65.25
+   },
+   "heldDeg": {
+    "n": 176,
+    "mean": 32.48,
+    "median": 20.51,
+    "greatest": 121.38
+   },
+   "edgeStoredDeg": {
+    "n": 99,
+    "mean": 30.65,
+    "median": 29.23,
+    "greatest": 65.25
+   },
+   "insideStoredDeg": {
+    "n": 77,
+    "mean": 34.99,
+    "median": 36.55,
+    "greatest": 64.3
+   },
+   "edgeHeldDeg": {
+    "n": 99,
+    "mean": 28.86,
+    "median": 17.97,
+    "greatest": 103.17
+   },
+   "insideHeldDeg": {
+    "n": 77,
+    "mean": 37.15,
+    "median": 24.92,
+    "greatest": 121.38
+   }
+  },
+  {
+   "row": 5799,
+   "lump": false,
+   "points": [
+    7438,
+    7441,
+    7440
+   ],
+   "texels": 240,
+   "offMm": {
+    "n": 240,
+    "mean": 1.61,
+    "median": 1.51,
+    "greatest": 4.37
+   },
+   "shapeDeg": {
+    "n": 240,
+    "mean": 23.42,
+    "median": 18.55,
+    "greatest": 62.68
+   },
+   "hisDeg": {
+    "n": 240,
+    "mean": 22.93,
+    "median": 17.92,
+    "greatest": 64.34
+   },
+   "storedDeg": {
+    "n": 240,
+    "mean": 20.35,
+    "median": 18.71,
+    "greatest": 47.8
+   },
+   "heldDeg": {
+    "n": 240,
+    "mean": 10.73,
+    "median": 6.91,
+    "greatest": 60.72
+   },
+   "edgeStoredDeg": {
+    "n": 135,
+    "mean": 18.8,
+    "median": 17.32,
+    "greatest": 47.8
+   },
+   "insideStoredDeg": {
+    "n": 105,
+    "mean": 22.35,
+    "median": 20.44,
+    "greatest": 41.89
+   },
+   "edgeHeldDeg": {
+    "n": 135,
+    "mean": 13.16,
+    "median": 9.26,
+    "greatest": 60.72
+   },
+   "insideHeldDeg": {
+    "n": 105,
+    "mean": 7.61,
+    "median": 5.52,
+    "greatest": 45.53
+   }
+  },
+  {
+   "row": 5800,
+   "lump": false,
+   "points": [
+    4060,
+    7434,
+    7433
+   ],
+   "texels": 180,
+   "offMm": {
+    "n": 180,
+    "mean": 1.08,
+    "median": 1.0,
+    "greatest": 2.26
+   },
+   "shapeDeg": {
+    "n": 180,
+    "mean": 22.52,
+    "median": 14.69,
+    "greatest": 80.87
+   },
+   "hisDeg": {
+    "n": 180,
+    "mean": 22.34,
+    "median": 14.76,
+    "greatest": 81.08
+   },
+   "storedDeg": {
+    "n": 180,
+    "mean": 16.22,
+    "median": 12.06,
+    "greatest": 61.17
+   },
+   "heldDeg": {
+    "n": 180,
+    "mean": 13.79,
+    "median": 9.31,
+    "greatest": 66.28
+   },
+   "edgeStoredDeg": {
+    "n": 107,
+    "mean": 15.3,
+    "median": 10.23,
+    "greatest": 61.17
+   },
+   "insideStoredDeg": {
+    "n": 73,
+    "mean": 17.56,
+    "median": 16.2,
+    "greatest": 38.57
+   },
+   "edgeHeldDeg": {
+    "n": 107,
+    "mean": 14.44,
+    "median": 8.23,
+    "greatest": 59.75
+   },
+   "insideHeldDeg": {
+    "n": 73,
+    "mean": 12.84,
+    "median": 10.67,
+    "greatest": 66.28
+   }
+  },
+  {
+   "row": 5801,
+   "lump": false,
+   "points": [
+    7428,
+    7435,
+    7434
+   ],
+   "texels": 116,
+   "offMm": {
+    "n": 116,
+    "mean": 1.31,
+    "median": 1.22,
+    "greatest": 3.66
+   },
+   "shapeDeg": {
+    "n": 116,
+    "mean": 41.29,
+    "median": 43.04,
+    "greatest": 59.8
+   },
+   "hisDeg": {
+    "n": 116,
+    "mean": 41.02,
+    "median": 42.65,
+    "greatest": 59.62
+   },
+   "storedDeg": {
+    "n": 116,
+    "mean": 31.49,
+    "median": 32.73,
+    "greatest": 50.46
+   },
+   "heldDeg": {
+    "n": 116,
+    "mean": 13.64,
+    "median": 8.51,
+    "greatest": 86.02
+   },
+   "edgeStoredDeg": {
+    "n": 70,
+    "mean": 33.31,
+    "median": 35.92,
+    "greatest": 50.46
+   },
+   "insideStoredDeg": {
+    "n": 46,
+    "mean": 28.72,
+    "median": 29.27,
+    "greatest": 46.67
+   },
+   "edgeHeldDeg": {
+    "n": 70,
+    "mean": 12.61,
+    "median": 6.17,
+    "greatest": 86.02
+   },
+   "insideHeldDeg": {
+    "n": 46,
+    "mean": 15.2,
+    "median": 11.88,
+    "greatest": 58.64
+   }
+  },
+  {
+   "row": 5817,
+   "lump": false,
+   "points": [
+    7416,
+    4077,
+    4054
+   ],
+   "texels": 339,
+   "offMm": {
+    "n": 339,
+    "mean": 2.55,
+    "median": 2.66,
+    "greatest": 4.82
+   },
+   "shapeDeg": {
+    "n": 339,
+    "mean": 42.53,
+    "median": 36.45,
+    "greatest": 73.42
+   },
+   "hisDeg": {
+    "n": 339,
+    "mean": 42.6,
+    "median": 36.19,
+    "greatest": 74.31
+   },
+   "storedDeg": {
+    "n": 339,
+    "mean": 29.67,
+    "median": 24.12,
+    "greatest": 80.73
+   },
+   "heldDeg": {
+    "n": 339,
+    "mean": 29.5,
+    "median": 23.74,
+    "greatest": 103.96
+   },
+   "edgeStoredDeg": {
+    "n": 200,
+    "mean": 34.1,
+    "median": 28.2,
+    "greatest": 80.73
+   },
+   "insideStoredDeg": {
+    "n": 139,
+    "mean": 23.3,
+    "median": 16.96,
+    "greatest": 54.75
+   },
+   "edgeHeldDeg": {
+    "n": 200,
+    "mean": 24.33,
+    "median": 20.87,
+    "greatest": 103.96
+   },
+   "insideHeldDeg": {
+    "n": 139,
+    "mean": 36.93,
+    "median": 28.51,
+    "greatest": 101.76
+   }
+  },
+  {
+   "row": 5818,
+   "lump": false,
+   "points": [
+    7416,
+    4054,
+    7414
+   ],
+   "texels": 607,
+   "offMm": {
+    "n": 607,
+    "mean": 2.08,
+    "median": 2.11,
+    "greatest": 5.09
+   },
+   "shapeDeg": {
+    "n": 607,
+    "mean": 24.37,
+    "median": 19.89,
+    "greatest": 73.29
+   },
+   "hisDeg": {
+    "n": 607,
+    "mean": 24.29,
+    "median": 19.87,
+    "greatest": 73.23
+   },
+   "storedDeg": {
+    "n": 607,
+    "mean": 19.39,
+    "median": 16.83,
+    "greatest": 80.77
+   },
+   "heldDeg": {
+    "n": 607,
+    "mean": 13.4,
+    "median": 7.46,
+    "greatest": 84.6
+   },
+   "edgeStoredDeg": {
+    "n": 358,
+    "mean": 18.78,
+    "median": 17.03,
+    "greatest": 80.77
+   },
+   "insideStoredDeg": {
+    "n": 249,
+    "mean": 20.27,
+    "median": 16.02,
+    "greatest": 64.15
+   },
+   "edgeHeldDeg": {
+    "n": 358,
+    "mean": 13.57,
+    "median": 6.84,
+    "greatest": 84.6
+   },
+   "insideHeldDeg": {
+    "n": 249,
+    "mean": 13.16,
+    "median": 8.6,
+    "greatest": 59.01
+   }
+  },
+  {
+   "row": 5820,
+   "lump": false,
+   "points": [
+    7424,
+    7418,
+    7419
+   ],
+   "texels": 262,
+   "offMm": {
+    "n": 262,
+    "mean": 1.67,
+    "median": 1.37,
+    "greatest": 4.83
+   },
+   "shapeDeg": {
+    "n": 262,
+    "mean": 16.98,
+    "median": 14.28,
+    "greatest": 73.46
+   },
+   "hisDeg": {
+    "n": 262,
+    "mean": 16.89,
+    "median": 14.05,
+    "greatest": 76.08
+   },
+   "storedDeg": {
+    "n": 262,
+    "mean": 14.97,
+    "median": 12.75,
+    "greatest": 42.39
+   },
+   "heldDeg": {
+    "n": 262,
+    "mean": 8.43,
+    "median": 4.67,
+    "greatest": 89.01
+   },
+   "edgeStoredDeg": {
+    "n": 155,
+    "mean": 16.08,
+    "median": 13.85,
+    "greatest": 42.39
+   },
+   "insideStoredDeg": {
+    "n": 107,
+    "mean": 13.37,
+    "median": 11.56,
+    "greatest": 40.4
+   },
+   "edgeHeldDeg": {
+    "n": 155,
+    "mean": 11.19,
+    "median": 5.64,
+    "greatest": 89.01
+   },
+   "insideHeldDeg": {
+    "n": 107,
+    "mean": 4.43,
+    "median": 2.3,
+    "greatest": 19.09
+   }
+  },
+  {
+   "row": 5832,
+   "lump": false,
+   "points": [
+    7432,
+    7433,
+    7436
+   ],
+   "texels": 88,
+   "offMm": {
+    "n": 88,
+    "mean": 0.42,
+    "median": 0.34,
+    "greatest": 0.95
+   },
+   "shapeDeg": {
+    "n": 88,
+    "mean": 30.27,
+    "median": 26.64,
+    "greatest": 74.09
+   },
+   "hisDeg": {
+    "n": 88,
+    "mean": 30.23,
+    "median": 26.63,
+    "greatest": 74.39
+   },
+   "storedDeg": {
+    "n": 88,
+    "mean": 17.84,
+    "median": 10.87,
+    "greatest": 62.09
+   },
+   "heldDeg": {
+    "n": 88,
+    "mean": 28.53,
+    "median": 26.43,
+    "greatest": 65.31
+   },
+   "edgeStoredDeg": {
+    "n": 52,
+    "mean": 20.71,
+    "median": 13.77,
+    "greatest": 62.09
+   },
+   "insideStoredDeg": {
+    "n": 36,
+    "mean": 13.7,
+    "median": 9.7,
+    "greatest": 38.61
+   },
+   "edgeHeldDeg": {
+    "n": 52,
+    "mean": 26.23,
+    "median": 21.12,
+    "greatest": 65.31
+   },
+   "insideHeldDeg": {
+    "n": 36,
+    "mean": 31.85,
+    "median": 32.14,
+    "greatest": 64.44
+   }
+  },
+  {
+   "row": 5834,
+   "lump": false,
+   "points": [
+    7433,
+    7434,
+    7437
+   ],
+   "texels": 150,
+   "offMm": {
+    "n": 150,
+    "mean": 0.94,
+    "median": 0.94,
+    "greatest": 1.66
+   },
+   "shapeDeg": {
+    "n": 150,
+    "mean": 19.42,
+    "median": 14.44,
+    "greatest": 79.74
+   },
+   "hisDeg": {
+    "n": 150,
+    "mean": 19.47,
+    "median": 14.74,
+    "greatest": 80.06
+   },
+   "storedDeg": {
+    "n": 150,
+    "mean": 20.78,
+    "median": 16.4,
+    "greatest": 73.39
+   },
+   "heldDeg": {
+    "n": 150,
+    "mean": 21.42,
+    "median": 17.75,
+    "greatest": 67.16
+   },
+   "edgeStoredDeg": {
+    "n": 90,
+    "mean": 24.37,
+    "median": 20.75,
+    "greatest": 73.39
+   },
+   "insideStoredDeg": {
+    "n": 60,
+    "mean": 15.41,
+    "median": 11.88,
+    "greatest": 53.35
+   },
+   "edgeHeldDeg": {
+    "n": 90,
+    "mean": 17.85,
+    "median": 10.48,
+    "greatest": 67.16
+   },
+   "insideHeldDeg": {
+    "n": 60,
+    "mean": 26.77,
+    "median": 22.66,
+    "greatest": 65.3
+   }
+  },
+  {
+   "row": 5860,
+   "lump": false,
+   "points": [
+    7416,
+    7415,
+    4077
+   ],
+   "texels": 420,
+   "offMm": {
+    "n": 420,
+    "mean": 1.66,
+    "median": 1.61,
+    "greatest": 3.7
+   },
+   "shapeDeg": {
+    "n": 420,
+    "mean": 38.94,
+    "median": 27.1,
+    "greatest": 77.44
+   },
+   "hisDeg": {
+    "n": 420,
+    "mean": 39.13,
+    "median": 26.88,
+    "greatest": 77.52
+   },
+   "storedDeg": {
+    "n": 420,
+    "mean": 27.25,
+    "median": 25.03,
+    "greatest": 68.17
+   },
+   "heldDeg": {
+    "n": 420,
+    "mean": 24.06,
+    "median": 8.46,
+    "greatest": 109.49
+   },
+   "edgeStoredDeg": {
+    "n": 245,
+    "mean": 29.06,
+    "median": 27.35,
+    "greatest": 68.17
+   },
+   "insideStoredDeg": {
+    "n": 175,
+    "mean": 24.72,
+    "median": 23.49,
+    "greatest": 45.48
+   },
+   "edgeHeldDeg": {
+    "n": 245,
+    "mean": 26.27,
+    "median": 17.89,
+    "greatest": 109.49
+   },
+   "insideHeldDeg": {
+    "n": 175,
+    "mean": 20.97,
+    "median": 4.87,
+    "greatest": 108.01
+   }
+  },
+  {
+   "row": 5890,
+   "lump": false,
+   "points": [
+    7409,
+    4164,
+    4136
+   ],
+   "texels": 522,
+   "offMm": {
+    "n": 522,
+    "mean": 1.26,
+    "median": 1.24,
+    "greatest": 3.39
+   },
+   "shapeDeg": {
+    "n": 522,
+    "mean": 40.09,
+    "median": 31.17,
+    "greatest": 72.98
+   },
+   "hisDeg": {
+    "n": 522,
+    "mean": 40.28,
+    "median": 30.89,
+    "greatest": 74.87
+   },
+   "storedDeg": {
+    "n": 522,
+    "mean": 23.01,
+    "median": 25.76,
+    "greatest": 64.71
+   },
+   "heldDeg": {
+    "n": 522,
+    "mean": 22.82,
+    "median": 5.93,
+    "greatest": 102.44
+   },
+   "edgeStoredDeg": {
+    "n": 308,
+    "mean": 21.19,
+    "median": 25.13,
+    "greatest": 64.71
+   },
+   "insideStoredDeg": {
+    "n": 214,
+    "mean": 25.63,
+    "median": 26.19,
+    "greatest": 63.22
+   },
+   "edgeHeldDeg": {
+    "n": 308,
+    "mean": 28.19,
+    "median": 16.52,
+    "greatest": 99.15
+   },
+   "insideHeldDeg": {
+    "n": 214,
+    "mean": 15.1,
+    "median": 3.09,
+    "greatest": 102.44
+   }
+  },
+  {
+   "row": 5960,
+   "lump": false,
+   "points": [
+    4164,
+    7411,
+    4199
+   ],
+   "texels": 322,
+   "offMm": {
+    "n": 322,
+    "mean": 1.06,
+    "median": 1.08,
+    "greatest": 2.0
+   },
+   "shapeDeg": {
+    "n": 322,
+    "mean": 30.91,
+    "median": 28.22,
+    "greatest": 60.98
+   },
+   "hisDeg": {
+    "n": 322,
+    "mean": 32.29,
+    "median": 28.1,
+    "greatest": 82.32
+   },
+   "storedDeg": {
+    "n": 322,
+    "mean": 20.87,
+    "median": 21.18,
+    "greatest": 57.41
+   },
+   "heldDeg": {
+    "n": 322,
+    "mean": 17.29,
+    "median": 8.19,
+    "greatest": 82.9
+   },
+   "edgeStoredDeg": {
+    "n": 190,
+    "mean": 20.87,
+    "median": 20.92,
+    "greatest": 57.41
+   },
+   "insideStoredDeg": {
+    "n": 132,
+    "mean": 20.88,
+    "median": 21.6,
+    "greatest": 41.32
+   },
+   "edgeHeldDeg": {
+    "n": 190,
+    "mean": 24.34,
+    "median": 13.76,
+    "greatest": 82.9
+   },
+   "insideHeldDeg": {
+    "n": 132,
+    "mean": 7.14,
+    "median": 4.03,
+    "greatest": 43.43
+   }
+  },
+  {
+   "row": 6013,
+   "lump": false,
+   "points": [
+    7412,
+    7410,
+    4199
+   ],
+   "texels": 155,
+   "offMm": {
+    "n": 155,
+    "mean": 0.74,
+    "median": 0.67,
+    "greatest": 1.83
+   },
+   "shapeDeg": {
+    "n": 155,
+    "mean": 29.45,
+    "median": 25.22,
+    "greatest": 54.44
+   },
+   "hisDeg": {
+    "n": 155,
+    "mean": 34.61,
+    "median": 25.99,
+    "greatest": 90.08
+   },
+   "storedDeg": {
+    "n": 155,
+    "mean": 21.58,
+    "median": 22.52,
+    "greatest": 46.56
+   },
+   "heldDeg": {
+    "n": 155,
+    "mean": 18.27,
+    "median": 4.13,
+    "greatest": 94.3
+   },
+   "edgeStoredDeg": {
+    "n": 92,
+    "mean": 21.03,
+    "median": 22.85,
+    "greatest": 46.56
+   },
+   "insideStoredDeg": {
+    "n": 63,
+    "mean": 22.39,
+    "median": 22.26,
+    "greatest": 43.08
+   },
+   "edgeHeldDeg": {
+    "n": 92,
+    "mean": 26.36,
+    "median": 13.76,
+    "greatest": 94.3
+   },
+   "insideHeldDeg": {
+    "n": 63,
+    "mean": 6.45,
+    "median": 2.87,
+    "greatest": 44.83
+   }
+  },
+  {
+   "row": 6014,
+   "lump": false,
+   "points": [
+    7412,
+    4199,
+    7411
+   ],
+   "texels": 234,
+   "offMm": {
+    "n": 234,
+    "mean": 0.8,
+    "median": 0.79,
+    "greatest": 1.86
+   },
+   "shapeDeg": {
+    "n": 234,
+    "mean": 19.06,
+    "median": 18.54,
+    "greatest": 53.87
+   },
+   "hisDeg": {
+    "n": 234,
+    "mean": 19.3,
+    "median": 18.64,
+    "greatest": 68.17
+   },
+   "storedDeg": {
+    "n": 234,
+    "mean": 13.71,
+    "median": 11.09,
+    "greatest": 36.83
+   },
+   "heldDeg": {
+    "n": 234,
+    "mean": 7.95,
+    "median": 5.55,
+    "greatest": 67.87
+   },
+   "edgeStoredDeg": {
+    "n": 138,
+    "mean": 14.1,
+    "median": 10.93,
+    "greatest": 36.83
+   },
+   "insideStoredDeg": {
+    "n": 96,
+    "mean": 13.15,
+    "median": 11.6,
+    "greatest": 31.65
+   },
+   "edgeHeldDeg": {
+    "n": 138,
+    "mean": 8.93,
+    "median": 6.5,
+    "greatest": 67.87
+   },
+   "insideHeldDeg": {
+    "n": 96,
+    "mean": 6.55,
+    "median": 4.47,
+    "greatest": 25.17
+   }
+  },
+  {
+   "row": 6017,
+   "lump": false,
+   "points": [
+    7410,
+    7412,
+    7413
+   ],
+   "texels": 79,
+   "offMm": {
+    "n": 79,
+    "mean": 1.04,
+    "median": 1.0,
+    "greatest": 2.02
+   },
+   "shapeDeg": {
+    "n": 79,
+    "mean": 23.42,
+    "median": 20.56,
+    "greatest": 55.82
+   },
+   "hisDeg": {
+    "n": 79,
+    "mean": 26.0,
+    "median": 21.04,
+    "greatest": 80.32
+   },
+   "storedDeg": {
+    "n": 79,
+    "mean": 20.78,
+    "median": 18.32,
+    "greatest": 48.44
+   },
+   "heldDeg": {
+    "n": 79,
+    "mean": 9.23,
+    "median": 5.35,
+    "greatest": 51.98
+   },
+   "edgeStoredDeg": {
+    "n": 44,
+    "mean": 21.12,
+    "median": 20.14,
+    "greatest": 48.44
+   },
+   "insideStoredDeg": {
+    "n": 35,
+    "mean": 20.35,
+    "median": 17.29,
+    "greatest": 40.25
+   },
+   "edgeHeldDeg": {
+    "n": 44,
+    "mean": 11.6,
+    "median": 7.38,
+    "greatest": 51.98
+   },
+   "insideHeldDeg": {
+    "n": 35,
+    "mean": 6.23,
+    "median": 2.87,
+    "greatest": 30.63
+   }
+  },
+  {
+   "row": 6039,
+   "lump": false,
+   "points": [
+    7407,
+    4258,
+    7408
+   ],
+   "texels": 166,
+   "offMm": {
+    "n": 166,
+    "mean": 1.87,
+    "median": 1.63,
+    "greatest": 5.3
+   },
+   "shapeDeg": {
+    "n": 166,
+    "mean": 27.41,
+    "median": 27.01,
+    "greatest": 52.42
+   },
+   "hisDeg": {
+    "n": 166,
+    "mean": 27.92,
+    "median": 27.34,
+    "greatest": 52.56
+   },
+   "storedDeg": {
+    "n": 166,
+    "mean": 19.09,
+    "median": 17.97,
+    "greatest": 39.5
+   },
+   "heldDeg": {
+    "n": 166,
+    "mean": 14.1,
+    "median": 12.03,
+    "greatest": 41.79
+   },
+   "edgeStoredDeg": {
+    "n": 98,
+    "mean": 18.93,
+    "median": 18.38,
+    "greatest": 35.2
+   },
+   "insideStoredDeg": {
+    "n": 68,
+    "mean": 19.32,
+    "median": 17.38,
+    "greatest": 39.5
+   },
+   "edgeHeldDeg": {
+    "n": 98,
+    "mean": 13.66,
+    "median": 11.37,
+    "greatest": 41.79
+   },
+   "insideHeldDeg": {
+    "n": 68,
+    "mean": 14.73,
+    "median": 13.43,
+    "greatest": 37.68
+   }
+  },
+  {
+   "row": 6040,
+   "lump": false,
+   "points": [
+    4258,
+    4259,
+    7408
+   ],
+   "texels": 217,
+   "offMm": {
+    "n": 217,
+    "mean": 2.7,
+    "median": 2.66,
+    "greatest": 5.33
+   },
+   "shapeDeg": {
+    "n": 217,
+    "mean": 27.78,
+    "median": 28.87,
+    "greatest": 51.48
+   },
+   "hisDeg": {
+    "n": 217,
+    "mean": 28.48,
+    "median": 29.89,
+    "greatest": 51.62
+   },
+   "storedDeg": {
+    "n": 217,
+    "mean": 26.79,
+    "median": 26.97,
+    "greatest": 45.92
+   },
+   "heldDeg": {
+    "n": 217,
+    "mean": 11.99,
+    "median": 10.42,
+    "greatest": 42.75
+   },
+   "edgeStoredDeg": {
+    "n": 127,
+    "mean": 26.71,
+    "median": 26.66,
+    "greatest": 45.92
+   },
+   "insideStoredDeg": {
+    "n": 90,
+    "mean": 26.9,
+    "median": 27.35,
+    "greatest": 42.96
+   },
+   "edgeHeldDeg": {
+    "n": 127,
+    "mean": 12.33,
+    "median": 10.79,
+    "greatest": 42.75
+   },
+   "insideHeldDeg": {
+    "n": 90,
+    "mean": 11.5,
+    "median": 9.28,
+    "greatest": 30.23
+   }
+  }
+ ]
+}
