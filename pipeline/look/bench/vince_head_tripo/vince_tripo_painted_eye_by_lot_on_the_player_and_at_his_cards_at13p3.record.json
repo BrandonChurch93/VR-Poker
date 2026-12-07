@@ -1,0 +1,267 @@
+{
+ "picture": "pipeline/look/bench/vince_head_tripo/vince_tripo_painted_eye_by_lot_on_the_player_and_at_his_cards_at13p3.jpg",
+ "commit": "138bdeccbadb97a7b3f13af499be8271463dd1c5",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "cells": "each row: the lettered cell is his file as it came, standing where the built head stands at that tick, drawn by the page's own draw (cards_cells.mjs --raw); the two numbered cells are the two pairs below in an order drawn by lot for that row; the key is with the lead alone and in no record",
+ "rows": [
+  {
+   "row": 1,
+   "hisFilesCell": "A",
+   "theTwoByLot": [
+    "1",
+    "2"
+   ],
+   "tier": "film",
+   "held": "on the player",
+   "uprightDeg": 13.3,
+   "tick": 4868,
+   "presetStartsAtTick": 4308,
+   "hisLook": {
+    "lookAt": "You",
+    "lookPoint": [
+     0,
+     1.2,
+     0.9
+    ],
+    "lookSince": 4824,
+    "action": "idle",
+    "cards": "held",
+    "tells": []
+   },
+   "shapesOnTheHeadsSkinInBothNumberedCells": {
+    "eyeBlinkLeft": 0.0527,
+    "eyeLookDownLeft": 0.0882,
+    "eyeLookInLeft": 0.2411,
+    "eyeBlinkRight": 0.0527,
+    "eyeLookDownRight": 0.0882,
+    "eyeLookOutRight": 0.0666,
+    "cheekSquintLeft": 0.0084
+   },
+   "blinkStandsInIt": false,
+   "eyeBlinkOnTheSkinInTheThreeCells": [
+    0.0527,
+    0.0527,
+    0.0527
+   ],
+   "stillPx": 1920,
+   "boxOfTheStillPx": [
+    243,
+    656,
+    1559,
+    1254
+   ],
+   "pxBetweenTheBallsMiddles": 730.6,
+   "cellPxAStillPx": 1.003,
+   "hisFileStandsIn": {
+    "points": 2531473,
+    "triangles": 4999726,
+    "parent": "vince_head"
+   }
+  },
+  {
+   "row": 2,
+   "hisFilesCell": "B",
+   "theTwoByLot": [
+    "3",
+    "4"
+   ],
+   "tier": "film",
+   "held": "at his cards",
+   "uprightDeg": 13.3,
+   "tick": 4980,
+   "presetStartsAtTick": 4308,
+   "hisLook": {
+    "lookAt": "cards",
+    "lookPoint": [
+     -0.499,
+     0.865,
+     0
+    ],
+    "lookSince": 4908,
+    "action": "idle",
+    "cards": "held",
+    "tells": []
+   },
+   "shapesOnTheHeadsSkinInBothNumberedCells": {
+    "eyeLookDownLeft": 0.45,
+    "eyeLookInLeft": 0.1317,
+    "eyeLookDownRight": 0.45,
+    "eyeLookInRight": 0.3287
+   },
+   "blinkStandsInIt": false,
+   "eyeBlinkOnTheSkinInTheThreeCells": [
+    0,
+    0,
+    0
+   ],
+   "stillPx": 1920,
+   "boxOfTheStillPx": [
+    201,
+    608,
+    1388,
+    1148
+   ],
+   "pxBetweenTheBallsMiddles": 456.7,
+   "cellPxAStillPx": 1.112,
+   "hisFileStandsIn": {
+    "points": 2531473,
+    "triangles": 4999726,
+    "parent": "vince_head"
+   }
+  },
+  {
+   "row": 3,
+   "hisFilesCell": "C",
+   "theTwoByLot": [
+    "5",
+    "6"
+   ],
+   "tier": "rough",
+   "held": "on the player",
+   "uprightDeg": 13.3,
+   "tick": 4868,
+   "presetStartsAtTick": 4308,
+   "hisLook": {
+    "lookAt": "You",
+    "lookPoint": [
+     0,
+     1.2,
+     0.9
+    ],
+    "lookSince": 4824,
+    "action": "idle",
+    "cards": "held",
+    "tells": []
+   },
+   "shapesOnTheHeadsSkinInBothNumberedCells": {
+    "eyeBlinkLeft": 0.0527,
+    "eyeLookDownLeft": 0.0882,
+    "eyeLookInLeft": 0.2411,
+    "eyeBlinkRight": 0.0527,
+    "eyeLookDownRight": 0.0882,
+    "eyeLookOutRight": 0.0666,
+    "cheekSquintLeft": 0.0084
+   },
+   "blinkStandsInIt": false,
+   "eyeBlinkOnTheSkinInTheThreeCells": [
+    0.0527,
+    0.0527,
+    0.0527
+   ],
+   "stillPx": 1920,
+   "boxOfTheStillPx": [
+    243,
+    656,
+    1559,
+    1254
+   ],
+   "pxBetweenTheBallsMiddles": 730.6,
+   "cellPxAStillPx": 1.003,
+   "hisFileStandsIn": {
+    "points": 2531473,
+    "triangles": 4999726,
+    "parent": "vince_head"
+   }
+  },
+  {
+   "row": 4,
+   "hisFilesCell": "D",
+   "theTwoByLot": [
+    "7",
+    "8"
+   ],
+   "tier": "rough",
+   "held": "at his cards",
+   "uprightDeg": 13.3,
+   "tick": 4980,
+   "presetStartsAtTick": 4308,
+   "hisLook": {
+    "lookAt": "cards",
+    "lookPoint": [
+     -0.499,
+     0.865,
+     0
+    ],
+    "lookSince": 4908,
+    "action": "idle",
+    "cards": "held",
+    "tells": []
+   },
+   "shapesOnTheHeadsSkinInBothNumberedCells": {
+    "eyeLookDownLeft": 0.45,
+    "eyeLookInLeft": 0.1317,
+    "eyeLookDownRight": 0.45,
+    "eyeLookInRight": 0.3287
+   },
+   "blinkStandsInIt": false,
+   "eyeBlinkOnTheSkinInTheThreeCells": [
+    0,
+    0,
+    0
+   ],
+   "stillPx": 1920,
+   "boxOfTheStillPx": [
+    201,
+    608,
+    1388,
+    1148
+   ],
+   "pxBetweenTheBallsMiddles": 456.7,
+   "cellPxAStillPx": 1.112,
+   "hisFileStandsIn": {
+    "points": 2531473,
+    "triangles": 4999726,
+    "parent": "vince_head"
+   }
+  }
+ ],
+ "hisFile": {
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+  "inTheTree": false
+ },
+ "theTwoPairsByLot": [
+  {
+   "commit": "c6730e3f90d91e9ad46af777a87c7090f3388fb2",
+   "pipeline/heads/vince/tripo/built/vince-head.film.glb": "6c33a267b7ef43a46d213b40e9aa38a3f06fc8a9",
+   "pipeline/heads/vince/tripo/built/vince-head.rough.glb": "c561acd530d39be3ff5596eedb0e16fec4598218"
+  },
+  {
+   "commit": "138bdeccbadb97a7b3f13af499be8271463dd1c5",
+   "pipeline/heads/vince/tripo/built/vince-head.film.glb": "568cebed3d8b6ed51832693b01c1e4d3fdc68cc8",
+   "pipeline/heads/vince/tripo/built/vince-head.rough.glb": "d4322c2ae5cf32ad3e614ec5fe364529a14d57f3"
+  }
+ ],
+ "thePairIsHeldAt": "pipeline/heads/vince/tripo/built/",
+ "theOldHead": {
+  "heldAt": "public/assets/men/",
+  "public/assets/men/vince-head.film.glb": "4810ec7ffe74ba2adf509117648e8bce085217aa",
+  "public/assets/men/vince-head.rough.glb": "b0ede468a8eff56dc4aca65e168e21c111056300"
+ },
+ "theTicksRun": "the page's own clock, hand.deal, seed 2, from the preset's start to each row's tick; no shape set and no ball turned by this tool",
+ "blinkStandsInIt": false,
+ "notAsAsked": [],
+ "camera": {
+  "placeM": [
+   0,
+   1.32,
+   0.9
+  ],
+  "aimInHeadM": [
+   0,
+   -0.002,
+   0.03
+  ],
+  "uprightDeg": 13.3,
+  "pxOfAStill": 1920,
+  "box": "disc_lot.json's boxInBallGaps for the row (1.8 held on the player, 2.6 at his cards) times the px between the two balls' middles wide, about the point midway between them, 1320 by 600 px a cell (Lanczos; each row's cellPxAStillPx says how many px of a cell stand for one of its still)"
+ },
+ "theHeadsCommitDrawnOn": "06199b4e5f4381e22c0ea5642d7374509c2456ea",
+ "game": {
+  "scratchWorktreeCommit": "06199b4e5f4381e22c0ea5642d7374509c2456ea",
+  "scratchWorktreeChanged": [
+   "M public/assets/men/vince-head.film.glb",
+   " M public/assets/men/vince-head.rough.glb"
+  ]
+ }
+}
