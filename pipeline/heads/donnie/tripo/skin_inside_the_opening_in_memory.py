@@ -16,7 +16,7 @@ WHAT IT IS NOT: the committed reading. box_px_what.py on a traced still is; this
 (--against WHAT.json says whether the count, the groups' boxes and every px's kind agree). It reads no colour, so it says nothing of
 black, dark, pale or lit px. It changes nothing and judges nothing.
 As a module: count(head, others, own, rec, box, ...) takes the head draw's points at rest (mm), its rows and its shapes' moves (mm), so
-a trial can change them in memory before any file is written.
+a trial can change them in memory before any file is written; count.last then holds each px's triangles for the trial's own questions.
 """
 import argparse, collections, hashlib, json, os, sys
 import numpy as np
@@ -95,6 +95,7 @@ def count(head, others, own, rec, box, run=10, piece=3, near=5.0):
             d = to(o); got = meet(Q, nQ, o, -d, (nQ @ d > 0) & (rows < own) & ~inpair)
             if got and got[0] <= near: mine.update(p_); break
     kind = np.empty((H, Wd), object); rowat = np.full((H, Wd), -1)
+    count.last = dict(drawn=drawn, behind=behind, draws=[d_[0] for d_ in draws], Q=Q, under=under, mine=mine, inpair=inpair, eye=eye)   # for a trial's own questions; not read here
     for (xx, yy), dr in drawn.items():
         if dr is None: kind[yy, xx] = 'no triangle'; continue
         if dr[1] != 0: kind[yy, xx] = 'another draw: ' + draws[dr[1]][0]; continue
