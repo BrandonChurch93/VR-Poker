@@ -68,15 +68,15 @@ export const MEN_SKIN_GRADE: Readonly<Record<"sal" | "vince" | "donnie", MenSkin
   sal: {
     grade: [1.56, 1.82, 1.72],
     roughMin: 0.96,
-    feltStrength: 0.30,
+    feltStrength: 0.19,
     feltLo: -0.24,
     feltHi: 0.52,
     shadowHi: 0.30,
     shadowLo: 0.02,
     downCap: 0.0,
     pitchFade: 0.0,
-    crownSoftCap: 0.28,
-    mouthBox: [0.0, -0.078, 0.048, 0.058, 0.022, 0.075],
+    crownSoftCap: 0.08,
+    mouthBox: [0.0, -0.098, 0.048, 0.058, 0.016, 0.075],
   },
   vince: {
     grade: [0.54, 0.76, 0.86],
@@ -756,9 +756,8 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
       const [ux, uz] = SEAT_DIRECTIONS[seat];
       const swingGain = menSwingGain(now.bulb, now.pivot, seat, menCfg.swing);
       const seatScale = now.lamp * menCfg.seats[seat] * swingGain;
-      const topSeatScale = seat === "sal" ? 0 : seatScale;
-      placeMenSpot(men[seat].top, menCfg.top, restX, restY, restZ, ux, uz, topSeatScale);
-      men[seat].top.castShadow = menCast && topSeatScale > 0;
+      placeMenSpot(men[seat].top, menCfg.top, restX, restY, restZ, ux, uz, seatScale);
+      men[seat].top.castShadow = menCast;
       placeMenSpot(men[seat].fill, menCfg.fill, restX, restY, restZ, ux, uz, seatScale);
     }
     const neonReachLit = typeof (g.neon as { reachWhenLitM?: number }).reachWhenLitM === "number"
@@ -945,7 +944,12 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
           const [gr, gg, gb] = skinSpec.grade;
           const [mcx, mcy, mcz, mrx, mry, mrz] = skinSpec.mouthBox;
           const salRimOn = !SAL_RIM_OFF && mat.name === "clay_head.004";
-          const wrapBase = !DONNIE_WRAP_OFF && manKey === "donnie" ? (HEAD_WRAP_BY_MAT.donnie_clay_face ?? 0) : 0;
+          const wrapBase =
+            !DONNIE_WRAP_OFF && manKey === "donnie"
+              ? (HEAD_WRAP_BY_MAT.donnie_clay_face ?? 0)
+              : manKey === "sal"
+                ? 0.65
+                : 0;
           const donnieHairMaskOn = !DONNIE_HAIR_OFF && manKey === "donnie";
           const skinGradeOn = !MEN_GRADE_OFF;
           const prevCompile = mat.onBeforeCompile;
@@ -978,7 +982,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
             shader.vertexShader = vs;
             const crownSnippet =
               skinGradeOn && skinSpec.crownSoftCap > 0
-                ? `\n  {\n    float crUp = smoothstep(-0.08, 0.24, hfN.y);\n    vec3 crTot = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;\n    float crY = dot(crTot, vec3(0.2126, 0.7152, 0.0722));\n    if (crUp > 0.001 && crY > 0.30) {\n      float crEx = crY - 0.30;\n      float crNew = 0.30 + (crEx * ${skinSpec.crownSoftCap.toFixed(4)}) / (${skinSpec.crownSoftCap.toFixed(4)} + crEx);\n      float crScale = mix(1.0, crNew / max(crY, 0.0001), crUp);\n      reflectedLight.directDiffuse *= crScale;\n      reflectedLight.indirectDiffuse *= crScale;\n    }\n  }`
+                ? `\n  {\n    float crUp = smoothstep(-0.08, 0.24, hfN.y);\n    vec3 crTot = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;\n    float crY = dot(crTot, vec3(0.2126, 0.7152, 0.0722));\n    if (crUp > 0.001 && crY > 0.11) {\n      float crEx = crY - 0.11;\n      float crNew = 0.11 + (crEx * ${skinSpec.crownSoftCap.toFixed(4)}) / (${skinSpec.crownSoftCap.toFixed(4)} + crEx);\n      float crScale = mix(1.0, crNew / max(crY, 0.0001), crUp);\n      reflectedLight.directDiffuse *= crScale;\n      reflectedLight.indirectDiffuse *= crScale;\n    }\n  }`
                 : "";
             const rimSnippet = salRimOn
               ? `\n  {\n    float srDir = smoothstep(0.42, 0.85, dot(hfN, normalize(vec3(0.95, 0.04, 0.22))));\n    float srFres = pow(1.0 - clamp(abs(normal.z), 0.0, 1.0), 3.5);\n    float srUp = smoothstep(-0.45, 0.10, hfN.y);\n    float srSide = smoothstep(0.056, 0.086, vHeadFeltWorldPos.x - vHeadOriginWorldX);\n    reflectedLight.indirectDiffuse += uSalRimColor * (srDir * srFres * srUp * srSide * 2.55);\n  }`
