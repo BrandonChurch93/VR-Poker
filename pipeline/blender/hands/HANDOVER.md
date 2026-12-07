@@ -164,3 +164,42 @@ with an odd count (121) the normal picture's PNG grows from 1.01 MB to 1.48 MB o
   (at most 1.8 px at scale 0.64), the width's is a guard (at most 6.9 px), the lum is not bound.
   With the sign turned, tried from the seat (not a proof): fall 2.8, 6.3 (film left, right), 4.8, 7.7 (rough);
   width 8.0, 4.5, 7.0, 3.0; fold rows as they stood (hollows 4 / 3 film, long creases 2 / 2).
+- 1:45 PM Dec 7. Pass 54 (the sign): code d84eae87, merge bd4a6de4 (the join's 0d91cf4e + d84eae87, on
+  agent/hands-on-next21-w), proofs 618245a9 (hands_pass54: the seat at rest and the watch brought up, both tiers).
+  The hands' group with both projects on the merge: 69 of 69 files, 475 of 475. The sheet by lot c54_sign.png and
+  its key went to the lead at 1:31 PM; NOTHING is named to the joiner before the readers answer. If the readers
+  choose "before" for the clay, turn the clay's HEIGHT picture, not the writer.
+  The hem after the sign (film left, right, rough left, right): fall 2.8, 6.3, 4.8, 7.7 px (bar 1.8); width 8.0,
+  4.5, 7.0, 3.0 (guard 6.9, the left sleeves over it).
+- The hem's tool, pipeline/blender/hands/hem_flat.py (in the repo, NOT yet applied to the standing files and not
+  called by build_hands.py; the block to put after add_shine_to_glb and its test wait in /tmp/wp/p56/keep/). Tried in
+  memory from the seat on pass 54's files: fall 3.4, 3.1, 2.2, 2.6 px; width 5.0, 2.0, 5.5, 0.0; lowest lum 78, 81,
+  43, 76. Still failing the fall's bar; on the right sleeves the dark line nearly goes. Sheet c55_hem.png went to
+  the lead at 1:45 PM. What still differs: the copy has a step and one dark line; ours has a light band under the
+  line because the height picture there is a groove whose rising wall now faces the lamp. Next: the height picture
+  at the hem as a step, the shade's edge on the cuff's side sharper.
+- 1:58 PM Dec 7, the hem, tried in memory (build_hands.py in the working tree holds TRIAL numbers read from the
+  environment; none is committed). With the rings flat the LEFT sleeves' profile across the hem has the copy's shape
+  (rough left: 87 to 44 in 3 px, then a slow rise; H5 at 0.64: 87 to 33). The height's groove out and a narrow fall
+  at the step's foot in the normal picture (HEM_FOOT_FALL 0.5 over v 0.1958 to 0.1990) bring the left lines to
+  71 (film) and 33 (rough). The RIGHT sleeves' line stays light (86, 72) whatever the pictures hold: MEASURED on the
+  right film mesh, the sleeve swells back out under the hem (the foot's ring 41.0 mm from the arm's line, 42.3 at
+  13 mm on, 43.1 to 46.4 at 21 mm on, the hem's own top 43.2 to 44.5), and from the seat that swell hides the
+  corner at the foot where the view grazes the cloth. Next trial: the sleeve held under a rising line from the
+  foot (SLEEVE_UNDER_HEM_SLOPE) for the first 30 to 60 mm; the fold rows are read again on it.
+
+## 2:13 PM MT, Dec 7: B2816 (1), four things not held after a scripted take (in work)
+
+MEASURED on the merge bd4a6de4 (wt2), night.later, seed 1987, a probe row that plays `{do:"take"}` then `{do:"rest"}`:
+- glass.You (left hand, right hand), a bought glass, a bought camera, a bought ball: held 0 ticks, hold asked on 432 to 452 ticks,
+  scripted.skipped empty. A bought lighter: held 433 ticks.
+- The grip table gives all of them "fist" (glass by the wrapped grip, reach "side"; camera, ball, lighter generic, reach "over").
+- At the first tick of the ask the palm point is 0.103 to 0.194 m from the thing's middle (reach 0.060 to 0.164 m against
+  grabReachM 0.042) with the wrist where the script asked it: the thing is no longer where it stood. The glass had moved
+  14 to 21 mm 11 to 13 ticks before the ask; at the end glass 72 to 158 mm, camera 138 mm, ball 207 mm from where it stood.
+- CAUSE (MEASURED by a trial not committed): the script's way to the grasp is one straight reach with an arc of 20 mm plus
+  10 to 18% of its length, so the open hand's solid sweeps into a thing that stands. With the grasp come to from 0.14 m
+  over it (the `from` of scripted.ts `take`, never passed today) the same six takes hold 414 to 435 ticks and the thing has
+  not moved 1 mm before the hold. Not the grip table, not the size against the span, not the table's hand-off.
+- Next: the row first (tests/hands.take-standing.test.ts), then the mend in src/hands/sources/scripted.ts, the roll's,
+  the keys' and the stacks' takes left as they are (the player's script's ticks).
