@@ -1,0 +1,1046 @@
+{
+ "what": "Trials for the pale rim at the hair's foot (B2571 (6)), read by pale_rim_at_the_hairs_foot.py on both drawers. NOT LANDED and named to no one: no head file in git holds them. Each trial writes texels of the rough tier's normal picture only (rim_texels_trial.py); no point, row, stored normal, paint or other draw differs.",
+ "bar": "the row in shapes.test.mjs: rim less skin at least 0.90 of his file's on each drawer (my own bar, the lead's to move)",
+ "headFile": {
+  "sha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+  "bytes": 3542804,
+  "reading": "pale_rim_at_the_hairs_foot_26_3.json",
+  "oursAgainstHisAtTheSamePlace": {
+   "says": "each skin texel of ours within 4.0 mm of our hair-painted texels: the angle between the normal it draws and the mean of the normals his file draws on his SKIN samples within half a texel of ours (0.342 mm) of its place in the head's frame. Texels with none of his skin samples that near (his hair stands there) are left out and counted",
+   "texels": 456,
+   "withHisSkinThatNear": 94,
+   "degFromHis": {
+    "mean": 16.0,
+    "middle": 5.3,
+    "most": 78.2
+   },
+   "byBand": [
+    {
+     "mmOutOfOurHairsEdge": [
+      0.5,
+      0.75
+     ],
+     "texels": 6,
+     "degFromHis": {
+      "mean": 44.1,
+      "middle": 46.7,
+      "most": 68.4
+     }
+    },
+    {
+     "mmOutOfOurHairsEdge": [
+      0.75,
+      1.0
+     ],
+     "texels": 3,
+     "degFromHis": {
+      "mean": 26.0,
+      "middle": 15.0,
+      "most": 56.9
+     }
+    },
+    {
+     "mmOutOfOurHairsEdge": [
+      1.0,
+      1.25
+     ],
+     "texels": 1,
+     "degFromHis": {
+      "mean": 78.2,
+      "middle": 78.2,
+      "most": 78.2
+     }
+    },
+    {
+     "mmOutOfOurHairsEdge": [
+      1.25,
+      1.5
+     ],
+     "texels": 12,
+     "degFromHis": {
+      "mean": 27.7,
+      "middle": 16.6,
+      "most": 67.6
+     }
+    },
+    {
+     "mmOutOfOurHairsEdge": [
+      1.5,
+      2.0
+     ],
+     "texels": 12,
+     "degFromHis": {
+      "mean": 27.1,
+      "middle": 19.5,
+      "most": 55.5
+     }
+    },
+    {
+     "mmOutOfOurHairsEdge": [
+      2.0,
+      3.0
+     ],
+     "texels": 30,
+     "degFromHis": {
+      "mean": 12.4,
+      "middle": 5.0,
+      "most": 46.2
+     }
+    },
+    {
+     "mmOutOfOurHairsEdge": [
+      3.0,
+      4.0
+     ],
+     "texels": 30,
+     "degFromHis": {
+      "mean": 1.8,
+      "middle": 0.9,
+      "most": 21.6
+     }
+    }
+   ]
+  }
+ },
+ "trials": {
+  "rm1": {
+   "says": "rim_texels_trial.py as committed at 7ae3e0021544a5202a49c68365db3e78afd1bc9a: his lean OUT alone (the degrees his drawn normal is tipped from his far skin toward the way out of the hair, by mm out), laid on our texels. The rim reads LOWER than the head file's on both drawers: the lamp there lights normals that lean upward, and this trial leaned them forward",
+   "readAt": {
+    "commit": "6d1b911793445d09ed00a04f5c6a9e0403d21ac2",
+    "filesThatDifferFromTheCommit": 0
+   },
+   "drawers": {
+    "ss": {
+     "his": {
+      "headSha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+      "stillsSha256": {
+       "lit": "755e885ccae6290323cd0e9f3cdf03ef9664f132857f98c6cd1d70ac61a6aa25",
+       "grey": "6522a97235398f7f88805b9f19b29269a3c94e4c03d535a8814e6bdc01410aa7"
+      },
+      "pagesCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+      "frontEdge": {
+       "linesRead": 37,
+       "rimLessSkin_mean": 24.68,
+       "rimLessSkin_middle": 28.1,
+       "rimLum_mean": 84.3,
+       "skinLum_mean": 59.62,
+       "linesY_first_last": [
+        730,
+        771
+       ],
+       "meanLumByPxOut_2InsideToFarsLast": [
+        80.88,
+        82.45,
+        92.62,
+        100.06,
+        84.47,
+        68.38,
+        63.12,
+        59.27,
+        58.39,
+        58.21,
+        59.09
+       ]
+      },
+      "underTheFoot": {
+       "columnsRead": 2,
+       "rimLessSkin_mean": -10.83,
+       "rimLessSkin_middle": -10.83,
+       "lum1To3PxBelowTheFoot_mean": 48.66,
+       "skinLum_mean": 59.49,
+       "columnsX_first_last": [
+        1249,
+        1250
+       ],
+       "footY_least_most": [
+        768,
+        768
+       ]
+      },
+      "footsLine": {
+       "footsLineY": 771,
+       "lessHis_px": 0
+      }
+     },
+     "rm1": {
+      "headSha256": "230b7ec7b67bd4b8f96334a299251adb1dcab59a5158642d34aeb3fb79b1e8d4",
+      "stillsSha256": {
+       "lit": "2e961c94f5f10988a3c460c4098eb0d968c13c74d6ab3042a6ed602e32976bdd",
+       "grey": "023e18d79d0640cb38b0c6a60ebf81bad439c23ea408afe58594430d5c8a815f"
+      },
+      "pagesCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+      "frontEdge": {
+       "linesRead": 27,
+       "rimLessSkin_mean": 2.61,
+       "rimLessSkin_middle": -0.72,
+       "rimLum_mean": 50.43,
+       "skinLum_mean": 47.82,
+       "linesY_first_last": [
+        730,
+        770
+       ],
+       "meanLumByPxOut_2InsideToFarsLast": [
+        52.6,
+        49.75,
+        46.54,
+        51.96,
+        49.79,
+        49.53,
+        47.97,
+        47.0,
+        47.69,
+        48.0,
+        48.45
+       ]
+      },
+      "underTheFoot": {
+       "columnsRead": 0,
+       "rimLessSkin_mean": null,
+       "rimLessSkin_middle": null,
+       "lum1To3PxBelowTheFoot_mean": null,
+       "skinLum_mean": null,
+       "columnsX_first_last": null,
+       "footY_least_most": null
+      },
+      "footsLine": {
+       "footsLineY": 774,
+       "lessHis_px": 3
+      }
+     }
+    },
+    "gl": {
+     "his": {
+      "headSha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+      "stillsSha256": {
+       "lit": "5014f71a9ed81dd6b02153ad6fdcbe17c3b264e95f708c5658981ddd9f346678",
+       "grey": "7ba84dd548d126a368827ce57acd4f6df127a3a96b30c914d9b5c741a6b5222e"
+      },
+      "pagesCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+      "frontEdge": {
+       "linesRead": 37,
+       "rimLessSkin_mean": 24.22,
+       "rimLessSkin_middle": 27.74,
+       "rimLum_mean": 83.68,
+       "skinLum_mean": 59.46,
+       "linesY_first_last": [
+        730,
+        771
+       ],
+       "meanLumByPxOut_2InsideToFarsLast": [
+        81.3,
+        83.0,
+        92.96,
+        99.07,
+        83.4,
+        68.56,
+        63.05,
+        58.92,
+        58.26,
+        57.98,
+        59.09
+       ]
+      },
+      "underTheFoot": {
+       "columnsRead": 2,
+       "rimLessSkin_mean": -12.97,
+       "rimLessSkin_middle": -12.97,
+       "lum1To3PxBelowTheFoot_mean": 47.64,
+       "skinLum_mean": 60.62,
+       "columnsX_first_last": [
+        1249,
+        1250
+       ],
+       "footY_least_most": [
+        768,
+        769
+       ]
+      },
+      "footsLine": {
+       "footsLineY": 771,
+       "lessHis_px": 0
+      }
+     },
+     "rm1": {
+      "headSha256": "230b7ec7b67bd4b8f96334a299251adb1dcab59a5158642d34aeb3fb79b1e8d4",
+      "stillsSha256": {
+       "lit": "75572f9520c2db642324cbed836c25dc1ad1f376ccb5bfcf4b4716671db12783",
+       "grey": "14ef456e0965210e076a364a6cc5380ccbbc55bf90f267798b455e9736028be2"
+      },
+      "pagesCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+      "frontEdge": {
+       "linesRead": 26,
+       "rimLessSkin_mean": 3.13,
+       "rimLessSkin_middle": 0.13,
+       "rimLum_mean": 51.3,
+       "skinLum_mean": 48.17,
+       "linesY_first_last": [
+        730,
+        770
+       ],
+       "meanLumByPxOut_2InsideToFarsLast": [
+        52.31,
+        53.49,
+        47.27,
+        52.71,
+        50.57,
+        50.62,
+        48.41,
+        47.3,
+        48.03,
+        48.45,
+        48.66
+       ]
+      },
+      "underTheFoot": {
+       "columnsRead": 0,
+       "rimLessSkin_mean": null,
+       "rimLessSkin_middle": null,
+       "lum1To3PxBelowTheFoot_mean": null,
+       "skinLum_mean": null,
+       "columnsX_first_last": null,
+       "footY_least_most": null
+      },
+      "footsLine": {
+       "footsLineY": 774,
+       "lessHis_px": 3
+      }
+     }
+    }
+   },
+   "made": {
+    "tool": "pipeline/heads/donnie/tripo/rim_texels_trial.py",
+    "read": {
+     "file": "donnie-head.rough.glb",
+     "sha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+     "bytes": 3542804
+    },
+    "boxMm": "95,112,-40,0,-100,-60",
+    "texelBox": [
+     760,
+     300,
+     800,
+     400
+    ],
+    "texels": {
+     "underSkinRowsInTheBox": 4538,
+     "hairPainted": 691,
+     "written": 198,
+     "ofThemChanged": 198,
+     "thePictureCannotHoldWrittenFlat": 0,
+     "leanLessenedToWhatThePictureHolds": {
+      "texels": 48,
+      "askedDeg": {
+       "middle": 76.0,
+       "most": 76.0
+      },
+      "writtenDeg": {
+       "middle": 65.0,
+       "least": 60.0
+      }
+     },
+     "box_x0_y0_x1_y1": [
+      772,
+      308,
+      786,
+      372
+     ],
+     "drawnNormalMovedDeg": {
+      "middle": 23.2,
+      "most": 78.8
+     },
+     "drawnNormalFromTheOneWantedDeg": {
+      "middle": 0.2,
+      "most": 0.5
+     },
+     "byWay": {
+      "front": [
+       {
+        "mmOut": [
+         0,
+         0.5
+        ],
+        "texels": 51,
+        "leanOutBeforeDeg": 22.6,
+        "leanOutAfterDeg": 67.5,
+        "leanWantedDeg": 67.5
+       },
+       {
+        "mmOut": [
+         0.5,
+         1.0
+        ],
+        "texels": 8,
+        "leanOutBeforeDeg": 21.5,
+        "leanOutAfterDeg": 72.6,
+        "leanWantedDeg": 72.6
+       },
+       {
+        "mmOut": [
+         1.0,
+         1.5
+        ],
+        "texels": 59,
+        "leanOutBeforeDeg": 20.4,
+        "leanOutAfterDeg": 41.4,
+        "leanWantedDeg": 41.4
+       },
+       {
+        "mmOut": [
+         1.5,
+         2.5
+        ],
+        "texels": 49,
+        "leanOutBeforeDeg": 10.5,
+        "leanOutAfterDeg": 6.3,
+        "leanWantedDeg": 6.3
+       }
+      ],
+      "foot": [
+       {
+        "mmOut": [
+         0,
+         0.5
+        ],
+        "texels": 13,
+        "leanOutBeforeDeg": 25.5,
+        "leanOutAfterDeg": 48.9,
+        "leanWantedDeg": 48.9
+       },
+       {
+        "mmOut": [
+         0.5,
+         1.0
+        ],
+        "texels": 11,
+        "leanOutBeforeDeg": 34.1,
+        "leanOutAfterDeg": 18.9,
+        "leanWantedDeg": 18.9
+       },
+       {
+        "mmOut": [
+         1.5,
+         2.5
+        ],
+        "texels": 7,
+        "leanOutBeforeDeg": 3.2,
+        "leanOutAfterDeg": 12.7,
+        "leanWantedDeg": 12.7
+       }
+      ]
+     }
+    },
+    "wrote": {
+     "file": "rm1.rough.glb",
+     "sha256": "230b7ec7b67bd4b8f96334a299251adb1dcab59a5158642d34aeb3fb79b1e8d4",
+     "bytes": 3597224
+    },
+    "check": {
+     "placesTheSame": true,
+     "storedNormalsTheSame": true,
+     "rowsTheSame": true,
+     "unwrappingTheSame": true,
+     "texelsThatDiffer": 198,
+     "texelsThatDifferOutsideTheOnesNamed": 0,
+     "everyOtherDrawAndPicture": "not read here: glb_rows_diff.py and pictures_px_differ.py read them"
+    }
+   },
+   "oursAgainstHisAtTheSamePlace": {
+    "says": "each skin texel of ours within 4.0 mm of our hair-painted texels: the angle between the normal it draws and the mean of the normals his file draws on his SKIN samples within half a texel of ours (0.342 mm) of its place in the head's frame. Texels with none of his skin samples that near (his hair stands there) are left out and counted",
+    "texels": 456,
+    "withHisSkinThatNear": 94,
+    "degFromHis": {
+     "mean": 14.7,
+     "middle": 5.3,
+     "most": 67.6
+    },
+    "byBand": [
+     {
+      "mmOutOfOurHairsEdge": [
+       0.5,
+       0.75
+      ],
+      "texels": 6,
+      "degFromHis": {
+       "mean": 14.5,
+       "middle": 15.0,
+       "most": 22.4
+      }
+     },
+     {
+      "mmOutOfOurHairsEdge": [
+       0.75,
+       1.0
+      ],
+      "texels": 3,
+      "degFromHis": {
+       "mean": 46.7,
+       "middle": 47.9,
+       "most": 51.2
+      }
+     },
+     {
+      "mmOutOfOurHairsEdge": [
+       1.0,
+       1.25
+      ],
+      "texels": 1,
+      "degFromHis": {
+       "mean": 41.2,
+       "middle": 41.2,
+       "most": 41.2
+      }
+     },
+     {
+      "mmOutOfOurHairsEdge": [
+       1.25,
+       1.5
+      ],
+      "texels": 12,
+      "degFromHis": {
+       "mean": 25.9,
+       "middle": 16.1,
+       "most": 67.6
+      }
+     },
+     {
+      "mmOutOfOurHairsEdge": [
+       1.5,
+       2.0
+      ],
+      "texels": 12,
+      "degFromHis": {
+       "mean": 27.1,
+       "middle": 19.5,
+       "most": 55.5
+      }
+     },
+     {
+      "mmOutOfOurHairsEdge": [
+       2.0,
+       3.0
+      ],
+      "texels": 30,
+      "degFromHis": {
+       "mean": 14.2,
+       "middle": 5.5,
+       "most": 49.4
+      }
+     },
+     {
+      "mmOutOfOurHairsEdge": [
+       3.0,
+       4.0
+      ],
+      "texels": 30,
+      "degFromHis": {
+       "mean": 1.8,
+       "middle": 0.9,
+       "most": 21.6
+      }
+     }
+    ]
+   }
+  },
+  "rm2": {
+   "says": "rim_texels_trial.py as committed at e0d492bc899a54e01dbd38a353827e0aebcfc38f: his whole drawn normal against his far skin of each way (along the far normal, the way out, and their cross), by mm out, laid on our texel's own ground, way out and cross. Over the row's bar on both drawers and over his own rim-less-skin, since our far skin reads darker than his (the px 4 to 8 out); the rim px themselves (1 to 3 out) read within 1.6, 8.3 and 1.5 of his on swiftshader. Under the foot 0 columns are read (his 2). It covers one box only (the head's left stem, 40 mm of height); the right stem, the rest of the hairline and the film tier hold no trial",
+   "readAt": {
+    "commit": "6d1b911793445d09ed00a04f5c6a9e0403d21ac2",
+    "filesThatDifferFromTheCommit": 0
+   },
+   "drawers": {
+    "ss": {
+     "his": {
+      "headSha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+      "stillsSha256": {
+       "lit": "755e885ccae6290323cd0e9f3cdf03ef9664f132857f98c6cd1d70ac61a6aa25",
+       "grey": "6522a97235398f7f88805b9f19b29269a3c94e4c03d535a8814e6bdc01410aa7"
+      },
+      "pagesCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+      "frontEdge": {
+       "linesRead": 37,
+       "rimLessSkin_mean": 24.68,
+       "rimLessSkin_middle": 28.1,
+       "rimLum_mean": 84.3,
+       "skinLum_mean": 59.62,
+       "linesY_first_last": [
+        730,
+        771
+       ],
+       "meanLumByPxOut_2InsideToFarsLast": [
+        80.88,
+        82.45,
+        92.62,
+        100.06,
+        84.47,
+        68.38,
+        63.12,
+        59.27,
+        58.39,
+        58.21,
+        59.09
+       ]
+      },
+      "underTheFoot": {
+       "columnsRead": 2,
+       "rimLessSkin_mean": -10.83,
+       "rimLessSkin_middle": -10.83,
+       "lum1To3PxBelowTheFoot_mean": 48.66,
+       "skinLum_mean": 59.49,
+       "columnsX_first_last": [
+        1249,
+        1250
+       ],
+       "footY_least_most": [
+        768,
+        768
+       ]
+      },
+      "footsLine": {
+       "footsLineY": 771,
+       "lessHis_px": 0
+      }
+     },
+     "rm2": {
+      "headSha256": "06815c4e3d854365027cb8b682e022a2a28ef19ed3f5edc7e4619bf76e61ec0f",
+      "stillsSha256": {
+       "lit": "bbeeecd9a6073f16adcb0f242952b21463573d7e84eb9687656e982f5ade58cb",
+       "grey": "f566a91af75b0f29ef884d77582d8a6919cdbc6121dbc28ea50826144ed11940"
+      },
+      "pagesCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+      "frontEdge": {
+       "linesRead": 27,
+       "rimLessSkin_mean": 38.85,
+       "rimLessSkin_middle": 45.52,
+       "rimLum_mean": 88.08,
+       "skinLum_mean": 49.23,
+       "linesY_first_last": [
+        730,
+        771
+       ],
+       "meanLumByPxOut_2InsideToFarsLast": [
+        57.36,
+        53.82,
+        76.4,
+        101.63,
+        92.74,
+        69.88,
+        53.8,
+        47.91,
+        47.27,
+        48.15,
+        49.0
+       ]
+      },
+      "underTheFoot": {
+       "columnsRead": 0,
+       "rimLessSkin_mean": null,
+       "rimLessSkin_middle": null,
+       "lum1To3PxBelowTheFoot_mean": null,
+       "skinLum_mean": null,
+       "columnsX_first_last": null,
+       "footY_least_most": null
+      },
+      "footsLine": {
+       "footsLineY": 774,
+       "lessHis_px": 3
+      }
+     }
+    },
+    "gl": {
+     "his": {
+      "headSha256": "0e612e022220bd50941e9ba44eececb6f6c2cb9d3f4d5e25d54c510ba83feb3f",
+      "stillsSha256": {
+       "lit": "5014f71a9ed81dd6b02153ad6fdcbe17c3b264e95f708c5658981ddd9f346678",
+       "grey": "7ba84dd548d126a368827ce57acd4f6df127a3a96b30c914d9b5c741a6b5222e"
+      },
+      "pagesCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+      "frontEdge": {
+       "linesRead": 37,
+       "rimLessSkin_mean": 24.22,
+       "rimLessSkin_middle": 27.74,
+       "rimLum_mean": 83.68,
+       "skinLum_mean": 59.46,
+       "linesY_first_last": [
+        730,
+        771
+       ],
+       "meanLumByPxOut_2InsideToFarsLast": [
+        81.3,
+        83.0,
+        92.96,
+        99.07,
+        83.4,
+        68.56,
+        63.05,
+        58.92,
+        58.26,
+        57.98,
+        59.09
+       ]
+      },
+      "underTheFoot": {
+       "columnsRead": 2,
+       "rimLessSkin_mean": -12.97,
+       "rimLessSkin_middle": -12.97,
+       "lum1To3PxBelowTheFoot_mean": 47.64,
+       "skinLum_mean": 60.62,
+       "columnsX_first_last": [
+        1249,
+        1250
+       ],
+       "footY_least_most": [
+        768,
+        769
+       ]
+      },
+      "footsLine": {
+       "footsLineY": 771,
+       "lessHis_px": 0
+      }
+     },
+     "rm2": {
+      "headSha256": "06815c4e3d854365027cb8b682e022a2a28ef19ed3f5edc7e4619bf76e61ec0f",
+      "stillsSha256": {
+       "lit": "014fab3f1bc0f04abee9473c33acb3a6e2950a8ed60d5c52513f91874c3718d1",
+       "grey": "4fc5768d9bfe6487032a69bbd47db1bf341afad0b8300b2efa1e721e1bbccf11"
+      },
+      "pagesCommit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+      "frontEdge": {
+       "linesRead": 27,
+       "rimLessSkin_mean": 39.22,
+       "rimLessSkin_middle": 46.04,
+       "rimLum_mean": 88.34,
+       "skinLum_mean": 49.12,
+       "linesY_first_last": [
+        730,
+        771
+       ],
+       "meanLumByPxOut_2InsideToFarsLast": [
+        57.29,
+        56.33,
+        74.2,
+        101.7,
+        93.38,
+        69.94,
+        53.92,
+        47.96,
+        47.02,
+        47.95,
+        48.77
+       ]
+      },
+      "underTheFoot": {
+       "columnsRead": 0,
+       "rimLessSkin_mean": null,
+       "rimLessSkin_middle": null,
+       "lum1To3PxBelowTheFoot_mean": null,
+       "skinLum_mean": null,
+       "columnsX_first_last": null,
+       "footY_least_most": null
+      },
+      "footsLine": {
+       "footsLineY": 774,
+       "lessHis_px": 3
+      }
+     }
+    }
+   },
+   "made": {
+    "tool": "pipeline/heads/donnie/tripo/rim_texels_trial.py",
+    "read": {
+     "file": "donnie-head.rough.glb",
+     "sha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+     "bytes": 3542804
+    },
+    "boxMm": "95,112,-40,0,-100,-60",
+    "texelBox": [
+     760,
+     300,
+     800,
+     400
+    ],
+    "texels": {
+     "underSkinRowsInTheBox": 4538,
+     "hairPainted": 691,
+     "written": 223,
+     "ofThemChanged": 223,
+     "thePictureCannotHoldWrittenFlat": 0,
+     "leanLessenedToWhatThePictureHolds": {
+      "texels": 63,
+      "partOfTheLeanWritten": {
+       "middle": 0.9,
+       "least": 0.7
+      }
+     },
+     "box_x0_y0_x1_y1": [
+      772,
+      308,
+      786,
+      372
+     ],
+     "drawnNormalMovedDeg": {
+      "middle": 29.3,
+      "most": 90.0
+     },
+     "drawnNormalFromTheOneWantedDeg": {
+      "middle": 0.2,
+      "most": 0.5
+     },
+     "byWay": {
+      "front": [
+       {
+        "mmOut": [
+         0,
+         0.5
+        ],
+        "texels": 51,
+        "leanOutBeforeDeg": 21.6,
+        "leanOutAfterDeg": 62.5,
+        "leanOutWantedDeg": 71.4,
+        "upAfter_y": 0.222,
+        "upBefore_y": -0.097,
+        "meanDrawnAfter": [
+         0.091,
+         0.225,
+         0.97
+        ]
+       },
+       {
+        "mmOut": [
+         0.5,
+         1.0
+        ],
+        "texels": 9,
+        "leanOutBeforeDeg": 27.6,
+        "leanOutAfterDeg": 65.2,
+        "leanOutWantedDeg": 65.4,
+        "upAfter_y": -0.139,
+        "upBefore_y": -0.131,
+        "meanDrawnAfter": [
+         0.182,
+         -0.158,
+         0.97
+        ]
+       },
+       {
+        "mmOut": [
+         1.0,
+         1.5
+        ],
+        "texels": 59,
+        "leanOutBeforeDeg": 19.7,
+        "leanOutAfterDeg": 35.9,
+        "leanOutWantedDeg": 35.8,
+        "upAfter_y": 0.148,
+        "upBefore_y": -0.035,
+        "meanDrawnAfter": [
+         0.526,
+         0.152,
+         0.837
+        ]
+       },
+       {
+        "mmOut": [
+         1.5,
+         2.5
+        ],
+        "texels": 52,
+        "leanOutBeforeDeg": 9.5,
+        "leanOutAfterDeg": 6.7,
+        "leanOutWantedDeg": 6.7,
+        "upAfter_y": 0.006,
+        "upBefore_y": -0.043,
+        "meanDrawnAfter": [
+         0.875,
+         0.006,
+         0.485
+        ]
+       }
+      ],
+      "foot": [
+       {
+        "mmOut": [
+         0,
+         0.5
+        ],
+        "texels": 13,
+        "leanOutBeforeDeg": 21.8,
+        "leanOutAfterDeg": -28.6,
+        "leanOutWantedDeg": -43.3,
+        "upAfter_y": 0.134,
+        "upBefore_y": -0.477,
+        "meanDrawnAfter": [
+         0.398,
+         0.137,
+         0.907
+        ]
+       },
+       {
+        "mmOut": [
+         0.5,
+         1.0
+        ],
+        "texels": 14,
+        "leanOutBeforeDeg": 26.7,
+        "leanOutAfterDeg": -32.9,
+        "leanOutWantedDeg": -40.5,
+        "upAfter_y": 0.384,
+        "upBefore_y": -0.444,
+        "meanDrawnAfter": [
+         0.704,
+         0.42,
+         0.572
+        ]
+       },
+       {
+        "mmOut": [
+         1.0,
+         1.5
+        ],
+        "texels": 8,
+        "leanOutBeforeDeg": 24.4,
+        "leanOutAfterDeg": -39.5,
+        "leanOutWantedDeg": -40.1,
+        "upAfter_y": 0.45,
+        "upBefore_y": -0.574,
+        "meanDrawnAfter": [
+         0.835,
+         0.456,
+         0.31
+        ]
+       },
+       {
+        "mmOut": [
+         1.5,
+         2.5
+        ],
+        "texels": 17,
+        "leanOutBeforeDeg": 4.2,
+        "leanOutAfterDeg": -16.9,
+        "leanOutWantedDeg": -16.9,
+        "upAfter_y": 0.11,
+        "upBefore_y": -0.269,
+        "meanDrawnAfter": [
+         0.957,
+         0.112,
+         0.268
+        ]
+       }
+      ]
+     }
+    },
+    "wrote": {
+     "file": "rm2b.rough.glb",
+     "sha256": "06815c4e3d854365027cb8b682e022a2a28ef19ed3f5edc7e4619bf76e61ec0f",
+     "bytes": 3597212
+    },
+    "check": {
+     "placesTheSame": true,
+     "storedNormalsTheSame": true,
+     "rowsTheSame": true,
+     "unwrappingTheSame": true,
+     "texelsThatDiffer": 223,
+     "texelsThatDifferOutsideTheOnesNamed": 0,
+     "everyOtherDrawAndPicture": "not read here: glb_rows_diff.py and pictures_px_differ.py read them"
+    }
+   },
+   "oursAgainstHisAtTheSamePlace": {
+    "says": "each skin texel of ours within 4.0 mm of our hair-painted texels: the angle between the normal it draws and the mean of the normals his file draws on his SKIN samples within half a texel of ours (0.342 mm) of its place in the head's frame. Texels with none of his skin samples that near (his hair stands there) are left out and counted",
+    "texels": 456,
+    "withHisSkinThatNear": 94,
+    "degFromHis": {
+     "mean": 15.9,
+     "middle": 6.3,
+     "most": 101.1
+    },
+    "byBand": [
+     {
+      "mmOutOfOurHairsEdge": [
+       0.5,
+       0.75
+      ],
+      "texels": 6,
+      "degFromHis": {
+       "mean": 14.0,
+       "middle": 12.0,
+       "most": 30.9
+      }
+     },
+     {
+      "mmOutOfOurHairsEdge": [
+       0.75,
+       1.0
+      ],
+      "texels": 3,
+      "degFromHis": {
+       "mean": 40.6,
+       "middle": 32.7,
+       "most": 58.0
+      }
+     },
+     {
+      "mmOutOfOurHairsEdge": [
+       1.0,
+       1.25
+      ],
+      "texels": 1,
+      "degFromHis": {
+       "mean": 9.4,
+       "middle": 9.4,
+       "most": 9.4
+      }
+     },
+     {
+      "mmOutOfOurHairsEdge": [
+       1.25,
+       1.5
+      ],
+      "texels": 12,
+      "degFromHis": {
+       "mean": 53.0,
+       "middle": 58.3,
+       "most": 101.1
+      }
+     },
+     {
+      "mmOutOfOurHairsEdge": [
+       1.5,
+       2.0
+      ],
+      "texels": 12,
+      "degFromHis": {
+       "mean": 21.8,
+       "middle": 21.2,
+       "most": 38.7
+      }
+     },
+     {
+      "mmOutOfOurHairsEdge": [
+       2.0,
+       3.0
+      ],
+      "texels": 30,
+      "degFromHis": {
+       "mean": 11.1,
+       "middle": 6.3,
+       "most": 46.2
+      }
+     },
+     {
+      "mmOutOfOurHairsEdge": [
+       3.0,
+       4.0
+      ],
+      "texels": 30,
+      "degFromHis": {
+       "mean": 1.8,
+       "middle": 0.9,
+       "most": 21.6
+      }
+     }
+    ]
+   }
+  }
+ },
+ "notRead": "what the trial does at other cameras, at 13.3, on film, at the laugh; whether the stair-stepped line a 1,024 picture gives reads as his 4,096 one does to a reader's eye; the confounds of the hair's builder's row (his file drawn by our material's clone with point colours off; roughness 0.72 for both in grey)"
+}
