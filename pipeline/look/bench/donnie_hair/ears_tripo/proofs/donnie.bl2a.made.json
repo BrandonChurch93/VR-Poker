@@ -1,0 +1,40 @@
+{
+ "tool": "pipeline/look/bench/donnie_hair/tools/hair_rows_split_trial.py",
+ "head": "/tmp/earp/iv2/donnie-head.rough.landed2.glb",
+ "headSha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+ "zoneMm": "105,130,45,85,-180,-95",
+ "minLenMm": 20.0,
+ "trial": "/tmp/earp/d3/bl2a.glb",
+ "trialSha256": "ead3222b6b59fd62dc0da608ecbcf77a5604d1963d063c9517429dd27ac910b0",
+ "trialBytes": 5598120,
+ "headBytes": 3530428,
+ "passes": [
+  {
+   "pass": 1,
+   "edgesSplit_pointsAdded": 20,
+   "rowsAfter": 11931
+  },
+  {
+   "pass": 2,
+   "edgesSplit_pointsAdded": 6,
+   "rowsAfter": 11943
+  }
+ ],
+ "pointsBefore": 6664,
+ "pointsAfter": 6690,
+ "pointsAdded": 26,
+ "roomUnderTheBarOfPoints": 1310,
+ "rowsBefore": 11891,
+ "rowsAfter": 11943,
+ "rowsAdded": 52,
+ "newPointsMovedByAShape_summedOverShapes": 0,
+ "allHairRowsWhollyInTheZone": 65,
+ "theirAreaMm2_leastMeanMost": [
+  14.5,
+  32.0,
+  74.0
+ ],
+ "longestAllHairEdgeLeftInTheZoneMm": 18.5,
+ "theOldPointsKeepEveryValue": true,
+ "aTrialCopy_boundNowhere": true
+}
