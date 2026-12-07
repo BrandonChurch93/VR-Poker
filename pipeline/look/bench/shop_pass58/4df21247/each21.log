@@ -1,0 +1,12 @@
+/tmp/band/after/each21_seat_rough.png  commit 4df212471ecaede1eb2a20c7b4aea01a0c96a3e9
+asked 1 buys (camera); frame 560; things of the shop drawn by a shape of their own: 7 (whiskey_bottle, glass, beer, dice, dice, extinguisher, tonic)
+whole frame 98 draws, 197066 triangles; lamp {"on":true,"level":1,"pulls":0}; stood by the tool 20; one shadow shape {"things":21,"triangles":7334,"made":1,"layersMask":1,"visible":true}; one still shape {"things":15,"corners":6423,"triangles":5652,"made":1,"casts":false,"visible":true}; shapes of bought things casting by themselves 0; the shop with no thing in view 0 draws
+the shop alone 10 draws (1 of them in the lamp's shadow pass; 9 without), 14678 triangles; its bought things alone 8 draws
+  whiskey_bottle (bought.902): shapes 1, casting 0, see-through 0, triangles 272; alone 0 draws (main pass 0, shadow pass 0); at -0.28, 0.74, -0.3
+  glass (bought.903): shapes 1, casting 0, see-through 1, triangles 40; alone 1 draws (main pass 1, shadow pass 0); at -0.14, 0.74, -0.3
+  beer (bought.904): shapes 1, casting 0, see-through 0, triangles 376; alone 0 draws (main pass 0, shadow pass 0); at 0, 0.74, -0.301
+  dice (bought.905.1): shapes 1, casting 0, see-through 0, triangles 12; alone 0 draws (main pass 0, shadow pass 0); at 0.14, 0.74, -0.3
+  dice (bought.905.2): shapes 1, casting 0, see-through 0, triangles 12; alone 0 draws (main pass 0, shadow pass 0); at 0.28, 0.74, -0.3
+  extinguisher (bought.915): shapes 1, casting 0, see-through 0, triangles 698; alone 0 draws (main pass 0, shadow pass 0); at -0.002, 0.74, -0.021
+  tonic (bought.917): shapes 1, casting 0, see-through 0, triangles 232; alone 0 draws (main pass 0, shadow pass 0); at -0.42, 0.74, 0.12
+exit 0 in 35 s

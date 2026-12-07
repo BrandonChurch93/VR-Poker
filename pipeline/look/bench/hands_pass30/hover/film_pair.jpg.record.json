@@ -1,0 +1,12 @@
+{
+ "what": "film_a.jpg beside film_b.jpg at the size drawn",
+ "left": "film_a.jpg",
+ "right": "film_b.jpg",
+ "commit": "4aab87d44369ba30a7d32640c1e167cb8e5d490d",
+ "drawn_from": {
+  "what": "a scratch merge, never pushed",
+  "heads_branch_tip": "2a4d43b1e98d311618a218b6aa3582821b6976ff",
+  "lights_commit": "b60f5f46042a0a0feeea29b351ba875e88bbad19",
+  "hands_tip": "07603f2befbf8c03c5a1e061c73306cb91195017"
+ }
+}

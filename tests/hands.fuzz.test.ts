@@ -38,7 +38,7 @@ import { add, dist, qAxis, qMul, rot, sub } from "../src/hands/math";
 import { CURLS, graspPose, pressPose, restPose, watchPose, type HandPose } from "../src/hands/poses";
 import { HAND, handPoints, jointsOf } from "../src/hands/skeleton";
 import { GRIP_TO_WRIST, controllerHand, type ControllerState } from "../src/hands/sources/controllers";
-import { mouseHands } from "../src/hands/sources/mouse";
+import { HOVER, mouseHands } from "../src/hands/sources/mouse";
 import { scriptedHands } from "../src/hands/sources/scripted";
 import { trackedHand } from "../src/hands/sources/tracked";
 import { handsSystem, moreOf } from "../src/hands/system";
@@ -96,8 +96,24 @@ const assertPropsFinite = (label: string, world: Readonly<World>) => {
   }
 };
 
-const assertHandClearsTable = (label: string, side: HandSide, wrist: Pose, pinch: number, curl: FiveFingers) => {
-  const local = handPoints(side, { p: [0, 0, 0], q: wrist.q }, pinch, curl);
+/**
+ * How far the thumb has gone on round a thing across the palm (0 to 1), read as the drawing reads it
+ * (src/hands/draw.ts) and as the keep-out's own spheres are laid (src/hands/system.ts, handColliderOffsets).
+ */
+const aroundOf = (world: Readonly<World>, side: HandSide): number => {
+  const a = world.hands.more?.[side]?.around;
+  return typeof a === "number" && Number.isFinite(a) ? a : 0;
+};
+
+/**
+ * The least clearance of the hand's parts over the felt and the rail, millimetres (negative: under it), and the part.
+ * THE THUMB IS MEASURED AS IT IS DRAWN (the lead's ruling B1256, item 2, Dec 5, 2026): `around` is the thumb's
+ * pre-shape near a thing the hand goes round. Left out, this measured a thumb that is never drawn nor kept out
+ * (MEASURED on seeds 1490 to 1513: without it seed 1492 read 0.62 mm under the felt at tick 140 with the idle hover
+ * off and seed 1501 read 0.34 mm under at tick 492 with it on; with it all 24 clear both ways).
+ */
+const leastTableClearance = (label: string, side: HandSide, wrist: Pose, pinch: number, curl: FiveFingers, around = 0) => {
+  const local = handPoints(side, { p: [0, 0, 0], q: wrist.q }, pinch, curl, around);
   const parts: Array<{ name: string; d: Vec3; r: number }> = [
     { name: "wrist", d: [0, 0, 0], r: HAND.wristRadius },
     { name: "palm-collider", d: rot(wrist.q, HAND.palmCollider), r: HAND.palmRadius },
@@ -112,6 +128,7 @@ const assertHandClearsTable = (label: string, side: HandSide, wrist: Pose, pinch
       parts.push({ name: `watch[${i}]`, d: rot(wrist.q, wc.at), r: wc.r });
     }
   }
+  let least: { mm: number; name: string; surface: "felt" | "rail" } | null = null;
   for (const part of parts) {
     const c = add(wrist.p, part.d);
     if (!Number.isFinite(c[0]) || !Number.isFinite(c[1]) || !Number.isFinite(c[2])) {
@@ -120,9 +137,15 @@ const assertHandClearsTable = (label: string, side: HandSide, wrist: Pose, pinch
     const surf = tableSurfaceAt(c[0], c[2]);
     if (!surf) continue;
     const clearanceMm = (c[1] - part.r - surf.y) * 1000;
-    if (clearanceMm < -0.05) {
-      expect(clearanceMm, `${label} ${part.name} clips ${surf.surface} by ${(-clearanceMm).toFixed(2)} mm`).toBeGreaterThanOrEqual(-0.05);
-    }
+    if (least === null || clearanceMm < least.mm) least = { mm: clearanceMm, name: part.name, surface: surf.surface };
+  }
+  return least;
+};
+
+const assertHandClearsTable = (label: string, side: HandSide, wrist: Pose, pinch: number, curl: FiveFingers, around = 0) => {
+  const least = leastTableClearance(label, side, wrist, pinch, curl, around);
+  if (least !== null && least.mm < -0.05) {
+    expect(least.mm, `${label} ${least.name} clips ${least.surface} by ${(-least.mm).toFixed(2)} mm`).toBeGreaterThanOrEqual(-0.05);
   }
 };
 
@@ -398,7 +421,7 @@ describe("500-tick multi-source fuzz stream", () => {
       const w = engine.world;
       for (const side of HAND_SIDES) {
         assertHandFinite(`tick ${t}`, w, side);
-        assertHandClearsTable(`tick ${t} ${side}`, side, w.hands[side].wrist, w.hands[side].pinch, w.hands[side].curl);
+        assertHandClearsTable(`tick ${t} ${side}`, side, w.hands[side].wrist, w.hands[side].pinch, w.hands[side].curl, aroundOf(w, side));
         if (w.hands[side].holds !== null) heldTicks++;
         if (!w.hands[side].tracked) {
           trackedDropouts++;
@@ -427,6 +450,45 @@ describe("500-tick multi-source fuzz stream", () => {
     expect(directedPresses, "the watch read the directed press once").toBe(1);
     expect(watchPresses).toBeGreaterThan(0);
   });
+
+  // THE NAMED SEEDS (the lead's ruling B1256, item 2): the two streams on which the measure that left `around` out
+  // read a thumb under the felt, each with the mouse hands' idle hover (HOVER.onArm, src/hands/sources/mouse.ts) off
+  // and on. Every part as drawn stays clear of the felt and the rail on every one of the 500 ticks.
+  for (const seed of [1492, 1501]) {
+    for (const hover of [false, true]) {
+      it(`seed ${seed}, the idle hover ${hover ? "on" : "off"}: every part of both hands as drawn clears the felt and the rail on all 500 ticks`, () => {
+        const was = HOVER.onArm;
+        HOVER.onArm = hover;
+        try {
+          const source = createFuzzSource(seed);
+          const engine = createEngine({ seed: 15, config, systems: [handsSystem(tablePort), tableSystem], source });
+          setPictureTOnce(engine.world);
+          let least = { mm: Infinity, name: "", surface: "", tick: -1, side: "" };
+          let aroundTicks = 0;
+          for (let t = 0; t < 500; t++) {
+            if (t % 60 === 40) engine.world.ui.helpOpen = (t / 60) % 2 === 0;
+            engine.step(1);
+            const w = engine.world;
+            for (const side of HAND_SIDES) {
+              assertHandFinite(`seed ${seed} tick ${t}`, w, side);
+              const around = aroundOf(w, side);
+              if (around > 0) aroundTicks++;
+              const label = `seed ${seed} hover ${hover ? "on" : "off"} tick ${t} ${side}`;
+              assertHandClearsTable(label, side, w.hands[side].wrist, w.hands[side].pinch, w.hands[side].curl, around);
+              const l = leastTableClearance(label, side, w.hands[side].wrist, w.hands[side].pinch, w.hands[side].curl, around);
+              if (l !== null && l.mm < least.mm) least = { ...l, tick: t, side };
+            }
+          }
+          // the thumb's pre-shape was met in the stream: the measure read a thumb that had gone on round a thing
+          expect(aroundTicks, `seed ${seed}: ticks with the thumb gone on round a thing`).toBeGreaterThan(0);
+          expect(least.mm, `seed ${seed}: least clearance, ${least.name} of the ${least.side} hand at tick ${least.tick}`).toBeGreaterThanOrEqual(-0.05);
+          console.log(`[fuzz] seed ${seed}, idle hover ${hover ? "on" : "off"}: least clearance ${least.mm.toFixed(3)} mm (${least.name}, ${least.side}, tick ${least.tick}, ${least.surface}); thumb round a thing on ${aroundTicks} hand-ticks`);
+        } finally {
+          HOVER.onArm = was;
+        }
+      });
+    }
+  }
 
   it("produces bit-exact identical world.hands and world.things across two independent 500-tick fuzz runs", () => {
     const run = () => {
@@ -503,7 +565,7 @@ describe("seated reach-envelope & out-of-bounds clearance audit", () => {
           engine.step(1);
           const st = engine.world.hands[side];
           assertHandFinite(`${side} ${target.name} tick ${k}`, engine.world, side);
-          assertHandClearsTable(`${side} ${target.name} tick ${k}`, side, st.wrist, st.pinch, st.curl);
+          assertHandClearsTable(`${side} ${target.name} tick ${k}`, side, st.wrist, st.pinch, st.curl, aroundOf(engine.world, side));
           // Wrist remains within room walls
           expect(st.wrist.p[0]).toBeGreaterThanOrEqual(ROOM.x0 - 0.01);
           expect(st.wrist.p[0]).toBeLessThanOrEqual(ROOM.x1 + 0.01);
@@ -517,7 +579,7 @@ describe("seated reach-envelope & out-of-bounds clearance audit", () => {
           engine.step(1);
           const st = engine.world.hands[side];
           assertHandFinite(`${side} recover from ${target.name} tick ${k}`, engine.world, side);
-          assertHandClearsTable(`${side} recover from ${target.name} tick ${k}`, side, st.wrist, st.pinch, st.curl);
+          assertHandClearsTable(`${side} recover from ${target.name} tick ${k}`, side, st.wrist, st.pinch, st.curl, aroundOf(engine.world, side));
         }
       }
     }

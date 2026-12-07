@@ -1,0 +1,32 @@
+[intake] read: 33239 points, 60000 triangles in 1 meshes; shells 1, kept 1, 0 triangles dropped
+[intake] scale, axes, place: trimmed two-way mean 1.326 mm plain, 3.052 mm mirrored
+[intake] fingers' turn, round 1: toward the thumb [30.3, 10.25, -9.7, -29.65] degrees; the palm's trimmed two-way mean 0.47 mm
+[intake] fingers' turn, round 2: toward the thumb [30.28, 10.24, -9.72, -29.66] degrees; the palm's trimmed two-way mean 0.47 mm
+[intake] fingers' turn, round 3: toward the thumb [30.3, 10.26, -9.7, -29.63] degrees; the palm's trimmed two-way mean 0.469 mm
+[intake] the whole settled on the turned fingers: trimmed two-way mean 0.493 mm
+[intake] fit: scale 0.135467; mean 0.422 mm, 95th 0.699 mm, most 1.017 mm
+[intake] the thumb's web: {'jumpEdges': 0, 'bandMm': 12.0, 'jump': 0.5, 'bandPoints': 0, 'movedOver0_05': 0}
+[intake] wrote out_other/left-hand.film.glb: 6231448 bytes, 7 meshes; 6.231 MB, 7 draws, 70830 triangles
+[intake] wrote out_other/right-hand.film.glb: 5825972 bytes, 4 meshes; 5.826 MB, 4 draws, 70018 triangles
+[simplify] 60000 -> 6834 triangles (asked 6834), error 0.00231 of the mesh's size
+[simplify] 60000 -> 3004 triangles (asked 3004), error 0.00632 of the mesh's size
+[intake] wrote out_other/left-hand.rough.glb: 2016164 bytes (built: 1963832), clay 6808 triangles, shadow clay 3000
+[intake]   left rough: 2.016 MB, 3 draws, 14762 triangles (built: 1.964 MB, 3 draws, 14792 triangles)
+[simplify] 60000 -> 6842 triangles (asked 6842), error 0.00229 of the mesh's size
+[simplify] 60000 -> 3006 triangles (asked 3006), error 0.00632 of the mesh's size
+[intake] wrote out_other/right-hand.rough.glb: 1970848 bytes (built: 1921112), clay 6828 triangles, shadow clay 2994
+[intake]   right rough: 1.971 MB, 2 draws, 14274 triangles (built: 1.921 MB, 2 draws, 14300 triangles)
+[intake] PASS the fit's mean under 1.0 mm: 0.422
+[intake] PASS the fit's 95th centile under 2.5 mm: 0.699
+[intake] PASS the four fingers' joints within 3.0 mm of the finger's middle line: 1.733 at pinky-finger-phalanx-distal (the built hand today: 1.718)
+[intake] PASS the thumb's joints within 3.5 mm of the finger's middle line: 3.051 at thumb-phalanx-distal (the built hand today: 3.168)
+[intake] PASS the gaps 2 mm or more (at the bind pose, from the web's end): [2.051, 2.259, 2.53]
+[intake] PASS no more draws than today's (left film: 7 meshes): 7
+[intake] PASS the left film file 10000000 bytes or under: 6231448
+[intake] PASS no more draws than today's (right film: 4 meshes): 4
+[intake] PASS the right film file 10000000 bytes or under: 5825972
+[intake] PASS no more draws than today's (left rough: 3 meshes): 3
+[intake] PASS the left rough hand's clay no more triangles than the built one's (6834): 6808
+[intake] PASS no more draws than today's (right rough: 2 meshes): 2
+[intake] PASS the right rough hand's clay no more triangles than the built one's (6842): 6828
+[intake] PASS one set of sheets: each of the 5 pictures both rough files carry is the same bytes: 5

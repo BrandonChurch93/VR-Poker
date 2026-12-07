@@ -1,0 +1,269 @@
+{
+ "tool": "nightend.mjs (B1338, 2)",
+ "made": {
+  "made": "Dec 5, 2026, 11:54 PM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "4df212471ecaede1eb2a20c7b4aea01a0c96a3e9",
+  "configSha256": "628fc17d3b0a8e9a371fb6c4ddf895f1da513d8a17ed54a8ac6e571fde3f5e35",
+  "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+   "host": "space-sandbox",
+   "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+   "cores": 4,
+   "memoryGb": 7.8,
+   "platform": "linux 6.1.155",
+   "node": "v20.20.2"
+  }
+ },
+ "address": "<site>/?mode=live&tier=rough&seed=1",
+ "window": [
+  1280,
+  720
+ ],
+ "frameLimit": false,
+ "seed": 1,
+ "item": "lighter",
+ "buyAt": 200,
+ "gap": 60,
+ "clickSeconds": 40.171,
+ "live": {
+  "read": {
+   "buyPressedAt": 200,
+   "leavePressedAt": 260,
+   "stoodAt": {
+    "stamp": 298753,
+    "tick": 264
+   },
+   "satAt": {
+    "stamp": 78883.6,
+    "tick": 4
+   }
+  },
+  "world": {
+   "tick": 264,
+   "screen": "over",
+   "gameOver": false,
+   "nightOver": true,
+   "pending": "end_night",
+   "dollars": 190,
+   "stacks": 19,
+   "serve": {
+    "uid": "bought.1",
+    "item": "lighter",
+    "phase": "reaching_under",
+    "since": 243
+   },
+   "orders": [],
+   "bought": []
+  },
+  "seated": false,
+  "sitButton": "Sit down",
+  "sitShown": true,
+  "pageText": "Sit down\nHow to play\nCredits",
+  "info": {
+   "startTick": 0,
+   "tick": 264,
+   "autoplay": false,
+   "over": false,
+   "standInSystems": []
+  }
+ },
+ "pageErrors": [],
+ "stepped": {
+  "end": 261,
+  "spent": {
+   "kind": "money_spent",
+   "to": "house",
+   "stacks": 1,
+   "dollars": 10,
+   "what": "lighter",
+   "tick": 242,
+   "hand": 0,
+   "worldTick": 243
+  },
+  "left": {
+   "kind": "player_left",
+   "dollars": 190,
+   "midHand": false,
+   "tick": 260,
+   "hand": 0,
+   "worldTick": 261
+  },
+  "phases": [
+   {
+    "tick": 1,
+    "phase": "none"
+   },
+   {
+    "tick": 201,
+    "phase": "waiting"
+   },
+   {
+    "tick": 242,
+    "phase": "taking_payment"
+   },
+   {
+    "tick": 243,
+    "phase": "reaching_under"
+   },
+   {
+    "tick": 392,
+    "phase": "sliding"
+   },
+   {
+    "tick": 471,
+    "phase": "delivered"
+   }
+  ],
+  "atLast": {
+   "tick": 264,
+   "screen": "over",
+   "gameOver": false,
+   "nightOver": true,
+   "pending": "end_night",
+   "dollars": 190,
+   "stacks": 19,
+   "serve": {
+    "uid": "bought.1",
+    "item": "lighter",
+    "phase": "reaching_under",
+    "since": 243
+   },
+   "orders": [],
+   "bought": []
+  },
+  "atEndOfLook": {
+   "tick": 664,
+   "screen": "over",
+   "gameOver": false,
+   "nightOver": true,
+   "pending": "end_night",
+   "dollars": 190,
+   "stacks": 19,
+   "serve": null,
+   "orders": [],
+   "bought": [
+    {
+     "uid": "bought.1",
+     "item": "lighter",
+     "tick": 471
+    }
+   ]
+  }
+ },
+ "row": {
+  "buyPressedAtTick": 200,
+  "leavePressedAtTick": 260,
+  "moneyTaken": {
+   "kind": "money_spent",
+   "to": "house",
+   "stacks": 1,
+   "dollars": 10,
+   "what": "lighter",
+   "tick": 242,
+   "hand": 0,
+   "worldTick": 243
+  },
+  "playerLeft": {
+   "kind": "player_left",
+   "dollars": 190,
+   "midHand": false,
+   "tick": 260,
+   "hand": 0,
+   "worldTick": 261
+  },
+  "nightEndTick_E": 261,
+  "stepsFromBuyPressToEnd": 61,
+  "pageLastTick_F": 264,
+  "stepsPastTheEnd": 3,
+  "frameBound": {
+   "lastFrameNotOver": 260,
+   "firstFrameOver": 264
+  },
+  "stoodAtFrameTick": 264,
+  "ticksMovedInTheStillSeconds": 0,
+  "framesReadAfterStanding": 2,
+  "stillSeconds": 6,
+  "seatedFrames": 66,
+  "seatedSeconds": 216.62,
+  "framesPerSecondSeated": 0.3,
+  "ticksPerSecondSeated": 1.2,
+  "dollarsAtTheEnd": 190,
+  "stacksAtTheEnd": 19,
+  "bought": [],
+  "serve": {
+   "uid": "bought.1",
+   "item": "lighter",
+   "phase": "reaching_under",
+   "since": 243
+  },
+  "orders": [],
+  "screen": "over",
+  "seated": false,
+  "sitButton": "Sit down",
+  "pageText": "Sit down\nHow to play\nCredits",
+  "steppedWorldAtF": {
+   "tick": 264,
+   "screen": "over",
+   "gameOver": false,
+   "nightOver": true,
+   "pending": "end_night",
+   "dollars": 190,
+   "stacks": 19,
+   "serve": {
+    "uid": "bought.1",
+    "item": "lighter",
+    "phase": "reaching_under",
+    "since": 243
+   },
+   "orders": [],
+   "bought": []
+  },
+  "sameAsSteppedAtF": true,
+  "steppedPhases": [
+   {
+    "tick": 1,
+    "phase": "none"
+   },
+   {
+    "tick": 201,
+    "phase": "waiting"
+   },
+   {
+    "tick": 242,
+    "phase": "taking_payment"
+   },
+   {
+    "tick": 243,
+    "phase": "reaching_under"
+   },
+   {
+    "tick": 392,
+    "phase": "sliding"
+   },
+   {
+    "tick": 471,
+    "phase": "delivered"
+   }
+  ],
+  "ifSteppedOn400": {
+   "tick": 664,
+   "screen": "over",
+   "gameOver": false,
+   "nightOver": true,
+   "pending": "end_night",
+   "dollars": 190,
+   "stacks": 19,
+   "serve": null,
+   "orders": [],
+   "bought": [
+    {
+     "uid": "bought.1",
+     "item": "lighter",
+     "tick": 471
+    }
+   ]
+  }
+ }
+}

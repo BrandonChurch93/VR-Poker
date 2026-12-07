@@ -1,0 +1,76 @@
+The profile of one night's take (B1398 (7)). Made by sound_owner_ninth, Dec 6, 2026, about 4:39 AM MT, alone on the machine.
+Tree: agent/pipeline-sound at 571a70f2e98726bd687712791724f05a4dd3511a. Command: node --cpu-prof --cpu-prof-dir=/tmp/look/prof/p1 src/sound/testing/nightguard.mjs --seeds 2 --take-only --takes-dir /tmp/look/prof/takes
+Plain run: exit 0, 24.09 s. Profiled run: exit 0, 24.38 s; 24.22 s sampled on the main thread, 21,988 samples; the second thread (tsx's loader) 98.5 % idle.
+Function names: tsx gives V8 one line a file, so a function is named by its column in esbuild's output (keepNames, minifyWhitespace) and the const it is assigned to.
+
+sampled 24.22 s, 21988 samples
+SELF by function:
+  4.44 s 18.3%  (anonymous) src/ui/placer.ts:1
+  1.99 s 8.2%  (anonymous) src/hands/math.ts:1
+  1.91 s 7.9%  (anonymous) src/scenes/table/things.ts:1
+  1.75 s 7.2%  set natives (native):0
+  1.24 s 5.1%  (anonymous) src/scenes/sal/puppet/pose.ts:1
+  0.97 s 4.0%  (anonymous) src/hands/table-port.ts:1
+  0.79 s 3.3%  (anonymous) src/hands/skeleton.ts:1
+  0.75 s 3.1%  (garbage collector) (native):0
+  0.72 s 3.0%  (anonymous) src/ui/system.ts:1
+  0.64 s 2.7%  (anonymous) src/scenes/table/kinds.ts:1
+  0.61 s 2.5%  __name src/scenes/sal/puppet/pose.ts:1
+  0.55 s 2.3%  (anonymous) src/scenes/table/cards.ts:1
+  0.51 s 2.1%  (anonymous) src/core/engine.ts:1
+  0.44 s 1.8%  (anonymous) src/scenes/sal/puppet/system.ts:1
+  0.41 s 1.7%  step src/scenes/table/index.ts:1
+  0.40 s 1.7%  (anonymous) src/scenes/room/room.ts:1
+SELF by file:
+  4.68 s 19.3%  src/ui/placer.ts
+  1.99 s 8.2%  src/hands/math.ts
+  1.91 s 7.9%  src/scenes/table/things.ts
+  1.87 s 7.7%  src/scenes/sal/puppet/pose.ts
+  1.75 s 7.2%  (set natives)
+  1.10 s 4.5%  src/hands/skeleton.ts
+  0.97 s 4.0%  src/hands/table-port.ts
+  0.75 s 3.1%  ((garbage collector))
+  0.72 s 3.0%  src/ui/system.ts
+  0.64 s 2.7%  src/scenes/table/kinds.ts
+  0.58 s 2.4%  src/scenes/table/cards.ts
+  0.51 s 2.1%  src/core/engine.ts
+  0.47 s 1.9%  src/scenes/table/index.ts
+  0.45 s 1.8%  src/scenes/room/room.ts
+INCLUSIVE by function (under src/):
+  22.38 s 92.4%  nightOf src/sound/testing/nightguard.mjs:67
+  22.04 s 91.0%  (anonymous) src/core/engine.ts:1
+  7.91 s 32.7%  (anonymous) src/ui/system.ts:1
+  4.93 s 20.3%  (anonymous) src/ui/placer.ts:1
+  4.17 s 17.2%  step src/scenes/table/index.ts:1
+  3.53 s 14.6%  step src/shop/system.ts:1
+  3.40 s 14.0%  (anonymous) src/hands/skeleton.ts:1
+  3.10 s 12.8%  read src/shop/touch.ts:1
+  3.04 s 12.6%  (anonymous) src/scenes/sal/puppet/pose.ts:1
+  3.01 s 12.4%  (anonymous) src/shop/touch.ts:1
+  2.08 s 8.6%  (anonymous) src/scenes/table/things.ts:1
+  2.05 s 8.5%  (anonymous) src/scenes/sal/puppet/api.ts:1
+  1.99 s 8.2%  (anonymous) src/hands/math.ts:1
+  1.79 s 7.4%  step src/hands/moves.ts:1
+  1.53 s 6.3%  (anonymous) src/scenes/sal/puppet/system.ts:1
+  1.41 s 5.8%  __name src/scenes/sal/puppet/pose.ts:1
+  1.22 s 5.0%  (anonymous) src/hands/table-port.ts:1
+  1.09 s 4.5%  (anonymous) src/scenes/table/cards.ts:1
+  0.72 s 3.0%  step src/game/system.ts:1
+  0.69 s 2.8%  __name src/hands/skeleton.ts:1
+  0.68 s 2.8%  (anonymous) src/game/night.ts:1
+  0.65 s 2.7%  (anonymous) src/hands/moves.ts:1
+  0.64 s 2.7%  (anonymous) src/scenes/table/kinds.ts:1
+  0.64 s 2.6%  step src/hands/system.ts:1
+  0.53 s 2.2%  (anonymous) src/hands/system.ts:1
+  0.53 s 2.2%  (anonymous) src/scenes/room/index.ts:1
+  0.51 s 2.1%  (anonymous) src/scenes/room/room.ts:1
+  0.49 s 2.0%  (anonymous) src/talk/adapter.ts:1
+  0.49 s 2.0%  __name src/ui/placer.ts:1
+  0.47 s 1.9%  step src/sound/system.ts:1
+  0.45 s 1.9%  (anonymous) src/talk/engine.ts:1
+  0.43 s 1.8%  (anonymous) src/scenes/table/glass.ts:1
+  0.41 s 1.7%  (anonymous) src/sound/system.ts:1
+  0.37 s 1.5%  createNight.hook.step src/game/system.ts:1
+
+The engine's one tick (src/core/engine.ts, one), its direct callees, inclusive seconds:
+{"all":21.88,"own":0.4,"kids":[["src/ui/system.ts|7222|(anonymous)",7.9],["src/scenes/table/index.ts|7215|step",4.17],["src/shop/system.ts|9876|step",3.53],["src/hands/moves.ts|691|step",1.79],["src/scenes/sal/puppet/system.ts|9974|(anonymous)",1.52],["src/game/system.ts|2356|step",0.71],["src/hands/system.ts|18373|step",0.63],["src/scenes/room/index.ts|1235|(anonymous)",0.52],["src/sound/system.ts|6395|step",0.47],["src/core/inputs.ts|625|at",0.07],["src/talk/system.ts|2996|step",0.04],["src/core/standins/moves.ts|710|step",0.02]]}

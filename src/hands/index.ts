@@ -24,4 +24,4 @@ export { WATCH_SEAT, watchSeat, watchButton, pageWatchDrawn } from "./watch-seat
 export { SLEEVE, SLEEVE_STRAIGHT, armAim, armAimDrawn, armEnd, elbowFor, elbowOf, shoulderFor, shoulderOf, sidewaysBend, sleeveAim, sleeveAimDrawn, sleeveBrought, sleeveEnd, type ArmAim, type ArmPose } from "./sleeve";
 export * from "./table-port";
 export * from "./watch";
-export { REACH, leanFor, rideShare, shoulderPull, stretchFor } from "./reach";
+export { BOUND, REACH, boundLean, leanFor, rideShare, shoulderPull, stretchFor } from "./reach";

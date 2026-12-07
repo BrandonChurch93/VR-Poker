@@ -122,7 +122,8 @@ describe("body laugh on the face (B534 / B538)", () => {
         if (man === "Vince") {
           expect(p2.shapes.browOuterUpLeft ?? 0).toBe(0);
           expect(p2.shapes.browOuterUpRight ?? 0).toBe(0);
-          expect(p2.shapes.browInnerUp ?? 0).toBe(0);
+          // B1771 (2): Vince's laugh takes browInnerUp 0.90.
+          expect(p2.shapes.browInnerUp ?? 0).toBeCloseTo(0.90, 2);
         } else {
           // B1438 (4): Sal's laugh lifts brows into F1's band (L +0.086 ± 0.02, R +0.024 ± 0.02).
           expect(p2.shapes.browOuterUpLeft ?? 0).toBeCloseTo(0.52, 2);
@@ -207,7 +208,8 @@ describe("body laugh on the face (B534 / B538)", () => {
         if (man === "Vince") {
           expect(beatFace.shapes.browDownLeft ?? 0).toBeCloseTo(fileVals.browDownLeft ?? 0, 4);
           expect(beatFace.shapes.browOuterUpLeft ?? 0).toBeCloseTo(fileVals.browOuterUpLeft ?? 0, 4);
-          expect(beatFace.shapes.browInnerUp ?? 0).toBeCloseTo(fileVals.browInnerUp ?? 0, 4);
+          // B1771 (2): Vince's laugh lifts browInnerUp (0.90 hold) over the file's baseline.
+          expect(beatFace.shapes.browInnerUp ?? 0).toBeGreaterThan(fileVals.browInnerUp ?? 0);
         }
       }
     }

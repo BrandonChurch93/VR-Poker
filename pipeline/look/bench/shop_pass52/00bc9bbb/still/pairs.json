@@ -1,0 +1,123 @@
+{
+ "what": "from the seat, 21 bought things at rest: the frame with the one still shape asked for (own) against the frame with every thing drawn by itself (off); read from these files' pixels",
+ "bar": "B1427 (3): no more than 16 pixels differ and none by more than 6 levels, both tiers, lamp on and out",
+ "pairs": [
+  {
+   "tier": "rough",
+   "lamp": "on",
+   "withTheShape": "each21_on_own_seat_rough.png",
+   "without": "each21_on_off_seat_rough.png",
+   "size": [
+    1280,
+    720
+   ],
+   "sha256": [
+    "2c8343aad622eb8a98fe676ee4ce0dcb87e697dd77febe4d79b7a549d45ae1a6",
+    "2c8343aad622eb8a98fe676ee4ce0dcb87e697dd77febe4d79b7a549d45ae1a6"
+   ],
+   "commit": [
+    "00bc9bbb028ae9aff92330fd86aa6ef160536ae8",
+    "00bc9bbb028ae9aff92330fd86aa6ef160536ae8"
+   ],
+   "pixelsDiffer": 0,
+   "largestLevels": 0,
+   "over6Levels": 0,
+   "pixel_254_677": {
+    "withTheShape": [
+     133,
+     111,
+     93
+    ],
+    "without": [
+     133,
+     111,
+     93
+    ]
+   }
+  },
+  {
+   "tier": "rough",
+   "lamp": "out",
+   "withTheShape": "each21_out_own_seat_rough.png",
+   "without": "each21_out_off_seat_rough.png",
+   "size": [
+    1280,
+    720
+   ],
+   "sha256": [
+    "2f4dbf7b5c4e7ebdf2dd0eacc994083497e86db4a5ea7065d270c38803b96ddb",
+    "2f4dbf7b5c4e7ebdf2dd0eacc994083497e86db4a5ea7065d270c38803b96ddb"
+   ],
+   "commit": [
+    "00bc9bbb028ae9aff92330fd86aa6ef160536ae8",
+    "00bc9bbb028ae9aff92330fd86aa6ef160536ae8"
+   ],
+   "pixelsDiffer": 0,
+   "largestLevels": 0,
+   "over6Levels": 0,
+   "pixel_254_677": {
+    "withTheShape": [
+     18,
+     11,
+     7
+    ],
+    "without": [
+     18,
+     11,
+     7
+    ]
+   }
+  },
+  {
+   "tier": "film",
+   "lamp": "on",
+   "withTheShape": "each21_on_own_seat_film.png",
+   "without": "each21_on_off_seat_film.png",
+   "size": [
+    2720,
+    1530
+   ],
+   "sha256": [
+    "3abcb53fcbbfe1d01787ac0b9f2e671ac13964637581dfea8f76b3cf99ffffa6",
+    "3abcb53fcbbfe1d01787ac0b9f2e671ac13964637581dfea8f76b3cf99ffffa6"
+   ],
+   "commit": [
+    "00bc9bbb028ae9aff92330fd86aa6ef160536ae8",
+    "00bc9bbb028ae9aff92330fd86aa6ef160536ae8"
+   ],
+   "pixelsDiffer": 0,
+   "largestLevels": 0,
+   "over6Levels": 0,
+   "pixel_254_677": {
+    "withTheShape": null,
+    "without": null
+   }
+  },
+  {
+   "tier": "film",
+   "lamp": "out",
+   "withTheShape": "each21_out_own_seat_film.png",
+   "without": "each21_out_off_seat_film.png",
+   "size": [
+    2720,
+    1530
+   ],
+   "sha256": [
+    "6f1c65e4ed085d013d64b290489e7ef4aef927d3ae88553155e075596d87b201",
+    "6f1c65e4ed085d013d64b290489e7ef4aef927d3ae88553155e075596d87b201"
+   ],
+   "commit": [
+    "00bc9bbb028ae9aff92330fd86aa6ef160536ae8",
+    "00bc9bbb028ae9aff92330fd86aa6ef160536ae8"
+   ],
+   "pixelsDiffer": 0,
+   "largestLevels": 0,
+   "over6Levels": 0,
+   "pixel_254_677": {
+    "withTheShape": null,
+    "without": null
+   }
+  }
+ ],
+ "notMet": "pixel (254, 677) on the rough tier differed between two draws of one tree in an earlier pass (cause UNKNOWN, with the light's builder); in these pairs it does not differ"
+}

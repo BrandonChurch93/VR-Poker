@@ -1,0 +1,293 @@
+{
+ "band": "B - R >= 18, B - G >= 8, G - R >= 5, rows 380 down; pieces of 300 px or more, 8 neighbours",
+ "stills": {
+  "glass_far": {
+   "size": [
+    1360,
+    765
+   ],
+   "pieces": [
+    {
+     "pixels": 11363,
+     "box": [
+      862,
+      560,
+      1074,
+      764
+     ],
+     "onTheBottom40Rows": 820,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    },
+    {
+     "pixels": 1561,
+     "box": [
+      448,
+      741,
+      541,
+      764
+     ],
+     "onTheBottom40Rows": 1561,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    }
+   ],
+   "endInTheAir": 0
+  },
+  "house_far": {
+   "size": [
+    1360,
+    765
+   ],
+   "pieces": [
+    {
+     "pixels": 15393,
+     "box": [
+      856,
+      593,
+      1074,
+      764
+     ],
+     "onTheBottom40Rows": 4597,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    },
+    {
+     "pixels": 1607,
+     "box": [
+      447,
+      741,
+      540,
+      764
+     ],
+     "onTheBottom40Rows": 1607,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    },
+    {
+     "pixels": 515,
+     "box": [
+      830,
+      579,
+      886,
+      606
+     ],
+     "onTheBottom40Rows": 0,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": false
+    }
+   ],
+   "endInTheAir": 1
+  },
+  "keys_far": {
+   "size": [
+    1360,
+    765
+   ],
+   "pieces": [
+    {
+     "pixels": 18696,
+     "box": [
+      393,
+      578,
+      619,
+      764
+     ],
+     "onTheBottom40Rows": 4878,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    },
+    {
+     "pixels": 3192,
+     "box": [
+      817,
+      712,
+      923,
+      760
+     ],
+     "onTheBottom40Rows": 2436,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    },
+    {
+     "pixels": 438,
+     "box": [
+      584,
+      564,
+      632,
+      592
+     ],
+     "onTheBottom40Rows": 0,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": false
+    }
+   ],
+   "endInTheAir": 1
+  },
+  "ranking_far": {
+   "size": [
+    1360,
+    765
+   ],
+   "pieces": [
+    {
+     "pixels": 4205,
+     "box": [
+      825,
+      394,
+      923,
+      474
+     ],
+     "onTheBottom40Rows": 0,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": false
+    },
+    {
+     "pixels": 2209,
+     "box": [
+      1024,
+      566,
+      1099,
+      623
+     ],
+     "onTheBottom40Rows": 0,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": false
+    },
+    {
+     "pixels": 1602,
+     "box": [
+      446,
+      741,
+      539,
+      764
+     ],
+     "onTheBottom40Rows": 1602,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    },
+    {
+     "pixels": 512,
+     "box": [
+      1072,
+      624,
+      1103,
+      639
+     ],
+     "onTheBottom40Rows": 0,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": false
+    }
+   ],
+   "endInTheAir": 3
+  },
+  "roll_far": {
+   "size": [
+    1360,
+    765
+   ],
+   "pieces": [
+    {
+     "pixels": 12003,
+     "box": [
+      468,
+      569,
+      663,
+      751
+     ],
+     "onTheBottom40Rows": 1292,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    },
+    {
+     "pixels": 2410,
+     "box": [
+      817,
+      712,
+      900,
+      760
+     ],
+     "onTheBottom40Rows": 1690,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    },
+    {
+     "pixels": 459,
+     "box": [
+      417,
+      748,
+      463,
+      764
+     ],
+     "onTheBottom40Rows": 459,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    }
+   ],
+   "endInTheAir": 0
+  },
+  "stack_far": {
+   "size": [
+    1360,
+    765
+   ],
+   "pieces": [
+    {
+     "pixels": 18325,
+     "box": [
+      366,
+      578,
+      602,
+      764
+     ],
+     "onTheBottom40Rows": 4688,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    },
+    {
+     "pixels": 2975,
+     "box": [
+      822,
+      711,
+      921,
+      761
+     ],
+     "onTheBottom40Rows": 2269,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": true
+    },
+    {
+     "pixels": 466,
+     "box": [
+      561,
+      563,
+      615,
+      595
+     ],
+     "onTheBottom40Rows": 0,
+     "onTheLeft40Columns": 0,
+     "onTheRight40Columns": 0,
+     "reachesAnEdge": false
+    }
+   ],
+   "endInTheAir": 1
+  }
+ }
+}

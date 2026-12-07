@@ -1,0 +1,765 @@
+[
+ {
+  "id": "A3.16",
+  "speaker": "Sal",
+  "seconds": 1.75,
+  "words": [
+   "Forty",
+   "to",
+   "you."
+  ],
+  "sound": {
+   "from": 0.03,
+   "to": 1.63
+  },
+  "alignedKept": true,
+  "hearings": [
+   {
+    "model": "small.en",
+    "words": [
+     [
+      "40",
+      0,
+      0.56,
+      0.741
+     ],
+     [
+      "to",
+      0.56,
+      1.14,
+      0.924
+     ],
+     [
+      "you.",
+      1.14,
+      1.4,
+      0.941
+     ]
+    ]
+   }
+  ],
+  "before": {
+   "passed": false,
+   "state": "not timed: the tool could not place the words",
+   "why": "the tool is not sure of \"you.\" (score 0, at 1.489 to 1.549 s): its own score for the word is under 0.1",
+   "wordTimes": [
+    {
+     "w": "Forty",
+     "start": 0.19,
+     "end": 0.67
+    },
+    {
+     "w": "to",
+     "start": 0.99,
+     "end": 1.07
+    },
+    {
+     "w": "you.",
+     "start": 1.23,
+     "end": 1.55
+    }
+   ]
+  },
+  "after": {
+   "passed": false,
+   "state": "not timed: the tool could not place the words",
+   "by": "the service's letter times as they came",
+   "wordTimes": [
+    {
+     "w": "Forty",
+     "start": 0.19,
+     "end": 0.67
+    },
+    {
+     "w": "to",
+     "start": 0.99,
+     "end": 1.07
+    },
+    {
+     "w": "you.",
+     "start": 1.23,
+     "end": 1.55
+    }
+   ],
+   "moved": null
+  }
+ },
+ {
+  "id": "A9.11",
+  "speaker": "Donnie",
+  "seconds": 0.94,
+  "words": [
+   "Pair!"
+  ],
+  "sound": {
+   "from": 0.03,
+   "to": 0.82
+  },
+  "alignedKept": true,
+  "hearings": [
+   {
+    "model": "small.en",
+    "words": [
+     [
+      "PAIR!",
+      0,
+      0.6,
+      0.544
+     ]
+    ]
+   }
+  ],
+  "before": {
+   "passed": false,
+   "state": "not timed: the tool could not place the words",
+   "why": "the tool is not sure of \"Pair!\" (score 0, at 0.552 to 0.654 s): its own score for the word is under 0.1",
+   "wordTimes": [
+    {
+     "w": "Pair!",
+     "start": 0.15,
+     "end": 0.71
+    }
+   ]
+  },
+  "after": {
+   "passed": true,
+   "state": "placed by a second way: the word times of a hearing",
+   "by": "the word times of a speech-to-text hearing of the file (small.en)",
+   "wordTimes": [
+    {
+     "w": "Pair!",
+     "start": 0.03,
+     "end": 0.6
+    }
+   ],
+   "moved": {
+    "start": {
+     "w": "Pair!",
+     "by": 0.12,
+     "timing": 0.15,
+     "tool": 0.03
+    },
+    "end": {
+     "w": "Pair!",
+     "by": 0.11,
+     "timing": 0.71,
+     "tool": 0.6
+    }
+   }
+  }
+ },
+ {
+  "id": "A9.20",
+  "speaker": "Sal",
+  "seconds": 2.4,
+  "words": [
+   "Trips",
+   "count",
+   "'em."
+  ],
+  "sound": {
+   "from": 0.03,
+   "to": 2.28
+  },
+  "alignedKept": true,
+  "hearings": [
+   {
+    "model": "small.en",
+    "words": [
+     [
+      "Trips!",
+      0,
+      0.94,
+      0.814
+     ],
+     [
+      "Count",
+      1.6,
+      1.78,
+      0.749
+     ],
+     [
+      "'em!",
+      1.78,
+      2.06,
+      0.513
+     ]
+    ]
+   }
+  ],
+  "before": {
+   "passed": false,
+   "state": "not timed: the tool could not place the words",
+   "why": "the tool is not sure of \"'em.\" (score 0, at 2.178 to 2.218 s): its own score for the word is under 0.1",
+   "wordTimes": [
+    {
+     "w": "Trips",
+     "start": 0.11,
+     "end": 0.91
+    },
+    {
+     "w": "count",
+     "start": 1.47,
+     "end": 1.87
+    },
+    {
+     "w": "'em.",
+     "start": 2.083,
+     "end": 2.19
+    }
+   ]
+  },
+  "after": {
+   "passed": true,
+   "state": "placed by a second way: the word times of a hearing",
+   "by": "the word times of a speech-to-text hearing of the file (small.en)",
+   "wordTimes": [
+    {
+     "w": "Trips",
+     "start": 0.03,
+     "end": 0.94
+    },
+    {
+     "w": "count",
+     "start": 1.6,
+     "end": 1.78
+    },
+    {
+     "w": "'em.",
+     "start": 1.78,
+     "end": 2.06
+    }
+   ],
+   "moved": {
+    "start": {
+     "w": "'em.",
+     "by": 0.303,
+     "timing": 2.083,
+     "tool": 1.78
+    },
+    "end": {
+     "w": "'em.",
+     "by": 0.13,
+     "timing": 2.19,
+     "tool": 2.06
+    }
+   }
+  }
+ },
+ {
+  "id": "A10.30",
+  "speaker": "Donnie",
+  "seconds": 1.57,
+  "words": [
+   "Aw,",
+   "man."
+  ],
+  "sound": {
+   "from": 0.03,
+   "to": 1.51
+  },
+  "alignedKept": true,
+  "hearings": [
+   {
+    "model": "small.en",
+    "words": [
+     [
+      "Oh,",
+      0,
+      0.48,
+      0.46
+     ],
+     [
+      "man.",
+      0.94,
+      1,
+      0.974
+     ]
+    ]
+   },
+   {
+    "model": "medium.en",
+    "words": [
+     [
+      "Oh,",
+      0,
+      0.48,
+      0.426
+     ],
+     [
+      "man...",
+      0.7,
+      1.54,
+      0.719
+     ]
+    ]
+   }
+  ],
+  "before": {
+   "passed": false,
+   "state": "not timed: the tool could not place the words",
+   "why": "the tool is not sure of \"Aw,\" (score 0.011, at 0.382 to 0.745 s), \"man.\" (score 0.001, at 1.228 to 1.288 s): its own score for the word is under 0.1",
+   "wordTimes": [
+    {
+     "w": "Aw,",
+     "start": 0.13,
+     "end": 0.45
+    },
+    {
+     "w": "man.",
+     "start": 0.77,
+     "end": 1.25
+    }
+   ]
+  },
+  "after": {
+   "passed": false,
+   "state": "not timed: the tool could not place the words",
+   "by": "the service's letter times as they came",
+   "wordTimes": [
+    {
+     "w": "Aw,",
+     "start": 0.13,
+     "end": 0.45
+    },
+    {
+     "w": "man.",
+     "start": 0.77,
+     "end": 1.25
+    }
+   ],
+   "moved": null
+  }
+ },
+ {
+  "id": "A13.06",
+  "speaker": "Vince",
+  "seconds": 1.33,
+  "words": [
+   "Still",
+   "you."
+  ],
+  "sound": {
+   "from": 0.01,
+   "to": 1.23
+  },
+  "alignedKept": true,
+  "hearings": [
+   {
+    "model": "small.en",
+    "words": [
+     [
+      "Still",
+      0,
+      0.56,
+      0.591
+     ],
+     [
+      "you.",
+      0.56,
+      0.96,
+      0.76
+     ]
+    ]
+   }
+  ],
+  "before": {
+   "passed": false,
+   "state": "not timed: the tool could not place the words",
+   "why": "the tool is not sure of \"you.\" (score 0.001, at 1.048 to 1.108 s): its own score for the word is under 0.1",
+   "wordTimes": [
+    {
+     "w": "Still",
+     "start": 0.241,
+     "end": 0.641
+    },
+    {
+     "w": "you.",
+     "start": 0.801,
+     "end": 1.201
+    }
+   ]
+  },
+  "after": {
+   "passed": true,
+   "state": "placed by a second way: the word times of a hearing",
+   "by": "the word times of a speech-to-text hearing of the file (small.en)",
+   "wordTimes": [
+    {
+     "w": "Still",
+     "start": 0.01,
+     "end": 0.56
+    },
+    {
+     "w": "you.",
+     "start": 0.56,
+     "end": 0.96
+    }
+   ],
+   "moved": {
+    "start": {
+     "w": "you.",
+     "by": 0.241,
+     "timing": 0.801,
+     "tool": 0.56
+    },
+    "end": {
+     "w": "you.",
+     "by": 0.241,
+     "timing": 1.201,
+     "tool": 0.96
+    }
+   }
+  }
+ },
+ {
+  "id": "B6.04",
+  "speaker": "Sal",
+  "seconds": 1.86,
+  "words": [
+   "Today,",
+   "new",
+   "guy."
+  ],
+  "sound": {
+   "from": 0.03,
+   "to": 1.63
+  },
+  "alignedKept": true,
+  "hearings": [
+   {
+    "model": "small.en",
+    "words": [
+     [
+      "Today,",
+      0,
+      0.44,
+      0.697
+     ],
+     [
+      "new",
+      1,
+      1.1,
+      0.797
+     ],
+     [
+      "guy.",
+      1.1,
+      1.42,
+      0.976
+     ]
+    ]
+   }
+  ],
+  "before": {
+   "passed": false,
+   "state": "not timed: the tool could not place the words",
+   "why": "the tool is not sure of \"guy.\" (score 0, at 1.476 to 1.537 s): its own score for the word is under 0.1",
+   "wordTimes": [
+    {
+     "w": "Today,",
+     "start": 0.02,
+     "end": 0.5
+    },
+    {
+     "w": "new",
+     "start": 0.98,
+     "end": 1.14
+    },
+    {
+     "w": "guy.",
+     "start": 1.22,
+     "end": 1.54
+    }
+   ]
+  },
+  "after": {
+   "passed": true,
+   "state": "placed by a second way: the word times of a hearing",
+   "by": "the word times of a speech-to-text hearing of the file (small.en)",
+   "wordTimes": [
+    {
+     "w": "Today,",
+     "start": 0.03,
+     "end": 0.44
+    },
+    {
+     "w": "new",
+     "start": 1,
+     "end": 1.1
+    },
+    {
+     "w": "guy.",
+     "start": 1.1,
+     "end": 1.42
+    }
+   ],
+   "moved": {
+    "start": {
+     "w": "guy.",
+     "by": 0.12,
+     "timing": 1.22,
+     "tool": 1.1
+    },
+    "end": {
+     "w": "guy.",
+     "by": 0.12,
+     "timing": 1.54,
+     "tool": 1.42
+    }
+   }
+  }
+ },
+ {
+  "id": "C11.06",
+  "speaker": "Vince",
+  "seconds": 0.84,
+  "words": [
+   "Help",
+   "you?"
+  ],
+  "sound": {
+   "from": 0.03,
+   "to": 0.72
+  },
+  "alignedKept": true,
+  "hearings": [
+   {
+    "model": "small.en",
+    "words": [
+     [
+      "Help",
+      0,
+      0.36,
+      0.538
+     ],
+     [
+      "you?",
+      0.36,
+      0.6,
+      0.945
+     ]
+    ]
+   }
+  ],
+  "before": {
+   "passed": false,
+   "state": "not timed: the tool could not place the words",
+   "why": "the tool is not sure of \"you?\" (score 0.091, at 0.471 to 0.697 s): its own score for the word is under 0.1",
+   "wordTimes": [
+    {
+     "w": "Help",
+     "start": 0.16,
+     "end": 0.4
+    },
+    {
+     "w": "you?",
+     "start": 0.48,
+     "end": 0.64
+    }
+   ]
+  },
+  "after": {
+   "passed": true,
+   "state": "placed by a second way: the word times of a hearing",
+   "by": "the word times of a speech-to-text hearing of the file (small.en)",
+   "wordTimes": [
+    {
+     "w": "Help",
+     "start": 0.03,
+     "end": 0.36
+    },
+    {
+     "w": "you?",
+     "start": 0.36,
+     "end": 0.6
+    }
+   ],
+   "moved": {
+    "start": {
+     "w": "Help",
+     "by": 0.13,
+     "timing": 0.16,
+     "tool": 0.03
+    },
+    "end": {
+     "w": "you?",
+     "by": 0.04,
+     "timing": 0.64,
+     "tool": 0.6
+    }
+   }
+  }
+ },
+ {
+  "id": "D1.17",
+  "speaker": "Donnie",
+  "seconds": 1.46,
+  "words": [
+   "Consulting",
+   "who?"
+  ],
+  "sound": {
+   "from": 0.03,
+   "to": 1.35
+  },
+  "alignedKept": true,
+  "hearings": [
+   {
+    "model": "small.en",
+    "words": [
+     [
+      "Consulting",
+      0,
+      0.7,
+      0.464
+     ],
+     [
+      "who?",
+      0.7,
+      1.18,
+      0.876
+     ]
+    ]
+   }
+  ],
+  "before": {
+   "passed": false,
+   "state": "not timed: the tool could not place the words",
+   "why": "the tool is not sure of \"who?\" (score 0.001, at 1.257 to 1.318 s): its own score for the word is under 0.1",
+   "wordTimes": [
+    {
+     "w": "Consulting",
+     "start": 0.06,
+     "end": 0.86
+    },
+    {
+     "w": "who?",
+     "start": 0.94,
+     "end": 1.35
+    }
+   ]
+  },
+  "after": {
+   "passed": true,
+   "state": "placed by a second way: the word times of a hearing",
+   "by": "the word times of a speech-to-text hearing of the file (small.en)",
+   "wordTimes": [
+    {
+     "w": "Consulting",
+     "start": 0.03,
+     "end": 0.7
+    },
+    {
+     "w": "who?",
+     "start": 0.7,
+     "end": 1.18
+    }
+   ],
+   "moved": {
+    "start": {
+     "w": "who?",
+     "by": 0.24,
+     "timing": 0.94,
+     "tool": 0.7
+    },
+    "end": {
+     "w": "who?",
+     "by": 0.4,
+     "timing": 1.58,
+     "tool": 1.18
+    }
+   }
+  }
+ },
+ {
+  "id": "D1.157",
+  "speaker": "Vince",
+  "seconds": 1.76,
+  "words": [
+   "Jag",
+   "älskar",
+   "dig."
+  ],
+  "sound": {
+   "from": 0.01,
+   "to": 1.72
+  },
+  "alignedKept": true,
+  "hearings": [
+   {
+    "model": "small.en",
+    "words": [
+     [
+      "Yogelskade",
+      0,
+      1.44,
+      0.438
+     ]
+    ]
+   },
+   {
+    "model": "medium.en",
+    "words": [
+     [
+      "Jörg",
+      0,
+      0.64,
+      0.532
+     ],
+     [
+      "Elsgårdet",
+      0.64,
+      1.64,
+      0.366
+     ]
+    ]
+   }
+  ],
+  "before": {
+   "passed": false,
+   "state": "not timed: the tool could not place the words",
+   "why": "the tool is not sure of \"dig.\" (score 0.088, at 1.376 to 1.639 s): its own score for the word is under 0.1",
+   "wordTimes": [
+    {
+     "w": "Jag",
+     "start": 0.08,
+     "end": 0.48
+    },
+    {
+     "w": "älskar",
+     "start": 0.8,
+     "end": 1.28
+    },
+    {
+     "w": "dig.",
+     "start": 1.36,
+     "end": 1.72
+    }
+   ]
+  },
+  "after": {
+   "passed": false,
+   "state": "not timed: the tool could not place the words",
+   "by": "the service's letter times as they came",
+   "wordTimes": [
+    {
+     "w": "Jag",
+     "start": 0.08,
+     "end": 0.48
+    },
+    {
+     "w": "älskar",
+     "start": 0.8,
+     "end": 1.28
+    },
+    {
+     "w": "dig.",
+     "start": 1.36,
+     "end": 1.72
+    }
+   ],
+   "moved": null
+  }
+ }
+]

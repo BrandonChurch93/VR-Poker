@@ -29,7 +29,7 @@ interface SipWindow {
 
 export const SIP_LIPS_WINDOWS: Readonly<Record<string, SipWindow>> = {
   "sal.action.sip.1": { liftStart: 12, holdStart: 26, holdEnd: 30, lowerEnd: 45 },
-  "sal.action.sip.2": { liftStart: 26, holdStart: 38, holdEnd: 40, lowerEnd: 58 },
+  "sal.action.sip.2": { liftStart: 14, holdStart: 38, holdEnd: 38, lowerEnd: 60 },
   "sal.action.sip.3": { liftStart: 13, holdStart: 28, holdEnd: 28, lowerEnd: 44 },
 };
 
@@ -66,6 +66,7 @@ const _pHold = new THREE.Vector3();
 const _qHold = new THREE.Quaternion();
 const _pHand = new THREE.Vector3();
 const _qHand = new THREE.Quaternion();
+const _qBone = new THREE.Quaternion();
 const _qParent = new THREE.Quaternion();
 const _qDelta = new THREE.Quaternion();
 const _vA = new THREE.Vector3();
@@ -109,9 +110,268 @@ interface GrabCache {
 export interface SipRig {
   /** Applies B893 lips-and-fill-tilt left-arm IK when `now` is inside a sip carry window. Returns true if applied. */
   apply(world: SipWorld, now: { name: string; step: number; as: string }): boolean;
+  /** B1162 (5)(a): shifts Sal's left hand to a clean outer-wall grip on sip clips (0 points > 2 mm inside glass). */
+  applySipGrip(name: string, step: number): void;
+  /** B1162 (5)(a) & B1288 (4): keeps Sal's empty left hand out of his standing glass (wall or hollow) on every non-carried tick. Returns true if moved. */
+  clearStandingGlass(world: SipWorld, towardGrip?: boolean): boolean;
   /** B1038 (1): routes Sal's empty left hand over/around `glass.Sal` on the felt during cut-sip release into another action. */
   clearGlassOnRelease(world: SipWorld, weight: number): void;
+  /** B1344 (3): keeps Sal's right forearm, cuff, and hand clear of standing `roll.Sal.0` and `stack.Sal.*` on the felt. Returns true if moved. */
+  clearRightStandingProps(world: SipWorld): boolean;
 }
+
+const LEFT_HAND_BONES: ReadonlySet<string> = new Set([
+  "hand_L",
+  "index_1_L", "index_2_L", "index_3_L",
+  "little_1_L", "little_2_L", "little_3_L",
+  "middle_1_L", "middle_2_L", "middle_3_L",
+  "ring_1_L", "ring_2_L", "ring_3_L",
+  "thumb_1_L", "thumb_2_L", "thumb_3_L",
+]);
+// B1328 (2): forearm_L and the sleeve cuff count with the 16 left-hand bones against the standing glass.
+const LEFT_ARM_GLASS_BONES: ReadonlySet<string> = new Set([
+  "forearm_L",
+  ...LEFT_HAND_BONES,
+]);
+// B1344 (3): forearm_R and the sleeve cuff count with the 16 right-hand bones against roll.Sal.0 and stack.Sal.
+const RIGHT_ARM_PROP_BONES: ReadonlySet<string> = new Set([
+  "forearm_R",
+  "hand_R",
+  "index_1_R", "index_2_R", "index_3_R",
+  "little_1_R", "little_2_R", "little_3_R",
+  "middle_1_R", "middle_2_R", "middle_3_R",
+  "ring_1_R", "ring_2_R", "ring_3_R",
+  "thumb_1_R", "thumb_2_R", "thumb_3_R",
+]);
+const ROLL_KIND = kindOf("roll");
+const STACK_KIND = kindOf("stack");
+const ROLL_RAD = ROLL_KIND.size[0] / 2;
+const ROLL_HALF_H = ROLL_KIND.size[1] / 2;
+const STACK_HALF_X = STACK_KIND.size[0] / 2;
+const STACK_HALF_Y = STACK_KIND.size[1] / 2;
+const STACK_HALF_Z = STACK_KIND.size[2] / 2;
+const _vLocalProp = new THREE.Vector3();
+const _qRollInv = new THREE.Quaternion();
+const _stackInvPool: THREE.Quaternion[] = [];
+const _tmpBindV = new THREE.Vector3();
+const _tmpBoneV = new THREE.Vector3();
+const _tmpMat4 = new THREE.Matrix4();
+const _tmpMeshWorldBindInv = new THREE.Matrix4();
+const _tmpWorldBoneMat = new THREE.Matrix4();
+
+interface FastVertPack {
+  mesh: THREE.SkinnedMesh;
+  count: number;
+  /** Bind-matrix-transformed vertex positions: [x0, y0, z0, ...]. */
+  bindPos: Float32Array;
+  /** Packed local bone indices (0..usedBones.length-1) * 16 for 4 influences per vertex. */
+  jOff: Uint16Array;
+  /** Skin weights for 4 influences per vertex. */
+  wts: Float32Array;
+  /** Distinct skeleton bone indices referenced by vertices in this pack. */
+  usedBoneIdx: Uint16Array;
+  /** Corresponding Bone objects for fast world-position AABB broadphase. */
+  usedBones: THREE.Bone[];
+  /** Corresponding boneInverses matrices for fast per-pack bone matrix updates (no full skeleton.update()). */
+  usedBoneInvs: THREE.Matrix4[];
+  /** Exact per-bone local AABB in bone-local space: [cx, cy, cz, ex, ey, ez] per used bone (+5 mm slack). */
+  usedBoneBox: Float32Array;
+  /** Scratch buffer holding (mesh.matrixWorld * bindMatrixInverse * bone.matrixWorld * boneInverse) per used bone. */
+  worldBoneMats: Float32Array;
+}
+
+const buildFastVertPack = (
+  mesh: THREE.SkinnedMesh,
+  vertIndices: number[],
+): FastVertPack => {
+  const posAttr = mesh.geometry.getAttribute("position");
+  const skinIdxAttr = mesh.geometry.getAttribute("skinIndex");
+  const skinWtAttr = mesh.geometry.getAttribute("skinWeight");
+  const count = vertIndices.length;
+  const bindPos = new Float32Array(count * 3);
+  const jOff = new Uint16Array(count * 4);
+  const wts = new Float32Array(count * 4);
+  const boneMap = new Map<number, number>();
+  const usedBoneIdxList: number[] = [];
+  const usedBones: THREE.Bone[] = [];
+  const usedBoneInvs: THREE.Matrix4[] = [];
+  const bMinX: number[] = [], bMaxX: number[] = [];
+  const bMinY: number[] = [], bMaxY: number[] = [];
+  const bMinZ: number[] = [], bMaxZ: number[] = [];
+  const bones = mesh.skeleton.bones;
+  const boneInverses = mesh.skeleton.boneInverses;
+  const bindMatrix = mesh.bindMatrix;
+
+  const getLocalBone = (skelBoneIdx: number): number => {
+    let li = boneMap.get(skelBoneIdx);
+    if (li === undefined) {
+      li = usedBoneIdxList.length;
+      boneMap.set(skelBoneIdx, li);
+      usedBoneIdxList.push(skelBoneIdx);
+      usedBones.push(bones[skelBoneIdx]!);
+      usedBoneInvs.push(boneInverses[skelBoneIdx]!);
+      bMinX.push(Infinity); bMaxX.push(-Infinity);
+      bMinY.push(Infinity); bMaxY.push(-Infinity);
+      bMinZ.push(Infinity); bMaxZ.push(-Infinity);
+    }
+    return li;
+  };
+
+  for (let k = 0; k < count; k++) {
+    const vi = vertIndices[k]!;
+    _tmpBindV.fromBufferAttribute(posAttr, vi).applyMatrix4(bindMatrix);
+    bindPos[k * 3] = _tmpBindV.x;
+    bindPos[k * 3 + 1] = _tmpBindV.y;
+    bindPos[k * 3 + 2] = _tmpBindV.z;
+    for (let j = 0; j < 4; j++) {
+      const w = skinWtAttr.getComponent(vi, j);
+      wts[k * 4 + j] = w;
+      if (w > 0) {
+        const bi = skinIdxAttr.getComponent(vi, j);
+        const li = getLocalBone(bi);
+        jOff[k * 4 + j] = li * 16;
+        const inv = boneInverses[bi];
+        if (inv) {
+          _tmpBoneV.copy(_tmpBindV).applyMatrix4(inv);
+          if (_tmpBoneV.x < bMinX[li]!) bMinX[li] = _tmpBoneV.x;
+          if (_tmpBoneV.x > bMaxX[li]!) bMaxX[li] = _tmpBoneV.x;
+          if (_tmpBoneV.y < bMinY[li]!) bMinY[li] = _tmpBoneV.y;
+          if (_tmpBoneV.y > bMaxY[li]!) bMaxY[li] = _tmpBoneV.y;
+          if (_tmpBoneV.z < bMinZ[li]!) bMinZ[li] = _tmpBoneV.z;
+          if (_tmpBoneV.z > bMaxZ[li]!) bMaxZ[li] = _tmpBoneV.z;
+        }
+      } else {
+        jOff[k * 4 + j] = 0;
+      }
+    }
+  }
+  const usedBoneBox = new Float32Array(usedBoneIdxList.length * 6);
+  const SLACK = 0.005; // 5 mm safety slack; Arvo AABB of convex bone-local boxes guarantees 0 false negatives
+  for (let i = 0; i < usedBoneIdxList.length; i++) {
+    const o = i * 6;
+    if (bMinX[i]! <= bMaxX[i]!) {
+      usedBoneBox[o] = (bMinX[i]! + bMaxX[i]!) * 0.5;
+      usedBoneBox[o + 1] = (bMinY[i]! + bMaxY[i]!) * 0.5;
+      usedBoneBox[o + 2] = (bMinZ[i]! + bMaxZ[i]!) * 0.5;
+      usedBoneBox[o + 3] = (bMaxX[i]! - bMinX[i]!) * 0.5 + SLACK;
+      usedBoneBox[o + 4] = (bMaxY[i]! - bMinY[i]!) * 0.5 + SLACK;
+      usedBoneBox[o + 5] = (bMaxZ[i]! - bMinZ[i]!) * 0.5 + SLACK;
+    }
+  }
+  return {
+    mesh,
+    count,
+    bindPos,
+    jOff,
+    wts,
+    usedBoneIdx: Uint16Array.from(usedBoneIdxList),
+    usedBones,
+    usedBoneInvs,
+    usedBoneBox,
+    worldBoneMats: new Float32Array(usedBoneIdxList.length * 16),
+  };
+};
+
+const computePackAABB = (p: FastVertPack, out: Float64Array): void => {
+  let minX = Infinity, maxX = -Infinity;
+  let minY = Infinity, maxY = -Infinity;
+  let minZ = Infinity, maxZ = -Infinity;
+  const bones = p.usedBones;
+  const box = p.usedBoneBox;
+  for (let bi = 0; bi < bones.length; bi++) {
+    const e = bones[bi]!.matrixWorld.elements;
+    const o = bi * 6;
+    const cx = box[o]!, cy = box[o + 1]!, cz = box[o + 2]!;
+    const ex = box[o + 3]!, ey = box[o + 4]!, ez = box[o + 5]!;
+    const e0 = e[0]!, e1 = e[1]!, e2 = e[2]!;
+    const e4 = e[4]!, e5 = e[5]!, e6 = e[6]!;
+    const e8 = e[8]!, e9 = e[9]!, e10 = e[10]!;
+    const wcx = e0 * cx + e4 * cy + e8 * cz + e[12]!;
+    const wcy = e1 * cx + e5 * cy + e9 * cz + e[13]!;
+    const wcz = e2 * cx + e6 * cy + e10 * cz + e[14]!;
+    const wex = (e0 < 0 ? -e0 : e0) * ex + (e4 < 0 ? -e4 : e4) * ey + (e8 < 0 ? -e8 : e8) * ez;
+    const wey = (e1 < 0 ? -e1 : e1) * ex + (e5 < 0 ? -e5 : e5) * ey + (e9 < 0 ? -e9 : e9) * ez;
+    const wez = (e2 < 0 ? -e2 : e2) * ex + (e6 < 0 ? -e6 : e6) * ey + (e10 < 0 ? -e10 : e10) * ez;
+    if (wcx - wex < minX) minX = wcx - wex;
+    if (wcx + wex > maxX) maxX = wcx + wex;
+    if (wcy - wey < minY) minY = wcy - wey;
+    if (wcy + wey > maxY) maxY = wcy + wey;
+    if (wcz - wez < minZ) minZ = wcz - wez;
+    if (wcz + wez > maxZ) maxZ = wcz + wez;
+  }
+  out[0] = minX; out[1] = maxX;
+  out[2] = minY; out[3] = maxY;
+  out[4] = minZ; out[5] = maxZ;
+};
+
+const computePacksAABB = (
+  packs: readonly FastVertPack[],
+  out: Float64Array,
+): void => {
+  let minX = Infinity, maxX = -Infinity;
+  let minY = Infinity, maxY = -Infinity;
+  let minZ = Infinity, maxZ = -Infinity;
+  for (let pi = 0; pi < packs.length; pi++) {
+    computePackAABB(packs[pi]!, _packAabbScratch);
+    if (_packAabbScratch[0]! < minX) minX = _packAabbScratch[0]!;
+    if (_packAabbScratch[1]! > maxX) maxX = _packAabbScratch[1]!;
+    if (_packAabbScratch[2]! < minY) minY = _packAabbScratch[2]!;
+    if (_packAabbScratch[3]! > maxY) maxY = _packAabbScratch[3]!;
+    if (_packAabbScratch[4]! < minZ) minZ = _packAabbScratch[4]!;
+    if (_packAabbScratch[5]! > maxZ) maxZ = _packAabbScratch[5]!;
+  }
+  out[0] = minX; out[1] = maxX;
+  out[2] = minY; out[3] = maxY;
+  out[4] = minZ; out[5] = maxZ;
+};
+
+const updatePackWorldBoneMats = (p: FastVertPack): void => {
+  const m = p.mesh;
+  _tmpMeshWorldBindInv.multiplyMatrices(m.matrixWorld, m.bindMatrixInverse);
+  const bones = p.usedBones;
+  const invs = p.usedBoneInvs;
+  const out = p.worldBoneMats;
+  for (let i = 0; i < bones.length; i++) {
+    _tmpMat4.multiplyMatrices(bones[i]!.matrixWorld, invs[i]!);
+    _tmpWorldBoneMat.multiplyMatrices(_tmpMeshWorldBindInv, _tmpMat4);
+    _tmpWorldBoneMat.toArray(out, i * 16);
+  }
+};
+const _aabbScratch = new Float64Array(6);
+const _packAabbScratch = new Float64Array(6);
+// Measured on film & rough sal-body at sip grab (B1288): lowering the grip on the glass and turning the
+// wrist (+35° yaw, +10° pitch, -10° roll) with folded thumb and curled fingers wraps the fingers outside
+// the 78 mm x 85 mm glass cylinder (0 pts > 2 mm inside on both tiers) while keeping both of Sal's eyes
+// completely unobstructed from the seat camera at all fills (0.80, 0.50, 0.35, 0.20) and keeping the elbow
+// low enough to eliminate rough-tier sal_jacket shoulder-to-elbow spikes.
+const SIP_GRIP_SHIFT_X = 0.132;
+const SIP_GRIP_SHIFT_Y = -0.020;
+const SIP_GRIP_SHIFT_Z = -0.055;
+const SIP_GRIP_ROT = new THREE.Quaternion().setFromEuler(
+  new THREE.Euler((10 * Math.PI) / 180, (35 * Math.PI) / 180, (-10 * Math.PI) / 180, "YXZ"),
+);
+const SIP_GRIP_ID = new THREE.Quaternion();
+const _qGripStep = new THREE.Quaternion();
+const _qFingerStep = new THREE.Quaternion();
+const _vXAxis = new THREE.Vector3(1, 0, 0);
+const SIP_FINGER_CURLS: readonly [string, number][] = [
+  ["thumb_1_L", 0.85],
+  ["thumb_2_L", 0.35],
+  ["index_1_L", 0.10],
+  ["middle_1_L", 0.10],
+  ["ring_1_L", 0.10],
+  ["little_1_L", 0.10],
+  ["index_2_L", 0.12],
+  ["middle_2_L", 0.12],
+  ["ring_2_L", 0.12],
+  ["little_2_L", 0.12],
+];
+const _pFore = new THREE.Vector3();
+const _pHandOrig = new THREE.Vector3();
+const _qHandOrig = new THREE.Quaternion();
+const _qUpperOrig = new THREE.Quaternion();
+const _qForeOrig = new THREE.Quaternion();
+const _qHandLocalOrig = new THREE.Quaternion();
 
 /** Builds a reusable zero-alloc B893 sip IK rig for a joined `BuiltSal`. */
 export const makeSipRig = (
@@ -124,7 +384,58 @@ export const makeSipRig = (
   const upper = root.getObjectByName("upper_arm_L") ?? null;
   const fore = root.getObjectByName("forearm_L") ?? null;
   const hand = root.getObjectByName("hand_L") ?? null;
+  const upperR = root.getObjectByName("upper_arm_R") ?? null;
+  const foreR = root.getObjectByName("forearm_R") ?? null;
+  const handR = root.getObjectByName("hand_R") ?? null;
   const holdL = body.holds.L;
+  const fingerCurlBones: { bone: THREE.Object3D; rad: number }[] = [];
+  for (const [bName, rad] of SIP_FINGER_CURLS) {
+    const b = root.getObjectByName(bName);
+    if (b) fingerCurlBones.push({ bone: b, rad });
+  }
+
+  // Pre-index all skinned vertices owned by Sal's left forearm, cuff, and hand (17 bones: forearm_L + 16 hand bones)
+  // for zero-alloc standing-glass clearance (B1288 (4), B1328 (2)), and right arm (17 bones: forearm_R + 16 hand bones)
+  // for standing roll.Sal.0 / stack.Sal.* clearance (B1344 (3)).
+  const handLPacks: FastVertPack[] = [];
+  const handRPacks: FastVertPack[] = [];
+  root.traverse((o) => {
+    const m = o as THREE.SkinnedMesh;
+    if (!m.isSkinnedMesh || !m.skeleton) return;
+    const idx = m.geometry.getAttribute("skinIndex");
+    const wt = m.geometry.getAttribute("skinWeight");
+    if (!idx || !wt) return;
+    const bones = m.skeleton.bones;
+    const vertsLFore: number[] = [];
+    const vertsLHand: number[] = [];
+    const vertsRFore: number[] = [];
+    const vertsRHand: number[] = [];
+    for (let i = 0; i < idx.count; i++) {
+      let armWL = 0;
+      let foreWL = 0;
+      let armWR = 0;
+      let foreWR = 0;
+      for (let j = 0; j < 4; j++) {
+        const bName = bones[idx.getComponent(i, j)]?.name ?? "";
+        const w = wt.getComponent(i, j);
+        if (LEFT_ARM_GLASS_BONES.has(bName)) {
+          armWL += w;
+          if (bName === "forearm_L") foreWL += w;
+        }
+        if (RIGHT_ARM_PROP_BONES.has(bName)) {
+          armWR += w;
+          if (bName === "forearm_R") foreWR += w;
+        }
+      }
+      if (armWL > 0.01) (foreWL > 0.01 ? vertsLFore : vertsLHand).push(i);
+      if (armWR > 0.01) (foreWR > 0.01 ? vertsRFore : vertsRHand).push(i);
+    }
+    if (vertsLFore.length > 0) handLPacks.push(buildFastVertPack(m, vertsLFore));
+    if (vertsLHand.length > 0) handLPacks.push(buildFastVertPack(m, vertsLHand));
+    if (vertsRFore.length > 0) handRPacks.push(buildFastVertPack(m, vertsRFore));
+    if (vertsRHand.length > 0) handRPacks.push(buildFastVertPack(m, vertsRHand));
+  });
+  const nearStacksScratch: Thing[] = [];
 
   // Memoize grab-step hold pose, lift-start hold pose, and rigid hand_L -> sal_hold_L offset per sip clip.
   const grabCache = new Map<string, GrabCache>();
@@ -168,8 +479,9 @@ export const makeSipRig = (
     return entry;
   };
 
-  /** Analytical 2-bone IK: rotates `upper` and `fore` so `hand` reaches `targetHandP`. */
-  const solveLeftArm = (targetHandP: THREE.Vector3): void => {
+  /** Analytical 2-bone IK: rotates `upper` and `fore` so `hand` reaches `targetHandP`.
+   *  `poleLift` in [0, 1] swivels the elbow upward around the shoulder->hand axis (0 = natural low elbow, 1 = high elbow over glass). */
+  const solveLeftArm = (targetHandP: THREE.Vector3, poleLift = 0): void => {
     if (!upper || !fore || !hand) return;
     upper.getWorldPosition(_pSh);
     fore.getWorldPosition(_pEl);
@@ -193,8 +505,10 @@ export const makeSipRig = (
     const cosA = Math.max(-1, Math.min(1, (l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist)));
     const sinA = Math.sqrt(Math.max(0, 1 - cosA * cosA));
 
-    // Pole vector: keep elbow naturally down and slightly out to Sal's left (+X in Sal's world frame, facing +Z).
-    _vPole.set(0.55, -0.82, 0.15).normalize();
+    // Pole vector: keep elbow naturally down and slightly out to Sal's left (+X in Sal's world frame, facing +Z),
+    // or swivel upward toward +Y when `poleLift > 0` to arc forearm_L + cuff cleanly over the standing glass (B1328 (2)).
+    const pl = Math.max(0, Math.min(1, poleLift));
+    _vPole.set(0.55 - 0.10 * pl, -0.82 + 1.72 * pl, 0.15 - 0.10 * pl).normalize();
     // Make pole orthogonal to `dir`.
     _vPole.addScaledVector(dir, -_vPole.dot(dir));
     if (_vPole.lengthSq() < 1e-6) _vPole.set(1, 0, 0).addScaledVector(dir, -dir.x);
@@ -221,6 +535,61 @@ export const makeSipRig = (
     fore.getWorldQuaternion(_qHand);
     fore.quaternion.copy(_qParent).invert().multiply(_qDelta).multiply(_qHand);
     fore.updateMatrixWorld(true);
+  };
+
+  /** Analytical 2-bone IK for Sal's right arm (mirror of `solveLeftArm`): rotates `upper_arm_R` and `forearm_R`
+   *  so `hand_R` stays at `targetHandP`, while `poleLift` in [0, 1] swivels the right elbow upward over `roll.Sal.0` / `stack.Sal.*` (B1344 (3)). */
+  const solveRightArm = (targetHandP: THREE.Vector3, poleLift = 0): void => {
+    if (!upperR || !foreR || !handR) return;
+    upperR.getWorldPosition(_pSh);
+    foreR.getWorldPosition(_pEl);
+    handR.getWorldPosition(_pWr);
+    const l1 = _pSh.distanceTo(_pEl);
+    const l2 = _pEl.distanceTo(_pWr);
+    if (l1 < 1e-4 || l2 < 1e-4) return;
+
+    _vA.subVectors(targetHandP, _pSh);
+    let dist = _vA.length();
+    const maxR = (l1 + l2) * 0.996;
+    const minR = Math.abs(l1 - l2) + 0.01;
+    if (dist > maxR) {
+      _vA.multiplyScalar(maxR / dist);
+      dist = maxR;
+    } else if (dist < minR && dist > 1e-6) {
+      _vA.multiplyScalar(minR / dist);
+      dist = minR;
+    }
+    const dir = _vA.clone().normalize();
+    const cosA = Math.max(-1, Math.min(1, (l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist)));
+    const sinA = Math.sqrt(Math.max(0, 1 - cosA * cosA));
+
+    // Pole vector: mirror of left arm (-X is Sal's right in Sal's world frame facing +Z);
+    // `poleLift > 0` swivels the right elbow upward toward +Y to arc forearm_R + cuff cleanly over roll.Sal.0 & stack.Sal.
+    const pl = Math.max(0, Math.min(1, poleLift));
+    _vPole.set(-0.55 + 0.10 * pl, -0.82 + 1.72 * pl, 0.15 - 0.10 * pl).normalize();
+    _vPole.addScaledVector(dir, -_vPole.dot(dir));
+    if (_vPole.lengthSq() < 1e-6) _vPole.set(-1, 0, 0).addScaledVector(dir, dir.x);
+    _vPole.normalize();
+
+    _vWantEl.copy(_pSh).addScaledVector(dir, l1 * cosA).addScaledVector(_vPole, l1 * sinA);
+
+    _vA.subVectors(_pEl, _pSh).normalize();
+    _vB.subVectors(_vWantEl, _pSh).normalize();
+    _qDelta.setFromUnitVectors(_vA, _vB);
+    upperR.parent!.getWorldQuaternion(_qParent);
+    upperR.getWorldQuaternion(_qHand);
+    upperR.quaternion.copy(_qParent).invert().multiply(_qDelta).multiply(_qHand);
+    upperR.updateMatrixWorld(true);
+
+    foreR.getWorldPosition(_pEl);
+    handR.getWorldPosition(_pWr);
+    _vA.subVectors(_pWr, _pEl).normalize();
+    _vB.subVectors(targetHandP, _pEl).normalize();
+    _qDelta.setFromUnitVectors(_vA, _vB);
+    foreR.parent!.getWorldQuaternion(_qParent);
+    foreR.getWorldQuaternion(_qHand);
+    foreR.quaternion.copy(_qParent).invert().multiply(_qDelta).multiply(_qHand);
+    foreR.updateMatrixWorld(true);
   };
 
   // B999 (3) + B1038 (2): Read Sal's lip contact point from the loaded head (not a hardcoded offset)
@@ -311,18 +680,24 @@ export const makeSipRig = (
       }
       _vLipUpper.multiplyScalar(1 / upper.length);
       _vLipLower.set(0, 0, 0);
+      let frontLower = -Infinity;
+      let frontLowerY = 0;
       for (const v of lower) {
         v.mesh.getVertexPosition(v.i, _vLipTmp).applyMatrix4(v.mesh.matrixWorld);
         _vLipLower.add(_vLipTmp);
         const f = _vLipTmp.dot(_vHeadFwd);
-        if (f > front) front = f;
+        if (f > frontLower) {
+          frontLower = f;
+          frontLowerY = _vLipTmp.dot(_vHeadUp);
+        }
       }
       _vLipLower.multiplyScalar(1 / lower.length);
       out.addVectors(_vLipUpper, _vLipLower).multiplyScalar(0.5);
-      // Place rim target 6.5 mm forward of the front-most outer lip surface so the rim clears
-      // the face skin (> 5 mm SDF, throughLipsMm < 0) while staying closer than aec69cdb (9.6-10.4 mm).
-      out.addScaledVector(_vHeadFwd, front - out.dot(_vHeadFwd) + 0.0065);
-      out.addScaledVector(_vHeadUp, -0.0015);
+      // B1099 (3): place rim target at the upper edge of the front-most lower-lip surface (-0.7 mm along
+      // headFwd, +3 mm along headUp) so the tilted rim sits 0-2 mm from the lower lip surface, <= 6 mm
+      // from the point between lips, and <= 1 mm through lips (zero penetration) on both film and rough.
+      out.addScaledVector(_vHeadFwd, frontLower - out.dot(_vHeadFwd) - 0.0007);
+      out.addScaledVector(_vHeadUp, frontLowerY - out.dot(_vHeadUp) + 0.003);
       return;
     }
     out.set(0, own.rest[1] - 0.004, own.rest[2] + 0.025).applyMatrix4(own.home.matrixWorld);
@@ -428,11 +803,285 @@ export const makeSipRig = (
       root.updateMatrixWorld(true);
       return true;
     },
+    applySipGrip(name, step) {
+      if (!upper || !fore || !hand) return;
+      const clip = clips.get(name);
+      const row = salSipGlassRow({ name, step, as: "PLAYS" }, clip?.steps);
+      if (!row || !clip) return;
+      // Ramp to full outer-wall grip offset BEFORE the hand enters the glass zone (steps 0..grab-6)
+      // Ease linearly into the outer-wall grip across approach (0 -> grab) and back out across
+      // withdraw (back -> clip.steps-1), with a gentle +Y lift arc over the glass rim so the
+      // approaching/withdrawing hand clears the standing glass smoothly at <= 15 mm/step.
+      const holdStart = Math.max(1, row.grab - 2);
+      const holdEnd = Math.min(clip.steps - 2, row.back + 2);
+      const preSpan = Math.max(1, holdStart);
+      const postEnd = clip.steps - 1;
+      const postSpan = Math.max(1, postEnd - holdEnd);
+      let w = 0;
+      let arcY = 0;
+      if (step >= holdStart && step <= holdEnd) {
+        w = 1;
+      } else if (step > 0 && step < holdStart) {
+        const u = step / preSpan;
+        w = u;
+        const s = Math.sin(Math.PI * u);
+        arcY = 0.098 * s * s;
+      } else if (step > holdEnd && step < postEnd) {
+        const u = (step - holdEnd) / postSpan;
+        w = 1 - u;
+        const s = Math.sin(Math.PI * u);
+        arcY = 0.098 * s * s;
+      }
+      if (w <= 1e-4 && arcY <= 1e-4) return;
+      root.updateMatrixWorld(true);
+      hand.getWorldPosition(_pHand);
+      hand.getWorldQuaternion(_qHand);
+      _vTargetHandP.copy(_pHand);
+      _vTargetHandP.x += SIP_GRIP_SHIFT_X * w;
+      _vTargetHandP.y += SIP_GRIP_SHIFT_Y * w + arcY;
+      _vTargetHandP.z += SIP_GRIP_SHIFT_Z * w;
+      _qGripStep.copy(SIP_GRIP_ID).slerp(SIP_GRIP_ROT, w);
+      _qHand.premultiply(_qGripStep);
+      solveLeftArm(_vTargetHandP);
+      hand.parent!.getWorldQuaternion(_qParent);
+      hand.quaternion.copy(_qParent).invert().multiply(_qHand);
+      for (let fi = 0; fi < fingerCurlBones.length; fi++) {
+        const fc = fingerCurlBones[fi]!;
+        _qFingerStep.setFromAxisAngle(_vXAxis, fc.rad * w);
+        fc.bone.quaternion.multiply(_qFingerStep);
+      }
+      root.updateMatrixWorld(true);
+    },
+    clearStandingGlass(world, towardGrip = false) {
+      if (!upper || !fore || !hand || handLPacks.length === 0) return false;
+      const list = world.things?.list;
+      if (!list) return false;
+      let glass: Thing | undefined;
+      for (let i = 0; i < list.length; i++) {
+        const t = list[i];
+        if (t && t.id === "glass.Sal") { glass = t; break; }
+      }
+      if (!glass || glass.where !== "table" || glass.data.on !== "felt") return false;
+      const gx = glass.p[0];
+      const gy = TABLE.feltY + GLASS_TALL / 2;
+      const gz = glass.p[2];
+      const safeR = GLASS_OUTER_R + 0.001;
+      const safeHalfY = GLASS_TALL / 2 + 0.001;
+      // Exact convex bone-sphere AABB broadphase (0 false negatives, ~1 us, zero skeleton.update()).
+      computePacksAABB(handLPacks, _aabbScratch);
+      if (
+        _aabbScratch[1]! < gx - safeR || _aabbScratch[0]! > gx + safeR ||
+        _aabbScratch[3]! < gy - safeHalfY || _aabbScratch[2]! > gy + safeHalfY ||
+        _aabbScratch[5]! < gz - safeR || _aabbScratch[4]! > gz + safeR
+      ) {
+        return false;
+      }
+      holdL.getWorldPosition(_pHold);
+      fore.getWorldPosition(_pFore);
+      const segX = _pHold.x - _pFore.x;
+      const segY = _pHold.y - _pFore.y;
+      const segZ = _pHold.z - _pFore.z;
+      const segLenSq = segX * segX + segY * segY + segZ * segZ;
+      let tSeg = segLenSq > 1e-8
+        ? ((gx - _pFore.x) * segX + (gy - _pFore.y) * segY + (gz - _pFore.z) * segZ) / segLenSq
+        : 1;
+      if (tSeg < 0) tSeg = 0;
+      else if (tSeg > 1) tSeg = 1;
+      const cDx = _pFore.x + segX * tSeg - gx;
+      const cDy = _pFore.y + segY * tSeg - gy;
+      const cDz = _pFore.z + segZ * tSeg - gz;
+      if (cDx * cDx + cDy * cDy + cDz * cDz > 0.18 * 0.18) return false;
+
+      let maxIn = 0;
+      let maxTopInY = 0;
+      const safeRSq = safeR * safeR;
+      const measure = (): void => {
+        maxIn = 0;
+        maxTopInY = 0;
+        for (let pi = 0; pi < handLPacks.length; pi++) {
+          const p = handLPacks[pi]!;
+          computePackAABB(p, _packAabbScratch);
+          if (
+            _packAabbScratch[1]! < gx - safeR || _packAabbScratch[0]! > gx + safeR ||
+            _packAabbScratch[3]! < gy - safeHalfY || _packAabbScratch[2]! > gy + safeHalfY ||
+            _packAabbScratch[5]! < gz - safeR || _packAabbScratch[4]! > gz + safeR
+          ) continue;
+          updatePackWorldBoneMats(p);
+          const count = p.count;
+          const bp = p.bindPos;
+          const jOff = p.jOff;
+          const wts = p.wts;
+          const wm = p.worldBoneMats;
+          for (let k = 0; k < count; k++) {
+            const p3 = k * 3;
+            const px = bp[p3]!, py = bp[p3 + 1]!, pz = bp[p3 + 2]!;
+            const k4 = k * 4;
+            let wx = 0, wy = 0, wz = 0;
+            const w0 = wts[k4]!;
+            if (w0 > 0) {
+              const o = jOff[k4]!;
+              wx += w0 * (wm[o]! * px + wm[o + 4]! * py + wm[o + 8]! * pz + wm[o + 12]!);
+              wy += w0 * (wm[o + 1]! * px + wm[o + 5]! * py + wm[o + 9]! * pz + wm[o + 13]!);
+              wz += w0 * (wm[o + 2]! * px + wm[o + 6]! * py + wm[o + 10]! * pz + wm[o + 14]!);
+            }
+            const w1 = wts[k4 + 1]!;
+            if (w1 > 0) {
+              const o = jOff[k4 + 1]!;
+              wx += w1 * (wm[o]! * px + wm[o + 4]! * py + wm[o + 8]! * pz + wm[o + 12]!);
+              wy += w1 * (wm[o + 1]! * px + wm[o + 5]! * py + wm[o + 9]! * pz + wm[o + 13]!);
+              wz += w1 * (wm[o + 2]! * px + wm[o + 6]! * py + wm[o + 10]! * pz + wm[o + 14]!);
+            }
+            const w2 = wts[k4 + 2]!;
+            if (w2 > 0) {
+              const o = jOff[k4 + 2]!;
+              wx += w2 * (wm[o]! * px + wm[o + 4]! * py + wm[o + 8]! * pz + wm[o + 12]!);
+              wy += w2 * (wm[o + 1]! * px + wm[o + 5]! * py + wm[o + 9]! * pz + wm[o + 13]!);
+              wz += w2 * (wm[o + 2]! * px + wm[o + 6]! * py + wm[o + 10]! * pz + wm[o + 14]!);
+            }
+            const w3 = wts[k4 + 3]!;
+            if (w3 > 0) {
+              const o = jOff[k4 + 3]!;
+              wx += w3 * (wm[o]! * px + wm[o + 4]! * py + wm[o + 8]! * pz + wm[o + 12]!);
+              wy += w3 * (wm[o + 1]! * px + wm[o + 5]! * py + wm[o + 9]! * pz + wm[o + 13]!);
+              wz += w3 * (wm[o + 2]! * px + wm[o + 6]! * py + wm[o + 10]! * pz + wm[o + 14]!);
+            }
+            const dy = wy - gy;
+            const inY = safeHalfY - (dy < 0 ? -dy : dy);
+            if (inY <= 0) continue;
+            const dx = wx - gx;
+            const dz = wz - gz;
+            const rSq = dx * dx + dz * dz;
+            if (rSq >= safeRSq) continue;
+            const inR = safeR - Math.sqrt(rSq);
+            const depth = inR < inY ? inR : inY;
+            if (depth > maxIn) maxIn = depth;
+            const topY = safeHalfY - dy;
+            if (topY > maxTopInY) maxTopInY = topY;
+          }
+        }
+      };
+
+      measure();
+      if (maxIn <= 1e-4) return false;
+
+      hand.getWorldPosition(_pHandOrig);
+      hand.getWorldQuaternion(_qHandOrig);
+      _qUpperOrig.copy(upper.quaternion);
+      _qForeOrig.copy(fore.quaternion);
+      _qHandLocalOrig.copy(hand.quaternion);
+
+      // Stage 1 (B1328 (2)): try swiveling ONLY the elbow upward around shoulder->hand while keeping
+      // hand_L at its exact original world pose (0.0 mm drift on pot/deck grabs and sip grip).
+      {
+        let clearedLift = -1;
+        let prevLift = 0;
+        for (const lift of [0.25, 0.5, 0.75, 1.0]) {
+          upper.quaternion.copy(_qUpperOrig);
+          fore.quaternion.copy(_qForeOrig);
+          hand.quaternion.copy(_qHandLocalOrig);
+          upper.updateMatrixWorld(true);
+          solveLeftArm(_pHandOrig, lift);
+          hand.parent!.getWorldQuaternion(_qParent);
+          hand.quaternion.copy(_qParent).invert().multiply(_qHandOrig);
+          upper.updateMatrixWorld(true);
+          measure();
+          if (maxIn <= 1e-4) {
+            clearedLift = lift;
+            break;
+          }
+          prevLift = lift;
+        }
+        if (clearedLift >= 0) {
+          let lo = prevLift;
+          let hi = clearedLift;
+          for (let b = 0; b < 3; b++) {
+            const mid = 0.5 * (lo + hi);
+            upper.quaternion.copy(_qUpperOrig);
+            fore.quaternion.copy(_qForeOrig);
+            hand.quaternion.copy(_qHandLocalOrig);
+            upper.updateMatrixWorld(true);
+            solveLeftArm(_pHandOrig, mid);
+            hand.parent!.getWorldQuaternion(_qParent);
+            hand.quaternion.copy(_qParent).invert().multiply(_qHandOrig);
+            upper.updateMatrixWorld(true);
+            measure();
+            if (maxIn <= 1e-4) hi = mid;
+            else lo = mid;
+          }
+          upper.quaternion.copy(_qUpperOrig);
+          fore.quaternion.copy(_qForeOrig);
+          hand.quaternion.copy(_qHandLocalOrig);
+          upper.updateMatrixWorld(true);
+          solveLeftArm(_pHandOrig, hi);
+          hand.parent!.getWorldQuaternion(_qParent);
+          hand.quaternion.copy(_qParent).invert().multiply(_qHandOrig);
+          upper.updateMatrixWorld(true);
+          return true;
+        }
+        // Restore before Stage 2.
+        upper.quaternion.copy(_qUpperOrig);
+        fore.quaternion.copy(_qForeOrig);
+        hand.quaternion.copy(_qHandLocalOrig);
+        upper.updateMatrixWorld(true);
+        measure();
+      }
+
+      // Stage 2: smooth hand clearance when elbow swivel alone cannot clear the glass.
+      const nearDx = _pHold.x - gx;
+      const nearDz = _pHold.z - gz;
+      const gripNorm = Math.hypot(SIP_GRIP_SHIFT_X, SIP_GRIP_SHIFT_Z);
+      const gripDirX = SIP_GRIP_SHIFT_X / gripNorm;
+      const gripDirZ = SIP_GRIP_SHIFT_Z / gripNorm;
+      let pushDirX: number;
+      let pushDirY: number;
+      let pushDirZ: number;
+      let stage2Pole = 0;
+      if (towardGrip) {
+        const u = Math.max(0, Math.min(1, (nearDx + 0.04) / 0.12));
+        const bx = gripDirX * u;
+        const by = 0.85 * (1 - u);
+        const bz = gripDirZ * u + -0.53 * (1 - u);
+        const bn = Math.hypot(bx, by, bz) || 1;
+        pushDirX = bx / bn;
+        pushDirY = by / bn;
+        pushDirZ = bz / bn;
+      } else {
+        // Continuously blend from (-SQRT1_2, 0, -SQRT1_2) on Sal's lap side to (+Y) over the glass rim
+        // on forward reaches toward the pot/deck, with gentle elbow lift so forearm_L + cuff arc cleanly over.
+        const uReach = Math.max(0, Math.min(1, (nearDz + 0.12) / 0.14));
+        const bx = -Math.SQRT1_2 * (1 - uReach);
+        const by = uReach;
+        const bz = -Math.SQRT1_2 * (1 - uReach);
+        const bn = Math.hypot(bx, by, bz) || 1;
+        pushDirX = bx / bn;
+        pushDirY = by / bn;
+        pushDirZ = bz / bn;
+        stage2Pole = 0.65 * uReach;
+      }
+
+      for (let iter = 0; iter < 12; iter++) {
+        if (iter > 0) measure();
+        if (maxIn <= 1e-4) break;
+        hand.getWorldPosition(_pHand);
+        hand.getWorldQuaternion(_qBone);
+        _vTargetHandP.copy(_pHand);
+        const stepDepth = pushDirY > 0.7 ? Math.max(maxIn, maxTopInY * 0.55) : maxIn;
+        const push = stepDepth + 0.0015;
+        _vTargetHandP.x += pushDirX * push;
+        _vTargetHandP.y += pushDirY * push;
+        _vTargetHandP.z += pushDirZ * push;
+        solveLeftArm(_vTargetHandP, stage2Pole);
+        hand.parent!.getWorldQuaternion(_qParent);
+        hand.quaternion.copy(_qParent).invert().multiply(_qBone);
+        upper.updateMatrixWorld(true);
+      }
+      return true;
+    },
     clearGlassOnRelease(world, weight) {
       if (!upper || !fore || !hand) return;
       const glass = world.things?.list?.find((t) => t && t.id === "glass.Sal");
       if (!glass || glass.where !== "table" || glass.data.on !== "felt") return;
-      root.updateMatrixWorld(true);
+      upper.updateMatrixWorld(true);
       hand.getWorldPosition(_pHand);
       holdL.getWorldPosition(_pHold);
       const gx = glass.p[0];
@@ -462,7 +1111,207 @@ export const makeSipRig = (
       }
       _vTargetHandP.y += liftY;
       solveLeftArm(_vTargetHandP);
-      root.updateMatrixWorld(true);
+      upper.updateMatrixWorld(true);
+    },
+    clearRightStandingProps(world: SipWorld): boolean {
+      if (!upperR || !foreR || !handR || handRPacks.length === 0) return false;
+      const list = world.things?.list;
+      if (!list) return false;
+
+      // Exact convex bone-sphere AABB broadphase for Sal's right forearm+cuff+hand (~1 us, zero skeleton.update()).
+      computePacksAABB(handRPacks, _aabbScratch);
+      const aMinX = _aabbScratch[0]!, aMaxX = _aabbScratch[1]!;
+      const aMinY = _aabbScratch[2]!, aMaxY = _aabbScratch[3]!;
+      const aMinZ = _aabbScratch[4]!, aMaxZ = _aabbScratch[5]!;
+
+      const MARGIN = 0.0025; // 2.5 mm safety cushion outside physical prop bounds
+      const rollR = ROLL_RAD + MARGIN;
+      const rollHY = ROLL_HALF_H + MARGIN;
+      const stackHX = STACK_HALF_X + MARGIN;
+      const stackHY = STACK_HALF_Y + MARGIN;
+      const stackHZ = STACK_HALF_Z + MARGIN;
+      const stackBoundR = Math.hypot(stackHX, stackHZ);
+
+      let roll: Thing | undefined;
+      nearStacksScratch.length = 0;
+      let minX = Infinity, maxX = -Infinity;
+      let minY = Infinity, maxY = -Infinity;
+      let minZ = Infinity, maxZ = -Infinity;
+
+      for (let i = 0; i < list.length; i++) {
+        const t = list[i]!;
+        if (t.where !== "table") continue;
+        if (t.id === "roll.Sal.0") {
+          const px = t.p[0], py = t.p[1], pz = t.p[2];
+          if (
+            aMaxX < px - rollR || aMinX > px + rollR ||
+            aMaxY < py - rollHY || aMinY > py + rollHY ||
+            aMaxZ < pz - rollR || aMinZ > pz + rollR
+          ) continue;
+          roll = t;
+          if (px - rollR < minX) minX = px - rollR;
+          if (px + rollR > maxX) maxX = px + rollR;
+          if (py - rollHY < minY) minY = py - rollHY;
+          if (py + rollHY > maxY) maxY = py + rollHY;
+          if (pz - rollR < minZ) minZ = pz - rollR;
+          if (pz + rollR > maxZ) maxZ = pz + rollR;
+        } else if (t.id.startsWith("stack.Sal.")) {
+          const px = t.p[0], py = t.p[1], pz = t.p[2];
+          if (
+            aMaxX < px - stackBoundR || aMinX > px + stackBoundR ||
+            aMaxY < py - stackHY || aMinY > py + stackHY ||
+            aMaxZ < pz - stackBoundR || aMinZ > pz + stackBoundR
+          ) continue;
+          nearStacksScratch.push(t);
+          if (px - stackBoundR < minX) minX = px - stackBoundR;
+          if (px + stackBoundR > maxX) maxX = px + stackBoundR;
+          if (py - stackHY < minY) minY = py - stackHY;
+          if (py + stackHY > maxY) maxY = py + stackHY;
+          if (pz - stackBoundR < minZ) minZ = pz - stackBoundR;
+          if (pz + stackBoundR > maxZ) maxZ = pz + stackBoundR;
+        }
+      }
+      const nStacks = nearStacksScratch.length;
+      if (!roll && nStacks === 0) return false;
+
+      if (roll) _qRollInv.set(roll.q[0], roll.q[1], roll.q[2], roll.q[3]).invert();
+      while (_stackInvPool.length < nStacks) _stackInvPool.push(new THREE.Quaternion());
+      for (let si = 0; si < nStacks; si++) {
+        const s = nearStacksScratch[si]!;
+        _stackInvPool[si]!.set(s.q[0], s.q[1], s.q[2], s.q[3]).invert();
+      }
+
+      const measurePen = (): number => {
+        let maxPen = 0;
+        for (let pi = 0; pi < handRPacks.length; pi++) {
+          const p = handRPacks[pi]!;
+          computePackAABB(p, _packAabbScratch);
+          if (
+            _packAabbScratch[1]! < minX || _packAabbScratch[0]! > maxX ||
+            _packAabbScratch[3]! < minY || _packAabbScratch[2]! > maxY ||
+            _packAabbScratch[5]! < minZ || _packAabbScratch[4]! > maxZ
+          ) continue;
+          updatePackWorldBoneMats(p);
+          const count = p.count;
+          const bp = p.bindPos;
+          const jOff = p.jOff;
+          const wts = p.wts;
+          const wm = p.worldBoneMats;
+          for (let k = 0; k < count; k++) {
+            const p3 = k * 3;
+            const px = bp[p3]!, py = bp[p3 + 1]!, pz = bp[p3 + 2]!;
+            const k4 = k * 4;
+            let wx = 0, wy = 0, wz = 0;
+            const w0 = wts[k4]!;
+            if (w0 > 0) {
+              const o = jOff[k4]!;
+              wx += w0 * (wm[o]! * px + wm[o + 4]! * py + wm[o + 8]! * pz + wm[o + 12]!);
+              wy += w0 * (wm[o + 1]! * px + wm[o + 5]! * py + wm[o + 9]! * pz + wm[o + 13]!);
+              wz += w0 * (wm[o + 2]! * px + wm[o + 6]! * py + wm[o + 10]! * pz + wm[o + 14]!);
+            }
+            const w1 = wts[k4 + 1]!;
+            if (w1 > 0) {
+              const o = jOff[k4 + 1]!;
+              wx += w1 * (wm[o]! * px + wm[o + 4]! * py + wm[o + 8]! * pz + wm[o + 12]!);
+              wy += w1 * (wm[o + 1]! * px + wm[o + 5]! * py + wm[o + 9]! * pz + wm[o + 13]!);
+              wz += w1 * (wm[o + 2]! * px + wm[o + 6]! * py + wm[o + 10]! * pz + wm[o + 14]!);
+            }
+            const w2 = wts[k4 + 2]!;
+            if (w2 > 0) {
+              const o = jOff[k4 + 2]!;
+              wx += w2 * (wm[o]! * px + wm[o + 4]! * py + wm[o + 8]! * pz + wm[o + 12]!);
+              wy += w2 * (wm[o + 1]! * px + wm[o + 5]! * py + wm[o + 9]! * pz + wm[o + 13]!);
+              wz += w2 * (wm[o + 2]! * px + wm[o + 6]! * py + wm[o + 10]! * pz + wm[o + 14]!);
+            }
+            const w3 = wts[k4 + 3]!;
+            if (w3 > 0) {
+              const o = jOff[k4 + 3]!;
+              wx += w3 * (wm[o]! * px + wm[o + 4]! * py + wm[o + 8]! * pz + wm[o + 12]!);
+              wy += w3 * (wm[o + 1]! * px + wm[o + 5]! * py + wm[o + 9]! * pz + wm[o + 13]!);
+              wz += w3 * (wm[o + 2]! * px + wm[o + 6]! * py + wm[o + 10]! * pz + wm[o + 14]!);
+            }
+            if (wx < minX || wx > maxX || wy < minY || wy > maxY || wz < minZ || wz > maxZ) continue;
+            if (roll) {
+              _vLocalProp.set(wx - roll.p[0], wy - roll.p[1], wz - roll.p[2]).applyQuaternion(_qRollInv);
+              const penY = rollHY - Math.abs(_vLocalProp.y);
+              if (penY > 0) {
+                const penR = rollR - Math.hypot(_vLocalProp.x, _vLocalProp.z);
+                if (penR > 0) {
+                  const pen = penY < penR ? penY : penR;
+                  if (pen > maxPen) maxPen = pen;
+                }
+              }
+            }
+            for (let si = 0; si < nStacks; si++) {
+              const s = nearStacksScratch[si]!;
+              if (Math.abs(wy - s.p[1]) >= stackHY) continue;
+              _vLocalProp.set(wx - s.p[0], wy - s.p[1], wz - s.p[2]).applyQuaternion(_stackInvPool[si]!);
+              const qx = stackHX - Math.abs(_vLocalProp.x);
+              if (qx <= 0) continue;
+              const qy = stackHY - Math.abs(_vLocalProp.y);
+              if (qy <= 0) continue;
+              const qz = stackHZ - Math.abs(_vLocalProp.z);
+              if (qz <= 0) continue;
+              const pen = qx < qy ? (qx < qz ? qx : qz) : (qy < qz ? qy : qz);
+              if (pen > maxPen) maxPen = pen;
+            }
+          }
+        }
+        return maxPen;
+      };
+
+      const initPen = measurePen();
+      if (initPen <= 0) return false;
+
+      // Save original right-arm pose & exact hand_R world pose so Stage 1 keeps hand_R at 0.00 mm drift.
+      _qUpperOrig.copy(upperR.quaternion);
+      _qForeOrig.copy(foreR.quaternion);
+      _qHandLocalOrig.copy(handR.quaternion);
+      handR.getWorldPosition(_pHandOrig);
+      handR.getWorldQuaternion(_qHandOrig);
+
+      const applySwivel = (pl: number): number => {
+        upperR.quaternion.copy(_qUpperOrig);
+        foreR.quaternion.copy(_qForeOrig);
+        handR.quaternion.copy(_qHandLocalOrig);
+        upperR.updateMatrixWorld(true);
+        solveRightArm(_pHandOrig, pl);
+        handR.parent!.getWorldQuaternion(_qParent);
+        handR.quaternion.copy(_qParent).invert().multiply(_qHandOrig);
+        upperR.updateMatrixWorld(true);
+        return measurePen();
+      };
+
+      // Stage 1: minimal elbow swivel keeping hand_R at exact original world pose (0.00 mm drift).
+      if (applySwivel(1.0) <= 0) {
+        let lo = 0;
+        let hi = 1.0;
+        for (let iter = 0; iter < 6; iter++) {
+          const mid = (lo + hi) * 0.5;
+          if (applySwivel(mid) <= 0) hi = mid;
+          else lo = mid;
+        }
+        applySwivel(hi);
+        return true;
+      }
+
+      // Stage 2 fallback (only if full elbow swivel still leaves penetration): lift hand_R minimally in +Y.
+      let lift = 0.006;
+      for (let iter = 0; iter < 8; iter++) {
+        upperR.quaternion.copy(_qUpperOrig);
+        foreR.quaternion.copy(_qForeOrig);
+        handR.quaternion.copy(_qHandLocalOrig);
+        upperR.updateMatrixWorld(true);
+        _vTargetHandP.copy(_pHandOrig);
+        _vTargetHandP.y += lift;
+        solveRightArm(_vTargetHandP, 1.0);
+        handR.parent!.getWorldQuaternion(_qParent);
+        handR.quaternion.copy(_qParent).invert().multiply(_qHandOrig);
+        upperR.updateMatrixWorld(true);
+        if (measurePen() <= 0) break;
+        lift += 0.008;
+      }
+      return true;
     },
   };
 };

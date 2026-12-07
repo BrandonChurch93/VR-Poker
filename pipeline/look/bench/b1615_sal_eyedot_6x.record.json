@@ -1,0 +1,57 @@
+{
+  "task": "B1615 (3) / B1619 (6) unified eye catchlight placement (6 eyes, 6x, rough & film)",
+  "sheet": "pipeline/look/bench/b1615_sal_eyedot_6x.jpg",
+  "baseCommit": "815123286",
+  "salHeadCommit": "2ee45f78f (Merge 20, Sal 3494c34b89)",
+  "donnieHeadCommit": "8e004e3f1 (Merge 15, Donnie 86a2d7839)",
+  "vinceHeadCommit": "b7c5a2abd tree",
+  "referenceMeasurements": {
+    "F1_viewerL": {
+      "clock": "1:52",
+      "offsetR": 0.62,
+      "dxR": 0.52,
+      "dyUpR": 0.35,
+      "dotD_discD": 0.16
+    },
+    "F1_viewerR": {
+      "clock": "1:30",
+      "offsetR": 0.63,
+      "dxR": 0.45,
+      "dyUpR": 0.45,
+      "dotD_discD": 0.15
+    },
+    "V1_viewerL": {
+      "clock": "12:50",
+      "offsetR": 0.33,
+      "dxR": 0.14,
+      "dyUpR": 0.3,
+      "dotD_discD": 0.16
+    },
+    "V1_viewerR": {
+      "clock": "11:39",
+      "offsetR": 0.39,
+      "dxR": -0.07,
+      "dyUpR": 0.38,
+      "dotD_discD": 0.18
+    }
+  },
+  "trialParams": {
+    "cornea": 0.42,
+    "roughness": 0.14,
+    "strength": 4.3,
+    "unifiedBias": [
+      0.14,
+      0.11
+    ]
+  },
+  "beforeParams": {
+    "salBias": [
+      0.1,
+      -0.14
+    ],
+    "vinceDonnieBias": [
+      0,
+      0
+    ]
+  }
+}

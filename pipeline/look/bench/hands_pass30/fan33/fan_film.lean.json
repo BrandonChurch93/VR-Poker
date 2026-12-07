@@ -1,0 +1,88 @@
+{
+ "side": "left",
+ "cards": 5,
+ "stepRad": 0.33,
+ "view": {
+  "place": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aim": [
+   0,
+   0.86,
+   0.05
+  ],
+  "fovDeg": 70,
+  "wide": 2720,
+  "high": 1530
+ },
+ "leans": [
+  {
+   "card": 1,
+   "leanDeg": -12.88,
+   "leftEdgeDeg": -10.32,
+   "rightEdgeDeg": -15.43
+  },
+  {
+   "card": 2,
+   "leanDeg": 10.64,
+   "leftEdgeDeg": 13.36,
+   "rightEdgeDeg": 7.92
+  },
+  {
+   "card": 3,
+   "leanDeg": 30.2,
+   "leftEdgeDeg": 32.61,
+   "rightEdgeDeg": 27.78
+  },
+  {
+   "card": 4,
+   "leanDeg": 46.44,
+   "leftEdgeDeg": 48.44,
+   "rightEdgeDeg": 44.44
+  },
+  {
+   "card": 5,
+   "leanDeg": 60.83,
+   "leftEdgeDeg": 62.43,
+   "rightEdgeDeg": 59.23
+  }
+ ],
+ "fanLeanDeg": 23.98,
+ "fanSpreadDeg": 73.71,
+ "stepsDeg": [
+  23.51,
+  19.56,
+  16.24,
+  14.4
+ ],
+ "heldToThePicture": {
+  "file": "/tmp/wp/fanv/p/film_meas.json",
+  "cardsReadFromThePicture": 3,
+  "of": 5,
+  "edges": [
+   {
+    "card": 1,
+    "readFromThePictureDeg": -12.58,
+    "reckonedEdgeDeg": -10.32,
+    "apartDeg": 2.26
+   },
+   {
+    "card": 3,
+    "readFromThePictureDeg": 30.75,
+    "reckonedEdgeDeg": 32.61,
+    "apartDeg": 1.86
+   },
+   {
+    "card": 5,
+    "readFromThePictureDeg": 59.68,
+    "reckonedEdgeDeg": 59.23,
+    "apartDeg": 0.44
+   }
+  ],
+  "mostApartDeg": 2.26,
+  "pictureFanLeanDeg": 23.55,
+  "pictureFanSpreadDeg": 72.26
+ }
+}

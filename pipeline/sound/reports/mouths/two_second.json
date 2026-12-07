@@ -1,0 +1,250 @@
+[
+ {
+  "id": "A5.07",
+  "speaker": "Vince",
+  "seconds": 0.85,
+  "words": [
+   "One."
+  ],
+  "sound": {
+   "from": 0.15,
+   "to": 0.72
+  },
+  "alignedKept": true,
+  "hearings": [
+   {
+    "model": "small.en",
+    "words": [
+     [
+      "1",
+      0,
+      0.46,
+      0.43
+     ]
+    ]
+   },
+   {
+    "model": "medium.en",
+    "words": [
+     [
+      "1.",
+      0,
+      0.48,
+      0.582
+     ]
+    ]
+   }
+  ],
+  "before": {
+   "passed": false,
+   "state": "not timed: the tool could not place the words",
+   "why": "the tool is not sure of \"One.\" (score 0.048, at 0.546 to 0.607 s): its own score for the word is under 0.1",
+   "wordTimes": [
+    {
+     "w": "One.",
+     "start": 0.23,
+     "end": 0.63
+    }
+   ]
+  },
+  "after": {
+   "passed": false,
+   "state": "not timed: the tool could not place the words",
+   "by": "the service's letter times as they came",
+   "wordTimes": [
+    {
+     "w": "One.",
+     "start": 0.23,
+     "end": 0.63
+    }
+   ],
+   "moved": null
+  }
+ },
+ {
+  "id": "D1.13",
+  "speaker": "Donnie",
+  "seconds": 2.185,
+  "words": [
+   "It",
+   "took",
+   "me",
+   "eight",
+   "months!"
+  ],
+  "sound": {
+   "from": 0.03,
+   "to": 2.1
+  },
+  "alignedKept": true,
+  "hearings": [
+   {
+    "model": "small.en",
+    "words": [
+     [
+      "Took",
+      0,
+      0.52,
+      0.615
+     ],
+     [
+      "me",
+      0.52,
+      0.76,
+      0.965
+     ],
+     [
+      "eight",
+      0.76,
+      1.14,
+      0.835
+     ],
+     [
+      "months",
+      1.14,
+      1.68,
+      0.981
+     ]
+    ]
+   },
+   {
+    "model": "medium.en",
+    "words": [
+     [
+      "It",
+      0,
+      0.26,
+      0.82
+     ],
+     [
+      "took",
+      0.26,
+      0.54,
+      0.997
+     ],
+     [
+      "me",
+      0.54,
+      0.84,
+      0.994
+     ],
+     [
+      "eight",
+      0.84,
+      1.18,
+      0.674
+     ],
+     [
+      "months!",
+      1.18,
+      1.72,
+      0.995
+     ]
+    ]
+   }
+  ],
+  "before": {
+   "passed": false,
+   "state": "not timed: the tool could not place the words",
+   "why": "the tool is not sure of \"It\" (score 0.021, at 0.16 to 0.2 s): its own score for the word is under 0.1",
+   "wordTimes": [
+    {
+     "w": "It",
+     "start": 0.07,
+     "end": 0.23
+    },
+    {
+     "w": "took",
+     "start": 0.31,
+     "end": 0.55
+    },
+    {
+     "w": "me",
+     "start": 0.63,
+     "end": 0.87
+    },
+    {
+     "w": "eight",
+     "start": 0.95,
+     "end": 1.19
+    },
+    {
+     "w": "months!",
+     "start": 1.43,
+     "end": 1.99
+    }
+   ]
+  },
+  "after": {
+   "passed": true,
+   "state": "placed by a second way: the word times of a hearing",
+   "by": "the word times of a speech-to-text hearing of the file (medium.en)",
+   "wordTimes": [
+    {
+     "w": "It",
+     "start": 0.03,
+     "end": 0.26
+    },
+    {
+     "w": "took",
+     "start": 0.26,
+     "end": 0.54
+    },
+    {
+     "w": "me",
+     "start": 0.54,
+     "end": 0.84
+    },
+    {
+     "w": "eight",
+     "start": 0.84,
+     "end": 1.18
+    },
+    {
+     "w": "months!",
+     "start": 1.18,
+     "end": 1.72
+    }
+   ],
+   "moved": {
+    "start": {
+     "w": "months!",
+     "by": 0.25,
+     "timing": 1.43,
+     "tool": 1.18
+    },
+    "end": {
+     "w": "months!",
+     "by": 0.27,
+     "timing": 1.99,
+     "tool": 1.72
+    }
+   }
+  }
+ },
+ {
+  "id": "C6.21",
+  "speaker": "Vince",
+  "seconds": 3.91,
+  "words": [],
+  "sound": {
+   "from": 0.03,
+   "to": 3.83
+  },
+  "alignedKept": false,
+  "hearings": [],
+  "before": {
+   "passed": true,
+   "state": "no words",
+   "why": "the row has no spoken word",
+   "wordTimes": []
+  },
+  "after": {
+   "passed": true,
+   "state": "no words",
+   "by": "nothing to time",
+   "wordTimes": [],
+   "moved": null
+  }
+ }
+]
