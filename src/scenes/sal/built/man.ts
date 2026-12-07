@@ -401,6 +401,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     fore: options.body.getObjectByName(`forearm_${side}`) ?? null,
     hand: options.body.getObjectByName(`hand_${side}`) ?? null,
     at: new THREE.Vector3(),
+    shed: new THREE.Vector3(),
   }));
   /**
    * Brings a wrist to `target` with the least change of the arm: the elbow is bent or opened in its own
@@ -1373,52 +1374,95 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       }
     }
     if (blendBase && blendChain.length > 0) {
-      poseRaw(blendBase.name, blendBase.step);
-      headFit.apply(blendBase.name, blendBase.step);
-      restRightHandOnRail(blendBase.name, blendBase.step);
-      clearSip3HandCross(blendBase.name, blendBase.step);
-      sipRig.applySipGrip(blendBase.name, blendBase.step);
-      wristGuard.apply();
-      root.updateMatrixWorld(true);
-      sipRig.apply(safeWorld, blendBase);
+      const base = blendBase;
       const straight = !!cutSipEase && Number.isFinite(homingCutAt);
-      if (straight) {
+      // Each pose of a plain mix is kept out of the standing glass before it is mixed, as it is when it is
+      // drawn alone: the mix then runs between poses that are clear of the glass, and the guard after the mix
+      // has only what the way between them crosses. A sip's own poses reach for the glass and are left.
+      const outOfGlass = (p: Now): void => {
+        if (cutSipEase || SIP_GLASS_WINDOWS[p.name]) return;
         root.updateMatrixWorld(true);
-        for (const arm of reachArms) arm.hand?.getWorldPosition(arm.at);
-      }
-      for (let bi = blendChain.length - 1; bi >= 0; bi--) {
-        const seg = blendChain[bi]!;
-        for (let i = 0; i < bones.length; i++) {
-          const o = bones[i]!;
-          fromPos[i]!.copy(o.position);
-          fromQuat[i]!.copy(o.quaternion);
-          fromScale[i]!.copy(o.scale);
+        if (sipRig.clearStandingGlass(safeWorld, false)) {
+          wristGuard.apply();
+          sipRig.clearStandingGlass(safeWorld, false);
+          liftBlendClearance("L");
         }
-        poseRaw(seg.pose.name, seg.pose.step);
-        headFit.apply(seg.pose.name, seg.pose.step);
-        restRightHandOnRail(seg.pose.name, seg.pose.step);
-        clearSip3HandCross(seg.pose.name, seg.pose.step);
-        sipRig.applySipGrip(seg.pose.name, seg.pose.step);
+      };
+      /** Writes the mix of the chain's poses. `half`: the newest pose is laid on at a half, whatever its share. */
+      const mixPoses = (half: boolean): void => {
+        poseRaw(base.name, base.step);
+        headFit.apply(base.name, base.step);
+        restRightHandOnRail(base.name, base.step);
+        clearSip3HandCross(base.name, base.step);
+        sipRig.applySipGrip(base.name, base.step);
         wristGuard.apply();
         root.updateMatrixWorld(true);
-        sipRig.apply(safeWorld, seg.pose);
-        const w = seg.weight;
+        sipRig.apply(safeWorld, base);
+        outOfGlass(base);
         if (straight) {
           root.updateMatrixWorld(true);
-          for (const arm of reachArms) if (arm.hand) arm.at.lerp(arm.hand.getWorldPosition(_v), w);
+          for (const arm of reachArms) arm.hand?.getWorldPosition(arm.at);
         }
-        for (let i = 0; i < bones.length; i++) {
-          const o = bones[i]!;
-          o.position.lerpVectors(fromPos[i]!, o.position, w);
-          _q0.copy(o.quaternion);
-          o.quaternion.slerpQuaternions(fromQuat[i]!, _q0, w);
-          o.scale.lerpVectors(fromScale[i]!, o.scale, w);
+        for (let bi = blendChain.length - 1; bi >= 0; bi--) {
+          const seg = blendChain[bi]!;
+          for (let i = 0; i < bones.length; i++) {
+            const o = bones[i]!;
+            fromPos[i]!.copy(o.position);
+            fromQuat[i]!.copy(o.quaternion);
+            fromScale[i]!.copy(o.scale);
+          }
+          poseRaw(seg.pose.name, seg.pose.step);
+          headFit.apply(seg.pose.name, seg.pose.step);
+          restRightHandOnRail(seg.pose.name, seg.pose.step);
+          clearSip3HandCross(seg.pose.name, seg.pose.step);
+          sipRig.applySipGrip(seg.pose.name, seg.pose.step);
+          wristGuard.apply();
+          root.updateMatrixWorld(true);
+          sipRig.apply(safeWorld, seg.pose);
+          outOfGlass(seg.pose);
+          const w = half && bi === 0 ? 0.5 : seg.weight;
+          if (straight) {
+            root.updateMatrixWorld(true);
+            for (const arm of reachArms) if (arm.hand) arm.at.lerp(arm.hand.getWorldPosition(_v), w);
+          }
+          for (let i = 0; i < bones.length; i++) {
+            const o = bones[i]!;
+            o.position.lerpVectors(fromPos[i]!, o.position, w);
+            _q0.copy(o.quaternion);
+            o.quaternion.slerpQuaternions(fromQuat[i]!, _q0, w);
+            o.scale.lerpVectors(fromScale[i]!, o.scale, w);
+          }
         }
-      }
-      wristGuard.apply();
-      if (straight) {
+        wristGuard.apply();
+        if (straight) {
+          root.updateMatrixWorld(true);
+          for (const arm of reachArms) reachWrist(arm, arm.at);
+        }
+      };
+      // The guards let go over steps, not in one (B2220 (4)). Where the way between two poses carries his hand
+      // through the standing glass, the guard of the glass moves the wrist on a few steps of the mix and lets
+      // it go on the next. So the same mix is read once more at its half, with the guard, and what the guard
+      // moves each wrist there is laid on beforehand by the bell of the newest pose's share (4 w (1 - w):
+      // nothing at either end, all of it at the half). The guard then runs as before on what is left. Read
+      // from the state and the tick alone; kept by no draw.
+      const letGo = !cutSipEase;
+      if (letGo) {
+        mixPoses(true);
         root.updateMatrixWorld(true);
-        for (const arm of reachArms) reachWrist(arm, arm.at);
+        for (const arm of reachArms) arm.hand?.getWorldPosition(arm.shed);
+        outOfGlass(now);
+        root.updateMatrixWorld(true);
+        for (const arm of reachArms) if (arm.hand) arm.shed.subVectors(arm.hand.getWorldPosition(_v), arm.shed);
+      }
+      mixPoses(false);
+      if (letGo) {
+        const w0 = blendChain[0]!.weight;
+        const bell = 4 * w0 * (1 - w0);
+        root.updateMatrixWorld(true);
+        for (const arm of reachArms) {
+          if (!arm.hand || arm.shed.lengthSq() < 1e-8) continue;
+          reachWrist(arm, arm.hand.getWorldPosition(arm.at).addScaledVector(arm.shed, bell));
+        }
       }
       const blendRestW = now.name.includes(".idle-at-the-table.") ? (blendChain[0]?.weight ?? 1) : restRightNow;
       // His money is cleared as far as the poses that clear it share the mix. A pose in which his hand was at

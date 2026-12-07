@@ -30,6 +30,9 @@
 //     plain mix of two actions: NOT MET, an expected failure said by name with the count read (EARLY_NOT_MET).
 //     A mend that brings a cutter's count to 0 turns that row plain. The fault under them is the plain change
 //     of action itself (row 7, tests/scene.sal.plainchange).
+//     B2231 (3), Dec 7, 2026: with row 7's third mend (the glass guard lets go over the mix's steps) the counts
+//     read 0, 0, 0, 0, 0, 0 and 2 where 6, 4, 6, 5, 6, 4 and 2 stood: six rows run plain, the seventh cutter's
+//     stays NOT MET at 2 (the worst sal.action.sip.1 cut at step 8, hand_L 81.9 mm on the step of the cut).
 import * as THREE from "three";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
@@ -53,14 +56,14 @@ const FIRST = { action: "deal", variant: 1, steps: 72 };
 /** The actions that cut the sip; `steps` null is the idle itself, which runs on. Lengths as in the nights. */
 /** `earlyNotMet`: NOT MET (B2220 (2)), the cut points before the sip's step 9 that are over the bar, as read on Dec 7, 2026. */
 const CUTTERS: readonly { action: string; variant: number; steps: number | null; earlyNotMet: number; look?: readonly [number, number, number] }[] = [
-  { action: "call for the cards", variant: 0, steps: 13, earlyNotMet: 6 },
-  { action: "deal the draw", variant: 0, steps: 20, earlyNotMet: 4 },
-  { action: "ante", variant: 2, steps: 13, earlyNotMet: 6 },
-  { action: "look at his cards", variant: 1, steps: 20, earlyNotMet: 5 },
-  { action: "idle", variant: 0, steps: null, earlyNotMet: 6 },
+  { action: "call for the cards", variant: 0, steps: 13, earlyNotMet: 0 },
+  { action: "deal the draw", variant: 0, steps: 20, earlyNotMet: 0 },
+  { action: "ante", variant: 2, steps: 13, earlyNotMet: 0 },
+  { action: "look at his cards", variant: 1, steps: 20, earlyNotMet: 0 },
+  { action: "idle", variant: 0, steps: null, earlyNotMet: 0 },
   // B2185 (3): a shuffle, run whole (sal.action.shuffle.1, 60 steps): seed 1987, tick 81,348, hand_L 60.5 mm
   // on the shuffle's step 25 where the shuffle alone draws 0.7 mm.
-  { action: "shuffle", variant: 0, steps: 60, earlyNotMet: 4 },
+  { action: "shuffle", variant: 0, steps: 60, earlyNotMet: 0 },
   // B2185 (2): the same deal of the draw with his look on Vince from before the sip (`lookPoint` as the night
   // wrote it; the other six look nowhere): seed 1987, tick 77,284, sip.3 cut at its step 11, hand_L 60.8 mm on
   // the cutter's step 6 where the cutter alone draws 0.6 mm. Without the look that step draws 49.1 mm.
