@@ -22,8 +22,8 @@
 // the largest step of 255 on a channel: frame 930 106 and 6; 940 131 and 7; 950 398 and 12; 960 678 and 13;
 // 970 505 and 18; 1040 8 and 11; 1110 6 and 16; 1120 195 and 13; 2280 12 and 11; 3160 54 and 5. On 83d52402
 // (batch (a)) frame 970 read 504 and 19. What changed between those trees and 81685149 is not traced.
-// So the twelve frames 920 to 980, 1040, 1110, 1120, 2280 and 3160 are pinned at the same bytes by two rows
-// of tests/table.far.browser.test.ts (B1765 (2), B2032 (2), (3)): if a head's pose brings the loss back, a row
+// So the twelve frames 920 to 980, 1040, 1110, 1120, 2280 and 3160 are pinned at the same bytes by three rows
+// of tests/table.far.browser.test.ts (B1765 (2), B2032 (2), (3), B2095 (2)): if a head's pose brings the loss back, a row
 // goes red and the lead rules again. On ac150967 (next19, merged under this commit) the twelve read the same
 // bytes; its other 331 frames are not read.
 //

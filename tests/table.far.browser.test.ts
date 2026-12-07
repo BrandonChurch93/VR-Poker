@@ -146,13 +146,18 @@ describe("the rough heads and the lamp's pass in the drawn game (B1067 (2))", ()
 //     1040 8 px, 1110 6, 1120 195, 2280 12, 3160 54 (steps 11, 16, 13, 11, 5); 920 and 980 the same bytes.
 //   83d52402 (batch (a)): 930 106 px, 940 132, 950 409, 960 678, 970 504, 2280 12 (steps 7, 8, 12, 14, 19, 11).
 //   81685149 and ac150967 (next19, merged under this commit): the twelve the same bytes, 1 draw more in the pass.
-// Two rows, so that each ends under half its limit (MEASURED on ac150967 with this file, alone on the packer's
-// machine: 84,453 ms and 56,296 ms of 180,000). If a head's pose brings a shadow back at one of them the
+// Three rows of four frames, each with a limit of 120,000 ms (the lead's B2095 (2): the two rows before held
+// 360,000 ms between them and the three hold the same, so the split lengthens no limit). MEASURED alone on the
+// packer's machine on 4a9d9ac8 (next20's tip): 56,885 ms, 56,687 ms and 54,494 ms, each under half its limit.
+// As two rows the eight frames took 84,453 ms on ac150967 and 101,075 ms on 4a9d9ac8, and the four 56,296 ms
+// and 56,673 ms, of 180,000. If a head's pose brings a shadow back at one of them the
 // row goes red with the pixels that differ and the largest step, and the lead rules again; the bound goes
 // upward only with the lead's word.
 const HEADS_TAKE = "hand.whole";
-const HEADS_FRAMES_A = [920, 930, 940, 950, 960, 970, 980, 2280];
-const HEADS_FRAMES_B = [1040, 1110, 1120, 3160];
+const HEADS_FRAMES_A = [920, 930, 940, 950];
+const HEADS_FRAMES_B = [960, 970, 980, 2280];
+const HEADS_FRAMES_C = [1040, 1110, 1120, 3160];
+const HEADS_ROW_LIMIT_MS = 120000;
 interface LossRow {
   frame: number;
   shapes: number;
@@ -241,8 +246,11 @@ const sameBytes = (rows: LossRow[], frames: number[]): void => {
 describe("what the rough heads out of the lamp's pass lose (B1765 (2), B2032)", () => {
   it(`${HEADS_TAKE} from the seat at 1280 by 720, the heads in the lamp's pass against out: frames ${HEADS_FRAMES_A.join(", ")} are the same bytes`, async () => {
     sameBytes(await headsInAgainstOut(HEADS_FRAMES_A), HEADS_FRAMES_A);
-  }, 180000);
-  it(`the same at the frames ${HEADS_FRAMES_B.join(", ")}, which differed on earlier heads: the same bytes`, async () => {
+  }, HEADS_ROW_LIMIT_MS);
+  it(`the same at the frames ${HEADS_FRAMES_B.join(", ")}: the same bytes`, async () => {
     sameBytes(await headsInAgainstOut(HEADS_FRAMES_B), HEADS_FRAMES_B);
-  }, 180000);
+  }, HEADS_ROW_LIMIT_MS);
+  it(`the same at the frames ${HEADS_FRAMES_C.join(", ")}, which differed on earlier heads: the same bytes`, async () => {
+    sameBytes(await headsInAgainstOut(HEADS_FRAMES_C), HEADS_FRAMES_C);
+  }, HEADS_ROW_LIMIT_MS);
 });
