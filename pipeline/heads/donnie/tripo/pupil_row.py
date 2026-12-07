@@ -42,9 +42,12 @@ def rec(still):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--tier', action='append'); ap.add_argument('--mark-report', action='append'); ap.add_argument('--look', action='append')
-    ap.add_argument('--cards', action='append'); ap.add_argument('--reader', required=True); ap.add_argument('--out', required=True); a = ap.parse_args()
+    ap.add_argument('--cards', action='append'); ap.add_argument('--reader', required=True); ap.add_argument('--out', required=True); ap.add_argument('--keep-other-tiers', action='store_true', help='tiers not given keep their reading in --out, if it was made with this same reader'); a = ap.parse_args()
     out = dict(tool='pipeline/heads/donnie/tripo/pupil_row.py', reader=dict(path='pipeline/look/read_eye_ring.py', sha256=sha(a.reader), asked='y0 y1 x0 x1 of the iris box grown by 10 px, --json'),
                marked='pipeline/heads/donnie/tripo/pupil_mark.py mark: pupil green, iris blue, a trial copy for counting', tiers={})
+    if a.keep_other_tiers and os.path.exists(a.out):
+        old = json.load(open(a.out)); assert old['reader']['sha256'] == out['reader']['sha256'], 'the reading that stands was made with another reader'
+        out['tiers'] = {t: v for t, v in old['tiers'].items() if t not in a.tier}
     for tier, mk, look, cards in zip(a.tier, a.mark_report, a.look, a.cards):
         M = json.load(open(mk)); named, marked = look.split(','); rn, rm, rc = rec(named), rec(marked), rec(cards)
         assert rn['head']['sha256'] == M['readSha256'], 'the NAMED still is not of the head file the marked copy was made of'

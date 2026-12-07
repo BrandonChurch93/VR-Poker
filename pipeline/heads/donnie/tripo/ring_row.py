@@ -9,12 +9,15 @@ tier: the head file's sha256, the still's sha256, the checkout, the ring's L, th
 reader counted. The head's test (shapes.test.mjs) holds the bar and reads this file; it also asks that the sha256 here is the head file's own,
 so a head file that changes without a new still fails the row.
 """
-import argparse, json, subprocess, sys, hashlib
+import argparse, json, os, subprocess, sys, hashlib
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('stills', nargs='+'); ap.add_argument('--reader', required=True); ap.add_argument('--out', required=True); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('stills', nargs='+'); ap.add_argument('--reader', required=True); ap.add_argument('--out', required=True); ap.add_argument('--keep-other-tiers', action='store_true', help='tiers not given keep their reading in --out, if it was made with this same reader'); a = ap.parse_args()
     sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
     out = dict(tool='pipeline/heads/donnie/tripo/ring_row.py', reader=dict(path='pipeline/look/read_eye_ring.py', of='origin/agent/b1515-hair-and-sal ff7d6d88ad1f72167afc6246d93afe8d8af14668', sha256=sha(a.reader), asked='--man donnie --json'), tiers={})
+    if a.keep_other_tiers and os.path.exists(a.out):
+        old = json.load(open(a.out)); assert old['reader']['sha256'] == out['reader']['sha256'], 'the reading that stands was made with another reader'
+        out['tiers'] = {t: v for t, v in old['tiers'].items() if t not in [x.split('=', 1)[0] for x in a.stills]}
     for spec in a.stills:
         tier, png = spec.split('=', 1); rec = json.load(open(png + '.record.json')); assert rec['tier'] == tier and rec['pngSha256'] == sha(png) and rec['checkout']['filesThatDifferFromTheCommit'] == 0
         r = json.loads(subprocess.run([sys.executable, a.reader, png, '--man', 'donnie', tier, '--json'], capture_output=True, text=True, check=True).stdout)
